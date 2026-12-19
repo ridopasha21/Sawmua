@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Araştırma üç alanlı düzende
+- Solda tarife ağacı; sağ üstte **Vergiler** paneli: menşe seçimi panelin başında, GV, İGV, ÖTV ve KDV, diğer vergi ve yükümlülükler (TRT, KKDF) ve bütün menşelerin tablosu (geniş ekranda açık gelir).
+- Sağ altta **Gerekli belgeler, izinler ve önlemler** paneli: ürün güvenliği ve denetimi, ihtisas gümrüğü, kullanılmış eşya, gözetim, sonra damping, korunma ve kontenjan; tarife saptırması riski bu panelin sonunda.
+- Kodun okunuşu, notlar ve bağlantılar altta “Kod ayrıntıları”nda. Başlık sıkılaştırıldı: uzun okunuş iki satıra kısalıyor.
+
 ## 19.12.2026 · İhtisas gümrüğü: solvent ve kozmetik listeleri; Airwrap ÖTV ve KDV doğrulandı
 - Solvent ve bazı petrol ürünleri (Seri No: 100) ile kozmetik (Seri No: 166) ihtisas gümrüklerinin GTİP listeleri Resmî Gazete'deki eklerden aktarıldı. Kozmetikte Seri No: 204 ile kaldırılan satır (3401.20.10) listede yok. 28 uygulamanın 27'si artık GTİP'e bağlı; kalan, doğası gereği GTİP'i olmayan boru hattı ve elektrik taşımacılığı.
 - Ekteki kodlardan 2026 cetvelinde bölünmüş olanlar “olası” olarak gösteriliyor; doğrudan karşılığı olmayanlar (ör. 3402.11, 2710.20.15) uygulamanın koşul metninde yazıyor.

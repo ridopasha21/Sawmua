@@ -104,7 +104,11 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   ekBilgiler(d, tarih, ozet);
   menseHazirla(d);
   gozetimGoster(d, tarih);
-  vergiOnlemCiz($('onlemler'), d, tarih, { atla: ['emy', 'askiya', 'nihai'], mense: $('mense').value, gecerli: () => aktif === d });
+  // Sağ üst: vergiler; sağ alt: gerekli belgeler ve izinler, sonra gözetim ve diğer önlemler.
+  const ortak = { atla: ['emy', 'askiya', 'nihai'], mense: $('mense').value, gecerli: () => aktif === d };
+  vergiOnlemCiz($('diger-vergiler'), d, tarih, { ...ortak, bolumler: [['vergi', 'Diğer vergi ve yükümlülükler']], dipnot: false });
+  vergiOnlemCiz($('belgeler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'damping', 'korunma', 'kota'], bolumler: [['onlem', '']], sira: ['denetim', 'ihtisas', 'kullanilmis'], dipnot: false });
+  vergiOnlemCiz($('onlemler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'denetim', 'ihtisas', 'kullanilmis'], bolumler: [['onlem', 'Ticaret politikası önlemleri']], sira: ['damping', 'korunma', 'kota'] });
   saptirmaHazirla(d, tarih);
 
   $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
@@ -134,6 +138,8 @@ function menseHazirla(d) {
   menseIcin = d; $('mense-tablo').replaceChildren(el('p', 'Açınca hesaplanır.', 'muted')); delete $('mense-tablo').dataset.kod;
   if ($('mense-kap').open) menseTabloCiz();
 }
+// Geniş ekranda menşe tablosu açık gelir.
+if (matchMedia('(min-width: 960px)').matches) $('mense-kap').open = true;
 $('mense-kap').addEventListener('toggle', () => { if ($('mense-kap').open && $('mense-tablo').dataset.kod !== menseIcin + $('mense').value) menseTabloCiz(); });
 async function menseTabloCiz() {
   const d = menseIcin, host = $('mense-tablo'); if (!d) return;

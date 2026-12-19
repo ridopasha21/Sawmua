@@ -1,6 +1,6 @@
 /* GTİP kartı: tek vurgu kod şerididir; geri kalan yüzeyler sakin ve düz tutulur. */
 .kart-sayfa{max-width:1200px;margin:0 auto}
-.kart-arama{position:relative;display:grid;grid-template-columns:1fr minmax(150px,190px) minmax(170px,230px);gap:12px;margin:8px 0 18px}
+.kart-arama{position:relative;display:grid;grid-template-columns:1fr minmax(150px,190px);gap:12px;margin:8px 0 18px}
 .kart-arama label{display:grid;gap:4px;font-weight:600;color:var(--muted);font-size:.9rem}
 .kart-arama input{font-size:1rem;color:var(--fg)}
 .kart-oneriler{position:absolute;z-index:20;top:100%;left:0;right:0;margin:6px 0 0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #1e2b261f;max-height:60vh;overflow:auto}
@@ -143,3 +143,29 @@
 .mense-tablo tr.secili td{background:var(--sub);font-weight:600}
 .mense-ulkeler{overflow-wrap:anywhere}
 .mense-ulkeler details summary{cursor:pointer;color:var(--link)}
+
+/* Üç alan (19.12.2026): solda tarife ağacı; sağ üstte vergiler (menşeye göre), sağ altta gerekli belgeler, izinler ve önlemler. */
+.kart-paneller{display:grid;gap:16px;margin-top:18px}
+.kart-panel{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;background:var(--panel);min-width:0}
+.panel-vergi{border-top:4px solid var(--gold-fill)}
+.panel-belge{border-top:4px solid var(--d2,#93670f)}
+:root[data-theme=dark] .panel-belge{border-top-color:#e0b65a}
+.panel-bas{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px;margin-bottom:6px}
+.kart .panel-bas h2{margin:0;font-size:1.12rem}
+.panel-bas .kart-mense{display:grid;gap:3px;font-weight:600;color:var(--muted);font-size:.85rem;min-width:min(240px,100%)}
+.panel-bas .kart-mense select{font-size:.95rem;color:var(--fg)}
+.kart-panel .onlem-baslik:first-child{margin-top:8px}
+.kart-panel #gozetim-baslik{margin-top:14px}
+.saptirma-bolum>summary{cursor:pointer}
+.saptirma-bolum>summary h3{display:inline;font-size:1rem;margin:0}
+.kart-ayrinti{margin-top:22px}
+.kart-ayrinti>summary{cursor:pointer}
+.kart-ayrinti>summary h2{display:inline;font-size:1.05rem;margin:0}
+.kart-ayrinti h3{font-size:1rem;margin:18px 0 6px}
+@media (max-width:640px){.kart-panel{padding:12px}.panel-bas{align-items:stretch}.panel-bas .kart-mense{width:100%}}
+/* Panellerin üstte görünmesi için başlık sıkı: okunuş uzunsa iki satıra kısalır, tamamı “Kod ayrıntıları”nda. */
+.kart-bas .kod-hane{font-size:clamp(1.35rem,3.6vw,1.9rem)}
+.kart-bas h1{font-size:1.3rem;margin:10px 0 2px}
+.kart-bas>#ust{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem;margin-bottom:10px}
+.panel-vergi .vergiler dt,.panel-vergi .vergiler dd{padding:8px 0}
+.panel-vergi .vergiler dt{padding-top:11px}

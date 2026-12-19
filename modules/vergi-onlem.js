@@ -139,7 +139,9 @@ function satirCiz(s) {
  * kap içine iki başlık altında tam listeyi çizer. atla: gösterilmeyecek satır kimlikleri (kartta ayrı bölümü olanlar).
  * gozetim: true ise önlemler başına gözetim satırları eklenir (GTİP araştırması).
  */
-export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = false, mense = '', gecerli = () => true } = {}) {
+// bolumler: hangi bölümler çizilsin ([bolum, başlık] çiftleri); sira: satır kimliklerinin gösterim sırası (listede olmayanlar sonda).
+export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = false, mense = '', gecerli = () => true,
+  bolumler = [['vergi', 'Diğer vergi ve yükümlülükler'], ['onlem', 'Ticaret politikası önlemleri']], sira = [], dipnot = true } = {}) {
   let kosullu = null, gzVeri = null, tpsa = null, ihtisas = null;
   try { kosullu = await kosulluYukle(); } catch {}
   try { tpsa = await tpsaYukle(); } catch {}
@@ -153,7 +155,8 @@ export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = fal
   const satirlar = digerSatirlar(gtip, tarih, { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, ulke: ulkeBul(mense) }).filter(s => !atla.includes(s.id));
   kap.replaceChildren();
   if (!satirlar.length) return;
-  for (const [bolum, baslik] of [['vergi', 'Diğer vergi ve yükümlülükler'], ['onlem', 'Ticaret politikası önlemleri']]) {
+  const yer = id => { const i = sira.indexOf(id); return i < 0 ? sira.length : i; };
+  for (const [bolum, baslik] of bolumler) {
     const ul = el('ul', '', 'onlem-liste');
     if (bolum === 'onlem' && gozetim) {
       const durum = gzVeri ? (gozetimBul(gzVeri, gtip).kesin.length ? 'var' : 'yok') : 'bilgi';
@@ -162,8 +165,9 @@ export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = fal
       li.append(bas, ...(gzVeri ? gozetimSatirlari(gzVeri, gtip, { tarih }) : [el('p', 'Gözetim verisi yüklenemedi.', 'onlem-metin')]));
       ul.append(li);
     }
-    for (const s of satirlar.filter(x => x.bolum === bolum)) ul.append(satirCiz(s));
-    kap.append(el('h3', baslik, 'onlem-baslik'), ul);
+    for (const s of satirlar.filter(x => x.bolum === bolum).sort((a, b) => yer(a.id) - yer(b.id))) ul.append(satirCiz(s));
+    if (baslik) kap.append(el('h3', baslik, 'onlem-baslik'));
+    kap.append(ul);
   }
-  kap.append(el('p', '“İşlenmedi” satırları için kaynak bu siteye eklenene kadar resmî listeyi veya TARA’yı kontrol et. Kayıt yoksa vergi sıfır sayılmaz.', 'muted onlem-dipnot'));
+  if (dipnot) kap.append(el('p', '“İşlenmedi” satırları için kaynak bu siteye eklenene kadar resmî listeyi veya TARA’yı kontrol et. Kayıt yoksa vergi sıfır sayılmaz.', 'muted onlem-dipnot'));
 }
