@@ -1,0 +1,80 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yabancı Plakalı Taşıtlar · sawmua</title>
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=tasit-1"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=tasit-1"></script></head><body class="tasit-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
+<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../kart/"><span class="nav-code">01</span> Araştırma</a><a class="nav-link" href="../kemt/"><span class="nav-code">02</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">03</span> Saptırma avcısı</a><a class="nav-link" href="../tasit/" aria-current="page"><span class="nav-code">04</span> Yabancı plakalı taşıt</a></nav>
+<p class="sidebar-note">Hesaplar bu cihazda yapılır; girilen tarih ve bilgiler kaydedilmez ve gönderilmez.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a href="../">sawmua</a> / Yabancı plakalı taşıt</p>
+<button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
+<header class="hero no-print"><p class="eyebrow">Turistik kolaylıklar · geçici ithalat</p><h1>Yabancı Plakalı Taşıtlar: Mevzuat ve Muayene Rehberi</h1>
+<p class="muted">Yurt dışında yerleşik kişilerin kişisel kara taşıtları. Mevzuat hiyerarşisi, kim getirebilir, işlem rehberi, sıkça sorulan sorular, örnek olaylar ve arama. Sonuçlar idari izin veya ret kararı değildir; resmî kayıtlar ve memurun değerlendirmesi esastır.</p>
+<p class="tasit-kontrol" id="kontrol"></p>
+<button type="button" class="tasit-yazdir-dugme" id="ozet-yazdir">Kısa özeti yazdır</button></header>
+
+<div class="tasit-sekmeler no-print" role="tablist" aria-label="Bölümler">
+  <button role="tab" id="t-piramit" aria-controls="piramit" aria-selected="true">Mevzuat Piramidi</button>
+  <button role="tab" id="t-kim" aria-controls="kim" aria-selected="false">Kim Getirebilir / Getiremez</button>
+  <button role="tab" id="t-rehber" aria-controls="rehber" aria-selected="false">İşlem Rehberi</button>
+  <button role="tab" id="t-sss" aria-controls="sss" aria-selected="false">SSS</button>
+  <button role="tab" id="t-olaylar" aria-controls="olaylar" aria-selected="false">Örnek Olaylar</button>
+  <button role="tab" id="t-arama" aria-controls="arama" aria-selected="false">Mevzuat Arama</button>
+</div>
+
+<section id="piramit" role="tabpanel" aria-labelledby="t-piramit" class="tasit-bolum no-print">
+  <div class="piramit-izgara">
+    <div><div class="piramit" id="piramit-katmanlar"></div>
+      <p class="muted piramit-not">Katmana dokun: o katmandaki düzenlemeler ve maddeler açılır. Alttaki kesik çizgili kutu bağlayıcı norm değildir.</p></div>
+    <div id="katman-ayrinti" class="panel katman-ayrinti" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="kim" role="tabpanel" aria-labelledby="t-kim" class="tasit-bolum no-print" hidden></section>
+
+<section id="rehber" role="tabpanel" aria-labelledby="t-rehber" class="tasit-bolum no-print" hidden>
+  <h2>Karşıma gelen araç için hangi işlemi yapmalıyım?</h2>
+  <p class="muted">Olay bazlı analiz kural tabanlıdır: seçtiğin bilgilere göre ilgili hükümleri sırayla uygular, serbest metni yorumlamaz. Bilmediğin alanı “Bilinmiyor” bırak; sonuç “Ek bilgi gerekli” olur.</p>
+  <details class="panel tasit-hesap" id="hesap185"><summary>185 gün hesaplayıcı</summary>
+    <p class="muted">Türkiye’den çıkış ve Türkiye’ye dönüş tarihlerini gir. Pencere, giriş tarihinin bir yıl öncesindeki aynı günden başlar. Bu hesap resmî giriş-çıkış kaydının yerine geçmez; kayıt Emniyetten veya e-Devlet’ten görülmelidir.</p>
+    <label class="tasit-tarih">Türkiye’ye giriş tarihi<input type="date" id="h-giris"></label>
+    <div id="seyahatler"></div>
+    <div class="tasit-dugmeler"><button type="button" id="seyahat-ekle">Seyahat ekle</button><button type="button" class="primary" id="hesapla">Hesapla</button></div>
+    <div id="h-sonuc" aria-live="polite"></div>
+  </details>
+  <section class="panel tasit-olay-metin"><label for="olay-metin"><strong>Olayı yaz (isteğe bağlı)</strong></label>
+    <p class="muted">Kural tabanlı eşleştirme: metindeki bilinen ifadeleri (ülke, gün sayısı, emekli, vekâlet, şirket, kardeş…) bulup aşağıdaki formu doldurur. Yapay zekâ değildir; bulduklarını ve eksikleri gösterir, sen formda düzeltirsin. Ad, pasaport numarası gibi kişi bilgisi yazma.</p>
+    <textarea id="olay-metin" rows="3" placeholder="Örn. Almanya’da ikamet eden Türk vatandaşı, son bir yılda 200 gün yurt dışında bulunmuş ancak getirmek istediği araç kardeşinin adına kayıtlı."></textarea>
+    <button type="button" id="olay-ayristir">Metinden alanları doldur</button><div id="olay-bilesen" aria-live="polite"></div></section>
+  <form id="rehber-form" class="panel tasit-form" autocomplete="off"></form>
+  <section id="rehber-sonuc" aria-live="polite"></section>
+  <details class="panel tasit-hesap" id="asim"><summary>Süre aşımı: hangi hüküm?</summary>
+    <div class="tasit-alanlar"><label>İzin süresinin sonu<input type="date" id="a-son"></label><label>Çıkış veya tespit günü<input type="date" id="a-cikis"></label></div>
+    <button type="button" class="primary" id="asim-hesapla">Değerlendir</button><div id="a-sonuc" aria-live="polite"></div>
+  </details>
+</section>
+
+<section id="sss" role="tabpanel" aria-labelledby="t-sss" class="tasit-bolum no-print" hidden>
+  <div class="sss-ust"><label class="sss-ara">Sorularda ara<input type="search" id="sss-q" placeholder="Örn. vekâlet, emekli, 185"></label><div class="sss-kat" id="sss-kat" role="group" aria-label="Kategori"></div></div>
+  <p class="muted" id="sss-sayi"></p>
+  <div id="sss-liste"></div>
+</section>
+
+<section id="olaylar" role="tabpanel" aria-labelledby="t-olaylar" class="tasit-bolum no-print" hidden>
+  <p class="muted">Önce kendi kararını seç, sonra değerlendirmeyi aç. Olaylar kurgusaldır.</p>
+  <div id="olay-liste"></div>
+  <h2>Kısa bilgi testi</h2><div id="test-liste"></div>
+</section>
+
+<section id="arama" role="tabpanel" aria-labelledby="t-arama" class="tasit-bolum no-print" hidden>
+  <form id="ara-form" class="tasit-ara" role="search"><label>Mevzuatta ara<input type="search" id="ara-q" placeholder="Örn. 185 gün, 238. madde, vekâletname, taşıtsız çıkış"></label><button class="primary">Ara</button></form>
+  <div class="tasit-hizli" id="hizli"></div>
+  <div id="ara-sonuc" aria-live="polite"></div>
+  <details class="panel tasit-celiski"><summary>Hükümler çelişirse veya tarih şüpheliyse</summary>
+    <ol><li>Üst norm esastır: Anayasa ve antlaşma → Kanun → Karar ve Yönetmelik → Tebliğ. Tebliğ Karara, Karar Kanuna aykırı olamaz.</li>
+    <li>Aynı düzeydeki iki hükümde özel hüküm genel hükümden, sonraki hüküm öncekinden önce gelir.</li>
+    <li>Bakanlık SSS’si, rehber ve duyurular bağlayıcı norm değildir; normla çeliştiği düşünülürse norm uygulanır ve üst birime sorulur.</li>
+    <li>Olay tarihinde yürürlükteki metne bak: maddenin “Değişik” ve “Ek” notlarındaki Resmî Gazete tarihlerini olay tarihiyle karşılaştır.</li>
+    <li>Bu sitedeki kontrol tarihi eskiyse resmî metni bağlantıdan yeniden aç; Resmî Gazete takibi her sabah yapılır.</li></ol></details>
+</section>
+
+<section id="yazdir-ozet" class="tasit-yazdir" aria-hidden="true"></section>
+<footer class="footer">Bağımsız test uygulaması. Mevzuat özetleri bilgilendirme amaçlıdır; hükmün kendisi için resmî metin esastır. Kişi, pasaport veya seyahat bilgisi kaydedilmez.</footer>
+</main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../kart/">Araştırma</a><a href="../kemt/">KEMT</a><a href="../avci/">Avcı</a><a href="../tasit/" aria-current="page">Taşıt</a></nav></body></html>
