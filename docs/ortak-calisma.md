@@ -542,3 +542,7 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 ## 20 Aralık 2026 · Claude — KEMT havuzunda sayfalama
 
 - Proje sahibi kayıtlı ürünler çoğalınca aşağı inmenin zorlaştığını söyledi. `kemt/cart.js` → `sayfala()`: ürün kataloğu ve sepet 10’ar kayıt; üstte ve altta «, ‹, ›, » düğmeleri; aramada ilk sayfaya döner. `kemt/style.css` (.sayfalama), stil sürümü `kemt-sayfa`. Hesaba dokunulmadı. 25 kayıtla tarayıcıda denendi; 286 birim, 43 tarayıcı testi geçiyor.
+
+## 20 Aralık 2026 · Claude — KEMT tablosunda miktarla ölçekleme
+
+- Proje sahibi miktar değişince kıymetin de değişmesini istedi. `kemt/olcek.js` → `miktarlaOlcekle(row, request, eski, yeni)`: kıymet (directValue, cif), perakende fiyat ve özel ÖTV ölçülerini (sigara adedi, gram, litre, maktu birim) tam oranla ölçekler, `calculateItem` ile yeniden hesaplar; navlun, sigorta, KDV matrahına ek, elle ÖTV matrahı veya sıfır olmayan doğrudan vergi tutarı varsa ya da kuruş tam bölünmüyorsa null döner. `kemt/app.js`: miktar hücresine odaklanınca kaynak (`_olcekKaynak`: hesaptaki miktar ve girdi) saklanır, her yazışta kaynaktan ölçeklenir (birikmeli yuvarlama yok); Hesapla ile kaydedilince sıfırlanır. Test: `tests/kemt-havuz.test.js` (+1). 287 birim, 43 tarayıcı testi.

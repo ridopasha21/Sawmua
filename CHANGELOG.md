@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · KEMT: miktar değişince kıymet ve vergiler güncellenir
+- Belge tablosunda hesaplanmış bir kalemin miktarı değişince kıymet aynı oranda değişir ve GV, İGV, ÖTV (sigara ve III sayılı liste dahil), KDV aynı kuralla yeniden hesaplanır. Ör. 1 adet Airwrap 11.000 TL → 4 adet 44.000 TL.
+- Kesin hesap yapılamayan kalemde (navlun veya sigorta ayrı girilmiş, sabit tutarlı vergi, kuruşu tam bölünmeyen kıymet) otomatik değişiklik yapılmaz; kalem eskisi gibi “yeniden hesapla” durumuna geçer. Sepetteki kıymet zaten adetle değişiyordu.
+
 ## 20.12.2026 · KEMT: kayıtlı ürünler ve sepet sayfalı
 - Kayıtlı ürünler (ürün kataloğu) ve sepet 10’ar kayıtlık sayfalarla gösteriliyor. Listenin üstünde ve altında ilk, önceki, sonraki ve son sayfa düğmeleri ile “Sayfa 2 / 3 · 25 kayıt” bilgisi var. Arama yapınca liste ilk sayfadan başlar.
 
