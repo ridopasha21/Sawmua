@@ -42,6 +42,20 @@ export function mountCart(transfer) {
     return {wrap,input};
   }
 
+  // Sayfalama: ürün kataloğu ve sepet 10’ar kayıtla gösterilir; ilk, önceki, sonraki ve son sayfaya geçilir.
+  const SAYFA=10, sayfa={urun:0,sepet:0};
+  function sayfala(anahtar,toplam,ciz){
+    const son=Math.max(0,Math.ceil(toplam/SAYFA)-1);
+    sayfa[anahtar]=Math.min(Math.max(0,sayfa[anahtar]),son);
+    const kutu=node('nav');kutu.className='sayfalama';kutu.setAttribute('aria-label',(anahtar==='urun'?'Ürün kataloğu':'Sepet')+' sayfaları');
+    if(toplam<=SAYFA)return {bas:0,bit:toplam,kutu:null};
+    const git=n=>()=>{sayfa[anahtar]=n;ciz();};
+    const d=(metin,etiket,n,kapali)=>{const b=button(metin,git(n));b.setAttribute('aria-label',etiket);b.disabled=kapali;return b;};
+    const yer=node('span','Sayfa '+(sayfa[anahtar]+1)+' / '+(son+1)+' · '+toplam+' kayıt');
+    kutu.append(d('«','İlk sayfa',0,sayfa[anahtar]===0),d('‹','Önceki sayfa',sayfa[anahtar]-1,sayfa[anahtar]===0),yer,
+      d('›','Sonraki sayfa',sayfa[anahtar]+1,sayfa[anahtar]===son),d('»','Son sayfa',son,sayfa[anahtar]===son));
+    return {bas:sayfa[anahtar]*SAYFA,bit:Math.min(toplam,(sayfa[anahtar]+1)*SAYFA),kutu};
+  }
   function refresh(){
     try {entries=readBank();renderProducts();renderCart();}
     catch {entries=[];renderProducts();renderCart();status('Kayıtlı hesaplar okunamadı.');}
@@ -57,7 +71,9 @@ export function mountCart(transfer) {
     }
     if(!list.length){host.append(node('p','Bu aramayla eşleşen kayıt yok.'));return;}
     list.sort((a,b)=>(b.date===date.value)-(a.date===date.value)||a.name.localeCompare(b.name,'tr'));
-    for(const item of list){
+    const {bas,bit,kutu}=sayfala('urun',list.length,renderProducts);
+    if(kutu)host.append(kutu);
+    for(const item of list.slice(bas,bit)){
       const card=node('article');card.className='catalog-product';
       const available=item.date===date.value;
       const controls=field(chosen.get(item.id)||'1',item.name,v=>chosen.set(item.id,v),v=>chosen.set(item.id,v));
@@ -81,6 +97,7 @@ export function mountCart(transfer) {
       if(!available)card.append(node('small','Seçilen hesap tarihine ait değil.'));
       const actions=node('div');actions.className='catalog-actions';actions.append(controls.wrap,add,remove);card.append(actions);host.append(card);
     }
+    if(kutu)host.append(sayfala('urun',list.length,renderProducts).kutu);
   }
   function renderTotals(){
     const out=$('bank-totals'), send=$('bank-transfer');
@@ -98,7 +115,9 @@ export function mountCart(transfer) {
   function renderCart(){
     const host=$('bank-cart');host.replaceChildren();
     if(!cart.size)host.append(node('p','Sepet boş.'));
-    for(const [id,n] of cart){
+    const satirlar=[...cart], {bas,bit,kutu}=sayfala('sepet',satirlar.length,renderCart);
+    if(kutu)host.append(kutu);
+    for(const [id,n] of satirlar.slice(bas,bit)){
       const product=entries.find(r=>r.id===id);
       const line=node('article');line.className='cart-line';
       const name=product?.name||'Bulunamayan kayıt';
@@ -116,6 +135,7 @@ export function mountCart(transfer) {
       const actions=node('div');actions.className='catalog-actions';actions.append(controls.wrap,drop);
       line.append(node('strong',name),total,actions);host.append(line);update();
     }
+    if(kutu)host.append(sayfala('sepet',satirlar.length,renderCart).kutu);
     renderTotals();
   }
 
@@ -172,7 +192,7 @@ export function mountCart(transfer) {
     finally{fileInput.value='';}
   };
 
-  search.addEventListener('input',renderProducts);
+  search.addEventListener('input',()=>{sayfa.urun=0;renderProducts();});
   date.addEventListener('input',()=>{renderProducts();renderCart();});
   $('tax-bank').addEventListener('toggle',()=>{if($('tax-bank').open)refresh();});
   window.addEventListener('storage',refresh);

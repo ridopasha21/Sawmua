@@ -213,3 +213,8 @@ dialog::backdrop{background:#08101dc8}
 .calc-preview strong,.calc-preview span{display:block}
 .calc-preview strong{font-size:1rem;margin-bottom:3px}
 .customs-value{font-weight:750}
+
+/* Kayıtlı ürünler ve sepet: 10’arlı sayfalar */
+.sayfalama{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.sayfalama button{min-width:40px;min-height:36px;padding:4px 10px;font-size:1rem}
+.sayfalama span{font-size:.84rem;color:var(--muted);padding:0 4px}
