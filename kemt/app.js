@@ -7,6 +7,7 @@ import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.
 import { mountCart } from './cart.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js';
+import { miktarlaOlcekle } from './olcek.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, gtsDisiMetni } from '../modules/mense.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js';
@@ -65,6 +66,7 @@ function editor() {
   makeHeader(head,true);
   rows.forEach((row,i)=>{
     const tr=tag('tr');tr.append(tag('td',i+1));
+    const hucreler={};
     for (const [key,label] of editorColumns()) {
       const td=tag('td'), input=tag('input');
       input.value=row[key]??'';input.maxLength=300;
@@ -75,9 +77,24 @@ function editor() {
       if(taxColumns.some(([k])=>k===key)||key==='tax')td.classList.add('tax-cell');
       input.setAttribute('aria-label',(i+1)+'. kalem '+label);
       if(key==='directValue'||moneyKeys.includes(key)||taxColumns.some(([k])=>k===key)||key==='quantity') input.inputMode='decimal';
+      hucreler[key]=input;
+      if(key==='quantity')input.addEventListener('focus',()=>{
+        // Miktar değişince kıymet ve vergiler aynı oranda yeniden hesaplanır (yalnız hesabı güncel kalemde).
+        if(row._savedCalc&&typeof row._savedCalc==='object'&&!row._calcStale&&!row._olcekKaynak)row._olcekKaynak={miktar:row.quantity,request:row._savedCalc};
+      });
       input.addEventListener('input',()=>{
         row[key]=input.value;
         if(key==='otvTotal'){delete row.otvFixed;delete row.otvApplied;}
+        if(key==='quantity'&&row._olcekKaynak&&!(row._editedKeys&&[...row._editedKeys].some(k=>k!=='quantity'))){
+          const r=/^\d+([.,]\d+)?$/.test(input.value.trim())?miktarlaOlcekle({...row,quantity:input.value.trim().replace(',','.')},row._olcekKaynak.request,row._olcekKaynak.miktar,input.value.trim().replace(',','.'),row._calcDirection):null;
+          if(r){
+            Object.assign(row,r.fields,{_savedCalc:r.request,_calcStale:false});delete row._editedKeys;
+            for(const [k,el] of Object.entries(hucreler))if(k!=='quantity'&&k in r.fields)el.value=row[k]??'';
+            input.title='Kıymet ve vergiler yeni miktara göre yeniden hesaplandı.';
+            invalidate();return;
+          }
+          input.title='Bu kalemde kıymet miktarla otomatik değişmiyor (navlun, sabit tutar veya tam bölünmeyen kıymet). Hesapla ile yeniden hesaplayın.';
+        }
         if(row._savedCalc && key!=='model') {row._calcStale=true;(row._editedKeys??=new Set()).add(key);}
         invalidate();
       });
@@ -800,7 +817,7 @@ $('row-calc').addEventListener('submit',event=>{
     documentDirection=direction;
     delete activeRow.otvFixed;delete activeRow.otvApplied;
     Object.assign(activeRow,itemKeys,result.fields,
-      {_savedCalc:request,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null});
+      {_savedCalc:request,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null,_olcekKaynak:null});
     const poolName=$('pool-name').value.trim()||[draft.description,draft.model].filter(Boolean).join(' · ').slice(0,120);
     const pool=autoPool(poolName,draft,request,result);
     if(pool.saved)cartDraft.refresh();

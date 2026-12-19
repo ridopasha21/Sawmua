@@ -167,3 +167,16 @@ test('Excel yedeği: xlsx yazılır, okunur ve aynı kayıtları (sigara dahil) 
   assert.equal(JSON.parse(rowsToBackup(rows)).entries[0].date,'2026-12-16');
   assert.throws(()=>rowsToBackup([['a','b'],['1','2']]),/başlıklar/);
 });
+
+test('tabloda miktar değişince kıymet ve vergiler aynı oranda yeniden hesaplanır; kesin değilse yapılmaz',async()=>{
+  const {miktarlaOlcekle}=await import('../kemt/olcek.js');
+  const r=miktarlaOlcekle({...row,quantity:'5'},auto,'3','5','İthalat');
+  assert.deepEqual([r.fields.directValue,r.fields.gv,r.fields.igv,r.fields.otvTotal,r.fields.kdv],['55000,00','1485,00','16500,00','4890,00','15575,00']);
+  const sr={description:'Sigara',gtip:'2402.20.90.00.18',quantity:'20',unit:'paket'};
+  const sq={directValue:'500',useTariff:true,taxDate:'2026-12-19',standardImport:true,complete:true,exciseCount:'200',exciseRetail:'1000',taxes:{trt:{amount:'0'},culture:{amount:'0'}}};
+  const s=miktarlaOlcekle(sr,sq,'10','20','İthalat');
+  assert.equal(s.fields.otvTotal,'1392,93');assert.equal(s.request.exciseCount,'400');
+  assert.equal(miktarlaOlcekle(row,{...auto,taxes:{trt:{amount:'50'}}},'3','5','İthalat'),null);
+  assert.equal(miktarlaOlcekle(row,{...auto,directValue:'100'},'3','5','İthalat'),null);
+  assert.equal(miktarlaOlcekle(row,{...auto,directValue:'',cif:'',freight:'100',insurance:'10'},'3','5','İthalat'),null);
+});
