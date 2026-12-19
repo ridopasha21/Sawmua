@@ -134,7 +134,7 @@ export function calculateItem(row, input, direction) {
           base=decimal(m,'ÖTV hariç ithalat KDV matrahı',{positive:true});
         }
       }
-      const maktuAdet=entered(input.ozelMaktu)&&decimal(input.ozelMaktu,'Maktu ÖTV')[0]!==0n?decimal(input.ozelMaktuAdet,'Maktu vergi birimi sayısı (ör. paket)',{positive:true}):decimal('0');
+      const maktuAdet=entered(input.ozelMaktu)&&decimal(input.ozelMaktu,'Maktu ÖTV')[0]!==0n?decimal(input.ozelMaktuAdet,'Maktu vergi birimi sayısı (20 adet sigara veya 50 gram tütün = 1)',{positive:true}):decimal('0');
       const result=exciseAmounts({base,percent:entered(input.ozelOran)?input.ozelOran:'0',units:olcu,minimum:entered(input.ozelAsgari)?input.ozelAsgari:'0',
         packages:maktuAdet,specific:entered(input.ozelMaktu)?input.ozelMaktu:'0'});
       const amount=money(fixed(result.total),'ÖTV tutarı');
