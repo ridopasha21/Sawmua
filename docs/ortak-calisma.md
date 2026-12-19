@@ -538,3 +538,7 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Açık noktalar:** nargile tütününün Ek-9 satırı, e-sigaranın yolcu beraberi statüsü, Cumhuriyet altınının statüsü, kozmetik setlerinin sayımı, hurma-zemzem miktarı, IMEI 120 gün süresi, külçe altında 5 kg imkânını kaldıran tebliğin metni: resmî kaynaktan doğrulanmadı, cevaplarda öyle yazıyor. Yargı kararları işlenmedi. Nakit kontrolleri kapsam dışı bırakıldı (yalnız ayrım).
 - **Testler:** `tests/yolcu.test.js` (26), `e2e/yolcu.spec.js`. 286 birim, 43 tarayıcı testi geçiyor; telefon ve masaüstü, açık ve koyu temada taşma ve konsol hatası yok.
 - `kemt/index.html` ve diğer sayfalara yalnız menü bağlantısı eklendi; KEMT hesabına dokunulmadı.
+
+## 20 Aralık 2026 · Claude — KEMT havuzunda sayfalama
+
+- Proje sahibi kayıtlı ürünler çoğalınca aşağı inmenin zorlaştığını söyledi. `kemt/cart.js` → `sayfala()`: ürün kataloğu ve sepet 10’ar kayıt; üstte ve altta «, ‹, ›, » düğmeleri; aramada ilk sayfaya döner. `kemt/style.css` (.sayfalama), stil sürümü `kemt-sayfa`. Hesaba dokunulmadı. 25 kayıtla tarayıcıda denendi; 286 birim, 43 tarayıcı testi geçiyor.

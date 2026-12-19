@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · KEMT: kayıtlı ürünler ve sepet sayfalı
+- Kayıtlı ürünler (ürün kataloğu) ve sepet 10’ar kayıtlık sayfalarla gösteriliyor. Listenin üstünde ve altında ilk, önceki, sonraki ve son sayfa düğmeleri ile “Sayfa 2 / 3 · 25 kayıt” bilgisi var. Arama yapınca liste ilk sayfadan başlar.
+
 ## 20.12.2026 · Yolcu Muayenesi ve Gümrük İşlem Rehberi
 - Beşinci çalışma yeri `yolcu/`. Dokuz sekme: Hangi İşlemi Yapmalıyım?, Ticari mi Kişisel mi?, 235/3 Rehberi, 5607 Rehberi, Terk ve Ambar, Vergi Hesabı, Bilgi Bankası, Örnek Olaylar, Mevzuat.
 - **Karar ağacı** (2014/2 Genelge EK-1 ve EK-2): yolcu ve eşya bilgileri (hiçbiri zorunlu değil) → hat ve beyan → yasak veya izin → muafiyet (Ek-9 miktarları, 430/150 Avro, kara kapısında ayda 10 kullanım, transit) → ticari mahiyet → gündeme gelen işlemler: muafiyet, tek ve maktu vergi, ithalat rejimi, 235/3, 235/1, 5607 değerlendirmesi, ambar, iade, gönüllü terk, terk edilmiş sayılma, özel mevzuat, ek inceleme. Birden çok olasılık birlikte ve gerekçeleriyle gösterilir; adli işlem otomatik hüküm olarak sunulmaz.
