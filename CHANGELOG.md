@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Yabancı plakalı taşıtlar: mevzuat ve muayene rehberi (onay bekliyor)
+- Dördüncü çalışma yeri `tasit/`. Altı sekme: Mevzuat Piramidi, Kim Getirebilir / Getiremez, İşlem Rehberi, SSS, Örnek Olaylar, Mevzuat Arama.
+- **Piramit:** Anayasa ve antlaşmalar, 4458 sayılı Kanun, 2009/15481 sayılı Karar ve Gümrük Yönetmeliği, Seri No: 1 Tebliğ; Bakanlık SSS'si, emekli SSS'si ve YPTİ bağlayıcı olmayan ayrı katmanda (kesik çizgi). Her maddede açık özet, “Muayenede nasıl uygulanır?”, örnek, üst ve alt norm bağlantısı, Resmî Gazete künyesi, yürürlük ve son kontrol tarihi. Tebliğ 14.8.2026, Karar 7.1.2026 değişiklikleriyle.
+- **İşlem rehberi:** “Karşıma gelen araç için hangi işlemi yapmalıyım?” karar ağacı dört sonuç verir (şartlar sağlanıyor, istisna veya ek şart, şartlar sağlanmıyor, ek bilgi gerekli); altında olayın özeti, hukuki gerekçe, işlem sırası, belgeler, dikkat edilecekler ve resmî kaynak. Olay metni kural tabanlı anahtar ifadelerle formu doldurur; yapay zekâ değildir ve bulduğunu ve eksikleri gösterir. 185 gün hesaplayıcı (Bakanlık SSS örneğiyle aynı yöntem) ve süre aşımı (241/3-l, 4-g, 5-b ve üç ayı aşanda 238/1-b; tutar yalnız 2026 için Bakanlık açıklamasından, başka yılda “doğrulanmadı”).
+- **SSS:** 76 soru, yedi kategori (A–G), her cevapta bağlayıcı dayanak ve varsa Bakanlık SSS numarası. **Örnek olaylar:** 15 olay önce soru olarak, sonra değerlendirme ve dayanak; altı soruluk bilgi testi. **Arama:** madde numarası (“238. madde”) ve eş anlamlılarla; sonuçta ana dayanak → uygulama → Bakanlık açıklaması → muayene kontrolü zinciri ve çelişki ve tarih kontrolü yöntemi.
+- Kısa özet yazdırılabilir. Girilen tarih ve bilgiler kaydedilmez, gönderilmez. Menüye dördüncü bağlantı eklendi.
+
 ## 19.12.2026 · KKDF oranı
 - Araştırma'daki KKDF satırı oranı gösteriyor: kabul kredili, vadeli akreditif veya mal mukabili ödemeyle yapılan ithalatta %6 (2011/2304 sayılı Bakanlar Kurulu Kararı m.4, Resmî Gazete 13.10.2011). Bu üç ödeme şekli dışında oran uygulanmaz; ödeme şekli GTİP'ten belirlenmediği için beyannameden bakılır.
 - 2021–2026 KKDF kararları (4091, 6657, 10094, 11205, 12027) kontrol edildi; hiçbiri ithalat oranını değiştirmiyor.

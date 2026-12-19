@@ -96,6 +96,10 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Kurallar: sistemde olmayan GTİP veya emsal üretilmez; hassas bilgi açıklamadan harici yapay zekâ servisine gönderilmez; çalışmayan özellik çalışıyor gibi gösterilmez; açık onay olmadan main'e birleştirilmez.
   - Uygulama: `avci/` sayfası ve `modules/avci.js` (dal `saptirma-avcisi`, PR açık, onay bekliyor). Bu istekle “yalnız iki çalışma yeri” kuralı üçe çıktı.
 
+- **Yabancı plakalı taşıtlar** (19.12.2026): Dördüncü ana bölüm. Proje sahibi, yurt dışında yerleşik kişilerin kişisel taşıtlarına ilişkin mevzuatı muayene memurunun günlük işinde kullanacağı açıklanabilir ve öğretici bir sisteme dönüştürmek istedi: Bakanlığın SSS'sinden ayrıntılı, mevzuat bağlantılı ve işlem odaklı. Memur karşısındaki araç için şartları kontrol edebilmeli ve işlemi hangi hükme dayandıracağını öğrenebilmeli.
+  - Kurallar: normlar hiyerarşisi doğru kurulur (antlaşmalar Anayasa m.90'a göre); SSS, rehber ve duyurular bağlayıcı norm gibi gösterilmez; madde ve dayanak uydurulmaz; yıllık değişen ceza tutarları süresiz sabit yazılmaz; serbest metin analizi yapay zekâ gibi gösterilmez; kişi ve seyahat bilgisi saklanmaz; kapsam dışı rejimler (karne, ticari, bedelsiz, kesin ithalat, transit, diplomatik) ayrı gösterilir; açık onay olmadan main'e birleştirilmez.
+  - Uygulama: `tasit/` (altı sekme), `modules/tasit.js`, `data/tasit/` (mevzuat, 76 soru, 17 olay). Dal `yabanci-plakali`, PR açık, onay bekliyor.
+
 - **Bütün vergiler ve önlemler** (18.12.2026): “Genel vergi araştırmasında yalnız dört vergi değil, bütün vergiler ve diğer ticaret politikası önlemleri olsun.” · “Vergiler yalnız KEMT'te sana anlattığım şekilde kalsın.”
   - Uygulama: GTİP araştırması ve GTİP kartı dört vergiye ek olarak Ek Mali Yükümlülük, TRT bandrol ücreti, KKDF, gözetim, V–VII sayılı listeler, damping ve telafi edici vergi, korunma önlemi, ürün güvenliği denetimi, kota ve kullanılmış eşya satırlarını durumuyla gösterir. KEMT'e dokunulmadı.
   - “İşlenmedi” satırları sıradaki işlerdir (tek site hedefi, yukarıda): kaynakları okununca birer birer “Var/Yok” olacak.
