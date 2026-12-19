@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · Havuz: sigara ve III sayılı liste ürünleri; yedeği buluta kaydet
+- KEMT'te sigara yardımcısıyla veya “Özel ÖTV” (III sayılı liste) ile hesaplanan kalemler artık havuza kaydediliyor. Kayıt; GV, İGV ve KDV oranlarını, ÖTV'nin nispi oranını, asgari maktu ve maktu tutarını, kaynağını ve yürürlüğünü, ayrıca bir birim eşya (adet, paket, karton, şişe) başına sigara adedini, gramı, litreyi ve perakende satış fiyatını saklar. Sepetten farklı miktarla eklenince ÖTV aynı kuralla yeniden hesaplanır: max(nispi, asgari maktu) + maktu.
+- Birim başına değer tam bölünmüyorsa (ör. 3 pakete 100 TL perakende fiyat) kayıt yapılmaz; havuz yaklaşık tutar üretmez. Elle girilmiş özel ÖTV matrahı ve bira ÖTV'si henüz havuzda saklanmıyor.
+- Havuzdan doldurulan formda sigara adedi ve perakende fiyat miktara göre doluyor ve miktar değişince güncelleniyor.
+- Arşiv yedeğinde “Buluta kaydet” düğmesi: telefonun paylaşım menüsünü açar (iCloud Drive, Google Drive, Dosyalar). Dosya sawmua'ya gönderilmez; paylaşım menüsü olmayan tarayıcıda yedek indirilir.
+
 ## 19.12.2026 · Yabancı plakalı taşıtlar: mevzuat ve muayene rehberi
 - Dördüncü çalışma yeri `tasit/`. Altı sekme: Mevzuat Piramidi, Kim Getirebilir / Getiremez, İşlem Rehberi, SSS, Örnek Olaylar, Mevzuat Arama.
 - **Piramit:** Anayasa ve antlaşmalar, 4458 sayılı Kanun, 2009/15481 sayılı Karar ve Gümrük Yönetmeliği, Seri No: 1 Tebliğ; Bakanlık SSS'si, emekli SSS'si ve YPTİ bağlayıcı olmayan ayrı katmanda (kesik çizgi). Her maddede açık özet, “Muayenede nasıl uygulanır?”, örnek, üst ve alt norm bağlantısı, Resmî Gazete künyesi, yürürlük ve son kontrol tarihi. Tebliğ 14.8.2026, Karar 7.1.2026 değişiklikleriyle.

@@ -1,6 +1,7 @@
 import { cents, asTl } from '../kemt/model.js';
 import { calculateItem } from '../kemt/calculate.js';
 import { normalizeTariff, validDate } from '../hesaplama.js';
+import { decimal, divideBy, fixed, mul } from './decimal.js';
 
 const KEY='saw-gumruk-tax-recipes-v1', LIMIT=250;
 const applicable=[['GV','gv'],['İGV','igv'],['ÖTV','otvTotal'],['KDV','kdv']];
@@ -35,6 +36,33 @@ export function fromGeneral(name, quantity, input, result) {
 }
 // KEMTV kalem hesabını ürün havuzuna çevirir. Kayıt, makeItem ile yeniden üretildiğinde
 // aynı dört vergi tutarını vermiyorsa kabul edilmez; havuz hiçbir zaman farklı tutar üretmez.
+// Özel ÖTV (sigara yardımcısı veya III sayılı liste) havuz kaydı: oran ve tutarlar resmî kayıttan, ölçüler bir birim eşya başına.
+// Birim başına değer tam bölünmüyorsa (ör. 7 pakete 100 TL PSF) kayıt yapılmaz; havuz yaklaşık tutar üretmez.
+const tam=(v,label)=>{const s=fixed(v,8).replace(/\.?0+$/,'');if(decimal(s,label)[0]*v[1]!==v[0]*decimal(s,label)[1])throw new Error(label+' birim başına tam bölünmüyor; bu miktarla havuza kaydedilmez.');return s;};
+const birimBasina=(v,qty,label)=>tam(divideBy(decimal(v,label,{positive:true}),qty),label);
+function ozelOtvKaydi(yol,request,line,qty){
+  if(yol==='sigara'){
+    const r=line.rule;
+    const adet=decimal(request.exciseCount,'Sigara adedi',{positive:true,integer:true});
+    return {yol,oran:r.percent,asgari:r.minimum,birim:'adet',maktu:r.specific,
+      olcu:tam(divideBy(adet,qty),'Sigara adedi'),maktuBirim:tam(divideBy(divideBy(adet,qty),r.packageSize),'Paket sayısı'),
+      psf:birimBasina(request.exciseRetail,qty,'Perakende satış fiyatı'),kaynak:r.authority+' · '+r.source,yururluk:r.start};
+  }
+  if(text(request.ozelMatrah))throw new Error('Elle girilen özel ÖTV matrahı adede göre çoğaltılmaz.');
+  const birim=request.ozelBirim, k={yol,oran:text(request.ozelOran)||'0',asgari:text(request.ozelAsgari)||'0',birim,
+    maktu:text(request.ozelMaktu)||'',kaynak:text(request.ozelKaynak).slice(0,300),yururluk:request.ozelYururluk};
+  if(birim==='adet'||birim==='gram')k.olcu=birimBasina(request.ozelMiktar,qty,'Vergi birimi miktarı');
+  else {k.litre=birimBasina(request.ozelLitre,qty,'Hacim');if(birim!=='litre')k.derece=text(request.ozelDerece);}
+  if(k.maktu&&decimal(k.maktu,'Maktu ÖTV')[0]!==0n)k.maktuBirim=birimBasina(request.ozelMaktuAdet,qty,'Maktu vergi birimi sayısı');
+  if(text(request.ozelPsf))k.psf=birimBasina(request.ozelPsf,qty,'Perakende satış fiyatı');
+  return k;
+}
+const carp=(v,qty)=>v===undefined||v===''?'':fixed(mul(decimal(v,'Havuz ölçüsü'),[qty,1n]),8).replace(/\.?0+$/,'');
+function ozelOtvIstegi(o,qty){
+  return {ozelOtv:true,ozelOran:o.oran,ozelAsgari:o.asgari,ozelBirim:o.birim,ozelMiktar:carp(o.olcu,qty),ozelLitre:carp(o.litre,qty),
+    ozelDerece:o.derece??'',ozelMaktu:o.maktu??'',ozelMaktuAdet:carp(o.maktuBirim,qty),ozelPsf:carp(o.psf,qty),
+    ozelKaynak:o.kaynak,ozelYururluk:o.yururluk};
+}
 const OTHER_KEMT_TAXES=['tkf','emy','trt','kkdf','tutunFon','otherTax','culture'];
 const zeroOrBlank=v=>!text(v)||cents(v)===0n;
 export function fromKemt(name, row, request, result) {
@@ -48,15 +76,20 @@ export function fromKemt(name, row, request, result) {
   if(OTHER_KEMT_TAXES.some(key=>!zeroOrBlank(result.fields?.[key])))
     throw new Error('TRT bandrolü, kültür kesintisi veya diğer yükümlülük içeren hesaplar havuza kaydedilmez.');
   const gtip=normalizeTariff(row?.gtip);
-  if(!gtip||gtip.replaceAll('.','').length!==12||/^2[24]/.test(gtip))
-    throw new Error('Havuz için 12 haneli GTİP gerekli. Alkol ve tütün kaydedilmez.');
+  if(!gtip||gtip.replaceAll('.','').length!==12)throw new Error('Havuz için 12 haneli GTİP gerekli.');
   if(!validDate(request.taxDate))throw new Error('Havuz için vergiye esas tarihi girin.');
-  if(text(row.unit).toLocaleLowerCase('tr-TR')!=='adet')throw new Error('Havuzdaki ürünler adet birimiyle saklanır.');
+  const otvLine=result.audit.find(a=>a.key==='otvTotal');
+  const ozelYol=request.ozelOtv?'ozel':otvLine?.rule?.method==='sigara'?'sigara':otvLine?.rule&&!['nispi',undefined].includes(otvLine.rule.method)?'baska':null;
+  if(ozelYol==='baska')throw new Error('Bu ÖTV türü (ör. bira) havuzda henüz saklanmıyor.');
+  if(!ozelYol&&/^2[24]/.test(gtip.replaceAll('.','')))throw new Error('Alkol ve tütünde ÖTV, özel ÖTV hesabıyla (sigara yardımcısı veya III sayılı liste) yapılmalı.');
+  const unit=text(row.unit);
+  if(ozelYol?!/^[\p{L} ]{1,20}$/u.test(unit):unit.toLocaleLowerCase('tr-TR')!=='adet')
+    throw new Error(ozelYol?'Havuz için miktar birimini yazın (ör. adet, paket, karton, şişe).':'Havuzdaki ürünler adet birimiyle saklanır.');
   const qty=count(row.quantity);
   const total=cents(result.fields.directValue)??cents(result.fields.cif);
   if(total===null||total<=0n||total%qty!==0n)
     throw new Error('Kıymet adede tam kuruş olarak bölünmeli; havuzda birim kıymet saklanır.');
-  const rates=Object.fromEntries(applicable.map(([kind,key])=>{
+  const rates=Object.fromEntries(applicable.filter(([,key])=>!(ozelYol&&key==='otvTotal')).map(([kind,key])=>{
     const line=result.audit.find(a=>a.key===key);
     const rate=text(line?.rate).replace(',','.');
     if(!line||line.manual||!/^\d{1,8}(?:\.\d{1,8})?$/.test(rate))
@@ -64,6 +97,7 @@ export function fromKemt(name, row, request, result) {
     return [key,{rate,source:line.rule?.source||'Kullanıcı girişi',since:line.rule?.start||''}];
   }));
   const recipe={id:crypto.randomUUID(),name:label,gtip,date:request.taxDate,unitValue:asTl(total/qty),rates};
+  if(ozelYol){recipe.unit=unit;recipe.otv=ozelOtvKaydi(ozelYol,request,otvLine,qty);}
   const check=makeItem(recipe,String(qty),recipe.date);
   const differs=applicable.filter(([,key])=>check[key]!==result.fields[key]);
   if(differs.length)throw new Error('Havuzdan yeniden hesap aynı tutarı vermiyor ('+differs.map(([k])=>k).join(', ')+'). Kayıt yapılmadı.');
@@ -106,9 +140,9 @@ export function recipeFill(recipe, {quantity='', taxDate=''}={}) {
   const date=validDate(taxDate)?taxDate:recipe.date;
   const sameDate=date===recipe.date;
   const rates=sameDate?Object.fromEntries(applicable.map(([,key])=>[key,text(recipe.rates?.[key]?.rate)])):null;
-  return {gtip:recipe.gtip,unit:'adet',quantity:qty,unitValue:plainTl(unit),directValue:plainTl(unit*BigInt(qty)),taxDate:date,rates,
+  return {gtip:recipe.gtip,unit:recipe.unit||'adet',quantity:qty,otv:recipe.otv??null,unitValue:plainTl(unit),directValue:plainTl(unit*BigInt(qty)),taxDate:date,rates,
     note:sameDate
-      ?'Havuzdan dolduruldu: “'+recipe.name+'” ('+trDate(recipe.date)+'). TRT bandrolü ve kültür kesintisini ayrıca belirt, sonra Hesapla’ya bas.'
+      ?'Havuzdan dolduruldu: “'+recipe.name+'” ('+trDate(recipe.date)+').'+(recipe.otv?' Özel ÖTV ölçüleri (adet, gram, litre, perakende fiyat) miktara göre yeniden girilmeli; sepetten eklemek bunu kendiliğinden yapar.':'')+' TRT bandrolü ve kültür kesintisini ayrıca belirt, sonra Hesapla’ya bas.'
       :'Havuz kaydı '+trDate(recipe.date)+' tarihli. Oranlar '+trDate(date)+' için doldurulmadı: doğrulanmış kayıt varsa otomatik gelir, yoksa elle gir.'};
 }
 export function readBank(storage=localStorage) {
@@ -133,13 +167,14 @@ export function makeItem(recipe, quantity, date) {
   const qty=count(quantity);
   const value=cents(recipe.unitValue);
   if(value===null||value<=0n)throw new Error('Kayıtlı birim kıymet geçersiz.');
-  const row={description:recipe.name,gtip:normalizeTariff(recipe.gtip),quantity:String(qty),unit:'adet'};
-  const taxes=Object.fromEntries(applicable.map(([,key])=>{
+  const row={description:recipe.name,gtip:normalizeTariff(recipe.gtip),quantity:String(qty),unit:recipe.unit||'adet'};
+  const taxes=Object.fromEntries(applicable.filter(([,key])=>!(recipe.otv&&key==='otvTotal')).map(([,key])=>{
     const rate=text(recipe.rates?.[key]?.rate);
     if(!/^\d{1,8}(?:\.\d{1,8})?$/.test(rate))throw new Error('Kayıtlı oran geçersiz.');
     return [key,{rate}];
   }));
-  const request={directValue:asTl(value*qty).replaceAll('.','').replace(',','.'),standardImport:true,complete:true,taxes};
+  const request={directValue:asTl(value*qty).replaceAll('.','').replace(',','.'),standardImport:true,complete:true,taxes,
+    ...(recipe.otv?{taxDate:date,...ozelOtvIstegi(recipe.otv,qty)}:{})};
   const result=calculateItem(row,request,'İthalat');
   return {...row,...result.fields,_savedCalc:request,_calcDirection:'İthalat',_bankDate:date};
 }
@@ -154,10 +189,12 @@ function backupRecipe(raw){
   const date=raw.date;
   if(!validDate(date))throw new Error('Hesap tarihi geçersiz.');
   const gtip=typeof raw.gtip==='string'?normalizeTariff(raw.gtip):null;
-  if(!gtip||gtip.startsWith('24'))throw new Error('GTİP bu arşiv türüne uygun değil.');
+  if(!gtip||(/^2[24]/.test(gtip.replaceAll('.',''))&&!raw.otv))throw new Error('GTİP bu arşiv türüne uygun değil.');
   const value=typeof raw.unitValue==='string'?cents(raw.unitValue):null;
   if(value===null||value<=0n)throw new Error('Birim kıymet geçersiz.');
-  const rates=Object.fromEntries(applicable.map(([,key])=>{
+  const otv=raw.otv?yedekOtv(raw.otv):null;
+  const unit=otv?(typeof raw.unit==='string'&&/^[\p{L} ]{1,20}$/u.test(raw.unit)?raw.unit:'adet'):undefined;
+  const rates=Object.fromEntries(applicable.filter(([,key])=>!(otv&&key==='otvTotal')).map(([,key])=>{
     const r=raw.rates?.[key];
     if(typeof r?.rate!=='string'||!/^\d{1,8}(?:\.\d{1,8})?$/.test(r.rate))throw new Error('Vergi oranı geçersiz: '+key+'.');
     const source=typeof r.source==='string'&&r.source.length<=300&&
@@ -165,7 +202,15 @@ function backupRecipe(raw){
     const since=validDate(r.since)&&r.since<=date?r.since:'';
     return [key,{rate:r.rate,source,since}];
   }));
-  return {name,gtip,date,unitValue:asTl(value),rates};
+  return {name,gtip,date,unitValue:asTl(value),rates,...(otv?{unit,otv}:{})};
+}
+function yedekOtv(o){
+  if(typeof o!=='object'||!['sigara','ozel'].includes(o.yol)||!['adet','gram','litre','saf-litre','litre-derece'].includes(o.birim))throw new Error('Özel ÖTV kaydı geçersiz.');
+  const sayi=v=>v===undefined||v===''||(typeof v==='string'&&/^\d{1,15}(?:\.\d{1,8})?$/.test(v));
+  for(const k of ['oran','asgari','maktu','olcu','litre','derece','maktuBirim','psf'])if(!sayi(o[k]))throw new Error('Özel ÖTV değeri geçersiz: '+k+'.');
+  if(!validDate(o.yururluk)||typeof o.kaynak!=='string'||!o.kaynak||o.kaynak.length>300)throw new Error('Özel ÖTV kaynağı veya yürürlüğü geçersiz.');
+  const izin=['yol','oran','asgari','birim','maktu','olcu','litre','derece','maktuBirim','psf','kaynak','yururluk'];
+  return Object.fromEntries(izin.filter(k=>o[k]!==undefined).map(k=>[k,o[k]]));
 }
 function validateBackupEntries(entries){
   if(!Array.isArray(entries)||entries.length>LIMIT)throw new Error('Yedek en fazla '+LIMIT+' ürün içermeli.');
