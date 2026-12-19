@@ -121,3 +121,27 @@ test('havuzdan doldurulan değerlerle hesap, kaydedilen kalemle aynı vergileri 
   const original=calculateItem(row,auto,'İthalat');
   for(const key of ['gv','igv','otvTotal','kdv'])assert.equal(again.fields[key],original.fields[key],key);
 });
+
+test('sigara (özel ÖTV) havuza kaydedilir; sepetten farklı adetle aynı kurala göre yeniden hesaplanır',()=>{
+  const sigRow={description:'Sigara',gtip:'2402.20.90.00.18',quantity:'200',unit:'adet'};
+  const sigReq={directValue:'500',useTariff:true,taxDate:'2026-12-19',standardImport:true,complete:true,exciseCount:'200',exciseRetail:'1000',
+    taxes:{trt:{amount:'0'},culture:{amount:'0'}}};
+  const original=calculateItem(sigRow,sigReq,'İthalat');
+  assert.equal(original.fields.otvTotal,'696,46');
+  const recipe=fromKemt('Sigara',sigRow,sigReq,original);
+  assert.equal(recipe.otv.yol,'sigara');
+  assert.deepEqual([recipe.otv.olcu,recipe.otv.psf,recipe.otv.maktuBirim],['1','5','0.05']);
+  assert.equal(recipe.rates.otvTotal,undefined);
+  const [same]=prepareCart([recipe],new Map([[recipe.id,'200']]),'2026-12-19');
+  for(const key of ['gv','igv','otvTotal','kdv'])assert.equal(same[key],original.fields[key],key);
+  // 400 adet: max(840; 918,12) + 20 × 23,7404 = 1.392,93
+  const [cift]=prepareCart([recipe],new Map([[recipe.id,'400']]),'2026-12-19');
+  assert.equal(cift.otvTotal,'1392,93');
+  // Paket birimiyle: 1 paket = 20 adet, 100 TL PSF
+  const paket=fromKemt('Sigara paket',{...sigRow,quantity:'10',unit:'paket'},sigReq,calculateItem({...sigRow,quantity:'10',unit:'paket'},sigReq,'İthalat'));
+  assert.equal(paket.unit,'paket');
+  assert.equal(prepareCart([paket],new Map([[paket.id,'1']]),'2026-12-19')[0].otvTotal,'69,65');
+  // Birim başına tam bölünmeyen PSF kaydedilmez (yaklaşık tutar üretilmez).
+  const tek={...sigRow,quantity:'3',unit:'paket'};
+  assert.throws(()=>fromKemt('X',tek,{...sigReq,exciseCount:'60',exciseRetail:'100'},calculateItem(tek,{...sigReq,directValue:'300',exciseCount:'60',exciseRetail:'100'},'İthalat')),/tam|bölün/);
+});

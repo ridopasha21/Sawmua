@@ -76,7 +76,7 @@ export function mountCart(transfer) {
         try {removeRecipe(item.id);cart.delete(item.id);refresh();status('Kayıt silindi.');}catch(e){status(e.message);}
       });
       remove.setAttribute('aria-label',item.name+' kaydını sil');
-      card.append(node('h4',item.name),node('p','GTİP '+item.gtip+' · '+item.date),node('strong',item.unitValue+' TL / adet'));
+      card.append(node('h4',item.name),node('p','GTİP '+item.gtip+' · '+item.date),node('strong',item.unitValue+' TL / '+(item.unit||'adet')));
       if(!available)card.append(node('small','Seçilen hesap tarihine ait değil.'));
       const actions=node('div');actions.className='catalog-actions';actions.append(controls.wrap,add,remove);card.append(actions);host.append(card);
     }
@@ -128,6 +128,15 @@ export function mountCart(transfer) {
       setTimeout(()=>URL.revokeObjectURL(url),30000);
       backupStatus('Yedek indirmesi başlatıldı.');
     } catch(e){backupStatus(e.message);}
+  };
+  // Paylaşım menüsü (Web Share): dosya cihazın seçtiği uygulamaya (iCloud Drive, Google Drive, Dosyalar) gider; sawmua'ya gönderilmez.
+  $('bank-share').onclick=async()=>{
+    let file;
+    try {file=new File([exportBackup()],'saw-gumruk-urun-arsivi-'+todayTR()+'.json',{type:'application/json'});}
+    catch(e){backupStatus(e.message);return;}
+    if(!navigator.canShare?.({files:[file]})){$('bank-export').click();backupStatus('Bu tarayıcı paylaşım menüsünü desteklemiyor; yedek indirildi. Dosyayı Google Drive veya iCloud Drive klasörüne taşı.');return;}
+    try {await navigator.share({files:[file],title:'sawmua ürün arşivi yedeği'});backupStatus('Yedek paylaşım menüsüne verildi. Kaydettiğin yeri seçtiysen tamamdır.');}
+    catch(e){backupStatus(e.name==='AbortError'?'Paylaşım iptal edildi.':'Paylaşılamadı: '+e.message);}
   };
   const fileInput=$('bank-file');
   $('bank-import').onclick=()=>fileInput.click();

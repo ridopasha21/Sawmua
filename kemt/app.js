@@ -706,6 +706,14 @@ function poolFillAllowed(form){
   const f=form.elements;
   return form.dataset.poolFill===JSON.stringify([f.gtip.value,f.directValue.value])||(!f.gtip.value.trim()&&!f.directValue.value.trim());
 }
+// Havuzdaki özel ÖTV ölçüsünü (birim başına) miktarla çarpar; tam ondalık, yuvarlama yok.
+function poolOlcu(v,qty){if(v===undefined||v==='')return '';const [a,b='']=String(v).split('.');const n=BigInt(a+b)*BigInt(qty),d=10n**BigInt(b.length);
+  const t=(n/d).toString(), r=(n%d).toString().padStart(b.length,'0').replace(/0+$/,'');return r?t+'.'+r:t;}
+function poolOtvAlanlari(f,otv,qty,ustuneYaz){
+  const yaz=(ad,v)=>{if(f[ad]&&v!==''&&(ustuneYaz||!f[ad].value.trim()))f[ad].value=v;};
+  if(otv.yol==='sigara'){yaz('exciseCount',poolOlcu(otv.olcu,qty));yaz('exciseRetail',poolOlcu(otv.psf,qty));}
+  else {yaz('ozelMiktar',poolOlcu(otv.olcu,qty));yaz('ozelLitre',poolOlcu(otv.litre,qty));yaz('ozelPsf',poolOlcu(otv.psf,qty));}
+}
 function fillFromPool(){
   const form=$('row-calc'), f=form.elements;
   if(!activeRow||$('direction').value!=='İthalat'||!poolFillAllowed(form))return;
@@ -722,6 +730,9 @@ function fillFromPool(){
     const field=f[key+'-rate'];
     if(field&&field.dataset.tariffRate!=='true'&&!field.value.trim()&&!f[key+'-amount'].value.trim()&&!f[key+'-base'].value.trim())field.value=rate;
   }
+  // Özel ÖTV'li havuz kaydı (sigara, III sayılı liste): ölçüler birim başına saklandı, miktarla çarpılarak dolar.
+  delete form.dataset.poolOtv;
+  if(fill.otv&&fill.rates){poolOtvAlanlari(f,fill.otv,fill.quantity,false);form.dataset.poolOtv=JSON.stringify(fill.otv);}
   form.dataset.poolFill=JSON.stringify([f.gtip.value,f.directValue.value]);
   updateCalcPreview();
   $('pool-fill-note').textContent=fill.note;
@@ -733,6 +744,7 @@ function followPoolQuantity(){
   const total=(BigInt(lira)*100n+BigInt(kurus))*BigInt(f.quantity.value);
   f.directValue.value=(total/100n)+'.'+String(total%100n).padStart(2,'0');
   form.dataset.poolValue=f.directValue.value;
+  if(form.dataset.poolOtv)try{poolOtvAlanlari(f,JSON.parse(form.dataset.poolOtv),f.quantity.value,true);}catch{}
   form.dataset.poolFill=JSON.stringify([f.gtip.value,f.directValue.value]);
 }
 $('calc-description').addEventListener('change',fillFromPool);
