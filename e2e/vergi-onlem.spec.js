@@ -18,6 +18,7 @@ test('GTİP kartı: sağ üstte vergiler, sağ altta belgeler ve önlemler; sat�
   const metin = kap => page.locator(kap + ' .onlem-bas strong');
   await expect(metin('#onlemler')).toHaveText(['Damping ve telafi edici vergi', 'Korunma önlemi (ek gümrük vergisi)', 'Tarife kontenjanı ve kota']);
   await expect(metin('#diger-vergiler')).toHaveText(['TRT bandrol ücreti', 'KKDF']);
+  await expect(page.locator('#diger-vergiler .onlem-satir').filter({ hasText: 'KKDF' })).toContainText('%6 · vadeli ithalatta');
   await expect(metin('#belgeler')).toHaveText(['Ürün güvenliği ve denetimi', 'İhtisas gümrüğü', 'Kullanılmış veya yenileştirilmiş eşya']);
   await expect(page.locator('.panel-vergi #vergiler')).toBeVisible();
   await expect(page.locator('.panel-belge #gozetim')).toBeVisible();

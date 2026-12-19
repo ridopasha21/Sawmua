@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · KKDF oranı
+- Araştırma'daki KKDF satırı oranı gösteriyor: kabul kredili, vadeli akreditif veya mal mukabili ödemeyle yapılan ithalatta %6 (2011/2304 sayılı Bakanlar Kurulu Kararı m.4, Resmî Gazete 13.10.2011). Bu üç ödeme şekli dışında oran uygulanmaz; ödeme şekli GTİP'ten belirlenmediği için beyannameden bakılır.
+- 2021–2026 KKDF kararları (4091, 6657, 10094, 11205, 12027) kontrol edildi; hiçbiri ithalat oranını değiştirmiyor.
+
 ## 19.12.2026 · Araştırma üç alanlı düzende
 - Solda tarife ağacı; sağ üstte **Vergiler** paneli: menşe seçimi panelin başında, GV, İGV, ÖTV ve KDV, diğer vergi ve yükümlülükler (TRT, KKDF) ve bütün menşelerin tablosu (geniş ekranda açık gelir).
 - Sağ altta **Gerekli belgeler, izinler ve önlemler** paneli: ürün güvenliği ve denetimi, ihtisas gümrüğü, kullanılmış eşya, gözetim, sonra damping, korunma ve kontenjan; tarife saptırması riski bu panelin sonunda.

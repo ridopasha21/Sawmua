@@ -22,6 +22,7 @@ test('dört vergi dışındaki bütün satırlar her GTİP için durumuyla gelir
     assert.match(bul(s, id).kaynak.url, /^https:\/\/(www\.trt\.net\.tr|ticaret\.gov\.tr)\//, id);
   }
   assert.equal(bul(s, 'kkdf').durum, 'bilgi');
+  assert.match(bul(s, 'kkdf').metin, /mal mukabili ödemeyle yapılan ithalatta %6 \(2011\/2304/);
   assert.deepEqual(digerSatirlar('8516.32', tarih, { kosullu }), []);
 });
 
