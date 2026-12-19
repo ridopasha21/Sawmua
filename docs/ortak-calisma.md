@@ -521,3 +521,7 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 ## 20 Aralık 2026 · Claude — KEMT maktu birim etiketi
 
 - Proje sahibi 1 kg'lık tek paket nargile tütününde KEMT'in “20 paket” gösterdiğini sordu. Hesap doğru: maktu tutar 50 gram başına (4760 m.12/2-b, birim ambalaj farklıysa oranlanır), 1000 g = 20 birim. `kemt/index.html`, `kemt/app.js`, `kemt/calculate.js`'te “ambalaj/paket” ifadesi “maktu vergi birimi” olarak değişti; hesap aynı.
+
+## 20 Aralık 2026 · Claude — KEMT havuzu Excel yedeği
+
+- Proje sahibi indirdiği JSON yedeğinin Acrobat'ta açılmadığını bildirdi ve Excel istedi. `modules/xlsx-mini.js`: sıkıştırmasız ZIP ile .xlsx yazar (bütün hücreler metin, Excel sayıları tarihe çevirmesin diye), okurken `DecompressionStream('deflate-raw')` kullanır. `modules/tax-bank.js` → `exportRows`, `rowsToBackup` (sonuç mevcut `importBackup` doğrulamasından geçer). `kemt/cart.js` ve `kemt/index.html`: “Excel olarak indir”, geri yükleme .xlsx ve .json kabul eder. Test: `tests/kemt-havuz.test.js` (+1).

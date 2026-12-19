@@ -243,3 +243,39 @@ export function importBackup(raw,storage=localStorage){
   if(fresh.length)storage.setItem(KEY,JSON.stringify([...current,...fresh]));
   return {added:fresh.length,skipped:imported.length-fresh.length,total:current.length+fresh.length};
 }
+
+// Excel (xlsx) yedeği: aynı alanlar sütun sütun. Geri yüklemede JSON yedeğiyle aynı doğrulamadan geçer.
+const SUTUNLAR=[['name','Ürün adı'],['gtip','GTİP'],['date','Hesap tarihi'],['unit','Birim'],['unitValue','Birim kıymet (TL)'],
+  ...[['gv','GV'],['igv','İGV'],['otvTotal','ÖTV'],['kdv','KDV']].flatMap(([k,a])=>[[k+'.rate',a+' oranı (%)'],[k+'.source',a+' kaynağı'],[k+'.since',a+' yürürlüğü']]),
+  ['otv.yol','Özel ÖTV yolu'],['otv.oran','Özel ÖTV nispi oran (%)'],['otv.asgari','Asgari maktu (TL)'],['otv.birim','Asgari maktu birimi'],['otv.maktu','Maktu (TL)'],
+  ['otv.olcu','Ölçü (bir birim eşyada adet veya gram)'],['otv.litre','Litre (bir birim eşyada)'],['otv.derece','Alkol derecesi'],['otv.maktuBirim','Maktu vergi birimi (bir birim eşyada)'],
+  ['otv.psf','Perakende satış fiyatı (bir birim eşyada, TL)'],['otv.kaynak','Özel ÖTV kaynağı'],['otv.yururluk','Özel ÖTV yürürlüğü']];
+const al=(o,yol)=>yol.split('.').reduce((x,k)=>x?.[k],o);
+export function exportRows(storage=localStorage){
+  const entries=validateBackupEntries(readBank(storage));
+  if(!entries.length)throw new Error('Yedeklenecek ürün yok.');
+  return [SUTUNLAR.map(([,b])=>b),...entries.map(e=>SUTUNLAR.map(([k])=>{const v=k.includes('.')&&!k.startsWith('otv.')?al(e.rates,k):al(e,k);return v==null?'':String(v);}))];
+}
+const tarihCoz=v=>{const s=text(v);if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  if(/^\d{5}$/.test(s))return new Date(Date.UTC(1899,11,30)+(+s)*864e5).toISOString().slice(0,10);return s;};
+const sayiCoz=v=>{const s=text(v);return /^\d+,\d+$/.test(s)?s.replace(',','.'):s;};
+export function rowsToBackup(rows){
+  if(!Array.isArray(rows)||rows.length<2)throw new Error('Excel dosyasında ürün satırı yok.');
+  const bas=rows[0].map(text), yer=SUTUNLAR.map(([,b])=>bas.indexOf(b));
+  if(yer.slice(0,5).some(i=>i<0))throw new Error('Bu Excel dosyası sawmua ürün arşivi yedeği değil (başlıklar eksik).');
+  const entries=rows.slice(1).filter(r=>r.some(h=>text(h))).map(r=>{
+    const e={rates:{}},otv={};
+    SUTUNLAR.forEach(([k],i)=>{
+      const h=yer[i]<0?'':text(r[yer[i]]);
+      if(k.startsWith('otv.')){if(h)otv[k.slice(4)]=/yururluk$/.test(k)?tarihCoz(h):['yol','birim','kaynak'].includes(k.slice(4))?h:sayiCoz(h);return;}
+      if(k.includes('.')){const [v,a]=k.split('.');(e.rates[v]??={})[a]=a==='since'?tarihCoz(h):a==='rate'?sayiCoz(h):h;return;}
+      e[k]=k==='date'?tarihCoz(h):h;
+    });
+    if(Object.keys(otv).length)e.otv=otv;
+    for(const [v,r] of Object.entries(e.rates))if(!text(r.rate))delete e.rates[v];
+    if(!e.unit)delete e.unit;
+    return e;
+  });
+  return JSON.stringify({format:BACKUP_FORMAT,version:1,entries});
+}
