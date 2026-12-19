@@ -145,3 +145,25 @@ test('sigara (özel ÖTV) havuza kaydedilir; sepetten farklı adetle aynı kural
   const tek={...sigRow,quantity:'3',unit:'paket'};
   assert.throws(()=>fromKemt('X',tek,{...sigReq,exciseCount:'60',exciseRetail:'100'},calculateItem(tek,{...sigReq,directValue:'300',exciseCount:'60',exciseRetail:'100'},'İthalat')),/tam|bölün/);
 });
+
+test('Excel yedeği: xlsx yazılır, okunur ve aynı kayıtları (sigara dahil) geri yükler',async()=>{
+  const {exportRows,rowsToBackup,importBackup}=await import('../modules/tax-bank.js');
+  const {xlsxYaz,xlsxOku}=await import('../modules/xlsx-mini.js');
+  const a=memory(),b=memory();
+  storeRecipe(save(row,auto),a);
+  const sr={description:'Sigara',gtip:'2402.20.90.00.18',quantity:'10',unit:'paket'};
+  const sq={directValue:'500',useTariff:true,taxDate:'2026-12-19',standardImport:true,complete:true,exciseCount:'200',exciseRetail:'1000',taxes:{trt:{amount:'0'},culture:{amount:'0'}}};
+  storeRecipe(fromKemt('Sigara paket',sr,sq,calculateItem(sr,sq,'İthalat')),a);
+  const bytes=xlsxYaz(exportRows(a));
+  assert.deepEqual([...bytes.slice(0,2)],[0x50,0x4b]);
+  const rows=await xlsxOku(bytes);
+  assert.equal(rows[0][0],'Ürün adı');
+  assert.deepEqual(importBackup(rowsToBackup(rows),b),{added:2,skipped:0,total:2});
+  const geri=readBank(b);
+  assert.equal(geri[1].otv.psf,'100');
+  assert.equal(prepareCart([geri[1]],new Map([[geri[1].id,'2']]),'2026-12-19')[0].otvTotal,'139,29');
+  // Excel’in tarihi seri sayıya, oranı sayıya çevirmesi kabul edilir.
+  rows[1][2]='46372';rows[1][5]='2.7';
+  assert.equal(JSON.parse(rowsToBackup(rows)).entries[0].date,'2026-12-16');
+  assert.throws(()=>rowsToBackup([['a','b'],['1','2']]),/başlıklar/);
+});

@@ -1,4 +1,5 @@
-import { BACKUP_MAX_BYTES, exportBackup, importBackup, makeItem, readBank, removeRecipe, todayTR } from '../modules/tax-bank.js';
+import { BACKUP_MAX_BYTES, exportBackup, exportRows, importBackup, makeItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js';
+import { xlsxOku, xlsxYaz } from '../modules/xlsx-mini.js';
 import { asTl, cents } from './model.js';
 
 const keys=['gv','igv','otvTotal','kdv'];
@@ -129,10 +130,19 @@ export function mountCart(transfer) {
       backupStatus('Yedek indirmesi başlatıldı.');
     } catch(e){backupStatus(e.message);}
   };
+  const XLSX='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  $('bank-excel').onclick=()=>{
+    try {
+      const url=URL.createObjectURL(new Blob([xlsxYaz(exportRows(),'Ürün arşivi')],{type:XLSX}));
+      const a=node('a');a.href=url;a.download='saw-gumruk-urun-arsivi-'+todayTR()+'.xlsx';
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+      backupStatus('Excel yedeği indirildi. Açıp okuyabilir, aynı dosyayı “Yedeği geri yükle” ile geri yükleyebilirsin.');
+    } catch(e){backupStatus(e.message);}
+  };
   // Paylaşım menüsü (Web Share): dosya cihazın seçtiği uygulamaya (iCloud Drive, Google Drive, Dosyalar) gider; sawmua'ya gönderilmez.
   $('bank-share').onclick=async()=>{
     let file;
-    try {file=new File([exportBackup()],'saw-gumruk-urun-arsivi-'+todayTR()+'.json',{type:'application/json'});}
+    try {file=new File([xlsxYaz(exportRows(),'Ürün arşivi')],'saw-gumruk-urun-arsivi-'+todayTR()+'.xlsx',{type:XLSX});}
     catch(e){backupStatus(e.message);return;}
     if(!navigator.canShare?.({files:[file]})){$('bank-export').click();backupStatus('Bu tarayıcı paylaşım menüsünü desteklemiyor; yedek indirildi. Dosyayı Google Drive veya iCloud Drive klasörüne taşı.');return;}
     try {await navigator.share({files:[file],title:'sawmua ürün arşivi yedeği'});backupStatus('Yedek paylaşım menüsüne verildi. Kaydettiğin yeri seçtiysen tamamdır.');}
@@ -145,7 +155,8 @@ export function mountCart(transfer) {
       const file=fileInput.files?.[0];
       if(!file)return;
       if(file.size>BACKUP_MAX_BYTES)throw new Error('Yedek dosyası en fazla 512 KB olabilir.');
-      const result=importBackup(await file.text());
+      const excel=/\.xlsx$/i.test(file.name)||file.type===XLSX;
+      const result=importBackup(excel?rowsToBackup(await xlsxOku(new Uint8Array(await file.arrayBuffer()))):await file.text());
       refresh();
       backupStatus(result.added+' yeni ürün eklendi. '+result.skipped+' mevcut veya tekrarlı kayıt atlandı. Mevcut kayıtlar değiştirilmedi.');
     } catch(e){backupStatus(e.message);}

@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · Havuz yedeği Excel olarak
+- Kayıtlı ürünler “Excel olarak indir” ile .xlsx dosyasına yazılıyor: her ürün bir satır; ad, GTİP, tarih, birim, birim kıymet, oranlar, kaynaklar ve özel ÖTV alanları ayrı sütunlarda. Aynı Excel dosyası “Yedeği geri yükle” ile geri yüklenebiliyor; Excel'in tarihi ve oranı sayıya çevirmesi sorun değil.
+- “Buluta kaydet” artık Excel dosyasını paylaşıyor. JSON yedeği yalnız geri yükleme içindir; Windows onu Acrobat gibi bir programla açmaya çalışırsa hata verir, dosya bozuk değildir (ekranda yazıyor).
+- Excel dosyası dış kütüphane olmadan yazılıp okunuyor (`modules/xlsx-mini.js`).
+
 ## 20.12.2026 · KEMT: maktu ÖTV biriminin adı
 - “Maktu ambalaj sayısı (ör. paket)” alanı “Maktu vergi birimi sayısı” oldu. Maktu ÖTV, ambalajın gerçek büyüklüğüne bakılmadan 20 adet sigara veya 50 gram tütün başına alınır; farklı gramajlı ambalajda tutar oranlanır (ÖTV Kanunu m.12/2-b). 1 kg'lık tek paket nargile tütünü 20 birimdir. Hesap değişmedi, yalnız adlandırma düzeltildi.
 
