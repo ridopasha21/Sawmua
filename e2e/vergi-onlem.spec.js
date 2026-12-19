@@ -13,13 +13,14 @@ test('GTİP araştırması: dört verginin altında diğer yükümlülükler ve 
   await expect(o.locator('.onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Damping ve telafi edici vergi' }) }).getByRole('link')).toHaveAttribute('href', /ticaret\.gov\.tr/);
 });
 
-test('GTİP kartı: ayrı bölümü olan satırlar tekrar edilmez', async ({ page }) => {
+test('GTİP kartı: sağ üstte vergiler, sağ altta belgeler ve önlemler; satırlar tekrar edilmez', async ({ page }) => {
   await page.goto('/kart/?gtip=851632000019');
-  const o = page.locator('#onlemler');
-  await expect(o.locator('.onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Korunma önlemi' }) })).toBeVisible();
-  const basliklar = o.locator('.onlem-bas strong');
-  await expect(basliklar).toHaveText(['TRT bandrol ücreti', 'KKDF', 'Damping ve telafi edici vergi', 'Korunma önlemi (ek gümrük vergisi)', 'İhtisas gümrüğü',
-    'Ürün güvenliği ve denetimi', 'Tarife kontenjanı ve kota', 'Kullanılmış veya yenileştirilmiş eşya']);
+  const metin = kap => page.locator(kap + ' .onlem-bas strong');
+  await expect(metin('#onlemler')).toHaveText(['Damping ve telafi edici vergi', 'Korunma önlemi (ek gümrük vergisi)', 'Tarife kontenjanı ve kota']);
+  await expect(metin('#diger-vergiler')).toHaveText(['TRT bandrol ücreti', 'KKDF']);
+  await expect(metin('#belgeler')).toHaveText(['Ürün güvenliği ve denetimi', 'İhtisas gümrüğü', 'Kullanılmış veya yenileştirilmiş eşya']);
+  await expect(page.locator('.panel-vergi #vergiler')).toBeVisible();
+  await expect(page.locator('.panel-belge #gozetim')).toBeVisible();
 });
 
 test('GTİP araştırması: televizyonda TRT bandrol oranları listeden gelir', async ({ page }) => {
@@ -65,12 +66,12 @@ test('GTİP kartı: tarım kontenjanı menşeye göre, dipnotuyla', async ({ pag
 
 test('GTİP kartı: ürün güvenliği tebliğ, ek ve sıra ile; dökme alkol ithal yasağı', async ({ page }) => {
   await page.goto('/kart/?gtip=851632000011');
-  const u = page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
+  const u = page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
   await expect(u).toContainText('Var');
   await expect(u).toContainText('2026/9');
   await expect(u).toContainText('sıra 177');
   await page.goto('/kart/?gtip=220830300000');
-  const a = page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
+  const a = page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
   await expect(a).toContainText('ithali yasak');
   await expect(a).toContainText('dökme');
 });
@@ -85,7 +86,7 @@ test('GTİP kartı: sanayi ürünü tarife kontenjanı menşeden bağımsız gö
 
 test('GTİP kartı: kullanılmış eşya Ek-1 satırı yaş ve birim kıymetle', async ({ page }) => {
   await page.goto('/kart/?gtip=843352000012');
-  const k = page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Kullanılmış veya yenileştirilmiş eşya' }) });
+  const k = page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Kullanılmış veya yenileştirilmiş eşya' }) });
   await expect(k).toContainText('0970');
   await expect(k).toContainText('en çok 10 yıl');
 });

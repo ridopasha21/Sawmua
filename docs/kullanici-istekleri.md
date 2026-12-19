@@ -89,6 +89,9 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Seçimleri: diğer sayfalar menüden kalkar ama silinmez; araştırmada tek arama kutusu.
   - Uygulama: menüde yalnız Araştırma (`kart/`) ve KEMT. Araştırmada kod, eşya adı ve mevzuat aynı kutuda; sonuçlar türüne göre ayrı başlıkta. mevzuat.net'ten yalnız işleyiş bakımından esinlenildi (telif kuralı).
 
+- **Araştırma düzeni** (19.12.2026): Proje sahibi Araştırma'nın üç alanlı olmasını istedi: solda tarife ağacı, sağ üstte menşeye göre vergiler ve diğer yükümlülükler, sağ altta gerekli belgeler ve önlemler.
+  - Uygulama: `kart/index.html` iki panel (`.panel-vergi`, `.panel-belge`); `vergiOnlemCiz` bölüm ve sıra seçeneğiyle üç kaba ayrı çiziliyor. Düzen proje sahibinin tarifinden yapıldı; ticari sitenin tasarımına bakılmadı (telif kuralı).
+
 - **GTİP Saptırması Avcısı** (19.12.2026): Üçüncü ana bölüm. Proje sahibinin sözleriyle: sistem, sırf daha yüksek vergili bir GTİP bulundu diye saptırma iddiasında bulunmayacak; önce doğru sınıflandırmayı araştıracak, sonra olası vergi veya belge avantajını gösterecek. En değerli kısım muayene kontrol önerisi: kodun neden farklı olabileceği, hangi teknik özelliğin belirleyici olduğu ve memurun neyi kontrol etmesi gerektiği.
   - Kurallar: sistemde olmayan GTİP veya emsal üretilmez; hassas bilgi açıklamadan harici yapay zekâ servisine gönderilmez; çalışmayan özellik çalışıyor gibi gösterilmez; açık onay olmadan main'e birleştirilmez.
   - Uygulama: `avci/` sayfası ve `modules/avci.js` (dal `saptirma-avcisi`, PR açık, onay bekliyor). Bu istekle “yalnız iki çalışma yeri” kuralı üçe çıktı.

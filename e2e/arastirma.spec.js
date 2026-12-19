@@ -38,20 +38,20 @@ test('Araştırma: tarife saptırması riski katlanmış; açınca iki yönlü l
   await kap.locator('summary').click();
   await expect(page.locator('#saptirma h3')).toHaveText(['Bu eşya şu kodlara saptırılabilir', 'Bu kod beyan edildiyse eşya aslında şu olabilir'], { timeout: 15000 });
   await expect(page.locator('#saptirma .saptirma-liste').first()).toContainText('8516.90');
-  await expect(page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'İhtisas gümrüğü' }) })).toContainText('Bilgi');
+  await expect(page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'İhtisas gümrüğü' }) })).toContainText('Bilgi');
   await page.goto('/kart/?gtip=220830300000');
-  await expect(page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'İhtisas gümrüğü' }) })).toContainText('Alkollü içkiler');
+  await expect(page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'İhtisas gümrüğü' }) })).toContainText('Alkollü içkiler');
 });
 
 test('Araştırma: menşeye göre vergiler tablosu ve seçilen menşe için İGV', async ({ page }) => {
   await page.goto('/kart/?gtip=640399930000');
-  await page.locator('#mense-kap > summary').click();
+  // Geniş ekranda “Bütün menşeler” tablosu açık gelir.
+  await expect(page.locator('#mense-kap')).toHaveAttribute('open', '');
   const t = page.locator('#mense-tablo table');
   await expect(t).toBeVisible();
   await expect(t.locator('tbody tr').first()).toContainText('%0');
   await expect(t).toContainText('Pakistan');
   await page.selectOption('#mense', 'Çin');
   await expect(page.locator('#vergiler')).toContainText('Menşe Çin: İGV %40');
-  await page.locator('#mense-kap > summary').click();
   await expect(page.locator('#mense-tablo tr.secili')).toContainText('%40');
 });
