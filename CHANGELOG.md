@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · Havuz: birden çok yedeği birleştirme
+- “Yedeği geri yükle veya birleştir” birden çok dosyayı (Excel veya JSON) tek seferde kabul ediyor; hepsi bu tarayıcıdaki arşivde birleşir, sonra “Excel olarak indir” ile ortak dosya alınır.
+- Aynı ad ve tarihte farklı kıymet veya oranlı kayıt sessizce seçilmez: mevcut kayıt korunur, çakışanlar adıyla listelenir. Okunamayan dosya diğerlerini durdurmaz.
+
 ## 20.12.2026 · Havuz yedeği Excel olarak
 - Kayıtlı ürünler “Excel olarak indir” ile .xlsx dosyasına yazılıyor: her ürün bir satır; ad, GTİP, tarih, birim, birim kıymet, oranlar, kaynaklar ve özel ÖTV alanları ayrı sütunlarda. Aynı Excel dosyası “Yedeği geri yükle” ile geri yüklenebiliyor; Excel'in tarihi ve oranı sayıya çevirmesi sorun değil.
 - “Buluta kaydet” artık Excel dosyasını paylaşıyor. JSON yedeği yalnız geri yükleme içindir; Windows onu Acrobat gibi bir programla açmaya çalışırsa hata verir, dosya bozuk değildir (ekranda yazıyor).

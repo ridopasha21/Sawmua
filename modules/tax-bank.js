@@ -232,16 +232,18 @@ export function importBackup(raw,storage=localStorage){
   if(parsed?.format!==BACKUP_FORMAT||parsed.version!==1)throw new Error('Bu dosya sawmua ürün arşivi yedeği değil veya sürümü desteklenmiyor.');
   const imported=validateBackupEntries(parsed.entries);
   const current=readBank(storage);
-  const seen=new Set(current.map(backupKey));
-  const fresh=[];
+  const seen=new Map(current.map(r=>[backupKey(r),r]));
+  const fresh=[], conflicts=[];
+  // Aynı ad ve tarihte farklı kıymet veya oran: mevcut kayıt korunur, çakışma adıyla bildirilir (birleştirmede sessizce seçilmez).
+  const icerik=r=>JSON.stringify([r.gtip,r.unitValue,r.unit??'adet',Object.fromEntries(applicable.map(([,k])=>[k,r.rates?.[k]?.rate??''])),r.otv??null]);
   for(const recipe of imported){
-    const key=backupKey(recipe);
-    if(seen.has(key))continue;
-    seen.add(key);fresh.push({...recipe,id:crypto.randomUUID()});
+    const key=backupKey(recipe), eski=seen.get(key);
+    if(eski){if(icerik(eski)!==icerik(recipe))conflicts.push(recipe.name+' ('+recipe.date.split('-').reverse().join('.')+')');continue;}
+    seen.set(key,recipe);fresh.push({...recipe,id:crypto.randomUUID()});
   }
   if(current.length+fresh.length>LIMIT)throw new Error('Arşiv sınırı '+LIMIT+' ürün. Hiçbir kayıt değiştirilmedi.');
   if(fresh.length)storage.setItem(KEY,JSON.stringify([...current,...fresh]));
-  return {added:fresh.length,skipped:imported.length-fresh.length,total:current.length+fresh.length};
+  return {added:fresh.length,skipped:imported.length-fresh.length,total:current.length+fresh.length,conflicts};
 }
 
 // Excel (xlsx) yedeği: aynı alanlar sütun sütun. Geri yüklemede JSON yedeğiyle aynı doğrulamadan geçer.

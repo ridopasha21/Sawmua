@@ -33,10 +33,10 @@ test('yedek aktarımı kayıtları korur, aynı ürünü tekrar eklemez ve sepet
  storeRecipe(p,a);storeRecipe(q,a);storeRecipe({...p,unitValue:'900,00'},b);
  const backup=exportBackup(a);
  assert.equal(/"_savedCalc"|"cart"|"id"/.test(backup),false);
- assert.deepEqual(importBackup(backup,b),{added:1,skipped:1,total:2});
+ assert.deepEqual(importBackup(backup,b),{added:1,skipped:1,total:2,conflicts:['Dyson Airwrap (15.12.2026)']});
  assert.equal(readBank(b)[0].unitValue,'900,00');
  assert.notEqual(readBank(b)[1].id,q.id);
- assert.deepEqual(importBackup(backup,b),{added:0,skipped:2,total:2});
+ assert.deepEqual(importBackup(backup,b),{added:0,skipped:2,total:2,conflicts:['Dyson Airwrap (15.12.2026)']});
  const tampered=JSON.parse(backup);
  tampered.entries[1].rates.kdv.rate='abc';
  assert.throws(()=>importBackup(JSON.stringify(tampered),b),/Vergi oranı geçersiz/);

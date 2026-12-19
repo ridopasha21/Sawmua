@@ -525,3 +525,7 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 ## 20 Aralık 2026 · Claude — KEMT havuzu Excel yedeği
 
 - Proje sahibi indirdiği JSON yedeğinin Acrobat'ta açılmadığını bildirdi ve Excel istedi. `modules/xlsx-mini.js`: sıkıştırmasız ZIP ile .xlsx yazar (bütün hücreler metin, Excel sayıları tarihe çevirmesin diye), okurken `DecompressionStream('deflate-raw')` kullanır. `modules/tax-bank.js` → `exportRows`, `rowsToBackup` (sonuç mevcut `importBackup` doğrulamasından geçer). `kemt/cart.js` ve `kemt/index.html`: “Excel olarak indir”, geri yükleme .xlsx ve .json kabul eder. Test: `tests/kemt-havuz.test.js` (+1).
+
+## 20 Aralık 2026 · Claude — havuz yedeklerini birleştirme
+
+- Proje sahibi, ekipteki herkesin yedeğini ortak bir klasörde birleştirip yeniden yüklemeyi sordu. `importBackup` artık çakışmaları (`conflicts`: aynı ad ve tarihte farklı kıymet, birim, oran veya özel ÖTV) döndürür; mevcut kayıt korunur. `kemt/cart.js` dosya seçici `multiple`; dosya başına hata toplanır. Testler güncellendi (260 birim). Ortak klasörün yeri ve kurum bilgi güvenliği kuralları proje sahibinin kurumuna aittir; site hiçbir sunucuya dosya göndermez.
