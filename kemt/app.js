@@ -598,7 +598,7 @@ function otomatikAlanlar(code,date,matches,importing){
   };
   const secili=ozel.length>1?ozel.find(x=>form.dataset.ozelSecim===d+':'+x.secim):null;
   const tek=ozel.length===1?ozel[0]:secili;
-  if(tek&&ozelYaz(tek))not.push('Özel ÖTV (III sayılı liste '+tek.gtip+(secili?', '+tek.ad:'')+'): '+ucuncuListeMetni(tek)+' kayıttan dolduruldu'+(tek.maktu?'; maktu tutar '+maktuTabani(tek)+' '+tek.maktuBirim+' başına, ambalaj sayısı miktardan hesaplanır':'')+'.');
+  if(tek&&ozelYaz(tek))not.push('Özel ÖTV (III sayılı liste '+tek.gtip+(secili?', '+tek.ad:'')+'): '+ucuncuListeMetni(tek)+' kayıttan dolduruldu'+(tek.maktu?'; maktu tutar '+maktuTabani(tek)+' '+tek.maktuBirim+' başına, birim sayısı miktardan hesaplanır; paketin kaç gram olduğu önemli değildir (ÖTV Kanunu m.12/2-b: farklı gramajda oranlanır)':'')+'.');
   if(ozel.length>1){
     const kap=$('calc-ozel-guide');
     kap.append(tag('p','Özel ÖTV: bu kod III sayılı listede birden çok satırda. Eşyaya uyanı seç:'));

@@ -517,3 +517,7 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **İstek:** Proje sahibi KEMT'te sigarayı hesapladı ama kalem havuza kaydolmadı. Neden: `fromKemt` alkol ve tütünü (24, 22 ile başlayan GTİP) bilerek reddediyordu, çünkü havuz yalnız dört nispi oran saklıyordu.
 - **Değişiklik (`kemt/` dosyalarına dokunuldu):** `modules/tax-bank.js` → havuz kaydına isteğe bağlı `unit` ve `otv` ({yol: sigara|ozel, oran, asgari, birim, maktu, olcu, litre, derece, maktuBirim, psf, kaynak, yururluk}; ölçüler bir birim eşya başına) eklendi. `makeItem` bunu KEMT'in “Özel ÖTV” yoluna çevirip `calculateItem` ile yeniden hesaplar; `fromKemt` kaydı yeniden üretip tutarlar aynı değilse reddeder (eski kural korunuyor). `kemt/app.js` havuzdan doldururken sigara adedi, perakende fiyat, gram ve litreyi miktarla çarpar. `kemt/cart.js` birim adı ve “Buluta kaydet” (Web Share, dosya yalnız cihazın seçtiği uygulamaya gider).
 - **Test:** `tests/kemt-havuz.test.js` (+1: 200 adet 696,46 TL; 400 adet 1.392,93 TL; 1 paket 69,65 TL; tam bölünmeyen PSF reddi). 259 birim, 42 tarayıcı testi geçiyor.
+
+## 20 Aralık 2026 · Claude — KEMT maktu birim etiketi
+
+- Proje sahibi 1 kg'lık tek paket nargile tütününde KEMT'in “20 paket” gösterdiğini sordu. Hesap doğru: maktu tutar 50 gram başına (4760 m.12/2-b, birim ambalaj farklıysa oranlanır), 1000 g = 20 birim. `kemt/index.html`, `kemt/app.js`, `kemt/calculate.js`'te “ambalaj/paket” ifadesi “maktu vergi birimi” olarak değişti; hesap aynı.

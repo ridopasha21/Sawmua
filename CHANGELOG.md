@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · KEMT: maktu ÖTV biriminin adı
+- “Maktu ambalaj sayısı (ör. paket)” alanı “Maktu vergi birimi sayısı” oldu. Maktu ÖTV, ambalajın gerçek büyüklüğüne bakılmadan 20 adet sigara veya 50 gram tütün başına alınır; farklı gramajlı ambalajda tutar oranlanır (ÖTV Kanunu m.12/2-b). 1 kg'lık tek paket nargile tütünü 20 birimdir. Hesap değişmedi, yalnız adlandırma düzeltildi.
+
 ## 20.12.2026 · Havuz: sigara ve III sayılı liste ürünleri; yedeği buluta kaydet
 - KEMT'te sigara yardımcısıyla veya “Özel ÖTV” (III sayılı liste) ile hesaplanan kalemler artık havuza kaydediliyor. Kayıt; GV, İGV ve KDV oranlarını, ÖTV'nin nispi oranını, asgari maktu ve maktu tutarını, kaynağını ve yürürlüğünü, ayrıca bir birim eşya (adet, paket, karton, şişe) başına sigara adedini, gramı, litreyi ve perakende satış fiyatını saklar. Sepetten farklı miktarla eklenince ÖTV aynı kuralla yeniden hesaplanır: max(nispi, asgari maktu) + maktu.
 - Birim başına değer tam bölünmüyorsa (ör. 3 pakete 100 TL perakende fiyat) kayıt yapılmaz; havuz yaklaşık tutar üretmez. Elle girilmiş özel ÖTV matrahı ve bira ÖTV'si henüz havuzda saklanmıyor.
