@@ -46,6 +46,9 @@ export const RESMI = Object.freeze({
   tara: { ad: 'TARA · Türk Gümrük Tarifesi', url: 'https://uygulama.gtb.gov.tr/Tara/TarifeBasitArama' },
 });
 
+// KKDF (vadeli ithalat): 2011/2304 sayılı BKK m.4 · %6. Sonraki kararlar (4091, 6657, 10094, 11205, 12027) ithalat oranını değiştirmedi; kontrol 19.12.2026.
+export const KKDF = Object.freeze({ oran: '6', dayanak: '2011/2304 sayılı BKK m.4', url: 'https://www.resmigazete.gov.tr/eskiler/2011/10/20111013-1-1.htm', kontrol: '2026-12-19' });
+
 const ISLENMEDI = 'Bu sitede henüz işlenmedi; resmî listeden kontrol et.';
 
 /**
@@ -66,8 +69,10 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
           : { durum: gv ? 'yok' : 'bilgi', metin: gv ? 'Diğer Ülkeler sütununda Ek Mali Yükümlülük yok.' : 'GV kaydı olmadığı için kontrol edilemedi.' }),
       kaynak: gv ? { ad: gv.authority, url: gv.source } : null },
     trtSatiri(d),
-    { bolum: 'vergi', id: 'kkdf', ad: 'KKDF', durum: 'bilgi',
-      metin: 'Kaynak Kullanımını Destekleme Fonu GTİP’e değil ödeme şekline bağlıdır (ör. vadeli ithalat); GTİP’ten belirlenmez.' },
+    { bolum: 'vergi', id: 'kkdf', ad: 'KKDF', durum: 'bilgi', oran: KKDF.oran,
+      metin: 'Kabul kredili, vadeli akreditif veya mal mukabili ödemeyle yapılan ithalatta %' + KKDF.oran + ' (' + KKDF.dayanak + '). ' +
+        'GTİP’e değil ödeme şekline bağlıdır; beyannamedeki ödeme şekline bak. Bu üç ödeme şekli dışında bu oran uygulanmaz.',
+      kaynak: { ad: 'Resmî Gazete 13.10.2011 · 2011/2304 sayılı BKK m.4', url: KKDF.url } },
   ];
   const kos = kosullu ? kosulluUyarilar(kosullu, d) : null;
   const liste = ad => (kos ?? []).filter(u => u.liste === ad);
@@ -125,7 +130,8 @@ const el = (tag, text = '', cls = '') => { const n = document.createElement(tag)
 function satirCiz(s) {
   const li = el('li', '', 'onlem-satir onlem-' + s.durum);
   const bas = el('p', '', 'onlem-bas');
-  bas.append(el('strong', s.ad), el('span', DURUMLAR[s.durum], 'onlem-durum'));
+  // Ödeme şekline bağlı oran (KKDF) durum yerine oranıyla gösterilir.
+  bas.append(el('strong', s.ad), el('span', s.oran ? '%' + s.oran.replace('.', ',') + ' · vadeli ithalatta' : DURUMLAR[s.durum], 'onlem-durum'));
   li.append(bas, el('p', s.metin, 'onlem-metin'));
   if (s.liste?.length) { const ul = el('ul', '', 'onlem-alt'); for (const x of s.liste) ul.append(el('li', x)); li.append(ul); }
   if (s.kaynak?.url) {
