@@ -150,15 +150,24 @@ export function mountCart(transfer) {
   };
   const fileInput=$('bank-file');
   $('bank-import').onclick=()=>fileInput.click();
+  // Birden çok yedek (ör. ekip arkadaşlarının Excel dosyaları) tek seferde seçilebilir; hepsi bu arşivde birleşir.
   fileInput.onchange=async()=>{
     try{
-      const file=fileInput.files?.[0];
-      if(!file)return;
-      if(file.size>BACKUP_MAX_BYTES)throw new Error('Yedek dosyası en fazla 512 KB olabilir.');
-      const excel=/\.xlsx$/i.test(file.name)||file.type===XLSX;
-      const result=importBackup(excel?rowsToBackup(await xlsxOku(new Uint8Array(await file.arrayBuffer()))):await file.text());
+      const files=[...(fileInput.files??[])];
+      if(!files.length)return;
+      let added=0,skipped=0;const conflicts=[],hatalar=[];
+      for(const file of files){
+        try{
+          if(file.size>BACKUP_MAX_BYTES)throw new Error('en fazla 512 KB olabilir');
+          const excel=/\.xlsx$/i.test(file.name)||file.type===XLSX;
+          const r=importBackup(excel?rowsToBackup(await xlsxOku(new Uint8Array(await file.arrayBuffer()))):await file.text());
+          added+=r.added;skipped+=r.skipped;conflicts.push(...r.conflicts);
+        }catch(e){hatalar.push(file.name+': '+e.message);}
+      }
       refresh();
-      backupStatus(result.added+' yeni ürün eklendi. '+result.skipped+' mevcut veya tekrarlı kayıt atlandı. Mevcut kayıtlar değiştirilmedi.');
+      backupStatus([(files.length>1?files.length+' dosya okundu. ':'')+added+' yeni ürün eklendi. '+skipped+' mevcut veya tekrarlı kayıt atlandı. Mevcut kayıtlar değiştirilmedi.',
+        conflicts.length?'Aynı ad ve tarihte farklı kıymet veya oranlı kayıt (mevcut olan korundu): '+conflicts.join(', ')+'.':'',
+        hatalar.length?'Okunamayan: '+hatalar.join(' · '):''].filter(Boolean).join(' '));
     } catch(e){backupStatus(e.message);}
     finally{fileInput.value='';}
   };

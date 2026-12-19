@@ -158,7 +158,7 @@ test('Excel yedeği: xlsx yazılır, okunur ve aynı kayıtları (sigara dahil) 
   assert.deepEqual([...bytes.slice(0,2)],[0x50,0x4b]);
   const rows=await xlsxOku(bytes);
   assert.equal(rows[0][0],'Ürün adı');
-  assert.deepEqual(importBackup(rowsToBackup(rows),b),{added:2,skipped:0,total:2});
+  assert.deepEqual(importBackup(rowsToBackup(rows),b),{added:2,skipped:0,total:2,conflicts:[]});
   const geri=readBank(b);
   assert.equal(geri[1].otv.psf,'100');
   assert.equal(prepareCart([geri[1]],new Map([[geri[1].id,'2']]),'2026-12-19')[0].otvTotal,'139,29');
