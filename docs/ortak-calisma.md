@@ -529,3 +529,12 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 ## 20 Aralık 2026 · Claude — havuz yedeklerini birleştirme
 
 - Proje sahibi, ekipteki herkesin yedeğini ortak bir klasörde birleştirip yeniden yüklemeyi sordu. `importBackup` artık çakışmaları (`conflicts`: aynı ad ve tarihte farklı kıymet, birim, oran veya özel ÖTV) döndürür; mevcut kayıt korunur. `kemt/cart.js` dosya seçici `multiple`; dosya başına hata toplanır. Testler güncellendi (260 birim). Ortak klasörün yeri ve kurum bilgi güvenliği kuralları proje sahibinin kurumuna aittir; site hiçbir sunucuya dosya göndermez.
+
+## 20 Aralık 2026 · Claude — Yolcu Muayenesi modülü
+
+- **Kaynaklar** (`scripts/veri/yolcu/`, indirme 20.12.2026): GK m.48, 164, 167, 177, 235 (mevzuat.gov.tr); 5607 m.2–16, 19–20; 2009/15481 m.58–64, 112 (m.62/1 7.1.2026 değişikliğiyle); GY m.79–80, 169, 175–179, 434; 32 sayılı Karar m.7; 2014/2 Genelge (taranmış PDF, tesseract ile okundu) ve EK-1, EK-2; Bakanlık Yolcu Muafiyetleri SSS (3.3.2026), Gümrük Muhafaza SSS (22.3.2023) ve 27.6.2026 açıklaması. Ek-9 listesinin güncel metni SSS sayfasından (Karar metninde ek yok).
+- **Veri:** `data/yolcu/mevzuat.js` (katmanlar: kanun, düzenleyici, genelge = idare içi, açıklayıcı; `CELISKILER`; `TERK`), `esya.js` (Ek-9 satırları, eşya grupları ve göstergeleri, sınırlar, tek ve maktu oranlar, yıllık tutarlar yalnız 2026), `sss.js` (121), `olaylar.js` (42 olay, 8 test).
+- **Motor:** `modules/yolcu.js` → `ek9Degerlendir`, `hediyelikHesap`, `ticariMahiyet`, `islemKarari` (Genelge EK-1/EK-2), `SENARYOLAR`/`adliDegerlendirme` (A–F), `ithalatVergileri`, `ikiKat`, `terkRehberi`, `ara`, `kaynakDenetimi`. Vergi oranları `modules/gtip-karti.js → vergiOzeti` ve `otvKarari` ile Araştırma kayıtlarından.
+- **Açık noktalar:** nargile tütününün Ek-9 satırı, e-sigaranın yolcu beraberi statüsü, Cumhuriyet altınının statüsü, kozmetik setlerinin sayımı, hurma-zemzem miktarı, IMEI 120 gün süresi, külçe altında 5 kg imkânını kaldıran tebliğin metni: resmî kaynaktan doğrulanmadı, cevaplarda öyle yazıyor. Yargı kararları işlenmedi. Nakit kontrolleri kapsam dışı bırakıldı (yalnız ayrım).
+- **Testler:** `tests/yolcu.test.js` (26), `e2e/yolcu.spec.js`. 286 birim, 43 tarayıcı testi geçiyor; telefon ve masaüstü, açık ve koyu temada taşma ve konsol hatası yok.
+- `kemt/index.html` ve diğer sayfalara yalnız menü bağlantısı eklendi; KEMT hesabına dokunulmadı.

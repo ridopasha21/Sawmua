@@ -1,0 +1,24 @@
+/* Yolcu muayenesi: Taşıt modülünün bileşenlerini (tasit/style.css) kullanır; burada yalnız ekler var. */
+.yolcu-page{--genelge:#5d6b2f}
+:root[data-theme=dark] .yolcu-page{--genelge:#c9d58c}
+.katman-genelge{width:92%;border:2px solid var(--genelge);background:transparent;color:var(--genelge);margin-top:6px}
+.ref-genelge{border:1px solid var(--genelge);color:var(--genelge)}
+.esya{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--sub);min-width:0}
+.esya legend{font-weight:700;color:var(--muted);padding:0 6px}
+.esya .sil{margin-top:8px;min-height:32px;font-size:.82rem}
+.yolcu-gosterge>summary{cursor:pointer;font-weight:700;padding:6px 0}
+.yolcu-gosterge[open]>summary{margin-bottom:8px}
+.secenekler{padding-left:20px}
+.secenekler>li{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);list-style-position:inside}
+.secenekler>li p{margin:4px 0}
+.hukum{margin:8px 0;padding:10px 14px;border-left:4px solid var(--gold-fill);background:var(--sub);border-radius:8px;max-width:80ch}
+.celiski{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.vergi-tablo{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px;font-variant-numeric:tabular-nums}
+.vergi-tablo th,.vergi-tablo td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right}
+.vergi-tablo th:first-child,.vergi-tablo td:first-child{text-align:left}
+.vergi-tablo .toplam td{font-weight:780}
+#v-sonuc{overflow-x:auto}
+.yolcu-rapor table{width:100%;border-collapse:collapse;font-size:10pt}
+.yolcu-rapor th,.yolcu-rapor td{border:1px solid #999;padding:3px 5px;text-align:left}
+.yolcu-rapor h2{font-size:12pt;margin:10px 0 4px}
+@media(max-width:520px){.vergi-tablo{font-size:.78rem}.vergi-tablo th,.vergi-tablo td{padding:5px 4px}}

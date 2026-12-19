@@ -7,7 +7,7 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 - **sawmua**: gümrük muayene memurları için bağımsız test, hesaplama ve eğitim aracı. Proje sahibi bir muayene memuru; Türkçe yazar, çoğu zaman telefondan.
 - Canlı site: https://ridopasha21.github.io/Sawmua/ (GitHub Pages, **main = canlı**). Durağan site, ES modülleri, derleme yok.
 - Hedef (18.12.2026): Memur işini yaparken başka siteye ihtiyaç duymasın. GTİP kartı tek masa: bir kod girilince o koda ait her şey aynı ekranda.
-- **Dört çalışma yeri (19.12.2026):** Araştırma (`kart/`; GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı), KEMT varakası, GTİP Saptırması Avcısı (`avci/`, motor `modules/avci.js`) ve Yabancı Plakalı Taşıtlar (`tasit/`, motor `modules/tasit.js`, veri `data/tasit/`). Avcı ve Taşıt proje sahibinin açık onayı olmadan main'e birleştirilmez. Diğer sayfalar menüde yok ama silinmedi. Yeni özellik bu dört yerden birine girer; menüye yeni sayfa eklenmez. Yeni bilgi Araştırma'da iç içe değil, ayrı ve gerekirse katlanmış bölüm olarak durur.
+- **Beş çalışma yeri (20.12.2026):** Araştırma (`kart/`; GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı), KEMT varakası, GTİP Saptırması Avcısı (`avci/`, motor `modules/avci.js`), Yabancı Plakalı Taşıtlar (`tasit/`, motor `modules/tasit.js`, veri `data/tasit/`) ve Yolcu Muayenesi (`yolcu/`, motor `modules/yolcu.js`, veri `data/yolcu/`; arayüz `tasit/style.css` bileşenlerini kullanır). Avcı ve Taşıt proje sahibinin açık onayıyla birleştirildi; Yolcu için proje sahibi “onayımı beklemeden yap” dedi (20.12.2026). Yeni bir ana bölüm yine açık istekle eklenir. Diğer sayfalar menüde yok ama silinmedi. Yeni özellik bu beş yerden birine girer; menüye yeni sayfa eklenmez. Yeni bilgi Araştırma'da iç içe değil, ayrı ve gerekirse katlanmış bölüm olarak durur.
 - İki yardımcı var: Claude ve Maviş (ChatGPT). Ortak not defteri `docs/ortak-calisma.md`.
 
 ## Proje sahibinin kuralları (değişmez)
@@ -41,6 +41,7 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
   sleep 9; gh api -X PUT repos/ridopasha21/Sawmua/pulls/$N/merge -f merge_method=squash -f sha=$(git rev-parse HEAD) -f commit_title="… (#$N)" --jq .merged
   ```
   Hemen birleştirince “Base branch was modified” gelirse biraz bekleyip yeniden dene.
+- main dalında “ilerii” kural seti açık (20.12.2026): silme ve force-push yasak; PR şartı yok.
 - Mobil (iPhone 13) ve masaüstü, açık ve koyu temada ekran görüntüsüyle kontrol; yatay taşma ve konsol hatası olmamalı.
 - Renk ve tasarım belirteçleri `panel.css` içinde (göz yormayan petrol tonları).
 
