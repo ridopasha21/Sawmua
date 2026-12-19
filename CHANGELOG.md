@@ -1,5 +1,14 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · Yolcu Muayenesi ve Gümrük İşlem Rehberi
+- Beşinci çalışma yeri `yolcu/`. Dokuz sekme: Hangi İşlemi Yapmalıyım?, Ticari mi Kişisel mi?, 235/3 Rehberi, 5607 Rehberi, Terk ve Ambar, Vergi Hesabı, Bilgi Bankası, Örnek Olaylar, Mevzuat.
+- **Karar ağacı** (2014/2 Genelge EK-1 ve EK-2): yolcu ve eşya bilgileri (hiçbiri zorunlu değil) → hat ve beyan → yasak veya izin → muafiyet (Ek-9 miktarları, 430/150 Avro, kara kapısında ayda 10 kullanım, transit) → ticari mahiyet → gündeme gelen işlemler: muafiyet, tek ve maktu vergi, ithalat rejimi, 235/3, 235/1, 5607 değerlendirmesi, ambar, iade, gönüllü terk, terk edilmiş sayılma, özel mevzuat, ek inceleme. Birden çok olasılık birlikte ve gerekçeleriyle gösterilir; adli işlem otomatik hüküm olarak sunulmaz.
+- **Ticari mahiyet:** sabit adet eşiği yok; lehe ve aleyhe göstergeler, kontrol edilecekler ve sonraki işlem. Yüksek kıymet ve orijinal ambalaj tek başına kanıt sayılmaz; Ek-9 aşımı tek başına tereddüt doğurmaz.
+- **Vergi:** tek ve maktu vergi (Karar m.62/1, 7.1.2026: AB %30, diğer %60, (IV) liste ilave %20; muafiyet farklı oranlı eşyada yolcu lehine düşülür ve not edilir), normal ithalat vergileri (GTİP'ten doğrulanmış oranlar; bilinmeyen oran sıfır sayılmaz) ve 235/3 iki kat (dört vergi; yalnız GV + İGV bilgi olarak).
+- **Terk:** gönüllü terk (GK 164, GY 434), terk edilmiş sayılma (235/3, Genelge m.5), ambar (GK 48/2, GY 79–80) ve el koyma (5607) ayrı.
+- 121 soruluk bilgi bankası (kısa cevap → dayanak → istisna → memurun işlemi → örnek), 42 örnek olay ve 8 soruluk test, yazdırılabilir değerlendirme raporu ve kontrol listeleri (resmî tutanak değildir). Kaynaklar arası çelişkiler (ör. Muhafaza SSS'deki eski %18/%20 oranları) ayrıca gösteriliyor.
+- Menüye beşinci bağlantı eklendi.
+
 ## 20.12.2026 · Havuz: birden çok yedeği birleştirme
 - “Yedeği geri yükle veya birleştir” birden çok dosyayı (Excel veya JSON) tek seferde kabul ediyor; hepsi bu tarayıcıdaki arşivde birleşir, sonra “Excel olarak indir” ile ortak dosya alınır.
 - Aynı ad ve tarihte farklı kıymet veya oranlı kayıt sessizce seçilmez: mevcut kayıt korunur, çakışanlar adıyla listelenir. Okunamayan dosya diğerlerini durdurmaz.

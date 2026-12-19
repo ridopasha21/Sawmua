@@ -70,7 +70,7 @@ small{font-size:.8rem}
 .tool-card p{color:var(--muted);font-size:.84rem}
 .tool-card strong{margin-top:auto;font-size:.82rem;color:var(--link)}
 .tool-index{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--sub);color:var(--gold);font:750 .75rem ui-monospace,monospace}
-@media(max-width:920px){.mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.mobile-nav a{font-size:.72rem;padding:9px 1px}}
+@media(max-width:920px){.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.mobile-nav a{font-size:.68rem;padding:9px 0}}
 @media(max-width:600px){.tool-deck{grid-template-columns:minmax(0,1fr)}.tool-card{min-height:0}}
 
 /* Gözetim (GTİP kartı ve GTİP araştırması) */

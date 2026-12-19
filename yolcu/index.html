@@ -1,0 +1,95 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yolcu Muayenesi · sawmua</title>
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="../tasit/style.css?v=tasit-1"><link rel="stylesheet" href="./style.css?v=yolcu-1"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=yolcu-1"></script></head><body class="tasit-page yolcu-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
+<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../kart/"><span class="nav-code">01</span> Araştırma</a><a class="nav-link" href="../kemt/"><span class="nav-code">02</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">03</span> Saptırma avcısı</a><a class="nav-link" href="../tasit/"><span class="nav-code">04</span> Yabancı plakalı taşıt</a><a class="nav-link" href="../yolcu/" aria-current="page"><span class="nav-code">05</span> Yolcu muayenesi</a></nav>
+<p class="sidebar-note">Değerlendirme bu cihazda yapılır; girilen bilgiler kaydedilmez ve gönderilmez. Yolcunun adını veya pasaport numarasını girmeyin.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a href="../">sawmua</a> / Yolcu muayenesi</p>
+<button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
+<header class="hero no-print"><p class="eyebrow">Yolcu beraberi eşya</p><h1>Yolcu Muayenesi ve Gümrük İşlem Rehberi</h1>
+<p class="muted">Eşya ve yolcunun durumuna göre hangi hukuki işlemin gündeme geldiğini, nedenini ve dayanağını gösterir: muafiyet, tek ve maktu vergi, 235/3, 235/1, 5607, ambar ve terk. Sonuçlar idari karar veya adli hüküm değildir; yetkili personelin değerlendirmesine sunulan hukuki olasılıklardır.</p>
+<p class="tasit-kontrol" id="kontrol"></p></header>
+
+<div class="tasit-sekmeler no-print" role="tablist" aria-label="Bölümler">
+  <button role="tab" id="t-islem" aria-controls="islem" aria-selected="true">Hangi İşlemi Yapmalıyım?</button>
+  <button role="tab" id="t-ticari" aria-controls="ticari" aria-selected="false">Ticari mi, Kişisel mi?</button>
+  <button role="tab" id="t-g2353" aria-controls="g2353" aria-selected="false">235/3 Rehberi</button>
+  <button role="tab" id="t-k5607" aria-controls="k5607" aria-selected="false">5607 Rehberi</button>
+  <button role="tab" id="t-terk" aria-controls="terk" aria-selected="false">Terk ve Ambar</button>
+  <button role="tab" id="t-vergi" aria-controls="vergi" aria-selected="false">Vergi Hesabı</button>
+  <button role="tab" id="t-sss" aria-controls="sss" aria-selected="false">Bilgi Bankası</button>
+  <button role="tab" id="t-olaylar" aria-controls="olaylar" aria-selected="false">Örnek Olaylar</button>
+  <button role="tab" id="t-mevzuat" aria-controls="mevzuat" aria-selected="false">Mevzuat</button>
+</div>
+
+<section id="islem" role="tabpanel" aria-labelledby="t-islem" class="tasit-bolum no-print">
+  <form id="islem-form" class="panel tasit-form" autocomplete="off">
+    <h2>Yolcu</h2>
+    <div class="tasit-alanlar" id="yolcu-alanlar"></div>
+    <h2>Eşya</h2>
+    <p class="muted">Bütün alanlar zorunlu değil; bildiğin kadarını gir. Ek-9’daki eşya için listeden seç, diğerleri için grubunu seç.</p>
+    <div id="esyalar"></div>
+    <div class="tasit-dugmeler"><button type="button" id="esya-ekle">Eşya ekle</button></div>
+    <details class="yolcu-gosterge"><summary>Ticari mahiyet göstergeleri (isteğe bağlı)</summary><div class="tasit-alanlar" id="gosterge-alanlar"></div></details>
+    <div class="tasit-dugmeler"><button type="submit" class="primary">Değerlendir</button><button type="reset">Temizle</button></div>
+  </form>
+  <section id="islem-sonuc" aria-live="polite"></section>
+</section>
+
+<section id="ticari" role="tabpanel" aria-labelledby="t-ticari" class="tasit-bolum no-print" hidden>
+  <p class="muted">Sistem sabit adet eşiği kullanmaz. Eşyanın türü, miktarı, aynı modelden sayısı, ailenin ihtiyacı, ambalaj, belgeler ve yolcunun açıklaması birlikte değerlendirilir. Yüksek kıymet veya orijinal ambalaj tek başına ticari mahiyet kanıtı değildir.</p>
+  <form id="ticari-form" class="panel tasit-form" autocomplete="off"><div class="tasit-alanlar" id="ticari-alanlar"></div><div class="tasit-dugmeler"><button type="submit" class="primary">Değerlendir</button></div></form>
+  <section id="ticari-sonuc" aria-live="polite"></section>
+</section>
+
+<section id="g2353" role="tabpanel" aria-labelledby="t-g2353" class="tasit-bolum no-print" hidden></section>
+<section id="k5607" role="tabpanel" aria-labelledby="t-k5607" class="tasit-bolum no-print" hidden></section>
+<section id="terk" role="tabpanel" aria-labelledby="t-terk" class="tasit-bolum no-print" hidden></section>
+
+<section id="vergi" role="tabpanel" aria-labelledby="t-vergi" class="tasit-bolum no-print" hidden>
+  <div class="panel tasit-form">
+    <h2>Tek ve maktu vergi (Karar m.62–63)</h2>
+    <p class="muted">Yalnız ticari olmayan, Ek-9 dışındaki eşyada; tek başına 1500 Avro’yu geçmeyen eşya için. Avro kurunu sen gir: bu sayfa kur tahmin etmez.</p>
+    <div class="tasit-alanlar">
+      <label>Toplam kıymet (TL)<input id="tm-kiymet" inputmode="decimal" placeholder="Örn. 45000"></label>
+      <label>1 Avro (TL)<input id="tm-kur" inputmode="decimal" placeholder="Örn. 45,20"></label>
+      <label>Yolcunun yaşı<input id="tm-yas" type="number" min="0" max="120"></label>
+      <label>Eşya nereden geldi?<select id="tm-ab"><option value="0">AB dışı ülke</option><option value="1">AB ülkesinden doğrudan</option></select></label>
+      <label>ÖTV (IV) sayılı listede mi?<select id="tm-otv4"><option value="0">Hayır</option><option value="1">Evet</option></select></label>
+    </div>
+    <div class="tasit-dugmeler"><button type="button" class="primary" id="tm-hesapla">Hesapla</button></div><div id="tm-sonuc" aria-live="polite"></div>
+  </div>
+  <div class="panel tasit-form">
+    <h2>Normal ithalat vergileri ve 235/3 iki kat</h2>
+    <p class="muted">GTİP yazınca doğrulanmış GV, İGV, ÖTV ve KDV oranları Araştırma’daki kayıtlardan dolar. Bilinmeyen oran sıfır sayılmaz; özel ÖTV’li eşyada (tütün, alkol) KEMT’in özel hesabını kullan.</p>
+    <div class="tasit-alanlar">
+      <label>GTİP (12 hane)<input id="v-gtip" inputmode="numeric" placeholder="Örn. 6403.99.93.00.00"></label>
+      <label>Kıymet (CIF, TL)<input id="v-cif" inputmode="decimal"></label>
+      <label>GV (%)<input id="v-GV" inputmode="decimal"></label><label>İGV (%)<input id="v-İGV" inputmode="decimal"></label>
+      <label>ÖTV (%)<input id="v-ÖTV" inputmode="decimal"></label><label>KDV (%)<input id="v-KDV" inputmode="decimal"></label>
+    </div>
+    <p class="muted" id="v-kaynak"></p>
+    <div class="tasit-dugmeler"><button type="button" class="primary" id="v-hesapla">Hesapla</button></div><div id="v-sonuc" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="sss" role="tabpanel" aria-labelledby="t-sss" class="tasit-bolum no-print" hidden>
+  <div class="sss-ust"><label class="sss-ara">Sorularda ara<input type="search" id="sss-q" placeholder="Örn. telefon, altın, 235/3, terk"></label><div class="sss-kat" id="sss-kat" role="group" aria-label="Kategori"></div></div>
+  <p class="muted" id="sss-sayi"></p><div id="sss-liste"></div>
+</section>
+
+<section id="olaylar" role="tabpanel" aria-labelledby="t-olaylar" class="tasit-bolum no-print" hidden>
+  <p class="muted">Önce kendi kararını seç, sonra değerlendirmeyi aç. Sonucu yoruma veya eksik olguya bağlı olaylarda birden çok doğru cevap kabul edilir. Olaylar kurgusaldır.</p>
+  <div id="olay-liste"></div><h2>Kısa bilgi testi</h2><div id="test-liste"></div>
+</section>
+
+<section id="mevzuat" role="tabpanel" aria-labelledby="t-mevzuat" class="tasit-bolum no-print" hidden>
+  <form id="ara-form" class="tasit-ara" role="search"><label>Mevzuatta ara<input type="search" id="ara-q" placeholder="Örn. 235/3, yeşil hat, terk, ambar, telefon"></label><button class="primary">Ara</button></form>
+  <div id="ara-sonuc" aria-live="polite"></div>
+  <div class="piramit-izgara"><div><div class="piramit" id="piramit-katmanlar"></div><p class="muted piramit-not">Katmana dokun: düzenlemeler ve maddeler açılır. Genelge idare içi talimattır; SSS ve duyurular bağlayıcı değildir.</p></div>
+    <div id="katman-ayrinti" class="panel katman-ayrinti" aria-live="polite"></div></div>
+  <details class="panel tasit-celiski" id="celiskiler"><summary>Kaynaklar arasındaki çelişkiler</summary></details>
+</section>
+
+<section id="rapor" class="tasit-yazdir yolcu-rapor" aria-hidden="true"></section>
+<footer class="footer">Bağımsız test uygulaması. Mevzuat özetleri bilgilendirme amaçlıdır; hükmün kendisi için resmî metin esastır. Rapor ve kontrol listeleri resmî tutanak değildir. Kişi bilgisi kaydedilmez.</footer>
+</main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../kart/">Araştırma</a><a href="../kemt/">KEMT</a><a href="../avci/">Avcı</a><a href="../tasit/">Taşıt</a><a href="../yolcu/" aria-current="page">Yolcu</a></nav></body></html>

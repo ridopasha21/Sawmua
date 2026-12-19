@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 // Yan menüsü olan bütün sayfalar ana sayfadaki araç listesinin aynısını gösterir; yalnız kendi sayfası işaretlidir.
-const SAYFALAR = ['index.html', 'vergi/index.html', 'alkol-tutun/index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html'];
+const SAYFALAR = ['index.html', 'vergi/index.html', 'alkol-tutun/index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html', 'yolcu/index.html'];
 const oku = dosya => {
   const html = readFileSync(new URL('../' + dosya, import.meta.url), 'utf8');
   const nav = html.slice(html.indexOf('<nav class="nav-list"'), html.indexOf('</nav>', html.indexOf('<nav class="nav-list"')));
@@ -12,12 +12,12 @@ const oku = dosya => {
     .map(([, href, aktif, kod, ad]) => ({ yol: href.replace(kok, '/'), kod, ad: ad.trim(), aktif: Boolean(aktif) }));
 };
 
-// 19.12.2026: menüde dört çalışma yeri var (Araştırma, KEMT, Saptırma avcısı ve Yabancı plakalı taşıt). Menüden kalkan sayfalar adresinden açılmaya devam eder;
+// 19.12.2026: menüde beş çalışma yeri var (Araştırma, KEMT, Saptırma avcısı, Yabancı plakalı taşıt, Yolcu muayenesi). Menüden kalkan sayfalar adresinden açılmaya devam eder;
 // yan menüleri aynı listeyi gösterir ama kendileri listede olmadığı için işaretli bağlantı yoktur.
-const MENUDE = ['index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html'];
-test('yan menüler ana sayfadaki dört araçlık listeyle aynı; menüdeki sayfada yalnız kendisi işaretli', () => {
+const MENUDE = ['index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html', 'yolcu/index.html'];
+test('yan menüler ana sayfadaki beş araçlık listeyle aynı; menüdeki sayfada yalnız kendisi işaretli', () => {
   const ana = oku('index.html').map(({ yol, kod, ad }) => ({ yol, kod, ad }));
-  assert.deepEqual(ana.map(x => x.yol), ['/', '/kart/', '/kemt/', '/avci/', '/tasit/']);
+  assert.deepEqual(ana.map(x => x.yol), ['/', '/kart/', '/kemt/', '/avci/', '/tasit/', '/yolcu/']);
   for (const dosya of SAYFALAR) {
     const liste = oku(dosya);
     assert.deepEqual(liste.map(({ yol, kod, ad }) => ({ yol, kod, ad })), ana, dosya);
@@ -26,14 +26,14 @@ test('yan menüler ana sayfadaki dört araçlık listeyle aynı; menüdeki sayfa
   }
 });
 
-test('ana sayfada ve mobil menüde Araştırma, KEMT, Saptırma avcısı ve Taşıt', () => {
+test('ana sayfada ve mobil menüde Araştırma, KEMT, Saptırma avcısı, Taşıt ve Yolcu', () => {
   for (const dosya of SAYFALAR) {
     const html = readFileSync(new URL('../' + dosya, import.meta.url), 'utf8');
     const mobil = html.slice(html.indexOf('<nav class="mobile-nav"'));
-    assert.deepEqual([...mobil.matchAll(/href="(?:\.\.?\/)([^"]*)"/g)].map(m => m[1]).slice(0, 5), ['', 'kart/', 'kemt/', 'avci/', 'tasit/'], dosya);
+    assert.deepEqual([...mobil.matchAll(/href="(?:\.\.?\/)([^"]*)"/g)].map(m => m[1]).slice(0, 6), ['', 'kart/', 'kemt/', 'avci/', 'tasit/', 'yolcu/'], dosya);
   }
   const ana = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['kart/', 'kemt/', 'avci/', 'tasit/']);
+  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['kart/', 'kemt/', 'avci/', 'tasit/', 'yolcu/']);
 });
 
 test('yan menü telefonda gizli olduğu için üst satırdaki “sawmua” ana sayfaya götürür', () => {
