@@ -504,7 +504,7 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Airwrap (#36):** GİB (IV) sayılı liste (24.10.2025, 10521) ve KDV oranları PDF'i sunucudan indirildi; 85.16 için %6,7 ve genel KDV %20 aynı. 2026'da (IV) listeyi değiştiren karar bulunamadı. `AIRWRAP_RULE.checkedThrough` 31.12.2026.
 - **Resmî Gazete takibi:** `scripts/rg-takip.py`; zamanlanmış “sawmua Resmî Gazete günlük takip” her gün 07:47'de çalışır, bulguda issue açar, makinece okunabilen kaynakta PR hazırlar ama birleştirmez. Eski yoğun dönem görevi kapatıldı.
 
-## 19 Aralık 2026 · Claude — Yabancı plakalı taşıtlar modülü (PR açık, birleştirilmedi)
+## 19 Aralık 2026 · Claude — Yabancı plakalı taşıtlar modülü (PR #86, onayla birleştirildi)
 
 - **Kaynaklar** (mevzuat.gov.tr konsolide metinleri, ticaret.gov.tr; indirme 19.12.2026): `scripts/veri/tasit/` altında Tebliğ (Seri No: 1, 14.8.2026'ya kadar değişiklikleriyle), Karar 2009/15481 m.3, 16–20 (7.1.2026, 10813'e kadar), GK m.128–131, 238, 241, GY m.376, 380, 381. Bakanlık SSS (10.8.2026) ve emekli SSS (20.5.2025) bağlayıcı olmayan katmanda.
 - **Veri:** `data/tasit/mevzuat.js` (katmanlar, düzenlemeler, maddeler, ayrı kapsamlar, tarih kayıtları), `sss.js` (76 soru), `olaylar.js` (17 olay, 6 test sorusu). Madde atıfları `kimlik:m.no` biçiminde; `kaynakDenetimi()` kırık atıfı yakalar.

@@ -1,6 +1,6 @@
 # Değişiklik geçmişi
 
-## 19.12.2026 · Yabancı plakalı taşıtlar: mevzuat ve muayene rehberi (onay bekliyor)
+## 19.12.2026 · Yabancı plakalı taşıtlar: mevzuat ve muayene rehberi
 - Dördüncü çalışma yeri `tasit/`. Altı sekme: Mevzuat Piramidi, Kim Getirebilir / Getiremez, İşlem Rehberi, SSS, Örnek Olaylar, Mevzuat Arama.
 - **Piramit:** Anayasa ve antlaşmalar, 4458 sayılı Kanun, 2009/15481 sayılı Karar ve Gümrük Yönetmeliği, Seri No: 1 Tebliğ; Bakanlık SSS'si, emekli SSS'si ve YPTİ bağlayıcı olmayan ayrı katmanda (kesik çizgi). Her maddede açık özet, “Muayenede nasıl uygulanır?”, örnek, üst ve alt norm bağlantısı, Resmî Gazete künyesi, yürürlük ve son kontrol tarihi. Tebliğ 14.8.2026, Karar 7.1.2026 değişiklikleriyle.
 - **İşlem rehberi:** “Karşıma gelen araç için hangi işlemi yapmalıyım?” karar ağacı dört sonuç verir (şartlar sağlanıyor, istisna veya ek şart, şartlar sağlanmıyor, ek bilgi gerekli); altında olayın özeti, hukuki gerekçe, işlem sırası, belgeler, dikkat edilecekler ve resmî kaynak. Olay metni kural tabanlı anahtar ifadelerle formu doldurur; yapay zekâ değildir ve bulduğunu ve eksikleri gösterir. 185 gün hesaplayıcı (Bakanlık SSS örneğiyle aynı yöntem) ve süre aşımı (241/3-l, 4-g, 5-b ve üç ayı aşanda 238/1-b; tutar yalnız 2026 için Bakanlık açıklamasından, başka yılda “doğrulanmadı”).
