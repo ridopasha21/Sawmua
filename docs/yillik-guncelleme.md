@@ -21,6 +21,8 @@ Her adımda resmî dosya indirilir, SHA-256 kaydedilir, çıktı PR'da önce/son
 3. **ÖTV ve KDV** (GİB oran listeleri): `data/ithalat-otv-kdv.js` içindeki `KAYNAKLAR` (boyut, SHA-256, son değişiklik) yeniden kontrol edilir; liste değiştiyse satırlar güncellenir. `KONTROL.checkedThrough` 2027-12-31 yapılır.
    - Yeni TGTC'de bölünen veya birleşen kodlar için ÖTV/KDV önekleri gözden geçirilir.
 4. **Gözetim** (Mevzuat Bilgi Sistemi): `scripts/gozetim-tarayici.js` tarayıcıda yeniden çalıştırılır, `scripts/veri/gozetim/` güncellenir, `python3 scripts/import-gozetim.py --kontrol <gün>`. TGTC dışı kod sayısı (`meta.tgtcDisi`) yeni cetvelle yeniden hesaplanır.
+4a. **İzne tabi eşya** (2027 ithalat tebliğleri, MBS): yeni MevzuatNo'lar `scripts/import-ithalat-izin.py` içindeki `TEBLIGLER` ve `GENEL` haritalarına yazılır (tebliğ no, kurum, belge, rejim ve notlar yeni metinle karşılaştırılır), `--indir` ile kaynaklar yenilenir; KSS (…/17) ekleri MBS'deki zip'ten. Kod listesi değişen tebliğde test örnekleri güncellenir.
+4b. **EMY dipnotları:** 2027 rejim ZIP'i işlenince `emyDipnotlari` dipnot kalıplarını yeniden yakalıyor mu kontrol edilir (test: otomobil, fındık, çay, DTÖ dışı ülkeler). Tütün Fonu ve korunma `RG_GUNCELLEME` kayıtları yeni listeyle karşılaştırılır.
 5. **Testler:** Sabit 2026 tarihli testler kendi verileriyle kalır. Yeni yıl için en az bir GV, İGV, ÖTV, KDV ve gözetim örneği eklenir; `tests/veri-kapsami.test.js` yeni bitişe göre güncellenir.
 6. **Belgeler:** `CHANGELOG.md`, `docs/ortak-calisma.md`; mevzuat dizininde yeni kararların kaydı.
 
