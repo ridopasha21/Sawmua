@@ -25,6 +25,7 @@ KONULAR = {
     'Gözetim': (['Gözetim Uygulanmasına', 'Gözetim Uygulamasına', 'İthalatta Gözetim'], 'data/gumruk/gozetim.json, scripts/import-gozetim.py'),
     'Damping ve korunma': (['Haksız Rekabet', 'Damping', 'Korunma Önlem', 'Telafi Edici'], 'data/gumruk/tpsa.json, scripts/import-tpsa.py'),
     'Tarife kontenjanı': (['Tarife Kontenjan', 'Kontenjan'], 'data/gumruk/kontenjan*.json, data/sanayi-kontenjan.js, scripts/import-kontenjan.py'),
+    'Tütün Fonu': (['Tütün Fonu'], 'modules/vergi-onlem.js (TUTUN_FONU)'),
     'İzne tabi eşya': (['İthaline İlişkin Tebliğ', 'İthalatı Hakkında Tebliğ', 'İthalatta Alınacak İzin', 'Kimyasal Silahlar'], 'data/gumruk/ithalat-izin.json, scripts/import-ithalat-izin.py'),
     'Kullanılmış eşya': (['Kullanılmış', 'Yenileştirilmiş'], 'data/gumruk/kullanilmis.json, scripts/kullanilmis-ocr/'),
     'TRT bandrolü': (['Bandrol'], 'modules/special.js (TRT bandrol)'),

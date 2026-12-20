@@ -2,6 +2,7 @@
 // Her satırın durumu açıkça yazılır: kayıt var, kayıt yok ya da bu sitede henüz işlenmedi (resmî listeye bağlantıyla).
 // KEMT bu modülü kullanmaz; KEMT'in vergi düzeni ayrıdır.
 import { gtipTaxes } from './gtip-tax.js';
+import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
 import { atifliMetin } from './madde-metni.js';
 import { kosulluUyarilar, ulkeBul } from './mense.js';
 import { tpsaYukle, dampingSatiri, korunmaSatiri } from './tpsa.js';
@@ -52,6 +53,10 @@ export const RESMI = Object.freeze({
 // KKDF (vadeli ithalat): 2011/2304 sayılı BKK m.4 · %6. Sonraki kararlar (4091, 6657, 10094, 11205, 12027) ithalat oranını değiştirmedi; kontrol 19.12.2026.
 export const KKDF = Object.freeze({ oran: '6', dayanak: '2011/2304 sayılı BKK m.4', url: 'https://www.resmigazete.gov.tr/eskiler/2011/10/20111013-1-1.htm', kontrol: '2026-12-19' });
 
+// Tütün Fonu: 2009/15685 sayılı BKK. m.1: 24.02 ve 24.03 mamullerinde 0 TL; m.2: harmanlanmış (blended) sigaraya giren
+// yabancı tütünde 0 $/ton (536 sayılı Cumhurbaşkanı Kararı m.3, 1.1.2019'dan beri). Sonraki değişiklik bulunamadı; kontrol 20.12.2026.
+export const TUTUN_FONU = Object.freeze({ dayanak: '2009/15685 sayılı BKK (536 sayılı Kararla değişik)', url: 'https://www.resmigazete.gov.tr/eskiler/2018/12/20181231M4-2.pdf', kontrol: '2026-12-20' });
+
 const ISLENMEDI = 'Bu sitede henüz işlenmedi; resmî listeden kontrol et.';
 
 /**
@@ -64,12 +69,17 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
   if (d.length !== 12) return [];
   const gv = gtipTaxes(d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5'), tarih).find(r => r.kind === 'GV');
   const emy = gv?.emy && Number(gv.emy) > 0 ? gv.emy : null;
-  const cay = d.startsWith('0902');
+  // Elle doğrulanmış kayıtta dipnot yoksa tablo kaydının dipnotlarına bakılır.
+  const dip = emyDipnotlari(gv?.footnotes ?? tabloOrani('GV', d, tarih)?.footnotes);
+  const dipListe = [...dip.diger.map(n => 'Dipnot ' + n.no + ': ' + n.metin), ...dip.ulkeye.map(n => 'Yalnız belirli ülkeler, dipnot ' + n.no + ': ' + n.metin)];
   const satirlar = [
     { bolum: 'vergi', id: 'emy', ad: 'Ek Mali Yükümlülük',
       ...(emy ? { durum: 'var', metin: '%' + emy.replace('.', ',') + ' (Diğer Ülkeler), gümrük vergisine ek olarak alınır.' }
-        : cay ? { durum: 'var', metin: 'Çayda kilogram başına ABD doları olarak alınır; hesap için Özel vergi hesabı sayfasını kullan.' }
-          : { durum: gv ? 'yok' : 'bilgi', metin: gv ? 'Diğer Ülkeler sütununda Ek Mali Yükümlülük yok.' : 'GV kaydı olmadığı için kontrol edilemedi.' }),
+        : d.startsWith('0902') && dip.diger.length ? { durum: 'var', metin: 'Çayda ton başına ABD doları olarak alınır (tutar dipnotta); hesap için Özel vergi hesabı sayfasını kullan.' }
+        : dip.diger.length ? { durum: 'var', metin: 'Tablonun dipnotuna göre gümrük vergisine ek olarak alınır (tutar dipnotta; parantezdeki ülkeler hariç).' }
+          : dip.ulkeye.length ? { durum: 'yok', metin: 'Diğer Ülkeler için yok; yalnız dipnottaki ülkelerden ithalatta alınır.' }
+            : { durum: gv ? 'yok' : 'bilgi', metin: gv ? 'Diğer Ülkeler sütununda ve dipnotlarda Ek Mali Yükümlülük yok.' : 'GV kaydı olmadığı için kontrol edilemedi.' }),
+      ...(dipListe.length ? { liste: dipListe } : {}),
       kaynak: gv ? { ad: gv.authority, url: gv.source } : null },
     trtSatiri(d),
     { bolum: 'vergi', id: 'kkdf', ad: 'KKDF', durum: 'bilgi', oran: KKDF.oran,
@@ -77,6 +87,9 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
         'GTİP’e değil ödeme şekline bağlıdır; beyannamedeki ödeme şekline bak. Bu üç ödeme şekli dışında bu oran uygulanmaz.',
       kaynak: { ad: 'Resmî Gazete 13.10.2011 · 2011/2304 sayılı BKK m.4', url: KKDF.url } },
   ];
+  if (d.startsWith('24')) satirlar.push({ bolum: 'vergi', id: 'tutunfon', ad: 'Tütün Fonu', durum: 'yok',
+    metin: 'Tutarı sıfır: purolar, sigaralar ve diğer mamul tütünde (24.02, 24.03) 0 TL; harmanlanmış sigaraya giren yabancı tütünde 0 $/ton (1.1.2019’dan beri). KEMT’teki “Tütün fonu” satırı boş kalabilir.',
+    kaynak: { ad: 'Resmî Gazete 31.12.2018 (4. Mük.) · 536 sayılı Karar · ' + TUTUN_FONU.dayanak, url: TUTUN_FONU.url } });
   const kos = kosullu ? kosulluUyarilar(kosullu, d) : null;
   const liste = ad => (kos ?? []).filter(u => u.liste === ad);
   const askiya = liste('V sayılı Liste'), nihai = [...liste('VI sayılı Liste'), ...liste('VII sayılı Liste')];

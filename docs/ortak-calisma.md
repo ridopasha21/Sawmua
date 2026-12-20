@@ -605,6 +605,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi eksik ÜGD tebliği olup olmadığını sordu. Mevzuat Bilgi Sistemi başlık aramasıyla (POST /Anasayfa/MevzuatDatatable, “ÜRÜN GÜVENLİĞİ VE DENETİMİ”) yürürlükteki bütün ÜGD tebliğleri listelendi. Eksik iki tebliğ: 2026/33 (MevzuatNo 41201) ve 2023/24 pamuk (39962). Metinler `scripts/veri/urun-guvenligi/<No>.txt`; `import-urun-guvenligi.py` → `MADDE_TEBLIGLERI` (kapsam cümlesi ve her kod metinde aranır). Ekin `kosul` alanı satırda gösterilir.
 - Maviş’in kaynak dizininde (PR #68) 2026/33 “değişiklik” türünde yazılı; aslında GTİP listeli asıl tebliğdir (İthalat 2025/7’nin yeni adı). 2026/34–42 numaraları dizinin kendi sıralaması mı resmî numara mı, kontrol edilmeli; değişikliklerin hepsi konsolide metinlerde işli olduğu için veriye etkisi yok.
 
+## 20 Aralık 2026 · Claude — Dipnotlu EMY ve Tütün Fonu (kemt/ dokunuldu)
+
+- `modules/gumruk-tablosu.js` → `emyDipnotlari(notes)`: “Gümrük vergisi oranları ile birlikte …” ve “Bu gümrük vergisine ilave olarak …” dipnotları Diğer Ülkeler EMY'si; “X için …” ve “DTÖ üyesi olmayan …” dipnotları yalnız o ülkeler. Dipnot metninin başındaki “:” temizlendi.
+- Maviş'e not: `kemt/app.js` otomatik doldurmada, oran sütununda EMY yoksa ve dipnotta EMY varsa ekrana uyarı eklendi (alan doldurulmaz, çıktıya girmez). Başka KEMT davranışı değişmedi.
+- Tütün Fonu: 536 sayılı Kararın Resmî Gazete PDF'i taranmış; OCR ile okundu, `scripts/veri/tutun-fonu/`. 2019 sonrası değişiklik bulunamadı.
+
 ## 20 Aralık 2026 · Claude — İzne tabi eşya (ithalat tebliğleri)
 
 - Proje sahibi “tüm eksikleri bitir, siteyi güncel ve doğru hâle getir” dedi. İlk iş: 2026 ithalat tebliğleri. MBS başlık aramasıyla (“İTHALAT: 2026”) 19 tebliğ listelendi; GTİP listesi olan 11'i `data/gumruk/ithalat-izin.json`'a alındı (`modules/ithalat-izin.js`, önlem satırı `izin`). 2026/17'nin ekleri MBS'deki zip içindeki xlsx'ler. Tebliğ özetleri (kurum, belge, rejim, not) betikte elle; her tebliğin başlığı metinde doğrulanıyor. Bütün kodlar 2026 cetvelinde bulundu; 11507 bölünmesine uğrayan kod yok.

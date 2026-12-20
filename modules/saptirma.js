@@ -10,6 +10,7 @@ import { requiresSpecialExcise } from './ithalat-otv-kdv.js';
 import { gtipTaxes } from './gtip-tax.js';
 import { ihtisasBul } from './ihtisas.js';
 import { ugdOzeti } from './urun-guvenligi.js';
+import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
 export { ihtisasBul, ihtisasYukle } from './ihtisas.js';
 
 const rakam = g => String(g ?? '').replace(/\D/g, '');
@@ -37,6 +38,7 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
   return {
     kod: d, vergi, yuk,
     emy: gv?.emy && Number(gv.emy) > 0 ? Number(gv.emy) : 0,
+    emyDipnot: emyDipnotlari(gv?.footnotes ?? tabloOrani('GV', d, tarih)?.footnotes).diger.map(n => n.metin),
     trt: trtBandrolSatirlari(d).length > 0,
     ozelOtv: requiresSpecialExcise(d),
     gozetim: gz && gz.map(k => esikMetni(k) || 'gözetim belgesi / kayıt'),
@@ -65,6 +67,7 @@ export function avantaj(dogru, saptirilan) {
   } else puan += maddeler.length * 2;
   if (dogru.emy > saptirilan.emy) { puan += dogru.emy - saptirilan.emy; maddeler.push('Ek Mali Yükümlülük ' + yuzde(dogru.emy) + ' → ' + yuzde(saptirilan.emy)); }
   const kacis = (ad, a, b, ek = 15) => { if (a?.length && b && !b.length) { puan += ek; maddeler.push(ad + ': ' + a.join('; ')); } };
+  if (!saptirilan.emy) kacis('Dipnottaki Ek Mali Yükümlülükten kaçar', dogru.emyDipnot, saptirilan.emyDipnot ?? [], 20);
   kacis('Gözetimden kaçar', dogru.gozetim, saptirilan.gozetim);
   kacis('Damping/telafi edici vergiden kaçar', dogru.damping, saptirilan.damping, 25);
   kacis('Korunma önleminden kaçar', dogru.korunma, saptirilan.korunma, 20);
