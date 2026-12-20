@@ -5,7 +5,7 @@ import { tazelik, tazelikUyarisi, ESKI_GUN } from '../modules/veri-tazelik.js';
 
 const j = p => JSON.parse(readFileSync(new URL('../data/gumruk/' + p, import.meta.url)));
 const v = { kosullu: j('kosullu.json'), tpsa: j('tpsa.json'), ihtisas: j('ihtisas.json'), kontenjan: j('kontenjan.json'),
-  ugd: j('urun-guvenligi.json'), kullanilmis: j('kullanilmis.json'), gozetim: j('gozetim.json') };
+  ugd: j('urun-guvenligi.json'), kullanilmis: j('kullanilmis.json'), gozetim: j('gozetim.json'), izin: j('ithalat-izin.json') };
 
 test('her listenin kontrol günü var; eskiyen ve aralığı biten işaretlenir', () => {
   const s = tazelik(v, '2026-12-20');

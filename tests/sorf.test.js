@@ -5,7 +5,7 @@ import { satirOzeti, fasilSatirlari, suz, tablo, vergiKisa, ONLEMLER } from '../
 
 const j = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url)));
 const v = { kosullu: j('gumruk/kosullu.json'), tpsa: j('gumruk/tpsa.json'), ihtisas: j('gumruk/ihtisas.json'), kontenjan: j('gumruk/kontenjan.json'),
-  ugd: j('gumruk/urun-guvenligi.json'), kullanilmis: j('gumruk/kullanilmis.json'), gozetim: j('gumruk/gozetim.json') };
+  ugd: j('gumruk/urun-guvenligi.json'), kullanilmis: j('gumruk/kullanilmis.json'), gozetim: j('gumruk/gozetim.json'), izin: j('gumruk/ithalat-izin.json') };
 const T = '2026-12-20';
 
 test('fasıl satırları: yalnız 12 haneli kodlar, üst tanımlarla', () => {

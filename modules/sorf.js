@@ -8,6 +8,7 @@ import { ihtisasYukle } from './ihtisas.js';
 import { kontenjanYukle } from './kontenjan.js';
 import { ugdYukle, ugdBul } from './urun-guvenligi.js';
 import { kullanilmisYukle } from './kullanilmis.js';
+import { izinYukle } from './ithalat-izin.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
 
 export const VERGILER = ['GV', 'İGV', 'ÖTV', 'KDV'];
@@ -22,6 +23,7 @@ export const ONLEMLER = Object.freeze([
   { id: 'denetim', kisa: 'Ürün güv.', ad: 'Ürün güvenliği ve denetimi' },
   { id: 'ihtisas', kisa: 'İhtisas', ad: 'İhtisas gümrüğü' },
   { id: 'kota', kisa: 'Kontenjan', ad: 'Tarife kontenjanı' },
+  { id: 'izin', kisa: 'İzin', ad: 'İthalatı izne tabi eşya' },
   { id: 'kullanilmis', kisa: 'Kullanılmış', ad: 'Kullanılmış eşya' },
   { id: 'askiya', kisa: 'V liste', ad: 'Askıya alma (V sayılı liste)' },
   { id: 'nihai', kisa: 'Nihai kul.', ad: 'Nihai kullanım (VI, VII)' },
@@ -30,13 +32,13 @@ export const ONLEMLER = Object.freeze([
 /** Sörf için gereken bütün listeler; biri yüklenemezse o sütun “yüklenemedi” der (null). */
 export async function veriYukle() {
   const al = p => p.catch(() => null);
-  const [kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim] = await Promise.all(
-    [kosulluYukle(), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle()].map(al));
-  return { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim };
+  const [kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin] = await Promise.all(
+    [kosulluYukle(), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle(), izinYukle()].map(al));
+  return { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin };
 }
 
 const OLASI_BILGI = new Set(['damping', 'korunma', 'trt', 'denetim']);
-const VERI_ALANI = { damping: 'tpsa', korunma: 'tpsa', ihtisas: 'ihtisas', denetim: 'ugd', kota: 'kontenjan', kullanilmis: 'kullanilmis', askiya: 'kosullu', nihai: 'kosullu' };
+const VERI_ALANI = { damping: 'tpsa', korunma: 'tpsa', ihtisas: 'ihtisas', denetim: 'ugd', kota: 'kontenjan', kullanilmis: 'kullanilmis', izin: 'izin', askiya: 'kosullu', nihai: 'kosullu' };
 
 /** Bir vergi özetinin kısa yazımı: “%6,5”, “seçimli”, “III liste”, “özel”, “kayıt yok”. */
 export function vergiKisa(o) {
@@ -55,7 +57,7 @@ export function vergiKisa(o) {
 export function satirOzeti(gtip, tarih, v) {
   const vo = vergiOzeti(gtip, tarih);
   const vergi = Object.fromEntries(VERGILER.map(t => [t, vergiKisa(vo?.[t])]));
-  const dig = digerSatirlar(gtip, tarih, { kosullu: v.kosullu, tpsa: v.tpsa, ihtisas: v.ihtisas, kontenjan: v.kontenjan ?? undefined, ugd: v.ugd ?? undefined, kullanilmis: v.kullanilmis ?? undefined });
+  const dig = digerSatirlar(gtip, tarih, { kosullu: v.kosullu, tpsa: v.tpsa, ihtisas: v.ihtisas, kontenjan: v.kontenjan ?? undefined, ugd: v.ugd ?? undefined, kullanilmis: v.kullanilmis ?? undefined, izin: v.izin ?? undefined });
   const onlem = {};
   for (const s of dig) {
     if (s.id === 'kkdf') continue;

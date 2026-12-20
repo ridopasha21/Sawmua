@@ -23,6 +23,7 @@ export function tazelik(v, bugun) {
     { ad: 'Ürün güvenliği ve denetimi', kontrol: v?.ugd?.meta.kontrol, yok: !v?.ugd },
     { ad: 'İhtisas gümrükleri', kontrol: v?.ihtisas?.meta.kontrol, yok: !v?.ihtisas },
     { ad: 'Tarife kontenjanları (tarım)', kontrol: v?.kontenjan?.meta.kontrol, yok: !v?.kontenjan },
+    { ad: 'İthalat tebliğleri (izne tabi eşya)', kontrol: v?.izin?.meta.kontrol, yok: !v?.izin },
     { ad: 'Kullanılmış eşya', kontrol: v?.kullanilmis?.meta.kontrol, yok: !v?.kullanilmis },
     { ad: 'V, VI, VII sayılı listeler', liste: v?.kosullu?.meta?.baslangic, kontrol: v?.kosullu?.meta?.kontrol, bitis: v?.kosullu?.meta?.bitis, yok: !v?.kosullu },
   ];
