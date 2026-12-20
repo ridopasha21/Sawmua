@@ -58,9 +58,10 @@ test('korunma: vergiye esas tarihe göre dönem tutarı; süresi dolan önlem �
   assert.match(korunmaDonemi(pet, '2026-12-19').miktar, /120 ABD Doları\/Ton/);
   assert.match(korunmaDonemi(pet, '2027-01-15').miktar, /115 ABD Doları\/Ton/);
   assert.equal(korunmaSatiri(veri, '3907.61.00.00.00', tarih).durum, 'var');
+  // PET cips 12.12.2026'da bitiyordu; 12117 sayılı Kararla 2029'a uzatıldı (RG_GUNCELLEME).
   const cips = korunmaSatiri(veri, '3907.69.00.00.00', tarih);
-  assert.equal(cips.durum, 'bilgi'); // 12.12.2026'da bitti, listede uzatma yok
-  assert.match(cips.liste[0], /bitişi 12\.12\.2026/);
+  assert.equal(cips.durum, 'var'); assert.match(cips.liste[0], /0,048/);
+  assert.equal(korunmaSatiri(veri, '3907.69.00.00.00', '2026-12-10').durum, 'var');
   // Ülkeye özgü önlem (İran düz cam) başka menşede yok
   const cam = ilk('7005');
   assert.equal(korunmaSatiri(veri, cam, tarih, ulkeBul('İran')).durum, 'var');
