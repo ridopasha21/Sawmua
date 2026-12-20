@@ -54,3 +54,10 @@
 .sorf-araclar{grid-template-columns:minmax(0,1fr)}
 .sorf-araclar select{width:100%;min-width:0;text-overflow:ellipsis}
 .sorf-araclar label.sorf-kapsam select{width:auto}
+.sorf-tazelik{margin-top:12px;font-size:.84rem}
+.sorf-tazelik summary{cursor:pointer;font-weight:650}
+.sorf-tazelik-tablo{width:100%;border-collapse:collapse;margin-top:8px}
+.sorf-tazelik-tablo th,.sorf-tazelik-tablo td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.sorf-tazelik-tablo td:nth-child(2),.sorf-tazelik-tablo td:nth-child(3){white-space:nowrap}
+.sorf-tazelik-tablo tr:not(.t-guncel) td:last-child{color:var(--warning);font-weight:700}
+@media(max-width:520px){.sorf-tazelik-tablo th:nth-child(2),.sorf-tazelik-tablo td:nth-child(2){display:none}}

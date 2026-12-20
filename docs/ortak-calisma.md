@@ -573,3 +573,9 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
   - İhtisas: Excel’de olup sitede olmayan 408, tersi 323.
   - Sitede hiç işlenmeyen Excel sütunları: İthalat tebliğleri (2026/2 harp silahı, /3 atom, /4 şeker, /5 harita, /7 IMEI, /8 sivil hava, /10 kıymetli kâğıt, /11 emniyet, /13 İSG, /14 Mushaf, /16 gübre, /17 kimyasal silah), Kültür Fonu, TEV, Çevre katkı payı, EMY’nin özel türleri (binek oto, filmaşin, kömür, İran…), ölçü ayar, referans kıymet, BS-18 varış öncesi bildirim, D3, D1B, EPDK/LPG lisansı, tütün makinası, 9903 yatırım teşvik, kayıt belgeleri (tekstil, tarım), finansal kiralama KDV %1.
 - `kemt/index.html`: yalnız menüye “GTİP sörfü” bağlantısı eklendi; KEMT hesabı değişmedi.
+
+## 20 Aralık 2026 · Claude — Verilerin güncelliği
+
+- Proje sahibi verilerin güncelliğinin korunmasını istedi. `scripts/kaynak-takip.py` eklendi (çıkış kodu 1 = bulgu var). Liste yenilenip PR açılırken `python3 scripts/kaynak-takip.py --izleri-yaz` ile `data/gumruk/kaynak-izleri.json` da güncellenmeli; yoksa ertesi sabah aynı değişiklik yeniden bildirilir.
+- “sawmua Resmî Gazete günlük takip” görevinin istemi güncellendi: `rg-takip.py`’den sonra her gün `kaynak-takip.py` da çalışır; bulgu kaydı “[Kaynak] …” başlığıyla açılır.
+- `modules/veri-tazelik.js` + Sörf’te “Veri güncelliği” bölümü. Testler: `tests/veri-tazelik.test.js`.

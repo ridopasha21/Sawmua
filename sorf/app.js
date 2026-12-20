@@ -3,6 +3,7 @@ import { veriYukle, satirOzeti, fasilSatirlari, suz, tablo, noktali, ONLEMLER, V
 import { xlsxYaz } from '../modules/xlsx-mini.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
+import { tazelik, tazelikUyarisi, trTarih, ESKI_GUN } from '../modules/veri-tazelik.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -167,12 +168,30 @@ $('excel').addEventListener('click', () => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 });
 
+// ---- Veri güncelliği
+const DURUM_ADI = { guncel: 'güncel', eski: 'kontrol et', 'suresi-gecti': 'aralık bitti', yuklenemedi: 'yüklenemedi' };
+function tazelikCiz() {
+  const satirlar = tazelik(veri, tarih), uyari = tazelikUyarisi(satirlar);
+  const t = el('table', '', 'sorf-tazelik-tablo'), bas = el('tr');
+  for (const h of ['Liste', 'Liste tarihi', 'Son kontrol', 'Durum']) bas.append(el('th', h));
+  t.append(el('thead'), el('tbody')); t.tHead.append(bas);
+  for (const r of satirlar) {
+    const tr = el('tr', '', 't-' + r.durum);
+    tr.append(el('td', r.ad + (r.not ? ' · ' + r.not : '')), el('td', trTarih(r.liste) || '–'), el('td', r.kontrol ? trTarih(r.kontrol) + (r.yas != null ? ' (' + r.yas + ' gün)' : '') : '–'), el('td', DURUM_ADI[r.durum]));
+    t.tBodies[0].append(tr);
+  }
+  const k = $('tazelik-icerik'); k.replaceChildren(t,
+    el('p', 'Her sabah otomatik takip Resmî Gazete’yi ve Bakanlığın damping, korunma, ihtisas ve kontenjan sayfalarını tarar; yeni karar veya liste çıkınca kayıt açılır ve veri yenilenir. ' + ESKI_GUN + ' günden uzun süre kontrol edilmeyen liste “kontrol et” olarak işaretlenir.', 'muted'));
+  if (uyari) { $('tazelik').open = true; $('tazelik').before(el('p', uyari, 'warning')); }
+}
+
 // ---- Başlangıç
 (async () => {
   $('durum').textContent = 'Listeler yükleniyor…';
   const uyari = kapsamUyarisi(tarih); if (uyari) $('durum').before(el('p', uyari, 'warning'));
   [veri, genel] = await Promise.all([veriYukle(), fetch(new URL('../data/tarife/genel.json', import.meta.url)).then(r => r.json())]);
   for (const f of fasillar()) $('fasil').append(Object.assign(el('option', f.no + ' · ' + f.baslik), { value: f.no }));
+  tazelikCiz();
   const eksik = Object.entries(veri).filter(([, v]) => !v).map(([k]) => k);
   if (eksik.length) $('durum').before(el('p', 'Şu listeler yüklenemedi, ilgili sütunlar “yüklenemedi” der: ' + eksik.join(', ') + '.', 'warning'));
   const h = location.hash.slice(1);
