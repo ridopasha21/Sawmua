@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · Verilerin güncelliği
+- GTİP Sörfü’nde “Veri güncelliği” bölümü: GV, İGV, ÖTV/KDV, III sayılı liste, damping, korunma, gözetim, ürün güvenliği, ihtisas, kontenjan, kullanılmış eşya ve V–VII sayılı listeler için liste tarihi, son kontrol günü ve durum. 45 günden uzun kontrol edilmeyen ya da doğrulama aralığı biten liste sayfanın başında uyarıyla gösterilir (`modules/veri-tazelik.js`).
+- `scripts/kaynak-takip.py`: Resmî Gazete’ye çıkmadan güncellenen Bakanlık sayfalarını izler. Damping ve korunma “yürürlükteki önlemler” Excel’inin tarihi depodakiyle karşılaştırılır; ihtisas ve kontenjan sayfalarındaki belge listesinin parmak izi `data/gumruk/kaynak-izleri.json`’dakiyle karşılaştırılır. Eski kontrol tarihleri, biten doğrulama aralığı ve Ocak/Temmuz III sayılı liste güncellemesi de bildirilir.
+- Her sabahki takip görevi artık Resmî Gazete’nin yanında bu betiği de her gün çalıştırıyor (önceden Bakanlık listelerine ayda bir bakılıyordu).
+
 ## 20.12.2026 · Yeni çalışma yeri: GTİP Sörfü
 - `sorf/`: tarife cetvelini fasıl fasıl gezme. Her 12 haneli GTİP tek satırda: GV, İGV, ÖTV, KDV ve önlem rozetleri (EMY, TRT, gözetim, damping, korunma, ürün güvenliği, ihtisas, kontenjan, kullanılmış eşya, V liste, nihai kullanım). Satır açılınca ayrıntı ve “Araştırma’da aç”.
 - Süzgeçler: kod öneki ya da eşya adı (Türkçe harf ve büyük-küçük harf farkı önemsiz), “yalnız şu önlemlerin hepsi olanlar”, vergi durumu (ör. ÖTV özel hesap), olası eşleşmeleri sayma. Kapsam bir fasıl ya da tüm cetvel; tüm cetvelde ad araması Araştırma’daki eş anlamlı aramayı da kullanır. 50’lik sayfalama, görünen listeyi Excel (.xlsx) olarak indirme.
