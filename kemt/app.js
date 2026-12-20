@@ -7,6 +7,7 @@ import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.
 import { mountCart } from './cart.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js';
+import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, gtsDisiMetni } from '../modules/mense.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
@@ -15,6 +16,7 @@ import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu
 
 const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
+atifAcici();
 let rows=[];
 let activeRow=null;
 let documentDirection="İthalat";
@@ -536,7 +538,7 @@ function updateCalcPreview() {
       const missing=['GV','İGV','ÖTV','KDV','TRT bandrolü','Kültür kesintisi'].filter(k=>!matches.some(r=>r.kind===k));
       if(missing.length)note.append('Otomatik kayıt yok: '+missing.join(', ')+'. Geçerli tutarı gir; uygulanmıyorsa 0 yaz. Manuel giriş önceliklidir.');
       if(kind==='nispi'&&!context.standardImport)note.append(' Kaynaklı nispi ÖTV ve KDV için standart ithalat matrahını aç. Alternatif olarak oran ve matrahı elle gir.');
-      if(otoNot)note.append(' '+otoNot);
+      if(otoNot)note.append(' ',atifliMetin(otoNot));
       if(ozelGtip&&!context.ozelOtv)note.append(' Bu GTİP III sayılı listede (özel ÖTV). “Özel ÖTV” hesabını aç'+(ucuncuListeBul(code,date).length?'; oran ve tutarlar kayıttan dolar.':'; bu kod için kayıtlı satır yok, oran ve tutarları yürürlükteki listeden yaz.'));
     }
   }

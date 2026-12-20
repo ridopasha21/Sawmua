@@ -33,3 +33,17 @@ test('fıkra bölme ve vurgulanacak fıkra', async () => {
   const g = await maddeMetni('genelge:m.3');
   assert.match(g.metin, /İthalat Rejim Kararı/);
 });
+
+test('serbest metindeki atıflar bağlanır; belgesi belli olmayan atıf bağlanmaz', async () => {
+  const { atifBul } = await import('../modules/madde-metni.js');
+  const refs = t => atifBul(t).filter(p => p.ref).map(p => p.ref);
+  assert.deepEqual(refs('%6 (2011/2304 sayılı BKK m.4).'), ['KKDF:m.4']);
+  assert.deepEqual(refs('2007/13033 sayılı Karar · m.1/1-a: genel oran'), ['KDVK:m.1/1-a']);
+  assert.deepEqual(refs('4760 sayılı Kanun m.11–12'), ['OTV:m.11', 'OTV:m.12']);
+  assert.deepEqual(refs('ÖTV Kanunu m.12/2-b: farklı gramaj'), ['OTV:m.12/2-b']);
+  assert.deepEqual(refs('KDV Kanunu m.13/ı’ye göre'), ['KDV:m.13/ı']);
+  assert.deepEqual(refs('4458 s. K. m.177/1-a’ya ve Karar m.5'), ['GK:m.177/1-a']);
+  assert.equal(atifBul('a GK m.235/3 b').map(p => p.metin).join(''), 'a GK m.235/3 b');
+  for (const r of ['KKDF:m.4', 'KDVK:m.1', 'OTV:m.12/2-b', 'KDV:m.21', 'TRT:m.4/a']) assert.ok(await maddeMetni(r), r);
+  assert.equal((await maddeMetni('OTV:m.12/2-b')).fikra, 2);
+});
