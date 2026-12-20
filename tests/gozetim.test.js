@@ -9,7 +9,7 @@ const bul = g => gozetimBul(veri, g);
 
 test('veri: kaynak, kontrol tarihi ve alanlar', () => {
   assert.match(veri.meta.kaynak, /Mevzuat Bilgi Sistemi/);
-  assert.equal(veri.meta.kontrol, '2026-12-17');
+  assert.equal(veri.meta.kontrol, '2026-12-20');
   assert.ok(veri.meta.tebligSayisi >= 190 && veri.kurallar.length > 1000);
   // her kuralın tebliği var; kıymet eşikli kuralların değeri ve birimi boş değil
   for (const k of veri.kurallar) {
@@ -33,7 +33,7 @@ test('kıymet eşikli: rot başı 10 ABD $/kg brüt, 2026/45, yürürlük 10.08.
   assert.equal(k.tb.yururluk, '2026-08-10');
   assert.match(kaynakSatiri(k), /RG 11\.07\.2026\/33307 · yürürlük 10\.08\.2026/);
   assert.match(yururlukDurumu(k, '2026-07-20'), /henüz uygulanmaz/);
-  assert.equal(yururlukDurumu(k, '2026-12-17'), '');
+  assert.equal(yururlukDurumu(k, '2026-12-20'), '');
   assert.equal(eskiMi(k), false);
 });
 

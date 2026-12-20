@@ -80,3 +80,19 @@ test('ürün güvenliği: 2026/33 elektrikli araç ve 2023/24 pamuk tebliğleri 
   assert.match(satirOzeti('520100900011', T, v).onlem.denetim.etiket, /2023\/24/);
   assert.doesNotMatch(satirOzeti('871690300000', T, v).onlem.denetim.etiket ?? '', /2026\/33/);   // 8716.90 hariç
 });
+
+test('gözetim: 2006/16, 2004/12 ve 2005/14 (7009.92) eksikleri işli', () => {
+  const g = k => satirOzeti(k, T, v).onlem.gozetim;
+  assert.equal(g('392220000011').etiket, '2006/16');
+  assert.equal(g('853921300000').etiket, '2004/12');
+  assert.equal(g('700992000000').etiket, '2005/14');
+});
+
+test('ihtisas: bitki koruma ürünleri (Tarım tebliği m.3/9, ÜG 2026/5 Ek-6/A)', () => {
+  const ug = v.ugd.tebligler.find(t => t.no === '2026/5').ekler.find(e => e.ek === 'Ek-6/A');
+  const kod = ug.satirlar[0][0].padEnd(12, '0');
+  const iht = v.ihtisas.uygulamalar.find(u => u.no === 29);
+  assert.match(iht.idareler[0], /Adana.*Mersin illerindeki gümrük müdürlükleri/);
+  assert.ok(iht.kurallar[0].onekler.length > 100);
+  assert.ok(iht.kurallar[0].onekler.some(o => kod.startsWith(o)));
+});

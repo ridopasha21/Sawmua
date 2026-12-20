@@ -51,6 +51,18 @@ EKLER = {
                        ('8215.10.30.00.00', '8'), ('8215.10.80.00.00', '20'), ('8215.20.10.00.00', '8'), ('8215.20.90.00.00', '8'),
                        ('8215.91.00.10.00', '8'), ('8215.91.00.90.11', '20'), ('8215.91.00.90.19', '20'), ('8215.99.10.10.00', '7'),
                        ('8215.99.10.90.00', '8'), ('8215.99.90.10.00', '7'), ('8215.99.90.90.00', '8')]]),
+    # 2005/14: “(Değişik ibare: RG-11/7/2012)” notu kodun önünde olduğu için 7009.92 satırı tablodan okunamıyordu.
+    '2005/14': dict(tur='kiymet', birim='ton-brut', kiymet='CIF', kaynakNotu='Tablo konsolide metinden elle aktarıldı (7009.92 satırında değişiklik notu var).',
+                    muafiyet='Bir gümrük beyannamesi kapsamında ilgili gümrük tarife pozisyonundan brüt 25 kilogram veya 50 adetten daha az miktarda yapılacak olan ithalat, CIF kıymetine bakılmaksızın gözetim uygulamasından muaftır.',
+                    kurallar=[('7009.91', '500', ''), ('7009.92.00.00.00', '700', '')]),
+    # 2006/16 ve 2004/12: Mevzuat Bilgi Sistemi’ndeki başlıkları (“… İlişkin 2006/16 Sayılı Tebliğ”, “Gözetim ve Korunma Önlemlerine …”)
+    # tarayıcının aradığı kalıba uymadığı için listede yoktu. İkisi de yürürlükte (son değişiklik 2011 ve 2020).
+    '2006/16': dict(tur='kiymet', birim='ton-brut', kiymet='CIF', kaynakNotu='Tablo konsolide metinden elle aktarıldı.',
+                    muafiyet='(2) Bir gümrük beyannamesi kapsamında ilgili gümrük tarife istatistik pozisyonundan brüt 150 kilogramdan daha az miktarda yapılacak olan ithalat, CIF kıymetine bakılmaksızın gözetim uygulamasından muaftır.',
+                    # Tebliğdeki 3922.20.00.00.00 tüm alt pozisyondur; 2026 cetvelinde .11 ve .19’a bölündü, ikisi de bu alt pozisyonda.
+                    kurallar=[('3922.20', '7.000', '')]),
+    '2004/12': dict(tur='kiymet', birim='adet', kaynakNotu='Gözetim ve Korunma Önlemlerine İlişkin Tebliğ; tablo (Değişik: RG-7/6/2020) konsolide metinden elle aktarıldı.',
+                    kurallar=[('8539.21.30.00.00', '0,80', ''), ('8539.29.30.00.00', '0,15', '')]),
     '2004/15': dict(tur='kiymet', birim='ton-brut', kiymet='CIF', kaynakNotu='Kıymet tabloda değil, 2 nci maddenin metninde (Değişik: RG-11/5/2023-32187).',
                     kurallar=[('6802.23', '500', ''), ('6802.93', '500', ''), ('6802.99', '500', '')]),
     '2004/5': dict(tur='belge', kaynakNotu='Kapsam 2 nci maddenin metninde; kıymet eşiği yok.',
@@ -155,7 +167,8 @@ def sayi_rg(s):
 
 def oku_tablolar():
     tebligler, satirlar, cur = {}, [], None
-    for line in (VERI / 'tablolar.txt').read_text(encoding='utf-8').splitlines():
+    # ek-tebligler.txt: başlığı tarayıcının aradığı kalıba uymayan yürürlükteki tebliğler (kuralları EKLER'de).
+    for line in ((VERI / 'tablolar.txt').read_text(encoding='utf-8') + '\n' + (VERI / 'ek-tebligler.txt').read_text(encoding='utf-8')).splitlines():
         p = line.split('|')
         if p[0] == 'T':
             tno = p[1]

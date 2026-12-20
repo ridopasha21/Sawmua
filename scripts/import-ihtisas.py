@@ -180,6 +180,24 @@ def ek_kodlari(dosya):
     return sorted(kesin), sorted(olasi), yok
 
 
+# Bakanlığın ihtisas sayfasında olmayan, Tarım tebliğinin m.3/9’unda yazan uygulama (RG 1.5.2020 ile eklendi).
+# Metin ve Ek-7: Mevzuat Bilgi Sistemi (MevzuatNo 18931 ve 9.5.18931-Ek.doc), scripts/veri/ihtisas/teblig/tarim-18931*.txt.
+def bitki_koruma():
+    t = re.sub(r'\s+', ' ', (VERI / 'teblig' / 'tarim-18931.txt').read_text(encoding='utf-8'))
+    cumle = 'Bu ürünlerin beşinci fıkrada belirtilen gümrük rejimleri kapsamındaki ithalat işlemleri, Ek-7’de yer alan listede belirtilen il tarım ve orman müdürlüklerinin bulunduğu illerdeki gümrük müdürlükleri tarafından yapılır'
+    if cumle not in t: raise SystemExit('bitki koruma: m.3/9 cümlesi bulunamadı')
+    ek = re.sub(r'\s+', ' ', (VERI / 'teblig' / 'tarim-18931-ek7.txt').read_text(encoding='utf-8'))
+    iller = re.findall(r'\d+ ([A-ZÇĞİÖŞÜ][a-zçğıöşü]+) İl Tarım ve Orman Müdürlüğü', ek)
+    if len(iller) < 5: raise SystemExit('bitki koruma: Ek-7 il listesi okunamadı')
+    return {'no': 29, 'ad': 'Bitki koruma ürünleri ve hammaddeleri', 'bakanlik': 'Tarım ve Orman', 'teblig': TARIM + ', m.3/9 ve ek-7',
+            'ozet': 'Bitki koruma ürünleri ile bitki koruma ürünü hammaddelerinin ithalat kontrolleri Ek-7’deki il tarım ve orman müdürlüklerince yürütülür; '
+                    'serbest dolaşıma giriş, dahilde işleme, hariçte işleme, gümrük kontrolü altında işleme ve geçici ithalat işlemleri bu illerdeki gümrük müdürlüklerinde yapılır.',
+            'idareler': [', '.join(iller[:-1]) + ' ve ' + iller[-1] + ' illerindeki gümrük müdürlükleri'],
+            'kurallar': [{'onekler': ug_kodlar([('2026/5', 'Ek-6/A')]), 'haric': [],
+                          'kosul': 'Yalnız Bitki Koruma Ürünleri ile Bitki Koruma Ürünü Hammaddelerinin İthalatı Hakkında Yönetmelik kapsamındaki eşya; kod listesi ÜG 2026/5 Ek-6/A',
+                          'metin': cumle, 'olasi': False, 'kaynak': 'tebliğ m.3/9 ve ek-7'}]}
+
+
 def metin(yol):
     x = zipfile.ZipFile(yol).read('word/document.xml').decode('utf-8')
     out = []
@@ -211,6 +229,7 @@ def main():
                 raise SystemExit(f'{no}: kapsam cümlesi dosyada bulunamadı: {parca!r}')
         kurallar += tk.get(no, [])
         liste.append({'no': no, 'ad': ad, 'bakanlik': bakanlik, 'teblig': teblig, 'ozet': ozet, 'idareler': idareler, 'kurallar': kurallar})
+    liste.append(bitki_koruma())
     veri = {'meta': {'kaynak': 'Ticaret Bakanlığı · İhtisas gümrükleri', 'url': SAYFA, 'kontrol': a.kontrol}, 'uygulamalar': liste}
     CIKTI.write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print(len(liste), 'uygulama,', sum(1 for u in liste if u['kurallar']), 'GTİP kapsamlı,', CIKTI.stat().st_size // 1024, 'KB')
