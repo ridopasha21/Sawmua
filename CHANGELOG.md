@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 21.12.2026 · Taşıt: Ne Yapmalıyım?
+- Taşıt'a Yolcu'daki “Hangi İşlemi Yapmalıyım?” benzeri yeni sekme. 12 durum: süre uzatımı, süresi bitmiş taşıt, başkasının kullanması, taşıtsız çıkış, vekâletle yurt dışı etme, mülkiyet devri, kaza, çalınma, gümrüğe bırakma ve tasfiye, hak sahibinin ölümü, çıkışı yapılmış ama kaydı açık taşıt, tamir amaçlı ve ZOLL plakalı taşıt.
+- Her durumda sırayla yapılacak işlemler, bakılacak hususlar, istenecek belgeler, sonuç ve yaptırım; dayanak olarak Tebliğ maddesinin tam metni, sitedeki özetler ve ilgili tasarruflu yazı. Durum bağlantıyla paylaşılabilir (ör. `tasit/#neyap-kaza`).
+
 ## 21.12.2026 · Taşıt: Tebliğ Seri No: 1 tam metni ve tasarruflu yazılar
 - Taşıt'a yeni sekme **Tebliğ ve Yazılar**: Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No: 1) kısım ve bölümleriyle tam metin (39 madde, 4 geçici madde, 8 ek; son değişiklik 14.8.2026). Metinde arama var; özeti olan maddelerden sitedeki özet ve muayene notuna geçilir. Kaynak: Mevzuat Bilgi Sistemi konsolide metni (`scripts/tasit-teblig-metin.py`).
 - Bakanlığın kendi sitesinde yayımladığı, taşıtla ilgili üç tasarruflu yazı: Taşıt-1 Programı Güncelleştirmeleri (25.02.2025), UBAK izin belgeleri (13.01.2025) ve Çin geçiş belgeleri (10.01.2025, süresi doldu). Her birinin özeti, tam metni ve Bakanlığın PDF'i (`scripts/tasit-yazilar.py`). Yayımlanmamış yazılar kurum içi belge olduğu için alınmadı.

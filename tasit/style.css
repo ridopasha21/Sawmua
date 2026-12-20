@@ -123,3 +123,13 @@ p.sonuc-baslik.s-uygun,p.sonuc-baslik.s-istisna,p.sonuc-baslik.s-uygun-degil,p.s
 .tasit-yazi.eski{opacity:.8}
 .tasit-yazi-durum{border-left:3px solid var(--warn, #b7791f);padding-left:8px;margin:6px 0}
 .tasit-yazi ul{padding-left:1.2em}
+
+/* Ne yapmalıyım? */
+.neyap-secim{display:grid;gap:8px;margin:10px 0}
+.neyap-grup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.neyap-grup>.muted{flex:0 0 100%;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.neyap-dugme{border-radius:999px;font-size:.9rem}
+.neyap-dugme[aria-pressed=true]{background:var(--gold-fill);color:var(--panel);border-color:var(--gold-fill)}
+.neyap-kart h3{margin:14px 0 4px;font-size:.98rem}
+.neyap-kart ol,.neyap-kart ul{padding-left:1.25em}
+.neyap-kart li{margin:.3em 0;max-width:78ch;overflow-wrap:anywhere}
