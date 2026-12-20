@@ -559,4 +559,4 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Dayanaklar:** 2026/35 m.4/g, 6/2 ve 17 (RG 25.06.2026, 33291); 2026/38 m.1–2 (RG 11.07.2026, 33307). Eski ek sürümü ya da tarih doğrulanmadan “Yok” denmeyecek.
 - **Değişen dosyalar:** `modules/urun-guvenligi.js`, `modules/vergi-onlem.js`, `data/gumruk/urun-guvenligi.json`, `scripts/import-urun-guvenligi.py`, `tests/urun-guvenligi.test.js`, `e2e/vergi-onlem.spec.js`, bu ortak not.
 - **Doğrulama:** Canlı GTİP kartında 1302.39.00.10.00, 24 ve 25 Eylül'de 2026/35 gösteriyordu. Daldaki testte 24 Eylül'de yok, 25 Eylül'de helal ibaresi koşuluyla görünüyor. Oyuncak Ek-1 için 10/11 Temmuz sınırı test edildi. 292 birim + 45 Chromium testi geçti. Tarihi doğrulanmamış önceki ekler arşivlenmedi.
-- **İnceleme:** [Maviş’in ÜGD tarih dalı](https://github.com/ridopasha21/Sawmua/compare/main...mavis/ugd-tarih-kontrolu). Main ve Pages değişmedi.
+- **İnceleme:** [PR #96](https://github.com/ridopasha21/Sawmua/pull/96). Main ve Pages değişmedi.
