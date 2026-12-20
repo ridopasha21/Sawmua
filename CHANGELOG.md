@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · GV ve KDV düzeltmeleri (resmî kararlarla doğrulandı)
+- **GV, 127 kod:** 3350 sayılı Kararın listelerinde koşulsuz oran dipnotu olan satırlarda (“Gümrük vergisi % 0 uygulanır.”, “Geçici bir süre için %0 uygulanır.”, “Gümrük vergisi % 3,8 uygulanır.” gibi) artık dipnottaki oran uygulanıyor; tablodaki oran dayanakta “tablodaki %4,7 yerine dipnot gereği %0” diye yazılıyor. Başlıcaları: 2710 ve 2711 (83 kod), 3102 (12), 7901 (11), 8443/8528/8538 (10), 3301 (4), 9619 (3). Ülke, kullanım veya ithalatçı koşulu taşıyan dipnotlar oranı değiştirmez. KEMT’te GV kendiliğinden dolduğu için bu kodlarda KEMT hesabı da düzelir.
+- **KDV, 2007/13033 sayılı Kararın GİB’deki güncel metniyle:** 1404.20 linter pamuk %10 ((II) 1); 1404.90.00.99.11 çöven %1 ((I) B/2-b); 4820.10.90.00.11 okul defterleri %10 ((II) 14); 9401.41 ve 9401.49 %10 ((II) 33’teki eski 9401.40); 3926.90.97.90.12 prezervatif %10 ((II) 22); 2844.43.20 radyoizotoplar tıbbi ise %10 seçimi ((II) 22’deki eski 2844.40.20/30); 99. fasıl özel pozisyonlar “özel hesap” (KDV Kanunu m.16/1-b istisnası koşula bağlı, oran tahmin edilmez).
+- Karşılaştırma proje sahibinin gönderdiği Excel derlemesiyle yapıldı, ama her düzeltme yalnız resmî metne dayanıyor. Excel’in farklı gösterdiği ama Kararın sitenin oranını doğruladığı kodlar değişmedi: 48.02 baskı ve yazı kâğıdı %10 ((II) 13), tekstil lifleri, iplikleri ve mensucat %10 ((II) 1, 3, 4), 3002 aşı ve kan ürünleri %10 ((II) 17), 4803 selüloz vatka %20 (listede yok).
+
 ## 20.12.2026 · Verilerin güncelliği
 - Görev bölüşümü: Maviş erişilemeyen resmî dosyaları indirir, veri PR'larını örnek kodlarla doğrular ve haftalık elle kontrol yapar (`docs/ortak-calisma.md`).
 - GTİP Sörfü’nde “Veri güncelliği” bölümü: GV, İGV, ÖTV/KDV, III sayılı liste, damping, korunma, gözetim, ürün güvenliği, ihtisas, kontenjan, kullanılmış eşya ve V–VII sayılı listeler için liste tarihi, son kontrol günü ve durum. 45 günden uzun kontrol edilmeyen ya da doğrulama aralığı biten liste sayfanın başında uyarıyla gösterilir (`modules/veri-tazelik.js`).
