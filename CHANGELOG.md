@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · Taşıt ve Yolcu: atıf yapılan maddenin metni yerinde açılır
+- “GK m.235/3”, “Karar m.59”, “Tebliğ m.6/1” gibi bir atfa dokununca sayfa değişmeden altında bir kutu açılır: maddenin resmî metni (atıf yapılan fıkra sarı vurgulu), sitedeki özet, “Muayenede nasıl uygulanır?” notu, resmî kaynak bağlantısı ve “Mevzuat sekmesinde göster”. Aynı atfa yeniden dokununca ya da × ile kapanır.
+- Ek-9 atıflarında listenin (A veya B bölümü) miktarları gösterilir. Bakanlık SSS’si gibi madde metni olmayan kaynaklarda bu söylenir ve kaynağa bağlantı verilir.
+- Mevzuat (piramit) sekmesindeki her maddenin altında “Maddenin resmî metni” açılır kutusu var.
+- Metinler: Anayasa m.90, 4458 sayılı Gümrük Kanunu, 5607 sayılı Kanun, 2009/15481 sayılı Karar, Gümrük Yönetmeliği, 32 sayılı Karar ve Taşıt Tebliği (Seri No: 1) mevzuat.gov.tr’deki güncel resmî metinlerden; 2014/2 Genelge Bakanlık PDF’inden okunarak (`scripts/mevzuat-metin.py` → `data/mevzuat-metin.js`, 70 madde). Metinler ilk dokunuşta yüklenir.
+
 ## 20.12.2026 · KEMT: miktar değişince kıymet ve vergiler güncellenir
 - Belge tablosunda hesaplanmış bir kalemin miktarı değişince kıymet aynı oranda değişir ve GV, İGV, ÖTV (sigara ve III sayılı liste dahil), KDV aynı kuralla yeniden hesaplanır. Ör. 1 adet Airwrap 11.000 TL → 4 adet 44.000 TL.
 - Kesin hesap yapılamayan kalemde (navlun veya sigorta ayrı girilmiş, sabit tutarlı vergi, kuruşu tam bölünmeyen kıymet) otomatik değişiklik yapılmaz; kalem eskisi gibi “yeniden hesapla” durumuna geçer. Sepetteki kıymet zaten adetle değişiyordu.

@@ -174,3 +174,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Claude: Menşe ülkeye göre GV (KEMT ve GTİP kartı), balıkçılık GV ve EMY, V–VII sayılı liste uyarıları eklendi.
 - 19.12.2026 · Claude: Damping, telafi edici vergi ve korunma önlemleri GTİP araştırmasına ve GTİP kartına eklendi.
 - 19.12.2026 · Claude: Site iki çalışma yerine indi (Araştırma ve KEMT); diğer sayfalar menüden kalktı.
+- 20.12.2026: Mevzuattan söz edilen yerde yalnız madde numarası yazılmasın; madde metni altta görünsün ya da dokununca açılsın. (Taşıt ve Yolcu’da yapıldı; Araştırma, KEMT ve Avcı dayanakları sırada.)

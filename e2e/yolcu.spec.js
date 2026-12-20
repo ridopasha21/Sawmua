@@ -75,3 +75,29 @@ test('Yolcu muayenesi: karar ağacı, ticari mahiyet, 235/3, 5607, terk, vergi, 
   expect(istekler).toEqual([]);
   expect(hatalar).toEqual([]);
 });
+
+test('Atıfa tıklanınca maddenin resmî metni yerinde açılır; atıf yapılan fıkra vurgulanır', async ({ page }) => {
+  const hatalar = [];
+  page.on('pageerror', e => hatalar.push(e.message));
+  await page.goto('/yolcu/#g2353');
+  const r = page.locator('#g2353 [data-ref="kanun:m.235/3"]').first();
+  await r.click();
+  const panel = page.locator('.atif-panel[data-ref="kanun:m.235/3"]');
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.atif-fikra')).toContainText('iki kat');
+  await expect(r).toHaveAttribute('aria-expanded', 'true');
+  await r.click(); await expect(panel).toHaveCount(0);           // ikinci tıklama kapatır
+  // Ek-9 atfı: liste
+  await page.click('#t-sss');
+  const s = page.locator('#sss-b1');
+  await s.locator(':scope > summary').click();
+  await s.locator('[data-ref="ek9:B"]').first().click();
+  await expect(page.locator('.atif-panel .ek9-mini')).toBeVisible();
+  // Mevzuat sekmesindeki madde kutusunda resmî metin
+  await page.goto('/tasit/');
+  const m = page.locator('#m-kanun-m_238');
+  await m.locator(':scope > summary').click();
+  await m.locator('details.resmi-metin > summary').click();
+  await expect(m.locator('.resmi-metin-govde')).toContainText('Madde 238');
+  expect(hatalar).toEqual([]);
+});

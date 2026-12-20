@@ -109,3 +109,18 @@ p.sonuc-baslik.s-uygun,p.sonuc-baslik.s-istisna,p.sonuc-baslik.s-uygun-degil,p.s
 
 @media(max-width:900px){.piramit-izgara{grid-template-columns:minmax(0,1fr)}.piramit{position:static}.kim-izgara{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.seyahat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.seyahat .sil{grid-column:1/-1}.kunye{grid-template-columns:minmax(0,1fr)}.kunye dd{margin-bottom:4px}.katman{font-size:.8rem}}
+
+/* Atıf yapılan maddenin metni (yerinde açılır) */
+.ref[aria-expanded="true"]{background:var(--link);color:var(--panel);border-color:var(--link)}
+.atif-panel{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--link);border-radius:10px;background:var(--panel);font-size:.9rem;line-height:1.5;text-align:left;font-weight:400}
+.atif-baslik{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.atif-kapat{min-width:32px;min-height:32px;padding:0;border-radius:99px;font-size:1.2rem;line-height:1}
+.atif-panel h4{margin:10px 0 4px;font-size:.86rem}
+.resmi-metin-govde{max-height:20rem;overflow:auto;padding:6px 10px;border-radius:8px;background:var(--sub);overflow-wrap:anywhere}
+.resmi-metin-govde p{margin:0 0 .55em}
+.resmi-metin-govde .atif-fikra{background:var(--warning-bg);color:var(--fg);outline:1px solid var(--warning);border-radius:4px;padding:2px 4px;margin-left:-4px}
+.resmi-metin-kaynak,.atif-alt{font-size:.78rem;color:var(--muted)}
+details.resmi-metin{margin-top:8px}
+details.resmi-metin>summary{cursor:pointer;color:var(--link);font-size:.86rem}
+.ek9-mini{width:100%;border-collapse:collapse;font-size:.84rem}.ek9-mini td{padding:3px 6px;border-bottom:1px solid var(--line)}.ek9-mini td:last-child{white-space:nowrap;text-align:right}
+.link-button{min-height:auto;padding:0;border:0;background:none;color:var(--link);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}

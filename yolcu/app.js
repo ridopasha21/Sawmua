@@ -5,6 +5,7 @@ import { KATEGORILER, SORULAR } from '../data/yolcu/sss.js';
 import { OLAYLAR, TEST } from '../data/yolcu/olaylar.js';
 import { ek9Degerlendir, hediyelikHesap, ticariMahiyet, islemKarari, ISLEMLER, SENARYOLAR, adliDegerlendirme, ithalatVergileri, ikiKat,
   tekMaktuOrani, maddeBul, ara, terkRehberi, SONUC, yillikTutar } from '../modules/yolcu.js';
+import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
 import { vergiOzeti } from '../modules/gtip-karti.js';
 import { otvKarari } from '../modules/ithalat-otv-kdv.js';
 
@@ -21,7 +22,14 @@ const KISA = { kanun: 'GK', k5607: '5607', karar: 'Karar', ek9: 'Ek-9', yonetmel
 const refAd = r => { const b = maddeBul(r); return b ? (KISA[b.duzenleme.id] ?? b.duzenleme.ad) + (b.madde && b.madde.no !== 'Genel' ? ' ' + b.madde.no : '') : r; };
 const refLink = r => { const b = maddeBul(r); const c = b?.katman?.bagli === false ? ' ref-aciklayici' : b?.katman?.bagli === 'idare' ? ' ref-genelge' : ''; return `<button type="button" class="ref${c}" data-ref="${esc(r)}">${esc(refAd(r))}</button>`; };
 const refler = l => (l ?? []).map(refLink).join(' ');
-document.addEventListener('click', e => { const b = e.target.closest('[data-ref]'); if (b) { e.preventDefault(); goster(b.dataset.ref); } });
+// Atfa tıklanınca maddenin resmî metni, özeti ve muayene notu yerinde açılır. Ek-9'da liste gösterilir.
+const ek9Tablo = bolum => `<h4>Ek-9 (${bolum}) listesi</h4><table class="ek9-mini"><tbody>${EK9.filter(x => x.bolum === bolum).map(x => `<tr><td>${esc(x.ad)}</td><td>${x.sinir} ${esc(x.birim)}</td></tr>`).join('')}</tbody></table>`;
+atifAcici({
+  bilgi: ref => { const b = maddeBul(ref); if (!b) return null;
+    return { baslik: b.duzenleme.ad + (b.madde && b.madde.no !== 'Genel' ? ' ' + b.madde.no : ''), ozet: b.madde?.ozet, muayene: b.madde?.muayene, url: b.duzenleme.url,
+      ek: b.duzenleme.id === 'ek9' && b.madde ? ek9Tablo(b.madde.no) : null }; },
+  git: ref => goster(ref),
+});
 // Kanun → uygulama düzenlemesi → genelge → somut olay zinciri
 function zincir(dayanaklar, olay) {
   const grup = k => [...new Set(dayanaklar)].filter(r => maddeBul(r)?.duzenleme.katman === k);
@@ -358,7 +366,7 @@ function katmanAc(kid, acik) {
       <dt>Resmî metin</dt><dd><a href="${esc(d.url)}" target="_blank" rel="noopener">Kaynağı aç</a></dd></dl>
       ${d.maddeler.map(m => `<details class="madde" id="${maddeId(d, m)}"${d.id === rd && m.no === rm ? ' open' : ''}><summary><b>${esc(m.no)}</b> ${esc(kisalt(m.ozet, 90))}</summary><p>${esc(m.ozet)}</p>
         ${m.muayene ? `<div class="muayene"><strong>Muayenede nasıl uygulanır?</strong><p>${esc(m.muayene)}</p></div>` : ''}${m.ornek ? `<p class="ornek"><strong>Örnek:</strong> ${esc(m.ornek)}</p>` : ''}
-        ${m.ust?.length ? `<p class="iliski"><span>Üst norm:</span> ${refler(m.ust)}</p>` : ''}${m.alt?.length ? `<p class="iliski"><span>Alt norm, uygulama:</span> ${refler(m.alt)}</p>` : ''}</details>`).join('')}</article>`; }).join('');
+        ${m.ust?.length ? `<p class="iliski"><span>Üst norm:</span> ${refler(m.ust)}</p>` : ''}${m.alt?.length ? `<p class="iliski"><span>Alt norm, uygulama:</span> ${refler(m.alt)}</p>` : ''}${resmiMetinKutusu(d.id + ':' + m.no)}</details>`).join('')}</article>`; }).join('');
 }
 function goster(ref) {
   const b = maddeBul(ref); if (!b) return;

@@ -2,6 +2,7 @@
 import { KATMANLAR, DUZENLEMELER, AYRI_KAPSAMLAR, KONTROL, TARIHLER } from '../data/tasit/mevzuat.js';
 import { KATEGORILER, SORULAR } from '../data/tasit/sss.js';
 import { OLAYLAR, SECENEKLER, TEST } from '../data/tasit/olaylar.js';
+import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
 import { islemRehberi, yurtdisiGun, sureAsimi, kullanabilirMi, ara, maddeBul, olayAyristir, SONUC_ADI } from '../modules/tasit.js';
 
 const $ = s => document.querySelector(s);
@@ -24,7 +25,12 @@ const kaynakListe = list => {
   const g = new Map(); for (const r of list ?? []) { const b = maddeBul(r); if (b) g.set(b.duzenleme.id, b.duzenleme); }
   return [...g.values()].map(d => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.ad)}</a>${d.katman === 'aciklayici' ? ' <span class="etiket-aciklayici">bağlayıcı değil</span>' : ''}</li>`).join('');
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-ref]'); if (b) { e.preventDefault(); goster(b.dataset.ref); } });
+// Atfa tıklanınca maddenin resmî metni, özeti ve muayene notu yerinde açılır.
+atifAcici({
+  bilgi: ref => { const b = maddeBul(ref); if (!b) return null;
+    return { baslik: b.duzenleme.ad + (b.madde && b.madde.no !== 'Genel' ? ' ' + b.madde.no : ''), ozet: b.madde?.ozet, muayene: b.madde?.muayene, url: b.duzenleme.url }; },
+  git: ref => goster(ref),
+});
 
 // ---------- Sekmeler ----------
 const SEKMELER = ['piramit', 'kim', 'rehber', 'sss', 'olaylar', 'arama'];
@@ -63,6 +69,7 @@ function maddeHtml(d, m, acik) {
     ${m.ornek ? `<p class="ornek"><strong>Örnek:</strong> ${esc(m.ornek)}</p>` : ''}
     ${m.ust?.length ? `<p class="iliski"><span>Üst norm:</span> ${refler(m.ust)}</p>` : ''}
     ${m.alt?.length ? `<p class="iliski"><span>Alt norm, uygulama:</span> ${refler(m.alt)}</p>` : ''}
+    ${resmiMetinKutusu(d.id + ':' + m.no)}
   </details>`;
 }
 function duzenlemeHtml(d, acikMadde) {
