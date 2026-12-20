@@ -90,3 +90,11 @@ test('Tütün Fonu yalnız 24. fasılda ve sıfır olarak gösterilir', async ()
   assert.equal(t.durum, 'yok'); assert.match(t.kaynak.ad, /536/);
   assert.equal(digerSatirlar('220830820000', '2026-12-20').find(x => x.id === 'tutunfon'), undefined);
 });
+
+test('PET cips korunma önlemi 12117 sayılı Kararla 2029’a uzatıldı', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { digerSatirlar } = await import('../modules/vergi-onlem.js');
+  const tpsa = JSON.parse(readFileSync(new URL('../data/gumruk/tpsa.json', import.meta.url)));
+  const k = digerSatirlar('390769000000', '2026-12-20', { tpsa }).find(x => x.id === 'korunma');
+  assert.equal(k.durum, 'var'); assert.match(k.liste[0], /0,048/);
+});
