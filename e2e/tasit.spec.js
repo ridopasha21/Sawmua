@@ -7,7 +7,7 @@ test.describe('Yabancı plakalı taşıtlar', () => {
     page.on('console', m => { if (m.type() === 'error') hatalar.push(m.text()); });
     page.on('request', r => { if (r.method() !== 'GET') istekler.push(r.url()); });
     await page.goto('/tasit/');
-    await expect(page.locator('[role=tab]')).toHaveCount(6);
+    await expect(page.locator('[role=tab]')).toHaveCount(7);
     await expect(page.locator('.katman')).toHaveCount(5);
     await expect(page.locator('.katman-aciklayici')).toContainText('bağlayıcı değil');
     await page.locator('.katman[data-katman=teblig]').click();

@@ -3,6 +3,8 @@ import { KATMANLAR, DUZENLEMELER, AYRI_KAPSAMLAR, KONTROL, TARIHLER } from '../d
 import { KATEGORILER, SORULAR } from '../data/tasit/sss.js';
 import { OLAYLAR, SECENEKLER, TEST } from '../data/tasit/olaylar.js';
 import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
+import { TEBLIG_METNI } from '../data/tasit/teblig-metin.js';
+import { YAZILAR, YAZI_SAYFASI, YAZI_KONTROL } from '../data/tasit/yazilar.js';
 import { islemRehberi, yurtdisiGun, sureAsimi, kullanabilirMi, ara, maddeBul, olayAyristir, SONUC_ADI } from '../modules/tasit.js';
 
 const $ = s => document.querySelector(s);
@@ -33,7 +35,7 @@ atifAcici({
 });
 
 // ---------- Sekmeler ----------
-const SEKMELER = ['piramit', 'kim', 'rehber', 'sss', 'olaylar', 'arama'];
+const SEKMELER = ['piramit', 'kim', 'rehber', 'sss', 'olaylar', 'arama', 'metin'];
 function sekme(id, odak = false) {
   if (!SEKMELER.includes(id)) id = 'piramit';
   for (const s of SEKMELER) { $('#' + s).hidden = s !== id; const t = $('#t-' + s); t.setAttribute('aria-selected', String(s === id)); t.tabIndex = s === id ? 0 : -1; }
@@ -43,7 +45,8 @@ function sekme(id, odak = false) {
 for (const s of SEKMELER) $('#t-' + s).addEventListener('click', () => sekme(s));
 $('.tasit-sekmeler').addEventListener('keydown', e => {
   const i = SEKMELER.findIndex(s => $('#t-' + s).getAttribute('aria-selected') === 'true');
-  if (e.key === 'ArrowRight') sekme(SEKMELER[(i + 1) % 6], true); else if (e.key === 'ArrowLeft') sekme(SEKMELER[(i + 5) % 6], true);
+  const n = SEKMELER.length;
+  if (e.key === 'ArrowRight') sekme(SEKMELER[(i + 1) % n], true); else if (e.key === 'ArrowLeft') sekme(SEKMELER[(i + n - 1) % n], true);
 });
 
 // ---------- 1. Mevzuat piramidi ----------
@@ -80,7 +83,7 @@ function duzenlemeHtml(d, acikMadde) {
     <dt>Resmî Gazete</dt><dd>${esc(d.rg)}</dd>
     <dt>Yürürlük</dt><dd>${t.yururluk ? trTarih(t.yururluk) + (t.yururlukDayanak ? ' (' + esc(t.yururlukDayanak) + ')' : '') : 'Metnin yürürlük maddesine bak'}</dd>
     <dt>Son kontrol</dt><dd>${trTarih(t.kontrol ?? KONTROL)}</dd>
-    <dt>Resmî metin</dt><dd><a href="${esc(d.url)}" target="_blank" rel="noopener">Kaynağı aç</a></dd></dl>
+    <dt>Resmî metin</dt><dd><a href="${esc(d.url)}" target="_blank" rel="noopener">Kaynağı aç</a>${d.id === 'teblig' ? ' · <button type="button" class="ref" data-teblig-madde="1">Bu sitede tam metin ve ekler</button>' : ''}</dd></dl>
     ${t.not ? `<p class="muted">${esc(t.not)}</p>` : ''}
     <p class="ne-yapar">${esc(TUR_ACIKLAMA[d.katman])}</p>
     ${d.maddeler.map(m => maddeHtml(d, m, acikMadde === m.no)).join('')}
@@ -350,5 +353,44 @@ $('#ozet-yazdir').onclick = () => {
   const bitir = () => { document.body.classList.remove('ozet-yazdiriliyor'); removeEventListener('afterprint', bitir); };
   addEventListener('afterprint', bitir); print(); setTimeout(bitir, 1500);
 };
+
+// ---------- 7. Tebliğ tam metni ve tasarruflu yazılar ----------
+// Tebliğ metni resmî metindir, kelimesi kelimesine; arama yalnız ekranda süzer. Maddeye bağlantı: #metin-m27 ya da “Tebliğ m.27” düğmesi.
+const tmId = no => 'tm-' + String(no).replace(/\D+/g, '-').replace(/^-|-$/g, '') + (String(no).startsWith('Geçici') ? 'g' : '');
+const vurgula = (t, q) => { const e = esc(t); if (!q) return e; const i = t.toLocaleLowerCase('tr-TR').indexOf(q); return i < 0 ? e : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); };
+function tebligCiz() {
+  const q = $('#teblig-q').value.trim().toLocaleLowerCase('tr-TR');
+  const uyar = (m) => !q || [m.no, m.baslik ?? '', ...m.metin].join(' ').toLocaleLowerCase('tr-TR').includes(q);
+  const ozetVar = no => maddeBul('teblig:m.' + no)?.madde;
+  let html = '', kisim = null, bolum = null, say = 0;
+  for (const m of TEBLIG_METNI.maddeler) {
+    if (!uyar(m)) continue; say++;
+    if (m.kisim !== kisim) { kisim = m.kisim; bolum = null; html += `<h3 class="teblig-kisim">${esc(kisim)}</h3>`; }
+    if (m.bolum !== bolum) { bolum = m.bolum; html += `<h4 class="teblig-bolum">${esc(bolum)}</h4>`; }
+    const ad = (m.no.startsWith('Geçici') ? 'Geçici Madde ' + m.no.slice(8) : 'Madde ' + m.no) + (m.baslik ? ' · ' + m.baslik : '');
+    html += `<details class="madde teblig-madde" id="${tmId(m.no)}"${q ? ' open' : ''}><summary>${vurgula(ad, q)}</summary>${m.metin.map(p => `<p>${vurgula(p, q)}</p>`).join('')}`
+      + (ozetVar(m.no) ? `<p class="iliski"><span>Sitedeki özet ve muayene notu:</span> ${refLink('teblig:m.' + m.no)}</p>` : '') + '</details>';
+  }
+  const ekler = TEBLIG_METNI.ekler.filter(e => !q || [e.ad, ...e.metin].join(' ').toLocaleLowerCase('tr-TR').includes(q) || ('ek-' + e.no) === q || ('ek ' + e.no) === q);
+  if (ekler.length) html += `<h3 class="teblig-kisim">Ekler</h3>` + ekler.map(e => `<details class="madde teblig-ek" id="tm-ek${e.no}"${q ? ' open' : ''}><summary>Ek-${e.no} · ${vurgula(e.ad, q)}${e.not ? ' <span class="muted">' + esc(e.not) + '</span>' : ''}</summary>`
+    + (e.no === '4' ? '<p class="muted">Kaşe örnekleri görseldir; resmî metinden bak.</p>' : '') + `<div class="teblig-ek-metin">${e.metin.map(p => `<p>${vurgula(p, q)}</p>`).join('')}</div></details>`).join('');
+  $('#teblig-metin').innerHTML = html || '<p class="muted">Bu kelime Tebliğ metninde geçmiyor.</p>';
+  $('#teblig-say').textContent = q ? `${say} madde${ekler.length ? ', ' + ekler.length + ' ek' : ''} bulundu.` : '';
+}
+$('#teblig-kunye').innerHTML = `Resmî Gazete ${esc(TEBLIG_METNI.rg)}; son değişiklik ${esc(TEBLIG_METNI.sonDegisiklik)}. Metin Mevzuat Bilgi Sistemi’ndeki konsolide metinden kelimesi kelimesine alındı (kontrol ${trTarih(TEBLIG_METNI.kontrol)}). <a href="${esc(TEBLIG_METNI.url)}" target="_blank" rel="noopener">Resmî metni aç</a>`;
+$('#teblig-q').addEventListener('input', tebligCiz);
+tebligCiz();
+const tebligAc = no => { sekme('metin'); $('#teblig-q').value = ''; tebligCiz(); const d = document.getElementById(tmId(no)); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } };
+document.addEventListener('click', e => { const b = e.target.closest('[data-teblig-madde]'); if (b) tebligAc(b.dataset.tebligMadde); });
+
+$('#yazi-kunye').innerHTML = `Yalnız Ticaret Bakanlığının kendi sitesinde yayımladığı yazılar (<a href="${esc(YAZI_SAYFASI)}" target="_blank" rel="noopener">Tasarruflu Yazılar</a>, kontrol ${trTarih(YAZI_KONTROL)}). Yayımlanmayan yazılar kurum içi belge olduğu için bu sitede yer almaz; muayenede yazının aslına bak.`;
+$('#yazi-liste').innerHTML = YAZILAR.map(y => `<article class="tasit-yazi${y.durum && /doldu/.test(y.durum) ? ' eski' : ''}">
+  <h3>${esc(y.konu)}</h3>
+  <p class="muted">${esc(y.birim)} · ${trTarih(y.tarih)} · Sayı ${esc(y.sayi)}</p>
+  ${y.durum ? `<p class="tasit-yazi-durum">${esc(y.durum)}</p>` : ''}
+  <ul>${y.ozet.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+  <p class="iliski"><span>İlgili:</span> ${y.teblig.map(n => `<button type="button" class="ref" data-teblig-madde="${esc(n)}">Tebliğ m.${esc(n)} tam metin</button>`).join(' ')} ${refler(y.ilgili)}</p>
+  <details class="madde"><summary>Yazının metni</summary>${y.metin.map(p => `<p>${esc(p)}</p>`).join('')}<p><a href="${esc(y.url)}" target="_blank" rel="noopener">Bakanlığın PDF’ini aç</a></p></details>
+</article>`).join('');
 
 sekme(location.hash.slice(1));

@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 21.12.2026 · Taşıt: Tebliğ Seri No: 1 tam metni ve tasarruflu yazılar
+- Taşıt'a yeni sekme **Tebliğ ve Yazılar**: Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No: 1) kısım ve bölümleriyle tam metin (39 madde, 4 geçici madde, 8 ek; son değişiklik 14.8.2026). Metinde arama var; özeti olan maddelerden sitedeki özet ve muayene notuna geçilir. Kaynak: Mevzuat Bilgi Sistemi konsolide metni (`scripts/tasit-teblig-metin.py`).
+- Bakanlığın kendi sitesinde yayımladığı, taşıtla ilgili üç tasarruflu yazı: Taşıt-1 Programı Güncelleştirmeleri (25.02.2025), UBAK izin belgeleri (13.01.2025) ve Çin geçiş belgeleri (10.01.2025, süresi doldu). Her birinin özeti, tam metni ve Bakanlığın PDF'i (`scripts/tasit-yazilar.py`). Yayımlanmamış yazılar kurum içi belge olduğu için alınmadı.
+- Kaynak takibi Bakanlığın 2025 ve 2026 tasarruflu yazı sayfalarını da izliyor; yeni yazı çıkınca sabah görevi kayıt açar.
+
 ## 20.12.2026 · PET cips korunma önlemi uzatıldı
 - 12117 sayılı Cumhurbaşkanı Kararı (RG 11.12.2026) ile 3907.69.00.00.00 PET cipste korunma önlemi 13.12.2026'dan itibaren üç yıl uzatıldı: 0,048, 0,046 ve 0,044 ABD doları/kg. Bakanlığın listesi henüz yenilenmediği için sitede önlem 12.12.2026'da bitmiş görünüyordu; düzeltildi. Kararın ekindeki gelişmekte olan ülkelere toplam 10.926 ton tarife kontenjanı var.
 - `scripts/import-tpsa.py` → `RG_GUNCELLEME`: liste yenilenmeden Resmî Gazete'de çıkan önlem kararları buraya işlenir.

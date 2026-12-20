@@ -106,5 +106,25 @@
    "https://ticaret.gov.tr/data/6a54a234269de18f8041eb12/Yürürlükteki Önlemler-Safeguard Measures in Force....xlsx"
   ]
  },
- "_kontrol": "2026-12-20"
+ "_kontrol": "2026-12-21",
+ "tasarruflu-2025": {
+  "iz": "541c3715d2c10bcf",
+  "belgeler": [
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/Alkollü İçkilerin Serbest Dolaşıma Giriş İşlemleri_Ustyazi.pdf",
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/Gürcistan- Ortak Transit Sözleşmesine Akit Taraf Olması.pdf",
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/Hidroflorokarbon Kontrol Belgesi Hk_Ustyazi_ey81D4.pdf",
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/Kayıt Belgesi_Ustyazi.pdf",
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/Konteyner Kayıt ve Takip Formu-Çıkış Onayı_Ustyazi.pdf",
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/Konteynerlerin Kati İthali Veya Gümrüğe Terk Edilmesi_Ustyazi.pdf",
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/NCTS Faz 5 Geçiş Sürecinin Tamamlanması.pdf",
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/Taşıt-1 Programı Güncelleştirmeleri_Ustyazi.pdf",
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/Transit Rejimi Elektronik Kapsamlı Teminat Mektupları.pdf",
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/UBAK İzin Belgelerinin Dijitalleşmesi Sürecinde Belge Kontrolleri.pdf",
+   "https://ticaret.gov.tr/data/67bee9c413b87622acec821f/Çin Halk Cumhuriyeti Geçiş Belgeleri.pdf"
+  ]
+ },
+ "tasarruflu-2026": {
+  "iz": "e3b0c44298fc1c14",
+  "belgeler": []
+ }
 }

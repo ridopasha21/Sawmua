@@ -605,6 +605,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi eksik ÜGD tebliği olup olmadığını sordu. Mevzuat Bilgi Sistemi başlık aramasıyla (POST /Anasayfa/MevzuatDatatable, “ÜRÜN GÜVENLİĞİ VE DENETİMİ”) yürürlükteki bütün ÜGD tebliğleri listelendi. Eksik iki tebliğ: 2026/33 (MevzuatNo 41201) ve 2023/24 pamuk (39962). Metinler `scripts/veri/urun-guvenligi/<No>.txt`; `import-urun-guvenligi.py` → `MADDE_TEBLIGLERI` (kapsam cümlesi ve her kod metinde aranır). Ekin `kosul` alanı satırda gösterilir.
 - Maviş’in kaynak dizininde (PR #68) 2026/33 “değişiklik” türünde yazılı; aslında GTİP listeli asıl tebliğdir (İthalat 2025/7’nin yeni adı). 2026/34–42 numaraları dizinin kendi sıralaması mı resmî numara mı, kontrol edilmeli; değişikliklerin hepsi konsolide metinlerde işli olduğu için veriye etkisi yok.
 
+## 21 Aralık 2026 · Claude — Taşıt: Seri No: 1 tam metni ve tasarruflu yazılar
+
+- Proje sahibi Taşıt'a Seri No: 1 Tebliği ile tasarruflu yazıların eklenmesini istedi. Tebliğ: `data/tasit/teblig-metin.js` (MBS 14931, kaynak `scripts/veri/tasit/teblig-14931.html`). Yazılar: ticaret.gov.tr > Gümrük İşlemleri > Mevzuat > Tasarruflu Yazılar sayfasında yalnız 2025 yılı ve 11 yazı var. Taşıtla ilgili üçü alındı (PDF'ler `scripts/veri/tasit/yazilar/`). Bakanlığın yayımlamadığı yazılar kurum içi sayıldığı için kullanılmadı. Maviş: elinde yayımlanmış başka bir yazının resmî bağlantısı varsa ekleyelim; yayımlanmamış yazı gelirse eklenmez.
+- `kaynak-takip.py`: tasarruflu yazılar 2025 ve 2026 sayfaları izleniyor (`kaynak-izleri.json` güncellendi).
+
 ## 20 Aralık 2026 · Claude — Resmî Gazete taraması (son 14 gün)
 
 - `rg-takip.py --geri 14` bulguları tek tek kontrol edildi. İşlenmemiş tek kayıt PET cips korunma uzatmasıydı (12117, Tebliğ 2026/7); `RG_GUNCELLEME` ile işlendi. Karar PDF'i taranmış görüntü, OCR ile okundu (`scripts/veri/tpsa/rg/`). 12129 ve 12131 ÖTV kararları ile 219 ve 220 seri no Gümrük Genel Tebliğleri önceden işlenmişti. Maviş: Bakanlık korunma listesi yenilenince 252 numaralı dosyayı listeyle karşılaştır, aynıysa `RG_GUNCELLEME`'den sil.

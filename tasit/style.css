@@ -110,3 +110,16 @@ p.sonuc-baslik.s-uygun,p.sonuc-baslik.s-istisna,p.sonuc-baslik.s-uygun-degil,p.s
 @media(max-width:900px){.piramit-izgara{grid-template-columns:minmax(0,1fr)}.piramit{position:static}.kim-izgara{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.seyahat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.seyahat .sil{grid-column:1/-1}.kunye{grid-template-columns:minmax(0,1fr)}.kunye dd{margin-bottom:4px}.katman{font-size:.8rem}}
 
+
+/* Tebliğ tam metni ve tasarruflu yazılar */
+.tasit-metin-ara{display:grid;gap:4px;margin:8px 0}
+.tasit-metin-ara input{width:100%;box-sizing:border-box}
+.teblig-kisim{margin:18px 0 4px;font-size:1rem}
+.teblig-bolum{margin:10px 0 2px;font-size:.92rem;color:var(--muted)}
+.teblig-madde p,.teblig-ek p{margin:.45em 0}
+.teblig-ek-metin{max-height:60vh;overflow:auto}
+.tasit-yazi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--panel)}
+.tasit-yazi h3{margin:0 0 4px;font-size:1rem}
+.tasit-yazi.eski{opacity:.8}
+.tasit-yazi-durum{border-left:3px solid var(--warn, #b7791f);padding-left:8px;margin:6px 0}
+.tasit-yazi ul{padding-left:1.2em}
