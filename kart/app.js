@@ -224,6 +224,15 @@ async function ekBilgiler(d, tarih, ozet) {
     const [dt, dd] = vergiSatiri('EMY', { durum: 'oran', metin: '%' + emy.replace('.', ','), aciklama: 'Ek Mali Yükümlülük gümrük vergisine ek olarak alınır' + (ulke ? ' (' + ulke.ad + ')' : ' (Diğer Ülkeler)') + '.',
       dayanak: '3350 sayılı Karar, IV sayılı Liste', kaynak: menseVeri?.meta.url ?? null });
     $('vergiler').insertBefore(dd, $('vergiler').children[2] ?? null); $('vergiler').insertBefore(dt, dd);
+  } else if (aktif === d && !m?.EMY) {
+    // Oran sütununda EMY yoksa dipnotla gelen EMY (ton veya adet başına, ya da “%25 veya en az … $”) gösterilir; tutar hesaplanmaz.
+    const { emyDipnotlari, tabloOrani } = await import('../modules/gumruk-tablosu.js');
+    const dip = emyDipnotlari(tabloOrani('GV', d, $('tarih').value || bugun)?.footnotes).diger;
+    if (dip.length && aktif === d) {
+      const [dt, dd] = vergiSatiri('EMY', { durum: 'ozel', aciklama: dip.map(n => 'Dipnot ' + n.no + ': ' + n.metin).join(' '),
+        dayanak: '3350 sayılı Karar, liste dipnotu', kaynak: menseVeri?.meta.url ?? null });
+      $('vergiler').insertBefore(dd, $('vergiler').children[2] ?? null); $('vergiler').insertBefore(dt, dd);
+    }
   }
   // V, VI, VII sayılı listeler
   if (!kosulluVeri) { try { kosulluVeri = await yukle('kosullu.json'); } catch { return; } }

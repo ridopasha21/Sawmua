@@ -11,6 +11,7 @@ import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, gtsDisiMetni } from '../modules/mense.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
+import { emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
 
@@ -585,6 +586,9 @@ function otomatikAlanlar(code,date,matches,importing){
   if(menseKural&&menseVeri){const m=menseOrani(menseVeri,d,ulkeBul(form.elements.mense.value));emy=m?.EMY?.oran??null;}
   else emy=gv?.emy??null;
   if(emy&&Number(emy)>0&&bos('emy')){yaz('emy-rate',emy,'3350 sayılı Karar, IV sayılı Liste');not.push('EMY %'+String(emy).replace('.',',')+' kayıttan dolduruldu.');}
+  // Dipnotla gelen EMY (ton veya adet başına ya da “%25 veya en az … $”) kendiliğinden doldurulmaz; tutar elle girilir.
+  else if(!emy&&!menseKural){const dip=emyDipnotlari(gv?.footnotes??tabloOrani('GV',d,date)?.footnotes).diger;
+    if(dip.length)not.push('Dikkat, EMY dipnotta: '+dip.map(n=>n.metin).join(' ')+' Tutarı hesaplayıp EMY satırına gir.');}
   if(bos('trt')){
     const s=trtBandrolSatirlari(d), oranlar=[...new Set(s.map(x=>x.oran))];
     if(oranlar.length===1){yaz('trt-rate',oranlar[0],'2022/5610 sayılı Karar · '+s[0].cihaz);not.push('TRT bandrolü %'+oranlar[0].replace('.',',')+' ('+s[0].cihaz+') listeden dolduruldu; yalnız ticari ithalatta ve yayın alabilen cihazda alınır, değilse 0 yaz.');}

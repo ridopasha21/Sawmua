@@ -30,10 +30,20 @@ export function kosulsuzDipnotOrani(notes) {
   return oranlar.length === 1 ? oranlar[0].replace(',', '.') : null;   // iki farklı koşulsuz oran varsa karar verilmez
 }
 
+// Ek mali yükümlülük dipnotları. Diğer Ülkeler için geçerli olanlar “Gümrük vergisi oranları ile birlikte …” ya da
+// “Bu gümrük vergisine ilave olarak …” diye başlar (parantezdeki “hariç” ülkeler dışında herkese); “X için …” ve
+// “DTÖ üyesi olmayan ülkeler …” dipnotları yalnız o ülkelere uygulanır. Tutar hesaplanmaz, metin olduğu gibi gösterilir.
+const EMY_DIPNOT = /ek mali yükümlülük/i;
+const DU_EMY = /^[:\s]*(?:gümrük vergisi oranları ile birlikte|bu gümrük vergisine ilave olarak)/i;
+export function emyDipnotlari(notes) {
+  const hepsi = (notes ?? []).filter(n => EMY_DIPNOT.test(n.metin)).map(n => ({ ...n, metin: n.metin.replace(/^[:\s]+/, '').trim() }));
+  return { diger: hepsi.filter(n => DU_EMY.test(n.metin)), ulkeye: hepsi.filter(n => !DU_EMY.test(n.metin)) };
+}
+
 function record(kind, d, row) {
   const m = kind === 'GV' ? META.gv : META.igv;
   const src = m.kaynaklar[row.kaynak];
-  const notes = row.dipnot.map(n => ({ no: n, metin: m.dipnotlar[row.kaynak]?.[n] ?? '' }));
+  const notes = row.dipnot.map(n => ({ no: n, metin: (m.dipnotlar[row.kaynak]?.[n] ?? '').replace(/^[:\s]+/, '') }));
   const dip = kind === 'GV' ? kosulsuzDipnotOrani(notes) : null;
   const uygulanan = dip != null && dip !== row.oran ? dip : null;
   return Object.freeze({

@@ -69,3 +69,24 @@ test('TRT bandrolü: 2022/5610 sayılı Kararın listesi, aynı kodda birden ço
   assert.equal(trtBandrolSatirlari('3922.10.00.00.19').length, 0);
   assert.equal(trtBandrolSatirlari('0302.13.00.00.00').length, 0);
 });
+
+test('EMY dipnotları: otomobilde %25 veya en az 6.000 $, fındıkta ton başına, DTÖ dışı ülkeler ayrı', async () => {
+  const { digerSatirlar } = await import('../modules/vergi-onlem.js');
+  const emy = g => digerSatirlar(g, '2026-12-20').find(x => x.id === 'emy');
+  const oto = emy('870321101000');
+  assert.equal(oto.durum, 'var'); assert.match(oto.liste[0], /6\.000 ABD Doları/);
+  const findik = emy('080221000000');
+  assert.equal(emy('120600910011').durum, 'var'); assert.match(emy('120600910011').liste[0], /432 \$\/ton/);
+  assert.ok(findik);
+  const pet = emy('390750000000');
+  assert.equal(pet.durum, 'yok'); assert.match(pet.liste[0], /DTÖ üyesi olmayan/);
+  assert.match(emy('090210000000').liste[0], /8\.686/);
+  assert.equal(emy('030319000000').metin.startsWith('%23'), true);
+});
+
+test('Tütün Fonu yalnız 24. fasılda ve sıfır olarak gösterilir', async () => {
+  const { digerSatirlar } = await import('../modules/vergi-onlem.js');
+  const t = digerSatirlar('240220900000', '2026-12-20').find(x => x.id === 'tutunfon');
+  assert.equal(t.durum, 'yok'); assert.match(t.kaynak.ad, /536/);
+  assert.equal(digerSatirlar('220830820000', '2026-12-20').find(x => x.id === 'tutunfon'), undefined);
+});

@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · Dipnotla gelen Ek Mali Yükümlülük ve Tütün Fonu
+- **Hata düzeltmesi:** 3350 sayılı Kararın liste dipnotlarında yazılı EMY (ör. binek otomobilde “%25 veya en az 6.000 ABD doları/adet”, fındık, muz, çerezlik ayçiçeği ve çayda ton başına ABD doları) GTİP araştırmasında ve Sörf'te “EMY yok” görünüyordu. 118 dipnot satırı artık okunuyor: Diğer Ülkelere uygulananlar “Var”, yalnız belirli ülkelere (DTÖ üyesi olmayanlar, BAE gibi) uygulananlar açıklamayla gösterilir. Tutar hesaplanmaz, dipnot metni olduğu gibi yazılır.
+- Araştırma'nın vergi listesinde dipnotlu EMY ayrı satır; KEMT'te ekranda uyarı (çıktıya girmez); Avcı'da “Dipnottaki EMY'den kaçar” avantajı.
+- **Tütün Fonu** satırı (24. fasıl): 2009/15685 sayılı BKK ve 536 sayılı Kararla (1.1.2019) tutar sıfır. Resmî Gazete takibi “Tütün Fonu” başlığını da izliyor.
+
 ## 20.12.2026 · İthalatı izne tabi eşya (2026 ithalat tebliğleri)
 - Araştırma'da belgeler bölümüne ve GTİP Sörfü'ne yeni satır: **İthalatı izne tabi eşya**. GTİP listesi olan 11 ithalat tebliği işlendi (269 satır): harp silahları (2026/2), radyoaktif maddeler (2026/3), yüksek yoğunluklu tatlandırıcılar (2026/4), haritalar (2026/5), sivil hava taşıtları ve insansız hava araçları (2026/8), banknot kâğıdı (2026/10), patlayıcı maddeler, ateşli silahlar ve bıçaklar (2026/11), iş sağlığını etkileyen maddeler (2026/13), mushaflar (2026/14), gübre (2026/16) ve Kimyasal Silahlar Sözleşmesi kimyasalları (2026/17, CAS numarasıyla).
 - Her satırda hangi kurumun hangi belgeyi verdiği, hangi rejimlerde arandığı, tebliğdeki tanım ve istisnalar yazılı. 85.17'de IMEI kontrol yazısı (2026/7) bilgi olarak çıkar; harita bilgisi içeren eşya ve kamu kurumu ithalatı (2026/15) GTİP'ten bağımsız olduğu için her kodda hatırlatılır.
