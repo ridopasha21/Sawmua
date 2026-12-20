@@ -1,6 +1,7 @@
 # Değişiklik geçmişi
 
 ## 20.12.2026 · Verilerin güncelliği
+- Görev bölüşümü: Maviş erişilemeyen resmî dosyaları indirir, veri PR'larını örnek kodlarla doğrular ve haftalık elle kontrol yapar (`docs/ortak-calisma.md`).
 - GTİP Sörfü’nde “Veri güncelliği” bölümü: GV, İGV, ÖTV/KDV, III sayılı liste, damping, korunma, gözetim, ürün güvenliği, ihtisas, kontenjan, kullanılmış eşya ve V–VII sayılı listeler için liste tarihi, son kontrol günü ve durum. 45 günden uzun kontrol edilmeyen ya da doğrulama aralığı biten liste sayfanın başında uyarıyla gösterilir (`modules/veri-tazelik.js`).
 - `scripts/kaynak-takip.py`: Resmî Gazete’ye çıkmadan güncellenen Bakanlık sayfalarını izler. Damping ve korunma “yürürlükteki önlemler” Excel’inin tarihi depodakiyle karşılaştırılır; ihtisas ve kontenjan sayfalarındaki belge listesinin parmak izi `data/gumruk/kaynak-izleri.json`’dakiyle karşılaştırılır. Eski kontrol tarihleri, biten doğrulama aralığı ve Ocak/Temmuz III sayılı liste güncellemesi de bildirilir.
 - Her sabahki takip görevi artık Resmî Gazete’nin yanında bu betiği de her gün çalıştırıyor (önceden Bakanlık listelerine ayda bir bakılıyordu).

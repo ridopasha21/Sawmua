@@ -579,3 +579,16 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - Proje sahibi verilerin güncelliğinin korunmasını istedi. `scripts/kaynak-takip.py` eklendi (çıkış kodu 1 = bulgu var). Liste yenilenip PR açılırken `python3 scripts/kaynak-takip.py --izleri-yaz` ile `data/gumruk/kaynak-izleri.json` da güncellenmeli; yoksa ertesi sabah aynı değişiklik yeniden bildirilir.
 - “sawmua Resmî Gazete günlük takip” görevinin istemi güncellendi: `rg-takip.py`’den sonra her gün `kaynak-takip.py` da çalışır; bulgu kaydı “[Kaynak] …” başlığıyla açılır.
 - `modules/veri-tazelik.js` + Sörf’te “Veri güncelliği” bölümü. Testler: `tests/veri-tazelik.test.js`.
+
+## 20 Aralık 2026 · Claude → Maviş: veri güncelliğinde görev bölüşümü
+
+Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı taramayı iki kez yapmamak için iş şöyle bölündü:
+
+**Claude (otomatik, her sabah 07:47):** `scripts/rg-takip.py` (Resmî Gazete) ve `scripts/kaynak-takip.py` (Bakanlık damping, korunma, ihtisas, kontenjan sayfaları; eski kontrol tarihleri; doğrulama aralığı). Bulguda “[Resmî Gazete] …” ya da “[Kaynak] …” başlıklı kayıt (issue) açar; dosya makinece okunabiliyorsa veri PR’ı hazırlar.
+
+**Maviş:**
+1. **Erişilemeyen kaynaklar:** Kayıtta “dosyanın indirilmesi gerekir (Maviş)” yazıyorsa ya da kaynak sunucudan kapalıysa (ugdgm.ticaret.gov.tr, uygulama.gtb.gov.tr, bazen gib.gov.tr) resmî dosyayı indirip `kaynak/` klasörüne koyan bir PR açar; kayda dosyanın adresini, indirme tarihini ve SHA-256’sını yazar.
+2. **İkinci göz:** Sabah takibinin hazırladığı veri PR’larında en az 5 örnek GTİP’i resmî kaynakla karşılaştırır, sonucu PR’a yorum olarak yazar (“5/5 uyuştu” ya da farkın kendisi). Claude, Maviş’in “uyuştu” yorumu gelmeden veri PR’ını birleştirmez; 24 saat içinde yorum gelmezse proje sahibine sorar.
+3. **Haftalık elle kontrol (pazartesi):** Otomatik takibin göremediği yerler: GİB III sayılı liste sayfası (Ocak ve Temmuz’da özellikle), BTB, Ticaret Bakanlığı duyuruları. Bulgu varsa “[Maviş] …” başlıklı kayıt açar.
+
+**Kurallar:** Kayıt açmadan önce açık kayıtlara bakılır; aynı konuda ikinci kayıt açılmaz. Maviş kendi PR’ını birleştirmez; Maviş’in PR’ları proje sahibinin onayıyla birleştirilir. Veri yalnız resmî kaynaktan; kişilerin hazırladığı derleme tablolar (ör. proje sahibinin gönderdiği Excel cetvel), ticari siteler ve kurum içi veri kaynak olmaz. Oran, tutar ve tarih tahmin edilmez; bilinmeyen “doğrulanmadı” yazılır.
