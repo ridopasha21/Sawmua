@@ -33,17 +33,39 @@ const satirMetni = x => x.teblig.ad + ' (' + x.teblig.no + ') · ' + x.ek.ek + (
   (x.ek.tur === 'yasak' ? ' · ithali yasak (tanımdaki koşulla)' : x.ek.tur === 'bildirim' ? ' · bildirime tabi' : '') +
   (x.teblig.tareks ? ' · TAREKS' : '') + (belgeler(x.teblig).length ? ' · tebliğdeki belgeler: ' + belgeler(x.teblig).join(', ') : '');
 
-export function ugdSatiri(veri, gtip) {
+// Konsolide listeler geçmişe aynen taşınmaz. Bir ek için doğrulanan başlangıç,
+// tebliğin genel yürürlüğünden farklı olabilir (ör. değiştirilmiş oyuncak eki).
+const tarihBicimi = /^\d{4}-\d{2}-\d{2}$/;
+const tarihDurumu = ({ teblig, ek }, tarih, kontrol) => {
+  if (!tarih) return 'gecerli'; // Tarihsiz katalog taraması.
+  if (teblig.yururluk && tarih < teblig.yururluk) return 'baslamadi';
+  if (ek.surumBaslangici && tarih < ek.surumBaslangici) return 'belirsiz';
+  return (ek.surumBaslangici || teblig.yururluk || tarih >= kontrol) ? 'gecerli' : 'belirsiz';
+};
+const kapsamSarti = x => x.teblig.no === '2026/35'
+  ? ' · Helal ibaresi varsa denetim; yoksa kapsam dışı beyan (m.4/g, 6/2 ve 9).'
+  : '';
+
+export function ugdSatiri(veri, gtip, tarih) {
   const kaynak = veri ? { ad: veri.meta.kaynak, url: 'https://www.mevzuat.gov.tr/' } : { ad: 'Ticaret Bakanlığı · TAREKS', url: 'https://ticaret.gov.tr/urun-guvenligi/tareks' };
   if (!veri) return { durum: 'bilgi', metin: 'Ürün güvenliği listesi yüklenemedi; resmî kaynaktan kontrol et.', kaynak };
-  const { kesin, olasi } = ugdBul(veri, gtip);
+  const kontrol = veri.meta.kontrol;
+  const tarihNotu = 'Seçilen tarih için tüm ek sürümleri doğrulanmadı; o tarihteki Resmî Gazete eklerini kontrol et.';
+  if (tarih && (!tarihBicimi.test(tarih) || tarih.slice(0, 4) !== kontrol?.slice(0, 4)))
+    return { durum: 'bilgi', kaynak, metin: tarihNotu };
+  const bulunan = ugdBul(veri, gtip);
+  const kullan = x => tarihDurumu(x, tarih, kontrol) === 'gecerli';
+  const kesin = bulunan.kesin.filter(kullan), olasi = bulunan.olasi.filter(kullan);
+  const gecmis = Boolean(tarih && tarih < kontrol);
+  const tarihUyarisi = gecmis ? ' ' + tarihNotu : '';
   const eksik = veri.dogrulanmadi.filter(x => !x.neden.startsWith('GTİP listesi yok'));
   const dogrulanmadi = eksik.length ? 'Şu tebliğler GTİP ile eşleştirilmedi: ' + eksik.map(x => x.no + ' ' + x.ad + ' (' + x.neden.replace(/\.$/, '') + ')').join('; ') + '.' : '';
-  if (kesin.length) return { durum: 'var', kaynak, liste: kesin.map(satirMetni),
+  if (kesin.length) return { durum: 'var', kaynak, liste: kesin.map(x => satirMetni(x) + kapsamSarti(x)),
     metin: 'Bu GTİP aşağıdaki tebliğ eklerinde geçiyor. Ürün ve rejim şartı kontrol edilmeli: eşyanın tanımı, istisnalar, muafiyetler ve kapsam dışı hâller tebliğde yazar; GTİP eşleşmesi denetimin kesin olduğu anlamına gelmez.' +
-      (kesin.some(x => x.ek.tur === 'yasak') ? ' Eklerden biri ithali yasak ürünler listesidir.' : '') };
+      (kesin.some(x => x.ek.tur === 'yasak') ? ' Eklerden biri ithali yasak ürünler listesidir.' : '') + tarihUyarisi };
   if (olasi.length) return { durum: 'bilgi', kaynak, liste: olasi.map(satirMetni),
-    metin: 'Tebliğde bu alt pozisyondan kodlar var, ama ulusal haneler 2026 cetvelinden farklı yazılmış. Eşya tanımına göre hangi satıra girdiğini tebliğden kontrol et.' };
+    metin: 'Tebliğde bu alt pozisyondan kodlar var, ama ulusal haneler 2026 cetvelinden farklı yazılmış. Eşya tanımına göre hangi satıra girdiğini tebliğden kontrol et.' + tarihUyarisi };
+  if (gecmis) return { durum: 'bilgi', kaynak, metin: tarihNotu };
   return { durum: 'yok', kaynak, metin: (veri.tebligler.length + ' tebliğin eklerinde bu GTİP yok. ' + dogrulanmadi).trim() };
 }
 

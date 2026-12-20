@@ -63,3 +63,20 @@ test('ticari kalite (2026/21): Resmî Gazete eklerindeki 168 GTİP, hepsi 2026 c
   assert.ok(!ugdBul(veri, '0709.99.90.00.14').kesin.some(x => x.teblig.no === '2026/21'));
   assert.ok(!veri.dogrulanmadi.some(x => x.no === '2026/21'));
 });
+
+test('helal 2026/35: önceki gün uygulanmaz, yürürlük gününde koşuluyla görünür', () => {
+  const get = tarih => digerSatirlar('130239001000', tarih, { ugd: veri }).find(x => x.id === 'denetim');
+  assert.equal(get('2026-09-24').durum, 'bilgi');
+  assert.ok(!get('2026-09-24').liste?.some(x => x.includes('(2026/35)')));
+  assert.equal(get('2026-09-25').durum, 'var');
+  assert.ok(get('2026-09-25').liste.some(x => x.includes('(2026/35)') && x.includes('Helal ibaresi varsa')));
+  assert.equal(get('2027-01-01').durum, 'bilgi');
+});
+
+test('oyuncak 2026/10: 11 Temmuz ekini eski tarihe taşımıyor', () => {
+  const get = tarih => ugdSatiri(veri, '950300100011', tarih);
+  const eski = get('2026-07-10');
+  assert.ok(!eski.liste?.some(x => x.includes('(2026/10)')));
+  assert.match(eski.metin, /ek sürümleri doğrulanmadı/);
+  assert.ok(get('2026-07-11').liste.some(x => x.includes('(2026/10)')));
+});

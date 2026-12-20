@@ -205,6 +205,10 @@ def main():
             if not s:
                 continue
             ekl.append({'ek': ek, 'baslik': baslik, 'tur': tur, 'satirlar': s})
+            if no == '2026/10' and ek == 'Ek-1':
+                # 2026/38 m.1–2: güncel Ek-1, 11.07.2026'dan önceki ek değildir.
+                ekl[-1]['surumBaslangici'] = '2026-07-11'
+                ekl[-1]['surumKaynak'] = 'https://resmigazete.gov.tr/eskiler/2026/07/20260711-55.htm'
         if mno in MADDE_KAPSAMI:
             ekl.append(MADDE_KAPSAMI[mno])
         liste.append({'no': no, 'ad': ad, 'mevzuatNo': mno, 'url': MEVZUAT.format(mno), 'tareks': 'TAREKS' in tam,

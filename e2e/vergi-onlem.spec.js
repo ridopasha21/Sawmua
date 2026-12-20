@@ -91,3 +91,20 @@ test('GTİP kartı: kullanılmış eşya Ek-1 satırı yaş ve birim kıymetle',
   await expect(k).toContainText('0970');
   await expect(k).toContainText('en çok 10 yıl');
 });
+
+test('ÜGD, Araştırma ve GTİP kartında tarih değişince yürürlüğü dikkate alır', async ({ page }) => {
+  const denetim = kap => page.locator(kap + ' .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
+  await page.goto('/gtip/');
+  await page.fill('#tariff-date', '2026-09-24');
+  await page.fill('#tariff-search', '1302.39.00.10.00');
+  await expect(denetim('#tariff-onlemler')).toContainText('ek sürümleri doğrulanmadı');
+  await expect(denetim('#tariff-onlemler')).not.toContainText('(2026/35)');
+  await page.fill('#tariff-date', '2026-09-25');
+  await expect(denetim('#tariff-onlemler')).toContainText('(2026/35)');
+  await expect(denetim('#tariff-onlemler')).toContainText('Helal ibaresi varsa');
+  await page.goto('/kart/?gtip=130239001000&tarih=2026-09-25');
+  await expect(denetim('#belgeler')).toContainText('(2026/35)');
+  await page.fill('#tarih', '2026-09-24');
+  await expect(denetim('#belgeler')).toContainText('ek sürümleri doğrulanmadı');
+  await expect(denetim('#belgeler')).not.toContainText('(2026/35)');
+});

@@ -552,3 +552,11 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - Proje sahibi, mevzuattan söz edilen yerde yalnız madde numarası değil, maddenin kendisinin de okunabilmesini istedi. `scripts/mevzuat-metin.py`, mevzuat.gov.tr konsolide metinlerinden (Anayasa, 4458, 5607, 2009/15481, GY, 32 s. Karar), arşivdeki Tebliğ metninden ve 2014/2 Genelge OCR’ından madde metinlerini ayırır → `data/mevzuat-metin.js` (`METIN['GK:235']` gibi). Yıl içinde bu belgeler değişirse betik yeni indirilen metinlerle yeniden çalıştırılır.
 - `modules/madde-metni.js`: `metinAnahtari`, `fikralar` (“(1)” ve “1.” düzeni), `maddeMetni`, `atifAcici` (data-ref düğmesine tıklanınca yerinde panel; açılır başlıkta başlığın altına, liste satırında satır sonuna), `resmiMetinKutusu`. `tasit/app.js` ve `yolcu/app.js` artık atıfta Mevzuat sekmesine atlamıyor; panelde “Mevzuat sekmesinde göster” var. Testler: `tests/madde-metni.test.js` (her madde atfının metni olmalı), e2e (`yolcu.spec.js`, `tasit.spec.js`). 290 birim, 44 tarayıcı testi.
 - Sonraki adım olabilir: Araştırma, KEMT ve Avcı’daki serbest metin dayanakları (ör. “2011/2304 sayılı BKK m.4”) aynı panele bağlanabilir.
+
+## 20 Aralık 2026 · Maviş — ÜGD yürürlük ve ek sürümü
+
+- **Kapsam (birleştirme öncesi):** GTİP Araştırma ve GTİP Kartı'ndaki ÜGD satırında seçilen tarih kullanılacak. Hesaplama, KEMT, Yolcu Muayenesi ve Claude'un dallarına dokunulmayacak.
+- **Dayanaklar:** 2026/35 m.4/g, 6/2 ve 17 (RG 25.06.2026, 33291); 2026/38 m.1–2 (RG 11.07.2026, 33307). Eski ek sürümü ya da tarih doğrulanmadan “Yok” denmeyecek.
+- **Değişen dosyalar:** `modules/urun-guvenligi.js`, `modules/vergi-onlem.js`, `data/gumruk/urun-guvenligi.json`, `scripts/import-urun-guvenligi.py`, `tests/urun-guvenligi.test.js`, `e2e/vergi-onlem.spec.js`, bu ortak not.
+- **Doğrulama:** Canlı GTİP kartında 1302.39.00.10.00, 24 ve 25 Eylül'de 2026/35 gösteriyordu. Daldaki testte 24 Eylül'de yok, 25 Eylül'de helal ibaresi koşuluyla görünüyor. Oyuncak Ek-1 için 10/11 Temmuz sınırı test edildi. 292 birim + 45 Chromium testi geçti. Tarihi doğrulanmamış önceki ekler arşivlenmedi.
+- **İnceleme:** [Maviş’in ÜGD tarih dalı](https://github.com/ridopasha21/Sawmua/compare/main...mavis/ugd-tarih-kontrolu). Main ve Pages değişmedi.
