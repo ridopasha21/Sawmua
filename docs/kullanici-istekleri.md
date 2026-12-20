@@ -115,6 +115,10 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - 19.12.2026: 2026/21 ticari kalite tebliğinin ekleri işlendi (168 GTİP). Proje sahibi Resmî Gazete PDF'ini yükledi; kodlar görüntüden okundu.
   - 19.12.2026: Damping, telafi edici vergi ve korunma önlemleri işlendi (Ticaret Bakanlığının yürürlükteki önlemler listeleri). Kalan “İşlenmedi” satırları: ürün güvenliği ve denetimi, kota, kullanılmış eşya.
 
+- **Bütün eksikler** (20.12.2026): “Tüm eksikleri bitir. Siteyi güncel ve doğru hâle getir.”
+  - Sıra: izne tabi eşya (2026 ithalat tebliğleri) → ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) → diğer belge ve kısıtlar → 2027 yıl sonu güncellemesi (kararlar 29–31.12.2026'da yayımlanınca).
+  - 20.12.2026: İzne tabi eşya işlendi (11 tebliğ, 269 satır).
+
 ## 3. Değişmez kurallar
 
 - **Telif:** “Telif hakları konusunda başımı belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).

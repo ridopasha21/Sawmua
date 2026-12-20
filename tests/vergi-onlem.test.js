@@ -10,14 +10,14 @@ const bul = (satirlar, id) => satirlar.find(s => s.id === id);
 
 test('dört vergi dışındaki bütün satırlar her GTİP için durumuyla gelir', () => {
   const s = digerSatirlar('8516.32.00.00.19', tarih, { kosullu });
-  assert.deepEqual(s.map(x => x.id), ['emy', 'trt', 'kkdf', 'askiya', 'nihai', 'damping', 'korunma', 'ihtisas', 'denetim', 'kota', 'kullanilmis']);
+  assert.deepEqual(s.map(x => x.id), ['emy', 'trt', 'kkdf', 'askiya', 'nihai', 'damping', 'korunma', 'ihtisas', 'denetim', 'kota', 'izin', 'kullanilmis']);
   assert.equal(bul(s, 'emy').durum, 'yok');
   assert.equal(bul(s, 'askiya').durum, 'yok');
   // Kaynağı henüz işlenmeyen satırlar sıfır sayılmaz, resmî listeye bağlanır
   assert.equal(bul(s, 'trt').durum, 'yok');
   // Damping ve korunma: önlem verisi verilmezse “yüklenemedi” (bilgi), sıfır sayılmaz
   for (const id of ['damping', 'korunma']) assert.equal(bul(s, id).durum, 'bilgi', id);
-  for (const id of ['denetim', 'kota', 'kullanilmis']) {
+  for (const id of ['denetim', 'kota', 'izin', 'kullanilmis']) {
     assert.equal(bul(s, id).durum, 'islenmedi', id);
     assert.match(bul(s, id).kaynak.url, /^https:\/\/(www\.trt\.net\.tr|ticaret\.gov\.tr)\//, id);
   }

@@ -605,6 +605,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi eksik ÜGD tebliği olup olmadığını sordu. Mevzuat Bilgi Sistemi başlık aramasıyla (POST /Anasayfa/MevzuatDatatable, “ÜRÜN GÜVENLİĞİ VE DENETİMİ”) yürürlükteki bütün ÜGD tebliğleri listelendi. Eksik iki tebliğ: 2026/33 (MevzuatNo 41201) ve 2023/24 pamuk (39962). Metinler `scripts/veri/urun-guvenligi/<No>.txt`; `import-urun-guvenligi.py` → `MADDE_TEBLIGLERI` (kapsam cümlesi ve her kod metinde aranır). Ekin `kosul` alanı satırda gösterilir.
 - Maviş’in kaynak dizininde (PR #68) 2026/33 “değişiklik” türünde yazılı; aslında GTİP listeli asıl tebliğdir (İthalat 2025/7’nin yeni adı). 2026/34–42 numaraları dizinin kendi sıralaması mı resmî numara mı, kontrol edilmeli; değişikliklerin hepsi konsolide metinlerde işli olduğu için veriye etkisi yok.
 
+## 20 Aralık 2026 · Claude — İzne tabi eşya (ithalat tebliğleri)
+
+- Proje sahibi “tüm eksikleri bitir, siteyi güncel ve doğru hâle getir” dedi. İlk iş: 2026 ithalat tebliğleri. MBS başlık aramasıyla (“İTHALAT: 2026”) 19 tebliğ listelendi; GTİP listesi olan 11'i `data/gumruk/ithalat-izin.json`'a alındı (`modules/ithalat-izin.js`, önlem satırı `izin`). 2026/17'nin ekleri MBS'deki zip içindeki xlsx'ler. Tebliğ özetleri (kurum, belge, rejim, not) betikte elle; her tebliğin başlığı metinde doğrulanıyor. Bütün kodlar 2026 cetvelinde bulundu; 11507 bölünmesine uğrayan kod yok.
+- Kod listesi olmayanlar (2026/1, 6, 7, 9, 12, 15, 18, 19) satır üretmiyor; 2026/9 zaten “Kullanılmış eşya” satırında.
+
 ## 20 Aralık 2026 · Claude — Gözetim ve ihtisas eksikleri (Excel karşılaştırmasından)
 
 - Gözetim: `scripts/gozetim-tarayici.js` yalnız “İthalatta Gözetim Uygulanmasına İlişkin Tebliğ” başlıklarını tarıyordu. MBS’de başlığında “GÖZETİM” geçen 228 kayıt listelendi; ithalat gözetimiyle ilgili olup sitede olmayanlar tek tek okundu. Yürürlükte olan 2006/16 ve 2004/12 `scripts/veri/gozetim/ek-tebligler.txt` + `import-gozetim.py` EKLER ile eklendi; 2005/14’ün 7009.92 satırı EKLER ile tamamlandı. Süreli korunma (kota) ve tekstil tebliğleri alınmadı.

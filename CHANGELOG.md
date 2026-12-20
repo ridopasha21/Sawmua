@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · İthalatı izne tabi eşya (2026 ithalat tebliğleri)
+- Araştırma'da belgeler bölümüne ve GTİP Sörfü'ne yeni satır: **İthalatı izne tabi eşya**. GTİP listesi olan 11 ithalat tebliği işlendi (269 satır): harp silahları (2026/2), radyoaktif maddeler (2026/3), yüksek yoğunluklu tatlandırıcılar (2026/4), haritalar (2026/5), sivil hava taşıtları ve insansız hava araçları (2026/8), banknot kâğıdı (2026/10), patlayıcı maddeler, ateşli silahlar ve bıçaklar (2026/11), iş sağlığını etkileyen maddeler (2026/13), mushaflar (2026/14), gübre (2026/16) ve Kimyasal Silahlar Sözleşmesi kimyasalları (2026/17, CAS numarasıyla).
+- Her satırda hangi kurumun hangi belgeyi verdiği, hangi rejimlerde arandığı, tebliğdeki tanım ve istisnalar yazılı. 85.17'de IMEI kontrol yazısı (2026/7) bilgi olarak çıkar; harita bilgisi içeren eşya ve kamu kurumu ithalatı (2026/15) GTİP'ten bağımsız olduğu için her kodda hatırlatılır.
+- Kaynak: Mevzuat Bilgi Sistemi konsolide metinleri (`scripts/veri/ithalat-izin/`), betik `scripts/import-ithalat-izin.py`. Resmî Gazete takibi bu tebliğleri de izliyor; güncellik panelinde ayrı satır.
+
 ## 20.12.2026 · Gözetim ve ihtisas eksikleri
 - **Gözetim**, Mevzuat Bilgi Sistemi’ndeki başlığında “Gözetim” geçen bütün tebliğlerle karşılaştırıldı:
   - 2006/16: 3922.20 alafranga tuvalet oturak ve kapakları, CIF 7.000 $/ton (brüt; 150 kg altı muaf). Başlığı farklı yazıldığı için eksikti; tebliğdeki tek kod 2026 cetvelinde .11 ve .19’a bölündüğü için alt pozisyonun tamamına uygulanıyor.
