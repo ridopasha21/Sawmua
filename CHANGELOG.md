@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · Yeni çalışma yeri: GTİP Sörfü
+- `sorf/`: tarife cetvelini fasıl fasıl gezme. Her 12 haneli GTİP tek satırda: GV, İGV, ÖTV, KDV ve önlem rozetleri (EMY, TRT, gözetim, damping, korunma, ürün güvenliği, ihtisas, kontenjan, kullanılmış eşya, V liste, nihai kullanım). Satır açılınca ayrıntı ve “Araştırma’da aç”.
+- Süzgeçler: kod öneki ya da eşya adı (Türkçe harf ve büyük-küçük harf farkı önemsiz), “yalnız şu önlemlerin hepsi olanlar”, vergi durumu (ör. ÖTV özel hesap), olası eşleşmeleri sayma. Kapsam bir fasıl ya da tüm cetvel; tüm cetvelde ad araması Araştırma’daki eş anlamlı aramayı da kullanır. 50’lik sayfalama, görünen listeyi Excel (.xlsx) olarak indirme.
+- Veriler Araştırma ile aynı resmî kaynaklı modüllerden (`modules/sorf.js` yalnız kısaltır). Kayıt yoksa “kayıt yok” yazar, sıfır sayılmaz.
+- Hız: damping, korunma ve ürün güvenliğinde “cetvelde var mı” kontrolü kümeyle yapılıyor (eskiden her sorguda 15 bin kod taranıyordu); kod başına hesap ~35 ms’den ~1 ms’ye indi. Araştırma da hızlandı.
+- Menü altı çalışma yeri: masaüstünde “06 GTİP sörfü”, telefonda “Sörf”. (`kemt/index.html` dahil bütün sayfalarda yalnız menü satırı eklendi.)
+
 ## 20.12.2026 · Araştırma ve KEMT: madde atıfları da dokununca açılır
 - Araştırma’da vergi ve önlem satırlarındaki dayanaklar (ör. KKDF’de “2011/2304 sayılı BKK m.4”, KDV’de “2007/13033 sayılı Karar m.1/1-a”) ve rehber adımlarındaki madde atıfları (5607 m.2/1-b, 4760 m.11 ve 12, 3065 m.21, 3093 m.4/a) dokununca maddenin resmî metniyle yerinde açılır. Kaynak bağlantısı ayrıca duruyor.
 - KEMT’te otomatik doldurma notundaki “ÖTV Kanunu m.12/2-b” de aynı şekilde açılır.

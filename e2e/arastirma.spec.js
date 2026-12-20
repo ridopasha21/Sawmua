@@ -25,10 +25,10 @@ test('Araştırma: rehber sonucu sayfadaki rehberi açar; KEMT bağlantısı ve 
   await expect(page.locator('#rehberler details[open]')).toHaveCount(1);
 });
 
-test('Ana sayfa: Araştırma, KEMT, Saptırma avcısı ve Taşıt', async ({ page }) => {
+test('Ana sayfa: altı çalışma yeri', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.tool-card')).toHaveCount(5);
-  await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Araştırma/, /KEMT varakası/, /Saptırma avcısı/, /Yabancı plakalı taşıt/, /Yolcu muayenesi/]);
+  await expect(page.locator('.tool-card')).toHaveCount(6);
+  await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Araştırma/, /KEMT varakası/, /Saptırma avcısı/, /Yabancı plakalı taşıt/, /Yolcu muayenesi/, /GTİP sörfü/]);
 });
 
 test('Araştırma: tarife saptırması riski katlanmış; açınca iki yönlü liste ve ihtisas satırı', async ({ page }) => {

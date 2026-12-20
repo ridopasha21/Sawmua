@@ -559,3 +559,17 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - Bağlanan yerler: `kart/app.js` vergiSatiri (dayanak ve açıklama) ve rehber adımları (`METIN_BELGE` eşlemesi), `modules/vergi-onlem.js` satır metni, `kemt/app.js` otomatik doldurma notu (`kemt/` dosyası: yalnız notun gösterimi değişti, hesap aynı).
 - `modules/ithalat-otv-kdv.js`: KDV genel oran dayanağı “Karar m.1/1-a” → “m.1/1-a” (önünde zaten “2007/13033 sayılı Karar · ” var; artık bağlanabiliyor).
 - `scripts/mevzuat-metin.py`: yeni kaynaklar OTV, KDV, TRT, KDVK, KKDF; dipnot işaretleri, “Madde 16/A” gibi harfli maddeler ve noktalamasız başlık kuyrukları temizleniyor. 78 madde. Testler: 291 birim, 45 tarayıcı (`e2e/madde-metni.spec.js` yeni).
+
+## 20 Aralık 2026 · Claude — GTİP Sörfü (6. çalışma yeri)
+
+- Proje sahibi bir Excel tarife cetveli derlemesi gönderip “bu liste için ayrı modül, adı GTİP Sörfü” dedi. Dosya resmî yayın değil, bir kişinin hazırladığı 118 sütunlu derleme. Proje sahibine soruldu, “resmî verilerle yeniden kur; Excel yalnız eksik bulmak için” seçildi. **Excel depoya girmedi, içeriği kopyalanmadı**; yalnız sayısal karşılaştırma yapıldı (aşağıda).
+- Motor `modules/sorf.js`: `veriYukle`, `satirOzeti` (vergiOzeti + digerSatirlar + gözetim; KKDF GTİP’e bağlı olmadığı için yok), `fasilSatirlari` (tarife ağacından 12’li kodlar ve üst tanımlar), `suz`, `tablo` (Excel). Sayfa `sorf/` (parça parça hesap, telefon donmaz; `#96` gibi adresle fasıl açılır). Testler: `tests/sorf.test.js`, `e2e/sorf.spec.js`; menü testleri altı yere göre güncellendi.
+- `modules/tpsa.js` ve `modules/urun-guvenligi.js`: `cetvelde` önek kümesiyle (aynı sonuç, çok daha hızlı).
+- Excel ile sayısal karşılaştırma (15.763 ortak kod; sitede 5 kod fazla: 3917.32/39 yıl içi yeni kodlar). Uyuşmazlıklar **doğrulanmadı**, resmî kaynaktan tek tek bakılmalı:
+  - GV: 126 kodda fark; çoğu 2710–2711 (sitede DÜ oranı, Excel’de 0; sitede dipnotlu satırlar) ve 7901, 3102, 9619. Dipnot koşulu olabilir.
+  - KDV: 133 kodda fark; çoğu 4802 (60 kod; Excel %10, site %20), 5905, 5902, 2844.43.20. 2007/13033 sayılı Kararın (I)/(II) listeleriyle kontrol edilmeli.
+  - Damping: Excel’de olup Bakanlığın 26.11.2026 listesinde olmayan 6 kod (ör. 9613.10/20 çakmak, 2905.42, 3812.20.90): süresi dolmuş olabilir. Sitede olup Excel’de olmayan 66.
+  - Gözetim: Excel’de olup sitede olmayan 34 (ör. 3922.20, 4418.81/82); sitede olup Excel’de olmayan 2.518 (Excel’in ayrı “fiyat kriteri olmayan” sütunu da hesaba katılmalı).
+  - İhtisas: Excel’de olup sitede olmayan 408, tersi 323.
+  - Sitede hiç işlenmeyen Excel sütunları: İthalat tebliğleri (2026/2 harp silahı, /3 atom, /4 şeker, /5 harita, /7 IMEI, /8 sivil hava, /10 kıymetli kâğıt, /11 emniyet, /13 İSG, /14 Mushaf, /16 gübre, /17 kimyasal silah), Kültür Fonu, TEV, Çevre katkı payı, EMY’nin özel türleri (binek oto, filmaşin, kömür, İran…), ölçü ayar, referans kıymet, BS-18 varış öncesi bildirim, D3, D1B, EPDK/LPG lisansı, tütün makinası, 9903 yatırım teşvik, kayıt belgeleri (tekstil, tarım), finansal kiralama KDV %1.
+- `kemt/index.html`: yalnız menüye “GTİP sörfü” bağlantısı eklendi; KEMT hesabı değişmedi.

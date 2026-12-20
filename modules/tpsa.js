@@ -7,15 +7,19 @@ let soz = null;
 export const tpsaYukle = (url = new URL('../data/gumruk/tpsa.json', import.meta.url)) =>
   soz ??= fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { soz = null; throw e; });
 
-let tgtc = null;
+// Cetveldeki kodların bütün önekleri bir kez kümeye alınır (her sorguda 15 bin kodu taramamak için).
+let onekler = null;
 const cetvelde = onek => {
-  tgtc ??= TGTC_KODLARI.split('|').flatMap(g => { const [b, s] = g.split(':'); return s.split(',').map(x => b + x); });
-  return tgtc.some(c => c.startsWith(onek));
+  if (!onekler) {
+    onekler = new Set();
+    for (const g of TGTC_KODLARI.split('|')) { const [b, s] = g.split(':'); for (const x of s.split(',')) { const k = b + x; for (let i = 1; i <= k.length; i++) onekler.add(k.slice(0, i)); } }
+  }
+  return onekler.has(onek);
 };
 const rakam = g => String(g ?? '').replace(/\D/g, '');
 const kapsar = (r, d) => r.kodlar.some(k => d.startsWith(k)) && !(r.haric ?? []).some(k => d.startsWith(k));
 // Listede 2026 cetvelinde bulunmayan kodlardan, GTİP ile aynı alt pozisyonda olanlar (eşleştirme tahmin edilmez).
-const olasiKodlar = (r, d) => r.kodlar.filter(k => k.length > 6 && !cetvelde(k) && d.startsWith(k.slice(0, 6)));
+const olasiKodlar = (r, d) => r.kodlar.filter(k => k.length > 6 && d.startsWith(k.slice(0, 6)) && !cetvelde(k));
 
 export const trTarih = t => t ? t.split('-').reverse().join('.') : '';
 export const noktali = k => k.length === 12 ? k.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5') : k.replace(/^(\d{4})(\d+)$/, (m, a, b) => a + '.' + b.match(/.{1,2}/g).join('.'));
