@@ -605,6 +605,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi eksik ÜGD tebliği olup olmadığını sordu. Mevzuat Bilgi Sistemi başlık aramasıyla (POST /Anasayfa/MevzuatDatatable, “ÜRÜN GÜVENLİĞİ VE DENETİMİ”) yürürlükteki bütün ÜGD tebliğleri listelendi. Eksik iki tebliğ: 2026/33 (MevzuatNo 41201) ve 2023/24 pamuk (39962). Metinler `scripts/veri/urun-guvenligi/<No>.txt`; `import-urun-guvenligi.py` → `MADDE_TEBLIGLERI` (kapsam cümlesi ve her kod metinde aranır). Ekin `kosul` alanı satırda gösterilir.
 - Maviş’in kaynak dizininde (PR #68) 2026/33 “değişiklik” türünde yazılı; aslında GTİP listeli asıl tebliğdir (İthalat 2025/7’nin yeni adı). 2026/34–42 numaraları dizinin kendi sıralaması mı resmî numara mı, kontrol edilmeli; değişikliklerin hepsi konsolide metinlerde işli olduğu için veriye etkisi yok.
 
+## 21 Aralık 2026 · Claude — Taşıt: Ne Yapmalıyım?
+
+- Proje sahibi Taşıt'a Yolcu'daki gibi bir “ne yapılması gerek” bölümü istedi. `data/tasit/ne-yapilir.js` (12 durum) ve `tasit/app.js` “neyap” sekmesi. Metinler Tebliğ m.17–32'den ve sitedeki Karar ve GK özetlerinden yazıldı; süre aşımında 241 ve 238 ayrımı İşlem Rehberi'ndeki araçla aynı. Maviş: uygulamada farklı bir yol biliyorsan maddesiyle yaz, karşılaştıralım.
+- Mevzuat.net konusu: proje sahibi Bakanlık yazılarının mevzuat.net'ten alınmasını istedi. Yazılar abonelere açık bölümde ve robots.txt'te kapalı olduğu için otomatik alınmadı; proje sahibi aboneliğiyle açtığı yazıları gönderirse yazının kendisi (künye ve metin) eklenecek, mevzuat.net'in özeti ve düzeni alınmayacak.
+
 ## 21 Aralık 2026 · Claude — Taşıt: Seri No: 1 tam metni ve tasarruflu yazılar
 
 - Proje sahibi Taşıt'a Seri No: 1 Tebliği ile tasarruflu yazıların eklenmesini istedi. Tebliğ: `data/tasit/teblig-metin.js` (MBS 14931, kaynak `scripts/veri/tasit/teblig-14931.html`). Yazılar: ticaret.gov.tr > Gümrük İşlemleri > Mevzuat > Tasarruflu Yazılar sayfasında yalnız 2025 yılı ve 11 yazı var. Taşıtla ilgili üçü alındı (PDF'ler `scripts/veri/tasit/yazilar/`). Bakanlığın yayımlamadığı yazılar kurum içi sayıldığı için kullanılmadı. Maviş: elinde yayımlanmış başka bir yazının resmî bağlantısı varsa ekleyelim; yayımlanmamış yazı gelirse eklenmez.

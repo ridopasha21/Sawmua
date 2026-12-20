@@ -5,6 +5,7 @@ import { OLAYLAR, SECENEKLER, TEST } from '../data/tasit/olaylar.js';
 import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
 import { TEBLIG_METNI } from '../data/tasit/teblig-metin.js';
 import { YAZILAR, YAZI_SAYFASI, YAZI_KONTROL } from '../data/tasit/yazilar.js';
+import { DURUMLAR, NE_YAPILIR_KONTROL } from '../data/tasit/ne-yapilir.js';
 import { islemRehberi, yurtdisiGun, sureAsimi, kullanabilirMi, ara, maddeBul, olayAyristir, SONUC_ADI } from '../modules/tasit.js';
 
 const $ = s => document.querySelector(s);
@@ -35,7 +36,7 @@ atifAcici({
 });
 
 // ---------- Sekmeler ----------
-const SEKMELER = ['piramit', 'kim', 'rehber', 'sss', 'olaylar', 'arama', 'metin'];
+const SEKMELER = ['piramit', 'kim', 'rehber', 'neyap', 'sss', 'olaylar', 'arama', 'metin'];
 function sekme(id, odak = false) {
   if (!SEKMELER.includes(id)) id = 'piramit';
   for (const s of SEKMELER) { $('#' + s).hidden = s !== id; const t = $('#t-' + s); t.setAttribute('aria-selected', String(s === id)); t.tabIndex = s === id ? 0 : -1; }
@@ -393,4 +394,31 @@ $('#yazi-liste').innerHTML = YAZILAR.map(y => `<article class="tasit-yazi${y.dur
   <details class="madde"><summary>Yazının metni</summary>${y.metin.map(p => `<p>${esc(p)}</p>`).join('')}<p><a href="${esc(y.url)}" target="_blank" rel="noopener">Bakanlığın PDF’ini aç</a></p></details>
 </article>`).join('');
 
-sekme(location.hash.slice(1));
+// ---------- Ne yapmalıyım? ----------
+$('#neyap-not').textContent = 'Durumu seç: sırayla yapılacak işlemler, bakılacak hususlar, istenecek belgeler ve sonuç çıkar. Özetler Tebliğ (Seri No: 1) ve üst normlardan; hüküm için madde düğmesinden tam metni aç. Kontrol ' + trTarih(NE_YAPILIR_KONTROL) + '.';
+const gruplar = [...new Set(DURUMLAR.map(d => d.grup))];
+$('#neyap-secim').innerHTML = gruplar.map(g => `<div class="neyap-grup"><span class="muted">${esc(g)}</span>${DURUMLAR.filter(d => d.grup === g).map(d => `<button type="button" class="neyap-dugme" data-durum="${d.id}" aria-pressed="false">${esc(d.baslik)}</button>`).join('')}</div>`).join('');
+const liste = (baslik, xs, sirali) => xs?.length ? `<h3>${baslik}</h3><${sirali ? 'ol' : 'ul'}>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</${sirali ? 'ol' : 'ul'}>` : '';
+function durumGoster(id, odak) {
+  const d = DURUMLAR.find(x => x.id === id); if (!d) return;
+  for (const b of document.querySelectorAll('.neyap-dugme')) b.setAttribute('aria-pressed', String(b.dataset.durum === id));
+  const yazi = d.yazi && YAZILAR.find(y => y.tarih === d.yazi);
+  $('#neyap-sonuc').innerHTML = `<article class="panel neyap-kart"><h2>${esc(d.baslik)}</h2><p>${esc(d.tarif)}</p>
+    ${liste('Ne yapılır', d.yapilacak, true)}${liste('Neye bakılır', d.kontrol)}${liste('İstenecek belgeler', d.belge)}${liste('Sonuç ve yaptırım', d.sonuc)}
+    <p class="iliski"><span>Dayanak:</span> ${d.teblig.map(n => `<button type="button" class="ref" data-teblig-madde="${esc(n)}">Tebliğ m.${esc(n)} tam metin</button>`).join(' ')} ${refler(d.ref)}</p>
+    ${yazi ? `<p class="iliski"><span>Tasarruflu yazı:</span> <button type="button" class="ref" data-yazi-ac="${esc(yazi.tarih)}">${esc(yazi.konu)} (${trTarih(yazi.tarih)})</button></p>` : ''}
+  </article>`;
+  history.replaceState(null, '', '#neyap-' + id);
+  if (odak) $('#neyap-sonuc').scrollIntoView({ block: 'start' });
+}
+$('#neyap-secim').addEventListener('click', e => { const b = e.target.closest('[data-durum]'); if (b) durumGoster(b.dataset.durum, true); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-yazi-ac]'); if (!b) return;
+  sekme('metin'); const i = YAZILAR.findIndex(y => y.tarih === b.dataset.yaziAc); const a = document.querySelectorAll('#yazi-liste article')[i];
+  if (a) { a.querySelector('details').open = true; a.scrollIntoView({ block: 'start' }); }
+});
+
+const ilkHash = location.hash.slice(1);
+if (ilkHash.startsWith('neyap-')) { sekme('neyap'); durumGoster(ilkHash.slice(6)); } else
+ sekme(location.hash.slice(1));
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h.startsWith('neyap-')) { sekme('neyap'); durumGoster(h.slice(6)); } });

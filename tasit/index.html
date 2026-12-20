@@ -14,6 +14,7 @@
   <button role="tab" id="t-piramit" aria-controls="piramit" aria-selected="true">Mevzuat Piramidi</button>
   <button role="tab" id="t-kim" aria-controls="kim" aria-selected="false">Kim Getirebilir / Getiremez</button>
   <button role="tab" id="t-rehber" aria-controls="rehber" aria-selected="false">İşlem Rehberi</button>
+  <button role="tab" id="t-neyap" aria-controls="neyap" aria-selected="false">Ne Yapmalıyım?</button>
   <button role="tab" id="t-sss" aria-controls="sss" aria-selected="false">SSS</button>
   <button role="tab" id="t-olaylar" aria-controls="olaylar" aria-selected="false">Örnek Olaylar</button>
   <button role="tab" id="t-arama" aria-controls="arama" aria-selected="false">Mevzuat Arama</button>
@@ -50,6 +51,13 @@
     <div class="tasit-alanlar"><label>İzin süresinin sonu<input type="date" id="a-son"></label><label>Çıkış veya tespit günü<input type="date" id="a-cikis"></label></div>
     <button type="button" class="primary" id="asim-hesapla">Değerlendir</button><div id="a-sonuc" aria-live="polite"></div>
   </details>
+</section>
+
+<section id="neyap" role="tabpanel" aria-labelledby="t-neyap" class="tasit-bolum no-print" hidden>
+  <h2>Karşıma gelen durumda ne yapmalıyım?</h2>
+  <p class="muted" id="neyap-not"></p>
+  <div id="neyap-secim" class="neyap-secim"></div>
+  <section id="neyap-sonuc" aria-live="polite"></section>
 </section>
 
 <section id="sss" role="tabpanel" aria-labelledby="t-sss" class="tasit-bolum no-print" hidden>

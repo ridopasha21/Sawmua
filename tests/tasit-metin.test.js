@@ -21,3 +21,15 @@ test('tasarruflu yazılar: Bakanlık sitesindeki taşıtla ilgili üç yazı, at
     for (const n of y.teblig) assert.ok(TEBLIG_METNI.maddeler.some(m => m.no === n), n);
   }
 });
+
+test('Ne yapmalıyım: her durumun işlemleri, belgeleri ve dayanakları var; atıflar çözülür', async () => {
+  const { DURUMLAR } = await import('../data/tasit/ne-yapilir.js');
+  assert.ok(DURUMLAR.length >= 12);
+  assert.equal(new Set(DURUMLAR.map(d => d.id)).size, DURUMLAR.length);
+  for (const d of DURUMLAR) {
+    assert.ok(d.yapilacak.length && d.sonuc.length && d.teblig.length, d.id);
+    for (const n of d.teblig) assert.ok(TEBLIG_METNI.maddeler.some(m => m.no === n), d.id + ' m.' + n);
+    for (const r of d.ref) assert.ok(maddeBul(r)?.madde, d.id + ' ' + r);
+    if (d.yazi) assert.ok(YAZILAR.some(y => y.tarih === d.yazi), d.id);
+  }
+});

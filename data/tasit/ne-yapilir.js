@@ -1,0 +1,193 @@
+// Taşıt: “Ne yapmalıyım?” Muayene memurunun karşılaştığı durumlar için yapılacak işlemler.
+// Her madde Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No: 1) ve üst normlardan özetlenmiştir;
+// hüküm için “teblig” listesindeki maddelerin tam metni (Tebliğ ve Yazılar sekmesi) esastır. Kontrol: 21.12.2026.
+// Alanlar: yapilacak (sırayla yapılacak işlemler), kontrol (bakılacak hususlar), belge (istenecek belgeler), sonuc (yaptırım ve sonuç),
+// teblig (Tebliğ madde numaraları), ref (sitedeki özet maddeleri: modules/tasit.js maddeBul), yazi (ilgili tasarruflu yazının tarihi).
+
+export const NE_YAPILIR_KONTROL = '2026-12-21';
+
+export const DURUMLAR = [
+  {
+    id: 'sure-uzatimi', baslik: 'Süre uzatımı istiyor', grup: 'Başvuru',
+    tarif: 'Hak sahibi, sürücü veya firma yetkilisi taşıtın Türkiye’de kalma süresinin uzatılmasını istiyor.',
+    yapilacak: [
+      'Başvurunun taşıtın yurtta kalma süresi içinde yapılıp yapılmadığına bak. Başvuru herhangi bir gümrük idaresine yapılabilir.',
+      'Gerekçeyi resmî belgeyle doğrula: kaza, yangın gibi beklenmeyen hal, herkesçe bilinen olağan dışı durum, hastalık, tutukluluk; ticari taşıtta yükün gecikmesi için ihracatçıdan belge.',
+      'Uygun bulursan süreyi uzat ve Taşıt-1 programında “Gerekçe” alanını seç (emeklilik, hastalık, ikamet izni, tutukluluk, mücbir sebep veya beklenmeyen hal, diğer). “Diğer” seçilirse açıklama yaz.',
+      'Başvuru süre bittikten sonra geldiyse ve talep uygunsa süreyi uzat, ayrıca GK m.241/1 uyarınca usulsüzlük cezası uygula.',
+    ],
+    kontrol: [
+      'Sağlık raporunda istirahat süresi yazılı olmalı; özel hastane, poliklinik veya özel doktor raporu il sağlık müdürlüğünce ya da sağlık grup başkanlığınca onaylı olmalı. Süresi belli olmayan veya onaysız raporla süre uzatılmaz.',
+      'Girişte gösterilmeyen emeklilik belgesi sonradan getirilirse emeklilere verilen 730 günlük süre gözetilir.',
+      'Yurt dışından emeklilerin yeni süre başvurusu, mücbir sebep yoksa izin süresinin bitmesinden önceki son üç ay içinde yapılmalı (Karar m.19/8).',
+      'Geçici giriş belgesi, yabancı taşıtlar geçici giriş karnesi veya formu ile gelen taşıtta başvuru kefil kuruluş ya da belgeyi veren kuruluş aracılığıyla yapılır (formda doğrudan gümrüğe); bir seferde en çok 24 ay verilir; geliş amacındaki şartların sürdüğü belgelenmeli.',
+    ],
+    belge: ['Dilekçe', 'Gerekçeyi gösteren resmî belge (rapor, tutanak, mahkeme veya savcılık yazısı, ihracatçı belgesi)', 'Emeklide çalışmaya bağlı emeklilik belgesi ve onaylı Türkçe tercümesi'],
+    sonuc: ['Süresinde ve belgeli başvuru: süre uzatılır, ceza yok.', 'Süre geçtikten sonra uygun bulunan başvuru: süre uzatılır ve GK m.241/1 uygulanır.', 'Belgesiz veya uygun olmayan başvuru: talep karşılanmaz; süre sonunda taşıt yurt dışı edilmeli ya da gümrüğe teslim edilmeli.'],
+    teblig: ['17'], ref: ['karar:m.19/8', 'kanun:m.241'], yazi: '2025-02-25',
+  },
+  {
+    id: 'sure-asimi', baslik: 'Süresi bitmiş taşıt', grup: 'Tespit',
+    tarif: 'Taşıtın izin süresi bitmiş; çıkışta, yolda ya da emniyetin teslimiyle tespit edildi.',
+    yapilacak: [
+      'İzin süresinin bitiş günü ile çıkış veya tespit gününü programdan al; aradaki süreye göre hükmü belirle (İşlem Rehberi sekmesindeki “Süre aşımı: hangi hüküm?” aracı).',
+      'Süre aşımı üç ayı geçmiyorsa GK m.241’e, üç ayı aşıyorsa GK m.238’e göre işlem yap.',
+      'GK m.238 uygulanacaksa geçici ithal iznini iptal et, taşıtı teslim al; vergiyi Tebliğ m.20’deki kişi veya kuruluş adına takibe başla.',
+      'Taşıt emniyetçe ya da başka bir yolla teslim edildiyse ceza işlemini teslim alan gümrük idaresi yapar ve sonucu giriş gümrük idaresine bildirir.',
+    ],
+    kontrol: [
+      'Süre uzatımı, taşıtsız çıkış kaydı ya da gümrük gözetiminde geçen süre var mı?',
+      'Hak sahibinin ölümü, kaza veya çalınma gibi vergi aranmayan bir durum var mı? Varsa ilgili durumu seç.',
+    ],
+    belge: ['Programdaki giriş, süre ve uzatım kayıtları', 'Tespit tutanağı'],
+    sonuc: [
+      'GK m.238’de taşıt gözetimdeyse ÖTV tahakkuka katılmaz; taşıt yoksa ÖTV dahil edilir (Tebliğ m.20/3).',
+      'GK m.238 cezası tahsil edilir veya teminata bağlanırsa taşıtın çıkışına izin verilir (m.20/5).',
+      'Vergi ve ceza ödenmiş olsa da taşıt serbest dolaşıma girmez; yurt dışı edilmesi gerekir (m.20/7).',
+    ],
+    teblig: ['18', '19', '20'], ref: ['kanun:m.238', 'kanun:m.241'],
+  },
+  {
+    id: 'hak-sahibi-disinda', baslik: 'Başkası kullanıyor', grup: 'Tespit',
+    tarif: 'Taşıtı hak sahibi dışında biri kullanıyor; kiralanmış, ödünç verilmiş ya da satılmış olabilir.',
+    yapilacak: [
+      'Kullananın kim olduğunu ve hak sahibiyle ilişkisini belirle: eş, usul veya füru mu, ikameti yurt dışında mı, hak sahibi araçta mı?',
+      'Kullanım Tebliğ m.26’daki izinli hallerden birine girmiyorsa şartların ihlalidir: GK m.238’e göre işlem yap, geçici ithal iznini iptal et ve taşıtı teslim al.',
+      'Para cezalarını kullanan ve kullandıran adına ayrı ayrı takip et (Karar m.17–18 ve Bakanlık açıklaması). Vergi takibini Tebliğ m.20/1’deki kişi veya kuruluş adına başlat.',
+      'Kaçakçılık şüphesi varsa 5607 sayılı Kanun hükümleri saklıdır; tutanakla adli birimlere bildir.',
+    ],
+    kontrol: [
+      'Turistik kolaylıkla gelen taşıtı yurt dışında ikamet eden eş, usul veya füru kullanabilir; hak sahibi araçtaysa yurt dışında ikamet eden başka kişiler de kullanabilir (m.26/1-a, 14.8.2026 değişikliği).',
+      'Geçici giriş belgesi, karne veya formla gelen taşıtı yalnız eş, usul veya füru kullanabilir; görevli kişi, hizmet akdiyle çalışan Türkiye’de yerleşik şoför kullandırabilir (izin geçici trafik tescil belgesine yazılır).',
+      'Türkiye’de yerleşik kişi yalnız acil durumda ve hak sahibi araçtayken kullanabilir; hak sahibi yurt dışındayken kimse kullanamaz (Karar m.17–18).',
+    ],
+    belge: ['Kullananın pasaportu veya kimliği ve ikamet belgesi', 'Akrabalığı gösteren belge', 'Geçici trafik tescil belgesi (karne, belge veya form kapsamında)'],
+    sonuc: ['İzinli hal: işlem yok.', 'İzinsiz kullanım, kiralama, ödünç verme, izinsiz devir veya satış: GK m.238, izin iptali ve taşıtın teslim alınması (m.19/1).'],
+    teblig: ['26', '19', '20'], ref: ['karar:m.17', 'karar:m.18', 'kanun:m.238'],
+  },
+  {
+    id: 'tasitsiz-cikis', baslik: 'Taşıtsız yurt dışına çıkacak', grup: 'Başvuru',
+    tarif: 'Hak sahibi taşıtı Türkiye’de bırakıp geçici olarak yurt dışına çıkmak istiyor ya da taşıtsız çıktığı tespit edildi.',
+    yapilacak: [
+      'Kişiye iki yol söyle: Ek-7’deki taahhütnameyi vermek (gümrükte iki nüsha ya da e-Devlet’teki “yurtdışına taşıtsız çıkışlarda taahhütname verme veya kaldırma” hizmeti) veya taşıtı gümrük gözetimine bırakmak.',
+      'Taahhütnameyi gümrükte alıyorsan Taşıt-1’de “Taşıt işlemleri > Taşıtsız çıkış işlemleri” ekranında tescil kaydını çağır, taahhütname tarihini gir; aracın Türkiye’de park edeceği açık adresi ve cep telefonunu eksiksiz yaz. Bir nüshayı kişiye ver.',
+      'Gözetime bırakıyorsa taşıtı herhangi bir gümrük idaresi alabilir; yer yoksa tüzel kişiliği olan resmî veya özel kuruluştan taşıtı saklayacağına ve kullanmayacağına dair taahhütname alarak uygun yere koy. Pasaporta meşruhat ver, giriş kaydını kapat.',
+      'Pasaport işlemi sırasında taahhüt veya gözetim yapılmadığı anlaşılırsa kişi önce gümrük idaresine yönlendirilir.',
+    ],
+    kontrol: ['Daha önce taahhütsüz çıkışlar var mı? Tespit tarihine kadar bütün çıkışlar tek fiil sayılır.'],
+    belge: ['Ek-7 taahhütname (iki nüsha) veya e-Devlet taahhüt kaydı', 'Gözetime bırakmada kuruluşun saklama taahhütnamesi'],
+    sonuc: ['Taahhüt veya gözetim olmadan taşıtsız çıkış tespit edilirse: GK m.241/6-e (bütün çıkışlar tek fiil).'],
+    teblig: ['27'], ref: ['teblig:m.27', 'kanun:m.241'], yazi: '2025-02-25',
+  },
+  {
+    id: 'vekalet', baslik: 'Vekâletle yurt dışı etme', grup: 'Başvuru',
+    tarif: 'Turistik kolaylıkla gelen taşıtı başka biri vekâletle yurt dışına çıkarmak istiyor.',
+    yapilacak: [
+      'Vekâlet alan kişinin Türkiye Gümrük Bölgesi dışında yerleşik olduğunu kontrol et.',
+      'Vekâlet veren ve alan birlikte başvurmalı. Vekâletname elçilik, konsolosluk veya noter onaylıysa vekâlet alanın tek başına başvurması yeterli.',
+      'Taşıt-1’de ilk giriş kaydını kapat, devralan adına yeni giriş kaydı oluştur.',
+      'Süre: taşıtın kalan süresi ile devralan için hesaplanan süreden kısa olanı ver. Devralan emekliyse emeklilere özgü düzenlemeyi gözet.',
+      'Devralanın ya da taşıtın süresi yoksa en çok 7 gün vererek taşıtın yurt dışı edilmesini sağla.',
+    ],
+    kontrol: ['Hak sahibi öldüyse mahkeme kararıyla belirlenen bütün mirasçıların vekâleti gerekir (m.29/4).'],
+    belge: ['Geçerli vekâletname (onaylıysa tek başvuru yeterli)', 'Vekâlet alanın pasaportu ve yurt dışı ikamet belgesi'],
+    sonuc: ['Şartlar tamamsa çıkışa izin verilir; süre yoksa en çok 7 gün.'],
+    teblig: ['29'], ref: ['teblig:m.29', 'teblig:m.23'],
+  },
+  {
+    id: 'mulkiyet-devri', baslik: 'Taşıtı devretmek istiyor', grup: 'Başvuru',
+    tarif: 'Hak sahibi Türkiye’deki geçici ithal taşıtın mülkiyetini başkasına devretmek istiyor.',
+    yapilacak: [
+      'Taşıtın hangi kapsamda geldiğine bak.',
+      'Turistik kolaylıkla programa kaydedilerek gelen taşıtın mülkiyeti başkasına devredilemez. Tek istisna: geçici giriş belgesi, karne veya formla taşıt getirme hakkı olan aile ünitesindeki birine devir.',
+      'Geçici giriş belgesi, karne veya formla gelen taşıt, aynı belgelerle taşıt getirme hakkı olan birine devredilebilir.',
+      'İzin verilen devirde iki şart ara: devrin kişinin asıl ikametgâhının bulunduğu ülkede ya da o ülkenin elçilik veya konsolosluğunda yapıldığı belgelenmeli ve taşıt gümrük gözetimine alınmalı.',
+    ],
+    kontrol: ['Devir izinsiz yapılmışsa ya da taşıt satılmışsa “Başkası kullanıyor” durumuna bak (GK m.238).'],
+    belge: ['Devir belgesi (ikamet ülkesinde veya o ülkenin temsilciliğinde düzenlenmiş)', 'Devralanın taşıt getirme hakkını gösteren belge'],
+    sonuc: ['Şartlar tamamsa devre izin verilir; değilse devir yapılamaz.'],
+    teblig: ['28'], ref: ['teblig:m.28'],
+  },
+  {
+    id: 'kaza', baslik: 'Kaza veya hasar', grup: 'Olay',
+    tarif: 'Taşıt kazada ya da başka bir nedenle hasar görüp kullanılamaz hâle geldi.',
+    yapilacak: [
+      'Kazayı belgeyle doğrula: ölümlü veya yaralanmalı kazada mahkeme kararı ya da savcılık yazısı; diğerlerinde emniyet veya jandarma olay yeri tespit tutanağı ya da sigorta eksperinin raporu.',
+      'Kişiye iki yol söyle: taşıtı yurt dışına çıkarmak veya gümrüğe terk etmek.',
+      'Yurt dışına çıkacaksa taşıtı bir gümrük idaresine teslim al; heyet ayniyeti tespit ettikten sonra çıkışa izin ver.',
+      'Terk edilecekse terk dilekçesini al; taşıt getirilirse heyetle tam tespit yap, getirilemiyorsa en yakın gümrük idaresinin heyeti olay yerinde giriş ayniyetine uygunluğu belirleyip tutanak düzenler. Taşıt tasfiyeye tabi olur.',
+      'Tamir istenirse gümrükçe uygun görülen yerde ve gümrük gözetiminde yaptırılır. Tamir süre sonundan sonraya uzarsa bunu yerinde tutanağa bağla; tamirden sonra taşıt gözetime alınır.',
+    ],
+    kontrol: ['Başvuru sigorta şirketinden geliyorsa şirketin yetkilendirildiği ya da tazminat ödendiği ispatlanmalı.', 'Yedek parça sözlü beyan formuyla teminatlı ya da memur refakatinde girer; montaj ve eski parçanın çıkışı veya terki belgelenince teminat çözülür.'],
+    belge: ['Kaza belgesi (mahkeme veya savcılık yazısı, tutanak ya da ekspertiz raporu)', 'Terk dilekçesi (terk edilecekse)', 'Sigorta şirketinin yetki veya tazminat belgesi (şirket başvuruyorsa)'],
+    sonuc: ['Kullanılamaz hâle gelen taşıtın vergileri aranmaz; taşıt yurt dışı edilir ya da gümrüğe terk edilir.'],
+    teblig: ['31', '19'], ref: ['teblig:m.31'],
+  },
+  {
+    id: 'calinma', baslik: 'Taşıt çalındı', grup: 'Olay',
+    tarif: 'Taşıtın çalındığı bildiriliyor ya da çalınan taşıt bulundu.',
+    yapilacak: [
+      'Emniyet veya jandarmanın çalınma belgesi ile mahkeme kararı ya da savcılık belgesini al.',
+      'Belgeler uygunsa giriş kaydını çalındığı tarih itibarıyla ve “çalıntı” kaydıyla kapat. Turistik kolaylıkla gelen taşıtta pasaportta gerekli işlemi yap; karne, belge veya formla geldiyse bunlarda çıkış işlemini yap.',
+      'Karne, belge veya formla gelen taşıtta teminatın çözülmesi ve kaydın kapatılması için geçici ithalin yapıldığı gümrük idaresine bildir.',
+      'Taşıtın ihbar kayıtlarına alınmasını sağla; belge örneklerini Bakanlığa (Gümrükler Genel Müdürlüğü) gönder.',
+      'Çalınan taşıt bulunursa gözetime al, sahibine tebligat yap. Taşıt geçici depolanan eşya sayılır; süresinde teslim alınmazsa tasfiye edilir. Sahibi başvurursa kalan süreyle yeni giriş işlemi yapılır.',
+    ],
+    kontrol: ['Sigorta şirketi taşıtı yurt dışı etmek isterse yetkilendirildiği ya da tazminat ödendiği ispatlanmalı.'],
+    belge: ['Emniyet veya jandarmanın çalınma belgesi', 'Mahkeme kararı veya savcılık belgesi'],
+    sonuc: ['Çalındığı ispatlanan taşıtın vergileri aranmaz.'],
+    teblig: ['30'], ref: ['teblig:m.30'],
+  },
+  {
+    id: 'teslim-tasfiye', baslik: 'Gümrüğe bırakmak istiyor', grup: 'Başvuru',
+    tarif: 'Hak sahibi taşıtı geçici olarak gümrüğe teslim etmek istiyor ya da teslim alınan taşıtın süresi doluyor.',
+    yapilacak: [
+      'Geçici bırakan hak sahibinden Ek-8’deki geçici bırakma dilekçesini al. Dilekçe, süre dolunca tasfiye uygulanacağını bildiğini gösterir.',
+      'Teslim alınan taşıt gümrük gözetiminde üç ay kalabilir; talep edilirse mücbir sebep belgesi aranmadan üç aya kadar uzatılabilir. Yediemin otoparkına teslimde süre yediemine teslim tarihinden başlar.',
+      'Bu sürede malik, mirasçılar, hak sahibi veya temsilcileri gümrükçe onaylanmış bir işlem başlatmazsa ve adli veya idari bir inceleme yoksa GY m.86’ya göre tasfiye uygula.',
+    ],
+    kontrol: ['Taşıt hakkında süren adli veya idari araştırma, soruşturma ya da kovuşturma var mı? Varsa tasfiye yapılmaz.'],
+    belge: ['Ek-8 geçici bırakma dilekçesi', 'Uzatma talebi (varsa)'],
+    sonuc: ['Süre içinde işlem başlatılmazsa taşıt tasfiye edilir.'],
+    teblig: ['32', '27'], ref: ['teblig:m.32'],
+  },
+  {
+    id: 'olum', baslik: 'Hak sahibi öldü', grup: 'Olay',
+    tarif: 'Geçici ithal izni verilen kişi öldü; taşıt Türkiye’de.',
+    yapilacak: [
+      'Ölümü belgeyle doğrula.',
+      'Taşıt üçüncü kişilerce getirilirse ceza uygulamadan teslim al.',
+      'Mirasçılar taşıtı yurt dışına çıkarmak isterse mahkeme kararıyla belirlenen bütün mirasçıların vekâletini iste.',
+      'Taşıt gümrüğe teslim edilmez ya da yurt dışı edilmezse vergiyi mirası reddetmeyen mirasçılardan tahsil et; para cezası uygulama.',
+    ],
+    kontrol: ['Mirasçılık belgesi ve mirasın reddi kaydı.'],
+    belge: ['Ölüm belgesi', 'Mirasçılık belgesi (mahkeme kararı)', 'Bütün mirasçıların vekâleti (yurt dışı etmede)'],
+    sonuc: ['Ceza yok; taşıt teslim alınır ya da yurt dışı edilir, aksi hâlde vergi mirasçılardan alınır.'],
+    teblig: ['19', '20', '29'], ref: ['teblig:m.29'],
+  },
+  {
+    id: 'kayit-kapatma', baslik: 'Taşıt çıktı ama kayıt açık', grup: 'Başvuru',
+    tarif: 'Taşıt yurt dışına çıkmış ama pasaporta çıkış kaşesi basılmamış ya da taşıt takipte görünüyor.',
+    yapilacak: [
+      'Kişi herhangi bir gümrük idaresine başvurabilir. Çıkış yapıldığı anlaşılırsa pasaporta çıkış “taşıt kaşesi” bas ve kaydı kapat.',
+      'Takibe geçilmiş taşıtta yabancı ülke resmî kuruluşlarının belgesiyle taşıtın yurt dışında olduğu ispatlanırsa ya da taşıtın bir gümrük idaresince teslim alındığı veya terk edildiği anlaşılırsa kaydı kapat.',
+      'Takibin durması için sonucu giriş gümrük idaresine ve Bakanlığa (Gümrükler Genel Müdürlüğü) bildir.',
+    ],
+    kontrol: ['Programdaki çıkış kaydı, yabancı ülke resmî belgesi ve kefil veya taahhüt veren kuruluşun bildirimi.'],
+    belge: ['Pasaport', 'Yabancı ülke resmî kuruluşunun belgesi (takipteki taşıtta)'],
+    sonuc: ['Çıkış ispatlanırsa kayıt kapatılır ve takip durur.'],
+    teblig: ['21', '18'], ref: [],
+  },
+  {
+    id: 'tamir-zoll', baslik: 'Tamire gelen veya ZOLL plakalı', grup: 'Giriş',
+    tarif: 'Taşıt yurt dışından tamir, bakım, onarım veya tadilat için sürülerek geliyor ya da geçici (ZOLL) plakalı.',
+    yapilacak: [
+      'Tamir, bakım, onarım veya tadilat için gelen kişisel ve ticari taşıtları 2 No.lu Taşıt Takip Programına kaydet.',
+      'Yabancı ülke çıkışlı Türkiye varışlı ya da transit geçen ZOLL plakalı taşıta en çok 15 gün ver.',
+    ],
+    kontrol: ['ZOLL plakalı taşıt süresinde çıkmazsa 5607 saklı kalmak üzere GK m.241’in transite ilişkin hükümleri uygulanır.'],
+    belge: ['Tamir amacını gösteren belge', 'Geçici plaka belgesi'],
+    sonuc: ['ZOLL plakada süre aşımı: GK m.241 (transit hükümleri).'],
+    teblig: ['22', '19'], ref: ['kanun:m.241'],
+  },
+];
