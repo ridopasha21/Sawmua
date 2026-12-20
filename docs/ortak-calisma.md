@@ -605,6 +605,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi eksik ÜGD tebliği olup olmadığını sordu. Mevzuat Bilgi Sistemi başlık aramasıyla (POST /Anasayfa/MevzuatDatatable, “ÜRÜN GÜVENLİĞİ VE DENETİMİ”) yürürlükteki bütün ÜGD tebliğleri listelendi. Eksik iki tebliğ: 2026/33 (MevzuatNo 41201) ve 2023/24 pamuk (39962). Metinler `scripts/veri/urun-guvenligi/<No>.txt`; `import-urun-guvenligi.py` → `MADDE_TEBLIGLERI` (kapsam cümlesi ve her kod metinde aranır). Ekin `kosul` alanı satırda gösterilir.
 - Maviş’in kaynak dizininde (PR #68) 2026/33 “değişiklik” türünde yazılı; aslında GTİP listeli asıl tebliğdir (İthalat 2025/7’nin yeni adı). 2026/34–42 numaraları dizinin kendi sıralaması mı resmî numara mı, kontrol edilmeli; değişikliklerin hepsi konsolide metinlerde işli olduğu için veriye etkisi yok.
 
+## 20 Aralık 2026 · Claude — Resmî Gazete taraması (son 14 gün)
+
+- `rg-takip.py --geri 14` bulguları tek tek kontrol edildi. İşlenmemiş tek kayıt PET cips korunma uzatmasıydı (12117, Tebliğ 2026/7); `RG_GUNCELLEME` ile işlendi. Karar PDF'i taranmış görüntü, OCR ile okundu (`scripts/veri/tpsa/rg/`). 12129 ve 12131 ÖTV kararları ile 219 ve 220 seri no Gümrük Genel Tebliğleri önceden işlenmişti. Maviş: Bakanlık korunma listesi yenilenince 252 numaralı dosyayı listeyle karşılaştır, aynıysa `RG_GUNCELLEME`'den sil.
+
 ## 20 Aralık 2026 · Claude — Dipnotlu EMY ve Tütün Fonu (kemt/ dokunuldu)
 
 - `modules/gumruk-tablosu.js` → `emyDipnotlari(notes)`: “Gümrük vergisi oranları ile birlikte …” ve “Bu gümrük vergisine ilave olarak …” dipnotları Diğer Ülkeler EMY'si; “X için …” ve “DTÖ üyesi olmayan …” dipnotları yalnız o ülkeler. Dipnot metninin başındaki “:” temizlendi.

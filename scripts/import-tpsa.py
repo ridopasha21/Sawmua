@@ -33,6 +33,19 @@ DUZELTME = {
              '70.07 (7007.19.80.00.13 ve 7007.19.80.00.14 hariç); temperlenmiş veya lamine edilmiş emniyet camları.'),
 }
 
+# Bakanlık listesi henüz yenilenmemişken Resmî Gazete'de yayımlanan önlem kararları (dosya no → güncelleme).
+# Kaynak metinler scripts/veri/tpsa/rg/ altında; liste yenilenince kayıt listeyle aynıysa buradan silinir.
+RG_GUNCELLEME = {
+    '252': dict(  # PET cips, ikinci uzatma: 12117 sayılı Cumhurbaşkanı Kararı (RG 11.12.2026/33457), Tebliğ 2026/7
+        asama='II. UZATMA (2026-2029)', bitis='2029-12-12',
+        tebligler=[{'tur': 'Soruşturma Kapanış', 'no': '2026/7', 'rgNo': '33457', 'rgTarih': '2026-12-11'},
+                   {'tur': 'Önlem Karar', 'no': '12117', 'rgNo': '33457', 'rgTarih': '2026-12-11'}],
+        donemler=[{'bas': '2026-12-13', 'bit': '2027-12-12', 'miktar': '0,048 ABD Doları/Kg'},
+                  {'bas': '2027-12-13', 'bit': '2028-12-12', 'miktar': '0,046 ABD Doları/Kg'},
+                  {'bas': '2028-12-13', 'bit': '2029-12-12', 'miktar': '0,044 ABD Doları/Kg'}],
+        kontenjan=['Karar ekindeki ülkeler (gelişmekte olan ülkeler) için her dönemde toplam 10.926 ton tarife kontenjanı; bir ülke için en çok 3.642 ton (12117 m.4)']),
+}
+
 # Tablodaki ülke adı → sitedeki menşe ülke adı (modules/mense.js ULKELER).
 ULKE_OZEL = {'Çin Halk Cumhuriyeti': 'Çin', 'Çek Cumhuriyeti': 'Çekya', 'Slovak Cumhuriyeti': 'Slovakya', 'Çin Tayvanı': 'Tayvan',
              'Bosna Hersek': 'Bosna-Hersek', 'Kuzey Makedonya Cumhuriyeti': 'Kuzey Makedonya', 'Rusya Federasyonu': 'Rusya Federasyonu'}
@@ -181,6 +194,14 @@ def main():
         'damping': damping(a.damping),
         'korunma': korunma(a.korunma),
     }
+    for o in veri['korunma']:
+        g = RG_GUNCELLEME.get(o['dosya'])
+        if g:
+            o.update(asama=g['asama'], bitis=g['bitis'], kontenjan=g['kontenjan'], rgGuncelleme=True)
+            o['tebligler'] = o['tebligler'] + g['tebligler']
+            o['donemler'] = o['donemler'] + g['donemler']
+    if missing := set(RG_GUNCELLEME) - {o['dosya'] for o in veri['korunma']}:
+        raise SystemExit(f'RG güncellemesi listede yok: {missing}')
     CIKTI.write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print(f'{CIKTI.relative_to(KOK)}: {len(veri["damping"])} damping/sübvansiyon satırı, {len(veri["korunma"])} korunma önlemi, '
           f'{CIKTI.stat().st_size // 1024} KB')
