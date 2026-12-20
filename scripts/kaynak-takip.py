@@ -22,6 +22,8 @@ SAYFALAR = {
     'ihtisas': ('İhtisas gümrükleri', 'https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/ihtisas-gumrukleri-uygulamasi/ihtisas-gumrukleri', 'data/gumruk/ihtisas.json, scripts/import-ihtisas.py'),
     'kontenjan': ('Tarım ürünlerinde tarife kontenjanları', 'https://ticaret.gov.tr/ithalat/askiya-alma-ve-tarife-kontenjani/tarim-urunlerinde-acilan-tarife-kontenjanlari', 'data/gumruk/kontenjan.json, scripts/import-kontenjan.py'),
     'damping-sayfa': ('Damping ve sübvansiyon sayfası', 'https://ticaret.gov.tr/ithalat/ticaret-politikasi-savunma-araclari/damping-ve-subvansiyon', 'data/gumruk/tpsa.json, scripts/import-tpsa.py'),
+    'tasarruflu-2025': ('Tasarruflu yazılar (2025)', 'https://ticaret.gov.tr/gumruk-islemleri/mevzuat/tasarruflu-yazilar/2025', 'data/tasit/yazilar.js, scripts/tasit-yazilar.py'),
+    'tasarruflu-2026': ('Tasarruflu yazılar (2026)', 'https://ticaret.gov.tr/gumruk-islemleri/mevzuat/tasarruflu-yazilar/2026', 'data/tasit/yazilar.js, scripts/tasit-yazilar.py'),
     'korunma-sayfa': ('Korunma önlemleri (yürürlükteki)', 'https://ticaret.gov.tr/ithalat/ticaret-politikasi-savunma-araclari/korunma-onlemleri/yururlukteki-onlemler', 'data/gumruk/tpsa.json, scripts/import-tpsa.py'),
 }
 ESKI_GUN = 45

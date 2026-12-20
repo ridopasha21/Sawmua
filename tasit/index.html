@@ -17,6 +17,7 @@
   <button role="tab" id="t-sss" aria-controls="sss" aria-selected="false">SSS</button>
   <button role="tab" id="t-olaylar" aria-controls="olaylar" aria-selected="false">Örnek Olaylar</button>
   <button role="tab" id="t-arama" aria-controls="arama" aria-selected="false">Mevzuat Arama</button>
+  <button role="tab" id="t-metin" aria-controls="metin" aria-selected="false">Tebliğ ve Yazılar</button>
 </div>
 
 <section id="piramit" role="tabpanel" aria-labelledby="t-piramit" class="tasit-bolum no-print">
@@ -73,6 +74,21 @@
     <li>Bakanlık SSS’si, rehber ve duyurular bağlayıcı norm değildir; normla çeliştiği düşünülürse norm uygulanır ve üst birime sorulur.</li>
     <li>Olay tarihinde yürürlükteki metne bak: maddenin “Değişik” ve “Ek” notlarındaki Resmî Gazete tarihlerini olay tarihiyle karşılaştır.</li>
     <li>Bu sitedeki kontrol tarihi eskiyse resmî metni bağlantıdan yeniden aç; Resmî Gazete takibi her sabah yapılır.</li></ol></details>
+</section>
+
+<section id="metin" role="tabpanel" aria-labelledby="t-metin" class="tasit-bolum no-print" hidden>
+  <section class="panel">
+    <h2>Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No: 1): tam metin</h2>
+    <p class="muted" id="teblig-kunye"></p>
+    <label class="tasit-metin-ara">Tebliğ metninde ara<input type="search" id="teblig-q" placeholder="Örn. vekâletname, 15 gün, kaza, Ek-7"></label>
+    <p class="muted" id="teblig-say" aria-live="polite"></p>
+    <div id="teblig-metin"></div>
+  </section>
+  <section class="panel">
+    <h2>Tasarruflu yazılar</h2>
+    <p class="muted" id="yazi-kunye"></p>
+    <div id="yazi-liste"></div>
+  </section>
 </section>
 
 <section id="yazdir-ozet" class="tasit-yazdir" aria-hidden="true"></section>
