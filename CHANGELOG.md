@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 21.12.2026 · Google Drive yedeği
+- `scripts/yedek.py`: main dalını Drive bağlantısının 7 MB sınırına uyan zip parçalarına böler (site ve resmî kaynak dosyaları). İlk yedek proje sahibinin Drive'ında “sawmua yedekleri” klasörüne kondu; her hafta zamanlanmış görevle yenisi eklenir.
+
 ## 21.12.2026 · Taşıt: Ne Yapmalıyım?
 - Taşıt'a Yolcu'daki “Hangi İşlemi Yapmalıyım?” benzeri yeni sekme. 12 durum: süre uzatımı, süresi bitmiş taşıt, başkasının kullanması, taşıtsız çıkış, vekâletle yurt dışı etme, mülkiyet devri, kaza, çalınma, gümrüğe bırakma ve tasfiye, hak sahibinin ölümü, çıkışı yapılmış ama kaydı açık taşıt, tamir amaçlı ve ZOLL plakalı taşıt.
 - Her durumda sırayla yapılacak işlemler, bakılacak hususlar, istenecek belgeler, sonuç ve yaptırım; dayanak olarak Tebliğ maddesinin tam metni, sitedeki özetler ve ilgili tasarruflu yazı. Durum bağlantıyla paylaşılabilir (ör. `tasit/#neyap-kaza`).
