@@ -75,6 +75,9 @@ test.describe('Yabancı plakalı taşıtlar', () => {
     await expect(page.locator('#ara-sonuc h2').first()).toContainText('GK m.238');
     await expect(page.locator('#ara-sonuc .zincir').first()).toContainText('Muayenede kontrol');
     await page.locator('#ara-sonuc h2 .ref').first().click();
+    const panel = page.locator('.atif-panel').first();
+    await expect(panel.locator('.resmi-metin-govde')).toContainText('Madde 238');   // madde metni yerinde açılır
+    await panel.locator('[data-atif-git]').click();
     await expect(page.locator('#t-piramit')).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('details.madde[open]')).toContainText('m.238');
 
