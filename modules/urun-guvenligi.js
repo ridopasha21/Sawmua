@@ -34,6 +34,7 @@ const belgeler = t => [...new Set(t.belgeler.map(b => kucuk(b.split(': ').slice(
 const satirMetni = x => x.teblig.ad + ' (' + x.teblig.no + ') · ' + x.ek.ek + (x.sira ? ', sıra ' + x.sira : '') + ': ' + kucuk(x.ek.baslik) +
   ' · ' + noktali(x.kod) + (x.tanim ? ' “' + x.tanim + '”' : '') +
   (x.ek.tur === 'yasak' ? ' · ithali yasak (tanımdaki koşulla)' : x.ek.tur === 'bildirim' ? ' · bildirime tabi' : '') +
+  (x.ek.kosul ? ' · ' + x.ek.kosul : '') +
   (x.teblig.tareks ? ' · TAREKS' : '') + (belgeler(x.teblig).length ? ' · tebliğdeki belgeler: ' + belgeler(x.teblig).join(', ') : '');
 
 export function ugdSatiri(veri, gtip) {

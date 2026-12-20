@@ -73,3 +73,10 @@ test('KDV: 2007/13033 sayılı Kararla doğrulanan düzeltmeler', async () => {
   assert.equal(kdv('991900000011').durum, 'ozel');            // 99. fasıl: KDV m.16, tahmin yok
   assert.equal(kdv('480300100000').oran, '20');               // selüloz vatka listede yok
 });
+
+test('ürün güvenliği: 2026/33 elektrikli araç ve 2023/24 pamuk tebliğleri işli', () => {
+  const ates = satirOzeti('870380100011', T, v);
+  assert.match(ates.onlem.denetim.etiket, /2026\/33/);
+  assert.match(satirOzeti('520100900011', T, v).onlem.denetim.etiket, /2023\/24/);
+  assert.doesNotMatch(satirOzeti('871690300000', T, v).onlem.denetim.etiket ?? '', /2026\/33/);   // 8716.90 hariç
+});

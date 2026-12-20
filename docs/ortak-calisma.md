@@ -599,3 +599,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `data/ithalat-otv-kdv.js`: 7 KDV düzeltmesi (CHANGELOG’da). İkisi HS 2022 kod değişikliğinden: Kararın (II) 22 ve 33 tablolarındaki eski kodlar (2844.40.20/30, 9401.40) yeni kodlara bağlandı.
 - Testler: `tests/sorf.test.js` (GV dipnotu ve KDV düzeltmeleri). 299 birim, 46 tarayıcı testi.
 - Doğrulanmadan kalanlar: 3201.20.00.90.00’da Excel GV %0 diyor, satırın dipnotu %3; site %3 gösteriyor. Gözetim (Excel’de olup sitede olmayan 34) ve ihtisas farkları henüz tek tek bakılmadı.
+
+## 20 Aralık 2026 · Claude — Ürün güvenliğinde eksik tebliğler
+
+- Proje sahibi eksik ÜGD tebliği olup olmadığını sordu. Mevzuat Bilgi Sistemi başlık aramasıyla (POST /Anasayfa/MevzuatDatatable, “ÜRÜN GÜVENLİĞİ VE DENETİMİ”) yürürlükteki bütün ÜGD tebliğleri listelendi. Eksik iki tebliğ: 2026/33 (MevzuatNo 41201) ve 2023/24 pamuk (39962). Metinler `scripts/veri/urun-guvenligi/<No>.txt`; `import-urun-guvenligi.py` → `MADDE_TEBLIGLERI` (kapsam cümlesi ve her kod metinde aranır). Ekin `kosul` alanı satırda gösterilir.
+- Maviş’in kaynak dizininde (PR #68) 2026/33 “değişiklik” türünde yazılı; aslında GTİP listeli asıl tebliğdir (İthalat 2025/7’nin yeni adı). 2026/34–42 numaraları dizinin kendi sıralaması mı resmî numara mı, kontrol edilmeli; değişikliklerin hepsi konsolide metinlerde işli olduğu için veriye etkisi yok.

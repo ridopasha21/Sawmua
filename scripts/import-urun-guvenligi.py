@@ -155,6 +155,38 @@ def helal():
                        'satirlar': [[k.replace('.', ''), i + 1] for i, k in enumerate(kodlar)]}]}
 
 
+# Kapsamı madde metninde olan, her yıl yeniden yayımlanmayan tebliğler (Mevzuat Bilgi Sistemi konsolide metni, <MevzuatNo>.txt).
+# 2026/33: İthalat 2025/7 olarak yayımlandı, adı ve numarası RG 31.12.2025 (33124, 3. mükerrer) ile değişti.
+# 2023/24: pamuk; ithalat ve ihracatta kontrol (madde 2/2, 26).
+MADDE_TEBLIGLERI = [
+    ('2026/33', 'Bazı Elektrikli ve Haricen Şarj Edilebilir Hibrit Araçların İthalat Denetimi Tebliği', 41201,
+     'Avrupa Birliği ve Serbest Ticaret Anlaşması imzalanan ülkeler menşeli olmayanlarının',
+     {'ek': 'Madde 3', 'baslik': 'Sanayi ve Teknoloji Bakanlığının İzin Belgesine tabi eşya (yalnız elektrikli veya haricen şarj edilebilir hibrit olanlar)', 'tur': 'denetim',
+      'satirlar': [[k, None] for k in ['870121', '870122', '870123', '870124', '870129', '87019110', '87019210', '87019310',
+                                       '87019410', '87019510', '8702', '8703', '8704', '8705', '8711', '8716']],
+      'haric': ['870310110000', '871680', '871690']},
+     ['Yalnız elektrikli veya haricen şarj edilebilir hibrit araçlar; AB ve serbest ticaret anlaşması imzalanan ülkeler menşeli olmayanlarda gümrük beyannamesinin tescilinde Sanayi ve Teknoloji Bakanlığının “İzin Belgesi” aranır (madde 3/1).',
+      'İzin belgesi muafiyeti için eşyanın A.TR veya ilgili serbest ticaret anlaşmasına göre menşe ispat belgesiyle gelmesi gerekir. Tip onayına tabi olmayanlarda TSE’nin muafiyet/kapsam dışı yazısı aranır (madde 3/3).',
+      'Go-kart araçları ve 8703.10.11.00.00 arama kurtarma paletli araçlar kapsam dışı; 8716’da yalnız 8716.80 ve 8716.90 hariç.']),
+    ('2023/24', 'Pamukların Kontrolüne İlişkin Tebliğ', 39962,
+     'Aşağıda tanımlanan pamuklar ihracatta ve ithalatta ayrıca kontrole tabidir',
+     {'ek': 'Madde 26', 'baslik': 'İhracatta ve ithalatta kontrole tabi pamuklar', 'tur': 'denetim',
+      'satirlar': [[k, None] for k in ['140420000000', '520100900011', '520100900019', '520210000019', '520291000011', '520291000012',
+                                       '520291000019', '520299000012', '520299000013', '520299000018']]},
+     ['Serbest dolaşıma giriş ve dahilde işleme rejiminde ithalatta TAREKS üzerinden kontrol başvurusu yapılır (madde 2/2, 28). Her yıl yeniden yayımlanmaz; 31.12.2022’den beri yürürlükte.']),
+]
+
+
+def madde_tebligi(no, ad, mno, cumle, ek, notlar):
+    t = re.sub(r'\s+', ' ', (VERI / f'{mno}.txt').read_text(encoding='utf-8'))
+    if cumle not in t: raise SystemExit(f'{no}: kapsam cümlesi metinde yok')
+    for k, _ in ek['satirlar']:
+        nokta = k[:4] + ('.' + '.'.join(k[i:i + 2] for i in range(4, len(k), 2)) if len(k) > 4 else '')
+        if nokta not in t and k[:2] + '.' + k[2:4] not in t: raise SystemExit(f'{no}: {nokta} metinde yok')
+    return {'no': no, 'ad': ad, 'mevzuatNo': mno, 'url': MEVZUAT.format(mno), 'tareks': 'TAREKS' in t,
+            'belgeler': [], 'notlar': notlar, 'ekler': [{**ek, 'kosul': notlar[0]}]}   # ilk not GTİP satırında koşul olarak gösterilir
+
+
 # Ticari kalite (2026/21): Ek-1/A–D (Türk standartlarına göre) ve Ek-2 (diğer ürünler); ithalatta da uygulanır (madde 2, 17).
 TICARI_KALITE_BASLIK = {
     'Ek-1/A': 'TÜRK STANDARTLARINA GÖRE TİCARİ KALİTE DENETİMİNE TABİ ÜRÜNLER: Bitkisel Yemeklik Yağlar',
@@ -212,7 +244,9 @@ def main():
         print(f'{no:8} {sum(len(e["satirlar"]) for e in ekl):4} kod, {len(ekl)} ek, belgeler: {len(belgeler)}')
     liste.append(ticari_kalite())
     liste.append(helal())
-    veri = {'meta': {'kaynak': 'Mevzuat Bilgi Sistemi · 2026 Ürün Güvenliği ve Denetimi tebliğleri (konsolide)', 'kontrol': a.kontrol,
+    for x in MADDE_TEBLIGLERI:
+        liste.append(madde_tebligi(*x))
+    veri = {'meta': {'kaynak': 'Mevzuat Bilgi Sistemi · yürürlükteki Ürün Güvenliği ve Denetimi tebliğleri (konsolide)', 'kontrol': a.kontrol,
                      'tareks': 'https://ticaret.gov.tr/urun-guvenligi/tareks'},
             'tebligler': liste, 'dogrulanmadi': DOGRULANMADI}
     CIKTI.write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
