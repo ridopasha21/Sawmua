@@ -47,3 +47,29 @@ test('süzme: kod öneki, tanım sözcüğü, önlem ve vergi', () => {
   assert.equal(t[0].length, t[1].length);
   assert.equal(t[1][0], '9613.80.00.00.11');
 });
+
+test('GV: koşulsuz dipnot oranı tablodaki oranın yerine geçer; koşullu dipnot geçmez', async () => {
+  const { gtipTaxes } = await import('../modules/gtip-tax.js');
+  const { kosulsuzDipnotOrani } = await import('../modules/gumruk-tablosu.js');
+  const gv = g => gtipTaxes(g, T).find(x => x.kind === 'GV');
+  assert.equal(gv('2710.12.11.00.00').percent, '0');          // fasıl 27 dipnot 2: “Gümrük vergisi % 0 uygulanır.”
+  assert.equal(gv('2710.12.11.00.00').tabloOrani, '4.7');
+  assert.equal(gv('7901.11.00.10.11').percent, '0');          // “Geçici bir süre için %0 uygulanır.”
+  assert.equal(gv('9619.00.30.10.00').percent, '3.8');
+  assert.equal(kosulsuzDipnotOrani([{ metin: 'DTÖ üyesi olmayan ülkeler (Azerbaycan Cumhuriyeti hariç) için %15 uygulanır.' }]), null);
+  assert.equal(kosulsuzDipnotOrani([{ metin: 'Bu pozisyondaki eşyanın üretimde kullanan sanayiciler tarafından yapılan ithalatında gümrük vergisi % 0 olarak uygulanır' }]), null);
+  assert.equal(kosulsuzDipnotOrani([{ metin: ': Gümrük vergisi % 0 uygulanır.' }, { metin: 'Gümrük vergisi % 3 uygulanır.' }]), null);
+});
+
+test('KDV: 2007/13033 sayılı Kararla doğrulanan düzeltmeler', async () => {
+  const { vergiOzeti } = await import('../modules/gtip-karti.js');
+  const kdv = g => vergiOzeti(g, T).KDV;
+  assert.equal(kdv('140420000000').oran, '10');               // (II) 1 linter pamuk
+  assert.equal(kdv('140490009911').oran, '1');                // (I) B/2-b çöven
+  assert.equal(kdv('482010900011').oran, '10');               // (II) 14 okul defterleri
+  assert.equal(kdv('940141000000').oran, '10');               // (II) 33, eski 9401.40
+  assert.equal(kdv('392690979012').oran, '10');               // (II) 22 prezervatif
+  assert.equal(kdv('284443200011').durum, 'secim');           // (II) 22 radyoizotop, eski 2844.40.20
+  assert.equal(kdv('991900000011').durum, 'ozel');            // 99. fasıl: KDV m.16, tahmin yok
+  assert.equal(kdv('480300100000').oran, '20');               // selüloz vatka listede yok
+});

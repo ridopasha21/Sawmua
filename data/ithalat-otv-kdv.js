@@ -51,6 +51,8 @@ export const KDV_SATIRLARI = [
     ['1', 'Listede sayılan ürün'], ['20', 'Diğer']), '(I) A/10 ve B/2'],
   ['1201 1205 120740 120791 1208 121291 121292', '1', '(I) A/10, B/2 ve B/3'],
   ['130190 130212', secim('Kitre ve meyan hülasası %1’dir.', ['1', 'Kitre veya meyan hülasası'], ['20', 'Diğer']), '(I) B/2'],
+  ['140420', '10', '(II) 1: linter pamuk'],
+  ['140490009911', '1', '(I) B/2-b: çöven'],
   ['140490009212 140490009214', '1', '(I) B/2-a: mazı, palamut'],
   ['140490003000 140490009213 140490009215', secim('Süpürge teli, sumak ve palamut ürünleri listede sayılır.', ['1', 'Listede sayılan ürün'], ['20', 'Diğer']), '(I) B/2'],
   ['15', secim('Yalnız insan gıdası olarak kullanılmaya elverişli yağlar ile bunların üretiminde kullanılmaya elverişli ham yağlar %1’dir.', ['1', 'İnsan gıdasına elverişli yağ'], ['20', 'Diğer (sanayi yağı vb.)']), '(I) A/11'],
@@ -72,7 +74,7 @@ export const KDV_SATIRLARI = [
   ['271320000011', '1', '(I) B/10: penetrasyon asfalt'],
   ['271119000011', secim('Lisanslı dağıtıcıların LPG teslimleri %10’dur; otogaz hariçtir.', ['10', 'Otogaz dışı LPG'], ['20', 'Otogaz']), '(II) 31'],
   ['2716', secim('Mesken ve tarımsal sulama abonelerine elektrik teslimleri %10’dur.', ['10', 'Mesken veya tarımsal sulama'], ['20', 'Diğer']), '(II) 34'],
-  ['280440 284440', TIBBI('Tıbbi oksijen veya radyoizotop'), '(II) 22'],
+  ['280440 28444320', TIBBI('Tıbbi oksijen veya radyoizotop'), '(II) 22 (tablodaki 2844.40.20 ve 2844.40.30, 2022’den beri 2844.43.20)'],
   ['31', ozel('Gübre teslimleri KDV Kanunu m.13/ı ile istisnadır. İthalatta istisna koşullarını kontrol edip KDV’yi elle gir.'), 'KDV Kanunu m.13/ı'],
   ['3002', '10', '(II) 17: aşı, serum, kan ürünleri'],
   ['3003 3004', '10', '(II) 18 ve 20: beşeri ve veteriner tıbbi ürünler'],
@@ -86,6 +88,7 @@ export const KDV_SATIRLARI = [
   ['3921', secim('Deri taklitleri (II) sayılı listenin 6-a sırasındadır.', ['10', 'Deri taklidi'], ['20', 'Diğer']), '(II) 6-a'],
   ['392610', secim('Cetvel, gönye, iletki gibi okul eşyası %10’dur.', ['10', 'Cetvel, gönye, iletki'], ['20', 'Diğer']), '(II) 14'],
   ['392620000012', TIBBI('Tıbbi eldiven'), '(II) 22'],
+  ['392690979012', '10', '(II) 22: prezervatif (39. fasıl satırı)'],
   ['401410', '10', '(II) 22: prezervatif'],
   ['401512', '10', '(II) 22: tıbbi eldiven'],
   ['401519000019', TIBBI('Tıbbi eldiven'), '(II) 22'],
@@ -98,7 +101,7 @@ export const KDV_SATIRLARI = [
   ['4203', '10', '(II) 6-a: deriden giyim eşyası, kemer, eldiven'],
   ['43', secim('İşlenmiş post ve kürkler ile bunlardan giyim eşyası (II) sayılı listenin 6. sırasındadır.', ['10', 'İşlenmiş post/kürk veya bundan giyim eşyası'], ['20', 'Diğer']), '(II) 6'],
   ['4801 4802', '10', '(II) 13: gazete, baskı ve yazı kâğıdı'],
-  ['482020', '10', '(II) 14: okul defterleri'],
+  ['482010900011 482020', '10', '(II) 14: okul defterleri'],
   ['4901', secim('Kitaplar %10; Kur’an-ı Kerim, Tevrat, Zebur ve İncil %1; 1117 sayılı Kanuna göre poşetle satılanlar %20’dir.', ['10', 'Kitap'], ['1', 'Kur’an-ı Kerim, Tevrat, Zebur, İncil'], ['20', 'Poşetle satılan']), '(II) 14 · (I) B/18'],
   ['4902', secim('Gazete ve dergiler %1; 1117 sayılı Kanuna göre poşetle satılanlar %20’dir.', ['1', 'Gazete veya dergi'], ['20', 'Poşetle satılan']), '(I) B/8'],
   ['4903 4904', secim('Kitap ve benzeri yayınlar %10’dur.', ['10', 'Kitap benzeri yayın'], ['20', 'Diğer']), '(II) 14'],
@@ -144,7 +147,7 @@ export const KDV_SATIRLARI = [
   ['9011 9018 9019 9020 9021 9022 902511 902519 9027', TIBBI(), '(II) 22'],
   ['901720100000 901720390000 901780', secim('Cetvel, pergel, gönye ve iletki %10’dur.', ['10', 'Okul çizim aracı'], ['20', 'Diğer']), '(II) 14'],
   ['902920', secim('Zorunlu takograf cihazları %10’dur.', ['10', 'Takograf'], ['20', 'Diğer']), '(II) 12'],
-  ['940131 940139 940140 940152 940153 940159 940161 940169 940171 940179 940180', '10', '(II) 33: oturmaya mahsus mobilyalar'],
+  ['940131 940139 940141 940149 940152 940153 940159 940161 940169 940171 940179 940180', '10', '(II) 33: oturmaya mahsus mobilyalar (tablodaki 9401.40, 2022’den beri 9401.41 ve 9401.49)'],
   ['940210000019', '10', '(II) 33: berber koltukları'],
   ['940210000011 940290', TIBBI('Dişçi koltuğu veya tıbbi mobilya'), '(II) 22'],
   ['940310 940320 940330 940340 940350 940360 940370 940382 940383 940389', '10', '(II) 33: mobilyalar'],
@@ -158,6 +161,9 @@ export const KDV_SATIRLARI = [
   ['960910 960990100000', '10', '(II) 14: kurşun kalem, boya kalemi, pastel'],
   ['960990900000', secim('Boya kalemi ve pasteller %10’dur.', ['10', 'Boya kalemi veya pastel'], ['20', 'Diğer']), '(II) 14'],
   ['9619', '10', '(II) 38'],
+  // 99. fasıl: taşınma, evlilik, miras, yolcu eşyası gibi özel istatistik pozisyonları. Gümrük vergisinden muaf ithalatta KDV istisnası
+  // (KDV Kanunu m.16/1-b) koşula bağlıdır; oran tahmin edilmez.
+  ['99', ozel('Özel amaçlı istatistik pozisyonu (taşınma, evlilik, miras, yolcu eşyası vb.). Gümrük vergisinden muaf ithalatta KDV Kanunu m.16/1-b istisnası uygulanabilir; istisna koşullarını kontrol edip KDV’yi elle gir.'), 'KDV Kanunu m.16/1-b'],
 ];
 
 const IV = 'otv4', III = 'otv3', II = 'otv2', I = 'otv1';

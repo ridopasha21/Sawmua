@@ -22,13 +22,25 @@ const digits = gtip => String(gtip ?? '').replace(/\D/g, '');
 const dotted = d => d.slice(0, 4) + '.' + d.slice(4).match(/../g).join('.');
 const inWindow = (m, date) => date >= m.baslangic && date <= m.bitis;
 
+// Koşulsuz oran dipnotu: “Gümrük vergisi % 0 uygulanır.”, “Geçici bir süre için %0 uygulanır.” gibi.
+// Ülke, kullanım veya ithalatçı koşulu taşıyan dipnotlar (“… için”, “… kaydıyla”) bu kalıba uymaz ve oranı değiştirmez.
+const KOSULSUZ = /^[:\s]*(?:geçici bir süre için\s*)?(?:gümrük vergisi\s*)?%\s*(\d+(?:,\d+)?)\s*(?:olarak\s*)?uygulanır\.?\s*$/i;
+export function kosulsuzDipnotOrani(notes) {
+  const oranlar = [...new Set(notes.map(n => KOSULSUZ.exec(n.metin)?.[1]).filter(Boolean))];
+  return oranlar.length === 1 ? oranlar[0].replace(',', '.') : null;   // iki farklı koşulsuz oran varsa karar verilmez
+}
+
 function record(kind, d, row) {
   const m = kind === 'GV' ? META.gv : META.igv;
   const src = m.kaynaklar[row.kaynak];
   const notes = row.dipnot.map(n => ({ no: n, metin: m.dipnotlar[row.kaynak]?.[n] ?? '' }));
+  const dip = kind === 'GV' ? kosulsuzDipnotOrani(notes) : null;
+  const uygulanan = dip != null && dip !== row.oran ? dip : null;
   return Object.freeze({
-    kind, gtip: dotted(d), percent: row.oran, source: m.url, column: DIGER_ULKELER,
+    kind, gtip: dotted(d), percent: uygulanan ?? row.oran, source: m.url, column: DIGER_ULKELER,
+    ...(uygulanan ? { tabloOrani: row.oran } : {}),
     authority: m.karar + ', ' + src.liste + ' · ' + src.sayfa + ' · satır ' + row.satir + (notes.length ? ' · dipnot ' + row.dipnot.join(', ') : '') +
+      (uygulanan ? ' · tablodaki %' + row.oran.replace('.', ',') + ' yerine dipnot gereği %' + uygulanan.replace('.', ',') : '') +
       (row.emy ? ' · ayrıca Ek Mali Yükümlülük %' + row.emy.replace('.', ',') + ' (Diğer Ülkeler)' : ''),
     ...(row.emy ? { emy: row.emy } : {}),
     start: m.baslangic, checkedThrough: m.bitis, verifiedOn: m.kontrol, verificationOnly: true,

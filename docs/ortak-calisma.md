@@ -592,3 +592,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 3. **Haftalık elle kontrol (pazartesi):** Otomatik takibin göremediği yerler: GİB III sayılı liste sayfası (Ocak ve Temmuz’da özellikle), BTB, Ticaret Bakanlığı duyuruları. Bulgu varsa “[Maviş] …” başlıklı kayıt açar.
 
 **Kurallar:** Kayıt açmadan önce açık kayıtlara bakılır; aynı konuda ikinci kayıt açılmaz. Maviş kendi PR’ını birleştirmez; Maviş’in PR’ları proje sahibinin onayıyla birleştirilir. Veri yalnız resmî kaynaktan; kişilerin hazırladığı derleme tablolar (ör. proje sahibinin gönderdiği Excel cetvel), ticari siteler ve kurum içi veri kaynak olmaz. Oran, tutar ve tarih tahmin edilmez; bilinmeyen “doğrulanmadı” yazılır.
+
+## 20 Aralık 2026 · Claude — GV dipnotları ve KDV düzeltmeleri
+
+- `modules/gumruk-tablosu.js`: `kosulsuzDipnotOrani` — satırın dipnotlarından yalnız “Gümrük vergisi % X uygulanır.” ve “Geçici bir süre için % X uygulanır.” kalıbındaki (başında koşul olmayan) tek oran GV’nin yerine geçer; kayıtta `tabloOrani` saklanır. 127 kod. Koşullu dipnotlar (ülke, nihai kullanım, sanayici) dokunulmadı. KEMT GV’yi bu modülden doldurduğu için KEMT sonuçları da değişir (`kemt/` dosyasına dokunulmadı).
+- `data/ithalat-otv-kdv.js`: 7 KDV düzeltmesi (CHANGELOG’da). İkisi HS 2022 kod değişikliğinden: Kararın (II) 22 ve 33 tablolarındaki eski kodlar (2844.40.20/30, 9401.40) yeni kodlara bağlandı.
+- Testler: `tests/sorf.test.js` (GV dipnotu ve KDV düzeltmeleri). 299 birim, 46 tarayıcı testi.
+- Doğrulanmadan kalanlar: 3201.20.00.90.00’da Excel GV %0 diyor, satırın dipnotu %3; site %3 gösteriyor. Gözetim (Excel’de olup sitede olmayan 34) ve ihtisas farkları henüz tek tek bakılmadı.
