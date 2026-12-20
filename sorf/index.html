@@ -1,0 +1,44 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTİP Sörfü · sawmua</title>
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=sorf-1"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=sorf-1"></script></head><body class="sorf-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
+<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../kart/"><span class="nav-code">01</span> Araştırma</a><a class="nav-link" href="../kemt/"><span class="nav-code">02</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">03</span> Saptırma avcısı</a><a class="nav-link" href="../tasit/"><span class="nav-code">04</span> Yabancı plakalı taşıt</a><a class="nav-link" href="../yolcu/"><span class="nav-code">05</span> Yolcu muayenesi</a><a class="nav-link" href="../sorf/" aria-current="page"><span class="nav-code">06</span> GTİP sörfü</a></nav>
+<p class="sidebar-note">Veriler sitenin resmî kaynaklı listelerinden gelir; hesap bu cihazda yapılır.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a href="../">sawmua</a> / GTİP sörfü</p>
+<button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
+<header class="hero"><p class="eyebrow">Tarife cetveli</p><h1>GTİP Sörfü</h1>
+<p class="muted">Cetveli fasıl fasıl gez: her GTİP tek satırda, dört vergi ve önlemlerle. Bir önleme göre süz (ör. yalnız dampingli olanlar), satırı açıp ayrıntısına bak, listeyi Excel olarak indir. Veriler Araştırma ile aynı resmî kaynaklardan; kayıt yoksa “kayıt yok” yazar, sıfır sayılmaz.</p></header>
+
+<section class="panel sorf-araclar" aria-label="Süzgeçler">
+  <div class="sorf-satir1">
+    <label class="sorf-kapsam">Kapsam
+      <select id="kapsam"><option value="fasil">Bir fasıl</option><option value="hepsi">Tüm cetvel</option></select></label>
+    <div class="sorf-fasil" id="fasil-kutu">
+      <button type="button" id="fasil-onceki" aria-label="Önceki fasıl">‹</button>
+      <label class="gizli" for="fasil">Fasıl</label><select id="fasil"></select>
+      <button type="button" id="fasil-sonraki" aria-label="Sonraki fasıl">›</button>
+    </div>
+  </div>
+  <label class="sorf-ara">Kod öneki ya da eşya adı<input id="ara" type="search" inputmode="search" autocomplete="off" placeholder="ör. 8517 ya da cep telefonu"></label>
+  <fieldset class="sorf-onlemler"><legend>Yalnız şu önlemlerin hepsi olanlar</legend><div id="onlem-secim"></div></fieldset>
+  <div class="sorf-satir1">
+    <label class="sorf-vergi-suz">Vergi<select id="vergi-suz"><option value="">hepsi</option><option value="ÖTV:ozel">ÖTV özel hesap (III liste vb.)</option><option value="ÖTV:oran">ÖTV oranlı</option><option value="İGV:oran">İGV var</option><option value="KDV:secim">KDV seçimli</option><option value="GV:yok">GV kaydı yok</option></select></label>
+    <label class="sorf-kutu"><input type="checkbox" id="olasi" checked> Olası eşleşmeleri de say</label>
+    <button type="button" id="excel">Excel olarak indir</button>
+  </div>
+</section>
+
+<p id="durum" class="sorf-durum" aria-live="polite"></p>
+<div id="sayfa-ust" class="sayfalama"></div>
+<section id="liste" class="sorf-liste" aria-label="GTİP satırları"></section>
+<div id="sayfa-alt" class="sayfalama"></div>
+
+<details class="panel sorf-aciklama"><summary>Rozetler ne demek?</summary>
+<ul>
+<li><strong>Rozet</strong>: o önlem bu GTİP’te var. Ürün güvenliğinde tebliğ numaraları, gözetimde tebliğ numarası yazılır.</li>
+<li><strong>Olası</strong> (kesik çizgili): listede bu alt pozisyondan, 2026 cetvelinde olmayan eski bir kod var; eşya tanımına göre kontrol et.</li>
+<li><strong>Kontrol et</strong>: GV kaydı bulunamadığı için ek mali yükümlülüğe bakılamadı.</li>
+<li>Vergide <strong>–</strong> uygulanmaz, <strong>kayıt yok</strong> otomatik kayıt bulunamadı demektir (sıfır sayılmaz). <strong>III liste</strong> ve <strong>özel</strong>: ÖTV özel hesapla bulunur.</li>
+<li>KKDF GTİP’e değil ödeme şekline bağlı olduğu için satırlarda yok. Kesin değerlendirme için satırı açıp Araştırma’ya geç.</li>
+</ul></details>
+<footer class="footer">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir. Kurum içi veri kullanılmaz.</footer>
+</main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../kart/">Araştırma</a><a href="../kemt/">KEMT</a><a href="../avci/">Avcı</a><a href="../tasit/">Taşıt</a><a href="../yolcu/">Yolcu</a><a href="../sorf/" aria-current="page">Sörf</a></nav></body></html>

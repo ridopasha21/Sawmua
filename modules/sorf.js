@@ -1,0 +1,117 @@
+// GTİP Sörfü: tarife cetvelini satır satır gezmek için her 12 haneli GTİP'in tek satırlık özeti.
+// Veriler sitenin resmî kaynaklı modüllerinden gelir (Araştırma ile aynı hesap); burada yalnız kısaltılır.
+// Bilinmeyen oran sıfır sayılmaz: kayıt yoksa “kayıt yok” yazılır.
+import { vergiOzeti, agacYolu } from './gtip-karti.js';
+import { digerSatirlar, kosulluYukle } from './vergi-onlem.js';
+import { tpsaYukle } from './tpsa.js';
+import { ihtisasYukle } from './ihtisas.js';
+import { kontenjanYukle } from './kontenjan.js';
+import { ugdYukle, ugdBul } from './urun-guvenligi.js';
+import { kullanilmisYukle } from './kullanilmis.js';
+import { gozetimYukle, gozetimBul } from './gozetim.js';
+
+export const VERGILER = ['GV', 'İGV', 'ÖTV', 'KDV'];
+
+// Önlem sütunları: kısa ad (rozet), uzun ad (süzgeç ve Excel başlığı).
+export const ONLEMLER = Object.freeze([
+  { id: 'emy', kisa: 'EMY', ad: 'Ek mali yükümlülük' },
+  { id: 'trt', kisa: 'TRT', ad: 'TRT bandrol ücreti' },
+  { id: 'gozetim', kisa: 'Gözetim', ad: 'Gözetim' },
+  { id: 'damping', kisa: 'Damping', ad: 'Damping ve telafi edici vergi' },
+  { id: 'korunma', kisa: 'Korunma', ad: 'Korunma önlemi' },
+  { id: 'denetim', kisa: 'Ürün güv.', ad: 'Ürün güvenliği ve denetimi' },
+  { id: 'ihtisas', kisa: 'İhtisas', ad: 'İhtisas gümrüğü' },
+  { id: 'kota', kisa: 'Kontenjan', ad: 'Tarife kontenjanı' },
+  { id: 'kullanilmis', kisa: 'Kullanılmış', ad: 'Kullanılmış eşya' },
+  { id: 'askiya', kisa: 'V liste', ad: 'Askıya alma (V sayılı liste)' },
+  { id: 'nihai', kisa: 'Nihai kul.', ad: 'Nihai kullanım (VI, VII)' },
+]);
+
+/** Sörf için gereken bütün listeler; biri yüklenemezse o sütun “yüklenemedi” der (null). */
+export async function veriYukle() {
+  const al = p => p.catch(() => null);
+  const [kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim] = await Promise.all(
+    [kosulluYukle(), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle()].map(al));
+  return { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim };
+}
+
+const OLASI_BILGI = new Set(['damping', 'korunma', 'trt', 'denetim']);
+const VERI_ALANI = { damping: 'tpsa', korunma: 'tpsa', ihtisas: 'ihtisas', denetim: 'ugd', kota: 'kontenjan', kullanilmis: 'kullanilmis', askiya: 'kosullu', nihai: 'kosullu' };
+
+/** Bir vergi özetinin kısa yazımı: “%6,5”, “seçimli”, “III liste”, “özel”, “kayıt yok”. */
+export function vergiKisa(o) {
+  if (!o) return { metin: 'kayıt yok', durum: 'yok' };
+  if (o.durum === 'oran') return { metin: '%' + String(o.oran).replace('.', ','), durum: 'oran' };
+  if (o.durum === 'uygulanmaz') return { metin: '–', durum: 'uygulanmaz' };
+  if (o.durum === 'secim') return { metin: 'seçimli', durum: 'secim' };
+  if (o.durum === 'ozel') return { metin: o.metin.startsWith('III') ? 'III liste' : 'özel', durum: 'ozel' };
+  return { metin: 'kayıt yok', durum: 'yok' };
+}
+
+/**
+ * Bir GTİP'in sörf satırı. v: veriYukle() sonucu.
+ * Dönüş: { gtip, vergi: {GV: {metin,durum}, …}, onlem: {id: {durum: 'var'|'olasi'|'yok'|'bilgi'|'yuklenemedi', etiket?}}, ayrinti: digerSatirlar }
+ */
+export function satirOzeti(gtip, tarih, v) {
+  const vo = vergiOzeti(gtip, tarih);
+  const vergi = Object.fromEntries(VERGILER.map(t => [t, vergiKisa(vo?.[t])]));
+  const dig = digerSatirlar(gtip, tarih, { kosullu: v.kosullu, tpsa: v.tpsa, ihtisas: v.ihtisas, kontenjan: v.kontenjan ?? undefined, ugd: v.ugd ?? undefined, kullanilmis: v.kullanilmis ?? undefined });
+  const onlem = {};
+  for (const s of dig) {
+    if (s.id === 'kkdf') continue;
+    const kaynakYok = VERI_ALANI[s.id] && !v[VERI_ALANI[s.id]];
+    // “bilgi”: damping, korunma, TRT ve ürün güvenliğinde olası eşleşme (cetvelde olmayan eski kod); ihtisas ve kullanılmışta “listede yok”;
+    // EMY'de GV kaydı olmadığı için bakılamadı (sıfır sayılmaz).
+    const bilgi = OLASI_BILGI.has(s.id) ? 'olasi' : s.id === 'emy' ? 'kontrol' : 'yok';
+    onlem[s.id] = { durum: kaynakYok ? 'yuklenemedi' : s.durum === 'bilgi' ? bilgi : s.durum };
+  }
+  if (v.ugd && onlem.denetim) {
+    const { kesin } = ugdBul(v.ugd, gtip);
+    if (kesin.length) onlem.denetim.etiket = [...new Set(kesin.map(x => x.teblig.no))].join(', ');
+  }
+  if (v.gozetim) {
+    const g = gozetimBul(v.gozetim, gtip);
+    onlem.gozetim = g.kesin.length ? { durum: 'var', etiket: [...new Set(g.kesin.map(k => k.teblig).filter(Boolean))].join(', ') } : g.olasi.length ? { durum: 'olasi' } : { durum: 'yok' };
+  } else onlem.gozetim = { durum: 'yuklenemedi' };
+  for (const o of ONLEMLER) if (!onlem[o.id]) onlem[o.id] = { durum: 'yuklenemedi' };
+  return { gtip, vergi, onlem, ayrinti: dig };
+}
+
+/** Fasıl ağacından 12 haneli satırlar: { gtip, tanim, yol: [üst tanımlar] }. agac: data/tarife/agac/NN.json */
+export function fasilSatirlari(agac) {
+  const s = agac.satirlar, out = [];
+  s.forEach((r, i) => {
+    if (r[0].length !== 12) return;
+    const yol = [...agacYolu(s, i)].filter(j => j !== i).sort((a, b) => a - b).map(j => s[j][2]);
+    out.push({ gtip: r[0], tanim: r[2], yol });
+  });
+  return out;
+}
+
+export const katla = s => String(s ?? '').normalize('NFC').toLocaleLowerCase('tr-TR').replaceAll('ı', 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+/**
+ * Süzme. secili: önlem kimlikleri (hepsi “var” ya da “olası” olmalı); metin: kod öneki ya da tanım sözcükleri;
+ * vergi: { tur, durum } (ör. { tur: 'ÖTV', durum: 'ozel' }).
+ */
+export function suz(satirlar, { secili = [], metin = '', olasiDahil = true, vergi = null } = {}) {
+  const q = String(metin).trim(), rakam = q.replace(/[\s.]/g, '');
+  const kodMu = /^\d+$/.test(rakam) && rakam.length > 0;
+  const sozler = kodMu ? [] : katla(q).split(/\s+/).filter(Boolean);
+  return satirlar.filter(r => {
+    if (kodMu && !r.gtip.startsWith(rakam)) return false;
+    if (sozler.length) { const t = katla(r.tanim + ' ' + r.yol.join(' ')); if (!sozler.every(w => t.includes(w))) return false; }
+    if (vergi && r.ozet.vergi[vergi.tur].durum !== vergi.durum) return false;
+    return secili.every(id => { const d = r.ozet.onlem[id]?.durum; return d === 'var' || (olasiDahil && d === 'olasi'); });
+  });
+}
+
+export const noktali = d => d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5');
+export const DURUM_YAZI = { var: 'var', olasi: 'olası', yok: '', kontrol: 'kontrol et', islenmedi: 'işlenmedi', yuklenemedi: 'yüklenemedi' };
+
+/** Excel tablosu: başlık + satırlar (dizi dizisi). */
+export function tablo(satirlar) {
+  const bas = ['GTİP', 'Eşyanın tanımı', 'Üst tanımlar', ...VERGILER, ...ONLEMLER.map(o => o.ad)];
+  return [bas, ...satirlar.map(r => [noktali(r.gtip), r.tanim, r.yol.join(' › '), ...VERGILER.map(t => r.ozet.vergi[t].durum === 'uygulanmaz' ? 'uygulanmaz' : r.ozet.vergi[t].metin),
+    ...ONLEMLER.map(o => { const x = r.ozet.onlem[o.id]; return DURUM_YAZI[x.durum] + (x.etiket ? ' (' + x.etiket + ')' : ''); })])];
+}

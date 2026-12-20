@@ -8,7 +8,10 @@ export const ugdYukle = (url = new URL('../data/gumruk/urun-guvenligi.json', imp
   soz ??= fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { soz = null; throw e; });
 
 let tgtc = null;
-const cetvelde = k => (tgtc ??= TGTC_KODLARI.split('|').flatMap(g => { const [b, s] = g.split(':'); return s.split(',').map(x => b + x); })).some(c => c.startsWith(k));
+const cetvelde = k => {   // bütün kod önekleri bir kez kümeye alınır
+  if (!tgtc) { tgtc = new Set(); for (const g of TGTC_KODLARI.split('|')) { const [b, s] = g.split(':'); for (const x of s.split(',')) { const c = b + x; for (let i = 1; i <= c.length; i++) tgtc.add(c.slice(0, i)); } } }
+  return tgtc.has(k);
+};
 const rakam = g => String(g ?? '').replace(/\D/g, '');
 const noktali = k => k.length === 12 ? k.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5') : k.length === 4 ? k.slice(0, 2) + '.' + k.slice(2) : k.replace(/^(\d{4})(\d+)$/, (m, a, b) => a + '.' + b.match(/.{1,2}/g).join('.'));
 
