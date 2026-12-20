@@ -12,7 +12,7 @@ const kodlar = TGTC_KODLARI.split('|').flatMap(g => { const [b, s] = g.split(':'
 const tarih = '2026-12-19';
 
 test('ihtisas: yalnız kapsamı Bakanlık metninde açık olan kurallar eşleşir; idareler kaynaktan', () => {
-  assert.equal(veri.ihtisas.uygulamalar.length, 28);
+  assert.equal(veri.ihtisas.uygulamalar.length, 29);   // 28 Bakanlık sayfası + bitki koruma (Tarım tebliği m.3/9)
   const alkol = ihtisasBul(veri.ihtisas, '220830300000');
   assert.equal(alkol[0].ad, 'Alkollü içkiler');
   assert.ok(alkol[0].idareler.includes('Ambarlı Gümrük Müdürlüğü'));

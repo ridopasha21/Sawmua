@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · Gözetim ve ihtisas eksikleri
+- **Gözetim**, Mevzuat Bilgi Sistemi’ndeki başlığında “Gözetim” geçen bütün tebliğlerle karşılaştırıldı:
+  - 2006/16: 3922.20 alafranga tuvalet oturak ve kapakları, CIF 7.000 $/ton (brüt; 150 kg altı muaf). Başlığı farklı yazıldığı için eksikti; tebliğdeki tek kod 2026 cetvelinde .11 ve .19’a bölündüğü için alt pozisyonun tamamına uygulanıyor.
+  - 2004/12: 8539.21.30 ve 8539.29.30 motorlu taşıt lambaları, gümrük kıymeti 0,80 ve 0,15 $/adet (Gözetim ve Korunma Önlemlerine İlişkin Tebliğ; son değişiklik 7.6.2020).
+  - 2005/14: 7009.92 çerçeveli aynalar, CIF 700 $/ton (satırdaki değişiklik notu yüzünden okunamıyordu).
+  - Süresi dolmuş korunma kotası ve tekstil tebliğleri (2004/1, 5, 7, 8, 9, 11; 2005/5, 8; 2006/6; 2007/6) alınmadı.
+- **İhtisas**: Tarım ve Orman Bakanlığı tebliğinin m.3/9’undaki bitki koruma ürünleri ve hammaddeleri eklendi (ithalat işlemleri Adana, Ankara, Antalya, İstanbul, İzmir, Kocaeli, Konya ve Mersin illerindeki gümrük müdürlüklerinde; kod listesi ÜG 2026/5 Ek-6/A). Bakanlığın ihtisas sayfasında yer almadığı için eksikti.
+
 ## 20.12.2026 · Ürün güvenliği: iki eksik tebliğ eklendi
 - Mevzuat Bilgi Sistemi’ndeki yürürlükteki Ürün Güvenliği ve Denetimi tebliğleriyle karşılaştırıldı. GTİP listesi olan iki tebliğ eksikti, eklendi:
   - **2026/33 Bazı Elektrikli ve Haricen Şarj Edilebilir Hibrit Araçların İthalat Denetimi Tebliği** (eski adı İthalat: 2025/7; adı ve numarası RG 31.12.2025 ile değişti). 87.01 çekiciler ve traktörler, 87.02, 87.03, 87.04, 87.05, 87.11, 87.16 (8716.80 ve 8716.90 hariç); yalnız elektrikli veya haricen şarj edilebilir hibrit olanlar, AB ve STA ülkeleri menşeli olmayanlarda Sanayi ve Teknoloji Bakanlığının İzin Belgesi aranır.
