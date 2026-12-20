@@ -38,7 +38,7 @@ export function kdvKarari(code) {
   const d = digitsOf(code);
   if (!/^\d{12}$/.test(d) || !kodVar(d)) return null;
   const s = bul(KDV, d);
-  const k = s ? { ...durum(s.sonuc), dayanak: s.dayanak } : { durum: 'oran', oran: '20', dayanak: 'Karar m.1/1-a: indirimli listelerde yer almayan mallar (genel oran)' };
+  const k = s ? { ...durum(s.sonuc), dayanak: s.dayanak } : { durum: 'oran', oran: '20', dayanak: 'm.1/1-a: indirimli listelerde yer almayan mallar (genel oran)' };
   const otv = otvKarari(d);
   const otvVar = otv?.durum === 'oran' && Number(otv.oran) > 0;
   // m.1/3: (I) sayılı listenin A bölümündeki gıdalardan ÖTV'ye tabi olanlarda KDV %10.

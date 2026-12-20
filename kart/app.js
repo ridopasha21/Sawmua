@@ -11,6 +11,7 @@ import { tpsaYukle } from '../modules/tpsa.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 import { BELGELER } from '../data/mevzuat.js';
+import { atifAcici, atifliMetin, atifVarMi, metinAnahtari } from '../modules/madde-metni.js';
 import { REHBERLER } from '../data/rehberler.js';
 import { ara as mevzuatAra, parca } from '../modules/mevzuat-search.js';
 
@@ -56,8 +57,14 @@ function vergiSatiri(tur, v) {
     const ul = el('ul', '', 'secenekler');
     for (const s of v.secenekler) ul.append(el('li', s.label + ' · %' + s.percent.replace('.', ',')));
     ac.append(el('p', v.aciklama), ul);
-  } else if (v.aciklama) ac.append(el('p', v.aciklama));
-  if (v.dayanak) { const p = el('p', '', 'kaynak'); p.append(v.kaynak ? dis(v.dayanak, v.kaynak) : v.dayanak); if (v.sure) p.append(el('span', ' · ' + v.sure)); ac.append(p); }
+  } else if (v.aciklama) { const p = el('p'); p.append(atifliMetin(v.aciklama)); ac.append(p); }
+  if (v.dayanak) {
+    // Dayanakta madde atfı varsa madde dokununca açılır; kaynak bağlantısı ayrıca durur.
+    const p = el('p', '', 'kaynak');
+    if (atifVarMi(v.dayanak)) { p.append(atifliMetin(v.dayanak)); if (v.kaynak) p.append(' · ', dis('kaynak', v.kaynak)); }
+    else p.append(v.kaynak ? dis(v.dayanak, v.kaynak) : v.dayanak);
+    if (v.sure) p.append(el('span', ' · ' + v.sure)); ac.append(p);
+  }
   for (const f of v.dipnotlar ?? []) ac.append(el('p', 'Dipnot ' + f.no + ': ' + f.metin, 'dipnot'));
   dd.append(ac);
   return [dt, dd];
@@ -471,13 +478,22 @@ $('kopyala').addEventListener('click', async () => {
 // Rehberler ve mevzuat dizini (eski “Mevzuat ve rehberler” sayfasının içeriği, burada katlanmış).
 const trT = d => d ? d.split('-').reverse().join('.') : '';
 const belgeById = new Map(BELGELER.map(b => [b.id, b]));
+// Mevzuat dizinindeki belge → madde metni kaynağı (data/mevzuat-metin.js)
+const METIN_BELGE = { '4458': 'GK', '5607': '5607', '4760': 'OTV', '3065': 'KDV', '3093': 'TRT', 'gumruk-yonetmeligi': 'GY', '2007-13033': 'KDVK' };
+atifAcici();
 $('rehberler').replaceChildren(...REHBERLER.map(r => {
   const box = el('details', '', 'rehber'); box.id = 'rehber-' + r.id;
   const sum = el('summary'); sum.append(el('strong', r.baslik)); box.append(sum, el('p', r.ozet, 'muted'));
   const ol = el('ol');
   for (const a of r.adimlar) {
     const li = el('li', a.metin), refs = el('span', '', 'refs');
-    for (const d of a.dayanak) { const b = belgeById.get(d.belge); if (b) refs.append(' ', dis((b.no ? b.no + ' ' : '') + (d.madde ? 'm.' + d.madde : b.ad), (d.madde && b.maddeler?.find(m => m.no === d.madde)?.url) || b.url)); }
+    for (const d of a.dayanak) {
+      const b = belgeById.get(d.belge); if (!b) continue;
+      const yazi = (b.no ? b.no + ' ' : '') + (d.madde ? 'm.' + d.madde : b.ad);
+      const ref = d.madde && METIN_BELGE[b.id] ? METIN_BELGE[b.id] + ':m.' + d.madde : null;
+      if (ref && metinAnahtari(ref)) { const x = el('button', yazi, 'ref ref-metin'); x.type = 'button'; x.dataset.ref = ref; x.title = 'Maddenin metnini aç'; refs.append(' ', x); }
+      else refs.append(' ', dis(yazi, (d.madde && b.maddeler?.find(m => m.no === d.madde)?.url) || b.url));
+    }
     li.append(refs); ol.append(li);
   }
   box.append(ol, el('small', 'Son kontrol: ' + trT(r.kontrol), 'muted'));

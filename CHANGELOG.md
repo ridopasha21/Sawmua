@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 20.12.2026 · Araştırma ve KEMT: madde atıfları da dokununca açılır
+- Araştırma’da vergi ve önlem satırlarındaki dayanaklar (ör. KKDF’de “2011/2304 sayılı BKK m.4”, KDV’de “2007/13033 sayılı Karar m.1/1-a”) ve rehber adımlarındaki madde atıfları (5607 m.2/1-b, 4760 m.11 ve 12, 3065 m.21, 3093 m.4/a) dokununca maddenin resmî metniyle yerinde açılır. Kaynak bağlantısı ayrıca duruyor.
+- KEMT’te otomatik doldurma notundaki “ÖTV Kanunu m.12/2-b” de aynı şekilde açılır.
+- Yeni metinler: 4760 sayılı ÖTV Kanunu m.11–12, 3065 sayılı KDV Kanunu m.13, 16, 21, 3093 sayılı Kanun m.4 (mevzuat.gov.tr), 2007/13033 sayılı Karar m.1 (GİB güncel metni), 2011/2304 sayılı BKK m.4 (Resmî Gazete). Mevzuat.gov.tr metinlerindeki dipnot işaretleri ([3] gibi) artık metne karışmıyor.
+- Belgesi belli olmayan atıflar (“Karar m.5” gibi) ve Avcı’daki tarife notu dayanakları bağlanmadı; bunlar madde atfı değil.
+
 ## 20.12.2026 · Taşıt ve Yolcu: atıf yapılan maddenin metni yerinde açılır
 - “GK m.235/3”, “Karar m.59”, “Tebliğ m.6/1” gibi bir atfa dokununca sayfa değişmeden altında bir kutu açılır: maddenin resmî metni (atıf yapılan fıkra sarı vurgulu), sitedeki özet, “Muayenede nasıl uygulanır?” notu, resmî kaynak bağlantısı ve “Mevzuat sekmesinde göster”. Aynı atfa yeniden dokununca ya da × ile kapanır.
 - Ek-9 atıflarında listenin (A veya B bölümü) miktarları gösterilir. Bakanlık SSS’si gibi madde metni olmayan kaynaklarda bu söylenir ve kaynağa bağlantı verilir.

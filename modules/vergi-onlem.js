@@ -2,6 +2,7 @@
 // Her satırın durumu açıkça yazılır: kayıt var, kayıt yok ya da bu sitede henüz işlenmedi (resmî listeye bağlantıyla).
 // KEMT bu modülü kullanmaz; KEMT'in vergi düzeni ayrıdır.
 import { gtipTaxes } from './gtip-tax.js';
+import { atifliMetin } from './madde-metni.js';
 import { kosulluUyarilar, ulkeBul } from './mense.js';
 import { tpsaYukle, dampingSatiri, korunmaSatiri } from './tpsa.js';
 import { ihtisasYukle, ihtisasBul } from './ihtisas.js';
@@ -132,7 +133,7 @@ function satirCiz(s) {
   const bas = el('p', '', 'onlem-bas');
   // Ödeme şekline bağlı oran (KKDF) durum yerine oranıyla gösterilir.
   bas.append(el('strong', s.ad), el('span', s.oran ? '%' + s.oran.replace('.', ',') + ' · vadeli ithalatta' : DURUMLAR[s.durum], 'onlem-durum'));
-  li.append(bas, el('p', s.metin, 'onlem-metin'));
+  const m = el('p', '', 'onlem-metin'); m.append(atifliMetin(s.metin)); li.append(bas, m);
   if (s.liste?.length) { const ul = el('ul', '', 'onlem-alt'); for (const x of s.liste) ul.append(el('li', x)); li.append(ul); }
   if (s.kaynak?.url) {
     const a = Object.assign(el('a', s.kaynak.ad), { href: s.kaynak.url, target: '_blank', rel: 'noopener noreferrer' });

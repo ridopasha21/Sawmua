@@ -4,7 +4,10 @@
 Kaynaklar (resmî metinler, FSEK m.31 uyarınca serbest): mevzuat.gov.tr konsolide metinleri (Anayasa 2709, 4458, 5607,
 2009/15481 Karar, Gümrük Yönetmeliği, 32 sayılı Karar), Tebliğ Seri No:1 (scripts/veri/tasit/teblig-14931.txt),
 2014/2 Genelge (Bakanlık PDF'i, OCR). Kullanım:
-  python3 scripts/mevzuat-metin.py <indirme klasörü>   (anayasa.txt, kanun.txt, k5607.txt, karar.txt, yon.txt, k32.txt, g14-*.txt)
+  python3 scripts/mevzuat-metin.py <indirme klasörü>   (anayasa.txt, kanun.txt, k5607.txt, karar.txt, yon.txt, k32.txt, g14-*.txt,
+                                                         otv.txt, kdv.txt, trt.txt: mevzuat.gov.tr 4760, 3065, 3093 sayfalarının metni;
+                                                         kdvk.txt: GİB “güncel KDV oranları” PDF’i (pdftotext -layout);
+                                                         kkdf.txt: RG 13.10.2011 eki 20111013-1-1-1.doc’un metni)
 """
 import json, re, sys
 from pathlib import Path
@@ -27,6 +30,11 @@ def bol(metin, etiket=r'(?:MADDE|Madde)'):
         son = parca[i + 1].start() if i + 1 < len(parca) else len(t)
         govde = t[m.start():son].strip()
         # Sonraki maddenin başlığı (ör. “Kapsam”) bu maddenin sonuna yapışır: son nokta veya iki noktadan sonraki kısa kuyruğu at.
+        govde = re.sub(r'\s+(?:MADDE|Madde)\s+\d+/[A-Z]\s*[–-].*$', '', govde)                # “Madde 16/A” ayrı maddedir
+        govde = re.sub(r'\s*\[\d+\]', '', govde)                                           # dipnot işaretleri
+        bas = re.search(r'\.\s+[^.]{1,120}:$', govde)                                          # sonraki maddenin “… matrah:” başlığı
+        if bas and '(' not in bas.group(0): govde = govde[:bas.start() + 1]
+        govde = re.sub(r'(?<=[.)])\s+[A-ZÇĞİÖŞÜ][a-zçğıöşü ]{3,60}$', '', govde)              # noktalamasız kısa kuyruk: sonraki başlık
         k = max(govde.rfind('.'), govde.rfind(':'), govde.rfind(';'))
         if k > 0 and len(govde) - k < 200 and not re.search(r'\(\d+\)\s', govde[k + 1:]):
             govde = govde[:k + 1]
@@ -51,6 +59,13 @@ KAYNAK = {
     'K32': ('32 Sayılı Karar', 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=8914391&MevzuatTur=20&MevzuatTertip=5', bol(oku('k32.txt'))),
     'TEBLIG1': ('Gümrük Genel Tebliği (Geçici İthal Edilen Kara Taşıtları) Seri No: 1', 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=14931&MevzuatTertip=5&MevzuatTur=9',
                 bol((KOK / 'scripts/veri/tasit/teblig-14931.txt').read_text(encoding='utf-8'))),
+    'OTV': ('4760 sayılı Özel Tüketim Vergisi Kanunu', 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=4760&MevzuatTur=1&MevzuatTertip=5', bol(oku('otv.txt'))),
+    'KDV': ('3065 sayılı Katma Değer Vergisi Kanunu', 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=3065&MevzuatTur=1&MevzuatTertip=5', bol(oku('kdv.txt'))),
+    'TRT': ('3093 sayılı Türkiye Radyo-Televizyon Kurumu Gelirleri Kanunu', 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=3093&MevzuatTur=1&MevzuatTertip=5', bol(oku('trt.txt'))),
+    # GİB derlemesindeki dipnot numaraları “(102)” iki-üç haneli; fıkra numaraları tek haneli olduğu için yalnız onlar silinir.
+    'KDVK': ('2007/13033 sayılı KDV Oranları Kararı (GİB güncel metni)', 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf',
+             {n: re.sub(r'\s*\(\d{2,3}\)', '', v) for n, v in bol(oku('kdvk.txt').split('GEÇİCİ MADDE 1')[0]).items()}),
+    'KKDF': ('2011/2304 sayılı Bakanlar Kurulu Kararı (KKDF)', 'https://www.resmigazete.gov.tr/eskiler/2011/10/20111013-1-1.htm', bol(oku('kkdf.txt'))),
 }
 # 2014/2 Genelge: numaralı paragraflar “1- … 5-”.
 g = duz(' '.join(oku(f'g14-{i}.txt') for i in (1, 2, 3)))
@@ -65,7 +80,7 @@ KAYNAK['GENELGE'] = ('2014/2 sayılı Genelge (Gümrük Kanunu Md.235/3)', 'http
 GEREKEN = {
     'ANAYASA': [90], 'GK': [3, 48, 128, 129, 130, 131, 164, 167, 177, 235, 238, 241, 242], '5607': [2, 3, 5, 6, 9, 11, 13, 16, 20],
     'KARAR': [3, 16, 17, 18, 19, 20, 58, 59, 60, 61, 62, 63, 64, 112], 'GY': [79, 80, 169, 175, 178, 179, 376, 380, 381, 434],
-    'K32': [7], 'TEBLIG1': [2, 4, 5, 6, 7, 19, 20, 21, 23, 24, 26, 27, 28, 29, 30, 31, 32], 'GENELGE': [1, 2, 3, 4, 5],
+    'K32': [7], 'OTV': [11, 12], 'KDV': [13, 16, 21], 'TRT': [4], 'KDVK': [1], 'KKDF': [4], 'TEBLIG1': [2, 4, 5, 6, 7, 19, 20, 21, 23, 24, 26, 27, 28, 29, 30, 31, 32], 'GENELGE': [1, 2, 3, 4, 5],
 }
 veri, eksik = {}, []
 for k, nolar in GEREKEN.items():
