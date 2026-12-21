@@ -80,6 +80,7 @@ test('Sörf: masaüstünde Araştırma yeni sekmede, arama ve kart açık kalır
   await expect(baglanti).toHaveAttribute('target', '_blank');
   await expect(baglanti).toHaveAttribute('rel', 'noopener');
   await expect(page.locator('.sidebar a[href="../kart/"]')).toHaveAttribute('target', '_blank');
+  await expect(page).toHaveURL(/#850110910000$/);
   const asilAdres = page.url();
   const [yeni] = await Promise.all([page.waitForEvent('popup'), baglanti.click()]);
   await expect(yeni).toHaveURL(/\/kart\/\?gtip=850110910000$/);
