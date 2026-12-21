@@ -218,3 +218,9 @@ dialog::backdrop{background:#08101dc8}
 .sayfalama{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
 .sayfalama button{min-width:40px;min-height:36px;padding:4px 10px;font-size:1rem}
 .sayfalama span{font-size:.84rem;color:var(--muted);padding:0 4px}
+.hazir-ibare{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin-top:8px}
+.hazir-ibare label{display:grid;gap:4px;min-width:0}
+.hazir-ibare select{max-width:100%}
+#ibare-ayar{width:4.5rem}
+td .birim-carpim{display:block;font-size:.75em;color:var(--muted);white-space:nowrap}
+@media print{td .birim-carpim{color:#333}}

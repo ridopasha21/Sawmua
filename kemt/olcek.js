@@ -3,6 +3,7 @@
 import { calculateItem } from './calculate.js';
 import { decimal, fixed, mul } from '../modules/decimal.js';
 import { cents } from './model.js';
+import { birimCarpimi } from './birim.js';
 
 const dolu = v => String(v ?? '').trim() !== '';
 const PARA = ['directValue', 'cif', 'unitFob', 'exciseRetail', 'ozelPsf'];
@@ -19,7 +20,10 @@ export function miktarlaOlcekle(row, request, eski, yeni, direction) {
   for (const [k, t] of Object.entries(request.taxes ?? {})) if (dolu(t?.amount) && cents(t.amount) !== 0n || dolu(t?.base)) return null;
   const oran = [n[0] * o[1], n[1] * o[0]];
   const yeniReq = { ...request };
-  for (const k of PARA) if (dolu(request[k]) && k !== 'unitFob') {
+  // Birim kıymetli kalemde kıymet yeni miktar × birim kıymetle yeniden hesaplanır (kuruşa yuvarlanır).
+  const birimli = dolu(request.unitValue) && dolu(request.directValue) ? birimCarpimi(yeni, request.unitValue) : null;
+  if (birimli) yeniReq.directValue = birimli;
+  for (const k of PARA) if (dolu(request[k]) && k !== 'unitFob' && !(birimli && k === 'directValue')) {
     const c = cents(request[k]); const v = mul([c, 1n], oran);
     if (v[0] % v[1] !== 0n) return null;
     const tam = v[0] / v[1]; yeniReq[k] = (tam / 100n) + '.' + String(tam % 100n).padStart(2, '0');
