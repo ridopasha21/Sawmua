@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 21.12.2026: Pozisyonla arama, sayfa seçimi, sıra renkleri
+
+- Araştırma: 4–10 haneli kodla (ör. 85.17, 8517.13) aramada önerilerin başında pozisyon ya da alt pozisyon başlığı ve kod sayısı çıkar. Buradaki bağlantı, o pozisyonun bütün kodlarını vergi ve önlemleriyle GTİP Sörfü’nde açar.
+- GTİP Sörfü: fasıl seçiminin altına “Pozisyon” seçimi eklendi. Adres kod önekini tutar (`#8517`), böylece bağlantıyla doğrudan açılır.
+- GTİP Sörfü: sayfalamada istenen sayfa listeden seçilir. Her sayfanın yanında o sayfanın ilk GTİP’i yazar.
+- GTİP Sörfü: satırlar üç renkte (petrol, hardal, lacivert) sırayla gösterilir. Açık ve koyu temada çalışır.
+
 ## 21.12.2026: Yolcu muafiyet hesabında 0 TL görünmesi
 
 - Tek başına 1500 Avro’yu aşan eşya hediyelik hesabın dışında kaldığı için toplam “0,00 TL” ve “sınır içinde: muaf” yazıyordu. Artık eşyanın tamamı bu durumdaysa muafiyet ve tek ve maktu vergi uygulanmadığı, ithalat vergilerinin uygulanacağı (Karar m.63/2) ve girilen kıymet yazılıyor. Karışık girişte girilen toplam, 1500 Avro’yu aşan kısım ve hediyelik hesaba giren tutar ayrı gösteriliyor.

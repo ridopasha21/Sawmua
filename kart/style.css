@@ -181,3 +181,7 @@
 .btb-gorsel{margin:8px 0 0}
 .btb-gorsel img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
 .btb-yakin>summary{cursor:pointer;margin-top:10px;font-weight:600}
+.kart-oneriler .oneri-pozisyon a{display:block;padding:8px 10px;border-radius:8px;background:var(--sub);color:inherit;text-decoration:none;line-height:1.4;margin-bottom:4px}
+.kart-oneriler .oneri-pozisyon a:hover,.kart-oneriler .oneri-pozisyon a:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.kart-oneriler .oneri-pozisyon small{color:var(--link)}
+.kart-oneriler .oneri-poz-ad{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

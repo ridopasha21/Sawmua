@@ -41,22 +41,23 @@ async function ozetle(satirlar, is, ilerleme) {
 
 async function fasilAc(f) {
   const is = ++durum.is; durum.fasil = f; durum.sayfa = 0; durum.kapsam = 'fasil';
-  $('fasil').value = f; $('kapsam').value = 'fasil'; $('fasil-kutu').hidden = false;
+  $('fasil').value = f; $('kapsam').value = 'fasil'; $('fasil-kutu').hidden = false; $('pozisyon-kutu').hidden = false;
   $('durum').textContent = 'Fasıl ' + f + ' yükleniyor…'; $('liste').replaceChildren();
   try {
-    const satirlar = fasilSatirlari(await agacYukle(f));
+    const agac = await agacYukle(f), satirlar = fasilSatirlari(agac);
     if (is !== durum.is) return;
+    pozisyonDoldur(agac);
     durum.satirlar = satirlar;
     const tamam = await ozetle(satirlar, is, n => { $('durum').textContent = 'Fasıl ' + f + ': ' + n + ' / ' + satirlar.length + ' satır hesaplandı…'; });
     if (!tamam) return;
-    history.replaceState(null, '', '#' + f);
+    adresYaz();
     ciz();
   } catch { if (is === durum.is) $('durum').textContent = 'Fasıl ' + f + ' yüklenemedi. Bağlantıyı kontrol edip yeniden dene.'; }
 }
 
 // Tüm cetvel: önce tanım ve kodla süz (hızlı), sonra yalnız kalanların özetini hesapla; önlem süzgeci varsa hepsini hesaplar.
 async function hepsiAc() {
-  const is = ++durum.is; durum.kapsam = 'hepsi'; durum.sayfa = 0; $('fasil-kutu').hidden = true;
+  const is = ++durum.is; durum.kapsam = 'hepsi'; durum.sayfa = 0; $('fasil-kutu').hidden = true; $('pozisyon-kutu').hidden = true;
   $('liste').replaceChildren();
   if (!durum.tumu) {
     $('durum').textContent = 'Cetvel yükleniyor…';
@@ -90,7 +91,11 @@ function sayfala(kutu, toplam) {
   if (n < 2) return;
   const dug = (y, s, ad) => { const b = el('button', y); b.type = 'button'; b.setAttribute('aria-label', ad); b.disabled = s === durum.sayfa || s < 0 || s >= n;
     b.onclick = () => { durum.sayfa = s; ciz(); $('durum').scrollIntoView({ block: 'start' }); }; return b; };
-  kutu.append(dug('«', 0, 'İlk sayfa'), dug('‹', durum.sayfa - 1, 'Önceki sayfa'), el('span', 'Sayfa ' + (durum.sayfa + 1) + ' / ' + n), dug('›', durum.sayfa + 1, 'Sonraki sayfa'), dug('»', n - 1, 'Son sayfa'));
+  // Sayfa seçimi: her sayfanın ilk GTİP'iyle, istenen sayfaya doğrudan gidilir.
+  const sec = el('select', '', 'sayfa-sec'); sec.setAttribute('aria-label', 'Sayfaya git');
+  for (let i = 0; i < n; i++) { const ilk = durum.gorunen?.[i * SAYFA]?.gtip; sec.append(Object.assign(el('option', 'Sayfa ' + (i + 1) + ' / ' + n + (ilk ? ' · ' + noktali(ilk).slice(0, 10) + '…' : '')), { value: i, selected: i === durum.sayfa })); }
+  sec.onchange = () => { durum.sayfa = Number(sec.value); ciz(); $('durum').scrollIntoView({ block: 'start' }); };
+  kutu.append(dug('«', 0, 'İlk sayfa'), dug('‹', durum.sayfa - 1, 'Önceki sayfa'), sec, dug('›', durum.sayfa + 1, 'Sonraki sayfa'), dug('»', n - 1, 'Son sayfa'));
 }
 
 // Tüm cetvelde metin süzgeci adaylar seçilirken uygulandı (ad aramasıyla gelenler sözcüğü içermeyebilir).
@@ -146,15 +151,27 @@ function ayrinti(r) {
 const fasillar = () => genel.bolumler.flatMap(b => b.fasillar).filter(f => f.dosya && !/saklı tutulmuştur/.test(f.baslik));
 const fasilAdi = f => genel && fasillar().find(x => x.no === f)?.baslik;
 
+// ---- Pozisyon seçimi ve adres (#85, #8517, #851713: kod öneki adreste durur, Araştırma'dan bağlantı verilebilir)
+const pozKod = k => k.slice(0, 2) + '.' + k.slice(2);
+function pozisyonDoldur(agac) {
+  const sec = $('pozisyon'); sec.replaceChildren(Object.assign(el('option', 'Fasılın tümü'), { value: '' }));
+  for (const r of agac.satirlar) if (r[0].length === 4) { const t = String(r[2]); sec.append(Object.assign(el('option', pozKod(r[0]) + ' · ' + (t.length > 70 ? t.slice(0, 70) + '…' : t)), { value: r[0] })); }
+  pozisyonEsle();
+}
+const onek = () => { const r = $('ara').value.replace(/[\s.]/g, ''); return /^\d{2,12}$/.test(r) ? r : ''; };
+function pozisyonEsle() { const r = onek(), sec = $('pozisyon'); sec.value = r.length >= 4 && [...sec.options].some(o => o.value === r.slice(0, 4)) ? r.slice(0, 4) : ''; }
+function adresYaz() { const r = onek(); history.replaceState(null, '', '#' + (durum.kapsam === 'fasil' ? (r.length > 2 && r.startsWith(durum.fasil) ? r : durum.fasil) : r)); }
+
 // ---- Olaylar
 let zaman = 0;
-const yenile = () => { clearTimeout(zaman); zaman = setTimeout(() => { durum.sayfa = 0; if (durum.kapsam === 'hepsi') hepsiAc(); else ciz(); }, 250); };
+const yenile = () => { clearTimeout(zaman); zaman = setTimeout(() => { durum.sayfa = 0; if (durum.kapsam === 'hepsi') hepsiAc(); else { ciz(); adresYaz(); } }, 250); };
 $('ara').addEventListener('input', () => {
   // Fasıl kapsamında başka fasıldan bir kod yazılırsa o fasla geç.
   const r = $('ara').value.replace(/[\s.]/g, '');
   if (durum.kapsam === 'fasil' && /^\d{2,}/.test(r) && r.slice(0, 2) !== durum.fasil && fasilAdi(r.slice(0, 2))) { clearTimeout(zaman); fasilAc(r.slice(0, 2)); return; }
-  yenile();
+  pozisyonEsle(); yenile();
 });
+$('pozisyon').addEventListener('change', () => { $('ara').value = $('pozisyon').value ? pozKod($('pozisyon').value) : ''; durum.sayfa = 0; ciz(); adresYaz(); });
 for (const id of ['olasi', 'vergi-suz']) $(id).addEventListener('change', yenile);
 $('onlem-secim').addEventListener('change', yenile);
 $('kapsam').addEventListener('change', () => $('kapsam').value === 'hepsi' ? hepsiAc() : fasilAc(durum.fasil));
@@ -194,6 +211,7 @@ function tazelikCiz() {
   tazelikCiz();
   const eksik = Object.entries(veri).filter(([, v]) => !v).map(([k]) => k);
   if (eksik.length) $('durum').before(el('p', 'Şu listeler yüklenemedi, ilgili sütunlar “yüklenemedi” der: ' + eksik.join(', ') + '.', 'warning'));
-  const h = location.hash.slice(1);
-  fasilAc(/^\d{2}$/.test(h) && fasilAdi(h) ? h : '01');
+  const h = decodeURIComponent(location.hash.slice(1)).replace(/[\s.]/g, '');
+  if (/^\d{3,12}$/.test(h) && fasilAdi(h.slice(0, 2))) $('ara').value = h.length === 4 ? pozKod(h) : h;
+  fasilAc(/^\d{2,12}$/.test(h) && fasilAdi(h.slice(0, 2)) ? h.slice(0, 2) : '01');
 })();

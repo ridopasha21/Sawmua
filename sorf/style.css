@@ -61,3 +61,15 @@
 .sorf-tazelik-tablo td:nth-child(2),.sorf-tazelik-tablo td:nth-child(3){white-space:nowrap}
 .sorf-tazelik-tablo tr:not(.t-guncel) td:last-child{color:var(--warning);font-weight:700}
 @media(max-width:520px){.sorf-tazelik-tablo th:nth-child(2),.sorf-tazelik-tablo td:nth-child(2){display:none}}
+.sorf-pozisyon{display:flex;flex-direction:column;gap:4px;flex:1 1 100%;min-width:0;font-size:.84rem;color:var(--muted)}
+.sorf-pozisyon select{width:100%;min-width:0;max-width:100%}
+.sayfalama .sayfa-sec{flex:0 1 auto;min-width:0;max-width:min(100%,260px);min-height:36px}
+/* Sıra renkleri: satırlar üç renkte sırayla, kaydırırken yer karışmasın. */
+.sorf-satir{--sira:#2b6f69;--sira-bg:#e6f1ee;border-left:5px solid var(--sira);background:var(--sira-bg)}
+.sorf-satir:nth-child(3n+2){--sira:#a0761c;--sira-bg:#f6eedc}
+.sorf-satir:nth-child(3n){--sira:#5a5f9e;--sira-bg:#eaebf6}
+.sorf-satir .sorf-kod{color:var(--sira)}
+:root[data-theme=dark] .sorf-satir{--sira:#7cc4b9;--sira-bg:#172926}
+:root[data-theme=dark] .sorf-satir:nth-child(3n+2){--sira:#d9b65f;--sira-bg:#27231a}
+:root[data-theme=dark] .sorf-satir:nth-child(3n){--sira:#a5aaea;--sira-bg:#1e2030}
+@media print{.sorf-satir{background:#fff}}
