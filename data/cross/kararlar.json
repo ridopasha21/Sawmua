@@ -1,0 +1,45 @@
+{
+  "tarih": "2026-12-21",
+  "kararlar": [
+    {
+      "no": "H157778",
+      "tarih": "2015-09-17",
+      "htsus": "8516.32.0040",
+      "tanim": "Saçı düzleştirmek için kullanılan elektrikli, ısıtmalı plakalı cihazlar.",
+      "gerekce": "CBP, GRI 1 uyarınca cihazı elektrotermik saç bakım cihazı olarak sınıflandırdı. Adında ütü geçse de işlevi giysi ütülemek değil, saçı şekillendirmektir.",
+      "kaynak": "https://www.cbp.gov/sites/default/files/documents/Vol_49_No_43_Title.pdf#page=55"
+    },
+    {
+      "no": "H332598",
+      "tarih": "2024-12-19",
+      "htsus": "7318.15.5056",
+      "tanim": "Kararda belirtilen çelik mobilya montaj bağlantı setleri.",
+      "gerekce": "CBP, değişiklik kapsamındaki bağlantı setlerini çelik vida ve cıvatalara ilişkin ABD alt açılımında sınıflandırdı. Bu sonuç kararda incelenen setlere aittir.",
+      "kaynak": "https://www.cbp.gov/sites/default/files/2025-01/vol_59_no_2_complete.pdf#page=44"
+    },
+    {
+      "no": "N346237",
+      "tarih": "2025-03-11",
+      "htsus": "6913.90.5000",
+      "tanim": "Dolomit seramik şapkalı, birden fazla malzemeden yapılmış dekoratif mantar figürleri.",
+      "gerekce": "CBP, eşyaya esas karakterini veren parçanın dolomit seramik şapka olduğunu belirleyerek figürleri diğer seramik süs eşyaları olarak sınıflandırdı.",
+      "kaynak": "https://rulings.cbp.gov/ruling/n346237"
+    },
+    {
+      "no": "N358427",
+      "tarih": "2026-02-09",
+      "htsus": "8414.51.9090",
+      "tanim": "Makyajı sabitlemeye yardımcı olmak için pazarlanan elektrikli fan.",
+      "gerekce": "Pazarlama amacı makyaj olsa da CBP, cihazın hava üfleyen bir elektrikli fan olmasını esas aldı.",
+      "kaynak": "https://rulings.cbp.gov/api/getdoc/ny/2026/N358427.pdf#page=1"
+    },
+    {
+      "no": "N360842",
+      "tarih": "2026-04-28",
+      "htsus": "9505.10.2500",
+      "tanim": "Çobanpüskülü çelengi taşıyan, boyalı magnezyum oksitten dua eden melek figürü.",
+      "gerekce": "CBP, eşyanın Noel’e özgü tasarımını ve yalnız bu bayram için pazarlanmasını dikkate aldı.",
+      "kaynak": "https://rulings.cbp.gov/ruling/N360842"
+    }
+  ]
+}

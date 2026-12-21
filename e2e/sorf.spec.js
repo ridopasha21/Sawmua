@@ -168,7 +168,8 @@ test('Sörf: AB EBTI gerçek arşivle süzülür, emsal metni ve resmî fotoğra
   await expect(card).toContainText('Sınıflandırma gerekçesi');
   await expect(card.locator('img')).toBeVisible();
   await expect.poll(() => card.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-  await expect(row.getByRole('link', { name: 'ABD CROSS resmî araması' })).toHaveAttribute('href', 'https://rulings.cbp.gov/home');
+  await row.getByText(/ABD CROSS emsalleri/).click();
+  await expect(row.getByRole('link', { name: 'CBP CROSS resmî araması' })).toHaveAttribute('href', 'https://rulings.cbp.gov/home');
 });
 
 test('Sörf: AB dosyası alınamazsa süzgeç pasif, yerli BTB etkilenmez', async ({ page }) => {
@@ -179,4 +180,34 @@ test('Sörf: AB dosyası alınamazsa süzgeç pasif, yerli BTB etkilenmez', asyn
   await expect(page.locator('#onlem-secim input[value="btb"]')).toBeEnabled();
   await expect(page.locator('#ebti-durum')).toContainText('yüklenemedi');
   await expect(page.locator('.sorf-ebti-rozet')).toHaveCount(0);
+});
+
+test('Sörf: mobil ABD CROSS filtresi, karar açıklaması ve gerçek kaynak', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/sorf/#8516');
+  const filter = page.getByRole('checkbox', { name: 'ABD CROSS' });
+  await filter.check();
+  const row = page.locator('.sorf-satir').filter({ has: page.getByText('8516.32.00.00.19', { exact: true }) });
+  await expect(row.locator('.sorf-cross-rozet')).toHaveText('ABD CROSS');
+  await expect(page.locator('.sorf-satir').filter({ hasText: '8516.40.' })).toHaveCount(0);
+  await row.locator(':scope > summary').click();
+  await row.locator('.cross-emsaller summary').click();
+  const card = row.locator('.cross-emsaller article');
+  await expect(card).toContainText('H157778');
+  await expect(card).toContainText('8516.32.0040');
+  await expect(card).toContainText('Sınıflandırma gerekçesi:');
+  await expect(card).toContainText('Doğrulanmış kamuya açık eşya fotoğrafı yok.');
+  await expect(card.getByRole('link')).toHaveAttribute('href', 'https://www.cbp.gov/sites/default/files/documents/Vol_49_No_43_Title.pdf#page=55');
+  await expect(row.locator('.cross-emsaller')).toContainText('tam CROSS arşivi değil');
+  await page.locator('#ara').fill('851640');
+  await expect(page.getByText('Süzgece uyan GTİP yok.')).toBeVisible();
+});
+
+test('Sörf: ABD seçkisi alınamazsa yalnız ABD filtresi kapanır', async ({ page }) => {
+  await page.route('**/data/cross/kararlar.json?*', r => r.abort());
+  await page.goto('/sorf/#851632');
+  await expect(page.locator('.sorf-satir').first()).toBeVisible();
+  await expect(page.locator('#cross-durum')).toContainText('yüklenemedi');
+  await expect(page.locator('#cross-suz')).toBeDisabled();
+  await expect(page.locator('#ebti-suz')).toBeEnabled();
 });
