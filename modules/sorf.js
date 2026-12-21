@@ -2,7 +2,8 @@
 // Veriler sitenin resmî kaynaklı modüllerinden gelir (Araştırma ile aynı hesap); burada yalnız kısaltılır.
 // Bilinmeyen oran sıfır sayılmaz: kayıt yoksa “kayıt yok” yazılır.
 import { vergiOzeti, agacYolu } from './gtip-karti.js';
-import { digerSatirlar, kosulluYukle } from './vergi-onlem.js';
+import { digerSatirlar, kosulluYukle, KKDF } from './vergi-onlem.js';
+import { kkdfRozeti } from './kkdf.js';
 import { tpsaYukle } from './tpsa.js';
 import { ihtisasYukle } from './ihtisas.js';
 import { kontenjanYukle } from './kontenjan.js';
@@ -61,6 +62,7 @@ export function satirOzeti(gtip, tarih, v) {
   const vergi = Object.fromEntries(VERGILER.map(t => [t, vergiKisa(vo?.[t])]));
   const dig = digerSatirlar(gtip, tarih, { kosullu: v.kosullu, tpsa: v.tpsa, ihtisas: v.ihtisas, kontenjan: v.kontenjan ?? undefined, ugd: v.ugd ?? undefined, kullanilmis: v.kullanilmis ?? undefined, izin: v.izin ?? undefined, btb: v.btb ?? undefined });
   const onlem = {};
+  const kkdfRozet = kkdfRozeti(gtip, tarih, KKDF.oran);
   for (const s of dig) {
     if (s.id === 'kkdf') continue;
     const kaynakYok = VERI_ALANI[s.id] && !v[VERI_ALANI[s.id]];
@@ -78,7 +80,7 @@ export function satirOzeti(gtip, tarih, v) {
     onlem.gozetim = g.kesin.length ? { durum: 'var', etiket: [...new Set(g.kesin.map(k => k.teblig).filter(Boolean))].join(', ') } : g.olasi.length ? { durum: 'olasi' } : { durum: 'yok' };
   } else onlem.gozetim = { durum: 'yuklenemedi' };
   for (const o of ONLEMLER) if (!onlem[o.id]) onlem[o.id] = { durum: 'yuklenemedi' };
-  return { gtip, vergi, onlem, ayrinti: dig };
+  return { gtip, vergi, onlem, kkdfRozet, ayrinti: dig.filter(s => s.id !== 'kkdf') };
 }
 
 /** Fasıl ağacından 12 haneli satırlar: { gtip, tire, tanim, yol: [üst tanımlar] }. agac: data/tarife/agac/NN.json */

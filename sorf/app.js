@@ -143,6 +143,11 @@ function satirCiz(r) {
     const c = el('span', o.kisa + (x.etiket ? ' ' + x.etiket : '') + (x.durum === 'var' ? '' : ' · ' + DURUM_YAZI[x.durum]), 'sorf-rozet r-' + x.durum);
     c.title = o.ad + ': ' + DURUM_YAZI[x.durum]; rozet.append(c);
   }
+  if (r.ozet.kkdfRozet) {
+    const c = el('span', 'KKDF', 'sorf-rozet r-var');
+    c.title = r.ozet.kkdfRozet.ipucu;
+    rozet.append(c);
+  }
   ozet.append(bas, yol, vergi, rozet); d.append(ozet);
   d.addEventListener('toggle', () => { if (d.open && !d.dataset.dolu) { d.dataset.dolu = '1'; d.append(ayrinti(r)); } });
   return d;
