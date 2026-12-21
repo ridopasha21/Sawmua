@@ -64,3 +64,16 @@ test('kontrol tarihi 30 günden eskiyse işaretlenir',()=>{
   assert.equal(eskimis('2026-11-01', '2026-12-17'), true);
   assert.equal(eskimis('geçersiz', '2026-12-17'), true);
 });
+
+test('haftalık değişiklikler karar numarası ve noktalı/noktasız GTİP ile aranır; yürürlük yayınla karışmaz', () => {
+  const ctx = { belgeler: BELGELER, degisiklikler: DEGISIKLIKLER };
+  const find = (q, id) => ara(q, ctx).find(h => h.tur === 'degisiklik' && h.degisiklik.belge === id)?.degisiklik;
+  const c = find('060110901000', '2026-32');
+  assert.equal(c.tarih, '2026-12-17');
+  assert.equal(c.yururluk, '2027-01-01');
+  assert.equal(c.durum, 'kapsam-disi');
+  assert.equal(find('2710.12.45.00.11', '12131'), find('271012450011', '12131'));
+  assert.match(find('12131', '12131').ozet, /16,0166.*16,2777.*16,9937/);
+  assert.equal(find('220', '220').durum, 'elle-kontrol');
+  assert.match(find('Marmaraereğlisi', '220').ozet, /otomotiv/i);
+});

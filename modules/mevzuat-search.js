@@ -17,7 +17,7 @@ function score(haystack, terms) {
   return s;
 }
 // metinler: { [belgeId]: { maddeler: [{no, baslik, metin}] } } — içe aktarılmış resmî metinler (isteğe bağlı).
-export function ara(q, { belgeler = [], rehberler = [], metinler = {} } = {}, limit = 40) {
+export function ara(q, { belgeler = [], rehberler = [], metinler = {}, degisiklikler = [] } = {}, limit = 40) {
   const terms = words(q);
   if (!terms.length) return [];
   const out = [];
@@ -32,6 +32,12 @@ export function ara(q, { belgeler = [], rehberler = [], metinler = {} } = {}, li
       const ms = score([b.no, 'madde ' + m.no, m.baslik, m.metin].join(' '), terms);
       if (ms) out.push({ tur: 'metin', puan: ms, belge: b, madde: m });
     }
+  }
+  for (const d of degisiklikler) {
+    const b = belgeler.find(b => b.id === d.belge);
+    const kodlar = (d.gtipler ?? []).flatMap(g => [g, g.replaceAll('.', '')]);
+    const s = score([b?.ad, b?.no, d.ozet, d.uygulamada, ...kodlar].join(' '), terms);
+    if (s) out.push({ tur: 'degisiklik', puan: s + 6, degisiklik: d, belge: b });
   }
   for (const r of rehberler) {
     const s = score([r.baslik, r.ozet].join(' '), terms);
