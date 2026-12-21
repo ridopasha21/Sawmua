@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bu GTİP’te ne değişti? · sawmua</title>
+  <link rel="stylesheet" href="../panel.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="../panel.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main class="workspace tarih-karsilastir">
+  <div class="topbar"><a href="../kart/" id="tarifeye-don">← Tarife Araştırmaya dön</a><button type="button" class="theme-control" data-theme-toggle><span data-theme-text>Tema</span></button></div>
+  <header class="hero">
+    <p class="eyebrow">Tarife Araştırma · Tarih karşılaştırması</p>
+    <h1>Bu GTİP’te ne değişti?</h1>
+    <p class="muted">Aynı GTİP’i iki tarihte karşılaştır. Yalnız doğrulanabilen vergi, belge ve önlem farkları listelenir.</p>
+  </header>
+  <section class="panel" aria-label="Karşılaştırma girdileri">
+    <form id="tarih-form">
+      <div class="tarih-alanlar">
+        <div><label for="gtip">GTİP</label><input id="gtip" type="text" inputmode="numeric" maxlength="20" required autocomplete="off" placeholder="12 haneyi gir"></div>
+        <div><label for="once">İlk tarih</label><input id="once" type="date" required></div>
+        <div><label for="sonra">İkinci tarih</label><input id="sonra" type="date" required></div>
+        <div><label for="mense">Önlemlerde menşe</label><select id="mense"><option value="">Tüm kayıtlı menşeler</option></select></div>
+      </div>
+      <p class="muted">GV ve İGV, Diğer Ülkeler sütunuyla karşılaştırılır. Menşe seçimi yalnız ülkeye bağlı korunma kayıtlarını süzer.</p>
+      <button type="submit" class="primary">Değişiklikleri karşılaştır</button>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="sonuclar-baslik">
+    <h2 id="sonuclar-baslik">Farklar</h2>
+    <p id="sonuc-durum" role="status">GTİP’i ve iki tarihi gir.</p>
+    <div id="farklar"></div>
+    <p class="muted" id="kapsam"></p>
+    <ul class="muted" id="kapsam-uyarilari" hidden></ul>
+  </section>
+</main>
+</body>
+</html>

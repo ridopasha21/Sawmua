@@ -87,6 +87,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   await cetvel(); await genelYukle();
   const satir = satirlar.find(r => r[0] === d);
   if (!satir || d.length !== 12) {
+    aktif = '';
     $('bos').hidden = false; $('icerik').hidden = true; kodKisayollari(false);
     const yeni = TGTC_DEGISIKLIK.kaldirilan[d];
     $('bos').querySelector('p').textContent = !d ? '' : yeni
@@ -95,7 +96,9 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     return;
   }
   aktif = d;
-  const fas = await fasilYukle(d.slice(0, 2)), k = kodOku(d, { genel, fasil: fas, satir }), tarih = $('tarih').value || bugun;
+  const fas = await fasilYukle(d.slice(0, 2));
+  if (aktif !== d) return;
+  const k = kodOku(d, { genel, fasil: fas, satir }), tarih = $('tarih').value || bugun;
   $('bos').hidden = true; $('icerik').hidden = false; kodKisayollari(true);
 
   // Kod şeridi: her hane grubunun cetveldeki düzeyi ve metni.
@@ -114,6 +117,11 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     const a = $(id); a.hidden = !kod;
     if (kod) { a.textContent = id === 'onceki' ? yon + noktali(kod) : noktali(kod) + ' ›'; a.href = '?gtip=' + kod; a.onclick = e => { e.preventDefault(); kartGoster(kod); }; }
   }
+
+  const kontrolParametre = new URLSearchParams({ gtip: d, tarih });
+  $('gtip-muayene-kontrol').href = '../muayene-kontrol/?' + kontrolParametre;
+  if ($('mense').value) kontrolParametre.set('mense', $('mense').value);
+  $('gtip-tarih-karsilastir').href = '../karsilastir-tarih/?' + kontrolParametre;
 
   const ozet = vergiOzeti(d, tarih);
   $('vergi-not').textContent = 'Diğer Ülkeler sütunu · vergiye esas tarih ' + tr(tarih) + '. Kayıt yoksa vergi sıfır sayılmaz.';
@@ -149,6 +157,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   );
 
   takipDugmesi(); await agacCiz(d);
+  if (aktif !== d) return;
   if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : '') + ($('mense').value ? '&mense=' + encodeURIComponent($('mense').value) : '') + location.hash);
   document.title = noktali(d) + ' · GTİP kartı · sawmua';
 }

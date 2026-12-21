@@ -188,3 +188,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 21.12.2026: KEMT’te kaydedilen altın kalemleri ürün havuzuna (yedeğe) düşmüyor, sepete eklenemiyor ve gümrüklenmiş değer toplanmıyor. (Yapıldı: birim kıymet CIF olarak yazılır; havuz ve sepet gram gibi birimleri ve ondalık miktarı kabul eder.)
 - 21.12.2026: Altında KDV matrahı otomatik hesaplansın; külçe altın bedeli KDV matrahından düşülüp kalanın KDV’si alınsın. (Yapıldı: KDV Kanunu m.23/e, KDV GUT III/A-4.2.)
 - 21.12.2026: Varakanın imza kısmı, gönderilen formdaki yazı ve imza düzeniyle aynı olsun. (Yapıldı.)
+- 21.12.2026: Ana sayfada resmî kaynaklara bağlı bir Gümrük Gündemi olsun. Haber başlığının yanında neyin değiştiği, kim veya hangi eşyanın etkilendiği, yürürlük tarihi ve işlemde yapılacak kontrol görünsün; ileri tarihli düzenlemeler ayrı dursun.
+- 21.12.2026: Tarife Araştırma’dan seçili GTİP için iki tarih arasındaki doğrulanmış vergi, belge ve önlem değişikliklerine ve işlem türüne göre muayene kontrol listesine geçilebilsin. Veri eksikliği sıfır, önlem yok veya muafiyet olarak yorumlanmasın.

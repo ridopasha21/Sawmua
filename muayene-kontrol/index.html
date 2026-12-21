@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muayene kontrol listesi · sawmua</title>
+  <link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css">
+  <script type="module" src="../panel.js"></script><script type="module" src="./app.js"></script>
+</head>
+<body>
+<main class="kontrol-sayfa">
+  <header class="topbar no-print">
+    <nav class="related" aria-label="Gezinme"><a href="../">sawmua</a><a id="kart-baglantisi" href="../kart/">Tarife Araştırma</a></nav>
+    <button type="button" class="theme-control" data-theme-toggle><span data-theme-text>Tema</span></button>
+  </header>
+  <section class="hero">
+    <p class="eyebrow">Gümrük muayenesi</p>
+    <h1>Muayene kontrol listesi</h1>
+    <p class="muted">GTİP, işlem tarihi ve usule göre hangi belgeyi ve şartı kontrol edeceğini gör. Bir eşleşme, tek başına belge zorunluluğu veya muafiyet kararı değildir.</p>
+  </section>
+  <form id="kontrol-form" class="panel kontrol-form no-print" autocomplete="off">
+    <label for="kontrol-gtip">GTİP <input id="kontrol-gtip" name="gtip" inputmode="numeric" placeholder="8516.32.00.00.11" maxlength="22" required></label>
+    <label for="kontrol-tarih">İşlem tarihi <input id="kontrol-tarih" name="tarih" type="date" required></label>
+    <label for="kontrol-usul">İşlem usulü <select id="kontrol-usul" name="usul">
+      <option value="ticari">Ticari ithalat · serbest dolaşıma giriş</option>
+      <option value="yolcu">Yolcu beraberinde · kişisel veya hediyelik eşya</option>
+    </select></label>
+    <button class="primary" type="submit">Listeyi oluştur</button>
+  </form>
+  <div id="kontrol-mesaj" role="status" aria-live="polite" class="kontrol-mesaj muted"></div>
+  <section id="kontrol-sonuc" aria-labelledby="kontrol-baslik" hidden>
+    <div class="kontrol-bas"><h2 id="kontrol-baslik"></h2><a id="yolcu-baglantisi" class="action no-print" href="../yolcu/" hidden>Yolcu Muayenesini aç</a></div>
+    <p class="muted kontrol-not">“Doğrulanmadı” yerine “aranmaz” yazılmaz. Yalnız seçilen dosya ve işlem tarihinde geçerli resmî hükümler esas alınır.</p>
+    <ol id="kontrol-satirlar" class="kontrol-liste"></ol>
+  </section>
+  <footer class="footer">Bağımsız çalışma yardımcısı. Resmî muayene, karar veya tahakkuk belgesi değildir. Form girdileri yalnız bu ekranda kullanılır.</footer>
+</main>
+</body>
+</html>

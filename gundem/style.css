@@ -1,0 +1,17 @@
+.gundem{margin-block:16px;display:grid;gap:15px}
+.gundem-header{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gundem-header .muted,.gundem-note{margin-top:5px;font-size:.85rem}
+.gundem-group h3{margin-bottom:8px}
+.gundem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.gundem-card{display:flex;flex-direction:column;min-width:0;padding:12px;background:var(--sub);border:1px solid var(--line);border-radius:10px;border-inline-start:4px solid var(--gold)}
+.gundem-card h4{margin:4px 0;font-size:1rem;line-height:1.35}
+.gundem-card dl{margin:8px 0 12px}
+.gundem-card dt{font-size:.81rem;font-weight:700;margin-top:7px}
+.gundem-card dd{margin:0;font-size:.86rem;overflow-wrap:anywhere}
+.gundem-meta{font-size:.79rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.gundem-effective{margin:0;font-size:.83rem;color:var(--status);font-weight:700}
+.gundem-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:5px 12px;font-size:.82rem}
+.gundem-links a{display:inline-flex;align-items:center;min-height:34px;overflow-wrap:anywhere}
+.gundem-upcoming .gundem-card{border-inline-start-color:var(--warning)}
+.gundem-upcoming .gundem-effective{color:var(--warning)}
+.gundem-jump{display:inline-flex;align-items:center;min-height:36px;margin-inline-start:10px;font-weight:700;font-size:.84rem}
