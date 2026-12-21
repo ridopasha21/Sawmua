@@ -64,6 +64,7 @@ test('Araştırma: mobilde bütün bölümlere kısayoldan geçilir ve BTB açı
   await expect(nav.getByRole('link', { name: 'BTB emsalleri' })).toBeHidden();
   await page.getByRole('link', { name: '8516.32.00.00.11', exact: true }).first().click();
   await expect(nav.getByRole('link')).toHaveCount(9);
+  expect(await nav.evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('.kart-agac')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   for (const [ad, hedef] of [
     ['Vergiler', '#vergi-bolum'], ['Belgeler ve izinler', '#belge-bolum'],
     ['Gözetim ve önlemler', '#onlem-bolum'], ['BTB emsalleri', '#btb-kap'],

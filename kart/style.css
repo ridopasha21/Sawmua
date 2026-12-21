@@ -184,10 +184,10 @@
 .kart-oneriler .oneri-poz-ad{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* Renk yalnızca yön bilgisi: sıra numarası, bağlantı ve metin her temada görünür. */
-.kart{
+.kart-sayfa{
   --ar-vergi:#214f81;--ar-belge:#17645a;--ar-onlem:#805007;--ar-btb:#69438e;--ar-kod:#4b5b6b;
 }
-:root[data-theme=dark] .kart{
+:root[data-theme=dark] .kart-sayfa{
   --ar-vergi:#9ecbff;--ar-belge:#8edccd;--ar-onlem:#f4c36f;--ar-btb:#d6b4f6;--ar-kod:#b9c9db;
 }
 .ton-vergi{--ar-ton:var(--ar-vergi)}
@@ -195,7 +195,7 @@
 .ton-onlem{--ar-ton:var(--ar-onlem)}
 .ton-btb{--ar-ton:var(--ar-btb)}
 .ton-kod{--ar-ton:var(--ar-kod)}
-.kart-kisayol{margin:0 0 20px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.kart-kisayol{margin:0 0 16px;padding:10px 12px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .kisayol-baslik{font-weight:750;margin-bottom:8px}
 .kisayol-liste{display:flex;flex-wrap:wrap;gap:6px}
 .kisayol-liste a{
