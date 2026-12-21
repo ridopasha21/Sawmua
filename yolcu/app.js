@@ -151,13 +151,13 @@ function islemDegerlendir() {
   const yasakSira = ['kanun', 'idari', 'izin']; const yasak = yasakSira.find(k => esyalar.some(x => x.yasak === k)) ?? null;
   const karar = islemKarari({ hat: yolcu.hat, beyanDogru: yolcu.beyanDogru, kapsam: kapsamBilinmiyor && !kapsamDisi ? null : kapsamDisi ? 'disinda' : esyalar.length ? 'icinde' : null,
     ticari: ticari.sonuc, yasak, ek9Fazla, aldatici: yolcu.aldatici, tutunAlkol: esyalar.some(x => /^ek9:(sigara|sigarillo|puro|kiyilmis|pipo|alkol)/.test(x.tur)), kiymetAsim: Boolean(hediye?.asim || hediye?.ithalat?.length), kiymet1500: Boolean(hediye?.ithalat?.length) });
-  const terk = terkRehberi({ hat: yolcu.hat === 'hatsiz' ? 'yesil' : yolcu.hat, ticari: ticari.sonuc });
+  const terk = karar.beklemede ? [] : terkRehberi({ hat: yolcu.hat === 'hatsiz' ? 'yesil' : yolcu.hat, ticari: ticari.sonuc });
   sonRapor = { yolcu, esyalar, satirlar, hediye, ticari, karar, eksik, terk };
   islemCiz(sonRapor);
 }
 function islemCiz(r) {
   const { karar, ticari, hediye, satirlar, eksik } = r;
-  const muafiyetHtml = (satirlar.length ? `<ul>${satirlar.map(x => `<li><strong>${esc(x.etiket)}</strong>${x.ad ? ' (' + esc(x.ad) + ')' : ''}: ${esc(x.sonuc.metin)}</li>`).join('')}</ul>` : '')
+  const muafiyetHtml = karar.beklemede ? '<p class="uyari">İnceleme tamamlanmadan muafiyet veya teslim sonucu gösterilmez.</p>' : (satirlar.length ? `<ul>${satirlar.map(x => `<li><strong>${esc(x.etiket)}</strong>${x.ad ? ' (' + esc(x.ad) + ')' : ''}: ${esc(x.sonuc.metin)}</li>`).join('')}</ul>` : '')
     + (hediye ? (hediye.uygulanmaz ? `<p>${esc(hediye.metin)}</p>` : (() => { const pr = hediye.birim === 'Avro' ? v => para(v).replace(' TL', ' Avro') : para;
       if (hediye.hepsiIthalat) return `<p>${esc(hediye.metin)} Girilen kıymet ${pr(hediye.girilenTl)}. Vergiyi “Vergi Hesabı” sekmesindeki ithalat vergileri bölümünde hesapla.</p>`;
       return `<p>${esc(hediye.metin)} ${hediye.ithalat.length ? 'Girilen toplam ' + pr(hediye.girilenTl) + '; 1500 Avro’yu aşan eşya ' + pr(hediye.ithalatTl) + ' (ithalat vergileri); hediyelik hesaba giren ' : 'Toplam '}${pr(hediye.toplamTl)}; sınır ${hediye.sinirAvro} Avro${hediye.birim === 'Avro' ? '' : ' = ' + para(hediye.sinirTl)}.${hediye.asim ? ' Tek ve maktu vergi matrahı ' + pr(hediye.matrah) + ', vergi <strong>' + pr(hediye.vergi) + '</strong>' + (hediye.birim === 'Avro' ? ' (Avro karşılığı; TL tutarı için tahakkuk günündeki kur gerekir)' : '') + '.' : ''}</p>${hediye.notlar.map(n => `<p class="muted">${esc(n)}</p>`).join('')}`; })()) : '')
@@ -198,7 +198,7 @@ function raporYazdir(r) {
   <p>Düzenleme günü: ${trTarih(bugun)}. Bu rapor resmî tutanak değildir; düzenlenecek tutanak için kontrol listesidir. Kişi bilgisi içermez.</p>
   <h2>Eşya</h2><table><tr><th>Eşya</th><th>Tanım</th><th>Miktar</th><th>Kıymet</th><th>Kime ait</th></tr>${r.esyalar.map(x => `<tr><td>${esc((EK9.find(k => 'ek9:' + k.id === x.tur)?.ad) || GRUPLAR.find(gg => 'grup:' + gg.id === x.tur)?.ad || '')}</td><td>${esc(x.ad)}</td><td>${esc(x.miktar)}</td><td>${esc(x.kiymet)}${x.kiymet ? ' ' + esc(x.pb || 'TL') : ''}</td><td>${x.sahip === 'baska' ? 'Başkası' : 'Yolcu'}</td></tr>`).join('')}</table>
   <h2>Yolcunun beyan durumu</h2><p>${esc({ yesil: 'Yeşil hat', kirmizi: 'Kırmızı hat (doğrudan beyan)', hatsiz: 'Hat sistemi yok, beyansız geçiş' }[r.yolcu.hat] ?? 'Belirlenmedi')}${r.yolcu.hat === 'kirmizi' && r.yolcu.beyanDogru != null ? ' · beyan ' + (r.yolcu.beyanDogru ? 'doğru' : 'gerçeğe aykırı') : ''}</p>
-  <h2>Muafiyet değerlendirmesi</h2><ul>${r.satirlar.map(x => `<li>${esc(x.sonuc.metin)}</li>`).join('')}${hediye && !hediye.uygulanmaz ? `<li>${esc(hediye.metin)}${hediye.asim ? ' Tek ve maktu vergi: ' + para(hediye.vergi) : ''}</li>` : ''}</ul>
+  <h2>Muafiyet değerlendirmesi</h2>${karar.beklemede ? '<p>İnceleme tamamlanmadan muafiyet veya teslim sonucu gösterilmez.</p>' : `<ul>${r.satirlar.map(x => `<li>${esc(x.sonuc.metin)}</li>`).join('')}${hediye && !hediye.uygulanmaz ? `<li>${esc(hediye.metin)}${hediye.asim ? ' Tek ve maktu vergi: ' + para(hediye.vergi) : ''}</li>` : ''}</ul>`}
   <h2>Ticari mahiyet</h2><p>${esc(ticari.baslik)}. ${esc(ticari.gerekce.join(' '))}</p>
   <h2>Uygulanması düşünülen işlem ve mevzuat</h2><ol>${karar.secenekler.map(s => `<li><strong>${esc(s.ad)}</strong>: ${esc(s.neden)} (${s.dayanak.map(refAd).join(', ')})</li>`).join('')}</ol>
   <h2>Hukuki gerekçe</h2><ol>${karar.adimlar.map(a => `<li>${esc(a.soru)} ${esc(a.cevap)}</li>`).join('')}</ol>

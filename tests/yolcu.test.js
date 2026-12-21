@@ -184,7 +184,9 @@ test('İşlem kararı: 5607’nin uygulanıp uygulanmadığı her sonuçta gerek
   const kirmizi = islemKarari({ hat: 'kirmizi', beyanDogru: true, kapsam: 'disinda', ticari: 'kisisel', ek9Fazla: true });
   assert.match(adim(kirmizi).cevap, /^Hayır: yolcu kırmızı hatta/); assert.equal(kirmizi.adli, false);
   const gizli = islemKarari({ hat: 'kirmizi', beyanDogru: false, kapsam: 'disinda', ticari: 'kisisel', aldatici: true, kiymetAsim: true });
-  assert.ok(gizli.secenekler.some(s => s.kod === 'k5607' && s.dayanak.includes('k5607:m.3/2')));
+  assert.deepEqual(gizli.secenekler.map(s => s.kod), ['inceleme']);
+  assert.ok(adim(gizli).dayanak.includes('k5607:m.3/2'));
+  assert.equal(gizli.adli, false);
   assert.ok(adim(islemKarari({ hat: 'yesil', kapsam: 'icinde', ticari: 'kisisel' })));
   assert.match(adim(islemKarari({ hat: 'yesil', yasak: 'kanun', ticari: 'kisisel' })).cevap, /^Evet/);
 });
@@ -195,4 +197,35 @@ test('hediyelik hesap: tek başına 1500 Avro’yu aşan eşya toplamı sıfır 
   assert.equal(h.hepsiIthalat, true); assert.equal(h.girilenTl, '100000.00'); assert.match(h.metin, /ithalat vergileri/); assert.doesNotMatch(h.metin, /muaf\./);
   const k = hediyelikHesap([{ ad: 'Çanta', kiymetTl: '100000' }, { ad: 'Saat', kiymetTl: '10000' }], { yas: 30 }, '51,2');
   assert.equal(k.hepsiIthalat, false); assert.equal(k.toplamTl, '10000.00'); assert.equal(k.ithalatTl, '100000.00'); assert.match(k.metin, /1500 Avro’yu aşan eşya dışındaki/);
+});
+
+test('Yolcu kararı: muafiyet sınırı, yanlış beyan ve aldatma şüphesini geçersiz kılmaz', () => {
+  const g = { hat: 'kirmizi', kapsam: 'icinde', ticari: 'kisisel' };
+  for (const v of [false, null]) {
+    const r = islemKarari({ ...g, beyanDogru: v });
+    assert.deepEqual(r.secenekler.map(s => s.kod), ['inceleme']);
+    assert.equal(r.adli, false);
+  }
+  assert.deepEqual(kodlar({ ...g, beyanDogru: true }), ['muafiyet']);
+  const r = islemKarari({ ...g, beyanDogru: false, aldatici: true });
+  assert.deepEqual(r.secenekler.map(s => s.kod), ['inceleme']);
+  assert.equal(r.adli, false);
+  assert.match(r.adimlar.find(a => a.dayanak.includes('k5607:m.3/2')).cevap, /ödenmesi gereken gümrük vergileri/);
+  assert.ok(!r.dikkat.some(x => x.includes('Yeşil hatta')));
+  assert.match(r.dikkat.join(' '), /teşebbüsün şartları oluşmuşsa/);
+});
+
+test('Yolcu kararı: ticari mahiyet belirlenmediğinde muafiyet veya 5607 sonucu kesinleşmez', () => {
+  for (const ticari of ['yetersiz', 'tereddut', null]) {
+    const r = islemKarari({ hat: 'yesil', kapsam: 'icinde', ticari });
+    assert.deepEqual(r.secenekler.map(s => s.kod), ['inceleme']);
+    assert.ok(r.adimlar.some(a => a.soru.startsWith('5607')));
+    assert.equal(r.adli, false);
+  }
+});
+
+test('Yolcu kararı: ticari eşyada olağan yanlış beyan idari, aldatma şüphesi incelemeliktir', () => {
+  const g = { hat: 'kirmizi', ticari: 'kuvvetli', kapsam: 'disinda', beyanDogru: false };
+  assert.deepEqual(kodlar(g), ['g2351']);
+  assert.deepEqual(kodlar({ ...g, aldatici: true }), ['inceleme']);
 });

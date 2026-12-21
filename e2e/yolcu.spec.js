@@ -113,3 +113,23 @@ test('Yolcu: Ek-9 dışı eşya Avro kıymetle girilir; karar ağacında 5607 ad
   await expect(page.locator('#islem-sonuc .adimlar')).toContainText('5607 sayılı Kanun uygulanır mı?');
   await expect(page.locator('#islem-sonuc .adimlar')).toContainText('GK 235/3');
 });
+
+test('Kırmızı hatta yanlış beyan ve aldatma şüphesi muafiyet veya otomatik adli işlem üretmez', async ({ page }) => {
+  await page.goto('/yolcu/');
+  await page.selectOption('[name=hat]', 'kirmizi');
+  await page.selectOption('[name=beyanDogru]', '0');
+  await page.selectOption('[name=aldatici]', '1');
+  await page.selectOption('.esya [name=tur]', 'grup:elektronik');
+  await page.fill('.esya [name=miktar]', '1');
+  await page.fill('.esya [name=kiymet]', '100');
+  await page.selectOption('.esya [name=pb]', 'Avro');
+  await page.click('#islem-form button[type=submit]');
+  const sonuc = page.locator('#islem-sonuc');
+  await expect(sonuc.locator('.adimlar')).toContainText('beyan ile bulunan eşya farklı');
+  await expect(sonuc.locator('.adimlar')).toContainText('ödenmesi gereken gümrük vergilerinin');
+  await expect(sonuc.locator('.secenekler')).toContainText('Ek inceleme gerekli');
+  await expect(sonuc.locator('.secenekler')).not.toContainText('Muafiyet uygulanması');
+  await expect(sonuc.locator('.secenekler')).not.toContainText('adli işlem');
+  await expect(sonuc).toContainText('İnceleme tamamlanmadan muafiyet veya teslim sonucu gösterilmez.');
+  await expect(sonuc).not.toContainText('Yeşil hatta yakalanan eşyada');
+});

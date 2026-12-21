@@ -659,3 +659,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 21.12.2026 · Claude · KEMT külçe düşümü ve imza düzeni
 
 `kemt/calculate.js`: `kulceMilyem` veya `kulceFiyat` girilince otomatik KDV matrahından `kulceBedeli(gram, milyem, fiyat)` düşülür (KDVK m.23/e; GUT III/A-4.2; GİB metni okundu). Elle matrahta düşüm hata verir. `data/ithalat-otv-kdv.js`: 7106/7108 istisna notu (ozel), 7113.11/19, 7114.11/19, 7115.90.00.00.21, 7118 genel oran seçimi (secim, %20). `modules/tax-bank.js`: birimli kayıtta `kulce {milyem, fiyat}`. `kemt/index.html`: imza bölümü formdaki sıra ve ifadelerle (Ambar Memuru, Teslim Eden, Kaçakçı; tahakkuk cümlesi; Muayene Memuru). “İlgili kişi (varsa)” yerine formdaki “Kaçakçı” kullanıldı (proje sahibinin isteği).
+
+### 21.12.2026 · Maviş · Yolcu: kırmızı hat beyan farkı ve 5607 incelemesi
+
+- Kapsam: [#115'te bildirilen](https://github.com/ridopasha21/Sawmua/pull/115#issuecomment-7906900279) çelişki. Beyanın doğruluğu, aldatma şüphesi ve ödenmesi gereken gümrük vergilerine etkisi ayrı değerlendirilir. Şüphe işareti kesin suç/teslim/muafiyet sonucu üretmez. Ticari mahiyet belirsizse 5607 adımı görünür, fakat muafiyet kesinleştirilmez.
+- Dayanak: [5607 m.3/2 ve m.3/22](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5607.pdf); teşebbüs açıklaması yalnız şartlar varsa geçerli, belirli bir hatta bağlanmadı.
+- Dosyalar: `modules/yolcu.js`, `yolcu/app.js`, `tests/yolcu.test.js`, `e2e/yolcu.spec.js`. Vergi hesapları ve diğer modüller değişmedi.
+- PR: [inceleme dalı](https://github.com/ridopasha21/Sawmua/compare/main...mavis/yolcu-beyan-aldatma-inceleme). Açık: birleştirme ve canlı doğrulama.
