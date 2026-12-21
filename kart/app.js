@@ -10,6 +10,7 @@ import { saptirmaRiski, ihtisasYukle } from '../modules/saptirma.js';
 import { tpsaYukle } from '../modules/tpsa.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
 import { btbIndexYukle, btbKod, btbTaramaNotu, resimUrl, noktali as btbNoktali } from '../modules/btb.js';
+import { btbYurtdisiKur } from '../modules/btb-yurtdisi.js';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 import { BELGELER } from '../data/mevzuat.js';
 import { atifAcici, atifliMetin, atifVarMi, metinAnahtari } from '../modules/madde-metni.js';
@@ -405,20 +406,22 @@ $('saptirma-kap').addEventListener('toggle', () => { if ($('saptirma-kap').open 
 // ---------- Bağlayıcı Tarife Bilgileri ----------
 // Kayıtlar Bakanlığın geçerli BTB listesinden (data/btb/). Görsel kopyalanmaz: “Görseli göster” Bakanlığın kendi adresinden yükler.
 let btbIcin = null;
+const btbYurtdisiGuncelle = btbYurtdisiKur($('btb-yurtdisi'));
 function btbHazirla(d, tarih) {
   const kap = $('btb-kap'), is = { d, tarih };
   btbIcin = is;
+  btbYurtdisiGuncelle(d);
   $('btb').replaceChildren(el('p', 'Açınca yüklenir.', 'muted'));
-  $('btb-say').textContent = ' · kayıtlar yükleniyor';
+  $('btb-say').textContent = ' · Türkiye kayıtları yükleniyor';
   kap.classList.remove('btb-var');
   is.veri = Promise.all([btbIndexYukle(), btbKod(d, tarih)]).then(([idx, r]) => {
     if (btbIcin === is) {
-      $('btb-say').textContent = ' · ' + (r.tam.length ? r.tam.length + ' BTB emsali' : 'taranan listede eşleşme bulunmadı');
+      $('btb-say').textContent = ' · ' + (r.tam.length ? r.tam.length + ' Türkiye BTB emsali' : 'Türkiye taramasında eşleşme yok');
       kap.classList.toggle('btb-var', r.tam.length > 0);
     }
     return { idx, r };
   }).catch(() => {
-    if (btbIcin === is) $('btb-say').textContent = ' · liste yüklenemedi';
+    if (btbIcin === is) $('btb-say').textContent = ' · Türkiye BTB listesi yüklenemedi';
     return null;
   });
   if (kap.open) btbCiz();

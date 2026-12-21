@@ -1,9 +1,12 @@
 import { transferCode } from '../modules/research-handoff.js';
+import { btbYurtdisiKur } from '../modules/btb-yurtdisi.js';
 
 const $=id=>document.getElementById(id);
 const gtip=$('tariff-search'), date=$('tariff-date'), name=$('name-search'), transfer=$('tariff-transfer');
 const copyGtip=$('btb-copy-gtip'), copyName=$('btb-copy-name'), status=$('btb-status');
+const btbYurtdisiGuncelle=btbYurtdisiKur($('btb-yurtdisi'));
 function update(){
+  btbYurtdisiGuncelle(gtip.value);
   const code=transferCode(gtip.value);
   if(code){
     const target=new URL('../vergi/',location.href);

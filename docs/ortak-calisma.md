@@ -732,3 +732,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kullanıcının ekranındaki “Yalnız şu önlemlerin hepsi olanlar” grubuna KKDF seçeneği eklendi. Yalnız KKDF rozeti olan sonuçlar geçer; olası eşleşmeler açık olsa da muaf veya doğrulanmamış satır gösterilmez. Diğer filtrelerle birlikte çalışır.
 - Dosyalar: `modules/sorf.js`, `sorf/{index.html,app.js}`, `tests/sorf.test.js`, `e2e/sorf.spec.js`. Kaynak verisi, oran hesabı, Excel sütunları ve rozetin kapsamı değişmedi.
 - Açık: [PR #133](https://github.com/ridopasha21/Sawmua/pull/133) için yayın onayı.
+
+### 21.12.2026 · Maviş · BTB'de AB ve ABD emsalleri
+
+- Araştırma kartındaki BTB bölümünde ve GTİP/BTB arama sayfasında iki ayrı resmî kaynak: [AB EBTI araması](https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp?Lang=en), [ABD CBP CROSS](https://rulings.cbp.gov/home). Seçili GTİP'ten yalnız ortak HS6 kopyalanır; yabancı kod Türkiye'ye aktarılmaz. Türkiye'nin yerel BTB kayıtları ve araması korunur.
+- Dosyalar: `kart/{index.html,app.js}`, `gtip/{index.html,research.js}`, `modules/btb-yurtdisi.{js,css}`, `tests/btb-yurtdisi.test.js`, `e2e/btb-yurtdisi.spec.js`, `docs/kullanici-istekleri.md`.
+- Açık: [BTB PR'ı](https://github.com/ridopasha21/Sawmua/pulls?q=is%3Apr+head%3Amavis%2Fbtb-ab-abd) yayın onayı bekler. Dış portalların sonuçları veya karar metinleri Sawmua'ya kopyalanmaz; doğrudan resmî arama açılır.

@@ -1,0 +1,42 @@
+import { test, expect } from '@playwright/test';
+
+const ab = 'https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp?Lang=en';
+const abd = 'https://rulings.cbp.gov/home';
+
+async function kaynaklariDogrula(panel) {
+  for (const [ad, url] of [['AB EBTI aramasını aç', ab], ['ABD CROSS aramasını aç', abd]]) {
+    const a = panel.getByRole('link', { name: ad });
+    await expect(a).toBeVisible();
+    await expect(a).toHaveAttribute('href', url);
+    await expect(a).toHaveAttribute('target', '_blank');
+    await expect(a).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+  await expect(panel).toContainText('Türkiye’de bağlayıcı değildir');
+}
+
+test('Araştırma BTB: AB/ABD ayrı, yerli sonuçlar korunur, HS6 kopyalanır', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/kart/?gtip=401519000019#btb-kap');
+  const panel = page.locator('#btb-yurtdisi');
+  await kaynaklariDogrula(panel);
+  await expect(panel.locator('code')).toHaveText('401519');
+  await panel.getByRole('button', { name: 'HS6’yı kopyala' }).click();
+  await expect(panel.getByRole('status')).toHaveText('401519 kopyalandı.');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('401519');
+  await expect(page.getByRole('heading', {name: 'Türkiye BTB kayıtları'})).toBeVisible();
+  await expect(page.locator('#btb .btb-kayit').first()).toBeVisible();
+});
+
+test('BTB arama: mobilde AB ve ABD erişilebilir, HS öneki seçime göre değişir', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/gtip/#btb');
+  const panel = page.locator('#btb-yurtdisi');
+  await kaynaklariDogrula(panel);
+  const gtip = page.locator('#tariff-search');
+  await expect(panel.getByRole('button', {name: 'HS6’yı kopyala'})).toBeHidden();
+  await gtip.fill('8516.32.00.00.19');
+  await expect(panel.locator('code')).toHaveText('851632');
+  await gtip.fill('8516');
+  await expect(panel.getByRole('button', {name: 'HS6’yı kopyala'})).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
