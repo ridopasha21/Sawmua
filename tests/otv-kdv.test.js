@@ -46,9 +46,14 @@ test('KDV seçim ve özel durumlar otomatik dolmaz, gerekçesiyle gösterilir', 
   assert.deepEqual(t.secenekler.map(s => s.oran), ['10', '20']);
   assert.equal(reviewedImportRate('KDV', '901819100000', date), null);
   assert.deepEqual(vatGuidance('901819100000', date).choices.map(c => c.percent), ['10', '20']);
+  // Altın ziynet: genel oran seçilir, matrahtan külçe bedeli düşülür (KDVK m.23/e); kendiliğinden dolmaz.
   const altin = vatGuidance('711319000011', date);
-  assert.equal(altin.choices, undefined);
-  assert.match(altin.message, /Altın/);
+  assert.deepEqual(altin.choices.map(c => c.percent), ['20']);
+  assert.match(altin.message, /m\.23\/e/);
+  assert.equal(reviewedImportRate('KDV', '711319000011', date), null);
+  const kulce = vatGuidance('710812000012', date);
+  assert.equal(kulce.choices, undefined);
+  assert.match(kulce.message, /istisna/);
 });
 
 test('ÖTV: IV sayılı liste oranları, istisnalar ve “uygulanmaz”', () => {

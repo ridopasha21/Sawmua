@@ -4,6 +4,7 @@ import { gtipTaxes,taxRateText } from '../modules/gtip-tax.js';
 import { exciseAmounts,amountNotes } from '../modules/excise.js';
 import { decimal, divideBy, fixed, mul } from '../modules/decimal.js';
 import { cents, taxColumns } from './model.js';
+import { kulceBedeli } from './birim.js';
 
 const entered = value => String(value ?? '').trim() !== '';
 const money = (value,label) => {
@@ -76,6 +77,16 @@ export function calculateItem(row, input, direction) {
   if(standard&&applicable('otvTotal')&&requiresSpecialExcise(row.gtip))
     throw new Error('Alkol, tütün ve diğer özel ÖTV kapsamındaki bu GTİP için tek oranlı standart hesap kullanılmaz. Özel hesabı kullanın veya doğruladığınız tutarı girin.');
   const extra=standard?money(input.vatExtras,'Matraha eklenecek diğer gider ve ödemeler')??0n:0n;
+  // Ziynet eşyası ve sikkede KDV matrahından külçe bedeli düşülür (KDV Kanunu m.23/e; KDV GUT III/A-4.2).
+  // Has gramı miktardan kendiliğinden dolar; düşüm milyem veya fiyat girilince başlar.
+  const kulceGirildi=[input.kulceMilyem,input.kulceFiyat].some(entered);
+  let kulce=null;
+  if(kulceGirildi){
+    const k=kulceBedeli(input.kulceGram,input.kulceMilyem,input.kulceFiyat);
+    if(k===null)throw new Error('Külçe bedeli düşümü: has hesabına giren gram, milyem (en çok 1000) ve külçe gram fiyatını eksiksiz gir.');
+    if(direction!=='İthalat'||!standard)throw new Error('Külçe bedeli düşümü yalnız standart ithalat KDV matrahında uygulanır.');
+    kulce=money(k,'Külçe bedeli');
+  }
   const chainOrder=[...units,'culture','trt','otvTotal','kdv'];
   const usingAuto=key=>standard&&['trt','otvTotal','kdv'].includes(key)&&applicable(key);
   const autoBasis=k=>usingAuto(k)||(['gv','igv','emy'].includes(k)&&applicable(k));
@@ -202,11 +213,14 @@ export function calculateItem(row, input, direction) {
       if(basis!==null&&key==='kdv'){
         if(input.useTariff&&taxAmounts.otvTotal===null)throw new Error('Otomatik KDV için önce uygulanacak ÖTV’yi belirleyin; uygulanmıyorsa ÖTV tutarına 0 yazın.');
         basis+=taxAmounts.otvTotal??0n;
+        if(kulce!==null)basis=basis>kulce?basis-kulce:0n;
       }
     } else basis=(useValue||defaultValue)?(primaryBase??otherBase):money(calc.base,label+' matrahı');
     if(hasRate&&basis===null)throw new Error(label+': Matrah eksik. Standart ithalat hesabını açın veya bu vergi için matrahı girin.');
     const amount=direct??(hasRate?roundedProduct(basis,divideBy(parsePercent(calc.rate,label+' oranı'),100)):null);
-    if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount),automatic:autoBasis(key),rule:automaticRates.get(key)});
+    if(key==='kdv'&&kulce!==null&&!automatic)throw new Error('Külçe bedeli düşümü için KDV matrahını boş bırak (otomatik matrah) ve standart ithalatı aç.');
+    if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount),automatic:autoBasis(key),rule:automaticRates.get(key),
+      ...(key==='kdv'&&kulce!==null?{notes:'KDV matrahından külçe bedeli düşüldü: '+String(input.kulceGram).trim()+' gr × '+String(input.kulceMilyem).trim()+'/1000 × '+String(input.kulceFiyat).trim()+' TL = '+plain(kulce)+' TL (KDV Kanunu m.23/e).'}:{})});
     taxAmounts[key]=amount;
   }
   const known=Object.values(taxAmounts).filter(amount=>amount!==null);

@@ -55,3 +55,23 @@ test('KEMT: gram birimli altın CIF olarak hesaplanır, gümrüklenmiş değer �
   await expect(page.locator('#lines tbody td.customs-value').first()).toHaveText('1.811.052,00');
   await expect(page.locator('#lines tbody')).toContainText('174,3 × 6.150,00');
 });
+
+test('KEMT: altın ziynette KDV matrahından külçe bedeli düşülür',async({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const d=page.locator('#row-dialog'), f=n=>d.locator('input[name="'+n+'"]');
+  await f('description').fill('Altın bilezik'); await f('gtip').fill('7113.19.00.00.11');
+  await f('quantity').fill('163.6'); await f('unit').fill('gram'); await f('taxDate').fill('2026-12-21'); await f('unitValue').fill('6150');
+  await expect(d.locator('#kulce-fields')).toBeVisible();
+  await expect(f('kulceGram')).toHaveValue('163.6');
+  await d.locator('#kulce-ayar').selectOption('22');
+  await expect(f('kulceMilyem')).toHaveValue('916');
+  await f('kulceFiyat').fill('6150');
+  await expect(d.locator('#kulce-note')).toContainText('921.624,24 TL');
+  await d.getByRole('button',{name:/KDV %20/}).click();
+  await d.locator('#all-taxes').check();
+  await d.getByRole('button',{name:'Hesapla',exact:true}).click();
+  await d.locator('#calc-optional-resolve').click();
+  await d.getByRole('button',{name:'Hesapla',exact:true}).click();
+  await expect(d.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 1.626.727,15 TL');
+});

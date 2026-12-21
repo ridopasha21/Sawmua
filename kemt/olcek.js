@@ -7,7 +7,7 @@ import { birimCarpimi } from './birim.js';
 
 const dolu = v => String(v ?? '').trim() !== '';
 const PARA = ['directValue', 'cif', 'unitFob', 'exciseRetail', 'ozelPsf'];
-const OLCU = ['exciseCount', 'exciseLitres', 'ozelMiktar', 'ozelLitre', 'ozelMaktuAdet'];
+const OLCU = ['exciseCount', 'exciseLitres', 'ozelMiktar', 'ozelLitre', 'ozelMaktuAdet', 'kulceGram'];
 
 /** row: kalem (miktar yeni değerinde), request: kayıtlı hesap girdisi, eski ve yeni miktar; dönen { fields, request } veya null. */
 export function miktarlaOlcekle(row, request, eski, yeni, direction) {

@@ -14,7 +14,7 @@ import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
-import { birimCarpimi, birimGecerli, hazirIbare } from './birim.js';
+import { birimCarpimi, birimGecerli, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js';
 
 const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
@@ -160,6 +160,8 @@ function show({printing=false}={}) {
     const head=$('lines').tHead,body=$('lines').tBodies[0], summary=$('summary');
     const taxSummary=$('tax-summary');
     $('notes-text').textContent=$('notes').value.trim();
+    // Gümrük birimi yazılmışsa muayene memurunun altına o yazılır; yoksa doldurulacak boşluk kalır.
+    $('doc-mudurluk').textContent=$('office').value.trim()||'............................ Gümrük Müdürlüğü';
     $('doc-notes').hidden=!$('notes-text').textContent;
     const colgroup=$('lines').querySelector('colgroup');
     const direct=items.some(row=>row.directValue!==null);
@@ -291,7 +293,7 @@ function resetCalculation(message='Vergi tutarlarını görmek için Hesapla’y
   }
 }
 const tariffFields=['mense','taxDate','exciseCount','exciseRetail','exciseLitres','exciseAbv','exciseImportBase','specificQuantity','specificUnit','specificRate','specificSince','specificSource',
-  'ozelOran','ozelAsgari','ozelBirim','ozelMiktar','ozelLitre','ozelDerece','ozelMatrah','ozelPsf','ozelMaktu','ozelMaktuAdet','ozelKaynak','ozelYururluk'];
+  'ozelOran','ozelAsgari','ozelBirim','ozelMiktar','ozelLitre','ozelDerece','ozelMatrah','ozelPsf','ozelMaktu','ozelMaktuAdet','ozelKaynak','ozelYururluk','kulceGram','kulceMilyem','kulceFiyat'];
 // Vergiye esas tarih boşsa kendiliğinden dolar: belge bilgilerindeki olay tarihi, yoksa bugün (İstanbul).
 // Kullanıcının yazdığı veya kalemle kaydedilmiş tarih ezilmez; elle değiştirilince not kalkar.
 const bugunIstanbul=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
@@ -343,7 +345,7 @@ function openCalculator(row, number, dialogFields=null) {
   form.elements.zeroCosts.checked=!row._editedKeys?.has('cif')&&prior?.zeroCosts===true;
   form.elements.standardImport.checked=prior?.standardImport===true&&direction==='İthalat';
   form.elements.vatExtras.value=prior?.vatExtras??'';
-  form.elements.unitValue.value=prior?.unitValue??'';birimKiymetNotu();
+  form.elements.unitValue.value=prior?.unitValue??'';birimKiymetNotu();$('kulce-ayar').value='';kulceGuncelle();
   updateStandardFields();
   $('all-taxes').checked=prior?.complete===true && !row._calcStale && row._calcDirection===direction;
   const taxBody=$('calc-taxes');taxBody.replaceChildren();
@@ -797,6 +799,22 @@ function birimKiymetUygula(){
   birimKiymetNotu();
 }
 for(const n of ['unitValue','quantity','unit'])$('row-calc').elements[n].addEventListener('input',birimKiymetUygula);
+// Ziynet eşyası ve sikke: KDV matrahından külçe bedeli düşümü (KDV Kanunu m.23/e).
+function kulceGuncelle(){
+  const f=$('row-calc').elements, goster=$('direction').value==='İthalat'&&kulceKodu(f.gtip.value);
+  $('kulce-fields').hidden=!goster;
+  if(!goster){$('kulce-note').textContent='';return;}
+  if(!f.kulceGram.value&&/^gr(am)?$/i.test(f.unit.value.trim())&&f.quantity.value)f.kulceGram.value=f.quantity.value;
+  const k=kulceBedeli(f.kulceGram.value,f.kulceMilyem.value,f.kulceFiyat.value);
+  $('kulce-note').textContent=k===null?'Düşüm için milyem ve külçe gram fiyatını gir. Boş bırakırsan KDV matrahından düşüm yapılmaz.'
+    :'Düşülecek külçe bedeli: '+asTl(cents(k))+' TL. KDV oranı (genel %20) KDV satırına girilmeli; matrah boş kalmalı.';
+}
+for(const n of ['gtip','unit','quantity','kulceGram','kulceMilyem','kulceFiyat'])$('row-calc').elements[n].addEventListener('input',kulceGuncelle);
+$('kulce-ayar').addEventListener('change',()=>{
+  const m=AYAR_MILYEM[$('kulce-ayar').value];if(!m)return;
+  const f=$('row-calc').elements;f.kulceMilyem.value=m;f.kulceMilyem.dispatchEvent(new Event('input',{bubbles:true}));
+  if($('kulce-ayar').value==='24')$('kulce-note').textContent+=' 24 ayar için külçe standardı 995 yazıldı; eşyanın milyemi biliniyorsa düzelt.';
+});
 $('ibare-ekle').addEventListener('click',()=>{
   const ilk=rows.find(r=>r?._savedCalc?.unitValue);
   const metin=hazirIbare($('ibare-tur').value,{tarih:$('event-date').value,birim:ilk?.unit||'',birimKiymet:ilk?._savedCalc.unitValue||'',ayar:$('ibare-ayar').value.trim()||'……'});
