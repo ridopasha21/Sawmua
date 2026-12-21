@@ -160,7 +160,7 @@ test('Araştırma: alt pozisyon ve ek notlar cetveldeki ayrı başlıklarıyla g
   expect(alt).toBeGreaterThan(0);
   expect(ek).toBeGreaterThan(alt);
   const notlar = page.locator('#notlar');
-  const kutu = (baslik) => notlar.locator('details').filter({ has: page.getByText(baslik, { exact: true }) });
+  const kutu = (baslik) => notlar.locator('details').filter({ has: page.locator('summary').filter({ hasText: new RegExp('^' + baslik + '$') }) });
   await expect(kutu('Fasıl 85 notları').locator('p')).toHaveText(kaynak.slice(0, alt));
   await expect(kutu('Alt Pozisyon Notları').locator('p')).toHaveText(kaynak.slice(alt + 1, ek));
   await expect(kutu('Ek Notlar').locator('p')).toHaveText(kaynak.slice(ek + 1));

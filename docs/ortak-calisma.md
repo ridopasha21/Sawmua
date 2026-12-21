@@ -709,7 +709,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: Havuzdan sepete ve varakaya aktarılan eşyanın altında çıkan «Hesap kaydı» tarihi önizlemede ve yazdırılan belgede gösterilmez. Olay ve tespit tarihleri, havuzun tarihi, tarih eşleşmesi ve hesaplar değişmez.
 - Dosyalar: `kemt/app.js`, `e2e/kemt-akisi.spec.js`, `docs/kullanici-istekleri.md`. Açık: yayın onayı.
 
-### 21.12.2026 · Maviş · Tarife Araştırma üst menüsü
+### 21.12.2026 · Maviş · Tarife Araştırma üst menüsü ([PR #130](https://github.com/ridopasha21/Sawmua/pull/130))
 
 - Kapsam: Sayfa adı ve tema ayrı hizalanır. Telefonlarda modüller açılır iki sütunlu menüde, geniş ekranda tek yatay sıradadır. 'Kod ve fasıl notları' yerine 'Fasıl, pozisyon ve alt pozisyon notları'. Kısayolların renkleri, sırası ve bağlantıları değişmedi. Cetvelde «Alt Pozisyon Notu/Notları» ve «Ek Not» başlığıyla gelen metinler ayrı kutulara ayrıldı; metin ve sıralama korunur, seçili GTİP’e otomatik uygulanabilirlik atfedilmez.
 - Dosyalar: `kart/{index.html,style.css,menu.js,app.js}`, `e2e/arastirma.spec.js`, `docs/kullanici-istekleri.md`. Açık: yayın onayı.
