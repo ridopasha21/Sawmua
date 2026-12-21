@@ -76,7 +76,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   await cetvel(); await genelYukle();
   const satir = satirlar.find(r => r[0] === d);
   if (!satir || d.length !== 12) {
-    $('bos').hidden = false; $('icerik').hidden = true;
+    $('bos').hidden = false; $('icerik').hidden = true; kodKisayollari(false);
     const yeni = TGTC_DEGISIKLIK.kaldirilan[d];
     $('bos').querySelector('p').textContent = !d ? '' : yeni
       ? noktaliGuvenli(d) + ' ' + TGTC_DEGISIKLIK.rg.split('/')[0] + ' tarihli ' + TGTC_DEGISIKLIK.karar + 'yla cetvelden kaldırıldı. Aynı alt pozisyondaki yeni kodlar: ' + yeni.map(noktaliGuvenli).join(', ') + '. Eşyaya uyanı seç.'
@@ -85,7 +85,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   }
   aktif = d;
   const fas = await fasilYukle(d.slice(0, 2)), k = kodOku(d, { genel, fasil: fas, satir }), tarih = $('tarih').value || bugun;
-  $('bos').hidden = true; $('icerik').hidden = false;
+  $('bos').hidden = true; $('icerik').hidden = false; kodKisayollari(true);
 
   // Kod şeridi: her hane grubunun cetveldeki düzeyi ve metni.
   const serit = $('kod-serit'); serit.replaceChildren();
@@ -138,9 +138,31 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   );
 
   takipDugmesi(); await agacCiz(d);
-  if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : '') + ($('mense').value ? '&mense=' + encodeURIComponent($('mense').value) : ''));
+  if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : '') + ($('mense').value ? '&mense=' + encodeURIComponent($('mense').value) : '') + location.hash);
   document.title = noktali(d) + ' · GTİP kartı · sawmua';
 }
+const bolumNav = $('bolum-kisayollari');
+function kodKisayollari(goster) {
+  for (const a of bolumNav.querySelectorAll('[data-kod-kisayol]')) a.hidden = !goster;
+  $('btb-kisayol-genel').hidden = goster;
+}
+function bolumeGit(hash) {
+  if (![...bolumNav.querySelectorAll('a')].some(a => !a.hidden && a.getAttribute('href') === hash)) return;
+  const hedef = document.getElementById(hash.slice(1));
+  if (hedef instanceof HTMLDetailsElement) hedef.open = true;
+  const odak = hedef instanceof HTMLDetailsElement ? hedef.querySelector('summary') : hedef;
+  odak?.focus({ preventScroll: true });
+  hedef?.scrollIntoView({ block: 'start' });
+}
+bolumNav.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  e.preventDefault();
+  if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+  bolumeGit(a.hash);
+});
+window.addEventListener('hashchange', () => bolumeGit(location.hash));
+
 // Menşeye göre vergiler: katlanmış bölüm açılınca bütün ülkeler için GV, İGV ve EMY hesaplanır.
 let menseIcin = null;
 function menseHazirla(d) {
@@ -589,5 +611,5 @@ genelYukle().then(g => $('guncellik').replaceChildren(...guncellik(g.kaynak).map
 takipCiz();
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
 if (!ilk && params.get('q')) { $('q').value = params.get('q').slice(0, 100); ara(); }
-if (ilk) kartGoster(ilk, { gecmis: false });
+if (ilk) kartGoster(ilk, { gecmis: false }).then(() => bolumeGit(location.hash));
 else genelYukle().then(() => { if (!aktif) $('agac').replaceChildren(bolumGezgini('', true)); });

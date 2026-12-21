@@ -1,4 +1,4 @@
-/* GTİP kartı: tek vurgu kod şerididir; geri kalan yüzeyler sakin ve düz tutulur. */
+/* GTİP kartı: kod şeridi ve görev türlerine göre bölüm renkleri. */
 .kart-sayfa{max-width:1200px;margin:0 auto}
 .kart-arama{position:relative;display:grid;grid-template-columns:1fr minmax(150px,190px);gap:12px;margin:8px 0 18px}
 .kart-arama label{display:grid;gap:4px;font-weight:600;color:var(--muted);font-size:.9rem}
@@ -144,12 +144,9 @@
 .mense-ulkeler{overflow-wrap:anywhere}
 .mense-ulkeler details summary{cursor:pointer;color:var(--link)}
 
-/* Üç alan (19.12.2026): solda tarife ağacı; sağ üstte vergiler (menşeye göre), sağ altta gerekli belgeler, izinler ve önlemler. */
+/* Solda tarife ağacı, sağda araştırma bölümleri. */
 .kart-paneller{display:grid;gap:16px;margin-top:18px}
 .kart-panel{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;background:var(--panel);min-width:0}
-.panel-vergi{border-top:4px solid var(--gold-fill)}
-.panel-belge{border-top:4px solid var(--d2,#93670f)}
-:root[data-theme=dark] .panel-belge{border-top-color:#e0b65a}
 .panel-bas{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px;margin-bottom:6px}
 .kart .panel-bas h2{margin:0;font-size:1.12rem}
 .panel-bas .kart-mense{display:grid;gap:3px;font-weight:600;color:var(--muted);font-size:.85rem;min-width:min(240px,100%)}
@@ -185,3 +182,43 @@
 .kart-oneriler .oneri-pozisyon a:hover,.kart-oneriler .oneri-pozisyon a:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
 .kart-oneriler .oneri-pozisyon small{color:var(--link)}
 .kart-oneriler .oneri-poz-ad{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Renk yalnızca yön bilgisi: sıra numarası, bağlantı ve metin her temada görünür. */
+.kart{
+  --ar-vergi:#214f81;--ar-belge:#17645a;--ar-onlem:#805007;--ar-btb:#69438e;--ar-kod:#4b5b6b;
+}
+:root[data-theme=dark] .kart{
+  --ar-vergi:#9ecbff;--ar-belge:#8edccd;--ar-onlem:#f4c36f;--ar-btb:#d6b4f6;--ar-kod:#b9c9db;
+}
+.ton-vergi{--ar-ton:var(--ar-vergi)}
+.ton-belge{--ar-ton:var(--ar-belge)}
+.ton-onlem{--ar-ton:var(--ar-onlem)}
+.ton-btb{--ar-ton:var(--ar-btb)}
+.ton-kod{--ar-ton:var(--ar-kod)}
+.kart-kisayol{margin:0 0 20px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.kisayol-baslik{font-weight:750;margin-bottom:8px}
+.kisayol-liste{display:flex;flex-wrap:wrap;gap:6px}
+.kisayol-liste a{
+  display:inline-flex;gap:.4rem;align-items:center;min-height:40px;padding:5px 9px;
+  border:1px solid var(--line);border-inline-start:3px solid var(--ar-ton);border-radius:7px;
+  color:var(--ar-ton);background:color-mix(in srgb,var(--ar-ton) 8%,var(--panel));
+  font-size:.86rem;font-weight:720;text-decoration:none;
+}
+.kisayol-liste a span{font-variant-numeric:tabular-nums}
+.kisayol-liste a:hover{text-decoration:underline}
+.bolum-karti{
+  border-inline-start:5px solid var(--ar-ton);scroll-margin-top:10px;
+  background:color-mix(in srgb,var(--ar-ton) 4%,var(--panel));
+}
+.bolum-karti:target{outline:2px solid var(--ar-ton);outline-offset:2px}
+.kart .bolum-karti>h2,.kart .bolum-karti .panel-bas h2,.kart .bolum-karti>summary h2{color:var(--ar-ton);font-size:1.1rem}
+.kart .bolum-karti>h2{margin:0 0 8px}
+.bolum-karti>summary h2{display:inline;margin:0;line-height:1.4}
+.bolum-karti[open]>summary{margin-bottom:10px}
+.bolum-karti.kart-ayrinti{margin-top:0}
+.bagimsiz-bolum{margin-top:16px}
+.btb-arama-link{margin:6px 0}
+@media(max-width:640px){
+  .kisayol-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kisayol-liste a{min-height:44px;line-height:1.25;overflow-wrap:anywhere}
+}
