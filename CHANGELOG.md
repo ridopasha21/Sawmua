@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 21.12.2026 · Bağlayıcı Tarife Bilgileri (BTB)
+- Ticaret Bakanlığının “Bağlayıcı Tarife Bilgisi Geçerli Kayıtlar” listesindeki bütün BTB'ler işlendi: BTB no, GTİP, geçerlilik başlangıcı, eşyanın tanımı ve sınıflandırmanın gerekçesi (`scripts/import-btb.py` → `data/btb/`).
+- **Araştırma:** “Bağlayıcı Tarife Bilgileri” bölümünde bu koda verilen BTB'ler ve aynı alt pozisyondaki diğer kodlara verilenler listelenir. “Görseli göster” düğmesi görseli Bakanlığın kendi adresinden yükler; görsel siteye kopyalanmaz ve saklanmaz.
+- **Sörf:** “BTB” süzgeci ve sütunu. **Avcı:** eşya bilgisine benzeyen BTB'ler listelenir; beyan edilenden başka bir koda sınıflandırılmış benzer eşya öne çıkar.
+- Sabah görevi her gün yeni BTB'leri, pazar günleri tam listeyi tarar (süresi bitenler düşer) ve PR hazırlar.
+
 ## 21.12.2026 · Google Drive yedeği
 - `scripts/yedek.py`: main dalını Drive bağlantısının 7 MB sınırına uyan zip parçalarına böler (site ve resmî kaynak dosyaları). İlk yedek proje sahibinin Drive'ında “sawmua yedekleri” klasörüne kondu; her hafta zamanlanmış görevle yenisi eklenir.
 

@@ -605,6 +605,13 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi eksik ÜGD tebliği olup olmadığını sordu. Mevzuat Bilgi Sistemi başlık aramasıyla (POST /Anasayfa/MevzuatDatatable, “ÜRÜN GÜVENLİĞİ VE DENETİMİ”) yürürlükteki bütün ÜGD tebliğleri listelendi. Eksik iki tebliğ: 2026/33 (MevzuatNo 41201) ve 2023/24 pamuk (39962). Metinler `scripts/veri/urun-guvenligi/<No>.txt`; `import-urun-guvenligi.py` → `MADDE_TEBLIGLERI` (kapsam cümlesi ve her kod metinde aranır). Ekin `kosul` alanı satırda gösterilir.
 - Maviş’in kaynak dizininde (PR #68) 2026/33 “değişiklik” türünde yazılı; aslında GTİP listeli asıl tebliğdir (İthalat 2025/7’nin yeni adı). 2026/34–42 numaraları dizinin kendi sıralaması mı resmî numara mı, kontrol edilmeli; değişikliklerin hepsi konsolide metinlerde işli olduğu için veriye etkisi yok.
 
+## 21 Aralık 2026 · Claude — BTB ve Drive yedeği
+
+- uygulama.gtb.gov.tr artık sunucudan açık (CLAUDE.md'deki “kapalı” notu düzeltildi). BTB listesi ASP.NET sayfalaması ve satır başına geri gönderimle (postback) okunuyor; istekler arasında bekleme var, tam tarama yaklaşık bir saat sürüyor. Ara sonuç `scripts/veri/btb/onbellek.json`; yarıda kalırsa kaldığı yerden sürer.
+- Görseller: `resim2.aspx?btbno=…` adresi oturumsuz açılıyor. Telif kuralı gereği görsel indirilmiyor; site yalnız düğmeyle Bakanlığın adresinden yüklüyor. Proje sahibine iki yol sunuldu, “yazılı bilgiyle eşleştirme” seçildi.
+- Yedek: `scripts/yedek.py` ve haftalık “sawmua haftalık Google Drive yedeği” görevi (pazar 03:23). Drive bağlantısı tek yüklemede yaklaşık 7 MB kabul ediyor; yedek bu yüzden parçalı.
+- Maviş: sabah görevinin BTB PR'larında 5 rastgele BTB numarasını Bakanlığın sayfasında aç; GTİP ve tanım uyuşuyorsa “uyuştu” yaz.
+
 ## 21 Aralık 2026 · Claude — Taşıt: Ne Yapmalıyım?
 
 - Proje sahibi Taşıt'a Yolcu'daki gibi bir “ne yapılması gerek” bölümü istedi. `data/tasit/ne-yapilir.js` (12 durum) ve `tasit/app.js` “neyap” sekmesi. Metinler Tebliğ m.17–32'den ve sitedeki Karar ve GK özetlerinden yazıldı; süre aşımında 241 ve 238 ayrımı İşlem Rehberi'ndeki araçla aynı. Maviş: uygulamada farklı bir yol biliyorsan maddesiyle yaz, karşılaştıralım.

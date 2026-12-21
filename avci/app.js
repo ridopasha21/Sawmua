@@ -10,6 +10,7 @@ import { tpsaYukle } from '../modules/tpsa.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
 import { ihtisasYukle } from '../modules/saptirma.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
+import { btbHepsi, btbBenzer, btbIndexYukle, resimUrl } from '../modules/btb.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -225,6 +226,13 @@ function ciz(s, girdi) {
     const u = el('ul'); for (const x of s.eksikler) u.append(el('li', x)); e.append(u);
     host.append(e);
   }
+  // Benzer eşyaya verilmiş BTB'ler (yalnız eşya bilgisi yazıldıysa); başka koda verilmiş olanlar öne çıkar.
+  const metin = [girdi.ad, girdi.aciklama, girdi.islev, girdi.malzeme].filter(Boolean).join(' ');
+  const btbBolum = el('section', '', 'avci-bolum avci-btb');
+  btbBolum.append(el('h2', 'Benzer eşyaya verilmiş Bağlayıcı Tarife Bilgileri'));
+  btbBolum.append(el('p', metin ? 'Aranıyor…' : 'Eşya bilgisi yazılmadığı için aranmadı.', 'muted'));
+  host.append(btbBolum);
+  if (metin) btbAra(btbBolum, metin, girdi.gtip);
   const ky = el('section', '', 'avci-bolum avci-kaynak');
   ky.append(el('h2', 'Kaynaklar'));
   const ku = el('ul'); for (const x of s.kaynaklar) ku.append(el('li', x)); ky.append(ku);
@@ -262,3 +270,25 @@ $('avci-form').addEventListener('submit', async e => {
     host.replaceChildren(el('p', 'Veriler yüklenemedi: ' + err.message + '. Bağlantını kontrol edip yeniden dene.', 'panel avci-hata'));
   } finally { dugme.disabled = false; dugme.textContent = 'Saptırma Analizi Yap'; }
 });
+
+async function btbAra(host, metin, beyan) {
+  let idx, hepsi;
+  try { [idx, hepsi] = await Promise.all([btbIndexYukle(), btbHepsi()]); } catch { host.lastChild.textContent = 'BTB listesi yüklenemedi.'; return; }
+  const r = btbBenzer(hepsi, metin, beyan, 8);
+  host.lastChild.remove();
+  host.append(el('p', 'BTB yalnız sahibine bağlayıcıdır; başka eşya için emsal ve inceleme ipucudur. Eşleşme kelime köklerine göredir; eşyanın aynı olduğu muayeneyle belirlenir. Kaynak: Ticaret Bakanlığı geçerli BTB kayıtları (kontrol ' + trTarih(idx.meta.kontrol) + ').', 'muted'));
+  if (!r.length) { host.append(el('p', 'Eşya bilgisine benzeyen geçerli BTB bulunmadı.')); return; }
+  const farkli = r.filter(x => x.farkli).length;
+  if (farkli) host.append(el('p', `${farkli} BTB, benzer eşyayı beyan edilen koddan başka bir koda sınıflandırmış. Tanımı ve gerekçeyi karşılaştır.`, 'avci-uyari'));
+  const ul = el('ul', '', 'avci-btb-liste');
+  for (const x of r) {
+    const li = el('li', '', x.farkli ? 'farkli' : 'ayni');
+    li.append(el('strong', x.no + ' · ' + noktali(x.gtip) + (x.farkli ? ' (beyandan farklı)' : ' (beyanla aynı)')));
+    if (x.tanim.length > 260) { const t = el('details'); t.append(el('summary', x.tanim.slice(0, x.tanim.lastIndexOf(' ', 240)) + '…'), el('p', x.tanim)); li.append(t); } else li.append(el('p', x.tanim));
+    li.append(el('p', 'Eşleşen kelimeler: ' + x.uyum.eslesen.join(', '), 'muted'));
+    if (x.gerekce) { const g = el('details'); g.append(el('summary', 'Sınıflandırmanın gerekçesi'), el('p', x.gerekce)); li.append(g); }
+    const a = Object.assign(el('a', 'Görseli Bakanlıkta aç', 'no-print'), { href: resimUrl(idx, x.no), target: '_blank', rel: 'noopener' });
+    li.append(a); ul.append(li);
+  }
+  host.append(ul);
+}
