@@ -475,6 +475,12 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **2027:** Yeni TGTC paketi gelince bu yama gerekmez; `import-tgtc.py` yeni paketle çalıştırılır, `tgtc-degisiklik.js` boşaltılır ya da 2027 değişiklikleriyle yeniden üretilir.
 - **Testler:** Kod sayısı 15.717 → 15.768. 199 birim ve 38 tarayıcı testi geçiyor.
 
+## 21 Aralık 2026 · Maviş — Sörf çizgileri ([PR #124](https://github.com/ridopasha21/Sawmua/pull/124))
+
+- Sörf’te mevcut tarife ağacındaki çizgi sayısı eşya tanımının başında gösterilir. Çizgisiz satır çizgisiz kalır; kod, bağlantı, süzgeç ve Excel çıktısı değişmez.
+- Dosyalar: `modules/sorf.js`, `sorf/app.js`, `sorf/index.html`, `sorf/style.css`, `tests/sorf.test.js`, `e2e/sorf.spec.js`.
+- Resmî 2026 TGTC Excel arşiviyle ortak 15.673 kodun çizgi sayıları uyumlu. Diğer 95 satır 11507 kaynak aktarımıyla uyumlu. Test: 322 birim ve 56 Chromium geçti. Açık kalan: yayın onayı.
+
 ## 19 Aralık 2026 · Claude — menşeye göre GV, İGV ve EMY
 
 - **İstek:** Proje sahibi Araştırma'da vergilerin menşeye göre de verilmesini istedi.

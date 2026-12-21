@@ -116,7 +116,13 @@ function ciz() {
 function satirCiz(r) {
   const d = el('details', '', 'sorf-satir'); const ozet = el('summary');
   const bas = el('div', '', 'sorf-bas');
-  bas.append(el('span', noktali(r.gtip), 'sorf-kod'), el('span', r.tanim, 'sorf-tanim'));
+  const tanim = el('span', '', 'sorf-tanim');
+  if (r.tire > 0) {
+    const cizgiler = Array(r.tire).fill('-').join(' ');
+    tanim.append(el('span', cizgiler, 'sorf-tire'), ' ');
+  }
+  tanim.append(r.tanim);
+  bas.append(el('span', noktali(r.gtip), 'sorf-kod'), tanim);
   const yol = el('div', r.yol.join(' › '), 'sorf-yol');
   const vergi = el('div', '', 'sorf-vergiler');
   for (const t of VERGILER) { const x = r.ozet.vergi[t]; const c = el('span', '', 'sorf-vergi v-' + x.durum); c.append(el('b', t), ' ' + x.metin); if (x.durum === 'uygulanmaz') c.title = 'uygulanmaz'; vergi.append(c); }

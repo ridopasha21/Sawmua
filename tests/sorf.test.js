@@ -15,6 +15,15 @@ test('fasıl satırları: yalnız 12 haneli kodlar, üst tanımlarla', () => {
   assert.ok(viski.yol.some(y => /Viskiler/.test(y)));
 });
 
+test('Sörf adı için cetveldeki sıfır, bir ve çoklu çizgi düzeyi korunur', () => {
+  const s = fasilSatirlari(j('tarife/agac/05.json'));
+  assert.equal(s.find(r => r.gtip === '050100000000').tire, 0);
+  assert.equal(s.find(r => r.gtip === '050290000000').tire, 1);
+  const telefon = fasilSatirlari(j('tarife/agac/85.json')).find(r => r.gtip === '851713000011');
+  assert.equal(telefon.tire, 3);
+  assert.equal(fasilSatirlari({ satirlar: [['050100000000', null, 'İnsan saçı']] })[0].tire, null);
+});
+
 test('satır özeti Araştırma ile aynı kaynaklardan: vergiler ve önlemler', () => {
   const ates = satirOzeti('961380000011', T, v);     // ateşleyiciler: Çin damping (Bakanlık listesi)
   assert.equal(ates.onlem.damping.durum, 'var');

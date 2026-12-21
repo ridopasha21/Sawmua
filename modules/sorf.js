@@ -81,13 +81,13 @@ export function satirOzeti(gtip, tarih, v) {
   return { gtip, vergi, onlem, ayrinti: dig };
 }
 
-/** Fasıl ağacından 12 haneli satırlar: { gtip, tanim, yol: [üst tanımlar] }. agac: data/tarife/agac/NN.json */
+/** Fasıl ağacından 12 haneli satırlar: { gtip, tire, tanim, yol: [üst tanımlar] }. agac: data/tarife/agac/NN.json */
 export function fasilSatirlari(agac) {
   const s = agac.satirlar, out = [];
   s.forEach((r, i) => {
     if (r[0].length !== 12) return;
     const yol = [...agacYolu(s, i)].filter(j => j !== i).sort((a, b) => a - b).map(j => s[j][2]);
-    out.push({ gtip: r[0], tanim: r[2], yol });
+    out.push({ gtip: r[0], tire: Number.isInteger(r[1]) && r[1] >= 0 ? r[1] : null, tanim: r[2], yol });
   });
   return out;
 }
