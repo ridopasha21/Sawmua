@@ -686,9 +686,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Dosyalar: `modules/yolcu.js`, `yolcu/app.js`, `tests/yolcu.test.js`, `e2e/yolcu.spec.js`. Vergi hesapları ve diğer modüller değişmedi.
 - PR: [#122](https://github.com/ridopasha21/Sawmua/pull/122). Test: 324 birim + 56 Chromium, yazdırma görünümü ayrıca doğrulandı. Açık: birleştirme ve canlı doğrulama.
 
-### 21.12.2026 · Maviş · Mevzuat sekmesinde değişiklik ve uygulama karşılaştırması
+### 21.12.2026 · Maviş · Mevzuat sekmesinde değişiklik ve uygulama karşılaştırması ([PR #126](https://github.com/ridopasha21/Sawmua/pull/126))
 
 - 15–21 Aralık haftalık bültendeki üç düzenleme asıl Resmî Gazete metniyle doğrulandı: Seri 220 (15.12, 33461), 12131 (16.12, 33462) ve 2026/32 (17.12, 33463; yürürlük 01.01.2027).
 - Sekmede künye, yürürlük ve uygulama durumu ayrıldı; değişiklikler karar numarası, adı ve varsa noktalı/noktasız GTİP ile aranır. Yayımlanmış ama henüz yürürlükte olmayan kayıt ayrıca belirtilir.
 - 220’nin özel otomotiv yetkisi genel pil ihtisas tablosuna eklenmedi; 12131 için otomatik hesap doğrulanmadı. İki kayıt elle kontrol gerektirir. 2026/32 ihracata özel olup ithalat vergi/izin kurallarını değiştirmez. Vergi ve ihtisas veri motoruna dokunulmadı.
-- Dosyalar: `data/mevzuat.js`, `modules/mevzuat-search.js`, `mevzuat/{app.js,index.html}`, `tests/mevzuat.test.js`, `e2e/mevzuat.spec.js`. Açık: sonraki turda Seri 220’nin şartlı ihtisas modelini ve ÖTV (I) kapsamındaki uygulamayı ayrı ele al; ana dal/yayın onayı yok.
+- Dosyalar: `data/mevzuat.js`, `modules/mevzuat-search.js`, `mevzuat/{app.js,index.html}`, `tests/mevzuat.test.js`, `e2e/mevzuat.spec.js`. Test: 327 birim + 63 Chromium. Açık: sonraki turda Seri 220’nin şartlı ihtisas modelini ve ÖTV (I) kapsamındaki uygulamayı ayrı ele al; ana dal/yayın onayı yok.

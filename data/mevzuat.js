@@ -12,7 +12,7 @@ export const RESMI_ALANLAR = Object.freeze([
 
 const b = o => Object.freeze({ kabul: null, rg: null, yururluk: null, maddeler: null, metin: null, ...o });
 
-const RG_PIL = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261215.pdf#page=25';
+const RG_PIL = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-8.htm';
 const RG_AKARYAKIT = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf#page=1';
 const RG_SOGAN = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-3.htm';
 
