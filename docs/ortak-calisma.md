@@ -692,3 +692,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Sekmede künye, yürürlük ve uygulama durumu ayrıldı; değişiklikler karar numarası, adı ve varsa noktalı/noktasız GTİP ile aranır. Yayımlanmış ama henüz yürürlükte olmayan kayıt ayrıca belirtilir.
 - 220’nin özel otomotiv yetkisi genel pil ihtisas tablosuna eklenmedi; 12131 için otomatik hesap doğrulanmadı. İki kayıt elle kontrol gerektirir. 2026/32 ihracata özel olup ithalat vergi/izin kurallarını değiştirmez. Vergi ve ihtisas veri motoruna dokunulmadı.
 - Dosyalar: `data/mevzuat.js`, `modules/mevzuat-search.js`, `mevzuat/{app.js,index.html}`, `tests/mevzuat.test.js`, `e2e/mevzuat.spec.js`. Test: 327 birim + 63 Chromium. Açık: sonraki turda Seri 220’nin şartlı ihtisas modelini ve ÖTV (I) kapsamındaki uygulamayı ayrı ele al; ana dal/yayın onayı yok.
+
+### 21.12.2026 · Maviş · Tarife Karşılaştırma adı ([PR #127](https://github.com/ridopasha21/Sawmua/pull/127))
+
+- Ana sayfa kartı, masaüstü bağlantıları, sayfa ve çıktı başlığı «Tarife Karşılaştırma» adını kullanır. Mobil menüde kısa ad «Tarife». Mevcut `/avci/` adresi, veri ve analiz davranışı değişmedi.
+- Dosyalar: ana sayfa ile ilgili modüllerin HTML menüleri, `avci/app.js`, `e2e/{arastirma,avci}.spec.js`, `tests/gezinme.test.js`. Test: 327 birim + 64 Chromium; eski adresle ana sayfadan açılış ve menü adları doğrulandı. Açık: yayın onayı.

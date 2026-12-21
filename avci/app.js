@@ -1,4 +1,4 @@
-// GTİP Saptırması Avcısı: arayüz. Analiz motoru modules/avci.js; veriler sitedeki resmî kaynaklı dosyalardır.
+// Tarife Karşılaştırma: arayüz. Analiz motoru modules/avci.js; veriler sitedeki resmî kaynaklı dosyalardır.
 // Girilen bilgiler kaydedilmez ve gönderilmez (localStorage, sunucu veya harici servis yok). Yalnız GTİP adres satırından okunabilir.
 import { cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { analiz, noktali } from '../modules/avci.js';
@@ -154,7 +154,7 @@ function ciz(s, girdi) {
 
   // Yazdırma başlığı
   const bas = el('header', '', 'avci-rapor-bas');
-  bas.append(el('h1', 'GTİP Saptırması Ön İnceleme Raporu'));
+  bas.append(el('h1', 'Tarife Karşılaştırma Raporu'));
   bas.append(el('p', 'Tarih: ' + trTarih(girdi.tarih) + (girdi.ulke ? ' · Menşe: ' + girdi.ulke.ad : '') + (girdi.kiymet != null ? ' · Kıymet: ' + para(girdi.kiymet) : ''), 'muted'));
   bas.append(el('p', 'Bu rapor risk göstergesidir; kesin idari tespit, tahakkuk veya saptırma kanıtı değildir. Sınıflandırma kararı eşyanın muayenesi ve yetkili birimin değerlendirmesiyle verilir.', 'avci-uyari'));
   host.append(bas);

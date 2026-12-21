@@ -1,6 +1,14 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('GTİP Saptırması Avcısı', () => {
+test('Tarife Karşılaştırma ana sayfadan eski bağlantıyla açılır', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.tool-card').filter({ hasText: 'Tarife Karşılaştırma' }).click();
+  await expect(page).toHaveURL(/\/avci\/$/);
+  await expect(page).toHaveTitle('Tarife Karşılaştırma · sawmua');
+  await expect(page.getByRole('heading', { name: 'Tarife Karşılaştırma', exact: true })).toBeVisible();
+});
+
+test.describe('Tarife Karşılaştırma', () => {
   test('parça koduyla beyan edilen saç kurutucu: alternatif, risk, kontrol ve tablo', async ({ page }) => {
     const hatalar = [];
     page.on('pageerror', e => hatalar.push(e.message));
