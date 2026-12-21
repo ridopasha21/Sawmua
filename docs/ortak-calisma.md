@@ -713,3 +713,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Kapsam: Sayfa adı ve tema ayrı hizalanır. Telefonlarda modüller açılır iki sütunlu menüde, geniş ekranda tek yatay sıradadır. 'Kod ve fasıl notları' yerine 'Fasıl, pozisyon ve alt pozisyon notları'. Kısayolların renkleri, sırası ve bağlantıları değişmedi. Cetvelde «Alt Pozisyon Notu/Notları» ve «Ek Not» başlığıyla gelen metinler ayrı kutulara ayrıldı; metin ve sıralama korunur, seçili GTİP’e otomatik uygulanabilirlik atfedilmez.
 - Dosyalar: `kart/{index.html,style.css,menu.js,app.js}`, `e2e/arastirma.spec.js`, `docs/kullanici-istekleri.md`. Açık: yayın onayı.
+
+### 21.12.2026 · Maviş · Gümrük Gündemi ve muayene araçları ([PR #131](https://github.com/ridopasha21/Sawmua/pull/131))
+
+- Ana sayfa, gündeme seçilen resmî mevzuat kayıtlarından en yeni üç yürürlükteki değişikliği ve ileri tarihli yayımlanmış değişiklikleri ayrı gösterir. Künye ve tarih `data/mevzuat.js` ile ortaktır. `data/gundem.js` yalnız editoryal seçimi, kapsamdaki eşyayı ve yapılacak kontrolü tutar. GTİP bağlantısı, kod ve hedef tarih doğrulanınca eklenir. Mevcut mevzuat denetiminde doğrulanan yeni başlıklar aynı mevzuat PR'ında güncellenir; ayrı tarama yoktur.
+- Tarife Araştırma kartından iki tarih karşılaştırmasına ve muayene listesine geçilir. GTİP ve işlem tarihi devralınır. Karşılaştırma yalnız kayıtla doğrulanabilir farkları gösterir; tarihsel kaynak yetersizse «değişmedi» sonucu vermez. Kontrol listesinde ticari ithalat ve kişisel/hediyelik yolcu eşyası ayrı değerlendirilir; «doğrulanmadı» ile «uygulanmaz» ayrıdır.
+- Dosyalar: `index.html`, `data/{gundem,mevzuat}.js`, `gundem/`, `kart/{app,index,style}`, `karsilastir-tarih/`, `muayene-kontrol/`, `modules/muayene-kontrol.js`, birim ve Chromium testleri. KEMT, vergi hesap motoru ve kayıtlar değişmedi. Bültene kaynaklı 12129 künye ve kapsam bilgisi eklendi; oran tablosu değişmedi.
+- Açık: Gündem editoryal seçimle güncellenir. Tarih karşılaştırması, iki tarihli ek/sürüm arşivi olmayan kayıtları kapsamaz; kontrol listesi resmî onay, istisna veya muafiyet kararı vermez.

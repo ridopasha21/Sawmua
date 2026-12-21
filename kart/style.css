@@ -91,6 +91,11 @@
 .kod-hane{font-size:clamp(1.55rem,4.6vw,2.35rem);font-weight:700;letter-spacing:.06em;line-height:1.1;color:var(--fg)}
 .kod-duzey{font-size:.72rem;color:var(--muted);white-space:nowrap}
 .kart-eylem{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kart-inceleme{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:8px;margin-top:12px}
+.kart-inceleme a{display:grid;gap:2px;align-content:center;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--sub);color:inherit;text-decoration:none}
+.kart-inceleme a:hover,.kart-inceleme a:focus-visible{border-color:var(--gold-fill)}
+.kart-inceleme a:hover strong,.kart-inceleme a:focus-visible strong{text-decoration:underline}
+.kart-inceleme span{color:var(--muted);font-size:.85rem}
 .kart-eylem #takip[aria-pressed=true]{background:color-mix(in srgb,var(--gold-fill) 14%,var(--sub));border-color:var(--gold-fill)}
 .komsu{display:flex;gap:8px;margin-left:auto}
 .komsu .action{font-variant-numeric:tabular-nums;font-weight:600}

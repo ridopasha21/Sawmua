@@ -1,0 +1,12 @@
+.tarih-karsilastir { margin: 0 auto; max-width: 62rem; }
+.tarih-alanlar, .tarih-degerler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
+.tarih-alanlar input, .tarih-alanlar select { width: 100%; min-width: 0; }
+.tarih-grup { margin-top: 1.25rem; }
+.tarih-fark { margin-top: .75rem; border: 1px solid var(--line); border-radius: .65rem; padding: 1rem; overflow-wrap: anywhere; }
+.tarih-fark h4, .tarih-fark dl { margin-top: 0; }
+.tarih-fark dd { margin: .25rem 0; }
+.tarih-fark dt { color: var(--muted); font-size: .9rem; }
+.tarih-fark p:last-child { margin-bottom: 0; }
+@media (max-width: 480px) {
+  .tarih-alanlar, .tarih-degerler { grid-template-columns: minmax(0, 1fr); }
+}
