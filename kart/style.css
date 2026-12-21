@@ -1,5 +1,45 @@
 /* GTİP kartı: kod şeridi ve görev türlerine göre bölüm renkleri. */
 .kart-sayfa{max-width:1200px;margin:0 auto}
+.kart-ust{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"kimlik eylemler" "moduller moduller";
+  gap:10px 16px;align-items:center;margin-bottom:16px;padding:12px 14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+}
+.kart-kimlik{grid-area:kimlik;min-width:0}
+.kart-marka{
+  display:inline-block;line-height:1.2;color:var(--link);font-size:.69rem;font-weight:800;
+  letter-spacing:.14em;text-decoration:none;text-transform:uppercase;
+}
+.kart-marka:hover{text-decoration:underline;text-underline-offset:3px}
+.kart-ust-baslik{font-size:1.22rem;font-weight:790;line-height:1.15;letter-spacing:-.03em}
+.kart-ust-eylemler{grid-area:eylemler;display:flex;align-items:center;gap:6px}
+.kart-ust-eylemler button{min-height:44px;padding:7px 9px;font-size:.76rem;white-space:nowrap}
+#kart-menu[aria-expanded="true"]{border-color:var(--link);color:var(--link)}
+.kart-moduller{
+  grid-area:moduller;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+  padding-top:10px;border-top:1px solid var(--line);
+}
+.kart-moduller a{
+  display:flex;align-items:center;min-height:44px;padding:6px 9px;border:1px solid var(--line);
+  border-radius:8px;background:var(--sub);color:var(--fg);font-size:.81rem;font-weight:650;
+  line-height:1.25;text-decoration:none;
+}
+.kart-moduller a:hover{border-color:var(--link);color:var(--link)}
+@media(min-width:960px){
+  .kart-ust{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"kimlik moduller eylemler";gap:16px;padding:13px 16px}
+  .kart-moduller{display:flex;align-items:stretch;justify-content:center;gap:4px;padding:0;border:0}
+  .kart-moduller a{justify-content:center;text-align:center;border-color:transparent;background:transparent}
+  .kart-moduller a:hover,.kart-moduller a:focus-visible{background:var(--sub);border-color:var(--line)}
+}
+@media(max-width:480px){
+  .kart-ust{column-gap:10px}
+  .kart-ust-baslik{font-size:1.08rem}
+}
+@media(max-width:360px){
+  .kart-ust{column-gap:8px;padding-inline:10px}
+  .kart-ust-baslik{font-size:1.05rem}
+  .kart-ust-eylemler button{padding-inline:6px}
+}
 .kart-arama{position:relative;display:grid;grid-template-columns:1fr minmax(150px,190px);gap:12px;margin:8px 0 18px}
 .kart-arama label{display:grid;gap:4px;font-weight:600;color:var(--muted);font-size:.9rem}
 .kart-arama input{font-size:1rem;color:var(--fg)}

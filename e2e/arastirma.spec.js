@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 test('Araştırma: tek kutuda GTİP ve mevzuat sonuçları ayrı başlıklarla', async ({ page }) => {
   await page.goto('/kart/');
@@ -68,7 +69,7 @@ test('Araştırma: mobilde bütün bölümlere kısayoldan geçilir ve BTB açı
   for (const [ad, hedef] of [
     ['Vergiler', '#vergi-bolum'], ['Belgeler ve izinler', '#belge-bolum'],
     ['Gözetim ve önlemler', '#onlem-bolum'], ['BTB emsalleri', '#btb-kap'],
-    ['Tarife karşılaştırma', '#saptirma-kap'], ['Kod ve fasıl notları', '#kod-ayrinti'],
+    ['Tarife karşılaştırma', '#saptirma-kap'], ['Fasıl, pozisyon ve alt pozisyon notları', '#kod-ayrinti'],
     ['Mevzuat ve rehberler', '#mevzuat'], ['Takip listem', '#takip-bolum'], ['Veri güncelliği', '#guncel-bolum'],
   ]) {
     await nav.getByRole('link', { name: ad, exact: true }).click();
@@ -108,4 +109,64 @@ test('Araştırma: BTB doğrudan bağlantısı ve iki temada kısayol kontrastı
     expect(contrast).toHaveLength(9);
     for (const ratio of contrast) expect(ratio).toBeGreaterThanOrEqual(4.5);
   }
+});
+
+test('Araştırma: üst menü telefonda katlanır, masaüstünde hizalı ve görünür', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/kart/?gtip=851632000011');
+  const ust = page.locator('.kart-ust');
+  const ac = ust.getByRole('button', { name: 'Menü' });
+  const moduller = ust.locator('#kart-moduller');
+  await expect(ust.getByText('Tarife Araştırma', { exact: true })).toBeVisible();
+  await expect(ac).toHaveAttribute('aria-expanded', 'false');
+  await expect(moduller).toBeHidden();
+  const tema = ust.locator('[data-theme-toggle]');
+  await expect(tema).toBeVisible();
+  await tema.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await ac.click();
+  await expect(ac).toHaveAttribute('aria-expanded', 'true');
+  await expect(moduller.getByRole('link')).toHaveCount(5);
+  await expect(moduller.getByRole('link', { name: 'Yabancı plakalı taşıt' })).toHaveAttribute('href', '../tasit/');
+  await moduller.getByRole('link', { name: 'GTİP sörfü' }).focus();
+  await page.keyboard.press('Escape');
+  await expect(moduller).toBeHidden();
+  await expect(ac).toBeFocused();
+  for (const width of [320, 390, 959, 960, 1280]) {
+    await page.setViewportSize({ width, height: 780 });
+    if (width < 960) {
+      await expect(ac).toBeVisible();
+      await ac.click();
+    } else {
+      await expect(ac).toBeHidden();
+    }
+    await expect(moduller).toBeVisible();
+    const yataySigiyor = await ust.evaluate(header =>
+      [header, ...header.querySelectorAll('a, button')].filter(e => e.getClientRects().length)
+        .every(e => e.getBoundingClientRect().right <= document.documentElement.clientWidth &&
+          e.getBoundingClientRect().left >= 0 && e.scrollWidth <= e.clientWidth));
+    expect(yataySigiyor, `${width}px`).toBe(true);
+    if (width < 960) await ac.click();
+  }
+  await moduller.getByRole('link', { name: 'GTİP sörfü' }).click();
+  await expect(page).toHaveURL(/\/sorf\/$/);
+});
+
+test('Araştırma: alt pozisyon ve ek notlar cetveldeki ayrı başlıklarıyla gösterilir', async ({ page }) => {
+  await page.goto('/kart/?gtip=851632000011');
+  const kaynak = JSON.parse(readFileSync(new URL('../data/tarife/fasil/85.json', import.meta.url), 'utf8')).notlar;
+  const alt = kaynak.indexOf('Alt Pozisyon Notları');
+  const ek = kaynak.indexOf('Ek Notlar');
+  expect(alt).toBeGreaterThan(0);
+  expect(ek).toBeGreaterThan(alt);
+  const notlar = page.locator('#notlar');
+  const kutu = (baslik) => notlar.locator('details').filter({ has: page.locator('summary').filter({ hasText: new RegExp('^' + baslik + '$') }) });
+  await expect(kutu('Fasıl 85 notları').locator('p')).toHaveText(kaynak.slice(0, alt));
+  await expect(kutu('Alt Pozisyon Notları').locator('p')).toHaveText(kaynak.slice(alt + 1, ek));
+  await expect(kutu('Ek Notlar').locator('p')).toHaveText(kaynak.slice(ek + 1));
+  await kutu('Alt Pozisyon Notları').locator('summary').click();
+  await expect(kutu('Alt Pozisyon Notları').locator('p').first()).toBeVisible();
+  await page.goto('/kart/?gtip=330300100000');
+  await expect(kutu('Fasıl 33 notları').locator('summary')).toBeVisible();
+  await expect(kutu('Alt Pozisyon Notları')).toHaveCount(0);
 });
