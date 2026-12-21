@@ -665,4 +665,4 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: [#115'te bildirilen](https://github.com/ridopasha21/Sawmua/pull/115#issuecomment-7906900279) çelişki. Beyanın doğruluğu, aldatma şüphesi ve ödenmesi gereken gümrük vergilerine etkisi ayrı değerlendirilir. Şüphe işareti kesin suç/teslim/muafiyet sonucu üretmez. Ticari mahiyet belirsizse 5607 adımı görünür, fakat muafiyet kesinleştirilmez.
 - Dayanak: [5607 m.3/2 ve m.3/22](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5607.pdf); teşebbüs açıklaması yalnız şartlar varsa geçerli, belirli bir hatta bağlanmadı.
 - Dosyalar: `modules/yolcu.js`, `yolcu/app.js`, `tests/yolcu.test.js`, `e2e/yolcu.spec.js`. Vergi hesapları ve diğer modüller değişmedi.
-- PR: [inceleme dalı](https://github.com/ridopasha21/Sawmua/compare/main...mavis/yolcu-beyan-aldatma-inceleme). Açık: birleştirme ve canlı doğrulama.
+- PR: [#122](https://github.com/ridopasha21/Sawmua/pull/122). Test: 324 birim + 56 Chromium, yazdırma görünümü ayrıca doğrulandı. Açık: birleştirme ve canlı doğrulama.
