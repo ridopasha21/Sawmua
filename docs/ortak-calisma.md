@@ -703,3 +703,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: Araştırma `/kart/` arama kutusunun altında, tarife ağacından önce dokuz kısayol. Vergi, belge/izin, gözetim/önlem, BTB/karşılaştırma, kod ve kaynaklar sabit renk şeritleriyle ayrılır. Başlık ve numara renk dışında yön verir. Telefon ve masaüstünde kısayollar aynı; katlanan hedefler kısayoldan açılır. GTİP seçilmeden de BTB araması görünür.
 - Dosyalar: `kart/{index.html,style.css,app.js}`, `e2e/{arastirma,vergi-onlem}.spec.js`. Vergi, önlem ve BTB veri motorlarına dokunulmadı.
 - Test kapsamı: mevcut BTB ve menşe davranışı, 390 px'te dokuz kısayol ve yatay taşma, BTB'ye doğrudan bağlantı, açık/koyu temada kısayol metninin en az 4,5:1 kontrastı. Açık: yayın için proje sahibinin onayı.
+
+### 21.12.2026 · Maviş · KEMT çıktısında havuz tarihi
+
+- Kapsam: Havuzdan sepete ve varakaya aktarılan eşyanın altında çıkan «Hesap kaydı» tarihi önizlemede ve yazdırılan belgede gösterilmez. Olay ve tespit tarihleri, havuzun tarihi, tarih eşleşmesi ve hesaplar değişmez.
+- Dosyalar: `kemt/app.js`, `e2e/kemt-akisi.spec.js`, `docs/kullanici-istekleri.md`. Açık: yayın onayı.

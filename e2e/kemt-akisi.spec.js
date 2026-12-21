@@ -114,6 +114,7 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
     await expect(page.locator('#bank-badge')).toHaveText('Sepet: 0');
     await page.locator('#bank-date').fill(taxDate);
     await expect(products.locator('article')).toHaveCount(1);
+    await expect(products.locator('article')).toContainText(taxDate);
     await products.getByRole('spinbutton', { name: item + ' adedi' }).fill('3');
     await products.getByRole('button', { name: item + ' sepete ekle' }).click();
     await expect(page.locator('#bank-badge')).toHaveText('Sepet: 1');
@@ -124,7 +125,19 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
     await expect(page.locator('#sheet-count')).toHaveText('3 kalem');
     await expect(docRows).toHaveCount(3);
     const transferred = docRows.nth(2);
-    await expect(transferred.getByText(item, { exact: false })).toContainText('Hesap kaydı 17.12.2026');
+    await expect(transferred.getByRole('cell', { name: item, exact: true })).toBeVisible();
+    await expect(transferred).not.toContainText('17.12.2026');
+    await page.locator('#event-date').fill('2026-12-15');
+    await page.locator('#detection-date').fill('2026-12-16');
+    await page.evaluate(() => { window.print = () => document.body.dataset.printInvoked = 'yes'; });
+    await page.locator('#print').click();
+    await expect(page.locator('body')).toHaveAttribute('data-print-invoked', 'yes');
+    await page.emulateMedia({ media: 'print' });
+    await expect(transferred.getByRole('cell', { name: item, exact: true })).toBeVisible();
+    await expect(page.locator('#document')).not.toContainText('Hesap kaydı');
+    await expect(page.locator('#document')).not.toContainText('17.12.2026');
+    await expect(page.locator('#metadata')).toContainText('15.12.2026');
+    await expect(page.locator('#metadata')).toContainText('16.12.2026');
     for (const value of [code, '33.000,00']) {
       await expect(transferred.getByRole('cell', { name: value, exact: true })).toBeVisible();
     }
