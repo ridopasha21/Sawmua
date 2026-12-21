@@ -697,3 +697,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Ana sayfa kartı, masaüstü bağlantıları, sayfa ve çıktı başlığı «Tarife Karşılaştırma» adını kullanır. Mobil menüde kısa ad «Tarife». Mevcut `/avci/` adresi, veri ve analiz davranışı değişmedi.
 - Dosyalar: ana sayfa ile ilgili modüllerin HTML menüleri, `avci/app.js`, `e2e/{arastirma,avci}.spec.js`, `tests/gezinme.test.js`. Test: 327 birim + 64 Chromium; eski adresle ana sayfadan açılış ve menü adları doğrulandı. Açık: yayın onayı.
+
+### 21.12.2026 · Maviş · Tarife Araştırma bölüm haritası ([PR #128](https://github.com/ridopasha21/Sawmua/pull/128))
+
+- Kapsam: Araştırma `/kart/` arama kutusunun altında, tarife ağacından önce dokuz kısayol. Vergi, belge/izin, gözetim/önlem, BTB/karşılaştırma, kod ve kaynaklar sabit renk şeritleriyle ayrılır. Başlık ve numara renk dışında yön verir. Telefon ve masaüstünde kısayollar aynı; katlanan hedefler kısayoldan açılır. GTİP seçilmeden de BTB araması görünür.
+- Dosyalar: `kart/{index.html,style.css,app.js}`, `e2e/{arastirma,vergi-onlem}.spec.js`. Vergi, önlem ve BTB veri motorlarına dokunulmadı.
+- Test kapsamı: mevcut BTB ve menşe davranışı, 390 px'te dokuz kısayol ve yatay taşma, BTB'ye doğrudan bağlantı, açık/koyu temada kısayol metninin en az 4,5:1 kontrastı. Açık: yayın için proje sahibinin onayı.

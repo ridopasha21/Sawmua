@@ -204,7 +204,7 @@
   color:var(--ar-ton);background:color-mix(in srgb,var(--ar-ton) 8%,var(--panel));
   font-size:.86rem;font-weight:720;text-decoration:none;
 }
-.kisayol-liste a span{font-variant-numeric:tabular-nums}
+.kisayol-liste a span{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kisayol-liste a:hover{text-decoration:underline}
 .bolum-karti{
   border-inline-start:5px solid var(--ar-ton);scroll-margin-top:10px;
