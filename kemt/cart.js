@@ -1,4 +1,4 @@
-import { BACKUP_MAX_BYTES, exportBackup, exportRows, importBackup, makeItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js';
+import { BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows, importBackup, makeItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js';
 import { xlsxOku, xlsxYaz } from '../modules/xlsx-mini.js';
 import { asTl, cents } from './model.js';
 
@@ -11,7 +11,8 @@ const button=(text,action)=>{
   const el=node('button',text);el.type='button';el.onclick=action;return el;
 };
 const fold=text=>String(text).toLocaleLowerCase('tr-TR');
-const quantity=v=>/^\d{1,8}$/.test(String(v))&&Number(v)>=1;
+const quantity=(v,birimli=false)=>birimli?/^\d{1,12}(?:[.,]\d{1,6})?$/.test(String(v))&&Number(String(v).replace(',','.'))>0:/^\d{1,8}$/.test(String(v))&&Number(v)>=1;
+const kiymet=item=>cents(item.cif)??cents(item.directValue);
 
 export function prepareCart(entries, cart, date) {
   if(!cart.size)throw new Error('Sepet boş.');
@@ -27,13 +28,14 @@ export function mountCart(transfer) {
   const status=message=>$('bank-status').textContent=message;
   date.value=todayTR();
 
-  function field(value,title,onChange,onStep){
+  function field(value,title,onChange,onStep,birimli=false,birim='adet'){
     const wrap=node('div');wrap.className='quantity-control';
-    const input=node('input');input.type='number';input.min='1';input.max='99999999';input.step='1';input.inputMode='numeric';
-    input.setAttribute('aria-label',title+' adedi');input.value=value;
+    const input=node('input');input.type='number';input.min=birimli?'0.000001':'1';input.max='99999999';input.step=birimli?'any':'1';input.inputMode=birimli?'decimal':'numeric';
+    input.setAttribute('aria-label',title+' '+(birimli?'miktarı ('+birim+')':'adedi'));input.value=value;
     input.oninput=()=>onChange(input.value);
     function step(delta) {
-      input.value=Math.max(1,Math.min(99_999_999,(quantity(input.value)?+input.value:1)+delta));
+      const v=quantity(input.value,birimli)?Number(String(input.value).replace(',','.')):1;
+      input.value=birimli?String(Math.max(1,Math.round(v+delta))):Math.max(1,Math.min(99_999_999,v+delta));
       onStep(input.value);
     }
     const less=button('−',()=>step(-1)), more=button('+',()=>step(1));
@@ -76,13 +78,14 @@ export function mountCart(transfer) {
     for(const item of list.slice(bas,bit)){
       const card=node('article');card.className='catalog-product';
       const available=item.date===date.value;
-      const controls=field(chosen.get(item.id)||'1',item.name,v=>chosen.set(item.id,v),v=>chosen.set(item.id,v));
+      const birimli=birimliMi(item);
+      const controls=field(chosen.get(item.id)||'1',item.name,v=>chosen.set(item.id,v),v=>chosen.set(item.id,v),birimli,item.unit);
       const add=button('Sepete ekle',()=>{
         try {
-          const n=controls.input.value;
-          if(!quantity(n))throw new Error('Adet pozitif tam sayı olmalı.');
+          const n=String(controls.input.value).replace(',','.');
+          if(!quantity(n,birimli))throw new Error(birimli?'Miktar pozitif sayı olmalı.':'Adet pozitif tam sayı olmalı.');
           const prior=cart.get(item.id)??'0';
-          const next=String(Number(prior)+Number(n));
+          const next=birimli?String(Number((Number(prior)+Number(n)).toFixed(6))):String(Number(prior)+Number(n));
           makeItem(item,next,date.value);
           cart.set(item.id,next);renderCart();status(item.name+' sepete eklendi.');
         } catch(e){status(e.message);}
@@ -105,10 +108,10 @@ export function mountCart(transfer) {
     if(!cart.size){send.disabled=true;out.textContent='';return;}
     try {
       const items=prepareCart(entries,cart,date.value);
-      const count=items.reduce((n,r)=>n+Number(r.quantity),0);
-      const value=items.reduce((n,item)=>n+(cents(item.directValue)??0n),0n);
+      const value=items.reduce((n,item)=>n+(kiymet(item)??0n),0n);
       const tax=items.reduce((n,item)=>n+taxes(item),0n);
-      out.textContent=count+' adet · Kıymet: '+money(value)+' · Vergi ön toplamı: '+money(tax);
+      const birimler=new Map();for(const r of items)birimler.set(r.unit||'adet',(birimler.get(r.unit||'adet')??0)+Number(r.quantity));
+      out.textContent=[...birimler].map(([b,n])=>String(Number(n.toFixed(6))).replace('.',',')+' '+b).join(' + ')+' · Kıymet: '+money(value)+' · Vergi ön toplamı: '+money(tax);
       send.disabled=false;
     } catch(e){send.disabled=true;out.textContent=e.message;}
   }
@@ -125,12 +128,12 @@ export function mountCart(transfer) {
       const update=()=>{
         try {
           const item=makeItem(product,cart.get(id),date.value);
-          total.textContent='Kıymet: '+money(cents(item.directValue))+' · Vergi: '+money(taxes(item));
+          total.textContent=(item.cif?'CIF: ':'Kıymet: ')+money(kiymet(item))+' · Vergi: '+money(taxes(item));
         }
         catch(e){total.textContent=e.message;}
       };
       const change=v=>{cart.set(id,v);update();renderTotals();};
-      const controls=field(n,'Sepetteki '+name,change,change);
+      const controls=field(n,'Sepetteki '+name,v=>change(String(v).replace(',','.')),v=>change(String(v).replace(',','.')),birimliMi(product),product?.unit);
       const drop=button('Çıkar',()=>{cart.delete(id);renderCart();status(name+' sepetten çıkarıldı.');});drop.setAttribute('aria-label',name+' sepetten çıkar');
       const actions=node('div');actions.className='catalog-actions';actions.append(controls.wrap,drop);
       line.append(node('strong',name),total,actions);host.append(line);update();

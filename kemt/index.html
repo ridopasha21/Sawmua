@@ -72,7 +72,7 @@
 <p class="warning">Uygulanacak oranları doğrula. Standart ithalatta matrahları buradan hesaplatabilir veya gerektiğinde elle girebilirsin. Doğrudan vergi tutarı girersen o satırda oran ve matrah girme. GTİP ve vergiye esas tarih eşleştiğinde doğrulanmış oranlar otomatik dolar. Ticari TRT bandrolü için matraha ÖTV ve TRT bandrolünü dahil etme. Yolcuya ilişkin maktu bandrolü bu yüzde akışıyla hesaplama. Kültür kesintisi için doğrulanmış tutarı veya oran ve matrahı gir. Kesinti varsa TRT bandrolü, ÖTV ve KDV için otomatik matrah kullanılmaz.</p>
 <div class="fields"><label>Birim kıymet (TL, 1 birim için)<input name="unitValue" inputmode="decimal" maxlength="24" placeholder="ör. 6.150,0000" autocomplete="off"></label><label>Kıymet (TL)<input name="directValue" type="number" min="0" step="0.01"></label></div>
 <p id="unit-value-note" class="muted" aria-live="polite"></p>
-<p class="muted">Kalemin toplam kıymetini yaz ya da birim kıymeti gir: kıymet, miktar × birim kıymet olarak hesaplanır (ör. altında gram × gram fiyatı). Bu alan vergi ön hesabı içindir; resmî gümrüklenmiş değer yerine geçmez.</p>
+<p class="muted">Kalemin toplam kıymetini yaz ya da birim kıymeti gir: birim kıymet girilirse CIF kıymeti miktar × birim kıymet olarak hesaplanır (ör. altında gram × gram fiyatı) ve vergiler tamamlanınca gümrüklenmiş değer çıkar. Bu alan vergi ön hesabı içindir; resmî gümrüklenmiş değer yerine geçmez.</p>
 <div class="buttons" id="use-verified-value-wrap" hidden><button type="button" id="use-verified-value">Doğrulanmış CIF olarak kullan</button></div>
 <details class="calc-direction" id="detailed-values"><summary>Ayrıntılı kıymet girişi</summary>
 <div class="fields" id="calc-values">
@@ -151,7 +151,7 @@
 <p id="calc-bases" class="muted" aria-live="polite"></p>
 <details id="calc-pool" class="calc-direction"><summary>Ürün havuzu: Kaydet’e basınca otomatik eklenir</summary>
 <label>Havuzdaki ürün adı (isteğe bağlı)<input id="pool-name" maxlength="120" autocomplete="off"></label>
-<small>Standart ithalat, adet birimi, 12 haneli GTİP ve oranla hesaplanan GV, İGV, ÖTV ve KDV olan kalem, belgeye kaydedilirken havuza da eklenir. Bandrol, kültür kesintisi, alkol, tütün veya diğer yükümlülük içeren kalemler eklenmez; kalem yine belgeye kaydedilir. Havuzdaki kayıt yalnız aynı vergiye esas tarihte sepete eklenebilir.</small></details>
+<small>Standart ithalat, adet birimi (ya da birim kıymetle gram, kg gibi birim), 12 haneli GTİP ve oranla hesaplanan GV, İGV, ÖTV ve KDV olan kalem, belgeye kaydedilirken havuza da eklenir. Bandrol, kültür kesintisi, alkol, tütün veya diğer yükümlülük içeren kalemler eklenmez; kalem yine belgeye kaydedilir. Havuzdaki kayıt yalnız aynı vergiye esas tarihte sepete eklenebilir.</small></details>
 <p id="calc-error" role="alert" hidden></p>
 <button type="button" id="calc-optional-resolve" hidden></button>
 <div class="buttons"><button id="calculate-item" class="primary" type="submit">Hesapla</button><button id="save-item" type="submit" disabled>Kaydet ve kapat</button><button id="save-next-item" type="submit" disabled>Kaydet ve sonraki kaleme geç</button></div>

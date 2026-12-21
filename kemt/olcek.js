@@ -21,9 +21,10 @@ export function miktarlaOlcekle(row, request, eski, yeni, direction) {
   const oran = [n[0] * o[1], n[1] * o[0]];
   const yeniReq = { ...request };
   // Birim kıymetli kalemde kıymet yeni miktar × birim kıymetle yeniden hesaplanır (kuruşa yuvarlanır).
-  const birimli = dolu(request.unitValue) && dolu(request.directValue) ? birimCarpimi(yeni, request.unitValue) : null;
-  if (birimli) yeniReq.directValue = birimli;
-  for (const k of PARA) if (dolu(request[k]) && k !== 'unitFob' && !(birimli && k === 'directValue')) {
+  const birimAlan = dolu(request.unitValue) ? (dolu(request.cif) ? 'cif' : dolu(request.directValue) ? 'directValue' : null) : null;
+  const birimli = birimAlan ? birimCarpimi(yeni, request.unitValue) : null;
+  if (birimli) yeniReq[birimAlan] = birimli;
+  for (const k of PARA) if (dolu(request[k]) && k !== 'unitFob' && !(birimli && k === birimAlan)) {
     const c = cents(request[k]); const v = mul([c, 1n], oran);
     if (v[0] % v[1] !== 0n) return null;
     const tam = v[0] / v[1]; yeniReq[k] = (tam / 100n) + '.' + String(tam % 100n).padStart(2, '0');

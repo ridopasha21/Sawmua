@@ -9,10 +9,10 @@ test('KEMT: birim kıymet × miktar kıymeti verir; hazır ibare nota eklenir ve
   await field('quantity').fill('163.6');
   await field('unit').fill('gram');
   await field('unitValue').fill('6.150,0000');
-  await expect(field('directValue')).toHaveValue('1006140.00');
+  await expect(field('cif')).toHaveValue('1006140.00');
   await expect(dialog.locator('#unit-value-note')).toContainText('163,6 gram × 6.150,0000 TL = 1.006.140,00 TL');
   await field('quantity').fill('174.3');
-  await expect(field('directValue')).toHaveValue('1071945.00');
+  await expect(field('cif')).toHaveValue('1071945.00');
   await field('manualTariff').check();
   for(const key of ['gv','igv','otvTotal','kdv','trt','culture']) await field(key+'-amount').fill(key==='gv'?'100':'0');
   await dialog.locator('#all-taxes').check();
@@ -24,4 +24,34 @@ test('KEMT: birim kıymet × miktar kıymeti verir; hazır ibare nota eklenir ve
   await page.locator('#preview').click();
   await expect(page.locator('#lines tbody')).toContainText('174,3 × 6.150,0000');
   await expect(page.locator('#notes-text')).toContainText('24 ayar altının 1 gram fiyatı');
+});
+
+test('KEMT: gram birimli altın CIF olarak hesaplanır, gümrüklenmiş değer çıkar, havuza ve sepete düşer',async({page})=>{
+  await page.goto('/kemt/');
+  await page.locator('#event-date').fill('2026-12-21');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const d=page.locator('#row-dialog'), f=n=>d.locator('input[name="'+n+'"]');
+  await f('description').fill('Altın bilezik'); await f('gtip').fill('7113.19.00.00.11');
+  await f('quantity').fill('163.6'); await f('unit').fill('gram'); await f('taxDate').fill('2026-12-21'); await f('unitValue').fill('6.150,0000');
+  await expect(f('cif')).toHaveValue('1006140.00');
+  await expect(f('gv-rate')).toHaveValue('2.5');
+  await f('kdv-rate').fill('20');
+  await d.locator('#all-taxes').check();
+  await d.getByRole('button',{name:'Hesapla',exact:true}).click();
+  await d.locator('#calc-optional-resolve').click();
+  await d.getByRole('button',{name:'Hesapla',exact:true}).click();
+  await expect(d.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 1.811.052,00 TL');
+  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await expect(page.locator('#status')).toContainText('havuza eklendi');
+  await page.locator('#tax-bank > summary').click();
+  await page.locator('#bank-date').fill('2026-12-21'); await page.locator('#bank-date').dispatchEvent('change');
+  await expect(page.locator('#bank-products')).toContainText('6.150,00 TL / gram');
+  await page.locator('#bank-products .quantity-control input').first().fill('174.3');
+  await page.locator('#bank-products').getByRole('button',{name:/sepete ekle/}).first().click();
+  await expect(page.locator('#bank-totals')).toContainText('174,3 gram · Kıymet: 1.071.945,00 TL');
+  await page.locator('#bank-transfer').click();
+  await page.locator('#preview').click();
+  await expect(page.locator('#lines tbody td.customs-value')).toHaveCount(2);
+  await expect(page.locator('#lines tbody td.customs-value').first()).toHaveText('1.811.052,00');
+  await expect(page.locator('#lines tbody')).toContainText('174,3 × 6.150,00');
 });

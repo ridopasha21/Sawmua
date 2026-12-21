@@ -179,7 +179,7 @@ function show({printing=false}={}) {
         if(numerical) td.className='amount';
         if(key==='value')td.classList.add('customs-value');
         if(key==='gtip'&&row.shortGtip)td.append(tag('sup','†'));
-        if(key==='directValue'&&row.unitValue&&value!==null)td.append(tag('small',row.quantity.replace('.',',')+' × '+row.unitValue,'birim-carpim'));
+        if(key===(row.directValue!==null?'directValue':'cif')&&row.unitValue&&value!==null)td.append(tag('small',row.quantity.replace('.',',')+' × '+row.unitValue,'birim-carpim'));
         if(key==='description'&&row.bankDate)td.append(tag('small',' · Hesap kaydı '+row.bankDate.split('-').reverse().join('.')));
         if(entry?.partial)anyPartial=true;
         tr.append(td);
@@ -748,9 +748,10 @@ function fillFromPool(){
   if(!recipe)return;
   const fill=recipeFill(recipe,{quantity:f.quantity.value,taxDate:f.taxDate.value});
   f.gtip.value=fill.gtip;f.unit.value=fill.unit;f.quantity.value=fill.quantity;f.taxDate.value=fill.taxDate;
-  f.directValue.value=fill.directValue;f.directValue.dataset.entered='true';
+  if(fill.birimli){f.unitValue.value=fill.unitValue;birimKiymetUygula();}
+  else {f.directValue.value=fill.directValue;f.directValue.dataset.entered='true';}
   $('standard-import').checked=true;
-  form.dataset.poolUnit=fill.unitValue;form.dataset.poolValue=fill.directValue;
+  if(fill.birimli){delete form.dataset.poolUnit;delete form.dataset.poolValue;}else{form.dataset.poolUnit=fill.unitValue;form.dataset.poolValue=fill.directValue;}
   resetCalculation();updateDirectionFields();updateCalcPreview();
   if(fill.rates)for(const [key,rate] of Object.entries(fill.rates)){
     const field=f[key+'-rate'];
@@ -783,11 +784,16 @@ function birimKiymetNotu(){
   if(!birimGecerli(u)){not.textContent='Birim kıymet sayı olmalı (ör. 6.150,0000).';return;}
   const k=birimCarpimi(f.quantity.value,u);
   if(k===null){not.textContent='Kıymeti hesaplamak için miktarı gir.';return;}
-  not.textContent=f.quantity.value.replace('.',',')+' '+(f.unit.value||'birim')+' × '+u+' TL = '+asTl(cents(k))+' TL';
+  not.textContent='CIF kıymeti: '+f.quantity.value.replace('.',',')+' '+(f.unit.value||'birim')+' × '+u+' TL = '+asTl(cents(k))+' TL (Ayrıntılı kıymet girişindeki CIF alanına yazıldı). Vergiler tamamlanınca gümrüklenmiş değer hesaplanır.';
 }
+// Birim kıymetle bulunan tutar CIF kıymetidir (kaçak eşyada tespit edilen kıymet): CIF alanına yazılır, böylece
+// vergiler tamamlanınca gümrüklenmiş değer (CIF + vergiler) hesaplanır. Navlun ve sigorta ayrıca girilmez.
 function birimKiymetUygula(){
   const f=$('row-calc').elements, k=birimCarpimi(f.quantity.value,f.unitValue.value);
-  if(k!==null&&f.directValue.value!==k){f.directValue.value=k;f.directValue.dataset.entered='true';f.directValue.dispatchEvent(new Event('input',{bubbles:true}));}
+  if(k!==null&&f.cif.value!==k){
+    f.cif.value=k;f.directValue.value='';f.directValue.dataset.entered='false';f.totalFob.value='';f.unitFob.value='';
+    f.cif.dispatchEvent(new Event('input',{bubbles:true}));f.directValue.dispatchEvent(new Event('input',{bubbles:true}));
+  }
   birimKiymetNotu();
 }
 for(const n of ['unitValue','quantity','unit'])$('row-calc').elements[n].addEventListener('input',birimKiymetUygula);

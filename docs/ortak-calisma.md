@@ -651,3 +651,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 21.12.2026 · Claude · KEMT birim kıymet
 
 `kemt/` dosyalarına dokunuldu: `kemt/birim.js` (yeni; miktar × birim kıymet, hazır ibareler), `kemt/app.js` (birim kıymet alanı, ek not ibaresi, çıktıda çarpım satırı), `kemt/model.js` (kalemde `unitValue`), `kemt/olcek.js` (miktar değişince birim kıymetle yeniden çarpım), `kemt/index.html`, `kemt/style.css`. Vergi düzeni değişmedi. Birim kıymet kayıtlı hesap girdisinde (`_savedCalc.unitValue`) tutulur; kişi bilgisi kaydedilmez. Testler: `tests/kemt-birim.test.js`, `e2e/kemt-birim.spec.js`.
+
+### 21.12.2026 · Claude · KEMT birimli havuz kaydı
+
+`kemt/app.js`, `kemt/cart.js`, `kemt/olcek.js`, `kemt/index.html` ve `modules/tax-bank.js` değişti. Birim kıymet artık `cif` alanına yazılır (önceden `directValue`); böylece gümrüklenmiş değer hesaplanır. Havuzda `unit` adet dışında ve özel ÖTV yoksa kayıt “birimli” sayılır (`birimliMi`): miktar ondalık olabilir, `makeItem` CIF = miktar × birim kıymetle hesaplar. Adet kayıtları ve özel ÖTV kayıtları eskisi gibi. Not: Proje sahibinin varakasında kalem gümrüklenmiş değeri yuvarlanmamış vergilerin toplamıyla çıkıyor (ör. 1.929.501,00); KEMT her vergiyi ayrı kuruşa yuvarladığı için 1 kuruş fark olabiliyor (1.929.501,01). Değiştirilmedi; proje sahibine soruldu.

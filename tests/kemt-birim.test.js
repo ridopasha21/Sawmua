@@ -25,7 +25,28 @@ test('hazır ibare: tarih, birim ve birim kıymet yerine konur, boş yerler düz
 
 test('miktar değişince birim kıymetli kalemin kıymeti yeniden çarpılır', async () => {
   const { miktarlaOlcekle } = await import('../kemt/olcek.js');
-  const req = { directValue: '1006140.00', unitValue: '6150', taxes: {}, complete: false };
+  const req = { cif: '1006140.00', unitValue: '6150', taxes: {}, complete: false };
   const r = miktarlaOlcekle({ description: 'Altın', quantity: '163.7', unit: 'gram', gtip: '' }, req, '163.6', '163.7', 'İthalat');
-  assert.ok(r); assert.equal(r.request.directValue, '1006755.00'); assert.equal(r.request.unitValue, '6150');
+  assert.ok(r); assert.equal(r.request.cif, '1006755.00'); assert.equal(r.request.unitValue, '6150');
+});
+
+test('havuz: gram birimli altın kaydı ondalık miktarla saklanır ve CIF ile yeniden hesaplanır', async () => {
+  const { autoPool, readBank, makeItem, exportBackup, importBackup } = await import('../modules/tax-bank.js');
+  const { calculateItem } = await import('../kemt/calculate.js');
+  const depo = (() => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; })();
+  globalThis.crypto ??= (await import('node:crypto')).webcrypto;
+  const row = { description: 'Altın bilezik', gtip: '7113.19.00.00.11', quantity: '163.6', unit: 'gram' };
+  const request = { cif: '1006140.00', unitValue: '6.150,0000', standardImport: true, complete: true, taxDate: '2026-12-21',
+    taxes: { gv: { rate: '2.5' }, igv: { rate: '47.5' }, otvTotal: { rate: '0' }, kdv: { rate: '20' }, trt: { amount: '0' }, culture: { amount: '0' } } };
+  const result = calculateItem(row, request, 'İthalat');
+  const r = autoPool('Altın bilezik', row, request, result, depo);
+  assert.equal(r.saved, true, r.message);
+  const [kayit] = readBank(depo);
+  assert.equal(kayit.unit, 'gram'); assert.equal(kayit.unitValue, '6.150,00');
+  const yeni = makeItem(kayit, '174.3', '2026-12-21');
+  assert.equal(yeni.cif, '1071945,00'); assert.equal(yeni.quantity, '174.3'); assert.equal(yeni.unit, 'gram');
+  assert.ok(yeni.value, 'gümrüklenmiş değer hesaplanmalı');
+  const yedek = exportBackup(depo);
+  const bos = (() => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; })();
+  assert.equal(importBackup(yedek, bos).added, 1); assert.equal(readBank(bos)[0].unit, 'gram');
 });
