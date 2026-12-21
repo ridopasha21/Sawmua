@@ -140,26 +140,34 @@ export const ISLEMLER = Object.freeze({
 });
 /**
  * g: { hat: 'yesil'|'kirmizi'|'hatsiz', beyanDogru: bool|null (kırmızı hat), kapsam: 'icinde'|'disinda'|null (muafiyet),
- *      ticari: 'kisisel'|'kuvvetli'|'tereddut'|'yetersiz', yasak: 'yok'|'kanun'|'idari'|'izin'|null, ek9Fazla: bool, kiymet1500: bool, kiymetAsim: bool }
+ *      ticari: 'kisisel'|'kuvvetli'|'tereddut'|'yetersiz', yasak: 'yok'|'kanun'|'idari'|'izin'|null, ek9Fazla: bool, kiymet1500: bool, kiymetAsim: bool,
+ *      aldatici: bool|null (gizleme, sahte veya yanıltıcı belge), tutunAlkol: bool (5607 m.3/10 kapsamındaki eşya) }
  */
 export function islemKarari(g = {}) {
   const adimlar = [], secenekler = [], dikkat = [];
   const sec = (kod, neden, dayanak, sonraki) => secenekler.push({ kod, ad: ISLEMLER[kod], neden, dayanak, sonraki });
   const adim = (soru, cevap, dayanak) => adimlar.push({ soru, cevap, dayanak });
   const hat = g.hat === 'hatsiz' ? 'yesil' : g.hat;
+  // Her sonuçta 5607'nin uygulanıp uygulanmadığı ve nedeni ayrıca yazılır (Genelge EK-1 karar ağacı).
+  const k5607Adim = (sonuc, dayanak) => adim('5607 sayılı Kanun uygulanır mı?', sonuc, dayanak);
+  const k5607Ek = () => {
+    if (g.tutunAlkol) dikkat.push('Eşya tütün, tütün mamulü veya alkollü içki: 5607 kapsamında kalırsa cezalar yarısından iki katına kadar artırılır ve üç yıldan az olamaz (5607 m.3/10). Bildirimde belirtilmeli.');
+    dikkat.push('Yeşil hatta yakalanan eşyada “henüz ülkeye girmedi” savunması sonucu değiştirmez: fiil teşebbüste kalsa da tamamlanmış gibi cezalandırılır (5607 m.3/22). Eşyanın değeri tutanakta açık yazılmalı (m.3/23).');
+  };
   if (!hat) { sec('inceleme', 'Yolcunun yeşil hattan mı geçtiği yoksa doğrudan beyanda mı bulunduğu belirlenmeli.', ['genelge:m.1', 'genelge:m.2']); return paketle(adimlar, secenekler, dikkat); }
   adim('Yolcu yeşil hattan mı geçti, doğrudan beyanda mı bulundu?', hat === 'yesil' ? (g.hat === 'hatsiz' ? 'Hat sisteminin çalışmadığı kapıdan beyan yapılmadan geçti: yeşil hat gibi “beyana tabi eşyam yok” beyanı sayılır (GY m.178).' : 'Yeşil hattan geçti: “gümrüğe tabi eşyam yoktur” beyanı.') : 'Kırmızı hatta doğrudan beyanda bulundu.', hat === 'yesil' ? ['yonetmelik:m.178', 'genelge:m.1'] : ['genelge:m.2']);
 
   // Yasak ve izin önce
   if (g.yasak === 'kanun') {
     adim('İthal yasağı var mı?', 'Eşyanın ithali kanunla yasak.', ['k5607:m.3/7']);
-    if (hat === 'yesil') { sec('k5607', 'Yeşil hatta beyana aykırı ve ithali yasak eşya: 5607 m.6/4 yollamasıyla 3. madde değerlendirilir. Suçun unsurları yetkili personel ve Cumhuriyet savcılığınca değerlendirilir.', ['k5607:m.6/4', 'k5607:m.3/7', 'genelge:m.1']); }
-    else sec('ozel', 'Kırmızı hatta beyan edilen, özel kanunla ithali yasaklanmış eşya: özel kanununda öngörülen şekilde işlem yapılır.', ['genelge:m.2']);
+    if (hat === 'yesil') { k5607Adim('Evet: beyana aykırı ve ithali kanunla yasak eşya; 6/4 yollamasıyla 3. madde (m.3/7).', ['k5607:m.6/4', 'k5607:m.3/7']); k5607Ek(); sec('k5607', 'Yeşil hatta beyana aykırı ve ithali yasak eşya: 5607 m.6/4 yollamasıyla 3. madde değerlendirilir. Suçun unsurları yetkili personel ve Cumhuriyet savcılığınca değerlendirilir.', ['k5607:m.6/4', 'k5607:m.3/7', 'genelge:m.1']); }
+    else if (k5607Adim('Beyan yapıldığı için 6/4 yollaması yok; özel kanunundaki işlem uygulanır. Aldatıcı işlem varsa 5607 m.3/2 ayrıca değerlendirilir.', ['k5607:m.6/4', 'k5607:m.3/2']) || true) sec('ozel', 'Kırmızı hatta beyan edilen, özel kanunla ithali yasaklanmış eşya: özel kanununda öngörülen şekilde işlem yapılır.', ['genelge:m.2']);
     dikkat.push('İthal yasağı ile izin veya belge eksikliği aynı şey değildir; yasağın dayanağı (kanun mu, genel düzenleyici işlem mi) tutanakta yazılmalı.');
     return paketle(adimlar, secenekler, dikkat);
   }
   if (g.yasak === 'idari') {
     adim('İthal yasağı var mı?', 'Eşyanın ithali genel düzenleyici idari işlemle yasak.', ['kanun:m.235/1']);
+    k5607Adim(hat === 'yesil' ? 'Tereddütlü: Genelge 6/4’e yönlendirir, ancak 5607 m.3/7 “kanun gereği yasak” arar; idari yasakta unsurlar yetkili makamca değerlendirilir.' : 'Hayır: beyan yapıldığı için 6/4 yollaması yok; GK 235/1 uygulanır.', ['k5607:m.6/4', 'k5607:m.3/7']);
     if (hat === 'yesil') { sec('k5607', 'Yeşil hatta beyana aykırı ve ithali yasak eşya: 2014/2 Genelge 5607 m.6/4’e yönlendirir. Ancak 5607 m.3/7 “kanun gereği yasak” arar; idari işlemle getirilen yasakta suç unsurlarının oluşup oluşmadığı yetkili personel ve savcılıkça değerlendirilmeli.', ['k5607:m.6/4', 'genelge:m.1']); dikkat.push('İdari yasak ile kanuni yasak ayrımı tereddütlüdür; adli değerlendirme otomatik sonuç değildir.'); }
     else { sec('g2351', 'Kırmızı hatta beyan edilen, genel düzenleyici idari işlemle ithali yasak eşya: GK 235/1-a (gümrüklenmiş değerin dört katı idari para cezası).', ['kanun:m.235/1', 'genelge:m.2']); sec('iade', 'Yükümlü talebiyle otuz gün içinde mahrecine iade veya uygun görüşle üçüncü ülkeye transit; yapılmazsa tasfiye için terk (GK 235/4-a).', ['kanun:m.235/4']); }
     return paketle(adimlar, secenekler, dikkat);
@@ -178,7 +186,7 @@ export function islemKarari(g = {}) {
   // Muafiyet kapsamı
   if (g.kapsam === 'icinde') {
     adim('Eşya muafiyet kapsamında mı?', 'Evet (Ek-9 sınırı ve 430/150 Avro içinde).', ['karar:m.58', 'karar:m.61']);
-    if (g.ticari === 'kisisel' || g.ticari == null) { sec('muafiyet', 'Ticari olmayan ve sınırlar içindeki eşyaya muafiyet uygulanır; yeşil hattan geçiş bu eşya için doğru beyandır.', ['kanun:m.167/5-h', 'kanun:m.167/6-a', 'genelge:m.1']); return paketle(adimlar, secenekler, dikkat); }
+    if (g.ticari === 'kisisel' || g.ticari == null) { k5607Adim('Hayır: eşya muafiyet içinde ve ticari değil; beyana aykırılık da yok.', ['k5607:m.6/4']); sec('muafiyet', 'Ticari olmayan ve sınırlar içindeki eşyaya muafiyet uygulanır; yeşil hattan geçiş bu eşya için doğru beyandır.', ['kanun:m.167/5-h', 'kanun:m.167/6-a', 'genelge:m.1']); return paketle(adimlar, secenekler, dikkat); }
   } else if (g.kapsam === 'disinda') adim('Eşya muafiyet kapsamında mı?', 'Hayır: Ek-9 sınırı veya 430/150 Avro aşılıyor ya da eşya hediyelik eşya statüsünde getirilemez.', ['karar:m.58', 'karar:m.61']);
   else adim('Eşya muafiyet kapsamında mı?', 'Belirlenmedi (muafiyet hesabını yapın).', ['karar:m.58', 'karar:m.61']);
 
@@ -210,6 +218,15 @@ export function islemKarari(g = {}) {
       if (!g.ek9Fazla && !g.kiymetAsim) sec('inceleme', 'Kırmızı hatta beyan edilen ticari olmayan eşyada sınır aşımının türü (Ek-9 miktarı mı, kıymet mi) belirlenmeli.', ['genelge:m.2']);
     }
   };
+  if (hat === 'yesil') {
+    if (ticari === 'kuvvetli') { k5607Adim('Evet: yeşil hatta beyana aykırı ve ticari miktar ve mahiyetteki eşya; 6/4 yollamasıyla 3. madde (m.3/1). Adli değerlendirme yetkili makamındır.', ['k5607:m.6/4', 'k5607:m.3/1']); k5607Ek(); }
+    else if (ticari === 'kisisel') k5607Adim('Hayır: 5607 m.6/4, beyana aykırı eşyada 3. maddeyi yalnız eşya ticari mahiyetteyse ya da ithali yasaksa uygular. Bu eşya ikisi de değil; GK 235/3 uygulanır (Genelge m.1).', ['k5607:m.6/4', 'kanun:m.235/3', 'genelge:m.1']);
+    else { k5607Adim('Ticari mahiyete bağlı: ticari mahiyet kabul edilirse 6/4 yollamasıyla 3. madde, edilmezse GK 235/3.', ['k5607:m.6/4', 'kanun:m.235/3']); k5607Ek(); }
+    if (g.aldatici) dikkat.push('Gizleme veya sahte ya da yanıltıcı belge var: ticari olmayan eşyada da 5607 m.3/2’nin (aldatıcı işlem ve davranışla vergiler ödenmeksizin sokma) unsurları yetkili makamca değerlendirilebilir. Gizleme yöntemi ve belgeler tutanakta ayrıntılı yazılmalı.');
+  } else {
+    k5607Adim(g.aldatici ? 'Beyan yapıldığı için 6/4 yollaması yok; ancak gizleme veya sahte belge olduğundan 5607 m.3/2 (aldatıcı işlemle vergiler ödenmeksizin sokma) değerlendirilmeli.' : 'Hayır: yolcu kırmızı hatta beyanda bulundu; 6/4’teki “beyana aykırılık” yok. Gizleme veya sahte belge yoksa 5607 uygulanmaz.', ['k5607:m.6/4', 'k5607:m.3/2', 'genelge:m.2']);
+    if (g.aldatici) { sec('k5607', 'Kırmızı hatta beyan var, ancak eşya gizlenmiş ya da sahte veya yanıltıcı belge gösterilmiş: 5607 m.3/2 kapsamında olay ve deliller tespit edilir, Cumhuriyet savcılığına bildirilir. Unsurlar yetkili makamca değerlendirilir.', ['k5607:m.3/2', 'k5607:m.3/22'], 'Gizleme yöntemi, belgeler ve kıymet farkı tutanakta; el koyma ve muhafaza 5607 m.9/2, m.11.'); k5607Ek(); }
+  }
   if (ticari === 'kuvvetli') ticariDal();
   else if (ticari === 'kisisel') kisiselDal();
   else { dikkat.push('Ticari mahiyet tereddütlü: aşağıda iki olasılık birlikte gösterildi. Karar memurun gerekçeli kanaatine ve amirin değerlendirmesine bağlıdır; tereddüt giderilmeden adli işlem önerilmez.'); kisiselDal(); ticariDal(); }

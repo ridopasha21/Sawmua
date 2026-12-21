@@ -174,3 +174,17 @@ test('arama: 235/3, yeşil hat, terk, telefon', () => {
   assert.ok(ara('gönüllü terk').maddeler.some(m => m.ref === 'kanun:m.164'));
   assert.ok(ara('telefon', SORULAR).sorular.some(s => s.id === 'b1'));
 });
+
+test('İşlem kararı: 5607’nin uygulanıp uygulanmadığı her sonuçta gerekçesiyle yazılır', () => {
+  const adim = r => r.adimlar.find(a => a.soru.startsWith('5607'));
+  const kisisel = islemKarari({ hat: 'yesil', kapsam: 'disinda', ticari: 'kisisel' });
+  assert.match(adim(kisisel).cevap, /^Hayır: 5607 m\.6\/4/); assert.ok(adim(kisisel).dayanak.includes('k5607:m.6/4')); assert.equal(kisisel.adli, false);
+  const ticari = islemKarari({ hat: 'yesil', kapsam: 'disinda', ticari: 'kuvvetli', tutunAlkol: true });
+  assert.match(adim(ticari).cevap, /^Evet/); assert.ok(ticari.dikkat.some(d => /m\.3\/10/.test(d))); assert.equal(ticari.adli, true);
+  const kirmizi = islemKarari({ hat: 'kirmizi', beyanDogru: true, kapsam: 'disinda', ticari: 'kisisel', ek9Fazla: true });
+  assert.match(adim(kirmizi).cevap, /^Hayır: yolcu kırmızı hatta/); assert.equal(kirmizi.adli, false);
+  const gizli = islemKarari({ hat: 'kirmizi', beyanDogru: false, kapsam: 'disinda', ticari: 'kisisel', aldatici: true, kiymetAsim: true });
+  assert.ok(gizli.secenekler.some(s => s.kod === 'k5607' && s.dayanak.includes('k5607:m.3/2')));
+  assert.ok(adim(islemKarari({ hat: 'yesil', kapsam: 'icinde', ticari: 'kisisel' })));
+  assert.match(adim(islemKarari({ hat: 'yesil', yasak: 'kanun', ticari: 'kisisel' })).cevap, /^Evet/);
+});

@@ -101,3 +101,15 @@ test('Atıfa tıklanınca maddenin resmî metni yerinde açılır; atıf yapıla
   await expect(m.locator('.resmi-metin-govde')).toContainText('Madde 238');
   expect(hatalar).toEqual([]);
 });
+
+test('Yolcu: Ek-9 dışı eşya Avro kıymetle girilir; karar ağacında 5607 adımı var', async ({ page }) => {
+  await page.goto('/yolcu/');
+  await page.selectOption('select[name=hat]', 'yesil');
+  await page.selectOption('#esyalar select[name=tur]', 'grup:elektronik');
+  await page.fill('#esyalar [name=miktar]', '1'); await page.fill('#esyalar [name=kiymet]', '900');
+  await page.selectOption('#esyalar select[name=pb]', 'Avro');
+  await page.click('#islem-form button[type=submit]');
+  await expect(page.locator('#islem-sonuc')).toContainText('Toplam 900,00 Avro');
+  await expect(page.locator('#islem-sonuc .adimlar')).toContainText('5607 sayılı Kanun uygulanır mı?');
+  await expect(page.locator('#islem-sonuc .adimlar')).toContainText('GK 235/3');
+});
