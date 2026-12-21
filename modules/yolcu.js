@@ -156,12 +156,29 @@ export function islemKarari(g = {}) {
   const k5607Adim = (sonuc, dayanak) => adim('5607 sayılı Kanun uygulanır mı?', sonuc, dayanak);
   const k5607Ek = () => {
     if (g.tutunAlkol) dikkat.push('Eşya tütün, tütün mamulü veya alkollü içki: 5607 kapsamında kalırsa cezalar yarısından iki katına kadar artırılır ve üç yıldan az olamaz (5607 m.3/10). Bildirimde belirtilmeli.');
-    dikkat.push('Yeşil hatta yakalanan eşyada “henüz ülkeye girmedi” savunması sonucu değiştirmez: fiil teşebbüste kalsa da tamamlanmış gibi cezalandırılır (5607 m.3/22). Eşyanın değeri tutanakta açık yazılmalı (m.3/23).');
+    dikkat.push('5607 m.3 kapsamındaki bir fiilde teşebbüsün şartları oluşmuşsa m.3/22 uyarınca fiil tamamlanmış gibi cezalandırılır. Fiilin aşaması ve eşyanın değeri tutanakta ayrı ayrı belirtilmeli (m.3/23).');
   };
-  if (!hat) { sec('inceleme', 'Yolcunun yeşil hattan mı geçtiği yoksa doğrudan beyanda mı bulunduğu belirlenmeli.', ['genelge:m.1', 'genelge:m.2']); return paketle(adimlar, secenekler, dikkat); }
+  if (!hat) { k5607Adim('Hat ve beyan durumu belirlenmeden 5607 yönünden sonuç verilemez.', ['k5607:m.6/4', 'k5607:m.3/2']); sec('inceleme', 'Yolcunun yeşil hattan mı geçtiği yoksa doğrudan beyanda mı bulunduğu belirlenmeli.', ['genelge:m.1', 'genelge:m.2']); return paketle(adimlar, secenekler, dikkat); }
   adim('Yolcu yeşil hattan mı geçti, doğrudan beyanda mı bulundu?', hat === 'yesil' ? (g.hat === 'hatsiz' ? 'Hat sisteminin çalışmadığı kapıdan beyan yapılmadan geçti: yeşil hat gibi “beyana tabi eşyam yok” beyanı sayılır (GY m.178).' : 'Yeşil hattan geçti: “gümrüğe tabi eşyam yoktur” beyanı.') : 'Kırmızı hatta doğrudan beyanda bulundu.', hat === 'yesil' ? ['yonetmelik:m.178', 'genelge:m.1'] : ['genelge:m.2']);
 
-  // Yasak ve izin önce
+  // Kırmızı hatta beyanda bulunmak, beyanın doğru olduğu anlamına gelmez.
+  if (hat === 'kirmizi') {
+    if (g.beyanDogru == null) adim('Beyan doğru mu?', 'Belirlenmedi.', ['genelge:m.2']);
+    else adim('Beyan doğru mu?', g.beyanDogru ? 'Evet, beyan edilen eşya ile bulunan eşya uyuşuyor.' : 'Hayır, beyan ile bulunan eşya farklı.', ['genelge:m.2']);
+  }
+
+  // Bir şüphe işareti, aldatmayı, vergi kaybını veya teşebbüsü ispatlamaz.
+  // Önce bu olgular incelenir; yazılım muafiyet/teslim ya da adli işlem kararı vermez.
+  if (g.aldatici === true && (hat === 'kirmizi' || g.kapsam === 'icinde' && g.yasak !== 'kanun' && g.yasak !== 'idari')) {
+    const dayanak = ['k5607:m.3/2', 'k5607:m.3/22'];
+    k5607Adim('Değerlendirme gerekli: Olası aldatıcı işlem veya davranış ve bunun ödenmesi gereken gümrük vergilerinin kısmen ya da tamamen ödenmemesiyle bağlantısı ayrı ayrı araştırılmalı. Beyan farkı veya şüphe işareti tek başına suçun oluştuğunu göstermez.', dayanak);
+    sec('inceleme', 'Muafiyet veya teslim sonucuna geçmeden önce beyanı, bulunan eşyayı, belgeleri ve vergiye etkisini karşılaştırın. 5607 yönünden değerlendirme yetkili makamındır.', dayanak, 'Eşyanın özelliklerini, beyan farkını, belgeleri ve vergiye etkisini tutanakta ayrı ayrı belirtin.');
+    if (g.yasak === 'kanun' || g.yasak === 'idari') dikkat.push('İthal yasağının dayanağı ve buna bağlı özel işlem ayrıca değerlendirilmelidir.');
+    k5607Ek();
+    return paketle(adimlar, secenekler, dikkat, true);
+  }
+
+  // Yasak ve izin ayrı değerlendirilir
   if (g.yasak === 'kanun') {
     adim('İthal yasağı var mı?', 'Eşyanın ithali kanunla yasak.', ['k5607:m.3/7']);
     if (hat === 'yesil') { k5607Adim('Evet: beyana aykırı ve ithali kanunla yasak eşya; 6/4 yollamasıyla 3. madde (m.3/7).', ['k5607:m.6/4', 'k5607:m.3/7']); k5607Ek(); sec('k5607', 'Yeşil hatta beyana aykırı ve ithali yasak eşya: 5607 m.6/4 yollamasıyla 3. madde değerlendirilir. Suçun unsurları yetkili personel ve Cumhuriyet savcılığınca değerlendirilir.', ['k5607:m.6/4', 'k5607:m.3/7', 'genelge:m.1']); }
@@ -182,22 +199,30 @@ export function islemKarari(g = {}) {
     else dikkat.push('Ticari olmayan yolcu beraberi eşyada Karar m.112 uyarınca diğer mevzuattan kaynaklanan tahdidi ve takyidi hükümler dikkate alınmaz (235/3 eşyası dahil, Genelge m.4). Sağlık, veteriner ve bitki sağlığı kontrolleri gibi özel kanun hükümlerinin bu kapsamda olup olmadığı ayrıca değerlendirilmeli.');
   }
 
-  // Beyan doğruluğu (kırmızı) / beyana aykırılık (yeşil)
-  if (hat === 'kirmizi') {
-    if (g.beyanDogru == null) adim('Beyan doğru mu?', 'Belirlenmedi.', ['genelge:m.2']);
-    else adim('Beyan doğru mu?', g.beyanDogru ? 'Evet, beyan edilen eşya ile bulunan eşya uyuşuyor.' : 'Hayır, beyan ile bulunan eşya farklı.', ['genelge:m.2']);
-  }
   // Muafiyet kapsamı
   if (g.kapsam === 'icinde') {
     adim('Eşya muafiyet kapsamında mı?', 'Evet (Ek-9 sınırı ve 430/150 Avro içinde).', ['karar:m.58', 'karar:m.61']);
-    if (g.ticari === 'kisisel' || g.ticari == null) { k5607Adim('Hayır: eşya muafiyet içinde ve ticari değil; beyana aykırılık da yok.', ['k5607:m.6/4']); sec('muafiyet', 'Ticari olmayan ve sınırlar içindeki eşyaya muafiyet uygulanır; yeşil hattan geçiş bu eşya için doğru beyandır.', ['kanun:m.167/5-h', 'kanun:m.167/6-a', 'genelge:m.1']); return paketle(adimlar, secenekler, dikkat); }
+    if (g.ticari === 'kisisel' && (hat === 'yesil' || g.beyanDogru === true)) {
+      k5607Adim('Hayır: girilen bilgilere göre eşya muafiyet sınırları içinde, ticari değil ve beyanla uyumlu.', ['k5607:m.6/4']);
+      sec('muafiyet', 'Ticari olmayan ve sınırlar içindeki eşyaya muafiyet uygulanır.', ['kanun:m.167/5-h', 'kanun:m.167/6-a', hat === 'yesil' ? 'genelge:m.1' : 'genelge:m.2']);
+      return paketle(adimlar, secenekler, dikkat);
+    }
   } else if (g.kapsam === 'disinda') adim('Eşya muafiyet kapsamında mı?', 'Hayır: Ek-9 sınırı veya 430/150 Avro aşılıyor ya da eşya hediyelik eşya statüsünde getirilemez.', ['karar:m.58', 'karar:m.61']);
   else adim('Eşya muafiyet kapsamında mı?', 'Belirlenmedi (muafiyet hesabını yapın).', ['karar:m.58', 'karar:m.61']);
 
   // Ticari mahiyet
   const ticari = g.ticari ?? 'yetersiz';
   adim('Eşya ticari miktar ve mahiyette mi?', SONUC[ticari], ['karar:m.59', 'yonetmelik:m.169/1-a']);
-  if (ticari === 'yetersiz') { sec('inceleme', 'Ticari mahiyet değerlendirmesi için eşyanın türü ve miktarı gerekli.', ['karar:m.59']); return paketle(adimlar, secenekler, dikkat); }
+  if (ticari === 'yetersiz' || ticari === 'tereddut' && g.kapsam === 'icinde') {
+    k5607Adim('Ticari mahiyet kesinleşmeden 5607 yönünden sonuç verilemez. Muafiyet sınırında olmak, eşyanın ticari olmadığını tek başına göstermez.', ['k5607:m.6/4']);
+    sec('inceleme', 'Eşyanın türü, miktarı ve getirilme amacını doğrulayın. Ticari mahiyet netleşmeden muafiyet veya adli sonuç önerilmez.', ['karar:m.59']);
+    return paketle(adimlar, secenekler, dikkat, true);
+  }
+  if (hat === 'kirmizi' && g.beyanDogru !== true && (g.beyanDogru == null || ticari !== 'kuvvetli')) {
+    k5607Adim(g.beyanDogru === false ? 'Beyan farkı kaydedildi. Fark tek başına 5607 m.3/2 sonucu doğurmaz; nedeni ve vergiye etkisi incelenmeli.' : 'Beyan doğruluğu belirlenmeden 5607 yönünden sonuç verilemez.', ['k5607:m.3/2', 'genelge:m.2']);
+    sec('inceleme', 'Muafiyet veya teslim işleminden önce kırmızı hat beyanıyla bulunan eşyayı ve varsa ödenmesi gereken vergileri karşılaştırın.', ['genelge:m.2']);
+    return paketle(adimlar, secenekler, dikkat, true);
+  }
 
   const ticariDal = () => {
     if (hat === 'yesil') sec('k5607', 'Yeşil hatta beyana aykırı ve ticari miktar ve mahiyetteki eşya: 5607 m.6/4 yollamasıyla 3. madde. Olay ve deliller tespit edilir, Cumhuriyet savcılığına bildirilir; hüküm ve el koyma kararı yetkili makamındır.', ['k5607:m.6/4', 'k5607:m.3/1', 'genelge:m.1'], 'Tespit tutanağı, eşyanın ayırıcı özellikleri, yolcu ifadesi, fatura ve görüntüler; el koyma ve muhafaza 5607 m.9/2, m.11.');
@@ -228,8 +253,7 @@ export function islemKarari(g = {}) {
     else { k5607Adim('Ticari mahiyete bağlı: ticari mahiyet kabul edilirse 6/4 yollamasıyla 3. madde, edilmezse GK 235/3.', ['k5607:m.6/4', 'kanun:m.235/3']); k5607Ek(); }
     if (g.aldatici) dikkat.push('Gizleme veya sahte ya da yanıltıcı belge var: ticari olmayan eşyada da 5607 m.3/2’nin (aldatıcı işlem ve davranışla vergiler ödenmeksizin sokma) unsurları yetkili makamca değerlendirilebilir. Gizleme yöntemi ve belgeler tutanakta ayrıntılı yazılmalı.');
   } else {
-    k5607Adim(g.aldatici ? 'Beyan yapıldığı için 6/4 yollaması yok; ancak gizleme veya sahte belge olduğundan 5607 m.3/2 (aldatıcı işlemle vergiler ödenmeksizin sokma) değerlendirilmeli.' : 'Hayır: yolcu kırmızı hatta beyanda bulundu; 6/4’teki “beyana aykırılık” yok. Gizleme veya sahte belge yoksa 5607 uygulanmaz.', ['k5607:m.6/4', 'k5607:m.3/2', 'genelge:m.2']);
-    if (g.aldatici) { sec('k5607', 'Kırmızı hatta beyan var, ancak eşya gizlenmiş ya da sahte veya yanıltıcı belge gösterilmiş: 5607 m.3/2 kapsamında olay ve deliller tespit edilir, Cumhuriyet savcılığına bildirilir. Unsurlar yetkili makamca değerlendirilir.', ['k5607:m.3/2', 'k5607:m.3/22'], 'Gizleme yöntemi, belgeler ve kıymet farkı tutanakta; el koyma ve muhafaza 5607 m.9/2, m.11.'); k5607Ek(); }
+    k5607Adim(g.beyanDogru === false ? 'Yanlış beyan tek başına 5607 m.3/2 sonucu doğurmaz. Ek aldatma bulgusu ve vergiye etkisi varsa ayrıca incelenir.' : 'Hayır: yolcu kırmızı hatta doğru beyanda bulunmuş ve girilen bilgilerde bir aldatma bulgusu yok.', ['k5607:m.3/2', 'genelge:m.2']);
   }
   if (ticari === 'kuvvetli') ticariDal();
   else if (ticari === 'kisisel') kisiselDal();
@@ -237,10 +261,10 @@ export function islemKarari(g = {}) {
   if (g.yasak === 'izin' && ticari !== 'kuvvetli') dikkat.push('İzne tabi eşya: ticari olmadığı kabul edilirse Karar m.112 uyarınca belge aranmadan işlem yapılır.');
   return paketle(adimlar, secenekler, dikkat);
 }
-function paketle(adimlar, secenekler, dikkat) {
+function paketle(adimlar, secenekler, dikkat, beklemede = false) {
   const tekil = []; for (const s of secenekler) if (!tekil.some(x => x.kod === s.kod && x.neden === s.neden)) tekil.push(s);
   const dayanaklar = [...new Set([...adimlar.flatMap(a => a.dayanak), ...tekil.flatMap(s => s.dayanak)])];
-  return { adimlar, secenekler: tekil, dikkat, dayanaklar, adli: tekil.some(s => s.kod === 'k5607') };
+  return { adimlar, secenekler: tekil, dikkat, dayanaklar, beklemede, adli: tekil.some(s => s.kod === 'k5607') };
 }
 
 // ---------- 4. 5607 ayrımları (A–F) ----------
