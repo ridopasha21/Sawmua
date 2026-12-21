@@ -750,4 +750,4 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Kapsam: Resmî CBP kararlarından beş kayıt. Sörf'te ayrı ABD CROSS süzgeci/rozeti, Sörf ve iki Araştırma ekranında HTSUS, tarih, eşya açıklaması, gerekçe ve kaynak. Ortak HS6 eşleşir; kapsam dışı kodlar, teklifler ve ek vergiler pozitif sonuç sayılmaz.
 - Dosyalar: `data/cross/`, `modules/{cross,sorf,btb-yurtdisi}.js`, `sorf/`, `kart/{index.html,app.js}`, `gtip/{index.html,research.js}`, `tests/cross.test.js`, `e2e/{sorf,btb-yurtdisi}.spec.js`, `docs/kullanici-istekleri.md`.
-- PR: [mavis/cross-resmi-kararlar karşılaştırması](https://github.com/ridopasha21/Sawmua/compare/main...mavis/cross-resmi-kararlar). Açık: tam otomatik veri akışı için resmî toplu kaynak ve fotoğraf kapsamı doğrulanmadı; main birleştirme onayı bekler.
+- PR: [PR #136](https://github.com/ridopasha21/Sawmua/pull/136). Test: 347 birim + 85 Chromium geçti. Açık: tam otomatik veri akışı için resmî toplu kaynak ve fotoğraf kapsamı doğrulanmadı; main birleştirme onayı bekler.
