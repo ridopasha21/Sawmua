@@ -510,6 +510,19 @@ async function ara() {
   });
   const mevzuat = kodla ? [] : mevzuatAra(q, { belgeler: BELGELER, rehberler: REHBERLER, metinler }, 6);
   const parcalar = [];
+  // Pozisyona (4 hane) ya da alt pozisyona göre arama: başlık, kod sayısı ve hepsini Sörf'te açma bağlantısı.
+  const onek = q.replace(/[\s.]/g, '');
+  if (kodla && onek.length >= 4 && onek.length < 12) {
+    const say = satirlar.filter(r => r[0].startsWith(onek)).length;
+    if (say) {
+      const agac = await agacYukle(onek.slice(0, 2)); if (no !== aramaNo) return;
+      const poz = agac?.satirlar.find(r => r[0] === onek.slice(0, 4)), alt = onek.length > 4 ? agac?.satirlar.find(r => r[0] === onek) : null;
+      const li = el('li', '', 'oneri-pozisyon'), a = el('a');
+      a.href = '../sorf/#' + onek;
+      a.append(el('span', agacKod(onek), 'num agac-kod'), ' ', el('span', (alt ?? poz)?.[2] ?? 'Pozisyon', 'oneri-poz-ad'), el('small', say + ' kod' + (say > sonuc.length ? ', burada ilk ' + sonuc.length + ' görünüyor' : '') + ' · hepsini vergi ve önlemleriyle GTİP Sörfü’nde aç ›'));
+      li.append(a); parcalar.push(li);
+    }
+  }
   if (!kodla) parcalar.push(grupBasligi('GTİP', gtipSatirlari.length));
   parcalar.push(...(gtipSatirlari.length ? gtipSatirlari : [el('li', kodla ? 'Bu önekle kod yok. Daha kısa bir kod dene.' : 'Cetvel tanımlarında eşleşme yok.', 'muted')]));
   if (!kodla) parcalar.push(grupBasligi('Mevzuat ve rehberler', mevzuat.length), ...(mevzuat.length ? mevzuat.map(h => mevzuatSatiri(h, q)) : [el('li', 'Mevzuatta eşleşme yok.', 'muted')]));
