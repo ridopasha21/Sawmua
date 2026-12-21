@@ -29,6 +29,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - KEMT'te bir kalemi **kaydettiğinde kendiliğinden havuza düşsün**: “KEMT varakasında bir eşyayı kaydettiğimde eşya otomatik olarak havuza eklensin.” ✅ (#22)
 - **Ad yazınca bilgiler gelsin**: “Hesap yaparken eşyanın adını yazdığımda, önceki hesaptaki GTİP, kıymet ve vergi bilgileri de otomatik gelsin.” ✅ (#23)
 - Havuzdan **sepete ekle → belgeye aktar**, online alışveriş gibi. ✅ (#21)
+- **Varakada havuz tarihi** (21.12.2026): “Havuzdan gelen eşyanın hesap kayıt tarihi KEMT çıktısında eşya adının altında yazmasın.” Olay ve tespit tarihleri korunur.
 - **Hiçbir vergi elle girilmesin** (17.12.2026): “KDV'yi, ÖTV'yi ya da herhangi bir vergiyi elle girmek istemiyorum; GTİP'i girince otomatik dolsun.” · “O GTİP'te ÖTV varsa oran oradan alınsın.”
   - GV ve İGV: cetveldeki bütün GTİP'ler için resmî tablolardan otomatik. ✅ (#41) Bileşik veya maktu GV (ör. “%4,5, en az 0,3 €/adet”) yüzdeyle hesaplanamadığı için otomatik gelmez.
   - ÖTV ve KDV: GİB'in güncel ÖTV (I)–(IV) listeleri ve KDV (I)–(II) listeleri cetveldeki bütün GTİP'ler için işlendi. ✅ (17.12.2026) KDV 15.717 koddan 14.472'sinde, ÖTV 14.821'inde kendiliğinden gelir; listede olmayan eşyada KDV %20 ve “ÖTV uygulanmaz” otomatiktir. GTİP'in tek başına yetmediği satırlarda (tıbbi cihaz, kitap, ambalajlı meyve suyu vb.) gerekçesiyle seçenek düğmesi çıkar. Maktu, dilimli veya istisnalı ailelerde (akaryakıt, alkol, tütün, taşıt, cep telefonu, altın, yem) özel hesap veya elle tutar gerekir.

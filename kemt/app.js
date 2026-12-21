@@ -182,7 +182,6 @@ function show({printing=false}={}) {
         if(key==='value')td.classList.add('customs-value');
         if(key==='gtip'&&row.shortGtip)td.append(tag('sup','†'));
         if(key===(row.directValue!==null?'directValue':'cif')&&row.unitValue&&value!==null)td.append(tag('small',row.quantity.replace('.',',')+' × '+row.unitValue,'birim-carpim'));
-        if(key==='description'&&row.bankDate)td.append(tag('small',' · Hesap kaydı '+row.bankDate.split('-').reverse().join('.')));
         if(entry?.partial)anyPartial=true;
         tr.append(td);
       }
