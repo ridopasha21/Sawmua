@@ -720,3 +720,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Tarife Araştırma kartından iki tarih karşılaştırmasına ve muayene listesine geçilir. GTİP ve işlem tarihi devralınır. Karşılaştırma yalnız kayıtla doğrulanabilir farkları gösterir; tarihsel kaynak yetersizse «değişmedi» sonucu vermez. Kontrol listesinde ticari ithalat ve kişisel/hediyelik yolcu eşyası ayrı değerlendirilir; «doğrulanmadı» ile «uygulanmaz» ayrıdır.
 - Dosyalar: `index.html`, `data/{gundem,mevzuat}.js`, `gundem/`, `kart/{app,index,style}`, `karsilastir-tarih/`, `muayene-kontrol/`, `modules/muayene-kontrol.js`, birim ve Chromium testleri. KEMT, vergi hesap motoru ve kayıtlar değişmedi. Bültene kaynaklı 12129 künye ve kapsam bilgisi eklendi; oran tablosu değişmedi.
 - Açık: Gündem editoryal seçimle güncellenir. Tarih karşılaştırması, iki tarihli ek/sürüm arşivi olmayan kayıtları kapsamaz; kontrol listesi resmî onay, istisna veya muafiyet kararı vermez.
+
+### 21.12.2026 · Maviş · Sörf KKDF rozeti ([PR #132](https://github.com/ridopasha21/Sawmua/pull/132))
+
+- Sörf’te normal vadeli ithalat için pozitif oranı doğrulanan eşyalarda yalnız “KKDF” rozeti, diğerlerinde rozet yok. Rozetsiz oluş %0 kabul edilmez. Tarife Araştırma, hesaplar, Excel, filtre ve diğer rozetler değişmedi.
+- Kaynak ve kapsam: [KKDF Sörf notu](kkdf-sorf.md). 2015/7511 eki, korunan eski istisnalar ve WCO alt pozisyon değişiklikleri ayrı; doğrulanmamış 8/12 haneli kapsamda pozitif etiket yok. 4.695/15.768 kod, 2026 cetveli.
+- Dosyalar: `data/kkdf-vadeli.js`, `modules/{kkdf,sorf}.js`, `sorf/{index.html,app.js}`, `tests/kkdf.test.js`, `e2e/sorf.spec.js`, `docs/kkdf-sorf.md`. Açık: ulusal eşleştirmeler ve 19201 sayılı yazı ekinin sonraki doğrulaması; yayın onayı verilmedi.

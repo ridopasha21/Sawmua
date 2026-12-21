@@ -100,3 +100,21 @@ test.describe('Sörf dokunmatik mobil', () => {
     expect(page.context().pages()).toEqual([page]);
   });
 });
+
+test('Sörf: pozitif KKDF aynı rozet grubunda, muaf motor ve belirsiz kodda yok', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/sorf/#851632');
+  const ara = page.locator('#ara');
+  const satir = kod => page.locator('.sorf-satir').filter({ has: page.getByText(kod, { exact: true }) });
+  const airwrap = satir('8516.32.00.00.19');
+  const rozet = airwrap.locator('.sorf-rozetler .sorf-rozet').filter({ hasText: /^KKDF$/ });
+  await expect(rozet).toBeVisible();
+  await expect(rozet).toHaveAttribute('title', /Genel vadeli ithalatta %6/);
+  await expect(airwrap.locator('.sorf-vergi')).toHaveCount(4);
+  for (const [ham, gtip] of [['850110910000', '8501.10.91.00.00'], ['853951000000', '8539.51.00.00.00']]) {
+    await ara.fill(ham);
+    const s = satir(gtip);
+    await expect(s).toBeVisible();
+    await expect(s.locator('.sorf-rozet').filter({ hasText: /^KKDF$/ })).toHaveCount(0);
+  }
+});
