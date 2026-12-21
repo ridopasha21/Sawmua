@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 21.12.2026: KEMT’te gram birimli eşya havuza ve sepete düşer, gümrüklenmiş değer hesaplanır
+
+- Birim kıymetle bulunan tutar artık CIF kıymeti olarak yazılır (kaçak eşyada tespit edilen kıymet). Vergiler tamamlanınca kalemin ve belgenin gümrüklenmiş değeri (CIF + vergiler) hesaplanır. Altın tespit varakasındaki satırlarla karşılaştırıldı (163,6 gr × 6.150 TL → 1.811.052,00 TL).
+- Ürün havuzu (kayıtlı ürünler ve arşiv yedeği) gram, kg gibi birimleri ve ondalık miktarı kabul eder. Birim kıymet kuruş hassasiyetinde saklanır; sepete ondalık miktarla (ör. 174,3 gram) eklenir. JSON ve Excel yedeği birimi taşır.
+- Sepet toplamı birimlere göre yazılır (ör. 174,3 gram + 2 adet).
+- `e2e/btb.spec.js`: görsel isteği sayımı beklemeli yapıldı (tam koşuda ara sıra düşüyordu).
+
 ## 21.12.2026: KEMT’te birim kıymet ve hazır ek not ibaresi
 
 - Kalem hesabına “Birim kıymet (TL, 1 birim için)” alanı eklendi. Girilince kıymet, miktar × birim kıymet olarak kuruşa yuvarlanıp yazılır (ör. altında 163,6 gram × 6.150,0000 TL = 1.006.140,00 TL). Türkçe yazım (6.150,0000) kabul edilir. Tablodan miktar değişince kıymet aynı birim kıymetle yeniden çarpılır.

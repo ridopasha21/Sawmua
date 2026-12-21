@@ -182,3 +182,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 20.12.2026: Gönderilen Excel tarife derlemesi için ayrı modül, adı “GTİP Sörfü”. (Yapıldı: `sorf/`, resmî verilerle; Excel yalnız eksik bulmak için kullanıldı. Excel’deki ama sitede olmayan sütunlar `docs/ortak-calisma.md`’de.)
 - 21.12.2026: Sörf ve Araştırma pozisyona göre de aranabilmeli; Sörf’te istenen sayfa seçilebilmeli; satırlar sırayla üç renkte olmalı ki nerede kalındığı karışmasın. (Yapıldı.)
 - 21.12.2026: Altın GTİP’inde gram hesabı yapılıyor; KEMT’te kıymet birim kıymet × birim sayısı olarak hesaplanmalı, ek notlara düzenlenebilir bir ibare konmalı. (Yapıldı: birim kıymet alanı, hazır ibare.)
+- 21.12.2026: KEMT’te kaydedilen altın kalemleri ürün havuzuna (yedeğe) düşmüyor, sepete eklenemiyor ve gümrüklenmiş değer toplanmıyor. (Yapıldı: birim kıymet CIF olarak yazılır; havuz ve sepet gram gibi birimleri ve ondalık miktarı kabul eder.)

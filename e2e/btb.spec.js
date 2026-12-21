@@ -13,6 +13,6 @@ test('Araştırma: BTB bölümü, gerekçe ve Bakanlık bağlantısı; görsel y
   expect(gorsel).toEqual([]);
   await kayit.getByRole('button', { name: 'Görseli göster' }).click();
   await expect(kayit.locator('img')).toHaveCount(1);
-  expect(gorsel.length).toBe(1);
+  await expect.poll(() => gorsel.length).toBe(1);
   expect(hatalar).toEqual([]);
 });
