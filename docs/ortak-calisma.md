@@ -619,6 +619,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 ## 21 Aralık 2026 · Maviş — BTB tarih filtresi
 
+- PR: [#123](https://github.com/ridopasha21/Sawmua/pull/123).
 - [#117](https://github.com/ridopasha21/Sawmua/issues/117): GTİP Kartı ve araştırma özeti Bakanlığın anlık geçerli kayıt taramasını tarihli gösterir. Seçilen tarihten sonra başlayan kararlar emsale girmez; geçmişte eşleşme bulunmaması “geçerli BTB yok” anlamına gelmez. Sörf, yalnız sayım diziniyle tarihin durumunu doğrulayamadığında “kontrol et” gösterir.
 - Dosyalar: `modules/btb.js`, `modules/vergi-onlem.js`, `modules/sorf.js`, `kart/app.js`, `tests/btb.test.js`, `e2e/btb.spec.js`. 4015.19.00.00.19 için 10/11 Aralık sınırı test edildi.
 - Açık kalan: Bakanlık kaynağı geçmişte yürürlükten kalkan kararları kapsayan tam arşiv değildir. Yeni tarama yapılmadı, vergi veya BTB verisi değiştirilmedi.
