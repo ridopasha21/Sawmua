@@ -188,3 +188,11 @@ test('İşlem kararı: 5607’nin uygulanıp uygulanmadığı her sonuçta gerek
   assert.ok(adim(islemKarari({ hat: 'yesil', kapsam: 'icinde', ticari: 'kisisel' })));
   assert.match(adim(islemKarari({ hat: 'yesil', yasak: 'kanun', ticari: 'kisisel' })).cevap, /^Evet/);
 });
+
+test('hediyelik hesap: tek başına 1500 Avro’yu aşan eşya toplamı sıfır gösterip muaf demez', async () => {
+  const { hediyelikHesap } = await import('../modules/yolcu.js');
+  const h = hediyelikHesap([{ ad: 'Çanta', kiymetTl: '100000' }], { yas: 30 }, '51,2');
+  assert.equal(h.hepsiIthalat, true); assert.equal(h.girilenTl, '100000.00'); assert.match(h.metin, /ithalat vergileri/); assert.doesNotMatch(h.metin, /muaf\./);
+  const k = hediyelikHesap([{ ad: 'Çanta', kiymetTl: '100000' }, { ad: 'Saat', kiymetTl: '10000' }], { yas: 30 }, '51,2');
+  assert.equal(k.hepsiIthalat, false); assert.equal(k.toplamTl, '10000.00'); assert.equal(k.ithalatTl, '100000.00'); assert.match(k.metin, /1500 Avro’yu aşan eşya dışındaki/);
+});
