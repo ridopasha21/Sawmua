@@ -77,7 +77,7 @@ test('Sörf: masaüstünde Araştırma yeni sekmede, arama ve kart açık kalır
   const baglanti = satir.locator('.sorf-git');
   await expect(baglanti).toHaveAttribute('target', '_blank');
   await expect(baglanti).toHaveAttribute('rel', 'noopener');
-  await expect(page.locator('.sidebar a[data-sorf-arastirma]')).toHaveAttribute('target', '_blank');
+  await expect(page.locator('.sidebar a[href="../kart/"]')).toHaveAttribute('target', '_blank');
   const asilAdres = page.url();
   const [yeni] = await Promise.all([page.waitForEvent('popup'), baglanti.click()]);
   await expect(yeni).toHaveURL(/\/kart\/\?gtip=850110910000$/);
@@ -94,7 +94,7 @@ test.describe('Sörf dokunmatik mobil', () => {
     await satir.locator('summary').tap();
     const baglanti = satir.locator('.sorf-git');
     await expect(baglanti).not.toHaveAttribute('target');
-    await expect(page.locator('.mobile-nav a[data-sorf-arastirma]')).not.toHaveAttribute('target');
+    await expect(page.locator('.mobile-nav a[href="../kart/"]')).not.toHaveAttribute('target');
     await baglanti.tap();
     await expect(page).toHaveURL(/\/kart\/\?gtip=850110910000$/);
     expect(page.context().pages()).toEqual([page]);

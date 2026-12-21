@@ -14,10 +14,11 @@ const tarih = bugun();
 // Fare/trackpad ile Sörf açık kalsın; dokunmatik mobilde mevcut sekmede devam et.
 const masaustu = matchMedia('(hover: hover) and (pointer: fine)');
 function arastirmaHedefi(a) {
+  a.relList.add('noopener');
   if (masaustu.matches) a.target = '_blank';
   else a.removeAttribute('target');
 }
-const arastirmaHedefleriniGuncelle = () => document.querySelectorAll('a[data-sorf-arastirma]').forEach(arastirmaHedefi);
+const arastirmaHedefleriniGuncelle = () => document.querySelectorAll('.sidebar a[href="../kart/"], .mobile-nav a[href="../kart/"], .sorf-git').forEach(arastirmaHedefi);
 arastirmaHedefleriniGuncelle();
 masaustu.addEventListener('change', arastirmaHedefleriniGuncelle);
 
@@ -149,8 +150,7 @@ function satirCiz(r) {
 
 function ayrinti(r) {
   const k = el('div', '', 'sorf-ayrinti');
-  const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip, rel: 'noopener' });
-  a.dataset.sorfArastirma = '';
+  const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip });
   arastirmaHedefi(a);
   k.append(a);
   const ul = el('ul');
