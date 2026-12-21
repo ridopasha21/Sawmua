@@ -484,7 +484,8 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 ## 21 Aralık 2026 · Maviş — Sörf kartı başlık yerleşimi ([PR #125](https://github.com/ridopasha21/Sawmua/pull/125))
 
 - Mobil ve masaüstünde GTİP her zaman üst satırda; cetvel çizgileriyle birlikte eşya adı altında. Vergi sütunları, renkler, arama ve çıktı korunuyor.
-- Dosyalar: `sorf/style.css`, `sorf/index.html`, `e2e/sorf.spec.js`. 390 px koyu ve 1200 px açık Chromium’da kısa/uzun tanımlar ve dört vergi hücresi doğrulandı. Açık kalan: yayın onayı.
+- Sörf’teki Araştırma bağlantıları fare/trackpad kullanılan masaüstünde yeni sekmede, dokunmatik mobilde mevcut sekmede açılır. GTİP, bağlantı ve arama korunur.
+- Dosyalar: `sorf/style.css`, `sorf/index.html`, `sorf/app.js`, `e2e/sorf.spec.js`. 390 px koyu ve 1200 px açık Chromium’da kısa/uzun tanımlar ve dört vergi hücresi, yeni sekme ve mobilde aynı sekme doğrulandı. Açık kalan: yayın onayı.
 
 ## 19 Aralık 2026 · Claude — menşeye göre GV, İGV ve EMY
 

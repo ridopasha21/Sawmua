@@ -67,3 +67,36 @@ for (const ekran of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(ekran.width);
   });
 }
+
+test('Sörf: masaüstünde Araştırma yeni sekmede, arama ve kart açık kalır', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/sorf/#8501');
+  await page.locator('#ara').fill('850110910000');
+  const satir = page.locator('.sorf-satir').filter({ has: page.getByText('8501.10.91.00.00', { exact: true }) });
+  await satir.locator('summary').click();
+  const baglanti = satir.locator('.sorf-git');
+  await expect(baglanti).toHaveAttribute('target', '_blank');
+  await expect(baglanti).toHaveAttribute('rel', 'noopener');
+  await expect(page.locator('.sidebar a[data-sorf-arastirma]')).toHaveAttribute('target', '_blank');
+  const asilAdres = page.url();
+  const [yeni] = await Promise.all([page.waitForEvent('popup'), baglanti.click()]);
+  await expect(yeni).toHaveURL(/\/kart\/\?gtip=850110910000$/);
+  await expect(page).toHaveURL(asilAdres);
+  await expect(page.locator('#ara')).toHaveValue('850110910000');
+  await expect(satir).toHaveAttribute('open', '');
+});
+
+test.describe('Sörf dokunmatik mobil', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  test('Araştırma kartı aynı sekmede açılır', async ({ page }) => {
+    await page.goto('/sorf/#8501');
+    const satir = page.locator('.sorf-satir').filter({ has: page.getByText('8501.10.91.00.00', { exact: true }) });
+    await satir.locator('summary').tap();
+    const baglanti = satir.locator('.sorf-git');
+    await expect(baglanti).not.toHaveAttribute('target');
+    await expect(page.locator('.mobile-nav a[data-sorf-arastirma]')).not.toHaveAttribute('target');
+    await baglanti.tap();
+    await expect(page).toHaveURL(/\/kart\/\?gtip=850110910000$/);
+    expect(page.context().pages()).toEqual([page]);
+  });
+});

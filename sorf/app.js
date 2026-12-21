@@ -11,6 +11,16 @@ const SAYFA = 50;
 const bugun = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
 const tarih = bugun();
 
+// Fare/trackpad ile Sörf açık kalsın; dokunmatik mobilde mevcut sekmede devam et.
+const masaustu = matchMedia('(hover: hover) and (pointer: fine)');
+function arastirmaHedefi(a) {
+  if (masaustu.matches) a.target = '_blank';
+  else a.removeAttribute('target');
+}
+const arastirmaHedefleriniGuncelle = () => document.querySelectorAll('a[data-sorf-arastirma]').forEach(arastirmaHedefi);
+arastirmaHedefleriniGuncelle();
+masaustu.addEventListener('change', arastirmaHedefleriniGuncelle);
+
 const durum = { kapsam: 'fasil', fasil: '01', sayfa: 0, satirlar: [], hepsiHazir: false, is: 0 };
 let veri = null, genel = null;
 const agacOnbellek = new Map();
@@ -139,7 +149,9 @@ function satirCiz(r) {
 
 function ayrinti(r) {
   const k = el('div', '', 'sorf-ayrinti');
-  const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip });
+  const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip, rel: 'noopener' });
+  a.dataset.sorfArastirma = '';
+  arastirmaHedefi(a);
   k.append(a);
   const ul = el('ul');
   for (const s of r.ozet.ayrinti) {
