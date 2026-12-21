@@ -66,7 +66,7 @@ export function satirOzeti(gtip, tarih, v) {
     const kaynakYok = VERI_ALANI[s.id] && !v[VERI_ALANI[s.id]];
     // “bilgi”: damping, korunma, TRT ve ürün güvenliğinde olası eşleşme (cetvelde olmayan eski kod); ihtisas ve kullanılmışta “listede yok”;
     // EMY'de GV kaydı olmadığı için bakılamadı (sıfır sayılmaz).
-    const bilgi = OLASI_BILGI.has(s.id) ? 'olasi' : s.id === 'emy' ? 'kontrol' : 'yok';
+    const bilgi = OLASI_BILGI.has(s.id) ? 'olasi' : (s.id === 'emy' || s.id === 'btb') ? 'kontrol' : 'yok';
     onlem[s.id] = { durum: kaynakYok ? 'yuklenemedi' : s.durum === 'bilgi' ? bilgi : s.durum };
   }
   if (v.ugd && onlem.denetim) {

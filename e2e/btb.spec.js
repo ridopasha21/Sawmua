@@ -16,3 +16,34 @@ test('Araştırma: BTB bölümü, gerekçe ve Bakanlık bağlantısı; görsel y
   await expect.poll(() => gorsel.length).toBe(1);
   expect(hatalar).toEqual([]);
 });
+
+test('BTB: yürürlük sınırı ve tarama tarihi GTİP kartında ve araştırmada görünür', async ({ page }) => {
+  const kod = '401519000019';
+  await page.route('**/data/btb/index.json', route => route.fulfill({ json: {
+    meta: { kontrol: '2026-12-21', tamTarama: true }, kodlar: { [kod]: 2 },
+  } }));
+  await page.route('**/data/btb/40.json', route => route.fulfill({ json: [
+    ['TR160000260054', kod, '2026-12-11', 'Koruyucu eldiven', ''],
+    ['TR340000250034', kod, '2025-01-27', 'Diğer eldiven', ''],
+  ] }));
+  await page.goto('/kart/?gtip=401519000019&tarih=2026-12-10');
+  await page.locator('#btb-kap > summary').click();
+  const liste = page.locator('#btb');
+  await expect(liste).toContainText('21.12.2026 tarihli Bakanlık geçerli kayıt taraması');
+  await expect(liste).toContainText('tam BTB arşivi değildir');
+  await expect(liste.getByText('TR340000250034', { exact: true })).toBeVisible();
+  await expect(liste.getByText('TR160000260054', { exact: true })).toHaveCount(0);
+  await page.locator('#tarih').fill('2026-12-11');
+  await expect(liste.getByText('TR160000260054', { exact: true })).toBeVisible();
+  await page.locator('#tarih').fill('2024-01-01');
+  await expect(liste).toContainText('eşleşme bulunmadı');
+  await expect(liste).not.toContainText('geçerli BTB yok');
+
+  await page.goto('/gtip/');
+  await page.locator('#tariff-date').fill('2026-12-10');
+  await page.locator('#tariff-search').fill('401519000019');
+  const btb = page.locator('#tariff-onlemler .onlem-satir').filter({ hasText: 'Bağlayıcı Tarife Bilgisi' });
+  await expect(btb).toContainText('1 emsal kayıt');
+  await page.locator('#tariff-date').fill('2026-12-11');
+  await expect(btb).toContainText('2 emsal kayıt');
+});

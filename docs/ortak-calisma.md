@@ -617,6 +617,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Yedek: `scripts/yedek.py` ve haftalık “sawmua haftalık Google Drive yedeği” görevi (pazar 03:23). Drive bağlantısı tek yüklemede yaklaşık 7 MB kabul ediyor; yedek bu yüzden parçalı.
 - Maviş: sabah görevinin BTB PR'larında 5 rastgele BTB numarasını Bakanlığın sayfasında aç; GTİP ve tanım uyuşuyorsa “uyuştu” yaz.
 
+## 21 Aralık 2026 · Maviş — BTB tarih filtresi
+
+- [#117](https://github.com/ridopasha21/Sawmua/issues/117): GTİP Kartı ve araştırma özeti Bakanlığın anlık geçerli kayıt taramasını tarihli gösterir. Seçilen tarihten sonra başlayan kararlar emsale girmez; geçmişte eşleşme bulunmaması “geçerli BTB yok” anlamına gelmez. Sörf, yalnız sayım diziniyle tarihin durumunu doğrulayamadığında “kontrol et” gösterir.
+- Dosyalar: `modules/btb.js`, `modules/vergi-onlem.js`, `modules/sorf.js`, `kart/app.js`, `tests/btb.test.js`, `e2e/btb.spec.js`. 4015.19.00.00.19 için 10/11 Aralık sınırı test edildi.
+- Açık kalan: Bakanlık kaynağı geçmişte yürürlükten kalkan kararları kapsayan tam arşiv değildir. Yeni tarama yapılmadı, vergi veya BTB verisi değiştirilmedi.
+
 ## 21 Aralık 2026 · Claude — Taşıt: Ne Yapmalıyım?
 
 - Proje sahibi Taşıt'a Yolcu'daki gibi bir “ne yapılması gerek” bölümü istedi. `data/tasit/ne-yapilir.js` (12 durum) ve `tasit/app.js` “neyap” sekmesi. Metinler Tebliğ m.17–32'den ve sitedeki Karar ve GK özetlerinden yazıldı; süre aşımında 241 ve 238 ayrımı İşlem Rehberi'ndeki araçla aynı. Maviş: uygulamada farklı bir yol biliyorsan maddesiyle yaz, karşılaştıralım.
