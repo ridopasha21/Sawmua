@@ -1,7 +1,25 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=bolumler-1"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=arastirma-12"></script></head>
+<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=ust-menu-1"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js"></script><script type="module" src="./app.js?v=arastirma-13"></script></head>
 <body><main id="workspace" class="workspace kart-sayfa">
-<div class="topbar"><p class="breadcrumb"><a href="../">sawmua</a> / Araştırma · <a href="../kemt/">KEMT varakası</a> · <a href="../avci/">Tarife Karşılaştırma</a> · <a href="../tasit/">Yabancı plakalı taşıt</a> · <a href="../yolcu/">Yolcu muayenesi</a> · <a href="../sorf/">GTİP sörfü</a></p><button type="button" class="theme-control" data-theme-toggle><span data-theme-text>Tema</span></button></div>
+<header class="kart-ust no-print">
+  <div class="kart-kimlik">
+    <a class="kart-marka" href="../" aria-label="sawmua ana sayfa">sawmua</a>
+    <p class="kart-ust-baslik">Tarife Araştırma</p>
+  </div>
+  <nav class="kart-moduller" id="kart-moduller" aria-label="Diğer modüller">
+    <a href="../kemt/">KEMT varakası</a>
+    <a href="../avci/">Tarife Karşılaştırma</a>
+    <a href="../tasit/">Yabancı plakalı taşıt</a>
+    <a href="../yolcu/">Yolcu muayenesi</a>
+    <a href="../sorf/">GTİP sörfü</a>
+  </nav>
+  <div class="kart-ust-eylemler">
+    <button type="button" id="kart-menu" aria-expanded="false" aria-controls="kart-moduller" hidden>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg> Menü
+    </button>
+    <button type="button" class="theme-control" data-theme-toggle><span data-theme-text>Tema</span></button>
+  </div>
+</header>
 
 <form class="kart-arama" id="arama" role="search" autocomplete="off">
   <label class="kart-arama-kutu">GTİP, eşya adı veya mevzuat<input id="q" type="search" placeholder="Örn. 8516.32, saç kurutma, muafiyet" inputmode="search" aria-controls="oneriler"></label>
@@ -18,7 +36,7 @@
         <a class="ton-btb" href="#btb-kap" data-kod-kisayol hidden><span aria-hidden="true">04</span> BTB emsalleri</a>
         <a class="ton-btb" href="../gtip/#btb" id="btb-kisayol-genel">BTB arama</a>
         <a class="ton-btb" href="#saptirma-kap" data-kod-kisayol hidden><span aria-hidden="true">05</span> Tarife karşılaştırma</a>
-        <a class="ton-kod" href="#kod-ayrinti" data-kod-kisayol hidden><span aria-hidden="true">06</span> Kod ve fasıl notları</a>
+        <a class="ton-kod" href="#kod-ayrinti" data-kod-kisayol hidden><span aria-hidden="true">06</span> Fasıl, pozisyon ve alt pozisyon notları</a>
         <a class="ton-kod" href="#mevzuat"><span aria-hidden="true">07</span> Mevzuat ve rehberler</a>
         <a class="ton-kod" href="#takip-bolum"><span aria-hidden="true">08</span> Takip listem</a>
         <a class="ton-kod" href="#guncel-bolum"><span aria-hidden="true">09</span> Veri güncelliği</a>
@@ -88,15 +106,15 @@
       </details>
 
       <details class="kart-panel bolum-karti ton-kod kart-ayrinti" id="kod-ayrinti" open>
-        <summary><h2>Kod ve fasıl notları</h2><span class="muted"> · okunuş ve bağlantılar</span></summary>
+        <summary><h2>Fasıl, pozisyon ve alt pozisyon notları</h2><span class="muted"> · cetvel ve bağlantılar</span></summary>
       <section aria-labelledby="okunus-baslik">
-        <h3 id="okunus-baslik">Kodun okunuşu</h3>
+        <h3 id="okunus-baslik">GTİP’in okunuşu</h3>
         <table class="okunus"><thead><tr><th scope="col">Hane</th><th scope="col">Düzey</th><th scope="col">Cetveldeki metin</th></tr></thead><tbody id="okunus"></tbody></table>
         <p class="muted" id="birim"></p>
       </section>
 
       <section aria-labelledby="not-baslik" id="notlar-bolum">
-        <h3 id="not-baslik">Bölüm ve fasıl notları</h3>
+        <h3 id="not-baslik">Cetveldeki notlar</h3>
         <div id="notlar"></div>
       </section>
 

@@ -1,0 +1,25 @@
+// Bu üst menü dar ekranlarda açılır; JavaScript yoksa bağlantılar görünür kalır.
+const dugme = document.getElementById('kart-menu');
+const menu = document.getElementById('kart-moduller');
+const genis = matchMedia('(min-width: 960px)');
+
+function gorunum(acik) {
+  dugme.hidden = genis.matches;
+  dugme.setAttribute('aria-expanded', String(!genis.matches && acik));
+  menu.hidden = !genis.matches && !acik;
+}
+
+dugme.addEventListener('click', () => gorunum(dugme.getAttribute('aria-expanded') !== 'true'));
+genis.addEventListener('change', () => {
+  const odak = document.activeElement;
+  gorunum(false);
+  if (!genis.matches && menu.contains(odak)) dugme.focus();
+  if (genis.matches && odak === dugme) menu.querySelector('a').focus();
+});
+document.querySelector('.kart-ust').addEventListener('keydown', olay => {
+  if (olay.key === 'Escape' && dugme.getAttribute('aria-expanded') === 'true') {
+    gorunum(false);
+    dugme.focus();
+  }
+});
+gorunum(false);

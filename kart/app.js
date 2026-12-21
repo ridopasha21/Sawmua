@@ -49,6 +49,17 @@ function notKutusu(baslik, liste) {
   return d;
 }
 
+// Yalnız cetvelde ayrı başlık olarak yazılan notları ayır; metinden GTİP eşleşmesi çıkarma.
+function fasilNotGruplari(fasil) {
+  const gruplar = [{ baslik: 'Fasıl ' + fasil.fasil + ' notları', satirlar: [] }];
+  for (const metin of fasil.notlar) {
+    const baslik = /^(alt pozisyon|ek|tali fas[ıi]l)\s+not(?:lar(?:ı)?|u)?\s*[.:]?$/iu.exec(metin.trim());
+    if (baslik) gruplar.push({ baslik: metin.trim().replace(/[.:]$/, ''), satirlar: [] });
+    else gruplar.at(-1).satirlar.push(metin);
+  }
+  return gruplar.filter(g => g.satirlar.length);
+}
+
 function vergiSatiri(tur, v) {
   const dt = el('dt', tur), dd = el('dd', '', 'vergi vergi-' + v.durum);
   const deger = v.durum === 'oran' ? v.metin : v.durum === 'uygulanmaz' ? 'Uygulanmaz' : v.durum === 'secim' ? 'Seçim gerekir' : v.durum === 'ozel' ? 'Özel hesap' : 'Kayıt yok';
@@ -125,7 +136,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
 
   const bolum = genel.bolumler.find(b => b.bolum === k.bolum?.no), notlar = [];
   if (bolum?.notlar?.length) notlar.push(notKutusu('Bölüm ' + bolum.bolum + ' notları', bolum.notlar));
-  if (fas?.notlar?.length) notlar.push(notKutusu('Fasıl ' + fas.fasil + ' notları', fas.notlar));
+  if (fas?.notlar?.length) notlar.push(...fasilNotGruplari(fas).map(g => notKutusu(g.baslik, g.satirlar)));
   $('notlar').replaceChildren(...(notlar.length ? notlar : [el('p', 'Bu bölüm ve fasıl için not yok.', 'muted')]));
   $('notlar-bolum').hidden = false;
 
