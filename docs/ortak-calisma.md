@@ -726,3 +726,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Sörf’te normal vadeli ithalat için pozitif oranı doğrulanan eşyalarda yalnız “KKDF” rozeti, diğerlerinde rozet yok. Rozetsiz oluş %0 kabul edilmez. Tarife Araştırma, hesaplar, Excel, filtre ve diğer rozetler değişmedi.
 - Kaynak ve kapsam: [KKDF Sörf notu](kkdf-sorf.md). 2015/7511 eki, korunan eski istisnalar ve WCO alt pozisyon değişiklikleri ayrı; doğrulanmamış 8/12 haneli kapsamda pozitif etiket yok. 4.695/15.768 kod, 2026 cetveli.
 - Dosyalar: `data/kkdf-vadeli.js`, `modules/{kkdf,sorf}.js`, `sorf/{index.html,app.js}`, `tests/kkdf.test.js`, `e2e/sorf.spec.js`, `docs/kkdf-sorf.md`. Açık: ulusal eşleştirmeler ve 19201 sayılı yazı ekinin sonraki doğrulaması; yayın onayı verilmedi.
+
+### 21.12.2026 · Maviş · Sörf KKDF filtresi
+
+- Kullanıcının ekranındaki “Yalnız şu önlemlerin hepsi olanlar” grubuna KKDF seçeneği eklendi. Yalnız KKDF rozeti olan sonuçlar geçer; olası eşleşmeler açık olsa da muaf veya doğrulanmamış satır gösterilmez. Diğer filtrelerle birlikte çalışır.
+- Dosyalar: `modules/sorf.js`, `sorf/{index.html,app.js}`, `tests/sorf.test.js`, `e2e/sorf.spec.js`. Kaynak verisi, oran hesabı, Excel sütunları ve rozetin kapsamı değişmedi.
+- Açık: [İnceleme PR’ı](https://github.com/ridopasha21/Sawmua/pulls?q=head%3Amavis%2Fsorf-kkdf-filtre) için yayın onayı.

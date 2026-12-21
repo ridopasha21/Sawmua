@@ -105,3 +105,16 @@ test('ihtisas: bitki koruma ürünleri (Tarım tebliği m.3/9, ÜG 2026/5 Ek-6/A
   assert.ok(iht.kurallar[0].onekler.length > 100);
   assert.ok(iht.kurallar[0].onekler.some(o => kod.startsWith(o)));
 });
+
+
+test('KKDF süzgeci, olası eşleşme açık olsa bile sadece KKDF rozetli satırları gösterir', () => {
+  const kodlar = ['851632000019', '850110910000', '853951000000'];
+  const s = fasilSatirlari(j('tarife/agac/85.json')).filter(r => kodlar.includes(r.gtip));
+  for (const r of s) r.ozet = satirOzeti(r.gtip, T, v);
+  assert.equal(s.length, 3);
+  assert.deepEqual(suz(s, { secili: ['kkdf'], olasiDahil: true }).map(r => r.gtip), [kodlar[0]]);
+  assert.deepEqual(suz(s, { secili: ['kkdf'], olasiDahil: false }).map(r => r.gtip), [kodlar[0]]);
+  assert.equal(suz(s, { secili: ['kkdf'], metin: '850110' }).length, 0);
+  assert.equal(suz(s, { secili: ['kkdf', 'damping'] }).length, 0);
+  assert.ok(!tablo(s)[0].includes('KKDF'));
+});
