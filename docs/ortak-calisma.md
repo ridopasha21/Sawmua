@@ -744,4 +744,4 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - AB'nin resmî 2023–2026 CSV arşivinden 21.12.2026 tarihinde geçerli 123.893 karar 3.270 HS6 altında dizinlendi. Sörf bağımsız AB EBTI filtresi ve rozeti kullanır. Kartta örnek kararın AB kodu, ülke, geçerlilik, açıklama/gerekçe alıntısı ve tam kaynağı var. Doğrulanmış fotoğraflar resmî sunucudan açılır; tüm kartlarda fotoğraf kapsamı doğrulanmadı.
 - Türkiye BTB, KKDF ve vergiler değişmedi. ABD CROSS: resmî arama bağlantısı var; doğrudan CROSS veri ve görsel akışı doğrulanmadı, yerel sonuç veya süzgeç olarak gösterilmez.
 - Dosyalar: `data/ebti/`, `scripts/import-ebti.py`, `modules/{ebti,btb-yurtdisi,sorf}.js`, `modules/btb-yurtdisi.css`, `sorf/`, `kart/`, `gtip/`, `tests/ebti.test.js`, `e2e/{sorf,btb-yurtdisi}.spec.js`, `docs/kullanici-istekleri.md`.
-- Açık: [Sörf AB emsal PR'ı](https://github.com/ridopasha21/Sawmua/pulls?q=is%3Apr+head%3Amavis%2Fsorf-ebti) yayın onayı; ABD resmî veri erişimi ve AB fotoğraf kapsamının büyütülmesi.
+- Açık: [PR #135](https://github.com/ridopasha21/Sawmua/pull/135) yayın onayı; ABD resmî veri erişimi ve AB fotoğraf kapsamının büyütülmesi.
