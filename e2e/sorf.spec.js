@@ -41,3 +41,29 @@ test('Sörf: cetvel çizgileri eşya adında, GTİP ve bağlantı değişmez', a
   await saat.locator('summary').click();
   await expect(saat.locator('.sorf-git')).toHaveAttribute('href', '../kart/?gtip=851713000011');
 });
+
+for (const ekran of [
+  { ad: 'mobil koyu', width: 390, height: 844, colorScheme: 'dark' },
+  { ad: 'masaüstü açık', width: 1200, height: 900, colorScheme: 'light' },
+]) {
+  test(`Sörf: GTİP her zaman eşya adının üstünde (${ekran.ad})`, async ({ page }) => {
+    await page.setViewportSize({ width: ekran.width, height: ekran.height });
+    await page.emulateMedia({ colorScheme: ekran.colorScheme });
+    await page.goto('/sorf/#8501');
+    for (const [gtip, ad] of [
+      ['8501.10.91.00.00', '- - - Üniversal alternatif akım/doğru akım (AC/DC) motorları'],
+      ['8501.20.00.90.00', '- - Diğerleri'],
+    ]) {
+      const satir = page.locator('.sorf-satir').filter({ has: page.getByText(gtip, { exact: true }) });
+      const kod = satir.locator('.sorf-kod');
+      const tanim = satir.locator('.sorf-tanim');
+      await expect(kod).toBeVisible();
+      await expect(tanim).toHaveText(ad);
+      const [k, t] = await Promise.all([kod.boundingBox(), tanim.boundingBox()]);
+      expect(t.y).toBeGreaterThanOrEqual(k.y + k.height);
+      expect(t.x).toBe(k.x);
+      await expect(satir.locator('.sorf-vergi')).toHaveCount(4);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(ekran.width);
+  });
+}
