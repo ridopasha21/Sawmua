@@ -1,5 +1,6 @@
 import { ebtiHs, ebtiPanel } from './ebti.js';
-// Yalnız resmî, herkese açık aramalara geçiş; yerel GTİP'in ulusal haneleri aktarılmaz.
+import { crossPanel } from './cross.js';
+// Resmî, herkese açık kararlar ve aramalar; yerel GTİP'in ulusal haneleri aktarılmaz.
 const KAYNAKLAR = [
   ['ab', 'AB · Bağlayıcı Tarife Bilgisi', 'Avrupa Komisyonu · EBTI',
     'https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp?Lang=en',
@@ -29,12 +30,13 @@ export function btbYurtdisiKur(host) {
   kodSatiri.append('Ortak HS öneki: ', hsMetni, kopyala, durum);
   const kartlar = el('div', '', 'btb-kaynaklar');
   const sonuc = el('div', '', 'ebti-sonuc');
+  const crossSonuc = el('div', '', 'cross-sonuc');
   for (const [id, ad, kurum, url, ipucu] of KAYNAKLAR) {
     const kutu = el('article', '', 'btb-dis-kaynak btb-dis-' + id);
     const link = el('a', id === 'ab' ? 'AB EBTI aramasını aç ↗' : 'ABD CROSS aramasını aç ↗', 'action');
     Object.assign(link, { href: url, target: '_blank', rel: 'noopener noreferrer' });
     kutu.append(el('h4', ad), el('p', kurum, 'muted'), el('p', ipucu), link);
-    if (id === 'ab') kutu.append(sonuc);
+    kutu.append(id === 'ab' ? sonuc : crossSonuc);
     kartlar.append(kutu);
   }
   host.replaceChildren(baslik, not, kodSatiri, kartlar);
@@ -54,6 +56,7 @@ export function btbYurtdisiKur(host) {
     if (secili === hs) return;
     durum.textContent = '';
     sonuc.replaceChildren(ebtiPanel(hs));
+    crossSonuc.replaceChildren(crossPanel(hs));
     secili = hs;
     hsMetni.textContent = hs;
     kodSatiri.hidden = !hs;

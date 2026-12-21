@@ -193,3 +193,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 21.12.2026: BTB bölümünde Türkiye kararlarının yanında AB ve ABD sınıflandırma kararlarına da ulaşılabilsin. Yabancı kararlar karşılaştırma içindir; Türkiye BTB kaydı olarak sunulmaz.
 
 - **21.12.2026 · Sörf ve yabancı kararlar:** “AB EBTI ve ABD CROSS için Türkiye BTB'ye benzer bir deneyim istiyorum. Sörf'ü de düzenle; karar açıklamaları ve fotoğrafları uygulamada görünsün.” Yorum: HS6 bazında yabancı emsal, Türkiye BTB'den ayrıdır. AB arşiv filtresi ve kaynak kartı uygulanır; ABD'de doğrulanmış erişim olmadan hazır sonuç gösterilmez.
+
+- **21.12.2026 · ABD CROSS:** Sörf'te filtre ve rozet, BTB bölümünde gerçek karar, eşya açıklaması, gerekçe ve varsa doğrulanmış görsel. İlk adım: beş resmî karar, yerel HS6 dizini ve kaynak bağlantıları. Tam otomatik arşiv ve kamuya açık görseller doğrulanmadı. Vergi/GTİP tayini bu emsal seçkisinden yapılmaz.

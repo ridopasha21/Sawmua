@@ -44,7 +44,19 @@ test('BTB arama: mobilde AB ve ABD erişilebilir, HS öneki seçime göre deği�
 test('Araştırma: ortak HS6 AB karar kartını açar; ABD ayrı kaynak', async ({ page }) => {
   await page.goto('/kart/?gtip=851632000019#btb-kap');
   const panel = page.locator('#btb-yurtdisi');
-  await panel.locator('.ebti-emsaller summary').click();
+  await panel.locator('.btb-dis-ab .ebti-emsaller summary').click();
   await expect(panel.getByText('PLBTIWIT-2024-000173 · PL')).toBeVisible();
   await expect(panel.getByRole('link', { name: /ABD CROSS aramasını aç/ })).toBeVisible();
+});
+
+test('Araştırma ve BTB arama gerçek ABD kararını ortak HS6 ile gösterir', async ({ page }) => {
+  for (const url of ['/kart/?gtip=851632000019#btb-kap', '/gtip/#btb']) {
+    await page.goto(url);
+    if (url.startsWith('/gtip')) await page.locator('#tariff-search').fill('8516.32.00.00.19');
+    const panel = page.locator('#btb-yurtdisi .cross-emsaller');
+    await expect(page.locator('#btb-yurtdisi code')).toHaveText('851632');
+    await panel.locator('summary').click();
+    await expect(panel.locator('h5')).toHaveText('H157778');
+    await expect(panel.getByRole('link', { name: /Resmî kararın tam metni/ })).toHaveAttribute('target', '_blank');
+  }
 });

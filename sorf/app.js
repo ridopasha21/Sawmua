@@ -1,6 +1,7 @@
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
-import { veriYukle, satirOzeti, fasilSatirlari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=ab-ebti';
-import { ebtiEsle, ebtiPanel, CROSS_PORTAL } from '../modules/ebti.js';
+import { veriYukle, satirOzeti, fasilSatirlari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=abd-cross';
+import { ebtiEsle, ebtiPanel } from '../modules/ebti.js';
+import { crossEsle, crossPanel } from '../modules/cross.js';
 import { xlsxYaz } from '../modules/xlsx-mini.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
@@ -34,7 +35,7 @@ for (const o of SUZGEC_ONLEMLERI) {
   l.append(c, ' ' + o.kisa); l.title = o.ad; $('onlem-secim').append(l);
 }
 const secim = () => ({
-  secili: [...document.querySelectorAll('#onlem-secim input:checked, #ebti-suz:checked:not(:disabled)')].map(x => x.value),
+  secili: [...document.querySelectorAll('#onlem-secim input:checked, #ebti-suz:checked:not(:disabled), #cross-suz:checked:not(:disabled)')].map(x => x.value),
   metin: $('ara').value,
   olasiDahil: $('olasi').checked,
   vergi: $('vergi-suz').value ? { tur: $('vergi-suz').value.split(':')[0], durum: $('vergi-suz').value.split(':')[1] } : null,
@@ -92,6 +93,7 @@ async function hepsiAc() {
   if (!s.metin.trim() && !s.secili.length && !s.vergi) {
     durum.satirlar = []; $('durum').textContent = 'Tüm cetvelde ' + durum.tumu.length.toLocaleString('tr-TR') + ' GTİP var. Bir kod öneki, eşya adı ya da önlem seç.'; $('sayfa-ust').replaceChildren(); $('sayfa-alt').replaceChildren(); return;
   }
+  if (s.secili.includes('cross')) adaylar = adaylar.filter(r => crossEsle(veri.cross, r.gtip).length > 0);
   if (s.secili.includes('ebti')) adaylar = adaylar.filter(r => ebtiEsle(veri.ebti, r.gtip)?.adet > 0);
   const tamam = await ozetle(adaylar, is, n => { $('durum').textContent = 'Tüm cetvel: ' + n.toLocaleString('tr-TR') + ' / ' + adaylar.length.toLocaleString('tr-TR') + ' satır hesaplandı…'; });
   if (!tamam) return;
@@ -154,6 +156,10 @@ function satirCiz(r) {
     const c = el('span', 'AB EBTI', 'sorf-rozet r-var sorf-ebti-rozet');
     c.title = 'Ortak HS6: ' + r.ozet.ebti.adet + ' AB kararı'; rozet.append(c);
   }
+  if (r.ozet.cross > 0) {
+    const c = el('span', 'ABD CROSS', 'sorf-rozet r-var sorf-cross-rozet');
+    c.title = 'Ortak HS6: ' + r.ozet.cross + ' doğrulanmış ABD kararı'; rozet.append(c);
+  }
   ozet.append(bas, yol, vergi, rozet); d.append(ozet);
   d.addEventListener('toggle', () => { if (d.open && !d.dataset.dolu) { d.dataset.dolu = '1'; d.append(ayrinti(r)); } });
   return d;
@@ -172,9 +178,7 @@ function ayrinti(r) {
     ul.append(li);
   }
   if (!ul.children.length) ul.append(el('li', 'Diğer vergi ve önlem listelerinde kayıt yok.'));
-  k.append(ul, ebtiPanel(r.gtip, veri.ebti));
-  const cross = Object.assign(el('a', 'ABD CROSS resmî araması ↗'), { href: CROSS_PORTAL, target: '_blank', rel: 'noopener noreferrer' });
-  k.append(el('p', 'ABD araması için ortak HS6: ' + r.gtip.slice(0, 6), 'muted'), cross);
+  k.append(ul, ebtiPanel(r.gtip, veri.ebti), crossPanel(r.gtip, veri.cross));
   return k;
 }
 
@@ -203,7 +207,7 @@ $('ara').addEventListener('input', () => {
   pozisyonEsle(); yenile();
 });
 $('pozisyon').addEventListener('change', () => { $('ara').value = $('pozisyon').value ? pozKod($('pozisyon').value) : ''; durum.sayfa = 0; ciz(); adresYaz(); });
-for (const id of ['olasi', 'vergi-suz', 'ebti-suz']) $(id).addEventListener('change', yenile);
+for (const id of ['olasi', 'vergi-suz', 'ebti-suz', 'cross-suz']) $(id).addEventListener('change', yenile);
 $('onlem-secim').addEventListener('change', yenile);
 $('kapsam').addEventListener('change', () => $('kapsam').value === 'hepsi' ? hepsiAc() : fasilAc(durum.fasil));
 $('fasil').addEventListener('change', () => fasilAc($('fasil').value));
@@ -239,6 +243,8 @@ function tazelikCiz() {
   const uyari = kapsamUyarisi(tarih); if (uyari) $('durum').before(el('p', uyari, 'warning'));
   [veri, genel] = await Promise.all([veriYukle(), fetch(new URL('../data/tarife/genel.json', import.meta.url)).then(r => r.json())]);
   for (const f of fasillar()) $('fasil').append(Object.assign(el('option', f.no + ' · ' + f.baslik), { value: f.no }));
+  $('cross-suz').disabled = !veri.cross;
+  $('cross-durum').textContent = veri.cross ? veri.cross.adet + ' doğrulanmış karar · seçki, tam arşiv değil' : 'ABD karar seçkisi yüklenemedi; süzgeç kullanılamıyor.';
   $('ebti-suz').disabled = !veri.ebti;
   $('ebti-durum').textContent = veri.ebti ? 'Ortak HS6’ya göre · arşiv: ' + trTarih(veri.ebti.meta.tarih) : 'AB arşivi yüklenemedi; süzgeç kullanılamıyor.';
   tazelikCiz();

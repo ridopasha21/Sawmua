@@ -1,5 +1,5 @@
 import { transferCode } from '../modules/research-handoff.js';
-import { btbYurtdisiKur } from '../modules/btb-yurtdisi.js?v=ebti';
+import { btbYurtdisiKur } from '../modules/btb-yurtdisi.js?v=cross';
 
 const $=id=>document.getElementById(id);
 const gtip=$('tariff-search'), date=$('tariff-date'), name=$('name-search'), transfer=$('tariff-transfer');
