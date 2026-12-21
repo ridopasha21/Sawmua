@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 21.12.2026 · Yolcu: 5607 adımı ve Ek-9 dışı eşya
+- “Hangi İşlemi Yapmalıyım?” karar ağacında her sonuçta “5607 sayılı Kanun uygulanır mı?” adımı ve gerekçesi yazılıyor (m.6/4, m.3/1, m.3/7; kırmızı hatta gizleme veya sahte belge varsa m.3/2). Tütün ve alkolde m.3/10 artırımı, m.3/22 teşebbüs ve m.3/23 değer uyarıları.
+- Yolcu alanlarına “Gizleme ya da sahte veya yanıltıcı belge var mı?” sorusu eklendi.
+- **Hata düzeltmesi:** Ek-9 dışı eşya girildiğinde Avro kuru yazılmadıysa muafiyet bölümünde “Eşya girilmedi” görünüyordu. Artık eşya listeleniyor ve eksik bilgi yazılıyor. Kıymet TL ya da Avro olarak girilebiliyor; hepsi Avro ise kur gerekmeden 430/150 Avro sınırıyla hesaplanıyor.
+
 ## 21.12.2026 · Bağlayıcı Tarife Bilgileri (BTB)
 - Ticaret Bakanlığının “Bağlayıcı Tarife Bilgisi Geçerli Kayıtlar” listesindeki bütün BTB'ler işlendi: BTB no, GTİP, geçerlilik başlangıcı, eşyanın tanımı ve sınıflandırmanın gerekçesi (`scripts/import-btb.py` → `data/btb/`).
 - **Araştırma:** “Bağlayıcı Tarife Bilgileri” bölümünde bu koda verilen BTB'ler ve aynı alt pozisyondaki diğer kodlara verilenler listelenir. “Görseli göster” düğmesi görseli Bakanlığın kendi adresinden yükler; görsel siteye kopyalanmaz ve saklanmaz.

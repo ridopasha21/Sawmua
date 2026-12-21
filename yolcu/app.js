@@ -62,6 +62,7 @@ const bool = v => v === '' ? null : v === '1';
 const YOLCU = [
   ['hat', 'Yolcu hangi hattan geçti?', [['', 'Bilinmiyor'], ['yesil', 'Yeşil hat (beyana tabi eşyam yok)'], ['kirmizi', 'Kırmızı hat (doğrudan beyan)'], ['hatsiz', 'Hat sistemi yok, beyansız geçti']]],
   ['beyanDogru', 'Kırmızı hatta beyan doğru mu?', B],
+  ['aldatici', 'Gizleme ya da sahte veya yanıltıcı belge var mı?', B],
   ['yas', 'Yolcunun yaşı', 'sayi'],
   ['yon', 'Giriş mi, çıkış mı?', [['giris', 'Türkiye’ye giriş'], ['cikis', 'Türkiye’den çıkış']]],
   ['ulasim', 'Ulaşım şekli', [['hava', 'Hava'], ['kara', 'Kara'], ['deniz', 'Deniz'], ['demiryolu', 'Demiryolu']]],
@@ -89,7 +90,8 @@ function esyaSatir() {
     <label>Eşya<select name="tur">${ESYA_SECIM.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></label>
     <label>Tanım (marka, model)<input name="ad" maxlength="80"></label>
     <label>Miktar <span class="birim"></span><input name="miktar" inputmode="decimal"></label>
-    <label>Kıymet (TL, toplam)<input name="kiymet" inputmode="decimal"></label>
+    <label>Kıymet (toplam)<input name="kiymet" inputmode="decimal"></label>
+    <label>Para birimi<select name="pb"><option value="TL">TL</option><option value="Avro">Avro</option></select></label>
     <label>Durumu<select name="yeni"><option value="">Bilinmiyor</option><option value="1">Yeni</option><option value="0">Kullanılmış</option></select></label>
     <label>Kime ait?<select name="sahip"><option value="yolcu">Yolcunun kendisi</option><option value="baska">Başkasına ait</option></select></label>
     <label>İthal yasağı veya izin<select name="yasak"><option value="">Yok veya bilinmiyor</option><option value="kanun">Kanunla yasak</option><option value="idari">İdari işlemle yasak</option><option value="izin">İzne veya belgeye tabi</option></select></label>
@@ -109,8 +111,8 @@ $('#islem-form').addEventListener('submit', e => { e.preventDefault(); try { isl
 function islemDegerlendir() {
   const f = $('#islem-form'), y = k => oku(f, k);
   const yolcu = { hat: y('hat') || null, beyanDogru: bool(y('beyanDogru')), yas: y('yas') ? Number(y('yas')) : null, transit: y('transit') === '1',
-    ulke: y('ulke'), karaAsim: bool(y('karaAsim')), telefon: bool(y('telefonHakki')), kur: y('kur') };
-  const esyalar = [...document.querySelectorAll('.esya')].map(d => ({ tur: oku(d, 'tur'), ad: oku(d, 'ad'), miktar: oku(d, 'miktar'), kiymet: oku(d, 'kiymet'),
+    ulke: y('ulke'), karaAsim: bool(y('karaAsim')), telefon: bool(y('telefonHakki')), kur: y('kur'), aldatici: bool(y('aldatici')) };
+  const esyalar = [...document.querySelectorAll('.esya')].map(d => ({ tur: oku(d, 'tur'), ad: oku(d, 'ad'), miktar: oku(d, 'miktar'), kiymet: oku(d, 'kiymet'), pb: oku(d, 'pb') || 'TL',
     yeni: bool(oku(d, 'yeni')), sahip: oku(d, 'sahip'), yasak: oku(d, 'yasak') || null, gtip: oku(d, 'gtip').replace(/\D/g, '') })).filter(x => x.tur || x.ad);
   const satirlar = [], eksik = [];
   let ek9Fazla = false, kapsamDisi = false, kapsamBilinmiyor = false;
@@ -125,10 +127,17 @@ function islemDegerlendir() {
   const digerleri = esyalar.filter(x => x.tur.startsWith('grup:') || !x.tur);
   let hediye = null;
   if (digerleri.length) {
-    if (!yolcu.kur || digerleri.some(x => !x.kiymet)) { kapsamBilinmiyor = true; eksik.push('Ek-9 dışı eşyada muafiyet hesabı için her eşyanın kıymeti (TL) ve Avro kuru gerekli.'); }
+    // Kıymet TL veya Avro girilebilir. Hepsi Avro ve kur yoksa hesap Avro üzerinden yapılır (vergi de Avro karşılığı gösterilir).
+    const hepsiAvro = digerleri.every(x => x.pb === 'Avro'), tlVar = digerleri.some(x => x.pb !== 'Avro');
+    const kurYok = !yolcu.kur;
+    if (digerleri.some(x => !x.kiymet)) { kapsamBilinmiyor = true; eksik.push('Ek-9 dışı eşyada muafiyet hesabı için her eşyanın kıymeti gerekli (TL ya da Avro).'); }
+    else if (kurYok && tlVar) { kapsamBilinmiyor = true; eksik.push('TL girilen kıymeti Avro sınırıyla (430/150 Avro) karşılaştırmak için Avro kuru gerekli. Kur bilinmiyorsa kıymeti Avro olarak gir.'); }
     else {
       const ab = AB.includes(yolcu.ulke);
-      hediye = hediyelikHesap(digerleri.map(x => ({ ad: x.ad || GRUPLAR.find(g => 'grup:' + g.id === x.tur)?.ad || 'Eşya', kiymetTl: x.kiymet, abDogrudan: ab, otv4: x.gtip.length === 12 && otvKarari(x.gtip)?.liste === 'otv4' })), yolcu, yolcu.kur);
+      const avroModu = hepsiAvro && kurYok;
+      const tutar = x => avroModu || x.pb !== 'Avro' ? x.kiymet : String(Number(String(x.kiymet).replace(',', '.')) * Number(String(yolcu.kur).replace(',', '.')));
+      hediye = hediyelikHesap(digerleri.map(x => ({ ad: x.ad || GRUPLAR.find(g => 'grup:' + g.id === x.tur)?.ad || 'Eşya', kiymetTl: tutar(x), abDogrudan: ab, otv4: x.gtip.length === 12 && otvKarari(x.gtip)?.liste === 'otv4' })), yolcu, avroModu ? '1' : yolcu.kur);
+      if (hediye) hediye.birim = avroModu ? 'Avro' : 'TL';
       if (hediye.uygulanmaz || hediye.asim || hediye.ithalat?.length) kapsamDisi = true;
       if (!yolcu.ulke) eksik.push('Geldiği ülke seçilmedi: tek ve maktu vergi oranı (AB %30, diğer %60) buna bağlı.');
     }
@@ -141,7 +150,7 @@ function islemDegerlendir() {
     baskasininEsyasi: esyalar.some(x => x.sahip === 'baska'), yuksekKiymet: Boolean(hediye?.ithalat?.length) });
   const yasakSira = ['kanun', 'idari', 'izin']; const yasak = yasakSira.find(k => esyalar.some(x => x.yasak === k)) ?? null;
   const karar = islemKarari({ hat: yolcu.hat, beyanDogru: yolcu.beyanDogru, kapsam: kapsamBilinmiyor && !kapsamDisi ? null : kapsamDisi ? 'disinda' : esyalar.length ? 'icinde' : null,
-    ticari: ticari.sonuc, yasak, ek9Fazla, kiymetAsim: Boolean(hediye?.asim || hediye?.ithalat?.length), kiymet1500: Boolean(hediye?.ithalat?.length) });
+    ticari: ticari.sonuc, yasak, ek9Fazla, aldatici: yolcu.aldatici, tutunAlkol: esyalar.some(x => /^ek9:(sigara|sigarillo|puro|kiyilmis|pipo|alkol)/.test(x.tur)), kiymetAsim: Boolean(hediye?.asim || hediye?.ithalat?.length), kiymet1500: Boolean(hediye?.ithalat?.length) });
   const terk = terkRehberi({ hat: yolcu.hat === 'hatsiz' ? 'yesil' : yolcu.hat, ticari: ticari.sonuc });
   sonRapor = { yolcu, esyalar, satirlar, hediye, ticari, karar, eksik, terk };
   islemCiz(sonRapor);
@@ -149,7 +158,9 @@ function islemDegerlendir() {
 function islemCiz(r) {
   const { karar, ticari, hediye, satirlar, eksik } = r;
   const muafiyetHtml = (satirlar.length ? `<ul>${satirlar.map(x => `<li><strong>${esc(x.etiket)}</strong>${x.ad ? ' (' + esc(x.ad) + ')' : ''}: ${esc(x.sonuc.metin)}</li>`).join('')}</ul>` : '')
-    + (hediye ? (hediye.uygulanmaz ? `<p>${esc(hediye.metin)}</p>` : `<p>${esc(hediye.metin)} Toplam ${para(hediye.toplamTl)}; sınır ${hediye.sinirAvro} Avro = ${para(hediye.sinirTl)}.${hediye.asim ? ' Tek ve maktu vergi matrahı ' + para(hediye.matrah) + ', vergi <strong>' + para(hediye.vergi) + '</strong>.' : ''}</p>${hediye.notlar.map(n => `<p class="muted">${esc(n)}</p>`).join('')}`) : '');
+    + (hediye ? (hediye.uygulanmaz ? `<p>${esc(hediye.metin)}</p>` : (() => { const pr = hediye.birim === 'Avro' ? v => para(v).replace(' TL', ' Avro') : para;
+      return `<p>${esc(hediye.metin)} Toplam ${pr(hediye.toplamTl)}; sınır ${hediye.sinirAvro} Avro${hediye.birim === 'Avro' ? '' : ' = ' + para(hediye.sinirTl)}.${hediye.asim ? ' Tek ve maktu vergi matrahı ' + pr(hediye.matrah) + ', vergi <strong>' + pr(hediye.vergi) + '</strong>' + (hediye.birim === 'Avro' ? ' (Avro karşılığı; TL tutarı için tahakkuk günündeki kur gerekir)' : '') + '.' : ''}</p>${hediye.notlar.map(n => `<p class="muted">${esc(n)}</p>`).join('')}`; })()) : '')
+    + (!hediye && r.esyalar.some(x => x.tur.startsWith('grup:') || !x.tur) ? `<ul>${r.esyalar.filter(x => x.tur.startsWith('grup:') || !x.tur).map(x => `<li><strong>${esc(GRUPLAR.find(g => 'grup:' + g.id === x.tur)?.ad || 'Eşya')}</strong>${x.ad ? ' (' + esc(x.ad) + ')' : ''}: Ek-9 dışı eşya; 430 Avro (18 yaş altı 150 Avro) hediyelik eşya sınırıyla değerlendirilir. Hesap için eksik bilgiye bak.</li>`).join('')}</ul>` : '');
   $('#islem-sonuc').innerHTML = `<article class="panel sonuc-kutu s-${karar.adli ? 'uygun-degil' : karar.secenekler.some(s => s.kod === 'inceleme') ? 'eksik' : karar.secenekler.length > 1 ? 'istisna' : 'uygun'}" tabindex="-1">
     <p class="sonuc-baslik">Gündeme gelen işlem${karar.secenekler.length > 1 ? 'ler' : ''}</p>
     <ol class="secenekler">${karar.secenekler.map(s => `<li><strong>${esc(s.ad)}</strong><p>${esc(s.neden)}</p>${s.sonraki ? `<p class="muted">Sonraki aşama: ${esc(s.sonraki)}</p>` : ''}<p class="iliski"><span>Dayanak:</span> ${refler(s.dayanak)}</p></li>`).join('')}</ol>

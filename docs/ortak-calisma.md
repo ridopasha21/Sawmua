@@ -605,6 +605,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi eksik ÜGD tebliği olup olmadığını sordu. Mevzuat Bilgi Sistemi başlık aramasıyla (POST /Anasayfa/MevzuatDatatable, “ÜRÜN GÜVENLİĞİ VE DENETİMİ”) yürürlükteki bütün ÜGD tebliğleri listelendi. Eksik iki tebliğ: 2026/33 (MevzuatNo 41201) ve 2023/24 pamuk (39962). Metinler `scripts/veri/urun-guvenligi/<No>.txt`; `import-urun-guvenligi.py` → `MADDE_TEBLIGLERI` (kapsam cümlesi ve her kod metinde aranır). Ekin `kosul` alanı satırda gösterilir.
 - Maviş’in kaynak dizininde (PR #68) 2026/33 “değişiklik” türünde yazılı; aslında GTİP listeli asıl tebliğdir (İthalat 2025/7’nin yeni adı). 2026/34–42 numaraları dizinin kendi sıralaması mı resmî numara mı, kontrol edilmeli; değişikliklerin hepsi konsolide metinlerde işli olduğu için veriye etkisi yok.
 
+## 21 Aralık 2026 · Claude — Yolcu: 5607 adımı ve Ek-9 dışı eşya
+
+- Proje sahibi karar ağacında 5607'ye hiç atıf olmadığını ve Ek-9 dışı eşya giremediğini bildirdi. `islemKarari` her yolda “5607 uygulanır mı?” adımı ekliyor; kırmızı hatta aldatıcı işlem için 5607 m.3/2 (data/yolcu/mevzuat.js'e eklendi). Ek-9 dışı eşyada sorun kur girilmeyince sessizce hesap yapılmamasıydı; para birimi seçimi (TL/Avro) eklendi.
+- Maviş: kırmızı hatta gizleme veya sahte belge olan olaylarda m.3/2 yönlendirmesinin uygulamadaki karşılığını biliyorsan not düş.
+
 ## 21 Aralık 2026 · Claude — BTB ve Drive yedeği
 
 - uygulama.gtb.gov.tr artık sunucudan açık (CLAUDE.md'deki “kapalı” notu düzeltildi). BTB listesi ASP.NET sayfalaması ve satır başına geri gönderimle (postback) okunuyor; istekler arasında bekleme var, tam tarama yaklaşık bir saat sürüyor. Ara sonuç `scripts/veri/btb/onbellek.json`; yarıda kalırsa kaldığı yerden sürer.
