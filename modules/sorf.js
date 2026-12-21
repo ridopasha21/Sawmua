@@ -32,6 +32,13 @@ export const ONLEMLER = Object.freeze([
   { id: 'nihai', kisa: 'Nihai kul.', ad: 'Nihai kullanım (VI, VII)' },
 ]);
 
+// KKDF filtre olarak var; işlem rozeti ve Excel sütunları kendi kapsamını korur.
+export const SUZGEC_ONLEMLERI = Object.freeze([
+  ...ONLEMLER.slice(0, 2),
+  { id: 'kkdf', kisa: 'KKDF', ad: 'Genel vadeli ithalatta KKDF rozeti olanlar' },
+  ...ONLEMLER.slice(2),
+]);
+
 /** Sörf için gereken bütün listeler; biri yüklenemezse o sütun “yüklenemedi” der (null). */
 export async function veriYukle() {
   const al = p => p.catch(() => null);
@@ -108,7 +115,11 @@ export function suz(satirlar, { secili = [], metin = '', olasiDahil = true, verg
     if (kodMu && !r.gtip.startsWith(rakam)) return false;
     if (sozler.length) { const t = katla(r.tanim + ' ' + r.yol.join(' ')); if (!sozler.every(w => t.includes(w))) return false; }
     if (vergi && r.ozet.vergi[vergi.tur].durum !== vergi.durum) return false;
-    return secili.every(id => { const d = r.ozet.onlem[id]?.durum; return d === 'var' || (olasiDahil && d === 'olasi'); });
+    return secili.every(id => {
+      if (id === 'kkdf') return Boolean(r.ozet.kkdfRozet);
+      const d = r.ozet.onlem[id]?.durum;
+      return d === 'var' || (olasiDahil && d === 'olasi');
+    });
   });
 }
 

@@ -1,5 +1,5 @@
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
-import { veriYukle, satirOzeti, fasilSatirlari, suz, tablo, noktali, ONLEMLER, VERGILER, DURUM_YAZI } from '../modules/sorf.js';
+import { veriYukle, satirOzeti, fasilSatirlari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=kkdf-filtre';
 import { xlsxYaz } from '../modules/xlsx-mini.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
@@ -28,7 +28,7 @@ const agacOnbellek = new Map();
 const agacYukle = f => agacOnbellek.get(f) ?? agacOnbellek.set(f, fetch(new URL(`../data/tarife/agac/${f}.json`, import.meta.url)).then(r => { if (!r.ok) throw new Error(f); return r.json(); })).get(f);
 
 // ---- Süzgeç denetimleri
-for (const o of ONLEMLER) {
+for (const o of SUZGEC_ONLEMLERI) {
   const l = el('label', '', 'sorf-cip'); const c = Object.assign(el('input'), { type: 'checkbox', value: o.id });
   l.append(c, ' ' + o.kisa); l.title = o.ad; $('onlem-secim').append(l);
 }

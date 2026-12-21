@@ -71,7 +71,10 @@ for (const ekran of [
 test('Sörf: masaüstünde Araştırma yeni sekmede, arama ve kart açık kalır', async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 900 });
   await page.goto('/sorf/#8501');
+  await expect(page.locator('#fasil')).toHaveValue('85');
+  await expect(page.locator('#durum')).toHaveText(/Fasıl 85.*GTİP/);
   await page.locator('#ara').fill('850110910000');
+  await expect(page).toHaveURL(/#850110910000$/);
   const satir = page.locator('.sorf-satir').filter({ has: page.getByText('8501.10.91.00.00', { exact: true }) });
   await satir.locator('summary').click();
   const baglanti = satir.locator('.sorf-git');
@@ -102,6 +105,7 @@ test.describe('Sörf dokunmatik mobil', () => {
 });
 
 test('Sörf: pozitif KKDF aynı rozet grubunda, muaf motor ve belirsiz kodda yok', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-21T09:00:00Z'));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/sorf/#851632');
   const ara = page.locator('#ara');
@@ -117,4 +121,27 @@ test('Sörf: pozitif KKDF aynı rozet grubunda, muaf motor ve belirsiz kodda yok
     await expect(s).toBeVisible();
     await expect(s.locator('.sorf-rozet').filter({ hasText: /^KKDF$/ })).toHaveCount(0);
   }
+});
+
+
+test('Sörf mobil: KKDF filtresi yalnız rozetli satırları gösterir ve seçim kaldırılabilir', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-21T09:00:00Z'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/sorf/#85');
+  const filtre = page.getByRole('checkbox', { name: 'KKDF', exact: true });
+  const ara = page.locator('#ara');
+  const kart = kod => page.locator('.sorf-satir').filter({ has: page.getByText(kod, { exact: true }) });
+  await expect(filtre).toBeVisible();
+  await expect(page.locator('#fasil')).toHaveValue('85');
+  await expect(page.locator('#durum')).toHaveText(/Fasıl 85.*GTİP/);
+  await ara.fill('850110910000');
+  await expect(kart('8501.10.91.00.00')).toBeVisible();
+  await filtre.check();
+  await expect(page.getByText('Süzgece uyan GTİP yok.')).toBeVisible();
+  await ara.fill('851632000019');
+  await expect(kart('8516.32.00.00.19').locator('.sorf-rozet').filter({ hasText: /^KKDF$/ })).toBeVisible();
+  await ara.fill('853951000000');
+  await expect(page.getByText('Süzgece uyan GTİP yok.')).toBeVisible();
+  await filtre.uncheck();
+  await expect(kart('8539.51.00.00.00')).toBeVisible();
 });
