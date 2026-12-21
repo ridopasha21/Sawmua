@@ -10,3 +10,10 @@
 .btb-dis-kaynak .action{margin-top:.35rem}
 .btb-hs-satir:not([hidden]){display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .btb-hs-satir code{user-select:all;font-size:1rem;font-weight:700}
+.ebti-emsaller{margin-top:.65rem;padding:.6rem;border:1px solid var(--line);border-radius:.6rem}
+.ebti-emsaller>summary{cursor:pointer;font-weight:700;display:list-item}
+.ebti-icerik{padding-top:.4rem;overflow-wrap:anywhere}
+.ebti-icerik .ebti-karar{margin:.5rem 0;padding:.65rem}
+.ebti-karar h5{margin:0;font-size:1rem}
+.ebti-fotolar{display:flex;flex-wrap:wrap;gap:.6rem;margin:.5rem 0}
+.ebti-fotolar img{display:block;width:100px;height:100px;object-fit:contain;background:white;border-radius:.35rem}

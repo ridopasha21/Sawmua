@@ -1,3 +1,4 @@
+import { ebtiHs, ebtiPanel } from './ebti.js';
 // Yalnız resmî, herkese açık aramalara geçiş; yerel GTİP'in ulusal haneleri aktarılmaz.
 const KAYNAKLAR = [
   ['ab', 'AB · Bağlayıcı Tarife Bilgisi', 'Avrupa Komisyonu · EBTI',
@@ -8,10 +9,7 @@ const KAYNAKLAR = [
     'HS öneki, İngilizce eşya adı veya karar numarasıyla ara. Kararın değiştirilip kaldırılmadığını kontrol et.'],
 ];
 
-export function btbHsOneki(gtip) {
-  const kod = String(gtip ?? '').replace(/[.\s]/g, '');
-  return /^(?:\d{6}|\d{8}|\d{10}|\d{12})$/.test(kod) ? kod.slice(0, 6) : '';
-}
+export const btbHsOneki = ebtiHs;
 
 export function btbYurtdisiKur(host) {
   const el = (tag, text, cls) => {
@@ -30,15 +28,17 @@ export function btbYurtdisiKur(host) {
   durum.setAttribute('role', 'status');
   kodSatiri.append('Ortak HS öneki: ', hsMetni, kopyala, durum);
   const kartlar = el('div', '', 'btb-kaynaklar');
+  const sonuc = el('div', '', 'ebti-sonuc');
   for (const [id, ad, kurum, url, ipucu] of KAYNAKLAR) {
     const kutu = el('article', '', 'btb-dis-kaynak btb-dis-' + id);
     const link = el('a', id === 'ab' ? 'AB EBTI aramasını aç ↗' : 'ABD CROSS aramasını aç ↗', 'action');
     Object.assign(link, { href: url, target: '_blank', rel: 'noopener noreferrer' });
     kutu.append(el('h4', ad), el('p', kurum, 'muted'), el('p', ipucu), link);
+    if (id === 'ab') kutu.append(sonuc);
     kartlar.append(kutu);
   }
   host.replaceChildren(baslik, not, kodSatiri, kartlar);
-  let secili = '';
+  let secili = null;
   kopyala.addEventListener('click', async () => {
     const hs = secili;
     if (!hs) return;
@@ -51,7 +51,9 @@ export function btbYurtdisiKur(host) {
   });
   const guncelle = gtip => {
     const hs = btbHsOneki(gtip);
-    if (secili !== hs) durum.textContent = '';
+    if (secili === hs) return;
+    durum.textContent = '';
+    sonuc.replaceChildren(ebtiPanel(hs));
     secili = hs;
     hsMetni.textContent = hs;
     kodSatiri.hidden = !hs;

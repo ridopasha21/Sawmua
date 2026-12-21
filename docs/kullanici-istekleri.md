@@ -191,3 +191,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 21.12.2026: Ana sayfada resmî kaynaklara bağlı bir Gümrük Gündemi olsun. Haber başlığının yanında neyin değiştiği, kim veya hangi eşyanın etkilendiği, yürürlük tarihi ve işlemde yapılacak kontrol görünsün; ileri tarihli düzenlemeler ayrı dursun.
 - 21.12.2026: Tarife Araştırma’dan seçili GTİP için iki tarih arasındaki doğrulanmış vergi, belge ve önlem değişikliklerine ve işlem türüne göre muayene kontrol listesine geçilebilsin. Veri eksikliği sıfır, önlem yok veya muafiyet olarak yorumlanmasın.
 - 21.12.2026: BTB bölümünde Türkiye kararlarının yanında AB ve ABD sınıflandırma kararlarına da ulaşılabilsin. Yabancı kararlar karşılaştırma içindir; Türkiye BTB kaydı olarak sunulmaz.
+
+- **21.12.2026 · Sörf ve yabancı kararlar:** “AB EBTI ve ABD CROSS için Türkiye BTB'ye benzer bir deneyim istiyorum. Sörf'ü de düzenle; karar açıklamaları ve fotoğrafları uygulamada görünsün.” Yorum: HS6 bazında yabancı emsal, Türkiye BTB'den ayrıdır. AB arşiv filtresi ve kaynak kartı uygulanır; ABD'de doğrulanmış erişim olmadan hazır sonuç gösterilmez.

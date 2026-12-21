@@ -738,3 +738,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Araştırma kartındaki BTB bölümünde ve GTİP/BTB arama sayfasında iki ayrı resmî kaynak: [AB EBTI araması](https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp?Lang=en), [ABD CBP CROSS](https://rulings.cbp.gov/home). Seçili GTİP'ten yalnız ortak HS6 kopyalanır; yabancı kod Türkiye'ye aktarılmaz. Türkiye'nin yerel BTB kayıtları ve araması korunur.
 - Dosyalar: `kart/{index.html,app.js}`, `gtip/{index.html,research.js}`, `modules/btb-yurtdisi.{js,css}`, `tests/btb-yurtdisi.test.js`, `e2e/btb-yurtdisi.spec.js`, `e2e/gtip-arastirma.spec.js`, `docs/kullanici-istekleri.md`.
 - Açık: [PR #134](https://github.com/ridopasha21/Sawmua/pull/134) yayın onayı bekler. Dış portalların sonuçları veya karar metinleri Sawmua'ya kopyalanmaz; doğrudan resmî arama açılır.
+
+### 21.12.2026 · Maviş · Sörf'te AB karar filtresi, Araştırma'da emsal kartı
+
+- AB'nin resmî 2023–2026 CSV arşivinden 21.12.2026 tarihinde geçerli 123.893 karar 3.270 HS6 altında dizinlendi. Sörf bağımsız AB EBTI filtresi ve rozeti kullanır. Kartta örnek kararın AB kodu, ülke, geçerlilik, açıklama/gerekçe alıntısı ve tam kaynağı var. Doğrulanmış fotoğraflar resmî sunucudan açılır; tüm kartlarda fotoğraf kapsamı doğrulanmadı.
+- Türkiye BTB, KKDF ve vergiler değişmedi. ABD CROSS: resmî arama bağlantısı var; doğrudan CROSS veri ve görsel akışı doğrulanmadı, yerel sonuç veya süzgeç olarak gösterilmez.
+- Dosyalar: `data/ebti/`, `scripts/import-ebti.py`, `modules/{ebti,btb-yurtdisi,sorf}.js`, `modules/btb-yurtdisi.css`, `sorf/`, `kart/`, `gtip/`, `tests/ebti.test.js`, `e2e/{sorf,btb-yurtdisi}.spec.js`, `docs/kullanici-istekleri.md`.
+- Açık: [Sörf AB emsal PR'ı](https://github.com/ridopasha21/Sawmua/pulls?q=is%3Apr+head%3Amavis%2Fsorf-ebti) yayın onayı; ABD resmî veri erişimi ve AB fotoğraf kapsamının büyütülmesi.
