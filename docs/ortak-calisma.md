@@ -731,4 +731,4 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Kullanıcının ekranındaki “Yalnız şu önlemlerin hepsi olanlar” grubuna KKDF seçeneği eklendi. Yalnız KKDF rozeti olan sonuçlar geçer; olası eşleşmeler açık olsa da muaf veya doğrulanmamış satır gösterilmez. Diğer filtrelerle birlikte çalışır.
 - Dosyalar: `modules/sorf.js`, `sorf/{index.html,app.js}`, `tests/sorf.test.js`, `e2e/sorf.spec.js`. Kaynak verisi, oran hesabı, Excel sütunları ve rozetin kapsamı değişmedi.
-- Açık: [İnceleme PR’ı](https://github.com/ridopasha21/Sawmua/pulls?q=head%3Amavis%2Fsorf-kkdf-filtre) için yayın onayı.
+- Açık: [PR #133](https://github.com/ridopasha21/Sawmua/pull/133) için yayın onayı.
