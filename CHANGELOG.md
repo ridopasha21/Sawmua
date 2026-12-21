@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 21.12.2026: Yolcu muafiyet hesabında 0 TL görünmesi
+
+- Tek başına 1500 Avro’yu aşan eşya hediyelik hesabın dışında kaldığı için toplam “0,00 TL” ve “sınır içinde: muaf” yazıyordu. Artık eşyanın tamamı bu durumdaysa muafiyet ve tek ve maktu vergi uygulanmadığı, ithalat vergilerinin uygulanacağı (Karar m.63/2) ve girilen kıymet yazılıyor. Karışık girişte girilen toplam, 1500 Avro’yu aşan kısım ve hediyelik hesaba giren tutar ayrı gösteriliyor.
+- Yazdırılan raporda kıymetin para birimi (TL/Avro) yazılıyor.
+
 ## 21.12.2026 · Yolcu: 5607 adımı ve Ek-9 dışı eşya
 - “Hangi İşlemi Yapmalıyım?” karar ağacında her sonuçta “5607 sayılı Kanun uygulanır mı?” adımı ve gerekçesi yazılıyor (m.6/4, m.3/1, m.3/7; kırmızı hatta gizleme veya sahte belge varsa m.3/2). Tütün ve alkolde m.3/10 artırımı, m.3/22 teşebbüs ve m.3/23 değer uyarıları.
 - Yolcu alanlarına “Gizleme ya da sahte veya yanıltıcı belge var mı?” sorusu eklendi.

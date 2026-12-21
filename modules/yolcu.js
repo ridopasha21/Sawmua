@@ -77,8 +77,12 @@ export function hediyelikHesap(kalemler, yolcu, kur) {
     }
     if (new Set(oranli.map(x => x.oran)).size > 1) notlar.push('Eşyalar farklı oranlara tabi: muafiyet, yolcu lehine en yüksek oranlı eşyadan başlanarak düşüldü. Karar m.63/1 sırayı belirtmediği için idarenin uygulamasıyla teyit et.');
   }
-  return { sinirAvro, toplamTl: tl(toplamTl), sinirTl: tl(sinirTl), asim, matrah: tl(matrah), vergi: tl(vergi), oranlar, ithalat: ithalat.map(x => x.ad), notlar, dayanak,
-    metin: asim ? 'Toplam kıymet ' + sinirAvro + ' Avro’yu aşıyor: aşan kısma tek ve maktu vergi.' : 'Toplam kıymet ' + sinirAvro + ' Avro sınırı içinde: muaf.' };
+  const ithalatTl = ithalat.reduce((s, x) => add(s, x.tl), [0n, 1n]);
+  const metin = !tekMaktu.length
+    ? 'Eşyanın tamamı tek başına 1500 Avro’yu aşıyor: hediyelik eşya muafiyeti ve tek ve maktu vergi uygulanmaz; yürürlükteki ithalat vergileri uygulanır (Karar m.63/2).'
+    : (ithalat.length ? '1500 Avro’yu aşan eşya dışındaki eşyanın toplamı ' : 'Toplam kıymet ') + sinirAvro + (asim ? ' Avro’yu aşıyor: aşan kısma tek ve maktu vergi.' : ' Avro sınırı içinde: muaf.');
+  return { sinirAvro, toplamTl: tl(toplamTl), ithalatTl: tl(ithalatTl), girilenTl: tl(add(toplamTl, ithalatTl)), sinirTl: tl(sinirTl), asim, matrah: tl(matrah), vergi: tl(vergi), oranlar,
+    ithalat: ithalat.map(x => x.ad), hepsiIthalat: !tekMaktu.length, notlar, dayanak, metin };
 }
 
 export const abUlkesiMi = ulke => AB.includes(ulke);
