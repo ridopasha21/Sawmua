@@ -9,7 +9,7 @@ import { vergiOnlemCiz } from '../modules/vergi-onlem.js';
 import { saptirmaRiski, ihtisasYukle } from '../modules/saptirma.js';
 import { tpsaYukle } from '../modules/tpsa.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
-import { btbIndexYukle, btbKod, btbSayisi, resimUrl, noktali as btbNoktali } from '../modules/btb.js';
+import { btbIndexYukle, btbKod, btbTaramaNotu, resimUrl, noktali as btbNoktali } from '../modules/btb.js';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 import { BELGELER } from '../data/mevzuat.js';
 import { atifAcici, atifliMetin, atifVarMi, metinAnahtari } from '../modules/madde-metni.js';
@@ -118,7 +118,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   vergiOnlemCiz($('belgeler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'damping', 'korunma', 'kota'], bolumler: [['onlem', '']], sira: ['denetim', 'izin', 'ihtisas', 'kullanilmis'], dipnot: false });
   vergiOnlemCiz($('onlemler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'denetim', 'izin', 'ihtisas', 'kullanilmis'], bolumler: [['onlem', 'Ticaret politikası önlemleri']], sira: ['damping', 'korunma', 'kota'] });
   saptirmaHazirla(d, tarih);
-  btbHazirla(d);
+  btbHazirla(d, tarih);
 
   $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
   $('birim').textContent = k.birim ? 'İstatistik ölçü birimi: ' + k.birim : '';
@@ -363,20 +363,32 @@ $('saptirma-kap').addEventListener('toggle', () => { if ($('saptirma-kap').open 
 // ---------- Bağlayıcı Tarife Bilgileri ----------
 // Kayıtlar Bakanlığın geçerli BTB listesinden (data/btb/). Görsel kopyalanmaz: “Görseli göster” Bakanlığın kendi adresinden yükler.
 let btbIcin = null;
-async function btbHazirla(d) {
-  btbIcin = d; const kap = $('btb-kap');
+function btbHazirla(d, tarih) {
+  const kap = $('btb-kap'), is = { d, tarih };
+  btbIcin = is;
   $('btb').replaceChildren(el('p', 'Açınca yüklenir.', 'muted'));
-  try { const idx = await btbIndexYukle(); if (btbIcin !== d) return; const n = btbSayisi(idx, d); $('btb-say').textContent = n ? ` · bu kod için ${n} BTB` : ' · bu kod için BTB yok'; kap.classList.toggle('btb-var', n > 0); }
-  catch { $('btb-say').textContent = ' · liste yüklenemedi'; }
+  $('btb-say').textContent = ' · kayıtlar yükleniyor';
+  kap.classList.remove('btb-var');
+  is.veri = Promise.all([btbIndexYukle(), btbKod(d, tarih)]).then(([idx, r]) => {
+    if (btbIcin === is) {
+      $('btb-say').textContent = ' · ' + (r.tam.length ? r.tam.length + ' BTB emsali' : 'taranan listede eşleşme bulunmadı');
+      kap.classList.toggle('btb-var', r.tam.length > 0);
+    }
+    return { idx, r };
+  }).catch(() => {
+    if (btbIcin === is) $('btb-say').textContent = ' · liste yüklenemedi';
+    return null;
+  });
   if (kap.open) btbCiz();
 }
 $('btb-kap').addEventListener('toggle', () => { if ($('btb-kap').open) btbCiz(); });
 async function btbCiz() {
-  const d = btbIcin; if (!d || $('btb').dataset.kod === d) return;
-  $('btb').dataset.kod = d;
-  let idx, r;
-  try { [idx, r] = await Promise.all([btbIndexYukle(), btbKod(d)]); } catch { $('btb').replaceChildren(el('p', 'BTB listesi yüklenemedi.', 'muted')); return; }
-  if (btbIcin !== d) return;
+  const is = btbIcin; if (!is || is.cizildi) return;
+  is.cizildi = true;
+  const veri = await is.veri;
+  if (btbIcin !== is) return;
+  if (!veri) { $('btb').replaceChildren(el('p', 'BTB listesi yüklenemedi.', 'muted')); return; }
+  const { idx, r } = veri, { d, tarih } = is;
   const kart = x => {
     const a = el('article', null, 'btb-kayit');
     const bas = el('p', null, 'btb-bas'); bas.append(el('strong', x.no), el('span', ' · ' + btbNoktali(x.gtip) + ' · geçerlilik başlangıcı ' + tr(x.tarih), 'muted'));
@@ -394,9 +406,9 @@ async function btbCiz() {
     dug.append(goster, ac); a.append(dug); return a;
   };
   const host = $('btb'); host.replaceChildren();
-  host.append(el('p', 'BTB yalnız sahibine ve BTB’deki eşyaya bağlayıcıdır (GK m.8–11); başka eşya için emsal ve inceleme ipucudur. Kaynak: Ticaret Bakanlığı, geçerli kayıtlar (kontrol ' + tr(idx.meta.kontrol) + ').', 'muted'));
+  host.append(el('p', 'BTB yalnız sahibine ve BTB’deki eşyaya bağlayıcıdır (GK m.8–11); başka eşya için emsal ve inceleme ipucudur. ' + btbTaramaNotu(idx, tarih), 'muted'));
   if (r.tam.length) r.tam.forEach(x => host.append(kart(x)));
-  else host.append(el('p', 'Bu 12 haneli kod için geçerli BTB yok.'));
+  else host.append(el('p', 'Taranan listede bu kod için seçilen tarihe kadar başlamış eşleşme bulunmadı.'));
   if (r.yakin.length) {
     const y = el('details', null, 'btb-yakin'); y.append(el('summary', `Aynı alt pozisyondaki (${btbNoktali(d).slice(0, 7)}) diğer kodlara verilen ${r.yakin.length} BTB`));
     r.yakin.slice(0, 30).forEach(x => y.append(kart(x))); host.append(y);
