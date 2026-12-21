@@ -36,7 +36,9 @@ test('Hesapla, kaydetmeden kalemi ve belge toplamını gösterir',async({page})=
   // Tek çıktı: varakanın kendisi; çıktıda taslak veya “resmî değildir” ifadesi yok (19.12.2026).
   await expect(page.locator('#document-title')).toHaveText('Kaçak Eşyaya Mahsus Tespit Varakası');
   await expect(page.locator('#document')).not.toContainText(/taslak|resmî belge değil|yerine geçmez/i);
-  await expect(page.locator('#document-signatures')).toContainText('Muayene memuru');
+  await expect(page.locator('#document-signatures')).toContainText('Kaçakçı');
+  await expect(page.locator('#document-handover')).toContainText('Yukarıda yazılı eşyanın tahakkuku tarafımdan yapılmıştır.');
+  await expect(page.locator('#document-handover')).toContainText('Muayene Memuru');
   await expect(page.locator('#print-mode')).toHaveCount(0);
 });
 

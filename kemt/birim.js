@@ -30,3 +30,20 @@ export function hazirIbare(tur, { tarih = '', birim = '', birimKiymet = '', ayar
   if (tur === 'birim') return 'Kıymet, eşya miktarı ile 1 ' + (birim || 'birim') + ' için ' + bk + ' TL birim kıymetin çarpımıyla belirlenmiştir. Birim kıymetin kaynağı: ……';
   return '';
 }
+
+/**
+ * Ziynet eşyası ve sikkede KDV matrahından düşülecek külçe bedeli (KDV Kanunu m.23/e; KDV GUT III/A-4.2):
+ * gram × milyem / 1000 × külçe gram fiyatı. Kuruşa yarım yukarı yuvarlanır. Eksik veya geçersizse null.
+ */
+export function kulceBedeli(gram, milyem, fiyat) {
+  const g = ondalik(gram, 6), m = ondalik(milyem, 3), f = ondalik(fiyat, 4);
+  if (!g || !m || !f || g.tam === 0n || m.tam === 0n || f.tam === 0n) return null;
+  if (m.tam > 1000n * m.olcek) return null;
+  const pay = g.tam * m.tam * f.tam * 100n, payda = g.olcek * m.olcek * 1000n * f.olcek;
+  const kurus = (pay * 2n + payda) / (2n * payda);
+  return (kurus / 100n).toString() + '.' + (kurus % 100n).toString().padStart(2, '0');
+}
+
+/** Ayar → milyem (yaygın değerler; eşyanın milyemi biliniyorsa o yazılır). */
+export const AYAR_MILYEM = Object.freeze({ '8': '333', '14': '585', '18': '750', '21': '875', '22': '916', '24': '995' });
+export const kulceKodu = gtip => /^(7113|7114|7118|711590000021)/.test(String(gtip ?? '').replace(/\D/g, ''));

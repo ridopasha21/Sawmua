@@ -105,7 +105,7 @@ dialog::backdrop{background:#08101dc8}
 .document-meta dd{text-align:left;max-width:none;overflow-wrap:anywhere}
 .doc-groups th{text-align:center;padding:4px}
 .doc-disclaimer{margin:5px 0;font-size:.75rem}
-.signatures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:21px;text-align:center;font-size:.76rem}
+.signatures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:21px;text-align:center;font-size:.76rem}
 .signatures span{border-top:1px solid var(--line);padding-top:3px}
 @media print{
  dialog{display:none!important}
@@ -163,7 +163,7 @@ dialog::backdrop{background:#08101dc8}
  #document p{margin:2pt 0}
 }
 .calc-preview{margin-top:9px;padding:8px 10px;background:var(--sub);border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums;font-size:.8rem}
-.handover{border:1px solid var(--line);padding:5px 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.78rem}
+.handover{padding:2px 0;font-size:.78rem;line-height:1.7;margin:8px 0 0}
 @media print{.handover{margin:4pt 0!important;padding:3pt 5pt}}
 @media print{
  #lines .column-head th:nth-child(3),#lines .column-head th:nth-child(5){white-space:nowrap;font-size:7.2pt;letter-spacing:-.025em}
@@ -224,3 +224,12 @@ dialog::backdrop{background:#08101dc8}
 #ibare-ayar{width:4.5rem}
 td .birim-carpim{display:block;font-size:.75em;color:var(--muted);white-space:nowrap}
 @media print{td .birim-carpim{color:#333}}
+
+/* İmza düzeni: Kaçak Eşyaya Mahsus Tespit Varakası formundaki gibi (ambar memuru, teslim eden, kaçakçı; altta tahakkuk ve muayene memuru). */
+.tutanak-imza .imza-tarih{text-align:right;font-size:.78rem;margin:2px 0 0}
+.tutanak-imza .signatures span{display:flex;flex-direction:column;gap:2px;border-top:0;padding-top:28px}
+.tutanak-imza .signatures small{font-size:.72rem;color:inherit}
+.tutanak-imza .tahakkuk{font-size:.8rem;margin:16px 0 0}
+.tutanak-imza .imza-muayene{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+.tutanak-imza .imza-muayene span{grid-column:3}
+@media print{.tutanak-imza .signatures span{padding-top:20pt}.tutanak-imza .tahakkuk{margin-top:8pt}}

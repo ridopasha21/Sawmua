@@ -655,3 +655,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 21.12.2026 · Claude · KEMT birimli havuz kaydı
 
 `kemt/app.js`, `kemt/cart.js`, `kemt/olcek.js`, `kemt/index.html` ve `modules/tax-bank.js` değişti. Birim kıymet artık `cif` alanına yazılır (önceden `directValue`); böylece gümrüklenmiş değer hesaplanır. Havuzda `unit` adet dışında ve özel ÖTV yoksa kayıt “birimli” sayılır (`birimliMi`): miktar ondalık olabilir, `makeItem` CIF = miktar × birim kıymetle hesaplar. Adet kayıtları ve özel ÖTV kayıtları eskisi gibi. Not: Proje sahibinin varakasında kalem gümrüklenmiş değeri yuvarlanmamış vergilerin toplamıyla çıkıyor (ör. 1.929.501,00); KEMT her vergiyi ayrı kuruşa yuvarladığı için 1 kuruş fark olabiliyor (1.929.501,01). Değiştirilmedi; proje sahibine soruldu.
+
+### 21.12.2026 · Claude · KEMT külçe düşümü ve imza düzeni
+
+`kemt/calculate.js`: `kulceMilyem` veya `kulceFiyat` girilince otomatik KDV matrahından `kulceBedeli(gram, milyem, fiyat)` düşülür (KDVK m.23/e; GUT III/A-4.2; GİB metni okundu). Elle matrahta düşüm hata verir. `data/ithalat-otv-kdv.js`: 7106/7108 istisna notu (ozel), 7113.11/19, 7114.11/19, 7115.90.00.00.21, 7118 genel oran seçimi (secim, %20). `modules/tax-bank.js`: birimli kayıtta `kulce {milyem, fiyat}`. `kemt/index.html`: imza bölümü formdaki sıra ve ifadelerle (Ambar Memuru, Teslim Eden, Kaçakçı; tahakkuk cümlesi; Muayene Memuru). “İlgili kişi (varsa)” yerine formdaki “Kaçakçı” kullanıldı (proje sahibinin isteği).

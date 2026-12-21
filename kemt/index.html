@@ -138,6 +138,16 @@
 <label>Matraha eklenecek diğer gider ve ödemeler (TL, varsa)<input type="number" step="0.01" min="0" name="vatExtras"></label>
 <p class="muted"><a href="https://www.gib.gov.tr/mevzuat/kanun/436">3065 m.21</a> · <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8010">4760 m.11</a> · <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8016">4760 m.12</a> · <a href="https://ticaret.gov.tr/data/5d483f6c13b8762b40ceaeec/b236eb641bd35273c091b4e13e04bba7.pdf">TRT bandrolü: Genelge 2015/13</a></p></div>
 </fieldset>
+<fieldset id="kulce-fields" hidden><legend>Külçe bedeli düşümü (ziynet eşyası, sikke)</legend>
+<p class="muted">KDV matrahından eşyanın içerdiği külçe altın (gümüşte külçe gümüş) bedeli düşülür: has gram × milyem / 1000 × Borsa İstanbul’da son işgünü oluşan külçe gram kapanış fiyatı. <a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener noreferrer" target="_blank">KDV Kanunu m.23/e</a> · <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fuser_upload%2FTebligler%2FKDV%2Fkdv_genteb.htm" rel="noopener noreferrer" target="_blank">KDV GUT III/A-4.2</a></p>
+<div class="fields">
+<label>Ayar<select id="kulce-ayar"><option value="">Seç</option><option value="8">8 ayar</option><option value="14">14 ayar</option><option value="18">18 ayar</option><option value="21">21 ayar</option><option value="22">22 ayar</option><option value="24">24 ayar</option></select></label>
+<label>Milyem (binde)<input name="kulceMilyem" inputmode="decimal" maxlength="8" placeholder="ör. 916"></label>
+<label>Has hesabına giren gram<input name="kulceGram" inputmode="decimal" maxlength="20"></label>
+<label>Külçe gram fiyatı (TL)<input name="kulceFiyat" inputmode="decimal" maxlength="24" placeholder="Borsa İstanbul kapanışı"></label>
+</div>
+<p id="kulce-note" class="muted" aria-live="polite"></p>
+</fieldset>
 <div class="scroll calc-table-wrap" tabindex="0" aria-label="Vergi matrahı, oranı ve tutarı">
 <table class="calc-table"><thead><tr><th scope="col">Vergi</th><th scope="col">Matrah (TL)</th><th scope="col">Oran (%)</th><th scope="col">Doğrudan tutar (TL)</th></tr></thead><tbody id="calc-taxes"></tbody></table>
 </div>
@@ -168,5 +178,11 @@
 <div class="scroll"><table id="tax-appendix-table"><thead></thead><tbody></tbody></table></div></section>
 <section id="doc-notes" hidden><h3>Ek notlar</h3><p id="notes-text"></p></section>
 <p id="direct-value-legend" class="muted" hidden>Kıymet sütunundaki tutarlar tespit edilen kıymettir. Gümrüklenmiş değer ithalatta CIF, ihracatta FOB ve ilgili vergilerin tamamıyla hesaplanır.</p>
-<section id="totals"><div class="document-totals"><div><h3>Genel toplamlar (TL)</h3><dl id="summary"></dl></div><div><h3>Vergi türlerine göre (TL)</h3><dl id="tax-summary"></dl></div></div><p class="handover" id="document-handover">Teslim/ambar kaydı (varsa): ............................................................ <span>Tarih: .... / .... / ........</span></p><div class="signatures" aria-label="İmza alanları" id="document-signatures"><span>Ambar görevlisi</span><span>Teslim eden</span><span>İlgili kişi (varsa)</span><span>Muayene memuru</span></div></section>
+<section id="totals"><div class="document-totals"><div><h3>Genel toplamlar (TL)</h3><dl id="summary"></dl></div><div><h3>Vergi türlerine göre (TL)</h3><dl id="tax-summary"></dl></div></div><div class="tutanak-imza" id="document-handover">
+<p class="handover">Yukarıda cins ve miktarı yazılı kaçak eşya ............................ huzurumuzda tesbit edilip tartılarak ............................ Gümrüğüne teslim edilmiş ve kaçak eşya ambar giriş defterinin ............ sıra numarasında yazılmıştır.</p>
+<p class="imza-tarih">..... / ..... / ............</p>
+<div class="signatures" aria-label="İmza alanları" id="document-signatures"><span><small>............................ Gümrüğü</small>Ambar Memuru</span><span>Teslim Eden</span><span>Kaçakçı</span></div>
+<p class="tahakkuk">Yukarıda yazılı eşyanın tahakkuku tarafımdan yapılmıştır.</p>
+<div class="signatures imza-muayene"><span><small id="doc-mudurluk">............................ Gümrük Müdürlüğü</small>Muayene Memuru</span></div>
+</div></section>
 </section></main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../kart/">Araştırma</a><a href="../kemt/" aria-current="page">KEMT</a><a href="../avci/">Avcı</a><a href="../tasit/">Taşıt</a><a href="../yolcu/">Yolcu</a><a href="../sorf/">Sörf</a></nav></body></html>

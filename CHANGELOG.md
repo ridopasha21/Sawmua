@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 21.12.2026: Altında KDV matrahından külçe bedeli düşümü; varakanın imza düzeni
+
+- Ziynet eşyası ve sikkede (7113, 7114, 7118, 7115.90.00.00.21) KDV kalem hesabında “Külçe bedeli düşümü” bölümü açılır: has gram × milyem / 1000 × külçe gram fiyatı, KDV matrahından düşülür (KDV Kanunu m.23/e; KDV Genel Uygulama Tebliği III/A-4.2). Ayar seçilince milyem dolar (8: 333, 14: 585, 18: 750, 21: 875, 22: 916, 24: 995), düzeltilebilir. Has gram, birim gram ise miktardan dolar. Külçe fiyatı kullanıcı girer (Borsa İstanbul son işgünü kapanışı); site tahmin etmez.
+- Bu GTİP’lerde KDV için genel oran %20 seçimi çıkar. Külçe altın ve gümüş (7106, 7108) için istisna notu gösterilir; oran dolmaz.
+- Külçe düşümlü altın kaydı ürün havuzunda, JSON ve Excel yedeğinde saklanır.
+- Çıktının imza bölümü Kaçak Eşyaya Mahsus Tespit Varakası formundaki gibi: teslim ve ambar kaydı cümlesi, tarih, Ambar Memuru / Teslim Eden / Kaçakçı imzaları, “Yukarıda yazılı eşyanın tahakkuku tarafımdan yapılmıştır.” ve Gümrük Müdürlüğü / Muayene Memuru. Gümrük birimi yazılmışsa müdürlük satırına o gelir.
+
 ## 21.12.2026: KEMT’te gram birimli eşya havuza ve sepete düşer, gümrüklenmiş değer hesaplanır
 
 - Birim kıymetle bulunan tutar artık CIF kıymeti olarak yazılır (kaçak eşyada tespit edilen kıymet). Vergiler tamamlanınca kalemin ve belgenin gümrüklenmiş değeri (CIF + vergiler) hesaplanır. Altın tespit varakasındaki satırlarla karşılaştırıldı (163,6 gr × 6.150 TL → 1.811.052,00 TL).

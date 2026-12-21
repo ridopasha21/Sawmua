@@ -183,3 +183,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 21.12.2026: Sörf ve Araştırma pozisyona göre de aranabilmeli; Sörf’te istenen sayfa seçilebilmeli; satırlar sırayla üç renkte olmalı ki nerede kalındığı karışmasın. (Yapıldı.)
 - 21.12.2026: Altın GTİP’inde gram hesabı yapılıyor; KEMT’te kıymet birim kıymet × birim sayısı olarak hesaplanmalı, ek notlara düzenlenebilir bir ibare konmalı. (Yapıldı: birim kıymet alanı, hazır ibare.)
 - 21.12.2026: KEMT’te kaydedilen altın kalemleri ürün havuzuna (yedeğe) düşmüyor, sepete eklenemiyor ve gümrüklenmiş değer toplanmıyor. (Yapıldı: birim kıymet CIF olarak yazılır; havuz ve sepet gram gibi birimleri ve ondalık miktarı kabul eder.)
+- 21.12.2026: Altında KDV matrahı otomatik hesaplansın; külçe altın bedeli KDV matrahından düşülüp kalanın KDV’si alınsın. (Yapıldı: KDV Kanunu m.23/e, KDV GUT III/A-4.2.)
+- 21.12.2026: Varakanın imza kısmı, gönderilen formdaki yazı ve imza düzeniyle aynı olsun. (Yapıldı.)

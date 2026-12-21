@@ -50,3 +50,31 @@ test('havuz: gram birimli altın kaydı ondalık miktarla saklanır ve CIF ile y
   const bos = (() => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; })();
   assert.equal(importBackup(yedek, bos).added, 1); assert.equal(readBank(bos)[0].unit, 'gram');
 });
+
+test('külçe bedeli: gram × milyem × külçe gram fiyatı', async () => {
+  const { kulceBedeli, kulceKodu } = await import('../kemt/birim.js');
+  assert.equal(kulceBedeli('10', '916', '4238'), '38820.08');
+  assert.equal(kulceBedeli('163,6', '995', '6.150'), '1001109.30');
+  assert.equal(kulceBedeli('10', '1001', '4238'), null);
+  assert.equal(kulceBedeli('', '916', '4238'), null);
+  assert.equal(kulceKodu('7113.19.00.00.11'), true); assert.equal(kulceKodu('7108.12.00.00.12'), false);
+});
+
+test('havuz: külçe düşümlü altın kaydı saklanır, yedekten döner ve aynı KDV’yi verir', async () => {
+  const { autoPool, readBank, makeItem, exportBackup, importBackup, exportRows, rowsToBackup } = await import('../modules/tax-bank.js');
+  const { calculateItem } = await import('../kemt/calculate.js');
+  const yeniDepo = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
+  const depo = yeniDepo();
+  const row = { description: 'Altın bilezik', gtip: '7113.19.00.00.11', quantity: '163.6', unit: 'gram' };
+  const request = { cif: '1006140.00', unitValue: '6150', standardImport: true, complete: true, taxDate: '2026-12-21', kulceGram: '163.6', kulceMilyem: '916', kulceFiyat: '6150',
+    taxes: { gv: { rate: '2.5' }, igv: { rate: '47.5' }, otvTotal: { rate: '0' }, kdv: { rate: '20' }, trt: { amount: '0' }, culture: { amount: '0' } } };
+  const result = calculateItem(row, request, 'İthalat');
+  assert.equal(result.fields.kdv, '117517,15');
+  const r = autoPool('Altın bilezik', row, request, result, depo);
+  assert.equal(r.saved, true, r.message);
+  const [kayit] = readBank(depo);
+  assert.deepEqual(kayit.kulce, { milyem: '916', fiyat: '6150' });
+  assert.equal(makeItem(kayit, '163.6', '2026-12-21').kdv, '117517,15');
+  const d2 = yeniDepo(); importBackup(exportBackup(depo), d2); assert.deepEqual(readBank(d2)[0].kulce, { milyem: '916', fiyat: '6150' });
+  const d3 = yeniDepo(); importBackup(rowsToBackup(exportRows(depo)), d3); assert.deepEqual(readBank(d3)[0].kulce, { milyem: '916', fiyat: '6150' });
+});
