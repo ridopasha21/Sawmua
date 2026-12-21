@@ -1,0 +1,12 @@
+.btb-yurtdisi{margin:1rem 0}
+.btb-kaynaklar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.65rem}
+.btb-dis-kaynak{border:1px solid var(--line);border-inline-start:.25rem solid var(--btb-kaynak-ton);border-radius:.7rem;background:var(--sub);padding:.8rem;overflow-wrap:anywhere}
+.btb-dis-ab{--btb-kaynak-ton:#507ab2}
+.btb-dis-abd{--btb-kaynak-ton:#237c69}
+[data-theme="dark"] .btb-dis-ab{--btb-kaynak-ton:#9ecbff}
+[data-theme="dark"] .btb-dis-abd{--btb-kaynak-ton:#8edccd}
+.btb-dis-kaynak h4{margin:0}
+.btb-dis-kaynak p{margin:.4rem 0}
+.btb-dis-kaynak .action{margin-top:.35rem}
+.btb-hs-satir:not([hidden]){display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btb-hs-satir code{user-select:all;font-size:1rem;font-weight:700}

@@ -1,0 +1,61 @@
+// Yalnız resmî, herkese açık aramalara geçiş; yerel GTİP'in ulusal haneleri aktarılmaz.
+const KAYNAKLAR = [
+  ['ab', 'AB · Bağlayıcı Tarife Bilgisi', 'Avrupa Komisyonu · EBTI',
+    'https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp?Lang=en',
+    'Nomenclature code alanında HS önekini veya Description alanında eşya tanımını ara. Kararın geçerliliğini kontrol et.'],
+  ['abd', 'ABD · Sınıflandırma kararları', 'ABD Gümrük ve Sınır Koruma · CROSS',
+    'https://rulings.cbp.gov/home',
+    'HS öneki, İngilizce eşya adı veya karar numarasıyla ara. Kararın değiştirilip kaldırılmadığını kontrol et.'],
+];
+
+export function btbHsOneki(gtip) {
+  const kod = String(gtip ?? '').replace(/[.\s]/g, '');
+  return /^(?:\d{6}|\d{8}|\d{10}|\d{12})$/.test(kod) ? kod.slice(0, 6) : '';
+}
+
+export function btbYurtdisiKur(host) {
+  const el = (tag, text, cls) => {
+    const n = document.createElement(tag);
+    if (text) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  };
+  const baslik = el('h3', 'Yurt dışı emsalleri');
+  const not = el('p', 'AB ve ABD kararları Türkiye’de bağlayıcı değildir. Benzer eşyanın teknik özelliklerini ve gerekçesini karşılaştır; yabancı kodu Türkiye GTİP’i olarak aktarma.', 'muted');
+  const kodSatiri = el('p', '', 'btb-hs-satir');
+  const hsMetni = el('code');
+  const kopyala = el('button', 'HS6’yı kopyala');
+  kopyala.type = 'button';
+  const durum = el('span', '', 'muted');
+  durum.setAttribute('role', 'status');
+  kodSatiri.append('Ortak HS öneki: ', hsMetni, kopyala, durum);
+  const kartlar = el('div', '', 'btb-kaynaklar');
+  for (const [id, ad, kurum, url, ipucu] of KAYNAKLAR) {
+    const kutu = el('article', '', 'btb-dis-kaynak btb-dis-' + id);
+    const link = el('a', id === 'ab' ? 'AB EBTI aramasını aç ↗' : 'ABD CROSS aramasını aç ↗', 'action');
+    Object.assign(link, { href: url, target: '_blank', rel: 'noopener noreferrer' });
+    kutu.append(el('h4', ad), el('p', kurum, 'muted'), el('p', ipucu), link);
+    kartlar.append(kutu);
+  }
+  host.replaceChildren(baslik, not, kodSatiri, kartlar);
+  let secili = '';
+  kopyala.addEventListener('click', async () => {
+    const hs = secili;
+    if (!hs) return;
+    try {
+      await navigator.clipboard.writeText(hs);
+      if (secili === hs) durum.textContent = hs + ' kopyalandı.';
+    } catch {
+      if (secili === hs) durum.textContent = 'Otomatik kopyalanamadı; kodu elle seçebilirsin.';
+    }
+  });
+  const guncelle = gtip => {
+    const hs = btbHsOneki(gtip);
+    if (secili !== hs) durum.textContent = '';
+    secili = hs;
+    hsMetni.textContent = hs;
+    kodSatiri.hidden = !hs;
+  };
+  guncelle('');
+  return guncelle;
+}

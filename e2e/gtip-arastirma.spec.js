@@ -15,7 +15,7 @@ test('eski GTİP araştırması sayfası: BTB ve GTİP araştırması, seçili k
   await page.locator('#tariff-date').fill('2026-12-18');
   await expect(page.locator('#tariff-tax-results')).toContainText('GV · %0');
   await btb.getByRole('button',{name:'GTİP’i kopyala'}).click();
-  await expect(btb.getByRole('status')).toContainText('Kopyalandı');
+  await expect(btb.locator('#btb-status')).toContainText('Kopyalandı');
   expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('330300100000');
   await transfer.click();
   await expect(page.getByRole('heading',{name:'Genel vergi hesabı'})).toBeVisible();
