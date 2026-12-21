@@ -55,3 +55,57 @@ test('Araştırma: menşeye göre vergiler tablosu ve seçilen menşe için İGV
   await expect(page.locator('#vergiler')).toContainText('Menşe Çin: İGV %40');
   await expect(page.locator('#mense-tablo tr.secili')).toContainText('%40');
 });
+
+test('Araştırma: mobilde bütün bölümlere kısayoldan geçilir ve BTB açılır', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kart/');
+  const nav = page.getByRole('navigation', { name: 'Araştırma bölümleri' });
+  await expect(nav.getByRole('link', { name: 'BTB arama', exact: true })).toHaveAttribute('href', '../gtip/#btb');
+  await expect(nav.getByRole('link', { name: 'BTB emsalleri' })).toBeHidden();
+  await page.getByRole('link', { name: '8516.32.00.00.11', exact: true }).first().click();
+  await expect(nav.getByRole('link')).toHaveCount(9);
+  expect(await nav.evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('.kart-agac')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  for (const [ad, hedef] of [
+    ['Vergiler', '#vergi-bolum'], ['Belgeler ve izinler', '#belge-bolum'],
+    ['Gözetim ve önlemler', '#onlem-bolum'], ['BTB emsalleri', '#btb-kap'],
+    ['Tarife karşılaştırma', '#saptirma-kap'], ['Kod ve fasıl notları', '#kod-ayrinti'],
+    ['Mevzuat ve rehberler', '#mevzuat'], ['Takip listem', '#takip-bolum'], ['Veri güncelliği', '#guncel-bolum'],
+  ]) {
+    await nav.getByRole('link', { name: ad, exact: true }).click();
+    await expect(page.locator(hedef)).toBeInViewport();
+    await expect(page).toHaveURL(url => url.hash === hedef);
+  }
+  await expect(page.locator('#btb-kap')).toHaveAttribute('open', '');
+  await expect(page.locator('#saptirma-kap')).toHaveAttribute('open', '');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('Araştırma: BTB doğrudan bağlantısı ve iki temada kısayol kontrastı', async ({ page }) => {
+  await page.goto('/kart/?gtip=401519000019#btb-kap');
+  await expect(page.locator('#btb-kap > summary')).toBeFocused();
+  await expect(page.locator('#btb-kap')).toBeInViewport();
+  await expect(page.locator('#btb .btb-kayit').first()).toBeVisible();
+  for (const theme of ['light', 'dark']) {
+    const contrast = await page.evaluate(theme => {
+      document.documentElement.dataset.theme = theme;
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const ctx = canvas.getContext('2d');
+      const luma = color => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, 1, 1);
+        const rgb = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map(n => n / 255)
+          .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+        return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+      };
+      return [...document.querySelectorAll('.kisayol-liste a:not([hidden])')].map(a => {
+        const { color, backgroundColor } = getComputedStyle(a);
+        const p = luma(color) + .05, q = luma(backgroundColor) + .05;
+        return Math.max(p, q) / Math.min(p, q);
+      });
+    }, theme);
+    expect(contrast).toHaveLength(9);
+    for (const ratio of contrast) expect(ratio).toBeGreaterThanOrEqual(4.5);
+  }
+});

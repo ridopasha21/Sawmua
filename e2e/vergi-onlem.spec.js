@@ -13,7 +13,7 @@ test('GTİP araştırması: dört verginin altında diğer yükümlülükler ve 
   await expect(o.locator('.onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Damping ve telafi edici vergi' }) }).getByRole('link')).toHaveAttribute('href', /ticaret\.gov\.tr/);
 });
 
-test('GTİP kartı: sağ üstte vergiler, sağ altta belgeler ve önlemler; satırlar tekrar edilmez', async ({ page }) => {
+test('GTİP kartı: vergiler, belgeler ve önlemler ayrı; satırlar tekrar edilmez', async ({ page }) => {
   await page.goto('/kart/?gtip=851632000019');
   const metin = kap => page.locator(kap + ' .onlem-bas strong');
   await expect(metin('#onlemler')).toHaveText(['Damping ve telafi edici vergi', 'Korunma önlemi (ek gümrük vergisi)', 'Tarife kontenjanı ve kota']);
@@ -21,7 +21,7 @@ test('GTİP kartı: sağ üstte vergiler, sağ altta belgeler ve önlemler; sat�
   await expect(page.locator('#diger-vergiler .onlem-satir').filter({ hasText: 'KKDF' })).toContainText('%6 · vadeli ithalatta');
   await expect(metin('#belgeler')).toHaveText(['Ürün güvenliği ve denetimi', 'İthalatı izne tabi eşya', 'İhtisas gümrüğü', 'Kullanılmış veya yenileştirilmiş eşya']);
   await expect(page.locator('.panel-vergi #vergiler')).toBeVisible();
-  await expect(page.locator('.panel-belge #gozetim')).toBeVisible();
+  await expect(page.locator('#onlem-bolum #gozetim')).toBeVisible();
 });
 
 test('GTİP araştırması: televizyonda TRT bandrol oranları listeden gelir', async ({ page }) => {
