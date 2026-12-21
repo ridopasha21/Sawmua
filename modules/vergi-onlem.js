@@ -11,6 +11,7 @@ import { kontenjanYukle, kontenjanSatiri } from './kontenjan.js';
 import { ugdYukle, ugdSatiri } from './urun-guvenligi.js';
 import { kullanilmisYukle, kullanilmisSatiri } from './kullanilmis.js';
 import { izinYukle, izinSatiri } from './ithalat-izin.js';
+import { btbSatiri } from './btb.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
 import { gozetimSatirlari } from './gozetim-gorunum.js';
 import { TRT_BANDROL } from '../data/trt-bandrol.js';
@@ -64,7 +65,7 @@ const ISLENMEDI = 'Bu sitede henüz işlenmedi; resmî listeden kontrol et.';
  * tpsa: data/gumruk/tpsa.json (yoksa damping ve korunma satırı “yüklenemedi” der). ulke: mense.js ULKELER kaydı ya da null.
  * Dönüş: [{ bolum: 'vergi'|'onlem', id, ad, durum: 'var'|'yok'|'islenmedi'|'bilgi', metin, liste?, kaynak? }]
  */
-export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke = null, ihtisas = null, kontenjan = undefined, ugd = undefined, kullanilmis = undefined, izin = undefined } = {}) {
+export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke = null, ihtisas = null, kontenjan = undefined, ugd = undefined, kullanilmis = undefined, izin = undefined, btb = undefined } = {}) {
   const d = String(gtip ?? '').replace(/\D/g, '');
   if (d.length !== 12) return [];
   const gv = gtipTaxes(d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5'), tarih).find(r => r.kind === 'GV');
@@ -108,6 +109,7 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
     { bolum: 'onlem', id: 'kota', ad: 'Tarife kontenjanı ve kota', ...(kontenjan === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kota } : kontenjanSatiri(kontenjan, d, ulke, tarih)) },
     { bolum: 'onlem', id: 'izin', ad: 'İthalatı izne tabi eşya', ...(izin === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.izin } : izinSatiri(izin, d)) },
     { bolum: 'onlem', id: 'kullanilmis', ad: 'Kullanılmış veya yenileştirilmiş eşya', ...(kullanilmis === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kullanilmis } : kullanilmisSatiri(kullanilmis, d)) },
+    ...(btb === undefined ? [] : [{ bolum: 'onlem', id: 'btb', ad: 'Bağlayıcı Tarife Bilgisi', ...btbSatiri(btb, d) }]),
   );
   return satirlar;
 }

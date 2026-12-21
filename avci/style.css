@@ -74,3 +74,10 @@
   .avci-ozet,.avci-kontrol{border-left:0;border-top:0}
   .hero,.avci-form{display:none}
 }
+
+/* Benzer BTB'ler */
+.avci-btb-liste{list-style:none;padding:0;margin:8px 0}
+.avci-btb-liste li{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere}
+.avci-btb-liste li.farkli{border-left:4px solid var(--gold-fill)}
+.avci-btb-liste p{margin:.3em 0}
+.avci-btb .avci-uyari{color:var(--gold);font-weight:600}

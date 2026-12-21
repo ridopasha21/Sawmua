@@ -9,6 +9,7 @@ import { vergiOnlemCiz } from '../modules/vergi-onlem.js';
 import { saptirmaRiski, ihtisasYukle } from '../modules/saptirma.js';
 import { tpsaYukle } from '../modules/tpsa.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
+import { btbIndexYukle, btbKod, btbSayisi, resimUrl, noktali as btbNoktali } from '../modules/btb.js';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 import { BELGELER } from '../data/mevzuat.js';
 import { atifAcici, atifliMetin, atifVarMi, metinAnahtari } from '../modules/madde-metni.js';
@@ -112,11 +113,12 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   menseHazirla(d);
   gozetimGoster(d, tarih);
   // Sağ üst: vergiler; sağ alt: gerekli belgeler ve izinler, sonra gözetim ve diğer önlemler.
-  const ortak = { atla: ['emy', 'askiya', 'nihai'], mense: $('mense').value, gecerli: () => aktif === d };
+  const ortak = { atla: ['emy', 'askiya', 'nihai', 'btb'], mense: $('mense').value, gecerli: () => aktif === d };
   vergiOnlemCiz($('diger-vergiler'), d, tarih, { ...ortak, bolumler: [['vergi', 'Diğer vergi ve yükümlülükler']], dipnot: false });
   vergiOnlemCiz($('belgeler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'damping', 'korunma', 'kota'], bolumler: [['onlem', '']], sira: ['denetim', 'izin', 'ihtisas', 'kullanilmis'], dipnot: false });
   vergiOnlemCiz($('onlemler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'denetim', 'izin', 'ihtisas', 'kullanilmis'], bolumler: [['onlem', 'Ticaret politikası önlemleri']], sira: ['damping', 'korunma', 'kota'] });
   saptirmaHazirla(d, tarih);
+  btbHazirla(d);
 
   $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
   $('birim').textContent = k.birim ? 'İstatistik ölçü birimi: ' + k.birim : '';
@@ -358,6 +360,49 @@ function saptirmaHazirla(d, tarih) {
   if ($('saptirma-kap').open) saptirmaCiz();
 }
 $('saptirma-kap').addEventListener('toggle', () => { if ($('saptirma-kap').open && $('saptirma').dataset.kod !== saptirmaIcin?.d + saptirmaIcin?.tarih + saptirmaIcin?.mense) saptirmaCiz(); });
+// ---------- Bağlayıcı Tarife Bilgileri ----------
+// Kayıtlar Bakanlığın geçerli BTB listesinden (data/btb/). Görsel kopyalanmaz: “Görseli göster” Bakanlığın kendi adresinden yükler.
+let btbIcin = null;
+async function btbHazirla(d) {
+  btbIcin = d; const kap = $('btb-kap');
+  $('btb').replaceChildren(el('p', 'Açınca yüklenir.', 'muted'));
+  try { const idx = await btbIndexYukle(); if (btbIcin !== d) return; const n = btbSayisi(idx, d); $('btb-say').textContent = n ? ` · bu kod için ${n} BTB` : ' · bu kod için BTB yok'; kap.classList.toggle('btb-var', n > 0); }
+  catch { $('btb-say').textContent = ' · liste yüklenemedi'; }
+  if (kap.open) btbCiz();
+}
+$('btb-kap').addEventListener('toggle', () => { if ($('btb-kap').open) btbCiz(); });
+async function btbCiz() {
+  const d = btbIcin; if (!d || $('btb').dataset.kod === d) return;
+  $('btb').dataset.kod = d;
+  let idx, r;
+  try { [idx, r] = await Promise.all([btbIndexYukle(), btbKod(d)]); } catch { $('btb').replaceChildren(el('p', 'BTB listesi yüklenemedi.', 'muted')); return; }
+  if (btbIcin !== d) return;
+  const kart = x => {
+    const a = el('article', null, 'btb-kayit');
+    const bas = el('p', null, 'btb-bas'); bas.append(el('strong', x.no), el('span', ' · ' + btbNoktali(x.gtip) + ' · geçerlilik başlangıcı ' + tr(x.tarih), 'muted'));
+    a.append(bas, el('p', x.tanim || 'Tanım yok'));
+    if (x.gerekce) { const g = el('details', null, 'btb-gerekce'); g.append(el('summary', 'Sınıflandırmanın gerekçesi'), el('p', x.gerekce)); a.append(g); }
+    const dug = el('div', null, 'btb-dugmeler');
+    const goster = el('button', 'Görseli göster'); goster.type = 'button';
+    goster.onclick = () => {
+      if (a.querySelector('img')) return;
+      const img = el('img'); img.alt = x.no + ' BTB görseli (Bakanlığın kaydından)'; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.src = resimUrl(idx, x.no);
+      img.onerror = () => img.replaceWith(el('p', 'Bu BTB için görsel açılamadı; Bakanlığın sayfasından bak.', 'muted'));
+      const f = el('figure', null, 'btb-gorsel'); f.append(img, el('figcaption', 'Görsel Ticaret Bakanlığının BTB sisteminden yükleniyor; bu sitede saklanmaz.', 'muted')); a.append(f); goster.disabled = true;
+    };
+    const ac = el('a', 'Bakanlıkta aç'); ac.href = resimUrl(idx, x.no); ac.target = '_blank'; ac.rel = 'noopener';
+    dug.append(goster, ac); a.append(dug); return a;
+  };
+  const host = $('btb'); host.replaceChildren();
+  host.append(el('p', 'BTB yalnız sahibine ve BTB’deki eşyaya bağlayıcıdır (GK m.8–11); başka eşya için emsal ve inceleme ipucudur. Kaynak: Ticaret Bakanlığı, geçerli kayıtlar (kontrol ' + tr(idx.meta.kontrol) + ').', 'muted'));
+  if (r.tam.length) r.tam.forEach(x => host.append(kart(x)));
+  else host.append(el('p', 'Bu 12 haneli kod için geçerli BTB yok.'));
+  if (r.yakin.length) {
+    const y = el('details', null, 'btb-yakin'); y.append(el('summary', `Aynı alt pozisyondaki (${btbNoktali(d).slice(0, 7)}) diğer kodlara verilen ${r.yakin.length} BTB`));
+    r.yakin.slice(0, 30).forEach(x => y.append(kart(x))); host.append(y);
+  }
+}
+
 async function saptirmaCiz() {
   const is = saptirmaIcin; if (!is) return;
   const host = $('saptirma'); host.dataset.kod = is.d + is.tarih + is.mense;
