@@ -55,22 +55,37 @@ function renderDocs() {
     const c = el('td'); c.append(checked(b.kontrol)); row.append(c); body.append(row);
   }
 }
+const degisiklikId = d => 'degisiklik-' + d.belge + '-' + d.tarih;
 function renderChanges() {
   const host = $('changes');
   for (const d of [...DEGISIKLIKLER].sort((a, b) => b.tarih.localeCompare(a.tarih))) {
-    const li = el('li'); li.append(el('strong', tr(d.tarih) + ' · ' + (byId.get(d.belge)?.ad ?? d.belge)), el('span', ' — ' + d.ozet));
-    const s = el('small'); s.append(link('Resmî kaynak', d.url), ' · Uygulamada: ' + d.uygulamada); li.append(s); host.append(li);
+    const li = el('li'), b = byId.get(d.belge);
+    li.id = degisiklikId(d);
+    li.append(el('strong', tr(d.tarih) + ' · ' + (b?.ad ?? d.belge)), el('span', ' — ' + d.ozet));
+    if (d.yururluk) {
+      const info = el('small', 'Yürürlük: ' + tr(d.yururluk) + (d.yururluk > today ? ' · Henüz yürürlükte değil' : ''));
+      li.append(info);
+    }
+    const s = el('small'); s.append(link('Resmî kaynak', d.url), ' · Uygulamada: ');
+    if (d.durum) s.append(el('span', d.durum === 'kapsam-disi' ? 'İthalat kapsamı dışında' : 'Elle kontrol', 'kind'));
+    s.append(d.uygulamada); li.append(s);
+    if (d.gtipler?.length) li.append(el('small', 'İlgili GTİP: ' + d.gtipler.join(' · ')));
+    host.append(li);
   }
 }
 function renderResults() {
   const q = $('q').value, host = $('results'); host.replaceChildren();
-  const hits = ara(q, { belgeler: BELGELER, rehberler: REHBERLER, metinler });
+  const hits = ara(q, { belgeler: BELGELER, rehberler: REHBERLER, metinler, degisiklikler: DEGISIKLIKLER });
   $('count').textContent = q.trim() ? (hits.length ? hits.length + ' sonuç' : 'Sonuç yok. Farklı bir kelime dene veya resmî kaynakta ara.') : '';
   for (const h of hits) {
     const li = el('li');
     if (h.tur === 'belge') { li.append(el('span', 'Belge', 'kind'), link(h.belge.ad, h.belge.url), el('small', h.belge.tur + ' · ' + kunye(h.belge))); }
     else if (h.tur === 'madde') { li.append(el('span', 'Madde', 'kind'), link(h.belge.ad + ' m.' + h.madde.no, h.madde.url), el('small', h.madde.konu)); }
     else if (h.tur === 'metin') { li.append(el('span', 'Metin', 'kind'), link(h.belge.ad + ' m.' + h.madde.no + (h.madde.baslik ? ' · ' + h.madde.baslik : ''), h.belge.url), el('small', parca(h.madde.metin, q))); }
+    else if (h.tur === 'degisiklik') {
+      const d = h.degisiklik;
+      li.append(el('span', 'Değişiklik', 'kind'), Object.assign(el('a', (h.belge?.ad ?? d.belge) + ' · değişiklik kaydı'), { href: '#' + degisiklikId(d) }), el('small', d.ozet));
+    }
     else if (h.tur === 'rehber') { const a = Object.assign(el('a', h.rehber.baslik), { href: '#rehber-' + h.rehber.id }); a.onclick = () => { $('rehber-' + h.rehber.id).open = true; }; li.append(el('span', 'Rehber', 'kind'), a, el('small', h.rehber.ozet)); }
     else { li.append(el('span', 'Adım ' + h.sira, 'kind'), el('span', h.adim.metin), el('small', h.rehber.baslik), refs(h.adim.dayanak)); }
     host.append(li);
@@ -87,4 +102,5 @@ renderGuides(); renderDocs(); renderChanges();
 $('q').addEventListener('input', renderResults);
 const initial = new URLSearchParams(location.search).get('q');
 if (initial) $('q').value = initial.slice(0, 100);
+renderResults();
 loadTexts();
