@@ -71,6 +71,8 @@ for (const ekran of [
 test('Sörf: masaüstünde Araştırma yeni sekmede, arama ve kart açık kalır', async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 900 });
   await page.goto('/sorf/#8501');
+  await expect(page.locator('#fasil')).toHaveValue('85');
+  await expect(page.locator('#durum')).toHaveText(/Fasıl 85.*GTİP/);
   await page.locator('#ara').fill('850110910000');
   const satir = page.locator('.sorf-satir').filter({ has: page.getByText('8501.10.91.00.00', { exact: true }) });
   await satir.locator('summary').click();
