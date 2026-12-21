@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 21.12.2026: KEMT’te birim kıymet ve hazır ek not ibaresi
+
+- Kalem hesabına “Birim kıymet (TL, 1 birim için)” alanı eklendi. Girilince kıymet, miktar × birim kıymet olarak kuruşa yuvarlanıp yazılır (ör. altında 163,6 gram × 6.150,0000 TL = 1.006.140,00 TL). Türkçe yazım (6.150,0000) kabul edilir. Tablodan miktar değişince kıymet aynı birim kıymetle yeniden çarpılır.
+- Çıktıda kıymet hücresinin altında “miktar × birim kıymet” yazar.
+- Ek notlara “Hazır ibare” eklendi: ayarı bilinmeyen altın (ayar değiştirilebilir) ve birim kıymetle hesap. Tarih olay tarihinden, birim kıymet ilk birim kıymetli kalemden gelir. “……” yerleri ve metnin tamamı notta düzenlenir.
+
 ## 21.12.2026: Pozisyonla arama, sayfa seçimi, sıra renkleri
 
 - Araştırma: 4–10 haneli kodla (ör. 85.17, 8517.13) aramada önerilerin başında pozisyon ya da alt pozisyon başlığı ve kod sayısı çıkar. Buradaki bağlantı, o pozisyonun bütün kodlarını vergi ve önlemleriyle GTİP Sörfü’nde açar.

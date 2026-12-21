@@ -14,6 +14,7 @@ import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
+import { birimCarpimi, birimGecerli, hazirIbare } from './birim.js';
 
 const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
@@ -178,6 +179,7 @@ function show({printing=false}={}) {
         if(numerical) td.className='amount';
         if(key==='value')td.classList.add('customs-value');
         if(key==='gtip'&&row.shortGtip)td.append(tag('sup','†'));
+        if(key==='directValue'&&row.unitValue&&value!==null)td.append(tag('small',row.quantity.replace('.',',')+' × '+row.unitValue,'birim-carpim'));
         if(key==='description'&&row.bankDate)td.append(tag('small',' · Hesap kaydı '+row.bankDate.split('-').reverse().join('.')));
         if(entry?.partial)anyPartial=true;
         tr.append(td);
@@ -341,6 +343,7 @@ function openCalculator(row, number, dialogFields=null) {
   form.elements.zeroCosts.checked=!row._editedKeys?.has('cif')&&prior?.zeroCosts===true;
   form.elements.standardImport.checked=prior?.standardImport===true&&direction==='İthalat';
   form.elements.vatExtras.value=prior?.vatExtras??'';
+  form.elements.unitValue.value=prior?.unitValue??'';birimKiymetNotu();
   updateStandardFields();
   $('all-taxes').checked=prior?.complete===true && !row._calcStale && row._calcDirection===direction;
   const taxBody=$('calc-taxes');taxBody.replaceChildren();
@@ -398,7 +401,7 @@ function calcInputs() {
   const taxes=Object.fromEntries(taxColumns.map(([key])=>[key,{
     amount:data.get(key+'-amount')??'',rate:form.elements[key+'-rate']?.dataset.tariffRate==='true'?'':data.get(key+'-rate')??'',base:data.get(key+'-base')??''
   }]));
-  return {directValue:data.get('directValue')??'',unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
+  return {directValue:data.get('directValue')??'',unitValue:String(data.get('unitValue')??'').trim(),unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
     insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes,gvMense:menseKural&&data.get('mense')?menseKural:null,useTariff:!data.has('manualTariff')&&validDate(data.get('taxDate')),manualTariff:data.has('manualTariff'),pureSpecific:data.has('pureSpecific'),ozelOtv:data.has('ozelOtv'),...Object.fromEntries(tariffFields.map(n=>[n,data.get(n)??'']))};
 }
 function readCalcRow(){
@@ -773,6 +776,26 @@ function followPoolQuantity(){
 $('calc-description').addEventListener('change',fillFromPool);
 $('calc-description').addEventListener('input',fillFromPool);
 $('row-calc').elements.quantity.addEventListener('input',followPoolQuantity);
+// Birim kıymet: kıymet = miktar × birim kıymet (altında gram × gram fiyatı).
+function birimKiymetNotu(){
+  const f=$('row-calc').elements, u=f.unitValue.value.trim(), not=$('unit-value-note');
+  if(!u){not.textContent='';return;}
+  if(!birimGecerli(u)){not.textContent='Birim kıymet sayı olmalı (ör. 6.150,0000).';return;}
+  const k=birimCarpimi(f.quantity.value,u);
+  if(k===null){not.textContent='Kıymeti hesaplamak için miktarı gir.';return;}
+  not.textContent=f.quantity.value.replace('.',',')+' '+(f.unit.value||'birim')+' × '+u+' TL = '+asTl(cents(k))+' TL';
+}
+function birimKiymetUygula(){
+  const f=$('row-calc').elements, k=birimCarpimi(f.quantity.value,f.unitValue.value);
+  if(k!==null&&f.directValue.value!==k){f.directValue.value=k;f.directValue.dataset.entered='true';f.directValue.dispatchEvent(new Event('input',{bubbles:true}));}
+  birimKiymetNotu();
+}
+for(const n of ['unitValue','quantity','unit'])$('row-calc').elements[n].addEventListener('input',birimKiymetUygula);
+$('ibare-ekle').addEventListener('click',()=>{
+  const ilk=rows.find(r=>r?._savedCalc?.unitValue);
+  const metin=hazirIbare($('ibare-tur').value,{tarih:$('event-date').value,birim:ilk?.unit||'',birimKiymet:ilk?._savedCalc.unitValue||'',ayar:$('ibare-ayar').value.trim()||'……'});
+  const n=$('notes');n.value=(n.value.trim()?n.value.trim()+'\n':'')+metin;n.dispatchEvent(new Event('input',{bubbles:true}));n.focus();
+});
 // Menşe seçeneklerini doldur
 {const sel=$('calc-mense');for(const u of ULKELER){const o=document.createElement('option');o.value=u.ad;o.textContent=u.ad;sel.append(o);}
  sel.addEventListener('change',()=>{if(sel.value)menseYukle();});}

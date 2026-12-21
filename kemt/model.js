@@ -101,6 +101,7 @@ export function validate(rows) {
       throw new Error(num+'. kalem: Tarife no 6, 8, 10 veya 12 haneli olmalı ya da boş bırakılmalı.');
     try {item.directValue=cents(r.directValue);}
     catch(err) {throw new Error(num+'. kalem · Kıymet: '+err.message);}
+    item.unitValue=typeof r._savedCalc?.unitValue==='string'?r._savedCalc.unitValue.slice(0,24):'';
     item.shortGtip=Boolean(gtip && gtip.length<12);
     item.calculated=Boolean(r._savedCalc);
     item.bankDate=typeof r._bankDate==="string"?r._bankDate:"";

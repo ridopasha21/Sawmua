@@ -181,3 +181,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 20.12.2026: Mevzuattan söz edilen yerde yalnız madde numarası yazılmasın; madde metni altta görünsün ya da dokununca açılsın. (Taşıt ve Yolcu’da, ardından Araştırma ve KEMT’teki madde atıflarında yapıldı. Avcı’daki dayanaklar tarife notu olduğu için kapsam dışı.)
 - 20.12.2026: Gönderilen Excel tarife derlemesi için ayrı modül, adı “GTİP Sörfü”. (Yapıldı: `sorf/`, resmî verilerle; Excel yalnız eksik bulmak için kullanıldı. Excel’deki ama sitede olmayan sütunlar `docs/ortak-calisma.md`’de.)
 - 21.12.2026: Sörf ve Araştırma pozisyona göre de aranabilmeli; Sörf’te istenen sayfa seçilebilmeli; satırlar sırayla üç renkte olmalı ki nerede kalındığı karışmasın. (Yapıldı.)
+- 21.12.2026: Altın GTİP’inde gram hesabı yapılıyor; KEMT’te kıymet birim kıymet × birim sayısı olarak hesaplanmalı, ek notlara düzenlenebilir bir ibare konmalı. (Yapıldı: birim kıymet alanı, hazır ibare.)
