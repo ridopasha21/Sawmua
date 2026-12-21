@@ -129,6 +129,8 @@ test('Sörf mobil: KKDF filtresi yalnız rozetli satırları gösterir ve seçim
   const ara = page.locator('#ara');
   const kart = kod => page.locator('.sorf-satir').filter({ has: page.getByText(kod, { exact: true }) });
   await expect(filtre).toBeVisible();
+  await expect(page.locator('#fasil')).toHaveValue('85');
+  await expect(page.locator('#durum')).toHaveText(/Fasıl 85.*GTİP/);
   await ara.fill('850110910000');
   await expect(kart('8501.10.91.00.00')).toBeVisible();
   await filtre.check();
