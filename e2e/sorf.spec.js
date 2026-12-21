@@ -74,13 +74,13 @@ test('Sörf: masaüstünde Araştırma yeni sekmede, arama ve kart açık kalır
   await expect(page.locator('#fasil')).toHaveValue('85');
   await expect(page.locator('#durum')).toHaveText(/Fasıl 85.*GTİP/);
   await page.locator('#ara').fill('850110910000');
+  await expect(page).toHaveURL(/#850110910000$/);
   const satir = page.locator('.sorf-satir').filter({ has: page.getByText('8501.10.91.00.00', { exact: true }) });
   await satir.locator('summary').click();
   const baglanti = satir.locator('.sorf-git');
   await expect(baglanti).toHaveAttribute('target', '_blank');
   await expect(baglanti).toHaveAttribute('rel', 'noopener');
   await expect(page.locator('.sidebar a[href="../kart/"]')).toHaveAttribute('target', '_blank');
-  await expect(page).toHaveURL(/#850110910000$/);
   const asilAdres = page.url();
   const [yeni] = await Promise.all([page.waitForEvent('popup'), baglanti.click()]);
   await expect(yeni).toHaveURL(/\/kart\/\?gtip=850110910000$/);
