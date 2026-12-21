@@ -145,3 +145,38 @@ test('Sörf mobil: KKDF filtresi yalnız rozetli satırları gösterir ve seçim
   await filtre.uncheck();
   await expect(kart('8539.51.00.00.00')).toBeVisible();
 });
+
+test('Sörf: AB EBTI gerçek arşivle süzülür, emsal metni ve resmî fotoğraf gösterilir', async ({ page }) => {
+  const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aT6sAAAAASUVORK5CYII=', 'base64');
+  await page.route('**/PLBTIWIT-2024-000173_thumbnail363542.jpeg', r => r.fulfill({ contentType: 'image/png', body: image }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/sorf/#8516');
+  await expect(page.locator('#durum')).toContainText('Fasıl 85');
+  const filter = page.getByRole('checkbox', { name: 'AB EBTI' });
+  const row = page.locator('.sorf-satir').filter({ has: page.getByText('8516.32.00.00.19', { exact: true }) });
+  await expect(row.locator('.sorf-ebti-rozet')).toHaveText('AB EBTI');
+  await filter.check();
+  await expect(page.locator('#durum')).toContainText('süzgece uyan');
+  await expect(row).toBeVisible();
+  await expect(page.getByText('8516.21.00.00.00', { exact: true })).toHaveCount(0);
+  await expect(page.locator('.sorf-satir')).toHaveCount(43);
+  await expect(page.locator('.sorf-ebti-rozet')).toHaveCount(43);
+  await row.locator(':scope > summary').click();
+  await row.getByText(/AB EBTI emsalleri/).click();
+  const card = row.locator('.ebti-karar').filter({ hasText: 'PLBTIWIT-2024-000173' });
+  await expect(card).toContainText('Eşyanın açıklaması');
+  await expect(card).toContainText('Sınıflandırma gerekçesi');
+  await expect(card.locator('img')).toBeVisible();
+  await expect.poll(() => card.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(row.getByRole('link', { name: 'ABD CROSS resmî araması' })).toHaveAttribute('href', 'https://rulings.cbp.gov/home');
+});
+
+test('Sörf: AB dosyası alınamazsa süzgeç pasif, yerli BTB etkilenmez', async ({ page }) => {
+  await page.route('**/data/ebti/index.json?*', r => r.abort());
+  await page.goto('/sorf/#851632');
+  await expect(page.locator('.sorf-satir').first()).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: 'AB EBTI' })).toBeDisabled();
+  await expect(page.locator('#onlem-secim input[value="btb"]')).toBeEnabled();
+  await expect(page.locator('#ebti-durum')).toContainText('yüklenemedi');
+  await expect(page.locator('.sorf-ebti-rozet')).toHaveCount(0);
+});

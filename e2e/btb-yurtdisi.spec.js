@@ -40,3 +40,11 @@ test('BTB arama: mobilde AB ve ABD erişilebilir, HS öneki seçime göre deği�
   await expect(panel.getByRole('button', {name: 'HS6’yı kopyala'})).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test('Araştırma: ortak HS6 AB karar kartını açar; ABD ayrı kaynak', async ({ page }) => {
+  await page.goto('/kart/?gtip=851632000019#btb-kap');
+  const panel = page.locator('#btb-yurtdisi');
+  await panel.locator('.ebti-emsaller summary').click();
+  await expect(panel.getByText('PLBTIWIT-2024-000173 · PL')).toBeVisible();
+  await expect(panel.getByRole('link', { name: /ABD CROSS aramasını aç/ })).toBeVisible();
+});

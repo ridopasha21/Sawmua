@@ -74,3 +74,4 @@
 :root[data-theme=dark] .sorf-satir:nth-child(3n+2){--sira:#d9b65f;--sira-bg:#27231a}
 :root[data-theme=dark] .sorf-satir:nth-child(3n){--sira:#a5aaea;--sira-bg:#1e2030}
 @media print{.sorf-satir{background:#fff}}
+.sorf-ebti-rozet{border-style:dashed}

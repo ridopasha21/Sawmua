@@ -10,7 +10,7 @@ import { saptirmaRiski, ihtisasYukle } from '../modules/saptirma.js';
 import { tpsaYukle } from '../modules/tpsa.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
 import { btbIndexYukle, btbKod, btbTaramaNotu, resimUrl, noktali as btbNoktali } from '../modules/btb.js';
-import { btbYurtdisiKur } from '../modules/btb-yurtdisi.js';
+import { btbYurtdisiKur } from '../modules/btb-yurtdisi.js?v=ebti';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 import { BELGELER } from '../data/mevzuat.js';
 import { atifAcici, atifliMetin, atifVarMi, metinAnahtari } from '../modules/madde-metni.js';

@@ -10,6 +10,7 @@ import { kontenjanYukle } from './kontenjan.js';
 import { ugdYukle, ugdBul } from './urun-guvenligi.js';
 import { kullanilmisYukle } from './kullanilmis.js';
 import { izinYukle } from './ithalat-izin.js';
+import { ebtiEsle, ebtiYukle } from './ebti.js';
 import { btbIndexYukle } from './btb.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
 
@@ -42,9 +43,9 @@ export const SUZGEC_ONLEMLERI = Object.freeze([
 /** Sörf için gereken bütün listeler; biri yüklenemezse o sütun “yüklenemedi” der (null). */
 export async function veriYukle() {
   const al = p => p.catch(() => null);
-  const [kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb] = await Promise.all(
-    [kosulluYukle(), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle(), izinYukle(), btbIndexYukle()].map(al));
-  return { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb };
+  const [kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti] = await Promise.all(
+    [kosulluYukle(), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle(), izinYukle(), btbIndexYukle(), ebtiYukle()].map(al));
+  return { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti };
 }
 
 const OLASI_BILGI = new Set(['damping', 'korunma', 'trt', 'denetim']);
@@ -87,7 +88,7 @@ export function satirOzeti(gtip, tarih, v) {
     onlem.gozetim = g.kesin.length ? { durum: 'var', etiket: [...new Set(g.kesin.map(k => k.teblig).filter(Boolean))].join(', ') } : g.olasi.length ? { durum: 'olasi' } : { durum: 'yok' };
   } else onlem.gozetim = { durum: 'yuklenemedi' };
   for (const o of ONLEMLER) if (!onlem[o.id]) onlem[o.id] = { durum: 'yuklenemedi' };
-  return { gtip, vergi, onlem, kkdfRozet, ayrinti: dig.filter(s => s.id !== 'kkdf') };
+  return { gtip, vergi, onlem, kkdfRozet, ebti: ebtiEsle(v.ebti, gtip), ayrinti: dig.filter(s => s.id !== 'kkdf') };
 }
 
 /** Fasıl ağacından 12 haneli satırlar: { gtip, tire, tanim, yol: [üst tanımlar] }. agac: data/tarife/agac/NN.json */
@@ -116,6 +117,7 @@ export function suz(satirlar, { secili = [], metin = '', olasiDahil = true, verg
     if (sozler.length) { const t = katla(r.tanim + ' ' + r.yol.join(' ')); if (!sozler.every(w => t.includes(w))) return false; }
     if (vergi && r.ozet.vergi[vergi.tur].durum !== vergi.durum) return false;
     return secili.every(id => {
+      if (id === 'ebti') return (r.ozet?.ebti?.adet ?? 0) > 0;
       if (id === 'kkdf') return Boolean(r.ozet.kkdfRozet);
       const d = r.ozet.onlem[id]?.durum;
       return d === 'var' || (olasiDahil && d === 'olasi');
