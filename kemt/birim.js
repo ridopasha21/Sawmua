@@ -1,11 +1,11 @@
 // Birim kıymetle kalem kıymeti: miktar × birim kıymet (ör. altında gram × gram fiyatı).
 // Tam sayı aritmetiği; sonuç kuruşa yarım yukarı yuvarlanır. Geçersiz girişte null.
-const ondalik = (s, enCok) => {
+const ondalik = (s, enCok, tutar = true) => {
   const t = String(s ?? '').trim().replace(/\s/g, '');
-  // Türkçe yazım: virgül ondalıktır (6.150,0000). Virgülsüz 6.150 ya da 1.006.140 binlik ayracı sayılır; 6150.5 ondalıktır.
+  // Gruplama yalnız parasal alanlarda uygulanır. Türkçe tutar yazımı: virgül ondalıktır (6.150,0000). Virgülsüz 6.150 ya da 1.006.140 binlik ayracı sayılır; 6150.5 ondalıktır.
   let n = t;
-  if (/,/.test(t)) n = t.replace(/\./g, '').replace(',', '.');
-  else if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(t)) n = t.replace(/\./g, '');
+  if (/,/.test(t)) n = (tutar ? t.replace(/\./g, '') : t).replace(',', '.');
+  else if (tutar && /^[1-9]\d{0,2}(\.\d{3})+$/.test(t)) n = t.replace(/\./g, '');
   const m = new RegExp('^(\\d{1,12})(?:\\.(\\d{1,' + enCok + '}))?$').exec(n);
   if (!m) return null;
   const k = (m[2] ?? '').padEnd(enCok, '0');
@@ -13,7 +13,7 @@ const ondalik = (s, enCok) => {
 };
 
 export function birimCarpimi(miktar, birimKiymet) {
-  const q = ondalik(miktar, 6), u = ondalik(birimKiymet, 4);
+  const q = ondalik(miktar, 6, false), u = ondalik(birimKiymet, 4);
   if (!q || !u || q.tam === 0n || u.tam === 0n) return null;
   const pay = q.tam * u.tam * 100n, payda = q.olcek * u.olcek;
   const kurus = (pay * 2n + payda) / (2n * payda);
@@ -46,7 +46,7 @@ export function hazirIbare(tur, { tarih = '', birim = '', birimKiymet = '', ayar
  * gram × milyem / 1000 × külçe gram fiyatı. Kuruşa yarım yukarı yuvarlanır. Eksik veya geçersizse null.
  */
 export function kulceBedeli(gram, milyem, fiyat) {
-  const g = ondalik(gram, 6), m = ondalik(milyem, 3), f = ondalik(fiyat, 4);
+  const g = ondalik(gram, 6, false), m = ondalik(milyem, 3), f = ondalik(fiyat, 4);
   if (!g || !m || !f || g.tam === 0n || m.tam === 0n || f.tam === 0n) return null;
   if (m.tam > 1000n * m.olcek) return null;
   const pay = g.tam * m.tam * f.tam * 100n, payda = g.olcek * m.olcek * 1000n * f.olcek;

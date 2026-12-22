@@ -798,3 +798,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Uygulama: Yeni girdiyle otomatik doldurulan vergileri ilk önizlemeye ve kaydetme imzasına kat. Altı KEMT vergisi belirliyse onay öncesi CIF yanında yalnız ön hesap göster; eksikse adını yaz. Belgeye aktarımda mevcut vergi tamlığı onayı korunur.
 - Dosyalar: `kemt/{app.js,index.html}`, `e2e/kemt-{birim,akisi}.spec.js`, `docs/kullanici-istekleri.md`. Kontrol: 13 × 3.500 TL, eksik kültür kesintisi, onay ve belgeye aktarım. Açık: canlı yayın onayı.
 - PR: [KEMT birim kıymet hesabı](https://github.com/ridopasha21/Sawmua/pull/142).
+
+### 22.12.2026 · Maviş · KEMT sepetinde farklı tarihli kayıtlar
+
+- Kapsam: KEMT sepeti, hesap formu, çıktı kontrolü ve testler. Aynı tarihli hesap akışı korunur; farklı tarihli kayıt yeni tarihte yeniden hesaplanacak kalem olarak taşınır. Kayıtlı vergi veya özel matrah yeni tarihe taşınmaz.
+- Farklı tarihli kayıt aynı sepete eklenir, miktarı değişebilir. Sepet toplamına arşiv değerleri katılmaz. Belgeye yalnız eşya, GTİP, miktar, arşiv kıymet önerisi ve seçilen vergi tarihi aktarılır. Yeniden hesaplanıp doğrulanana kadar yazdırma düğmesi işlemi durdurur.
+- Üç ondalık basamaklı gram/kg miktarlarında nokta artık binlik ayırıcı sayılmaz; parasal giriş kuralları değişmez.
+- Dosyalar: `kemt/{app,cart,birim}.js`, `kemt/index.html`, `modules/tax-bank.js`, `tests/{cart,kemt-birim}.test.js`, `e2e/{kemt-akisi,kemt-sepet-tarih}.spec.js`, `docs/kullanici-istekleri.md`. Açık: canlı yayın onayı.
+- PR: [KEMT sepetinde farklı tarihler](https://github.com/ridopasha21/Sawmua/pull/143).

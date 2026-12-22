@@ -197,3 +197,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **21.12.2026 · ABD CROSS:** Sörf'te filtre ve rozet, BTB bölümünde gerçek karar, eşya açıklaması, gerekçe ve varsa doğrulanmış görsel. İlk adım: beş resmî karar, yerel HS6 dizini ve kaynak bağlantıları. Tam otomatik arşiv ve kamuya açık görseller doğrulanmadı. Vergi/GTİP tayini bu emsal seçkisinden yapılmaz.
 
 - **KEMT birim kıymet (22.12.2026):** “Birim kıymet girdiğimde gümrüklenmiş değer de hesaplansın.” Uygulama: CIF yanında sonucu, onay gereğini veya eksik vergiyi göster. Eksik vergi sıfır sayılmaz.
+
+- **KEMT sepeti (22.12.2026):** “Farklı tarihlerde kaydettiğim ürünleri aynı sepete ekleyebileyim.” Uygulama: Seçili vergi tarihinden farklı kayıt eski vergiler olmadan belgeye aktarılır, kıymet ve vergiler yeniden doğrulanır.

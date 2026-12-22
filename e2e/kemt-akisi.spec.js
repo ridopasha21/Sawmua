@@ -103,7 +103,8 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
     await page.locator('#tax-bank > summary').click();
     const products = page.locator('#bank-products');
     await page.locator('#bank-date').fill('2027-01-01');
-    await expect(products.getByRole('button', { name: item + ' sepete ekle' })).toBeDisabled();
+    await expect(products.getByRole('button', { name: item + ' sepete ekle' })).toBeEnabled();
+    await expect(products).toContainText('Eski vergiler aktarılmaz');
     await expect(page.locator('#bank-badge')).toHaveText('Sepet: 0');
     await page.locator('#bank-date').fill(taxDate);
     await expect(products.locator('article')).toHaveCount(1);
