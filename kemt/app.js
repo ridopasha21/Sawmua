@@ -8,7 +8,7 @@ import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.
 import { mountCart } from './cart.js?v=altin-yedek';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
-import { calculateItem } from './calculate.js?v=kulce-kdv';
+import { calculateItem } from './calculate.js?v=kdv-matrah-onayi';
 import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, gtsDisiMetni } from '../modules/mense.js';
@@ -122,7 +122,7 @@ function editor() {
       hucreler[key]=input;
       if(key==='quantity')input.addEventListener('focus',()=>{
         // Miktar değişince kıymet ve vergiler aynı oranda yeniden hesaplanır (yalnız hesabı güncel kalemde).
-        if(row._savedCalc&&typeof row._savedCalc==='object'&&!row._calcStale&&!row._olcekKaynak)row._olcekKaynak={miktar:row.quantity,request:row._savedCalc};
+        if(row._savedCalc&&typeof row._savedCalc==='object'&&!row._calcStale&&!row._savedCalc.kdvMatrahOnayi&&!row._olcekKaynak)row._olcekKaynak={miktar:row.quantity,request:row._savedCalc};
       });
       input.addEventListener('input',()=>{
         const reviewChanged=row._bankReview&&reviewKeys.includes(key)&&input.value!==row[key];
@@ -227,7 +227,9 @@ function show({printing=false}={}) {
       meta.append(tag('dt',label),tag('dd',value));
     const head=$('lines').tHead,body=$('lines').tBodies[0], summary=$('summary');
     const taxSummary=$('tax-summary');
-    $('notes-text').textContent=$('notes').value.trim();
+    const kdvNotlari=items.filter(row=>row.kdvMatrahOnayi)
+      .map(row=>row.num+'. kalem: KDV tutarı kullanıcı seçimiyle esas alındı; külçe bedeli düşülmedi.');
+    $('notes-text').textContent=[$('notes').value.trim(),...kdvNotlari].filter(Boolean).join('\n');
     $('doc-notes').hidden=!$('notes-text').textContent;
     const colgroup=$('lines').querySelector('colgroup');
     const direct=items.some(row=>row.directValue!==null);
@@ -473,6 +475,7 @@ function openCalculator(row, number, dialogFields=null) {
   for(const name of tariffFields)form.elements[name].value=prior?.[name]??'';
   form.elements.kulceUygula.checked=prior?.kulceUygula??Boolean(prior?.kulceMilyem||prior?.kulceFiyat);
   $('kulce-elle-giris').open=false;
+  form.elements.kdvMatrahOnayi.checked=prior?.kdvMatrahOnayi===true&&!row._calcStale;
   delete form.elements.kulceGram.dataset.miktardan;
   if(!form.elements.taxDate.value&&row._bankReview)form.elements.taxDate.value=row._bankReview.date;
   otomatikVergiTarihi(form);
@@ -565,7 +568,7 @@ function calcInputs() {
     amount:data.get(key+'-amount')??'',rate:form.elements[key+'-rate']?.dataset.tariffRate==='true'?'':data.get(key+'-rate')??'',base:data.get(key+'-base')??''
   }]));
   return {directValue:data.get('directValue')??'',unitValue:String(data.get('unitValue')??'').trim(),unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
-    cultureAutoZero:form.elements['culture-amount']?.dataset.otomatik==='true',insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes,gvMense:menseKural&&data.get('mense')?menseKural:null,useTariff:!data.has('manualTariff')&&validDate(data.get('taxDate')),manualTariff:data.has('manualTariff'),pureSpecific:data.has('pureSpecific'),ozelOtv:data.has('ozelOtv'),kulceUygula:data.has('kulceUygula'),...Object.fromEntries(tariffFields.map(n=>[n,data.get(n)??'']))};
+    cultureAutoZero:form.elements['culture-amount']?.dataset.otomatik==='true',insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes,gvMense:menseKural&&data.get('mense')?menseKural:null,useTariff:!data.has('manualTariff')&&validDate(data.get('taxDate')),manualTariff:data.has('manualTariff'),pureSpecific:data.has('pureSpecific'),ozelOtv:data.has('ozelOtv'),kulceUygula:data.has('kulceUygula'),kdvMatrahOnayi:data.has('kdvMatrahOnayi')&&!data.has('kulceUygula'),...Object.fromEntries(tariffFields.map(n=>[n,data.get(n)??'']))};
 }
 function readCalcRow(){
   const data=new FormData($('row-calc'));
@@ -862,10 +865,13 @@ function showUnitValueResult(result,pending){
 function renderKulceKdv(result,pending=[]) {
   const el=$('kulce-kdv-sonuc');
   const vat=result?.audit.find(line=>line.key==='kdv'), tutar=vat?cents(vat.amount):null;
+  const f=$('row-calc').elements;
+  $('kdv-matrah-onayi-alani').hidden=!(tutar!==null&&result.fields.cif&&!pending.length&&
+    !result.missingTariff.length&&!f.kulceUygula.checked&&(result.kulceKdvOnHesap||result.kdvMatrahOnayli));
   let metin='KDV: hesap bekleniyor';
   if(tutar!==null){
     const oran=String(vat.rate??'');
-    const etiket=result.kulceKdvOnHesap||pending.length||result.provisionalBasis?'KDV (ön hesap)':vat.manual?'KDV (elle girilen)':'KDV';
+    const etiket=result.kulceKdvOnHesap||pending.length||result.provisionalBasis?'KDV (ön hesap)':result.kdvMatrahOnayli?'KDV (kullanıcı seçimi)':vat.manual?'KDV (elle girilen)':'KDV';
     const matrah=vat.basis?cents(vat.basis):null;
     const aciklama=matrah!==null&&/^\d+(?:[.,]\d+)?$/.test(oran)?' ('+asTl(matrah)+' TL × %'+oran.replace('.',',')+')':'';
     metin=etiket+': '+asTl(tutar)+' TL'+aciklama;
@@ -882,6 +888,7 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
     const rate=t.rule?taxRateText(t.rule):t.rate&&/^\d+(?:[.,]\d+)?$/.test(t.rate)?'%'+t.rate.replace('.',','):t.rate||'—';
     const amount=tag('td',cents(t.amount)===0n?'-':t.amount+' TL');amount.className='amount';
     if(t.key==='kdv'&&result.kulceKdvOnHesap)label.textContent+=' (ön hesap)';
+    if(t.key==='kdv'&&result.kdvMatrahOnayli)label.textContent+=' (kullanıcı seçimi)';
     row.append(label,tag('td',t.basis||'—'),tag('td',rate),amount);lines.append(row);
   }
   putAutoBases(result,pending.length>0);
@@ -903,7 +910,7 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   }
   $('calc-bases').textContent=[
     ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
-    ...(result.kulceKdvOnHesap?[(taslak?'Girdileri taslak kaydedebilirsin; KDV ön hesabı varakaya geçmez. Kesin kayıt için ':'Kesin kaydetmek için ')+'Özel KDV matrahını açıp külçe bilgilerini tamamla.']:[]),
+    ...(result.kulceKdvOnHesap?[(taslak?'Girdileri taslak kaydedebilirsin; KDV ön hesabı varakaya geçmez. Kesin kayıt için ':'Kesin kaydetmek için ')+'Özel KDV matrahını tamamla veya ayrıca doğruladığın matrah için KDV tutarını esas al.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
     ...(result.provisionalBasis?['Gümrüklenmiş değer için '+(result.direction==='İthalat'?'CIF':'FOB')+' gerekli. Kullanılan kıymet: '+result.provisionalBasis+'.']:!f.value?['Vergi dökümü tamamlanmadan gümrüklenmiş değer hesaplanmaz.']:[])
@@ -947,6 +954,7 @@ $('use-verified-value').addEventListener('click',()=>{
   if(!activeRow||!f.directValue.value||!f.directValue.validity.valid||$('use-verified-value').disabled)return;
   const target=$('direction').value==='İthalat'?f.cif:f.totalFob;
   target.value=f.directValue.value;
+  f.kdvMatrahOnayi.checked=false;
   f.directValue.value='';
   f.directValue.dataset.entered='false';
   $('detailed-values').open=true;
@@ -955,7 +963,7 @@ $('use-verified-value').addEventListener('click',()=>{
   updateCalcPreview();
   target.focus();
 });
-$('direction').addEventListener('change',()=>{resetCalculation();updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
+$('direction').addEventListener('change',()=>{$('kdv-matrah-onayi').checked=false;resetCalculation();updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
 // Havuzdan doldurma: eşya adı havuzdaki bir kayıtla tam eşleşince GTİP, birim, kıymet ve
 // (yalnız aynı vergiye esas tarihte) oranlar yazılır. Elle doldurulmuş GTİP/kıymet ezilmez.
 const poolFields=f=>[f.gtip,f.directValue,f.cif,f.unitValue,f.totalFob,f.unitFob,f.freight,f.insurance].map(x=>x.value).concat(f.zeroCosts.checked);
@@ -1091,6 +1099,8 @@ $('ibare-ekle').addEventListener('click',()=>{
  sel.addEventListener('change',()=>{if(sel.value)menseYukle();});}
 $('row-calc').addEventListener('input',event=>{
   if(event.target.closest('#calc-pool'))return; // Havuz adı hesabı değiştirmez.
+  if(!['kdv-matrah-onayi','all-taxes'].includes(event.target.id))
+    $('kdv-matrah-onayi').checked=false;
   if(activeRow?._bankReview&&reviewKeys.includes(event.target.name)){
     const form=event.target.form, f=form.elements, identity=reviewIdentity(f);
     if(identity!==form.dataset.reviewIdentity){
@@ -1153,14 +1163,14 @@ $('row-calc').addEventListener('submit',event=>{
     // Taslakta yalnız girdileri sakla; düşümsüz KDV ve diğer ön hesaplar belgeye taşınmaz.
     const fields=taslak?{...result.fields,tax:'',value:'',...Object.fromEntries(taxColumns.map(([key])=>[key,'']))}:result.fields;
     Object.assign(activeRow,itemKeys,fields,
-      {_savedCalc:taslak?{...request,complete:false}:request,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null,_olcekKaynak:null});
+      {_savedCalc:{...request,kdvMatrahOnayi:result.kdvMatrahOnayli,complete:taslak?false:request.complete},_calcDirection:documentDirection,_calcStale:false,_editedKeys:null,_olcekKaynak:null});
     if(activeRow._bankReview){
       activeRow._bankReview.kulceBekliyor=taslak;
       if(taslak&&validDate(request.taxDate))activeRow._bankReview.date=request.taxDate;
     }
     if(result.complete&&kemtTaxColumns.every(([key])=>result.fields[key]))delete activeRow._bankReview;
     const poolName=$('pool-name').value.trim()||[draft.description,draft.model].filter(Boolean).join(' · ').slice(0,120);
-    const pool=activeRow._bankReview?{message:'Arşiv kaleminin kıymet ve vergi kontrolü tamamlanmadı.'}:autoPool(poolName,draft,request,result);
+    const pool=activeRow._bankReview?{message:'Arşiv kaleminin kıymet ve vergi kontrolü tamamlanmadı.'}:result.kdvMatrahOnayli?{message:'Kaleme özel KDV seçimi ürün havuzuna aktarılmadı.'}:autoPool(poolName,draft,request,result);
     if(pool.saved)cartDraft.refresh();
     const at=rows.indexOf(activeRow),next=at+1;
     editor();
