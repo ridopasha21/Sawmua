@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {gtipPrefix,gtipDisplay,suggestions} from '../modules/gtip-picker.js';
+import {gtipPrefix,gtipDisplay,suggestions,treeSuggestions} from '../modules/gtip-picker.js';
 const shard = digit => JSON.parse(readFileSync(new URL('../data/tgtc/'+digit+'.json',import.meta.url)));
 test('noktalı arama ve baştaki sıfır korunur',()=>{
   assert.equal(gtipPrefix(' 09.02 '),'0902');
@@ -21,4 +21,15 @@ test('çay aramasında kısıtlaması, eksik eşleşme ve numara biçimi',()=>{
   const all=Array.from({length:10},(_,i)=>shard(i)).flat();
   assert.equal(new Set(all.map(r=>r[0])).size,15768);
   assert.ok(all.every(([code,name])=>/^\d{12}$/.test(code)&&name));
+});
+
+test('KEMT: 6205 / 6205.20 başlık, yalnız üç 12 haneli pamuklu gömlek önerisi',()=>{
+  const tree=JSON.parse(readFileSync(new URL('../data/tarife/agac/62.json',import.meta.url))).satirlar;
+  const options=treeSuggestions(tree,'620520');
+  assert.deepEqual(options.map(r=>gtipDisplay(r[0])),['6205.20.00.00.12','6205.20.00.00.13','6205.20.00.00.18']);
+  assert.deepEqual(options[0][3].map(x=>gtipDisplay(x.code)),['6205','6205.20']);
+  assert.match(options[0][3][0].description,/gömlek/);
+  assert.match(options[0][3][1].description,/Pamuktan/);
+  const others=treeSuggestions(tree,'620590800018')[0];
+  assert.ok(others[3].some(x=>x.code===''&&/Diğerleri/.test(x.description)));
 });
