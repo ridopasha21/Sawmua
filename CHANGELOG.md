@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: Oyunlarda eşya görseli
+
+- GTİP Avcısı, “Hangisi, neden?”, GTİP Yapbozu ve vergi oyununda eşyanın renkli çizimi görünür. Fasıl eşleştirmede eşya olmadığı için çizim yoktur.
+- Çizimler temsilîdir; malzeme, marka ve ölçü göstermez. Bir kısmı Microsoft Fluent Emoji (MIT lisansı, `oyunlar/gorsel-lisans.txt`), kalanı sawmua için çizildi. Fotoğraf ve BTB görseli kopyalanmadı; dışarıdan bir şey yüklenmez.
+
 ## 22.12.2026: README ve bakımcı rehberi
 
 - README siteyi artık pilot diye anlatmıyor: güncel bölümler, kaynak ve tarih ilkesi, gizlilik ve hata bildirme yolu yazıldı.

@@ -934,3 +934,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Tarayıcı kayıtları: `sawmua-kararlar-v1` (en çok 500), `sawmua-ustalik-v1` (fasıl başına son 10 cevap). KEMT yedeğine girmez.
 - Hazır eşya kıymetleri tahmindir; ikinci göz yalnız adı birebir aynı eşyada ve en az 8 kat farkta sorar.
 - Testler: `tests/{ayirt-edici,gerekce,kararlar,ikinci-goz,ustalik}.test.js`, `e2e/ne-sormali.spec.js`.
+
+### 22.12.2026 · Claude · Oyunlarda eşya görseli
+
+- Çizimler tek dosyada: `oyunlar/gorsel.svg` (her çizim bir `<symbol>`). Eşya numarası eşlemesi `data/oyun-gorsel.js`; “Hangisi, neden?” sorularında `gorsel` alanı `data/oyun-ayrim.js` içinde.
+- Hazır eşya listesine kontrol notu olmayan yeni eşya eklenirse çizimi de eklenir; `tests/oyunlar.test.js` eksik çizimde kalır.
+- Fotoğraf eklenmez: BTB görselleri kopyalanmaz, lisansı belirsiz görsel kullanılmaz. `kemt/` dosyaları değişmedi.
