@@ -26,16 +26,16 @@ test('Araştırma: rehber sonucu sayfadaki rehberi açar; KEMT bağlantısı ve 
   await expect(page.locator('#rehberler details[open]')).toHaveCount(1);
 });
 
-test('Ana sayfa: gündem, güncellemeler ve kullanım alanları; araştırma yalnız menüde', async ({ page }) => {
+test('Ana sayfa: hızlı hesap, çalışma yerleri, gündem ve güncellemeler', async ({ page }) => {
   await page.goto('/');
   const content = page.locator('#workspace');
   await expect(content.getByRole('heading', { level: 2 })).toHaveText([
-    'Gümrük Gündemi', 'Uygulama Güncellemeleri', 'Bu uygulamayla neler yapabilirsin?',
+    'Çalışma yerleri', 'Gümrük Gündemi', 'Uygulama Güncellemeleri',
   ]);
-  await expect(content.locator('.tool-card')).toHaveCount(3);
-  await expect(content.locator('input, a[href^="./kart/"], a[href^="./avci/"], a[href^="./sorf/"]')).toHaveCount(0);
+  await expect(content.locator('.tool-card')).toHaveCount(6);
+  await expect(content.locator('.mod-tuslari a')).toHaveText(['Genel vergi', 'Alkol', 'Sigara ve tütün', 'Altın ve ziynet', 'GK 235/3']);
   await expect(content.locator('.home-releases a[href$="/144"]')).toBeVisible();
-  await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Araştırma/, /KEMT varakası/, /Tarife Karşılaştırma/, /Yabancı plakalı taşıt/, /Yolcu muayenesi/, /GTİP sörfü/]);
+  await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Vergi Masası/, /Araştırma/, /KEMT varakası/, /Tarife Karşılaştırma/, /Yabancı plakalı taşıt/, /Yolcu muayenesi/, /GTİP sörfü/]);
   await page.locator('.nav-list').getByRole('link', { name: /Araştırma/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Araştırma' })).toBeVisible();
   await page.setViewportSize({width: 320, height: 720});
@@ -139,7 +139,7 @@ test('Araştırma: üst menü telefonda katlanır, masaüstünde hizalı ve gör
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await ac.click();
   await expect(ac).toHaveAttribute('aria-expanded', 'true');
-  await expect(moduller.getByRole('link')).toHaveCount(5);
+  await expect(moduller.getByRole('link')).toHaveCount(6);
   await expect(moduller.getByRole('link', { name: 'Yabancı plakalı taşıt' })).toHaveAttribute('href', '../tasit/');
   await moduller.getByRole('link', { name: 'GTİP sörfü' }).focus();
   await page.keyboard.press('Escape');

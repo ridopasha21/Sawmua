@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: SAWMUA 3.0 · Vergi Masası ve 3D Control Desk (yayımlanmadı, onay bekliyor)
+
+- Yeni sayfa `hesap/`: genel vergi, alkol, sigara ve tütün, altın ve GK 235/3 tek ekranda. Vergiler ve gümrüklenmiş değer yazdıkça çıkar; KDV onay kutusu yok. Kalemler sekmede saklanır, düzenlenir, çoğaltılır, silineni geri alınır, PDF’e yazdırılır ve KEMT belgesine aktarılır.
+- Ana sayfa: hızlı hesap girişi, hesap türleri ve altı çalışma yeri. Gündem ve güncellemeler altta.
+- Bütün sayfalar: ortak 3D tema, simgeli menü, telefonda beş düğmeli alt menü.
+- KEMT: eşya tablosu en üstte; kalem penceresinde sonuç ve düğmeler kaydırırken görünür. Hesap kuralları değişmedi.
+- Denetim, bulgular ve açık kararlar: `docs/sawmua-3-denetim.md`.
+
 ## 21.12.2026: Altında KDV matrahından külçe bedeli düşümü; varakanın imza düzeni
 
 - Ziynet eşyası ve sikkede (7113, 7114, 7118, 7115.90.00.00.21) KDV kalem hesabında “Külçe bedeli düşümü” bölümü açılır: has gram × milyem / 1000 × külçe gram fiyatı, KDV matrahından düşülür (KDV Kanunu m.23/e; KDV Genel Uygulama Tebliği III/A-4.2). Ayar seçilince milyem dolar (8: 333, 14: 585, 18: 750, 21: 875, 22: 916, 24: 995), düzeltilebilir. Has gram, birim gram ise miktardan dolar. Külçe fiyatı kullanıcı girer (Borsa İstanbul son işgünü kapanışı); site tahmin etmez.

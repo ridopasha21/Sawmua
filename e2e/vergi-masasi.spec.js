@@ -1,0 +1,132 @@
+import { test, expect } from '@playwright/test';
+
+const alan = (page, n) => page.locator(`#kalem [name=${n}]`);
+async function airwrap(page) {
+  await alan(page, 'ad').fill('Airwrap');
+  await alan(page, 'gtip').fill('8516.32.00.00.11');
+  await alan(page, 'kiymet').fill('11000');
+}
+test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date('2026-12-22T12:00:00+03:00')); });
+
+test('Ana sayfadan tek hareketle hesap: GTİP ve kıymet masada hazır gelir', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.hizli-hesap [name=gtip]').fill('8516.32.00.00.11');
+  await page.locator('.hizli-hesap [name=kiymet]').fill('11.000,00');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#deger')).toHaveText('18.690,00 TL');
+  await expect(page).toHaveURL(/\/hesap\/$/);
+});
+
+test('Canlı hesap, elle KDV, kalem ekleme, yenileme, silme ve geri alma', async ({ page }) => {
+  await page.goto('/hesap/');
+  await airwrap(page);
+  await expect(page.locator('#deger')).toHaveText('18.690,00 TL');
+  await expect(page.getByLabel('KDV tutarı (TL)')).toHaveValue('3.115,00');
+  await page.getByLabel('KDV tutarı (TL)').fill('3000,50');
+  await expect(page.locator('#deger')).toHaveText('18.575,50 TL');
+  await expect(page.getByRole('button', { name: 'KDV dayanağı: Elle' })).toBeVisible();
+  await page.getByRole('button', { name: 'KDV dayanağı: Elle' }).click();
+  await page.getByRole('button', { name: 'Otomatik değere dön' }).click();
+  await expect(page.locator('#deger')).toHaveText('18.690,00 TL');
+  await page.locator('#ekle').click();
+  const satir = page.locator('#kalem-tablo tbody tr');
+  await expect(satir).toHaveCount(1);
+  for (const v of ['11.000,00', '297,00', '3.300,00', '978,00', '3.115,00', '7.690,00', '18.690,00']) await expect(satir).toContainText(v);
+  await expect(alan(page, 'ad')).toHaveValue('');
+  await page.reload();
+  await expect(satir).toContainText('18.690,00');
+  await page.getByRole('button', { name: '1. kalemi sil' }).click();
+  await expect(satir).toHaveCount(0);
+  await page.getByRole('button', { name: 'Geri al' }).click();
+  await expect(satir).toHaveCount(1);
+  await page.getByRole('button', { name: '1. kalemi düzenle' }).click();
+  await alan(page, 'kiymet').fill('22000');
+  await page.getByRole('button', { name: 'Değişikliği kaydet' }).click();
+  await expect(satir).toHaveCount(1);
+  await expect(satir).toContainText('37.380,00');
+});
+
+test('Eksik oran sıfır görünmez; kalem eklenir ama genel toplam kesinleşmez ve KEMT’e gitmez', async ({ page }) => {
+  await page.goto('/hesap/');
+  await alan(page, 'ad').fill('Bilinmeyen'); await alan(page, 'kiymet').fill('1000');
+  await expect(page.locator('#deger')).toHaveText('—');
+  await expect(page.locator('#durum')).toContainText('Eksik: GV, İGV');
+  await expect(page.getByLabel('GV tutarı (TL)', { exact: true })).toHaveValue('');
+  await page.locator('#ekle').click();
+  await airwrap(page); await page.locator('#ekle').click();
+  await expect(page.locator('#kalem-tablo tfoot .gd')).toHaveText('—');
+  await page.getByRole('button', { name: 'KEMT varakasına aktar' }).click();
+  await expect(page.locator('#bildirim')).toContainText('1. kalem aktarılamaz');
+});
+
+test('Alkol, sigara, altın ve 235/3 aynı akışla hesaplanır', async ({ page }) => {
+  await page.goto('/hesap/#alkol');
+  await page.getByRole('button', { name: 'Viski', exact: true }).click();
+  await page.locator('#alt-kodlar button').first().click();
+  await alan(page, 'miktar').fill('2'); await alan(page, 'kiymet').fill('4000');
+  await expect(page.locator('#durum')).toContainText('ÖTV');
+  await alan(page, 'hacim').fill('700'); await alan(page, 'derece').fill('40');
+  await expect(page.locator('#deger')).toHaveText('6.297,17 TL');
+
+  await page.getByRole('button', { name: 'Sigara ve tütün' }).click();
+  await page.getByRole('button', { name: 'Sigara', exact: true }).click();
+  await page.locator('#alt-kodlar button').filter({ hasText: '2402.20.90.00.18' }).click();
+  await alan(page, 'birim').selectOption('karton'); await alan(page, 'miktar').fill('10'); await alan(page, 'kiymet').fill('5000');
+  await alan(page, 'psf').fill('110'); await alan(page, 'psfTuru').selectOption('paket');
+  await expect(page.locator('#deger')).toHaveText('17.848,85 TL');
+
+  await page.getByRole('button', { name: 'Altın ve ziynet' }).click();
+  await page.getByRole('button', { name: 'Altın takı', exact: true }).click();
+  await alan(page, 'miktar').fill('163,6'); await alan(page, 'kiymet').fill('6.150,0000');
+  await expect(page.locator('#deger')).toHaveText('—');
+  await expect(page.locator('#durum')).toContainText('Külçe düşümü');
+  await alan(page, 'ayar').selectOption('22'); await alan(page, 'kulceFiyat').fill('5.900');
+  await expect(page.locator('#deger')).toHaveText('1.634.220,03 TL');
+  await page.getByRole('button', { name: 'Düşümsüz, matrahı doğruladım' }).click();
+  await expect(page.locator('#deger')).toHaveText('1.811.052,00 TL');
+
+  await page.getByRole('button', { name: 'Alanları temizle' }).click();
+  await page.getByRole('button', { name: 'GK 235/3' }).click();
+  await alan(page, 'birim').selectOption('adet'); await page.getByText('Toplam', { exact: true }).click();
+  await airwrap(page);
+  await expect(page.locator('#iki-kat-sonuc')).toContainText('15.380,00 TL');
+});
+
+test('KEMT’e aktarılan kalem aynı değeri verir ve KEMT’in kendi hesabıyla örtüşür', async ({ page }) => {
+  await page.goto('/hesap/');
+  await airwrap(page); await page.locator('#ekle').click();
+  await page.getByRole('button', { name: 'KEMT varakasına aktar' }).click();
+  await expect(page).toHaveURL(/\/kemt\/$/);
+  await expect(page.locator('#screen-summary')).toContainText('18.690,00');
+  await page.getByRole('button', { name: '1. kalemi hesapla' }).click();
+  await expect(page.locator('#calc-preview')).toContainText('18.690,00');
+  await expect(page.locator('#calc-error')).toBeHidden();
+});
+
+test('Telefon: taşma yok, tek elle ekleme çubuğu, “Tümü” menüsü ve dağılım penceresi', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 720 });
+  await page.goto('/hesap/'); await airwrap(page);
+  await expect(page.locator('#cubuk-deger')).toHaveText('18.690,00 TL');
+  const sigar = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  expect(await sigar()).toBeTruthy();
+  await page.getByRole('button', { name: 'Ekle', exact: true }).click();
+  await expect(page.locator('#kalem-tablo tbody tr')).toHaveCount(1);
+  expect(await sigar()).toBeTruthy();
+  await airwrap(page);
+  await page.getByRole('button', { name: 'Vergi dağılımını aç' }).click();
+  await expect(page.locator('#dagilim')).toContainText('3.115,00 TL');
+  await page.locator('#dagilim-kapat').click();
+  await page.getByRole('button', { name: 'Tümü' }).click();
+  await expect(page.getByRole('navigation', { name: 'Mobil gezinme' }).getByRole('link', { name: 'Taşıt' })).toBeVisible();
+});
+
+test('Hareket azaltma tercihinde animasyon çalışmaz; baskıda tablo ve dayanaklar var', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/hesap/'); await airwrap(page);
+  expect(await page.locator('.katman').first().evaluate(e => getComputedStyle(e).animationName)).toBe('none');
+  await page.locator('#ekle').click();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#kalem-tablo')).toBeVisible();
+  await expect(page.locator('#baski-ayrinti')).toContainText('3350 sayılı');
+  await expect(page.locator('#kalem')).toBeHidden();
+});

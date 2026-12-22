@@ -1,0 +1,374 @@
+// Vergi Masası: tek ekranda girdi, canlı vergi dökümü ve kalem listesi. Hesap kuralları modules/hesap-motoru.js ve kemt/calculate.js içindedir.
+import { ANA_VERGILER, VERGI_ADI, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, ozelDurum } from '../modules/hesap-motoru.js';
+import { asTl, cents, LIMIT } from '../kemt/model.js?v=kdv-matrah-onayi';
+import { AYAR_MILYEM } from '../kemt/birim.js';
+import { readDraft, saveDraft } from '../kemt/draft.js';
+import { ULKELER } from '../modules/mense.js';
+import { treeSuggestions, gtipDisplay } from '../modules/gtip-picker.js';
+import { ucuncuListeMetni } from '../modules/ucuncu-liste.js';
+import { validDate } from '../hesaplama.js';
+import { katmanlar, kuleCiz, pay, RENK } from './kule.js';
+
+const $ = id => document.getElementById(id);
+const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+const dugme = (text, cls, fn, ad) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', fn); if (ad) b.setAttribute('aria-label', ad); return b; };
+const tl = n => n === null || n === undefined ? '—' : asTl(n) + ' TL';
+const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+const ANAHTAR = 'sawmua-vergi-masasi-v1';
+const form = $('kalem'), f = form.elements;
+const rakam = v => String(v ?? '').replace(/\D/g, '');
+
+let girdi = bosGirdi(bugun), mod = 'genel', kalemler = [], duzenlenen = -1, sonuc = null, menseVeri = null, menseIstek = null;
+
+// ---------- Menşe verisi (yalnız ülke seçilince yüklenir) ----------
+function menseYukle() {
+  return menseIstek ??= Promise.all(['ulkeler', 'igv-ulkeler'].map(n => fetch(new URL('../data/gumruk/' + n + '.json', import.meta.url)).then(r => { if (!r.ok) throw new Error(); return r.json(); })))
+    .then(([gv, igv]) => { menseVeri = { gv, igv }; ciz(); kalemCiz(); })
+    .catch(() => { menseIstek = null; bildir('Ülke oranları yüklenemedi. Bağlantını kontrol edip menşeyi yeniden seç.'); });
+}
+function hesapla(g) {
+  if (g.mense && !menseVeri) {
+    menseYukle();
+    const s = kalemHesapla({ ...g, mense: '' });
+    // Ülke oranı gelmeden Diğer Ülkeler sonucu kesinmiş gibi gösterilmez.
+    return { ...s, tamam: false, deger: null, toplam: null, ikiKat: null, eksik: [{ key: 'mense', ad: 'Menşe', neden: g.mense + ' oranları yükleniyor.' }, ...s.eksik] };
+  }
+  return kalemHesapla(g, { mense: menseVeri });
+}
+
+// ---------- Hızlı eşya seçimi ----------
+const HIZLI = {
+  alkol: { birim: 'şişe', liste: [['Bira', '2203'], ['Şarap', '2204.21'], ['Köpüklü şarap', '2204.10'], ['Viski', '2208.30'], ['Rom', '2208.40'], ['Cin', '2208.50'], ['Votka', '2208.60'], ['Likör', '2208.70'], ['Rakı ve diğerleri', '2208.90']] },
+  tutun: { birim: 'paket', liste: [['Sigara', '2402.20'], ['Puro ve sigarillo', '2402.10', 'adet'], ['Nargile tütünü', '2403.11.00.00.00', 'gram'], ['Sarmalık ve pipo tütünü', '2403.19', 'gram'], ['Makaron ve sigara kâğıdı', '4813', 'adet'], ['Nikotinli ürün', '2404', 'gram']] },
+  altin: { birim: 'gram', giris: 'birim', liste: [['Altın takı', '7113.19.00.00.11'], ['Pırlantalı altın takı', '7113.19.00.00.12'], ['Gümüş takı', '7113.11'], ['Sikke, ziynet altını', '7118'], ['Külçe ve işlenmemiş altın', '7108']] },
+};
+function modSec(yeni, { odak = false } = {}) {
+  mod = HIZLI[yeni] || yeni === 'gk235' ? yeni : 'genel';
+  for (const b of document.querySelectorAll('[data-mod]')) b.setAttribute('aria-pressed', String(b.dataset.mod === mod));
+  const h = HIZLI[mod], kap = $('hizli');
+  kap.hidden = !h;
+  kap.replaceChildren(...(h?.liste ?? []).map(([ad, kod, birim]) => dugme(ad, '', () => {
+    Object.assign(girdi, { ad: girdi.ad || ad, gtip: kod, birim: birim ?? h.birim, giris: h.giris ?? 'toplam', elle: {}, secim: {}, ozelSecim: '' });
+    formaYaz(); ciz(); altKodlar(kod, true);
+  })));
+  if (mod === 'gk235') girdi.ikiKat = true;
+  if (location.hash.slice(1) !== mod && (location.hash || mod !== 'genel')) history.replaceState(null, '', '#' + mod);
+  formaYaz(); ciz();
+  if (odak) (kap.hidden ? f.ad : kap.firstElementChild)?.focus();
+}
+
+// ---------- GTİP: hane blokları, tanım, alt kod seçimi ----------
+const agac = new Map();
+const agacYukle = fasil => { if (!agac.has(fasil)) agac.set(fasil, fetch(new URL('../data/tarife/agac/' + fasil + '.json', import.meta.url)).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(x => x.satirlar).catch(() => { agac.delete(fasil); return []; })); return agac.get(fasil); };
+const DUZEY = ['Pozisyon', 'Alt pozisyon', 'KN', 'Ulusal', 'İstatistik'];
+let haneOnce = '';
+function haneCiz() {
+  const d = rakam(girdi.gtip).slice(0, 12);
+  if (d === haneOnce && $('haneler').childElementCount) return;
+  haneOnce = d;
+  const parca = [d.slice(0, 4), ...[4, 6, 8, 10].map(i => d.slice(i, i + 2))], uzunluk = [4, 2, 2, 2, 2];
+  $('haneler').replaceChildren(...parca.map((p, i) => { const b = el('span', '', 'hane' + (p.length === uzunluk[i] ? ' dolu' : '')); b.append(el('b', p.padEnd(uzunluk[i], '·')), el('small', DUZEY[i])); return b; }));
+}
+async function altKodlar(ham, zorla = false) {
+  const d = rakam(ham), kap = $('alt-kodlar'), tanim = $('gtip-tanim');
+  if (d.length < 4) { kap.hidden = true; tanim.textContent = ''; return; }
+  const satirlar = await agacYukle(d.slice(0, 2));
+  if (rakam(girdi.gtip) !== d) return;
+  const bulunan = treeSuggestions(satirlar, d);
+  if (d.length === 12) {
+    kap.hidden = true;
+    const x = bulunan[0];
+    tanim.replaceChildren();
+    if (x) tanim.append([...x[3].slice(-2).map(p => p.description), x[1]].join(' › '), ' ', Object.assign(el('a', 'Araştırma’da aç'), { href: '../kart/?gtip=' + d }));
+    return;
+  }
+  tanim.textContent = bulunan.length ? '' : 'Bu kodla başlayan GTİP cetvelde yok.';
+  if (!zorla || !bulunan.length) { kap.hidden = true; return; }
+  kap.hidden = false;
+  kap.replaceChildren(el('p', 'Eşyaya uyan alt kodu seç (' + bulunan.length + '):'), ...bulunan.slice(0, 40).map(([kod, ad, , ust]) => {
+    const b = dugme('', '', () => { girdi.gtip = gtipDisplay(kod); kap.hidden = true; formaYaz(); ciz(); altKodlar(girdi.gtip); f.kiymet.focus(); });
+    b.append(el('b', gtipDisplay(kod)), el('span', [...ust.slice(1).map(p => p.description), ad].slice(-3).join(' › '))); return b;
+  }));
+}
+
+// ---------- Form ↔ girdi ----------
+const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger'];
+function formaYaz() {
+  for (const n of METIN) if (f[n].value !== girdi[n]) f[n].value = girdi[n];
+  for (const n of ['esas', 'giris']) f[n].value = girdi[n];
+  f.masrafYok.checked = girdi.masrafYok;
+  f.kulceMilyem.value = girdi.kulce.milyem; f.kulceFiyat.value = girdi.kulce.fiyat; f.kulceGram.value = girdi.kulce.gram;
+  f.ayar.value = Object.entries(AYAR_MILYEM).find(([, m]) => m === girdi.kulce.milyem)?.[0] ?? '';
+  $('iki-kat').checked = girdi.ikiKat;
+}
+form.addEventListener('input', e => {
+  const n = e.target.name;
+  if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false }); // Başka kodun oranı yeni koda taşınmaz.
+  if (n === 'tarih' && e.target.value !== girdi.tarih) girdi.secim = {};
+  if (METIN.includes(n)) girdi[n] = e.target.value;
+  else if (n === 'esas' || n === 'giris') girdi[n] = f[n].value;
+  else if (n === 'masrafYok') girdi.masrafYok = e.target.checked;
+  else if (n === 'ayar') { girdi.kulce.milyem = AYAR_MILYEM[e.target.value] ?? girdi.kulce.milyem; f.kulceMilyem.value = girdi.kulce.milyem; }
+  else if (n === 'kulceMilyem' || n === 'kulceFiyat' || n === 'kulceGram') girdi.kulce[{ kulceMilyem: 'milyem', kulceFiyat: 'fiyat', kulceGram: 'gram' }[n]] = e.target.value;
+  if (n === 'gtip') altKodlar(girdi.gtip, rakam(girdi.gtip).length >= 6 && !e.isTrusted);
+  ciz();
+});
+// Para alanları terk edilince okunur biçime gelir (1250.5 → 1.250,50); değer değişmez.
+form.addEventListener('focusout', e => {
+  if (!['kiymet', 'navlun', 'sigorta', 'psf', 'ek', 'diger'].includes(e.target.name) || !e.target.value.trim()) return;
+  if (e.target.name === 'kiymet' && girdi.giris === 'birim') return;
+  try { girdi[e.target.name] = e.target.value = asTl(cents(e.target.value)); } catch {}
+});
+for (const b of document.querySelectorAll('[data-kulce]')) b.addEventListener('click', () => { girdi.kdvDusumsuz = b.dataset.kulce === 'dusumsuz'; ciz(); });
+for (const b of document.querySelectorAll('[data-mod]')) b.addEventListener('click', () => modSec(b.dataset.mod));
+$('iki-kat').addEventListener('change', e => { girdi.ikiKat = e.target.checked; ciz(); });
+
+// ---------- Vergi satırları (oran ve tutar yerinde düzenlenir) ----------
+const KAYNAK = { oto: 'Otomatik', mense: 'Menşe', yok: 'Yok', elle: 'Elle', secim: 'Seçim', eksik: 'Eksik' };
+const renkAnahtari = key => ['gv', 'igv', 'otvTotal', 'kdv'].includes(key) ? key : 'diger';
+const satirlar = new Map();
+function vergiSatiri(key) {
+  if (satirlar.has(key)) return satirlar.get(key);
+  const kap = el('div', '', 'vergi'), ust = el('div', '', 'vergi-ust'), ad = el('span', VERGI_ADI[key], 'vergi-ad');
+  kap.style.setProperty('--renk', RENK[renkAnahtari(key)]);
+  const alan = (tur, etiket) => {
+    const i = el('input'); i.inputMode = 'decimal'; i.maxLength = 20; i.autocomplete = 'off'; i.setAttribute('aria-label', VERGI_ADI[key] + ' ' + etiket);
+    i.addEventListener('input', () => {
+      const e = girdi.elle[key] ??= {};
+      e[tur] = i.value;
+      if (tur === 'tutar' && i.value.trim()) { e.oran = ''; e.matrah = ''; }
+      if (tur !== 'tutar' && i.value.trim()) e.tutar = '';
+      if (!['oran', 'tutar', 'matrah'].some(t => e[t]?.trim())) delete girdi.elle[key];
+      delete girdi.secim[key]; ciz();
+    });
+    i.addEventListener('focus', () => i.select());
+    i.addEventListener('blur', () => ciz());
+    return i;
+  };
+  const oran = alan('oran', 'oranı (%)'), tutar = alan('tutar', 'tutarı (TL)'), matrah = alan('matrah', 'matrahı (TL)');
+  const oranKap = el('label', '', 'oran-kap'); oranKap.append('%', oran);
+  const kaynak = dugme('', 'kaynak', () => { const a = ayrinti.hidden; ayrinti.hidden = !a; kaynak.setAttribute('aria-expanded', String(a)); });
+  kaynak.setAttribute('aria-expanded', 'false');
+  const ayrinti = el('div', '', 'vergi-ayrinti'), uyari = el('div', '', 'vergi-uyari'); ayrinti.hidden = true;
+  const matrahKap = el('label', 'Matrah (TL)'), metin = el('p'), geri = dugme('Otomatik değere dön', '', () => { delete girdi.elle[key]; delete girdi.secim[key]; ciz(); });
+  matrahKap.append(matrah); ayrinti.append(matrahKap, metin, geri);
+  tutar.className = 'tutar'; ust.append(ad, oranKap, tutar, kaynak); kap.append(ust, uyari, ayrinti);
+  const x = { kap, oran, oranKap, tutar, matrah, kaynak, ayrinti, metin, geri, uyari };
+  satirlar.set(key, x); return x;
+}
+const yaz = (i, v) => { if (document.activeElement !== i && i.value !== v) i.value = v; };
+function vergiCiz() {
+  const s = sonuc, goster = s.satirlar.filter(x => ANA_VERGILER.includes(x.key) || x.tutar !== null || s.eksik.some(e => e.key === x.key));
+  const dugumler = goster.map(x => {
+    const v = vergiSatiri(x.key), e = girdi.elle[x.key] ?? {}, eksikMi = x.tutar === null && Boolean(s.kiymet.tl);
+    v.kap.className = 'vergi k-' + (x.tutar === null ? (eksikMi ? 'eksik' : 'bekliyor') : x.kaynak);
+    yaz(v.oran, e.oran ?? (e.tutar ? '' : /^[\d.,]+$/.test(x.oran) && x.kaynak !== 'yok' ? x.oran.replace('.', ',') : x.tutar === null && /^%[\d,]+$/.test(x.oranMetni) ? x.oranMetni.slice(1) : ''));
+    v.oranKap.classList.toggle('bos', !v.oran.value && document.activeElement !== v.oran);
+    yaz(v.tutar, e.tutar?.trim() ? e.tutar : x.tutar === null ? '' : asTl(x.tutar));
+    v.tutar.placeholder = eksikMi ? 'tutar yaz' : '—';
+    yaz(v.matrah, e.matrah ?? ''); v.matrah.placeholder = /^[\d.,]+$/.test(x.matrah) ? asTl(cents(x.matrah)) : 'otomatik';
+    v.kaynak.textContent = KAYNAK[x.tutar === null && !eksikMi ? (x.oranMetni ? 'oto' : 'eksik') : x.kaynak];
+    if (x.tutar === null && !eksikMi && !x.oranMetni) v.kaynak.textContent = '…';
+    v.kaynak.setAttribute('aria-label', x.ad + ' dayanağı: ' + v.kaynak.textContent);
+    v.metin.replaceChildren(...[x.oranMetni && 'Oran: ' + x.oranMetni, x.matrah && 'Matrah: ' + matrahYaz(x.matrah), x.not, x.donem].filter(Boolean).map(t => el('span', t)));
+    if (x.dayanak) { const a = el(x.url ? 'a' : 'span', x.dayanak); if (x.url) { a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } v.metin.append(a); }
+    if (x.kaynak === 'elle') v.metin.append(el('span', 'Kullanıcı girişi; dayanağı site doğrulamaz.'));
+    v.geri.hidden = !girdi.elle[x.key] && !girdi.secim[x.key];
+    const anahtar = JSON.stringify([eksikMi && x.neden, x.secenekler, girdi.secim[x.key]]);
+    if (v.uyari.dataset.anahtar !== anahtar) {
+      v.uyari.dataset.anahtar = anahtar; v.uyari.replaceChildren();
+      if (eksikMi) v.uyari.append(el('p', x.neden));
+      if (eksikMi || x.kaynak === 'secim') for (const c of x.secenekler) {
+        const b = dugme(c.label + ' · %' + String(c.percent).replace('.', ','), '', () => { girdi.secim[x.key] = c.percent; delete girdi.elle[x.key]; ciz(); });
+        b.setAttribute('aria-pressed', String(girdi.secim[x.key] === c.percent)); v.uyari.append(b);
+      }
+      if (eksikMi && !/^Özel ÖTV için gir|için önce diğer/.test(x.neden)) v.uyari.append(dugme('Uygulanmıyor: 0 TL', '', () => { girdi.elle[x.key] = { tutar: '0' }; ciz(); }, x.ad + ' uygulanmıyor, 0 TL yaz'));
+    }
+    v.uyari.hidden = !v.uyari.childElementCount;
+    return v.kap;
+  });
+  const kap = $('vergiler');
+  if (dugumler.length !== kap.childElementCount || dugumler.some((n, i) => kap.children[i] !== n)) kap.replaceChildren(...dugumler);
+}
+
+// ---------- Canlı çizim ----------
+let kuleOnce = '';
+function ciz() {
+  sonuc = hesapla(girdi);
+  const s = sonuc, oz = s.ozel;
+  haneCiz();
+  $('kur-alani').hidden = girdi.doviz === 'TL'; $('kur-ad').textContent = girdi.doviz;
+  $('fob-alan').hidden = girdi.esas !== 'FOB';
+  f.navlun.disabled = f.sigorta.disabled = girdi.masrafYok;
+  const kiymetHata = s.hatalar.find(h => h.alan === 'kiymet' || h.alan === 'kur');
+  $('kiymet-not').textContent = kiymetHata ? kiymetHata.metin : s.kiymet.aciklama ? s.kiymet.aciklama + ' = ' + asTl(cents(s.kiymet.tl)) + ' TL' : '';
+  $('kiymet-not').classList.toggle('hata', Boolean(kiymetHata));
+  f.kiymet.setAttribute('aria-invalid', String(kiymetHata?.alan === 'kiymet'));
+
+  // Özel ÖTV alanları yalnız GTİP gerektiriyorsa
+  const sig = oz.tur === 'sigara', icki = ['bira', 'alkol'].includes(oz.tur), tutun = oz.tur === 'tutun', b = oz.satir?.birim;
+  $('ozel-alan').hidden = !(sig || icki || tutun);
+  $('ozel-baslik').textContent = sig ? 'Sigara: ÖTV ölçüleri' : icki ? 'Alkollü içki: ÖTV ölçüleri' : 'Tütün mamulü: ÖTV ölçüleri';
+  const olculer = { paket: (sig && girdi.birim !== 'adet') || (sig && girdi.psfTuru === 'paket'), karton: sig && girdi.birim === 'karton', hacim: icki && girdi.birim !== 'litre', derece: icki && b !== 'litre',
+    miktar: (sig && !['adet', 'paket', 'karton'].includes(girdi.birim)) || (tutun && b && !(b === girdi.birim || (b === 'gram' && girdi.birim === 'kg'))), psf: sig || (tutun && Number(oz.satir?.oran) > 0) };
+  for (const x of document.querySelectorAll('[data-ozel]')) x.hidden = !olculer[x.dataset.ozel];
+  $('vergi-miktar-ad').textContent = sig ? 'Toplam sigara adedi' : b === 'adet' ? 'Toplam adet' : 'Net gram';
+  f.psfTuru.hidden = !sig;
+  const cok = oz.satirlar?.length > 1;
+  $('ozel-secim').replaceChildren(...(cok ? oz.satirlar : []).map(x => { const d = dugme(x.ad.replace('Tütün yerine geçen maddelerden yapılmış ', ''), '', () => { girdi.ozelSecim = x.secim; ciz(); }); d.setAttribute('aria-pressed', String(girdi.ozelSecim === x.secim)); return d; }));
+  $('ozel-not').textContent = oz.satir ? 'III sayılı liste ' + oz.satir.gtip + ': ' + ucuncuListeMetni(oz.satir) : '';
+  $('altin-alan').hidden = oz.tur !== 'altin';
+  $('kulce-alan').hidden = girdi.kdvDusumsuz;
+  for (const x of document.querySelectorAll('[data-kulce]')) x.setAttribute('aria-pressed', String((x.dataset.kulce === 'dusumsuz') === girdi.kdvDusumsuz));
+  $('ek-ozet').textContent = [girdi.mense || 'Diğer Ülkeler', girdi.tarih ? girdi.tarih.split('-').reverse().join('.') : 'tarih yok'].join(' · ');
+
+  vergiCiz();
+  const ek2 = girdi.ikiKat;
+  $('deger').textContent = s.tamam ? tl(s.deger) : '—';
+  $('vergi-toplam').textContent = s.bilinen !== null ? (s.tamam ? 'Vergiler: ' : 'Bulunan vergiler: ') + tl(s.bilinen) : '';
+  const d = $('durum'), hata = s.hatalar.find(h => !['kiymet', 'kur'].includes(h.alan));
+  d.className = 'durum ' + (s.tamam ? 'd-tamam' : s.kiymet.tl || hata ? 'd-eksik' : 'd-bekle');
+  const durumMetni = hata ? hata.metin : s.tamam ? 'Bütün vergiler belirli' : !s.kiymet.tl ? 'GTİP ve kıymet girince hesaplanır' : 'Eksik: ' + s.eksik.map(e => e.ad).join(', ');
+  if (d.textContent !== durumMetni) d.textContent = durumMetni;
+  $('cubuk-ad').textContent = s.tamam ? 'Gümrüklenmiş değer' : s.bilinen !== null ? 'Eksik var · bulunan vergi' : 'Gümrüklenmiş değer';
+  $('cubuk-deger').textContent = s.tamam ? tl(s.deger) : s.bilinen !== null ? tl(s.bilinen) : '—';
+
+  const ik = $('iki-kat-sonuc'); ik.hidden = !ek2;
+  if (ek2) {
+    ik.replaceChildren();
+    if (!s.ikiKat) ik.append(el('p', 'İki kat tutar, bütün vergiler belirlenince görünür.'));
+    else {
+      ik.append(el('span', '235/3 toplamı (GV, İGV, ÖTV, KDV × 2)'), el('strong', tl(s.ikiKat.toplam)), el('small', 'Yalnız GV + İGV’nin iki katı: ' + tl(s.ikiKat.yalnizGvIgv) + '. KDV ve ÖTV’nin dahil olup olmadığı doktrinde tartışmalı; uygulamada hepsi iki kat alınır.'));
+      if (s.ikiKat.disarida.length) ik.append(el('small', s.ikiKat.disarida.join(', ') + ' bu toplama girmedi; ayrıca değerlendir.'));
+      const a = el('a', '235/3 koşullarını kontrol et'); a.href = '../yolcu/#g2353'; ik.append(a);
+    }
+  }
+  $('notlar').replaceChildren(...s.notlar.map(n => el('li', n)));
+  const kl = s.kiymet.tl ? katmanlar(s) : [], imza = kl.map(k => k.key + k.tutar).join();
+  if (imza !== kuleOnce || !$('kule').firstChild) { kuleOnce = imza; kuleCiz($('kule'), kl); }
+  $('kule').disabled = !kl.length;
+  $('ekle').textContent = duzenlenen >= 0 ? 'Değişikliği kaydet' : 'Kalemi ekle';
+  $('vazgec').hidden = duzenlenen < 0;
+  sakla();
+}
+
+// ---------- Kalemler ----------
+function bildir(metin, eylem, fn) {
+  const b = $('bildirim'); clearTimeout(bildir.t);
+  b.replaceChildren(el('span', metin)); if (eylem) b.append(dugme(eylem, '', () => { fn(); b.hidden = true; }));
+  b.hidden = false; bildir.t = setTimeout(() => { b.hidden = true; }, 6000);
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (sonuc.hatalar.length) { bildir(sonuc.hatalar[0].metin); f[sonuc.hatalar[0].alan]?.focus?.(); return; }
+  if (!sonuc.kiymet.tl) { bildir('Kalemi eklemek için kıymeti yaz.'); f.kiymet.focus(); return; }
+  if (duzenlenen < 0 && kalemler.length >= LIMIT) { bildir('En fazla ' + LIMIT + ' kalem eklenebilir.'); return; }
+  const g = structuredClone(girdi), yeni = duzenlenen < 0, i = yeni ? kalemler.push(g) - 1 : duzenlenen;
+  if (!yeni) kalemler[i] = g;
+  bildir((i + 1) + '. kalem ' + (yeni ? 'eklendi' : 'güncellendi') + (sonuc.tamam ? ': ' + tl(sonuc.deger) : '. Eksik: ' + sonuc.eksik.map(x => x.ad).join(', ')));
+  yeniGirdi(); kalemCiz(i); f.ad.focus({ preventScroll: true });
+});
+function yeniGirdi() {
+  // Tarih, menşe ve mod sonraki kalemde aynı kalır; yeniden yazmak gerekmez.
+  const { tarih, mense, birim, giris, esas, doviz, kur } = girdi;
+  duzenlenen = -1; girdi = { ...bosGirdi(tarih), mense, birim, giris, esas, doviz, kur, ikiKat: mod === 'gk235' };
+  $('alt-kodlar').hidden = true; $('gtip-tanim').textContent = '';
+  formaYaz(); ciz();
+}
+$('sifirla').addEventListener('click', () => { yeniGirdi(); f.ad.focus(); });
+$('vazgec').addEventListener('click', () => { yeniGirdi(); kalemCiz(); });
+function duzenle(i) {
+  duzenlenen = i; girdi = structuredClone(kalemler[i]);
+  formaYaz(); ciz(); kalemCiz(); altKodlar(girdi.gtip); form.scrollIntoView({ block: 'start' }); f.kiymet.focus({ preventScroll: true });
+}
+function sil(i) {
+  const [x] = kalemler.splice(i, 1);
+  if (duzenlenen === i) yeniGirdi(); else if (duzenlenen > i) duzenlenen--;
+  kalemCiz(); bildir((i + 1) + '. kalem silindi.', 'Geri al', () => { kalemler.splice(i, 0, x); if (duzenlenen >= i) duzenlenen++; kalemCiz(); });
+}
+const matrahYaz = m => /^\d+[.,]\d{2}$/.test(m) ? asTl(cents(m)) + ' TL' : m;
+const hucre = (metin, etiket, cls = 'sayi') => { const td = el('td', metin, cls); td.dataset.ad = etiket; return td; };
+function kalemCiz(yeni = -1) {
+  const govde = $('kalem-tablo').tBodies[0], sonuclar = kalemler.map(hesapla), t = genelToplam(sonuclar);
+  $('kalem-tablo').hidden = !kalemler.length; $('kalem-bos').hidden = Boolean(kalemler.length);
+  $('kalemler-baslik').textContent = kalemler.length ? 'Kalemler (' + kalemler.length + ')' : 'Kalemler';
+  for (const id of ['kemt-aktar', 'yazdir', 'hepsini-sil']) $(id).disabled = !kalemler.length;
+  govde.replaceChildren(...sonuclar.map((s, i) => {
+    const g = kalemler[i], tr = el('tr'), n = key => { const x = s.satirlar.find(y => y.key === key); return !x || x.tutar === null ? (ANA_VERGILER.includes(key) ? '?' : '') : x.tutar === 0n ? '-' : asTl(x.tutar); };
+    tr.className = [s.tamam ? '' : 'eksik', i === yeni ? 'yeni' : '', i === duzenlenen ? 'duzenleniyor' : ''].filter(Boolean).join(' ');
+    const esya = el('td', '', 'esya'); esya.append(el('strong', g.ad || 'Adsız eşya'), el('small', [g.gtip || 'GTİP yok', g.miktar + ' ' + g.birim, g.mense].filter(Boolean).join(' · ')));
+    if (!s.tamam) esya.append(el('small', 'Eksik: ' + s.eksik.map(x => x.ad).join(', '), 'eksik-not'));
+    const digerKeys = ['emy', 'trt', 'culture', 'otherTax'], dg = digerKeys.map(k => s.satirlar.find(x => x.key === k)).filter(Boolean), dgT = dg.reduce((a, x) => a + (x.tutar ?? 0n), 0n);
+    const deger = hucre(s.tamam ? asTl(s.deger) : '—', 'Gümrüklenmiş değer', 'sayi gd'); if (g.ikiKat && s.ikiKat) deger.append(el('small', '235/3: ' + asTl(s.ikiKat.toplam)));
+    const is = el('td', '', 'islem no-print');
+    is.append(dugme('Düzenle', '', () => duzenle(i), (i + 1) + '. kalemi düzenle'), dugme('Çoğalt', '', () => { kalemler.splice(i + 1, 0, structuredClone(g)); kalemCiz(i + 1); }, (i + 1) + '. kalemi çoğalt'), dugme('Sil', '', () => sil(i), (i + 1) + '. kalemi sil'));
+    tr.append(el('td', String(i + 1), 'no'), esya, hucre(s.kiymet.tl ? asTl(s.cif ?? cents(s.kiymet.tl)) : '—', s.cif === null ? 'Kıymet (ön hesap)' : 'CIF kıymet'), hucre(n('gv'), 'GV'), hucre(n('igv'), 'İGV'), hucre(n('otvTotal'), 'ÖTV'), hucre(n('kdv') + (s.onHesap ? ' *' : ''), 'KDV'),
+      hucre(dg.some(x => x.tutar === null) ? '?' : dgT ? asTl(dgT) : '-', 'Diğer'), hucre(s.bilinen === null ? '—' : asTl(s.bilinen), s.tamam ? 'Toplam vergi' : 'Bulunan vergi'), deger, is);
+    return tr;
+  }));
+  const ayak = $('kalem-tablo').tFoot; ayak.replaceChildren();
+  if (kalemler.length) {
+    const tr = el('tr'), v = t.vergiler, y = n => n ? asTl(n) : '-';
+    const bas = el('th', 'Genel toplam'); bas.colSpan = 2; bas.scope = 'row';
+    const gd = hucre(t.kesin ? asTl(t.deger) : '—', 'Gümrüklenmiş değer', 'sayi gd'); if (t.kesin && kalemler.every(g => g.ikiKat)) gd.append(el('small', '235/3: ' + asTl(t.ikiKat)));
+    tr.append(bas, hucre(y(t.cif), 'CIF kıymet'), hucre(y(v.gv), 'GV'), hucre(y(v.igv), 'İGV'), hucre(y(v.otvTotal), 'ÖTV'), hucre(y(v.kdv), 'KDV'), hucre(y(v.emy + v.trt + v.culture + v.otherTax), 'Diğer'), hucre(y(t.vergi), t.kesin ? 'Toplam vergi' : 'Bulunan vergi'), gd, el('td', '', 'no-print bos-hucre'));
+    ayak.append(tr);
+  }
+  $('genel-not').textContent = !kalemler.length || t.kesin ? '' : t.eksik + ' kalemde bilgi eksik. Genel gümrüklenmiş değer, eksikler tamamlanınca yazılır; “?” sıfır değildir.' + (sonuclar.some(s => s.onHesap) ? ' * KDV külçe düşümü yapılmadan ön hesaplandı.' : '');
+  baskiCiz(sonuclar); sakla();
+}
+function baskiCiz(sonuclar) {
+  $('baski-tarih').textContent = 'Hesap tarihi: ' + bugun.split('-').reverse().join('.') + ' · Tutarlar TL';
+  $('baski-ayrinti').replaceChildren(el('h2', 'Matrah, oran ve dayanak dökümü'), ...sonuclar.map((s, i) => {
+    const a = el('article'), g = kalemler[i]; a.append(el('h3', (i + 1) + '. ' + (g.ad || 'Eşya') + (g.gtip ? ' · ' + g.gtip : '') + ' · vergiye esas tarih ' + g.tarih.split('-').reverse().join('.')));
+    const ul = el('ul'); for (const x of s.satirlar) ul.append(el('li', x.ad + ': ' + (x.tutar === null ? 'belirlenmedi' : asTl(x.tutar) + ' TL') + [x.oranMetni, x.matrah && 'matrah ' + matrahYaz(x.matrah), x.tutar === null ? x.neden : x.dayanak || KAYNAK[x.kaynak], x.not].filter(Boolean).map(v => ' · ' + v).join('')));
+    a.append(ul); return a;
+  }));
+}
+$('yazdir').addEventListener('click', () => window.print());
+$('hepsini-sil').addEventListener('click', () => { const eski = kalemler; kalemler = []; if (duzenlenen >= 0) yeniGirdi(); kalemCiz(); bildir('Liste temizlendi.', 'Geri al', () => { kalemler = eski; kalemCiz(); }); });
+$('kemt-aktar').addEventListener('click', () => {
+  const sonuclar = kalemler.map(hesapla), i = sonuclar.findIndex((s, n) => !s.tamam || !kalemler[n].ad.trim());
+  if (i >= 0) { bildir((i + 1) + '. kalem aktarılamaz: ' + (sonuclar[i].tamam ? 'eşya adı eksik.' : 'eksik ' + sonuclar[i].eksik.map(x => x.ad).join(', ') + '.'), 'Kalemi aç', () => duzenle(i)); return; }
+  try {
+    const t = readDraft() ?? { rows: [], direction: 'İthalat', bankOpen: false, noteOpen: false, fields: {}, dialog: null, cart: null };
+    if (t.direction === 'İhracat' && t.rows.length) throw new Error('KEMT belgesi ihracat yönünde; önce o belgeyi tamamla veya temizle.');
+    if (t.rows.length + kalemler.length > LIMIT) throw new Error('KEMT belgesinde en fazla ' + LIMIT + ' kalem olabilir.');
+    saveDraft({ ...t, direction: 'İthalat', dialog: null, rows: [...t.rows, ...sonuclar.map(kemtSatiri)] });
+    location.href = '../kemt/';
+  } catch (e) { bildir(e.message); }
+});
+
+// ---------- Vergi dağılımı penceresi ----------
+$('kule').addEventListener('click', () => {
+  const kl = katmanlar(sonuc), t = kl.reduce((a, k) => a + k.tutar, 0n), cizim = el('div', '', 'buyuk-kule'), tablo = el('table'), g = el('tbody');
+  kuleCiz(cizim, kl, { genislik: 132, yukseklik: 260 });
+  for (const k of [...kl].reverse()) { const tr = el('tr'), th = el('th', k.ad); th.scope = 'row'; th.style.setProperty('--renk', RENK[k.key]); const cubuk = el('td', '', 'cubuk'); const c = el('i'); c.style.cssText = `--renk:${RENK[k.key]};width:${Math.max(1, pay(k.tutar, t))}%`; cubuk.append(c); tr.append(th, cubuk, el('td', '%' + pay(k.tutar, t).toLocaleString('tr-TR', { maximumFractionDigits: 1 })), el('td', tl(k.tutar))); g.append(tr); }
+  tablo.append(g);
+  $('dagilim-govde').replaceChildren(cizim, tablo, el('p', (sonuc.tamam ? 'Gümrüklenmiş değer: ' : 'Eksik vergi var. Kıymet ve bulunan vergiler: ') + tl(t), 'dagilim-toplam'), el('p', 'Katmanlar alttan üste matrah sırasıyla dizilir: her vergi, altındaki tutarların üzerine kurulur.', 'muted'));
+  $('dagilim').showModal();
+});
+$('dagilim-kapat').addEventListener('click', () => $('dagilim').close());
+$('dagilim').addEventListener('click', e => { if (e.target === $('dagilim')) $('dagilim').close(); });
+
+// ---------- Saklama ve açılış ----------
+function sakla() { try { sessionStorage.setItem(ANAHTAR, JSON.stringify({ v: 1, girdi, mod, kalemler, duzenlenen })); } catch {} }
+for (const u of ULKELER) f.mense.append(new Option(u.ad, u.ad));
+try {
+  const k = JSON.parse(sessionStorage.getItem(ANAHTAR) ?? 'null');
+  if (k?.v === 1 && Array.isArray(k.kalemler) && k.kalemler.length <= LIMIT) {
+    const tam = g => ({ ...bosGirdi(bugun), ...g, elle: g.elle ?? {}, secim: g.secim ?? {}, kulce: { gram: '', milyem: '', fiyat: '', ...g.kulce } });
+    kalemler = k.kalemler.map(tam); girdi = tam(k.girdi); mod = k.mod ?? 'genel'; duzenlenen = Number.isInteger(k.duzenlenen) && k.duzenlenen < kalemler.length ? k.duzenlenen : -1;
+  }
+} catch {}
+const q = new URLSearchParams(location.search);
+if (q.has('gtip') || q.has('kiymet') || q.has('ad')) {
+  const d = rakam(q.get('gtip')).slice(0, 12);
+  Object.assign(girdi, { ...bosGirdi(validDate(q.get('date')) ? q.get('date') : bugun), ad: (q.get('ad') ?? '').slice(0, 300), gtip: d.length >= 4 ? gtipDisplay(d) : '', kiymet: (q.get('kiymet') ?? '').slice(0, 24) }); duzenlenen = -1;
+  history.replaceState(null, '', location.pathname + location.hash);
+}
+modSec(location.hash.slice(1) || mod);
+kalemCiz();
+if (girdi.gtip) altKodlar(girdi.gtip, true);
+if (girdi.ad && !girdi.gtip) f.ad.dispatchEvent(new Event('input', { bubbles: true }));
+window.addEventListener('hashchange', () => modSec(location.hash.slice(1)));

@@ -122,6 +122,10 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Sıra: izne tabi eşya (2026 ithalat tebliğleri) → ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) → diğer belge ve kısıtlar → 2027 yıl sonu güncellemesi (kararlar 29–31.12.2026'da yayımlanınca).
   - 20.12.2026: İzne tabi eşya işlendi (11 tebliğ, 269 satır).
 
+- **SAWMUA 3.0 · 3D Control Desk** (22.12.2026): Proje sahibi uygulamanın üç boyutlu derinliği olan, hızlı ve profesyonel bir çalışma platformuna dönüşmesini istedi. En önemli öncelik hesap ekranı: eşya eklenir eklenmez bütün vergiler ve gümrüklenmiş değer görünmeli, KDV için onay kutusu olmamalı, bütün hesap türleri aynı akışı kullanmalı.
+  - Uygulama: `hesap/` (Vergi Masası) yedinci çalışma yeri olarak eklendi; ana sayfada bütün modüller var. Bu istek, ana sayfada araştırma bağlantısı bulunmaması yönündeki önceki düzeni değiştirir.
+  - Bu iş `main`’e ancak proje sahibinin açık onayıyla birleştirilir.
+
 ## 3. Değişmez kurallar
 
 - **Telif:** “Telif hakları konusunda başımı belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).

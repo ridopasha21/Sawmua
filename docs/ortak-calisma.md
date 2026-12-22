@@ -890,3 +890,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Sepet kartında ayrı vergi tutarları ve gümrüklenmiş değer görünür. Arşivden aktarılmış kontrol bekleyen kalemlerde güncel tarihli oranlarla bulunabilen tutarlar tablo hücrelerinde ön hesap olarak gösterilir. Eksik oran, onaysız kıymet ve düşümsüz KDV kesinmiş gibi varaka/PDF toplamlarına taşınmaz.
 - Ayrı KDV tiki kaldırıldı. Matrahı ayrıca doğrulayan kullanıcı, alışılmış vergi onayından sonra açıkça “Külçe düşümsüz KDV ile kaydet” düğmesine basabilir. Kullanıcı seçimi notu ve havuz koruması sürer.
+
+### 22.12.2026 · Claude · SAWMUA 3.0: Vergi Masası ve 3D Control Desk
+
+- Kapsam: yeni `hesap/` sayfası, ana sayfa, ortak tema (`panel.css`, `panel.js`) ve bütün sayfaların menüsü. Hesap motoru (`kemt/calculate.js`), vergi verileri ve varaka çıktısı değişmedi.
+- `kemt/` dokunuşu: `index.html` (panel sırası, menü, masaya bağlantı) ve `style.css` (kalem penceresinde sabit sonuç). `kemt/app.js` değişmedi.
+- Dosyalar: `hesap/*`, `modules/hesap-motoru.js`, `index.html`, `gundem/style.css`, `panel.{css,js}`, menüsü olan sayfaların `index.html` dosyaları, `tests/{hesap-motoru,gezinme}.test.js`, `e2e/{vergi-masasi,arastirma}.spec.js`.
+- Bulgu: KEMT’te menşe seçilince İGV “Diğer Ülkeler”de kalıyor. Ayrıntı ve açık kararlar: [`sawmua-3-denetim.md`](sawmua-3-denetim.md). Açık: yayın onayı.

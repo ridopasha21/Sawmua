@@ -1,0 +1,78 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vergi Masası · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="../modules/gtip-picker.css"><link rel="stylesheet" href="./style.css">
+<script type="module" src="../panel.js"></script><script type="module" src="../modules/gtip-picker.js"></script><script type="module" src="../modules/ad-gtip-oneri.js"></script><script type="module" src="./app.js"></script></head>
+<body class="masa-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
+<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../hesap/" aria-current="page"><span class="nav-code">01</span> Vergi Masası</a><a class="nav-link" href="../kart/"><span class="nav-code">02</span> Araştırma</a><a class="nav-link" href="../kemt/"><span class="nav-code">03</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">04</span> Tarife Karşılaştırma</a><a class="nav-link" href="../tasit/"><span class="nav-code">05</span> Yabancı plakalı taşıt</a><a class="nav-link" href="../yolcu/"><span class="nav-code">06</span> Yolcu muayenesi</a><a class="nav-link" href="../sorf/"><span class="nav-code">07</span> GTİP sörfü</a></nav>
+<p class="sidebar-note">Oranlar resmî kaynaklı kayıtlardan gelir; kayıt yoksa alan boş kalır, sıfır sayılmaz.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a href="../">sawmua</a> / Vergi Masası</p>
+<button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
+<header class="masa-bas no-print"><h1>Vergi Masası</h1>
+<div class="modlar" role="group" aria-label="Hesap türü">
+<button type="button" data-mod="genel" aria-pressed="true">Genel</button><button type="button" data-mod="alkol" aria-pressed="false">Alkol</button><button type="button" data-mod="tutun" aria-pressed="false">Sigara ve tütün</button><button type="button" data-mod="altin" aria-pressed="false">Altın ve ziynet</button><button type="button" data-mod="gk235" aria-pressed="false">GK 235/3</button>
+</div></header>
+<div class="masa no-print">
+<form id="kalem" class="panel masa-form" autocomplete="off" novalidate>
+<div id="hizli" class="hizli" hidden></div>
+<div class="alanlar esya">
+<label class="genis">Eşya adı<input name="ad" spellcheck="false" maxlength="300" data-gtip-oneri="[name=gtip]" placeholder="ör. saç kurutma makinesi"></label>
+<label class="genis">GTİP<input name="gtip" data-gtip-picker inputmode="decimal" maxlength="20" placeholder="ör. 8516.32.00.00.11" aria-describedby="gtip-tanim"></label>
+</div>
+<div id="haneler" class="haneler" aria-hidden="true"></div>
+<p id="gtip-tanim" class="gtip-tanim" aria-live="polite"></p>
+<div id="alt-kodlar" class="alt-kodlar" hidden></div>
+<div class="alanlar kiymet">
+<label class="kiymet-ana">Kıymet<span class="ekli"><input name="kiymet" inputmode="decimal" maxlength="24" placeholder="0,00"><select name="doviz" aria-label="Para birimi"><option>TL</option><option>EUR</option><option>USD</option><option>GBP</option></select></span></label>
+<label id="kur-alani" hidden>Kur (1 <span id="kur-ad">EUR</span> = … TL)<input name="kur" inputmode="decimal" maxlength="16"></label>
+<fieldset class="ikili"><legend>Kıymetin esası</legend><label><input type="radio" name="esas" value="CIF" checked>CIF</label><label><input type="radio" name="esas" value="FOB">FOB</label></fieldset>
+<fieldset class="ikili"><legend>Girilen tutar</legend><label><input type="radio" name="giris" value="toplam" checked>Toplam</label><label><input type="radio" name="giris" value="birim">1 birim</label></fieldset>
+<label>Miktar<input name="miktar" inputmode="decimal" maxlength="20"></label>
+<label>Birim<select name="birim"><option>adet</option><option>gram</option><option>kg</option><option>litre</option><option>şişe</option><option>paket</option><option>karton</option><option>set</option></select></label>
+</div>
+<p id="kiymet-not" class="muted kiymet-not" aria-live="polite"></p>
+<div id="fob-alan" class="alanlar" hidden><label>Navlun (TL)<input name="navlun" inputmode="decimal" maxlength="20"></label><label>Sigorta (TL)<input name="sigorta" inputmode="decimal" maxlength="20"></label><label class="tik"><input type="checkbox" name="masrafYok"> Navlun ve sigorta yok (CIF = FOB)</label></div>
+<fieldset id="ozel-alan" class="ozel-alan" hidden><legend id="ozel-baslik">Özel ÖTV</legend>
+<div id="ozel-secim" class="secimler"></div>
+<div class="alanlar">
+<label data-ozel="paket">Paketteki adet<input name="paketAdet" inputmode="numeric" maxlength="5"></label>
+<label data-ozel="karton">Kartondaki paket<input name="kartonPaket" inputmode="numeric" maxlength="5"></label>
+<label data-ozel="hacim">Kap hacmi (ml)<input name="hacim" inputmode="decimal" maxlength="12" placeholder="700"></label>
+<label data-ozel="derece">Alkol derecesi (%)<input name="derece" inputmode="decimal" maxlength="8" placeholder="40"></label>
+<label data-ozel="miktar"><span id="vergi-miktar-ad">Net gram</span><input name="vergiMiktar" inputmode="decimal" maxlength="16"></label>
+<label data-ozel="psf">Perakende satış fiyatı (TL)<span class="ekli"><input name="psf" inputmode="decimal" maxlength="20"><select name="psfTuru" aria-label="Fiyatın kapsamı"><option value="toplam">toplam</option><option value="paket">1 paket</option></select></span></label>
+</div><p id="ozel-not" class="muted"></p></fieldset>
+<fieldset id="altin-alan" class="ozel-alan" hidden><legend>KDV matrahı</legend>
+<div class="secimler" role="group" aria-label="KDV matrahı yöntemi"><button type="button" data-kulce="dusumlu" aria-pressed="true">Külçe bedeli düşülür</button><button type="button" data-kulce="dusumsuz" aria-pressed="false">Düşümsüz, matrahı doğruladım</button></div>
+<div class="alanlar" id="kulce-alan">
+<label>Ayar<select name="ayar"><option value="">Seç</option><option value="8">8 ayar</option><option value="14">14 ayar</option><option value="18">18 ayar</option><option value="21">21 ayar</option><option value="22">22 ayar</option><option value="24">24 ayar</option></select></label>
+<label>Milyem (binde)<input name="kulceMilyem" inputmode="decimal" maxlength="8" placeholder="916"></label>
+<label>Külçe gram fiyatı (TL)<input name="kulceFiyat" inputmode="decimal" maxlength="24" placeholder="Borsa İstanbul kapanışı"></label>
+<label>Has hesabına giren gram<input name="kulceGram" inputmode="decimal" maxlength="20" placeholder="miktardan"></label>
+</div><p class="muted">Dayanak: <a href="https://gib.gov.tr/mevzuat/kanun/436/madde/7919" target="_blank" rel="noopener noreferrer">KDV Kanunu m.23/e</a>. Bilgi eksikse KDV yalnız ön hesap olarak görünür.</p></fieldset>
+<details id="ek-alan"><summary>Menşe, vergi tarihi ve ek giderler <span id="ek-ozet" class="muted"></span></summary>
+<div class="alanlar">
+<label>Menşe ülke<select name="mense"><option value="">Diğer Ülkeler (belge yok)</option></select></label>
+<label>Vergiye esas tarih<input type="date" name="tarih"></label>
+<label>Matraha eklenecek gider (TL)<input name="ek" inputmode="decimal" maxlength="20"></label>
+<label>KKDF ve diğer yükümlülük (TL)<input name="diger" inputmode="decimal" maxlength="20"></label>
+</div></details>
+<ul id="notlar" class="notlar" aria-live="polite"></ul>
+</form>
+<section class="konsol" aria-labelledby="sonuc-baslik">
+<div class="konsol-ust"><button type="button" id="kule" class="kule" aria-label="Vergi dağılımını aç" aria-haspopup="dialog"></button>
+<div class="deger"><h2 id="sonuc-baslik">Gümrüklenmiş değer</h2><output id="deger" class="deger-sayi">—</output><p id="vergi-toplam" class="vergi-toplam"></p><p id="durum" class="durum" role="status"></p></div></div>
+<div id="vergiler" class="vergiler" role="group" aria-label="Vergi oranları ve tutarları"></div>
+<label class="iki-kat-sec"><input type="checkbox" id="iki-kat"> GK 235/3: vergileri iki kat göster</label>
+<div id="iki-kat-sonuc" class="iki-kat" hidden></div>
+<div class="konsol-alt"><button type="submit" form="kalem" id="ekle" class="tus-ana">Kalemi ekle</button><button type="button" id="vazgec" hidden>Vazgeç</button><button type="button" id="sifirla">Alanları temizle</button></div>
+</section>
+</div>
+<section class="panel kalemler" aria-labelledby="kalemler-baslik"><div class="panel-header no-print"><h2 id="kalemler-baslik">Kalemler</h2><div class="kalem-dugmeler"><button type="button" id="kemt-aktar">KEMT varakasına aktar</button><button type="button" id="yazdir">Yazdır / PDF</button><button type="button" id="hepsini-sil">Listeyi temizle</button></div></div>
+<header class="yalniz-baski"><h1>Vergi hesap dökümü</h1><p id="baski-tarih"></p></header>
+<p id="kalem-bos" class="muted no-print">Eklediğin her eşya vergileri ve gümrüklenmiş değeriyle burada durur. Sayfa yenilense de bu sekmede korunur.</p>
+<table id="kalem-tablo" hidden><thead><tr><th scope="col">No</th><th scope="col">Eşya</th><th scope="col">Kıymet</th><th scope="col">GV</th><th scope="col">İGV</th><th scope="col">ÖTV</th><th scope="col">KDV</th><th scope="col">Diğer</th><th scope="col">Toplam vergi</th><th scope="col">Gümrüklenmiş değer</th><th scope="col" class="no-print"><span class="gizli-ad">İşlem</span></th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+<p id="genel-not" class="muted"></p><div id="baski-ayrinti" class="yalniz-baski"></div></section>
+<div id="bildirim" class="bildirim no-print" role="status" hidden></div>
+<div class="alt-cubuk no-print"><div><small id="cubuk-ad">Gümrüklenmiş değer</small><strong id="cubuk-deger">—</strong></div><button type="submit" form="kalem" class="tus-ana">Ekle</button></div>
+<dialog id="dagilim" aria-labelledby="dagilim-baslik"><div class="panel-header"><h2 id="dagilim-baslik">Vergi dağılımı</h2><button type="button" id="dagilim-kapat">Kapat</button></div><div id="dagilim-govde"></div></dialog>
+<footer class="footer no-print">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir. Damping, gözetim ve belge şartları bu hesaba girmez; GTİP’i Araştırma’da kontrol et.</footer>
+</main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../hesap/" aria-current="page">Hesap</a><a href="../kart/">Araştırma</a><a href="../kemt/">KEMT</a><a href="../avci/">Tarife</a><a href="../tasit/">Taşıt</a><a href="../yolcu/">Yolcu</a><a href="../sorf/">Sörf</a></nav></body></html>
