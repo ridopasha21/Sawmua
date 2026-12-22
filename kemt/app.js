@@ -1,10 +1,12 @@
 import { renderExciseGuide, renderGeneralVatChoice } from '../modules/otv-guide-controls.js';
 import { validDate } from '../hesaplama.js';
+import { kulturUygulanmaz } from '../modules/kultur-kesintisi.js?v=kemt-kultur';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
-import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js';
-import { mountCart } from './cart.js';
+import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=sepet-cif';
+import { mountCart } from './cart.js?v=sepet-cif';
+import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js';
 import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
@@ -14,7 +16,7 @@ import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
-import { birimCarpimi, birimGecerli, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js';
+import { birimCarpimi, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=sepet-cif';
 
 const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
@@ -25,10 +27,10 @@ let documentDirection="İthalat";
 const preferredKeys=kemtTaxColumns.map(([key])=>key);
 const extraTaxFields=taxColumns.filter(([key])=>!preferredKeys.includes(key));
 const directColumn=['directValue','Kıymet (TL)'];
-const documentColumns=(direct,knownOnly=false)=>[...columns.slice(0,7),...(direct?[directColumn]:[]),['gv','GV'],['igv','İGV'],['otv','ÖTV'],['kdv','KDV'],['trt','TRT bandrolü'],['culture','Kültür kesintisi'],
+const documentColumns=(direct,knownOnly=false)=>[...columns.slice(0,6),['unitValue','Birim kıymet (TL)'],columns[6],...(direct?[directColumn]:[]),['gv','GV'],['igv','İGV'],['otv','ÖTV'],['kdv','KDV'],['trt','TRT bandrolü'],['culture','Kültür kesintisi'],
   ['tax',knownOnly?'Hesaplanan vergiler':'Vergi toplamı'],...columns.slice(8).filter(([key])=>key!=='source')];
 const editorColumns=()=>[...columns.slice(0,7),directColumn,...kemtTaxColumns,...columns.slice(7).filter(([key])=>key!=='source')];
-const widths=[3,10,7,8,4,4,7,7,5,5,5,5,6,7,8,9];
+const widths=[3,8,6,8,4,4,6,8,8,5,5,5,5,5,5,8,7];
 const status=text=>$('status').textContent=text;
 function resetSummary() {
   $('screen-summary').replaceChildren(tag('p','Önizlemeyi güncelleyerek tüm kalemlerin toplamını görün.'));
@@ -58,7 +60,7 @@ function makeHeader(table, editor=false, direct=false, knownOnly=false) {
   if(editor)tr.append(tag('th','İşlem'));
   for(const th of tr.children) th.scope='col';
   const groups=tag('tr');groups.className='doc-groups';
-  const partitions=[['Eşya kimliği',4],['Miktar',2],['Kıymet (TL)',editor||direct?3:2],
+  const partitions=[['Eşya kimliği',4],['Miktar',2],['Kıymet (TL)',editor?3:direct?4:3],
     ['Vergiler (TL)',kemtTaxColumns.length+1],['Sonuç',editor?2:1]];
   for(const [label,count] of partitions) {
     const cell=tag('th',label);cell.colSpan=count;cell.scope='colgroup';groups.append(cell);
@@ -163,7 +165,7 @@ function show({printing=false}={}) {
     $('doc-notes').hidden=!$('notes-text').textContent;
     const colgroup=$('lines').querySelector('colgroup');
     const direct=items.some(row=>row.directValue!==null);
-    const docWidths=direct?[3,9,6,8,4,4,6,6,6,4,4,4,4,6,7,8,11]:widths;
+    const docWidths=direct?[3,7,5,8,4,4,5,8,8,7,4,4,4,4,5,5,8,7]:widths;
     colgroup.replaceChildren(...docWidths.map(width=>{const el=tag('col');el.style.width=width+'%';return el;}));
     head.replaceChildren();makeHeader(head,false,direct,sums.tax.missing>0);body.replaceChildren();summary.replaceChildren();taxSummary.replaceChildren();
     let anyPartial=false;
@@ -175,11 +177,12 @@ function show({printing=false}={}) {
         const numerical=Boolean(entry)||key==='directValue'||moneyKeys.includes(key);
         // Doğrulanmamış kalemin gümrüklenmiş değeri boş (-) kalır; sıfır sayılmaz.
         const value=key==='value'&&unchecked[i]?null:entry?entry.amount:row[key];
-        const td=tag('td',numerical?(value===null?'-':asTl(value)):(value||'—'));
+        const td=tag('td',key==='unitValue'?(birimKiymetYaz(value)||'-'):numerical?(value===null?'-':asTl(value)):(value||'—'));
         if(numerical) td.className='amount';
+        td.dataset.column=key;
         if(key==='value')td.classList.add('customs-value');
         if(key==='gtip'&&row.shortGtip)td.append(tag('sup','†'));
-        if(key===(row.directValue!==null?'directValue':'cif')&&row.unitValue&&value!==null)td.append(tag('small',row.quantity.replace('.',',')+' × '+row.unitValue,'birim-carpim'));
+        if(key==='unitValue'||key==='cif'){td.classList.add('amount','value-column');td.dataset.valueColumn=key;}
         if(entry?.partial)anyPartial=true;
         tr.append(td);
       }
@@ -245,6 +248,31 @@ $('append').addEventListener('click',()=>{
     rows.push(...next);$('paste').value='';editor();show();
   } catch(err){status(err.message);}
 });
+function excelSepete(next){
+  if(documentDirection!=='İthalat')throw new Error('Sepet KEMT ithalat akışı içindir. İhracat için Kalemleri ekle ve önizle’yi kullanın.');
+  cartDraft.addExcel(next);
+  $('tax-bank').open=true;
+  status(next.length+' Excel kalemi sepete eklendi. “Sepeti belgeye aktar” ile devam edin.');
+}
+$('append-cart').addEventListener('click',()=>{
+  try{excelSepete(parseTsv($('paste').value));$('paste').value='';}
+  catch(err){status(err.message);}
+});
+const excelFile=$('excel-cart-file');
+$('choose-excel-cart').onclick=()=>excelFile.click();
+excelFile.onchange=async()=>{
+  const file=excelFile.files?.[0];if(!file)return;
+  try {
+    if(!/\.xlsx$/i.test(file.name)||file.size>512*1024)throw new Error('En fazla 512 KB boyutunda .xlsx dosyası seçin.');
+    const grid=(await xlsxOku(new Uint8Array(await file.arrayBuffer()))).filter(r=>r.some(v=>String(v).trim()));
+    const headers=templateColumns.map(([,label])=>label), head=grid[0]??[];
+    if(![9,15].includes(head.length)||!head.every((label,i)=>String(label).trim()===headers[i]))
+      throw new Error('KEMT Excel dosyasında 9 veya 15 sütunlu KEMT başlıkları gerekli. Ürün arşivi yedeğini “Yedeği geri yükle” ile yükleyin.');
+    const tsv=grid.map(row=>Array.from({length:Math.max(row.length,head.length)},(_,i)=>'"'+String(row[i]??'').replaceAll('"','""')+'"').join('\t')).join('\n');
+    excelSepete(parseTsv(tsv));queueDraft();
+  } catch(err){status(err.message);}
+  finally{excelFile.value='';}
+};
 $('add').addEventListener('click',()=>{
   if(rows.length>=LIMIT){status('Kalem sınırına ulaşıldı.');return;}
   openCalculator({},rows.length+1);
@@ -355,11 +383,12 @@ function openCalculator(row, number, dialogFields=null) {
       try { const v=exciseInput(row); existing=v.amount===null?'':asTl(v.amount); } catch {}
     }
     const values=(row._editedKeys?.has(key)?null:prior?.taxes[key])??{amount:rowValue(existing)};
+    const eskiOtomatikKultur=key==='culture'&&prior?.cultureAutoZero===true&&!row._editedKeys?.has(key);
     for(const [field,title] of [['base','Matrah'],['rate','Oran'],['amount','Doğrudan tutar']]) {
       const td=tag('td'), control=tag('input');
       control.name=key+'-'+field;control.type='number';control.step=field==='rate'?'any':'0.01';control.min='0';
       control.setAttribute('aria-label',(key==='otvTotal'?'ÖTV':label)+' '+title);
-      control.value=values[field]??'';td.append(control);
+      control.value=eskiOtomatikKultur&&field==='amount'?'':values[field]??'';td.append(control);
       if(field==='base'&&['gv','igv'].includes(key)){
         control.dataset.defaultValue='true';control.placeholder=direction==='İthalat'?'Otomatik: CIF':'Otomatik: FOB';
       }
@@ -381,7 +410,7 @@ function openCalculator(row, number, dialogFields=null) {
   }
   resetCalculation();
   $('calc-pool').open=false;
-  delete form.dataset.poolUnit;delete form.dataset.poolValue;delete form.dataset.poolFill;
+  delete form.dataset.poolUnit;delete form.dataset.poolValue;delete form.dataset.poolKey;delete form.dataset.poolFill;
   $('pool-fill-note').textContent='';
   try {
     const names=[...new Set(readBank().map(r=>r.name))].sort((a,b)=>a.localeCompare(b,'tr'));
@@ -401,7 +430,7 @@ function calcInputs() {
     amount:data.get(key+'-amount')??'',rate:form.elements[key+'-rate']?.dataset.tariffRate==='true'?'':data.get(key+'-rate')??'',base:data.get(key+'-base')??''
   }]));
   return {directValue:data.get('directValue')??'',unitValue:String(data.get('unitValue')??'').trim(),unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
-    insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes,gvMense:menseKural&&data.get('mense')?menseKural:null,useTariff:!data.has('manualTariff')&&validDate(data.get('taxDate')),manualTariff:data.has('manualTariff'),pureSpecific:data.has('pureSpecific'),ozelOtv:data.has('ozelOtv'),...Object.fromEntries(tariffFields.map(n=>[n,data.get(n)??'']))};
+    cultureAutoZero:form.elements['culture-amount']?.dataset.otomatik==='true',insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes,gvMense:menseKural&&data.get('mense')?menseKural:null,useTariff:!data.has('manualTariff')&&validDate(data.get('taxDate')),manualTariff:data.has('manualTariff'),pureSpecific:data.has('pureSpecific'),ozelOtv:data.has('ozelOtv'),...Object.fromEntries(tariffFields.map(n=>[n,data.get(n)??'']))};
 }
 function readCalcRow(){
   const data=new FormData($('row-calc'));
@@ -572,7 +601,7 @@ function hesapImzasi(draft,request,direction){
 }
 // GTİP'ten kendiliğinden dolan diğer alanlar: Ek Mali Yükümlülük (GV kaydı veya menşe tablosu) ve TRT bandrolü (2022/5610 listesi).
 // Kullanıcı alana yazarsa değer onun olur ve bir daha ezilmez. Kayıt yoksa alan boş kalır; sıfır sayılmaz.
-const OTO_ALANLAR=['emy-rate','trt-rate','trt-amount','ozelOran','ozelAsgari','ozelBirim','ozelMaktu','ozelMaktuAdet','ozelKaynak','ozelYururluk'];
+const OTO_ALANLAR=['emy-rate','trt-rate','trt-amount','culture-amount','ozelOran','ozelAsgari','ozelBirim','ozelMaktu','ozelMaktuAdet','ozelKaynak','ozelYururluk'];
 function otomatikAlanlar(code,date,matches,importing){
   const form=$('row-calc'), d=dig(code);
   $('calc-trt-guide').replaceChildren();
@@ -583,6 +612,10 @@ function otomatikAlanlar(code,date,matches,importing){
   const bos=key=>['rate','base','amount'].every(t=>!form.elements[key+'-'+t]?.value.trim());
   const yaz=(n,v,baslik)=>{const f=form.elements[n];f.value=v;f.dataset.otomatik='true';f.title=baslik;};
   const not=[];
+  if(bos('culture')&&kulturUygulanmaz(d,date)){
+    yaz('culture-amount','0','2187 ve 10701 sayılı kararlar · Bu GTİP ek listenin kapsamında değil');
+    not.push('Kültür kesintisi: bu GTİP ek liste kapsamında değil, 0 yazıldı.');
+  }
   const gv=matches.find(r=>r.kind==='GV');
   let emy=null;
   if(menseKural&&menseVeri){const m=menseOrani(menseVeri,d,ulkeBul(form.elements.mense.value));emy=m?.EMY?.oran??null;}
@@ -727,9 +760,10 @@ $('use-verified-value').addEventListener('click',()=>{
 $('direction').addEventListener('change',()=>{resetCalculation();updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
 // Havuzdan doldurma: eşya adı havuzdaki bir kayıtla tam eşleşince GTİP, birim, kıymet ve
 // (yalnız aynı vergiye esas tarihte) oranlar yazılır. Elle doldurulmuş GTİP/kıymet ezilmez.
+const poolFields=f=>[f.gtip,f.directValue,f.cif,f.unitValue,f.totalFob,f.unitFob,f.freight,f.insurance].map(x=>x.value).concat(f.zeroCosts.checked);
 function poolFillAllowed(form){
-  const f=form.elements;
-  return form.dataset.poolFill===JSON.stringify([f.gtip.value,f.directValue.value])||(!f.gtip.value.trim()&&!f.directValue.value.trim());
+  const values=poolFields(form.elements);
+  return form.dataset.poolFill===JSON.stringify(values)||!values.some(x=>String(x||'').trim());
 }
 // Havuzdaki özel ÖTV ölçüsünü (birim başına) miktarla çarpar; tam ondalık, yuvarlama yok.
 function poolOlcu(v,qty){if(v===undefined||v==='')return '';const [a,b='']=String(v).split('.');const n=BigInt(a+b)*BigInt(qty),d=10n**BigInt(b.length);
@@ -747,10 +781,15 @@ function fillFromPool(){
   if(!recipe)return;
   const fill=recipeFill(recipe,{quantity:f.quantity.value,taxDate:f.taxDate.value});
   f.gtip.value=fill.gtip;f.unit.value=fill.unit;f.quantity.value=fill.quantity;f.taxDate.value=fill.taxDate;
-  if(fill.birimli){f.unitValue.value=fill.unitValue;birimKiymetUygula();}
-  else {f.directValue.value=fill.directValue;f.directValue.dataset.entered='true';}
+  if(fill.birimli){f.unitValue.value=fill.unitValue;birimKiymetUygula();$('detailed-values').open=true;}
+  else {
+    f.unitValue.value='';f.cif.value=fill.cif;f.directValue.value=fill.directValue;
+    f.directValue.dataset.entered=String(Boolean(fill.directValue));
+    if(fill.cif)$('detailed-values').open=true;
+  }
   $('standard-import').checked=true;
-  if(fill.birimli){delete form.dataset.poolUnit;delete form.dataset.poolValue;}else{form.dataset.poolUnit=fill.unitValue;form.dataset.poolValue=fill.directValue;}
+  if(fill.birimli){delete form.dataset.poolUnit;delete form.dataset.poolValue;delete form.dataset.poolKey;}
+  else {form.dataset.poolUnit=fill.unitValue;form.dataset.poolKey=fill.cif?'cif':'directValue';form.dataset.poolValue=fill.cif||fill.directValue;}
   resetCalculation();updateDirectionFields();updateCalcPreview();
   if(fill.rates)for(const [key,rate] of Object.entries(fill.rates)){
     const field=f[key+'-rate'];
@@ -759,19 +798,20 @@ function fillFromPool(){
   // Özel ÖTV'li havuz kaydı (sigara, III sayılı liste): ölçüler birim başına saklandı, miktarla çarpılarak dolar.
   delete form.dataset.poolOtv;
   if(fill.otv&&fill.rates){poolOtvAlanlari(f,fill.otv,fill.quantity,false);form.dataset.poolOtv=JSON.stringify(fill.otv);}
-  form.dataset.poolFill=JSON.stringify([f.gtip.value,f.directValue.value]);
+  form.dataset.poolFill=JSON.stringify(poolFields(f));
   updateCalcPreview();
   $('pool-fill-note').textContent=fill.note;
 }
 function followPoolQuantity(){
   const form=$('row-calc'), f=form.elements;
-  if(!form.dataset.poolUnit||f.directValue.value!==form.dataset.poolValue||!/^\d{1,8}$/.test(f.quantity.value)||+f.quantity.value<1)return;
+  const target=f[form.dataset.poolKey];
+  if(!form.dataset.poolUnit||!target||target.value!==form.dataset.poolValue||!/^\d{1,8}$/.test(f.quantity.value)||+f.quantity.value<1)return;
   const [lira,kurus]=form.dataset.poolUnit.split('.');
   const total=(BigInt(lira)*100n+BigInt(kurus))*BigInt(f.quantity.value);
-  f.directValue.value=(total/100n)+'.'+String(total%100n).padStart(2,'0');
-  form.dataset.poolValue=f.directValue.value;
+  target.value=(total/100n)+'.'+String(total%100n).padStart(2,'0');
+  form.dataset.poolValue=target.value;
   if(form.dataset.poolOtv)try{poolOtvAlanlari(f,JSON.parse(form.dataset.poolOtv),f.quantity.value,true);}catch{}
-  form.dataset.poolFill=JSON.stringify([f.gtip.value,f.directValue.value]);
+  form.dataset.poolFill=JSON.stringify(poolFields(f));
 }
 $('calc-description').addEventListener('change',fillFromPool);
 $('calc-description').addEventListener('input',fillFromPool);
@@ -908,7 +948,7 @@ function getDialogDraft(){
     row:rows.indexOf(activeRow),direction:$('direction').value,
     detailed:$('detailed-values').open,
     fields:Object.fromEntries([...form.querySelectorAll('input[name],select[name]')]
-      .filter(el=>el.dataset.tariffRate!=='true')
+      .filter(el=>el.dataset.tariffRate!=='true'&&!(el.name==='culture-amount'&&el.dataset.otomatik==='true'))
       .map(el=>[el.name,el.type==='checkbox'?el.checked:el.value])),
     allTaxes:$('all-taxes').checked,
   };
@@ -918,7 +958,7 @@ function persistDraft(){
   try {
     const fields=Object.fromEntries(draftFields.map(id=>[id,$(id).value]));
     const dialog=getDialogDraft(),cart=cartDraft.snapshot();
-    if(!rows.length&&!dialog&&!cart.entries.length&&!Object.values(fields).some(Boolean)){
+    if(!rows.length&&!dialog&&!cart.entries.length&&!cart.excel.length&&!Object.values(fields).some(Boolean)){
       clearDraft();$('draft-status').textContent='Belge bu sekmede otomatik saklanır.';return;
     }
     saveDraft({

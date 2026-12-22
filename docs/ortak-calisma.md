@@ -774,3 +774,14 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Dosyalar: `kemt/{index.html,app.js,style.css}`, `e2e/kemt-toplam-imza.spec.js`. Ekran ve baskı yerleşimi, örnek gümrük birimiyle sınanır. Kişi alanlarına, vergi hesaplarına ve diğer imzalara dokunulmadı. Açık: yayın onayı.
 
 - PR: [#139](https://github.com/ridopasha21/Sawmua/pull/139).
+
+### 22.12.2026 · Maviş · KEMT Excel → sepet → belge ve CIF
+
+- KEMT sepeti, Excel'den gelen belge satırları ve ürün havuzu değişir. Doğrudan kıymet CIF'e yükseltilmez; doğrulanmış CIF birim kıymetin türü olarak korunur. Vergi matrahı veya mevzuat oranları değişmez.
+- Belge Excel'i: 9/15 sütunlu KEMT dosyası veya mevcut sekmeli yapıştırma sepete dönüştürülebilir. Excel satırları miktar/tutarlarıyla taşınır; bu tutarlardan oran üretilmez. CIF ve tüm vergi kalemleri girilmişse gümrüklenmiş değer türetilir; eksiği olan satırda boş kalır. Sepet bu sekmenin taslağıyla geri açılır.
+- Ürün arşivi: Doğrulanmış CIF ile kaydedilen adetli ürün, aynı tarihli sepet ve yedeklerde CIF türünü taşır. Eski kaydın türü tahmin edilmez; aynı ürün/tarih/kıymet/oranla CIF olarak yeniden kaydedilirse aynı kayıt güncellenir. Tek tarihli arşiv içe aktarımında, sepette arşiv ürünü yoksa o tarih seçilir. Tarih farklıyken eski oran uygulanmaz.
+- Dosyalar: `kemt/{app.js,cart.js,index.html}`, `modules/{tax-bank.js,xlsx-mini.js}`, `tests/{cart,tax-bank}.test.js`, `e2e/kemt-excel-sepet.spec.js`. Açık: yayın onayı.
+- İkinci kullanıcı bildirimi: Belge/PDF kıymet grubunda “Birim kıymet (TL)” ile “CIF toplamı (TL)” ayrı sütunlar; çarpım yazısı artık CIF hücresine eklenmez. Bilinen birim tutar TL biçiminde (en fazla dört ondalık basamak), bilinmeyen tutar tire olarak yazılır. `kemt/birim.js`, `kemt/style.css` ve `e2e/kemt-birim.spec.js` de kapsamda.
+- Üçüncü kullanıcı bildirimi: 2026 cetvelinde doğrulanmış ve 2187/10701 listesinin kapsamı dışında kalan tam GTİP’te kültür kesintisi otomatik 0 TL. Liste kapsamındaki, teknik şartlı, tanımsız ve tarih dışı kodlar otomatik sıfır almaz. Elle girilen tutar/oran/matrah korunur. `modules/kultur-kesintisi.js` ortak eşleştirmeyi kullanır. Dayanak: [2187](https://www.resmigazete.gov.tr/eskiler/2020/03/20200304-15.pdf) ve [10701](https://www.resmigazete.gov.tr/eskiler/2025/12/20251219-10.pdf).
+
+- PR: [#140](https://github.com/ridopasha21/Sawmua/pull/140).

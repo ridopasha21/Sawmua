@@ -43,3 +43,25 @@ test('yedek aktarımı kayıtları korur, aynı ürünü tekrar eklemez ve sepet
  assert.equal(readBank(b).length,2);
  assert.throws(()=>importBackup('{"version":2}',b),/yedeği/);
 });
+
+test('KEMT CIF türü miktar değişirken, Excel/JSON yedeğinde ve eski kaydı tamamlarken korunur',async()=>{
+  const {fromKemt,autoPool,exportRows,rowsToBackup,importBackup,exportBackup,recipeFill}=await import('../modules/tax-bank.js');
+  const {calculateItem}=await import('../kemt/calculate.js');
+  const row={description:'CIF test',gtip:'8516.32.00.00.19',quantity:'1',unit:'adet'};
+  const request={cif:'1000',taxDate:'2026-12-15',standardImport:true,complete:true,taxes:{gv:{rate:'10'},igv:{rate:'0'},otvTotal:{rate:'0'},kdv:{rate:'20'},trt:{amount:'0'},culture:{amount:'0'}}};
+  const result=calculateItem(row,request,'İthalat');
+  const r=fromKemt('CIF test',row,request,result);
+  assert.equal(r.valueBasis,'CIF');
+  assert.deepEqual([makeItem(r,'2',r.date).cif,makeItem(r,'2',r.date).value],['2000,00','2640,00']);
+  assert.equal(recipeFill(r,{quantity:'2',taxDate:r.date}).cif,'2000.00');
+  assert.equal(recipeFill(r,{quantity:'2',taxDate:'2026-12-16'}).cif,'');
+  const mem=()=>{const data=new Map();return {getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)}};
+  const a=mem(), b=mem(), c=mem(), old=mem();storeRecipe(r,a);
+  importBackup(rowsToBackup(exportRows(a)),b);importBackup(exportBackup(a),c);
+  for(const storage of [b,c])assert.equal(makeItem(readBank(storage)[0],'2',r.date).value,'2640,00');
+  const legacy={...r};delete legacy.valueBasis;storeRecipe(legacy,old);
+  assert.equal(makeItem(legacy,'2',r.date).value,'');
+  assert.equal(autoPool(r.name,row,request,result,old).saved,true);
+  assert.equal(readBank(old)[0].id,r.id);
+  assert.equal(makeItem(readBank(old)[0],'2',r.date).value,'2640,00');
+});
