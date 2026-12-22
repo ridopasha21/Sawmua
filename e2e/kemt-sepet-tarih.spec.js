@@ -129,6 +129,7 @@ test('KEMT: başka tarihli altın takı doğrulanmış KDV yokken girdileri tasl
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('-');
   await reopen();
   await d.getByRole('button',{name:'Doğrulanmış CIF olarak kullan'}).click();
+  await d.locator('#kulce-uygula').check();
   await f('kulceMilyem').fill('916');
   await calc();
   await saveDraft();

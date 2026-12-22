@@ -36,6 +36,7 @@ test('KEMT: gram birimli altın CIF olarak hesaplanır, gümrüklenmiş değer �
   await f('quantity').fill('163.6'); await f('unit').fill('gram'); await f('taxDate').fill('2026-12-21'); await f('unitValue').fill('6.150,0000');
   await expect(f('cif')).toHaveValue('1006140.00');
   await expect(f('gv-rate')).toHaveValue('2.5');
+  await d.locator('#kulce-uygula').check();
   await f('kulceMilyem').fill('916');
   await f('kulceFiyat').fill('6150');
   await d.locator('#all-taxes').check();
@@ -65,6 +66,8 @@ test('KEMT: altın ziynette KDV matrahından külçe bedeli düşülür',async({
   const d=page.locator('#row-dialog'), f=n=>d.locator('input[name="'+n+'"]');
   await f('description').fill('Altın bilezik'); await f('gtip').fill('7113.19.00.00.11');
   await f('quantity').fill('163.6'); await f('unit').fill('gram'); await f('taxDate').fill('2026-12-21'); await f('unitValue').fill('6150');
+  await expect(d.locator('#kulce-fields')).toBeHidden();
+  await d.locator('#kulce-uygula').check();
   await expect(d.locator('#kulce-fields')).toBeVisible();
   await expect(f('kulceGram')).toHaveValue('163.6');
   await d.locator('#kulce-ayar').selectOption('22');
@@ -132,12 +135,40 @@ test('KEMT: külçe bilgileri girilmeden %20 otomatik ön hesap olur ve belgeye 
   await expect(d.locator('#calc-bases')).toContainText('düşüm yapılmamış matraha');
   await expect(d.locator('#calc-result-lines')).toContainText('5535,00 TL');
   await expect(d.locator('#save-item')).toBeDisabled();
+  await d.locator('#kulce-uygula').check();
   await f('kulceMilyem').fill('916');
   await expect(d.locator('#calc-result-lines')).toContainText('5535,00 TL');
   await f('kulceFiyat').fill('6000');
   await expect(d.locator('#calc-result-lines')).toContainText('2237,40 TL');
   await expect(d.locator('#calc-preview')).toContainText('29.912,40 TL');
+  await d.locator('#kulce-uygula').uncheck();
+  await expect(d.locator('#kulce-fields')).toBeHidden();
+  await expect(d.locator('#calc-result-lines')).toContainText('5535,00 TL');
+  await d.locator('#kulce-uygula').check();
+  await expect(d.locator('#calc-result-lines')).toContainText('2237,40 TL');
   await expect(d.locator('#save-item')).toBeEnabled();
   await d.locator('#save-item').click();
+  await expect(page.locator('#lines tbody td.customs-value')).toHaveText('29.912,40');
+});
+
+test('KEMT: doğrulanmış KDV kısayolu külçe ayrıntısı istemeden kesin kaydeder',async({page})=>{
+  await page.goto('/kemt/');
+  await page.locator('#event-date').fill('2026-12-22');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const d=page.locator('#row-dialog'), f=n=>d.locator('input[name="'+n+'"]');
+  await f('description').fill('Test doğrulanmış ziynet'); await f('gtip').fill('7113.19.00.00.11');
+  await f('quantity').fill('3'); await f('unit').fill('gram'); await f('unitValue').fill('6150');
+  await expect(d.locator('#kulce-uygula')).not.toBeChecked();
+  await d.locator('#kulce-uygula').check();
+  await f('kulceMilyem').fill('916');
+  await d.getByRole('button',{name:'Doğrulanmış KDV tutarını gir'}).click();
+  await expect(f('kdv-amount')).toBeFocused();
+  await expect(d.locator('#kulce-fields')).toBeHidden();
+  await f('kdv-amount').fill('2237.40');
+  await d.locator('#all-taxes').check();
+  await d.getByRole('button',{name:'Hesapla',exact:true}).click();
+  await expect(d.locator('#calc-preview')).toContainText('29.912,40 TL');
+  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await expect(page.locator('#lines tbody td[data-column=kdv]')).toHaveText('2.237,40');
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('29.912,40');
 });

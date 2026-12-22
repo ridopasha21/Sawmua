@@ -469,6 +469,8 @@ function openCalculator(row, number, dialogFields=null) {
   if(prior?.ozelOtv===true)form.elements.ozelOtv.dataset.kullanici='true';
   delete $('standard-import').dataset.kullanici;
   for(const name of tariffFields)form.elements[name].value=prior?.[name]??'';
+  form.elements.kulceUygula.checked=prior?.kulceUygula??Boolean(prior?.kulceMilyem||prior?.kulceFiyat);
+  delete form.elements.kulceGram.dataset.miktardan;
   if(!form.elements.taxDate.value&&row._bankReview)form.elements.taxDate.value=row._bankReview.date;
   otomatikVergiTarihi(form);
   $('bank-review-note').hidden=!row._bankReview;
@@ -560,7 +562,7 @@ function calcInputs() {
     amount:data.get(key+'-amount')??'',rate:form.elements[key+'-rate']?.dataset.tariffRate==='true'?'':data.get(key+'-rate')??'',base:data.get(key+'-base')??''
   }]));
   return {directValue:data.get('directValue')??'',unitValue:String(data.get('unitValue')??'').trim(),unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
-    cultureAutoZero:form.elements['culture-amount']?.dataset.otomatik==='true',insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes,gvMense:menseKural&&data.get('mense')?menseKural:null,useTariff:!data.has('manualTariff')&&validDate(data.get('taxDate')),manualTariff:data.has('manualTariff'),pureSpecific:data.has('pureSpecific'),ozelOtv:data.has('ozelOtv'),...Object.fromEntries(tariffFields.map(n=>[n,data.get(n)??'']))};
+    cultureAutoZero:form.elements['culture-amount']?.dataset.otomatik==='true',insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes,gvMense:menseKural&&data.get('mense')?menseKural:null,useTariff:!data.has('manualTariff')&&validDate(data.get('taxDate')),manualTariff:data.has('manualTariff'),pureSpecific:data.has('pureSpecific'),ozelOtv:data.has('ozelOtv'),kulceUygula:data.has('kulceUygula'),...Object.fromEntries(tariffFields.map(n=>[n,data.get(n)??'']))};
 }
 function readCalcRow(){
   const data=new FormData($('row-calc'));
@@ -868,7 +870,7 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
     tag('strong','Kalemin gümrüklenmiş değeri: '+(calcValue?asTl(cents(calcValue))+' TL':'—')),
     tag('span','Belge toplam gümrüklenmiş değeri (önizleme): '+(pending.length?'—':documentValuePreview(result,draft))),
     tag('span',(pending.length?'Koşullu: '+pendingLabel(pending)+' uygulanmıyorsa. ':'')+'Vergi toplamı'+provisional+': '+result.knownTax+' TL'));
-  if(!result.directTotal&&taslak&&!pending.length&&!result.missingTariff.length&&f.cif){
+  if(!result.directTotal&&result.kulceKdvOnHesap&&!pending.length&&!result.missingTariff.length&&f.cif){
     const toplam=cents(f.cif)+cents(result.knownTax);
     $('calc-preview').append(tag('span','Gümrüklenmiş değer ön hesabı (külçe düşülmedi): '+asTl(toplam)+' TL'));
   }
@@ -878,7 +880,7 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   }
   $('calc-bases').textContent=[
     ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
-    ...(result.kulceKdvOnHesap?[(taslak?'Girdileri taslak kaydedebilirsin; KDV ön hesabı varakaya geçmez. Kesin kayıt için ':'Kaydetmek için ')+'külçe düşümü bilgilerini tamamla veya eksik külçe alanlarını temizleyip doğruladığın KDV matrahını ve oranını ya da KDV tutarını gir.']:[]),
+    ...(result.kulceKdvOnHesap?[(taslak?'Girdileri taslak kaydedebilirsin; KDV ön hesabı varakaya geçmez. Kesin kayıt için ':'Kesin kaydetmek için ')+'Özel KDV matrahını açıp külçe bilgilerini tamamla veya doğrulanmış KDV tutarını gir.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
     ...(result.provisionalBasis?['Gümrüklenmiş değer için '+(result.direction==='İthalat'?'CIF':'FOB')+' gerekli. Kullanılan kıymet: '+result.provisionalBasis+'.']:!f.value?['Vergi dökümü tamamlanmadan gümrüklenmiş değer hesaplanmaz.']:[])
@@ -899,6 +901,7 @@ function updateDirectionFields(){
   $('import-values').hidden=direction!=='İthalat';
   $('standard-import-fields').hidden=direction!=='İthalat';
   $('standard-import').disabled=direction!=='İthalat';
+  kulceGuncelle();
   updateStandardFields();
   for(const input of $('import-values').querySelectorAll('input'))input.disabled=direction!=='İthalat';
   for(const el of $('calc-taxes').querySelectorAll('input[data-default-value]'))el.placeholder=direction==='İthalat'?'Otomatik: CIF':'Otomatik: FOB';
@@ -1011,14 +1014,34 @@ for(const n of ['unitValue','quantity','unit'])$('row-calc').elements[n].addEven
 // Ziynet eşyası ve sikke: KDV matrahından külçe bedeli düşümü (KDV Kanunu m.23/e).
 function kulceGuncelle(){
   const f=$('row-calc').elements, goster=$('direction').value==='İthalat'&&kulceKodu(f.gtip.value);
-  $('kulce-fields').hidden=!goster;
-  if(!goster){$('kulce-note').textContent='';return;}
-  if(!f.kulceGram.value&&/^gr(am)?$/i.test(f.unit.value.trim())&&f.quantity.value)f.kulceGram.value=f.quantity.value;
+  const etkin=goster&&f.kulceUygula.checked;
+  $('kulce-options').hidden=!goster;
+  f.kulceUygula.disabled=!goster;
+  $('kulce-fields').disabled=!etkin;
+  $('kulce-fields').hidden=!etkin;
+  $('kulce-kapali').hidden=etkin;
+  if(!etkin){$('kulce-note').textContent='';return;}
+  if(!f.kulceGram.value||f.kulceGram.dataset.miktardan==='true'){
+    const miktar=/^gr(am)?$/i.test(f.unit.value.trim())?f.quantity.value:'';
+    f.kulceGram.value=miktar;
+    if(miktar)f.kulceGram.dataset.miktardan='true';
+  }
   const k=kulceBedeli(f.kulceGram.value,f.kulceMilyem.value,f.kulceFiyat.value);
-  $('kulce-note').textContent=k===null?'Gram, milyem veya külçe gram fiyatı eksikse otomatik KDV, düşüm yapılmadan yalnız ön hesap olarak gösterilir.'
+  $('kulce-note').textContent=k===null?'Gram, milyem veya külçe gram fiyatı eksikse KDV yalnız düşümsüz ön hesap olarak gösterilir.'
     :'Düşülecek külçe bedeli: '+asTl(cents(k))+' TL. Otomatik düşüm için KDV matrahını boş bırak.';
 }
-for(const n of ['gtip','unit','quantity','kulceGram','kulceMilyem','kulceFiyat'])$('row-calc').elements[n].addEventListener('input',kulceGuncelle);
+for(const n of ['gtip','unit','quantity','kulceUygula','kulceGram','kulceMilyem','kulceFiyat']){
+  $('row-calc').elements[n].addEventListener('input',event=>{
+    if(n==='kulceGram')delete event.target.dataset.miktardan;
+    kulceGuncelle();
+  });
+}
+$('kdv-tutarina-git').addEventListener('click',()=>{
+  const f=$('row-calc').elements;
+  f.kulceUygula.checked=false;
+  f.kulceUygula.dispatchEvent(new Event('input',{bubbles:true}));
+  f['kdv-amount'].focus();
+});
 $('kulce-ayar').addEventListener('change',()=>{
   const m=AYAR_MILYEM[$('kulce-ayar').value];if(!m)return;
   const f=$('row-calc').elements;f.kulceMilyem.value=m;f.kulceMilyem.dispatchEvent(new Event('input',{bubbles:true}));
