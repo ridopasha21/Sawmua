@@ -819,3 +819,6 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: KEMT hesap penceresi ve motoru, mevcut kaynaklı ziynet/sikke oran seçeneği ve testler. Külçe bilgisi eksikse düşümsüz KDV yalnız ön hesap olacak. Mevzuat oranları, normal KDV, istisnalar ve diğer modüller değişmeyecek.
 
 - Ek kapsam: Sepetten aktarılan farklı tarihli kalemlerde, yeni tarihin kayıtları yeterliyse satırda güncel vergilerle arşiv kıymeti üzerinden gümrüklenmiş değer ön hesabını göster. CIF onayı ve yazdırma koruması değişmeyecek.
+
+- Dosyalar: `kemt/{app.js,calculate.js,index.html}`, `data/ithalat-otv-kdv.js`, `modules/ithalat-otv-kdv.js`, `tests/kemt-hesap.test.js`, `e2e/kemt-{birim,sepet-tarih}.spec.js`, `docs/kullanici-istekleri.md`. Açık: tam test ve canlı yayın onayı.
+- PR: [KEMT ön hesapları](https://github.com/ridopasha21/Sawmua/pull/145).
