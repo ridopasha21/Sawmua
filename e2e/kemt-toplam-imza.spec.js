@@ -171,3 +171,28 @@ test('Tütün yerine geçen maddeden üründe III sayılı liste satırı seçil
   await expect(field('ozelBirim')).toHaveValue('adet');
   await expect(field('ozelMaktu')).toHaveValue('23.7404');
 });
+
+test('KEMT: gümrük birimi yalnız başlıkta, tahakkuk yazısı muayene memurunun altında',async({page})=>{
+  await page.goto('/kemt/');
+  const birim='Örnek Gümrük Müdürlüğü';
+  await page.locator('#office').fill(birim);
+  const dialog=await calculate(page,'İmza yerleşimi test kalemi',true);
+  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await page.locator('#preview').click();
+
+  const imza=page.locator('.imza-muayene');
+  await expect(page.locator('#metadata')).toContainText(birim);
+  await expect(page.locator('#document-handover')).not.toContainText(birim);
+  await expect(imza.locator('span')).toHaveText('Muayene Memuru');
+  await expect(imza.locator('span > small')).toHaveCount(0);
+
+  for(const media of ['screen','print']){
+    await page.emulateMedia({media});
+    const memur=await imza.locator('span').boundingBox();
+    const tahakkuk=await imza.locator('.tahakkuk').boundingBox();
+    const alan=await imza.boundingBox();
+    expect(tahakkuk.y).toBeGreaterThanOrEqual(memur.y+memur.height);
+    expect(Math.abs(tahakkuk.x-memur.x)).toBeLessThan(1);
+    expect(memur.x).toBeGreaterThan(alan.x+alan.width/2);
+  }
+});

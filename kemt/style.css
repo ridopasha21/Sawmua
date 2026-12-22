@@ -229,7 +229,7 @@ td .birim-carpim{display:block;font-size:.75em;color:var(--muted);white-space:no
 .tutanak-imza .imza-tarih{text-align:right;font-size:.78rem;margin:2px 0 0}
 .tutanak-imza .signatures span{display:flex;flex-direction:column;gap:2px;border-top:0;padding-top:28px}
 .tutanak-imza .signatures small{font-size:.72rem;color:inherit}
-.tutanak-imza .tahakkuk{font-size:.8rem;margin:16px 0 0}
-.tutanak-imza .imza-muayene{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
-.tutanak-imza .imza-muayene span{grid-column:3}
-@media print{.tutanak-imza .signatures span{padding-top:20pt}.tutanak-imza .tahakkuk{margin-top:8pt}}
+.tutanak-imza .tahakkuk{font-size:.8rem;line-height:1.3;margin:0}
+.tutanak-imza .imza-muayene{row-gap:4px;margin-top:4px}
+.tutanak-imza .imza-muayene>*{grid-column:3}
+@media print{.tutanak-imza .signatures span{padding-top:20pt}}
