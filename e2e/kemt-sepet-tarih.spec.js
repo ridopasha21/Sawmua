@@ -113,7 +113,15 @@ test('KEMT: başka tarihli altın takı doğrulanmış KDV yokken girdileri tasl
   await page.locator('#tax-bank > summary').click();
   await page.getByRole('spinbutton',{name:'Test altın takı miktarı (gram)',exact:true}).fill('3');
   await page.getByRole('button',{name:'Test altın takı sepete ekle'}).click();
+  await expect(page.locator('#bank-cart')).toContainText('Gümrüklenmiş değer ön hesabı: 33.210,00 TL');
+  await expect(page.locator('#bank-cart [data-cart-tax-preview]')).toContainText('KDV: 5.535,00 TL');
+  await expect(page.locator('#bank-cart [data-cart-tax-preview]')).toContainText('GV: 461,25 TL');
   await page.getByRole('button',{name:'Sepeti belgeye aktar'}).click();
+  await expect(page.locator('[data-archive-value-preview]').last()).toContainText('33.210,00 TL');
+  const kdvHucre=page.getByLabel('1. kalem Katma değer vergisi (KDV)',{exact:true});
+  await expect(kdvHucre).toHaveAttribute('placeholder','5.535,00');
+  await expect(kdvHucre).toHaveValue('');
+  await expect(page.locator('#row-dialog')).not.toBeVisible();
   const reopen=()=>page.getByRole('button',{name:'1. kalemi yeniden hesapla'}).click();
   await reopen();
   const d=page.locator('#row-dialog'),f=n=>d.locator('input[name="'+n+'"]');

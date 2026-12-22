@@ -3,7 +3,12 @@ import { arsivKulceEksik, BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows,
 import { xlsxOku, xlsxYaz } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, kemtTaxColumns, reportTotals, taxColumns, validate } from './model.js';
 
+import { arsivOnHesap } from './arsiv-onhesap.js';
+
 const money=a=>asTl(a)+' TL';
+const vergiDokumu=item=>kemtTaxColumns.map(([key,,label])=>{
+  const val=cents(item[key]);return label+': '+(val===null?'?':val===0n?'-':money(val));
+}).join(' · ');
 const taxes=item=>cents(item.tax)??taxColumns.reduce((sum,[key])=>sum+(cents(item[key])??0n),0n);
 const $=id=>document.getElementById(id);
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
@@ -161,23 +166,30 @@ export function mountCart(transfer) {
       const product=entries.find(r=>r.id===id);
       const line=node('article');line.className='cart-line';
       const name=product?.name||'Bulunamayan kayıt';
-      const total=node('small');
+      const total=node('small'), dokum=node('small');
+      dokum.dataset.cartTaxPreview='';
       const update=()=>{
         try {
           const item=makeCartItem(product,cart.get(id),date.value);
+          const preview=arsivOnHesap(item);
           if(item._bankReview){
-            total.textContent=(item.cif?'Kayıtlı CIF: ':'Arşiv kıymeti: ')+money(kiymet(item))+' · '+date.value+' için yeniden hesaplanmalı'+(item._bankReview.kulceBekliyor?' · Külçe düşümü doğrulanmalı':'');
+            total.textContent=(item.cif?'Kayıtlı CIF: ':'Arşiv kıymeti: ')+money(kiymet(item))+
+              (preview?.label?' · Gümrüklenmiş değer ön hesabı: '+preview.label:' · '+date.value+' için doğrulama gerekli');
+            dokum.textContent=preview?'Ön hesap · '+vergiDokumu(preview.fields)+
+              (preview.fields.tax?' · Vergi toplamı: '+money(cents(preview.fields.tax)):''):'';
             return;
           }
-          total.textContent=(item.cif?'CIF: ':'Kıymet: ')+money(kiymet(item))+' · Vergi: '+money(taxes(item))+(item.value?' · Gümrüklenmiş değer: '+money(cents(item.value)):' · Gümrüklenmiş değer için CIF’i doğrula');
+          total.textContent=(item.cif?'CIF: ':'Kıymet: ')+money(kiymet(item))+' · Vergi: '+money(taxes(item))+
+            (item.value?' · Gümrüklenmiş değer: '+money(cents(item.value)):preview?.label?' · Gümrüklenmiş değer ön hesabı: '+preview.label:' · Gümrüklenmiş değer için CIF’i doğrula');
+          dokum.textContent=vergiDokumu(item);
         }
-        catch(e){total.textContent=e.message;}
+        catch(e){total.textContent=e.message;dokum.textContent='';}
       };
       const change=v=>{cart.set(id,v);update();renderTotals();};
       const controls=field(n,'Sepetteki '+name,v=>change(String(v).replace(',','.')),v=>change(String(v).replace(',','.')),birimliMi(product),product?.unit);
       const drop=button('Çıkar',()=>{cart.delete(id);renderCart();renderProducts();status(name+' sepetten çıkarıldı.');});drop.setAttribute('aria-label',name+' sepetten çıkar');
       const actions=node('div');actions.className='catalog-actions';actions.append(controls.wrap,drop);
-      line.append(node('strong',name),total,actions);host.append(line);update();
+      line.append(node('strong',name),total,dokum,actions);host.append(line);update();
     }
     if(kutu)host.append(sayfala('sepet',satirlar.length,renderCart).kutu);
     renderTotals();
@@ -254,7 +266,7 @@ export function mountCart(transfer) {
       cart.clear();excel=[];renderCart();renderProducts();
       const pending=items.filter(i=>i._bankReview);
       const countLabel=pending.every(i=>i._bankReview.date!==i._bankReview.archivedDate)?'farklı tarihli kalem':'kontrol bekleyen kalem';
-      status(items.length+' kalem KEMT varakasına aktarıldı. '+(pending.length?pending.length+' '+countLabel+' için eşya tablosundan Yeniden hesapla’yı kullan.':'Eşya tablosundan önizleyip yazdırabilirsin.'));
+      status(items.length+' kalem KEMT varakasına aktarıldı. '+(pending.length?pending.length+' '+countLabel+' için vergiler eşya tablosunda ön hesap olarak gösterilir; yazdırmadan önce doğrula.':'Eşya tablosundan önizleyip yazdırabilirsin.'));
     } catch(e){status(e.message);}
   };
   refresh();
