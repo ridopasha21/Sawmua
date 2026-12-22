@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { GRUPLAR, KARSILASTIRMA, KRITER, TANITIM } from '../data/tanitim.js';
-import { btbOrnekleri, cetvelYolu, esyaAra, karsilastirmalar, koddanEsya, noktali, tamKodEsya } from '../modules/tanitim.js';
+import { EK_GORSEL, GRUPLAR, KARSILASTIRMA, KRITER, TANITIM } from '../data/tanitim.js';
+import { btbOrnekleri, cetvelYolu, esyaAra, hazirGorsel, hazirOneri, karsilastirmalar, koddanEsya, kodOrnekleri, noktali, tamKodEsya } from '../modules/tanitim.js';
 import { CIZIM, SAHNE, cizim, olcekCizimi } from '../tanitim/cizim.js';
+import { ESYA_GORSEL } from '../data/oyun-gorsel.js';
+import { hazirListe } from '../modules/hazir-esya.js';
 
 const oku = y => JSON.parse(readFileSync(new URL('../data/' + y, import.meta.url), 'utf8'));
 const agac = k => oku('tarife/agac/' + k.slice(0, 2) + '.json').satirlar;
@@ -59,4 +61,16 @@ test('Çizimler: her SVG’nin kimlikleri ayrıdır, dış kaynak ve betik içer
   const a = cizim('hdd'), b = cizim('hdd'); assert.notEqual(a.match(/id="(c\d+-)/)[1], b.match(/id="(c\d+-)/)[1]);
   for (const k of [...Object.keys(CIZIM), ...Object.keys(SAHNE)]) { const s = cizim(k, { ad: 'x' }); assert.doesNotMatch(s, /<script|<image|href=|NaN|undefined|#z-/, k); }
   assert.match(olcekCizimi(102, 147), /banka kartı/);
+});
+test('Hazır eşya listesindeki 400 eşyanın hepsinin çizimi var; her çizim bir kez eşlenir', () => {
+  const svg = readFileSync(new URL('../oyunlar/gorsel.svg', import.meta.url), 'utf8');
+  for (const x of hazirListe) { const g = hazirGorsel(x.no); assert.ok(g, x.no + ' ' + x.ad); assert.ok(g.tur === 'cizim' ? CIZIM[g.id] : svg.includes('id="' + g.id + '"'), x.ad); }
+  const nolar = [...Object.values(EK_GORSEL), ...Object.values(ESYA_GORSEL)].flat(); assert.equal(nolar.length, new Set(nolar).size);
+  assert.doesNotMatch(hepsi, /cizimYok/);
+});
+test('Kod örneği: önce aynı 12 hane, sonra aynı alt pozisyon; daha uzak kodda örnek yok', () => {
+  const x = hazirListe.find(k => k.ad === 'Dürbün'), d = x.gtip.replaceAll('.', '');
+  assert.equal(kodOrnekleri(d).duzey, 12); assert.ok(kodOrnekleri(d).liste.includes(x));
+  assert.deepEqual(kodOrnekleri('840110000000'), { duzey: 0, liste: [] }); assert.deepEqual(kodOrnekleri('9005'), { duzey: 0, liste: [] });
+  assert.ok(hazirOneri('durbun').includes(x));
 });

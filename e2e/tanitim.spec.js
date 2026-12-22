@@ -14,7 +14,7 @@ test('Tanıtım: eşya adıyla aranır; sekiz bölüm ve dört anlatım düzeyi 
   await page.getByRole('button', { name: 'Uzman' }).click();
   await expect(page.locator('.seviye-metin')).toContainText('GYK 1 ve 6');
   expect(await page.locator('.seviye-metin').textContent()).not.toBe(ilk);
-  for (const [ad, metin] of [['GTİP özeti', 'Segmanlar'], ['Görsel tanıtım', 'Temsilî eğitim görselidir'], ['Ayırt edici özellikler', 'Esas karakter'], ['Benzer eşyalar', 'Çizim henüz yok'], ['Karıştırılan GTİP’ler', 'Neden farklı?'], ['Muayenede neye bakılır?', 'Ticari ad yanıltır mı?'], ['Dayanak', 'TR350000260019']]) {
+  for (const [ad, metin] of [['GTİP özeti', 'Segmanlar'], ['Görsel tanıtım', 'Temsilî eğitim görselidir'], ['Ayırt edici özellikler', 'Esas karakter'], ['Benzer eşyalar', 'O-ring'], ['Karıştırılan GTİP’ler', 'Neden farklı?'], ['Muayenede neye bakılır?', 'Ticari ad yanıltır mı?'], ['Dayanak', 'TR350000260019']]) {
     await page.getByRole('tab', { name: ad }).click();
     await expect(page.locator('#sekme-panel')).toContainText(metin);
   }
@@ -33,11 +33,11 @@ test('Tanıtım: 12 haneli kod, yakın plan ve diğer modüllere geçiş', async
   await expect(svg).toHaveAttribute('viewBox', '0 0 240 180');
 });
 test('Tanıtım: anlatımı olmayan kodda çizim varmış gibi gösterilmez', async ({ page }) => {
-  await page.goto('/tanitim/?gtip=640399930000');
+  await page.goto('/tanitim/?gtip=840110000000');
   await expect(page.locator('#kimlik')).toContainText('çizim henüz yok');
   await expect(page.locator('#kimlik svg')).toHaveCount(0);
   await expect(page.locator('#sekmeler [role=tab]')).toHaveCount(2);
-  await expect(page.locator('.cetvel-yolu .son')).toContainText('6403.99.93.00.00');
+  await expect(page.locator('.cetvel-yolu .son')).toContainText('8401.10');
 });
 test('Tanıtım: fasıl ve pozisyondan seçim, on karşılaştırma', async ({ page }) => {
   await page.goto('/tanitim/');
@@ -55,7 +55,7 @@ test('Tanıtım: fasıl ve pozisyondan seçim, on karşılaştırma', async ({ p
 test('Araştırma ve Sörf: hazır anlatımı olan kodda küçük kart, olmayanda hiçbir şey', async ({ page }) => {
   await page.goto('/kart/?gtip=847170989000');
   await expect(page.locator('#tanitim-kart .tanit-kart')).toHaveAttribute('href', '../tanitim/?gtip=847170989000');
-  await page.goto('/kart/?gtip=640399930000');
+  await page.goto('/kart/?gtip=840110000000');
   await expect(page.locator('#tanim')).not.toBeEmpty();
   await expect(page.locator('.tanit-kart')).toHaveCount(0);
   await page.goto('/sorf/#851632');
@@ -70,4 +70,14 @@ test('Tanıtım: telefonda hiçbir eşya ve bölüm yatay taşmaz', async ({ pag
   expect(await tasma()).toBeLessThanOrEqual(0);
   const kimlikler = await page.locator('.vitrin-kart').evaluateAll(l => l.map(a => a.dataset.esya));
   for (const id of kimlikler) { await page.goto('/tanitim/?esya=' + id); for (const s of ['nedir', 'gorsel', 'ozellik', 'benzer', 'karisan', 'muayene']) { await page.locator('#sekme-' + s).click(); expect(await tasma(), id + ' ' + s).toBeLessThanOrEqual(0); } }
+});
+test('Tanıtım: anlatımı olmayan ama hazır listede bulunan eşya çizimiyle gelir', async ({ page }) => {
+  await page.goto('/tanitim/');
+  await page.locator('#sorgu').fill('durbun');
+  await page.locator('#oneriler a', { hasText: 'Dürbün' }).first().click();
+  await expect(page.locator('#kimlik')).toContainText('Bu kodda örnek eşya: ');
+  await expect(page.locator('#kimlik .ilk-ornek svg')).toBeVisible();
+  await expect(page.locator('#uyari')).toBeVisible();
+  const kutu = await page.locator('#kimlik .ilk-ornek use').evaluate(u => u.getBoundingClientRect().width);
+  expect(kutu).toBeGreaterThan(40);
 });

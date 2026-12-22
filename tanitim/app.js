@@ -1,8 +1,9 @@
 import { GRUPLAR, KARSILASTIRMA, KRITER, TANITIM } from '../data/tanitim.js';
-import { btbOrnekleri, cetvelYolu, esyaAra, esyaBul, karsilastirmalar, koddanEsya, noktali, pozisyonEsyalari, rakam } from '../modules/tanitim.js';
+import { btbOrnekleri, cetvelYolu, esyaAra, esyaBul, hazirOneri, karsilastirmalar, kodOrnekleri, koddanEsya, noktali, pozisyonEsyalari, rakam } from '../modules/tanitim.js';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { btbFasilYukle, btbIndexYukle, resimUrl } from '../modules/btb.js';
 import { cizim, olcekCizimi } from './cizim.js';
+import { hazirCizim } from './sembol.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, metin = '', sinif = '') => { const n = document.createElement(tag); if (metin) n.textContent = metin; if (sinif) n.className = sinif; return n; };
@@ -14,7 +15,7 @@ const bellek = new Map();
 const json = yol => { if (!bellek.has(yol)) bellek.set(yol, fetch(new URL('../data/tarife/' + yol, import.meta.url)).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { bellek.delete(yol); throw e; })); return bellek.get(yol); };
 const TEMSILI = 'Temsilî eğitim görselidir.';
 const bosGorsel = (metin = 'Bu eşyanın çizimi henüz hazırlanmadı.') => kap('div', 'gorsel-bos', el('span', '✎', 'bos-ikon'), el('span', metin));
-const gorsel = (ad, aciklama, yok) => yok ? bosGorsel('Çizim henüz yok') : svg(cizim(ad, { ad: aciklama }), 'kagit');
+const gorsel = (ad, aciklama) => svg(cizim(ad, { ad: aciklama }), 'kagit');
 const tanimListe = ciftler => { const d = el('dl', '', 'ozellik-liste'); for (const [k, v] of ciftler) if (v) d.append(kap('div', '', el('dt', k), el('dd', v))); return d; };
 const madde = liste => { const u = el('ul'); u.append(...liste.map(x => el('li', x))); return u; };
 
@@ -77,7 +78,7 @@ const PANEL = {
     return [el('h3', 'Hiç bilmeyen birine anlat'), secim, metin, tanimListe([['Halk arasında', x.halk.slice(0, 5).join(', ')], ['Teknik olarak', x.nedir.teknik], ['Ana işlevi', x.nedir.islev], ['Malzemesi', x.nedir.malzeme], ['Nerede kullanılır', x.nedir.yer]])];
   },
   gorsel: x => {
-    const tip = x.tipler && kap('div', '', el('h3', 'Türleri'), kap('div', 'tipler', ...x.tipler.map(([c, ad, not, kod]) => kap('figure', '', x.tiplerCizimsiz && c !== 'biblo' && c !== 'heykel' ? null : gorsel(c, ad), kap('figcaption', '', el('strong', ad), el('span', not), bag(noktali(kod), '?gtip=' + kod))))));
+    const tip = x.tipler && kap('div', '', el('h3', 'Türleri'), kap('div', 'tipler', ...x.tipler.map(([c, ad, not, kod]) => kap('figure', '', gorsel(c, ad), kap('figcaption', '', el('strong', ad), el('span', not), bag(noktali(kod), '?gtip=' + kod))))));
     return [el('h3', 'Parçaları'), el('p', 'Bir parçaya dokun, yakından gör.', 'muted'), etiketliGorsel(x),
       kap('div', 'iki-gorsel', kap('figure', '', gorsel(x.sahne, 'Kullanım yeri: ' + x.nedir.yer), kap('figcaption', '', el('strong', 'Kullanıldığı yer'), el('span', x.sahneNot ?? x.nedir.yer), el('small', TEMSILI))),
         kap('figure', '', svg(olcekCizimi(...x.olcu), 'kagit'), kap('figcaption', '', el('strong', 'Boyut hissi'), el('span', 'Yaklaşık ' + x.olcu.map(n => (n / 10).toLocaleString('tr-TR')).join(' × ') + ' cm; banka kartıyla aynı ölçekte.'), el('small', TEMSILI + ' Gerçek ölçü modele göre değişir.')))), tip,
@@ -85,7 +86,7 @@ const PANEL = {
   },
   ozellik: x => [el('h3', 'Sınıflandırmayı belirleyen özellikler'), tanimListe([['Esas karakter', x.ozellik.esas], ['Ana fonksiyon', x.ozellik.islev], ['Bileşim', x.ozellik.bilesim], ['Kullanım amacı', x.ozellik.amac], ['Teknik nitelik', x.ozellik.teknik], ['Parça mı, tamam eşya mı?', x.ozellik.parca]])],
   benzer: x => { const ks = karsilastirmalar([x.ornek, ...(x.tipler ?? []).map(t => t[3])]);
-    return [el('h3', 'Buna benzer ama aynı değil'), kap('div', 'tipler', ...x.karisan.map(k => kap('figure', '', gorsel(k.cizim, k.ad, k.cizimYok), kap('figcaption', '', el('strong', k.ad), el('span', k.fark))))), el('p', TEMSILI, 'temsili'),
+    return [el('h3', 'Buna benzer ama aynı değil'), kap('div', 'tipler', ...x.karisan.map(k => kap('figure', '', gorsel(k.cizim, k.ad), kap('figcaption', '', el('strong', k.ad), el('span', k.fark))))), el('p', TEMSILI, 'temsili'),
       ...ks.map(k => kap('section', 'karsi-acik', el('h3', k.baslik), karsilastirmaIci(k))), !ks.length && el('p', 'Bu eşya için ayrı bir karşılaştırma tablosu henüz yok.', 'muted')]; },
   karisan: x => [el('h3', 'Sık karıştırılanlar'), ...x.karisan.map(k => kap('section', 'karisan', kap('h4', '', k.ad + ' ', bag(noktali(k.kod), '?gtip=' + k.kod)), tanimListe([['Neden benziyor?', k.benzer], ['Neden farklı?', k.fark], ['Ne zaman başka GTİP?', k.baska]]))), el('h3', 'Tipik hatalar'), madde(x.hata)],
   muayene: x => [el('h3', 'Muayenede neye bakmalıyım?'), tanimListe([['Ne olduğu nasıl anlaşılır?', x.muayene.nasil], ['Fiziksel kontrol', x.muayene.fiziksel], ['Ambalaj ve etiket', x.muayene.etiket], ['Katalog ve teknik belge', x.muayene.katalog], ['Benzerinden ayrım', x.muayene.ayrim], ['Ticari ad yanıltır mı?', x.muayene.ticari], ['Fotoğraf yetmez', x.muayene.foto]])],
@@ -134,11 +135,13 @@ function kimlik(x, gtip) {
   const kaynak = pozisyonEsyalari(gtip);
   const diger = koddanEsya(gtip).filter(k => k !== x);
   const ayni = x && diger.length && kap('p', 'ayni-kod', 'Bu koda uyan başka anlatım: ', ...diger.flatMap((k, i) => [i ? ', ' : '', bag(k.ad, '?esya=' + k.id)]));
-  const yok = !x && kap('div', '', el('p', 'Bu kod için hazır anlatım ve çizim henüz yok. Aşağıda cetveldeki yeri, fasıl notları ve varsa BTB örnekleri var.'), kaynak.length && kap('p', '', 'Aynı pozisyonda anlatılan eşya: ', ...kaynak.flatMap((k, i) => [i ? ', ' : '', bag(k.ad, '?esya=' + k.id)])));
+  const ornek = x ? { duzey: 0, liste: [] } : kodOrnekleri(gtip), [ilk, ...digerleri] = ornek.liste;
+  const yok = !x && kap('div', '', ilk && el('p', (ornek.duzey === 12 ? 'Bu kodda örnek eşya: ' : 'Aynı alt pozisyonda (' + noktali(gtip.slice(0, 6)) + ') örnek eşya: ') + ornek.liste.map(k => k.ad).join(', ') + '.', 'ornek-ad'), el('p', ilk ? 'Ayrıntılı anlatımı henüz yok. Aşağıda cetveldeki yeri, fasıl notları ve varsa BTB örnekleri var.' : 'Bu kod için hazır anlatım ve çizim henüz yok. Aşağıda cetveldeki yeri, fasıl notları ve varsa BTB örnekleri var.'),
+    digerleri.length && kap('div', 'ornekler', ...digerleri.map(k => kap('figure', '', hazirCizim(k.no), el('figcaption', k.ad)))), kaynak.length && kap('p', '', 'Aynı pozisyonda anlatılan eşya: ', ...kaynak.flatMap((k, i) => [i ? ', ' : '', bag(k.ad, '?esya=' + k.id)])));
   const h = el('h2', x ? x.ad : 'GTİP ' + noktali(gtip)); h.id = 'esya-ad'; h.tabIndex = -1;
-  $('kimlik').replaceChildren(kap('div', 'kimlik-gorsel', x ? gorsel(x.cizim, x.ad + ', temsilî çizim') : bosGorsel(), x && el('p', TEMSILI, 'temsili')),
+  $('kimlik').replaceChildren(kap('div', 'kimlik-gorsel', x ? gorsel(x.cizim, x.ad + ', temsilî çizim') : ilk ? kap('figure', 'ilk-ornek', hazirCizim(ilk.no), el('figcaption', ilk.ad)) : bosGorsel(), (x || ilk) && el('p', TEMSILI, 'temsili')),
     kap('div', '', h, kap('p', 'kimlik-kod', el('span', noktali(gtip), 'num'), el('span', x && gtip === x.ornek ? 'örnek kod' : 'seçtiğin kod')), cevap, ayni, yok));
-  $('uyari').hidden = !x;
+  $('uyari').hidden = !x && !ilk;
   $('gecisler').replaceChildren(...[['Vergi hesabı', '../hesap/?gtip=' + gtip, 'Bütün vergileri gör'], ['Saptırma riski', '../avci/?gtip=' + gtip, 'Tarife Karşılaştırma'], ['Muayene kontrol listesi', '../muayene-kontrol/?gtip=' + gtip, 'Belge ve denetim kalemleri'], ['Yolcu muayenesi', '../yolcu/', 'Yolcu beraberindeyse'], ['Araştırma', '../kart/?gtip=' + gtip, 'Önlemler ve kaynaklar'], ['Sörf', '../sorf/#' + gtip.slice(0, 4), 'Komşu satırlar']].map(([ad, url, not]) => { const a = bag('', url); a.append(el('strong', ad), el('span', not)); return a; }));
 }
 
@@ -164,17 +167,18 @@ $('vitrine').onclick = e => { e.preventDefault(); git({}); $('sorgu').focus(); }
 // ---- Arama: hazır eşyalar hemen; cetvel satırları yüklenince eklenir.
 let aramaNo = 0, bekle;
 function oneriKapat(temizle) { $('oneriler').hidden = true; $('sorgu').setAttribute('aria-expanded', 'false'); if (temizle) $('sorgu').value = ''; }
-function satir(ad, alt, p, resim) { const li = el('li'), a = bag('', '?' + new URLSearchParams(p)); if (resim) a.append(svg(cizim(resim), 'mini')); a.append(kap('span', '', el('strong', ad), el('span', alt))); li.append(a); return li; }
+function satir(ad, alt, p, resim) { const li = el('li'), a = bag('', '?' + new URLSearchParams(p)); if (resim) a.append(typeof resim === 'string' ? svg(cizim(resim), 'mini') : resim); a.append(kap('span', '', el('strong', ad), el('span', alt))); li.append(a); return li; }
 async function oner() {
   const q = $('sorgu').value.trim(), no = ++aramaNo, kod = /^[\d.\s]+$/.test(q) ? rakam(q) : '', kutu = $('oneriler');
   if (kod ? kod.length < 4 : q.length < 2) { kutu.hidden = true; return; }
   const hazir = kod ? koddanEsya(kod) : esyaAra(q), bas = hazir.slice(0, 5).map(x => satir(x.ad, 'Hazır anlatım · ' + noktali(kod.length === 12 ? kod : x.ornek), kod.length === 12 ? { gtip: kod } : { esya: x.id }, x.cizim));
+  const cizimli = hazirOneri(q, 6).map(x => satir(x.ad, 'Çizimli örnek · ' + x.gtip, { gtip: rakam(x.gtip) }, hazirCizim(x.no, 'mini'))); bas.push(...cizimli);
   const goster = ek => { kutu.replaceChildren(...bas, ...ek); kutu.hidden = false; $('sorgu').setAttribute('aria-expanded', 'true'); };
   goster([el('li', 'Cetvelde aranıyor…', 'muted')]);
   try {
     const idx = await cetvelIndeksi(); if (no !== aramaNo) return;
     const r = kod ? idx.filter(x => x.r[0].startsWith(kod)).slice(0, 8).map(x => ({ gtip: x.r[0], tanim: x.r[1], ust: x.r[2] ?? '' })) : adaGoreAra(idx, q, 8);
-    goster(r.length ? r.map(x => satir(noktali(x.gtip), (x.ust ? kisa(x.ust) + ' › ' : '') + kisa(x.tanim), { gtip: x.gtip })) : hazir.length ? [] : [el('li', 'Sonuç yok. Başka bir ad veya en az 4 hane dene.', 'muted')]);
+    goster(r.length ? r.map(x => satir(noktali(x.gtip), (x.ust ? kisa(x.ust) + ' › ' : '') + kisa(x.tanim), { gtip: x.gtip })) : bas.length ? [] : [el('li', 'Sonuç yok. Başka bir ad veya en az 4 hane dene.', 'muted')]);
   } catch { if (no === aramaNo) goster([el('li', 'Cetvel yüklenemedi; yalnız hazır anlatımlar gösteriliyor.', 'muted')]); }
 }
 const kisa = (m, n = 90) => m.length > n ? m.slice(0, n) + '…' : m;

@@ -1,5 +1,7 @@
 // GTİP Görsel Tanıtım modülünün DOM’suz katmanı: eşya eşleştirme, arama, cetvel yolu. İçerik data/tanitim.js içindedir.
-import { KARSILASTIRMA, TANITIM } from '../data/tanitim.js';
+import { EK_GORSEL, KARSILASTIRMA, TANITIM } from '../data/tanitim.js';
+import { ESYA_GORSEL } from '../data/oyun-gorsel.js';
+import { hazirAra, hazirListe } from './hazir-esya.js';
 import { fold } from './gtip-ad-arama.js';
 
 export const rakam = v => String(v ?? '').replace(/\D/g, '');
@@ -49,3 +51,16 @@ export function btbOrnekleri(kayitlar, gtip, sinir = 4) {
   }
   return { duzey: 0, toplam: 0, liste: [] };
 }
+
+// Hazır eşya listesindeki 400 eşyanın çizimi: {tur: 'cizim' → tanitim/cizim.js, 'sembol' → oyunlar/gorsel.svg}.
+const eslem = (kaynak, tur) => Object.entries(kaynak).flatMap(([id, nolar]) => nolar.map(no => [no, { tur, id }]));
+const esyaCizimi = new Map([...eslem(ESYA_GORSEL, 'sembol'), ...eslem(EK_GORSEL, 'cizim')]);
+export const hazirGorsel = no => esyaCizimi.get(no) ?? null;
+/** Kodda çizilebilen örnek eşyalar. Önce aynı 12 hane; yoksa aynı alt pozisyon (6 hane). Daha geniş benzerlik gösterilmez. */
+export function kodOrnekleri(gtip, sinir = 6) {
+  const d = rakam(gtip);
+  if (d.length !== 12) return { duzey: 0, liste: [] };
+  for (const n of [12, 6]) { const l = hazirListe.filter(x => rakam(x.gtip).startsWith(d.slice(0, n)) && hazirGorsel(x.no)); if (l.length) return { duzey: n, liste: l.slice(0, sinir) }; }
+  return { duzey: 0, liste: [] };
+}
+export const hazirOneri = (sorgu, sinir = 6) => String(sorgu).trim().length < 2 ? [] : hazirAra(sorgu).filter(x => hazirGorsel(x.no)).slice(0, sinir);

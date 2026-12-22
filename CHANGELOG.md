@@ -7,7 +7,14 @@
 - On karşılaştırma kartı. GTİP, eşya adı veya cetvel ağacından giriş.
 - Hazır anlatımı olmayan kodda çizim varmış gibi gösterilmez; cetveldeki yer, fasıl notu ve geçerli BTB örnekleri açılır.
 - Araştırma ve Sörf’te yalnız hazır anlatımı olan kodda küçük “Eşyayı tanı” kartı. Araştırma menüsüne Oyunlar ve GTİP tanıtım eklendi.
-- Çizimler bu site için elle yazılmış SVG’dir; yapay zekâ görsel üretimi yoktur.
+- Hazır eşya listesindeki 400 eşyanın hepsinin çizimi var: 360’ı Oyunlar çizimlerinden, 40’ı yeni. Anlatımı olmayan kodda, aynı 12 hanede veya aynı alt pozisyonda örnek eşya varsa çizimi gösterilir; daha uzak benzerlik gösterilmez.
+- Karıştırılan eşyaların hepsinin çizimi var. Yapay zekâ görsel üreticisi kullanılmaz.
+- Hazır eşya araması (KEMT dahil) önce ada bakar: “çanta” artık ayakkabıları getirmez.
+
+## 22.12.2026: Oyunlarda eşya görseli
+
+- GTİP Avcısı, “Hangisi, neden?”, GTİP Yapbozu ve vergi oyununda eşyanın renkli çizimi görünür. Fasıl eşleştirmede eşya olmadığı için çizim yoktur.
+- Çizimler temsilîdir; malzeme, marka ve ölçü göstermez. Bir kısmı Microsoft Fluent Emoji (MIT lisansı, `oyunlar/gorsel-lisans.txt`), kalanı sawmua için çizildi. Fotoğraf ve BTB görseli kopyalanmadı; dışarıdan bir şey yüklenmez.
 
 ## 22.12.2026: 2027 yılbaşı hazırlığı
 

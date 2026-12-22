@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ayrimSorulari, fasilKartlari, gtipSorulari, rekorlar, rekorYaz, vergiSorulari, yapboz, yapbozAdaylari } from '../modules/oyunlar.js';
+import { ayrimSorulari, fasilKartlari, gorselBul, gtipSorulari, rekorlar, rekorYaz, vergiSorulari, yapboz, yapbozAdaylari } from '../modules/oyunlar.js';
 import { hazirListe } from '../modules/hazir-esya.js';
 import { AYRIM } from '../data/oyun-ayrim.js';
 
@@ -49,4 +49,16 @@ test('Rekor: yalnız daha iyi sonuç saklanır; hamlede az olan iyidir', () => {
   assert.equal(rekorYaz('gtip', 5, false, d), true); assert.equal(rekorYaz('gtip', 4, false, d), false);
   assert.equal(rekorYaz('fasil', 9, true, d), true); assert.equal(rekorYaz('fasil', 7, true, d), true);
   assert.deepEqual(rekorlar(d), { gtip: 5, fasil: 7 });
+});
+test('Görseller: sorulan her eşyanın çizimi var, dosyada bulunur ve dışarıdan bir şey yüklemez', () => {
+  const svg = readFileSync(new URL('../oyunlar/gorsel.svg', import.meta.url), 'utf8');
+  const kimlik = [...svg.matchAll(/<symbol id="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(kimlik).size, kimlik.length);
+  for (const [, id] of svg.matchAll(/(?:href="|url\()#([^")]+)/g)) assert.ok(svg.includes('id="' + id + '"'), id);
+  const kullanilan = [...hazirListe.filter(x => !x.kontrol).map(x => gorselBul(x.no)), ...AYRIM.map(x => x.gorsel)];
+  for (const id of kullanilan) assert.ok(kimlik.includes(id), id || 'çizimi olmayan eşya');
+  assert.deepEqual(kimlik.filter(id => !kullanilan.includes(id)), []);
+  assert.doesNotMatch(svg.replace('xmlns="http://www.w3.org/2000/svg"', ''), /https?:|<image|<script|href="(?!#)/);
+  assert.match(readFileSync(new URL('../oyunlar/gorsel-lisans.txt', import.meta.url), 'utf8'), /MIT License[\s\S]*Microsoft Corporation/);
+  for (const q of [...gtipSorulari(10, tohum(3)), ...vergiSorulari('2026-12-22', 10, tohum(3)).flatMap(x => x.secenekler)]) assert.ok(q.gorsel);
 });

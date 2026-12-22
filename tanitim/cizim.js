@@ -1,5 +1,6 @@
 // Temsilî eğitim çizimleri. Hepsi bu proje için elle yazılmış SVG’dir: fotoğraf, marka veya ürün tasarımı kopyalanmaz.
 // Her çizim 240×180 alandadır; numaralı parça noktaları data/tanitim.js içinde aynı koordinatlarla verilir.
+import { EK } from './cizim-ek.js';
 const K = '#1d3538';
 const cz = (icerik, w = 2) => `<g fill="none" stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">${icerik}</g>`;
 const r = (x, y, w, h, rx, f, ek = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${ek}/>`;
@@ -64,6 +65,8 @@ export const CIZIM = {
   sensor: () => golge(120, 146, 84) + cz(p('M64 90H36c-18 0-18 44 6 44h26', 'none', 'stroke-width="7"') + p('M64 90H36c-18 0-18 44 6 44h26', 'none', 'stroke="#7d8f95" stroke-width="3"') + r(62, 74, 40, 32, 4, '#33464a') + r(102, 66, 30, 48, 3, 'url(#z-metal)') + p('M112 66v48M122 66v48', 'none', 'stroke-width="1.3"') + r(132, 76, 58, 28, 3, 'url(#z-metal)') + tekrar(7, i => p(`M${139 + i * 7} 76v28`, 'none', 'stroke-width="1.2" opacity=".6"')) + r(190, 80, 14, 20, 4, '#f0c674') + p('M212 80q7 10 0 20M219 74q11 16 0 32', 'none', 'stroke="#d88a2f"')),
   olcer: () => golge(112, 170, 58) + cz(r(60, 10, 92, 156, 14, '#f0c674') + r(70, 20, 72, 136, 8, '#33464a') + r(78, 28, 56, 34, 4, '#cfe6d6') + c(106, 100, 24, '#dfe8ea') + p('M106 100l12-16', 'none', 'stroke-width="5"') + tekrar(8, i => { const a = i * Math.PI / 4; return p(`M${(106 + 28 * Math.cos(a)).toFixed(1)} ${(100 + 28 * Math.sin(a)).toFixed(1)}l${(4 * Math.cos(a)).toFixed(1)} ${(4 * Math.sin(a)).toFixed(1)}`, 'none', 'stroke="#eef3f4" stroke-width="2"'); }) + c(90, 143, 5, '#1c2b2e') + c(106, 143, 5, '#e2705a') + c(122, 143, 5, '#1c2b2e') + p('M122 143c40 26 70 6 62-30', 'none', 'stroke="#c7553f" stroke-width="4"') + p('M180 112l4-46 6 46z', '#c7553f') + p('M186 66v-16', 'none', 'stroke-width="2.4"')) + y_(106, 51, '23,4', 17),
 };
+
+Object.assign(CIZIM, EK({ cz, r, c, e, p, t: y_, g: golge, tekrar, YOK, K }));
 
 // ---- Kullanım bağlamı: sade sahneler. yer(...) çizimi sahneye küçültüp koyar.
 const yer = (ad, x, y, s, don = 0) => `<g transform="translate(${x} ${y}) rotate(${don}) scale(${s})">${CIZIM[ad]()}</g>`;
