@@ -1,5 +1,6 @@
+import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
-import { veriYukle, satirOzeti, fasilSatirlari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=abd-cross';
+import { veriYukle, satirOzeti, fasilSatirlari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=kultur-kesintisi';
 import { ebtiEsle, ebtiPanel } from '../modules/ebti.js';
 import { crossEsle, crossPanel } from '../modules/cross.js';
 import { xlsxYaz } from '../modules/xlsx-mini.js';
@@ -145,7 +146,7 @@ function satirCiz(r) {
   for (const o of ONLEMLER) {
     const x = r.ozet.onlem[o.id]; if (!['var', 'olasi', 'kontrol', 'yuklenemedi'].includes(x.durum)) continue;
     const c = el('span', o.kisa + (x.etiket ? ' ' + x.etiket : '') + (x.durum === 'var' ? '' : ' · ' + DURUM_YAZI[x.durum]), 'sorf-rozet r-' + x.durum);
-    c.title = o.ad + ': ' + DURUM_YAZI[x.durum]; rozet.append(c);
+    c.title = x.metin ?? (o.ad + ': ' + DURUM_YAZI[x.durum]); rozet.append(c);
   }
   if (r.ozet.kkdfRozet) {
     const c = el('span', 'KKDF', 'sorf-rozet r-var');
@@ -175,6 +176,15 @@ function ayrinti(r) {
     if (s.durum === 'yok') continue;
     const li = el('li'); li.append(el('strong', s.ad + ': '), s.metin);
     if (s.liste?.length) { const alt = el('ul'); for (const x of s.liste.slice(0, 6)) alt.append(el('li', x)); if (s.liste.length > 6) alt.append(el('li', '… ' + (s.liste.length - 6) + ' satır daha (Araştırma’da)')); li.append(alt); }
+    ul.append(li);
+  }
+  const kultur = r.ozet.onlem.kultur;
+  if (kultur.ek) {
+    const li = el('li');
+    li.append(el('strong', 'Kültür kesintisi: '), kultur.metin + ' Ek liste, sıra ' + kultur.ek + '. ');
+    for (const [ad, href] of [['2187 sayılı Karar', KULTUR_KAYNAK], ['10701 değişikliği', KULTUR_DEGISIKLIK]]) {
+      li.append(Object.assign(el('a', ad), { href, target: '_blank', rel: 'noopener' }), ' ');
+    }
     ul.append(li);
   }
   if (!ul.children.length) ul.append(el('li', 'Diğer vergi ve önlem listelerinde kayıt yok.'));

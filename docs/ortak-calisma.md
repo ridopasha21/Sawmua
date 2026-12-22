@@ -751,3 +751,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: Resmî CBP kararlarından beş kayıt. Sörf'te ayrı ABD CROSS süzgeci/rozeti, Sörf ve iki Araştırma ekranında HTSUS, tarih, eşya açıklaması, gerekçe ve kaynak. Ortak HS6 eşleşir; kapsam dışı kodlar, teklifler ve ek vergiler pozitif sonuç sayılmaz.
 - Dosyalar: `data/cross/`, `modules/{cross,sorf,btb-yurtdisi}.js`, `sorf/`, `kart/{index.html,app.js}`, `gtip/{index.html,research.js}`, `tests/cross.test.js`, `e2e/{sorf,btb-yurtdisi}.spec.js`, `docs/kullanici-istekleri.md`.
 - PR: [PR #136](https://github.com/ridopasha21/Sawmua/pull/136). Test: 347 birim + 85 Chromium geçti. Açık: tam otomatik veri akışı için resmî toplu kaynak ve fotoğraf kapsamı doğrulanmadı; main birleştirme onayı bekler.
+
+### 22.12.2026 · Maviş · Sörf'te kültür kesintisi
+
+- Kapsam: Sörf arayüzü ve veri eşleştirmesi değişecek. 2187 sayılı Karar ve 10701 değişikliği esas alınacak; teknik şartlar ve istisnalar korunacak. KEMT ve hesap motoruna dokunulmayacak.
+- Değişiklik: Sörf kartı, önlem filtresi ve Excel sütunu aynı eşleştirmeyi kullanır. Teknik özellik gerekenler olasıdır. 2026 cetvelinde 03.01.2026 sonrası dönem kapsanır. Rozetin olmaması muafiyet anlamına gelmez.
+- Dosyalar: `modules/{kultur-kesintisi,sorf}.js`, `sorf/{app.js,index.html}`, `tests/sorf.test.js`, `e2e/sorf.spec.js`. Açık: canlı yayın onayı ve 2027 cetveline geçişte kapsamın yeniden doğrulanması.
+
+- PR: [#137](https://github.com/ridopasha21/Sawmua/pull/137).

@@ -211,3 +211,23 @@ test('Sörf: ABD seçkisi alınamazsa yalnız ABD filtresi kapanır', async ({ p
   await expect(page.locator('#cross-suz')).toBeDisabled();
   await expect(page.locator('#ebti-suz')).toBeEnabled();
 });
+
+test('Sörf: mobil kültür kesintisi filtresi, oran, resmî kaynak ve istisna', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-22T09:00:00+03:00'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/sorf/#84433210');
+  const filtre = page.getByRole('checkbox', { name: 'Kültür kesintisi', exact: true });
+  const kart = (gtip) => page.locator('.sorf-satir').filter({ has: page.getByText(gtip, { exact: true }) });
+  const yazici = kart('8443.32.10.90.12');
+  const istisna = kart('8443.32.10.20.00');
+  await expect(istisna).toBeVisible();
+  await expect(yazici.getByText('Kültür kesintisi %1', { exact: true })).toBeVisible();
+  await filtre.check();
+  await expect(istisna).toHaveCount(0);
+  await yazici.locator(':scope > summary').click();
+  await expect(yazici.getByRole('link', { name: '10701 değişikliği' })).toHaveAttribute('href', /20251219-10\.pdf$/);
+  await page.locator('#ara').fill('851713000019');
+  await expect(kart('8517.13.00.00.19').getByText('Kültür kesintisi %1,2 · olası')).toBeVisible();
+  await page.locator('#olasi').uncheck();
+  await expect(page.getByText('Süzgece uyan GTİP yok.')).toBeVisible();
+});
