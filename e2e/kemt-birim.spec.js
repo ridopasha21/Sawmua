@@ -198,3 +198,29 @@ test('KEMT: özel KDV hesap kısayolu eksik girdiye gider ve doğrulanabilir son
   await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('29.912,40');
 });
+
+test('KEMT: toplam kıymet/miktar birim kıymeti gösterir; belgeye yuvarlanmış toplam yazmaz',async({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const d=page.locator('#row-dialog'), f=n=>d.locator('input[name="'+n+'"]');
+  await f('description').fill('Test arşiv kıymeti'); await f('gtip').fill('6704.11.00.00.00');
+  await f('unit').fill('adet'); await f('quantity').fill('2.5'); await f('directValue').fill('1650');
+  await expect(d.locator('#unit-value-note')).toHaveText('Kıymet toplamı ÷ miktar: 1.650,00 TL ÷ 2,5 = 660,00 TL / adet.');
+  await expect(f('cif')).toHaveValue('');
+  await f('quantity').fill('3');
+  await expect(f('unitValue')).toHaveAttribute('placeholder','550,00');
+  await f('directValue').fill('100');
+  await expect(f('unitValue')).toHaveAttribute('placeholder','33,3333');
+  await expect(f('unitValue')).toHaveValue('');
+  await d.getByRole('button',{name:'Doğrulanmış CIF olarak kullan'}).click();
+  await expect(d.locator('#unit-value-note')).toContainText('CIF toplamı');
+  await expect(f('cif')).toHaveValue('100');
+  for(const key of ['gv','igv','otvTotal','kdv','trt','culture'])await f(key+'-amount').fill('0');
+  await d.locator('#all-taxes').check();
+  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  const row=page.locator('#lines tbody tr');
+  await expect(row.locator('[data-column=unitValue]')).toHaveText('33,3333');
+  await expect(row.locator('[data-column=cif]')).toHaveText('100,00');
+  await page.emulateMedia({media:'print'});
+  await expect(row.locator('[data-column=unitValue]')).toBeVisible();
+});

@@ -868,3 +868,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - “Özel matrahla KDV’yi hesapla” külçe alanlarını açıp eksik girdiye gider. Gram, milyem ve külçe gram fiyatı tamamlanınca sonuç ek bir “Hesapla” gerektirmeden güncellenir. “Doğrulanmış KDV tutarını elle gir” bağımsız bir kısayoldur ve yazılan tutar canlı hesaba girer.
 - Elle girilen tutar/matrah önceliklidir. Külçe verisi eksikse düşümsüz hesap kesinleştirilmez; vergi onayı ve PDF kontrolü değişmez.
 - Dosyalar: `kemt/{app.js,index.html}`, `e2e/kemt-birim.spec.js`.
+
+### 22.12.2026 · Maviş · KEMT toplamdan birim kıymet
+
+- Birim kıymet boşsa toplam CIF/FOB veya normal kıymet pozitif miktara bölünür. Sonuç hesap penceresinde ve varakanın Birim kıymet sütununda gösterilir. Ondalık miktar desteklenir, birim sonuç dört haneye yuvarlanır; girilmiş toplam, matrah ve vergi doğrulama akışı değişmez.
+- Elle yazılan birim kıymet ayrı girdidir. Türü belirtilmemiş kıymet, bu işlemle CIF/FOB sayılmaz.
+- Dosyalar: `kemt/{birim,app}.js`, `kemt/index.html`, `tests/kemt-birim.test.js`, `e2e/kemt-birim.spec.js`.
