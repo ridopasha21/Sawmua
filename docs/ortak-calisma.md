@@ -916,3 +916,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: `hesap/{app.js,index.html,style.css}`, `panel.css` (telefonda 16 piksel giriş yazısı; KEMT dahil bütün sayfalar), `scripts/rg-takip.py`, testler. `kemt/` dosyaları ve hesap motoru değişmedi.
 - Masadan KEMT’e aktarım, KEMT taslağındaki satırlarla karşılaştırılır (eşya, GTİP, miktar, birim, CIF, vergi). Aynısı varsa “Yine de aktar” onayı istenir.
 - Damping ve korunma yalnız uyarıdır; tutarı kullanıcı “KKDF ve diğer yükümlülük” alanına yazar.
+
+### 22.12.2026 · Claude (sabah görevi) · BTB günlük güncellemesi
+
+- `scripts/import-btb.py --kontrol 2026-12-22 --yeni`: 11 yeni BTB (TR060000260028–29, TR160000260055–58, TR350000260083–88), çıkan yok; toplam 2.473. `kaynak-izleri.json` kontrol tarihi yenilendi. Birim testleri geçti. PR birleştirilmedi.

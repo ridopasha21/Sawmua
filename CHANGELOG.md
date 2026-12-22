@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 22.12.2026 · BTB günlük güncellemesi
+
+- Bakanlığın geçerli BTB listesinden 11 yeni kayıt eklendi (fasıl 39, 82, 84, 85, 90); çıkan kayıt yok. Toplam 2.462 → 2.473. Kaynak izleri kontrol tarihi 22.12.2026.
+
 ## 22.12.2026: Gözden geçirme düzeltmeleri
 
 - Vergi Masası: elle yazılmamış vergi tarihi, sayfa açılınca ve sekmeye dönülünce bugüne gelir. Eskiden açık kalan sekme önceki günün, yılbaşında önceki yılın oranlarıyla hesap yapıyordu. Elle yazılan tarih ve listedeki kalemlerin tarihi değişmez.
