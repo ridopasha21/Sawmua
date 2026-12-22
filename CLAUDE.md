@@ -7,7 +7,7 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 - **sawmua**: gümrük muayene memurları için bağımsız test, hesaplama ve eğitim aracı. Proje sahibi bir muayene memuru; Türkçe yazar, çoğu zaman telefondan.
 - Canlı site: https://ridopasha21.github.io/Sawmua/ (GitHub Pages, **main = canlı**). Durağan site, ES modülleri, derleme yok.
 - Hedef (18.12.2026): Memur işini yaparken başka siteye ihtiyaç duymasın. GTİP kartı tek masa: bir kod girilince o koda ait her şey aynı ekranda.
-- **Çalışma yerleri (22.12.2026):** Vergi Masası (`hesap/`, motor `modules/hesap-motoru.js`; hesabı `kemt/calculate.js` yapar; damping ve korunma yalnız uyarı olarak görünür, tutara eklenmez), Araştırma (`kart/`; GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı), KEMT varakası, GTİP Saptırması Avcısı (`avci/`, motor `modules/avci.js`), Yabancı Plakalı Taşıtlar (`tasit/`, motor `modules/tasit.js`, veri `data/tasit/`) Yolcu Muayenesi (`yolcu/`, motor `modules/yolcu.js`, veri `data/yolcu/`; arayüz `tasit/style.css` bileşenlerini kullanır) ve GTİP Sörfü (`sorf/`, motor `modules/sorf.js`; cetveli fasıl fasıl gezme, önleme göre süzme, Excel indirme; veriler Araştırma ile aynı modüllerden). Ayrıca Oyunlar (`oyunlar/`). Avcı ve Taşıt proje sahibinin açık onayıyla birleştirildi; Yolcu için proje sahibi “onayımı beklemeden yap” dedi; GTİP Sörfü’nü de kendisi istedi (20.12.2026). Yeni bir ana bölüm yine açık istekle eklenir. Diğer sayfalar menüde yok ama silinmedi. Yeni özellik bu yerlerden birine girer; menüye yeni sayfa eklenmez. Yeni bilgi Araştırma'da iç içe değil, ayrı ve gerekirse katlanmış bölüm olarak durur.
+- **Çalışma yerleri (22.12.2026):** Vergi Masası (`hesap/`, motor `modules/hesap-motoru.js`; hesabı `kemt/calculate.js` yapar; damping ve korunma yalnız uyarı olarak görünür, tutara eklenmez), Araştırma (`kart/`; GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı), KEMT varakası, GTİP Saptırması Avcısı (`avci/`, motor `modules/avci.js`), Yabancı Plakalı Taşıtlar (`tasit/`, motor `modules/tasit.js`, veri `data/tasit/`) Yolcu Muayenesi (`yolcu/`, motor `modules/yolcu.js`, veri `data/yolcu/`; arayüz `tasit/style.css` bileşenlerini kullanır) ve GTİP Sörfü (`sorf/`, motor `modules/sorf.js`; cetveli fasıl fasıl gezme, önleme göre süzme, Excel indirme; veriler Araştırma ile aynı modüllerden). Ayrıca Oyunlar (`oyunlar/`; ustalık haritası `modules/ustalik.js`). Araştırma'da Ne sormalı (`kart/soru.js`, `modules/ayirt-edici.js`), Gerekçe sayfası (`kart/gerekce.js`) ve Kararlarım (`modules/kararlar.js`, yalnız tarayıcıda) bölümleri var; KEMT'te yazdırma öncesi kontrol `modules/ikinci-goz.js`. Avcı ve Taşıt proje sahibinin açık onayıyla birleştirildi; Yolcu için proje sahibi “onayımı beklemeden yap” dedi; GTİP Sörfü’nü de kendisi istedi (20.12.2026). Yeni bir ana bölüm yine açık istekle eklenir. Diğer sayfalar menüde yok ama silinmedi. Yeni özellik bu yerlerden birine girer; menüye yeni sayfa eklenmez. Yeni bilgi Araştırma'da iç içe değil, ayrı ve gerekirse katlanmış bölüm olarak durur.
 - İki yardımcı var: Claude ve Maviş (ChatGPT). Ortak not defteri `docs/ortak-calisma.md`.
 
 ## Proje sahibinin kuralları (değişmez)
@@ -39,9 +39,15 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 - PR ve birleştirme (`gh` vekil üzerinden çalışır; Actions yolları kapalı):
   ```sh
   N=$(gh api repos/ridopasha21/Sawmua/pulls -f title='…' -f head=<dal> -f base=main -F body=@pr.md --jq .number)
-  sleep 9; gh api -X PUT repos/ridopasha21/Sawmua/pulls/$N/merge -f merge_method=squash -f sha=$(git rev-parse HEAD) -f commit_title="… (#$N)" --jq .merged
+  SHA=$(git rev-parse HEAD); D=bekliyor   # testler geçmeden birleştirme (en çok 9 dakika bekler)
+  for i in $(seq 27); do
+    D=$(gh api "repos/ridopasha21/Sawmua/commits/$SHA/check-runs?per_page=100" --jq '[.check_runs[]|select(.name=="Birim testleri" or .name=="Tarayıcı testleri")] | if any(.[]; .status=="completed" and .conclusion!="success") then "kaldi" elif ([.[]|select(.conclusion=="success")|.name]|unique|length)==2 then "gecti" else "bekliyor" end')
+    [ "$D" = bekliyor ] || break; sleep 20
+  done; echo "testler: $D"
+  [ "$D" = gecti ] && gh api -X PUT repos/ridopasha21/Sawmua/pulls/$N/merge -f merge_method=squash -f sha=$SHA -f commit_title="… (#$N)" --jq .merged
   ```
   Hemen birleştirince “Base branch was modified” gelirse biraz bekleyip yeniden dene.
+- Her PR’da `.github/workflows/testler.yml` çalışır (22.12.2026): “Birim testleri” ve “Tarayıcı testleri”. İkisi de geçmeden birleştirilmez. Bu iki ad değişirse “ilerii” kural setindeki zorunlu test adları ve yukarıdaki komut da değişir.
 - main dalında “ilerii” kural seti açık (20.12.2026): silme ve force-push yasak; PR şartı yok.
 - Mobil (iPhone 13) ve masaüstü, açık ve koyu temada ekran görüntüsüyle kontrol; yatay taşma ve konsol hatası olmamalı.
 - Renk ve tasarım belirteçleri `panel.css` içinde (göz yormayan petrol tonları).

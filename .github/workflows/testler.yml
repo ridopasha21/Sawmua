@@ -2,6 +2,7 @@ name: Testler
 
 on:
   pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -10,17 +11,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: testler-${{ github.ref }}
+  group: testler-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
   birim:
     name: Birim testleri
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: npm run test:unit
@@ -28,19 +29,22 @@ jobs:
   tarayici:
     name: Tarayıcı testleri
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --retries=1 --trace on-first-retry
-      - uses: actions/upload-artifact@v4
+      - run: npm run test:e2e -- --reporter=github,html
+      - name: Hata raporunu sakla
         if: failure()
+        uses: actions/upload-artifact@v7
         with:
-          name: test-results
-          path: test-results/
+          name: tarayici-hata-raporu
+          path: |
+            playwright-report/
+            test-results/
           retention-days: 7

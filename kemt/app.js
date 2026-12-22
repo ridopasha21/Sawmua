@@ -6,6 +6,9 @@ import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/g
 import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=altin-yedek';
 import { mountCart } from './cart.js?v=hazir-esya';
+import { tuhafliklar, tuhaflikImzasi } from '../modules/ikinci-goz.js';
+import { kararlar } from '../modules/kararlar.js';
+import { hazirListe } from '../modules/hazir-esya.js';
 import { arsivOnHesap } from './arsiv-onhesap.js';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js?v=kdv-matrah-onayi';
@@ -196,6 +199,7 @@ function arsivKontrolNotu(row){
   steps.push('Hesapla → Kaydet ve kapat.');
   return steps.join(' ');
 }
+let sonKalemler=[], onaylananTuhaflik='';
 function show({printing=false}={}) {
   // The selection affects the copy only, never stored rows or tax rules.
   try {
@@ -205,6 +209,7 @@ function show({printing=false}={}) {
     const stale=rows.findIndex(row=>row._savedCalc && (row._calcStale || row._calcDirection!==direction));
     if(stale>=0)throw new Error((stale+1)+'. kalemin girdisi veya işlem yönü değişti. Satırdan yeniden hesaplayın.');
     const {items,sums,byTax,unallocated}=validate(rows);
+    sonKalemler=items;
     const {provisional,unchecked,firstUnchecked,basisKey}=reportTotals(items,direction);
     // Tek çıktı: varakanın kendisi. Eksik doğrulama yalnız ekranda uyarılır, çıktıya yazılmaz.
     $('print-check').textContent=review>=0?(review+1)+'. kalem arşiv kaydı. '+arsivKontrolNotu(rows[review]) : firstUnchecked>=0
@@ -357,7 +362,23 @@ $('editor').addEventListener('keydown',event=>{
   const input=next?.cells[td.cellIndex]?.querySelector('input');
   if(input){event.preventDefault();input.focus();input.select();}
 });
+// İmza öncesi ikinci göz: tuhaflık varsa ilk Yazdır durur ve sorar; kullanıcı onaylayınca aynı uyarı yeniden durdurmaz. Çıktıya yazılmaz.
+function ikinciGoz(){
+  const l=tuhafliklar(sonKalemler,{kararlar:kararlar(),hazir:hazirListe});
+  if(!l.length||tuhaflikImzasi(l)===onaylananTuhaflik)return false;
+  $('ikinci-goz-baslik').textContent='İmzadan önce bak: '+l.length+' nokta dikkat çekiyor. Hata olmayabilir.';
+  $('ikinci-goz-liste').replaceChildren(...l.map(x=>{
+    const li=tag('li');li.append(tag('p',x.metin));
+    for(const no of x.kalemler.slice(0,4)){const row=rows[no-1];if(!row)continue;
+      const open=tag('button',no+'. kalemi aç');open.type='button';open.onclick=()=>openCalculator(row,no);li.append(open,' ');}
+    return li;
+  }));
+  $('ikinci-goz-yazdir').onclick=()=>{onaylananTuhaflik=tuhaflikImzasi(l);$('print').click();};
+  $('ikinci-goz').hidden=false;$('ikinci-goz').focus();
+  return true;
+}
 function clearPrintAction(){
+  $('ikinci-goz').hidden=true;
   $('print-action').hidden=true;
   $('print-browser-help').hidden=true;
   $('print-action-open').onclick=null;
@@ -400,6 +421,7 @@ $('preview').addEventListener('click',()=>{clearPrintAction();show();});
 $('print').addEventListener('click',()=>{
   clearPrintAction();
   if(!show({printing:true})){printBlocked();return;}
+  if(ikinciGoz())return;
   try {window.print();}
   catch {
     printAction('Tarayıcı yazdırmayı başlatamadı.','Tarayıcının menüsünden Yazdır’ı seç veya sayfayı başka bir tarayıcıda aç.');

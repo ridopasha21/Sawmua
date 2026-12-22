@@ -5,8 +5,20 @@
 - GV ve İGV yıl başına ayrı dosyadan okunur. 2027 kararları işlenince Aralık 2026 tarihli işlemler 2026 oranını korur.
 - Düzeltme: Araştırma ve Tarife Karşılaştırma, vergiye esas tarih ülke tablosunun aralığı dışındaysa (ör. 2027) 2026’nın menşe oranlarını gösteriyordu. Artık oran gösterilmez, nedeni yazılır. V, VI ve VII sayılı liste uyarıları da aynı kurala bağlı.
 - İçe aktarma betikleri herhangi bir yılın paketini kabul eder; karar sayısı ve kaynak adresi zorunlu parametredir. 2026 dosyaları resmî paketlerden yeniden üretilip karşılaştırıldı.
-- Birim ve tarayıcı testleri her PR’da ve `main`’de GitHub Actions’ta çalışır. Tarayıcı testleri sabit günde koşar.
+- Tarayıcı testleri sabit günde koşar; yılbaşında kendiliğinden kırılmaz.
 - Ana sayfaya “Hata veya eksik bildir” bağlantısı ve bildirim formu eklendi. README yenilendi.
+
+## 22.12.2026: Her PR’da otomatik test
+
+- Birim ve tarayıcı testleri her PR’da ve `main`’e giren her değişiklikte GitHub Actions ile çalışır (`.github/workflows/testler.yml`). Tarayıcı testi kalırsa raporu 7 gün saklanır. Sitenin kendisi değişmedi.
+
+## 22.12.2026: Ne sormalı, Gerekçe sayfası, Kararlarım, ikinci göz ve Ustalık haritası
+
+- Araştırma › Ne sormalı?: eşya adı veya pozisyon yazılınca, kod belli olmadan eşyaya sorulacak soru gelir. Yalnız vergiyi, belgeyi veya önlemi değiştiren ayrımlar sorulur. Soru cümlesi cetvelden güvenle çıkmıyorsa uydurulmaz, cetvelin kendi metni sorulur. Vergi kaydı olmayan kodlar birbirinin aynısı sayılmaz.
+- Araştırma › Gerekçe sayfası: eşya, seçilen fasıl notları ve yorum kuralları, Türkiye, AB ve ABD emsalleri ile diğer kodun neden uygun olmadığı tek sayfada toplanır; yazdırılır veya kopyalanır. Kararı ve gerekçeyi memur yazar.
+- Araştırma › Kararlarım: eşyaya verilen kod yalnız bu cihazda saklanır, aramada hatırlatılır; benzer eşyaya farklı kod verilirse uyarır. Kimlik, pasaport, beyanname, telefon ve e-posta biçimindeki bilgi kaydedilmez.
+- KEMT: Yazdır’a basınca aynı eşyaya iki farklı GTİP, kat kat farklı birim kıymet, gram yerine kilogram, küsuratlı adet, çift satır ve eski kararla çelişki aranır. Bulgu varsa yazdırma bir kez durur, onayla devam eder. Çıktıya yazılmaz.
+- Oyunlar › Ustalık haritası: son cevaplara göre fasıl fasıl başarı ve zayıf fasıllardan soru turu.
 
 ## 22.12.2026 · BTB günlük güncellemesi
 

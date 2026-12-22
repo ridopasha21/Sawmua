@@ -222,4 +222,6 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 
 - **Oyunlar sekmesi (22.12.2026):** Sitede oyunlar için ayrı bir sekme olsun. Uygulama: tarife ve vergi bilgisini çalıştıran beş kısa oyun; sorular yalnız sitenin doğrulanmış verisinden kurulur, tartışmalı sınıflandırmada gerekçe ve dayanak gösterilir.
 
+- **Alışılmışın dışında beş yardımcı (22.12.2026):** Claude’un önerdiği beş fikrin hepsi istendi: kod belli olmadan vergiyi değiştiren soruyu gösterme, itiraza dayanıklı gerekçe sayfası, geçmiş kararları hatırlama, imzadan önce tuhaflık arama ve zayıf fasıllardan soru. Uygulama: ilk üçü Araştırma’da ayrı bölümler, dördüncüsü KEMT ekranında, beşincisi Oyunlar’da; menüye sayfa eklenmedi.
+
 - **Bağımsızlık eksikleri (22.12.2026):** Depo incelemesinde bulunan sorunları (yıl geçişi, tek kişiye bağlılık, dışarıdan doğrulama) Claude çözsün. Uygulama: yıl başına ayrı oran dosyası, yıldan bağımsız betikler, otomatik testler, hata bildirme formu, güncel README. Proje sahibine kalan kararlar: ikinci bakımcı, lisans, içeriği sınayacak memurlar.
