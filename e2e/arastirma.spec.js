@@ -77,12 +77,13 @@ test('Araştırma: mobilde bütün bölümlere kısayoldan geçilir ve BTB açı
   await expect(nav.getByRole('link', { name: 'BTB arama', exact: true })).toHaveAttribute('href', '../gtip/#btb');
   await expect(nav.getByRole('link', { name: 'BTB emsalleri' })).toBeHidden();
   await page.getByRole('link', { name: '8516.32.00.00.11', exact: true }).first().click();
-  await expect(nav.getByRole('link')).toHaveCount(9);
+  await expect(nav.getByRole('link')).toHaveCount(12);
   expect(await nav.evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('.kart-agac')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   for (const [ad, hedef] of [
     ['Vergiler', '#vergi-bolum'], ['Belgeler ve izinler', '#belge-bolum'],
     ['Gözetim ve önlemler', '#onlem-bolum'], ['BTB emsalleri', '#btb-kap'],
     ['Tarife karşılaştırma', '#saptirma-kap'], ['Fasıl, pozisyon ve alt pozisyon notları', '#kod-ayrinti'],
+    ['Gerekçe sayfası', '#gerekce-kap'], ['Ne sormalı?', '#soru-bolum'], ['Kararlarım', '#karar-bolum'],
     ['Mevzuat ve rehberler', '#mevzuat'], ['Takip listem', '#takip-bolum'], ['Veri güncelliği', '#guncel-bolum'],
   ]) {
     await nav.getByRole('link', { name: ad, exact: true }).click();
@@ -119,7 +120,7 @@ test('Araştırma: BTB doğrudan bağlantısı ve iki temada kısayol kontrastı
         return Math.max(p, q) / Math.min(p, q);
       });
     }, theme);
-    expect(contrast).toHaveLength(9);
+    expect(contrast).toHaveLength(12);
     for (const ratio of contrast) expect(ratio).toBeGreaterThanOrEqual(4.5);
   }
 });

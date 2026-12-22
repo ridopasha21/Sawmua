@@ -25,6 +25,14 @@ export function ebtiEsle(index, gtip) {
   return { hs, adet: Object.hasOwn(index.hs6, hs) ? index.hs6[hs] : 0 };
 }
 
+/** Bir HS6'nın arşivdeki kararları, yenisi önce: [{ no, ulke, kod, tarih, tanim, dil }]. */
+export async function ebtiKayitlari(gtip) {
+  const hs = ebtiHs(gtip);
+  if (!hs || !ebtiEsle(await ebtiYukle(), hs)?.adet) return [];
+  const rows = await load('kart-' + String(Math.floor(Number(hs.slice(0, 2)) / 5) * 5).padStart(2, '0') + '.json');
+  return (rows[hs] ?? []).map(([no, ulke, kod, tarih, , dil, tanim]) => ({ no, ulke, kod, tarih, tanim, dil })).sort((a, b) => b.tarih.localeCompare(a.tarih));
+}
+
 export function ebtiKarar(ref) {
   return BASE + 'ebti_details.jsp?showHeader=false&Lang=en&reference=' + encodeURIComponent(ref);
 }
