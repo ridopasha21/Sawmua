@@ -32,7 +32,7 @@ test('Ana sayfa: hızlı hesap, çalışma yerleri, gündem ve güncellemeler', 
   await expect(content.getByRole('heading', { level: 2 })).toHaveText([
     'Çalışma yerleri', 'Gümrük Gündemi', 'Uygulama Güncellemeleri',
   ]);
-  await expect(content.locator('.tool-card')).toHaveCount(6);
+  await expect(content.locator('.tool-card')).toHaveCount(7);
   await expect(content.locator('.mod-tuslari a')).toHaveText(['Genel vergi', 'Alkol', 'Sigara ve tütün', 'Altın ve ziynet', 'GK 235/3']);
   await expect(content.locator('.home-releases a[href$="/144"]')).toBeVisible();
   await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Vergi Masası/, /Araştırma/, /KEMT varakası/, /Tarife Karşılaştırma/, /Yabancı plakalı taşıt/, /Yolcu muayenesi/, /GTİP sörfü/]);

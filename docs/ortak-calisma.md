@@ -904,3 +904,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: `kemt/cart.js` ve `kemt/index.html` içinde “Hazır eşya” listesi. Kayıtlı ürün havuzu (`tax-bank.js`, 250 kayıt sınırı, yedek) ve hesap motoru değişmedi; hazır eşya yedeğe girmez.
 - Liste `data/hazir-esya.js` içindedir; kıymetler tahmindir, vergi yazılmaz. Satır numaraları kalıcıdır: silinen satırın numarası yeniden kullanılmaz (tarayıcıdaki silme kaydı numaraya bağlıdır).
 - Dosyalar: `data/hazir-esya.js`, `modules/hazir-esya.js`, `kemt/{cart,app}.js`, `kemt/{index.html,style.css}`, `hesap/{app.js,index.html}` (bağlantıdan birim, miktar ve kap bilgisi; “çift” birimi), `tests/hazir-esya.test.js`, `e2e/hazir-esya.spec.js`.
+
+### 22.12.2026 · Claude · Oyunlar sekmesi
+
+- Yeni sayfa `oyunlar/`; motor `modules/oyunlar.js`, soru verisi `data/oyun-ayrim.js` ve `data/tarife/oyun-pozisyon.json` (hazır eşya veya ayrım soruları değişince `node scripts/oyun-verisi.mjs`). Bütün menülere sekizinci araç olarak eklendi; `kemt/index.html`’de yalnız menü değişti.
+- “GTİP’i özellikle kontrol et” notlu hazır eşya oyunlarda sorulmaz. Vergi oyunu, doğrulama aralığı dışındaki tarihte soru üretmez.
+- Testler: `tests/oyunlar.test.js`, `e2e/oyunlar.spec.js`.
