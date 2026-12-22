@@ -62,7 +62,7 @@
 .konsol .vergi input:focus{background:#ffffff1c;border-color:var(--pirinc);outline:0}
 @media(hover:hover){.konsol .vergi input:hover:not(:focus){border-color:#ffffff40}}
 .konsol .kaynak{min-height:34px;padding:3px 6px;font-size:.76rem;font-weight:600;border-color:#ffffff2b;background:#ffffff12;color:var(--konsol-muted);box-shadow:none}.konsol .kaynak{white-space:nowrap;gap:4px}.kaynak:after{content:"▾";font-size:.8em}.kaynak[aria-expanded=true]:after{transform:rotate(180deg)}
-.k-elle .kaynak,.k-secim .kaynak{color:#ffe0a3;border-color:#f0c67499}.konsol .k-elle input.tutar{color:#ffe0a3}
+.k-elle .kaynak,.k-secim .kaynak,.k-gecen .kaynak{color:#ffe0a3;border-color:#f0c67499}.konsol .k-elle input.tutar,.konsol .k-gecen input.tutar{color:#ffe0a3}
 .k-eksik .kaynak{color:#211703;background:#ffc65c;border-color:#ffc65c}.konsol .k-eksik input.tutar{border-color:#ffc65c;border-style:dashed}
 .k-bekliyor .kaynak{visibility:hidden}.k-yok .tutar,.k-yok .vergi-ad{opacity:.72}
 .vergi-uyari{padding:0 0 10px;display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem;color:#ffe3b0}.vergi-uyari p{flex-basis:100%;margin:0;max-height:7.6em;overflow:auto}
@@ -106,3 +106,5 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);c
 @media screen and (min-width:921px) and (max-width:1519px){#kalem-tablo tr{grid-template-columns:repeat(8,minmax(0,1fr));gap:9px 10px}#kalem-tablo .esya{grid-column:1/6}#kalem-tablo .islem{grid-column:6/-1;grid-row:1;justify-content:flex-end}#kalem-tablo .islem button{flex:none;min-height:36px}#kalem-tablo td.gd{grid-column:span 1;font-size:.96rem}}
 
 .onlem{display:grid;gap:7px;margin-top:12px;padding:10px 12px;border-radius:9px;background:var(--warning-bg);color:var(--warning);font-size:.86rem}.onlem[hidden]{display:none}.onlem p{margin:5px 0 0;overflow-wrap:anywhere}.onlem summary{cursor:pointer;font-weight:680}.onlem a{color:inherit}
+
+.gecen-yil{display:grid;gap:7px;margin-top:12px}.gecen-yil[hidden]{display:none}.gecen-yil p{margin:0;padding:9px 11px;border-radius:9px;background:var(--warning-bg);color:var(--warning);font-size:.86rem}.gecen-yil p:empty{display:none}

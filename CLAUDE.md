@@ -14,7 +14,7 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 
 - **Telif:** Telif nedeniyle proje sahibinin başı belaya girmemeli. Ticari mevzuat programlarının (Külliyat, mevzuat.net vb.) içeriği, açıklaması, düzeni alınmaz; yalnız işlevden esinlenilir. Veri yalnız resmî kaynaktan (FSEK m.31). alomaliye, lexpera, kpmg gibi ticari siteler veri kaynağı olmaz.
 - **Kurum içi veri kullanılmaz.**
-- **Bilinmeyen oran sıfır sayılmaz, manuel giriş korunur.** Kayıt yoksa “yok/işlenmedi” yazılır; tahmin edilmez, önceki yıldan taşınmaz.
+- **Bilinmeyen oran sıfır sayılmaz, manuel giriş korunur.** Kayıt yoksa “yok/işlenmedi” yazılır; tahmin edilmez, önceki yıldan taşınmaz. Tek istisna (22.12.2026, proje sahibinin kararı): yeni yılın oranları işlenene kadar KEMT ve Vergi Masası’nda “2026 oranlarıyla doldur” düğmesi; yalnız basınca, uyarıyla (`modules/gecen-yil.js`).
 - **Proje sahibinin sözleri** belgelere ve PR'lara olduğu gibi yapıştırılmaz; Türkçe editörü gibi düzeltilerek yazılır.
 - **main'i güncelleme yetkisi var, onay sorulmaz.** Kendi kuralların: testler geçer, dal ve PR açılır, değişiklik `CHANGELOG.md` ve `docs/`'a yazılır; `kemt/` dosyalarına dokunulursa `docs/ortak-calisma.md`'ye not düşülür; **Maviş'in PR'ları birleştirilmez** (#38 ve #47 taslak).
 - **KEMT'in vergi düzeni** proje sahibinin anlattığı gibi kalır (18.12.2026). Tam vergi ve önlem listesi yalnız GTİP araştırması ve GTİP kartında.

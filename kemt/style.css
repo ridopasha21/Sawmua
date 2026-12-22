@@ -236,3 +236,5 @@ dialog::backdrop{background:#08101dc8}
 [data-hazir] label{display:block;font-size:.77rem}[data-hazir] input{max-width:100%}[data-hazir] .hazir-masa{font-size:.8rem;font-weight:600;padding:8px 0}
 [data-hazir] [hidden]{display:none}
 #ikinci-goz ol{margin:8px 0;padding-left:1.3rem;display:grid;gap:10px}#ikinci-goz li p{margin:0 0 6px;overflow-wrap:anywhere}#ikinci-goz li button{margin:0 4px 4px 0}
+
+#calc-gecen-yil:not([hidden]){display:grid;gap:8px;margin:8px 0}#calc-gecen-yil button{justify-self:start}#calc-gecen-yil p{margin:0}
