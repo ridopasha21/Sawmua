@@ -98,13 +98,31 @@ export function satirOzeti(gtip, tarih, v) {
 
 /** Fasıl ağacından 12 haneli satırlar: { gtip, tire, tanim, yol: [üst tanımlar] }. agac: data/tarife/agac/NN.json */
 export function fasilSatirlari(agac) {
-  const s = agac.satirlar, out = [];
+  const s = agac.satirlar, out = [], basliklar = new Map();
   s.forEach((r, i) => {
     if (r[0].length !== 12) return;
-    const yol = [...agacYolu(s, i)].filter(j => j !== i).sort((a, b) => a - b).map(j => s[j][2]);
-    out.push({ gtip: r[0], tire: Number.isInteger(r[1]) && r[1] >= 0 ? r[1] : null, tanim: r[2], yol });
+    const atalar = [...agacYolu(s, i)].filter(j => j !== i).sort((a, b) => a - b);
+    const yol = atalar.map(j => s[j][2]);
+    const araBasliklar = atalar.filter(j => s[j][0] === '' && s[j][2]?.trim()).map(j => {
+      if (!basliklar.has(j)) basliklar.set(j, { tanim: s[j][2] });
+      return basliklar.get(j);
+    });
+    out.push({ gtip: r[0], tire: Number.isInteger(r[1]) && r[1] >= 0 ? r[1] : null, tanim: r[2], yol, araBasliklar });
   });
   return out;
+}
+
+// Başlıklar yalnız görünür GTİP'lerden türetilir. Yeni sayfa üst yolu tekrar gösterir.
+export function* sayfaGruplari(satirlar) {
+  let onceki = [];
+  for (const satir of satirlar) {
+    const yol = satir.araBasliklar ?? [];
+    let ortak = 0;
+    while (ortak < yol.length && yol[ortak] === onceki[ortak]) ortak++;
+    const basliklar = yol.slice(ortak).map((x, i) => ({ ...x, derinlik: ortak + i }));
+    yield { satir, basliklar };
+    onceki = yol;
+  }
 }
 
 export const katla = s => String(s ?? '').normalize('NFC').toLocaleLowerCase('tr-TR').replaceAll('ı', 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');

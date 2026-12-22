@@ -1,6 +1,6 @@
 import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
-import { veriYukle, satirOzeti, fasilSatirlari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=kultur-kesintisi';
+import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=ara-basliklar';
 import { ebtiEsle, ebtiPanel } from '../modules/ebti.js';
 import { crossEsle, crossPanel } from '../modules/cross.js';
 import { xlsxYaz } from '../modules/xlsx-mini.js';
@@ -126,7 +126,14 @@ function ciz() {
   sayfala($('sayfa-ust'), s.length); sayfala($('sayfa-alt'), s.length);
   const liste = $('liste'); liste.replaceChildren();
   if (!s.length) { liste.append(el('p', 'Süzgece uyan GTİP yok.', 'muted')); return; }
-  for (const r of s.slice(durum.sayfa * SAYFA, (durum.sayfa + 1) * SAYFA)) liste.append(satirCiz(r));
+  for (const { satir, basliklar } of sayfaGruplari(s.slice(durum.sayfa * SAYFA, (durum.sayfa + 1) * SAYFA))) {
+    for (const { tanim, derinlik } of basliklar) {
+      const baslik = el('h' + Math.min(2 + derinlik, 6), tanim, 'sorf-ara-baslik');
+      baslik.style.setProperty('--sorf-baslik-derinlik', Math.min(derinlik, 4));
+      liste.append(baslik);
+    }
+    liste.append(satirCiz(satir));
+  }
 }
 
 function satirCiz(r) {
