@@ -855,3 +855,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Dosyalar: `modules/tax-bank.js`, `kemt/{app,cart}.js`, `kemt/index.html`, `tests/kemt-birim.test.js`, `e2e/kemt-{altin-yedek,yazdirma-uyarilari}.spec.js`, `docs/kullanici-istekleri.md`. Kontrol: JSON ve Excel yedeğini indir → sil → geri yükle → sepet → hesapla; karışık arşiv kalemlerinde ayrı adımlar.
 - PR: [Arşiv altın ve yazdırma kontrol listesi](https://github.com/ridopasha21/Sawmua/pull/151).
+
+### 22.12.2026 · Maviş · KEMT özel KDV seçim düğmesi
+
+- Kapsam: KEMT’te külçe bedeli düşümü açık bir seçimle açılır. Kapalıyken tarifedeki normal KDV hesabı akmaya devam eder. 3065 m.23/e kapsamındaki eşyanın düşümsüz hesabı kesin sayılmaz. Doğrulanmış KDV tutarına kısayol ve eksiksiz özel hesapta normal kaydetme korunur. Vergi motoru ve kaynaklar değişmeyecek.
+
+- Dosyalar: `kemt/{app.js,index.html}`, `e2e/kemt-{birim,sepet-tarih,altin-yedek}.spec.js`, `docs/kullanici-istekleri.md`. Aç/kapat, kesin KDV kısayolu ve yedek uyumu Chromium’da doğrulandı.
+- PR: [Özel KDV seçimi ve kesin tutar kısayolu](https://github.com/ridopasha21/Sawmua/pull/152).

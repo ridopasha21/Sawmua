@@ -208,3 +208,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **KEMT arşiv altın takısı ve çıktı (22.12.2026):** Farklı tarihli arşiv altın takısı eksik KDV bilgisi nedeniyle kaybolmasın; girdiler taslak kaydedilebilsin, doğrulanmadan vergi ve gümrüklenmiş değer yazdırılmasın. Tüm GTİP’lerde hesap sonucu ve varakada uygulanmayan vergiler 0,00 değil “-” görünsün; iç hesap ve toplamlar değişmesin.
 
 - **KEMT altın yedeği ve çok kalemli yazdırma kontrolü (22.12.2026):** Yedekten dönen eski ziynet aynı tarihli olsa da külçe bilgisi olmadan kesin KDV üretmesin; ön hesap ve taslak mümkün olsun. Yazdırma uyarısı yalnız ilk satırı değil tüm bekleyen arşiv kalemlerini göstersin. CIF girilmiş kalemde tekrardan CIF istemesin, kalan onayı veya eksik vergiyi söylesin.
+
+- **KEMT özel KDV (22.12.2026):** Altın takıda özel KDV seçilince gram, milyem ve külçe fiyatı açılsın. Kapalıyken geçerli oranla normal matrah gösterilsin. Kanunen özel matrah gereken kalemde düşümsüz tutar ön hesap; doğrulanmış KDV tutarını doğrudan girince veya özel matrahı tamamlayınca normal kayıt mümkün.
