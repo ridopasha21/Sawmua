@@ -178,6 +178,8 @@ function ayrinti(r) {
   const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip });
   arastirmaHedefi(a);
   k.append(a);
+  const tanit = el('div'); k.append(tanit); // Görsel tanıtım kartı: yalnız hazır anlatımı olan kodda.
+  import('../tanitim/kart.js').then(m => { const t = m.tanitimKarti(r.gtip); if (t) tanit.replaceWith(t); else tanit.remove(); }).catch(() => tanit.remove());
   const ul = el('ul');
   for (const s of r.ozet.ayrinti) {
     if (s.durum === 'yok') continue;

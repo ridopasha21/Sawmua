@@ -980,3 +980,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Soru ya da hazır eşya eklenince `node scripts/oyun-verisi.mjs` çalıştırılır; `data/tarife/oyun-pozisyon.json` artık oyunlarda geçen fasılların bütün pozisyonlarını taşır.
 - Yapboz adımları tarife ağacından üretilir (`yapboz`, `modules/oyunlar.js`). Adı son haneye inmeye yetmeyen hazır eşya `YAPBOZ_DISI` listesindedir; yeni eşya eklenince buna bakılır.
 - Yeni cetvel yüklenince notlar değişirse alıntı testi ilgili soruyu gösterir. `kemt/` dosyaları değişmedi.
+
+### 22.12.2026 · Claude · GTİP tanıtım modülü
+
+- Yeni sayfa `tanitim/` (menüde 09). İçerik `data/tanitim.js`, çizimler `tanitim/cizim.js` (240×180 alan), motor `modules/tanitim.js`, Araştırma ve Sörf kartı `tanitim/kart.js` (`kart/app.js` ve `sorf/app.js` içinden sonradan yüklenir; yüklenemezse sayfa etkilenmez).
+- Yeni eşya eklemek: `TANITIM` dizisine kayıt, gerekirse `CIZIM`’e çizim. Testler kodların cetvelde, BTB numaralarının `data/btb` içinde bulunduğunu ve bütün bölümlerin dolu olduğunu denetler. Ek çizimler `tanitim/cizim-ek.js`; hazır eşya eşlemesi `EK_GORSEL` (`data/tanitim.js`) ve `ESYA_GORSEL` (`data/oyun-gorsel.js`), bir eşya yalnız birinde bulunur. Hazır eşyaya satır eklenince çizimi de eklenmelidir, yoksa birim testi kalır.
+- `kemt/index.html`’de yalnız menü değişti.
+- Testler: `tests/tanitim.test.js`, `e2e/tanitim.spec.js`.

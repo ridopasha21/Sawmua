@@ -7,6 +7,17 @@
 - GTİP Yapbozu baştan kuruldu: karışık parçaları sıralamak yerine kod, pozisyondan 12 haneye basamak basamak kurulur. Her adımda cetveldeki gerçek satırlar arasından seçilir; yanlış seçim işaretlenir, oyun sürer. Adından son haneye inilemeyen eşya sorulmaz.
 - GTİP Avcısı’nın yanlış seçenekleri artık doğru cevabın komşularıdır. Vergi oyununda vergisi birbirine yakın eşyalar, fasıl eşleştirmede aynı bölümün komşu fasılları gelir.
 
+## 22.12.2026: GTİP tanıtım (görsel öğretim) modülü
+
+- Yeni sayfa `tanitim/`: 15 eşya için çizim, numaralı parçalar, yakın plan, kullanım yeri, boyut karşılaştırması ve sekiz bölüm (özet, eşya nedir, görsel, özellikler, benzerler, karışan GTİP’ler, muayene, dayanak).
+- “Hiç bilmeyen birine anlat”: aynı bilgi çok basit, memur, teknik ve uzman düzeyinde.
+- On karşılaştırma kartı. GTİP, eşya adı veya cetvel ağacından giriş.
+- Hazır anlatımı olmayan kodda çizim varmış gibi gösterilmez; cetveldeki yer, fasıl notu ve geçerli BTB örnekleri açılır.
+- Araştırma ve Sörf’te yalnız hazır anlatımı olan kodda küçük “Eşyayı tanı” kartı. Araştırma menüsüne Oyunlar ve GTİP tanıtım eklendi.
+- Hazır eşya listesindeki 400 eşyanın hepsinin çizimi var: 360’ı Oyunlar çizimlerinden, 40’ı yeni. Anlatımı olmayan kodda, aynı 12 hanede veya aynı alt pozisyonda örnek eşya varsa çizimi gösterilir; daha uzak benzerlik gösterilmez.
+- Karıştırılan eşyaların hepsinin çizimi var. Yapay zekâ görsel üreticisi kullanılmaz.
+- Hazır eşya araması (KEMT dahil) önce ada bakar: “çanta” artık ayakkabıları getirmez.
+
 ## 23.12.2026: Maskotlar
 
 - Ana sayfadaki “Nasıl kullanılır?” bölümünde her işe bir maskot eşlik eder: vergi hesabında gümrük etiketi, kod araştırmada arama köpeği, KEMT hazırlamada kaşe. Adıma göre bakar, inceler ve sonunda damga basar. Oyunlar sayfasını mühürlü konteyner karşılar.

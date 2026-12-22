@@ -51,4 +51,6 @@ test('Arama: ad, grup ve GTİP; Türkçe harf ve kelime sırası fark etmez', ()
   assert.ok(ad('ISIRMAZ').length === 0 && hazirAra('').length === 400);
   assert.deepEqual(ad('8516.32').sort(), hazirListe.filter(x => x.gtip.startsWith('8516.32')).map(x => x.ad).sort());
   assert.ok(ad('durbun').includes('Dürbün'));
+  assert.ok(ad('çanta').length > 2 && ad('çanta').every(x => /çanta/i.test(x)));
+  assert.ok(ad('kozmetik').length > 5); // ada uyan yoksa grup
 });
