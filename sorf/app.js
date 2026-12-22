@@ -1,6 +1,6 @@
 import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
-import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=ara-basliklar';
+import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=emy';
 import { ebtiEsle, ebtiPanel } from '../modules/ebti.js';
 import { crossEsle, crossPanel } from '../modules/cross.js';
 import { xlsxYaz } from '../modules/xlsx-mini.js';
@@ -33,7 +33,7 @@ const agacYukle = f => agacOnbellek.get(f) ?? agacOnbellek.set(f, fetch(new URL(
 // ---- Süzgeç denetimleri
 for (const o of SUZGEC_ONLEMLERI) {
   const l = el('label', '', 'sorf-cip'); const c = Object.assign(el('input'), { type: 'checkbox', value: o.id });
-  l.append(c, ' ' + o.kisa); l.title = o.ad; $('onlem-secim').append(l);
+  l.append(c, ' ' + (o.id === 'emy' ? 'Ek mali yükümlülük (EMY)' : o.kisa)); l.title = o.ad; $('onlem-secim').append(l);
 }
 const secim = () => ({
   secili: [...document.querySelectorAll('#onlem-secim input:checked, #ebti-suz:checked:not(:disabled), #cross-suz:checked:not(:disabled)')].map(x => x.value),
@@ -183,6 +183,12 @@ function ayrinti(r) {
     if (s.durum === 'yok') continue;
     const li = el('li'); li.append(el('strong', s.ad + ': '), s.metin);
     if (s.liste?.length) { const alt = el('ul'); for (const x of s.liste.slice(0, 6)) alt.append(el('li', x)); if (s.liste.length > 6) alt.append(el('li', '… ' + (s.liste.length - 6) + ' satır daha (Araştırma’da)')); li.append(alt); }
+    if(s.id === 'emy') {
+      for (const kaynak of s.kaynaklar ?? []) {
+        li.append(' ', Object.assign(el('a', kaynak.authority), { href: kaynak.source, target: '_blank', rel: 'noopener' }),
+          ' · Veri doğrulama aralığı: ' + trTarih(kaynak.start) + ' – ' + trTarih(kaynak.checkedThrough) + '.');
+      }
+    }
     ul.append(li);
   }
   const kultur = r.ozet.onlem.kultur;

@@ -71,7 +71,8 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
   const gv = gtipTaxes(d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5'), tarih).find(r => r.kind === 'GV');
   const emy = gv?.emy && Number(gv.emy) > 0 ? gv.emy : null;
   // Elle doğrulanmış kayıtta dipnot yoksa tablo kaydının dipnotlarına bakılır.
-  const dip = emyDipnotlari(gv?.footnotes ?? tabloOrani('GV', d, tarih)?.footnotes);
+  const dipKaydi = gv?.footnotes ? gv : tabloOrani('GV', d, tarih);
+  const dip = emyDipnotlari(dipKaydi?.footnotes);
   const dipListe = [...dip.diger.map(n => 'Dipnot ' + n.no + ': ' + n.metin), ...dip.ulkeye.map(n => 'Yalnız belirli ülkeler, dipnot ' + n.no + ': ' + n.metin)];
   const satirlar = [
     { bolum: 'vergi', id: 'emy', ad: 'Ek Mali Yükümlülük',
@@ -81,6 +82,11 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
           : dip.ulkeye.length ? { durum: 'yok', metin: 'Diğer Ülkeler için yok; yalnız dipnottaki ülkelerden ithalatta alınır.' }
             : { durum: gv ? 'yok' : 'bilgi', metin: gv ? 'Diğer Ülkeler sütununda ve dipnotlarda Ek Mali Yükümlülük yok.' : 'GV kaydı olmadığı için kontrol edilemedi.' }),
       ...(dipListe.length ? { liste: dipListe } : {}),
+      emyBilgisi: {
+        oran: emy,
+        dip,
+        kaynaklar: [...new Set([emy ? gv : null, dipListe.length ? dipKaydi : null].filter(Boolean))],
+      },
       kaynak: gv ? { ad: gv.authority, url: gv.source } : null },
     trtSatiri(d),
     { bolum: 'vergi', id: 'kkdf', ad: 'KKDF', durum: 'bilgi', oran: KKDF.oran,
