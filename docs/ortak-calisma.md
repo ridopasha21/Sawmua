@@ -940,3 +940,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: `data/gumruk-donemleri.js` (yeni), `modules/{gumruk-tablosu,veri-kapsami,veri-tazelik,mense,hesap-motoru}.js`, `kart/app.js`, `avci/app.js`, içe aktarma betikleri, `.github/`, `README.md`, `index.html` (altbilgi).
 - `kemt/` dokunuşu: `app.js`’te yalnız EMY kutusunun ipucu metni karar sayısını kayıttan alır. Hesap motoru değişmedi.
 - Tarayıcı testleri `@playwright/test` yerine `e2e/ortak.js`’ten alınır (sabit gün). Maviş’in yeni testleri de aynı yolu kullanmalı.
+
+### 22.12.2026 · Claude · Ana sayfa: gündem yerine hareketli kullanım anlatımı
+
+- `gundem/`, `data/gundem.js`, testleri ve `docs/ana-sayfa-devir.md` kaldırıldı; stil `anasayfa.css`, hareket `anasayfa.js` içinde. `data/mevzuat.js` ve Mevzuat sayfası değişmedi.
