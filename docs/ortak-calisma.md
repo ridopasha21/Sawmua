@@ -956,3 +956,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Çizimler tek dosyada: `oyunlar/gorsel.svg` (her çizim bir `<symbol>`). Eşya numarası eşlemesi `data/oyun-gorsel.js`; “Hangisi, neden?” sorularında `gorsel` alanı `data/oyun-ayrim.js` içinde.
 - Hazır eşya listesine kontrol notu olmayan yeni eşya eklenirse çizimi de eklenir; `tests/oyunlar.test.js` eksik çizimde kalır.
 - Fotoğraf eklenmez: BTB görselleri kopyalanmaz, lisansı belirsiz görsel kullanılmaz. `kemt/` dosyaları değişmedi.
+
+### 22.12.2026 · Claude · Ana sayfa: gündem yerine hareketli kullanım anlatımı
+
+- `gundem/`, `data/gundem.js`, testleri ve `docs/ana-sayfa-devir.md` kaldırıldı; stil `anasayfa.css`, hareket `anasayfa.js` içinde. `data/mevzuat.js` ve Mevzuat sayfası değişmedi.
