@@ -8,7 +8,7 @@ let oynuyor = !azHareket.matches, gorunur = false, zaman = 0;
 
 const sahne = () => kok.querySelector('.anlatim-sahne:not([hidden])');
 function goster(adim) {
-  const s = sahne(); s.dataset.adim = adim;
+  const s = sahne(); s.dataset.adim = adim; kok.dataset.adim = adim;   // maskot da adıma uyar
   s.querySelectorAll('[data-git]').forEach(b => Number(b.dataset.git) === adim ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
 }
 function bastan() {
@@ -28,6 +28,7 @@ function sec(sekme, odak = false) {
     t.setAttribute('aria-selected', secili); t.tabIndex = secili ? 0 : -1;
     document.getElementById(t.getAttribute('aria-controls')).hidden = !secili;
   }
+  kok.dataset.is = sekme.id.replace('sekme-', '');   // her işin maskotu ayrı
   if (odak) sekme.focus();
   if (azHareket.matches) goster(4); else bastan();
   kur();

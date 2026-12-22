@@ -967,3 +967,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `kemt/` dokunuşu: `app.js` ve `index.html` (düğme, gizli `gecenYil` alanı, yazdırma öncesi uyarı), `style.css`. EMY satırı yalnız GTİP’te EMY varsa açılır; önceden satır olmadığı için bu kodlarda hesap duruyordu. Belge düzeni değişmedi.
 - Vergi Masası’nda oranlar kaleme yazılmaz, `gecenYil` işaretinden hesaplanır; 2027 verisi gelince aynı kalem resmî oranla hesaplanır.
 - Testler: `tests/gecen-yil.test.js`, `e2e/gecen-yil.spec.js`. 2027 dönemi eklenince bu testlerin sabit 2026/2027 tarihleri bir yıl ileri alınır.
+
+### 23.12.2026 · Claude · Maskotlar
+
+- Proje sahibi dört maskotun yerine göre kullanılmasını istedi: etiket (vergi), arama köpeği (araştırma), kaşe (KEMT anlatımı), konteyner (Oyunlar).
+- Çizimler `index.html` ve `oyunlar/index.html` içinde (`svg.maskot`), ortak stil ve hareket `maskot.css`. İşi `#nasil[data-is]`, adımı `#nasil[data-adim]` belirler (`anasayfa.js`).
+- Maskot çalışma ekranlarına, KEMT çıktısına ve başka belgeye konmaz. `kemt/` dosyaları değişmedi.

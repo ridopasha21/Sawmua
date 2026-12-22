@@ -73,3 +73,7 @@
 .anlatim-adimlar [aria-current] :is(strong,span){visibility:visible}}
 .home-section .tool-card h3{min-width:0;overflow-wrap:anywhere}
 @media(max-width:350px){.home-section .tool-deck{grid-template-columns:minmax(0,1fr)}}
+/* Başlıktaki maskot: hangi işin seçili olduğunu #nasil[data-is] söyler (maskot.css, anasayfa.js). */
+.anlatim-ust{align-items:center}.anlatim-ust>div{flex:1;min-width:0}
+#nasil[data-is="hesap"] .maskot:not([data-maskot="hesap"]),#nasil[data-is="kart"] .maskot:not([data-maskot="kart"]),#nasil[data-is="kemt"] .maskot:not([data-maskot="kemt"]){display:none}
+@media(max-width:480px){.anlatim-ust{display:grid;grid-template-columns:82px minmax(0,1fr)}.anlatim-ust h2{overflow-wrap:anywhere}.anlatim-ust button{justify-self:start;grid-column:2}.maskot{grid-row:1/3}}
