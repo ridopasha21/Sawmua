@@ -20,6 +20,22 @@ export function birimCarpimi(miktar, birimKiymet) {
   return (kurus / 100n).toString() + '.' + (kurus % 100n).toString().padStart(2, '0');
 }
 
+// Toplam kuruş / miktar. Dört ondalık, yarım yukarı; toplamı değiştirmez.
+export function birimBolumu(miktar, toplamKurus) {
+  const q=ondalik(miktar,6,false);
+  if (!q || q.tam===0n || typeof toplamKurus!=='bigint' || toplamKurus<0n) return null;
+  const pay=toplamKurus*q.olcek*100n, payda=q.tam;
+  const sonuc=(pay*2n+payda)/(2n*payda);
+  if (sonuc>=10n**16n) return null; // Birim kıymet alanındaki 12 tam basamak sınırı.
+  return (sonuc/10000n)+','+(sonuc%10000n).toString().padStart(4,'0');
+}
+
+export function birimToplami({cif,fob,directValue}, direction) {
+  const sirali=direction==='İhracat'?[['FOB',fob],['Kıymet',directValue],['CIF',cif]]
+    :[['CIF',cif],['Kıymet',directValue],['FOB',fob]];
+  return sirali.find(([,tutar])=>tutar!=null)??['',null];
+}
+
 export const birimGecerli = v => ondalik(v, 4) !== null;
 
 // Yazdırılan birim kıymet, kuruştan küçük girilmiş basamakları kaybetmez.

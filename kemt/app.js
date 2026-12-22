@@ -16,7 +16,7 @@ import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
-import { birimCarpimi, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=sepet-tarih';
+import { birimCarpimi, birimBolumu, birimToplami, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=toplam-birim';
 
 const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
@@ -242,7 +242,9 @@ function show({printing=false}={}) {
         const entry=taxes[key];
         const numerical=Boolean(entry)||key==='directValue'||moneyKeys.includes(key);
         // Doğrulanmamış kalemin gümrüklenmiş değeri boş (-) kalır; sıfır sayılmaz.
-        const value=key==='value'&&unchecked[i]?null:entry?entry.amount:row[key];
+        const value=key==='value'&&unchecked[i]?null:key==='unitValue'
+          ?row.unitValue||birimBolumu(row.quantity,birimToplami(row,direction)[1])
+          :entry?entry.amount:row[key];
         const yok=value===null||(entry&&key!=='tax'&&value===0n);
         const td=tag('td',key==='unitValue'?(birimKiymetYaz(value)||'-'):numerical?(yok?'-':asTl(value)):(value||'—'));
         if(numerical) td.className='amount';
@@ -631,6 +633,7 @@ function menseHesapla(code,date){
 }
 function updateCalcPreview() {
   if(!activeRow)return;
+  birimKiymetNotu();
   $('calc-bases').textContent='';
   const form=$('row-calc'), importing=$('direction').value==='İthalat';
   renderExciseGuide($('calc-otv-guide'),{
@@ -726,6 +729,7 @@ function updateCalcPreview() {
   hint.textContent=pending.length?pendingLabel(pending)+' henüz belirlenmedi. Bu kalemler netleşene kadar matrah önizlemesi koşulludur.':'';
   try {
     const draft=readCalcRow(), preview=calculateWithBases(draft,context,direction);
+    birimKiymetNotu(preview.result.fields);
     putAutoBases(preview.result,preview.pending.length>0);
     // Canlı hesap: girdiler yeterliyse sonuç kendiliğinden görünür; Hesapla’ya basmak gerekmez.
     if(preview.result.audit.some(t=>!preview.pending.includes(t.key))){
@@ -992,9 +996,20 @@ $('calc-description').addEventListener('change',fillFromPool);
 $('calc-description').addEventListener('input',fillFromPool);
 $('row-calc').elements.quantity.addEventListener('input',followPoolQuantity);
 // Birim kıymet: kıymet = miktar × birim kıymet (altında gram × gram fiyatı).
-function birimKiymetNotu(){
+function birimKiymetNotu(hesaplanan=null){
   const f=$('row-calc').elements, u=f.unitValue.value.trim(), not=$('unit-value-note');
-  if(!u){not.textContent='';return;}
+  if(!u){
+    const tutar=v=>{try{return cents(v);}catch{return null;}};
+    const direction=$('direction').value;
+    const [tur,toplam]=birimToplami(hesaplanan
+      ?{cif:tutar(hesaplanan.cif),fob:tutar(hesaplanan.fob),directValue:tutar(hesaplanan.directValue)}
+      :{cif:direction==='İthalat'?tutar(f.cif.value):null,fob:tutar(f.totalFob.value),directValue:tutar(f.directValue.value)},direction);
+    const birim=birimKiymetYaz(birimBolumu(f.quantity.value,toplam));
+    f.unitValue.placeholder=birim||'ör. 6.150,0000';
+    not.textContent=birim?tur+' toplamı ÷ miktar: '+asTl(toplam)+' TL ÷ '+f.quantity.value.replace('.',',')+' = '+birim+' TL / '+(f.unit.value||'birim')+'.':'';
+    return;
+  }
+  f.unitValue.placeholder='ör. 6.150,0000';
   if(!birimGecerli(u)){not.textContent='Birim kıymet sayı olmalı (ör. 6.150,0000).';return;}
   const k=birimCarpimi(f.quantity.value,u);
   if(k===null){not.textContent='Kıymeti hesaplamak için miktarı gir.';return;}

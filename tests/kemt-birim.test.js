@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { birimCarpimi, hazirIbare } from '../kemt/birim.js';
+import { birimCarpimi, birimBolumu, birimToplami, hazirIbare } from '../kemt/birim.js';
 
 test('birim kıymet × miktar: altın tespit varakasındaki satırlar', () => {
   assert.equal(birimCarpimi('1.125', '6.150,00'), '6918.75');
@@ -97,4 +97,16 @@ test('havuz: ayarı veya fiyatı olmayan eski ziynet aynı tarihte kesin KDV say
   assert.equal(newDate.cif,undefined);
   assert.equal(newDate.kdv,undefined);
   assert.equal(newDate._savedCalc,undefined);
+});
+
+test('KEMT toplamdan birim kıymet: ondalık miktar, yarım yukarı ve geçersiz giriş',()=>{
+  assert.equal(birimBolumu('2,5',165000n),'660,0000');
+  assert.equal(birimBolumu('3',10000n),'33,3333');
+  assert.equal(birimBolumu('8',1n),'0,0013');
+  assert.equal(birimBolumu('0',100n),null);
+  assert.equal(birimBolumu('2',null),null);
+  assert.equal(birimBolumu('2',0n),'0,0000');
+  const values={cif:12000n,fob:10000n,directValue:null};
+  assert.deepEqual(birimToplami(values,'İthalat'),['CIF',12000n]);
+  assert.deepEqual(birimToplami(values,'İhracat'),['FOB',10000n]);
 });
