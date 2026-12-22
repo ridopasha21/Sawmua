@@ -1036,6 +1036,23 @@ for(const n of ['gtip','unit','quantity','kulceUygula','kulceGram','kulceMilyem'
     kulceGuncelle();
   });
 }
+$('kdv-otomatik-hesapla').addEventListener('click',()=>{
+  const form=$('row-calc'), f=form.elements;
+  f.kulceUygula.checked=true;
+  f.kulceUygula.dispatchEvent(new Event('input',{bubbles:true}));
+  const keys=['kulceGram','kulceMilyem','kulceFiyat'];
+  if(kulceBedeli(...keys.map(key=>f[key].value))===null){
+    $('kulce-note').textContent='Özel KDV hesabı için gram, milyem ve külçe gram fiyatını gir. Girdiler tamamlanınca sonuç otomatik güncellenir.';
+    (keys.map(key=>f[key]).find(el=>!el.value.trim())??f.kulceGram).focus();
+    return;
+  }
+  if(f['kdv-amount'].value.trim()||f['kdv-base'].value.trim()){
+    $('kulce-note').textContent='Elle girilen KDV tutarı veya matrahı öncelikli. Otomatik külçe düşümü için bu alanları temizle.';
+    (f['kdv-amount'].value.trim()?f['kdv-amount']:f['kdv-base']).focus();
+    return;
+  }
+  form.requestSubmit($('calculate-item'));
+});
 $('kdv-tutarina-git').addEventListener('click',()=>{
   const f=$('row-calc').elements;
   f.kulceUygula.checked=false;

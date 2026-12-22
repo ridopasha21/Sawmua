@@ -862,3 +862,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Dosyalar: `kemt/{app.js,index.html}`, `e2e/kemt-{birim,sepet-tarih,altin-yedek}.spec.js`, `docs/kullanici-istekleri.md`. Aç/kapat, kesin KDV kısayolu ve yedek uyumu Chromium’da doğrulandı.
 - PR: [Özel KDV seçimi ve kesin tutar kısayolu](https://github.com/ridopasha21/Sawmua/pull/152).
+
+### 22.12.2026 · Maviş · KEMT’te otomatik ve elle KDV girişi
+
+- “Özel matrahla KDV’yi hesapla” külçe alanlarını açıp eksik girdiye gider. Gram, milyem ve külçe gram fiyatı tamamlanınca sonuç ek bir “Hesapla” gerektirmeden güncellenir. “Doğrulanmış KDV tutarını elle gir” bağımsız bir kısayoldur ve yazılan tutar canlı hesaba girer.
+- Elle girilen tutar/matrah önceliklidir. Külçe verisi eksikse düşümsüz hesap kesinleştirilmez; vergi onayı ve PDF kontrolü değişmez.
+- Dosyalar: `kemt/{app.js,index.html}`, `e2e/kemt-birim.spec.js`.
