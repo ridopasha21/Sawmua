@@ -35,7 +35,7 @@ test('ana sayfada ve mobil menüde Araştırma, KEMT, Tarife Karşılaştırma, 
     assert.deepEqual([...mobil.matchAll(/href="(?:\.\.?\/)([^"]*)"/g)].map(m => m[1]).slice(0, 7), ['', 'kart/', 'kemt/', 'avci/', 'tasit/', 'yolcu/', 'sorf/'], dosya);
   }
   const ana = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['kart/', 'kemt/', 'avci/', 'tasit/', 'yolcu/', 'sorf/']);
+  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['kemt/', 'yolcu/', 'tasit/']);
 });
 
 test('yan menü telefonda gizli olduğu için üst satırdaki “sawmua” ana sayfaya götürür', () => {

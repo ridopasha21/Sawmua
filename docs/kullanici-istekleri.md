@@ -189,6 +189,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 21.12.2026: Altında KDV matrahı otomatik hesaplansın; külçe altın bedeli KDV matrahından düşülüp kalanın KDV’si alınsın. (Yapıldı: KDV Kanunu m.23/e, KDV GUT III/A-4.2.)
 - 21.12.2026: Varakanın imza kısmı, gönderilen formdaki yazı ve imza düzeniyle aynı olsun. (Yapıldı.)
 - 21.12.2026: Ana sayfada resmî kaynaklara bağlı bir Gümrük Gündemi olsun. Haber başlığının yanında neyin değiştiği, kim veya hangi eşyanın etkilendiği, yürürlük tarihi ve işlemde yapılacak kontrol görünsün; ileri tarihli düzenlemeler ayrı dursun.
+- 22.12.2026: Ana sayfa içeriğinde GTİP araştırması olmasın. Gümrük Gündemi, uygulama güncellemeleri ve uygulamayla neler yapılabileceği yer alsın; Araştırma ayrı çalışma alanında ve ana gezinmede kalsın.
 - 21.12.2026: Tarife Araştırma’dan seçili GTİP için iki tarih arasındaki doğrulanmış vergi, belge ve önlem değişikliklerine ve işlem türüne göre muayene kontrol listesine geçilebilsin. Veri eksikliği sıfır, önlem yok veya muafiyet olarak yorumlanmasın.
 - 21.12.2026: BTB bölümünde Türkiye kararlarının yanında AB ve ABD sınıflandırma kararlarına da ulaşılabilsin. Yabancı kararlar karşılaştırma içindir; Türkiye BTB kaydı olarak sunulmaz.
 

@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test('Tarife Karşılaştırma ana sayfadan eski bağlantıyla açılır', async ({ page }) => {
+test('Tarife Karşılaştırma ana sayfa menüsünden mevcut adresiyle açılır', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.tool-card').filter({ hasText: 'Tarife Karşılaştırma' }).click();
+  await page.locator('.nav-list').getByRole('link', { name: /Tarife Karşılaştırma/ }).click();
   await expect(page).toHaveURL(/\/avci\/$/);
   await expect(page).toHaveTitle('Tarife Karşılaştırma · sawmua');
   await expect(page.getByRole('heading', { name: 'Tarife Karşılaştırma', exact: true })).toBeVisible();

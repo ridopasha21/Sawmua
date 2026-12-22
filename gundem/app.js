@@ -25,7 +25,6 @@ function card(d) {
   const links = el('div', '', 'gundem-links');
   const official = Object.assign(link('Resmî Gazete', d.url), {target:'_blank', rel:'noopener noreferrer'});
   links.append(official, link('Mevzuat kaydı', d.mevzuat));
-  if (d.tarife) links.append(link('GTİP ' + d.tarifeGtip + ' · yürürlük tarihinde incele', d.tarife));
   a.append(pub, el('h4', d.baslik), valid, list, links);
   return a;
 }
@@ -37,6 +36,6 @@ for (const [id, items] of [['gundem-current', yururlukte], ['gundem-future', gel
   section.hidden = false;
 }
 if (yururlukte.length || gelecek.length) {
-  document.getElementById('gundem').hidden = false;
+  document.getElementById('gundem-empty').hidden = true;
   document.getElementById('gundem-jump').hidden = false;
 }

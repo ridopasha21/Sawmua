@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('Ana sayfa Gündemi: resmî kaynak, tarih ve muayene kontrolü; doğrulanmış GTİP ile tarihe geçiş', async ({page}) => {
+test('Ana sayfa Gündemi: resmî kaynak, tarih ve muayene kontrolü; araştırma bağlantısı yok', async ({page}) => {
   await page.clock.setFixedTime(new Date('2026-12-21T18:00:00+03:00'));
   await page.goto('/');
   await page.getByRole('link', {name: 'Gümrük Gündemi ↓'}).click();
@@ -16,9 +16,8 @@ test('Ana sayfa Gündemi: resmî kaynak, tarih ve muayene kontrolü; doğrulanm�
   await expect(current).toContainText('12131');
   await expect(current).toContainText('12129');
   await expect(current).toContainText('Marmaraereğlisi');
-  await current.getByRole('link', {name:/2710\.12\.45\.00\.11/}).click();
-  await expect(page).toHaveURL(/\/kart\/\?gtip=271012450011&tarih=2026-12-16/);
-  await expect(page.locator('#tarih')).toHaveValue('2026-12-16');
+  await expect(current.getByRole('link', {name:'Mevzuat kaydı'})).toHaveCount(3);
+  await expect(g.locator('a[href*="/kart/"]')).toHaveCount(0);
 });
 
 test('Gündem telefonda taşmaz; yürürlük günü gelecek başlığı kapanır', async ({page}) => {
