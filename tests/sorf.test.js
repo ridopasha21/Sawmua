@@ -118,3 +118,27 @@ test('KKDF süzgeci, olası eşleşme açık olsa bile sadece KKDF rozetli satı
   assert.equal(suz(s, { secili: ['kkdf', 'damping'] }).length, 0);
   assert.ok(!tablo(s)[0].includes('KKDF'));
 });
+
+test('Kültür kesintisi: sekiz liste satırı, istisnalar, tarih ve koşullu süzme', () => {
+  const ozet = (k, tarih = T) => satirOzeti(k, tarih, v);
+  const ornekler = [
+    ['844332109012', '%1', 'var'], ['847130000000', '%1', 'var'],
+    ['851713000019', '%1,2', 'olasi'], ['851981000000', '%3', 'olasi'],
+    ['852190000000', '%2', 'olasi'], ['852351100000', '%3', 'var'],
+    ['852713000000', '%2', 'olasi'], ['852872200000', '%2', 'olasi'],
+  ];
+  ornekler.forEach(([kod, etiket, durum], i) => {
+    const x = ozet(kod).onlem.kultur;
+    assert.deepEqual([x.ek, x.etiket, x.durum], [i + 1, etiket, durum]);
+  });
+  for (const kod of ['844391000000', '844332102000', '847141001000', '847160709011', '852351900000', '852349100000', '852352000000', '851632000019', '851714000000']) {
+    assert.equal(ozet(kod).onlem.kultur.durum, 'yok', kod);
+  }
+  assert.equal(ozet('847130000000', '2026-01-02').onlem.kultur.durum, 'yok');
+  assert.equal(ozet('847130000000', '2026-01-03').onlem.kultur.durum, 'var');
+  const satirlar = [...ornekler.map(([k]) => k), '851632000019'].map(gtip => ({ gtip, tanim: '', yol: [], ozet: ozet(gtip) }));
+  assert.equal(suz(satirlar, { secili: ['kultur'] }).length, 8);
+  assert.equal(suz(satirlar, { secili: ['kultur'], olasiDahil: false }).length, 3);
+  const [baslik, ilk] = tablo(satirlar);
+  assert.match(ilk[baslik.indexOf('Kültür ve Turizm Bakanlığı kesintisi')], /%1/);
+});

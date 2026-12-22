@@ -3,6 +3,7 @@
 // Bilinmeyen oran sıfır sayılmaz: kayıt yoksa “kayıt yok” yazılır.
 import { vergiOzeti, agacYolu } from './gtip-karti.js';
 import { digerSatirlar, kosulluYukle, KKDF } from './vergi-onlem.js';
+import { kulturKesintisi } from './kultur-kesintisi.js';
 import { kkdfRozeti } from './kkdf.js';
 import { tpsaYukle } from './tpsa.js';
 import { ihtisasYukle } from './ihtisas.js';
@@ -21,6 +22,7 @@ export const VERGILER = ['GV', 'İGV', 'ÖTV', 'KDV'];
 export const ONLEMLER = Object.freeze([
   { id: 'emy', kisa: 'EMY', ad: 'Ek mali yükümlülük' },
   { id: 'trt', kisa: 'TRT', ad: 'TRT bandrol ücreti' },
+  { id: 'kultur', kisa: 'Kültür kesintisi', ad: 'Kültür ve Turizm Bakanlığı kesintisi' },
   { id: 'gozetim', kisa: 'Gözetim', ad: 'Gözetim' },
   { id: 'damping', kisa: 'Damping', ad: 'Damping ve telafi edici vergi' },
   { id: 'korunma', kisa: 'Korunma', ad: 'Korunma önlemi' },
@@ -88,6 +90,8 @@ export function satirOzeti(gtip, tarih, v) {
     const g = gozetimBul(v.gozetim, gtip);
     onlem.gozetim = g.kesin.length ? { durum: 'var', etiket: [...new Set(g.kesin.map(k => k.teblig).filter(Boolean))].join(', ') } : g.olasi.length ? { durum: 'olasi' } : { durum: 'yok' };
   } else onlem.gozetim = { durum: 'yuklenemedi' };
+  const kultur = kulturKesintisi(gtip, tarih);
+  onlem.kultur = kultur ?? { durum: 'yok' };
   for (const o of ONLEMLER) if (!onlem[o.id]) onlem[o.id] = { durum: 'yuklenemedi' };
   return { gtip, vergi, onlem, kkdfRozet, ebti: ebtiEsle(v.ebti, gtip), cross: crossEsle(v.cross, gtip).length, ayrinti: dig.filter(s => s.id !== 'kkdf') };
 }
