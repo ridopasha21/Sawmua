@@ -31,7 +31,7 @@ test('Dar telefonda geniş yazı tipiyle de örnek ekranlar taşmaz', async ({ p
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('/');
   // Yazı tipi cihazdan cihaza değişir; harf aralığı geniş bir yazı tipini taklit eder.
-  await page.addStyleTag({ content: '*{letter-spacing:1px!important}' });
+  await page.addStyleTag({ content: '*{letter-spacing:2px!important}' });
   for (const ad of ['hesap', 'kart', 'kemt']) {
     await page.locator(`#sekme-${ad}`).click();
     const tasan = await page.locator('.anlatim-sahne:visible .ekran').evaluate(ekran => {
