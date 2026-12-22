@@ -852,3 +852,6 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: Ürün havuzu, sepet, KEMT ve regresyonlar. Külçe düşümü eksik eski kayıt aynı tarihte bile kesin KDV üretmemeli; kayıtlı veriyle ön hesap ve taslak mümkün olmalı. Eksiksiz yedekte aynı güne ait CIF, külçe bilgisi ve vergi tarihi korunmalı. Yeni güne eski oranlar ve külçe fiyatı aktarılmayacak.
 
 - Ek kapsam: Birden fazla arşiv kalemi PDF’yi engellerse Yazdır uyarısı tümünü ve her kalemin ayrı çözümünü gösterir. CIF varsa yeniden CIF istemez; eksik vergi bilgisi veya onay belirtilir. PDF koruması değişmez.
+
+- Dosyalar: `modules/tax-bank.js`, `kemt/{app,cart}.js`, `kemt/index.html`, `tests/kemt-birim.test.js`, `e2e/kemt-{altin-yedek,yazdirma-uyarilari}.spec.js`, `docs/kullanici-istekleri.md`. Kontrol: JSON ve Excel yedeğini indir → sil → geri yükle → sepet → hesapla; karışık arşiv kalemlerinde ayrı adımlar.
+- PR: [Arşiv altın ve yazdırma kontrol listesi](https://github.com/ridopasha21/Sawmua/pull/151).
