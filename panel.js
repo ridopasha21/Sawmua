@@ -21,3 +21,19 @@ themeButton?.addEventListener('click', () => {
   update();
 });
 update();
+
+// Telefonda alt menü beş düğmedir; diğer modüller “Tümü” ile açılır. Betik çalışmazsa bütün bağlantılar görünür kalır.
+const mobil = document.querySelector('.mobile-nav');
+if (mobil) {
+  const sayfa = mobil.querySelector('[aria-current=page]');
+  const ana = [...mobil.querySelectorAll('a')].filter(a => /(^\.\.?\/$)|(hesap|kart|kemt)\/$/.test(a.getAttribute('href')));
+  // Açık sayfa ikincil modüllerdense Araştırma’nın yerini alır; kullanıcı nerede olduğunu görür.
+  if (sayfa && !ana.includes(sayfa)) ana.splice(ana.findIndex(a => /kart\/$/.test(a.getAttribute('href'))), 1, sayfa);
+  for (const a of mobil.querySelectorAll('a')) a.classList.toggle('ikincil', !ana.includes(a));
+  const dugme = Object.assign(document.createElement('button'), { type: 'button', className: 'mobil-menu', textContent: 'Tümü' });
+  const ac = acik => { mobil.classList.toggle('acik', acik); mobil.classList.toggle('kisa', !acik); dugme.setAttribute('aria-expanded', String(acik)); dugme.textContent = acik ? 'Kapat' : 'Tümü'; };
+  dugme.addEventListener('click', () => ac(!mobil.classList.contains('acik')));
+  document.addEventListener('pointerdown', e => { if (!mobil.contains(e.target)) ac(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobil.classList.contains('acik')) { ac(false); dugme.focus(); } });
+  mobil.append(dugme); ac(false);
+}

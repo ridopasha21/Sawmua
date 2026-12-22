@@ -1,0 +1,324 @@
+// Vergi Masası’nın DOM’suz hesap katmanı. Vergi hesabını kendisi yapmaz: girdiyi KEMT’in motoruna
+// (kemt/calculate.js) hazırlar, hangi verginin hangi kaynaktan geldiğini ve neyin eksik olduğunu bildirir.
+// Kural: bilinmeyen oran sıfır sayılmaz; elle girilen değer her zaman önceliklidir.
+import { calculateItem } from '../kemt/calculate.js?v=kdv-matrah-onayi';
+import { asTl, cents } from '../kemt/model.js?v=kdv-matrah-onayi';
+import { birimCarpimi, kulceKodu } from '../kemt/birim.js';
+import { validDate } from '../hesaplama.js';
+import { gtipTaxes, taxGuidance, taxPeriodText, taxRateText } from './gtip-tax.js';
+import { kulceDusumluKdv, otvKarari, requiresSpecialExcise } from './ithalat-otv-kdv.js?v=kulce-kdv';
+import { kulturUygulanmaz, kulturKesintisi, KULTUR_KAYNAK } from './kultur-kesintisi.js?v=kemt-kultur';
+import { trtBandrolSatirlari, trtOlasi, RESMI } from './vergi-onlem.js';
+import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
+import { maktuTabani, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
+import { GRUP_ADLARI, gtsDisiMetni, menseIgv, menseOrani, ulkeBul } from './mense.js';
+import { kapsamUyarisi } from './veri-kapsami.js';
+import { decimal, divideBy, fixed, mul } from './decimal.js';
+import { ikiKat } from './yolcu.js';
+
+export const ANA_VERGILER = Object.freeze(['gv', 'igv', 'otvTotal', 'kdv', 'trt', 'culture']);
+export const VERGI_ADI = Object.freeze({ gv: 'GV', igv: 'İGV', emy: 'EMY', trt: 'TRT bandrolü', otvTotal: 'ÖTV', kdv: 'KDV', culture: 'Kültür kesintisi', otherTax: 'Diğer yükümlülük' });
+const SIRA = ['gv', 'igv', 'emy', 'otherTax', 'trt', 'otvTotal', 'kdv', 'culture'];
+const TUR = { gv: 'GV', igv: 'İGV', otvTotal: 'ÖTV', kdv: 'KDV' };
+
+const rakam = v => String(v ?? '').replace(/\D/g, '');
+const dolu = v => String(v ?? '').trim() !== '';
+const noktali = d => d.slice(0, 4) + '.' + d.slice(4).match(/../g).join('.');
+const yuzde = v => '%' + String(v).replace('.', ',');
+/** Miktar ve ölçülerde nokta binlik ayracı değildir (1.250 kg = 1,25 kg); KEMT ile aynı kural. */
+const olcu = v => String(v ?? '').trim().replace(/\s/g, '').replace(',', '.');
+const kurusYaz = k => (k / 100n) + '.' + (k % 100n).toString().padStart(2, '0');
+const sade = v => v.includes('.') ? v.replace(/0+$/, '').replace(/\.$/, '') : v;
+/** Para girişi: “1.250,50”, “1250.5” ve “1250” kabul edilir. Boşsa null, bozuksa hata. */
+export const para = (v, ad) => { try { return cents(String(v ?? '').replace(/\s/g, '')); } catch { throw new Error(ad + ' için geçerli bir tutar yaz (örnek: 1.250,50).'); } };
+
+export const bosGirdi = tarih => ({ ad: '', gtip: '', tarih, mense: '', miktar: '1', birim: 'adet', esas: 'CIF', giris: 'toplam', kiymet: '', doviz: 'TL', kur: '',
+  navlun: '', sigorta: '', masrafYok: false, ek: '', diger: '', elle: {}, secim: {}, ozelSecim: '', paketAdet: '20', kartonPaket: '10', psf: '', psfTuru: 'toplam',
+  hacim: '', derece: '', vergiMiktar: '', kulce: { gram: '', milyem: '', fiyat: '' }, kdvDusumsuz: false, ikiKat: false });
+
+/** Menşe ülkeye göre GV, İGV ve EMY. Veri dosyaları yüklenmediyse null döner. */
+export function menseKurali(veri, gtip, tarih, ad) {
+  const ulke = ulkeBul(ad), d = rakam(gtip);
+  if (!ulke || !veri?.gv || d.length !== 12) return null;
+  const meta = veri.gv.meta, notlar = [];
+  if (tarih < meta.baslangic || tarih > meta.bitis) return { ulke, notlar: ['Ülke tablosunun doğrulama aralığı dışında; oranı elle doğrula.'], belirsiz: true };
+  const m = menseOrani(veri.gv, d, ulke);
+  if (!m?.GV || m.GV.oran === null) return { ulke, notlar: [ulke.ad + ': tabloda bu GTİP için sayısal oran yok; GV’yi elle doğrula.'], belirsiz: true };
+  if (m.gtsHaric) return { ulke, notlar: [ulke.ad + ' için GTS hariç sektörleri var (' + m.gtsHaric + '). Eşya bu sektördeyse tercih uygulanmaz; GV’yi elle gir.'], belirsiz: true };
+  const grup = m.GV.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ');
+  if (m.gtsDisi) notlar.push(gtsDisiMetni(ulke, m.gtsDisi));
+  if (m.tarimdaSutunYok) notlar.push('Tarım ürünlerinde bu ülke için tabloda ayrı sütun yok; anlaşmadaki kota ve tavizleri ayrıca kontrol et.');
+  const gv = { kind: 'GV', gtip: noktali(d), percent: m.GV.oran, source: m.kaynak, column: ulke.ad, mense: ulke.ad,
+    authority: m.karar + ', ' + m.liste + ' · ' + m.sayfa + ' · satır ' + m.satir + ' · ' + ulke.ad + ': ' + grup + ' sütunu',
+    start: meta.baslangic, checkedThrough: meta.bitis, verifiedOn: meta.kontrol, verificationOnly: true, table: true, footnotes: [] };
+  const iv = veri.igv ? menseIgv(veri.igv, veri.gv, d, ulke) : null;
+  let igv = null;
+  if (iv && iv.oran !== null) {
+    igv = { percent: iv.oran, source: veri.igv.meta.url, authority: '3351 sayılı Karar, ' + iv.ek.replace('3351 sayılı Karar ', '') + ' · satır ' + iv.satir + ' · ' + ulke.ad +
+      (iv.digerUlkeler !== null ? ' (Diğer Ülkeler ' + yuzde(iv.digerUlkeler) + ')' : '') };
+    for (const n of iv.dipnotlar) if (n.metin) notlar.push('İGV dipnot (' + n.no + '): ' + n.metin);
+  }
+  if (m.GV.tercihli || iv?.tercihli) notlar.push('İndirimli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS). Belge yoksa menşeyi “Diğer Ülkeler” bırak. A.TR ile gelen ama AB veya Türk menşeli olmayan eşyada İGV Diğer Ülkeler oranıyla alınır (3351 m.2/2).');
+  return { ulke, gv, igv, emy: m.EMY?.oran ?? null, notlar };
+}
+
+/** Girilen kıymeti kuruşa ve esas alınacak TL tutara çevirir. */
+function kiymetCoz(g) {
+  if (!dolu(g.kiymet)) return { tl: null, aciklama: '' };
+  let ham = g.kiymet, aciklama = '';
+  if (g.giris === 'birim') {
+    const c = birimCarpimi(olcu(g.miktar), g.kiymet);
+    if (c === null) throw new Error('Birim kıymet ve miktar sıfırdan büyük bir sayı olmalı.');
+    ham = c; aciklama = String(g.miktar).trim() + ' ' + (g.birim || 'birim') + ' × ' + String(g.kiymet).trim() + ' ' + g.doviz;
+  }
+  let k = para(ham, 'Kıymet');
+  if (g.doviz !== 'TL') {
+    if (!dolu(g.kur)) throw new Error(g.doviz + ' kurunu yaz (1 ' + g.doviz + ' = … TL).');
+    const kur = decimal(olcu(g.kur), 'Döviz kuru', { positive: true });
+    const tl = fixed(mul(decimal(kurusYaz(k), 'Kıymet'), kur));
+    aciklama = (aciklama ? aciklama + ' = ' : '') + asTl(k) + ' ' + g.doviz + ' × ' + String(g.kur).trim() + ' TL';
+    k = BigInt(tl.replace('.', ''));
+  }
+  if (k <= 0n) throw new Error('Kıymet sıfırdan büyük olmalı.');
+  return { tl: kurusYaz(k), aciklama };
+}
+
+/** GTİP ve tarihe göre bu kalemde hangi ek alanlar gerekir? (arayüz bunu göstermek için kullanır) */
+export function ozelDurum(gtip, tarih, secim = '') {
+  const d = rakam(gtip);
+  if (d.length !== 12 || !validDate(tarih) || kapsamUyarisi(tarih)) return { tur: null };
+  if (kulceKodu(d)) return { tur: 'altin' };
+  const kural = gtipTaxes(d, tarih).find(r => r.kind === 'ÖTV');
+  if (kural?.method === 'sigara') return { tur: 'sigara', kural };
+  if (kural?.method === 'bira') return { tur: 'bira', kural };
+  const satirlar = ucuncuListeBul(d, tarih);
+  if (!satirlar.length) return { tur: null, ozelListe: requiresSpecialExcise(d) };
+  const satir = satirlar.length === 1 ? satirlar[0] : satirlar.find(x => x.secim === secim) ?? null;
+  return { tur: satirlar[0].cetvel === 'A' ? 'alkol' : 'tutun', satirlar, satir };
+}
+
+function sigaraAdedi(g) {
+  const q = decimal(olcu(g.miktar), 'Miktar', { positive: true });
+  if (g.birim === 'adet') return q;
+  const paket = decimal(olcu(g.paketAdet), 'Paketteki sigara adedi', { positive: true, integer: true });
+  if (g.birim === 'paket') return mul(q, paket);
+  if (g.birim === 'karton') return mul(mul(q, paket), decimal(olcu(g.kartonPaket), 'Kartondaki paket sayısı', { positive: true, integer: true }));
+  return dolu(g.vergiMiktar) ? decimal(olcu(g.vergiMiktar), 'Sigara adedi', { positive: true }) : null;
+}
+function litre(g) {
+  const q = decimal(olcu(g.miktar), 'Miktar', { positive: true });
+  if (g.birim === 'litre') return q;
+  return dolu(g.hacim) ? divideBy(mul(q, decimal(olcu(g.hacim), 'Kap hacmi', { positive: true })), 1000) : null;
+}
+function vergiMiktari(g, birim) {
+  const q = decimal(olcu(g.miktar), 'Miktar', { positive: true });
+  if (birim === 'adet' && g.birim === 'adet') return q;
+  if (birim === 'gram' && g.birim === 'gram') return q;
+  if (birim === 'gram' && g.birim === 'kg') return mul(q, [1000n, 1n]);
+  return dolu(g.vergiMiktar) ? decimal(olcu(g.vergiMiktar), 'Vergiye esas ' + birim, { positive: true }) : null;
+}
+
+/**
+ * Kalemi hesaplar.
+ * Dönüş: { satirlar, toplam, deger, bilinen, eksik, hatalar, notlar, tamam, istek, alanlar, cif, ikiKat }
+ * `deger` (gümrüklenmiş değer) yalnız altı ana verginin hepsi belirli ve esas CIF ise doludur.
+ */
+export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
+  const hatalar = [], notlar = [], eksik = [];
+  const d = rakam(g.gtip), tamKod = d.length === 12, tarih = g.tarih;
+  const kapsam = validDate(tarih) ? kapsamUyarisi(tarih) : 'Vergiye esas tarihi gir.';
+  if (kapsam) notlar.push(kapsam);
+  const kodYok = tamKod && !otvKarari(d);
+  const oto = tamKod && !kapsam && !kodYok;
+  if (kodYok) notlar.push('Bu kod 2026 tarife cetvelinde yok; güncel 12 haneli GTİP’i seç.');
+  if (dolu(g.gtip) && !tamKod) notlar.push('Otomatik oranlar için 12 haneli GTİP seç.');
+
+  let kiymet = { tl: null, aciklama: '' };
+  try { kiymet = kiymetCoz(g); } catch (e) { hatalar.push({ alan: g.doviz !== 'TL' && /kur/i.test(e.message) ? 'kur' : 'kiymet', metin: e.message }); }
+
+  // 1) Kaynaklı kayıtlar
+  let kayit = oto ? gtipTaxes(d, tarih) : [];
+  if (oto && !kayit.some(r => r.kind === 'KDV')) { const v = kulceDusumluKdv(noktali(d), tarih); if (v) kayit.push(v); }
+  const mk = oto && g.mense ? menseKurali(menseVeri, d, tarih, g.mense) : null;
+  if (mk) notlar.push(...mk.notlar);
+  if (mk?.belirsiz) kayit = kayit.filter(r => r.kind !== 'GV');
+  if (mk?.gv) kayit = [...kayit.filter(r => r.kind !== 'GV'), mk.gv];
+  const rehber = oto ? taxGuidance(d, tarih) : [];
+  const bilgi = {}, vergiler = {}, bekleyen = {};
+  for (const key of SIRA) {
+    const e = g.elle?.[key] ?? {}, tur = TUR[key], r = tur ? kayit.find(x => x.kind === tur) : null;
+    bilgi[key] = r ? { kaynak: r.mense ? 'mense' : r.notApplicable ? 'yok' : 'oto', metin: taxRateText(r), dayanak: r.authority, url: r.source, donem: taxPeriodText(r) } : { kaynak: 'eksik' };
+    const oran = dolu(e.oran) ? olcu(e.oran) : dolu(g.secim?.[key]) ? g.secim[key] : null;
+    if (dolu(e.tutar)) {
+      try { vergiler[key] = { amount: kurusYaz(para(e.tutar, VERGI_ADI[key] + ' tutarı')) }; } catch (h) { hatalar.push({ alan: key, metin: h.message }); }
+      bilgi[key] = { kaynak: 'elle', metin: 'Doğrudan tutar' };
+    } else if (oran !== null || dolu(e.matrah)) {
+      const p = oran ?? (r && !r.minimum ? r.percent : null);
+      if (p === null) hatalar.push({ alan: key, metin: VERGI_ADI[key] + ': matrahla birlikte oranı da yaz.' });
+      else {
+        try { vergiler[key] = { rate: sade(fixed(decimal(p, VERGI_ADI[key] + ' oranı'), 8)), ...(dolu(e.matrah) ? { base: kurusYaz(para(e.matrah, VERGI_ADI[key] + ' matrahı')) } : {}) }; }
+        catch (h) { hatalar.push({ alan: key, metin: h.message }); }
+      }
+      bilgi[key] = { ...bilgi[key], kaynak: dolu(e.oran) || dolu(e.matrah) ? 'elle' : 'secim', metin: p === null ? '' : yuzde(p) };
+    }
+  }
+  const elleMi = key => ['elle', 'secim'].includes(bilgi[key].kaynak);
+
+  // 2) İGV ve EMY: menşe ülke sütunu
+  if (mk?.igv && !elleMi('igv')) { vergiler.igv = { rate: mk.igv.percent }; bilgi.igv = { kaynak: 'mense', metin: yuzde(mk.igv.percent), dayanak: mk.igv.authority, url: mk.igv.source }; }
+  if (oto && !elleMi('emy')) {
+    const gv = kayit.find(r => r.kind === 'GV'), emy = mk?.gv ? mk.emy : gtipTaxes(d, tarih).find(r => r.kind === 'GV')?.emy ?? null;
+    if (emy && Number(emy) > 0) { vergiler.emy = { rate: emy }; bilgi.emy = { kaynak: mk?.gv ? 'mense' : 'oto', metin: yuzde(emy), dayanak: '3350 sayılı Karar, IV sayılı Liste', url: gv?.source }; }
+    else {
+      const dip = emyDipnotlari(tabloOrani('GV', d, tarih)?.footnotes).diger;
+      if (dip.length) bekleyen.emy = 'EMY dipnotla geliyor: ' + dip.map(n => n.metin).join(' ') + ' Tutarı hesaplayıp yaz; uygulanmıyorsa 0 gir.';
+    }
+  }
+  // 3) TRT bandrolü ve kültür kesintisi
+  let trtSecenek = [];
+  if (oto && !elleMi('trt')) {
+    const s = trtBandrolSatirlari(d), oranlar = [...new Set(s.map(x => x.oran))];
+    if (oranlar.length === 1) {
+      vergiler.trt = { rate: String(oranlar[0]).replace(',', '.') };
+      bilgi.trt = { kaynak: 'oto', metin: yuzde(oranlar[0]), dayanak: '2022/5610 sayılı Karar · ' + s[0].cihaz, url: RESMI.trt.url };
+      notlar.push('TRT bandrolü ' + yuzde(oranlar[0]) + ' (' + s[0].cihaz + ') yalnız ticari ithalatta ve yayın alabilen cihazda alınır; değilse tutara 0 yaz.');
+    } else if (oranlar.length > 1) { trtSecenek = s.map(x => ({ percent: String(x.oran).replace(',', '.'), label: x.cihaz })); bekleyen.trt = 'Bu kod bandrol listesinde birden çok cihaz satırında; eşyaya uyanı seç.'; }
+    else if (!trtOlasi(d).length) { vergiler.trt = { amount: '0' }; bilgi.trt = { kaynak: 'yok', metin: 'uygulanmaz', dayanak: '2022/5610 sayılı Karar listesinde yok', url: RESMI.trt.url }; }
+    else bekleyen.trt = 'Eski cetvele göre yazılmış benzer kod bandrol listesinde var; kapsamı kontrol et.';
+  }
+  if (oto && !elleMi('culture')) {
+    if (kulturUygulanmaz(d, tarih)) { vergiler.culture = { amount: '0' }; bilgi.culture = { kaynak: 'yok', metin: 'uygulanmaz', dayanak: '2187 ve 10701 sayılı kararların ek listesinde yok', url: KULTUR_KAYNAK }; }
+    else { const k = kulturKesintisi(d, tarih); bekleyen.culture = (k ? k.metin : 'Kapsamı doğrulanamadı.') + ' Uygulanıyorsa tutarı, uygulanmıyorsa 0 yaz.'; }
+  }
+  if (dolu(g.diger)) { try { vergiler.otherTax = { amount: kurusYaz(para(g.diger, 'Diğer yükümlülük')) }; bilgi.otherTax = { kaynak: 'elle', metin: 'Doğrudan tutar' }; } catch (e) { hatalar.push({ alan: 'diger', metin: e.message }); } }
+
+  // 4) Özel ÖTV ölçüleri ve külçe düşümü
+  const ek = {}, ozel = ozelDurum(d, tarih, g.ozelSecim), ozelEksik = [];
+  try {
+    if (!elleMi('otvTotal')) {
+      if (ozel.tur === 'sigara') {
+        const adet = sigaraAdedi(g);
+        if (!adet) ozelEksik.push(['vergiMiktar', 'toplam sigara adedi']); else ek.exciseCount = sade(fixed(adet, 6));
+        if (!dolu(g.psf)) ozelEksik.push(['psf', 'perakende satış fiyatı']);
+        else if (adet) {
+          const p = kurusYaz(para(g.psf, 'Perakende satış fiyatı'));
+          if (g.psfTuru === 'paket') { const [n, b] = decimal(olcu(g.paketAdet), 'Paketteki sigara adedi', { positive: true, integer: true }); ek.exciseRetail = fixed(mul(decimal(p), [adet[0] * b, adet[1] * n])); }
+          else ek.exciseRetail = p;
+        }
+      } else if (ozel.tur === 'bira') {
+        const l = litre(g);
+        if (!l) ozelEksik.push(['hacim', 'kap hacmi (ml)']); else ek.exciseLitres = sade(fixed(l, 6));
+        if (!dolu(g.derece)) ozelEksik.push(['derece', 'alkol derecesi']); else ek.exciseAbv = olcu(g.derece);
+      } else if (ozel.satirlar) {
+        const s = ozel.satir;
+        if (!s) ozelEksik.push(['ozelSecim', 'III sayılı listedeki satır']);
+        else {
+          Object.assign(ek, { ozelOtv: true, ozelOran: s.oran, ozelAsgari: s.asgari, ozelBirim: s.birim, ozelKaynak: (s.dayanak + ' · ' + s.gtip).slice(0, 170), ozelYururluk: s.baslangic });
+          if (['litre', 'saf-litre', 'litre-derece'].includes(s.birim)) {
+            const l = litre(g);
+            if (!l) ozelEksik.push(['hacim', 'kap hacmi (ml)']); else ek.ozelLitre = sade(fixed(l, 6));
+            if (s.birim !== 'litre') { if (!dolu(g.derece)) ozelEksik.push(['derece', 'alkol derecesi']); else ek.ozelDerece = olcu(g.derece); }
+          } else {
+            const q = vergiMiktari(g, s.birim);
+            if (!q) ozelEksik.push(['vergiMiktar', 'net miktar (' + s.birim + ')']);
+            else { ek.ozelMiktar = sade(fixed(q, 6)); if (s.maktu) { ek.ozelMaktu = s.maktu; ek.ozelMaktuAdet = sade(fixed(divideBy(q, maktuTabani(s)), 8)); } }
+            if (Number(s.oran) > 0) { if (!dolu(g.psf)) ozelEksik.push(['psf', 'toplam perakende satış fiyatı']); else ek.ozelPsf = kurusYaz(para(g.psf, 'Perakende satış fiyatı')); }
+          }
+          bilgi.otvTotal = { kaynak: 'oto', metin: ucuncuListeMetni(s), dayanak: s.dayanak, url: s.kaynak };
+        }
+      }
+    }
+  } catch (e) { hatalar.push({ alan: 'ozel', metin: e.message }); ozelEksik.push(['ozel', 'geçerli ölçü']); }
+  if (ozelEksik.length) bekleyen.otvTotal = 'Özel ÖTV için gir: ' + ozelEksik.map(x => x[1]).join(', ') + '.';
+  if (ozel.tur === 'altin' && !elleMi('kdv')) {
+    const k = g.kulce ?? {}, gram = dolu(k.gram) ? k.gram : /^gr(am)?$/i.test(g.birim) ? g.miktar : '';
+    if (!g.kdvDusumsuz && dolu(k.milyem) && dolu(k.fiyat) && dolu(gram)) Object.assign(ek, { kulceUygula: true, kulceGram: olcu(gram), kulceMilyem: olcu(k.milyem), kulceFiyat: String(k.fiyat).trim() });
+    if (g.kdvDusumsuz) ek.kdvMatrahOnayi = true;
+  }
+
+  // 5) Motor. Tam zincir kurulamıyorsa (ör. GV belirsizse) bilinen vergiler yine gösterilir; KDV uydurulmaz.
+  const satir = { description: g.ad?.trim() || 'Eşya', model: '', gtip: tamKod ? noktali(d) : '', quantity: olcu(g.miktar), unit: g.birim?.trim() || 'adet', fob: '' };
+  const istek = { directValue: '', unitValue: '', unitFob: '', cif: '', freight: '', insurance: '', zeroCosts: false, standardImport: true, vatExtras: '', complete: false,
+    useTariff: oto, manualTariff: false, pureSpecific: false, ozelOtv: false, taxDate: tarih, mense: g.mense || '', gvMense: mk?.gv ?? null, taxes: vergiler, ...ek };
+  if (kiymet.tl) { if (g.esas === 'CIF') istek.cif = kiymet.tl; else satir.fob = kiymet.tl; }
+  try {
+    if (g.esas === 'FOB') {
+      if (g.masrafYok) istek.zeroCosts = true;
+      else if (dolu(g.navlun) || dolu(g.sigorta)) { istek.freight = kurusYaz(para(g.navlun || '0', 'Navlun')); istek.insurance = kurusYaz(para(g.sigorta || '0', 'Sigorta')); }
+    }
+    const x = para(g.ek, 'Matraha eklenecek gider'); if (x !== null) istek.vatExtras = kurusYaz(x);
+  } catch (e) { hatalar.push({ alan: 'masraf', metin: e.message }); }
+
+  if (mk?.belirsiz && !elleMi('gv')) bekleyen.gv = mk.notlar[0];
+  const sonuc = { kiymet, notlar, hatalar, eksik, satirlar: [], toplam: null, bilinen: null, deger: null, cif: null, tamam: false, ozel, trtSecenek, satir, istek, ikiKat: null, alanlar: null };
+  let r = null, motorHatasi = '', gizli = [];
+  if (kiymet.tl) {
+    const dene = i => calculateItem(satir, i, 'İthalat');
+    // Belirsiz verginin oranı motora “kayıttan” gitmesin diye otomatik tarife yalnız belirsizlik yokken açık kalır.
+    const acik = Object.fromEntries(Object.entries(vergiler));
+    for (const [key, tur] of Object.entries(TUR)) { const k = kayit.find(x => x.kind === tur); if (k && !acik[key] && !bekleyen[key] && !k.minimum && ['gv', 'igv'].includes(key)) acik[key] = { rate: k.percent }; }
+    const tutarli = Object.fromEntries(Object.entries(acik).filter(([k, v]) => ['gv', 'igv', 'emy', 'otherTax', 'culture'].includes(k) || v.amount !== undefined || v.base !== undefined));
+    // İkinci deneme yalnız ÖTV’den önce gelen vergileri (TRT dahil) bulmak içindir; ÖTV ve KDV sonucu gizlenir, toplam verilmez.
+    const oncekiler = { ...istek, ozelOtv: false, kulceUygula: false, kulceGram: '', kulceMilyem: '', kulceFiyat: '', gizle: ['otvTotal', 'kdv'].filter(k => !dolu(vergiler[k]?.amount)),
+      taxes: { ...vergiler, otvTotal: dolu(vergiler.otvTotal?.amount) ? vergiler.otvTotal : { amount: '0' }, kdv: dolu(vergiler.kdv?.amount) ? vergiler.kdv : { amount: '0' } } };
+    const denemeler = [...(bekleyen.gv || ozelEksik.length ? [] : [istek]), ...(bekleyen.gv ? [] : [oncekiler]), { ...istek, useTariff: false, standardImport: false, ozelOtv: false, gvMense: null, kulceUygula: false, kulceGram: '', kulceMilyem: '', kulceFiyat: '', taxes: tutarli }];
+    for (const i of denemeler) { try { r = dene(i); gizli = i.gizle ?? []; break; } catch (e) { motorHatasi ||= e.message; } }
+  }
+  const denetim = key => gizli.includes(key) ? null : r?.audit.find(t => t.key === key) ?? null;
+  const tutar = key => { if (gizli.includes(key)) return null; const v = r?.fields[key]; return dolu(v) ? cents(v) : null; };
+  for (const key of SIRA) {
+    const t = denetim(key), n = tutar(key), ana = ANA_VERGILER.includes(key);
+    if (!ana && n === null && !bekleyen[key]) continue;
+    const reh = rehber.find(x => x.kind === TUR[key]);
+    const oncul = key === 'kdv' && (bekleyen.otvTotal || bekleyen.gv || (r && tutar('otvTotal') === null));
+    const kulturVar = (tutar('culture') ?? 0n) > 0n && ['trt', 'otvTotal', 'kdv'].includes(key);
+    const neden = bekleyen[key] ?? (kulturVar ? 'Kültür kesintisi varken matrah otomatik kurulmaz; doğruladığın matrahı ya da tutarı yaz.' : !oto ? 'Oran kaydı yok; oranı veya tutarı yaz.' : elleMi(key) && motorHatasi ? motorHatasi
+      : reh && !elleMi(key) ? reh.message : bilgi[key].kaynak === 'eksik' ? 'Doğrulanmış oran kaydı yok; oranı veya tutarı yaz.' : oncul ? 'KDV matrahı için önce diğer vergiler belirlenmeli.' : motorHatasi || 'Hesap bekliyor.');
+    sonuc.satirlar.push({ key, ad: VERGI_ADI[key], tutar: n, matrah: t?.basis || '', oran: t?.rate ?? '', oranMetni: bilgi[key].metin ?? (t?.rate ? yuzde(t.rate) : ''),
+      kaynak: n === null ? 'eksik' : bilgi[key].kaynak, dayanak: bilgi[key].dayanak ?? '', url: bilgi[key].url ?? '', donem: bilgi[key].donem ?? '', not: t?.notes ?? '', neden: n === null ? neden : '',
+      secenekler: n === null || bilgi[key].kaynak === 'secim' ? key === 'trt' ? trtSecenek : (reh?.choices ?? []) : [], rehberUrl: reh?.source ?? '' });
+    if (n === null && kiymet.tl) eksik.push({ key, ad: VERGI_ADI[key], neden });
+  }
+  if (r) {
+    sonuc.cif = dolu(r.fields.cif) ? cents(r.fields.cif) : null;
+    sonuc.bilinen = dolu(r.knownTax) ? cents(r.knownTax) : null;
+    sonuc.onHesap = r.kulceKdvOnHesap;
+    if (g.esas === 'FOB' && sonuc.cif === null) eksik.push({ key: 'cif', ad: 'CIF', neden: 'Navlun ve sigortayı gir veya “masraf yok”u seç; o zamana kadar hesap FOB üzerinden ön hesaptır.' });
+    if (r.kulceKdvOnHesap) eksik.push({ key: 'kulce', ad: 'Külçe düşümü', neden: 'KDV düşümsüz ön hesaptır. Milyem ve külçe gram fiyatını gir, “Düşümsüz”ü seç veya KDV tutarını elle yaz.' });
+    if (!eksik.length && !hatalar.length) {
+      const son = calculateItem(satir, { ...istek, complete: true }, 'İthalat');
+      if (son.complete && dolu(son.fields.value)) {
+        Object.assign(sonuc, { tamam: true, deger: cents(son.fields.value), toplam: cents(son.fields.tax), alanlar: son.fields });
+        istek.complete = true;
+        const [gv, igv, otv, kdv] = ['gv', 'igv', 'otvTotal', 'kdv'].map(tutar);
+        const x = ikiKat({ tamam: true, gv: kurusYaz(gv), igv: kurusYaz(igv), otv: kurusYaz(otv), kdv: kurusYaz(kdv), toplam: kurusYaz(gv + igv + otv + kdv) });
+        sonuc.ikiKat = { gv: cents(x.gv), igv: cents(x.igv), otvTotal: cents(x.otv), kdv: cents(x.kdv), toplam: cents(x.toplam), yalnizGvIgv: cents(x.yalnizGvIgv), not: x.not,
+          disarida: ['emy', 'trt', 'culture', 'otherTax'].filter(k => (tutar(k) ?? 0n) > 0n).map(k => VERGI_ADI[k]) };
+      }
+    }
+    sonuc.alanlar ??= r.fields;
+  }
+  return sonuc;
+}
+
+/** Kalemlerin genel toplamı. Tek bir eksik kalem bile varsa `kesin` false olur ve toplam değer verilmez. */
+export function genelToplam(sonuclar) {
+  const t = { adet: sonuclar.length, eksik: 0, cif: 0n, vergi: 0n, deger: 0n, ikiKat: 0n, vergiler: Object.fromEntries(SIRA.map(k => [k, 0n])) };
+  for (const s of sonuclar) {
+    if (!s.tamam) t.eksik++;
+    t.cif += s.cif ?? 0n; t.vergi += s.bilinen ?? 0n;
+    if (s.tamam) { t.deger += s.deger; t.ikiKat += s.ikiKat?.toplam ?? 0n; }
+    for (const x of s.satirlar) t.vergiler[x.key] += x.tutar ?? 0n;
+  }
+  t.kesin = t.adet > 0 && t.eksik === 0;
+  return t;
+}
+
+/** Hesaplanan kalemi KEMT belge satırına çevirir (yalnız tamamlanmış kalem). */
+export function kemtSatiri(s) {
+  if (!s.tamam) throw new Error('Eksik vergisi olan kalem KEMT’e aktarılamaz.');
+  // KEMT her zaman “Diğer Ülkeler” oranını kullanır (proje sahibinin kararı, 22.12.2026); ülke oranıyla hesaplanmış kalem geçirilmez.
+  if (s.istek.mense) throw new Error('KEMT’te menşe yok; kalemi Diğer Ülkeler oranıyla hesaplayıp aktar.');
+  const { culture } = s.istek.taxes, { gvMense, mense, ...istek } = s.istek;
+  return { ...s.satir, ...s.alanlar, _savedCalc: { ...istek, cultureAutoZero: culture?.amount === '0' }, _calcDirection: 'İthalat', _calcStale: false };
+}

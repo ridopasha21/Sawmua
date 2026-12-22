@@ -12,7 +12,6 @@ import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, p
 import { calculateItem } from './calculate.js?v=kdv-matrah-onayi';
 import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
-import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, gtsDisiMetni } from '../modules/mense.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
@@ -441,7 +440,7 @@ function resetCalculation(message='Vergi tutarlarını görmek için Hesapla’y
     el.placeholder=el.dataset.defaultValue?($('direction').value==='İthalat'?'Otomatik: CIF':'Otomatik: FOB'):'';
   }
 }
-const tariffFields=['mense','taxDate','exciseCount','exciseRetail','exciseLitres','exciseAbv','exciseImportBase','specificQuantity','specificUnit','specificRate','specificSince','specificSource',
+const tariffFields=['taxDate','exciseCount','exciseRetail','exciseLitres','exciseAbv','exciseImportBase','specificQuantity','specificUnit','specificRate','specificSince','specificSource',
   'ozelOran','ozelAsgari','ozelBirim','ozelMiktar','ozelLitre','ozelDerece','ozelMatrah','ozelPsf','ozelMaktu','ozelMaktuAdet','ozelKaynak','ozelYururluk','kulceGram','kulceMilyem','kulceFiyat'];
 // Vergiye esas tarih boşsa kendiliğinden dolar: belge bilgilerindeki olay tarihi, yoksa bugün (İstanbul).
 // Kullanıcının yazdığı veya kalemle kaydedilmiş tarih ezilmez; elle değiştirilince not kalkar.
@@ -479,7 +478,6 @@ function openCalculator(row, number, dialogFields=null) {
   $('bank-review-note').textContent=row._bankReview?'Arşiv hesap tarihi: '+row._bankReview.archivedDate.split('-').reverse().join('.')+'. Eski vergiler taşınmadı. Arşiv kıymetini yeni tarih için kontrol et, gerekirse değiştir ve geçerliyse CIF olarak doğrula.':'';
   if(row._bankReview?.freshValue)$('bank-review-note').textContent='Kalem değişti; eski toplam kıymet kaldırıldı. Yeni toplam kıymeti gir.';
   if(row._bankReview?.kulceBekliyor)$('bank-review-note').textContent='Arşiv kaydında seçili tarih için külçe düşümü doğrulanmadı. '+arsivKontrolNotu(row);
-  if(form.elements.mense.value)menseYukle();
   for(const name of ['description','model','gtip','quantity','unit']){
     const value=String(row[name]??'');form.elements[name].value=name==='quantity'?value.replace(',','.'):value;
   }
@@ -564,7 +562,7 @@ function calcInputs() {
     amount:data.get(key+'-amount')??'',rate:form.elements[key+'-rate']?.dataset.tariffRate==='true'?'':data.get(key+'-rate')??'',base:data.get(key+'-base')??''
   }]));
   return {directValue:data.get('directValue')??'',unitValue:String(data.get('unitValue')??'').trim(),unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
-    cultureAutoZero:form.elements['culture-amount']?.dataset.otomatik==='true',insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes,gvMense:menseKural&&data.get('mense')?menseKural:null,useTariff:!data.has('manualTariff')&&validDate(data.get('taxDate')),manualTariff:data.has('manualTariff'),pureSpecific:data.has('pureSpecific'),ozelOtv:data.has('ozelOtv'),kulceUygula:data.has('kulceUygula'),kdvMatrahOnayi:form.dataset.kdvMatrahOnayi==='true'&&!data.has('kulceUygula'),...Object.fromEntries(tariffFields.map(n=>[n,data.get(n)??'']))};
+    cultureAutoZero:form.elements['culture-amount']?.dataset.otomatik==='true',insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes,useTariff:!data.has('manualTariff')&&validDate(data.get('taxDate')),manualTariff:data.has('manualTariff'),pureSpecific:data.has('pureSpecific'),ozelOtv:data.has('ozelOtv'),kulceUygula:data.has('kulceUygula'),kdvMatrahOnayi:form.dataset.kdvMatrahOnayi==='true'&&!data.has('kulceUygula'),...Object.fromEntries(tariffFields.map(n=>[n,data.get(n)??'']))};
 }
 function readCalcRow(){
   const data=new FormData($('row-calc'));
@@ -602,35 +600,7 @@ function putAutoBases(result,conditional){
     }
   }
 }
-// Menşe ülkeye göre GV: 3350 tablolarının bütün sütunları (data/gumruk/ulkeler.json) yalnız ülke seçilince yüklenir.
-let menseVeri=null, menseYukleme=null, menseKural=null;
-function menseYukle(){
-  return menseYukleme??=fetch(new URL('../data/gumruk/ulkeler.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error();return r.json();})
-    .then(v=>{menseVeri=v;updateCalcPreview();}).catch(()=>{menseYukleme=null;$('calc-mense-note').textContent='Ülke oranları yüklenemedi; Diğer Ülkeler oranı kullanılıyor.';});
-}
-function menseHesapla(code,date){
-  menseKural=null;
-  const form=$('row-calc'), ulke=ulkeBul(form.elements.mense.value), note=$('calc-mense-note');
-  note.textContent='';
-  if(!ulke)return;
-  if(!menseVeri){note.textContent='Ülke oranları yükleniyor…';menseYukle();return;}
-  const d=String(code??'').replace(/\D/g,'');
-  if(d.length!==12||!validDate(date))return;
-  const meta=menseVeri.meta;
-  if(date<meta.baslangic||date>meta.bitis){note.textContent='Ülke tablosunun doğrulama penceresi dışında; GV elle doğrulanmalı.';return;}
-  const m=menseOrani(menseVeri,d,ulke);
-  if(!m?.GV||m.GV.oran===null){note.textContent=ulke.ad+': bu GTİP için tabloda sayısal oran yok; GV elle doğrulanmalı.';return;}
-  if(m.gtsHaric){note.textContent=ulke.ad+' için GTS hariç sektörleri var ('+m.gtsHaric+'). Eşya bu sektördeyse tercih uygulanmaz; GV’yi kontrol edip elle gir.';return;}
-  const grup=m.GV.gruplar.map(g=>GRUP_ADLARI[g]??g).join(', ');
-  menseKural={kind:'GV',gtip:d.slice(0,4)+'.'+d.slice(4).match(/../g).join('.'),percent:m.GV.oran,source:m.kaynak,column:ulke.ad,mense:ulke.ad,
-    authority:m.karar+', '+m.liste+' · '+m.sayfa+' · satır '+m.satir+' · '+ulke.ad+': '+grup+' sütunu',
-    start:meta.baslangic,checkedThrough:meta.bitis,verifiedOn:meta.kontrol,verificationOnly:true,table:true,footnotes:[]};
-  const du=m.GV.digerUlkeler;
-  note.textContent=(m.gtsDisi?gtsDisiMetni(ulke,m.gtsDisi)+' ':'')+ulke.ad+': GV %'+m.GV.oran.replace('.',',')+' ('+grup+')'+(du!==null?' · Diğer Ülkeler %'+du.replace('.',','):'')+'. '+
-    (m.GV.tercihli?'Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi) uygulanır; belge yoksa “Diğer Ülkeler” seç.':'Bu GTİP’te bu ülke için GV indirimi yok.')+
-    (m.EMY?.oran&&Number(m.EMY.oran)>0?' Ek Mali Yükümlülük %'+m.EMY.oran.replace('.',',')+' ayrıca uygulanır; “Diğer vergiler” satırına gir.':'')+
-    (m.tarimdaSutunYok?' Tarım ürünlerinde bu ülke için tabloda ayrı sütun yok; anlaşmadaki kota ve tavizleri ayrıca kontrol et.':'');
-}
+// KEMT’te menşe seçimi yoktur (22.12.2026): GV ve İGV her zaman “Diğer Ülkeler” sütunundandır. Ülkeye göre oranlar Araştırma’da.
 function updateCalcPreview() {
   if(!activeRow)return;
   birimKiymetNotu();
@@ -648,10 +618,9 @@ function updateCalcPreview() {
     const vat=kulceDusumluKdv(code,date);
     if(vat)matches.push(vat);
   }
-  menseHesapla(importing&&!form.elements.manualTariff.checked?code:'',date);
-  if(menseKural)matches=[...matches.filter(r=>r.kind!=='GV'),menseKural];
+  $('calc-emy-note').textContent='';
   const emyGv=matches.find(r=>r.kind==='GV'&&r.emy);
-  if(emyGv&&!menseKural)$('calc-mense-note').textContent='Bu GTİP için Ek Mali Yükümlülük %'+emyGv.emy.replace('.',',')+' (Diğer Ülkeler) ayrıca uygulanır; “Diğer vergiler” satırına gir.';
+  if(emyGv)$('calc-emy-note').textContent='Bu GTİP için Ek Mali Yükümlülük %'+emyGv.emy.replace('.',',')+' (Diğer Ülkeler) ayrıca uygulanır; “Diğer vergiler” satırına gir.';
   renderGeneralVatChoice($('calc-kdv-guide'),{
     code,date,record:matches.find(r=>r.kind==='KDV'),standard:form.elements.standardImport.checked,
     rate:form.elements['kdv-rate'],base:form.elements['kdv-base'],amount:form.elements['kdv-amount'],
@@ -749,7 +718,7 @@ function hesapImzasi(draft,request,direction){
   const itemKeys=Object.fromEntries(['description','model','gtip','quantity','unit','fob'].map(key=>[key,draft[key]]));
   return JSON.stringify([itemKeys,request,direction]);
 }
-// GTİP'ten kendiliğinden dolan diğer alanlar: Ek Mali Yükümlülük (GV kaydı veya menşe tablosu) ve TRT bandrolü (2022/5610 listesi).
+// GTİP'ten kendiliğinden dolan diğer alanlar: Ek Mali Yükümlülük (GV kaydı) ve TRT bandrolü (2022/5610 listesi).
 // Kullanıcı alana yazarsa değer onun olur ve bir daha ezilmez. Kayıt yoksa alan boş kalır; sıfır sayılmaz.
 const OTO_ALANLAR=['emy-rate','trt-rate','trt-amount','culture-amount','ozelOran','ozelAsgari','ozelBirim','ozelMaktu','ozelMaktuAdet','ozelKaynak','ozelYururluk'];
 function otomatikAlanlar(code,date,matches,importing){
@@ -767,12 +736,10 @@ function otomatikAlanlar(code,date,matches,importing){
     not.push('Kültür kesintisi: bu GTİP ek liste kapsamında değil, 0 yazıldı.');
   }
   const gv=matches.find(r=>r.kind==='GV');
-  let emy=null;
-  if(menseKural&&menseVeri){const m=menseOrani(menseVeri,d,ulkeBul(form.elements.mense.value));emy=m?.EMY?.oran??null;}
-  else emy=gv?.emy??null;
+  const emy=gv?.emy??null;
   if(emy&&Number(emy)>0&&bos('emy')){yaz('emy-rate',emy,'3350 sayılı Karar, IV sayılı Liste');not.push('EMY %'+String(emy).replace('.',',')+' kayıttan dolduruldu.');}
   // Dipnotla gelen EMY (ton veya adet başına ya da “%25 veya en az … $”) kendiliğinden doldurulmaz; tutar elle girilir.
-  else if(!emy&&!menseKural){const dip=emyDipnotlari(gv?.footnotes??tabloOrani('GV',d,date)?.footnotes).diger;
+  else if(!emy){const dip=emyDipnotlari(gv?.footnotes??tabloOrani('GV',d,date)?.footnotes).diger;
     if(dip.length)not.push('Dikkat, EMY dipnotta: '+dip.map(n=>n.metin).join(' ')+' Tutarı hesaplayıp EMY satırına gir.');}
   if(bos('trt')){
     const s=trtBandrolSatirlari(d), oranlar=[...new Set(s.map(x=>x.oran))];
@@ -1090,9 +1057,6 @@ $('ibare-ekle').addEventListener('click',()=>{
   const metin=hazirIbare($('ibare-tur').value,{tarih:$('event-date').value,birim:ilk?.unit||'',birimKiymet:ilk?._savedCalc.unitValue||'',ayar:$('ibare-ayar').value.trim()||'……'});
   const n=$('notes');n.value=(n.value.trim()?n.value.trim()+'\n':'')+metin;n.dispatchEvent(new Event('input',{bubbles:true}));n.focus();
 });
-// Menşe seçeneklerini doldur
-{const sel=$('calc-mense');for(const u of ULKELER){const o=document.createElement('option');o.value=u.ad;o.textContent=u.ad;sel.append(o);}
- sel.addEventListener('change',()=>{if(sel.value)menseYukle();});}
 $('row-calc').addEventListener('input',event=>{
   if(event.target.closest('#calc-pool'))return; // Havuz adı hesabı değiştirmez.
   if(event.target.id!=='all-taxes')$('row-calc').dataset.kdvMatrahOnayi='false';
@@ -1100,7 +1064,7 @@ $('row-calc').addEventListener('input',event=>{
     const form=event.target.form, f=form.elements, identity=reviewIdentity(f);
     if(identity!==form.dataset.reviewIdentity){
       for(const key of ['directValue','unitValue','cif','totalFob','unitFob','freight','insurance','vatExtras',
-        ...tariffFields.filter(key=>!['mense','taxDate'].includes(key)),
+        ...tariffFields.filter(key=>key!=='taxDate'),
         ...taxColumns.flatMap(([key])=>['rate','base','amount'].map(field=>key+'-'+field))])if(f[key])f[key].value='';
       f.zeroCosts.checked=false;
       $('all-taxes').checked=false;
