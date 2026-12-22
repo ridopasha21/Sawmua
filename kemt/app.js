@@ -160,8 +160,6 @@ function show({printing=false}={}) {
     const head=$('lines').tHead,body=$('lines').tBodies[0], summary=$('summary');
     const taxSummary=$('tax-summary');
     $('notes-text').textContent=$('notes').value.trim();
-    // Gümrük birimi yazılmışsa muayene memurunun altına o yazılır; yoksa doldurulacak boşluk kalır.
-    $('doc-mudurluk').textContent=$('office').value.trim()||'............................ Gümrük Müdürlüğü';
     $('doc-notes').hidden=!$('notes-text').textContent;
     const colgroup=$('lines').querySelector('colgroup');
     const direct=items.some(row=>row.directValue!==null);

@@ -767,3 +767,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Dosyalar: `modules/sorf.js`, `sorf/{app.js,index.html,style.css}`, `tests/sorf.test.js`, `e2e/sorf.spec.js`. Kontrol: 85.23, tek GTİP filtresi, boş grubun elenmesi ve mobil görünüm.
 
 - PR: [#138](https://github.com/ridopasha21/Sawmua/pull/138). Açık: 2027 cetveli yüklendiğinde yeni ağaç aynı yolla gösterilecek; bu PR cetveli değiştirmez.
+
+### 22.12.2026 · Maviş · KEMT çıktısında muayene imzası
+
+- KEMT yazdırma ve önizleme düzeni değişir. Gümrük birimi belge üst bilgisinde kalır, imza boşluğuna aktarılmaz. Tahakkuk cümlesi sağdaki “Muayene Memuru” satırının altında yer alır.
+- Dosyalar: `kemt/{index.html,app.js,style.css}`, `e2e/kemt-toplam-imza.spec.js`. Ekran ve baskı yerleşimi, örnek gümrük birimiyle sınanır. Kişi alanlarına, vergi hesaplarına ve diğer imzalara dokunulmadı. Açık: yayın onayı.
