@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: README ve bakımcı rehberi
+
+- README siteyi artık pilot diye anlatmıyor: güncel bölümler, kaynak ve tarih ilkesi, gizlilik ve hata bildirme yolu yazıldı.
+- Yeni belge `docs/bakimci-rehberi.md`: ikinci bir bakımcı için kurallar, yayımlama, veri güncelleme, bakım takvimi, yedek ve devir kontrol listesi. Lisans kararı ve tek hesaba bağlı işler açık madde olarak yazıldı.
+- Site sayfaları, hesaplar ve veriler değişmedi.
+
 ## 22.12.2026: Her PR’da otomatik test
 
 - Birim ve tarayıcı testleri her PR’da ve `main`’e giren her değişiklikte GitHub Actions ile çalışır (`.github/workflows/testler.yml`). Tarayıcı testi kalırsa raporu 7 gün saklanır. Sitenin kendisi değişmedi.
