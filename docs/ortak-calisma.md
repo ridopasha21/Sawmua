@@ -772,7 +772,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - KEMT hesap penceresi ve eşya tablosunun sayısal GTİP önerileri, dört veya daha fazla rakamda yerel 2026 tarife ağacından pozisyon, alt pozisyon ve kodsuz ara başlıkları gösterir. 6205 ve 6205.20 yalnız başlık; vergi hesabına yalnız 12 haneli öneri seçilerek geçilir.
 - Dosyalar: `modules/gtip-picker.{js,css}`, `tests/gtip-picker.test.js`, `e2e/kemt-gtip-baslik.spec.js`. Bir ila üç rakam ve KEMT dışındaki alanlar mevcut davranışı korur. Cetvel/vergi verisi değişmez. Açık: yayın onayı.
-
+- PR: [#141](https://github.com/ridopasha21/Sawmua/pull/141).
 
 ### 22.12.2026 · Maviş · KEMT çıktısında muayene imzası
 
