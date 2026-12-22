@@ -1,5 +1,14 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: GTİP tanıtım (görsel öğretim) modülü
+
+- Yeni sayfa `tanitim/`: 15 eşya için çizim, numaralı parçalar, yakın plan, kullanım yeri, boyut karşılaştırması ve sekiz bölüm (özet, eşya nedir, görsel, özellikler, benzerler, karışan GTİP’ler, muayene, dayanak).
+- “Hiç bilmeyen birine anlat”: aynı bilgi çok basit, memur, teknik ve uzman düzeyinde.
+- On karşılaştırma kartı. GTİP, eşya adı veya cetvel ağacından giriş.
+- Hazır anlatımı olmayan kodda çizim varmış gibi gösterilmez; cetveldeki yer, fasıl notu ve geçerli BTB örnekleri açılır.
+- Araştırma ve Sörf’te yalnız hazır anlatımı olan kodda küçük “Eşyayı tanı” kartı. Araştırma menüsüne Oyunlar ve GTİP tanıtım eklendi.
+- Çizimler bu site için elle yazılmış SVG’dir; yapay zekâ görsel üretimi yoktur.
+
 ## 22.12.2026 · BTB günlük güncellemesi
 
 - Bakanlığın geçerli BTB listesinden 11 yeni kayıt eklendi (fasıl 39, 82, 84, 85, 90); çıkan kayıt yok. Toplam 2.462 → 2.473. Kaynak izleri kontrol tarihi 22.12.2026.

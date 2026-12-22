@@ -920,3 +920,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 22.12.2026 · Claude (sabah görevi) · BTB günlük güncellemesi
 
 - `scripts/import-btb.py --kontrol 2026-12-22 --yeni`: 11 yeni BTB (TR060000260028–29, TR160000260055–58, TR350000260083–88), çıkan yok; toplam 2.473. `kaynak-izleri.json` kontrol tarihi yenilendi. Birim testleri geçti. PR birleştirilmedi.
+
+### 22.12.2026 · Claude · GTİP tanıtım modülü
+
+- Yeni sayfa `tanitim/` (menüde 09). İçerik `data/tanitim.js`, çizimler `tanitim/cizim.js` (240×180 alan), motor `modules/tanitim.js`, Araştırma ve Sörf kartı `tanitim/kart.js` (`kart/app.js` ve `sorf/app.js` içinden sonradan yüklenir; yüklenemezse sayfa etkilenmez).
+- Yeni eşya eklemek: `TANITIM` dizisine kayıt, gerekirse `CIZIM`’e çizim. Testler kodların cetvelde, BTB numaralarının `data/btb` içinde bulunduğunu ve bütün bölümlerin dolu olduğunu denetler. Çizimi olmayan karşılaştırmada `cizimYok: true` yazılır.
+- `kemt/index.html`’de yalnız menü değişti.
+- Testler: `tests/tanitim.test.js`, `e2e/tanitim.spec.js`.
