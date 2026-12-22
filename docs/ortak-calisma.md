@@ -843,3 +843,6 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: KEMT hesap penceresi ve KEMT tarayıcı testi. Farklı tarihli altın takıda eksik külçe düşümü KDV ön hesabını kesinleştirmez; kullanıcı girdileri taslak saklanırken vergi, PDF ve ürün havuzu korumaları devam eder. Hesap motoru ve kaynaklar değişmeyecek.
 
 - Ek kapsam: KEMT hesap sonucu ve varakasında uygulanmayan vergi satırları, ek vergi tablosu ve tür toplamlarında 0,00 yerine “-”. Girdi, vergi tamlığı ve toplam hesabı aynen korunur.
+
+- Dosyalar: `kemt/{app.js,index.html}`, `e2e/kemt-{sepet-tarih,toplam-imza}.spec.js`, `docs/kullanici-istekleri.md`. Gerçek Chromium PDF ile taslak yazdırma engeli ve kesin çıktı kontrol edildi.
+- PR: [Arşiv altın taslağı ve vergi gösterimi](https://github.com/ridopasha21/Sawmua/pull/149).

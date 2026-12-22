@@ -147,7 +147,7 @@ test('KEMT: başka tarihli altın takı doğrulanmış KDV yokken girdileri tasl
   await expect(f('kulceFiyat')).toHaveValue('');
   await expect(d.locator('#all-taxes')).not.toBeChecked();
   for(const name of ['ÖTV','TRT','Kültür kesintisi']){
-    const tax=d.locator('#calc-result-lines tr').filter({has:d.getByRole('rowheader',{name,exact:true})});
+    const tax=d.locator('#calc-result-lines tr').filter({has:page.getByRole('rowheader',{name,exact:true})});
     await expect(tax.locator('td.amount')).toHaveText('-');
   }
   await expect(f('trt-amount')).toHaveValue('0');
