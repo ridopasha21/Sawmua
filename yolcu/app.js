@@ -1,4 +1,5 @@
 // Yolcu muayenesi: arayüz. Kurallar modules/yolcu.js’te, veri data/yolcu/’da. Girilen bilgiler saklanmaz ve gönderilmez.
+import { SON_DONEM } from '../modules/donem.js';
 import { KATMANLAR, DUZENLEMELER, KONTROL, TARIHLER, CELISKILER, TERK, URL } from '../data/yolcu/mevzuat.js';
 import { EK9, GRUPLAR, SINIRLAR, TEK_MAKTU, AB } from '../data/yolcu/esya.js';
 import { KATEGORILER, SORULAR } from '../data/yolcu/sss.js';
@@ -290,7 +291,7 @@ $('#tm-hesapla').onclick = () => {
 $('#v-gtip').addEventListener('input', () => {
   const d = $('#v-gtip').value.replace(/\D/g, ''); $('#v-kaynak').textContent = '';
   if (d.length !== 12) return;
-  const o = vergiOzeti(d, bugun); if (!o) { $('#v-kaynak').textContent = 'Kod 2026 tarife cetvelinde bulunamadı.'; return; }
+  const o = vergiOzeti(d, bugun); if (!o) { $('#v-kaynak').textContent = 'Kod ' + SON_DONEM.yil + ' tarife cetvelinde bulunamadı.'; return; }
   const not = [];
   for (const k of ['GV', 'İGV', 'ÖTV', 'KDV']) {
     const x = o[k], el = $('#v-' + k);

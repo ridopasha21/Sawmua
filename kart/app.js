@@ -2,6 +2,7 @@ import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
+import { SON_DONEM, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, menseIgv, menseTablosu, kosulluUyarilar, gtsDisiMetni, tablodaGecerli, aralikDisiMetni } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
@@ -29,7 +30,7 @@ const tarifeVeri = new URL('../data/tarife/', import.meta.url);
 
 let genel = null, idx = null, satirlar = null, kodlar = null, aktif = null;
 const gumrukVeri = new URL('../data/gumruk/', import.meta.url);
-let menseVeri = null, kosulluVeri = null, igvVeri = null;
+let kosulluVeri = null;
 const yukle = ad => fetch(new URL(ad, gumrukVeri)).then(r => { if (!r.ok) throw new Error(ad); return r.json(); });
 const fasillar = new Map();
 const genelYukle = async () => genel ??= await fetch(new URL('genel.json', tarifeVeri)).then(r => r.json());
@@ -96,7 +97,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     const yeni = TGTC_DEGISIKLIK.kaldirilan[d];
     $('bos').querySelector('p').textContent = !d ? '' : yeni
       ? noktaliGuvenli(d) + ' ' + TGTC_DEGISIKLIK.rg.split('/')[0] + ' tarihli ' + TGTC_DEGISIKLIK.karar + 'yla cetvelden kaldırıldı. Aynı alt pozisyondaki yeni kodlar: ' + yeni.map(noktaliGuvenli).join(', ') + '. Eşyaya uyanı seç.'
-      : noktaliGuvenli(d) + ' 2026 cetvelinde yok. Kodu kontrol et veya eşya adıyla ara.';
+      : noktaliGuvenli(d) + ' ' + SON_DONEM.yil + ' cetvelinde yok. Kodu kontrol et veya eşya adıyla ara.';
     return;
   }
   aktif = d;
@@ -130,6 +131,8 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   $('gtip-muayene-kontrol').href = '../muayene-kontrol/?' + kontrolParametre;
   if ($('mense').value) kontrolParametre.set('mense', $('mense').value);
   $('gtip-tarih-karsilastir').href = '../karsilastir-tarih/?' + kontrolParametre;
+  // Adres ağaç çizilmeden yazılır: hemen başka sayfaya geçilirse geri dönünce seçilen tarih kaybolmaz.
+  if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : '') + ($('mense').value ? '&mense=' + encodeURIComponent($('mense').value) : '') + location.hash);
 
   const ozet = vergiOzeti(d, tarih);
   $('vergi-not').textContent = 'Diğer Ülkeler sütunu · vergiye esas tarih ' + tr(tarih) + '. Kayıt yoksa vergi sıfır sayılmaz.';
@@ -167,7 +170,6 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
 
   takipDugmesi(); await agacCiz(d);
   if (aktif !== d) return;
-  if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : '') + ($('mense').value ? '&mense=' + encodeURIComponent($('mense').value) : '') + location.hash);
   document.title = noktali(d) + ' · GTİP kartı · sawmua';
 }
 const bolumNav = $('bolum-kisayollari');
@@ -202,12 +204,13 @@ function menseHazirla(d) {
 if (matchMedia('(min-width: 960px)').matches) $('mense-kap').open = true;
 $('mense-kap').addEventListener('toggle', () => { if ($('mense-kap').open && $('mense-tablo').dataset.kod !== menseIcin + $('mense').value) menseTabloCiz(); });
 async function menseTabloCiz() {
-  const d = menseIcin, host = $('mense-tablo'); if (!d) return;
+  const d = menseIcin, host = $('mense-tablo'), tarih = $('tarih').value || bugun; if (!d) return;
+  let menseVeri, igvVeri;
   host.dataset.kod = d + $('mense').value;
-  try { menseVeri ??= await yukle('ulkeler.json'); igvVeri ??= await yukle('igv-ulkeler.json'); }
+  try { [menseVeri, igvVeri] = await Promise.all([gvUlkeleriYukle(tarih), igvUlkeleriYukle(tarih)]); }
   catch { host.replaceChildren(el('p', 'Ülke oranları yüklenemedi.', 'muted')); return; }
-  if (menseIcin !== d) return;
-  const tarih = $('tarih').value || bugun, disi = [menseVeri, igvVeri].find(v => !tablodaGecerli(v, tarih));
+  if (menseIcin !== d || ($('tarih').value || bugun) !== tarih) return;
+  const disi = [menseVeri, igvVeri].find(v => !tablodaGecerli(v, tarih));
   if (disi) { host.replaceChildren(el('p', aralikDisiMetni(disi), 'muted')); return; }
   const satirlar = menseTablosu(menseVeri, igvVeri, d), secili = $('mense').value;
   const yuzde = v => v === null ? '—' : '%' + v.replace('.', ',');
@@ -239,7 +242,8 @@ async function menseTabloCiz() {
 // Menşe ülke, Ek Mali Yükümlülük ve V/VI/VII sayılı liste uyarıları (veriler ilk ihtiyaçta yüklenir).
 async function ekBilgiler(d, tarih, ozet) {
   const ulke = ulkeBul($('mense').value), gvDd = $('vergiler').querySelector('dd');
-  if (ulke && !menseVeri) { try { menseVeri = await yukle('ulkeler.json'); } catch { gvDd?.append(el('p', 'Ülke oranları yüklenemedi.', 'muted')); } }
+  let menseVeri = null, igvVeri = null;
+  if (ulke) { try { menseVeri = await gvUlkeleriYukle(tarih); } catch { gvDd?.append(el('p', 'Ülke oranları yüklenemedi.', 'muted')); } }
   if (aktif !== d) return;
   const gvGecerli = tablodaGecerli(menseVeri, tarih);
   const m = ulke && gvGecerli ? menseOrani(menseVeri, d, ulke) : null;
@@ -259,7 +263,7 @@ async function ekBilgiler(d, tarih, ozet) {
     gvDd.append(blok);
   }
   // Seçilen menşe için İGV (3351 Ek-1/2/3 ülke sütunları)
-  if (ulke && !igvVeri) { try { igvVeri = await yukle('igv-ulkeler.json'); } catch {} }
+  if (ulke) { try { igvVeri = await igvUlkeleriYukle(tarih); } catch {} }
   if (aktif !== d) return;
   const igvDd = [...$('vergiler').querySelectorAll('dt')].find(x => /^İGV/.test(x.textContent))?.nextElementSibling;
   const igvGecerli = tablodaGecerli(igvVeri, tarih);

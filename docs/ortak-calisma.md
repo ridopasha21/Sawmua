@@ -941,6 +941,16 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `kemt/` dokunuşu: `app.js`’te yalnız EMY kutusunun ipucu metni karar sayısını kayıttan alır. Hesap motoru değişmedi.
 - Tarayıcı testleri `@playwright/test` yerine `e2e/ortak.js`’ten alınır (sabit gün). Maviş’in yeni testleri de aynı yolu kullanmalı.
 
+### 22.12.2026 · Claude · 2027 yılbaşı hazırlığı
+
+- `kemt/` dokunuşu: `app.js` ve `calculate.js` özel ÖTV kontrolüne vergiye esas tarihi de verir (kodun o yılki kaydına bakılır). Hesap, belge düzeni ve çıktı değişmedi.
+- Veri dönemleri: `data/donemler.js` (yıl kaydı), `modules/donem.js` (tarihe göre dönem), `modules/liste-donemi.js` (yıllık listelerin süresi). Tarihe bağlı oran okuyan kod `gumruk-2026.js` ya da `tgtc-kodlari.js` yerine bunları kullanır.
+- Üretilen liste dosyalarında `meta.donem` zorunludur; dönem dışında satır “Kontrol et” olur.
+- Sınır: önlem listeleri tek dönemliktir. 2027 listeleri yüklenince 2026 tarihli sorguda bu satırlar “Kontrol et” der; vergi oranları ise iki yılda da gelir. GTİP araması ve tarife ağacı yalnız son cetveli gösterir.
+- `data/gumruk-donemleri.js` (GV ve İGV dosyaları, betik yazar) `data/donemler.js` içinde kullanılır; bir yıl ancak orada dönem kaydı eklenince açılır. Kod hücresini üç TGTC betiği de `scripts/tgtc_kod.py` ile okur.
+- Kontrol: 2026 resmî dosyaları yeni betiklerle yeniden işlendi; oranlar, ülke tabloları ve kod kümesi aynı çıktı. Fark yalnız 0105.13 ve 8462.29 satırlarındaki düzeltmedir. 846229000000 artık 11507 ile “eklenen” sayılmaz, çünkü Ocak cetvelinde zaten vardı.
+- Testler: `tests/{donemler,liste-donemi,tgtc-kod}.test.js`, `tests/rg-takip.test.js`, `e2e/yeni-yil.spec.js`.
+
 ### 22.12.2026 · Claude · GTİP tanıtım modülü
 
 - Yeni sayfa `tanitim/` (menüde 09). İçerik `data/tanitim.js`, çizimler `tanitim/cizim.js` (240×180 alan), motor `modules/tanitim.js`, Araştırma ve Sörf kartı `tanitim/kart.js` (`kart/app.js` ve `sorf/app.js` içinden sonradan yüklenir; yüklenemezse sayfa etkilenmez).

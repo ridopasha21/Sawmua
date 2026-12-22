@@ -9,6 +9,7 @@ import { gozetimYukle } from '../modules/gozetim.js';
 import { tpsaYukle } from '../modules/tpsa.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
 import { ihtisasYukle } from '../modules/saptirma.js';
+import { gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { btbHepsi, btbBenzer, btbIndexYukle, resimUrl } from '../modules/btb.js';
 
@@ -258,7 +259,7 @@ $('avci-form').addEventListener('submit', async e => {
   try {
     const veri = await veriler();
     const ulke = ulkeBul($('mense').value);
-    if (ulke && !menseVeri) { menseVeri = await json('gumruk/ulkeler.json').catch(() => null); igvVeri = await json('gumruk/igv-ulkeler.json').catch(() => null); }
+    if (ulke) [menseVeri, igvVeri] = await Promise.all([gvUlkeleriYukle, igvUlkeleriYukle].map(f => f($('tarih').value || bugun).catch(() => null)));
     const deger = id => $(id).value.trim() || null;
     const girdi = { gtip: d, tarih: $('tarih').value || bugun, ulke, ad: deger('ad'), aciklama: deger('aciklama'), malzeme: deger('malzeme'), islev: deger('islev'), amac: deger('amac'),
       marka: deger('marka'), belge: deger('belge'), kiymet: sayi($('kiymet').value), miktar: sayi($('miktar').value), birim: deger('birim') };

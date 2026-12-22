@@ -9,6 +9,14 @@
 - Araştırma ve Sörf’te yalnız hazır anlatımı olan kodda küçük “Eşyayı tanı” kartı. Araştırma menüsüne Oyunlar ve GTİP tanıtım eklendi.
 - Çizimler bu site için elle yazılmış SVG’dir; yapay zekâ görsel üretimi yoktur.
 
+## 22.12.2026: 2027 yılbaşı hazırlığı
+
+- Süresi dolan yıllık listeler (V–VII sayılı listeler, ürün güvenliği, izne tabi eşya, kullanılmış eşya) 1 Ocak 2027’den sonraki tarihte artık kesin “var” ya da “yok” demez; “Kontrol et” yazar ve listenin hangi döneme ait olduğunu söyler.
+- GV ve İGV’den sonra cetvel, ÖTV/KDV ve ülke tabloları da yıl yıl ayrı dönem olarak tutulur (`data/donemler.js`, `modules/donem.js`). 2027 verisi eklendiğinde 2026 tarihli işlemler 2026 oranlarıyla hesaplanmayı sürdürür. Yıl geçişi `scripts/donem-arsivle.mjs` ile yapılır, `tests/donemler.test.js` bunu her testte prova eder.
+- Düzeltme: 0105.13.00.00.11 ve .12 kodları üst başlıkta “Hindiler” yazıyordu; doğrusu “Ördekler”. 8462.29.00.00.00 kodunun üst başlığı ve ölçü birimi eksikti. İkisi de Bakanlık dosyasında farklı yazılmış hücrelerden kaynaklanıyordu; okunamayan kod artık içe aktarmayı durdurur.
+- Araştırma’da tarih değiştirip hemen başka sayfaya geçilince geri dönüşte seçilen tarih kaybolmaz.
+- Resmî Gazete takibi “(İthalat: yıl/no)” tebliğlerini, yeniden değerleme, harç, KKDF ve kültür kesintisi kararlarını da yakalar; “Engelli Kontenjanı” gibi ilgisiz başlıkları saymaz.
+
 ## 22.12.2026: Yıl geçişine hazırlık, otomatik testler ve hata bildirme
 
 - GV ve İGV yıl başına ayrı dosyadan okunur. 2027 kararları işlenince Aralık 2026 tarihli işlemler 2026 oranını korur.

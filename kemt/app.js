@@ -672,7 +672,7 @@ function updateCalcPreview() {
   const otoNot=otomatikAlanlar(code,date,matches,importing);
   // Önizleme ve kaydetme imzası, az önce doldurulan alanları da içermeli.
   const context=calcInputs();
-  const ozelGtip=importing&&/^\d{12}$/.test(dig(code))&&requiresSpecialExcise(code)&&!['sigara','bira'].includes(kind);
+  const ozelGtip=importing&&/^\d{12}$/.test(dig(code))&&requiresSpecialExcise(code,date)&&!['sigara','bira'].includes(kind);
   $('calc-ozel-sec').hidden=!(ozelGtip||form.elements.ozelOtv.checked);
   $('calc-ozel-fields').hidden=!form.elements.ozelOtv.checked;
   if(form.elements.ozelOtv.checked){

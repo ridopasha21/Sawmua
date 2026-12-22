@@ -4,6 +4,7 @@ import { asTl, cents, LIMIT } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { AYAR_MILYEM } from '../kemt/birim.js';
 import { readDraft, saveDraft } from '../kemt/draft.js';
 import { ULKELER, ulkeBul } from '../modules/mense.js';
+import { donemBul, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { dampingSatiri, korunmaSatiri, tpsaYukle } from '../modules/tpsa.js';
 import { treeSuggestions, gtipDisplay } from '../modules/gtip-picker.js';
 import { ucuncuListeMetni } from '../modules/ucuncu-liste.js';
@@ -19,13 +20,17 @@ const ANAHTAR = 'sawmua-vergi-masasi-v1';
 const form = $('kalem'), f = form.elements;
 const rakam = v => String(v ?? '').replace(/\D/g, '');
 
-let girdi = bosGirdi(bugun()), mod = 'genel', kalemler = [], duzenlenen = -1, sonuc = null, menseVeri = null, menseIstek = null;
+let girdi = bosGirdi(bugun()), mod = 'genel', kalemler = [], duzenlenen = -1, sonuc = null, menseVeri = new Map(), menseIstek = new Set();
 
 // ---------- Menşe verisi (yalnız ülke seçilince yüklenir) ----------
-function menseYukle() {
-  return menseIstek ??= Promise.all(['ulkeler', 'igv-ulkeler'].map(n => fetch(new URL('../data/gumruk/' + n + '.json', import.meta.url)).then(r => { if (!r.ok) throw new Error(); return r.json(); })))
-    .then(([gv, igv]) => { menseVeri = { gv, igv }; ciz(); kalemCiz(); })
-    .catch(() => { menseIstek = null; bildir('Ülke oranları yüklenemedi. Bağlantını kontrol edip menşeyi yeniden seç.'); });
+// Kalemlerin vergi tarihleri farklı yıllarda olabilir: ülke tablosu her dönem için ayrı tutulur.
+function menseYukle(tarih) {
+  const donem = donemBul(tarih);
+  if (menseIstek.has(donem)) return;
+  menseIstek.add(donem);
+  Promise.all([gvUlkeleriYukle(tarih), igvUlkeleriYukle(tarih)])
+    .then(([gv, igv]) => { menseVeri.set(donem, { gv, igv }); ciz(); kalemCiz(); })
+    .catch(() => { menseIstek.delete(donem); bildir('Ülke oranları yüklenemedi. Bağlantını kontrol edip menşeyi yeniden seç.'); });
 }
 // ---------- Damping ve korunma: tutar hesaba katılmaz, yalnız haber verilir ----------
 let tpsa = null, tpsaHata = false;
@@ -53,13 +58,14 @@ function onlemCiz(o) {
 }
 
 function hesapla(g) {
-  if (g.mense && !menseVeri) {
-    menseYukle();
+  const mense = g.mense ? menseVeri.get(donemBul(g.tarih)) : null;
+  if (g.mense && !mense) {
+    menseYukle(g.tarih);
     const s = kalemHesapla({ ...g, mense: '' });
     // Ülke oranı gelmeden Diğer Ülkeler sonucu kesinmiş gibi gösterilmez.
     return { ...s, tamam: false, deger: null, toplam: null, ikiKat: null, eksik: [{ key: 'mense', ad: 'Menşe', neden: g.mense + ' oranları yükleniyor.' }, ...s.eksik] };
   }
-  return kalemHesapla(g, { mense: menseVeri });
+  return kalemHesapla(g, { mense });
 }
 
 // ---------- Hızlı eşya seçimi ----------

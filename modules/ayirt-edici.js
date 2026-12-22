@@ -4,6 +4,7 @@
 import { vergiOzeti, TURLER } from './gtip-karti.js';
 import { kodProfili } from './saptirma.js';
 import { izinBul } from './ithalat-izin.js';
+import { donemDisi } from './liste-donemi.js';
 
 const rakam = g => String(g ?? '').replace(/\D/g, '');
 
@@ -41,7 +42,7 @@ export function kodSonucu(kod, tarih, veri = {}) {
   const ekle = (ad, liste) => { if (liste?.length) belge.push({ ad, metin: [...new Set(liste)].join('; ') }); };
   ekle('Gözetim', p.gozetim); ekle('Damping veya telafi edici vergi', p.damping); ekle('Korunma önlemi', p.korunma);
   ekle('İhtisas gümrüğü', p.ihtisas); ekle('Uygunluk denetimi', p.ugd?.denetim); ekle('İthal yasağı', p.ugd?.yasak);
-  if (veri.izin) ekle('İzin', izinBul(veri.izin, kod).map(k => k.teblig.ad + ' (' + k.teblig.no + ')'));
+  if (veri.izin && !donemDisi(veri.izin, tarih)) ekle('İzin', izinBul(veri.izin, kod).map(k => k.teblig.ad + ' (' + k.teblig.no + ')'));
   const vergiAnahtari = JSON.stringify([vergi, bilinmeyen.length ? kod : '']);
   return { kod, vergi, yuk: p.yuk, belge, bilinmeyen, vergiAnahtari, anahtar: JSON.stringify([vergiAnahtari, belge]) };
 }
