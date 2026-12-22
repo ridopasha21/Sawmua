@@ -1,3 +1,4 @@
+import { validDate } from '../hesaplama.js';
 import { BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows, importBackup, makeCartItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js?v=sepet-tarih';
 import { xlsxOku, xlsxYaz } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, kemtTaxColumns, reportTotals, taxColumns, validate } from './model.js';
@@ -39,7 +40,14 @@ export function mountCart(transfer) {
   const chosen=new Map();
   const date=$('bank-date'), search=$('bank-search');
   const status=message=>$('bank-status').textContent=message;
-  date.value=todayTR();
+  const eventDate=$('event-date');
+  let dateSource='default';
+  function syncDate(){
+    if(dateSource==='default')date.value=validDate(eventDate.value)?eventDate.value:todayTR();
+    $('bank-date-note').textContent=dateSource==='manual'?'Elle seçildi.':dateSource==='archive'?'Arşiv yedeğinin ortak tarihi.':
+      validDate(eventDate.value)?'Olay tarihinden alındı.':'Olay tarihi boş; bugünün tarihi kullanılıyor.';
+  }
+  syncDate();
 
   function field(value,title,onChange,onStep,birimli=false,birim='adet'){
     const wrap=node('div');wrap.className='quantity-control';
@@ -221,8 +229,8 @@ export function mountCart(transfer) {
         }catch(e){hatalar.push(file.name+': '+e.message);}
       }
       const tarihler=new Set(readBank().filter(r=>!onceki.has(r.id)).map(r=>r.date));
-      const tekTarih=!cart.size&&tarihler.size===1?[...tarihler][0]:'';
-      if(tekTarih)date.value=tekTarih;
+      const tekTarih=!cart.size&&dateSource==='default'&&!validDate(eventDate.value)&&tarihler.size===1?[...tarihler][0]:'';
+      if(tekTarih){date.value=tekTarih;dateSource='archive';syncDate();}
       refresh();
       backupStatus([tekTarih?'Eklenen kayıtların ortak hesap tarihi seçildi: '+tekTarih+'.':'',(files.length>1?files.length+' dosya okundu. ':'')+added+' yeni ürün eklendi. '+skipped+' mevcut veya tekrarlı kayıt atlandı. Mevcut kayıtlar değiştirilmedi.',
         conflicts.length?'Aynı ad ve tarihte farklı kıymet veya oranlı kayıt (mevcut olan korundu): '+conflicts.join(', ')+'.':'',
@@ -232,7 +240,10 @@ export function mountCart(transfer) {
   };
 
   search.addEventListener('input',()=>{sayfa.urun=0;renderProducts();});
-  date.addEventListener('input',()=>{renderProducts();renderCart();});
+  date.addEventListener('input',()=>{dateSource='manual';syncDate();renderProducts();renderCart();});
+  for(const event of ['input','change'])eventDate.addEventListener(event,()=>{
+    if(dateSource==='default'){syncDate();renderProducts();renderCart();}
+  });
   $('tax-bank').addEventListener('toggle',()=>{if($('tax-bank').open)refresh();});
   window.addEventListener('storage',refresh);
   $('bank-transfer').onclick=()=>{
@@ -251,11 +262,14 @@ export function mountCart(transfer) {
       if(sepetBoyutu()+rows.length>LIMIT)throw new Error('Sepette en fazla '+LIMIT+' kalem olabilir.');
       excel.push(...prepareExcelCartRows(rows));renderCart();
     },
-    snapshot:()=>({entries:[...cart],excel,date:date.value,search:search.value}),
+    snapshot:()=>({entries:[...cart],excel,date:date.value,dateSource,search:search.value}),
     restore(data){
       cart.clear();excel=[];
       if(Array.isArray(data?.excel)&&data.excel.length)excel=prepareExcelCartRows(data.excel.slice(0,LIMIT));
-      date.value=typeof data?.date==='string'?data.date:todayTR();
+      dateSource=['default','archive','manual'].includes(data?.dateSource)?data.dateSource:
+        typeof data?.date==='string'?'manual':'default';
+      date.value=typeof data?.date==='string'?data.date:'';
+      syncDate();
       search.value=typeof data?.search==='string'?data.search:'';
       if(Array.isArray(data?.entries)){
         for(const pair of data.entries.slice(0,Math.min(250,LIMIT-excel.length))){

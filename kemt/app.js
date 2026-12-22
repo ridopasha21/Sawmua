@@ -5,7 +5,7 @@ import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=sepet-tarih';
-import { mountCart } from './cart.js?v=sepet-tarih';
+import { mountCart } from './cart.js?v=arsiv-kontrol';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js';
@@ -67,7 +67,17 @@ function makeHeader(table, editor=false, direct=false, knownOnly=false) {
   }
   table.append(groups,tr);
 }
+const reviewKeys=['quantity','unit','gtip'];
+const reviewAmounts=[...moneyKeys,'directValue','otvFixed','otvApplied',...taxColumns.map(([key])=>key)];
+function reviewIdentity(f){return JSON.stringify(reviewKeys.map(key=>f[key].value));}
+function clearReviewRow(row){
+  if(validDate(row._savedCalc?.taxDate))row._bankReview.date=row._savedCalc.taxDate;
+  for(const key of reviewAmounts)delete row[key];
+  for(const key of ['_savedCalc','_calcStale','_olcekKaynak','_editedKeys'])delete row[key];
+  row._bankReview.freshValue=true;
+}
 function editor() {
+  document.body.toggleAttribute('data-kemt-review',rows.some(row=>row._bankReview));
   const table=tag('table'),head=tag('thead'),body=tag('tbody');
   makeHeader(head,true);
   rows.forEach((row,i)=>{
@@ -89,7 +99,14 @@ function editor() {
         if(row._savedCalc&&typeof row._savedCalc==='object'&&!row._calcStale&&!row._olcekKaynak)row._olcekKaynak={miktar:row.quantity,request:row._savedCalc};
       });
       input.addEventListener('input',()=>{
+        const reviewChanged=row._bankReview&&reviewKeys.includes(key)&&input.value!==row[key];
         row[key]=input.value;
+        if(reviewChanged){
+          clearReviewRow(row);
+          for(const k of reviewAmounts)if(hucreler[k])hucreler[k].value='';
+          invalidate();status('Kalem değişti. Yeniden hesapla ile yeni toplam kıymeti gir.');
+          return;
+        }
         if(key==='otvTotal'){delete row.otvFixed;delete row.otvApplied;}
         if(key==='quantity'&&row._olcekKaynak&&!(row._editedKeys&&[...row._editedKeys].some(k=>k!=='quantity'))){
           const r=/^\d+([.,]\d+)?$/.test(input.value.trim())?miktarlaOlcekle({...row,quantity:input.value.trim().replace(',','.')},row._olcekKaynak.request,row._olcekKaynak.miktar,input.value.trim().replace(',','.'),row._calcDirection):null;
@@ -352,10 +369,12 @@ function openCalculator(row, number, dialogFields=null) {
   otomatikVergiTarihi(form);
   $('bank-review-note').hidden=!row._bankReview;
   $('bank-review-note').textContent=row._bankReview?'Arşiv hesap tarihi: '+row._bankReview.archivedDate.split('-').reverse().join('.')+'. Eski vergiler taşınmadı. Arşiv kıymetini yeni tarih için kontrol et, gerekirse değiştir ve geçerliyse CIF olarak doğrula.':'';
+  if(row._bankReview?.freshValue)$('bank-review-note').textContent='Kalem değişti; eski toplam kıymet kaldırıldı. Yeni toplam kıymeti gir.';
   if(form.elements.mense.value)menseYukle();
   for(const name of ['description','model','gtip','quantity','unit']){
     const value=String(row[name]??'');form.elements[name].value=name==='quantity'?value.replace(',','.'):value;
   }
+  form.dataset.reviewIdentity=reviewIdentity(form.elements);
   $('direction').value=direction;
   $('direction').closest('details').open=false;
   $('calc-title').textContent='Kalem '+number+' · Hesapla';
@@ -806,7 +825,7 @@ function poolOtvAlanlari(f,otv,qty,ustuneYaz){
 }
 function fillFromPool(){
   const form=$('row-calc'), f=form.elements;
-  if(!activeRow||$('direction').value!=='İthalat'||!poolFillAllowed(form))return;
+  if(!activeRow||activeRow._bankReview||$('direction').value!=='İthalat'||!poolFillAllowed(form))return;
   let recipe;
   try {recipe=findRecipe(readBank(),f.description.value,f.taxDate.value);} catch {return;}
   if(!recipe)return;
@@ -893,6 +912,19 @@ $('ibare-ekle').addEventListener('click',()=>{
  sel.addEventListener('change',()=>{if(sel.value)menseYukle();});}
 $('row-calc').addEventListener('input',event=>{
   if(event.target.closest('#calc-pool'))return; // Havuz adı hesabı değiştirmez.
+  if(activeRow?._bankReview&&reviewKeys.includes(event.target.name)){
+    const form=event.target.form, f=form.elements, identity=reviewIdentity(f);
+    if(identity!==form.dataset.reviewIdentity){
+      for(const key of ['directValue','unitValue','cif','totalFob','unitFob','freight','insurance','vatExtras',
+        ...tariffFields.filter(key=>!['mense','taxDate'].includes(key)),
+        ...taxColumns.flatMap(([key])=>['rate','base','amount'].map(field=>key+'-'+field))])if(f[key])f[key].value='';
+      f.zeroCosts.checked=false;
+      $('all-taxes').checked=false;
+      $('bank-review-note').textContent='Kalem değişti; eski kıymet ve vergi girdileri kaldırıldı. Yeni toplam kıymeti gir.';
+      birimKiymetNotu();kulceGuncelle();
+    }
+    form.dataset.reviewIdentity=identity;
+  }
   if(event.target.dataset.otomatik==='true'){delete event.target.dataset.otomatik;event.target.removeAttribute('title');}
   if(event.target.name==='ozelOtv')event.target.dataset.kullanici='true';
   if(event.target.id==='standard-import')event.target.dataset.kullanici='true';
@@ -1028,6 +1060,7 @@ function restoreDraft(){
           if(el.type==='checkbox'){if(typeof value==='boolean')el.checked=value;}
           else if(typeof value==='string')el.value=value;
         }
+        form.dataset.reviewIdentity=reviewIdentity(form.elements);
         $('direction').value=draft.dialog.direction==='İhracat'?'İhracat':'İthalat';
         $('all-taxes').checked=Boolean(draft.dialog.allTaxes);
         $('detailed-values').open=Boolean(draft.dialog.detailed);
