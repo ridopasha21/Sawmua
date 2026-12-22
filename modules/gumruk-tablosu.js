@@ -4,7 +4,9 @@
 // Bilinmeyen oran sıfır sayılmaz: tabloda olmayan veya sayı olmayan (bileşik/maktu) GV için kayıt dönmez.
 // İGV: 3351 eklerinde yer almayan eşyaya İGV uygulanmaz; bu durum ayrı bir “uygulanmaz” kaydıyla gösterilir
 // (yalnız GTİP'in GV kaydı varsa, yani o tarihin rejiminde geçerli bir kod olduğu bilindiğinde).
-import { DONEMLER } from '../data/gumruk-donemleri.js';
+import { DONEMLER as KAYITLAR } from '../data/donemler.js';
+
+const DONEMLER = KAYITLAR.map(d => d.gumruk);
 
 export const DIGER_ULKELER = 'Diğer Ülkeler';
 const parsed = new Map();

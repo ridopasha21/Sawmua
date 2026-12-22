@@ -3,20 +3,10 @@ import { vergiOzeti, TURLER } from '../modules/gtip-karti.js';
 import { korunmaBul, korunmaDonemi, ulkeUyar } from '../modules/tpsa.js';
 import { gozetimBul, kuralCumlesi } from '../modules/gozetim.js';
 import { sanayiBul } from '../modules/kontenjan.js';
-import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
-import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
+import { donemBul, donemKodlari } from '../modules/donem.js';
 
 const tr = t => t.split('-').reverse().join('.');
-const tarihAraligi = (a, b) => a >= '2026-01-01' && b <= '2026-12-31';
 const sayisalKod = g => String(g ?? '').trim().replace(/[.\s]/g, '');
-let kodlar;
-function cetvelKodu(d) {
-  kodlar ??= new Set(TGTC_KODLARI.split('|').flatMap(g => {
-    const [b, s] = g.split(':'); return s.split(',').map(x => b + x);
-  }));
-  return kodlar.has(d);
-}
-const yeniKodlar = new Set(Object.values(TGTC_DEGISIKLIK.kaldirilan).flat());
 
 export const KAPSAM_NOTU = 'Tam tarihsel arşiv değildir. Damping, BTB, TAREKS, ihtisas gümrüğü, diğer izin ve belge listeleri ile tarım kontenjanları için iki tarihli karşılaştırılabilir veri yok; bu alanlarda değişiklik olmadığı anlamına gelmez.';
 
@@ -100,12 +90,14 @@ export function tarihKarsilastir(gtip, once, sonra, { tpsa = null, gozetim = nul
   if (!/^\d{12}$/.test(d)) return { ...sonuc, hata: '12 haneli GTİP gir.' };
   if (!validDate(once) || !validDate(sonra)) return { ...sonuc, hata: 'İki geçerli tarih gir.' };
   if (once >= sonra) return { ...sonuc, hata: 'İlk tarih ikinci tarihten önce olmalı.' };
-  if (!cetvelKodu(d)) return { ...sonuc, hata: 'Kod, uygulamanın 2026 tarife cetvelinde bulunamadı.' };
-  if (!tarihAraligi(once, sonra)) {
-    return { ...sonuc, notlar: ['İki tarih de 2026 cetveli kapsamında olmalı. Diğer yıllarda aynı kodun geçerliliği doğrulanmadı.'] };
+  // Aynı kodun iki ayrı yılın cetvelinde aynı eşyayı gösterdiği doğrulanmadı: iki tarih aynı dönemde olmalı.
+  const donem = donemBul(once), degisiklik = donem.degisiklik;
+  if (!donemKodlari(donem).has(d)) return { ...sonuc, hata: 'Kod, uygulamanın ' + donem.yil + ' tarife cetvelinde bulunamadı.' };
+  if (once < donem.baslangic || sonra > donem.bitis) {
+    return { ...sonuc, notlar: ['İki tarih de ' + donem.yil + ' cetveli kapsamında olmalı. Diğer yıllarda aynı kodun geçerliliği doğrulanmadı.'] };
   }
-  if (yeniKodlar.has(d) && once < TGTC_DEGISIKLIK.yururluk) {
-    return { ...sonuc, notlar: ['Bu GTİP 11.07.2026 tarihli cetvel değişikliğiyle oluştu. Önceki GTİP otomatik olarak eşleştirilmez.'] };
+  if (degisiklik.yururluk && once < degisiklik.yururluk && Object.values(degisiklik.kaldirilan).flat().includes(d)) {
+    return { ...sonuc, notlar: ['Bu GTİP ' + tr(degisiklik.yururluk) + ' tarihli cetvel değişikliğiyle oluştu. Önceki GTİP otomatik olarak eşleştirilmez.'] };
   }
   farklar(vergiBul(d, once), vergiBul(d, sonra), sonuc);
   gozetimDegisimleri(d, once, sonra, gozetim, sonuc);

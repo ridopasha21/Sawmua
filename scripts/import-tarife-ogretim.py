@@ -17,9 +17,10 @@ import argparse, hashlib, json, re, zipfile
 from pathlib import Path
 import xlrd
 
+from tgtc_kod import kod_oku
+
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'tarife'
 LEADER = re.compile(r'[.…·]{3,}.*$')
-CODE = re.compile(r'^(\d{2}\.\d{2}|\d{4}\.\d{2}(?:\.\d{2}){0,3})$')
 DASH = re.compile(r'^(?:-\s*)+')
 
 
@@ -97,8 +98,8 @@ def chapter_codes(z, name):
     for r in rows(z, name):
         code, text = (r + ['', ''])[0], (r + ['', ''])[1]
         unit = (r + ['', '', ''])[2]
-        if CODE.fullmatch(code):
-            digits = code.replace('.', '')
+        digits = kod_oku(code)
+        if digits:
             clean = DASH.sub('', text).strip()
             if len(digits) == 12:
                 if unit: units[digits] = unit

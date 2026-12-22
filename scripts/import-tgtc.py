@@ -10,8 +10,9 @@ from zipfile import ZipFile
 
 import xlrd
 
+from tgtc_kod import kod_oku
+
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'tgtc'
-CODE = re.compile(r'(?:\d{2}\.\d{2}|\d{4}\.\d{2}(?:\.\d{2}){0,3})')
 FILENAME = re.compile(r'^(?:.*/)?(\d{2}) fasıl \d{4}\.xls$')
 DASHES = re.compile(r'^(?:-\s*)+')
 
@@ -22,12 +23,11 @@ def extract(sheet, chapter):
     stack = []
     entries = []
     for raw_code, raw_label, *_ in (sheet.row_values(i) for i in range(sheet.nrows)):
-        code = str(raw_code).strip()
+        code, digits = str(raw_code).strip(), kod_oku(raw_code)
         label = compact(str(raw_label))
         if not label:
             continue
-        if CODE.fullmatch(code):
-            digits = code.replace('.', '')
+        if digits:
             if digits[:2] != chapter:
                 raise ValueError((chapter, code))
         elif not code and stack:

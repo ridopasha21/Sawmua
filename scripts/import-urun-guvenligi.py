@@ -246,7 +246,8 @@ def main():
     liste.append(helal())
     for x in MADDE_TEBLIGLERI:
         liste.append(madde_tebligi(*x))
-    veri = {'meta': {'kaynak': 'Mevzuat Bilgi Sistemi · yürürlükteki Ürün Güvenliği ve Denetimi tebliğleri (konsolide)', 'kontrol': a.kontrol,
+    yil = next(iter(TEBLIGLER.values()))[0][:4]   # yıllık tebliğler: dönem dışındaki tarihte site kesin sonuç vermez
+    veri = {'meta': {'donem': {'baslangic': yil + '-01-01', 'bitis': yil + '-12-31'}, 'kaynak': 'Mevzuat Bilgi Sistemi · yürürlükteki Ürün Güvenliği ve Denetimi tebliğleri (konsolide)', 'kontrol': a.kontrol,
                      'tareks': 'https://ticaret.gov.tr/urun-guvenligi/tareks'},
             'tebligler': liste, 'dogrulanmadi': DOGRULANMADI}
     CIKTI.write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')

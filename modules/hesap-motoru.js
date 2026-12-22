@@ -13,6 +13,7 @@ import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
 import { maktuTabani, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
 import { GRUP_ADLARI, gtsDisiMetni, menseIgv, menseOrani, ulkeBul } from './mense.js';
 import { kapsamUyarisi } from './veri-kapsami.js';
+import { donemBul } from './donem.js';
 import { decimal, divideBy, fixed, mul } from './decimal.js';
 import { ikiKat } from './yolcu.js';
 
@@ -92,7 +93,7 @@ export function ozelDurum(gtip, tarih, secim = '') {
   if (kural?.method === 'sigara') return { tur: 'sigara', kural };
   if (kural?.method === 'bira') return { tur: 'bira', kural };
   const satirlar = ucuncuListeBul(d, tarih);
-  if (!satirlar.length) return { tur: null, ozelListe: requiresSpecialExcise(d) };
+  if (!satirlar.length) return { tur: null, ozelListe: requiresSpecialExcise(d, tarih) };
   const satir = satirlar.length === 1 ? satirlar[0] : satirlar.find(x => x.secim === secim) ?? null;
   return { tur: satirlar[0].cetvel === 'A' ? 'alkol' : 'tutun', satirlar, satir };
 }
@@ -128,9 +129,9 @@ export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
   const d = rakam(g.gtip), tamKod = d.length === 12, tarih = g.tarih;
   const kapsam = validDate(tarih) ? kapsamUyarisi(tarih) : 'Vergiye esas tarihi gir.';
   if (kapsam) notlar.push(kapsam);
-  const kodYok = tamKod && !otvKarari(d);
+  const kodYok = tamKod && !otvKarari(d, tarih);
   const oto = tamKod && !kapsam && !kodYok;
-  if (kodYok) notlar.push('Bu kod 2026 tarife cetvelinde yok; güncel 12 haneli GTİP’i seç.');
+  if (kodYok) notlar.push('Bu kod ' + donemBul(tarih).yil + ' tarife cetvelinde yok; güncel 12 haneli GTİP’i seç.');
   if (dolu(g.gtip) && !tamKod) notlar.push('Otomatik oranlar için 12 haneli GTİP seç.');
 
   let kiymet = { tl: null, aciklama: '' };
