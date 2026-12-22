@@ -199,3 +199,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **KEMT birim kıymet (22.12.2026):** “Birim kıymet girdiğimde gümrüklenmiş değer de hesaplansın.” Uygulama: CIF yanında sonucu, onay gereğini veya eksik vergiyi göster. Eksik vergi sıfır sayılmaz.
 
 - **KEMT sepeti (22.12.2026):** “Farklı tarihlerde kaydettiğim ürünleri aynı sepete ekleyebileyim.” Uygulama: Seçili vergi tarihinden farklı kayıt eski vergiler olmadan belgeye aktarılır, kıymet ve vergiler yeniden doğrulanır.
+
+- **KEMT senaryo denetimi (22.12.2026):** “Başka kullanım senaryolarını da inceleyip olası hataları bul.” Uygulama: farklı tarihli arşiv satırında aktarım sonrası miktar ve GTİP değişimi, seçilen tarih ile olay tarihi, yıl değişimi ve tarayıcıdan doğrudan yazdırma.

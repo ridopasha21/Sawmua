@@ -806,3 +806,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Üç ondalık basamaklı gram/kg miktarlarında nokta artık binlik ayırıcı sayılmaz; parasal giriş kuralları değişmez.
 - Dosyalar: `kemt/{app,cart,birim}.js`, `kemt/index.html`, `modules/tax-bank.js`, `tests/{cart,kemt-birim}.test.js`, `e2e/{kemt-akisi,kemt-sepet-tarih}.spec.js`, `docs/kullanici-istekleri.md`. Açık: canlı yayın onayı.
 - PR: [KEMT sepetinde farklı tarihler](https://github.com/ridopasha21/Sawmua/pull/143).
+
+### 22.12.2026 · Maviş · Farklı tarihli arşiv kaleminde miktar ve yazdırma
+
+- Kapsam: Farklı tarihli arşiv satırında girdiler değişirse önceki toplamı geçersiz kıl. Yeniden hesaplama tamamlanana kadar tarayıcı yazdırmasında da imzalı düzeni gösterme. Sepet tarihinin başlangıcını ve kaynağını görünür yap.
+- Sonuç: Miktar, birim veya GTİP değişince önceki kıymet ve vergi girdileri kaldırılır. Karışık tarihli satır doğrulanmadan varaka tarayıcının baskı önizlemesinde de görünmez. Sepet, elle seçim yapılmadığında olay tarihini esas alır; elle veya yedekten seçilen tarih korunur.
+- Dosyalar: `kemt/{app.js,cart.js,index.html,style.css}`, `e2e/kemt-sepet-tarih.spec.js`. Kontrol: aktarım sonrası 13 → 12, tarayıcı PDF’si, tarih seçiminin korunması ve 2026 → 2027 geçişi. Açık: canlı yayın onayı.
+- PR: [KEMT arşiv kontrolleri](https://github.com/ridopasha21/Sawmua/pulls?q=is%3Apr+head%3Amavis%2Fkemt-arsiv-miktar).

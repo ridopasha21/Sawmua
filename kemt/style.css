@@ -232,3 +232,10 @@ dialog::backdrop{background:#08101dc8}
 .tutanak-imza .imza-muayene{row-gap:4px;margin-top:4px}
 .tutanak-imza .imza-muayene>*{grid-column:3}
 @media print{.tutanak-imza .signatures span{padding-top:20pt}}
+
+/* Tarayıcının Yazdır menüsü de incelemesi bitmeyen arşiv kaleminin varakasını basmaz. */
+#kemt-print-blocker{display:none}
+@media print{
+  .kemt-page[data-kemt-review] #document{display:none!important}
+  .kemt-page[data-kemt-review] #kemt-print-blocker{display:block!important;font-weight:700}
+}
