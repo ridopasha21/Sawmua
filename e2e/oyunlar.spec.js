@@ -1,0 +1,79 @@
+import { expect, test } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  page.hatalar = [];
+  page.on('pageerror', e => page.hatalar.push(e.message));
+  await page.goto('/oyunlar/');
+  await expect(page.locator('.oyun-kart')).toHaveCount(5);
+});
+test.afterEach(async ({ page }) => { expect(page.hatalar).toEqual([]); });
+
+const ac = (page, k) => page.locator('[data-oyun=' + k + ']').click();
+async function turuBitir(page) {
+  for (let i = 0; i < 10; i++) {
+    await page.locator('.secenekler button').first().click();
+    await expect(page.locator('.secenekler .dogru')).toHaveCount(1);
+    await page.locator('.cevap button').click();
+  }
+  await expect(page.locator('.oyun-sonuc h3')).toHaveText(/^\d+ \/ 10 doğru$/);
+}
+test('Oyunlar: GTİP Avcısı on soruda biter ve en iyi sonuç saklanır', async ({ page }) => {
+  await ac(page, 'gtip');
+  await page.getByRole('button', { name: 'Tanımlı' }).click();
+  await expect(page.locator('.secenekler button')).toHaveCount(4);
+  await turuBitir(page);
+  await page.reload();
+  await expect(page.locator('[data-oyun=gtip] small')).toHaveText(/En iyi: \d+ doğru/);
+});
+test('Oyunlar: Hangisi, neden? gerekçeyi ve dayanağı gösterir', async ({ page }) => {
+  await ac(page, 'ayrim');
+  await page.locator('.secenekler button').first().click();
+  await expect(page.locator('.cevap')).toContainText('Dayanak:');
+});
+test('Oyunlar: vergi sorusu doğrulanmış tarihte sorulur, aralık dışında kapalıdır', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-22T09:00:00Z'));
+  await page.reload();
+  await ac(page, 'vergi');
+  await turuBitir(page);
+  await page.clock.setFixedTime(new Date('2027-02-01T09:00:00Z'));
+  await page.reload();
+  await ac(page, 'vergi');
+  await expect(page.locator('#alan')).toContainText('oyun şimdilik kapalı');
+});
+test('Oyunlar: fasıl eşleştirme ve yapboz sonuna kadar oynanır', async ({ page }) => {
+  await ac(page, 'fasil');
+  for (let i = 0; i < 6; i++) {
+    const no = page.locator('.sutun.no button:enabled').first(), ad = page.locator('.sutun.ad button:enabled'), n = await ad.count();
+    for (let j = 0; j < n; j++) {
+      await no.click(); await ad.nth(j).click();
+      if (await page.locator('.oyun-sonuc').count() || await page.locator('.sutun.no button:enabled').count() === 5 - i) break;
+    }
+  }
+  await expect(page.locator('.oyun-sonuc h3')).toContainText('hamlede bitti');
+  await page.getByRole('button', { name: 'Bütün oyunlar' }).last().click();
+  await ac(page, 'yapboz');
+  for (let y = 0; y < 5; y++) {
+    await expect(page.locator('#durum')).toContainText('Yapboz ' + (y + 1));
+    for (let adim = 0; !await page.locator('.cevap button').count(); adim++) {
+      const parca = page.locator('.secenekler button'), n = await parca.count();
+      for (let j = 0; j < n; j++) { await parca.nth(j).click(); if (await page.locator('.yol li').count() > adim) break; }
+    }
+    await page.locator('.cevap button').click();
+  }
+  await expect(page.locator('.oyun-sonuc h3')).toContainText('/ 5 yapboz hatasız');
+});
+test('Oyunlar: telefonda yatay taşma yok', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  const tasma = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  const cek = ad => process.env.SHOT ? page.screenshot({ path: process.env.SHOT + ad + '.png' }) : null;
+  await cek('liste'); expect(await tasma()).toBeLessThanOrEqual(0);
+  for (const k of ['gtip', 'ayrim', 'vergi', 'fasil', 'yapboz']) {
+    await ac(page, k);
+    if (k === 'gtip') await page.getByRole('button', { name: 'Tanımlı' }).click();
+    await expect(page.locator('.secenekler button, .kart').first()).toBeVisible();
+    if (k === 'ayrim') await page.locator('.secenekler button').first().click();
+    expect(await tasma(), k).toBeLessThanOrEqual(0);
+    await page.evaluate(() => scrollTo(0, 0)); await cek(k);
+    await page.locator('#geri').click();
+  }
+});

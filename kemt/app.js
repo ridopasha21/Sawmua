@@ -5,7 +5,7 @@ import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=altin-yedek';
-import { mountCart } from './cart.js?v=sepet-onhesap';
+import { mountCart } from './cart.js?v=hazir-esya';
 import { arsivOnHesap } from './arsiv-onhesap.js';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js?v=kdv-matrah-onayi';
@@ -1187,7 +1187,7 @@ function persistDraft(){
   try {
     const fields=Object.fromEntries(draftFields.map(id=>[id,$(id).value]));
     const dialog=getDialogDraft(),cart=cartDraft.snapshot();
-    if(!rows.length&&!dialog&&!cart.entries.length&&!cart.excel.length&&!Object.values(fields).some(Boolean)){
+    if(!rows.length&&!dialog&&!cart.entries.length&&!cart.hazir.length&&!cart.excel.length&&!Object.values(fields).some(Boolean)){
       clearDraft();$('draft-status').textContent='Belge bu sekmede otomatik saklanır.';return;
     }
     saveDraft({

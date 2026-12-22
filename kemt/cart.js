@@ -4,6 +4,8 @@ import { xlsxOku, xlsxYaz } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, kemtTaxColumns, reportTotals, taxColumns, validate } from './model.js';
 
 import { arsivOnHesap } from './arsiv-onhesap.js';
+import { hazirAra, hazirBul, hazirGeriGetir, hazirGruplar, hazirHesap, hazirListe, hazirSatir, hazirSil, masaBaglantisi, silinenler } from '../modules/hazir-esya.js';
+import { HAZIR_KIYMET_NOTU } from '../data/hazir-esya.js';
 
 const money=a=>asTl(a)+' TL';
 const vergiDokumu=item=>kemtTaxColumns.map(([key,,label])=>{
@@ -42,6 +44,9 @@ export function mountCart(transfer) {
   let entries=[];
   const cart=new Map();
   let excel=[];
+  // Hazır eşya: no → {miktar, kiymet}. Tarih değişince yeniden hesaplanır; sabit satır tutulmaz.
+  const hazir=new Map(), hazirGirdi=new Map();
+  const hazirSatirlari=()=>[...hazir].map(([no,h])=>hazirSatir(hazirBul(no),date.value,h.miktar,h.kiymet));
   const chosen=new Map();
   const date=$('bank-date'), search=$('bank-search');
   const status=message=>$('bank-status').textContent=message;
@@ -71,11 +76,11 @@ export function mountCart(transfer) {
   }
 
   // Sayfalama: ürün kataloğu ve sepet 10’ar kayıtla gösterilir; ilk, önceki, sonraki ve son sayfaya geçilir.
-  const SAYFA=10, sayfa={urun:0,sepet:0};
+  const SAYFA=10, sayfa={urun:0,sepet:0,hazir:0};
   function sayfala(anahtar,toplam,ciz){
     const son=Math.max(0,Math.ceil(toplam/SAYFA)-1);
     sayfa[anahtar]=Math.min(Math.max(0,sayfa[anahtar]),son);
-    const kutu=node('nav');kutu.className='sayfalama';kutu.setAttribute('aria-label',(anahtar==='urun'?'Ürün kataloğu':'Sepet')+' sayfaları');
+    const kutu=node('nav');kutu.className='sayfalama';kutu.setAttribute('aria-label',({urun:'Ürün kataloğu',sepet:'Sepet',hazir:'Hazır eşya'})[anahtar]+' sayfaları');
     if(toplam<=SAYFA)return {bas:0,bit:toplam,kutu:null};
     const git=n=>()=>{sayfa[anahtar]=n;ciz();};
     const d=(metin,etiket,n,kapali)=>{const b=button(metin,git(n));b.setAttribute('aria-label',etiket);b.disabled=kapali;return b;};
@@ -85,8 +90,8 @@ export function mountCart(transfer) {
     return {bas:sayfa[anahtar]*SAYFA,bit:Math.min(toplam,(sayfa[anahtar]+1)*SAYFA),kutu};
   }
   function refresh(){
-    try {entries=readBank();renderProducts();renderCart();}
-    catch {entries=[];renderProducts();renderCart();status('Kayıtlı hesaplar okunamadı.');}
+    try {entries=readBank();renderProducts();renderHazir();renderCart();}
+    catch {entries=[];renderProducts();renderHazir();renderCart();status('Kayıtlı hesaplar okunamadı.');}
   }
   function renderProducts(){
     const host=$('bank-products');host.replaceChildren();
@@ -130,13 +135,85 @@ export function mountCart(transfer) {
     }
     if(kutu)host.append(sayfala('urun',list.length,renderProducts).kutu);
   }
-  const sepetBoyutu=()=>cart.size+excel.length;
+  // Hazır eşya listesi: kıymet tahmindir ve kartta değiştirilebilir; vergiler seçilen tarihe göre canlı hesaplanır.
+  const grup=$('hazir-grup'), hazirArama=$('hazir-ara');
+  hazirArama.oninput=()=>{sayfa.hazir=0;renderHazir();};
+  grup.append(new Option('Bütün gruplar',''),...hazirGruplar.map(g=>new Option(g,g)),new Option('Silinenler','silinen'));
+  $('hazir-not').textContent=HAZIR_KIYMET_NOTU+' Resmî kıymet veya emsal değildir; gerçek kıymeti yaz. GTİP’ler öneridir, eşyaya göre kontrol et.';
+  const kiymetYaz=v=>asTl(BigInt(v)*100n);
+  function renderHazir(){
+    const host=$('hazir-esyalar'), silinen=silinenler();
+    $('hazir-sayi').textContent=(hazirListe.length-silinen.size)+' eşya';
+    grup.lastElementChild.textContent='Silinenler ('+silinen.size+')';
+    if(!$('hazir').open){host.replaceChildren();return;}
+    host.replaceChildren();
+    const copte=grup.value==='silinen';
+    const list=hazirAra(hazirArama.value).filter(x=>silinen.has(x.no)===copte&&(copte||!grup.value||x.grup===grup.value));
+    $('hazir-geri').hidden=!copte||!silinen.size;
+    if(!list.length){host.append(node('p',copte&&!silinen.size?'Silinen hazır eşya yok.':'Bu aramayla eşleşen hazır eşya yok.'+(grup.value?' Grubu “Bütün gruplar” yapıp yeniden dene.':'')));return;}
+    const {bas,bit,kutu}=sayfala('hazir',list.length,renderHazir);
+    if(kutu)host.append(kutu);
+    for(const x of list.slice(bas,bit))host.append(hazirKart(x,copte));
+    if(kutu)host.append(sayfala('hazir',list.length,renderHazir).kutu);
+  }
+  function hazirKart(x,copte){
+    const card=node('article');card.className='catalog-product';card.dataset.hazir=x.no;
+    card.append(node('h4',x.ad),node('p','GTİP '+x.gtip+' · '+x.grup));
+    if(copte){
+      const geri=button('Geri getir',()=>{try{hazirGeriGetir(x.no);renderHazir();status(x.ad+' listeye geri geldi.');}catch(e){status(e.message);}});
+      geri.setAttribute('aria-label',x.ad+' geri getir');card.append(geri);return card;
+    }
+    if(x.kontrol)card.append(node('small','GTİP’i özellikle kontrol et.'));
+    const g=hazirGirdi.get(x.no)??{miktar:'1',kiymet:kiymetYaz(x.kiymet)};
+    const birimli=x.birim!=='adet';
+    const label=node('label','1 '+x.birim+' kıymeti (TL, CIF)'), fiyat=node('input');
+    fiyat.inputMode='decimal';fiyat.value=g.kiymet;fiyat.maxLength=20;fiyat.setAttribute('aria-label',x.ad+' birim kıymeti');label.append(fiyat);
+    const etiket=node('small'), sonuc=node('strong'), dokum=node('small'), actions=node('div');actions.className='catalog-actions';
+    const add=button('Sepete ekle',()=>{
+      try {
+        const n=String(g.miktar).replace(',','.');
+        if(!quantity(n,birimli))throw new Error(birimli?'Miktar pozitif sayı olmalı.':'Adet pozitif tam sayı olmalı.');
+        if(!hazir.has(x.no)&&sepetBoyutu()>=LIMIT)throw new Error('Sepette en fazla '+LIMIT+' kalem olabilir.');
+        const once=hazir.get(x.no), toplam=String(Number((Number(once?.miktar??0)+Number(n)).toFixed(6)));
+        hazirSatir(x,date.value,toplam,g.kiymet);
+        hazir.set(x.no,{miktar:toplam,kiymet:g.kiymet});renderCart();
+        status(x.ad+' sepete eklendi.'+(tahmini(x,g.kiymet)?' Kıymeti tahmindir; gerçek kıymeti biliyorsan karttan yaz.':''));
+      } catch(e){status(e.message);}
+    });
+    add.className='primary';add.setAttribute('aria-label',x.ad+' sepete ekle');
+    const masa=node('a','Hesapla’da tamamla');masa.className='hazir-masa';masa.setAttribute('aria-label',x.ad+' Hesapla’da tamamla');
+    const hesapla=()=>{
+      hazirGirdi.set(x.no,g);
+      etiket.textContent=tahmini(x,g.kiymet)?'Tahmini kıymet':'Kıymeti sen yazdın';
+      const s=hazirHesap(x,date.value,'1',g.kiymet);
+      add.hidden=!s.tamam;masa.hidden=s.tamam||Boolean(s.hatalar.length);
+      masa.href=masaBaglantisi(x,date.value,String(g.miktar),g.kiymet);
+      sonuc.textContent=s.tamam?'Gümrüklenmiş değer: '+money(s.deger):s.hatalar.length?s.hatalar[0].metin:'Eksik: '+s.eksik.map(e=>e.ad).join(', ');
+      dokum.textContent=s.tamam?'1 '+x.birim+' · Vergi: '+money(s.toplam)+' · '+vergiDokumu(s.alanlar):s.hatalar.length?'':'Bu eşyada oran veya tutar seçimi sana kalıyor; eksik vergi sıfır sayılmaz.';
+    };
+    fiyat.oninput=()=>{g.kiymet=fiyat.value;hesapla();};
+    const miktar=v=>{g.miktar=String(v).replace(',','.');hesapla();};
+    const controls=field(g.miktar,x.ad,miktar,miktar,birimli,x.birim);
+    const remove=button('Listeden sil',()=>{
+      if(!window.confirm(x.ad+' hazır eşya listesinden silinsin mi? “Silinenler”den geri getirebilirsin.'))return;
+      try {hazirSil(x.no);hazir.delete(x.no);renderHazir();renderCart();status(x.ad+' listeden silindi. Grup seçiminde “Silinenler”den geri getirebilirsin.');}catch(e){status(e.message);}
+    });
+    remove.setAttribute('aria-label',x.ad+' hazır listeden sil');
+    actions.append(controls.wrap,add,masa,remove);card.append(label,etiket,sonuc,dokum,actions);hesapla();
+    return card;
+  }
+  const tahmini=(x,v)=>{try{return cents(v)===BigInt(x.kiymet)*100n;}catch{return false;}};
+  grup.onchange=()=>{sayfa.hazir=0;renderHazir();};
+  $('hazir').addEventListener('toggle',renderHazir);
+  $('hazir-geri').onclick=()=>{try{hazirGeriGetir();grup.value='';renderHazir();status('Silinen bütün hazır eşyalar geri geldi.');}catch(e){status(e.message);}};
+
+  const sepetBoyutu=()=>cart.size+hazir.size+excel.length;
   function renderTotals(){
     const out=$('bank-totals'), send=$('bank-transfer');
     $('bank-badge').textContent='Sepet: '+sepetBoyutu();
     if(!sepetBoyutu()){send.disabled=true;out.textContent='';return;}
     try {
-      const items=prepareCart(entries,cart,date.value,excel);
+      const items=prepareCart(entries,cart,date.value,[...hazirSatirlari(),...excel]);
       const pending=items.filter(item=>item._bankReview).length;
       const confirmed=items.filter(item=>!item._bankReview);
       const value=confirmed.some(item=>kiymet(item)!==null)?confirmed.reduce((n,item)=>n+(kiymet(item)??0n),0n):null;
@@ -146,12 +223,27 @@ export function mountCart(transfer) {
       send.disabled=false;
     } catch(e){send.disabled=true;out.textContent=e.message;}
   }
+  function hazirSepetSatiri(no){
+    const x=hazirBul(no), h=hazir.get(no), line=node('article');line.className='cart-line';line.dataset.hazir=no;
+    const total=node('small'), dokum=node('small');dokum.dataset.cartTaxPreview='';
+    const update=()=>{
+      const kiymetTuru=tahmini(x,h.kiymet)?'Tahmini CIF: ':'CIF: ';
+      try {const r=hazirSatir(x,date.value,h.miktar,h.kiymet);total.textContent=kiymetTuru+money(kiymet(r))+' · Vergi: '+money(taxes(r))+' · Gümrüklenmiş değer: '+money(cents(r.value));dokum.textContent=vergiDokumu(r);}
+      catch(e){total.textContent=e.message;dokum.textContent='';}
+    };
+    const change=v=>{h.miktar=String(v).replace(',','.');update();renderTotals();};
+    const controls=field(h.miktar,'Sepetteki '+x.ad,change,change,x.birim!=='adet',x.birim);
+    const drop=button('Çıkar',()=>{hazir.delete(no);renderCart();status(x.ad+' sepetten çıkarıldı.');});drop.setAttribute('aria-label',x.ad+' sepetten çıkar');
+    const actions=node('div');actions.className='catalog-actions';actions.append(controls.wrap,drop);
+    line.append(node('strong',x.ad),total,dokum,actions);update();return line;
+  }
   function renderCart(){
     const host=$('bank-cart');host.replaceChildren();
     if(!sepetBoyutu())host.append(node('p','Sepet boş.'));
-    const satirlar=[...cart,...excel.map((row,i)=>[i,row])], {bas,bit,kutu}=sayfala('sepet',satirlar.length,renderCart);
+    const satirlar=[...cart,...[...hazir].map(([no])=>[{no}]),...excel.map((row,i)=>[i,row])], {bas,bit,kutu}=sayfala('sepet',satirlar.length,renderCart);
     if(kutu)host.append(kutu);
     for(const [id,n] of satirlar.slice(bas,bit)){
+      if(typeof id==='object'){host.append(hazirSepetSatiri(id.no));continue;}
       if(typeof id==='number'){
         const line=node('article');line.className='cart-line';
         const drop=button('Çıkar',()=>{excel.splice(id,1);renderCart();status(n.description+' sepetten çıkarıldı.');});
@@ -253,20 +345,21 @@ export function mountCart(transfer) {
   };
 
   search.addEventListener('input',()=>{sayfa.urun=0;renderProducts();});
-  date.addEventListener('input',()=>{dateSource='manual';syncDate();renderProducts();renderCart();});
+  date.addEventListener('input',()=>{dateSource='manual';syncDate();renderProducts();renderHazir();renderCart();});
   for(const event of ['input','change'])eventDate.addEventListener(event,()=>{
-    if(dateSource==='default'){syncDate();renderProducts();renderCart();}
+    if(dateSource==='default'){syncDate();renderProducts();renderHazir();renderCart();}
   });
   $('tax-bank').addEventListener('toggle',()=>{if($('tax-bank').open)refresh();});
   window.addEventListener('storage',refresh);
   $('bank-transfer').onclick=()=>{
     try {
-      const items=prepareCart(readBank(),cart,date.value,excel);
+      const items=prepareCart(readBank(),cart,date.value,[...hazirSatirlari(),...excel]);
+      const tahminli=[...hazir].filter(([no,h])=>tahmini(hazirBul(no),h.kiymet)).length;
       transfer(items);
-      cart.clear();excel=[];renderCart();renderProducts();
+      cart.clear();hazir.clear();excel=[];renderCart();renderProducts();
       const pending=items.filter(i=>i._bankReview);
       const countLabel=pending.every(i=>i._bankReview.date!==i._bankReview.archivedDate)?'farklı tarihli kalem':'kontrol bekleyen kalem';
-      status(items.length+' kalem KEMT varakasına aktarıldı. '+(pending.length?pending.length+' '+countLabel+' için vergiler eşya tablosunda ön hesap olarak gösterilir; yazdırmadan önce doğrula.':'Eşya tablosundan önizleyip yazdırabilirsin.'));
+      status(items.length+' kalem KEMT varakasına aktarıldı. '+(pending.length?pending.length+' '+countLabel+' için vergiler eşya tablosunda ön hesap olarak gösterilir; yazdırmadan önce doğrula.':'Eşya tablosundan önizleyip yazdırabilirsin.')+(tahminli?' '+tahminli+' kalemin kıymeti tahmindir; yazdırmadan önce gerçek kıymetle değiştir.':''));
     } catch(e){status(e.message);}
   };
   refresh();
@@ -276,9 +369,12 @@ export function mountCart(transfer) {
       if(sepetBoyutu()+rows.length>LIMIT)throw new Error('Sepette en fazla '+LIMIT+' kalem olabilir.');
       excel.push(...prepareExcelCartRows(rows));renderCart();
     },
-    snapshot:()=>({entries:[...cart],excel,date:date.value,dateSource,search:search.value}),
+    snapshot:()=>({entries:[...cart],hazir:[...hazir],excel,date:date.value,dateSource,search:search.value}),
     restore(data){
-      cart.clear();excel=[];
+      cart.clear();hazir.clear();excel=[];
+      if(Array.isArray(data?.hazir))for(const pair of data.hazir.slice(0,LIMIT)){
+        if(Array.isArray(pair)&&hazirBul(pair[0])&&typeof pair[1]?.miktar==='string'&&typeof pair[1]?.kiymet==='string')hazir.set(pair[0],{miktar:pair[1].miktar,kiymet:pair[1].kiymet});
+      }
       if(Array.isArray(data?.excel)&&data.excel.length)excel=prepareExcelCartRows(data.excel.slice(0,LIMIT));
       dateSource=['default','archive','manual'].includes(data?.dateSource)?data.dateSource:
         typeof data?.date==='string'?'manual':'default';
@@ -286,7 +382,7 @@ export function mountCart(transfer) {
       syncDate();
       search.value=typeof data?.search==='string'?data.search:'';
       if(Array.isArray(data?.entries)){
-        for(const pair of data.entries.slice(0,Math.min(250,LIMIT-excel.length))){
+        for(const pair of data.entries.slice(0,Math.max(0,Math.min(250,LIMIT-excel.length-hazir.size)))){
           if(Array.isArray(pair)&&typeof pair[0]==='string'&&typeof pair[1]==='string')cart.set(pair[0],pair[1]);
         }
       }

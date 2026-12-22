@@ -1,0 +1,21 @@
+// “Hangisi, neden?” soruları. Gerekçeler 2026 İstatistik Pozisyonlarına Bölünmüş Türk Gümrük Tarife Cetvelinin pozisyon metni ve
+// fasıl notlarına dayanır (data/tarife). Eşya tarifi kısadır; gerçek eşyada sonuç teknik özelliğe göre değişebilir.
+// Satır: esya, dogru, yanlis (4 haneli pozisyonlar), neden, dayanak, varsa kaynaklar.
+export const AYRIM = Object.freeze([
+  { esya: 'Transformatör buşingi: içinden iletken geçen, trafoyu 154 kV hatta bağlayan izoleli geçiş parçası', dogru: '8535', yanlis: '8546', neden: 'Yalnız yalıtmaz; akımı taşır ve trafoyu devreye bağlar. 85.35, 1000 voltu geçen devrelere bağlantı yapan teçhizattır; 85.46 izolatörün kendisidir. Tartışmalı bir eşyadır: ABD gümrüğü 8535.90 demiş, Kanada mahkemesi 2000’de trafo aksamı (85.04) saymıştır.', dayanak: '85.35 ve 85.46 pozisyon metinleri', kaynaklar: [['ABD HQ 967380', 'https://rulings.cbp.gov/ruling/967380'], ['Kanada AP-98-001', 'https://decisions.citt-tcce.gc.ca/citt-tcce/c/en/353110/1/document.do']] },
+  { esya: 'Akıllı saat: telefona kablosuz bağlanır, bildirim ve arama gösterir', dogru: '8517', yanlis: '9102', neden: 'Cetvelde “Akıllı saatler” adıyla kendi satırı vardır: 8517.62.00.90.11.', dayanak: '8517.62.00.90.11 satır metni' },
+  { esya: 'İki tekerlekli çocuk bisikleti', dogru: '8712', yanlis: '9503', neden: '95. fasıl, çocuk bisikletlerini açıkça 87.12’ye gönderir. Üç tekerlekli olsaydı 95.03’e bakılırdı.', dayanak: '95. fasıl, 1(o) notu' },
+  { esya: 'Kamerası sabit takılı, 900 gramlık çekim dronu', dogru: '8806', yanlis: '9503', neden: 'Faydaya yönelik donanımı olan insansız hava taşıtıdır. Yalnız eğlence için tasarlanmış uçan oyuncak olsaydı 95.03’te kalırdı.', dayanak: '88. fasıl, 1 no.lu not; 95. fasıl, 1(p) notu' },
+  { esya: 'Diş eti kanamasına karşı koruyucu etkisi yazan diş macunu', dogru: '3306', yanlis: '3004', neden: '33.03–33.07 müstahzarları, tedavi edici veya koruyucu özelliği olsa bile 30. fasla girmez.', dayanak: '30. fasıl, 1(e) notu' },
+  { esya: 'Eczanede satılan vitaminli gıda takviyesi tableti', dogru: '2106', yanlis: '3004', neden: 'Gıda takviyeleri 30. fasıldan açıkça çıkarılmıştır; satıldığı yer belirleyici değildir.', dayanak: '30. fasıl, 1(a) notu' },
+  { esya: 'Sigarayı bırakmak için nikotin bandı', dogru: '2404', yanlis: '3004', neden: 'Nikotin içeren, sigarayı bırakmaya yardımcı tablet, ciklet ve bantlar 24.04’e gönderilir.', dayanak: '30. fasıl, 1(b) notu' },
+  { esya: 'İlave tıbbi madde içeren kalıp sabun', dogru: '3401', yanlis: '3004', neden: '34.01’deki sabunlar ilave tıbbi madde içerse de ilaç sayılmaz.', dayanak: '30. fasıl, 1(f) notu' },
+  { esya: 'Deriden bisikletçi eldiveni', dogru: '4203', yanlis: '9506', neden: 'Deri eldivenler, spor için olanlar dahil, 42.03’te giyim eşyası aksesuarıdır.', dayanak: '42. fasıl, 4 no.lu not; 4203.21 satırı' },
+  { esya: 'Deri kol saati kayışı', dogru: '9113', yanlis: '4203', neden: '42.03 bilek kayışlarını alır ama saat kayışlarını hariç tutar; saat kayışının kendi pozisyonu vardır.', dayanak: '42. fasıl, 4 no.lu not; 91.13 pozisyon metni' },
+  { esya: 'Elektrikli battaniye', dogru: '6301', yanlis: '8516', neden: 'Elektrikle ısıtması onu 85. fasla taşımaz: 6301.10 satırı “Elektrikli battaniyeler”dir.', dayanak: '6301.10 satır metni' },
+  { esya: 'Beyaz çikolata tablet', dogru: '1704', yanlis: '1806', neden: 'Kakao içermeyen şeker mamulü sayılır; 17.04’te adıyla yazılıdır.', dayanak: '1704.90.30 satır metni' },
+  { esya: 'Kavrulmuş, tuzlu, kabuksuz fındık', dogru: '2008', yanlis: '0802', neden: '08.02 taze veya kurutulmuş meyve içindir. Kavrulunca 20.08’de hazırlanmış meyve olur.', dayanak: '2008.19 altındaki kavrulmuş fındık satırları' },
+  { esya: 'Uyku tulumu', dogru: '9404', yanlis: '6306', neden: 'Kamp eşyası gibi dursa da yatak eşyasıyla birlikte 9404.30’da adıyla yazılıdır.', dayanak: '9404.30 satır metni' },
+  { esya: 'Motosiklet kaskı', dogru: '6506', yanlis: '8714', neden: 'Motosikletin parçası değil, koruyucu başlıktır; cetvelde “Motosiklet ve bisikletçi başlıkları” satırı vardır.', dayanak: '6506.10 altındaki satırlar' },
+  { esya: 'Yüzücü gözlüğü', dogru: '9004', yanlis: '9506', neden: 'Spor için koruyucu gözlükler 95. fasıldan çıkarılıp 90.04’e gönderilmiştir.', dayanak: '95. fasıl, 1(r) notu' },
+]);

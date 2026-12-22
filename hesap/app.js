@@ -370,7 +370,8 @@ try {
 const q = new URLSearchParams(location.search);
 if (q.has('gtip') || q.has('kiymet') || q.has('ad')) {
   const d = rakam(q.get('gtip')).slice(0, 12);
-  Object.assign(girdi, { ...bosGirdi(validDate(q.get('date')) ? q.get('date') : bugun), ad: (q.get('ad') ?? '').slice(0, 300), gtip: d.length >= 4 ? gtipDisplay(d) : '', kiymet: (q.get('kiymet') ?? '').slice(0, 24) }); duzenlenen = -1;
+  Object.assign(girdi, { ...bosGirdi(validDate(q.get('date')) ? q.get('date') : bugun), ad: (q.get('ad') ?? '').slice(0, 300), gtip: d.length >= 4 ? gtipDisplay(d) : '', kiymet: (q.get('kiymet') ?? '').slice(0, 24),
+    ...Object.fromEntries(['miktar', 'birim', 'hacim', 'derece'].filter(k => q.get(k)).map(k => [k, q.get(k).slice(0, 24)])), ...(q.get('giris') === 'birim' ? { giris: 'birim' } : {}) }); duzenlenen = -1;
   history.replaceState(null, '', location.pathname + location.hash);
 }
 modSec(location.hash.slice(1) || mod);
