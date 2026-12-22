@@ -48,6 +48,7 @@ function applyFilter() {
   $('filter-status').textContent=query ? visible+' / '+rows.length+' kalem görünüyor. Belgeye tümü alınır.' : '';
 }
 function invalidate() {
+  clearPrintAction();
   $('document').hidden=true;
   resetSummary();
   status('Kalemler değişti. Yazdırmadan önce önizlemeyi güncelleyin.');
@@ -92,6 +93,7 @@ function archiveValuePreview(row){
   }catch{return '';}
 }
 function editor() {
+  clearPrintAction();
   document.body.toggleAttribute('data-kemt-review',rows.some(row=>row._bankReview));
   const table=tag('table'),head=tag('thead'),body=tag('tbody');
   makeHeader(head,true);
@@ -345,8 +347,53 @@ $('editor').addEventListener('keydown',event=>{
   const input=next?.cells[td.cellIndex]?.querySelector('input');
   if(input){event.preventDefault();input.focus();input.select();}
 });
-$('preview').addEventListener('click',()=>show());
-$('print').addEventListener('click',()=>{if(show({printing:true}))window.print();});
+function clearPrintAction(){
+  $('print-action').hidden=true;
+  $('print-browser-help').hidden=true;
+  $('print-action-open').onclick=null;
+}
+function printAction(message, detail='', rowIndex=null){
+  const box=$('print-action'), action=$('print-action-open');
+  $('print-action-message').textContent=message;
+  $('print-action-detail').textContent=detail;
+  const row=Number.isInteger(rowIndex)?rows[rowIndex]:null;
+  action.hidden=!row;
+  if(row){
+    action.textContent=(rowIndex+1)+'. kalemin hesabını aç';
+    action.onclick=()=>openCalculator(row,rowIndex+1);
+  }else action.onclick=null;
+  box.hidden=false;
+  box.focus();
+}
+function printBlocked(){
+  const reason=$('status').textContent;
+  const match=/^(\d+)\. kalem\b/.exec(reason), rowIndex=match?Number(match[1])-1:null;
+  const row=rows[rowIndex];
+  const basis=documentDirection==='İhracat'?'FOB':'CIF';
+  let next='Kalem ekle veya sepetteki kalemleri belgeye aktar; sonra Yazdır’a tekrar bas.';
+  if(row?._bankReview){
+    const hasBasis=Boolean(row[basis.toLowerCase()]);
+    const basisStep=hasBasis?'':row.directValue&&basis==='CIF'
+      ?'Arşiv tutarını kontrol et; geçerliyse “Doğrulanmış CIF olarak kullan”a bas. '
+      :'Doğrulanmış '+basis+' kıymetini gir. ';
+    next=basisStep+(row._bankReview.kulceBekliyor?'Külçe düşümü bilgisini veya doğrulanmış KDV’yi tamamla. ':'')+
+      'Vergileri kontrol et, tümünü onayla ve Hesapla → Kaydet ve kapat adımlarını tamamla.';
+  }else if(row){
+    next='Hesabı aç, belirtilen bilgiyi düzelt, ardından Hesapla → Kaydet ve kapat. Yazdır’a tekrar bas.';
+  }
+  printAction('PDF yazdırılmadı. '+reason,next,rowIndex);
+}
+$('preview').addEventListener('click',()=>{clearPrintAction();show();});
+$('print').addEventListener('click',()=>{
+  clearPrintAction();
+  if(!show({printing:true})){printBlocked();return;}
+  try {window.print();}
+  catch {
+    printAction('Tarayıcı yazdırmayı başlatamadı.','Tarayıcının menüsünden Yazdır’ı seç veya sayfayı başka bir tarayıcıda aç.');
+    return;
+  }
+  $('print-browser-help').hidden=false;
+});
 for (const id of ['office','event-date','detection-date']) $(id).addEventListener('change',invalidate);
 editor();
 
