@@ -885,3 +885,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Özel matrah kapalıyken düşümsüz hesap varsayılan olarak ön hesap kalır. Matrahı ayrı doğruladığını belirten kullanıcı “Bu KDV tutarını esas al” seçeneğiyle hesaplanan tutarı yeniden yazmadan kullanabilir. Vergilerin tamamı onayı ayrıca korunur.
 - Girdi değiştiğinde matrah seçimi iptal edilir. Tutar ürün havuzuna taşınmaz. Belge notunda KDV tutarının kullanıcı seçimiyle alındığı ve külçe bedelinin düşülmediği yazılır.
+
+### 22.12.2026 · Maviş · Sepette ve eşya tablosunda otomatik vergi ön hesabı
+
+- Sepet kartında ayrı vergi tutarları ve gümrüklenmiş değer görünür. Arşivden aktarılmış kontrol bekleyen kalemlerde güncel tarihli oranlarla bulunabilen tutarlar tablo hücrelerinde ön hesap olarak gösterilir. Eksik oran, onaysız kıymet ve düşümsüz KDV kesinmiş gibi varaka/PDF toplamlarına taşınmaz.
+- Ayrı KDV tiki kaldırıldı. Matrahı ayrıca doğrulayan kullanıcı, alışılmış vergi onayından sonra açıkça “Külçe düşümsüz KDV ile kaydet” düğmesine basabilir. Kullanıcı seçimi notu ve havuz koruması sürer.
