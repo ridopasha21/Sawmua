@@ -55,7 +55,7 @@ export function menseKurali(veri, gtip, tarih, ad) {
   const iv = veri.igv ? menseIgv(veri.igv, veri.gv, d, ulke) : null;
   let igv = null;
   if (iv && iv.oran !== null) {
-    igv = { percent: iv.oran, source: veri.igv.meta.url, authority: veri.igv.meta.karar + ', ' + iv.ek.replace('3351 sayılı Karar ', '') + ' · satır ' + iv.satir + ' · ' + ulke.ad +
+    igv = { percent: iv.oran, source: veri.igv.meta.url, authority: veri.igv.meta.karar + ', ' + iv.ek.replace(/^\d+ sayılı Karar /, '') + ' · satır ' + iv.satir + ' · ' + ulke.ad +
       (iv.digerUlkeler !== null ? ' (Diğer Ülkeler ' + yuzde(iv.digerUlkeler) + ')' : '') };
     for (const n of iv.dipnotlar) if (n.metin) notlar.push('İGV dipnot (' + n.no + '): ' + n.metin);
   }
@@ -169,7 +169,7 @@ export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
   if (mk?.igv && !elleMi('igv')) { vergiler.igv = { rate: mk.igv.percent }; bilgi.igv = { kaynak: 'mense', metin: yuzde(mk.igv.percent), dayanak: mk.igv.authority, url: mk.igv.source }; }
   if (oto && !elleMi('emy')) {
     const gv = kayit.find(r => r.kind === 'GV'), emy = mk?.gv ? mk.emy : gtipTaxes(d, tarih).find(r => r.kind === 'GV')?.emy ?? null;
-    if (emy && Number(emy) > 0) { vergiler.emy = { rate: emy }; bilgi.emy = { kaynak: mk?.gv ? 'mense' : 'oto', metin: yuzde(emy), dayanak: donemBul(tarih).gumruk.META.gv.karar + ', IV sayılı Liste', url: gv?.source }; }
+    if (emy && Number(emy) > 0) { vergiler.emy = { rate: emy }; bilgi.emy = { kaynak: mk?.gv ? 'mense' : 'oto', metin: yuzde(emy), dayanak: (gv?.authority ?? mk?.gv?.authority ?? 'İthalat Rejimi Kararı').split(',')[0] + ', IV sayılı Liste', url: gv?.source }; }
     else {
       const dip = emyDipnotlari(tabloOrani('GV', d, tarih)?.footnotes).diger;
       if (dip.length) bekleyen.emy = 'EMY dipnotla geliyor: ' + dip.map(n => n.metin).join(' ') + ' Tutarı hesaplayıp yaz; uygulanmıyorsa 0 gir.';

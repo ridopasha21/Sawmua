@@ -1,14 +1,14 @@
-"""Tarife çalışma bölümü için resmî TGTC paketinden öğretim verisi üretir.
+"""Tarife çalışma bölümü için resmî 2026 TGTC paketinden öğretim verisi üretir.
 
 Kullanım:
-  python3 scripts/import-tarife-ogretim.py <TGTC.zip> --yil 2027 --karar '… sayılı Cumhurbaşkanı Kararı' \
-      --rg '….12.2026 / … (… Mükerrer)' --yururluk 2027-01-01 --url '<Bakanlık ZIP adresi>'
+  python3 scripts/import-tarife-ogretim.py kaynak/2026/10781-tgtc-2026.zip \
+      --karar 10781 --rg '30.12.2025 / 33123 (1. Mükerrer)' --yururluk 2026-01-01 --url <zip adresi>
 
 Çıktı (üretilmiş, elle düzenlenmez):
   data/tarife/genel.json       Genel Yorum Kuralları, bölüm ve fasıl başlıkları, kaynak bilgisi
   data/tarife/fasil/NN.json    Fasıl başlığı, fasıl notları, pozisyon/alt pozisyon tanımları, ölçü birimleri
 
-Kaynak: İstatistik Pozisyonlarına Bölünmüş TGTC Kararının eki; karar, RG ve yürürlük komutta verilir. Resmen yayımlanan mevzuat,
+Kaynak: 10781 sayılı Cumhurbaşkanı Kararı eki (RG 30.12.2025, 33123 1. Mükerrer). Resmen yayımlanan mevzuat,
 5846 sayılı FSEK m.31 uyarınca serbestçe kullanılabilir. Metinler değiştirilmez; yalnız satır kaydırmaları
 birleştirilir ve nokta dolguları temizlenir. Yıl içi değişiklikler (ör. 11507) bu pakete dahil değildir.
 Gerekli paket: xlrd.
@@ -17,11 +17,10 @@ import argparse, hashlib, json, re, zipfile
 from pathlib import Path
 import xlrd
 
-from tgtc_kod import fasil_deseni, kod_oku
+from tgtc_kod import kod_oku
 
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'tarife'
 LEADER = re.compile(r'[.…·]{3,}.*$')
-CODE = re.compile(r'^(\d{2}\.\d{2}|\d{4}\.\d{2}(?:\.\d{2}){0,3})$')
 DASH = re.compile(r'^(?:-\s*)+')
 
 
@@ -119,8 +118,14 @@ def chapter_codes(z, name):
     return out, units
 
 
-def main(a):
-    zip_path, dosya = a.zip, fasil_deseni(a.yil)
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('zip')
+    # Her yıl değişir; öntanımlı değer yok, yeni cetvele eski dayanak yazılmasın.
+    ap.add_argument('--karar', required=True, type=int); ap.add_argument('--rg', required=True, help='ör. "30.12.2025 / 33123 (1. Mükerrer)"')
+    ap.add_argument('--yururluk', required=True); ap.add_argument('--url', required=True)
+    ap.add_argument('--not', dest='aciklama', default='Yıl içi değişiklikler dahil değildir.')
+    a = ap.parse_args(); zip_path = a.zip
     sha = hashlib.sha256(Path(zip_path).read_bytes()).hexdigest()
     with zipfile.ZipFile(zip_path) as z:
         names = z.namelist()
@@ -133,7 +138,7 @@ def main(a):
             for f in b['fasillar']:
                 no = f['no']
                 note_file = next((n for n in names if re.search(rf'FASIL NOTLARI/Fasıl {int(no)}\.xls$', n)), None)
-                code_file = next((n for n in names if (m := dosya.fullmatch(n)) and m[1] == no), None)
+                code_file = next((n for n in names if re.search(rf'/{no} fasıl \d{{4}}\.xls$', n)), None)
                 if not code_file:
                     continue
                 title, notes, bnotes = chapter_notes(z, note_file) if note_file else (f['baslik'], [], [])
@@ -143,9 +148,9 @@ def main(a):
                     {'fasil': no, 'bolum': b['bolum'], 'baslik': title or f['baslik'], 'notlar': notes,
                      'tanimlar': desc, 'birimler': units}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
                 f['dosya'] = True; count += 1
-    genel = {'kaynak': {'karar': a.karar, 'rg': a.rg,
+    genel = {'kaynak': {'karar': f'{a.karar} sayılı Cumhurbaşkanı Kararı', 'rg': a.rg,
                         'yururluk': a.yururluk, 'url': a.url,
-                        'sha256': sha, 'not': a.notu},
+                        'sha256': sha, 'not': a.aciklama},
              'genelKurallar': rules, 'bolumler': bolumler}
     (OUT / 'genel.json').write_text(json.dumps(genel, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     size = sum(p.stat().st_size for p in OUT.rglob('*.json'))
@@ -153,8 +158,4 @@ def main(a):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser()
-    ap.add_argument('zip'); ap.add_argument('--yil', type=int, required=True)
-    for ad in ('karar', 'rg', 'yururluk', 'url'): ap.add_argument('--' + ad, required=True)
-    ap.add_argument('--not', dest='notu', default='Yıl içi değişiklikler dahil değildir.')
-    main(ap.parse_args())
+    main()

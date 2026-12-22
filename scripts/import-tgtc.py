@@ -1,18 +1,19 @@
-"""Generate the tariff index from the Ministry's TGTC ZIP.
-Usage: python scripts/import-tgtc.py 2027-TGTC.zip --yil 2027 (requires xlrd).
+"""Generate the *original* (as first published) tariff index from the Ministry's TGTC ZIP (any year).
+Usage: python scripts/import-tgtc.py YYYY-TGTC.zip (requires xlrd).
 Only code/description pairs are indexed, not the rate column.
 """
-import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from zipfile import ZipFile
 
 import xlrd
 
-from tgtc_kod import fasil_deseni, kod_oku
+from tgtc_kod import kod_oku
 
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'tgtc'
+FILENAME = re.compile(r'^(?:.*/)?(\d{2}) fasıl \d{4}\.xls$')
 DASHES = re.compile(r'^(?:-\s*)+')
 
 def compact(value):
@@ -48,18 +49,19 @@ def extract(sheet, chapter):
     return {row[0]: [row[0], row[1].rstrip(' :'), ' › '.join(p[1].rstrip(' :') for p in parents[-2:])]
             for row, parents in entries if len(row[0]) == 12}
 
-def main(path, yil):
-    dosya = fasil_deseni(yil)
+def main(path):
     indexes = {}
     chapters = set()
     with ZipFile(path) as archive:
         for name in archive.namelist():
-            match = dosya.fullmatch(name)
+            match = FILENAME.fullmatch(name)
             if not match:
                 continue
             chapter = match[1]
             if chapter == "77":  # reserved in the nomenclature
                 continue
+            if int(chapter) in chapters:
+                raise ValueError(f'Duplicate chapter: {name}')
             sheet = xlrd.open_workbook(file_contents=archive.read(name)).sheet_by_index(0)
             rows = extract(sheet, chapter)
             if not rows:
@@ -68,7 +70,6 @@ def main(path, yil):
             chapters.add(int(chapter))
     if chapters != set(range(1, 98)) - {77} | {99}:
         raise ValueError(f'Unexpected chapter set: {sorted(chapters)}')
-    assert indexes['8']['851632000019'][1] == 'Diğerleri'
     OUT.mkdir(exist_ok=True)
     for initial, entries in indexes.items():
         (OUT / (initial + '.json')).write_text(
@@ -76,7 +77,4 @@ def main(path, yil):
     print(sum(len(i) for i in indexes.values()), 'GTİP')
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser()
-    ap.add_argument('zip'); ap.add_argument('--yil', type=int, required=True)
-    a = ap.parse_args()
-    main(a.zip, a.yil)
+    main(sys.argv[1])

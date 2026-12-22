@@ -9,6 +9,3 @@ test('TGTC kodu: Bakanlığın farklı yazdığı hücreler okunur, okunamayan k
     ['846229000000', '846229000000', '010513', '8516', '110100', '', '', '']);
   assert.equal(py("try:\n    kod_oku('8462.29.0'); r='geçti'\nexcept ValueError: r='durdu'\nprint(json.dumps(r))"), 'durdu');
 });
-test('TGTC paketi: klasördeki yıl istenen yıl olmalı; dosya adındaki yıl farklı olabilir', () => {
-  assert.deepEqual(py("d=fasil_deseni(2027)\nprint(json.dumps([bool(d.fullmatch(x)) for x in ['2027 TGTC/2027 TGTC/85 fasıl 2027.xls','2027 TGTC/02 fasıl 2022.xls','2026 TGTC/2026 TGTC/85 fasıl 2027.xls','2027 TGTC/2027 FASIL NOTLARI/Fasıl 1.xls']]))"), [true, true, false, false]);
-});

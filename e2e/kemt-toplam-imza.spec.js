@@ -1,4 +1,4 @@
-import {expect,test} from '@playwright/test';
+import {expect,test} from './ortak.js';
 
 async function calculate(page,label,withCif){
   await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();

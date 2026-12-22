@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './ortak.js';
 
 async function ac(page) {
   await page.goto('/kemt/');

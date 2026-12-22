@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 const alan = (page, n) => page.locator(`#kalem [name=${n}]`);
 async function airwrap(page) {

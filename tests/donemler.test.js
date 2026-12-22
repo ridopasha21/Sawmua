@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DONEMLER } from '../data/donemler.js';
+import { DONEMLER as GUMRUK } from '../data/gumruk-donemleri.js';
 import { donemBul } from '../modules/donem.js';
 
 const kok = new URL('..', import.meta.url).pathname;
@@ -20,6 +21,8 @@ test('dönemler sıralı ve bitişik; her tabloda kendi yılının aralığı va
       assert.equal(JSON.parse(readFileSync(join(kok, 'data', d[alan]))).meta.sha256, d.gumruk.META[m].sha256, d.yil + ' ' + alan);
   });
 });
+
+test('GV/İGV dosyası olan her yılın dönem kaydı da açılmıştır', () => assert.deepEqual(DONEMLER.map(d => d.gumruk), [...GUMRUK]));
 
 test('dönem seçimi: tarih yoksa en yeni, ilk dönemden önceyse ilk dönem', () => {
   assert.equal(donemBul(), DONEMLER.at(-1));
@@ -40,16 +43,16 @@ test('yeni yıl eklenince eski yılın tarihli işlemi kendi oranıyla hesaplan�
   // Uydurma yeni yıl: 8516.29.99.00.12 GV 9, KDV genel oranı aynı; 8516.32.00.00.19 cetvelden kalkmış.
   const kod = '851629990012', kalkan = '8516:', yilla = s => s.replaceAll(/"(baslangic|bitis)": ?"\d{4}(-\d\d-\d\d)"/g, (_, a) => `"${a}":"${yeni}-${a === 'bitis' ? '12-31' : '01-01'}"`);
   writeFileSync(yol(`gumruk-${yeni}.js`), yilla(readFileSync(yol(`gumruk-${son}.js`), 'utf8')).replace(new RegExp(kod + '\\|[^|]+\\|'), kod + '|9|'));
+  degis('gumruk-donemleri.js', s => s.replace('\nexport', `import * as y${yeni} from './gumruk-${yeni}.js';\n\nexport`).replace(']);', `, y${yeni}]);`));   // import-gv-igv.py’nin yazdığı
   for (const f of ['gumruk/ulkeler.json', 'gumruk/igv-ulkeler.json']) degis(f, yilla);
   degis('ithalat-otv-kdv.js', s => s.replace(/checkedThrough: '\d{4}/, `checkedThrough: '${yeni}`));
   degis('tgtc-kodlari.js', s => s.replace(new RegExp('(\\|' + kalkan + '[^|]*?),32000019'), '$1'));
   degis('tgtc-degisiklik.js', () => 'export const TGTC_DEGISIKLIK = {"karar":"","rg":"","yururluk":"","url":"","kaldirilan":{},"eklenen":[]};\n');
   degis('donemler.js', s => s.replace('\nexport const DONEMLER', `
-import * as gumruk${yeni} from './gumruk-${yeni}.js';
 import { TGTC_KODLARI as kodlar${yeni} } from './tgtc-kodlari.js';
 import { TGTC_DEGISIKLIK as degisiklik${yeni} } from './tgtc-degisiklik.js';
 import * as otvKdv${yeni} from './ithalat-otv-kdv.js?v=kulce-kdv';
-export const DONEMLER`).replace(/\]\);\s*$/, `  { yil: ${yeni}, baslangic: '${yeni}-01-01', bitis: '${yeni}-12-31', gumruk: gumruk${yeni}, kodlar: kodlar${yeni}, degisiklik: degisiklik${yeni}, otvKdv: otvKdv${yeni}, ulkeler: 'gumruk/ulkeler.json', igvUlkeler: 'gumruk/igv-ulkeler.json' },\n]);\n`));
+export const DONEMLER`).replace(/\]\);\s*$/, `  { yil: ${yeni}, baslangic: '${yeni}-01-01', bitis: '${yeni}-12-31', gumruk: gumruk(${yeni}), kodlar: kodlar${yeni}, degisiklik: degisiklik${yeni}, otvKdv: otvKdv${yeni}, ulkeler: 'gumruk/ulkeler.json', igvUlkeler: 'gumruk/igv-ulkeler.json' },\n]);\n`));
 
   const al = m => import(pathToFileURL(join(dizin, m)));
   const { gtipTaxes } = await al('modules/gtip-tax.js'), { kapsamUyarisi } = await al('modules/veri-kapsami.js');

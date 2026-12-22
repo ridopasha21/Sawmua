@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Ana sayfa Gündemi: resmî kaynak, tarih ve muayene kontrolü; araştırma bağlantısı yok', async ({page}) => {
   await page.clock.setFixedTime(new Date('2026-12-21T18:00:00+03:00'));

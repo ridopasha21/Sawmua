@@ -1,4 +1,4 @@
-import {expect,test} from '@playwright/test';
+import {expect,test} from './ortak.js';
 
 test('KEMT: birim kıymet × miktar kıymeti verir; hazır ibare nota eklenir ve çıktıda görünür',async({page})=>{
   await page.goto('/kemt/');

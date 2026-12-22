@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Araştırma: tarife ağacı cetvel sırasıyla, seçili kodun yolu vurgulu; bölüm ve fasıl gezintisi', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });

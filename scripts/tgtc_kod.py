@@ -17,9 +17,3 @@ def kod_oku(hucre):
     if KODA_BENZER.fullmatch(str(hucre).strip()):
         raise ValueError(f'Kod okunamadı: {str(hucre)!r}')
     return ''
-
-
-def fasil_deseni(yil):
-    """“<yıl> TGTC/…/NN fasıl YYYY.xls”. Dosya adındaki yıl fasılın son değiştiği yıldır (2026 paketinde 2022 de var);
-    paketin yılı klasör adından denetlenir."""
-    return re.compile(rf'(?:[^/]*\b{int(yil)}\b[^/]*/)(?:[^/]+/)*(\d{{2}}) fasıl \d{{4}}\.xls')

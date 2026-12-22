@@ -1,9 +1,12 @@
-// 3350/3351 konsolide tablolarından üretilmiş “Diğer Ülkeler” oranları (data/donemler.js; tarihin dönemindeki tablo).
+// 3350/3351 konsolide tablolarından üretilmiş “Diğer Ülkeler” oranları (yıl başına bir dosya: data/gumruk-YYYY.js).
+// Oran, vergiye esas tarihi kapsayan yılın dosyasından gelir; bir yılın oranı başka yıla taşınmaz.
 // Elle doğrulanmış kayıtlar (data/rates.js) her zaman önceliklidir; bu tablo yalnız onlarda olmayan GTİP'ler için kullanılır.
 // Bilinmeyen oran sıfır sayılmaz: tabloda olmayan veya sayı olmayan (bileşik/maktu) GV için kayıt dönmez.
 // İGV: 3351 eklerinde yer almayan eşyaya İGV uygulanmaz; bu durum ayrı bir “uygulanmaz” kaydıyla gösterilir
-// (yalnız GTİP'in GV kaydı varsa, yani o dönemin rejiminde geçerli bir kod olduğu bilindiğinde).
-import { donemBul, SON_DONEM } from './donem.js';
+// (yalnız GTİP'in GV kaydı varsa, yani o tarihin rejiminde geçerli bir kod olduğu bilindiğinde).
+import { DONEMLER as KAYITLAR } from '../data/donemler.js';
+
+const DONEMLER = KAYITLAR.map(d => d.gumruk);
 
 export const DIGER_ULKELER = 'Diğer Ülkeler';
 const parsed = new Map();
@@ -17,13 +20,15 @@ function parse(packed) {
   return map;
 }
 function tables(donem) {
-  if (!parsed.has(donem)) parsed.set(donem, { GV: parse(donem.gumruk.GV), 'İGV': parse(donem.gumruk.IGV) });
+  if (!parsed.has(donem)) parsed.set(donem, { GV: parse(donem.GV), 'İGV': parse(donem.IGV) });
   return parsed.get(donem);
 }
+const metaOf = (donem, kind) => kind === 'GV' ? donem.META.gv : donem.META.igv;
 
 const digits = gtip => String(gtip ?? '').replace(/\D/g, '');
 const dotted = d => d.slice(0, 4) + '.' + d.slice(4).match(/../g).join('.');
-const inWindow = (m, date) => date >= m.baslangic && date <= m.bitis;
+// Tarihi kapsayan dönem; pencereler çakışırsa yeni karar geçerlidir. Kapsayan dönem yoksa undefined.
+const donemBul = (donemler, kind, date) => donemler.findLast(x => date >= metaOf(x, kind).baslangic && date <= metaOf(x, kind).bitis);
 
 // Koşulsuz oran dipnotu: “Gümrük vergisi % 0 uygulanır.”, “Geçici bir süre için %0 uygulanır.” gibi.
 // Ülke, kullanım veya ithalatçı koşulu taşıyan dipnotlar (“… için”, “… kaydıyla”) bu kalıba uymaz ve oranı değiştirmez.
@@ -43,8 +48,7 @@ export function emyDipnotlari(notes) {
   return { diger: hepsi.filter(n => DU_EMY.test(n.metin)), ulkeye: hepsi.filter(n => !DU_EMY.test(n.metin)) };
 }
 
-function record(kind, d, row, META) {
-  const m = kind === 'GV' ? META.gv : META.igv;
+function record(m, kind, d, row) {
   const src = m.kaynaklar[row.kaynak];
   const notes = row.dipnot.map(n => ({ no: n, metin: (m.dipnotlar[row.kaynak]?.[n] ?? '').replace(/^[:\s]+/, '') }));
   const dip = kind === 'GV' ? kosulsuzDipnotOrani(notes) : null;
@@ -62,15 +66,16 @@ function record(kind, d, row, META) {
 }
 
 // Tablodan oran. Dönüş: kayıt, ya da null (kayıt yok / pencere dışı / 12 hane değil).
-export function tabloOrani(kind, gtip, date) {
+export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
   const d = digits(gtip);
   if (d.length !== 12 || !['GV', 'İGV'].includes(kind)) return null;
-  const donem = donemBul(date), { META } = donem.gumruk, t = tables(donem);
-  const meta = kind === 'GV' ? META.gv : META.igv;
-  if (!inWindow(meta, date)) return null;
-  const row = t[kind].get(d);
-  if (row) return record(kind, d, row, META);
-  if (kind === 'İGV' && t.GV.has(d) && inWindow(META.gv, date)) {
+  const donem = donemBul(donemler, kind, date);
+  if (!donem) return null;
+  const meta = metaOf(donem, kind);
+  const row = tables(donem)[kind].get(d);
+  if (row) return record(meta, kind, d, row);
+  const gvDonem = kind === 'İGV' ? donemBul(donemler, 'GV', date) : null;
+  if (gvDonem && tables(gvDonem).GV.has(d)) {
     return Object.freeze({
       kind, gtip: dotted(d), percent: '0', source: meta.url, column: DIGER_ULKELER, notApplicable: true,
       authority: meta.karar + ' eklerinde (Ek-1, Ek-2, Ek-3) yer almıyor; İGV uygulanmaz',
@@ -81,4 +86,5 @@ export function tabloOrani(kind, gtip, date) {
   return null;
 }
 
-export const tabloKapsami = () => ({ GV: tables(SON_DONEM).GV.size, 'İGV': tables(SON_DONEM)['İGV'].size, meta: SON_DONEM.gumruk.META });
+// En yeni dönemin kapsamı
+export const tabloKapsami = () => { const son = DONEMLER.at(-1), t = tables(son); return { GV: t.GV.size, 'İGV': t['İGV'].size, meta: son.META }; };

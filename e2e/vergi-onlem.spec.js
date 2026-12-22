@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('GTİP araştırması: dört verginin altında diğer yükümlülükler ve ticaret politikası önlemleri', async ({ page }) => {
   await page.goto('/gtip/');
