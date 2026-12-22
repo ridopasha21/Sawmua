@@ -17,3 +17,12 @@ test('Bir kayıt yanlış tarihli veya silinmişse sepetten kısmi aktarım olma
   assert.throws(()=>prepareCart([a],cart,'2026-12-15'),/seçin/);
   assert.throws(()=>prepareCart([a],new Map(),'2026-12-15'),/Sepet boş/);
 });
+
+test('Excel kalemi sabit miktarla aktarılır; yalnız açık CIF ve tam vergi dökümü varsa değer türetilir',async()=>{
+  const {prepareExcelCartRows}=await import('../kemt/cart.js');
+  const input={description:'Excel ürünü',quantity:'1,5',unit:'kg',cif:'1000',gv:'100',igv:'0',otvTotal:'0',kdv:'220',trt:'0',culture:'0'};
+  const excel=prepareExcelCartRows([input,{...input,culture:''},{...input,cif:'',fob:'1000'}]);
+  assert.deepEqual(excel.map(x=>x.value),['1.320,00',undefined,undefined]);
+  assert.equal(prepareCart([],new Map(),'2026-12-15',excel)[0].quantity,'1,5');
+  assert.throws(()=>prepareExcelCartRows([{...input,tax:'99'}]),/uyuşmuyor/);
+});

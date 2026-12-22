@@ -7,6 +7,8 @@ import { birimCarpimi } from '../kemt/birim.js';
 const KEY='saw-gumruk-tax-recipes-v1', LIMIT=250;
 const applicable=[['GV','gv'],['İGV','igv'],['ÖTV','otvTotal'],['KDV','kdv']];
 const text=v=>String(v??'').trim();
+// Eski kayıtlar CIF olduğunu ispatlamaz; birimli akışın mevcut CIF davranışı saklıdır.
+const cifKaydi=r=>r?.valueBasis==='CIF'||birimliMi(r);
 // Birimli kayıt (gram, kg vb.): ondalık miktar, kıymet = miktar × birim kıymet (CIF). Adet kayıtlarından ayrı tutulur.
 export const birimliMi=r=>Boolean(r&&!r.otv&&r.unit&&r.unit!=='adet');
 const ondalikMiktar=v=>{const s=text(v).replace(',','.');if(!/^\d{1,12}(?:\.\d{1,6})?$/.test(s)||Number(s)<=0)throw new Error('Miktar pozitif sayı olmalı.');return s.replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');};
@@ -124,6 +126,7 @@ export function fromKemt(name, row, request, result) {
     return [key,{rate,source:line.rule?.source||'Kullanıcı girişi',since:line.rule?.start||''}];
   }));
   const recipe={id:crypto.randomUUID(),name:label,gtip,date:request.taxDate,unitValue:asTl(total/qty),rates};
+  if(result.complete&&cents(result.fields.cif)!==null)recipe.valueBasis='CIF';
   if(ozelYol){recipe.unit=unit;recipe.otv=ozelOtvKaydi(ozelYol,request,otvLine,qty);}
   const check=makeItem(recipe,String(qty),recipe.date);
   const differs=applicable.filter(([,key])=>check[key]!==result.fields[key]);
@@ -139,7 +142,14 @@ export function autoPool(name, row, request, result, storage=localStorage) {
   catch(e){return {saved:false,message:'Havuza eklenmedi: '+e.message};}
   try {
     const twin=readBank(storage).find(r=>r.name.toLocaleLowerCase('tr-TR')===recipe.name.toLocaleLowerCase('tr-TR')&&r.date===recipe.date);
-    if(twin)return {saved:false,message:twin.unitValue===recipe.unitValue&&sameRates(recipe,twin)
+    const same=twin&&twin.gtip===recipe.gtip&&(twin.unit??'adet')===(recipe.unit??'adet')&&twin.unitValue===recipe.unitValue&&sameRates(recipe,twin)&&
+      JSON.stringify(twin.otv??null)===JSON.stringify(recipe.otv??null)&&JSON.stringify(twin.kulce??null)===JSON.stringify(recipe.kulce??null);
+    if(same&&recipe.valueBasis==='CIF'&&!cifKaydi(twin)){
+      // Aynı ürün ve vergi tarifinin yeniden hesaplanıp CIF olarak kaydedilmesi eski kaydı tamamlar.
+      storage.setItem(KEY,JSON.stringify(readBank(storage).map(r=>r.id===twin.id?{...r,valueBasis:'CIF'}:r)));
+      return {saved:true,recipe:{...twin,valueBasis:'CIF'},message:'“'+recipe.name+'” havuz kaydında CIF olarak güncellendi.'};
+    }
+    if(twin)return {saved:false,message:same&&cifKaydi(twin)===cifKaydi(recipe)
       ?'“'+recipe.name+'” bu tarihle havuzda zaten var.'
       :'Havuzda aynı ad ve tarihli farklı bir kayıt var; eskisi korundu. Değiştirmek için eski kaydı silip kalemi yeniden kaydet.'};
     storeRecipe(recipe,storage);
@@ -169,9 +179,10 @@ export function recipeFill(recipe, {quantity='', taxDate=''}={}) {
   const date=validDate(taxDate)?taxDate:recipe.date;
   const sameDate=date===recipe.date;
   const rates=sameDate?Object.fromEntries(applicable.map(([,key])=>[key,text(recipe.rates?.[key]?.rate)])):null;
-  return {gtip:recipe.gtip,unit:recipe.unit||'adet',quantity:qty,otv:recipe.otv??null,birimli,unitValue:plainTl(unit),directValue:birimli?'':plainTl(unit*BigInt(qty)),taxDate:date,rates,
+  const cif=!birimli&&sameDate&&cifKaydi(recipe)?plainTl(unit*BigInt(qty)):'';
+  return {gtip:recipe.gtip,unit:recipe.unit||'adet',quantity:qty,otv:recipe.otv??null,birimli,unitValue:plainTl(unit),cif,directValue:birimli||cif?'':plainTl(unit*BigInt(qty)),taxDate:date,rates,
     note:sameDate
-      ?'Havuzdan dolduruldu: “'+recipe.name+'” ('+trDate(recipe.date)+').'+(recipe.otv?' Özel ÖTV ölçüleri (adet, gram, litre, perakende fiyat) miktara göre yeniden girilmeli; sepetten eklemek bunu kendiliğinden yapar.':'')+' TRT bandrolü ve kültür kesintisini ayrıca belirt, sonra Hesapla’ya bas.'
+      ?'Havuzdan dolduruldu: “'+recipe.name+'” ('+trDate(recipe.date)+').'+(recipe.otv?' Özel ÖTV ölçüleri (adet, gram, litre, perakende fiyat) miktara göre yeniden girilmeli; sepetten eklemek bunu kendiliğinden yapar.':'')+' Otomatik gelmeyen bandrol veya kültür kesintisi varsa ayrıca belirt, sonra Hesapla’ya bas.'
       :'Havuz kaydı '+trDate(recipe.date)+' tarihli. Oranlar '+trDate(date)+' için doldurulmadı: doğrulanmış kayıt varsa otomatik gelir, yoksa elle gir.'};
 }
 export function readBank(storage=localStorage) {
@@ -204,7 +215,7 @@ export function makeItem(recipe, quantity, date) {
     return [key,{rate}];
   }));
   const birimPlain=(value/100n)+'.'+String(value%100n).padStart(2,'0');
-  const request={...(birimli?{cif:birimCarpimi(qty,birimPlain),unitValue:recipe.unitValue,...(recipe.kulce?{taxDate:date,kulceGram:String(qty),kulceMilyem:recipe.kulce.milyem,kulceFiyat:recipe.kulce.fiyat}:{})}:{directValue:asTl(value*qty).replaceAll('.','').replace(',','.')}),standardImport:true,complete:true,taxes,
+  const request={...(birimli?{cif:birimCarpimi(qty,birimPlain),unitValue:recipe.unitValue,...(recipe.kulce?{taxDate:date,kulceGram:String(qty),kulceMilyem:recipe.kulce.milyem,kulceFiyat:recipe.kulce.fiyat}:{})}:cifKaydi(recipe)?{cif:plainTl(value*qty),unitValue:recipe.unitValue}:{directValue:plainTl(value*qty)}),standardImport:true,complete:true,taxes,
     ...(recipe.otv?{taxDate:date,...ozelOtvIstegi(recipe.otv,qty)}:{})};
   const result=calculateItem(row,request,'İthalat');
   return {...row,...result.fields,_savedCalc:request,_calcDirection:'İthalat',_bankDate:date};
@@ -240,7 +251,9 @@ function backupRecipe(raw){
       throw new Error('Külçe düşümü bilgisi geçersiz.');
     kulce={milyem:String(k.milyem),fiyat:String(k.fiyat)};
   }
-  return {name,gtip,date,unitValue:asTl(value),rates,...(otv?{unit,otv}:unit?{unit}:{}),...(kulce?{kulce}:{})};
+  const basis=text(raw.valueBasis);
+  if(basis&&basis!=='CIF')throw new Error('Birim kıymet türü geçersiz.');
+  return {name,gtip,date,unitValue:asTl(value),rates,...(basis?{valueBasis:basis}:{}),...(otv?{unit,otv}:unit?{unit}:{}),...(kulce?{kulce}:{})};
 }
 function yedekOtv(o){
   if(typeof o!=='object'||!['sigara','ozel'].includes(o.yol)||!['adet','gram','litre','saf-litre','litre-derece'].includes(o.birim))throw new Error('Özel ÖTV kaydı geçersiz.');
@@ -273,7 +286,7 @@ export function importBackup(raw,storage=localStorage){
   const seen=new Map(current.map(r=>[backupKey(r),r]));
   const fresh=[], conflicts=[];
   // Aynı ad ve tarihte farklı kıymet veya oran: mevcut kayıt korunur, çakışma adıyla bildirilir (birleştirmede sessizce seçilmez).
-  const icerik=r=>JSON.stringify([r.gtip,r.unitValue,r.unit??'adet',Object.fromEntries(applicable.map(([,k])=>[k,r.rates?.[k]?.rate??''])),r.otv??null,r.kulce??null]);
+  const icerik=r=>JSON.stringify([r.gtip,r.unitValue,r.unit??'adet',cifKaydi(r),Object.fromEntries(applicable.map(([,k])=>[k,r.rates?.[k]?.rate??''])),r.otv??null,r.kulce??null]);
   for(const recipe of imported){
     const key=backupKey(recipe), eski=seen.get(key);
     if(eski){if(icerik(eski)!==icerik(recipe))conflicts.push(recipe.name+' ('+recipe.date.split('-').reverse().join('.')+')');continue;}
@@ -290,7 +303,7 @@ const SUTUNLAR=[['name','Ürün adı'],['gtip','GTİP'],['date','Hesap tarihi'],
   ['otv.yol','Özel ÖTV yolu'],['otv.oran','Özel ÖTV nispi oran (%)'],['otv.asgari','Asgari maktu (TL)'],['otv.birim','Asgari maktu birimi'],['otv.maktu','Maktu (TL)'],
   ['otv.olcu','Ölçü (bir birim eşyada adet veya gram)'],['otv.litre','Litre (bir birim eşyada)'],['otv.derece','Alkol derecesi'],['otv.maktuBirim','Maktu vergi birimi (bir birim eşyada)'],
   ['otv.psf','Perakende satış fiyatı (bir birim eşyada, TL)'],['otv.kaynak','Özel ÖTV kaynağı'],['otv.yururluk','Özel ÖTV yürürlüğü'],
-  ['kulce.milyem','Külçe düşümü milyem'],['kulce.fiyat','Külçe gram fiyatı (TL)']];
+  ['kulce.milyem','Külçe düşümü milyem'],['kulce.fiyat','Külçe gram fiyatı (TL)'],['valueBasis','Birim kıymet türü']];
 const al=(o,yol)=>yol.split('.').reduce((x,k)=>x?.[k],o);
 export function exportRows(storage=localStorage){
   const entries=validateBackupEntries(readBank(storage));

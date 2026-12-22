@@ -23,7 +23,7 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
     }
   }
 
-  await test.step('GTİP önerisini seç; koşullu hesap kaydedilemesin', async () => {
+  await test.step('GTİP önerisini seç; uygulanmayan bandrol ve kültür kesintisi otomatik sıfır', async () => {
     await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
     await field('description').fill(item);
     await field('taxDate').fill(taxDate);
@@ -36,20 +36,12 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
     await expectRates();
 
     await expect(save).toBeDisabled();
-    await calculate.click();
-    await expect(dialog.locator('#calc-preview')).toContainText('Koşullu');
-    await expect(save).toBeDisabled();
-    // 8516.32 TRT bandrol listesinde yok: TRT 0 kendiliğinden yazılır; kültür kesintisi kullanıcıya bırakılır.
     await expect(field('trt-amount')).toHaveValue('0');
-    await expect(field('culture-amount')).toHaveValue('');
+    await expect(field('culture-amount')).toHaveValue('0');
   });
 
   async function confirmOptionalTaxesAndExpectTotal(total) {
-    // Yalnız bu kurgusal kalemde bandrol ve kültür kesintisi uygulanmıyor.
-    const trt = dialog.locator('#calc-taxes tr').filter({ hasText: 'TRT bandrolü' }).getByRole('button', { name: /uygulanmıyor/ });
-    if (await trt.isEnabled()) await trt.click();
-    await dialog.locator('#calc-taxes tr').filter({ hasText: 'Kültür kesintisi' })
-      .getByRole('button', { name: /uygulanmıyor/ }).click();
+    await expect(field('culture-amount')).toHaveValue('0');
     await calculate.click();
     await expect(dialog.locator('#calc-preview')).toContainText(total + ' TL');
     await expect(dialog.locator('#calc-preview')).not.toContainText('Koşullu');

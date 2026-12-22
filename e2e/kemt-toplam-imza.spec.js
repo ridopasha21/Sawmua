@@ -68,7 +68,7 @@ test('Çıktıda boş vergi tire, girilen sıfır sıfır; kişi bilgileri kayde
   await page.locator('#append').click();
   await expect(page.locator('#summary dt').filter({hasText:'Hesaplanan vergiler'}).locator('+ dd')).toHaveText('100,00 TL');
   await expect(page.locator('#lines thead').getByRole('columnheader',{name:'Hesaplanan vergiler',exact:true})).toBeVisible();
-  await expect(page.locator('#lines tbody tr').first().locator('td').nth(9)).toHaveText('0,00');
+  await expect(page.locator('#lines tbody tr').first().locator('td[data-column=igv]')).toHaveText('0,00');
   await expect(page.locator('#tax-summary dt').filter({hasText:'TRT bandrolü'}).locator('+ dd')).toHaveText('-');
   await expect(page.locator('#document')).not.toContainText(/koşullu|kısmi|kalem eksik/i);
   await expect(page.locator('#case-people')).toHaveAttribute('open','');
@@ -123,10 +123,9 @@ test('GTİP ve kıymet girilince vergiler kendiliğinden hesaplanır; TRT listed
   await dialog.locator('#calc-trt-guide').getByRole('button',{name:'Televizyon %16'}).click();
   await expect(field('trt-rate')).toHaveValue('16');
   await expect(dialog.locator('#standard-import')).toBeChecked();
-  // Hesapla’ya basmadan sonuç görünür; kültür kesintisi belirtilene kadar kaydedilemez
+  // Bu televizyon kodu kültür kesintisi listesindeki iki 8528 kodundan biri değildir.
+  await expect(field('culture-amount')).toHaveValue('0');
   await expect(dialog.locator('#calc-results')).toBeVisible();
-  await expect(dialog.locator('#calc-preview')).toContainText('Koşullu');
-  await dialog.locator('#calc-taxes tr').filter({hasText:'Kültür kesintisi'}).getByRole('button',{name:/uygulanmıyor/}).click();
   await expect(dialog.locator('#calc-preview')).not.toContainText('Koşullu');
   await expect(dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true})).toBeEnabled();
 });
@@ -195,4 +194,24 @@ test('KEMT: gümrük birimi yalnız başlıkta, tahakkuk yazısı muayene memuru
     expect(Math.abs(tahakkuk.x-memur.x)).toBeLessThan(1);
     expect(memur.x).toBeGreaterThan(alan.x+alan.width/2);
   }
+});
+
+test('Kültür kesintisinde otomatik sıfır yalnız kapsam dışı koda gelir; tarih ve manuel tutar korunur',async({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const dialog=page.locator('#row-dialog'), field=name=>dialog.locator('[name="'+name+'"]');
+  await field('taxDate').fill('2026-12-18');
+  await field('gtip').fill('8516.32.00.00.19');
+  await expect(field('culture-amount')).toHaveValue('0');
+  await field('gtip').fill('8517.13.00.00.19');
+  await expect(field('culture-amount')).toHaveValue('');
+  await field('gtip').fill('851632000099');
+  await expect(field('culture-amount')).toHaveValue('');
+  await field('gtip').fill('8516.32.00.00.19');
+  await expect(field('culture-amount')).toHaveValue('0');
+  await field('taxDate').fill('2027-01-01');
+  await expect(field('culture-amount')).toHaveValue('');
+  await field('culture-amount').fill('7');
+  await field('taxDate').fill('2026-12-18');
+  await expect(field('culture-amount')).toHaveValue('7');
 });

@@ -161,3 +161,13 @@ test('Sörf ara başlıkları: cetvel hiyerarşisi, filtre, sayfa başlangıcı 
   assert.deepEqual([...sayfaGruplari(secili)], tek);
   assert.equal(tablo(secili.map(r => ({ ...r, ozet: satirOzeti(r.gtip, T, v) }))).length, 2);
 });
+
+test('Kültür kesintisi için otomatik sıfır: tam GTİP, yürürlük ve kesin kapsam dışı eşleşme', async () => {
+  const {kulturUygulanmaz} = await import('../modules/kultur-kesintisi.js');
+  assert.equal(kulturUygulanmaz('851632000019',T),true);
+  assert.equal(kulturUygulanmaz('844332102000',T),true);
+  for(const kod of ['851632','851632000099','851713000019','844332109012'])assert.equal(kulturUygulanmaz(kod,T),false);
+  for(const tarih of ['2027-01-01','2026-01-02','2026-02-30'])assert.equal(kulturUygulanmaz('851632000019',tarih),false);
+  assert.equal(kulturUygulanmaz('285000200011','2026-07-10'),false);
+  assert.equal(kulturUygulanmaz('285000200011','2026-07-11'),true);
+});

@@ -22,7 +22,8 @@ test('KEMT: birim kıymet × miktar kıymeti verir; hazır ibare nota eklenir ve
   await page.locator('#ibare-ekle').click();
   await expect(page.locator('#notes')).toHaveValue(/^21\.12\.2026 tarih ve …… sayılı tutanağa istinaden; eşyanın ayarı bilinmediğinden .*24 ayar altının 1 gram fiyatı 6\.150,0000 TL/);
   await page.locator('#preview').click();
-  await expect(page.locator('#lines tbody')).toContainText('174,3 × 6.150,0000');
+  await expect(page.locator('#lines tbody [data-value-column=unitValue]')).toHaveText('6.150,00');
+  await expect(page.locator('#lines tbody [data-value-column=cif]')).toHaveText('1.071.945,00');
   await expect(page.locator('#notes-text')).toContainText('24 ayar altının 1 gram fiyatı');
 });
 
@@ -38,7 +39,7 @@ test('KEMT: gram birimli altın CIF olarak hesaplanır, gümrüklenmiş değer �
   await f('kdv-rate').fill('20');
   await d.locator('#all-taxes').check();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await d.locator('#calc-optional-resolve').click();
+  if(await d.locator('#calc-optional-resolve').isVisible())await d.locator('#calc-optional-resolve').click();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
   await expect(d.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 1.811.052,00 TL');
   await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
@@ -53,7 +54,8 @@ test('KEMT: gram birimli altın CIF olarak hesaplanır, gümrüklenmiş değer �
   await page.locator('#preview').click();
   await expect(page.locator('#lines tbody td.customs-value')).toHaveCount(2);
   await expect(page.locator('#lines tbody td.customs-value').first()).toHaveText('1.811.052,00');
-  await expect(page.locator('#lines tbody')).toContainText('174,3 × 6.150,00');
+  await expect(page.locator('#lines tbody [data-value-column=unitValue]')).toHaveText(['6.150,00','6.150,00']);
+  await expect(page.locator('#lines tbody [data-value-column=cif]')).toHaveText(['1.006.140,00','1.071.945,00']);
 });
 
 test('KEMT: altın ziynette KDV matrahından külçe bedeli düşülür',async({page})=>{
@@ -71,7 +73,7 @@ test('KEMT: altın ziynette KDV matrahından külçe bedeli düşülür',async({
   await d.getByRole('button',{name:/KDV %20/}).click();
   await d.locator('#all-taxes').check();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await d.locator('#calc-optional-resolve').click();
+  if(await d.locator('#calc-optional-resolve').isVisible())await d.locator('#calc-optional-resolve').click();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
   await expect(d.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 1.626.727,15 TL');
 });

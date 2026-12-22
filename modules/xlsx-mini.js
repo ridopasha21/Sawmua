@@ -51,7 +51,7 @@ async function zipOku(bayt) {
   let e = bayt.length - 22; while (e >= 0 && d.getUint32(e, true) !== 0x06054b50) e--;
   if (e < 0) throw new Error('Dosya .xlsx (ZIP) biçiminde değil.');
   const adet = d.getUint16(e + 10, true); let p = d.getUint32(e + 16, true);
-  const dosyalar = new Map(), dec = new TextDecoder();
+  const dosyalar = new Map(), dec = new TextDecoder(), MAX_XML = 8 * 1024 * 1024;
   for (let k = 0; k < adet; k++) {
     if (d.getUint32(p, true) !== 0x02014b50) throw new Error('ZIP dizini okunamadı.');
     const yontem = d.getUint16(p + 10, true), boy = d.getUint32(p + 20, true), adB = d.getUint16(p + 28, true), ekB = d.getUint16(p + 30, true), yorumB = d.getUint16(p + 32, true), yerel = d.getUint32(p + 42, true);
@@ -62,9 +62,20 @@ async function zipOku(bayt) {
   }
   const oku = async ad => {
     const f = dosyalar.get(ad); if (!f) return null;
-    if (f.yontem === 0) return dec.decode(f.veri);
+    if (f.yontem === 0) { if(f.veri.byteLength>MAX_XML)throw new Error('Excel içeriği çok büyük.'); return dec.decode(f.veri); }
     if (f.yontem !== 8 || typeof DecompressionStream === 'undefined') throw new Error('Bu tarayıcı sıkıştırılmış Excel dosyasını açamıyor; yedeği JSON olarak geri yükle.');
-    return await new Response(new Blob([f.veri]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    const reader=new Blob([f.veri]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts=[];
+    let size=0;
+    try {
+      while(true){
+        const {done,value}=await reader.read();
+        if(done)break;
+        size+=value.byteLength;
+        if(size>MAX_XML){await reader.cancel();throw new Error('Excel içeriği çok büyük.');}
+        parts.push(dec.decode(value,{stream:true}));
+      }
+      return parts.join('')+dec.decode();
+    } finally {reader.releaseLock();}
   };
   return oku;
 }

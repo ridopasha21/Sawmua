@@ -22,6 +22,16 @@ export function birimCarpimi(miktar, birimKiymet) {
 
 export const birimGecerli = v => ondalik(v, 4) !== null;
 
+// Yazdırılan birim kıymet, kuruştan küçük girilmiş basamakları kaybetmez.
+export function birimKiymetYaz(v) {
+  const b=ondalik(v,4);
+  if(!b)return '';
+  const tam=(b.tam/b.olcek).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const kesir=(b.tam%b.olcek).toString().padStart(4,'0').replace(/0+$/,'').padEnd(2,'0');
+  return tam+','+kesir;
+}
+
+
 /** Ek notlar için hazır ibareler. Değişken yerler ekranda düzenlenir. */
 export function hazirIbare(tur, { tarih = '', birim = '', birimKiymet = '', ayar = '24' } = {}) {
   const t = tarih ? tarih.split('-').reverse().join('.') : '…/…/……';
