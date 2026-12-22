@@ -204,3 +204,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **KEMT senaryo denetimi (22.12.2026):** “Başka kullanım senaryolarını da inceleyip olası hataları bul.” Uygulama: farklı tarihli arşiv satırında aktarım sonrası miktar ve GTİP değişimi, seçilen tarih ile olay tarihi, yıl değişimi ve tarayıcıdan doğrudan yazdırma.
 
 - **KEMT ziynet ve sepet ön hesabı (22.12.2026):** Külçe düşümü bilgileri eksikse geçerli KDV oranıyla düşümsüz ön hesap, bilgiler tamamlanınca düşümlü matrah. Farklı tarihli arşiv kalemi belgeye aktarılınca yeni tarihin kayıtları yeterliyse gümrüklenmiş değer ön hesabı. Onaysız değer, kesin belge ve arşive yazılmaz.
+
+- **KEMT arşiv altın takısı ve çıktı (22.12.2026):** Farklı tarihli arşiv altın takısı eksik KDV bilgisi nedeniyle kaybolmasın; girdiler taslak kaydedilebilsin, doğrulanmadan vergi ve gümrüklenmiş değer yazdırılmasın. Tüm GTİP’lerde hesap sonucu ve varakada uygulanmayan vergiler 0,00 değil “-” görünsün; iç hesap ve toplamlar değişmesin.

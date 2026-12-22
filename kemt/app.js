@@ -76,6 +76,7 @@ function clearReviewRow(row){
   for(const key of reviewAmounts)delete row[key];
   for(const key of ['_savedCalc','_calcStale','_olcekKaynak','_editedKeys'])delete row[key];
   row._bankReview.freshValue=true;
+  delete row._bankReview.kulceBekliyor;
 }
 function archiveValuePreview(row){
   const date=row._bankReview?.date;
@@ -183,18 +184,24 @@ $('case-person-add').addEventListener('click',()=>{
 personEntries.addEventListener('input',()=>renderPeople());
 window.addEventListener('pagehide',()=>{personEntries.replaceChildren();renderPeople();});
 const belgeBasligi='Kaçak Eşyaya Mahsus Tespit Varakası';
+function arsivKontrolNotu(row){
+  const kiymet=row.cif?'':'CIF’i doğrula, ';
+  return row._bankReview.kulceBekliyor
+    ? kiymet+'külçe düşümü bilgilerini veya doğrulanmış KDV’yi gir. Vergileri onayla ve yeniden kaydet.'
+    : 'Kıymeti doğrula, vergileri yeniden hesapla ve kaydet.';
+}
 function show({printing=false}={}) {
   // The selection affects the copy only, never stored rows or tax rules.
   try {
     const direction=documentDirection;
     const review=rows.findIndex(row=>row._bankReview);
-    if(printing&&review>=0)throw new Error((review+1)+'. kalem başka tarihli arşiv kaydı. Yazdırmadan önce kıymeti doğrula, vergileri yeniden hesapla ve kaydet.');
+    if(printing&&review>=0)throw new Error((review+1)+'. kalem başka tarihli arşiv kaydı. Yazdırmadan önce kontrolü tamamla. '+arsivKontrolNotu(rows[review]));
     const stale=rows.findIndex(row=>row._savedCalc && (row._calcStale || row._calcDirection!==direction));
     if(stale>=0)throw new Error((stale+1)+'. kalemin girdisi veya işlem yönü değişti. Satırdan yeniden hesaplayın.');
     const {items,sums,byTax,unallocated}=validate(rows);
     const {provisional,unchecked,firstUnchecked,basisKey}=reportTotals(items,direction);
     // Tek çıktı: varakanın kendisi. Eksik doğrulama yalnız ekranda uyarılır, çıktıya yazılmaz.
-    $('print-check').textContent=review>=0?(review+1)+'. kalem başka tarihli arşiv kaydı. Kıymeti doğrula ve vergileri yeniden hesapla.' : firstUnchecked>=0
+    $('print-check').textContent=review>=0?(review+1)+'. kalem başka tarihli arşiv kaydı. '+arsivKontrolNotu(rows[review]) : firstUnchecked>=0
       ? items[firstUnchecked].num+'. kalemi kontrol et: '+basisKey.toUpperCase()+' ve vergilerin tamamı girilmeden gümrüklenmiş değer hesaplanmaz; çıktıda o kalemin değeri boş kalır.'
       : '';
     $('document-title').textContent=belgeBasligi;
@@ -223,7 +230,8 @@ function show({printing=false}={}) {
         const numerical=Boolean(entry)||key==='directValue'||moneyKeys.includes(key);
         // Doğrulanmamış kalemin gümrüklenmiş değeri boş (-) kalır; sıfır sayılmaz.
         const value=key==='value'&&unchecked[i]?null:entry?entry.amount:row[key];
-        const td=tag('td',key==='unitValue'?(birimKiymetYaz(value)||'-'):numerical?(value===null?'-':asTl(value)):(value||'—'));
+        const yok=value===null||(entry&&key!=='tax'&&value===0n);
+        const td=tag('td',key==='unitValue'?(birimKiymetYaz(value)||'-'):numerical?(yok?'-':asTl(value)):(value||'—'));
         if(numerical) td.className='amount';
         td.dataset.column=key;
         if(key==='value')td.classList.add('customs-value');
@@ -251,7 +259,7 @@ function show({printing=false}={}) {
       items.forEach(row=>{
         if(!extraKeys.some(([key])=>row.taxes[key]!==null&&row.taxes[key]!==0n) && !(showUnallocated&&row.unallocatedTax>0n))return;
         const tr=tag('tr');tr.append(tag('td',row.num));
-        for(const [key] of extraKeys){const td=tag('td',row.taxes[key]===null?'-':asTl(row.taxes[key]));td.className='amount';tr.append(td);}
+        for(const [key] of extraKeys){const td=tag('td',row.taxes[key]===null||row.taxes[key]===0n?'-':asTl(row.taxes[key]));td.className='amount';tr.append(td);}
         if(showUnallocated){const td=tag('td',row.unallocatedTax?asTl(row.unallocatedTax):'—');td.className='amount';tr.append(td);}
         t.tBodies[0].append(tr);
       });
@@ -265,7 +273,7 @@ function show({printing=false}={}) {
     }
     if(provisional.entered||provisional.missing)summary.append(tag('dt','Kıymet + hesaplanan vergi'),tag('dd',describe(provisional)));
     for(const [key,title] of [...kemtTaxColumns,...extraKeys]) {
-      taxSummary.append(tag('dt',title),tag('dd',describe(byTax[key])));
+      taxSummary.append(tag('dt',title),tag('dd',byTax[key].amount===0n?'-':describe(byTax[key])));
     }
     if(unallocated>0n) taxSummary.append(tag('dt','Türlere ayrılamayan vergi'),
       tag('dd',asTl(unallocated)+' TL'));
@@ -391,10 +399,18 @@ editor();
 
 
 let checkedCalculation=null;
+const arsivKdvTaslagi=result=>Boolean(activeRow?._bankReview&&result.kulceKdvOnHesap);
+const kaydedilebilir=(result,pending)=>!pending.length&&(!result.kulceKdvOnHesap||arsivKdvTaslagi(result));
+function saveButtons(enabled,taslak=false){
+  const save=$('save-item'), next=$('save-next-item');
+  save.textContent=taslak?'Taslak kaydet ve kapat':'Kaydet ve kapat';
+  next.textContent=taslak?'Taslak kaydet ve sonraki kaleme geç':'Kaydet ve sonraki kaleme geç';
+  save.disabled=next.disabled=!enabled;
+}
 function resetCalculation(message='Vergi tutarlarını görmek için Hesapla’ya bas.'){
   checkedCalculation=null;
   $('unit-value-result').textContent='';
-  $('save-item').disabled=true;
+  saveButtons(false);
   $('save-next-item').disabled=true;
   $('calc-preview').textContent=message;
   $('calc-results').hidden=true;
@@ -442,6 +458,7 @@ function openCalculator(row, number, dialogFields=null) {
   $('bank-review-note').hidden=!row._bankReview;
   $('bank-review-note').textContent=row._bankReview?'Arşiv hesap tarihi: '+row._bankReview.archivedDate.split('-').reverse().join('.')+'. Eski vergiler taşınmadı. Arşiv kıymetini yeni tarih için kontrol et, gerekirse değiştir ve geçerliyse CIF olarak doğrula.':'';
   if(row._bankReview?.freshValue)$('bank-review-note').textContent='Kalem değişti; eski toplam kıymet kaldırıldı. Yeni toplam kıymeti gir.';
+  if(row._bankReview?.kulceBekliyor)$('bank-review-note').textContent='Arşiv taslağı: '+arsivKontrolNotu(row);
   if(form.elements.mense.value)menseYukle();
   for(const name of ['description','model','gtip','quantity','unit']){
     const value=String(row[name]??'');form.elements[name].value=name==='quantity'?value.replace(',','.'):value;
@@ -694,7 +711,7 @@ function updateCalcPreview() {
     putAutoBases(preview.result,preview.pending.length>0);
     // Canlı hesap: girdiler yeterliyse sonuç kendiliğinden görünür; Hesapla’ya basmak gerekmez.
     if(preview.result.audit.some(t=>!preview.pending.includes(t.key))){
-      if(!preview.pending.length&&!preview.result.kulceKdvOnHesap)checkedCalculation={signature:hesapImzasi(draft,context,direction),result:preview.result};
+      if(kaydedilebilir(preview.result,preview.pending))checkedCalculation={signature:hesapImzasi(draft,context,direction),result:preview.result};
       showCalculation(preview.result,preview.pending,draft,{sessiz:true});
     }else showUnitValueResult(preview.result,preview.pending);
   } catch(err) {
@@ -816,13 +833,13 @@ function showUnitValueResult(result,pending){
   out.textContent='Gümrüklenmiş değer ön hesabı: '+asTl(preview)+' TL. Belgeye aktarmak için vergilerin tamamını onayla.';
 }
 function showCalculation(result,pending=[],draft,{sessiz=false}={}){
-  const f=result.fields;
+  const f=result.fields,taslak=arsivKdvTaslagi(result);
   const lines=$('calc-result-lines');lines.replaceChildren();
   for(const t of result.audit){
     if(pending.includes(t.key))continue;
     const row=tag('tr'), label=tag('th',t.short);label.scope='row';
     const rate=t.rule?taxRateText(t.rule):t.rate&&/^\d+(?:[.,]\d+)?$/.test(t.rate)?'%'+t.rate.replace('.',','):t.rate||'—';
-    const amount=tag('td',t.amount+' TL');amount.className='amount';
+    const amount=tag('td',cents(t.amount)===0n?'-':t.amount+' TL');amount.className='amount';
     if(t.key==='kdv'&&result.kulceKdvOnHesap)label.textContent+=' (ön hesap)';
     row.append(label,tag('td',t.basis||'—'),tag('td',rate),amount);lines.append(row);
   }
@@ -841,14 +858,13 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   }
   $('calc-bases').textContent=[
     ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
-    ...(result.kulceKdvOnHesap?['Kaydetmek için külçe düşümü bilgilerini tamamla veya doğruladığın KDV matrahını ve oranını ya da KDV tutarını gir.']:[]),
+    ...(result.kulceKdvOnHesap?[(taslak?'Girdileri taslak kaydedebilirsin; KDV ön hesabı varakaya geçmez. Kesin kayıt için ':'Kaydetmek için ')+'külçe düşümü bilgilerini tamamla veya eksik külçe alanlarını temizleyip doğruladığın KDV matrahını ve oranını ya da KDV tutarını gir.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
     ...(result.provisionalBasis?['Gümrüklenmiş değer için '+(result.direction==='İthalat'?'CIF':'FOB')+' gerekli. Kullanılan kıymet: '+result.provisionalBasis+'.']:!f.value?['Vergi dökümü tamamlanmadan gümrüklenmiş değer hesaplanmaz.']:[])
   ].join(' · ');
   $('calc-results').hidden=false;
-  $('save-item').disabled=pending.length>0||result.kulceKdvOnHesap;
-  $('save-next-item').disabled=pending.length>0||result.kulceKdvOnHesap;
+  saveButtons(kaydedilebilir(result,pending),taslak);
   if(!sessiz)$(pending.length?'calc-optional-resolve':'calc-preview').focus();
 }
 function updateDirectionFields(){
@@ -1044,7 +1060,7 @@ $('row-calc').addEventListener('submit',event=>{
       const {result,pending}=calculateWithBases(draft,request,direction);
       updateCalcPreview();
       if(!result.audit.some(t=>!pending.includes(t.key)))throw new Error('En az bir vergi hesapla. Yalnız uygulanmadığını doğruladığın vergiye 0 gir.');
-      if(!pending.length&&!result.kulceKdvOnHesap)checkedCalculation={signature,result};
+      if(kaydedilebilir(result,pending))checkedCalculation={signature,result};
       showCalculation(result,pending,draft);
       return;
     }
@@ -1056,15 +1072,22 @@ $('row-calc').addEventListener('submit',event=>{
     if(activeIndex<0){if(rows.length>=LIMIT)throw new Error('Kalem sınırına ulaşıldı.');rows.push(activeRow);}
     documentDirection=direction;
     delete activeRow.otvFixed;delete activeRow.otvApplied;
-    Object.assign(activeRow,itemKeys,result.fields,
-      {_savedCalc:request,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null,_olcekKaynak:null});
+    const taslak=arsivKdvTaslagi(result);
+    // Taslakta yalnız girdileri sakla; düşümsüz KDV ve diğer ön hesaplar belgeye taşınmaz.
+    const fields=taslak?{...result.fields,tax:'',value:'',...Object.fromEntries(taxColumns.map(([key])=>[key,'']))}:result.fields;
+    Object.assign(activeRow,itemKeys,fields,
+      {_savedCalc:taslak?{...request,complete:false}:request,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null,_olcekKaynak:null});
+    if(activeRow._bankReview){
+      activeRow._bankReview.kulceBekliyor=taslak;
+      if(taslak&&validDate(request.taxDate))activeRow._bankReview.date=request.taxDate;
+    }
     if(result.complete&&kemtTaxColumns.every(([key])=>result.fields[key]))delete activeRow._bankReview;
     const poolName=$('pool-name').value.trim()||[draft.description,draft.model].filter(Boolean).join(' · ').slice(0,120);
     const pool=activeRow._bankReview?{message:'Arşiv kaleminin kıymet ve vergi kontrolü tamamlanmadı.'}:autoPool(poolName,draft,request,result);
     if(pool.saved)cartDraft.refresh();
     const at=rows.indexOf(activeRow),next=at+1;
     editor();
-    if(show() && !result?.complete) status(result?.provisionalBasis
+    if(show() && !result.complete) status(taslak?'Arşiv taslağı kaydedildi. '+arsivKontrolNotu(activeRow):result.provisionalBasis
       ? result.provisionalBasis==='Kıymet'?'Kıymet üzerinden vergi ön hesabı kaydedildi. Resmî gümrüklenmiş değer hesaplanmadı.':result.provisionalBasis+' üzerinden ön hesap satıra aktarıldı. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik; gümrüklenmiş değer hesaplanmadı.'
       : 'Kalem hesaplandı. Vergiler eksiksiz onaylanmadığı için gümrüklenmiş değer boş bırakıldı.');
     status([$('status').textContent,pool.message].filter(Boolean).join(' '));

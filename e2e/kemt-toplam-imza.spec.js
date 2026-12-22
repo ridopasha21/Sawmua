@@ -62,14 +62,18 @@ test('Doğrudan kıymette gümrüklenmiş değer boş kalır; uyarı yalnız ekr
   await expect(page.locator('#document')).not.toContainText(/taslak/i);
 });
 
-test('Çıktıda boş vergi tire, girilen sıfır sıfır; kişi bilgileri kaydedilmez',async({page})=>{
+test('Çıktıda boş ve sıfır vergi tire, hesapta sıfır korunur; kişi bilgileri kaydedilmez',async({page})=>{
   await page.goto('/kemt/');
-  await page.locator('#paste').fill(['Örnek eşya','','','1','adet','','1000','','','100','0','','','',''].join('\t'));
+  await page.locator('#paste').fill(['Örnek eşya','','','1','adet','','1000','','','100','0','','','0','15'].join('\t'));
   await page.locator('#append').click();
-  await expect(page.locator('#summary dt').filter({hasText:'Hesaplanan vergiler'}).locator('+ dd')).toHaveText('100,00 TL');
+  await expect(page.locator('#summary dt').filter({hasText:'Hesaplanan vergiler'}).locator('+ dd')).toHaveText('115,00 TL');
   await expect(page.locator('#lines thead').getByRole('columnheader',{name:'Hesaplanan vergiler',exact:true})).toBeVisible();
-  await expect(page.locator('#lines tbody tr').first().locator('td[data-column=igv]')).toHaveText('0,00');
+  await expect(page.locator('#lines tbody tr').first().locator('td[data-column=igv]')).toHaveText('-');
+  await expect(page.getByLabel('1. kalem İlave gümrük vergisi (İGV)',{exact:true})).toHaveValue('0');
+  await expect(page.locator('#tax-summary dt').filter({hasText:'İlave gümrük vergisi'}).locator('+ dd')).toHaveText('-');
   await expect(page.locator('#tax-summary dt').filter({hasText:'TRT bandrolü'}).locator('+ dd')).toHaveText('-');
+  await expect(page.locator('#lines tbody [data-column=trt]')).toHaveText('-');
+  await expect(page.locator('#lines tbody [data-column=culture]')).toHaveText('15,00');
   await expect(page.locator('#document')).not.toContainText(/koşullu|kısmi|kalem eksik/i);
   await expect(page.locator('#case-people')).toHaveAttribute('open','');
   for(const [i,ad,soyad,passport] of [[0,'Örnek','Bir','KURGU-123'],[1,'Örnek','İki','KURGU-456']]){
