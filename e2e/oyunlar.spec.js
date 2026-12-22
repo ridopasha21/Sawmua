@@ -42,6 +42,7 @@ test('Oyunlar: vergi sorusu doğrulanmış tarihte sorulur, aralık dışında k
 });
 test('Oyunlar: fasıl eşleştirme ve yapboz sonuna kadar oynanır', async ({ page }) => {
   await ac(page, 'fasil');
+  await expect(page.locator('.sutun.ad button:enabled')).toHaveCount(6); // Kartlar yüklenmeden sayılırsa turlar kayar.
   for (let i = 0; i < 6; i++) {
     const no = page.locator('.sutun.no button:enabled').first(), ad = page.locator('.sutun.ad button:enabled'), n = await ad.count();
     for (let j = 0; j < n; j++) {

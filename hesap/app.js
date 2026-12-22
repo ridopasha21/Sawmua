@@ -3,7 +3,8 @@ import { ANA_VERGILER, VERGI_ADI, bosGirdi, genelToplam, kalemHesapla, kemtSatir
 import { asTl, cents, LIMIT } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { AYAR_MILYEM } from '../kemt/birim.js';
 import { readDraft, saveDraft } from '../kemt/draft.js';
-import { ULKELER } from '../modules/mense.js';
+import { ULKELER, ulkeBul } from '../modules/mense.js';
+import { dampingSatiri, korunmaSatiri, tpsaYukle } from '../modules/tpsa.js';
 import { treeSuggestions, gtipDisplay } from '../modules/gtip-picker.js';
 import { ucuncuListeMetni } from '../modules/ucuncu-liste.js';
 import { validDate } from '../hesaplama.js';
@@ -13,12 +14,12 @@ const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 const dugme = (text, cls, fn, ad) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', fn); if (ad) b.setAttribute('aria-label', ad); return b; };
 const tl = n => n === null || n === undefined ? '—' : asTl(n) + ' TL';
-const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+const bugun = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
 const ANAHTAR = 'sawmua-vergi-masasi-v1';
 const form = $('kalem'), f = form.elements;
 const rakam = v => String(v ?? '').replace(/\D/g, '');
 
-let girdi = bosGirdi(bugun), mod = 'genel', kalemler = [], duzenlenen = -1, sonuc = null, menseVeri = null, menseIstek = null;
+let girdi = bosGirdi(bugun()), mod = 'genel', kalemler = [], duzenlenen = -1, sonuc = null, menseVeri = null, menseIstek = null;
 
 // ---------- Menşe verisi (yalnız ülke seçilince yüklenir) ----------
 function menseYukle() {
@@ -26,6 +27,31 @@ function menseYukle() {
     .then(([gv, igv]) => { menseVeri = { gv, igv }; ciz(); kalemCiz(); })
     .catch(() => { menseIstek = null; bildir('Ülke oranları yüklenemedi. Bağlantını kontrol edip menşeyi yeniden seç.'); });
 }
+// ---------- Damping ve korunma: tutar hesaba katılmaz, yalnız haber verilir ----------
+let tpsa = null, tpsaHata = false;
+/** Kalemin GTİP’inde önlem var mı? { var, olasi, satirlar: [{ ad, ...satır }] } */
+function onlemler(g) {
+  if (!tpsa || rakam(g.gtip).length !== 12 || !validDate(g.tarih)) return { var: false, olasi: false, satirlar: [] };
+  const ulke = g.mense ? ulkeBul(g.mense) : null;
+  const satirlar = [['Damping veya telafi edici vergi', dampingSatiri], ['Korunma önlemi', korunmaSatiri]]
+    .map(([ad, fn]) => ({ ad, ...fn(tpsa, g.gtip, g.tarih, ulke) })).filter(x => x.durum !== 'yok');
+  return { var: satirlar.some(x => x.durum === 'var'), olasi: satirlar.length > 0, satirlar };
+}
+let onlemOnce = '';
+function onlemCiz(o) {
+  const kap = $('onlem'), anahtar = tpsaHata ? 'hata' : JSON.stringify(o.satirlar) + rakam(girdi.gtip);
+  if (anahtar === onlemOnce) return;
+  onlemOnce = anahtar;
+  kap.hidden = !(tpsaHata || o.satirlar.length);
+  if (tpsaHata) { kap.replaceChildren(el('p', 'Damping ve korunma listesi yüklenemedi; bu kodu Araştırma’da kontrol et.')); return; }
+  kap.replaceChildren(...o.satirlar.map(x => {
+    const d = el('details'), a = el('a', x.kaynak.ad);
+    Object.assign(a, { href: x.kaynak.url, target: '_blank', rel: 'noopener noreferrer' });
+    d.append(el('summary', x.ad + (x.durum === 'var' ? ' var; bu hesaba girmedi' : ' olabilir; kontrol et')), ...(x.liste ?? []).map(t => el('p', t)), el('p', x.metin), a);
+    return d;
+  }), el('p', 'Uygulanıyorsa tutar KDV matrahına da girer. Ayrıca hesaplayıp “KKDF ve diğer yükümlülük” alanına yaz.'));
+}
+
 function hesapla(g) {
   if (g.mense && !menseVeri) {
     menseYukle();
@@ -43,6 +69,7 @@ const HIZLI = {
   altin: { birim: 'gram', giris: 'birim', liste: [['Altın takı', '7113.19.00.00.11'], ['Pırlantalı altın takı', '7113.19.00.00.12'], ['Gümüş takı', '7113.11'], ['Sikke, ziynet altını', '7118'], ['Külçe ve işlenmemiş altın', '7108']] },
 };
 function modSec(yeni, { odak = false } = {}) {
+  const onceki = mod;
   mod = HIZLI[yeni] || yeni === 'gk235' ? yeni : 'genel';
   for (const b of document.querySelectorAll('[data-mod]')) b.setAttribute('aria-pressed', String(b.dataset.mod === mod));
   const h = HIZLI[mod], kap = $('hizli');
@@ -52,6 +79,7 @@ function modSec(yeni, { odak = false } = {}) {
     formaYaz(); ciz(); altKodlar(kod, true);
   })));
   if (mod === 'gk235') girdi.ikiKat = true;
+  else if (onceki === 'gk235') girdi.ikiKat = false;
   if (location.hash.slice(1) !== mod && (location.hash || mod !== 'genel')) history.replaceState(null, '', '#' + mod);
   formaYaz(); ciz();
   if (odak) (kap.hidden ? f.ad : kap.firstElementChild)?.focus();
@@ -104,7 +132,7 @@ function formaYaz() {
 form.addEventListener('input', e => {
   const n = e.target.name;
   if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false }); // Başka kodun oranı yeni koda taşınmaz.
-  if (n === 'tarih' && e.target.value !== girdi.tarih) girdi.secim = {};
+  if (n === 'tarih' && e.target.value !== girdi.tarih) { girdi.secim = {}; girdi.tarihElle = Boolean(e.target.value); }
   if (METIN.includes(n)) girdi[n] = e.target.value;
   else if (n === 'esas' || n === 'giris') girdi[n] = f[n].value;
   else if (n === 'masrafYok') girdi.masrafYok = e.target.checked;
@@ -195,7 +223,8 @@ function vergiCiz() {
 let kuleOnce = '';
 function ciz() {
   sonuc = hesapla(girdi);
-  const s = sonuc, oz = s.ozel;
+  const s = sonuc, oz = s.ozel, onlem = onlemler(girdi);
+  onlemCiz(onlem);
   haneCiz();
   $('kur-alani').hidden = girdi.doviz === 'TL'; $('kur-ad').textContent = girdi.doviz;
   $('fob-alan').hidden = girdi.esas !== 'FOB';
@@ -227,8 +256,8 @@ function ciz() {
   $('deger').textContent = s.tamam ? tl(s.deger) : '—';
   $('vergi-toplam').textContent = s.bilinen !== null ? (s.tamam ? 'Vergiler: ' : 'Bulunan vergiler: ') + tl(s.bilinen) : '';
   const d = $('durum'), hata = s.hatalar.find(h => !['kiymet', 'kur'].includes(h.alan));
-  d.className = 'durum ' + (s.tamam ? 'd-tamam' : s.kiymet.tl || hata ? 'd-eksik' : 'd-bekle');
-  const durumMetni = hata ? hata.metin : s.tamam ? 'Bütün vergiler belirli' : !s.kiymet.tl ? 'GTİP ve kıymet girince hesaplanır' : 'Eksik: ' + s.eksik.map(e => e.ad).join(', ');
+  d.className = 'durum ' + (s.tamam ? (onlem.var ? 'd-eksik' : 'd-tamam') : s.kiymet.tl || hata ? 'd-eksik' : 'd-bekle');
+  const durumMetni = hata ? hata.metin : s.tamam ? (onlem.var ? 'Vergiler belirli; ek önlem hesaba girmedi' : 'Bütün vergiler belirli') : !s.kiymet.tl ? 'GTİP ve kıymet girince hesaplanır' : 'Eksik: ' + s.eksik.map(e => e.ad).join(', ');
   if (d.textContent !== durumMetni) d.textContent = durumMetni;
   $('cubuk-ad').textContent = s.tamam ? 'Gümrüklenmiş değer' : s.bilinen !== null ? 'Eksik var · bulunan vergi' : 'Gümrüklenmiş değer';
   $('cubuk-deger').textContent = s.tamam ? tl(s.deger) : s.bilinen !== null ? tl(s.bilinen) : '—';
@@ -270,8 +299,8 @@ form.addEventListener('submit', e => {
 });
 function yeniGirdi() {
   // Tarih, menşe ve mod sonraki kalemde aynı kalır; yeniden yazmak gerekmez.
-  const { tarih, mense, birim, giris, esas, doviz, kur } = girdi;
-  duzenlenen = -1; girdi = { ...bosGirdi(tarih), mense, birim, giris, esas, doviz, kur, ikiKat: mod === 'gk235' };
+  const { tarih, tarihElle, mense, birim, giris, esas, doviz, kur } = girdi;
+  duzenlenen = -1; girdi = { ...bosGirdi(tarihElle ? tarih : bugun()), tarihElle, mense, birim, giris, esas, doviz, kur, ikiKat: mod === 'gk235' };
   $('alt-kodlar').hidden = true; $('gtip-tanim').textContent = '';
   formaYaz(); ciz();
 }
@@ -298,6 +327,7 @@ function kalemCiz(yeni = -1) {
     tr.className = [s.tamam ? '' : 'eksik', i === yeni ? 'yeni' : '', i === duzenlenen ? 'duzenleniyor' : ''].filter(Boolean).join(' ');
     const esya = el('td', '', 'esya'); esya.append(el('strong', g.ad || 'Adsız eşya'), el('small', [g.gtip || 'GTİP yok', g.miktar + ' ' + g.birim, g.mense].filter(Boolean).join(' · ')));
     if (!s.tamam) esya.append(el('small', 'Eksik: ' + s.eksik.map(x => x.ad).join(', '), 'eksik-not'));
+    if (onlemler(g).var) esya.append(el('small', 'Damping veya korunma önlemi var; hesaba girmedi', 'eksik-not'));
     const digerKeys = ['emy', 'trt', 'culture', 'otherTax'], dg = digerKeys.map(k => s.satirlar.find(x => x.key === k)).filter(Boolean), dgT = dg.reduce((a, x) => a + (x.tutar ?? 0n), 0n);
     const deger = hucre(s.tamam ? asTl(s.deger) : '—', 'Gümrüklenmiş değer', 'sayi gd'); if (g.ikiKat && s.ikiKat) deger.append(el('small', '235/3: ' + asTl(s.ikiKat.toplam)));
     const is = el('td', '', 'islem no-print');
@@ -318,10 +348,11 @@ function kalemCiz(yeni = -1) {
   baskiCiz(sonuclar); sakla();
 }
 function baskiCiz(sonuclar) {
-  $('baski-tarih').textContent = 'Hesap tarihi: ' + bugun.split('-').reverse().join('.') + ' · Tutarlar TL';
+  $('baski-tarih').textContent = 'Hesap tarihi: ' + bugun().split('-').reverse().join('.') + ' · Tutarlar TL';
   $('baski-ayrinti').replaceChildren(el('h2', 'Matrah, oran ve dayanak dökümü'), ...sonuclar.map((s, i) => {
     const a = el('article'), g = kalemler[i]; a.append(el('h3', (i + 1) + '. ' + (g.ad || 'Eşya') + (g.gtip ? ' · ' + g.gtip : '') + ' · vergiye esas tarih ' + g.tarih.split('-').reverse().join('.')));
     const ul = el('ul'); for (const x of s.satirlar) ul.append(el('li', x.ad + ': ' + (x.tutar === null ? 'belirlenmedi' : asTl(x.tutar) + ' TL') + [x.oranMetni, x.matrah && 'matrah ' + matrahYaz(x.matrah), x.tutar === null ? x.neden : x.dayanak || KAYNAK[x.kaynak], x.not].filter(Boolean).map(v => ' · ' + v).join('')));
+    for (const x of onlemler(g).satirlar) ul.append(el('li', x.ad + (x.durum === 'var' ? ' var; bu hesaba girmedi.' : ' olabilir; kontrol edilmeli.')));
     a.append(ul); return a;
   }));
 }
@@ -330,17 +361,20 @@ $('hepsini-sil').addEventListener('click', () => { const eski = kalemler; kaleml
 // KEMT’te menşe yok: ülke seçilmiş kalemler Diğer Ülkeler oranıyla yeniden hesaplanıp geçer. Tutar değişeceği için önce haber verilir.
 $('kemt-aktar').addEventListener('click', () => {
   const ulkeli = kalemler.filter(k => k.mense).length;
-  if (ulkeli) bildir(ulkeli + ' kalemde menşe seçili. KEMT’e Diğer Ülkeler oranıyla geçecek; tutar değişebilir.', 'Aktar', kemteAktar);
+  if (ulkeli) bildir(ulkeli + ' kalemde menşe seçili. KEMT’e Diğer Ülkeler oranıyla geçecek; tutar değişebilir.', 'Aktar', () => kemteAktar());
   else kemteAktar();
 });
-function kemteAktar() {
+const satirAnahtari = r => JSON.stringify([r.description, rakam(r.gtip), r.quantity, r.unit, r.cif, r.tax]);
+function kemteAktar(tekrarOnayli = false) {
   const sonuclar = kalemler.map(g => hesapla({ ...g, mense: '' })), i = sonuclar.findIndex((s, n) => !s.tamam || !kalemler[n].ad.trim());
   if (i >= 0) { bildir((i + 1) + '. kalem aktarılamaz: ' + (sonuclar[i].tamam ? 'eşya adı eksik.' : 'eksik ' + sonuclar[i].eksik.map(x => x.ad).join(', ') + '.'), 'Kalemi aç', () => duzenle(i)); return; }
   try {
     const t = readDraft() ?? { rows: [], direction: 'İthalat', bankOpen: false, noteOpen: false, fields: {}, dialog: null, cart: null };
     if (t.direction === 'İhracat' && t.rows.length) throw new Error('KEMT belgesi ihracat yönünde; önce o belgeyi tamamla veya temizle.');
     if (t.rows.length + kalemler.length > LIMIT) throw new Error('KEMT belgesinde en fazla ' + LIMIT + ' kalem olabilir.');
-    saveDraft({ ...t, direction: 'İthalat', dialog: null, rows: [...t.rows, ...sonuclar.map(kemtSatiri)] });
+    const yeni = sonuclar.map(kemtSatiri), var_ = new Set(t.rows.map(satirAnahtari)), ayni = yeni.filter(r => var_.has(satirAnahtari(r))).length;
+    if (ayni && !tekrarOnayli) { bildir(ayni + ' kalem KEMT belgesinde zaten var. Aktarırsan ikinci kez eklenir.', 'Yine de aktar', () => kemteAktar(true)); return; }
+    saveDraft({ ...t, direction: 'İthalat', dialog: null, rows: [...t.rows, ...yeni] });
     location.href = '../kemt/';
   } catch (e) { bildir(e.message); }
 }
@@ -363,14 +397,20 @@ for (const u of ULKELER) f.mense.append(new Option(u.ad, u.ad));
 try {
   const k = JSON.parse(sessionStorage.getItem(ANAHTAR) ?? 'null');
   if (k?.v === 1 && Array.isArray(k.kalemler) && k.kalemler.length <= LIMIT) {
-    const tam = g => ({ ...bosGirdi(bugun), ...g, elle: g.elle ?? {}, secim: g.secim ?? {}, kulce: { gram: '', milyem: '', fiyat: '', ...g.kulce } });
+    const tam = g => ({ ...bosGirdi(bugun()), ...g, elle: g.elle ?? {}, secim: g.secim ?? {}, kulce: { gram: '', milyem: '', fiyat: '', ...g.kulce } });
     kalemler = k.kalemler.map(tam); girdi = tam(k.girdi); mod = k.mod ?? 'genel'; duzenlenen = Number.isInteger(k.duzenlenen) && k.duzenlenen < kalemler.length ? k.duzenlenen : -1;
   }
 } catch {}
+// Elle yazılmamış tarih eski günde kalmaz: sayfa açılınca ve sekmeye dönülünce bugüne gelir. Listedeki kalemlerin tarihi değişmez.
+function tarihTazele() {
+  if (girdi.tarihElle || duzenlenen >= 0 || girdi.tarih === bugun()) return false;
+  girdi.tarih = bugun(); girdi.secim = {}; return true;
+}
+tarihTazele();
 const q = new URLSearchParams(location.search);
 if (q.has('gtip') || q.has('kiymet') || q.has('ad')) {
   const d = rakam(q.get('gtip')).slice(0, 12);
-  Object.assign(girdi, { ...bosGirdi(validDate(q.get('date')) ? q.get('date') : bugun), ad: (q.get('ad') ?? '').slice(0, 300), gtip: d.length >= 4 ? gtipDisplay(d) : '', kiymet: (q.get('kiymet') ?? '').slice(0, 24),
+  Object.assign(girdi, { ...bosGirdi(validDate(q.get('date')) ? q.get('date') : bugun()), tarihElle: validDate(q.get('date')), ad: (q.get('ad') ?? '').slice(0, 300), gtip: d.length >= 4 ? gtipDisplay(d) : '', kiymet: (q.get('kiymet') ?? '').slice(0, 24),
     ...Object.fromEntries(['miktar', 'birim', 'hacim', 'derece'].filter(k => q.get(k)).map(k => [k, q.get(k).slice(0, 24)])), ...(q.get('giris') === 'birim' ? { giris: 'birim' } : {}) }); duzenlenen = -1;
   history.replaceState(null, '', location.pathname + location.hash);
 }
@@ -378,4 +418,6 @@ modSec(location.hash.slice(1) || mod);
 kalemCiz();
 if (girdi.gtip) altKodlar(girdi.gtip, true);
 if (girdi.ad && !girdi.gtip) f.ad.dispatchEvent(new Event('input', { bubbles: true }));
+tpsaYukle().then(v => { tpsa = v; }, () => { tpsaHata = true; }).then(() => { ciz(); kalemCiz(); });
+for (const olay of ['visibilitychange', 'pageshow']) (olay === 'pageshow' ? window : document).addEventListener(olay, () => { if (!document.hidden && tarihTazele()) { formaYaz(); ciz(); } });
 window.addEventListener('hashchange', () => modSec(location.hash.slice(1)));

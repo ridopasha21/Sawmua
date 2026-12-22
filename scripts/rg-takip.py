@@ -5,9 +5,11 @@ Kullanım: python3 scripts/rg-takip.py [--gun 2026-12-19] [--geri 1] [--json]
 - Asıl sayı ve mükerrerler (M1–M9) okunur: https://www.resmigazete.gov.tr/eskiler/YYYY/MM/YYYYMMDD[Mn].htm
 - Sunucudan yalnız tarayıcı User-Agent'ıyla açılır (CLAUDE.md, ağ notu).
 - Eşleşme yalnız başlıkta aranır; sonuç bir ipucudur, kararın kendisi okunmadan veri değiştirilmez.
+- Fihriste ulaşılamazsa “İlgili başlık yok” denmez: hata akışına “ULAŞILAMADI” yazılır ve çıkış kodu 2 olur.
+  Fihrist henüz yayımlanmamışsa (404) hata akışında ayrıca belirtilir.
 Çıktı: her ilgili başlık için tarih, sayı (asıl/mükerrer), konu, başlık, bağlantı ve etkilenen depo dosyaları.
 """
-import argparse, datetime as dt, html, json, re, sys, urllib.request
+import argparse, datetime as dt, html, json, re, sys, urllib.error, urllib.request
 
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 TABAN = 'https://www.resmigazete.gov.tr/eskiler/'
@@ -34,13 +36,22 @@ KONULAR = {
 }
 
 
+class Ulasilamadi(Exception):
+    pass
+
+
 def al(url):
+    """Sayfa metni; yayımlanmamışsa (404) None. Başka her hata Ulasilamadi: sessizce “kayıt yok” sayılmaz."""
     istek = urllib.request.Request(url, headers={'User-Agent': UA})
     try:
         with urllib.request.urlopen(istek, timeout=30) as r:
             ham = r.read()
-    except Exception:
-        return None
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise Ulasilamadi(f'{url}: HTTP {e.code}') from e
+    except Exception as e:
+        raise Ulasilamadi(f'{url}: {getattr(e, "reason", e)}') from e
     for kod in ('utf-8', 'windows-1254'):
         try:
             return ham.decode(kod)
@@ -60,21 +71,36 @@ def basliklar(sayfa, url):
 
 
 def gun_tara(gun):
-    bulgu = []
+    """(bulgular, sorunlar, asıl sayı okundu mu)"""
+    bulgu, sorun, okundu = [], [], False
     for ek in [''] + ['M%d' % i for i in range(1, 10)]:
         url = TABAN + gun.strftime('%Y/%m/%Y%m%d') + ek + '.htm'
-        sayfa = al(url)
-        if not sayfa or 'Resm' not in sayfa:
+        try:
+            sayfa = al(url)
+        except Ulasilamadi as e:
+            sorun.append(str(e))
+            if not ek:
+                break  # Site kapalıysa mükerrerler de okunamaz.
+            continue
+        if not sayfa:
             if ek:
                 break
             continue
+        if 'Resm' not in sayfa:
+            # Site, olmayan sayı için 200 koduyla başka bir sayfa da verebilir; mükerrerde bu “yok” demektir.
+            if ek:
+                break
+            sorun.append(f'{url}: beklenen fihrist sayfası gelmedi')
+            continue
+        if not ek:
+            okundu = True
         for metin, link in basliklar(sayfa, url):
             for konu, (ifadeler, dosyalar) in KONULAR.items():
                 if any(i.lower() in metin.lower() for i in ifadeler):
                     bulgu.append({'tarih': gun.isoformat(), 'sayi': 'asıl' if not ek else ek[1:] + '. mükerrer', 'konu': konu,
                                   'baslik': metin, 'url': link, 'dosyalar': dosyalar, 'fihrist': url})
                     break
-    return bulgu
+    return bulgu, sorun, okundu
 
 
 def main():
@@ -84,21 +110,34 @@ def main():
     ap.add_argument('--json', action='store_true')
     a = ap.parse_args()
     son = dt.date.fromisoformat(a.gun)
-    hepsi = []
+    hepsi, sorunlar, yayimsiz = [], [], []
     for i in range(a.geri, -1, -1):
-        hepsi += gun_tara(son - dt.timedelta(days=i))
+        gun = son - dt.timedelta(days=i)
+        bulgu, sorun, okundu = gun_tara(gun)
+        hepsi += bulgu
+        sorunlar += sorun
+        if not okundu and not sorun:
+            yayimsiz.append(gun.isoformat())
     if a.json:
         json.dump(hepsi, sys.stdout, ensure_ascii=False, indent=1)
         print()
     else:
         for b in hepsi:
             print(f"{b['tarih']} ({b['sayi']}) [{b['konu']}] {b['baslik']}\n  {b['url']}\n  → {b['dosyalar']}")
-        if not hepsi:
-            print('İlgili başlık yok.')
+        if not hepsi and not sorunlar:
+            print('İlgili başlık yok.' if not yayimsiz else 'Okunan sayılarda ilgili başlık yok.')
+    for g in yayimsiz:
+        print(f'YAYIMLANMAMIŞ: {g} tarihli asıl sayı bulunamadı; sonra yeniden bak.', file=sys.stderr)
+    for s in sorunlar:
+        print('ULAŞILAMADI: ' + s, file=sys.stderr)
+    if sorunlar:
+        print('Resmî Gazete taraması eksik; “ilgili başlık yok” sonucu çıkarılamaz.', file=sys.stderr)
+        return 2
+    return 0
 
 
 if __name__ == '__main__':
     try:
-        main()
+        sys.exit(main())
     except BrokenPipeError:
         pass
