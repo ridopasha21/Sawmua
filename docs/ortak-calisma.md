@@ -859,3 +859,6 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 22.12.2026 · Maviş · KEMT özel KDV seçim düğmesi
 
 - Kapsam: KEMT’te külçe bedeli düşümü açık bir seçimle açılır. Kapalıyken tarifedeki normal KDV hesabı akmaya devam eder. 3065 m.23/e kapsamındaki eşyanın düşümsüz hesabı kesin sayılmaz. Doğrulanmış KDV tutarına kısayol ve eksiksiz özel hesapta normal kaydetme korunur. Vergi motoru ve kaynaklar değişmeyecek.
+
+- Dosyalar: `kemt/{app.js,index.html}`, `e2e/kemt-{birim,sepet-tarih,altin-yedek}.spec.js`, `docs/kullanici-istekleri.md`. Aç/kapat, kesin KDV kısayolu ve yedek uyumu Chromium’da doğrulandı.
+- PR: [Özel KDV seçimi ve kesin tutar kısayolu](https://github.com/ridopasha21/Sawmua/pull/152).
