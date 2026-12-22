@@ -1,6 +1,7 @@
 // Oyunların DOM’suz katmanı. Sorular sitenin kendi verisinden kurulur; rastgelelik dışarıdan verilebilir (test için).
 import { hazirHesap, hazirListe } from './hazir-esya.js';
 import { AYRIM } from '../data/oyun-ayrim.js';
+import { ESYA_GORSEL } from '../data/oyun-gorsel.js';
 
 export const karistir = (dizi, r = Math.random) => { const a = [...dizi]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const kisalt = (m, n = 120) => m.length <= n ? m : m.slice(0, n).replace(/\s+\S*$/, '') + '…';
@@ -8,6 +9,9 @@ export const noktali4 = k => k.slice(0, 2) + '.' + k.slice(2);
 const poz = x => x.gtip.slice(0, 4);
 // GTİP’i tartışmalı işaretlenen hazır eşya soru yapılmaz.
 const guvenli = hazirListe.filter(x => !x.kontrol);
+const gorseller = new Map(Object.entries(ESYA_GORSEL).flatMap(([id, nolar]) => nolar.map(no => [no, id])));
+/** Eşyanın temsilî çizimi (oyunlar/gorsel.svg kimliği); yoksa boş. */
+export const gorselBul = no => gorseller.get(no) ?? '';
 
 /** Eşyanın dört haneli pozisyonu: bir doğru, üç yanlış. Yanlışların en az biri aynı fasıldan gelir (varsa). oncelik: önce sorulacak fasıllar. */
 export function gtipSorulari(adet = 10, r = Math.random, oncelik = []) {
@@ -17,7 +21,7 @@ export function gtipSorulari(adet = 10, r = Math.random, oncelik = []) {
   return (oncelik.length ? karistir(secim, r) : secim).map(x => {
     const d = poz(x), yakin = karistir(tum.filter(k => k !== d && k.slice(0, 2) === d.slice(0, 2)), r).slice(0, 2);
     const uzak = karistir(tum.filter(k => k.slice(0, 2) !== d.slice(0, 2)), r).slice(0, 3 - yakin.length);
-    return { soru: x.ad, gtip: x.gtip, dogru: d, secenekler: karistir([d, ...yakin, ...uzak], r) };
+    return { soru: x.ad, gorsel: gorselBul(x.no), gtip: x.gtip, dogru: d, secenekler: karistir([d, ...yakin, ...uzak], r) };
   });
 }
 export const ayrimSorulari = (adet = 10, r = Math.random) => karistir(AYRIM, r).slice(0, adet).map(x => ({ ...x, secenekler: karistir([x.dogru, x.yanlis], r) }));
@@ -30,7 +34,7 @@ export function vergiSorulari(tarih, adet = 10, r = Math.random) {
     if (sorular.length === adet) break;
     const s = hazirHesap(x, tarih, '1', DUELLO_KIYMET);
     if (!s.tamam) continue;
-    const y = { ad: x.ad, gtip: x.gtip, vergi: s.toplam, satirlar: s.satirlar.filter(t => t.tutar > 0n).map(t => t.ad + ' ' + t.oranMetni) };
+    const y = { ad: x.ad, gorsel: gorselBul(x.no), gtip: x.gtip, vergi: s.toplam, satirlar: s.satirlar.filter(t => t.tutar > 0n).map(t => t.ad + ' ' + t.oranMetni) };
     // Fark en az 50 TL olsun; başa baş soru sorulmaz.
     const i = havuz.findIndex(z => { const f = z.vergi - y.vergi; return (f < 0n ? -f : f) >= 5000n; });
     if (i < 0) { havuz.push(y); continue; }
@@ -60,7 +64,7 @@ export function yapboz(agac, fasilAdi, esya, r = Math.random) {
   if (z.length < 3) return null;
   const sira = [{ kod: kod.slice(0, 2), metin: 'Fasıl ' + kod.slice(0, 2) + ': ' + fasilAdi }, ...z].map(p => ({ ...p, metin: kisalt(p.metin) }));
   let parcalar; do parcalar = karistir(sira, r); while (parcalar.every((p, i) => p.metin === sira[i].metin));
-  return { ad: esya.ad, gtip: esya.gtip, sira, parcalar };
+  return { ad: esya.ad, gorsel: gorselBul(esya.no), gtip: esya.gtip, sira, parcalar };
 }
 export const yapbozAdaylari = (r = Math.random) => karistir(guvenli, r);
 

@@ -63,6 +63,20 @@ test('Oyunlar: fasıl eşleştirme ve yapboz sonuna kadar oynanır', async ({ pa
   }
   await expect(page.locator('.oyun-sonuc h3')).toContainText('/ 5 yapboz hatasız');
 });
+test('Oyunlar: eşya çizimi soruda ve vergi seçeneklerinde gerçekten çizilir', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-22T09:00:00Z'));
+  await page.reload();
+  const cizildi = yer => expect.poll(() => yer.evaluate(u => u.getBBox().width)).toBeGreaterThan(5);
+  await ac(page, 'ayrim');
+  await cizildi(page.locator('.soru-bas .gorsel use'));
+  await page.locator('#geri').click();
+  await ac(page, 'vergi');
+  await expect(page.locator('.secenekler .gorsel')).toHaveCount(2);
+  await cizildi(page.locator('.secenekler .gorsel use').first());
+  await page.locator('#geri').click();
+  await ac(page, 'yapboz');
+  await cizildi(page.locator('.soru-bas .gorsel use'));
+});
 test('Oyunlar: telefonda yatay taşma yok', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   const tasma = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

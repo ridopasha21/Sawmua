@@ -7,6 +7,11 @@
 - Çalışma yerlerine Vergi Masası eklendi; telefonda kartlar iki sütun ve daha kısa.
 - Depo gizleneceği için ana sayfadaki GitHub bağlantıları (değişiklikler, “Hata veya eksik bildir”) kaldırıldı.
 
+## 22.12.2026: Oyunlarda eşya görseli
+
+- GTİP Avcısı, “Hangisi, neden?”, GTİP Yapbozu ve vergi oyununda eşyanın renkli çizimi görünür. Fasıl eşleştirmede eşya olmadığı için çizim yoktur.
+- Çizimler temsilîdir; malzeme, marka ve ölçü göstermez. Bir kısmı Microsoft Fluent Emoji (MIT lisansı, `oyunlar/gorsel-lisans.txt`), kalanı sawmua için çizildi. Fotoğraf ve BTB görseli kopyalanmadı; dışarıdan bir şey yüklenmez.
+
 ## 22.12.2026: 2027 yılbaşı hazırlığı
 
 - Süresi dolan yıllık listeler (V–VII sayılı listeler, ürün güvenliği, izne tabi eşya, kullanılmış eşya) 1 Ocak 2027’den sonraki tarihte artık kesin “var” ya da “yok” demez; “Kontrol et” yazar ve listenin hangi döneme ait olduğunu söyler.
