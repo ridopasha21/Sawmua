@@ -791,3 +791,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Üçüncü kullanıcı bildirimi: 2026 cetvelinde doğrulanmış ve 2187/10701 listesinin kapsamı dışında kalan tam GTİP’te kültür kesintisi otomatik 0 TL. Liste kapsamındaki, teknik şartlı, tanımsız ve tarih dışı kodlar otomatik sıfır almaz. Elle girilen tutar/oran/matrah korunur. `modules/kultur-kesintisi.js` ortak eşleştirmeyi kullanır. Dayanak: [2187](https://www.resmigazete.gov.tr/eskiler/2020/03/20200304-15.pdf) ve [10701](https://www.resmigazete.gov.tr/eskiler/2025/12/20251219-10.pdf).
 
 - PR: [#140](https://github.com/ridopasha21/Sawmua/pull/140).
+
+### 22.12.2026 · Maviş · KEMT birim kıymet hesabının sonucu
+
+- Kapsam: KEMT hesap penceresi ve tarayıcı testi. Birim kıymetten oluşan CIF, eksik vergi ve kullanıcı onayı birbirinden ayrılacak. Vergi motoru, tarife verisi ve diğer dallar değişmeyecek.
+- Uygulama: Yeni girdiyle otomatik doldurulan vergileri ilk önizlemeye ve kaydetme imzasına kat. Altı KEMT vergisi belirliyse onay öncesi CIF yanında yalnız ön hesap göster; eksikse adını yaz. Belgeye aktarımda mevcut vergi tamlığı onayı korunur.
+- Dosyalar: `kemt/{app.js,index.html}`, `e2e/kemt-{birim,akisi}.spec.js`, `docs/kullanici-istekleri.md`. Kontrol: 13 × 3.500 TL, eksik kültür kesintisi, onay ve belgeye aktarım. Açık: canlı yayın onayı.
+- PR: [KEMT birim kıymet hesabı](https://github.com/ridopasha21/Sawmua/pulls?q=is%3Apr+head%3Amavis%2Fkemt-birim-sonuc).

@@ -35,7 +35,8 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
     await expect(field('gtip')).toHaveValue(code);
     await expectRates();
 
-    await expect(save).toBeDisabled();
+    await expect(dialog.locator('#calc-preview')).not.toContainText('Koşullu');
+    await expect(dialog.locator('#calc-preview')).toContainText('7690,00 TL');
     await expect(field('trt-amount')).toHaveValue('0');
     await expect(field('culture-amount')).toHaveValue('0');
   });
