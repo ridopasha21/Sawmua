@@ -36,12 +36,13 @@ test('KEMT: gram birimli altın CIF olarak hesaplanır, gümrüklenmiş değer �
   await f('quantity').fill('163.6'); await f('unit').fill('gram'); await f('taxDate').fill('2026-12-21'); await f('unitValue').fill('6.150,0000');
   await expect(f('cif')).toHaveValue('1006140.00');
   await expect(f('gv-rate')).toHaveValue('2.5');
-  await f('kdv-rate').fill('20');
+  await f('kulceMilyem').fill('916');
+  await f('kulceFiyat').fill('6150');
   await d.locator('#all-taxes').check();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
   if(await d.locator('#calc-optional-resolve').isVisible())await d.locator('#calc-optional-resolve').click();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await expect(d.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 1.811.052,00 TL');
+  await expect(d.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 1.626.727,15 TL');
   await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
   await expect(page.locator('#status')).toContainText('havuza eklendi');
   await page.locator('#tax-bank > summary').click();
@@ -53,7 +54,7 @@ test('KEMT: gram birimli altın CIF olarak hesaplanır, gümrüklenmiş değer �
   await page.locator('#bank-transfer').click();
   await page.locator('#preview').click();
   await expect(page.locator('#lines tbody td.customs-value')).toHaveCount(2);
-  await expect(page.locator('#lines tbody td.customs-value').first()).toHaveText('1.811.052,00');
+  await expect(page.locator('#lines tbody td.customs-value').first()).toHaveText('1.626.727,15');
   await expect(page.locator('#lines tbody [data-value-column=unitValue]')).toHaveText(['6.150,00','6.150,00']);
   await expect(page.locator('#lines tbody [data-value-column=cif]')).toHaveText(['1.006.140,00','1.071.945,00']);
 });
@@ -70,7 +71,7 @@ test('KEMT: altın ziynette KDV matrahından külçe bedeli düşülür',async({
   await expect(f('kulceMilyem')).toHaveValue('916');
   await f('kulceFiyat').fill('6150');
   await expect(d.locator('#kulce-note')).toContainText('921.624,24 TL');
-  await d.getByRole('button',{name:/KDV %20/}).click();
+  await expect(f('kdv-rate')).toHaveValue('20');
   await d.locator('#all-taxes').check();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
   if(await d.locator('#calc-optional-resolve').isVisible())await d.locator('#calc-optional-resolve').click();
@@ -117,4 +118,26 @@ test('KEMT: birim kıymette bilinmeyen vergi toplam değere dahil edilmez',async
   await expect(d.locator('#unit-value-result')).not.toContainText('45.500,00 TL');
   await f('culture-amount').fill('0');
   await expect(d.locator('#unit-value-result')).toContainText('Gümrüklenmiş değer ön hesabı: 45.500,00 TL');
+});
+
+test('KEMT: külçe bilgileri girilmeden %20 otomatik ön hesap olur ve belgeye geçmez',async({page})=>{
+  await page.goto('/kemt/');
+  await page.locator('#event-date').fill('2026-12-22');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const d=page.locator('#row-dialog'), f=n=>d.locator('input[name="'+n+'"]');
+  await f('description').fill('Test ziynet eşyası'); await f('gtip').fill('7113.19.00.00.11');
+  await f('quantity').fill('3'); await f('unit').fill('gram'); await f('unitValue').fill('6150');
+  await expect(f('kdv-rate')).toHaveValue('20');
+  await d.locator('#all-taxes').check();
+  await expect(d.locator('#calc-bases')).toContainText('düşüm yapılmamış matraha');
+  await expect(d.locator('#calc-result-lines')).toContainText('5535,00 TL');
+  await expect(d.locator('#save-item')).toBeDisabled();
+  await f('kulceMilyem').fill('916');
+  await expect(d.locator('#calc-result-lines')).toContainText('5535,00 TL');
+  await f('kulceFiyat').fill('6000');
+  await expect(d.locator('#calc-result-lines')).toContainText('2237,40 TL');
+  await expect(d.locator('#calc-preview')).toContainText('29.912,40 TL');
+  await expect(d.locator('#save-item')).toBeEnabled();
+  await d.locator('#save-item').click();
+  await expect(page.locator('#lines tbody td.customs-value')).toHaveText('29.912,40');
 });

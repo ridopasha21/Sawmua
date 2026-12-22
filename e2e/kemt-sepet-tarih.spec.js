@@ -32,7 +32,12 @@ test('KEMT: farklı tarihli havuz kayıtları aynı sepete girer, eski oranlar a
   await expect(page.locator('#sheet-count')).toHaveText('2 kalem');
   await expect(page.locator('#bank-status')).toContainText('1 farklı tarihli kalem');
   await expect(page.locator('#lines tbody td.customs-value').last()).toHaveText('-');
+  await expect(page.locator('[data-archive-value-preview]').last()).toHaveText('Ön hesap: 75.575,50 TL · CIF onaysız');
   await expect(page.getByLabel('2. kalem Gümrük vergisi (GV)',{exact:true})).toHaveValue('');
+  await page.getByRole('button',{name:'2. kalemi yeniden hesapla'}).click();
+  await expect(page.locator('#calc-preview')).toContainText('Gümrüklenmiş değer ön hesabı (CIF onaysız): 75.575,50 TL');
+  await expect(page.locator('#row-calc [name=cif]')).toHaveValue('');
+  await page.locator('#calc-close').click();
   await page.emulateMedia({media:'print'});
   await expect(page.locator('#document')).toBeHidden();
   await expect(page.locator('#kemt-print-blocker')).toBeVisible();
@@ -46,6 +51,7 @@ test('KEMT: farklı tarihli havuz kayıtları aynı sepete girer, eski oranlar a
   await expect(page.locator('#sheet-count')).toHaveText('2 kalem');
   await expect(page.locator('#bank-date')).toHaveValue('2026-12-22');
   await page.getByLabel('2. kalem Miktar',{exact:true}).fill('12');
+  await expect(page.locator('[data-archive-value-preview]').last()).toBeHidden();
   await page.getByRole('button',{name:'2. kalemi yeniden hesapla'}).click();
   const d=page.locator('#row-dialog'),f=n=>d.locator('input[name="'+n+'"]');
   await expect(d.locator('#bank-review-note')).toContainText('eski toplam kıymet kaldırıldı');
@@ -91,6 +97,7 @@ test('KEMT: yıl değişince arşiv oranları ve kültür kesintisi sıfırı ak
   const d=page.locator('#row-dialog'),f=n=>d.locator('input[name="'+n+'"]');
   await expect(f('taxDate')).toHaveValue('2027-01-01');
   await expect(f('directValue')).toHaveValue('3500.00');
+  await expect(page.locator('[data-archive-value-preview]').last()).toBeHidden();
   await expect(f('cif')).toHaveValue('');
   for(const key of ['gv-rate','igv-rate','otvTotal-rate','kdv-rate','culture-amount'])await expect(f(key)).toHaveValue('');
 });

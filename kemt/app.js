@@ -8,13 +8,13 @@ import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.
 import { mountCart } from './cart.js?v=arsiv-kontrol';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
-import { calculateItem } from './calculate.js';
+import { calculateItem } from './calculate.js?v=kulce-kdv';
 import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, gtsDisiMetni } from '../modules/mense.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
-import { requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js';
+import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
 import { birimCarpimi, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=sepet-tarih';
 
@@ -76,6 +76,20 @@ function clearReviewRow(row){
   for(const key of ['_savedCalc','_calcStale','_olcekKaynak','_editedKeys'])delete row[key];
   row._bankReview.freshValue=true;
 }
+function archiveValuePreview(row){
+  const date=row._bankReview?.date;
+  if(documentDirection!=='İthalat'||!validDate(date)||!row.directValue||
+    reviewAmounts.some(key=>key!=='directValue'&&row[key])||
+    !kulturUygulanmaz(String(row.gtip??'').replaceAll('.',''),date)||trtOlasi(row.gtip).length)return '';
+  try{
+    const result=calculateItem({...row,quantity:String(row.quantity).replace(',','.')},{
+      directValue:row.directValue,standardImport:true,useTariff:true,taxDate:date,
+      taxes:{trt:{amount:'0'},culture:{amount:'0'}}
+    },documentDirection);
+    if(result.missingTariff.length||!result.directTotal)return '';
+    return asTl(cents(result.directTotal))+' TL · CIF onaysız'+(result.kulceKdvOnHesap?' · külçe düşülmedi':'');
+  }catch{return '';}
+}
 function editor() {
   document.body.toggleAttribute('data-kemt-review',rows.some(row=>row._bankReview));
   const table=tag('table'),head=tag('thead'),body=tag('tbody');
@@ -83,6 +97,14 @@ function editor() {
   rows.forEach((row,i)=>{
     const tr=tag('tr');tr.append(tag('td',i+1));
     const hucreler={};
+    const archivePreview=row._bankReview?tag('small'):null;
+    const paintArchivePreview=()=>{
+      if(!archivePreview)return;
+      const amount=archiveValuePreview(row);
+      archivePreview.textContent=amount?'Ön hesap: '+amount:'';
+      archivePreview.hidden=!amount;
+    };
+    paintArchivePreview();
     for (const [key,label] of editorColumns()) {
       const td=tag('td'), input=tag('input');
       input.value=row[key]??'';input.maxLength=300;
@@ -102,7 +124,7 @@ function editor() {
         const reviewChanged=row._bankReview&&reviewKeys.includes(key)&&input.value!==row[key];
         row[key]=input.value;
         if(reviewChanged){
-          clearReviewRow(row);
+          clearReviewRow(row);paintArchivePreview();
           for(const k of reviewAmounts)if(hucreler[k])hucreler[k].value='';
           invalidate();status('Kalem değişti. Yeniden hesapla ile yeni toplam kıymeti gir.');
           return;
@@ -119,9 +141,12 @@ function editor() {
           input.title='Bu kalemde kıymet miktarla otomatik değişmiyor (navlun, sabit tutar veya tam bölünmeyen kıymet). Hesapla ile yeniden hesaplayın.';
         }
         if(row._savedCalc && key!=='model') {row._calcStale=true;(row._editedKeys??=new Set()).add(key);}
+        paintArchivePreview();
         invalidate();
       });
-      td.append(input);tr.append(td);
+      td.append(input);
+      if(key==='value'&&archivePreview){archivePreview.dataset.archiveValuePreview='';td.append(archivePreview);}
+      tr.append(td);
     }
     const td=tag('td'),button=tag('button','Sil'),calc=tag('button',row._bankReview?'Yeniden hesapla':'Hesapla');
     calc.type='button';calc.setAttribute('aria-label',(i+1)+'. kalemi '+(row._bankReview?'yeniden ': '')+'hesapla');
@@ -534,6 +559,10 @@ function updateCalcPreview() {
   });
   const code=importing?form.elements.gtip.value:'',date=form.elements.taxDate.value;
   let matches=importing&&!form.elements.manualTariff.checked?gtipTaxes(code,date):[];
+  if(importing&&!form.elements.manualTariff.checked&&validDate(date)&&!matches.some(r=>r.kind==='KDV')){
+    const vat=kulceDusumluKdv(code,date);
+    if(vat)matches.push(vat);
+  }
   menseHesapla(importing&&!form.elements.manualTariff.checked?code:'',date);
   if(menseKural)matches=[...matches.filter(r=>r.kind!=='GV'),menseKural];
   const emyGv=matches.find(r=>r.kind==='GV'&&r.emy);
@@ -552,12 +581,13 @@ function updateCalcPreview() {
       field.value='';
       field.readOnly=false;
       field.removeAttribute('title');
-      delete field.dataset.tariffRate;
+      delete field.dataset.tariffRate;delete field.dataset.kulceOrani;
     }
     const {rate,rule}=fills[key];
     if(rate!==null){
       field.value=rate;
-      field.readOnly=true;
+      field.readOnly=!rule.kulceDusumu;
+      if(rule.kulceDusumu)field.dataset.kulceOrani='true';
       field.dataset.tariffRate='true';
       field.title='Tarife: '+taxRateText(rule)+' · '+taxPeriodText(rule);
     }
@@ -617,7 +647,7 @@ function updateCalcPreview() {
     putAutoBases(preview.result,preview.pending.length>0);
     // Canlı hesap: girdiler yeterliyse sonuç kendiliğinden görünür; Hesapla’ya basmak gerekmez.
     if(preview.result.audit.some(t=>!preview.pending.includes(t.key))){
-      if(!preview.pending.length)checkedCalculation={signature:hesapImzasi(draft,context,direction),result:preview.result};
+      if(!preview.pending.length&&!preview.result.kulceKdvOnHesap)checkedCalculation={signature:hesapImzasi(draft,context,direction),result:preview.result};
       showCalculation(preview.result,preview.pending,draft,{sessiz:true});
     }else showUnitValueResult(preview.result,preview.pending);
   } catch(err) {
@@ -732,6 +762,10 @@ function showUnitValueResult(result,pending){
     return;
   }
   const preview=cents(result.fields.cif)+cents(result.knownTax);
+  if(result.kulceKdvOnHesap){
+    out.textContent='Gümrüklenmiş değer ön hesabı: '+asTl(preview)+' TL (külçe düşümü yapılmadı).';
+    return;
+  }
   out.textContent='Gümrüklenmiş değer ön hesabı: '+asTl(preview)+' TL. Belgeye aktarmak için vergilerin tamamını onayla.';
 }
 function showCalculation(result,pending=[],draft,{sessiz=false}={}){
@@ -742,6 +776,7 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
     const row=tag('tr'), label=tag('th',t.short);label.scope='row';
     const rate=t.rule?taxRateText(t.rule):t.rate&&/^\d+(?:[.,]\d+)?$/.test(t.rate)?'%'+t.rate.replace('.',','):t.rate||'—';
     const amount=tag('td',t.amount+' TL');amount.className='amount';
+    if(t.key==='kdv'&&result.kulceKdvOnHesap)label.textContent+=' (ön hesap)';
     row.append(label,tag('td',t.basis||'—'),tag('td',rate),amount);lines.append(row);
   }
   putAutoBases(result,pending.length>0);
@@ -753,16 +788,20 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
     tag('strong','Kalemin gümrüklenmiş değeri: '+(calcValue?asTl(cents(calcValue))+' TL':'—')),
     tag('span','Belge toplam gümrüklenmiş değeri (önizleme): '+(pending.length?'—':documentValuePreview(result,draft))),
     tag('span',(pending.length?'Koşullu: '+pendingLabel(pending)+' uygulanmıyorsa. ':'')+'Vergi toplamı'+provisional+': '+result.knownTax+' TL'));
-  if(result.directTotal)$('calc-preview').append(tag('span','Kıymet + hesaplanan vergi (ön hesap): '+asTl(cents(result.directTotal))+' TL'));
+  if(result.directTotal){
+    const archivePreview=activeRow?._bankReview&&result.provisionalBasis==='Kıymet'&&!pending.length&&!result.missingTariff.length;
+    $('calc-preview').append(tag('span',(archivePreview?'Gümrüklenmiş değer ön hesabı (CIF onaysız): ':'Kıymet + hesaplanan vergi (ön hesap): ')+asTl(cents(result.directTotal))+' TL'));
+  }
   $('calc-bases').textContent=[
     ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
+    ...(result.kulceKdvOnHesap?['Kaydetmek için külçe düşümü bilgilerini tamamla veya doğruladığın KDV matrahını ve oranını ya da KDV tutarını gir.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
     ...(result.provisionalBasis?['Gümrüklenmiş değer için '+(result.direction==='İthalat'?'CIF':'FOB')+' gerekli. Kullanılan kıymet: '+result.provisionalBasis+'.']:!f.value?['Vergi dökümü tamamlanmadan gümrüklenmiş değer hesaplanmaz.']:[])
   ].join(' · ');
   $('calc-results').hidden=false;
-  $('save-item').disabled=pending.length>0;
-  $('save-next-item').disabled=pending.length>0;
+  $('save-item').disabled=pending.length>0||result.kulceKdvOnHesap;
+  $('save-next-item').disabled=pending.length>0||result.kulceKdvOnHesap;
   if(!sessiz)$(pending.length?'calc-optional-resolve':'calc-preview').focus();
 }
 function updateDirectionFields(){
@@ -893,8 +932,8 @@ function kulceGuncelle(){
   if(!goster){$('kulce-note').textContent='';return;}
   if(!f.kulceGram.value&&/^gr(am)?$/i.test(f.unit.value.trim())&&f.quantity.value)f.kulceGram.value=f.quantity.value;
   const k=kulceBedeli(f.kulceGram.value,f.kulceMilyem.value,f.kulceFiyat.value);
-  $('kulce-note').textContent=k===null?'Düşüm için milyem ve külçe gram fiyatını gir. Boş bırakırsan KDV matrahından düşüm yapılmaz.'
-    :'Düşülecek külçe bedeli: '+asTl(cents(k))+' TL. KDV oranı (genel %20) KDV satırına girilmeli; matrah boş kalmalı.';
+  $('kulce-note').textContent=k===null?'Gram, milyem veya külçe gram fiyatı eksikse otomatik KDV, düşüm yapılmadan yalnız ön hesap olarak gösterilir.'
+    :'Düşülecek külçe bedeli: '+asTl(cents(k))+' TL. Otomatik düşüm için KDV matrahını boş bırak.';
 }
 for(const n of ['gtip','unit','quantity','kulceGram','kulceMilyem','kulceFiyat'])$('row-calc').elements[n].addEventListener('input',kulceGuncelle);
 $('kulce-ayar').addEventListener('change',()=>{
@@ -925,6 +964,7 @@ $('row-calc').addEventListener('input',event=>{
     }
     form.dataset.reviewIdentity=identity;
   }
+  if(event.target.dataset.kulceOrani==='true'){delete event.target.dataset.kulceOrani;delete event.target.dataset.tariffRate;event.target.removeAttribute('title');}
   if(event.target.dataset.otomatik==='true'){delete event.target.dataset.otomatik;event.target.removeAttribute('title');}
   if(event.target.name==='ozelOtv')event.target.dataset.kullanici='true';
   if(event.target.id==='standard-import')event.target.dataset.kullanici='true';
@@ -957,7 +997,7 @@ $('row-calc').addEventListener('submit',event=>{
       const {result,pending}=calculateWithBases(draft,request,direction);
       updateCalcPreview();
       if(!result.audit.some(t=>!pending.includes(t.key)))throw new Error('En az bir vergi hesapla. Yalnız uygulanmadığını doğruladığın vergiye 0 gir.');
-      if(!pending.length)checkedCalculation={signature,result};
+      if(!pending.length&&!result.kulceKdvOnHesap)checkedCalculation={signature,result};
       showCalculation(result,pending,draft);
       return;
     }

@@ -111,3 +111,22 @@ test('EMY oranı girildiğinde GV gibi kıymet üzerinden hesaplanır',()=>{
   const v=calculateItem({description:'Balık',quantity:'1',unit:'kg'},{cif:'1000',taxes:{gv:{rate:'10'},emy:{rate:'14'}}},'İthalat');
   assert.deepEqual([v.fields.gv,v.fields.emy],['100,00','140,00']);
 });
+
+test('KEMT: ziynette otomatik KDV eksik külçe verisiyle yalnız ön hesap, tam veriyle düşümlü',()=>{
+  const gold={...item,gtip:'7113.19.00.00.11',quantity:'3',unit:'gram'};
+  const r={cif:'18450',standardImport:true,useTariff:true,taxDate:'2026-12-22',complete:true,
+    kulceGram:'3',taxes:{trt:{amount:'0'},culture:{amount:'0'}}};
+  for(const fields of [{},{kulceMilyem:'916'}]){
+    const v=calculateItem(gold,{...r,...fields},'İthalat');
+    assert.deepEqual([v.fields.kdv,v.fields.value,v.kulceKdvOnHesap],['5535,00','',true]);
+    assert.equal(v.audit.find(t=>t.key==='kdv').basis,'27675,00');
+  }
+  const fixed=calculateItem(gold,{...r,kulceMilyem:'916',kulceFiyat:'6000'},'İthalat');
+  assert.deepEqual([fixed.fields.kdv,fixed.fields.value,fixed.kulceKdvOnHesap],['2237,40','29912,40',false]);
+  const manual=calculateItem(gold,{...r,taxes:{...r.taxes,kdv:{amount:'123'}}},'İthalat');
+  assert.equal(manual.fields.kdv,'123,00'); assert.equal(manual.kulceKdvOnHesap,false);
+  const outOfWindow=calculateItem(gold,{...r,taxDate:'2027-01-01'},'İthalat');
+  assert.equal(outOfWindow.fields.kdv,'');
+  const unworked=calculateItem({...gold,gtip:'7108.12.00.00.00'},r,'İthalat');
+  assert.equal(unworked.fields.kdv,'');
+});

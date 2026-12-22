@@ -1,4 +1,4 @@
-import { requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js';
+import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
 import { validDate } from '../hesaplama.js';
 import { gtipTaxes,taxRateText } from '../modules/gtip-tax.js';
 import { exciseAmounts,amountNotes } from '../modules/excise.js';
@@ -50,6 +50,10 @@ export function calculateItem(row, input, direction) {
   const provisionalBasis=primaryBase===null&&otherBase!==null?(directValue!==null?'Kıymet':direction==='İthalat'?'FOB':'CIF'):'';
   const taxAmounts={};
   let rates=input.useTariff&&direction==='İthalat'?gtipTaxes(row.gtip,input.taxDate):[];
+  if(input.useTariff&&direction==='İthalat'&&validDate(input.taxDate)&&!rates.some(r=>r.kind==='KDV')){
+    const vat=kulceDusumluKdv(row.gtip,input.taxDate);
+    if(vat)rates.push(vat);
+  }
   // Menşe ülke seçildiyse GV, 3350 tablosundaki o ülkenin sütunundan gelir (aynı GTİP ve doğrulama penceresi içinde).
   const mense=input.gvMense, dig=v=>String(v??'').replace(/\D/g,'');
   if(input.useTariff&&direction==='İthalat'&&mense?.kind==='GV'&&dig(mense.gtip)===dig(row.gtip)&&validDate(input.taxDate)&&
@@ -80,8 +84,12 @@ export function calculateItem(row, input, direction) {
   // Ziynet eşyası ve sikkede KDV matrahından külçe bedeli düşülür (KDV Kanunu m.23/e; KDV GUT III/A-4.2).
   // Has gramı miktardan kendiliğinden dolar; düşüm milyem veya fiyat girilince başlar.
   const kulceGirildi=[input.kulceMilyem,input.kulceFiyat].some(entered);
+  const kdv=taxInputs.kdv??{};
+  const autoKulce=rates.some(r=>r.kulceDusumu)&&standard&&entered(kdv.rate)&&!entered(kdv.base)&&!entered(kdv.amount);
+  const eksikKulce=!([input.kulceGram,input.kulceMilyem,input.kulceFiyat].every(entered));
+  const kulceKdvOnHesap=autoKulce&&eksikKulce;
   let kulce=null;
-  if(kulceGirildi){
+  if(kulceGirildi&&!kulceKdvOnHesap){
     const k=kulceBedeli(input.kulceGram,input.kulceMilyem,input.kulceFiyat);
     if(k===null)throw new Error('Külçe bedeli düşümü: has hesabına giren gram, milyem (en çok 1000) ve külçe gram fiyatını eksiksiz gir.');
     if(direction!=='İthalat'||!standard)throw new Error('Külçe bedeli düşümü yalnız standart ithalat KDV matrahında uygulanır.');
@@ -220,19 +228,20 @@ export function calculateItem(row, input, direction) {
     const amount=direct??(hasRate?roundedProduct(basis,divideBy(parsePercent(calc.rate,label+' oranı'),100)):null);
     if(key==='kdv'&&kulce!==null&&!automatic)throw new Error('Külçe bedeli düşümü için KDV matrahını boş bırak (otomatik matrah) ve standart ithalatı aç.');
     if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount),automatic:autoBasis(key),rule:automaticRates.get(key),
+      ...(key==='kdv'&&kulceKdvOnHesap?{notes:'KDV ön hesabı: külçe düşümü bilgileri eksik, oran düşüm yapılmamış matraha uygulandı.'}:{}),
       ...(key==='kdv'&&kulce!==null?{notes:'KDV matrahından külçe bedeli düşüldü: '+String(input.kulceGram).trim()+' gr × '+String(input.kulceMilyem).trim()+'/1000 × '+String(input.kulceFiyat).trim()+' TL = '+plain(kulce)+' TL (KDV Kanunu m.23/e).'}:{})});
     taxAmounts[key]=amount;
   }
   const known=Object.values(taxAmounts).filter(amount=>amount!==null);
   const sum=known.length ? known.reduce((a,b)=>a+b,0n) : null;
   const missingTariff=input.useTariff&&direction==='İthalat'?['gv','igv','otvTotal','kdv','trt','culture'].filter(k=>taxAmounts[k]===null):[];
-  const complete=input.complete===true&&!provisionalBasis&&missingTariff.length===0;
+  const complete=input.complete===true&&!provisionalBasis&&!kulceKdvOnHesap&&missingTariff.length===0;
   if(input.complete===true&&sum===null)throw new Error('Vergilerin tamamı girildiyse en az bir vergi tutarı belirtin. Vergi yoksa ilgili kaleme açıkça 0 yazın.');
   const value=complete&&primaryBase!==null ? primaryBase+sum : null;
   if(primaryBase===null && sum===null && otherBase===null) throw new Error('Kıymet veya vergi girdisi yok.');
   return {
     fields:{directValue:plain(directValue),fob:plain(fob),cif:plain(cif),tax:complete?plain(sum):'',value:plain(value),
       ...Object.fromEntries(Object.entries(taxAmounts).map(([key,amount])=>[key,plain(amount)]))},
-    knownTax:plain(sum), directTotal:plain(directValue!==null&&sum!==null?directValue+sum:null), direction, complete, audit, provisionalBasis,missingTariff
+    knownTax:plain(sum), directTotal:plain(directValue!==null&&sum!==null?directValue+sum:null), direction, complete, audit, provisionalBasis,missingTariff,kulceKdvOnHesap
   };
 }
