@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Sayfa üstleri tek düzende
+
+- Bütün sayfaların üst satırı aynı oldu: solda ana sayfaya dönen SM simgesi, yanında büyük harfle sayfanın adı (ör. KEMT VARAKASI). Altındaki ana başlık da büyük harfle yazılır.
+- Başlığın üstündeki küçük yazılar kaldırıldı. Eğitim, Tarife çalışma, Muayene kontrol ve Tarih karşılaştırma sayfalarının üst satırındaki bağlantılar başlığın altına indi.
+- Yazdırılan belgeler değişmedi.
+
 ## 23.12.2026: Maskotlar
 
 - Ana sayfadaki “Nasıl kullanılır?” bölümünde her işe bir maskot eşlik eder: vergi hesabında gümrük etiketi, kod araştırmada arama köpeği, KEMT hazırlamada kaşe. Adıma göre bakar, inceler ve sonunda damga basar. Oyunlar sayfasını mühürlü konteyner karşılar.

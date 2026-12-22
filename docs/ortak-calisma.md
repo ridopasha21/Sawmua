@@ -973,3 +973,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi dört maskotun yerine göre kullanılmasını istedi: etiket (vergi), arama köpeği (araştırma), kaşe (KEMT anlatımı), konteyner (Oyunlar).
 - Çizimler `index.html` ve `oyunlar/index.html` içinde (`svg.maskot`), ortak stil ve hareket `maskot.css`. İşi `#nasil[data-is]`, adımı `#nasil[data-adim]` belirler (`anasayfa.js`).
 - Maskot çalışma ekranlarına, KEMT çıktısına ve başka belgeye konmaz. `kemt/` dosyaları değişmedi.
+
+### 23.12.2026 · Claude · Sayfa üstleri tek düzende
+
+- Üst satır her sayfada aynı: `.topbar > .breadcrumb > a.ust-ev (SM + sawmua) + .ust-sayfa`. Stil `panel.css` sonunda; büyük harf CSS ile verilir, metin HTML’de normal yazılır. Araştırma kendi üst şeridini korur.
+- `kemt/` dokunuşu: yalnız `index.html` üst satırı. Belge, hesap ve yazdırma değişmedi.

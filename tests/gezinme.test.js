@@ -41,9 +41,9 @@ test('ana sayfada ve mobil menüde Araştırma, KEMT, Tarife Karşılaştırma, 
   assert.match(ana, /<form class="hizli-hesap" action="\.\/hesap\/" method="get"/);
 });
 
-test('yan menü telefonda gizli olduğu için üst satırdaki “sawmua” ana sayfaya götürür', () => {
+test('yan menü telefonda gizli olduğu için üst satırdaki marka ana sayfaya götürür', () => {
   for (const dosya of SAYFALAR.slice(1)) {
     const html = readFileSync(new URL('../' + dosya, import.meta.url), 'utf8');
-    assert.match(html, /<p class="breadcrumb"><a href="\.\.\/">sawmua<\/a> \/ [^<]+<\/p>/, dosya);
+    assert.match(html, /<p class="breadcrumb"><a class="ust-ev" href="\.\.\/"[^>]*>.*?sawmua<\/span><\/a><span class="ust-sayfa">[^<]+<\/span><\/p>/, dosya);
   }
 });
