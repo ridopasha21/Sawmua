@@ -813,3 +813,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Sonuç: Miktar, birim veya GTİP değişince önceki kıymet ve vergi girdileri kaldırılır. Karışık tarihli satır doğrulanmadan varaka tarayıcının baskı önizlemesinde de görünmez. Sepet, elle seçim yapılmadığında olay tarihini esas alır; elle veya yedekten seçilen tarih korunur.
 - Dosyalar: `kemt/{app.js,cart.js,index.html,style.css}`, `e2e/kemt-sepet-tarih.spec.js`. Kontrol: aktarım sonrası 13 → 12, tarayıcı PDF’si, tarih seçiminin korunması ve 2026 → 2027 geçişi. Açık: canlı yayın onayı.
 - PR: [KEMT arşiv kontrolleri](https://github.com/ridopasha21/Sawmua/pull/144).
+
+### 22.12.2026 · Maviş · KEMT külçe düşümü eksikken KDV
+
+- Kapsam: KEMT hesap penceresi ve motoru, mevcut kaynaklı ziynet/sikke oran seçeneği ve testler. Külçe bilgisi eksikse düşümsüz KDV yalnız ön hesap olacak. Mevzuat oranları, normal KDV, istisnalar ve diğer modüller değişmeyecek.
+
+- Ek kapsam: Sepetten aktarılan farklı tarihli kalemlerde, yeni tarihin kayıtları yeterliyse satırda güncel vergilerle arşiv kıymeti üzerinden gümrüklenmiş değer ön hesabını göster. CIF onayı ve yazdırma koruması değişmeyecek.

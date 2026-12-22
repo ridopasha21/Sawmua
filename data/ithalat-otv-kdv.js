@@ -122,7 +122,7 @@ export const KDV_SATIRLARI = [
   ['701510', TIBBI('Numaralı gözlük camı'), '(II) 22'],
   ['701810', secim('Boncuklar (II) sayılı listenin 5. sırasındadır.', ['10', 'Boncuk'], ['20', 'Diğer']), '(II) 5'],
   ['7106 7108', ozel('Külçe altın ve külçe gümüş ithali KDV’den istisnadır (m.16/1-a ile m.17/4-g). İşlenmemiş veya yarı işlenmiş olup külçe sayılmayan eşyada KDV’yi elle gir.'), 'KDV Kanunu m.16/1-a ve m.17/4-g'],
-  ['711311 711319 711411 711419 711590000021 7118', secim('Altın veya gümüş içeren ziynet eşyası ve sikkede genel oran uygulanır; KDV matrahından eşyanın içerdiği külçe altın veya gümüş bedeli düşülür (KDV Kanunu m.23/e; KDV Genel Uygulama Tebliği III/A-4.2). Düşülecek bedeli “Külçe bedeli düşümü” bölümüne gir.', ['20', 'Ziynet eşyası veya sikke (genel oran)']), 'KDV Kanunu m.23/e · KDV GUT III/A-4.2'],
+  ['711311 711319 711411 711419 711590000021 7118', { kulceDusumu: true, ...secim('Altın veya gümüş içeren ziynet eşyası ve sikkede genel oran uygulanır; KDV matrahından eşyanın içerdiği külçe altın veya gümüş bedeli düşülür (KDV Kanunu m.23/e; KDV Genel Uygulama Tebliği III/A-4.2). Düşülecek bedeli “Külçe bedeli düşümü” bölümüne gir.', ['20', 'Ziynet eşyası veya sikke (genel oran)']) }, 'KDV Kanunu m.23/e · KDV GUT III/A-4.2'],
   ['8308', secim('Kopça ve ilikleme tertibatı (II) sayılı listenin 5. sırasındadır.', ['10', 'Giyim için kopça, ilikleme'], ['20', 'Diğer']), '(II) 5'],
   ['821410000012', '10', '(II) 14: kalemtıraş'],
   ['841869009919', secim('Yalnız süt soğutma tankları %10’dur.', ['10', 'Süt soğutma tankı'], ['20', 'Diğer']), '(II) 28'],

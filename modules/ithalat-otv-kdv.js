@@ -1,4 +1,4 @@
-import { KAYNAKLAR, KONTROL, KDV_SATIRLARI, OTV_SATIRLARI, OTV_YOK_GEC_FASILLAR } from '../data/ithalat-otv-kdv.js';
+import { KAYNAKLAR, KONTROL, KDV_SATIRLARI, OTV_SATIRLARI, OTV_YOK_GEC_FASILLAR } from '../data/ithalat-otv-kdv.js?v=kulce-kdv';
 import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
 
 // Bütün 12 haneli GTİP'ler için ithalatta ÖTV ve KDV kararı.
@@ -91,6 +91,16 @@ export function vatGuidance(code, date) {
   const base = { source: KAYNAKLAR.kdv.url, authority: 'GİB · 2007/13033 sayılı Karar · ' + k.dayanak };
   if (k.durum === 'ozel') return { ...base, message: k.not };
   return { ...base, message: k.not, choices: k.secenekler.map(s => ({ percent: s.oran, label: s.etiket })) };
+}
+
+// Yalnız KEMT: tarife kaydında külçe düşümü işaretli, tek genel oranlı satırlar.
+export function kulceDusumluKdv(code,date){
+  const gtip=String(code??'').trim(), d=gtip.replaceAll('.',''), start=KAYNAKLAR.kdv.baslangic;
+  if(!/^\d{12}$/.test(d)||!kodVar(d)||!ici(date,start))return null;
+  const s=bul(KDV,d), choices=s?.sonuc?.secim;
+  if(!s?.sonuc?.kulceDusumu||choices?.length!==1)return null;
+  return {kind:'KDV',gtip,method:'nispi',percent:choices[0].oran,source:KAYNAKLAR.kdv.url,
+    authority:'2007/13033 sayılı Karar · '+s.dayanak,kulceDusumu:true,...pencere(start)};
 }
 
 // Tek oranlı standart matrah zinciriyle hesaplanmaması gereken ÖTV aileleri (maktu, dilimli, asgari maktu).
