@@ -772,3 +772,5 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - KEMT yazdırma ve önizleme düzeni değişir. Gümrük birimi belge üst bilgisinde kalır, imza boşluğuna aktarılmaz. Tahakkuk cümlesi sağdaki “Muayene Memuru” satırının altında yer alır.
 - Dosyalar: `kemt/{index.html,app.js,style.css}`, `e2e/kemt-toplam-imza.spec.js`. Ekran ve baskı yerleşimi, örnek gümrük birimiyle sınanır. Kişi alanlarına, vergi hesaplarına ve diğer imzalara dokunulmadı. Açık: yayın onayı.
+
+- PR: [#139](https://github.com/ridopasha21/Sawmua/pull/139).
