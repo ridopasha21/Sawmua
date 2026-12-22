@@ -101,3 +101,64 @@ test('KEMT: yıl değişince arşiv oranları ve kültür kesintisi sıfırı ak
   await expect(f('cif')).toHaveValue('');
   for(const key of ['gv-rate','igv-rate','otvTotal-rate','kdv-rate','culture-amount'])await expect(f(key)).toHaveValue('');
 });
+
+test('KEMT: başka tarihli altın takı doğrulanmış KDV yokken girdileri taslak kaydeder',async({page},testInfo)=>{
+  await page.addInitScript(()=>localStorage.setItem('saw-gumruk-tax-recipes-v1',JSON.stringify([
+    {id:'test-altin',name:'Test altın takı',date:'2026-12-21',gtip:'7113.19.00.00.11',
+      unit:'gram',unitValue:'6.150,00',valueBasis:'CIF',kulce:{milyem:'916',fiyat:'4500'},
+      rates:{gv:{rate:'2.5'},igv:{rate:'47.5'},otvTotal:{rate:'0'},kdv:{rate:'20'}}}
+  ])));
+  await page.goto('/kemt/');
+  await page.locator('#event-date').fill('2026-12-22');
+  await page.locator('#tax-bank > summary').click();
+  await page.getByRole('spinbutton',{name:'Test altın takı miktarı (gram)',exact:true}).fill('3');
+  await page.getByRole('button',{name:'Test altın takı sepete ekle'}).click();
+  await page.getByRole('button',{name:'Sepeti belgeye aktar'}).click();
+  const reopen=()=>page.getByRole('button',{name:'1. kalemi yeniden hesapla'}).click();
+  await reopen();
+  const d=page.locator('#row-dialog'),f=n=>d.locator('input[name="'+n+'"]');
+  const calc=()=>d.getByRole('button',{name:'Hesapla',exact:true}).click();
+  const saveDraft=()=>d.getByRole('button',{name:'Taslak kaydet ve kapat',exact:true}).click();
+  await expect(f('cif')).toHaveValue('');
+  await expect(f('kulceFiyat')).toHaveValue('');
+  await calc();
+  await expect(d.locator('#calc-result-lines')).toContainText('5535,00 TL');
+  await saveDraft();
+  await expect(page.locator('#status')).toContainText('Arşiv taslağı kaydedildi.');
+  await expect(page.locator('#lines tbody [data-column=kdv]')).toHaveText('-');
+  await expect(page.locator('#lines tbody td.customs-value')).toHaveText('-');
+  await reopen();
+  await d.getByRole('button',{name:'Doğrulanmış CIF olarak kullan'}).click();
+  await f('kulceMilyem').fill('916');
+  await calc();
+  await saveDraft();
+  await expect(page.locator('#lines tbody [data-column=cif]')).toHaveText('18.450,00');
+  await expect(page.locator('#lines tbody [data-column=kdv]')).toHaveText('-');
+  await expect(page.locator('#draft-status')).toHaveText('Belge bu sekmede kaydedildi.');
+  await page.reload();
+  await page.emulateMedia({media:'print'});
+  await expect(page.locator('#document')).toBeHidden();
+  await expect(page.locator('#kemt-print-blocker')).toBeVisible();
+  await page.pdf({path:testInfo.outputPath('altin-taslagi.pdf')});
+  await page.emulateMedia({media:'screen'});
+  await reopen();
+  await expect(f('cif')).toHaveValue('18450.00');
+  await expect(f('kulceMilyem')).toHaveValue('916');
+  await expect(f('kulceFiyat')).toHaveValue('');
+  await expect(d.locator('#all-taxes')).not.toBeChecked();
+  for(const name of ['ÖTV','TRT','Kültür kesintisi']){
+    const tax=d.locator('#calc-result-lines tr').filter({has:d.getByRole('rowheader',{name,exact:true})});
+    await expect(tax.locator('td.amount')).toHaveText('-');
+  }
+  await expect(f('trt-amount')).toHaveValue('0');
+  await f('kulceFiyat').fill('6000');
+  await d.locator('#all-taxes').check();
+  await calc();
+  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await expect(page.locator('#lines tbody [data-column=kdv]')).toHaveText('2.237,40');
+  await expect(page.locator('#lines tbody td.customs-value')).toHaveText('29.912,40');
+  await page.emulateMedia({media:'print'});
+  await expect(page.locator('#kemt-print-blocker')).toBeHidden();
+  await expect(page.locator('#document')).toBeVisible();
+  await page.pdf({path:testInfo.outputPath('altin-tamamlandi.pdf')});
+});
