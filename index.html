@@ -1,23 +1,31 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gümrük Muayene Asistanı · sawmua</title><link rel="stylesheet" href="./panel.css"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./gundem/style.css?v=1"><script type="module" src="./panel.js"></script><script type="module" src="./gundem/app.js?v=1"></script></head>
+<title>Gümrük Muayene Asistanı · sawmua</title><link rel="stylesheet" href="./panel.css"><link rel="stylesheet" href="./gundem/style.css?v=anasayfa"><script type="module" src="./panel.js"></script><script type="module" src="./gundem/app.js?v=anasayfa"></script></head>
 <body><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="./"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="./" aria-current="page"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="./kart/"><span class="nav-code">01</span> Araştırma</a><a class="nav-link" href="./kemt/"><span class="nav-code">02</span> KEMT varakası</a><a class="nav-link" href="./avci/"><span class="nav-code">03</span> Tarife Karşılaştırma</a><a class="nav-link" href="./tasit/"><span class="nav-code">04</span> Yabancı plakalı taşıt</a><a class="nav-link" href="./yolcu/"><span class="nav-code">05</span> Yolcu muayenesi</a><a class="nav-link" href="./sorf/"><span class="nav-code">06</span> GTİP sörfü</a></nav>
 <p class="sidebar-note">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb">sawmua / Ana sayfa</p>
 <button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
 <header class="hero"><p class="eyebrow">Gümrük çalışma paneli</p><h1>Gümrük Muayene Asistanı</h1>
-<p class="muted">Araştırma, KEMT varakası, tarife karşılaştırma, yabancı plakalı taşıt ve yolcu muayenesi rehberleri, GTİP sörfü: muayenede gereken her şey bu altı yerde.</p><span class="status-badge">Bağımsız pilot uygulama</span><a id="gundem-jump" class="gundem-jump" href="#gundem" hidden>Gümrük Gündemi ↓</a></header>
-<nav class="tool-deck" aria-label="Çalışma araçları">
-<a class="panel tool-card" href="./kart/"><span class="tool-index">01</span><h2>Araştırma</h2><p>Tek kutuya GTİP, eşya adı ya da mevzuat kelimesi yaz. Koda ait vergiler, menşeye göre oran, gözetim, damping ve korunma önlemleri, notlar, ilgili mevzuat ve rehberler tek ekranda.</p><strong>Araştırmaya başla →</strong></a>
-<a class="panel tool-card" href="./kemt/"><span class="tool-index">02</span><h2>KEMT varakası</h2><p>Kalem hesabı, Excel’den giriş ve çok sayfalı tek taslak PDF.</p><strong>Belgeye geç →</strong></a>
-<a class="panel tool-card" href="./avci/"><span class="tool-index">03</span><h2>Tarife Karşılaştırma</h2><p>Beyan edilen GTİP’i eşya bilgisiyle karşılaştırır: makul alternatif kodlar, vergi ve belge farkı, risk gerekçesi ve muayenede bakılacak teknik özellikler. Sonuç kanıt değil, ön inceleme göstergesidir.</p><strong>Analize başla →</strong></a>
-<a class="panel tool-card" href="./tasit/"><span class="tool-index">04</span><h2>Yabancı Plakalı Taşıtlar</h2><p>Mevzuat piramidi, kim getirebilir, “karşıma gelen araç için ne yapmalıyım?” işlem rehberi, 185 gün hesabı, 76 soru, örnek olaylar ve madde arama. Sonuç izin veya ret kararı değildir.</p><strong>Rehbere geç →</strong></a>
-<a class="panel tool-card" href="./yolcu/"><span class="tool-index">05</span><h2>Yolcu Muayenesi</h2><p>Eşya ve yolcunun durumuna göre gündeme gelen işlem: muafiyet, tek ve maktu vergi, 235/3, 235/1, 5607, ambar ve terk. Ticari mahiyet değerlendirmesi, vergi hesabı, 121 soru, 42 örnek olay ve yazdırılabilir rapor.</p><strong>Değerlendirmeye başla →</strong></a>
-<a class="panel tool-card" href="./sorf/"><span class="tool-index">06</span><h2>GTİP Sörfü</h2><p>Cetveli fasıl fasıl gez: her GTİP tek satırda dört vergi ve önlemlerle. Önleme göre süz (damping, gözetim, ürün güvenliği…), tüm cetvelde ara, listeyi Excel olarak indir.</p></a></nav>
-<section id="gundem" class="panel gundem no-print" aria-labelledby="gundem-heading" hidden>
+<p class="muted">Resmî gümrük gündemini, sawmua’daki son değişiklikleri ve günlük muayenede kullanabileceğin araçları burada bul.</p><span class="status-badge">Bağımsız pilot uygulama</span><a id="gundem-jump" class="gundem-jump" href="#gundem" hidden>Gümrük Gündemi ↓</a></header>
+<section id="gundem" class="panel gundem no-print" aria-labelledby="gundem-heading">
 <div class="gundem-header"><div><p class="eyebrow">Muayene için seçildi</p><h2 id="gundem-heading">Gümrük Gündemi</h2><p class="muted">Resmî kaynakla doğrulanmış son önemli değişiklikler.</p></div><a class="action" href="./mevzuat/#changes">Tüm mevzuat değişiklikleri →</a></div>
 <section id="gundem-current" class="gundem-group" aria-labelledby="gundem-current-heading" hidden><h3 id="gundem-current-heading">Yürürlüğe girenler</h3><div class="gundem-grid"></div></section>
 <section id="gundem-future" class="gundem-group gundem-upcoming" aria-labelledby="gundem-future-heading" hidden><h3 id="gundem-future-heading">Henüz yürürlükte olmayanlar</h3><div class="gundem-grid"></div></section>
+<p id="gundem-empty" class="muted">Şu anda gösterilecek gündem kaydı yok.</p>
 <p class="muted gundem-note">Özetler muayeneye yardımcı olur; resmî metnin veya yürürlük kontrolünün yerini tutmaz.</p></section>
+<section id="uygulama-guncellemeleri" class="panel home-section" aria-labelledby="updates-heading">
+<div><p class="eyebrow">sawmua sürüm notları</p><h2 id="updates-heading">Uygulama Güncellemeleri</h2></div>
+<ol class="home-releases">
+<li><time datetime="2026-12-22">22 Aralık 2026</time><h3>KEMT sepeti ve yazdırma kontrolü</h3><p>Farklı tarihli arşiv kalemleri aynı sepete alınabiliyor. Olay tarihi varsayılan hesap tarihi olarak kullanılıyor; yeniden doğrulanmamış arşiv kalemleri varakanın yazdırılmasını engelliyor.</p><a href="https://github.com/ridopasha21/Sawmua/pull/144">Değişiklik ayrıntıları</a></li>
+<li><time datetime="2026-12-22">22 Aralık 2026</time><h3>KEMT’te Excel ve kıymet sütunları</h3><p>Excel satırları sepete alınabiliyor. Belge önizlemesinde birim kıymet ile toplam CIF ayrı sütunlarda gösteriliyor.</p><a href="https://github.com/ridopasha21/Sawmua/pull/140">Değişiklik ayrıntıları</a></li>
+</ol><a class="action" href="https://github.com/ridopasha21/Sawmua/pulls?q=is%3Apr+is%3Amerged">Birleştirilen tüm değişiklikler →</a>
+</section>
+<section id="uygulama-araclari" class="home-section" aria-labelledby="tools-heading">
+<div><p class="eyebrow">Günlük iş akışı</p><h2 id="tools-heading">Bu uygulamayla neler yapabilirsin?</h2></div>
+<div class="tool-deck">
+<a class="panel tool-card" href="./kemt/"><h3>KEMT varakası hazırla</h3><p>Kalemleri elle gir veya Excel’den aktar. Vergi dökümünü kontrol et, ürün havuzundan sepete ekle ve varakayı tek PDF olarak önizle.</p><strong>KEMT’e geç →</strong></a>
+<a class="panel tool-card" href="./yolcu/"><h3>Yolcu eşyasını değerlendir</h3><p>Muafiyet, vergilendirme ve eşyanın ticari mahiyeti gibi konularda işlem rehberini ve örnek olayları kullan.</p><strong>Yolcu muayenesine geç →</strong></a>
+<a class="panel tool-card" href="./tasit/"><h3>Yabancı plakalı taşıtı değerlendir</h3><p>185 gün hesabına, süre ve yerleşiklik koşullarına, işlem adımlarına ve ilgili mevzuata bak.</p><strong>Taşıt rehberine geç →</strong></a>
+</div></section>
 <footer class="footer">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir. Gerçek yolcu, kimlik, dosya ve kurum içi veri girmeyin.</footer>
 </main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="./" aria-current="page">Ana sayfa</a><a href="./kart/">Araştırma</a><a href="./kemt/">KEMT</a><a href="./avci/">Tarife</a><a href="./tasit/">Taşıt</a><a href="./yolcu/">Yolcu</a><a href="./sorf/">Sörf</a></nav></body></html>

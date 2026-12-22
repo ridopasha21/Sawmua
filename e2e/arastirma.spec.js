@@ -26,10 +26,23 @@ test('Araştırma: rehber sonucu sayfadaki rehberi açar; KEMT bağlantısı ve 
   await expect(page.locator('#rehberler details[open]')).toHaveCount(1);
 });
 
-test('Ana sayfa: altı çalışma yeri', async ({ page }) => {
+test('Ana sayfa: gündem, güncellemeler ve kullanım alanları; araştırma yalnız menüde', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.tool-card')).toHaveCount(6);
+  const content = page.locator('#workspace');
+  await expect(content.getByRole('heading', { level: 2 })).toHaveText([
+    'Gümrük Gündemi', 'Uygulama Güncellemeleri', 'Bu uygulamayla neler yapabilirsin?',
+  ]);
+  await expect(content.locator('.tool-card')).toHaveCount(3);
+  await expect(content.locator('input, a[href^="./kart/"], a[href^="./avci/"], a[href^="./sorf/"]')).toHaveCount(0);
+  await expect(content.locator('.home-releases a[href$="/144"]')).toBeVisible();
   await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Araştırma/, /KEMT varakası/, /Tarife Karşılaştırma/, /Yabancı plakalı taşıt/, /Yolcu muayenesi/, /GTİP sörfü/]);
+  await page.locator('.nav-list').getByRole('link', { name: /Araştırma/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Araştırma' })).toBeVisible();
+  await page.setViewportSize({width: 320, height: 720});
+  await page.goto('/');
+  expect(await content.evaluate(el => el.scrollWidth <= el.clientWidth)).toBeTruthy();
+  await page.getByRole('navigation', {name: 'Mobil gezinme'}).getByRole('link', {name:'Araştırma', exact:true}).click();
+  await expect(page).toHaveURL(/\/kart\/$/);
 });
 
 test('Araştırma: tarife saptırması riski katlanmış; açınca iki yönlü liste ve ihtisas satırı', async ({ page }) => {

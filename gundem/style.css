@@ -15,3 +15,12 @@
 .gundem-upcoming .gundem-card{border-inline-start-color:var(--warning)}
 .gundem-upcoming .gundem-effective{color:var(--warning)}
 .gundem-jump{display:inline-flex;align-items:center;min-height:36px;margin-inline-start:10px;font-weight:700;font-size:.84rem}
+
+.home-section{display:grid;gap:14px;margin-block:16px}
+.home-section>.action{justify-self:start}
+.home-releases{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:10px}
+.home-releases li{padding:13px;min-width:0;background:var(--sub);border:1px solid var(--line);border-radius:10px}
+.home-releases time,.home-releases p{color:var(--muted);font-size:.84rem}
+.home-releases h3,.home-releases p{margin:4px 0 7px}
+.home-releases a{display:inline-flex;align-items:center;min-height:34px;font-size:.82rem}
+.home-section .tool-card{min-height:0}
