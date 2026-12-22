@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 import { readFileSync } from 'node:fs';
 
 test('Araştırma: tek kutuda GTİP ve mevzuat sonuçları ayrı başlıklarla', async ({ page }) => {

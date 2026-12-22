@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('GTİP kartı: kıymet eşikli gözetim, eşik karşılaştırması ve kaynak', async ({ page }) => {
   await page.goto('/kart/?gtip=870899939917');

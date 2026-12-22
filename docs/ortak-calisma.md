@@ -934,3 +934,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Tarayıcı kayıtları: `sawmua-kararlar-v1` (en çok 500), `sawmua-ustalik-v1` (fasıl başına son 10 cevap). KEMT yedeğine girmez.
 - Hazır eşya kıymetleri tahmindir; ikinci göz yalnız adı birebir aynı eşyada ve en az 8 kat farkta sorar.
 - Testler: `tests/{ayirt-edici,gerekce,kararlar,ikinci-goz,ustalik}.test.js`, `e2e/ne-sormali.spec.js`.
+
+### 22.12.2026 · Claude · Yıl geçişine hazırlık ve otomatik testler
+
+- Kapsam: `data/gumruk-donemleri.js` (yeni), `modules/{gumruk-tablosu,veri-kapsami,veri-tazelik,mense,hesap-motoru}.js`, `kart/app.js`, `avci/app.js`, içe aktarma betikleri, `.github/`, `README.md`, `index.html` (altbilgi).
+- `kemt/` dokunuşu: `app.js`’te yalnız EMY kutusunun ipucu metni karar sayısını kayıttan alır. Hesap motoru değişmedi.
+- Tarayıcı testleri `@playwright/test` yerine `e2e/ortak.js`’ten alınır (sabit gün). Maviş’in yeni testleri de aynı yolu kullanmalı.

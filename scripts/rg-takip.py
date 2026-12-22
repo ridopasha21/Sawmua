@@ -17,7 +17,7 @@ TABAN = 'https://www.resmigazete.gov.tr/eskiler/'
 # konu: (başlıkta aranan ifadeler, etkilenen dosyalar ve betikler)
 KONULAR = {
     'Tarife cetveli': (['Gümrük Tarife Cetveli', 'İstatistik Pozisyonlarına Bölünmüş'], 'data/tgtc, data/tarife/agac, scripts/import-tgtc.py, import-tarife-agac.py'),
-    'İthalat rejimi ve GV': (['İthalat Rejimi Kararı', 'İthalat Rejimi Kararına'], 'data/gumruk-2026.js, data/gumruk/ulkeler.json, scripts/import-gv-igv.py, import-gv-ulkeler.py'),
+    'İthalat rejimi ve GV': (['İthalat Rejimi Kararı', 'İthalat Rejimi Kararına'], 'data/gumruk-YYYY.js, data/gumruk/ulkeler.json, scripts/import-gv-igv.py, import-gv-ulkeler.py'),
     'İlave gümrük vergisi': (['İlave Gümrük Vergisi'], 'data/gumruk/igv-ulkeler.json, scripts/import-igv-ulkeler.py'),
     'ÖTV': (['Özel Tüketim Vergisi'], 'data/rates.js, data/ucuncu-liste.js, modules/special.js'),
     'KDV': (['Katma Değer Vergisi'], 'data/rates.js'),
@@ -32,7 +32,7 @@ KONULAR = {
     'Kullanılmış eşya': (['Kullanılmış', 'Yenileştirilmiş'], 'data/gumruk/kullanilmis.json, scripts/kullanilmis-ocr/'),
     'TRT bandrolü': (['Bandrol'], 'modules/special.js (TRT bandrol)'),
     'Serbest ticaret ve menşe': (['Serbest Ticaret Anlaşması', 'Menşe Kuralları', 'Tercihli Ticaret'], 'data/gumruk/ulkeler.json, modules/mense.js'),
-    'Ek mali yükümlülük': (['Ek Mali Yükümlülük'], 'data/gumruk-2026.js (EMY)'),
+    'Ek mali yükümlülük': (['Ek Mali Yükümlülük'], 'data/gumruk-YYYY.js (EMY)'),
 }
 
 

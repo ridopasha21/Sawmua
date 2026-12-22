@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Yolcu muayenesi: karar ağacı, ticari mahiyet, 235/3, 5607, terk, vergi, bilgi bankası, olay, mevzuat; ağ isteği ve hata yok', async ({ page }) => {
   const hatalar = [], istekler = [];

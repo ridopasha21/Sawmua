@@ -1,15 +1,17 @@
 // Otomatik oranların doğrulandığı tarih aralığı ve aralık dışı uyarısı.
 // Yeni yılın kararları ve cetveli işlenince META ve KONTROL güncellenir; bu modül kendiliğinden uyar.
-import { META } from '../data/gumruk-2026.js';
+import { DONEMLER } from '../data/gumruk-donemleri.js';
 import { KONTROL } from '../data/ithalat-otv-kdv.js';
 
 const tr = iso => iso.split('-').reverse().join('.');
 
+const ILK = DONEMLER[0].META, SON = DONEMLER.at(-1).META;
+
 export const KAPSAM = Object.freeze({
   // GV, İGV, ÖTV ve KDV'nin hepsi bu güne kadar doğrulandı
-  bitis: [META.gv.bitis, META.igv.bitis, KONTROL.checkedThrough].sort()[0],
-  gvBaslangic: META.gv.baslangic,
-  igvBaslangic: META.igv.baslangic,
+  bitis: [SON.gv.bitis, SON.igv.bitis, KONTROL.checkedThrough].sort()[0],
+  gvBaslangic: ILK.gv.baslangic,
+  igvBaslangic: ILK.igv.baslangic,
 });
 
 /**

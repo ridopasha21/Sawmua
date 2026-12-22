@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, BUGUN } from './ortak.js';
 
-const bugun = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+const bugun = () => BUGUN;
 
 test('KEMT: vergiye esas tarih olay tarihiyle, olay tarihi yoksa bugünle dolar; elle yazılan korunur', async ({ page }) => {
   await page.goto('/kemt/');

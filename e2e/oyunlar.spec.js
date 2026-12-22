@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './ortak.js';
 
 test.beforeEach(async ({ page }) => {
   page.hatalar = [];

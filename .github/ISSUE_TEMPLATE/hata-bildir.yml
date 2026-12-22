@@ -1,0 +1,24 @@
+name: Hata veya eksik bildir
+description: Yanlış oran, eksik önlem, çalışmayan ekran veya öneri
+title: "[Bildirim] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Bu sayfa herkese açıktır.** Kişi adı, pasaport veya kimlik numarası, plaka, beyanname ya da dosya numarası ve kurum içi bilgi yazmayın.
+  - type: textarea
+    id: sorun
+    attributes:
+      label: Ne yanlış veya eksik?
+    validations:
+      required: true
+  - type: input
+    id: gtip
+    attributes:
+      label: GTİP ve vergiye esas tarih (varsa)
+      placeholder: 8516.32.00.00.11 · 22.12.2026
+  - type: input
+    id: kaynak
+    attributes:
+      label: Doğrusunu gösteren resmî kaynak (varsa)
+      description: Resmî Gazete, Ticaret Bakanlığı, GİB veya Mevzuat Bilgi Sistemi bağlantısı. Kaynağı görülmeden oran değiştirilmez.

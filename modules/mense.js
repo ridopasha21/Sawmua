@@ -114,6 +114,11 @@ export function menseOrani(veri, gtip, ulke) {
       ulke.gruplar.length > 1 && !c.sutunlar.some(s => s.gruplar.some(g => g !== 'DÜ' && ulke.gruplar.includes(g))) : false };
 }
 
+// Ülke tabloları tek dönemliktir: vergiye esas tarih tablonun doğrulama aralığı dışındaysa oran gösterilmez, başka yıla taşınmaz.
+export const tablodaGecerli = (veri, tarih) => Boolean(veri?.meta && tarih >= veri.meta.baslangic && tarih <= veri.meta.bitis);
+export const aralikDisiMetni = veri => 'Ülke tablosu ' + [veri.meta.baslangic, veri.meta.bitis].map(t => t.split('-').reverse().join('.')).join(' – ') +
+  ' için doğrulandı; vergiye esas tarih bu aralığın dışında olduğundan oran gösterilmez. Oranı o tarihte yürürlükteki karardan kontrol et.';
+
 // V (askıya alınan), VI ve VII (nihai kullanım) sayılı listeler: eşya tanımına veya kullanıma bağlı uyarılar.
 // İGV (3351 Ek-1/2/3): seçilen ülke için uyan sütunlardan en düşük oran; GTS hariç sektörü GV'deki gibi dışlanır.
 // Satırdaki dipnot (Pakistan, Azerbaycan, DTÖ üyesi olmayanlar gibi ülkeye özgü oranlar) otomatik uygulanmaz, metniyle döner.
