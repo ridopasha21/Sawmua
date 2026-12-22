@@ -143,3 +143,54 @@ test('Menşe seçilmiş kalem KEMT’e haber verilerek Diğer Ülkeler oranıyla
   await expect(page).toHaveURL(/\/kemt\/$/);
   await expect(page.locator('#screen-summary')).toContainText('18.690,00');
 });
+
+test('Elle yazılmamış tarih eski günde kalmaz; elle yazılan ve listedeki kalemin tarihi korunur', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-31T12:00:00+03:00'));
+  await page.goto('/hesap/');
+  await airwrap(page); await page.locator('#ekle').click();
+  await airwrap(page);
+  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00+03:00'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(alan(page, 'tarih')).toHaveValue('2027-01-02');
+  await page.reload();
+  await expect(alan(page, 'tarih')).toHaveValue('2027-01-02');
+  await expect(page.locator('#deger')).toHaveText('—');
+  await expect(page.locator('#notlar')).toContainText('henüz işlenmedi');
+  await expect(page.locator('#kalem-tablo tbody tr')).toContainText('18.690,00');
+  await page.locator('#ek-alan summary').click();
+  await alan(page, 'tarih').fill('2026-12-15');
+  await page.reload();
+  await expect(alan(page, 'tarih')).toHaveValue('2026-12-15');
+  await expect(page.locator('#deger')).toHaveText('18.690,00 TL');
+});
+
+test('Damping ve korunma önlemi sonucun yanında haber verilir, tutara eklenmez', async ({ page }) => {
+  await page.goto('/hesap/');
+  await airwrap(page);
+  await expect(page.locator('#durum')).toHaveText('Bütün vergiler belirli');
+  await expect(page.locator('#onlem')).toBeHidden();
+  await alan(page, 'ad').fill('Kakao yağı'); await alan(page, 'gtip').fill('1804.00.00.00.00'); await alan(page, 'kiymet').fill('100000');
+  await expect(page.locator('#onlem')).toContainText('Malezya');
+  await expect(page.locator('#onlem summary')).toHaveText('Damping veya telafi edici vergi var; bu hesaba girmedi');
+  await expect(page.locator('#durum')).toHaveText('Vergiler belirli; ek önlem hesaba girmedi');
+  await expect(page.locator('#deger')).toHaveText('108.777,00 TL');
+  await page.locator('#ekle').click();
+  await expect(page.locator('#kalem-tablo tbody tr')).toContainText('önlemi var; hesaba girmedi');
+  await expect(page.locator('#onlem')).toBeHidden();
+});
+
+test('Aynı kalem KEMT’e ikinci kez uyarısız aktarılmaz; 235/3 işareti Genel’e taşınmaz', async ({ page }) => {
+  await page.goto('/hesap/');
+  await page.locator('[data-mod=gk235]').click(); await expect(page.locator('#iki-kat')).toBeChecked();
+  await page.locator('[data-mod=genel]').click(); await expect(page.locator('#iki-kat')).not.toBeChecked();
+  await airwrap(page); await page.locator('#ekle').click();
+  await page.locator('#kemt-aktar').click(); await page.waitForURL('**/kemt/');
+  const adet = () => page.evaluate(() => JSON.parse(sessionStorage.getItem('saw-gumruk-kemt-tab-draft-v1')).rows.filter(r => r.description).length);
+  await expect.poll(adet).toBe(1);
+  await page.goto('/hesap/');
+  await page.locator('#kemt-aktar').click();
+  await expect(page.locator('#bildirim')).toContainText('1 kalem KEMT belgesinde zaten var');
+  expect(await adet()).toBe(1);
+  await page.getByRole('button', { name: 'Yine de aktar' }).click(); await page.waitForURL('**/kemt/');
+  await expect.poll(adet).toBe(2);
+});
