@@ -898,3 +898,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Dosyalar: `hesap/*`, `modules/hesap-motoru.js`, `index.html`, `gundem/style.css`, `panel.{css,js}`, menüsü olan sayfaların `index.html` dosyaları, `tests/{hesap-motoru,gezinme}.test.js`, `e2e/{vergi-masasi,arastirma}.spec.js`.
 - Menşe seçilince GV ülke oranına inip İGV “Diğer Ülkeler”de kalıyordu; seçim KEMT’ten kaldırılarak giderildi. Ayrıntı ve açık karar: [`sawmua-3-denetim.md`](sawmua-3-denetim.md). Proje sahibinin onayıyla `main`’e alındı.
 - KEMT’ten menşe seçiminin kaldırılması ortak çalışma kopyasında hazır bulundu (proje sahibine göre Maviş’in değişikliği); Claude gözden geçirdi. Masadan KEMT’e aktarımda ülke oranı taşınmaz, kalem Diğer Ülkeler oranıyla yeniden hesaplanır.
+
+### 22.12.2026 · Claude (sabah görevi) · BTB günlük güncellemesi
+
+- `scripts/import-btb.py --kontrol 2026-12-22 --yeni`: 11 yeni BTB (TR060000260028–29, TR160000260055–58, TR350000260083–88), çıkan yok; toplam 2.473. `kaynak-izleri.json` kontrol tarihi yenilendi. Birim testleri geçti. PR birleştirilmedi.

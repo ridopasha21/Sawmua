@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 22.12.2026 · BTB günlük güncellemesi
+
+- Bakanlığın geçerli BTB listesinden 11 yeni kayıt eklendi (fasıl 39, 82, 84, 85, 90); çıkan kayıt yok. Toplam 2.462 → 2.473. Kaynak izleri kontrol tarihi 22.12.2026.
+
 ## 22.12.2026: SAWMUA 3.0 · Vergi Masası ve 3D Control Desk
 
 - Yeni sayfa `hesap/`: genel vergi, alkol, sigara ve tütün, altın ve GK 235/3 tek ekranda. Vergiler ve gümrüklenmiş değer yazdıkça çıkar; KDV onay kutusu yok. Kalemler sekmede saklanır, düzenlenir, çoğaltılır, silineni geri alınır, PDF’e yazdırılır ve KEMT belgesine aktarılır.
