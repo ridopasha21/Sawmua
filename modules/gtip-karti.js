@@ -2,7 +2,7 @@
 // Veriler yalnız resmî kaynaklardan gelen uygulama tablolarıdır; bilinmeyen oran 0 sayılmaz.
 import { gtipTaxes, taxGuidance, taxRateText, taxPeriodText } from './gtip-tax.js';
 import { tabloKapsami } from './gumruk-tablosu.js';
-import { KAYNAKLAR, KONTROL } from '../data/ithalat-otv-kdv.js';
+import { SON_DONEM } from './donem.js';
 import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, BIRIM_ADI } from './ucuncu-liste.js';
 
 export const TURLER = ['GV', 'İGV', 'ÖTV', 'KDV'];
@@ -51,7 +51,7 @@ export function takipFarki(onceki, simdi) {
 
 // Kartın altındaki “veriler güncel” satırı.
 export function guncellik(tarifeKaynagi) {
-  const { meta } = tabloKapsami();
+  const { meta } = tabloKapsami(), { KAYNAKLAR, KONTROL } = SON_DONEM.otvKdv;
   const tr = s => s.split('-').reverse().join('.');
   return [
     tarifeKaynagi && { ad: 'Tarife cetveli', metin: tarifeKaynagi.karar + ' · RG ' + tarifeKaynagi.rg + ' · yürürlük ' + tr(tarifeKaynagi.yururluk) + (tarifeKaynagi.not ? ' · ' + tarifeKaynagi.not : ''), url: tarifeKaynagi.url },

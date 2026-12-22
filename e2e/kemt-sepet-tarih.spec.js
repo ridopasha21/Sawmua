@@ -1,4 +1,4 @@
-import {expect,test} from '@playwright/test';
+import {expect,test} from './ortak.js';
 
 test('KEMT: farklı tarihli havuz kayıtları aynı sepete girer, eski oranlar aktarılmaz',async({page},testInfo)=>{
   const rates={gv:{rate:'99'},igv:{rate:'99'},otvTotal:{rate:'99'},kdv:{rate:'99'}};

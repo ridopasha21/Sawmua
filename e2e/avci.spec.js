@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Tarife Karşılaştırma ana sayfa menüsünden mevcut adresiyle açılır', async ({ page }) => {
   await page.goto('/');

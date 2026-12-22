@@ -17,7 +17,7 @@ TABAN = 'https://www.resmigazete.gov.tr/eskiler/'
 # konu: (başlıkta aranan ifadeler, etkilenen dosyalar ve betikler)
 KONULAR = {
     'Tarife cetveli': (['Gümrük Tarife Cetveli', 'İstatistik Pozisyonlarına Bölünmüş'], 'data/tgtc, data/tarife/agac, scripts/import-tgtc.py, import-tarife-agac.py'),
-    'İthalat rejimi ve GV': (['İthalat Rejimi Kararı', 'İthalat Rejimi Kararına'], 'data/gumruk-2026.js, data/gumruk/ulkeler.json, scripts/import-gv-igv.py, import-gv-ulkeler.py'),
+    'İthalat rejimi ve GV': (['İthalat Rejimi Kararı', 'İthalat Rejimi Kararına'], 'data/gumruk-YYYY.js, data/gumruk/ulkeler.json, scripts/import-gv-igv.py, import-gv-ulkeler.py'),
     'İlave gümrük vergisi': (['İlave Gümrük Vergisi'], 'data/gumruk/igv-ulkeler.json, scripts/import-igv-ulkeler.py'),
     'ÖTV': (['Özel Tüketim Vergisi'], 'data/rates.js, data/ucuncu-liste.js, modules/special.js'),
     'KDV': (['Katma Değer Vergisi'], 'data/rates.js'),
@@ -26,13 +26,17 @@ KONULAR = {
     'Ürün güvenliği ve denetimi': (['Ürün Güvenliği ve Denetimi', 'İthalat Denetimi Tebliği', 'Ticari Kalite Denetimi'], 'data/gumruk/urun-guvenligi.json, scripts/import-urun-guvenligi.py'),
     'Gözetim': (['Gözetim Uygulanmasına', 'Gözetim Uygulamasına', 'İthalatta Gözetim'], 'data/gumruk/gozetim.json, scripts/import-gozetim.py'),
     'Damping ve korunma': (['Haksız Rekabet', 'Damping', 'Korunma Önlem', 'Telafi Edici'], 'data/gumruk/tpsa.json, scripts/import-tpsa.py'),
-    'Tarife kontenjanı': (['Tarife Kontenjan', 'Kontenjan'], 'data/gumruk/kontenjan*.json, data/sanayi-kontenjan.js, scripts/import-kontenjan.py'),
+    'Tarife kontenjanı': (['Tarife Kontenjan', 'İthalatta Kota', 'Kontenjanı İdaresi'], 'data/gumruk/kontenjan*.json, data/sanayi-kontenjan.js, scripts/import-kontenjan.py'),
     'Tütün Fonu': (['Tütün Fonu'], 'modules/vergi-onlem.js (TUTUN_FONU)'),
-    'İzne tabi eşya': (['İthaline İlişkin Tebliğ', 'İthalatı Hakkında Tebliğ', 'İthalatta Alınacak İzin', 'Kimyasal Silahlar'], 'data/gumruk/ithalat-izin.json, scripts/import-ithalat-izin.py'),
+    'İzne tabi eşya': (['İthaline İlişkin Tebliğ', 'İthalatı Hakkında Tebliğ', 'İthalatta Alınacak İzin', 'Kimyasal Silahlar', 'Çift Kullanımlı'], 'data/gumruk/ithalat-izin.json, scripts/import-ithalat-izin.py'),
     'Kullanılmış eşya': (['Kullanılmış', 'Yenileştirilmiş'], 'data/gumruk/kullanilmis.json, scripts/kullanilmis-ocr/'),
+    'Yıllık harç ve ceza tutarları': (['Yeniden Değerleme', 'Harçlar Kanunu', 'Vergi Usul Kanunu Genel Tebliği'], 'data/yolcu/esya.js (telefon harcı), modules/tasit.js (CEZA_TABANI)'),
+    'KKDF ve kültür kesintisi': (['Kaynak Kullanımını Destekleme', 'Fikir ve Sanat Eserlerinin Çoğaltılmasına'], 'data/kkdf-vadeli.js, modules/kultur-kesintisi.js'),
     'TRT bandrolü': (['Bandrol'], 'modules/special.js (TRT bandrol)'),
-    'Serbest ticaret ve menşe': (['Serbest Ticaret Anlaşması', 'Menşe Kuralları', 'Tercihli Ticaret'], 'data/gumruk/ulkeler.json, modules/mense.js'),
-    'Ek mali yükümlülük': (['Ek Mali Yükümlülük'], 'data/gumruk-2026.js (EMY)'),
+    'Serbest ticaret ve menşe': (['Serbest Ticaret Anlaşması', 'Tercihler Sistemi', 'Menşe Kuralları', 'Tercihli Ticaret'], 'data/gumruk/ulkeler.json, modules/mense.js'),
+    'Ek mali yükümlülük': (['Ek Mali Yükümlülük'], 'data/gumruk-YYYY.js (EMY)'),
+    # En sonda: yukarıdaki konulara girmeyen yıllık ithalat tebliğleri de kaçmasın.
+    'Diğer ithalat tebliği': (['(İthalat:', 'Askıya Alma Sistemi'], 'başlığa göre: data/gumruk/ithalat-izin.json, data/gumruk/kosullu.json'),
 }
 
 

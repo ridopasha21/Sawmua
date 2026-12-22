@@ -13,6 +13,7 @@ import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
 import { maktuTabani, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
 import { GRUP_ADLARI, gtsDisiMetni, menseIgv, menseOrani, ulkeBul } from './mense.js';
 import { kapsamUyarisi } from './veri-kapsami.js';
+import { donemBul } from './donem.js';
 import { decimal, divideBy, fixed, mul } from './decimal.js';
 import { ikiKat } from './yolcu.js';
 
@@ -54,7 +55,7 @@ export function menseKurali(veri, gtip, tarih, ad) {
   const iv = veri.igv ? menseIgv(veri.igv, veri.gv, d, ulke) : null;
   let igv = null;
   if (iv && iv.oran !== null) {
-    igv = { percent: iv.oran, source: veri.igv.meta.url, authority: '3351 sayılı Karar, ' + iv.ek.replace('3351 sayılı Karar ', '') + ' · satır ' + iv.satir + ' · ' + ulke.ad +
+    igv = { percent: iv.oran, source: veri.igv.meta.url, authority: veri.igv.meta.karar + ', ' + iv.ek.replace(/^\d+ sayılı Karar /, '') + ' · satır ' + iv.satir + ' · ' + ulke.ad +
       (iv.digerUlkeler !== null ? ' (Diğer Ülkeler ' + yuzde(iv.digerUlkeler) + ')' : '') };
     for (const n of iv.dipnotlar) if (n.metin) notlar.push('İGV dipnot (' + n.no + '): ' + n.metin);
   }
@@ -92,7 +93,7 @@ export function ozelDurum(gtip, tarih, secim = '') {
   if (kural?.method === 'sigara') return { tur: 'sigara', kural };
   if (kural?.method === 'bira') return { tur: 'bira', kural };
   const satirlar = ucuncuListeBul(d, tarih);
-  if (!satirlar.length) return { tur: null, ozelListe: requiresSpecialExcise(d) };
+  if (!satirlar.length) return { tur: null, ozelListe: requiresSpecialExcise(d, tarih) };
   const satir = satirlar.length === 1 ? satirlar[0] : satirlar.find(x => x.secim === secim) ?? null;
   return { tur: satirlar[0].cetvel === 'A' ? 'alkol' : 'tutun', satirlar, satir };
 }
@@ -128,9 +129,9 @@ export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
   const d = rakam(g.gtip), tamKod = d.length === 12, tarih = g.tarih;
   const kapsam = validDate(tarih) ? kapsamUyarisi(tarih) : 'Vergiye esas tarihi gir.';
   if (kapsam) notlar.push(kapsam);
-  const kodYok = tamKod && !otvKarari(d);
+  const kodYok = tamKod && !otvKarari(d, tarih);
   const oto = tamKod && !kapsam && !kodYok;
-  if (kodYok) notlar.push('Bu kod 2026 tarife cetvelinde yok; güncel 12 haneli GTİP’i seç.');
+  if (kodYok) notlar.push('Bu kod ' + donemBul(tarih).yil + ' tarife cetvelinde yok; güncel 12 haneli GTİP’i seç.');
   if (dolu(g.gtip) && !tamKod) notlar.push('Otomatik oranlar için 12 haneli GTİP seç.');
 
   let kiymet = { tl: null, aciklama: '' };
@@ -168,7 +169,7 @@ export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
   if (mk?.igv && !elleMi('igv')) { vergiler.igv = { rate: mk.igv.percent }; bilgi.igv = { kaynak: 'mense', metin: yuzde(mk.igv.percent), dayanak: mk.igv.authority, url: mk.igv.source }; }
   if (oto && !elleMi('emy')) {
     const gv = kayit.find(r => r.kind === 'GV'), emy = mk?.gv ? mk.emy : gtipTaxes(d, tarih).find(r => r.kind === 'GV')?.emy ?? null;
-    if (emy && Number(emy) > 0) { vergiler.emy = { rate: emy }; bilgi.emy = { kaynak: mk?.gv ? 'mense' : 'oto', metin: yuzde(emy), dayanak: '3350 sayılı Karar, IV sayılı Liste', url: gv?.source }; }
+    if (emy && Number(emy) > 0) { vergiler.emy = { rate: emy }; bilgi.emy = { kaynak: mk?.gv ? 'mense' : 'oto', metin: yuzde(emy), dayanak: (gv?.authority ?? mk?.gv?.authority ?? 'İthalat Rejimi Kararı').split(',')[0] + ', IV sayılı Liste', url: gv?.source }; }
     else {
       const dip = emyDipnotlari(tabloOrani('GV', d, tarih)?.footnotes).diger;
       if (dip.length) bekleyen.emy = 'EMY dipnotla geliyor: ' + dip.map(n => n.metin).join(' ') + ' Tutarı hesaplayıp yaz; uygulanmıyorsa 0 gir.';

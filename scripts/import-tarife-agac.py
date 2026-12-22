@@ -14,9 +14,10 @@ from zipfile import ZipFile
 
 import xlrd
 
+from tgtc_kod import kod_oku
+
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'tarife' / 'agac'
-CODE = re.compile(r'(?:\d{2}\.\d{2}|\d{4}\.\d{2}(?:\.\d{2}){0,3})')
-FILENAME = re.compile(r'^2026 TGTC/2026 TGTC/(\d{2}) fasıl \d{4}\.xls$')
+FILENAME = re.compile(r'^(?:.*/)?(\d{2}) fasıl \d{4}\.xls$')
 DASHES = re.compile(r'^(?:-\s*)+')
 
 
@@ -31,8 +32,8 @@ def satirlar(sheet, fasil):
         girinti = len(str(raw_label)) - len(str(raw_label).lstrip(' '))
         if not label:
             continue
-        if CODE.fullmatch(code):
-            digits = code.replace('.', '')
+        digits = kod_oku(raw_code)
+        if digits:
             if digits[:2] != fasil:
                 raise ValueError((fasil, code))
         elif not code and out:
@@ -67,6 +68,8 @@ def main(path):
             if not m or m[1] == '77':
                 continue
             fasil = m[1]
+            if int(fasil) in fasillar:
+                raise ValueError(f'Fasıl iki kez geçiyor: {name}')
             rows = satirlar(xlrd.open_workbook(file_contents=z.read(name)).sheet_by_index(0), fasil)
             if not rows or not any(len(r[0]) == 12 for r in rows):
                 raise ValueError(f'Boş fasıl: {name}')

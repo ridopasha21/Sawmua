@@ -4,11 +4,12 @@ import { cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { analiz, noktali } from '../modules/avci.js';
 import { YZ_DURUM } from '../modules/avci-yz.js';
 import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
-import { ULKELER, ulkeBul, menseOrani, menseIgv } from '../modules/mense.js';
+import { ULKELER, ulkeBul, menseOrani, menseIgv, tablodaGecerli } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
 import { tpsaYukle } from '../modules/tpsa.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
 import { ihtisasYukle } from '../modules/saptirma.js';
+import { gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { btbHepsi, btbBenzer, btbIndexYukle, resimUrl } from '../modules/btb.js';
 
@@ -43,8 +44,8 @@ async function veriler() {
 
 // Motor ağaç ve notlara eşzamanlı erişir: eksik fasıllar kaydedilir, yüklenir, analiz yeniden çalışır.
 async function calistir(girdi, veri) {
-  const eksik = new Set(), menseVergi = girdi.ulke && menseVeri ? kod => {
-    const m = menseOrani(menseVeri, kod, girdi.ulke), i = igvVeri ? menseIgv(igvVeri, menseVeri, kod, girdi.ulke) : null;
+  const eksik = new Set(), menseVergi = girdi.ulke && tablodaGecerli(menseVeri, girdi.tarih) ? kod => {
+    const m = menseOrani(menseVeri, kod, girdi.ulke), i = tablodaGecerli(igvVeri, girdi.tarih) ? menseIgv(igvVeri, menseVeri, kod, girdi.ulke) : null;
     return { GV: m && !m.gtsHaric ? m.GV?.oran ?? null : null, 'İGV': i?.oran ?? null };
   } : null;
   const vekil = (depo, klasor) => new Proxy({}, { get: (_, n) => { if (typeof n !== 'string') return undefined; if (!(n in depo)) eksik.add(klasor + '/' + n); return depo[n] ?? null; } });
@@ -258,7 +259,7 @@ $('avci-form').addEventListener('submit', async e => {
   try {
     const veri = await veriler();
     const ulke = ulkeBul($('mense').value);
-    if (ulke && !menseVeri) { menseVeri = await json('gumruk/ulkeler.json').catch(() => null); igvVeri = await json('gumruk/igv-ulkeler.json').catch(() => null); }
+    if (ulke) [menseVeri, igvVeri] = await Promise.all([gvUlkeleriYukle, igvUlkeleriYukle].map(f => f($('tarih').value || bugun).catch(() => null)));
     const deger = id => $(id).value.trim() || null;
     const girdi = { gtip: d, tarih: $('tarih').value || bugun, ulke, ad: deger('ad'), aciklama: deger('aciklama'), malzeme: deger('malzeme'), islev: deger('islev'), amac: deger('amac'),
       marka: deger('marka'), belge: deger('belge'), kiymet: sayi($('kiymet').value), miktar: sayi($('miktar').value), birim: deger('birim') };

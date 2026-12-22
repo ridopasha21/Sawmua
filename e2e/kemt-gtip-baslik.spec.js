@@ -1,4 +1,4 @@
-import {expect,test} from '@playwright/test';
+import {expect,test} from './ortak.js';
 
 test('KEMT GTİP: 6205 ve 6205.20 üst başlıkları görünür; klavyeyle yalnız yaprak seçilir',async({page})=>{
   await page.setViewportSize({width:390,height:844});

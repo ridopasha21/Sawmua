@@ -1,4 +1,4 @@
-import {expect,test} from '@playwright/test';
+import {expect,test} from './ortak.js';
 
 const old={id:'gold-test',name:'Yedek test altın takısı',date:'2026-12-21',gtip:'7113.19.00.00.11',unit:'gram',unitValue:'6.150,00',valueBasis:'CIF',
   rates:{gv:{rate:'2.5'},igv:{rate:'47.5'},otvTotal:{rate:'0'},kdv:{rate:'20'}}};

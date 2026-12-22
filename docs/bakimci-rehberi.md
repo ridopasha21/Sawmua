@@ -45,7 +45,7 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 5. PR aç. `.github/workflows/testler.yml` “Birim testleri” ve “Tarayıcı testleri” işlerini çalıştırır; ikisi de geçmeden birleştirme. Başkasının veya diğer yardımcının PR'ını, sahibine sormadan birleştirme.
 6. Birkaç dakika sonra canlı sitede kontrol et.
 
-**Geri alma:** GitHub'da birleştirilen PR'ın sayfasındaki “Revert” düğmesi geri alan yeni bir PR açar. `main`'de silme ve force-push kapalıdır; PR ve testlerin geçmesi ise GitHub tarafından zorunlu tutulmaz. Doğrudan `main`'e yazmamak ve test sonucunu beklemek sana kalmıştır.
+**Geri alma:** GitHub'da birleştirilen PR'ın sayfasındaki “Revert” düğmesi geri alan yeni bir PR açar. `main`'de silme ve force-push kapalıdır; “Birim testleri” ve “Tarayıcı testleri” geçmeden GitHub birleştirmeye izin vermez, doğrudan `main`'e gönderimi de reddeder. Bu iki testin adı değişirse Settings → Rules → “ilerii” kural setindeki adlar da değişmeli; yoksa hiçbir PR birleştirilemez.
 
 ## 5. Bakım takvimi
 

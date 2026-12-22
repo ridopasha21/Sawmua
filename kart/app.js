@@ -2,7 +2,8 @@ import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
-import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, menseIgv, menseTablosu, kosulluUyarilar, gtsDisiMetni } from '../modules/mense.js';
+import { SON_DONEM, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
+import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, menseIgv, menseTablosu, kosulluUyarilar, gtsDisiMetni, tablodaGecerli, aralikDisiMetni } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { vergiOnlemCiz } from '../modules/vergi-onlem.js';
@@ -29,7 +30,7 @@ const tarifeVeri = new URL('../data/tarife/', import.meta.url);
 
 let genel = null, idx = null, satirlar = null, kodlar = null, aktif = null;
 const gumrukVeri = new URL('../data/gumruk/', import.meta.url);
-let menseVeri = null, kosulluVeri = null, igvVeri = null;
+let kosulluVeri = null;
 const yukle = ad => fetch(new URL(ad, gumrukVeri)).then(r => { if (!r.ok) throw new Error(ad); return r.json(); });
 const fasillar = new Map();
 const genelYukle = async () => genel ??= await fetch(new URL('genel.json', tarifeVeri)).then(r => r.json());
@@ -96,7 +97,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     const yeni = TGTC_DEGISIKLIK.kaldirilan[d];
     $('bos').querySelector('p').textContent = !d ? '' : yeni
       ? noktaliGuvenli(d) + ' ' + TGTC_DEGISIKLIK.rg.split('/')[0] + ' tarihli ' + TGTC_DEGISIKLIK.karar + 'yla cetvelden kaldırıldı. Aynı alt pozisyondaki yeni kodlar: ' + yeni.map(noktaliGuvenli).join(', ') + '. Eşyaya uyanı seç.'
-      : noktaliGuvenli(d) + ' 2026 cetvelinde yok. Kodu kontrol et veya eşya adıyla ara.';
+      : noktaliGuvenli(d) + ' ' + SON_DONEM.yil + ' cetvelinde yok. Kodu kontrol et veya eşya adıyla ara.';
     return;
   }
   aktif = d;
@@ -126,6 +127,8 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   $('gtip-muayene-kontrol').href = '../muayene-kontrol/?' + kontrolParametre;
   if ($('mense').value) kontrolParametre.set('mense', $('mense').value);
   $('gtip-tarih-karsilastir').href = '../karsilastir-tarih/?' + kontrolParametre;
+  // Adres ağaç çizilmeden yazılır: hemen başka sayfaya geçilirse geri dönünce seçilen tarih kaybolmaz.
+  if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : '') + ($('mense').value ? '&mense=' + encodeURIComponent($('mense').value) : '') + location.hash);
 
   const ozet = vergiOzeti(d, tarih);
   $('vergi-not').textContent = 'Diğer Ülkeler sütunu · vergiye esas tarih ' + tr(tarih) + '. Kayıt yoksa vergi sıfır sayılmaz.';
@@ -163,7 +166,6 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
 
   takipDugmesi(); await agacCiz(d);
   if (aktif !== d) return;
-  if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : '') + ($('mense').value ? '&mense=' + encodeURIComponent($('mense').value) : '') + location.hash);
   document.title = noktali(d) + ' · GTİP kartı · sawmua';
 }
 const bolumNav = $('bolum-kisayollari');
@@ -198,11 +200,14 @@ function menseHazirla(d) {
 if (matchMedia('(min-width: 960px)').matches) $('mense-kap').open = true;
 $('mense-kap').addEventListener('toggle', () => { if ($('mense-kap').open && $('mense-tablo').dataset.kod !== menseIcin + $('mense').value) menseTabloCiz(); });
 async function menseTabloCiz() {
-  const d = menseIcin, host = $('mense-tablo'); if (!d) return;
+  const d = menseIcin, host = $('mense-tablo'), tarih = $('tarih').value || bugun; if (!d) return;
+  let menseVeri, igvVeri;
   host.dataset.kod = d + $('mense').value;
-  try { menseVeri ??= await yukle('ulkeler.json'); igvVeri ??= await yukle('igv-ulkeler.json'); }
+  try { [menseVeri, igvVeri] = await Promise.all([gvUlkeleriYukle(tarih), igvUlkeleriYukle(tarih)]); }
   catch { host.replaceChildren(el('p', 'Ülke oranları yüklenemedi.', 'muted')); return; }
-  if (menseIcin !== d) return;
+  if (menseIcin !== d || ($('tarih').value || bugun) !== tarih) return;
+  const disi = [menseVeri, igvVeri].find(v => !tablodaGecerli(v, tarih));
+  if (disi) { host.replaceChildren(el('p', aralikDisiMetni(disi), 'muted')); return; }
   const satirlar = menseTablosu(menseVeri, igvVeri, d), secili = $('mense').value;
   const yuzde = v => v === null ? '—' : '%' + v.replace('.', ',');
   const emyVar = satirlar.some(s => s.emy !== null && Number(s.emy) > 0);
@@ -226,19 +231,22 @@ async function menseTabloCiz() {
   t.append(tb);
   const notlar = [el('p', 'Listede adı geçmeyen ülkeler Diğer Ülkeler satırındadır. İndirimli oranlar yalnız geçerli dolaşım veya menşe belgesiyle (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi) uygulanır; belge yoksa Diğer Ülkeler oranı alınır.', 'muted')];
   if (satirlar.some(s => s.gv === null)) notlar.push(el('p', '“—”: bu GTİP için tabloda sayısal oran yok (ör. bileşime göre hesaplanan tarım ürünü); sıfır sayılmaz.', 'muted'));
-  const k = el('p', '', 'kaynak'); k.append(dis('3350 sayılı Karar (GV, EMY)', menseVeri.meta.url), ' · ', dis('3351 sayılı Karar (İGV)', igvVeri.meta.url));
+  const k = el('p', '', 'kaynak'); k.append(dis(menseVeri.meta.karar + ' (GV, EMY)', menseVeri.meta.url), ' · ', dis(igvVeri.meta.karar + ' (İGV)', igvVeri.meta.url));
   host.replaceChildren(t, ...notlar, k);
 }
 
 // Menşe ülke, Ek Mali Yükümlülük ve V/VI/VII sayılı liste uyarıları (veriler ilk ihtiyaçta yüklenir).
 async function ekBilgiler(d, tarih, ozet) {
   const ulke = ulkeBul($('mense').value), gvDd = $('vergiler').querySelector('dd');
-  if (ulke && !menseVeri) { try { menseVeri = await yukle('ulkeler.json'); } catch { gvDd?.append(el('p', 'Ülke oranları yüklenemedi.', 'muted')); } }
+  let menseVeri = null, igvVeri = null;
+  if (ulke) { try { menseVeri = await gvUlkeleriYukle(tarih); } catch { gvDd?.append(el('p', 'Ülke oranları yüklenemedi.', 'muted')); } }
   if (aktif !== d) return;
-  const m = ulke && menseVeri ? menseOrani(menseVeri, d, ulke) : null;
+  const gvGecerli = tablodaGecerli(menseVeri, tarih);
+  const m = ulke && gvGecerli ? menseOrani(menseVeri, d, ulke) : null;
   if (ulke && gvDd) {
     const blok = el('div', '', 'mense-blok');
-    if (!m?.GV || m.GV.oran === null) blok.append(el('p', ulke.ad + ': bu GTİP için tabloda sayısal oran yok; Diğer Ülkeler oranını ve anlaşmayı kontrol et.'));
+    if (menseVeri && !gvGecerli) blok.append(el('p', 'Menşe ' + ulke.ad + ': ' + aralikDisiMetni(menseVeri)));
+    else if (!m?.GV || m.GV.oran === null) blok.append(el('p', ulke.ad + ': bu GTİP için tabloda sayısal oran yok; Diğer Ülkeler oranını ve anlaşmayı kontrol et.'));
     else {
       const grup = m.GV.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ');
       blok.append(el('p', 'Menşe ' + ulke.ad + ': GV %' + m.GV.oran.replace('.', ',') + ' · ' + grup + ' sütunu' + (m.GV.digerUlkeler !== null ? ' · Diğer Ülkeler %' + m.GV.digerUlkeler.replace('.', ',') : '')));
@@ -251,19 +259,21 @@ async function ekBilgiler(d, tarih, ozet) {
     gvDd.append(blok);
   }
   // Seçilen menşe için İGV (3351 Ek-1/2/3 ülke sütunları)
-  if (ulke && !igvVeri) { try { igvVeri = await yukle('igv-ulkeler.json'); } catch {} }
+  if (ulke) { try { igvVeri = await igvUlkeleriYukle(tarih); } catch {} }
   if (aktif !== d) return;
   const igvDd = [...$('vergiler').querySelectorAll('dt')].find(x => /^İGV/.test(x.textContent))?.nextElementSibling;
-  const iv = ulke && igvVeri ? menseIgv(igvVeri, menseVeri, d, ulke) : null;
+  const igvGecerli = tablodaGecerli(igvVeri, tarih);
+  const iv = ulke && igvGecerli ? menseIgv(igvVeri, menseVeri, d, ulke) : null;
   if (ulke && igvDd && igvVeri) {
     const blok = el('div', '', 'mense-blok');
-    if (!iv) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu GTİP İGV eklerinde yok; İGV uygulanmaz.'));
+    if (!igvGecerli) blok.append(el('p', 'Menşe ' + ulke.ad + ': ' + aralikDisiMetni(igvVeri)));
+    else if (!iv) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu GTİP İGV eklerinde yok; İGV uygulanmaz.'));
     else {
       blok.append(el('p', 'Menşe ' + ulke.ad + ': İGV %' + iv.oran.replace('.', ',') + (iv.dipnotUygulandi ? ' (dipnot)' : ' · ' + iv.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ') + ' sütunu') +
         (iv.digerUlkeler !== null ? ' · Diğer Ülkeler %' + iv.digerUlkeler.replace('.', ',') : '')));
       if (iv.tercihli) blok.append(el('p', 'İndirimli İGV yalnız tercihli menşeinin belgelendirilmesiyle uygulanır; A.TR ile gelen AB ve Türk menşeli olmayan eşyada Diğer Ülkeler oranı alınır (3351 m.2/2).', 'muted'));
       for (const n of iv.dipnotlar) if (n.metin) blok.append(el('p', 'Dipnot (' + n.no + '): ' + n.metin, 'muted'));
-      const k = el('p', '', 'kaynak'); k.append(dis('3351 sayılı Karar, ' + iv.ek.replace('3351 sayılı Karar ', '') + ' · satır ' + iv.satir, igvVeri.meta.url)); blok.append(k);
+      const k = el('p', '', 'kaynak'); k.append(dis(igvVeri.meta.karar + ', ' + iv.ek.replace(/^\d+ sayılı Karar /, '') + ' · satır ' + iv.satir, igvVeri.meta.url)); blok.append(k);
     }
     igvDd.append(blok);
   }
@@ -271,7 +281,7 @@ async function ekBilgiler(d, tarih, ozet) {
   const emy = m?.EMY?.oran ?? (await duEmy(d));
   if (emy && Number(emy) > 0 && aktif === d) {
     const [dt, dd] = vergiSatiri('EMY', { durum: 'oran', metin: '%' + emy.replace('.', ','), aciklama: 'Ek Mali Yükümlülük gümrük vergisine ek olarak alınır' + (ulke ? ' (' + ulke.ad + ')' : ' (Diğer Ülkeler)') + '.',
-      dayanak: '3350 sayılı Karar, IV sayılı Liste', kaynak: menseVeri?.meta.url ?? null });
+      dayanak: (menseVeri?.meta.karar ?? 'İthalat Rejimi Kararı') + ', IV sayılı Liste', kaynak: menseVeri?.meta.url ?? null });
     $('vergiler').insertBefore(dd, $('vergiler').children[2] ?? null); $('vergiler').insertBefore(dt, dd);
   } else if (aktif === d && !m?.EMY) {
     // Oran sütununda EMY yoksa dipnotla gelen EMY (ton veya adet başına, ya da “%25 veya en az … $”) gösterilir; tutar hesaplanmaz.
@@ -279,14 +289,14 @@ async function ekBilgiler(d, tarih, ozet) {
     const dip = emyDipnotlari(tabloOrani('GV', d, $('tarih').value || bugun)?.footnotes).diger;
     if (dip.length && aktif === d) {
       const [dt, dd] = vergiSatiri('EMY', { durum: 'ozel', aciklama: dip.map(n => 'Dipnot ' + n.no + ': ' + n.metin).join(' '),
-        dayanak: '3350 sayılı Karar, liste dipnotu', kaynak: menseVeri?.meta.url ?? null });
+        dayanak: (menseVeri?.meta.karar ?? 'İthalat Rejimi Kararı') + ', liste dipnotu', kaynak: menseVeri?.meta.url ?? null });
       $('vergiler').insertBefore(dd, $('vergiler').children[2] ?? null); $('vergiler').insertBefore(dt, dd);
     }
   }
   // V, VI, VII sayılı listeler
   if (!kosulluVeri) { try { kosulluVeri = await yukle('kosullu.json'); } catch { return; } }
   if (aktif !== d) return;
-  const uy = kosulluUyarilar(kosulluVeri, d);
+  const uy = tablodaGecerli(kosulluVeri, tarih) ? kosulluUyarilar(kosulluVeri, d) : [];
   if (uy.length && gvDd) {
     const det = el('details', '', 'kosullu'), ul = el('ul');
     det.append(el('summary', 'Eşya tanımına veya kullanıma bağlı indirim olabilir (' + uy.length + ')'));

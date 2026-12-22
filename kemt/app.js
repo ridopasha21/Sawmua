@@ -672,7 +672,7 @@ function updateCalcPreview() {
   const otoNot=otomatikAlanlar(code,date,matches,importing);
   // Önizleme ve kaydetme imzası, az önce doldurulan alanları da içermeli.
   const context=calcInputs();
-  const ozelGtip=importing&&/^\d{12}$/.test(dig(code))&&requiresSpecialExcise(code)&&!['sigara','bira'].includes(kind);
+  const ozelGtip=importing&&/^\d{12}$/.test(dig(code))&&requiresSpecialExcise(code,date)&&!['sigara','bira'].includes(kind);
   $('calc-ozel-sec').hidden=!(ozelGtip||form.elements.ozelOtv.checked);
   $('calc-ozel-fields').hidden=!form.elements.ozelOtv.checked;
   if(form.elements.ozelOtv.checked){
@@ -759,7 +759,7 @@ function otomatikAlanlar(code,date,matches,importing){
   }
   const gv=matches.find(r=>r.kind==='GV');
   const emy=gv?.emy??null;
-  if(emy&&Number(emy)>0&&bos('emy')){yaz('emy-rate',emy,'3350 sayılı Karar, IV sayılı Liste');not.push('EMY %'+String(emy).replace('.',',')+' kayıttan dolduruldu.');}
+  if(emy&&Number(emy)>0&&bos('emy')){yaz('emy-rate',emy,gv.authority.split(',')[0]+', IV sayılı Liste');not.push('EMY %'+String(emy).replace('.',',')+' kayıttan dolduruldu.');}
   // Dipnotla gelen EMY (ton veya adet başına ya da “%25 veya en az … $”) kendiliğinden doldurulmaz; tutar elle girilir.
   else if(!emy){const dip=emyDipnotlari(gv?.footnotes??tabloOrani('GV',d,date)?.footnotes).diger;
     if(dip.length)not.push('Dikkat, EMY dipnotta: '+dip.map(n=>n.metin).join(' ')+' Tutarı hesaplayıp EMY satırına gir.');}

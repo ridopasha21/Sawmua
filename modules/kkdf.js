@@ -1,12 +1,6 @@
 import { ACIK_KORELASYON, KKDF_KAPSAM, KORELASYON_GEREKEN, SIFIR_KAPSAMI } from '../data/kkdf-vadeli.js';
 
-import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
-
-let bilinenKodlar;
-const kodVar = d => (bilinenKodlar ??= new Set(TGTC_KODLARI.split('|').flatMap(g => {
-  const [bas, sonlar] = g.split(':');
-  return sonlar.split(',').map(s => bas + s);
-}))).has(d);
+import { donemBul, donemKodlari } from './donem.js';
 
 const OLD_YUZDE_ALTI = 'alti';
 
@@ -31,7 +25,7 @@ export function kkdfRozeti(gtip, tarih, genelOran) {
   const kod = String(gtip ?? '').replace(/[.\s]/g, '');
   if (!/^\d{12}$/.test(kod) || !/^\d{4}-\d{2}-\d{2}$/.test(tarih ?? '') ||
       tarih < KKDF_KAPSAM.baslangic || tarih > KKDF_KAPSAM.bitis ||
-      !genelOran || !(Number(genelOran) > 0) || !kodVar(kod)) return null;
+      !genelOran || !(Number(genelOran) > 0) || !donemKodlari(donemBul(tarih)).has(kod)) return null;
   // 2004/7668 m.2: buğday, arpa, petrol, gübre ve gübre hammaddesi. Petrol ve
   // gübre ekte de kapsanır; 11. fasıldaki tahıl ürünleriyle 25. fasıldaki mineral
   // gübre hammaddelerini otomatik ayırma. DİR ve tarımsal amaç işlem bazında incelenir.

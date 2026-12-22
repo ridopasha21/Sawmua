@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Araştırma: pozisyonla arama başlık ve Sörf bağlantısı verir; Sörf pozisyon ve sayfa seçer', async ({ page }) => {
   await page.goto('/kart/');

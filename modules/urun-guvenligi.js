@@ -1,6 +1,7 @@
 // Ürün güvenliği ve denetimi (2026 tebliğleri): bir GTİP hangi tebliğin hangi ekinde geçiyor.
 // Veri: data/gumruk/urun-guvenligi.json (scripts/import-urun-guvenligi.py; Mevzuat Bilgi Sistemi konsolide metinleri).
 // GTİP eşleşmesi denetimin kesin olduğu anlamına gelmez: tanım, istisna, rejim ve muafiyet koşulları tebliğdedir.
+import { SON_DONEM } from './donem.js';
 import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
 
 let soz = null;
@@ -47,7 +48,7 @@ export function ugdSatiri(veri, gtip) {
     metin: 'Bu GTİP aşağıdaki tebliğ eklerinde geçiyor. Ürün ve rejim şartı kontrol edilmeli: eşyanın tanımı, istisnalar, muafiyetler ve kapsam dışı hâller tebliğde yazar; GTİP eşleşmesi denetimin kesin olduğu anlamına gelmez.' +
       (kesin.some(x => x.ek.tur === 'yasak') ? ' Eklerden biri ithali yasak ürünler listesidir.' : '') };
   if (olasi.length) return { durum: 'bilgi', kaynak, liste: olasi.map(satirMetni),
-    metin: 'Tebliğde bu alt pozisyondan kodlar var, ama ulusal haneler 2026 cetvelinden farklı yazılmış. Eşya tanımına göre hangi satıra girdiğini tebliğden kontrol et.' };
+    metin: 'Tebliğde bu alt pozisyondan kodlar var, ama ulusal haneler ' + SON_DONEM.yil + ' cetvelinden farklı yazılmış. Eşya tanımına göre hangi satıra girdiğini tebliğden kontrol et.' };
   return { durum: 'yok', kaynak, metin: (veri.tebligler.length + ' tebliğin eklerinde bu GTİP yok. ' + dogrulanmadi).trim() };
 }
 

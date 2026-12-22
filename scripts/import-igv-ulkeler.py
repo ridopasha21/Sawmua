@@ -7,7 +7,7 @@ Sütun başlıkları 3351 m.2/6 gereği İthalat Rejimi Kararındaki ülke grupl
 saklanır, dipnot metinleri aynen (Pakistan, Azerbaycan, DTÖ üyesi olmayan ülkeler gibi ülkeye özgü oranlar dipnottadır;
 otomatik uygulanmaz, gösterilir).
 
-Kullanım: python3 scripts/import-igv-ulkeler.py scripts/veri/igv/3351-IGV.zip --baslangic 2026-07-11 --bitis 2026-12-31 --kontrol 2026-12-19
+Kullanım: python3 scripts/import-igv-ulkeler.py scripts/veri/igv/3351-IGV.zip --baslangic 2026-07-11 --bitis 2026-12-31 --kontrol 2026-12-19 --karar 3351 --url <zip adresi>
 Çıktı: data/gumruk/igv-ulkeler.json (ulkeler.json ile aynı şema; tur = 'İGV'; satır: “sayfa|satır|değerler|dipnot”).
 """
 import argparse, hashlib, importlib.util, io, json, re, zipfile
@@ -40,6 +40,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('zip3351')
     ap.add_argument('--baslangic', required=True); ap.add_argument('--bitis', required=True); ap.add_argument('--kontrol', required=True)
+    ap.add_argument('--karar', required=True, type=int); ap.add_argument('--url', required=True)   # her yıl değişir, öntanımlı yok
     a = ap.parse_args()
     z = zipfile.ZipFile(a.zip3351)
     sayfalar, satirlar, dipnotlar, log = [], {}, {}, []
@@ -56,7 +57,7 @@ def main():
             if not cols or not any(g == ['DÜ'] for _, g, _ in cols):
                 raise SystemExit(f'{name}/{t}: sütun başlıkları okunamadı: {cols}')
             idx = len(sayfalar)
-            sayfalar.append({'liste': '3351 sayılı Karar ' + ek, 'dosya': name, 'sayfa': t,
+            sayfalar.append({'liste': f'{a.karar} sayılı Karar ' + ek, 'dosya': name, 'sayfa': t,
                              'sutunlar': [{'sutun': j + 1, 'gruplar': g, 'tur': tur} for j, g, tur in cols]})
             dip = {}
             for r in rows:
@@ -73,8 +74,8 @@ def main():
                     log.append(f'{g}: {ek} içinde ikinci kez; ilk kayıt korunur'); continue
                 satirlar[g] = (idx, i, vals, dn)
     paket = {g: f'{s}|{i}|' + ','.join('' if v is None else v for v in vals) + '|' + dn for g, (s, i, vals, dn) in sorted(satirlar.items())}
-    meta = {'karar': '3351 sayılı Karar', 'dosya': Path(a.zip3351).name, 'sha256': hashlib.sha256(Path(a.zip3351).read_bytes()).hexdigest(),
-            'url': 'https://ticaret.gov.tr/data/63bd486013b8763b44f9da6c/%C4%B0GV.zip', 'baslangic': a.baslangic, 'bitis': a.bitis, 'kontrol': a.kontrol}
+    meta = {'karar': f'{a.karar} sayılı Karar', 'dosya': Path(a.zip3351).name, 'sha256': hashlib.sha256(Path(a.zip3351).read_bytes()).hexdigest(),
+            'url': a.url, 'baslangic': a.baslangic, 'bitis': a.bitis, 'kontrol': a.kontrol}
     out = KOK / 'data' / 'gumruk' / 'igv-ulkeler.json'
     out.write_text(json.dumps({'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket, 'dipnotlar': dipnotlar}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(len(paket), 'GTİP,', len(sayfalar), 'sayfa →', out.relative_to(KOK), out.stat().st_size // 1024, 'KB')

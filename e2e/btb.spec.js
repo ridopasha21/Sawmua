@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Araştırma: BTB bölümü, gerekçe ve Bakanlık bağlantısı; görsel yalnız düğmeyle', async ({ page }) => {
   const hatalar = []; page.on('pageerror', e => hatalar.push(e.message));

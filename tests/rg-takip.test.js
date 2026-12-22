@@ -34,3 +34,15 @@ test('Resmî Gazete takibi: okunan sayıda kayıt yoksa ve sayı yayımlanmamı�
   const erken = calistir(yok);
   assert.equal(erken.status, 0); assert.match(erken.stderr, /YAYIMLANMAMIŞ: 2026-12-30/);
 });
+test('Resmî Gazete takibi: yılbaşı yayınları konusuna bağlanır, insan kaynakları kontenjanı eşleşmez', () => {
+  const dene = b => calistir(`if 'M' in url.rsplit('/', 1)[1]: ${yok}\n${sayfa(b)}`).stdout;
+  for (const [baslik, konu] of [
+    ['Tehlikeli Kimyasalların İthalatına Dair Tebliğ (İthalat: 2026/20)', /Diğer ithalat tebliği/],
+    ['Kullanılmış veya Yenileştirilmiş Eşya İthalatına İlişkin Tebliğ (İthalat: 2026/9)', /Kullanılmış eşya/],
+    ['Genelleştirilmiş Tercihler Sistemine İlişkin Tebliğ (İthalat: 2026/6)', /Serbest ticaret ve menşe/],
+    ['Harçlar Kanunu Genel Tebliği (Seri No: 98)', /Yıllık harç ve ceza/],
+    ['Fikir ve Sanat Eserlerinin Çoğaltılmasına Yarayan Teknik Cihazlar', /kültür kesintisi/],
+    ['Bazı Sanayi Ürünlerinin İthalatında Tarife Kontenjanı Uygulanması Hakkında Karar', /Tarife kontenjanı/],
+  ]) assert.match(dene(baslik), konu, baslik);
+  assert.match(dene('Üniversite Engelli Kontenjanı Hakkında Yönetmelik'), /İlgili başlık yok/);
+});

@@ -97,3 +97,11 @@ test('GTS hariç sektör EK-2/EK-4 listeleriyle çözülür: sektördeki eşyada
   assert.deepEqual(gtsHaricGruplar(veri, '520942000000', u('Etiyopya')), [{ grup: 'EAGÜ', sektorler: ['S-11a'] }]);
   assert.deepEqual(gtsHaricGruplar(veri, '520941000000', u('Etiyopya')), []);
 });
+
+test('ülke tablosu yalnız kendi doğrulama aralığında geçerli', async () => {
+  const { tablodaGecerli, aralikDisiMetni } = await import('../modules/mense.js');
+  const v = { meta: { baslangic: '2026-08-27', bitis: '2026-12-31' } };
+  assert.deepEqual(['2026-08-26', '2026-08-27', '2026-12-31', '2027-01-01'].map(t => tablodaGecerli(v, t)), [false, true, true, false]);
+  assert.equal(tablodaGecerli(null, '2026-12-31'), false);
+  assert.match(aralikDisiMetni(v), /27\.08\.2026 – 31\.12\.2026/);
+});
