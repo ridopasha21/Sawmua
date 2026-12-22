@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Araştırma: vergi dayanağındaki madde atfı ve rehber atfı metni yerinde açar', async ({ page }) => {
   const hatalar = [];

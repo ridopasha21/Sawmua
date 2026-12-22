@@ -1,4 +1,4 @@
-import {expect,test} from '@playwright/test';
+import {expect,test} from './ortak.js';
 
 test('Yazdırma aktarılan arşiv kaleminde engeli ve hesap kısayolunu gösterir',async({page})=>{
   await page.addInitScript(()=>{

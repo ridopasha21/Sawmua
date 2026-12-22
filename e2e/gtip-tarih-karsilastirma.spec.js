@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Bu GTİP’te ne değişti: tarihler, menşe, kaynak ve kapsam', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

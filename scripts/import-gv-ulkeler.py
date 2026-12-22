@@ -1,7 +1,7 @@
 """3350 sayılı Karar (İthalat Rejimi) konsolide tablolarından BÜTÜN ülke sütunlarını içeri alır.
 
 Kullanım:
-  python3 scripts/import-gv-ulkeler.py kaynak/2026/3350-konsolide.zip --baslangic 2026-08-27 --bitis 2026-12-31 --kontrol 2026-12-17
+  python3 scripts/import-gv-ulkeler.py kaynak/2026/3350-konsolide.zip --baslangic 2026-08-27 --bitis 2026-12-31 --kontrol 2026-12-17 --karar 3350 --url <zip adresi>
 
 Çıktılar (üretilmiş dosyalar; elle düzenlenmez, tarayıcıda yalnız GTİP kartı yükler):
   data/gumruk/ulkeler.json  · I, II ve IV sayılı listelerin GV ve Ek Mali Yükümlülük (EMY) sütunları, sütun başlıkları;
@@ -129,6 +129,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('zip3350')
     ap.add_argument('--baslangic', required=True); ap.add_argument('--bitis', required=True); ap.add_argument('--kontrol', required=True)
+    ap.add_argument('--karar', required=True, type=int); ap.add_argument('--url', required=True)   # her yıl değişir, öntanımlı yok
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     z = zipfile.ZipFile(a.zip3350)
@@ -167,8 +168,8 @@ def main():
                 satirlar.setdefault(g, [idx, vals, i])
     # Paketle: her satır “sayfa|satır|v1,v2,…” (boş = sayı değil)
     paket = {g: f'{s}|{i}|' + ','.join('' if v is None else v for v in vals) for g, (s, vals, i) in sorted(satirlar.items())}
-    meta = {'karar': '3350 sayılı Karar', 'dosya': Path(a.zip3350).name, 'sha256': sha256(a.zip3350),
-            'url': 'https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip',
+    meta = {'karar': f'{a.karar} sayılı Karar', 'dosya': Path(a.zip3350).name, 'sha256': sha256(a.zip3350),
+            'url': a.url,
             'baslangic': a.baslangic, 'bitis': a.bitis, 'kontrol': a.kontrol}
     gts = gts_sektor(z)
     (OUT / 'ulkeler.json').write_text(json.dumps({'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket, 'gtsSektor': gts}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')

@@ -935,6 +935,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Hazır eşya kıymetleri tahmindir; ikinci göz yalnız adı birebir aynı eşyada ve en az 8 kat farkta sorar.
 - Testler: `tests/{ayirt-edici,gerekce,kararlar,ikinci-goz,ustalik}.test.js`, `e2e/ne-sormali.spec.js`.
 
+### 22.12.2026 · Claude · Yıl geçişine hazırlık ve otomatik testler
+
+- Kapsam: `data/gumruk-donemleri.js` (yeni), `modules/{gumruk-tablosu,veri-kapsami,veri-tazelik,mense,hesap-motoru}.js`, `kart/app.js`, `avci/app.js`, içe aktarma betikleri, `.github/`, `README.md`, `index.html` (altbilgi).
+- `kemt/` dokunuşu: `app.js`’te yalnız EMY kutusunun ipucu metni karar sayısını kayıttan alır. Hesap motoru değişmedi.
+- Tarayıcı testleri `@playwright/test` yerine `e2e/ortak.js`’ten alınır (sabit gün). Maviş’in yeni testleri de aynı yolu kullanmalı.
+
 ### 22.12.2026 · Claude · GTİP tanıtım modülü
 
 - Yeni sayfa `tanitim/` (menüde 09). İçerik `data/tanitim.js`, çizimler `tanitim/cizim.js` (240×180 alan), motor `modules/tanitim.js`, Araştırma ve Sörf kartı `tanitim/kart.js` (`kart/app.js` ve `sorf/app.js` içinden sonradan yüklenir; yüklenemezse sayfa etkilenmez).

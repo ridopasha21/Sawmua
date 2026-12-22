@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './ortak.js';
 
 // Tarih, depodaki örnek GV/İGV/ÖTV kayıtlarıyla eşleşir. Bu test güncel tarife teyidi değildir.
 const taxDate = '2026-12-17';

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './ortak.js';
 import { templateColumns } from '../kemt/model.js';
 import { xlsxYaz } from '../modules/xlsx-mini.js';
 import { rowsToBackup, exportRows } from '../modules/tax-bank.js';

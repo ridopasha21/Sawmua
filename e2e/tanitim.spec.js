@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './ortak.js';
 test.beforeEach(async ({ page }) => { page.hatalar = []; page.on('pageerror', e => page.hatalar.push(e.message)); });
 test.afterEach(async ({ page }) => { expect(page.hatalar).toEqual([]); });
 

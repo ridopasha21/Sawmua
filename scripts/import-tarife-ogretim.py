@@ -1,7 +1,8 @@
 """Tarife çalışma bölümü için resmî 2026 TGTC paketinden öğretim verisi üretir.
 
 Kullanım:
-  python3 scripts/import-tarife-ogretim.py kaynak/2026/10781-tgtc-2026.zip
+  python3 scripts/import-tarife-ogretim.py kaynak/2026/10781-tgtc-2026.zip \
+      --karar 10781 --rg '30.12.2025 / 33123 (1. Mükerrer)' --yururluk 2026-01-01 --url <zip adresi>
 
 Çıktı (üretilmiş, elle düzenlenmez):
   data/tarife/genel.json       Genel Yorum Kuralları, bölüm ve fasıl başlıkları, kaynak bilgisi
@@ -12,7 +13,7 @@ Kaynak: 10781 sayılı Cumhurbaşkanı Kararı eki (RG 30.12.2025, 33123 1. Mük
 birleştirilir ve nokta dolguları temizlenir. Yıl içi değişiklikler (ör. 11507) bu pakete dahil değildir.
 Gerekli paket: xlrd.
 """
-import hashlib, json, re, sys, zipfile
+import argparse, hashlib, json, re, zipfile
 from pathlib import Path
 import xlrd
 
@@ -116,7 +117,14 @@ def chapter_codes(z, name):
     return out, units
 
 
-def main(zip_path):
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('zip')
+    # Her yıl değişir; öntanımlı değer yok, yeni cetvele eski dayanak yazılmasın.
+    ap.add_argument('--karar', required=True, type=int); ap.add_argument('--rg', required=True, help='ör. "30.12.2025 / 33123 (1. Mükerrer)"')
+    ap.add_argument('--yururluk', required=True); ap.add_argument('--url', required=True)
+    ap.add_argument('--not', dest='aciklama', default='Yıl içi değişiklikler dahil değildir.')
+    a = ap.parse_args(); zip_path = a.zip
     sha = hashlib.sha256(Path(zip_path).read_bytes()).hexdigest()
     with zipfile.ZipFile(zip_path) as z:
         names = z.namelist()
@@ -139,9 +147,9 @@ def main(zip_path):
                     {'fasil': no, 'bolum': b['bolum'], 'baslik': title or f['baslik'], 'notlar': notes,
                      'tanimlar': desc, 'birimler': units}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
                 f['dosya'] = True; count += 1
-    genel = {'kaynak': {'karar': '10781 sayılı Cumhurbaşkanı Kararı', 'rg': '30.12.2025 / 33123 (1. Mükerrer)',
-                        'yururluk': '2026-01-01', 'url': 'https://ticaret.gov.tr/data/5dee4b8813b876e93804be6f/2026%20TGTC.zip',
-                        'sha256': sha, 'not': 'Yıl içi değişiklikler (ör. 11507) dahil değildir.'},
+    genel = {'kaynak': {'karar': f'{a.karar} sayılı Cumhurbaşkanı Kararı', 'rg': a.rg,
+                        'yururluk': a.yururluk, 'url': a.url,
+                        'sha256': sha, 'not': a.aciklama},
              'genelKurallar': rules, 'bolumler': bolumler}
     (OUT / 'genel.json').write_text(json.dumps(genel, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     size = sum(p.stat().st_size for p in OUT.rglob('*.json'))
@@ -149,4 +157,4 @@ def main(zip_path):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main()

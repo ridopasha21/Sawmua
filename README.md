@@ -37,7 +37,7 @@ KEMT çıktısına yazılan kişi bilgileri kaydedilmez. Diğer alanlara gerçek
 
 ## Hata bildirme
 
-Yanlış oran, bozuk bağlantı veya hesap hatası için [yeni kayıt açın](https://github.com/ridopasha21/Sawmua/issues/new). Bunun için GitHub hesabı gerekir. Şunları yazın:
+Yanlış oran, bozuk bağlantı veya hesap hatası için [bildirim formunu açın](https://github.com/ridopasha21/Sawmua/issues/new?template=hata-bildir.yml). Bunun için GitHub hesabı gerekir. Şunları yazın:
 
 - Hangi sayfada oldu, telefonda mı bilgisayarda mı?
 - GTİP, vergiye esas tarih ve girilen kıymet (gerçek dosyadan değil, örnek değerle)
