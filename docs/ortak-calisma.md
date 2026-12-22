@@ -874,3 +874,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Birim kıymet boşsa toplam CIF/FOB veya normal kıymet pozitif miktara bölünür. Sonuç hesap penceresinde ve varakanın Birim kıymet sütununda gösterilir. Ondalık miktar desteklenir, birim sonuç dört haneye yuvarlanır; girilmiş toplam, matrah ve vergi doğrulama akışı değişmez.
 - Elle yazılan birim kıymet ayrı girdidir. Türü belirtilmemiş kıymet, bu işlemle CIF/FOB sayılmaz.
 - Dosyalar: `kemt/{birim,app}.js`, `kemt/index.html`, `tests/kemt-birim.test.js`, `e2e/kemt-birim.spec.js`.
+
+### 22.12.2026 · Maviş · Ziynet KDV’sinde tek seçim ve görünür otomatik tutar
+
+- KDV oranı, matrahı ve tutarı ziynet alanında anında görünür. Özel KDV kapalıyken normal oranla düşümsüz hesap gösterilir; özel matrah zorunluysa ön hesap olarak etiketlenir.
+- Gram, milyem ve fiyat alanları yalnız özel matrah seçildiğinde açılır. Elle tutar girişi isteğe bağlı bir bölümde kalır. Kaydetme, varaka ve vergi motorunun koşulları değiştirilmedi.
+- Regresyon: örnek 55.350,00 TL matrah × %20 = 11.070,00 TL düşümsüz ön hesap; aç/kapat, külçe düşümü, manuel doğrulama, sonucun anında görünmesi.

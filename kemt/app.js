@@ -472,6 +472,7 @@ function openCalculator(row, number, dialogFields=null) {
   delete $('standard-import').dataset.kullanici;
   for(const name of tariffFields)form.elements[name].value=prior?.[name]??'';
   form.elements.kulceUygula.checked=prior?.kulceUygula??Boolean(prior?.kulceMilyem||prior?.kulceFiyat);
+  $('kulce-elle-giris').open=false;
   delete form.elements.kulceGram.dataset.miktardan;
   if(!form.elements.taxDate.value&&row._bankReview)form.elements.taxDate.value=row._bankReview.date;
   otomatikVergiTarihi(form);
@@ -735,8 +736,12 @@ function updateCalcPreview() {
     if(preview.result.audit.some(t=>!preview.pending.includes(t.key))){
       if(kaydedilebilir(preview.result,preview.pending))checkedCalculation={signature:hesapImzasi(draft,context,direction),result:preview.result};
       showCalculation(preview.result,preview.pending,draft,{sessiz:true});
-    }else showUnitValueResult(preview.result,preview.pending);
+    }else {
+      renderKulceKdv(null);
+      showUnitValueResult(preview.result,preview.pending);
+    }
   } catch(err) {
+    renderKulceKdv(null);
     if(importing&&context.unitValue&&context.cif)$('unit-value-result').textContent='Gümrüklenmiş değer: '+err.message;
   }
 }
@@ -854,7 +859,21 @@ function showUnitValueResult(result,pending){
   }
   out.textContent='Gümrüklenmiş değer ön hesabı: '+asTl(preview)+' TL. Belgeye aktarmak için vergilerin tamamını onayla.';
 }
+function renderKulceKdv(result,pending=[]) {
+  const el=$('kulce-kdv-sonuc');
+  const vat=result?.audit.find(line=>line.key==='kdv'), tutar=vat?cents(vat.amount):null;
+  let metin='KDV: hesap bekleniyor';
+  if(tutar!==null){
+    const oran=String(vat.rate??'');
+    const etiket=result.kulceKdvOnHesap||pending.length||result.provisionalBasis?'KDV (ön hesap)':vat.manual?'KDV (elle girilen)':'KDV';
+    const matrah=vat.basis?cents(vat.basis):null;
+    const aciklama=matrah!==null&&/^\d+(?:[.,]\d+)?$/.test(oran)?' ('+asTl(matrah)+' TL × %'+oran.replace('.',',')+')':'';
+    metin=etiket+': '+asTl(tutar)+' TL'+aciklama;
+  }
+  if(el.textContent!==metin)el.textContent=metin;
+}
 function showCalculation(result,pending=[],draft,{sessiz=false}={}){
+  renderKulceKdv(result,pending);
   const f=result.fields,taslak=arsivKdvTaslagi(result);
   const lines=$('calc-result-lines');lines.replaceChildren();
   for(const t of result.audit){
@@ -884,7 +903,7 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   }
   $('calc-bases').textContent=[
     ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
-    ...(result.kulceKdvOnHesap?[(taslak?'Girdileri taslak kaydedebilirsin; KDV ön hesabı varakaya geçmez. Kesin kayıt için ':'Kesin kaydetmek için ')+'Özel KDV matrahını açıp külçe bilgilerini tamamla veya doğrulanmış KDV tutarını gir.']:[]),
+    ...(result.kulceKdvOnHesap?[(taslak?'Girdileri taslak kaydedebilirsin; KDV ön hesabı varakaya geçmez. Kesin kayıt için ':'Kesin kaydetmek için ')+'Özel KDV matrahını açıp külçe bilgilerini tamamla.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
     ...(result.provisionalBasis?['Gümrüklenmiş değer için '+(result.direction==='İthalat'?'CIF':'FOB')+' gerekli. Kullanılan kıymet: '+result.provisionalBasis+'.']:!f.value?['Vergi dökümü tamamlanmadan gümrüklenmiş değer hesaplanmaz.']:[])
@@ -1051,23 +1070,6 @@ for(const n of ['gtip','unit','quantity','kulceUygula','kulceGram','kulceMilyem'
     kulceGuncelle();
   });
 }
-$('kdv-otomatik-hesapla').addEventListener('click',()=>{
-  const form=$('row-calc'), f=form.elements;
-  f.kulceUygula.checked=true;
-  f.kulceUygula.dispatchEvent(new Event('input',{bubbles:true}));
-  const keys=['kulceGram','kulceMilyem','kulceFiyat'];
-  if(kulceBedeli(...keys.map(key=>f[key].value))===null){
-    $('kulce-note').textContent='Özel KDV hesabı için gram, milyem ve külçe gram fiyatını gir. Girdiler tamamlanınca sonuç otomatik güncellenir.';
-    (keys.map(key=>f[key]).find(el=>!el.value.trim())??f.kulceGram).focus();
-    return;
-  }
-  if(f['kdv-amount'].value.trim()||f['kdv-base'].value.trim()){
-    $('kulce-note').textContent='Elle girilen KDV tutarı veya matrahı öncelikli. Otomatik külçe düşümü için bu alanları temizle.';
-    (f['kdv-amount'].value.trim()?f['kdv-amount']:f['kdv-base']).focus();
-    return;
-  }
-  form.requestSubmit($('calculate-item'));
-});
 $('kdv-tutarina-git').addEventListener('click',()=>{
   const f=$('row-calc').elements;
   f.kulceUygula.checked=false;
