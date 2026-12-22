@@ -43,13 +43,21 @@ test('Dar telefonda geniş yazı tipiyle de örnek ekranlar taşmaz', async ({ p
   expect(await page.locator('#workspace').evaluate(el => el.scrollWidth <= el.clientWidth)).toBeTruthy();
 });
 
-test('Maskot adıma göre duruş değiştirir, ekran okuyucuya okunmaz', async ({ page }) => {
+test('Her işin maskotu ayrı, duruşu adıma uyar; ekran okuyucuya okunmaz', async ({ page }) => {
   await page.goto('/');
-  const maskot = page.locator('.maskot'), kol = maskot.locator('.m-kol'), damga = maskot.locator('.m-damga');
-  await expect(maskot).toHaveAttribute('aria-hidden', 'true');
-  await page.locator('#sahne-hesap [data-git="3"]').click();
-  await expect(kol).toHaveCSS('rotate', '-106deg');
-  await expect(damga).toHaveCSS('opacity', '0');
-  await page.locator('#sahne-hesap [data-git="4"]').click();
-  await expect(damga).toHaveCSS('opacity', '1');
+  const maskot = ad => page.locator(`#nasil [data-maskot="${ad}"]`), git = (is, adim) => page.locator(`#sahne-${is} [data-git="${adim}"]`).click();
+  await expect(page.locator('.maskot[aria-hidden="true"]')).toHaveCount(3);
+  await git('hesap', 3);
+  await expect(maskot('hesap').locator('.m-kol')).toHaveCSS('rotate', '-106deg');
+  await expect(maskot('hesap').locator('.m-damga')).toHaveCSS('opacity', '0');
+  await git('hesap', 4);
+  await expect(maskot('hesap').locator('.m-damga')).toHaveCSS('opacity', '1');
+  for (const ad of ['kart', 'kemt', 'hesap']) {
+    await page.locator(`#sekme-${ad}`).click();
+    await expect(page.locator('#nasil .maskot:visible')).toHaveCount(1);
+    await expect(maskot(ad)).toBeVisible();
+  }
+  await page.locator('#sekme-kemt').click();
+  await git('kemt', 4);
+  await expect(maskot('kemt').locator('.m-iz')).toHaveCSS('opacity', '1');
 });

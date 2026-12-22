@@ -28,6 +28,7 @@ function sec(sekme, odak = false) {
     t.setAttribute('aria-selected', secili); t.tabIndex = secili ? 0 : -1;
     document.getElementById(t.getAttribute('aria-controls')).hidden = !secili;
   }
+  kok.dataset.is = sekme.id.replace('sekme-', '');   // her işin maskotu ayrı
   if (odak) sekme.focus();
   if (azHareket.matches) goster(4); else bastan();
   kur();

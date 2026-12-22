@@ -1,9 +1,10 @@
 # Değişiklik geçmişi
 
-## 22.12.2026: Ana sayfada maskot
+## 23.12.2026: Maskotlar
 
-- “Nasıl kullanılır?” bölümüne, elinde büyüteç tutan bir gümrük etiketi geldi. Adıma göre bakar, inceler ve sonunda onay damgası basar. Cihazda “hareketi azalt” açıksa kıpırdamaz.
-- Maskot sawmua için sıfırdan çizildi; hazır görsel, kurum arması veya bilinen bir karakter kullanılmadı.
+- Ana sayfadaki “Nasıl kullanılır?” bölümünde her işe bir maskot eşlik eder: vergi hesabında gümrük etiketi, kod araştırmada arama köpeği, KEMT hazırlamada kaşe. Adıma göre bakar, inceler ve sonunda damga basar. Oyunlar sayfasını mühürlü konteyner karşılar.
+- Cihazda “hareketi azalt” açıksa kıpırdamazlar. Çalışma ekranlarında ve belgelerde maskot yoktur.
+- Dördü de sawmua için sıfırdan çizildi; hazır görsel, kurum arması veya bilinen bir karakter kullanılmadı.
 
 ## 22.12.2026: “2026 oranlarıyla doldur” düğmesi ve KEMT’te EMY düzeltmesi
 

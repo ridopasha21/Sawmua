@@ -968,7 +968,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Vergi Masası’nda oranlar kaleme yazılmaz, `gecenYil` işaretinden hesaplanır; 2027 verisi gelince aynı kalem resmî oranla hesaplanır.
 - Testler: `tests/gecen-yil.test.js`, `e2e/gecen-yil.spec.js`. 2027 dönemi eklenince bu testlerin sabit 2026/2027 tarihleri bir yıl ileri alınır.
 
-### 22.12.2026 · Claude · Ana sayfa maskotu
+### 23.12.2026 · Claude · Maskotlar
 
-- Çizim `index.html` içinde (`svg.maskot`), duruş ve hareket `anasayfa.css` sonunda; adımı `anasayfa.js` `#nasil[data-adim]` ile verir. Dış dosya ya da hazır görsel yok.
-- Maskot KEMT çıktısına ve başka belgeye konmaz. `kemt/` dosyaları değişmedi.
+- Proje sahibi dört maskotun yerine göre kullanılmasını istedi: etiket (vergi), arama köpeği (araştırma), kaşe (KEMT anlatımı), konteyner (Oyunlar).
+- Çizimler `index.html` ve `oyunlar/index.html` içinde (`svg.maskot`), ortak stil ve hareket `maskot.css`. İşi `#nasil[data-is]`, adımı `#nasil[data-adim]` belirler (`anasayfa.js`).
+- Maskot çalışma ekranlarına, KEMT çıktısına ve başka belgeye konmaz. `kemt/` dosyaları değişmedi.
