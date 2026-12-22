@@ -104,6 +104,7 @@ export function validate(rows) {
     item.unitValue=typeof r._savedCalc?.unitValue==='string'?r._savedCalc.unitValue.slice(0,24):'';
     item.shortGtip=Boolean(gtip && gtip.length<12);
     item.calculated=Boolean(r._savedCalc);
+    item.kdvMatrahOnayi=r._savedCalc?.kdvMatrahOnayi===true;
     item.bankDate=typeof r._bankDate==="string"?r._bankDate:"";
     const readMoney=(key,label)=>{
       try {return cents(item[key]);}

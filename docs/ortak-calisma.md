@@ -880,3 +880,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - KDV oranı, matrahı ve tutarı ziynet alanında anında görünür. Özel KDV kapalıyken normal oranla düşümsüz hesap gösterilir; özel matrah zorunluysa ön hesap olarak etiketlenir.
 - Gram, milyem ve fiyat alanları yalnız özel matrah seçildiğinde açılır. Elle tutar girişi isteğe bağlı bir bölümde kalır. Kaydetme, varaka ve vergi motorunun koşulları değiştirilmedi.
 - Regresyon: örnek 55.350,00 TL matrah × %20 = 11.070,00 TL düşümsüz ön hesap; aç/kapat, külçe düşümü, manuel doğrulama, sonucun anında görünmesi.
+
+### 22.12.2026 · Maviş · Ziynet KDV’sinde kalem bazında kullanıcı seçimi
+
+- Özel matrah kapalıyken düşümsüz hesap varsayılan olarak ön hesap kalır. Matrahı ayrı doğruladığını belirten kullanıcı “Bu KDV tutarını esas al” seçeneğiyle hesaplanan tutarı yeniden yazmadan kullanabilir. Vergilerin tamamı onayı ayrıca korunur.
+- Girdi değiştiğinde matrah seçimi iptal edilir. Tutar ürün havuzuna taşınmaz. Belge notunda KDV tutarının kullanıcı seçimiyle alındığı ve külçe bedelinin düşülmediği yazılır.
