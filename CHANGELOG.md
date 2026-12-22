@@ -11,6 +11,13 @@
 - Karıştırılan eşyaların hepsinin çizimi var. Yapay zekâ görsel üreticisi kullanılmaz.
 - Hazır eşya araması (KEMT dahil) önce ada bakar: “çanta” artık ayakkabıları getirmez.
 
+## 22.12.2026: Ana sayfa yenilendi
+
+- Gümrük Gündemi ve Uygulama Güncellemeleri ana sayfadan kaldırıldı. Mevzuat değişiklikleri Mevzuat sayfasındaki “Değişiklik kaydı”nda durur.
+- Yerine “Nasıl kullanılır?” geldi: vergi hesaplama, kod araştırma ve KEMT hazırlama dörder adımda, hareketli örnekle anlatılır. Durdurulabilir, adımlara dokunulabilir; cihazda “hareketi azalt” açıksa oynamaz.
+- Çalışma yerlerine Vergi Masası eklendi; telefonda kartlar iki sütun ve daha kısa.
+- Depo gizleneceği için ana sayfadaki GitHub bağlantıları (değişiklikler, “Hata veya eksik bildir”) kaldırıldı.
+
 ## 22.12.2026: Oyunlarda eşya görseli
 
 - GTİP Avcısı, “Hangisi, neden?”, GTİP Yapbozu ve vergi oyununda eşyanın renkli çizimi görünür. Fasıl eşleştirmede eşya olmadığı için çizim yoktur.

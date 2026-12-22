@@ -38,7 +38,7 @@ test('ana sayfada ve mobil menüde Araştırma, KEMT, Tarife Karşılaştırma, 
     assert.deepEqual([...mobil.matchAll(/href="(?:\.\.?\/)([^"]*)"/g)].map(m => m[1]).slice(0, 10), ['', 'hesap/', 'kart/', 'kemt/', 'avci/', 'tasit/', 'yolcu/', 'sorf/', 'oyunlar/', 'tanitim/'], dosya);
   }
   const ana = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['kemt/', 'kart/', 'avci/', 'sorf/', 'yolcu/', 'tasit/', 'oyunlar/', 'tanitim/']);
+  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['hesap/', 'kemt/', 'kart/', 'avci/', 'sorf/', 'yolcu/', 'tasit/', 'oyunlar/', 'tanitim/']);
   assert.match(ana, /<form class="hizli-hesap" action="\.\/hesap\/" method="get"/);
 });
 

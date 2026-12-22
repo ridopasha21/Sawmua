@@ -957,6 +957,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Hazır eşya listesine kontrol notu olmayan yeni eşya eklenirse çizimi de eklenir; `tests/oyunlar.test.js` eksik çizimde kalır.
 - Fotoğraf eklenmez: BTB görselleri kopyalanmaz, lisansı belirsiz görsel kullanılmaz. `kemt/` dosyaları değişmedi.
 
+### 22.12.2026 · Claude · Ana sayfa: gündem yerine hareketli kullanım anlatımı
+
+- `gundem/`, `data/gundem.js`, testleri ve `docs/ana-sayfa-devir.md` kaldırıldı; stil `anasayfa.css`, hareket `anasayfa.js` içinde. `data/mevzuat.js` ve Mevzuat sayfası değişmedi.
+
 ### 22.12.2026 · Claude · GTİP tanıtım modülü
 
 - Yeni sayfa `tanitim/` (menüde 09). İçerik `data/tanitim.js`, çizimler `tanitim/cizim.js` (240×180 alan), motor `modules/tanitim.js`, Araştırma ve Sörf kartı `tanitim/kart.js` (`kart/app.js` ve `sorf/app.js` içinden sonradan yüklenir; yüklenemezse sayfa etkilenmez).

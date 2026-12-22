@@ -227,3 +227,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Alışılmışın dışında beş yardımcı (22.12.2026):** Claude’un önerdiği beş fikrin hepsi istendi: kod belli olmadan vergiyi değiştiren soruyu gösterme, itiraza dayanıklı gerekçe sayfası, geçmiş kararları hatırlama, imzadan önce tuhaflık arama ve zayıf fasıllardan soru. Uygulama: ilk üçü Araştırma’da ayrı bölümler, dördüncüsü KEMT ekranında, beşincisi Oyunlar’da; menüye sayfa eklenmedi.
 
 - **Bağımsızlık eksikleri (22.12.2026):** Depo incelemesinde bulunan sorunları (yıl geçişi, tek kişiye bağlılık, dışarıdan doğrulama) Claude çözsün. Uygulama: yıl başına ayrı oran dosyası, yıldan bağımsız betikler, otomatik testler, hata bildirme formu, güncel README. Proje sahibine kalan kararlar: ikinci bakımcı, lisans, içeriği sınayacak memurlar.
+
+- **Ana sayfa (22.12.2026):** Gündem ve değişiklikler kalksın, sitenin nasıl kullanılacağı anlatılsın, animasyon olsun. 21 ve 22.12.2026 tarihli “ana sayfada gündem ve güncellemeler olsun” isteklerinin yerini alır. Uygulama: `index.html`, `anasayfa.{css,js}`; örnek tutarlar `tests/anasayfa.test.js` ile hesap motoruna bağlıdır.
