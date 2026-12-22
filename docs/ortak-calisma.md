@@ -805,4 +805,4 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Farklı tarihli kayıt aynı sepete eklenir, miktarı değişebilir. Sepet toplamına arşiv değerleri katılmaz. Belgeye yalnız eşya, GTİP, miktar, arşiv kıymet önerisi ve seçilen vergi tarihi aktarılır. Yeniden hesaplanıp doğrulanana kadar yazdırma düğmesi işlemi durdurur.
 - Üç ondalık basamaklı gram/kg miktarlarında nokta artık binlik ayırıcı sayılmaz; parasal giriş kuralları değişmez.
 - Dosyalar: `kemt/{app,cart,birim}.js`, `kemt/index.html`, `modules/tax-bank.js`, `tests/{cart,kemt-birim}.test.js`, `e2e/{kemt-akisi,kemt-sepet-tarih}.spec.js`, `docs/kullanici-istekleri.md`. Açık: canlı yayın onayı.
-- PR: [KEMT sepetinde farklı tarihler](https://github.com/ridopasha21/Sawmua/pulls?q=is%3Apr+head%3Amavis%2Fkemt-sepet-tarih).
+- PR: [KEMT sepetinde farklı tarihler](https://github.com/ridopasha21/Sawmua/pull/143).
