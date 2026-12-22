@@ -17,7 +17,9 @@ export function hazirAra(sorgu) {
   if (!q) return hazirListe;
   if (/^\d{4,12}$/.test(kod)) return hazirListe.filter(x => x.gtip.replaceAll('.', '').startsWith(kod));
   const kelimeler = q.split(/\s+/);
-  return hazirListe.filter(x => { const m = sade(x.ad + ' ' + x.grup); return kelimeler.every(k => m.includes(k)); });
+  const uyar = m => kelimeler.every(k => m.includes(k)), adla = hazirListe.filter(x => uyar(sade(x.ad)));
+  // Adı uyan varsa yalnız onlar: “çanta” araması “Ayakkabı ve çanta” grubundaki ayakkabıları getirmez.
+  return adla.length ? adla : hazirListe.filter(x => uyar(sade(x.ad + ' ' + x.grup)));
 }
 
 export function silinenler(depo = localStorage) {
