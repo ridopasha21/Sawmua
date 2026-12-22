@@ -834,3 +834,6 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Sörf’ün mevcut 3350 sayılı Karar kayıtlarında genel oran, maktu dipnot ve birleşik yöntem ayrıldı. Menşeye bağlı pozitif dipnotlar yalnız olası eşleşme; açık %0 istisnası EMY diye gösterilmez. Kayıt yokluğu %0 değildir. İGV, korunma ve hesap motoru değişmedi.
 - Kartta tam dipnot, resmî kaynak, doğrulama aralığı; Excel’de tutar, yöntem ve koşul aynı satırda. Bakanlığın ayrı EMY kararları resmî bağlantı olarak verilir, bu kararların tamamı otomatik işlenmiş sayılmaz.
 - Dosyalar: `modules/{sorf,vergi-onlem}.js`, `sorf/{app.js,index.html}`, `tests/sorf.test.js`, `e2e/sorf.spec.js`. Açık: yayın onayı.
+
+- Doğrulama: Resmî konsolide ZIP dosyası ve satırlar yeniden kontrol edildi. Chromium’da balık %35, çay 8.686 USD/ton ve menşe koşullu polietilen örnekleri ile Excel akışı geçti.
+- PR: [Sörf’te Ek Mali Yükümlülük](https://github.com/ridopasha21/Sawmua/pull/148).
