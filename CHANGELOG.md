@@ -5,6 +5,12 @@
 - “Nasıl kullanılır?” bölümüne, elinde büyüteç tutan bir gümrük etiketi geldi. Adıma göre bakar, inceler ve sonunda onay damgası basar. Cihazda “hareketi azalt” açıksa kıpırdamaz.
 - Maskot sawmua için sıfırdan çizildi; hazır görsel, kurum arması veya bilinen bir karakter kullanılmadı.
 
+## 22.12.2026: “2026 oranlarıyla doldur” düğmesi ve KEMT’te EMY düzeltmesi
+
+- KEMT ve Vergi Masası: 2027 oranları işlenene kadar 2027 tarihli işlemde “2026 oranlarıyla doldur” düğmesi görünür. Oranlar yalnız basınca dolar, elle yazılan değer ezilmez, ekranda “2027’de değişmiş olabilir” yazar. Maktu ÖTV (alkol, tütün) doldurulmaz. 2027 verisi yüklenince düğme kendiliğinden kaybolur.
+- KEMT: 2026 oranı kullanılan kalem varsa ilk Yazdır durur ve sorar. Çıktıya yazılmaz, kalem ürün havuzuna eklenmez.
+- Düzeltme: KEMT’te Ek Mali Yükümlülük oranı olan GTİP’lerde hesap penceresi hata verip duruyordu. Bu kodlarda artık EMY satırı açılır ve oran dolar.
+
 ## 22.12.2026: Ana sayfa yenilendi
 
 - Gümrük Gündemi ve Uygulama Güncellemeleri ana sayfadan kaldırıldı. Mevzuat değişiklikleri Mevzuat sayfasındaki “Değişiklik kaydı”nda durur.
