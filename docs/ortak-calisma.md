@@ -781,6 +781,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - PR: [#139](https://github.com/ridopasha21/Sawmua/pull/139).
 
+### 22.12.2026 · Maviş · KEMT imzalarını aynı sıraya hizalama
+
+- Çıktının ve önizlemenin imza sırası: Ambar Memuru, Teslim Eden, Kaçakçı, Muayene Memuru. Tahakkuk son sütunun altında; belge gümrük birimi yalnız üst bilgide. Yazdırma kapısı ve hesaplama değişmedi.
+- Dosyalar: `kemt/{index.html,style.css,signatures.css}`, `e2e/kemt-toplam-imza.spec.js`. Ekran, baskı medyası ve A4 yatay PDF için yerleşim kontrol edildi. Açık: canlı yayın onayı.
+- PR: [#147](https://github.com/ridopasha21/Sawmua/pull/147).
+
 ### 22.12.2026 · Maviş · KEMT Excel → sepet → belge ve CIF
 
 - KEMT sepeti, Excel'den gelen belge satırları ve ürün havuzu değişir. Doğrudan kıymet CIF'e yükseltilmez; doğrulanmış CIF birim kıymetin türü olarak korunur. Vergi matrahı veya mevzuat oranları değişmez.

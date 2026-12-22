@@ -1,0 +1,20 @@
+/* Ambarın boş gümrük satırı, dört imza unvanının hizasını değiştirmez. */
+#document-signatures{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+ margin-top:21px;text-align:center;font-size:.76rem;break-inside:avoid
+}
+#document-handover .imza-tarih{text-align:right;font-size:.78rem;margin:2px 0 0}
+#document-signatures>div{position:relative;padding-top:28px;overflow-wrap:anywhere}
+#document-signatures span{display:block;border:0;padding:0}
+#document-signatures .imza-ambar small{position:absolute;inset:0 0 auto;font-size:.72rem;color:inherit}
+#document-signatures .imza-muayene{margin:0}
+#document-signatures .tahakkuk{font-size:.8rem;line-height:1.3;margin:4px 0 0}
+@media screen and (max-width:520px){
+ #document-signatures{gap:6px;font-size:.69rem}
+ #document-signatures>div{padding-top:34px}
+ #document-signatures .imza-ambar small,#document-signatures .tahakkuk{font-size:.65rem}
+}
+@media print{
+ #document-signatures{margin-top:11pt}
+ #document-signatures>div{padding-top:20pt}
+}

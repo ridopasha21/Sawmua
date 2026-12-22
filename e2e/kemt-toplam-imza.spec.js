@@ -171,7 +171,7 @@ test('Tütün yerine geçen maddeden üründe III sayılı liste satırı seçil
   await expect(field('ozelMaktu')).toHaveValue('23.7404');
 });
 
-test('KEMT: gümrük birimi yalnız başlıkta, tahakkuk yazısı muayene memurunun altında',async({page})=>{
+test('KEMT: dört imza aynı satırda, tahakkuk yalnız muayene memurunun altında',async({page},testInfo)=>{
   await page.goto('/kemt/');
   const birim='Örnek Gümrük Müdürlüğü';
   await page.locator('#office').fill(birim);
@@ -179,7 +179,9 @@ test('KEMT: gümrük birimi yalnız başlıkta, tahakkuk yazısı muayene memuru
   await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
   await page.locator('#preview').click();
 
-  const imza=page.locator('.imza-muayene');
+  const imzalar=page.locator('#document-signatures'), unvanlar=imzalar.locator('div > span');
+  const imza=imzalar.locator('.imza-muayene');
+  await expect(unvanlar).toHaveText(['Ambar Memuru','Teslim Eden','Kaçakçı','Muayene Memuru']);
   await expect(page.locator('#metadata')).toContainText(birim);
   await expect(page.locator('#document-handover')).not.toContainText(birim);
   await expect(imza.locator('span')).toHaveText('Muayene Memuru');
@@ -189,11 +191,17 @@ test('KEMT: gümrük birimi yalnız başlıkta, tahakkuk yazısı muayene memuru
     await page.emulateMedia({media});
     const memur=await imza.locator('span').boundingBox();
     const tahakkuk=await imza.locator('.tahakkuk').boundingBox();
-    const alan=await imza.boundingBox();
+    const alan=await imzalar.boundingBox();
+    const kutular=await Promise.all((await unvanlar.all()).map(unvan=>unvan.boundingBox()));
+    for(let i=1;i<kutular.length;i++){
+      expect(kutular[i].x).toBeGreaterThanOrEqual(kutular[i-1].x+kutular[i-1].width);
+      expect(Math.abs(kutular[i].y-kutular[0].y)).toBeLessThan(1);
+    }
     expect(tahakkuk.y).toBeGreaterThanOrEqual(memur.y+memur.height);
     expect(Math.abs(tahakkuk.x-memur.x)).toBeLessThan(1);
     expect(memur.x).toBeGreaterThan(alan.x+alan.width/2);
   }
+  await page.pdf({path:testInfo.outputPath('kemt-imza-tek-sira.pdf'),preferCSSPageSize:true});
 });
 
 test('Kültür kesintisinde otomatik sıfır yalnız kapsam dışı koda gelir; tarih ve manuel tutar korunur',async({page})=>{
