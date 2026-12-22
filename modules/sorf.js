@@ -14,6 +14,7 @@ import { izinYukle } from './ithalat-izin.js';
 import { ebtiEsle, ebtiYukle } from './ebti.js';
 import { crossEsle, crossYukle } from './cross.js';
 import { btbIndexYukle } from './btb.js';
+import { donemDisi } from './liste-donemi.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
 
 export const VERGILER = ['GV', 'İGV', 'ÖTV', 'KDV'];
@@ -100,10 +101,10 @@ export function satirOzeti(gtip, tarih, v) {
     // “bilgi”: damping, korunma, TRT ve ürün güvenliğinde olası eşleşme (cetvelde olmayan eski kod); ihtisas ve kullanılmışta “listede yok”;
     // EMY'de GV kaydı olmadığı için bakılamadı (sıfır sayılmaz).
     const bilgi = OLASI_BILGI.has(s.id) ? 'olasi' : (s.id === 'emy' || s.id === 'btb') ? 'kontrol' : 'yok';
-    const durum = kaynakYok ? 'yuklenemedi' : s.durum === 'bilgi' ? bilgi : s.durum;
+    const durum = kaynakYok ? 'yuklenemedi' : s.donemDisi ? s.donemDisi : s.durum === 'bilgi' ? bilgi : s.durum;
     onlem[s.id] = s.id === 'emy' ? emyOzeti(s, durum) : { durum };
   }
-  if (v.ugd && onlem.denetim) {
+  if (v.ugd && onlem.denetim && !donemDisi(v.ugd, tarih)) {
     const { kesin } = ugdBul(v.ugd, gtip);
     if (kesin.length) onlem.denetim.etiket = [...new Set(kesin.map(x => x.teblig.no))].join(', ');
   }

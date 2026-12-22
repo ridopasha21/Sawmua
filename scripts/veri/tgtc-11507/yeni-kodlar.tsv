@@ -1,6 +1,5 @@
 # 11507 sayılı Cumhurbaşkanı Kararı (RG 11.07.2026, 33307) ile TGTC'ye giren kodlar. Kod kümesi 3350 sayılı Kararın 27.08.2026
-# konsolide listelerinden (metin); tire ve tanım Karar görüntüsünden (OCR + gözle kontrol). 846229000000: 2026 TGTC paketinin
-# içeri alınmasında düşmüş “Diğerleri” satırı (3350 listesinde var).
+# konsolide listelerinden (metin); tire ve tanım Karar görüntüsünden (OCR + gözle kontrol).
 # kod	tire	tanım
 285000200011	2	Bornitrür
 285000200019	2	Diğerleri
@@ -96,4 +95,3 @@
 950300950019	4	Aksam, parça ve aksesuarlar
 950300990011	4	Oyuncaklar
 950300990019	4	Aksam, parça ve aksesuarlar
-846229000000	2	Diğerleri

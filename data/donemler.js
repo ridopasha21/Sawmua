@@ -1,0 +1,13 @@
+// Vergi verilerinin dönemleri. Vergiye esas tarihe göre doğru yılın cetveli, GV/İGV tablosu ve ÖTV/KDV listeleri seçilir.
+// Yeni yılın verisi yazılmadan önce eski yıl `node scripts/donem-arsivle.mjs <yıl>` ile data/arsiv/<yıl>/ altına alınır; sonra
+// en alta yeni dönem eklenir (docs/yillik-guncelleme.md). Bir dönemin oranı başka döneme taşınmaz.
+import * as gumruk2026 from './gumruk-2026.js';
+import { TGTC_KODLARI as kodlar2026 } from './tgtc-kodlari.js';
+import { TGTC_DEGISIKLIK as degisiklik2026 } from './tgtc-degisiklik.js';
+import * as otvKdv2026 from './ithalat-otv-kdv.js?v=kulce-kdv';
+
+// ulkeler ve igvUlkeler: data/ klasörüne göre dosya yolu (tarayıcı ilk ihtiyaçta yükler).
+export const DONEMLER = Object.freeze([
+  { yil: 2026, baslangic: '2026-01-01', bitis: '2026-12-31', gumruk: gumruk2026, kodlar: kodlar2026, degisiklik: degisiklik2026, otvKdv: otvKdv2026,
+    ulkeler: 'gumruk/ulkeler.json', igvUlkeler: 'gumruk/igv-ulkeler.json' },
+]);

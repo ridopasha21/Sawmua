@@ -78,7 +78,7 @@ export function calculateItem(row, input, direction) {
   if(standard&&direction!=='İthalat')throw new Error('Standart matrah zinciri yalnız ithalat için kullanılabilir.');
   const units=['gv','igv','tkf','emy','kkdf','tutunFon','otherTax'];
   const applicable=key=>entered(taxInputs[key]?.rate)&&!entered(taxInputs[key]?.base);
-  if(standard&&applicable('otvTotal')&&requiresSpecialExcise(row.gtip))
+  if(standard&&applicable('otvTotal')&&requiresSpecialExcise(row.gtip,input.taxDate))
     throw new Error('Alkol, tütün ve diğer özel ÖTV kapsamındaki bu GTİP için tek oranlı standart hesap kullanılmaz. Özel hesabı kullanın veya doğruladığınız tutarı girin.');
   const extra=standard?money(input.vatExtras,'Matraha eklenecek diğer gider ve ödemeler')??0n:0n;
   // Ziynet eşyası ve sikkede KDV matrahından külçe bedeli düşülür (KDV Kanunu m.23/e; KDV GUT III/A-4.2).

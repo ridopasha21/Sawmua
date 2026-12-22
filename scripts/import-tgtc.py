@@ -1,18 +1,18 @@
-"""Generate the *original* 10781 tariff index from the Ministry's TGTC ZIP.
-Usage: python scripts/import-tgtc.py 2026-TGTC.zip (requires xlrd).
+"""Generate the tariff index from the Ministry's TGTC ZIP.
+Usage: python scripts/import-tgtc.py 2027-TGTC.zip --yil 2027 (requires xlrd).
 Only code/description pairs are indexed, not the rate column.
 """
+import argparse
 import json
 import re
-import sys
 from pathlib import Path
 from zipfile import ZipFile
 
 import xlrd
 
+from tgtc_kod import fasil_deseni, kod_oku
+
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'tgtc'
-CODE = re.compile(r'(?:\d{2}\.\d{2}|\d{4}\.\d{2}(?:\.\d{2}){0,3})')
-FILENAME = re.compile(r'^2026 TGTC/2026 TGTC/(\d{2}) fasıl \d{4}\.xls$')
 DASHES = re.compile(r'^(?:-\s*)+')
 
 def compact(value):
@@ -22,12 +22,11 @@ def extract(sheet, chapter):
     stack = []
     entries = []
     for raw_code, raw_label, *_ in (sheet.row_values(i) for i in range(sheet.nrows)):
-        code = str(raw_code).strip()
+        code, digits = str(raw_code).strip(), kod_oku(raw_code)
         label = compact(str(raw_label))
         if not label:
             continue
-        if CODE.fullmatch(code):
-            digits = code.replace('.', '')
+        if digits:
             if digits[:2] != chapter:
                 raise ValueError((chapter, code))
         elif not code and stack:
@@ -49,12 +48,13 @@ def extract(sheet, chapter):
     return {row[0]: [row[0], row[1].rstrip(' :'), ' › '.join(p[1].rstrip(' :') for p in parents[-2:])]
             for row, parents in entries if len(row[0]) == 12}
 
-def main(path):
+def main(path, yil):
+    dosya = fasil_deseni(yil)
     indexes = {}
     chapters = set()
     with ZipFile(path) as archive:
         for name in archive.namelist():
-            match = FILENAME.fullmatch(name)
+            match = dosya.fullmatch(name)
             if not match:
                 continue
             chapter = match[1]
@@ -76,4 +76,7 @@ def main(path):
     print(sum(len(i) for i in indexes.values()), 'GTİP')
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    ap = argparse.ArgumentParser()
+    ap.add_argument('zip'); ap.add_argument('--yil', type=int, required=True)
+    a = ap.parse_args()
+    main(a.zip, a.yil)

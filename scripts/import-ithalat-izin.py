@@ -183,8 +183,9 @@ def main():
                 elif not any(c.startswith(k) for c in cetvel):
                     uyari.append(f'{t["no"]} {k} önekiyle cetvelde kod yok')
                 satirlar.append([k, i, ek, tanim, dip, cas, eski])
+    yil = next(iter(TEBLIGLER.values()))['no'][:4]   # yıllık tebliğler: dönem dışındaki tarihte site kesin sonuç vermez
     out = {
-        'meta': {'kaynak': 'İthalat tebliğleri (2026 serisi), Resmî Gazete ' + RG + '; Mevzuat Bilgi Sistemi konsolide metinleri',
+        'meta': {'donem': {'baslangic': yil + '-01-01', 'bitis': yil + '-12-31'}, 'kaynak': 'İthalat tebliğleri (' + yil + ' serisi), Resmî Gazete ' + RG + '; Mevzuat Bilgi Sistemi konsolide metinleri',
                  'kontrol': a.kontrol, 'indirme': '2026-12-20',
                  'sutunlar': ['gtip', 'teblig', 'ek', 'tanim', 'dipnot', 'cas', 'eski'],
                  'kapsamDisi': 'GTİP listesi olmayan tebliğler (2026/1 fuar, 2026/6 GTS, 2026/9 kullanılmış eşya ayrı satırda, 2026/12 çift kullanımlı belge onayı, 2026/18 askıya alma, 2026/19 yetkilendirme) kod satırı üretmez.'},

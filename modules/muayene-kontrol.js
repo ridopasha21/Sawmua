@@ -1,6 +1,7 @@
 // GTİP bir inceleme anahtarıdır; belge zorunluluğunu veya muafiyeti tek başına ispatlamaz.
-import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
-import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
+import { DONEMLER } from '../data/donemler.js';
+import { donemKodlari } from './donem.js';
+import { donemDisi } from './liste-donemi.js';
 import { URL as YOLCU_KAYNAK } from '../data/yolcu/mevzuat.js';
 import { izinBul, izinGenel, KAYNAK as IZIN } from './ithalat-izin.js';
 import { ugdBul } from './urun-guvenligi.js';
@@ -24,15 +25,8 @@ const KK = kaynak('Gümrük Yönetmeliği m.207–208', YON);
 const KDV = kaynak('GİB · 3065 sayılı KDV Kanunu', 'https://gib.gov.tr/mevzuat/kanun/436');
 const REHBER = kaynak('2009/15481 sayılı Karar · Ek-9 ve m.58–63', YOLCU_KAYNAK.karar);
 const tr = t => t.split('-').reverse().join('.');
-let cetvel;
-const kodlar = () => cetvel ??= new Set(TGTC_KODLARI.split('|').flatMap(g => {
-  const [b, s] = g.split(':'); return s.split(',').map(x => b + x);
-}));
-const yil = TGTC_DEGISIKLIK.yururluk.slice(0, 4);
-const eklenenKodlar = new Set(TGTC_DEGISIKLIK.eklenen);
-const mevzuatDegisikligi = kaynak(TGTC_DEGISIKLIK.karar, TGTC_DEGISIKLIK.url);
 const satir = (id, ad, durum, metin, kaynaklar, ayrinti = []) => ({ id, ad, durum, metin, kaynaklar, ayrinti });
-const belgeTarihi = (veri, t) => /^\d{4}-\d{2}-\d{2}$/.test(veri?.meta?.kontrol ?? '') && t >= veri.meta.kontrol && t.startsWith(yil + '-');
+const belgeTarihi = (veri, t) => /^\d{4}-\d{2}-\d{2}$/.test(veri?.meta?.kontrol ?? '') && t >= veri.meta.kontrol && !donemDisi(veri, t);
 const anlik = (veri, t, eksik) => !veri?.meta?.kontrol ? 'Kaynak listesi yüklenemedi. ' + eksik
   : !belgeTarihi(veri, t) ? 'Konsolide liste ' + tr(veri.meta.kontrol) + ' kontrolüne ait; seçilen tarihteki ek ve değişiklikler doğrulanmadı. ' + eksik
     : 'Taranan eklerde eşleşme bulunmadı; bu, belge aranmadığı anlamına gelmez. ' + eksik;
@@ -44,11 +38,12 @@ export function kontrolGirdisi(gtip, tarih, usul = 'ticari') {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(tarih ?? '') || !Number.isFinite(Date.parse(tarih)) ||
       new Date(tarih).toISOString().slice(0, 10) !== tarih) return { hata: 'Geçerli bir işlem tarihi girin.' };
   if (!Object.hasOwn(USULLER, usul)) return { hata: 'Bir işlem usulü seçin.' };
-  if (!tarih.startsWith(yil + '-')) return { gtip: d, tarih, usul, kapsandi: false };
-  const eski = Object.hasOwn(TGTC_DEGISIKLIK.kaldirilan, d);
-  const erken = tarih < TGTC_DEGISIKLIK.yururluk;
-  if ((eski && !erken) || (erken && eklenenKodlar.has(d))) return { hata: 'Bu GTİP seçilen tarihte cetvelde geçerli değil. 11507 sayılı değişikliğin yürürlük tarihine ve o günkü koda bakın.', kaynak: mevzuatDegisikligi };
-  if (!kodlar().has(d) && !(eski && erken)) return { hata: yil + ' cetvelinde bu kod bulunamadı. Kodu ve işlem tarihini resmî cetvelden doğrulayın.', kaynak: TARA };
+  const donem = DONEMLER.find(x => tarih >= x.baslangic && tarih <= x.bitis);
+  if (!donem) return { gtip: d, tarih, usul, kapsandi: false };
+  const g = donem.degisiklik, eski = Object.hasOwn(g.kaldirilan, d);
+  const erken = Boolean(g.yururluk) && tarih < g.yururluk;
+  if ((eski && !erken) || (erken && g.eklenen.includes(d))) return { hata: 'Bu GTİP seçilen tarihte cetvelde geçerli değil. ' + g.karar + ' değişikliğinin yürürlük tarihine ve o günkü koda bakın.', kaynak: kaynak(g.karar, g.url) };
+  if (!donemKodlari(donem).has(d) && !(eski && erken)) return { hata: donem.yil + ' cetvelinde bu kod bulunamadı. Kodu ve işlem tarihini resmî cetvelden doğrulayın.', kaynak: TARA };
   return { gtip: d, tarih, usul, kapsandi: true };
 }
 

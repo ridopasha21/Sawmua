@@ -1,22 +1,22 @@
-"""2026 TGTC paketinden (Ticaret Bakanlığı) tarife ağacını, cetveldeki satır sırası ve tire düzeyiyle üretir.
+"""TGTC paketinden (Ticaret Bakanlığı) tarife ağacını, cetveldeki satır sırası ve tire düzeyiyle üretir.
 
-Kullanım: python3 scripts/import-tarife-agac.py "2026 TGTC.zip"   (xlrd gerekir)
+Kullanım: python3 scripts/import-tarife-agac.py "2027 TGTC.zip" --yil 2027   (xlrd gerekir)
 Çıktı: data/tarife/agac/NN.json → {"fasil": "85", "satirlar": [[kod, tire, tanım], ...]}
   kod: pozisyon (4), alt pozisyon (6), 8, 10 veya 12 hane; kodsuz ara başlıklarda "".
   tire: cetveldeki tire sayısı (pozisyon satırında 0).
 Yalnız kod ve tanım alınır; oran sütunları alınmaz. Satır kırılmaları (devam satırları) önceki satıra eklenir.
 """
+import argparse
 import json
 import re
-import sys
 from pathlib import Path
 from zipfile import ZipFile
 
 import xlrd
 
+from tgtc_kod import fasil_deseni, kod_oku
+
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'tarife' / 'agac'
-CODE = re.compile(r'(?:\d{2}\.\d{2}|\d{4}\.\d{2}(?:\.\d{2}){0,3})')
-FILENAME = re.compile(r'^2026 TGTC/2026 TGTC/(\d{2}) fasıl \d{4}\.xls$')
 DASHES = re.compile(r'^(?:-\s*)+')
 
 
@@ -31,8 +31,8 @@ def satirlar(sheet, fasil):
         girinti = len(str(raw_label)) - len(str(raw_label).lstrip(' '))
         if not label:
             continue
-        if CODE.fullmatch(code):
-            digits = code.replace('.', '')
+        digits = kod_oku(raw_code)
+        if digits:
             if digits[:2] != fasil:
                 raise ValueError((fasil, code))
         elif not code and out:
@@ -58,12 +58,13 @@ def satirlar(sheet, fasil):
     return out
 
 
-def main(path):
+def main(path, yil):
+    dosya = fasil_deseni(yil)
     OUT.mkdir(parents=True, exist_ok=True)
     toplam, fasillar = 0, set()
     with ZipFile(path) as z:
         for name in z.namelist():
-            m = FILENAME.fullmatch(name)
+            m = dosya.fullmatch(name)
             if not m or m[1] == '77':
                 continue
             fasil = m[1]
@@ -79,4 +80,7 @@ def main(path):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    ap = argparse.ArgumentParser()
+    ap.add_argument('zip'); ap.add_argument('--yil', type=int, required=True)
+    a = ap.parse_args()
+    main(a.zip, a.yil)

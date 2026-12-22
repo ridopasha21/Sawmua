@@ -102,7 +102,7 @@ def main():
         k = meta.get('kontrol') if isinstance(meta, dict) else None
         if k and (bugun - dt.date.fromisoformat(k)).days > ESKI_GUN:
             bulgular.append({'tur': 'eski', 'kaynak': f.name, 'not': f'Son kontrol {k} ({(bugun - dt.date.fromisoformat(k)).days} gün önce).'})
-    kapsam = (KOK / 'data/gumruk-2026.js').read_text(encoding='utf-8')
+    kapsam = sorted((KOK / 'data').glob('gumruk-20??.js'))[-1].read_text(encoding='utf-8')
     bitisler = re.findall(r'bitis["\']?\s*:\s*["\'](\d{4}-\d{2}-\d{2})', kapsam)
     if bitisler:
         bitis = dt.date.fromisoformat(min(bitisler))

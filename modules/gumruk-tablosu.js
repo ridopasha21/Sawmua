@@ -1,12 +1,12 @@
-// 3350/3351 konsolide tablolarından üretilmiş “Diğer Ülkeler” oranları (data/gumruk-2026.js).
+// 3350/3351 konsolide tablolarından üretilmiş “Diğer Ülkeler” oranları (data/donemler.js; tarihin dönemindeki tablo).
 // Elle doğrulanmış kayıtlar (data/rates.js) her zaman önceliklidir; bu tablo yalnız onlarda olmayan GTİP'ler için kullanılır.
 // Bilinmeyen oran sıfır sayılmaz: tabloda olmayan veya sayı olmayan (bileşik/maktu) GV için kayıt dönmez.
 // İGV: 3351 eklerinde yer almayan eşyaya İGV uygulanmaz; bu durum ayrı bir “uygulanmaz” kaydıyla gösterilir
-// (yalnız GTİP'in GV kaydı varsa, yani 2026 rejiminde geçerli bir kod olduğu bilindiğinde).
-import { META, GV, IGV } from '../data/gumruk-2026.js';
+// (yalnız GTİP'in GV kaydı varsa, yani o dönemin rejiminde geçerli bir kod olduğu bilindiğinde).
+import { donemBul, SON_DONEM } from './donem.js';
 
 export const DIGER_ULKELER = 'Diğer Ülkeler';
-let parsed = null;
+const parsed = new Map();
 function parse(packed) {
   const map = new Map();
   for (const line of packed.split(';')) {
@@ -16,7 +16,10 @@ function parse(packed) {
   }
   return map;
 }
-function tables() { return parsed ??= { GV: parse(GV), 'İGV': parse(IGV) }; }
+function tables(donem) {
+  if (!parsed.has(donem)) parsed.set(donem, { GV: parse(donem.gumruk.GV), 'İGV': parse(donem.gumruk.IGV) });
+  return parsed.get(donem);
+}
 
 const digits = gtip => String(gtip ?? '').replace(/\D/g, '');
 const dotted = d => d.slice(0, 4) + '.' + d.slice(4).match(/../g).join('.');
@@ -40,7 +43,7 @@ export function emyDipnotlari(notes) {
   return { diger: hepsi.filter(n => DU_EMY.test(n.metin)), ulkeye: hepsi.filter(n => !DU_EMY.test(n.metin)) };
 }
 
-function record(kind, d, row) {
+function record(kind, d, row, META) {
   const m = kind === 'GV' ? META.gv : META.igv;
   const src = m.kaynaklar[row.kaynak];
   const notes = row.dipnot.map(n => ({ no: n, metin: (m.dipnotlar[row.kaynak]?.[n] ?? '').replace(/^[:\s]+/, '') }));
@@ -62,14 +65,15 @@ function record(kind, d, row) {
 export function tabloOrani(kind, gtip, date) {
   const d = digits(gtip);
   if (d.length !== 12 || !['GV', 'İGV'].includes(kind)) return null;
+  const donem = donemBul(date), { META } = donem.gumruk, t = tables(donem);
   const meta = kind === 'GV' ? META.gv : META.igv;
   if (!inWindow(meta, date)) return null;
-  const row = tables()[kind].get(d);
-  if (row) return record(kind, d, row);
-  if (kind === 'İGV' && tables().GV.has(d) && inWindow(META.gv, date)) {
+  const row = t[kind].get(d);
+  if (row) return record(kind, d, row, META);
+  if (kind === 'İGV' && t.GV.has(d) && inWindow(META.gv, date)) {
     return Object.freeze({
       kind, gtip: dotted(d), percent: '0', source: meta.url, column: DIGER_ULKELER, notApplicable: true,
-      authority: '3351 sayılı Karar eklerinde (Ek-1, Ek-2, Ek-3) yer almıyor; İGV uygulanmaz',
+      authority: meta.karar + ' eklerinde (Ek-1, Ek-2, Ek-3) yer almıyor; İGV uygulanmaz',
       start: meta.baslangic, checkedThrough: meta.bitis, verifiedOn: meta.kontrol, verificationOnly: true,
       table: true, sha256: meta.sha256, footnotes: Object.freeze([]),
     });
@@ -77,4 +81,4 @@ export function tabloOrani(kind, gtip, date) {
   return null;
 }
 
-export const tabloKapsami = () => ({ GV: tables().GV.size, 'İGV': tables()['İGV'].size, meta: META });
+export const tabloKapsami = () => ({ GV: tables(SON_DONEM).GV.size, 'İGV': tables(SON_DONEM)['İGV'].size, meta: SON_DONEM.gumruk.META });

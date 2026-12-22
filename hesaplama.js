@@ -200,7 +200,7 @@ export function calculateCustomsOnly(input, customsRules = CUSTOMS_RATES) {
     prepared[prefix+'Rate']=official.percent;
     sourced.push([key,official]);
   }
-  const totals=finishTaxes(prepared,value,rows,unresolved,null,date,{nispi:!requiresSpecialExcise(tariffKey)});
+  const totals=finishTaxes(prepared,value,rows,unresolved,null,date,{nispi:!requiresSpecialExcise(tariffKey,date)});
   for(const [key,official] of sourced){
     const line=rows.find(r=>r.key===key);
     if(line)Object.assign(line,sourceInfo(official),{label:key+' (tarifeden, nispi)',manual:false});

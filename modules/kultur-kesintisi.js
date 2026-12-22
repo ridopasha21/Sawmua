@@ -1,5 +1,4 @@
-import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
-import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
+import { donemBul, donemKodlari } from './donem.js';
 import { validDate } from '../hesaplama.js';
 
 // 2187 sayılı Karar eki (satır 1–8), 10701 sayılı Kararla değişik.
@@ -19,13 +18,10 @@ const KURALLAR = [
 ];
 
 const kapsananTarih=tarih=>validDate(tarih)&&tarih>='2026-01-03'&&tarih<='2026-12-31';
-let cetvel;
 export function kulturUygulanmaz(gtip,tarih) {
   if(!/^\d{12}$/.test(gtip)||!kapsananTarih(tarih))return false;
-  cetvel??=new Set(TGTC_KODLARI.split('|').flatMap(g=>{
-    const [bas,satir]=g.split(':');return satir.split(',').map(son=>bas+son);
-  }));
-  if(!cetvel.has(gtip))return false;
+  const donem=donemBul(tarih), TGTC_DEGISIKLIK=donem.degisiklik;
+  if(!donemKodlari(donem).has(gtip))return false;
   if(tarih<TGTC_DEGISIKLIK.yururluk&&TGTC_DEGISIKLIK.eklenen.includes(gtip))return false;
   return kulturKesintisi(gtip,tarih)===null;
 }

@@ -3,6 +3,7 @@
 // 2026 TGTC (11507 değişikliği işli) tanımları ve ağacı, bölüm ve fasıl notları, GV/İGV/ÖTV/KDV, EMY, gözetim, damping,
 // korunma, ihtisas gümrüğü, ürün güvenliği tebliğleri, TRT bandrolü ve özel ÖTV. Kaydı olmayan oran sıfır sayılmaz.
 // Yapay zekâ katmanı yoktur (modules/avci-yz.js kapalıdır); hiçbir bilgi dışarı gönderilmez.
+import { SON_DONEM } from './donem.js';
 import { fold, kok, adaGoreAra } from './gtip-ad-arama.js';
 import { kodProfili, avantaj } from './saptirma.js';
 import { agacYolu } from './gtip-karti.js';
@@ -105,7 +106,7 @@ export function analiz(girdi, kaynak) {
   const beyanSatir = kaynak.idx.find(x => x.r[0] === d)?.r;
   if (!beyanSatir) {
     const yeni = kaynak.degisiklik?.kaldirilan?.[d];
-    return { ...sonuc, risk: { duzey: 'yetersiz', gerekce: [noktali(d) + (yeni ? ' 11.07.2026’da cetvelden kaldırıldı; yeni kodlar: ' + yeni.map(noktali).join(', ') + '.' : ' 2026 cetvelinde yok.')] } };
+    return { ...sonuc, risk: { duzey: 'yetersiz', gerekce: [noktali(d) + (yeni ? ' ' + kaynak.degisiklik.rg.split('/')[0] + ' tarihli kararla cetvelden kaldırıldı; yeni kodlar: ' + yeni.map(noktali).join(', ') + '.' : ' ' + SON_DONEM.yil + ' cetvelinde yok.')] } };
   }
   const fasil = d.slice(0, 2), agac = kaynak.agaclar[fasil], beyanYol = kodYolu(agac, d) ?? { satirlar: [], metin: beyanSatir[2] + ' › ' + beyanSatir[1] };
   const bolum = kaynak.genel?.bolumler?.find(b => b.fasillar.some(f => f.no === fasil));
