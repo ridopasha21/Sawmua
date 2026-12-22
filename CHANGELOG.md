@@ -1,11 +1,11 @@
 # Değişiklik geçmişi
 
-## 22.12.2026: SAWMUA 3.0 · Vergi Masası ve 3D Control Desk (yayımlanmadı, onay bekliyor)
+## 22.12.2026: SAWMUA 3.0 · Vergi Masası ve 3D Control Desk
 
 - Yeni sayfa `hesap/`: genel vergi, alkol, sigara ve tütün, altın ve GK 235/3 tek ekranda. Vergiler ve gümrüklenmiş değer yazdıkça çıkar; KDV onay kutusu yok. Kalemler sekmede saklanır, düzenlenir, çoğaltılır, silineni geri alınır, PDF’e yazdırılır ve KEMT belgesine aktarılır.
 - Ana sayfa: hızlı hesap girişi, hesap türleri ve altı çalışma yeri. Gündem ve güncellemeler altta.
 - Bütün sayfalar: ortak 3D tema, simgeli menü, telefonda beş düğmeli alt menü.
-- KEMT: eşya tablosu en üstte; kalem penceresinde sonuç ve düğmeler kaydırırken görünür. Hesap kuralları değişmedi.
+- KEMT: eşya tablosu en üstte; kalem penceresinde sonuç ve düğmeler kaydırırken görünür. Menşe seçimi kaldırıldı: GV ve İGV “Diğer Ülkeler” oranından dolar; ülke oranları Araştırma’da. Diğer hesap kuralları değişmedi.
 - Denetim, bulgular ve açık kararlar: `docs/sawmua-3-denetim.md`.
 
 ## 21.12.2026: Altında KDV matrahından külçe bedeli düşümü; varakanın imza düzeni

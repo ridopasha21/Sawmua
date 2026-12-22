@@ -894,6 +894,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 22.12.2026 · Claude · SAWMUA 3.0: Vergi Masası ve 3D Control Desk
 
 - Kapsam: yeni `hesap/` sayfası, ana sayfa, ortak tema (`panel.css`, `panel.js`) ve bütün sayfaların menüsü. Hesap motoru (`kemt/calculate.js`), vergi verileri ve varaka çıktısı değişmedi.
-- `kemt/` dokunuşu: `index.html` (panel sırası, menü, masaya bağlantı) ve `style.css` (kalem penceresinde sabit sonuç). `kemt/app.js` değişmedi.
+- `kemt/` dokunuşu: `index.html` (panel sırası, menü, masaya bağlantı) ve `style.css` (kalem penceresinde sabit sonuç). `app.js`’te yalnız menşe seçimi kaldırıldı (proje sahibinin kararı).
 - Dosyalar: `hesap/*`, `modules/hesap-motoru.js`, `index.html`, `gundem/style.css`, `panel.{css,js}`, menüsü olan sayfaların `index.html` dosyaları, `tests/{hesap-motoru,gezinme}.test.js`, `e2e/{vergi-masasi,arastirma}.spec.js`.
-- Bulgu: KEMT’te menşe seçilince İGV “Diğer Ülkeler”de kalıyor. Ayrıntı ve açık kararlar: [`sawmua-3-denetim.md`](sawmua-3-denetim.md). Açık: yayın onayı.
+- Menşe seçilince GV ülke oranına inip İGV “Diğer Ülkeler”de kalıyordu; seçim KEMT’ten kaldırılarak giderildi. Ayrıntı ve açık karar: [`sawmua-3-denetim.md`](sawmua-3-denetim.md). Proje sahibinin onayıyla `main`’e alındı.
+- KEMT’ten menşe seçiminin kaldırılması ortak çalışma kopyasında hazır bulundu (proje sahibine göre Maviş’in değişikliği); Claude gözden geçirdi. Masadan KEMT’e aktarımda ülke oranı taşınmaz, kalem Diğer Ülkeler oranıyla yeniden hesaplanır.

@@ -255,7 +255,7 @@ function ciz() {
 // ---------- Kalemler ----------
 function bildir(metin, eylem, fn) {
   const b = $('bildirim'); clearTimeout(bildir.t);
-  b.replaceChildren(el('span', metin)); if (eylem) b.append(dugme(eylem, '', () => { fn(); b.hidden = true; }));
+  b.replaceChildren(el('span', metin)); if (eylem) b.append(dugme(eylem, '', () => { b.hidden = true; fn(); }));
   b.hidden = false; bildir.t = setTimeout(() => { b.hidden = true; }, 6000);
 }
 form.addEventListener('submit', e => {
@@ -327,8 +327,14 @@ function baskiCiz(sonuclar) {
 }
 $('yazdir').addEventListener('click', () => window.print());
 $('hepsini-sil').addEventListener('click', () => { const eski = kalemler; kalemler = []; if (duzenlenen >= 0) yeniGirdi(); kalemCiz(); bildir('Liste temizlendi.', 'Geri al', () => { kalemler = eski; kalemCiz(); }); });
+// KEMT’te menşe yok: ülke seçilmiş kalemler Diğer Ülkeler oranıyla yeniden hesaplanıp geçer. Tutar değişeceği için önce haber verilir.
 $('kemt-aktar').addEventListener('click', () => {
-  const sonuclar = kalemler.map(hesapla), i = sonuclar.findIndex((s, n) => !s.tamam || !kalemler[n].ad.trim());
+  const ulkeli = kalemler.filter(k => k.mense).length;
+  if (ulkeli) bildir(ulkeli + ' kalemde menşe seçili. KEMT’e Diğer Ülkeler oranıyla geçecek; tutar değişebilir.', 'Aktar', kemteAktar);
+  else kemteAktar();
+});
+function kemteAktar() {
+  const sonuclar = kalemler.map(g => hesapla({ ...g, mense: '' })), i = sonuclar.findIndex((s, n) => !s.tamam || !kalemler[n].ad.trim());
   if (i >= 0) { bildir((i + 1) + '. kalem aktarılamaz: ' + (sonuclar[i].tamam ? 'eşya adı eksik.' : 'eksik ' + sonuclar[i].eksik.map(x => x.ad).join(', ') + '.'), 'Kalemi aç', () => duzenle(i)); return; }
   try {
     const t = readDraft() ?? { rows: [], direction: 'İthalat', bankOpen: false, noteOpen: false, fields: {}, dialog: null, cart: null };
@@ -337,7 +343,7 @@ $('kemt-aktar').addEventListener('click', () => {
     saveDraft({ ...t, direction: 'İthalat', dialog: null, rows: [...t.rows, ...sonuclar.map(kemtSatiri)] });
     location.href = '../kemt/';
   } catch (e) { bildir(e.message); }
-});
+}
 
 // ---------- Vergi dağılımı penceresi ----------
 $('kule').addEventListener('click', () => {

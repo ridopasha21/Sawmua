@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { bosGirdi, genelToplam, kalemHesapla, kemtSatiri } from '../modules/hesap-motoru.js';
+import { calculateItem } from '../kemt/calculate.js';
 import { asTl, reportTotals, validate } from '../kemt/model.js';
 
 const G = x => ({ ...bosGirdi('2026-12-22'), ad: 'Test', ...x });
@@ -75,6 +76,10 @@ test('menşe: AB’de GV ve İGV ülke sütunundan; belge uyarısı görünür',
   assert.equal(s.satirlar.find(r => r.key === 'gv').kaynak, 'mense');
   assert.equal(s.satirlar.find(r => r.key === 'igv').kaynak, 'mense');
   assert.ok(s.notlar.some(n => /A\.TR/.test(n)));
+  assert.throws(() => kemtSatiri(s), /KEMT’te menşe yok/);
+  const k = kemtSatiri(h(AIR)); // KEMT’e yalnız Diğer Ülkeler sonucu gider
+  assert.equal(k.value, '18690,00'); assert.equal('mense' in k._savedCalc || 'gvMense' in k._savedCalc, false);
+  assert.equal(calculateItem(k, k._savedCalc, 'İthalat').fields.value, k.value);
 });
 test('genel toplam: tek eksik kalem bile kesin toplamı engeller', () => {
   const a = h(AIR), b = h({ kiymet: '100' });

@@ -1,6 +1,6 @@
 # SAWMUA 3.0 · Denetim ve tasarım notu (22.12.2026)
 
-Dal: `gelistirme/sawmua-3-kontrol-masasi`. Yayımlanmadı; `main` için proje sahibinin açık onayı gerekir.
+Dal: `gelistirme/sawmua-3-kontrol-masasi`. Proje sahibinin onayıyla 22.12.2026’da `main`’e alındı.
 
 ## Denetim bulguları
 
@@ -8,7 +8,7 @@ Dal: `gelistirme/sawmua-3-kontrol-masasi`. Yayımlanmadı; `main` için proje sa
 |---|---|---|
 | Yüksek | Genel vergi (`vergi/`), alkol/tütün (`alkol-tutun/`), altın (KEMT penceresi) ve 235/3 (`yolcu/`) ayrı ekranlarda, ayrı kurallarla çalışıyordu; aynı eşya birden çok kez giriliyordu | Çözüldü: `hesap/` |
 | Yüksek | Gümrüklenmiş değer için pencere açma, “Hesapla”, vergilerin tamamı onayı ve aktarma gerekiyordu | Çözüldü: masada canlı sonuç, tek düğmeyle ekleme |
-| Yüksek | **KEMT’te menşe ülke seçilince GV ülke sütunundan, İGV ise “Diğer Ülkeler”den geliyor.** Örnek: 8516.32.00.00.11, Almanya, 11.000 TL: GV %0, İGV %30. Aynı kodda 3351 Ek-1 ülke sütunu (Araştırma’nın gösterdiği) İGV %0 | Masa doğru sütunu kullanır (14.084,40 TL). KEMT’te **değiştirilmedi**, karar bekliyor |
+| Yüksek | **KEMT’te menşe ülke seçilince GV ülke sütunundan, İGV ise “Diğer Ülkeler”den geliyor.** Örnek: 8516.32.00.00.11, Almanya, 11.000 TL: GV %0, İGV %30. Aynı kodda 3351 Ek-1 ülke sütunu (Araştırma’nın gösterdiği) İGV %0 | Çözüldü: proje sahibinin kararıyla KEMT’ten menşe seçimi kaldırıldı; GV ve İGV birlikte “Diğer Ülkeler”den gelir. Ülke oranları Araştırma’da ve masada |
 | Orta | Genel vergi sayfası yenilenince kalemler siliniyordu | Çözüldü: masada kalemler sekmede saklanır |
 | Orta | KEMT’te ilk ekran uzun Excel bölümüydü; eşya tablosu ve “Kalem ekle” telefonda birkaç ekran aşağıdaydı | Çözüldü: tablo başa alındı |
 | Orta | KEMT kalem penceresinde sonuç ve kaydet düğmeleri formun sonundaydı | Çözüldü: kaydırırken görünür |
@@ -24,7 +24,7 @@ Dal: `gelistirme/sawmua-3-kontrol-masasi`. Yayımlanmadı; `main` için proje sa
 - Dipnotla gelen EMY (çay, binek otomobil gibi) sıfır sayılmaz; tutar veya açıkça 0 istenir.
 - Altında külçe düşümü eksikse KDV ön hesaptır. “Düşümsüz, matrahı doğruladım” KEMT’teki mevcut kullanıcı seçiminin karşılığıdır.
 - 235/3 toplamı `modules/yolcu.js` → `ikiKat` ile bulunur. EMY, TRT, kültür kesintisi ve diğer yükümlülük bu toplama girmez, ekranda yazılır.
-- “KEMT varakasına aktar” yalnız tamamlanmış kalemleri belgeye ekler; var olan KEMT satırlarına dokunmaz. Olay tarihi doldurulmaz.
+- “KEMT varakasına aktar” yalnız tamamlanmış kalemleri, her zaman “Diğer Ülkeler” oranıyla belgeye ekler (menşe seçiliyse önce haber verir); var olan KEMT satırlarına dokunmaz. Olay tarihi doldurulmaz.
 - Oran bulunamayan tarih veya kodda önceki yılın oranı taşınmaz.
 
 ## Görsel dil: 3D Control Desk
@@ -35,11 +35,10 @@ Dal: `gelistirme/sawmua-3-kontrol-masasi`. Yayımlanmadı; `main` için proje sa
 
 ## Ölçümler
 
-- Birim testleri 373/373 (15’i yeni). Tarayıcı testleri: tam koşuda 111/116; kalan 5 test (4 Sörf, 1 Yolcu) 5 saniyelik beklemeyi aştı, 25 saniye beklemeyle hepsi geçti. Sörf’te aynı türden hatalar değişiklikten önce de vardı (106/109).
+- Birim testleri 373/373 (15’i yeni). Tarayıcı testleri 117/117 (25 saniyelik bekleme süresiyle; yavaş makinede 5 saniye Sörf ve Yolcu sayfalarına yetmeyebiliyor).
 - 320–1920 px arasında yatay taşma yok.
 - 6 kat yavaşlatılmış işlemcide bir tuşun hesabı ve çizimi ortanca 57 ms, en çok 75 ms.
 
 ## Açık kararlar (proje sahibi)
 
-1. KEMT’te menşe seçilince İGV de ülke sütunundan gelsin mi? İmzalanan belgeyi etkiler.
-2. `vergi/` ve `alkol-tutun/` duruyor (Excel’den toplu hesap, çay EMY’si ve yolcu miktar sınırı için). Masaya taşınıp kaldırılsın mı?
+1. `vergi/` ve `alkol-tutun/` duruyor (Excel’den toplu hesap, çay EMY’si ve yolcu miktar sınırı için). Masaya taşınıp kaldırılsın mı?

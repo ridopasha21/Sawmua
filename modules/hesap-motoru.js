@@ -317,6 +317,8 @@ export function genelToplam(sonuclar) {
 /** Hesaplanan kalemi KEMT belge satırına çevirir (yalnız tamamlanmış kalem). */
 export function kemtSatiri(s) {
   if (!s.tamam) throw new Error('Eksik vergisi olan kalem KEMT’e aktarılamaz.');
-  const { culture } = s.istek.taxes;
-  return { ...s.satir, ...s.alanlar, _savedCalc: { ...s.istek, cultureAutoZero: culture?.amount === '0' }, _calcDirection: 'İthalat', _calcStale: false };
+  // KEMT her zaman “Diğer Ülkeler” oranını kullanır (proje sahibinin kararı, 22.12.2026); ülke oranıyla hesaplanmış kalem geçirilmez.
+  if (s.istek.mense) throw new Error('KEMT’te menşe yok; kalemi Diğer Ülkeler oranıyla hesaplayıp aktar.');
+  const { culture } = s.istek.taxes, { gvMense, mense, ...istek } = s.istek;
+  return { ...s.satir, ...s.alanlar, _savedCalc: { ...istek, cultureAutoZero: culture?.amount === '0' }, _calcDirection: 'İthalat', _calcStale: false };
 }

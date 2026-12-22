@@ -130,3 +130,16 @@ test('Hareket azaltma tercihinde animasyon çalışmaz; baskıda tablo ve dayana
   await expect(page.locator('#baski-ayrinti')).toContainText('3350 sayılı');
   await expect(page.locator('#kalem')).toBeHidden();
 });
+
+test('Menşe seçilmiş kalem KEMT’e haber verilerek Diğer Ülkeler oranıyla geçer', async ({ page }) => {
+  await page.goto('/hesap/'); await airwrap(page);
+  await page.locator('#ek-alan summary').click();
+  await alan(page, 'mense').selectOption('Almanya');
+  await expect(page.locator('#deger')).toHaveText('14.084,40 TL', { timeout: 20000 });
+  await page.locator('#ekle').click();
+  await page.getByRole('button', { name: 'KEMT varakasına aktar' }).click();
+  await expect(page.locator('#bildirim')).toContainText('Diğer Ülkeler oranıyla');
+  await page.getByRole('button', { name: 'Aktar', exact: true }).click();
+  await expect(page).toHaveURL(/\/kemt\/$/);
+  await expect(page.locator('#screen-summary')).toContainText('18.690,00');
+});
