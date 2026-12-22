@@ -47,7 +47,7 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
   ```
   Hemen birleştirince “Base branch was modified” gelirse biraz bekleyip yeniden dene.
 - Her PR’da `.github/workflows/testler.yml` çalışır (22.12.2026): “Birim testleri” ve “Tarayıcı testleri”. İkisi de geçmeden birleştirilmez. Bu iki ad değişirse “ilerii” kural setindeki zorunlu test adları ve yukarıdaki komut da değişir.
-- main dalında “ilerii” kural seti açık (20.12.2026): silme ve force-push yasak; PR şartı yok.
+- main dalında “ilerii” kural seti açık (20.12.2026): silme ve force-push yasak. 22.12.2026'dan beri “Birim testleri” ve “Tarayıcı testleri” zorunlu; doğrudan push reddedilir, her değişiklik PR ile girer.
 - Mobil (iPhone 13) ve masaüstü, açık ve koyu temada ekran görüntüsüyle kontrol; yatay taşma ve konsol hatası olmamalı.
 - Renk ve tasarım belirteçleri `panel.css` içinde (göz yormayan petrol tonları).
 
