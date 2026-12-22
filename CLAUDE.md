@@ -38,9 +38,15 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 - PR ve birleştirme (`gh` vekil üzerinden çalışır; Actions yolları kapalı):
   ```sh
   N=$(gh api repos/ridopasha21/Sawmua/pulls -f title='…' -f head=<dal> -f base=main -F body=@pr.md --jq .number)
-  sleep 9; gh api -X PUT repos/ridopasha21/Sawmua/pulls/$N/merge -f merge_method=squash -f sha=$(git rev-parse HEAD) -f commit_title="… (#$N)" --jq .merged
+  SHA=$(git rev-parse HEAD); D=bekliyor   # testler geçmeden birleştirme (en çok 9 dakika bekler)
+  for i in $(seq 27); do
+    D=$(gh api "repos/ridopasha21/Sawmua/commits/$SHA/check-runs?per_page=100" --jq '[.check_runs[]|select(.name=="Birim testleri" or .name=="Tarayıcı testleri")] | if any(.[]; .status=="completed" and .conclusion!="success") then "kaldi" elif ([.[]|select(.conclusion=="success")|.name]|unique|length)==2 then "gecti" else "bekliyor" end')
+    [ "$D" = bekliyor ] || break; sleep 20
+  done; echo "testler: $D"
+  [ "$D" = gecti ] && gh api -X PUT repos/ridopasha21/Sawmua/pulls/$N/merge -f merge_method=squash -f sha=$SHA -f commit_title="… (#$N)" --jq .merged
   ```
   Hemen birleştirince “Base branch was modified” gelirse biraz bekleyip yeniden dene.
+- Her PR’da `.github/workflows/testler.yml` çalışır (22.12.2026): “Birim testleri” ve “Tarayıcı testleri”. İkisi de geçmeden birleştirilmez. Bu iki ad değişirse “ilerii” kural setindeki zorunlu test adları ve yukarıdaki komut da değişir.
 - main dalında “ilerii” kural seti açık (20.12.2026): silme ve force-push yasak; PR şartı yok.
 - Mobil (iPhone 13) ve masaüstü, açık ve koyu temada ekran görüntüsüyle kontrol; yatay taşma ve konsol hatası olmamalı.
 - Renk ve tasarım belirteçleri `panel.css` içinde (göz yormayan petrol tonları).

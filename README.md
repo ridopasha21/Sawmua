@@ -20,6 +20,8 @@ npx playwright install chromium
 npm test
 ```
 
+Aynı testler her PR’da GitHub Actions ile de çalışır (`.github/workflows/testler.yml`).
+
 `npm test` önce birim testlerini, ardından gerçek Chromium'daki KEMT testini çalıştırır. Yalnız birim testleri için `npm run test:unit`, yalnız tarayıcı testi için `npm run test:e2e` kullan. Tarayıcı testi uygulamayı yerelde `127.0.0.1:4173` üzerinden açar. Canlı siteye bağlanmaz ve gerçek belge verisi kullanmaz. Tarih ve beklenen tutarlar sabit test örneğidir, güncel tarife teyidi değildir.
 
 Linux'ta Chromium sistem bağımlılıkları eksikse [Playwright kurulum rehberine](https://playwright.dev/docs/browsers#install-system-dependencies) bak. Uyumlu bir Chromium zaten kuruluysa çalıştırılabilir dosyanın yolunu `CHROMIUM_EXECUTABLE` ile verebilirsin.

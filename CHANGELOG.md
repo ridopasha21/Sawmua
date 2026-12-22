@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: Her PR’da otomatik test
+
+- Birim ve tarayıcı testleri her PR’da ve `main`’e giren her değişiklikte GitHub Actions ile çalışır (`.github/workflows/testler.yml`). Tarayıcı testi kalırsa raporu 7 gün saklanır. Sitenin kendisi değişmedi.
+
 ## 22.12.2026 · BTB günlük güncellemesi
 
 - Bakanlığın geçerli BTB listesinden 11 yeni kayıt eklendi (fasıl 39, 82, 84, 85, 90); çıkan kayıt yok. Toplam 2.462 → 2.473. Kaynak izleri kontrol tarihi 22.12.2026.
