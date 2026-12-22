@@ -1,5 +1,5 @@
 import { validDate } from '../hesaplama.js';
-import { BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows, importBackup, makeCartItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js?v=sepet-tarih';
+import { arsivKulceEksik, BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows, importBackup, makeCartItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js?v=altin-yedek';
 import { xlsxOku, xlsxYaz } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, kemtTaxColumns, reportTotals, taxColumns, validate } from './model.js';
 
@@ -107,9 +107,9 @@ export function mountCart(transfer) {
           if(!quantity(n,birimli))throw new Error(birimli?'Miktar pozitif sayı olmalı.':'Adet pozitif tam sayı olmalı.');
           const prior=cart.get(item.id)??'0';
           const next=birimli?String(Number((Number(prior)+Number(n)).toFixed(6))):String(Number(prior)+Number(n));
-          makeCartItem(item,next,date.value);
+          const added=makeCartItem(item,next,date.value);
           if(!cart.has(item.id)&&sepetBoyutu()>=LIMIT)throw new Error('Sepette en fazla '+LIMIT+' kalem olabilir.');
-          cart.set(item.id,next);renderCart();renderProducts();status(item.name+' sepete eklendi.'+(sameDate?'':' Belgeye aktarılınca seçilen tarih için yeniden hesaplanmalı.'));
+          cart.set(item.id,next);renderCart();renderProducts();status(item.name+' sepete eklendi.'+(!sameDate?' Belgeye aktarılınca seçilen tarih için yeniden hesaplanmalı.':added._bankReview?' Külçe düşümü kontrol edilecek.':''));
         } catch(e){status(e.message);}
       });
       add.className='primary';add.setAttribute('aria-label',item.name+' sepete ekle');
@@ -120,6 +120,7 @@ export function mountCart(transfer) {
       remove.setAttribute('aria-label',item.name+' kaydını sil');
       card.append(node('h4',item.name),node('p','GTİP '+item.gtip+' · '+item.date),node('strong',item.unitValue+' TL / '+(item.unit||'adet')+(item.valueBasis==='CIF'||birimli?' · CIF':'')));
       if(!sameDate)card.append(node('small','Farklı tarih · Eski vergiler aktarılmaz.'));
+      else if(arsivKulceEksik(item,date.value))card.append(node('small','Külçe bilgisi yok · Belgeye kontrol bekleyen kalem olarak aktarılır.'));
       const actions=node('div');actions.className='catalog-actions';actions.append(controls.wrap,add,remove);card.append(actions);host.append(card);
     }
     if(kutu)host.append(sayfala('urun',list.length,renderProducts).kutu);
@@ -165,7 +166,7 @@ export function mountCart(transfer) {
         try {
           const item=makeCartItem(product,cart.get(id),date.value);
           if(item._bankReview){
-            total.textContent='Arşiv kıymeti: '+money(kiymet(item))+' · '+date.value+' için yeniden hesaplanmalı';
+            total.textContent=(item.cif?'Kayıtlı CIF: ':'Arşiv kıymeti: ')+money(kiymet(item))+' · '+date.value+' için yeniden hesaplanmalı'+(item._bankReview.kulceBekliyor?' · Külçe düşümü doğrulanmalı':'');
             return;
           }
           total.textContent=(item.cif?'CIF: ':'Kıymet: ')+money(kiymet(item))+' · Vergi: '+money(taxes(item))+(item.value?' · Gümrüklenmiş değer: '+money(cents(item.value)):' · Gümrüklenmiş değer için CIF’i doğrula');
@@ -251,8 +252,9 @@ export function mountCart(transfer) {
       const items=prepareCart(readBank(),cart,date.value,excel);
       transfer(items);
       cart.clear();excel=[];renderCart();renderProducts();
-      const pending=items.filter(i=>i._bankReview).length;
-      status(items.length+' kalem KEMT varakasına aktarıldı. '+(pending?pending+' farklı tarihli kalem için eşya tablosundan Yeniden hesapla’yı kullan.':'Eşya tablosundan önizleyip yazdırabilirsin.'));
+      const pending=items.filter(i=>i._bankReview);
+      const countLabel=pending.every(i=>i._bankReview.date!==i._bankReview.archivedDate)?'farklı tarihli kalem':'kontrol bekleyen kalem';
+      status(items.length+' kalem KEMT varakasına aktarıldı. '+(pending.length?pending.length+' '+countLabel+' için eşya tablosundan Yeniden hesapla’yı kullan.':'Eşya tablosundan önizleyip yazdırabilirsin.'));
     } catch(e){status(e.message);}
   };
   refresh();

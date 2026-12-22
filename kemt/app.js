@@ -4,8 +4,8 @@ import { kulturUygulanmaz } from '../modules/kultur-kesintisi.js?v=kemt-kultur';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
-import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=sepet-tarih';
-import { mountCart } from './cart.js?v=arsiv-kontrol';
+import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=altin-yedek';
+import { mountCart } from './cart.js?v=altin-yedek';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js?v=kulce-kdv';
@@ -79,17 +79,18 @@ function clearReviewRow(row){
   delete row._bankReview.kulceBekliyor;
 }
 function archiveValuePreview(row){
-  const date=row._bankReview?.date;
-  if(documentDirection!=='İthalat'||!validDate(date)||!row.directValue||
-    reviewAmounts.some(key=>key!=='directValue'&&row[key])||
+  const date=row._bankReview?.date, cif=row._bankReview?.kulceBekliyor&&row.cif;
+  if(documentDirection!=='İthalat'||!validDate(date)||(!row.directValue&&!cif)||
+    reviewAmounts.some(key=>key!=='directValue'&&(key!=='cif'||!cif)&&row[key])||
     !kulturUygulanmaz(String(row.gtip??'').replaceAll('.',''),date)||trtOlasi(row.gtip).length)return '';
   try{
     const result=calculateItem({...row,quantity:String(row.quantity).replace(',','.')},{
-      directValue:row.directValue,standardImport:true,useTariff:true,taxDate:date,
+      ...(cif?{cif}:{directValue:row.directValue}),standardImport:true,useTariff:true,taxDate:date,
       taxes:{trt:{amount:'0'},culture:{amount:'0'}}
     },documentDirection);
-    if(result.missingTariff.length||!result.directTotal)return '';
-    return asTl(cents(result.directTotal))+' TL · CIF onaysız'+(result.kulceKdvOnHesap?' · külçe düşülmedi':'');
+    if(result.missingTariff.length||(!result.directTotal&&!(cif&&result.kulceKdvOnHesap)))return '';
+    const toplam=result.directTotal?cents(result.directTotal):cents(cif)+cents(result.knownTax);
+    return asTl(toplam)+' TL'+(cif?'':' · CIF onaysız')+(result.kulceKdvOnHesap?' · külçe düşülmedi':'');
   }catch{return '';}
 }
 function editor() {
@@ -185,23 +186,35 @@ personEntries.addEventListener('input',()=>renderPeople());
 window.addEventListener('pagehide',()=>{personEntries.replaceChildren();renderPeople();});
 const belgeBasligi='Kaçak Eşyaya Mahsus Tespit Varakası';
 function arsivKontrolNotu(row){
-  const kiymet=row.cif?'':'CIF’i doğrula, ';
-  return row._bankReview.kulceBekliyor
-    ? kiymet+'külçe düşümü bilgilerini veya doğrulanmış KDV’yi gir. Vergileri onayla ve yeniden kaydet.'
-    : 'Kıymeti doğrula, vergileri yeniden hesapla ve kaydet.';
+  const basis=documentDirection==='İhracat'?'FOB':'CIF';
+  const steps=[];
+  if(!String(row[basis.toLowerCase()]??'').trim()){
+    steps.push(row.directValue&&basis==='CIF'
+      ?'Arşiv tutarı geçerliyse “Doğrulanmış CIF olarak kullan”a bas.'
+      :'Doğrulanmış '+basis+' kıymetini gir.');
+  }
+  if(row._bankReview.kulceBekliyor)steps.push('Külçe düşümü bilgisini veya doğrulanmış KDV’yi tamamla.');
+  const onceHesaplandi=Boolean(row._savedCalc)&&!row._bankReview.kulceBekliyor;
+  if(onceHesaplandi){
+    const eksik=kemtTaxColumns.filter(([key])=>!String(row[key]??'').trim()).map(([key,label])=>key==='otvTotal'?'ÖTV':label);
+    if(eksik.length)steps.push('Eksik vergi: '+eksik.join(', ')+'.');
+  }
+  if(!row._savedCalc?.complete||!onceHesaplandi)steps.push('Vergileri kontrol et, “Vergilerin tamamını girdim” kutusunu işaretle.');
+  steps.push('Hesapla → Kaydet ve kapat.');
+  return steps.join(' ');
 }
 function show({printing=false}={}) {
   // The selection affects the copy only, never stored rows or tax rules.
   try {
     const direction=documentDirection;
     const review=rows.findIndex(row=>row._bankReview);
-    if(printing&&review>=0)throw new Error((review+1)+'. kalem başka tarihli arşiv kaydı. Yazdırmadan önce kontrolü tamamla. '+arsivKontrolNotu(rows[review]));
+    if(printing&&review>=0)throw new Error((review+1)+'. kalem arşiv kaydı. Yazdırmadan önce kontrolü tamamla. '+arsivKontrolNotu(rows[review]));
     const stale=rows.findIndex(row=>row._savedCalc && (row._calcStale || row._calcDirection!==direction));
     if(stale>=0)throw new Error((stale+1)+'. kalemin girdisi veya işlem yönü değişti. Satırdan yeniden hesaplayın.');
     const {items,sums,byTax,unallocated}=validate(rows);
     const {provisional,unchecked,firstUnchecked,basisKey}=reportTotals(items,direction);
     // Tek çıktı: varakanın kendisi. Eksik doğrulama yalnız ekranda uyarılır, çıktıya yazılmaz.
-    $('print-check').textContent=review>=0?(review+1)+'. kalem başka tarihli arşiv kaydı. '+arsivKontrolNotu(rows[review]) : firstUnchecked>=0
+    $('print-check').textContent=review>=0?(review+1)+'. kalem arşiv kaydı. '+arsivKontrolNotu(rows[review]) : firstUnchecked>=0
       ? items[firstUnchecked].num+'. kalemi kontrol et: '+basisKey.toUpperCase()+' ve vergilerin tamamı girilmeden gümrüklenmiş değer hesaplanmaz; çıktıda o kalemin değeri boş kalır.'
       : '';
     $('document-title').textContent=belgeBasligi;
@@ -351,6 +364,7 @@ function clearPrintAction(){
   $('print-action').hidden=true;
   $('print-browser-help').hidden=true;
   $('print-action-open').onclick=null;
+  $('print-action-rest').replaceChildren();
 }
 function printAction(message, detail='', rowIndex=null){
   const box=$('print-action'), action=$('print-action-open');
@@ -369,19 +383,21 @@ function printBlocked(){
   const reason=$('status').textContent;
   const match=/^(\d+)\. kalem\b/.exec(reason), rowIndex=match?Number(match[1])-1:null;
   const row=rows[rowIndex];
-  const basis=documentDirection==='İhracat'?'FOB':'CIF';
   let next='Kalem ekle veya sepetteki kalemleri belgeye aktar; sonra Yazdır’a tekrar bas.';
   if(row?._bankReview){
-    const hasBasis=Boolean(row[basis.toLowerCase()]);
-    const basisStep=hasBasis?'':row.directValue&&basis==='CIF'
-      ?'Arşiv tutarını kontrol et; geçerliyse “Doğrulanmış CIF olarak kullan”a bas. '
-      :'Doğrulanmış '+basis+' kıymetini gir. ';
-    next=basisStep+(row._bankReview.kulceBekliyor?'Külçe düşümü bilgisini veya doğrulanmış KDV’yi tamamla. ':'')+
-      'Vergileri kontrol et, tümünü onayla ve Hesapla → Kaydet ve kapat adımlarını tamamla.';
+    next=arsivKontrolNotu(row);
   }else if(row){
     next='Hesabı aç, belirtilen bilgiyi düzelt, ardından Hesapla → Kaydet ve kapat. Yazdır’a tekrar bas.';
   }
-  printAction('PDF yazdırılmadı. '+reason,next,rowIndex);
+  const diğer=rows.map((item,i)=>({item,i})).filter(({item,i})=>item._bankReview&&i!==rowIndex);
+  const header=diğer.length?('PDF yazdırılmadı. '+(diğer.length+(row?._bankReview?1:0))+' arşiv kalemi kontrol bekliyor. '):'PDF yazdırılmadı. ';
+  printAction(header+reason,next,rowIndex);
+  $('print-action-rest').replaceChildren(...diğer.map(({item,i})=>{
+    const li=tag('li'), open=tag('button',(i+1)+'. kalemin hesabını aç');
+    open.type='button';open.onclick=()=>openCalculator(item,i+1);
+    li.append(tag('p',(i+1)+'. kalem: '+arsivKontrolNotu(item)),open);
+    return li;
+  }));
 }
 $('preview').addEventListener('click',()=>{clearPrintAction();show();});
 $('print').addEventListener('click',()=>{
@@ -458,7 +474,7 @@ function openCalculator(row, number, dialogFields=null) {
   $('bank-review-note').hidden=!row._bankReview;
   $('bank-review-note').textContent=row._bankReview?'Arşiv hesap tarihi: '+row._bankReview.archivedDate.split('-').reverse().join('.')+'. Eski vergiler taşınmadı. Arşiv kıymetini yeni tarih için kontrol et, gerekirse değiştir ve geçerliyse CIF olarak doğrula.':'';
   if(row._bankReview?.freshValue)$('bank-review-note').textContent='Kalem değişti; eski toplam kıymet kaldırıldı. Yeni toplam kıymeti gir.';
-  if(row._bankReview?.kulceBekliyor)$('bank-review-note').textContent='Arşiv taslağı: '+arsivKontrolNotu(row);
+  if(row._bankReview?.kulceBekliyor)$('bank-review-note').textContent='Arşiv kaydında seçili tarih için külçe düşümü doğrulanmadı. '+arsivKontrolNotu(row);
   if(form.elements.mense.value)menseYukle();
   for(const name of ['description','model','gtip','quantity','unit']){
     const value=String(row[name]??'');form.elements[name].value=name==='quantity'?value.replace(',','.'):value;
@@ -852,6 +868,10 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
     tag('strong','Kalemin gümrüklenmiş değeri: '+(calcValue?asTl(cents(calcValue))+' TL':'—')),
     tag('span','Belge toplam gümrüklenmiş değeri (önizleme): '+(pending.length?'—':documentValuePreview(result,draft))),
     tag('span',(pending.length?'Koşullu: '+pendingLabel(pending)+' uygulanmıyorsa. ':'')+'Vergi toplamı'+provisional+': '+result.knownTax+' TL'));
+  if(!result.directTotal&&taslak&&!pending.length&&!result.missingTariff.length&&f.cif){
+    const toplam=cents(f.cif)+cents(result.knownTax);
+    $('calc-preview').append(tag('span','Gümrüklenmiş değer ön hesabı (külçe düşülmedi): '+asTl(toplam)+' TL'));
+  }
   if(result.directTotal){
     const archivePreview=activeRow?._bankReview&&result.provisionalBasis==='Kıymet'&&!pending.length&&!result.missingTariff.length;
     $('calc-preview').append(tag('span',(archivePreview?'Gümrüklenmiş değer ön hesabı (CIF onaysız): ':'Kıymet + hesaplanan vergi (ön hesap): ')+asTl(cents(result.directTotal))+' TL'));
