@@ -973,3 +973,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi dört maskotun yerine göre kullanılmasını istedi: etiket (vergi), arama köpeği (araştırma), kaşe (KEMT anlatımı), konteyner (Oyunlar).
 - Çizimler `index.html` ve `oyunlar/index.html` içinde (`svg.maskot`), ortak stil ve hareket `maskot.css`. İşi `#nasil[data-is]`, adımı `#nasil[data-adim]` belirler (`anasayfa.js`).
 - Maskot çalışma ekranlarına, KEMT çıktısına ve başka belgeye konmaz. `kemt/` dosyaları değişmedi.
+
+### 22.12.2026 · Claude · GTİP tanıtım modülü
+
+- Yeni sayfa `tanitim/` (menüde 09). İçerik `data/tanitim.js`, çizimler `tanitim/cizim.js` (240×180 alan), motor `modules/tanitim.js`, Araştırma ve Sörf kartı `tanitim/kart.js` (`kart/app.js` ve `sorf/app.js` içinden sonradan yüklenir; yüklenemezse sayfa etkilenmez).
+- Yeni eşya eklemek: `TANITIM` dizisine kayıt, gerekirse `CIZIM`’e çizim. Testler kodların cetvelde, BTB numaralarının `data/btb` içinde bulunduğunu ve bütün bölümlerin dolu olduğunu denetler. Ek çizimler `tanitim/cizim-ek.js`; hazır eşya eşlemesi `EK_GORSEL` (`data/tanitim.js`) ve `ESYA_GORSEL` (`data/oyun-gorsel.js`), bir eşya yalnız birinde bulunur. Hazır eşyaya satır eklenince çizimi de eklenmelidir, yoksa birim testi kalır.
+- `kemt/index.html`’de yalnız menü değişti.
+- Testler: `tests/tanitim.test.js`, `e2e/tanitim.spec.js`.

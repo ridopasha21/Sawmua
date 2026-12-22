@@ -117,6 +117,10 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   $('tanim').textContent = satir[1];
   $('ust').textContent = [k.bolum ? 'Bölüm ' + k.bolum.no : null, 'Fasıl ' + d.slice(0, 2) + (fas?.baslik ? ': ' + fas.baslik : ''), satir[2] || null].filter(Boolean).join(' · ');
 
+  // Görsel tanıtım: yalnız hazır anlatımı olan kodda küçük kart. Modül yüklenemezse sayfa etkilenmez.
+  $('tanitim-kart').replaceChildren();
+  import('../tanitim/kart.js').then(m => { if (aktif === d) $('tanitim-kart').replaceChildren(...[m.tanitimKarti(d)].filter(Boolean)); }).catch(() => {});
+
   const { onceki, sonraki } = komsular(kodlar, d);
   for (const [id, kod, yon] of [['onceki', onceki, '‹ '], ['sonraki', sonraki, '']]) {
     const a = $(id); a.hidden = !kod;
