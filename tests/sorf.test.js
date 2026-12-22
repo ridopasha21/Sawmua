@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { satirOzeti, fasilSatirlari, suz, tablo, vergiKisa, ONLEMLER } from '../modules/sorf.js';
+import { satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, vergiKisa, ONLEMLER } from '../modules/sorf.js';
 
 const j = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url)));
 const v = { kosullu: j('gumruk/kosullu.json'), tpsa: j('gumruk/tpsa.json'), ihtisas: j('gumruk/ihtisas.json'), kontenjan: j('gumruk/kontenjan.json'),
@@ -141,4 +141,23 @@ test('Kültür kesintisi: sekiz liste satırı, istisnalar, tarih ve koşullu s�
   assert.equal(suz(satirlar, { secili: ['kultur'], olasiDahil: false }).length, 3);
   const [baslik, ilk] = tablo(satirlar);
   assert.match(ilk[baslik.indexOf('Kültür ve Turizm Bakanlığı kesintisi')], /%1/);
+});
+
+test('Sörf ara başlıkları: cetvel hiyerarşisi, filtre, sayfa başlangıcı ve Excel', () => {
+  const s = fasilSatirlari(j('tarife/agac/85.json')).filter(r => r.gtip.startsWith('8523'));
+  const gruplar = [...sayfaGruplari(s)];
+  const ara = (g, kod) => g.find(x => x.satir.gtip === kod).basliklar;
+  assert.deepEqual(ara(gruplar, '852321000000').map(b => b.tanim), ['Manyetik mesnetler']);
+  assert.deepEqual(ara(gruplar, '852329150018'), [
+    { tanim: 'Manyetik bantlar; manyetik diskler', derinlik: 1 },
+    { tanim: 'Kayıt yapılmamış olanlar', derinlik: 2 },
+  ]);
+  assert.deepEqual(ara(gruplar, '852329150029'), []);
+  assert.deepEqual(ara(gruplar, '852341100000').map(b => b.tanim), ['Optik mesnetler']);
+  assert.deepEqual(ara(gruplar, '852351100000').map(b => b.tanim), ['Yarı iletken mesnetler']);
+  const tek = [...sayfaGruplari(suz(s, { metin: '852329150029' }))];
+  assert.deepEqual(tek[0].basliklar.map(b => b.tanim), ['Manyetik mesnetler', 'Manyetik bantlar; manyetik diskler', 'Kayıt yapılmamış olanlar']);
+  const secili = s.filter(r => r.gtip === '852329150029');
+  assert.deepEqual([...sayfaGruplari(secili)], tek);
+  assert.equal(tablo(secili.map(r => ({ ...r, ozet: satirOzeti(r.gtip, T, v) }))).length, 2);
 });

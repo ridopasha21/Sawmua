@@ -15,7 +15,10 @@
 .sorf-cip:has(input:checked){border-color:var(--link);background:var(--warning-bg)}
 .sorf-araclar label.sorf-kutu{display:inline-flex;align-items:center;gap:6px;font-weight:500}
 .sorf-durum{margin:14px 0 4px;font-weight:650}
-.sorf-liste{display:grid;gap:8px}
+.sorf-liste{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.sorf-ara-baslik{margin:8px 0 0;margin-inline-start:calc(var(--sorf-baslik-derinlik,0)*.65rem);padding:.4em .7em;border-inline-start:3px solid var(--link);color:var(--link);background:var(--sub);font-size:.9rem;line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.sorf-ara-baslik:first-child{margin-block-start:0}
+.sorf-ara-baslik+.sorf-ara-baslik{margin-block-start:0}
 .sorf-satir{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
 .sorf-satir>summary{list-style:none;cursor:pointer;padding:10px 12px;display:grid;gap:5px}
 .sorf-satir>summary::-webkit-details-marker{display:none}

@@ -231,3 +231,21 @@ test('Sörf: mobil kültür kesintisi filtresi, oran, resmî kaynak ve istisna',
   await page.locator('#olasi').uncheck();
   await expect(page.getByText('Süzgece uyan GTİP yok.')).toBeVisible();
 });
+
+test('Sörf: 85.23 ara başlıkları mobilde ayrı, iç içe ve filtreye duyarlı', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/sorf/#8523');
+  const basliklar = page.locator('.sorf-ara-baslik');
+  const manyetik = page.getByRole('heading', { name: 'Manyetik mesnetler', exact: true });
+  const optik = page.getByRole('heading', { name: 'Optik mesnetler', exact: true });
+  await expect(manyetik).toBeVisible();
+  await expect(optik).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Yarı iletken mesnetler', exact: true })).toBeVisible();
+  await expect(manyetik.locator('+ .sorf-satir .sorf-kod')).toHaveText('8523.21.00.00.00');
+  await expect(page.getByRole('heading', { name: 'Manyetik bantlar; manyetik diskler', level: 3 })).toBeVisible();
+  await page.locator('#ara').fill('852329150029');
+  await expect(page.locator('.sorf-satir .sorf-kod')).toHaveText('8523.29.15.00.29');
+  await expect(basliklar).toHaveText(['Manyetik mesnetler', 'Manyetik bantlar; manyetik diskler', 'Kayıt yapılmamış olanlar']);
+  await expect(optik).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

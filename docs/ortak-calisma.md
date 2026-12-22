@@ -759,3 +759,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Dosyalar: `modules/{kultur-kesintisi,sorf}.js`, `sorf/{app.js,index.html}`, `tests/sorf.test.js`, `e2e/sorf.spec.js`. Açık: canlı yayın onayı ve 2027 cetveline geçişte kapsamın yeniden doğrulanması.
 
 - PR: [#137](https://github.com/ridopasha21/Sawmua/pull/137).
+
+### 22.12.2026 · Maviş · Sörf'te tarife ara başlıkları
+
+- Kullanıcının 85.23 örneğinde tarife ağacında bulunan kodsuz ara başlıklar Sörf'te yalnız kartın üst yolunda kalıyordu. Sörf'ün görünümü ve ekran testleri değişir; cetvel verisi, arama, filtre hesabı, Excel şeması ve vergi motoru korunur.
+- Kodsuz atalar mevcut cetvel hiyerarşisinden alınır. Başlıklar filtrelenmiş GTİP'lerin üstünde, girdi sırasıyla ve alt seviyeleri girintili görünür. Sayfa değişince bağlam tekrarlanır; başlıklar GTİP sayılmaz veya Excel'e satır olarak eklenmez.
+- Dosyalar: `modules/sorf.js`, `sorf/{app.js,index.html,style.css}`, `tests/sorf.test.js`, `e2e/sorf.spec.js`. Kontrol: 85.23, tek GTİP filtresi, boş grubun elenmesi ve mobil görünüm.
