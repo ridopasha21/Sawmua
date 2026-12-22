@@ -960,3 +960,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 22.12.2026 · Claude · Ana sayfa: gündem yerine hareketli kullanım anlatımı
 
 - `gundem/`, `data/gundem.js`, testleri ve `docs/ana-sayfa-devir.md` kaldırıldı; stil `anasayfa.css`, hareket `anasayfa.js` içinde. `data/mevzuat.js` ve Mevzuat sayfası değişmedi.
+
+### 22.12.2026 · Claude · Geçen yılın oranlarıyla doldurma
+
+- Proje sahibinin kararı: 2027 oranları gelene kadar 2026 oranları yalnız düğmeyle kullanılabilir; kendiliğinden taşınmaz. Kural `modules/gecen-yil.js` içindedir, yeni dönem eklenince kendiliğinden kapanır.
+- `kemt/` dokunuşu: `app.js` ve `index.html` (düğme, gizli `gecenYil` alanı, yazdırma öncesi uyarı), `style.css`. EMY satırı yalnız GTİP’te EMY varsa açılır; önceden satır olmadığı için bu kodlarda hesap duruyordu. Belge düzeni değişmedi.
+- Vergi Masası’nda oranlar kaleme yazılmaz, `gecenYil` işaretinden hesaplanır; 2027 verisi gelince aynı kalem resmî oranla hesaplanır.
+- Testler: `tests/gecen-yil.test.js`, `e2e/gecen-yil.spec.js`. 2027 dönemi eklenince bu testlerin sabit 2026/2027 tarihleri bir yıl ileri alınır.

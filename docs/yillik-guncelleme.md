@@ -37,5 +37,5 @@ Her adımda resmî dosya indirilir, SHA-256 kaydedilir, çıktı PR'da önce/son
 
 ## Yapılmayacaklar
 
-- 2026 oranları 2027 tarihine kopyalanmaz. Yeni karar işlenene kadar uyarı görünür ve alan elle doldurulur.
+- 2026 oranları 2027 tarihine kopyalanmaz. Yeni karar işlenene kadar uyarı görünür; alan elle ya da kullanıcının bastığı “2026 oranlarıyla doldur” düğmesiyle dolar. Yeni dönem eklenince düğme kapanır; `tests/gecen-yil.test.js` ve `e2e/gecen-yil.spec.js` tarihleri bir yıl ileri alınır.
 - Doğrulama penceresi, kaynak okunmadan ileri alınmaz.
