@@ -11,9 +11,9 @@ test('Sepet birden fazla ürünü miktara göre yeniden hesaplar',()=>{
     [['Dyson Airwrap','3','33000,00','9345,00'],['Kurgusal ikinci ürün','2','1000,00','283,18']]);
   assert.equal(cart.size,2);
 });
-test('Bir kayıt yanlış tarihli veya silinmişse sepetten kısmi aktarım olmaz',()=>{
+test('Silinmiş kayıt veya eksik hesap tarihi varsa sepetten kısmi aktarım olmaz',()=>{
   const cart=new Map([['1','3'],['2','2']]);
-  assert.throws(()=>prepareCart([a,{...b,date:'2026-12-16'}],cart,'2026-12-15'),/tarih/);
+  assert.throws(()=>prepareCart([a,b],cart,''),/tarih/);
   assert.throws(()=>prepareCart([a],cart,'2026-12-15'),/seçin/);
   assert.throws(()=>prepareCart([a],new Map(),'2026-12-15'),/Sepet boş/);
 });
@@ -25,4 +25,11 @@ test('Excel kalemi sabit miktarla aktarılır; yalnız açık CIF ve tam vergi d
   assert.deepEqual(excel.map(x=>x.value),['1.320,00',undefined,undefined]);
   assert.equal(prepareCart([],new Map(),'2026-12-15',excel)[0].quantity,'1,5');
   assert.throws(()=>prepareExcelCartRows([{...input,tax:'99'}]),/uyuşmuyor/);
+});
+
+test('Farklı tarihli CIF ve gram arşivi yalnız kıymet önerisiyle gelir; eski vergi veya özel matrah taşınmaz',()=>{
+  const gold={...b,date:'2026-12-21',unit:'gram',unitValue:'6.150,00',valueBasis:'CIF',kulce:{milyem:'916',fiyat:'6000'}};
+  const [same,old]=prepareCart([a,gold],new Map([['1','1'],['2','1.125']]),'2026-12-15');
+  assert.equal(same.kdv,'3115,00');
+  assert.deepEqual(old,{description:gold.name,gtip:'8516.32',quantity:'1.125',unit:'gram',directValue:'6918.75',_bankReview:{date:'2026-12-15',archivedDate:'2026-12-21'}});
 });

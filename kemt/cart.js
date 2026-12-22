@@ -1,4 +1,4 @@
-import { BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows, importBackup, makeItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js?v=sepet-cif';
+import { BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows, importBackup, makeCartItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js?v=sepet-tarih';
 import { xlsxOku, xlsxYaz } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, kemtTaxColumns, reportTotals, taxColumns, validate } from './model.js';
 
@@ -29,7 +29,7 @@ export function prepareExcelCartRows(rows) {
 export function prepareCart(entries, cart, date, excel=[]) {
   if(!cart.size&&!excel.length)throw new Error('Sepet boş.');
   const recipes=new Map(entries.map(r=>[r.id,r]));
-  return [...[...cart].map(([id,n])=>makeItem(recipes.get(id),n,date)),...excel];
+  return [...[...cart].map(([id,n])=>makeCartItem(recipes.get(id),n,date)),...excel];
 }
 
 export function mountCart(transfer) {
@@ -90,7 +90,7 @@ export function mountCart(transfer) {
     if(kutu)host.append(kutu);
     for(const item of list.slice(bas,bit)){
       const card=node('article');card.className='catalog-product';
-      const available=item.date===date.value;
+      const sameDate=item.date===date.value;
       const birimli=birimliMi(item);
       const controls=field(chosen.get(item.id)||'1',item.name,v=>chosen.set(item.id,v),v=>chosen.set(item.id,v),birimli,item.unit);
       const add=button('Sepete ekle',()=>{
@@ -99,32 +99,22 @@ export function mountCart(transfer) {
           if(!quantity(n,birimli))throw new Error(birimli?'Miktar pozitif sayı olmalı.':'Adet pozitif tam sayı olmalı.');
           const prior=cart.get(item.id)??'0';
           const next=birimli?String(Number((Number(prior)+Number(n)).toFixed(6))):String(Number(prior)+Number(n));
-          makeItem(item,next,date.value);
+          makeCartItem(item,next,date.value);
           if(!cart.has(item.id)&&sepetBoyutu()>=LIMIT)throw new Error('Sepette en fazla '+LIMIT+' kalem olabilir.');
-          cart.set(item.id,next);renderCart();renderProducts();status(item.name+' sepete eklendi.');
+          cart.set(item.id,next);renderCart();renderProducts();status(item.name+' sepete eklendi.'+(sameDate?'':' Belgeye aktarılınca seçilen tarih için yeniden hesaplanmalı.'));
         } catch(e){status(e.message);}
       });
-      add.className='primary';add.disabled=!available;add.setAttribute('aria-label',item.name+' sepete ekle');
+      add.className='primary';add.setAttribute('aria-label',item.name+' sepete ekle');
       const remove=button('Kaydı sil',()=>{
         if(!window.confirm(item.name+' kaydı silinsin mi? Belgeye aktarılmış satırlar kalır.'))return;
         try {removeRecipe(item.id);cart.delete(item.id);refresh();status('Kayıt silindi.');}catch(e){status(e.message);}
       });
       remove.setAttribute('aria-label',item.name+' kaydını sil');
       card.append(node('h4',item.name),node('p','GTİP '+item.gtip+' · '+item.date),node('strong',item.unitValue+' TL / '+(item.unit||'adet')+(item.valueBasis==='CIF'||birimli?' · CIF':'')));
-      if(!available) {
-        card.append(node('small','Seçilen hesap tarihine ait değil.'));
-        if(!cart.size)actionsDate(card,item.date);
-      }
+      if(!sameDate)card.append(node('small','Farklı tarih · Eski vergiler aktarılmaz.'));
       const actions=node('div');actions.className='catalog-actions';actions.append(controls.wrap,add,remove);card.append(actions);host.append(card);
     }
     if(kutu)host.append(sayfala('urun',list.length,renderProducts).kutu);
-  }
-  function actionsDate(card, savedDate) {
-    card.append(button(savedDate+' kayıt tarihini seç',()=>{
-      if(cart.size)return status('Tarihi değiştirmeden önce sepetteki arşiv kayıtlarını aktar veya çıkar.');
-      date.value=savedDate;renderProducts();renderCart();
-      status(savedDate+' kayıt tarihi seçildi. Bu tarihteki kayıtları sepete ekleyebilirsin.');
-    }));
   }
   const sepetBoyutu=()=>cart.size+excel.length;
   function renderTotals(){
@@ -133,10 +123,12 @@ export function mountCart(transfer) {
     if(!sepetBoyutu()){send.disabled=true;out.textContent='';return;}
     try {
       const items=prepareCart(entries,cart,date.value,excel);
-      const value=items.some(item=>kiymet(item)!==null)?items.reduce((n,item)=>n+(kiymet(item)??0n),0n):null;
+      const pending=items.filter(item=>item._bankReview).length;
+      const confirmed=items.filter(item=>!item._bankReview);
+      const value=confirmed.some(item=>kiymet(item)!==null)?confirmed.reduce((n,item)=>n+(kiymet(item)??0n),0n):null;
       const tax=items.some(item=>cents(item.tax)!==null||taxColumns.some(([k])=>cents(item[k])!==null))?items.reduce((n,item)=>n+taxes(item),0n):null;
       const birimler=new Map();for(const r of items)birimler.set(r.unit||'adet',(birimler.get(r.unit||'adet')??0)+Number(r.quantity));
-      out.textContent=[...birimler].map(([b,n])=>String(Number(n.toFixed(6))).replace('.',',')+' '+b).join(' + ')+' · Kıymet: '+(value===null?'—':money(value))+' · Vergi ön toplamı: '+(tax===null?'—':money(tax));
+      out.textContent=[...birimler].map(([b,n])=>String(Number(n.toFixed(6))).replace('.',',')+' '+b).join(' + ')+' · Kıymet: '+(value===null?'—':money(value))+' · Vergi ön toplamı: '+(tax===null?'—':money(tax))+(pending?' · '+pending+' kalemin kıymeti ve vergileri kontrol edilecek; toplamda yok.':'');
       send.disabled=false;
     } catch(e){send.disabled=true;out.textContent=e.message;}
   }
@@ -163,7 +155,11 @@ export function mountCart(transfer) {
       const total=node('small');
       const update=()=>{
         try {
-          const item=makeItem(product,cart.get(id),date.value);
+          const item=makeCartItem(product,cart.get(id),date.value);
+          if(item._bankReview){
+            total.textContent='Arşiv kıymeti: '+money(kiymet(item))+' · '+date.value+' için yeniden hesaplanmalı';
+            return;
+          }
           total.textContent=(item.cif?'CIF: ':'Kıymet: ')+money(kiymet(item))+' · Vergi: '+money(taxes(item))+(item.value?' · Gümrüklenmiş değer: '+money(cents(item.value)):' · Gümrüklenmiş değer için CIF’i doğrula');
         }
         catch(e){total.textContent=e.message;}
@@ -243,7 +239,9 @@ export function mountCart(transfer) {
     try {
       const items=prepareCart(readBank(),cart,date.value,excel);
       transfer(items);
-      cart.clear();excel=[];renderCart();renderProducts();status(items.length+' kalem KEMT varakasına aktarıldı. Eşya tablosundan önizleyip yazdırabilirsin.');
+      cart.clear();excel=[];renderCart();renderProducts();
+      const pending=items.filter(i=>i._bankReview).length;
+      status(items.length+' kalem KEMT varakasına aktarıldı. '+(pending?pending+' farklı tarihli kalem için eşya tablosundan Yeniden hesapla’yı kullan.':'Eşya tablosundan önizleyip yazdırabilirsin.'));
     } catch(e){status(e.message);}
   };
   refresh();

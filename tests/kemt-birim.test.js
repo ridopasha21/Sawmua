@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { birimCarpimi, hazirIbare } from '../kemt/birim.js';
 
 test('birim kıymet × miktar: altın tespit varakasındaki satırlar', () => {
+  assert.equal(birimCarpimi('1.125', '6.150,00'), '6918.75');
   assert.equal(birimCarpimi('163.6', '6150'), '1006140.00');
   assert.equal(birimCarpimi('163,6', '6.150,0000'), '1006140.00');
   assert.equal(birimCarpimi('174,3', '6150'), '1071945.00');
@@ -53,6 +54,7 @@ test('havuz: gram birimli altın kaydı ondalık miktarla saklanır ve CIF ile y
 
 test('külçe bedeli: gram × milyem × külçe gram fiyatı', async () => {
   const { kulceBedeli, kulceKodu } = await import('../kemt/birim.js');
+  assert.equal(kulceBedeli('1.125', '1000', '100'), '112.50');
   assert.equal(kulceBedeli('10', '916', '4238'), '38820.08');
   assert.equal(kulceBedeli('163,6', '995', '6.150'), '1001109.30');
   assert.equal(kulceBedeli('10', '1001', '4238'), null);

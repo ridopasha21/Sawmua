@@ -2,7 +2,7 @@ import { cents, asTl } from '../kemt/model.js';
 import { calculateItem } from '../kemt/calculate.js';
 import { normalizeTariff, validDate } from '../hesaplama.js';
 import { decimal, divideBy, fixed, mul } from './decimal.js';
-import { birimCarpimi } from '../kemt/birim.js';
+import { birimCarpimi } from '../kemt/birim.js?v=sepet-tarih';
 
 const KEY='saw-gumruk-tax-recipes-v1', LIMIT=250;
 const applicable=[['GV','gv'],['İGV','igv'],['ÖTV','otvTotal'],['KDV','kdv']];
@@ -200,6 +200,19 @@ export function storeRecipe(recipe, storage=localStorage) {
 }
 export function removeRecipe(id,storage=localStorage) {
   storage.setItem(KEY,JSON.stringify(readBank(storage).filter(r=>r.id!==id)));
+}
+// Farklı tarihli arşiv yalnız kalem şablonudur; kayıtlı vergi/külçe/özel ÖTV aktarılmaz.
+export function makeCartItem(recipe, quantity, date) {
+  if(!recipe)throw new Error('Kayıtlı ürünü seçin.');
+  if(!validDate(date)||!validDate(recipe.date))throw new Error('Geçerli bir vergiye esas tarih seçin.');
+  if(recipe.date===date)return makeItem(recipe,quantity,date);
+  const birimli=birimliMi(recipe), qty=birimli?ondalikMiktar(quantity):count(quantity);
+  const value=cents(recipe.unitValue);
+  if(value===null||value<=0n)throw new Error('Kayıtlı birim kıymet geçersiz.');
+  const amount=birimli?birimCarpimi(qty,plainTl(value)):plainTl(value*qty);
+  if(amount===null)throw new Error('Kayıtlı kıymet miktara göre hesaplanamadı.');
+  return {description:recipe.name,gtip:normalizeTariff(recipe.gtip),quantity:String(qty),unit:recipe.unit||'adet',
+    directValue:amount,_bankReview:{date,archivedDate:recipe.date}};
 }
 export function makeItem(recipe, quantity, date) {
   if(!recipe)throw new Error('Kayıtlı ürünü seçin.');

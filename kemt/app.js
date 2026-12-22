@@ -4,8 +4,8 @@ import { kulturUygulanmaz } from '../modules/kultur-kesintisi.js?v=kemt-kultur';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
-import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=sepet-cif';
-import { mountCart } from './cart.js?v=sepet-cif';
+import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=sepet-tarih';
+import { mountCart } from './cart.js?v=sepet-tarih';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js';
@@ -16,7 +16,7 @@ import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
-import { birimCarpimi, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=sepet-cif';
+import { birimCarpimi, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=sepet-tarih';
 
 const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
@@ -106,8 +106,8 @@ function editor() {
       });
       td.append(input);tr.append(td);
     }
-    const td=tag('td'),button=tag('button','Sil'),calc=tag('button','Hesapla');
-    calc.type='button';calc.setAttribute('aria-label',(i+1)+'. kalemi hesapla');
+    const td=tag('td'),button=tag('button','Sil'),calc=tag('button',row._bankReview?'Yeniden hesapla':'Hesapla');
+    calc.type='button';calc.setAttribute('aria-label',(i+1)+'. kalemi '+(row._bankReview?'yeniden ': '')+'hesapla');
     calc.addEventListener('click',()=>openCalculator(row,i+1));
     button.type='button';button.setAttribute('aria-label',(i+1)+'. kalemi sil');
     button.addEventListener('click',()=>{rows.splice(i,1);editor();invalidate();});
@@ -143,12 +143,14 @@ function show({printing=false}={}) {
   // The selection affects the copy only, never stored rows or tax rules.
   try {
     const direction=documentDirection;
+    const review=rows.findIndex(row=>row._bankReview);
+    if(printing&&review>=0)throw new Error((review+1)+'. kalem başka tarihli arşiv kaydı. Yazdırmadan önce kıymeti doğrula, vergileri yeniden hesapla ve kaydet.');
     const stale=rows.findIndex(row=>row._savedCalc && (row._calcStale || row._calcDirection!==direction));
     if(stale>=0)throw new Error((stale+1)+'. kalemin girdisi veya işlem yönü değişti. Satırdan yeniden hesaplayın.');
     const {items,sums,byTax,unallocated}=validate(rows);
     const {provisional,unchecked,firstUnchecked,basisKey}=reportTotals(items,direction);
     // Tek çıktı: varakanın kendisi. Eksik doğrulama yalnız ekranda uyarılır, çıktıya yazılmaz.
-    $('print-check').textContent=firstUnchecked>=0
+    $('print-check').textContent=review>=0?(review+1)+'. kalem başka tarihli arşiv kaydı. Kıymeti doğrula ve vergileri yeniden hesapla.' : firstUnchecked>=0
       ? items[firstUnchecked].num+'. kalemi kontrol et: '+basisKey.toUpperCase()+' ve vergilerin tamamı girilmeden gümrüklenmiş değer hesaplanmaz; çıktıda o kalemin değeri boş kalır.'
       : '';
     $('document-title').textContent=belgeBasligi;
@@ -346,7 +348,10 @@ function openCalculator(row, number, dialogFields=null) {
   if(prior?.ozelOtv===true)form.elements.ozelOtv.dataset.kullanici='true';
   delete $('standard-import').dataset.kullanici;
   for(const name of tariffFields)form.elements[name].value=prior?.[name]??'';
+  if(!form.elements.taxDate.value&&row._bankReview)form.elements.taxDate.value=row._bankReview.date;
   otomatikVergiTarihi(form);
+  $('bank-review-note').hidden=!row._bankReview;
+  $('bank-review-note').textContent=row._bankReview?'Arşiv hesap tarihi: '+row._bankReview.archivedDate.split('-').reverse().join('.')+'. Eski vergiler taşınmadı. Arşiv kıymetini yeni tarih için kontrol et, gerekirse değiştir ve geçerliyse CIF olarak doğrula.':'';
   if(form.elements.mense.value)menseYukle();
   for(const name of ['description','model','gtip','quantity','unit']){
     const value=String(row[name]??'');form.elements[name].value=name==='quantity'?value.replace(',','.'):value;
@@ -369,7 +374,7 @@ function openCalculator(row, number, dialogFields=null) {
   form.elements.freight.value=row._editedKeys?.has('cif')?'':prior?.freight??'';
   form.elements.insurance.value=row._editedKeys?.has('cif')?'':prior?.insurance??'';
   form.elements.zeroCosts.checked=!row._editedKeys?.has('cif')&&prior?.zeroCosts===true;
-  form.elements.standardImport.checked=prior?.standardImport===true&&direction==='İthalat';
+  form.elements.standardImport.checked=(prior?.standardImport===true||Boolean(row._bankReview))&&direction==='İthalat';
   form.elements.vatExtras.value=prior?.vatExtras??'';
   form.elements.unitValue.value=prior?.unitValue??'';birimKiymetNotu();$('kulce-ayar').value='';kulceGuncelle();
   updateStandardFields();
@@ -934,8 +939,9 @@ $('row-calc').addEventListener('submit',event=>{
     delete activeRow.otvFixed;delete activeRow.otvApplied;
     Object.assign(activeRow,itemKeys,result.fields,
       {_savedCalc:request,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null,_olcekKaynak:null});
+    if(result.complete&&kemtTaxColumns.every(([key])=>result.fields[key]))delete activeRow._bankReview;
     const poolName=$('pool-name').value.trim()||[draft.description,draft.model].filter(Boolean).join(' · ').slice(0,120);
-    const pool=autoPool(poolName,draft,request,result);
+    const pool=activeRow._bankReview?{message:'Arşiv kaleminin kıymet ve vergi kontrolü tamamlanmadı.'}:autoPool(poolName,draft,request,result);
     if(pool.saved)cartDraft.refresh();
     const at=rows.indexOf(activeRow),next=at+1;
     editor();
