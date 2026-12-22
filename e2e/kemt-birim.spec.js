@@ -77,3 +77,44 @@ test('KEMT: altın ziynette KDV matrahından külçe bedeli düşülür',async({
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
   await expect(d.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 1.626.727,15 TL');
 });
+
+test('KEMT: 13 × 3.500 TL hesabı CIF yanında görünür ve doğrulanınca belgeye geçer',async({page})=>{
+  await page.goto('/kemt/');
+  await page.locator('#event-date').fill('2026-12-22');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const d=page.locator('#row-dialog'), f=n=>d.locator('input[name="'+n+'"]');
+  await f('description').fill('Pamuklu gömlek');
+  await f('quantity').fill('13'); await f('unit').fill('adet');
+  // GTİP son girildiğinde otomatik kesintiler aynı hesapta okunmalı.
+  await f('unitValue').fill('3500');
+  await f('gtip').fill('6205.20.00.00.18');
+  await expect(f('cif')).toHaveValue('45500.00');
+  await expect(f('trt-amount')).toHaveValue('0');
+  await expect(f('culture-amount')).toHaveValue('0');
+  await expect(d.locator('#calc-tariff-note')).not.toContainText('Otomatik kayıt yok');
+  await expect(d.locator('#unit-value-result')).toContainText('Gümrüklenmiş değer ön hesabı: 75.575,50 TL');
+  await d.getByRole('button',{name:'Hesapla',exact:true}).click();
+  await expect(d.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: —');
+  await d.locator('#all-taxes').check();
+  await expect(d.locator('#unit-value-result')).toHaveText('Gümrüklenmiş değer: 75.575,50 TL');
+  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await page.locator('#preview').click();
+  await expect(page.locator('#lines tbody td.customs-value')).toHaveText('75.575,50');
+  await expect(page.locator('#summary')).toContainText('75.575,50 TL');
+});
+
+test('KEMT: birim kıymette bilinmeyen vergi toplam değere dahil edilmez',async({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const d=page.locator('#row-dialog'), f=n=>d.locator('input[name="'+n+'"]');
+  await f('description').fill('Test ürünü');
+  await f('quantity').fill('13'); await f('unit').fill('adet');
+  await f('manualTariff').check();
+  await f('unitValue').fill('3500');
+  await expect(d.locator('#unit-value-result')).toContainText('Eksik vergi: Gümrük vergisi');
+  for(const key of ['gv','igv','otvTotal','kdv','trt'])await f(key+'-amount').fill('0');
+  await expect(d.locator('#unit-value-result')).toContainText('Eksik vergi: Kültür kesintisi');
+  await expect(d.locator('#unit-value-result')).not.toContainText('45.500,00 TL');
+  await f('culture-amount').fill('0');
+  await expect(d.locator('#unit-value-result')).toContainText('Gümrüklenmiş değer ön hesabı: 45.500,00 TL');
+});

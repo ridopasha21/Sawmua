@@ -302,6 +302,7 @@ editor();
 let checkedCalculation=null;
 function resetCalculation(message='Vergi tutarlarını görmek için Hesapla’ya bas.'){
   checkedCalculation=null;
+  $('unit-value-result').textContent='';
   $('save-item').disabled=true;
   $('save-next-item').disabled=true;
   $('calc-preview').textContent=message;
@@ -518,9 +519,8 @@ function updateCalcPreview() {
     rate:form.elements['kdv-rate'],base:form.elements['kdv-base'],amount:form.elements['kdv-amount'],
     onChoice:()=>form.elements['kdv-rate'].dispatchEvent(new Event('input',{bubbles:true}))
   });
-  const context=calcInputs();
   $('calc-tariff').hidden=!importing;
-  const fills=tariffRateFill(matches,context);
+  const fills=tariffRateFill(matches,calcInputs());
   for(const key of ['gv','igv','otvTotal','kdv']){
     const field=form.elements[key+'-rate'];
     if(!field)continue;
@@ -540,6 +540,8 @@ function updateCalcPreview() {
   }
   const kind=matches.find(r=>r.kind==='ÖTV')?.method;
   const otoNot=otomatikAlanlar(code,date,matches,importing);
+  // Önizleme ve kaydetme imzası, az önce doldurulan alanları da içermeli.
+  const context=calcInputs();
   const ozelGtip=importing&&/^\d{12}$/.test(dig(code))&&requiresSpecialExcise(code)&&!['sigara','bira'].includes(kind);
   $('calc-ozel-sec').hidden=!(ozelGtip||form.elements.ozelOtv.checked);
   $('calc-ozel-fields').hidden=!form.elements.ozelOtv.checked;
@@ -567,7 +569,9 @@ function updateCalcPreview() {
         const a=tag('a',r.kind+' '+taxRateText(r));a.href=r.source;a.title=r.authority;
         note.append(a,' ('+taxPeriodText(r)+') · ');
       }
-      const missing=['GV','İGV','ÖTV','KDV','TRT bandrolü','Kültür kesintisi'].filter(k=>!matches.some(r=>r.kind===k));
+      const missing=['GV','İGV','ÖTV','KDV',...Object.entries(optionalNames)
+        .filter(([key])=>!['rate','amount'].some(field=>form.elements[key+'-'+field]?.dataset.otomatik==='true'))
+        .map(([,label])=>label)].filter(k=>!matches.some(r=>r.kind===k));
       if(missing.length)note.append('Otomatik kayıt yok: '+missing.join(', ')+'. Geçerli tutarı gir; uygulanmıyorsa 0 yaz. Manuel giriş önceliklidir.');
       if(kind==='nispi'&&!context.standardImport)note.append(' Kaynaklı nispi ÖTV ve KDV için standart ithalat matrahını aç. Alternatif olarak oran ve matrahı elle gir.');
       if(otoNot)note.append(' ',atifliMetin(otoNot));
@@ -591,8 +595,10 @@ function updateCalcPreview() {
     if(preview.result.audit.some(t=>!preview.pending.includes(t.key))){
       if(!preview.pending.length)checkedCalculation={signature:hesapImzasi(draft,context,direction),result:preview.result};
       showCalculation(preview.result,preview.pending,draft,{sessiz:true});
-    }
-  } catch {}
+    }else showUnitValueResult(preview.result,preview.pending);
+  } catch(err) {
+    if(importing&&context.unitValue&&context.cif)$('unit-value-result').textContent='Gümrüklenmiş değer: '+err.message;
+  }
 }
 const dig=v=>String(v??'').replace(/\D/g,'');
 function hesapImzasi(draft,request,direction){
@@ -685,6 +691,25 @@ function documentValuePreview(result,draft){
     return '— (diğer kalemleri kontrol et)';
   }
 }
+function showUnitValueResult(result,pending){
+  const {unitValue,quantity,cif}=$('row-calc').elements;
+  const out=$('unit-value-result');
+  out.textContent='';
+  if(result.direction!=='İthalat'||!unitValue.value.trim()||
+     birimCarpimi(quantity.value,unitValue.value)!==cif.value||!result.fields.cif)return;
+  if(!pending.length&&result.fields.value){
+    out.textContent='Gümrüklenmiş değer: '+asTl(cents(result.fields.value))+' TL';
+    return;
+  }
+  const missing=kemtTaxColumns.filter(([key])=>pending.includes(key)||!result.fields[key])
+    .map(([key,label])=>key==='otvTotal'?'ÖTV':label);
+  if(missing.length){
+    out.textContent='Gümrüklenmiş değer: —. Eksik vergi: '+missing.join(', ')+'.';
+    return;
+  }
+  const preview=cents(result.fields.cif)+cents(result.knownTax);
+  out.textContent='Gümrüklenmiş değer ön hesabı: '+asTl(preview)+' TL. Belgeye aktarmak için vergilerin tamamını onayla.';
+}
 function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   const f=result.fields;
   const lines=$('calc-result-lines');lines.replaceChildren();
@@ -699,6 +724,7 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   const provisional=!result.complete?' (ön hesap)':'';
   // Gümrüklenmiş değer belirgin ve ayrı satırda; koşullu sonuçta (TRT/kültür belirtilmeden) değer gösterilmez.
   const calcValue=pending.length?null:f.value;
+  showUnitValueResult(result,pending);
   $('calc-preview').replaceChildren(
     tag('strong','Kalemin gümrüklenmiş değeri: '+(calcValue?asTl(cents(calcValue))+' TL':'—')),
     tag('span','Belge toplam gümrüklenmiş değeri (önizleme): '+(pending.length?'—':documentValuePreview(result,draft))),
@@ -823,7 +849,7 @@ function birimKiymetNotu(){
   if(!birimGecerli(u)){not.textContent='Birim kıymet sayı olmalı (ör. 6.150,0000).';return;}
   const k=birimCarpimi(f.quantity.value,u);
   if(k===null){not.textContent='Kıymeti hesaplamak için miktarı gir.';return;}
-  not.textContent='CIF kıymeti: '+f.quantity.value.replace('.',',')+' '+(f.unit.value||'birim')+' × '+u+' TL = '+asTl(cents(k))+' TL (Ayrıntılı kıymet girişindeki CIF alanına yazıldı). Vergiler tamamlanınca gümrüklenmiş değer hesaplanır.';
+  not.textContent='CIF kıymeti: '+f.quantity.value.replace('.',',')+' '+(f.unit.value||'birim')+' × '+u+' TL = '+asTl(cents(k))+' TL (Ayrıntılı kıymet girişindeki CIF alanına yazıldı).';
 }
 // Birim kıymetle bulunan tutar CIF kıymetidir (kaçak eşyada tespit edilen kıymet): CIF alanına yazılır, böylece
 // vergiler tamamlanınca gümrüklenmiş değer (CIF + vergiler) hesaplanır. Navlun ve sigorta ayrıca girilmez.
