@@ -253,7 +253,7 @@ test('Sörf: 85.23 ara başlıkları mobilde ayrı, iç içe ve filtreye duyarl�
 test('Sörf: EMY oranı ve maktu tutar görünür, menşeye bağlı dipnot kesin eşleşme sayılmaz', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-22T10:00:00+03:00'));
   const sürf = async code => {
-    await page.goto('/sorf/#' + code);
+    await page.goto('/sorf/?emy-case=' + code + '#' + code);
     const satır = page.locator('.sorf-satir').first();
     await expect(satır).toBeVisible({ timeout: 30000 });
     return satır;
