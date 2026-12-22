@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=kart-araclar-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js"></script><script type="module" src="./app.js?v=tanitim"></script></head>
+<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=karar-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js"></script><script type="module" src="./app.js?v=tanitim-2"></script></head>
 <body><main id="workspace" class="workspace kart-sayfa">
 <header class="kart-ust no-print">
   <div class="kart-kimlik">
@@ -40,9 +40,12 @@
         <a class="ton-btb" href="../gtip/#btb" id="btb-kisayol-genel">BTB arama</a>
         <a class="ton-btb" href="#saptirma-kap" data-kod-kisayol hidden><span aria-hidden="true">05</span> Tarife karşılaştırma</a>
         <a class="ton-kod" href="#kod-ayrinti" data-kod-kisayol hidden><span aria-hidden="true">06</span> Fasıl, pozisyon ve alt pozisyon notları</a>
-        <a class="ton-kod" href="#mevzuat"><span aria-hidden="true">07</span> Mevzuat ve rehberler</a>
-        <a class="ton-kod" href="#takip-bolum"><span aria-hidden="true">08</span> Takip listem</a>
-        <a class="ton-kod" href="#guncel-bolum"><span aria-hidden="true">09</span> Veri güncelliği</a>
+        <a class="ton-btb" href="#gerekce-kap" data-kod-kisayol hidden><span aria-hidden="true">07</span> Gerekçe sayfası</a>
+        <a class="ton-vergi" href="#soru-bolum"><span aria-hidden="true">08</span> Ne sormalı?</a>
+        <a class="ton-kod" href="#karar-bolum"><span aria-hidden="true">09</span> Kararlarım</a>
+        <a class="ton-kod" href="#mevzuat"><span aria-hidden="true">10</span> Mevzuat ve rehberler</a>
+        <a class="ton-kod" href="#takip-bolum"><span aria-hidden="true">11</span> Takip listem</a>
+        <a class="ton-kod" href="#guncel-bolum"><span aria-hidden="true">12</span> Veri güncelliği</a>
       </div>
     </nav>
 
@@ -69,6 +72,7 @@
           <a class="action" href="../kemt/">KEMT varakasına geç</a>
           <nav class="komsu" aria-label="Komşu kodlar"><a class="action" id="onceki" rel="prev"></a><a class="action" id="sonraki" rel="next"></a></nav>
         </div>
+        <div id="karar-not" class="karar-not" role="status" hidden></div>
         <nav class="kart-inceleme" aria-label="Seçili GTİP için muayene araçları">
           <a id="gtip-tarih-karsilastir" href="../karsilastir-tarih/"><strong>Bu GTİP’te ne değişti?</strong><span>Vergi, belge ve önlemleri iki tarihte karşılaştır.</span></a>
           <a id="gtip-muayene-kontrol" href="../muayene-kontrol/"><strong>Muayene kontrol listesi</strong><span>Seçili GTİP için kontrol edilecek kalemleri gör.</span></a>
@@ -133,8 +137,32 @@
         <ul class="baglantilar" id="baglantilar"></ul>
       </section>
       </details>
+
+      <details class="kart-panel bolum-karti ton-btb gerekce-bolum" id="gerekce-kap">
+        <summary><h2>Gerekçe sayfası</h2><span class="muted"> · kararını dayanaklarıyla tek sayfada topla</span></summary>
+        <div id="gerekce"><p class="muted">Açınca hazırlanır.</p></div>
+      </details>
       </div>
     </div>
+
+    <section class="soru-bolum kart-panel bolum-karti bagimsiz-bolum ton-vergi" id="soru-bolum" tabindex="-1" aria-labelledby="soru-baslik">
+      <h2 id="soru-baslik">Ne sormalı?</h2>
+      <p class="muted">Kod belli değilken eşyaya sorulacak soru. Yalnız vergiyi, belgeyi veya önlemi değiştiren ayrımlar sorulur; hepsi 2026 cetvelinden gelir.</p>
+      <div id="soru"><p>Yukarıdaki kutuya eşya adını (ör. klima, çikolata) veya dört haneli pozisyonu (ör. 8415) yaz, “Ne sormalı?” satırına dokun.</p></div>
+    </section>
+
+    <section class="karar-bolum kart-panel bolum-karti bagimsiz-bolum ton-kod" id="karar-bolum" tabindex="-1" aria-labelledby="karar-baslik">
+      <h2 id="karar-baslik">Kararlarım</h2>
+      <p class="muted">Bu eşyaya geçen sefer ne demiştim? Yalnız bu cihazda saklanır, hiçbir yere gönderilmez. Kişi ve dosya bilgisi yazma.</p>
+      <form id="karar-form" class="karar-form" autocomplete="off">
+        <label>Eşya<input id="karar-ad" maxlength="200" placeholder="Örn. Isıtmalı saç düzleştirici"></label>
+        <label>GTİP<input id="karar-gtip" inputmode="numeric" maxlength="20" placeholder="12 hane"></label>
+        <label class="genis">Neden (isteğe bağlı)<textarea id="karar-neden" maxlength="1000" rows="2"></textarea></label>
+        <button type="submit" class="primary">Kararı sakla</button>
+      </form>
+      <p id="karar-durum" role="status"></p>
+      <ul id="karar-liste" class="takip-liste"></ul>
+    </section>
 
     <section class="mevzuat-bolum kart-panel bolum-karti bagimsiz-bolum ton-kod" aria-labelledby="mevzuat-baslik" id="mevzuat" tabindex="-1">
       <h2 id="mevzuat-baslik">Mevzuat ve rehberler</h2>

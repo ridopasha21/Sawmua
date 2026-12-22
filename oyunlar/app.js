@@ -1,6 +1,7 @@
 import { asTl } from '../kemt/model.js';
 import { validDate } from '../hesaplama.js';
-import { ayrimSorulari, DUELLO_KIYMET, fasilKartlari, gtipSorulari, kisalt, noktali4, rekorlar, rekorYaz, vergiSorulari, yapboz, yapbozAdaylari } from '../modules/oyunlar.js';
+import { ayrimSorulari, DUELLO_KIYMET, fasilKartlari, gtipSorulari, kisalt, noktali4, rekorlar, rekorYaz, soruSayisi, vergiSorulari, yapboz, yapbozAdaylari } from '../modules/oyunlar.js';
+import { cevapYaz, EN_AZ, harita, ustalik, ustalikSil, zayifFasillar } from '../modules/ustalik.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, metin = '', sinif = '') => Object.assign(document.createElement(tag), { textContent: metin, className: sinif });
@@ -27,15 +28,34 @@ function menu(odak = '') {
     b.append(el('strong', o.ad), el('span', o.ozet), el('small', Number.isFinite(r[k]) ? 'En iyi: ' + r[k] + ' ' + o.birim : 'Henüz oynanmadı'));
     return b;
   }));
+  $('ustalik').hidden = false; ustalikCiz();
   if (odak) $('liste').querySelector('[data-oyun="' + odak + '"]')?.focus();
 }
-function basla(k) {
-  tur++; $('liste').hidden = true; $('oyun').hidden = false;
+/** Fasıl fasıl başarı: zayıf olan başta. Zayıf fasıldan soru turu GTİP Avcısı ile açılır. */
+async function ustalikCiz() {
+  const benim = tur, h = harita(ustalik()), ic = $('ustalik-ic');
+  if (!h.length) { ic.replaceChildren(el('p', 'GTİP Avcısı, “Hangisi, neden?” ve GTİP Yapbozu’ndaki cevapların burada fasıl fasıl toplanır. Yanıldığın fasıllardan ayrıca soru gelir.', 'muted')); return; }
+  const genel = await getir('genel.json').catch(() => null); if (benim !== tur) return;
+  const adlar = new Map((genel?.bolumler ?? []).flatMap(b => b.fasillar).map(f => [f.no, f.baslik]));
+  const zayif = zayifFasillar(ustalik()), sorulur = soruSayisi(zayif), ul = el('ul', '', 'ustalik-liste');
+  const YAZI = { zayif: 'Çalış', az: 'Az denendi', iyi: 'İyi' };
+  ul.append(...h.map(x => {
+    const li = el('li', '', 'ustalik-' + x.durum), ad = el('span', kisalt(adlar.get(x.fasil) ?? '', 60)), m = el('meter');
+    m.min = 0; m.max = x.toplam; m.value = x.dogru; m.setAttribute('aria-hidden', 'true');
+    li.append(el('strong', 'Fasıl ' + x.fasil), ad, m, el('small', x.dogru + ' / ' + x.toplam + ' doğru · ' + YAZI[x.durum])); return li;
+  }));
+  const tus = el('div', '', 'buttons');
+  if (sorulur) tus.append(dugme('Zayıf fasıllarımdan sor', () => basla('gtip', zayif), 'primary'));
+  tus.append(dugme('Haritayı sil', e => { if (e.target.dataset.emin) { ustalikSil(); ustalikCiz(); } else { e.target.dataset.emin = '1'; e.target.textContent = 'Eminim, sil'; } }));
+  ic.replaceChildren(el('p', zayif.length ? 'Son cevaplarına göre en çok yanıldığın fasıllar başta.' : 'Zayıf fasıl yok. Bir fasıl en az ' + EN_AZ + ' cevaptan sonra değerlendirilir.', 'muted'), ul, tus);
+}
+function basla(k, fasillar = []) {
+  tur++; $('liste').hidden = true; $('ustalik').hidden = true; $('oyun').hidden = false;
   $('oyun-ad').textContent = OYUN[k].ad; $('durum').textContent = ''; $('geri').onclick = () => menu(k);
   $('alan').replaceChildren(el('p', 'Hazırlanıyor…', 'muted'));
   $('oyun-ad').focus();
   const benim = tur;
-  Promise.resolve(OYUN[k].ac(() => benim === tur)).catch(() => { if (benim === tur) $('alan').replaceChildren(el('p', 'Oyun verisi yüklenemedi.'), dugme('Yeniden dene', () => basla(k), 'primary')); });
+  Promise.resolve(OYUN[k].ac(() => benim === tur, fasillar)).catch(() => { if (benim === tur) $('alan').replaceChildren(el('p', 'Oyun verisi yüklenemedi.'), dugme('Yeniden dene', () => basla(k, fasillar), 'primary')); });
 }
 function bitir(k, puan, baslik, yanlislar = []) {
   const o = OYUN[k], yeni = rekorYaz(k, puan, o.azIyi);
@@ -55,7 +75,7 @@ function secmeli(k, sorular, ciz) {
     $('durum').textContent = 'Soru ' + (i + 1) + ' / ' + sorular.length + ' · ' + puan + ' doğru';
     for (const x of s.secenekler) {
       const b = dugme('', () => {
-        const bildi = x.deger === s.dogru; if (bildi) puan++; else yanlislar.push(s.yanlis);
+        const bildi = x.deger === s.dogru; if (bildi) puan++; else yanlislar.push(s.yanlis); if (s.fasil) cevapYaz(s.fasil, bildi);
         for (const d of sec.children) { d.disabled = true; if (d.dataset.deger === s.dogru) { d.classList.add('dogru'); d.append(el('em', 'Doğru cevap')); } else if (d === b) { d.classList.add('yanlis'); d.append(el('em', 'Senin seçimin')); } }
         sonuc.append(el('strong', bildi ? 'Doğru' : 'Yanlış')); s.aciklama(sonuc);
         const ileri = dugme(i + 1 < sorular.length ? 'Sonraki' : 'Sonucu gör', () => { i++; goster(); }, 'primary'); sonuc.append(ileri);
@@ -68,18 +88,20 @@ function secmeli(k, sorular, ciz) {
   goster();
 }
 
-async function gtipAc(gecerli) {
+async function gtipAc(gecerli, fasillar = []) {
   const metin = await getir('oyun-pozisyon.json'); if (!gecerli()) return;
-  const oyna = zor => secmeli('gtip', gtipSorulari(), s => ({
+  const oyna = zor => secmeli('gtip', gtipSorulari(10, Math.random, fasillar), s => ({
+    fasil: s.dogru.slice(0, 2),
     baslik: s.soru, dogru: s.dogru, not: 'Bu eşya hangi pozisyonda?', yanlis: { metin: s.soru + ': ' + noktali4(s.dogru), gtip: s.gtip },
     secenekler: s.secenekler.map(k => ({ deger: k, ust: noktali4(k), alt: zor ? '' : kisalt(metin[k]) })),
     aciklama: k => k.append(el('p', noktali4(s.dogru) + ' · ' + metin[s.dogru]), el('p', 'Listedeki 12 haneli kod: ' + s.gtip, 'muted')) }));
   const tus = el('div', '', 'buttons'); tus.append(dugme('Tanımlı', () => oyna(false), 'primary'), dugme('Yalnız kod (zor)', () => oyna(true)));
-  $('alan').replaceChildren(el('p', '10 eşya. Seçeneklerde pozisyon metni görünsün mü?'), tus);
+  $('alan').replaceChildren(el('p', (fasillar.length ? 'Önce zayıf fasıllarından: ' + fasillar.join(', ') + '. ' : '') + '10 eşya. Seçeneklerde pozisyon metni görünsün mü?'), tus);
 }
 async function ayrimAc(gecerli) {
   const metin = await getir('oyun-pozisyon.json'); if (!gecerli()) return;
   secmeli('ayrim', ayrimSorulari(), s => ({
+    fasil: s.dogru.slice(0, 2),
     baslik: s.esya, dogru: s.dogru, not: 'Hangi pozisyon, neden?', yanlis: { metin: s.esya + ': ' + noktali4(s.dogru) },
     secenekler: s.secenekler.map(k => ({ deger: k, ust: noktali4(k), alt: kisalt(metin[k]) })),
     aciklama: k => { k.append(el('p', s.neden), el('p', 'Dayanak: ' + s.dayanak, 'muted')); if (s.kaynaklar) { const p = el('p'); s.kaynaklar.forEach(([ad, url], n) => { const a = el('a', ad); a.href = url; a.target = '_blank'; a.rel = 'noopener'; if (n) p.append(' · '); p.append(a); }); k.append(p); } } }));
@@ -119,7 +141,7 @@ async function yapbozAc(gecerli) {
     for (const p of y.parcalar) { const b = dugme(p.metin, () => {
       if (p.metin !== y.sira[adim].metin) { hata++; b.classList.remove('salla'); void b.offsetWidth; b.classList.add('salla'); durum('Sırası bu değil'); return; }
       const li = el('li', p.metin); li.style.setProperty('--d', adim); yol.append(li); adim++; const odak = b.nextElementSibling ?? b.previousElementSibling; b.remove(); odak?.focus(); durum();
-      if (adim === y.sira.length) { if (!hata) temiz++; else yanlislar.push({ metin: y.ad + ': ' + y.gtip, gtip: y.gtip }); n++; const ileri = dugme(n < TOPLAM ? 'Sonraki yapboz' : 'Sonucu gör', sonraki, 'primary'); sonuc.append(el('strong', 'GTİP ' + y.gtip), ileri); ileri.focus(); }
+      if (adim === y.sira.length) { cevapYaz(y.gtip.slice(0, 2), !hata); if (!hata) temiz++; else yanlislar.push({ metin: y.ad + ': ' + y.gtip, gtip: y.gtip }); n++; const ileri = dugme(n < TOPLAM ? 'Sonraki yapboz' : 'Sonucu gör', sonraki, 'primary'); sonuc.append(el('strong', 'GTİP ' + y.gtip), ileri); ileri.focus(); }
     }); havuz.append(b); }
     $('alan').replaceChildren(el('p', 'Fasıldan başla, en ayrıntılı satıra doğru parçalara sırayla dokun.', 'muted'), h, yol, havuz, sonuc); durum(); if (n) h.focus();
   };
