@@ -9,10 +9,12 @@ const poz = x => x.gtip.slice(0, 4);
 // GTİP’i tartışmalı işaretlenen hazır eşya soru yapılmaz.
 const guvenli = hazirListe.filter(x => !x.kontrol);
 
-/** Eşyanın dört haneli pozisyonu: bir doğru, üç yanlış. Yanlışların en az biri aynı fasıldan gelir (varsa). */
-export function gtipSorulari(adet = 10, r = Math.random) {
+/** Eşyanın dört haneli pozisyonu: bir doğru, üç yanlış. Yanlışların en az biri aynı fasıldan gelir (varsa). oncelik: önce sorulacak fasıllar. */
+export function gtipSorulari(adet = 10, r = Math.random, oncelik = []) {
   const tum = [...new Set(guvenli.map(poz))], gorulen = new Set();
-  return karistir(guvenli, r).filter(x => !gorulen.has(poz(x)) && gorulen.add(poz(x))).slice(0, adet).map(x => {
+  const sira = karistir(guvenli, r).filter(x => !gorulen.has(poz(x)) && gorulen.add(poz(x)));
+  const once = x => oncelik.includes(x.gtip.slice(0, 2)), secim = [...sira.filter(once), ...sira.filter(x => !once(x))].slice(0, adet);
+  return (oncelik.length ? karistir(secim, r) : secim).map(x => {
     const d = poz(x), yakin = karistir(tum.filter(k => k !== d && k.slice(0, 2) === d.slice(0, 2)), r).slice(0, 2);
     const uzak = karistir(tum.filter(k => k.slice(0, 2) !== d.slice(0, 2)), r).slice(0, 3 - yakin.length);
     return { soru: x.ad, gtip: x.gtip, dogru: d, secenekler: karistir([d, ...yakin, ...uzak], r) };
@@ -61,6 +63,9 @@ export function yapboz(agac, fasilAdi, esya, r = Math.random) {
   return { ad: esya.ad, gtip: esya.gtip, sira, parcalar };
 }
 export const yapbozAdaylari = (r = Math.random) => karistir(guvenli, r);
+
+/** Verilen fasıllardan sorulabilecek farklı pozisyon sayısı. */
+export const soruSayisi = fasillar => new Set(guvenli.filter(x => fasillar.includes(x.gtip.slice(0, 2))).map(poz)).size;
 
 const REKOR = 'sawmua-oyun-rekor-v1';
 export function rekorlar(depo = localStorage) { try { const v = JSON.parse(depo.getItem(REKOR) ?? '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch { return {}; } }

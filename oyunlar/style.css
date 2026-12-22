@@ -19,3 +19,7 @@
 .salla{animation:salla .28s}
 @keyframes salla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}@keyframes yerles{from{transform:translateY(8px);opacity:.3}}
 #alan>.muted{margin-bottom:10px}
+.ustalik{margin-top:18px}.ustalik[hidden]{display:none}.ustalik-liste{list-style:none;margin:10px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.ustalik-liste li{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:11px 13px;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:9px;background:var(--sub);overflow-wrap:anywhere}
+.ustalik-liste span{color:var(--muted);font-size:.86rem}.ustalik-liste meter{width:100%;height:10px}.ustalik-liste .ustalik-zayif{border-left-color:var(--error)}.ustalik-liste .ustalik-iyi{border-left-color:var(--ok)}
+.ustalik .buttons{display:flex;flex-wrap:wrap;gap:8px}

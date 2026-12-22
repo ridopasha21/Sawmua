@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: Ne sormalı, Gerekçe sayfası, Kararlarım, ikinci göz ve Ustalık haritası
+
+- Araştırma › Ne sormalı?: eşya adı veya pozisyon yazılınca, kod belli olmadan eşyaya sorulacak soru gelir. Yalnız vergiyi, belgeyi veya önlemi değiştiren ayrımlar sorulur. Soru cümlesi cetvelden güvenle çıkmıyorsa uydurulmaz, cetvelin kendi metni sorulur. Vergi kaydı olmayan kodlar birbirinin aynısı sayılmaz.
+- Araştırma › Gerekçe sayfası: eşya, seçilen fasıl notları ve yorum kuralları, Türkiye, AB ve ABD emsalleri ile diğer kodun neden uygun olmadığı tek sayfada toplanır; yazdırılır veya kopyalanır. Kararı ve gerekçeyi memur yazar.
+- Araştırma › Kararlarım: eşyaya verilen kod yalnız bu cihazda saklanır, aramada hatırlatılır; benzer eşyaya farklı kod verilirse uyarır. Kimlik, pasaport, beyanname, telefon ve e-posta biçimindeki bilgi kaydedilmez.
+- KEMT: Yazdır’a basınca aynı eşyaya iki farklı GTİP, kat kat farklı birim kıymet, gram yerine kilogram, küsuratlı adet, çift satır ve eski kararla çelişki aranır. Bulgu varsa yazdırma bir kez durur, onayla devam eder. Çıktıya yazılmaz.
+- Oyunlar › Ustalık haritası: son cevaplara göre fasıl fasıl başarı ve zayıf fasıllardan soru turu.
+
 ## 22.12.2026 · BTB günlük güncellemesi
 
 - Bakanlığın geçerli BTB listesinden 11 yeni kayıt eklendi (fasıl 39, 82, 84, 85, 90); çıkan kayıt yok. Toplam 2.462 → 2.473. Kaynak izleri kontrol tarihi 22.12.2026.
