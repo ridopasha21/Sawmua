@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Oyunlarda daha çok ve daha zor soru
+
+- “Hangisi, neden?” 16 sorudan 139 soruya çıktı. Her soru iki pozisyon arasında gerçek bir ikilemdir; gerekçesi, cetveldeki dayanağı ve varsa kararı değiştiren ayrıntı gösterilir. Konu seçilebilir (gıda, kimya, giyim, makine, ev ve diğer).
+- Bildiğin sorular sona kalır, yanıldıkların yeniden gelir. Bu kayıt yalnız tarayıcıda durur.
+- GTİP Yapbozu baştan kuruldu: karışık parçaları sıralamak yerine kod, pozisyondan 12 haneye basamak basamak kurulur. Her adımda cetveldeki gerçek satırlar arasından seçilir; yanlış seçim işaretlenir, oyun sürer. Adından son haneye inilemeyen eşya sorulmaz.
+- GTİP Avcısı’nın yanlış seçenekleri artık doğru cevabın komşularıdır. Vergi oyununda vergisi birbirine yakın eşyalar, fasıl eşleştirmede aynı bölümün komşu fasılları gelir.
+
 ## 22.12.2026: GTİP tanıtım (görsel öğretim) modülü
 
 - Yeni sayfa `tanitim/`: 15 eşya için çizim, numaralı parçalar, yakın plan, kullanım yeri, boyut karşılaştırması ve sekiz bölüm (özet, eşya nedir, görsel, özellikler, benzerler, karışan GTİP’ler, muayene, dayanak).

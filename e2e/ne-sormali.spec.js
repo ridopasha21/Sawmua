@@ -104,6 +104,7 @@ test('Ustalık haritası: cevaplardan dolar, zayıf fasıldan tur açar, silinir
   await page.goto('/oyunlar/');
   await expect(page.locator('#ustalik')).toContainText('fasıl fasıl toplanır');
   await page.locator('[data-oyun=ayrim]').click();
+  await page.locator('[data-konu="-1"]').click();
   await page.locator('.secenekler button').first().click();
   await page.getByRole('button', { name: 'Bütün oyunlar' }).click();
   await expect(page.locator('.ustalik-liste li')).toHaveCount(1);
