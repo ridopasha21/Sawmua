@@ -1,5 +1,14 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: Gözden geçirme düzeltmeleri
+
+- Vergi Masası: elle yazılmamış vergi tarihi, sayfa açılınca ve sekmeye dönülünce bugüne gelir. Eskiden açık kalan sekme önceki günün, yılbaşında önceki yılın oranlarıyla hesap yapıyordu. Elle yazılan tarih ve listedeki kalemlerin tarihi değişmez.
+- Vergi Masası: GTİP’te damping, telafi edici vergi veya korunma önlemi varsa sonucun yanında, kalem listesinde ve dökümde yazılır. Tutar hesaba eklenmez.
+- Vergi Masası: KEMT belgesinde zaten bulunan kalem yeniden aktarılırken onay istenir. GK 235/3’ten başka hesap türüne geçince iki kat işareti kalkar.
+- Telefon: giriş alanlarının yazısı en az 16 piksel; iPhone dokununca sayfayı büyütmez.
+- 320 piksellik ekranda Araştırma ve Mevzuat sayfalarının yatay taşması giderildi.
+- `scripts/rg-takip.py`: Resmî Gazete’ye ulaşılamazsa artık “İlgili başlık yok” demez; “ULAŞILAMADI” yazar ve 2 koduyla çıkar.
+
 ## 22.12.2026: Oyunlar sekmesi
 
 - Yeni sayfa `oyunlar/`: GTİP Avcısı, “Hangisi, neden?”, GTİP Yapbozu, Fasıl Eşleştirme ve “Hangisinin vergisi çok?”.

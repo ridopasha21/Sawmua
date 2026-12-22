@@ -910,3 +910,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Yeni sayfa `oyunlar/`; motor `modules/oyunlar.js`, soru verisi `data/oyun-ayrim.js` ve `data/tarife/oyun-pozisyon.json` (hazır eşya veya ayrım soruları değişince `node scripts/oyun-verisi.mjs`). Bütün menülere sekizinci araç olarak eklendi; `kemt/index.html`’de yalnız menü değişti.
 - “GTİP’i özellikle kontrol et” notlu hazır eşya oyunlarda sorulmaz. Vergi oyunu, doğrulama aralığı dışındaki tarihte soru üretmez.
 - Testler: `tests/oyunlar.test.js`, `e2e/oyunlar.spec.js`.
+
+### 22.12.2026 · Claude · Gözden geçirme düzeltmeleri
+
+- Kapsam: `hesap/{app.js,index.html,style.css}`, `panel.css` (telefonda 16 piksel giriş yazısı; KEMT dahil bütün sayfalar), `scripts/rg-takip.py`, testler. `kemt/` dosyaları ve hesap motoru değişmedi.
+- Masadan KEMT’e aktarım, KEMT taslağındaki satırlarla karşılaştırılır (eşya, GTİP, miktar, birim, CIF, vergi). Aynısı varsa “Yine de aktar” onayı istenir.
+- Damping ve korunma yalnız uyarıdır; tutarı kullanıcı “KKDF ve diğer yükümlülük” alanına yazar.
