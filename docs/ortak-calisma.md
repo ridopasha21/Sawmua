@@ -968,6 +968,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Vergi Masası’nda oranlar kaleme yazılmaz, `gecenYil` işaretinden hesaplanır; 2027 verisi gelince aynı kalem resmî oranla hesaplanır.
 - Testler: `tests/gecen-yil.test.js`, `e2e/gecen-yil.spec.js`. 2027 dönemi eklenince bu testlerin sabit 2026/2027 tarihleri bir yıl ileri alınır.
 
+### 23.12.2026 · Claude · Maskotlar
+
+- Proje sahibi dört maskotun yerine göre kullanılmasını istedi: etiket (vergi), arama köpeği (araştırma), kaşe (KEMT anlatımı), konteyner (Oyunlar).
+- Çizimler `index.html` ve `oyunlar/index.html` içinde (`svg.maskot`), ortak stil ve hareket `maskot.css`. İşi `#nasil[data-is]`, adımı `#nasil[data-adim]` belirler (`anasayfa.js`).
+- Maskot çalışma ekranlarına, KEMT çıktısına ve başka belgeye konmaz. `kemt/` dosyaları değişmedi.
+
 ### 22.12.2026 · Claude · GTİP tanıtım modülü
 
 - Yeni sayfa `tanitim/` (menüde 09). İçerik `data/tanitim.js`, çizimler `tanitim/cizim.js` (240×180 alan), motor `modules/tanitim.js`, Araştırma ve Sörf kartı `tanitim/kart.js` (`kart/app.js` ve `sorf/app.js` içinden sonradan yüklenir; yüklenemezse sayfa etkilenmez).
