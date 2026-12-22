@@ -7,3 +7,7 @@
 .gtip-footer{padding:.5rem .85rem;font-size:.77rem;line-height:1.4}
 .gtip-footer p{margin:.1rem 0 .35rem}
 .gtip-footer a{display:inline-block;margin-right:.75rem;color:var(--link,#184b83)}
+
+.gtip-option-heading{display:flex;align-items:baseline;gap:.6em;padding:.42rem .85rem;padding-inline-start:calc(.85rem + var(--gtip-depth,0)*.48rem);background:var(--sub,#eef2ee);border-inline-start:3px solid var(--link,#184b83);border-bottom:1px solid var(--line,#ced5df);font-size:.83em;color:var(--link,#184b83);line-height:1.3;overflow-wrap:anywhere}
+.gtip-option-heading strong{flex:none;font-family:ui-monospace,monospace}
+.gtip-option-heading span{min-width:0;font-weight:650}
