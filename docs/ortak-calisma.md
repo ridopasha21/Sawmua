@@ -757,3 +757,5 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: Sörf arayüzü ve veri eşleştirmesi değişecek. 2187 sayılı Karar ve 10701 değişikliği esas alınacak; teknik şartlar ve istisnalar korunacak. KEMT ve hesap motoruna dokunulmayacak.
 - Değişiklik: Sörf kartı, önlem filtresi ve Excel sütunu aynı eşleştirmeyi kullanır. Teknik özellik gerekenler olasıdır. 2026 cetvelinde 03.01.2026 sonrası dönem kapsanır. Rozetin olmaması muafiyet anlamına gelmez.
 - Dosyalar: `modules/{kultur-kesintisi,sorf}.js`, `sorf/{app.js,index.html}`, `tests/sorf.test.js`, `e2e/sorf.spec.js`. Açık: canlı yayın onayı ve 2027 cetveline geçişte kapsamın yeniden doğrulanması.
+
+- PR: [#137](https://github.com/ridopasha21/Sawmua/pull/137).
