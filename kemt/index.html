@@ -1,9 +1,9 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="./signatures.css">
 <title>KEMT varakası · sawmua</title>
-<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=arsiv-kontrol"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=mensesiz"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script><script type="module" src="../modules/ad-gtip-oneri.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=hazir-esya"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=hazir-esya"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script><script type="module" src="../modules/ad-gtip-oneri.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
-<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../hesap/"><span class="nav-code">01</span> Vergi Masası</a><a class="nav-link" href="../kart/"><span class="nav-code">02</span> Araştırma</a><a class="nav-link" href="../kemt/" aria-current="page"><span class="nav-code">03</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">04</span> Tarife Karşılaştırma</a><a class="nav-link" href="../tasit/"><span class="nav-code">05</span> Yabancı plakalı taşıt</a><a class="nav-link" href="../yolcu/"><span class="nav-code">06</span> Yolcu muayenesi</a><a class="nav-link" href="../sorf/"><span class="nav-code">07</span> GTİP sörfü</a></nav>
+<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../hesap/"><span class="nav-code">01</span> Vergi Masası</a><a class="nav-link" href="../kart/"><span class="nav-code">02</span> Araştırma</a><a class="nav-link" href="../kemt/" aria-current="page"><span class="nav-code">03</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">04</span> Tarife Karşılaştırma</a><a class="nav-link" href="../tasit/"><span class="nav-code">05</span> Yabancı plakalı taşıt</a><a class="nav-link" href="../yolcu/"><span class="nav-code">06</span> Yolcu muayenesi</a><a class="nav-link" href="../sorf/"><span class="nav-code">07</span> GTİP sörfü</a><a class="nav-link" href="../oyunlar/"><span class="nav-code">08</span> Oyunlar</a></nav>
 <p class="sidebar-note">Oranlar resmî kaynaklı kayıtlardan gelir; kayıt yoksa alan boş kalır, sıfır sayılmaz.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a href="../">sawmua</a> / KEMT varakası</p>
 <button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
 <header class="hero no-print"><h1>KEMT varakası</h1><p class="muted">Kalemleri ekle, tabloda düzenle, tamamını tek PDF’ye aktar.</p></header>
@@ -36,7 +36,11 @@
 <label>Ürün veya GTİP ara<input id="bank-search" type="search" autocomplete="off" placeholder="Ör. Dyson, 851632"></label>
 <label>Vergiye esas tarih<input id="bank-date" type="date" aria-describedby="bank-date-note"><small id="bank-date-note" class="muted"></small></label></div>
 <p class="muted">Farklı tarihli kayıtları da sepete ekleyebilirsin. Bu kayıtların kıymeti ve vergileri, belgeye aktardıktan sonra seçili tarihe göre yeniden kontrol edilir.</p>
-<div class="catalog-layout"><div><h3>Ürün kataloğu</h3><div id="bank-products" class="catalog-products"></div></div>
+<div class="catalog-layout"><div><h3>Ürün kataloğu</h3><div id="bank-products" class="catalog-products"></div>
+<details id="hazir"><summary><strong>Hazır eşya</strong> <span id="hazir-sayi" class="status-badge"></span></summary>
+<p id="hazir-not" class="muted"></p>
+<div class="hazir-araclar"><label>Hazır eşyada ara<input id="hazir-ara" type="search" autocomplete="off" placeholder="Ör. çanta, viski, 8516"></label><label>Grup<select id="hazir-grup"></select></label><button id="hazir-geri" type="button" hidden>Hepsini geri getir</button></div>
+<div id="hazir-esyalar" class="catalog-products"></div></details></div>
 <section class="catalog-cart" aria-labelledby="cart-title"><h3 id="cart-title">Sepet</h3>
 <div id="bank-cart"></div><p id="bank-totals"></p>
 <button id="bank-transfer" class="primary" type="button" disabled>Sepeti belgeye aktar</button></section></div>
@@ -204,4 +208,4 @@
 <div class="imza-muayene"><span>Muayene Memuru</span><p class="tahakkuk">Yukarıda yazılı eşyanın tahakkuku tarafımdan yapılmıştır.</p></div>
 </div>
 </div></section>
-</section></main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../hesap/">Hesap</a><a href="../kart/">Araştırma</a><a href="../kemt/" aria-current="page">KEMT</a><a href="../avci/">Tarife</a><a href="../tasit/">Taşıt</a><a href="../yolcu/">Yolcu</a><a href="../sorf/">Sörf</a></nav></body></html>
+</section></main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../hesap/">Hesap</a><a href="../kart/">Araştırma</a><a href="../kemt/" aria-current="page">KEMT</a><a href="../avci/">Tarife</a><a href="../tasit/">Taşıt</a><a href="../yolcu/">Yolcu</a><a href="../sorf/">Sörf</a><a href="../oyunlar/">Oyunlar</a></nav></body></html>

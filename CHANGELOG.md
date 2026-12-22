@@ -1,5 +1,18 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: Oyunlar sekmesi
+
+- Yeni sayfa `oyunlar/`: GTİP Avcısı, “Hangisi, neden?”, GTİP Yapbozu, Fasıl Eşleştirme ve “Hangisinin vergisi çok?”.
+- Sorular 2026 cetvelinden, fasıl notlarından ve sitenin hesap motorundan gelir. “Hangisi, neden?” cevabı gerekçesi ve dayanağıyla gösterir.
+- En iyi sonuç yalnız tarayıcıda saklanır. Menüye ve ana sayfaya “Oyunlar” eklendi.
+
+## 22.12.2026: Ürün havuzunda 400 hazır eşya
+
+- KEMT’te “Kayıtlı ürünler” altında “Hazır eşya” listesi: yolcuda sık görülebilecek 400 eşya, GTİP önerisi ve tahmini kıymetiyle. Listenin kendi arama kutusu ve grup seçimi var.
+- Vergi saklanmaz; seçilen tarihe ve karttaki kıymete göre hesaplanır. Tahmini kıymet kartta, sepette ve aktarımda belirtilir.
+- 322 eşya doğrudan sepete eklenir. 78 eşyada oran seçimi kullanıcıya kalır; bunlar Vergi Masası’nda açılır, eksik vergi sıfır sayılmaz.
+- Eşya listeden silinebilir, “Silinenler”den geri getirilebilir.
+
 ## 22.12.2026: SAWMUA 3.0 · Vergi Masası ve 3D Control Desk
 
 - Yeni sayfa `hesap/`: genel vergi, alkol, sigara ve tütün, altın ve GK 235/3 tek ekranda. Vergiler ve gümrüklenmiş değer yazdıkça çıkar; KDV onay kutusu yok. Kalemler sekmede saklanır, düzenlenir, çoğaltılır, silineni geri alınır, PDF’e yazdırılır ve KEMT belgesine aktarılır.
