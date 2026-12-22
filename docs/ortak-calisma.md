@@ -797,4 +797,4 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: KEMT hesap penceresi ve tarayıcı testi. Birim kıymetten oluşan CIF, eksik vergi ve kullanıcı onayı birbirinden ayrılacak. Vergi motoru, tarife verisi ve diğer dallar değişmeyecek.
 - Uygulama: Yeni girdiyle otomatik doldurulan vergileri ilk önizlemeye ve kaydetme imzasına kat. Altı KEMT vergisi belirliyse onay öncesi CIF yanında yalnız ön hesap göster; eksikse adını yaz. Belgeye aktarımda mevcut vergi tamlığı onayı korunur.
 - Dosyalar: `kemt/{app.js,index.html}`, `e2e/kemt-{birim,akisi}.spec.js`, `docs/kullanici-istekleri.md`. Kontrol: 13 × 3.500 TL, eksik kültür kesintisi, onay ve belgeye aktarım. Açık: canlı yayın onayı.
-- PR: [KEMT birim kıymet hesabı](https://github.com/ridopasha21/Sawmua/pulls?q=is%3Apr+head%3Amavis%2Fkemt-birim-sonuc).
+- PR: [KEMT birim kıymet hesabı](https://github.com/ridopasha21/Sawmua/pull/142).
