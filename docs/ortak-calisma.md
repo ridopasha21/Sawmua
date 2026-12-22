@@ -783,3 +783,5 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Dosyalar: `kemt/{app.js,cart.js,index.html}`, `modules/{tax-bank.js,xlsx-mini.js}`, `tests/{cart,tax-bank}.test.js`, `e2e/kemt-excel-sepet.spec.js`. Açık: yayın onayı.
 - İkinci kullanıcı bildirimi: Belge/PDF kıymet grubunda “Birim kıymet (TL)” ile “CIF toplamı (TL)” ayrı sütunlar; çarpım yazısı artık CIF hücresine eklenmez. Bilinen birim tutar TL biçiminde (en fazla dört ondalık basamak), bilinmeyen tutar tire olarak yazılır. `kemt/birim.js`, `kemt/style.css` ve `e2e/kemt-birim.spec.js` de kapsamda.
 - Üçüncü kullanıcı bildirimi: 2026 cetvelinde doğrulanmış ve 2187/10701 listesinin kapsamı dışında kalan tam GTİP’te kültür kesintisi otomatik 0 TL. Liste kapsamındaki, teknik şartlı, tanımsız ve tarih dışı kodlar otomatik sıfır almaz. Elle girilen tutar/oran/matrah korunur. `modules/kultur-kesintisi.js` ortak eşleştirmeyi kullanır. Dayanak: [2187](https://www.resmigazete.gov.tr/eskiler/2020/03/20200304-15.pdf) ve [10701](https://www.resmigazete.gov.tr/eskiler/2025/12/20251219-10.pdf).
+
+- PR: [#140](https://github.com/ridopasha21/Sawmua/pull/140).
