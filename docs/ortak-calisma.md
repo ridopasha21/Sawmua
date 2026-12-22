@@ -837,3 +837,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Doğrulama: Resmî konsolide ZIP dosyası ve satırlar yeniden kontrol edildi. Chromium’da balık %35, çay 8.686 USD/ton ve menşe koşullu polietilen örnekleri ile Excel akışı geçti.
 - PR: [Sörf’te Ek Mali Yükümlülük](https://github.com/ridopasha21/Sawmua/pull/148).
+
+### 22.12.2026 · Maviş · Arşivden gelen altın takıyı taslak kaydetme
+
+- Kapsam: KEMT hesap penceresi ve KEMT tarayıcı testi. Farklı tarihli altın takıda eksik külçe düşümü KDV ön hesabını kesinleştirmez; kullanıcı girdileri taslak saklanırken vergi, PDF ve ürün havuzu korumaları devam eder. Hesap motoru ve kaynaklar değişmeyecek.
+
+- Ek kapsam: KEMT hesap sonucu ve varakasında uygulanmayan vergi satırları, ek vergi tablosu ve tür toplamlarında 0,00 yerine “-”. Girdi, vergi tamlığı ve toplam hesabı aynen korunur.
+
+- Dosyalar: `kemt/{app.js,index.html}`, `e2e/kemt-{sepet-tarih,toplam-imza}.spec.js`, `docs/kullanici-istekleri.md`. Gerçek Chromium PDF ile taslak yazdırma engeli ve kesin çıktı kontrol edildi.
+- PR: [Arşiv altın taslağı ve vergi gösterimi](https://github.com/ridopasha21/Sawmua/pull/149).
