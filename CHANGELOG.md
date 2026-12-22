@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: Her PR’da otomatik test
+
+- Birim ve tarayıcı testleri her PR’da ve `main`’e giren her değişiklikte GitHub Actions ile çalışır (`.github/workflows/testler.yml`). Tarayıcı testi kalırsa raporu 7 gün saklanır. Sitenin kendisi değişmedi.
+
 ## 22.12.2026: Ne sormalı, Gerekçe sayfası, Kararlarım, ikinci göz ve Ustalık haritası
 
 - Araştırma › Ne sormalı?: eşya adı veya pozisyon yazılınca, kod belli olmadan eşyaya sorulacak soru gelir. Yalnız vergiyi, belgeyi veya önlemi değiştiren ayrımlar sorulur. Soru cümlesi cetvelden güvenle çıkmıyorsa uydurulmaz, cetvelin kendi metni sorulur. Vergi kaydı olmayan kodlar birbirinin aynısı sayılmaz.

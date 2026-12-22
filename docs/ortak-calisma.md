@@ -921,6 +921,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - `scripts/import-btb.py --kontrol 2026-12-22 --yeni`: 11 yeni BTB (TR060000260028–29, TR160000260055–58, TR350000260083–88), çıkan yok; toplam 2.473. `kaynak-izleri.json` kontrol tarihi yenilendi. Birim testleri geçti. PR birleştirilmedi.
 
+### 22.12.2026 · Claude · Her PR’da otomatik test
+
+- `.github/workflows/testler.yml` her PR’da iki iş çalıştırır: “Birim testleri” ve “Tarayıcı testleri”. İkisi de geçmeden PR birleştirilmez; bu Maviş’in dalları için de geçerlidir.
+- Açık PR’larda testler, dala yeni bir değişiklik gönderilince başlar.
+- `CLAUDE.md`’deki birleştirme komutu artık testlerin bitmesini bekler. `kemt/` dosyaları ve uygulama değişmedi.
+
 ### 22.12.2026 · Claude · Ne sormalı, Gerekçe, Kararlarım, ikinci göz, Ustalık haritası
 
 - `kemt/` dokunuşu: `app.js` (yazdırmadan önce `ikinciGoz()`), `index.html` (`#ikinci-goz` kutusu, yalnız ekranda), `style.css`. Hesap, belge düzeni ve çıktı değişmedi. Aynı bulgu bir kez onaylanınca yeniden durdurmaz; belge değişip yeni bulgu çıkarsa yeniden sorar.
