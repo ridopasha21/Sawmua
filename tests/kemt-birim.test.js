@@ -80,3 +80,21 @@ test('havuz: külçe düşümlü altın kaydı saklanır, yedekten döner ve ayn
   const d2 = yeniDepo(); importBackup(exportBackup(depo), d2); assert.deepEqual(readBank(d2)[0].kulce, { milyem: '916', fiyat: '6150' });
   const d3 = yeniDepo(); importBackup(rowsToBackup(exportRows(depo)), d3); assert.deepEqual(readBank(d3)[0].kulce, { milyem: '916', fiyat: '6150' });
 });
+
+test('havuz: ayarı veya fiyatı olmayan eski ziynet aynı tarihte kesin KDV sayılmaz',async()=>{
+  const {makeCartItem}=await import('../modules/tax-bank.js');
+  const recipe={name:'Eski takı',gtip:'7113.19.00.00.11',date:'2026-12-21',unit:'gram',unitValue:'6.150,00',
+    rates:{gv:{rate:'2.5'},igv:{rate:'47.5'},otvTotal:{rate:'0'},kdv:{rate:'20'}}};
+  const old=makeCartItem(recipe,'3',recipe.date);
+  assert.equal(old.directValue,'18450.00');
+  assert.equal(old.cif,undefined);
+  assert.equal(old.kdv,undefined);
+  assert.equal(old._bankReview.kulceBekliyor,true);
+  const verified=makeCartItem({...recipe,valueBasis:'CIF'},'3',recipe.date);
+  assert.equal(verified.cif,'18450.00');
+  assert.equal(verified.value,undefined);
+  const newDate=makeCartItem({...recipe,valueBasis:'CIF',kulce:{milyem:'916',fiyat:'6000'}},'3','2026-12-22');
+  assert.equal(newDate.cif,undefined);
+  assert.equal(newDate.kdv,undefined);
+  assert.equal(newDate._savedCalc,undefined);
+});

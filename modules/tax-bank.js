@@ -1,6 +1,7 @@
 import { cents, asTl } from '../kemt/model.js';
 import { calculateItem } from '../kemt/calculate.js';
 import { normalizeTariff, validDate } from '../hesaplama.js';
+import { kulceDusumluKdv } from './ithalat-otv-kdv.js?v=kulce-kdv';
 import { decimal, divideBy, fixed, mul } from './decimal.js';
 import { birimCarpimi } from '../kemt/birim.js?v=sepet-tarih';
 
@@ -202,17 +203,20 @@ export function removeRecipe(id,storage=localStorage) {
   storage.setItem(KEY,JSON.stringify(readBank(storage).filter(r=>r.id!==id)));
 }
 // Farklı tarihli arşiv yalnız kalem şablonudur; kayıtlı vergi/külçe/özel ÖTV aktarılmaz.
+export const arsivKulceEksik=(recipe,date)=>(!recipe?.kulce||recipe.date!==date)&&Boolean(kulceDusumluKdv(recipe?.gtip,date));
 export function makeCartItem(recipe, quantity, date) {
   if(!recipe)throw new Error('Kayıtlı ürünü seçin.');
   if(!validDate(date)||!validDate(recipe.date))throw new Error('Geçerli bir vergiye esas tarih seçin.');
-  if(recipe.date===date)return makeItem(recipe,quantity,date);
+  const sameDate=recipe.date===date, eksikKulce=arsivKulceEksik(recipe,date);
+  if(sameDate&&!eksikKulce)return makeItem(recipe,quantity,date);
   const birimli=birimliMi(recipe), qty=birimli?ondalikMiktar(quantity):count(quantity);
   const value=cents(recipe.unitValue);
   if(value===null||value<=0n)throw new Error('Kayıtlı birim kıymet geçersiz.');
   const amount=birimli?birimCarpimi(qty,plainTl(value)):plainTl(value*qty);
   if(amount===null)throw new Error('Kayıtlı kıymet miktara göre hesaplanamadı.');
   return {description:recipe.name,gtip:normalizeTariff(recipe.gtip),quantity:String(qty),unit:recipe.unit||'adet',
-    directValue:amount,_bankReview:{date,archivedDate:recipe.date}};
+    ...(sameDate&&recipe.valueBasis==='CIF'?{cif:amount}:{directValue:amount}),
+    _bankReview:{date,archivedDate:recipe.date,...(eksikKulce?{kulceBekliyor:true}:{})}};
 }
 export function makeItem(recipe, quantity, date) {
   if(!recipe)throw new Error('Kayıtlı ürünü seçin.');
@@ -228,7 +232,7 @@ export function makeItem(recipe, quantity, date) {
     return [key,{rate}];
   }));
   const birimPlain=(value/100n)+'.'+String(value%100n).padStart(2,'0');
-  const request={...(birimli?{cif:birimCarpimi(qty,birimPlain),unitValue:recipe.unitValue,...(recipe.kulce?{taxDate:date,kulceGram:String(qty),kulceMilyem:recipe.kulce.milyem,kulceFiyat:recipe.kulce.fiyat}:{})}:cifKaydi(recipe)?{cif:plainTl(value*qty),unitValue:recipe.unitValue}:{directValue:plainTl(value*qty)}),standardImport:true,complete:true,taxes,
+  const request={taxDate:date,...(birimli?{cif:birimCarpimi(qty,birimPlain),unitValue:recipe.unitValue,...(recipe.kulce?{kulceGram:String(qty),kulceMilyem:recipe.kulce.milyem,kulceFiyat:recipe.kulce.fiyat}:{})}:cifKaydi(recipe)?{cif:plainTl(value*qty),unitValue:recipe.unitValue}:{directValue:plainTl(value*qty)}),standardImport:true,complete:true,taxes,
     ...(recipe.otv?{taxDate:date,...ozelOtvIstegi(recipe.otv,qty)}:{})};
   const result=calculateItem(row,request,'İthalat');
   return {...row,...result.fields,_savedCalc:request,_calcDirection:'İthalat',_bankDate:date};
