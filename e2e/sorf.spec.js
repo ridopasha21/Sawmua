@@ -244,7 +244,7 @@ test('Sörf: 85.23 ara başlıkları mobilde ayrı, iç içe ve filtreye duyarl�
   await expect(manyetik.locator('+ .sorf-satir .sorf-kod')).toHaveText('8523.21.00.00.00');
   await expect(page.getByRole('heading', { name: 'Manyetik bantlar; manyetik diskler', level: 3 })).toBeVisible();
   await page.locator('#ara').fill('852329150029');
-  await expect(page.locator('.sorf-satir .sorf-kod')).toHaveText('8523.29.15.00.29');
+  await expect(page.locator('.sorf-satir .sorf-kod')).toHaveText(['8523.29.15.00.29']);
   await expect(basliklar).toHaveText(['Manyetik mesnetler', 'Manyetik bantlar; manyetik diskler', 'Kayıt yapılmamış olanlar']);
   await expect(optik).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
