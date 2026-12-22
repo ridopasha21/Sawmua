@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: Ana sayfada maskot
+
+- “Nasıl kullanılır?” bölümüne, elinde büyüteç tutan bir gümrük etiketi geldi. Adıma göre bakar, inceler ve sonunda onay damgası basar. Cihazda “hareketi azalt” açıksa kıpırdamaz.
+- Maskot sawmua için sıfırdan çizildi; hazır görsel, kurum arması veya bilinen bir karakter kullanılmadı.
+
 ## 22.12.2026: Ana sayfa yenilendi
 
 - Gümrük Gündemi ve Uygulama Güncellemeleri ana sayfadan kaldırıldı. Mevzuat değişiklikleri Mevzuat sayfasındaki “Değişiklik kaydı”nda durur.

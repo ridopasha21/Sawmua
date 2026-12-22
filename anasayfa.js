@@ -8,7 +8,7 @@ let oynuyor = !azHareket.matches, gorunur = false, zaman = 0;
 
 const sahne = () => kok.querySelector('.anlatim-sahne:not([hidden])');
 function goster(adim) {
-  const s = sahne(); s.dataset.adim = adim;
+  const s = sahne(); s.dataset.adim = adim; kok.dataset.adim = adim;   // maskot da adıma uyar
   s.querySelectorAll('[data-git]').forEach(b => Number(b.dataset.git) === adim ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
 }
 function bastan() {

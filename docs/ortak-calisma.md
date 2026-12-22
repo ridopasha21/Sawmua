@@ -960,3 +960,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 22.12.2026 · Claude · Ana sayfa: gündem yerine hareketli kullanım anlatımı
 
 - `gundem/`, `data/gundem.js`, testleri ve `docs/ana-sayfa-devir.md` kaldırıldı; stil `anasayfa.css`, hareket `anasayfa.js` içinde. `data/mevzuat.js` ve Mevzuat sayfası değişmedi.
+
+### 22.12.2026 · Claude · Ana sayfa maskotu
+
+- Çizim `index.html` içinde (`svg.maskot`), duruş ve hareket `anasayfa.css` sonunda; adımı `anasayfa.js` `#nasil[data-adim]` ile verir. Dış dosya ya da hazır görsel yok.
+- Maskot KEMT çıktısına ve başka belgeye konmaz. `kemt/` dosyaları değişmedi.

@@ -42,3 +42,14 @@ test('Dar telefonda geniş yazı tipiyle de örnek ekranlar taşmaz', async ({ p
   }
   expect(await page.locator('#workspace').evaluate(el => el.scrollWidth <= el.clientWidth)).toBeTruthy();
 });
+
+test('Maskot adıma göre duruş değiştirir, ekran okuyucuya okunmaz', async ({ page }) => {
+  await page.goto('/');
+  const maskot = page.locator('.maskot'), kol = maskot.locator('.m-kol'), damga = maskot.locator('.m-damga');
+  await expect(maskot).toHaveAttribute('aria-hidden', 'true');
+  await page.locator('#sahne-hesap [data-git="3"]').click();
+  await expect(kol).toHaveCSS('rotate', '-106deg');
+  await expect(damga).toHaveCSS('opacity', '0');
+  await page.locator('#sahne-hesap [data-git="4"]').click();
+  await expect(damga).toHaveCSS('opacity', '1');
+});
