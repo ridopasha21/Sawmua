@@ -221,3 +221,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Hazır eşya havuzu (22.12.2026):** Yolcuda karşılaşılabilecek 400 eşya, GTİP ve kıymetiyle havuzda hazır dursun; yanlış olan silinebilsin, liste içinde arama olsun. Uygulama: liste önce proje sahibine gösterildi ve onaylandı. Kıymetler tahmini olarak etiketlenir, vergiler seçilen tarihe göre hesaplanır, eksik vergi sıfır sayılmaz.
 
 - **Oyunlar sekmesi (22.12.2026):** Sitede oyunlar için ayrı bir sekme olsun. Uygulama: tarife ve vergi bilgisini çalıştıran beş kısa oyun; sorular yalnız sitenin doğrulanmış verisinden kurulur, tartışmalı sınıflandırmada gerekçe ve dayanak gösterilir.
+
+- **Alışılmışın dışında beş yardımcı (22.12.2026):** Claude’un önerdiği beş fikrin hepsi istendi: kod belli olmadan vergiyi değiştiren soruyu gösterme, itiraza dayanıklı gerekçe sayfası, geçmiş kararları hatırlama, imzadan önce tuhaflık arama ve zayıf fasıllardan soru. Uygulama: ilk üçü Araştırma’da ayrı bölümler, dördüncüsü KEMT ekranında, beşincisi Oyunlar’da; menüye sayfa eklenmedi.

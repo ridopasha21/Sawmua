@@ -267,3 +267,37 @@
   .kisayol-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .kisayol-liste a{min-height:44px;line-height:1.25;overflow-wrap:anywhere}
 }
+/* Ne sormalı?, Kararlarım, Gerekçe sayfası */
+.oneri-soru{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px}
+.kart-oneriler .oneri-soru button{width:auto;min-height:40px;display:inline-flex;align-items:center;padding:4px 14px;border:1px solid var(--line);background:var(--sub);font-weight:650}
+.soru-poz{line-height:1.45;overflow-wrap:anywhere}.soru-aday button{min-height:44px}.soru-aday button[aria-pressed=true]{border-color:var(--gold-fill);box-shadow:inset 0 0 0 1px var(--gold-fill)}
+.soru-yol{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
+.soru-yol button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:9px 10px;border-left:3px solid var(--gold-fill);background:var(--sub);border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.4;overflow-wrap:anywhere}
+.soru-yol button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.kart .soru-cumle{font-size:1.25rem;line-height:1.3;margin:14px 0 8px}.soru-cumle:focus{outline:none}
+.soru-secenek{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:10px 0}
+.soru-secenek button{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;gap:4px;padding:12px 14px;min-height:56px;text-align:left;font-weight:400;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.soru-secenek button span,.soru-secenek button small{color:var(--muted);font-size:.86rem}
+.soru-vergi{font-weight:650}.soru-kodlar,.soru-belge{padding-left:1.1rem;line-height:1.5}.soru-kodlar li,.soru-belge li{margin:6px 0;overflow-wrap:anywhere}.soru-kodlar a{color:var(--fg)}
+.karar-not{margin:10px 0;padding:9px 12px;border-left:3px solid var(--gold-fill);background:var(--sub);border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+.karar-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px);gap:10px;align-items:end;margin:10px 0}.karar-form .genis{grid-column:1/-1}
+.karar-form label,.gerekce-bolum .g-grup>label:not(.g-kutu){display:grid;gap:4px;font-weight:600;color:var(--muted);font-size:.9rem;min-width:0}
+.karar-form textarea,.gerekce-bolum textarea,.gerekce-bolum .g-grup>label input{width:100%;box-sizing:border-box;color:var(--fg);font-weight:400}
+.karar-form button{justify-self:start}
+#karar-liste p{margin:4px 0;white-space:pre-line;overflow-wrap:anywhere}#karar-liste button{margin-top:6px}
+.karar-uyari{padding:10px 12px;border-left:3px solid var(--warning);background:var(--warning-bg);border-radius:0 8px 8px 0}.karar-uyari ul{margin:6px 0 10px;padding-left:1.1rem}
+.g-grup{margin:16px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.kart .g-grup h3{margin:0;font-size:1rem}.g-grup>p{margin:0}
+.g-liste{display:grid;gap:6px;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px}
+.g-kutu{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:7px 4px;font-size:.9rem;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}.g-kutu input{width:18px;height:18px;min-height:0;margin:2px 0 0;padding:0}
+.g-eksik{padding:9px 12px;border-left:3px solid var(--warning);background:var(--warning-bg);margin:10px 0}
+.g-kagit{border:1px solid var(--line);border-radius:10px;padding:18px;margin:12px 0;background:var(--panel);overflow-wrap:anywhere}
+.g-kagit h3{margin:0 0 6px}.g-kagit h4{margin:14px 0 4px}.g-kagit p{margin:4px 0;line-height:1.5;white-space:pre-line}
+#gerekce-cikti{display:none}
+@media(max-width:640px){.karar-form{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  body.gerekce-baski>:not(#gerekce-cikti){display:none!important}
+  body.gerekce-baski #gerekce-cikti{display:block;font-size:11pt;line-height:1.4;color:#000;overflow-wrap:anywhere}
+  #gerekce-cikti h3{font-size:14pt;margin:0 0 4pt}#gerekce-cikti h4{font-size:11.5pt;margin:10pt 0 2pt;break-after:avoid}#gerekce-cikti p{margin:2pt 0;white-space:pre-line}
+}
+.kart-oneriler .oneri-soru{position:sticky;bottom:-6px;z-index:1;background:var(--panel);border-top:1px solid var(--line)}
+#soru .buttons,#gerekce .buttons,.karar-uyari .buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}

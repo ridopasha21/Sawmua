@@ -926,3 +926,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `.github/workflows/testler.yml` her PR’da iki iş çalıştırır: “Birim testleri” ve “Tarayıcı testleri”. İkisi de geçmeden PR birleştirilmez; bu Maviş’in dalları için de geçerlidir.
 - Açık PR’larda testler, dala yeni bir değişiklik gönderilince başlar.
 - `CLAUDE.md`’deki birleştirme komutu artık testlerin bitmesini bekler. `kemt/` dosyaları ve uygulama değişmedi.
+
+### 22.12.2026 · Claude · Ne sormalı, Gerekçe, Kararlarım, ikinci göz, Ustalık haritası
+
+- `kemt/` dokunuşu: `app.js` (yazdırmadan önce `ikinciGoz()`), `index.html` (`#ikinci-goz` kutusu, yalnız ekranda), `style.css`. Hesap, belge düzeni ve çıktı değişmedi. Aynı bulgu bir kez onaylanınca yeniden durdurmaz; belge değişip yeni bulgu çıkarsa yeniden sorar.
+- Yeni modüller: `modules/{ayirt-edici,gerekce,kararlar,ikinci-goz,ustalik}.js`; arayüz `kart/{soru,gerekce,kararlar}.js` ve `oyunlar/app.js`.
+- Tarayıcı kayıtları: `sawmua-kararlar-v1` (en çok 500), `sawmua-ustalik-v1` (fasıl başına son 10 cevap). KEMT yedeğine girmez.
+- Hazır eşya kıymetleri tahmindir; ikinci göz yalnız adı birebir aynı eşyada ve en az 8 kat farkta sorar.
+- Testler: `tests/{ayirt-edici,gerekce,kararlar,ikinci-goz,ustalik}.test.js`, `e2e/ne-sormali.spec.js`.

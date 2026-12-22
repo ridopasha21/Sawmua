@@ -15,6 +15,9 @@ import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 import { BELGELER } from '../data/mevzuat.js';
 import { atifAcici, atifliMetin, atifVarMi, metinAnahtari } from '../modules/madde-metni.js';
 import { REHBERLER } from '../data/rehberler.js';
+import { soruKur } from './soru.js';
+import { kararKur } from './kararlar.js';
+import { gerekceKur_ } from './gerekce.js';
 import { ara as mevzuatAra, parca } from '../modules/mevzuat-search.js';
 
 const $ = id => document.getElementById(id);
@@ -139,6 +142,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   vergiOnlemCiz($('onlemler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'denetim', 'izin', 'ihtisas', 'kullanilmis'], bolumler: [['onlem', 'Ticaret politikası önlemleri']], sira: ['damping', 'korunma', 'kota'] });
   saptirmaHazirla(d, tarih);
   btbHazirla(d, tarih);
+  soru.kod(d); karar.kod(d); gerekce.kod(d, tarih);
 
   $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
   $('birim').textContent = k.birim ? 'İstatistik ölçü birimi: ' + k.birim : '';
@@ -460,6 +464,13 @@ async function btbCiz() {
   }
 }
 
+// ---------- Ne sormalı, Kararlarım, Gerekçe sayfası ----------
+const kodaGit = kod => { kartGoster(kod); window.scrollTo({ top: 0 }); };
+const satirBul = async kod => (await cetvel()).find(r => r[0] === kod) ?? null;
+const soru = soruKur($('soru'), { agacYukle, kodaGit, tarih: () => $('tarih').value || bugun });
+const karar = kararKur({ kodaGit, satirBul, bugun });
+const gerekce = gerekceKur_($('gerekce-kap'), $('gerekce'), { agacYukle, fasilYukle, genelYukle, satirBul, kararDegisti: () => karar.yenile() });
+
 async function saptirmaCiz() {
   const is = saptirmaIcin; if (!is) return;
   const host = $('saptirma'); host.dataset.kod = is.d + is.tarih + is.mense;
@@ -580,8 +591,16 @@ async function ara() {
       li.append(a); parcalar.push(li);
     }
   }
+  if (!kodla) parcalar.push(...karar.oneriler(q, kod => { ol.hidden = true; kartGoster(kod); }));
   if (!kodla) parcalar.push(grupBasligi('GTİP', gtipSatirlari.length));
   parcalar.push(...(gtipSatirlari.length ? gtipSatirlari : [el('li', kodla ? 'Bu önekle kod yok. Daha kısa bir kod dene.' : 'Cetvel tanımlarında eşleşme yok.', 'muted')]));
+  // Kod kesin değilse soru: sonuçların pozisyonları (en çok üç) “Ne sormalı?” bölümünde açılır.
+  const pozlar = kodla ? (onek.length >= 4 && onek.length < 12 && sonuc.length ? [onek.slice(0, 4)] : []) : [...new Set(sonuc.map(s => s.gtip.slice(0, 4)))].slice(0, 3);
+  if (pozlar.length) {
+    const li = el('li', '', 'oneri-soru'); li.append(el('span', 'Ne sormalı?', 'oneri-tur'));
+    for (const p of pozlar) { const b = el('button', p.slice(0, 2) + '.' + p.slice(2), 'num'); b.type = 'button'; b.setAttribute('aria-label', 'Ne sormalı: ' + p.slice(0, 2) + '.' + p.slice(2)); b.addEventListener('click', () => { ol.hidden = true; soru.ac(p, pozlar, kodla ? '' : q); bolumeGit('#soru-bolum'); }); li.append(b); }
+    parcalar.push(li);
+  }
   if (!kodla) parcalar.push(grupBasligi('Mevzuat ve rehberler', mevzuat.length), ...(mevzuat.length ? mevzuat.map(h => mevzuatSatiri(h, q)) : [el('li', 'Mevzuatta eşleşme yok.', 'muted')]));
   ol.replaceChildren(...parcalar);
   ol.hidden = false;
@@ -593,7 +612,7 @@ $('arama').addEventListener('submit', e => {
   const d = $('q').value.replace(/\D/g, '');
   if (d.length === 12) { $('oneriler').hidden = true; kartGoster(d); } else ara();
 });
-$('tarih').addEventListener('change', () => { if (aktif) kartGoster(aktif); });
+$('tarih').addEventListener('change', () => { if (aktif) kartGoster(aktif); soru.yenile(); });
 $('kopyala').addEventListener('click', async () => {
   const b = $('kopyala');
   try { await navigator.clipboard.writeText(noktali(aktif)); b.textContent = 'Kopyalandı'; } catch { b.textContent = 'Kopyalanamadı; kodu elle seç'; }
