@@ -3,7 +3,7 @@
 
 Kaynaklar:
 - Giren kodlar: scripts/veri/tgtc-11507/yeni-kodlar.tsv (kod kümesi 3350 sayılı Kararın 27.08.2026 konsolide listeleriyle
-  birebir; tire ve tanım Karar görüntüsünden). 846229000000, 2026 TGTC paketinin içeri alınmasında düşmüş satırdır.
+  birebir; tire ve tanım Karar görüntüsünden).
 - Çıkan kodlar: cetvelde olup 3350 konsolide listesinde olmayan ve yeni kodlarla aynı 8 haneli alt pozisyonda kalan kodlar.
 
 İşlenenler: data/tgtc/N.json, data/tarife/agac/NN.json, data/tarife/fasil/NN.json (birimler), data/tgtc-degisiklik.js.

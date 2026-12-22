@@ -1,6 +1,7 @@
 // GTİP araştırması ve GTİP kartı için tam liste: dört vergi dışındaki mali yükümlülükler ve ticaret politikası önlemleri.
 // Her satırın durumu açıkça yazılır: kayıt var, kayıt yok ya da bu sitede henüz işlenmedi (resmî listeye bağlantıyla).
 // KEMT bu modülü kullanmaz; KEMT'in vergi düzeni ayrıdır.
+import { SON_DONEM } from './donem.js';
 import { gtipTaxes } from './gtip-tax.js';
 import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
 import { atifliMetin } from './madde-metni.js';
@@ -11,6 +12,7 @@ import { kontenjanYukle, kontenjanSatiri } from './kontenjan.js';
 import { ugdYukle, ugdSatiri } from './urun-guvenligi.js';
 import { kullanilmisYukle, kullanilmisSatiri } from './kullanilmis.js';
 import { izinYukle, izinSatiri } from './ithalat-izin.js';
+import { donemeGore } from './liste-donemi.js';
 import { btbIndexYukle, btbKod, btbSatiri } from './btb.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
 import { gozetimSatirlari } from './gozetim-gorunum.js';
@@ -103,18 +105,18 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
   const kosMetin = u => u.map(x => x.liste + ' satır ' + x.satir + (x.oran != null ? ', GV %' + String(x.oran).replace('.', ',') : '') + ': ' + x.tanim.slice(0, 160)).join(' · ');
   satirlar.push(
     { bolum: 'onlem', id: 'askiya', ad: 'Askıya alma (V sayılı liste)',
-      ...(kos === null ? { durum: 'bilgi', metin: 'Liste yüklenemedi.' } : askiya.length ? { durum: 'var', metin: kosMetin(askiya) + ' · Eşya tanımına bağlıdır; uyuyorsa indirimli GV uygulanır.' } : { durum: 'yok', metin: 'Bu GTİP için askıya alma satırı yok.' }) },
+      ...donemeGore(kos === null ? { durum: 'bilgi', metin: 'Liste yüklenemedi.' } : askiya.length ? { durum: 'var', metin: kosMetin(askiya) + ' · Eşya tanımına bağlıdır; uyuyorsa indirimli GV uygulanır.' } : { durum: 'yok', metin: 'Bu GTİP için askıya alma satırı yok.' }, kosullu, tarih) },
     { bolum: 'onlem', id: 'nihai', ad: 'Nihai kullanım (VI ve VII sayılı listeler)',
-      ...(kos === null ? { durum: 'bilgi', metin: 'Liste yüklenemedi.' } : nihai.length ? { durum: 'var', metin: kosMetin(nihai) + ' · Nihai kullanım koşuluna bağlıdır.' } : { durum: 'yok', metin: 'Bu GTİP için nihai kullanım satırı yok.' }) },
+      ...donemeGore(kos === null ? { durum: 'bilgi', metin: 'Liste yüklenemedi.' } : nihai.length ? { durum: 'var', metin: kosMetin(nihai) + ' · Nihai kullanım koşuluna bağlıdır.' } : { durum: 'yok', metin: 'Bu GTİP için nihai kullanım satırı yok.' }, kosullu, tarih) },
     { bolum: 'onlem', id: 'damping', ad: 'Damping ve telafi edici vergi',
       ...(tpsa ? dampingSatiri(tpsa, d, tarih, ulke) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.damping }) },
     { bolum: 'onlem', id: 'korunma', ad: 'Korunma önlemi (ek gümrük vergisi)',
       ...(tpsa ? korunmaSatiri(tpsa, d, tarih, ulke) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.korunma }) },
     { bolum: 'onlem', id: 'ihtisas', ad: 'İhtisas gümrüğü', ...ihtisasSatiri(d, ihtisas) },
-    { bolum: 'onlem', id: 'denetim', ad: 'Ürün güvenliği ve denetimi', ...(ugd === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.denetim } : ugdSatiri(ugd, d)) },
+    { bolum: 'onlem', id: 'denetim', ad: 'Ürün güvenliği ve denetimi', ...(ugd === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.denetim } : donemeGore(ugdSatiri(ugd, d), ugd, tarih)) },
     { bolum: 'onlem', id: 'kota', ad: 'Tarife kontenjanı ve kota', ...(kontenjan === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kota } : kontenjanSatiri(kontenjan, d, ulke, tarih)) },
-    { bolum: 'onlem', id: 'izin', ad: 'İthalatı izne tabi eşya', ...(izin === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.izin } : izinSatiri(izin, d)) },
-    { bolum: 'onlem', id: 'kullanilmis', ad: 'Kullanılmış veya yenileştirilmiş eşya', ...(kullanilmis === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kullanilmis } : kullanilmisSatiri(kullanilmis, d)) },
+    { bolum: 'onlem', id: 'izin', ad: 'İthalatı izne tabi eşya', ...(izin === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.izin } : donemeGore(izinSatiri(izin, d), izin, tarih)) },
+    { bolum: 'onlem', id: 'kullanilmis', ad: 'Kullanılmış veya yenileştirilmiş eşya', ...(kullanilmis === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kullanilmis } : donemeGore(kullanilmisSatiri(kullanilmis, d), kullanilmis, tarih)) },
     ...(btb === undefined ? [] : [{ bolum: 'onlem', id: 'btb', ad: 'Bağlayıcı Tarife Bilgisi', ...btbSatiri(btb, d, tarih, btbKayitlari) }]),
   );
   return satirlar;
@@ -136,7 +138,7 @@ function trtSatiri(d) {
   if (!s.length) {
     const o = trtOlasi(d);
     if (o.length) return { ...ortak, durum: 'bilgi', metin: 'Listede bu alt pozisyondan ' + o.map(x => x.kod + ' (' + x.cihaz + ' ' + oran(x.oran) + ')').join(', ') +
-      ' var; bu kod 2026 cetvelinde yok. Eşya o cihazsa satır uygulanabilir; yeni koda karşılığını kontrol et.' };
+      ' var; bu kod ' + SON_DONEM.yil + ' cetvelinde yok. Eşya o cihazsa satır uygulanabilir; yeni koda karşılığını kontrol et.' };
     return { ...ortak, durum: 'yok', metin: 'Bandrole tabi cihaz listesinde bu GTİP yok. Listede adı geçmeyen ve yayın alabilen diğer cihazlarda oran %0.' };
   }
   return { ...ortak, durum: 'var',
@@ -156,7 +158,7 @@ function satirCiz(s) {
   const li = el('li', '', 'onlem-satir onlem-' + s.durum);
   const bas = el('p', '', 'onlem-bas');
   // Ödeme şekline bağlı oran (KKDF) durum yerine oranıyla gösterilir.
-  bas.append(el('strong', s.ad), el('span', s.oran ? '%' + s.oran.replace('.', ',') + ' · vadeli ithalatta' : DURUMLAR[s.durum], 'onlem-durum'));
+  bas.append(el('strong', s.ad), el('span', s.donemDisi ? 'Kontrol et' : s.oran ? '%' + s.oran.replace('.', ',') + ' · vadeli ithalatta' : DURUMLAR[s.durum], 'onlem-durum'));
   const m = el('p', '', 'onlem-metin'); m.append(atifliMetin(s.metin)); li.append(bas, m);
   if (s.liste?.length) { const ul = el('ul', '', 'onlem-alt'); for (const x of s.liste) ul.append(el('li', x)); li.append(ul); }
   if (s.kaynak?.url) {

@@ -1,4 +1,5 @@
 // Gözetim sonuçlarını çizer: GTİP kartında ayrıntılı, GTİP araştırmasında kısa.
+import { SON_DONEM } from './donem.js';
 import { gozetimBul, esikMetni, kuralCumlesi, esikKarsilastir, kiymetOku, yururlukDurumu, eskiMi, kaynakSatiri, tebligAdi, sayiTr, TURLER, BIRIMLER, trTarih } from './gozetim.js';
 
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -99,7 +100,7 @@ function olasiListe(olasi, acik) {
     ul.append(li);
   }
   if (olasi.length > 12) ul.append(el('li', '… ve ' + (olasi.length - 12) + ' satır daha.', 'muted'));
-  d.append(ul, el('p', 'Bu kodlar 2026 cetvelinde yok. Eşyanın yeni koduna karşılık gelip gelmediği tahmin edilmez; tebliği ve korelasyon tablosunu kontrol et.', 'muted'));
+  d.append(ul, el('p', 'Bu kodlar ' + SON_DONEM.yil + ' cetvelinde yok. Eşyanın yeni koduna karşılık gelip gelmediği tahmin edilmez; tebliği ve korelasyon tablosunu kontrol et.', 'muted'));
   return d;
 }
 
@@ -108,7 +109,7 @@ export function gozetimCiz(kap, veri, gtip, { tarih = '', karsilastir = true } =
   const sonuc = gozetimBul(veri, gtip);
   kap.replaceChildren();
   if (!sonuc.kesin.length) kap.append(el('p', sonuc.olasi.length
-    ? 'Bu GTİP için doğrudan kayıt yok; ancak aynı alt pozisyonda kodu 2026 cetvelinde bulunmayan gözetim satırları var.'
+    ? 'Bu GTİP için doğrudan kayıt yok; ancak aynı alt pozisyonda kodu ' + SON_DONEM.yil + ' cetvelinde bulunmayan gözetim satırları var.'
     : 'Yürürlükteki gözetim tebliğlerinde bu GTİP için kayıt yok.', 'gozetim-yok'));
   for (const g of grupla(sonuc.kesin)) kap.append(tebligBlok(g, { tarih, karsilastir }));
   if (sonuc.olasi.length) kap.append(olasiListe(sonuc.olasi, !sonuc.kesin.length));

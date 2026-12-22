@@ -10,6 +10,7 @@ import { requiresSpecialExcise } from './ithalat-otv-kdv.js';
 import { gtipTaxes } from './gtip-tax.js';
 import { ihtisasBul } from './ihtisas.js';
 import { ugdOzeti } from './urun-guvenligi.js';
+import { donemDisi } from './liste-donemi.js';
 import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
 export { ihtisasBul, ihtisasYukle } from './ihtisas.js';
 
@@ -40,12 +41,12 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
     emy: gv?.emy && Number(gv.emy) > 0 ? Number(gv.emy) : 0,
     emyDipnot: emyDipnotlari(gv?.footnotes ?? tabloOrani('GV', d, tarih)?.footnotes).diger.map(n => n.metin),
     trt: trtBandrolSatirlari(d).length > 0,
-    ozelOtv: requiresSpecialExcise(d),
+    ozelOtv: requiresSpecialExcise(d, tarih),
     gozetim: gz && gz.map(k => esikMetni(k) || 'gözetim belgesi / kayıt'),
     damping: dmp && [...new Set(dmp.map(r => r.ulke + ' ' + r.oran))],
     korunma: krn && krn.map(r => r.madde + ': ' + korunmaDonemi(r, tarih).miktar),
     ihtisas: veri.ihtisas ? ihtisasBul(veri.ihtisas, d).map(k => k.ad + (k.kosul ? ' (' + k.kosul + ')' : '')) : null,
-    ugd: veri.ugd ? ugdOzeti(veri.ugd, d) : null,
+    ugd: veri.ugd && !donemDisi(veri.ugd, tarih) ? ugdOzeti(veri.ugd, d) : null,
   };
 }
 
