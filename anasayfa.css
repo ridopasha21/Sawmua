@@ -33,8 +33,9 @@
 .anlatim-ac{grid-column:1;justify-self:start;min-height:44px}.anlatim-not{font-size:.88rem;border-top:1px solid var(--line);padding-top:12px}
 .ekran{grid-column:2;grid-row:1/3;display:grid;align-content:start;gap:12px;min-height:340px;padding:18px;border-radius:16px;background:var(--konsol);color:var(--konsol-fg);box-shadow:inset 0 1px 0 #ffffff38,0 3px 0 #061012,0 26px 40px -28px #0a1c20cc;overflow:hidden;font-variant-numeric:tabular-nums}
 .ekran small{color:var(--konsol-muted);font-size:.78rem}
-.e-alanlar{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
-.e-alan{display:grid;gap:3px;padding:9px 12px;border-radius:10px;background:var(--konsol-alan);border:1px solid #ffffff33}
+.ekran>*{min-width:0}
+.e-alanlar{display:flex;flex-wrap:wrap;gap:10px}
+.e-alan{flex:1 1 auto;display:grid;gap:3px;padding:9px 12px;border-radius:10px;background:var(--konsol-alan);border:1px solid #ffffff33}
 .e-alan span{font-size:1.02rem;font-weight:650;white-space:nowrap}
 .e-vergiler{display:grid;gap:9px}
 .e-vergi{position:relative;display:grid;grid-template-columns:44px 52px 1fr;align-items:baseline;padding-bottom:9px}.e-vergi b{text-align:right}
@@ -70,3 +71,5 @@
 .anlatim-adimlar:has([aria-current]) :is(strong,span){position:absolute;left:0;right:0;visibility:hidden}
 .anlatim-adimlar:has([aria-current]) strong{top:52px}.anlatim-adimlar:has([aria-current]) span{top:75px}
 .anlatim-adimlar [aria-current] :is(strong,span){visibility:visible}}
+.home-section .tool-card h3{min-width:0;overflow-wrap:anywhere}
+@media(max-width:350px){.home-section .tool-deck{grid-template-columns:minmax(0,1fr)}}

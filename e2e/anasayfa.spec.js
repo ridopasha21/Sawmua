@@ -26,3 +26,19 @@ test('Hareketi azalt açıkken anlatım oynamaz ve bütün adımlar görünür',
   await expect(page.locator('#sahne-hesap')).toHaveAttribute('data-adim', '4');
   await expect(page.locator('#sahne-hesap .e-sonuc')).toHaveCSS('opacity', '1');
 });
+
+test('Dar telefonda geniş yazı tipiyle de örnek ekranlar taşmaz', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/');
+  // Yazı tipi cihazdan cihaza değişir; harf aralığı geniş bir yazı tipini taklit eder.
+  await page.addStyleTag({ content: '*{letter-spacing:1px!important}' });
+  for (const ad of ['hesap', 'kart', 'kemt']) {
+    await page.locator(`#sekme-${ad}`).click();
+    const tasan = await page.locator('.anlatim-sahne:visible .ekran').evaluate(ekran => {
+      const sinir = ekran.getBoundingClientRect().right + .5;
+      return [...ekran.querySelectorAll('*')].filter(el => el.getBoundingClientRect().right > sinir).map(el => el.className || el.tagName);
+    });
+    expect(tasan, ad).toEqual([]);
+  }
+  expect(await page.locator('#workspace').evaluate(el => el.scrollWidth <= el.clientWidth)).toBeTruthy();
+});
