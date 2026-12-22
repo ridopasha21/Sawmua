@@ -973,3 +973,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi dört maskotun yerine göre kullanılmasını istedi: etiket (vergi), arama köpeği (araştırma), kaşe (KEMT anlatımı), konteyner (Oyunlar).
 - Çizimler `index.html` ve `oyunlar/index.html` içinde (`svg.maskot`), ortak stil ve hareket `maskot.css`. İşi `#nasil[data-is]`, adımı `#nasil[data-adim]` belirler (`anasayfa.js`).
 - Maskot çalışma ekranlarına, KEMT çıktısına ve başka belgeye konmaz. `kemt/` dosyaları değişmedi.
+
+### 23.12.2026 · Claude · Oyunlarda soru havuzu ve yeni yapboz
+
+- Sorular `data/oyun-ayrim.js` içinde. `alinti`, gösterilen dayanağın cetvel metninden birebir parçadır; `tests/oyunlar.test.js` fasıl ve bölüm notlarıyla karşılaştırır. `olsaydi` kararı değiştiren ayrıntıdır. Çizim zorunlu değildir.
+- Soru ya da hazır eşya eklenince `node scripts/oyun-verisi.mjs` çalıştırılır; `data/tarife/oyun-pozisyon.json` artık oyunlarda geçen fasılların bütün pozisyonlarını taşır.
+- Yapboz adımları tarife ağacından üretilir (`yapboz`, `modules/oyunlar.js`). Adı son haneye inmeye yetmeyen hazır eşya `YAPBOZ_DISI` listesindedir; yeni eşya eklenince buna bakılır.
+- Yeni cetvel yüklenince notlar değişirse alıntı testi ilgili soruyu gösterir. `kemt/` dosyaları değişmedi.

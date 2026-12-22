@@ -27,8 +27,16 @@ test('Oyunlar: GTİP Avcısı on soruda biter ve en iyi sonuç saklanır', async
 });
 test('Oyunlar: Hangisi, neden? gerekçeyi ve dayanağı gösterir', async ({ page }) => {
   await ac(page, 'ayrim');
+  await expect(page.locator('.konular button')).toHaveCount(6);
+  await page.locator('[data-konu="0"]').click();
+  await expect(page.locator('.secenekler button')).toHaveCount(2);
   await page.locator('.secenekler button').first().click();
   await expect(page.locator('.cevap')).toContainText('Dayanak:');
+  await page.locator('.cevap button').click();
+  for (let i = 1; i < 10; i++) { await page.locator('.secenekler button').first().click(); await page.locator('.cevap button').click(); }
+  const dogru = Number((await page.locator('.oyun-sonuc h3').textContent()).split(' ')[0]);
+  await page.getByRole('button', { name: 'Yeniden oyna' }).click();
+  await expect(page.locator('[data-konu="0"]')).toContainText(dogru + ' bildiğin');
 });
 test('Oyunlar: vergi sorusu doğrulanmış tarihte sorulur, aralık dışında kapalıdır', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-22T09:00:00Z'));
@@ -55,10 +63,9 @@ test('Oyunlar: fasıl eşleştirme ve yapboz sonuna kadar oynanır', async ({ pa
   await ac(page, 'yapboz');
   for (let y = 0; y < 5; y++) {
     await expect(page.locator('#durum')).toContainText('Yapboz ' + (y + 1));
-    for (let adim = 0; !await page.locator('.cevap button').count(); adim++) {
-      const parca = page.locator('.secenekler button'), n = await parca.count();
-      for (let j = 0; j < n; j++) { await parca.nth(j).click(); if (await page.locator('.yol li').count() > adim) break; }
-    }
+    await expect(page.locator('.kod')).toHaveText(/^\d\d··\./);
+    while (!await page.locator('.cevap button').count()) await page.locator('.secenekler button:enabled').first().click();
+    await expect(page.locator('.kod')).toHaveText(/^\d{4}(\.\d\d){4}$/);
     await page.locator('.cevap button').click();
   }
   await expect(page.locator('.oyun-sonuc h3')).toContainText('/ 5 yapboz hatasız');
@@ -67,7 +74,8 @@ test('Oyunlar: eşya çizimi soruda ve vergi seçeneklerinde gerçekten çizilir
   await page.clock.setFixedTime(new Date('2026-12-22T09:00:00Z'));
   await page.reload();
   const cizildi = yer => expect.poll(() => yer.evaluate(u => u.getBBox().width)).toBeGreaterThan(5);
-  await ac(page, 'ayrim');
+  await ac(page, 'gtip');
+  await page.getByRole('button', { name: 'Tanımlı' }).click();
   await cizildi(page.locator('.soru-bas .gorsel use'));
   await page.locator('#geri').click();
   await ac(page, 'vergi');
@@ -86,7 +94,7 @@ test('Oyunlar: telefonda yatay taşma yok', async ({ page }) => {
     await ac(page, k);
     if (k === 'gtip') await page.getByRole('button', { name: 'Tanımlı' }).click();
     await expect(page.locator('.secenekler button, .kart').first()).toBeVisible();
-    if (k === 'ayrim') await page.locator('.secenekler button').first().click();
+    if (k === 'ayrim') { await page.locator('[data-konu="-1"]').click(); await page.locator('.secenekler button').first().click(); await expect(page.locator('.cevap')).toContainText('Dayanak:'); }
     expect(await tasma(), k).toBeLessThanOrEqual(0);
     await page.evaluate(() => scrollTo(0, 0)); await cek(k);
     await page.locator('#geri').click();

@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Oyunlarda daha çok ve daha zor soru
+
+- “Hangisi, neden?” 16 sorudan 139 soruya çıktı. Her soru iki pozisyon arasında gerçek bir ikilemdir; gerekçesi, cetveldeki dayanağı ve varsa kararı değiştiren ayrıntı gösterilir. Konu seçilebilir (gıda, kimya, giyim, makine, ev ve diğer).
+- Bildiğin sorular sona kalır, yanıldıkların yeniden gelir. Bu kayıt yalnız tarayıcıda durur.
+- GTİP Yapbozu baştan kuruldu: karışık parçaları sıralamak yerine kod, pozisyondan 12 haneye basamak basamak kurulur. Her adımda cetveldeki gerçek satırlar arasından seçilir; yanlış seçim işaretlenir, oyun sürer. Adından son haneye inilemeyen eşya sorulmaz.
+- GTİP Avcısı’nın yanlış seçenekleri artık doğru cevabın komşularıdır. Vergi oyununda vergisi birbirine yakın eşyalar, fasıl eşleştirmede aynı bölümün komşu fasılları gelir.
+
 ## 23.12.2026: Maskotlar
 
 - Ana sayfadaki “Nasıl kullanılır?” bölümünde her işe bir maskot eşlik eder: vergi hesabında gümrük etiketi, kod araştırmada arama köpeği, KEMT hazırlamada kaşe. Adıma göre bakar, inceler ve sonunda damga basar. Oyunlar sayfasını mühürlü konteyner karşılar.
