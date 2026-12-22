@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test.describe('Yabancı plakalı taşıtlar', () => {
   test('piramit, işlem rehberi, 185 gün, SSS, olay, arama; ağ isteği ve konsol hatası yok', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, BUGUN } from './ortak.js';
 
 test('GTİP Sörfü: fasıl gezme, önlem süzgeci, ayrıntı ve Excel', async ({ page }) => {
   const hatalar = [];
@@ -13,7 +13,7 @@ test('GTİP Sörfü: fasıl gezme, önlem süzgeci, ayrıntı ve Excel', async (
   await satir.locator('summary').click();
   await expect(satir.locator('.sorf-git')).toHaveAttribute('href', '../kart/?gtip=961380000011');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#excel')]);
-  expect(dl.suggestedFilename()).toBe(`gtip-sorfu-fasil-96-${new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date())}.xlsx`);
+  expect(dl.suggestedFilename()).toBe(`gtip-sorfu-fasil-96-${BUGUN}.xlsx`);
   // Sonraki fasıl
   await page.locator('#onlem-secim label', { hasText: 'Damping' }).click();
   await page.click('#fasil-sonraki');
@@ -186,7 +186,11 @@ test('Sörf: mobil ABD CROSS filtresi, karar açıklaması ve gerçek kaynak', a
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/sorf/#8516');
   const filter = page.getByRole('checkbox', { name: 'ABD CROSS' });
+  // Süzgeç 250 ms sonra listeyi yeniden çizer; satıra ondan önce dokunulursa açılan satır kapanır.
+  await expect(page.locator('.sorf-satir').first()).toBeVisible();
+  const onceki = await page.locator('#durum').textContent();
   await filter.check();
+  await expect(page.locator('#durum')).not.toHaveText(onceki);
   const row = page.locator('.sorf-satir').filter({ has: page.getByText('8516.32.00.00.19', { exact: true }) });
   await expect(row.locator('.sorf-cross-rozet')).toHaveText('ABD CROSS');
   await expect(page.locator('.sorf-satir').filter({ hasText: '8516.40.' })).toHaveCount(0);

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Muayene kontrol listesi bağlantıdaki GTİP ve tarihi alır; ticari ile yolcu sonuçları ayrı', async ({ page }) => {
   const errors = [];

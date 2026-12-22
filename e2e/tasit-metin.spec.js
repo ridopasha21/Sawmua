@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Taşıt: Tebliğ Seri No: 1 tam metni, arama ve tasarruflu yazılar', async ({ page }) => {
   const hatalar = []; page.on('pageerror', e => hatalar.push(e.message));

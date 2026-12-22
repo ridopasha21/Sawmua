@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Araştırma araçları GTİP ve seçili vergi tarihini devralır', async ({ page }) => {
   await page.goto('/kart/?gtip=851632000011&tarih=2026-09-25&mense=Çin');

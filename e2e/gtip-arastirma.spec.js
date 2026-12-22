@@ -1,4 +1,4 @@
-import { test,expect } from '@playwright/test';
+import { test,expect } from './ortak.js';
 
 test('eski GTİP araştırması sayfası: BTB ve GTİP araştırması, seçili kod ve tarihle hesap',async({page,context})=>{
   await context.grantPermissions(['clipboard-read','clipboard-write']);

@@ -221,3 +221,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Hazır eşya havuzu (22.12.2026):** Yolcuda karşılaşılabilecek 400 eşya, GTİP ve kıymetiyle havuzda hazır dursun; yanlış olan silinebilsin, liste içinde arama olsun. Uygulama: liste önce proje sahibine gösterildi ve onaylandı. Kıymetler tahmini olarak etiketlenir, vergiler seçilen tarihe göre hesaplanır, eksik vergi sıfır sayılmaz.
 
 - **Oyunlar sekmesi (22.12.2026):** Sitede oyunlar için ayrı bir sekme olsun. Uygulama: tarife ve vergi bilgisini çalıştıran beş kısa oyun; sorular yalnız sitenin doğrulanmış verisinden kurulur, tartışmalı sınıflandırmada gerekçe ve dayanak gösterilir.
+
+- **Bağımsızlık eksikleri (22.12.2026):** Depo incelemesinde bulunan sorunları (yıl geçişi, tek kişiye bağlılık, dışarıdan doğrulama) Claude çözsün. Uygulama: yıl başına ayrı oran dosyası, yıldan bağımsız betikler, otomatik testler, hata bildirme formu, güncel README. Proje sahibine kalan kararlar: ikinci bakımcı, lisans, içeriği sınayacak memurlar.

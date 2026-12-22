@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 22.12.2026: Yıl geçişine hazırlık, otomatik testler ve hata bildirme
+
+- GV ve İGV yıl başına ayrı dosyadan okunur. 2027 kararları işlenince Aralık 2026 tarihli işlemler 2026 oranını korur.
+- Düzeltme: Araştırma ve Tarife Karşılaştırma, vergiye esas tarih ülke tablosunun aralığı dışındaysa (ör. 2027) 2026’nın menşe oranlarını gösteriyordu. Artık oran gösterilmez, nedeni yazılır. V, VI ve VII sayılı liste uyarıları da aynı kurala bağlı.
+- İçe aktarma betikleri herhangi bir yılın paketini kabul eder; karar sayısı ve kaynak adresi zorunlu parametredir. 2026 dosyaları resmî paketlerden yeniden üretilip karşılaştırıldı.
+- Birim ve tarayıcı testleri her PR’da ve `main`’de GitHub Actions’ta çalışır. Tarayıcı testleri sabit günde koşar.
+- Ana sayfaya “Hata veya eksik bildir” bağlantısı ve bildirim formu eklendi. README yenilendi.
+
 ## 22.12.2026 · BTB günlük güncellemesi
 
 - Bakanlığın geçerli BTB listesinden 11 yeni kayıt eklendi (fasıl 39, 82, 84, 85, 90); çıkan kayıt yok. Toplam 2.462 → 2.473. Kaynak izleri kontrol tarihi 22.12.2026.

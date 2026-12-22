@@ -1,10 +1,11 @@
 // Verilerin güncelliği: her listenin resmî kaynağı, liste tarihi ve sitede son kontrol günü.
 // Güncellik kendiliğinden korunmaz: her sabah “sawmua Resmî Gazete günlük takip” görevi rg-takip.py ve kaynak-takip.py ile
 // yeni karar ve listeleri arar; bulgu olursa kayıt açar. Bu modül yalnız gösterir ve eskiyeni işaretler.
-import { META } from '../data/gumruk-2026.js';
+import { DONEMLER } from '../data/gumruk-donemleri.js';
 import { KONTROL } from '../data/ithalat-otv-kdv.js';
 import { UCUNCU_LISTE } from '../data/ucuncu-liste.js';
 
+const META = DONEMLER.at(-1).META;
 export const ESKI_GUN = 45;
 const gun = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 export const trTarih = iso => iso ? iso.split('-').reverse().join('.') : '';
@@ -13,8 +14,8 @@ export const trTarih = iso => iso ? iso.split('-').reverse().join('.') : '';
 export function tazelik(v, bugun) {
   const u = UCUNCU_LISTE.reduce((a, r) => (r.baslangic > a.baslangic ? r : a), UCUNCU_LISTE[0]);
   const s = [
-    { ad: 'GV (3350 sayılı Karar)', liste: META.gv.baslangic, kontrol: META.kontrol, bitis: META.gv.bitis },
-    { ad: 'İGV (3351 sayılı Karar)', liste: META.igv?.baslangic, kontrol: META.kontrol, bitis: META.igv?.bitis },
+    { ad: 'GV (' + META.gv.karar + ')', liste: META.gv.baslangic, kontrol: META.kontrol, bitis: META.gv.bitis },
+    { ad: 'İGV (' + META.igv.karar + ')', liste: META.igv?.baslangic, kontrol: META.kontrol, bitis: META.igv?.bitis },
     { ad: 'ÖTV ve KDV listeleri', kontrol: KONTROL.verifiedOn, bitis: KONTROL.checkedThrough },
     { ad: 'III sayılı liste (alkol, tütün)', liste: u.baslangic, kontrol: u.baslangic, bitis: u.bitis, not: 'Ocak ve Temmuz’da güncellenir' },
     { ad: 'Damping ve telafi edici vergi', liste: v?.tpsa?.meta.damping.listeTarihi, kontrol: v?.tpsa?.meta.kontrol, yok: !v?.tpsa },

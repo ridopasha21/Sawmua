@@ -1,25 +1,50 @@
 # sawmua · Gümrük Muayene Asistanı
 
-Bağımsız, resmî olmayan hesaplama pilotu. Gerçek yolcu, beyanname veya kurum içi veri kullanmayın. Şimdilik yalnız doğrulanmış satırları gösterir, tahakkuk veya ithalat uygunluğu üretmez.
+Gümrük muayene memurları için bağımsız hesaplama, araştırma ve eğitim aracı. Resmî bir uygulama değildir; tahakkuk veya ithalat uygunluğu üretmez.
+
+**Site:** https://ridopasha21.github.io/Sawmua/
+
+## Bölümler
+
+| Bölüm | Ne yapar |
+|---|---|
+| Vergi Masası (`hesap/`) | Bütün vergiler ve gümrüklenmiş değer tek ekranda |
+| Araştırma (`kart/`) | Bir GTİP’in vergileri, menşe oranları, önlemleri, belgeleri, BTB kayıtları ve mevzuatı |
+| KEMT varakası (`kemt/`) | Çok kalemli varaka, ürün havuzu, Excel ve yazdırma |
+| Tarife Karşılaştırma (`avci/`) | GTİP saptırması riski ve muayenede bakılacak özellikler |
+| Yabancı plakalı taşıt (`tasit/`) | Süre hesabı, yerleşiklik ve işlem adımları |
+| Yolcu muayenesi (`yolcu/`) | Muafiyet, vergi, GK 235/3 ve 5607 ayrımı |
+| GTİP sörfü (`sorf/`) | Cetveli gezme, önleme göre süzme, Excel |
+| Oyunlar (`oyunlar/`) | Tarife ve vergi alıştırmaları |
+
+## Verinin kuralları
+
+- Veri yalnız resmî kaynaktan alınır; her kayıt kaynağı ve kontrol tarihiyle durur.
+- Bilinmeyen oran sıfır sayılmaz. Bir yılın oranı başka yıla taşınmaz.
+- Gerçek yolcu, beyanname, kimlik veya kurum içi veri girilmez.
+
+Yanlış veya eksik bir şey görürseniz [bildirin](https://github.com/ridopasha21/Sawmua/issues/new?template=hata-bildir.yml).
+
+## Projeyi sürdürecek kişi için
+
+`main` dalı doğrudan canlı sitedir (GitHub Pages; derleme adımı yok).
+
+1. Çalışma kuralları ve veri betikleri: [CLAUDE.md](CLAUDE.md)
+2. Yıl sonunda yeni cetvel ve kararların işlenmesi: [docs/yillik-guncelleme.md](docs/yillik-guncelleme.md)
+3. İstekler ve alınan kararlar: [docs/kullanici-istekleri.md](docs/kullanici-istekleri.md)
+4. Değişiklik geçmişi: [CHANGELOG.md](CHANGELOG.md)
+
+Günlük takip (elle de çalışır): `python3 scripts/rg-takip.py --geri 1` ve `python3 scripts/kaynak-takip.py`.
 
 ## Yerelde açma ve test
-- Ön koşul: Python 3 ve Node.js 22+.
-- `python3 -m http.server 8080 --bind 127.0.0.1` ile açıp tarayıcıdan `http://127.0.0.1:8080` adresine gidin. Modüller için doğrudan dosyaya çift tıklamak yerine yerel HTTP kullanın.
-- `hesaplama.js` tarayıcıdan bağımsız motor, `data/rates.js` tarihli kaynak kayıtları, `modules/decimal.js` kesin ondalık aritmetiktir.
-- Kaynaklar, kapsam ve inceleme notları: [docs/pilot.md](docs/pilot.md).
 
-Bu paket, site, DNS veya GitHub Pages ayarlarını değiştirmez.
-
-### Testleri çalıştırma
-
-Node.js 22 veya üzeri ve Python 3 gerekir. İlk kurulumda:
+Node.js 22 veya üzeri ve Python 3 gerekir.
 
 ```sh
+python3 -m http.server 8080 --bind 127.0.0.1   # http://127.0.0.1:8080
 npm ci
 npx playwright install chromium
-npm test
+npm test                                        # birim ve tarayıcı testleri
 ```
 
-`npm test` önce birim testlerini, ardından gerçek Chromium'daki KEMT testini çalıştırır. Yalnız birim testleri için `npm run test:unit`, yalnız tarayıcı testi için `npm run test:e2e` kullan. Tarayıcı testi uygulamayı yerelde `127.0.0.1:4173` üzerinden açar. Canlı siteye bağlanmaz ve gerçek belge verisi kullanmaz. Tarih ve beklenen tutarlar sabit test örneğidir, güncel tarife teyidi değildir.
-
-Linux'ta Chromium sistem bağımlılıkları eksikse [Playwright kurulum rehberine](https://playwright.dev/docs/browsers#install-system-dependencies) bak. Uyumlu bir Chromium zaten kuruluysa çalıştırılabilir dosyanın yolunu `CHROMIUM_EXECUTABLE` ile verebilirsin.
+Yalnız birim testleri `npm run test:unit`, yalnız tarayıcı testleri `npm run test:e2e`. Uyumlu bir Chromium kuruluysa yolu `CHROMIUM_EXECUTABLE` ile verilebilir. Testler canlı siteye bağlanmaz. Aynı testler her PR’da ve `main` güncellenince GitHub Actions’ta da çalışır.

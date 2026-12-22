@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Mevzuatta GTİP ile değişiklik bulunur; yayın, yürürlük ve uygulama ayrı görünür', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-21T15:00:00+03:00'));

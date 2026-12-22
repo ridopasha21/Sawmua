@@ -56,3 +56,19 @@ test('özel kural listesiyle çağrıldığında tablo kullanılmaz; KEMT ve GT�
   const x=calculateItem({description:'Parfüm',gtip:'3303.00.10.00.00',quantity:'1',unit:'adet'},{cif:'1000',useTariff:true,taxDate:d,taxes:{}},'İthalat');
   assert.deepEqual([x.fields.gv,x.fields.igv],['0,00','250,00']);
 });
+
+test('yıl geçişi: her tarih kendi yılının dosyasından okunur; eski yılın oranı yeni yıla, yeninin eskiye taşınmaz',async()=>{
+  const {DONEMLER}=await import('../data/gumruk-donemleri.js');
+  const d2026=DONEMLER.find(x=>x.META.gv.bitis==='2026-12-31');
+  // Yapay 2027 dönemi; oranlar gerçek değildir.
+  const m=(eski,karar)=>({...eski,karar,baslangic:'2027-01-01',bitis:'2027-12-31'});
+  const d2027={META:{...d2026.META,gv:m(d2026.META.gv,'1111 sayılı Karar'),igv:m(d2026.META.igv,'2222 sayılı Karar')},GV:'330300100000|3|0|5|;847130000000|1|0|6|',IGV:'330300100000|44|0|7|'};
+  const iki=[d2026,d2027], g='3303.00.10.00.00';
+  assert.equal(tabloOrani('GV',g,'2026-12-31',iki).percent,'0');
+  assert.equal(tabloOrani('İGV',g,'2026-12-31',iki).percent,'25');
+  assert.equal(tabloOrani('GV',g,'2027-01-01',iki).percent,'3');
+  assert.match(tabloOrani('İGV',g,'2027-01-01',iki).authority,/^2222 sayılı Karar/);
+  assert.match(tabloOrani('İGV','8471.30.00.00.00','2027-01-01',iki).authority,/^2222 sayılı Karar eklerinde/);
+  assert.equal(tabloOrani('GV','6403.99.98.00.00','2027-01-01',iki),null);   // yalnız 2026’da olan kod
+  assert.equal(tabloOrani('GV',g,'2028-01-01',iki),null);
+});

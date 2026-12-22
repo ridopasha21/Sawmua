@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('GTİP kartı: vergiler, komşu kod, takip listesi ve arama', async ({ page }) => {
   await page.goto('/kart/?gtip=851632000011');

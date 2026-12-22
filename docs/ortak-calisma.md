@@ -920,3 +920,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 22.12.2026 · Claude (sabah görevi) · BTB günlük güncellemesi
 
 - `scripts/import-btb.py --kontrol 2026-12-22 --yeni`: 11 yeni BTB (TR060000260028–29, TR160000260055–58, TR350000260083–88), çıkan yok; toplam 2.473. `kaynak-izleri.json` kontrol tarihi yenilendi. Birim testleri geçti. PR birleştirilmedi.
+
+### 22.12.2026 · Claude · Yıl geçişine hazırlık ve otomatik testler
+
+- Kapsam: `data/gumruk-donemleri.js` (yeni), `modules/{gumruk-tablosu,veri-kapsami,veri-tazelik,mense,hesap-motoru}.js`, `kart/app.js`, `avci/app.js`, içe aktarma betikleri, `.github/`, `README.md`, `index.html` (altbilgi).
+- `kemt/` dokunuşu: `app.js`’te yalnız EMY kutusunun ipucu metni karar sayısını kayıttan alır. Hesap motoru değişmedi.
+- Tarayıcı testleri `@playwright/test` yerine `e2e/ortak.js`’ten alınır (sabit gün). Maviş’in yeni testleri de aynı yolu kullanmalı.

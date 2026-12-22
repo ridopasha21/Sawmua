@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 // Eşya adından GTİP önerisi ve tablo oranlarının otomatik dolması (Claude, #42).
 test('KEMT: eşya adı yazılınca GTİP önerilir; seçince GV ve İGV kendiliğinden dolar', async ({ page }) => {
