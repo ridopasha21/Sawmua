@@ -171,3 +171,38 @@ test('Kültür kesintisi için otomatik sıfır: tam GTİP, yürürlük ve kesin
   assert.equal(kulturUygulanmaz('285000200011','2026-07-10'),false);
   assert.equal(kulturUygulanmaz('285000200011','2026-07-11'),true);
 });
+
+test('EMY: Sörf oranı, maktu tutarı, menşe dipnotunu ve belirsizliği ayrı gösterir', () => {
+  const row = (gtip, date = T) => ({ gtip, tanim: 'Eşya', yol: [], ozet: satirOzeti(gtip, date, v) });
+  const balık = row('030111000000'), çay = row('090210000000'), araç = row('870380100039');
+  const dtö = row('390120900018'), sıfır = row('160300800000'), motor = row('850110910000');
+  const yeniTarih = row('030111000000', '2027-01-01');
+  const emy = r => r.ozet.onlem.emy;
+  assert.equal(emy(balık).etiket, '%35 · Diğer Ülkeler');
+  assert.match(emy(balık).kaynaklar[0].authority, /3350 sayılı Karar, IV sayılı Liste/);
+  assert.equal(emy(balık).kaynaklar[0].checkedThrough, '2026-12-31');
+  assert.equal(emy(çay).etiket, '8.686 USD/ton · dipnot');
+  assert.match(emy(çay).liste.join(' '), /Bosna-Hersek hariç/);
+  assert.equal(emy(araç).etiket, 'bileşik · dipnot');
+  assert.match(emy(araç).liste.join(' '), /%30 veya minimum 8\.500 ABD Doları\/adedin yüksek olanı/);
+  assert.equal(emy(dtö).durum, 'olasi');
+  assert.match(emy(dtö).etiket, /200 USD\/ton · menşeye bağlı/);
+  assert.match(emy(dtö).liste.join(' '), /DTÖ üyesi olmayan ülkeler \(Azerbaycan Cumhuriyeti hariç\)/);
+  // Yalnız istisna içeren dipnot, pozitif yükümlülük değildir.
+  assert.match(emy(sıfır).liste.join(' '), /ek mali yükümlülük %0/);
+  assert.equal(emy(sıfır).durum, 'yok');
+  assert.notEqual(motor.ozet.vergi.İGV.durum, 'yok');
+  assert.equal(emy(motor).durum, 'yok');
+  assert.equal(emy(yeniTarih).durum, 'kontrol');
+
+  const satırlar = [balık, çay, araç, dtö, sıfır, motor, yeniTarih];
+  assert.deepEqual(suz(satırlar, { secili: ['emy'] }), [balık, çay, araç, dtö]);
+  assert.deepEqual(suz(satırlar, { secili: ['emy'], olasiDahil: false }), [balık, çay, araç]);
+  const [başlık, ...xlsx] = tablo(satırlar);
+  const i = başlık.indexOf('Ek mali yükümlülük');
+  assert.match(xlsx[0][i], /%35 · Diğer Ülkeler.*ticaret\.gov\.tr/);
+  assert.match(xlsx[1][i], /8\.686 USD\/ton.*Bosna-Hersek hariç/);
+  assert.match(xlsx[3][i], /DTÖ üyesi olmayan ülkeler/);
+  assert.equal(xlsx[4][i], '');
+  assert.match(xlsx[6][i], /Doğrulanmadı/);
+});

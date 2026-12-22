@@ -249,3 +249,35 @@ test('Sörf: 85.23 ara başlıkları mobilde ayrı, iç içe ve filtreye duyarl�
   await expect(optik).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test('Sörf: EMY oranı ve maktu tutar görünür, menşeye bağlı dipnot kesin eşleşme sayılmaz', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-22T10:00:00+03:00'));
+  const sürf = async code => {
+    await page.goto('/sorf/?emy-case=' + code + '#' + code);
+    const satır = page.locator('.sorf-satir').first();
+    await expect(satır).toBeVisible({ timeout: 30000 });
+    return satır;
+  };
+  let satır = await sürf('030111000000');
+  await expect(satır.locator('.sorf-rozet', { hasText: 'EMY %35 · Diğer Ülkeler' })).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Ek mali yükümlülük (EMY)' }).check();
+  await expect(satır.locator('.sorf-rozet', { hasText: 'EMY %35' })).toBeVisible();
+  await satır.locator('summary').click();
+  await expect(satır.getByRole('link', { name: /3350 sayılı Karar, IV sayılı Liste/ })).toHaveAttribute('href', /^https:\/\/ticaret\.gov\.tr\//);
+  await expect(satır).toContainText('Veri doğrulama aralığı: 27.08.2026 – 31.12.2026');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Excel olarak indir' }).click()]);
+  expect(await download.failure()).toBeNull();
+
+  satır = await sürf('090210000000');
+  await expect(satır.locator('.sorf-rozet', { hasText: 'EMY 8.686 USD/ton · dipnot' })).toBeVisible();
+  await satır.locator('summary').click();
+  await expect(satır).toContainText('Bosna-Hersek hariç');
+  satır = await sürf('390120900018');
+  await expect(satır.locator('.sorf-rozet', { hasText: 'EMY 200 USD/ton · menşeye bağlı · olası' })).toBeVisible();
+  await satır.locator('summary').click();
+  await expect(satır).toContainText('DTÖ üyesi olmayan ülkeler (Azerbaycan Cumhuriyeti hariç)');
+  await page.getByRole('checkbox', { name: 'Ek mali yükümlülük (EMY)' }).check();
+  await expect(satır).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Olası eşleşmeleri de say' }).uncheck();
+  await expect(page.locator('.sorf-satir')).toHaveCount(0);
+});

@@ -2,7 +2,7 @@
 // Veriler sitenin resmî kaynaklı modüllerinden gelir (Araştırma ile aynı hesap); burada yalnız kısaltılır.
 // Bilinmeyen oran sıfır sayılmaz: kayıt yoksa “kayıt yok” yazılır.
 import { vergiOzeti, agacYolu } from './gtip-karti.js';
-import { digerSatirlar, kosulluYukle, KKDF } from './vergi-onlem.js';
+import { digerSatirlar, kosulluYukle, KKDF } from './vergi-onlem.js?v=sorf-emy';
 import { kulturKesintisi } from './kultur-kesintisi.js';
 import { kkdfRozeti } from './kkdf.js';
 import { tpsaYukle } from './tpsa.js';
@@ -64,6 +64,26 @@ export function vergiKisa(o) {
   return { metin: 'kayıt yok', durum: 'yok' };
 }
 
+// Sörf menşe seçmez. DÜ dışındaki pozitif dipnotlar olası eşleşmedir; sıfır dipnotu asla yükümlülük değildir.
+const DOLAR_BIRIM = /([1-9]\d*(?:\.\d{3})*(?:,\d+)?)\s*(?:\$|ABD Doları)\s*\/\s*(ton|adet)(?=\b|in\b)/giu;
+function emyOzeti(s, durum) {
+  const { oran, dip, kaynaklar } = s.emyBilgisi;
+  const tutar = ({ metin }) => [...metin.matchAll(DOLAR_BIRIM)].map(m => m[1] + ' USD/' + m[2].toLowerCase());
+  const ulkePozitif = dip.ulkeye.filter(n => tutar(n).length || /%\s*[1-9]\d*(?:[,.]\d+)?(?![\d.,])/u.test(n.metin));
+  const olasi = durum === 'yok' && ulkePozitif.length > 0;
+  const genelTutar = dip.diger.flatMap(tutar);
+  const tekUlkeTutar = olasi ? ulkePozitif.flatMap(tutar) : [];
+  const birlesik = dip.diger.some(n => /veya minimum/i.test(n.metin));
+  const etiket = oran ? '%' + oran.replace('.', ',') + ' · Diğer Ülkeler'
+    : birlesik ? 'bileşik · dipnot'
+      : genelTutar[0] ? genelTutar[0] + ' · dipnot'
+        : olasi ? (tekUlkeTutar.length === 1 ? tekUlkeTutar[0] + ' · menşeye bağlı' : 'menşeye bağlı') : undefined;
+  const metin = olasi ? 'Yalnız dipnottaki menşe koşuluyla uygulanır; bu kartta menşe seçilmez.'
+    : birlesik ? 'Gümrük vergisinden ayrı bileşik yükümlülük; oran, asgari tutar ve istisna dipnotta.'
+      : s.metin;
+  return { durum: olasi ? 'olasi' : durum, ...(etiket ? { etiket } : {}), metin, kaynaklar, liste: s.liste ?? [] };
+}
+
 /**
  * Bir GTİP'in sörf satırı. v: veriYukle() sonucu.
  * Dönüş: { gtip, vergi: {GV: {metin,durum}, …}, onlem: {id: {durum: 'var'|'olasi'|'yok'|'bilgi'|'yuklenemedi', etiket?}}, ayrinti: digerSatirlar }
@@ -80,7 +100,8 @@ export function satirOzeti(gtip, tarih, v) {
     // “bilgi”: damping, korunma, TRT ve ürün güvenliğinde olası eşleşme (cetvelde olmayan eski kod); ihtisas ve kullanılmışta “listede yok”;
     // EMY'de GV kaydı olmadığı için bakılamadı (sıfır sayılmaz).
     const bilgi = OLASI_BILGI.has(s.id) ? 'olasi' : (s.id === 'emy' || s.id === 'btb') ? 'kontrol' : 'yok';
-    onlem[s.id] = { durum: kaynakYok ? 'yuklenemedi' : s.durum === 'bilgi' ? bilgi : s.durum };
+    const durum = kaynakYok ? 'yuklenemedi' : s.durum === 'bilgi' ? bilgi : s.durum;
+    onlem[s.id] = s.id === 'emy' ? emyOzeti(s, durum) : { durum };
   }
   if (v.ugd && onlem.denetim) {
     const { kesin } = ugdBul(v.ugd, gtip);
@@ -93,7 +114,7 @@ export function satirOzeti(gtip, tarih, v) {
   const kultur = kulturKesintisi(gtip, tarih);
   onlem.kultur = kultur ?? { durum: 'yok' };
   for (const o of ONLEMLER) if (!onlem[o.id]) onlem[o.id] = { durum: 'yuklenemedi' };
-  return { gtip, vergi, onlem, kkdfRozet, ebti: ebtiEsle(v.ebti, gtip), cross: crossEsle(v.cross, gtip).length, ayrinti: dig.filter(s => s.id !== 'kkdf') };
+  return { gtip, vergi, onlem, kkdfRozet, ebti: ebtiEsle(v.ebti, gtip), cross: crossEsle(v.cross, gtip).length, ayrinti: dig.filter(s => s.id !== 'kkdf').map(s => s.id === 'emy' ? { ...s, ...onlem.emy } : s) };
 }
 
 /** Fasıl ağacından 12 haneli satırlar: { gtip, tire, tanim, yol: [üst tanımlar] }. agac: data/tarife/agac/NN.json */
@@ -156,5 +177,9 @@ export const DURUM_YAZI = { var: 'var', olasi: 'olası', yok: '', kontrol: 'kont
 export function tablo(satirlar) {
   const bas = ['GTİP', 'Eşyanın tanımı', 'Üst tanımlar', ...VERGILER, ...ONLEMLER.map(o => o.ad)];
   return [bas, ...satirlar.map(r => [noktali(r.gtip), r.tanim, r.yol.join(' › '), ...VERGILER.map(t => r.ozet.vergi[t].durum === 'uygulanmaz' ? 'uygulanmaz' : r.ozet.vergi[t].metin),
-    ...ONLEMLER.map(o => { const x = r.ozet.onlem[o.id]; return DURUM_YAZI[x.durum] + (x.etiket ? ' (' + x.etiket + ')' : ''); })])];
+    ...ONLEMLER.map(o => { const x = r.ozet.onlem[o.id]; if(o.id === 'emy') {
+      if(x.durum === 'kontrol') return 'Doğrulanmadı; ' + x.metin;
+      if(x.durum === 'yok') return '';
+      return [x.etiket, x.metin, ...x.liste, ...x.kaynaklar.map(k => k.authority + ' (' + k.source + '); doğrulama: ' + k.start + ' – ' + k.checkedThrough)].filter(Boolean).join(' | ');
+    } return DURUM_YAZI[x.durum] + (x.etiket ? ' (' + x.etiket + ')' : ''); })])];
 }
