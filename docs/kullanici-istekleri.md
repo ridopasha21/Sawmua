@@ -217,3 +217,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **KEMT altın yedeği ve çok kalemli yazdırma kontrolü (22.12.2026):** Yedekten dönen eski ziynet aynı tarihli olsa da külçe bilgisi olmadan kesin KDV üretmesin; ön hesap ve taslak mümkün olsun. Yazdırma uyarısı yalnız ilk satırı değil tüm bekleyen arşiv kalemlerini göstersin. CIF girilmiş kalemde tekrardan CIF istemesin, kalan onayı veya eksik vergiyi söylesin.
 
 - **KEMT özel KDV (22.12.2026):** Altın takıda özel KDV seçilince gram, milyem ve külçe fiyatı açılsın. Kapalıyken geçerli oranla normal matrah gösterilsin. Kanunen özel matrah gereken kalemde düşümsüz tutar ön hesap; doğrulanmış KDV tutarını doğrudan girince veya özel matrahı tamamlayınca normal kayıt mümkün.
+
+- **Hazır eşya havuzu (22.12.2026):** Yolcuda karşılaşılabilecek 400 eşya, GTİP ve kıymetiyle havuzda hazır dursun; yanlış olan silinebilsin, liste içinde arama olsun. Uygulama: liste önce proje sahibine gösterildi ve onaylandı. Kıymetler tahmini olarak etiketlenir, vergiler seçilen tarihe göre hesaplanır, eksik vergi sıfır sayılmaz.

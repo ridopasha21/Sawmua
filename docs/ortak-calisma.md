@@ -898,3 +898,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Dosyalar: `hesap/*`, `modules/hesap-motoru.js`, `index.html`, `gundem/style.css`, `panel.{css,js}`, menüsü olan sayfaların `index.html` dosyaları, `tests/{hesap-motoru,gezinme}.test.js`, `e2e/{vergi-masasi,arastirma}.spec.js`.
 - Menşe seçilince GV ülke oranına inip İGV “Diğer Ülkeler”de kalıyordu; seçim KEMT’ten kaldırılarak giderildi. Ayrıntı ve açık karar: [`sawmua-3-denetim.md`](sawmua-3-denetim.md). Proje sahibinin onayıyla `main`’e alındı.
 - KEMT’ten menşe seçiminin kaldırılması ortak çalışma kopyasında hazır bulundu (proje sahibine göre Maviş’in değişikliği); Claude gözden geçirdi. Masadan KEMT’e aktarımda ülke oranı taşınmaz, kalem Diğer Ülkeler oranıyla yeniden hesaplanır.
+
+### 22.12.2026 · Claude · Ürün havuzunda 400 hazır eşya
+
+- Kapsam: `kemt/cart.js` ve `kemt/index.html` içinde “Hazır eşya” listesi. Kayıtlı ürün havuzu (`tax-bank.js`, 250 kayıt sınırı, yedek) ve hesap motoru değişmedi; hazır eşya yedeğe girmez.
+- Liste `data/hazir-esya.js` içindedir; kıymetler tahmindir, vergi yazılmaz. Satır numaraları kalıcıdır: silinen satırın numarası yeniden kullanılmaz (tarayıcıdaki silme kaydı numaraya bağlıdır).
+- Dosyalar: `data/hazir-esya.js`, `modules/hazir-esya.js`, `kemt/{cart,app}.js`, `kemt/{index.html,style.css}`, `hesap/{app.js,index.html}` (bağlantıdan birim, miktar ve kap bilgisi; “çift” birimi), `tests/hazir-esya.test.js`, `e2e/hazir-esya.spec.js`.
