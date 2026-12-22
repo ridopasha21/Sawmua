@@ -950,3 +950,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `data/gumruk-donemleri.js` (GV ve İGV dosyaları, betik yazar) `data/donemler.js` içinde kullanılır; bir yıl ancak orada dönem kaydı eklenince açılır. Kod hücresini üç TGTC betiği de `scripts/tgtc_kod.py` ile okur.
 - Kontrol: 2026 resmî dosyaları yeni betiklerle yeniden işlendi; oranlar, ülke tabloları ve kod kümesi aynı çıktı. Fark yalnız 0105.13 ve 8462.29 satırlarındaki düzeltmedir. 846229000000 artık 11507 ile “eklenen” sayılmaz, çünkü Ocak cetvelinde zaten vardı.
 - Testler: `tests/{donemler,liste-donemi,tgtc-kod}.test.js`, `tests/rg-takip.test.js`, `e2e/yeni-yil.spec.js`.
+
+### 22.12.2026 · Claude · Oyunlarda eşya görseli
+
+- Çizimler tek dosyada: `oyunlar/gorsel.svg` (her çizim bir `<symbol>`). Eşya numarası eşlemesi `data/oyun-gorsel.js`; “Hangisi, neden?” sorularında `gorsel` alanı `data/oyun-ayrim.js` içinde.
+- Hazır eşya listesine kontrol notu olmayan yeni eşya eklenirse çizimi de eklenir; `tests/oyunlar.test.js` eksik çizimde kalır.
+- Fotoğraf eklenmez: BTB görselleri kopyalanmaz, lisansı belirsiz görsel kullanılmaz. `kemt/` dosyaları değişmedi.
