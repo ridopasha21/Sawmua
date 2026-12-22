@@ -7,7 +7,7 @@ import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=altin-yedek';
 import { mountCart } from './cart.js?v=altin-yedek';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
-import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
+import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js?v=kdv-matrah-onayi';
 import { calculateItem } from './calculate.js?v=kdv-matrah-onayi';
 import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
