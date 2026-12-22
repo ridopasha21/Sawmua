@@ -785,6 +785,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Çıktının ve önizlemenin imza sırası: Ambar Memuru, Teslim Eden, Kaçakçı, Muayene Memuru. Tahakkuk son sütunun altında; belge gümrük birimi yalnız üst bilgide. Yazdırma kapısı ve hesaplama değişmedi.
 - Dosyalar: `kemt/{index.html,style.css,signatures.css}`, `e2e/kemt-toplam-imza.spec.js`. Ekran, baskı medyası ve A4 yatay PDF için yerleşim kontrol edildi. Açık: canlı yayın onayı.
+- PR: [#147](https://github.com/ridopasha21/Sawmua/pull/147).
 
 ### 22.12.2026 · Maviş · KEMT Excel → sepet → belge ve CIF
 
