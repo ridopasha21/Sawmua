@@ -812,4 +812,4 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kapsam: Farklı tarihli arşiv satırında girdiler değişirse önceki toplamı geçersiz kıl. Yeniden hesaplama tamamlanana kadar tarayıcı yazdırmasında da imzalı düzeni gösterme. Sepet tarihinin başlangıcını ve kaynağını görünür yap.
 - Sonuç: Miktar, birim veya GTİP değişince önceki kıymet ve vergi girdileri kaldırılır. Karışık tarihli satır doğrulanmadan varaka tarayıcının baskı önizlemesinde de görünmez. Sepet, elle seçim yapılmadığında olay tarihini esas alır; elle veya yedekten seçilen tarih korunur.
 - Dosyalar: `kemt/{app.js,cart.js,index.html,style.css}`, `e2e/kemt-sepet-tarih.spec.js`. Kontrol: aktarım sonrası 13 → 12, tarayıcı PDF’si, tarih seçiminin korunması ve 2026 → 2027 geçişi. Açık: canlı yayın onayı.
-- PR: [KEMT arşiv kontrolleri](https://github.com/ridopasha21/Sawmua/pulls?q=is%3Apr+head%3Amavis%2Fkemt-arsiv-miktar).
+- PR: [KEMT arşiv kontrolleri](https://github.com/ridopasha21/Sawmua/pull/144).
