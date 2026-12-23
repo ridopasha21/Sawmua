@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   page.hatalar = [];
   page.on('pageerror', e => page.hatalar.push(e.message));
   await page.goto('/oyunlar/');
-  await expect(page.locator('.oyun-kart')).toHaveCount(8);
+  await expect(page.locator('.oyun-kart')).toHaveCount(9);
 });
 test.afterEach(async ({ page }) => { expect(page.hatalar).toEqual([]); });
 
@@ -123,4 +123,23 @@ test('Mevzuat oyunları: süre soruları ve Dayanak Avcısı sonuna kadar oynan�
   await ac(page, 'dayanak');
   await expect(page.locator('.secenekler button')).toHaveCount(4);
   await turuBitir(page);
+});
+test('Madde Madde: belge ve bölüm seçilir, alıntı görünür, bilinen soru sayılır', async ({ page }) => {
+  await ac(page, 'tek');
+  await expect(page.locator('.konular button')).toHaveCount(3);
+  await page.locator('[data-konu="1"]').click();
+  await expect(page.locator('.konular button')).toHaveCount(19);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.locator('[data-konu="2"]').click();
+  await expect(page.locator('#alan > .muted')).toHaveText(/^Gümrük Yönetmeliği m\.\d/);
+  await expect(page.locator('.secenekler button')).toHaveCount(2);
+  await page.locator('.secenekler button').first().click();
+  await expect(page.locator('.cevap blockquote')).toBeVisible();
+  await expect(page.locator('.cevap a')).toHaveAttribute('href', /mevzuat\/#belge=7\.5\.13472&m=\d+/);
+  await page.locator('.cevap button').click();
+  for (let i = 1; i < 10; i++) { await page.locator('.secenekler button').first().click(); await page.locator('.cevap button').click(); }
+  await expect(page.locator('.oyun-sonuc h3')).toHaveText(/ \/ 10 doğru$/);
+  const bilinen = Number((await page.locator('.oyun-sonuc h3').textContent()).split(' ')[0]);
+  await page.getByRole('button', { name: 'Yeniden oyna' }).click();
+  await expect(page.locator('[data-konu="1"] span')).toHaveText('552 soru · ' + bilinen + ' bildiğin');
 });

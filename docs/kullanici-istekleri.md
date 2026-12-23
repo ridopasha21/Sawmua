@@ -235,5 +235,6 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 ### 23.12.2026: Mevzuatın oyunlaştırılması, rejimler ve yürürlük
 
 - Mevzuat oyunlaştırılsın. (yapıldı: Oyunlar’da üç mevzuat oyunu)
+- Kanunun ve Yönetmeliğin her maddesi için soru hazırlansın. (yapıldı: “Madde Madde” oyunu, 814 soru)
 - Mevzuat gümrük rejimlerine göre sınıflandırılsın. (yapıldı)
 - Mevzuat kaynaklarının yürürlükte olup olmadığı yazılsın. (yapıldı; kaynağı olmayanlar “Doğrulanmadı”)

@@ -1,8 +1,8 @@
 import { asTl } from '../kemt/model.js';
 import { validDate } from '../hesaplama.js';
 import { ayrimHavuzu, ayrimSorulari, DUELLO_KIYMET, fasilKartlari, gorulenler, gorulenYaz, gtipSorulari, kisalt, kodIskeleti, KONULAR, noktali4, rekorlar, rekorYaz, soruSayisi, vergiSorulari, yapboz, yapbozAdaylari } from '../modules/oyunlar.js';
-import { BELGE_ADI, MADDE_KONULARI, SURE_GRUPLARI } from '../data/oyun-mevzuat.js';
-import { dayanakHavuzu, dayanakSorulari, maddeHavuzu, maddeSorulari, sureHavuzu, sureSorulari } from '../modules/oyunlar-mevzuat.js';
+import { BELGE_ADI, MADDE_KONULARI, MADDE_MADDE, SURE_GRUPLARI } from '../data/oyun-mevzuat.js';
+import { bankaSorulari, dayanakHavuzu, dayanakSorulari, maddeHavuzu, maddeMaddeSorulari, maddeSorulari, sureHavuzu, sureSorulari } from '../modules/oyunlar-mevzuat.js';
 import { cevapYaz, EN_AZ, harita, ustalik, ustalikSil, zayifFasillar } from '../modules/ustalik.js';
 
 const $ = id => document.getElementById(id);
@@ -17,7 +17,7 @@ function gorsel(id) {
 }
 const soruBasi = (h, id) => { const d = el('div', '', 'soru-bas'); d.append(...[gorsel(id), h].filter(Boolean)); return d; };
 const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
-const json = yol => fetch(new URL('../data/' + (yol.startsWith('mevzuat/') ? '' : 'tarife/') + yol, import.meta.url)).then(r => { if (!r.ok) throw new Error(); return r.json(); });
+const json = yol => fetch(new URL('../data/' + (yol.startsWith('mevzuat') ? '' : 'tarife/') + yol, import.meta.url)).then(r => { if (!r.ok) throw new Error(); return r.json(); });
 const bellek = new Map();
 const getir = yol => { if (!bellek.has(yol)) bellek.set(yol, json(yol).catch(e => { bellek.delete(yol); throw e; })); return bellek.get(yol); };
 
@@ -27,6 +27,7 @@ const OYUN = {
   yapboz: { ad: 'GTİP Yapbozu', ozet: 'Kodu 12 haneye kadar kur: her basamakta cetvelin doğru satırını seç.', birim: 'hatasız', ac: yapbozAc },
   fasil: { ad: 'Fasıl Eşleştirme', ozet: 'Fasıl numarasını başlığıyla eşleştir.', birim: 'hamle', azIyi: true, ac: fasilAc },
   vergi: { ad: 'Hangisinin vergisi çok?', ozet: 'Aynı kıymette iki eşya. Vergiler sitenin hesap motorundan.', birim: 'doğru', ac: vergiAc },
+  tek: { grup: 'mevzuat', ad: 'Madde Madde', ozet: 'O mu, bu mu? Gümrük Kanunu ve Gümrük Yönetmeliği’nin yürürlükteki her maddesinden bir soru.', birim: 'doğru', ac: tekAc },
   madde: { grup: 'mevzuat', ad: 'Hangi madde, neden?', ozet: 'O mu, bu mu? ' + maddeHavuzu().length + ' olay, her birinde birbirine karışan iki madde. Cevap kanun metninden alıntıyla.', birim: 'doğru', ac: maddeAc },
   sure: { grup: 'mevzuat', ad: 'Kaç gün, kaç kat?', ozet: 'Süreler, ceza katları, muafiyet sınırları: ' + sureHavuzu().length + ' soru.', birim: 'doğru', ac: sureAc },
   dayanak: { grup: 'mevzuat', ad: 'Dayanak Avcısı', ozet: 'Bu tebliğ ya da yönetmelik hangi mevzuata dayanıyor?', birim: 'doğru', ac: dayanakAc },
@@ -120,6 +121,21 @@ function konuSec(oyun, giris, konular, havuz, kimlik, oyna) {
     b.append(el('strong', i < 0 ? 'Karışık' : konular[i]), el('span', h.length + ' soru · ' + h.filter(x => bilinen.has(kimlik(x))).length + ' bildiğin')); return b;
   }));
   $('alan').replaceChildren(el('p', giris), kutu);
+}
+/** Önce belge, sonra bölüm seçilir. Bölüm adının altında madde aralığı yazar. */
+async function tekAc(gecerli) {
+  const bankalar = await Promise.all(MADDE_MADDE.map(i => getir('mevzuat-soru/' + i + '.json'))); if (!gecerli()) return;
+  const havuzlar = bankalar.map(bankaSorulari), kimlik = x => x.kimlik;
+  const oyna = havuz => secmeli('tek', maddeMaddeSorulari(havuz, 10, Math.random, gorulenler().tek), s => ({
+    kimlik: s.kimlik, baslik: s.soru, dogru: s.dogru, not: BELGE_ADI[s.belge] + ' m.' + s.madde, yanlis: { metin: s.soru + ' ' + s.dogru + '.', belge: s.belge, madde: s.madde },
+    secenekler: s.secenekler.map(x => ({ deger: x, ust: x })), aciklama: k => dayanakYaz(k, s) }));
+  const belgeSec = () => konuSec('tek', 'Her maddeden bir soru, her tur en çok 10 soru. Bilmediklerin yeniden gelir. Hangisinden soralım?', MADDE_MADDE.map(i => BELGE_ADI[i]), i => i < 0 ? havuzlar.flat() : havuzlar[i], kimlik, i => i < 0 ? oyna(havuzlar.flat()) : bolumSec(i));
+  const bolumSec = i => {
+    const havuz = b => b < 0 ? havuzlar[i] : havuzlar[i].filter(x => x.bolum === b), aralik = (b, n) => { const h = havuz(n); return h.length ? b.ad + ' (m.' + h[0].madde + '–' + h.at(-1).madde + ')' : b.ad; };
+    konuSec('tek', BELGE_ADI[MADDE_MADDE[i]] + ': bölüm seç.', bankalar[i].bolumler.map(aralik), havuz, kimlik, b => oyna(havuz(b)));
+    const tus = el('div', '', 'buttons'); tus.append(dugme('Kanun veya Yönetmelik seç', belgeSec)); $('alan').append(tus); $('alan').querySelector('.konular button').focus();
+  };
+  belgeSec();
 }
 function maddeAc() {
   konuSec('madde', 'Her tur en çok 10 olay. Bilmediklerin yeniden gelir. Konu seç:', MADDE_KONULARI, maddeHavuzu, x => x.olay, konu => secmeli('madde', maddeSorulari(10, Math.random, konu, gorulenler().madde), s => ({

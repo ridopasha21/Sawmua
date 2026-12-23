@@ -1019,3 +1019,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `scripts/mevzuat_rejim.py`: belge başına `r` (rejim sıraları), dizinde `rejimler`. `scripts/mevzuat_yururluk.py`: belge başına `v` (durum sırası), dizinde `yururluk`. İkisi de `mevzuat-kur.py` sonunda çalışır, tek başına da çalıştırılabilir.
 - Yürürlük dayanakları: mevzuat.gov.tr (mülga metinleri ayrı tutar), `data/gumruk/tpsa.json`, `gozetim.json`, `kontenjan.json`, Bakanlığın yürürlükteki STA sayfası ve genelge listesi. Bu veriler yenilenince `mevzuat_yururluk.py` yeniden çalıştırılır.
 - Oyun soruları `data/oyun-mevzuat.js`, üretim `modules/oyunlar-mevzuat.js`. `alinti`, maddenin resmî metninde birebir geçmek zorunda; kanun değişince `tests/oyunlar-mevzuat.test.js` hangi sorunun düzeltileceğini söyler.
+
+### 23.12.2026 · Claude · Madde Madde oyunu
+
+- Sorular `data/mevzuat-soru/<belge>.json` içinde, bölüm bölüm ve elle yazılır: `[madde, soru, doğru, yanlış, alıntı]`. `sorusuz`: mülga ya da iptal maddeler ve nedeni. `askida`: metni değiştiği için oyundan çekilen maddeler.
+- `node scripts/mevzuat-soru-denetle.mjs` soruları `data/mevzuat/metin/` ile karşılaştırır. Kanun ya da Yönetmelik metni yenilenince `--askiya` ile çalıştırılır: metni değişen maddenin sorusu oyundan çekilir, yeni madde listeye yazılır, testler geçer. Soru yeniden yazılınca bölümüne konur ve `askida` listesinden silinir.
+- Denetim yalnız alıntının geçtiğini doğrular. Alıntının dışındaki bir değişiklik cevabı etkileyebilir; değişen maddede soru da okunur.

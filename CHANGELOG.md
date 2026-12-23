@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Her maddeden bir soru
+
+- Oyunlar’a “Madde Madde” geldi: Gümrük Kanunu’nun 262, Gümrük Yönetmeliği’nin 552 maddesinden birer soru, toplam 814. Hepsi “o mu, bu mu” türünde iki seçenekli. Kanun ya da Yönetmelik, sonra bölüm seçilir; her bölümde kaç soruyu bildiğin yazar.
+- Cevaptan sonra maddenin resmî metninden alıntı ve maddeye bağlantı görünür. Bilinmeyen sorular yeniden gelir.
+- Yürürlükten kaldırılan maddeler ile Danıştay’ın iptal ettiği Yönetmelik m.94 sorulmaz.
+
 ## 23.12.2026: Mevzuat oyunları, rejimler ve yürürlük durumu
 
 - Oyunlar’a Mevzuat bölümü geldi: “Hangi madde, neden?” (birbirine karışan iki madde), “Kaç gün, kaç kat?” (süre, ceza, muafiyet) ve “Dayanak Avcısı” (belgeler arası bağlardan). Cevapta kanun metninden alıntı ve maddeye bağlantı var.
