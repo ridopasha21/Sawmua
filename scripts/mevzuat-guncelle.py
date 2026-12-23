@@ -18,6 +18,7 @@ import importlib.util
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -177,6 +178,10 @@ def main():
         return 3
     shutil.rmtree(VERI)
     shutil.copytree(gecici, VERI)
+    # Maddesi değişen oyun soruları yeniden yazılana kadar sorulmaz.
+    if shutil.which('node'):
+        subprocess.run(['node', os.path.join(BURASI, 'mevzuat-soru-denetle.mjs'), '--askiya'])
+        sys.stdout.flush()
     print('ÖZET', json.dumps(o, ensure_ascii=False))
     return 0
 

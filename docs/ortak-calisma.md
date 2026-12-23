@@ -1026,3 +1026,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Belge sıraları sabittir (`sirala`); yeni belge sona eklenir. Bu düzen bozulursa her güncelleme bütün arama dosyalarını değiştirir ve depo hızla büyür.
 - Tebliğ ve kararların metni her gün değil, yedi günde bir yenilenir; bu arada önceki metin ve bağlar kullanılır.
 - Kanun metni değişip `tests/oyunlar-mevzuat.test.js` kalırsa ilgili soru yeni metne göre düzeltilir ya da çıkarılır; test atlanmaz.
+
+### 23.12.2026 · Claude · Madde Madde oyunu
+
+- Sorular `data/mevzuat-soru/<belge>.json` içinde, bölüm bölüm ve elle yazılır: `[madde, soru, doğru, yanlış, alıntı]`. `sorusuz`: mülga ya da iptal maddeler ve nedeni. `askida`: metni değiştiği için oyundan çekilen maddeler.
+- `node scripts/mevzuat-soru-denetle.mjs` soruları `data/mevzuat/metin/` ile karşılaştırır. Kanun ya da Yönetmelik metni yenilenince `--askiya` ile çalıştırılır: metni değişen maddenin sorusu oyundan çekilir, yeni madde listeye yazılır, testler geçer. Soru yeniden yazılınca bölümüne konur ve `askida` listesinden silinir.
+- Denetim yalnız alıntının geçtiğini doğrular. Alıntının dışındaki bir değişiklik cevabı etkileyebilir; değişen maddede soru da okunur.
+- Metin yenilenince `node scripts/mevzuat-soru-denetle.mjs --askiya` çalıştırılır (`mevzuat-guncelle.py` bunu kendisi yapar); askıya alınan maddelerin soruları güncel metinden yeniden yazılır.
