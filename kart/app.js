@@ -563,6 +563,7 @@ const metinYukle = () => metinSoz ??= Promise.all(BELGELER.filter(b => b.metin).
   try { const r = await fetch(new URL('../' + b.metin, import.meta.url)); if (r.ok) metinler[b.id] = await r.json(); } catch {}
 }));
 const grupBasligi = (ad, sayi) => el('li', ad + (sayi ? ' · ' + sayi : ''), 'oneri-grup');
+const butunMevzuat = q => { const li = el('li', '', 'oneri-mevzuat'); li.append(Object.assign(el('a', `Bütün mevzuatta ara: “${q.trim()}”`), { href: '../mevzuat/?q=' + encodeURIComponent(q.trim().slice(0, 100)) })); return li; };
 function mevzuatSatiri(h, q) {
   const li = el('li', '', 'oneri-mevzuat'), tur = { belge: 'Belge', madde: 'Madde', metin: 'Metin', rehber: 'Rehber', adim: 'Rehber adımı' }[h.tur];
   if (h.tur === 'rehber' || h.tur === 'adim') {
@@ -615,7 +616,7 @@ async function ara() {
     for (const p of pozlar) { const b = el('button', p.slice(0, 2) + '.' + p.slice(2), 'num'); b.type = 'button'; b.setAttribute('aria-label', 'Ne sormalı: ' + p.slice(0, 2) + '.' + p.slice(2)); b.addEventListener('click', () => { ol.hidden = true; soru.ac(p, pozlar, kodla ? '' : q); bolumeGit('#soru-bolum'); }); li.append(b); }
     parcalar.push(li);
   }
-  if (!kodla) parcalar.push(grupBasligi('Mevzuat ve rehberler', mevzuat.length), ...(mevzuat.length ? mevzuat.map(h => mevzuatSatiri(h, q)) : [el('li', 'Mevzuatta eşleşme yok.', 'muted')]));
+  if (!kodla) parcalar.push(grupBasligi('Mevzuat ve rehberler', mevzuat.length), ...(mevzuat.length ? mevzuat.map(h => mevzuatSatiri(h, q)) : [el('li', 'Kısa listede eşleşme yok.', 'muted')]), butunMevzuat(q));
   ol.replaceChildren(...parcalar);
   ol.hidden = false;
 }

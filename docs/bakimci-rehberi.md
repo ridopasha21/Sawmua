@@ -27,7 +27,8 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 |---|---|
 | `index.html`, `panel.css`, `panel.js` | Ana sayfa, ortak tema ve menü |
 | `hesap/`, `kart/`, `kemt/`, `avci/`, `tasit/`, `yolcu/`, `sorf/`, `oyunlar/` | Menüdeki sayfalar |
-| `mevzuat/`, `egitim/`, `muayene-kontrol/`, `vergi/`, `alkol-tutun/` | Ana sayfadan bağlanan, menüde olmayan sayfalar |
+| `mevzuat/` | Mevzuat kütüphanesi (menüde). Veri `data/mevzuat/`, yenileme `scripts/mevzuat-indir.py` ve `scripts/mevzuat-kur.py` |
+| `egitim/`, `muayene-kontrol/`, `vergi/`, `alkol-tutun/` | Ana sayfadan bağlanan, menüde olmayan sayfalar |
 | `modules/` | Arayüzden bağımsız motorlar ve veri okuyucular |
 | `kemt/calculate.js` | Vergi hesabı; Vergi Masası da bunu kullanır |
 | `data/` | Sitenin okuduğu veriler. Çoğu betikle üretilir. Elle düzenlemeden önce `scripts/` altında o dosyayı yazan betik var mı bak; varsa betiği çalıştır |

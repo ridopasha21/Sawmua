@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Mevzuat modülü
+
+- Mevzuat menüye geldi ve baştan kuruldu: uluslararası anlaşmalar, kanunlar, Cumhurbaşkanı ve Bakanlar Kurulu kararları, yönetmelikler, tebliğler, genelgeler ve Bakanlığın yayımladığı tasarruflu yazılar tek aramada. Tür ve konuya göre süzülür; metinlerin içinde de aranır.
+- Belgeler birbirine bağlı: her belgede neye dayandığı, neyin ona dayandığı, neyin onu değiştirdiği ya da kaldırdığı, hangi genelgelerin uygulamasını anlattığı görünür. Madde düzeyinde de çalışır (ör. Gümrük Kanunu m.235’i anan belgeler).
+- “gk 235” ya da “gümrük yönetmeliği 181” yazınca doğrudan madde açılır.
+- Bağlar yalnız metinlerdeki açık atıflardan, Bakanlığın genelge listesindeki notlardan ve Resmî Gazete başlıklarından çıkarıldı; belirsiz atıf bağlanmaz. Damping, gözetim ve kota tebliğlerinde metin yerine künye, bağ ve resmî bağlantı vardır.
+- Muayene rehberleri, değişiklik kaydı ve hesaplarda kullanılan kaynaklar aynı sayfada katlanmış olarak duruyor.
+
 ## 23.12.2026: Ürün güvenliği satırı tarihe bakıyor
 
 - GTİP Araştırma, GTİP Kartı, Sörf, saptırma karşılaştırması ve muayene kontrolü seçilen tarihi dikkate alır. Helal tebliği (2026/35) 25.09.2026’dan, değişen oyuncak listesi (2026/10 Ek-1) 11.07.2026’dan önceki tarihlere uygulanmaz.

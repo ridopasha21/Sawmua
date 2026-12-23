@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 // Yan menüsü olan bütün sayfalar ana sayfadaki araç listesinin aynısını gösterir; yalnız kendi sayfası işaretlidir.
-const SAYFALAR = ['index.html', 'vergi/index.html', 'alkol-tutun/index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html', 'yolcu/index.html', 'sorf/index.html', 'hesap/index.html', 'oyunlar/index.html', 'tanitim/index.html'];
+const SAYFALAR = ['index.html', 'vergi/index.html', 'alkol-tutun/index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html', 'yolcu/index.html', 'sorf/index.html', 'hesap/index.html', 'oyunlar/index.html', 'tanitim/index.html', 'mevzuat/index.html'];
 const oku = dosya => {
   const html = readFileSync(new URL('../' + dosya, import.meta.url), 'utf8');
   const nav = html.slice(html.indexOf('<nav class="nav-list"'), html.indexOf('</nav>', html.indexOf('<nav class="nav-list"')));
@@ -12,16 +12,17 @@ const oku = dosya => {
     .map(([, href, aktif, kod, ad]) => ({ yol: href.replace(kok, '/'), kod, ad: ad.trim(), aktif: Boolean(aktif) }));
 };
 
+// 23.12.2026: Mevzuat (mevzuat/) proje sahibinin isteğiyle menüye alındı.
 // 22.12.2026: GTİP tanıtım (tanitim/) proje sahibinin isteğiyle eklendi.
 // 22.12.2026: Oyunlar (oyunlar/) proje sahibinin isteğiyle eklendi.
 // 22.12.2026: Vergi Masası (hesap/) menüye proje sahibinin SAWMUA 3.0 isteğiyle eklendi.
 // 19.12.2026: menüde beş çalışma yeri var (Araştırma, KEMT, Tarife Karşılaştırma, Yabancı plakalı taşıt, Yolcu muayenesi). Menüden kalkan sayfalar adresinden açılmaya devam eder;
 // yan menüleri aynı listeyi gösterir ama kendileri listede olmadığı için işaretli bağlantı yoktur.
-const MENUDE = ['index.html', 'hesap/index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html', 'yolcu/index.html', 'sorf/index.html', 'oyunlar/index.html', 'tanitim/index.html'];
-test('yan menüler ana sayfadaki dokuz araçlık listeyle aynı; menüdeki sayfada yalnız kendisi işaretli', () => {
+const MENUDE = ['index.html', 'hesap/index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html', 'yolcu/index.html', 'sorf/index.html', 'oyunlar/index.html', 'tanitim/index.html', 'mevzuat/index.html'];
+test('yan menüler ana sayfadaki on araçlık listeyle aynı; menüdeki sayfada yalnız kendisi işaretli', () => {
   const ana = oku('index.html').map(({ yol, kod, ad }) => ({ yol, kod, ad }));
   assert.equal(ana.find(x => x.yol === '/avci/').ad, 'Tarife Karşılaştırma');
-  assert.deepEqual(ana.map(x => x.yol), ['/', '/hesap/', '/kart/', '/kemt/', '/avci/', '/tasit/', '/yolcu/', '/sorf/', '/oyunlar/', '/tanitim/']);
+  assert.deepEqual(ana.map(x => x.yol), ['/', '/hesap/', '/kart/', '/kemt/', '/avci/', '/tasit/', '/yolcu/', '/sorf/', '/oyunlar/', '/tanitim/', '/mevzuat/']);
   for (const dosya of SAYFALAR) {
     const liste = oku(dosya);
     assert.deepEqual(liste.map(({ yol, kod, ad }) => ({ yol, kod, ad })), ana, dosya);
@@ -35,10 +36,10 @@ test('ana sayfada ve mobil menüde Araştırma, KEMT, Tarife Karşılaştırma, 
     const html = readFileSync(new URL('../' + dosya, import.meta.url), 'utf8');
     const mobil = html.slice(html.indexOf('<nav class="mobile-nav"'));
     assert.match(mobil, /href="\.\.?\/avci\/"(?: aria-current="page")?>Tarife<\/a>/);
-    assert.deepEqual([...mobil.matchAll(/href="(?:\.\.?\/)([^"]*)"/g)].map(m => m[1]).slice(0, 10), ['', 'hesap/', 'kart/', 'kemt/', 'avci/', 'tasit/', 'yolcu/', 'sorf/', 'oyunlar/', 'tanitim/'], dosya);
+    assert.deepEqual([...mobil.matchAll(/href="(?:\.\.?\/)([^"]*)"/g)].map(m => m[1]).slice(0, 11), ['', 'hesap/', 'kart/', 'kemt/', 'avci/', 'tasit/', 'yolcu/', 'sorf/', 'oyunlar/', 'tanitim/', 'mevzuat/'], dosya);
   }
   const ana = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['hesap/', 'kemt/', 'kart/', 'avci/', 'sorf/', 'yolcu/', 'tasit/', 'oyunlar/', 'tanitim/']);
+  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['hesap/', 'kemt/', 'kart/', 'avci/', 'sorf/', 'yolcu/', 'tasit/', 'oyunlar/', 'tanitim/', 'mevzuat/']);
   assert.match(ana, /<form class="hizli-hesap" action="\.\/hesap\/" method="get"/);
 });
 

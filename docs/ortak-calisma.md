@@ -993,6 +993,15 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Üst satır her sayfada aynı: `.topbar > .breadcrumb > a.ust-ev (SM + sawmua) + .ust-sayfa`. Stil `panel.css` sonunda; büyük harf CSS ile verilir, metin HTML’de normal yazılır. Araştırma kendi üst şeridini korur.
 - `kemt/` dokunuşu: yalnız `index.html` üst satırı. Belge, hesap ve yazdırma değişmedi.
 
+### 23.12.2026 · Claude · Mevzuat modülü
+
+- `mevzuat/` menüde 10. sıraya alındı. Motor `modules/mevzuat-kutuphane.js` (testli), veri `data/mevzuat/`: `dizin.json` (künye), `iliski.json` (bağlar), `metin/`, `ara/` (metin arama dizini), `sozlesme-rg.json` (Resmî Gazete’den anlaşma başlıkları). Bu klasör elle düzenlenmez.
+- Üretim: `scripts/mevzuat-indir.py <önbellek> kunye|metin|genelge|sozlesme|rg|ocr`, sonra `scripts/mevzuat-kur.py <önbellek>`. Kapsam ve konular `scripts/mevzuat_secim.py`, anlaşma künyeleri `scripts/mevzuat_sozlesme.py`, bağ kuralları `scripts/mevzuat_iliski.py`.
+- Bağ türleri: `d` dayanır, `g` değiştirir, `k` kaldırır, `a` atıf yapar, `o` anlaşmayı onaylar ya da uygular. Kaldırma, yalnız belge adından hemen sonra “yürürlükten kaldırılmıştır” geliyorsa ya da Bakanlık listesi yazıyorsa kurulur. Emin olunmayan atıf bağlanmaz.
+- Risk Yönetimi ve Kontrol Genel Müdürlüğü ile Serbest Bölgeler genelgeleri ayrı numara dizisidir (`gnl-…-r`, `sbg-…`); Başbakanlık genelgeleri bunlarla karıştırılmaz.
+- `risk.ticaret.gov.tr` sunucudan kapalı; oradaki 17 Tek Pencere genelgesinde yalnız bağlantı var. Kararların bir bölümünün metni mevzuat.gov.tr’de yalnız yazı tipi bozuk PDF olduğu için sitede metni yok.
+- `data/mevzuat.js` ve `data/mevzuat-metin.js` değişmedi; hesap sayfaları ve Araştırma bunları kullanmayı sürdürür. `kemt/index.html`’de yalnız menü değişti.
+
 ### 23.12.2026 · Maviş · 2027 Taşıt süre aşımı tutarları
 
 - Resmî dayanak: [RG 10.12.2026/33456, Gümrük İşlemleri Seri 219](https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm), m.2 ve 5. GK m.241/1 tabanı 1.909 TL, yürürlük 01.01.2027.

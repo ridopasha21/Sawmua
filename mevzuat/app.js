@@ -1,6 +1,7 @@
 import { BELGELER, DEGISIKLIKLER } from '../data/mevzuat.js';
 import { REHBERLER } from '../data/rehberler.js';
-import { ara, eskimis, parca } from '../modules/mevzuat-search.js';
+import { ara, eskimis } from '../modules/mevzuat-search.js';
+import { TUR_SIRASI, enIyiMadde, kutuphane, resmiAdres, sade, turAdi, vurgula } from '../modules/mevzuat-kutuphane.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -8,7 +9,6 @@ const link = (text, href) => Object.assign(el('a', text), { href, target: '_blan
 const tr = d => d ? d.split('-').reverse().join('.') : '—';
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
 const byId = new Map(BELGELER.map(b => [b.id, b]));
-const metinler = {};
 
 function kunye(b) {
   const parts = [];
@@ -73,34 +73,271 @@ function renderChanges() {
     host.append(li);
   }
 }
-function renderResults() {
+// Rehberler, değişiklik kaydı ve hesap kaynakları: kütüphanede olmayan site notları.
+function renderNotes() {
   const q = $('q').value, host = $('results'); host.replaceChildren();
-  const hits = ara(q, { belgeler: BELGELER, rehberler: REHBERLER, metinler, degisiklikler: DEGISIKLIKLER });
-  $('count').textContent = q.trim() ? (hits.length ? hits.length + ' sonuç' : 'Sonuç yok. Farklı bir kelime dene veya resmî kaynakta ara.') : '';
+  const hits = ara(q, { belgeler: BELGELER, rehberler: REHBERLER, degisiklikler: DEGISIKLIKLER }).filter(h => ['degisiklik', 'rehber', 'adim'].includes(h.tur)).slice(0, 8);
   for (const h of hits) {
     const li = el('li');
-    if (h.tur === 'belge') { li.append(el('span', 'Belge', 'kind'), link(h.belge.ad, h.belge.url), el('small', h.belge.tur + ' · ' + kunye(h.belge))); }
-    else if (h.tur === 'madde') { li.append(el('span', 'Madde', 'kind'), link(h.belge.ad + ' m.' + h.madde.no, h.madde.url), el('small', h.madde.konu)); }
-    else if (h.tur === 'metin') { li.append(el('span', 'Metin', 'kind'), link(h.belge.ad + ' m.' + h.madde.no + (h.madde.baslik ? ' · ' + h.madde.baslik : ''), h.belge.url), el('small', parca(h.madde.metin, q))); }
-    else if (h.tur === 'degisiklik') {
-      const d = h.degisiklik;
-      li.append(el('span', 'Değişiklik', 'kind'), Object.assign(el('a', (h.belge?.ad ?? d.belge) + ' · değişiklik kaydı'), { href: '#' + degisiklikId(d) }), el('small', d.ozet));
+    if (h.tur === 'degisiklik') {
+      const d = h.degisiklik, a = Object.assign(el('a', (h.belge?.ad ?? d.belge) + ' · değişiklik kaydı'), { href: '#' + degisiklikId(d) });
+      a.onclick = () => { $('degisiklik-kutu').open = true; };
+      li.append(el('span', 'Değişiklik', 'kind'), a, el('small', d.ozet));
     }
-    else if (h.tur === 'rehber') { const a = Object.assign(el('a', h.rehber.baslik), { href: '#rehber-' + h.rehber.id }); a.onclick = () => { $('rehber-' + h.rehber.id).open = true; }; li.append(el('span', 'Rehber', 'kind'), a, el('small', h.rehber.ozet)); }
+    else if (h.tur === 'rehber') { const a = Object.assign(el('a', h.rehber.baslik), { href: '#rehber-' + h.rehber.id }); a.onclick = () => { $('rehber-kutu').open = true; $('rehber-' + h.rehber.id).open = true; }; li.append(el('span', 'Rehber', 'kind'), a, el('small', h.rehber.ozet)); }
     else { li.append(el('span', 'Adım ' + h.sira, 'kind'), el('span', h.adim.metin), el('small', h.rehber.baslik), refs(h.adim.dayanak)); }
     host.append(li);
   }
+  $('notlar').hidden = !hits.length;
 }
-// İçe aktarılmış resmî metinler (scripts/import-mevzuat.py çıktısı) varsa yüklenir; yoksa dizin bağlantılarıyla çalışır.
-async function loadTexts() {
-  await Promise.all(BELGELER.filter(b => b.metin).map(async b => {
-    try { const r = await fetch(new URL('../' + b.metin, import.meta.url)); if (r.ok) metinler[b.id] = await r.json(); } catch {}
-  }));
-  renderResults();
+
+// --- Kütüphane ---
+const VERI = new URL('../data/mevzuat/', import.meta.url);
+const getir = async yol => { const r = await fetch(new URL(yol, VERI)); if (!r.ok) throw new Error(yol + ' ' + r.status); return r.json(); };
+const bellek = new Map();
+const bir = yol => { if (!bellek.has(yol)) bellek.set(yol, getir(yol).catch(e => { bellek.delete(yol); throw e; })); return bellek.get(yol); };
+const SAYFA = 20;
+let K, D, tur = null, adet = SAYFA, istek = 0;
+const araVeri = {};
+const adres = (b, m) => '#belge=' + encodeURIComponent(b.i) + (m ? '&m=' + encodeURIComponent(m) : '');
+const maddeYaz = m => /^\d/.test(m) ? 'm.' + m : m.replace(/^(\S+) /, '$1 m.');
+
+function kunyeSatiri(b) {
+  const p = [turAdi(b)];
+  if (b.n && b.t !== 'teblig') p.push(b.n);
+  if (b.g) p.push((b.t === 'genelge' || b.t === 'yazi' ? '' : 'RG ') + tr(b.g) + (b.s ? '/' + b.s : '') + (b.m ? (b.m > 1 ? ` (${b.m}. mükerrer)` : ' (mükerrer)') : ''));
+  if (b.d) p.push(b.d);
+  return p.join(' · ');
 }
-renderGuides(); renderDocs(); renderChanges();
-$('q').addEventListener('input', renderResults);
+const kaldirildi = () => el('span', 'Yürürlükten kaldırılmış', 'mvz-kalkti');
+function vurgulu(tag, metin, kokler, cls) {
+  const n = el(tag, '', cls);
+  for (const x of vurgula(metin, kokler)) n.append(x.v ? el('mark', x.t) : x.t);
+  return n;
+}
+function belgeSatiri(b, m) {
+  const a = Object.assign(el('a', b.a), { href: adres(b, m) });
+  return a;
+}
+
+function turleriCiz() {
+  const host = $('turler');
+  for (const t of [null, ...TUR_SIRASI]) {
+    const b = el('button', t ?? 'Tümü', 'mvz-cip'); b.type = 'button'; b.setAttribute('aria-pressed', String(t === tur)); b.dataset.tur = t ?? '';
+    b.onclick = () => { tur = t; adet = SAYFA; for (const x of host.children) x.setAttribute('aria-pressed', String(x === b)); listele(); };
+    host.append(b);
+  }
+}
+
+async function listele() {
+  if (!K) return;
+  const no = ++istek, q = $('q').value.trim(), konu = $('konu').value === '' ? null : +$('konu').value;
+  const eksik = K.parcalar(q).filter(p => !araVeri[p]);
+  const ciz = tam => {
+    const hits = K.bul(q, { tur, konu, ara: araVeri }), host = $('kutuphane'); bakan.disconnect(); host.replaceChildren();
+    const kokler = K.kokler(q);
+    $('count').textContent = q ? (hits.length ? hits.length.toLocaleString('tr-TR') + ' belge' + (tam ? '' : ' · metinler aranıyor…') : tam ? 'Belge bulunamadı. Daha az ya da farklı sözcükle dene.' : 'Metinler aranıyor…')
+      : hits.length.toLocaleString('tr-TR') + ' belge, en çok anılanlar üstte';
+    for (const h of hits.slice(0, adet)) {
+      const li = el('li', '', 'mvz-satir'), ust = el('div', '', 'mvz-satir-ust');
+      ust.append(belgeSatiri(h.belge)); if (h.belge.y) ust.append(kaldirildi());
+      li.append(ust, el('small', kunyeSatiri(h.belge)));
+      if (K.etki[h.i]) li.append(el('span', K.etki[h.i].toLocaleString('tr-TR') + ' belge buna dayanıyor ya da atıf yapıyor', 'mvz-etki'));
+      host.append(li);
+      if (kokler.length && h.belge.x && tam) gorununce(li, () => alinti(li, h.belge, kokler, no));
+    }
+    const devam = $('devam'); devam.replaceChildren();
+    if (hits.length > adet) { const b = el('button', 'Daha fazla göster'); b.type = 'button'; b.onclick = () => { adet += SAYFA; listele(); }; devam.append(b); }
+  };
+  const mad = $('maddeye'), mi = q ? K.maddeIstegi(q) : null; mad.replaceChildren();
+  if (mi) { const a = Object.assign(el('a', `${mi.belge.a}, madde ${mi.madde}`, 'mvz-maddeye'), { href: adres(mi.belge, mi.madde) }); a.append(el('span', 'Maddeyi ve ilişkilerini aç')); mad.append(a); }
+  ciz(!eksik.length);
+  if (eksik.length) {
+    const r = await Promise.allSettled(eksik.map(async p => { araVeri[p] = await bir(`ara/${p}.json`); }));
+    if (no !== istek) return;
+    ciz(true);
+    if (r.some(x => x.status === 'rejected')) $('count').textContent += ' · bazı metinlerde arama yapılamadı, bağlantını kontrol et';
+  }
+}
+// Alıntı için belge metni indirilir; yalnız ekrana gelen satırlarda, boşuna veri harcanmasın.
+const bakan = new IntersectionObserver(L => { for (const x of L) if (x.isIntersecting) { bakan.unobserve(x.target); x.target.gorundu?.(); } }, { rootMargin: '200px' });
+function gorununce(n, f) { n.gorundu = f; bakan.observe(n); }
+async function alinti(li, b, kokler, no) {
+  try {
+    const m = await bir(`metin/${b.i}.json`); if (no !== istek) return;
+    const e = enIyiMadde(m, kokler); if (!e) return;
+    const p = el('p', '', 'mvz-alinti');
+    if (e.n) p.append(Object.assign(el('a', maddeYaz(e.n) + (e.b ? ' ' + e.b : '')), { href: adres(b, e.n) }), ' ');
+    p.append(vurgulu('span', e.parca, kokler)); li.append(p);
+  } catch {}
+}
+
+// --- Belge ekranı ---
+function dugum(b, dm, m) {
+  const li = el('li'), a = belgeSatiri(b, dm?.length === 1 ? dm[0] : null); li.append(a);
+  if (b.y) li.append(' ', kaldirildi());
+  li.append(el('small', kunyeSatiri(b)));
+  if (dm?.length || m?.length) {
+    const p = el('small', '', 'mvz-maddeler');
+    if (m?.length) p.append('Bu belgede: ', m.slice(0, 12).map(maddeYaz).join(', ') + (m.length > 12 ? ' …' : ''));
+    if (dm?.length) { if (m?.length) p.append(' · '); p.append('İlgili madde: '); dm.slice(0, 12).forEach((x, i) => p.append(i ? ', ' : '', Object.assign(el('a', maddeYaz(x)), { href: adres(b, x) }))); if (dm.length > 12) p.append(' …'); }
+    li.append(p);
+  }
+  return li;
+}
+function grupKutusu(g, acik) {
+  const d = el('details', '', 'mvz-grup g-' + g.yon + '-' + g.tur); d.open = acik;
+  const s = el('summary'); s.append(el('b', g.liste.length.toLocaleString('tr-TR')), el('span', g.ad)); d.append(s);
+  const ul = el('ul'); d.append(ul);
+  let n = 0;
+  const ekle = () => {
+    for (const x of g.liste.slice(n, n + 25)) ul.append(dugum(x.belge, x.dm, x.m));
+    n += 25; d.querySelector('button')?.remove();
+    if (n < g.liste.length) { const b = el('button', `Kalan ${g.liste.length - n} belgeyi göster`); b.type = 'button'; b.onclick = ekle; d.append(b); }
+  };
+  if (acik) ekle(); else d.addEventListener('toggle', () => { if (!n) ekle(); }, { once: true });
+  return d;
+}
+/** Dayanak haritası: üstte belgenin dayandıkları, ortada kendisi, altta ona dayananlar. */
+function harita(b) {
+  const g = K.gruplar(b.i), kat = K.zincir(b.i), aciklar = b.t === 'genelge' || b.t === 'yazi';
+  const anilan = aciklar && !kat.length ? (g.find(x => x.yon === 'cikan' && x.tur === 'a')?.liste ?? []).map(x => x.belge).filter(x => x.t !== 'genelge' && x.t !== 'yazi') : [];
+  const box = el('section', '', 'mvz-harita'); box.setAttribute('aria-label', 'İlişki haritası');
+  box.append(el('h2', 'Neye dayanıyor, neyi destekliyor'));
+  if (!g.length) { box.append(el('p', 'Bu belge için metinlerde açık bir bağ bulunamadı.', 'muted')); return box; }
+  const seri = el('div', '', 'mvz-katlar');
+  if (anilan.length) { box.append(el('p', 'Üstte, bu yazının uygulamasını anlattığı ya da andığı mevzuat var.', 'muted mvz-not')); kat.push(anilan); }
+  for (const k of kat) {
+    const r = el('div', '', 'mvz-katman');
+    for (const x of k.slice(0, 4)) { const a = belgeSatiri(x); a.className = 'mvz-dugum'; a.prepend(el('small', turAdi(x))); r.append(a); }
+    if (k.length > 4) r.append(el('small', `ve ${k.length - 4} belge daha`, 'muted'));
+    seri.append(r);
+  }
+  const ben = el('div', '', 'mvz-katman'), o = el('div', '', 'mvz-dugum mvz-ben'); o.append(el('small', turAdi(b)), b.a); ben.append(o); seri.append(ben);
+  box.append(seri);
+  const kutu = (liste, cls, baslik) => {
+    if (!liste.length) return;
+    const r = el('div', '', cls); if (baslik) r.append(el('h3', baslik));
+    for (const x of liste) r.append(grupKutusu(x, x.liste.length <= 6 && (x.tur !== 'a' || aciklar)));
+    box.append(r);
+  };
+  kutu(g.filter(x => x.yon === 'giren'), 'mvz-alt');
+  kutu(g.filter(x => x.yon === 'cikan'), 'mvz-ust', 'Bu belgenin andıkları');
+  return box;
+}
+
+async function belgeAc(id, madde) {
+  const b = K.belge(id), host = $('belge-gorunum');
+  $('liste-gorunum').hidden = true; host.hidden = false; host.replaceChildren();
+  const geri = Object.assign(el('a', '‹ Mevzuat listesi', 'mvz-geri'), { href: '#' });
+  if (!b) { host.append(geri, el('p', 'Bu belge dizinde yok. Bağlantı eski olabilir; listeden ara.')); return; }
+  document.title = b.a + ' · sawmua';
+  const bas = el('header', '', 'mvz-bas');
+  bas.append(el('p', D.konular[b.k], 'eyebrow'), el('h1', b.a));
+  if (b.y) bas.append(kaldirildi());
+  bas.append(el('p', kunyeSatiri(b), 'muted'));
+  const eylem = el('p', '', 'mvz-eylem'); eylem.append(link(b.u?.includes('resmigazete') ? 'Resmî Gazete’de aç' : 'Resmî metni aç', resmiAdres(b)));
+  (b.e ?? []).forEach((u, i) => eylem.append(link('Ek ' + (i + 1), u)));
+  bas.append(eylem);
+  const govde = el('div', '', 'mvz-govde'), metin = el('section', '', 'mvz-metin'), yan = harita(b);
+  metin.setAttribute('aria-label', 'Belge metni');
+  govde.append(yan, metin); host.append(geri, bas, govde);
+  if (!madde) scrollTo(0, 0);
+  if (!b.x) { metin.append(el('h2', 'Metin'), el('p', 'Bu belgenin metni sitede yok; resmî kaynaktan aç.', 'muted')); return; }
+  metin.append(el('p', 'Metin yükleniyor…', 'muted'));
+  let m; const belirtec = location.hash;
+  try { m = await bir(`metin/${b.i}.json`); } catch { metin.replaceChildren(el('p', 'Metin yüklenemedi. Bağlantını kontrol edip yeniden dene ya da resmî metni aç.')); return; }
+  if (belirtec !== location.hash) return;
+  metinCiz(metin, b, m, madde);
+}
+
+function metinCiz(host, b, m, madde) {
+  host.replaceChildren(el('h2', 'Metin'));
+  if (b.x === 2) host.append(el('p', 'Bu metin taranmış belgeden okundu; harf hataları olabilir. Resmî belgeyle karşılaştır.', 'warning'));
+  const sayi = K.maddeSayilari(b.i), numarali = m.filter(x => x.n);
+  if (m.length > 6 || JSON.stringify(m).length > 9000) {
+    const ara = el('div', '', 'mvz-ic-ara'), l = el('label', numarali.length > 6 ? 'Belge içinde ara ya da madde numarası yaz' : 'Belge içinde ara'), i = el('input'); i.type = 'search'; i.id = 'ic-ara'; l.htmlFor = 'ic-ara';
+    const s = el('p', '', 'muted'); s.setAttribute('role', 'status');
+    i.oninput = () => suz(i.value.trim(), s); ara.append(l, i, s); host.append(ara);
+  }
+  const kutular = [];
+  for (const x of m) {
+    const k = el('section', '', 'mvz-madde');
+    if (x.n) {
+      k.id = 'm-' + x.n; const h = el('h3'); h.append(Object.assign(el('a', /^\d/.test(x.n) ? 'Madde ' + x.n : x.n.replace(' ', ' Madde ')), { href: adres(b, x.n) })); if (x.b) h.append(' ' + x.b); k.append(h);
+    }
+    const g = el('div', '', 'mvz-yazi');
+    const yaz = kokler => { g.replaceChildren(); for (const p of (x.t ?? '').split('\n')) if (p) g.append(vurgulu('p', p, kokler)); };
+    kutular.push({ k, x, yaz, dolu: false });
+    if (x.n) {
+      const gr = K.gruplar(b.i, x.n);
+      if (gr.length) {
+        const d = el('details', '', 'mvz-bag'), n = sayi.get(x.n) ?? 0;
+        const kac = gr.filter(y => y.yon === 'cikan').reduce((t, y) => t + y.liste.length, 0);
+        d.append(el('summary', [n && `Bu maddeyi ${n} belge anıyor`, kac && `${n ? 'bu madde' : 'Bu madde'} ${kac} belgeye bağlanıyor`].filter(Boolean).join(' · ')));
+        d.addEventListener('toggle', () => { if (d.children.length < 2) for (const y of gr) d.append(grupKutusu(y, gr.length < 3)); });
+        if (x.n === madde) d.open = true;
+        k.append(d);
+      }
+    }
+    k.append(g); host.append(k);
+  }
+  // Uzun belgede yazı, görünür olmaya yaklaşınca basılır.
+  const doldur = e => { if (!e.dolu) { e.dolu = true; e.yaz([]); } };
+  if (kutular.length < 60) kutular.forEach(doldur);
+  else {
+    const io = new IntersectionObserver(L => { for (const x of L) if (x.isIntersecting) { doldur(kutular.find(e => e.k === x.target)); io.unobserve(x.target); } }, { rootMargin: '1200px' });
+    kutular.forEach(e => { e.k.style.setProperty('--boy', Math.round((e.x.t ?? '').length / 3) + 'px'); io.observe(e.k); });
+  }
+  function suz(q, s) {
+    const no = /^(?:m\.?|madde)?\s*(\d{1,3}(?:\/[a-z])?)$/i.exec(q), kokler = K.kokler(q); let n = 0;
+    for (const e of kutular) {
+      const v = !q || (no ? e.x.n === no[1].toUpperCase() : kokler.length > 0 && kokler.every(x => new RegExp('(?<![a-z0-9])' + x).test(sadeMetin(e))));
+      e.k.hidden = !v; if (v) { n++; e.dolu = true; e.yaz(no ? [] : kokler); }
+    }
+    s.textContent = q ? (n ? n + (numarali.length ? ' maddede' : ' bölümde') + ' bulundu' : 'Bu belgede bulunamadı.') : '';
+  }
+  if (madde) {
+    const e = kutular.find(y => y.x.n === madde);
+    if (e) { doldur(e); e.k.classList.add('mvz-secili'); maddeyeKay(e.k); }
+    else host.prepend(el('p', `Madde ${madde} bu belgede bulunamadı; belgenin tümü gösteriliyor.`, 'warning'));
+  }
+}
+/** Üstteki maddeler yazıldıkça sayfa boyu değişir; kullanıcı dokunana kadar madde yerinde tutulur. */
+function maddeyeKay(k) {
+  let n = 0, dur = false; const kes = () => { dur = true; };
+  for (const o of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(o, kes, { once: true, passive: true });
+  const adim = () => { if (dur || !k.isConnected || n++ > 14) return; k.scrollIntoView({ block: 'start' }); setTimeout(adim, 60); };
+  requestAnimationFrame(adim);
+}
+const sadeBellek = new WeakMap();
+function sadeMetin(e) { if (!sadeBellek.has(e.x)) sadeBellek.set(e.x, sade((e.x.b ?? '') + ' ' + (e.x.t ?? ''))); return sadeBellek.get(e.x); }
+
+function yon() {
+  const h = new URLSearchParams(location.hash.slice(1)), id = h.get('belge');
+  if (id && K) { belgeAc(id, h.get('m')); return; }
+  if (id) return;
+  $('belge-gorunum').hidden = true; $('liste-gorunum').hidden = false; document.title = 'Mevzuat · sawmua';
+  const hedef = /^#(rehber|degisiklik)-/.test(location.hash) && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (hedef) { hedef.closest('.mvz-kat').open = true; if (hedef.tagName === 'DETAILS') hedef.open = true; hedef.scrollIntoView({ block: 'center' }); }
+}
+
+renderGuides(); renderDocs(); renderChanges(); turleriCiz();
+let bekle;
+$('q').addEventListener('input', () => { adet = SAYFA; renderNotes(); clearTimeout(bekle); bekle = setTimeout(listele, 180); });
+$('konu').addEventListener('change', () => { adet = SAYFA; listele(); });
+addEventListener('hashchange', yon);
 const initial = new URLSearchParams(location.search).get('q');
 if (initial) $('q').value = initial.slice(0, 100);
-renderResults();
-loadTexts();
+renderNotes(); yon();
+try {
+  const [d, i] = await Promise.all([getir('dizin.json'), getir('iliski.json')]);
+  D = d; K = kutuphane(d, i);
+  const say = d.konular.map((_, n) => d.belgeler.filter(b => b.k === n).length);
+  d.konular.forEach((k, n) => $('konu').append(new Option(`${k} (${say[n]})`, n)));
+  $('kapsam-tarih').textContent = `Belgeler ${tr(d.kontrol)} günü resmî sitelerden alındı: ${d.belgeler.length.toLocaleString('tr-TR')} künye, ${d.belgeler.filter(b => b.x).length.toLocaleString('tr-TR')} tam metin, ${i.length.toLocaleString('tr-TR')} ilişki. Resmî Gazete’de anlaşma taraması ${tr(d.rg[0])} ile ${tr(d.rg[1])} arasını kapsar; daha eski onay kararları eksik olabilir.`;
+  yon(); listele();
+} catch (e) {
+  $('count').textContent = 'Mevzuat dizini yüklenemedi. Bağlantını kontrol edip sayfayı yenile.';
+  if (location.hash.startsWith('#belge=')) { $('liste-gorunum').hidden = false; }
+}
