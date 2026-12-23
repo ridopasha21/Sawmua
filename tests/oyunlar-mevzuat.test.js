@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BELGE_ADI, MADDE_IKILEM, MADDE_KONULARI, SURE_GRUPLARI, SURE_SORULARI, MADDE_MADDE } from '../data/oyun-mevzuat.js';
-import { bankaSorulari, maddeMaddeSorulari, dayanakHavuzu, dayanakSorulari, maddeHavuzu, maddeSorulari, sureHavuzu, sureSorulari } from '../modules/oyunlar-mevzuat.js';
-import { askiyaAl, BANKALAR, bankaOku, denetle, metinOku, yazi } from '../scripts/mevzuat-soru-denetle.mjs';
+import { alintiAdi, BELGE_ADI, MADDE_IKILEM, MADDE_KONULARI, SURE_GRUPLARI, SURE_SORULARI, MADDE_MADDE } from '../data/oyun-mevzuat.js';
+import { bankaSorulari, konuluSorular, maddeMaddeSorulari, dayanakHavuzu, dayanakSorulari, maddeHavuzu, maddeSorulari, sureHavuzu, sureSorulari } from '../modules/oyunlar-mevzuat.js';
+import { askiyaAl, askiyaAlKonulu, BANKALAR, bankaOku, denetle, denetleKonulu, KONULU, metinOku, yazi, yaziKonulu, yururluktekiMetin } from '../scripts/mevzuat-soru-denetle.mjs';
 
 const oku = y => JSON.parse(readFileSync(new URL('../data/mevzuat/' + y, import.meta.url), 'utf8'));
 const tohum = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -60,4 +60,24 @@ test('Madde Madde: bilinen madde sona kalır, iki seçenek karışık gelir', ()
   const h = bankaSorulari(bankaOku(BANKALAR[0])), ilk = maddeMaddeSorulari(h, 10, tohum(5)); assert.equal(ilk.length, 10);
   assert.ok(ilk.every(x => x.secenekler.length === 2 && x.secenekler.includes(x.dogru))); assert.ok(new Set(ilk.map(x => x.secenekler.indexOf(x.dogru))).size === 2);
   const g = ilk.map(x => x.kimlik); assert.ok(!maddeMaddeSorulari(h, 10, tohum(5), g).some(x => g.includes(x.kimlik)));
+});
+test('Rejim ve genelge: her sorunun belgesi yürürlükte, alıntısı metinde birebir geçer', () => {
+  const metin = yururluktekiMetin();
+  for (const i of KONULU) {
+    const b = bankaOku(i), q = konuluSorular(b); assert.deepEqual(denetleKonulu(b, metin), [], i + ': node scripts/mevzuat-soru-denetle.mjs');
+    assert.equal(new Set(q.map(x => x.kimlik)).size, q.length); assert.equal(new Set(b.konular.map(k => k.ad)).size, b.konular.length);
+    for (const x of q) {
+      assert.ok(x.soru.endsWith('?') && x.dogru && x.yanlis && x.dogru !== x.yanlis && x.bilgi.length > 20 && x.alinti.length > 9, x.soru);
+      assert.notEqual(alintiAdi(x.belge), x.belge, x.belge + ' adı data/oyun-mevzuat.js’te yok');
+      assert.ok(!metin(x.belge).some(y => /HİZMETE ÖZEL/.test(y.t ?? '')), x.belge + ' hizmete özel; oyunda kullanılmaz');
+    }
+  }
+  assert.equal(alintiAdi('gnl-2024-1-2'), '2024/1 sayılı Genelge');
+});
+test('Rejim ve genelge: belgesi yürürlükten kalkan ya da metni değişen soru askıya alınır', () => {
+  const q = (b, m, a) => [b, m, b + a + '?', 'a', 'b', 'bilgi', a], metin = i => ({ x: [{ n: '1', t: 'süre on gün' }], g: [{ t: 'izin' }, { t: 'aranmaz' }] })[i] ?? null;
+  const b = { konular: [{ ad: 'K', sorular: [q('x', '1', 'süre on gün'), q('x', '2', 'süre on gün'), q('g', null, 'izin aranmaz'), q('yok', null, 'izin')] }], askida: [] };
+  const bozuk = denetleKonulu(b, metin); assert.deepEqual(bozuk, [b.konular[0].sorular[1], b.konular[0].sorular[3]]);
+  const y = askiyaAlKonulu(b, bozuk); assert.equal(konuluSorular(y).length, 2); assert.deepEqual(y.askida.map(a => a[0]), ['K', 'K']);
+  assert.deepEqual(JSON.parse(yaziKonulu(y)), y); assert.deepEqual(denetleKonulu(y, metin), []);
 });

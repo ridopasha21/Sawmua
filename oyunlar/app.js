@@ -1,8 +1,8 @@
 import { asTl } from '../kemt/model.js';
 import { validDate } from '../hesaplama.js';
 import { ayrimHavuzu, ayrimSorulari, DUELLO_KIYMET, fasilKartlari, gorulenler, gorulenYaz, gtipSorulari, kisalt, kodIskeleti, KONULAR, noktali4, rekorlar, rekorYaz, soruSayisi, vergiSorulari, yapboz, yapbozAdaylari } from '../modules/oyunlar.js';
-import { BELGE_ADI, MADDE_KONULARI, MADDE_MADDE, SURE_GRUPLARI } from '../data/oyun-mevzuat.js';
-import { bankaSorulari, dayanakHavuzu, dayanakSorulari, maddeHavuzu, maddeMaddeSorulari, maddeSorulari, sureHavuzu, sureSorulari } from '../modules/oyunlar-mevzuat.js';
+import { alintiAdi, BELGE_ADI, MADDE_KONULARI, MADDE_MADDE, SURE_GRUPLARI } from '../data/oyun-mevzuat.js';
+import { bankaSorulari, dayanakHavuzu, dayanakSorulari, konuluSorular, maddeHavuzu, maddeMaddeSorulari, maddeSorulari, sureHavuzu, sureSorulari } from '../modules/oyunlar-mevzuat.js';
 import { cevapYaz, EN_AZ, harita, ustalik, ustalikSil, zayifFasillar } from '../modules/ustalik.js';
 
 const $ = id => document.getElementById(id);
@@ -27,6 +27,8 @@ const OYUN = {
   yapboz: { ad: 'GTİP Yapbozu', ozet: 'Kodu 12 haneye kadar kur: her basamakta cetvelin doğru satırını seç.', birim: 'hatasız', ac: yapbozAc },
   fasil: { ad: 'Fasıl Eşleştirme', ozet: 'Fasıl numarasını başlığıyla eşleştir.', birim: 'hamle', azIyi: true, ac: fasilAc },
   vergi: { ad: 'Hangisinin vergisi çok?', ozet: 'Aynı kıymette iki eşya. Vergiler sitenin hesap motorundan.', birim: 'doğru', ac: vergiAc },
+  rejim: { grup: 'mevzuat', ad: 'Rejim Dedektifi', ozet: 'O mu, bu mu? Transitten serbest bölgeye her rejimden günlük olaylar. Her cevapta kısa bir bilgi.', birim: 'doğru', ac: g => konuluAc('rejim', 'Hangi rejimden soralım?', g) },
+  genelge: { grup: 'mevzuat', ad: 'Genelge Ne Diyor?', ozet: 'O mu, bu mu? Kargodaki telefon, kırık ayna, kapıda bekleyen midye: genelgelerden gerçek durumlar.', birim: 'doğru', ac: g => konuluAc('genelge', 'Hangi konudan soralım?', g) },
   tek: { grup: 'mevzuat', ad: 'Madde Madde', ozet: 'O mu, bu mu? Gümrük Kanunu ve Gümrük Yönetmeliği’nin yürürlükteki her maddesinden bir soru.', birim: 'doğru', ac: tekAc },
   madde: { grup: 'mevzuat', ad: 'Hangi madde, neden?', ozet: 'O mu, bu mu? ' + maddeHavuzu().length + ' olay, her birinde birbirine karışan iki madde. Cevap kanun metninden alıntıyla.', birim: 'doğru', ac: maddeAc },
   sure: { grup: 'mevzuat', ad: 'Kaç gün, kaç kat?', ozet: 'Süreler, ceza katları, muafiyet sınırları: ' + sureHavuzu().length + ' soru.', birim: 'doğru', ac: sureAc },
@@ -76,27 +78,28 @@ function basla(k, fasillar = []) {
   const benim = tur;
   Promise.resolve(OYUN[k].ac(() => benim === tur, fasillar)).catch(() => { if (benim === tur) $('alan').replaceChildren(el('p', 'Oyun verisi yüklenemedi.'), dugme('Yeniden dene', () => basla(k, fasillar), 'primary')); });
 }
-function bitir(k, puan, baslik, yanlislar = []) {
+function bitir(k, puan, baslik, yanlislar = [], bilinenler = []) {
   const o = OYUN[k], yeni = rekorYaz(k, puan, o.azIyi);
   $('durum').textContent = '';
   const kutu = el('div', '', 'oyun-sonuc'), h = el('h3', baslik); h.tabIndex = -1;
   kutu.append(h, el('p', yeni ? 'Yeni rekor.' : 'En iyi: ' + rekorlar()[k] + ' ' + o.birim));
   if (yanlislar.length) { const ul = el('ul'); ul.append(...yanlislar.map(y => { const li = el('li', y.metin + ' '); if (y.gtip) { const a = el('a', 'Araştırma’da aç'); a.href = '../kart/?gtip=' + y.gtip.replaceAll('.', ''); li.append(a); } if (y.belge) li.append(belgeBagi(y.belge, y.madde, 'Mevzuatta aç')); return li; })); kutu.append(el('h4', 'Tekrar bak'), ul); }
+  if (bilinenler.length) { const d = el('details'), ul = el('ul'); ul.append(...bilinenler.map(m => el('li', m))); d.append(el('summary', 'Bildiklerinin kısa notları (' + bilinenler.length + ')'), ul); kutu.append(d); }
   const tus = el('div', '', 'buttons'); tus.append(dugme('Yeniden oyna', () => basla(k), 'primary'), dugme('Bütün oyunlar', () => menu(k)));
   kutu.append(tus); $('alan').replaceChildren(kutu); h.focus();
 }
-/** Seçmeli oyunların ortak akışı. ciz(soru) → {baslik, gorsel, not, secenekler:[{deger, ust, alt, gorsel}], dogru, aciklama(kutu), yanlis, fasil, kimlik} */
+/** Seçmeli oyunların ortak akışı. ciz(soru) → {baslik, gorsel, not, secenekler:[{deger, ust, alt, gorsel}], dogru, aciklama(kutu), yanlis, ogren, fasil, kimlik} */
 function secmeli(k, sorular, ciz) {
-  let i = 0, puan = 0; const yanlislar = [];
+  let i = 0, puan = 0, seri = 0; const yanlislar = [], bilinenler = [];
   const goster = () => {
-    if (i >= sorular.length) { bitir(k, puan, puan + ' / ' + sorular.length + ' doğru', yanlislar); return; }
+    if (i >= sorular.length) { bitir(k, puan, puan + ' / ' + sorular.length + ' doğru', yanlislar, bilinenler); return; }
     const s = ciz(sorular[i]), h = el('h3', s.baslik, 'soru'), sec = el('div', '', 'secenekler'), sonuc = el('div', '', 'cevap'); h.tabIndex = -1; sonuc.setAttribute('role', 'status');
     $('durum').textContent = 'Soru ' + (i + 1) + ' / ' + sorular.length + ' · ' + puan + ' doğru';
     for (const x of s.secenekler) {
       const b = dugme('', () => {
-        const bildi = x.deger === s.dogru; if (bildi) puan++; else yanlislar.push(s.yanlis); if (s.fasil) cevapYaz(s.fasil, bildi); if (s.kimlik) gorulenYaz(k, s.kimlik, bildi);
+        const bildi = x.deger === s.dogru; if (bildi) { puan++; seri++; if (s.ogren) bilinenler.push(s.ogren); } else { seri = 0; yanlislar.push(s.yanlis); } if (s.fasil) cevapYaz(s.fasil, bildi); if (s.kimlik) gorulenYaz(k, s.kimlik, bildi);
         for (const d of sec.children) { d.disabled = true; if (d.dataset.deger === s.dogru) { d.classList.add('dogru'); d.append(el('em', 'Doğru cevap')); } else if (d === b) { d.classList.add('yanlis'); d.append(el('em', 'Senin seçimin')); } }
-        sonuc.append(el('strong', bildi ? 'Doğru' : 'Yanlış')); s.aciklama(sonuc);
+        sonuc.append(el('strong', bildi ? 'Doğru' + (seri > 2 ? ', üst üste ' + seri : '') : 'Yanlış')); s.aciklama(sonuc);
         const ileri = dugme(i + 1 < sorular.length ? 'Sonraki' : 'Sonucu gör', () => { i++; goster(); }, 'primary'); sonuc.append(ileri);
         $('durum').textContent = 'Soru ' + (i + 1) + ' / ' + sorular.length + ' · ' + puan + ' doğru'; ileri.focus();
       });
@@ -111,7 +114,7 @@ const belgeBagi = (i, m, yazi) => { const a = el('a', yazi); a.href = '../mevzua
 /** Maddeden birebir alıntı ve o maddenin Mevzuat sayfasındaki yeri. */
 function dayanakYaz(k, s) {
   k.append(el('blockquote', '“…' + s.alinti + '…”'));
-  const p = el('p'); p.append(belgeBagi(s.belge, s.madde, BELGE_ADI[s.belge] + ' m.' + s.madde)); k.append(p);
+  const p = el('p'); p.append(belgeBagi(s.belge, s.madde, alintiAdi(s.belge) + (s.madde ? ' m.' + s.madde : ''))); k.append(p);
 }
 /** Konu seçimi: -1 karışık. havuz(konu) → sorular */
 function konuSec(oyun, giris, konular, havuz, kimlik, oyna) {
@@ -136,6 +139,16 @@ async function tekAc(gecerli) {
     const tus = el('div', '', 'buttons'); tus.append(dugme('Kanun veya Yönetmelik seç', belgeSec)); $('alan').append(tus); $('alan').querySelector('.konular button').focus();
   };
   belgeSec();
+}
+/** Rejim ve genelge oyunları: konu seçilir; cevabın altında kısa bilgi, belgeden alıntı ve bağlantı. */
+async function konuluAc(oyun, giris, gecerli) {
+  const banka = await getir('mevzuat-soru/' + oyun + '.json'); if (!gecerli()) return;
+  const hepsi = konuluSorular(banka), havuz = i => i < 0 ? hepsi : hepsi.filter(x => x.konu === i);
+  konuSec(oyun, 'Her tur en çok 10 soru. Bilmediklerin yeniden gelir. ' + giris, banka.konular.map(k => k.ad), havuz, x => x.kimlik, konu => secmeli(oyun, maddeMaddeSorulari(havuz(konu), 10, Math.random, gorulenler()[oyun]), s => {
+    const ogren = s.soru + ' ' + s.dogru + '. ' + s.bilgi;
+    return { kimlik: s.kimlik, baslik: s.soru, dogru: s.dogru, not: banka.konular[s.konu].ad, ogren, yanlis: { metin: ogren, belge: s.belge, madde: s.madde },
+      secenekler: s.secenekler.map(x => ({ deger: x, ust: x })), aciklama: k => { k.append(el('p', s.bilgi)); dayanakYaz(k, s); } };
+  }));
 }
 function maddeAc() {
   konuSec('madde', 'Her tur en çok 10 olay. Bilmediklerin yeniden gelir. Konu seç:', MADDE_KONULARI, maddeHavuzu, x => x.olay, konu => secmeli('madde', maddeSorulari(10, Math.random, konu, gorulenler().madde), s => ({

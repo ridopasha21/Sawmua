@@ -1033,3 +1033,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `node scripts/mevzuat-soru-denetle.mjs` soruları `data/mevzuat/metin/` ile karşılaştırır. Kanun ya da Yönetmelik metni yenilenince `--askiya` ile çalıştırılır: metni değişen maddenin sorusu oyundan çekilir, yeni madde listeye yazılır, testler geçer. Soru yeniden yazılınca bölümüne konur ve `askida` listesinden silinir.
 - Denetim yalnız alıntının geçtiğini doğrular. Alıntının dışındaki bir değişiklik cevabı etkileyebilir; değişen maddede soru da okunur.
 - Metin yenilenince `node scripts/mevzuat-soru-denetle.mjs --askiya` çalıştırılır (`mevzuat-guncelle.py` bunu kendisi yapar); askıya alınan maddelerin soruları güncel metinden yeniden yazılır.
+
+### 23.12.2026 · Claude · Rejim ve genelge oyunları
+
+- Sorular `data/mevzuat-soru/rejim.json` ve `genelge.json` içinde, konu konu: `[belge, madde ya da null, olay, doğru, yanlış, bilgi, alıntı]`. Genelgede madde numarası yoktur, alıntı bütün metinde aranır.
+- `node scripts/mevzuat-soru-denetle.mjs` bu iki dosyayı da denetler; `--askiya` belgesi yürürlükten kalkan ya da alıntısı metinde bulunmayan soruyu `askida` listesine alır.
+- Yeni soru yazarken genelgenin tamamı okunur: alıntı doğru olsa da kural yalnız belli bir durum için olabilir (örnek: 2017/10’da ücretsiz süre ilk 12 saattir). Sorular karışık geldiği için bir soru ötekine atıf yapmaz.
+- “HİZMETE ÖZEL” damgalı genelge kullanılmaz; birim testi bunu denetler.
+- Açık iş: 2025/6 sayılı Genelge 2001/33 ve 2004/8 sayılı genelgeleri kaldırıyor, Mevzuat’ta ikisi de “Yürürlükte görünüyor”. Kaldırma cümlesindeki sıralı genelge listesi bağa dönüşmüyor.
