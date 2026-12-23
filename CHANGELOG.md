@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Sayfa üstleri tek düzende
+
+- Bütün sayfaların üst satırı aynı oldu: solda ana sayfaya dönen SM simgesi, yanında büyük harfle sayfanın adı (ör. KEMT VARAKASI). Altındaki ana başlık da büyük harfle yazılır.
+- Başlığın üstündeki küçük yazılar kaldırıldı. Eğitim, Tarife çalışma, Muayene kontrol ve Tarih karşılaştırma sayfalarının üst satırındaki bağlantılar başlığın altına indi.
+- Yazdırılan belgeler değişmedi.
+
 ## 23.12.2026: Oyunlarda daha çok ve daha zor soru
 
 - “Hangisi, neden?” 16 sorudan 139 soruya çıktı. Her soru iki pozisyon arasında gerçek bir ikilemdir; gerekçesi, cetveldeki dayanağı ve varsa kararı değiştiren ayrıntı gösterilir. Konu seçilebilir (gıda, kimya, giyim, makine, ev ve diğer).

@@ -987,3 +987,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Yeni eşya eklemek: `TANITIM` dizisine kayıt, gerekirse `CIZIM`’e çizim. Testler kodların cetvelde, BTB numaralarının `data/btb` içinde bulunduğunu ve bütün bölümlerin dolu olduğunu denetler. Ek çizimler `tanitim/cizim-ek.js`; hazır eşya eşlemesi `EK_GORSEL` (`data/tanitim.js`) ve `ESYA_GORSEL` (`data/oyun-gorsel.js`), bir eşya yalnız birinde bulunur. Hazır eşyaya satır eklenince çizimi de eklenmelidir, yoksa birim testi kalır.
 - `kemt/index.html`’de yalnız menü değişti.
 - Testler: `tests/tanitim.test.js`, `e2e/tanitim.spec.js`.
+
+### 23.12.2026 · Claude · Sayfa üstleri tek düzende
+
+- Üst satır her sayfada aynı: `.topbar > .breadcrumb > a.ust-ev (SM + sawmua) + .ust-sayfa`. Stil `panel.css` sonunda; büyük harf CSS ile verilir, metin HTML’de normal yazılır. Araştırma kendi üst şeridini korur.
+- `kemt/` dokunuşu: yalnız `index.html` üst satırı. Belge, hesap ve yazdırma değişmedi.

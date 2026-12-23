@@ -192,3 +192,14 @@ a[href$="tanitim/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 /* Çok dar telefonda geniş tablo sayfayı değil kendini kaydırır; ülke seçimi kutusuna sığar. */
 @media screen and (max-width:360px){#docs,#kart .okunus{display:block;max-width:100%;overflow-x:auto}.kart-agac,#kart,#agac-kap{min-width:0;max-width:100%}#mense{width:100%;min-width:0}}
 .tanit-kart{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;max-width:620px;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--sub);color:var(--fg);text-decoration:none}.tanit-kart:hover{border-color:var(--gold)}.tanit-resim{background:#eef4f2;border-radius:7px;overflow:hidden;line-height:0}.tanit-resim svg{width:100%;height:auto}.tanit-kart>span+span{display:grid;gap:2px;font-size:.86rem;line-height:1.4}.tanit-kart small{color:var(--muted)}
+/* Sayfa üstü: her sayfada aynı düzen. Solda ana sayfaya dönen marka, yanında sayfanın adı; altındaki ana başlık da büyük harfli (lang="tr" sayesinde i → İ). */
+.breadcrumb{display:flex;align-items:center;gap:11px;min-width:0;font-size:.86rem}
+.breadcrumb .ust-ev{display:flex;align-items:center;gap:9px;min-height:44px;padding:0;color:var(--muted);text-decoration:none}
+.breadcrumb .mark{flex-basis:34px;width:34px;height:34px;border-radius:9px;font-size:.76rem}
+.ust-marka,.ust-sayfa{font-weight:750;letter-spacing:.07em;line-height:1.25;text-transform:uppercase}
+.ust-marka{font-weight:650}a.ust-ev:hover .ust-marka{color:var(--link)}
+.ust-sayfa{min-width:0;padding-left:11px;border-left:1px solid var(--line);color:var(--fg);overflow-wrap:anywhere}
+@media screen{:is(.hero,.masa-bas,.giris-metin) h1,.kart-ust .kart-ust-baslik{text-transform:uppercase;letter-spacing:.015em;line-height:1.18}:is(.hero,.masa-bas) h1{font-size:clamp(1.32rem,2.3vw,1.8rem)}}
+@media(min-width:921px){.breadcrumb .mark{display:none}}
+@media(max-width:640px){.ust-marka{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ust-sayfa{padding-left:0;border-left:0}}
+@media(max-width:360px){.breadcrumb{gap:8px}.ust-sayfa{font-size:.74rem;letter-spacing:.02em}.topbar{gap:8px}}
