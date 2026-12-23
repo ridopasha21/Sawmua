@@ -8,6 +8,8 @@
   iliski.json           belgeler arası ilişkiler: [kaynak sırası, tür, kaynak madde, hedef sırası, hedef madde]
   metin/<kimlik>.json   belgenin maddeleri [{n, b, t}]
   ara/<ön ek>.json      metin arama dizini: {sözcük kökü: [belge sıraları arasındaki farklar]}
+  (Önceki veriden: önbellekte metni olmayan belgenin metni ve bağları korunur; resmî siteden çıkan belge silinmez, “z” alır;
+  belgelerin sırası değişmez, yeni belge sona eklenir. Böylece günlük güncellemede yalnız değişen dosyalar değişir.)
   sozlesme-rg.json      Resmî Gazete'de anlaşma ve sözleşme başlıkları (yeniden taramaya gerek kalmasın diye saklanır)
 """
 import collections
@@ -16,6 +18,7 @@ import glob
 import html
 import importlib.util
 import json
+import multiprocessing
 import os
 import re
 import shutil
@@ -86,15 +89,18 @@ def mevzuat_belgeleri(k):
             n = f'{n[:4]}/{n[4:]}' if n[:2] == '20' else f'{n[:2]}/{n[2:]}'
         if v['t'] in (7, 21, 3):
             n = ''                        # sitenin iç sıra numarası; yönetmeliğin sayısı değildir
-        if v['t'] == 9:
+        teblig = v['t'] == 9 or v['t'] == 7 and re.search(r'TEBLİĞ\s*(\([^()]*\))?\s*$', v['ad'].upper().replace('i', 'İ'))   # bazı tebliğler sitede yönetmelik türünde
+        if 'u' in v:
+            n = f"{v['rg'][-4:]}/{n}"
+        if teblig:
             m = re.search(r'(?:SERİ|SIRA|TEBLİĞ|TEBLİĞ SIRA|İTHALAT|İHRACAT|ÜRÜN GÜVENLİĞİ VE DENETİMİ)\s*(?:NO|NUMARASI)?\s*:?\s*([\dA-Z/.-]*\d)', v['ad'].upper().replace('i', 'İ'))
             n = m[1] if m else ''
         # Sitede sayı “31351 (3. Mükerrer)” biçiminde de gelir.
         r = re.match(r'(\d{2,5})\s*(?:\(?\s*(?:(\d)\.?\s*)?m[üu]kerrer)?', SAYI_DUZELT.get(i, v['sayi'] or ''), re.I)
         s = r[1] if r and int(r[1]) else ''
         muk = int(r[2] or 1) if r and re.search('kerrer', r[0], re.I) else 1 if v['muk'] == 'EVET' else 0
-        out.append({'i': i, 't': TUR[v['t']], 'n': n, 'a': baslik(v['ad']), 'k': konu, 'g': iso(v['rg']), 's': s, 'm': muk,
-                    '_kabul': iso(v['kabul'])})
+        out.append({'i': i, 't': 'teblig' if teblig else TUR[v['t']], 'n': n, 'a': baslik(v['ad']), 'k': konu, 'g': iso(v['rg']), 's': s, 'm': muk,
+                    '_kabul': iso(v['kabul']), **({'u': v['u'], '_pdf': v['u']} if 'u' in v else {})})
     return out
 
 
@@ -265,12 +271,58 @@ def metinler(k, belge):
             if os.path.exists(f'{k}/pdf/{ad}'):
                 isler.append((b['i'], 'pdf', f'{k}/pdf/{ad}', f'{k}/ocr/{ad[:-4]}.txt'))
     out = {}
-    with ProcessPoolExecutor() as ex:
+    with ProcessPoolExecutor(mp_context=multiprocessing.get_context('fork')) as ex:
         for i, m, kaynak in ex.map(_oku, isler, chunksize=8):
             m = [x for x in m or () if x['t'].strip() or x['b']]
             if sum(len(x['t']) for x in m) > 60:
                 out[i] = (m, kaynak)
     return out
+
+
+# --- önceki veri ---
+
+def onceki_veri():
+    if not os.path.exists(CIKTI + '/dizin.json'):
+        return {'belgeler': [], 'konular': []}, []
+    return json.load(open(CIKTI + '/dizin.json')), json.load(open(CIKTI + '/iliski.json'))
+
+
+def cikanlar(eski, kimlik, kunye, kontrol):
+    """Önceki veride olup artık resmî sitede bulunmayan belgeler. Künyesi duran ama seçimden çıkarılan belge buraya girmez."""
+    out = []
+    for b in eski['belgeler']:
+        if b['i'] in kimlik or b['i'] in kunye or b['t'] == 'sozlesme' or b['i'].startswith('22.'):
+            continue
+        out.append({'n': '', 'g': None, 's': '', 'm': 0, **{a: v for a, v in b.items() if a not in 'xyrv' and a != 'vt'}, 'k': eski['konular'][b['k']],
+                    'z': b.get('z', kontrol), '_kabul': b.get('c'), '_seri': 'sb' if b['i'].startswith('sbg-') else 'r' if b['i'].endswith('-r') else '',
+                    **({'y': 1} if b.get('y') else {})})
+    return out
+
+
+def sirala(eski, belge):
+    """Eski belgeler yerinde kalır; yeniler boşalan yerlere, sonra sona yazılır."""
+    yer = {b['i']: n for n, b in enumerate(eski['belgeler'])}
+    out = [None] * len(yer)
+    yeni = []
+    for b in belge:
+        if b['i'] in yer:
+            out[yer[b['i']]] = b
+        else:
+            yeni.append(b)
+    for n, x in enumerate(out):
+        if x is None and yeni:
+            out[n] = yeni.pop(0)
+    out += yeni
+    for n in range(len(out)):
+        while n < len(out) and out[n] is None:
+            out[n] = out.pop()
+    return [x for x in out if x]
+
+
+def yururlukteki_stalar(k):
+    """Bakanlığın yürürlükteki STA sayfası → anlaşma adları. Sayfa inmediyse None."""
+    s = ''.join(open(y).read() for y in glob.glob(k + '/sayfa/sta-*.html'))
+    return sorted(set(re.findall(r'yururlukte-bulunan-stalar/([a-z0-9-]+)"', s))) or None
 
 
 # --- arama dizini (modules/mevzuat-kutuphane.js ile aynı sadeleştirme) ---
@@ -294,16 +346,23 @@ def _iliski(a):
     return b['i'], iliski.iliskiler(b, m, coz)
 
 
-def main():
-    k = os.path.abspath(sys.argv[1])
-    kontrol = sys.argv[2] if len(sys.argv) > 2 else dt.date.today().isoformat()
+def main(k, kontrol, tam=None):
+    """tam: bütün metinler bu gün yeniden indirildiyse o gün."""
     os.makedirs(CIKTI, exist_ok=True)
     genelgeler, genelge_il = genelge_belgeleri(k)
     rg, rg_il, aralik = rg_sozlesmeleri(k)
     belge = sozlesme.belgeler() + rg + mevzuat_belgeleri(k) + genelgeler + diger_belgeler(k)
+    eski, eski_il = onceki_veri()
+    belge += cikanlar(eski, {b['i'] for b in belge}, json.load(open(k + '/kunye.json')), kontrol)
+    belge = sirala(eski, belge)
     kimlik = {b['i']: b for b in belge}
     assert len(kimlik) == len(belge), [i for i, n in collections.Counter(b['i'] for b in belge).items() if n > 1]
     metin = metinler(k, belge)
+    onceki = {b['i']: b for b in eski['belgeler']}
+    for b in belge:
+        e = onceki.get(b['i'], {})
+        if b['i'] not in metin and e.get('x') and (not b.get('_pdf') or b['_pdf'] == e.get('u')):
+            metin[b['i']] = ([{'n': '', 'b': '', 't': '', **x} for x in json.load(open(f"{CIKTI}/metin/{b['i']}.json"))], e['x'])
 
     # Konusu listeden gelmeyen genelge ve yazılar: ad, olmazsa metnin başı
     for b in belge:
@@ -313,10 +372,15 @@ def main():
 
     coz = iliski.Cozucu(belge)
     il = {(kay, t, '', h, '') for kay, t, _, h, _ in genelge_il | rg_il}
-    with ProcessPoolExecutor() as ex:
+    with ProcessPoolExecutor(mp_context=multiprocessing.get_context('fork')) as ex:
         for i, r in ex.map(_iliski, [(coz, kimlik[i], m) for i, (m, _) in metin.items()], chunksize=24):
             for t, km, h, hm in r:
                 il.add((i, t, km, h, hm))
+    # Metni bu kez indirilmeyen ve sitede metni tutulmayan mevzuatın bilinen bağları korunur.
+    for a, t, km, h, hm in eski_il:
+        a, h = eski['belgeler'][a]['i'], eski['belgeler'][h]['i']
+        if a in kimlik and a not in metin and (re.match(r'\d', a) or kimlik[a].get('z')):
+            il.add((a, t, km, h, hm))
     # Metni alınamayan değişiklik karar ve tebliğleri: adından
     il |= iliski.addan(belge, coz)
     # Aynı iki belge arasında ad ya da listeden gelen güçlü ilişki varsa, maddesiz atıf tekrar yazılmaz.
@@ -353,7 +417,11 @@ def main():
     for x, b in zip(kayit, belge):
         if b.get('_kabul') and b['t'] in ('kanun', 'khk'):
             x['c'] = b['_kabul']
-    yaz(CIKTI + '/dizin.json', {'kontrol': kontrol, 'rg': aralik, 'konular': konular, 'ara': sorted(dizin), 'belgeler': kayit})
+    # Listelerde görülen ama belge olmayan PDF'ler: günlük güncelleme bunları her gün “yeni” sanmasın.
+    bilinen = {indir.dosya_adi(u) for b in belge for u in [b.get('u'), *b.get('e', [])] if u}
+    diger_pdf = sorted(({n[:-4] for n in os.listdir(k + '/pdf')} | set(eski.get('digerpdf') or ())) - {n[:-4] for n in bilinen})
+    sta = yururlukteki_stalar(k) or eski.get('sta')
+    yaz(CIKTI + '/dizin.json', {'kontrol': kontrol, 'tam': tam or eski.get('tam') or kontrol, 'rg': aralik, 'sta': sta, 'digerpdf': diger_pdf, 'konular': konular, 'ara': sorted(dizin), 'belgeler': kayit})
     yaz(CIKTI + '/iliski.json', sorted([sira[a], t, km, sira[h], hm] for a, t, km, h, hm in il))
     rejim.calistir(CIKTI)
     yururluk.calistir(CIKTI)
@@ -365,4 +433,5 @@ def main():
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    main()
+    _gun = sys.argv[2] if len(sys.argv) > 2 else dt.date.today().isoformat()
+    main(os.path.abspath(sys.argv[1]), _gun, _gun)

@@ -24,7 +24,7 @@ KONULAR = [
     ('Gümrük işlemleri', r'gümrük|yolcu beraber|antrepo|yetkilendirilmiş yükümlü|geçici ithal|hızlı kargo|tek pencere|elektronik ticaret gümrük'),
     ('İhracat ve devlet destekleri', r'ihraca|dış ticaret sermaye|sektörel dış ticaret|ofset|offset|turquality|döviz kazandırıcı|markalaş'),
     ('İthalat', r'ithal'),
-    ('Dış ticaret', r'dış ticaret|sınır ticaret|ticari hak|çifte kullanım|çift kullanım|ticaret bakanlığı|yurt ?dışı müteahhitlik|serbest dolaşım'),
+    ('Dış ticaret', r'dış ticaret|ticaretin kolaylaştır|dünya ticaret örgütü|sınır ticaret|ticari hak|çifte kullanım|çift kullanım|ticaret bakanlığı|yurt ?dışı müteahhitlik|serbest dolaşım'),
     ('Fikri ve sınai haklar', r'sınai mülkiyet kanun|fikir ve sanat eserleri kanun|sınai mülkiyet kanununun uygul'),
     ('İzin ve kontrole tabi eşya', r'nesli tehlike|ozon tabaka|florlu sera|kimyasal silah|uyuşturucu maddelerin mürak|uyuşturucu maddeler|psikotrop|prekürsör|kültür ve tabiat|kültür varlık|bitki karantina|veteriner|bitki sağlığı|ateşli silah|patlayıcı madde|tekel dışı|radyoaktif (madde|atık)|atık.*sınır ötesi|atıkların|etil alkol|tütün mamul|tütün, tütün|alkollü içki|petrol piyasası kanun|akaryakıt|nükleer.*(kontrol|ihrac)|beşeri tıbbi.*ruhsat|tıbbi cihaz (yönet|tebl)|kozmetik|helal'),
     ('Usul ve ceza', r'^kabahatler kan|^idari yargılama usul|^tebligat kan|^türk ceza kan|^ceza muhakemesi kan|^türk ticaret kan|elektronik imza kanunu|bilgi edinme hakkı kanunu'),

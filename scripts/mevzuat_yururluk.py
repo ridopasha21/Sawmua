@@ -9,6 +9,10 @@ import datetime as dt
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mevzuat_sozlesme as sozlesme  # noqa: E402
 
 KLASOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 # kod → [renk grubu, görünen ad, dayanak]; {k}: kontrol günü
@@ -22,6 +26,7 @@ DURUM = {
     'gnl': ['var', 'Yürürlükte görünüyor', 'Bakanlığın listesinde ve sonraki genelgelerde kaldırıldığına dair not bulunmadı ({k}).'],
     'soz': ['var', 'Yürürlükte görünüyor', 'Resmî kaynaklarda sona erdiğine dair kayıt bulunmadı; güncel taraf durumu ayrıca kontrol edilmedi.'],
     'kalkti': ['yok', 'Yürürlükten kaldırılmış', 'Resmî listedeki nottan ya da kaldıran belgenin metninden.'],
+    'cikti': ['yok', 'Güncel listeden çıkmış', 'Belge resmî sitenin güncel listesinde artık yok. Kaldırılmış ya da yenilenmiş olabilir; burada son görülen hâli duruyor.'],
     'donem': ['yok', 'Dönemi geçmiş', 'Adında yazan yıl ya da dönem bitti.'],
     'listedeyok': ['yok', 'Yürürlükteki listede yok', 'Bakanlığın yürürlükteki önlemler listesinde bu belge yok. Önlem bitmiş, yenilenmiş ya da belge yalnız soruşturmayla ilgili olabilir.'],
     'ileri': ['ileri', 'Henüz yürürlükte değil', 'Metnine göre yürürlük tarihi gelmedi.'],
@@ -29,8 +34,7 @@ DURUM = {
     'onay': ['ara', 'Onay belgesi', 'Anlaşmayı onaylar ya da uygun bulur. Anlaşmanın yürürlüğe girdiği tarih ayrıca ilan edilir; burada doğrulanmadı.'],
     'belirsiz': ['ara', 'Doğrulanmadı', 'Resmî kaynakta duruyor ama hâlâ uygulandığı doğrulanamadı; dönemi bitmiş olabilir.'],
 }
-YURURLUKTEKI_STA = set('''efta makedonya bosna-hersek fas filistin misir arnavutluk gurcistan karadag sirbistan morityus guney-kore malezya moldova faroe
-    singapur kosova birlesik-krallik bae katar sili tunus ukrayna venezuela'''.split())   # yururlukte-bulunan-stalar sayfası, 23.12.2026
+STA_SAYFASI = {'sta-' + x[0]: x[5] for x in sozlesme.ULKE if x[5]}   # anlaşma → Bakanlığın sayfasındaki adı
 # Sitedeki hesapların ve listelerin güncel dayanağı olan kararlar
 TEMEL = {'20.5.3350', '20.5.3351', '20.5.200915481'}
 ONLEM, GOZETIM, KOTA = 'Damping, sübvansiyon ve korunma', 'Gözetim', 'Kota ve tarife kontenjanı'
@@ -47,18 +51,20 @@ def onlem_kayitlari(tpsa):
     return {(True, x['teblig']) for x in tpsa['damping']} | {(False, t['no']) for x in tpsa['korunma'] for t in x['tebligler'] if 'Soruşturma' not in t['tur']}
 
 
-def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun):
+def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun, sta=()):
     ad = _f(b['a'])
     if b.get('y') or re.search(r'^mülga\b', ad):
         return 'kalkti', None
+    if b.get('z'):
+        return 'cikti', b['z']
     if b['t'] == 'sozlesme':
         if b['i'].startswith('rg-'):
             return 'onay', None
         if b['i'].startswith('sta-') or b['i'].startswith('soz-'):
-            return ('sta' if b['i'].split('-', 1)[1] in YURURLUKTEKI_STA else 'soz'), None
+            return ('sta' if STA_SAYFASI.get(b['i']) in sta else 'soz'), None
     if b['t'] in ('genelge', 'yazi'):
         return ('degisiklik' if re.search(r'yürürlükten kald', ad) else 'gnl'), None
-    if not MBS.match(b['i']):
+    if not MBS.match(b['i']) and b['t'] != 'cbgenelge':
         return 'belirsiz', None
     metin = '\n'.join((x.get('b') or '') + ' ' + (x.get('t') or '') for x in maddeler)
     if re.match(r'.{0,400}\(Mülga:\s*RG', metin, re.S) and len(re.findall(r'\(Mülga', metin)) >= max(2, len([x for x in maddeler if x.get('n')])):
@@ -94,7 +100,7 @@ def calistir(klasor=None, bugun=None):
     kod = list(DURUM)
     for b in d['belgeler']:
         m = oku(f"{klasor}/metin/{b['i']}.json") if b.get('x') and MBS.match(b['i']) else []
-        v, t = belirle(b, d['konular'][b['k']], m, onlem, tpsa['meta']['damping']['listeTarihi'], gozetim, kontenjan, bugun)
+        v, t = belirle(b, d['konular'][b['k']], m, onlem, tpsa['meta']['damping']['listeTarihi'], gozetim, kontenjan, bugun, set(d.get('sta') or ()))
         b['v'] = kod.index(v)
         b.pop('vt', None)
         if t:

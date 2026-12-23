@@ -37,6 +37,7 @@ RG = 'https://www.resmigazete.gov.tr/'
 GENELGE = TB + 'gumruk-islemleri/mevzuat/genelge/'
 YAZI = TB + 'gumruk-islemleri/mevzuat/tasarruflu-yazilar/'
 SB = TB + 'serbest-bolgeler/serbest-bolgeler-mevzuati/serbest-bolgeler-genel-mudurlugu-genelgeleri'
+STA = TB + 'dis-iliskiler/serbest-ticaret-anlasmalari/yururlukte-bulunan-stalar'
 ARAMALAR = ('gümrük|ithalat|ihracat|dış ticaret|serbest bölge|kaçakçılık|menşe|kambiyo|parasının kıymeti|dahilde işleme|hariçte '
             'işleme|antrepo|transit|tarife|damping|haksız rekabet|korunma önlem|gözetim|kota|sübvansiyon|telafi edici|ek mali yükümlülük|serbest '
             'ticaret|gümrük birliği|ticaret politikası|ürün güvenliği|teknik mevzuat|piyasa gözetimi|standardizasyon|teknik düzenlemeler|katma değer '
@@ -64,6 +65,10 @@ SOZLESME = {   # bu metinler Türkçe ve metin katmanı okunur olduğu için al�
 }
 
 
+KAPALI = 'risk.ticaret.gov.tr'   # sunuculara kapalı; bu genelgeler yalnız bağlantıyla verilir
+HATALAR = []   # açılamayan adresler; mevzuat-guncelle.py eksik indirmeyle veri kurmasın diye bakar
+
+
 def adres(u):
     p = urllib.parse.urlsplit(urllib.parse.urljoin(TB, html.unescape(u).strip()))
     return urllib.parse.urlunsplit(('https', p.netloc, urllib.parse.quote(urllib.parse.unquote(p.path), safe="/()',;:@&=+$!*~-._"), '', ''))
@@ -74,10 +79,16 @@ def getir(u, deneme=3):
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA}), timeout=60) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            hata = e
+            if e.code == 404:
+                break
+            time.sleep(1 + i)
         except Exception as e:
             hata = e
             time.sleep(1 + i)
     print('HATA', u, hata, flush=True)
+    HATALAR.append((u, getattr(hata, 'code', None)))
     return None
 
 
@@ -123,6 +134,7 @@ def kunye(k):
                     time.sleep(1.5)
             if not d or 'data' not in d:
                 print('HATA', a, flush=True)
+                HATALAR.append(('künye araması: ' + a[0] + ' / ' + a[1], None))
                 break
             out += d['data']
             bas += 100
@@ -134,7 +146,11 @@ def kunye(k):
     with ThreadPoolExecutor(5) as ex:
         for liste in ex.map(hepsi, [(a, t) for a in ARAMALAR for t in TURLER]):
             for x in liste:
-                kayit[f"{x['mevzuatTur']}.{x['mevzuatTertip']}.{x['mevzuatNo']}"] = {
+                i = f"{x['mevzuatTur']}.{x['mevzuatTertip']}.{x['mevzuatNo']}"
+                ek = {}
+                if x['mevzuatTur'] == 22:   # Cumhurbaşkanlığı genelgelerinin numarası her yıl baştan başlar; metni yalnız PDF'tir
+                    i, ek = f"cbg-{x['resmiGazeteTarihi'][-4:]}-{x['mevzuatNo']}", {'u': x['url']}
+                kayit[i] = {**ek,
                     'ad': re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', x['mevAdi']))).strip(), 't': x['mevzuatTur'], 'no': x['mevzuatNo'],
                     'rg': x['resmiGazeteTarihi'], 'sayi': x['resmiGazeteSayisi'], 'muk': x['mukerrer'], 'kabul': x['kabulTarih']}
     with open(k + '/kunye.json', 'w') as f:
@@ -142,29 +158,38 @@ def kunye(k):
     print('künye', len(kayit))
 
 
-def metin(k):
+def metin(k, yalniz=None):
+    """yalniz: verilirse seçilenlerden yalnız bu kimlikler indirilir."""
     d = json.load(open(k + '/kunye.json'))
     os.makedirs(k + '/metin', exist_ok=True)
 
     def g(i):
         yol = f'{k}/metin/{i}.html'
+        if 'u' in d[i]:
+            yol = f"{k}/pdf/{dosya_adi(d[i]['u'])}"
+            if not os.path.exists(yol) and (b := getir(adres(d[i]['u']))) and b[:4] == b'%PDF':
+                os.makedirs(k + '/pdf', exist_ok=True)
+                open(yol, 'wb').write(b)
+            return
         if not os.path.exists(yol):
             t, ter, no = i.split('.')
             b = getir(f'{MV}/anasayfa/MevzuatFihristDetayIframe?MevzuatNo={no}&MevzuatTur={t}&MevzuatTertip={ter}')
             if b:
                 open(yol, 'wb').write(b)
     with ThreadPoolExecutor(5) as ex:
-        list(ex.map(g, secim.secim(d)))
+        list(ex.map(g, [i for i in secim.secim(d) if yalniz is None or i in yalniz]))
     print('metin', len(os.listdir(k + '/metin')))
 
 
 # --- Bakanlık listeleri ---
 
-def genelge(k):
+def genelge(k, atla=()):
+    """atla: metni zaten sitede olan PDF adresleri."""
     os.makedirs(k + '/sayfa', exist_ok=True)
     os.makedirs(k + '/pdf', exist_ok=True)
     yil = dt.date.today().year
-    sayfa = {**{f'genelge-{y}': GENELGE + str(y) for y in range(2000, yil + 1)}, **{f'yazi-{y}': YAZI + str(y) for y in range(2025, yil + 1)}, 'serbest-bolge': SB}
+    sayfa = {**{f'genelge-{y}': GENELGE + str(y) for y in range(2000, yil + 1)}, **{f'yazi-{y}': YAZI + str(y) for y in range(2025, yil + 1)}, 'serbest-bolge': SB,
+             'sta-1': STA, 'sta-2': STA + '?s=2'}
     pdf = set()
     for ad, u in sayfa.items():
         b = getir(u)
@@ -180,7 +205,7 @@ def genelge(k):
             if b and b[:4] == b'%PDF':
                 open(yol, 'wb').write(b)
     with ThreadPoolExecutor(4) as ex:
-        list(ex.map(g, sorted(pdf)))
+        list(ex.map(g, sorted(x for x in pdf if adres(x) not in atla and KAPALI not in x)))
     print('pdf', len(os.listdir(k + '/pdf')))
 
 

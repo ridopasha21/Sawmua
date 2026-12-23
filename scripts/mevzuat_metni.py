@@ -97,8 +97,11 @@ def paragraflar(sayfa):
     return out
 
 
+DEGISIKLIK_NOTU = re.compile(r'^\((?:Mülga|Değişik|Ek|İptal|Yeniden)\b')
+
+
 def _baslik_mi(t):
-    return len(t) <= 160 and not re.search(r'[.;,:|]$', t) and not re.match(r'^\(?\d+[).]|^[a-zçğıöşü]\)|^[–-]', t)
+    return not DEGISIKLIK_NOTU.match(t) and len(t) <= 160 and not re.search(r'[.;,:|]$', t) and not re.match(r'^\(?\d+[).]|^[a-zçğıöşü]\)|^[–-]', t)
 
 
 def maddeler(paragraf):
@@ -108,11 +111,15 @@ def maddeler(paragraf):
         m = MADDE.match(t)
         if m and (m['govde'] or m['not'] or len(t) < 40):
             baslik = ''
-            if cur['p'] and _baslik_mi(cur['p'][-1]) and not BOLUM.match(cur['p'][-1]):
+            # Önceki maddenin kendi satırı (ör. “Madde 42 – (Mülga: …)”) sonrakinin başlığı değildir.
+            if len(cur['p']) > cur.get('ilk', 0) and _baslik_mi(cur['p'][-1]) and not BOLUM.match(cur['p'][-1]):
                 baslik = cur['p'].pop().rstrip(' :')
+                while len(cur['p']) > cur.get('ilk', 0) and re.search(r'\b(?:ve|veya|ile)$', cur['p'][-1]) and _baslik_mi(cur['p'][-1]) and not BOLUM.match(cur['p'][-1]):
+                    baslik = cur['p'].pop() + ' ' + baslik   # iki satıra bölünmüş başlık
             out.append(cur)
             no = (ON_AD[m['on'][0].upper()] if m['on'] else '') + re.sub(r'\s', '', m['no'])
             cur = {'n': no, 'b': baslik, 'p': [x for x in ((m['not'].strip() + ' ' + m['govde']).strip(),) if x]}
+            cur['ilk'] = len(cur['p'])
         else:
             cur['p'].append(t)
     out.append(cur)

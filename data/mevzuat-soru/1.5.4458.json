@@ -144,6 +144,7 @@
    ["128","Geçici ithal makine kullanımdan dolayı olağan şekilde yıprandı. Rejime aykırı mı?","Hayır, olağan yıpranma kabul edilir","Evet, aynen geri çıkmalıdır","bu kullanım sırasındaki olağan yıpranma dışında, herhangi bir değişikliğe uğramaksızın"],
    ["129","Eşyanın ayniyeti tespit edilemiyor, ama kötüye kullanma riski de yok. Geçici ithalat izni verilebilir mi?","Evet, vergilerin tümü teminata bağlanırsa","Hayır, ayniyet hep şarttır","vergilerin tümünü teminata bağlamak suretiyle, geçici ithalat rejiminin kullanılmasına izin verebilirler"],
    ["130","Geçici ithalatta kural olarak azami süre nedir?","24 ay","12 ay","geçici ithalat rejimi altında kalma süresi azami yirmidört ay"],
+   ["131","Tam muafiyetli geçici ithalatın hangi durumlarda uygulanacağını kim belirler?","Cumhurbaşkanı","Gümrük idare amiri","tam muafiyet suretiyle geçici ithalat rejiminin uygulanabileceği durumlar ve özel şartlar Cumhurbaşkanınca tespit edilir"],
    ["132","Kısmi muafiyetli geçici ithalatta eşyanın mülkiyeti kimde olmalı?","Türkiye dışında yerleşik kişide","Eşyayı kullanan Türk firmasında","Mülkiyeti, Türkiye Gümrük Bölgesi dışında yerleşik bir kişiye ait olan"],
    ["133","Kısmi muafiyetle gelen makine 2 ay 5 gün kaldı. Kaç aylık vergi alınır?","3 ay","2 ay","bir aydan daha az süreler tam ay olarak değerlendirilir"],
    ["134","Kısmi muafiyetle giren makine sonradan serbest dolaşıma girecek. Önce ödenen aylık vergiler ne olur?","Hesaplanan vergiden düşülür","Ayrı kalır, düşülmez","hesaplanan vergi tutarından 133 üncü madde hükümlerine göre ödenen vergi miktarı düşülür"],
@@ -236,6 +237,7 @@
    ["212","Vergi ödendi, sonra beyannamesi iptal edildi. Vergi nasıl geri alınır?","İlgilinin talebiyle","İdare kendiliğinden öder, talep aranmaz","bu beyannamenin iptal edilmesi üzerine ilgilinin talebiyle geri verilir"],
    ["213","Kusurlu makine, kusuru tespit için bir kez çalıştırıldı, sonra kullanılmadı ve ihraç edildi. Vergi geri alınabilir mi?","Evet, tespit için ilk kullanım engel değil","Hayır, eşya hiç kullanılmamalı","tespiti için gerekli olan ilk kullanım dışında eşyanın kullanılmamış olması"],
    ["214","Uluslararası anlaşma çerçevesinde özel bir geri verme hâli doğdu. Başvuru süresi ne kadar?","1 yıl","3 yıl","gümrük vergilerinin yükümlüye tebliği tarihinden itibaren bir yıl içinde"],
+   ["215","İade edilecek vergi çok küçük bir tutar. Geri verme yapılmayacak alt sınırı ne belirler?","Cumhurbaşkanı Kararı","Gümrük müdürlüğünün takdiri","tabi olmayacak gümrük vergileri miktarı Cumhurbaşkanı Kararı ile belirlenir"],
    ["216","Geri verme kararı tebliğ edildi, idare ödemedi. Faiz istenebilmesi için ne kadar geçmeli?","4 ay","1 ay","Geri verme kararının tebliğ edildiği tarihten itibaren dört ay içerisinde"],
    ["217","Vergi hatayla geri verilmiş, faiz de ödenmiş. İdare faizi de geri ister mi?","Evet, faiz de tahsil edilir","Hayır, yalnız vergi istenir","216 ncı madde uyarınca ödenmiş faizler yeniden tahsil edilir"]
   ]},
@@ -287,5 +289,5 @@
   ]}
  ],
  "askida": [],
- "sorusuz": {"42":"Mülga","43":"Mülga","44":"Mülga","222":"Mülga","245":"Mülga"}
+ "sorusuz": {"42":"Mülga","43":"Mülga","44":"Mülga","222":"Mülga","240":"Mülga","245":"Mülga"}
 }

@@ -71,3 +71,14 @@ test('Mevzuat rejime ve yürürlüğe göre süzülür; belge durumunu ve dayana
   await expect(page.locator('.mvz-yururluk')).toContainText('Yürürlükten kaldırılmış');
   await expect(page.locator('.mvz-yururluk a')).toContainText('Seri No: 149');
 });
+
+test('Mevzuat son güncelleme gününü yazar, güncelleme gecikirse uyarır', async ({ page }) => {
+  const { kontrol } = await (await page.request.get('/data/mevzuat/dizin.json')).json();
+  const gun = n => new Date(Date.parse(kontrol) + n * 864e5 + 36e5);
+  await page.clock.setFixedTime(gun(1));
+  await page.goto('/mevzuat/');
+  await expect(page.locator('#guncel')).toHaveText('Son güncelleme: ' + kontrol.split('-').reverse().join('.'));
+  await page.clock.setFixedTime(gun(20));
+  await page.reload();
+  await expect(page.locator('#guncel.stale')).toContainText('20 gündür güncellenmedi');
+});
