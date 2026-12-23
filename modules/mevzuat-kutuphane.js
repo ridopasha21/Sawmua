@@ -194,7 +194,7 @@ export function kutuphane(dizin, iliski) {
     const a = sade(q).replace(/\beur[\s.-]*(?=1\b|med\b)/g, 'eur ').trim(), b = a.replace(/[a-z]+/g, w => ACILIM[w] ? sade(ACILIM[w]) : w);
     return a === b ? [a] : [a, b];
   }
-  const kokler = q => [...new Set((sade(q).match(/[a-z0-9]{3,}/g) ?? []).map(w => w.slice(0, KOK)))];
+  const kokler = q => [...new Set((sade(q).match(/[a-z0-9]{3,}/g) ?? []).map(w => w.slice(0, KOK).replace(/^(.{3,}[iu])g[iu]$/, '$1')))];   // “varlığı” ile “varlıklar” aynı kökten aranır
   const parcalar = q => [...new Set(yazimlar(q).flatMap(kokler).map(w => w.slice(0, 2)))].filter(p => dizin.ara.includes(p));
   const maddeParcalari = q => [...new Set(yazimlar(q).flatMap(kokler).map(w => w.slice(0, 2)))].filter(p => M?.ara.has(p));
 

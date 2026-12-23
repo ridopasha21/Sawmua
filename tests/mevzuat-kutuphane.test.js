@@ -166,3 +166,8 @@ test('alıntı, aranan sözcüklerin bir arada geçtiği yerden alınır', () =>
   const t = 'Yolcu tanımı. ' + 'x '.repeat(300) + 'Yolcu beraberindeki eşya için muafiyet uygulanır.';
   assert.match(enIyiMadde([{ n: '1', b: 'Yolcu', t }], ['yolcu', 'muafiye']).parca, /muafiyet uygulanır/);
 });
+
+test('arama kökü: “varlığı” yazınca “varlıklar” da bulunur', () => {
+  assert.deepEqual(K.kokler('kültür varlığı'), ['kultur', 'varli']);
+  assert.ok(maddeAra('kültür varlığı').some(x => x.belge.i === '1.5.2863' && x.madde === '32'));
+});
