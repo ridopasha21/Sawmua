@@ -229,3 +229,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Bağımsızlık eksikleri (22.12.2026):** Depo incelemesinde bulunan sorunları (yıl geçişi, tek kişiye bağlılık, dışarıdan doğrulama) Claude çözsün. Uygulama: yıl başına ayrı oran dosyası, yıldan bağımsız betikler, otomatik testler, hata bildirme formu, güncel README. Proje sahibine kalan kararlar: ikinci bakımcı, lisans, içeriği sınayacak memurlar.
 
 - **Ana sayfa (22.12.2026):** Gündem ve değişiklikler kalksın, sitenin nasıl kullanılacağı anlatılsın, animasyon olsun. 21 ve 22.12.2026 tarihli “ana sayfada gündem ve güncellemeler olsun” isteklerinin yerini alır. Uygulama: `index.html`, `anasayfa.{css,js}`; örnek tutarlar `tests/anasayfa.test.js` ile hesap motoruna bağlıdır.
+
+- **Mevzuat modülü (23.12.2026):** Gümrük ve dış ticaretle ilgili bütün mevzuat, uluslararası anlaşmalardan tasarruflu yazılara kadar sitede olsun. Yalnız düz metin olmasın; belgeler birbiriyle ilişkilendirilsin, neyin neyi desteklediği görünsün. Uygulama: `mevzuat/`, dayanak haritası ve madde düzeyinde bağlar; veri yalnız resmî kaynaktan.

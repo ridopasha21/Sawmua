@@ -15,3 +15,40 @@ test('Mevzuatta GTİP ile değişiklik bulunur; yayın, yürürlük ve uygulama 
   await expect(fuel).toContainText('Elle kontrol');
   await expect(fuel).toContainText('otomatik maktu ÖTV hesabı doğrulanmadı');
 });
+
+test('Mevzuat menüde; belgede dayanak haritası, madde bağları ve belge içi arama çalışır', async ({ page }) => {
+  const hatalar = []; page.on('pageerror', e => hatalar.push(String(e)));
+  await page.goto('/mevzuat/');
+  await expect(page.getByRole('status').first()).toContainText('belge, en çok anılanlar üstte');
+  await page.getByRole('searchbox', {name: 'Ara'}).fill('gk 235');
+  await page.getByRole('link', {name: /Gümrük Kanunu, madde 235/}).click();
+  await expect(page.getByRole('heading', {name: 'Gümrük Kanunu', level: 1})).toBeVisible();
+  const madde = page.locator('[id="m-235"]');
+  await expect(madde).toBeInViewport();
+  await expect(madde).toContainText('gümrüklenmiş değer');
+  await expect(madde.locator('.mvz-bag')).toHaveAttribute('open', '');
+  await madde.locator('.mvz-bag summary', {hasText: 'Uygulamasını anlatan genelge ve yazılar'}).click();
+  await expect(madde.locator('.mvz-bag li a').first()).toBeVisible();
+
+  const harita = page.getByRole('region', {name: 'İlişki haritası'});
+  await harita.locator('summary', {hasText: 'Buna dayanarak çıkarılanlar'}).click();
+  await harita.getByRole('link', {name: 'Gümrük Yönetmeliği', exact: true}).click();
+  await expect(page.getByRole('heading', {name: 'Gümrük Yönetmeliği', level: 1})).toBeVisible();
+  await expect(harita.locator('.mvz-katman').first()).toContainText('Gümrük Kanunu');
+  await page.getByLabel(/Belge içinde ara/).fill('madde 181');
+  await expect(page.locator('.mvz-madde:visible')).toHaveCount(1);
+  await page.getByRole('link', {name: '‹ Mevzuat listesi'}).click();
+  await expect(page.getByRole('searchbox', {name: 'Ara'})).toBeVisible();
+  expect(hatalar).toEqual([]);
+});
+
+test('Mevzuatta metin içi arama alıntı gösterir; tür süzgeci ve kaldırılmış işareti; yatay taşma yok', async ({ page }) => {
+  await page.goto('/mevzuat/?q=antrepo%20teminat');
+  await expect(page.locator('#kutuphane mark').first()).toBeVisible();
+  await expect(page.locator('#kutuphane li', {hasText: 'Antrepolarda Teminat Uygulaması'}).first()).toContainText('Yürürlükten kaldırılmış');
+  await page.getByRole('button', {name: 'Uluslararası'}).click();
+  await expect(page.locator('#kutuphane small').first()).toContainText('Uluslararası anlaşma');
+  await page.goto('/mevzuat/#belge=soz-tir');
+  await expect(page.getByRole('region', {name: 'İlişki haritası'})).toContainText('Onay, ek ve ortak komite kararları');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});

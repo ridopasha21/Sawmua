@@ -17,9 +17,10 @@ Gümrük muayene memurları için bağımsız hesaplama, araştırma ve eğitim 
 | [Yabancı plakalı taşıt](https://ridopasha21.github.io/Sawmua/tasit/) | Süre hesabı, yerleşiklik, işlem adımları ve Tebliğ metni |
 | [Yolcu muayenesi](https://ridopasha21.github.io/Sawmua/yolcu/) | Muafiyet, tek ve maktu vergi, 235/3 ve 5607 ayrımı |
 | [GTİP Sörfü](https://ridopasha21.github.io/Sawmua/sorf/) | Cetveli fasıl fasıl gezme, önleme göre süzme, Excel'e alma |
+| [Mevzuat](https://ridopasha21.github.io/Sawmua/mevzuat/) | Uluslararası anlaşmadan tasarruflu yazıya mevzuat; metin içinde arama ve belgeler arası dayanak haritası |
 | [Oyunlar](https://ridopasha21.github.io/Sawmua/oyunlar/) | GTİP, fasıl ve vergi bilgisini deneme; fasıl fasıl ustalık haritası |
 
-Ana sayfadan ayrıca [mevzuat dizinine](https://ridopasha21.github.io/Sawmua/mevzuat/), [temel eğitime](https://ridopasha21.github.io/Sawmua/egitim/) (taslak, henüz bir uzman onayından geçmedi) ve [muayene kontrol listesine](https://ridopasha21.github.io/Sawmua/muayene-kontrol/) ulaşılır.
+Ana sayfadan ayrıca [temel eğitime](https://ridopasha21.github.io/Sawmua/egitim/) (taslak, henüz bir uzman onayından geçmedi) ve [muayene kontrol listesine](https://ridopasha21.github.io/Sawmua/muayene-kontrol/) ulaşılır.
 
 ## Kaynak ve tarih ilkesi
 
