@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Rejim ve genelge oyunları
+
+- Oyunlar’a “Rejim Dedektifi” geldi: 142 soru. “Hangi rejim?” karışık olaylarının yanında sekiz rejim ve serbest bölge için ayrı konu var.
+- “Genelge Ne Diyor?” geldi: genelgelerdeki gerçek durumlardan 75 soru. Yolcu, kargo, gemi ve uçak, antrepo, ihracat, işleme, kıymet ve belge konularına ayrılır.
+- İkisi de iki seçeneklidir. Cevaptan sonra kısa bir bilgi, belgeden alıntı ve bağlantı çıkar. Tur bitince yanılınan sorular ve bilinenlerin kısa notları okunabilir.
+- “HİZMETE ÖZEL” damgalı genelgelerden soru yazılmadı. Dayandığı belge yürürlükten kalkan ya da metni değişen soru oyundan kendiliğinden çekilir.
+- Bütün seçmeli oyunlarda üst üste üçüncü doğrudan sonra seri yazar.
+
 ## 23.12.2026: Mevzuat güncellemesi
 
 - Eklendi: Etil Alkol ve Metanolün Üretimi ile İç ve Dış Ticaretine İlişkin Usul ve Esaslar Hakkında Yönetmeliğin 25 inci ve 26 ncı Maddelerinin Uygulanmasına Dair Tebliğ (2026/36, RG 23.12.2026/33469). 01.01.2027’de yürürlüğe girer.

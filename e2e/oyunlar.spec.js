@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   page.hatalar = [];
   page.on('pageerror', e => page.hatalar.push(e.message));
   await page.goto('/oyunlar/');
-  await expect(page.locator('.oyun-kart')).toHaveCount(9);
+  await expect(page.locator('.oyun-kart')).toHaveCount(11);
 });
 test.afterEach(async ({ page }) => { expect(page.hatalar).toEqual([]); });
 
@@ -142,4 +142,20 @@ test('Madde Madde: belge ve bölüm seçilir, alıntı görünür, bilinen soru 
   const bilinen = Number((await page.locator('.oyun-sonuc h3').textContent()).split(' ')[0]);
   await page.getByRole('button', { name: 'Yeniden oyna' }).click();
   await expect(page.locator('[data-konu="1"] span')).toHaveText('552 soru · ' + bilinen + ' bildiğin');
+});
+for (const [oyun, konu, belge] of [['rejim', 11, /m\./], ['genelge', 9, /^\d{4}\/\d+ sayılı Genelge$/]]) test('Kısa bilgi, alıntı ve tur sonu notları görünür: ' + oyun, async ({ page }) => {
+  await ac(page, oyun);
+  await expect(page.locator('.konular button')).toHaveCount(konu);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.locator('[data-konu="-1"]').click();
+  for (let i = 0; i < 10; i++) {
+    await expect(page.locator('.secenekler button')).toHaveCount(2);
+    await page.locator('.secenekler button').first().click();
+    if (!i) { await expect(page.locator('.cevap p').first()).not.toBeEmpty(); await expect(page.locator('.cevap blockquote')).toBeVisible(); await expect(page.locator('.cevap a')).toHaveText(belge); }
+    await page.locator('.cevap button').click();
+  }
+  await expect(page.locator('.oyun-sonuc h3')).toHaveText(/ \/ 10 doğru$/);
+  const dogru = Number((await page.locator('.oyun-sonuc h3').textContent()).split(' ')[0]);
+  await expect(page.locator('.oyun-sonuc li')).toHaveCount(10);
+  if (dogru) await expect(page.locator('.oyun-sonuc summary')).toHaveText('Bildiklerinin kısa notları (' + dogru + ')');
 });

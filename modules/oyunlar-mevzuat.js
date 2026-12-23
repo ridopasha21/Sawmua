@@ -13,6 +13,9 @@ export const sureSorulari = (adet = 10, r = Math.random, grup = -1, gorulen = []
 export const bankaSorulari = banka => banka.bolumler.flatMap((b, bolum) => b.sorular.map(([madde, soru, dogru, yanlis, alinti]) => ({ belge: banka.belge, bolum, madde, soru, dogru, yanlis, alinti, kimlik: banka.belge + ':' + madde })));
 export const maddeMaddeSorulari = (havuz, adet = 10, r = Math.random, gorulen = []) => sec(havuz, x => x.kimlik, gorulen, adet, r).map(x => ({ ...x, secenekler: karistir([x.dogru, x.yanlis], r) }));
 
+/** Rejim ve genelge oyunları: konu konu ikilem, her cevabın yanında kısa bilgi. banka, data/mevzuat-soru/rejim.json ya da genelge.json’dur. */
+export const konuluSorular = banka => banka.konular.flatMap((k, konu) => k.sorular.map(([belge, madde, soru, dogru, yanlis, bilgi, alinti]) => ({ konu, belge, madde: madde ?? '', soru, dogru, yanlis, bilgi, alinti, kimlik: soru })));
+
 const TURU = new Set(['kanun', 'yonetmelik', 'karar', 'sozlesme', 'khk']);
 /** Adı ne düzenlediğini söyleyen, yürürlükteki belgeler; yalnız seri numarasıyla ayrılanlar sorulmaz. */
 const sorulur = (b, durum) => ['yonetmelik', 'teblig', 'karar'].includes(b.t) && b.x && durum === 'var' && b.a.length < 150 && !/\((?:Gümrük İşlemleri|Transit Rejimi|İhracat)\)|Değişiklik|Yürürlükten/i.test(b.a);
