@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Mevzuat güncellemesi (akşam)
+
+- Metni değişti: Çevre Kanunu. 01.01.2027’den itibaren uygulanacak idari para cezaları işlendi (2027/1 sayılı Tebliğ, RG 23.12.2026/33469).
+- Metni değişti: alkol, alkollü içki, etil alkol ve tütün satışıyla ilgili dört yönetmelik. Artık 2026/33, 2026/34, 2026/35 ve 2026/36 sayılı yeni tebliğlere yollama yapıyorlar.
+- Bu dört tebliğ resmî sitede “tebliğ” türüne taşındı; bağlantıları yenilendi. 01.01.2027’de yürürlüğe girerler.
+
 ## 23.12.2026: GTİP Arena unvan adları
 
 - 0 doğrunun unvanı artık YENİ BAŞLAYAN, 10’da 10’un unvanı ÜSTAD. Sonuç mesajları ve paylaşılan kart da değişti; puan sınırları ve sahneler aynı.
