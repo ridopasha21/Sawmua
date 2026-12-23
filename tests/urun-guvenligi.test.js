@@ -63,3 +63,28 @@ test('ticari kalite (2026/21): Resmî Gazete eklerindeki 168 GTİP, hepsi 2026 c
   assert.ok(!ugdBul(veri, '0709.99.90.00.14').kesin.some(x => x.teblig.no === '2026/21'));
   assert.ok(!veri.dogrulanmadi.some(x => x.no === '2026/21'));
 });
+
+test('ÜGD tarihi: başlamamış tebliğ ve sonradan değişen ek kesin sayılmaz', () => {
+  const satir = (g, tarih) => digerSatirlar(g, tarih, { ugd: veri }).find(x => x.id === 'denetim');
+  const once = satir('130239001000', '2026-09-24'), sonra = satir('130239001000', '2026-09-25');
+  assert.equal(once.durum, 'bilgi');
+  assert.ok(!once.liste);
+  assert.match(once.metin, /2026\/35 .* 25\.09\.2026 günü başladı/);
+  assert.equal(sonra.durum, 'var');
+  assert.ok(sonra.liste.some(x => x.includes('(2026/35)') && x.includes('helal ibaresi')));
+  const eski = satir('950300100011', '2026-07-10');
+  assert.ok(!eski.liste?.some(x => x.includes('(2026/10)')));
+  assert.match(eski.metin, /2026\/10 Ek-1 11\.07\.2026 günü değiştirildi/);
+  assert.ok(satir('950300100011', '2026-07-11').liste.some(x => x.includes('(2026/10)')));
+});
+
+test('ÜGD tarihi: geçmişte bilinen eşleşme uyarıyla kalır, bulunmayan “yok” sayılmaz; tarihsiz arama değişmez', () => {
+  const g = '851632000011', bos = '999999999999';
+  const gecmis = ugdSatiri(veri, g, '2026-03-01');
+  assert.equal(gecmis.durum, 'var');
+  assert.match(gecmis.metin, /seçilen tarihteki ekler farklı olabilir/);
+  assert.equal(ugdSatiri(veri, bos, '2026-03-01').durum, 'bilgi');
+  assert.equal(ugdSatiri(veri, bos, veri.meta.kontrol).durum, 'yok');
+  assert.equal(ugdSatiri(veri, bos).durum, 'yok');
+  assert.ok(!ugdOzeti(veri, '130239001000', '2026-09-24').denetim.some(x => x.startsWith('2026/35')));
+});

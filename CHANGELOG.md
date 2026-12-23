@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Ürün güvenliği satırı tarihe bakıyor
+
+- GTİP Araştırma, GTİP Kartı, Sörf, saptırma karşılaştırması ve muayene kontrolü seçilen tarihi dikkate alır. Helal tebliği (2026/35) 25.09.2026’dan, değişen oyuncak listesi (2026/10 Ek-1) 11.07.2026’dan önceki tarihlere uygulanmaz.
+- Geçmiş tarihte listede bulunmayan ürün için “yok” yerine “kontrol et” yazılır. Helal satırına, yalnız helal ibaresi taşıyan ürünün denetlendiği notu eklendi.
+
 ## 23.12.2026: Sayfa üstleri tek düzende
 
 - Bütün sayfaların üst satırı aynı oldu: solda ana sayfaya dönen SM simgesi, yanında büyük harfle sayfanın adı (ör. KEMT VARAKASI). Altındaki ana başlık da büyük harfle yazılır.

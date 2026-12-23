@@ -74,7 +74,7 @@ export function muayeneKontrolListesi(girdi, { izin, ugd, kosullu } = {}) {
     izinBelgeleri.length || genel.length ? adayNotu(izin) : anlik(izin, t, 'GTİP’ten bağımsız izinleri de kontrol et.'),
     izinBelgeleri.length ? izinBelgeleri.map(x => kaynak('İthalat ' + x.no + ' · ' + x.ad, x.url)) : [IZIN],
     [...izinBelgeleri.map(x => 'İthalat ' + x.no + ' · ' + (x.kurum && x.tur !== 'kurum' ? x.kurum + ': ' : '') + x.belge), ...genel.map(x => 'İthalat ' + x.no + ' · ' + x.metin)]));
-  const ugr = kapsandi && belgeTarihi(ugd, t) ? ugdBul(ugd, d) : { kesin: [], olasi: [] };
+  const ugr = kapsandi && belgeTarihi(ugd, t) ? ugdBul(ugd, d, t) : { kesin: [], olasi: [] };
   const ugdKayit = [...new Map(ugr.kesin.map(x => [x.teblig.no + ':' + x.ek.ek, x])).values()];
   rows.push(satir('ugd', 'Ürün güvenliği, TAREKS ve teknik belgeler', ugdKayit.length ? 'kosullu' : 'dogrulanmadi',
     ugdKayit.length ? adayNotu(ugd) + ' CE, uygunluk beyanı ve test raporunu yalnız tebliğ eşya için öngörüyorsa kontrol et.'
