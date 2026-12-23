@@ -1001,6 +1001,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Risk Yönetimi ve Kontrol Genel Müdürlüğü ile Serbest Bölgeler genelgeleri ayrı numara dizisidir (`gnl-…-r`, `sbg-…`); Başbakanlık genelgeleri bunlarla karıştırılmaz.
 - `risk.ticaret.gov.tr` sunucudan kapalı; oradaki 17 Tek Pencere genelgesinde yalnız bağlantı var. Kararların bir bölümünün metni mevzuat.gov.tr’de yalnız yazı tipi bozuk PDF olduğu için sitede metni yok.
 - `data/mevzuat.js` ve `data/mevzuat-metin.js` değişmedi; hesap sayfaları ve Araştırma bunları kullanmayı sürdürür. `kemt/index.html`’de yalnız menü değişti.
+
 ### 23.12.2026 · Maviş · 2027 Taşıt süre aşımı tutarları
 
 - Resmî dayanak: [RG 10.12.2026/33456, Gümrük İşlemleri Seri 219](https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm), m.2 ve 5. GK m.241/1 tabanı 1.909 TL, yürürlük 01.01.2027.

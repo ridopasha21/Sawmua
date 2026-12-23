@@ -7,6 +7,7 @@
 - “gk 235” ya da “gümrük yönetmeliği 181” yazınca doğrudan madde açılır.
 - Bağlar yalnız metinlerdeki açık atıflardan, Bakanlığın genelge listesindeki notlardan ve Resmî Gazete başlıklarından çıkarıldı; belirsiz atıf bağlanmaz. Damping, gözetim ve kota tebliğlerinde metin yerine künye, bağ ve resmî bağlantı vardır.
 - Muayene rehberleri, değişiklik kaydı ve hesaplarda kullanılan kaynaklar aynı sayfada katlanmış olarak duruyor.
+
 ## 23.12.2026: Ürün güvenliği satırı tarihe bakıyor
 
 - GTİP Araştırma, GTİP Kartı, Sörf, saptırma karşılaştırması ve muayene kontrolü seçilen tarihi dikkate alır. Helal tebliği (2026/35) 25.09.2026’dan, değişen oyuncak listesi (2026/10 Ek-1) 11.07.2026’dan önceki tarihlere uygulanmaz.
