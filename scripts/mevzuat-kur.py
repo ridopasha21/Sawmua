@@ -304,6 +304,16 @@ def cikanlar(eski, kimlik, kunye, kontrol):
     return out
 
 
+def turu_degisenler(eski, belge):
+    """Resmî site belgeyi başka türe taşıyınca (ör. yönetmelik → tebliğ) kimliğin başı değişir: eski kimlik → yeni kimlik.
+    Tertip ve sıra numarası, ad ve tarih birlikte tutmalı."""
+    var = {b['i'] for b in belge}
+    anahtar = lambda b: (b['i'].split('.', 1)[1], b['a'], b.get('g'))  # noqa: E731
+    mevzuat = lambda b: re.match(r'\d+\.\d+\.\d+$', b['i'])  # noqa: E731
+    yeni = {anahtar(b): b['i'] for b in belge if mevzuat(b)}
+    return {b['i']: yeni[anahtar(b)] for b in eski['belgeler'] if mevzuat(b) and b['i'] not in var and anahtar(b) in yeni}
+
+
 def sirala(eski, belge):
     """Eski belgeler yerinde kalır; yeniler boşalan yerlere, sonra sona yazılır."""
     yer = {b['i']: n for n, b in enumerate(eski['belgeler'])}
@@ -358,6 +368,11 @@ def main(k, kontrol, tam=None):
     rg, rg_il, aralik = rg_sozlesmeleri(k)
     belge = sozlesme.belgeler() + rg + mevzuat_belgeleri(k) + genelgeler + diger_belgeler(k)
     eski, eski_il = onceki_veri()
+    tasinan = turu_degisenler(eski, belge)
+    for b in eski['belgeler']:
+        if b['i'] in tasinan:   # aynı belge: yeni kimliğiyle eski sırasında kalır; metni yeniden okunur
+            b['i'] = tasinan[b['i']]
+            b.pop('x', None)
     belge += cikanlar(eski, {b['i'] for b in belge}, json.load(open(k + '/kunye.json')), kontrol)
     belge = sirala(eski, belge)
     kimlik = {b['i']: b for b in belge}
