@@ -7,12 +7,20 @@
 - “gk 235” ya da “gümrük yönetmeliği 181” yazınca doğrudan madde açılır.
 - Bağlar yalnız metinlerdeki açık atıflardan, Bakanlığın genelge listesindeki notlardan ve Resmî Gazete başlıklarından çıkarıldı; belirsiz atıf bağlanmaz. Damping, gözetim ve kota tebliğlerinde metin yerine künye, bağ ve resmî bağlantı vardır.
 - Muayene rehberleri, değişiklik kaydı ve hesaplarda kullanılan kaynaklar aynı sayfada katlanmış olarak duruyor.
+## 23.12.2026: Ürün güvenliği satırı tarihe bakıyor
+
+- GTİP Araştırma, GTİP Kartı, Sörf, saptırma karşılaştırması ve muayene kontrolü seçilen tarihi dikkate alır. Helal tebliği (2026/35) 25.09.2026’dan, değişen oyuncak listesi (2026/10 Ek-1) 11.07.2026’dan önceki tarihlere uygulanmaz.
+- Geçmiş tarihte listede bulunmayan ürün için “yok” yerine “kontrol et” yazılır. Helal satırına, yalnız helal ibaresi taşıyan ürünün denetlendiği notu eklendi.
 
 ## 23.12.2026: Sayfa üstleri tek düzende
 
 - Bütün sayfaların üst satırı aynı oldu: solda ana sayfaya dönen SM simgesi, yanında büyük harfle sayfanın adı (ör. KEMT VARAKASI). Altındaki ana başlık da büyük harfle yazılır.
 - Başlığın üstündeki küçük yazılar kaldırıldı. Eğitim, Tarife çalışma, Muayene kontrol ve Tarih karşılaştırma sayfalarının üst satırındaki bağlantılar başlığın altına indi.
 - Yazdırılan belgeler değişmedi.
+
+## 23.12.2026: 2027 taşıt süre aşımı tutarları
+
+- [Gümrük İşlemleri Seri 219](https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm) uyarınca 1 Ocak 2027’de yürürlüğe girecek m.241 tabanı Mevzuat dizinine ve Taşıt hesaplayıcısına eklendi. Yıl geçişinde tutar önerilmez. İthalat vergisi oranları değişmedi.
 
 ## 23.12.2026: Oyunlarda daha çok ve daha zor soru
 

@@ -85,3 +85,19 @@ test.describe('Yabancı plakalı taşıtlar', () => {
     expect(hatalar).toEqual([]);
   });
 });
+
+test('Taşıt: 2027 süre aşımı tutarı Seri 219’dan gelir, geçiş yılı tutarı kesinleştirilmez', async ({ page }) => {
+  await page.goto('/tasit/');
+  await page.click('#t-rehber');
+  await page.locator('#asim summary').click();
+  await page.fill('#a-son', '2027-03-01');
+  await page.fill('#a-cikis', '2027-04-02');
+  await page.click('#asim-hesapla');
+  await expect(page.locator('#a-sonuc')).toContainText('7.636 TL');
+  await expect(page.locator('#a-sonuc')).toContainText('Seri 219');
+  await page.fill('#a-son', '2026-12-20');
+  await page.fill('#a-cikis', '2027-01-05');
+  await page.click('#asim-hesapla');
+  await expect(page.locator('#a-sonuc')).toContainText('farklı yıllarda');
+  await expect(page.locator('#a-sonuc')).not.toContainText('Tutar:');
+});

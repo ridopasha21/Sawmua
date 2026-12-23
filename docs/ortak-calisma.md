@@ -1001,3 +1001,14 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Risk Yönetimi ve Kontrol Genel Müdürlüğü ile Serbest Bölgeler genelgeleri ayrı numara dizisidir (`gnl-…-r`, `sbg-…`); Başbakanlık genelgeleri bunlarla karıştırılmaz.
 - `risk.ticaret.gov.tr` sunucudan kapalı; oradaki 17 Tek Pencere genelgesinde yalnız bağlantı var. Kararların bir bölümünün metni mevzuat.gov.tr’de yalnız yazı tipi bozuk PDF olduğu için sitede metni yok.
 - `data/mevzuat.js` ve `data/mevzuat-metin.js` değişmedi; hesap sayfaları ve Araştırma bunları kullanmayı sürdürür. `kemt/index.html`’de yalnız menü değişti.
+### 23.12.2026 · Maviş · 2027 Taşıt süre aşımı tutarları
+
+- Resmî dayanak: [RG 10.12.2026/33456, Gümrük İşlemleri Seri 219](https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm), m.2 ve 5. GK m.241/1 tabanı 1.909 TL, yürürlük 01.01.2027.
+- Mevzuat dizini ve Taşıt hesaplayıcısı güncellendi. 2026 tutarları ve üç ayı aşan olayların m.238 yolu korunur. 2026/2027 geçişi için otomatik tutar önerilmez. İthalat vergisi ve GTİP dönemleri değişmedi; #112 açık kalır.
+
+### 23.12.2026 · Claude · Maviş’in bekleyen PR’ları
+
+- Proje sahibi bekleyen PR’ların canlıya alınmasını onayladı.
+- **#175:** Aynı kodla, güncel main ile birleştirilerek #176’da alındı.
+- **#96:** Güncel koda uyarlandı. `ugdBul(veri, gtip, tarih)` artık `baslamadi` ve `eskiEk` kümelerini de verir; tarih verilmezse sonuç değişmez. Farkı: geçmiş tarihte bilinen eşleşmeler gizlenmez, uyarıyla gösterilir. Yıl içinde değişen ekler `scripts/import-urun-guvenligi.py` içindeki `EK_SURUMU` tablosuna yazılır. Dayanak: 2026/35 m.17 (RG 25.06.2026/33291), 2026/38 m.1–2 (RG 11.07.2026/33307).
+- **#38, #47, #68:** Alınmadı. Yalnız kaynak belgesi taslaklarıdır, PDF’leri eksiktir ve sitede görünen bir şey eklemezler.

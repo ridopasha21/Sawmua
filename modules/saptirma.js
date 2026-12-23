@@ -46,7 +46,7 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
     damping: dmp && [...new Set(dmp.map(r => r.ulke + ' ' + r.oran))],
     korunma: krn && krn.map(r => r.madde + ': ' + korunmaDonemi(r, tarih).miktar),
     ihtisas: veri.ihtisas ? ihtisasBul(veri.ihtisas, d).map(k => k.ad + (k.kosul ? ' (' + k.kosul + ')' : '')) : null,
-    ugd: veri.ugd && !donemDisi(veri.ugd, tarih) ? ugdOzeti(veri.ugd, d) : null,
+    ugd: veri.ugd && !donemDisi(veri.ugd, tarih) ? ugdOzeti(veri.ugd, d, tarih) : null,
   };
 }
 
