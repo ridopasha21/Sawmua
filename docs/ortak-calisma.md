@@ -992,3 +992,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Üst satır her sayfada aynı: `.topbar > .breadcrumb > a.ust-ev (SM + sawmua) + .ust-sayfa`. Stil `panel.css` sonunda; büyük harf CSS ile verilir, metin HTML’de normal yazılır. Araştırma kendi üst şeridini korur.
 - `kemt/` dokunuşu: yalnız `index.html` üst satırı. Belge, hesap ve yazdırma değişmedi.
+
+### 23.12.2026 · Maviş · 2027 Taşıt süre aşımı tutarları
+
+- Resmî dayanak: [RG 10.12.2026/33456, Gümrük İşlemleri Seri 219](https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm), m.2 ve 5. GK m.241/1 tabanı 1.909 TL, yürürlük 01.01.2027.
+- Mevzuat dizini ve Taşıt hesaplayıcısı güncellendi. 2026 tutarları ve üç ayı aşan olayların m.238 yolu korunur. 2026/2027 geçişi için otomatik tutar önerilmez. İthalat vergisi ve GTİP dönemleri değişmedi; #112 açık kalır.
