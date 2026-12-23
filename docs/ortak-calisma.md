@@ -1048,3 +1048,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Üst yazısında “HİZMETE ÖZEL” yazan genelge `o: 1` alır; metni `data/mevzuat/metin/` ve arama dizinine yazılmaz. 13 belgenin hepsi Bakanlığın herkese açık genelge sayfasından alınmıştı. İbaresi yalnız görüntüde olan belge `mevzuat-kur.py` içindeki `HIZMETE_OZEL_TARAMA` listesine elle yazılır.
 - Değişiklik genelgelerinden soru sorulabilir; yürürlükten kalkan genelgenin sorusu oyundan çekilir.
 - Arama dizini artık hep aynı sırayla yazılır; günlük güncellemede yalnız içeriği değişen dosyalar değişir.
+
+### 23.12.2026 · Claude · GTİP Arena, Kapı Nöbeti ve Bavul Röntgeni
+
+- Arena soruları `data/oyun-arena.js` içinde; seçim, puan ve unvan `modules/oyunlar-arena.js`, ekran `oyunlar/arena.js`, unvan sahneleri `oyunlar/3d/rozet.js`. Yeni soru `ARENA` listesine bir satır olarak eklenir: tür, zorluk, soru, doğru cevap, üç yanlış, gerekçe, dayanak ve alıntı.
+- `tests/oyunlar-arena.test.js` kodları 2026 cetveliyle, alıntıları mevzuat metniyle, yolcu ve önlem sorularını sitenin kendi verisiyle karşılaştırır; unvan sınırlarını da denetler. Yeni soru koddan sonra `node scripts/oyun-verisi.mjs` ister.
+- Unvanlar oyun içidir; KEMT çıktısında ve resmî bir belgede kullanılmaz.
+- `oyunlar/3d/three.js`, three.js 0.188.0’dan yalnız kullanılan parçalarla üretilmiş yerel kopyadır (MIT, `oyunlar/3d/lisans.txt`). Yalnız üç boyutlu oyun açılınca yüklenir. Maskotlar ve rozetler sıfırdan modellendi.
