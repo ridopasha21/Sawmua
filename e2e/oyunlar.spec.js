@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   page.hatalar = [];
   page.on('pageerror', e => page.hatalar.push(e.message));
   await page.goto('/oyunlar/');
-  await expect(page.locator('.oyun-kart')).toHaveCount(11);
+  await expect(page.locator('.oyun-kart')).toHaveCount(14);
 });
 test.afterEach(async ({ page }) => { expect(page.hatalar).toEqual([]); });
 
@@ -102,7 +102,7 @@ test('Oyunlar: telefonda yatay taşma yok', async ({ page }) => {
 });
 
 test('Mevzuat oyunları: ikilem alıntı ve madde bağlantısı gösterir, tur biter', async ({ page }) => {
-  await expect(page.locator('#liste h2')).toHaveText(['GTİP ve vergi', 'Mevzuat']);
+  await expect(page.locator('#liste h2')).toHaveText(['Yarışma', 'Nöbet', 'GTİP ve vergi', 'Mevzuat']);
   await ac(page, 'madde');
   await expect(page.locator('.konular button')).toHaveCount(6);
   await page.locator('[data-konu="0"]').click();
@@ -158,4 +158,75 @@ for (const [oyun, konu, belge] of [['rejim', 11, /m\./], ['genelge', 9, /^\d{4}\
   const dogru = Number((await page.locator('.oyun-sonuc h3').textContent()).split(' ')[0]);
   await expect(page.locator('.oyun-sonuc li')).toHaveCount(10);
   if (dogru) await expect(page.locator('.oyun-sonuc summary')).toHaveText('Bildiklerinin kısa notları (' + dogru + ')');
+});
+test('Kapı Nöbeti: sahne açılır, üç yanlışta biter, çıkınca sahne kapanır', async ({ page }) => {
+  await ac(page, 'nobet');
+  await expect(page.locator('.sahne canvas')).toHaveCount(1);
+  const gorulen = new Set();
+  for (let i = 0; i < 60 && await page.locator('.balon').count(); i++) {
+    gorulen.add(await page.locator('.soran').textContent()); await expect(page.locator('.secenekler button')).toHaveCount(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await page.locator('.secenekler button').first().click(); await page.locator('.cevap button').click();
+  }
+  await expect(page.locator('.oyun-sonuc h3')).toHaveText(/: \d+ geçiş$/); expect(gorulen.size).toBeGreaterThan(2);
+  await expect(page.locator('.sahne')).toHaveCount(0); await expect(page.locator('.hero')).toBeVisible();
+});
+test('Kapı Nöbeti: üç boyutlu çizim yoksa sorular yine gelir', async ({ page }) => {
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); await page.reload();
+  await ac(page, 'nobet');
+  await expect(page.locator('.sahne.bos')).toHaveCount(1);
+  await page.locator('.secenekler button').first().click(); await expect(page.locator('.cevap strong')).toBeVisible();
+});
+test('Bavul Röntgeni: eşya seçilir, dayanak görünür, tur biter', async ({ page }) => {
+  await ac(page, 'rontgen');
+  await page.getByRole('button', { name: 'Süresiz oyna' }).click();
+  for (let i = 0; i < 10; i++) {
+    await expect(page.locator('.r-esya')).toHaveCount(6);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await page.locator(i % 2 ? '.temiz' : '.r-esya >> nth=0').click(); await expect(page.locator('.dogru')).toHaveCount(1);
+    await expect(page.locator('.cevap a')).toHaveAttribute('href', /m=58$/); await page.locator('.cevap button').click();
+  }
+  await expect(page.locator('.oyun-sonuc h3')).toHaveText(/ \/ 10 doğru$/);
+});
+
+// GTİP Arena: ilk “dogru” soru bilinir, kalanı bilerek yanlış cevaplanır.
+async function arenaOyna(page, dogru) {
+  const cevap = await page.evaluate(() => import('/modules/oyunlar-arena.js').then(m => Object.fromEntries(m.havuz.map(x => [x.soru, x.dogru]))));
+  await page.locator('.arena-basla').click();
+  for (let i = 0; i < 10; i++) {
+    await expect(page.locator('#durum')).toHaveText('Soru ' + (i + 1) + ' / 10'); await expect(page.locator('.arena-sec button')).toHaveCount(4);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    const d = cevap[await page.locator('.soru').textContent()], sira = await page.locator('.arena-sec button').evaluateAll((b, [d, iyi]) => b.findIndex(x => (x.dataset.deger === d) === iyi), [d, i < dogru]);
+    await page.locator('.arena-sec button').nth(sira).click(); await expect(page.locator('.arena-adimlar li').nth(i)).toHaveClass(i < dogru ? 'bildi' : 'bilemedi');
+  }
+}
+test('GTİP Arena: 10’da 10 RIDOPASHA; sahne atlanır, kart iner, cevaplar incelenir, rekor kalır', async ({ page }) => {
+  await ac(page, 'arena'); await arenaOyna(page, 10);
+  const final = page.locator('dialog.final'); await expect(final).toBeVisible(); await page.getByRole('button', { name: 'Atla' }).click();
+  await expect(final).toHaveAttribute('data-asama', 'son'); await expect(final.locator('h2')).toHaveText('RIDOPASHA'); await expect(final).toContainText('TARİFENİN EFENDİSİ'); await expect(final.locator('.final-puan strong')).toHaveText('10'); await expect(final).toContainText('resmî rütbe ya da yeterlilik değildir');
+  await page.evaluate(() => { navigator.canShare = () => false; }); const [dosya] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Sonucu paylaş' }).click()]); expect(dosya.suggestedFilename()).toBe('gtip-arena-10.png');
+  await page.getByRole('button', { name: 'Cevapları incele' }).click(); await expect(final).toHaveCount(0); await expect(page.locator('.arena-incele article.bildi')).toHaveCount(10);
+  await page.getByRole('button', { name: 'Bütün oyunlar' }).first().click(); await expect(page.locator('[data-oyun=arena]')).toContainText('En iyi: 10 doğru'); await expect(page.locator('.hero')).toBeVisible();
+});
+test('GTİP Arena: hareket azaltılınca sonuç kartı doğrudan gelir; yanlışlar dayanağıyla listelenir', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await ac(page, 'arena'); await arenaOyna(page, 6);
+  const final = page.locator('dialog.final'); await expect(final).toHaveAttribute('data-asama', 'son'); await expect(final.locator('h2')).toHaveText('UZMAN MUAYENE'); await expect(final).toContainText('BAŞMUAYENE için 3 doğru kaldı');
+  await page.getByRole('button', { name: 'Yanlışları incele' }).click();
+  const y = page.locator('.arena-incele article.bilemedi'); await expect(y).toHaveCount(4); for (let i = 0; i < 4; i++) { await expect(y.nth(i)).toContainText('Senin cevabın'); await expect(y.nth(i)).toContainText('Doğru cevap'); await expect(y.nth(i)).toContainText('Dayanak: '); }
+  await page.getByRole('button', { name: 'Yeniden oyna' }).click(); await expect(page.locator('.arena-en')).toHaveText('En iyi derecen: UZMAN MUAYENE (6/10). BAŞMUAYENE için 3 doğru daha gerekiyor.');
+});
+test('GTİP Arena: üç boyutlu çizim yoksa simge gösterilir, sonuç ve kart yine gelir', async ({ page }) => {
+  await page.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; }); await page.reload();
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await ac(page, 'arena'); await arenaOyna(page, 0);
+  await expect(page.locator('dialog.final h2')).toHaveText('NİSA'); await expect(page.locator('.final-simge')).toHaveText('🐣'); await page.keyboard.press('Escape'); await expect(page.locator('.arena-incele article.bilemedi')).toHaveCount(10);
+});
+test('GTİP Arena: süreli oyunda vakit dolunca soru yanlış sayılır', async ({ page }) => {
+  await ac(page, 'arena'); await page.clock.install(); await page.getByLabel('Soru başına 30 saniye').check(); await page.locator('.arena-basla').click();
+  await expect(page.locator('.sure')).toHaveCount(1); await page.clock.runFor(30100); await expect(page.locator('#durum')).toHaveText('Soru 1 / 10 · Süre doldu'); await page.clock.runFor(1500); await expect(page.locator('#durum')).toHaveText('Soru 2 / 10');
+});
+test('GTİP Arena: telefonda unvan sahnesi atlanmadan sırasıyla oynar', async ({ page }) => {
+  test.setTimeout(90000); await page.setViewportSize({ width: 390, height: 664 });
+  await page.addInitScript(() => { window.asamalar = []; new MutationObserver(l => l.forEach(m => { if (m.target.dataset?.asama) window.asamalar.push(m.target.dataset.asama); })).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-asama'] }); }); await page.reload();
+  await ac(page, 'arena'); await arenaOyna(page, 9); const final = page.locator('dialog.final'); await expect(final).toHaveAttribute('data-asama', 'son', { timeout: 60000 });
+  expect(await page.evaluate(() => window.asamalar)).toEqual(['karar', 'puan', 'unvan', 'rozet', 'ad', 'son']); await expect(final.locator('h2')).toHaveText('BAŞMUAYENE'); await expect(final).toContainText('Rıdopasha olmana yalnızca bir doğru kaldı!'); await expect(page.getByRole('button', { name: 'Yeniden oyna' })).toBeInViewport();
 });

@@ -240,3 +240,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Mevzuat gümrük rejimlerine göre sınıflandırılsın. (yapıldı)
 - Mevzuat kaynaklarının yürürlükte olup olmadığı yazılsın. (yapıldı; kaynağı olmayanlar “Doğrulanmadı”)
 - Mevzuatın güncelliği korunsun. (yapıldı: her akşam kendiliğinden bakılır, değişiklik varsa siteye işlenir)
+- Başka oyunlardan esinlenen, farklı oyunlar gelsin; maskotlar üç boyutlu animasyonla soru sorsun. (hazır, onay bekliyor: “Kapı Nöbeti” ve “Bavul Röntgeni”)
+- “GTİP Arena” kurulsun: dört seçenekli on soru, puana göre NİSA, STAJYER, UZMAN MUAYENE, BAŞMUAYENE ve RIDOPASHA unvanları, her unvana üç boyutlu sahne. Sorular güncel cetvel ve mevzuatla doğrulansın, yanlışlar sonunda dayanağıyla açıklansın, sonuç paylaşılabilsin. En unutulmaz an 10’da 10 olsun. Proje sahibinin onayı olmadan yayımlanmaz. (hazır, onay bekliyor)

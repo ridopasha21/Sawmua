@@ -1,5 +1,14 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: GTİP Arena, Kapı Nöbeti ve Bavul Röntgeni
+
+- Oyunlar’a “GTİP Arena” geldi: dört seçenekli on soru, on puan. Zorluk (kolay, orta, zor, karışık) ve soru başına 30 saniye seçilebilir.
+- Sorular on türden gelir: eşya görseli, doğru GTİP, benzer eşya ayrımı, yorum kuralı, fasıl notu, parça ve aksesuar, teknik özellik, beyan hatası, yolcu eşyası ve ithalat önlemi. 99 soru yeni yazıldı; 138 soru ikilem havuzundan dört seçeneğe çıkarıldı.
+- Puana göre beş oyun unvanı var: 0 NİSA, 1–5 STAJYER, 6–8 UZMAN MUAYENE, 9 BAŞMUAYENE, 10 RIDOPASHA. Bunlar oyun içi unvandır, resmî unvan değildir. Her birinin üç boyutlu sahnesi vardır; sahne atlanabilir, hareketi azaltan ayarda durağan gösterilir.
+- Sonuçta her sorunun doğru cevabı, gerekçesi ve dayanağı okunur; ilgili kod Araştırma’da ya da görsel anlatımda açılır. Sonuç, görsel olarak paylaşılabilir.
+- “Kapı Nöbeti”: üç boyutlu gümrük kapısında maskotlar eşyayla gelir ve soru sorar. “Bavul Röntgeni”: röntgendeki bavulda sınırı aşan eşya bulunur.
+- Üç boyutlu çizimin açılmadığı cihazda oyunlar düz görünümle çalışır.
+
 ## 23.12.2026: Genelgelerin yürürlük durumu düzeltildi
 
 - Yürürlükten kaldırılmış 20 genelge satırı “Yürürlükte görünüyor” diyordu; düzeldi (ör. 2025/6 sayılı Genelge’nin kaldırdığı 2001/33 ve 2004/8). Bir cümlede sıralanan ve “ilgide kayıtlı” diye anılan genelgeler artık okunuyor.
