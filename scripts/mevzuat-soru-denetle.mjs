@@ -37,11 +37,11 @@ const satirlar = (dizi, bosluk) => dizi.length ? '[\n' + dizi.map(x => bosluk + 
 /** Her soru tek satırda durur; fark okunur kalır. */
 export const yazi = b => `{\n "belge": ${JSON.stringify(b.belge)},\n "bolumler": [\n${b.bolumler.map(x => `  {"ad": ${JSON.stringify(x.ad)}, "sorular": ${satirlar(x.sorular, '   ')}}`).join(',\n')}\n ],\n "askida": ${satirlar(b.askida, '  ')},\n "sorusuz": ${JSON.stringify(b.sorusuz)}\n}\n`;
 
-/** Belge → metin parçaları; belge yürürlükte değilse ya da metni yoksa null. */
+/** Belge → metin parçaları; belge yürürlükten kalkmışsa ya da metni yoksa null. Değişiklik genelgesinin hükmü sorulabilir. */
 export function yururluktekiMetin() {
   const dizin = oku('mevzuat/dizin.json'), belge = new Map(dizin.belgeler.map(b => [b.i, b])), bellek = new Map();
   return i => {
-    if (!bellek.has(i)) { const b = belge.get(i); bellek.set(i, b && dizin.yururluk[b.v]?.grup === 'var' && existsSync(yol(`mevzuat/metin/${i}.json`)) ? metinOku(i) : null); }
+    if (!bellek.has(i)) { const b = belge.get(i); bellek.set(i, b && (dizin.yururluk[b.v]?.grup === 'var' || dizin.yururluk[b.v]?.kod === 'degisiklik') && existsSync(yol(`mevzuat/metin/${i}.json`)) ? metinOku(i) : null); }
     return bellek.get(i);
   };
 }

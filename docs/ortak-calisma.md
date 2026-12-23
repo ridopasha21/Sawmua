@@ -1040,4 +1040,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `node scripts/mevzuat-soru-denetle.mjs` bu iki dosyayı da denetler; `--askiya` belgesi yürürlükten kalkan ya da alıntısı metinde bulunmayan soruyu `askida` listesine alır.
 - Yeni soru yazarken genelgenin tamamı okunur: alıntı doğru olsa da kural yalnız belli bir durum için olabilir (örnek: 2017/10’da ücretsiz süre ilk 12 saattir). Sorular karışık geldiği için bir soru ötekine atıf yapmaz.
 - “HİZMETE ÖZEL” damgalı genelge kullanılmaz; birim testi bunu denetler.
-- Açık iş: 2025/6 sayılı Genelge 2001/33 ve 2004/8 sayılı genelgeleri kaldırıyor, Mevzuat’ta ikisi de “Yürürlükte görünüyor”. Kaldırma cümlesindeki sıralı genelge listesi bağa dönüşmüyor.
+
+### 23.12.2026 · Claude · Genelgelerde kaldırma hükümleri ve “Hizmete özel” ibaresi
+
+- `scripts/mevzuat_kaldirma.py` genelge metnindeki kaldırma cümlesini okur. Numara ve varsa tarih tutmalı; aynı numara iki dizide varsa ve hüküm tarihsizse bağ kurulmaz. Madde ya da ibare kaldıran hüküm belgeyi kaldırmaz. Genelgeyi genelgenin kaldırdığı yalnız Bakanlık listesindeki nottan ya da bu hükümden yazılır.
+- Çözülemeyen: 2024/1 sayılı Genelge (Nakit Kontrolleri) 2016/1 ve 2017/1’i kaldırıyor; listedeki aynı numaralı genelgeler başka konuda olduğu için bağlanmadı.
+- Üst yazısında “HİZMETE ÖZEL” yazan genelge `o: 1` alır; metni `data/mevzuat/metin/` ve arama dizinine yazılmaz. 13 belgenin hepsi Bakanlığın herkese açık genelge sayfasından alınmıştı. İbaresi yalnız görüntüde olan belge `mevzuat-kur.py` içindeki `HIZMETE_OZEL_TARAMA` listesine elle yazılır.
+- Değişiklik genelgelerinden soru sorulabilir; yürürlükten kalkan genelgenin sorusu oyundan çekilir.
+- Arama dizini artık hep aynı sırayla yazılır; günlük güncellemede yalnız içeriği değişen dosyalar değişir.

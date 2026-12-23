@@ -63,7 +63,7 @@ def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun, s
         if b['i'].startswith('sta-') or b['i'].startswith('soz-'):
             return ('sta' if STA_SAYFASI.get(b['i']) in sta else 'soz'), None
     if b['t'] in ('genelge', 'yazi'):
-        return ('degisiklik' if re.search(r'yürürlükten kald', ad) else 'gnl'), None
+        return ('degisiklik' if re.search(r'yürürlükten kald|değişiklik|\btadil|ilave genelge', ad) else 'gnl'), None
     if not MBS.match(b['i']) and b['t'] != 'cbgenelge':
         return 'belirsiz', None
     metin = '\n'.join((x.get('b') or '') + ' ' + (x.get('t') or '') for x in maddeler)

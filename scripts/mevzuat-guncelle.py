@@ -82,7 +82,7 @@ def denetle(eski, yeni, eski_iliski, yeni_iliski, metin_boyu):
         sorun.append(f'{len(Y) - len(E)} belge birden eklendi')
     if yeni_iliski < eski_iliski * .98:
         sorun.append(f'bağ sayısı {eski_iliski} iken {yeni_iliski} oldu')
-    metinsiz = [i for i, b in E.items() if b.get('x') and i in Y and not Y[i].get('x')]
+    metinsiz = [i for i, b in E.items() if b.get('x') and i in Y and not Y[i].get('x') and not Y[i].get('o')]
     if metinsiz:
         sorun.append(f'{len(metinsiz)} belgenin metni kayboldu: {metinsiz[:5]}')
     kisalan = [i for i, b in E.items() if b.get('x') and i in Y and Y[i].get('x') and metin_boyu(1, i) < metin_boyu(0, i) * (.9 if i in TEMEL else .4)]
@@ -102,6 +102,7 @@ def ozet(eski, yeni, oku_metin):
         'kontrol': yeni['kontrol'], 'belge': len(Y),
         'eklenen': [ad(i) for i in Y if i not in E],
         'cikan': [ad(i) for i in Y if i in E and Y[i].get('z') and not E[i].get('z')],
+        'hizmete_ozel': [ad(i) for i in Y if Y[i].get('o') and not E.get(i, {}).get('o')],
         'dusen': [i for i in E if i not in Y],
         'metni_degisen': [ad(i) for i in Y if i in E and Y[i].get('x') and E[i].get('x') and oku_metin(0, i) != oku_metin(1, i)],
         'durumu_degisen': [f'{ad(i)}: {kod(eski, E[i])} → {kod(yeni, Y[i])}' for i in Y if i in E and kod(eski, E[i]) != kod(yeni, Y[i])],

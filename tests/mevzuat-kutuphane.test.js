@@ -93,3 +93,17 @@ test('Yürürlük: her belgenin durumu ve dayanağı var; kaldıran belgesi olan
   assert.ok(K.bul('', { yururlukte: true }).every(x => K.durum(x.belge).grup === 'var'));
   for (const b of dizin.belgeler) if (b.y) assert.equal(K.durum(b).grup, 'yok', b.i);
 });
+test('metnindeki hükümle kaldırılan genelgeler yürürlükten kalkmış görünür', () => {
+  for (const i of ['gnl-2001-33', 'gnl-2004-8']) {
+    assert.ok(kimlikler(grup(i, 'giren', 'k')).includes('gnl-2025-6'), i);
+    assert.equal(K.durum(K.belge(i)).kod, 'kalkti', i);
+  }
+  assert.notEqual(K.durum(K.belge('gnl-2025-6')).kod, 'kalkti');
+  assert.equal(K.durum(K.belge('gnl-2021-18')).kod, 'degisiklik');
+});
+test('“Hizmete özel” ibareli genelgenin metni sitede tutulmaz; künyesi ve resmî bağlantısı durur', () => {
+  const o = dizin.belgeler.filter(b => b.o);
+  assert.ok(o.length >= 13 && o.some(b => b.i === 'gnl-2021-21'));
+  for (const b of o) { assert.equal(b.x, undefined, b.i); assert.match(resmiAdres(b), /ticaret\.gov\.tr/); }
+  for (const b of dizin.belgeler.filter(b => b.x && b.t === 'genelge')) assert.ok(!oku(`metin/${b.i}.json`).some(x => /^\s*HİZMETE\s+ÖZEL/m.test(x.t ?? '')), b.i);
+});

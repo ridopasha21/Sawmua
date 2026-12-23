@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Genelgelerin yürürlük durumu düzeltildi
+
+- Yürürlükten kaldırılmış 20 genelge satırı “Yürürlükte görünüyor” diyordu; düzeldi (ör. 2025/6 sayılı Genelge’nin kaldırdığı 2001/33 ve 2004/8). Bir cümlede sıralanan ve “ilgide kayıtlı” diye anılan genelgeler artık okunuyor.
+- Tersine, yanlışlıkla “Yürürlükten kaldırılmış” yazan 8 genelge düzeldi: yalnız bir maddesi değişmiş ya da kaldırma metninde adı geçmişti (ör. 2009/67, 2010/42).
+- Yalnız başka bir genelgeyi değiştiren genelgelerde artık “Değişiklik metni” yazar.
+- Üst yazısında “HİZMETE ÖZEL” ibaresi bulunan 13 genelgenin metni siteden ve aramadan çıkarıldı. Künyesi, bağları ve Bakanlığın sayfasına bağlantısı duruyor.
+
 ## 23.12.2026: Rejim ve genelge oyunları
 
 - Oyunlar’a “Rejim Dedektifi” geldi: 142 soru. “Hangi rejim?” karışık olaylarının yanında sekiz rejim ve serbest bölge için ayrı konu var.
