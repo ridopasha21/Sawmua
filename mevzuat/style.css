@@ -90,3 +90,4 @@
 .mvz-rejim-kutu{margin:16px 0 4px}.mvz-rejim-kutu h2{margin:0 0 4px;font-size:1.15rem}.mvz-rejim-kutu p{margin:0;font-size:.9rem}
 .mvz-rejim-bag{gap:4px 14px;margin:4px 0;font-size:.88rem}
 .mvz-cip[aria-pressed=true] small{color:inherit}
+.mvz-guncel{font-size:.86rem;margin-top:6px}.mvz-guncel:not(.stale){color:var(--muted)}

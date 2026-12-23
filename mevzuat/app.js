@@ -102,6 +102,7 @@ const araVeri = {};
 const adres = (b, m) => '#belge=' + encodeURIComponent(b.i) + (m ? '&m=' + encodeURIComponent(m) : '');
 const maddeYaz = m => /^\d/.test(m) ? 'm.' + m : m.replace(/^(\S+) /, '$1 m.');
 
+const ESKI_GUN = 14;   // scripts/mevzuat-guncelle.py en geç 7 günde bir yeniler
 function kunyeSatiri(b) {
   const p = [turAdi(b)];
   if (b.n && b.t !== 'teblig') p.push(b.n);
@@ -111,7 +112,7 @@ function kunyeSatiri(b) {
 }
 function durumu(b) {
   const d = K.durum(b); if (!d) return '';
-  return Object.assign(el('span', d.ad + (b.vt ? ` (${tr(b.vt)})` : ''), 'mvz-durumu d-' + d.grup), { title: d.dayanak });
+  return Object.assign(el('span', d.ad + (b.vt && d.kod !== 'cikti' ? ` (${tr(b.vt)})` : ''), 'mvz-durumu d-' + d.grup), { title: d.dayanak });
 }
 function vurgulu(tag, metin, kokler, cls) {
   const n = el(tag, '', cls);
@@ -371,6 +372,9 @@ try {
   const say = d.konular.map((_, n) => d.belgeler.filter(b => b.k === n).length);
   d.konular.forEach((k, n) => $('konu').append(new Option(`${k} (${say[n]})`, n)));
   $('kapsam-tarih').textContent = `Belgeler ${tr(d.kontrol)} günü resmî sitelerden alındı: ${d.belgeler.length.toLocaleString('tr-TR')} künye, ${d.belgeler.filter(b => b.x).length.toLocaleString('tr-TR')} tam metin, ${i.length.toLocaleString('tr-TR')} ilişki. Resmî Gazete’de anlaşma taraması ${tr(d.rg[0])} ile ${tr(d.rg[1])} arasını kapsar; daha eski onay kararları eksik olabilir. Rejim ayrımı belge adından, rejim maddelerine yapılan atıftan ve genelgelerin metninden otomatik çıkarıldı.`;
+  const yas = Math.floor((Date.now() - Date.parse(d.kontrol)) / 864e5), g = $('guncel');
+  g.textContent = `Son güncelleme: ${tr(d.kontrol)}` + (yas > ESKI_GUN ? `. ${yas} gündür güncellenmedi; yeni bir değişiklik olabilir, resmî metne de bak.` : '');
+  g.classList.toggle('stale', yas > ESKI_GUN);
   rejimleriCiz(); yon(); listele();
 } catch (e) {
   $('count').textContent = 'Mevzuat dizini yüklenemedi. Bağlantını kontrol edip sayfayı yenile.';

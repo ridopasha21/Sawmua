@@ -1019,3 +1019,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `scripts/mevzuat_rejim.py`: belge başına `r` (rejim sıraları), dizinde `rejimler`. `scripts/mevzuat_yururluk.py`: belge başına `v` (durum sırası), dizinde `yururluk`. İkisi de `mevzuat-kur.py` sonunda çalışır, tek başına da çalıştırılabilir.
 - Yürürlük dayanakları: mevzuat.gov.tr (mülga metinleri ayrı tutar), `data/gumruk/tpsa.json`, `gozetim.json`, `kontenjan.json`, Bakanlığın yürürlükteki STA sayfası ve genelge listesi. Bu veriler yenilenince `mevzuat_yururluk.py` yeniden çalıştırılır.
 - Oyun soruları `data/oyun-mevzuat.js`, üretim `modules/oyunlar-mevzuat.js`. `alinti`, maddenin resmî metninde birebir geçmek zorunda; kanun değişince `tests/oyunlar-mevzuat.test.js` hangi sorunun düzeltileceğini söyler.
+
+### 23.12.2026 · Claude · Mevzuat’ın günlük güncellemesi
+
+- “sawmua Mevzuat günlük güncelleme” zamanlanmış görevi her akşam `python3 scripts/mevzuat-guncelle.py` çalıştırır. Çıkış 0 ise PR açar ve iki zorunlu test geçince birleştirir; 3 ise yeni bir şey yoktur; 2 kaynağa ulaşılamadığını, 4 denetimden geçmediğini gösterir ve veri değişmez.
+- Belge sıraları sabittir (`sirala`); yeni belge sona eklenir. Bu düzen bozulursa her güncelleme bütün arama dosyalarını değiştirir ve depo hızla büyür.
+- Tebliğ ve kararların metni her gün değil, yedi günde bir yenilenir; bu arada önceki metin ve bağlar kullanılır.
+- Kanun metni değişip `tests/oyunlar-mevzuat.test.js` kalırsa ilgili soru yeni metne göre düzeltilir ya da çıkarılır; test atlanmaz.

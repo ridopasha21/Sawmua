@@ -237,3 +237,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Mevzuat oyunlaştırılsın. (yapıldı: Oyunlar’da üç mevzuat oyunu)
 - Mevzuat gümrük rejimlerine göre sınıflandırılsın. (yapıldı)
 - Mevzuat kaynaklarının yürürlükte olup olmadığı yazılsın. (yapıldı; kaynağı olmayanlar “Doğrulanmadı”)
+- Mevzuatın güncelliği korunsun. (yapıldı: her akşam kendiliğinden bakılır, değişiklik varsa siteye işlenir)

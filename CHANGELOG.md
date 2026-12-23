@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Mevzuat kendiliğinden güncellenir
+
+- `scripts/mevzuat-guncelle.py`: Resmî Gazete’de ya da Bakanlık listelerinde yeni bir şey varsa Mevzuat verisini resmî sitelerden yeniler; metinler, bağlar, rejimler ve yürürlük durumu birlikte değişir. Yedi günde bir bütün metinler yeniden alınır.
+- İndirme eksik kalırsa ya da belgeler beklenmedik biçimde azalırsa sitedeki veri değişmez.
+- Resmî siteden çıkan belge silinmez, “Güncel listeden çıkmış” yazar. Yürürlükteki serbest ticaret anlaşmaları artık Bakanlığın sayfasından okunur.
+- Mevzuat sayfasının üstünde son güncelleme günü yazar; 14 günü geçerse uyarı çıkar.
+- Düzeltme: tek satırlık maddeler (çoğu “Mülga” notu) sonraki maddenin başlığına kayıyordu; Gümrük Kanunu m.45 bu yüzden mülga görünüyordu. 45 belgede düzeldi. Aynı numarayı taşıyan farklı yıllardaki Cumhurbaşkanlığı genelgeleri de artık ayrı.
+
 ## 23.12.2026: Mevzuat oyunları, rejimler ve yürürlük durumu
 
 - Oyunlar’a Mevzuat bölümü geldi: “Hangi madde, neden?” (birbirine karışan iki madde), “Kaç gün, kaç kat?” (süre, ceza, muafiyet) ve “Dayanak Avcısı” (belgeler arası bağlardan). Cevapta kanun metninden alıntı ve maddeye bağlantı var.
