@@ -44,6 +44,8 @@ test('Mevzuat menüde; belgede dayanak haritası, madde bağları ve belge içi 
 
 test('Mevzuatta metin içi arama alıntı gösterir; tür süzgeci ve kaldırılmış işareti; yatay taşma yok', async ({ page }) => {
   await page.goto('/mevzuat/?q=antrepo%20teminat');
+  await expect(page.locator('#maddeler mark').first()).toBeVisible();
+  await page.locator('#kutuphane li').first().scrollIntoViewIfNeeded();   // alıntı, satır ekrana gelince yüklenir
   await expect(page.locator('#kutuphane mark').first()).toBeVisible();
   await expect(page.locator('#kutuphane li', {hasText: 'Antrepolarda Teminat Uygulaması'}).first()).toContainText('Yürürlükten kaldırılmış');
   await page.getByRole('button', {name: 'Uluslararası'}).click();
@@ -81,4 +83,19 @@ test('Mevzuat son güncelleme gününü yazar, güncelleme gecikirse uyarır', a
   await page.clock.setFixedTime(gun(20));
   await page.reload();
   await expect(page.locator('#guncel.stale')).toContainText('20 gündür güncellenmedi');
+});
+
+test('Mevzuatta konu yazılınca ilgili madde çıkar; belgeden dönünce arama ve yer korunur', async ({ page }) => {
+  await page.goto('/mevzuat/');
+  await page.getByRole('searchbox', {name: 'Ara'}).fill('yolcu muafiyeti');
+  const maddeler = page.getByRole('list', {name: 'Maddeler'});
+  await maddeler.getByRole('link', {name: /m\.59 Yolcu beraberi eşya/}).click();
+  await expect(page.locator('[id="m-59"]')).toBeInViewport();
+  await page.goBack();
+  await expect(maddeler.getByRole('link', {name: /m\.59/})).toBeInViewport();
+  await page.reload();
+  await expect(page.getByRole('searchbox', {name: 'Ara'})).toHaveValue('yolcu muafiyeti');
+  await expect(maddeler.locator('mark').first()).toBeVisible();
+  await page.goto('/mevzuat/#belge=7.5.13472&m=10');
+  await expect(page.locator('.mvz-metin .warning')).toContainText('m.3 ile m.22 arasındaki maddeler yok');
 });

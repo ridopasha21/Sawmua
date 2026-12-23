@@ -5,6 +5,16 @@
 - Metni değişti: Çevre Kanunu. 01.01.2027’den itibaren uygulanacak idari para cezaları işlendi (2027/1 sayılı Tebliğ, RG 23.12.2026/33469).
 - Metni değişti: alkol, alkollü içki, etil alkol ve tütün satışıyla ilgili dört yönetmelik. Artık 2026/33, 2026/34, 2026/35 ve 2026/36 sayılı yeni tebliğlere yollama yapıyorlar.
 - Bu dört tebliğ resmî sitede “tebliğ” türüne taşındı; bağlantıları yenilendi. 01.01.2027’de yürürlüğe girerler.
+## 23.12.2026: Mevzuat araması maddeyi buluyor
+
+- Mevzuat’ta konu yazılınca önce ilgili maddeler çıkar: “yolcu muafiyeti” 2009/15481 sayılı Karar m.59–61’i, “numune alma” Yönetmelik m.198’i getirir. Önceden hemen her aramada aynı üç uzun metin üstteydi.
+- Madde yazımı esnek: “gk235”, “gk m.235/1-c”, “kaçakçılık kanunu 3”, “gk geçici 6”, “madde 235” (Kanun ve Yönetmelik birlikte). YYS, DİİB, KKDF, BTB, ETGB gibi kısaltmalar açık adlarıyla da aranır. “A.TR” artık ilgisiz belgeleri getirmez.
+- Aranan yazı adreste durur; belgeden geri dönünce listedeki yer korunur.
+- Eklendi: Türk Ceza Kanunu, Ceza Muhakemesi Kanunu, Türk Ticaret Kanunu, Karayolları Trafik Kanunu, Kültür ve Tabiat Varlıklarını Koruma Kanunu, 5549, 4250, 3093 ve 5070 sayılı kanunlar, 32 sayılı Karar, suç gelirleri tedbirler yönetmeliği. Muayeneyle ilgisi olmayan 22 belge (ceza davalarında müdafi ücret tarifeleri) çıkarıldı.
+- Düzeltme: kanunların sonundaki dipnotlar ve işlenemeyen hükümler son maddenin metnine karışıyordu; ayrı bölüm oldu.
+- Düzeltme: 2020 öncesi değişiklik kararları 3350 sayılı İthalat Rejimi Kararı’nı değiştiriyor görünüyordu. Eski yılların tarife cetvelleri de “Yürürlükte görünüyor” yazıyordu; artık “Yenisi yayımlanmış” yazar.
+- Resmî metinde bulunmayan (kaldırılan bölümdeki) maddeye gidilince hangi maddelerin arasının boş olduğu yazılır.
+- Yeni betik `scripts/mevzuat_madde.py` madde dizinini yazar (`madde.json`, `ara-madde/`); `mevzuat-kur.py` sonunda kendiliğinden çalışır.
 
 ## 23.12.2026: GTİP Arena unvan adları
 

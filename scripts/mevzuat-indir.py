@@ -47,7 +47,8 @@ ARAMALAR = ('gümrük|ithalat|ihracat|dış ticaret|serbest bölge|kaçakçılı
             'tehlike|CITES|ozon|florlu|silah|patlayıcı|uyuşturucu|kültür varlık|bitki karantina|veteriner|gıda|helal|tıbbi cihaz|kıymetli maden|altın|dış '
             'ticaret sermaye|sektörel dış ticaret|aracı ihracatçı|ihracatçı birlik|devlet yardım|uluslararası rekabet|karayolu taşıma|uluslararası '
             'anlaşma|milletlerarası|çifte kullanım|kitle imha|harp|kimyevi|çevre|mahrece iade|ticaret bakanlığı|müşavir|teminat|uzlaşma|antlaşma|askıya '
-            'alma|tek pencere|vergi usul|amme alacak|kabahatler|idari yargılama|tebligat|harçlar|damga vergisi|fon|destekleme ve fiyat '
+            'alma|tek pencere|parası kıymet|türk ceza|ceza muhakemesi|türk ticaret kanunu|karayolları trafik|tabiat varlıklarını koruma|suç gelirleri|ispirto|elektronik '
+            'imza|radyo|vergi usul|amme alacak|kabahatler|idari yargılama|tebligat|harçlar|damga vergisi|fon|destekleme ve fiyat '
             'istikrar|liman|denizcilik|sivil havacılık|konteyner|gemi|sınır kapı|kara sınır|il özel').split('|')
 TURLER = ['Kanun', 'CumhurbaskaniKararnameleri', 'CumhurbaskanligiVeBakanlarKuruluYonetmelik', 'CumhurbaskaniKararlari',
           'CumhurbaskanligiGenelgeleri', 'KHK', 'Tuzuk', 'KurumVeKurulusYonetmeligi', 'Teblig']
