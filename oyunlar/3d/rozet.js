@@ -18,7 +18,7 @@ const yildiz = (uc, dis, ic, kalin, pah = .03) => { const s = new Shape(); for (
 const disk = (r, kalin, mat, g, z = 0) => { const m = koy(g, new CylinderGeometry(r, r, kalin, 64), mat, 0, 0, z); m.rotation.x = Math.PI / 2; return m; };
 
 /** 🐣 Yumurta sallanır, çatlar; civciv çıkar, kabuğun yarısı başında kalır. */
-function nisa() {
+function yeni() {
   const g = new Group(), kabukMat = boya(0xfff3dd, { roughness: .42, side: DoubleSide }), R = .92;
   // Kabuk iki parçadır; aralarındaki çizgi testere dişi gibidir.
   const kabuk = ust => {
@@ -97,7 +97,7 @@ function bas() {
   } };
 }
 /** 👑 Taç yukarıdan iner; ışık huzmeleri açılır, altın parçacıklar saçılır, maskotlar kutlar. */
-function ridopasha({ azalt }) {
+function ustad({ azalt }) {
   const g = new Group(), tac = new Group(), altin = metal(ALTIN, .17), parlak = metal(0xffd964, .12), DIS = 8; g.add(tac);
   // Duvar: tepeleri olan, yukarı doğru açılan halka
   const duvar = (ic) => { const N = 192, M = 14, p = [], ix = []; for (let j = 0; j <= M; j++) for (let i = 0; i <= N; i++) { const a = i / N * PI2, u = Math.abs((i / N * DIS) % 1 - .5) * 2, tepe = .42 + u ** 2.1 * .82, y = j / M * tepe, r = .98 + y * .2 + y * y * .1 - ic; p.push(sin(a) * r, y, cos(a) * r); } for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + N + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); } const geo = new BufferGeometry(); geo.setAttribute('position', new Float32BufferAttribute(p, 3)); geo.setIndex(ix); geo.computeVertexNormals(); return geo; };
@@ -128,7 +128,7 @@ function ridopasha({ azalt }) {
     ekip.forEach((m, i) => { const s = geri(adim(t, 2.3 + i * .16, .55)), zip = t > 2.8 && !azalt ? Math.abs(sin((t - 2.8) * 4.2 + i * .9)) : 0, u = m.userData; m.visible = s > 0; m.position.y = ara(-3.4, -1.95, s) + zip * .16; u.solKol.rotation.set(-2.7, 0, -.35 - zip * .3); u.sagKol.rotation.set(-2.7, 0, .35 + zip * .3); u.agiz.userData.acik.visible = true; u.agiz.userData.gulus.visible = false; u.agiz.userData.acik.scale.y = .7; for (const [tur, e] of u.ek) if (tur === 'kuyruk') e.rotation.z = sin(t * 14) * .5; });
   } };
 }
-const ROZET = { nisa, stajyer, uzman, bas, ridopasha };
+const ROZET = { yeni, stajyer, uzman, bas, ustad };
 
 /** kap içine tam boy, saydam bir çizim koyar. oynat(): baştan; bitir(): son duruş ve hafif salınım; resim(boy): paylaşım kartı için kare çizim. */
 export function rozetKur(kap, kod, { azalt = false } = {}) {
@@ -142,7 +142,7 @@ export function rozetKur(kap, kod, { azalt = false } = {}) {
   const gunes = new DirectionalLight(0xfff4e0, 2.2); gunes.position.set(-3, 5, 6); sahne.add(gunes, new HemisphereLight(0xffffff, 0x40555a, .9));
   const rozet = ROZET[kod]({ azalt }), ic = new Group(); ic.add(rozet.grup); sahne.add(ic);
   let t = 0, son0 = 0, kare = 0, acik = true, yavas = 0, agir = 0, duragan = azalt, G = 1, Y = 1;
-  const yerles = (g, y, orta, pay) => { const boy = kod === 'ridopasha' ? 4.9 : 3.7, piksel = Math.min(y * pay, g * .98 * (boy / (kod === 'ridopasha' ? 4 : 3.5))), gorunen = boy * y / piksel; kamera.aspect = g / y; kamera.position.z = gorunen / 2 / Math.tan(Math.PI / 12); kamera.setViewOffset(g, y, 0, (.5 - orta) * y, g, y); kamera.updateProjectionMatrix(); };
+  const yerles = (g, y, orta, pay) => { const boy = kod === 'ustad' ? 4.9 : 3.7, piksel = Math.min(y * pay, g * .98 * (boy / (kod === 'ustad' ? 4 : 3.5))), gorunen = boy * y / piksel; kamera.aspect = g / y; kamera.position.z = gorunen / 2 / Math.tan(Math.PI / 12); kamera.setViewOffset(g, y, 0, (.5 - orta) * y, g, y); kamera.updateProjectionMatrix(); };
   const durus = () => {
     const k = azalt ? 1 : son(adim(t, 0, 1.2)); if (rozet.donus !== false) { ic.rotation.y = (1 - k) * Math.PI * 4 + (azalt ? 0 : sin(t * .8) * .16); ic.scale.setScalar(Math.max(.001, ara(.15, 1, geri(k)))); }
     rozet.guncelle(t); const s = azalt ? 1 : son(adim(t, rozet.bitis - 1.2, 1.1)); yerles(G, Y, ara(.44, kap.dataset.orta ? Number(kap.dataset.orta) : .26, s), ara(.6, .47, s));

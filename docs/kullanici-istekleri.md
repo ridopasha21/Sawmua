@@ -242,3 +242,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Mevzuatın güncelliği korunsun. (yapıldı: her akşam kendiliğinden bakılır, değişiklik varsa siteye işlenir)
 - Başka oyunlardan esinlenen, farklı oyunlar gelsin; maskotlar üç boyutlu animasyonla soru sorsun. (yapıldı: “Kapı Nöbeti” ve “Bavul Röntgeni”)
 - “GTİP Arena” kurulsun: dört seçenekli on soru, puana göre NİSA, STAJYER, UZMAN MUAYENE, BAŞMUAYENE ve RIDOPASHA unvanları, her unvana üç boyutlu sahne. Sorular güncel cetvel ve mevzuatla doğrulansın, yanlışlar sonunda dayanağıyla açıklansın, sonuç paylaşılabilsin. En unutulmaz an 10’da 10 olsun. (yapıldı; proje sahibi 23.12.2026’da yayımlanmasını onayladı)
+- GTİP Arena’da en alt unvan “Yeni Başlayan”, en üst unvan “Üstad” olsun. (yapıldı, 23.12.2026)

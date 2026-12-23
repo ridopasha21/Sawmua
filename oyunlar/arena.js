@@ -56,7 +56,7 @@ export function arenaKur({ alan, durum, pozisyon, el, dugme, gorsel, belgeBagi, 
     const perde = document.createElement('dialog'), sahne = el('div', '', 'final-sahne'), tamam = el('p', 'MUAYENE TAMAMLANDI', 'final-tamam'), sayac = el('div', '', 'final-puan'), sayi = el('strong', '0'), halka = el('div', '', 'final-halka'), ibre = el('p', '', 'final-ibre'), kart = el('div', '', 'final-kart'), h = el('h2', u.ad), atla = dugme('Atla', () => bitir(), 'final-atla');
     perde.className = 'final u-' + u.kod; perde.setAttribute('aria-labelledby', 'final-ad'); h.id = 'final-ad'; h.tabIndex = -1; sahne.setAttribute('aria-hidden', 'true');
     halka.append(...sorular.map((_, n) => { const p = el('i'); p.style.setProperty('--n', n); return p; })); sayac.append(halka, sayi, el('small', '/ 10 doğru')); ibre.setAttribute('aria-hidden', 'true');
-    const alt = u.kod === 'ridopasha' ? el('p', 'TARİFENİN EFENDİSİ', 'final-alt') : null, mesaj = el('p', u.kod === 'ridopasha' ? '10/10 KUSURSUZ SINIFLANDIRMA!' : u.mesaj, 'final-mesaj');
+    const alt = u.kod === 'ustad' ? el('p', 'TARİFENİN EFENDİSİ', 'final-alt') : null, mesaj = el('p', u.kod === 'ustad' ? '10/10 KUSURSUZ SINIFLANDIRMA!' : u.mesaj, 'final-mesaj');
     const bilgi = el('p', [puan + '/10 doğru', yeni && puan ? 'Yeni rekor' : 'En iyi derecen: ' + unvan(rekorum() ?? puan).ad, ust && ust.ad + ' için ' + ust.kalan + ' doğru kaldı'].filter(Boolean).join(' · '), 'final-bilgi');
     const tus = el('div', '', 'final-tus'), paylas = dugme('Sonucu paylaş', () => paylasKart(), ''), not = el('p', '', 'final-not'); not.setAttribute('role', 'status');
     tus.append(dugme('Yeniden oyna', () => kapat(bugunkuOyun), 'primary'), dugme(puan < ADET ? 'Yanlışları incele' : 'Cevapları incele', () => kapat(() => incele(sorular, cevaplar, puan)), ''), paylas);
@@ -83,7 +83,7 @@ export function arenaKur({ alan, durum, pozisyon, el, dugme, gorsel, belgeBagi, 
       const tur = [...UNVANLAR, ...UNVANLAR].slice(0, 5 + UNVANLAR.indexOf(u) + 1); tur.forEach((x, n) => { z += 85 + n * n * 3.2; sonra(z, () => { ibre.textContent = x.simge + ' ' + x.ad; ibre.classList.remove('vur'); void ibre.offsetWidth; ibre.classList.add('vur'); }); });
       sonra(z + 550, () => yuk.then(() => {
         if (bitti || !perde.isConnected) return; perde.dataset.asama = 'rozet'; rozet?.oynat();
-        const s = (rozet?.sure ?? 1.4) * 1000; sonra(s * (u.kod === 'ridopasha' ? .36 : .5), () => { perde.dataset.asama = 'ad'; }); sonra(s + 250, bitir);
+        const s = (rozet?.sure ?? 1.4) * 1000; sonra(s * (u.kod === 'ustad' ? .36 : .5), () => { perde.dataset.asama = 'ad'; }); sonra(s + 250, bitir);
       }));
     }
     async function paylasKart() {
@@ -116,7 +116,7 @@ export function arenaKur({ alan, durum, pozisyon, el, dugme, gorsel, belgeBagi, 
   giris();
 }
 
-const KART_RENK = { nisa: ['#2d5a4c', '#ffd96b'], stajyer: ['#1c5550', '#9fe0d2'], uzman: ['#123a6b', '#8cc6ff'], bas: ['#5a3d0e', '#ffd36b'], ridopasha: ['#7a4a05', '#ffdc72'] };
+const KART_RENK = { yeni: ['#2d5a4c', '#ffd96b'], stajyer: ['#1c5550', '#9fe0d2'], uzman: ['#123a6b', '#8cc6ff'], bas: ['#5a3d0e', '#ffd36b'], ustad: ['#7a4a05', '#ffdc72'] };
 /** 1080 × 1350 sonuç kartı. rozet: üç boyutlu rozetin resmi, yoksa simge yazılır. */
 async function kartCiz(rozet, puan, u, seviye) {
   const G = 1080, Y = 1350, t = document.createElement('canvas'), c = t.getContext('2d'), [ic, vurgu] = KART_RENK[u.kod], yazi = (m, y, boy, renk, kalin = 800, en = G - 130) => { do { c.font = kalin + ' ' + boy + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; boy -= 2; } while (c.measureText(m).width > en && boy > 20); c.fillStyle = renk; c.fillText(m, G / 2, y); };
@@ -127,6 +127,6 @@ async function kartCiz(rozet, puan, u, seviye) {
     const m = rozet.getContext('2d'); m.globalCompositeOperation = 'destination-in'; for (const [x, y] of [[760, 0], [0, 760]]) { const k = m.createLinearGradient(0, 0, x, y); k.addColorStop(0, '#0000'); k.addColorStop(.12, '#000'); k.addColorStop(.88, '#000'); k.addColorStop(1, '#0000'); m.fillStyle = k; m.fillRect(0, 0, 760, 760); }
     c.drawImage(rozet, (G - 720) / 2, 190, 720, 720);
   } else { c.font = '360px serif'; c.fillText(u.simge, G / 2, 690); }
-  yazi(u.ad, 1010, 116, vurgu, 900); if (u.kod === 'ridopasha') { yazi('TARİFENİN EFENDİSİ', 1078, 50, '#fff'); yazi('10/10 KUSURSUZ SINIFLANDIRMA!', 1144, 40, '#fff0c4', 700); } else { yazi(puan + '/10 doğru', 1080, 54, '#fff'); yazi(u.mesaj, 1146, 38, '#e2ecea', 600); }
+  yazi(u.ad, 1010, 116, vurgu, 900); if (u.kod === 'ustad') { yazi('TARİFENİN EFENDİSİ', 1078, 50, '#fff'); yazi('10/10 KUSURSUZ SINIFLANDIRMA!', 1144, 40, '#fff0c4', 700); } else { yazi(puan + '/10 doğru', 1080, 54, '#fff'); yazi(u.mesaj, 1146, 38, '#e2ecea', 600); }
   yazi('ridopasha21.github.io/Sawmua/oyunlar', 1232, 30, '#b9cfcb', 600); yazi('Oyun içi unvandır, resmî rütbe değildir.', 1274, 24, '#8ea9a4', 500); return new Promise(ok => t.toBlob(ok, 'image/png'));
 }

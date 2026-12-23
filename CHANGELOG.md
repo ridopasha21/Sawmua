@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: GTİP Arena unvan adları
+
+- 0 doğrunun unvanı artık YENİ BAŞLAYAN, 10’da 10’un unvanı ÜSTAD. Sonuç mesajları ve paylaşılan kart da değişti; puan sınırları ve sahneler aynı.
+
 ## 23.12.2026: GTİP Arena, Kapı Nöbeti ve Bavul Röntgeni
 
 - Oyunlar’a “GTİP Arena” geldi: dört seçenekli on soru, on puan. Zorluk (kolay, orta, zor, karışık) ve soru başına 30 saniye seçilebilir.

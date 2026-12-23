@@ -9,11 +9,11 @@ export const SORU_SURESI = 30; // saniye, süreli oyunda soru başına
 export const ZORLUK = Object.freeze({ karisik: 'Karışık', 1: 'Kolay', 2: 'Orta', 3: 'Zor' });
 /** Unvanlar oyuna özgüdür; resmî rütbe ya da yeterlilik değildir. en: o unvan için gereken en az doğru sayısı. */
 export const UNVANLAR = Object.freeze([
-  { kod: 'nisa', en: 0, ad: 'NİSA', simge: '🐣', mesaj: 'GTİP dünyasına hoş geldin. Daha yolun başındayız!' },
+  { kod: 'yeni', en: 0, ad: 'YENİ BAŞLAYAN', simge: '🐣', mesaj: 'GTİP dünyasına hoş geldin. Daha yolun başındayız!' },
   { kod: 'stajyer', en: 1, ad: 'STAJYER', simge: '📚', mesaj: 'Tarifeyi aç, izahnameyi oku. Potansiyel var!' },
   { kod: 'uzman', en: 6, ad: 'UZMAN MUAYENE', simge: '🔎', mesaj: 'Eşyayı tanıyorsun, tarife senden sorulur!' },
-  { kod: 'bas', en: 9, ad: 'BAŞMUAYENE', simge: '🏅', mesaj: 'Rıdopasha olmana yalnızca bir doğru kaldı!' },
-  { kod: 'ridopasha', en: 10, ad: 'RIDOPASHA', simge: '👑', mesaj: 'TARİFENİN EFENDİSİ! 10/10 KUSURSUZ SINIFLANDIRMA!' },
+  { kod: 'bas', en: 9, ad: 'BAŞMUAYENE', simge: '🏅', mesaj: 'Üstad olmana yalnızca bir doğru kaldı!' },
+  { kod: 'ustad', en: 10, ad: 'ÜSTAD', simge: '👑', mesaj: 'TARİFENİN EFENDİSİ! 10/10 KUSURSUZ SINIFLANDIRMA!' },
 ]);
 export function unvan(dogru) {
   if (!Number.isInteger(dogru) || dogru < 0 || dogru > ADET) throw new RangeError('Doğru sayısı 0 ile ' + ADET + ' arasında olmalı.');
