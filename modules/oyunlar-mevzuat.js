@@ -9,6 +9,10 @@ export const maddeSorulari = (adet = 10, r = Math.random, konu = -1, gorulen = [
 export const sureHavuzu = (grup = -1) => SURE_SORULARI.filter(x => grup < 0 || x.grup === grup);
 export const sureSorulari = (adet = 10, r = Math.random, grup = -1, gorulen = []) => sec(sureHavuzu(grup), x => x.soru, gorulen, adet, r).map(x => ({ ...x, secenekler: karistir([x.dogru, ...x.yanlis], r) }));
 
+/** “Madde Madde”: her maddeden bir ikilem. banka, data/mevzuat-soru’daki dosyadır; metni değişip askıya alınan maddeler gelmez. */
+export const bankaSorulari = banka => banka.bolumler.flatMap((b, bolum) => b.sorular.map(([madde, soru, dogru, yanlis, alinti]) => ({ belge: banka.belge, bolum, madde, soru, dogru, yanlis, alinti, kimlik: banka.belge + ':' + madde })));
+export const maddeMaddeSorulari = (havuz, adet = 10, r = Math.random, gorulen = []) => sec(havuz, x => x.kimlik, gorulen, adet, r).map(x => ({ ...x, secenekler: karistir([x.dogru, x.yanlis], r) }));
+
 const TURU = new Set(['kanun', 'yonetmelik', 'karar', 'sozlesme', 'khk']);
 /** Adı ne düzenlediğini söyleyen, yürürlükteki belgeler; yalnız seri numarasıyla ayrılanlar sorulmaz. */
 const sorulur = (b, durum) => ['yonetmelik', 'teblig', 'karar'].includes(b.t) && b.x && durum === 'var' && b.a.length < 150 && !/\((?:Gümrük İşlemleri|Transit Rejimi|İhracat)\)|Değişiklik|Yürürlükten/i.test(b.a);

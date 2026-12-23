@@ -1,7 +1,9 @@
 // Mevzuat oyunlarının soruları. Olaylar sawmua için yazıldı; dayanak, data/mevzuat/metin/ içindeki resmî metindir.
 // “alinti” o maddenin metninde birebir geçer (tests/oyunlar-mevzuat.test.js denetler); metin yenilenince değişen soru testte kalır.
-const GK = '1.5.4458', KMK = '1.5.5607', KARAR = '20.5.200915481';
-export const BELGE_ADI = Object.freeze({ [GK]: 'Gümrük Kanunu', [KMK]: 'Kaçakçılıkla Mücadele Kanunu', [KARAR]: '2009/15481 sayılı Karar' });
+const GK = '1.5.4458', KMK = '1.5.5607', KARAR = '20.5.200915481', YONETMELIK = '7.5.13472';
+export const BELGE_ADI = Object.freeze({ [GK]: 'Gümrük Kanunu', [KMK]: 'Kaçakçılıkla Mücadele Kanunu', [KARAR]: '2009/15481 sayılı Karar', [YONETMELIK]: 'Gümrük Yönetmeliği' });
+/** Her maddesinden soru bulunan belgeler; sorular data/mevzuat-soru/<belge>.json. */
+export const MADDE_MADDE = Object.freeze([GK, YONETMELIK]);
 export const MADDE_KONULARI = Object.freeze(['İthalat ve ihracat cezaları', 'Antrepo, özet beyan, transit', 'Rejimler', 'Kaçakçılık mı, kabahat mi?', 'Kıymet, yolcu ve geri verme']);
 
 // [konu, olay, [doğru madde, sonucu], [yanlış madde, sonucu], neden, belge, madde, alıntı]

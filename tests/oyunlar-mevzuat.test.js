@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BELGE_ADI, MADDE_IKILEM, MADDE_KONULARI, SURE_GRUPLARI, SURE_SORULARI } from '../data/oyun-mevzuat.js';
-import { dayanakHavuzu, dayanakSorulari, maddeHavuzu, maddeSorulari, sureHavuzu, sureSorulari } from '../modules/oyunlar-mevzuat.js';
+import { BELGE_ADI, MADDE_IKILEM, MADDE_KONULARI, SURE_GRUPLARI, SURE_SORULARI, MADDE_MADDE } from '../data/oyun-mevzuat.js';
+import { bankaSorulari, maddeMaddeSorulari, dayanakHavuzu, dayanakSorulari, maddeHavuzu, maddeSorulari, sureHavuzu, sureSorulari } from '../modules/oyunlar-mevzuat.js';
+import { askiyaAl, BANKALAR, bankaOku, denetle, metinOku, yazi } from '../scripts/mevzuat-soru-denetle.mjs';
 
 const oku = y => JSON.parse(readFileSync(new URL('../data/mevzuat/' + y, import.meta.url), 'utf8'));
 const tohum = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -38,4 +39,25 @@ test('Dayanak Avcısı: doğru cevap gerçek dayanak, yanlışların belgeyle hi
       for (const y of x.secenekler) { const b = sira.get(y.i), bag = iliski.filter(z => (z[0] === a && z[3] === b) || (z[0] === b && z[3] === a)); if (y.i === x.dogru) assert.ok(bag.some(z => z[0] === a && z[1] === 'd')); else assert.equal(bag.length, 0); }
     }
   }
+});
+test('Madde Madde: her maddenin sorusu, askı kaydı ya da gerekçesi var; alıntılar metinde birebir geçer', () => {
+  assert.deepEqual([...BANKALAR], [...MADDE_MADDE]);
+  for (const i of BANKALAR) {
+    const b = bankaOku(i); assert.equal(b.belge, i);
+    assert.deepEqual(denetle(b, metinOku(i)), { bozuk: [], eksik: [], fazla: [] }, i + ': node scripts/mevzuat-soru-denetle.mjs');
+    const q = bankaSorulari(b); assert.equal(new Set(q.map(x => x.madde)).size, q.length); assert.equal(new Set(q.map(x => x.soru)).size, q.length);
+    for (const x of q) { assert.ok(x.soru.endsWith('?') && x.dogru && x.yanlis && x.dogru !== x.yanlis && x.alinti.length > 9, x.kimlik); assert.ok(!Object.hasOwn(b.sorusuz, x.madde), x.kimlik); }
+  }
+});
+test('Madde Madde: değişen madde oyundan çekilir, yeni madde listeye yazılır', () => {
+  const metin = [{ t: 'giriş' }, { n: '1', t: 'süre on gündür' }, { n: '2', t: 'ceza iki kattır' }], q = (n, a) => [n, 'Soru ' + n + '?', 'a', 'b', a];
+  const b = { belge: 'x', bolumler: [{ ad: 'A', sorular: [q('1', 'süre on gündür'), q('2', 'ceza üç kattır')] }], askida: [], sorusuz: {} };
+  const r = denetle(b, [...metin, { n: '2/A', t: 'yeni' }]); assert.deepEqual(r, { bozuk: ['2'], eksik: ['2/A'], fazla: [] });
+  const y = askiyaAl(b, r); assert.deepEqual(bankaSorulari(y).map(x => x.madde), ['1']); assert.deepEqual(y.askida, [q('2', 'ceza üç kattır'), ['2/A']]);
+  assert.deepEqual(JSON.parse(yazi(y)), y); assert.deepEqual(denetle(y, [...metin, { n: '2/A', t: 'yeni' }]), { bozuk: [], eksik: [], fazla: [] });
+});
+test('Madde Madde: bilinen madde sona kalır, iki seçenek karışık gelir', () => {
+  const h = bankaSorulari(bankaOku(BANKALAR[0])), ilk = maddeMaddeSorulari(h, 10, tohum(5)); assert.equal(ilk.length, 10);
+  assert.ok(ilk.every(x => x.secenekler.length === 2 && x.secenekler.includes(x.dogru))); assert.ok(new Set(ilk.map(x => x.secenekler.indexOf(x.dogru))).size === 2);
+  const g = ilk.map(x => x.kimlik); assert.ok(!maddeMaddeSorulari(h, 10, tohum(5), g).some(x => g.includes(x.kimlik)));
 });
