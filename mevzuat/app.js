@@ -277,7 +277,7 @@ async function belgeAc(id, madde) {
   metin.setAttribute('aria-label', 'Belge metni');
   govde.append(yan, metin); host.append(geri, bas, govde);
   if (!madde) scrollTo(0, 0);
-  if (!b.x) { metin.append(el('h2', 'Metin'), el('p', 'Bu belgenin metni sitede yok; resmî kaynaktan aç.', 'muted')); return; }
+  if (!b.x) { metin.append(el('h2', 'Metin'), el('p', b.o ? 'Bu genelgenin üzerinde “Hizmete özel” yazıyor. Bakanlık belgeyi kendi sitesinde yayımlıyor; metni burada tutulmuyor, yukarıdaki düğmeyle resmî kaynağından aç.' : 'Bu belgenin metni sitede yok; resmî kaynaktan aç.', 'muted')); return; }
   metin.append(el('p', 'Metin yükleniyor…', 'muted'));
   let m; const belirtec = location.hash;
   try { m = await bir(`metin/${b.i}.json`); } catch { metin.replaceChildren(el('p', 'Metin yüklenemedi. Bağlantını kontrol edip yeniden dene ya da resmî metni aç.')); return; }

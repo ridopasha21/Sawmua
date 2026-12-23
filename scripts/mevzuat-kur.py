@@ -29,6 +29,7 @@ from concurrent.futures import ProcessPoolExecutor
 BURASI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BURASI)
 import mevzuat_iliski as iliski  # noqa: E402
+import mevzuat_kaldirma as kaldirma  # noqa: E402
 import mevzuat_metni as metni  # noqa: E402
 import mevzuat_rejim as rejim  # noqa: E402
 import mevzuat_secim as secim  # noqa: E402
@@ -108,6 +109,10 @@ DURUM_NOTU = re.compile(
     r"\s*[-–]?\s*\((?=[^()]*(?:genelge|sayılı|öngörül))(?=[^()]*(?:kald[ıi]r|kalkt|değişi|değişt|eklenmiş|yürürlük|\bile\s*(?:\)|$)))[^()]*(?:\)|$)|"
     r"\s*[-–]\s*MÜLGA\s+Risk[^()]*\)|\s*[-–]?\s*\bMÜLGA\b\s*(?=\(|$|-)|^MÜLGA\s+|\s*[-–]?\s*\(Mülga[^()]*\)|"
     r"\s*[-–]\s*\d{4}/\d+ sayılı Genelge ile yürürlükten.*$", re.I)
+# Üst yazısında “HİZMETE ÖZEL” ibaresi bulunan genelge Bakanlığın açık sitesinde yayımda olsa da burada metniyle tutulmaz:
+# yalnız künyesi, bağları, rejimi ve Bakanlığın sayfasına bağlantısı bulunur. İbaresi yalnız taranmış görüntüde okunanlar elle yazılır.
+HIZMETE_OZEL = re.compile(r'^\W*h[iİ]zmete\s+özel\b', re.I | re.M)
+HIZMETE_OZEL_TARAMA = {'gnl-2021-21'}
 NO_LISTE = r'((?:\d{4}/\d{1,3})(?:\s*(?:,|ve|ile)\s*(?:\d{4}/\d{1,3}))*)'
 
 
@@ -361,8 +366,14 @@ def main(k, kontrol, tam=None):
     onceki = {b['i']: b for b in eski['belgeler']}
     for b in belge:
         e = onceki.get(b['i'], {})
+        if e.get('o') and b['i'] not in metin:
+            b.update(o=1, k=b['k'] or eski['konular'][e['k']], r=e.get('r'))
         if b['i'] not in metin and e.get('x') and (not b.get('_pdf') or b['_pdf'] == e.get('u')):
             metin[b['i']] = ([{'n': '', 'b': '', 't': '', **x} for x in json.load(open(f"{CIKTI}/metin/{b['i']}.json"))], e['x'])
+
+    for b in belge:
+        if b['t'] in ('genelge', 'yazi') and (b['i'] in HIZMETE_OZEL_TARAMA or HIZMETE_OZEL.search('\n'.join(x['t'] for x in metin.get(b['i'], ([],))[0]).replace('Ö', 'ö'))):
+            b['o'] = 1
 
     # Konusu listeden gelmeyen genelge ve yazılar: ad, olmazsa metnin başı
     for b in belge:
@@ -376,10 +387,15 @@ def main(k, kontrol, tam=None):
         for i, r in ex.map(_iliski, [(coz, kimlik[i], m) for i, (m, _) in metin.items()], chunksize=24):
             for t, km, h, hm in r:
                 il.add((i, t, km, h, hm))
+    # Genelge genelgeyi yalnız listedeki nota ya da metnindeki açık hükme göre kaldırır; kaldırma adlı genelgede geçen öbür numaralar atıftır.
+    kalkan = kaldirma.bagla(belge, {i: '\n'.join(x['t'] for x in m) for i, (m, _) in metin.items()})
+    liste = {(a, h) for a, t, _, h, _ in genelge_il if t == 'k'} | {(x[0], x[3]) for x in kalkan}
+    il = {(a, 'a' if t == 'k' and kimlik[a]['t'] in ('genelge', 'yazi') and kimlik[h]['t'] == 'genelge' and (a, h) not in liste else t, km, h, hm)
+          for a, t, km, h, hm in il} | kalkan
     # Metni bu kez indirilmeyen ve sitede metni tutulmayan mevzuatın bilinen bağları korunur.
     for a, t, km, h, hm in eski_il:
         a, h = eski['belgeler'][a]['i'], eski['belgeler'][h]['i']
-        if a in kimlik and a not in metin and (re.match(r'\d', a) or kimlik[a].get('z')):
+        if a in kimlik and a not in metin and (re.match(r'\d', a) or kimlik[a].get('z') or kimlik[a].get('o')):
             il.add((a, t, km, h, hm))
     # Metni alınamayan değişiklik karar ve tebliğleri: adından
     il |= iliski.addan(belge, coz)
@@ -403,11 +419,11 @@ def main(k, kontrol, tam=None):
         govde = ''
         if b['i'] in metin:
             m, x = metin[b['i']]
-        if b['i'] in metin and (b['t'] not in ('teblig', 'karar') or b['k'] not in secim.YALNIZ_KUNYE):   # damping, gözetim, kota: yalnız ilişkisi
+        if b['i'] in metin and not b.get('o') and (b['t'] not in ('teblig', 'karar') or b['k'] not in secim.YALNIZ_KUNYE):   # damping, gözetim, kota: yalnız ilişkisi
             b['x'] = x
             yaz(f"{CIKTI}/metin/{b['i']}.json", [{a: v for a, v in x.items() if v} for x in m])
             govde = ' '.join(x['b'] + ' ' + x['t'] for x in m)
-        for w in kokler(b['a'] + ' ' + b['n'] + ' ' + govde):
+        for w in sorted(kokler(b['a'] + ' ' + b['n'] + ' ' + govde)):
             post[w].append(n)
     for w, L in post.items():
         dizin[w[:2]][w] = [L[0]] + [y - x for x, y in zip(L, L[1:])]
@@ -423,7 +439,7 @@ def main(k, kontrol, tam=None):
     sta = yururlukteki_stalar(k) or eski.get('sta')
     yaz(CIKTI + '/dizin.json', {'kontrol': kontrol, 'tam': tam or eski.get('tam') or kontrol, 'rg': aralik, 'sta': sta, 'digerpdf': diger_pdf, 'konular': konular, 'ara': sorted(dizin), 'belgeler': kayit})
     yaz(CIKTI + '/iliski.json', sorted([sira[a], t, km, sira[h], hm] for a, t, km, h, hm in il))
-    rejim.calistir(CIKTI)
+    rejim.calistir(CIKTI, {b['i']: metin[b['i']][0] for b in belge if b.get('o') and b['i'] in metin})
     yururluk.calistir(CIKTI)
     print('belge', len(belge), collections.Counter(b['t'] for b in belge))
     print('metin', len(metin), 'ocr', sum(x == 2 for _, x in metin.values()), '| ilişki', len(il), collections.Counter(x[1] for x in il))

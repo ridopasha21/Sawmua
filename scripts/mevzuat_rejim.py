@@ -37,8 +37,9 @@ def _f(s):
     return re.sub(r'\s+', ' ', s.replace('İ', 'i').replace('I', 'ı').lower())
 
 
-def isaretle(dizin, iliski, metin):
-    """metin(kimlik) → maddeler. dizin yerinde değişir."""
+def isaretle(dizin, iliski, metin, gizli=None):
+    """metin(kimlik) → maddeler. gizli: metni sitede tutulmayan genelgeler {kimlik: maddeler}. dizin yerinde değişir."""
+    gizli = gizli or {}
     B = dizin['belgeler']
     atif = [set() for _ in B]
     for a, _, _, h, hm in iliski:
@@ -48,7 +49,7 @@ def isaretle(dizin, iliski, metin):
             if m and any(x <= int(m[0]) <= y for x, y in ara or ()):
                 atif[a].add(n)
     for i, b in enumerate(B):
-        b.pop('r', None)
+        onceki = b.pop('r', None) or ()
         ad, konu = _f(b['a']), dizin['konular'][b['k']]
         r = set(atif[i])
         for n, (_, _, _, adda, _) in enumerate(REJIM):
@@ -60,8 +61,10 @@ def isaretle(dizin, iliski, metin):
             r -= {0, 7}
         if not atif[i] & {7} and re.search(r'ithalat|geçici ihra|yeniden ihra', ad) and not re.search(r'ihracat (rejimi|yönetmeli)|ithalat ve ihracat|ihracat ve ithalat', ad):
             r.discard(7)
-        if b.get('x') and b['t'] in ('genelge', 'yazi'):
-            t = _f(' '.join(x.get('t', '') for x in metin(b['i'])))
+        if b.get('o') and b['i'] not in gizli:
+            r |= set(onceki)
+        elif (b.get('x') or b.get('o')) and b['t'] in ('genelge', 'yazi'):
+            t = _f(' '.join(x.get('t', '') for x in gizli.get(b['i']) or metin(b['i'])))
             r |= {n for n, x in enumerate(REJIM) if len(re.findall(x[4], t)) >= 3}
         if b['i'] in (GK, GY):
             r = set(range(len(REJIM)))
@@ -70,10 +73,10 @@ def isaretle(dizin, iliski, metin):
     dizin['rejimler'] = [{'ad': a, 'kisa': k, 'yer': [[i, *x] for i, ara in yer.items() for x in ara], **({'diger': 1} if n >= DIGER else {})} for n, (a, k, yer, _, _) in enumerate(REJIM)]
 
 
-def calistir(klasor):
+def calistir(klasor, gizli=None):
     oku = lambda y: json.load(open(os.path.join(klasor, y)))  # noqa: E731
     d = oku('dizin.json')
-    isaretle(d, oku('iliski.json'), lambda i: oku(f'metin/{i}.json'))
+    isaretle(d, oku('iliski.json'), lambda i: oku(f'metin/{i}.json'), gizli)
     with open(os.path.join(klasor, 'dizin.json'), 'w') as f:
         json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
     return d

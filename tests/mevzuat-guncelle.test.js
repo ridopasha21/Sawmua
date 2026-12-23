@@ -59,3 +59,32 @@ test('madde ayırma: önceki maddenin kendi satırı sonrakinin başlığı olma
   assert.equal(m[0].t, '(Mülga: 18/6/2009-5911/68 md.)');
   assert.equal(m[2].t, 'Kısa hüküm');
 });
+
+test('kaldırma hükmü: numara listesi ve “İlgide kayıtlı Genelge” okunur, madde kaldıran hüküm belgeyi kaldırmaz', () => {
+  const [liste, ilgi, kismi, bagla] = py(`
+import mevzuat_kaldirma as Q
+h = lambda s: [n for _, n in Q.hukumler(s)]
+g = lambda no, gun, i=None, s='': {'i': i or 'gnl-' + no.replace('/', '-'), 't': 'genelge', 'n': no, 'g': gun, '_seri': s}
+B = [g('2025/6', '2025-03-10'), g('2001/33', '2001-10-30'), g('2004/8', '2004-03-18'), g('2012/6', '2012-02-01'), g('2016/59', '2016-10-11', 'gnl-2016-59-r', 'r'),
+     g('2014/17', '2014-07-18'), g('2014/17', '2014-07-18', 'gnl-2014-17-2'), g('2026/12', '2026-10-27'), g('2020/1', '2020-01-10')]
+M = {'gnl-2025-6': '2001/33 sayılı ve 2004/8 sayılı Genelgeler yürürlükten kaldırılmıştır.',
+     'gnl-2016-59-r': '2012/6 sayılı Genelge yürürlükten kaldırılmıştır.',
+     'gnl-2026-12': '18.07.2014 tarihli ve 2014/17 sayılı Genelge yürürlükten kaldırılmıştır.',
+     'gnl-2020-1': '05.06.2001 tarihli ve 2001/33 sayılı Genelge yürürlükten kaldırılmıştır.'}
+print(json.dumps([h(M['gnl-2025-6']), h('İlgi : 12.04.2005 tarihli, 2005/9 sayılı Genelge. Bilindiği üzere işlemler sürmektedir. İlgide kayıtlı Genelge yürürlükten kaldırılmıştır.'),
+  h('2009/67 sayılı Genelgenin 3 üncü maddesi yürürlükten kaldırılmıştır.'), sorted([a, c] for a, _, _, c, _ in Q.bagla(B, M))]))`);
+  assert.deepEqual(liste.sort(), ['2001/33', '2004/8']);
+  assert.deepEqual(ilgi, ['2005/9']);
+  assert.deepEqual(kismi, []);
+  // Risk genelgesinin tarihsiz “2012/6”sı başka dizideki genelgeye bağlanmaz; tarihi tutmayan numara da bağlanmaz.
+  assert.deepEqual(bagla, [['gnl-2025-6', 'gnl-2001-33'], ['gnl-2025-6', 'gnl-2004-8'], ['gnl-2026-12', 'gnl-2014-17'], ['gnl-2026-12', 'gnl-2014-17-2']]);
+});
+
+test('“Hizmete özel” ibaresi yalnız üst yazıda aranır; metni bilerek tutulmayan genelge denetimde eksik sayılmaz', () => {
+  const r = py(`
+o = lambda s: bool(K.HIZMETE_OZEL.search(s.replace('Ö', 'ö')))
+b = [{'i': i, 'x': 1} for i in G.TEMEL]
+d = lambda son: G.denetle({'belgeler': b + [{'i': 'g', 'x': 1}]}, {'belgeler': b + [{'i': 'g', **son}]}, 10, 10, lambda n, i: 100)
+print(json.dumps([o('HİZMETE ÖZEL\\nT.C.'), o('T.C.\\nHizmete Özel Dumlupınar Bulvarı'), o('değerlendirilemeyecek hizmete özel yazılar'), d({'o': 1}), len(d({}))]))`);
+  assert.deepEqual(r, [true, true, false, [], 1]);
+});
