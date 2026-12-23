@@ -6,6 +6,10 @@
 - Başlığın üstündeki küçük yazılar kaldırıldı. Eğitim, Tarife çalışma, Muayene kontrol ve Tarih karşılaştırma sayfalarının üst satırındaki bağlantılar başlığın altına indi.
 - Yazdırılan belgeler değişmedi.
 
+## 23.12.2026: 2027 taşıt süre aşımı tutarları
+
+- [Gümrük İşlemleri Seri 219](https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm) uyarınca 1 Ocak 2027’de yürürlüğe girecek m.241 tabanı Mevzuat dizinine ve Taşıt hesaplayıcısına eklendi. Yıl geçişinde tutar önerilmez. İthalat vergisi oranları değişmedi.
+
 ## 23.12.2026: Oyunlarda daha çok ve daha zor soru
 
 - “Hangisi, neden?” 16 sorudan 139 soruya çıktı. Her soru iki pozisyon arasında gerçek bir ikilemdir; gerekçesi, cetveldeki dayanağı ve varsa kararı değiştiren ayrıntı gösterilir. Konu seçilebilir (gıda, kimya, giyim, makine, ev ve diğer).

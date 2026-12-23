@@ -16,7 +16,12 @@ const RG_PIL = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-8.htm';
 const RG_AKARYAKIT = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf#page=1';
 const RG_SOGAN = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-3.htm';
 
+const RG_SERI_219 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm';
+
 export const BELGELER = Object.freeze([
+  b({ id: '219', tur: 'Tebliğ', ad: '2027 gümrük usulsüzlük cezası ve diğer tutarlar (Gümrük İşlemleri Seri No: 219)', no: '219',
+      rg: { tarih: '2026-12-10', sayi: '33456', mukerrer: false }, yururluk: '2027-01-01',
+      url: RG_SERI_219, konu: ['usulsüzlük cezası', 'taşıt', '241', 'fazla çalışma', 'yeniden değerleme'], kontrol: '2026-12-23' }),
   b({ id: '2026-32', tur: 'Tebliğ', ad: 'Doğal çiçek soğanlarının 2027 yılı ihracat listesi', no: '2026/32',
       rg: { tarih: '2026-12-17', sayi: '33463', mukerrer: false }, yururluk: '2027-01-01',
       url: RG_SOGAN, konu: ['çiçek soğanı', 'salep', 'ihracat', 'kota', 'CITES'], kontrol: '2026-12-21' }),
@@ -89,6 +94,9 @@ export const BELGELER = Object.freeze([
 
 // Resmî Gazete'de yayımlanan ve uygulamayı etkileyen değişiklikler. Yalnız resmî kaynağı görülen kayıtlar.
 export const DEGISIKLIKLER = Object.freeze([
+  { tarih: '2026-12-10', yururluk: '2027-01-01', belge: '219',
+    ozet: '4458 sayılı Kanunun 241/1 kapsamındaki usulsüzlük cezası tabanı 1.909 TL. Tebliğ ayrıca fazla çalışma ücretleri ile Gümrük Yönetmeliği m.500 ve m.584 tutarlarını düzenler.',
+    url: RG_SERI_219, uygulamada: 'Taşıt süre aşımı hesabında 2027 m.241 tabanı kullanılır. Yıl geçişinde uygulanacak ceza yılı ayrıca doğrulanır. İthalat vergisi oranları değişmez.' },
   { tarih: '2026-12-17', yururluk: '2027-01-01', belge: '2026-32', gtipler: ['0601.10.90.10.00', '0714.90.20.00.12', '1106.20.90.00.11'],
     ozet: 'Ek-1, 2027 için yasak, kota ve üretimden ihracat listelerini belirliyor. Belirtilen iki GTİP’teki salepgillerin yumru ve droglarında ihracat yasağı devam ediyor.',
     url: RG_SOGAN, durum: 'kapsam-disi', uygulamada: 'İhracata özgüdür. İthalat vergilerine veya ithalat izinlerine uygulanmaz. Türü ve Ek-1 koşullarını asıl metinden kontrol et.' },

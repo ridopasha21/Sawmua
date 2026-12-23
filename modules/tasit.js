@@ -40,20 +40,25 @@ export function yurtdisiGun(seyahatler, tarih) {
 // Yalnız resmî kaynakta görülen yılın tutarları; başka yıl için tutar verilmez.
 export const CEZA_TABANI = Object.freeze({
   2026: { kat2: 2988, kat4: 5976, kat6: 8964, kat8: 11952, kaynak: 'Ticaret Bakanlığı · Yolcu Beraberi Taşıtlar SSS 13 ve 40 (10.8.2026)' },
+  // Seri 219 m.2 ve 5: 1 Ocak 2027’den itibaren taban 1.909 TL. Katsayılar GK m.241.
+  2027: { kat2: 1909 * 2, kat4: 1909 * 4, kat6: 1909 * 6, kat8: 1909 * 8, kaynak: 'Gümrük Genel Tebliği (Gümrük İşlemleri) Seri 219, m.2 ve 5 · RG 10.12.2026/33456' },
 });
 
 /** Süre aşımı: hangi hüküm, varsa o yılın tutarı. sureSonu: izin süre sonu; cikis: yurt dışı edildiği veya tespit günü. */
 export function sureAsimi(sureSonu, cikis) {
   if (!sureSonu || !cikis) return null;
   if (t(cikis) <= t(sureSonu)) return { asim: false, metin: 'Süre içinde: ceza yok.' };
-  const yil = Number(cikis.slice(0, 4)), tab = CEZA_TABANI[yil];
+  const yil = Number(cikis.slice(0, 4));
+  // Yıl geçişinde uygulanacak ceza yılı ayrıca teyit edilir; yeni tutarı geriye yürütme.
+  const yilGecisi = yil === 2027 && sureSonu.slice(0, 4) !== '2027';
+  const tab = yilGecisi ? null : CEZA_TABANI[yil];
   const kademe = [[1, 'kat2', '241/3-l', 'iki katı'], [2, 'kat4', '241/4-g', 'dört katı'], [3, 'kat6', '241/5-b', 'altı katı']]
     .find(([ay]) => t(cikis) <= t(ayEkle(sureSonu, ay)));
   const gun = Math.round((t(cikis) - t(sureSonu)) / GUN);
   if (kademe) {
     const [ay, k, madde, kat] = kademe;
     return { asim: true, gun, hukum: '4458 s. K. m.' + madde, metin: gun + ' gün aşım (' + ay + ' aya kadar): usulsüzlük cezası, temel tutarın ' + kat + '.',
-      tutar: tab ? tab[k] : null, tutarKaynak: tab ? yil + ' yılı · ' + tab.kaynak : yil + ' yılı tutarı bu sitede doğrulanmadı; yılın ilan edilen tutarına bak.',
+      tutar: tab ? tab[k] : null, tutarKaynak: tab ? yil + ' yılı · ' + tab.kaynak : yilGecisi ? 'Süre sonu ve işlem farklı yıllarda. Uygulanacak ceza yılını ayrıca doğrula.' : yil + ' yılı tutarı bu sitede doğrulanmadı; yılın ilan edilen tutarına bak.',
       dayanak: ['kanun:m.241', 'teblig:m.19'] };
   }
   return { asim: true, gun, hukum: '4458 s. K. m.238/1-b', metin: gun + ' gün aşım (üç ayı geçiyor): taşıtın gümrük vergileri tutarının dörtte biri idari para cezası; izin iptal edilir, taşıt teslim alınır.',
