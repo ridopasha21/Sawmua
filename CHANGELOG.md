@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Mevzuat güncellemesi
+
+- Eklendi: Etil Alkol ve Metanolün Üretimi ile İç ve Dış Ticaretine İlişkin Usul ve Esaslar Hakkında Yönetmeliğin 25 inci ve 26 ncı Maddelerinin Uygulanmasına Dair Tebliğ (2026/36, RG 23.12.2026/33469). 01.01.2027’de yürürlüğe girer.
+
 ## 23.12.2026: Mevzuat kendiliğinden güncellenir
 
 - `scripts/mevzuat-guncelle.py`: Resmî Gazete’de ya da Bakanlık listelerinde yeni bir şey varsa Mevzuat verisini resmî sitelerden yeniler; metinler, bağlar, rejimler ve yürürlük durumu birlikte değişir. Yedi günde bir bütün metinler yeniden alınır.
