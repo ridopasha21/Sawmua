@@ -231,3 +231,9 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Ana sayfa (22.12.2026):** Gündem ve değişiklikler kalksın, sitenin nasıl kullanılacağı anlatılsın, animasyon olsun. 21 ve 22.12.2026 tarihli “ana sayfada gündem ve güncellemeler olsun” isteklerinin yerini alır. Uygulama: `index.html`, `anasayfa.{css,js}`; örnek tutarlar `tests/anasayfa.test.js` ile hesap motoruna bağlıdır.
 
 - **Mevzuat modülü (23.12.2026):** Gümrük ve dış ticaretle ilgili bütün mevzuat, uluslararası anlaşmalardan tasarruflu yazılara kadar sitede olsun. Yalnız düz metin olmasın; belgeler birbiriyle ilişkilendirilsin, neyin neyi desteklediği görünsün. Uygulama: `mevzuat/`, dayanak haritası ve madde düzeyinde bağlar; veri yalnız resmî kaynaktan.
+
+### 23.12.2026: Mevzuatın oyunlaştırılması, rejimler ve yürürlük
+
+- Mevzuat oyunlaştırılsın. (yapıldı: Oyunlar’da üç mevzuat oyunu)
+- Mevzuat gümrük rejimlerine göre sınıflandırılsın. (yapıldı)
+- Mevzuat kaynaklarının yürürlükte olup olmadığı yazılsın. (yapıldı; kaynağı olmayanlar “Doğrulanmadı”)

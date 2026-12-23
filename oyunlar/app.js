@@ -1,6 +1,8 @@
 import { asTl } from '../kemt/model.js';
 import { validDate } from '../hesaplama.js';
 import { ayrimHavuzu, ayrimSorulari, DUELLO_KIYMET, fasilKartlari, gorulenler, gorulenYaz, gtipSorulari, kisalt, kodIskeleti, KONULAR, noktali4, rekorlar, rekorYaz, soruSayisi, vergiSorulari, yapboz, yapbozAdaylari } from '../modules/oyunlar.js';
+import { BELGE_ADI, MADDE_KONULARI, SURE_GRUPLARI } from '../data/oyun-mevzuat.js';
+import { dayanakHavuzu, dayanakSorulari, maddeHavuzu, maddeSorulari, sureHavuzu, sureSorulari } from '../modules/oyunlar-mevzuat.js';
 import { cevapYaz, EN_AZ, harita, ustalik, ustalikSil, zayifFasillar } from '../modules/ustalik.js';
 
 const $ = id => document.getElementById(id);
@@ -15,7 +17,7 @@ function gorsel(id) {
 }
 const soruBasi = (h, id) => { const d = el('div', '', 'soru-bas'); d.append(...[gorsel(id), h].filter(Boolean)); return d; };
 const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
-const json = yol => fetch(new URL('../data/tarife/' + yol, import.meta.url)).then(r => { if (!r.ok) throw new Error(); return r.json(); });
+const json = yol => fetch(new URL('../data/' + (yol.startsWith('mevzuat/') ? '' : 'tarife/') + yol, import.meta.url)).then(r => { if (!r.ok) throw new Error(); return r.json(); });
 const bellek = new Map();
 const getir = yol => { if (!bellek.has(yol)) bellek.set(yol, json(yol).catch(e => { bellek.delete(yol); throw e; })); return bellek.get(yol); };
 
@@ -25,16 +27,24 @@ const OYUN = {
   yapboz: { ad: 'GTİP Yapbozu', ozet: 'Kodu 12 haneye kadar kur: her basamakta cetvelin doğru satırını seç.', birim: 'hatasız', ac: yapbozAc },
   fasil: { ad: 'Fasıl Eşleştirme', ozet: 'Fasıl numarasını başlığıyla eşleştir.', birim: 'hamle', azIyi: true, ac: fasilAc },
   vergi: { ad: 'Hangisinin vergisi çok?', ozet: 'Aynı kıymette iki eşya. Vergiler sitenin hesap motorundan.', birim: 'doğru', ac: vergiAc },
+  madde: { grup: 'mevzuat', ad: 'Hangi madde, neden?', ozet: 'O mu, bu mu? ' + maddeHavuzu().length + ' olay, her birinde birbirine karışan iki madde. Cevap kanun metninden alıntıyla.', birim: 'doğru', ac: maddeAc },
+  sure: { grup: 'mevzuat', ad: 'Kaç gün, kaç kat?', ozet: 'Süreler, ceza katları, muafiyet sınırları: ' + sureHavuzu().length + ' soru.', birim: 'doğru', ac: sureAc },
+  dayanak: { grup: 'mevzuat', ad: 'Dayanak Avcısı', ozet: 'Bu tebliğ ya da yönetmelik hangi mevzuata dayanıyor?', birim: 'doğru', ac: dayanakAc },
 };
+const GRUPLAR = [['', 'GTİP ve vergi'], ['mevzuat', 'Mevzuat']];
 let tur = 0; // Oyun değişince eski veri yüklemesi ekrana yazmasın.
 
 function menu(odak = '') {
   tur++; const r = rekorlar();
   $('oyun').hidden = true; $('liste').hidden = false;
-  $('liste').replaceChildren(...Object.entries(OYUN).map(([k, o]) => {
-    const b = dugme('', () => basla(k), 'panel oyun-kart'); b.dataset.oyun = k;
-    b.append(el('strong', o.ad), el('span', o.ozet), el('small', Number.isFinite(r[k]) ? 'En iyi: ' + r[k] + ' ' + o.birim : 'Henüz oynanmadı'));
-    return b;
+  $('liste').replaceChildren(...GRUPLAR.flatMap(([g, baslik]) => {
+    const h = el('h2', baslik), kap = el('div', '', 'oyun-liste'); h.id = g || 'gtip';
+    kap.append(...Object.entries(OYUN).filter(([, o]) => (o.grup ?? '') === g).map(([k, o]) => {
+      const b = dugme('', () => basla(k), 'panel oyun-kart'); b.dataset.oyun = k;
+      b.append(el('strong', o.ad), el('span', o.ozet), el('small', Number.isFinite(r[k]) ? 'En iyi: ' + r[k] + ' ' + o.birim : 'Henüz oynanmadı'));
+      return b;
+    }));
+    return [h, kap];
   }));
   $('ustalik').hidden = false; ustalikCiz();
   if (odak) $('liste').querySelector('[data-oyun="' + odak + '"]')?.focus();
@@ -70,7 +80,7 @@ function bitir(k, puan, baslik, yanlislar = []) {
   $('durum').textContent = '';
   const kutu = el('div', '', 'oyun-sonuc'), h = el('h3', baslik); h.tabIndex = -1;
   kutu.append(h, el('p', yeni ? 'Yeni rekor.' : 'En iyi: ' + rekorlar()[k] + ' ' + o.birim));
-  if (yanlislar.length) { const ul = el('ul'); ul.append(...yanlislar.map(y => { const li = el('li', y.metin + ' '); if (y.gtip) { const a = el('a', 'Araştırma’da aç'); a.href = '../kart/?gtip=' + y.gtip.replaceAll('.', ''); li.append(a); } return li; })); kutu.append(el('h4', 'Tekrar bak'), ul); }
+  if (yanlislar.length) { const ul = el('ul'); ul.append(...yanlislar.map(y => { const li = el('li', y.metin + ' '); if (y.gtip) { const a = el('a', 'Araştırma’da aç'); a.href = '../kart/?gtip=' + y.gtip.replaceAll('.', ''); li.append(a); } if (y.belge) li.append(belgeBagi(y.belge, y.madde, 'Mevzuatta aç')); return li; })); kutu.append(el('h4', 'Tekrar bak'), ul); }
   const tus = el('div', '', 'buttons'); tus.append(dugme('Yeniden oyna', () => basla(k), 'primary'), dugme('Bütün oyunlar', () => menu(k)));
   kutu.append(tus); $('alan').replaceChildren(kutu); h.focus();
 }
@@ -94,6 +104,39 @@ function secmeli(k, sorular, ciz) {
     $('alan').replaceChildren(...[s.not && el('p', s.not, 'muted'), soruBasi(h, s.gorsel), sec, sonuc].filter(Boolean)); if (i) h.focus();
   };
   goster();
+}
+
+const belgeBagi = (i, m, yazi) => { const a = el('a', yazi); a.href = '../mevzuat/#belge=' + encodeURIComponent(i) + (m ? '&m=' + encodeURIComponent(m) : ''); a.target = '_blank'; a.rel = 'noopener'; return a; };
+/** Maddeden birebir alıntı ve o maddenin Mevzuat sayfasındaki yeri. */
+function dayanakYaz(k, s) {
+  k.append(el('blockquote', '“…' + s.alinti + '…”'));
+  const p = el('p'); p.append(belgeBagi(s.belge, s.madde, BELGE_ADI[s.belge] + ' m.' + s.madde)); k.append(p);
+}
+/** Konu seçimi: -1 karışık. havuz(konu) → sorular */
+function konuSec(oyun, giris, konular, havuz, kimlik, oyna) {
+  const bilinen = new Set(gorulenler()[oyun]), kutu = el('div', '', 'secenekler konular');
+  kutu.append(...[-1, ...konular.keys()].map(i => {
+    const h = havuz(i), b = dugme('', () => oyna(i)); b.dataset.konu = i;
+    b.append(el('strong', i < 0 ? 'Karışık' : konular[i]), el('span', h.length + ' soru · ' + h.filter(x => bilinen.has(kimlik(x))).length + ' bildiğin')); return b;
+  }));
+  $('alan').replaceChildren(el('p', giris), kutu);
+}
+function maddeAc() {
+  konuSec('madde', 'Her tur en çok 10 olay. Bilmediklerin yeniden gelir. Konu seç:', MADDE_KONULARI, maddeHavuzu, x => x.olay, konu => secmeli('madde', maddeSorulari(10, Math.random, konu, gorulenler().madde), s => ({
+    kimlik: s.olay, baslik: s.olay, dogru: s.dogru[0], not: 'Hangi madde uygulanır?', yanlis: { metin: s.olay + ' ' + s.dogru[0] + ': ' + s.dogru[1] + '.', belge: s.belge, madde: s.madde },
+    secenekler: s.secenekler.map(([m, sonuc]) => ({ deger: m, ust: m, alt: sonuc })), aciklama: k => { k.append(el('p', s.neden)); dayanakYaz(k, s); } })));
+}
+function sureAc() {
+  konuSec('sure', 'Her tur en çok 10 soru. Bilmediklerin yeniden gelir. Konu seç:', SURE_GRUPLARI, sureHavuzu, x => x.soru, grup => secmeli('sure', sureSorulari(10, Math.random, grup, gorulenler().sure), s => ({
+    kimlik: s.soru, baslik: s.soru, dogru: s.dogru, yanlis: { metin: s.soru + ' ' + s.dogru + '.', belge: s.belge, madde: s.madde },
+    secenekler: s.secenekler.map(x => ({ deger: x, ust: x })), aciklama: k => dayanakYaz(k, s) })));
+}
+async function dayanakAc(gecerli) {
+  const [dizin, iliski] = await Promise.all([getir('mevzuat/dizin.json'), getir('mevzuat/iliski.json')]); if (!gecerli()) return;
+  secmeli('dayanak', dayanakSorulari(dayanakHavuzu(dizin, iliski), 10, Math.random, gorulenler().dayanak), s => ({
+    kimlik: s.belge.i, baslik: s.belge.a, dogru: s.dogru, not: 'Bu belge aşağıdakilerden hangisine dayanıyor?', yanlis: { metin: s.belge.a + ': ' + s.secenekler.find(x => x.i === s.dogru).ad, belge: s.belge.i },
+    secenekler: s.secenekler.map(x => ({ deger: x.i, ust: x.ad, alt: x.tur })),
+    aciklama: k => { k.append(el('p', 'Belgenin yazılı dayanakları: ' + s.dayanaklar.map(b => b.a).join('; ') + '.')); const p = el('p'); p.append(belgeBagi(s.belge.i, '', 'Belgeyi ve bağlarını aç')); k.append(p); } }));
 }
 
 async function gtipAc(gecerli, fasillar = []) {
@@ -179,3 +222,4 @@ async function yapbozAc(gecerli) {
   if (gecerli()) await sonraki();
 }
 menu();
+if (location.hash === '#mevzuat') $('mevzuat').scrollIntoView();

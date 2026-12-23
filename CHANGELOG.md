@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Mevzuat oyunları, rejimler ve yürürlük durumu
+
+- Oyunlar’a Mevzuat bölümü geldi: “Hangi madde, neden?” (birbirine karışan iki madde), “Kaç gün, kaç kat?” (süre, ceza, muafiyet) ve “Dayanak Avcısı” (belgeler arası bağlardan). Cevapta kanun metninden alıntı ve maddeye bağlantı var.
+- Mevzuat, sekiz gümrük rejimine ve diğer işlem ve kullanımlara göre süzülür. Seçilen rejimin Kanun ve Yönetmelik maddeleri üstte yazar.
+- Her belgede yürürlük durumu ve bunun hangi resmî kaynağa dayandığı yazar; “Yalnız yürürlükte olanlar” süzgeci eklendi. Kaynağın göstermediği yerde “Doğrulanmadı” denir.
+
 ## 23.12.2026: Mevzuat modülü
 
 - Mevzuat menüye geldi ve baştan kuruldu: uluslararası anlaşmalar, kanunlar, Cumhurbaşkanı ve Bakanlar Kurulu kararları, yönetmelikler, tebliğler, genelgeler ve Bakanlığın yayımladığı tasarruflu yazılar tek aramada. Tür ve konuya göre süzülür; metinlerin içinde de aranır.

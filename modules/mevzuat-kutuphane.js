@@ -117,12 +117,15 @@ export function kutuphane(dizin, iliski) {
     return i >= 0 && B[i].x ? { belge: B[i], madde: m[2].toUpperCase() } : null;
   }
 
+  /** Yürürlük durumu: {kod, grup, ad, dayanak}. grup: var, yok, ileri, ara (değişiklik metni, onay, doğrulanmadı). */
+  const durum = b => dizin.yururluk?.[b.v];
+
   const sozcukler = q => sade(q).match(/[a-z0-9/]{2,}/g) ?? [];
   const kokler = q => [...new Set((sade(q).match(/[a-z0-9]{3,}/g) ?? []).map(w => w.slice(0, KOK)))];
   const parcalar = q => [...new Set(kokler(q).map(w => w.slice(0, 2)))].filter(p => dizin.ara.includes(p));
 
   /** Ada göre ve (yüklendiyse) metne göre arama. ara: { önEk: {kök: farklar} } */
-  function bul(q, { tur = null, konu = null, ara = {} } = {}) {
+  function bul(q, { tur = null, konu = null, rejim = null, yururlukte = false, ara = {} } = {}) {
     const w = sozcukler(q);
     const puan = new Map();
     if (!w.length) B.forEach((_, i) => puan.set(i, 0));
@@ -141,12 +144,12 @@ export function kutuphane(dizin, iliski) {
       }
       for (const i of ortak ?? []) if (!puan.has(i)) puan.set(i, 0);
     }
-    return [...puan].filter(([i]) => (!tur || TURLER[B[i].t].ad === tur) && (konu === null || B[i].k === konu))
+    return [...puan].filter(([i]) => (!tur || TURLER[B[i].t].ad === tur) && (konu === null || B[i].k === konu) && (rejim === null || B[i].r?.includes(rejim)) && (!yururlukte || durum(B[i])?.grup === 'var'))
       .map(([i, p]) => ({ belge: B[i], i, metinde: w.length > 0 && p < 100,
-        puan: p + 6 * Math.log2(1 + etki[i]) - TURLER[B[i].t].sira - (B[i].y ? 12 : 0) + (B[i].g ? (+B[i].g.slice(0, 4) - 2000) / 10 : 0) }))
+        puan: p + 6 * Math.log2(1 + etki[i]) - TURLER[B[i].t].sira - (durum(B[i])?.grup === 'yok' ? 12 : 0) + (B[i].g ? (+B[i].g.slice(0, 4) - 2000) / 10 : 0) }))
       .sort((a, b) => b.puan - a.puan || a.i - b.i);
   }
-  return { B, sira, etki, gruplar, zincir, maddeSayilari, maddeIstegi, bul, parcalar, kokler, belge: id => B[sira.get(id)] };
+  return { B, durum, sira, etki, gruplar, zincir, maddeSayilari, maddeIstegi, bul, parcalar, kokler, belge: id => B[sira.get(id)] };
 }
 
 /** Metinde aramayı en iyi karşılayan madde ve kısa alıntı. */

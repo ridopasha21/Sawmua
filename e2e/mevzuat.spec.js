@@ -52,3 +52,22 @@ test('Mevzuatta metin içi arama alıntı gösterir; tür süzgeci ve kaldırıl
   await expect(page.getByRole('region', {name: 'İlişki haritası'})).toContainText('Onay, ek ve ortak komite kararları');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('Mevzuat rejime ve yürürlüğe göre süzülür; belge durumunu ve dayanağını yazar', async ({ page }) => {
+  await page.goto('/mevzuat/');
+  await page.getByRole('group', {name: 'Gümrük rejimi'}).getByRole('button', {name: /Dahilde işleme/}).click();
+  await expect(page).toHaveURL(/#rejim=3$/);
+  await expect(page.locator('#rejim-kutu')).toContainText('Gümrük Kanunu m.108–122');
+  await expect(page.locator('#count')).toContainText('belge');
+  const hepsi = parseInt(await page.locator('#count').textContent(), 10);
+  await page.getByLabel('Yalnız yürürlükte olanlar').check();
+  await expect.poll(async () => parseInt(await page.locator('#count').textContent(), 10)).toBeLessThan(hepsi);
+  await expect(page.locator('#kutuphane .d-yok')).toHaveCount(0);
+  await page.locator('#rejim-kutu').getByRole('link', {name: 'Gümrük Kanunu m.108–122'}).click();
+  await expect(page.locator('.mvz-yururluk')).toContainText('Yürürlükte');
+  await page.getByRole('link', {name: '‹ Mevzuat listesi'}).click();
+  await expect(page.locator('#rejim-kutu')).toContainText('Dahilde işleme rejimi');
+  await page.goto('/mevzuat/#belge=9.5.14605');
+  await expect(page.locator('.mvz-yururluk')).toContainText('Yürürlükten kaldırılmış');
+  await expect(page.locator('.mvz-yururluk a')).toContainText('Seri No: 149');
+});

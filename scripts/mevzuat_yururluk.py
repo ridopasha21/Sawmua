@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Mevzuat belgelerine yürürlük durumu yazar: dizin.json'da “yururluk” (durumlar ve dayanağı) ve belge başına “v”, gerekirse “vt” (tarih).
+
+  python3 scripts/mevzuat_yururluk.py      data/mevzuat/ üstünde çalışır
+
+mevzuat-kur.py sonunda kendiliğinden çalışır. Durum resmî kaynağın gösterdiği kadardır; kaynak yoksa “doğrulanmadı” yazılır.
+"""
+import datetime as dt
+import json
+import os
+import re
+
+KLASOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+# kod → [renk grubu, görünen ad, dayanak]; {k}: kontrol günü
+DURUM = {
+    'mbs': ['var', 'Yürürlükte', 'mevzuat.gov.tr bu belgeyi yürürlükteki mevzuat arasında gösteriyor ({k}). Kaldırıldığına dair bir hüküm bulunmadı.'],
+    'mbs2': ['var', 'Yürürlükte görünüyor', 'mevzuat.gov.tr’de duruyor ve kaldırıldığına dair bir hüküm bulunmadı ({k}). Eski tebliğ ve kararlarda uygulama bitmiş olabilir.'],
+    'kontenjan': ['var', 'Yürürlükte', 'Bakanlığın açılan tarım kontenjanları sayfasında yer alıyor.'],
+    'onlem': ['var', 'Yürürlükte', 'Bakanlığın yürürlükteki önlemler listesinde yer alıyor.'],
+    'gozetim': ['var', 'Yürürlükte', 'mevzuat.gov.tr’deki yürürlükteki gözetim tebliğleri arasında.'],
+    'sta': ['var', 'Yürürlükte', 'Bakanlığın yürürlükte bulunan anlaşmalar sayfasında yer alıyor ({k}).'],
+    'gnl': ['var', 'Yürürlükte görünüyor', 'Bakanlığın listesinde ve sonraki genelgelerde kaldırıldığına dair not bulunmadı ({k}).'],
+    'soz': ['var', 'Yürürlükte görünüyor', 'Resmî kaynaklarda sona erdiğine dair kayıt bulunmadı; güncel taraf durumu ayrıca kontrol edilmedi.'],
+    'kalkti': ['yok', 'Yürürlükten kaldırılmış', 'Resmî listedeki nottan ya da kaldıran belgenin metninden.'],
+    'donem': ['yok', 'Dönemi geçmiş', 'Adında yazan yıl ya da dönem bitti.'],
+    'listedeyok': ['yok', 'Yürürlükteki listede yok', 'Bakanlığın yürürlükteki önlemler listesinde bu belge yok. Önlem bitmiş, yenilenmiş ya da belge yalnız soruşturmayla ilgili olabilir.'],
+    'ileri': ['ileri', 'Henüz yürürlükte değil', 'Metnine göre yürürlük tarihi gelmedi.'],
+    'degisiklik': ['ara', 'Değişiklik metni', 'Başka bir belgeyi değiştirir ya da kaldırır. Güncel hüküm için değiştirdiği belgeye bak.'],
+    'onay': ['ara', 'Onay belgesi', 'Anlaşmayı onaylar ya da uygun bulur. Anlaşmanın yürürlüğe girdiği tarih ayrıca ilan edilir; burada doğrulanmadı.'],
+    'belirsiz': ['ara', 'Doğrulanmadı', 'Resmî kaynakta duruyor ama hâlâ uygulandığı doğrulanamadı; dönemi bitmiş olabilir.'],
+}
+YURURLUKTEKI_STA = set('''efta makedonya bosna-hersek fas filistin misir arnavutluk gurcistan karadag sirbistan morityus guney-kore malezya moldova faroe
+    singapur kosova birlesik-krallik bae katar sili tunus ukrayna venezuela'''.split())   # yururlukte-bulunan-stalar sayfası, 23.12.2026
+# Sitedeki hesapların ve listelerin güncel dayanağı olan kararlar
+TEMEL = {'20.5.3350', '20.5.3351', '20.5.200915481'}
+ONLEM, GOZETIM, KOTA = 'Damping, sübvansiyon ve korunma', 'Gözetim', 'Kota ve tarife kontenjanı'
+MBS = re.compile(r'\d+\.\d+\.\d+$')
+YURURLUGE = re.compile(r'(\d{1,2})[/.](\d{1,2})[/.](20\d\d)\s+tarihinde(?:n itibaren)?\s+yürürlüğe\s+gir', re.I)
+
+
+def _f(s):
+    return s.replace('İ', 'i').replace('I', 'ı').lower()
+
+
+def onlem_kayitlari(tpsa):
+    """Yürürlükteki listede geçen belgeler: (damping mi, numara). İki dizinin tebliğ numaraları ayrı yürür."""
+    return {(True, x['teblig']) for x in tpsa['damping']} | {(False, t['no']) for x in tpsa['korunma'] for t in x['tebligler'] if 'Soruşturma' not in t['tur']}
+
+
+def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun):
+    ad = _f(b['a'])
+    if b.get('y') or re.search(r'^mülga\b', ad):
+        return 'kalkti', None
+    if b['t'] == 'sozlesme':
+        if b['i'].startswith('rg-'):
+            return 'onay', None
+        if b['i'].startswith('sta-') or b['i'].startswith('soz-'):
+            return ('sta' if b['i'].split('-', 1)[1] in YURURLUKTEKI_STA else 'soz'), None
+    if b['t'] in ('genelge', 'yazi'):
+        return ('degisiklik' if re.search(r'yürürlükten kald', ad) else 'gnl'), None
+    if not MBS.match(b['i']):
+        return 'belirsiz', None
+    metin = '\n'.join((x.get('b') or '') + ' ' + (x.get('t') or '') for x in maddeler)
+    if re.match(r'.{0,400}\(Mülga:\s*RG', metin, re.S) and len(re.findall(r'\(Mülga', metin)) >= max(2, len([x for x in maddeler if x.get('n')])):
+        return 'kalkti', None
+    gun = [dt.date(int(y), int(a), int(g)).isoformat() for g, a, y in YURURLUGE.findall(metin) if 0 < int(a) < 13 and 0 < int(g) < 29]
+    if gun and min(gun) > bugun and (b.get('g') or '') > f'{int(bugun[:4]) - 1}':
+        return 'ileri', min(gun)
+    if re.search(r'değişiklik yap|değiştirilme|yürürlükten kald|ilave yapılma|\bek karar$|ek madde eklen', ad):
+        return 'degisiklik', None
+    yil = [int(x) for x in re.findall(r'\b(20\d\d)\s*(?:yılı|yılında|mali yılı|takvim yılı)', ad)]
+    if yil and max(yil) < int(bugun[:4]):
+        return 'donem', None
+    if konu == ONLEM and b['t'] in ('teblig', 'karar') and re.search(r'ithalatta|geçici önlem|korunma önlemi|dampin', ad) and not re.search(r'usul|esas', ad):
+        if ('haksız rekabet' in ad, b.get('n')) in onlem:
+            return 'onlem', None
+        return ('belirsiz' if (b.get('g') or '') > liste_tarihi else 'listedeyok'), None
+    if konu == GOZETIM and b['t'] == 'teblig':
+        return ('gozetim' if b.get('n') in gozetim else 'belirsiz'), None
+    if konu == KOTA and b['t'] in ('teblig', 'karar'):
+        return ('kontenjan' if b['t'] == 'karar' and b.get('s') in kontenjan else 'belirsiz'), None
+    guncel = re.search(r'\b' + bugun[:4] + r'/\d', ad)   # yıllık tebliğin bu yılki hâli
+    return ('mbs' if guncel or b['t'] not in ('teblig', 'karar') or b['i'] in TEMEL else 'mbs2'), None
+
+
+def calistir(klasor=None, bugun=None):
+    klasor = klasor or KLASOR + '/mevzuat'
+    oku = lambda y: json.load(open(y))  # noqa: E731
+    d = oku(klasor + '/dizin.json')
+    bugun = bugun or d['kontrol']
+    tpsa, goz = oku(KLASOR + '/gumruk/tpsa.json'), oku(KLASOR + '/gumruk/gozetim.json')
+    onlem, gozetim = onlem_kayitlari(tpsa), set(goz['tebligler'])
+    kontenjan = {x['rg'][1] for x in oku(KLASOR + '/gumruk/kontenjan.json')['kararlar'] if len(x.get('rg') or ()) > 1}
+    kod = list(DURUM)
+    for b in d['belgeler']:
+        m = oku(f"{klasor}/metin/{b['i']}.json") if b.get('x') and MBS.match(b['i']) else []
+        v, t = belirle(b, d['konular'][b['k']], m, onlem, tpsa['meta']['damping']['listeTarihi'], gozetim, kontenjan, bugun)
+        b['v'] = kod.index(v)
+        b.pop('vt', None)
+        if t:
+            b['vt'] = t
+    k = '.'.join(reversed(d['kontrol'].split('-')))
+    d['yururluk'] = [{'kod': c, 'grup': g, 'ad': a, 'dayanak': n.replace('{k}', k)} for c, (g, a, n) in DURUM.items()]
+    with open(klasor + '/dizin.json', 'w') as f:
+        json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+    return d
+
+
+if __name__ == '__main__':
+    import collections
+    d = calistir()
+    print(collections.Counter(d['yururluk'][b['v']]['kod'] for b in d['belgeler']))

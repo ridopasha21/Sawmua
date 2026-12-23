@@ -22,7 +22,7 @@ export function gorulenYaz(oyun, kimlik, bildi, depo = globalThis.localStorage) 
   const eski = gorulenListe(oyun, depo).filter(x => x !== kimlik);
   try { depo.setItem(GORULEN, JSON.stringify({ ...gorulenler(depo), [oyun]: bildi ? [...eski, kimlik] : eski })); } catch { /* Kayıt kapalıysa oyun yine oynanır. */ }
 }
-const yeniOnce = (dizi, kimlik, gorulen) => { const g = new Set(gorulen); return [...dizi.filter(x => !g.has(kimlik(x))), ...dizi.filter(x => g.has(kimlik(x)))]; };
+export const yeniOnce = (dizi, kimlik, gorulen) => { const g = new Set(gorulen); return [...dizi.filter(x => !g.has(kimlik(x))), ...dizi.filter(x => g.has(kimlik(x)))]; };
 
 // Birbiriyle karıştırılan pozisyonlar: “Hangisi, neden?” çiftleri iki yönde kullanılır.
 const karisan = new Map();

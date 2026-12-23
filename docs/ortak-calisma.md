@@ -1013,3 +1013,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - **#175:** Aynı kodla, güncel main ile birleştirilerek #176’da alındı.
 - **#96:** Güncel koda uyarlandı. `ugdBul(veri, gtip, tarih)` artık `baslamadi` ve `eskiEk` kümelerini de verir; tarih verilmezse sonuç değişmez. Farkı: geçmiş tarihte bilinen eşleşmeler gizlenmez, uyarıyla gösterilir. Yıl içinde değişen ekler `scripts/import-urun-guvenligi.py` içindeki `EK_SURUMU` tablosuna yazılır. Dayanak: 2026/35 m.17 (RG 25.06.2026/33291), 2026/38 m.1–2 (RG 11.07.2026/33307).
 - **#38, #47, #68:** Alınmadı. Yalnız kaynak belgesi taslaklarıdır, PDF’leri eksiktir ve sitede görünen bir şey eklemezler.
+
+### 23.12.2026 · Claude · Mevzuat oyunları, rejimler ve yürürlük
+
+- `scripts/mevzuat_rejim.py`: belge başına `r` (rejim sıraları), dizinde `rejimler`. `scripts/mevzuat_yururluk.py`: belge başına `v` (durum sırası), dizinde `yururluk`. İkisi de `mevzuat-kur.py` sonunda çalışır, tek başına da çalıştırılabilir.
+- Yürürlük dayanakları: mevzuat.gov.tr (mülga metinleri ayrı tutar), `data/gumruk/tpsa.json`, `gozetim.json`, `kontenjan.json`, Bakanlığın yürürlükteki STA sayfası ve genelge listesi. Bu veriler yenilenince `mevzuat_yururluk.py` yeniden çalıştırılır.
+- Oyun soruları `data/oyun-mevzuat.js`, üretim `modules/oyunlar-mevzuat.js`. `alinti`, maddenin resmî metninde birebir geçmek zorunda; kanun değişince `tests/oyunlar-mevzuat.test.js` hangi sorunun düzeltileceğini söyler.
