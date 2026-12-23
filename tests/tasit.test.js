@@ -137,7 +137,14 @@ test('süre aşımı: 1, 2, 3 aya kadar 241; üç ayı aşan 238/1-b', () => {
 });
 test('süre aşımı: tutar yalnız doğrulanan yılda verilir, başka yılda verilmez', () => {
   assert.equal(sureAsimi('2026-03-01', '2026-03-20').tutar, CEZA_TABANI[2026].kat2);
-  const y = sureAsimi('2027-03-01', '2027-03-20');
+  assert.equal(sureAsimi('2027-03-01', '2027-04-01').tutar, 3818);
+  assert.equal(sureAsimi('2027-03-01', '2027-05-01').tutar, 7636);
+  assert.equal(sureAsimi('2027-03-01', '2027-06-01').tutar, 11454);
+  assert.match(sureAsimi('2027-03-01', '2027-03-20').tutarKaynak, /Seri 219/);
+  assert.equal(sureAsimi('2027-03-01', '2027-06-02').tutar, null);
+  const gecis = sureAsimi('2026-12-20', '2027-01-05');
+  assert.equal(gecis.tutar, null); assert.match(gecis.tutarKaynak, /farklı yıllarda/);
+  const y = sureAsimi('2028-03-01', '2028-03-20');
   assert.equal(y.tutar, null); assert.match(y.tutarKaynak, /doğrulanmadı/);
 });
 

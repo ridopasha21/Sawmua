@@ -987,3 +987,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Yeni eşya eklemek: `TANITIM` dizisine kayıt, gerekirse `CIZIM`’e çizim. Testler kodların cetvelde, BTB numaralarının `data/btb` içinde bulunduğunu ve bütün bölümlerin dolu olduğunu denetler. Ek çizimler `tanitim/cizim-ek.js`; hazır eşya eşlemesi `EK_GORSEL` (`data/tanitim.js`) ve `ESYA_GORSEL` (`data/oyun-gorsel.js`), bir eşya yalnız birinde bulunur. Hazır eşyaya satır eklenince çizimi de eklenmelidir, yoksa birim testi kalır.
 - `kemt/index.html`’de yalnız menü değişti.
 - Testler: `tests/tanitim.test.js`, `e2e/tanitim.spec.js`.
+
+### 23.12.2026 · Maviş · 2027 Taşıt süre aşımı tutarları
+
+- Resmî dayanak: [RG 10.12.2026/33456, Gümrük İşlemleri Seri 219](https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm), m.2 ve 5. GK m.241/1 tabanı 1.909 TL, yürürlük 01.01.2027.
+- Mevzuat dizini ve Taşıt hesaplayıcısı güncellendi. 2026 tutarları ve üç ayı aşan olayların m.238 yolu korunur. 2026/2027 geçişi için otomatik tutar önerilmez. İthalat vergisi ve GTİP dönemleri değişmedi; #112 açık kalır.
