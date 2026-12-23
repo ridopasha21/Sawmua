@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   page.hatalar = [];
   page.on('pageerror', e => page.hatalar.push(e.message));
   await page.goto('/oyunlar/');
-  await expect(page.locator('.oyun-kart')).toHaveCount(5);
+  await expect(page.locator('.oyun-kart')).toHaveCount(8);
 });
 test.afterEach(async ({ page }) => { expect(page.hatalar).toEqual([]); });
 
@@ -99,4 +99,28 @@ test('Oyunlar: telefonda yatay taşma yok', async ({ page }) => {
     await page.evaluate(() => scrollTo(0, 0)); await cek(k);
     await page.locator('#geri').click();
   }
+});
+
+test('Mevzuat oyunları: ikilem alıntı ve madde bağlantısı gösterir, tur biter', async ({ page }) => {
+  await expect(page.locator('#liste h2')).toHaveText(['GTİP ve vergi', 'Mevzuat']);
+  await ac(page, 'madde');
+  await expect(page.locator('.konular button')).toHaveCount(6);
+  await page.locator('[data-konu="0"]').click();
+  await expect(page.locator('.secenekler button')).toHaveCount(2);
+  await page.locator('.secenekler button').first().click();
+  await expect(page.locator('.cevap blockquote')).toBeVisible();
+  await expect(page.locator('.cevap a')).toHaveAttribute('href', /mevzuat\/#belge=1\.5\.4458&m=\d+/);
+  await page.locator('.cevap button').click();
+  for (let i = 1; i < 10; i++) { await page.locator('.secenekler button').first().click(); await page.locator('.cevap button').click(); }
+  await expect(page.locator('.oyun-sonuc h3')).toHaveText(/ \/ 10 doğru$/);
+});
+test('Mevzuat oyunları: süre soruları ve Dayanak Avcısı sonuna kadar oynanır', async ({ page }) => {
+  await ac(page, 'sure');
+  await page.locator('[data-konu="-1"]').click();
+  await expect(page.locator('.secenekler button')).toHaveCount(4);
+  await turuBitir(page);
+  await page.getByRole('button', { name: 'Bütün oyunlar' }).last().click();
+  await ac(page, 'dayanak');
+  await expect(page.locator('.secenekler button')).toHaveCount(4);
+  await turuBitir(page);
 });

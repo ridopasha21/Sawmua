@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mevzuat · sawmua</title>
-<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=kutuphane-1"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=kutuphane-1"></script></head><body class="mevzuat-sayfa"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=rejim-2"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=rejim-2"></script></head><body class="mevzuat-sayfa"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../hesap/"><span class="nav-code">01</span> Vergi Masası</a><a class="nav-link" href="../kart/"><span class="nav-code">02</span> Araştırma</a><a class="nav-link" href="../kemt/"><span class="nav-code">03</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">04</span> Tarife Karşılaştırma</a><a class="nav-link" href="../tasit/"><span class="nav-code">05</span> Yabancı plakalı taşıt</a><a class="nav-link" href="../yolcu/"><span class="nav-code">06</span> Yolcu muayenesi</a><a class="nav-link" href="../sorf/"><span class="nav-code">07</span> GTİP sörfü</a><a class="nav-link" href="../oyunlar/"><span class="nav-code">08</span> Oyunlar</a><a class="nav-link" href="../tanitim/"><span class="nav-code">09</span> GTİP tanıtım</a><a class="nav-link" href="../mevzuat/" aria-current="page"><span class="nav-code">10</span> Mevzuat</a></nav>
 <p class="sidebar-note">Metinler yalnız resmî kaynaklardandır; arama bu cihazda yapılır.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a class="ust-ev" href="../" title="Ana sayfa"><span class="mark" aria-hidden="true">SM</span><span class="ust-marka">sawmua</span></a><span class="ust-sayfa">Mevzuat</span></p>
@@ -8,13 +8,15 @@
 
 <div id="liste-gorunum">
 <header class="hero"><h1>Mevzuat</h1>
-<p class="muted">Uluslararası anlaşmadan tasarruflu yazıya gümrük ve dış ticaret mevzuatı. Bir belgeyi aç: neye dayandığını, neyin ona dayandığını, neyin onu değiştirdiğini gör.</p></header>
+<p class="muted">Uluslararası anlaşmadan tasarruflu yazıya gümrük ve dış ticaret mevzuatı. Bir belgeyi aç: neye dayandığını, neyin ona dayandığını, neyin onu değiştirdiğini gör. <a href="../oyunlar/#mevzuat">Mevzuat oyunları</a></p></header>
 <section class="panel mvz-ara" aria-label="Arama">
 <label for="q">Ara</label><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="gk 235 ya da antrepo teminat">
 <div id="turler" class="mvz-cipler" role="group" aria-label="Belge türü"></div>
+<div class="mvz-rejim"><p id="rejim-ad">Gümrük rejimi</p><div id="rejimler" class="mvz-cipler" role="group" aria-labelledby="rejim-ad"></div><p id="diger-ad">Diğer işlem ve kullanımlar</p><div id="diger-rejim" class="mvz-cipler" role="group" aria-labelledby="diger-ad"></div></div>
 <label class="mvz-konu">Konu<select id="konu"><option value="">Bütün konular</option></select></label>
+<label class="mvz-kutu"><input type="checkbox" id="yururlukte"> Yalnız yürürlükte olanlar</label>
 </section>
-<p id="count" class="mvz-durum" role="status">Mevzuat dizini yükleniyor…</p>
+<section id="rejim-kutu" class="mvz-rejim-kutu" aria-live="polite" hidden></section><p id="count" class="mvz-durum" role="status">Mevzuat dizini yükleniyor…</p>
 <div id="maddeye"></div>
 <ol id="kutuphane" class="mvz-liste" aria-label="Mevzuat belgeleri"></ol>
 <div id="devam"></div>

@@ -30,3 +30,4 @@
 .secenekler .gorselli{grid-template-columns:auto minmax(0,1fr);column-gap:13px;align-content:center}.secenekler .gorselli .gorsel{grid-row:1/span 3;align-self:center;width:72px;height:72px;padding:8px}.secenekler .gorselli>:not(.gorsel){grid-column:2}
 @media(hover:none){#alan .secenekler button:hover:not(.dogru,.yanlis){border-color:var(--line);transform:none}}
 .konular{margin-top:12px}
+#liste>h2{margin:22px 0 10px}#liste>h2:first-child{margin-top:4px}.cevap blockquote{margin:0;padding-left:11px;border-left:3px solid var(--gold-fill);color:var(--muted);max-width:68ch}

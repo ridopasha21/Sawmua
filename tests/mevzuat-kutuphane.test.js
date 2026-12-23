@@ -79,3 +79,17 @@ test('alıntı ve vurgulama asıl harfleri korur', () => {
   assert.deepEqual(vurgula('İthalatta GÜMRÜK', ['ithalat']), [{ t: 'İthalatta', v: true }, { t: ' GÜMRÜK', v: false }]);
   assert.equal(sade('ĞÜŞİÖÇı'), 'gusioci');
 });
+
+test('Rejimler: sekiz rejim ve iki diğer işlem; Kanun hepsinde, süzgeç yalnız o rejimi verir', () => {
+  assert.equal(dizin.rejimler.filter(r => !r.diger).length, 8); assert.equal(dizin.rejimler.length, 10);
+  assert.deepEqual(K.belge('1.5.4458').r, [...dizin.rejimler.keys()]);
+  dizin.rejimler.forEach((r, n) => { const l = K.bul('', { rejim: n }); assert.ok(l.length > 5, r.ad); assert.ok(l.every(x => x.belge.r.includes(n))); });
+  assert.ok(K.bul('dahilde işleme', { rejim: 3 }).some(x => x.belge.a.startsWith('Dahilde İşleme Rejimi Tebliği')));
+});
+test('Yürürlük: her belgenin durumu ve dayanağı var; kaldıran belgesi olan yürürlükte sayılmaz', () => {
+  for (const b of dizin.belgeler) assert.ok(K.durum(b)?.ad && K.durum(b).dayanak, b.i);
+  assert.equal(K.durum(K.belge('1.5.4458')).ad, 'Yürürlükte');
+  assert.equal(K.durum(K.belge('9.5.14605')).kod, 'kalkti');
+  assert.ok(K.bul('', { yururlukte: true }).every(x => K.durum(x.belge).grup === 'var'));
+  for (const b of dizin.belgeler) if (b.y) assert.equal(K.durum(b).grup, 'yok', b.i);
+});

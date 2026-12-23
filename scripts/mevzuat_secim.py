@@ -31,7 +31,7 @@ KONULAR = [
 ]
 HARIC = r'üniversite|merkezi yönetmeliği|belediye|lisansüstü|personel(i|in)? (görevde|atama)|görevde yükselme|imar plan|kamulaştır|sulama|orman |maden sahas|öğrenci|enstitü|kalkınma ajans|futbol|işçi|sendika|mera|elektrik (piyas|enerj)|doğal ?gaz|ihalel|sınav|disiplin|vakıf|vakf'
 KAPSAM_DISI = (r'^(vakıf|korunması gerekli)|restorasyon|sit alan|tescil|kontrolörler tüzü|uzmanlığı|bütçe|görev ve çalışma|genel kurul|'
-               r'deprem|su forumu|taşınmaz mal|tarihi eser|temsilc|kooperatif')
+               r'vatandaşlarının.*(seyahat|yapacakları)|vize muafiyet|deprem|su forumu|taşınmaz mal|tarihi eser|temsilc|kooperatif')
 # Adı konuyu ele vermeyen ama muayenede başvurulan belgeler: tür.tertip.no
 ELLE = {
     '1.5.7262': 'Usul ve ceza',

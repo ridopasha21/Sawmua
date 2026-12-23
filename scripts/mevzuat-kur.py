@@ -27,8 +27,10 @@ BURASI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BURASI)
 import mevzuat_iliski as iliski  # noqa: E402
 import mevzuat_metni as metni  # noqa: E402
+import mevzuat_rejim as rejim  # noqa: E402
 import mevzuat_secim as secim  # noqa: E402
 import mevzuat_sozlesme as sozlesme  # noqa: E402
+import mevzuat_yururluk as yururluk  # noqa: E402
 
 _s = importlib.util.spec_from_file_location('indir', BURASI + '/mevzuat-indir.py')
 indir = importlib.util.module_from_spec(_s)
@@ -353,6 +355,8 @@ def main():
             x['c'] = b['_kabul']
     yaz(CIKTI + '/dizin.json', {'kontrol': kontrol, 'rg': aralik, 'konular': konular, 'ara': sorted(dizin), 'belgeler': kayit})
     yaz(CIKTI + '/iliski.json', sorted([sira[a], t, km, sira[h], hm] for a, t, km, h, hm in il))
+    rejim.calistir(CIKTI)
+    yururluk.calistir(CIKTI)
     print('belge', len(belge), collections.Counter(b['t'] for b in belge))
     print('metin', len(metin), 'ocr', sum(x == 2 for _, x in metin.values()), '| ilişki', len(il), collections.Counter(x[1] for x in il))
     print('RG taraması', aralik)

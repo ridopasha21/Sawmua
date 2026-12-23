@@ -19,7 +19,9 @@
 .mvz-etki{font-size:.78rem;color:var(--link);font-variant-numeric:tabular-nums}
 .mvz-alinti{margin:4px 0 0;font-size:.86rem;line-height:1.5}
 .mvz-alinti a{font-weight:650}
-.mvz-kalkti{display:inline-block;font-size:.72rem;font-weight:700;color:var(--warning);border:1px solid currentColor;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.mvz-durumu{display:inline-block;font-size:.72rem;font-weight:700;color:var(--muted);border:1px solid currentColor;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.d-var{color:var(--ok)}.d-yok{color:var(--error)}.d-ileri{color:var(--warning)}.mvz-yururluk{font-size:.86rem;color:var(--muted);max-width:75ch}
+.mvz-kutu{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:.9rem;min-height:36px}.mvz-kutu input{width:20px;height:20px;min-height:0;margin:0;flex:none}
 #devam{margin:10px 0 18px}
 #devam button,.mvz-grup>button{width:100%;min-height:42px}
 .mevzuat-sayfa mark{background:var(--warning-bg);color:inherit;border-bottom:2px solid var(--warning);padding:0}
@@ -84,3 +86,7 @@
 #docs td{vertical-align:top}
 @media(max-width:640px){#docs th:nth-child(2),#docs td:nth-child(2){display:none}}
 .mvz-not{font-size:.82rem;margin:0 0 10px}
+.mvz-rejim{display:grid;gap:6px}.mvz-rejim>p{margin:4px 0 0;font-size:.86rem}.mvz-cip small{font-size:.74rem;opacity:.75;font-variant-numeric:tabular-nums}
+.mvz-rejim-kutu{margin:16px 0 4px}.mvz-rejim-kutu h2{margin:0 0 4px;font-size:1.15rem}.mvz-rejim-kutu p{margin:0;font-size:.9rem}
+.mvz-rejim-bag{gap:4px 14px;margin:4px 0;font-size:.88rem}
+.mvz-cip[aria-pressed=true] small{color:inherit}
