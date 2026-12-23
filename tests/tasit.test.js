@@ -186,3 +186,15 @@ test('arama: “238. madde”, “185 gün”, “vekâletname”, “taşıtsı
 test('bilgi testi: her soruda tek doğru cevap ve geçerli dayanak', () => {
   for (const q of TEST) { assert.equal(q.y.length, 3); assert.ok(!q.y.includes(q.d)); assert.ok(maddeBul(q.dayanak)?.madde, q.dayanak); }
 });
+
+test('185 gün: iç içe ve kısmen çakışan seyahatler bir kez sayılır ve kesin sonuç üretmez', () => {
+  const sonuc = yurtdisiGun([
+    { cikis: '2026-01-01', giris: '2026-05-01' },
+    { cikis: '2026-01-15', giris: '2026-02-01' },
+    { cikis: '2026-03-01', giris: '2026-06-01' },
+  ], '2026-06-01');
+  assert.equal(sonuc.gun, 151);
+  assert.equal(sonuc.hatalar.length, 2);
+  assert.equal(sonuc.yeterli, null);
+  assert.equal(sonuc.kesintisiz185, null);
+});

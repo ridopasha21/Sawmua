@@ -4,8 +4,8 @@ import { KATMANLAR, DUZENLEMELER, KONTROL, TARIHLER, CELISKILER, TERK, URL } fro
 import { EK9, GRUPLAR, SINIRLAR, TEK_MAKTU, AB } from '../data/yolcu/esya.js';
 import { KATEGORILER, SORULAR } from '../data/yolcu/sss.js';
 import { OLAYLAR, TEST } from '../data/yolcu/olaylar.js';
-import { ek9Degerlendir, hediyelikHesap, ticariMahiyet, islemKarari, ISLEMLER, SENARYOLAR, adliDegerlendirme, ithalatVergileri, ikiKat,
-  tekMaktuOrani, maddeBul, ara, terkRehberi, SONUC, yillikTutar } from '../modules/yolcu.js';
+import { ek9Degerlendir, yolcuMiktar, hediyelikHesap, ticariMahiyet, islemKarari, ISLEMLER, SENARYOLAR, adliDegerlendirme, ithalatVergileri, ikiKat,
+  tekMaktuOrani, maddeBul, ara, terkRehberi, SONUC, yillikTutar } from '../modules/yolcu.js?v=denetim-261223';
 import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
 import { vergiOzeti } from '../modules/gtip-karti.js';
 import { otvKarari } from '../modules/ithalat-otv-kdv.js';
@@ -117,10 +117,13 @@ function islemDegerlendir() {
     yeni: bool(oku(d, 'yeni')), sahip: oku(d, 'sahip'), yasak: oku(d, 'yasak') || null, gtip: oku(d, 'gtip').replace(/\D/g, '') })).filter(x => x.tur || x.ad);
   const satirlar = [], eksik = [];
   let ek9Fazla = false, kapsamDisi = false, kapsamBilinmiyor = false;
-  // Ek-9 satırları
-  for (const x of esyalar.filter(x => x.tur.startsWith('ek9:'))) {
-    const r = ek9Degerlendir({ ek9: x.tur.slice(4), miktar: x.miktar, yas: yolcu.yas, telefonHakkiKullanildi: yolcu.telefon });
-    satirlar.push({ ...x, etiket: EK9.find(k => 'ek9:' + k.id === x.tur).ad, sonuc: r });
+  // Aynı Ek-9 kategorisinde muafiyet satır başına değil, yolcunun toplam miktarına uygulanır.
+  for (const { id, ad } of EK9) {
+    const grup = esyalar.filter(x => x.tur === 'ek9:' + id);
+    if (!grup.length) continue;
+    const r = ek9Degerlendir({ ek9: id, miktarlar: grup.map(x => x.miktar), yas: yolcu.yas, telefonHakkiKullanildi: yolcu.telefon });
+    const satirNotu = grup.length > 1 ? grup.length + ' kalem birlikte değerlendirildi.' : '';
+    satirlar.push({ etiket: ad, ad: grup.length === 1 ? grup[0].ad : '', sonuc: { ...r, metin: [r.metin, satirNotu].filter(Boolean).join(' ') } });
     if (r.durum === 'asim' || r.durum === 'disinda') { ek9Fazla = true; kapsamDisi = true; }
     if (r.durum === 'eksik') { kapsamBilinmiyor = true; eksik.push(r.metin); }
   }
@@ -145,7 +148,7 @@ function islemDegerlendir() {
   }
   if (yolcu.karaAsim === true) { kapsamDisi = true; eksik.push('Kara kapısında ayda 10 kullanım aşıldı: bu girişte muafiyet uygulanmaz (Karar m.59/2).'); }
   // Ticari mahiyet: en çok miktarlı eşya üzerinden, göstergelerle
-  const ana = [...esyalar].sort((a, b) => (Number(b.miktar) || 0) - (Number(a.miktar) || 0))[0];
+  const ana = [...esyalar].sort((a, b) => (yolcuMiktar(b.miktar) ?? 0) - (yolcuMiktar(a.miktar) ?? 0))[0];
   const g = Object.fromEntries(GOSTERGE.map(([ad, , sec]) => { const v = oku(f, ad); return [ad, sec === B ? bool(v) : v]; }));
   const ticari = ticariMahiyet({ ...g, grup: ana?.tur?.split(':')[1], miktar: ana?.miktar, yeni: ana?.yeni, kullanilmis: ana?.yeni === false, ek9Asim: ek9Fazla,
     baskasininEsyasi: esyalar.some(x => x.sahip === 'baska'), yuksekKiymet: Boolean(hediye?.ithalat?.length) });

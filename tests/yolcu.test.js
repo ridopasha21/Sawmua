@@ -229,3 +229,12 @@ test('Yolcu kararı: ticari eşyada olağan yanlış beyan idari, aldatma şüph
   assert.deepEqual(kodlar(g), ['g2351']);
   assert.deepEqual(kodlar({ ...g, aldatici: true }), ['inceleme']);
 });
+
+test('Ek-9 aynı tür miktarları birlikte ve iki ondalık yazımıyla hesaplanır', () => {
+  const hesap = (...miktarlar) => ek9Degerlendir({ ek9: 'alkol-yuksek', yas: 30, miktarlar });
+  assert.equal(hesap('0.75').durum, 'icinde');
+  assert.equal(hesap('0.750').durum, 'icinde');
+  assert.equal(hesap('0.75', '0,75').fazla, 0.5);
+  assert.equal(hesap('0.1', '0,2', '0.7').fazla, 0);
+  assert.equal(hesap('0.75', '').durum, 'eksik');
+});

@@ -5,12 +5,12 @@ import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { GECEN_YIL, gecenYilKaydi, gecenYilOku, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
-import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=altin-yedek';
-import { mountCart } from './cart.js?v=hazir-esya';
+import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=denetim-261223';
+import { mountCart } from './cart.js?v=denetim-261223';
 import { tuhafliklar, tuhaflikImzasi } from '../modules/ikinci-goz.js';
 import { kararlar } from '../modules/kararlar.js';
 import { hazirListe } from '../modules/hazir-esya.js';
-import { arsivOnHesap } from './arsiv-onhesap.js';
+import { arsivOnHesap, eskiArsivVergileriniKontrolEt } from './arsiv-onhesap.js?v=denetim-261223';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js?v=kdv-matrah-onayi';
 import { calculateItem } from './calculate.js?v=kdv-matrah-onayi';
@@ -540,6 +540,7 @@ function openCalculator(row, number, dialogFields=null) {
   otomatikVergiTarihi(form);
   $('bank-review-note').hidden=!row._bankReview;
   $('bank-review-note').textContent=row._bankReview?'Arşiv hesap tarihi: '+row._bankReview.archivedDate.split('-').reverse().join('.')+'. Eski vergiler taşınmadı. Arşiv kıymetini yeni tarih için kontrol et, gerekirse değiştir ve geçerliyse CIF olarak doğrula.':'';
+  if(row._bankReview?.opsiyonelBekliyor)$('bank-review-note').textContent='Bu arşiv kaydında TRT bandrolü veya kültür kesintisi doğrulanmadı. Vergileri kontrol et; uygulanmayanı açıkça belirt.';
   if(row._bankReview?.freshValue)$('bank-review-note').textContent='Kalem değişti; eski toplam kıymet kaldırıldı. Yeni toplam kıymeti gir.';
   if(row._bankReview?.kulceBekliyor)$('bank-review-note').textContent='Arşiv kaydında seçili tarih için külçe düşümü doğrulanmadı. '+arsivKontrolNotu(row);
   for(const name of ['description','model','gtip','quantity','unit']){
@@ -1283,7 +1284,7 @@ function restoreDraft(){
   try {
     const draft=readDraft();
     if(!draft)return;
-    rows=draft.rows;
+    rows=draft.rows.map(eskiArsivVergileriniKontrolEt);
     documentDirection=draft.direction==='İhracat'?'İhracat':'İthalat';
     for(const id of draftFields)if(typeof draft.fields[id]==='string')$(id).value=draft.fields[id];
     $('tax-bank').open=Boolean(draft.bankOpen);

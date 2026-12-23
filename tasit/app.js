@@ -6,7 +6,7 @@ import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
 import { TEBLIG_METNI } from '../data/tasit/teblig-metin.js';
 import { YAZILAR, YAZI_SAYFASI, YAZI_KONTROL } from '../data/tasit/yazilar.js';
 import { DURUMLAR, NE_YAPILIR_KONTROL } from '../data/tasit/ne-yapilir.js';
-import { islemRehberi, yurtdisiGun, sureAsimi, kullanabilirMi, ara, maddeBul, olayAyristir, SONUC_ADI } from '../modules/tasit.js';
+import { islemRehberi, yurtdisiGun, sureAsimi, kullanabilirMi, ara, maddeBul, olayAyristir, SONUC_ADI } from '../modules/tasit.js?v=denetim-261223';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -248,18 +248,24 @@ $('#olay-ayristir').onclick = () => {
 function seyahatSatir(c = '', g = '') {
   const d = document.createElement('div'); d.className = 'seyahat';
   d.innerHTML = `<label>Çıkış<input type="date" class="s-cikis" value="${c}"></label><label>Dönüş<input type="date" class="s-giris" value="${g}"></label><button type="button" class="sil" aria-label="Seyahati sil">Sil</button>`;
-  d.querySelector('.sil').onclick = () => d.remove(); $('#seyahatler').append(d);
+  d.querySelector('.sil').onclick = () => { d.remove(); $('#h-sonuc').replaceChildren(); }; $('#seyahatler').append(d);
 }
 seyahatSatir(); seyahatSatir();
+$('#hesap185').addEventListener('input', () => $('#h-sonuc').replaceChildren());
 $('#seyahat-ekle').onclick = () => seyahatSatir();
 $('#hesapla').onclick = () => {
-  const list = [...document.querySelectorAll('.seyahat')].map(d => ({ cikis: d.querySelector('.s-cikis').value, giris: d.querySelector('.s-giris').value || null })).filter(x => x.cikis);
+  const list = [...document.querySelectorAll('.seyahat')].map(d => ({ cikis: d.querySelector('.s-cikis').value, giris: d.querySelector('.s-giris').value || null }));
   const r = yurtdisiGun(list, $('#h-giris').value);
   if (r.gun == null) { $('#h-sonuc').innerHTML = `<p class="uyari">${esc(r.hata)}</p>`; return; }
+  if (r.hatalar.length) {
+    $('#h-sonuc').innerHTML = `<div class="sonuc-kutu s-eksik"><strong>${r.gun} gün (ön hesap)</strong>
+      <p class="uyari">${r.hatalar.map(esc).join('<br>')}</p>
+      <p>Çakışan günler yalnız bir kez sayıldı. 185 gün değerlendirmesi ve rehbere aktarım için seyahat tarihlerini düzeltip yeniden hesapla.</p></div>`;
+    return;
+  }
   $('#h-sonuc').innerHTML = `<div class="sonuc-kutu s-${r.yeterli ? 'uygun' : 'uygun-degil'}"><strong>${r.gun} gün yurt dışında</strong>
     <p>Pencere: ${trTarih(r.pencere[0])} – ${trTarih(r.pencere[1])}. ${r.yeterli ? '185 gün şartı sağlanıyor.' : '185 gün şartı sağlanmıyor (' + (185 - r.gun) + ' gün eksik).'}
     ${r.kesintisiz185 ? 'Son 185 gün kesintisiz yurt dışında.' : 'Son 185 gün kesintisiz değil: süre hesabında Türkiye’de geçen günler düşülür (Tebliğ m.6/5).'}</p>
-    ${r.hatalar.length ? `<p class="uyari">${r.hatalar.map(esc).join('<br>')}</p>` : ''}
     <p class="muted">Gün sayısı dönüş ile çıkış tarihinin farkıdır (Bakanlık SSS örneğindeki yöntem). Resmî giriş-çıkış kaydı esastır.</p>
     <button type="button" id="rehbere-aktar">İşlem rehberine aktar</button></div>`;
   $('#rehbere-aktar').onclick = () => {

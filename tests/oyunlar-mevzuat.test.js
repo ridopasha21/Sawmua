@@ -81,3 +81,15 @@ test('Rejim ve genelge: belgesi yürürlükten kalkan ya da metni değişen soru
   const y = askiyaAlKonulu(b, bozuk); assert.equal(konuluSorular(y).length, 2); assert.deepEqual(y.askida.map(a => a[0]), ['K', 'K']);
   assert.deepEqual(JSON.parse(yaziKonulu(y)), y); assert.deepEqual(denetleKonulu(y, metin), []);
 });
+
+test('Kargo navlunu güncel II. bölüme dayanır; değiştirilmiş II. bölümün eski aynı gün sorusu etkin değildir', () => {
+  const banka = bankaOku('genelge'), metin = yururluktekiMetin();
+  const sorular = konuluSorular(banka);
+  const navlun = sorular.find(q => /Belgelenen bu navlun gideri/.test(q.soru));
+  assert.equal(navlun?.belge, 'gnl-2024-23');
+  assert.equal(navlun.dogru, 'Evet, gümrük kıymetine ilave edilir');
+  assert.match(navlun.bilgi, /27 Aralık 2024/);
+  assert.ok(!sorular.some(q => /yetki limitleri dahilinde.*kargo ücreti dikkate alınmaz|alıcısı ve göndericisi aynı olan gönderiler/.test(q.alinti)));
+  assert.ok(banka.askida.some(q => q[0] === 'Kargo, posta ve numune' && /Aynı satıcı, aynı kişiye, aynı gün/.test(q[3])));
+  assert.ok(denetleKonulu(banka, i => i === 'gnl-2024-23' ? [] : metin(i)).some(q => q[2] === navlun.soru));
+});

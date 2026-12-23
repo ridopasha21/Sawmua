@@ -6,6 +6,7 @@ import { SORULAR } from '../data/tasit/sss.js';
 
 const GUN = 86400000;
 const t = s => Date.parse(s + 'T00:00:00Z');
+const siralamaTarihi = s => Number.isFinite(t(s)) ? t(s) : Infinity;
 const iso = ms => new Date(ms).toISOString().slice(0, 10);
 const birYilOnce = s => { const d = new Date(t(s)); d.setUTCFullYear(d.getUTCFullYear() - 1); return d.getTime(); };
 export const ayEkle = (s, n) => { const d = new Date(t(s)); const g = d.getUTCDate(); d.setUTCMonth(d.getUTCMonth() + n); if (d.getUTCDate() !== g) d.setUTCDate(0); return iso(d.getTime()); };
@@ -20,20 +21,29 @@ export function yurtdisiGun(seyahatler, tarih) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(tarih ?? '')) return { gun: null, hata: 'Giriş tarihi gerekli.' };
   const son = t(tarih), bas = birYilOnce(tarih);
   let gun = 0, kesintisizBas = null; const hatalar = [];
-  const sirali = [...(seyahatler ?? [])].filter(x => x?.cikis).sort((a, b) => t(a.cikis) - t(b.cikis));
-  let onceki = -Infinity;
-  for (const s of sirali) {
-    const c = t(s.cikis), g = s.giris ? t(s.giris) : son;
-    if (Number.isNaN(c) || Number.isNaN(g)) { hatalar.push('Tarih okunamadı: ' + s.cikis + ' – ' + (s.giris ?? '')); continue; }
-    if (g < c) { hatalar.push('Dönüş çıkıştan önce: ' + s.cikis); continue; }
-    if (c < onceki) hatalar.push('Seyahatler çakışıyor: ' + s.cikis);
-    onceki = g;
+  const sirali = [...(seyahatler ?? [])].filter(x => x?.cikis || x?.giris).sort((a, b) => siralamaTarihi(a.cikis) - siralamaTarihi(b.cikis));
+  let birlesik = null;
+  const ekle = ([c, g]) => {
     const a = Math.max(c, bas), b = Math.min(g, son);
     if (b > a) gun += Math.round((b - a) / GUN);
     if (g >= son && c <= son) kesintisizBas = c;
+  };
+  for (const s of sirali) {
+    const c = t(s.cikis), g = s.giris ? t(s.giris) : son;
+    if (Number.isNaN(c) || Number.isNaN(g)) { hatalar.push('Tarih okunamadı: ' + (s.cikis ?? '') + ' – ' + (s.giris ?? '')); continue; }
+    if (g < c) { hatalar.push('Dönüş çıkıştan önce: ' + s.cikis); continue; }
+    if (g === c) continue;
+    if (birlesik && c < birlesik[1]) {
+      hatalar.push('Seyahatler çakışıyor: ' + s.cikis);
+      birlesik[1] = Math.max(birlesik[1], g);
+    } else {
+      if (birlesik) ekle(birlesik);
+      birlesik = [c, g];
+    }
   }
+  if (birlesik) ekle(birlesik);
   const kesintisiz185 = kesintisizBas !== null && (son - kesintisizBas) / GUN >= 185;
-  return { gun, pencere: [iso(bas), tarih], yeterli: gun >= 185, kesintisiz185, hatalar };
+  return { gun, pencere: [iso(bas), tarih], yeterli: hatalar.length ? null : gun >= 185, kesintisiz185: hatalar.length ? null : kesintisiz185, hatalar };
 }
 
 // Usulsüzlük cezası (4458 s. K. m.241): temel tutar her yıl yeniden değerleme oranıyla artar (m.241/2).
