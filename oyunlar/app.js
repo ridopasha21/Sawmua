@@ -24,7 +24,7 @@ const bellek = new Map();
 const getir = yol => { if (!bellek.has(yol)) bellek.set(yol, json(yol).catch(e => { bellek.delete(yol); throw e; })); return bellek.get(yol); };
 
 const OYUN = {
-  arena: { grup: 'arena', ad: 'GTİP Arena', ozet: ADET + ' soruluk bilgi yarışması. NİSA ile başla, STAJYER, UZMAN MUAYENE ve BAŞMUAYENE derken 10’da 10 yap, RIDOPASHA ol.', birim: 'doğru', ac: arenaAc },
+  arena: { grup: 'arena', ad: 'GTİP Arena', ozet: ADET + ' soruluk bilgi yarışması. YENİ BAŞLAYAN olarak gir, STAJYER, UZMAN MUAYENE ve BAŞMUAYENE derken 10’da 10 yap, ÜSTAD ol.', birim: 'doğru', ac: arenaAc },
   nobet: { grup: 'nobet', ad: 'Kapı Nöbeti', ozet: 'Üç boyutlu gümrük kapısı. Maskotlar sırayla gelip sorar; bilirsen bariyer açılır. Üç yanlışta nöbet biter, bakalım kaçını geçireceksin?', birim: 'geçiş', ac: nobetAc },
   rontgen: { grup: 'nobet', ad: 'Bavul Röntgeni', ozet: 'Bavul banttan geçiyor. Muafiyet sınırını aşan eşyayı röntgende bul ya da “Bavul temiz” de.', birim: 'doğru', ac: rontgenAc },
   gtip: { ad: 'GTİP Avcısı', ozet: 'Eşya çıkar, birbirine yakın dört pozisyondan doğrusunu seç.', birim: 'doğru', ac: gtipAc },

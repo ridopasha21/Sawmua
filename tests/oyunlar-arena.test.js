@@ -12,11 +12,11 @@ const metin = oku('tarife/oyun-pozisyon.json'), genel = oku('tarife/genel.json')
 const tohum = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const duz = s => s.replace(/\s+/g, ' ').replace(/[’‘]/g, "'");
 
-test('Unvan eşikleri: 0 NİSA, 1–5 STAJYER, 6–8 UZMAN MUAYENE, 9 BAŞMUAYENE, 10 RIDOPASHA', () => {
-  const beklenen = ['NİSA', 'STAJYER', 'STAJYER', 'STAJYER', 'STAJYER', 'STAJYER', 'UZMAN MUAYENE', 'UZMAN MUAYENE', 'UZMAN MUAYENE', 'BAŞMUAYENE', 'RIDOPASHA'];
+test('Unvan eşikleri: 0 YENİ BAŞLAYAN, 1–5 STAJYER, 6–8 UZMAN MUAYENE, 9 BAŞMUAYENE, 10 ÜSTAD', () => {
+  const beklenen = ['YENİ BAŞLAYAN', 'STAJYER', 'STAJYER', 'STAJYER', 'STAJYER', 'STAJYER', 'UZMAN MUAYENE', 'UZMAN MUAYENE', 'UZMAN MUAYENE', 'BAŞMUAYENE', 'ÜSTAD'];
   beklenen.forEach((ad, n) => assert.equal(unvan(n).ad, ad, n + ' doğru'));
   for (const n of [-1, 11, 4.5, '10', NaN, undefined]) assert.throws(() => unvan(n), RangeError);
-  assert.deepEqual(siradaki(0), { ad: 'STAJYER', kalan: 1 }); assert.deepEqual(siradaki(4), { ad: 'UZMAN MUAYENE', kalan: 2 }); assert.deepEqual(siradaki(9), { ad: 'RIDOPASHA', kalan: 1 }); assert.equal(siradaki(10), null);
+  assert.deepEqual(siradaki(0), { ad: 'STAJYER', kalan: 1 }); assert.deepEqual(siradaki(4), { ad: 'UZMAN MUAYENE', kalan: 2 }); assert.deepEqual(siradaki(9), { ad: 'ÜSTAD', kalan: 1 }); assert.equal(siradaki(10), null);
   assert.equal(new Set(UNVANLAR.map(u => u.mesaj)).size, 5);
 });
 test('Puan: her doğru 1, yanlış ve boş 0', () => {
