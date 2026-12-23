@@ -152,6 +152,7 @@ def helal():
     return {'no': no, 'ad': ad, 'mevzuatNo': mno, 'url': MEVZUAT.format(mno), 'tareks': 'TAREKS' in t, 'yururluk': '2026-09-25',
             'belgeler': [], 'notlar': ['Yürürlük 25.9.2026. Ek Resmî Gazete görüntüsünden aktarıldı.'],
             'ekler': [{'ek': 'Ek', 'baslik': 'HELAL UYGUNLUK BELGESİ KONTROL EDİLECEK ÜRÜNLER', 'tur': 'denetim',
+                       'kosul': 'Yalnız helal ibaresi taşıyan ürün denetlenir; ibare yoksa kapsam dışı beyan edilir (m.4/g, 6/2)',
                        'satirlar': [[k.replace('.', ''), i + 1] for i, k in enumerate(kodlar)]}]}
 
 
@@ -214,6 +215,10 @@ def ticari_kalite():
             'ekler': [{'ek': ek, 'baslik': TICARI_KALITE_BASLIK[ek], 'tur': 'denetim', 'satirlar': s} for ek, s in ekler.items()]}
 
 
+# Yıl içinde değiştirilen ekler: konsolide metindeki liste bu günden önceki ek değildir.
+EK_SURUMU = {('2026/10', 'Ek-1'): ('2026-07-11', 'https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-55.htm')}   # 2026/38 m.1–2
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--kontrol', required=True)
@@ -237,6 +242,8 @@ def main():
             if not s:
                 continue
             ekl.append({'ek': ek, 'baslik': baslik, 'tur': tur, 'satirlar': s})
+            if (no, ek) in EK_SURUMU:
+                ekl[-1]['surumBaslangici'], ekl[-1]['surumKaynak'] = EK_SURUMU[no, ek]
         if mno in MADDE_KAPSAMI:
             ekl.append(MADDE_KAPSAMI[mno])
         liste.append({'no': no, 'ad': ad, 'mevzuatNo': mno, 'url': MEVZUAT.format(mno), 'tareks': 'TAREKS' in tam,

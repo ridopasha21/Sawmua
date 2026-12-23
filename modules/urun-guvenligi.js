@@ -16,18 +16,23 @@ const cetvelde = k => {   // bütün kod önekleri bir kez kümeye alınır
 const rakam = g => String(g ?? '').replace(/\D/g, '');
 const noktali = k => k.length === 12 ? k.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5') : k.length === 4 ? k.slice(0, 2) + '.' + k.slice(2) : k.replace(/^(\d{4})(\d+)$/, (m, a, b) => a + '.' + b.match(/.{1,2}/g).join('.'));
 
-/** { kesin: [{ teblig, ek, kod, sira }], olasi: [...] } — olası: tebliğdeki kod 2026 cetvelinde yok, aynı 8 haneli alt pozisyonda. */
-export function ugdBul(veri, gtip) {
-  const d = rakam(gtip), kesin = [], olasi = [];
-  if (d.length !== 12 || !veri) return { kesin, olasi };
+/**
+ * { kesin: [{ teblig, ek, kod, sira }], olasi, baslamadi, eskiEk } — olası: tebliğdeki kod 2026 cetvelinde yok, aynı 8 haneli alt pozisyonda.
+ * Tarih verilirse o gün yürürlükte olmayan tebliğler baslamadi’ya, sonradan değiştirilmiş ekler eskiEk’e ayrılır; ikisi de kesin sayılmaz.
+ */
+export function ugdBul(veri, gtip, tarih) {
+  const d = rakam(gtip), kesin = [], olasi = [], baslamadi = [], eskiEk = [];
+  if (d.length !== 12 || !veri) return { kesin, olasi, baslamadi, eskiEk };
   for (const t of veri.tebligler) for (const e of t.ekler) {
     if ((e.haric ?? []).some(h => d.startsWith(h))) continue;
     for (const [kod, sira, tanim] of e.satirlar) {
-      if (d.startsWith(kod)) kesin.push({ teblig: t, ek: e, kod, sira, tanim });
-      else if (kod.length > 8 && kod.slice(0, 8) === d.slice(0, 8) && !cetvelde(kod)) olasi.push({ teblig: t, ek: e, kod, sira, tanim });
+      const tam = d.startsWith(kod);
+      if (!tam && !(kod.length > 8 && kod.slice(0, 8) === d.slice(0, 8) && !cetvelde(kod))) continue;
+      const kume = tarih && t.yururluk > tarih ? baslamadi : tarih && e.surumBaslangici > tarih ? eskiEk : tam ? kesin : olasi;
+      kume.push({ teblig: t, ek: e, kod, sira, tanim });
     }
   }
-  return { kesin, olasi };
+  return { kesin, olasi, baslamadi, eskiEk };
 }
 
 const kucuk = m => m.toLocaleLowerCase('tr-TR');
@@ -38,24 +43,38 @@ const satirMetni = x => x.teblig.ad + ' (' + x.teblig.no + ') · ' + x.ek.ek + (
   (x.ek.kosul ? ' · ' + x.ek.kosul : '') +
   (x.teblig.tareks ? ' · TAREKS' : '') + (belgeler(x.teblig).length ? ' · tebliğdeki belgeler: ' + belgeler(x.teblig).join(', ') : '');
 
-export function ugdSatiri(veri, gtip) {
+const trTarih = t => t.split('-').reverse().join('.');
+/** Seçilen tarihe özgü notlar: başlamamış tebliğ, sonradan değişen ek ve listenin kontrol günü. */
+function tarihNotlari(veri, { baslamadi, eskiEk }, tarih) {
+  const tek = (liste, metin) => [...new Set(liste.map(metin))];
+  return [
+    ...tek(baslamadi, x => x.teblig.no + ' ' + x.teblig.ad + ' seçilen tarihte yürürlükte değildi; ' + trTarih(x.teblig.yururluk) + ' günü başladı.'),
+    ...tek(eskiEk, x => x.teblig.no + ' ' + x.ek.ek + ' ' + trTarih(x.ek.surumBaslangici) + ' günü değiştirildi. Bu kod yeni ekte var; seçilen tarihteki eki Resmî Gazete’den kontrol et.'),
+    ...(tarih && tarih < veri.meta.kontrol ? ['Liste ' + trTarih(veri.meta.kontrol) + ' günkü metinlerden alındı; seçilen tarihteki ekler farklı olabilir.'] : []),
+  ].join(' ');
+}
+
+export function ugdSatiri(veri, gtip, tarih) {
   const kaynak = veri ? { ad: veri.meta.kaynak, url: 'https://www.mevzuat.gov.tr/' } : { ad: 'Ticaret Bakanlığı · TAREKS', url: 'https://ticaret.gov.tr/urun-guvenligi/tareks' };
   if (!veri) return { durum: 'bilgi', metin: 'Ürün güvenliği listesi yüklenemedi; resmî kaynaktan kontrol et.', kaynak };
-  const { kesin, olasi } = ugdBul(veri, gtip);
+  const bulunan = ugdBul(veri, gtip, tarih), { kesin, olasi, eskiEk } = bulunan;
+  const notlar = tarihNotlari(veri, bulunan, tarih), ek = notlar ? ' ' + notlar : '';
   const eksik = veri.dogrulanmadi.filter(x => !x.neden.startsWith('GTİP listesi yok'));
   const dogrulanmadi = eksik.length ? 'Şu tebliğler GTİP ile eşleştirilmedi: ' + eksik.map(x => x.no + ' ' + x.ad + ' (' + x.neden.replace(/\.$/, '') + ')').join('; ') + '.' : '';
   if (kesin.length) return { durum: 'var', kaynak, liste: kesin.map(satirMetni),
     metin: 'Bu GTİP aşağıdaki tebliğ eklerinde geçiyor. Ürün ve rejim şartı kontrol edilmeli: eşyanın tanımı, istisnalar, muafiyetler ve kapsam dışı hâller tebliğde yazar; GTİP eşleşmesi denetimin kesin olduğu anlamına gelmez.' +
-      (kesin.some(x => x.ek.tur === 'yasak') ? ' Eklerden biri ithali yasak ürünler listesidir.' : '') };
+      (kesin.some(x => x.ek.tur === 'yasak') ? ' Eklerden biri ithali yasak ürünler listesidir.' : '') + ek };
   if (olasi.length) return { durum: 'bilgi', kaynak, liste: olasi.map(satirMetni),
-    metin: 'Tebliğde bu alt pozisyondan kodlar var, ama ulusal haneler ' + SON_DONEM.yil + ' cetvelinden farklı yazılmış. Eşya tanımına göre hangi satıra girdiğini tebliğden kontrol et.' };
+    metin: 'Tebliğde bu alt pozisyondan kodlar var, ama ulusal haneler ' + SON_DONEM.yil + ' cetvelinden farklı yazılmış. Eşya tanımına göre hangi satıra girdiğini tebliğden kontrol et.' + ek };
+  // Geçmiş tarihte güncel listede bulunmamak “yok” sayılmaz.
+  if (notlar) return { durum: 'bilgi', donemDisi: eskiEk.length ? 'olasi' : 'kontrol', kaynak, metin: (eskiEk.length ? '' : 'Güncel eklerde bu tarihte uygulanan bir satır bulunamadı. ') + notlar };
   return { durum: 'yok', kaynak, metin: (veri.tebligler.length + ' tebliğin eklerinde bu GTİP yok. ' + dogrulanmadi).trim() };
 }
 
 /** Saptırma karşılaştırması için: kodun girdiği tebliğler (denetim) ve yasak ekleri. Veri yoksa null. */
-export function ugdOzeti(veri, gtip) {
+export function ugdOzeti(veri, gtip, tarih) {
   if (!veri) return null;
-  const { kesin } = ugdBul(veri, gtip);
+  const { kesin } = ugdBul(veri, gtip, tarih);
   return {
     denetim: [...new Set(kesin.filter(x => x.ek.tur !== 'yasak').map(x => x.teblig.no + ' ' + x.teblig.ad))],
     yasak: [...new Set(kesin.filter(x => x.ek.tur === 'yasak').map(x => x.teblig.no + ' ' + x.ek.ek + (x.tanim ? ' “' + x.tanim.slice(0, 80) + '”' : '')))],

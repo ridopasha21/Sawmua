@@ -105,7 +105,7 @@ export function satirOzeti(gtip, tarih, v) {
     onlem[s.id] = s.id === 'emy' ? emyOzeti(s, durum) : { durum };
   }
   if (v.ugd && onlem.denetim && !donemDisi(v.ugd, tarih)) {
-    const { kesin } = ugdBul(v.ugd, gtip);
+    const { kesin } = ugdBul(v.ugd, gtip, tarih);
     if (kesin.length) onlem.denetim.etiket = [...new Set(kesin.map(x => x.teblig.no))].join(', ');
   }
   if (v.gozetim) {

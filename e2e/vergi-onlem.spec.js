@@ -98,3 +98,17 @@ test('GTİP kartı: insansız hava aracında SHGM uygunluk yazısı (İthalat 20
   await expect(s).toContainText('Var');
   await expect(s).toContainText('Sivil Havacılık Genel Müdürlüğü');
 });
+
+test('ÜGD: Araştırma ve GTİP kartında seçilen tarih tebliğin yürürlüğüne göre uygulanır', async ({ page }) => {
+  const denetim = kap => page.locator(kap + ' .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
+  await page.goto('/gtip/');
+  await page.fill('#tariff-date', '2026-09-24');
+  await page.fill('#tariff-search', '1302.39.00.10.00');
+  await expect(denetim('#tariff-onlemler')).toContainText('25.09.2026 günü başladı');
+  await page.fill('#tariff-date', '2026-09-25');
+  await expect(denetim('#tariff-onlemler')).toContainText('(2026/35)');
+  await page.goto('/kart/?gtip=130239001000&tarih=2026-09-25');
+  await expect(denetim('#belgeler')).toContainText('(2026/35)');
+  await page.fill('#tarih', '2026-09-24');
+  await expect(denetim('#belgeler')).toContainText('25.09.2026 günü başladı');
+});
