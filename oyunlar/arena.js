@@ -68,13 +68,13 @@ export function arenaKur({ alan, durum, pozisyon, el, dugme, gorsel, belgeBagi, 
     perde.addEventListener('cancel', e => { e.preventDefault(); if (bitti) kapat(() => incele(sorular, cevaplar, puan)); else bitir(); });
     perde.dataset.asama = 'karar'; perde.showModal();
     // Rozet dosyası sayım sürerken yüklenir; üç boyutlu çizim yoksa unvanın simgesi gösterilir.
-    const yuk = import('./3d/rozet.js').then(m => { if (perde.isConnected) { rozet = m.rozetKur(sahne, u.kod, { azalt }); sahne.dataset.hazir = ''; } }).catch(() => { sahne.replaceChildren(el('span', u.simge, 'final-simge')); });
+    const yuk = new Promise(r => requestAnimationFrame(() => setTimeout(r))).then(() => import('./3d/rozet.js')).then(m => { if (perde.isConnected) { rozet = m.rozetKur(sahne, u.kod, { azalt }); sahne.dataset.hazir = ''; } }).catch(() => { sahne.replaceChildren(el('span', u.simge, 'final-simge')); });
     const say = n => { sayi.textContent = n; [...halka.children].forEach((p, k) => p.classList.toggle('dolu', k < n)); };
     const bitir = () => {
       if (bitti) return; bitti = true; zamanlar.splice(0).forEach(clearTimeout); say(puan); perde.dataset.asama = 'son'; atla.remove(); h.focus({ preventScroll: true });
       yuk.then(() => { if (!perde.isConnected) return; rozet?.bitir(); setTimeout(() => { if (perde.isConnected) kartCiz(rozet?.resim(760), puan, u, seviye).then(b => { dosya = b; paylas.dataset.hazir = ''; }); }, azalt ? 0 : 500); });
     };
-    if (azalt) { yuk.then(bitir); }
+    if (azalt) bitir(); // sonuç çizimi beklemez
     else {
       sonra(1300, () => { perde.dataset.asama = 'puan'; for (let n = 1; n <= puan; n++) sonra(1450 + n * 150 - 1300 + n * n * 4, () => say(n)); }); // sayım sona doğru ağırlaşır
       const puanSonu = 2300 + puan * 190; let z = puanSonu;

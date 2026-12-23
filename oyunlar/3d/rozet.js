@@ -141,7 +141,7 @@ export function rozetKur(kap, kod, { azalt = false } = {}) {
   const pmrem = new PMREMGenerator(cizer), ortam = pmrem.fromScene(oda, .035); sahne.environment = ortam.texture; pmrem.dispose();
   const gunes = new DirectionalLight(0xfff4e0, 2.2); gunes.position.set(-3, 5, 6); sahne.add(gunes, new HemisphereLight(0xffffff, 0x40555a, .9));
   const rozet = ROZET[kod]({ azalt }), ic = new Group(); ic.add(rozet.grup); sahne.add(ic);
-  let t = 0, son0 = 0, kare = 0, acik = true, yavas = 0, G = 1, Y = 1;
+  let t = 0, son0 = 0, kare = 0, acik = true, yavas = 0, agir = 0, duragan = azalt, G = 1, Y = 1;
   const yerles = (g, y, orta, pay) => { const boy = kod === 'ridopasha' ? 4.9 : 3.7, piksel = Math.min(y * pay, g * .98 * (boy / (kod === 'ridopasha' ? 4 : 3.5))), gorunen = boy * y / piksel; kamera.aspect = g / y; kamera.position.z = gorunen / 2 / Math.tan(Math.PI / 12); kamera.setViewOffset(g, y, 0, (.5 - orta) * y, g, y); kamera.updateProjectionMatrix(); };
   const durus = () => {
     const k = azalt ? 1 : son(adim(t, 0, 1.2)); if (rozet.donus !== false) { ic.rotation.y = (1 - k) * Math.PI * 4 + (azalt ? 0 : sin(t * .8) * .16); ic.scale.setScalar(Math.max(.001, ara(.15, 1, geri(k)))); }
@@ -151,6 +151,8 @@ export function rozetKur(kap, kod, { azalt = false } = {}) {
   const dongu = z => {
     if (!acik) return; kare = requestAnimationFrame(dongu); const g = (z - son0) / 1000 || 0; son0 = z; if (document.hidden) return;
     // Yavaş telefonda çözünürlük bir kez düşürülür; hareket akıcı kalır.
+    // Çok zayıf cihazda (saniyede dörtten az kare) sahne durağan son haline geçer; düğmeler donmaz.
+    if (g > .25 && g < 10 && ++agir > 3) { cancelAnimationFrame(kare); kare = 0; duragan = true; t = Math.max(t, rozet.bitis + .4); ciz(); return; }
     if (oran > 1 && g > .034 && g < .5 && ++yavas > 14) { oran = 1; cizer.setPixelRatio(1); cizer.setSize(G, Y); }
     t += Math.min(.05, g); ciz();
   };
@@ -158,8 +160,8 @@ export function rozetKur(kap, kod, { azalt = false } = {}) {
   const izle = new ResizeObserver(olc); if (azalt) t = rozet.bitis + .4; olc(); izle.observe(kap);
   return {
     sure: rozet.bitis,
-    oynat() { cancelAnimationFrame(kare); if (azalt) return; t = 0; son0 = 0; kare = requestAnimationFrame(dongu); },
-    bitir() { t = Math.max(t, rozet.bitis); if (azalt) ciz(); else if (!kare) kare = requestAnimationFrame(dongu); },
+    oynat() { cancelAnimationFrame(kare); if (duragan) return; t = 0; son0 = 0; kare = requestAnimationFrame(dongu); },
+    bitir() { t = Math.max(t, rozet.bitis); if (duragan) ciz(); else if (!kare) kare = requestAnimationFrame(dongu); },
     resim(boy) {
       const c = document.createElement('canvas'), e = [t, G, Y]; c.width = c.height = boy; t = rozet.bitis + .4; cizer.setPixelRatio(1); cizer.setSize(boy, boy, false); rozet.guncelle(t); const d = ic.rotation.y, o = ic.scale.x; ic.rotation.y = 0; ic.scale.setScalar(1); yerles(boy, boy, .5, .94); cizer.render(sahne, kamera); c.getContext('2d').drawImage(cizer.domElement, 0, 0);
       [t, G, Y] = e; ic.rotation.y = d; ic.scale.setScalar(o); cizer.setPixelRatio(oran); cizer.setSize(G, Y); ciz(); return c;
