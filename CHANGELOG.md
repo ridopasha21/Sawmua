@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Ana sayfaya dayanışma kartı
+
+- Ana sayfanın altına, sitenin meslek dayanışmasından doğduğunu ve gümrük camiasına ücretsiz kalacağını anlatan fotoğraflı kart eklendi. Fotoğraf, proje sahibinin isteğiyle yayımlandı.
+- Yazı italik Times New Roman; bu yazı bulunmayan cihazlarda ölçüsü aynı olan Tinos yüklenir (`yazi/`, SIL OFL).
+
 ## 24.12.2026: Akademi’de Yönetmeliğe yeni konu, 657’ye yeni sorular
 
 - Gümrük Yönetmeliği’ne “Bağlayıcı bilgi, menşe ve gümrük kıymeti” konusu eklendi (16 soru, 8 hafıza kartı).
