@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye kadro, üst kademe atama ve harcama belgeleri dersleri
+
+- Üç yeni ders: 2 sayılı Genel Kadro ve Usûlü Hakkında Cumhurbaşkanlığı Kararnamesi, 3 sayılı Üst Kademe Kamu Yöneticileri ve Atama Usûlleri Hakkında Cumhurbaşkanlığı Kararnamesi, Merkezî Yönetim Harcama Belgeleri Yönetmeliği.
+- 5 konu, 29 soru. Akademi’de artık 97 ders, 1819 soru var.
+
 ## 24.12.2026: Akademi’ye tüketici, kooperatif ve esnaf dersleri
 
 - Üç yeni ders: 6502 sayılı Tüketicinin Korunması Hakkında Kanun, 1163 sayılı Kooperatifler Kanunu, 5362 sayılı Esnaf ve Sanatkârlar Meslek Kuruluşları Kanunu.

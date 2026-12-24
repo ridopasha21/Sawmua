@@ -199,6 +199,9 @@ DERS = [
     (r'6502 sayılı', '6502'),
     (r'1163 sayılı', '1163'),
     (r'5362 sayılı', '5362'),
+    (r'2 sayılı genel kadro', 'cbk2'),
+    (r'3 sayılı üst kademe', 'cbk3'),
+    (r'merkez[iî] yönetim harcama belgeleri', 'harcama'),
 ]
 
 

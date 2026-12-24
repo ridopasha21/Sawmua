@@ -1998,10 +1998,12 @@
        "ders": "cbk1"
       },
       {
-       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
+       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk2"
       },
       {
-       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi"
+       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk3"
       },
       {
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",
@@ -2116,10 +2118,12 @@
        "ders": "cbk1"
       },
       {
-       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
+       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk2"
       },
       {
-       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi"
+       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk3"
       },
       {
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",
@@ -2234,10 +2238,12 @@
        "ders": "cbk1"
       },
       {
-       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
+       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk2"
       },
       {
-       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi"
+       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk3"
       },
       {
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",
@@ -2372,7 +2378,8 @@
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü Yönetmeliği"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri hariç)"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri hariç)",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
@@ -2459,7 +2466,8 @@
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü Yönetmeliği"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri hariç)"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri hariç)",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
@@ -2592,7 +2600,8 @@
        "ad": "Kamu Kurum ve Kuruluşlarının Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller Hakkında Yönetmelik"
       },
       {
-       "ad": "Merkezî Yönetim Harcama Belgeleri Yönetmeliği"
+       "ad": "Merkezî Yönetim Harcama Belgeleri Yönetmeliği",
+       "ders": "harcama"
       },
       {
        "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
@@ -2647,7 +2656,8 @@
        "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
@@ -2712,7 +2722,8 @@
        "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
@@ -2824,7 +2835,8 @@
        "ders": "5176"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik ve Tebliğ",
@@ -2926,7 +2938,8 @@
        "ders": "5176"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik ve Tebliğ",
@@ -2986,7 +2999,8 @@
        "ders": "tasinir"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri Hariç)"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri Hariç)",
+       "ders": "harcama"
       },
       {
        "ad": "Kamu İç Kontrol Yönetmeliği"

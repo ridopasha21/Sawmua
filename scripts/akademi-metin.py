@@ -56,6 +56,9 @@ BELGELER = {
     '1.5.6502': ('Tüketicinin Korunması Hakkında Kanun', 70),
     '1.5.1163': ('Kooperatifler Kanunu', 70),
     '1.5.5362': ('Esnaf ve Sanatkârlar Meslek Kuruluşları Kanunu', 50),
+    '19.5.3': ('Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usûllerine Dair Cumhurbaşkanlığı Kararnamesi', 8),
+    '19.5.2': ('Genel Kadro ve Usûlü Hakkında Cumhurbaşkanlığı Kararnamesi', 10),
+    '7.5.9815': ('Merkezî Yönetim Harcama Belgeleri Yönetmeliği', 50),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
 # Cumhurbaşkanı kararlarının metni sitede yalnız PDF’tedir (pdftotext gerekir).
