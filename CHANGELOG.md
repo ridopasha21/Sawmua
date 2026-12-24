@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye KDV, ÖTV, Gümrüksüz Satış, Tasfiye ve Sınır Ticareti
+
+- Beş göreve özel ders: 3065 (KDV), 4760 (ÖTV), Gümrüksüz Satış Mağazaları Yönetmeliği, Tasfiye Yönetmeliği ve 4874 sayılı Sınır Ticareti Kararı. 11 konu, 69 soru, 73 hafıza kartı. Toplam 40 ders, 667 soru.
+- Metni yalnız PDF olarak yayımlanan Cumhurbaşkanı kararları da artık okunuyor (`scripts/akademi-metin.py`, `PDF`; bilgisayarda `pdftotext` yoksa eski metin durur).
+
 ## 24.12.2026: Bilgisayardaki menü ana sayfayla aynı düzende
 
 - Soldaki menüde sıra: Ana sayfa, Mevzuat, Akademi, Vergi Masası, Araştırma, Muayene, Oyunlar. KEMT varakası, Tarife Karşılaştırma, GTİP sörfü, Yolcu muayenesi ve Yabancı plakalı taşıt “Muayene” başlığının altında açılır; bu sayfalardan birindeyken başlık açık gelir.

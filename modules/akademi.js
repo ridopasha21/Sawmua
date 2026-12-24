@@ -2,7 +2,7 @@
 // Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
 export const ANAHTAR = 'sawmua-akademi-v1';
 export const HARF = 'ABCDE';
-export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar']);
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic']);
 export const BELGELER = Object.freeze({
   '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
   '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },
@@ -40,6 +40,11 @@ export const BELGELER = Object.freeze({
   '7.5.8201': { ad: 'Adli Kolluk Yönetmeliği', kisa: 'Adli Kolluk Yönetmeliği', metin: 'akademi/metin/7.5.8201.json' },
   '7.5.19023': { ad: '5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği', kisa: 'Elkonulan Eşya Yönetmeliği', metin: 'mevzuat/metin/7.5.19023.json', site: true },
   '21.5.979707': { ad: 'Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik', kisa: 'Sınır Kapıları Yönetmeliği', metin: 'mevzuat/metin/21.5.979707.json', site: true },
+  '1.5.3065': { ad: '3065 sayılı Katma Değer Vergisi Kanunu', kisa: '3065', metin: 'mevzuat/metin/1.5.3065.json', site: true },
+  '1.5.4760': { ad: '4760 sayılı Özel Tüketim Vergisi Kanunu', kisa: '4760', metin: 'mevzuat/metin/1.5.4760.json', site: true },
+  '7.5.23831': { ad: 'Gümrüksüz Satış Mağazaları Yönetmeliği', kisa: 'Gümrüksüz Satış Mağazaları Yönetmeliği', metin: 'mevzuat/metin/7.5.23831.json', site: true },
+  '7.5.18511': { ad: 'Tasfiye Yönetmeliği', kisa: 'Tasfiye Yönetmeliği', metin: 'mevzuat/metin/7.5.18511.json', site: true },
+  '20.5.4874': { ad: 'Sınır Ticaretinin Düzenlenmesine İlişkin Karar (4874)', kisa: 'Sınır Ticareti Kararı', metin: 'akademi/metin/20.5.4874.json' },
 });
 export const resmiAdres = belge => { const [tur, tertip, no] = belge.split('.'); return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`; };
 export const dayanakAdi = d => `${BELGELER[d.belge].kisa} m.${d.madde}` + (d.fikra ? ` (${d.fikra})` : '');
