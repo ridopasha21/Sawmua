@@ -1,0 +1,278 @@
+{
+ "id": "tarifebilgi",
+ "ad": "Tarife Bilgisi Tebliği (Tarife Seri No: 11)",
+ "kisa": "Tarife Bilgisi",
+ "belge": "9.5.12579",
+ "aciklama": "BTB başvurusu yapılamayan hâllerde tarife bilgisi: başvuru, masraf, heyet ve hukuki değer.",
+ "konular": [
+  {
+   "id": "bilgi",
+   "ad": "BTB verilemeyen hâllerde tarife bilgisi",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Tarife bilgisinin Bağlayıcı Tarife Bilgisinden farkını, başvurusunu ve hukuki değerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Tarife bilgisi nedir?",
+     "m": [
+      "1",
+      "4",
+      "12"
+     ],
+     "p": [
+      "Kişinin yazılı isteği üzerine verilen sınıflandırma görüşüdür. Eşyanın tarife cetvelindeki yerini söyler, ancak kimseyi bağlamaz.",
+      "BTB başvurusu yapılabilecek eşyada doğru yol BTB’dir. Tarife bilgisi, o yolun kapalı olduğu durum içindir."
+     ],
+     "ornek": "Başka bir kurum, bir mevzuatı uygulamak için eşyanın GTİP’ini istemiş ve BTB başvurusu yapılamıyorsa tarife bilgisi istenebilir."
+    },
+    {
+     "b": "Başvuru",
+     "m": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "p": [
+      "Tasarlanan bir ithalat ya da ihracat varsa başvuru o işlemin yapılacağı gümrüğün bağlı olduğu başmüdürlüğe yapılır. Yoksa kişinin vergi dairesinin bulunduğu il esas alınır.",
+      "Her başvuru tek kalem eşya içindir. Eşyanın ayrıntılı tanımı, bileşimi, kullanım alanı ve varsa numunesi eklenir."
+     ],
+     "ornek": "Aynı firma bir vida ile bir pompa için iki ayrı başvuru yapar.",
+     "dikkat": "Tebliğdeki Gümrük ve Muhafaza Başmüdürlüğü adı eski teşkilattan kalmadır; bugün bu düzeyde bölge müdürlükleri vardır."
+    },
+    {
+     "b": "Masraflar",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Bir işleme dayanmayan talep normal mesai dışında karşılanır. Fazla mesai, tahlil ve geri gönderme masrafını başvuru sahibi öder.",
+      "Ücret yatırılmazsa talepten vazgeçilmiş sayılır."
+     ]
+    },
+    {
+     "b": "Karar ve sonucu",
+     "m": [
+      "11",
+      "12",
+      "13"
+     ],
+     "p": [
+      "Bir başmüdür yardımcısının başkanlığındaki heyet eşyayı inceler, GTİP’i gerekçesiyle tutanağa bağlar. Heyet izahnameden, sınıflandırma kararlarından ve geçerli BTB’lerden yararlanır.",
+      "Formda GTİP’in bilgi amaçlı olduğu yazılır. Kurumlar kendi incelemesini yine yapar."
+     ],
+     "dikkat": "Numune yanlış alınmış ya da kötü saklanmışsa sorumluluk başvuru sahibinindir."
+    }
+   ],
+   "temel": [
+    "Bir eşyanın GTİP’ini resmen sormanın asıl yolu Bağlayıcı Tarife Bilgisidir (BTB).",
+    "BTB başvurusu yapılamayan hâllerde tarife bilgisi istenir.",
+    "Tarife bilgisi bağlayıcı değildir, görüş niteliğindedir."
+   ],
+   "sinav": [
+    "Talep yazılı yapılır (m.4).",
+    "Başvuru başmüdürlüğe verilir (m.6). Bugünkü teşkilatta bu birim bölge müdürlüğüdür.",
+    "Aynı eşya için kişi yalnız bir talepte bulunabilir (m.6).",
+    "Her başvuru tek kalem eşya içindir (m.8).",
+    "Gümrükte işlem gören partiyle aynı eşya için talep yapılamaz (m.7).",
+    "Heyette bir başmüdür yardımcısı ile en az iki muayene memuru bulunur (m.11).",
+    "Ücret yatırılmazsa talepten vazgeçilmiş sayılır (m.5)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Bu bilgi kurumun inceleme ve denetim sorumluluğunu kaldırmaz."
+    },
+    {
+     "m": "6",
+     "p": "BTB’ye konu olabilecek eşya için BTB başvurusu esastır. BTB kapsamına girmediği sonradan anlaşılırsa başvuru tarife bilgisi başvurusu sayılır."
+    },
+    {
+     "m": "11",
+     "p": "Bir ithalat ya da ihracata dayanmayan talepte formun örneği vergi dairesine de gönderilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "BTB ve tarife bilgisi",
+     "basliklar": [
+      "Konu",
+      "Bağlayıcı Tarife Bilgisi",
+      "Tarife bilgisi"
+     ],
+     "satirlar": [
+      [
+       "Bağlayıcılık",
+       "Bağlar",
+       "Bağlamaz"
+      ],
+      [
+       "Ne zaman istenir?",
+       "Asıl yol budur",
+       "BTB başvurusu yapılamıyorsa"
+      ]
+     ]
+    },
+    {
+     "ad": "Nereye başvurulur?",
+     "basliklar": [
+      "Durum",
+      "Yer"
+     ],
+     "satirlar": [
+      [
+       "Tasarlanan ithalat veya ihracat var",
+       "İşlemin yapılacağı gümrüğün bağlı olduğu başmüdürlük"
+      ],
+      [
+       "Böyle bir işlem yok",
+       "Kişinin vergi dairesinin bulunduğu ildeki, yoksa en yakın başmüdürlük"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "bağlayıcılığı bulunmamaktadır",
+     "anlam": "Hukuki değer."
+    },
+    {
+     "m": "6",
+     "f": "4",
+     "alinti": "aynı eşya için sadece bir tarife bilgisi talebinde bulunabilir",
+     "anlam": "Tek talep."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "sadece bir kalem eşya için yapılır",
+     "anlam": "Tek kalem."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "en az iki muayene memurunun katılımıyla oluşacak heyet",
+     "anlam": "Heyet."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tarifebilgi-bilgi-k1",
+     "deste": "kavram",
+     "on": "Tarife bilgisi bağlayıcı mıdır?",
+     "arka": "Hayır",
+     "m": "12"
+    },
+    {
+     "id": "tarifebilgi-bilgi-k2",
+     "deste": "sayi",
+     "on": "Bir başvuru kaç kalem eşya içindir?",
+     "arka": "Bir",
+     "m": "8"
+    },
+    {
+     "id": "tarifebilgi-bilgi-k3",
+     "deste": "sayi",
+     "on": "Heyette en az kaç muayene memuru bulunur?",
+     "arka": "İki",
+     "m": "11"
+    },
+    {
+     "id": "tarifebilgi-bilgi-k4",
+     "deste": "kavram",
+     "on": "Aynı eşya için ikinci talep yapılabilir mi?",
+     "arka": "Hayır",
+     "m": "6"
+    },
+    {
+     "id": "tarifebilgi-bilgi-k5",
+     "deste": "kavram",
+     "on": "Ücret yatırılmazsa ne olur?",
+     "arka": "Talepten vazgeçilmiş sayılır",
+     "m": "5"
+    },
+    {
+     "id": "tarifebilgi-bilgi-k6",
+     "deste": "kavram",
+     "on": "Numunenin doğru alınmasından kim sorumludur?",
+     "arka": "Başvuru sahibi",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "GTİP’i kime sorayım?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Eşya BTB başvurusuna konu olabilir mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "BTB başvurusu yapılır; esas olan budur.",
+      "m": "6"
+     },
+     "c": {
+      "soru": "Tasarlanan bir ithalat ya da ihracat var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "İşlemin yapılacağı gümrüğün bağlı olduğu başmüdürlüğe başvurulur.",
+      "m": "6"
+     },
+     "e": {
+      "sonuc": "Vergi dairesinin bulunduğu ildeki, yoksa en yakın başmüdürlüğe başvurulur.",
+      "m": "6"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "BTB bağlar, tarife bilgisi anlatır."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 kişi, 1 eşya, 1 talep."
+    }
+   ],
+   "tuzak": [
+    "Tarife bilgisi almış olmak, sonraki denetimde yanlış GTİP’i korumaz.",
+    "Gümrükte işlemi süren partinin aynısı için talep yapılamaz."
+   ]
+  }
+ ]
+}

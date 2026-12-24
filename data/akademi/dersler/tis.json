@@ -1,0 +1,793 @@
+{
+ "id": "tis",
+ "ad": "Toplu İş Sözleşmesi, Grev ve Lokavt (6356)",
+ "kisa": "6356 Toplu İş",
+ "belge": "1.5.6356",
+ "aciklama": "Toplu iş sözleşmesi, yetki, toplu görüşme, arabuluculuk, hakem, grev ve lokavt.",
+ "konular": [
+  {
+   "id": "sozlesme",
+   "ad": "Toplu iş sözleşmesi ve yetki",
+   "dk": 25,
+   "maddeler": [
+    "33",
+    "34",
+    "35",
+    "36",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "amac": "Toplu iş sözleşmesinin ne olduğunu, kimin yapabileceğini ve kimlerin yararlandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Bireysel sözleşmenin üstünde",
+     "m": [
+      "33",
+      "36"
+     ],
+     "p": [
+      "Toplu iş sözleşmesi ücret, izin ve sosyal haklar gibi konuları bütün işyeri için belirler. İşçinin kendi sözleşmesinde buna aykırı bir hüküm varsa onun yerini toplu sözleşme alır.",
+      "Tek ayrık durum işçinin yararıdır. Kendi sözleşmesi ona daha iyi bir hak tanıyorsa o hak korunur."
+     ],
+     "ornek": "Toplu sözleşme yıllık yirmi gün, işçinin kendi sözleşmesi yirmi dört gün izin tanıyorsa işçi yirmi dört gün izin kullanır."
+    },
+    {
+     "b": "Şekil ve süre",
+     "m": [
+      "35"
+     ],
+     "p": [
+      "Sözleşme yazılı yapılır. En az bir, en çok üç yıl sürer. Süresi imzadan sonra değiştirilemez.",
+      "Bitmeden önceki yüz yirmi gün içinde yeni sözleşme için yetki başvurusu yapılabilir. Yeni sözleşme, eskisi bitmeden yürürlüğe giremez."
+     ],
+     "dikkat": "Bir yıldan kısa süren işlerde sözleşme de bir yıldan kısa olabilir."
+    },
+    {
+     "b": "Kim yetkilidir?",
+     "m": [
+      "41",
+      "42",
+      "43",
+      "44"
+     ],
+     "p": [
+      "Sendika iki şartı birlikte sağlar. Önce kendi işkolunda çalışanların en az yüzde biri üyesi olmalıdır. Sonra işyerinde yarıdan fazla, işletmede yüzde kırk üyesi bulunmalıdır.",
+      "Sendika Bakanlığa başvurur, Bakanlık yetkiyi saptar. Altı iş günü içinde itiraz edilmezse yetki belgesi verilir."
+     ],
+     "ornek": "İşyerinde 200 işçi varsa en az 101 üye gerekir. Aynı sayı bir işletmenin bütün işyerlerinde çalışanların toplamı olsaydı 80 üye yeterdi."
+    },
+    {
+     "b": "Kimler yararlanır?",
+     "m": [
+      "39",
+      "40"
+     ],
+     "p": [
+      "Taraf sendikanın üyeleri yararlanır. Üye olmayan işçi dayanışma aidatı ödeyerek yararlanabilir; sendikadan izin almaz.",
+      "Toplu sözleşmesi olmayan işyerlerine, aynı işkolundaki en çok üyeli sendikanın sözleşmesi yayılabilir. Buna teşmil denir. Kararı, Yüksek Hakem Kurulunun görüşü alındıktan sonra Cumhurbaşkanı verir."
+     ],
+     "dikkat": "İşveren vekilleri ve görüşmeye işveren adına katılanlar toplu sözleşmeden yararlanamaz."
+    }
+   ],
+   "temel": [
+    "Toplu iş sözleşmesini işçi sendikası ile işveren ya da işveren sendikası yapar.",
+    "İşçinin kendi iş sözleşmesi ona aykırı olamaz.",
+    "Sözleşme yapmak için önce Bakanlıktan yetki alınır."
+   ],
+   "sinav": [
+    "Sözleşme yazılı yapılır (m.35).",
+    "Süresi en az bir, en çok üç yıldır; sonradan uzatılamaz, kısaltılamaz (m.35).",
+    "Sendikanın işkolundaki işçilerin en az yüzde birini üye yapmış olması gerekir (m.41).",
+    "İşyerinde işçilerin yarısından fazlası, işletmede yüzde kırkı üye olmalıdır (m.41).",
+    "Yetki tespitine altı iş günü içinde itiraz edilir (m.43).",
+    "Üye olmayan işçi dayanışma aidatı ödeyerek yararlanır (m.39).",
+    "Teşmile Cumhurbaşkanı karar verir (m.40)."
+   ],
+   "analiz": [
+    {
+     "m": "36",
+     "p": "Toplu sözleşmeye aykırı bireysel hükmün yerini toplu sözleşme alır. Bireysel hüküm işçinin yararınaysa o geçerli kalır."
+    },
+    {
+     "m": "36",
+     "p": "Süresi biten sözleşmenin iş sözleşmesine ilişkin hükümleri, yenisi yürürlüğe girene kadar iş sözleşmesi hükmü olarak sürer."
+    },
+    {
+     "m": "34",
+     "p": "Bir kurumun aynı işkolunda birden çok işyeri varsa sözleşme yalnız işletme düzeyinde yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yetki için oranlar",
+     "basliklar": [
+      "Nerede?",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "İşkolunda",
+       "En az yüzde 1"
+      ],
+      [
+       "Tek işyerinde",
+       "Yarıdan fazla"
+      ],
+      [
+       "İşletmede",
+       "Yüzde 40"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim yararlanır?",
+     "basliklar": [
+      "İşçinin durumu",
+      "Ne zamandan?"
+     ],
+     "satirlar": [
+      [
+       "İmza tarihinde üye",
+       "Yürürlük tarihinden"
+      ],
+      [
+       "İmzadan sonra üye olan",
+       "Üyeliğin işverene bildirildiği tarihten"
+      ],
+      [
+       "Üye değil, dayanışma aidatı ödüyor",
+       "Talep tarihinden"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "35",
+     "f": "2",
+     "alinti": "en az bir ve en çok üç yıl süreli",
+     "anlam": "Süre."
+    },
+    {
+     "m": "41",
+     "f": "1",
+     "alinti": "çalışan işçilerin yarıdan fazlasının, işletmede ise yüzde kırkının",
+     "anlam": "Yetki."
+    },
+    {
+     "m": "39",
+     "f": "4",
+     "alinti": "Bunun için işçi sendikasının onayı aranmaz",
+     "anlam": "Dayanışma aidatı."
+    },
+    {
+     "m": "36",
+     "f": "1",
+     "alinti": "iş sözleşmesinin işçi yararına olan hükümleri geçerlidir",
+     "anlam": "Yararlılık."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tis-sozlesme-k1",
+     "deste": "sure",
+     "on": "Toplu iş sözleşmesi en çok kaç yıl için yapılır?",
+     "arka": "Üç",
+     "m": "35"
+    },
+    {
+     "id": "tis-sozlesme-k2",
+     "deste": "oran",
+     "on": "İşletme için üye oranı kaçtır?",
+     "arka": "Yüzde kırk",
+     "m": "41"
+    },
+    {
+     "id": "tis-sozlesme-k3",
+     "deste": "oran",
+     "on": "İşkolu için aranan üye oranı kaçtır?",
+     "arka": "En az yüzde bir",
+     "m": "41"
+    },
+    {
+     "id": "tis-sozlesme-k4",
+     "deste": "sure",
+     "on": "Yetki itirazı kaç günde yapılır?",
+     "arka": "Altı iş günü",
+     "m": "43"
+    },
+    {
+     "id": "tis-sozlesme-k5",
+     "deste": "makam",
+     "on": "Teşmil kararını kim verir?",
+     "arka": "Cumhurbaşkanı",
+     "m": "40"
+    },
+    {
+     "id": "tis-sozlesme-k6",
+     "deste": "kavram",
+     "on": "Üye olmayan işçi nasıl yararlanır?",
+     "arka": "Dayanışma aidatı ödeyerek",
+     "m": "39"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "İşçi toplu sözleşmeden yararlanır mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Taraf sendikanın üyesi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "u"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Dayanışma aidatı ödemeyi istedi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "u": {
+      "sonuc": "Üye olarak yararlanır.",
+      "m": "39"
+     },
+     "d": {
+      "sonuc": "Talep tarihinden başlayarak yararlanır.",
+      "m": "39"
+     },
+     "y": {
+      "sonuc": "Yararlanamaz.",
+      "m": "39"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 işkolu, 40 işletme, 50’den fazla işyeri."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Üyelik aidatı üyeye, dayanışma aidatı üye olmayana."
+    }
+   ],
+   "tuzak": [
+    "İşletmede yarıdan fazla üye aranmaz; yüzde kırk yeter.",
+    "Taraflar imzadan sonra anlaşsa bile sözleşmenin süresini uzatamaz."
+   ]
+  },
+  {
+   "id": "gorusme",
+   "ad": "Toplu görüşme ve uyuşmazlık",
+   "dk": 20,
+   "maddeler": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "56"
+   ],
+   "amac": "Çağrıdan imzaya kadar geçen adımları ve anlaşma olmazsa izlenecek yolu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Çağrı",
+     "m": [
+      "46",
+      "47"
+     ],
+     "p": [
+      "Yetki belgesi alındıktan sonra on beş gün içinde karşı taraf görüşmeye çağrılır. Çağrıyı yapan taraf tekliflerinin tamamını bu sürede verir.",
+      "Taraflar toplantının yerini ve gününü altı iş günü içinde birlikte belirler. Anlaşamazlarsa görevli makam belirler."
+     ],
+     "ornek": "Yetki belgesi 1 Mart’ta alınmışsa çağrı en geç 16 Mart’ta yapılır."
+    },
+    {
+     "b": "Görüşme ve imza",
+     "m": [
+      "47",
+      "48"
+     ],
+     "p": [
+      "Görüşme, ilk toplantıdan başlayarak altmış gün sürebilir. Anlaşma olursa sözleşme dört nüsha düzenlenir ve imzalanır.",
+      "Çağrıyı yapan taraf iki nüshayı altı iş günü içinde görevli makama verir. Bunlardan biri Bakanlığa gider."
+     ],
+     "dikkat": "İşveren imzalanan sözleşmeyi işçilerin görebileceği yere asmak zorundadır."
+    },
+    {
+     "b": "Arabulucu",
+     "m": [
+      "49",
+      "50"
+     ],
+     "p": [
+      "Taraflardan biri toplantıya gelmezse ya da süre anlaşmasız dolarsa uyuşmazlık altı iş günü içinde bildirilir. Bildirilmezse sendikanın yetkisi düşer.",
+      "Arabulucu on beş gün çalışır. Anlaşma sağlayamazsa üç iş günü içinde tutanak düzenler ve önerilerini ekler."
+     ]
+    },
+    {
+     "b": "Hakem",
+     "m": [
+      "51",
+      "52",
+      "54"
+     ],
+     "p": [
+      "Grevin yasak olduğu işlerde uyuşmazlık Yüksek Hakem Kuruluna götürülür. Başvuru altı iş günü içinde yapılır. Kurulun kararı kesindir ve toplu sözleşme yerine geçer.",
+      "Taraflar isterlerse her aşamada özel hakeme de gidebilir. Özel hakem olarak Yüksek Hakem Kurulunu seçmeleri de mümkündür."
+     ]
+    }
+   ],
+   "temel": [
+    "Yetki belgesini alan taraf öbürünü görüşmeye çağırır.",
+    "Anlaşma olursa sözleşme imzalanır.",
+    "Anlaşma olmazsa arabulucu görevlendirilir."
+   ],
+   "sinav": [
+    "Çağrı, yetki belgesinden sonra on beş gün içinde yapılır (m.46).",
+    "Süresinde çağrı yapılmazsa yetki belgesi hükümsüz kalır (m.46).",
+    "Toplu görüşme süresi ilk toplantıdan başlayarak altmış gündür (m.47).",
+    "Uyuşmazlık altı iş günü içinde bildirilir (m.49).",
+    "Arabuluculuk on beş gün sürer, en çok altı iş günü uzar (m.50).",
+    "Yüksek Hakem Kurulu kararı kesindir ve toplu iş sözleşmesi hükmündedir (m.51).",
+    "Sözleşme dört nüsha düzenlenir (m.48)."
+   ],
+   "analiz": [
+    {
+     "m": "52",
+     "p": "Taraflar anlaşırsa uyuşmazlığın her aşamasında özel hakeme gidebilir. O zaman grev, lokavt ve arabuluculuk hükümleri uygulanmaz."
+    },
+    {
+     "m": "47",
+     "p": "İşçi sendikası otuz gün içinde yapılacak ilk toplantıya gelmezse yetkisi düşer."
+    },
+    {
+     "m": "53",
+     "p": "Sözleşmenin yorumunda uyuşmazlık çıkarsa taraflar mahkemede yorum davası açabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Görüşme süreleri",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Görüşmeye çağrı",
+       "15 gün"
+      ],
+      [
+       "Yer ve günün belirlenmesi",
+       "6 iş günü"
+      ],
+      [
+       "Toplu görüşme",
+       "60 gün"
+      ],
+      [
+       "Uyuşmazlığın bildirilmesi",
+       "6 iş günü"
+      ],
+      [
+       "Arabuluculuk",
+       "15 gün + en çok 6 iş günü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "46",
+     "f": "1",
+     "alinti": "yetki belgesinin alındığı tarihten itibaren on beş gün içinde",
+     "anlam": "Çağrı."
+    },
+    {
+     "m": "47",
+     "f": "3",
+     "alinti": "ilk toplantı tarihinden itibaren altmış gündür",
+     "anlam": "Görüşme."
+    },
+    {
+     "m": "50",
+     "f": "3",
+     "alinti": "bildirimden itibaren on beş gün sürer",
+     "anlam": "Arabuluculuk."
+    },
+    {
+     "m": "51",
+     "f": "2",
+     "alinti": "Yüksek Hakem Kurulu kararları kesindir",
+     "anlam": "Kesinlik."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tis-gorusme-k1",
+     "deste": "sure",
+     "on": "Çağrı kaç gün içinde yapılır?",
+     "arka": "On beş",
+     "m": "46"
+    },
+    {
+     "id": "tis-gorusme-k2",
+     "deste": "sure",
+     "on": "Toplu görüşme kaç gün sürer?",
+     "arka": "Altmış",
+     "m": "47"
+    },
+    {
+     "id": "tis-gorusme-k3",
+     "deste": "sure",
+     "on": "Arabulucunun görevi kaç gündür?",
+     "arka": "On beş",
+     "m": "50"
+    },
+    {
+     "id": "tis-gorusme-k4",
+     "deste": "kavram",
+     "on": "Yüksek Hakem Kurulu kararına itiraz edilir mi?",
+     "arka": "Hayır, kesindir",
+     "m": "51"
+    },
+    {
+     "id": "tis-gorusme-k5",
+     "deste": "sayi",
+     "on": "Sözleşme kaç nüsha düzenlenir?",
+     "arka": "Dört",
+     "m": "48"
+    },
+    {
+     "id": "tis-gorusme-k6",
+     "deste": "sure",
+     "on": "Uyuşmazlık kaç günde bildirilir?",
+     "arka": "Altı iş günü",
+     "m": "49"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yetkiden imzaya",
+    "adimlar": [
+     {
+      "ad": "Yetki belgesi",
+      "ayrinti": "Bakanlık verir."
+     },
+     {
+      "ad": "Çağrı",
+      "sure": "15 gün",
+      "ayrinti": "Karşı taraf görüşmeye çağrılır."
+     },
+     {
+      "ad": "Toplu görüşme",
+      "sure": "60 gün",
+      "ayrinti": "Anlaşma olursa imzalanır."
+     },
+     {
+      "ad": "Arabuluculuk",
+      "sure": "15 gün",
+      "ayrinti": "Anlaşma yoksa devreye girer."
+     },
+     {
+      "ad": "Tutanak",
+      "sure": "3 iş günü",
+      "ayrinti": "Arabulucu uyuşmazlığı belirler."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 çağrı, 60 görüşme, 15 arabulucu."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Arabulucu önerir, hakem karar verir."
+    }
+   ],
+   "tuzak": [
+    "Arabulucunun önerisi tarafları bağlamaz; hakem kararı bağlar.",
+    "Görüşme süresi çağrıdan değil, ilk toplantıdan başlar."
+   ]
+  },
+  {
+   "id": "grev",
+   "ad": "Grev ve lokavt",
+   "dk": 25,
+   "maddeler": [
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "70",
+    "73",
+    "75"
+   ],
+   "amac": "Kanuni grev ve lokavtın şartlarını, yasakları ve iş sözleşmesine etkisini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Hangi grev kanunidir?",
+     "m": [
+      "58",
+      "59",
+      "60"
+     ],
+     "p": [
+      "Grev, toplu sözleşme görüşmesinde uyuşmazlık çıkınca, çalışma şartlarını korumak ya da geliştirmek için yapılırsa kanunidir. Şartları tamamlanmadan yapılan grev kanun dışıdır.",
+      "Lokavt grevden önce gelemez. Sendika grev kararı alınca işveren de altmış gün içinde lokavt kararı alabilir."
+     ],
+     "dikkat": "Bildirilen tarihte başlamayan grev hakkı düşer."
+    },
+    {
+     "b": "Grev oylaması",
+     "m": [
+      "61"
+     ],
+     "p": [
+      "Grev kararı ilan edildiğinde işyerinde çalışanların en az dörtte biri altı iş günü içinde oylama isteyebilir.",
+      "Oylamaya katılanların salt çoğunluğu “grev yapılmasın” derse karar uygulanamaz."
+     ],
+     "ornek": "120 işçinin çalıştığı yerde oylama için en az 30 işçinin yazılı başvurusu gerekir."
+    },
+    {
+     "b": "Yasak ve erteleme",
+     "m": [
+      "62",
+      "63"
+     ],
+     "p": [
+      "Can ve mal kurtarma, cenaze, şehir suyu, elektrik, itfaiye ve hastane işlerinde grev ve lokavt yapılamaz.",
+      "Genel sağlığı ya da millî güvenliği bozucu nitelikteki kanuni grevi Cumhurbaşkanı altmış gün erteleyebilir. Bu sürede anlaşma olmazsa uyuşmazlık, altı iş günü içinde başvurulursa Yüksek Hakem Kurulunda çözülür."
+     ]
+    },
+    {
+     "b": "İş sözleşmesine etkisi",
+     "m": [
+      "64",
+      "65",
+      "67",
+      "68"
+     ],
+     "p": [
+      "Grev boyunca iş sözleşmesi askıdadır. İşveren bu döneme ait ücreti ödeyemez; süre kıdem hesabına da girmez. Grevden önce işleyen ücret ise ödenir.",
+      "İşveren grevdeki işçinin yerine başkasını alamaz. Durması teknik olarak mümkün olmayan işlerde yeteri kadar işçi çalışmayı sürdürür."
+     ],
+     "dikkat": "Tam süreli işçi grev sırasında başka işverenin yanında çalışamaz."
+    }
+   ],
+   "temel": [
+    "Grev, işçilerin birlikte işi bırakmasıdır.",
+    "Lokavt, işverenin işçileri topluca işten uzaklaştırmasıdır.",
+    "İkisi de yalnız toplu sözleşme uyuşmazlığında ve Kanundaki şartlarla yapılır."
+   ],
+   "sinav": [
+    "Grev kararı, uyuşmazlık tutanağının tebliğinden sonra altmış gün içinde alınır (m.60).",
+    "Uygulama tarihi altı iş günü önceden bildirilir (m.60).",
+    "İşçilerin dörtte biri isterse grev oylaması yapılır (m.61).",
+    "Cumhurbaşkanı grevi altmış gün erteleyebilir (m.63).",
+    "Hastanelerde ve can kurtarma işlerinde grev yasaktır (m.62).",
+    "Grev süresince iş sözleşmesi askıda kalır, ücret ödenmez (m.67).",
+    "İşveren grevdeki işçilerin yerine işçi alamaz (m.68)."
+   ],
+   "analiz": [
+    {
+     "m": "59",
+     "p": "Kanuni lokavt için önce işçi sendikasının grev kararı almış olması gerekir."
+    },
+    {
+     "m": "64",
+     "p": "İşçi greve katılıp katılmamakta serbesttir. Katılmayan çalışmak isterse engellenemez; işveren onu çalıştırmayabilir."
+    },
+    {
+     "m": "66",
+     "p": "Kanuni greve katılmak iş sözleşmesinin feshi için neden sayılmaz."
+    },
+    {
+     "m": "70",
+     "p": "Kanun dışı greve katılan işçinin sözleşmesi haklı nedenle feshedilebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kanuni ve kanun dışı grev",
+     "basliklar": [
+      "Soru",
+      "Kanuni grev",
+      "Kanun dışı grev"
+     ],
+     "satirlar": [
+      [
+       "Fesih",
+       "Katıldığı için fesih yapılamaz",
+       "Haklı nedenle fesih yapılabilir"
+      ],
+      [
+       "Zarar",
+       "Sendika yalnız kusurundan sorumlu",
+       "Greve karar veren kuruluş, yoksa katılan işçiler öder"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Grev kararı",
+       "60 gün"
+      ],
+      [
+       "Önceden bildirim",
+       "6 iş günü"
+      ],
+      [
+       "Oylama isteği",
+       "6 iş günü"
+      ],
+      [
+       "Erteleme",
+       "60 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "60",
+     "f": "1",
+     "alinti": "tebliği tarihinden itibaren altmış gün içinde alınabilir",
+     "anlam": "Karar."
+    },
+    {
+     "m": "67",
+     "f": "1",
+     "alinti": "grev ve lokavt süresince askıda kalır",
+     "anlam": "Askı."
+    },
+    {
+     "m": "64",
+     "f": "1",
+     "alinti": "İşçiler greve katılıp katılmamakta serbesttir",
+     "anlam": "Serbestlik."
+    },
+    {
+     "m": "68",
+     "f": "1",
+     "alinti": "sürekli ya da geçici olarak başka işçi alamaz",
+     "anlam": "Yasak."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tis-grev-k1",
+     "deste": "sure",
+     "on": "Grev kararı kaç gün içinde alınır?",
+     "arka": "Altmış",
+     "m": "60"
+    },
+    {
+     "id": "tis-grev-k2",
+     "deste": "sure",
+     "on": "Uygulama tarihi kaç gün önce bildirilir?",
+     "arka": "Altı iş günü",
+     "m": "60"
+    },
+    {
+     "id": "tis-grev-k3",
+     "deste": "oran",
+     "on": "Grev oylamasını işçilerin ne kadarı ister?",
+     "arka": "En az dörtte biri",
+     "m": "61"
+    },
+    {
+     "id": "tis-grev-k4",
+     "deste": "sure",
+     "on": "Grev kaç gün ertelenebilir?",
+     "arka": "Altmış",
+     "m": "63"
+    },
+    {
+     "id": "tis-grev-k5",
+     "deste": "makam",
+     "on": "Grevi kim erteleyebilir?",
+     "arka": "Cumhurbaşkanı",
+     "m": "63"
+    },
+    {
+     "id": "tis-grev-k6",
+     "deste": "kavram",
+     "on": "Grevde iş sözleşmesi ne olur?",
+     "arka": "Askıda kalır",
+     "m": "67"
+    },
+    {
+     "id": "tis-grev-k7",
+     "deste": "sayi",
+     "on": "Her giriş yerine en çok kaç grev gözcüsü konur?",
+     "arka": "Dört",
+     "m": "73"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kanuni greve giden yol",
+    "adimlar": [
+     {
+      "ad": "Uyuşmazlık tutanağı",
+      "ayrinti": "Taraflara tebliğ edilir."
+     },
+     {
+      "ad": "Grev kararı",
+      "sure": "60 gün",
+      "ayrinti": "İşyerinde hemen ilan edilir."
+     },
+     {
+      "ad": "Oylama",
+      "sure": "6 iş günü",
+      "ayrinti": "İşçilerin dörtte biri isterse."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "6 iş günü önce",
+      "ayrinti": "Noter aracılığıyla."
+     },
+     {
+      "ad": "Uygulama",
+      "ayrinti": "Bildirilen günde başlamazsa hak düşer."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Grev işçiden, lokavt işverenden."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "60 gün karar, 6 iş günü bildirim, 60 gün erteleme."
+    }
+   ],
+   "tuzak": [
+    "Grev süresinde sözleşme sona ermez, yalnız askıya alınır.",
+    "Askıda geçen süre kıdem tazminatı hesabına katılmaz."
+   ]
+  }
+ ]
+}

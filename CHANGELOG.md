@@ -1,5 +1,16 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye Türk Ticaret Kanunu, gümrük tebliği ve ihracat dersleri
+
+- On yeni ders: Türk Ticaret Kanunu, TİM ve İhracatçı Birlikleri, Seferberlik ve Savaş Hâli, Sözleşmeli Bilişim Personeli, Döner Sermaye Muhasebesi, Boru Hattı ve Elektrik Teliyle Gelen Eşya (Seri 15), Akaryakıt Karıştırma, Tarife Bilgisi (Seri 11), Ozon İhracat Tebliği (2023/4), Zati Demirbaş Tabanca.
+- 19 konu, 109 soru. Akademi’de artık 167 ders, 2426 soru var.
+
+## 24.12.2026: Akademi’ye Sayıştay, iş hukuku, basın ve trafik dersleri
+
+- Yedi yeni ders: Sayıştay Kanunu, İş Kanunu, Toplu İş Sözleşmesi ve Grev (6356), Basın Kanunu, Karayolları Trafik Kanunu, Trafik İşaretleri, Akreditasyon Yönetmeliği.
+- 15 konu, 85 soru. Akademi’de artık 157 ders, 2317 soru var.
+- Her yıl değişen para cezası tutarları derslere yazılmadı.
+
 ## 24.12.2026: Menşe bölümü
 
 - Muayene başlığına Menşe eklendi (`mense/`): hangi belge lazım, belge süresi, menşe belgeleri, kümülasyon, menşe hesabı, anlaşmalar, ithalatta kontrol, ihracat, bilgi bankası, örnek olaylar ve mevzuat.
@@ -18,6 +29,13 @@
 - Muayene başlığına “Hızlı kargo” eklendi (`kargo/`): gelen ve giden gönderide izlenecek yol, adım adım ithalat ve ihracat anlatımı, yasak ve şartlı eşya, muayene adımları, vergi hesabı, cezalar, 66 soruluk bilgi bankası, 29 örnek olay, 16 kısa test sorusu ve mevzuat.
 - Şubat 2026’da kalkan 30 Avro kolaylığı, 600 kg ve 30.000 Avro’luk ihracat sınırı ve 2026/4 sayılı Genelgeye kadarki değişiklikler işlendi. Kaynaklar arasındaki farklar ayrıca yazıldı.
 - Madde numarasına dokununca Tebliğin, Kararın, Kanunun ve Yönetmeliğin resmî metni yerinde açılır.
+
+## 24.12.2026: Gümrük kıymeti bölümü
+
+- Muayene başlığına Gümrük Kıymeti (`kiymet/`) eklendi: 28 ders, 42 soruluk bilgi bankası, 14 örnek olay ve 12 soruluk test.
+- Faturadan gümrük kıymetine hesap: teslim şekline göre eklenecek giderleri sorar, eksik gideri sıfır saymaz, sonucu Vergi Masası’na aktarır.
+- Yöntem seçimi, kıymet şüphesinde izlenecek adımlar, navlun bölme, amortisman, indirgeme, ceza, tamamlayıcı beyan günü ve ihracat aralığı hesapları var.
+- Madde numarasına dokununca resmî metin açılır. Gümrük Kanunu, Gümrük Yönetmeliği ve Gümrük Genel Tebliği (Gümrük Kıymeti) (Seri No: 2) maddeleri `data/mevzuat-metin.js` dosyasına eklendi; Kanun’un 180. maddesinin sonuna karışan bölüm başlığı çıkarıldı.
 
 ## 24.12.2026: Mevzuat günlük güncellemesi
 

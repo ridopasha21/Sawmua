@@ -253,7 +253,8 @@
        "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Serbest Dolaşıma Giriş)(Seri No: 15 )/ Boru Hatları veya Elektrik Telleri ile Taşınan Eşya"
+       "ad": "Gümrük Genel Tebliği (Serbest Dolaşıma Giriş)(Seri No: 15 )/ Boru Hatları veya Elektrik Telleri ile Taşınan Eşya",
+       "ders": "boruhatti"
       },
       {
        "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
@@ -639,7 +640,8 @@
        "ders": "nakit"
       },
       {
-       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik"
+       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik",
+       "ders": "zatitabanca"
       },
       {
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun",
@@ -1220,7 +1222,8 @@
        "ders": "nakit"
       },
       {
-       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik"
+       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik",
+       "ders": "zatitabanca"
       },
       {
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun",
@@ -1352,7 +1355,8 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞUBE MÜDÜRÜ; İç Ticaret Genel Müdürlüğü; Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğü; Esnaf, Sanatkarlar ve Kooperatifçilik Genel Müdürlüğü; 2-TİCARET İL MÜDÜRLÜKLERİ / ŞUBE MÜDÜRÜ",
      "konular": [
       {
-       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)"
+       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)",
+       "ders": "ttk"
       },
       {
        "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun",
@@ -1486,7 +1490,8 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞEF; İç Ticaret Genel Müdürlüğü; Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğü; Esnaf, Sanatkarlar ve Kooperatifçilik Genel Müdürlüğü; 2-TİCARET İL MÜDÜRLÜKLERİ / ŞEF",
      "konular": [
       {
-       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)"
+       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)",
+       "ders": "ttk"
       },
       {
        "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun",
@@ -1700,14 +1705,16 @@
        "ad": "Yeşil Mutabakat Eylem Planı hakkında 2021/15 sayılı Cumhurbaşkanlığı Genelgesi"
       },
       {
-       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)"
+       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)",
+       "ders": "ozonihr"
       },
       {
        "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun",
        "ders": "5910"
       },
       {
-       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik"
+       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik",
+       "ders": "timyon"
       },
       {
        "ad": "İhracat Rejimi Kararı"
@@ -1910,14 +1917,16 @@
        "ad": "Yeşil Mutabakat Eylem Planı hakkında 2021/15 sayılı Cumhurbaşkanlığı Genelgesi"
       },
       {
-       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)"
+       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)",
+       "ders": "ozonihr"
       },
       {
        "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun",
        "ders": "5910"
       },
       {
-       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik"
+       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik",
+       "ders": "timyon"
       },
       {
        "ad": "İhracat Rejimi Kararı"
@@ -2631,7 +2640,8 @@
        "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu"
       },
       {
-       "ad": "6102 sayılı Türk Ticaret Kanunu"
+       "ad": "6102 sayılı Türk Ticaret Kanunu",
+       "ders": "ttk"
       },
       {
        "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun",
@@ -2681,7 +2691,8 @@
        "ders": "33899"
       },
       {
-       "ad": "Kamu Kurum ve Kuruluşlarının Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller Hakkında Yönetmelik"
+       "ad": "Kamu Kurum ve Kuruluşlarının Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller Hakkında Yönetmelik",
+       "ders": "bilisimpers"
       },
       {
        "ad": "Merkezî Yönetim Harcama Belgeleri Yönetmeliği",
@@ -2726,7 +2737,8 @@
        "ders": "4735"
       },
       {
-       "ad": "4857 sayılı İş Kanunu"
+       "ad": "4857 sayılı İş Kanunu",
+       "ders": "iskanunu"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu / Tasfiye Edilecek Eşyaya İlişkin İşlemler",
@@ -2777,7 +2789,8 @@
        "ders": "donersermaye"
       },
       {
-       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)"
+       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)",
+       "ders": "tis"
       }
      ]
     },
@@ -2795,7 +2808,8 @@
        "ders": "4735"
       },
       {
-       "ad": "4857 sayılı İş Kanunu"
+       "ad": "4857 sayılı İş Kanunu",
+       "ders": "iskanunu"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu / Tasfiye Edilecek Eşyaya İlişkin İşlemler",
@@ -2846,7 +2860,8 @@
        "ders": "donersermaye"
       },
       {
-       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)"
+       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)",
+       "ders": "tis"
       }
      ]
     },
@@ -2938,7 +2953,8 @@
        "ad": "Ticaret Bakanlığı Elektronik Belge Yönetim Sistemi Uygulama Yönergesi"
       },
       {
-       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)"
+       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)",
+       "ders": "ttk"
       },
       {
        "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
@@ -3042,7 +3058,8 @@
        "ad": "Ticaret Bakanlığı Elektronik Belge Yönetim Sistemi Uygulama Yönergesi"
       },
       {
-       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)"
+       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)",
+       "ders": "ttk"
       },
       {
        "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
@@ -3075,7 +3092,8 @@
        "ders": "5018"
       },
       {
-       "ad": "6085 Sayılı Sayıştay Kanunu"
+       "ad": "6085 Sayılı Sayıştay Kanunu",
+       "ders": "sayistay"
       },
       {
        "ad": "4735 Sayılı Kamu İhale Sözleşmeleri Kanunu",
@@ -3158,7 +3176,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği"
+       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği",
+       "ders": "donermuh"
       },
       {
        "ad": "Muhasebe Yetkilisi Mutemetlerinin Görevlendirilmeleri, Yetkileri, Denetimi ve Çalışma Usul ve Esasları Hakkında Yönetmelik",
@@ -3223,7 +3242,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği"
+       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği",
+       "ders": "donermuh"
       },
       {
        "ad": "Muhasebe Yetkilisi Mutemetlerinin Görevlendirilmeleri, Yetkileri, Denetimi ve Çalışma Usul ve Esasları Hakkında Yönetmelik",
@@ -3293,7 +3313,8 @@
        "ad": "Sınıflandırma AVİ`leri; Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme uyarınca uygulanması gereken ekli Sınıflandırma Görüşleri (8971 s.CK)"
       },
       {
-       "ad": "G.G.T.(Tarife) Seri No 11; Tarife Bilgisi Başvurusu (BTB verilemeyen hallerde tarife bilgisinin verilmesi)"
+       "ad": "G.G.T.(Tarife) Seri No 11; Tarife Bilgisi Başvurusu (BTB verilemeyen hallerde tarife bilgisinin verilmesi)",
+       "ders": "tarifebilgi"
       },
       {
        "ad": "G.G.T.(Tarife) Seri No 14; Bağlayıcı Tarife Bilgisi (BTB) verilmesine ilişkin Tebliğ",
@@ -3329,13 +3350,15 @@
        "ders": "dahildeisleme"
       },
       {
-       "ad": "Antrepolarda Akaryakıt Karıştırma İşlemleri - Seri No 1 (Deniz yoluyla gelen serbest dolaşımda olmayan farklı gümrük tarife istatistik pozisyonu (GTİP) ve vergi oranına tabi akaryakıt ürünlerinin transit akaryakıtların depolandığı antrepolarda birbirleriyle karıştırılarak yurt dışına transit edilmesi)"
+       "ad": "Antrepolarda Akaryakıt Karıştırma İşlemleri - Seri No 1 (Deniz yoluyla gelen serbest dolaşımda olmayan farklı gümrük tarife istatistik pozisyonu (GTİP) ve vergi oranına tabi akaryakıt ürünlerinin transit akaryakıtların depolandığı antrepolarda birbirleriyle karıştırılarak yurt dışına transit edilmesi)",
+       "ders": "akarkar"
       },
       {
        "ad": "Sayaç İşlemleri Tebliği (Seri No 1) (Akaryakıt olarak tanımlanan dökme eşyanın gümrük işlemlerinde sayaç sisteminden geçen ürün miktarının yerinden ve uzaktan izlenebilmesi usul ve esasları)"
       },
       {
-       "ad": "Uygunluk Değerlendirme Kuruluşlarının Akreditasyonu Hakkında Yönetmelik"
+       "ad": "Uygunluk Değerlendirme Kuruluşlarının Akreditasyonu Hakkında Yönetmelik",
+       "ders": "akreditasyon"
       },
       {
        "ad": "4734 sayılı Kamu İhale Kanunu/İkinci Kısım-İhale Süreci",
@@ -3377,7 +3400,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği"
+       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği",
+       "ders": "donermuh"
       },
       {
        "ad": "Muhasebe Yetkilisi Mutemetlerinin Görevlendirilmeleri, Yetkileri, Denetimi ve Çalışma Usul ve Esasları Hakkında Yönetmelik",
@@ -3430,7 +3454,8 @@
        "ders": "cimer"
       },
       {
-       "ad": "5187 sayılı Basın Kanunu"
+       "ad": "5187 sayılı Basın Kanunu",
+       "ders": "basin"
       },
       {
        "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması ve Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanun ve İlgili Yönetmelik",
@@ -3548,7 +3573,8 @@
        "ders": "657"
       },
       {
-       "ad": "2918 sayılı Karayolları Trafik Kanunu"
+       "ad": "2918 sayılı Karayolları Trafik Kanunu",
+       "ders": "trafik"
       },
       {
        "ad": "237 sayılı Taşıt Kanunu"
@@ -3569,7 +3595,8 @@
        "ad": "Karayolları Trafik Yönetmeliği"
       },
       {
-       "ad": "Trafik İşaretleri Hakkında Yönetmelik"
+       "ad": "Trafik İşaretleri Hakkında Yönetmelik",
+       "ders": "trafikisaret"
       },
       {
        "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
@@ -3607,7 +3634,8 @@
        "ders": "seferberlik"
       },
       {
-       "ad": "Seferberlik ve Savaş Hali Yönetmeliği"
+       "ad": "Seferberlik ve Savaş Hali Yönetmeliği",
+       "ders": "seferyon"
       },
       {
        "ad": "7126 sayılı Sivil Savunma Kanunu"

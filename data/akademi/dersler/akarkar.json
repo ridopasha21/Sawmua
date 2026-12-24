@@ -1,0 +1,241 @@
+{
+ "id": "akarkar",
+ "ad": "Antrepolarda Akaryakıt Karıştırma Tebliği (Seri No: 1)",
+ "kisa": "Akaryakıt Karıştırma",
+ "belge": "9.5.32700",
+ "aciklama": "Transit akaryakıtın antrepoda karıştırılması: izin, antrepo şartları, tahlil, teminat ve çıkış.",
+ "konular": [
+  {
+   "id": "karisim",
+   "ad": "Antrepoda akaryakıt karıştırma",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "amac": "Transit akaryakıtın antrepoda hangi şartlarla karıştırılabildiğini ve karışımın sonunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Ne karıştırılabilir?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Tebliğ, deniz yoluyla gelmiş ve serbest dolaşımda olmayan akaryakıtı kapsar. Ürünlerin GTİP’i ya da vergi oranı aynı olabilir, farklı da olabilir.",
+      "Karıştırma transit akaryakıtın depolandığı antrepoda yapılır ve ürün yurt dışına transit edilir."
+     ],
+     "dikkat": "Serbest dolaşımdaki akaryakıt bu karışıma giremez."
+    },
+    {
+     "b": "İzin",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Her karıştırma için gümrük müdürlüğünden ayrı izin alınır. Karışacak ürünler ile çıkacak ürün için ayrı tanklar ayrılır ve başvuruda bildirilir.",
+      "İhrakiye, yani gemiye ya da uçağa verilen yakıt için karıştırmayı, en az iki yıldır fiilen ihrakiye teslimi yapan lisanslı firma yapabilir."
+     ],
+     "ornek": "Yakıt A firmasının, antrepo B firmasınınsa ikisi de ayrı ayrı izin başvurusu yapar.",
+     "dikkat": "Tank bilgisi bildirilmezse başvuru değerlendirilmez."
+    },
+    {
+     "b": "Antrepo ve işletici",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Antrepo en az 50.000 m³ hacimli ve en az iki yıldır çalışıyor olmalıdır.",
+      "İşleticinin vadesi geçmiş ya da kesinleşmiş gümrük borcu bulunmamalıdır. Son bir yıldaki cezaları da belirli sınırları aşmamalıdır."
+     ],
+     "ornek": "Bir yılda 1.000 beyannamesi olan işleticiye 12 vergi kaybı cezası kesilmişse oran yüzde 1,2’dir. Yüzde 2 aşılmadığı için bu şart sağlanır."
+    },
+    {
+     "b": "İşlemden sonra",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "İşlemin bittiği günü izleyen iş gününün sonuna kadar yeni antrepo beyannamesi tescil edilir. Üründen numune alınır, GTİP tahlille belirlenir.",
+      "Ürün transit rejimiyle çıkar. Taşıma belgesinde her bileşenin miktarı, menşei ve ürünün karışım olduğu yazılır."
+     ],
+     "dikkat": "Kurala uymayan antrepoda bir yıl karıştırma yapılamaz."
+    }
+   ],
+   "temel": [
+    "Deniz yoluyla gelen ve serbest dolaşımda olmayan akaryakıtlar birbiriyle karıştırılabilir.",
+    "Karışım yalnız yurt dışına gönderilmek içindir.",
+    "Her karıştırma için ayrı izin alınır."
+   ],
+   "sinav": [
+    "İzni antreponun bağlı olduğu gümrük müdürlüğü verir (m.3).",
+    "Antreponun depolama hacmi en az 50.000 m³ olmalıdır (m.4).",
+    "Antrepo en az iki yıldır faaliyette olmalıdır (m.4).",
+    "İşlem gümrük memuru nezaretinde yapılır (m.5).",
+    "Yeni antrepo beyannamesi, işlemin bittiği günü izleyen iş günü sonuna kadar tescil edilir (m.5).",
+    "Karışım hiçbir şekilde serbest dolaşıma giremez (m.5).",
+    "Aykırı davranan antrepoya bir yıl izin verilmez (m.5)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Eşyanın sahibi antrepo işleticisi değilse, işletici de kullanıcı da ayrı ayrı başvurur."
+    },
+    {
+     "m": "4",
+     "p": "Taksitlendirilmiş ya da teminata bağlanmış borç, izne engel sayılmaz."
+    },
+    {
+     "m": "5",
+     "p": "Karışımın yeni GTİP’i tahlille saptanır. Teminat bu GTİP ve kıymete göre alınır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Aranan şartlar",
+     "basliklar": [
+      "Konu",
+      "Şart"
+     ],
+     "satirlar": [
+      [
+       "Depolama hacmi",
+       "En az 50.000 m³"
+      ],
+      [
+       "Faaliyet süresi",
+       "En az iki yıl"
+      ],
+      [
+       "Vergi kaybı cezası",
+       "Son bir yılda birden fazlaysa beyannamelerin en çok yüzde 2’si"
+      ],
+      [
+       "Usulsüzlük cezası",
+       "Son bir yılda beşten fazlaysa beyannamelerin en çok yüzde 5’i"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "2",
+     "alinti": "elde edilecek ürünün transit edilmesi kaydıyla",
+     "anlam": "Transit şartı."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "toplam depolama hacmi asgari 50.000 m3",
+     "anlam": "Hacim."
+    },
+    {
+     "m": "5",
+     "f": "7",
+     "alinti": "hiçbir surette serbest dolaşıma girişine izin verilmez",
+     "anlam": "Yasak."
+    },
+    {
+     "m": "5",
+     "f": "8",
+     "alinti": "bir yıl süre ile karıştırma işlemi yapılmasına izin verilmez",
+     "anlam": "Yaptırım."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "akarkar-karisim-k1",
+     "deste": "makam",
+     "on": "Karıştırma iznini kim verir?",
+     "arka": "Antreponun bağlı olduğu gümrük müdürlüğü",
+     "m": "3"
+    },
+    {
+     "id": "akarkar-karisim-k2",
+     "deste": "sayi",
+     "on": "Antreponun en az hacmi nedir?",
+     "arka": "50.000 m³",
+     "m": "4"
+    },
+    {
+     "id": "akarkar-karisim-k3",
+     "deste": "sure",
+     "on": "Antrepo en az kaç yıldır çalışıyor olmalı?",
+     "arka": "İki",
+     "m": "4"
+    },
+    {
+     "id": "akarkar-karisim-k4",
+     "deste": "kavram",
+     "on": "Karışım serbest dolaşıma girebilir mi?",
+     "arka": "Hayır",
+     "m": "5"
+    },
+    {
+     "id": "akarkar-karisim-k5",
+     "deste": "sure",
+     "on": "Aykırılıkta kaç yıl izin verilmez?",
+     "arka": "Bir",
+     "m": "5"
+    },
+    {
+     "id": "akarkar-karisim-k6",
+     "deste": "kavram",
+     "on": "Taşıma belgesine ne yazılır?",
+     "arka": "“Karıştırılmış” ya da “BLENDED”",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Karıştırmanın adımları",
+    "adimlar": [
+     {
+      "ad": "İzin",
+      "ayrinti": "Her işlem için ayrı alınır."
+     },
+     {
+      "ad": "Bilgi",
+      "ayrinti": "Oranlar ve beklenen ürün bildirilir."
+     },
+     {
+      "ad": "Karıştırma",
+      "ayrinti": "Memur nezaretinde yapılır."
+     },
+     {
+      "ad": "Yeni beyanname",
+      "sure": "İzleyen iş günü sonuna kadar",
+      "ayrinti": "Antrepo beyannamesi tescil edilir."
+     },
+     {
+      "ad": "Tahlil ve teminat",
+      "ayrinti": "GTİP saptanır, vergiler teminata bağlanır."
+     },
+     {
+      "ad": "Transit",
+      "ayrinti": "Belgeye “BLENDED” yazılır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "50.000 m³, 2 yıl faaliyet, 1 yıl yasak."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Karışan yakıt yurda giremez, yola çıkar."
+    }
+   ],
+   "tuzak": [
+    "Genel bir izinle birden çok karıştırma yapılamaz.",
+    "Karışım, vergisi ödense bile serbest dolaşıma giremez."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,514 @@
+{
+ "id": "timyon",
+ "ad": "TİM ve İhracatçı Birlikleri Yönetmeliği",
+ "kisa": "TİM Yönetmeliği",
+ "belge": "7.5.13398",
+ "aciklama": "İhracatçı birliklerinin kuruluşu, organları ve gelirleri; TİM genel kurulu, sektörler konseyi ve seçimler.",
+ "konular": [
+  {
+   "id": "birlik",
+   "ad": "İhracatçı birlikleri",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "16",
+    "18",
+    "19",
+    "22",
+    "24",
+    "26",
+    "45",
+    "46"
+   ],
+   "amac": "İhracatçı birliğinin nasıl kurulduğunu, organlarını, genel kurulunu ve gelirlerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kuruluş",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Aynı sektörde çalışan en az yetmiş beş ihracatçı TİM’e başvurur. İhracat tutarları Yönetmelikteki sınırları karşılamalıdır. TİM teklif eder, Bakanlık onaylar.",
+      "Birlik, tebliği Resmî Gazete’de yayımlanınca tüzel kişi olur. Çalışmaya ise organları oluşunca başlar."
+     ]
+    },
+    {
+     "b": "Üyelik",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "İhracat yapacak kişi, sektöründeki en yakın birliğe üye olur. Yalnız bir birliğe üye olması başka malları ihraç etmesine engel değildir.",
+      "Üye dilediğinde yazıyla ayrılır. Ayrılana kadar doğan borcu silinmez."
+     ],
+     "ornek": "Tekstil birliğine üye bir firma, tek seferlik mobilya ihracatı için mobilya birliğine ayrıca üye olmak zorunda değildir."
+    },
+    {
+     "b": "Genel kurul",
+     "m": [
+      "8",
+      "9",
+      "10",
+      "16"
+     ],
+     "p": [
+      "Genel kurul her yıl nisanda toplanır. Çağrı ilanla, internet sitesinde duyuruyla ve elektronik postayla en az yirmi beş gün önce yapılır.",
+      "İlk toplantıda üyelerin yarıdan bir fazlası aranır. Sağlanamazsa sonraki toplantıda bu çoğunluk aranmaz; yine de otuz kişiden az üyeyle toplanılamaz."
+     ],
+     "ornek": "Toplantı 28 Nisan’daysa çağrı en geç 3 Nisan’da yapılmış olmalıdır.",
+     "dikkat": "Seçimli genel kurulda ayrıca listedeki üyelerin en az beşte biri bulunmalıdır."
+    },
+    {
+     "b": "Yönetim ve gelirler",
+     "m": [
+      "19",
+      "22",
+      "46"
+     ],
+     "p": [
+      "Yönetim kurulu ayda en az bir kez, en az yedi kişiyle toplanır. Eşitlikte başkanın oyu belirleyicidir.",
+      "Birliğin başlıca gelirleri giriş aidatı, yıllık aidat ve nispi ödemedir. Nispi ödeme ihracatın FOB bedelinden, en çok binde bir oranında alınır."
+     ],
+     "ornek": "FOB bedeli 100.000 ABD doları olan ihracatta nispi ödeme en çok 100 dolardır."
+    }
+   ],
+   "temel": [
+    "İhracatçı birliği, aynı sektördeki ihracatçıları bir araya getirir.",
+    "Bakanlık onayıyla kurulur.",
+    "İhracat yapacak kişi ilgili birliğe üye olmak zorundadır."
+   ],
+   "sinav": [
+    "Kuruluş için en az yetmiş beş ihracatçı başvurur (m.4).",
+    "Tüzel kişilik, kuruluş tebliğinin Resmî Gazete’de yayımıyla kazanılır (m.4).",
+    "Organlar: genel kurul, yönetim kurulu, denetim kurulu, genel sekreterlik (m.7).",
+    "Olağan genel kurul her yıl nisan ayında toplanır (m.10).",
+    "Çağrı en az yirmi beş gün önce yapılır (m.10).",
+    "Yönetim kurulu bir başkan ve on asil üyeden oluşur, dört yıl için seçilir (m.19).",
+    "Nispi ödeme en çok FOB bedelin binde biridir (m.46)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Bir birliğe üye olan ihracatçı, öbür birliklerin alanındaki malı da üye olmadan ihraç edebilir. Yalnız kendi birliğinin hizmetinden yararlanır."
+    },
+    {
+     "m": "8",
+     "p": "Genel kurula vekille katılınmaz. Tüzel kişi, temsile yetkili gerçek kişiyle katılır."
+    },
+    {
+     "m": "22",
+     "p": "Genel sekreter yönetim kurulu toplantısına katılır, oy kullanmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Birliğin organları",
+     "basliklar": [
+      "Organ",
+      "Oluşumu"
+     ],
+     "satirlar": [
+      [
+       "Genel kurul",
+       "Şartları taşıyan üyeler"
+      ],
+      [
+       "Yönetim kurulu",
+       "Başkan, 10 asil ve 10 yedek üye"
+      ],
+      [
+       "Denetim kurulu",
+       "3 asil ve 3 yedek üye"
+      ],
+      [
+       "Genel sekreterlik",
+       "Genel sekreter, en çok 3 yardımcı ve personel"
+      ]
+     ]
+    },
+    {
+     "ad": "Gelirler",
+     "basliklar": [
+      "Gelir",
+      "Ne zaman alınır?"
+     ],
+     "satirlar": [
+      [
+       "Giriş aidatı",
+       "Üyeliğe girerken"
+      ],
+      [
+       "Yıllık aidat",
+       "Mal ihracatında yılın ilk ihracatıyla ya da ilk hizmet başvurusunda"
+      ],
+      [
+       "Nispi ödeme",
+       "İhracat işlemi yapılırken"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "4",
+     "alinti": "tebliğin Resmî Gazete’de yayımlandığı tarihte tüzel kişilik kazanır",
+     "anlam": "Tüzel kişilik."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "her yıl Nisan ayı içinde toplanır",
+     "anlam": "Genel kurul."
+    },
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "vekaleten iştirak edilemez",
+     "anlam": "Vekâlet yok."
+    },
+    {
+     "m": "22",
+     "f": "1",
+     "alinti": "oy hakkı yoktur",
+     "anlam": "Genel sekreter."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "timyon-birlik-k1",
+     "deste": "sayi",
+     "on": "Birlik kurmak için en az kaç ihracatçı gerekir?",
+     "arka": "Yetmiş beş",
+     "m": "4"
+    },
+    {
+     "id": "timyon-birlik-k2",
+     "deste": "sure",
+     "on": "Olağan genel kurul hangi ay toplanır?",
+     "arka": "Nisan",
+     "m": "10"
+    },
+    {
+     "id": "timyon-birlik-k3",
+     "deste": "sure",
+     "on": "Genel kurul çağrısı kaç gün önce yapılır?",
+     "arka": "En az yirmi beş",
+     "m": "10"
+    },
+    {
+     "id": "timyon-birlik-k4",
+     "deste": "sure",
+     "on": "Yönetim kurulu kaç yıl için seçilir?",
+     "arka": "Dört",
+     "m": "19"
+    },
+    {
+     "id": "timyon-birlik-k5",
+     "deste": "oran",
+     "on": "Nispi ödemenin üst sınırı nedir?",
+     "arka": "FOB bedelin binde biri",
+     "m": "46"
+    },
+    {
+     "id": "timyon-birlik-k6",
+     "deste": "makam",
+     "on": "Birliğin kuruluşunu kim onaylar?",
+     "arka": "Bakanlık",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Birlik nasıl kurulur?",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "ayrinti": "En az 75 ihracatçı TİM’e başvurur."
+     },
+     {
+      "ad": "Teklif",
+      "ayrinti": "TİM Bakanlığa teklif eder."
+     },
+     {
+      "ad": "Onay",
+      "ayrinti": "Bakanlık onaylar."
+     },
+     {
+      "ad": "Yayım",
+      "ayrinti": "Tebliğ yayımlanınca tüzel kişilik doğar."
+     },
+     {
+      "ad": "Faaliyet",
+      "ayrinti": "Organlar oluşunca başlar."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "75 kurucu, 25 gün çağrı, 4 yıl görev."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Birlik nisanda, TİM haziranda toplanır."
+    }
+   ],
+   "tuzak": [
+    "Tüzel kişilik onayla değil, tebliğin yayımıyla kazanılır.",
+    "Genel sekreter toplantıda bulunur ama oyu yoktur."
+   ]
+  },
+  {
+   "id": "tim",
+   "ad": "Türkiye İhracatçılar Meclisi",
+   "dk": 20,
+   "maddeler": [
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "36",
+    "37",
+    "39",
+    "42",
+    "43",
+    "44",
+    "45",
+    "47"
+   ],
+   "amac": "TİM’in organlarını, genel kurulunu, sektörler konseyini ve başkan seçimini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Organlar",
+     "m": [
+      "30",
+      "31"
+     ],
+     "p": [
+      "TİM’in genel kurulu, yönetim kurulu, denetim kurulu ve genel sekreterliği vardır. Genel kurula birlik başkanları ve birliklerin seçtiği delegeler katılır.",
+      "Delege sayısı birliğin ihracattaki payına göre belirlenir. Çok ihracat yapan birlik daha çok delege gönderir."
+     ]
+    },
+    {
+     "b": "Genel kurul",
+     "m": [
+      "31",
+      "32",
+      "36",
+      "37"
+     ],
+     "p": [
+      "Birliklerin genel kurulları nisanda biter, TİM genel kurulu haziranda toplanır. Çağrı en az yirmi gün önce yapılır.",
+      "Toplantı Bakanlık temsilcisi gelmeden açılamaz. Kararlar oy çokluğuyla alınır ve bütün birlikleri bağlar."
+     ],
+     "dikkat": "Kararlar en geç yedi gün içinde Bakanlığa ve birliklere bildirilir."
+    },
+    {
+     "b": "Sektörler konseyi ve yönetim",
+     "m": [
+      "28",
+      "29",
+      "39"
+     ],
+     "p": [
+      "Her sektör, sektörler konseyine dört yıl için bir asil ve bir yedek üye seçer. Konsey en az üç ayda bir toplanır.",
+      "Yönetim kurulunun on beş üyesi konseyin asil üyeleri arasından gelir. Kurul ayda en az bir kez, en az dokuz kişiyle toplanır."
+     ]
+    },
+    {
+     "b": "Başkan ve seçimler",
+     "m": [
+      "42",
+      "45"
+     ],
+     "p": [
+      "TİM başkanı, konseyin asil üyeleri arasından genel kurulun gizli oyuyla dört yıl için seçilir. Oylar eşitse kura çekilir.",
+      "Seçimler hâkim gözetiminde, gizli oy ve açık sayımla yapılır."
+     ],
+     "ornek": "Bir birlik başkanı TİM başkanı seçilirse birliğindeki başkanlığı sona erer; birlik on beş gün içinde yeni başkanını seçer."
+    }
+   ],
+   "temel": [
+    "TİM, ihracatçı birliklerinin üst kuruluşudur.",
+    "Birlikler TİM genel kurulunda delegeyle temsil edilir.",
+    "TİM başkanı dört yıl için gizli oyla seçilir."
+   ],
+   "sinav": [
+    "TİM’in organları birliğinkilerle aynı adları taşır (m.30).",
+    "Genel kurul haziran ayında toplanır (m.31).",
+    "Çağrı en az yirmi gün önce yapılır (m.32).",
+    "Bakanlık temsilcisi gelmeden genel kurul açılamaz (m.36).",
+    "Yönetim kurulu TİM başkanı ile on beş üyeden oluşur (m.39).",
+    "Kurul ayda en az bir kez, en az dokuz kişiyle toplanır (m.39).",
+    "Sektörler konseyi en az üç ayda bir toplanır (m.29).",
+    "Seçimler gizli oy ve açık tasnifle, yargı gözetiminde yapılır (m.45)."
+   ],
+   "analiz": [
+    {
+     "m": "31",
+     "p": "Birliklerin yönetim kurulu başkanları TİM genel kurulunun kendiliğinden üyesidir."
+    },
+    {
+     "m": "42",
+     "p": "TİM başkanlığına bir birlik başkanı seçilirse birlikteki başkanlığı sona erer."
+    },
+    {
+     "m": "42",
+     "p": "TİM başkanı, sektörler konseyinin ve yönetim kurulunun da başkanıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Birlik ve TİM",
+     "basliklar": [
+      "Konu",
+      "Birlik",
+      "TİM"
+     ],
+     "satirlar": [
+      [
+       "Genel kurul ayı",
+       "Nisan",
+       "Haziran"
+      ],
+      [
+       "Çağrı",
+       "En az 25 gün önce",
+       "En az 20 gün önce"
+      ],
+      [
+       "Yönetim kurulu toplantısı",
+       "En az 7 kişi",
+       "En az 9 kişi"
+      ],
+      [
+       "Genel sekreter yardımcısı",
+       "En çok 3",
+       "En çok 5"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "31",
+     "f": "1",
+     "alinti": "Haziran ayı içinde",
+     "anlam": "Genel kurul."
+    },
+    {
+     "m": "39",
+     "f": "2",
+     "alinti": "ayda en az bir kez",
+     "anlam": "Toplantı."
+    },
+    {
+     "m": "29",
+     "f": "1",
+     "alinti": "en az üç ayda bir",
+     "anlam": "Konsey."
+    },
+    {
+     "m": "45",
+     "f": "1",
+     "alinti": "gizli oy ve açık tasnif esasına göre yargı gözetiminde yapılır",
+     "anlam": "Seçim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "timyon-tim-k1",
+     "deste": "sure",
+     "on": "TİM genel kurulu hangi ay toplanır?",
+     "arka": "Haziran",
+     "m": "31"
+    },
+    {
+     "id": "timyon-tim-k2",
+     "deste": "sure",
+     "on": "TİM genel kurul çağrısı kaç gün önce yapılır?",
+     "arka": "En az yirmi",
+     "m": "32"
+    },
+    {
+     "id": "timyon-tim-k3",
+     "deste": "sayi",
+     "on": "TİM yönetim kurulu en az kaç kişiyle toplanır?",
+     "arka": "Dokuz",
+     "m": "39"
+    },
+    {
+     "id": "timyon-tim-k4",
+     "deste": "sure",
+     "on": "Sektörler konseyi ne sıklıkla toplanır?",
+     "arka": "En az üç ayda bir",
+     "m": "29"
+    },
+    {
+     "id": "timyon-tim-k5",
+     "deste": "sure",
+     "on": "TİM başkanı kaç yıl için seçilir?",
+     "arka": "Dört",
+     "m": "42"
+    },
+    {
+     "id": "timyon-tim-k6",
+     "deste": "kavram",
+     "on": "Bakanlık temsilcisi yoksa genel kurul açılır mı?",
+     "arka": "Hayır",
+     "m": "36"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Birlikten TİM’e",
+    "katlar": [
+     {
+      "ad": "TİM başkanı",
+      "ayrinti": "Genel kurul dört yıl için seçer."
+     },
+     {
+      "ad": "TİM yönetim kurulu",
+      "ayrinti": "Başkan ve on beş üye."
+     },
+     {
+      "ad": "Sektörler konseyi",
+      "ayrinti": "Her sektörden birer asil üye."
+     },
+     {
+      "ad": "TİM genel kurulu",
+      "ayrinti": "Birlik başkanları ve delegeler."
+     },
+     {
+      "ad": "İhracatçı birlikleri",
+      "ayrinti": "Üyesi ihracatçılardır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "TİM: 20 gün çağrı, 9 kişi toplantı, 3 ayda bir konsey."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Nisan birlik, haziran TİM."
+    }
+   ],
+   "tuzak": [
+    "Birliğin yirmi beş günlük çağrı süresini TİM’in yirmi günüyle karıştırma.",
+    "TİM başkanı iki başkanlığı birlikte yürütemez."
+   ]
+  }
+ ]
+}

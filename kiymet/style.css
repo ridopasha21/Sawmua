@@ -1,0 +1,34 @@
+/* Gümrük kıymeti: Taşıt modülünün bileşenlerini (tasit/style.css) kullanır; burada yalnız ekler var. */
+.ders-ust{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.ders-ust p{margin:0}
+.ders-ust button{min-height:32px;font-size:.82rem}
+.ders-bolum{margin:4px 0 14px}
+.ders>summary small{display:block;font-weight:400;color:var(--muted);font-size:.86rem;margin-top:2px}
+.ders[open]{padding-bottom:12px}
+.ders .sayi{color:var(--gold);margin-right:4px}
+.ders.okundu>summary::after{content:"Okundu";float:right;font-size:.74rem;font-weight:650;color:var(--s-uygun)}
+.dikkat{border-left:4px solid var(--s-istisna);background:var(--sub);border-radius:8px;padding:8px 12px;max-width:78ch}
+.ornek-kutu{border-left:4px solid var(--s-uygun);background:var(--sub);border-radius:8px;padding:8px 12px;max-width:78ch}
+.dikkat,.ornek-kutu{margin-top:10px}.dikkat p,.ornek-kutu p{margin:4px 0 0}
+.ders-git{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kiymet-tablo-kap{overflow-x:auto}
+.kiymet-tablo{width:100%;border-collapse:collapse;font-size:.92rem}
+.kiymet-tablo th,.kiymet-tablo td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.kiymet-tablo .tutar{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kiymet-tablo small{display:block;color:var(--muted)}
+.kiymet-tablo .toplam td{font-weight:780;border-bottom:0;font-size:1.02rem}
+.yontem-soru{border:0;border-top:1px solid var(--line);padding:10px 0;margin:0;min-width:0}
+.yontem-soru legend{font-weight:650;padding:0;float:left;width:100%}
+.yontem-soru p{clear:both;margin:4px 0 8px}
+.yontem-soru button[aria-pressed=true]{background:var(--gold-fill);color:var(--gold-ink);border-color:var(--gold-fill)}
+.kiymet-adim>li{margin:0 0 12px;max-width:78ch}
+.kiymet-page form details>summary{cursor:pointer;font-weight:700;padding:6px 0}
+.kiymet-page form details[open]>summary{margin-bottom:8px}
+.genelge{border-top:1px solid var(--line);padding:9px 0;margin:0}
+.genelge a{font-weight:700}
+/* Açıklama metninin içindeki madde atfı: hap değil, altı noktalı bağlantı. */
+.ref.ref-metin{display:inline;min-height:0;padding:3px 1px;border:0;border-bottom:1px dotted var(--link);border-radius:0;font:inherit;font-weight:600}
+.ref.ref-metin[aria-expanded="true"]{padding:3px 5px;border-radius:5px}
+.atif-yan{white-space:nowrap}
+.sss-madde[open]{padding-bottom:12px}
+@media print{.kiymet-page .tasit-bolum[hidden]{display:none}}
