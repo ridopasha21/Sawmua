@@ -1,17 +1,23 @@
 # Değişiklik geçmişi
 
-## 24.12.2026: Gümrük kıymeti bölümü
+## 24.12.2026: Akademi’ye afet, gizlilik ve stratejik plan dersleri
 
-- Muayene başlığına Gümrük Kıymeti (`kiymet/`) eklendi: 28 ders, 42 soruluk bilgi bankası, 14 örnek olay ve 12 soruluk test.
-- Faturadan gümrük kıymetine hesap: teslim şekline göre eklenecek giderleri sorar, eksik gideri sıfır saymaz, sonucu Vergi Masası’na aktarır.
-- Yöntem seçimi, kıymet şüphesinde izlenecek adımlar, navlun bölme, amortisman, indirgeme, ceza, tamamlayıcı beyan günü ve ihracat aralığı hesapları var.
-- Madde numarasına dokununca resmî metin açılır. Gümrük Kanunu, Gümrük Yönetmeliği ve Gümrük Genel Tebliği (Gümrük Kıymeti) (Seri No: 2) maddeleri `data/mevzuat-metin.js` dosyasına eklendi; Kanun’un 180. maddesinin sonuna karışan bölüm başlığı çıkarıldı.
+- Sekiz yeni ders: Kooperatif Denetimi, Kooperatif Proje Desteği, Sığınak Yönetmeliği, Afet Yönetim Merkezleri, KBRN Görev Yönetmeliği, 2941 Seferberlik, Stratejik Plan ve Raporlar, Gizlilik Dereceli Belgeler.
+- 11 konu, 62 soru. Akademi’de artık 150 ders, 2232 soru var.
+- 2941’in Anayasa Mahkemesi’nce iptal edilen 17’nci maddesi derse alınmadı.
 
 ## 24.12.2026: Hızlı Kargo bölümü
 
 - Muayene başlığına “Hızlı kargo” eklendi (`kargo/`): gelen ve giden gönderide izlenecek yol, adım adım ithalat ve ihracat anlatımı, yasak ve şartlı eşya, muayene adımları, vergi hesabı, cezalar, 66 soruluk bilgi bankası, 29 örnek olay, 16 kısa test sorusu ve mevzuat.
 - Şubat 2026’da kalkan 30 Avro kolaylığı, 600 kg ve 30.000 Avro’luk ihracat sınırı ve 2026/4 sayılı Genelgeye kadarki değişiklikler işlendi. Kaynaklar arasındaki farklar ayrıca yazıldı.
 - Madde numarasına dokununca Tebliğin, Kararın, Kanunun ve Yönetmeliğin resmî metni yerinde açılır.
+
+## 24.12.2026: Gümrük kıymeti bölümü
+
+- Muayene başlığına Gümrük Kıymeti (`kiymet/`) eklendi: 28 ders, 42 soruluk bilgi bankası, 14 örnek olay ve 12 soruluk test.
+- Faturadan gümrük kıymetine hesap: teslim şekline göre eklenecek giderleri sorar, eksik gideri sıfır saymaz, sonucu Vergi Masası’na aktarır.
+- Yöntem seçimi, kıymet şüphesinde izlenecek adımlar, navlun bölme, amortisman, indirgeme, ceza, tamamlayıcı beyan günü ve ihracat aralığı hesapları var.
+- Madde numarasına dokununca resmî metin açılır. Gümrük Kanunu, Gümrük Yönetmeliği ve Gümrük Genel Tebliği (Gümrük Kıymeti) (Seri No: 2) maddeleri `data/mevzuat-metin.js` dosyasına eklendi; Kanun’un 180. maddesinin sonuna karışan bölüm başlığı çıkarıldı.
 
 ## 24.12.2026: Akademi’ye esnaf ve kooperatif dersleri
 

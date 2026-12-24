@@ -1,0 +1,535 @@
+{
+ "id": "stratejikplan",
+ "ad": "Stratejik Planlar, Performans Programları ve Faaliyet Raporları Hakkında Yönetmelik",
+ "kisa": "Stratejik Plan ve Raporlar",
+ "belge": "7.5.38547",
+ "aciklama": "Stratejik planın hazırlanması, güncellenmesi, performans programı ve faaliyet raporları.",
+ "konular": [
+  {
+   "id": "plan",
+   "ad": "Stratejik plan",
+   "dk": 20,
+   "maddeler": [
+    "2",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "amac": "Stratejik planın kaç yıllık olduğunu, kimin hazırladığını, ne zaman yenilendiğini ve ne zaman güncellendiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Stratejik plan nedir?",
+     "m": [
+      "2",
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Stratejik plan, idarenin beş yıl içinde nereye varmak istediğini gösterir. Kalkınma planı ve Cumhurbaşkanlığı programıyla uyumlu olmalıdır.",
+      "Planı idarenin kendi çalışanları hazırlar. Hizmetten yararlananların, sivil toplum kuruluşlarının ve ilgili idarelerin görüşü alınır.",
+      "Cumhurbaşkanlığı, Millî Savunma Bakanlığı, Millî Güvenlik Kurulu Genel Sekreterliği ve Millî İstihbarat Teşkilatı Başkanlığı için hazırlama zorunluluğu yoktur."
+     ]
+    },
+    {
+     "b": "Hazırlık takvimi",
+     "m": [
+      "8",
+      "11",
+      "12",
+      "13"
+     ],
+     "p": [
+      "Genelge yayımlanınca süreç başlar. İki ayda hazırlık programı oluşturulur. Plan, dönem başlamadan önceki yılın Nisan ayı sonuna kadar Strateji ve Bütçe Başkanlığına gönderilir.",
+      "Başkanlık değerlendirme raporu yollarsa plan Haziran sonuna kadar düzeltilir. En geç ilk yılın Ocak ayının ilk haftasında internette yayımlanır."
+     ],
+     "ornek": "2029-2033 dönemi planı en geç Nisan 2028 sonunda Başkanlığa gönderilir."
+    },
+    {
+     "b": "Güncelleme mi, yenileme mi?",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Güncelleme küçük düzeltmedir: misyon, vizyon ve amaçlar aynı kalır, hedef kartları kalan yıllar için değişir.",
+      "Yenileme planın yeniden hazırlanmasıdır. Cumhurbaşkanının ya da bakanın değişmesi, görevlerin önemli ölçüde değişmesi gibi hallerde gündeme gelir. Bakan değişikliğinde yenilemek isteğe bağlıdır ve kalan süre için yapılır."
+     ],
+     "ornek": "Yeni gelen bakan planı sürdürebilir. Yenilemek isterse üç ay içinde karar alır.",
+     "dikkat": "Güncellenmiş bir gösterge değeri ikinci kez güncellenemez."
+    },
+    {
+     "b": "Kim sorumludur?",
+     "m": [
+      "5",
+      "6",
+      "14"
+     ],
+     "p": [
+      "Üst yönetici planın hazırlanmasından, uygulanmasından ve izlenmesinden sorumludur. Bakanlıklarda bakana, mahallî idarelerde meclise karşı sorumludur.",
+      "Bakan da Cumhurbaşkanına karşı sorumludur. Plan, performans programı ve bütçe yoluyla uygulanır."
+     ]
+    }
+   ],
+   "temel": [
+    "Stratejik plan, idarenin beş yıl için amaç ve hedeflerini gösterir.",
+    "Planı idarenin kendi çalışanları hazırlar.",
+    "Plan, performans programı ve bütçeyle uygulanır."
+   ],
+   "sinav": [
+    "Hazırlık, stratejik plan genelgesiyle başlar (m.8).",
+    "Hazırlık programı genelgeden sonra iki ay içinde yapılır (m.8).",
+    "Plan, dönem başlamadan önceki yılın Nisan ayı sonuna kadar değerlendirmeye gönderilir (m.11).",
+    "Değerlendirme raporu gelirse plan Haziran sonuna kadar son hâlini alır (m.12).",
+    "Cumhurbaşkanlığı ve Millî İstihbarat Teşkilatı gibi dört kurum plan hazırlamak zorunda değildir (m.2).",
+    "Güncellemede misyon, vizyon ve amaçlar değişmez (m.15).",
+    "Üst yönetici plandan ilgili bakana karşı sorumludur (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "15",
+     "p": "Güncelleme yalnız hedef kartlarını değiştirir. Aynı gösterge değeri ikinci kez güncellenemez."
+    },
+    {
+     "m": "16",
+     "p": "Yenileme, planın yeniden hazırlanmasıdır. Bakan değişince yenileme zorunlu değildir; yapılırsa kalan süre için yapılır."
+    },
+    {
+     "m": "7",
+     "p": "Hazırlığa çalışanlar, hizmet alanlar, sivil toplum kuruluşları ve ilgili idareler katılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Güncelleme ve yenileme",
+     "basliklar": [
+      "Konu",
+      "Güncelleme",
+      "Yenileme"
+     ],
+     "satirlar": [
+      [
+       "Ne değişir?",
+       "Hedef kartları",
+       "Planın tümü"
+      ],
+      [
+       "Misyon ve amaç",
+       "Değişmez",
+       "Değişebilir"
+      ],
+      [
+       "Süre",
+       "Kalan yıllar",
+       "Kural olarak yeni beş yıl"
+      ]
+     ]
+    },
+    {
+     "ad": "Stratejik planın takvimi",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Hazırlık programı",
+       "Genelgeden sonra 2 ay"
+      ],
+      [
+       "Başkanlığa gönderme",
+       "Önceki yılın Nisan sonu"
+      ],
+      [
+       "Son hâlini verme",
+       "Haziran sonu"
+      ],
+      [
+       "İnternette yayım",
+       "İlk yılın Ocak ayının ilk haftası"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "6",
+     "alinti": "Stratejik plan beş yıllık bir dönem için hazırlanır",
+     "anlam": "Süre."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "idarelerin kendi çalışanları tarafından hazırlanır",
+     "anlam": "Hazırlayan."
+    },
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "misyon, vizyon ve amaçlar değiştirilmeden",
+     "anlam": "Güncelleme."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "ilk yılından önceki yılın Nisan ayı sonuna kadar",
+     "anlam": "Takvim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "stratejikplan-plan-k1",
+     "deste": "sure",
+     "on": "Stratejik plan kaç yıllıktır?",
+     "arka": "Beş",
+     "m": "8"
+    },
+    {
+     "id": "stratejikplan-plan-k2",
+     "deste": "makam",
+     "on": "Planı kim hazırlar?",
+     "arka": "İdarenin kendi çalışanları",
+     "m": "7"
+    },
+    {
+     "id": "stratejikplan-plan-k3",
+     "deste": "sure",
+     "on": "Hazırlık programı kaç ayda yapılır?",
+     "arka": "İki",
+     "m": "8"
+    },
+    {
+     "id": "stratejikplan-plan-k4",
+     "deste": "makam",
+     "on": "Plan değerlendirme için nereye gönderilir?",
+     "arka": "Strateji ve Bütçe Başkanlığına",
+     "m": "11"
+    },
+    {
+     "id": "stratejikplan-plan-k5",
+     "deste": "kavram",
+     "on": "Güncellemede ne değişmez?",
+     "arka": "Misyon, vizyon ve amaçlar",
+     "m": "15"
+    },
+    {
+     "id": "stratejikplan-plan-k6",
+     "deste": "makam",
+     "on": "Hazırlığı hangi birim koordine eder?",
+     "arka": "Strateji geliştirme birimi",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Stratejik planın yolu",
+    "adimlar": [
+     {
+      "ad": "Genelge",
+      "ayrinti": "Hazırlık başlar."
+     },
+     {
+      "ad": "Hazırlık programı",
+      "sure": "2 ay",
+      "ayrinti": "Aşamalar, kişiler ve tarihler."
+     },
+     {
+      "ad": "Değerlendirme",
+      "sure": "Nisan sonu",
+      "ayrinti": "Strateji ve Bütçe Başkanlığı inceler."
+     },
+     {
+      "ad": "Son hâl",
+      "sure": "Haziran sonu",
+      "ayrinti": "Rapora göre düzeltilir."
+     },
+     {
+      "ad": "Yayım",
+      "sure": "Ocağın ilk haftası",
+      "ayrinti": "İdarenin internet sitesinde."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 yıl plan, 2 ay hazırlık, Nisan gönder, Haziran bitir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Güncelleme boya, yenileme yeniden yapım."
+    }
+   ],
+   "tuzak": [
+    "Planı danışman şirket hazırlamaz; idare çalışanları hazırlar.",
+    "Güncellemede amaç değiştirilemez."
+   ]
+  },
+  {
+   "id": "rapor",
+   "ad": "Performans programı ve faaliyet raporu",
+   "dk": 20,
+   "maddeler": [
+    "17",
+    "18",
+    "19",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "27",
+    "28",
+    "30"
+   ],
+   "amac": "Yıllık performans programı ile faaliyet raporlarının kim tarafından, hangi tarihe kadar hazırlandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Performans programı",
+     "m": [
+      "17",
+      "18",
+      "19"
+     ],
+     "p": [
+      "Performans programı, beş yıllık planın o yıla düşen bölümüdür. Yıl içinde yapılacak işleri, gereken kaynağı ve ölçüleri gösterir. Her yıl hazırlanır.",
+      "Süreç Mayıs sonuna kadar yapılan yazılı duyuruyla başlar. Teklif bütçeyle birlikte gönderilir. Son hâli Ocak sonuna kadar kamuoyuna açıklanır."
+     ]
+    },
+    {
+     "b": "Birim ve idare raporu",
+     "m": [
+      "23",
+      "24",
+      "25"
+     ],
+     "p": [
+      "Faaliyet raporu biten yılın hesabını verir. Harcama yetkilisi birim raporunu Ocak sonuna kadar üst yöneticiye sunar.",
+      "Üst yönetici birim raporlarından idare raporunu hazırlar ve Şubat sonuna kadar açıklar. Raporun bir örneği Strateji ve Bütçe Başkanlığı ile Sayıştaya gider."
+     ],
+     "ornek": "2026 yılının birim raporu en geç 31 Ocak 2027’de, idare raporu en geç 28 Şubat 2027’de tamamlanır.",
+     "dikkat": "Mahallî idarelerin birim raporu için son tarih Şubat sonudur."
+    },
+    {
+     "b": "Genel raporlar",
+     "m": [
+      "28",
+      "30"
+     ],
+     "p": [
+      "Çevre ve Şehircilik Bakanlığı mahallî idarelerin genel raporunu 15 Haziran’a kadar açıklar. Strateji ve Bütçe Başkanlığı bütün merkezi yönetimi ve sosyal güvenlik kurumlarını kapsayan genel raporu Haziran sonuna kadar açıklar.",
+      "Böylece bilgi alttan üste toplanır: birim, idare, ülke."
+     ]
+    },
+    {
+     "b": "İzleme ve beyan",
+     "m": [
+      "21",
+      "22",
+      "27"
+     ],
+     "p": [
+      "Hedefin gerçekleşmesini ilgili harcama yetkilisi izler. Strateji geliştirme birimi sonuçları birleştirir. Temel sorumluluk üst yöneticidedir.",
+      "Raporlara iç kontrol güvence beyanı eklenir. Birim raporunda harcama yetkilisi, idare raporunda üst yönetici imzalar."
+     ]
+    }
+   ],
+   "temel": [
+    "Performans programı gelecek yılı anlatır, faaliyet raporu geçen yılı.",
+    "Birim raporunu harcama yetkilisi, idare raporunu üst yönetici hazırlar.",
+    "Raporlar hesap verme ve saydamlık içindir."
+   ],
+   "sinav": [
+    "Performans programı hazırlığı Mayıs sonuna kadar yazılı duyuruyla başlar (m.18).",
+    "Nihai program Ocak sonuna kadar açıklanır (m.19).",
+    "Birim faaliyet raporu en geç Ocak sonunda üst yöneticiye verilir (m.24).",
+    "İdare faaliyet raporu en geç Şubat sonunda açıklanır (m.25).",
+    "Genel faaliyet raporunu Strateji ve Bütçe Başkanlığı Haziran sonuna kadar açıklar (m.30).",
+    "Mahallî idarelerin birim raporu Şubat sonuna kadar verilir (m.24).",
+    "İzlemede temel sorumluluk üst yöneticidedir (m.21)."
+   ],
+   "analiz": [
+    {
+     "m": "24",
+     "p": "Üst yönetici harcama yetkililerinden üç ya da altı aylık rapor da isteyebilir."
+    },
+    {
+     "m": "27",
+     "p": "Birim raporuna harcama yetkilisinin, idare raporuna üst yöneticinin iç kontrol güvence beyanı eklenir."
+    },
+    {
+     "m": "21",
+     "p": "Hedefi harcama yetkilisi izler; sonuçları strateji geliştirme birimi birleştirip üst yöneticiye sunar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Faaliyet raporları takvimi",
+     "basliklar": [
+      "Rapor",
+      "Hazırlayan",
+      "En geç"
+     ],
+     "satirlar": [
+      [
+       "Birim",
+       "Harcama yetkilisi",
+       "Ocak sonu"
+      ],
+      [
+       "İdare",
+       "Üst yönetici",
+       "Şubat sonu"
+      ],
+      [
+       "Mahallî idareler genel",
+       "Çevre ve Şehircilik Bakanlığı",
+       "15 Haziran"
+      ],
+      [
+       "Genel",
+       "Strateji ve Bütçe Başkanlığı",
+       "Haziran sonu"
+      ]
+     ]
+    },
+    {
+     "ad": "Üç belge",
+     "basliklar": [
+      "Belge",
+      "Dönem"
+     ],
+     "satirlar": [
+      [
+       "Stratejik plan",
+       "5 yıl"
+      ],
+      [
+       "Performans programı",
+       "Gelecek yıl"
+      ],
+      [
+       "Faaliyet raporu",
+       "Biten yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "24",
+     "f": "2",
+     "alinti": "izleyen malî yılın en geç Ocak ayı sonuna kadar üst yöneticiye sunulur",
+     "anlam": "Birim."
+    },
+    {
+     "m": "25",
+     "f": "2",
+     "alinti": "izleyen malî yılın en geç Şubat ayı sonuna kadar kamuoyuna açıklanır",
+     "anlam": "İdare."
+    },
+    {
+     "m": "30",
+     "f": "2",
+     "alinti": "izleyen malî yılın Haziran ayı sonuna kadar kamuoyuna açıklanır",
+     "anlam": "Genel."
+    },
+    {
+     "m": "21",
+     "f": "1",
+     "alinti": "İzleme ve değerlendirme sürecinde temel sorumluluk üst yöneticidedir",
+     "anlam": "Sorumluluk."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "stratejikplan-rapor-k1",
+     "deste": "sure",
+     "on": "Birim faaliyet raporu ne zaman verilir?",
+     "arka": "En geç Ocak sonu",
+     "m": "24"
+    },
+    {
+     "id": "stratejikplan-rapor-k2",
+     "deste": "sure",
+     "on": "İdare faaliyet raporu ne zaman açıklanır?",
+     "arka": "En geç Şubat sonu",
+     "m": "25"
+    },
+    {
+     "id": "stratejikplan-rapor-k3",
+     "deste": "makam",
+     "on": "Genel faaliyet raporunu kim hazırlar?",
+     "arka": "Strateji ve Bütçe Başkanlığı",
+     "m": "30"
+    },
+    {
+     "id": "stratejikplan-rapor-k4",
+     "deste": "makam",
+     "on": "Birim raporunu kim hazırlar?",
+     "arka": "Harcama yetkilisi",
+     "m": "24"
+    },
+    {
+     "id": "stratejikplan-rapor-k5",
+     "deste": "sure",
+     "on": "Performans programı ne sıklıkla hazırlanır?",
+     "arka": "Her yıl",
+     "m": "17"
+    },
+    {
+     "id": "stratejikplan-rapor-k6",
+     "deste": "sure",
+     "on": "Performans programı ne zaman açıklanır?",
+     "arka": "Ocak sonuna kadar",
+     "m": "19"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Yıl içinde neler olur?",
+    "olaylar": [
+     {
+      "ad": "Ocak sonu",
+      "ayrinti": "Birim faaliyet raporu üst yöneticiye verilir, performans programı açıklanır."
+     },
+     {
+      "ad": "Şubat sonu",
+      "ayrinti": "İdare faaliyet raporu açıklanır."
+     },
+     {
+      "ad": "Mayıs sonu",
+      "ayrinti": "Yeni performans programı için yazılı duyuru yapılır."
+     },
+     {
+      "ad": "Haziran sonu",
+      "ayrinti": "Genel faaliyet raporu açıklanır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Birim Ocak, idare Şubat, genel Haziran."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Program ileri bakar, rapor geri bakar."
+    }
+   ],
+   "tuzak": [
+    "Birim raporunu üst yönetici değil, harcama yetkilisi hazırlar.",
+    "Performans programı beş yıllık değildir."
+   ]
+  }
+ ]
+}
