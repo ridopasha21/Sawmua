@@ -38,14 +38,14 @@ KEMT çıktısına yazılan kişi bilgileri kaydedilmez. Diğer alanlara gerçek
 
 ## Hata bildirme
 
-Yanlış oran, bozuk bağlantı veya hesap hatası için [bildirim formunu açın](https://github.com/ridopasha21/Sawmua/issues/new?template=hata-bildir.yml). Bunun için GitHub hesabı gerekir. Şunları yazın:
+Yanlış oran, bozuk bağlantı veya hesap hatası için r.kardas@ticaret.gov.tr adresine e-posta yazın ya da [bildirim formunu açın](https://github.com/ridopasha21/Sawmua/issues/new?template=hata-bildir.yml). Form için GitHub hesabı gerekir. Şunları yazın:
 
 - Hangi sayfada oldu, telefonda mı bilgisayarda mı?
 - GTİP, vergiye esas tarih ve girilen kıymet (gerçek dosyadan değil, örnek değerle)
 - Sitenin gösterdiği sonuç ve beklediğiniz sonuç
 - Varsa resmî dayanak: karar veya tebliğ sayısı, Resmî Gazete tarihi, bağlantı
 
-**Kayıtlar herkese açıktır.** Kişi bilgisi, pasaport veya beyanname numarası, gerçek dosya görüntüsü ve kurum içi yazı eklemeyin.
+**Formla açılan kayıtlar herkese açıktır.** Kişi bilgisi, pasaport veya beyanname numarası, gerçek dosya görüntüsü ve kurum içi yazı eklemeyin.
 
 Oran düzeltmesi, resmî kaynaktan doğrulandıktan sonra yayımlanır.
 

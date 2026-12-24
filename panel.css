@@ -209,3 +209,7 @@ a[href$="/akademi/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 @media(min-width:921px){.breadcrumb .mark{display:none}}
 @media(max-width:640px){.ust-marka{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ust-sayfa{padding-left:0;border-left:0}}
 @media(max-width:360px){.breadcrumb{gap:8px}.ust-sayfa{font-size:.74rem;letter-spacing:.02em}.topbar{gap:8px}}
+.hata-bildirme{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--fg)}
+.hata-bildirme h2{margin:0 0 6px;font-size:1.05rem}.hata-bildirme p{margin:0;max-width:85ch;line-height:1.55}.hata-bildirme a{color:var(--link);font-weight:650;overflow-wrap:anywhere}
+.hata-bildirme .hata-not{margin-top:6px;color:var(--muted);font-size:.86rem}.hata-dugmeler{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.hata-durum{color:var(--muted);font-size:.88rem}
+@media print{.hata-bildirme{display:none!important}}

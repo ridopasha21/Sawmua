@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Her sayfanın altında hata bildirme bölümü
+
+- Hata gören kişi, sayfanın altındaki bölümden r.kardas@ticaret.gov.tr adresine e-posta yazabilir; konu satırına sayfanın adı kendiliğinden gelir. “Adresi kopyala” düğmesi, e-posta uygulaması açılmayan bilgisayarlar içindir.
+- Site kendisi bir şey göndermez. Bölüm yazdırılan belgelerde çıkmaz.
+
 ## 24.12.2026: Akademi’ye kadro, üst kademe atama ve harcama belgeleri dersleri
 
 - Üç yeni ders: 2 sayılı Genel Kadro ve Usûlü Hakkında Cumhurbaşkanlığı Kararnamesi, 3 sayılı Üst Kademe Kamu Yöneticileri ve Atama Usûlleri Hakkında Cumhurbaşkanlığı Kararnamesi, Merkezî Yönetim Harcama Belgeleri Yönetmeliği.

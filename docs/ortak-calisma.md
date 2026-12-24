@@ -1128,3 +1128,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Yolcu metinlerinde atıf elle düğme yapılmaz: “GK m.235/3”, “GY m.178/2”, “Karar m.62–63”, “5607 m.11, 20”, “Genelge m.1”, “Ek-9 (B)” gibi yazılır, `atifParcala` (`modules/yolcu.js`) bağlar. Belgesi yazılmayan “m.178/3”, aynı metinde önce anılan belgeye bağlanır.
 - `tests/yolcu.test.js` her atfın resmî metnini ve fıkrasını arar. Metni olmayan madde anılırsa `scripts/mevzuat-metin.py` içindeki `EK` listesine eklenip `--ek` ile çalıştırılır.
 - `modules/madde-metni.js` ortak olduğundan bilgi notu Araştırma, KEMT ve Taşıt’ta da önce anılan fıkra veya bendi gösterir. `kemt/` dosyalarına, hesaba ve çıktıya dokunulmadı.
+
+### 24.12.2026 · Claude · Her sayfada hata bildirme bölümü
+
+- Bölümü `panel.js` ekler (`HATA_ADRESI`), biçimi `panel.css` içindedir; sayfalara elle yazılmaz. Yeni sayfa `panel.js` kullandığında bölüm kendiliğinden gelir; `e2e/hata-bildirme.spec.js` listesine sayfa eklenir.
+- `kemt/` dosyalarına dokunulmadı; bölüm KEMT ekranında görünür, çıktıda görünmez.
