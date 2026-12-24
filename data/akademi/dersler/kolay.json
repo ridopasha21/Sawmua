@@ -1,0 +1,722 @@
+{
+ "id": "kolay",
+ "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği",
+ "kisa": "Kolaylaştırma Yön.",
+ "belge": "7.5.19689",
+ "aciklama": "Yetkilendirilmiş yükümlü statüsü, sağladığı kolaylıklar, tesis izinleri ve yaptırımlar.",
+ "konular": [
+  {
+   "id": "statu",
+   "ad": "Yetkilendirilmiş yükümlü: koşul, başvuru, sertifika",
+   "dk": 40,
+   "maddeler": [
+    "1",
+    "4",
+    "4/A",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "amac": "Yetkilendirilmiş yükümlü statüsünün koşullarını ve başvuru süreçlerini süreleriyle bilmek.",
+   "temel": [
+    "Yetkilendirilmiş yükümlü, gümrüğün güvendiği ve işini kolaylaştırdığı firmadır. Kısaltması YYS’dir.",
+    "Bu statüyü almak için firma dört yönden incelenir: güvenilirlik, düzenli kayıt, mali yeterlilik, emniyet ve güvenlik.",
+    "Koşulları sağlayana sertifika verilir. Sertifikanın süresi yoktur."
+   ],
+   "sinav": [
+    "Başvuran en az üç yıldır fiilen faaliyette olmalıdır (m.4).",
+    "Ön inceleme on beş iş gününde biter, on beş iş günü uzatılabilir (m.12). Eksikler kırk beş iş gününde tamamlanır (m.12).",
+    "Yerinde incelemeyi sonradan kontrol yetkilisi doksan iş günü içinde yapar (m.13).",
+    "Mali yeterliliği yeminli mali müşavir, önceki üç yılı esas alarak inceler (m.7).",
+    "Sertifika düzenlendiği tarihten sonraki ilk iş günü geçerli olur ve süresizdir (m.16).",
+    "Resmî dairelerde ve sermayesinin tamamı devlete ait kuruluşlarda bu koşullar aranmaz (m.9). Onlar Orta Anadolu Bölge Müdürlüğüne başvurur (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "4/A",
+     "p": "YYS-I ve YYS-II, sertifikaya ek statülerdir. İkisi de yalnız imalatçıya verilir."
+    },
+    {
+     "m": "6",
+     "p": "Gümrük beyanına ilişkin belgeler, beyanın yapıldığı yılın sonundan itibaren beş yıl saklanır."
+    },
+    {
+     "m": "14",
+     "p": "Sertifikası iptal edilen kişi üç yıl dolmadan başvurursa başvuru ön inceleme yapılmadan reddedilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "YYS-I ve YYS-II",
+     "basliklar": [
+      "Koşul",
+      "YYS-I",
+      "YYS-II"
+     ],
+     "satirlar": [
+      [
+       "İmalatçı olmak",
+       "Evet",
+       "Evet"
+      ],
+      [
+       "Bir yılda en az ihracat",
+       "5 milyon dolar",
+       "1 milyon dolar"
+      ],
+      [
+       "Ek koşul: işçi",
+       "50",
+       "30"
+      ],
+      [
+       "Ya da ek koşul: ihracat",
+       "10 milyon dolar",
+       "5 milyon dolar"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Ön inceleme",
+       "15 iş günü",
+       "12"
+      ],
+      [
+       "Eksiklerin tamamlanması",
+       "45 iş günü",
+       "12"
+      ],
+      [
+       "Yerinde inceleme",
+       "90 iş günü",
+       "13"
+      ],
+      [
+       "Eksik giderme için ek süre",
+       "En çok 90 iş günü",
+       "13"
+      ],
+      [
+       "Sertifikanın düzenlenmesi",
+       "5 iş günü",
+       "15"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "en az üç yıldır fiilen faaliyette bulunan",
+     "anlam": "Faaliyet şartı."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "yetkilendirilmiş yükümlü sertifikası süresiz olarak geçerlidir",
+     "anlam": "Geçerlilik."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "düzenlendiği tarihten sonraki ilk iş gününde geçerli hale gelir",
+     "anlam": "Başlangıç."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "5 ilâ 8 inci maddelerde sayılan koşullar aranmaz",
+     "anlam": "Kamu istisnası."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kolay-statu-k1",
+     "deste": "sure",
+     "on": "Fiilen faaliyet şartı kaç yıldır?",
+     "arka": "En az 3 yıl",
+     "m": "4"
+    },
+    {
+     "id": "kolay-statu-k2",
+     "deste": "sure",
+     "on": "Ön inceleme süresi?",
+     "arka": "15 iş günü, 15 iş günü uzayabilir",
+     "m": "12"
+    },
+    {
+     "id": "kolay-statu-k3",
+     "deste": "sure",
+     "on": "Eksik belge kaç günde tamamlanır?",
+     "arka": "45 iş günü",
+     "m": "12"
+    },
+    {
+     "id": "kolay-statu-k4",
+     "deste": "makam",
+     "on": "Yerinde incelemeyi kim yapar?",
+     "arka": "Sonradan kontrol yetkilisi",
+     "m": "13"
+    },
+    {
+     "id": "kolay-statu-k5",
+     "deste": "makam",
+     "on": "Mali yeterliliği kim inceler?",
+     "arka": "Yeminli mali müşavir",
+     "m": "7"
+    },
+    {
+     "id": "kolay-statu-k6",
+     "deste": "sayi",
+     "on": "YYS-I için en az ihracat?",
+     "arka": "5 milyon ABD doları",
+     "m": "4/A"
+    },
+    {
+     "id": "kolay-statu-k7",
+     "deste": "sayi",
+     "on": "YYS-II için en az ihracat?",
+     "arka": "1 milyon ABD doları",
+     "m": "4/A"
+    },
+    {
+     "id": "kolay-statu-k8",
+     "deste": "kavram",
+     "on": "Sertifikanın süresi ne kadardır?",
+     "arka": "Süresizdir",
+     "m": "16"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Başvurudan sertifikaya",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "0",
+      "ayrinti": "Yetkili bölge müdürlüğüne yapılır (m.11)."
+     },
+     {
+      "ad": "Ön inceleme",
+      "sure": "15 iş günü",
+      "ayrinti": "Bölge müdürlüğü yapar, 15 iş günü uzatabilir (m.12)."
+     },
+     {
+      "ad": "Yerinde inceleme",
+      "sure": "90 iş günü",
+      "ayrinti": "Sonradan kontrol yetkilisi kayıtlara ve güvenliğe bakar (m.13)."
+     },
+     {
+      "ad": "Sertifika",
+      "sure": "5 iş günü",
+      "ayrinti": "Götürü teminat istenmemişse bu sürede düzenlenir (m.15)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "GKME: Güvenilirlik, Kayıt, Mali yeterlilik, Emniyet. Dört koşul."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 bak, 45 tamamla, 90 yerinde incele."
+    }
+   ],
+   "tuzak": [
+    "Sertifika süreli değildir; koşullar izlenir.",
+    "YYS-II’nin eşikleri YYS-I’den düşüktür.",
+    "Süreler takvim günü değil iş günüdür."
+   ]
+  },
+  {
+   "id": "kolayliklar",
+   "ad": "Teminat, eksik beyan, yeşil hat ve ihracatçı izinleri",
+   "dk": 35,
+   "maddeler": [
+    "20",
+    "21",
+    "24",
+    "27",
+    "28",
+    "32",
+    "33",
+    "35",
+    "38",
+    "44",
+    "45",
+    "52",
+    "57",
+    "144",
+    "145",
+    "149",
+    "151"
+   ],
+   "amac": "Sertifika sahibine tanınan kolaylıkları ve ek koşullarını bilmek.",
+   "temel": [
+    "Sertifika sahibi, eksik belgeyle beyanname verebilir ve belgeyi sonra tamamlar.",
+    "Teminatta da kolaylık vardır: her işlemde ayrı teminat yerine bir yıllık tek teminat verebilir.",
+    "Beyannamesi yeşil hatta işlem görebilir; o zaman belge verilmez, saklanır."
+   ],
+   "sinav": [
+    "Eksik belge, tescilden itibaren bir ay içinde tamamlanır (m.20).",
+    "Kısmi teminat: antrepo, gümrük kontrolü altında işleme ve geçici ithalatta vergilerin yüzde onu (m.27).",
+    "Götürü teminat bir yıl geçerlidir (m.38). Bir yıllık işlemlerdeki verginin yüzde onudur; en çok iki milyon Avro istenir (m.35).",
+    "ÖTV (I) sayılı listedeki eşyada götürü teminat geçmez (m.33).",
+    "A.TR izni için bir yılda en az elli A.TR gerekir (m.45). Fatura beyanı izninde aynı eşya için en az elli EUR.1 veya EUR.MED aranır (m.52).",
+    "İhracatta yerinde gümrükleme için bir yılda en az beş milyon dolar fiili ihracat gerekir (m.57)."
+   ],
+   "analiz": [
+    {
+     "m": "20",
+     "p": "İndirimli vergi belgesi eksikse gümrük müdürlüğü üç ayı geçmeyen ek süre verebilir. Gümrük kıymetinde üç aydan uzun süre de olabilir."
+    },
+    {
+     "m": "35",
+     "p": "En az tutar: dâhilde işleme de kapsamdaysa 250 bin, değilse 75 bin Avro."
+    },
+    {
+     "m": "144",
+     "p": "Yeşil hatta vergi, yükümlünün banka hesabından elektronik olarak veya GÜMKART’la ödenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İzinler ve ek koşullar",
+     "basliklar": [
+      "İzin",
+      "Bir yılda aranan"
+     ],
+     "satirlar": [
+      [
+       "A.TR düzenleme",
+       "En az 50 A.TR"
+      ],
+      [
+       "Fatura beyanı",
+       "Aynı eşyada en az 50 EUR.1 veya EUR.MED"
+      ],
+      [
+       "İhracatta yerinde gümrükleme",
+       "En az 5 milyon dolar fiili ihracat"
+      ]
+     ]
+    },
+    {
+     "ad": "Teminat",
+     "basliklar": [
+      "",
+      "Kısmi",
+      "Götürü"
+     ],
+     "satirlar": [
+      [
+       "Oran",
+       "%10",
+       "Bir yıllık işlem vergisinin %10’u"
+      ],
+      [
+       "Kapsam",
+       "Her işlem için ayrı",
+       "Bir yıl boyunca tüm işlemler"
+      ],
+      [
+       "Üst sınır",
+       "Yok",
+       "2 milyon Avro"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "20",
+     "f": "1",
+     "alinti": "tescil tarihinden itibaren bir ay içinde",
+     "anlam": "Eksik belge süresi."
+    },
+    {
+     "m": "27",
+     "f": "1",
+     "alinti": "ithalat vergilerinin yüzde onu oranında teminat alınır",
+     "anlam": "Kısmi teminat."
+    },
+    {
+     "m": "38",
+     "f": "1",
+     "alinti": "Götürü teminat yetkisinin geçerlilik süresi bir yıldır",
+     "anlam": "Yetki süresi."
+    },
+    {
+     "m": "45",
+     "f": "1",
+     "alinti": "en az elli adet A.TR Dolaşım Belgesi düzenleyip vize işlemlerini tamamlamış",
+     "anlam": "A.TR izni."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kolay-kolayliklar-k1",
+     "deste": "sure",
+     "on": "Eksik belge ne kadar sürede tamamlanır?",
+     "arka": "Tescilden itibaren 1 ay",
+     "m": "20"
+    },
+    {
+     "id": "kolay-kolayliklar-k2",
+     "deste": "oran",
+     "on": "Kısmi teminat oranı?",
+     "arka": "%10",
+     "m": "27"
+    },
+    {
+     "id": "kolay-kolayliklar-k3",
+     "deste": "sure",
+     "on": "Götürü teminat yetkisi ne kadar geçerlidir?",
+     "arka": "1 yıl",
+     "m": "38"
+    },
+    {
+     "id": "kolay-kolayliklar-k4",
+     "deste": "sayi",
+     "on": "Götürü teminatın üst sınırı?",
+     "arka": "2 milyon Avro",
+     "m": "35"
+    },
+    {
+     "id": "kolay-kolayliklar-k5",
+     "deste": "sayi",
+     "on": "A.TR izni için kaç belge?",
+     "arka": "En az 50",
+     "m": "45"
+    },
+    {
+     "id": "kolay-kolayliklar-k6",
+     "deste": "sayi",
+     "on": "İhracatta yerinde gümrükleme için ihracat?",
+     "arka": "En az 5 milyon dolar",
+     "m": "57"
+    },
+    {
+     "id": "kolay-kolayliklar-k7",
+     "deste": "kavram",
+     "on": "Yeşil hatta belge ne yapılır?",
+     "arka": "İbraz edilmez, saklanır",
+     "m": "144"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Sertifikanın getirdikleri",
+    "gruplar": [
+     {
+      "ad": "Beyanda",
+      "ogeler": [
+       {
+        "ad": "Eksik beyan",
+        "ayrinti": "Belge bir ayda tamamlanır (m.20)."
+       },
+       {
+        "ad": "Yeşil hat",
+        "ayrinti": "Belge verilmez, saklanır (m.144)."
+       }
+      ]
+     },
+     {
+      "ad": "Teminatta",
+      "ogeler": [
+       {
+        "ad": "Kısmi teminat",
+        "ayrinti": "Vergilerin %10’u (m.27)."
+       },
+       {
+        "ad": "Götürü teminat",
+        "ayrinti": "Bir yıl geçerli tek teminat (m.32, 38)."
+       }
+      ]
+     },
+     {
+      "ad": "İhracatta",
+      "ogeler": [
+       {
+        "ad": "A.TR ve fatura beyanı",
+        "ayrinti": "Belgeyi kendisi düzenler (m.44)."
+       },
+       {
+        "ad": "Yerinde gümrükleme",
+        "ayrinti": "Eşyayı gümrüğe götürmeden ihraç eder (m.57)."
+       }
+      ]
+     },
+     {
+      "ad": "Güvenlikte",
+      "ogeler": [
+       {
+        "ad": "Kısa özet beyan",
+        "ayrinti": "Azaltılmış bilgiyle verilir (m.149)."
+       },
+       {
+        "ad": "Öncelikli geçiş",
+        "ayrinti": "İzinli gönderici taşımalarında (m.151)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "50 A.TR, 50 EUR, 5 milyon dolar: hep beşle başlar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Götürü teminat abonman bileti gibidir: bir kez öde, bir yıl kullan."
+    }
+   ],
+   "tuzak": [
+    "Götürü teminat akaryakıtta (ÖTV I sayılı liste) geçmez.",
+    "Yeşil hatta belge yok değildir, istendiğinde gösterilir.",
+    "Öncelikli geçiş her taşımada değil, izinli gönderici taşımasındadır."
+   ]
+  },
+  {
+   "id": "tesis",
+   "ad": "İzinli gönderici, izinli alıcı, yerinde gümrükleme ve yaptırımlar",
+   "dk": 35,
+   "maddeler": [
+    "73",
+    "76",
+    "96",
+    "97",
+    "102",
+    "121",
+    "126",
+    "153",
+    "154",
+    "155",
+    "156",
+    "157",
+    "159"
+   ],
+   "amac": "Tesiste işlem izinlerini ve askıya alma, geri alma, iptal ayrımını bilmek.",
+   "temel": [
+    "İzinli gönderici, transite kendi tesisinde başlar. İzinli alıcı, transiti kendi tesisinde bitirir.",
+    "İthalatta yerinde gümrükleme izni olan firma, ithal eşyasını gümrüğe götürmeden kendi tesisinde işlemden geçirir.",
+    "Koşullar bozulursa sertifika önce askıya alınır; düzelmezse geri alınır. Sahtecilik varsa iptal edilir."
+   ],
+   "sinav": [
+    "İzinli gönderici ve izinli alıcı, uluslararası taşımacı yetki belgesi sahibi olmalıdır (m.76, 96).",
+    "Bir yılda en az beş yüz transit beyannamesi veya en az üç yüzü transit olan beş yüz beyan aranır (m.76, 96).",
+    "İzinli alıcı tesisinde ve ithalatta yerinde gümrüklemede YYS-I statüsü önemlidir (m.97, 121).",
+    "Askıya alma süresi otuz gündür; otuz gün uzatılabilir (m.154).",
+    "İptalden sonra üç yıl içinde yapılan başvuru reddedilir (m.156).",
+    "Kamera kayıtları en az bir ay, giriş ve çıkış kayıtları en az üç yıl saklanır (m.73)."
+   ],
+   "analiz": [
+    {
+     "m": "97",
+     "p": "Tesiste eşya ithal edilene kadar kaybolursa mali sorumluluk izinli alıcınındır."
+    },
+    {
+     "m": "154",
+     "p": "Kesinleşmiş gümrük borcu ödenmezse sertifika, borç ödenene kadar askıda kalır."
+    },
+    {
+     "m": "157",
+     "p": "Yalnız bir yetkinin koşulu kaybedilirse sertifika geri alınmaz; sadece o yetki askıya veya geri alınır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Askı, geri alma, iptal",
+     "basliklar": [
+      "İşlem",
+      "Sebep",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Askıya alma",
+       "Koşul kaybı veya ödenmeyen borç",
+       "Düzelince biter"
+      ],
+      [
+       "Geri alma",
+       "Süre sonunda düzelmeyen koşul veya sahibinin isteği",
+       "Yeniden başvuru gerekir"
+      ],
+      [
+       "İptal",
+       "Yanlış bilgi, sahte belge, mahkûmiyet, başkasına kullandırma",
+       "3 yıl başvuru yasağı"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "Yetki",
+      "İşlem"
+     ],
+     "satirlar": [
+      [
+       "İzinli gönderici",
+       "Transite kendi tesisinde başlar"
+      ],
+      [
+       "İzinli alıcı",
+       "Transiti kendi tesisinde bitirir"
+      ],
+      [
+       "İthalatta yerinde gümrükleme",
+       "Kendi ithalatını tesisinde yapar"
+      ],
+      [
+       "İhracatta yerinde gümrükleme",
+       "İhracatını tesisinde yapar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "76",
+     "f": "1",
+     "alinti": "eşyayı hareket gümrük müdürlüğüne sunmaksızın transit işlemlerini kendi tesislerinde gerçekleştirmek",
+     "anlam": "İzinli gönderici."
+    },
+    {
+     "m": "97",
+     "f": "1",
+     "alinti": "YYS-I statüsüne sahip yetkilendirilmiş yükümlülerin eşyasının işlemleri yapılabilir",
+     "anlam": "Kimin eşyası."
+    },
+    {
+     "m": "154",
+     "f": "3",
+     "alinti": "yetkilendirilmiş yükümlü statüsünü otuz gün için askıya alır",
+     "anlam": "Askı süresi."
+    },
+    {
+     "m": "156",
+     "f": "3",
+     "alinti": "iptal işlemini müteakip üç yıl içerisinde yapılan sertifika başvuruları reddedilir",
+     "anlam": "İptalin sonucu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kolay-tesis-k1",
+     "deste": "sayi",
+     "on": "İzinli gönderici için transit beyannamesi?",
+     "arka": "Bir yılda en az 500",
+     "m": "76"
+    },
+    {
+     "id": "kolay-tesis-k2",
+     "deste": "sure",
+     "on": "Statü ilk kaç gün askıya alınır?",
+     "arka": "30 gün",
+     "m": "154"
+    },
+    {
+     "id": "kolay-tesis-k3",
+     "deste": "sure",
+     "on": "İptalden sonra başvuru yasağı?",
+     "arka": "3 yıl",
+     "m": "156"
+    },
+    {
+     "id": "kolay-tesis-k4",
+     "deste": "sure",
+     "on": "Kamera kayıtları ne kadar saklanır?",
+     "arka": "En az 1 ay",
+     "m": "73"
+    },
+    {
+     "id": "kolay-tesis-k5",
+     "deste": "sure",
+     "on": "Çıkış kayıtları ne kadar saklanır?",
+     "arka": "En az 3 yıl",
+     "m": "73"
+    },
+    {
+     "id": "kolay-tesis-k6",
+     "deste": "sure",
+     "on": "Ön izleme kaç yılda bir yapılır?",
+     "arka": "5 yılda bir",
+     "m": "159"
+    },
+    {
+     "id": "kolay-tesis-k7",
+     "deste": "makam",
+     "on": "Askı ve geri almaya kim yetkilidir?",
+     "arka": "Sertifikayı düzenleyen bölge müdürlüğü",
+     "m": "157"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Yaptırım basamakları",
+    "katlar": [
+     {
+      "ad": "İptal",
+      "alt": "3 yıl başvuru yasağı",
+      "ayrinti": [
+       "Yanlış veya sahte bilgi (m.156).",
+       "Sertifikayı başkasına kullandırma (m.156)."
+      ]
+     },
+     {
+      "ad": "Geri alma",
+      "alt": "Yeniden başvuru gerekir",
+      "ayrinti": [
+       "Süre sonunda koşul sağlanamazsa (m.155).",
+       "Sertifika sahibi isterse (m.155)."
+      ]
+     },
+     {
+      "ad": "Askıya alma",
+      "alt": "30 gün, 30 gün uzar",
+      "ayrinti": [
+       "Koşulun kaybı (m.154).",
+       "Ödenmeyen kesinleşmiş borç (m.154)."
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "hikâye",
+     "metin": "Ehliyet gibi düşün: önce el konur (askı), koşul düzelmezse geri alınır, sahte çıkarsa iptal edilir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Gönderici başlatır, alıcı bitirir."
+    }
+   ],
+   "tuzak": [
+    "Geri alma ile iptal aynı değildir; üç yıllık yasak iptaldedir.",
+    "Bir yetkinin kaybı sertifikanın tümünü düşürmez.",
+    "ÖTV (I) sayılı listedeki eşya izinli alıcı tesisinde işlem göremez."
+   ]
+  }
+ ]
+}

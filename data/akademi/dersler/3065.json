@@ -561,31 +561,23 @@
     }
    ],
    "gorsel": {
-    "tip": "piramit",
-    "ad": "İthalat matrahı",
-    "katlar": [
+    "tip": "akis",
+    "ad": "İthalat matrahını topla",
+    "adimlar": [
      {
-      "ad": "Giderler",
-      "alt": "Tescile kadar",
-      "ayrinti": [
-       "Vergilendirilmeyen giderler (m.21/c)",
-       "Fiyat ve kur farkı gibi ödemeler (m.21/c)"
-      ]
+      "ad": "Kıymet",
+      "sure": "1",
+      "ayrinti": "Gümrük vergisine esas kıymet; eşya muafsa CIF değer (m.21/a)."
      },
      {
       "ad": "Vergi ve yükler",
-      "alt": "İthalde ödenen",
-      "ayrinti": [
-       "Gümrük vergisi, ÖTV ve diğer paylar (m.21/b)"
-      ]
+      "sure": "2",
+      "ayrinti": "İthalde ödenen gümrük vergisi, ÖTV ve diğer paylar (m.21/b)."
      },
      {
-      "ad": "Kıymet",
-      "alt": "Matrahın tabanı",
-      "ayrinti": [
-       "Gümrük vergisine esas kıymet (m.21/a)",
-       "Eşya muafsa CIF değer (m.21/a)"
-      ]
+      "ad": "Giderler",
+      "sure": "3",
+      "ayrinti": "Beyannamenin tesciline kadar yapılan, vergilendirilmeyen giderler (m.21/c)."
      }
     ]
    },
