@@ -102,7 +102,10 @@ test.describe('veri gelmezse', () => {
     await page.route('**/data/akademi/metin/**', r => r.abort()); await page.goto('/akademi/#/ders/657/odev'); const m = page.locator('#b11 .ak-madde').first(); await m.locator('summary').click(); await expect(m).toContainText('Resmî kaynaktan okuyabilirsin'); await expect(m.locator('a').first()).toHaveAttribute('href', /mevzuat\.gov\.tr/);
   });
   test('Akademi: maddesi değişen soru sorulmaz, derste uyarı çıkar', async ({ page }) => {
+    // Soru sayısı değişebilir; ölçüt, 125'e dayanan sorunun kalkması ve öbür maddelerin sorularının durmasıdır.
+    const m125 = page.locator('.ak-ornek').filter({ hasText: /m(adde|\.) ?125(?!\d)/i });
+    await page.goto('/akademi/#/ders/657/disiplin'); await expect(m125).not.toHaveCount(0);
     await page.route('**/data/akademi/askida.json', r => r.fulfill({ json: { maddeler: [{ belge: '1.5.657', madde: '125', tarih: '2026-12-20' }], kayitlar: [] } }));
-    await page.goto('/akademi/#/ders/657/disiplin'); await expect(page.locator('#ekran .warning')).toContainText('madde 125 değişti'); await expect(page.locator('.ak-ornek')).toHaveCount(0);
+    await page.reload(); await expect(page.locator('#ekran .warning')).toContainText('madde 125 değişti'); await expect(page.locator('.ak-ornek')).not.toHaveCount(0); await expect(m125).toHaveCount(0);
   });
 });
