@@ -26,7 +26,7 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 | Yer | İçerik |
 |---|---|
 | `index.html`, `panel.css`, `panel.js` | Ana sayfa, ortak tema ve menü |
-| `hesap/`, `kart/`, `kemt/`, `avci/`, `tasit/`, `yolcu/`, `kiymet/`, `sorf/`, `oyunlar/` | Menüdeki sayfalar |
+| `hesap/`, `kart/`, `kemt/`, `avci/`, `tasit/`, `yolcu/`, `kargo/`, `kiymet/`, `sorf/`, `oyunlar/` | Menüdeki sayfalar |
 | `mevzuat/` | Mevzuat kütüphanesi (menüde). Rejim ve yürürlük durumu `scripts/mevzuat_rejim.py` ve `scripts/mevzuat_yururluk.py`. Veri `data/mevzuat/`, günlük güncelleme `scripts/mevzuat-guncelle.py` (açıklaması dosyanın başında); baştan kurmak için `scripts/mevzuat-indir.py` ve `scripts/mevzuat-kur.py` |
 | `akademi/` | Görevde yükselme sınavına hazırlık (menüde). Motor `modules/akademi.js`, veri `data/akademi/`; soru ve ders denetimi `node scripts/akademi-denetle.mjs`, kadro ve konu listesi `scripts/akademi-kadro.py`, 657 metni `scripts/akademi-metin.py` |
 | `egitim/`, `muayene-kontrol/`, `vergi/`, `alkol-tutun/` | Ana sayfadan bağlanan, menüde olmayan sayfalar |

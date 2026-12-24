@@ -16,6 +16,7 @@ Gümrük muayene memurları için bağımsız hesaplama, araştırma ve eğitim 
 | [Tarife Karşılaştırma](https://ridopasha21.github.io/Sawmua/avci/) | GTİP saptırması riski ve muayenede bakılacak özellikler |
 | [Yabancı plakalı taşıt](https://ridopasha21.github.io/Sawmua/tasit/) | Süre hesabı, yerleşiklik, işlem adımları ve Tebliğ metni |
 | [Yolcu muayenesi](https://ridopasha21.github.io/Sawmua/yolcu/) | Muafiyet, tek ve maktu vergi, 235/3 ve 5607 ayrımı |
+| [Hızlı kargo](https://ridopasha21.github.io/Sawmua/kargo/) | Kargo ve postayla ithalat, ihracat: beyan yolu, vergi, yasaklar, muayene ve cezalar |
 | [Gümrük kıymeti](https://ridopasha21.github.io/Sawmua/kiymet/) | Dersler, kıymet hesabı, yöntem seçimi, örnek olaylar |
 | [GTİP Sörfü](https://ridopasha21.github.io/Sawmua/sorf/) | Cetveli fasıl fasıl gezme, önleme göre süzme, Excel'e alma |
 | [Mevzuat](https://ridopasha21.github.io/Sawmua/mevzuat/) | Uluslararası anlaşmadan tasarruflu yazıya mevzuat; metin içinde arama ve belgeler arası dayanak haritası |

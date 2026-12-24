@@ -7,6 +7,12 @@
 - Yöntem seçimi, kıymet şüphesinde izlenecek adımlar, navlun bölme, amortisman, indirgeme, ceza, tamamlayıcı beyan günü ve ihracat aralığı hesapları var.
 - Madde numarasına dokununca resmî metin açılır. Gümrük Kanunu, Gümrük Yönetmeliği ve Gümrük Genel Tebliği (Gümrük Kıymeti) (Seri No: 2) maddeleri `data/mevzuat-metin.js` dosyasına eklendi; Kanun’un 180. maddesinin sonuna karışan bölüm başlığı çıkarıldı.
 
+## 24.12.2026: Hızlı Kargo bölümü
+
+- Muayene başlığına “Hızlı kargo” eklendi (`kargo/`): gelen ve giden gönderide izlenecek yol, adım adım ithalat ve ihracat anlatımı, yasak ve şartlı eşya, muayene adımları, vergi hesabı, cezalar, 66 soruluk bilgi bankası, 29 örnek olay, 16 kısa test sorusu ve mevzuat.
+- Şubat 2026’da kalkan 30 Avro kolaylığı, 600 kg ve 30.000 Avro’luk ihracat sınırı ve 2026/4 sayılı Genelgeye kadarki değişiklikler işlendi. Kaynaklar arasındaki farklar ayrıca yazıldı.
+- Madde numarasına dokununca Tebliğin, Kararın, Kanunun ve Yönetmeliğin resmî metni yerinde açılır.
+
 ## 24.12.2026: Akademi’ye esnaf ve kooperatif dersleri
 
 - Dokuz yeni ders: Esnaf ve Sanatkâr Sicili, Esnaf Fiyat Tarifeleri, Esnaf ve Tacir Ayrımı Kurulu, Ahilik Haftası, Esnaf Meslek Eğitimi, Kooperatif Bilgi Sistemi, Kooperatifçilik Eğitimi, Kooperatif Elektronik Genel Kurul, Kooperatif Genel Kurulu ve Bakanlık Temsilcisi.

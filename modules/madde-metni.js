@@ -4,6 +4,7 @@
 // Modül belge kimliği → metin kaynağı
 const KAYNAK = {
   anayasa: 'ANAYASA', kanun: 'GK', k5607: '5607', karar: 'KARAR', yonetmelik: 'GY', k32: 'K32', teblig: 'TEBLIG1', genelge: 'GENELGE',
+  kargo: 'KARGO', ihryon: 'IHRYON', bitki: 'BITKI',   // Hızlı Kargo sayfası
 };
 let yukleniyor;
 export const metinleriYukle = () => (yukleniyor ??= import('../data/mevzuat-metin.js?v=kiymet-241226'));
