@@ -1,0 +1,554 @@
+{
+ "id": "donersermaye",
+ "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği",
+ "kisa": "Döner Sermaye Yönetmeliği",
+ "belge": "7.5.31524",
+ "aciklama": "Döner sermayenin işleri, gelir ve giderleri, bütçesi, komisyonu ve harcama yetkilisi.",
+ "konular": [
+  {
+   "id": "gelir",
+   "ad": "Faaliyet alanı, gelir ve gider",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "12",
+    "13"
+   ],
+   "amac": "Döner sermayenin ne iş yaptığını, parasını nereden kazanıp nereye harcadığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Döner sermaye nedir?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Bir kamu kurumu satış yapar, hizmet verir ve kazandığı parayı yine aynı iş için kullanırsa buna döner sermaye denir. Ticaret Bakanlığında bu işi işletme müdürlükleri yürütür.",
+      "Tasfiyelik eşyanın bakımı ve satışı, depo ve reyon işletmek, gümrük mührü almak ve satmak, laboratuvar tahlili ve geri alınmayan numunenin satışı bu alana girer."
+     ]
+    },
+    {
+     "b": "Gelirler",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Kendi faaliyetinin yanında iki kurumdan katkı payı alınır. İhracatçı birlikleri aylık gelirinin en çok yüzde 10’unu, TOBB en çok yüzde 1’ini verir; kesin tutarı Bakan belirler.",
+      "Yap-işlet-devret ile yapılan sınır kapılarından alınan Bakanlık payı da 2024’ten beri buraya gelir."
+     ],
+     "ornek": "Bir birliğin kasım geliri 4.000.000 TL. Pay en çok 400.000 TL olabilir ve 15 Aralık’a kadar yatırılır."
+    },
+    {
+     "b": "Pay yatırılmazsa",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Süresinde aktarılmayan katkı payı amme alacağı sayılır ve 6183 sayılı Kanuna göre takip edilir.",
+      "Yani karşı taraf bir borçlu gibi değil, vergi borçlusu gibi izlenir."
+     ]
+    },
+    {
+     "b": "Giderler",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Faaliyet için yapılan her tür harcama, işletme personelinin aylık ve sosyal hakları, işçi ücretleri, harcırah, taşıt ve inşaat giderleri bu bütçeden ödenir.",
+      "Bakanlığın başka biriminin harcaması ise komisyonun uygun bulmasına bağlıdır."
+     ]
+    },
+    {
+     "b": "Sermaye ve kâr",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Tahsis edilen sermaye 100 milyon TL’dir; Cumhurbaşkanı beş katına kadar artırabilir. Bağışlar bu sınıra bakılmadan eklenir.",
+      "Kâr, sermaye dolana kadar sermayeye eklenir. Dolduktan sonra elde edilen kâr izleyen yılın nisan sonuna kadar genel bütçeye yatırılır. Zarar sonraki yılların kârından düşülür."
+     ],
+     "dikkat": "Sermayenin tavanı 500 milyon TL’ye kadar çıkabilir; bunun için Cumhurbaşkanı kararı gerekir."
+    }
+   ],
+   "temel": [
+    "Döner sermaye, kamu idaresinin gelir getiren işleri için ayrılan ve kazancıyla dönen paradır.",
+    "Ticaret Bakanlığında en bilinen iş, gümrükte tasfiyeye kalan eşyanın satışıdır.",
+    "Kazanç önce sermayeyi büyütür; sermaye dolunca hazineye aktarılır."
+   ],
+   "sinav": [
+    "Tasfiyelik eşyanın tasfiyesi, mühür alımı ve satımı faaliyet alanındadır (m.5).",
+    "İhracatçı birliklerinden gelirlerinin en çok yüzde 10’u kadar katkı payı alınır (m.6).",
+    "TOBB’dan gelirlerinin en çok yüzde 1’i kadar katkı payı alınır (m.6).",
+    "Katkı payı ertesi ayın on beşine kadar aktarılır; aktarılmazsa 6183’e göre tahsil edilir (m.6).",
+    "Sermaye 100 milyon TL’dir, Cumhurbaşkanı beş katına kadar artırabilir (m.12).",
+    "Sermaye dolduktan sonra kâr nisan sonuna kadar genel bütçeye yatırılır (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Oranlar “en çok” diye yazılır; kesin oranı Bakan belirler."
+    },
+    {
+     "m": "6",
+     "p": "2024’te eklenen gelir, yap-işlet-devret ile yapılan sınır kapılarından alınan Bakanlık payıdır."
+    },
+    {
+     "m": "12",
+     "p": "Bağış ve yardımlar sermaye sınırına bakılmadan sermayeye eklenir."
+    },
+    {
+     "m": "13",
+     "p": "Döner sermayenin bütün malları Devlet malı hükmündedir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Katkı payları",
+     "basliklar": [
+      "Kurum",
+      "Üst sınır",
+      "Kim belirler?"
+     ],
+     "satirlar": [
+      [
+       "İhracatçı birlikleri",
+       "Aylık gelirin yüzde 10’u",
+       "Bakan"
+      ],
+      [
+       "TOBB",
+       "Aylık gelirin yüzde 1’i",
+       "Bakan"
+      ]
+     ]
+    },
+    {
+     "ad": "Kâr nereye gider?",
+     "basliklar": [
+      "Durum",
+      "Kâr"
+     ],
+     "satirlar": [
+      [
+       "Sermaye dolmadı",
+       "Sermayeye eklenir"
+      ],
+      [
+       "Sermaye doldu",
+       "Nisan sonuna kadar genel bütçeye"
+      ],
+      [
+       "Zarar oluştu",
+       "Sonraki yılların kârından düşülür"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "aylık gerçekleşen gelirlerinin en çok %10’u olmak üzere",
+     "anlam": "Birlik payı."
+    },
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "müteakip ayın on beşine kadar Döner Sermaye hesabına aktarılır",
+     "anlam": "Aktarma süresi."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "Cumhurbaşkanı tarafından beş katına kadar artırılabilir",
+     "anlam": "Artırma yetkisi."
+    },
+    {
+     "m": "13",
+     "f": "6",
+     "alinti": "Döner sermayeye ait bütün mallar Devlet malı hükmündedir",
+     "anlam": "Malların niteliği."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "donersermaye-gelir-k1",
+     "deste": "oran",
+     "on": "İhracatçı birliklerinin payı en çok?",
+     "arka": "Yüzde 10",
+     "m": "6"
+    },
+    {
+     "id": "donersermaye-gelir-k2",
+     "deste": "oran",
+     "on": "TOBB payı en çok?",
+     "arka": "Yüzde 1",
+     "m": "6"
+    },
+    {
+     "id": "donersermaye-gelir-k3",
+     "deste": "sure",
+     "on": "Katkı payı ne zamana kadar aktarılır?",
+     "arka": "Ertesi ayın on beşine kadar",
+     "m": "6"
+    },
+    {
+     "id": "donersermaye-gelir-k4",
+     "deste": "sayi",
+     "on": "Tahsis edilen sermaye?",
+     "arka": "100 milyon TL",
+     "m": "12"
+    },
+    {
+     "id": "donersermaye-gelir-k5",
+     "deste": "makam",
+     "on": "Sermayeyi kim artırır?",
+     "arka": "Cumhurbaşkanı, beş katına kadar",
+     "m": "12"
+    },
+    {
+     "id": "donersermaye-gelir-k6",
+     "deste": "sure",
+     "on": "Fazla kâr ne zaman genel bütçeye yatırılır?",
+     "arka": "Nisan sonuna kadar",
+     "m": "13"
+    },
+    {
+     "id": "donersermaye-gelir-k7",
+     "deste": "kavram",
+     "on": "Aktarılmayan katkı payı nasıl tahsil edilir?",
+     "arka": "6183 sayılı Kanunla",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Paranın dönüşü",
+    "adimlar": [
+     {
+      "ad": "Faaliyet",
+      "sure": "Tasfiye, mühür, tahlil",
+      "ayrinti": "Gelir getiren işler (m.5)."
+     },
+     {
+      "ad": "Gelir",
+      "sure": "Satış ve katkı payları",
+      "ayrinti": "Yüzde 10 ve yüzde 1 sınırlarıyla (m.6)."
+     },
+     {
+      "ad": "Gider",
+      "sure": "Personel, hizmet, yatırım",
+      "ayrinti": "Bütçedeki ödenekle (m.7, 8)."
+     },
+     {
+      "ad": "Kâr",
+      "sure": "Önce sermayeye",
+      "ayrinti": "100 milyon dolana kadar (m.13)."
+     },
+     {
+      "ad": "Fazlası",
+      "sure": "Nisan sonuna kadar",
+      "ayrinti": "Genel bütçeye yatırılır (m.13)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Birlik 10, Oda 1, ayın 15’i."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kova dolana kadar sermaye, taşan hazineye."
+    }
+   ],
+   "tuzak": [
+    "Yüzde 10 ihracatçı birliklerinin, yüzde 1 TOBB’undur; yerleri karıştırılır.",
+    "Sermayeyi Bakan değil, Cumhurbaşkanı artırır."
+   ]
+  },
+  {
+   "id": "yonetim",
+   "ad": "Bütçe, komisyon ve harcama yetkilisi",
+   "dk": 25,
+   "maddeler": [
+    "8",
+    "9",
+    "10",
+    "11",
+    "13",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19"
+   ],
+   "amac": "Harcamaya kimin karar verdiğini, kimin imzaladığını ve hesabın ne zaman verildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Bütçe kuralı",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "İşletme müdürlüğü bütçe tahminini temmuz sonuna kadar Genel Müdürlüğe gönderir; Bakanlık onaylar ve bütçe yılbaşında yürürlüğe girer.",
+      "Harcama ödeneğe dayanır. Ödeneği olmayan ya da ödeneği aşan harcama yapılamaz."
+     ]
+    },
+    {
+     "b": "Kesin hesap ve Sayıştay",
+     "m": [
+      "9",
+      "10",
+      "13"
+     ],
+     "p": [
+      "Kesin hesap cetvelleri bir yılın sonucunu gösterir ve bütçe tahminleriyle birlikte temmuz sonuna kadar gönderilir.",
+      "Bilanço ve belgeler ise mali yıl bittikten sonra iki ay içinde Sayıştaya, birer örneği Hazine ve Maliye Bakanlığına verilir."
+     ],
+     "ornek": "Mali yıl 31 Aralık’ta bitti. Bilanço ve belgeler şubat sonuna kadar gönderilir."
+    },
+    {
+     "b": "Komisyon",
+     "m": [
+      "15",
+      "16",
+      "17"
+     ],
+     "p": [
+      "Komisyona ilgili Bakan Yardımcısı veya Genel Müdür başkanlık eder. İlgili birim amirleri, Strateji Geliştirme Başkanı, ilgili Genel Müdür Yardımcısı ve Döner Sermaye Dairesi Başkanı üyedir.",
+      "Üye tam sayısıyla toplanır, salt çoğunlukla karar verir. Eşitlikte başkanın oyu belirleyicidir."
+     ],
+     "ornek": "Altı üyeli toplantıda oylar 3’e 3 çıktı, başkan kabul verdi. Talep kabul edilmiş sayılır.",
+     "dikkat": "Bir üye eksikse toplantı yapılamaz."
+    },
+    {
+     "b": "Harcama yetkilisi ve görevlisi",
+     "m": [
+      "18",
+      "19"
+     ],
+     "p": [
+      "İşletmede harcama yetkilisi işletme müdürüdür. Başka bir birim harcama istiyorsa yetkili o birimin amiridir.",
+      "Harcama yetkilisi, yardımcısını; yardımcı yoksa alt kademedeki personeli gerçekleştirme görevlisi yapar. Bu kişi ödeme emri belgesini düzenler."
+     ]
+    },
+    {
+     "b": "Hesap verme",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Kaynağı elde eden, saklayan ve kullanan herkes bunun hukuka uygun, etkili, ekonomik ve verimli olmasından sorumludur ve yetkili mercilere hesap verir.",
+      "Bu, 5018 sayılı Kanundaki hesap verme sorumluluğunun döner sermayedeki karşılığıdır."
+     ]
+    }
+   ],
+   "temel": [
+    "Bütçe izindir: ödeneği olmayan harcama yapılamaz.",
+    "Talebi komisyon değerlendirir, parayı harcama yetkilisi harcar, belgeyi gerçekleştirme görevlisi düzenler.",
+    "Bu ayrım, isteyen ile ödeyenin birbirini denetlemesini sağlar."
+   ],
+   "sinav": [
+    "Bütçe tahminleri temmuz sonuna kadar Genel Müdürlüğe gönderilir (m.8).",
+    "Kesin hesap cetvelleri de aynı tarihte gönderilir (m.9).",
+    "Ödeneksiz ya da ödenek üstü harcama yapılamaz (m.8).",
+    "Komisyon üye tam sayısıyla toplanır, salt çoğunlukla karar verir (m.17).",
+    "Eşitlikte başkanın oyu yönünde karar alınmış sayılır (m.17).",
+    "İşletmenin harcama yetkilisi işletme müdürüdür (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Bilanço ile gelir ve gider belgeleri mali yıl bittikten sonra iki ay içinde Sayıştaya gider."
+    },
+    {
+     "m": "18",
+     "p": "Bakanlığın başka birimi harcama isterse harcama yetkilisi o birimin amiridir."
+    },
+    {
+     "m": "15",
+     "p": "Taşra ve yurt dışı ihtiyacını taşra değil, ilgili merkez birimi komisyondan ister."
+    },
+    {
+     "m": "20",
+     "p": "Hüküm yoksa Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği uygulanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "Görevli",
+      "İş"
+     ],
+     "satirlar": [
+      [
+       "Döner Sermaye Komisyonu",
+       "Talebi değerlendirir, karara bağlar"
+      ],
+      [
+       "Harcama yetkilisi",
+       "Harcamayı yapar, sorumludur"
+      ],
+      [
+       "Gerçekleştirme görevlisi",
+       "Ödeme emri belgesini düzenler"
+      ],
+      [
+       "Muhasebe birimi",
+       "Tahsil eder, öder, kaydeder"
+      ]
+     ]
+    },
+    {
+     "ad": "Takvim",
+     "basliklar": [
+      "İş",
+      "Son tarih"
+     ],
+     "satirlar": [
+      [
+       "Bütçe tahmini ve kesin hesap",
+       "Temmuz sonu"
+      ],
+      [
+       "Bilanço ve belgeler",
+       "Mali yıl bitiminden sonra iki ay"
+      ],
+      [
+       "Fazla kârın yatırılması",
+       "Nisan sonu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "6",
+     "alinti": "Ödeneksiz ya da ödenek üstü harcama yapılamaz",
+     "anlam": "Bütçe kuralı."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "Komisyon üye tam sayısı ile toplanır",
+     "anlam": "Toplantı sayısı."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "Oyların eşitliği halinde, Komisyon Başkanının oyu yönünde karar alınmış sayılır",
+     "anlam": "Eşitlik."
+    },
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "Her bir işletmenin harcama yetkilisi işletme müdürüdür",
+     "anlam": "Harcama yetkisi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "donersermaye-yonetim-k1",
+     "deste": "sure",
+     "on": "Bütçe tahmini ne zamana kadar gönderilir?",
+     "arka": "Temmuz sonuna kadar",
+     "m": "8"
+    },
+    {
+     "id": "donersermaye-yonetim-k2",
+     "deste": "kavram",
+     "on": "Ödenek üstü harcama olur mu?",
+     "arka": "Hayır",
+     "m": "8"
+    },
+    {
+     "id": "donersermaye-yonetim-k3",
+     "deste": "sayi",
+     "on": "Komisyon kaç üyeyle toplanır?",
+     "arka": "Üye tam sayısıyla",
+     "m": "17"
+    },
+    {
+     "id": "donersermaye-yonetim-k4",
+     "deste": "kavram",
+     "on": "Oylar eşitse?",
+     "arka": "Başkanın oyu yönünde karar",
+     "m": "17"
+    },
+    {
+     "id": "donersermaye-yonetim-k5",
+     "deste": "makam",
+     "on": "İşletmenin harcama yetkilisi kim?",
+     "arka": "İşletme müdürü",
+     "m": "18"
+    },
+    {
+     "id": "donersermaye-yonetim-k6",
+     "deste": "makam",
+     "on": "Ödeme emrini kim düzenler?",
+     "arka": "Gerçekleştirme görevlisi",
+     "m": "19"
+    },
+    {
+     "id": "donersermaye-yonetim-k7",
+     "deste": "sure",
+     "on": "Bilanço Sayıştaya ne zaman gider?",
+     "arka": "Mali yıl bitiminden sonra iki ay içinde",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir harcamanın yolu",
+    "adimlar": [
+     {
+      "ad": "Talep",
+      "sure": "Birim ister",
+      "ayrinti": "Taşra adına merkez birimi (m.15)."
+     },
+     {
+      "ad": "Komisyon",
+      "sure": "Salt çoğunluk",
+      "ayrinti": "Genel bütçe ödeneği de gözetilir (m.16, 17)."
+     },
+     {
+      "ad": "Harcama talimatı",
+      "sure": "Harcama yetkilisi",
+      "ayrinti": "İşletmede müdür (m.18)."
+     },
+     {
+      "ad": "Ödeme emri",
+      "sure": "Gerçekleştirme görevlisi",
+      "ayrinti": "Belgeyi düzenler (m.19)."
+     },
+     {
+      "ad": "Ödeme",
+      "sure": "Muhasebe birimi",
+      "ayrinti": "Hak sahibine öder (m.4)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Komisyon karar, müdür harcar, görevli yazar, muhasebe öder."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Temmuz sonu bütçe, iki ay bilanço, nisan sonu kâr."
+    }
+   ],
+   "tuzak": [
+    "Komisyon çoğunlukla değil, üye tam sayısıyla toplanır; çoğunluk karar içindir.",
+    "Harcama yetkilisi ile gerçekleştirme görevlisi aynı kişi değildir."
+   ]
+  }
+ ]
+}

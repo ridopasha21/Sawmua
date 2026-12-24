@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye nakit, döner sermaye ve kaçak akaryakıt dersleri
+
+- Üç yeni ders: Nakit Kontrolleri Genelgesi (2024/1), Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği, Elkonulan Kaçak Akaryakıt Yönetmeliği. 6 konu, 34 soru; Akademi’de artık 78 ders, 1549 soru var.
+- Genelgenin maddesi olmadığı için metin numaralı başlıklarına ayrıldı (`scripts/akademi-genelge.py`).
+- Yolcu Muayenesi’nde yurt dışına çıkışta Türk parası sınırı düzeltildi: 25.000 TL yerine 185.000 TL (32 sayılı Karar m.3/d; 14.3.2025 tarihli ve 9595 sayılı Karar’la değişti). 2024/1 sayılı Genelgede eski tutar yazıyor.
+
 ## 24.12.2026: Akademi’ye silah, uyuşturucu, eski eser ve gemi dersleri
 
 - Beş yeni ders: 6136 sayılı Kanun (silah ve bıçak), 2313 sayılı Kanun (uyuşturucu maddeler), 2863 sayılı Kanun (kültür varlıkları; ilandaki Birinci, Üçüncü ve Altıncı Bölümler), Limanlar Arası Deniz Taşımalarında Gümrük Gözetimi Tebliği, Dış Hatlara Sefer Yapan Gemilere Giriş Yönetmeliği.

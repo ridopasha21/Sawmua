@@ -1,0 +1,594 @@
+{
+ "id": "akaryakit",
+ "ad": "5607 sayılı Kanuna Göre Elkonulan Akaryakıtın Teslimi, Muhafazası ve Tasfiyesi Yönetmeliği",
+ "kisa": "Kaçak Akaryakıt Yönetmeliği",
+ "belge": "7.5.19507",
+ "aciklama": "Kaçak akaryakıtta numune, teslim, muhafaza ücreti, tahsis, satış ve iade.",
+ "konular": [
+  {
+   "id": "muhafaza",
+   "ad": "Numune, teslim ve muhafaza",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "13"
+   ],
+   "amac": "Yakalanan kaçak akaryakıtın kime teslim edildiğini, nasıl saklandığını ve ücretin nasıl hesaplandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden ayrı yönetmelik?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Akaryakıt yanıcıdır, buharlaşır, karışınca değerini yitirir. Depolamak için tank ve güvenlik gerekir. 5607’ye göre elkonulan akaryakıtın teslimi, saklanması ve tasfiyesi bu yüzden ayrı düzenlenmiştir.",
+      "Yönetmelikteki akaryakıt yalnız benzin ve motorin değildir; akaryakıt yerine kullanılan petrol türevleri de girer."
+     ]
+    },
+    {
+     "b": "Numune",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Elkonulan akaryakıttan tutanakla numune alınır, bir adedi müdahil gümrük idaresine gönderilir. Analiz iki şeyi gösterir: marker yeterli mi ve ürün teknik düzenlemeye uygun mu?",
+      "Marker sonucuna itiraz edilir ve laboratuvar seviyeyi yeterli bulursa ürün sahibine teslim edilmek üzere ayrı saklanır."
+     ],
+     "dikkat": "Gümrüğe terk edilen akaryakıtta numune ancak cinsinden şüphe varsa alınır."
+    },
+    {
+     "b": "Teslim yeri",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Akaryakıtı yakalayan kolluk, yakalama yerinde il özel idaresine teslim eder. Büyükşehirlerde il özel idaresi yoktur; orada YİKOB teslim alır.",
+      "Kapasite yetmezse kaymakam veya vali onayıyla uygun kamu ya da özel depoya verilir. Yer bulunamazsa yediemine teslim edilir."
+     ],
+     "ornek": "Kilis’te yakalanan 8 ton motorin il özel idaresine, Gaziantep’te yakalanan YİKOB’a teslim edilir."
+    },
+    {
+     "b": "Masraf kimden?",
+     "m": [
+      "7",
+      "10",
+      "13"
+     ],
+     "p": [
+      "Depolama, yükleme, nakliye masrafları teslim almakla sorumlu idarenin bütçesinden ödenir ve bu alımlara 4734 sayılı Kamu İhale Kanunu uygulanmaz.",
+      "Neden? Yanıcı bir madde için ihale süreci beklenemez. Yine de piyasa fiyat araştırması tutanağı ve harcama talimatı düzenlenir."
+     ]
+    },
+    {
+     "b": "Muhafaza ücreti",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Ücret, değerin günlük binde biridir. Altı aydan sonraki süre için yarısı uygulanır. Toplam, değerin yüzde 30’unu geçemez; muhafazanın bittiği gün hesaba katılmaz.",
+      "Satışla tasfiyede satış bedelinin yüzde 15’i esas alınır. Sahibine yediemin olarak bırakılan akaryakıt için ödeme yapılmaz."
+     ],
+     "ornek": "Değeri 100.000 TL olan akaryakıt 40 gün saklandı. Ücret günlük 100 TL’den 4.000 TL’dir.",
+     "dikkat": "Oran yüzde değil, bindedir."
+    }
+   ],
+   "temel": [
+    "Akaryakıt tehlikeli ve bozulabilen bir maddedir; gümrük ambarında sıradan eşya gibi tutulamaz.",
+    "Bu yüzden teslim yeri gümrük değil, il özel idaresi veya yatırım izleme ve koordinasyon başkanlığıdır (YİKOB).",
+    "Ulusal marker, yasal akaryakıtı ayırt etmek için katılan kimyasal işarettir."
+   ],
+   "sinav": [
+    "Kaçak akaryakıt tutanakla il özel idaresine; bu idare yoksa YİKOB’a teslim edilir (m.5).",
+    "Numunenin bir adedi müdahil gümrük idaresine gönderilir (m.4).",
+    "Gümrüğe terk edilen akaryakıttan kural olarak numune alınmaz (m.4).",
+    "Masraflar teslim alan idarenin bütçesinden, Kamu İhale Kanunu uygulanmadan karşılanır (m.7).",
+    "Muhafaza ücreti günlük binde birdir; altı aydan sonrası için yarıya iner (m.8).",
+    "Ücret, akaryakıtın değerinin yüzde 30’unu geçemez (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Uygun yer yoksa sıra şöyledir: kamu veya özel depolar, olmazsa yediemin."
+    },
+    {
+     "m": "8",
+     "p": "Muhafazanın bittiği gün ücrete katılmaz."
+    },
+    {
+     "m": "8",
+     "p": "Akaryakıtı kendi yanında yediemin olarak tutan sahibine ücret ödenmez."
+    },
+    {
+     "m": "9",
+     "p": "Satışla tasfiyede ücret olarak satış bedelinin yüzde 15’i esas alınır; yine yüzde 30 sınırı aşılamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Muhafaza ücreti",
+     "basliklar": [
+      "Durum",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "İlk altı ay",
+       "Değerin günlük binde biri"
+      ],
+      [
+       "Altı aydan sonrası",
+       "Bunun yarısı"
+      ],
+      [
+       "Üst sınır",
+       "Değerin yüzde 30’u"
+      ],
+      [
+       "Satışla tasfiye",
+       "Satış bedelinin yüzde 15’i esas"
+      ]
+     ]
+    },
+    {
+     "ad": "Kime teslim?",
+     "basliklar": [
+      "Sıra",
+      "Yer"
+     ],
+     "satirlar": [
+      [
+       "Önce",
+       "İl özel idaresi; yoksa YİKOB"
+      ],
+      [
+       "Bunlara teslim mümkün değilse",
+       "Kaymakam veya vali onayıyla uygun depolar"
+      ],
+      [
+       "Yer yoksa",
+       "Yediemin"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "kaçak akaryakıt ürünlerini yakalayan kolluk gücü tarafından yakalama yerinde teslim edilir",
+     "anlam": "Teslim eden."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "Kaçak akaryakıtın değeri üzerinden günlük binde bir olarak",
+     "anlam": "Ücret."
+    },
+    {
+     "m": "8",
+     "f": "4",
+     "alinti": "kaçak akaryakıtın değerinin yüzde otuzunu geçemez",
+     "anlam": "Üst sınır."
+    },
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "Gümrüğe terk edilen veya terk edilmiş sayılan akaryakıt için numune alınmaz",
+     "anlam": "İstisna."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "akaryakit-muhafaza-k1",
+     "deste": "makam",
+     "on": "Kaçak akaryakıt kime teslim edilir?",
+     "arka": "İl özel idaresine; yoksa YİKOB’a",
+     "m": "5"
+    },
+    {
+     "id": "akaryakit-muhafaza-k2",
+     "deste": "oran",
+     "on": "Günlük muhafaza ücreti?",
+     "arka": "Değerin binde biri",
+     "m": "8"
+    },
+    {
+     "id": "akaryakit-muhafaza-k3",
+     "deste": "sure",
+     "on": "Ücret ne zaman yarıya iner?",
+     "arka": "Altı aydan sonra",
+     "m": "8"
+    },
+    {
+     "id": "akaryakit-muhafaza-k4",
+     "deste": "oran",
+     "on": "Ücretin üst sınırı?",
+     "arka": "Değerin yüzde 30’u",
+     "m": "8"
+    },
+    {
+     "id": "akaryakit-muhafaza-k5",
+     "deste": "oran",
+     "on": "Satışla tasfiyede ücret?",
+     "arka": "Satış bedelinin yüzde 15’i",
+     "m": "9"
+    },
+    {
+     "id": "akaryakit-muhafaza-k6",
+     "deste": "kavram",
+     "on": "Sahibine yediemin olarak verilirse ücret?",
+     "arka": "Ödenmez",
+     "m": "8"
+    },
+    {
+     "id": "akaryakit-muhafaza-k7",
+     "deste": "kavram",
+     "on": "Ulusal marker nedir?",
+     "arka": "Akaryakıta katılan ayırt edici kimyasal",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yakalamadan depoya",
+    "adimlar": [
+     {
+      "ad": "Elkoyma",
+      "sure": "Tutanak",
+      "ayrinti": "Ek-2 tutanağı düzenlenir (m.5)."
+     },
+     {
+      "ad": "Numune",
+      "sure": "Ek-1 tutanağı",
+      "ayrinti": "Bir adedi müdahil gümrüğe (m.4)."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "Yakalama yerinde",
+      "ayrinti": "İl özel idaresi veya YİKOB (m.5)."
+     },
+     {
+      "ad": "Ayrı saklama",
+      "sure": "Analiz gelene kadar",
+      "ayrinti": "Karışmaz, değerini yitirmez (m.5)."
+     },
+     {
+      "ad": "Yeni koşul",
+      "sure": "Sonuca göre",
+      "ayrinti": "Muhafaza yeniden belirlenir (m.6)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Binde 1 gün, 6 ay sonra yarı, tavan yüzde 30."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Benzin gümrüğe değil, il özel idaresinin tankına."
+    }
+   ],
+   "tuzak": [
+    "Kaçak akaryakıtı gümrük idaresi değil, il özel idaresi veya YİKOB teslim alır.",
+    "Ücret yüzde 1 değil, günlük binde birdir."
+   ]
+  },
+  {
+   "id": "tasfiye",
+   "ad": "Tahsis, satış ve iade",
+   "dk": 25,
+   "maddeler": [
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "amac": "Kaçak akaryakıtın kime tahsis edildiğini, ne zaman satıldığını ve beraatte ne ödeneceğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Önce tahsis",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Tasfiyenin ilk yolu kamuya bedelsiz tahsistir. En az üç kişilik komisyon karar verir; sıra, akaryakıt kaçakçılığıyla mücadele eden birimler, sonra o yerdeki kamu kurumları, sonra il dışındakilerdir.",
+      "Hudut kapısında elkonulan akaryakıt ise önce gümrük idaresine tahsis edilir. Tahsis alan 15 günde teslim almazsa hak başkasına geçer."
+     ],
+     "ornek": "Akaryakıt 3 Mart’ta jandarmaya tahsis edildi, 20 Mart’a kadar alınmadı. Süre dolmuştur; tahsis iptal sayılır."
+    },
+    {
+     "b": "Satış",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Teknik düzenlemeye uygun olup tahsis edilemeyen akaryakıt ihaleyle satılır. İhaleye yalnız gerekli lisans ya da uygunluk yazısı olanlar girebilir.",
+      "İhale, analiz raporu geldikten sonra bir ay içinde yapılır. Tahmini bedelin tabanı, vergisiz rafineri çıkış bedelinin yüzde 65’idir."
+     ]
+    },
+    {
+     "b": "Kalitesiz akaryakıt",
+     "m": [
+      "18"
+     ],
+     "p": [
+      "Teknik düzenlemeye uymayan ürün piyasaya verilemez; en yakın rafinericiye satılır ve rafinerici almakla yükümlüdür.",
+      "Sahipsiz yakalanan akaryakıtın marker ölçümü yetersizse analiz bile beklenmez, doğrudan uygunsuz sayılır."
+     ],
+     "dikkat": "Rafinerinin üretimine zarar vereceği akredite laboratuvarla kanıtlanan ürün bertaraf edilir."
+    },
+    {
+     "b": "Marker",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Satılan akaryakıta alıcı tarafından usulünce ulusal marker eklenir; böylece ürün yasal piyasaya döner.",
+      "Kamuya bedelsiz tahsis edilen akaryakıta marker eklenmez, çünkü ticari faaliyete konu edilmez."
+     ]
+    },
+    {
+     "b": "Gümrüğe terk edilen akaryakıt",
+     "m": [
+      "19"
+     ],
+     "p": [
+      "Kanunun 164 üncü maddesine göre gümrüğe terk edilen akaryakıt kaçak eşya değildir. Teknik düzenlemeye uygunsa önce gümrük idaresinin kullanımına, fazlası diğer kamu kurumlarına verilir.",
+      "Tahsis edilemeyeni Tasfiye Yönetmeliğine göre tasfiye edilir."
+     ]
+    },
+    {
+     "b": "Beraat ve iade",
+     "m": [
+      "20"
+     ],
+     "p": [
+      "Akaryakıt satıldıktan sonra mahkeme iadeye karar verirse satış bedelinden vergiler düşülür, elkoyma tarihinden kararın kesinleşmesine kadar kanuni faiz eklenir ve ödenir.",
+      "Tahsis edilmişse ortada satış bedeli yoktur; rafinericiye satış bedeline göre hesap yapılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Kaçak akaryakıt için ilk yol satış değil, kamuya bedelsiz tahsistir.",
+    "Tahsis edilemeyen ve kaliteli olan ihaleyle satılır; kalitesiz olan rafineriye gider.",
+    "Mahkeme iadeye karar verirse akaryakıt yerine para ödenir."
+   ],
+   "sinav": [
+    "Tahsiste ilk sıra akaryakıt kaçakçılığıyla mücadele eden birimlerindir (m.16).",
+    "Hudut kapısında elkonulan akaryakıt önce gümrük idaresine tahsis edilir (m.16).",
+    "Tahsis edilen akaryakıt 15 gün içinde teslim alınır, alınmazsa tahsis iptal sayılır (m.16).",
+    "İhale, analiz raporu geldikten sonra bir ay içinde yapılır (m.17).",
+    "Teknik düzenlemeye uygun olmayan akaryakıt en yakın rafinericiye satılır (m.18).",
+    "İadede satış bedeline kanuni faiz eklenir (m.20)."
+   ],
+   "analiz": [
+    {
+     "m": "15",
+     "p": "Bedelsiz tahsis edilen akaryakıta ulusal marker eklenmez; satılanda alıcının lisansı aranır."
+    },
+    {
+     "m": "17",
+     "p": "Tahmini satış bedeli, rafineri çıkış fiyatından vergiler düşüldükten sonra kalanın yüzde 65’inden aşağı olamaz."
+    },
+    {
+     "m": "19",
+     "p": "Gümrüğe terk edilen akaryakıt tahsis edilemezse Tasfiye Yönetmeliğine göre tasfiye edilir."
+    },
+    {
+     "m": "18",
+     "p": "Rafinerici uygun olmayan akaryakıtı almakla yükümlüdür; ancak üretime zarar vereceği kanıtlanırsa bertarafa gider."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç yol",
+     "basliklar": [
+      "Akaryakıt",
+      "Ne yapılır?"
+     ],
+     "satirlar": [
+      [
+       "Tahsis edilebilen",
+       "Kamuya bedelsiz tahsis"
+      ],
+      [
+       "Uygun ama tahsis edilemeyen",
+       "Lisans sahiplerine ihaleyle satış"
+      ],
+      [
+       "Teknik düzenlemeye aykırı",
+       "En yakın rafinericiye satış"
+      ]
+     ]
+    },
+    {
+     "ad": "Tahsis sırası",
+     "basliklar": [
+      "Sıra",
+      "Kime?"
+     ],
+     "satirlar": [
+      [
+       "Birinci",
+       "Akaryakıt kaçakçılığıyla mücadele eden birimler"
+      ],
+      [
+       "İkinci",
+       "Muhafaza edildiği yerdeki kamu kurumları"
+      ],
+      [
+       "Üçüncü",
+       "İl dışındaki kamu kurumları"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "16",
+     "f": "4",
+     "alinti": "gümrük idarelerine bedelsiz tahsis edilerek tasfiye edilir",
+     "anlam": "Hudut kapısı."
+    },
+    {
+     "m": "16",
+     "f": "5",
+     "alinti": "onbeş gün içerisinde teslim alınır",
+     "anlam": "Teslim süresi."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "numune analiz raporunun laboratuvardan geldiği tarihten başlayarak bir ay içerisinde gerçekleştirilir",
+     "anlam": "İhale süresi."
+    },
+    {
+     "m": "20",
+     "f": "1",
+     "alinti": "elkoyma tarihinden kararın kesinleştiği tarihe kadar geçen süre için kanuni faiz ilave edilerek",
+     "anlam": "İadede faiz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "akaryakit-tasfiye-k1",
+     "deste": "sure",
+     "on": "Tahsis edilen akaryakıt kaç günde alınır?",
+     "arka": "15 gün",
+     "m": "16"
+    },
+    {
+     "id": "akaryakit-tasfiye-k2",
+     "deste": "sure",
+     "on": "Tasfiye ihalesi ne zaman yapılır?",
+     "arka": "Analiz raporundan sonra bir ay içinde",
+     "m": "17"
+    },
+    {
+     "id": "akaryakit-tasfiye-k3",
+     "deste": "makam",
+     "on": "Hudut kapısında elkonulan önce kime tahsis edilir?",
+     "arka": "Gümrük idaresine",
+     "m": "16"
+    },
+    {
+     "id": "akaryakit-tasfiye-k4",
+     "deste": "makam",
+     "on": "Kalitesiz akaryakıt kime satılır?",
+     "arka": "En yakın rafinericiye",
+     "m": "18"
+    },
+    {
+     "id": "akaryakit-tasfiye-k5",
+     "deste": "sayi",
+     "on": "Tahsis komisyonu en az kaç kişidir?",
+     "arka": "Üç",
+     "m": "16"
+    },
+    {
+     "id": "akaryakit-tasfiye-k6",
+     "deste": "oran",
+     "on": "Tahmini satış bedelinin alt sınırı?",
+     "arka": "Vergisiz rafineri çıkış bedelinin yüzde 65’i",
+     "m": "17"
+    },
+    {
+     "id": "akaryakit-tasfiye-k7",
+     "deste": "kavram",
+     "on": "Tahsis edilene marker eklenir mi?",
+     "arka": "Hayır",
+     "m": "15"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Kaçak akaryakıt ne olur?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Analizde teknik düzenlemeye uygun mu?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "r"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Hudut kapısında mı elkonuldu?",
+      "secenek": [
+       [
+        "Evet",
+        "g"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Tahsis isteyen kamu kurumu var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "t"
+       ],
+       [
+        "Hayır",
+        "s"
+       ]
+      ]
+     },
+     "r": {
+      "sonuc": "En yakın rafinericiye satılır.",
+      "m": "18"
+     },
+     "g": {
+      "sonuc": "Önce gümrük idaresine bedelsiz tahsis edilir.",
+      "m": "16"
+     },
+     "t": {
+      "sonuc": "Sıraya göre bedelsiz tahsis edilir.",
+      "m": "16"
+     },
+     "s": {
+      "sonuc": "Lisans sahiplerine ihaleyle satılır.",
+      "m": "17"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Önce kamunun deposu, sonra ihale; bozuk olan rafineriye."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 gün al, 1 ayda ihale, yüzde 65 taban."
+    }
+   ],
+   "tuzak": [
+    "İlk yol satış değil, bedelsiz tahsistir.",
+    "İadede akaryakıtın kendisi değil, vergisiz bedel ile faiz ödenir."
+   ]
+  }
+ ]
+}
