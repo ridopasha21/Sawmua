@@ -30,8 +30,15 @@ KARGO_EK = [
     ('IHRYON', '7.5.10365', [9]),
     ('BITKI', '7.5.46235', [17]),
 ]
+# Gümrük kıymeti bölümünde (kiymet/) anılanlar: kıymet maddeleri ve royalti tebliği.
+KIYMET_EK = [
+    ('GK', '1.5.4458', [*range(23, 32), 65, 181, 193, 197, 211, 234]),
+    ('GY', '7.5.13472', [*range(43, 58), 115, 116, 120, 375, 403, 587]),
+    ('KIYMET', '9.5.19831', list(range(1, 13))),
+]
 _MBS = 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTertip=5&'
 EK_KAYNAK = {
+    'KIYMET': {'ad': 'Gümrük Genel Tebliği (Gümrük Kıymeti) (Seri No: 2)', 'url': _MBS + 'MevzuatNo=19831&MevzuatTur=9'},
     'KARGO': {'ad': 'Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)', 'url': _MBS + 'MevzuatNo=39511&MevzuatTur=9'},
     'IHRYON': {'ad': 'İhracat Yönetmeliği', 'url': _MBS + 'MevzuatNo=10365&MevzuatTur=7'},
     'BITKI': {'ad': 'Bitki Karantinası Yönetmeliği', 'url': _MBS + 'MevzuatNo=46235&MevzuatTur=7'},
@@ -43,10 +50,12 @@ def bolum_basligi_at(t):
 
 def ek_maddeler():
     out = {}
-    for k, dosya, nolar in [(k, d, n) for k, (d, n) in EK.items()] + KARGO_EK:
+    for k, dosya, nolar in [(k, d, n) for k, (d, n) in EK.items()] + KARGO_EK + KIYMET_EK:
         maddeler = {x['n']: x['t'] for x in json.loads((KOK / f'data/mevzuat/metin/{dosya}.json').read_text(encoding='utf-8')) if x.get('n')}
         for n in nolar:
-            out[f'{k}:{n}'] = f'MADDE {n} – ' + duz(re.sub(r'\[\d+\]', '', bolum_basligi_at(maddeler[str(n)])))
+            m = bolum_basligi_at(maddeler[str(n)])
+            m = re.sub(r'(?<=[a-zçğıöşü]),27(?=\s)', ',', re.sub(r'\s*\(\d{1,3}\)(?=\s*$|\s*\n)', '', re.sub(r'^\s*\[\d+\]\s*–\s*', '', m)))      # dipnot işaretleri
+            out[f'{k}:{n}'] = f'MADDE {n} – ' + duz(re.sub(r'\[\d+\]', '', m))
     return out
 
 def yaz(kaynaklar, veri):

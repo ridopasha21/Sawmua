@@ -1145,6 +1145,16 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `panel.css` içindeki `body` yazısı `"Times New Roman",Times,Tinos,serif`; Tinos dosyaları `yazi/` altında (SIL OFL). Harfler küçük göründüğü için `font-size-adjust:.5` verildi. Yeni sayfada ayrı yazı tipi yazılmaz; tuvale (canvas) yazı çizen kod aynı listeyi kullanır.
 - KEMT ekranı da `panel.css` üzerinden bu yazıyı alır; hesap, form ve çıktı düzenine dokunulmadı.
 
+### 24.12.2026 · Claude · Menşe bölümü
+
+- Sayfa `mense/`, motor `modules/mense-rehber.js`, veri `data/mense/`. `modules/mense.js` başka iştir: ülkeye göre vergi sütunlarını okur.
+- Elle yenilenen veri `data/mense/anlasmalar.js` içindedir: anlaşma kayıtları ve PEM Matrisi (`SATIRLAR`, `MATRIS_TARIHI`). Bakanlık yeni matris yayımlarsa yalnız bu ikisi değişir. Ukrayna 20.5.2026 tablosunda yok; yeni tabloda eklenir. Mısır’da iki kural takımının birlikte uygulanması, ikinci duyuruyla biter.
+- Maldivler’in Menşe Yönetmeliği yayımlandı ama Bakanlık sayfası anlaşmayı hâlâ onay sürecinde gösteriyordu; kayıtta bu yazılıdır.
+- 2006/10895 sayılı Karar kitaplıkta yok. Özetler Resmî Gazete’deki ilk metinden (28.9.2006) ve 8.1.2026 tarihli değişiklikten yazıldı; aradaki değişiklikler ayrıca kontrol edilmeli.
+- `modules/madde-metni.js` artık `kitaplikKaydet` ile Mevzuat kitaplığındaki dosyalardan madde açabilir; öbür sayfaların davranışı değişmedi.
+- `tests/mense-rehber.test.js` bütün dayanakların maddesini ve anlaşma sürelerini yönetmelik metninden doğrular.
+- `kemt/index.html`: yalnız menüye Menşe bağlantısı eklendi; hesaba, forma ve çıktıya dokunulmadı.
+
 ### 24.12.2026 · Claude · Hızlı Kargo bölümü
 
 - Proje sahibi, Taşıt ve Yolcu gibi hızlı kargoyu ithalat ve ihracat yönüyle baştan sona öğreten bir bölüm istedi. Sayfa `kargo/`, motor `modules/kargo.js`, veri `data/kargo/` (mevzuat, eşya, sorular, olaylar), testler `tests/kargo.test.js` ve `e2e/kargo.spec.js`.
@@ -1153,3 +1163,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Genelge madde numaraları değişikliklerden sonraki sırayladır. Genelgenin ekindeki kod listesi elimizde olmadığı için yalnız metinde açıklanan kodlar yazıldı. 2012/11 sayılı Tebliğ (hayvansal ürün) ve 2024/1 sayılı Nakit Kontrolleri Genelgesi işlenmedi.
 - Usulsüzlük cezasının ve öteki yıllık tutarların TL karşılığı yazılmadı. HİZMETE ÖZEL belge kullanılmadı.
 - `kemt/` içinde yalnız menüye satır eklendi; hesap, form ve çıktı değişmedi.
+
+### 24.12.2026 · Claude · Gümrük kıymeti bölümü
+
+- Sayfa `kiymet/`, motor `modules/kiymet.js`, veri `data/kiymet/` (dersler, bilgi bankası, olaylar, mevzuat). Bileşenler `tasit/style.css` dosyasındandır.
+- Metinlerde atıf “GK m.27/1-e”, “GY m.51/9”, “Tebliğ m.7/3” ve “2012/29 sayılı Genelge” diye yazılır, `atifParcala` bağlar. “Genelge m.X” yazılmaz; yanlış belgeye bağlanır. `tests/kiymet.test.js` her atfın fıkrasını ve bendini arar.
+- Zorunlu gider boşsa hesap yapılmaz. %10 navlun ve %3 sigorta yalnız kullanıcı şartların tamam olduğunu seçerse uygulanır (GY m.51/9).
+- Her yıl değişen TL tutarları yazılmaz. 2012/29 sayılı Genelge kendi içinde tutarsızdır; derste belirtildi.
+- `kemt/index.html` yalnız menü bağlantısı için değişti; hesaba, forma ve çıktıya dokunulmadı.
