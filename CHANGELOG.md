@@ -6,6 +6,11 @@
 - 11 konu, 60 soru. Akademi’de artık 123 ders, 2024 soru var.
 - 2017/4 sayılı Tebliğ’in Danıştay’ca iptal edilen cümleleri derse alınmadı.
 
+## 24.12.2026: Her sayfanın altında hata bildirme bölümü
+
+- Hata gören kişi, sayfanın altındaki bölümden r.kardas@ticaret.gov.tr adresine e-posta yazabilir; konu satırına sayfanın adı kendiliğinden gelir. “Adresi kopyala” düğmesi, e-posta uygulaması açılmayan bilgisayarlar içindir.
+- Site kendisi bir şey göndermez. Bölüm yazdırılan belgelerde çıkmaz.
+
 ## 24.12.2026: Sitenin yazısı Times New Roman
 
 - Bütün sayfaların yazı tipi proje sahibinin isteğiyle Times New Roman oldu. Bu yazı bulunmayan cihazlarda (ör. Android) ölçüsü aynı olan, serbest lisanslı Tinos yüklenir.
