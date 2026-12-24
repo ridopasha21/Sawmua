@@ -1,0 +1,212 @@
+{
+ "id": "kapilar",
+ "ad": "Sivil Hava Meydanları, Limanlar ve Sınır Kapıları Yönetmeliği",
+ "kisa": "Sınır kapıları",
+ "belge": "21.5.979707",
+ "aciklama": "Vali ve mülki idare amirinin yetkisi, arama, giriş kartı ve güvenlik kurulları.",
+ "konular": [
+  {
+   "id": "kapi",
+   "ad": "Sınır kapısında yetki, arama ve güvenlik",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "13",
+    "14",
+    "15",
+    "18",
+    "19",
+    "25",
+    "26",
+    "27",
+    "31"
+   ],
+   "amac": "Sınır kapısında, limanda ve hava meydanında kimin ne yetkisi olduğunu bilmek.",
+   "temel": [
+    "Bir sınır kapısında polis, gümrük, sağlık gibi birçok kurum vardır. Hepsini bir kişi bir araya getirir: mülki idare amiri.",
+    "Bu yetki asıl olarak valinindir; vali yardımcısına veya kaymakama devredebilir.",
+    "Kapıya herkes giremez, giriş kartı gerekir."
+   ],
+   "sinav": [
+    "Dayanak 5442 sayılı İl İdaresi Kanunu ek m.1 (m.3). Kurumların teknik hizmeti ve ticari faaliyeti kapsam dışıdır (m.2).",
+    "Vali yetkisini vali yardımcısına veya kaymakama devreder ama denetler, gerekirse kendisi kullanır (m.6).",
+    "Arama emri yazılıdır; acil durumda sözlü verilir, en kısa zamanda yazıyla teyit edilir (m.8).",
+    "Gümrüklü alanda aramayı gümrük ve gümrük muhafaza, diğer sahada kolluk yapar (m.8).",
+    "Mülki idare amiri uyarma ve kınama cezası verebilir; itiraz valiyedir (m.11).",
+    "Merkez Güvenlik Kurulu yılda iki defa (m.18), Güvenlik Komisyonu her ay (m.19) toplanır."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Giriş kartı için hem güvenlik tahkikatı yapılır hem Kaçakçılık Bilgi Bankasına sorulur; onay mülki idare amirliğinindir."
+    },
+    {
+     "m": "8",
+     "p": "Aramada gümrük mührünün sökülmesi gerekiyorsa ilgili kuruluşun katılımı sağlanır."
+    },
+    {
+     "m": "13",
+     "p": "Birinci derece amirin görevden uzaklaştırılmasında valinin muvafakati gerekir; diğerlerinde mülki idare amiri kendiliğinden karar verir."
+    },
+    {
+     "m": "15",
+     "p": "Yazışma mülki idare amirliği aracılığıyla yapılır; teknik, istatistiki, mali ve ticari konular doğrudan yazılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kurul ve Komisyon",
+     "basliklar": [
+      "Ölçüt",
+      "Merkez Güvenlik Kurulu",
+      "Güvenlik Komisyonu"
+     ],
+     "satirlar": [
+      [
+       "Düzey",
+       "Ülke geneli",
+       "Kapı, liman, hava meydanı"
+      ],
+      [
+       "Başkan",
+       "Görevlendirilen İçişleri Bakan Yardımcısı",
+       "Mülki idare amiri"
+      ],
+      [
+       "Toplantı",
+       "Yılda iki defa",
+       "Her ay"
+      ],
+      [
+       "Madde",
+       "18",
+       "19"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "sözlü olarak verilen emir derhal yerine getirilir ve bu emir en kısa zamanda yazı ile teyit edilir",
+     "anlam": "Acil arama."
+    },
+    {
+     "m": "8",
+     "f": "4",
+     "alinti": "gümrüklü alanlarda gümrük ve gümrük muhafaza diğer sahalarda ise kolluk görevlileri",
+     "anlam": "Aramayı yapan."
+    },
+    {
+     "m": "11",
+     "f": "3",
+     "alinti": "uyarma ve kınama cezası verebilir",
+     "anlam": "Disiplin yetkisi."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "vali yardımcısına veya kaymakama devredebilir",
+     "anlam": "Yetki devri."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kapilar-kapi-k1",
+     "deste": "makam",
+     "on": "Sınır kapısında yetkiyi kim devreder?",
+     "arka": "Vali",
+     "m": "6"
+    },
+    {
+     "id": "kapilar-kapi-k2",
+     "deste": "makam",
+     "on": "Gümrüklü alanda aramayı kim yapar?",
+     "arka": "Gümrük ve gümrük muhafaza",
+     "m": "8"
+    },
+    {
+     "id": "kapilar-kapi-k3",
+     "deste": "makam",
+     "on": "Mülki idare amirinin cezasına itiraz nereye?",
+     "arka": "Valiye",
+     "m": "11"
+    },
+    {
+     "id": "kapilar-kapi-k4",
+     "deste": "sayi",
+     "on": "Merkez Güvenlik Kurulu yılda kaç kez toplanır?",
+     "arka": "2",
+     "m": "18"
+    },
+    {
+     "id": "kapilar-kapi-k5",
+     "deste": "sure",
+     "on": "Güvenlik Komisyonu ne sıklıkla toplanır?",
+     "arka": "Her ay",
+     "m": "19"
+    },
+    {
+     "id": "kapilar-kapi-k6",
+     "deste": "makam",
+     "on": "Uçak güvenliğinde temel sorumlu kim?",
+     "arka": "İşletmeci",
+     "m": "25"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Yetki basamakları",
+    "katlar": [
+     {
+      "ad": "Vali",
+      "alt": "Yetkinin asıl sahibi",
+      "ayrinti": [
+       "Koordinasyon ve denetim (m.5).",
+       "Yetkisini devreder, gerekirse kendisi kullanır (m.6)."
+      ]
+     },
+     {
+      "ad": "Mülki idare amiri",
+      "alt": "Vali yardımcısı veya kaymakam",
+      "ayrinti": [
+       "Arama emri verir (m.8).",
+       "Güvenlik Komisyonuna başkanlık eder (m.19)."
+      ]
+     },
+     {
+      "ad": "Görevli kuruluşlar",
+      "alt": "Gümrük, polis, sağlık ve diğerleri",
+      "ayrinti": [
+       "Bilgi paylaşır, yardımlaşır (m.9)."
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Orkestra gibi: gümrük davul, polis keman, şef mülki idare amiri."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Kurul yılda 2, Komisyon yılda 12."
+    }
+   ],
+   "tuzak": [
+    "Yetki devri valinin sorumluluğunu bitirmez.",
+    "Acil hâlde sözlü arama emri verilebilir.",
+    "Kurumların teknik işleri mülki idare amirine bağlanmaz."
+   ]
+  }
+ ]
+}

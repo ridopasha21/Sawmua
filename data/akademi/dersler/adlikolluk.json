@@ -1,0 +1,223 @@
+{
+ "id": "adlikolluk",
+ "ad": "Adli Kolluk Yönetmeliği",
+ "kisa": "Adli kolluk",
+ "belge": "7.5.8201",
+ "aciklama": "Adli kolluğun görevi, savcıyla ilişkisi, delil toplama ve denetim.",
+ "konular": [
+  {
+   "id": "esaslar",
+   "ad": "Adli kolluğun görevi, emir ve denetimi",
+   "dk": 30,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Bir suç soruşturmasında kolluğun kimden emir alacağını ve kime haber vereceğini bilmek.",
+   "temel": [
+    "Bir suç işlenince onu araştıran görevlilere adli kolluk denir.",
+    "Soruşturmanın başında Cumhuriyet savcısı vardır; adli kolluk onun sözünü dinler.",
+    "Gümrük muhafazada da adli kolluk vardır."
+   ],
+   "sinav": [
+    "Gümrükte en üst dereceli kolluk amiri: gümrük muhafaza kaçakçılık ve istihbarat müdürü (m.3).",
+    "Adli görevi olmayan üst, soruşturmayla ilgili emir veremez (m.5).",
+    "Özlük işlerini kendi teşkilatı yürütür (m.5).",
+    "İhbar, şikâyet, el konulan olay ve yakalama derhâl Cumhuriyet başsavcılığına ve en üst dereceli kolluk amirine bildirilir (m.6).",
+    "Savcı emrini yazılı, acele hâlde sözlü verir; sözlü emir hemen yerine getirilir (m.6).",
+    "Şüphelinin lehine ve aleyhine olan bütün deliller toplanır, fezlekeyle sunulur (m.6).",
+    "Başsavcı her yıl sonunda adli kolluk sorumluları hakkında değerlendirme raporu düzenler (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Adli kolluk iki yönlüdür: adli işte savcının, öteki işlerde kendi üstlerinin emrindedir."
+    },
+    {
+     "m": "6",
+     "p": "Suçüstü veya gecikmesinde sakınca bulunan hâlde savcıya erişilemezse sulh ceza hâkimi soruşturma işlemlerini yapabilir."
+    },
+    {
+     "m": "7",
+     "p": "Gerektiğinde veya savcının isteğiyle öteki kolluk birimleri de adli kolluk görevi yapar."
+    },
+    {
+     "m": "13",
+     "p": "Denetim yalnız evrak üzerinde değildir; savcı nezarethaneyi ve gözaltı kayıtlarını da denetler."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Adli görev ve diğer görev",
+     "basliklar": [
+      "Ölçüt",
+      "Adli görev",
+      "Diğer hizmetler"
+     ],
+     "satirlar": [
+      [
+       "Emir veren",
+       "Cumhuriyet savcısı",
+       "Kendi üstleri"
+      ],
+      [
+       "Örnek",
+       "Delil toplama, fezleke",
+       "Suçu önleme, devriye"
+      ],
+      [
+       "Madde",
+       "6",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "adlî görevi bulunmayan üstleri tarafından, yürütülen soruşturma ile ilgili emir ve talimat verilemez",
+     "anlam": "Emir yasağı."
+    },
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "derhâl Cumhuriyet başsavcılığına ve en üst dereceli kolluk amirine bildirir",
+     "anlam": "Bildirim."
+    },
+    {
+     "m": "6",
+     "f": "6",
+     "alinti": "sözlü emrin gereğini yerine getirir",
+     "anlam": "Yazı beklenmez."
+    },
+    {
+     "m": "6",
+     "f": "8",
+     "alinti": "şüphelinin lehine veya aleyhine olan tüm delilleri",
+     "anlam": "Tarafsız delil toplama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "adlikolluk-esaslar-k1",
+     "deste": "makam",
+     "on": "Adli görevlerde emri kim verir?",
+     "arka": "Cumhuriyet savcısı",
+     "m": "6"
+    },
+    {
+     "id": "adlikolluk-esaslar-k2",
+     "deste": "makam",
+     "on": "Gümrükte en üst dereceli kolluk amiri kim?",
+     "arka": "Gümrük muhafaza kaçakçılık ve istihbarat müdürü",
+     "m": "3"
+    },
+    {
+     "id": "adlikolluk-esaslar-k3",
+     "deste": "makam",
+     "on": "Değerlendirme raporunu kim düzenler?",
+     "arka": "Cumhuriyet başsavcısı",
+     "m": "11"
+    },
+    {
+     "id": "adlikolluk-esaslar-k4",
+     "deste": "sure",
+     "on": "Değerlendirme raporu ne zaman?",
+     "arka": "Her yılın sonunda",
+     "m": "11"
+    },
+    {
+     "id": "adlikolluk-esaslar-k5",
+     "deste": "kavram",
+     "on": "Toplanan delil savcıya neyle sunulur?",
+     "arka": "Fezleke",
+     "m": "6"
+    },
+    {
+     "id": "adlikolluk-esaslar-k6",
+     "deste": "kavram",
+     "on": "Hangi deliller toplanır?",
+     "arka": "Lehe ve aleyhe olanların hepsi",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Emri kim verebilir?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İş bir soruşturmayla mı ilgili?",
+      "secenek": [
+       [
+        "Hayır, diğer hizmet",
+        "x"
+       ],
+       [
+        "Evet",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Emir kimden geldi?",
+      "secenek": [
+       [
+        "Cumhuriyet savcısından, sözlü",
+        "y"
+       ],
+       [
+        "Adli görevi olmayan üstten",
+        "z"
+       ],
+       [
+        "Savcıya ulaşılamadı, suçüstü var",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Kendi üstünün emrindedir.",
+      "m": "5"
+     },
+     "y": {
+      "sonuc": "Yazıya dökülmesi beklenmeden yerine getirilir.",
+      "m": "6"
+     },
+     "z": {
+      "sonuc": "Bu üst soruşturmayla ilgili emir veremez.",
+      "m": "5"
+     },
+     "w": {
+      "sonuc": "Sulh ceza hâkimi işlemleri yapabilir.",
+      "m": "6"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İki şapka: soruşturmada savcının şapkası, öteki işte müdürün şapkası."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Hakem gibi: iki takımın da golünü yazar, yalnız aleyhe delil toplamaz."
+    }
+   ],
+   "tuzak": [
+    "Sözlü emir de emirdir.",
+    "Özlük işleri savcılığa geçmez.",
+    "Yalnız aleyhe değil, lehe delil de toplanır."
+   ]
+  }
+ ]
+}

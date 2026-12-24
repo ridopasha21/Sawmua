@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye göreve özel beş ders daha
+
+- Görevde Yükselme Yönetmeliği, Muhasebe Yetkilisi Mutemetleri, Adli Kolluk, 5607’ye göre Elkonulan Eşya ve Sınır Kapıları yönetmelikleri. 5 konu, 45 soru, 34 hafıza kartı. Toplam 35 ders, 598 soru.
+
 ## 24.12.2026: Akademi’ye göreve özel yedi ders
 
 - Taşınır Mal Yönetmeliği, Ön Ödeme Yönetmeliği, 4734 (kamu ihale), 4735 (ihale sözleşmeleri), 474 (tarife cetveli), 2976 (ek mali yükümlülük) ve Gümrük Uzlaşma Yönetmeliği. 12 konu, 87 soru, 78 hafıza kartı. Toplam 30 ders, 553 soru.
