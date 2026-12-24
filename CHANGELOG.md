@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Bilgisayardaki menü ana sayfayla aynı düzende
+
+- Soldaki menüde sıra: Ana sayfa, Mevzuat, Akademi, Vergi Masası, Araştırma, Muayene, Oyunlar. KEMT varakası, Tarife Karşılaştırma, GTİP sörfü, Yolcu muayenesi ve Yabancı plakalı taşıt “Muayene” başlığının altında açılır; bu sayfalardan birindeyken başlık açık gelir.
+- Araştırma sayfasının üst menüsü de aynı düzende; Mevzuat ve Akademi eklendi.
+
 ## 24.12.2026: Akademi’ye göreve özel beş ders daha
 
 - Görevde Yükselme Yönetmeliği, Muhasebe Yetkilisi Mutemetleri, Adli Kolluk, 5607’ye göre Elkonulan Eşya ve Sınır Kapıları yönetmelikleri. 5 konu, 45 soru, 34 hafıza kartı. Toplam 35 ders, 598 soru.
