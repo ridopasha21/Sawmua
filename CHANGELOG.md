@@ -1,11 +1,15 @@
 # Değişiklik geçmişi
 
-## 24.12.2026: Yolcu açıklamaları yenilendi, madde numaraları tıklanır oldu
+## 24.12.2026: Akademi’ye devlet arşivi, istatistik ve perakende ticaret dersleri
 
-- 235/3 Rehberi’ndeki 11 açıklama kutusu resmî metinle karşılaştırılıp yeniden yazıldı. Yeşil hat kutusu artık yolcunun “Gümrüğe tabi eşyam yoktur” demiş sayıldığını, 178. maddedeki şartı ve aykırılığın sonucunu da söylüyor.
-- Açıklamaların içindeki madde numarasına dokununca madde, sayfadan ayrılmadan hemen altında bilgi notu olarak açılır. Önce yalnız anılan fıkra veya bent görünür; “Maddenin tamamı” katlıdır. 5607 Rehberi, Terk ve Ambar, Bilgi Bankası, Örnek Olaylar ve işlem sonucu da böyledir.
-- Düzeltildi: Gümrük Yönetmeliği m.434’ün özeti (terkte yalnız beyannamenin iptali kuralı uygulanır); terk edilen eşyanın satışından artan paranın yolcuya ödenmediği eklendi (GK m.180/1); işlem sonucundaki “18 yaş altı 150 Avro” ifadesi “15 yaş altı” oldu.
-- Düzeltildi: açılan notun içindeki “Resmî kaynağı aç” bağlantısı çalışmıyordu (Araştırma, KEMT ve Taşıt dahil).
+- Üç yeni ders: Devlet Arşiv Hizmetleri Hakkında Yönetmelik, 5429 sayılı Türkiye İstatistik Kanunu, 6585 sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun.
+- 6 konu, 32 soru. Akademi’de artık 91 ders, 1743 soru var.
+
+## 24.12.2026: Akademi’ye güvenlik soruşturması, tebligat ve elektronik ticaret dersleri
+
+- Üç yeni ders: 7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu, Tebligat Kanununun Uygulanmasına Dair Yönetmelik, 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun.
+- 6 konu, 33 soru. Akademi’de artık 88 ders, 1711 soru var.
+- İlanda başka yazımla geçen altı konu (el konulan akaryakıt ve eşya yönetmelikleri, CİMER Yönetmeliği, Bağlayıcı Tarife Bilgisi, Bedelsiz İhracat ve Dahilde İşleme tebliğleri) zaten hazır olan derslerine bağlandı.
 
 ## 24.12.2026: Akademi’ye arama, yakalama ve yer değiştirme dersleri
 
@@ -24,6 +28,13 @@
 - Üç yeni ders: Nakit Kontrolleri Genelgesi (2024/1), Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği, Elkonulan Kaçak Akaryakıt Yönetmeliği. 6 konu, 34 soru; Akademi’de artık 78 ders, 1549 soru var.
 - Genelgenin maddesi olmadığı için metin numaralı başlıklarına ayrıldı (`scripts/akademi-genelge.py`).
 - Yolcu Muayenesi’nde yurt dışına çıkışta Türk parası sınırı düzeltildi: 25.000 TL yerine 185.000 TL (32 sayılı Karar m.3/d; 14.3.2025 tarihli ve 9595 sayılı Karar’la değişti). 2024/1 sayılı Genelgede eski tutar yazıyor.
+
+## 24.12.2026: Yolcu açıklamaları yenilendi, madde numaraları tıklanır oldu
+
+- 235/3 Rehberi’ndeki 11 açıklama kutusu resmî metinle karşılaştırılıp yeniden yazıldı. Yeşil hat kutusu artık yolcunun “Gümrüğe tabi eşyam yoktur” demiş sayıldığını, 178. maddedeki şartı ve aykırılığın sonucunu da söylüyor.
+- Açıklamaların içindeki madde numarasına dokununca madde, sayfadan ayrılmadan hemen altında bilgi notu olarak açılır. Önce yalnız anılan fıkra veya bent görünür; “Maddenin tamamı” katlıdır. 5607 Rehberi, Terk ve Ambar, Bilgi Bankası, Örnek Olaylar ve işlem sonucu da böyledir.
+- Düzeltildi: Gümrük Yönetmeliği m.434’ün özeti (terkte yalnız beyannamenin iptali kuralı uygulanır); terk edilen eşyanın satışından artan paranın yolcuya ödenmediği eklendi (GK m.180/1); işlem sonucundaki “18 yaş altı 150 Avro” ifadesi “15 yaş altı” oldu.
+- Düzeltildi: açılan notun içindeki “Resmî kaynağı aç” bağlantısı çalışmıyordu (Araştırma, KEMT ve Taşıt dahil).
 
 ## 24.12.2026: Akademi’ye silah, uyuşturucu, eski eser ve gemi dersleri
 

@@ -1,0 +1,594 @@
+{
+ "id": "33899",
+ "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik",
+ "kisa": "Devlet Arşiv Yönetmeliği",
+ "belge": "7.5.33899",
+ "aciklama": "Dosyalama, arşive devir, arşivden yararlanma, ayıklama ve imha.",
+ "konular": [
+  {
+   "id": "dosya",
+   "ad": "Belgeden arşive",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "13",
+    "14",
+    "15"
+   ],
+   "amac": "Bir belgenin dosyalanmasını, arşive devrini ve arşivden yararlanmayı sırasıyla öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Arşiv belgesi ne demek?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Bir belgenin arşiv belgesi sayılması için zaman geçmeli, günlük işte rolü kalmamalı ve geleceğe aktarılacak bir değeri olmalıdır.",
+      "Süre ölçüsü iki türlüdür: son işlemden yirmi yıl geçmesi ya da on beş yıl geçtikten sonra kesin sonuca bağlanmış olması. Belgenin kâğıt, film ya da elektronik olması fark etmez."
+     ],
+     "ornek": "Son işlemi 2004’te yapılmış, artık kullanılmayan ve tarihî değeri olan yazışma 2026’da arşiv belgesi olabilir."
+    },
+    {
+     "b": "Dosya kodu ve dosyalama",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Kod kurumun dosya planından seçilir. Konu birden fazlaysa ağırlığı olan konu esas alınır, öbür dosyaya örnek konabilir.",
+      "Bir işlemin yazıları baştan sona tarih sırasıyla ve ekleriyle durur. Konu dosyası yılla birlikte kapanır; uzun süren vaka dosyası iş bitince kapanır."
+     ],
+     "ornek": "2024’te başlayıp 2027’de biten bir soruşturmanın dosyası 2027 yılı esas alınarak kapatılır."
+    },
+    {
+     "b": "Ocak kontrolü ve devir",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Her ocak ayında geçen yılın dosyaları gözden geçirilir: doğru dosyalanmış mı, ekleri yerinde mi, etiketi ve listesi var mı?",
+      "Eksikleri giderilen dosya, yılın ilk üç ayında arşive verilir. Belgenin eki olmayan kitap, broşür ve boş form arşive gönderilmez."
+     ],
+     "dikkat": "Kontrolü birim personeli ile birim belge yöneticisi birlikte yapar."
+    },
+    {
+     "b": "Arşivden yararlanma",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Birimler istek formuyla belge alabilir ama belgeyi kurum dışına çıkaramaz. Kullanım süresini kurum arşivi belirler, yetmezse uzatır.",
+      "Arşiv belgesi niteliği kazanan belgenin aslı dışarı verilmez. Bir hakkın ispatı gerekiyorsa örnek verilir veya bilirkişi belgeyi yerinde inceler."
+     ],
+     "ornek": "Mahkeme eski bir sicil belgesini istedi. Aslı gönderilmez; örneği verilir ya da bilirkişi arşivde inceler."
+    },
+    {
+     "b": "Gizlilik ve koruma",
+     "m": [
+      "5",
+      "7"
+     ],
+     "p": [
+      "Gizli belge, gizliliği kaldırılana kadar gizli kalır. Devlet Arşivlerine devredilmesi bunu değiştirmez.",
+      "Kurum belgeyi yangın, su, nem ve hırsızlığa karşı korur. Elektronik belge için yedek alır ve felaket hâlinde kurtarma planı yapar."
+     ]
+    }
+   ],
+   "temel": [
+    "Her belge arşiv belgesi değildir; süre, işlev ve kalıcı değer birlikte aranır.",
+    "Merkezde kurum arşivi, taşrada merkezi arşiv kurulur. Birim arşivi isteğe bağlıdır.",
+    "Belge asıl düzeni bozulmadan saklanır."
+   ],
+   "sinav": [
+    "Arşiv belgesi, son işleminden 20 yıl geçmiş ya da 15 yıl geçtikten sonra kesin sonuca bağlanmış belgedir (m.4).",
+    "Uygunluk kontrolü her yıl ocak ayında yapılır (m.13).",
+    "İşlemi biten dosya izleyen yılın ilk üç ayında arşive devredilir (m.14).",
+    "Arşiv belgesinin aslı dışarı verilmez, usulünce örnek verilebilir (m.8).",
+    "Birden çok konusu olan yazıda ağırlıklı konunun kodu kullanılır (m.10).",
+    "Gelen yazının dosya kodu cevap yazısında doğrudan esas alınmaz (m.10).",
+    "Raflarda sıra soldan sağa, gözlerde yukarıdan aşağıyadır (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "20 yılı dolduran ama işte hâlâ kullanılan belge arşivlik belge sayılır; henüz arşiv belgesi olmaz."
+    },
+    {
+     "m": "7",
+     "p": "Gizlilik, belge Devlet Arşivlerine geçince kendiliğinden kalkmaz. Karar, kurumun görüşü alındıktan sonra Başkanlıkça verilir."
+    },
+    {
+     "m": "11",
+     "p": "Uzun süren işlerin dosyası yıl sonunda değil, işlem tamamlandığında kapatılır."
+    },
+    {
+     "m": "13",
+     "p": "Gizlilik dereceli dosyanın etiketine içindeki en yüksek derece yazılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Arşiv türleri",
+     "basliklar": [
+      "Arşiv",
+      "Nerede?",
+      "Zorunlu mu?"
+     ],
+     "satirlar": [
+      [
+       "Birim arşivi",
+       "Birimin içinde",
+       "Hayır, ihtiyaç hâlinde"
+      ],
+      [
+       "Kurum arşivi",
+       "Merkez teşkilatı",
+       "Evet"
+      ],
+      [
+       "Merkezi arşiv",
+       "Taşra, bölge ve yurt dışı teşkilatı",
+       "Evet"
+      ]
+     ]
+    },
+    {
+     "ad": "İki belge türü",
+     "basliklar": [
+      "Konu",
+      "Arşivlik belge",
+      "Arşiv belgesi"
+     ],
+     "satirlar": [
+      [
+       "Süre",
+       "Dolmamış olabilir",
+       "20 yıl veya sonuçlanmışsa 15 yıl"
+      ],
+      [
+       "Günlük işte rolü",
+       "Var veya sürebilir",
+       "Yok"
+      ],
+      [
+       "Kalıcı değer",
+       "İleride belirlenir",
+       "Vardır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "Son işlem tarihi üzerinden yirmi yıl geçmiş veya on beş yıl geçtikten sonra kesin sonuca bağlanmış",
+     "anlam": "Süre."
+    },
+    {
+     "m": "8",
+     "f": "4",
+     "alinti": "aslı hiç bir sebep ve suretle, arşivlerden veya bulundukları yerlerden dışarıya verilemez",
+     "anlam": "Asıl belge."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "merkez teşkilatında “Kurum Arşivi”, taşra, bölge ve yurt dışı teşkilatlarında ise “Merkezi Arşiv”ler kurmakla yükümlüdür",
+     "anlam": "Arşiv kurma."
+    },
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "müteakip takvim yılının ilk üç ayı içerisinde arşivlere devredilir",
+     "anlam": "Devir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "33899-dosya-k1",
+     "deste": "sure",
+     "on": "Uygunluk kontrolü ne zaman yapılır?",
+     "arka": "Her yıl ocak ayında",
+     "m": "13"
+    },
+    {
+     "id": "33899-dosya-k2",
+     "deste": "sure",
+     "on": "Dosyalar arşive ne zaman devredilir?",
+     "arka": "İzleyen yılın ilk üç ayında",
+     "m": "14"
+    },
+    {
+     "id": "33899-dosya-k3",
+     "deste": "kavram",
+     "on": "Taşrada hangi arşiv kurulur?",
+     "arka": "Merkezi arşiv",
+     "m": "9"
+    },
+    {
+     "id": "33899-dosya-k4",
+     "deste": "kavram",
+     "on": "Birden çok konulu yazıda hangi kod verilir?",
+     "arka": "Ağırlıklı konunun kodu",
+     "m": "10"
+    },
+    {
+     "id": "33899-dosya-k5",
+     "deste": "makam",
+     "on": "Devredilmiş belgenin gizliliğini kim kaldırır?",
+     "arka": "Kurumun görüşünü alan Devlet Arşivleri Başkanlığı",
+     "m": "7"
+    },
+    {
+     "id": "33899-dosya-k6",
+     "deste": "kavram",
+     "on": "Yerleştirme nereden başlar?",
+     "arka": "Soldaki ilk rafın sol üst köşesinden",
+     "m": "15"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Belgenin yolculuğu",
+    "adimlar": [
+     {
+      "ad": "Dosyalama",
+      "sure": "İşlem sürerken",
+      "ayrinti": "Tarih sırasıyla, ekleriyle birlikte (m.11)."
+     },
+     {
+      "ad": "Uygunluk kontrolü",
+      "sure": "Ocak",
+      "ayrinti": "Eksikler tamamlanır (m.13)."
+     },
+     {
+      "ad": "Arşive devir",
+      "sure": "İlk üç ay",
+      "ayrinti": "İçerik listesi esas alınır (m.14)."
+     },
+     {
+      "ad": "Ayıklama",
+      "sure": "Marttan başlayarak",
+      "ayrinti": "Komisyon yapar (m.20)."
+     },
+     {
+      "ad": "Devlet Arşivleri",
+      "sure": "Devir kesinleşince en geç bir yıl",
+      "ayrinti": "Arşiv belgesi teslim edilir (m.16)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "20 yıl ya da 15 yıl; ocak kontrol, mart sonuna kadar devir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Merkezde kurum, taşrada merkezi."
+    }
+   ],
+   "tuzak": [
+    "Merkezi arşiv adı yanıltır: merkezde değil taşrada kurulur.",
+    "Gelen yazıdaki dosya kodunu cevaba olduğu gibi yazmak yanlıştır."
+   ]
+  },
+  {
+   "id": "imha",
+   "ad": "Ayıklama, imha ve dijitalleştirme",
+   "dk": 25,
+   "maddeler": [
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "26",
+    "28",
+    "31"
+   ],
+   "amac": "Hangi belgenin kim tarafından, hangi onayla imha edileceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Ayıklama nerede yapılır?",
+     "m": [
+      "17",
+      "18"
+     ],
+     "p": [
+      "Ayıklama ve imha kurum arşivinde ve merkezi arşivde yapılır. Birim kendi dolabındaki dosyayı kendi kararıyla imha edemez.",
+      "İşte rolü süren, saklama süresi dolmamış veya davaya konu olan belgeye dokunulmaz."
+     ],
+     "ornek": "Saklama süresi dolmuş dosya bir idari davada delil. Dava sonuçlanana kadar ayıklamaya alınmaz."
+    },
+    {
+     "b": "Komisyon",
+     "m": [
+      "19",
+      "20"
+     ],
+     "p": [
+      "Komisyona arşivden sorumlu birim amiri ya da belge yöneticisi başkanlık eder. İki üye arşivden, iki üye belgenin ait olduğu birimden gelir.",
+      "Mart ayı başında çalışmaya başlar, eksiksiz toplanır ve oy çokluğuyla karar verir. Emin olunamayan belge saklanır."
+     ],
+     "dikkat": "Taşrada yeterli personel yoksa sayı üçe kadar inebilir, daha aşağı inemez."
+    },
+    {
+     "b": "Listenin kesinleşmesi",
+     "m": [
+      "21"
+     ],
+     "p": [
+      "Komisyon imha listesi hazırlar ve her sayfasını imzalar. Merkezde Devlet Arşivleri Başkanlığının, taşrada kurum arşivinin görüşü alınır.",
+      "Ardından en üst amir veya yetkilendirdiği kişi onaylar. Belge bu ana kadar düzenli saklanır. Liste ve tutanaklar on yıl korunur."
+     ],
+     "ornek": "Bölge müdürlüğünün imha listesi komisyonda kabul edildi. Kurum arşivinin görüşü ve bölge müdürünün onayı olmadan belgeler imha edilemez."
+    },
+    {
+     "b": "İmhanın biçimi",
+     "m": [
+      "22"
+     ],
+     "p": [
+      "Kâğıt, okunamayacak şekilde parçalanır ve geri dönüşüme gider. Elektronik belge, bir daha görülüp kullanılamayacak biçimde sistemden çıkarılır.",
+      "Kendi mevzuatında özel imha yolu olan belgede o kural uygulanır."
+     ],
+     "dikkat": "Belgeleri olduğu gibi çöpe atmak ya da hurdacıya vermek imha değildir."
+    },
+    {
+     "b": "Dijitalleştirme ve devir",
+     "m": [
+      "16",
+      "23",
+      "31"
+     ],
+     "p": [
+      "Taramanın iki amacı vardır: arşiv belgesini tek nüsha olmaktan kurtarmak ve çok kullanılan belgenin yıpranmasını önlemek. İmha edilecek belge taranmaz.",
+      "Devri kesinleşen arşiv belgesi en geç bir yıl içinde Devlet Arşivlerine verilir. Suçta kullanıldığı için müsadere edilen belge ise hüküm kesinleştikten sonra altı ay içinde teslim edilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Ayıklama, saklanacak belge ile saklanmayacak belgeyi ayırmaktır.",
+    "İmhaya komisyon karar verir ama liste onaylanmadan imha yapılamaz.",
+    "Şüphede kalınan belge saklanır."
+   ],
+   "sinav": [
+    "Birim arşivinde kural olarak ayıklama ve imha yapılmaz (m.17).",
+    "Davaya konu belge, dava sonuçlanmadan ayıklanamaz (m.18).",
+    "Komisyon beş kişidir; taşrada personel yetmezse en az üç kişiden oluşur (m.19).",
+    "Komisyon mart ayı başında çalışmaya başlar (m.20).",
+    "Karar oy çokluğuyla alınır, tereddütte belge saklanır (m.20).",
+    "Taşrada imha listesi için kurum arşivinin uygun görüşü gerekir (m.21).",
+    "İmha listeleri ve tutanakları on yıl saklanır (m.21)."
+   ],
+   "analiz": [
+    {
+     "m": "20",
+     "p": "İmhası reddedilen belge sonsuza kadar saklanmaz; sonraki yıllarda yeniden değerlendirilir."
+    },
+    {
+     "m": "21",
+     "p": "Merkezde Devlet Arşivleri Başkanlığının, taşrada kurum arşivinin görüşü alınır. İkisinde de en üst amirin onayı aranır."
+    },
+    {
+     "m": "22",
+     "p": "Parçalama belgenin okunmasını engellemelidir; kâğıt geri dönüşüme verilir."
+    },
+    {
+     "m": "23",
+     "p": "İmha edilecek, sık kullanılmayan belge taranmaz; boşuna emek harcanmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İmha onayı",
+     "basliklar": [
+      "Yer",
+      "Önce görüş",
+      "Sonra onay"
+     ],
+     "satirlar": [
+      [
+       "Merkez teşkilatı",
+       "Devlet Arşivleri Başkanlığı",
+       "Kurumun en üst amiri veya yetkilendirdiği kişi"
+      ],
+      [
+       "Taşra teşkilatı",
+       "Kurum arşivi",
+       "Birimin en üst amiri veya yetkilendirdiği kişi"
+      ]
+     ]
+    },
+    {
+     "ad": "Komisyon",
+     "basliklar": [
+      "Üye",
+      "Sayı"
+     ],
+     "satirlar": [
+      [
+       "Başkan",
+       "1"
+      ],
+      [
+       "Arşiv personeli",
+       "2"
+      ],
+      [
+       "Belgenin birimi",
+       "2"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "herhangi bir davaya konu olan belgeler",
+     "anlam": "İmha yasağı."
+    },
+    {
+     "m": "20",
+     "f": "2",
+     "alinti": "Tereddüt halinde söz konusu belgelerin saklanmasına karar verilmiş sayılır",
+     "anlam": "Şüphe."
+    },
+    {
+     "m": "21",
+     "f": "7",
+     "alinti": "ilgili her türlü belge on yıl süreyle muhafaza edilir",
+     "anlam": "Saklama."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "birim arşivlerinde ayıklama ve imha işlemi yapılmaz",
+     "anlam": "Birim arşivi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "33899-imha-k1",
+     "deste": "sayi",
+     "on": "Komisyon kaç kişidir?",
+     "arka": "Beş; taşrada yetmezse en az üç",
+     "m": "19"
+    },
+    {
+     "id": "33899-imha-k2",
+     "deste": "sure",
+     "on": "Komisyon ne zaman çalışmaya başlar?",
+     "arka": "Mart ayı başında",
+     "m": "20"
+    },
+    {
+     "id": "33899-imha-k3",
+     "deste": "kavram",
+     "on": "Tereddütte ne olur?",
+     "arka": "Belge saklanır",
+     "m": "20"
+    },
+    {
+     "id": "33899-imha-k4",
+     "deste": "makam",
+     "on": "Taşrada imha listesine kim görüş verir?",
+     "arka": "Kurum arşivi",
+     "m": "21"
+    },
+    {
+     "id": "33899-imha-k5",
+     "deste": "sure",
+     "on": "İmha listesi ne kadar saklanır?",
+     "arka": "10 yıl",
+     "m": "21"
+    },
+    {
+     "id": "33899-imha-k6",
+     "deste": "sure",
+     "on": "Müsadere edilen belge ne zaman teslim edilir?",
+     "arka": "Hüküm kesinleştikten sonra altı ay içinde",
+     "m": "31"
+    },
+    {
+     "id": "33899-imha-k7",
+     "deste": "sure",
+     "on": "Faaliyet raporu hangi ay gönderilir?",
+     "arka": "Ocak",
+     "m": "26"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu belge imha edilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Belge bir davaya konu mu ya da saklama süresi sürüyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "n"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Komisyon imhasına karar verdi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "s"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Liste görüş ve onayla kesinleşti mi?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "w"
+       ]
+      ]
+     },
+     "n": {
+      "sonuc": "Ayıklama ve imha işlemine alınamaz.",
+      "m": "18"
+     },
+     "s": {
+      "sonuc": "Saklanır, sonraki yıllarda yeniden değerlendirilir.",
+      "m": "20"
+     },
+     "i": {
+      "sonuc": "Okunamaz hâle getirilip imha edilir, tutanak düzenlenir.",
+      "m": "21"
+     },
+     "w": {
+      "sonuc": "Kesinleşinceye kadar düzenli saklanır.",
+      "m": "21"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Şüphe varsa sakla."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Mart, beş kişi, on yıl."
+    }
+   ],
+   "tuzak": [
+    "Komisyonun imha kararı tek başına yetmez; görüş ve onay da gerekir.",
+    "Komisyon üye tam sayısıyla toplanır ama kararı oy çokluğuyla alır."
+   ]
+  }
+ ]
+}
