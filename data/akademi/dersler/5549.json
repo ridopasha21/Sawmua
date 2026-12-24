@@ -1,0 +1,808 @@
+{
+ "id": "5549",
+ "ad": "Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun",
+ "kisa": "5549 sayılı Kanun",
+ "belge": "1.5.5549",
+ "aciklama": "Yükümlüler, şüpheli işlem bildirimi, yolcunun gümrüğe nakit açıklaması, cezalar ve sır saklama.",
+ "konular": [
+  {
+   "id": "yukumluluk",
+   "ad": "MASAK ve yükümlüler",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "10"
+   ],
+   "amac": "Kimlerin yükümlü olduğunu, müşterinin tanınması ve şüpheli işlem bildiriminin nasıl çalıştığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Aklama neden izlenir?",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Kaçakçılıktan para kazanan kişi onu harcayabilmek için temiz göstermek ister: ev alır, altına çevirir, yurt dışına gönderir. Kanun bu adımda devreye girer.",
+      "Suç geliri, suçtan kaynaklanan malvarlığı değeridir. Aklama suçunun kendisi Türk Ceza Kanunu m.282’de düzenlenir; 5549 ise önleme düzenini kurar."
+     ]
+    },
+    {
+     "b": "Kimler yükümlü?",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Banka ve sigorta gibi finans kuruluşları, taşıma ve posta işi yapanlar, döviz, taşınmaz, değerli maden, nakil vasıtası ve antika ticareti yapanlar, noterler, spor kulüpleri ve sayılan işlerle sınırlı olarak serbest avukatlar yükümlüdür.",
+      "Avukatın savunma görevi sırasında öğrendikleri kapsam dışıdır."
+     ]
+    },
+    {
+     "b": "Müşteriyi tanımak",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Kimlik, işlem yapılmadan önce tespit edilir. Karşıdaki kişi başkası adına geldiyse o başkasının kimliği de öğrenilir. İşlem bittikten sonra kimlik istemek amaca hizmet etmez."
+     ],
+     "ornek": "Bir kişi kuzeni adına büyük tutarda döviz bozduruyor. Hem kişinin hem kuzenin kimliği işlemden önce tespit edilir."
+    },
+    {
+     "b": "Şüpheli işlem bildirimi",
+     "m": [
+      "4",
+      "6",
+      "10"
+     ],
+     "p": [
+      "Paranın yasa dışı yoldan geldiğine dair bilgi, şüphe veya şüphe doğuran bir durum yeterlidir. Kesin kanıt gerekmez, alt tutar da aranmaz. Yarım kalan işlem de bildirilir.",
+      "Devamlı bilgi verme farklıdır: orada şüphe değil, belirlenen tutarın aşılması ölçüdür."
+     ],
+     "dikkat": "Bildirim müşteriye söylenmez. Söylemek hapis cezası gerektirir (m.14)."
+    },
+    {
+     "b": "Bilgi verme ve saklama",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "MASAK ve denetim elemanı bilgi isterse herkes vermek zorundadır; şifreler de buna dâhildir. “Bizim kanunumuza göre gizli” denemez, yalnız savunma hakkı saklıdır.",
+      "Kayıtlar sekiz yıl saklanır."
+     ],
+     "ornek": "Bir müşteriye ait son işlem 14 Mayıs 2026’da yapıldı. Kimlik belgesi 14 Mayıs 2034’e kadar saklanır."
+    }
+   ],
+   "temel": [
+    "Suçtan kazanılan parayı temiz göstermeye aklama denir.",
+    "Banka, kuyumcu, noter gibi meslekler bu parayı ilk görenlerdir; bu yüzden onlara görev verilir.",
+    "Bildirimler MASAK’a, yani Malî Suçları Araştırma Kurulu Başkanlığına yapılır."
+   ],
+   "sinav": [
+    "Kimlik tespiti işlem yapılmadan önce yapılır (m.3).",
+    "Şüpheli işlem, tutarına bakılmaksızın bilgi, şüphe veya şüpheyi gerektiren husus varsa bildirilir (m.4).",
+    "Bildirim yapıldığı, denetim elemanları ve yargılamadaki mahkeme dışında kimseye açıklanamaz (m.4).",
+    "Belgeler ve kayıtlar sekiz yıl saklanır (m.8).",
+    "Yükümlülüğünü yerine getiren kişi hukuki ve cezai bakımdan sorumlu tutulamaz (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Teşebbüs edilip tamamlanmayan işlem de bildirim konusudur."
+    },
+    {
+     "m": "6",
+     "p": "Devamlı bilgi vermede ölçü şüphe değil, Bakanlığın belirlediği tutardır."
+    },
+    {
+     "m": "8",
+     "p": "Sekiz yıl; belgede düzenleme, defterde son kayıt, kimlik belgesinde son işlem tarihinden başlar."
+    },
+    {
+     "m": "7",
+     "p": "Özel kanundaki gizlilik hükmü öne sürülerek bilgi vermekten kaçınılamaz; savunma hakkı saklıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki bildirim",
+     "basliklar": [
+      "Konu",
+      "Şüpheli işlem",
+      "Devamlı bilgi verme"
+     ],
+     "satirlar": [
+      [
+       "Ölçü",
+       "Şüphe",
+       "Belirlenen tutarın aşılması"
+      ],
+      [
+       "Nereye?",
+       "Başkanlığa",
+       "Başkanlığa"
+      ],
+      [
+       "Madde",
+       "4",
+       "6"
+      ]
+     ]
+    },
+    {
+     "ad": "Sekiz yıl ne zaman başlar?",
+     "basliklar": [
+      "Kayıt",
+      "Başlangıç"
+     ],
+     "satirlar": [
+      [
+       "Belge",
+       "Düzenleme tarihi"
+      ],
+      [
+       "Defter ve kayıt",
+       "Son kayıt tarihi"
+      ],
+      [
+       "Kimlik belgesi",
+       "Son işlem tarihi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "işlem yapılmadan önce",
+     "anlam": "Kimlik tespitinin zamanı."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "işlemlerin yükümlüler tarafından Başkanlığa bildirilmesi zorunludur",
+     "anlam": "Şüpheli işlem."
+    },
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "işleme taraf olanlar dahil hiç kimseye açıklayamazlar",
+     "anlam": "Gizlilik."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "sekiz yıl süreyle muhafaza",
+     "anlam": "Saklama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5549-yukumluluk-k1",
+     "deste": "kavram",
+     "on": "Suç geliri nedir?",
+     "arka": "Suçtan kaynaklanan malvarlığı değeri",
+     "m": "2"
+    },
+    {
+     "id": "5549-yukumluluk-k2",
+     "deste": "makam",
+     "on": "Şüpheli işlem nereye bildirilir?",
+     "arka": "MASAK Başkanlığına",
+     "m": "4"
+    },
+    {
+     "id": "5549-yukumluluk-k3",
+     "deste": "sure",
+     "on": "Belgeler kaç yıl saklanır?",
+     "arka": "8 yıl",
+     "m": "8"
+    },
+    {
+     "id": "5549-yukumluluk-k4",
+     "deste": "kavram",
+     "on": "Kimlik tespiti ne zaman yapılır?",
+     "arka": "İşlemden önce",
+     "m": "3"
+    },
+    {
+     "id": "5549-yukumluluk-k5",
+     "deste": "kavram",
+     "on": "Bildirim müşteriye söylenir mi?",
+     "arka": "Hayır",
+     "m": "4"
+    },
+    {
+     "id": "5549-yukumluluk-k6",
+     "deste": "kavram",
+     "on": "Devamlı bilgi vermede ölçü?",
+     "arka": "Belirlenen tutarın aşılması",
+     "m": "6"
+    },
+    {
+     "id": "5549-yukumluluk-k7",
+     "deste": "kavram",
+     "on": "Aklama suçu hangi kanunda?",
+     "arka": "5237 sayılı Türk Ceza Kanunu m.282",
+     "m": "2"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yükümlünün yolu",
+    "adimlar": [
+     {
+      "ad": "Tanı",
+      "sure": "İşlemden önce",
+      "ayrinti": "Kimlik tespit edilir (m.3)."
+     },
+     {
+      "ad": "İzle",
+      "sure": "İşlem sırasında",
+      "ayrinti": "Şüphe var mı diye bakılır (m.4)."
+     },
+     {
+      "ad": "Bildir",
+      "sure": "Başkanlığa",
+      "ayrinti": "Şüpheli işlem veya tutarı aşan işlem (m.4, 6)."
+     },
+     {
+      "ad": "Sus",
+      "sure": "Kimseye",
+      "ayrinti": "Bildirim müşteriye açıklanmaz (m.4)."
+     },
+     {
+      "ad": "Sakla",
+      "sure": "8 yıl",
+      "ayrinti": "Belge ve kayıtlar korunur (m.8)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "cümle",
+     "metin": "Tanı, izle, bildir, sus, sakla."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Sekiz: yatık çizince sonsuz, dosya hep durur."
+    }
+   ],
+   "tuzak": [
+    "Şüpheli işlemde parasal alt sınır aranmaz.",
+    "Bildirimi yapan kişi, bildirim yanlış çıktı diye sorumlu tutulmaz; yükümlülüğünü yerine getirmiştir."
+   ]
+  },
+  {
+   "id": "gumruk",
+   "ad": "Yolcunun nakit açıklaması",
+   "dk": 25,
+   "maddeler": [
+    "16",
+    "17",
+    "19/A",
+    "28"
+   ],
+   "amac": "Yolcunun yanındaki parayla ilgili gümrüğün sorusuna ne zaman, nasıl cevap vereceğini ve yanlış cevabın sonucunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Gümrük memuru için en önemli madde",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Kanunun gümrükle doğrudan ilgili maddesi 16’dır. Türk parası, döviz veya bunlarla ödeme sağlayan belge taşıyan yolcu, gümrük sorarsa tam ve doğru açıklama yapar.",
+      "Yükümlülük girişte de çıkışta da vardır. Memurun sorması gerekir; madde “gümrük idaresinin talebi üzerine” der."
+     ]
+    },
+    {
+     "b": "Yanlış cevabın iki sonucu",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Birincisi, para muhafaza altına alınır. İkincisi, idari para cezası kesilir. Bunlara ek olarak olay şüpheli sayılır ve MASAK’a, gerekirse öbür mercilere bildirilir."
+     ],
+     "dikkat": "Muhafaza altına almak, paranın kamuya geçmesi demek değildir."
+    },
+    {
+     "b": "Ceza hesabı",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Hiç açıklama yapmayan yolcuda taban, taşınan değerin tamamıdır. Tutarı yanlış söyleyen yolcuda taban, gerçek ile beyan arasındaki farktır. Oran ikisinde de onda birdir."
+     ],
+     "ornek": "Yolcuda 40.000 avro var. “Hiçbir şey söylemem” derse ceza 4.000 avro karşılığıdır. “10.000 avro” derse fark 30.000, ceza 3.000 avro karşılığıdır."
+    },
+    {
+     "b": "Küçük fark istisnası",
+     "m": [
+      "16",
+      "28"
+     ],
+     "p": [
+      "Kanun küçük farklar için ceza uygulanmamasını öngörür. Bu tutar her yıl yeniden değerleme oranında arttığı için burada rakam verilmez; işlem yapılırken güncel tutara bakılır."
+     ]
+    },
+    {
+     "b": "Sonrası: elkoyma ve erteleme",
+     "m": [
+      "17",
+      "19/A"
+     ],
+     "p": [
+      "Aklama veya terörün finansmanı suçundan kuvvetli şüphe varsa Ceza Muhakemesi Kanunu m.128’e göre malvarlığına elkonulabilir. Acele hâlde savcı da karar verebilir; karar 24 saat içinde hâkime sunulur, hâkim de en geç 24 saat içinde karar verir.",
+      "Henüz yapılmamış veya süren bir işlem ise Bakan tarafından yedi iş günü ertelenebilir."
+     ],
+     "ornek": "Savcı salı 10.00’da elkoydu. İşlem en geç çarşamba 10.00’da hâkime sunulur."
+    }
+   ],
+   "temel": [
+    "Yolcu para taşıyabilir.",
+    "Gümrük sorarsa doğru ve tam açıklamak zorundadır.",
+    "Açıklamazsa veya yanlış söylerse para muhafaza altına alınır ve ceza kesilir."
+   ],
+   "sinav": [
+    "Açıklama yükümlülüğü gümrük idaresinin talebiyle doğar (m.16).",
+    "Yükümlülük hem yurda getiren hem yurt dışına çıkaran yolcu içindir (m.16).",
+    "Hiç açıklama yapmayana, taşınan değerin onda biri ceza kesilir (m.16).",
+    "Tutarı yanlış söyleyene, gerçek ile beyan arasındaki farkın onda biri ceza kesilir (m.16).",
+    "Olay ayrıca şüpheli sayılarak MASAK’a bildirilir (m.16)."
+   ],
+   "analiz": [
+    {
+     "m": "16",
+     "p": "Muhafaza altına alma ile ceza ayrı işlemlerdir ve birlikte uygulanır."
+    },
+    {
+     "m": "16",
+     "p": "Kapsamda yalnız banknot yoktur; ödemeyi sağlayan belgeler de vardır."
+    },
+    {
+     "m": "28",
+     "p": "Küçük farklar için kanundaki istisna tutarı her yıl yeniden değerleme oranında artar. Güncel tutar o yılın duyurusundan alınır."
+    },
+    {
+     "m": "17",
+     "p": "Savcının gecikmesinde sakınca olan hâlde verdiği elkoyma kararı yirmi dört saat içinde hâkime sunulur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Onda bir neyin onda biri?",
+     "basliklar": [
+      "Yolcunun davranışı",
+      "Cezanın hesaplandığı tutar"
+     ],
+     "satirlar": [
+      [
+       "Hiç açıklama yapmadı",
+       "Taşınan değerin tamamı"
+      ],
+      [
+       "Tutarı eksik söyledi",
+       "Taşınan ile söylenen arasındaki fark"
+      ],
+      [
+       "Tam ve doğru açıkladı",
+       "Bu maddeden ceza yok"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "gümrük idaresinin talebi üzerine bunlarla ilgili olarak tam ve doğru açıklama yapmakla mükelleftir",
+     "anlam": "Yükümlülük."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "yolcu beraberindeki değerler gümrük idaresi tarafından muhafaza altına alınır",
+     "anlam": "İlk sonuç."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "arasındaki farkın onda biri kadar idarî para cezası kesilir",
+     "anlam": "Yanlış beyan."
+    },
+    {
+     "m": "17",
+     "f": "2",
+     "alinti": "yirmi dört saat içinde görevli hâkimin onayına sunulur",
+     "anlam": "Savcı kararı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5549-gumruk-k1",
+     "deste": "oran",
+     "on": "Açıklama yapmayana ceza?",
+     "arka": "Taşınan değerin onda biri",
+     "m": "16"
+    },
+    {
+     "id": "5549-gumruk-k2",
+     "deste": "oran",
+     "on": "Yanlış tutar söyleyene ceza?",
+     "arka": "Farkın onda biri",
+     "m": "16"
+    },
+    {
+     "id": "5549-gumruk-k3",
+     "deste": "makam",
+     "on": "Parayı kim muhafaza altına alır?",
+     "arka": "Gümrük idaresi",
+     "m": "16"
+    },
+    {
+     "id": "5549-gumruk-k4",
+     "deste": "makam",
+     "on": "Olay ayrıca nereye bildirilir?",
+     "arka": "MASAK Başkanlığına",
+     "m": "16"
+    },
+    {
+     "id": "5549-gumruk-k5",
+     "deste": "sure",
+     "on": "Savcının elkoyma kararı hâkime ne zaman sunulur?",
+     "arka": "24 saat içinde",
+     "m": "17"
+    },
+    {
+     "id": "5549-gumruk-k6",
+     "deste": "sure",
+     "on": "Şüpheli işlem kaç iş günü ertelenebilir?",
+     "arka": "7 iş günü",
+     "m": "19/A"
+    },
+    {
+     "id": "5549-gumruk-k7",
+     "deste": "kavram",
+     "on": "Yükümlülük yalnız çıkışta mı var?",
+     "arka": "Hayır, girişte ve çıkışta",
+     "m": "16"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Yolcuya sorulunca",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Yolcu açıklama yaptı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "x"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Tutar doğru mu?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Para muhafaza altına alınır, değerin onda biri ceza kesilir.",
+      "m": "16"
+     },
+     "y": {
+      "sonuc": "Para muhafaza altına alınır, farkın onda biri ceza kesilir.",
+      "m": "16"
+     },
+     "k": {
+      "sonuc": "Bu maddeden işlem yapılmaz.",
+      "m": "16"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Susan bütününden, yanlış söyleyen farkından öder."
+    },
+    {
+     "tip": "cümle",
+     "metin": "Sor, dinle, say, tut, bildir."
+    }
+   ],
+   "tuzak": [
+    "Ceza, fark için yarı oran veya iki kat değil, onda birdir.",
+    "Para müsadere edilmez, bu maddeye göre muhafaza altına alınır."
+   ]
+  },
+  {
+   "id": "ceza",
+   "ad": "Denetim, ceza ve sır",
+   "dk": 25,
+   "maddeler": [
+    "11",
+    "13",
+    "14",
+    "15",
+    "17",
+    "18",
+    "19/A",
+    "22"
+   ],
+   "amac": "Yükümlülüğe uymayanın idari veya adli cezasını, işlemlerin ertelenmesini ve sır saklama yükümlülüğünü öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kim denetler?",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Yükümlülere uyup uymadıklarını denetim elemanları sorar. Bunların arasında Vergi Müfettişleri, Hazine ve Maliye Uzmanları ve Gümrük ve Ticaret Müfettişleri de vardır. Görevlendirme Başkanlığın talebi, birim amirinin teklifi ve Bakanın onayıyla olur."
+     ]
+    },
+    {
+     "b": "İdari para cezası",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Kimlik tespiti, şüpheli işlem bildirimi ve devamlı bilgi verme yükümlülüğünü ihlal edene Başkanlık idari para cezası verir. Banka gibi finans kuruluşlarında ceza iki kat uygulanır.",
+      "Tutarlar her yıl arttığı için ezberlenmesi değil, kimin hangi maddeden ceza aldığı önemlidir."
+     ]
+    },
+    {
+     "b": "Hapis gerektiren üç ihlal",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Bildirimi açığa vurmak, istenen bilgiyi vermemek ve kayıtları saklamamak bir yıldan üç yıla kadar hapis ve adli para cezası gerektirir. Üçünün ortak yanı, araştırmayı boşa çıkarmasıdır."
+     ],
+     "ornek": "Banka memuru müşteriye “seni bildirdik, paranı çek” diyor. Bu, m.4/2 ihlalidir ve adli ceza gerektirir."
+    },
+    {
+     "b": "Gizli temsil ve erteleme",
+     "m": [
+      "15",
+      "19/A"
+     ],
+     "p": [
+      "Kendi adına görünüp başkası için hareket eden kişi, kimin hesabına çalıştığını işlemden önce yazılı bildirmelidir. Bildirmezse altı aydan bir yıla kadar hapis veya adli para cezası alır.",
+      "Şüpheli bir işlem yedi iş günü askıya alınabilir. Yetki Bakanındır; bakan yardımcısına devredilebilir."
+     ]
+    },
+    {
+     "b": "Sır saklama",
+     "m": [
+      "22"
+     ],
+     "p": [
+      "Denetim elemanı, bilirkişi veya bu bilgiyi görevi nedeniyle öğrenen kamu görevlisi, görevden ayrılsa bile sırrı açıklayamaz. Ceza bir yıldan dört yıla kadar hapistir; menfaat karşılığı yapılırsa iki yıldan az olamaz."
+     ],
+     "dikkat": "Yabancı ülkelerdeki muadil kuruluşlara Başkanlıkça bilgi verilmesi sırrın ifşası sayılmaz."
+    }
+   ],
+   "temel": [
+    "Uymayana ceza vardır; bazıları idari, bazıları hapis içerir.",
+    "İdari cezayı Başkanlık verir.",
+    "Görevi nedeniyle sır öğrenen kişi ayrılsa bile susar."
+   ],
+   "sinav": [
+    "Kimlik tespiti, şüpheli işlem bildirimi ve devamlı bilgi vermeyi ihlal idari para cezası gerektirir (m.13).",
+    "Bildirimi açıklayan, bilgi vermeyen veya kaydı saklamayan kişi bir yıldan üç yıla kadar hapis ve adli para cezası alır (m.14).",
+    "Başkası hesabına hareket eden, bunu işlemden önce yazılı bildirmelidir (m.15).",
+    "Bakan, şüpheli işlemi yedi iş günü askıya alabilir (m.19/A).",
+    "Sırrı ifşanın cezası bir yıldan dört yıla kadar hapistir (m.22)."
+   ],
+   "analiz": [
+    {
+     "m": "14",
+     "p": "Şüpheli işlemi bildirmemek idari; bildirildiğini müşteriye söylemek adli ceza gerektirir."
+    },
+    {
+     "m": "15",
+     "p": "Cezada “veya” vardır: altı aydan bir yıla kadar hapis veya adli para cezası."
+    },
+    {
+     "m": "22",
+     "p": "Sır maddi menfaat için ifşa edilirse hapis iki yıldan az olamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İdari mi, adli mi?",
+     "basliklar": [
+      "İhlal",
+      "Yaptırım"
+     ],
+     "satirlar": [
+      [
+       "Müşteriyi tanımamak (m.3)",
+       "İdari para cezası"
+      ],
+      [
+       "Şüpheli işlemi bildirmemek (m.4/1)",
+       "İdari para cezası"
+      ],
+      [
+       "Bildirimi açıklamak (m.4/2)",
+       "Hapis ve adli para cezası"
+      ],
+      [
+       "Bilgi ve belge vermemek (m.7)",
+       "Hapis ve adli para cezası"
+      ],
+      [
+       "Kayıtları saklamamak (m.8)",
+       "Hapis ve adli para cezası"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "bir yıldan üç yıla kadar hapis ve beşbin güne kadar adlî para cezası",
+     "anlam": "Adli ceza."
+    },
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "altı aydan bir yıla kadar hapis veya beşbin güne kadar adlî para cezasıyla",
+     "anlam": "Gizli temsil."
+    },
+    {
+     "m": "19/A",
+     "f": "1",
+     "alinti": "yedi iş günü süreyle askıya almaya",
+     "anlam": "Erteleme."
+    },
+    {
+     "m": "22",
+     "f": "2",
+     "alinti": "bir yıldan dört yıla kadar hapis cezası",
+     "anlam": "Sırrın ifşası."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5549-ceza-k1",
+     "deste": "sure",
+     "on": "Bildirimi açıklayana hapis?",
+     "arka": "1 yıldan 3 yıla kadar",
+     "m": "14"
+    },
+    {
+     "id": "5549-ceza-k2",
+     "deste": "sure",
+     "on": "Sırrı ifşa edene hapis?",
+     "arka": "1 yıldan 4 yıla kadar",
+     "m": "22"
+    },
+    {
+     "id": "5549-ceza-k3",
+     "deste": "sure",
+     "on": "Menfaat karşılığı ifşada alt sınır?",
+     "arka": "2 yıl",
+     "m": "22"
+    },
+    {
+     "id": "5549-ceza-k4",
+     "deste": "sure",
+     "on": "Başkası hesabına hareketi bildirmeyene hapis?",
+     "arka": "6 aydan 1 yıla kadar",
+     "m": "15"
+    },
+    {
+     "id": "5549-ceza-k5",
+     "deste": "makam",
+     "on": "İşlemi ertelemeye kim yetkili?",
+     "arka": "Bakan",
+     "m": "19/A"
+    },
+    {
+     "id": "5549-ceza-k6",
+     "deste": "makam",
+     "on": "İdari para cezasını kim verir?",
+     "arka": "Başkanlık",
+     "m": "13"
+    },
+    {
+     "id": "5549-ceza-k7",
+     "deste": "kavram",
+     "on": "Bakan yetkisini devredebilir mi?",
+     "arka": "Evet, bakan yardımcısına",
+     "m": "19/A"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "İhlalin sonucu",
+    "gruplar": [
+     {
+      "ad": "İdari para cezası (m.13)",
+      "ogeler": [
+       {
+        "ad": "Kimlik tespiti",
+        "ayrinti": "m.3"
+       },
+       {
+        "ad": "Şüpheli işlem bildirimi",
+        "ayrinti": "m.4/1"
+       },
+       {
+        "ad": "Devamlı bilgi verme",
+        "ayrinti": "m.6"
+       }
+      ]
+     },
+     {
+      "ad": "Adli ceza (m.14)",
+      "ogeler": [
+       {
+        "ad": "Bildirimi açıklama",
+        "ayrinti": "m.4/2"
+       },
+       {
+        "ad": "Bilgi vermeme",
+        "ayrinti": "m.7"
+       },
+       {
+        "ad": "Saklamama",
+        "ayrinti": "m.8"
+       }
+      ]
+     },
+     {
+      "ad": "Kişiye özgü suçlar",
+      "ogeler": [
+       {
+        "ad": "Gizli temsil",
+        "ayrinti": "m.15"
+       },
+       {
+        "ad": "Sırrı ifşa",
+        "ayrinti": "m.22"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "14’te 1-3, 22’de 1-4."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Bildirmedin: para. Ağzından kaçırdın: hapis."
+    }
+   ],
+   "tuzak": [
+    "Şüpheli işlemi bildirmemenin karşılığı bu Kanunda hapis değildir.",
+    "Görevden ayrılmak sır saklama yükümlülüğünü bitirmez."
+   ]
+  }
+ ]
+}

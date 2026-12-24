@@ -56,10 +56,13 @@ KACAK = [
 ]
 DISMALI = [
     ('İthalat Rejimi Kararı ve 3577 sayılı Kanun (damping, sübvansiyon)', 'ithalat'), ('İhracat Yönetmeliği', 'ihracatyon'), ('2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun', '2976'),
-    ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 'sinirtic'), ('3218 sayılı Serbest Bölgeler Kanunu', '3218'), ('Dahilde işleme rejimi', None), ('1567 sayılı Kanun ve kambiyo mevzuatı', None),
+    ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 'sinirtic'), ('3218 sayılı Serbest Bölgeler Kanunu', '3218'), 
     ('3065 sayılı KDV Kanunu', '3065'), ('4760 sayılı ÖTV Kanunu', '4760'), ('6183 sayılı Kanun (kamu alacağının tahsili)', '6183'),
     ('Uluslararası taşıma: TIR', 'tir'), ('ATA karnesiyle geçici ithalat', 'atakarnesi'), ('Ulusal ve ortak transit', 'transit'), ('AB mevzuatının gümrüğe ilişkin hükümleri (Gümrük Birliği)', None),
     ('474 sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun', '474'), ('Türk Gümrük Tarife Cetveli ve İzahnamesi', None),
+    ('1567 sayılı Kanun ve kambiyo mevzuatı', 'kambiyo'),
+    ('Hariçte işleme rejimi', 'haricisleme'),
+    ('Dahilde işleme rejimi', 'dahildeisleme'),
 ]
 
 
@@ -167,6 +170,11 @@ DERS = [
     (r'geçici ithal edilen kara taşıtlarına', 'karatasitlari'),
     (r'gümrük genel tebliği ?\(transit rejimi\)', 'transit'),
     (r'gümrük genel tebliği ?\(t[ıi]r işlemleri\)', 'tir'),
+    (r'1567 sayılı', 'kambiyo'),
+    (r'5549 sayılı', '5549'),
+    (r'815 sayılı t', 'kabotaj'),
+    (r'hariçte işleme rejimi mevzuatı', 'haricisleme'),
+    (r'dahilde işleme rejimi', 'dahildeisleme'),
 ]
 
 
