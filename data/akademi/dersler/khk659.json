@@ -1,0 +1,482 @@
+{
+ "id": "khk659",
+ "ad": "659 sayılı KHK: Kamuda Hukuk Hizmetleri",
+ "kisa": "659 KHK",
+ "belge": "4.5.659",
+ "aciklama": "Hukuk birimlerinin görevi, idarenin davada temsili, sulh ve vazgeçme.",
+ "konular": [
+  {
+   "id": "birim",
+   "ad": "Hukuk birimi ve temsil",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "14"
+   ],
+   "amac": "Kamu idarelerinin davalarını kimin açtığını, idareyi kimin temsil ettiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Hukuk biriminin görevi",
+     "m": [
+      "2",
+      "4"
+     ],
+     "p": [
+      "Hukuk birimi, idareyi davada, tahkimde ve icrada temsil eder. Buna muhakemat hizmeti denir.",
+      "Ayrıca mevzuat taslaklarına, sözleşme ve şartnamelere görüş verir, anlaşmazlığı önleyecek tedbirler önerir."
+     ]
+    },
+    {
+     "b": "Hizmetin sağlanması",
+     "m": [
+      "3",
+      "5"
+     ],
+     "p": [
+      "Davaları önce idarenin kendi hukuk müşaviri ve avukatları takip eder. İhtiyaç olursa Hazineden ya da başka bakanlıktan destek istenir.",
+      "Bunlar yetmezse ya da özel uzmanlık gerekiyorsa serbest avukattan doğrudan teminle hizmet alınabilir."
+     ],
+     "dikkat": "Madde metninde eski adıyla Maliye Bakanlığı geçer; bugün görev Hazine ve Maliye Bakanlığındadır."
+    },
+    {
+     "b": "Temsil",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Temsil yetkisi hukuk birimi amiri, hukuk müşaviri, muhakemat müdürü ve avukatlarındır. Adları savcılığa ve mahkeme başkanlıklarına bildirilir.",
+      "Listede yer alan kişi baro kaydı ve vekâletname göstermeden davayı takip eder."
+     ],
+     "ornek": "Gümrük idaresinin listede adı olan avukatı, duruşmaya vekâletname sunmadan katılabilir."
+    },
+    {
+     "b": "Dava açma",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Davayı üst yönetici ya da ilgili birim amiri ister. Avukat kamu yararı görmezse konu üst yöneticinin talimatına bağlanır.",
+      "İdareye karşı açılan davada ayrıca istek beklenmez, takip doğrudan başlar."
+     ],
+     "ornek": "Belgeyi zamanaşımı dolduktan sonra gönderen müdürlük, bundan doğan sorumluluğu taşır."
+    }
+   ],
+   "temel": [
+    "Her idarenin hukuk işlerini hukuk birimi yürütür.",
+    "İki tür iş vardır: dava takibi ve hukuk danışmanlığı.",
+    "İdareyi hukuk müşavirleri ve avukatlar temsil eder."
+   ],
+   "sinav": [
+    "Dava açılmasını üst yönetici ya da ilgili birim amiri ister (m.8).",
+    "Avukat kamu yararı görmezse üst yöneticinin talimatına uyulur (m.8).",
+    "İdareye karşı açılan davanın takibine doğrudan başlanır (m.8).",
+    "Listede adı olan avukat için baro kaydı ve vekâletname aranmaz (m.6).",
+    "İhtiyaç hâlinde serbest avukattan hizmet alınabilir (m.5).",
+    "İdari davada uzman personel duruşmaya birlikte katılabilir (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Belgeyi geç, eksik ya da yanlış gönderen birim bundan doğan sorumluluğu taşır."
+    },
+    {
+     "m": "5",
+     "p": "Önce kendi avukatı, sonra öbür idarelerden destek düşünülür. Serbest avukat en sonda gelir."
+    },
+    {
+     "m": "6",
+     "p": "Avukat bulunamazsa üst yönetici birim amirlerine temsil yetkisi verebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hukuk biriminin iki işi",
+     "basliklar": [
+      "Muhakemat hizmeti",
+      "Hukuk danışmanlığı"
+     ],
+     "satirlar": [
+      [
+       "Davada idareyi temsil",
+       "Mevzuat taslağı incelemek"
+      ],
+      [
+       "İcra işlemlerini takip",
+       "Sözleşme ve şartnameye görüş vermek"
+      ],
+      [
+       "Satın alınan avukatlık hizmetini denetlemek",
+       "Anlaşmazlığı önleyici tedbir önermek"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "5",
+     "alinti": "baroya kayıt ve vekaletname ibrazı gerekmeksizin",
+     "anlam": "Temsil."
+    },
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "doğrudan başlanır",
+     "anlam": "Savunma."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "üst yöneticinin talimatına göre işlem yapılır",
+     "anlam": "Uyuşmazlık."
+    },
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "adil ve hakkaniyete uygun olarak çözümlenmesi",
+     "anlam": "İlke."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "khk659-birim-k1",
+     "deste": "kavram",
+     "on": "Muhakemat hizmeti nedir?",
+     "arka": "Dava, tahkim ve icrada idareyi temsil",
+     "m": "4"
+    },
+    {
+     "id": "khk659-birim-k2",
+     "deste": "makam",
+     "on": "Dava açılmasını kim ister?",
+     "arka": "Üst yönetici ya da ilgili birim amiri",
+     "m": "8"
+    },
+    {
+     "id": "khk659-birim-k3",
+     "deste": "kavram",
+     "on": "Listedeki avukattan vekâletname istenir mi?",
+     "arka": "Hayır",
+     "m": "6"
+    },
+    {
+     "id": "khk659-birim-k4",
+     "deste": "sayi",
+     "on": "Uyuşmazlık değerlendirme komisyonu en az kaç üyelidir?",
+     "arka": "Üç",
+     "m": "2"
+    },
+    {
+     "id": "khk659-birim-k5",
+     "deste": "makam",
+     "on": "Birim avukatı kamu yararı görmezse son söz kimindir?",
+     "arka": "Üst yöneticinin",
+     "m": "8"
+    },
+    {
+     "id": "khk659-birim-k6",
+     "deste": "kavram",
+     "on": "Serbest avukattan hizmet hangi usulle alınır?",
+     "arka": "Doğrudan teminle",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İdare dava açıyor",
+    "adimlar": [
+     {
+      "ad": "İstek",
+      "ayrinti": "Üst yönetici ya da birim amiri ister."
+     },
+     {
+      "ad": "Belge gönderme",
+      "ayrinti": "Süreler gözetilerek hukuk birimine."
+     },
+     {
+      "ad": "Değerlendirme",
+      "ayrinti": "Avukat kamu yararını inceler."
+     },
+     {
+      "ad": "Talimat",
+      "ayrinti": "Avukat karşı görüşteyse üst yönetici karar verir."
+     },
+     {
+      "ad": "Dava",
+      "ayrinti": "Avukat idareyi temsil eder."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İdare davalıysa bekleme, doğrudan savun."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kendi avukatın, sonra komşunun, en son serbest."
+    }
+   ],
+   "tuzak": [
+    "Avukat dava açmama yönündeki görüşüyle konuyu tek başına kapatamaz.",
+    "İdareye karşı açılan davada takip için ayrıca istek beklenmez."
+   ]
+  },
+  {
+   "id": "sulh",
+   "ad": "Sulh ve vazgeçme",
+   "dk": 20,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "12",
+    "15"
+   ],
+   "amac": "Kamu idaresinin karşı tarafla nasıl anlaştığını, süreleri ve sulh tutanağının gücünü öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Adli uyuşmazlıkta davet",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "İdare dava açmadan önce karşı tarafı sulhe çağırır. Davette otuz güne kadar süre verir.",
+      "Uyuşmazlığın öbür tarafı da sulh isteyebilir. Dava ya da icra başladıktan sonra da teklif yapılabilir."
+     ],
+     "dikkat": "Gecikmesinde sakınca varsa doğrudan dava açılabilir."
+    },
+    {
+     "b": "Tutanağın gücü",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Sulh tutanağı ilam hükmündedir, yani mahkeme kararı gibi icraya konur. Vade yazılmamışsa iki ay beklenir.",
+      "Anlaşılan konuda taraflar artık dava açamaz."
+     ],
+     "ornek": "Vadesiz tutanak 1 Mart’ta imzalandıysa 1 Mayıs’tan önce icraya konamaz."
+    },
+    {
+     "b": "Karar yetkisi",
+     "m": [
+      "11",
+      "15"
+     ],
+     "p": [
+      "Vazgeçilen ya da ödenen tutar büyüdükçe karar üst makama çıkar: önce üst yönetici, sonra ilgili bakan, en üstte Cumhurbaşkanı.",
+      "Orta dilimde değerlendirme komisyonunun görüşü alınır."
+     ],
+     "dikkat": "Parasal sınırlar her yıl artar, bu yüzden rakam ezberlemek yerine sıralama öğrenilir."
+    },
+    {
+     "b": "İdari uyuşmazlıkta sulh",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "İdari işlemden zarar gören, dava açma süresi içinde idareye sulh için başvurabilir. Başvuru süreyi durdurur ve sonuçlanmadan dava açılamaz.",
+      "Komisyon zararı ve idarenin sorumluluğunu araştırır. Kabul edilirse ilgiliye en az on beş gün verilerek imzaya çağrılır."
+     ],
+     "ornek": "Dava açma süresinin 20’nci gününde başvuran kişinin süresi o günde durur; ret hâlinde kalan süre işler.",
+     "dikkat": "Altmış günde yanıt gelmezse başvuru reddedilmiş sayılır."
+    }
+   ],
+   "temel": [
+    "Sulh, uyuşmazlığın mahkemeye gitmeden anlaşmayla bitmesidir.",
+    "Adli yargıda dava açmadan önce karşı tarafı sulhe çağırmak esastır.",
+    "İmzalanan sulh tutanağı mahkeme kararı gibi uygulanır."
+   ],
+   "sinav": [
+    "Sulhe davette otuz güne kadar süre verilir (m.9).",
+    "Başvuru altmış günde sonuçlanmazsa reddedilmiş sayılır (m.9, m.12).",
+    "Tutanak ilam hükmündedir (m.10).",
+    "Vadesi yazılmamışsa tutanak iki ay geçmeden icraya konamaz (m.10).",
+    "İdari uyuşmazlıkta başvuru, işleyen dava açma süresini durdurur (m.12).",
+    "Anlaşılan konuda dava açılamaz (m.10, m.12).",
+    "Karar yetkisi tutara göre üst yönetici, bakan ya da Cumhurbaşkanındadır (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "Gecikmesi sakıncalı işlerde sulhe çağırmadan dava açılabilir."
+    },
+    {
+     "m": "12",
+     "p": "İdari işlemden zarar gören, sulh isteğini dava açma süresi içinde yapmalıdır."
+    },
+    {
+     "m": "11",
+     "p": "Tutarlar her yıl arttığı için yetki sınırı güncel listeden kontrol edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sulhte süreler",
+     "basliklar": [
+      "Ne?",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Karşı tarafa tanınan yanıt süresi",
+       "30 güne kadar"
+      ],
+      [
+       "Başvurunun sonuçlanması",
+       "60 gün"
+      ],
+      [
+       "Vadesiz tutanağın icraya konması",
+       "2 ay sonra"
+      ],
+      [
+       "İdari sulhte imzaya davet",
+       "En az 15 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim onaylar?",
+     "basliklar": [
+      "Tutar",
+      "Yetkili"
+     ],
+     "satirlar": [
+      [
+       "Alt dilim",
+       "Üst yönetici"
+      ],
+      [
+       "Orta dilim",
+       "İlgili bakan"
+      ],
+      [
+       "Üst dilim",
+       "Cumhurbaşkanı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "5",
+     "alinti": "altmış gün içinde sonuçlandırılması zorunludur",
+     "anlam": "Süre."
+    },
+    {
+     "m": "10",
+     "f": "3",
+     "alinti": "ilam hükmünde olup",
+     "anlam": "Güç."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "işlemeye başlamış olan dava açma süresini durdurur",
+     "anlam": "Süre durur."
+    },
+    {
+     "m": "10",
+     "f": "4",
+     "alinti": "taraflarca dava açılamaz",
+     "anlam": "Kesinlik."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "khk659-sulh-k1",
+     "deste": "sure",
+     "on": "Sulh başvurusu kaç günde sonuçlanmalıdır?",
+     "arka": "Altmış",
+     "m": "9"
+    },
+    {
+     "id": "khk659-sulh-k2",
+     "deste": "sure",
+     "on": "Sulhe davette ne kadar süre verilir?",
+     "arka": "Otuz güne kadar",
+     "m": "9"
+    },
+    {
+     "id": "khk659-sulh-k3",
+     "deste": "kavram",
+     "on": "Sulh tutanağının gücü nedir?",
+     "arka": "İlam hükmündedir",
+     "m": "10"
+    },
+    {
+     "id": "khk659-sulh-k4",
+     "deste": "sure",
+     "on": "Vadesiz tutanak ne zaman icraya konur?",
+     "arka": "İki ay sonra",
+     "m": "10"
+    },
+    {
+     "id": "khk659-sulh-k5",
+     "deste": "kavram",
+     "on": "Başvuru yanıtlanmazsa ne olur?",
+     "arka": "Reddedilmiş sayılır",
+     "m": "12"
+    },
+    {
+     "id": "khk659-sulh-k6",
+     "deste": "sure",
+     "on": "İdari sulhte imza için en az kaç gün verilir?",
+     "arka": "On beş",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İdari işlemden zarar gördüm",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "ayrinti": "Dava açma süresi içinde idareye."
+     },
+     {
+      "ad": "Süre durur",
+      "ayrinti": "Sonuç çıkmadan dava açılamaz."
+     },
+     {
+      "ad": "Komisyon incelemesi",
+      "sure": "60 gün",
+      "ayrinti": "Zarar ve sorumluluk araştırılır."
+     },
+     {
+      "ad": "Davet",
+      "sure": "En az 15 gün",
+      "ayrinti": "Kabul edilirse imzaya çağrılır."
+     },
+     {
+      "ad": "Tutanak",
+      "ayrinti": "İlam hükmündedir. Anlaşma yoksa dava yolu açıktır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 yanıt, 60 sonuç, 15 imza, 2 ay icra."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Sulh olan, dava açmaz."
+    }
+   ],
+   "tuzak": [
+    "Altmış gün yanıtsızlık kabul değil, ret sayılır.",
+    "Sulh başvurusu, süresi dolmuş bir davayı canlandırmaz."
+   ]
+  }
+ ]
+}

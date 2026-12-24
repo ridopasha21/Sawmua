@@ -14,11 +14,14 @@ import re
 import subprocess
 import sys
 
+from karar_metni import maddeler as karar_maddeleri
 from mevzuat_metni import maddeler, paragraflar
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 # kimlik: (ad, en az madde sayısı); kimlik mevzuat.gov.tr'deki tür.tertip.no sırasıdır.
+# 20.5.9903 (yatırım teşvik kararı) bu listede yok: resmî sitede yalnız taranmış PDF var. Metni 24.12.2026'da o PDF'ten okundu,
+# oranlar sayfa görüntüsüyle tek tek karşılaştırıldı; Karar değişirse elle yenilenir.
 BELGELER = {
     '1.5.657': ('Devlet Memurları Kanunu', 200),
     '1.5.2709': ('Türkiye Cumhuriyeti Anayasası', 160),
@@ -112,11 +115,21 @@ BELGELER = {
     '21.5.8510': ('Seferberlik ve Savaş Hâli Yönetmeliği', 4),
     '7.5.12701': ('Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller', 4),
     '7.5.11285': ('Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği', 500),
+    '21.5.1025': ('Kurumlar Arası Geçici Görevlendirme Yönetmeliği', 4),
+    '7.5.42319': ('Kamu Ön Malî Kontrol Yönetmeliği', 4),
+    '4.5.659': ('659 sayılı Kanun Hükmünde Kararname', 4),
+    '3.5.20123327': ('Vekalet Ücretlerinin Dağıtımına Dair Usul ve Esaslar Hakkında Yönetmelik', 4),
     '21.5.4269': ('Ürünlerin Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
+    '20.5.5973': ('İhracat Destekleri Hakkında Karar', 40),
+    '20.5.10962': ('Hizmet İhracatının Tanımlanması, Sınıflandırılması ve Hizmet Sektörlerinin Desteklenmesi Hakkında Karar', 50),
+    '20.5.5986': ('E-İhracat Destekleri Hakkında Karar', 24),
+    '20.5.2635': ('İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar', 12),
 }
 # Cumhurbaşkanı kararlarının metni sitede yalnız PDF’tedir (pdftotext gerekir).
 PDF = {'20.5.4874'}
+# Değişiklikleri işlenmiş, dipnotlu ve geçici maddeli destek kararları ayrı ayrıştırıcıyla okunur.
+KARAR = {'20.5.5973', '20.5.10962', '20.5.5986', '20.5.2635'}
 # Yalnız sınav ilanında anılan bölümü alınan uzun metinler: ilk ve son madde.
 ARALIK = {'19.5.1': (441, 469)}
 # Sınav konusu ek maddelerinde olan kanunlar: ek maddeler de alınır (ör. Kooperatifler Kanunu’nun ceza hükümleri).
@@ -205,7 +218,7 @@ def kur_pdf(metin):
 
 def indir_pdf(kimlik):
     url = f'https://www.mevzuat.gov.tr/MevzuatMetin/{kimlik}.pdf'
-    r = subprocess.run(['curl', '-sS', '-f', '-m', '120', '-A', UA, url], capture_output=True)
+    r = subprocess.run(['curl', '-sS', '-f', '--retry', '2', '--retry-all-errors', '-m', '120', '-A', UA, url], capture_output=True)
     if r.returncode or not r.stdout.startswith(b'%PDF'):
         return ''
     r = subprocess.run(['pdftotext', '-layout', '-', '-'], input=r.stdout, capture_output=True)
@@ -215,7 +228,7 @@ def indir_pdf(kimlik):
 def indir(kimlik):
     tur, tertip, no = kimlik.split('.')
     url = f'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur={tur}&MevzuatNo={no}&MevzuatTertip={tertip}'
-    r = subprocess.run(['curl', '-sS', '-f', '-m', '120', '-A', UA, url], capture_output=True)
+    r = subprocess.run(['curl', '-sS', '-f', '--retry', '2', '--retry-all-errors', '-m', '120', '-A', UA, url], capture_output=True)
     return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else ''
 
 
@@ -224,7 +237,9 @@ def main():
     bugun = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).date().isoformat()
     yazildi = False
     for kimlik, (ad, en_az) in BELGELER.items():
-        if kimlik in PDF:
+        if kimlik in KARAR:
+            yeni = [] if dosya else karar_maddeleri(indir_pdf(kimlik))
+        elif kimlik in PDF:
             yeni = [] if dosya else kur_pdf(indir_pdf(kimlik))
         else:
             html = open(dosya, encoding='utf-8').read() if dosya else indir(kimlik)
