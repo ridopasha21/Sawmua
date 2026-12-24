@@ -4,6 +4,7 @@
 
 - Çalışma yerleri kartları sayfanın başına alındı; ilk iki kart Mevzuat ve Akademi. Hızlı vergi hesabı kartların altına indi, işleyişi değişmedi.
 - Tarife Karşılaştırma, GTİP sörfü, Yolcu muayenesi ve Yabancı plakalı taşıt “Muayene” başlığı altında toplandı; karta basınca açılır. Menülerdeki yerleri değişmedi.
+- GTİP tanıtım gizlendi: ana sayfadan, menülerden, Araştırma ve Sörf’teki karttan ve Arena bağlantısından kalktı. Sayfa ve verisi silinmedi; geri açmak için bu değişikliğin menü bölümü ve `tanitim/kart.js` içindeki `GIZLI` geri alınır.
 
 ## 24.12.2026: Akademi’ye yedi ders daha
 

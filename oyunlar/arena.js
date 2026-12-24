@@ -105,7 +105,7 @@ export function arenaKur({ alan, durum, pozisyon, el, dugme, gorsel, belgeBagi, 
       if (s.alinti) k.append(el('blockquote', '“…' + s.alinti + '…”')); k.append(el('p', 'Dayanak: ' + s.dayanak, 'muted'));
       const bag = el('p', '', 'arena-bag'), a = (yazi, href) => { const b = el('a', yazi); b.href = href; b.target = '_blank'; b.rel = 'noopener'; bag.append(b); };
       if (s.belge) bag.append(belgeBagi(s.belge, s.madde, 'Mevzuatta oku'));
-      if (s.gtip) { a('Araştırma’da aç', s.gtip.length === 12 ? '../kart/?gtip=' + s.gtip : '../kart/?q=' + s.gtip); a('Görsel anlatım', '../tanitim/?gtip=' + s.gtip); }
+      if (s.gtip) { a('Araştırma’da aç', s.gtip.length === 12 ? '../kart/?gtip=' + s.gtip : '../kart/?q=' + s.gtip); }
       if (/^GYK/.test(s.dayanak)) a('Genel Yorum Kuralları', '../tarife/#kurallar'); if (bag.children.length) k.append(bag); return k;
     };
     const no = [...sorular.keys()], yanlis = no.filter(n => cevaplar[n] !== sorular[n].dogru), dogru = no.filter(n => !yanlis.includes(n)); kap.append(h);
