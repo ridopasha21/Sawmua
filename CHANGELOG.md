@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye 94 yeni özgün soru
+
+- Gümrük Kanunu 49 sorudan 118’e, Gümrük Yönetmeliği 46’dan 60’a, 5607 sayılı Kanun 45’ten 56’ya çıktı. Toplam 898 soru. Sorular yalnız Kanun ve Yönetmelik metninden yazıldı; çıkmış sorular telif nedeniyle kopyalanmıyor.
+- Yeni işlenen konulardan bazıları: lehe kararın iptali, belge saklama, süre hesabı, menşe, gümrük kıymetine girmeyen giderler, fikri haklar, beyannamenin iptali, transit, antrepo, dahilde işleme, yükümlülüğün doğması ve sona ermesi, teminat, geri verme, tahlil.
+- Müşavirlik sınavlarının bilgileri 2026 sınavının uygulama kılavuzuna göre yenilendi (100 soru, 150 dakika, 70 puan, mevzuat tarihi 05.10.2026).
+
 ## 24.12.2026: Akademi’ye müşavir yardımcılığı ve müşavirlik sınavları
 
 - Proje sahibinin isteğiyle Akademi üç sınava hazırlıyor: görevde yükselme, gümrük müşavir yardımcılığı ve gümrük müşavirliği. Sınav “Hedef sınav” ekranından seçilir; dersler, plan, deneme (100 soru, 150 dakika) ve çıkmış sorular ona göre değişir.
