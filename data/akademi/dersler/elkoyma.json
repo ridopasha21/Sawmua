@@ -25,6 +25,75 @@
     "16"
    ],
    "amac": "Yakalanan kaçak eşyanın kime teslim edileceğini, nasıl imha edileceğini ve masrafı kimin ödeyeceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Önce kapsam: akaryakıt burada yok",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Bu Yönetmelik kaçak şüphesiyle el konulan eşyanın ve alıkonulan taşıtın yakalama sonrasını düzenler. Kaçak akaryakıt özel güvenlik ve tasfiye kuralları gerektirdiği için dışarıda bırakılmıştır.",
+      "Eşyada el koyma, taşıtta alıkoyma denir. Taşıtın değeri bulunurken kara taşıtında kasko değeri, eşyada ise varsa mahkemenin belirlediği bedel esas olur."
+     ],
+     "ornek": "Kamyonda 5.000 paket kaçak sigara bulundu. Sigara el konulan eşya, taşımada kullanılan kamyon koşulları varsa alıkonulan taşıttır."
+    },
+    {
+     "b": "Tespit ve numune",
+     "m": [
+      "4",
+      "7"
+     ],
+     "p": [
+      "El koyma anında eşyayı tarif eden bilgiler yazılır: cins, miktar, marka, seri numarası ve ayırt edici özellik. Amaç, mahkemedeki eşya ile sahada yakalananın aynı eşya olduğunu gösterebilmektir.",
+      "Tahlil gerekiyorsa her çeşitten en az iki tahlile yetecek numune alınır. İlk sonuca itiraz edilirse ikinci tahlil yapılabilmelidir."
+     ],
+     "ornek": "Üç ayrı marka içki bulundu. Yalnız birinden numune almak yetmez; her markadan iki tahlile yetecek miktar ayrılır.",
+     "dikkat": "Bandrolsüz tütün, içki ve ilaçta miktar ayrıca sayılmıştır: örneğin sigarada on paket, şişelenmiş içkide iki şişe."
+    },
+    {
+     "b": "Eşyanın gideceği doğru kapı",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Kural, en yakın gümrük idaresine teslimdir. Fakat bazı eşya yanlış depoda zarar görür ya da tehlike yaratır. Döviz ve altın ilgili mali kuruma, kültür varlığı müzeye, hava taşıtı havalimanı işletmesine teslim edilir.",
+      "Radyoaktif madde bulunduğunda ilgili uzman kuruma, valiliğe ve gümrük idaresine hemen bildirim yapılır. Uzman gelmeden eşyayı alıp götürmek delili koruma değil, tehlikeyi büyütmedir."
+     ],
+     "ornek": "Yolcunun valizinden tarihî sikke çıktı. Sıradan eşya ambarı yerine müzeye teslim gerekir; tutanakta sikke sayısı ve özellikleri yazılır."
+    },
+    {
+     "b": "İmha hangi anda yapılır?",
+     "m": [
+      "7",
+      "8",
+      "10"
+     ],
+     "p": [
+      "Bandrolü bulunan tütün ve içki için önce tasfiye kararı istenir. El koymadan başlayarak altı ay içinde karar bildirilmezse numune ayrılır ve eşya imha edilir. Bandrolsüz ürünlerde akış daha hızlı düzenlenmiştir; numunesi alınan eşya için imhaya geçilir.",
+      "İmhayı başkan ve en az iki üyeden oluşan komisyon yapar. Eşyanın yeniden piyasaya dönememesi gerekir. İşlem görüntüye alınır ve kayıt beş yıl saklanır."
+     ],
+     "ornek": "Bandrollü 2.000 paket sigaraya 10 Mart'ta el konuldu, tasfiye kararı gelmedi. 10 Eylül'de altı ay dolar; numune korunarak imha adımına geçilir.",
+     "dikkat": "Önce numune, sonra imha."
+    },
+    {
+     "b": "Saklama ve taşıma parasını kim öder?",
+     "m": [
+      "11",
+      "12",
+      "14",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Muhafaza, taşıma ve imha giderleri döner sermayeden karşılanır. Alımlarda Kamu İhale Kanunu uygulanmaz, ama bu denetimsiz harcama demek değildir. Fiyat araştırılır ve harcama talimatı alınır; önce kamunun elindeki araç kullanılır.",
+      "Satışla tasfiye edilen eşyada muhafaza ücreti satış bedelinin yüzde on beşidir. Birden çok depo eşyayı sakladıysa bu pay sürelerine göre bölünür. Eşya sahibine yediemin olarak bırakılmışsa ona saklama ücreti ödenmez."
+     ],
+     "ornek": "Eşya 80.000'e satıldı, saklama payı 12.000 oldu. İlk depo 20, ikinci depo 40 gün sakladıysa paylar 4.000 ve 8.000 olur.",
+     "dikkat": "Yüzde on beş, eşyanın yakalama günündeki değerinden değil satış bedelinden bulunur."
+    }
+   ],
    "temel": [
     "Kaçak eşya yakalanınca önce ne olduğu tek tek yazılır.",
     "Sonra güvenli bir yere teslim edilir. İlaç, para, tarihî eser gibi özel şeyler kendi uzman kurumuna gider.",

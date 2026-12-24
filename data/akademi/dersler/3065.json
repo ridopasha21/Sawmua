@@ -20,6 +20,68 @@
     "10"
    ],
    "amac": "Hangi işlemin KDV’ye girdiğini, vergiyi kimin ve ne zaman borçlandığını bilmek.",
+   "anlatim": [
+    {
+     "b": "İthalatta neden KDV alınır?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Yurt içinde üretilen mal satılırken KDV taşıyor. Aynı mal yurt dışından vergisiz gelseydi yerli mal daha pahalı kalırdı. İthalattaki KDV iki malı aynı çizgiye getirir.",
+      "Yurt içi satışta ticari ya da mesleki faaliyet aranabilir. İthalatta ise maddenin sözü “her türlü mal ve hizmet ithalatı”dır; kişinin tüccar olması gerekmez. Bir eşya vergisiz geçecekse “ticari değil” demek yetmez, istisna hükmü gösterilir."
+     ],
+     "ornek": "Kişi kendi evi için yurt dışından makine getirdi. Satmayacak olması tek başına KDV'yi kaldırmaz."
+    },
+    {
+     "b": "Teslim ve hizmeti ayır",
+     "m": [
+      "2",
+      "4",
+      "6"
+     ],
+     "p": [
+      "Teslimde mal üzerindeki tasarruf hakkı alıcıya geçer. Malı götürüp kapıya bırakmak kadar, alıcı adına taşıyıcıya vermek de teslim sayılabilir. Hizmet ise teslim ve mal ithalatı dışındaki işlerdir: onarım, temizlik, kiralama gibi.",
+      "Takasta para geçmez ama vergi bakımından iki satış vardır; her taraf bir mal teslim etmiştir.",
+      "İşlem Türkiye'de yapılmış sayılmalıdır. Malın teslim anında burada bulunması, hizmetin burada yapılması ya da ondan burada yararlanılması ölçüdür."
+     ],
+     "ornek": "Ali aracını Veli'nin makinesiyle değiştirdi. Bir takas sözleşmesi vardır, fakat iki ayrı teslim incelenir."
+    },
+    {
+     "b": "Vergiyi kim ödeyecek?",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Mal satışında satan, hizmette hizmeti yapan, ithalatta ithal eden mükelleftir. Transit taşımada ise gümrük ya da geçiş işlemine muhatap olan kişi mükelleftir.",
+      "Mükellef Türkiye'de bulunmuyorsa alacağın korunması için işlemin öbür tarafı sorumlu tutulabilir. Hakkı olmadan faturada KDV gösteren kişi de yazdığı vergiyi öder; faturaya yazmak bedelsiz bir işlem değildir."
+     ],
+     "ornek": "Alman satıcı ile Türk ithalatçı arasında satış var. Gümrükteki KDV'nin mükellefi satıcı değil, malı ithal edendir."
+    },
+    {
+     "b": "Vergi borcu ne zaman başlar?",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Yurt içi satışta kural teslim anıdır. Fatura önce kesildiyse o faturadaki tutar kadar vergi daha önce doğar. Parça parça teslimde her parça ayrı değerlendirilir.",
+      "İthalatta gümrük vergisi yükümlülüğünün başladığı ana gidersin. Eşya gümrük vergisine tabi değilse beyannamenin tescili esas olur. Bu an yalnız borcu değil, kullanılacak kur gibi hesap verilerini de etkiler."
+     ],
+     "ornek": "100.000 liralık malın 40.000 liralık kısmı için önce fatura kesildi. Fatura anında doğan vergi 40.000 lirayla sınırlıdır; kalan kısım kendi olayını bekler.",
+     "dikkat": "Vergiyi doğuran olay ile verginin ödendiği gün aynı kavram değildir."
+    },
+    {
+     "b": "Uluslararası taşımada Türkiye payı",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Bir taşıma üç ülkeden geçebilir. Türkiye bütün yolculuğu vergi konusu yapmaz; yalnız kendi toprağındaki yol, yani iç parkur Türkiye'de yapılmış sayılır.",
+      "Bu madde payı gösterir. O pay için ayrıca bir istisna bulunup bulunmadığına m.14'ten bakılır. Önce konu, sonra istisna sırasını koru."
+     ],
+     "ornek": "Toplam 2.000 kilometrelik taşımanın 500 kilometresi Türkiye'de. Türkiye'de yapılmış sayılan bölüm bu 500 kilometredir."
+    }
+   ],
    "temel": [
     "KDV, alışverişe eklenen vergidir. Mal ülkeye dışarıdan gelirken de alınır.",
     "İthalatta vergiyi, malı getiren kişi borçlanır; satıcı yurt dışındadır.",
@@ -224,7 +286,7 @@
   {
    "id": "istisna",
    "ad": "İhracat, ithalat ve transit istisnaları",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "11",
     "12",
@@ -233,6 +295,77 @@
     "16"
    ],
    "amac": "İhracatta, geri gelen eşyada ve transitte KDV’nin neden alınmadığını ve şartlarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Satışın ihracat sayılması",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Yalnız faturada yabancı alıcının adı bulunması yetmez. Malın kime teslim edildiği ve nereye vardığı birlikte incelenir. Alıcı yurt dışındaki müşteri ya da serbest bölgedeki alıcı olabilir; mal da gümrük bölgesinden çıkıp dış ülkeye ya da serbest bölgeye ulaşır.",
+      "Gümrüksüz satış mağazası, onun deposu ve yetkili gümrük antreposu için de maddede özel yol vardır. Mal çıkmadan önce yabancı alıcı adına yurt içinde işlenirse, bu tek başına ihracat niteliğini bozmaz."
+     ],
+     "ornek": "Yabancı firma malı satın aldı ama mal Türkiye'de kaldı. Sırf alıcı yabancı olduğu için olağan ihracat teslimi tamamlanmış sayılmaz."
+    },
+    {
+     "b": "Üç aylık tecil ve terkin",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "İhracatçıya malı satan imalatçı KDV'yi önce ödeyip sonra geri istemek zorunda kalmasın diye tecil yolu vardır. Tecil, vergiyi bekletmek demektir. İhracat zamanında yapılırsa bekleyen vergi silinir, buna terkin denir.",
+      "Üç ay teslim gününden değil, teslimi izleyen ayın başından sayılır. İhracat olmazsa vergi gecikme zammıyla istenir. Mücbir sebep ya da beklenmedik durumda, üç ay dolduktan sonra on beş gün içinde başvurana üç aya kadar ek süre verilebilir."
+     ],
+     "ornek": "Teslim 10 Mart'ta yapıldı. Süre 1 Nisan'da başlar, 30 Haziran'da dolar. Ek süre istenecekse başvuru en geç 15 Temmuz'dadır.",
+     "dikkat": "Tecil bekletme, terkin silmedir."
+    },
+    {
+     "b": "Yolcuya satış ve taşımacılık",
+     "m": [
+      "11",
+      "14"
+     ],
+     "p": [
+      "Türkiye'de ikamet etmeyen yolcu mağazada KDV'yi öder. Malı yurt dışına çıkarırken fatura ya da belge gösterir ve vergisini geri alır. Çünkü satış anında malın gerçekten çıkıp çıkmayacağı bilinmez.",
+      "Ölçü yolcunun vatandaşlığı değil, nerede ikamet ettiğidir. Uluslararası ve transit taşımadaki istisnayı ise Cumhurbaşkanı belirler; Türkiye'de ikametgâhı ya da merkezi bulunmayan yabancı mükellefte karşılıklılık aranır."
+     ],
+     "ornek": "Almanya'da ikamet eden Türk vatandaşı, malı çıkarırken belgesini gösterirse yalnız vatandaş olduğu için iade dışında bırakılmaz. Öbür uygulama şartları ayrıca incelenir."
+    },
+    {
+     "b": "Gümrükte hangi eşya istisnadır?",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Üç kapı düşün. Yurt içinde teslimi KDV'den istisna olan malın ithali de istisnadır. Gümrük Kanunundaki belirli muafiyetler, geçici ithalat ve hariçte işleme gibi hükümlerin tanıdığı istisna KDV'ye de yansıyabilir. Transit, antrepo, geçici depolama ve serbest bölge hükümleri uygulanan mal da maddede sayılır.",
+      "İkinci kapının içinde hariç tutulan bentler vardır. Bu yüzden “gümrük vergisinden muafsa KDV'den de her zaman muaftır” cümlesi yanlıştır. Bent bent kontrol edersin."
+     ],
+     "ornek": "Antrepodaki eşya için istisna sürerken eşya serbest dolaşıma sokulursa artık antrepo hükmüne dayanılamaz; ithalat KDV'si yeniden değerlendirilir."
+    },
+    {
+     "b": "Geri gelen eşya",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Eşya giderken ihracat istisnası nedeniyle KDV ödenmediyse geri gelince bir denge kurulmalıdır. İthalat istisnasından yararlanmak için, daha önce yararlanılan ihracat istisnası tutarı gümrüğe ödenir ya da o kadar teminat verilir.",
+      "Eşya dışarıda işlenmiş ya da parça eklenmişse kazandığı değer artışı istisna dışında kalır."
+     ],
+     "ornek": "İhracatta 20.000 liralık KDV istisnasından yararlanıldı. Eşya aynen geri geldiğinde istisna istenirse bu 20.000 lira ödenir veya teminata bağlanır.",
+     "dikkat": "Eşyanın aynı eşya olması KDV sorusunu tek başına bitirmez."
+    },
+    {
+     "b": "Diplomatik istisna",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Yabancı devletin diplomatik temsilciliği, konsolosluğu ve diplomatik hakka sahip mensuplarında karşılıklılık aranır. Uluslararası kuruluşta ise vergi muafiyetini tanıyan anlaşma incelenir.",
+      "Bu nedenle kişinin yalnız diplomatik pasaport göstermesi hesabı bitirmez. Kimin adına alım yapıldığı, sıfat, karşılıklılık ve uygulama sınırları kontrol edilir."
+     ],
+     "ornek": "Uluslararası kuruluş muafiyet istiyor. İlk soru, kuruluşa vergi muafiyeti tanıyan bir uluslararası anlaşma olup olmadığıdır."
+    }
+   ],
    "temel": [
     "Yurt dışına satılan maldan KDV alınmaz.",
     "Türkiye’de oturmayan yolcu önce vergiyi öder, mal gümrükten çıkınca geri alır.",
@@ -420,6 +553,78 @@
     "51"
    ],
    "amac": "İthalatta KDV’yi doğru matrahtan hesaplamak ve ne zaman ödendiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "İthalatta matrahı kur",
+     "m": [
+      "20",
+      "21",
+      "24",
+      "25"
+     ],
+     "p": [
+      "Matrah, oranı uygulayacağın kutudur. Yurt içinde kutuda satış bedeli, vade farkı ve ambalaj gibi unsurlar bulunur; faturada gösterilen olağan iskonto ile KDV'nin kendisi bulunmaz.",
+      "İthalatta kutuya önce malın gümrük kıymetini koyarsın. Sonra ithalatta ödenen vergi, resim, harç ve payları eklersin. En son, beyannamenin tesciline kadar doğan ve daha önce vergilendirilmemiş giderlerle kur farkı gibi ödemeleri eklersin.",
+      "Gümrük vergisi kıymet üzerinden alınmıyorsa ya da eşya muafsa CIF değer kullanılır. O da bilinmiyorsa gümrüğün tespit edeceği değer esas olur."
+     ],
+     "ornek": "Kıymet 100.000, gümrük vergisi 10.000, tescile kadarki vergilendirilmemiş gider 5.000 lira. ÖTV ve başka yük yoksa KDV matrahı 115.000 liradır. Oranı bu örnekte yüzde 20 alırsak KDV 23.000 lira olur.",
+     "dikkat": "Tescilden sonra doğan ardiyeyi otomatik ekleme. Maddenin sınırı tescil tarihidir."
+    },
+    {
+     "b": "Oran ve döviz",
+     "m": [
+      "26",
+      "28"
+     ],
+     "p": [
+      "Kanundaki temel oran yüzde 10'dur, ama Cumhurbaşkanı bunu yüzde 1 ile yüzde 40 arasında farklılaştırabilir. Bu yüzden işlemde Kanundaki temel sayıyı değil, eşya ve tarih için yürürlükte olan oranı kullanırsın.",
+      "Bedel dövizse vergiyi doğuran olay anındaki cari kur alınır. Kur sonradan yükseldi diye geçmişteki olayın kuru değişmez; sonradan yapılan kur farkı ödemesinin matraha etkisi ise ayrı incelenir."
+     ],
+     "ornek": "Yurt içi teslim bedeli 1.000 dolar, olay günü kur 40 lira. Matrahın lira karşılığı 40.000 liradır. Ertesi gün kur 41 olursa ilk hesap kendiliğinden 41.000 lira olmaz.",
+     "dikkat": "Dört katı artırma, temel yüzde 10 için en çok yüzde 40 sonucunu verir."
+    },
+    {
+     "b": "Özel matrah",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Bazı işlemlerde normal kutu adil sonuç vermez. Altın ziynette ham altının değeri çıkarılır, geriye kalan üzerinden KDV hesaplanır. Bu kural hem yurt içi teslimde hem ithalatta uygulanır.",
+      "Gümrük deposunda ve müzayede yerinde yapılan satışta ise matrah kesin satış bedelidir. Demek ki her satışta aynı formülü kullanmadan önce özel hüküm var mı diye bakmalısın."
+     ],
+     "ornek": "Ziynet eşyasının toplam bedeli 100.000, içindeki külçe altının bedeli 85.000 lira. KDV matrahı 15.000 liradır."
+    },
+    {
+     "b": "Beyan, ödeme ve indirim",
+     "m": [
+      "29",
+      "34",
+      "39",
+      "40",
+      "41",
+      "46"
+     ],
+     "p": [
+      "Yurt içinde KDV dönem dönem beyan edilir. İthalatta ise her giriş kendi dönemini oluşturur. KDV gümrük giriş beyannamesi üzerinden hesaplanır ve gümrük vergisiyle birlikte ödenir. Mükellef vergi dairesindeki aylık günü bekleyemez.",
+      "KDV'yi gümrükte ödeyen mükellef, şartları varsa bunu satışlarında hesapladığı KDV'den indirir. Bunun için gümrük makbuzunda vergi ayrıca gösterilmeli ve belge defterlere kaydedilmelidir."
+     ],
+     "ornek": "İthalatta 23.000 lira KDV ödendi. Mal satılırken 30.000 lira KDV hesaplandı ve başka işlem yok. İndirim şartları varsa vergi dairesine 7.000 lira ödenir.",
+     "dikkat": "İndirim hakkı, gümrükte ödememe hakkı değildir."
+    },
+    {
+     "b": "Eksik ve fazla KDV",
+     "m": [
+      "48",
+      "51"
+     ],
+     "p": [
+      "İthalatta hiç alınmamış ya da eksik alınmış KDV'de Gümrük Kanunundaki esaslara gidilir. Beyan edilen matrah ile incelemede bulunan matrah farklıysa ceza da gümrük vergisindeki esaslara göre uygulanır.",
+      "Fazla KDV'de kişiye bak. İndirim hakkı olmayan mükellefe Gümrük Kanununa göre iade yapılır. İndirim hakkı olan için bu cümle doğrudan aynı iade yolunu göstermez.",
+      "Eksik KDV sonradan istenirken, indirimli işlemlerde vergi dairesine ödenmiş KDV'nin düşülmesine ilişkin özel hüküm de unutulmaz."
+     ],
+     "ornek": "Kıymet eksik beyan edildi. Kıymet artınca gümrük vergisi, bu vergi KDV matrahına girdiği için de KDV yeniden hesaplanır. Tek satırı düzeltmek yetmez."
+    }
+   ],
    "temel": [
     "Matrah, verginin üzerinden hesaplandığı tutardır.",
     "İthalatta malın kıymetine gümrük vergisi gibi yükler ve beyannamenin tesciline kadarki giderler eklenir.",

@@ -27,6 +27,75 @@
     "18"
    ],
    "amac": "Bir işin bölge müdürlüğünde hangi şubeye gideceğini adından çıkarabilmek.",
+   "anlatim": [
+    {
+     "b": "Taşradaki üç kapı",
+     "m": [
+      "4",
+      "5",
+      "6"
+     ],
+     "p": [
+      "Ticaret Bakanlığının taşradaki işi üç kola ayrılır: gümrük ve dış ticaret bölge müdürlükleri, ticaret il müdürlükleri ve serbest bölge müdürlükleri. Beyanname ve sınır işleri ilk kapıda, esnaf ve tüketici işleri ikinci kapıda, serbest bölgenin yönetimi üçüncü kapıdadır.",
+      "Bölge müdürlüğü kendine bağlı gümrük müdürlüklerini yönetir ve izler. Tek tek beyannameyi sonuçlandıran çoğu zaman gümrük müdürlüğüdür; bölge, izin, itiraz ve uyum gerektiren konuları ele alır."
+     ],
+     "ornek": "Bir tüketici ayıplı telefon için il müdürlüğüne, bir ithalatçı beyannamesi için gümrük müdürlüğüne gider. İkisi de Ticaret Bakanlığının taşra birimidir."
+    },
+    {
+     "b": "Eşyanın kimliği hangi şubede?",
+     "m": [
+      "7",
+      "9"
+     ],
+     "p": [
+      "Tarife, menşe, kıymet ve vergi tartışması Dış ticaret, tarife, kıymet ve vergiler şubesindedir. Bağlayıcı tarife bilgisi de burada verilir. Bu şube “eşya nedir ve vergisi ne kadar?” sorusuna bakar.",
+      "Muafiyet ise tuzaktır: Gümrük işlemleri ve koordinasyon şubesindedir. Diplomatın eşyası, gümrük müşavirlerinin işleri ve geçici giren taşıtların takibi de oradadır. Bu şube, eşyadan çok kişinin statüsüyle ilgilenir."
+     ],
+     "ornek": "Firma eşyasının GTİP'ini önceden bağlayıcı biçimde öğrenmek istiyor: tarife şubesi. Büyükelçilik görevlisinin ev eşyası geliyor: gümrük işlemleri ve koordinasyon şubesi.",
+     "dikkat": "Vergiden muafiyet, vergi şubesinde değildir."
+    },
+    {
+     "b": "Eşya nerede bekliyor, nereye gidiyor?",
+     "m": [
+      "8",
+      "10",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Eşya beklerken antrepo şubesi, yolda giderken transit şubesi devreye girer. Eşya işlenecek ya da geçici kalacaksa ekonomik etkili rejimler şubesi, firma kolaylaştırılmış statü istiyorsa ticaretin kolaylaştırılması şubesi yetkilidir.",
+      "Şube adlarını değil bu dört durumu akılda tut: bekleyen, taşınan, işlenen eşya ve güvenilen firma. ATA karnesi geçici girişle ilgili olduğu için ekonomik etkili rejimler şubesindedir."
+     ],
+     "ornek": "Antrepo genişletme başvurusu antrepo şubesine, onaylanmış kişi belgesinin yenilenmesi kolaylaştırma şubesine gider."
+    },
+    {
+     "b": "Risk, kontrol ve tahsilat zinciri",
+     "m": [
+      "13",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Risk analizleri şubesi nereye bakılması gerektiğini söyler. Kontrol şubesi, işlem görmüş beyannameleri inceleyip eksik vergiyi ortaya çıkarır. Tahsilat şubesi paranın takibini, taksitini ve geri vermesini yürütür.",
+      "Kontrol şubesi vergiyi kendisi tahsil edip işi kapatmaz. Tebliğ edilen tahakkukun dosyasını tahsil süreci için tahsilat şubesine gönderir."
+     ],
+     "ornek": "Aynı eşyada düşük kıymet eğilimi görülmesi risk işidir. Beş eski beyannamenin incelenip eksik vergi bulunması kontroldür. Borcun taksite bağlanması tahsilattır.",
+     "dikkat": "Risk işlemden önce yön verir, kontrol işlemi sonradan inceler."
+    },
+    {
+     "b": "Muhafaza, tasfiye ve yönetim",
+     "m": [
+      "14",
+      "17",
+      "18"
+     ],
+     "p": [
+      "Gümrüklü sahanın güvenliği, yolcu ve taşıt kontrolü, silah işleri ve ikramiye dosyaları muhafaza hizmetleri şubesindedir. Sahipsiz ya da kaçak eşyanın satış ve imha süreçlerini tasfiye şubesi izler.",
+      "Yönetim hizmetleri ise kurumun kendi evidir: bütçe, taşınır, evrak, bina, maaş ve lojman. Dış müşteriye değil, teşkilatın kendisine hizmet verir."
+     ],
+     "ornek": "Kaçak yakalamada görev alanların ikramiye dosyası muhafaza şubesinde hazırlanır. Yakalanan eşyanın satışını tasfiye şubesi takip eder."
+    }
+   ],
    "temel": [
     "Gümrük ve dış ticaret bölge müdürlüğü, birkaç gümrük müdürlüğünün bağlı olduğu üst kapıdır.",
     "İçinde on dört şube vardır. Her şubenin adı yaptığı işi söyler.",
@@ -264,6 +333,71 @@
     "33"
    ],
    "amac": "Gümrük müdürlüğünün, kaçakçılık ve istihbarat müdürlüğünün ve tasfiyenin iş sınırını çizebilmek.",
+   "anlatim": [
+    {
+     "b": "Gümrük müdürlüğü ne iş yapar?",
+     "m": [
+      "21"
+     ],
+     "p": [
+      "Eşya geldiğinde özet beyandan teslime kadar bütün zincir buradadır: belge incelenir, muayene yapılır, vergi tahakkuk eder, tahsil edilir ve eşya verilir. Süresinde işlem görmeyen eşyanın tasfiye sürecini başlatmak da onun işidir.",
+      "Dahilde işleme, geçici ithalat, nihai kullanım ve gümrük kontrolü altında işleme izinleri gümrük müdürlüğündedir. Muhafaza hizmeti ve kaçakçılığı önleme de görevlerinden ayrılamaz."
+     ],
+     "ornek": "Geçici depolama süresi dolan eşya için sahibi hiçbir işlem yapmadı. Tasfiyeyi başlatan gümrük müdürlüğü, satışı yapacak olan tasfiye işletme müdürlüğüdür."
+    },
+    {
+     "b": "İzin mi, izin belgesi mi?",
+     "m": [
+      "21",
+      "24"
+     ],
+     "p": [
+      "Dahilde işleme izni ile dahilde işleme izin belgesi aynı iş için kullanılan iki farklı araçtır. Birinciyi gümrük müdürlüğü verir. İkincisinin Bakanlıkça taşraya bırakılan işlemlerini dış ticaret işlemleri müdürlüğü yürütür.",
+      "Dış ticaret işlemleri müdürlüğünde ayrıca hariçte işleme izin belgesi, ihracat destekleri ve ihracatçıya hususi damgalı pasaport işleri vardır. Burası beyanname açılan bir gümrük kapısı değildir."
+     ],
+     "ornek": "Tamir için kısa süreli gelen makine için firma gümrük müdürlüğünden izin alabilir. Dahilde işleme izin belgesi işlemi ise dış ticaret işlemleri müdürlüğüne götürülür.",
+     "dikkat": "Sorudaki “belge” sözcüğünü atlama."
+    },
+    {
+     "b": "Kaçakçılık ve istihbarat müdürlüğü",
+     "m": [
+      "22"
+     ],
+     "p": [
+      "Bu müdürlük bilgi toplar, izler, operasyon yapar ve bölgesinde devriye görevini yürütür. Suç soruşturmasına geçildiğinde emir verecek kişi Cumhuriyet savcısıdır.",
+      "Yetki alanı kendi sorumluluk bölgesidir. Gerektiğinde Türkiye gümrük bölgesinde de görev yapabilir. Yakalanan olayların kaçakçılık bilgi bankasına işlenmesi de buranın görevlerindendir."
+     ],
+     "ornek": "Kaçak eşya taşıdığından şüphelenilen teknenin durdurulup belgelerinin incelenmesi bu müdürlüğün görev alanındadır. Soruşturmanın yönü ise savcının talimatıyla belirlenir."
+    },
+    {
+     "b": "İki laboratuvarı ayır",
+     "m": [
+      "26",
+      "27"
+     ],
+     "p": [
+      "Laboratuvar müdürlüğü eşyanın yapısını çözer. Sonuç, tarife numarasını ya da yasaklama kuralını uygulamaya yarar. Kriminal laboratuvar ise soruşturmadaki delili inceler; sonucu mahkemenin ya da savcının sorusuna cevap verir.",
+      "Aynı mikroskop iki yerde de bulunabilir, ama sorulan soru farklıdır. Birinde “bu madde nedir ve nerede sınıflanır?”, öbüründe “bu iz bize olay hakkında ne söylüyor?” diye sorulur."
+     ],
+     "ornek": "Kumaşın lif oranı tarife için aranıyorsa laboratuvar müdürlüğü. Sahte belge üzerindeki iz soruşturma için inceleniyorsa kriminal laboratuvar.",
+     "dikkat": "Tahlil sözcüğü tek başına kurumu belirlemez; amacına bak."
+    },
+    {
+     "b": "Dava, il ve serbest bölge müdürlükleri",
+     "m": [
+      "28",
+      "30",
+      "31",
+      "32"
+     ],
+     "p": [
+      "Hukuk hizmetleri müdürlüğü Bakanlığı davalarda ve icra takiplerinde temsil eder. 6183'e göre kamu alacağının tahsili bu görevin dışındadır, onu tahsilat birimleri yürütür.",
+      "İl müdürlüğü şirket genel kurullarına temsilci görevlendirir; tüketici, esnaf, kooperatif, hal ve piyasa gözetimi işlerine bakar. Serbest bölge müdürlüğü ise bölgede ruhsat verir, tarifeleri ve sözleşmeleri izler, kamu hizmetlerinin uyumunu sağlar."
+     ],
+     "ornek": "Gümrük vergisine karşı açılan davayı hukuk hizmetleri takip eder. Verginin 6183'e göre haczini ise hukuk hizmetleri değil, tahsilat birimi yapar.",
+     "dikkat": "İl müdürlüğü ithalat beyannamesi işlemez."
+    }
+   ],
    "temel": [
     "Eşyanın işlemini gümrük müdürlüğü yapar: beyannameye bakar, vergisini alır, eşyayı verir.",
     "Kaçakçının peşine kaçakçılık ve istihbarat müdürlüğü düşer.",

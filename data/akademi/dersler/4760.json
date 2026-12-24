@@ -19,6 +19,68 @@
     "10"
    ],
    "amac": "Hangi malın hangi listede olduğunu, verginin ne zaman ve kimden alındığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Dört listeyi tanı",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "KDV geniş bir ağdır, ÖTV ise seçilmiş malların listesidir. Mal ekli dört listeden birinde yoksa ÖTV konuşulmaz. Listede ararken ticari adla yetinmez, tarife numarasına ve tanıma bakarsın.",
+      "Vergi bir defaya mahsustur; her satışta yeniden alınmaz. Tarife cetvelinde sonradan numara değişirse yalnız bu değişiklik ÖTV listesini kendiliğinden değiştirmez. Maliye tarafı değişikliğin anlamını açıklar."
+     ],
+     "ornek": "Eşyanın yeni tarife numarası listede görünmüyor. Hemen “ÖTV yok” deme; kodun eski karşılığını ve listedeki tanımı incele."
+    },
+    {
+     "b": "Vergi hangi anda doğar?",
+     "m": [
+      "1",
+      "2",
+      "3"
+     ],
+     "p": [
+      "Tescile tabi araçlarda ilk iktisap, yani aracın Türkiye'de ilk kez kullanıcıya geçmesi önemlidir. Aracı kullanmak üzere kendin ithal edersen ilk iktisap budur. Motorlu araç satıcısının aracı kendi kullanımına alması ya da aktifine koyması da buna girebilir.",
+      "Tescile tabi olmayan (II) sayılı listede ve (III) ile (IV) sayılı listelerde ithalat ya da üreticinin teslimi vergiyi doğurur. Akaryakıt gibi (I) sayılı listedeki mallarda ise ithalatçı ya da üreticinin teslimi esas olur."
+     ],
+     "ornek": "Araç satıcısı satmak için araba ithal etti; araba henüz kullanıcıya geçmedi. Kişi aynı arabayı kendisi kullanmak için ithal etseydi ithalat ilk iktisap olurdu.",
+     "dikkat": "Aracı satmak üzere ithal etmek ile kullanmak üzere ithal etmek aynı sonuç değildir."
+    },
+    {
+     "b": "Mükellefi bul",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Önce malın listesine, sonra işlemi kimin yaptığına bak. Tescile tabi araçta araç ticareti yapan, kullanmak üzere ithal eden ya da müzayedeyle satan kişi mükellef olabilir. Öbür mallarda imal, inşa ya da ithal eden ve müzayedeyle satan kişiye bakılır.",
+      "Belgesiz mal bulunduran için de özel kural vardır. Alış belgesini göstermek üzere on günlük süre verilir; belge gelmezse emsal bedel üzerinden ÖTV istenir."
+     ],
+     "ornek": "Depoda listedeki maldan belgesiz bulundu ve tespit 8 Mayıs'ta yapıldı. Alış belgesi için verilen süre 18 Mayıs'ta dolar."
+    },
+    {
+     "b": "ÖTV'de ihracat neden daha dar?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Olağan ihracat istisnasında iki şart vardır: yurt dışındaki müşteriye teslim ve malın gümrük bölgesinden çıkması. Biri eksikse sonuç değişir.",
+      "Mal yurt dışındaki alıcı adına burada işlenmek üzere teslim edildiyse ya da serbest bölgeye satıldıysa ÖTV Kanunu bunu ihracat saymaz. KDV bu iki konuda farklıdır.",
+      "Gümrüksüz satış mağazası için ayrı istisna vardır ama yalnız (III) ve (IV) sayılı listedeki mallarda uygulanır."
+     ],
+     "ornek": "Aynı mal serbest bölgeye satıldı. KDV'de ihracat teslimi olabilir, ÖTV'de ihracat sayılmaz. Bir verginin cevabını öbürüne taşıma."
+    },
+    {
+     "b": "Muafiyeti nerede ararsın?",
+     "m": [
+      "6",
+      "10"
+     ],
+     "p": [
+      "ÖTV kendi kapısının anahtarını kendi taşır. Başka bir kanunda “bütün vergilerden muaftır” yazması ÖTV için yetmez; ÖTV Kanununda hüküm bulunmalıdır. Uluslararası anlaşmalar bu kuralın dışında ayrıca korunur.",
+      "Diplomatik istisna (I), (II) ve (III) sayılı listeler için yazılmıştır. Yabancı temsilciliklerde karşılıklılık, uluslararası kuruluşta anlaşma önem taşır. (IV) sayılı liste bu maddede geçmez."
+     ],
+     "ornek": "Kurumun kuruluş kanununda genel muafiyet var. Aracı ithal ederken ÖTV'den de muaf olması için ÖTV Kanunundaki ya da uluslararası anlaşmadaki dayanak ayrıca bulunur."
+    }
+   ],
    "temel": [
     "ÖTV her maldan değil, Kanun’a ekli dört listedeki mallardan alınır.",
     "Bir mal için bir kez alınır.",
@@ -248,7 +310,7 @@
   {
    "id": "gumruk",
    "ad": "Matrah, gümrükte tahsil ve sorumluluk",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "8",
     "11",
@@ -259,6 +321,82 @@
     "16"
    ],
    "amac": "İthalde ÖTV’nin nasıl hesaplanıp alındığını ve memurun sorumluluğunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Önce ÖTV, sonra KDV",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Oranla vergilenen eşyanın çoğunda ÖTV matrahı, ÖTV hariç KDV matrahıdır. ÖTV'yi bu tutardan bulursun. Sonra ÖTV'yi KDV matrahına eklersin, çünkü ÖTV ithalatta ödenen bir vergidir.",
+      "ÖTV'yi kendi matrahına eklemezsin. Sıralama ters çevrilirse KDV eksik ya da ÖTV fazla çıkar."
+     ],
+     "ornek": "Kıymet, gümrük vergisi ve giderler toplamı 100.000 lira, örnek ÖTV oranı yüzde 20, KDV oranı yüzde 20 olsun. ÖTV 20.000 liradır. KDV matrahı 120.000 lira, KDV 24.000 liradır.",
+     "dikkat": "KDV'yi 20.000 lira bulan kişi ÖTV'yi KDV matrahına eklemeyi unutmuştur."
+    },
+    {
+     "b": "Listeye göre ölçü değişir",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "(I) sayılı listede vergi miktara bağlıdır: litre, kilogram, metreküp gibi. (III) sayılı listenin alkollü içki bölümünde oranla bulunan vergi, asgari maktu vergiden az olamaz. Tütün bölümünde ölçü perakende satış fiyatıdır; buna maktu vergi ve asgari tutar kuralları eklenir.",
+      "Araçta da hesap yalnız düşük gösterilen alış bedeline bırakılmaz. İmalatçının satış bedeli ya da ithalatta hesaplanan KDV matrahı tabanı oluşturur. Bazı araçlarda ayrıca her yıl yenilenen asgari maktu tutar vardır; işlem tarihindeki güncel tutar kullanılır."
+     ],
+     "ornek": "Bir içkide oranla 80 lira, asgari maktu hesapla 100 lira bulundu. Ödenecek ÖTV 80 değil 100 liradır; iki tutar toplanmaz."
+    },
+    {
+     "b": "Gümrükte beyan ve ödeme",
+     "m": [
+      "14",
+      "16"
+     ],
+     "p": [
+      "İthalatta ÖTV'yi gümrük idaresi hesaplar ve mükellefe, temsilcisine ya da müşavire tebliğ eder. Vergi ithalat vergileriyle birlikte ödenir ve makbuzda ayrı gösterilir. Uyuşmazlıkta ithalat vergilerinin usulü izlenir.",
+      "Mal ithalat vergisine tabi değilse ÖTV'nin de kendiliğinden kalktığını düşünme. Bu durumda beyannamenin tescil tarihindeki oran ya da tutarla hesaplanır.",
+      "Eksik ve fazla ÖTV'de 4458'in esasları uygulanır. İthalat vergisi teminata bağlanmışsa ÖTV de aynı usule girer."
+     ],
+     "ornek": "Gümrük vergisi oranı sıfır olan bir eşya (IV) sayılı listede. Listede bulunduğu için ÖTV ayrıca hesaplanır."
+    },
+    {
+     "b": "Akaryakıtta teminat",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "(I) sayılı listedeki malın ithalinde ÖTV'nin doğuşu ithalattan sonraki teslime bağlanabilir. Devlet bu aradaki alacağı güvenceye almak için gümrükte teminat ister.",
+      "Teminat ödenmiş vergi değildir. Fakat KDV Kanunu, teminatın hesaplanmasına esas ÖTV tutarını ithalat KDV'sinin matrahına ekler. Böylece iki kanun birlikte okunur."
+     ],
+     "ornek": "Teminata esas ÖTV 50.000 lira, kıymet ve öteki matrah unsurları 100.000 lira. İthalat KDV'sinin matrahı 150.000 liradır.",
+     "dikkat": "Teminatı “henüz vergi ödenmedi” diyerek KDV hesabından çıkarma."
+    },
+    {
+     "b": "Memurun belge arama görevi",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "(II) sayılı listedeki malın ithali, teslimi ya da tescilinde işlem yapan kişi önce ÖTV'nin ödendiğini gösteren belgeyi arar. Aramadan işlem yapar ve vergi kaybı doğarsa mükellefle birlikte sorumlu olur.",
+      "Müteselsil sorumluluk, borcun tamamının sorumlulardan birinden istenebilmesidir. Kapsam vergi, ceza ve gecikme faizidir. Memur ödemek zorunda kalırsa mükellefe döner; buna rücu denir."
+     ],
+     "ornek": "Vergi 100.000, ceza 100.000, faiz 10.000 lira olsun. Sorumluluk yalnız vergiyle sınırlı değildir; toplam 210.000 lira gündeme gelebilir."
+    },
+    {
+     "b": "Tecil süreleri ve fazla yazılan vergi",
+     "m": [
+      "8",
+      "15"
+     ],
+     "p": [
+      "Tecil, şart gerçekleşene kadar vergiyi bekletmektir. (I) sayılı listenin (B) cetvelindeki malın liste dışı mal üretiminde kullanılması için on iki ay, ihraç kayıtlı teslimde üç ay vardır. İkisi de izleyen ay başından sayılır.",
+      "İhracat mücbir sebep ya da beklenmedik durum yüzünden yetişmezse, üç aylık sürenin dolmasından itibaren on beş gün içinde başvuruyla üç aya kadar ek süre istenebilir.",
+      "Belgede hak etmediği hâlde ÖTV gösteren kişi, gösterdiği vergiyi beyan eder ve öder. İade ya da işlemden vazgeçme hâlinde düzeltme kuralları ayrıca uygulanır; tescilli araçta sınırlamalar vardır."
+     ],
+     "ornek": "İhraç kayıtlı teslim 20 Ağustos'ta yapıldı. Üç ay 1 Eylül'de başlar, 30 Kasım'da dolar.",
+     "dikkat": "Üretimde on iki ay, ihracatta üç ay."
+    }
+   ],
    "temel": [
     "ÖTV’nin matrahı, ÖTV eklenmeden önceki KDV matrahıdır.",
     "Yani önce ÖTV, sonra KDV hesaplanır.",

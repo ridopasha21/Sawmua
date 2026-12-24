@@ -16,6 +16,67 @@
     "4"
    ],
    "amac": "İlave ve ek mali yükümlülüklerin hangi kanuna dayandığını ve ihlalinin sonucunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Vergi değilse nedir?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Dış ticarette devlet yalnız para toplamak istemez, piyasayı da yönlendirir. Bir malın ithalatı yerli üretimi zorluyorsa ya da ihracatın düzenlenmesi gerekiyorsa vergi dışında ek bir mali yükümlülük konabilir.",
+      "2976 bu aracın çerçeve kanunudur. Hangi eşyadan ne kadar alınacağını kendisi yazmaz; konuyu, yetkiyi, tahsil yolunu ve cezayı belirler."
+     ],
+     "ornek": "Bir eşyada gümrük vergisi sıfır olabilir. Buna rağmen yürürlükteki bir kararla ek mali yükümlülük varsa o ayrıca aranır.",
+     "dikkat": "Vergi oranının sıfır olması bütün mali yükümlülüklerin sıfır olduğu anlamına gelmez."
+    },
+    {
+     "b": "Kararı okurken aranacak bilgiler",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Kanun yetkiyi Cumhurbaşkanına verir. Karar ise bir yemek tarifi gibidir: yükümlülüğün türü, miktarı, tahsili, takibi, iadesi, bütçeye mi fona mı gideceği ve fonun nasıl kullanılacağı orada yazar.",
+      "Bir eşyanın yükümlülüğünü ararken yalnız 2976'ya bakmak yetmez. Beyannamenin tarihine uyan kararı bulup eşyayı, ülkeyi, oranı ve istisnayı kararın kendisinden okursun."
+     ],
+     "ornek": "Karar bir eşya için yükümlülük getirmiş ama belli bir ülkeyi kapsam dışında bırakmış olabilir. Menşe okunmadan tutar hesaplamak yanlış sonuç verir."
+    },
+    {
+     "b": "Hangi kanunla tahsil edilir?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Ek mali yükümlülük bir kamu alacağıdır. Ödenmezse takip ve tahsilde 6183 sayılı Kanun uygulanır. 2976 bunu açıkça yazdığı için “gümrükte alınıyor, öyleyse yalnız 4458 uygulanır” sonucuna gidemezsin.",
+      "4458 vergi tahakkuku, itiraz ve gümrük cezaları bakımından önemli bir kanundur. Burada aranan özel cevap ise tahsil usulüdür."
+     ],
+     "ornek": "Yükümlülük kesinleşti ve vadesinde ödenmedi. Ödeme emri gibi zorla tahsil araçları 6183 düzeni içinde değerlendirilir."
+    },
+    {
+     "b": "İki kat cezayı hesaplamak",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Yaptırım, yükümlülüğü yerine getirmeden dış ticaret işlemini yapan için yazılmıştır. Taban eşyanın bedeli değil, eksik kalan ek mali yükümlülüktür. Ceza bu eksikliğin iki katıdır.",
+      "Cezanın ödenmesi asıl yükümlülüğü silmez. Eksik tutar ile para cezası iki ayrı alacaktır."
+     ],
+     "ornek": "Ödenmesi gereken 100.000 lira, ödenen 70.000 lira. Eksik 30.000 liradır, ceza 60.000 lira olur. Eksik asıl ile birlikte istenecek toplam 90.000 liradır.",
+     "dikkat": "Cezayı 100.000 lira üzerinden hesaplama; ödenen kısım için eksiklik yoktur."
+    },
+    {
+     "b": "474 ile yan yana",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "474 tarife cetveli ve gümrük vergisi oranı yetkisini düzenler. 2976 ise vergi ve benzeri yükümlülüklerin dışındaki ek mali yükümlülüğün kanunudur.",
+      "Kapsam sözcüğü de ayırt eder. 474 giriş tarifesine ilişkindir; 2976 ithalatla birlikte ihracat ve öbür dış ticaret işlemlerini de içerir. İki kanunda yetkili Cumhurbaşkanıdır, bu nedenle yetkiliye bakarak ayrım yapamazsın."
+     ],
+     "ornek": "Soruda “ihracat işlemi üzerine vergi dışında ek mali yükümlülük” ifadesi geçiyorsa aranacak kanun 2976'dır."
+    }
+   ],
    "temel": [
     "Devlet dış ticareti ülke yararına düzenlemek için vergiden ayrı bir para da isteyebilir.",
     "Bunun adı ek mali yükümlülüktür. Kararı Cumhurbaşkanı verir.",

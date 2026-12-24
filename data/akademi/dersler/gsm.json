@@ -8,7 +8,7 @@
   {
    "id": "acilis",
    "ad": "Mağaza açma, tek işletmeci ve teminat",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "1",
     "3",
@@ -23,6 +23,84 @@
     "29"
    ],
    "amac": "Mağazanın nerede, kim tarafından ve hangi izinle açıldığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Bu mağaza neden vergisiz satar?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Raftaki eşyanın büyük kısmı ithalat vergisi ödenmeden konulmuştur; hukuken özel antrepodaki eşya gibi izlenir. Yolcu onu yurt dışına götürürse eşya Türkiye'de tüketilmemiş olur, girişte alırsa yolcu muafiyeti devreye girer.",
+      "Bu yüzden mağaza ticari bir dükkân olduğu kadar gümrük denetimi altındaki bir yerdir. Depo, mağazaların stok ihtiyacını karşılar. Gemilere satış mağazası ise boğazlardan transit geçen ya da limandan yurt dışına çıkan gemiye kumanya verir."
+     ],
+     "ornek": "Mağaza deposundan bir koli parfüm kayboldu. Bu, sıradan bir stok kaybı değildir; vergisi ödenmemiş eşya eksik çıkmıştır ve gümrük hesabı sorulur."
+    },
+    {
+     "b": "Yolcu sayısı neden önemli?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Her kapıya mağaza açılırsa denetim yükü artar, satış ise az kalır. Bu nedenle girişte en az 30.000, çıkışta en az 10.000 kişi aranır. Hesapta yolcuların yanında taşıt sürücüsü ve hizmetlileri de sayılır.",
+      "Dönem olarak son on iki ay ya da bir önceki takvim yılı kullanılabilir. Giriş ve çıkış mağazası ayrı ayrı açılır; fiziki ayırma mümkün değilse Genel Müdürlük tek mağazaya izin verebilir.",
+      "Gemilere satış mağazası bu yolcu şartına bağlı değildir. İki boğazda birer tane olmak üzere toplam iki izin düşünülür."
+     ],
+     "ornek": "Kapıdan bir yılda 24.000 kişi girdi, 14.000 kişi çıktı. Çıkış mağazası için sayı yeter, giriş mağazası için yetmez.",
+     "dikkat": "Giriş 30.000, çıkış 10.000'dir; toplam yolcuya bakılmaz."
+    },
+    {
+     "b": "Bir kapıda bir işletmeci",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Her kapıda tek işletmeci bulunur. Sorumlu tek olunca eşyanın, teminatın ve kayıtların hesabı da tek kişiden sorulur. Çıkışa yönelik yerlerde, bu işletmeciyle sözleşmesi bulunan şartları uygun firmalara içki ve tütün dışındaki ürünler için izin verilebilir.",
+      "Kamu kuruluşu ya da en az iki yıldır çalışan limited veya anonim şirket başvurabilir. Şirkette sermaye ve vergi büyüklüğü de aranır; yönetici ve ortakların belli suçlardan mahkûm olmaması gerekir."
+     ],
+     "ornek": "Çıkış salonunda yöresel gıda satmak isteyen şirket, işletmeciyle sözleşme yaparak izin isteyebilir. Aynı yolla sigara satamaz.",
+     "dikkat": "Şahıs işletmesi başvuru sahipleri arasında sayılmaz."
+    },
+    {
+     "b": "Ön izin, açma izni, faaliyet",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Üç aşamayı birbirine karıştırma. Ön izinde yerin uygunluğuna, yolcu sayısına ve ihtiyaca bakılır. Açma izninde firmanın belgeleri ve hazır hale gelen yer incelenir. Faaliyete geçmek için ayrıca teminat verilir ve satış takip sistemine bağlanılır.",
+      "Başvuru gümrük müdürlüğünden girer, bölge müdürlüğü görüşüyle Genel Müdürlüğe gider. İzin tebliğ edildikten sonra altı ay içinde faaliyete başlanmazsa, haklı bir engel yoksa, izin iptal edilir."
+     ],
+     "ornek": "İzin yazısı 12 Şubat'ta tebliğ edildi. Süre izleyen gün başlar; firma ağustos ortasına kadar hazır olmalıdır. Mücbir sebep yoksa sonrasında izin iptal edilir ama yeniden başvurabilir.",
+     "dikkat": "Ön iznin olumlu olması açma izninin sözü değildir."
+    },
+    {
+     "b": "Devir ve teminat",
+     "m": [
+      "18",
+      "19",
+      "20"
+     ],
+     "p": [
+      "Mağaza devredilirken yer ve ihtiyaç daha önce değerlendirildiği için yeniden ön izin istenmez. Bakılacak olan devralan firmadır. Yeni kurulan şirkette ortaklardan en az biri iki yıldır faaliyetteyse şirketten bu süre ve kurumlar vergisi şartı aranmaz.",
+      "Teminat, raftaki vergisiz eşyanın vergisini güvenceye alır. Her parti için ayrı verilebilir ya da götürü teminat kullanılabilir. Götürü teminatta tutar sabittir, her yeni parti için yeniden mektup istenmez."
+     ],
+     "ornek": "Firma götürü teminat verdi, sonra depoya vergisi teminattan yüksek eşya koydu. Aşan kısım için ayrıca teminat istenmez."
+    },
+    {
+     "b": "İzin hangi hallerde gider?",
+     "m": [
+      "29"
+     ],
+     "p": [
+      "Yolcu sayısının sınırın altına düşmesi ya da bir yıl hiç satış olmaması izni kendiliğinden bitirmez; Genel Müdürlük kapının geleceğine ve kira sözleşmesine de bakar, sonra iptal edebilir.",
+      "Kaçakçılık mahkûmiyetinin kesinleşmesi başka bir konudur ve iptal gerektirir. Satış takip sistemini usulsüz satışa imkân verecek biçimde değiştirmek de iptal nedeni olabilir. Bu iki halde firma ve ortakları beş yıl yeni izin alamaz."
+     ],
+     "ornek": "Yolcu sayısı 30.000'den 27.000'e düşen mağazanın izni hemen sona ermez. Ortağının kaçakçılık mahkûmiyeti kesinleşen firmada ise izin iptal edilir ve beş yıllık yasak başlar.",
+     "dikkat": "Beş yıllık yasak her iptalin sonucu değildir."
+    }
+   ],
    "temel": [
     "Bu mağazalarda satılan eşyanın çoğu henüz Türkiye’ye “girmiş” sayılmaz; o yüzden vergisi ödenmemiştir.",
     "Mağaza gümrük kapısındadır ve gümrük denetimi altındadır.",
@@ -204,7 +282,7 @@
   {
    "id": "satis",
    "ad": "Satış kuralları, kayıt ve denetim",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "11",
     "12",
@@ -220,6 +298,86 @@
     "33"
    ],
    "amac": "Kime, ne kadar ve hangi belgeyle satış yapılacağını; aykırılıkta ne olacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "Kime, ne kadar satılır?",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Satışta üç soru sor: karşımdaki gerçekten yolcu mu, giriyor mu çıkıyor mu, istediği miktar hakkının içinde mi? Eşya bizzat yolcuya satılır. Başkasının pasaportunu ve vekâletini getirene satış yapılmaz.",
+      "Girişte yolcu muafiyetinin miktarları esas alınır. Çıkışta kişisel eşya listesindeki miktarlar üç kat uygulanır; çünkü eşya ülkeden gitmektedir. On sekiz yaşından küçüğe içki ve tütün hiçbir durumda satılmaz."
+     ],
+     "ornek": "Listede bir üründen 2 adet hak varsa çıkan yolcu mağazadan 6 adede kadar alabilir. Giren yolcu için sayı 2 olarak kalır.",
+     "dikkat": "Üç kat yalnız çıkıştadır."
+    },
+    {
+     "b": "Alışverişin sırası",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Yolcu önce pasaport işlemini tamamlar, sonra alışveriş yapar. Girişte alışveriş gümrük muayenesinden önce biter; çünkü muayenede yolcunun mağazadan aldığı eşya da birlikte değerlendirilir.",
+      "Tek durak uygulaması bulunan kara kapılarında akış farklı kurulduğu için bu sıra şartı aranmaz. Uçakta da kişisel eşya listesindeki ürünler satın alınabilir."
+     ],
+     "ornek": "Yolcu muayeneden geçti, sonra geri dönüp mağazaya girmek istiyor. Olağan kapıda bu mümkün değildir; denetim yapılmış, eşya listesi kapanmıştır."
+    },
+    {
+     "b": "Gemiye ve uçağa satış",
+     "m": [
+      "12",
+      "24"
+     ],
+     "p": [
+      "Gemiye satışta eşyayı gemi adına yetkili personel teslim alır. Boğazdan geçen Türk bayraklı geminin gerçekten yurt dışı seferde olduğu gümrükten doğrulanır. Eşyanın mağazadan çıkışını yetkilendirilmiş gümrük müşaviri tespit eder.",
+      "Gemi satış listesi üç nüshadır: biri gemiye, biri mağazaya, biri gümrüğe. Her nüsha, eşyanın ayrı bir durağını doğrular. Uçakta satılacak eşyayı da pilot ya da kabin amiri teslim alır."
+     ],
+     "ornek": "Mağaza eşyayı limandaki kıyı görevlisine bıraktı. Teslim tamam sayılmaz; gemi kaptanı ya da gemi kâtibi alana kadar işletmecinin sorumluluğu sürer."
+    },
+    {
+     "b": "Belge, liste ve cetvel",
+     "m": [
+      "21",
+      "23",
+      "25",
+      "26"
+     ],
+     "p": [
+      "Satış belgesi tek alışverişi, aylık liste ayın toplamını, stok cetveli raftaki hareketi gösterir. Üçü birbirini doğrular: ay içindeki satış belgelerinin toplamı aylık listeyle, o da stoktan düşen miktarla uyuşmalıdır.",
+      "Aylık liste izleyen ayın beşinci günü mesai bitimine kadar gönderilir. Stok cetveli dört aylıktır ve ocak, mayıs, eylül aylarının ilk on gününde verilir."
+     ],
+     "ornek": "Dönem başında 500 şişe vardı, 300 girdi, belgelere göre 620 satıldı. Dönem sonunda 180 olmalı. Rafta 170 şişe varsa 10 şişe eksiktir.",
+     "dikkat": "Aylık liste ayda bir, stok cetveli yılda üç kezdir."
+    },
+    {
+     "b": "Eksik, fazla ve usulsüz satış",
+     "m": [
+      "14",
+      "30"
+     ],
+     "p": [
+      "Sayımda eksik çıkarsa işletmeci nedenini ispatlar. Kendisinin ve çalışanlarının kusuru yoksa ceza gerekmez. Kusur olsa da eksikliği kendisi fark edip bildirirse vergiler alınır, ayrıca ceza aranmaz; dürüst bildirim ödüllendirilir.",
+      "Fazla eşya da masum sayılmaz. Nereden geldiği açıklanamıyorsa tasfiye edilir ve ceza maddesi uygulanır. Hakkı olmayana ya da limitin üstünde satışta yolcu değil, mağaza işletmecisi hakkında özel ceza işler.",
+      "Parfüm denemeliğinde boş şişe bile saklanır. Boş şişesi gösterilemeyen numunenin vergisi istenir, kusursuz kayıp ispatlanırsa istenmez."
+     ],
+     "ornek": "İşletmeci rafta kırılan üç şişeyi kendisi bildirdi ve çalışanın dikkatsizliğini kabul etti. Üç şişenin vergisi alınır, eksiklik için ayrıca ceza aranmaz.",
+     "dikkat": "Bildirilen eksik ile denetimde bulunan eksik aynı sonucu doğurmaz."
+    },
+    {
+     "b": "Mağaza ne zaman durdurulur?",
+     "m": [
+      "27",
+      "28"
+     ],
+     "p": [
+      "Denetime kapıyı açmamak, belge vermemek ya da aykırılık bulunması faaliyetin geçici durdurulmasına yol açabilir. Müfettişin ya da bölge müdürlüğünün tedbiri en çok on gündür; uzatma kararı Genel Müdürlüğündür.",
+      "Usulsüz satışta süreyi Genel Müdürlük on gün ile bir yıl arasında belirler. Ağırlık ve tekrar burada önem taşır. Süresinde verilmeyen belge için önce yazılı bildirim yapılır, on iş günü daha beklenir."
+     ],
+     "ornek": "Bölge müdürlüğü mağazayı 10 gün durdurdu, Genel Müdürlükten uzatma kararı gelmedi. Gümrük müdürlüğü sürenin bitimini izleyen gün faaliyete izin verir.",
+     "dikkat": "Müfettiş bir yıllık durdurma veremez."
+    }
+   ],
    "temel": [
     "Satış yalnız yolcunun kendisine yapılır.",
     "Her satış için belge düzenlenir.",

@@ -25,6 +25,74 @@
     "466"
    ],
    "amac": "Bakanlığın hizmet birimlerini, hangi işin hangi genel müdürlüğe ait olduğunu ve taşra teşkilatını bilmek.",
+   "anlatim": [
+    {
+     "b": "Merkez karar hazırlar, taşra uygular",
+     "m": [
+      "441",
+      "442",
+      "465",
+      "466"
+     ],
+     "p": [
+      "Ticaret Bakanlığının merkez, taşra ve yurt dışı teşkilatı vardır. Merkez politikayı ve mevzuatı hazırlar, taşra bunu eşya ve kişi üzerinde uygular. Yurt dışı birimleri de dış ticaret ilişkilerini yerinde izler.",
+      "Taşra birimlerinin nasıl çalışacağı yönetmelikle düzenlenir. Bu yüzden Kararname sana ana yapıyı, taşra yönetmeliği ise hangi şubenin ne yaptığını gösterir."
+     ],
+     "ornek": "İthalat rejimini hazırlayan merkezdeki genel müdürlüktür. Limandaki beyannameyi işleyen ise taşradaki gümrük müdürlüğüdür."
+    },
+    {
+     "b": "Gümrüğün iki genel müdürlüğü",
+     "m": [
+      "447",
+      "451"
+     ],
+     "p": [
+      "Gümrükler Genel Müdürlüğü işlemin hesabını ve hukukunu tutar: tarife, menşe, kıymet, rejim, tahakkuk ve tahsil. Gümrükler Muhafaza Genel Müdürlüğü ise sahanın güvenliğine, yolcu ile taşıtın gözetimine ve kaçakçılıkla mücadeleye bakar.",
+      "Aynı konteynerde ikisi de iş yapabilir. Eşyanın vergisi ilk birimin, mührün kırılıp kaçak bölme bulunması ikinci birimin alanını öne çıkarır."
+     ],
+     "ornek": "TIR ve transit işlemlerinin kuralları Gümrükler Genel Müdürlüğündedir. Aracın gümrüklü sahadan izinsiz çıkarılmasını önlemek muhafaza görevidir.",
+     "dikkat": "Transit sözcüğünü görünce doğrudan Muhafazayı seçme."
+    },
+    {
+     "b": "İthalat, ihracat ve ürün güvenliği",
+     "m": [
+      "444",
+      "445",
+      "455"
+     ],
+     "p": [
+      "İthalat Genel Müdürlüğü ithalat politikasını ve İthalat Rejimi Kararını hazırlar. Damping, telafi edici vergi ve korunma önlemi gibi ticaret politikası konuları da onun alanındadır. İhracat Genel Müdürlüğü ihracatın gelişmesini ve desteklerini izler.",
+      "Ürün Güvenliği ve Denetimi Genel Müdürlüğü ise “bu ürün teknik kurala uygun mu, insan sağlığını koruyor mu?” diye sorar. Teknik Düzenlemeler Rejimi Kararı burada hazırlanır."
+     ],
+     "ornek": "Bir ülkeden gelen çeliğe damping önlemi düşünülüyorsa İthalat Genel Müdürlüğü. Oyuncakların güvenlik denetimi konuşuluyorsa Ürün Güvenliği ve Denetimi Genel Müdürlüğü."
+    },
+    {
+     "b": "Adından türünü bul",
+     "m": [
+      "443",
+      "457",
+      "459",
+      "460"
+     ],
+     "p": [
+      "Hizmet birimlerinin hepsi genel müdürlük değildir. Rehberlik ve Teftiş ile Strateji Geliştirme başkanlıktır, Basın ve Halkla İlişkiler müşavirliktir. Sınavda bu tür farkı küçük bir sözcükle sorulabilir.",
+      "Personel Genel Müdürlüğü atama, eğitim ve özlük işlerini yürütür. Rehberlik ve Teftiş Başkanlığı inceleme, denetim ve soruşturma yapar. Strateji Geliştirme Başkanlığı kamu mali yönetimindeki strateji ve mali hizmet görevlerini üstlenir."
+     ],
+     "ornek": "Memurun nakli Personel Genel Müdürlüğü işidir. Aynı memurun yaptığı işlem hakkında Bakanlık soruşturması Rehberlik ve Teftiş Başkanlığını ilgilendirir."
+    },
+    {
+     "b": "Serbest bölge neden ayrı bağlı?",
+     "m": [
+      "465"
+     ],
+     "p": [
+      "Taşrada gümrük ve dış ticaret bölge müdürlüğü, her ilde ticaret il müdürlüğü ve serbest bölge müdürlükleri vardır. Serbest bölge müdürlüğü coğrafi olarak aynı ilde bulunsa bile bölge müdürlüğünün alt birimi değildir; doğrudan Bakanlığa bağlıdır.",
+      "İl müdürlüğü her ilde kurulur, gümrük ve dış ticaret bölge müdürlüğü ise birden çok ili kapsayabilir."
+     ],
+     "ornek": "Mersin'deki serbest bölge müdürlüğü, aynı şehirdeki gümrük ve dış ticaret bölge müdürlüğünden emir alan bir şube değildir.",
+     "dikkat": "Ad benzerliği hiyerarşi göstermez: bölge müdürlüğü ile serbest bölge müdürlüğü ayrıdır."
+    }
+   ],
    "temel": [
     "Bakanlık büyük bir ailedir: merkez, taşra ve yurt dışı teşkilatı vardır.",
     "Her genel müdürlüğün bir işi vardır. Tarife ve vergi Gümrükler Genel Müdürlüğünde, kaçakçılıkla mücadele Gümrükler Muhafaza Genel Müdürlüğündedir.",
