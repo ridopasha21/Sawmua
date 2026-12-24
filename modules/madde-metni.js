@@ -4,9 +4,10 @@
 // Modül belge kimliği → metin kaynağı
 const KAYNAK = {
   anayasa: 'ANAYASA', kanun: 'GK', k5607: '5607', karar: 'KARAR', yonetmelik: 'GY', k32: 'K32', teblig: 'TEBLIG1', genelge: 'GENELGE',
+  kargo: 'KARGO', ihryon: 'IHRYON', bitki: 'BITKI',   // Hızlı Kargo sayfası
 };
 let yukleniyor;
-export const metinleriYukle = () => (yukleniyor ??= import('../data/mevzuat-metin.js?v=atif-241226'));
+export const metinleriYukle = () => (yukleniyor ??= import('../data/mevzuat-metin.js?v=kargo-241226'));
 
 // Metin kaynağının kendi kimlikleri (data/mevzuat-metin.js): serbest metindeki atıflar bunlarla bağlanır (ör. 'OTV:m.12/2-b').
 const DOGRUDAN = new Set(['ANAYASA', 'GK', '5607', 'KARAR', 'GY', 'K32', 'TEBLIG1', 'GENELGE', 'OTV', 'KDV', 'TRT', 'KDVK', 'KKDF']);
