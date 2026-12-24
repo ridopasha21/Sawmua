@@ -1,0 +1,861 @@
+{
+ "id": "8203",
+ "ad": "Adlî ve Önleme Aramaları Yönetmeliği",
+ "kisa": "Arama Yönetmeliği",
+ "belge": "7.5.8203",
+ "aciklama": "Adlî arama, önleme araması, karar gerekmeyen hâller ve aramanın usulü.",
+ "konular": [
+  {
+   "id": "adli",
+   "ad": "Adlî arama",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "10",
+    "11",
+    "12",
+    "13",
+    "16",
+    "17",
+    "30",
+    "31"
+   ],
+   "amac": "Adlî aramanın şartını, kimin emir vereceğini ve aramadan sonra düzenlenecek belgeleri öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Amaç ve makul şüphe",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Adlî aramanın arkasında işlenmiş bir suç şüphesi vardır. Aranan şey ya şüphelidir ya da suçun delilidir.",
+      "Makul şüphe, olağan bir insanın aynı olaylara bakınca duyacağı şüphedir. Yer, zaman, kişinin davranışı ve taşınan şey birlikte değerlendirilir. İhbar varsa onu destekleyen bir işaret aranır."
+     ],
+     "ornek": "“Şu depoda kaçak sigara var” diyen isimsiz ihbar geldi. Depoya gece gelen plakasız araçlar da tespit edildi. İhbar artık bir emareyle desteklenmiştir."
+    },
+    {
+     "b": "Emir sırası",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Önce hâkim gelir. Karar beklemek delili kaybettirecekse savcı yazılı emir verir. Savcıya ulaşılamıyorsa kolluk âmiri yazılı emir verebilir.",
+      "Kolluk âmirinin yetkisi konutta, iş yerinde ve kamuya kapalı alanda yoktur. Çünkü bu yerlerde özel hayat daha sıkı korunur. Emri verdiği aramayı da başsavcılığa hemen bildirir."
+     ],
+     "ornek": "Savcı telefona çıkmadı ve şüpheli aracıyla uzaklaşmak üzere. Araç için kolluk âmiri yazılı emir verebilir; aynı kişinin dükkânı için veremez.",
+     "dikkat": "Savcıya neden ulaşılamadığı ve nasıl arandığı ayrıntılı tutanağa yazılır."
+    },
+    {
+     "b": "Beklenmeyen bulgu",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Usulüne uygun aramada kararda yazmayan bir delil çıkabilir. Bu delil görmezden gelinmez; koruma altına alınır ve başsavcılığa hemen bildirilir.",
+      "El koymak için yeni yazılı emir gerekir. Hâkim kararı olmayan el koyma 24 saat içinde onaya sunulur; hâkim el koymadan itibaren 48 saat içinde karar vermezse el koyma kalkar."
+     ],
+     "ornek": "Kaçak telefon aranırken ruhsatsız silah bulundu. Silah koruma altına alınır, savcıdan silah için yeni yazılı emir istenir."
+    },
+    {
+     "b": "Tutanak ve belge",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Her adlî arama tutanağa bağlanır. Tutanakta karar, yer, tarih, saat, konu, sonuç ve arayanların kimliği bulunur. Kaçakçılıkta 5607 sayılı Kanun’un tutanak kuralları uygulanır.",
+      "Aranan kişi isterse aramanın sebebini, fiilin niteliğini, eşya listesini ya da bir şey bulunmadığını gösteren belge verilir."
+     ],
+     "dikkat": "Tutanağın bir sureti ilgiliye verilir; m.12’deki belge ise istek üzerine düzenlenir."
+    },
+    {
+     "b": "Zaman, kâğıtlar ve avukat bürosu",
+     "m": [
+      "13",
+      "16",
+      "31"
+     ],
+     "p": [
+      "Kapalı yerde adlî arama kural olarak gündüz yapılır. Suçüstü, gecikmesinde sakınca olan hâl, firar eden kişinin yakalanması ve gece herkese açık yerler bunun dışındadır.",
+      "Kolluk bulduğu kâğıda, suçla ilgisi var mı diye bakabilir; okuyup inceleyemez. Avukat bürosu yalnız mahkeme kararıyla, savcının denetiminde ve baro temsilcisi varken aranır."
+     ]
+    }
+   ],
+   "temel": [
+    "Adlî arama, işlenmiş bir suçun şüphelisini ya da delilini bulmak için yapılır.",
+    "Kural hâkim kararıdır; acele hâlde Cumhuriyet savcısı, ona ulaşılamazsa kolluk âmiri yazılı emir verir.",
+    "Şüphe somut olguya dayanmalıdır; tahmin yetmez."
+   ],
+   "sinav": [
+    "Yönetmelikte kolluk; jandarma, polis, sahil güvenlik ve gümrük muhafaza görevlileridir (m.4).",
+    "Makul şüphede ihbarı destekleyen emare aranır (m.6).",
+    "Kolluk âmiri konut, iş yeri ve kamuya kapalı alan için arama emri veremez (m.7).",
+    "Savcıya ulaşılamadıysa nedeni ve hangi araçlarla arandığı tutanağa yazılır (m.7).",
+    "Kaçakçılık suçlarında tutanak 5607 sayılı Kanun’un 11 ve 20. maddelerine göre düzenlenir (m.11).",
+    "Kâğıtları inceleme yetkisi savcı ve hâkimdedir; kolluk incelemeden bakabilir (m.16).",
+    "Bir arama kararı, aksi yazmıyorsa bir kez arama yapma yetkisi verir (m.31)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Gece vakti güneş batınca hemen başlamaz: batıştan bir saat sonra başlar, doğuştan bir saat önce biter."
+    },
+    {
+     "m": "10",
+     "p": "Kararda yazmayan delil bulunursa delil koruma altına alınır; el koymak için savcıdan yeni yazılı emir istenir."
+    },
+    {
+     "m": "12",
+     "p": "Belge kendiliğinden değil, aranan kişi isteyince verilir; eşya listesi ise mühürlenir ve tutanağa bağlanır."
+    },
+    {
+     "m": "31",
+     "p": "Gece yasağı adlî aramada ve kapalı yerler içindir; önleme araması ve denetim her zaman yapılabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Adlî aramada emir",
+     "basliklar": [
+      "Aranacak yer",
+      "Hâkim kararı",
+      "Savcının yazılı emri (acele)",
+      "Kolluk âmirinin yazılı emri"
+     ],
+     "satirlar": [
+      [
+       "Üst, eşya, araç",
+       "Evet",
+       "Evet",
+       "Savcıya ulaşılamazsa"
+      ],
+      [
+       "Konut ve iş yeri",
+       "Evet",
+       "Evet",
+       "Hayır"
+      ],
+      [
+       "Kamuya kapalı alan",
+       "Evet",
+       "Evet",
+       "Hayır"
+      ],
+      [
+       "Avukat bürosu",
+       "Mahkeme kararı şart",
+       "Hayır",
+       "Hayır"
+      ]
+     ]
+    },
+    {
+     "ad": "Bulunan kâğıda kim ne yapar?",
+     "basliklar": [
+      "İşlem",
+      "Kolluk",
+      "Savcı ve hâkim"
+     ],
+     "satirlar": [
+      [
+       "Suçla ilgisi var mı diye bakmak",
+       "Evet, incelemeden",
+       "Evet"
+      ],
+      [
+       "Okuyup incelemek",
+       "Hayır",
+       "Evet"
+      ],
+      [
+       "Ambalajlayıp mühürlemek",
+       "Evet",
+       "Gerek kalmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "4",
+     "alinti": "şüphenin somut olgulara dayanması şarttır",
+     "anlam": "Somut olgu."
+    },
+    {
+     "m": "7",
+     "f": "5",
+     "alinti": "Kolluk âmirlerince konutta, iş yerinde ve kamuya açık olmayan kapalı alanlarda arama kararı verilemez",
+     "anlam": "Kapalı yer."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "suçla ilgisi olup olmadığını tespit amacıyla, incelemeksizin bakabilir",
+     "anlam": "Kâğıda bakmak."
+    },
+    {
+     "m": "31",
+     "f": "2",
+     "alinti": "aksine bir hüküm içermiyorsa sadece bir kez arama yapma yetkisi verir",
+     "anlam": "Tek arama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "8203-adli-k1",
+     "deste": "kavram",
+     "on": "Yönetmelikte kolluk kimdir?",
+     "arka": "Jandarma, polis, sahil güvenlik ve gümrük muhafaza",
+     "m": "4"
+    },
+    {
+     "id": "8203-adli-k2",
+     "deste": "kavram",
+     "on": "Gece vakti ne zaman başlar?",
+     "arka": "Güneş battıktan bir saat sonra",
+     "m": "4"
+    },
+    {
+     "id": "8203-adli-k3",
+     "deste": "makam",
+     "on": "Acele hâlde ilk kim yazılı emir verir?",
+     "arka": "Cumhuriyet savcısı",
+     "m": "7"
+    },
+    {
+     "id": "8203-adli-k4",
+     "deste": "sayi",
+     "on": "Bir arama kararıyla kaç arama yapılır?",
+     "arka": "Aksi yazmıyorsa bir",
+     "m": "31"
+    },
+    {
+     "id": "8203-adli-k5",
+     "deste": "makam",
+     "on": "Avukat bürosunda aramada kim hazır bulunur?",
+     "arka": "Savcı ile baro başkanı veya temsilcisi avukat",
+     "m": "13"
+    },
+    {
+     "id": "8203-adli-k6",
+     "deste": "sure",
+     "on": "Hâkim kararı olmayan el koyma kaç saatte onaya sunulur?",
+     "arka": "24 saat",
+     "m": "10"
+    },
+    {
+     "id": "8203-adli-k7",
+     "deste": "kavram",
+     "on": "Kaçakçılıkta tutanak hangi kanuna göre düzenlenir?",
+     "arka": "5607 sayılı Kanun m.11 ve 20",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Adlî aramanın yolu",
+    "adimlar": [
+     {
+      "ad": "Makul şüphe",
+      "sure": "Somut olgu",
+      "ayrinti": "İhbar emareyle desteklenir (m.6)."
+     },
+     {
+      "ad": "Gerekçeli rapor",
+      "sure": "Kolluktan savcıya",
+      "ayrinti": "Şüphenin sebepleri yazılır (m.7)."
+     },
+     {
+      "ad": "Karar",
+      "sure": "Hâkim",
+      "ayrinti": "Fiil, yer, eşya ve süre gösterilir (m.7)."
+     },
+     {
+      "ad": "Arama",
+      "sure": "Kararda yazan sürede",
+      "ayrinti": "Aksi yazmıyorsa bir kez (m.31)."
+     },
+     {
+      "ad": "Tutanak",
+      "sure": "Bir sureti ilgiliye",
+      "ayrinti": "Katılanlar ve hazır bulunanlar imzalar (m.11)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Hâkim, savcı, kolluk âmiri: sıra atlanmaz."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kolluk bakar, savcı okur."
+    }
+   ],
+   "tuzak": [
+    "Kolluk âmirinin emri konut ve iş yeri için hiçbir acelede yetmez.",
+    "Yalnız ihbar gelmesi makul şüphe için yeterli değildir."
+   ]
+  },
+  {
+   "id": "onleme",
+   "ad": "Karar gerekmeyen aramalar ve önleme araması",
+   "dk": 30,
+   "maddeler": [
+    "8",
+    "9",
+    "19",
+    "20",
+    "21",
+    "22",
+    "24",
+    "25",
+    "26",
+    "31"
+   ],
+   "amac": "Hangi aramada karar istenmediğini, gümrük kapısındaki durumu ve önleme aramasının farkını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Karar istemeyen aramalar",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Bazı durumlarda beklemek ya anlamsızdır ya da tehlikelidir. Yakalanan kişinin kaba üst araması, nezarethaneye konmadan önceki arama ve kaçan kişinin takibi bunlardandır.",
+      "Gümrük için iki hâl ayrıca sayılmıştır: gümrük salonu ve kapısında kaçak eşya kuşkusu ile geçilmesi yasak gümrük bölgesinde rastlanan kişi ve araç."
+     ],
+     "ornek": "Havalimanı gümrük salonunda yolcunun bavulunda kaçak eşya olduğundan kuşkulanıldı. Gümrük görevlisi bavulu arama kararı beklemeden arar."
+    },
+    {
+     "b": "Önleme aramasının amacı ve yeri",
+     "m": [
+      "19"
+     ],
+     "p": [
+      "Önleme aramasında ortada belirli bir suçlu yoktur. Amaç kamu düzenini korumak, suçu önlemek ve yasak silah ya da eşyayı bulmaktır.",
+      "Yönetmelik yerleri sayar: toplantı ve gösteri yeri, halkın toplandığı yer, toplu taşıma, yerleşim yerinin giriş ve çıkışı gibi. Kaçakçılığı önlemek için ticarethane ve iş yeri de sayılmıştır."
+     ],
+     "dikkat": "Önleme aramasında acele emri Cumhuriyet savcısından değil mülkî âmirden alınır."
+    },
+    {
+     "b": "Kararın alınışı",
+     "m": [
+      "20"
+     ],
+     "p": [
+      "Kolluk, tehlikeyi ve önerdiği yer ile zamanı gerekçesiyle mülkî âmire yazar. Mülkî âmir uygun bulursa hâkimden karar ister; acelede kendisi yazılı emir verir.",
+      "Kararda sebep, konu ve kapsam, yer ile süre açıkça yazılır. Karar bir kez alınınca âmirin memura verdiği sözlü emir yeterlidir; memur yazılısını isteyemez."
+     ],
+     "ornek": "Kaymakamın yazılı emri var. Komiser ekibe sözlü olarak “aramaya başlayın” dedi. Ekip hemen başlar; sorumluluk emri verene aittir."
+    },
+    {
+     "b": "Kamu tesisi, sınır kapısı ve özel işletme",
+     "m": [
+      "21",
+      "25"
+     ],
+     "p": [
+      "Girişi kurala bağlı kamu binasında, havalimanında, limanda ve sınır kapısında giren çıkanın aranması için ayrıca karar gerekmez. Oralarda çalışan personel de aranabilir.",
+      "Özel işletmenin girişindeki kontrolün dayanağı kişinin rızasıdır. Kontrolü kabul etmeyen kişi zorla aranmaz ama içeri de alınmaz."
+     ]
+    },
+    {
+     "b": "Suç unsuru bulununca",
+     "m": [
+      "24",
+      "26"
+     ],
+     "p": [
+      "Önleme aramasında suç delili çıkarsa iş adlî soruşturmaya döner ve kararda yazmayan bulguya ilişkin kural uygulanır. Bu durumda tutanak düzenlenir ve bir sureti ilgiliye verilir.",
+      "Bir şey bulunmazsa tutanak zorunlu değildir. Kişi isterse kararın tarih ve sayısını, yeri, saati ve kimlikleri gösteren belge alır."
+     ]
+    }
+   ],
+   "temel": [
+    "Önleme araması, suç işlenmeden tehlikeyi önlemek için yapılır.",
+    "Önleme aramasında acele emri savcı değil mülkî âmir verir.",
+    "Gümrük salonu ve kapısındaki gümrük kontrolü için ayrıca arama kararı aranmaz."
+   ],
+   "sinav": [
+    "Gümrük salonu ve kapısında kaçak eşya sakladığından kuşkulanılan kişi, gümrük görevlilerince kararsız aranabilir (m.8).",
+    "Gözaltına alınan kişinin nezarethaneye konmadan önceki üst araması için karar gerekmez (m.8).",
+    "Kamuya açık alanda olay yeri incelemesi emir veya karar istemez (m.9).",
+    "Önleme aramasını hâkim kararıyla, acelede mülkî âmirin yazılı emriyle yaparız (m.19).",
+    "Mülkî âmir ilde vali veya yetkilendirdiği yardımcısı, ilçede kaymakamdır (m.4).",
+    "Usulüne uygun karar veya emir varken âmirin sözlü emri derhâl yerine getirilir (m.20).",
+    "Özel işletmenin girişindeki kontrol rızaya bağlıdır; kabul etmeyen içeri giremez (m.25)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Yakalanan kişiye yapılan kaba üst araması, zarar vermesini önlemek içindir; bu yüzden karar beklenmez."
+    },
+    {
+     "m": "20",
+     "p": "Kolluk talebini hâkime değil, gerekçesiyle ve yazılı olarak mülkî âmire iletir. Hâkimden kararı mülkî âmir ister."
+    },
+    {
+     "m": "24",
+     "p": "Önleme aramasında adlî soruşturmada kullanılacak delil bulunursa artık adlî aramadaki kural işler."
+    },
+    {
+     "m": "25",
+     "p": "Limanda, havalimanında ve sınır kapısında yolcu, personel, araç ve eşya araması için de ayrıca karar gerekmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki arama yan yana",
+     "basliklar": [
+      "Konu",
+      "Adlî arama",
+      "Önleme araması"
+     ],
+     "satirlar": [
+      [
+       "Amaç",
+       "Şüpheliyi ve delili bulmak",
+       "Suçu ve tehlikeyi önlemek"
+      ],
+      [
+       "Acelede ilk emir",
+       "Cumhuriyet savcısı",
+       "Mülkî âmir"
+      ],
+      [
+       "Zaman",
+       "Kapalı yerde kural olarak gündüz",
+       "Her zaman"
+      ],
+      [
+       "Tutanak",
+       "Her aramada",
+       "Suç unsuru bulununca"
+      ]
+     ]
+    },
+    {
+     "ad": "Gümrükte karar istenmeyen iki durum",
+     "basliklar": [
+      "Yer",
+      "Kim aranır?",
+      "Dayanak"
+     ],
+     "satirlar": [
+      [
+       "Gümrük salonu ve kapısı",
+       "Kaçak eşya sakladığından kuşkulanılan kişi",
+       "5607 m.9/2"
+      ],
+      [
+       "Geçilmesi yasak gümrük bölgesi",
+       "Orada rastlanan kişi ve araç",
+       "5607 m.9/3"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "gümrük salonları ve gümrük kapılarında kaçak eşya sakladığından kuşkulanılan kişilerin üzeri, eşyası, yükleri ve araçlarının gümrük kontrolü amacıyla gümrük görevlilerince aranmasında",
+     "anlam": "Gümrük kapısı."
+    },
+    {
+     "m": "19",
+     "f": "1",
+     "alinti": "hâkim kararı veya gecikmesinde sakınca bulunan hâllerde mülkî âmirin yazılı emriyle",
+     "anlam": "Önleme araması."
+    },
+    {
+     "m": "20",
+     "f": "5",
+     "alinti": "emrin yerine getirilmesinden doğabilecek sorumluluk, emri verene aittir",
+     "anlam": "Sözlü emir."
+    },
+    {
+     "m": "31",
+     "f": "5",
+     "alinti": "Önleme aramaları, denetimler ve kontroller her zaman yapılabilir",
+     "anlam": "Zaman."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "8203-onleme-k1",
+     "deste": "makam",
+     "on": "Önleme aramasında acele emri kim verir?",
+     "arka": "Mülkî âmir, yazılı olarak",
+     "m": "19"
+    },
+    {
+     "id": "8203-onleme-k2",
+     "deste": "makam",
+     "on": "İlçede mülkî âmir kimdir?",
+     "arka": "Kaymakam",
+     "m": "4"
+    },
+    {
+     "id": "8203-onleme-k3",
+     "deste": "kavram",
+     "on": "Gümrük kapısında kaçak eşya aramasında karar gerekir mi?",
+     "arka": "Hayır, kuşku varsa gümrük görevlileri arar",
+     "m": "8"
+    },
+    {
+     "id": "8203-onleme-k4",
+     "deste": "kavram",
+     "on": "Önleme aramasında tutanak ne zaman düzenlenir?",
+     "arka": "Suç unsuruna rastlanınca",
+     "m": "26"
+    },
+    {
+     "id": "8203-onleme-k5",
+     "deste": "kavram",
+     "on": "Suç unsuru bulunmazsa ne verilir?",
+     "arka": "İstenirse aramayı gösteren belge",
+     "m": "26"
+    },
+    {
+     "id": "8203-onleme-k6",
+     "deste": "sure",
+     "on": "Dernekteki el koyma kaç saatte hâkime sunulur?",
+     "arka": "24 saat",
+     "m": "22"
+    },
+    {
+     "id": "8203-onleme-k7",
+     "deste": "kavram",
+     "on": "Özel işletme girişindeki kontrol neye bağlıdır?",
+     "arka": "Girmek isteyenin rızasına",
+     "m": "25"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Aramada karar gerekir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Gümrük salonu ya da kapısında kaçak eşya kuşkusu mu var?",
+      "secenek": [
+       [
+        "Evet",
+        "g"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Kişi yakalandı ve kaba üst araması mı yapılacak?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Amaç işlenmiş bir suçun delilini bulmak mı?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "o"
+       ]
+      ]
+     },
+     "g": {
+      "sonuc": "Ayrıca karar gerekmez; gümrük görevlisi arar.",
+      "m": "8"
+     },
+     "k": {
+      "sonuc": "Ayrıca karar gerekmez.",
+      "m": "8"
+     },
+     "d": {
+      "sonuc": "Adlî arama: hâkim, acelede savcı.",
+      "m": "7"
+     },
+     "o": {
+      "sonuc": "Önleme araması: hâkim, acelede mülkî âmir.",
+      "m": "19"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Adlîde savcı, önlemede kaymakam."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Gümrük kapısında kuşku yeter, karar beklenmez."
+    }
+   ],
+   "tuzak": [
+    "Önleme aramasında acele emri Cumhuriyet savcısı vermez.",
+    "Özel güvenliğin mağaza girişindeki kontrolü zorla yapılmaz; kişi kabul etmezse içeri alınmaz."
+   ]
+  },
+  {
+   "id": "usul",
+   "ad": "Durdurma, üst, araç ve kapalı yer aramasının usulü",
+   "dk": 30,
+   "maddeler": [
+    "27",
+    "28",
+    "29",
+    "30",
+    "33"
+   ],
+   "amac": "Aramanın kişiyi incitmeden, usulüne uygun nasıl yapılacağını adım adım öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Durdurma",
+     "m": [
+      "27"
+     ],
+     "p": [
+      "Kolluk suçu önlemek, kaçanı yakalamak, aranan kişiyi bulmak veya tehlikeyi önlemek için kişiyi ve aracı durdurabilir. Bunun için tecrübeye ve o anki duruma dayanan makul bir sebep olmalıdır.",
+      "Görevli önce kimliğini gösterir, sonra durdurma sebebini söyler. Kişi kimlik sorusunu cevaplar; öbür sorulara cevap vermek zorunda değildir. Şüphe dağılınca gitmesine izin verilir."
+     ],
+     "dikkat": "Süreklilik kazanan ve somut belirtiye dayanmayan durdurma yapılamaz."
+    },
+    {
+     "b": "Yoklama ile arama arasındaki fark",
+     "m": [
+      "27"
+     ],
+     "p": [
+      "Yoklama elle dıştan yapılan kontroldür; giysi çıkarttırılmaz ve bagaj gibi içi görünmeyen bölümün açılması istenmez.",
+      "İçerisi görünmeyen bölümü aramak için mülkî âmirin görevlendirdiği kolluk âmirinin yazılı emri gerekir. Acelede sözlü emir sonradan yazıyla teyit edilir. Bu karar 24 saat içinde hâkimin onayına sunulur."
+     ],
+     "ornek": "Durdurulan araçta bagajın açılması istenecek. Görevlendirilmiş kolluk âmiri acele olduğu için sözlü emir verdi, sonra bunu yazıya döktü. Usul yerindedir."
+    },
+    {
+     "b": "Üst ve eşya araması",
+     "m": [
+      "28"
+     ],
+     "p": [
+      "Aramayı aynı cinsiyetten görevli yapar, aranan şeyi ya da sebebi kişiye açıklar. Arama durdurulan yerde veya yakınında, başkaları görmeden yapılır.",
+      "Giysi çıkarttırılması istisnadır. Makul şüphe bulunmalı ve amaca başka yolla ulaşılamamalıdır. Beden tümüyle açıkta bırakılmaz: önce üst, o giyilince alt kısım aranır."
+     ],
+     "dikkat": "Özel zarfın içindeki yazı, zarf açık olsa bile okunmaz."
+    },
+    {
+     "b": "Araç araması",
+     "m": [
+      "29"
+     ],
+     "p": [
+      "Araçta da sebep açıklanır ve iş en kısa sürede bitirilir. Üst aramasından farkı, ayrıntılı inceleme gerektiğinde aracın başka yere götürülebilmesidir.",
+      "Sahibi yokken aranan araca not bırakılır. Notta arama tutanağının kopyasının nereden alınacağı yazılır."
+     ],
+     "ornek": "Kaçak eşya için gizli bölme arandı ve lifte ihtiyaç duyuldu. Araç gerekli donanımın olduğu yere götürülebilir."
+    },
+    {
+     "b": "Kapalı yerde arama",
+     "m": [
+      "30"
+     ],
+     "p": [
+      "Kolluk kapıyı çalar, kararı gösterir ve içeri girmek için kolaylık ister. Kapı açılmazsa önce güç kullanılacağını söyler, yine açılmazsa kademeli güçle girer.",
+      "Bilgilendirmek delili kaybettirecekse ya da birini tehlikeye atacaksa önce girilir, sonra bilgi verilir. Yerin sahibi hazır bulunabilir; yoksa temsilcisi, yakını veya komşusu çağrılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Durdurma için de makul sebep gerekir; keyfî ve sürekli durdurma yapılamaz.",
+    "Üst aramasını kişiyle aynı cinsiyetten görevli yapar.",
+    "Arama en az sıkıntı verecek şekilde ve en kısa sürede bitirilir."
+   ],
+   "sinav": [
+    "Durdurulan kişi kimliği dışındaki sorulara cevap vermek zorunda değildir (m.27).",
+    "Yoklamada giysi çıkarttırılmaz (m.27).",
+    "Üst aramasında özel zarf, içinde müsadereye tâbi eşya ihtimali yoksa açılmaz (m.28).",
+    "Kişi üst araması için başka yere götürülemez (m.28).",
+    "Araç, ayrıntılı inceleme gerekiyorsa başka yere götürülebilir (m.29).",
+    "Boş araç aranırsa not bırakılır (m.29).",
+    "Aramada avukatın hazır bulunmasına engel olunamaz (m.30)."
+   ],
+   "analiz": [
+    {
+     "m": "27",
+     "p": "Yoklama arama değildir: elle dıştan kontroldür. Silah bulunduğunu düşündüren yeterli şüphe doğarsa aramaya geçilir."
+    },
+    {
+     "m": "28",
+     "p": "Giysi çıkartılarak aramada önce üst kısım aranır; alt kısma, üst giysiler giyildikten sonra geçilir."
+    },
+    {
+     "m": "29",
+     "p": "Deniz aracı, denizde aranamıyorsa en yakın ve uygun limana çekilebilir."
+    },
+    {
+     "m": "30",
+     "p": "Açılması özellik isteyen kasa, masrafı kollukça karşılanarak uzmanına açtırılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üst araması ile araç araması",
+     "basliklar": [
+      "Konu",
+      "Üst ve eşya",
+      "Araç"
+     ],
+     "satirlar": [
+      [
+       "Yer",
+       "Durdurulan yer veya yakını",
+       "Durdurulan yer veya yakını"
+      ],
+      [
+       "Başka yere götürme",
+       "Yasak",
+       "Ayrıntılı inceleme gerekirse olur"
+      ],
+      [
+       "Gece",
+       "Yapılabilir",
+       "Yapılabilir"
+      ],
+      [
+       "Özel zarf",
+       "Kural olarak açılmaz",
+       "Kural olarak açılmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "27",
+     "f": "4",
+     "alinti": "Kişi, kimliğine ilişkin olanlar hariç, sorulan sorulara cevap vermekle yükümlü değildir",
+     "anlam": "Durdurulanın hakkı."
+    },
+    {
+     "m": "28",
+     "f": "3",
+     "alinti": "Üst araması, kişinin cinsiyetinde bulunan görevli tarafından yapılır",
+     "anlam": "Aynı cinsiyet."
+    },
+    {
+     "m": "29",
+     "f": "4",
+     "alinti": "Detaylı inceleme yapılması gereken hâllerde, başka yere götürülerek arama yapılabilir",
+     "anlam": "Araç."
+    },
+    {
+     "m": "30",
+     "f": "8",
+     "alinti": "Kişinin avukatının aramada hazır bulunmasına engel olunamaz",
+     "anlam": "Avukat."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "8203-usul-k1",
+     "deste": "kavram",
+     "on": "Durdurma için hangi derecede şüphe aranır?",
+     "arka": "“Umma” derecesinde makul şüphe",
+     "m": "27"
+    },
+    {
+     "id": "8203-usul-k2",
+     "deste": "kavram",
+     "on": "Durdurulan kişi hangi soruyu cevaplamak zorundadır?",
+     "arka": "Kimliğine ilişkin olanı",
+     "m": "27"
+    },
+    {
+     "id": "8203-usul-k3",
+     "deste": "makam",
+     "on": "Üst aramasını kim yapar?",
+     "arka": "Aynı cinsiyetten görevli",
+     "m": "28"
+    },
+    {
+     "id": "8203-usul-k4",
+     "deste": "kavram",
+     "on": "Boş araçta aramadan sonra ne bırakılır?",
+     "arka": "Arama yapıldığını belirten not",
+     "m": "29"
+    },
+    {
+     "id": "8203-usul-k5",
+     "deste": "makam",
+     "on": "Kasayı kim açar?",
+     "arka": "Kolluk veya masrafı kollukça karşılanan uzman",
+     "m": "30"
+    },
+    {
+     "id": "8203-usul-k6",
+     "deste": "sure",
+     "on": "m.27’deki kolluk âmiri kararı kaç saatte hâkime sunulur?",
+     "arka": "24 saat",
+     "m": "27"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Giysi çıkarttırılarak arama",
+    "adimlar": [
+     {
+      "ad": "Şart",
+      "sure": "Makul şüphe ve başka yol olmaması",
+      "ayrinti": "İkisi birlikte aranır (m.28)."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "En üst kolluk âmiri",
+      "ayrinti": "Neden ve nasıl yapılacağı anlatılır (m.28)."
+     },
+     {
+      "ad": "Üst kısım",
+      "sure": "Önce",
+      "ayrinti": "Aynı cinsiyetten görevli, kimse görmeden (m.28)."
+     },
+     {
+      "ad": "Alt kısım",
+      "sure": "Üst giyildikten sonra",
+      "ayrinti": "Bedene dokunmamaya özen gösterilir (m.28)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kişi yerinde aranır, araç taşınabilir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Boş araca not bırak."
+    }
+   ],
+   "tuzak": [
+    "Üst aramasında kişi başka yere götürülemez; bu serbestlik yalnız araçtadır.",
+    "Durdurulan kişinin suçla ilgili soruya susması tek başına suç değildir."
+   ]
+  }
+ ]
+}

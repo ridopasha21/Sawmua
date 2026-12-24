@@ -47,6 +47,8 @@ BELGELER = {
     '7.5.12555': ('Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği', 20),
     '7.5.10365': ('İhracat Yönetmeliği', 20),
     '7.5.19075': ('Kaçakçılık Mahkûmiyeti Kesinleşenlerin İlanı Yönetmeliği', 9),
+    '7.5.8203': ('Adlî ve Önleme Aramaları Yönetmeliği', 28),
+    '7.5.8197': ('Yakalama, Gözaltına Alma ve İfade Alma Yönetmeliği', 28),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
 # Cumhurbaşkanı kararlarının metni sitede yalnız PDF’tedir (pdftotext gerekir).
