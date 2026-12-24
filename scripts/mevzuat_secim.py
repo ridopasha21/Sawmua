@@ -31,7 +31,7 @@ KONULAR = [
 ]
 HARIC = r'üniversite|merkezi yönetmeliği|belediye|lisansüstü|personel(i|in)? (görevde|atama)|görevde yükselme|imar plan|kamulaştır|sulama|orman |maden sahas|öğrenci|enstitü|kalkınma ajans|futbol|işçi|sendika|mera|elektrik (piyas|enerj)|doğal ?gaz|ihalel|sınav|disiplin|vakıf|vakf'
 KAPSAM_DISI = (r'^(vakıf|korunması gerekli)|restorasyon|sit alan|tescil|kontrolörler tüzü|uzmanlığı|bütçe|görev ve çalışma|genel kurul|'
-               r'vatandaşlarının.*(seyahat|yapacakları)|vize muafiyet|deprem|su forumu|taşınmaz mal|tarihi eser|temsilc|kooperatif')
+               r'vatandaşlarının.*(seyahat|yapacakları)|vize muafiyet|deprem|su forumu|taşınmaz mal|tarihi eser|temsilc|kooperatif|müdafi|tercüman|gelibolu|alınacak bedel|^ceza muhakemesi kanunu ile')
 # Adı konuyu ele vermeyen ama muayenede başvurulan belgeler: tür.tertip.no
 ELLE = {
     '1.5.7262': 'Usul ve ceza',
@@ -57,6 +57,17 @@ ELLE = {
     '1.3.984': 'İzin ve kontrole tabi eşya',
     '1.5.1173': 'Menşe ve ticaret anlaşmaları',
     '4.5.637': 'Dış ticaret',
+    '1.5.5237': 'Usul ve ceza',
+    '1.5.5271': 'Usul ve ceza',
+    '1.5.6102': 'Usul ve ceza',
+    '1.5.5070': 'Usul ve ceza',
+    '1.5.5549': 'Kaçakçılık ve tasfiye',
+    '21.5.200713012': 'Kaçakçılık ve tasfiye',
+    '1.5.2863': 'İzin ve kontrole tabi eşya',
+    '1.3.4250': 'İzin ve kontrole tabi eşya',
+    '1.5.2918': 'Transit ve taşımacılık',
+    '1.5.3093': 'Vergi ve mali yük',
+    '20.5.8914391': 'Kambiyo',
 }
 # Sayısı çok ve kısa ömürlü olan bu belgelerin yalnız künyesi ve resmî bağlantısı verilir (tebliğ ve kararlar).
 YALNIZ_KUNYE = {'Damping, sübvansiyon ve korunma', 'Gözetim', 'Kota ve tarife kontenjanı'}
@@ -78,7 +89,7 @@ def secim(kunye):
         if i not in ELLE:
             if re.search(HARIC, a) and not re.search(r'tarım ve orman bakanlığı.*(gümrük|ithalat denet)', a):
                 continue
-            if re.search(KAPSAM_DISI, a) and v['t'] != 1:
+            if re.search(KAPSAM_DISI, a) and (v['t'] != 1 or a.startswith('ceza muhakemesi')):
                 continue
         out[i] = k
     return out

@@ -58,7 +58,7 @@ export function kutuphane(dizin, iliski) {
     koy(cikan, a, { tur, m: am, diger: h, dm: hm });
     koy(giren, h, { tur, m: hm, diger: a, dm: am });
   }
-  const ad = B.map(b => ' ' + sade([b.a, b.n, turAdi(b)].join(' ')).replace(/[^a-z0-9/]+/g, ' ') + ' ');
+  const ad = B.map(b => ' ' + sade([b.a, b.n, b.n && b.t !== 'teblig' ? 'sayılı' : '', turAdi(b)].join(' ')).replace(/[^a-z0-9/]+/g, ' ') + ' ');
   const etki = B.map((_, i) => new Set((giren.get(i) ?? []).map(x => x.diger)).size);
 
   const madSira = m => { const x = /(\d+)/.exec(m); return (/^Geçici/.test(m) ? 1e5 : /^Ek/.test(m) ? 1e4 : 0) + (x ? +x[1] : 0); };
@@ -105,51 +105,131 @@ export function kutuphane(dizin, iliski) {
     return new Map([...out].map(([m, s]) => [m, s.size]));
   };
 
-  // “gk 235”, “4458 m.235”, “gümrük yönetmeliği 181. madde”
-  const KISA = { gk: '1.5.4458', gy: '7.5.13472', kmk: '1.5.5607', otv: '1.5.4760', kdv: '1.5.3065', vuk: '1.4.213', aatuhk: '1.3.6183' };
-  function maddeIstegi(q) {
-    const m = /^(.{2,}?)[\s,.-]*(?:m\.|md\.?|madde|mad\.)?\s*(\d{1,3}(?:\/[a-zçğıöşü])?)\s*\.?\s*(?:maddesi|madde|md\.?)?$/i.exec(q.trim());
-    if (!m) return null;
-    const a = sade(m[1]).replace(/[^a-z0-9/]+/g, ' ').trim();
-    let i = KISA[a] ? sira.get(KISA[a]) : undefined;
-    if (i === undefined) i = B.findIndex(b => (b.t === 'kanun' || b.t === 'karar') && b.n === a && b.x);
-    if (i < 0 || i === undefined) { const s = B.findIndex(b => b.x && sade(b.a).replace(/[^a-z0-9/]+/g, ' ').trim() === a); i = s; }
-    return i >= 0 && B[i].x ? { belge: B[i], madde: m[2].toUpperCase() } : null;
+  // “gk 235”, “gk235”, “4458 m.235/1-c”, “gümrük yönetmeliği 181. madde”, “kaçakçılık kanunu 3”, “235. madde”
+  const KISA = { gk: '1.5.4458', gy: '7.5.13472', kmk: '1.5.5607', otv: '1.5.4760', kdv: '1.5.3065', vuk: '1.4.213', aatuhk: '1.3.6183', tck: '1.5.5237', cmk: '1.5.5271', ttk: '1.5.6102', karar: '20.5.200915481' };
+  const ISTEK = /^(.*?)[\s,.\-:]*\b(?:(gecici|ek|mukerrer)\s+)?(?:(?:m|md|mad|madde)\b\.?\s*)?(\d{1,4})(\s?\/\s?[a-z](?![a-z0-9]))?((?:\s?[/-]\s?(?:\d{1,2}|[a-z]))*)\s*\.?\s*(?:(?:nci|inci|uncu|ncu)?\s*(?:madde|maddesi|md)\b\.?)?$/;
+  const TEK_HARF = /(?:^| )[a-z](?: |$)/;
+  const adi = s => sade(s).replace(/[^a-z0-9/]+/g, ' ').trim();
+  function belgeIstegi(a) {
+    if (KISA[a] && sira.has(KISA[a])) return belgeBul(KISA[a]);
+    const no = /^(\d{1,4}(?:\/\d+)?)(?: sayili)?(?: .*)?$/.exec(a);
+    if (no) return B.find(b => ['kanun', 'khk', 'karar'].includes(b.t) && b.n === no[1] && b.x) ?? null;
+    const aday = B.filter(b => b.x && durum(b)?.grup === 'var');
+    const tam = aday.find(b => adi(b.a) === a);
+    if (tam) return tam;
+    // Kısaltılmış ad: “kaçakçılık kanunu”. Yalnız kanun ve yönetmelikte, tek belgeye uyuyorsa.
+    const w = a.split(' '), son = w.at(-1);
+    if (w.length < 2 || !/^(?:kanun|yonetmelig|yonetmelik)/.test(son)) return null;
+    const kok = w.slice(0, -1).map(x => x.slice(0, KOK)), t = son.startsWith('kanun') ? 'kanun' : 'yonetmelik';
+    const u = aday.filter(b => b.t === t && kok.every(k => (' ' + adi(b.a)).includes(' ' + k))).sort((x, y) => etki[sira.get(y.i)] - etki[sira.get(x.i)]);
+    return u.length === 1 || (u.length > 1 && etki[sira.get(u[0].i)] > 5 * (1 + etki[sira.get(u[1].i)])) ? u[0] : null;
+  }
+  const belgeBul = id => B[sira.get(id)];
+  /** Aranan yazı bir maddeyi gösteriyorsa: [{belge, madde}]. Belge adı yoksa Kanun ve Yönetmelik birlikte önerilir. */
+  function maddeIstekleri(q) {
+    const s = sade(q).trim(), m = ISTEK.exec(s.replace(/^(gk|gy|kmk|otv|kdv|vuk|tck|cmk|ttk)(?=\d)/, '$1 '));
+    if (!m) return [];
+    const on = { gecici: 'Geçici ', ek: 'Ek ', mukerrer: 'Mükerrer ' }[m[2]] ?? '';
+    const harf = (m[4] ?? '').replace(/[\s/]/g, '').toUpperCase(), madde = on + m[3];
+    const a = adi(m[1].replace(/\b(?:sayili)\b/g, ' ')).replace(/\s+/g, ' ');
+    const secim = belge => ({ belge, madde: harf && harfliVar(belge, madde + '/' + harf) ? madde + '/' + harf : madde });
+    if (!a) return /\bm(?:d|ad|adde(?:si)?)?\b/.test(s) || on ? ['1.5.4458', '7.5.13472'].filter(i => sira.has(i)).map(i => secim(belgeBul(i))) : [];
+    const b = belgeIstegi(a);
+    return b?.x && !(/^\d+$/.test(a) && /^\s*\d+\s*\/\s*\d+\s*$/.test(s)) ? [secim(b)] : [];
+  }
+  const maddeIstegi = q => maddeIstekleri(q)[0] ?? null;
+
+  // --- madde araması (data/mevzuat/madde.json ve ara-madde/) ---
+  let M = null, harfli = new Set();
+  function maddeleriKoy(veri) {
+    M = { ara: new Set(veri.ara), hepsi: [] };
+    for (const [i, liste] of veri.belgeler) {
+      const say = maddeSayilari(B[i].i);
+      for (const [n, b, uz] of liste) { M.hepsi.push({ i, n, b, uz, baslik: ' ' + adi(b) + ' ', atif: say.get(n) ?? 0 }); if (n.includes('/')) harfli.add(B[i].i + ' ' + n); }
+    }
+  }
+  const adlar = new Set(B.filter(b => /^(?:kanun|khk|yonetmelik|karar)$/.test(b.t)).map(b => adi(b.a)));
+  const harfliVar = (b, n) => !M || !b || harfli.has(b.i + ' ' + n);
+  // Muayenede en çok başvurulan metinler eşit uyan maddelerde öne geçer.
+  const ONCELIK = { '1.5.4458': 5, '7.5.13472': 5, '20.5.200915481': 5, '1.5.5607': 4, '7.5.19689': 2, '1.5.4760': 2, '1.5.3065': 2 };
+  const BOS = new Set(['sayili', 'numaral', 'madde', 'maddesi', 'kanun', 'kanunu', 'kanunun', 'hakkind']);
+  /** Aranan sözcüklerin hepsini içeren maddeler. ara: { önEk: {kök: farklar} } (ara-madde/) */
+  function maddeBul(q, { tur = null, konu = null, rejim = null, ara = {} } = {}) {
+    // Bir belgenin adı ya da maddesi yazıldıysa aranan belli demektir.
+    if (!M || maddeIstekleri(q).length || adlar.has(adi(q)) || TEK_HARF.test(adi(q))) return [];
+    const en = new Map();
+    for (const y of yazimlar(q)) {
+      const kk = kokler(y).filter(k => !BOS.has(k)); if (!kk.length || kk.every(k => /^\d+$/.test(k))) continue;
+      const bulunan = kesisim(kk, ara);
+      for (const no of bulunan) {
+        const m = M.hepsi[no]; if (!m) continue;
+        const b = B[m.i];
+        if ((tur && TURLER[b.t].ad !== tur) || (konu !== null && b.k !== konu) || (rejim !== null && !b.r?.includes(rejim))) continue;
+        const baslikta = kk.filter(k => m.baslik.includes(' ' + k)).length / kk.length;
+        const puan = 14 * baslikta + (baslikta === 1 ? 6 : 0) + (ONCELIK[b.i] ?? 0) + Math.log2(1 + m.atif) + .5 * Math.log2(1 + etki[m.i]) - 1.6 * Math.log2(1 + m.uz / 400);
+        if (!(en.get(no)?.puan >= puan)) en.set(no, { belge: b, madde: m.n, baslik: m.b, puan, kokler: kk });
+      }
+    }
+    return en.size > 900 ? [] : [...en.values()].sort((x, y) => y.puan - x.puan);   // çok genel sözcükte liste işe yaramaz
+  }
+  function kesisim(kk, ara) {
+    let ortak = null;
+    for (const k of kk) {
+      const d = ara[k.slice(0, 2)], s = new Set();
+      if (d) for (const [kok, fark] of Object.entries(d)) if (kok.startsWith(k)) { let n = 0; for (const f of fark) { n += f; s.add(n); } }
+      ortak = ortak ? new Set([...ortak].filter(x => s.has(x))) : s;
+    }
+    return ortak ?? new Set();
   }
 
   /** Yürürlük durumu: {kod, grup, ad, dayanak}. grup: var, yok, ileri, ara (değişiklik metni, onay, doğrulanmadı). */
   const durum = b => dizin.yururluk?.[b.v];
 
   const sozcukler = q => sade(q).match(/[a-z0-9/]{2,}/g) ?? [];
-  const kokler = q => [...new Set((sade(q).match(/[a-z0-9]{3,}/g) ?? []).map(w => w.slice(0, KOK)))];
-  const parcalar = q => [...new Set(kokler(q).map(w => w.slice(0, 2)))].filter(p => dizin.ara.includes(p));
+  // Memurun kısaltması ile mevzuatın açık yazımı birlikte aranır.
+  const ACILIM = { yys: 'yetkilendirilmiş yükümlü', diib: 'dahilde işleme izin belgesi', kkdf: 'kaynak kullanımını destekleme', igv: 'ilave gümrük vergisi', otv: 'özel tüketim vergisi', kdv: 'katma değer vergisi',
+    btb: 'bağlayıcı tarife bilgisi', bmb: 'bağlayıcı menşe bilgisi', etgb: 'elektronik ticaret gümrük beyannamesi', ygm: 'yetkilendirilmiş gümrük müşaviri', sta: 'serbest ticaret anlaşması', gts: 'genelleştirilmiş tercihler sistemi', okk: 'ortaklık konseyi kararı' };
+  /** Aranan yazının denenecek yazımları: kendisi ve kısaltması açılmış hâli. “eur1” → “eur 1”. */
+  function yazimlar(q) {
+    const a = sade(q).replace(/\beur[\s.-]*(?=1\b|med\b)/g, 'eur ').trim(), b = a.replace(/[a-z]+/g, w => ACILIM[w] ? sade(ACILIM[w]) : w);
+    return a === b ? [a] : [a, b];
+  }
+  const kokler = q => [...new Set((sade(q).match(/[a-z0-9]{3,}/g) ?? []).map(w => w.slice(0, KOK).replace(/^(.{3,}[iu])g[iu]$/, '$1')))];   // “varlığı” ile “varlıklar” aynı kökten aranır
+  const parcalar = q => [...new Set(yazimlar(q).flatMap(kokler).map(w => w.slice(0, 2)))].filter(p => dizin.ara.includes(p));
+  const maddeParcalari = q => [...new Set(yazimlar(q).flatMap(kokler).map(w => w.slice(0, 2)))].filter(p => M?.ara.has(p));
 
   /** Ada göre ve (yüklendiyse) metne göre arama. ara: { önEk: {kök: farklar} } */
-  function bul(q, { tur = null, konu = null, rejim = null, yururlukte = false, ara = {} } = {}) {
-    const w = sozcukler(q);
-    const puan = new Map();
+  function bul(q, { tur = null, konu = null, rejim = null, yururlukte = false, ara = {}, maddeler = [] } = {}) {
+    const w = sozcukler(q), puan = new Map();
+    const koyEnIyi = (i, p) => { if (!(puan.get(i) >= p)) puan.set(i, p); };
     if (!w.length) B.forEach((_, i) => puan.set(i, 0));
-    else {
+    else for (const y of yazimlar(q)) {
+      const s = sozcukler(y), obek = ' ' + adi(y) + ' ';
+      if (!s.length) continue;
+      const tekHarf = TEK_HARF.test(obek.trim());   // “A.TR”: ad içinde bitişik geçmeli
       ad.forEach((h, i) => {
         let p = 0;
-        for (const t of w) { const at = h.indexOf(t); if (at < 0) return; p += h[at - 1] === ' ' ? (/[^a-z0-9/]/.test(h[at + t.length]) ? 3 : 2) : .5; }
-        if (B[i].n && w.includes(sade(B[i].n))) p += 8;
-        puan.set(i, 100 + 10 * p / w.length);
+        if (tekHarf && !h.includes(obek)) return;
+        for (const t of s) {
+          let at = h.indexOf(' ' + t); if (at >= 0) at++; else if (t.length > 2) at = h.indexOf(t);   // iki harfli sözcük (“tr”) yalnız sözcük başında aranır
+          if (at < 0) return;
+          p += h[at - 1] === ' ' ? (/[^a-z0-9/]/.test(h[at + t.length]) ? 3 : 2) : .5;
+        }
+        if (B[i].n && s.includes(sade(B[i].n))) p += 8;
+        koyEnIyi(i, 100 + 10 * p / s.length + (h.includes(obek) ? 12 : 0));
       });
-      let ortak = null;
-      for (const k of kokler(q)) {
-        const d = ara[k.slice(0, 2)]; const s = new Set();
-        if (d) for (const [kok, fark] of Object.entries(d)) if (kok.startsWith(k)) { let n = 0; for (const f of fark) { n += f; s.add(n); } }
-        ortak = ortak ? new Set([...ortak].filter(x => s.has(x))) : s;
-      }
-      for (const i of ortak ?? []) if (!puan.has(i)) puan.set(i, 0);
+      for (const i of kesisim(kokler(y), ara)) if (!puan.has(i)) puan.set(i, 0);
     }
+    const enIyi = new Map(); for (const m of maddeler) if (!enIyi.has(m.belge)) enIyi.set(m.belge, m.puan);
     return [...puan].filter(([i]) => (!tur || TURLER[B[i].t].ad === tur) && (konu === null || B[i].k === konu) && (rejim === null || B[i].r?.includes(rejim)) && (!yururlukte || durum(B[i])?.grup === 'var'))
-      .map(([i, p]) => ({ belge: B[i], i, metinde: w.length > 0 && p < 100,
-        puan: p + 6 * Math.log2(1 + etki[i]) - TURLER[B[i].t].sira - (durum(B[i])?.grup === 'yok' ? 12 : 0) + (B[i].g ? (+B[i].g.slice(0, 4) - 2000) / 10 : 0) }))
+      .map(([i, p]) => {
+        // Yalnız metninde geçen belge, çok anıldığı için değil en iyi maddesinin uyumuyla sıralanır.
+        const metinde = w.length > 0 && p < 100, kok = metinde ? enIyi.get(B[i]) ?? 2 * Math.log2(1 + etki[i]) : p + 6 * Math.log2(1 + etki[i]);
+        return { belge: B[i], i, metinde, puan: kok - TURLER[B[i].t].sira - (durum(B[i])?.grup === 'yok' ? 25 : 0) + (B[i].g ? (+B[i].g.slice(0, 4) - 2000) / 10 : 0) };
+      })
       .sort((a, b) => b.puan - a.puan || a.i - b.i);
   }
-  return { B, durum, sira, etki, gruplar, zincir, maddeSayilari, maddeIstegi, bul, parcalar, kokler, belge: id => B[sira.get(id)] };
+  return { B, durum, sira, etki, gruplar, zincir, maddeSayilari, maddeIstegi, bul, parcalar, kokler, belge: id => B[sira.get(id)], maddeIstekleri, maddeleriKoy, maddeBul, maddeParcalari, yazimlar };
 }
 
 /** Metinde aramayı en iyi karşılayan madde ve kısa alıntı. */
@@ -157,9 +237,18 @@ export function enIyiMadde(maddeler, kokler, uzunluk = 230) {
   let iyi = null;
   for (const x of maddeler) {
     const h = sade((x.b ?? '') + '\n' + (x.t ?? ''));
-    let p = 0, ilk = -1;
-    for (const k of kokler) { const m = new RegExp('(?<![a-z0-9])' + k).exec(h); if (m) { p += 1 + (m.index < (x.b ?? '').length ? .5 : 0); if (ilk < 0 || m.index < ilk) ilk = m.index; } }
-    if (p && (!iyi || p > iyi.p)) iyi = { p, x, ilk: Math.max(0, ilk - (x.b ?? '').length - 1) };
+    const bas = (x.b ?? '').length + 1, yer = []; let p = 0;
+    kokler.forEach((k, no) => {
+      const hepsi = [...h.matchAll(new RegExp('(?<![a-z0-9])' + k, 'g'))];
+      if (hepsi.length) p += 1 + (hepsi[0].index < bas - 1 ? .5 : 0);
+      for (const m of hepsi) if (m.index >= bas) yer.push([m.index - bas, no]);
+    });
+    if (!p || (iyi && p <= iyi.p)) continue;
+    // Alıntı, aranan sözcüklerin en çoğunun bir arada geçtiği yerden alınır.
+    yer.sort((a, b) => a[0] - b[0]);
+    let ilk = 0, cok = 0;
+    for (const [at] of yer) { const c = new Set(yer.filter(y => y[0] >= at && y[0] < at + uzunluk - 80).map(y => y[1])).size; if (c > cok) { cok = c; ilk = at; } }
+    iyi = { p, x, ilk };
   }
   if (!iyi) return null;
   const t = iyi.x.t ?? ''; let a = Math.max(0, iyi.ilk - 70); if (a) a = t.indexOf(' ', a) + 1;

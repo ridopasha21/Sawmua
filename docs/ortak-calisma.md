@@ -1056,6 +1056,15 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Unvanlar oyun içidir; KEMT çıktısında ve resmî bir belgede kullanılmaz.
 - `oyunlar/3d/three.js`, three.js 0.188.0’dan yalnız kullanılan parçalarla üretilmiş yerel kopyadır (MIT, `oyunlar/3d/lisans.txt`). Yalnız üç boyutlu oyun açılınca yüklenir. Maskotlar ve rozetler sıfırdan modellendi.
 
+### 23.12.2026 · Claude · Mevzuat araması ve veri düzeltmeleri
+
+- Madde dizini `scripts/mevzuat_madde.py` ile kurulur: `data/mevzuat/madde.json` (belge, madde no, başlık, uzunluk) ve `ara-madde/<ön ek>.json`. Yalnız yürürlükteki kanun, karar, yönetmelik ve gümrük tebliğleri girer. Sıralama `modules/mevzuat-kutuphane.js` içindeki `maddeBul`: başlıkta geçme, temel metin önceliği, atıf sayısı, maddenin kısalığı.
+- Kısaltmalar `ACILIM`, belge kısaltmaları `KISA` listesinde; yeni kısaltma oraya tek satır olarak eklenir.
+- `mevzuat_metni.py` son maddeden sonraki işlenemeyen hükümleri ve dipnotları numarasız iki bölüme ayırır.
+- Değişiklik belgesi kendinden yeni bir belgeye “değiştirir” bağıyla bağlanmaz (3350 sayılı Karar’da olan hata).
+- Yılda bir baştan yayımlanan Tarife Cetveli’nin en yenisi dışındakiler `yenilendi` durumunu alır.
+- Adı konuyu ele vermeyen kanunlar `mevzuat_secim.py` içindeki `ELLE` listesine kimliğiyle yazılır; `mevzuat-indir.py` `ARAMALAR` listesinde de adını bulduran bir sözcük olmalıdır.
+
 ### 23.12.2026 · Claude · Mevzuatta türü değişen belge
 
 - mevzuat.gov.tr bir belgenin türünü sonradan düzeltebiliyor (2026/33–36 sayılı tebliğler 7’den 9’a taşındı). `mevzuat-kur.py` içindeki `turu_degisenler`, tertip ve sıra numarası, ad ve tarih birlikte tutunca belgeyi yeni kimliğiyle eski sırasında tutar. Biri tutmazsa ayrı belge sayılır.
