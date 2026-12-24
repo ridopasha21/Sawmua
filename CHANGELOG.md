@@ -1,17 +1,23 @@
 # Değişiklik geçmişi
 
-## 24.12.2026: Bavul Röntgeni’nde amaç yine muafiyet dışı eşyayı bulmak
+## 24.12.2026: Akademi’de diplomatik eşya, posta ve antrepo soruları
 
-- Eşya görüntüden tanındıktan sonra yolcunun yanındaki miktar ya da kıymet yazılır, “Muafiyet kapsamında mı?” diye sorulur; cevap Ek-9 sınırı ve madde numarasıyla açıklanır.
-- Her bavul karışıktır: muafiyete giren ve girmeyen eşya bir arada durur. Yolcunun yaşı da hesaba katılır.
-- En çok puanı kapsam dışı eşyayı bulmak kazandırır; raporda yakalanan, kaçırılan ve boşuna ayrılan eşya görünür.
-- Yakınlaştırılmış görüntüde dokunulan yerin birkaç piksel kayması düzeltildi.
+- Gümrük Yönetmeliği dersine “Diplomatik eşya, geri gelen eşya ve posta” konusu eklendi: 15 soru ve 8 hatırlatma kartı.
+- Antrepo konusuna 8, gümrük müşavirliği dersine 6 özgün soru eklendi.
+- Akademi’de toplam 1065 soru var.
 
 ## 24.12.2026: Akademi’de transit, işleme ve geçici ithalat soruları
 
 - Gümrük Yönetmeliği dersine “İşleme, geçici ithalat ve ihracat” konusu eklendi: dahilde ve hariçte işleme, gümrük kontrolü altında işleme, geçici ithalat süreleri, ATA karnesi ve fiilî ihracat. Konunun 17 sorusu ve 8 hatırlatma kartı var.
 - Transit konusuna 13 özgün soru eklendi: transit beyanı, denizyolu ve boru hattı, kayıp eşya, beyana aykırılık.
 - Akademi’de toplam 1036 soru var.
+
+## 24.12.2026: Bavul Röntgeni’nde amaç yine muafiyet dışı eşyayı bulmak
+
+- Eşya görüntüden tanındıktan sonra yolcunun yanındaki miktar ya da kıymet yazılır, “Muafiyet kapsamında mı?” diye sorulur; cevap Ek-9 sınırı ve madde numarasıyla açıklanır.
+- Her bavul karışıktır: muafiyete giren ve girmeyen eşya bir arada durur. Yolcunun yaşı da hesaba katılır.
+- En çok puanı kapsam dışı eşyayı bulmak kazandırır; raporda yakalanan, kaçırılan ve boşuna ayrılan eşya görünür.
+- Yakınlaştırılmış görüntüde dokunulan yerin birkaç piksel kayması düzeltildi.
 
 ## 24.12.2026: Bavul Röntgeni baştan yazıldı
 
