@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’de Yönetmeliğe yeni konu, 657’ye yeni sorular
+
+- Gümrük Yönetmeliği’ne “Bağlayıcı bilgi, menşe ve gümrük kıymeti” konusu eklendi (16 soru, 8 hafıza kartı).
+- 657 sayılı Kanun 62 sorudan 84’e çıktı: tarafsızlık, grev ve toplu eylem yasağı, işe başlama süreleri, ödül, savunma hakkı, görevden uzaklaştırma, izin. Toplam 936 soru.
+
 ## 24.12.2026: Akademi’ye 94 yeni özgün soru
 
 - Gümrük Kanunu 49 sorudan 118’e, Gümrük Yönetmeliği 46’dan 60’a, 5607 sayılı Kanun 45’ten 56’ya çıktı. Toplam 898 soru. Sorular yalnız Kanun ve Yönetmelik metninden yazıldı; çıkmış sorular telif nedeniyle kopyalanmıyor.
