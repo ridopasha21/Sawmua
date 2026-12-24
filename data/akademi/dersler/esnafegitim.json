@@ -1,0 +1,251 @@
+{
+ "id": "esnafegitim",
+ "ad": "Esnaf ve Sanatkârlar Meslek Kuruluşlarınca Yapılacak Mesleki Eğitim Uygulamalarının Düzenlenmesine Dair Yönetmelik",
+ "kisa": "Esnaf Meslek Eğitimi",
+ "belge": "7.5.14521",
+ "aciklama": "Mesleki eğitim danışmanlığı birimi, eğitim planı, eğitim bütçesi ve eğitim sicili.",
+ "konular": [
+  {
+   "id": "egitim",
+   "ad": "Esnaf kuruluşlarında meslek eğitimi ve bütçesi",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Esnaf kuruluşlarının meslek eğitimindeki görevini ve eğitim bütçesinin nasıl ayrılıp paylaşıldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Görev kimin?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Çırak, kalfa ve ustanın işyerindeki pratik eğitimi, esnaf meslek kuruluşlarının asli görevidir. Oda, birlik, federasyon ve Konfederasyonun hepsinde bir mesleki eğitim danışmanlığı birimi bulunur.",
+      "Birim araştırma yapar, uygulamayı izler ve önerilerini genel sekretere sunar. Odadaki birim üyelerin eğitim gereksinimini her yıl belirler, planlar ve bütçesini çıkarır."
+     ]
+    },
+    {
+     "b": "Eğitim planının yolu",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Oda gelecek bir yılın planını temmuz sonuna kadar birliğe bildirir. Birlik bağlı odaların planlarını değerlendirir ve eylül sonuna kadar Konfederasyona iletir.",
+      "Konfederasyon planları inceler, uygun bulduğu eğitimler için destek ve eşgüdüm sağlar."
+     ]
+    },
+    {
+     "b": "Yüzde beşin hesabı",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Her kuruluş yıllık gayrisafi gelirinin yüzde beşini eğitime ayırır. Oda bu payı bölüşür: beşte biri birliğe, beşte biri bağlıysa federasyona, beşte biri Konfederasyondaki meslek eğitimi fonuna gider. Kalanı oda kendi eğitimlerinde kullanır.",
+      "Birlik ve federasyon kendi paylarının beşte birini fona öder. Konfederasyon ise payının tamamını fona aktarır."
+     ],
+     "ornek": "Geliri 2.000.000 lira olan ve federasyona bağlı bir oda 100.000 lira ayırır. Birliğe, federasyona ve fona 20.000’er lira verir; 40.000 lira kendisinde kalır."
+    },
+    {
+     "b": "Harcama ve kayıt",
+     "m": [
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "p": [
+      "Para yalnız meslek eğitimiyle ilgili işlerde kullanılır: derslik, eğitici ücreti, yayın, seminer gibi. Ayrı bir banka hesabında tutulur.",
+      "Paylar izleyen yılın mart sonuna kadar aktarılır. Aynı tarihe kadar önceki yılın eğitim bilgileri Bakanlık veri tabanına işlenir. Oda, eğitim gören her çırak, kalfa ve usta için dosya tutar."
+     ],
+     "dikkat": "Harcanmayıp sonraki yıla kalan eğitim parası, yeni yüzde beş hesabına katılmaz."
+    }
+   ],
+   "temel": [
+    "Esnafın ve çalışanlarının pratik eğitimi, meslek kuruluşlarının asli görevidir.",
+    "Kuruluşlar gelirlerinin yüzde beşini eğitime ayırır.",
+    "Eğitim parası ayrı bir banka hesabında tutulur."
+   ],
+   "sinav": [
+    "Her kademedeki kuruluşta mesleki eğitim danışmanlığı birimi kurulur (m.5).",
+    "Odalar eğitim planını temmuz sonuna kadar birliğe bildirir (m.5).",
+    "Birlik planları eylül sonuna kadar Konfederasyona iletir (m.5).",
+    "Eğitim bütçesi yıllık gayrisafi gelirin yüzde beşidir (m.6).",
+    "Oda bu payın beşte birini birliğe, beşte birini federasyona, beşte birini Konfederasyondaki fona verir (m.6).",
+    "Konfederasyon kendi payının tamamını fona aktarır (m.6).",
+    "Paylar izleyen yılın mart ayı sonuna kadar aktarılır (m.8).",
+    "Eğitim bilgileri mart sonuna kadar veri tabanına işlenir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Federasyona pay yalnız oda bir federasyona bağlıysa ödenir."
+    },
+    {
+     "m": "8",
+     "p": "Önceki yıldan kalan eğitim parası, yeni yılın yüzde beşi hesaplanırken gelire katılmaz. Böylece aynı paradan iki kez pay ayrılmaz."
+    },
+    {
+     "m": "8",
+     "p": "Eğitim defteri yardımcı defterdir. Bütün gelir ve gider yine kuruluşun genel bütçesinde görünür."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yüzde beşin paylaşımı",
+     "basliklar": [
+      "Kuruluş",
+      "Nereye öder?"
+     ],
+     "satirlar": [
+      [
+       "Oda",
+       "1/5 birlik, 1/5 federasyon (varsa), 1/5 fon"
+      ],
+      [
+       "Birlik ve federasyon",
+       "1/5 fon"
+      ],
+      [
+       "Konfederasyon",
+       "Tamamı fon"
+      ]
+     ]
+    },
+    {
+     "ad": "Takvim",
+     "basliklar": [
+      "İş",
+      "Son tarih"
+     ],
+     "satirlar": [
+      [
+       "Odanın planı birliğe bildirmesi",
+       "Temmuz sonu"
+      ],
+      [
+       "Birliğin planı Konfederasyona iletmesi",
+       "Eylül sonu"
+      ],
+      [
+       "Payların aktarılması",
+       "İzleyen yıl mart sonu"
+      ],
+      [
+       "Veri tabanına kayıt",
+       "İzleyen yıl mart sonu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "yıllık gayri safi gelirlerinin %5'ini ayırmak suretiyle eğitim bütçesi yapmak zorundadırlar",
+     "anlam": "Oran."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "ayrı bir banka hesabında tutulur",
+     "anlam": "Hesap."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "hesap yılını takip eden Mart ayı sonuna kadar",
+     "anlam": "Aktarma."
+    },
+    {
+     "m": "5",
+     "f": "5",
+     "alinti": "her yıl Temmuz ayı sonuna kadar bir üst yazı ile bağlı olduğu birliğe bildirir",
+     "anlam": "Plan."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "esnafegitim-egitim-k1",
+     "deste": "oran",
+     "on": "Eğitim bütçesi gelirin yüzde kaçıdır?",
+     "arka": "Yüzde beş",
+     "m": "6"
+    },
+    {
+     "id": "esnafegitim-egitim-k2",
+     "deste": "oran",
+     "on": "Oda, payının ne kadarını birliğe verir?",
+     "arka": "Beşte birini",
+     "m": "6"
+    },
+    {
+     "id": "esnafegitim-egitim-k3",
+     "deste": "sure",
+     "on": "Oda planını ne zamana kadar bildirir?",
+     "arka": "Temmuz sonu",
+     "m": "5"
+    },
+    {
+     "id": "esnafegitim-egitim-k4",
+     "deste": "sure",
+     "on": "Paylar ne zamana kadar aktarılır?",
+     "arka": "İzleyen yıl mart sonu",
+     "m": "8"
+    },
+    {
+     "id": "esnafegitim-egitim-k5",
+     "deste": "makam",
+     "on": "Birlik planı kime iletir?",
+     "arka": "Konfederasyona",
+     "m": "5"
+    },
+    {
+     "id": "esnafegitim-egitim-k6",
+     "deste": "kavram",
+     "on": "Eğitim sicilini kim tutar?",
+     "arka": "Oda",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Eğitim parası yukarı akar",
+    "katlar": [
+     {
+      "ad": "Konfederasyon fonu",
+      "ayrinti": "Bütün kademelerden pay alır"
+     },
+     {
+      "ad": "Birlik ve federasyon",
+      "ayrinti": "Kendi payının 1/5’ini fona verir"
+     },
+     {
+      "ad": "Oda",
+      "ayrinti": "Payının 3/5’ini üç yere dağıtır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Yüzde 5; içinden 1/5, 1/5, 1/5."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Plan yazın yola çıkar: temmuz oda, eylül birlik. Para martta gider."
+    }
+   ],
+   "tuzak": [
+    "Oda yüzde beşin tamamını yukarı göndermez; kalanı kendisi kullanır.",
+    "Eğitim bütçesi genel bütçenin dışında değildir."
+   ]
+  }
+ ]
+}
