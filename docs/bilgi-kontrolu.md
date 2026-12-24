@@ -216,3 +216,9 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `kopbagdas` Kooperatiflerde Bağdaşmayan Görevler Tebliği | – | |
 | `kopbirlesik` Birleştirilmiş Olağan Genel Kurul Tebliği | – | |
 | `birlikdenetim` Birliklerin Bağımsız Denetimi Tebliği | – | |
+| `harcamayetki` Harcama Yetkilileri Hakkında Genel Tebliğ | – | |
+| `fazlaaylik` Fazla veya Yersiz Ödenen Aylıklar Tebliği (83) | – | |
+| `tareks` TAREKS Tebliği (2025/28) | – | |
+| `odakayit` Esnafın Kayıt Olacağı Oda Tebliği | – | |
+| `tasitkanun` Taşıt Kanunu (237) | – | |
+| `sivilsav` Sivil Savunma Kanunu (7126) | – | |

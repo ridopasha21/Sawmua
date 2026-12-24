@@ -1450,7 +1450,8 @@
        "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Kararı (No:3)"
       },
       {
-       "ad": "Esnaf ve Sanatkarların Kayıt Olacakları Odaların Tespiti Hakkında Tebliğ"
+       "ad": "Esnaf ve Sanatkarların Kayıt Olacakları Odaların Tespiti Hakkında Tebliğ",
+       "ders": "odakayit"
       },
       {
        "ad": "Esnaf ve Sanatkar Odaları Arasında veya Esnaf ve Sanatkar Odaları ile Türkiye Odalar ve Borsalar Birliği Bünyesindeki Odalar Arasında Üye Kayıt Zorunluluğu Bakımından Çıkacak Anlaşmazlıkları Çözümlemek Üzere Oluşturulan Mutabakat Komitelerinin Çalışma Usul ve Esaslarınına İlişkin Tebliğ"
@@ -3173,10 +3174,12 @@
        "ad": "Kamu İç Kontrol Standartları Tebliği"
       },
       {
-       "ad": "Harcama Yetkilileri Hakkında Genel Tebliğ"
+       "ad": "Harcama Yetkilileri Hakkında Genel Tebliğ",
+       "ders": "harcamayetki"
       },
       {
-       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 83) (Fazla Veya Yersiz Ödenen Aylıkların Geri Alınması)"
+       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 83) (Fazla Veya Yersiz Ödenen Aylıkların Geri Alınması)",
+       "ders": "fazlaaylik"
       },
       {
        "ad": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 84) (Kamu İdarelerince Yurt Dışına Gönderilenler İçin Yüklenme Senedi İle Muteber İmzalı Müteselsil Kefalet Senedinin Düzenlenmesi)"
@@ -3376,7 +3379,8 @@
        "ad": "G.G.T.(Gümrük Tarife Cetveli Açıklama Notları) Seri No 4; Ulusal Gümrük Tarife Cetveli Açıklama Notlarının yürürlüğe konulması"
       },
       {
-       "ad": "Dış Ticarette Risk Esaslı Kontrol Sistemi Tebliği (Ürün Güvenliği ve Denetimi: 2015/28) (TAREKS)"
+       "ad": "Dış Ticarette Risk Esaslı Kontrol Sistemi Tebliği (Ürün Güvenliği ve Denetimi: 2015/28) (TAREKS)",
+       "ders": "tareks"
       },
       {
        "ad": "Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2025/21)"
@@ -3621,7 +3625,8 @@
        "ders": "trafik"
       },
       {
-       "ad": "237 sayılı Taşıt Kanunu"
+       "ad": "237 sayılı Taşıt Kanunu",
+       "ders": "tasitkanun"
       },
       {
        "ad": "6245 sayılı Harcırah Kanunu",
@@ -3683,7 +3688,8 @@
        "ders": "seferyon"
       },
       {
-       "ad": "7126 sayılı Sivil Savunma Kanunu"
+       "ad": "7126 sayılı Sivil Savunma Kanunu",
+       "ders": "sivilsav"
       },
       {
        "ad": "5902 sayılı Afet ve Acil Durum Yönetimi Başkanlığının Teşkilat ve Görevleri Hakkında Kanun (İlgili Maddeleri)"

@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye harcama yetkilileri, TAREKS, Taşıt ve Sivil Savunma kanunları
+
+- Altı yeni ders: Harcama Yetkilileri, Fazla Ödenen Aylık (Muhasebat 83), TAREKS (2025/28), Esnaf Oda Kaydı, 237 sayılı Taşıt Kanunu ve 7126 sayılı Sivil Savunma Kanunu.
+- 7 konu, 40 soru. Akademi’de artık 188 ders, 2614 soru var.
+- İlanda 2015/28 yazan TAREKS konusu, yürürlükteki 2025/28 sayılı Tebliğe bağlandı. Her yıl değişen tutarlar yazılmadı.
+
 ## 25.12.2026: Akademi’ye disiplin amirleri, esnaf genel kurulu ve kooperatif tebliğleri
 
 - Beş yeni ders: Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği (2026), Esnaf ve Sanatkârlar Genel Kurul Yönetmeliği, Kooperatiflerde Bağdaşmayan Görevler, Birleştirilmiş Olağan Genel Kurul ve Birliklerin Bağımsız Denetimi tebliğleri.
