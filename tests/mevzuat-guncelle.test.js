@@ -29,6 +29,15 @@ print(json.dumps([b, G.yururluk.belirle(b[0], b[0]['k'], [], set(), '', set(), s
   assert.deepEqual(durum, ['cikti', '2027-01-05']);
 });
 
+test('resmî sitede türü değişen belge aynı belgedir; adı ya da tarihi tutmayan ayrı belgedir', () => {
+  const r = py(`
+b = lambda i, a, g: {'i': i, 'a': a, 'g': g}
+eski = {'belgeler': [b('7.5.1', 'A Tebliği', '2026-12-23'), b('7.5.2', 'B Tebliği', '2026-12-23'), b('7.5.3', 'C', '2020-01-01'), b('7.5.4', 'D', '2020-01-01'), b('gnl-2020-1', 'E', '2020-01-01')]}
+yeni = [b('9.5.1', 'A Tebliği', '2026-12-23'), b('9.5.2', 'Başka Tebliğ', '2026-12-23'), b('9.5.3', 'C', '2021-01-01'), b('7.5.4', 'D', '2020-01-01'), b('9.5.4', 'D', '2020-01-01')]
+print(json.dumps(K.turu_degisenler(eski, yeni)))`);
+  assert.deepEqual(r, { '7.5.1': '9.5.1' });
+});
+
 test('denetim: eksik inen veri sitenin verisinin yerine geçmez', () => {
   const r = py(`
 import copy

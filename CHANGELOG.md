@@ -1,10 +1,15 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Türü değişen mevzuat iki kez görünmez
+
+- Resmî site bir belgeyi başka türe taşıyınca (ör. yönetmelikten tebliğe) günlük güncelleme bunu artık aynı belge sayar. Eskiden eski kayıt “Güncel listeden çıkmış” diye ikinci kez kalıyordu.
+
 ## 23.12.2026: Mevzuat güncellemesi (akşam)
 
 - Metni değişti: Çevre Kanunu. 01.01.2027’den itibaren uygulanacak idari para cezaları işlendi (2027/1 sayılı Tebliğ, RG 23.12.2026/33469).
 - Metni değişti: alkol, alkollü içki, etil alkol ve tütün satışıyla ilgili dört yönetmelik. Artık 2026/33, 2026/34, 2026/35 ve 2026/36 sayılı yeni tebliğlere yollama yapıyorlar.
 - Bu dört tebliğ resmî sitede “tebliğ” türüne taşındı; bağlantıları yenilendi. 01.01.2027’de yürürlüğe girerler.
+
 ## 23.12.2026: Mevzuat araması maddeyi buluyor
 
 - Mevzuat’ta konu yazılınca önce ilgili maddeler çıkar: “yolcu muafiyeti” 2009/15481 sayılı Karar m.59–61’i, “numune alma” Yönetmelik m.198’i getirir. Önceden hemen her aramada aynı üç uzun metin üstteydi.

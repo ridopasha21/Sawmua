@@ -1064,3 +1064,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Değişiklik belgesi kendinden yeni bir belgeye “değiştirir” bağıyla bağlanmaz (3350 sayılı Karar’da olan hata).
 - Yılda bir baştan yayımlanan Tarife Cetveli’nin en yenisi dışındakiler `yenilendi` durumunu alır.
 - Adı konuyu ele vermeyen kanunlar `mevzuat_secim.py` içindeki `ELLE` listesine kimliğiyle yazılır; `mevzuat-indir.py` `ARAMALAR` listesinde de adını bulduran bir sözcük olmalıdır.
+
+### 23.12.2026 · Claude · Mevzuatta türü değişen belge
+
+- mevzuat.gov.tr bir belgenin türünü sonradan düzeltebiliyor (2026/33–36 sayılı tebliğler 7’den 9’a taşındı). `mevzuat-kur.py` içindeki `turu_degisenler`, tertip ve sıra numarası, ad ve tarih birlikte tutunca belgeyi yeni kimliğiyle eski sırasında tutar. Biri tutmazsa ayrı belge sayılır.
