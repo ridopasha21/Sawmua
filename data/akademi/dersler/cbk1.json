@@ -1,0 +1,234 @@
+{
+ "id": "cbk1",
+ "ad": "1 sayılı Cumhurbaşkanlığı Kararnamesi, Onaltıncı Bölüm (Ticaret Bakanlığı)",
+ "kisa": "1 sayılı CBK",
+ "belge": "19.5.1",
+ "aciklama": "Ticaret Bakanlığının görevleri, hizmet birimleri ve taşra teşkilatı.",
+ "konular": [
+  {
+   "id": "bakanlik",
+   "ad": "Ticaret Bakanlığının görevleri ve teşkilatı",
+   "dk": 30,
+   "maddeler": [
+    "441",
+    "442",
+    "443",
+    "444",
+    "445",
+    "447",
+    "451",
+    "455",
+    "457",
+    "459",
+    "460",
+    "465",
+    "466"
+   ],
+   "amac": "Bakanlığın hizmet birimlerini, hangi işin hangi genel müdürlüğe ait olduğunu ve taşra teşkilatını bilmek.",
+   "temel": [
+    "Bakanlık büyük bir ailedir: merkez, taşra ve yurt dışı teşkilatı vardır.",
+    "Her genel müdürlüğün bir işi vardır. Tarife ve vergi Gümrükler Genel Müdürlüğünde, kaçakçılıkla mücadele Gümrükler Muhafaza Genel Müdürlüğündedir.",
+    "Taşrada gümrük ve dış ticaret bölge müdürlükleri, ticaret il müdürlükleri ve serbest bölge müdürlükleri çalışır."
+   ],
+   "sinav": [
+    "Teşkilat: merkez, taşra ve yurt dışı (m.442).",
+    "Gümrükler GM: gümrük mevzuatı, TIR ve transit, tarife, menşe, kıymet, vergi tahakkuk ve tahsili (m.447).",
+    "Gümrükler Muhafaza GM: gümrüklü yer ve sahalarda düzen, gözetim ve kaçakçılıkla mücadele (m.451).",
+    "İthalat GM: İthalat Rejimi Kararı dâhil ithalat mevzuatını hazırlar (m.445).",
+    "Ürün Güvenliği ve Denetimi GM: Teknik Düzenlemeler Rejimi Kararını hazırlar (m.455).",
+    "Taşra: gümrük ve dış ticaret bölge müdürlükleri, her ilde ticaret il müdürlüğü, serbest bölge müdürlükleri (m.465).",
+    "Serbest bölge müdürlükleri doğrudan Bakanlığa bağlıdır (m.465)."
+   ],
+   "analiz": [
+    {
+     "m": "443",
+     "p": "Hizmet birimleri tek tek sayılmıştır. Rehberlik ve Teftiş ile Strateji Geliştirme “başkanlık”, Basın ve Halkla İlişkiler “müşavirlik”tir; genel müdürlük değildir."
+    },
+    {
+     "m": "445",
+     "p": "İthalat rejimi mevzuatını hazırlayan İthalat Genel Müdürlüğüdür; onu gümrükte uygulayan ise gümrük teşkilatıdır."
+    },
+    {
+     "m": "447",
+     "p": "“Tarife, menşe, kıymet” üçlüsünü görünce Gümrükler Genel Müdürlüğünü düşün."
+    },
+    {
+     "m": "465",
+     "p": "Taşra birimlerinin çalışma usulünü Bakanlıkça çıkarılan yönetmelik düzenler."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İş kimin?",
+     "basliklar": [
+      "İş",
+      "Birim"
+     ],
+     "satirlar": [
+      [
+       "Tarife, menşe, kıymet",
+       "Gümrükler Genel Müdürlüğü"
+      ],
+      [
+       "Gümrüklü sahada güvenlik",
+       "Gümrükler Muhafaza Genel Müdürlüğü"
+      ],
+      [
+       "İthalat Rejimi Kararı",
+       "İthalat Genel Müdürlüğü"
+      ],
+      [
+       "Teknik Düzenlemeler Rejimi Kararı",
+       "Ürün Güvenliği ve Denetimi Genel Müdürlüğü"
+      ],
+      [
+       "Atama ve özlük",
+       "Personel Genel Müdürlüğü"
+      ],
+      [
+       "Teftiş ve soruşturma",
+       "Rehberlik ve Teftiş Başkanlığı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "442",
+     "f": "1",
+     "alinti": "merkez, taşra ve yurtdışı teşkilatından oluşur",
+     "anlam": "Üç kol."
+    },
+    {
+     "m": "447",
+     "f": "1",
+     "alinti": "eşyanın menşeini, gümrük kıymetini, gümrük rejim ve formalitelerini",
+     "anlam": "Gümrükler GM’nin kalbi."
+    },
+    {
+     "m": "465",
+     "f": "1",
+     "alinti": "gümrük ve dış ticaret bölge müdürlükleri ile her ilde kurulan ticaret il müdürlükleri",
+     "anlam": "Taşranın iki büyük kolu."
+    },
+    {
+     "m": "465",
+     "f": "2",
+     "alinti": "Serbest bölge müdürlükleri doğrudan Bakanlığa bağlıdır",
+     "anlam": "Bölge müdürlüğüne değil."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "cbk1-bakanlik-k1",
+     "deste": "kavram",
+     "on": "Bakanlığın üç teşkilatı?",
+     "arka": "Merkez, taşra, yurt dışı",
+     "m": "442"
+    },
+    {
+     "id": "cbk1-bakanlik-k2",
+     "deste": "makam",
+     "on": "Tarife, menşe ve kıymet hangi birimin işi?",
+     "arka": "Gümrükler Genel Müdürlüğü",
+     "m": "447"
+    },
+    {
+     "id": "cbk1-bakanlik-k3",
+     "deste": "makam",
+     "on": "İthalat Rejimi Kararını hangi birim hazırlar?",
+     "arka": "İthalat Genel Müdürlüğü",
+     "m": "445"
+    },
+    {
+     "id": "cbk1-bakanlik-k4",
+     "deste": "makam",
+     "on": "Teftiş ve soruşturmayı hangi birim yapar?",
+     "arka": "Rehberlik ve Teftiş Başkanlığı",
+     "m": "459"
+    },
+    {
+     "id": "cbk1-bakanlik-k5",
+     "deste": "makam",
+     "on": "Serbest bölge müdürlükleri nereye bağlıdır?",
+     "arka": "Doğrudan Bakanlığa",
+     "m": "465"
+    },
+    {
+     "id": "cbk1-bakanlik-k6",
+     "deste": "makam",
+     "on": "Atama ve nakil işlerini hangi birim yürütür?",
+     "arka": "Personel Genel Müdürlüğü",
+     "m": "457"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Bakanlık haritası",
+    "gruplar": [
+     {
+      "ad": "Gümrük",
+      "ogeler": [
+       {
+        "ad": "Gümrükler GM",
+        "ayrinti": "Tarife, menşe, kıymet, transit (m.447)."
+       },
+       {
+        "ad": "Gümrükler Muhafaza GM",
+        "ayrinti": "Gözetim ve kaçakçılıkla mücadele (m.451)."
+       }
+      ]
+     },
+     {
+      "ad": "Dış ticaret",
+      "ogeler": [
+       {
+        "ad": "İhracat GM",
+        "ayrinti": "İhracatın düzenlenmesi ve desteklenmesi (m.444)."
+       },
+       {
+        "ad": "İthalat GM",
+        "ayrinti": "İthalat Rejimi Kararı (m.445)."
+       },
+       {
+        "ad": "Ürün Güvenliği ve Denetimi GM",
+        "ayrinti": "Teknik Düzenlemeler Rejimi (m.455)."
+       }
+      ]
+     },
+     {
+      "ad": "Taşra",
+      "ogeler": [
+       {
+        "ad": "Bölge müdürlükleri",
+        "ayrinti": "Gümrük ve dış ticaret (m.465)."
+       },
+       {
+        "ad": "İl müdürlükleri",
+        "ayrinti": "Her ilde ticaret il müdürlüğü (m.465)."
+       },
+       {
+        "ad": "Serbest bölge müdürlükleri",
+        "ayrinti": "Doğrudan Bakanlığa bağlı (m.465)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "Gümrükler GM = T-M-K: Tarife, Menşe, Kıymet."
+    },
+    {
+     "tip": "hafıza sarayı",
+     "metin": "Kapıda Muhafaza bekler, masada Gümrükler hesap yapar, laboratuvarda Ürün Güvenliği ölçer."
+    }
+   ],
+   "tuzak": [
+    "Serbest bölge müdürlüğü, gümrük ve dış ticaret bölge müdürlüğüne bağlı değildir.",
+    "Rehberlik ve Teftiş bir genel müdürlük değil başkanlıktır."
+   ]
+  }
+ ]
+}

@@ -60,6 +60,13 @@ DERS = [
     (r'7201 sayılı tebligat kanunu(?!n)', '7201'),
     (r'6245 sayılı harcırah kanunu(?!n)', '6245'),
     (r'6331 sayılı iş sağlığı ve (?:iş )?güvenliği kanunu(?!n)', '6331'),
+    (r'resm[iî] yazışmalarda uygulanacak', 'yazisma'),
+    (r'5690 sayılı cumhurbaşkanlığı iletişim merkezi', 'cimer'),
+    (r'1 sayılı cumhurbaşkanlığı teşkilatı hakkında', 'cbk1'),
+    (r'ticaret bakanlığı taşra teşkilatı hakkında yönetmelik', 'tasra'),
+    (r'6183 sayılı amme alaca', '6183'),
+    (r'5607 sayılı kaçak[çc]ılıkla mücadele kanununa göre ikramiye', 'ikramiye'),
+    (r'3218 sayılı serbest bölgeler kanunu(?!n)', '3218'),
 ]
 
 

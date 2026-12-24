@@ -114,7 +114,7 @@ function render(input, result) {
   const lines = byId('lines'), unresolved = byId('unresolved');
   lines.replaceChildren();
   unresolved.replaceChildren(...result.unresolved.map(item => create('li',item)));
-  const summary = ['Gümrük Muayene Asistanı - TEST', profiles[input.profile][0], scope];
+  const summary = ['Gümrük Asistanı - TEST', profiles[input.profile][0], scope];
   const show = (label, value) => {
     const row = create('div', '');
     row.className = 'line';

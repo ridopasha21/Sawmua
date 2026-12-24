@@ -77,10 +77,12 @@
      "ders": "2577"
     },
     {
-     "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+     "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+     "ders": "cbk1"
     },
     {
-     "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik"
+     "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik",
+     "ders": "yazisma"
     },
     {
      "ad": "Atatürk İlkeleri ve İnkilap Tarihi"
@@ -90,7 +92,8 @@
      "ders": "6698"
     },
     {
-     "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği"
+     "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği",
+     "ders": "cimer"
     },
     {
      "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik",
@@ -130,7 +133,8 @@
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun"
       },
       {
-       "ad": "3218 Sayılı Serbest Bölgeler Kanunu"
+       "ad": "3218 Sayılı Serbest Bölgeler Kanunu",
+       "ders": "3218"
       },
       {
        "ad": "2976 Sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun"
@@ -143,7 +147,8 @@
        "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
+       "ders": "ikramiye"
       },
       {
        "ad": "3065 sayılı Katma Değer Vergisi Kanunu"
@@ -152,7 +157,8 @@
        "ad": "4760 sayılı Özel Tüketim Vergisi Kanunu"
       },
       {
-       "ad": "6183 sayılı Amme Alacakları Tahsil Usulü Hakkında Kanun"
+       "ad": "6183 sayılı Amme Alacakları Tahsil Usulü Hakkında Kanun",
+       "ders": "6183"
       },
       {
        "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun ve 32 Sayılı Karar"
@@ -198,7 +204,8 @@
        "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik"
@@ -278,7 +285,8 @@
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun"
       },
       {
-       "ad": "3218 Sayılı Serbest Bölgeler Kanunu"
+       "ad": "3218 Sayılı Serbest Bölgeler Kanunu",
+       "ders": "3218"
       },
       {
        "ad": "2976 Sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun"
@@ -291,7 +299,8 @@
        "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
+       "ders": "ikramiye"
       },
       {
        "ad": "3065 sayılı Katma Değer Vergisi Kanunu"
@@ -300,7 +309,8 @@
        "ad": "4760 sayılı Özel Tüketim Vergisi Kanunu"
       },
       {
-       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun"
+       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun",
+       "ders": "6183"
       },
       {
        "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)"
@@ -334,7 +344,8 @@
        "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik"
@@ -416,7 +427,8 @@
        "ders": "5607"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
+       "ders": "ikramiye"
       },
       {
        "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
@@ -513,7 +525,8 @@
        "ders": "5607"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
+       "ders": "ikramiye"
       },
       {
        "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik"
@@ -543,7 +556,8 @@
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun"
       },
       {
-       "ad": "3218 Sayılı Serbest Bölgeler Kanunu"
+       "ad": "3218 Sayılı Serbest Bölgeler Kanunu",
+       "ders": "3218"
       },
       {
        "ad": "2976 Sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun"
@@ -558,7 +572,8 @@
        "ad": "4760 sayılı Özel Tüketim Vergisi Kanunu"
       },
       {
-       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun"
+       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun",
+       "ders": "6183"
       },
       {
        "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun ve 32 Sayılı Karar"
@@ -591,7 +606,8 @@
        "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik"
@@ -673,7 +689,8 @@
        "ders": "5607"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
+       "ders": "ikramiye"
       },
       {
        "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
@@ -753,7 +770,8 @@
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun"
       },
       {
-       "ad": "3218 Sayılı Serbest Bölgeler Kanunu"
+       "ad": "3218 Sayılı Serbest Bölgeler Kanunu",
+       "ders": "3218"
       },
       {
        "ad": "2976 Sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun"
@@ -766,7 +784,8 @@
        "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
+       "ders": "ikramiye"
       },
       {
        "ad": "3065 sayılı Katma Değer Vergisi Kanunu"
@@ -775,7 +794,8 @@
        "ad": "4760 sayılı Özel Tüketim Vergisi Kanunu"
       },
       {
-       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun"
+       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun",
+       "ders": "6183"
       },
       {
        "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)"
@@ -809,7 +829,8 @@
        "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)"
@@ -882,7 +903,8 @@
        "ders": "5607"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
+       "ders": "ikramiye"
       },
       {
        "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
@@ -982,7 +1004,8 @@
        "ders": "5607"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
+       "ders": "ikramiye"
       },
       {
        "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik"
@@ -1012,7 +1035,8 @@
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun"
       },
       {
-       "ad": "3218 Sayılı Serbest Bölgeler Kanunu"
+       "ad": "3218 Sayılı Serbest Bölgeler Kanunu",
+       "ders": "3218"
       },
       {
        "ad": "2976 Sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun"
@@ -1024,7 +1048,8 @@
        "ad": "4760 sayılı Özel Tüketim Vergisi Kanunu"
       },
       {
-       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun"
+       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun",
+       "ders": "6183"
       },
       {
        "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)"
@@ -1051,7 +1076,8 @@
        "ad": "Gümrüksüz Satış Mağazaları Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)"
@@ -1345,7 +1371,8 @@
        "ad": "Yurt Dışı Etkinlik Organizatörlerinin Yetkilendirilmesine ve Değerlendirilmesine İlişkin Genelge"
       },
       {
-       "ad": "3218 Sayılı Serbest Bölgeler Kanunu"
+       "ad": "3218 Sayılı Serbest Bölgeler Kanunu",
+       "ders": "3218"
       },
       {
        "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı"
@@ -1538,7 +1565,8 @@
        "ad": "Yurt Dışı Etkinlik Organizatörlerinin Yetkilendirilmesine ve Değerlendirilmesine İlişkin Genelge"
       },
       {
-       "ad": "3218 Sayılı Serbest Bölgeler Kanunu"
+       "ad": "3218 Sayılı Serbest Bölgeler Kanunu",
+       "ders": "3218"
       },
       {
        "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı"
@@ -1725,7 +1753,8 @@
        "ders": "3628"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
@@ -1767,13 +1796,15 @@
        "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Devlet Memurları Disiplin Yönetmeliği"
       },
       {
-       "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği"
+       "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği",
+       "ders": "cimer"
       },
       {
        "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik"
@@ -1835,7 +1866,8 @@
        "ders": "3628"
       },
       {
-       "ad": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
@@ -1880,10 +1912,12 @@
        "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
-       "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği"
+       "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği",
+       "ders": "cimer"
       },
       {
        "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik"
@@ -1945,7 +1979,8 @@
        "ders": "3628"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
@@ -1990,7 +2025,8 @@
        "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği"
@@ -2202,7 +2238,8 @@
        "ders": "2577"
       },
       {
-       "ad": "3218 sayılı Serbest Bölgeler Kanunu"
+       "ad": "3218 sayılı Serbest Bölgeler Kanunu",
+       "ders": "3218"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu",
@@ -2269,7 +2306,8 @@
        "ders": "6245"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik"
@@ -2281,7 +2319,8 @@
        "ad": "Merkezî Yönetim Harcama Belgeleri Yönetmeliği"
       },
       {
-       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "yazisma"
       },
       {
        "ad": "Resmi Mühür Yönetmeliği"
@@ -2445,7 +2484,8 @@
        "ders": "6245"
       },
       {
-       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun"
+       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun",
+       "ders": "6183"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu",
@@ -2465,13 +2505,15 @@
        "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği"
       },
       {
-       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "yazisma"
       },
       {
        "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik",
@@ -2538,7 +2580,8 @@
        "ders": "6245"
       },
       {
-       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun"
+       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun",
+       "ders": "6183"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu",
@@ -2558,13 +2601,15 @@
        "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği"
       },
       {
-       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "yazisma"
       },
       {
        "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik",
@@ -2683,7 +2728,8 @@
        "ders": "5607"
       },
       {
-       "ad": "6183 sayılı Amme Alacaklarının Tahsili Usulü Hakkında Kanun"
+       "ad": "6183 sayılı Amme Alacaklarının Tahsili Usulü Hakkında Kanun",
+       "ders": "6183"
       },
       {
        "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
@@ -2737,7 +2783,8 @@
        "ders": "5607"
       },
       {
-       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun"
+       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun",
+       "ders": "6183"
       },
       {
        "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
@@ -2872,7 +2919,8 @@
        "ders": "5607"
       },
       {
-       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun"
+       "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun",
+       "ders": "6183"
       },
       {
        "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
@@ -2947,7 +2995,8 @@
        "ders": "7201"
       },
       {
-       "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik"
+       "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik",
+       "ders": "yazisma"
       },
       {
        "ad": "Türkçe Dil Bilgisi ve Yazım Kuralları"
@@ -2995,10 +3044,12 @@
        "ders": "3071"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
-       "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik"
+       "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik",
+       "ders": "yazisma"
       },
       {
        "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
@@ -3007,7 +3058,8 @@
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Atatürk İlkeleri ve Inkılap Tarihi"
@@ -3063,7 +3115,8 @@
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Atatürk İlkeleri ve Inkılap Tarihi"

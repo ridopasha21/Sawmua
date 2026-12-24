@@ -12,7 +12,7 @@ async function yukle() {
   const [kadrolar, cikmis, sozlu, askida, ...x] = await Promise.all([...['kadrolar', 'cikmis', 'sozlu', 'askida'].map(a => getir(`akademi/${a}.json`)), ...A.DERSLER.flatMap(i => [getir(`akademi/dersler/${i}.json`), getir(`akademi/sorular/${i}.json`)])]);
   const dersler = x.filter((_, i) => !(i % 2)), hepsi = x.filter((_, i) => i % 2).flatMap(A.sorulariAc), sorular = A.yayinda(hepsi, askida);
   const konular = dersler.flatMap(r => r.konular.map(k => ({ ...k, ders: r, anahtar: r.id + '-' + k.id })));
-  const kartlar = A.yayinda(konular.flatMap(k => k.kartlar.map(c => ({ ...c, belge: k.ders.belge, konu: k.anahtar }))), askida);
+  const kartlar = A.yayinda(konular.flatMap(k => k.kartlar.map(c => ({ ...c, belge: (k.belge ?? k.ders.belge), konu: k.anahtar }))), askida);
   D = { kadrolar, cikmis, sozlu: A.yayinda(sozlu, askida), askida, dersler, konular, kartlar, sorular, soru: new Map(hepsi.map(s => [s.id, s])), konu: new Map(konular.map(k => [k.anahtar, k])) };
 }
 const sorulabilir = () => { const g = new Set(d.gizli); return D.sorular.filter(s => !g.has(s.id)); };
@@ -91,26 +91,26 @@ const dersler = acik => sayfa('Derslerim', 'Dersi aç, konuyu seç. Her konu dö
 function duzey(k, s) {
   if (s === 'temel') return k.temel.map(x => el('p', x));
   if (s === 'sinav') return [liste(k.sinav)];
-  if (s === 'analiz') return k.analiz.map(x => kutu('div', 'ak-analiz', el('h4', 'Madde ' + x.m), el('p', x.p), maddeKutusu(k.ders.belge, x.m)));
+  if (s === 'analiz') return k.analiz.map(x => kutu('div', 'ak-analiz', el('h4', 'Madde ' + x.m), el('p', x.p), maddeKutusu((k.belge ?? k.ders.belge), x.m)));
   return k.uzman.map(tablo);
 }
 function dersAc(r, i) {
   const k = D.konu.get(r + '-' + i); if (!k) return dersler();
-  const s = konuSorulari(k.anahtar), ask = D.askida.maddeler.filter(x => x.belge === k.ders.belge && k.maddeler.includes(x.madde)), ornek = [...s].sort((a, b) => a.zorluk - b.zorluk).slice(0, 2);
+  const s = konuSorulari(k.anahtar), ask = D.askida.maddeler.filter(x => x.belge === (k.belge ?? k.ders.belge) && k.maddeler.includes(x.madde)), ornek = [...s].sort((a, b) => a.zorluk - b.zorluk).slice(0, 2);
   const bol = (n, ad, ...x) => { const e = kutu('section', 'panel ak-ders-bolum', el('h2', n + '. ' + ad), ...x); e.id = 'b' + n; return e; };
   const icerik = el('div'), sekme = kutu('div', 'ak-duzeyler'); sekme.setAttribute('role', 'group'); sekme.setAttribute('aria-label', 'Anlatım düzeyi');
   const sec = y => { seviye = y; [...sekme.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === y))); icerik.replaceChildren(...duzey(k, y)); };
   for (const [y, ad] of SEVIYE) { const b = dugme(ad, () => sec(y)); b.dataset.s = y; sekme.append(b); }
   const okundu = dugme(d.ders[k.anahtar] ? '✓ Okundu' : 'Bu konuyu okudum', () => { if (d.ders[k.anahtar]) return; d.ders[k.anahtar] = bugun(); d.gun[bugun()] = (d.gun[bugun()] ?? 0) + 1; kaydet(); okundu.textContent = '✓ Okundu'; okundu.classList.add('ak-kutla'); }, 'primary');
   const sira = D.konular.indexOf(k), sonraki = D.konular[sira + 1];
-  const h = sayfa(k.ad, k.ders.ad + ' · yaklaşık ' + k.dk + ' dk', ask.length ? el('p', `Bu konudaki madde ${ask.map(x => x.madde).join(', ')} değişti. Anlatım yeni metne göre kontrol edilene kadar bu maddeyi resmî kaynaktan oku; ilgili sorular ve kartlar sorulmuyor.`, 'warning') : null,
+  const h = sayfa(k.ad, (k.belge ? A.BELGELER[k.belge].ad : k.ders.ad) + ' · yaklaşık ' + k.dk + ' dk', ask.length ? el('p', `Bu konudaki madde ${ask.map(x => x.madde).join(', ')} değişti. Anlatım yeni metne göre kontrol edilene kadar bu maddeyi resmî kaynaktan oku; ilgili sorular ve kartlar sorulmuyor.`, 'warning') : null,
     bol(1, 'Konunun amacı', el('p', k.amac)), kutu('section', 'panel ak-ders-bolum', el('h2', '2–3. Anlatım'), sekme, icerik),
-    bol(4, 'Kritik hükümler', ...k.kritik.map(x => kutu('div', 'ak-kritik', kutu('blockquote', '', el('p', '“' + x.alinti + '”'), el('footer', `${k.ders.kisa} m.${x.m}${x.f ? ' (' + x.f + ')' : ''}`)), el('p', x.anlam)))),
+    bol(4, 'Kritik hükümler', ...k.kritik.map(x => kutu('div', 'ak-kritik', kutu('blockquote', '', el('p', '“' + x.alinti + '”'), el('footer', A.dayanakAdi({ belge: k.belge ?? k.ders.belge, madde: x.m, fikra: x.f }))), el('p', x.anlam)))),
     bol(5, 'Ezberlenecekler', kutu('dl', 'ak-ezber', ...k.kartlar.filter(c => c.deste !== 'kavram').map(c => kutu('div', '', el('dt', c.on), el('dd', c.arka))))),
     bol(6, 'Görsel şema', gorselCiz(k.gorsel)), bol(7, 'Hafıza tekniği', liste(k.hafiza.map(x => kutu('span', '', el('strong', x.tip[0].toLocaleUpperCase('tr') + x.tip.slice(1) + ': '), x.metin)))),
     bol(8, 'Sınav tuzakları', liste(k.tuzak)), bol(9, 'Çözümlü örnek sorular', ...ornek.map((q, n) => kutu('details', 'ak-ornek', el('summary', 'Örnek ' + (n + 1) + ': ' + q.kok), ...soruBasi(q).slice(0, 1), q.onculler ? soruBasi(q)[2] : null, siklar(q, { sonuc: true }), cozum(q)))),
     bol(10, 'Kısa tekrar testi', el('p', `${Math.min(5, s.length)} soru. Önce kendin cevapla, sonra çözüme bak.`), bag('Testi başlat', `#/soru/konu/${k.anahtar}`, 'action')),
-    bol(11, 'Resmî kaynak', el('p', `${k.ders.ad}. Bu konunun maddeleri: ${k.maddeler.join(', ')}.`), kaynakBaglari(k.ders.belge, k.maddeler[0]), ...k.maddeler.map(m => maddeKutusu(k.ders.belge, m))),
+    bol(11, 'Resmî kaynak', el('p', `${k.belge ? A.BELGELER[k.belge].ad : k.ders.ad}. Bu konunun maddeleri: ${k.maddeler.join(', ')}.`), kaynakBaglari((k.belge ?? k.ders.belge), k.maddeler[0]), ...k.maddeler.map(m => maddeKutusu((k.belge ?? k.ders.belge), m))),
     kutu('div', 'ak-dugmeler ak-son', okundu, sonraki ? bag('Sonraki konu: ' + sonraki.ad, `#/ders/${sonraki.ders.id}/${sonraki.id}`, 'action') : null));
   sec(seviye); return h;
 }

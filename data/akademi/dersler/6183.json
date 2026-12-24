@@ -1,0 +1,463 @@
+{
+ "id": "6183",
+ "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun",
+ "kisa": "6183",
+ "belge": "1.3.6183",
+ "aciklama": "Teminat, ihtiyati haciz, tecil, ödeme emri, haciz ve zamanaşımı.",
+ "konular": [
+  {
+   "id": "koruma",
+   "ad": "Alacağın korunması: teminat, ihtiyati haciz, tecil",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "3",
+    "9",
+    "10",
+    "13",
+    "14",
+    "15",
+    "17",
+    "22",
+    "35",
+    "37",
+    "48"
+   ],
+   "amac": "Devletin alacağını kaybetmemek için hangi tedbiri ne zaman alacağını bilmek.",
+   "temel": [
+    "Amme alacağı, devletin vergi ve ceza gibi alacağıdır. Bu Kanun onun nasıl toplanacağını anlatır.",
+    "Borçlu kaçacak gibiyse idare beklemez, malını önceden tutar. Buna ihtiyati haciz denir.",
+    "Borçlu gerçekten zordaysa borç taksitlendirilir. Buna tecil denir."
+   ],
+   "sinav": [
+    "Kapsam: Devletin, il özel idarelerinin ve belediyelerin kamu alacakları. Sözleşme, haksız fiil ve haksız iktisaptan doğanlar dışarıdadır (m.1).",
+    "Teminat: para, süresiz ve şartsız banka teminat mektubu veya sigorta kefalet senedi, Devlet iç borçlanma senedi (m.10).",
+    "İhtiyati haciz: süre kaydı olmadan, mahallin en büyük memurunun kararıyla, derhâl (m.13). İtiraz 15 gün (m.15).",
+    "Limited şirket ortağı, şirketten alınamayan borçtan sermaye payı oranında sorumludur (m.35).",
+    "Özel kanununda ödeme zamanı yoksa tebliğden itibaren bir ay (m.37).",
+    "Tecil: çok zor durum, yazılı istek ve teminat; en çok 72 ay ve faizli (m.48)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Sebepler sayılmıştır: belli ikametgâhın olmaması, kaçma ihtimali, teminat göstermeme, mal bildiriminde bulunmama gibi. Kesinleşmiş borç şart değildir."
+    },
+    {
+     "m": "17",
+     "p": "İhtiyati tahakkuk başka şeydir: henüz tahakkuk etmemiş vergi derhâl tahakkuk ettirilir. Haciz mala, tahakkuk borca yöneliktir."
+    },
+    {
+     "m": "35",
+     "p": "Payını devreden ortak kurtulmaz: devir öncesi borçtan devreden ve devralan müteselsilen sorumludur."
+    },
+    {
+     "m": "48",
+     "p": "Teminat aranmayacak bir alt sınır vardır; bu tutar değişebildiği için güncel metne bakılmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İhtiyati haciz ve haciz",
+     "basliklar": [
+      "Ölçüt",
+      "İhtiyati haciz",
+      "Haciz"
+     ],
+     "satirlar": [
+      [
+       "Amaç",
+       "Alacağı güvenceye almak",
+       "Alacağı tahsil etmek"
+      ],
+      [
+       "Zaman",
+       "Vade beklenmez",
+       "Vade geçmiştir"
+      ],
+      [
+       "Madde",
+       "13",
+       "62"
+      ]
+     ]
+    },
+    {
+     "ad": "Tahakkuk ve haciz",
+     "basliklar": [
+      "Ölçüt",
+      "İhtiyati tahakkuk",
+      "İhtiyati haciz"
+     ],
+     "satirlar": [
+      [
+       "Neye yönelik",
+       "Henüz tahakkuk etmemiş vergiye",
+       "Borçlunun malına"
+      ],
+      [
+       "Madde",
+       "17",
+       "13"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "hiçbir müddetle mukayyet olmaksızın",
+     "anlam": "Süreye bağlı değildir."
+    },
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "15 gün içinde",
+     "anlam": "İtiraz süresi."
+    },
+    {
+     "m": "35",
+     "f": "1",
+     "alinti": "sermaye hisseleri oranında doğrudan doğruya sorumlu olurlar",
+     "anlam": "Limited ortağı."
+    },
+    {
+     "m": "48",
+     "f": "1",
+     "alinti": "72 ayı geçmemek üzere ve faiz alınarak tecil olunabilir",
+     "anlam": "Tecilin sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6183-koruma-k1",
+     "deste": "sure",
+     "on": "Tecil en çok kaç ay?",
+     "arka": "72 ay",
+     "m": "48"
+    },
+    {
+     "id": "6183-koruma-k2",
+     "deste": "sure",
+     "on": "İhtiyati hacze itiraz süresi?",
+     "arka": "15 gün",
+     "m": "15"
+    },
+    {
+     "id": "6183-koruma-k3",
+     "deste": "sure",
+     "on": "Özel kanununda ödeme zamanı yoksa süre?",
+     "arka": "Tebliğden itibaren 1 ay",
+     "m": "37"
+    },
+    {
+     "id": "6183-koruma-k4",
+     "deste": "oran",
+     "on": "Limited ortağı ne kadar sorumlu?",
+     "arka": "Sermaye payı oranında",
+     "m": "35"
+    },
+    {
+     "id": "6183-koruma-k5",
+     "deste": "makam",
+     "on": "İhtiyati haciz kararını kim verir?",
+     "arka": "Alacaklı idarenin mahallindeki en büyük memuru",
+     "m": "13"
+    },
+    {
+     "id": "6183-koruma-k6",
+     "deste": "kavram",
+     "on": "Banka teminat mektubunda aranan iki nitelik?",
+     "arka": "Süresiz ve şartsız",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi yol?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Borçlu ne durumda?",
+      "secenek": [
+       [
+        "Kaçabilir veya mal kaçırabilir",
+        "x"
+       ],
+       [
+        "Ödemek istiyor ama çok zorda",
+        "b"
+       ],
+       [
+        "Vadesi geçti, ödemiyor",
+        "z"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Yazılı istek ve gereken teminat var mı?",
+      "secenek": [
+       [
+        "Var",
+        "y"
+       ],
+       [
+        "Yok",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "İhtiyati haciz, süre beklenmeden.",
+      "m": "13"
+     },
+     "y": {
+      "sonuc": "Tecil edilebilir; en çok 72 ay, faizli.",
+      "m": "48"
+     },
+     "w": {
+      "sonuc": "Tecilin şartları tamamlanmalıdır.",
+      "m": "48"
+     },
+     "z": {
+      "sonuc": "Ödeme emriyle cebren tahsil başlar.",
+      "m": "55"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "72 ay altı yıldır: ilkokula başlama yaşı kadar uzun bir taksit."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İhtiyat akçesi gibi: ihtiyati haciz önceden ayrılan önlemdir."
+    }
+   ],
+   "tuzak": [
+    "İhtiyati haciz için vadenin geçmesi beklenmez.",
+    "Tecil faizsiz değildir.",
+    "Limited ortağı borcun tamamından değil payı oranında sorumludur."
+   ]
+  },
+  {
+   "id": "takip",
+   "ad": "Cebren tahsil: ödeme emri, haciz, zamanaşımı",
+   "dk": 35,
+   "maddeler": [
+    "54",
+    "55",
+    "56",
+    "58",
+    "60",
+    "62",
+    "70",
+    "71",
+    "79",
+    "84",
+    "102",
+    "103",
+    "104"
+   ],
+   "amac": "Vadesi geçen borcun ödeme emrinden satışa kadar yolunu süreleriyle bilmek.",
+   "temel": [
+    "Borç zamanında ödenmezse önce bir kâğıt gelir: ödeme emri. 15 gün içinde öde ya da malını bildir.",
+    "Ödenmezse mal haczedilir ve satılır. Ama borçlunun yatağı, iş aleti alınmaz.",
+    "Devlet beş yıl boyunca hiçbir şey yapmazsa borç zamanaşımına uğrar."
+   ],
+   "sinav": [
+    "Üç cebren tahsil yolu: teminatı paraya çevirme veya kefili takip, haciz, iflas isteme (m.54).",
+    "Ödeme emri: 15 gün içinde öde veya mal bildir (m.55). İtiraz 15 gün; üç sebep: borç yok, kısmen ödendi, zamanaşımı (m.58).",
+    "Bildirimde bulunmayan: bir kez, en çok üç ay hapisle tazyik (m.60).",
+    "Aylık haczi: üçte birden çok, dörtte birden az olamaz; asgari ücreti aşmayan gelirde onda birden fazlası olmaz (m.71).",
+    "Haciz bildirisine üçüncü kişi 7 gün içinde itiraz eder; etmezse borç zimmetinde sayılır (m.79).",
+    "Menkul, haczin üçüncü gününden itibaren üç ay içinde satışa çıkarılır (m.84).",
+    "Tahsil zamanaşımı: vadeyi izleyen takvim yılı başından 5 yıl (m.102)."
+   ],
+   "analiz": [
+    {
+     "m": "56",
+     "p": "Teminatlı alacakta da 15 günlük bildirim vardır; ödenmezse teminat paraya çevrilir."
+    },
+    {
+     "m": "102",
+     "p": "Süre vade gününden değil, izleyen yılın başından işler. Zamanaşımından sonra kendi isteğiyle yapılan ödeme kabul edilir."
+    },
+    {
+     "m": "103",
+     "p": "Kesen işlemlere örnek: ödeme, haciz, ödeme emri tebliği, mal bildirimi, teminata bağlama."
+    },
+    {
+     "m": "104",
+     "p": "Durma başkadır: borçlu yurt dışındaysa takip imkânı yoksa süre işlemez; engel kalkınca kaldığı yerden sürer."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kesilme ve durma",
+     "basliklar": [
+      "Ölçüt",
+      "Kesilme",
+      "Durma"
+     ],
+     "satirlar": [
+      [
+       "Örnek",
+       "Ödeme emri tebliği, haciz",
+       "Yurt dışında bulunma, hileli iflas"
+      ],
+      [
+       "Madde",
+       "103",
+       "104"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Ödeme emri",
+       "15 gün"
+      ],
+      [
+       "Haciz bildirisine itiraz",
+       "7 gün"
+      ],
+      [
+       "Hapisle tazyik",
+       "En çok 3 ay"
+      ],
+      [
+       "Zamanaşımı",
+       "5 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "55",
+     "f": "1",
+     "alinti": "15 gün içinde borçlarını ödemeleri veya mal bildiriminde bulunmaları",
+     "anlam": "Ödeme emrinin özü."
+    },
+    {
+     "m": "71",
+     "f": "1",
+     "alinti": "üçte birinden çok dörtte birinden az olamaz",
+     "anlam": "Aylık haczi."
+    },
+    {
+     "m": "79",
+     "f": "4",
+     "alinti": "yedi gün içinde tahsil dairesine yazılı olarak bildirmek zorundadır",
+     "anlam": "Üçüncü şahsın süresi."
+    },
+    {
+     "m": "102",
+     "f": "1",
+     "alinti": "takvim yılı başından itibaren 5 yıl içinde tahsil edilmezse zamanaşımına uğrar",
+     "anlam": "Tahsil zamanaşımı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6183-takip-k1",
+     "deste": "sure",
+     "on": "Ödeme emrinde süre?",
+     "arka": "15 gün",
+     "m": "55"
+    },
+    {
+     "id": "6183-takip-k2",
+     "deste": "sure",
+     "on": "Haciz bildirisine itiraz süresi?",
+     "arka": "7 gün",
+     "m": "79"
+    },
+    {
+     "id": "6183-takip-k3",
+     "deste": "sure",
+     "on": "Tahsil zamanaşımı?",
+     "arka": "5 yıl",
+     "m": "102"
+    },
+    {
+     "id": "6183-takip-k4",
+     "deste": "sure",
+     "on": "Hapisle tazyik en çok?",
+     "arka": "3 ay",
+     "m": "60"
+    },
+    {
+     "id": "6183-takip-k5",
+     "deste": "oran",
+     "on": "Aylıktan haciz sınırı?",
+     "arka": "En çok üçte bir, en az dörtte bir",
+     "m": "71"
+    },
+    {
+     "id": "6183-takip-k6",
+     "deste": "oran",
+     "on": "Asgari ücreti aşmayan gelirde haciz sınırı?",
+     "arka": "Onda bir",
+     "m": "71"
+    },
+    {
+     "id": "6183-takip-k7",
+     "deste": "kavram",
+     "on": "Ödeme emrine itirazın üç sebebi?",
+     "arka": "Borç yok, kısmen ödendi, zamanaşımına uğradı",
+     "m": "58"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Cebren tahsil yolu",
+    "adimlar": [
+     {
+      "ad": "Vade geçer",
+      "sure": "",
+      "ayrinti": "Borç ödenmemiştir (m.54)."
+     },
+     {
+      "ad": "Ödeme emri",
+      "sure": "15 gün",
+      "ayrinti": "Öde veya mal bildir (m.55)."
+     },
+     {
+      "ad": "Haciz",
+      "sure": "",
+      "ayrinti": "Alacağa yetecek kadar mal (m.62)."
+     },
+     {
+      "ad": "Satış",
+      "sure": "3 ay",
+      "ayrinti": "Menkul mal satışa çıkarılır (m.84)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15-7-3-5: 15 gün ödeme emri, 7 gün haciz bildirisi, 3 ay hapis, 5 yıl zamanaşımı."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Beş yaşına basan borç yılbaşında doğar: saymaya hep 1 Ocak’ta başlanır."
+    }
+   ],
+   "tuzak": [
+    "Zamanaşımı vade gününden değil izleyen yılbaşından başlar.",
+    "Haciz bildirisinde süre 15 değil 7 gündür.",
+    "Üçüncü kişi susarsa borçlu sayılır."
+   ]
+  }
+ ]
+}
