@@ -1,0 +1,549 @@
+{
+ "id": "koopdenetim",
+ "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik",
+ "kisa": "Kooperatif Denetimi",
+ "belge": "7.5.39331",
+ "aciklama": "Denetleme organı, dış denetim, denetçinin nitelikleri ve denetim raporu.",
+ "konular": [
+  {
+   "id": "organ",
+   "ad": "Denetleme organı",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Kooperatifin kendi denetleme organının nasıl seçildiğini, ne yaptığını ve raporunu ne zaman verdiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden ayrı bir organ var?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Kooperatifi yönetim kurulu yönetir. Ortakların hepsi her gün deftere bakamaz. Bu yüzden genel kurul, kendi adına inceleme yapacak kişileri seçer. Bunlara denetleme organı denir.",
+      "Organ kooperatifin bütün işlem ve hesaplarını inceler. Dış denetçi seçilmiş olsa bile bu görev sürer. Yalnız 4572 sayılı Kanuna tabi tarım satış kooperatifleri bu kuralın dışındadır."
+     ],
+     "dikkat": "Dış denetçi seçen kooperatif “artık denetleme organına gerek yok” diyemez."
+    },
+    {
+     "b": "Seçim ve nitelik",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Genel kurul en fazla dört yıl için en az bir denetçi seçer. Denetçi Türk vatandaşı, en az lise mezunu olmalı ve sayılan suçlardan mahkûm olmamalıdır.",
+      "Denetçi, yönettiği işi denetleyen kişi durumuna düşmemelidir. Bu yüzden yönetim kurulu üyesi, onun eşi, ikinci dereceye kadar hısımı ya da iş ortağı denetçi olamaz."
+     ],
+     "ornek": "Yönetim kurulu başkanının kardeşi ikinci derece kan hısımıdır; denetçi olamaz."
+    },
+    {
+     "b": "Görevi nedir?",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Defterler, kasa ve menkul değerler en az üç ayda bir incelenir. Bilanço ve gelir tablosu denetlenir, ortakların şikâyetleri araştırılır.",
+      "Denetçi yönetim kurulu toplantısına katılır ama oy vermez. Birden çok denetçi varsa çoğu yetki tek başına kullanılabilir. Genel kurulu toplantıya çağırma yetkisi bunun dışındadır.",
+      "Görevini kusurlu yapan denetçi verdiği zarardan sorumludur."
+     ]
+    },
+    {
+     "b": "Yıllık rapor",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Denetçiler her yıl bir çalışma raporu hazırlar. Rapor genel kuruldan en az yirmi gün önce yönetim kuruluna verilir ve KOOPBİS’e yüklenir. Bundan sonra içeriği değiştirilemez.",
+      "Yönetmeliğe uygun düzenlenmeyen rapor genel kurulda görüşülemez."
+     ],
+     "ornek": "Genel kurul 30 Haziran’daysa rapor en geç 10 Haziran’da teslim edilmelidir."
+    }
+   ],
+   "temel": [
+    "Denetleme organı, kooperatifi genel kurul adına denetler.",
+    "Üyelerini genel kurul seçer.",
+    "Dış denetime tabi olmak, bu organın denetimini kaldırmaz."
+   ],
+   "sinav": [
+    "Denetçi en fazla dört yıl için seçilir; en az bir denetçi gerekir (m.6).",
+    "Üye en az lise mezunu ve Türk vatandaşı olmalıdır (m.7).",
+    "Defterler ve kasa en az üç ayda bir incelenir (m.8).",
+    "Yönetim kurulu toplantısına katılır, oy kullanamaz (m.8).",
+    "Rapor, genel kuruldan en az 20 gün önce yönetim kuruluna verilir (m.11).",
+    "Rapor teslim edildikten sonra değiştirilemez (m.11).",
+    "Genel kurulu toplantıya çağırma yetkisi tek başına kullanılamaz (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "4572 sayılı Kanuna tabi tarım satış kooperatifleri bu kuralın dışındadır. Öbür kooperatiflerin hepsinde denetleme organı denetimi zorunludur."
+    },
+    {
+     "m": "6",
+     "p": "Üyelik boşalırsa en çok oy alan yedek geçer. Hiç üye kalmazsa yönetim kurulu, genel kurulu hemen toplantıya çağırır."
+    },
+    {
+     "m": "9",
+     "p": "Sorumluluktan kurtulmak isteyen üye kusursuzluğunu kendisi kanıtlar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Denetleme organının ölçüleri",
+     "basliklar": [
+      "Konu",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "Üye sayısı",
+       "En az 1"
+      ],
+      [
+       "Görev süresi",
+       "En fazla 4 yıl"
+      ],
+      [
+       "Defter ve kasa incelemesi",
+       "En az 3 ayda bir"
+      ],
+      [
+       "Raporun teslimi",
+       "Genel kuruldan en az 20 gün önce"
+      ],
+      [
+       "Eğitim (kapsamdaki kooperatifte)",
+       "Seçimden sonra en geç 9 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "tüm kooperatiflerde denetleme organı tarafından denetim yapılması zorunludur",
+     "anlam": "Zorunlu."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "en fazla dört yıl için en az bir denetçi seçilir",
+     "anlam": "Seçim."
+    },
+    {
+     "m": "8",
+     "f": "4",
+     "alinti": "ancak yönetim kurulu toplantılarında oy kullanamazlar",
+     "anlam": "Oy."
+    },
+    {
+     "m": "11",
+     "f": "4",
+     "alinti": "ilgili olduğu genel kurul toplantı tarihinden en az 20 gün önce düzenlenerek yönetim kuruluna teslim edilir",
+     "anlam": "Rapor."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "koopdenetim-organ-k1",
+     "deste": "sure",
+     "on": "Denetçi en fazla kaç yıl için seçilir?",
+     "arka": "Dört",
+     "m": "6"
+    },
+    {
+     "id": "koopdenetim-organ-k2",
+     "deste": "sayi",
+     "on": "En az kaç denetçi seçilir?",
+     "arka": "Bir",
+     "m": "6"
+    },
+    {
+     "id": "koopdenetim-organ-k3",
+     "deste": "sure",
+     "on": "Defterler en az ne sıklıkla incelenir?",
+     "arka": "Üç ayda bir",
+     "m": "8"
+    },
+    {
+     "id": "koopdenetim-organ-k4",
+     "deste": "sure",
+     "on": "Rapor genel kuruldan en az kaç gün önce verilir?",
+     "arka": "Yirmi",
+     "m": "11"
+    },
+    {
+     "id": "koopdenetim-organ-k5",
+     "deste": "makam",
+     "on": "Denetçiyi kim seçer?",
+     "arka": "Genel kurul",
+     "m": "6"
+    },
+    {
+     "id": "koopdenetim-organ-k6",
+     "deste": "kavram",
+     "on": "Denetçi yönetim kurulunda oy kullanır mı?",
+     "arka": "Hayır",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Denetleme organının yılı",
+    "adimlar": [
+     {
+      "ad": "Seçim",
+      "sure": "En fazla 4 yıl",
+      "ayrinti": "Genel kurul seçer."
+     },
+     {
+      "ad": "İnceleme",
+      "sure": "3 ayda bir",
+      "ayrinti": "Defter, kasa ve menkul değer."
+     },
+     {
+      "ad": "Rapor",
+      "sure": "20 gün önce",
+      "ayrinti": "Yönetim kuruluna teslim edilir."
+     },
+     {
+      "ad": "KOOPBİS",
+      "ayrinti": "Raporu yönetim kurulu yükler."
+     },
+     {
+      "ad": "Genel kurul",
+      "ayrinti": "Rapor görüşülür."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 denetçi, 3 ay, 4 yıl, 20 gün."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Denetçi dinler, konuşur, oy vermez."
+    }
+   ],
+   "tuzak": [
+    "Dış denetim, denetleme organının yerini tutmaz.",
+    "Denetçi toplantıya katılır ama yönetim kurulunda oyu yoktur."
+   ]
+  },
+  {
+   "id": "dis",
+   "ad": "Dış denetim",
+   "dk": 25,
+   "maddeler": [
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "21",
+    "24",
+    "25",
+    "27",
+    "29",
+    "30",
+    "36",
+    "38",
+    "43"
+   ],
+   "amac": "Hangi kooperatiflerin dış denetim yaptırdığını, dış denetçinin kim olabileceğini ve raporun sonucunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kim dış denetime tabidir?",
+     "m": [
+      "13",
+      "15"
+     ],
+     "p": [
+      "Dış denetim, finansal tabloların mevzuata ve belgelere uygunluğunu dışarıdan bir uzmanın incelemesidir.",
+      "Tarım satış, tarım kredi, esnaf kredi ve kefalet, pancar ekicileri kooperatiflerinde ortak sayısına bakılmaz. Yapı kooperatifinde ruhsatın alınmış ve ortağın en az yüz olması gerekir. İki bin ortağı olan her kooperatif kapsamdadır. Belirlenen ciroyu art arda iki dönem aşan kooperatif de girer."
+     ],
+     "ornek": "120 ortaklı yapı kooperatifi ruhsat almamışsa yalnız ortak sayısı nedeniyle kapsama girmez.",
+     "dikkat": "Ciro tutarı Bakanlıkça yükseltilebilir; güncel tutara bakılır."
+    },
+    {
+     "b": "Kim dış denetçi olabilir?",
+     "m": [
+      "14",
+      "16",
+      "17",
+      "18"
+     ],
+     "p": [
+      "Üç seçenek vardır: yetkili bağımsız denetçi, 3568 sayılı Kanuna tabi meslek mensubu ya da Bakanlığın yetki verdiği üst kuruluş. Genel kurul bunlardan birini seçer.",
+      "Bağımsız denetçi olmayanlar eğitim alır. Eğitim belgesi beş yıl geçerlidir. Denetçi kooperatifin ortağı olamaz."
+     ],
+     "dikkat": "Birlik, ortağı olmayan kooperatifi denetleyemez."
+    },
+    {
+     "b": "Görev süresi ve seçim",
+     "m": [
+      "27",
+      "29",
+      "30"
+     ],
+     "p": [
+      "Kural olarak aynı denetçi bir kooperatifte en fazla dört hesap dönemi çalışır. Yeniden seçilmesi için iki yıl geçmelidir. Bu sınır denetçi ile kooperatif arasında yakınlık oluşmasını önler. Yetkili birliklerin yaptığı denetimde uygulanmaz.",
+      "Seçim ticaret siciline tescil ve ilan edilir. Denetçilik boşalır ve yedek de yoksa genel kurul bir ay içinde toplantıya çağrılır."
+     ]
+    },
+    {
+     "b": "Rapor ve sonuç",
+     "m": [
+      "15",
+      "25",
+      "38"
+     ],
+     "p": [
+      "Denetçi olumlu, sınırlı olumlu ya da olumsuz görüş bildirir; gerekirse görüş bildirmekten kaçınır. Rapor en geç üç ayda yönetim kuruluna verilir. Denetim dosyası on yıl saklanır.",
+      "Denetim yaptırmak zorunda olduğu hâlde yaptırmayan kooperatifte finansal tablolar, faaliyet raporu ve ibra kararları geçersizdir."
+     ],
+     "ornek": "Hesap dönemi 31 Aralık’ta biten kooperatifin raporu en geç 31 Mart’ta teslim edilir."
+    }
+   ],
+   "temel": [
+    "Dış denetimin konusu finansal tablolardır.",
+    "Dış denetçiyi genel kurul seçer.",
+    "Denetim yaptırmayan kooperatifin bazı genel kurul kararları geçersiz olur."
+   ],
+   "sinav": [
+    "Tarım satış, tarım kredi, esnaf kredi ve kefalet, pancar ekicileri kooperatifleri dış denetime tabidir (m.15).",
+    "Ruhsatı alınmış ve en az 100 ortaklı yapı kooperatifi de tabidir (m.15).",
+    "Konusu ne olursa olsun 2.000 ortak yeterlidir (m.15).",
+    "Aynı denetçi en fazla dört hesap dönemi görev yapar, sonra iki yıl ara verir (m.27).",
+    "Denetim dosyası on yıl saklanır (m.25).",
+    "Rapor, hesap döneminin sonundan başlayarak en geç üç ayda teslim edilir (m.38).",
+    "Seçim ticaret siciline tescil ve ilan edilir (m.30)."
+   ],
+   "analiz": [
+    {
+     "m": "15",
+     "p": "Ortak sayısına bakılırken olağan genel kurulun yapıldığı takvim yılının ilk günündeki ortaklar sayılır. Yıl içindeki giriş ve çıkışlar sonucu değiştirmez."
+    },
+    {
+     "m": "18",
+     "p": "Yetkili birlik yalnız kendi ortağı olan kooperatifi denetler. Kooperatif isterse bağımsız denetçiyi ya da mali müşaviri seçer."
+    },
+    {
+     "m": "29",
+     "p": "Denetçilik boşalır ve yedek de görev alamazsa genel kurul bir ay içinde olağanüstü toplanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Denetleme organı ve dış denetçi",
+     "basliklar": [
+      "Konu",
+      "Denetleme organı",
+      "Dış denetçi"
+     ],
+     "satirlar": [
+      [
+       "Kapsam",
+       "Bütün işlem ve hesaplar",
+       "Finansal tablolar"
+      ],
+      [
+       "Eğitim düzeyi",
+       "En az lise",
+       "En az lisans"
+      ],
+      [
+       "Görev sınırı",
+       "En fazla 4 yıl için seçilir",
+       "En fazla 4 hesap dönemi"
+      ],
+      [
+       "Oy hakkı",
+       "Yönetim kurulunda yok",
+       "Genel kurulda yok"
+      ]
+     ]
+    },
+    {
+     "ad": "Dış denetime tabi olanlar",
+     "basliklar": [
+      "Kooperatif",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "Tarım satış, tarım kredi, esnaf kredi ve kefalet, pancar ekicileri",
+       "Sayı aranmaz"
+      ],
+      [
+       "Yapı, turizm geliştirme, gayrimenkul işletme",
+       "Ruhsat ve en az 100 ortak"
+      ],
+      [
+       "Her konuda",
+       "En az 2.000 ortak ya da belirlenen ciro"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "8",
+     "alinti": "ibra konularında alınan genel kurul kararları geçersizdir",
+     "anlam": "Sonuç."
+    },
+    {
+     "m": "27",
+     "f": "3",
+     "alinti": "aynı dış denetçi bir kooperatifte en fazla 4 hesap dönemi görev yapabilir",
+     "anlam": "Süre."
+    },
+    {
+     "m": "21",
+     "f": "5",
+     "alinti": "genel kurul toplantılarına katılır, ancak oy kullanamaz",
+     "anlam": "Oy."
+    },
+    {
+     "m": "38",
+     "f": "3",
+     "alinti": "hesap döneminin sonundan itibaren en geç üç ay içerisinde",
+     "anlam": "Rapor."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "koopdenetim-dis-k1",
+     "deste": "sayi",
+     "on": "Yapı kooperatifi kaç ortakla dış denetime tabi olur?",
+     "arka": "Ruhsat alınmışsa 100",
+     "m": "15"
+    },
+    {
+     "id": "koopdenetim-dis-k2",
+     "deste": "sayi",
+     "on": "Konuya bakılmadan ortak ölçüsü kaçtır?",
+     "arka": "2.000",
+     "m": "15"
+    },
+    {
+     "id": "koopdenetim-dis-k3",
+     "deste": "sure",
+     "on": "Aynı dış denetçi en çok kaç hesap dönemi çalışır?",
+     "arka": "Dört",
+     "m": "27"
+    },
+    {
+     "id": "koopdenetim-dis-k4",
+     "deste": "sure",
+     "on": "Yeniden görev için kaç yıl ara gerekir?",
+     "arka": "İki",
+     "m": "27"
+    },
+    {
+     "id": "koopdenetim-dis-k5",
+     "deste": "sure",
+     "on": "Denetim dosyası kaç yıl saklanır?",
+     "arka": "On",
+     "m": "25"
+    },
+    {
+     "id": "koopdenetim-dis-k6",
+     "deste": "sure",
+     "on": "Dış denetçi eğitim belgesi kaç yıl geçerlidir?",
+     "arka": "Beş",
+     "m": "17"
+    },
+    {
+     "id": "koopdenetim-dis-k7",
+     "deste": "makam",
+     "on": "Dış denetime tabi kooperatifleri kim izler?",
+     "arka": "İl müdürlüğü",
+     "m": "43"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu kooperatif dış denetime tabi mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Tarım satış, tarım kredi, esnaf kefalet ya da pancar ekicileri kooperatifi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "t"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Ruhsatı alınmış, en az 100 ortaklı yapı kooperatifi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "t"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "En az 2.000 ortağı var mı ya da ciro ölçüsünü aşıyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "t"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "t": {
+      "sonuc": "Dış denetime tabidir.",
+      "m": "15"
+     },
+     "y": {
+      "sonuc": "Yalnız denetleme organı denetler.",
+      "m": "5"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "4 dönem çalış, 2 yıl bekle; dosyayı 10 yıl sakla."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Denetim yoksa ibra da yok."
+    }
+   ],
+   "tuzak": [
+    "Eğitim yönetmeliğinde yapı kooperatifi ölçüsü 50, dış denetimde 100 ortaktır.",
+    "Dış denetçi genel kurula katılır, oy kullanmaz."
+   ]
+  }
+ ]
+}

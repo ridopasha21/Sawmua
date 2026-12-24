@@ -1,0 +1,288 @@
+{
+ "id": "siginak",
+ "ad": "Sığınak Yönetmeliği",
+ "kisa": "Sığınak Yönetmeliği",
+ "belge": "7.5.4883",
+ "aciklama": "Sığınak çeşitleri, yapılacağı yerler, alan hesabı, mülkiyet ve ruhsat ilişkisi.",
+ "konular": [
+  {
+   "id": "siginak",
+   "ad": "Sığınak çeşitleri ve kuralları",
+   "dk": 15,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13",
+    "14",
+    "18",
+    "19"
+   ],
+   "amac": "Sığınağın ne olduğunu, nerede yapıldığını, kime ait olduğunu ve hangi izinlerle ilgisi olduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Sığınak nedir?",
+     "m": [
+      "4",
+      "5",
+      "6"
+     ],
+     "p": [
+      "Sığınak, nükleer ve klasik silahların, kimyasal ve biyolojik maddelerin ve doğal afetlerin etkilerinden korunma yeridir.",
+      "Özel sığınak binayı kullananlar içindir. Genel sığınak halkın toplu kullanımına açıktır. Amaca göre ise ikiye ayrılır: basınç sığınağı ani etkilere karşı Devletçe yapılır, serpinti sığınağı binalarda yapılır ve radyoaktif tozdan korur."
+     ],
+     "ornek": "Apartmanın bodrumundaki sığınak hem özel hem serpinti sığınağıdır; iki ayrım aynı anda kullanılır."
+    },
+    {
+     "b": "Nerede yapılır?",
+     "m": [
+      "7",
+      "10"
+     ],
+     "p": [
+      "Serpinti sığınağı kural olarak her tesis ve binada yapılır. Yönetmelik küçük yapılar için istisnalar sayar. Örneğin yalnız konut olan ve ondan az bağımsız bölümü bulunan yapıda zorunlu değildir.",
+      "Yeni metrolar gerektiğinde genel sığınak olacak biçimde tasarlanır. Yer altındaki otopark ve çarşı gibi yerlerde de bu kullanım için önlem alınır."
+     ],
+     "ornek": "Sekiz daireli, dükkânı olmayan apartmanda serpinti sığınağı zorunlu değildir. On iki daireli apartmanda zorunludur."
+    },
+    {
+     "b": "Ne kadar yer gerekir?",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Kişi başına en az bir metrekare net alan ayrılır. Tuvalet, duş ve mutfak nişi bu alana katılmaz. Konutta kişi sayısı oda sayısından bulunur."
+     ],
+     "ornek": "Üç odalı 15 daire için 15 × 4 = 60 kişi hesaplanır. En az 60 metrekare net sığınak alanı gerekir.",
+     "dikkat": "Tuvalet ve duş alanı bu 60 metrekarenin içinde sayılmaz."
+    },
+    {
+     "b": "Mülkiyet, izin ve kayıt",
+     "m": [
+      "9",
+      "12",
+      "13",
+      "14"
+     ],
+     "p": [
+      "Yapım ve bakım giderini malik ya da idare öder. Sığınak kat maliklerinin ortak malı olarak tapuya tescil edilir; ayrıca satılamaz ve kiralanamaz.",
+      "Projede sığınak yeri ayrılmadan ruhsat, sığınak yapılmadan kullanma izni verilmez. Belgeler iletilince mülki idare amirliği beş iş günü içinde kayıt yapar."
+     ]
+    }
+   ],
+   "temel": [
+    "Sığınak, savaş silahlarının etkilerinden ve afetlerden koruyan yerdir.",
+    "Kullanana göre özel ve genel, amaca göre basınç ve serpinti sığınağı vardır.",
+    "Binadaki sığınak kat maliklerinin ortak malıdır."
+   ],
+   "sinav": [
+    "Genel sığınakların eşgüdümünü Afet ve Acil Durum Yönetimi Başkanlığı sağlar (m.5).",
+    "Basınç sığınağını Devlet yapar (m.6).",
+    "Serpinti sığınağında kişi başına en az bir metrekare net yer ayrılır (m.8).",
+    "Yapım ve bakım giderini malik ya da idare karşılar (m.9).",
+    "Sığınak ayrı satılamaz, kiralanamaz, devredilemez (m.13).",
+    "Projede sığınak yeri yoksa yapı ruhsatı verilmez (m.14).",
+    "Kayıt beş iş günü içinde mülki idare amirliğince yapılır (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Serpinti sığınağı kural olarak her binada yapılır. Yalnız konut olan ve 10’dan az bağımsız bölümü bulunan yapı bu zorunluluğun dışındadır."
+    },
+    {
+     "m": "8",
+     "p": "Kişi sayısı konutta oda sayısına göre bulunur: bir odalıda iki, iki odalıda üç, üç ve daha çok odalıda dört kişi."
+    },
+    {
+     "m": "19",
+     "p": "İmarla ilgili duraksamada Çevre, Şehircilik ve İklim Değişikliği Bakanlığının, öbür konularda İçişleri Bakanlığının yazılı görüşü alınır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sığınak çeşitleri",
+     "basliklar": [
+      "Ayrım",
+      "Çeşit",
+      "Özelliği"
+     ],
+     "satirlar": [
+      [
+       "Kullanana göre",
+       "Özel",
+       "Binanın kullanıcıları için"
+      ],
+      [
+       "Kullanana göre",
+       "Genel",
+       "Halkın toplu kullanımı için"
+      ],
+      [
+       "Amaca göre",
+       "Basınç",
+       "Devlet yapar, ani etkilere karşı korur"
+      ],
+      [
+       "Amaca göre",
+       "Serpinti",
+       "Radyoaktif serpintiye karşı korur"
+      ]
+     ]
+    },
+    {
+     "ad": "Konutta kişi hesabı",
+     "basliklar": [
+      "Konut",
+      "Kişi"
+     ],
+     "satirlar": [
+      [
+       "1 odalı",
+       "2"
+      ],
+      [
+       "2 odalı",
+       "3"
+      ],
+      [
+       "3 ve daha çok odalı",
+       "4"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "malik ve idareleri tarafından karşılanır",
+     "anlam": "Gider."
+    },
+    {
+     "m": "13",
+     "f": "",
+     "alinti": "bağımsız olarak satılamaz, kiralanamaz, devredilemez ve amacı dışında kullanılamaz",
+     "anlam": "Yasak."
+    },
+    {
+     "m": "8",
+     "f": "",
+     "alinti": "Kişi başına en az net bir metrekarelik sığınak yeri ayrılır",
+     "anlam": "Alan."
+    },
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "beş iş günü içinde mülki idare amirliğince kayıt edilir",
+     "anlam": "Kayıt."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "siginak-siginak-k1",
+     "deste": "kavram",
+     "on": "Sığınaklar kullanana göre kaça ayrılır?",
+     "arka": "İkiye: özel ve genel",
+     "m": "5"
+    },
+    {
+     "id": "siginak-siginak-k2",
+     "deste": "kavram",
+     "on": "Sığınaklar amacına göre kaça ayrılır?",
+     "arka": "İkiye: basınç ve serpinti",
+     "m": "6"
+    },
+    {
+     "id": "siginak-siginak-k3",
+     "deste": "sayi",
+     "on": "Kişi başına en az kaç metrekare ayrılır?",
+     "arka": "Net bir metrekare",
+     "m": "8"
+    },
+    {
+     "id": "siginak-siginak-k4",
+     "deste": "makam",
+     "on": "Yapım ve bakım giderini kim öder?",
+     "arka": "Malik ya da idare",
+     "m": "9"
+    },
+    {
+     "id": "siginak-siginak-k5",
+     "deste": "makam",
+     "on": "Genel sığınakların eşgüdümünü kim sağlar?",
+     "arka": "Afet ve Acil Durum Yönetimi Başkanlığı",
+     "m": "5"
+    },
+    {
+     "id": "siginak-siginak-k6",
+     "deste": "sure",
+     "on": "Sığınak alanı kaç iş günü içinde kaydedilir?",
+     "arka": "Beş",
+     "m": "12"
+    },
+    {
+     "id": "siginak-siginak-k7",
+     "deste": "kavram",
+     "on": "Sığınak ayrı satılabilir mi?",
+     "arka": "Hayır",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Sığınakta kim neyden sorumlu?",
+    "merkez": "Sığınak",
+    "gruplar": [
+     {
+      "ad": "Malik ya da idare",
+      "ogeler": [
+       "Yapım gideri",
+       "Bakım gideri"
+      ]
+     },
+     {
+      "ad": "Ruhsat veren idare",
+      "ogeler": [
+       "Uygulama",
+       "Ruhsat ve kullanma izni"
+      ]
+     },
+     {
+      "ad": "AFAD Başkanlığı",
+      "ogeler": [
+       "Genel sığınak eşgüdümü",
+       "İkaz sistemi",
+       "Malzeme listesi"
+      ]
+     },
+     {
+      "ad": "Valilik",
+      "ogeler": [
+       "Kayıt",
+       "Eğitim ve tatbikat"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Basınç Devletten, serpinti binadan."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 metrekare, 5 iş günü, 10 bağımsız bölüm."
+    }
+   ],
+   "tuzak": [
+    "Sığınak ortak alandır; bir daireye bağlanıp satılamaz.",
+    "Basınç sığınağını apartman yapmaz, Devlet yapar."
+   ]
+  }
+ ]
+}
