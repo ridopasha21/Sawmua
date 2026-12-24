@@ -12,10 +12,15 @@ export const metinleriYukle = () => (yukleniyor ??= import('../data/mevzuat-meti
 // Metin kaynağının kendi kimlikleri (data/mevzuat-metin.js): serbest metindeki atıflar bunlarla bağlanır (ör. 'OTV:m.12/2-b').
 const DOGRUDAN = new Set(['ANAYASA', 'GK', '5607', 'KARAR', 'GY', 'K32', 'TEBLIG1', 'GENELGE', 'OTV', 'KDV', 'TRT', 'KDVK', 'KKDF']);
 
+// Mevzuat kitaplığından (data/mevzuat/metin) okunan belgeler: sayfa kendi kimliklerini kaydeder (Menşe: pem, t10 …). Dosya ilk tıklamada bir kez yüklenir.
+const KITAPLIK = {}, kitaplikVeri = {};
+export const kitaplikKaydet = belgeler => Object.assign(KITAPLIK, belgeler);
+const kitaplikYukle = dosya => (kitaplikVeri[dosya] ??= fetch(new URL(`../data/mevzuat/metin/${dosya}.json`, import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete kitaplikVeri[dosya]; throw e; }));
+
 /** “kanun:m.235/3” → { anahtar: 'GK:235', fikra: 3 }; metni olmayan belgeler (SSS, sözleşme, Ek-9) için null. */
 export function metinAnahtari(ref) {
   const [did, no] = String(ref).split(':');
-  const k = KAYNAK[did] ?? (DOGRUDAN.has(did) ? did : null); const m = /^m\.(\d+)(?:\/(\d+))?/.exec(no ?? '');
+  const k = KITAPLIK[did] ? did : KAYNAK[did] ?? (DOGRUDAN.has(did) ? did : null); const m = /^m\.(\d+)(?:\/(\d+))?/.exec(no ?? '');
   return k && m ? { anahtar: `${k}:${m[1]}`, fikra: m[2] ? Number(m[2]) : null } : null;
 }
 
@@ -37,11 +42,12 @@ export function fikralar(metin) {
 /** Atfın metni: { metin, fikralar, fikra, kaynak:{ad,url}, indirme } ya da metin yoksa null. */
 export async function maddeMetni(ref) {
   const a = metinAnahtari(ref); if (!a) return null;
-  const { METIN, KAYNAKLAR, INDIRME, EK_INDIRME } = await metinleriYukle();
-  const metin = METIN[a.anahtar]; if (!metin) return null;
+  const [did, no] = a.anahtar.split(':'), kitap = KITAPLIK[did];
+  const { METIN, KAYNAKLAR, INDIRME, EK_INDIRME } = kitap ? {} : await metinleriYukle();
+  const metin = kitap ? (await kitaplikYukle(kitap.dosya)).find(x => x.n === no)?.t.replace(/\[\d+\]/g, '') : METIN[a.anahtar]; if (!metin) return null;
   const parca = fikralar(metin), f = a.fikra ? parca.find(p => p.no === a.fikra)?.metin : metin;   // “m.3/d”: fıkrasız maddenin bendi
   const harf = /(?:\/\d+-|\/)([a-zçğıöşü])$/.exec(ref)?.[1];
-  return { metin, fikralar: parca, fikra: a.fikra, bent: f && harf ? bentMetni(f, harf) : null, kaynak: KAYNAKLAR[a.anahtar.split(':')[0]], indirme: EK_INDIRME?.[a.anahtar] ?? INDIRME };
+  return { metin, fikralar: parca, fikra: a.fikra, bent: f && harf ? bentMetni(f, harf) : null, kaynak: kitap ? { ad: kitap.ad, url: kitap.url } : KAYNAKLAR[did], indirme: kitap ? null : EK_INDIRME?.[a.anahtar] ?? INDIRME };
 }
 
 // Bent harfleri sırayla aranır; metnin içinde geçen “(a) bendi” gibi sözler bent başı sayılmaz.
@@ -108,7 +114,7 @@ export function metinHtml(r) {
   const metin = r.bent || (atif && r.fikralar.length > 1)
     ? `<div class="resmi-metin-govde">${r.bent?.giris ? `<p>${esc(r.bent.giris)}</p>` : ''}<p class="atif-fikra">${esc(r.bent?.metin ?? atif.metin)}</p></div><details class="madde-tamami"><summary>Maddenin tamamı</summary><div class="resmi-metin-govde">${govde}</div></details>`
     : `<div class="resmi-metin-govde">${govde}</div>`;
-  return `${metin}<p class="resmi-metin-kaynak">Kaynak: <a href="${esc(r.kaynak.url)}" target="_blank" rel="noopener">${esc(r.kaynak.ad)}</a> · metin ${r.indirme.split('-').reverse().join('.')} tarihli resmî metinden${r.kaynak.ad.includes('Genelge') ? ' (taranmış PDF’ten okunmuştur; asıl için belgeye bakın)' : ''}</p>`;
+  return `${metin}<p class="resmi-metin-kaynak">Kaynak: <a href="${esc(r.kaynak.url)}" target="_blank" rel="noopener">${esc(r.kaynak.ad)}</a> · ${r.indirme ? `metin ${r.indirme.split('-').reverse().join('.')} tarihli resmî metinden` : 'metin sitenin Mevzuat kitaplığından'}${r.kaynak.ad.includes('Genelge') ? ' (taranmış PDF’ten okunmuştur; asıl için belgeye bakın)' : ''}</p>`;
 }
 
 /**

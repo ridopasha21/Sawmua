@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Menşe bölümü
+
+- Muayene başlığına Menşe eklendi (`mense/`): hangi belge lazım, belge süresi, menşe belgeleri, kümülasyon, menşe hesabı, anlaşmalar, ithalatta kontrol, ihracat, bilgi bankası, örnek olaylar ve mevzuat.
+- Çapraz kümülasyon denetimi, girdi, üretim ve varış ülkelerini Bakanlığın 20.5.2026 tarihli Türkiye PEM Matrisi’ne göre karşılaştırır ve zincirin nerede koptuğunu gösterir.
+- 33 anlaşma kaydında belge, geçerlilik, beyan sınırı, tolerans ve kümülasyon yan yana durur. Dayanağa dokununca maddenin metni sitenin Mevzuat kitaplığından yerinde açılır.
+
 ## 24.12.2026: Akademi’ye afet, gizlilik ve stratejik plan dersleri
 
 - Sekiz yeni ders: Kooperatif Denetimi, Kooperatif Proje Desteği, Sığınak Yönetmeliği, Afet Yönetim Merkezleri, KBRN Görev Yönetmeliği, 2941 Seferberlik, Stratejik Plan ve Raporlar, Gizlilik Dereceli Belgeler.
