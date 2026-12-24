@@ -24,6 +24,8 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 # kimlik: (ad, en az madde sayısı); kimlik mevzuat.gov.tr'deki tür.tertip.no sırasıdır.
 # 20.5.9903 (yatırım teşvik kararı) bu listede yok: resmî sitede yalnız taranmış PDF var. Metni 24.12.2026'da o PDF'ten okundu,
 # oranlar sayfa görüntüsüyle tek tek karşılaştırıldı; Karar değişirse elle yenilenir.
+# 20.5.6038 (Teknik Düzenlemeler Rejimi Kararı) da böyledir (25.12.2026). soz-okk-1-95-ek7, data/mevzuat/metin/soz-okk-1-95.json'daki
+# Ek 7'dir; madde numaraları ana Kararla çakıştığı için ayrı dosyada durur.
 BELGELER = {
     '1.5.657': ('Devlet Memurları Kanunu', 200),
     '1.5.2709': ('Türkiye Cumhuriyeti Anayasası', 160),
@@ -130,6 +132,7 @@ BELGELER = {
     '9.5.32697': ('Esnaf ve Sanatkârların Kayıt Olacakları Odaların Tespiti Hakkında Tebliğ', 2),
     '1.4.237': ('Taşıt Kanunu', 4),
     '1.3.7126': ('Sivil Savunma Kanunu', 4),
+    '9.5.40455': ('Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 84)', 4),
     '21.5.4269': ('Ürünlerin Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
     '20.5.5973': ('İhracat Destekleri Hakkında Karar', 40),

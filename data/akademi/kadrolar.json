@@ -1630,7 +1630,8 @@
        "ad": "İthalat Rejimi Kararı Eki Listeler"
       },
       {
-       "ad": "İlave Gümrük Vergisi (İGV) Uygulaması"
+       "ad": "İlave Gümrük Vergisi (İGV) Uygulaması",
+       "ders": "igvkarar"
       },
       {
        "ad": "Tarife Kontenjanları"
@@ -1678,7 +1679,8 @@
        "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi"
       },
       {
-       "ad": "Teknik Düzenlemeler Rejimi Kararı"
+       "ad": "Teknik Düzenlemeler Rejimi Kararı",
+       "ders": "teknikrejim"
       },
       {
        "ad": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu",
@@ -1707,7 +1709,8 @@
        "ders": "uzaktanpgd"
       },
       {
-       "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki"
+       "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki",
+       "ders": "abyardimlasma"
       },
       {
        "ad": "Türkiye-AB Gümrük İşbirliği Konseyi Karşılıklı İdari Yardıma ilişkin Tavsiye Kararı (05.12.1953)"
@@ -1716,7 +1719,8 @@
        "ad": "Türkiye- AB Arasında 1/98 ve 2/2006 sayılı Ortaklık Konseyi Kararı"
       },
       {
-       "ad": "Türkiye-AB Arasında Avrupa Kömür ve Çelik Topluluğunu Kuran Andlaşmanın Yetki Alanına Giren Ürünlerin Ticareti ile İlgili Anlaşma (AKÇT STA)"
+       "ad": "Türkiye-AB Arasında Avrupa Kömür ve Çelik Topluluğunu Kuran Andlaşmanın Yetki Alanına Giren Ürünlerin Ticareti ile İlgili Anlaşma (AKÇT STA)",
+       "ders": "akct"
       },
       {
        "ad": "Ticaretin Kolaylaştırılması Koordinasyon Komitesi konulu 2019/6 sayılı Cumhurbaşkanlığı Genelgesi"
@@ -1850,7 +1854,8 @@
        "ad": "İthalat Rejimi Kararı Eki Listeler"
       },
       {
-       "ad": "İlave Gümrük Vergisi (İGV) Uygulaması"
+       "ad": "İlave Gümrük Vergisi (İGV) Uygulaması",
+       "ders": "igvkarar"
       },
       {
        "ad": "Tarife Kontenjanları"
@@ -1898,7 +1903,8 @@
        "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi"
       },
       {
-       "ad": "Teknik Düzenlemeler Rejimi Kararı"
+       "ad": "Teknik Düzenlemeler Rejimi Kararı",
+       "ders": "teknikrejim"
       },
       {
        "ad": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu",
@@ -1927,7 +1933,8 @@
        "ders": "uzaktanpgd"
       },
       {
-       "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki"
+       "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki",
+       "ders": "abyardimlasma"
       },
       {
        "ad": "Türkiye-AB Gümrük İşbirliği Konseyi Karşılıklı İdari Yardıma ilişkin Tavsiye Kararı (05.12.1953)"
@@ -1936,7 +1943,8 @@
        "ad": "Türkiye- AB Arasında 1/98 ve 2/2006 sayılı Ortaklık Konseyi Kararı"
       },
       {
-       "ad": "Türkiye-AB Arasında Avrupa Kömür ve Çelik Topluluğunu Kuran Andlaşmanın Yetki Alanına Giren Ürünlerin Ticareti ile İlgili Anlaşma (AKÇT STA)"
+       "ad": "Türkiye-AB Arasında Avrupa Kömür ve Çelik Topluluğunu Kuran Andlaşmanın Yetki Alanına Giren Ürünlerin Ticareti ile İlgili Anlaşma (AKÇT STA)",
+       "ders": "akct"
       },
       {
        "ad": "Ticaretin Kolaylaştırılması Koordinasyon Komitesi konulu 2019/6 sayılı Cumhurbaşkanlığı Genelgesi"
@@ -3182,7 +3190,8 @@
        "ders": "fazlaaylik"
       },
       {
-       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 84) (Kamu İdarelerince Yurt Dışına Gönderilenler İçin Yüklenme Senedi İle Muteber İmzalı Müteselsil Kefalet Senedinin Düzenlenmesi)"
+       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 84) (Kamu İdarelerince Yurt Dışına Gönderilenler İçin Yüklenme Senedi İle Muteber İmzalı Müteselsil Kefalet Senedinin Düzenlenmesi)",
+       "ders": "yuklenme"
       },
       {
        "ad": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İdareleri İçin Stratejik Planlama Kılavuzu"
@@ -3370,13 +3379,16 @@
        "ad": "G.G.T.(Tarife Eşya Fihristi) Seri No 1; Alfabetik Eşya Fihristine ilişkin Tebliğ"
       },
       {
-       "ad": "G.G.T.(Gümrük Tarife Cetveli izahnamesi) Seri No 4; Gümrük Tarife Cetveli izahnamesinin Yayımlanması"
+       "ad": "G.G.T.(Gümrük Tarife Cetveli izahnamesi) Seri No 4; Gümrük Tarife Cetveli izahnamesinin Yayımlanması",
+       "ders": "tarifeizahname"
       },
       {
-       "ad": "G.G.T.(Gümrük Tarife Cetveli Açıklama Notları) Seri No 6; Avrupa Birliği Kombine Nomanklatürü Açıklama Notlarının yürürlüğe konulması"
+       "ad": "G.G.T.(Gümrük Tarife Cetveli Açıklama Notları) Seri No 6; Avrupa Birliği Kombine Nomanklatürü Açıklama Notlarının yürürlüğe konulması",
+       "ders": "tarifenotlari"
       },
       {
-       "ad": "G.G.T.(Gümrük Tarife Cetveli Açıklama Notları) Seri No 4; Ulusal Gümrük Tarife Cetveli Açıklama Notlarının yürürlüğe konulması"
+       "ad": "G.G.T.(Gümrük Tarife Cetveli Açıklama Notları) Seri No 4; Ulusal Gümrük Tarife Cetveli Açıklama Notlarının yürürlüğe konulması",
+       "ders": "tarifenotlari"
       },
       {
        "ad": "Dış Ticarette Risk Esaslı Kontrol Sistemi Tebliği (Ürün Güvenliği ve Denetimi: 2015/28) (TAREKS)",
@@ -4118,7 +4130,8 @@
        "ders": "474"
       },
       {
-       "ad": "Türk Gümrük Tarife Cetveli ve İzahnamesi"
+       "ad": "Türk Gümrük Tarife Cetveli ve İzahnamesi",
+       "ders": "tarifeizahname"
       },
       {
        "ad": "1567 sayılı Kanun ve kambiyo mevzuatı",
@@ -4131,6 +4144,14 @@
       {
        "ad": "Dahilde işleme rejimi",
        "ders": "dahildeisleme"
+      },
+      {
+       "ad": "Dış ticarette ürün denetimi: Teknik Düzenlemeler Yönetmeliği",
+       "ders": "teknikyon"
+      },
+      {
+       "ad": "İthalatta ilave gümrük vergisi",
+       "ders": "igvkarar"
       }
      ]
     }

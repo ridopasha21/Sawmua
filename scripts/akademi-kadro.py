@@ -59,10 +59,12 @@ DISMALI = [
     ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 'sinirtic'), ('3218 sayılı Serbest Bölgeler Kanunu', '3218'), 
     ('3065 sayılı KDV Kanunu', '3065'), ('4760 sayılı ÖTV Kanunu', '4760'), ('6183 sayılı Kanun (kamu alacağının tahsili)', '6183'),
     ('Uluslararası taşıma: TIR', 'tir'), ('ATA karnesiyle geçici ithalat', 'atakarnesi'), ('Ulusal ve ortak transit', 'transit'), ('AB mevzuatının gümrüğe ilişkin hükümleri (Gümrük Birliği)', None),
-    ('474 sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun', '474'), ('Türk Gümrük Tarife Cetveli ve İzahnamesi', None),
+    ('474 sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun', '474'), ('Türk Gümrük Tarife Cetveli ve İzahnamesi', 'tarifeizahname'),
     ('1567 sayılı Kanun ve kambiyo mevzuatı', 'kambiyo'),
     ('Hariçte işleme rejimi', 'haricisleme'),
     ('Dahilde işleme rejimi', 'dahildeisleme'),
+    ('Dış ticarette ürün denetimi: Teknik Düzenlemeler Yönetmeliği', 'teknikyon'),
+    ('İthalatta ilave gümrük vergisi', 'igvkarar'),
 ]
 
 
@@ -293,6 +295,14 @@ DERS = [
     (r'esnaf ve sanatkarların kayıt olacakları', 'odakayit'),
     (r'237 sayılı taşıt', 'tasitkanun'),
     (r'7126 sayılı sivil', 'sivilsav'),
+    (r'teknik düzenlemeler rejimi', 'teknikrejim'),
+    (r'dış ticarette teknik düzenlemeler', 'teknikyon'),
+    (r'ilave gümrük vergisi', 'igvkarar'),
+    (r'muhasebat genel müdürlüğü genel tebliğ.{0,14}84', 'yuklenme'),
+    (r'g.g.t.\(gümrük tarife cetveli izahnamesi', 'tarifeizahname'),
+    (r'g.g.t.\(gümrük tarife cetveli açıklama', 'tarifenotlari'),
+    (r'türkiye-ab arasında avrupa kömür', 'akct'),
+    (r'türkiye-ab 1/95 sayılı ortaklık konseyi kararının 7', 'abyardimlasma'),
 ]
 
 
