@@ -158,3 +158,9 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `uzaktanpgd` Uzaktan Satışta Ürün Denetimi | – | |
 | `etebligat` Elektronik Tebligat | – | |
 | `onaykurulus` Onaylanmış Kuruluşlar | – | |
+| `serbestuyg` Serbest Bölgeler Uygulama | – | |
+| `gumruklab` Gümrük Laboratuvarları | – | |
+| `resmimuhur` Resmi Mühür | – | |
+| `5910` 5910 TİM ve İhracatçı Birlikleri | – | |
+| `daimigorev` Yurt Dışı Daimî Görev | – | |
+| `ickontrolyon` Kamu İç Kontrol | – | |

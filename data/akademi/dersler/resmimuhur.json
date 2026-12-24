@@ -1,0 +1,303 @@
+{
+ "id": "resmimuhur",
+ "ad": "Resmi Mühür Yönetmeliği",
+ "kisa": "Resmi Mühür",
+ "belge": "21.5.848422",
+ "aciklama": "Resmi mührün yapımı, beratı, devri, iadesi, kaybı ve aykırı kullanımın bildirilmesi.",
+ "konular": [
+  {
+   "id": "muhur",
+   "ad": "Resmi mührün yapımı, kullanılması ve kaybı",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "3",
+    "4",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "amac": "Resmi mührü kimin kullanabileceğini, kimin yaptığını ve kaybolunca ne olacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Resmi mühür nedir?",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Resmi mühür sıradan bir kaşe değildir. Yetkili makam yapımına karar verir, Darphane yapar ve sicile yazar. Ancak beratıyla birlikte kullanılabilir.",
+      "Mührü yalnız kuruluş kanunu ya da Cumhurbaşkanlığı kararnamesiyle kamu görevi verilmiş kurumlar kullanır. Hangi birimin kullanacağını kurumun türüne göre farklı makamlar onaylar. Bakanlıklarda bu makam Bakan ya da Bakanın yetki verdiği makamdır."
+     ]
+    },
+    {
+     "b": "Hangi birime mühür yapılır?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Ölçü, hiyerarşide müdürlük ve üstü olmaktır. Ayrı birim oluşturmayan alt kuruluşlar ve yardımcılıklar için mühür yapılmaz.",
+      "Bazı görevliler tek başına bir birim gibi çalışır. Müfettiş ve icra memuru bunun örneğidir. Böyle kişiler için onayda belirtilerek 1 numaradan başlayan birden fazla mühür yapılabilir."
+     ],
+     "ornek": "Bir gümrük müdürlüğüne mühür yapılabilir. Müdür yardımcılığı için ayrıca mühür yapılmaz."
+    },
+    {
+     "b": "Saklama ve devir",
+     "m": [
+      "8",
+      "9",
+      "10"
+     ],
+     "p": [
+      "Mühür ve berat birlikte saklanır. Yetkililer istediğinde görevli ikisini de göstermek zorundadır. Beratı kaybolan mühür kullanılamaz.",
+      "Görev değişince mühür, beratıyla birlikte devredilir. Devir tutanağa bağlanır ve bir örneği bağlı olunan bakanlığa ya da kuruluş başkanlığına gönderilir."
+     ],
+     "dikkat": "Mührü elden teslim etmek yetmez; tutanak düzenlenir."
+    },
+    {
+     "b": "İade, yenileme ve kayıp",
+     "m": [
+      "11",
+      "12",
+      "13"
+     ],
+     "p": [
+      "Birim kaldırılır ya da unvanı değişirse mühür iptal için Darphaneye gönderilir. Yazısı okunmayacak kadar silinmişse yenisi istenir ve eskisi iade edilir.",
+      "Yenisini aldıktan sonra bir ay içinde eskisini iade etmeyen sorumlu hakkında idari soruşturma açılması zorunludur. Bunu Hazine ve Maliye Bakanlığı ister. Kayıp hâlinde ise 3. maddedeki makam durumu Darphaneye bildirir."
+     ],
+     "ornek": "Yeni mühür 1 Mart’ta teslim alınmışsa eskisi 1 Nisan’a kadar iade edilmelidir."
+    },
+    {
+     "b": "Aykırı kullanım",
+     "m": [
+      "14",
+      "15"
+     ],
+     "p": [
+      "Mührün kabartmalı biçimi olan soğuk damgalar da aynı kurallara bağlıdır.",
+      "Mührün aykırı kullanıldığını, taklit edildiğini ya da Darphane dışında yapıldığını öğrenen kamu görevlisi en yakın mülki amire bildirir. Bu bir seçenek değil, zorunluluktur."
+     ]
+    }
+   ],
+   "temel": [
+    "Resmi mührü yalnız Darphane ve Damga Matbaası yapar.",
+    "Her mührün bir beratı vardır.",
+    "Berat kaybolursa o mühür kullanılamaz."
+   ],
+   "sinav": [
+    "Mührü yalnız kendisine kamu görevi verilmiş kurumlar kullanır (m.3).",
+    "Bakanlıkta mühür kullanacak birim, Bakanın ya da yetki verdiği makamın onayıyla belirlenir (m.3).",
+    "Belirlemede müdürlük ve üstü kademeler esas alınır (m.4).",
+    "Müfettiş gibi görevliler için numaralı birden fazla mühür yapılabilir (m.4).",
+    "Darphanenin yapmadığı mühür kullanılmaz (m.6).",
+    "Her mühre sicil numarası verilir, berat düzenlenir (m.7).",
+    "Yeni mühür alınınca eskisi bir ay içinde iade edilir (m.12).",
+    "Soğuk damgalar da bu kurallara tabidir (m.14).",
+    "Taklit ya da aykırı kullanımı öğrenen görevli en yakın mülki amire bildirir (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Bir birim için ilke tek mühürdür. Görevi gereği tek başına birim gibi çalışan kişiler bunun istisnasıdır; onların mühürleri 1’den başlayarak numaralanır."
+    },
+    {
+     "m": "9",
+     "p": "Mührün kendisi elde olsa bile beratı kaybolmuşsa kullanılamaz. Berat, mührün kimlik belgesi gibidir."
+    },
+    {
+     "m": "11",
+     "p": "Birimin unvanı değişince eski mühür kullanılmaya devam edilmez; iptal için beratıyla Darphaneye gider."
+    },
+    {
+     "m": "12",
+     "p": "Bir aylık süre silikleşen mührün yenisi alındığında işler. Süre aşılırsa idari soruşturma zorunludur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Mühür kullanacak birimi kim onaylar?",
+     "basliklar": [
+      "Yer",
+      "Onay"
+     ],
+     "satirlar": [
+      [
+       "TBMM",
+       "Genel Sekreter"
+      ],
+      [
+       "Bakanlık ve bağlı kuruluşları",
+       "Bakan ya da yetki verdiği makam"
+      ],
+      [
+       "Üniversite",
+       "Yükseköğretim Kurulu Başkanı"
+      ],
+      [
+       "Mahallî idare",
+       "Vali"
+      ],
+      [
+       "Mahkeme, icra dairesi, noter",
+       "Adalet Bakanı ya da yetki verdiği makam"
+      ],
+      [
+       "Kamu kurumu niteliğindeki meslek kuruluşu",
+       "Birlik Başkanı"
+      ]
+     ]
+    },
+    {
+     "ad": "Mühre ne olur?",
+     "basliklar": [
+      "Durum",
+      "Yapılacak iş"
+     ],
+     "satirlar": [
+      [
+       "Birim kaldırıldı ya da unvanı değişti",
+       "Beratıyla iptal için Darphaneye gönderilir"
+      ],
+      [
+       "Yazısı silikleşti",
+       "Yenisi istenir, eskisi iade edilir"
+      ],
+      [
+       "Kayboldu",
+       "3. maddedeki merci Darphaneye bildirir"
+      ],
+      [
+       "Görevli değişti",
+       "Beratıyla ve tutanakla devredilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "Bu Genel Müdürlükçe imal edilmemiş resmi mühürler kullanılmaz",
+     "anlam": "Yapım."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "Herhangi bir şekilde kayıp edilen beratlara ait mühürler kullanılamaz",
+     "anlam": "Berat."
+    },
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "Yeni mühür alınmasından itibaren 1 ay içinde eski mühürünü iade etmeyen sorumlular hakkında",
+     "anlam": "Süre."
+    },
+    {
+     "m": "15",
+     "f": "",
+     "alinti": "durumu en yakın mülki amire bildirmek zorundadırlar",
+     "anlam": "Bildirim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "resmimuhur-muhur-k1",
+     "deste": "makam",
+     "on": "Resmi mührü kim yapar?",
+     "arka": "Darphane ve Damga Matbaası Genel Müdürlüğü",
+     "m": "6"
+    },
+    {
+     "id": "resmimuhur-muhur-k2",
+     "deste": "kavram",
+     "on": "Mühürle birlikte verilen belge nedir?",
+     "arka": "Resmi mühür beratı",
+     "m": "7"
+    },
+    {
+     "id": "resmimuhur-muhur-k3",
+     "deste": "sure",
+     "on": "Eski mühür kaç ay içinde iade edilir?",
+     "arka": "Bir ay",
+     "m": "12"
+    },
+    {
+     "id": "resmimuhur-muhur-k4",
+     "deste": "makam",
+     "on": "Taklit mühür kime bildirilir?",
+     "arka": "En yakın mülki amire",
+     "m": "15"
+    },
+    {
+     "id": "resmimuhur-muhur-k5",
+     "deste": "makam",
+     "on": "Mahallî idarede onayı kim verir?",
+     "arka": "Vali",
+     "m": "3"
+    },
+    {
+     "id": "resmimuhur-muhur-k6",
+     "deste": "kavram",
+     "on": "Hangi kademeden başlayarak mühür yapılır?",
+     "arka": "Müdürlük",
+     "m": "4"
+    },
+    {
+     "id": "resmimuhur-muhur-k7",
+     "deste": "kavram",
+     "on": "Kabartmalı mühre ne denir?",
+     "arka": "Soğuk damga",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Resmi mührün yaşamı",
+    "adimlar": [
+     {
+      "ad": "Onay",
+      "ayrinti": "3. maddedeki makam birimi belirler."
+     },
+     {
+      "ad": "Yapım ve sicil",
+      "ayrinti": "Darphane yapar, numara ve berat verir."
+     },
+     {
+      "ad": "Teslim",
+      "ayrinti": "Form mühürlenip imzalanır, Darphaneye döner."
+     },
+     {
+      "ad": "Kullanım",
+      "ayrinti": "Beratıyla birlikte saklanır."
+     },
+     {
+      "ad": "İade",
+      "sure": "1 ay",
+      "ayrinti": "Yenisi gelince eskisi geri gönderilir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Berat mührün nüfus cüzdanıdır; cüzdan yoksa işlem yok."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Müdürlük ve üstü, 1 numaradan başla, 1 ayda iade."
+    }
+   ],
+   "tuzak": [
+    "Mühür elde olsa da beratı kayıpsa kullanılamaz.",
+    "Soğuk damga bu Yönetmeliğin dışında değildir."
+   ]
+  }
+ ]
+}

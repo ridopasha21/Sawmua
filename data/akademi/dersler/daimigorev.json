@@ -1,0 +1,563 @@
+{
+ "id": "daimigorev",
+ "ad": "Yurtdışında Daimî Görevlere Atanacak Personel Hakkında Yönetmelik",
+ "kisa": "Yurt Dışı Daimî Görev",
+ "belge": "21.5.359",
+ "aciklama": "Yurt dışında daimî göreve atanma şartları, süre, misyon şefi, raporlar ve disiplin.",
+ "konular": [
+  {
+   "id": "atama",
+   "ad": "Atanma şartları ve görev süresi",
+   "dk": 20,
+   "maddeler": [
+    "2",
+    "4",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "amac": "Yurt dışında daimî göreve kimin, hangi şartlarla ve ne kadar süre için atanabileceğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kimleri kapsar?",
+     "m": [
+      "2",
+      "4"
+     ],
+     "p": [
+      "Yönetmelik, merkezî yönetimdeki kamu idareleri ile sosyal güvenlik kurumlarından yurt dışında daimî göreve atanacakları kapsar. Ticaret müşavirleri ve ataşeler bunun bilinen örnekleridir.",
+      "Dışişleri Bakanlığı personeline, Milli İstihbarat Teşkilatı personeline ve dış temsilcilikleri koruyan görevlilere bu Yönetmelik uygulanmaz."
+     ]
+    },
+    {
+     "b": "Hangi şartlar aranır?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Kişi önce devlet memurluğunun genel şartlarını taşır. Ayrıca en az dört yıllık yükseköğrenim, mesleki bilgi, yabancı dil ve temsil yeteneği gerekir.",
+      "Kamuda en az üç yıl çalışmış olmak da şarttır. Açıktan atananlarda bu aranmaz. Disiplin yönünden sınır aylıktan kesmedir: bu ceza ve daha ağırı atamayı engeller."
+     ],
+     "ornek": "Beş yıllık bir memurun geçmişinde yalnız kınama cezası varsa bu ceza atanmasına engel yazılmamıştır. Aylıktan kesme cezası varsa şartı taşımaz."
+    },
+    {
+     "b": "Yabancı dil",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Gidilecek ülkenin resmî dili ya da İngilizce, Almanca, Fransızca dillerinden biri bilinmelidir. Yeterlik YDS’den en az yetmiş puanla ya da denk belgeyle gösterilir. Belge üç yıl geçerlidir.",
+      "İki durumda belge istenmez: o dilin resmî dil olduğu ülkede denkliği kabul edilmiş lisans ya da üstü eğitim yapmak ve resmî dili Türkçe ya da lehçesi olan ülkeye gitmek."
+     ],
+     "dikkat": "Belgenin üç yıllık geçerliliği dolmuşsa eski puan işe yaramaz."
+    },
+    {
+     "b": "Süre ve yeniden atanma",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Görev en çok üç yıl sürer. Hizmet gerektirirse bakan ya da üst yönetici onayıyla bir yıla kadar uzatılır. Bir kişi bu göreve en fazla iki kez atanır.",
+      "Dönen kişi yeniden gitmek için yurt içinde çalışmalıdır. Bu süre dışarıda geçen süre kadardır ve iki yıldan az olamaz. Böylece görev tek elde toplanmaz."
+     ],
+     "ornek": "Dışarıda üç yıl kalan memur, dönünce en az üç yıl içeride çalışır. Bir yıl kalıp dönen ise en az iki yıl çalışır."
+    },
+    {
+     "b": "Soruşturma varsa",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Hakkında ceza soruşturması ya da aylıktan kesme ve üstü cezayı gerektiren disiplin soruşturması açılan kişinin ataması, sonuç belli olana kadar ertelenir.",
+      "Görev sırasında böyle bir soruşturma açılırsa göreve süre beklenmeden son verilebilir. Şartları taşımadığı anlaşılan kişinin görevine ise son verilir."
+     ],
+     "dikkat": "“Verilebilir” ile “verilir” arasındaki fark önemlidir: ilki takdir, ikincisi zorunluluktur."
+    }
+   ],
+   "temel": [
+    "Göreve atanacak kişide eğitim, dil ve hizmet şartı aranır.",
+    "Olağan görev süresi en çok üç yıldır.",
+    "Bu göreve en fazla iki kez atanılır."
+   ],
+   "sinav": [
+    "En az dört yıllık yükseköğrenim gerekir (m.6).",
+    "Kamuda en az üç yıl hizmet aranır; açıktan atananlarda bu şart yoktur (m.6).",
+    "Aylıktan kesme ya da daha ağır ceza almamış olmak gerekir (m.6).",
+    "YDS’den en az yetmiş puan ya da denk belge istenir (m.7).",
+    "Dil belgesi üç yıl geçerlidir (m.7).",
+    "Süre en çok üç yıldır, bir yıla kadar uzatılabilir (m.8).",
+    "Yeniden atanmak için yurt içinde en az iki yıl ve dışarıdaki süre kadar çalışmak gerekir (m.8).",
+    "Ağır disiplin ya da ceza soruşturması atamayı erteler (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Soruşturma göreve başlamadan açılırsa atama ertelenir. Görevdeyken açılırsa göreve son verilebilir; bu bir zorunluluk değildir."
+    },
+    {
+     "m": "8",
+     "p": "Şartları taşımadığı sonradan anlaşılanın görevine süre beklenmeden son verilir. Burada takdir payı yoktur."
+    },
+    {
+     "m": "7",
+     "p": "Dil şartının istisnaları vardır: o dilin resmî olduğu ülkede denkliği kabul edilmiş lisans ya da üstü eğitim ve resmî dili Türkçe ya da lehçesi olan ülkeler."
+    },
+    {
+     "m": "6",
+     "p": "Uyarma ve kınama cezası 657 sayılı Kanuna tabi personelde atamaya engel sayılmamıştır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Atanma şartları",
+     "basliklar": [
+      "Şart",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "Eğitim",
+       "En az 4 yıllık yükseköğrenim"
+      ],
+      [
+       "Kamu hizmeti",
+       "En az 3 yıl"
+      ],
+      [
+       "Yabancı dil",
+       "YDS’den en az 70 ya da denk belge"
+      ],
+      [
+       "Disiplin",
+       "Aylıktan kesme ya da daha ağırı olmamalı"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Görev süresi",
+       "En çok 3 yıl"
+      ],
+      [
+       "Uzatma",
+       "1 yıla kadar"
+      ],
+      [
+       "Dil belgesinin geçerliliği",
+       "3 yıl"
+      ],
+      [
+       "Yeniden atanmadan önce yurt içi hizmet",
+       "En az 2 yıl ve dışarıdaki süre kadar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "Açıktan atananlar hariç olmak üzere, kamuda en az üç yıl hizmeti bulunmak",
+     "anlam": "Hizmet."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "YDS’den en az yetmiş puan alınması",
+     "anlam": "Dil."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "yurtdışında daimî görev süresi en çok üç yıldır",
+     "anlam": "Süre."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "Yurtdışı daimî görevlere en fazla iki kez atanılabilir",
+     "anlam": "Sayı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "daimigorev-atama-k1",
+     "deste": "sure",
+     "on": "Görev süresi en çok kaç yıldır?",
+     "arka": "Üç",
+     "m": "8"
+    },
+    {
+     "id": "daimigorev-atama-k2",
+     "deste": "sure",
+     "on": "Süre en çok ne kadar uzatılır?",
+     "arka": "Bir yıl",
+     "m": "8"
+    },
+    {
+     "id": "daimigorev-atama-k3",
+     "deste": "sayi",
+     "on": "Bu göreve en çok kaç kez atanılır?",
+     "arka": "İki",
+     "m": "8"
+    },
+    {
+     "id": "daimigorev-atama-k4",
+     "deste": "sayi",
+     "on": "YDS’den en az kaç puan gerekir?",
+     "arka": "Yetmiş",
+     "m": "7"
+    },
+    {
+     "id": "daimigorev-atama-k5",
+     "deste": "sure",
+     "on": "Dil belgesi kaç yıl geçerlidir?",
+     "arka": "Üç",
+     "m": "7"
+    },
+    {
+     "id": "daimigorev-atama-k6",
+     "deste": "makam",
+     "on": "Hizmet içi eğitimin kapsamını kim belirler?",
+     "arka": "Dışişleri Bakanlığı",
+     "m": "9"
+    },
+    {
+     "id": "daimigorev-atama-k7",
+     "deste": "sure",
+     "on": "Kamuda kaç yıl hizmet aranır?",
+     "arka": "En az üç",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Yeniden yurt dışına atanabilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Daha önce kaç kez atandı?",
+      "secenek": [
+       [
+        "Bir kez",
+        "b"
+       ],
+       [
+        "İki kez",
+        "h"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Yurt içinde en az iki yıl ve dışarıdaki süre kadar çalıştı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "e"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "h": {
+      "sonuc": "Atanamaz; sınır iki kezdir.",
+      "m": "8"
+     },
+     "e": {
+      "sonuc": "Diğer şartlar da varsa atanabilir.",
+      "m": "8"
+     },
+     "y": {
+      "sonuc": "Önce yurt içi hizmetini tamamlar.",
+      "m": "8"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 yıl hizmet, 3 yıl görev, 3 yıl dil belgesi; 1 yıl uzatma, 2 kez atama."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Dışarıda ne kadar kaldıysan içeride o kadar çalış."
+    }
+   ],
+   "tuzak": [
+    "Kınama cezası, 657’ye tabi personelin atanmasına engel olarak yazılmamıştır.",
+    "Yurt içi hizmet, dışarıdaki süre bir yıl bile olsa iki yıldan az olamaz."
+   ]
+  },
+  {
+   "id": "gorev",
+   "ad": "Misyon şefi, raporlar ve disiplin",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "amac": "Yurt dışındaki görevlinin kime bağlı çalıştığını, hangi raporları verdiğini ve disiplin amirinin kim olduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Misyon şefi",
+     "m": [
+      "4",
+      "10"
+     ],
+     "p": [
+      "Misyon şefi, büyükelçi ya da başkonsolos gibi temsilciliğin en üst yöneticisidir. Başka kurumlardan gelen görevlilerin de amiridir ve onların yurt içindeki amirinin yetkilerini kullanır.",
+      "Şef geçici olarak görevinden ayrılırsa yetkileri geçici maslahatgüzara geçer."
+     ],
+     "ornek": "Bir büyükelçilikteki ticaret müşaviri Ticaret Bakanlığının personelidir. Görev süresince amiri ise büyükelçidir."
+    },
+    {
+     "b": "Davranış kuralları",
+     "m": [
+      "11",
+      "12",
+      "13"
+     ],
+     "p": [
+      "Görevli dışarıda Devleti temsil eder. Sözleri kişisel görüş gibi algılanmayabilir. Bu yüzden görevi dışındaki açıklamalardan sakınır ve resmî temaslarını misyon şefinin bilgisiyle yürütür.",
+      "Resmî yazıda bulunduğu ülkenin dilini kullanır. Bu olanaklı değilse İngilizce, Almanca ya da Fransızca yazar. Yerel politikaya ve topluluklara karşı tarafsız kalır."
+     ]
+    },
+    {
+     "b": "Raporlar",
+     "m": [
+      "14",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Görevli bilgileri üç ayda bir raporla bildirir. Raporun bir nüshası kendi kurumuna, öbürü misyon şefi aracılığıyla Dışişleri Bakanlığına gider. Şef katılmadığı bulgu varsa görüşünü ekler.",
+      "Acil konular için ayrıca rapor yazılır. Görev bitince özet rapor en geç bir ay içinde kuruma verilir."
+     ],
+     "ornek": "Görevi 31 Ağustos’ta biten ataşe, özet raporunu eylül sonuna kadar verir."
+    },
+    {
+     "b": "Disiplin, izin ve devir",
+     "m": [
+      "17",
+      "18",
+      "19",
+      "20"
+     ],
+     "p": [
+      "657 sayılı Kanuna tabi görevlinin disiplin işleri genel disiplin kurallarına göre yürür. Müşavir ve ataşenin disiplin amiri misyon şefidir. Yardımcıların disiplin amiri bağlı oldukları müşavir ya da ataşe, üst disiplin amiri ise misyon şefidir.",
+      "İzinler bölgenin ve görevin durumuna göre misyon şefiyle birlikte planlanır, kurumun onayına sunulur. Görev değişiminde eski ve yeni görevli gerektiğinde en çok bir hafta birlikte çalışır."
+     ],
+     "dikkat": "Yardımcının bağlı olduğu müşavir ya da ataşe yoksa disiplin amiri doğrudan misyon şefidir."
+    }
+   ],
+   "temel": [
+    "Yurt dışında görevlilerin amiri misyon şefidir.",
+    "Görevli düzenli rapor verir.",
+    "Resmî temaslar misyon şefinin bilgisiyle yürür."
+   ],
+   "sinav": [
+    "Misyon şefi büyükelçi ya da konsolos gibi en üst yöneticidir (m.4).",
+    "Şef geçici olarak ayrılırsa yetkileri geçici maslahatgüzar kullanır (m.10).",
+    "Üç aylık rapor iki nüsha hazırlanır (m.14).",
+    "Bir nüsha kuruma, öbürü misyon şefi aracılığıyla Dışişleri Bakanlığına gider (m.14).",
+    "Görevi biten kişi en geç bir ay içinde özet rapor verir (m.16).",
+    "Müşavir ve ataşenin disiplin amiri misyon şefidir (m.18).",
+    "Eski ve yeni görevli gerektiğinde en çok bir hafta birlikte çalışır (m.20)."
+   ],
+   "analiz": [
+    {
+     "m": "14",
+     "p": "Misyon şefi raporu değiştirmez. Katılmadığı bulgular varsa kendi görüşünü rapora ekler."
+    },
+    {
+     "m": "18",
+     "p": "Müşavir yardımcısının disiplin amiri önce bağlı olduğu müşavirdir. Böyle biri yoksa amir misyon şefidir."
+    },
+    {
+     "m": "10",
+     "p": "Personelin yurt içindeki amirinin yetkilerini, görev boyunca misyon şefi kullanır."
+    },
+    {
+     "m": "12",
+     "p": "Resmî yazıda ülkenin resmî dili kullanılır. Bu olanaklı değilse İngilizce, Almanca ya da Fransızca yazılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Raporlar",
+     "basliklar": [
+      "Rapor",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "Üç aylık rapor",
+       "İki nüsha: kurum ve Dışişleri Bakanlığı"
+      ],
+      [
+       "Acil durum raporu",
+       "Misyon şefinin bilgisiyle kuruma"
+      ],
+      [
+       "Dönüş raporu",
+       "En geç bir ay içinde kuruma"
+      ]
+     ]
+    },
+    {
+     "ad": "Disiplin amirleri",
+     "basliklar": [
+      "Görevli",
+      "Disiplin amiri"
+     ],
+     "satirlar": [
+      [
+       "Müşavir, ataşe",
+       "Misyon şefi"
+      ],
+      [
+       "Müşavir yardımcısı, ataşe yardımcısı",
+       "Bağlı olduğu müşavir ya da ataşe"
+      ],
+      [
+       "Bağlı olduğu kişi bulunmayan yardımcı",
+       "Misyon şefi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "Misyon şefleri kendilerine bağlı olarak kurulan yurtdışı teşkilatındaki memur ve diğer görevlilerin amiridir",
+     "anlam": "Amir."
+    },
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "üç aylık raporlar halinde iki nüsha olarak hazırlar",
+     "anlam": "Rapor."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "özet bir rapor hazırlayarak en geç bir ay içerisinde kurumuna verir",
+     "anlam": "Dönüş."
+    },
+    {
+     "m": "20",
+     "f": "1",
+     "alinti": "gerektiğinde en fazla bir hafta süre zarfında birlikte çalışarak",
+     "anlam": "Devir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "daimigorev-gorev-k1",
+     "deste": "makam",
+     "on": "Yurt dışındaki görevlinin amiri kimdir?",
+     "arka": "Misyon şefi",
+     "m": "10"
+    },
+    {
+     "id": "daimigorev-gorev-k2",
+     "deste": "sayi",
+     "on": "Üç aylık rapor kaç nüshadır?",
+     "arka": "İki",
+     "m": "14"
+    },
+    {
+     "id": "daimigorev-gorev-k3",
+     "deste": "sure",
+     "on": "Dönüş raporu ne kadar sürede verilir?",
+     "arka": "En geç bir ay",
+     "m": "16"
+    },
+    {
+     "id": "daimigorev-gorev-k4",
+     "deste": "sure",
+     "on": "Devir için birlikte çalışma en çok ne kadardır?",
+     "arka": "Bir hafta",
+     "m": "20"
+    },
+    {
+     "id": "daimigorev-gorev-k5",
+     "deste": "makam",
+     "on": "Şef yokken yetkisini kim kullanır?",
+     "arka": "Geçici maslahatgüzar",
+     "m": "10"
+    },
+    {
+     "id": "daimigorev-gorev-k6",
+     "deste": "makam",
+     "on": "Ataşenin disiplin amiri kimdir?",
+     "arka": "Misyon şefi",
+     "m": "18"
+    },
+    {
+     "id": "daimigorev-gorev-k7",
+     "deste": "makam",
+     "on": "İzinler kimin onayına sunulur?",
+     "arka": "İlgili kurumun",
+     "m": "19"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Üç aylık raporun yolu",
+    "adimlar": [
+     {
+      "ad": "Hazırlık",
+      "sure": "3 ayda bir",
+      "ayrinti": "Görevli iki nüsha hazırlar."
+     },
+     {
+      "ad": "Kuruma",
+      "ayrinti": "Bir nüsha kendi kurumuna gider."
+     },
+     {
+      "ad": "Misyon şefi",
+      "ayrinti": "Aksi görüşü varsa rapora ekler."
+     },
+     {
+      "ad": "Dışişleri",
+      "ayrinti": "Öbür nüsha Dışişleri Bakanlığına gider."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 ayda rapor, 1 ayda dönüş özeti, 1 haftada devir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yurt dışında çatının başı misyon şefidir."
+    }
+   ],
+   "tuzak": [
+    "Misyon şefi yalnız Dışişleri personelinin değil, diğer kurum görevlilerinin de amiridir.",
+    "Üç aylık rapor yalnız kuruma verilmez."
+   ]
+  }
+ ]
+}
