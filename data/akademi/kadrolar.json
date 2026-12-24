@@ -252,10 +252,12 @@
        "ders": "gecicihrac"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
+       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)",
+       "ders": "tahsilat"
       },
       {
-       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
+       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)",
+       "ders": "hizlikargo"
       },
       {
        "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
@@ -266,7 +268,8 @@
        "ders": "nihai"
       },
       {
-       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
+       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)",
+       "ders": "karatasitlari"
       },
       {
        "ad": "Gümrük Genel Tebliği (Mahrece İade) (Seri No:2)"
@@ -275,14 +278,16 @@
        "ad": "Gümrük Genel Tebliği (Gümrük İşlemleri) (Seri No:16)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)",
+       "ders": "atakarnesi"
       },
       {
        "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
        "ders": "kontrolalti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
+       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)",
+       "ders": "btb"
       },
       {
        "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
@@ -409,10 +414,12 @@
        "ders": "gecicihrac"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
+       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)",
+       "ders": "tahsilat"
       },
       {
-       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
+       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)",
+       "ders": "hizlikargo"
       },
       {
        "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
@@ -423,7 +430,8 @@
        "ders": "nihai"
       },
       {
-       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
+       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)",
+       "ders": "karatasitlari"
       },
       {
        "ad": "Gümrük Genel Tebliği (Mahrece İade ) (Seri No:2)"
@@ -432,14 +440,16 @@
        "ad": "Gümrük Genel Tebliği (Gümrük İşlemleri) (Seri No:16)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)",
+       "ders": "atakarnesi"
       },
       {
        "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
        "ders": "kontrolalti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
+       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)",
+       "ders": "btb"
       },
       {
        "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
@@ -699,10 +709,12 @@
        "ders": "gecicihrac"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
+       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)",
+       "ders": "tahsilat"
       },
       {
-       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
+       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)",
+       "ders": "hizlikargo"
       },
       {
        "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
@@ -713,7 +725,8 @@
        "ders": "nihai"
       },
       {
-       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
+       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)",
+       "ders": "karatasitlari"
       },
       {
        "ad": "Gümrük Genel Tebliği (Mahrece İade) (Seri No:2)"
@@ -722,14 +735,16 @@
        "ad": "Gümrük Genel Tebliği (Gümrük İşlemleri) (Seri No:16)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)",
+       "ders": "atakarnesi"
       },
       {
        "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no:3)",
        "ders": "kontrolalti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
+       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)",
+       "ders": "btb"
       },
       {
        "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
@@ -943,10 +958,12 @@
        "ders": "gecicihrac"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
+       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)",
+       "ders": "tahsilat"
       },
       {
-       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
+       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)",
+       "ders": "hizlikargo"
       },
       {
        "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
@@ -960,17 +977,20 @@
        "ders": "nihai"
       },
       {
-       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
+       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)",
+       "ders": "karatasitlari"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)",
+       "ders": "atakarnesi"
       },
       {
        "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
        "ders": "kontrolalti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
+       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)",
+       "ders": "btb"
       },
       {
        "ad": "Gümrük Genel Tebliği (Gümrük İşlemleri) (Seri No:16)"
@@ -1216,10 +1236,12 @@
        "ders": "gecicihrac"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
+       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)",
+       "ders": "tahsilat"
       },
       {
-       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
+       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)",
+       "ders": "hizlikargo"
       },
       {
        "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
@@ -1233,17 +1255,20 @@
        "ders": "nihai"
       },
       {
-       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
+       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)",
+       "ders": "karatasitlari"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)",
+       "ders": "atakarnesi"
       },
       {
        "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
        "ders": "kontrolalti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
+       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)",
+       "ders": "btb"
       }
      ]
     },
@@ -3508,7 +3533,27 @@
        "ders": "kontrolalti"
       },
       {
-       "ad": "Öbür gümrük genel tebliğleri (transit, geçici ithalat, posta ve hızlı kargo)"
+       "ad": "Öbür gümrük genel tebliğleri (transit, TIR)"
+      },
+      {
+       "ad": "Posta ve Hızlı Kargo Tebliği",
+       "ders": "hizlikargo"
+      },
+      {
+       "ad": "Geçici İthalat Tebliği: ATA karnesi",
+       "ders": "atakarnesi"
+      },
+      {
+       "ad": "Bağlayıcı Tarife Bilgisi Tebliği",
+       "ders": "btb"
+      },
+      {
+       "ad": "Tahsilat İşlemleri Tebliği",
+       "ders": "tahsilat"
+      },
+      {
+       "ad": "Geçici İthal Edilen Kara Taşıtları Tebliği",
+       "ders": "karatasitlari"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanunu",
@@ -3648,7 +3693,27 @@
        "ders": "kontrolalti"
       },
       {
-       "ad": "Öbür gümrük genel tebliğleri (transit, geçici ithalat, posta ve hızlı kargo)"
+       "ad": "Öbür gümrük genel tebliğleri (transit, TIR)"
+      },
+      {
+       "ad": "Posta ve Hızlı Kargo Tebliği",
+       "ders": "hizlikargo"
+      },
+      {
+       "ad": "Geçici İthalat Tebliği: ATA karnesi",
+       "ders": "atakarnesi"
+      },
+      {
+       "ad": "Bağlayıcı Tarife Bilgisi Tebliği",
+       "ders": "btb"
+      },
+      {
+       "ad": "Tahsilat İşlemleri Tebliği",
+       "ders": "tahsilat"
+      },
+      {
+       "ad": "Geçici İthal Edilen Kara Taşıtları Tebliği",
+       "ders": "karatasitlari"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanunu",

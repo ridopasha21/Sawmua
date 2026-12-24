@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye beş yeni ders daha
+
+- Beş gümrük tebliğinin dersi eklendi: Posta ve Hızlı Kargo, ATA Karnesi (Geçici İthalat Seri No: 4), Bağlayıcı Tarife Bilgisi (Tarife Seri No: 14), Tahsilat İşlemleri (Seri No: 2), Geçici İthal Edilen Kara Taşıtları.
+- Toplam 15 konu ve 83 soru. Akademi’de artık 63 ders, 1347 soru var. Dersler 2025 ilanındaki kadrolara ve müşavirlik sınavlarına bağlandı.
+
 ## 24.12.2026: Akademi’ye altı yeni ders
 
 - Gümrük genel tebliğlerinden altı ders eklendi: Onaylanmış Kişi Statüsü, Yetkilendirilmiş Gümrük Müşavirliği, Varış Öncesi Gümrük İşlemleri, Nihai Kullanım, Hariçte İşleme ve Geçici İhracat, Gümrük Kontrolü Altında İşleme.

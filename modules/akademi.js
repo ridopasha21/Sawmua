@@ -2,7 +2,7 @@
 // Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
 export const ANAHTAR = 'sawmua-akademi-v1';
 export const HARF = 'ABCDE';
-export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic', 'muafiyet', 'kolay', 'konteyner', 'ithalat', 'khk640', '5326', 'disiplin', 'hastalik', 'ilan', 'sonkontrol', 'ihracatyon', 'musavirlik', 'varisoncesi', 'nihai', 'gecicihrac', 'kontrolalti', 'ygm', 'onaylanmis']);
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic', 'muafiyet', 'kolay', 'konteyner', 'ithalat', 'khk640', '5326', 'disiplin', 'hastalik', 'ilan', 'sonkontrol', 'ihracatyon', 'musavirlik', 'varisoncesi', 'nihai', 'gecicihrac', 'kontrolalti', 'ygm', 'onaylanmis', 'hizlikargo', 'atakarnesi', 'btb', 'tahsilat', 'karatasitlari']);
 export const BELGELER = Object.freeze({
   '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
   '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },
@@ -63,6 +63,11 @@ export const BELGELER = Object.freeze({
   '9.5.13587': { ad: 'Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri No: 3)', kisa: 'Kontrol Altında İşleme Tebliği', metin: 'mevzuat/metin/9.5.13587.json', site: true },
   '9.5.34846': { ad: 'Yetkilendirilmiş Gümrük Müşavirliği Tebliği', kisa: 'Yetkilendirilmiş Müşavirlik Tebliği', metin: 'mevzuat/metin/9.5.34846.json', site: true },
   '9.5.15732': { ad: 'Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No: 1)', kisa: 'Onaylanmış Kişi Tebliği', metin: 'mevzuat/metin/9.5.15732.json', site: true },
+  '9.5.39511': { ad: 'Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)', kisa: 'Hızlı Kargo Tebliği', metin: 'mevzuat/metin/9.5.39511.json', site: true },
+  '9.5.8891': { ad: 'Gümrük Genel Tebliği (Geçici İthalat) (Seri No: 4)', kisa: 'ATA Karnesi Tebliği', metin: 'mevzuat/metin/9.5.8891.json', site: true },
+  '9.5.21559': { ad: 'Gümrük Genel Tebliği (Tarife) (Seri No: 14)', kisa: 'BTB Tebliği', metin: 'mevzuat/metin/9.5.21559.json', site: true },
+  '9.5.19313': { ad: 'Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)', kisa: 'Tahsilat Tebliği', metin: 'mevzuat/metin/9.5.19313.json', site: true },
+  '9.5.14931': { ad: 'Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No: 1)', kisa: 'Kara Taşıtları Tebliği', metin: 'mevzuat/metin/9.5.14931.json', site: true },
 });
 export const resmiAdres = belge => { const [tur, tertip, no] = belge.split('.'); return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`; };
 export const dayanakAdi = d => `${BELGELER[d.belge].kisa} m.${d.madde}` + (d.fikra ? ` (${d.fikra})` : '');
