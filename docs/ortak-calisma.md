@@ -1122,3 +1122,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 24.12.2026 · Claude · Oyunlar menüde Akademi’nin altında
 
 - Ana sayfa kartlarında, `kemt/index.html` dahil 13 sayfanın `.nav-list` menüsünde ve Araştırma’nın üst menüsünde Oyunlar, Akademi’den hemen sonra gelir; sıra numaraları buna göre kaydı. KEMT’in hesabına, formuna ve çıktısına dokunulmadı.
+
+### 24.12.2026 · Claude · Yolcu açıklamalarında tıklanan atıflar
+
+- Yolcu metinlerinde atıf elle düğme yapılmaz: “GK m.235/3”, “GY m.178/2”, “Karar m.62–63”, “5607 m.11, 20”, “Genelge m.1”, “Ek-9 (B)” gibi yazılır, `atifParcala` (`modules/yolcu.js`) bağlar. Belgesi yazılmayan “m.178/3”, aynı metinde önce anılan belgeye bağlanır.
+- `tests/yolcu.test.js` her atfın resmî metnini ve fıkrasını arar. Metni olmayan madde anılırsa `scripts/mevzuat-metin.py` içindeki `EK` listesine eklenip `--ek` ile çalıştırılır.
+- `modules/madde-metni.js` ortak olduğundan bilgi notu Araştırma, KEMT ve Taşıt’ta da önce anılan fıkra veya bendi gösterir. `kemt/` dosyalarına, hesaba ve çıktıya dokunulmadı.

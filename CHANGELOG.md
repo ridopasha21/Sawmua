@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Yolcu açıklamaları yenilendi, madde numaraları tıklanır oldu
+
+- 235/3 Rehberi’ndeki 11 açıklama kutusu resmî metinle karşılaştırılıp yeniden yazıldı. Yeşil hat kutusu artık yolcunun “Gümrüğe tabi eşyam yoktur” demiş sayıldığını, 178. maddedeki şartı ve aykırılığın sonucunu da söylüyor.
+- Açıklamaların içindeki madde numarasına dokununca madde, sayfadan ayrılmadan hemen altında bilgi notu olarak açılır. Önce yalnız anılan fıkra veya bent görünür; “Maddenin tamamı” katlıdır. 5607 Rehberi, Terk ve Ambar, Bilgi Bankası, Örnek Olaylar ve işlem sonucu da böyledir.
+- Düzeltildi: Gümrük Yönetmeliği m.434’ün özeti (terkte yalnız beyannamenin iptali kuralı uygulanır); terk edilen eşyanın satışından artan paranın yolcuya ödenmediği eklendi (GK m.180/1); işlem sonucundaki “18 yaş altı 150 Avro” ifadesi “15 yaş altı” oldu.
+- Düzeltildi: açılan notun içindeki “Resmî kaynağı aç” bağlantısı çalışmıyordu (Araştırma, KEMT ve Taşıt dahil).
+
 ## 24.12.2026: Akademi’ye nakit, döner sermaye ve kaçak akaryakıt dersleri
 
 - Üç yeni ders: Nakit Kontrolleri Genelgesi (2024/1), Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği, Elkonulan Kaçak Akaryakıt Yönetmeliği. 6 konu, 34 soru; Akademi’de artık 78 ders, 1549 soru var.

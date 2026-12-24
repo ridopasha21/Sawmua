@@ -22,3 +22,9 @@
 .yolcu-rapor th,.yolcu-rapor td{border:1px solid #999;padding:3px 5px;text-align:left}
 .yolcu-rapor h2{font-size:12pt;margin:10px 0 4px}
 @media(max-width:520px){.vergi-tablo{font-size:.78rem}.vergi-tablo th,.vergi-tablo td{padding:5px 4px}}
+/* Açıklama metninin içindeki madde atfı: hap değil, altı noktalı bağlantı. */
+.ref.ref-metin{display:inline;min-height:0;padding:3px 1px;border:0;border-bottom:1px dotted var(--link);border-radius:0;font:inherit;font-weight:600}
+.ref.ref-metin[aria-expanded="true"]{padding:3px 5px;border-radius:5px}
+.atif-yan{white-space:nowrap}
+.yolcu-page .sss-madde[open]{padding-bottom:12px}
+.yolcu-page .sss-madde li{margin:4px 0}

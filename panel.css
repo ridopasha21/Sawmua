@@ -136,8 +136,8 @@ small{font-size:.8rem}
 .resmi-metin-govde p{margin:0 0 .55em}
 .resmi-metin-govde .atif-fikra{background:var(--warning-bg);color:var(--fg);outline:1px solid var(--warning);border-radius:4px;padding:2px 4px;margin-left:-4px}
 .resmi-metin-kaynak,.atif-alt{font-size:.78rem;color:var(--muted)}
-details.resmi-metin{margin-top:8px}
-details.resmi-metin>summary{cursor:pointer;color:var(--link);font-size:.86rem}
+details.resmi-metin,details.madde-tamami{margin-top:8px}
+details.resmi-metin>summary,details.madde-tamami>summary{cursor:pointer;color:var(--link);font-size:.86rem}
 .ek9-mini{width:100%;border-collapse:collapse;font-size:.84rem}.ek9-mini td{padding:3px 6px;border-bottom:1px solid var(--line)}.ek9-mini td:last-child{white-space:nowrap;text-align:right}
 .link-button{min-height:auto;padding:0;border:0;background:none;color:var(--link);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 

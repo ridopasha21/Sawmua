@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ek9Degerlendir, hediyelikHesap, ticariMahiyet, islemKarari, adliDegerlendirme, SENARYOLAR, ithalatVergileri, ikiKat, tekMaktuOrani,
-  maddeBul, ara, kaynakDenetimi, terkRehberi, yillikTutar } from '../modules/yolcu.js';
+  maddeBul, atifParcala, atifKaydi, ara, kaynakDenetimi, terkRehberi, yillikTutar } from '../modules/yolcu.js';
 import { OLAYLAR, TEST } from '../data/yolcu/olaylar.js';
 import { SORULAR, KATEGORILER } from '../data/yolcu/sss.js';
 import { DUZENLEMELER, KATMANLAR, TERK, CELISKILER } from '../data/yolcu/mevzuat.js';
@@ -237,4 +237,31 @@ test('Ek-9 aynı tür miktarları birlikte ve iki ondalık yazımıyla hesaplan�
   assert.equal(hesap('0.75', '0,75').fazla, 0.5);
   assert.equal(hesap('0.1', '0,2', '0.7').fazla, 0);
   assert.equal(hesap('0.75', '').durum, 'eksik');
+});
+
+test('açıklamalardaki atıflar: belge, aralık, liste ve belgesi yazılmayan devam atfı', () => {
+  const refs = (t, b) => atifParcala(t, b).filter(p => p.ref).map(p => p.ref);
+  assert.deepEqual(refs('kabul edilir (GY m.178/2), ceza (m.178/3).'), ['yonetmelik:m.178/2', 'yonetmelik:m.178/3']);
+  assert.deepEqual(refs('Karar m.62–63, Genelge m.4; 5607 m.11, 20'), ['karar:m.62', 'karar:m.63', 'genelge:m.4', 'k5607:m.11', 'k5607:m.20']);
+  assert.deepEqual(refs('GK 235/3 ile 235/1-a; GY m.175, 176, 177’dedir'), ['kanun:m.235/3', 'kanun:m.235/1-a', 'yonetmelik:m.175', 'yonetmelik:m.176', 'yonetmelik:m.177']);
+  assert.deepEqual(refs('32 sayılı Karar m.7/2-b’ye göre; Ek-9 (B) ve Ek-9'), ['k32:m.7/2-b', 'ek9:B', 'ek9']);
+  assert.deepEqual(refs('GY m.72/S; m.5; 5607 uygulanmaz; 2014/2 Genelge; Karar m.61: 430 Avro'), ['karar:m.61']);
+  assert.deepEqual(refs('ödeme (m.5/2)'), []); assert.deepEqual(refs('ödeme (m.5/2)', 'k5607'), ['k5607:m.5/2']);
+  assert.equal(atifParcala('a GK m.235/3, 5 b').map(p => p.metin).join(''), 'a GK m.235/3, 5 b');
+  assert.equal(atifKaydi('yonetmelik:m.178/2').madde.no, 'm.178'); assert.equal(atifKaydi('kanun:m.235/3').tam, true);
+});
+
+test('Yolcu sayfasındaki her açıklama atfının resmî metni ve anılan fıkrası var', async () => {
+  const { readFileSync } = await import('node:fs'); const { maddeMetni } = await import('../modules/madde-metni.js');
+  const metinler = []; const topla = x => { if (typeof x === 'string') metinler.push(x); else if (x && typeof x === 'object') Object.values(x).forEach(topla); };
+  [SORULAR, OLAYLAR, TERK, CELISKILER].forEach(topla);
+  for (const d of DUZENLEMELER) for (const m of d.maddeler) if (m.muayene) metinler.push([m.muayene, d.id]);
+  for (const y of ['../yolcu/app.js', '../modules/yolcu.js']) for (const m of readFileSync(new URL(y, import.meta.url), 'utf8').matchAll(/'((?:[^'\\\n]|\\.)*)'/g)) metinler.push(m[1]);
+  const eksik = [];
+  for (const t of metinler) for (const { ref } of Array.isArray(t) ? atifParcala(...t) : atifParcala(t)) {
+    if (!ref || ref.startsWith('ek9')) continue;
+    const r = await maddeMetni(ref);
+    if (!r || (r.fikra && r.fikralar.length > 1 && !r.fikralar.some(f => f.no === r.fikra)) || (/[/-][a-zçğıöşü]$/.test(ref) && !r.bent)) eksik.push(ref);
+  }
+  assert.deepEqual([...new Set(eksik)], []);
 });
