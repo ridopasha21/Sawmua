@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Oyunlar, Akademi’nin hemen altında
+
+- Ana sayfadaki kartlarda, bilgisayardaki sol menüde ve Araştırma sayfasının menüsünde Oyunlar en alttan alınıp Akademi’nin hemen altına kondu.
+
 ## 24.12.2026: Akademi’de öğretmen anlatımı (21 ders daha)
 
 - Anayasa, 3065, 4760, 474, 2976, 3218 ve 6245 sayılı kanunlar; 2009/15481 sayılı Karar; Tasfiye, Taşınır Mal, Gümrüksüz Satış, Taşra Teşkilatı, Adli Kolluk, CİMER, Disiplin, Elkonulan Eşya, Görevde Yükselme, Hastalık Raporu, İhracat ve İkramiye yönetmelikleri ile 1 sayılı Cumhurbaşkanlığı Kararnamesi derslerine 214 parçalık öğretmen anlatımı eklendi. Böylece 52 dersin 39’unda bu bölüm var.
