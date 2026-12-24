@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’de Gümrük Kanunu ve 657 soruları
+
+- Gümrük Kanunu dersine 27 özgün soru eklendi: serbest bölge, standart değişim, tasfiye, teminat, geri verme ve kaldırma, mesai dışı hizmet.
+- 657 sayılı Kanun dersine 20 özgün soru eklendi: memurluğa giriş, istisnai memurluk, yer değiştirme, yurt dışı görev, askerlik, ikinci görev.
+- Sorular bugüne kadar soru yazılmamış maddelerden hazırlandı. Akademi’de toplam 1112 soru var.
+
 ## 24.12.2026: Akademi’de diplomatik eşya, posta ve antrepo soruları
 
 - Gümrük Yönetmeliği dersine “Diplomatik eşya, geri gelen eşya ve posta” konusu eklendi: 15 soru ve 8 hatırlatma kartı.
