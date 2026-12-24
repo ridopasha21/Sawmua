@@ -175,3 +175,11 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `koopegitim` Kooperatifçilik Eğitimi | – | |
 | `koopegks` Kooperatif Elektronik Genel Kurul | – | |
 | `koopgenelkurul` Kooperatif Genel Kurulu ve Temsilci | – | |
+| `koopdenetim` Kooperatif Denetimi | – | |
+| `koopproje` Kooperatif Proje Desteği | – | |
+| `siginak` Sığınak Yönetmeliği | – | |
+| `afetmerkez` Afet Yönetim Merkezleri | – | |
+| `kbrn` KBRN Görev Yönetmeliği | – | |
+| `seferberlik` 2941 Seferberlik | – | |
+| `stratejikplan` Stratejik Plan ve Raporlar | – | |
+| `gizlilik` Gizlilik Dereceli Belgeler | – | |

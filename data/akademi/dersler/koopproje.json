@@ -1,0 +1,317 @@
+{
+ "id": "koopproje",
+ "ad": "Kooperatifçilik Proje Destek Yönetmeliği",
+ "kisa": "Kooperatif Proje Desteği",
+ "belge": "7.5.18659",
+ "aciklama": "Kooperatiflere verilen hibe: başvuru, komisyonlar, oranlar, sözleşme ve geri alma.",
+ "konular": [
+  {
+   "id": "hibe",
+   "ad": "Kooperatiflere hibe desteği",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "7",
+    "8",
+    "9",
+    "10",
+    "13",
+    "15",
+    "16",
+    "17",
+    "18",
+    "20",
+    "22",
+    "24",
+    "29",
+    "32"
+   ],
+   "amac": "Kooperatif projelerine verilen hibenin kim tarafından karara bağlandığını, neyi karşıladığını ve hangi hâlde geri alındığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Ne desteklenir?",
+     "m": [
+      "4",
+      "9",
+      "13"
+     ],
+     "p": [
+      "Hibe, kooperatife geri ödemesiz verilen paradır. Üretimi ve istihdamı artıracak projeler için makine ve ekipman gibi mal alımları desteklenir. Bu projede çalışacak nitelikli personel için de destek verilir.",
+      "Borç, faiz, vergi, arsa, bina, taşıt, hammadde ve danışmanlık giderleri karşılanmaz. Sözleşme imzalanmadan yapılan harcama da destek dışıdır."
+     ],
+     "ornek": "Kooperatif makineyi 1 Mart’ta almış, sözleşmeyi 10 Mart’ta imzalamışsa bu alım karşılanmaz.",
+     "dikkat": "2026 değişikliğiyle bazı destek konuları kaldırıldı. Eski notlardaki listeye güvenilmez."
+    },
+    {
+     "b": "Ne kadarı karşılanır?",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Mal alımında oran ilin gelişmişlik sırasına göre değişir. İlk üç sıradaki illerde en çok yüzde elli, dört, beş ve altıncı sıradaki illerde en çok yüzde yetmiş beştir.",
+      "Ortaklarının en az yüzde doksanı kadın olan kooperatifte ile bakılmaz, oran yüzde yetmiş beştir. Tutarların üst sınırı Bakan onayıyla yeniden belirlenebilir."
+     ],
+     "ornek": "Birinci sıradaki bir ilde hibeye esas proje tutarı 100.000 lira ise hibe en çok 50.000 liradır. Kadın kooperatifinde aynı proje için 75.000 liraya kadar çıkar."
+    },
+    {
+     "b": "Karar nasıl verilir?",
+     "m": [
+      "7",
+      "8",
+      "16",
+      "17",
+      "18"
+     ],
+     "p": [
+      "Başvuru, kooperatifin merkezinin bulunduğu İl Müdürlüğüne yapılır. İl Proje Komisyonu değerlendirir ve raporunu gönderir. Son sözü Merkez Proje Komisyonu söyler; kararı kesindir.",
+      "Eksik belge varsa dosya tamamlanmak üzere geri verilir. Reddedilen proje yeniden değerlendirilmez. Bütçe yetmediği için karara bağlanamayan proje bunun dışındadır."
+     ]
+    },
+    {
+     "b": "Sözleşme ve geri alma",
+     "m": [
+      "20",
+      "22",
+      "29",
+      "32"
+     ],
+     "p": [
+      "Sonuç duyurulduktan sonra yirmi gün içinde İl Müdürü ile sözleşme imzalanır. Zorunlu hâlde bir kez, otuz güne kadar ek süre verilebilir.",
+      "Kooperatif sözleşmeye uymazsa sözleşme feshedilir ve hibe on beş gün içinde geri istenir. Alınan mal dört yıl içinde devredilirse de hibenin tamamı geri alınır. Zamanında ödenmezse faiz, paranın hesaba geçtiği tarihten işler."
+     ],
+     "ornek": "Kooperatif destekle aldığı makineyi üçüncü yılda satarsa hibenin tamamını geri öder."
+    }
+   ],
+   "temel": [
+    "Hibe, geri ödemesi olmayan nakdi destektir.",
+    "Mal alımı ve bu projede çalışacak nitelikli personel desteklenir.",
+    "Son kararı Merkez Proje Komisyonu verir."
+   ],
+   "sinav": [
+    "Başvuru kooperatif merkezinin bulunduğu İl Müdürlüğüne yapılır (m.16).",
+    "İl Proje Komisyonu değerlendirir, Merkez Proje Komisyonu kesin karar verir (m.8, m.18).",
+    "Destek oranı ile göre %50 ya da %75’tir (m.10).",
+    "Ortaklarının en az %90’ı kadın olan kooperatifte oran her ilde %75’tir (m.10).",
+    "Sözleşme, sonucun duyurulmasından sonra yirmi gün içinde imzalanır (m.20).",
+    "Alınan mal dört yıl devredilemez (m.29).",
+    "Aynı konuda dört yıl içinde yeniden başvurulamaz (m.16).",
+    "Hesap kayıtları on yıl saklanır (m.24)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Kalan bölümü kooperatif kendi kaynağından öder. Nitelikli personel desteği en fazla iki kişi ve bir yıl içindir."
+    },
+    {
+     "m": "13",
+     "p": "Sözleşmeden önce yapılan gider karşılanmaz. Taşıt, arsa, bina, hammadde ve danışmanlık giderleri de destek dışıdır."
+    },
+    {
+     "m": "28",
+     "p": "Mücbir sebeple sona eren sözleşmede ödenmiş hibe geri alınmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "Birim",
+      "Görev"
+     ],
+     "satirlar": [
+      [
+       "İl Proje Yürütme Birimi",
+       "Bilgilendirir, uygulamayı inceler"
+      ],
+      [
+       "İl Proje Komisyonu",
+       "Başvuruyu puanlar ve değerlendirir"
+      ],
+      [
+       "Merkez Proje Komisyonu",
+       "Kesin kararı verir"
+      ],
+      [
+       "İl Müdürü",
+       "Sözleşmeyi imzalar"
+      ]
+     ]
+    },
+    {
+     "ad": "Mal alımında destek oranı",
+     "basliklar": [
+      "İl ya da kooperatif",
+      "En çok"
+     ],
+     "satirlar": [
+      [
+       "1, 2, 3. sıradaki iller",
+       "%50"
+      ],
+      [
+       "4, 5, 6. sıradaki iller",
+       "%75"
+      ],
+      [
+       "Ortaklarının en az %90’ı kadın olan",
+       "%75"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Sözleşmeyi imzalama",
+       "20 gün"
+      ],
+      [
+       "Feshin bildirilmesi",
+       "7 gün"
+      ],
+      [
+       "Hibenin geri ödenmesi",
+       "15 gün"
+      ],
+      [
+       "Malı devretme yasağı",
+       "4 yıl"
+      ],
+      [
+       "Kayıt saklama",
+       "10 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "bu projelerin desteklenmesi konusundaki nihai kararı verir",
+     "anlam": "Karar."
+    },
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "Merkez Proje Komisyonu tarafından verilen kararlar kesindir",
+     "anlam": "Kesin."
+    },
+    {
+     "m": "24",
+     "f": "2",
+     "alinti": "on yıl süreyle saklamakla yükümlüdür",
+     "anlam": "Kayıt."
+    },
+    {
+     "m": "22",
+     "f": "2",
+     "alinti": "feshin tebliğinden itibaren onbeş gün içinde",
+     "anlam": "Geri ödeme."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "koopproje-hibe-k1",
+     "deste": "makam",
+     "on": "Son kararı kim verir?",
+     "arka": "Merkez Proje Komisyonu",
+     "m": "8"
+    },
+    {
+     "id": "koopproje-hibe-k2",
+     "deste": "makam",
+     "on": "Başvuru nereye yapılır?",
+     "arka": "Kooperatif merkezinin bulunduğu İl Müdürlüğüne",
+     "m": "16"
+    },
+    {
+     "id": "koopproje-hibe-k3",
+     "deste": "oran",
+     "on": "Kadın kooperatifinde oran nedir?",
+     "arka": "Yüzde yetmiş beşe kadar",
+     "m": "10"
+    },
+    {
+     "id": "koopproje-hibe-k4",
+     "deste": "sure",
+     "on": "Sözleşme kaç gün içinde imzalanır?",
+     "arka": "Yirmi",
+     "m": "20"
+    },
+    {
+     "id": "koopproje-hibe-k5",
+     "deste": "sure",
+     "on": "Alınan mal kaç yıl devredilemez?",
+     "arka": "Dört",
+     "m": "29"
+    },
+    {
+     "id": "koopproje-hibe-k6",
+     "deste": "sure",
+     "on": "Fesihte hibe kaç günde geri ödenir?",
+     "arka": "On beş",
+     "m": "22"
+    },
+    {
+     "id": "koopproje-hibe-k7",
+     "deste": "sayi",
+     "on": "Personel desteği en çok kaç kişi içindir?",
+     "arka": "İki",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Hibenin yolu",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "ayrinti": "İl Müdürlüğüne verilir."
+     },
+     {
+      "ad": "İl değerlendirmesi",
+      "ayrinti": "İl Proje Komisyonu puanlar."
+     },
+     {
+      "ad": "Kesin karar",
+      "ayrinti": "Merkez Proje Komisyonu verir."
+     },
+     {
+      "ad": "Sözleşme",
+      "sure": "20 gün",
+      "ayrinti": "İl Müdürü ile imzalanır."
+     },
+     {
+      "ad": "Harcama ve kontrol",
+      "sure": "15 gün",
+      "ayrinti": "İl Müdürlüğü belgeleri inceler."
+     },
+     {
+      "ad": "Ödeme",
+      "ayrinti": "Uygun bulunan hibe ödenir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "20 günde imza, 15 günde iade, 4 yıl devir yasağı, 10 yıl kayıt."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İl önerir, merkez karar verir."
+    }
+   ],
+   "tuzak": [
+    "İl Proje Komisyonu son kararı vermez.",
+    "Sözleşmeden önce yapılan alım desteklenmez."
+   ]
+  }
+ ]
+}

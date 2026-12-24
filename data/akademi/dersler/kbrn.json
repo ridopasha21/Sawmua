@@ -1,0 +1,299 @@
+{
+ "id": "kbrn",
+ "ad": "Kimyasal, Biyolojik, Radyolojik, Nükleer Tehdit ve Tehlikelere Dair Görev Yönetmeliği",
+ "kisa": "KBRN Görev Yönetmeliği",
+ "belge": "21.5.3033",
+ "aciklama": "KBRN kavramları, Ticaret Bakanlığının ve öbür kurumların görevleri, eğitim ve denetim.",
+ "konular": [
+  {
+   "id": "kbrn",
+   "ad": "Kimyasal, biyolojik, radyolojik ve nükleer tehlikeler",
+   "dk": 20,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "12",
+    "15",
+    "17",
+    "19",
+    "22",
+    "24",
+    "26",
+    "27",
+    "29"
+   ],
+   "amac": "KBRN kısaltmasının anlamını, tehdit ile tehlike arasındaki farkı ve kurumların, özellikle Ticaret Bakanlığının görevlerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kavramlar",
+     "m": [
+      "2",
+      "4"
+     ],
+     "p": [
+      "KBRN; kimyasal, biyolojik, radyolojik ve nükleer sözcüklerinin baş harfleridir. Bu maddelerin yayılması insana ve çevreye büyük zarar verir.",
+      "Tehdit, maddenin silah olarak kasten kullanılmasıdır. Tehlike, sanayide ya da laboratuvarda kullanılan maddenin kazayla yayılmasıdır. Petrol kirlenmesi, bulaşıcı hastalık ve soba zehirlenmesi bu Yönetmeliğin dışındadır."
+     ],
+     "ornek": "Antrepodaki kimyasal madde varili devrilip sızarsa bu KBRN tehlikesidir. Aynı madde sabotajla yayılırsa KBRN tehdididir."
+    },
+    {
+     "b": "Ticaret Bakanlığının görevi",
+     "m": [
+      "15",
+      "26"
+     ],
+     "p": [
+      "Bağış, yardım ve eğitim amaçlı KBRN malzemesinin ülkeye girişi ve çıkışı bekletilmeden yapılır. Kurumların son kullanıcı olarak ithal ettiği araç ve gereç için de aynı kural geçerlidir.",
+      "Bakanlık, KBRN silahı ile yapımında kullanılan malzemenin kaçakçılığını önler ve gümrüklü yerlerde önlem alır. Hibe edilen malzemenin geçici ya da kesin ithali Gümrük Kanununa göre yapılır."
+     ],
+     "ornek": "Deprem ya da kimyasal kaza için gelen koruyucu giysiler, mevzuat uygulanarak ama bekletilmeden geçirilir.",
+     "dikkat": "Bekletmemek, gümrük işlemini hiç yapmamak demek değildir."
+    },
+    {
+     "b": "Öbür kurumlar",
+     "m": [
+      "5",
+      "12",
+      "17",
+      "19",
+      "22"
+     ],
+     "p": [
+      "Eşgüdüm AFAD Başkanlığınındır. Her kurum kendi görevinden ayrıca sorumludur. Sağlık Bakanlığı olay yerinde acil sağlık hizmetini sağlar.",
+      "Nükleer Düzenleme Kurumu ölçütleri belirler. Türkiye Enerji, Nükleer ve Maden Kurumu ölçüm ekibi gönderir. İl Afet ve Acil Durum Müdürlüğü ildeki müdahalenin eşgüdümünü sağlar."
+     ]
+    },
+    {
+     "b": "Hazırlık ve denetim",
+     "m": [
+      "24",
+      "25",
+      "27",
+      "29"
+     ],
+     "p": [
+      "Kurum, ihtiyacı olan malzemeyi kendisi alır ve bütçesine ödenek koyar. Temel ekipmanın teknik özelliklerini Başkanlık belirler.",
+      "Personel eğitimini Başkanlık ve yerel birimleri verir. Görevlerin yapılıp yapılmadığını kurumların kendi denetim birimleri, illerde vali ya da görevlendirdiği personel denetler."
+     ]
+    }
+   ],
+   "temel": [
+    "KBRN: kimyasal, biyolojik, radyolojik, nükleer.",
+    "Tehdit kasıtlı kullanım, tehlike kaza sonucu yayılmadır.",
+    "Eşgüdümü AFAD Başkanlığı sağlar; her kurum kendi görevinden ayrıca sorumludur."
+   ],
+   "sinav": [
+    "Petrol kirlenmesi, bulaşıcı hastalık ve soba zehirlenmesi kapsam dışıdır (m.2).",
+    "Ticaret Bakanlığı yardım amaçlı KBRN malzemesinin giriş ve çıkışını bekletmeden yaptırır (m.15).",
+    "KBRN malzemesi kaçakçılığını önleme görevi de Ticaret Bakanlığındadır (m.15).",
+    "Dekontaminasyon, zararlı maddenin etkisini giderme işlemidir (m.4).",
+    "Hibe malzemenin ithali Gümrük Kanununa göre yapılır (m.26).",
+    "İl müdürlüğü müdahale personeline yılda en az bir eğitim verir (m.22).",
+    "İllerde denetimi vali yapar ya da yaptırır (m.29)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Aynı madde iki durumda da yayılabilir. Ayrım niyettedir: terör ve sabotajda kullanılırsa tehdit, kazayla yayılırsa tehlikedir."
+    },
+    {
+     "m": "15",
+     "p": "Ticaret Bakanlığı ayrıca ithalatta bildirilen ürün ve ülkeler için risk değerlendirmesi yapar."
+    },
+    {
+     "m": "24",
+     "p": "Araç ve malzemeyi, ihtiyacı olan kurum kendisi sağlar ve bakımını yaptırır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tehdit ve tehlike",
+     "basliklar": [
+      "Kavram",
+      "Nasıl olur?",
+      "Örnek"
+     ],
+     "satirlar": [
+      [
+       "KBRN tehdidi",
+       "Kasten",
+       "Sabotajda zehirli gaz kullanılması"
+      ],
+      [
+       "KBRN tehlikesi",
+       "Kazayla",
+       "Fabrikada kimyasal madde sızması"
+      ]
+     ]
+    },
+    {
+     "ad": "Hangi kurum, hangi görev?",
+     "basliklar": [
+      "Kurum",
+      "Görev"
+     ],
+     "satirlar": [
+      [
+       "Ticaret Bakanlığı",
+       "Gümrük geçişi ve kaçakçılığı önleme"
+      ],
+      [
+       "Sağlık Bakanlığı",
+       "Olay yerinde acil sağlık hizmeti"
+      ],
+      [
+       "Milli Eğitim Bakanlığı",
+       "Korunma konularını derslere koyma"
+      ],
+      [
+       "Nükleer Düzenleme Kurumu",
+       "Radyolojik ve nükleer ölçütleri belirleme"
+      ],
+      [
+       "AFAD Başkanlığı",
+       "Eşgüdüm ve iş birliği"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "2",
+     "alinti": "Petrol kirlenmeleri, bulaşıcı hastalıklar, soba zehirlenmeleri",
+     "anlam": "Kapsam dışı."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "koordinasyon ve iş birliğini sağlamaktır",
+     "anlam": "Eşgüdüm."
+    },
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "ilgili mevzuat çerçevesinde bekletilmeden yapılmasını sağlamak",
+     "anlam": "Gümrük."
+    },
+    {
+     "m": "29",
+     "f": "1",
+     "alinti": "illerde ise vali veya görevlendireceği personel tarafından denetlenir",
+     "anlam": "Denetim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kbrn-kbrn-k1",
+     "deste": "kavram",
+     "on": "KBRN neyin kısaltmasıdır?",
+     "arka": "Kimyasal, biyolojik, radyolojik, nükleer",
+     "m": "4"
+    },
+    {
+     "id": "kbrn-kbrn-k2",
+     "deste": "kavram",
+     "on": "KBRN tehdidi nedir?",
+     "arka": "Maddenin kasten kullanılması",
+     "m": "4"
+    },
+    {
+     "id": "kbrn-kbrn-k3",
+     "deste": "kavram",
+     "on": "KBRN tehlikesi nedir?",
+     "arka": "Maddenin kazayla yayılması",
+     "m": "4"
+    },
+    {
+     "id": "kbrn-kbrn-k4",
+     "deste": "kavram",
+     "on": "Dekontaminasyon nedir?",
+     "arka": "Zararlı maddenin etkisini giderme",
+     "m": "4"
+    },
+    {
+     "id": "kbrn-kbrn-k5",
+     "deste": "makam",
+     "on": "KBRN kaçakçılığını gümrükte kim önler?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "15"
+    },
+    {
+     "id": "kbrn-kbrn-k6",
+     "deste": "sure",
+     "on": "Müdahale personeli ne sıklıkla eğitilir?",
+     "arka": "Yılda en az bir",
+     "m": "22"
+    },
+    {
+     "id": "kbrn-kbrn-k7",
+     "deste": "kavram",
+     "on": "Soba zehirlenmesi bu Yönetmelik kapsamında mı?",
+     "arka": "Hayır",
+     "m": "2"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu olay KBRN tehdidi mi, tehlikesi mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Petrol kirlenmesi, bulaşıcı hastalık ya da soba zehirlenmesi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Madde kasten mi yayıldı?",
+      "secenek": [
+       [
+        "Evet",
+        "t"
+       ],
+       [
+        "Hayır, kazayla",
+        "h"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "Bu Yönetmelik kapsamında değildir.",
+      "m": "2"
+     },
+     "t": {
+      "sonuc": "KBRN tehdididir.",
+      "m": "4"
+     },
+     "h": {
+      "sonuc": "KBRN tehlikesidir.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Tehdit eden biri vardır; tehlike kendiliğinden olur."
+    },
+    {
+     "tip": "kısaltma",
+     "metin": "K-B-R-N: Kimyasal, Biyolojik, Radyolojik, Nükleer."
+    }
+   ],
+   "tuzak": [
+    "Tehdit ve tehlike aynı anlamda değildir.",
+    "Bulaşıcı hastalık bu Yönetmeliğin konusu değildir."
+   ]
+  }
+ ]
+}

@@ -247,6 +247,14 @@ DERS = [
     (r'kooperatifçilik eğitimi', 'koopegitim'),
     (r'kooperatiflerde elektronik', 'koopegks'),
     (r'kooperatif ve üst kuruluşlarının genel kurul', 'koopgenelkurul'),
+    (r'kooperatif ve üst kuruluşlarının denetimine', 'koopdenetim'),
+    (r'kooperatifçilik proje destek', 'koopproje'),
+    (r'sığınak yönetmeliği', 'siginak'),
+    (r'afet ve acil durum yönetim merkezleri', 'afetmerkez'),
+    (r'kimyasal, biyolojik, radyolojik, nükleer tehdit', 'kbrn'),
+    (r'2941 sayılı', 'seferberlik'),
+    (r'kamu idarelerince hazırlanacak stratejik planlar', 'stratejikplan'),
+    (r'gizlilik dereceli belgelerde', 'gizlilik'),
 ]
 
 

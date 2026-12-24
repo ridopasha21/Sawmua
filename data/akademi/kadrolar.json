@@ -1446,7 +1446,8 @@
        "ad": "Esnaf ve Sanatkar Odaları Arasında veya Esnaf ve Sanatkar Odaları ile Türkiye Odalar ve Borsalar Birliği Bünyesindeki Odalar Arasında Üye Kayıt Zorunluluğu Bakımından Çıkacak Anlaşmazlıkları Çözümlemek Üzere Oluşturulan Mutabakat Komitelerinin Çalışma Usul ve Esaslarınına İlişkin Tebliğ"
       },
       {
-       "ad": "Kooperatifçilik Proje Destek Yönetmeliği"
+       "ad": "Kooperatifçilik Proje Destek Yönetmeliği",
+       "ders": "koopproje"
       },
       {
        "ad": "Kooperatifçilik Eğitimi Yönetmeliği",
@@ -1461,7 +1462,8 @@
        "ders": "koopgenelkurul"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik",
+       "ders": "koopdenetim"
       },
       {
        "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik",
@@ -1566,7 +1568,8 @@
        "ders": "esnaftarife"
       },
       {
-       "ad": "Kooperatifçilik Proje Destek Yönetmeliği"
+       "ad": "Kooperatifçilik Proje Destek Yönetmeliği",
+       "ders": "koopproje"
       },
       {
        "ad": "Kooperatifçilik Eğitimi Yönetmeliği",
@@ -1581,7 +1584,8 @@
        "ders": "koopgenelkurul"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik",
+       "ders": "koopdenetim"
       },
       {
        "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik",
@@ -2696,7 +2700,8 @@
        "ders": "6698"
       },
       {
-       "ad": "Gizlilik Dereceli Belgelerde Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Gizlilik Dereceli Belgelerde Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "gizlilik"
       },
       {
        "ad": "Ticaret Bakanlığı Elektronik Belge Yönetim Sistemi Uygulama Yönergesi"
@@ -3081,7 +3086,8 @@
        "ders": "onodeme"
       },
       {
-       "ad": "Kamu İdarelerince Hazırlanacak Stratejik Planlar Ve Performans Programları İle Faaliyet Raporlarına İlişkin Usul Ve Esaslar Hakkında Yönetmelik"
+       "ad": "Kamu İdarelerince Hazırlanacak Stratejik Planlar Ve Performans Programları İle Faaliyet Raporlarına İlişkin Usul Ve Esaslar Hakkında Yönetmelik",
+       "ders": "stratejikplan"
       },
       {
        "ad": "Taşınır Mal Yönetmeliği",
@@ -3597,7 +3603,8 @@
        "ad": "4 Sayılı Cumhurbaşkanlığı Kararnamesi (İlgili Bölümler)"
       },
       {
-       "ad": "2941 sayılı Seferberlik ve Savaş Hali Kanunu"
+       "ad": "2941 sayılı Seferberlik ve Savaş Hali Kanunu",
+       "ders": "seferberlik"
       },
       {
        "ad": "Seferberlik ve Savaş Hali Yönetmeliği"
@@ -3615,16 +3622,19 @@
        "ad": "Afet ve Acil Durum Müdahale Hizmetleri Yönetmeliği"
       },
       {
-       "ad": "Afet ve Acil Durum Yönetim Merkezleri Yönetmeliği"
+       "ad": "Afet ve Acil Durum Yönetim Merkezleri Yönetmeliği",
+       "ders": "afetmerkez"
       },
       {
-       "ad": "Sığınak Yönetmeliği"
+       "ad": "Sığınak Yönetmeliği",
+       "ders": "siginak"
       },
       {
        "ad": "Afet ve Acil Durum Yönetimi Başkanlığı Telsiz Kullanım ve İşletme Yönergesi"
       },
       {
-       "ad": "Kimyasal, Biyolojik, Radyolojik, Nükleer Tehdit ve Tehlikelere Dair Görev Yönetmeliği"
+       "ad": "Kimyasal, Biyolojik, Radyolojik, Nükleer Tehdit ve Tehlikelere Dair Görev Yönetmeliği",
+       "ders": "kbrn"
       },
       {
        "ad": "12.01.2024 tarihli Ticaret Bakanlığı Kimyasal, Biyolojik, Radyolojik ve Nükleer Tehdit ve Tehlikelere Dair Görev Yönergesi"
