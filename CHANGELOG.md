@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye tüketici, ticaret ve tasfiye dersleri; düzenli bilgi kontrolü
+
+- On üç yeni ders: Sözleşmeli Personel Esasları, 5957 (hal), 5300 (lisanslı depoculuk), Mesafeli Sözleşmeler, İş Yeri Dışında Kurulan Sözleşmeler, Fiyat Etiketi, Garanti Belgesi, Satış Sonrası Hizmetler, Tüketici Hakem Heyetleri, Tasfiye Genel Tebliğleri (kaçak eşya; elektronik ihale), Sınır Ticareti Tebliği (2016/11), İhracat Sayılan Satış ve Teslimler Tebliği (2005/2).
+- 16 konu, 99 soru. Akademi’de artık 116 ders, 1964 soru var.
+- Sitedeki bilgiler artık her çarşamba ve pazar kısım kısım yeniden okunup resmî metinle karşılaştırılır; sonuçlar `docs/bilgi-kontrolu.md` çizelgesine yazılır. Cevaplardaki sayıları dayandıkları maddeyle karşılaştıran `scripts/akademi-sayi.mjs` eklendi; ilk taramada yanlış sayı görülmedi.
+
 ## 24.12.2026: Akademi’ye altı memur yönetmeliği dersi
 
 - Altı yeni ders: Kamu Zararlarının Tahsili, Devlet Memurlarının Şikâyet ve Müracaatları, Yarım Zamanlı Çalışma, Yer Değiştirme (genel yönetmelik), Yurt Dışına Gönderilecek Memurlar, Kamu Görevlerine İlk Defa Atanacaklar İçin Sınavlar.

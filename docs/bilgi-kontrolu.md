@@ -1,0 +1,149 @@
+# Bilgi kontrolü çizelgesi
+
+Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunur (24.12.2026, proje sahibinin isteğiyle). Hiç kontrol edilmeyenden, sonra en eski kontrol edilenden başlanır; bulunan hata resmî metne göre düzeltilir, sonuç buraya yazılır.
+
+- Yalnız baştan sona okunan ders ya da bölüm “kontrol edildi” sayılır. Otomatik tarama kontrol yerine geçmez.
+- Emin olunamayan soru yayından çıkarılır, nedeni bulgu sütununa yazılır.
+- Otomatik taramalar: `node scripts/akademi-denetle.mjs` (alıntı, dayanak, biçim) ve `node scripts/akademi-sayi.mjs` (cevaptaki sayı dayanılan maddede geçiyor mu; hesap soruları dışında).
+
+## Otomatik tarama
+
+| Tarih | Sonuç |
+| --- | --- |
+| 24.12.2026 | Cevaptaki sayılar maddelerle karşılaştırıldı. Listeye düşenler tarih hesabı, toplama, sayma ve yazım farkıydı; yanlış sayı görülmedi. |
+
+## Sitenin öbür bölümleri
+
+| Bölüm | Son kontrol | Bulgu |
+| --- | --- | --- |
+| Yolcu Muayenesi (`data/yolcu/`) | – | |
+| Yabancı Plakalı Taşıtlar (`data/tasit/`) | – | |
+| Oyun soruları (`data/oyun-arena.js`, `data/oyun-mevzuat.js`, `data/mevzuat-soru/`) | – | |
+| Bavul Röntgeni açıklamaları (`data/xray/`) | – | |
+| Araştırma: gözetim, damping, izin, ürün güvenliği | – | |
+| Vergi Masası ve KEMT açıklama metinleri | – | |
+| GTİP Saptırması Avcısı (`modules/avci.js`) | – | |
+| Mevzuat bağları ve yürürlük durumu (`data/mevzuat/`) | – | |
+
+## Akademi dersleri
+
+Çizelgede olmayan yeni ders hiç kontrol edilmemiş sayılır.
+
+| Ders | Son kontrol | Bulgu |
+| --- | --- | --- |
+| `657` 657 | – | |
+| `4458` 4458 | – | |
+| `gy` Yönetmelik | – | |
+| `5607` 5607 | – | |
+| `anayasa` Anayasa | – | |
+| `2577` 2577 | – | |
+| `4982` 4982 | – | |
+| `3071` 3071 | – | |
+| `4483` 4483 | – | |
+| `5018` 5018 | – | |
+| `3628` 3628 | – | |
+| `5176` 5176 | – | |
+| `6698` 6698 | – | |
+| `7201` 7201 | – | |
+| `6245` 6245 | – | |
+| `6331` 6331 | – | |
+| `yazisma` Resmî Yazışma | – | |
+| `cimer` CİMER | – | |
+| `cbk1` 1 sayılı CBK | – | |
+| `tasra` Taşra Teşkilatı | – | |
+| `6183` 6183 | – | |
+| `ikramiye` İkramiye | – | |
+| `3218` 3218 | – | |
+| `tasinir` Taşınır | – | |
+| `onodeme` Ön ödeme | – | |
+| `4734` 4734 | – | |
+| `4735` 4735 | – | |
+| `474` 474 | – | |
+| `2976` 2976 | – | |
+| `uzlasma` Uzlaşma | – | |
+| `gyy` Görevde yükselme | – | |
+| `mutemet` Mutemetler | – | |
+| `adlikolluk` Adli kolluk | – | |
+| `elkoyma` Elkonulan eşya | – | |
+| `kapilar` Sınır kapıları | – | |
+| `3065` 3065 (KDV) | – | |
+| `4760` 4760 (ÖTV) | – | |
+| `gsm` Gümrüksüz satış | – | |
+| `tasfiye` Tasfiye | – | |
+| `sinirtic` Sınır ticareti | – | |
+| `muafiyet` Muafiyet Kararı | – | |
+| `kolay` Kolaylaştırma Yön. | – | |
+| `konteyner` Konteyner Yön. | – | |
+| `ithalat` İthalat Mevzuatı | – | |
+| `khk640` 640 sayılı KHK | – | |
+| `5326` 5326 | – | |
+| `disiplin` Disiplin Yön. | – | |
+| `hastalik` Hastalık Raporu Yön. | – | |
+| `ilan` Mahkûmiyet İlan Yön. | – | |
+| `sonkontrol` Sonradan Kontrol Yön. | – | |
+| `ihracatyon` İhracat Yön. | – | |
+| `musavirlik` Müşavirlik | – | |
+| `varisoncesi` Varış Öncesi Tebliği | – | |
+| `nihai` Nihai Kullanım Tebliği | – | |
+| `gecicihrac` Geçici İhracat Tebliği | – | |
+| `kontrolalti` Kontrol Altında İşleme Tebliği | – | |
+| `ygm` Yetkilendirilmiş Müşavirlik | – | |
+| `onaylanmis` Onaylanmış Kişi Tebliği | – | |
+| `hizlikargo` Hızlı Kargo | – | |
+| `atakarnesi` ATA Karnesi | – | |
+| `btb` BTB | – | |
+| `tahsilat` Tahsilat | – | |
+| `karatasitlari` Yabancı Taşıtlar | – | |
+| `transit` Transit | – | |
+| `tir` TIR Tebliği | – | |
+| `kambiyo` Kambiyo Mevzuatı | – | |
+| `5549` 5549 sayılı Kanun | – | |
+| `kabotaj` Kabotaj Kanunu | – | |
+| `haricisleme` Hariçte İşleme Tebliği | – | |
+| `dahildeisleme` Dahilde İşleme Tebliği | – | |
+| `6136` 6136 sayılı Kanun | – | |
+| `2313` 2313 sayılı Kanun | – | |
+| `2863` 2863 sayılı Kanun | – | |
+| `denizgozetim` Deniz Gözetim Tebliği | – | |
+| `gemigiris` Gemilere Giriş Yönetmeliği | – | |
+| `nakit` Nakit Genelgesi | – | |
+| `donersermaye` Döner Sermaye Yönetmeliği | – | |
+| `akaryakit` Kaçak Akaryakıt Yönetmeliği | – | |
+| `7223` 7223 | – | |
+| `ihracat` İhracat Mevzuatı | – | |
+| `5237` TCK | – | |
+| `5271` CMK | – | |
+| `8203` Arama Yönetmeliği | – | |
+| `8197` Yakalama Yönetmeliği | – | |
+| `38592` Yer Değiştirme Yönetmeliği | – | |
+| `7315` Güvenlik Soruşturması Kanunu | – | |
+| `tebligat-yon` Tebligat Yönetmeliği | – | |
+| `6563` Elektronik Ticaret Kanunu | – | |
+| `33899` Devlet Arşiv Yönetmeliği | – | |
+| `5429` Türkiye İstatistik Kanunu | – | |
+| `6585` Perakende Ticaret Kanunu | – | |
+| `6502` 6502 Tüketici | – | |
+| `1163` 1163 Kooperatifler | – | |
+| `5362` 5362 Esnaf | – | |
+| `cbk2` 2 sayılı CBK | – | |
+| `cbk3` 3 sayılı CBK | – | |
+| `harcama` Harcama Belgeleri | – | |
+| `zarar` Kamu Zararı | – | |
+| `sikayet` Şikâyet ve Müracaat | – | |
+| `yarimzaman` Yarım Zamanlı Çalışma | – | |
+| `yergenel` Yer Değiştirme (Genel) | – | |
+| `yurtdisi` Yurt Dışında Yetiştirme | – | |
+| `ilkatama` İlk Atama Sınavları | – | |
+| `sozlesmeli` Sözleşmeli Personel | – | |
+| `5957` Hal Kanunu | – | |
+| `5300` Lisanslı Depoculuk | – | |
+| `mesafeli` Mesafeli Sözleşmeler | – | |
+| `isyeridisi` İş Yeri Dışı Satış | – | |
+| `etiket` Fiyat Etiketi | – | |
+| `garanti` Garanti Belgesi | – | |
+| `satissonrasi` Satış Sonrası Hizmetler | – | |
+| `hakemheyeti` Tüketici Hakem Heyeti | – | |
+| `tasfiyekacak` Kaçak Eşya Tasfiyesi | – | |
+| `eihale` Elektronik İhale | – | |
+| `sinirteblig` Sınır Ticareti Tebliği | – | |
+| `ihracatsayilan` İhracat Sayılan Satış | – | |

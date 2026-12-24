@@ -208,6 +208,19 @@ DERS = [
     (r'devlet memurlarının yer değiştirme', 'yergenel'),
     (r'yetiştirilmek amacıyla yurt ?dışına', 'yurtdisi'),
     (r'kamu görevlerine i̇?lk defa', 'ilkatama'),
+    (r'sözleşmeli personel çalıştırılmasına', 'sozlesmeli'),
+    (r'5957 sayılı', '5957'),
+    (r'5300 sayılı', '5300'),
+    (r'mesafeli sözleşmeler', 'mesafeli'),
+    (r'iş ?yeri dışında kurulan', 'isyeridisi'),
+    (r'fiyat etiketi', 'etiket'),
+    (r'garanti belgesi', 'garanti'),
+    (r'satış sonrası hizmetler', 'satissonrasi'),
+    (r'tüketici hakem heyetleri', 'hakemheyeti'),
+    (r'tasfiye genel tebliği \(kaçak', 'tasfiyekacak'),
+    (r'tasfiye genel tebliği \(elektronik', 'eihale'),
+    (r'2016/11 sayılı sınır', 'sinirteblig'),
+    (r'ihracat sayılan satış', 'ihracatsayilan'),
 ]
 
 

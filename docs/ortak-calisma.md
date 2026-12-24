@@ -1128,3 +1128,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Yolcu metinlerinde atıf elle düğme yapılmaz: “GK m.235/3”, “GY m.178/2”, “Karar m.62–63”, “5607 m.11, 20”, “Genelge m.1”, “Ek-9 (B)” gibi yazılır, `atifParcala` (`modules/yolcu.js`) bağlar. Belgesi yazılmayan “m.178/3”, aynı metinde önce anılan belgeye bağlanır.
 - `tests/yolcu.test.js` her atfın resmî metnini ve fıkrasını arar. Metni olmayan madde anılırsa `scripts/mevzuat-metin.py` içindeki `EK` listesine eklenip `--ek` ile çalıştırılır.
 - `modules/madde-metni.js` ortak olduğundan bilgi notu Araştırma, KEMT ve Taşıt’ta da önce anılan fıkra veya bendi gösterir. `kemt/` dosyalarına, hesaba ve çıktıya dokunulmadı.
+
+### 24.12.2026 · Claude · Düzenli bilgi kontrolü
+
+- Proje sahibi, çok kaynak derlendiği için hata olabileceğini ve düzenli kontrol istediğini belirtti. Her çarşamba ve pazar 20.17’de zamanlanmış görev çalışır: 10 Akademi dersi ile sitenin öbür bölümlerinden biri güncel resmî metinle baştan sona karşılaştırılır.
+- Çizelge `docs/bilgi-kontrolu.md`. Yalnız okunan ders “kontrol edildi” yazılır; yeni ders eklenince çizelgeye satırı da eklenir.
+- Vergi hesabı dosyalarında bulunan hata bu görevde değiştirilmez, kayıt açılıp proje sahibine sorulur.

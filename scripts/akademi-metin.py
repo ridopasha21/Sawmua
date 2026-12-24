@@ -65,6 +65,16 @@ BELGELER = {
     '21.5.10108': ('Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik', 8),
     '3.5.77756': ('Yetiştirilmek Amacıyla Yurt Dışına Gönderilecek Devlet Memurları Hakkında Yönetmelik', 15),
     '21.5.20023975': ('Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik', 15),
+    '21.5.715754': ('Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar', 10),
+    '1.5.5957': ('Sebze ve Meyveler ile Yeterli Arz ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun', 10),
+    '1.5.5300': ('Tarım Ürünleri Lisanslı Depoculuk Kanunu', 20),
+    '7.5.20237': ('Mesafeli Sözleşmeler Yönetmeliği', 15),
+    '7.5.20444': ('İş Yeri Dışında Kurulan Sözleşmeler Yönetmeliği', 15),
+    '7.5.19819': ('Fiyat Etiketi Yönetmeliği', 8),
+    '7.5.19782': ('Garanti Belgesi Yönetmeliği', 10),
+    '7.5.19783': ('Satış Sonrası Hizmetler Yönetmeliği', 10),
+    '7.5.39730': ('Tüketici Hakem Heyetleri Yönetmeliği', 20),
+    '9.5.19624': ('Tasfiye Genel Tebliği (Elektronik İhale Seri No: 1)', 8),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
 # Cumhurbaşkanı kararlarının metni sitede yalnız PDF’tedir (pdftotext gerekir).

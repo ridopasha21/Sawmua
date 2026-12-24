@@ -1,0 +1,302 @@
+{
+ "id": "sinirteblig",
+ "ad": "Sınır Ticaretinin Uygulanmasına İlişkin Tebliğ (İhracat: 2016/11)",
+ "kisa": "Sınır Ticareti Tebliği",
+ "belge": "9.5.23108",
+ "aciklama": "Sınır Ticareti Belgesi, İthalat Uygunluk Belgesi, limitler, yasak ürünler ve gümrükte aranan evrak.",
+ "konular": [
+  {
+   "id": "sinir",
+   "ad": "Sınır ticaretinin belgeleri ve gümrük işlemi",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "16"
+   ],
+   "amac": "Sınır ticaretinde hangi belgeyi kimin verdiğini, limitleri ve gümrükte aranan evrakı öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kim ne yapar?",
+     "m": [
+      "4",
+      "5",
+      "6",
+      "13"
+     ],
+     "p": [
+      "Sınır Ticareti Bürosu, Ticaret İl Müdürlüğünde kurulur; yazışmayı ve istatistiği yürütür. Sekretarya ise ticaret odasındadır, başvuruları alır.",
+      "İşin bütününden vali sorumludur. Sekretaryayı da Valilik denetler."
+     ]
+    },
+    {
+     "b": "Sınır Ticareti Belgesi",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Başvuru Sekretaryaya yapılır. Sekretarya beş iş günü içinde İl Değerlendirme Komisyonuna iletir, komisyon on iş günü içinde değerlendirir.",
+      "Uygun görülene belgeyi Valilik düzenler."
+     ],
+     "ornek": "Sınır ilinde market işleten tacir belge alabilir. Aynı ildeki kuaför hizmet sektöründe olduğu için alamaz."
+    },
+    {
+     "b": "İthalat Uygunluk Belgesi",
+     "m": [
+      "8",
+      "10"
+     ],
+     "p": [
+      "Her ürün için ayrı belge gerekir ve bunu oda düzenler. Üç nüshadan biri gümrük idaresine gider.",
+      "Değerlendirmede vergi ve prim borcu, ciro, daha önceki ithalat ve ürünün komşu ülkede üretilip üretilmediği gibi ölçüler kullanılır."
+     ],
+     "ornek": "İlin tarım limiti 2.000.000 dolar ise bir tarım ürünü için verilen belgelerin toplamı 100.000 doları aşamaz.",
+     "dikkat": "Esnafın kendi iş koluna girmeyen ürün için istemi değerlendirilmez."
+    },
+    {
+     "b": "Limitler ve yasak ürünler",
+     "m": [
+      "9",
+      "11"
+     ],
+     "p": [
+      "Değer limitleri illerin nüfusuna göre belirlenir ve her yıl aralık sonuna kadar valiliklere bildirilir. Valilik beş iş günü içinde duyurur.",
+      "Çay, şeker, fındık ve antepfıstığı ile veteriner ilaçları bu yolla ithal edilemez."
+     ]
+    },
+    {
+     "b": "Gümrükte aranan belgeler",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "İthalatta ve ihracatta gümrük beyannamesi verilir. İthalatta İthalat Uygunluk Belgesi ile komşu ülkenin verdiği menşe şahadetnamesi aranır.",
+      "İhracatta Sınır Ticareti Belgesi, fatura ve ihracatçı birliğince onaylı beyanname ibraz edilir."
+     ],
+     "dikkat": "Büyükelçilik ya da konsolosluk tasdiki sanayi ürünlerinde aranır."
+    },
+    {
+     "b": "İthal edilen malın satışı",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Mal yalnız yetkili sınır illerinde yerleşik esnaf ve tacire satılabilir. Faturaya İthalat Uygunluk Belgesinin tarih ve sayısı yazılır.",
+      "Fatura ve nakliye belgelerinin örneği en az üç yıl saklanır."
+     ]
+    }
+   ],
+   "temel": [
+    "Sınır ticareti yalnız yetkili sınır illerindeki esnaf ve tacirin yararlandığı bir kolaylıktır.",
+    "İki belge vardır: Sınır Ticareti Belgesi ve İthalat Uygunluk Belgesi.",
+    "Sistemin yürümesinden vali sorumludur."
+   ],
+   "sinav": [
+    "Başvurular Sekretaryaya, yani ticaret odasındaki büroya yapılır (m.7, 8).",
+    "Sekretarya beş, komisyon on iş günü içinde işlem yapar (m.7, 8).",
+    "Sınır Ticareti Belgesini Valilik düzenler (m.7).",
+    "İthalat Uygunluk Belgesini ticaret odası düzenler (m.8).",
+    "Bir ürüne sektör limitinin yüzde beşinden fazlası verilemez (m.8).",
+    "Belge üç nüshadır (m.8).",
+    "Çay, şeker, fındık ve antepfıstığı ithal edilemez (m.11).",
+    "Satış belgeleri en az üç yıl saklanır (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Belge ticaretle uğraşanlar içindir. Berber ya da nakliyeci gibi hizmet sektöründeki esnafa verilmez."
+    },
+    {
+     "m": "8",
+     "p": "Yüzde beş sınırı esnaf başına değil, ürün başınadır. Aynı ürün için verilen bütün belgeler birlikte hesaplanır."
+    },
+    {
+     "m": "12",
+     "p": "Menşe şahadetnamesi her üründe aranır; büyükelçilik ya da konsolosluk tasdiki yalnız sanayi ürününde istenir."
+    },
+    {
+     "m": "12",
+     "p": "İthal edilen mal ülkenin her yerine satılamaz; alıcı da yetkili sınır ilinde yerleşik esnaf ya da tacir olmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki belge",
+     "basliklar": [
+      "Konu",
+      "Sınır Ticareti Belgesi",
+      "İthalat Uygunluk Belgesi"
+     ],
+     "satirlar": [
+      [
+       "Düzenleyen",
+       "Valilik",
+       "Ticaret (ve sanayi) odası"
+      ],
+      [
+       "Kaç tane?",
+       "Kişiye bir belge",
+       "Her ürün için ayrı"
+      ],
+      [
+       "Gümrükte",
+       "İhracatta ibraz edilir",
+       "İthalatta aranır"
+      ]
+     ]
+    },
+    {
+     "ad": "Üç nüsha",
+     "basliklar": [
+      "Nüsha",
+      "Nerede kalır?"
+     ],
+     "satirlar": [
+      [
+       "Birinci",
+       "Sekretaryada"
+      ],
+      [
+       "İkinci",
+       "Gümrük idaresinde"
+      ],
+      [
+       "Üçüncü",
+       "Esnaf ya da tacirde"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "Valilikçe Sınır Ticareti Belgesi düzenlenir",
+     "anlam": "Belgeyi veren."
+    },
+    {
+     "m": "7",
+     "f": "4",
+     "alinti": "Hizmet sektöründe faaliyet gösteren esnaf veya tacir adına Sınır Ticareti Belgesi düzenlenmez",
+     "anlam": "Hizmet esnafı."
+    },
+    {
+     "m": "12",
+     "f": "6",
+     "alinti": "sadece yetkili sınır illerinde yerleşik esnaf ve/veya tacire satılabilir",
+     "anlam": "Satış sınırı."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "ilgili Valiler sorumludur",
+     "anlam": "Sorumlu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sinirteblig-sinir-k1",
+     "deste": "sure",
+     "on": "Sekretarya başvuruyu ne zaman iletir?",
+     "arka": "En geç beş iş günü",
+     "m": "7"
+    },
+    {
+     "id": "sinirteblig-sinir-k2",
+     "deste": "sure",
+     "on": "Komisyon ne zaman karar verir?",
+     "arka": "En geç on iş günü",
+     "m": "7"
+    },
+    {
+     "id": "sinirteblig-sinir-k3",
+     "deste": "oran",
+     "on": "Bir ürün için en yüksek pay?",
+     "arka": "Sektör limitinin yüzde beşi",
+     "m": "8"
+    },
+    {
+     "id": "sinirteblig-sinir-k4",
+     "deste": "sure",
+     "on": "Satış belgeleri ne kadar saklanır?",
+     "arka": "En az üç yıl",
+     "m": "12"
+    },
+    {
+     "id": "sinirteblig-sinir-k5",
+     "deste": "makam",
+     "on": "Sınır ticaretinden kim sorumludur?",
+     "arka": "Vali",
+     "m": "13"
+    },
+    {
+     "id": "sinirteblig-sinir-k6",
+     "deste": "sure",
+     "on": "Limitler valiliklere ne zaman bildirilir?",
+     "arka": "Her yıl aralık sonuna kadar",
+     "m": "9"
+    },
+    {
+     "id": "sinirteblig-sinir-k7",
+     "deste": "kavram",
+     "on": "Gümrükte hangi beyanname verilir?",
+     "arka": "Gümrük beyannamesi",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İthalat Uygunluk Belgesinin yolu",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "",
+      "ayrinti": "Sekretaryaya yapılır (m.8)."
+     },
+     {
+      "ad": "Komisyona iletme",
+      "sure": "5 iş günü",
+      "ayrinti": "Sekretarya gönderir (m.8)."
+     },
+     {
+      "ad": "Karar",
+      "sure": "10 iş günü",
+      "ayrinti": "İl Değerlendirme Komisyonu değerlendirir (m.8)."
+     },
+     {
+      "ad": "Belge",
+      "sure": "",
+      "ayrinti": "Oda her ürün için ayrı belge düzenler (m.8)."
+     },
+     {
+      "ad": "Gümrük",
+      "sure": "",
+      "ayrinti": "Belgenin tarih ve sayısı beyannamede aranır (m.12)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 ilet, 10 karar, yüzde 5 pay, 3 nüsha, 3 yıl."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Valinin belgesi kişiye, odanın belgesi ürüne."
+    }
+   ],
+   "tuzak": [
+    "İthalat Uygunluk Belgesini Valilik değil, ticaret odası düzenler.",
+    "Kullanılmayan limit gelecek yıla kalmaz; aynı takvim yılında yeniden dağıtılabilir."
+   ]
+  }
+ ]
+}
