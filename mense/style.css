@@ -1,0 +1,24 @@
+/* Menşe: Taşıt modülünün bileşenlerini (tasit/style.css) kullanır; burada yalnız ekler var. */
+.mense-page .ref.ref-metin{display:inline;min-height:0;padding:3px 1px;border:0;border-bottom:1px dotted var(--link);border-radius:0;font:inherit;font-weight:600}
+.mense-page .ref.ref-metin[aria-expanded="true"]{padding:3px 5px;border-radius:5px}
+.atif-yan{white-space:nowrap}
+.mense-page .sss-madde[open]{padding-bottom:12px}
+.mense-page .sss-madde li,.mense-page .panel li{margin:4px 0}
+.mense-page .belge>summary .durum{margin-left:8px;color:var(--muted);vertical-align:1px}
+.kutular dt{white-space:nowrap}
+.belge-satir+.belge-satir{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.mense-tablo{overflow-x:auto;max-width:100%;margin:10px 0}
+.mense-tablo table{width:100%;border-collapse:collapse;font-size:.88rem}
+.mense-tablo th,.mense-tablo td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.mense-tablo thead th{color:var(--muted);font-weight:650}
+.anl-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;align-items:start}
+.anl{padding:0 14px}.anl[open]{padding-bottom:10px}.anl>summary{cursor:pointer;padding:12px 0}.anl>summary span{display:block;color:var(--muted);font-size:.85rem;padding-left:16px}.anl-not{font-size:.86rem;background:var(--sub);border-radius:8px;padding:7px 10px}
+.harf{display:inline-block;min-width:24px;text-align:center;border-radius:5px;padding:1px 4px;font-weight:700;border:1px solid var(--line)}
+.h-C{color:var(--s-istisna);border-color:currentColor;border-style:dashed}.h-R,.h-T{color:var(--s-uygun);border-color:currentColor}.h-B{color:var(--aciklayici);border-color:currentColor}.h-yok{color:var(--muted);border-color:transparent}
+.matris-aciklama{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem}
+.matris table{width:auto}.matris th,.matris td{padding:4px 5px;text-align:center}
+.matris tbody th{text-align:left;position:sticky;left:0;background:var(--panel);min-width:132px;max-width:170px;z-index:1}
+.matris abbr{text-decoration:none}.matris .kendi{background:var(--sub)}.matris .tr-satir td,.matris .tr-satir th{background:var(--sub)}
+.cift{list-style:none;padding:0!important}.cift .kopuk b{color:var(--s-hayir)}
+@media(max-width:520px){.mense-tablo:not(.matris) table,.mense-tablo:not(.matris) tbody,.mense-tablo:not(.matris) tr,.mense-tablo:not(.matris) th,.mense-tablo:not(.matris) td{display:block;border:0}
+.mense-tablo:not(.matris) thead{display:none}.mense-tablo:not(.matris) tr{border-bottom:1px solid var(--line);padding:8px 0}.mense-tablo:not(.matris) td,.mense-tablo:not(.matris) tbody th{padding:2px 0}.mense-page .kunye{grid-template-columns:minmax(0,1fr)}.mense-page .kunye dd{margin-bottom:5px}}
