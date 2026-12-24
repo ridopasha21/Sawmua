@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’de diplomatik eşya, posta ve antrepo soruları
+
+- Gümrük Yönetmeliği dersine “Diplomatik eşya, geri gelen eşya ve posta” konusu eklendi: 15 soru ve 8 hatırlatma kartı.
+- Antrepo konusuna 8, gümrük müşavirliği dersine 6 özgün soru eklendi.
+- Akademi’de toplam 1065 soru var.
+
 ## 24.12.2026: Akademi’de transit, işleme ve geçici ithalat soruları
 
 - Gümrük Yönetmeliği dersine “İşleme, geçici ithalat ve ihracat” konusu eklendi: dahilde ve hariçte işleme, gümrük kontrolü altında işleme, geçici ithalat süreleri, ATA karnesi ve fiilî ihracat. Konunun 17 sorusu ve 8 hatırlatma kartı var.
