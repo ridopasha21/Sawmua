@@ -53,28 +53,37 @@ BELGELER = {
     '7.5.33899': ('Devlet Arşiv Hizmetleri Hakkında Yönetmelik', 30),
     '1.5.5429': ('Türkiye İstatistik Kanunu', 40),
     '1.5.6585': ('Perakende Ticaretin Düzenlenmesi Hakkında Kanun', 15),
+    '1.5.6502': ('Tüketicinin Korunması Hakkında Kanun', 70),
+    '1.5.1163': ('Kooperatifler Kanunu', 70),
+    '1.5.5362': ('Esnaf ve Sanatkârlar Meslek Kuruluşları Kanunu', 50),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
 # Cumhurbaşkanı kararlarının metni sitede yalnız PDF’tedir (pdftotext gerekir).
 PDF = {'20.5.4874'}
 # Yalnız sınav ilanında anılan bölümü alınan uzun metinler: ilk ve son madde.
 ARALIK = {'19.5.1': (441, 469)}
+# Sınav konusu ek maddelerinde olan kanunlar: ek maddeler de alınır (ör. Kooperatifler Kanunu’nun ceza hükümleri).
+EKLI = {'1.5.1163'}
 BASLIK = re.compile(r'^[^.;]{3,140}:$')
 AYRIM = re.compile(r'^(?:[A-ZÇĞİÖŞÜ]+ )?(?:KISIM|BÖLÜM|KİTAP)\b')
 # Anayasa'daki gibi numaralı üst başlık: “3. Üyelikle bağdaşmayan işler”
 UST = re.compile(r'^(?:[IVX]+|[A-ZÇĞİÖŞÜ]|\d+)\. .{3,140}[^.;:,]$')
 
 
-def kur(html, aralik=None):
-    """[{n, b, t}] döndürür; yalnız asıl maddeler (ek ve geçici maddeler alınmaz)."""
+def kur(html, aralik=None, ekli=False):
+    """[{n, b, t}] döndürür; yalnız asıl maddeler (geçici maddeler alınmaz, ek maddeler `ekli` ise alınır)."""
     ham = maddeler(paragraflar(html))
     if aralik:
         no = lambda x: int(re.match(r'\d+', x['n'] or '0')[0]) if re.match(r'\d', x['n'] or '') else 0  # noqa: E731
         bas = next((i for i, x in enumerate(ham) if no(x) == aralik[0]), len(ham))
         ham = [x for x in ham[bas:] if aralik[0] <= no(x) <= aralik[1]]
-    cikti, baslik = [], ''
+    cikti, baslik, ek_basladi = [], '', False
     for x in ham:
         if cikti and re.match(r'(?:Ek|Geçici) ', x['n'] or ''):
+            if not ekli:
+                break
+            ek_basladi = True
+        elif ek_basladi:
             break
         satir = [s for s in x['t'].split('\n') if s.strip()]
         yeni = ''
@@ -88,7 +97,7 @@ def kur(html, aralik=None):
             if i and AYRIM.match(s):
                 satir = satir[:i]
                 break
-        if re.fullmatch(r'\d+(?:/[A-ZÇĞİÖŞÜ])?', x['n'] or ''):
+        if re.fullmatch(r'(?:Ek )?\d+(?:/[A-ZÇĞİÖŞÜ])?', x['n'] or ''):
             cikti.append({'n': x['n'], 'b': re.sub(r'\[\d+\]', '', x.get('b') or baslik).strip(' :'), 't': '\n'.join(satir)})
         baslik = yeni
     for x in cikti:
@@ -162,7 +171,7 @@ def main():
             yeni = [] if dosya else kur_pdf(indir_pdf(kimlik))
         else:
             html = open(dosya, encoding='utf-8').read() if dosya else indir(kimlik)
-            yeni = kur(html, ARALIK.get(kimlik)) if html else []
+            yeni = kur(html, ARALIK.get(kimlik), kimlik in EKLI) if html else []
         if len(yeni) < en_az:
             print(f'{ad}: metin alınamadı ({len(yeni)} madde). Eski metin duruyor.')
             return 2

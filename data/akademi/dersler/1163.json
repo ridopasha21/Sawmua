@@ -1,0 +1,905 @@
+{
+ "id": "1163",
+ "ad": "Kooperatifler Kanunu",
+ "kisa": "1163 Kooperatifler",
+ "belge": "1.5.1163",
+ "aciklama": "Kuruluş, ortaklık, genel kurul, denetim ve cezai sorumluluk.",
+ "konular": [
+  {
+   "id": "ortak",
+   "ad": "Kuruluş ve ortaklık",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "8",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "16",
+    "17",
+    "19",
+    "23",
+    "26",
+    "28",
+    "38",
+    "39"
+   ],
+   "amac": "Kooperatifin nasıl kurulduğunu, ortaklığın nasıl kazanılıp sona erdiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kooperatif nedir?",
+     "m": [
+      "1",
+      "23"
+     ],
+     "p": [
+      "İnsanlar tek başına zor karşıladıkları ihtiyacı birlikte karşılamak için kooperatif kurar: konut, tüketim, kredi ya da taşıma gibi.",
+      "Ortak ve sermaye değişebilir; yeni ortak girince kuruluş baştan yapılmaz. Ortaklar hak ve yükümlülükte eşittir."
+     ],
+     "ornek": "Otuz şoförün yakıtı birlikte almak için kurduğu yapı kooperatif olabilir."
+    },
+    {
+     "b": "Kuruluş ve tescil",
+     "m": [
+      "2",
+      "3",
+      "7"
+     ],
+     "p": [
+      "En az yedi ortak anasözleşmeyi ticaret sicili müdürlüğünde yetkili personel önünde imzalar. Tüzel kişilik tescille başlar.",
+      "Tescilden önce kooperatif adına borca girenler bu borçtan kendileri ve birlikte sorumlu olur."
+     ],
+     "ornek": "Tescilden bir hafta önce büro kiralayan iki kurucu, kiradan kişisel olarak sorumludur."
+    },
+    {
+     "b": "Ortaklığa giriş",
+     "m": [
+      "8",
+      "26"
+     ],
+     "p": [
+      "İsteyen kişi anasözleşmeyi bütün hak ve ödevleriyle kabul ettiğini yazıyla bildirir. Yönetim kurulu bir ay içinde karar verir ve kararı tebliğ eder.",
+      "Yeni ortak üç ay geçmeden genel kurula katılamaz. Yapı kooperatifinde bu bekleme yoktur."
+     ]
+    },
+    {
+     "b": "Çıkma ve çıkarılma",
+     "m": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "16"
+     ],
+     "p": [
+      "Çıkmak ortağın hakkıdır. Anasözleşme bunu en çok beş yıl sınırlayabilir ama yok edemez. Çıkış yıl sonu için ve altı ay önceden bildirilir.",
+      "Çıkarma ise ancak anasözleşmede yazılı sebeple olur. Karar kesinleşinceye kadar ortak hak ve yükümlülüklerini korur."
+     ],
+     "ornek": "Hesap yılı 31 Aralık’ta biten kooperatiften yıl sonunda çıkmak isteyen ortak, bildirimini en geç haziran sonunda yapmalıdır.",
+     "dikkat": "Hiç çıkılamayacağını yazan hüküm geçersizdir."
+    },
+    {
+     "b": "Borçtan kim sorumlu?",
+     "m": [
+      "28",
+      "29",
+      "30"
+     ],
+     "p": [
+      "Anasözleşmede ayrı hüküm yoksa alacaklı yalnız kooperatifin varlığına başvurur. Ortağın evi ya da maaşı bu borcun güvencesi değildir.",
+      "Anasözleşme sınırsız ya da belirli tutarla sınırlı kişisel sorumluluk koyabilir. Üye olmadan önce bu hükme bakmak gerekir."
+     ]
+    },
+    {
+     "b": "Gelir gider farkı",
+     "m": [
+      "38",
+      "39"
+     ],
+     "p": [
+      "Yıl sonunda kalan fark, aksi yazılmamışsa yedek akçeye eklenir. Dağıtılacaksa ölçü sermaye değil, ortağın kooperatifle yaptığı işlem miktarıdır.",
+      "Dağıtımdan önce en az yüzde on yedek akçe ayrılır. Yedek akçenin ortaklara dağıtılacağını yazan hüküm geçersizdir."
+     ],
+     "ornek": "Farkı 200.000 lira olan kooperatif, dağıtımdan önce en az 20.000 lirayı yedek akçeye ayırır."
+    }
+   ],
+   "temel": [
+    "Kooperatif, ortaklarının ekonomik ihtiyacını dayanışmayla karşılayan tüzel kişidir.",
+    "Ortak sayısı ve sermayesi değişebilir.",
+    "Tüzel kişilik ticaret siciline tescille doğar."
+   ],
+   "sinav": [
+    "En az 7 ortak anasözleşmeyi imzalar (m.2).",
+    "Ortaklık başvurusu bir ay içinde sonuçlandırılır (m.8).",
+    "Çıkma hakkı en çok 5 yıl sınırlandırılabilir, tamamen kaldırılamaz (m.11).",
+    "Çıkış hesap yılı sonu için ve en az 6 ay önceden bildirilir (m.12).",
+    "Ancak anasözleşmede açıkça yazılı sebeple çıkarılınır (m.16).",
+    "Çıkarılan ortak tebliğden itibaren üç ay içinde itiraz edebilir (m.16).",
+    "Kooperatif, aksi yazılmadıkça yalnız kendi varlığıyla sorumludur (m.28)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Tescilden önce kooperatif adına işlem yapanlar o işlemden kişisel olarak ve zincirleme sorumludur."
+    },
+    {
+     "m": "13",
+     "p": "Yönetim kurulu çıkışı kabul etmese de noterden yapılan bildirim yeter; çıkma bildiri tarihinde gerçekleşir."
+    },
+    {
+     "m": "16",
+     "p": "Yönetim kurulunun çıkarma kararına karşı ya genel kurula ya mahkemeye gidilir. Genel kurula giden ortak, yönetim kurulu kararına dava açamaz; genel kurul kararına dava açabilir."
+    },
+    {
+     "m": "17",
+     "p": "Ayrılan ortağın payı ayrıldığı yılın bilançosuna göre hesaplanır, yedek akçe bu hesaba girmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Çıkma ile çıkarılma",
+     "basliklar": [
+      "Konu",
+      "Çıkma",
+      "Çıkarılma"
+     ],
+     "satirlar": [
+      [
+       "Kim ister?",
+       "Ortak",
+       "Kooperatif"
+      ],
+      [
+       "Sebep",
+       "Kural olarak gerekmez",
+       "Anasözleşmede açıkça yazılı olmalı"
+      ],
+      [
+       "Süre",
+       "En az 6 ay önceden bildirim",
+       "Karara üç ay içinde itiraz"
+      ]
+     ]
+    },
+    {
+     "ad": "Ortakların sorumluluğu",
+     "basliklar": [
+      "Düzen",
+      "Ortak neyle sorumlu?",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Hüküm yoksa",
+       "Kooperatif yalnız kendi varlığıyla sorumlu",
+       "28"
+      ],
+      [
+       "Sınırsız sorumluluk yazılmışsa",
+       "Bütün varlığıyla, zincirleme",
+       "29"
+      ],
+      [
+       "Sınırlı sorumluluk yazılmışsa",
+       "Payından fazla, belirli tutara kadar",
+       "30"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "",
+     "alinti": "Bir kooperatif en az 7 ortak tarafından imzalanacak anasözleşme ile kurulur",
+     "anlam": "Kuruluş."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "Kooperatif ticaret siciline tescil ile tüzel kişilik kazanır",
+     "anlam": "Tüzel kişilik."
+    },
+    {
+     "m": "11",
+     "f": "",
+     "alinti": "anasözleşme ile en çok 5 yıl için sınırlandırılabilir",
+     "anlam": "Çıkma sınırı."
+    },
+    {
+     "m": "16",
+     "f": "",
+     "alinti": "Ortaklar anasözleşmede açıkça gösterilmeyen sebeplerle ortaklıktan çıkarılamazlar",
+     "anlam": "Çıkarma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "1163-ortak-k1",
+     "deste": "sayi",
+     "on": "Kooperatif en az kaç ortakla kurulur?",
+     "arka": "7",
+     "m": "2"
+    },
+    {
+     "id": "1163-ortak-k2",
+     "deste": "sure",
+     "on": "Ortaklık başvurusu ne zaman sonuçlanır?",
+     "arka": "Bir ay içinde",
+     "m": "8"
+    },
+    {
+     "id": "1163-ortak-k3",
+     "deste": "sure",
+     "on": "Çıkma hakkı en çok kaç yıl sınırlanır?",
+     "arka": "5 yıl",
+     "m": "11"
+    },
+    {
+     "id": "1163-ortak-k4",
+     "deste": "sure",
+     "on": "Çıkış ne kadar önce bildirilir?",
+     "arka": "En az 6 ay",
+     "m": "12"
+    },
+    {
+     "id": "1163-ortak-k5",
+     "deste": "sure",
+     "on": "Çıkarma kararına itiraz süresi?",
+     "arka": "Tebliğden itibaren üç ay",
+     "m": "16"
+    },
+    {
+     "id": "1163-ortak-k6",
+     "deste": "oran",
+     "on": "Gelir-gider farkının en az ne kadarı yedek akçeye ayrılır?",
+     "arka": "%10",
+     "m": "39"
+    },
+    {
+     "id": "1163-ortak-k7",
+     "deste": "kavram",
+     "on": "Tüzel kişilik ne zaman doğar?",
+     "arka": "Ticaret siciline tescille",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yönetim kurulunun çıkarma kararı",
+    "adimlar": [
+     {
+      "ad": "Karar",
+      "sure": "",
+      "ayrinti": "Gerekçesiyle tutanağa ve ortaklar defterine yazılır."
+     },
+     {
+      "ad": "Notere verme",
+      "sure": "10 gün",
+      "ayrinti": "Onaylı örnek ortağa tebliğ edilir."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "3 ay",
+      "ayrinti": "Genel kurula ya da mahkemeye."
+     },
+     {
+      "ad": "Kesinleşme",
+      "sure": "",
+      "ayrinti": "Kesinleşene kadar ortaklık sürer, yerine ortak alınmaz."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "7 ortak, 6 ay bildirim, 5 yıl sınır."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Tescil yoksa kişi yok."
+    }
+   ],
+   "tuzak": [
+    "Anasözleşmenin imzalanması tek başına tüzel kişilik kazandırmaz.",
+    "Ortak çıkarılma kararıyla hemen dışarıda kalmaz; karar kesinleşinceye kadar hakları sürer."
+   ]
+  },
+  {
+   "id": "organ",
+   "ad": "Genel kurul ve yönetim kurulu",
+   "dk": 30,
+   "maddeler": [
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "55",
+    "56",
+    "57",
+    "81"
+   ],
+   "amac": "Kararı hangi organın, hangi çoğunlukla aldığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Genel kurulun yetkisi",
+     "m": [
+      "42",
+      "45"
+     ],
+     "p": [
+      "Anasözleşmeyi değiştirmek, kurulları seçmek ve ibra etmek genel kurulun devredemeyeceği işlerdendir. Taşınmaz alım satımında fiyat sınırlarını da genel kurul belirler.",
+      "Olağan toplantı hesap devresi bitince altı ay içinde yapılır. Yer, tarih ve gündem en az on beş gün önce ilgili Bakanlığa ve mülki idareye yazıyla bildirilir."
+     ],
+     "ornek": "Hesap devresi 31 Aralık’ta biten kooperatif olağan genel kurulunu haziran sonuna kadar yapar."
+    },
+    {
+     "b": "Toplantıya kim çağırır?",
+     "m": [
+      "43",
+      "44"
+     ],
+     "p": [
+      "Kural olarak yönetim kurulu çağırır. Gerektiğinde denetçiler kurulu, üst birlik ve tasfiye memurları da çağırabilir.",
+      "Ortakların en az onda biri isteyebilir ama bu sayı dörtten az olamaz. Yönetim on gün içinde gereğini yapmazsa Bakanlık çağırabilir; o da olmazsa mahkemeden izin alınır."
+     ],
+     "ornek": "25 ortaklı kooperatifte onda bir üçü bulmaz; yine de en az dört ortağın istemesi gerekir."
+    },
+    {
+     "b": "Oy ve temsil",
+     "m": [
+      "48",
+      "49",
+      "50"
+     ],
+     "p": [
+      "Yüz payı olan da bir payı olan da tek oy kullanır. Kooperatifi şirketten ayıran en belirgin özellik budur.",
+      "Anasözleşme izin veriyorsa ortak yazılı yetkiyle oyunu başka ortağa kullandırabilir. Eş ve birinci derece akraba için ortak olma şartı aranmaz."
+     ],
+     "dikkat": "Kişi kendisiyle kooperatif arasındaki işin görüşülmesinde oy kullanamaz."
+    },
+    {
+     "b": "Hangi karar, hangi çoğunluk?",
+     "m": [
+      "51",
+      "52"
+     ],
+     "p": [
+      "Sıradan kararda oyların yarıdan bir fazlası yeter. Dağılma, birleşme ve anasözleşme değişikliğinde kullanılan oyların üçte ikisi aranır.",
+      "Ortağın kişisel sorumluluğunu ağırlaştırmak daha ciddidir; bütün ortakların dörtte üçü razı olmalıdır."
+     ],
+     "ornek": "120 ortaklı kooperatifte 90 oy kullanıldıysa anasözleşme 60 oyla değişir. Sorumluluğu ağırlaştırmak için ise 120’nin dörtte üçü olan 90 ortağın rızası gerekir."
+    },
+    {
+     "b": "Karara karşı dava",
+     "m": [
+      "53"
+     ],
+     "p": [
+      "Toplantıda karşı çıkıp bunu tutanağa yazdıran ortak, çağrının ya da gündemin usulsüz olduğunu ileri süren ortak ve yönetim kurulu dava açabilir.",
+      "Süre toplantıyı izleyen günden başlayarak bir aydır. Dava kooperatif merkezinin bulunduğu yerde açılır."
+     ]
+    },
+    {
+     "b": "Yönetim kurulu ve dağılma",
+     "m": [
+      "55",
+      "56",
+      "57",
+      "81"
+     ],
+     "p": [
+      "Kurul en az üç üyeden oluşur; üyelerin ve yedeklerin ortak olması şarttır. En çok dört yıl için seçilirler, aksi yazılmadıkça yeniden seçilebilirler.",
+      "Üç yıl olağan genel kurul yapılmaması, genel kurul kararı, iflas ve birleşme dağılma sebeplerindendir."
+     ],
+     "dikkat": "Zimmet, rüşvet ya da kaçakçılık gibi suçlardan mahkûm olan kişi yönetim kurulu üyesi olamaz."
+    }
+   ],
+   "temel": [
+    "Genel kurul bütün ortakları temsil eden en yetkili organdır.",
+    "Her ortağın bir oyu vardır; pay sayısı oyu artırmaz.",
+    "Yönetim kurulu yürütür ve temsil eder."
+   ],
+   "sinav": [
+    "Olağan toplantı hesap devresi sonundan itibaren 6 ay içinde ve en az yılda bir yapılır (m.45).",
+    "Bakanlığa ve mülki idareye en az 15 gün önce bildirilir (m.45).",
+    "Dörtten az olmamak üzere ortakların onda biri toplantı isteyebilir (m.44).",
+    "Dağılma, birleşme ve anasözleşme değişikliği kullanılan oyların 2/3’ünü ister (m.51).",
+    "Sorumluluğu ağırlaştırmak bütün ortakların 3/4’ünün rızasını ister (m.52).",
+    "Genel kurul kararına karşı bir ay içinde mahkemeye gidilir (m.53).",
+    "Yönetim kurulu en az üç üyedir, en çok 4 yıl için seçilir (m.55, 57).",
+    "Üç yıl olağan genel kurul yapılmazsa kooperatif dağılır (m.81)."
+   ],
+   "analiz": [
+    {
+     "m": "49",
+     "p": "Bir ortak kural olarak yalnız bir ortağı temsil eder. Üye sayısı 1000’i aşan kooperatifte anasözleşme bu sayıyı en çok 9’a çıkarabilir."
+    },
+    {
+     "m": "51",
+     "p": "2/3 oranı ortakların tamamına değil, fiilen kullanılan oylara uygulanır. 3/4 oranı ise bütün ortaklara göre hesaplanır."
+    },
+    {
+     "m": "26",
+     "p": "Üç aydan yeni ortak genel kurula katılamaz. Yapı kooperatifinde bu şart aranmaz."
+    },
+    {
+     "m": "50",
+     "p": "Yönetime katılmış olan kişi yönetim kurulunun ibrasında oy kullanamaz; denetçiler bu yasağın dışındadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Karar çoğunlukları",
+     "basliklar": [
+      "Konu",
+      "Çoğunluk",
+      "Neye göre?"
+     ],
+     "satirlar": [
+      [
+       "Sıradan karar ve seçim",
+       "Yarıdan bir fazla",
+       "Oylar"
+      ],
+      [
+       "Dağılma, birleşme, anasözleşme değişikliği",
+       "2/3",
+       "Fiilen kullanılan oylar"
+      ],
+      [
+       "Sorumluluğun ağırlaştırılması",
+       "3/4",
+       "Bütün ortaklar"
+      ]
+     ]
+    },
+    {
+     "ad": "Genel kurul süreleri",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Olağan toplantı",
+       "Hesap devresi sonundan 6 ay içinde"
+      ],
+      [
+       "Bakanlığa bildirim",
+       "Toplantıdan en az 15 gün önce"
+      ],
+      [
+       "Gündeme madde isteği",
+       "Toplantıdan en az 20 gün önce"
+      ],
+      [
+       "Karara karşı dava",
+       "Toplantıyı izleyen günden bir ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "48",
+     "f": "",
+     "alinti": "Genel Kurulda her ortak yalnız bir oya sahiptir",
+     "anlam": "Eşit oy."
+    },
+    {
+     "m": "51",
+     "f": "",
+     "alinti": "fiilen kullanılan oyların 2/3 ü çoğunluğu gereklidir",
+     "anlam": "Nitelikli çoğunluk."
+    },
+    {
+     "m": "52",
+     "f": "",
+     "alinti": "bütün ortakların 3/4'ünün rızası gereklidir",
+     "anlam": "Ağırlaştırma."
+    },
+    {
+     "m": "55",
+     "f": "",
+     "alinti": "Yönetim Kurulu en az üç üyeden kurulur",
+     "anlam": "Yönetim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "1163-organ-k1",
+     "deste": "sayi",
+     "on": "Genel kurulda ortağın kaç oyu vardır?",
+     "arka": "Bir",
+     "m": "48"
+    },
+    {
+     "id": "1163-organ-k2",
+     "deste": "oran",
+     "on": "Anasözleşme değişikliği için çoğunluk?",
+     "arka": "Kullanılan oyların 2/3’ü",
+     "m": "51"
+    },
+    {
+     "id": "1163-organ-k3",
+     "deste": "oran",
+     "on": "Kişisel sorumluluğu ağırlaştırmak için rıza?",
+     "arka": "Bütün ortakların 3/4’ü",
+     "m": "52"
+    },
+    {
+     "id": "1163-organ-k4",
+     "deste": "sure",
+     "on": "Olağan genel kurul ne zaman yapılır?",
+     "arka": "Hesap devresi sonundan itibaren 6 ay içinde",
+     "m": "45"
+    },
+    {
+     "id": "1163-organ-k5",
+     "deste": "sure",
+     "on": "Genel kurul kararına dava süresi?",
+     "arka": "Bir ay",
+     "m": "53"
+    },
+    {
+     "id": "1163-organ-k6",
+     "deste": "sayi",
+     "on": "Yönetim kurulu en az kaç üyedir?",
+     "arka": "Üç",
+     "m": "55"
+    },
+    {
+     "id": "1163-organ-k7",
+     "deste": "sure",
+     "on": "Yönetim kurulu en çok kaç yıl için seçilir?",
+     "arka": "4 yıl",
+     "m": "57"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Çoğunluk büyüdükçe konu ağırlaşır",
+    "katlar": [
+     {
+      "ad": "3/4: sorumluluğu ağırlaştırma",
+      "ayrinti": "Bütün ortaklara göre (m.52)."
+     },
+     {
+      "ad": "2/3: dağılma, birleşme, anasözleşme",
+      "ayrinti": "Kullanılan oylara göre (m.51)."
+     },
+     {
+      "ad": "Yarıdan bir fazla: öbür kararlar",
+      "ayrinti": "Oylara göre (m.51)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Bir ortak, bir oy."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Yarı, üçte iki, dörtte üç."
+    }
+   ],
+   "tuzak": [
+    "Çok payı olanın çok oyu olmaz.",
+    "Toplantı isteme oranı ile karar çoğunluğu karıştırılmamalıdır: biri onda bir, öteki yarıdan bir fazladır."
+   ]
+  },
+  {
+   "id": "denetim",
+   "ad": "Denetim ve sorumluluk",
+   "dk": 25,
+   "maddeler": [
+    "62",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "87",
+    "90",
+    "98",
+    "99",
+    "Ek 2",
+    "Ek 3",
+    "Ek 5"
+   ],
+   "amac": "İç denetimi, dış denetimi, Bakanlık denetimini ve ceza hükümlerini birbirinden ayırmak.",
+   "anlatim": [
+    {
+     "b": "Denetçi ne yapar?",
+     "m": [
+      "65",
+      "66",
+      "67",
+      "68"
+     ],
+     "p": [
+      "Denetçi, genel kurulun gözüdür. Defterlerin düzenini, bilançonun deftere uygunluğunu inceler ve her yıl yazılı rapor verir.",
+      "Yönetim kurulu toplantısına katılır ama oy vermez; aksi hâlde kendi verdiği kararı denetlemiş olurdu."
+     ],
+     "dikkat": "Açıklanması zarar doğuracak bilgiyi ortaklara da söyleyemez."
+    },
+    {
+     "b": "Dış denetim",
+     "m": [
+      "69"
+     ],
+     "p": [
+      "Çalışma konusu, ortak sayısı ve ciro gibi ölçülere göre belirlenen kooperatifler dış denetime girer. Konusu finansal tablolardır.",
+      "Yıllık faaliyet raporundaki mali bilginin bu tablolarla uyuşup uyuşmadığı da incelenir."
+     ]
+    },
+    {
+     "b": "Bakanlık temsilcisi",
+     "m": [
+      "87"
+     ],
+     "p": [
+      "Kooperatif, genel kuruldan en az on beş gün önce ilgili Bakanlıktan temsilci ister. Temsilci toplantının kanuna, anasözleşmeye ve gündeme uygun yürümesini gözetir.",
+      "Usulünce istendiği hâlde gelmezse ilan edilen saatten bir saat sonra toplantı başlar."
+     ],
+     "ornek": "Saat 10.00’a ilan edilen toplantıya temsilci gelmezse görüşmeler 11.00’de açılır.",
+     "dikkat": "Temsilci aykırı karara oy vermez; görüşünü tutanağa yazar."
+    },
+    {
+     "b": "Bakanlık denetimi ve tedbir",
+     "m": [
+      "90"
+     ],
+     "p": [
+      "İlgili Bakanlık işlem, hesap ve varlıkları denetletir. Kooperatif, denetim sonucuna göre verilen talimata uymak zorundadır.",
+      "Hukuka açıkça aykırı işlem saptanır ve beklemek onarılmaz zarar doğuracaksa yöneticinin görevine tedbiren son verilebilir."
+     ]
+    },
+    {
+     "b": "Ceza sorumluluğu",
+     "m": [
+      "62",
+      "Ek 2",
+      "Ek 3"
+     ],
+     "p": [
+      "Yöneticiler ve memurlar kendi kusurlarının zararından sorumludur. Para, mal ve belgeler üzerindeki suçlarda kamu görevlisi gibi cezalandırılırlar.",
+      "Görevi biten yönetici eldeki para, mal ve defterleri üç iş günü içinde tutanakla devreder. Devretmemek ayrıca suçtur."
+     ],
+     "ornek": "Seçimi kaybeden başkan defterleri bir ay elinde tutarsa hapis ve adli para cezasıyla karşılaşabilir.",
+     "dikkat": "Yönetici ve denetçi, kooperatifin ortağı olduğu şirkette yönetici ya da ücretli görevli olamaz."
+    }
+   ],
+   "temel": [
+    "Denetçi, genel kurul adına bütün işlem ve hesapları inceler.",
+    "Belirlenen kooperatifler ayrıca dış denetime tabidir.",
+    "İlgili Bakanlık denetler; ağır hâllerde yöneticileri tedbiren görevden alabilir."
+   ],
+   "sinav": [
+    "En az bir denetçi, en fazla dört yıl için seçilir (m.65).",
+    "Denetçi yönetim kuruluna katılır ama oy kullanamaz (m.67).",
+    "Dış denetim finansal tabloların denetimidir (m.69).",
+    "Yeni yönetime devir üç iş günü içinde tutanakla yapılır (m.62).",
+    "Yöneticiler ve memurlar kooperatif malına karşı suçta kamu görevlisi gibi cezalandırılır (m.62).",
+    "Bakanlık temsilcisi en az on beş gün önce istenir (m.87).",
+    "Kooperatifle ilgili davalar ticari davadır ve basit usulle görülür (m.99)."
+   ],
+   "analiz": [
+    {
+     "m": "87",
+     "p": "Temsilci usulünce istendiği hâlde gelmezse toplantı iptal olmaz; ilan edilen saatten bir saat sonra başlar."
+    },
+    {
+     "m": "90",
+     "p": "Tedbiren görevden alma sürekli bir ceza değildir. Bakanlık bir yıl içinde olağanüstü genel kurulun yapılması için gerekli tedbirleri alır."
+    },
+    {
+     "m": "Ek 2",
+     "p": "Genel kurulu zamanında olağan toplantıya çağırmamak yalnız idari bir eksiklik değildir; yönetim kurulu üyeleri için hapis ve adli para cezası öngörülmüştür."
+    },
+    {
+     "m": "67",
+     "p": "Denetçi her yıl genel kurula yazılı rapor vermek zorundadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç denetim yolu",
+     "basliklar": [
+      "Denetim",
+      "Kim yapar?",
+      "Neyi inceler?"
+     ],
+     "satirlar": [
+      [
+       "İç denetim",
+       "Genel kurulun seçtiği denetçi",
+       "Bütün işlem ve hesaplar"
+      ],
+      [
+       "Dış denetim",
+       "Bağımsız denetçi, mali müşavir gibi yetkililer",
+       "Finansal tablolar"
+      ],
+      [
+       "Bakanlık denetimi",
+       "Müfettiş, kooperatif kontrolörü, görevlendirilen personel",
+       "İşlem, hesap ve varlıklar"
+      ]
+     ]
+    },
+    {
+     "ad": "Denetçi ne yapabilir?",
+     "basliklar": [
+      "Konu",
+      "Cevap"
+     ],
+     "satirlar": [
+      [
+       "Yönetim kuruluna katılmak",
+       "Evet"
+      ],
+      [
+       "Yönetim kurulunda oy kullanmak",
+       "Hayır"
+      ],
+      [
+       "Öğrendiği sırrı ortağa açıklamak",
+       "Zarar umuluyorsa hayır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "67",
+     "f": "",
+     "alinti": "yönetim kurulunda oy kullanamazlar",
+     "anlam": "Oy yasağı."
+    },
+    {
+     "m": "65",
+     "f": "",
+     "alinti": "en fazla dört yıl için en az bir denetçi seçilir",
+     "anlam": "Seçim."
+    },
+    {
+     "m": "69",
+     "f": "",
+     "alinti": "Dış denetim finansal tabloların denetimidir",
+     "anlam": "Kapsam."
+    },
+    {
+     "m": "99",
+     "f": "",
+     "alinti": "tarafların tacir olup olmadıklarına bakılmaksızın ticari dava sayılır",
+     "anlam": "Dava türü."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "1163-denetim-k1",
+     "deste": "sayi",
+     "on": "En az kaç denetçi seçilir?",
+     "arka": "Bir",
+     "m": "65"
+    },
+    {
+     "id": "1163-denetim-k2",
+     "deste": "kavram",
+     "on": "Denetçi yönetim kurulunda oy kullanır mı?",
+     "arka": "Hayır",
+     "m": "67"
+    },
+    {
+     "id": "1163-denetim-k3",
+     "deste": "sure",
+     "on": "Yeni yönetime devir ne zaman biter?",
+     "arka": "Üç iş günü içinde",
+     "m": "62"
+    },
+    {
+     "id": "1163-denetim-k4",
+     "deste": "sure",
+     "on": "Bakanlık temsilcisi ne zaman istenir?",
+     "arka": "Toplantıdan en az on beş gün önce",
+     "m": "87"
+    },
+    {
+     "id": "1163-denetim-k5",
+     "deste": "kavram",
+     "on": "Temsilci gelmezse toplantı ne olur?",
+     "arka": "Bir saat sonra başlar",
+     "m": "87"
+    },
+    {
+     "id": "1163-denetim-k6",
+     "deste": "kavram",
+     "on": "Kooperatif davaları ne tür davadır?",
+     "arka": "Ticari dava, basit usul",
+     "m": "99"
+    },
+    {
+     "id": "1163-denetim-k7",
+     "deste": "kavram",
+     "on": "KOOPBİS kayıtlarından kim sorumludur?",
+     "arka": "Yönetim kurulu",
+     "m": "Ek 5"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bakanlık temsilcisi gelmedi: toplantı yapılır mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Temsilci en az on beş gün önce istendi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "İlan edilen saatten bir saat geçti mi?",
+      "secenek": [
+       [
+        "Evet",
+        "e"
+       ],
+       [
+        "Hayır",
+        "w"
+       ]
+      ]
+     },
+     "n": {
+      "sonuc": "Usulüne uygun istek yoktur; gelmeyen temsilciye dayanılarak toplantı açılamaz.",
+      "m": "87"
+     },
+     "e": {
+      "sonuc": "Toplantı başlar.",
+      "m": "87"
+     },
+     "w": {
+      "sonuc": "Bir saatin dolması beklenir.",
+      "m": "87"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Denetçi görür, söyler, oy vermez."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Üç iş günü, on beş gün, bir saat."
+    }
+   ],
+   "tuzak": [
+    "Denetçi ile Bakanlık temsilcisi aynı kişi değildir: denetçiyi genel kurul seçer.",
+    "Dış denetim, iç denetçinin görevini kaldırmaz."
+   ]
+  }
+ ]
+}
