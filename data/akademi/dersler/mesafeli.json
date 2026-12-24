@@ -1,0 +1,302 @@
+{
+ "id": "mesafeli",
+ "ad": "Mesafeli Sözleşmeler Yönetmeliği",
+ "kisa": "Mesafeli Sözleşmeler",
+ "belge": "7.5.20237",
+ "aciklama": "İnternet ve telefonla satışta ön bilgilendirme, cayma, iade ve platform sorumluluğu.",
+ "konular": [
+  {
+   "id": "mesafe",
+   "ad": "İnternetten ve telefonla satış",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "12/A",
+    "13",
+    "15",
+    "16",
+    "20"
+   ],
+   "amac": "Mesafeli sözleşmede ön bilgilendirmeyi, cayma hakkını, iadeyi ve platformun sorumluluğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Hangi satışlar mesafelidir?",
+     "m": [
+      "2",
+      "4"
+     ],
+     "p": [
+      "İnternet, telefon, katalog ya da mesaj yoluyla, taraflar yan yana gelmeden kurulan sözleşmelerdir.",
+      "Finansal hizmet, paket tur, konut kiralama, taşınmaz satışı ve otomatik makineden alışveriş kapsam dışıdır."
+     ]
+    },
+    {
+     "b": "Satın almadan önce bilgilendirme",
+     "m": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Tüketici malın niteliğini, vergiler dâhil toplam fiyatı, teslim süresini ve cayma hakkını önceden öğrenmelidir. Yazı en az on iki punto olur.",
+      "Bilgileri edindiği teyit ettirilmezse sözleşme kurulmamış sayılır. Siparişin ödeme yükümlülüğü doğurduğu söylenmezse tüketici siparişiyle bağlı olmaz."
+     ],
+     "dikkat": "Kargo ücreti önceden bildirilmediyse tüketici onu ödemek zorunda değildir."
+    },
+    {
+     "b": "Cayma hakkı",
+     "m": [
+      "9",
+      "10",
+      "11"
+     ],
+     "p": [
+      "Tüketici gerekçe göstermeden on dört gün içinde vazgeçebilir. Malı daha teslim almadan da cayabilir.",
+      "Cayma hakkı kendisine bildirilmediyse on dört günle bağlı değildir; hak, normal sürenin bitiminden bir yıl sonra sona erer."
+     ],
+     "ornek": "Telefon 3 Mart’ta kargoya verildi, 6 Mart’ta teslim alındı. Süre 6 Mart’a göre hesaplanır, son gün 20 Mart’tır."
+    },
+    {
+     "b": "Malın ve paranın iadesi",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Tüketici cayma bildiriminden sonra on dört gün içinde malı geri gönderir. Satıcının gösterdiği taşıyıcıyı kullanırsa masraf ödemez.",
+      "Satıcı parayı, teslim gideri dâhil, tek seferde ve kullanılan ödeme aracına uygun olarak iade eder."
+     ],
+     "dikkat": "Ön bilgilendirmede taşıyıcı hiç belirtilmediyse iade masrafı yine tüketiciden istenemez."
+    },
+    {
+     "b": "Cayılamayan sözleşmeler ve teslim",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Kişiye özel hazırlanan, çabuk bozulan ya da açıldıktan sonra hijyen nedeniyle geri alınamayan mallarda cayma hakkı yoktur.",
+      "Satıcı söz verdiği sürede, her durumda en geç otuz günde teslim eder. Etmezse tüketici sözleşmeyi feshedip parasını kanuni faiziyle geri alır."
+     ],
+     "ornek": "Üzerine isim yazdırılan forma kişiye özeldir, cayılamaz. Aynı formanın düz hâlinden cayılabilir."
+    },
+    {
+     "b": "Platformun sorumluluğu",
+     "m": [
+      "5",
+      "12/A",
+      "20"
+     ],
+     "p": [
+      "Alışveriş sitesi yalnız ilan tahtası değildir. Ön bilgilendirmeden satıcıyla birlikte sorumludur, cayma ve şikâyet için çalışan bir sistem kurar.",
+      "İşlem kayıtlarını üç yıl saklar. Satıcının onayı olmadan yaptığı kampanyanın sonucunu da kendisi üstlenir."
+     ]
+    }
+   ],
+   "temel": [
+    "Taraflar yüz yüze gelmeden, uzaktan iletişim aracıyla kurulan sözleşme mesafeli sözleşmedir.",
+    "Tüketici satın almadan önce bilgilendirilir, sonra on dört gün içinde cayabilir.",
+    "Platform da birçok yükümlülükten satıcıyla birlikte sorumludur."
+   ],
+   "sinav": [
+    "Cayma süresi on dört gündür (m.9).",
+    "Malda süre teslimle, hizmette sözleşmenin kurulmasıyla başlar (m.9).",
+    "Cayma hakkı bildirilmediyse süre bir yıl daha uzar (m.10).",
+    "Cayan tüketici malı on dört gün içinde geri gönderir (m.13).",
+    "Mal en geç otuz günde teslim edilir (m.16).",
+    "Satıcının belirttiği taşıyıcıyla iadede tüketici masraf ödemez (m.12).",
+    "Kayıtlar üç yıl saklanır (m.20)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "Taşıyıcıya teslim tüketiciye teslim sayılmaz; süre kargonun verildiği gün değil, alındığı gün başlar."
+    },
+    {
+     "m": "12",
+     "p": "İade süresi, malın öngörülen taşıyıcıya verilmesiyle başlar. Tüketici başka taşıyıcı seçerse malın satıcıya ulaşması beklenir."
+    },
+    {
+     "m": "16",
+     "p": "Kişiye özel hazırlanan mallar otuz günlük sınırın dışındadır. Stokta kalmaması da imkânsızlık sayılmaz."
+    },
+    {
+     "m": "2",
+     "p": "Finansal hizmet, paket tur ve taşınmaz satışı bu Yönetmeliğe girmez; ayrı kuralları vardır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "On dört günler",
+     "basliklar": [
+      "Kim?",
+      "Ne yapar?",
+      "Ne zamandan başlar?"
+     ],
+     "satirlar": [
+      [
+       "Tüketici",
+       "Cayar",
+       "Malın teslimi ya da hizmet sözleşmesi"
+      ],
+      [
+       "Tüketici",
+       "Malı geri gönderir",
+       "Cayma bildirimi"
+      ],
+      [
+       "Satıcı",
+       "Parayı iade eder",
+       "Malın öngörülen taşıyıcıya teslimi"
+      ]
+     ]
+    },
+    {
+     "ad": "Cayılabilir mi?",
+     "basliklar": [
+      "Mal veya hizmet",
+      "Cayma hakkı"
+     ],
+     "satirlar": [
+      [
+       "Kutusu açılmamış ayakkabı",
+       "Var"
+      ],
+      [
+       "Kişiye özel yazılı kupa",
+       "Yok"
+      ],
+      [
+       "Ambalajı açılmış hijyen ürünü",
+       "Yok"
+      ],
+      [
+       "Taze gıda",
+       "Yok"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "on dört gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin",
+     "anlam": "Cayma."
+    },
+    {
+     "m": "9",
+     "f": "4",
+     "alinti": "taşıyıcıya teslimi, tüketiciye yapılan teslim olarak kabul edilmez",
+     "anlam": "Başlangıç."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "bu süre her halükarda otuz günü geçemez",
+     "anlam": "Teslim."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "cayma süresinin bittiği tarihten itibaren bir yıl sonra sona erer",
+     "anlam": "Eksik bilgi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "mesafeli-mesafe-k1",
+     "deste": "sure",
+     "on": "Cayma süresi?",
+     "arka": "On dört gün",
+     "m": "9"
+    },
+    {
+     "id": "mesafeli-mesafe-k2",
+     "deste": "sure",
+     "on": "En uzun teslim süresi?",
+     "arka": "Otuz gün",
+     "m": "16"
+    },
+    {
+     "id": "mesafeli-mesafe-k3",
+     "deste": "sure",
+     "on": "Bilgilendirme yapılmadıysa cayma hakkı ne zaman biter?",
+     "arka": "Cayma süresinin bitiminden bir yıl sonra",
+     "m": "10"
+    },
+    {
+     "id": "mesafeli-mesafe-k4",
+     "deste": "sure",
+     "on": "Kayıtlar ne kadar saklanır?",
+     "arka": "Üç yıl",
+     "m": "20"
+    },
+    {
+     "id": "mesafeli-mesafe-k5",
+     "deste": "kavram",
+     "on": "Süre malda ne zaman başlar?",
+     "arka": "Tüketici malı teslim alınca",
+     "m": "9"
+    },
+    {
+     "id": "mesafeli-mesafe-k6",
+     "deste": "kavram",
+     "on": "Cayma için gerekçe gerekir mi?",
+     "arka": "Hayır",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Caymadan para iadesine",
+    "adimlar": [
+     {
+      "ad": "Teslim",
+      "sure": "",
+      "ayrinti": "Cayma süresi başlar (m.9)."
+     },
+     {
+      "ad": "Cayma bildirimi",
+      "sure": "14 gün",
+      "ayrinti": "Yazılı ya da kalıcı veri saklayıcısıyla (m.11)."
+     },
+     {
+      "ad": "Geri gönderme",
+      "sure": "14 gün",
+      "ayrinti": "Bildirimden sonra (m.13)."
+     },
+     {
+      "ad": "Para iadesi",
+      "sure": "14 gün",
+      "ayrinti": "Öngörülen taşıyıcıya teslimden sonra, tek seferde (m.12)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "14 cay, 14 gönder, 14 öde, 30 teslim."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kargo değil, kapı sayılır."
+    }
+   ],
+   "tuzak": [
+    "Cayma için malın kusurlu olması gerekmez.",
+    "Çok parçalı malda süre ilk değil, son parçanın teslimiyle başlar."
+   ]
+  }
+ ]
+}

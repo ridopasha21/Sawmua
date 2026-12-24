@@ -1133,3 +1133,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Bölümü `panel.js` ekler (`HATA_ADRESI`), biçimi `panel.css` içindedir; sayfalara elle yazılmaz. Yeni sayfa `panel.js` kullandığında bölüm kendiliğinden gelir; `e2e/hata-bildirme.spec.js` listesine sayfa eklenir.
 - `kemt/` dosyalarına dokunulmadı; bölüm KEMT ekranında görünür, çıktıda görünmez.
+
+### 24.12.2026 · Claude · Düzenli bilgi kontrolü
+
+- Proje sahibi, çok kaynak derlendiği için hata olabileceğini ve düzenli kontrol istediğini belirtti. Her çarşamba ve pazar 20.17’de zamanlanmış görev çalışır: 10 Akademi dersi ile sitenin öbür bölümlerinden biri güncel resmî metinle baştan sona karşılaştırılır.
+- Çizelge `docs/bilgi-kontrolu.md`. Yalnız okunan ders “kontrol edildi” yazılır; yeni ders eklenince çizelgeye satırı da eklenir.
+- Vergi hesabı dosyalarında bulunan hata bu görevde değiştirilmez, kayıt açılıp proje sahibine sorulur.

@@ -1355,7 +1355,8 @@
        "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)"
       },
       {
-       "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun"
+       "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun",
+       "ders": "5957"
       },
       {
        "ad": "6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
@@ -1366,29 +1367,36 @@
        "ders": "6585"
       },
       {
-       "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu"
+       "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu",
+       "ders": "5300"
       },
       {
        "ad": "6502 Sayılı Tüketicinin Korunması Hakkında Kanun",
        "ders": "6502"
       },
       {
-       "ad": "İşyeri Dışında Kurulan Sözleşmeler Yönetmeliği"
+       "ad": "İşyeri Dışında Kurulan Sözleşmeler Yönetmeliği",
+       "ders": "isyeridisi"
       },
       {
-       "ad": "Mesafeli Sözleşmeler Yönetmeliği"
+       "ad": "Mesafeli Sözleşmeler Yönetmeliği",
+       "ders": "mesafeli"
       },
       {
-       "ad": "Fiyat Etiketi Yönetmeliği"
+       "ad": "Fiyat Etiketi Yönetmeliği",
+       "ders": "etiket"
       },
       {
-       "ad": "Garanti Belgesi Yönetmeliği"
+       "ad": "Garanti Belgesi Yönetmeliği",
+       "ders": "garanti"
       },
       {
-       "ad": "Satış Sonrası Hizmetler Yönetmeliği"
+       "ad": "Satış Sonrası Hizmetler Yönetmeliği",
+       "ders": "satissonrasi"
       },
       {
-       "ad": "Tüketici Hakem Heyetleri Yönetmeliği"
+       "ad": "Tüketici Hakem Heyetleri Yönetmeliği",
+       "ders": "hakemheyeti"
       },
       {
        "ad": "5362 Sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu",
@@ -1469,7 +1477,8 @@
        "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)"
       },
       {
-       "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun"
+       "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun",
+       "ders": "5957"
       },
       {
        "ad": "6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
@@ -1480,29 +1489,36 @@
        "ders": "6585"
       },
       {
-       "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu"
+       "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu",
+       "ders": "5300"
       },
       {
        "ad": "6502 Sayılı Tüketicinin Korunması Hakkında Kanun",
        "ders": "6502"
       },
       {
-       "ad": "İşyeri Dışında Kurulan Sözleşmeler Yönetmeliği"
+       "ad": "İşyeri Dışında Kurulan Sözleşmeler Yönetmeliği",
+       "ders": "isyeridisi"
       },
       {
-       "ad": "Mesafeli Sözleşmeler Yönetmeliği"
+       "ad": "Mesafeli Sözleşmeler Yönetmeliği",
+       "ders": "mesafeli"
       },
       {
-       "ad": "Fiyat Etiketi Yönetmeliği"
+       "ad": "Fiyat Etiketi Yönetmeliği",
+       "ders": "etiket"
       },
       {
-       "ad": "Garanti Belgesi Yönetmeliği"
+       "ad": "Garanti Belgesi Yönetmeliği",
+       "ders": "garanti"
       },
       {
-       "ad": "Satış Sonrası Hizmetler Yönetmeliği"
+       "ad": "Satış Sonrası Hizmetler Yönetmeliği",
+       "ders": "satissonrasi"
       },
       {
-       "ad": "Tüketici Hakem Heyetleri Yönetmeliği"
+       "ad": "Tüketici Hakem Heyetleri Yönetmeliği",
+       "ders": "hakemheyeti"
       },
       {
        "ad": "5362 Sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu",
@@ -1681,7 +1697,8 @@
        "ders": "dahildeisleme"
       },
       {
-       "ad": "İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ (İhracat: 2005/2)"
+       "ad": "İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ (İhracat: 2005/2)",
+       "ders": "ihracatsayilan"
       },
       {
        "ad": "2006/12 Dahilde İşleme Rejimi Tebliği (İhracat 2006/12)/Tanımlar",
@@ -1698,7 +1715,8 @@
        "ders": "sinirtic"
       },
       {
-       "ad": "2016/11 sayılı Sınır Ticaretinin Uygulanmasına İlişkin Tebliğ"
+       "ad": "2016/11 sayılı Sınır Ticaretinin Uygulanmasına İlişkin Tebliğ",
+       "ders": "sinirteblig"
       },
       {
        "ad": "2017/9962 Sayılı İhracatçılara Hususi Damgalı Pasaport Verilmesine İlişkin Esaslar Hakkında Karar"
@@ -1882,7 +1900,8 @@
        "ders": "dahildeisleme"
       },
       {
-       "ad": "İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ (İhracat: 2005/2)"
+       "ad": "İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ (İhracat: 2005/2)",
+       "ders": "ihracatsayilan"
       },
       {
        "ad": "2006/12 Dahilde İşleme Rejimi Tebliği (İhracat 2006/12)/Tanımlar",
@@ -1899,7 +1918,8 @@
        "ders": "sinirtic"
       },
       {
-       "ad": "2016/11 sayılı Sınır Ticaretinin Uygulanmasına İlişkin Tebliğ"
+       "ad": "2016/11 sayılı Sınır Ticaretinin Uygulanmasına İlişkin Tebliğ",
+       "ders": "sinirteblig"
       },
       {
        "ad": "2017/9962 Sayılı İhracatçılara Hususi Damgalı Pasaport Verilmesine İlişkin Esaslar Hakkında Karar"
@@ -2014,16 +2034,20 @@
        "ders": "hastalik"
       },
       {
-       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik"
+       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik",
+       "ders": "yurtdisi"
       },
       {
-       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar"
+       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar",
+       "ders": "sozlesmeli"
       },
       {
-       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik"
+       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik",
+       "ders": "ilkatama"
       },
       {
-       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik",
+       "ders": "yergenel"
       },
       {
        "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
@@ -2054,7 +2078,8 @@
        "ders": "cimer"
       },
       {
-       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik",
+       "ders": "yarimzaman"
       },
       {
        "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği",
@@ -2070,7 +2095,8 @@
        "ad": "Ticaret Bakanlığı Personel Kimlik Kartı, Emekli Personel Kimlik Kartı Ve Giriş Kartı Yönergesi"
       },
       {
-       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik"
+       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik",
+       "ders": "sikayet"
       },
       {
        "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
@@ -2134,16 +2160,20 @@
        "ders": "hastalik"
       },
       {
-       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik"
+       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik",
+       "ders": "yurtdisi"
       },
       {
-       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar"
+       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar",
+       "ders": "sozlesmeli"
       },
       {
-       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik"
+       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik",
+       "ders": "ilkatama"
       },
       {
-       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik",
+       "ders": "yergenel"
       },
       {
        "ad": "Devlet Memurları Disiplin Yönetmeliği",
@@ -2174,7 +2204,8 @@
        "ders": "cimer"
       },
       {
-       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik",
+       "ders": "yarimzaman"
       },
       {
        "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği",
@@ -2190,7 +2221,8 @@
        "ad": "Ticaret Bakanlığı Personel Kimlik Kartı, Emekli Personel Kimlik Kartı Ve Giriş Kartı Yönergesi"
       },
       {
-       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik"
+       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik",
+       "ders": "sikayet"
       },
       {
        "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
@@ -2254,16 +2286,20 @@
        "ders": "hastalik"
       },
       {
-       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik"
+       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik",
+       "ders": "yurtdisi"
       },
       {
-       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar"
+       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar",
+       "ders": "sozlesmeli"
       },
       {
-       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik"
+       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik",
+       "ders": "ilkatama"
       },
       {
-       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik",
+       "ders": "yergenel"
       },
       {
        "ad": "Devlet Memurları Disiplin Yönetmeliği",
@@ -2411,16 +2447,19 @@
        "ders": "disiplin"
       },
       {
-       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik"
+       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik",
+       "ders": "sikayet"
       },
       {
-       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik",
+       "ders": "yarimzaman"
       },
       {
        "ad": "Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik"
       },
       {
-       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "zarar"
       },
       {
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü İmza Yetkileri Yönergesi"
@@ -2491,7 +2530,8 @@
        "ad": "Ticaret Bakanlığı İmza Yetkileri Genelgesi"
       },
       {
-       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "zarar"
       },
       {
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü İmza Yetkileri Yönergesi"
@@ -2559,7 +2599,8 @@
        "ders": "7223"
       },
       {
-       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "zarar"
       }
      ]
     },
@@ -3009,7 +3050,8 @@
        "ad": "Kamu Ön Mali Kontrol Yönetmeliği"
       },
       {
-       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul Ve Esaslar Hakkında Yönetmelik"
+       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul Ve Esaslar Hakkında Yönetmelik",
+       "ders": "zarar"
       },
       {
        "ad": "Kamu İç Kontrol Standartları Tebliği"
@@ -3080,7 +3122,8 @@
        "ders": "donersermaye"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1"
+       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1",
+       "ders": "tasfiyekacak"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
@@ -3090,7 +3133,8 @@
        "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)"
+       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)",
+       "ders": "eihale"
       }
      ]
     },
@@ -3135,7 +3179,8 @@
        "ders": "tasfiye"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1"
+       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1",
+       "ders": "tasfiyekacak"
       },
       {
        "ad": "Taşınır Mal Yönetmeliği",
@@ -3153,7 +3198,8 @@
        "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)"
+       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)",
+       "ders": "eihale"
       }
      ]
     },
@@ -3301,10 +3347,12 @@
        "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)"
+       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)",
+       "ders": "eihale"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1"
+       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1",
+       "ders": "tasfiyekacak"
       }
      ]
     },

@@ -1,0 +1,533 @@
+{
+ "id": "eihale",
+ "ad": "Tasfiye Genel Tebliği (Elektronik İhale, Seri No: 1)",
+ "kisa": "Elektronik İhale",
+ "belge": "9.5.19624",
+ "aciklama": "Tasfiyelik eşyanın elektronik ihalesinde üyelik, teminat, teklif, ödeme, teslim ve yasaklar.",
+ "konular": [
+  {
+   "id": "katilim",
+   "ad": "E-ihaleye hazırlık, üyelik ve teminat",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "13",
+    "14"
+   ],
+   "amac": "Tasfiyelik eşyanın elektronik ihaleye nasıl konduğunu, kimlerin hangi teminatla katılabildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Eşya ihaleye nasıl konur?",
+     "m": [
+      "4",
+      "5",
+      "6"
+     ],
+     "p": [
+      "Tasfiye işletme müdürlüğü eşyayı seçer, bilgilerini karardan sonra on beş gün içinde sisteme girer.",
+      "Taşıtta en az dört cepheden dış, en az bir iç fotoğraf ve video ile ayrıntılı rapor yayınlanır."
+     ],
+     "dikkat": "Bekletilmeyecek eşya kapalı teklifle satılamaz."
+    },
+    {
+     "b": "Üyelik",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "On sekiz yaşını doldurmuş, ehliyetli ve kanuni ikametgâhı olan herkes üye olabilir. Gerçek kişinin kullanıcı adı T.C. kimlik, tüzel kişininki vergi numarasıdır.",
+      "Teklif veren, eşyayı mevcut hâliyle görmüş ve kabul etmiş sayılır."
+     ]
+    },
+    {
+     "b": "Teminat",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "İhaleye esas bedelin yüzde onu nakit Türk parası olarak yatırılır; büyük bedellerde Tebliğ sabit bir üst tutar belirlemiştir.",
+      "Teminat bedele sayılabilir. Alıcı bedeli ya da damga vergisini ödemezse geri verilmez."
+     ],
+     "ornek": "İhaleye esas bedeli 200.000 lira olan otomobil için teminat 20.000 liradır."
+    },
+    {
+     "b": "Eşyayı görme",
+     "m": [
+      "7",
+      "9"
+     ],
+     "p": [
+      "Satış sistemde ve Bakanlığın sayfalarında duyurulur. Gümrük ambarı dışındaki eşya, gümrükten alınan izin belgesiyle görülür.",
+      "Kaçakçılık davası süren eşyadan ve yeniden ihraç için satılan eşyadan örnek verilmez."
+     ]
+    },
+    {
+     "b": "Kimler giremez?",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Bakanlık personeli, eşi ve birinci derece kan ve kayın hısımları ihaleye katılamaz. Bunların çoğunluk hissesine sahip olduğu ya da yönetiminde bulunduğu şirketler de katılamaz.",
+      "Hile, tehdit ya da sahte belge kullananın teminatı gelir yazılır ve bir yıla kadar yasaklanır."
+     ],
+     "ornek": "Muayene memurunun kayınvalidesi birinci derece kayın hısımıdır, ihaleye giremez. Kardeşi ikinci derecedir, bu yasağa girmez."
+    }
+   ],
+   "temel": [
+    "Tasfiyelik eşya elektronik ortamda satışa sunulur.",
+    "Katılmak için üyelik ve teminat gerekir.",
+    "Bakanlık personeli ve yakınları ihaleye giremez."
+   ],
+   "sinav": [
+    "Eşya bilgileri karardan sonra on beş gün içinde sisteme girilir (m.4).",
+    "Bekletilmeyecek eşya yalnız açık teklifle satılır (m.4).",
+    "Teminat, ihaleye esas bedelin yüzde onudur; Tebliğde bir üst sınırı vardır (m.8).",
+    "İstenen teminat yedi iş günü içinde iade edilir (m.8).",
+    "Üyelik için 18 yaşı doldurmak gerekir (m.10).",
+    "Fesat ya da sahte belge kullanana bir yıla kadar yasak konur (m.13).",
+    "İşletme müdürlüğünden ayrılan bir yıl ihalelere giremez (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Teminat Türk parası olarak ve nakit yatırılır. Teminat mektubu bu sistemde geçmez."
+    },
+    {
+     "m": "10",
+     "p": "Teklif veren, eşyayı görmüş ve bu hâliyle kabul etmiş sayılır. “Fotoğrafta belli olmuyordu” itirazı bu yüzden zayıftır."
+    },
+    {
+     "m": "14",
+     "p": "Yasak yalnız personel için değildir: eşi ve birinci derece kan ve kayın hısımları ile bunların çoğunluk hissesine sahip olduğu şirketler de giremez."
+    },
+    {
+     "m": "13",
+     "p": "Bir takvim yılında iki kez bedel ödemeyen üç ay ihale dışı kalır; tekrarında bir yıla kadar yasak gelir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim giremez?",
+     "basliklar": [
+      "Kişi",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Tüm Bakanlık personeli, eşi, birinci derece hısımı",
+       "Bu durum sürdükçe"
+      ],
+      [
+       "İşletme müdürlüğündeki görevinden ayrılan",
+       "Bir yıl"
+      ],
+      [
+       "Bir yılda iki kez bedel ödemeyen",
+       "Üç ay"
+      ],
+      [
+       "İhaleye fesat karıştıran",
+       "Bir yıla kadar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "Bekletilmeyecek eşya sadece açık teklif usulüyle satışa sunulur",
+     "anlam": "Usul."
+    },
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "ihaleye esas bedelin % 10’udur",
+     "anlam": "Teminat."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "tedavülde olan nakit Türk Parası olarak",
+     "anlam": "Teminatın türü."
+    },
+    {
+     "m": "14",
+     "f": "2",
+     "alinti": "görevlerinden ayrıldıkları tarihten itibaren yapılacak ihalelere bir yıl süreyle giremezler",
+     "anlam": "Ayrılan personel."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "eihale-katilim-k1",
+     "deste": "sure",
+     "on": "Eşya kaç gün içinde sisteme girilir?",
+     "arka": "On beş",
+     "m": "4"
+    },
+    {
+     "id": "eihale-katilim-k2",
+     "deste": "oran",
+     "on": "Teminat oranı?",
+     "arka": "Yüzde on",
+     "m": "8"
+    },
+    {
+     "id": "eihale-katilim-k3",
+     "deste": "sure",
+     "on": "Teminat kaç günde iade edilir?",
+     "arka": "Yedi iş günü",
+     "m": "8"
+    },
+    {
+     "id": "eihale-katilim-k4",
+     "deste": "sure",
+     "on": "Ayrılan personel ne kadar giremez?",
+     "arka": "Bir yıl",
+     "m": "14"
+    },
+    {
+     "id": "eihale-katilim-k5",
+     "deste": "sure",
+     "on": "İki kez ödemeyen ne kadar dışarıda kalır?",
+     "arka": "Üç ay",
+     "m": "13"
+    },
+    {
+     "id": "eihale-katilim-k6",
+     "deste": "makam",
+     "on": "Tüzel kişi üyeliğini kim tamamlar?",
+     "arka": "Merkez Tasfiye İşletme Müdürlüğü",
+     "m": "10"
+    },
+    {
+     "id": "eihale-katilim-k7",
+     "deste": "kavram",
+     "on": "Tüzel kişinin kullanıcı adı?",
+     "arka": "Vergi numarası",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Katılım adımları",
+    "adimlar": [
+     {
+      "ad": "Üyelik",
+      "sure": "",
+      "ayrinti": "Form doldurulur, 18 yaş şartı aranır (m.10)."
+     },
+     {
+      "ad": "Teminat",
+      "sure": "",
+      "ayrinti": "İhaleye esas bedelin yüzde onu nakit yatırılır (m.8)."
+     },
+     {
+      "ad": "Eşyayı görme",
+      "sure": "",
+      "ayrinti": "Gümrük ambarı dışındaki eşya izin belgesiyle görülür (m.9)."
+     },
+     {
+      "ad": "Teklif",
+      "sure": "",
+      "ayrinti": "Verilen teklif geri çekilemez (m.11)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 gir, 10 teminat, 18 yaş, 7 iade."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Satan evden alıcı çıkmaz: personel, eş, birinci derece."
+    }
+   ],
+   "tuzak": [
+    "Teminat satış bedelinin değil, ihaleye esas bedelin yüzdesidir.",
+    "İki kez ödememenin yaptırımı ilk seferde bir yıl değil, üç aydır."
+   ]
+  },
+  {
+   "id": "usul",
+   "ad": "Teklif, satış, ödeme ve teslim",
+   "dk": 25,
+   "maddeler": [
+    "11",
+    "12",
+    "15",
+    "16"
+   ],
+   "amac": "Açık ve kapalı teklifin farkını, satış eşiğini, ödeme ve teslim sürelerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kapalı ve açık teklif",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Kapalı teklifte teklifler süre bitene kadar yalnız sahibince görülür. Açık teklifte tutarlar anlık görünür ama sahibi yazılmaz.",
+      "Kapalı teklif en az yedi gün sürer. Bitişe bir saatten az kala teklif gelirse süre önce otuz dakika, sonra en çok iki kez on beşer dakika uzar."
+     ],
+     "dikkat": "Açık teklifte süre uzatılmaz."
+    },
+    {
+     "b": "Kim kazanır?",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "En yüksek teklif, ihaleye esas bedelin yüzde yetmiş beşine ulaşırsa eşya satılır. Ulaşmazsa müdürlük o bedelle satabilir ya da yeniden satışa çıkarır.",
+      "Kapalı teklifte tutarlar eşitse önce veren, sonra sisteme önce üye olan, en son teminatı çok olan seçilir."
+     ],
+     "ornek": "İhaleye esas bedel 100.000 lira ise satış eşiği 75.000 liradır."
+    },
+    {
+     "b": "Ödeme",
+     "m": [
+      "11",
+      "15"
+     ],
+     "p": [
+      "Bedel, damga vergisi ve diğer yükler ihalenin tamamlanmasından sonra yedi gün içinde ödenir; bekletilmeyecek eşyada iki iş günüdür. Taksit yoktur.",
+      "Ödenmezse satış iptal edilir, teminat gelir yazılır. Süre bitmeden istenirse ek süre verilebilir ve faiz alınır."
+     ]
+    },
+    {
+     "b": "Teslim",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Alıcı eşyayı ödemeden sonra on gün, bekletilmeyecek eşyayı üç gün içinde alır.",
+      "Bedel tamamlanmadan ve imzalı şartname gelmeden eşya verilmez."
+     ],
+     "dikkat": "Şartname güvenli elektronik imzayla imzalandıysa ayrıca kâğıt istenmez."
+    },
+    {
+     "b": "İptal ve bildirim",
+     "m": [
+      "11",
+      "16"
+     ],
+     "p": [
+      "İşletme müdürlüğü gerekçesini yazarak ihaleyi ya da satışı teslimden sonra bile iptal edebilir. Yatırılan bedel iade edilir.",
+      "Bildirimler sistemden yapılır. SMS ile sistem çelişirse sistemdeki bilgi geçerlidir."
+     ],
+     "dikkat": "Satışı iptal edilen eşyayı süresinde ve aynen geri vermeyen alıcı, ihale bedelinin yüzde yirmisini öder."
+    }
+   ],
+   "temel": [
+    "Satış açık ya da kapalı teklifle yapılır, eşya en yüksek bedeli verene satılır.",
+    "Ödeme ve teslim süreleri bekletilmeyecek eşyada kısalır.",
+    "Bedel ödenmezse satış iptal olur, teminat gelir yazılır."
+   ],
+   "sinav": [
+    "Kapalı teklif süresi yedi günden az olamaz (m.11).",
+    "Teklif ihaleye esas bedelin yüzde yetmiş beşini bulursa satış yapılır (m.11).",
+    "Teklif geri çekilemez (m.11).",
+    "Bedel yedi gün içinde, bekletilmeyecek eşyada iki iş gününde ödenir (m.11).",
+    "Taksit yoktur (m.11).",
+    "Eşya ödemeden sonra on gün, bekletilmeyecek eşya üç gün içinde alınır (m.12).",
+    "Mücbir sebep, bittiği tarihten başlayarak üç iş günü içinde bildirilir (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "11",
+     "p": "Yüzde yetmiş beşin altındaki teklif kendiliğinden reddedilmez; müdürlük değerlendirip o bedelle satabilir ya da yeniden satışa çıkarır."
+    },
+    {
+     "m": "11",
+     "p": "Kapalı teklifte son saatte yeni teklif gelirse süre otuz dakika uzar; açık teklifte uzatma yapılmaz."
+    },
+    {
+     "m": "11",
+     "p": "Açık teklifte birinci ödeme yapmazsa ikinci teklif, yüzde yetmiş beş eşiğindeyse bağlayıcıdır; bu yüzden ikincinin teminatı da tutulur."
+    },
+    {
+     "m": "16",
+     "p": "SMS ile sistemdeki bilgi farklıysa sistem esas alınır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Açık ve kapalı teklif",
+     "basliklar": [
+      "Konu",
+      "Kapalı",
+      "Açık"
+     ],
+     "satirlar": [
+      [
+       "Teklifler görünür mü?",
+       "Süre bitene kadar yalnız sahibine",
+       "Anlık, isimsiz"
+      ],
+      [
+       "Süre uzar mı?",
+       "Evet",
+       "Hayır"
+      ],
+      [
+       "İkinci teklifin teminatı",
+       "Serbest kalır",
+       "Eşikteyse tutulur"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İşlem",
+      "Genel",
+      "Bekletilmeyecek"
+     ],
+     "satirlar": [
+      [
+       "Bedeli ödeme",
+       "7 gün",
+       "2 iş günü"
+      ],
+      [
+       "Eşyayı teslim alma",
+       "10 gün",
+       "3 gün"
+      ],
+      [
+       "Yeniden satışa çıkarma",
+       "En geç 1 ay",
+       "2 iş günü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "3",
+     "alinti": "eşyanın e-ihale süresi yedi günden az olamaz",
+     "anlam": "Kapalı teklif."
+    },
+    {
+     "m": "11",
+     "f": "5",
+     "alinti": "ihaleye esas bedelin en az yüzde yetmiş beşini bulması halinde satış yapılarak",
+     "anlam": "Satış eşiği."
+    },
+    {
+     "m": "11",
+     "f": "8",
+     "alinti": "İhale bedeli için taksitlendirme yapılmaz",
+     "anlam": "Ödeme."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "sistemde yer alan bilgiler esas alınır",
+     "anlam": "Farklı bilgi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "eihale-usul-k1",
+     "deste": "oran",
+     "on": "Satış eşiği?",
+     "arka": "İhaleye esas bedelin yüzde yetmiş beşi",
+     "m": "11"
+    },
+    {
+     "id": "eihale-usul-k2",
+     "deste": "sure",
+     "on": "Genel ödeme süresi?",
+     "arka": "Yedi gün",
+     "m": "11"
+    },
+    {
+     "id": "eihale-usul-k3",
+     "deste": "sure",
+     "on": "Bekletilmeyecek eşyada ödeme?",
+     "arka": "İki iş günü",
+     "m": "11"
+    },
+    {
+     "id": "eihale-usul-k4",
+     "deste": "sure",
+     "on": "Eşya ne zaman teslim alınır?",
+     "arka": "On gün içinde",
+     "m": "12"
+    },
+    {
+     "id": "eihale-usul-k5",
+     "deste": "sure",
+     "on": "Mücbir sebep başvurusu?",
+     "arka": "Üç iş günü",
+     "m": "15"
+    },
+    {
+     "id": "eihale-usul-k6",
+     "deste": "oran",
+     "on": "İptal edilen satışta eşya geri verilmezse?",
+     "arka": "İhale bedelinin yüzde yirmisi ödenir",
+     "m": "11"
+    },
+    {
+     "id": "eihale-usul-k7",
+     "deste": "kavram",
+     "on": "Eşit teklifte kim kazanır?",
+     "arka": "Önce veren",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Tekliften teslime",
+    "adimlar": [
+     {
+      "ad": "Teklif",
+      "sure": "",
+      "ayrinti": "Geri çekilemez (m.11)."
+     },
+     {
+      "ad": "Değerlendirme",
+      "sure": "",
+      "ayrinti": "Yüzde yetmiş beş eşiğine bakılır (m.11)."
+     },
+     {
+      "ad": "Ödeme",
+      "sure": "7 gün",
+      "ayrinti": "Bekletilmeyecek eşyada iki iş günü (m.11)."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "10 gün",
+      "ayrinti": "Bekletilmeyecek eşyada üç gün (m.12)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "75 eşik, 7 öde, 10 al."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Bozulan mal 2’de ödenir, 3’te alınır."
+    }
+   ],
+   "tuzak": [
+    "Yüzde yetmiş beşin altında teklif kendiliğinden geçersiz değildir.",
+    "Ek süre istemi sürenin bitiminden önce yapılmalıdır."
+   ]
+  }
+ ]
+}

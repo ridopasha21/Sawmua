@@ -1,0 +1,330 @@
+{
+ "id": "yarimzaman",
+ "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkı Yönetmeliği",
+ "kisa": "Yarım Zamanlı Çalışma",
+ "belge": "21.5.10108",
+ "aciklama": "Doğum ve evlat edinme sonrası yarım zamanlı çalışmanın şartları ve sonuçları.",
+ "konular": [
+  {
+   "id": "yarim",
+   "ad": "Yarım zamanlı çalışma hakkı",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13",
+    "15",
+    "16",
+    "17"
+   ],
+   "amac": "Doğum ya da evlat edinme sonrası yarım zamanlı çalışmanın şartlarını, süresini ve sonuçlarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Kim, ne zaman yararlanır?",
+     "m": [
+      "5",
+      "6",
+      "17"
+     ],
+     "p": [
+      "Doğum yapan memur, eşi doğum yapan memur ve evlat edinen memur yararlanır. Çocuğun hayatta olması ve memurun istemesi gerekir.",
+      "Dönem, doğum sonrası izinlerin bitmesiyle başlar ve mecburi ilköğretim çağının başladığı tarihi izleyen ay başına kadar sürer."
+     ],
+     "ornek": "Çocuğu iki yaşındayken memur olan baba, göreve başladıktan sonra bu hakkı isteyebilir."
+    },
+    {
+     "b": "Kim yararlanamaz?",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Şube müdürü ile dengi ve üstü yönetici unvanlı kadrolar ve yurt dışı teşkilatındaki memurlar yararlanamaz.",
+      "Bunların dışında bazı unvanlar, kamu hizmeti aksamasın diye ilgili bakanın önerisi ve Cumhurbaşkanlığının onayıyla kapsam dışına alınabilir."
+     ],
+     "dikkat": "Kendi unvanının durumu için kurumunun yayımladığı listeye bakmak gerekir."
+    },
+    {
+     "b": "Başvuru ve gün seçimi",
+     "m": [
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Memur dönem içinde istediği zaman başvurur, hangi gün ve saatte çalışmak istediğini de yazar. Kurum bir ay içinde sonuçlandırır.",
+      "Gün ve saati yetkili amir belirler. Haftada en az üç gün, günde en az üç en çok sekiz saat kuralı aşılamaz."
+     ],
+     "ornek": "Haftalık 40 saatin yarısı 20 saattir. İki gün 8, bir gün 4 saat çalışma üç gün kuralına uyar; iki gün 10’ar saat çalışma uymaz.",
+     "dikkat": "Öğle arasında ya da normal çalışma saatleri dışında çalışılamaz."
+    },
+    {
+     "b": "Aylığa ve hizmete etkisi",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Aylık, ek ödeme ve sosyal yardımın her biri yarı üzerinden ödenir. Bu, başlamayı izleyen ay başında uygulanır.",
+      "Derece ve kademe ilerlemesi için geçen süre de yarım sayılır. Yıllık izin ise 657’deki kadar kullanılır."
+     ],
+     "ornek": "10 Nisan’da yarım zamanlı çalışmaya başlayan memurun ödemeleri 1 Mayıs’tan itibaren yarıya iner."
+    },
+    {
+     "b": "Hakkın sona ermesi ve sürmesi",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Memurun normal çalışmaya dönmek istemesi, yönetici kadrosuna atanması ya da çocuğun ilkokula başlaması hakkı bitirir. Normal çalışmaya izleyen ay başında dönülür.",
+      "Aylıksız izin ve refakat izni yalnız ara verir. Geçici olarak yönetici görevine vekâlet eden memur da görev bitince yarım zamanlı çalışmaya döner."
+     ],
+     "ornek": "Altı ay şube müdürlüğüne vekâlet eden memur, vekâlet bitince hakkını kullanmaya devam eder."
+    }
+   ],
+   "temel": [
+    "Memur, çocuğu ilkokul çağına gelene kadar haftalık çalışmasını yarıya indirebilir.",
+    "Hak anne için de baba için de vardır; ikisi de memursa ikisi de kullanabilir.",
+    "Aylık ve hizmet süresi de yarım sayılır."
+   ],
+   "sinav": [
+    "Başvuru en geç bir ayda sonuçlanır (m.8).",
+    "Haftada en az üç gün çalışılır (m.9).",
+    "Günde üç saatten az, sekiz saatten çok çalışılamaz (m.9).",
+    "Gün ve saatler ocak ve temmuzda, yılda iki kez değiştirilebilir (m.9).",
+    "Kadın memura ayrıca süt izni verilmez (m.9).",
+    "Şube müdürü ve üstü yöneticiler ile yurt dışında görevliler yararlanamaz (m.10).",
+    "Ödemeler, başlamayı izleyen ay başından itibaren yarıya iner (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Başvuru yalnız şartlar yönünden değerlendirilir. Hizmet ihtiyacı hakkı vermemenin değil, gün ve saati belirlemenin ölçüsüdür."
+    },
+    {
+     "m": "13",
+     "p": "Derece ve kademe ilerlemesinde geçen süre yarım sayılır; iki yıl çalışan memur bu açıdan bir yıl kazanır."
+    },
+    {
+     "m": "16",
+     "p": "Aylıksız izin hakkı bitirmez, dönüşte devam edilir. Memurun kendi isteğiyle normal çalışmaya dönmesi ise hakkı sona erdirir ve aynı çocuk için yeniden kullanılamaz."
+    },
+    {
+     "m": "17",
+     "p": "Çocuk memuriyetten önce doğmuş olsa da göreve başladıktan sonra bu haktan yararlanılabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Neler yarıya iner?",
+     "basliklar": [
+      "Konu",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Haftalık çalışma",
+       "Yarısı"
+      ],
+      [
+       "Mali haklar ve sosyal yardımlar",
+       "Her ödeme unsurunun yarısı"
+      ],
+      [
+       "Derece ve kademe için hizmet süresi",
+       "Yarım sayılır"
+      ],
+      [
+       "Yıllık izin ve mazeret izni",
+       "657’deki süre kadar, yarıya inmez"
+      ]
+     ]
+    },
+    {
+     "ad": "Hak ne zaman biter, ne zaman bitmez?",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Kendi isteğiyle normal çalışmaya dönme",
+       "Biter"
+      ],
+      [
+       "Çocuğun ilkokula başlaması",
+       "Biter"
+      ],
+      [
+       "Aylıksız izin",
+       "Dönüşte devam eder"
+      ],
+      [
+       "Refakat izni",
+       "Dönüşte devam eder"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "müracaat tarihinden itibaren en geç bir ay içinde sonuçlandırılır",
+     "anlam": "Bir ay."
+    },
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "Haftalık çalışma günü 3 günden az olamaz",
+     "anlam": "Üç gün."
+    },
+    {
+     "m": "9",
+     "f": "6",
+     "alinti": "her iki eş de faydalanır",
+     "anlam": "İki eş."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "yarım zamanlı çalışmaya başladığı tarihi izleyen ay başından itibaren",
+     "anlam": "Ödeme."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "yarimzaman-yarim-k1",
+     "deste": "sure",
+     "on": "Başvuru ne zaman sonuçlanır?",
+     "arka": "En geç bir ay içinde",
+     "m": "8"
+    },
+    {
+     "id": "yarimzaman-yarim-k2",
+     "deste": "sayi",
+     "on": "Haftada en az kaç gün çalışılır?",
+     "arka": "Üç",
+     "m": "9"
+    },
+    {
+     "id": "yarimzaman-yarim-k3",
+     "deste": "sayi",
+     "on": "Günlük çalışma sınırları?",
+     "arka": "En az üç, en çok sekiz saat",
+     "m": "9"
+    },
+    {
+     "id": "yarimzaman-yarim-k4",
+     "deste": "kavram",
+     "on": "Gün ve saatler hangi aylarda değişir?",
+     "arka": "Ocak ve temmuz",
+     "m": "9"
+    },
+    {
+     "id": "yarimzaman-yarim-k5",
+     "deste": "kavram",
+     "on": "Kimler yararlanamaz?",
+     "arka": "Şube müdürü ve üstü yöneticiler, yurt dışında görevliler",
+     "m": "10"
+    },
+    {
+     "id": "yarimzaman-yarim-k6",
+     "deste": "kavram",
+     "on": "Hizmet süresi nasıl sayılır?",
+     "arka": "Yarım",
+     "m": "13"
+    },
+    {
+     "id": "yarimzaman-yarim-k7",
+     "deste": "kavram",
+     "on": "Dönem ne zaman biter?",
+     "arka": "Mecburi ilköğretim çağının başladığı tarihi izleyen ay başında",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu haktan yararlanabilir miyim?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Yönetici unvanlı kadroda ya da yurt dışında mı görevlisin?",
+      "secenek": [
+       [
+        "Evet",
+        "n"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Çocuk ilkokul çağına geldi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "s"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Aynı çocuk için bu hakkı kendi isteğinle bıraktın mı?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "n": {
+      "sonuc": "Yararlanamaz.",
+      "m": "10"
+     },
+     "s": {
+      "sonuc": "Dönem bitmiştir.",
+      "m": "5"
+     },
+     "k": {
+      "sonuc": "Aynı çocuk için yeniden yararlanılamaz.",
+      "m": "6"
+     },
+     "e": {
+      "sonuc": "Unvanı ayrıca kapsam dışına alınmadıysa istek üzerine yararlanır.",
+      "m": "6"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Üç gün, üç saat, sekiz saat."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yarım iş, yarım aylık, yarım hizmet."
+    }
+   ],
+   "tuzak": [
+    "Hak yalnız kadın memura özgü değildir.",
+    "İlkokula başlama yaşı doldu diye aynı gün değil, izleyen ay başında dönülür."
+   ]
+  }
+ ]
+}

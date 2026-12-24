@@ -1,0 +1,287 @@
+{
+ "id": "satissonrasi",
+ "ad": "Satış Sonrası Hizmetler Yönetmeliği",
+ "kisa": "Satış Sonrası Hizmetler",
+ "belge": "7.5.19783",
+ "aciklama": "Yetkili servis, yeterlilik belgesi, tamir süresi, geçici mal ve yedek parça.",
+ "konular": [
+  {
+   "id": "servis",
+   "ad": "Servis, tamir süresi ve yedek parça",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "amac": "Kullanım ömrü boyunca verilecek servis hizmetini ve servisin yükümlülüklerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kullanım ömrü ve servis",
+     "m": [
+      "4",
+      "5",
+      "6"
+     ],
+     "p": [
+      "Her mal grubunun ekli listede bir kullanım ömrü vardır. Üretici ya da ithalatçı bu süre boyunca bakım, onarım ve yedek parça sağlar.",
+      "Bunun için Bakanlıktan satış sonrası hizmet yeterlilik belgesi alır ve listede yazan sayıda servis kurar."
+     ],
+     "dikkat": "Garanti süresi en az iki yıldır; kullanım ömrü bundan uzun olabilir."
+    },
+    {
+     "b": "Tamir süresi",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Tamir, listedeki azami süreyi aşamaz. Garanti içinde bildirimle, garanti dışında malın servise verilmesiyle süre başlar.",
+      "Bildirimi yaptığını tüketici, tamirin bittiğini haber verdiğini servis kanıtlar."
+     ],
+     "ornek": "Garantideki telefon için 2 Mart’ta e-postayla arıza bildirildi, telefon 5 Mart’ta teslim edildi. Süre 2 Mart’ta başlar."
+    },
+    {
+     "b": "Geçici mal ve masraflar",
+     "m": [
+      "14",
+      "10"
+     ],
+     "p": [
+      "Garanti içindeki arıza on iş gününde giderilemezse üretici ya da ithalatçı, tamir bitene kadar benzer bir mal verir.",
+      "Garanti süresinde kargo, nakliye ya da servis elemanının yol gideri istenemez. Kılavuza aykırı kullanım bunun dışındadır."
+     ]
+    },
+    {
+     "b": "Garanti bittikten sonra",
+     "m": [
+      "10",
+      "12",
+      "13"
+     ],
+     "p": [
+      "Ücretli onarımdan sonra aynı arıza bir yıl içinde yinelenirse yeniden ücret alınmaz.",
+      "Takılan parçaya en az altı ay garanti verilir. Değişen eski parça tüketiciye iade edilir."
+     ],
+     "ornek": "Garantisi bitmiş buzdolabının motoru ücretle onarıldı, sekiz ay sonra aynı arıza çıktı. İkinci onarım için ücret alınamaz."
+    },
+    {
+     "b": "Birlikte sorumluluk",
+     "m": [
+      "14",
+      "8"
+     ],
+     "p": [
+      "Servis ayrı bir şirket olsa da üretici ve ithalatçı onunla birlikte sorumludur.",
+      "Yazılı uyarıya rağmen aykırılık düzeltilmezse yeterlilik belgesi iptal edilir."
+     ],
+     "dikkat": "İthalatçı işi bıraksa bile garanti boyunca satıcı, üretici ve yeni ithalatçı sorumlu olur."
+    }
+   ],
+   "temel": [
+    "Üretici ve ithalatçı, malın kullanım ömrü boyunca bakım ve onarım sağlamak zorundadır.",
+    "Bunun için yeterlilik belgesi alır ve yetkili servis kurar.",
+    "Tamir, malın listesinde yazan azami süreyi geçemez."
+   ],
+   "sinav": [
+    "Yeterlilik belgesi iki yıl geçerlidir (m.7).",
+    "Garanti içinde nakliye ve kargo ücreti istenemez (m.10).",
+    "On iş gününde giderilemeyen arızada geçici mal verilir (m.14).",
+    "Garanti dışında aynı arıza bir yıl içinde yinelenirse ücret alınmaz (m.10).",
+    "Garanti dışında takılan parçaya en az altı ay garanti verilir (m.10).",
+    "Yedek parça satışından kaçınılamaz (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Kullanım ömrü ile garanti süresi ayrıdır. Garanti bitse de servis ve yedek parça yükümlülüğü ömür boyunca sürer."
+    },
+    {
+     "m": "10",
+     "p": "Garanti içinde süre arızanın bildirildiği gün, garanti dışında malın servise teslim edildiği gün başlar."
+    },
+    {
+     "m": "14",
+     "p": "Servis ayrı bir şirket olsa da üretici ya da ithalatçı onunla birlikte sorumludur."
+    },
+    {
+     "m": "13",
+     "p": "Değişen parça garanti içinde gösterilir, garanti dışında geri verilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Garanti içinde ve dışında",
+     "basliklar": [
+      "Konu",
+      "Garanti içinde",
+      "Garanti dışında"
+     ],
+     "satirlar": [
+      [
+       "Tamir süresinin başlangıcı",
+       "Arızanın bildirimi",
+       "Malın servise teslimi"
+      ],
+      [
+       "Değişen parça",
+       "Tüketiciye gösterilir",
+       "Tüketiciye iade edilir"
+      ],
+      [
+       "Kargo ve ulaşım",
+       "Ücret istenemez",
+       "Bu yasak garanti süresi için yazılmıştır"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Yeterlilik belgesi",
+       "2 yıl"
+      ],
+      [
+       "Geçici mal verme sınırı",
+       "10 iş günü"
+      ],
+      [
+       "Yinelenen arızada ücretsizlik",
+       "1 yıl"
+      ],
+      [
+       "Garanti dışı takılan parça",
+       "En az 6 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "yeterlilik belgesi geçerlilik süresi iki yıldır",
+     "anlam": "Belge."
+    },
+    {
+     "m": "10",
+     "f": "6",
+     "alinti": "bir yıl içerisinde aynı arızanın tekrarı halinde tüketiciden herhangi bir isim altında ücret istenemez",
+     "anlam": "Aynı arıza."
+    },
+    {
+     "m": "10",
+     "f": "7",
+     "alinti": "altı aydan aşağı olmamak üzere bir garanti süresi verilir",
+     "anlam": "Takılan parça."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "tüketicilerin talebi üzerine yedek parça satışından kaçınamazlar",
+     "anlam": "Yedek parça."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "satissonrasi-servis-k1",
+     "deste": "sure",
+     "on": "Yeterlilik belgesinin süresi?",
+     "arka": "İki yıl",
+     "m": "7"
+    },
+    {
+     "id": "satissonrasi-servis-k2",
+     "deste": "sure",
+     "on": "Geçici mal ne zaman verilir?",
+     "arka": "Arıza on iş gününde giderilemezse",
+     "m": "14"
+    },
+    {
+     "id": "satissonrasi-servis-k3",
+     "deste": "sure",
+     "on": "Garanti dışı takılan parçanın garantisi?",
+     "arka": "En az altı ay",
+     "m": "10"
+    },
+    {
+     "id": "satissonrasi-servis-k4",
+     "deste": "sure",
+     "on": "Aynı arıza ne kadar süre içinde yinelenirse ücretsizdir?",
+     "arka": "Bir yıl",
+     "m": "10"
+    },
+    {
+     "id": "satissonrasi-servis-k5",
+     "deste": "kavram",
+     "on": "Özel servis nedir?",
+     "arka": "Üretici ya da ithalatçıya bağlı olmayan servis",
+     "m": "4"
+    },
+    {
+     "id": "satissonrasi-servis-k6",
+     "deste": "kavram",
+     "on": "Kullanım ömrü ne zaman başlar?",
+     "arka": "Malın tüketiciye tesliminde",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Garantideki malın servisteki yolu",
+    "adimlar": [
+     {
+      "ad": "Arıza bildirimi",
+      "sure": "",
+      "ayrinti": "Tamir süresi başlar (m.10)."
+     },
+     {
+      "ad": "Teslim belgesi",
+      "sure": "",
+      "ayrinti": "Servis ya da satıcı düzenler (m.11, 14)."
+     },
+     {
+      "ad": "Geçici mal",
+      "sure": "10 iş günü",
+      "ayrinti": "Bu sürede onarılmazsa verilir (m.14)."
+     },
+     {
+      "ad": "Onarım",
+      "sure": "Azami süre",
+      "ayrinti": "Mal grubunun listesindeki süreyi geçemez (m.10)."
+     },
+     {
+      "ad": "Servis fişi",
+      "sure": "",
+      "ayrinti": "Yapılan iş yazılır (m.11)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 yıl belge, 10 iş günü, 1 yıl, 6 ay."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Garanti biter, servis bitmez."
+    }
+   ],
+   "tuzak": [
+    "Garantisi biten mal için de servis hizmeti sürer.",
+    "Tüketici istemezse geçici mal verilmez; istemediğini üretici ya da ithalatçı kanıtlar."
+   ]
+  }
+ ]
+}

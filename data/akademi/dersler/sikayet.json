@@ -1,0 +1,287 @@
+{
+ "id": "sikayet",
+ "ad": "Devlet Memurlarının Şikâyet ve Müracaatları Yönetmeliği",
+ "kisa": "Şikâyet ve Müracaat",
+ "belge": "3.5.85743",
+ "aciklama": "Şikâyet yolu, karar yeri, süreler, itiraz ve ihbar yükümlülüğü.",
+ "konular": [
+  {
+   "id": "sikayet",
+   "ad": "Şikâyet ve müracaat usulü",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "amac": "Memurun nasıl şikâyet edeceğini, kimin karar vereceğini ve süreleri öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İki ayrı hak: şikâyet ve müracaat",
+     "m": [
+      "3",
+      "11"
+     ],
+     "p": [
+      "Amirin bir işlemi memuru etkilediyse şikâyet edilir. Memurun kurumla ilgili resmî ya da kişisel bir isteği varsa müracaat edilir.",
+      "Bunların yanında bir de yükümlülük vardır: görev sırasında öğrenilen suç yetkili yere bildirilir."
+     ],
+     "ornek": "Haksız yazıldığını düşündüğü yazıya karşı çıkan memur şikâyet, izin planının değişmesini isteyen memur müracaat etmiş olur."
+    },
+    {
+     "b": "Kime ve nasıl?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "En yakın amirden başlanır, yukarı doğru gidilir. Şikâyet edilen kişi bu zincirdeyse atlanır; insan kendi hakkındaki şikâyeti alamaz.",
+      "Yazılı şikâyet dilekçeyle yapılır. Sözlü şikâyette iki taraf da tutanak isteyebilir."
+     ],
+     "ornek": "Memur şube müdüründen şikâyetçiyse dilekçesini şube müdürüne değil, bir üst amire verir."
+    },
+    {
+     "b": "Karar ve süreler",
+     "m": [
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Kararı şikâyet edilenin ilk disiplin amiri verir. Dilekçe yetkisiz amire geldiyse görüşünü ekleyip üç günde gönderir.",
+      "Dilekçe yetkili yere ulaştıktan sonra otuz gün içinde karar verilip sahibine bildirilir."
+     ],
+     "ornek": "Dilekçe 4 Mayıs’ta yetkili amire ulaştıysa karar en geç 3 Haziran’da tebliğ edilmiş olmalıdır."
+    },
+    {
+     "b": "İtiraz",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Hem şikâyet eden hem şikâyet edilen, tebliği izleyen on gün içinde bir üst yere itiraz edebilir.",
+      "Bu hak bir kez kullanılır. İtirazda da aynı usul uygulanır."
+     ]
+    },
+    {
+     "b": "Koruma ve sorumluluk",
+     "m": [
+      "10",
+      "14"
+     ],
+     "p": [
+      "Şikâyet hakkını usulüne göre kullanan memura ceza verilemez. İhbarda bulunan memurun çalışma koşulları da ağırlaştırılamaz.",
+      "Usulüne uygun şikâyeti zamanında incelemeyen amir ise disiplin cezası alır."
+     ],
+     "ornek": "Kaçakçılığı bildiren memurun, bildirdiği için gece nöbetine alınması yasaktır."
+    }
+   ],
+   "temel": [
+    "Şikâyet, amirin ya da kurumun memura uyguladığı idari eylem ve işleme karşıdır.",
+    "Müracaat, memurun resmî ya da kişisel işi için kuruma başvurmasıdır.",
+    "İkisinde de silsile izlenir, yani en yakın amirden başlanır."
+   ],
+   "sinav": [
+    "Şikâyet sözlü de yazılı da olabilir (m.5).",
+    "Şikâyet edilen amir atlanır (m.5).",
+    "Kararı şikâyet edilenin ilk disiplin amiri verir (m.6).",
+    "Karar yetkisi olmayan amir üç gün içinde iletir (m.6).",
+    "İşlemler otuz gün içinde bitirilir (m.8).",
+    "Karara bir defaya mahsus on gün içinde itiraz edilir (m.9).",
+    "Suç oluşturan durumu bildirmek yükümlülüktür (m.11).",
+    "Toplu şikâyet yasağını koyan madde kaldırılmıştır (m.4)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Sözlü şikâyet tutanağa bağlanabilir. Amir tutanak isterse ve memur kaçınırsa şikâyet hiç yapılmamış sayılır."
+    },
+    {
+     "m": "6",
+     "p": "Karar, şikâyet edenin değil şikâyet edilenin disiplin amirindedir."
+    },
+    {
+     "m": "8",
+     "p": "Otuz gün dilekçenin verildiği günden değil, karar vermeye yetkili yere ulaştığı tarihten sayılır."
+    },
+    {
+     "m": "10",
+     "p": "Şikâyet eden cezalandırılamaz; usule aykırı kullanma ya da şikâyet ederken suç işleme bunun dışındadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Şikâyet ile müracaat",
+     "basliklar": [
+      "Konu",
+      "Şikâyet",
+      "Müracaat"
+     ],
+     "satirlar": [
+      [
+       "Neye ilişkin?",
+       "Amirin ya da kurumun idari eylem ve işlemi",
+       "Memurun resmî ve şahsi işleri"
+      ],
+      [
+       "Kim karar verir?",
+       "Şikâyet edilenin ilk disiplin amiri",
+       "Konuyu çözmeye yetkili yer"
+      ],
+      [
+       "Yetkisiz amir ne yapar?",
+       "3 günde iletir",
+       "3 günde iletir"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Yetkisiz amirin iletmesi",
+       "3 gün"
+      ],
+      [
+       "İnceleme, karar ve tebliğ",
+       "30 gün"
+      ],
+      [
+       "İtiraz",
+       "10 gün, bir kez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "silsile yolu ile ve şikayet edilen amirler atlanarak yapılır",
+     "anlam": "Yol."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "Şikayet hakkında karar verme yetkisi şikayet edilenin ilk disiplin amirine aittir",
+     "anlam": "Karar yeri."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "bir defaya mahsus olmak üzere kararın kendilerine tebliğini izleyen 10 gün içinde bir üst mercie itiraz edebilirler",
+     "anlam": "İtiraz."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "İhbar yükümlülüğünü yerine getiren Devlet memurlarına ihbarlarından dolayı bir ceza verilemez",
+     "anlam": "Koruma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sikayet-sikayet-k1",
+     "deste": "makam",
+     "on": "Şikâyete kim karar verir?",
+     "arka": "Şikâyet edilenin ilk disiplin amiri",
+     "m": "6"
+    },
+    {
+     "id": "sikayet-sikayet-k2",
+     "deste": "sure",
+     "on": "Yetkisiz amir ne kadar sürede iletir?",
+     "arka": "3 gün",
+     "m": "6"
+    },
+    {
+     "id": "sikayet-sikayet-k3",
+     "deste": "sure",
+     "on": "Karar ve tebliğ ne zamana kadar biter?",
+     "arka": "Yetkili yere ulaştığı tarihi izleyen 30 gün",
+     "m": "8"
+    },
+    {
+     "id": "sikayet-sikayet-k4",
+     "deste": "sure",
+     "on": "İtiraz süresi?",
+     "arka": "Tebliği izleyen 10 gün",
+     "m": "9"
+    },
+    {
+     "id": "sikayet-sikayet-k5",
+     "deste": "sayi",
+     "on": "Kaç kez itiraz edilebilir?",
+     "arka": "Bir kez",
+     "m": "9"
+    },
+    {
+     "id": "sikayet-sikayet-k6",
+     "deste": "kavram",
+     "on": "Memur öğrendiği suçu bildirmek zorunda mı?",
+     "arka": "Evet, yükümlülüktür",
+     "m": "11"
+    },
+    {
+     "id": "sikayet-sikayet-k7",
+     "deste": "kavram",
+     "on": "Sözlü şikâyet geçerli midir?",
+     "arka": "Evet; tutanak istenirse düzenlenir",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir şikâyetin yolu",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "",
+      "ayrinti": "En yakın amire; şikâyet edilen amir atlanır (m.5)."
+     },
+     {
+      "ad": "İletme",
+      "sure": "3 gün",
+      "ayrinti": "Yetkisiz amir görüşünü ekler (m.6)."
+     },
+     {
+      "ad": "Karar ve tebliğ",
+      "sure": "30 gün",
+      "ayrinti": "Yetkili amire ulaşmasından sonra (m.8)."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "10 gün",
+      "ayrinti": "Bir üst yere, bir kez (m.9)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 ilet, 30 bitir, 10 itiraz et."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Hakkında şikâyet edilen, kendi dosyasına bakmaz."
+    }
+   ],
+   "tuzak": [
+    "Şikâyet edilen de karara itiraz edebilir, bu hak yalnız şikâyetçinin değildir.",
+    "İhbar isteğe bağlı değildir; şikâyet ise haktır."
+   ]
+  }
+ ]
+}

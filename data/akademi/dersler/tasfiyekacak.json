@@ -1,0 +1,338 @@
+{
+ "id": "tasfiyekacak",
+ "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Taşıtlar, Seri No: 1)",
+ "kisa": "Kaçak Eşya Tasfiyesi",
+ "belge": "9.5.29011",
+ "aciklama": "Kaçak eşya ve taşıtta elkoyma, rızaen teslim, alıkoyma, teminat ve tasfiye adımları.",
+ "konular": [
+  {
+   "id": "kacak",
+   "ad": "Kaçak eşyada elkoymadan tasfiyeye",
+   "dk": 30,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "amac": "Kaçak eşyanın ve taşıtın elkoyma, rızaen teslim, alıkoyma ve tasfiye adımlarını süreleriyle öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Elkoyma nasıl yapılır?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Eşya ya da taşıt gönüllü verilmezse elkonulur. İşlem yirmi dört saat içinde hâkimin onayına sunulur.",
+      "Hâkim, elkoymadan başlayarak kırk sekiz saat içinde kararını açıklamazsa elkoyma kendiliğinden kalkar."
+     ],
+     "ornek": "Eşyaya pazartesi saat 10.00’da elkonuldu. Onaya en geç salı 10.00’da sunulur, karar en geç çarşamba 10.00’da açıklanır."
+    },
+    {
+     "b": "Rızaen teslim",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Kişi eşyayı kendi isteğiyle verirse imzalı beyanı alınır ve tutanakla muhafaza altına alınır.",
+      "Bu işlem elkoymayla aynı sonucu doğurur, ayrıca karar istenmez. Tutanağın tarihi elkoyma tarihi sayılır."
+     ],
+     "dikkat": "Beyan imzalı olmalıdır; sözlü rıza yetmez."
+    },
+    {
+     "b": "Taşıt ne zaman alıkonulur?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Üç durumda alıkoyma kararı istenir: taşıtın Kanunun 13. maddesinin birinci fıkrasının (a) bendine girmesi, Türkiye’de sicile kayıtlı olmaması, soruşturma sürerken kaçakçılıkta yeniden kullanılması.",
+      "İl sınırları içinde tasfiye işletme müdürlüğü varsa taşıt önce oraya teslim edilir."
+     ],
+     "ornek": "Yabancı plakalı ve Türkiye’de sicili olmayan minibüste kaçak eşya bulunursa alıkoyma kararı istenir."
+    },
+    {
+     "b": "Eşyanın tasfiyeye gönderilmesi",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Eşya ambara alınınca gümrük idaresine haber verilir. Kanundaki süre dolunca gümrük müdürlüğü tespit ve tahakkuk belgesi düzenler: bekletilmeyecek eşyada iki iş günü, diğerinde on gün.",
+      "Bozulacak ya da saklanması ağır yük olan eşya için süre beklenmeden sulh ceza hâkimliğinden tasfiye kararı istenebilir."
+     ],
+     "dikkat": "Kaçak zannıyla elkonulan akaryakıt bu düzenin dışındadır."
+    },
+    {
+     "b": "Taşıtın iadesi ve tasfiyesi",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Sahibi otuz gün içinde taşıtın değeri kadar teminat verirse taşıt geri verilir. Vermezse izleyen on gün içinde belge süreci başlar.",
+      "Teminatla alınmayan deniz taşıtı en yakın liman işletmesine bırakılır. Masrafı karşılandıkça tasfiye edilmez."
+     ]
+    },
+    {
+     "b": "Taklit eşya",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Kaçak olduğu kadar taklit olduğundan da şüphelenilen eşya, bir gümrük işlemiyle bağlantılıysa gümrük ambarına alınır.",
+      "Yurt içinde yakalanmış ve gümrükle bağı kurulamamışsa milli emlak birimlerine gider. 5607’ye göre dava açılırsa gümrük ambarına alınabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Kaçak eşya ya rızaen teslim alınır ya da elkonulur.",
+    "Elkoyma hâkim onayına gider; rızaen teslimde ayrı karar aranmaz.",
+    "Taşıt teminatla geri alınabilir; alınmazsa tasfiye için belge düzenlenir."
+   ],
+   "sinav": [
+    "Elkoyma yirmi dört saat içinde hâkim onayına sunulur (m.4).",
+    "Hâkim kırk sekiz saat içinde kararını açıklar, yoksa elkoyma kalkar (m.4).",
+    "Rızaen teslim tutanağının tarihi elkoyma tarihidir (m.5).",
+    "Taşıt için teminat otuz gün içinde verilir (m.8).",
+    "Bekletilmeyecek eşyada belge iki iş günü, diğerinde on gün içinde düzenlenir (m.7).",
+    "Mahkeme kararı işletme müdürlüğüne en geç iki iş günü içinde bildirilir (m.7).",
+    "Gümrük işlemiyle bağı olmayan taklit eşyayı gümrük kural olarak teslim almaz (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Rızaen teslimde kişinin imzalı beyanı esastır. Beyan yoksa teslim rızaya dayanmış sayılmaz, elkoyma yoluna gidilir."
+    },
+    {
+     "m": "6",
+     "p": "Alıkoyma her taşıt için değildir: gizli tertibatlı taşıt gibi m.13/1-a kapsamındakiler, Türkiye’de sicile kayıtlı olmayanlar ve suçta tekrar kullanılanlar için istenir."
+    },
+    {
+     "m": "7",
+     "p": "Bekletilmeyecek eşyada bir aylık, diğer eşyada altı aylık sürenin dolması beklenmeden de sulh ceza hâkimliğinden tasfiye kararı istenebilir."
+    },
+    {
+     "m": "8",
+     "p": "Deniz taşıtında masraflar sahibi ya da donatanı tarafından karşılandıkça tasfiyeye gidilmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İşlem",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Elkoymayı hâkime sunma",
+       "24 saat",
+       "4"
+      ],
+      [
+       "Hâkimin kararı",
+       "Elkoymadan itibaren 48 saat",
+       "4"
+      ],
+      [
+       "Taşıt için teminat",
+       "30 gün",
+       "8"
+      ],
+      [
+       "Bekletilmeyecek eşyada belge",
+       "2 iş günü",
+       "7"
+      ],
+      [
+       "Diğer eşyada belge",
+       "10 gün",
+       "7"
+      ],
+      [
+       "Mahkeme kararını bildirme",
+       "2 iş günü",
+       "7"
+      ]
+     ]
+    },
+    {
+     "ad": "Elkoyma ve rızaen teslim",
+     "basliklar": [
+      "Soru",
+      "Elkoyma",
+      "Rızaen teslim"
+     ],
+     "satirlar": [
+      [
+       "Kişi razı mı?",
+       "Hayır",
+       "Evet, imzalı beyan verir"
+      ],
+      [
+       "Hâkim onayı",
+       "Gerekir",
+       "Ayrı karar aranmaz"
+      ],
+      [
+       "Sonucu",
+       "Eşya elkonulmuş olur",
+       "Aynı sonucu doğurur"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "yirmidört saat içinde görevli hâkimin onayına sunulur",
+     "anlam": "Onay."
+    },
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "aksi hâlde elkoyma kendiliğinden kalkar",
+     "anlam": "Karar gelmezse."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "ayrı bir elkoyma/alıkoyma kararı aranmaz",
+     "anlam": "Rızaen teslim."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "otuz gün içinde gümrük idaresine teslim edilmesi halinde, araç sahibine iade edilir",
+     "anlam": "Taşıt iadesi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tasfiyekacak-kacak-k1",
+     "deste": "sure",
+     "on": "Elkoyma hâkime ne zaman sunulur?",
+     "arka": "Yirmi dört saat içinde",
+     "m": "4"
+    },
+    {
+     "id": "tasfiyekacak-kacak-k2",
+     "deste": "sure",
+     "on": "Taşıt için teminat süresi?",
+     "arka": "Otuz gün",
+     "m": "8"
+    },
+    {
+     "id": "tasfiyekacak-kacak-k3",
+     "deste": "sure",
+     "on": "Bekletilmeyecek eşyada belge süresi?",
+     "arka": "İki iş günü",
+     "m": "7"
+    },
+    {
+     "id": "tasfiyekacak-kacak-k4",
+     "deste": "sure",
+     "on": "Diğer eşyada belge süresi?",
+     "arka": "On gün",
+     "m": "7"
+    },
+    {
+     "id": "tasfiyekacak-kacak-k5",
+     "deste": "makam",
+     "on": "Erken tasfiye kararını kim verir?",
+     "arka": "Sulh ceza hâkimliği",
+     "m": "7"
+    },
+    {
+     "id": "tasfiyekacak-kacak-k6",
+     "deste": "makam",
+     "on": "Alıkonulan taşıt öncelikle nereye verilir?",
+     "arka": "İl sınırında varsa işletme müdürlüğüne",
+     "m": "6"
+    },
+    {
+     "id": "tasfiyekacak-kacak-k7",
+     "deste": "kavram",
+     "on": "Rızaen teslimin tarihi neyin tarihidir?",
+     "arka": "Elkoyma ya da alıkoymanın",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Eşya nasıl alınır?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Kişi eşyayı rızasıyla teslim ediyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "İmzalı beyanı var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "r"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Hâkim kırk sekiz saat içinde onayladı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "e"
+       ],
+       [
+        "Hayır",
+        "k"
+       ]
+      ]
+     },
+     "r": {
+      "sonuc": "Muhafaza altına alınır, ayrı karar aranmaz.",
+      "m": "5"
+     },
+     "e": {
+      "sonuc": "Elkoyma sürer.",
+      "m": "4"
+     },
+     "k": {
+      "sonuc": "Elkoyma kalkar; başvurursa eşya sahibine verilir.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "24 sun, 48 karar, 30 teminat."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İmza varsa hâkim yolu kısalır."
+    }
+   ],
+   "tuzak": [
+    "Kırk sekiz saat, onaya sunulduğu andan değil elkoymadan başlar.",
+    "On günlük belge süresi bekletilmeyecek eşyaya uygulanmaz; orada iki iş günüdür."
+   ]
+  }
+ ]
+}
