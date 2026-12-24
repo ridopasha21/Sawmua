@@ -180,6 +180,9 @@ DERS = [
     (r'2863 sayılı', '2863'),
     (r'dış hatlara sefer', 'gemigiris'),
     (r'türkiye limanları ve iskeleleri arasında deniz', 'denizgozetim'),
+    (r'nakit kontrolleri genelgesi', 'nakit'),
+    (r'ticaret bakanlığı döner sermaye', 'donersermaye'),
+    (r'5607 sayılı kaçakçılıkla mücadele kanununa göre elkonulan akaryakıt', 'akaryakit'),
 ]
 
 
