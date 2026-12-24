@@ -1104,6 +1104,260 @@
     "Deniz ve havada mühür hiç yapılmaz değil, gerekli görülürse yapılır.",
     "30 gün idarenin karar süresidir; başvuru süresi üç yıldır."
    ]
+  },
+  {
+   "id": "kiymet",
+   "ad": "Bağlayıcı bilgi, menşe ve gümrük kıymeti",
+   "dk": 25,
+   "maddeler": [
+    "28",
+    "29",
+    "31",
+    "38",
+    "39",
+    "40",
+    "41",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "53",
+    "55",
+    "56",
+    "57"
+   ],
+   "amac": "Eşyanın tarifesini, menşeini ve kıymetini belirleyen kuralları süreleriyle öğrenmek.",
+   "temel": [
+    "Bir eşyanın vergisini üç soru belirler: Bu ne (tarife), nereli (menşe), kaça (kıymet)?",
+    "Tereddüdü olan kişi, işlemden önce idareden yazılı ve bağlayıcı bilgi isteyebilir.",
+    "Kıymette önce satış bedeline bakılır. O olmazsa sıradaki yönteme geçilir; yöntem atlanmaz."
+   ],
+   "sinav": [
+    "BTB başvurusu ve BMB başvurusu yalnız bir kalem eşya için yapılır (m.28, 29).",
+    "BMB, belgeler tamamlandıktan sonra beş ay içinde bildirilir (m.29). BTB üç ayda bildirilemiyorsa ek süre belirtilir (m.28).",
+    "Ticari olmayan ve CIF kıymeti 430 avroyu geçmeyen eşyada menşe şahadetnamesi aranmaz (m.39).",
+    "Menşe şahadetnamesi sonradan sunulacaksa süre altı ay, uzatma en fazla otuz gün (m.38).",
+    "Ortaklık payında ilişki sınırı en az %5 (m.55).",
+    "Yalnız indirgeme ile hesaplanmış kıymetin sırası, talep ve uygun görmeyle değişebilir (m.44)."
+   ],
+   "analiz": [
+    {
+     "m": "31",
+     "p": "Mücbir sebep süreyi bitirmez, durdurur. Sebep ortadan kalkınca süre kaldığı yerden işler; kanıtlayan belge sunulursa ek süre verilir."
+    },
+    {
+     "m": "43",
+     "p": "“Aynı eşya” ile “benzer eşya” ayrı kavramlardır, ama ikisinde de aynı ülkede üretilmiş olma şartı vardır."
+    },
+    {
+     "m": "48",
+     "p": "İndirgeme yönteminde yurt içi satıştan geriye gidilir: kâr ve genel gider, yurt içi nakliye ve sigorta, Türkiye’de ödenen vergiler düşülür."
+    },
+    {
+     "m": "56",
+     "p": "Royalti ancak eşyayla ilgiliyse ve satış koşulu olarak ödeniyorsa eklenir; ikisi birlikte aranır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bağlayıcı bilgi",
+     "basliklar": [
+      "Bilgi",
+      "Konusu",
+      "Bildirim süresi"
+     ],
+     "satirlar": [
+      [
+       "Bağlayıcı Tarife Bilgisi",
+       "Eşyanın cetveldeki yeri",
+       "Üç ay; yetişmezse ek süre belirtilir"
+      ],
+      [
+       "Bağlayıcı Menşe Bilgisi",
+       "Eşyanın menşei",
+       "Belgeler tamamlanınca beş ay"
+      ]
+     ]
+    },
+    {
+     "ad": "Kıymet yöntemleri",
+     "basliklar": [
+      "Yöntem",
+      "Neye bakar?",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "1. Satış bedeli",
+       "Fiilen ödenen veya ödenecek fiyat",
+       "45"
+      ],
+      [
+       "2. Aynı eşya",
+       "Aynı eşyanın Türkiye’ye satışı",
+       "46"
+      ],
+      [
+       "3. Benzer eşya",
+       "Benzer eşyanın Türkiye’ye satışı",
+       "47"
+      ],
+      [
+       "4. İndirgeme",
+       "Türkiye’deki satıştan geriye gidiş",
+       "48"
+      ],
+      [
+       "5. Hesaplanmış kıymet",
+       "Üretim maliyeti ve kâr",
+       "49"
+      ],
+      [
+       "6. Son yöntem",
+       "Kanun m.26’daki esaslar",
+       "50"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "29",
+     "f": "6",
+     "alinti": "beş ay içinde başvuru sahibine bildirilmesi gerekir",
+     "anlam": "Süre, belgeler tamamlanınca başlar."
+    },
+    {
+     "m": "38",
+     "f": "2",
+     "alinti": "beyannamenin tescil tarihinden itibaren altı aylık süre verilir",
+     "anlam": "Menşe şahadetnamesinin sonradan ibrazı."
+    },
+    {
+     "m": "44",
+     "f": "1",
+     "alinti": "Bir yönteme göre belirlenemeyen kıymet için sıra dahilinde olmak üzere izleyen yönteme geçilir",
+     "anlam": "Yöntem atlanmaz."
+    },
+    {
+     "m": "56",
+     "f": "1",
+     "alinti": "Ödeme bu eşyanın satış koşulu olarak yapılmalıdır",
+     "anlam": "Royaltinin ikinci şartı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-kiymet-k1",
+     "deste": "sure",
+     "on": "Bağlayıcı Menşe Bilgisi kaç ayda bildirilir?",
+     "arka": "5 ay",
+     "m": "29"
+    },
+    {
+     "id": "gy-kiymet-k2",
+     "deste": "sure",
+     "on": "Menşe şahadetnamesinin sonradan ibraz süresi?",
+     "arka": "6 ay",
+     "m": "38"
+    },
+    {
+     "id": "gy-kiymet-k3",
+     "deste": "sure",
+     "on": "Bu süre en fazla ne kadar uzatılır?",
+     "arka": "30 gün",
+     "m": "38"
+    },
+    {
+     "id": "gy-kiymet-k4",
+     "deste": "sayi",
+     "on": "Menşe şahadetnamesi aranmayan kıymet sınırı?",
+     "arka": "CIF 430 avro (ticari olmayan)",
+     "m": "39"
+    },
+    {
+     "id": "gy-kiymet-k5",
+     "deste": "oran",
+     "on": "Alıcı ile satıcıda ilişki sayılan ortak pay?",
+     "arka": "En az %5",
+     "m": "55"
+    },
+    {
+     "id": "gy-kiymet-k6",
+     "deste": "sure",
+     "on": "Satış sonrası fiyat düzeltmesi hangi sürede yapılmalı?",
+     "arka": "Tescilden itibaren 1 yıl",
+     "m": "45"
+    },
+    {
+     "id": "gy-kiymet-k7",
+     "deste": "kavram",
+     "on": "Numunesi alınmayan BTB eşyası için süre?",
+     "arka": "Tebliğden itibaren 1 ay",
+     "m": "28"
+    },
+    {
+     "id": "gy-kiymet-k8",
+     "deste": "makam",
+     "on": "Eksik bilgili menşe şahadetnamesini kim onaylar?",
+     "arka": "Gümrük idare amiri",
+     "m": "40"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kıymet yöntemleri sırası",
+    "adimlar": [
+     {
+      "ad": "Satış bedeli",
+      "sure": "1",
+      "ayrinti": "Fiilen ödenen veya ödenecek fiyat (m.45)."
+     },
+     {
+      "ad": "Aynı eşya",
+      "sure": "2",
+      "ayrinti": "Aynı veya yakın tarihte ihraç edilen aynı eşya (m.46)."
+     },
+     {
+      "ad": "Benzer eşya",
+      "sure": "3",
+      "ayrinti": "İkame edebilen benzer eşya (m.47)."
+     },
+     {
+      "ad": "İndirgeme",
+      "sure": "4",
+      "ayrinti": "Yurt içi satış fiyatından indirimle (m.48)."
+     },
+     {
+      "ad": "Hesaplanmış kıymet",
+      "sure": "5",
+      "ayrinti": "Üretim gideri, kâr ve nakliye (m.49)."
+     },
+     {
+      "ad": "Son yöntem",
+      "sure": "6",
+      "ayrinti": "Kanun’un 26’ncı maddesindeki esaslar (m.50)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kendi fiyatım, ikizimin fiyatı, kuzenimin fiyatı, raftan geriye, fabrikadan ileriye, en son makul olan."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "BTB 3 ay, BMB 5 ay, menşe belgesi 6 ay."
+    }
+   ],
+   "tuzak": [
+    "430 avro sınırı yalnız ticari olmayan eşya içindir; aynı göndericiden aynı alıcıya gelen koliler birlikte değerlendirilir.",
+    "Tek acente veya tek distribütör olmak kendiliğinden ilişki sayılmaz.",
+    "Altı aylık süre eşyanın tesliminden değil, beyannamenin tescilinden başlar."
+   ]
   }
  ]
 }
