@@ -7,10 +7,10 @@ const KAYNAK = {
   kargo: 'KARGO', ihryon: 'IHRYON', bitki: 'BITKI',   // Hızlı Kargo sayfası
 };
 let yukleniyor;
-export const metinleriYukle = () => (yukleniyor ??= import('../data/mevzuat-metin.js?v=kargo-241226'));
+export const metinleriYukle = () => (yukleniyor ??= import('../data/mevzuat-metin.js?v=kiymet-241226'));
 
 // Metin kaynağının kendi kimlikleri (data/mevzuat-metin.js): serbest metindeki atıflar bunlarla bağlanır (ör. 'OTV:m.12/2-b').
-const DOGRUDAN = new Set(['ANAYASA', 'GK', '5607', 'KARAR', 'GY', 'K32', 'TEBLIG1', 'GENELGE', 'OTV', 'KDV', 'TRT', 'KDVK', 'KKDF']);
+const DOGRUDAN = new Set(['ANAYASA', 'GK', '5607', 'KARAR', 'GY', 'K32', 'TEBLIG1', 'GENELGE', 'OTV', 'KDV', 'TRT', 'KDVK', 'KKDF', 'KIYMET']);
 
 // Mevzuat kitaplığından (data/mevzuat/metin) okunan belgeler: sayfa kendi kimliklerini kaydeder (Menşe: pem, t10 …). Dosya ilk tıklamada bir kez yüklenir.
 const KITAPLIK = {}, kitaplikVeri = {};
@@ -45,16 +45,16 @@ export async function maddeMetni(ref) {
   const [did, no] = a.anahtar.split(':'), kitap = KITAPLIK[did];
   const { METIN, KAYNAKLAR, INDIRME, EK_INDIRME } = kitap ? {} : await metinleriYukle();
   const metin = kitap ? (await kitaplikYukle(kitap.dosya)).find(x => x.n === no)?.t.replace(/\[\d+\]/g, '') : METIN[a.anahtar]; if (!metin) return null;
-  const parca = fikralar(metin), f = a.fikra ? parca.find(p => p.no === a.fikra)?.metin : metin;   // “m.3/d”: fıkrasız maddenin bendi
+  const parca = fikralar(metin), f = a.fikra ? parca.find(p => p.no === a.fikra)?.metin ?? (a.fikra === 1 && parca.length === 1 ? metin : undefined) : metin;   // “m.3/d”: fıkrasız maddenin bendi
   const harf = /(?:\/\d+-|\/)([a-zçğıöşü])$/.exec(ref)?.[1];
   return { metin, fikralar: parca, fikra: a.fikra, bent: f && harf ? bentMetni(f, harf) : null, kaynak: kitap ? { ad: kitap.ad, url: kitap.url } : KAYNAKLAR[did], indirme: kitap ? null : EK_INDIRME?.[a.anahtar] ?? INDIRME };
 }
 
-// Bent harfleri sırayla aranır; metnin içinde geçen “(a) bendi” gibi sözler bent başı sayılmaz.
+// Bent harfleri sırayla aranır; metnin içinde geçen “(a) bendi” gibi sözler ve “i) ii) iii)” diye giden alt bentler bent başı sayılmaz.
 const BENTLER = 'abcçdefgğhıijklmnoöprsştuüvyz';
 /** Fıkranın içinden tek bendi, fıkranın giriş sözüyle birlikte ayırır: { giris, metin }. Bulunamazsa null. */
 export function bentMetni(fikra, harf) {
-  const bas = [...fikra.matchAll(/(?:^|[\s])([a-zçğıöşü])\)\s/g)].filter(m => fikra[m.index + 1] !== '(').map(m => ({ h: m[1], i: m.index + m[0].indexOf(m[1]) }));
+  const bas = [...fikra.matchAll(/(?:^|[\s])([a-zçğıöşü])\)\s/g)].filter(m => fikra[m.index + 1] !== '(' && !(m[1] === 'i' && /^\s?i\)[^]*?\sii\)\s/.test(fikra.slice(m.index)))).map(m => ({ h: m[1], i: m.index + m[0].indexOf(m[1]) }));
   const k = bas.findIndex(b => b.h === harf); if (k < 0) return null;
   const son = bas.slice(k + 1).find(b => BENTLER.indexOf(b.h) > BENTLER.indexOf(harf));
   return { giris: fikra.slice(0, bas[0].i).trim(), metin: fikra.slice(bas[k].i, son ? son.i : fikra.length).trim() };

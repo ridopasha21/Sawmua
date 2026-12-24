@@ -18,6 +18,7 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | --- | --- | --- |
 | Yolcu Muayenesi (`data/yolcu/`) | – | |
 | Hızlı Kargo (`data/kargo/`) | – | |
+| Gümrük Kıymeti (`data/kiymet/`) | – | |
 | Yabancı Plakalı Taşıtlar (`data/tasit/`) | – | |
 | Menşe (`data/mense/`) | – | |
 | Oyun soruları (`data/oyun-arena.js`, `data/oyun-mevzuat.js`, `data/mevzuat-soru/`) | – | |

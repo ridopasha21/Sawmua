@@ -18,6 +18,13 @@
 - Şubat 2026’da kalkan 30 Avro kolaylığı, 600 kg ve 30.000 Avro’luk ihracat sınırı ve 2026/4 sayılı Genelgeye kadarki değişiklikler işlendi. Kaynaklar arasındaki farklar ayrıca yazıldı.
 - Madde numarasına dokununca Tebliğin, Kararın, Kanunun ve Yönetmeliğin resmî metni yerinde açılır.
 
+## 24.12.2026: Gümrük kıymeti bölümü
+
+- Muayene başlığına Gümrük Kıymeti (`kiymet/`) eklendi: 28 ders, 42 soruluk bilgi bankası, 14 örnek olay ve 12 soruluk test.
+- Faturadan gümrük kıymetine hesap: teslim şekline göre eklenecek giderleri sorar, eksik gideri sıfır saymaz, sonucu Vergi Masası’na aktarır.
+- Yöntem seçimi, kıymet şüphesinde izlenecek adımlar, navlun bölme, amortisman, indirgeme, ceza, tamamlayıcı beyan günü ve ihracat aralığı hesapları var.
+- Madde numarasına dokununca resmî metin açılır. Gümrük Kanunu, Gümrük Yönetmeliği ve Gümrük Genel Tebliği (Gümrük Kıymeti) (Seri No: 2) maddeleri `data/mevzuat-metin.js` dosyasına eklendi; Kanun’un 180. maddesinin sonuna karışan bölüm başlığı çıkarıldı.
+
 ## 24.12.2026: Mevzuat günlük güncellemesi
 
 - Eklenen: 12139 sayılı Karar (24.12.2026 tarihli ve 33470 sayılı Resmî Gazete). Kuzey Makedonya Serbest Ticaret Anlaşması’nın menşe kurallarını düzenleyen Protokol 2’sini değiştiren 1/2025 sayılı Ortak Komite Kararı’nı onaylar.
