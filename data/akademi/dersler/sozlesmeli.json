@@ -1,0 +1,337 @@
+{
+ "id": "sozlesmeli",
+ "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar",
+ "kisa": "Sözleşmeli Personel",
+ "belge": "21.5.715754",
+ "aciklama": "657 m.4/B kapsamındaki personelin sözleşmesi, izinleri ve iş sonu tazminatı.",
+ "konular": [
+  {
+   "id": "soz",
+   "ad": "Sözleşmeli personelin hakları ve yükümlülükleri",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13",
+    "15"
+   ],
+   "amac": "657 m.4/B kapsamındaki personelin sözleşmesini, iznini, çalışma düzenini ve iş sonu tazminatını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Sözleşmeli personel kimdir?",
+     "m": [
+      "1",
+      "15"
+     ],
+     "p": [
+      "657’nin 4. maddesinin (B) fıkrasına göre çalışır, işçi sayılmaz. Bu yüzden İş Kanununa değil bu Esaslara bakılır.",
+      "Çalıştırılabilecek unvanlar ekli cetvelde sayılır. Kurum cetveldeki nitelikleri artırabilir, listeye yeni unvan ekleyemez."
+     ]
+    },
+    {
+     "b": "Sözleşmenin sınırları",
+     "m": [
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     "p": [
+      "Süre mali yılla sınırlıdır; sürerse yeni sözleşme yapılır. Personel sözleşmede yazan yerde ve yazan görevde çalışır.",
+      "Kural olarak dışarıda kazanç getirici iş yapamaz. Haftanın bazı günleri çalışan avukat ve hekim gibi istisnalar maddede sayılmıştır."
+     ],
+     "ornek": "Sözleşmesinde büro personeli yazan kişi, kurumun şoför ihtiyacı için sürekli şoför olarak çalıştırılamaz."
+    },
+    {
+     "b": "İzinler",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Hizmeti bir yıldan on yıla kadar olan yirmi, on yıldan fazla olan otuz gün izin alır. Kullanılmayan izin sonraki dönemde kullanılabilir, daha eskisi düşer.",
+      "Doğum izni 24 haftadır; çoğul gebelikte doğum öncesine iki hafta eklenir. Doğum yapanın eşine on gün izin verilir."
+     ],
+     "ornek": "2024 döneminden kalan izin 2025’te kullanılabilir, 2026’da ise düşmüştür.",
+     "dikkat": "Hastalık ve refakat izninde 657 kıyasen uygulanır; Sosyal Güvenlik Kurumunun ödediği ödenek ücretten düşülür."
+    },
+    {
+     "b": "Çalışma saati ve gece görevi",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Memurun çalışma saatleri geçerlidir. O gün bitmesi gereken iş bitene kadar çalışılır; fazladan geçen her sekiz saat için bir gün izin verilir.",
+      "Hamileliğin 24. haftasından başlayarak ve doğumdan sonraki iki yıl boyunca kadın personele isteği dışında gece görevi verilemez. Engelli personel için de aynı koruma vardır."
+     ],
+     "ornek": "Yıl içinde toplam 24 saat fazla çalışan personel üç gün izin kazanır."
+    },
+    {
+     "b": "İş sonu tazminatı ve yaş sınırı",
+     "m": [
+      "7",
+      "12"
+     ],
+     "p": [
+      "Hizmeti kural olarak en az iki yılı bulan ve sayılan nedenlerle ayrılan personele her tam yıl için aylık brüt ücreti kadar tazminat ödenir; bunun bir üst sınırı vardır.",
+      "Sözleşmeye uymadığı için çıkarılana ve memur kadrosuna geçene ödenmez. 65 yaş dolunca sözleşme işlem gerekmeden sona erer."
+     ],
+     "ornek": "Yaşlılık aylığı bağlandığı için ayrılan personel tazminat alır. Memurluğa geçen personel almaz."
+    }
+   ],
+   "temel": [
+    "Sözleşmeli personel işçi sayılmayan kamu hizmeti görevlisidir.",
+    "Sözleşme mali yılla sınırlıdır ve belirtilen görev yeri ile görevin dışına çıkılmaz.",
+    "İzinleri bu Esaslarda, hastalık ve refakat izni ise 657’ye kıyasen uygulanır."
+   ],
+   "sinav": [
+    "Dayanak 657 m.4’ün (B) fıkrasıdır (m.1).",
+    "Yıllık izin bir yıldan on yıla kadar 20, on yıldan fazlada 30 gündür (m.9).",
+    "Doğum izni önce 8, sonra 16, toplam 24 haftadır (m.9).",
+    "Süt izni ilk altı ay günde üç, sonraki altı ay bir buçuk saattir (m.9).",
+    "İş sonu tazminatı için kural olarak en az iki hizmet yılı aranır (m.7).",
+    "65 yaşını dolduranın sözleşmesi kendiliğinden biter (m.12).",
+    "Fazla çalışmada her sekiz saat için bir gün izin verilir (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Görev yeri dışında çalıştırma yasağı geçici göndermeyi engellemez; geçici görevde gündelik ve yol gideri sözleşmede yazılır."
+    },
+    {
+     "m": "7",
+     "p": "Memur kadrosuna geçen sözleşmeliye iş sonu tazminatı ödenmez; çünkü hizmeti memurlukta sürer."
+    },
+    {
+     "m": "9",
+     "p": "Kullanılmayan izin bir sonraki dönemde kullanılır, daha eskisi düşer."
+    },
+    {
+     "m": "15",
+     "p": "Kurum, ekli cetveldeki asgari niteliklere ek nitelik koyabilir, ama cetvelde olmayan pozisyon açamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İzinler",
+     "basliklar": [
+      "İzin",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Yıllık izin, 1–10 yıl hizmet",
+       "20 gün"
+      ],
+      [
+       "Yıllık izin, 10 yıldan fazla",
+       "30 gün"
+      ],
+      [
+       "Doğum izni",
+       "8 + 16 hafta"
+      ],
+      [
+       "Eşin doğum yapması",
+       "10 gün"
+      ],
+      [
+       "Evlenme ya da yakının ölümü",
+       "7 gün"
+      ],
+      [
+       "Koruyucu aile olma",
+       "10 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "İş sonu tazminatı ödenir mi?",
+     "basliklar": [
+      "Sona erme nedeni",
+      "Ödenir mi?"
+     ],
+     "satirlar": [
+      [
+       "Hizmete gerek kalmaması",
+       "Evet"
+      ],
+      [
+       "Yaşlılık aylığı bağlanması",
+       "Evet"
+      ],
+      [
+       "Ölüm",
+       "Evet, mirasçılara"
+      ],
+      [
+       "Personelin sözleşmeye uymaması",
+       "Hayır"
+      ],
+      [
+       "Memur kadrosuna atanma",
+       "Hayır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "Sözleşme süreleri mali yıl ile sınırlıdır",
+     "anlam": "Süre."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "bir yıldan on yıla kadar olan personele yirmi gün, on yıldan fazla olanlara otuz gün",
+     "anlam": "Yıllık izin."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "65 yaşını bitirmiş olanlar sözleşmeli olarak çalıştırılamazlar",
+     "anlam": "Yaş sınırı."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "sözleşmelerinde belirtilen görev dışında başka bir işte çalıştırılamaz",
+     "anlam": "Görev sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sozlesmeli-soz-k1",
+     "deste": "sure",
+     "on": "Sözleşme en çok ne kadar süreli yapılır?",
+     "arka": "Mali yılla sınırlı",
+     "m": "5"
+    },
+    {
+     "id": "sozlesmeli-soz-k2",
+     "deste": "sure",
+     "on": "On yıldan fazla hizmeti olanın yıllık izni?",
+     "arka": "30 gün",
+     "m": "9"
+    },
+    {
+     "id": "sozlesmeli-soz-k3",
+     "deste": "sure",
+     "on": "Doğum izni toplam kaç haftadır?",
+     "arka": "24 hafta",
+     "m": "9"
+    },
+    {
+     "id": "sozlesmeli-soz-k4",
+     "deste": "sayi",
+     "on": "Yaş sınırı?",
+     "arka": "65",
+     "m": "12"
+    },
+    {
+     "id": "sozlesmeli-soz-k5",
+     "deste": "sure",
+     "on": "İş sonu tazminatı için en az hizmet?",
+     "arka": "Kural olarak iki yıl",
+     "m": "7"
+    },
+    {
+     "id": "sozlesmeli-soz-k6",
+     "deste": "kavram",
+     "on": "Sözleşmeli personel işçi midir?",
+     "arka": "Hayır",
+     "m": "1"
+    },
+    {
+     "id": "sozlesmeli-soz-k7",
+     "deste": "sayi",
+     "on": "Kaç saat fazla çalışma bir gün izin eder?",
+     "arka": "Sekiz",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "İş sonu tazminatı var mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "En az iki hizmet yılı tamamlandı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "h"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Ayrılış, personelin sözleşmeye uymamasından ya da memur kadrosuna geçişten mi?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Sona erme nedeni m.7’de sayılanlardan mı?",
+      "secenek": [
+       [
+        "Evet",
+        "o"
+       ],
+       [
+        "Hayır",
+        "k"
+       ]
+      ]
+     },
+     "h": {
+      "sonuc": "Kural olarak ödenmez.",
+      "m": "7"
+     },
+     "k": {
+      "sonuc": "Ödenmez.",
+      "m": "7"
+     },
+     "o": {
+      "sonuc": "Her tam yıl için aylık brüt ücret, üst sınır içinde ödenir.",
+      "m": "7"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "20–30 gün izin, 8+16 hafta, 65 yaş."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "4/B: Bir yıllık sözleşme."
+    }
+   ],
+   "tuzak": [
+    "Sözleşmeli personel memur kadrosunda değildir, ama işçi de sayılmaz.",
+    "Dışarıda kazanç getirici iş yasağı bazı görevler dışında onlar için de vardır."
+   ]
+  }
+ ]
+}

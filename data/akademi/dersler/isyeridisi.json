@@ -1,0 +1,301 @@
+{
+ "id": "isyeridisi",
+ "ad": "İş Yeri Dışında Kurulan Sözleşmeler Yönetmeliği",
+ "kisa": "İş Yeri Dışı Satış",
+ "belge": "7.5.20444",
+ "aciklama": "Kapıdan ve gezide satış, yazılı şekil, cayma, ödeme yasağı ve yetki belgesi.",
+ "konular": [
+  {
+   "id": "kapi",
+   "ad": "Kapıdan satış ve yetki belgesi",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "14",
+    "19",
+    "22",
+    "23"
+   ],
+   "amac": "İş yeri dışında yapılan satışın şeklini, cayma hakkını ve yetki belgesini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İş yeri dışı satış nedir?",
+     "m": [
+      "2",
+      "4"
+     ],
+     "p": [
+      "Tarafların yüz yüze olduğu ama satıcının dükkânında bulunmadığı satıştır. Satıcının düzenlediği gezide yapılan satış da buraya girer.",
+      "Tüketiciyle dışarıda görüşüp hemen ardından dükkânda sözleşme kurmak da bu sayılır."
+     ],
+     "ornek": "Süpürge firması ücretsiz deneme için eve gelir ve satış yaparsa iş yeri dışı satıştır.",
+     "dikkat": "Fuar, panayır, pazar yeri ve alışveriş merkezindeki satışlar kapsam dışıdır."
+    },
+    {
+     "b": "Sözleşmenin şekli",
+     "m": [
+      "5",
+      "6",
+      "7"
+     ],
+     "p": [
+      "Sözleşme yazılı ve en az on iki punto olur, bir örneği tüketiciye verilir. Cayma hakkı ifadesi ilk sayfada on altı punto ve koyu yazılır.",
+      "Tüketici sözleşme tarihini ve cayma hakkını bildiğine ilişkin cümleyi kendi el yazısıyla yazar."
+     ]
+    },
+    {
+     "b": "Cayma ve ödeme yasağı",
+     "m": [
+      "8",
+      "9",
+      "11"
+     ],
+     "p": [
+      "Tüketici on dört gün içinde gerekçesiz cayabilir. Bu süre dolmadan satıcı para, kapora ya da senet isteyemez.",
+      "İstenip alınmışsa para derhal iade edilir, senet tüketici yönünden geçersiz olur."
+     ],
+     "ornek": "Satıcı kapıda 5.000 lira kapora aldıysa bunu hemen geri vermek zorundadır."
+    },
+    {
+     "b": "Malın geri alınması",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Cayma bildirimi ulaşınca satıcı on dört gün içinde gelip malı alır. Almazsa tüketici malı saklamak zorunda değildir.",
+      "Tüketici malı kullanma talimatına uygun kullandıysa oluşan değişiklikten sorumlu tutulmaz."
+     ]
+    },
+    {
+     "b": "Yetki belgesi",
+     "m": [
+      "19",
+      "22",
+      "23"
+     ],
+     "p": [
+      "Satıcı, merkezinin bulunduğu yerdeki ticaret il müdürlüğünden belge alır. Süresi iki yıldır.",
+      "Uyarıdan sonra bir yıl içinde yeniden aykırılık saptanırsa belge iptal edilir ve bir yıl verilmez."
+     ]
+    }
+   ],
+   "temel": [
+    "Satıcının kapıya gelmesi ya da bir gezide satış yapması gibi durumlar iş yeri dışı satıştır.",
+    "Bu satışı yalnız yetki belgesi olan satıcı yapabilir.",
+    "Sözleşme yazılı olur; cayma süresi içinde para istenemez."
+   ],
+   "sinav": [
+    "Yazılı yapılmayan sözleşme geçerli olmaz (m.6).",
+    "Cayma süresi on dört gündür (m.8).",
+    "Bu süre içinde ödeme ya da senet istenemez (m.11).",
+    "Satıcı cayma bildiriminden sonra on dört gün içinde malı geri alır (m.11).",
+    "Yetki belgesini il müdürlüğü verir, süresi iki yıldır (m.19, 22).",
+    "Fuar, panayır, pazar yeri ve alışveriş merkezindeki satışlar kapsam dışıdır (m.2)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Teklifi kimin yaptığı önemli değildir. Tüketici satıcıyı evine çağırmış olsa da satış iş yeri dışındadır."
+    },
+    {
+     "m": "6",
+     "p": "Geçersizliği satıcı tüketicinin aleyhine kullanamaz; tüketici isterse sözleşmeyi ayakta tutar."
+    },
+    {
+     "m": "11",
+     "p": "Bu Yönetmelikte malı tüketici göndermez, satıcı geri alır. Mesafeli satıştan en önemli farkı budur."
+    },
+    {
+     "m": "23",
+     "p": "Belge amacı dışında kullanılırsa uyarı beklenmeden iptal edilir ve bir daha verilmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Mesafeli satışla farkı",
+     "basliklar": [
+      "Konu",
+      "İş yeri dışı",
+      "Mesafeli"
+     ],
+     "satirlar": [
+      [
+       "Taraflar",
+       "Yüz yüze",
+       "Ayrı yerlerde"
+      ],
+      [
+       "Yetki belgesi",
+       "Gerekir",
+       "Aranmaz"
+      ],
+      [
+       "Cayma süresinde ödeme",
+       "İstenemez",
+       "Alınabilir"
+      ],
+      [
+       "Cayılan mal",
+       "Satıcı geri alır",
+       "Kural olarak tüketici gönderir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "yazılı olarak yapılmadıkça geçerli olmaz",
+     "anlam": "Şekil."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "on dört gün içinde herhangi bir gerekçe göstermeksizin",
+     "anlam": "Cayma."
+    },
+    {
+     "m": "22",
+     "f": "1",
+     "alinti": "yetki belgesinin geçerlilik süresi iki yıldır",
+     "anlam": "Belge süresi."
+    },
+    {
+     "m": "11",
+     "f": "2",
+     "alinti": "on dört gün içinde malı geri almakla yükümlüdür",
+     "anlam": "Geri alma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "isyeridisi-kapi-k1",
+     "deste": "sure",
+     "on": "Cayma süresi?",
+     "arka": "On dört gün",
+     "m": "8"
+    },
+    {
+     "id": "isyeridisi-kapi-k2",
+     "deste": "sure",
+     "on": "Yetki belgesi kaç yıl geçerlidir?",
+     "arka": "İki",
+     "m": "22"
+    },
+    {
+     "id": "isyeridisi-kapi-k3",
+     "deste": "makam",
+     "on": "Belgeyi kim verir?",
+     "arka": "Merkezin bulunduğu yerdeki ticaret il müdürlüğü",
+     "m": "19"
+    },
+    {
+     "id": "isyeridisi-kapi-k4",
+     "deste": "kavram",
+     "on": "Cayma süresinde kapora alınabilir mi?",
+     "arka": "Hayır, ödeme istenemez",
+     "m": "11"
+    },
+    {
+     "id": "isyeridisi-kapi-k5",
+     "deste": "kavram",
+     "on": "Sözlü sözleşme geçerli mi?",
+     "arka": "Hayır, yazılı olmalıdır",
+     "m": "6"
+    },
+    {
+     "id": "isyeridisi-kapi-k6",
+     "deste": "sure",
+     "on": "Belgesi iptal edilen ne kadar belge alamaz?",
+     "arka": "Bir yıl",
+     "m": "23"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu satış geçerli mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Satıcının yetki belgesi var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Sözleşme yazılı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Cayma süresinde para ya da senet istendi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "p"
+       ],
+       [
+        "Hayır",
+        "t"
+       ]
+      ]
+     },
+     "y": {
+      "sonuc": "Yetkisiz satıcı bu sözleşmeyi kuramaz.",
+      "m": "6"
+     },
+     "g": {
+      "sonuc": "Geçersizdir, satıcı bunu tüketiciye karşı kullanamaz.",
+      "m": "6"
+     },
+     "p": {
+      "sonuc": "Alınan para derhal iade edilir, belge tüketici yönünden geçersizdir.",
+      "m": "11"
+     },
+     "t": {
+      "sonuc": "Kurala uygundur, on dört gün cayılabilir.",
+      "m": "8"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kapıya gelen satıcı, malını almaya da gelir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "14 cay, 14 geri al, 2 yıl belge."
+    }
+   ],
+   "tuzak": [
+    "Alışveriş merkezindeki stant satışı bu Yönetmeliğe girmez.",
+    "Tüketicinin el yazısı bir ayrıntı değildir; tarih ve cayma cümlesi elle yazılır."
+   ]
+  }
+ ]
+}

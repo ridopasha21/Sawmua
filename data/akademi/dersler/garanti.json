@@ -1,0 +1,266 @@
+{
+ "id": "garanti",
+ "ad": "Garanti Belgesi Yönetmeliği",
+ "kisa": "Garanti Belgesi",
+ "belge": "7.5.19782",
+ "aciklama": "Garanti belgesi düzenleme, süre, onarım ve tüketicinin öbür hakları.",
+ "konular": [
+  {
+   "id": "garanti",
+   "ad": "Garanti belgesi ve süresi",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Garanti belgesini kimin düzenlediğini, sürenin nasıl hesaplandığını ve arızada tüketicinin haklarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Belgeyi kim düzenler, kim verir?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Listedeki malları üreten ya da ithal eden kişi belgeyi hazırlar. Satıcı eksik bilgileri tamamlayıp tüketiciye verir.",
+      "Belge kâğıtla ya da e-posta gibi kalıcı bir yolla verilebilir; tüketici isterse kâğıtla verilir."
+     ],
+     "ornek": "Yurt dışından cep telefonu getiren ithalatçı, Türkiye’de satılacak her telefon için garanti belgesi düzenler.",
+     "dikkat": "Tartışma çıkarsa belgeyi verdiğini satıcı kanıtlar."
+    },
+    {
+     "b": "Süre nasıl hesaplanır?",
+     "m": [
+      "6",
+      "10"
+     ],
+     "p": [
+      "Süre malın teslim edildiği gün başlar ve en az iki yıldır. Tamirde geçen günler süreye eklenir.",
+      "Mal yenisiyle değiştirilirse yeni bir iki yıl başlamaz, eski malın kalan süresi işler."
+     ],
+     "ornek": "Garantisi 10 Mayıs’ta bitecek cihaz 20 gün serviste kaldıysa garanti 30 Mayıs’a uzar."
+    },
+    {
+     "b": "Önce ücretsiz onarım",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Tüketici onarımı seçerse işçilik ve parça dâhil hiçbir ücret alınmaz.",
+      "Bu istek satıcıya da üreticiye ya da ithalatçıya da yöneltilebilir; üçü birlikte sorumludur."
+     ]
+    },
+    {
+     "b": "Onarım sonuç vermezse",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Mal yeniden arızalanır, azami tamir süresi aşılır ya da tamirin mümkün olmadığı anlaşılırsa tüketici para iadesi, indirim ya da değişim isteyebilir.",
+      "Satıcı bu isteği geri çeviremez. Değişim en çok otuz iş gününde yapılır."
+     ],
+     "ornek": "Çamaşır makinesi onarımdan sonra garanti içinde yeniden bozulduysa tüketici doğrudan parasını isteyebilir."
+    },
+    {
+     "b": "Kullanım hatası",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Kılavuza aykırı kullanımdan doğan arıza garanti dışındadır. Bu, yetkili servisin düzenleyeceği raporla belirlenir ve bir örneği tüketiciye verilir.",
+      "Tüketici raporun doğru olmadığını düşünürse değerine göre hakem heyetine ya da tüketici mahkemesine başvurur."
+     ]
+    }
+   ],
+   "temel": [
+    "Garanti belgesini üretici ya da ithalatçı düzenler, satıcı tüketiciye verir.",
+    "Süre teslimle başlar ve en az iki yıldır.",
+    "Ücretsiz onarım işe yaramazsa tüketici para iadesi, indirim ya da değişim isteyebilir."
+   ],
+   "sinav": [
+    "Belgenin verildiğini satıcı ispat eder (m.5).",
+    "Fatura garanti belgesi yerine geçmez (m.5).",
+    "Tamirde geçen süre garantiye eklenir (m.6).",
+    "Yeni mal, eski malın kalan garantisine tabidir (m.10).",
+    "Değişim isteği en çok otuz iş gününde yerine getirilir (m.9).",
+    "Kullanım hatası bir raporla belirlenir (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Zorunluluk kullanılmamış mallar içindir. İthalatçı da üretici gibi yükümlüdür."
+    },
+    {
+     "m": "9",
+     "p": "Tüketici önce onarım istemiş olsa da arıza yinelenirse öbür haklarına dönebilir; satıcı bunu reddedemez."
+    },
+    {
+     "m": "10",
+     "p": "Değiştirilen malla birlikte yeni bir iki yıl başlamaz."
+    },
+    {
+     "m": "11",
+     "p": "Kullanım hatası olduğunu servis söyleyip geçemez, rapor verir. Tüketici bu rapora karşı hakem heyetine ya da mahkemeye gidebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "Kişi",
+      "Görevi"
+     ],
+     "satirlar": [
+      [
+       "Üretici ve ithalatçı",
+       "Belgeyi düzenler"
+      ],
+      [
+       "Satıcı",
+       "Tamamlayıp tüketiciye verir, verdiğini ispat eder"
+      ],
+      [
+       "Servis",
+       "Onarır, kullanım hatası varsa raporlar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "malın tüketiciye teslim tarihinden itibaren başlar ve asgari iki yıl",
+     "anlam": "Süre."
+    },
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "faturalar garanti belgesi yerine geçmez",
+     "anlam": "Fatura."
+    },
+    {
+     "m": "6",
+     "f": "3",
+     "alinti": "tamirde geçen süre garanti süresine eklenir",
+     "anlam": "Tamir süresi."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "satın alınan malın kalan garanti süresi ile sınırlıdır",
+     "anlam": "Değişen mal."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "garanti-garanti-k1",
+     "deste": "sure",
+     "on": "Garanti süresi en az ne kadardır?",
+     "arka": "İki yıl",
+     "m": "6"
+    },
+    {
+     "id": "garanti-garanti-k2",
+     "deste": "kavram",
+     "on": "Süre ne zaman başlar?",
+     "arka": "Malın tüketiciye tesliminde",
+     "m": "6"
+    },
+    {
+     "id": "garanti-garanti-k3",
+     "deste": "makam",
+     "on": "Belgeyi kim düzenler?",
+     "arka": "Üretici veya ithalatçı",
+     "m": "5"
+    },
+    {
+     "id": "garanti-garanti-k4",
+     "deste": "makam",
+     "on": "Belgenin verildiğini kim ispat eder?",
+     "arka": "Satıcı",
+     "m": "5"
+    },
+    {
+     "id": "garanti-garanti-k5",
+     "deste": "sure",
+     "on": "Değişim isteği kaç günde yerine getirilir?",
+     "arka": "En çok 30 iş günü",
+     "m": "9"
+    },
+    {
+     "id": "garanti-garanti-k6",
+     "deste": "kavram",
+     "on": "Değişen malda garanti yeniden başlar mı?",
+     "arka": "Hayır, kalan süre uygulanır",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Garantideki mal arızalandı",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Arıza raporla saptanmış kullanım hatasından mı?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Onarımdan sonra yeniden arızalandı, süre aşıldı ya da tamiri olanaksız mı?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "o"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "Ücretsiz onarım ve öbür haklar uygulanmaz; rapora karşı başvuru yolu açıktır.",
+      "m": "11"
+     },
+     "o": {
+      "sonuc": "Ücretsiz onarım istenebilir.",
+      "m": "8"
+     },
+     "d": {
+      "sonuc": "Bedel iadesi, indirim ya da değişim istenebilir.",
+      "m": "9"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Üreten yazar, satan verir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 yıl garanti, 30 iş günü değişim."
+    }
+   ],
+   "tuzak": [
+    "Garanti fatura tarihinden değil, teslimden başlar.",
+    "Satıcı “servise git” deyip sorumluluktan kurtulamaz; birlikte sorumludur."
+   ]
+  }
+ ]
+}
