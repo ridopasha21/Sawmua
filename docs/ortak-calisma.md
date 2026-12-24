@@ -1094,3 +1094,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 24.12.2026: Yan menünün düzeni (Claude)
 
 - `kemt/index.html` dahil yan menüsü olan 13 sayfada `.nav-list` sırası ana sayfayla aynı oldu; beş muayene işi `details.nav-grup` içinde. KEMT’in hesabına, formuna ve çıktısına dokunulmadı. Sıra `tests/gezinme.test.js` ile denetlenir.
+
+### 24.12.2026 · Claude · Akademi’de müşavirlik sınavları
+
+- `data/akademi/kadrolar.json` içindeki `ilanlar` artık üç sınav taşır: 2025 görevde yükselme, `gmy` (müşavir yardımcılığı) ve `gm` (müşavirlik). İkisi `scripts/akademi-kadro.py` içindeki `musavir()` ile yazılır; tek kadrolu ilan gibi aynı ekranları kullanır, `tur: "musavirlik"` taşır.
+- Oran, konu başlığı ve geçme puanı Gümrük Yönetmeliği m.566-571’dendir. Yeni kılavuz açık bir adreste yayımlanınca soru sayısı, süre ve `kesim` oradan güncellenir. `agirlik` resmî değildir, ekranda böyle yazar.
+- Yeni ders bu sınavların bir konusuna giriyorsa `GUMRUK`, `KACAK` ya da `DISMALI` listesine de yazılır. Müşavir yardımcılığı yalnız ilk ikisinden sorumludur (m.567/2).

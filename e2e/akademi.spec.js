@@ -22,6 +22,15 @@ test('Akademi: kadro seçilince ortak ve özel konular gelir, yenileyince durur'
   await page.reload(); await expect(page.getByRole('button', { name: 'Gümrük Müdürü', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('Akademi: müşavirlik sınavı seçilince konular, deneme ve çıkmış sorular ona göre değişir', async ({ page }) => {
+  await ac(page, 'kadro'); await page.getByRole('button', { name: 'Müşavir yardımcılığı', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Genel yetenek ve genel kültür (yüzde 20)' })).toBeVisible(); await expect(page.getByRole('heading', { name: 'Meslek konuları (yüzde 80)' })).toBeVisible();
+  await ac(page, 'deneme'); await expect(page.getByRole('button', { name: '100 soru, 150 dakika' })).toBeVisible();
+  await ac(page, 'cikmis'); await expect(page.locator('.ak-arsiv').first()).toContainText('Gümrük müşavir yardımcılığı sınavı');
+  await ac(page, 'kadro'); await page.getByRole('button', { name: 'Gümrük müşavirliği', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Sınav konuları', exact: true })).toBeVisible();
+  await ac(page, 'sozlu'); await expect(page.locator('#ekran')).toContainText('yazılıyı kazananlar sözlüye girer');
+});
+
 test('Akademi: ders dört düzeyde açılır, madde metni ve karar ağacı çalışır', async ({ page }) => {
   await ac(page, 'ders/657/odev');
   for (let n = 4; n <= 11; n++) await expect(page.locator('#b' + n)).toBeVisible();

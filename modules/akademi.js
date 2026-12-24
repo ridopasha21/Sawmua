@@ -2,7 +2,7 @@
 // Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
 export const ANAHTAR = 'sawmua-akademi-v1';
 export const HARF = 'ABCDE';
-export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic', 'muafiyet', 'kolay', 'konteyner', 'ithalat', 'khk640', '5326', 'disiplin', 'hastalik', 'ilan', 'sonkontrol', 'ihracatyon']);
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic', 'muafiyet', 'kolay', 'konteyner', 'ithalat', 'khk640', '5326', 'disiplin', 'hastalik', 'ilan', 'sonkontrol', 'ihracatyon', 'musavirlik']);
 export const BELGELER = Object.freeze({
   '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
   '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },

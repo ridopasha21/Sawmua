@@ -1,0 +1,462 @@
+{
+ "id": "musavirlik",
+ "ad": "Gümrük Müşavirliği Mesleği ve Sınavı",
+ "kisa": "Müşavirlik",
+ "belge": "1.5.4458",
+ "aciklama": "Temsil, müşavir ve yardımcısının yetkileri, yükümlülükler, disiplin ve sınav kuralları.",
+ "konular": [
+  {
+   "id": "meslek",
+   "ad": "Müşavir, yardımcı ve stajyer: yetki ve şartlar",
+   "dk": 25,
+   "maddeler": [
+    "5",
+    "225",
+    "226",
+    "227",
+    "228",
+    "229",
+    "230",
+    "Geçici 6"
+   ],
+   "amac": "Gümrükte kimin kimin adına iş takip edebildiğini ve mesleğe giriş şartlarını bilmek.",
+   "temel": [
+    "Eşya sahibi gümrük işini kendisi yapabilir veya bir temsilci tutabilir.",
+    "Gümrük müşaviri, başkasının hesabına ama kendi adına iş yapar. Buna dolaylı temsil denir.",
+    "Müşavir yardımcısı bir müşavirin yanında çalışır. Stajyer ise gümrükte iş takip edemez."
+   ],
+   "sinav": [
+    "Doğrudan temsil: başkasının adına ve hesabına. Dolaylı temsil: kendi adına, başkasının hesabına (m.5).",
+    "Yardımcılık için bir yıl staj, müşavirlik için iki yıl yardımcılık gerekir (m.227, 228).",
+    "Yardımcının ve stajyerin fiillerinden doğan mali sorumluluk müşavirindir (m.226).",
+    "Belgeler beş yıl saklanır (m.230). Her sınava en fazla üç kez girilebilir (geçici m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Yetkisi olmadan başkası adına hareket ettiğini söyleyen kişi, kendi adına ve hesabına hareket etmiş sayılır."
+    },
+    {
+     "m": "227",
+     "p": "Gümrük idaresinde en az on beş yıl çalışıp istifa eden veya emekli olan memur, öteki şartları taşıyorsa staj yapmadan yardımcılık sınavına girebilir."
+    },
+    {
+     "m": "229",
+     "p": "Müşavir ve yardımcı birden fazla tüzel kişiliğe ortak olamaz."
+    },
+    {
+     "m": "Geçici 6",
+     "p": "Mesleki faaliyetten alıkoyma altı aydan az, bir yıldan çok olamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Temsil türleri",
+     "basliklar": [
+      "Tür",
+      "Kimin adına?",
+      "Kimin hesabına?"
+     ],
+     "satirlar": [
+      [
+       "Doğrudan",
+       "Başkasının",
+       "Başkasının"
+      ],
+      [
+       "Dolaylı",
+       "Kendi",
+       "Başkasının"
+      ]
+     ]
+    },
+    {
+     "ad": "Disiplin cezasını kim verir?",
+     "basliklar": [
+      "Ceza",
+      "Makam"
+     ],
+     "satirlar": [
+      [
+       "Uyarma, kınama",
+       "Yetkili gümrük başmüdürü"
+      ],
+      [
+       "Geçici olarak mesleki faaliyetten alıkoyma",
+       "Merkez Disiplin Kurulu"
+      ],
+      [
+       "Meslekten çıkarma",
+       "Yüksek Disiplin Kurulu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": null,
+     "alinti": "Dolaylı temsil durumunda ise kendi adına, ancak başkasının hesabına hareket eder",
+     "anlam": "Müşavirin temsil türü."
+    },
+    {
+     "m": "226",
+     "f": "3",
+     "alinti": "Stajyerler, gümrük idarelerinde iş takibi yapamaz",
+     "anlam": "Stajyerin sınırı."
+    },
+    {
+     "m": "227",
+     "f": "1",
+     "alinti": "Staj amacıyla bir gümrük müşavirinin yanında bir yıl çalışmış olmak",
+     "anlam": "Staj süresi."
+    },
+    {
+     "m": "Geçici 6",
+     "f": "1",
+     "alinti": "sınavlarına en fazla üçer kez girilebilir",
+     "anlam": "Hak sayısı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "musavirlik-meslek-k1",
+     "deste": "sure",
+     "on": "Yardımcılık için staj süresi?",
+     "arka": "1 yıl",
+     "m": "227"
+    },
+    {
+     "id": "musavirlik-meslek-k2",
+     "deste": "sure",
+     "on": "Müşavirlik için yardımcılık süresi?",
+     "arka": "2 yıl",
+     "m": "228"
+    },
+    {
+     "id": "musavirlik-meslek-k3",
+     "deste": "sure",
+     "on": "Müşavir belgelerini ne kadar saklar?",
+     "arka": "5 yıl",
+     "m": "230"
+    },
+    {
+     "id": "musavirlik-meslek-k4",
+     "deste": "sayi",
+     "on": "Sınava en fazla kaç kez girilir?",
+     "arka": "3",
+     "m": "Geçici 6"
+    },
+    {
+     "id": "musavirlik-meslek-k5",
+     "deste": "sure",
+     "on": "İzin belgesi tedbiren en fazla ne kadar alınır?",
+     "arka": "6 ay",
+     "m": "Geçici 6"
+    },
+    {
+     "id": "musavirlik-meslek-k6",
+     "deste": "sure",
+     "on": "Meslek mensubuna savunma için en az süre?",
+     "arka": "10 gün",
+     "m": "Geçici 6"
+    },
+    {
+     "id": "musavirlik-meslek-k7",
+     "deste": "kavram",
+     "on": "Müşavir hangi temsille çalışır?",
+     "arka": "Dolaylı temsil",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Mesleğe giriş yolu",
+    "adimlar": [
+     {
+      "ad": "Staj",
+      "sure": "1 yıl",
+      "ayrinti": "Bir gümrük müşavirinin yanında (m.227)."
+     },
+     {
+      "ad": "Yardımcılık sınavı",
+      "sure": "Yazılı",
+      "ayrinti": "Başarana izin belgesi verilir (m.227)."
+     },
+     {
+      "ad": "Yardımcılık",
+      "sure": "2 yıl",
+      "ayrinti": "Müşavir adına iş takip eder (m.226, 228)."
+     },
+     {
+      "ad": "Müşavirlik sınavı",
+      "sure": "Yazılı ve sözlü",
+      "ayrinti": "Başaran müşavirlik yapmaya hak kazanır (m.228)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 yıl staj, 2 yıl yardımcılık, 3 sınav hakkı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Dolaylı temsilci imzayı kendi atar, faturayı başkası öder."
+    }
+   ],
+   "tuzak": [
+    "Yardımcının hatasının mali sorumluluğu müşavirdedir.",
+    "Ön lisans mezunu yardımcı olabilir, ama m.228 bu yolu müşavirlikte saymaz.",
+    "Sınavı kazanmak yetmez; faaliyet izin belgesiyle başlar."
+   ]
+  },
+  {
+   "id": "kural",
+   "ad": "İş takibi, yükümlülükler ve sınav kuralları",
+   "dk": 25,
+   "maddeler": [
+    "561",
+    "562",
+    "563",
+    "564",
+    "566",
+    "567",
+    "568",
+    "569",
+    "571",
+    "573"
+   ],
+   "amac": "Müşavirin günlük çalışma kurallarını ve sınavın nasıl yapıldığını bilmek.",
+   "temel": [
+    "Müşavir, eşya sahibinden noter onaylı vekâletname alır.",
+    "Yardımcı bazı işleri yapar; tebligat alamaz, itiraz edemez, fatura kesemez.",
+    "Yardımcılık sınavı yalnız yazılıdır. Müşavirlik sınavında yazılıdan sonra sözlü vardır."
+   ],
+   "sinav": [
+    "Kamu kurumlarının verdiği vekâletnamede noter onayı aranmaz (m.561).",
+    "Bilgi değişikliği bir hafta içinde derneğe bildirilir (m.563).",
+    "Yardımcılık sınavında soruların yüzde yirmisi genel yetenek ve genel kültür, yüzde sekseni meslek konularıdır (m.567).",
+    "Geçme puanı yetmiştir (m.568). Sonuca on gün içinde itiraz edilir, itiraz otuz günde değerlendirilir (m.571)."
+   ],
+   "analiz": [
+    {
+     "m": "563",
+     "p": "Müşavir, imzaladığı beyannamedeki bilgilerin ve ekli belgelerin doğruluğundan sorumludur."
+    },
+    {
+     "m": "563",
+     "p": "Tüzel kişilik ortağı olan müşavir ayrıca gerçek kişi olarak faaliyette bulunamaz."
+    },
+    {
+     "m": "566",
+     "p": "Sözlüde bilgi altmış, ifade ve muhakeme yirmi, mesleğe uygunluk on, genel kültür on puandır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yardımcı ne yapabilir?",
+     "basliklar": [
+      "İş",
+      "Yapabilir mi?"
+     ],
+     "satirlar": [
+      [
+       "Beyanname ve belgeleri verme",
+       "Evet"
+      ],
+      [
+       "Muayenede müşavir yerine bulunma",
+       "Evet"
+      ],
+      [
+       "Eşya sahibine yapılacak tebliği kabul etme",
+       "Hayır"
+      ],
+      [
+       "Eşya sahibi adına itiraz",
+       "Hayır"
+      ],
+      [
+       "Fatura düzenleme",
+       "Hayır"
+      ]
+     ]
+    },
+    {
+     "ad": "İki sınav",
+     "basliklar": [
+      "Konu",
+      "Müşavir yardımcılığı",
+      "Müşavirlik"
+     ],
+     "satirlar": [
+      [
+       "Aşama",
+       "Yazılı",
+       "Yazılı ve sözlü"
+      ],
+      [
+       "Genel yetenek ve genel kültür",
+       "% 20",
+       "Yazılı konuları arasında yok"
+      ],
+      [
+       "Tarife Cetveli ve İzahname",
+       "Yok",
+       "Var"
+      ],
+      [
+       "Dış ticaret ve kambiyo",
+       "Yok",
+       "Var"
+      ],
+      [
+       "Yazılı geçme puanı",
+       "70",
+       "70"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "561",
+     "f": "7",
+     "alinti": "eşya sahiplerine yapılacak tebliğleri kabul edemez",
+     "anlam": "Yardımcının sınırı."
+    },
+    {
+     "m": "561",
+     "f": "8",
+     "alinti": "gümrüklerde tek başlarına iş takibinde bulunamaz, fatura düzenleyemez",
+     "anlam": "Yardımcının ikinci sınırı."
+    },
+    {
+     "m": "571",
+     "f": "2",
+     "alinti": "Sınav sonucunun duyurulduğu tarihten itibaren on gün içinde",
+     "anlam": "İtiraz süresi."
+    },
+    {
+     "m": "568",
+     "f": "3",
+     "alinti": "Gümrük müşavir yardımcılığı yazılı sınavından yetmiş veya üzerinde puan alanlar başarılı sayılır",
+     "anlam": "Geçme puanı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "musavirlik-kural-k1",
+     "deste": "sayi",
+     "on": "Yazılı sınavlarda geçme puanı?",
+     "arka": "70",
+     "m": "568"
+    },
+    {
+     "id": "musavirlik-kural-k2",
+     "deste": "oran",
+     "on": "Yardımcılık sınavında genel yetenek ve kültür payı?",
+     "arka": "% 20",
+     "m": "567"
+    },
+    {
+     "id": "musavirlik-kural-k3",
+     "deste": "sure",
+     "on": "Sınav sonucuna itiraz süresi?",
+     "arka": "10 gün",
+     "m": "571"
+    },
+    {
+     "id": "musavirlik-kural-k4",
+     "deste": "sure",
+     "on": "İtiraz kaç günde değerlendirilir?",
+     "arka": "30 gün",
+     "m": "571"
+    },
+    {
+     "id": "musavirlik-kural-k5",
+     "deste": "sure",
+     "on": "Bilgi değişikliği derneğe ne zaman bildirilir?",
+     "arka": "1 hafta içinde",
+     "m": "563"
+    },
+    {
+     "id": "musavirlik-kural-k6",
+     "deste": "sayi",
+     "on": "Sözlüde bilgi düzeyi kaç puandır?",
+     "arka": "60",
+     "m": "566"
+    },
+    {
+     "id": "musavirlik-kural-k7",
+     "deste": "sayi",
+     "on": "Sınav kurulu kaç kişidir?",
+     "arka": "5",
+     "m": "569"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Müşavirlik sınavının konuları",
+    "gruplar": [
+     {
+      "ad": "İki sınavda da var",
+      "ogeler": [
+       {
+        "ad": "Gümrük mevzuatı",
+        "ayrinti": "Gümrük Kanunu ve ikincil düzenlemeler (m.567/1-a)."
+       },
+       {
+        "ad": "Kaçakçılık",
+        "ayrinti": "5607 sayılı Kanun ve ikincil düzenlemeler (m.567/1-b)."
+       }
+      ]
+     },
+     {
+      "ad": "Yalnız müşavirlikte",
+      "ogeler": [
+       {
+        "ad": "Dış ticaret ve kambiyo",
+        "ayrinti": "m.567/1-c."
+       },
+       {
+        "ad": "İktisadi, ticari ve mali konular",
+        "ayrinti": "Uluslararası anlaşmalar ve AB hükümleri de buradadır (m.567/1-ç)."
+       },
+       {
+        "ad": "Tarife",
+        "ayrinti": "Türk Gümrük Tarife Cetveli ve İzahnamesi (m.567/1-d)."
+       }
+      ]
+     },
+     {
+      "ad": "Yalnız yardımcılıkta",
+      "ogeler": [
+       {
+        "ad": "Genel yetenek ve kültür",
+        "ayrinti": "Türkçe, matematik, İnkılap Tarihi, vatandaşlık (m.567/2)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "70 geç, 10 günde itiraz et, 30 günde cevap al."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Sözlü: 60, 20, 10, 10."
+    }
+   ],
+   "tuzak": [
+    "Yardımcılık sınavının sözlüsü yoktur.",
+    "Tarife Cetveli yalnız müşavirlik sınavının konusudur.",
+    "Kamu kurumunun vekâletnamesinde noter aranmaz."
+   ],
+   "belge": "7.5.13472"
+  }
+ ]
+}
