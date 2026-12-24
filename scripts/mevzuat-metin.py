@@ -20,17 +20,23 @@ INDIRME = '2026-12-20'
 
 # Mevzuat kitaplığından (data/mevzuat/metin) alınan ek maddeler: Yolcu açıklamalarında anılanlar.
 EK = {'GK': ('1.5.4458', [61, 178, 179, 180]), '5607': ('1.5.5607', [15, 19]), 'GY': ('7.5.13472', [176, 177]), 'K32': ('20.5.8914391', [3, 4])}
+# Gümrük kıymeti bölümü (kiymet/): Kanunun ve Yönetmeliğin kıymet maddeleri, royalti tebliği.
+for _k, _d, _n in [('GK', '1.5.4458', [*range(23, 32), 65, 181, 193, 197, 211, 234]), ('GY', '7.5.13472', [*range(43, 58), 115, 116, 120, 375, 403, 587]), ('KIYMET', '9.5.19831', range(1, 13))]:
+    EK[_k] = (_d, sorted({*EK.get(_k, (_d, []))[1], *_n}))
+EK_KAYNAK = {'KIYMET': {'ad': 'Gümrük Genel Tebliği (Gümrük Kıymeti) (Seri No: 2)', 'url': 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=19831&MevzuatTertip=5&MevzuatTur=9'}}
 
 def ek_maddeler():
     out = {}
     for k, (dosya, nolar) in EK.items():
         maddeler = {x['n']: x['t'] for x in json.loads((KOK / f'data/mevzuat/metin/{dosya}.json').read_text(encoding='utf-8')) if x.get('n')}
         for n in nolar:
-            out[f'{k}:{n}'] = f'MADDE {n} – ' + duz(re.sub(r'\[\d+\]', '', maddeler[str(n)]))
+            m = re.sub(r'\n[A-ZÇĞİÖŞÜ]+ (?:KISIM|BÖLÜM|AYIRIM)\b.*$', '', maddeler[str(n)], flags=re.S)   # sonraki kısmın başlığı
+            m = re.sub(r'(?<=[a-zçğıöşü]),27(?=\s)', ',', re.sub(r'\s*\(\d{1,3}\)(?=\s*$|\s*\n)', '', re.sub(r'^\s*\[\d+\]\s*–\s*', '', m)))      # dipnot işaretleri
+            out[f'{k}:{n}'] = f'MADDE {n} – ' + duz(re.sub(r'\[\d+\]', '', m))
     return out
 
 def yaz(kaynaklar, veri):
-    ek = ek_maddeler(); veri = {**veri, **ek}
+    ek = ek_maddeler(); veri = {**veri, **ek}; kaynaklar = {**kaynaklar, **EK_KAYNAK}
     ek_gun = json.loads((KOK / 'data/mevzuat/dizin.json').read_text(encoding='utf-8'))['kontrol']
     js = ('// Üretildi: scripts/mevzuat-metin.py. Resmî metinler (FSEK m.31), indirme ' + INDIRME + '. Elle düzenlemeyin.\n'
           '// Genelge metni taranmış PDF’ten OCR ile okunmuştur; harf hatası olabilir, asıl için PDF’e bakın.\n'

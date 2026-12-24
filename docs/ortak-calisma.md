@@ -1144,3 +1144,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - `panel.css` içindeki `body` yazısı `"Times New Roman",Times,Tinos,serif`; Tinos dosyaları `yazi/` altında (SIL OFL). Harfler küçük göründüğü için `font-size-adjust:.5` verildi. Yeni sayfada ayrı yazı tipi yazılmaz; tuvale (canvas) yazı çizen kod aynı listeyi kullanır.
 - KEMT ekranı da `panel.css` üzerinden bu yazıyı alır; hesap, form ve çıktı düzenine dokunulmadı.
+
+### 24.12.2026 · Claude · Gümrük kıymeti bölümü
+
+- Sayfa `kiymet/`, motor `modules/kiymet.js`, veri `data/kiymet/` (dersler, bilgi bankası, olaylar, mevzuat). Bileşenler `tasit/style.css` dosyasındandır.
+- Metinlerde atıf “GK m.27/1-e”, “GY m.51/9”, “Tebliğ m.7/3” ve “2012/29 sayılı Genelge” diye yazılır, `atifParcala` bağlar. “Genelge m.X” yazılmaz; yanlış belgeye bağlanır. `tests/kiymet.test.js` her atfın fıkrasını ve bendini arar.
+- Zorunlu gider boşsa hesap yapılmaz. %10 navlun ve %3 sigorta yalnız kullanıcı şartların tamam olduğunu seçerse uygulanır (GY m.51/9).
+- Her yıl değişen TL tutarları yazılmaz. 2012/29 sayılı Genelge kendi içinde tutarsızdır; derste belirtildi.
+- `kemt/index.html` yalnız menü bağlantısı için değişti; hesaba, forma ve çıktıya dokunulmadı.
