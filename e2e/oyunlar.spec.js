@@ -230,7 +230,7 @@ async function arenaOyna(page, dogru) {
 }
 test('GTİP Arena: 10’da 10 ÜSTAD; sahne atlanır, kart iner, cevaplar incelenir, rekor kalır', async ({ page }) => {
   await ac(page, 'arena'); await arenaOyna(page, 10);
-  const final = page.locator('dialog.final'); await expect(final).toBeVisible(SAHNE); await page.getByRole('button', { name: 'Atla' }).click();
+  const final = page.locator('dialog.final'); await expect(final).toBeVisible(SAHNE); await page.getByRole('button', { name: 'Atla', exact: true }).click();
   await expect(final).toHaveAttribute('data-asama', 'son', SAHNE); await expect(final.locator('h2')).toHaveText('ÜSTAD'); await expect(final).toContainText('TARİFENİN EFENDİSİ'); await expect(final.locator('.final-puan strong')).toHaveText('10'); await expect(final).toContainText('resmî rütbe ya da yeterlilik değildir');
   await page.evaluate(() => { navigator.canShare = () => false; }); const [dosya] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Sonucu paylaş' }).click()]); expect(dosya.suggestedFilename()).toBe('gtip-arena-10.png');
   await page.getByRole('button', { name: 'Cevapları incele' }).click(); await expect(final).toHaveCount(0); await expect(page.locator('.arena-incele article.bildi')).toHaveCount(10);
