@@ -1088,6 +1088,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `kemt/index.html`’de yalnız menü değişti.
 - Akademi: konu düzeyinde `belge` alanı varsa maddeler dersin belgesinden değil o belgeden okunur (5176 içindeki Etik Yönetmeliği). `scripts/akademi-metin.py` içindeki `ARALIK`, uzun metinden yalnız anılan bölümü alır (1 sayılı CBK m.441–469).
 - Akademi, göreve özel dersler (24.12.2026): Taşınır Mal ve Ön Ödeme için yürürlükteki yeni yönetmelikler (21.5.9014, 21.5.9600) kullanılır; ilanda adı geçen eski sayılara (2006/11545, 2005/9913) dönülmez. Her yıl değişen parasal sınırlardan soru yazılmaz.
+- Akademi, öğretmen anlatımı (24.12.2026, proje sahibinin isteğiyle): konu kaydında isteğe bağlı `anlatim` alanı, parça listesi: `b` başlık, `m` dayandığı maddeler, `p` paragraflar, isteğe bağlı `ornek` ve `dikkat`. Yazmadan önce dersin eski anlatımı da güncel madde metniyle karşılaştırılır. Kanundan cümle kopyalanmaz, öğretmen diliyle anlatılır; örnekteki hesap elle doğrulanır, her yıl değişen lira tutarı yazılmaz. `akademi-denetle.mjs` maddeleri ve boş parçaları denetler, anlatımın maddeleri de parmak izine girer.
 - Akademi, Cumhurbaşkanı kararları (20.5.x): site metni yalnız PDF verir; `scripts/akademi-metin.py` içindeki `PDF` kümesine eklenen belge `pdftotext` ile okunur, ekler alınmaz.
 - Site başlığı “Gümrük Asistanı” (proje sahibinin isteği).
 

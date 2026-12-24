@@ -138,3 +138,9 @@ test('Akademi: seri, haftalık hedef ve rozet koşulları', () => {
   for (const k of icerik.dersler[0].konular) { d.ders['657-' + k.id] = G; d.konu['657-' + k.id] = '11110'; }
   assert.deepEqual([r().find(x => x.id === 'ders-657').ad, r().find(x => x.id === 'ders-657').var], ['657 Temelleri Tamamlandı', true]); assert.ok(!r().at(-1).var);
 });
+
+test('öğretmen anlatımı: her parçanın başlığı, metni ve metinde bulunan maddesi var', () => {
+  const d = icerik.dersler.find(x => x.id === '4458'); assert.ok(d.konular.every(k => k.anlatim?.length >= 4));
+  const k = { ...d.konular[0], anlatim: d.konular[0].anlatim.map((x, i) => i ? x : { ...x, m: ['9999'] }) };
+  assert.ok(denetle({ ...icerik, dersler: icerik.dersler.map(x => x === d ? { ...d, konular: [k, ...d.konular.slice(1)] } : x) }, metin).some(x => x.includes('anlatımın maddesi metinde yok 9999')));
+});

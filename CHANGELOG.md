@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’de öğretmen anlatımı (Gümrük Kanunu)
+
+- Derslere “Öğretmen anlatımı” bölümü eklendi. Konu baştan sona, gerekçesiyle, günlük işten örneklerle, hesaplarla ve “Dikkat” notlarıyla anlatılır. Her parçanın altında dayandığı maddeler yazar.
+- İlk olarak Gümrük Kanunu’nun dört konusu yazıldı (42 parça). Öbür dersler sırayla eklenecek; anlatımı henüz yazılmayan derste eski düzen açılır.
+- Gümrük Kanunu’nun eski anlatımları kanun metniyle karşılaştırıldı; yanlış bilgi bulunmadı. Eksik kalan ayrıntılar (dolaylı temsilcinin sorumluluğunun sınırı, süre aşımında idarenin bildirimi, zamanaşımının durması, rejim ihlali cezaları gibi) yeni anlatıma işlendi.
+- Anlatımın dayandığı madde değişirse derste uyarı çıkar.
+
 ## 24.12.2026: Akademi’de ortak kanunların soruları
 
 - İdari Yargılama Usulü Kanunu dersine 16, 6183 sayılı Kanun dersine 14, Kabahatler Kanunu dersine 13, Tebligat Kanunu dersine 10 özgün soru eklendi.

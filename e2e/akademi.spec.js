@@ -31,13 +31,20 @@ test('Akademi: müşavirlik sınavı seçilince konular, deneme ve çıkmış so
   await ac(page, 'sozlu'); await expect(page.locator('#ekran')).toContainText('yazılıyı kazananlar sözlüye girer');
 });
 
-test('Akademi: ders dört düzeyde açılır, madde metni ve karar ağacı çalışır', async ({ page }) => {
+test('Akademi: ders düzeylere göre açılır, madde metni ve karar ağacı çalışır', async ({ page }) => {
   await ac(page, 'ders/657/odev');
   for (let n = 4; n <= 11; n++) await expect(page.locator('#b' + n)).toBeVisible();
   await page.getByRole('button', { name: 'Uzman karşılaştırma' }).click(); await expect(page.locator('.ak-tablo').first()).toBeVisible();
   await page.locator('.ak-agac-ic button').first().click(); await expect(page.locator('.ak-iz')).toBeVisible();
   const m = page.locator('#b11 .ak-madde').first(); await m.locator('summary').click(); await expect(m).toContainText('mevzuat.gov.tr');
   await page.getByRole('button', { name: 'Bu konuyu okudum' }).click(); await page.reload(); await expect(page.getByRole('button', { name: '✓ Okundu' })).toBeVisible();
+});
+
+test('Akademi: öğretmen anlatımı ilk sırada açılır, öbür düzeylere geçilir', async ({ page }) => {
+  await ac(page, 'ders/4458/kavram');
+  await expect(page.getByRole('button', { name: 'Öğretmen anlatımı' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.ak-parca').first()).toContainText('Dayanak: m.3'); await expect(page.locator('.ak-ornekle').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Sınav odaklı' }).click(); await expect(page.locator('.ak-parca')).toHaveCount(0);
 });
 
 test('Akademi: beş şık, dört yanlışın ayrı açıklaması, kaynak; yanlış deftere yazılır ve sonra çözülür', async ({ page }) => {
