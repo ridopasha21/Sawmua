@@ -1,0 +1,575 @@
+{
+ "id": "38592",
+ "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği",
+ "kisa": "Yer Değiştirme Yönetmeliği",
+ "belge": "7.5.38592",
+ "aciklama": "Hizmet bölgeleri, hizmet puanı, mazeretler, atama takvimi ve e-atama.",
+ "konular": [
+  {
+   "id": "bolge",
+   "ad": "Hizmet bölgesi, puan ve mazeretler",
+   "dk": 30,
+   "maddeler": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "15",
+    "16",
+    "22",
+    "23"
+   ],
+   "amac": "Hangi personelin yer değiştirdiğini, sürenin ve puanın nasıl sayıldığını, mazeretlerin sırasını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Üç bölge ve zorunlu süre",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Yönetmeliğe tabi unvanlar m.6’da tek tek sayılır; muayene memuru, muhafaza memuru, memur, şef ve müdürler bunlar arasındadır. Hizmet bölgeleri ve süreleri Yönetmeliğin ekindeki cetvellerdedir.",
+      "Süresini doldurmadan ayrılan kişinin emeği boşa gitmez. O birimde geçen süre, o birim için istenen sürenin yüzdesi olarak yazılır ve sonraki birimin yüzdesiyle toplanır."
+     ],
+     "ornek": "Dört yıl istenen birimde iki yıl çalışan personel %50 doldurur. Sonra iki yıl istenen birimde bir yıl çalışırsa %50 daha eklenir ve zorunlu hizmet tamamlanır."
+    },
+    {
+     "b": "Hizmet puanı",
+     "m": [
+      "8",
+      "22",
+      "23"
+     ],
+     "p": [
+      "Puan, puana esas süre ile cetveldeki birim puanının çarpımıdır. Hesap 30 Eylül itibarıyla yapılır.",
+      "Hastalık izni belirli sınıra kadar bölge süresine sayılır ama puana katılmaz. Aylıksız izin ne süreye ne puana yarar. Sözleşmeli geçen hizmet ise hesaba girer."
+     ],
+     "ornek": "Personel yılın 30 gününü hastalık izninde geçirdi. Bölge süresi 360 gün sayılır, puan 330 gün üzerinden hesaplanır.",
+     "dikkat": "Puan cetveldeki yere göre değişir; geçici görevde görevin geçtiği yerin puanı kullanılır."
+    },
+    {
+     "b": "Yer değiştirme dönemi",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Atamalar Haziran-Eylül arasında yapılır; okul ve aile düzeni bu döneme uygundur.",
+      "Can güvenliği, engellilik ve sağlık mazereti dönemi beklemez. Hizmet gereği, görevde yükselme ve olağandışı durum atamaları da beklemez."
+     ],
+     "dikkat": "Aile birliği mazereti, dönem beklemeyen mazeretler arasında sayılmamıştır."
+    },
+    {
+     "b": "Mazeretler",
+     "m": [
+      "10",
+      "16"
+     ],
+     "p": [
+      "Dört mazeret vardır ve öncelik sırası bellidir: can güvenliği, engellilik, sağlık, aile birliği. Her biri belgeyle ispatlanır.",
+      "Mazeretli personel önce aynı bölge içinde başka birime atanır. Bu mümkün değilse başka bölgeye geçilir. Belge gerçek dışıysa atama iptal edilir ve soruşturma açılır."
+     ],
+     "dikkat": "Kamu personeli olmayan eş için son 5 yılda 1440 gün prim ve hâlen çalışıyor olma şartı aranır."
+    },
+    {
+     "b": "Hizmet gereği ve geçici görev",
+     "m": [
+      "12",
+      "13",
+      "15"
+     ],
+     "p": [
+      "Soruşturma sonucunda bulunduğu yerde kalması sakıncalı görülen personel, dönem beklenmeden Kurulca atanabilir ve eski birimine yeniden atanamaz.",
+      "Geçici görev sürekli atama değildir, bu yüzden takvim yılıyla sınırlıdır. Merkeze yapılan ve eğitim için verilen görevlendirmeler bu sınıra girmez."
+     ],
+     "ornek": "Bölge müdürlüğü, personeli başka müdürlüğe mart ve nisanda toplam 25 gün gönderdi. Aynı yıl en çok 5 gün daha gönderebilir."
+    }
+   ],
+   "temel": [
+    "Yönetmelikte üç hizmet bölgesi vardır. 2 ve 3. bölgeler zorunlu hizmet için kullanılır.",
+    "Süre başka şey, puan başka şeydir: hastalık izni süreye sayılır ama puana sayılmaz.",
+    "Mazeret belgeyle ispatlanır ve mazeret kalkınca genel kurala dönülür."
+   ],
+   "sinav": [
+    "Süre ve puan hesabında 30 Eylül esas alınır (m.7, 8).",
+    "Puan hesabında 1 yıl 360 gün, 1 ay 30 gün kabul edilir (m.8).",
+    "Atamalar her yıl Haziran-Eylül döneminde yapılır (m.9).",
+    "Mazeretlerin öncelik sırası can güvenliği, engellilik, sağlık ve aile birliğidir (m.10).",
+    "Bakanlık bir takvim yılında 90 güne, bölge müdürlüğü 30 güne kadar geçici görev verebilir (m.15).",
+    "Gerçek dışı mazeret belgesinde atama iptal edilir ve soruşturma başlatılır (m.16).",
+    "Aylıksız izin hiçbir bölgenin hizmetinden sayılmaz (m.23)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Süresini tamamlamadan ayrılanın çalıştığı süre yüzdeye çevrilir; yüzdeler toplamı %100 olunca zorunlu hizmet biter."
+    },
+    {
+     "m": "8",
+     "p": "Geçici görevin puanı, kadronun olduğu yerden değil görevin geçtiği yerden verilir."
+    },
+    {
+     "m": "13",
+     "p": "Soruşturma sonucu hizmet gereği atanan personel, ayrıldığı birime yeniden atanamaz."
+    },
+    {
+     "m": "15",
+     "p": "Personel kendisi isterse zorunlu hizmet bölgelerinde geçici görev 180 güne kadar uzayabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Geçici görev sınırı",
+     "basliklar": [
+      "Görevlendiren",
+      "Bir takvim yılındaki sınır"
+     ],
+     "satirlar": [
+      [
+       "Bakanlık",
+       "90 gün"
+      ],
+      [
+       "Bakanlık, personel zorunlu bölgeye gitmek isterse",
+       "180 gün"
+      ],
+      [
+       "Bölge müdürlüğü, kendi birimleri arasında",
+       "30 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreye ve puana etkisi",
+     "basliklar": [
+      "Süre",
+      "Bölge hizmeti",
+      "Hizmet puanı"
+     ],
+     "satirlar": [
+      [
+       "Yıllık izin",
+       "Sayılır",
+       "Sayılır"
+      ],
+      [
+       "Hastalık izni (altı aya kadar)",
+       "Sayılır",
+       "Sayılmaz"
+      ],
+      [
+       "Hastalık izni (altı ayı aşan)",
+       "Sayılmaz",
+       "Sayılmaz"
+      ],
+      [
+       "Aylıksız izin",
+       "Sayılmaz",
+       "Sayılmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "1 yıl 360 gün ve 1 ay 30 gün kabul edilir",
+     "anlam": "Puan hesabı."
+    },
+    {
+     "m": "10",
+     "f": "5",
+     "alinti": "can güvenliği, engellilik, sağlık ve aile birliği öncelik sırası esas alınır",
+     "anlam": "Mazeret sırası."
+    },
+    {
+     "m": "15",
+     "f": "2",
+     "alinti": "bir takvim yılında 30 günü geçmemek üzere geçici olarak görevlendirebilir",
+     "anlam": "Bölge müdürlüğü."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "tesis edilen atama veya yerinde bırakma işlemi iptal edilir ve haklarında soruşturma başlatılır",
+     "anlam": "Gerçek dışı belge."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "38592-bolge-k1",
+     "deste": "sayi",
+     "on": "Kaç hizmet bölgesi vardır?",
+     "arka": "Üç",
+     "m": "7"
+    },
+    {
+     "id": "38592-bolge-k2",
+     "deste": "sure",
+     "on": "Süre hesabında hangi tarih esas alınır?",
+     "arka": "30 Eylül",
+     "m": "7"
+    },
+    {
+     "id": "38592-bolge-k3",
+     "deste": "sure",
+     "on": "Yer değiştirme dönemi hangi aylardır?",
+     "arka": "Haziran-Eylül",
+     "m": "9"
+    },
+    {
+     "id": "38592-bolge-k4",
+     "deste": "kavram",
+     "on": "Mazeretlerin öncelik sırası?",
+     "arka": "Can güvenliği, engellilik, sağlık, aile birliği",
+     "m": "10"
+    },
+    {
+     "id": "38592-bolge-k5",
+     "deste": "sure",
+     "on": "Bakanlığın geçici görev sınırı?",
+     "arka": "Takvim yılında 90 gün",
+     "m": "15"
+    },
+    {
+     "id": "38592-bolge-k6",
+     "deste": "sure",
+     "on": "Mazeretle 1. bölgeye gelen en çok kaç yıl kalır?",
+     "arka": "15 yıl, engellilik hariç",
+     "m": "10"
+    },
+    {
+     "id": "38592-bolge-k7",
+     "deste": "sayi",
+     "on": "Görevde yükselen hangi bölgelere atanır?",
+     "arka": "2 veya 3. bölgeye",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Mazeretlerin öncelik sırası",
+    "katlar": [
+     {
+      "ad": "Can güvenliği",
+      "ayrinti": "Adlî veya mülkî makam belgesi gerekir (m.10)."
+     },
+     {
+      "ad": "Engellilik",
+      "ayrinti": "Sağlık kurulu raporuna dayanır (m.10)."
+     },
+     {
+      "ad": "Sağlık",
+      "ayrinti": "Tedavinin bulunduğu yerde mümkün olmaması (m.10)."
+     },
+     {
+      "ad": "Aile birliği",
+      "ayrinti": "Eşin durumuna göre değerlendirilir (m.10)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Can, engel, sağlık, aile."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "90 Bakanlık, 180 istekle, 30 bölge."
+    }
+   ],
+   "tuzak": [
+    "Hastalık izni bölge süresine sayılır ama puana sayılmaz.",
+    "Yolda geçen süre, farklı bölgeler arasında atamada hiçbir bölgeye sayılmaz; aynı bölge içinde sayılır."
+   ]
+  },
+  {
+   "id": "kurul",
+   "ad": "Kurul, takvim ve e-atama",
+   "dk": 25,
+   "maddeler": [
+    "9",
+    "14",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "amac": "Atama takvimini, Yer Değiştirme Kurulunun işini ve e-atamanın sırasını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kurulun yapısı",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Kurula Bakan veya görevlendirdiği Bakan Yardımcısı başkanlık eder. Personel ile Hukuk Hizmetleri Genel Müdürleri hep üyedir; öbür üyeler personelin unvanına göre değişir.",
+      "Herkes oyunu açıkça kullanır, çekimser kalınamaz. Eşitlikte başkanın katıldığı taraf çoğunluk sayılır."
+     ],
+     "ornek": "Altı üyeden üçü kabul, başkanın da içinde olduğu üçü ret oyu verdi. Karar ret yönündedir."
+    },
+    {
+     "b": "Kurul neye bakar?",
+     "m": [
+      "18",
+      "19"
+     ],
+     "p": [
+      "Kurul kontenjanı ve standart kadro sayısını belirler, mazeretleri inceler. Bölge amiri, müdür yardımcısı ve üstü unvanların yerini de Kurul belirler.",
+      "1. bölgede aynı birimde 15 yılı dolduranların durumu üç yılda bir ele alınır. Üst unvanda beş yılını dolduranın yeri değiştirilebilir."
+     ],
+     "dikkat": "Beş yıl kuralında değişiklik zorunlu değildir; Kurul değiştirebilir."
+    },
+    {
+     "b": "Takvim",
+     "m": [
+      "20"
+     ],
+     "p": [
+      "Bölgeler ihtiyacını ocak sonuna kadar bildirir, Genel Müdürlük şubat sonuna kadar duyurur, personel mart sonuna kadar başvurur. Sonuç haziran sonuna kadar açıklanır.",
+      "İsteğe bağlı yer değiştirme ikinci turdur. Tercihler 15 Temmuz’a kadar yapılır, sonuç temmuz sonuna kadar çıkar."
+     ]
+    },
+    {
+     "b": "E-atama, birinci aşama",
+     "m": [
+      "21"
+     ],
+     "p": [
+      "Önce 3. bölge, sonra 2. bölge dolar. Her birinde puanı yüksek olan tercihine önce yerleşir. Zorunlu hizmetini bitirenler de puan sırasıyla 1. bölgeye geçer.",
+      "Tercih yapmayanlar en sona kalır ve en düşük puanlıdan başlanarak kalan yerlere atanır. Bu yüzden tercih yapmamak, seçimi başkasına bırakmaktır."
+     ],
+     "ornek": "İki personelin puanı eşit. Birinin 3. bölge hizmeti dört, öbürünün üç yıl. Öncelik dört yılı olandadır."
+    },
+    {
+     "b": "İkinci aşama ve olağandışı durum",
+     "m": [
+      "14",
+      "21"
+     ],
+     "p": [
+      "İkinci aşamada isteğe bağlı talepler puan sırasıyla karşılanır. Tercihine yerleşemeyen yerinde kalır, hakkında yeni işlem yapılmaz.",
+      "Savaş, afet ve hizmeti etkileyen öbür zorunlu hâllerde bu şartların hiçbiri aranmadan atama yapılabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Kurul mazeretleri ve üst unvanları karara bağlar; öbür personel e-atamayla yerleşir.",
+    "Takvim ocakta bölge bildirimleriyle başlar, temmuz sonunda isteğe bağlı sonuçlarla biter.",
+    "E-atamada kural yüksek puana önceliktir."
+   ],
+   "sinav": [
+    "Kurulda karar oy çokluğuyla alınır, çekimser oy kullanılamaz (m.17).",
+    "Oylar eşitse başkanın oyu yönünde çoğunluk sağlanır (m.17).",
+    "Duyuru şubat sonuna, başvuru mart sonuna kadar yapılır (m.20).",
+    "Zorunlu atama sonuçları haziran sonuna kadar açıklanır (m.20).",
+    "E-atama önce 3, sonra 2. bölgeyi doldurur (m.21).",
+    "Tercih yapmayanlar en düşük puanlıdan başlanarak yerleştirilir (m.21).",
+    "Puan eşitse önce 3. bölgede hizmeti fazla olana bakılır (m.21)."
+   ],
+   "analiz": [
+    {
+     "m": "17",
+     "p": "Kurula Bakan veya görevlendirdiği Bakan Yardımcısı başkanlık eder."
+    },
+    {
+     "m": "18",
+     "p": "1. bölgede aynı birimde 15 yılı dolduranların görev yeri üç yılda bir değerlendirilir."
+    },
+    {
+     "m": "20",
+     "p": "İsteğe bağlı yer değiştirmek isteyen 15 Temmuz’a kadar tercih yapar."
+    },
+    {
+     "m": "21",
+     "p": "Atanan personel yeni biriminde en az iki yıl çalıştıktan sonra yeniden zorunlu sıraya girer; isteğe bağlı atanan bunun dışındadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yılın takvimi",
+     "basliklar": [
+      "Son tarih",
+      "İşlem",
+      "Kim?"
+     ],
+     "satirlar": [
+      [
+       "Ocak sonu",
+       "Personel eksiği ve fazlası",
+       "Bölge müdürlükleri"
+      ],
+      [
+       "Şubat sonu",
+       "Duyuru ve kontenjan",
+       "Genel Müdürlük"
+      ],
+      [
+       "Mart sonu",
+       "Tercih ve mazeret başvurusu",
+       "Personel"
+      ],
+      [
+       "Haziran sonu",
+       "Sonuçlar",
+       "Genel Müdürlük"
+      ],
+      [
+       "15 Temmuz",
+       "İsteğe bağlı tercih",
+       "Personel"
+      ]
+     ]
+    },
+    {
+     "ad": "Puan eşitse",
+     "basliklar": [
+      "Sıra",
+      "Bakılan ölçü"
+     ],
+     "satirlar": [
+      [
+       "1",
+       "3. bölgedeki hizmet süresi"
+      ],
+      [
+       "2",
+       "2. bölgedeki hizmet süresi"
+      ],
+      [
+       "3",
+       "Memuriyet süresi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "17",
+     "f": "3",
+     "alinti": "Kararlar oy çokluğu ile alınır. Çekimser oy kullanılamaz",
+     "anlam": "Oylama."
+    },
+    {
+     "m": "18",
+     "f": "2",
+     "alinti": "üç yılda bir değerlendirilerek karara bağlar",
+     "anlam": "On beş yıl."
+    },
+    {
+     "m": "20",
+     "f": "8",
+     "alinti": "Haziran ayı sonuna kadar açıklanır",
+     "anlam": "Sonuç."
+    },
+    {
+     "m": "21",
+     "f": "2",
+     "alinti": "hizmet puanı yüksek olandan başlayarak tercihlerine göre 3 üncü hizmet bölgesine atanır",
+     "anlam": "Birinci adım."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "38592-kurul-k1",
+     "deste": "makam",
+     "on": "Kurula kim başkanlık eder?",
+     "arka": "Bakan veya görevlendirdiği Bakan Yardımcısı",
+     "m": "17"
+    },
+    {
+     "id": "38592-kurul-k2",
+     "deste": "sure",
+     "on": "Duyuru ne zamana kadar yapılır?",
+     "arka": "Şubat sonuna kadar",
+     "m": "20"
+    },
+    {
+     "id": "38592-kurul-k3",
+     "deste": "sure",
+     "on": "Mazeret başvurusu ne zaman biter?",
+     "arka": "Mart sonunda",
+     "m": "20"
+    },
+    {
+     "id": "38592-kurul-k4",
+     "deste": "sure",
+     "on": "Sonuçlar ne zaman açıklanır?",
+     "arka": "Haziran sonuna kadar",
+     "m": "20"
+    },
+    {
+     "id": "38592-kurul-k5",
+     "deste": "sure",
+     "on": "İsteğe bağlı tercihin son günü?",
+     "arka": "15 Temmuz",
+     "m": "20"
+    },
+    {
+     "id": "38592-kurul-k6",
+     "deste": "kavram",
+     "on": "E-atama hangi bölgeden başlar?",
+     "arka": "3. bölgeden",
+     "m": "21"
+    },
+    {
+     "id": "38592-kurul-k7",
+     "deste": "kavram",
+     "on": "Tercih yapmayanlarda sıra nasıldır?",
+     "arka": "En düşük puanlıdan başlanır",
+     "m": "21"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Yer değiştirme takvimi",
+    "olaylar": [
+     {
+      "sure": "Ocak sonu",
+      "ad": "Bölge bildirimi",
+      "ayrinti": "Eksik ve fazla personel (m.20)."
+     },
+     {
+      "sure": "Şubat sonu",
+      "ad": "Duyuru",
+      "ayrinti": "Kontenjan yayımlanır (m.20)."
+     },
+     {
+      "sure": "Mart sonu",
+      "ad": "Başvuru",
+      "ayrinti": "Tercih ve mazeret belgeleri (m.20)."
+     },
+     {
+      "sure": "Haziran sonu",
+      "ad": "Sonuç",
+      "ayrinti": "Atamalar açıklanır (m.20)."
+     },
+     {
+      "sure": "15 Temmuz",
+      "ad": "İsteğe bağlı tercih",
+      "ayrinti": "Elektronik ortamda yapılır (m.20)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Ocak bildir, şubat duyur, mart başvur, haziran öğren."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce uzak bölge dolar."
+    }
+   ],
+   "tuzak": [
+    "Tercih yapmayanlarda sıra en yüksek puandan değil en düşük puandan başlar.",
+    "Eşitlikte ilk ölçü memuriyet süresi değil 3. bölgedeki hizmettir."
+   ]
+  }
+ ]
+}
