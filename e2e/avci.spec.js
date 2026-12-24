@@ -2,6 +2,7 @@ import { test, expect } from './ortak.js';
 
 test('Tarife Karşılaştırma ana sayfa menüsünden mevcut adresiyle açılır', async ({ page }) => {
   await page.goto('/');
+  await page.locator('.nav-grup > summary').click();
   await page.locator('.nav-list').getByRole('link', { name: /Tarife Karşılaştırma/ }).click();
   await expect(page).toHaveURL(/\/avci\/$/);
   await expect(page).toHaveTitle('Tarife Karşılaştırma · sawmua');

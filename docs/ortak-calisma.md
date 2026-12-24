@@ -1089,3 +1089,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Akademi: konu düzeyinde `belge` alanı varsa maddeler dersin belgesinden değil o belgeden okunur (5176 içindeki Etik Yönetmeliği). `scripts/akademi-metin.py` içindeki `ARALIK`, uzun metinden yalnız anılan bölümü alır (1 sayılı CBK m.441–469).
 - Akademi, göreve özel dersler (24.12.2026): Taşınır Mal ve Ön Ödeme için yürürlükteki yeni yönetmelikler (21.5.9014, 21.5.9600) kullanılır; ilanda adı geçen eski sayılara (2006/11545, 2005/9913) dönülmez. Her yıl değişen parasal sınırlardan soru yazılmaz.
 - Site başlığı “Gümrük Asistanı” (proje sahibinin isteği).
+
+### 24.12.2026: Yan menünün düzeni (Claude)
+
+- `kemt/index.html` dahil yan menüsü olan 13 sayfada `.nav-list` sırası ana sayfayla aynı oldu; beş muayene işi `details.nav-grup` içinde. KEMT’in hesabına, formuna ve çıktısına dokunulmadı. Sıra `tests/gezinme.test.js` ile denetlenir.
