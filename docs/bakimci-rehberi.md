@@ -43,6 +43,7 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 1. Güncel `main`'den yeni dal aç: `git fetch origin main && git checkout -b <dal> origin/main`.
 2. Değişikliği yap. Hata düzeltiyorsan önce hatayı gösteren testi yaz.
 3. `npm test` geçsin. Arayüz değiştiyse telefonda ve bilgisayarda, açık ve koyu temada bak.
+   Tarayıcı testinde sayfa değiştirdikten veya ayrıca yüklenen bir şeyi (çizim, JSON) ölçmeden önce beklemeli denetim kullan (`expect(...).toHaveCount`, `expect.poll`). Tek seferlik `evaluate` okuması bilgisayarda geçer, GitHub'da ara sıra düşer.
 4. `CHANGELOG.md`'ye ne değiştiğini yaz. `kemt/` dosyalarına dokunduysan `docs/ortak-calisma.md`'ye de not düş.
 5. PR aç. `.github/workflows/testler.yml` “Birim testleri” ve “Tarayıcı testleri” işlerini çalıştırır; ikisi de geçmeden birleştirme. Başkasının veya diğer yardımcının PR'ını, sahibine sormadan birleştirme.
 6. Birkaç dakika sonra canlı sitede kontrol et.

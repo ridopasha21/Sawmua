@@ -67,6 +67,8 @@ test('Vergi Masası: düğmeyle 2026 oranı girer, geri alınır; KEMT’e uyar�
   await expect(page.locator('#kalem-tablo')).toContainText('2026 oranları kullanıldı');
   await page.locator('#kemt-aktar').click();
   await expect(page).toHaveURL(/\/kemt\//);
+  // Adres değişince sayfa henüz kurulmamış olabilir: kalem belgeye gelmeden Yazdır'a basılırsa uyarı çıkmaz.
+  await expect(page.locator('#lines tbody tr')).toHaveCount(1);
   await page.locator('#print').click();
   await expect(page.locator('#ikinci-goz')).toContainText('2026 oranları kullanıldı');
 });

@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Ara sıra düşen iki tarayıcı testi sağlamlaştırıldı
+
+- 23 Aralık'ta `main`'deki iki çalışmada (#182 ve #186) tarayıcı testleri düştü; aynı kod PR'da geçmişti. Site hatası değil, testlerdeki zamanlama yarışıydı.
+- Tanıtım testi, `oyunlar/gorsel.svg`'deki çizim yüklenmeden genişliğini bir kez ölçüyordu; artık çizim yüklenene kadar bekleyerek ölçer.
+- Vergi Masası → KEMT testi, KEMT sayfası kalemi göstermeden Yazdır'a basabiliyordu; artık kalemin belgeye gelmesini bekler.
+- Uygulama, vergi verisi ve `kemt/` dosyaları değişmedi.
+
 ## 24.12.2026: Akademi’ye beş yeni ders
 
 - Sınavın ortak konularından beşi hazır: Anayasa, 2577 (idari dava), 4982 (bilgi edinme), 3071 (dilekçe), 4483 (memurların yargılanması). 12 konu, 86 soru, 85 hafıza kartı. Metinler mevzuat.gov.tr’den alındı.
