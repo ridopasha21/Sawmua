@@ -587,7 +587,8 @@
        "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)"
       },
       {
-       "ad": "5429 Sayılı Türkiye İstatistik Kanunu"
+       "ad": "5429 Sayılı Türkiye İstatistik Kanunu",
+       "ders": "5429"
       },
       {
        "ad": "tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri"
@@ -1167,7 +1168,8 @@
        "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)"
       },
       {
-       "ad": "5429 Sayılı Türkiye İstatistik Kanunu"
+       "ad": "5429 Sayılı Türkiye İstatistik Kanunu",
+       "ders": "5429"
       },
       {
        "ad": "tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri"
@@ -1360,7 +1362,8 @@
        "ders": "6563"
       },
       {
-       "ad": "6585 Sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun"
+       "ad": "6585 Sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun",
+       "ders": "6585"
       },
       {
        "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu"
@@ -1470,7 +1473,8 @@
        "ders": "6563"
       },
       {
-       "ad": "6585 Sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun"
+       "ad": "6585 Sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun",
+       "ders": "6585"
       },
       {
        "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu"
@@ -2348,7 +2352,8 @@
        "ders": "3628"
       },
       {
-       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik"
+       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik",
+       "ders": "33899"
       },
       {
        "ad": "Devlet Memurlarına Verilecek Hastalık Raporları ile Hastalık ve Refakat İznine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
@@ -2438,7 +2443,8 @@
        "ad": "659 sayılı Genel Bütçe Kapsamındaki Kamu İdareleri ve Özel Bütçeli İdarelerde Hukuk Hizmetlerinin Yürütülmesine İlişkin Kanun Hükmünde Kararname"
       },
       {
-       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik"
+       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik",
+       "ders": "33899"
       },
       {
        "ad": "Elektronik Tebligat Yönetmeliği"
@@ -2572,7 +2578,8 @@
        "ders": "cbk1"
       },
       {
-       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik"
+       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik",
+       "ders": "33899"
       },
       {
        "ad": "Kamu Kurum ve Kuruluşlarının Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller Hakkında Yönetmelik"

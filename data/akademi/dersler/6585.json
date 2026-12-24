@@ -1,0 +1,566 @@
+{
+ "id": "6585",
+ "ad": "6585 sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun",
+ "kisa": "Perakende Ticaret Kanunu",
+ "belge": "1.5.6585",
+ "aciklama": "PERBİS, alışveriş merkezleri, kampanyalar, haksız uygulamalar ve ödeme süreleri.",
+ "konular": [
+  {
+   "id": "isletme",
+   "ad": "İşletme açma, alışveriş merkezi ve kampanya",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Perakende işletmenin açılışını, alışveriş merkezlerinin yükümlülüklerini ve kampanya sınırlarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Ruhsat ve PERBİS",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Esnaf eskiden aynı belgeyi birkaç kuruma ayrı götürürdü. PERBİS ile başvuru tek yerden yapılır, ilgili kurumlara sistem iletir.",
+      "Uygun başvuru üç iş günü içinde iletilir ve o kurumlara da başvurulmuş sayılır. Başvuru uygun değilse sonuç otuz gün içinde gerekçesiyle bildirilir."
+     ],
+     "dikkat": "Elden yapılan başvuru da geçerlidir; yetkili idare onu PERBİS’e işler."
+    },
+    {
+     "b": "Kampanyalar",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "İndirim serbesttir ama süresi belirsiz indirim yapılamaz. Açılış, devir, kapanış, adres veya konu değişikliği kampanyası üç ayı geçemez.",
+      "Tasfiye hâlinde sınır altı aydır; elde kalan malın satılması daha uzun sürebilir."
+     ],
+     "ornek": "Mağaza “kapanıyoruz” indirimine 1 Mart’ta başladı. Kampanya en geç üç ay içinde, haziran başında bitmelidir."
+    },
+    {
+     "b": "Sürekli indirimli satış",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Seri sonu, sezon sonu, ihraç fazlası veya kusurlu mal yıl boyu indirimli satılabilir. Mağaza bunu ön cephesinde ve içeride gösterir.",
+      "Bu ibareyi alışveriş merkezi, ancak bütün mağazaları bu nitelikteyse kullanabilir. Tek mağaza için ölçü malların en az yüzde yetmişidir."
+     ],
+     "ornek": "1.000 çeşit ürünün 650’si seri sonu. Oran yüzde 65 olduğu için mağaza bu ibareyi kullanamaz."
+    },
+    {
+     "b": "Alışveriş merkezinde yer ayırma",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Satış alanının en az yüzde beşi esnaf ve sanatkâra, binde üçü kaybolmaya yüz tutmuş mesleklere ayrılır. Binde beşi kadar alan da sosyal ve kültürel etkinlik içindir.",
+      "Boşalan esnaf yeri duyurudan sonra yirmi gün içinde dolmazsa başkasına kiralanabilir."
+     ],
+     "ornek": "Satış alanı 20.000 metrekare. Esnafa en az 1.000, kaybolan mesleklere 60, etkinliklere 100 metrekare ayrılır."
+    },
+    {
+     "b": "Ortak gider ve çalışma saati",
+     "m": [
+      "11",
+      "13"
+     ],
+     "p": [
+      "Kiracıdan yalnız ortak gider payı alınır: elektrik, su, temizlik, güvenlik gibi. Reklam, pazarlama ve danışmanlık ortak gider değildir.",
+      "Ortak alandan gelen kira ve reklam geliri ortak gideri azaltmak için kullanılır. Çalışma saatini ilde vali, bölge veya ülke düzeyinde Bakanlık belirleyebilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Perakende işletmenin açılış işleri PERBİS üzerinden yürür.",
+    "Alışveriş merkezi esnafa, kaybolan mesleklere ve ortak alana yer ayırır.",
+    "İndirimli satışın başlangıcı ve bitişi belli olmalıdır."
+   ],
+   "sinav": [
+    "Büyük mağaza en az 400 metrekare satış alanı olan işletmedir (m.3).",
+    "Uygun başvuru en geç üç iş günü içinde ilgili kurumlara iletilir (m.5).",
+    "Reddedilen başvuru en geç otuz gün içinde gerekçesiyle bildirilir (m.5).",
+    "Büyükşehirde alışveriş merkezine ruhsatı büyükşehir belediyesi verir (m.5).",
+    "Açılış, devir ve kapanış kampanyası üç ayı geçemez (m.9).",
+    "Alışveriş merkezinde satış alanının en az yüzde beşi esnafa ayrılır (m.12).",
+    "Çalışma saatini, meslek kuruluşlarının ortak teklifiyle vali belirleyebilir (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "Tasfiye hâlinde kampanya altı aya kadar sürebilir."
+    },
+    {
+     "m": "10",
+     "p": "“Outlet” gibi sürekli indirim anlatan ibareyi mağaza, malların en az yüzde yetmişi bu nitelikteyse kullanabilir."
+    },
+    {
+     "m": "11",
+     "p": "Alışveriş merkezi kiracıdan reklam ve danışmanlık parası isteyemez; yalnız belgelenmiş ortak gider payı alır."
+    },
+    {
+     "m": "12",
+     "p": "Kaybolmaya yüz tutmuş meslek için kira, rayiç bedelin dörtte birini geçemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Alışveriş merkezinde ayrılan yer",
+     "basliklar": [
+      "Kime?",
+      "En az oran",
+      "Kira"
+     ],
+     "satirlar": [
+      [
+       "Esnaf ve sanatkâr",
+       "Satış alanının %5’i",
+       "Rayiç bedel"
+      ],
+      [
+       "Kaybolmaya yüz tutmuş meslek",
+       "Satış alanının binde 3’ü",
+       "Rayicin en çok dörtte biri"
+      ],
+      [
+       "Sosyal ve kültürel etkinlik",
+       "Satış alanının binde 5’i",
+       "Kira konusu değil"
+      ]
+     ]
+    },
+    {
+     "ad": "Kampanya süresi",
+     "basliklar": [
+      "Sebep",
+      "En çok"
+     ],
+     "satirlar": [
+      [
+       "Açılış, devir, kapanış, adres veya konu değişikliği",
+       "3 ay"
+      ],
+      [
+       "Tasfiye",
+       "6 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "başvuru tarihinden itibaren en geç üç iş günü içinde",
+     "anlam": "İletme."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "Perakende işletmeler başlangıç ve bitiş süresi belli olmayan indirimler yapamaz",
+     "anlam": "Belirli süre."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "toplam satış alanının en az yüzde beşi oranında yer ayrılır",
+     "anlam": "Esnaf yeri."
+    },
+    {
+     "m": "11",
+     "f": "4",
+     "alinti": "belgelendirilmeyen giderler için herhangi bir bedel tahsil edilemez",
+     "anlam": "Ortak gider."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6585-isletme-k1",
+     "deste": "sayi",
+     "on": "Büyük mağaza en az kaç metrekaredir?",
+     "arka": "400 metrekare satış alanı",
+     "m": "3"
+    },
+    {
+     "id": "6585-isletme-k2",
+     "deste": "kavram",
+     "on": "PERBİS nedir?",
+     "arka": "Perakende bilgi sistemi",
+     "m": "4"
+    },
+    {
+     "id": "6585-isletme-k3",
+     "deste": "sure",
+     "on": "Açılış kampanyası en çok ne kadar sürer?",
+     "arka": "Üç ay",
+     "m": "9"
+    },
+    {
+     "id": "6585-isletme-k4",
+     "deste": "oran",
+     "on": "Esnafa ayrılan en az oran?",
+     "arka": "Yüzde beş",
+     "m": "12"
+    },
+    {
+     "id": "6585-isletme-k5",
+     "deste": "oran",
+     "on": "Raf alanında yöresel ürün payı?",
+     "arka": "En az yüzde bir",
+     "m": "12"
+    },
+    {
+     "id": "6585-isletme-k6",
+     "deste": "makam",
+     "on": "Çalışma saatini ilde kim belirler?",
+     "arka": "Vali",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Ruhsat başvurusu",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "Doğrudan ya da PERBİS",
+      "ayrinti": "Yetkili idareye yapılır (m.5)."
+     },
+     {
+      "ad": "İletme",
+      "sure": "En geç 3 iş günü",
+      "ayrinti": "İlgili kurumlara da başvurulmuş sayılır (m.5)."
+     },
+     {
+      "ad": "Değerlendirme",
+      "sure": "İlgili kurumlar",
+      "ayrinti": "Belgeler PERBİS’e işlenir (m.5)."
+     },
+     {
+      "ad": "Sonuç",
+      "sure": "Ret en geç 30 gün",
+      "ayrinti": "Uygunsa ruhsat PERBİS’ten düzenlenir (m.5)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "400 metrekare, 3 iş günü, 30 gün, 3 ay, 6 ay."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Esnafa beş, zanaata binde üç."
+    }
+   ],
+   "tuzak": [
+    "400 metrekare toplam alan değil satış alanıdır.",
+    "Binde üç ile binde beşi karıştırma: üçü mesleğe, beşi kültüre ayrılır."
+   ]
+  },
+  {
+   "id": "tedarik",
+   "ad": "Tedarik zinciri ve ödeme süresi",
+   "dk": 20,
+   "maddeler": [
+    "6",
+    "7",
+    "8",
+    "14",
+    "16",
+    "17"
+   ],
+   "amac": "Üretici, tedarikçi ve mağaza arasındaki haksız uygulamaları ve ödeme sürelerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Haksız ticari uygulama",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Büyük alıcı, küçük üreticiyi istemediği şarta zorlayabilir. Kanun bunu önlemek için genel bir yasak koyar ve her durumda haksız olan davranışları sayar.",
+      "Başka maldan almaya zorlamak, istemeyene kampanya maliyeti yüklemek, hizmet vermeden bedel almak ve sözleşmeyi tek taraflı değiştirme yetkisi koymak bunlardandır."
+     ],
+     "ornek": "Market, üreticiden hiçbir hizmet vermeden “mağaza açılış bedeli” istedi. Bu haksız ticari uygulamadır."
+    },
+    {
+     "b": "Çabuk bozulan ürün",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Üretim tarihinden sonra otuz gün içinde bozulabilen tarım ve gıda ürününde sipariş son anda iptal edilirse mal elde kalır. Bu yüzden teslimden önceki otuz günde iptal yasaktır.",
+      "Ürün teslim edildikten sonra oluşan bozulma maliyeti de satıcıya yüklenemez. Karşı tarafın kusuru varsa durum değişir."
+     ],
+     "dikkat": "Kusuru, siparişi iptal eden veya maliyeti yansıtan taraf ispatlar."
+    },
+    {
+     "b": "Ödeme süresi",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Taraflar süreyi sözleşmede belirler ama tarım ve gıdada üst sınırlar vardır. Çabuk bozulan üründe 30 ya da 45 gün, öbür ürünlerde alacaklı daha küçükse 60 gündür.",
+      "Süre teslim veya mülkiyetin devrinden önce olanla başlar. Borçlu, zamanında ödediğini kendisi ispatlar."
+     ],
+     "ornek": "Küçük ölçekli üretici büyük markete 4 Mayıs’ta çabuk bozulan ürün teslim etti, mülkiyet de o gün geçti. Ödeme en geç 3 Haziran’da yapılır."
+    },
+    {
+     "b": "Mağaza markalı ürün",
+     "m": [
+      "3",
+      "8"
+     ],
+     "p": [
+      "Mağaza markalı ürün, büyük veya zincir mağazanın başkasına ürettirip kendi markasıyla sattığı üründür.",
+      "Yurt içinde üretilen hızlı tüketim mallarında ürünün veya ambalajın üzerinde üreticinin adı, unvanı ya da markası da okunabilir biçimde yazılır. Tüketici malı kimin ürettiğini böyle öğrenir."
+     ]
+    },
+    {
+     "b": "Kooperatif ve denetim",
+     "m": [
+      "14",
+      "17"
+     ],
+     "p": [
+      "Esnaf, malı daha uygun koşulda almak için tedarik ve dağıtım kooperatifi kurabilir. Kuruluş Bakanlık iznine bağlıdır, ortakların en az iki yıl kesintisiz oda kaydı olmalıdır.",
+      "Kanunun uygulanmasını Bakanlık denetler. Belediye gibi yetkili idareler de kendi alanında ön inceleme niteliğinde denetim yapar."
+     ]
+    }
+   ],
+   "temel": [
+    "Güçlü taraf, zayıf tarafa istemediği şartı dayatamaz.",
+    "Çabuk bozulan ürünün parası daha kısa sürede ödenir.",
+    "Mağaza markalı ürünün üzerinde üreticinin adı da bulunur."
+   ],
+   "sinav": [
+    "Kampanya maliyeti, kampanya istemeyen tarafa yansıtılamaz (m.6).",
+    "Tarım ve gıda ürünü tedarikinde sözleşme yazılı veya elektronik yapılır (m.6).",
+    "30 gün içinde bozulabilen ürünün siparişi, teslimden önceki 30 gün içinde iptal edilemez (m.6).",
+    "Bu ürünlerde ödeme, küçük alacaklı ile orta veya büyük borçlu arasında 30 günü geçemez (m.7).",
+    "Süre, teslim ile mülkiyetin devrinden hangisi önceyse ondan başlar (m.7).",
+    "Ödemenin süresinde yapıldığını borçlu ispatlar (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Karşı tarafın kusuru varsa iptal ve maliyet yansıtma mümkün olabilir; kusuru bunu ileri süren ispatlar."
+    },
+    {
+     "m": "7",
+     "p": "Bozulmayan tarım ve gıda ürününde 60 günlük sınır, alacaklı borçludan daha küçük ölçekliyse uygulanır."
+    },
+    {
+     "m": "8",
+     "p": "Kural hızlı tüketim malı niteliğindeki, yurt içinde üretilen mağaza markalı ürünler içindir."
+    },
+    {
+     "m": "14",
+     "p": "Tedarik kooperatifine ortak olmak için odaya en az iki yıl kesintisiz kayıtlı olmak gerekir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tarım ve gıdada ödeme süresi",
+     "basliklar": [
+      "Ürün",
+      "Taraflar",
+      "En çok"
+     ],
+     "satirlar": [
+      [
+       "30 günde bozulabilen",
+       "Alacaklı daha küçük ölçekli",
+       "30 gün"
+      ],
+      [
+       "30 günde bozulabilen",
+       "Diğer durumlar",
+       "45 gün"
+      ],
+      [
+       "Diğer tarım ve gıda",
+       "Alacaklı daha küçük ölçekli",
+       "60 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Haksız mı?",
+     "basliklar": [
+      "Davranış",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Hizmet vermeden raf parası almak",
+       "Haksız"
+      ],
+      [
+       "Kaliteyi sağlamak için sözleşmede belirli mal istemek",
+       "Haksız sayılmaz"
+      ],
+      [
+       "İstemeyene kampanya zararını yüklemek",
+       "Haksız"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "Haksız ticari uygulamalarda bulunulamaz",
+     "anlam": "Yasak."
+    },
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "Kampanya maliyetini, kampanyalı satış yapmak istemeyen tarafa yansıtmak",
+     "anlam": "Kampanya."
+    },
+    {
+     "m": "7",
+     "f": "4",
+     "alinti": "teslim veya mülkiyetin devri tarihlerinden hangisi önce ise o tarih esas alınarak hesaplanır",
+     "anlam": "Başlangıç."
+    },
+    {
+     "m": "7",
+     "f": "4",
+     "alinti": "Ödemenin süresi içinde yapıldığına ilişkin ispat yükü borçluya aittir",
+     "anlam": "İspat."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6585-tedarik-k1",
+     "deste": "sure",
+     "on": "Çabuk bozulan üründe küçük satıcıya ödeme?",
+     "arka": "En çok 30 gün",
+     "m": "7"
+    },
+    {
+     "id": "6585-tedarik-k2",
+     "deste": "sure",
+     "on": "Çabuk bozulan üründe diğer durumlar?",
+     "arka": "En çok 45 gün",
+     "m": "7"
+    },
+    {
+     "id": "6585-tedarik-k3",
+     "deste": "sure",
+     "on": "Öbür tarım ve gıda ürününde küçük satıcıya ödeme?",
+     "arka": "En çok 60 gün",
+     "m": "7"
+    },
+    {
+     "id": "6585-tedarik-k4",
+     "deste": "kavram",
+     "on": "Süre ne zaman başlar?",
+     "arka": "Teslim ve mülkiyet devrinden önce olanla",
+     "m": "7"
+    },
+    {
+     "id": "6585-tedarik-k5",
+     "deste": "makam",
+     "on": "Süresinde ödemeyi kim ispatlar?",
+     "arka": "Borçlu",
+     "m": "7"
+    },
+    {
+     "id": "6585-tedarik-k6",
+     "deste": "kavram",
+     "on": "Mağaza markalı üründe kimin adı da yazılır?",
+     "arka": "Üreticinin",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Ödeme süresi en çok kaç gün?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Ürün, üretiminden sonra 30 gün içinde bozulabilen tarım veya gıda ürünü mü?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Alacaklı, borçludan daha küçük ölçekli mi (küçük-orta/büyük ya da orta-büyük)?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Tarım veya gıda ürünü mü ve alacaklı daha küçük ölçekli mi?",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "Hayır",
+        "t"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "30 gün.",
+      "m": "7"
+     },
+     "y": {
+      "sonuc": "45 gün.",
+      "m": "7"
+     },
+     "z": {
+      "sonuc": "60 gün.",
+      "m": "7"
+     },
+     "t": {
+      "sonuc": "Sözleşme ve Türk Ticaret Kanunu’nun 1530. maddesi uygulanır.",
+      "m": "7"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30, 45, 60."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Küçüğe çabuk öde."
+    }
+   ],
+   "tuzak": [
+    "45 günlük süre küçük alacaklı için değil, diğer durumlar içindir.",
+    "Süre faturadan değil, teslim veya mülkiyet devrinden başlar."
+   ]
+  }
+ ]
+}
