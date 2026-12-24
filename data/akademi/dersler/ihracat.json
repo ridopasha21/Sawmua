@@ -1,0 +1,601 @@
+{
+ "id": "ihracat",
+ "ad": "İhracat Mevzuatı",
+ "kisa": "İhracat Mevzuatı",
+ "belge": "9.5.12254",
+ "aciklama": "Bedelsiz ihracat, ön izne ve kayda bağlı mallar, konsinye ihracat ve süreler.",
+ "konular": [
+  {
+   "id": "bedelsiz",
+   "ad": "Bedelsiz ihracat",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Karşılığında para gelmeyen çıkışlarda hangi malın gidebileceğini ve izni kimin vereceğini ayırmak.",
+   "anlatim": [
+    {
+     "b": "Hangi mallar bedelsiz gider?",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Tebliğ malları gruplar hâlinde sayar. İlk iki grup ticaretle ilgilidir: hediye, numune, tanıtım malı, yeniden kullanılacak ambalaj; bir de daha önce ihraç edilmiş malın parçası, firesi ve garanti parçası.",
+      "Diğer gruplar kişilerle ve kurumlarla ilgilidir: hane nakli yapanlar, yabancı turistler, yurt dışında yaşayan vatandaşlar, kamu kurumları ve insani yardım gönderenler."
+     ],
+     "ornek": "Firma sattığı makinenin garanti süresinde bozulan parçasını yurt dışına ücretsiz gönderiyor. Bu, bedelsiz ihracattır."
+    },
+    {
+     "b": "İzni kim verir?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Ticari gruplarda (hediye, numune, parça, fire) değer belirleyicidir. 250.000 ABD dolarının altında gümrük idaresi, bu tutar ve üzerinde İhracatçı Birlikleri Genel Sekreterliği yetkilidir.",
+      "Kamu kurumlarının gönderdikleriyle insani yardımda değere bakılmaz. Hane nakli ve turist eşyasında da izni doğrudan gümrük verir."
+     ],
+     "ornek": "90.000 dolarlık numune için gümrüğe, 400.000 dolarlık numune için birliğe başvurulur. 400.000 dolarlık deprem yardımında ise yine gümrüğe gidilir.",
+     "dikkat": "Sınır tam 250.000 dolarda birliğe geçer."
+    },
+    {
+     "b": "Turist ve gurbetçi eşyası",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Yurt dışında yaşayan vatandaş eşyasını yanında götürüyorsa işlem kolaydır. Eşya önce veya sonra ayrıca gönderiliyorsa Türkiye’de satın alındığı belgelenir.",
+      "Taşıt götürülüyorsa trafik ve vergi dairesi kayıtlarının kapatıldığı da gösterilir. Böylece kayıtlı taşıt, kaydı açıkken ülkeden çıkmış olmaz."
+     ],
+     "ornek": "Yurt dışında yaşayan bir vatandaş aldığı halıyı kargoyla yolluyor. Satın alma belgesi gerekir."
+    },
+    {
+     "b": "Bedelsiz olmanın sınırı",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Para alınmaması yasağı kaldırmaz. İhracı yasak mal hediye olarak da çıkamaz; ön izne bağlı mal için önce ilgili kurumun izni alınır.",
+      "Fon kesintisine tabi malda primin ödendiğini gösteren banka dekontu istenir. FOB değeri 1.000 doları geçmeyen mal kesintiden dışarıda tutulmuştur. Kayda bağlı mal listesindeki eşyada da 1.000 doların üstünde kayıt aranır."
+     ],
+     "ornek": "Kayda bağlı listedeki maldan 800 dolarlık hediye gönderiliyor. Kayıt şartı aranmaz; değer 1.500 dolar olsaydı aranırdı."
+    },
+    {
+     "b": "Destek, standart ve üyelik",
+     "m": [
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Bedelsiz ihracat, ihracata verilen desteklerden yararlanamaz; çünkü ülkeye döviz getirmez.",
+      "Bu ihracat standartlara ve ürünlere ilişkin teknik mevzuata tabi değildir. Birlik üyeliği de çoğu grupta aranmaz; yalnız daha önce ihraç edilmiş malın parça ve fire grubu bu kolaylığın dışında bırakılmıştır."
+     ],
+     "dikkat": "Üyelik kolaylığında (b) bendi sayılmamıştır."
+    }
+   ],
+   "temel": [
+    "Bedelsiz ihracat, yurt dışından ödeme yapılmadan mal çıkarılmasıdır.",
+    "İki soru sorulur: mal hangi gruba giriyor, değeri ne kadar?",
+    "Çoğu durumda izni doğrudan gümrük idaresi verir."
+   ],
+   "sinav": [
+    "Hediye, numune, reklam malı ile ihraç edilmiş malın parça ve firesinde sınır 250.000 ABD dolarıdır (m.3).",
+    "Bu mallarda değer 250.000 doların altındaysa gümrük, 250.000 dolar ve üzerindeyse İhracatçı Birlikleri Genel Sekreterliği yetkilidir (m.3).",
+    "Kamu kurumlarının gönderdikleri ve insani yardım malzemesinde değere bakılmaz, gümrüğe başvurulur (m.3).",
+    "İzin bir yıl geçerlidir (m.3).",
+    "İhracı yasak mal bedelsiz de çıkamaz; ön izne bağlı malda ön izin aranır (m.4).",
+    "Bedelsiz ihracat ihracat desteklerinden yararlanamaz (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Tebliğde sayılmayan durumda, ihracattan sorumlu Bakanlık biriminin görüşü alınarak karar verilir."
+    },
+    {
+     "m": "3",
+     "p": "Yolcu yanında götürmeyip ayrıca gönderilen malda Türkiye’de satın alındığı belgelenir; taşıtta trafik ve vergi kaydının kapatıldığı aranır."
+    },
+    {
+     "m": "5",
+     "p": "Fon kesintisi olan malda dekont istenir; FOB değeri 1.000 doları geçmiyorsa kesinti yoktur."
+    },
+    {
+     "m": "7",
+     "p": "Bedelsiz ihracat standartlara ve ürünlere ilişkin teknik mevzuata tabi değildir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İzni kim verir?",
+     "basliklar": [
+      "Mal",
+      "Değer",
+      "Makam"
+     ],
+     "satirlar": [
+      [
+       "Hediye, numune, tanıtım malı",
+       "250.000 dolardan az",
+       "Gümrük idaresi"
+      ],
+      [
+       "Hediye, numune, tanıtım malı",
+       "250.000 dolar ve üzeri",
+       "İhracatçı Birlikleri Genel Sekreterliği"
+      ],
+      [
+       "Kamu kurumlarının malları",
+       "Bakılmaz",
+       "Gümrük idaresi"
+      ],
+      [
+       "İnsani yardım",
+       "Bakılmaz",
+       "Gümrük idaresi"
+      ],
+      [
+       "Hane nakli, turist eşyası",
+       "Bakılmaz",
+       "Gümrük idaresi"
+      ]
+     ]
+    },
+    {
+     "ad": "1.000 dolar sınırı neye yarar?",
+     "basliklar": [
+      "Mal",
+      "FOB 1.000 doları geçince"
+     ],
+     "satirlar": [
+      [
+       "Fon kesintisine tabi mal",
+       "Prim ödenir, dekont istenir"
+      ],
+      [
+       "Kayda bağlı mal",
+       "Kayıt şartı aranır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "4",
+     "alinti": "geçerlilik süresi 1 (bir) yıldır",
+     "anlam": "İznin süresi."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "ihracı yasaklanmış malların bedelsiz ihracatına izin verilmez",
+     "anlam": "Yasak mal."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "ihracatta uygulanan desteklerden yararlandırılmaz",
+     "anlam": "Destek yok."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "ürünlere ilişkin teknik mevzuat hükümlerine tabi değildir",
+     "anlam": "Standart aranmaz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihracat-bedelsiz-k1",
+     "deste": "sayi",
+     "on": "Numunede makamı değiştiren değer?",
+     "arka": "250.000 ABD doları",
+     "m": "3"
+    },
+    {
+     "id": "ihracat-bedelsiz-k2",
+     "deste": "sure",
+     "on": "Bedelsiz ihraç izni ne kadar geçerlidir?",
+     "arka": "Bir yıl",
+     "m": "3"
+    },
+    {
+     "id": "ihracat-bedelsiz-k3",
+     "deste": "makam",
+     "on": "İnsani yardımda başvuru nereye?",
+     "arka": "İlgili gümrük idaresine",
+     "m": "3"
+    },
+    {
+     "id": "ihracat-bedelsiz-k4",
+     "deste": "makam",
+     "on": "300.000 dolarlık numunede başvuru nereye?",
+     "arka": "İhracatçı Birlikleri Genel Sekreterliğine",
+     "m": "3"
+    },
+    {
+     "id": "ihracat-bedelsiz-k5",
+     "deste": "sayi",
+     "on": "Fon kesintisinin aranmadığı FOB sınırı?",
+     "arka": "1.000 ABD dolarını geçmeyen",
+     "m": "5"
+    },
+    {
+     "id": "ihracat-bedelsiz-k6",
+     "deste": "kavram",
+     "on": "Bedelsiz ihracat destek alır mı?",
+     "arka": "Hayır",
+     "m": "6"
+    },
+    {
+     "id": "ihracat-bedelsiz-k7",
+     "deste": "kavram",
+     "on": "Yasak mal hediye olarak çıkar mı?",
+     "arka": "Hayır",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Başvuru nereye?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Malın ihracı yasak mı?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Hediye, numune, tanıtım malı, parça veya fire mi?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır, listedeki başka bir mal",
+        "g"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Değeri 250.000 dolar veya üzeri mi?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "y": {
+      "sonuc": "Bedelsiz ihracatına da izin verilmez.",
+      "m": "4"
+     },
+     "g": {
+      "sonuc": "İlgili gümrük idaresi.",
+      "m": "3"
+     },
+     "k": {
+      "sonuc": "İhracatçı Birlikleri Genel Sekreterliği.",
+      "m": "3"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "250.000 makamı, 1.000 fon ve kaydı, 1 yıl izni gösterir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Bedava mal birliğe değil önce gümrüğe gider; büyükse birliğe."
+    }
+   ],
+   "tuzak": [
+    "Tam 250.000 dolar birliğe gider; gümrük bu tutarın altına bakar.",
+    "Bedelsiz olması, yasağı ve ön izni kaldırmaz."
+   ]
+  },
+  {
+   "id": "kayda",
+   "ad": "Ön izinli, kayda bağlı ve konsinye ihracat",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Normal ihracattan ayrılan türlerde beyannameden önce hangi onayın arandığını ve hangi sürenin işlediğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Olağan yol",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "İhracatçı önce ilgili birliğe üye olur, gümrük beyannamesini birliğe onaylatır ve malın çıkacağı gümrüğe başvurur.",
+      "İhracat yalnız yabancı ülkeye çıkış değildir. Malın mevzuata uygun olarak serbest bölgeye çıkarılması da ihracattır."
+     ],
+     "ornek": "İzmir’deki firma malını Ege Serbest Bölgesi’ne satıyor. Bu işlem ihracat sayılır."
+    },
+    {
+     "b": "Ön izin ile kaydı ayırmak",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Ön izinde ilgili kurum “bu mal çıkabilir” der; izin yoksa ihracata başlanamaz.",
+      "Kayıtta ise beyanname ihracattan önce birlikçe deftere alınır. Amaç bazı malların çıkışını izlemektir. Kayda bağlı mallar tebliğ ekindeki listede sayılır; dökme zeytinyağı, orijinal bağırsak ve blok mermer örnektir."
+     ],
+     "dikkat": "Kayda bağlı mal yasak mal değildir."
+    },
+    {
+     "b": "Kayıttan sonra 30 gün",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Kayda alınan beyanname, onay tarihinden itibaren 30 gün içinde gümrüğe sunulur. Bu süre uzatılmaz.",
+      "Türk mallarına miktar kısıtlaması koyan ülkelere yapılan ihracatta Bakanlık daha kısa veya daha uzun süre belirleyebilir."
+     ],
+     "ornek": "Birlik onayı 3 Mart’ta verildi. Otuz gün 2 Nisan’da dolar; 10 Nisan’da sunulan beyanname süresi dışındadır."
+    },
+    {
+     "b": "Konsinye: önce gönder, sonra sat",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Konsinyede mal yurt dışındaki alıcıya, komisyoncuya, şubeye veya e-ticaret platformuna gönderilir; kesin satış sonra yapılır.",
+      "Kesin satış için ihraç tarihinden itibaren bir yıl vardır. Haklı ve zorunlu nedenle birlik iki yıl daha verebilir. Satılamayan mal bu süre içinde geri getirilir.",
+      "Satış yapılınca 120 gün içinde birliğe ve aracı bankaya bildirilir. Birlik de beş gün içinde bankaya ve gümrüğe haber verir."
+     ],
+     "ornek": "Mal 1 Şubat 2026’da ihraç edildi. Uzatma alınmazsa kesin satış 1 Şubat 2027’ye kadar yapılmalıdır.",
+     "dikkat": "Posta ve hızlı kargoda basitleştirilmiş beyannameyle yapılan konsinyede bir yıl uzatılmaz."
+    },
+    {
+     "b": "İthal malın ihracı ve transit ticaret",
+     "m": [
+      "11",
+      "12",
+      "13"
+     ],
+     "p": [
+      "Serbest dolaşıma girmiş yeni veya kullanılmış mal da genel esaslara göre ihraç edilebilir. Menşei yabancı diye ihracat engellenmez.",
+      "Transit ticarette ise yasaklar sürer: uluslararası anlaşmayla ticareti yasaklanan mal ve ticareti yasak ülke transit ticarete konu olamaz."
+     ]
+    }
+   ],
+   "temel": [
+    "Olağan ihracatta beyanname İhracatçı Birlikleri Genel Sekreterliğince onaylanır, sonra gümrüğe gidilir.",
+    "Bazı mallarda devlet ne çıktığını önceden bilmek ister; bunlar kayda alınır.",
+    "Konsinye ihracatta mal gider ama satışı sonra yapılır."
+   ],
+   "sinav": [
+    "Kayda bağlı malda beyanname ihracattan önce birlikçe kayda alınır (Yönetmelik m.7).",
+    "Kayıtlı beyanname onaydan itibaren 30 gün içinde gümrüğe sunulur, süre uzatılmaz (m.7).",
+    "Konsinye ihracat başvurusunu birlik sonuçlandırır (m.9).",
+    "Konsinye malın kesin satışı ihraçtan itibaren bir yıl içinde yapılır; süre iki yıl daha uzatılabilir (m.9).",
+    "Kesin satış 120 gün içinde birliğe ve aracı bankaya bildirilir (m.9).",
+    "Serbest bölgeye yapılacak ihracat ihracat mevzuatına tabidir (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Ön izinde sıra önemlidir: önce ilgili merciin izni, sonra ihracat işlemi."
+    },
+    {
+     "m": "7",
+     "p": "Kısıtlama uygulayan ülkelere yapılan ihracatta Bakanlık 30 günden farklı süre belirleyebilir."
+    },
+    {
+     "m": "9",
+     "p": "Basitleştirilmiş gümrük beyannamesiyle yapılan konsinyede bir yıl uzatılmaz."
+    },
+    {
+     "m": "13",
+     "p": "İhracat ve ithalat yapılması yasak ülkeyle transit ticaret de yapılamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç tür yan yana",
+     "basliklar": [
+      "Konu",
+      "Ön izne bağlı",
+      "Kayda bağlı",
+      "Konsinye"
+     ],
+     "satirlar": [
+      [
+       "Önce ne aranır?",
+       "İlgili merciin izni",
+       "Birliğin kaydı",
+       "Birliğin onayı"
+      ],
+      [
+       "Neden farklı?",
+       "Mevzuat izin ister",
+       "Çıkışın bilinmesi istenir",
+       "Satış sonradan yapılır"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İşlem",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Beyannamenin gümrüğe sunulması",
+       "30 gün"
+      ],
+      [
+       "Konsinyede kesin satış",
+       "İhraçtan itibaren bir yıl"
+      ],
+      [
+       "Konsinyede uzatma",
+       "En çok iki yıl daha"
+      ],
+      [
+       "Kesin satışın bildirilmesi",
+       "120 gün"
+      ],
+      [
+       "Birliğin bankaya ve gümrüğe bildirimi",
+       "5 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "ihracından önce gümrük beyannamelerinin İhracatçı Birlikleri Genel Sekreterliğince kayda alınması gerekir",
+     "anlam": "Kaydın zamanı."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "onay tarihinden itibaren uzatılmamak üzere otuz gündür",
+     "anlam": "Sunma süresi."
+    },
+    {
+     "m": "9",
+     "f": "5",
+     "alinti": "ihraç tarihinden itibaren bir yıl içinde kesin satışının yapılması gerekir",
+     "anlam": "Konsinye süresi."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "ilgili mercilerden ön izin alındıktan sonra ihracat mevzuatı hükümleri uygulanır",
+     "anlam": "Ön iznin sırası."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihracat-kayda-k1",
+     "deste": "sure",
+     "on": "Kayıtlı beyanname kaç günde gümrüğe sunulur?",
+     "arka": "30 gün, uzatılmaz",
+     "m": "7"
+    },
+    {
+     "id": "ihracat-kayda-k2",
+     "deste": "makam",
+     "on": "Konsinye başvurusu nereye yapılır?",
+     "arka": "İhracatçı Birlikleri Genel Sekreterliğine",
+     "m": "9"
+    },
+    {
+     "id": "ihracat-kayda-k3",
+     "deste": "sure",
+     "on": "Konsinyede kesin satış süresi?",
+     "arka": "İhraçtan itibaren bir yıl",
+     "m": "9"
+    },
+    {
+     "id": "ihracat-kayda-k4",
+     "deste": "sure",
+     "on": "Konsinyede ne kadar uzatma olabilir?",
+     "arka": "İki yıl daha",
+     "m": "9"
+    },
+    {
+     "id": "ihracat-kayda-k5",
+     "deste": "sure",
+     "on": "Kesin satış kaç günde bildirilir?",
+     "arka": "120 gün",
+     "m": "9"
+    },
+    {
+     "id": "ihracat-kayda-k6",
+     "deste": "kavram",
+     "on": "Serbest bölgeye çıkış ihracat mı?",
+     "arka": "Evet, tanımda yer alır",
+     "m": "4"
+    },
+    {
+     "id": "ihracat-kayda-k7",
+     "deste": "kavram",
+     "on": "İthal edilmiş mal ihraç edilebilir mi?",
+     "arka": "Evet, genel esaslara göre",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Konsinye ihracatın takvimi",
+    "olaylar": [
+     {
+      "ad": "Birlik onayı",
+      "sure": "Başlangıç",
+      "ayrinti": "Başvuruyu birlik sonuçlandırır (m.9)."
+     },
+     {
+      "ad": "Gümrüğe sunma",
+      "sure": "30 gün içinde",
+      "ayrinti": "Onaylı beyanname sunulur (m.9)."
+     },
+     {
+      "ad": "Kesin satış",
+      "sure": "İhraçtan 1 yıl",
+      "ayrinti": "Haklı nedenle iki yıl uzatılabilir (m.9)."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "Satıştan 120 gün",
+      "ayrinti": "Birliğe ve aracı bankaya (m.9)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 gün sun, 1 yılda sat, 120 günde bildir, 5 günde ilet."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İzin bakanlıktan, kayıt birlikten."
+    }
+   ],
+   "tuzak": [
+    "Kayda bağlı olmak yasak olmak değildir; mal kayıtla ihraç edilir.",
+    "120 gün kesin satıştan, bir yıl ihraç tarihinden işler."
+   ],
+   "belge": "7.5.10365"
+  }
+ ]
+}

@@ -1,0 +1,1625 @@
+{
+ "id": "5237",
+ "ad": "5237 sayılı Türk Ceza Kanunu",
+ "kisa": "TCK",
+ "belge": "1.5.5237",
+ "aciklama": "Genel hükümler, zamanaşımı, kamu idaresine ve adliyeye karşı suçlar.",
+ "konular": [
+  {
+   "id": "ilkeler",
+   "ad": "Temel ilkeler ve ceza sorumluluğu",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "20",
+    "21",
+    "22",
+    "24",
+    "25",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34"
+   ],
+   "amac": "Bir fiilin ne zaman suç sayılacağını, kimin sorumlu tutulacağını ve sorumluluğu kaldıran nedenleri ayırmak.",
+   "anlatim": [
+    {
+     "b": "Suçu yalnız kanun koyar",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Bir davranışın suç olması için kanunda açıkça yazılması gerekir. Yönetmelik, tebliğ veya genelge yeni suç ve ceza koyamaz. Böylece herkes neyin yasak olduğunu önceden bilir.",
+      "Kanunda yazmayan bir olaya, benziyor diye ceza hükmü uygulanamaz. Buna kıyas yasağı denir. Geniş yorum da kıyasa varacaksa yasaktır."
+     ],
+     "ornek": "Bir tebliğ “bu formu eksik dolduran hapisle cezalandırılır” diyemez; hapis cezasını ancak kanun koyar."
+    },
+    {
+     "b": "Zaman ve yer",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Suç işlendikten sonra kanun değişirse failin lehine olan uygulanır. Yeni kanun fiili suç olmaktan çıkarmışsa ceza ve sonuçları kendiliğinden kalkar.",
+      "Yer bakımından geniş bir kural vardır: fiilin bir kısmı ya da sonucu Türkiye’de gerçekleşmişse suç Türkiye’de işlenmiş sayılır. Açık denizdeki Türk gemisi de buna dahildir."
+     ],
+     "ornek": "Yurt dışında hazırlanan sahte belge Türkiye’de gümrüğe sunulursa sahte belgeyi kullanma fiili Türkiye’de işlenmiştir."
+    },
+    {
+     "b": "Kast ve taksir",
+     "m": [
+      "21",
+      "22"
+     ],
+     "p": [
+      "Kural kasttır: kişi unsurları bilir ve ister. Olası kastta sonucun doğabileceğini öngörür ama yine de yapar.",
+      "Taksirde özen eksiktir, sonuç öngörülmez. Bilinçli taksirde sonuç öngörülür ama istenmez; ceza üçte birden yarısına kadar artar."
+     ],
+     "ornek": "Forklifti kontrol etmeden süren ve birini yaralayan işçi taksirle hareket etmiştir. Fren bozukluğunu bilip “bir şey olmaz” diyerek süren ise bilinçli taksir tartışmasına girer.",
+     "dikkat": "Taksirli fiil, kanun açıkça yazmadıkça cezalandırılmaz."
+    },
+    {
+     "b": "Görev ve amirin emri",
+     "m": [
+      "24"
+     ],
+     "p": [
+      "Kanun hükmünü yerine getiren memur cezalandırılmaz; arama kararı uygulamak konut dokunulmazlığını ihlal sayılmaz.",
+      "Yetkili makamın, görev gereği yapılması zorunlu emrini uygulayan da korunur. Ama emrin konusu suçsa bu koruma biter: emri veren de uygulayan da sorumludur."
+     ],
+     "ornek": "Amir “bu kaçak eşyayı tutanaksız bırak” derse memur uygulayamaz. Uygularsa amiriyle birlikte sorumlu olur.",
+     "dikkat": "“Emir aldım” demek, suç olan emirde kurtarmaz."
+    },
+    {
+     "b": "Meşru savunma ve zorunluluk",
+     "m": [
+      "25",
+      "27",
+      "29"
+     ],
+     "p": [
+      "Meşru savunmada haksız bir saldırı vardır ve kişi onu orantılı biçimde uzaklaştırır. Saldırı bitmişse savunma da biter.",
+      "Zorunluluk hâlinde saldırı değil ağır bir tehlike vardır. Haksız tahrik ise cezayı kaldırmaz, yalnız indirir."
+     ],
+     "dikkat": "Savunmada sınır, mazur görülebilecek korku veya telaşla aşılmışsa ceza verilmez."
+    },
+    {
+     "b": "Yaş, akıl hastalığı ve alkol",
+     "m": [
+      "31",
+      "32",
+      "34"
+     ],
+     "p": [
+      "12 yaşını doldurmayan çocuk hakkında ceza kovuşturması yapılamaz. 12–15 arasında çocuğun fiilin anlamını kavrayıp kavramadığı ve davranışını yönetip yönetemediği araştırılır.",
+      "Akıl hastalığı algılama veya yönlendirme yeteneğini ağır biçimde etkilemişse ceza yerine güvenlik tedbiri uygulanır.",
+      "İrade dışı alınan alkol cezayı kaldırabilir; kişinin isteyerek aldığı alkol kaldırmaz."
+     ],
+     "ornek": "16 yaşındaki çocuk sorumludur ama cezası indirilir."
+    }
+   ],
+   "temel": [
+    "Suçu ve cezayı yalnız kanun koyar; yönetmelikle suç yaratılamaz.",
+    "Ceza sorumluluğu kişiseldir. Şirkete hapis ya da adli para cezası verilmez, güvenlik tedbiri uygulanır.",
+    "Bazı durumlarda fiil işlenmiştir ama kişi cezalandırılmaz: görev, meşru savunma, yaş, akıl hastalığı gibi."
+   ],
+   "sinav": [
+    "Ceza hükümlerinde kıyas yapılamaz (m.2).",
+    "Ceza kanunlarını bilmemek mazeret değildir (m.4).",
+    "Kanun değişirse failin lehine olan uygulanır (m.7).",
+    "Fiilin bir kısmı Türkiye’de işlense de suç Türkiye’de işlenmiş sayılır (m.8).",
+    "Taksirle işlenen fiil, ancak kanun açıkça belirtmişse cezalandırılır (m.22).",
+    "Konusu suç olan emir hiçbir şekilde yerine getirilemez; emri veren de uygulayan da sorumludur (m.24).",
+    "12 yaşını doldurmamış çocuğun ceza sorumluluğu yoktur (m.31)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Türk Ceza Kanunu’nun genel hükümleri 5607 gibi özel kanunlardaki suçlara da uygulanır."
+    },
+    {
+     "m": "6",
+     "p": "Kamu görevlisi memurdan geniş bir kavramdır; kamusal faaliyete geçici olarak katılan da buna girer."
+    },
+    {
+     "m": "24",
+     "p": "Yetkili makamın, yerine getirilmesi görev gereği zorunlu emri uygulayanı kurtarır; konusu suçsa kurtarmaz."
+    },
+    {
+     "m": "34",
+     "p": "Kendi isteğiyle alkol alan, sarhoşluğunu ileri sürerek cezadan kurtulamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kast ve taksir merdiveni",
+     "basliklar": [
+      "Tür",
+      "Sonucu öngörüyor mu?",
+      "Sonuca karşı tutumu"
+     ],
+     "satirlar": [
+      [
+       "Kast",
+       "Evet",
+       "Bilerek ve isteyerek yapar"
+      ],
+      [
+       "Olası kast",
+       "Evet",
+       "Öngörür, yine de yapar"
+      ],
+      [
+       "Bilinçli taksir",
+       "Evet",
+       "Sonucu istemez"
+      ],
+      [
+       "Taksir",
+       "Hayır",
+       "Özensiz davranır"
+      ]
+     ]
+    },
+    {
+     "ad": "Yaşa göre sorumluluk",
+     "basliklar": [
+      "Yaş",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "12’yi doldurmamış",
+       "Sorumluluk yok, güvenlik tedbiri uygulanabilir"
+      ],
+      [
+       "12–15 arası",
+       "Algılama ve yönlendirme yeteneğine bakılır"
+      ],
+      [
+       "15–18 arası",
+       "Sorumludur, ceza indirilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "2",
+     "alinti": "İdarenin düzenleyici işlemleriyle suç ve ceza konulamaz",
+     "anlam": "Kanunilik."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "Ceza kanunlarını bilmemek mazeret sayılmaz",
+     "anlam": "Bilmemek."
+    },
+    {
+     "m": "20",
+     "f": "1",
+     "alinti": "Ceza sorumluluğu şahsidir",
+     "anlam": "Kişisellik."
+    },
+    {
+     "m": "24",
+     "f": "3",
+     "alinti": "Konusu suç teşkil eden emir hiçbir surette yerine getirilemez",
+     "anlam": "Suç olan emir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5237-ilkeler-k1",
+     "deste": "kavram",
+     "on": "Yönetmelikle suç konabilir mi?",
+     "arka": "Hayır",
+     "m": "2"
+    },
+    {
+     "id": "5237-ilkeler-k2",
+     "deste": "kavram",
+     "on": "Kanun değişirse hangisi uygulanır?",
+     "arka": "Failin lehine olan",
+     "m": "7"
+    },
+    {
+     "id": "5237-ilkeler-k3",
+     "deste": "kavram",
+     "on": "Tüzel kişiye ceza verilir mi?",
+     "arka": "Hayır, güvenlik tedbiri uygulanır",
+     "m": "20"
+    },
+    {
+     "id": "5237-ilkeler-k4",
+     "deste": "sayi",
+     "on": "Ceza sorumluluğu hangi yaştan önce hiç yoktur?",
+     "arka": "12 yaş dolmadan",
+     "m": "31"
+    },
+    {
+     "id": "5237-ilkeler-k5",
+     "deste": "sayi",
+     "on": "TCK’da çocuk kimdir?",
+     "arka": "18 yaşını doldurmamış kişi",
+     "m": "6"
+    },
+    {
+     "id": "5237-ilkeler-k6",
+     "deste": "kavram",
+     "on": "Gece vakti ne zaman başlar?",
+     "arka": "Güneş battıktan bir saat sonra",
+     "m": "6"
+    },
+    {
+     "id": "5237-ilkeler-k7",
+     "deste": "oran",
+     "on": "Haksız tahrikte olağan indirim?",
+     "arka": "Dörtte birden dörtte üçe kadar",
+     "m": "29"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Amirin emri uygulanır mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Emrin konusu suç mu?",
+      "secenek": [
+       [
+        "Evet",
+        "s"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Emri yetkili makam mı verdi ve yapılması görev gereği zorunlu mu?",
+      "secenek": [
+       [
+        "Evet",
+        "u"
+       ],
+       [
+        "Hayır",
+        "h"
+       ]
+      ]
+     },
+     "s": {
+      "sonuc": "Uygulanamaz. Uygulanırsa emri veren de uygulayan da sorumlu olur.",
+      "m": "24"
+     },
+     "u": {
+      "sonuc": "Emri uygulayan sorumlu olmaz.",
+      "m": "24"
+     },
+     "h": {
+      "sonuc": "Bu madde kişiyi korumaz.",
+      "m": "24"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "12 yok, 15 bakılır, 18 indirilir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kast ister, taksir savsaklar."
+    }
+   ],
+   "tuzak": [
+    "Şirketin cezalandırılamaması izinsiz kalacağı anlamına gelmez; izin iptali ve müsadere uygulanabilir.",
+    "Meşru savunmada saldırı ile savunma orantılı olmalıdır."
+   ]
+  },
+  {
+   "id": "yaptirim",
+   "ad": "Teşebbüs, iştirak ve yaptırımlar",
+   "dk": 35,
+   "maddeler": [
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "43",
+    "44",
+    "45",
+    "46",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "58",
+    "60"
+   ],
+   "amac": "Yarım kalan ve birlikte işlenen suçta kimin ne kadar sorumlu olduğunu, hangi yaptırımın ne zaman uygulandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Yarım kalan suç",
+     "m": [
+      "35",
+      "36"
+     ],
+     "p": [
+      "Teşebbüs için üç şey aranır: kast, elverişli hareketle icraya başlama ve elde olmayan nedenle tamamlayamama. Hazırlık yapmak teşebbüs değildir.",
+      "Kişi kendisi vazgeçerse teşebbüsten ceza almaz. O ana kadar yaptığı başka bir suçu oluşturuyorsa yalnız ondan sorumludur."
+     ],
+     "ornek": "Hırsız alarm çalınca kaçtı: teşebbüs. Pişman olup kendiliğinden bıraktı: gönüllü vazgeçme; kırdığı kapıdan yine sorumlu olabilir."
+    },
+    {
+     "b": "Suça katılanlar",
+     "m": [
+      "37",
+      "38",
+      "39",
+      "40"
+     ],
+     "p": [
+      "Fiili birlikte yapanların her biri faildir. Azmettiren, suç işleme kararı olmayan birine bu kararı aldırır ve tam ceza alır.",
+      "Yardım eden teşvik eder, yol gösterir, araç sağlar veya işi kolaylaştırır; cezası kural olarak yarıya iner ve sekiz yılı aşmaz.",
+      "Yalnız belli sıfattaki kişinin işleyebileceği suça özgü suç denir. Zimmette memur olmayan ortak fail sayılmaz, azmettiren veya yardım eden olarak sorumlu tutulur."
+     ],
+     "dikkat": "İştirakten sorumluluk için suç en az teşebbüs aşamasına varmalıdır."
+    },
+    {
+     "b": "Tek ceza mı, çok ceza mı?",
+     "m": [
+      "43",
+      "44"
+     ],
+     "p": [
+      "Aynı suç işleme kararıyla, aynı kişiye karşı farklı zamanlarda aynı suç işlenirse tek ceza verilir ve artırılır. Buna zincirleme suç denir.",
+      "Tek fiil birden çok farklı suça yol açarsa en ağır cezayı gerektiren suçtan ceza verilir. Buna fikri içtima denir."
+     ],
+     "ornek": "Kasiyer aynı planla dört ay boyunca kasadan para aldıysa zincirleme suç gündeme gelir.",
+     "dikkat": "Kasten öldürme, kasten yaralama, işkence ve yağmada zincirleme suç uygulanmaz."
+    },
+    {
+     "b": "Hapis, erteleme ve adli para",
+     "m": [
+      "49",
+      "50",
+      "51",
+      "52"
+     ],
+     "p": [
+      "Bir yıl ve altındaki hapis kısa sürelidir; adli para cezası gibi seçenek yaptırımlara çevrilebilir. İki yıl ve altındaki hapis, şartları varsa ertelenebilir.",
+      "Adli para cezası gün üzerinden hesaplanır: hâkim önce gün sayısını, sonra bir günün karşılığını belirler ve çarpar. Olağan aralık 5 ile 730 gündür."
+     ],
+     "ornek": "120 gün karşılığı günlük 200 TL belirlenirse adli para cezası 24.000 TL olur."
+    },
+    {
+     "b": "Hak yoksunluğu ve müsadere",
+     "m": [
+      "53",
+      "54",
+      "55"
+     ],
+     "p": [
+      "Kasıtlı suçtan hapis cezası alan kişi, infaz bitene kadar kamu görevi üstlenemez, bazı haklarını kullanamaz.",
+      "Eşya müsaderesi kasıtlı suçta kullanılan, suça ayrılan veya suçtan meydana gelen eşyayı hedefler. Eşya elden çıkarılmışsa değeri kadar para müsadere edilir. Kazanç müsaderesi ise suçtan elde edilen menfaati alır."
+     ],
+     "ornek": "Kaçak eşyayı bilerek taşıyan kişinin kendi aracı müsadere edilebilir. Araç, olaydan habersiz iyi niyetli birine aitse edilemez.",
+     "dikkat": "Müsadere işlenen suça göre çok ağır kalıyorsa hâkim, suçta kullanılan eşyada bundan vazgeçebilir."
+    },
+    {
+     "b": "Tekerrür",
+     "m": [
+      "58"
+     ],
+     "p": [
+      "Önceki hüküm kesinleştikten sonra yeni suç işlenirse tekerrür hükümleri uygulanır; cezanın çekilmiş olması beklenmez.",
+      "Eski mahkûmiyet sonsuza kadar etkili değildir. Beş yıldan fazla hapiste infazdan sonra beş yıl, daha hafif cezada üç yıl geçerse artık tekerrüre esas olmaz."
+     ],
+     "ornek": "Bir yıllık hapis 2021’de infaz edildi, yeni suç 2025’te işlendi. Üç yıl geçtiği için tekerrür uygulanmaz."
+    }
+   ],
+   "temel": [
+    "Suç yarım kaldıysa önce nedenine bakılır: engellendi mi, kişi kendisi mi vazgeçti?",
+    "Suça katılan üç türlü olabilir: fail, azmettiren, yardım eden.",
+    "Ceza yalnız iki çeşittir: hapis ve adli para cezası. Müsadere ve hak yoksunluğu güvenlik tedbiridir."
+   ],
+   "sinav": [
+    "Teşebbüste ceza kural olarak dörtte birden dörtte üçe kadar indirilir (m.35).",
+    "Gönüllü vazgeçen teşebbüsten cezalandırılmaz; tamamlanan kısım suçsa ondan sorumlu olur (m.36).",
+    "Azmettiren, işlenen suçun cezasını alır (m.38).",
+    "Yardım edende ceza kural olarak yarı indirilir ve sekiz yılı geçemez (m.39).",
+    "Bir yıl veya daha az hapis kısa süreli hapistir (m.49).",
+    "İki yıl veya daha az hapis cezası ertelenebilir (m.51).",
+    "Kasıtlı suçta kullanılan eşya, iyi niyetli üçüncü kişiye ait değilse müsadere edilir (m.54)."
+   ],
+   "analiz": [
+    {
+     "m": "40",
+     "p": "Memur olmayan kişi zimmetin faili olamaz ama azmettiren veya yardım eden olarak sorumlu olur."
+    },
+    {
+     "m": "43",
+     "p": "Zincirleme suçta tek ceza verilir ama dörtte birden dörtte üçe kadar artırılır."
+    },
+    {
+     "m": "51",
+     "p": "18 yaşını doldurmamış veya 65 yaşını bitirmiş kişide erteleme sınırı üç yıldır."
+    },
+    {
+     "m": "54",
+     "p": "Bulundurulması ya da taşınması başlı başına suç olan eşya da müsadere edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Suça katılma biçimleri",
+     "basliklar": [
+      "Sıfat",
+      "Ne yapar?",
+      "Ceza"
+     ],
+     "satirlar": [
+      [
+       "Fail",
+       "Fiili birlikte gerçekleştirir",
+       "Suçun cezası"
+      ],
+      [
+       "Azmettiren",
+       "Suç kararını verdirir",
+       "Suçun cezası"
+      ],
+      [
+       "Yardım eden",
+       "Teşvik eder, araç verir, kolaylaştırır",
+       "Kural olarak yarısı indirilir"
+      ]
+     ]
+    },
+    {
+     "ad": "Birden çok suç görünümü",
+     "basliklar": [
+      "Kural",
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Zincirleme suç",
+       "Aynı suç, aynı karar, değişik zamanlar",
+       "Tek ceza, artırılır"
+      ],
+      [
+       "Fikri içtima",
+       "Tek fiil, farklı suçlar",
+       "En ağır cezayı gerektiren suç"
+      ]
+     ]
+    },
+    {
+     "ad": "Tekerrür ne zaman uygulanmaz?",
+     "basliklar": [
+      "Önceki ceza",
+      "İnfazdan sonra geçen süre"
+     ],
+     "satirlar": [
+      [
+       "Beş yıldan fazla hapis",
+       "Beş yıl"
+      ],
+      [
+       "Beş yıl veya az hapis, adli para",
+       "Üç yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "45",
+     "f": "1",
+     "alinti": "cezalar, hapis ve adlî para cezalarıdır",
+     "anlam": "Ceza türleri."
+    },
+    {
+     "m": "38",
+     "f": "1",
+     "alinti": "işlenen suçun cezası ile cezalandırılır",
+     "anlam": "Azmettiren."
+    },
+    {
+     "m": "49",
+     "f": "2",
+     "alinti": "bir yıl veya daha az süreli hapis cezası, kısa süreli hapis cezasıdır",
+     "anlam": "Kısa süreli hapis."
+    },
+    {
+     "m": "58",
+     "f": "1",
+     "alinti": "Bunun için cezanın infaz edilmiş olması gerekmez",
+     "anlam": "Tekerrür."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5237-yaptirim-k1",
+     "deste": "oran",
+     "on": "Teşebbüste olağan indirim?",
+     "arka": "Dörtte birden dörtte üçe kadar",
+     "m": "35"
+    },
+    {
+     "id": "5237-yaptirim-k2",
+     "deste": "sayi",
+     "on": "Yardım edene verilecek olağan ceza üst sınırı?",
+     "arka": "Sekiz yıl",
+     "m": "39"
+    },
+    {
+     "id": "5237-yaptirim-k3",
+     "deste": "sure",
+     "on": "Kısa süreli hapis ne kadardır?",
+     "arka": "Bir yıl veya daha az",
+     "m": "49"
+    },
+    {
+     "id": "5237-yaptirim-k4",
+     "deste": "sure",
+     "on": "Ertelenebilen hapis sınırı?",
+     "arka": "İki yıl veya daha az",
+     "m": "51"
+    },
+    {
+     "id": "5237-yaptirim-k5",
+     "deste": "sure",
+     "on": "Ertelemede denetim süresi?",
+     "arka": "Bir yıldan az, üç yıldan fazla olamaz",
+     "m": "51"
+    },
+    {
+     "id": "5237-yaptirim-k6",
+     "deste": "sayi",
+     "on": "Adli para cezası olağan gün aralığı?",
+     "arka": "5 ile 730 gün",
+     "m": "52"
+    },
+    {
+     "id": "5237-yaptirim-k7",
+     "deste": "kavram",
+     "on": "Müsadere ceza mıdır?",
+     "arka": "Hayır, güvenlik tedbiridir",
+     "m": "54"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Yaptırımlar",
+    "gruplar": [
+     {
+      "ad": "Cezalar",
+      "ogeler": [
+       {
+        "ad": "Hapis",
+        "ayrinti": "Ağırlaştırılmış müebbet, müebbet, süreli (m.46)"
+       },
+       {
+        "ad": "Adli para",
+        "ayrinti": "Gün sayısı ile günlük tutar çarpılır (m.52)"
+       }
+      ]
+     },
+     {
+      "ad": "Güvenlik tedbirleri",
+      "ogeler": [
+       {
+        "ad": "Hak yoksunluğu",
+        "ayrinti": "Kasıtlı suçta hapis sonucu (m.53)"
+       },
+       {
+        "ad": "Müsadere",
+        "ayrinti": "Eşya ve kazanç (m.54, 55)"
+       },
+       {
+        "ad": "Tüzel kişi tedbirleri",
+        "ayrinti": "İznin iptali, müsadere (m.60)"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Fikri: tek fiil, çok suç. Zincir: tek karar, çok tekrar."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 yıl kısa, 2 yıl ertelenir, 3 yıl en uzun denetim."
+    }
+   ],
+   "tuzak": [
+    "Tekerrür için önceki cezanın çekilmiş olması gerekmez; hükmün kesinleşmesi yeter.",
+    "Kasıtlı suç ile taksirli suç arasında tekerrür uygulanmaz."
+   ]
+  },
+  {
+   "id": "dusme",
+   "ad": "Zamanaşımı, şikâyet ve önödeme",
+   "dk": 30,
+   "maddeler": [
+    "62",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "72",
+    "73",
+    "74",
+    "75"
+   ],
+   "amac": "Davayı ve cezayı ortadan kaldıran nedenleri, sürelerin ne zaman başladığını ve kesildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Dava zamanaşımı nasıl bulunur?",
+     "m": [
+      "66"
+     ],
+     "p": [
+      "Önce kanundaki cezanın üst sınırına bakılır. Üst sınır beş yılı geçmiyorsa sekiz yıl, beş yıldan fazla ve yirmi yıldan azsa on beş yıldır.",
+      "Süre suçun işlendiği gün başlar. Teşebbüste son hareket, zincirleme suçta son suç, kesintisiz suçta kesinti günü esas alınır."
+     ],
+     "ornek": "Görevi kötüye kullanmada üst sınır iki yıldır; dava zamanaşımı sekiz yıl olur.",
+     "dikkat": "Alt sınır değil üst sınır belirleyicidir."
+    },
+    {
+     "b": "Durma ile kesilme",
+     "m": [
+      "67"
+     ],
+     "p": [
+      "Memurun yargılanması için izin bekleniyorsa süre durur; izin gelince kaldığı yerden yürür. Çünkü savcı istese de ilerleyemez.",
+      "İddianame, tutuklama, savcıda ifade veya sorgu ve mahkûmiyet kararı süreyi keser; süre baştan başlar. Bu sonsuza kadar sürmez: toplam süre asıl sürenin en çok bir buçuk katı olur."
+     ],
+     "ornek": "Sekiz yıllık zamanaşımı kesilse bile dava on ikinci yılın sonunda düşer."
+    },
+    {
+     "b": "Ceza zamanaşımı",
+     "m": [
+      "68",
+      "72"
+     ],
+     "p": [
+      "Hüküm kesinleşmiş ama ceza çektirilememişse ceza zamanaşımı işler. Beş yıla kadar hapis ve adli para cezasında on yıldır.",
+      "Zamanaşımını mahkeme kendiliğinden uygular. Sanık “ben aklanmak istiyorum, uygulamayın” diyemez."
+     ]
+    },
+    {
+     "b": "Ölüm ve af",
+     "m": [
+      "64",
+      "65",
+      "74"
+     ],
+     "p": [
+      "Sanık ölürse dava düşer ama müsadereye tabi eşya için dava sürebilir. Hükümlünün ölümü hapsi ve ödenmemiş adli para cezasını kaldırır.",
+      "Genel af davayı ve cezayı bütün sonuçlarıyla siler. Özel af yalnız cezanın çektirilmesini etkiler; hak yoksunluğu sürer."
+     ],
+     "ornek": "Özel afla cezaevinden çıkan kişi, hükümdeki hak yoksunluğundan yine etkilenir."
+    },
+    {
+     "b": "Şikâyet",
+     "m": [
+      "73"
+     ],
+     "p": [
+      "Şikâyete bağlı suçta süre altı aydır ve hem fiilin hem failin öğrenildiği gün başlar. Birden çok hak sahibinden birinin süreyi kaçırması diğerlerini etkilemez.",
+      "Vazgeçme davayı düşürür. Hüküm kesinleştikten sonraki vazgeçme ise infazı durdurmaz."
+     ],
+     "ornek": "Mağdur failin kim olduğunu 5 Mayıs’ta öğrendi. Altı ay bu tarihten sayılır.",
+     "dikkat": "Hakarette şikâyet, öğrenme ne zaman olursa olsun fiilden iki yıl sonrasına kalamaz."
+    },
+    {
+     "b": "Önödeme",
+     "m": [
+      "75"
+     ],
+     "p": [
+      "Yalnız adli para cezası ya da üst sınırı altı ayı geçmeyen hapis gerektiren suçta fail, savcılığın bildirdiği parayı öder ve dava açılmaz. Uzlaşma kapsamındaki suçlar bunun dışındadır.",
+      "Ödeme süresi tebliğden itibaren on gündür. Aynı süre içinde istenirse üç eşit aylık taksit yapılabilir."
+     ],
+     "dikkat": "Önödeme müsadereyi ve zarar görenin tazminat hakkını etkilemez."
+    }
+   ],
+   "temel": [
+    "Dava zamanaşımı yargılamayı, ceza zamanaşımı infazı bitirir.",
+    "Süre, cezanın yukarı sınırına göre bulunur.",
+    "Bazı suçlar ancak zarar görenin şikâyetiyle soruşturulur."
+   ],
+   "sinav": [
+    "Üst sınırı beş yılı geçmeyen hapis veya adli para cezalık suçta dava zamanaşımı 8 yıldır (m.66).",
+    "Beş yıldan fazla, yirmi yıldan az hapiste 15 yıldır (m.66).",
+    "İddianame, tutuklama, savcıda ifade veya sorgu ve mahkûmiyet kararı süreyi keser (m.67).",
+    "Kesilme hâlinde süre en çok yarısı kadar uzar (m.67).",
+    "Şikâyet süresi fiili ve faili öğrenmeden itibaren 6 aydır (m.73).",
+    "Zamanaşımı kendiliğinden uygulanır, sanık vazgeçemez (m.72).",
+    "Önödeme tutarı tebliğden itibaren 10 gün içinde ödenir (m.75)."
+   ],
+   "analiz": [
+    {
+     "m": "65",
+     "p": "Özel af cezanın çektirilmesini etkiler; hak yoksunluğu sürer. Genel af hepsini kaldırır."
+    },
+    {
+     "m": "67",
+     "p": "İzin beklenirken süre durur, kesilmez. Durunca kaldığı yerden devam eder."
+    },
+    {
+     "m": "73",
+     "p": "Suç ortaklarından biri için şikâyetten vazgeçmek diğerlerini de kapsar."
+    },
+    {
+     "m": "74",
+     "p": "Genel af bile ödenmiş adli para cezasının geri verilmesini gerektirmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Dava ve ceza zamanaşımı",
+     "basliklar": [
+      "Ceza",
+      "Dava zamanaşımı",
+      "Ceza zamanaşımı"
+     ],
+     "satirlar": [
+      [
+       "Ağırlaştırılmış müebbet",
+       "30 yıl",
+       "40 yıl"
+      ],
+      [
+       "Müebbet",
+       "25 yıl",
+       "30 yıl"
+      ],
+      [
+       "Beş yıla kadar hapis, adli para",
+       "8 yıl",
+       "10 yıl"
+      ]
+     ]
+    },
+    {
+     "ad": "Durma ve kesilme",
+     "basliklar": [
+      "Konu",
+      "Durma",
+      "Kesilme"
+     ],
+     "satirlar": [
+      [
+       "Nedeni",
+       "İzin, karar veya bekletici mesele",
+       "İfade, tutuklama, iddianame, mahkûmiyet"
+      ],
+      [
+       "Sonucu",
+       "Süre kaldığı yerden yürür",
+       "Süre baştan başlar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "67",
+     "f": "4",
+     "alinti": "Kanunda belirlenen sürenin en fazla yarısına kadar uzar",
+     "anlam": "Kesilmenin sınırı."
+    },
+    {
+     "m": "73",
+     "f": "1",
+     "alinti": "yetkili kimse altı ay içinde şikayette bulunmadığı takdirde soruşturma ve kovuşturma yapılamaz",
+     "anlam": "Şikâyet süresi."
+    },
+    {
+     "m": "72",
+     "f": "2",
+     "alinti": "bundan şüpheli, sanık ve hükümlü vazgeçemezler",
+     "anlam": "Kendiliğinden uygulama."
+    },
+    {
+     "m": "64",
+     "f": "1",
+     "alinti": "Sanığın ölümü halinde kamu davasının düşürülmesine karar verilir",
+     "anlam": "Ölüm."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5237-dusme-k1",
+     "deste": "sure",
+     "on": "Şikâyet süresi?",
+     "arka": "6 ay",
+     "m": "73"
+    },
+    {
+     "id": "5237-dusme-k2",
+     "deste": "sure",
+     "on": "Üst sınırı 5 yılı geçmeyen hapiste dava zamanaşımı?",
+     "arka": "8 yıl",
+     "m": "66"
+    },
+    {
+     "id": "5237-dusme-k3",
+     "deste": "sure",
+     "on": "Müebbette ceza zamanaşımı?",
+     "arka": "30 yıl",
+     "m": "68"
+    },
+    {
+     "id": "5237-dusme-k4",
+     "deste": "sure",
+     "on": "Önödeme süresi?",
+     "arka": "Tebliğden itibaren 10 gün",
+     "m": "75"
+    },
+    {
+     "id": "5237-dusme-k5",
+     "deste": "oran",
+     "on": "Kesilmede süre en çok ne kadar uzar?",
+     "arka": "Yarısı kadar",
+     "m": "67"
+    },
+    {
+     "id": "5237-dusme-k6",
+     "deste": "kavram",
+     "on": "Zamanaşımından vazgeçilebilir mi?",
+     "arka": "Hayır",
+     "m": "72"
+    },
+    {
+     "id": "5237-dusme-k7",
+     "deste": "kavram",
+     "on": "Özel af hak yoksunluğunu kaldırır mı?",
+     "arka": "Hayır",
+     "m": "65"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Dava zamanaşımı basamakları",
+    "olaylar": [
+     {
+      "sure": "8 yıl",
+      "ad": "Beş yıla kadar hapis, adli para",
+      "ayrinti": "m.66/1-e"
+     },
+     {
+      "sure": "15 yıl",
+      "ad": "Beş yıldan fazla, yirmi yıldan az",
+      "ayrinti": "m.66/1-d"
+     },
+     {
+      "sure": "20 yıl",
+      "ad": "Yirmi yıldan aşağı olmayan hapis",
+      "ayrinti": "m.66/1-c"
+     },
+     {
+      "sure": "25 yıl",
+      "ad": "Müebbet",
+      "ayrinti": "m.66/1-b"
+     },
+     {
+      "sure": "30 yıl",
+      "ad": "Ağırlaştırılmış müebbet",
+      "ayrinti": "m.66/1-a"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Dava: 8, 15, 20, 25, 30."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Durdu: bekler. Kesildi: sıfırlanır."
+    }
+   ],
+   "tuzak": [
+    "Zamanaşımı cezanın alt sınırına göre değil üst sınırına göre bulunur.",
+    "Şikâyet süresi suç tarihinden değil öğrenmeden başlar."
+   ]
+  },
+  {
+   "id": "kamu",
+   "ad": "Kamu görevlisinin işleyebileceği suçlar",
+   "dk": 40,
+   "maddeler": [
+    "247",
+    "248",
+    "249",
+    "250",
+    "251",
+    "252",
+    "254",
+    "255",
+    "256",
+    "257",
+    "258",
+    "259",
+    "260",
+    "262",
+    "265",
+    "266"
+   ],
+   "amac": "Zimmet, irtikâp, rüşvet ve görevi kötüye kullanmayı birbirinden ayırmak; memura direnmenin cezasını bilmek.",
+   "anlatim": [
+    {
+     "b": "Zimmet",
+     "m": [
+      "247",
+      "248",
+      "249"
+     ],
+     "p": [
+      "Memur, görevi nedeniyle teslim aldığı veya korumakla yükümlü olduğu malı kendisinin ya da başkasının yapar. Mal kamuya ait olmasa bile suç oluşur; önemli olan görev bağıdır.",
+      "Hileyle gizlemek cezayı yarı oranında artırır. Kullanıp geri koymak üzere alma da zimmettir, yalnız ceza indirilebilir. Erken iade indirimi büyütür."
+     ],
+     "ornek": "Ambar memuru, ambardaki yolcu eşyasını evine götürdü. Eşya yolcunundur ama korumak memurun görevidir; suç zimmettir."
+    },
+    {
+     "b": "İrtikâp",
+     "m": [
+      "250"
+     ],
+     "p": [
+      "İrtikâpta kişi mağdurdur. Memur ya zorlar (icbar), ya hileyle inandırır (ikna), ya da kişinin yanlış bilgisinden yararlanır.",
+      "Zorlama açık tehdit olmak zorunda değildir. Kişi haklı işinin zamanında görülmeyeceği korkusuyla kendini mecbur hissetmişse icbar var sayılır."
+     ],
+     "ornek": "Memur, alınmaması gereken bir ücreti “zorunlu harç” diyerek aldı. Hileyle inandırdığı için ikna suretiyle irtikâp söz konusudur."
+    },
+    {
+     "b": "Rüşvet",
+     "m": [
+      "252",
+      "254"
+     ],
+     "p": [
+      "Rüşvette iki taraf anlaşır ve ikisi de suç işler. Para henüz verilmemiş olsa bile anlaşma sağlanınca suç tamamlanmış gibi ceza verilir. Teklif reddedilirse ceza yarı indirilir.",
+      "Resmî makamlar öğrenmeden önce durumu bildiren taraf cezadan kurtulur. Bildirim öğrenildikten sonra yapılırsa bu imkân yoktur."
+     ],
+     "ornek": "Taşıyıcı muayeneyi atlamak için para teklif etti, memur reddedip tutanak tuttu. Taşıyıcı rüşvet teklifinden sorumludur, cezası yarı indirilir.",
+     "dikkat": "Rüşvet veren masum değildir; memurla aynı cezayı alır."
+    },
+    {
+     "b": "Nüfuz ticareti",
+     "m": [
+      "255"
+     ],
+     "p": [
+      "Kişi, bir memur üzerinde etkisi olduğunu söyleyip haksız bir işi gördürmek için menfaat alır. İşi yapacak memur rüşvet anlaşmasının içinde olmak zorunda değildir.",
+      "Bu suçu kamu görevlisi işlerse hapis cezası yarı oranında artar. Menfaati veren de ayrıca cezalandırılır."
+     ],
+     "ornek": "“Müdürü tanırım, dosyanı geçiririm” diyerek para alan aracı nüfuz ticareti yapar."
+    },
+    {
+     "b": "Görevi kötüye kullanma",
+     "m": [
+      "257",
+      "251"
+     ],
+     "p": [
+      "Bu suç iki biçimde işlenir: göreve aykırı davranmak veya görevi ihmal etmek, geciktirmek. İhmalin cezası daha hafiftir.",
+      "Yalnız kurala aykırılık yetmez. Kişinin mağdur olması, kamunun zarara uğraması ya da birine haksız menfaat sağlanması gerekir. Fiil başka bir suça uyuyorsa o madde uygulanır."
+     ],
+     "ornek": "Memur dosyayı aylarca bekletti ve firma bu yüzden zarar gördü. Şartları varsa ihmal suretiyle görevi kötüye kullanmadır."
+    },
+    {
+     "b": "Göreve ilişkin öteki suçlar",
+     "m": [
+      "256",
+      "258",
+      "260",
+      "266"
+     ],
+     "p": [
+      "Zor kullanma yetkisi olan görevli ölçüyü aşarsa kasten yaralama hükümleri uygulanır. Görev sırrını açıklama suçu emeklilikten sonra da işlenebilir.",
+      "Topluca görevi bırakma suçtur; görevli sayısı üçten fazla değilse ceza verilmez. Görev aracını bir suçta kullanan görevlinin cezası üçte bir artar."
+     ]
+    },
+    {
+     "b": "Memura direnme",
+     "m": [
+      "265"
+     ],
+     "p": [
+      "Suç için cebir veya tehdit, bunun da görevi engelleme amacıyla kullanılması gerekir. Yalnız itiraz etmek veya şikâyet edeceğini söylemek bu suçu oluşturmaz.",
+      "Kendini tanınmaz hâle getirme veya birden çok kişiyle işleme cezayı üçte bir, silah kullanma yarı oranında artırır."
+     ],
+     "ornek": "Arama yapan memuru iterek aracını kaçırmaya çalışan sürücü bu suçu işler."
+    }
+   ],
+   "temel": [
+    "Bu suçların çoğunun faili kamu görevlisidir.",
+    "Ayırt edici soru şudur: menfaat nasıl elde edildi? Eldeki mal alındıysa zimmet, zorlama veya kandırma varsa irtikâp, anlaşma varsa rüşvettir.",
+    "Görevi kötüye kullanma yedek suçtur; başka suç yoksa uygulanır."
+   ],
+   "sinav": [
+    "Zimmetin konusu, görevi nedeniyle teslim edilen ya da koruması altındaki maldır (m.247).",
+    "Zimmette mal soruşturmadan önce iade edilirse ceza üçte iki indirilir (m.248).",
+    "İrtikâp icbarla, iknayla veya hatadan yararlanmayla işlenir (m.250).",
+    "Rüşvette anlaşma sağlanınca suç tamamlanmış gibi ceza verilir (m.252).",
+    "Rüşvette, resmî makam öğrenmeden önce haber veren cezalandırılmaz (m.254).",
+    "Göreve ilişkin sırrı görevden ayrıldıktan sonra açıklayan da cezalandırılır (m.258).",
+    "Görevlinin işini engellemek için cebir veya tehdit kullanmak görevi yaptırmamak için direnmedir (m.265)."
+   ],
+   "analiz": [
+    {
+     "m": "250",
+     "p": "Kişi haklı işinin yapılmayacağı endişesiyle kendini mecbur hissedip menfaat vermişse icbar var sayılır."
+    },
+    {
+     "m": "251",
+     "p": "Zimmete kasten göz yuman denetçi müşterek fail sayılır; ihmal eden ayrıca cezalandırılır."
+    },
+    {
+     "m": "252",
+     "p": "Rüşveti veren de alan da aynı cezayı alır; aracı da müşterek faildir."
+    },
+    {
+     "m": "257",
+     "p": "Kanunda başka bir suç olarak tanımlanan hâlde bu madde uygulanmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç suçu ayırma",
+     "basliklar": [
+      "Suç",
+      "Menfaat nasıl elde edilir?",
+      "Karşı taraf"
+     ],
+     "satirlar": [
+      [
+       "Zimmet",
+       "Elindeki veya koruduğu malı alır",
+       "Yoktur"
+      ],
+      [
+       "İrtikâp",
+       "Zorlar, kandırır, hatadan yararlanır",
+       "Mağdurdur"
+      ],
+      [
+       "Rüşvet",
+       "Anlaşır",
+       "O da faildir"
+      ]
+     ]
+    },
+    {
+     "ad": "Etkin pişmanlık",
+     "basliklar": [
+      "Suç",
+      "Zaman",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Zimmet",
+       "Soruşturma başlamadan",
+       "Ceza üçte iki indirilir"
+      ],
+      [
+       "Zimmet",
+       "Kovuşturma başlamadan, gönüllü",
+       "Ceza yarı indirilir"
+      ],
+      [
+       "Zimmet",
+       "Hükümden önce",
+       "Ceza üçte bir indirilir"
+      ],
+      [
+       "Rüşvet",
+       "Resmî makam öğrenmeden",
+       "Ceza verilmez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "252",
+     "f": "3",
+     "alinti": "Rüşvet konusunda anlaşmaya varılması halinde, suç tamamlanmış gibi cezaya hükmolunur",
+     "anlam": "Anlaşma yeter."
+    },
+    {
+     "m": "257",
+     "f": "1",
+     "alinti": "Kanunda ayrıca suç olarak tanımlanan haller dışında",
+     "anlam": "Yedek suç."
+    },
+    {
+     "m": "258",
+     "f": "2",
+     "alinti": "Kamu görevlisi sıfatı sona erdikten sonra",
+     "anlam": "Sır saklama sürer."
+    },
+    {
+     "m": "266",
+     "f": "1",
+     "alinti": "verilecek ceza üçte biri oranında artırılır",
+     "anlam": "Görev aracını suçta kullanma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5237-kamu-k1",
+     "deste": "kavram",
+     "on": "Zorlayarak menfaat sağlayan memurun suçu?",
+     "arka": "İcbar suretiyle irtikâp",
+     "m": "250"
+    },
+    {
+     "id": "5237-kamu-k2",
+     "deste": "kavram",
+     "on": "Elindeki malı zimmetine geçirme?",
+     "arka": "Zimmet",
+     "m": "247"
+    },
+    {
+     "id": "5237-kamu-k3",
+     "deste": "kavram",
+     "on": "Anlaşarak menfaat sağlama?",
+     "arka": "Rüşvet",
+     "m": "252"
+    },
+    {
+     "id": "5237-kamu-k4",
+     "deste": "oran",
+     "on": "Zimmette soruşturmadan önce iade indirimi?",
+     "arka": "Üçte iki",
+     "m": "248"
+    },
+    {
+     "id": "5237-kamu-k5",
+     "deste": "oran",
+     "on": "Görev aracını suçta kullanmada artırım?",
+     "arka": "Üçte bir",
+     "m": "266"
+    },
+    {
+     "id": "5237-kamu-k6",
+     "deste": "sayi",
+     "on": "Topluca iş bırakmada cezanın verilmediği sayı?",
+     "arka": "Üçten fazla olmayan görevli",
+     "m": "260"
+    },
+    {
+     "id": "5237-kamu-k7",
+     "deste": "oran",
+     "on": "Silahla direnmede artırım?",
+     "arka": "Yarı oranında",
+     "m": "265"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi suç?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Görevli, kendisine teslim edilen ya da koruduğu malı mı aldı?",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Kişiyi zorlayarak veya kandırarak mı menfaat sağladı?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Görevine giren iş için karşılıklı anlaşma mı var?",
+      "secenek": [
+       [
+        "Evet",
+        "r"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "z": {
+      "sonuc": "Zimmet.",
+      "m": "247"
+     },
+     "i": {
+      "sonuc": "İrtikâp.",
+      "m": "250"
+     },
+     "r": {
+      "sonuc": "Rüşvet.",
+      "m": "252"
+     },
+     "g": {
+      "sonuc": "Şartları varsa görevi kötüye kullanma.",
+      "m": "257"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "üçleme",
+     "metin": "Al: zimmet. Zorla: irtikâp. Anlaş: rüşvet."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "257 yedek kulübesidir; asıl suç yoksa oyuna girer."
+    }
+   ],
+   "tuzak": [
+    "Rüşvet teklifi kabul edilmezse suç yok sayılmaz; ceza yarı indirilir.",
+    "Zimmet için malın kamuya ait olması şart değildir; görev nedeniyle teslim edilmiş olması yeter."
+   ]
+  },
+  {
+   "id": "adliye",
+   "ad": "Bildirmeme, delil karartma ve öteki adliye suçları",
+   "dk": 30,
+   "maddeler": [
+    "267",
+    "271",
+    "272",
+    "278",
+    "279",
+    "281",
+    "282",
+    "283",
+    "284",
+    "285",
+    "290"
+   ],
+   "amac": "Görevde öğrenilen suçu bildirme yükümünü ve adliyeyi yanıltan davranışların hangi suçu oluşturduğunu ayırmak.",
+   "anlatim": [
+    {
+     "b": "Memurun bildirme yükümü",
+     "m": [
+      "278",
+      "279"
+     ],
+     "p": [
+      "Kamu görevlisi, göreviyle bağlantılı olarak öğrendiği ve şikâyete bağlı olmayan suçu yetkili makama bildirir. Hiç bildirmemek kadar gecikmek de suçtur.",
+      "Vatandaşın yükümü daha dardır: işlenmekte olan ya da sonuçları hâlâ sınırlanabilecek suçu bildirmek zorundadır. Adli kolluk görevi yapanın cezası ise yarı oranında artar."
+     ],
+     "ornek": "Muayene memuru beyanname ekinde sahte fatura gördü. Bunu göreviyle öğrendiği için bildirmek zorundadır."
+    },
+    {
+     "b": "İftira ile suç uydurma",
+     "m": [
+      "267",
+      "271"
+     ],
+     "p": [
+      "İftirada belli bir kişi hedef alınır; fail onun suçsuz olduğunu bilir. İdari yaptırım uygulanmasını sağlamak için yapılan asılsız isnat da iftiradır.",
+      "Suç uydurmada hedef gösterilmez; işlenmemiş bir suç işlenmiş gibi bildirilir."
+     ],
+     "ornek": "“Ahmet kasayı soydu” diyen ve bunun yalan olduğunu bilen kişi iftira eder. Parayı kendi harcayıp “hırsız girdi” diyen ise suç uydurur.",
+     "dikkat": "İhbar yanlış çıktı diye iftira olmaz; ihbar edenin yalanı bilmesi gerekir."
+    },
+    {
+     "b": "Delil karartma ve kayırma",
+     "m": [
+      "281",
+      "283"
+     ],
+     "p": [
+      "Başkasının suç delilini yok etmek, gizlemek veya değiştirmek cezalandırılır. Kişi kendi suçunun delilini yok ederse bu maddeden ceza almaz.",
+      "Kayırmada delil değil kişi korunur: suçluya kaçması veya cezadan kurtulması için imkân sağlanır. Yakın aile bireyleri ve suç ortağı için ceza verilmez."
+     ],
+     "ornek": "Kardeşini evinde saklayan kişiye suçluyu kayırmadan ceza verilmez.",
+     "dikkat": "Her iki suçu da kamu görevlisi göreviyle bağlantılı işlerse ceza yarı oranında artar."
+    },
+    {
+     "b": "Aklama",
+     "m": [
+      "282"
+     ],
+     "p": [
+      "Aklama, suçtan gelen paraya temiz görüntüsü vermektir. Parayı yurt dışına çıkarmak da bu suçun bir biçimidir; gümrükteki nakit kontrolünün önemi buradan gelir.",
+      "Her suçtan gelen para aklamaya konu olmaz; öncül suçun alt sınırı altı ay veya daha fazla hapis olmalıdır."
+     ],
+     "ornek": "Alt sınırı üç yıl hapis olan bir suçtan kazanılan paranın yurt dışına çıkarılması aklama suçunu oluşturabilir."
+    },
+    {
+     "b": "Yalan tanıklık ve gizlilik",
+     "m": [
+      "272",
+      "285"
+     ],
+     "p": [
+      "Tanığın bilerek yalan söylemesi suçtur; mahkeme önünde veya yeminli dinlemede ceza daha ağırdır.",
+      "Soruşturma gizlidir. Bir işlemin içeriğini açıkça duyurarak kişinin masumiyetini, haberleşmesini veya özel hayatını ihlal etmek suçtur. Haber verme sınırları içinde haber yapmak ise suç değildir."
+     ]
+    },
+    {
+     "b": "Elkonulan malın alınması",
+     "m": [
+      "290"
+     ],
+     "p": [
+      "Elkonulup birine resmen teslim edilen mal, eski sahibine ait olsa bile izinsiz alınamaz. Rızasız alma hırsızlık, zorla alma yağma, kandırarak alma dolandırıcılık hükümlerine göre cezalandırılır.",
+      "Malı alan sahibiyse cezası yarısından dörtte üçüne kadar indirilir."
+     ],
+     "ornek": "Elkonulan aracını yedieminin otoparkından gizlice çıkaran araç sahibi hırsızlık hükümlerine göre yargılanır; ceza indirilir."
+    }
+   ],
+   "temel": [
+    "Bu bölüm adaletin doğru işlemesini korur.",
+    "Memur için en önemli madde 279’dur: görevi nedeniyle öğrendiği suçu bildirmek zorundadır.",
+    "İftira belli bir kişiye, suç uydurma kişi göstermeden yapılır."
+   ],
+   "sinav": [
+    "Görevle bağlantılı öğrenilen, kamu adına soruşturulan suçu bildirmeyen veya geciken kamu görevlisi cezalandırılır (m.279).",
+    "Bu suçu adli kolluk görevi yapan işlerse ceza yarı oranında artar (m.279).",
+    "Kişi kendi suçunun delilini yok etmekten bu maddeyle cezalandırılmaz (m.281).",
+    "Aklama suçunda öncül suçun alt sınırı en az altı ay hapis olmalıdır (m.282).",
+    "Suçluyu kayırmada üstsoy, altsoy, eş, kardeş ve suç ortağına ceza verilmez (m.283).",
+    "Elkonulmuş malı yedieminden rızasız almak hırsızlık hükümlerine göre cezalandırılır (m.290)."
+   ],
+   "analiz": [
+    {
+     "m": "267",
+     "p": "İftirada kişi, suçsuz olduğunu bildiği birine fiil yükler. Yanlış ama iyi niyetli ihbar iftira değildir."
+    },
+    {
+     "m": "279",
+     "p": "Görevle bağlantısı olmayan öğrenmede bu madde değil, şartları varsa 278 uygulanır."
+    },
+    {
+     "m": "282",
+     "p": "Kovuşturma başlamadan malvarlığının ele geçirilmesini sağlayana aklama cezası verilmez."
+    },
+    {
+     "m": "290",
+     "p": "Malın sahibi yedieminden geri alırsa ceza yarısından dörtte üçüne kadar indirilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İftira ile suç uydurma",
+     "basliklar": [
+      "Konu",
+      "İftira",
+      "Suç uydurma"
+     ],
+     "satirlar": [
+      [
+       "Belli bir kişi",
+       "Vardır",
+       "Gösterilmez"
+      ],
+      [
+       "Suç gerçekten işlendi mi?",
+       "Fail, kişinin işlemediğini bilir",
+       "Suçun işlenmediğini bilir"
+      ]
+     ]
+    },
+    {
+     "ad": "Bildirmeme suçları",
+     "basliklar": [
+      "Kim?",
+      "Hangi suç?",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Herkes",
+       "İşlenmekte olan veya sonucu sınırlanabilecek suç",
+       "278"
+      ],
+      [
+       "Kamu görevlisi",
+       "Göreviyle bağlantılı öğrendiği suç",
+       "279"
+      ],
+      [
+       "Sağlık çalışanı",
+       "Görev sırasında belirtisini gördüğü suç",
+       "280"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "279",
+     "f": "1",
+     "alinti": "göreviyle bağlantılı olarak öğrenip de yetkili makamlara bildirimde bulunmayı ihmal eden",
+     "anlam": "Bildirme yükümü."
+    },
+    {
+     "m": "281",
+     "f": "1",
+     "alinti": "Kendi işlediği veya işlenişine iştirak ettiği suçla ilgili olarak kişiye bu fıkra hükmüne göre ceza verilmez",
+     "anlam": "Kendi suçu."
+    },
+    {
+     "m": "271",
+     "f": "1",
+     "alinti": "İşlenmediğini bildiği bir suçu, yetkili makamlara işlenmiş gibi ihbar eden",
+     "anlam": "Suç uydurma."
+    },
+    {
+     "m": "283",
+     "f": "3",
+     "alinti": "üstsoy, altsoy, eş, kardeş veya diğer suç ortağı tarafından işlenmesi halinde, cezaya hükmolunmaz",
+     "anlam": "Yakınlar."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5237-adliye-k1",
+     "deste": "kavram",
+     "on": "Memurun öğrendiği suçu bildirmemesi hangi madde?",
+     "arka": "279",
+     "m": "279"
+    },
+    {
+     "id": "5237-adliye-k2",
+     "deste": "oran",
+     "on": "Adli kolluk bildirmezse artırım?",
+     "arka": "Yarı oranında",
+     "m": "279"
+    },
+    {
+     "id": "5237-adliye-k3",
+     "deste": "kavram",
+     "on": "Belli kişiye asılsız suç yükleme?",
+     "arka": "İftira",
+     "m": "267"
+    },
+    {
+     "id": "5237-adliye-k4",
+     "deste": "kavram",
+     "on": "İşlenmemiş suçu işlenmiş gibi ihbar?",
+     "arka": "Suç uydurma",
+     "m": "271"
+    },
+    {
+     "id": "5237-adliye-k5",
+     "deste": "sayi",
+     "on": "Aklamada öncül suçun alt sınırı?",
+     "arka": "En az altı ay hapis",
+     "m": "282"
+    },
+    {
+     "id": "5237-adliye-k6",
+     "deste": "oran",
+     "on": "Gizlenen delili hükümden önce teslimde indirim?",
+     "arka": "Beşte dört",
+     "m": "281"
+    },
+    {
+     "id": "5237-adliye-k7",
+     "deste": "kavram",
+     "on": "Eşini saklayan kişi suçluyu kayırmadan ceza alır mı?",
+     "arka": "Hayır",
+     "m": "283"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Adliyeye karşı suçlar",
+    "gruplar": [
+     {
+      "ad": "Yanıltanlar",
+      "ogeler": [
+       {
+        "ad": "İftira",
+        "ayrinti": "m.267"
+       },
+       {
+        "ad": "Suç uydurma",
+        "ayrinti": "m.271"
+       },
+       {
+        "ad": "Yalan tanıklık",
+        "ayrinti": "m.272"
+       }
+      ]
+     },
+     {
+      "ad": "Susanlar",
+      "ogeler": [
+       {
+        "ad": "Suçu bildirmeme",
+        "ayrinti": "m.278"
+       },
+       {
+        "ad": "Kamu görevlisinin bildirmemesi",
+        "ayrinti": "m.279"
+       }
+      ]
+     },
+     {
+      "ad": "Saklayanlar",
+      "ogeler": [
+       {
+        "ad": "Delil karartma",
+        "ayrinti": "m.281"
+       },
+       {
+        "ad": "Aklama",
+        "ayrinti": "m.282"
+       },
+       {
+        "ad": "Suçluyu kayırma",
+        "ayrinti": "m.283"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İftirada isim var, uydurmada isim yok."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Memur gördüyse 279’u hatırlar."
+    }
+   ],
+   "tuzak": [
+    "Gecikerek bildirmek de 279’a girer; yalnız hiç bildirmemek değil.",
+    "Göreviyle bağlantılı öğrenme şarttır; memurun her öğrendiği suç 279’a girmez."
+   ]
+  }
+ ]
+}

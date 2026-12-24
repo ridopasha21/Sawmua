@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye ceza hukuku, ürün güvenliği ve ihracat dersleri
+
+- Dört yeni ders: 5237 sayılı Türk Ceza Kanunu (genel hükümler, kamu idaresine ve adliyeye karşı suçlar), 5271 sayılı Ceza Muhakemesi Kanunu (genel hükümler ve soruşturma), 7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu, İhracat Mevzuatı (bedelsiz, ön izinli, kayda bağlı ve konsinye ihracat).
+- 13 konu, 86 soru. Akademi’de artık 82 ders, 1635 soru var.
+- İhracat Rejimi Kararı (95/7623) ile Destekleme ve Fiyat İstikrar Fonu Kararı (88/13384) metni resmî sitede bulunamadığı için derse alınmadı.
+
 ## 24.12.2026: Akademi’ye nakit, döner sermaye ve kaçak akaryakıt dersleri
 
 - Üç yeni ders: Nakit Kontrolleri Genelgesi (2024/1), Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği, Elkonulan Kaçak Akaryakıt Yönetmeliği. 6 konu, 34 soru; Akademi’de artık 78 ders, 1549 soru var.
