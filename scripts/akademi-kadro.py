@@ -238,6 +238,15 @@ DERS = [
     (r'türkiye ihracatçılar meclisi ile ihracatçı birliklerinin kuruluş ve görevleri hakkında kanun', '5910'),
     (r'yurtdışı(nda)? daim', 'daimigorev'),
     (r'kamu iç kontrol yönetmeliği', 'ickontrolyon'),
+    (r'esnaf ve sanatk[aâ]rlar sicil', 'esnafsicil'),
+    (r'esnaf ve sanatk[aâ]rlarca üretilen', 'esnaftarife'),
+    (r'esnaf ve sanatk[aâ]r(lar)? ile tacir ve sanayiciyi belirleme koordinasyon kurulu yön', 'esnafkurul'),
+    (r'ahilik haftası', 'ahilik'),
+    (r'esnaf ve sanatk[aâ]rlar meslek kuruluşlarınca yapılacak', 'esnafegitim'),
+    (r'kooperatif bilgi sistemi', 'koopbis'),
+    (r'kooperatifçilik eğitimi', 'koopegitim'),
+    (r'kooperatiflerde elektronik', 'koopegks'),
+    (r'kooperatif ve üst kuruluşlarının genel kurul', 'koopgenelkurul'),
 ]
 
 

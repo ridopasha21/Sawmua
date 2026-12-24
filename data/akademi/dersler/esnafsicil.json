@@ -1,0 +1,589 @@
+{
+ "id": "esnafsicil",
+ "ad": "Esnaf ve Sanatkârlar Sicili Yönetmeliği",
+ "kisa": "Esnaf ve Sanatkâr Sicili",
+ "belge": "7.5.31047",
+ "aciklama": "Sicil müdürlüğü, tescil, ilan, tasdikname, davet ve itiraz.",
+ "konular": [
+  {
+   "id": "mudurluk",
+   "ad": "Sicil müdürlüğü, bağımsızlık ve denetim",
+   "dk": 20,
+   "maddeler": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "18",
+    "20",
+    "21",
+    "22"
+   ],
+   "amac": "Esnaf sicilini kimin tuttuğunu, müdürün nasıl atandığını ve kayıtlara kimlerin ulaşabildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Müdürlük nerede durur?",
+     "m": [
+      "5",
+      "9"
+     ],
+     "p": [
+      "Esnaf ve sanatkâr sicil müdürlüğü, esnaf odaları birliğinin içinde ayrı bir birimdir. Ticaret davalarına bakan asliye hukuk mahkemesi onu gözetir.",
+      "Birliğin içinde olması birliğe bağlı karar vereceği anlamına gelmez. Personele sicil dışında iş verilemez. Sicil işlemleri konusunda emir verme yetkisi yalnız Ticaret Bakanlığındadır."
+     ],
+     "ornek": "Birlik başkanı bir arkadaşının kaydının belgesiz yapılmasını isterse müdür bunu yapmaz. Birliğin sicil işlemi için emir yetkisi yoktur."
+    },
+    {
+     "b": "Müdür ve personel",
+     "m": [
+      "6",
+      "7",
+      "10"
+     ],
+     "p": [
+      "Müdürü birlik yönetim kurulu teklif eder, Bakanlık onaylar. Görevden alma da aynı yolla yapılır ve gerekçe ister. Müdür yardımcısı ile personeli ise birlik yönetim kurulu kendisi atar.",
+      "Müdür olacak kişi en az iki yıllık ön lisans mezunu olmalı ve Bakanlığın sınavını geçmelidir. Müdürlük boşalırsa yardımcısı vekâlet eder, ama bu en çok altı ay sürer."
+     ],
+     "dikkat": "Müdür yardımcısı için lise diploması yeterlidir; o da sınava girer."
+    },
+    {
+     "b": "Kayıtlar",
+     "m": [
+      "15",
+      "16",
+      "18"
+     ],
+     "p": [
+      "Bütün kayıtlar ESBİS üzerinde tutulur. Değişen ya da silinen kayıt yok edilmez; pasif olarak durur ve değiştirilemez.",
+      "Belgeler sicil dosyasında süresiz saklanır. Dosya kimlik numarasıyla açılır."
+     ]
+    },
+    {
+     "b": "Kim görebilir?",
+     "m": [
+      "20",
+      "21",
+      "22"
+     ],
+     "p": [
+      "Sicil açıktır; herkes içeriğini ve saklanan belgeleri inceleyebilir. Defter ve belgeler dışarı çıkarılamaz. Müdür inceleme sırasında kişisel verilerin korunması için önlem alır.",
+      "Onaylı örnek isteyen harcını ve giderini öder. Kamu kurumlarından bedel alınmaz. Mahkeme, savcılık ve Bakanlık belgenin aslını da isteyebilir."
+     ],
+     "ornek": "Bir gümrük müdürlüğü, bir esnafın kaydının onaylı örneğini isterse bedel ödemez."
+    }
+   ],
+   "temel": [
+    "Sicili, birlik bünyesindeki sicil müdürlüğü tutar.",
+    "Kayıtlar ESBİS adlı elektronik sistemdedir.",
+    "Sicil herkese açıktır."
+   ],
+   "sinav": [
+    "Müdürlük, asliye hukuk mahkemesinin gözetiminde birlik bünyesinde kurulur (m.5).",
+    "Müdür, birlik yönetim kurulunun teklifi ve Bakanlığın onayıyla atanır (m.6).",
+    "Müdürün görevden alınması da aynı yolla olur (m.6).",
+    "Boşalan müdürlüğe vekâlet altı ayı geçemez (m.7).",
+    "Personele sicil dışında iş verilemez (m.9).",
+    "Sicil işleriyle ilgili emri yalnız Bakanlık verebilir (m.9).",
+    "Sicil belgeleri süresiz saklanır (m.18).",
+    "Herkes sicili inceleyebilir (m.20)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Bakanlık, görevden alma teklifini en geç altmış gün içinde karara bağlar. Birlik teklifini haklı gerekçeye dayandırmak zorundadır."
+    },
+    {
+     "m": "9",
+     "p": "Müdürlük birliğin çatısı altındadır, ama birlik sicil işlemi için ona emir veremez. Mahkeme ve mutabakat komitesi kararları ise uygulanır."
+    },
+    {
+     "m": "12",
+     "p": "Personel, göreviyle ilgili suçlarda kamu görevlisi gibi cezalandırılır."
+    },
+    {
+     "m": "21",
+     "p": "Onaylı örnek için harç ve gider ödenir. Kamu kurumundan bedel alınmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Atama",
+     "basliklar": [
+      "Görev",
+      "Kim atar?",
+      "Öğrenim"
+     ],
+     "satirlar": [
+      [
+       "Müdür",
+       "Birlik teklif eder, Bakanlık onaylar",
+       "En az iki yıllık ön lisans"
+      ],
+      [
+       "Müdür yardımcısı",
+       "Birlik yönetim kurulu",
+       "En az lise"
+      ],
+      [
+       "Sicil personeli",
+       "Birlik yönetim kurulu",
+       "En az lise"
+      ]
+     ]
+    },
+    {
+     "ad": "Gözetim ve denetim",
+     "basliklar": [
+      "Makam",
+      "Yetkisi"
+     ],
+     "satirlar": [
+      [
+       "Asliye hukuk hâkimi",
+       "Genel esasları içeren yazılı talimat verir, inceler"
+      ],
+      [
+       "Bakanlık",
+       "Denetler, sicil işlerinde emir verir"
+      ],
+      [
+       "Birlik",
+       "Yer, araç ve personel sağlar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "birlik yönetim kurulunun teklifi ve Bakanlığın onayı üzerine atanır",
+     "anlam": "Atama."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "sicil işlemleri dışında başka bir görev verilemez",
+     "anlam": "Bağımsızlık."
+    },
+    {
+     "m": "7",
+     "f": "5",
+     "alinti": "vekâlet görevi altı aydan fazla devam edemez",
+     "anlam": "Vekâlet."
+    },
+    {
+     "m": "20",
+     "f": "1",
+     "alinti": "Herkes, sicilin içeriğini ve müdürlükte saklanan belgeleri inceleyebilir",
+     "anlam": "Açıklık."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "esnafsicil-mudurluk-k1",
+     "deste": "makam",
+     "on": "Sicil müdürü nasıl atanır?",
+     "arka": "Birlik teklif eder, Bakanlık onaylar",
+     "m": "6"
+    },
+    {
+     "id": "esnafsicil-mudurluk-k2",
+     "deste": "sure",
+     "on": "Müdürlüğe vekâlet en çok ne kadar sürer?",
+     "arka": "Altı ay",
+     "m": "7"
+    },
+    {
+     "id": "esnafsicil-mudurluk-k3",
+     "deste": "kavram",
+     "on": "Sicil hangi sistemde tutulur?",
+     "arka": "ESBİS",
+     "m": "16"
+    },
+    {
+     "id": "esnafsicil-mudurluk-k4",
+     "deste": "sure",
+     "on": "Sicil dosyaları ne kadar saklanır?",
+     "arka": "Süresiz",
+     "m": "18"
+    },
+    {
+     "id": "esnafsicil-mudurluk-k5",
+     "deste": "makam",
+     "on": "Sicil işlerinde kim emir verebilir?",
+     "arka": "Yalnız Bakanlık",
+     "m": "9"
+    },
+    {
+     "id": "esnafsicil-mudurluk-k6",
+     "deste": "makam",
+     "on": "Müdürlüğü hangi mahkeme gözetir?",
+     "arka": "Ticaret davalarına bakan asliye hukuk mahkemesi",
+     "m": "5"
+    },
+    {
+     "id": "esnafsicil-mudurluk-k7",
+     "deste": "sure",
+     "on": "Bakanlık görevden alma teklifini kaç günde karara bağlar?",
+     "arka": "En geç altmış",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Esnaf sicil müdürlüğünün çevresi",
+    "merkez": "Müdürlük",
+    "gruplar": [
+     {
+      "ad": "İçeride",
+      "ogeler": [
+       "Müdür",
+       "Müdür yardımcısı",
+       "Sicil personeli"
+      ]
+     },
+     {
+      "ad": "Gözeten ve denetleyen",
+      "ogeler": [
+       "Mahkeme",
+       "Bakanlık"
+      ]
+     },
+     {
+      "ad": "Destek veren",
+      "ogeler": [
+       "Birlik"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Oda bir çatı, sicil o çatıda kendi anahtarı olan bir odadır."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "60 günde karar, 6 ay vekâlet."
+    }
+   ],
+   "tuzak": [
+    "Müdürü birlik tek başına görevden alamaz.",
+    "Müdürlüğün üst makamı, sicil işlerinde birlik değildir."
+   ]
+  },
+  {
+   "id": "tescil",
+   "ad": "Tescil, ilan ve itiraz",
+   "dk": 25,
+   "maddeler": [
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "32",
+    "33",
+    "34",
+    "36",
+    "38",
+    "40"
+   ],
+   "amac": "Esnafın ne zaman ve nasıl tescil edileceğini, eksik ya da geç başvuruda ne olacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Tescil yükümlülüğü",
+     "m": [
+      "23",
+      "30"
+     ],
+     "p": [
+      "Esnaf işe başladıktan sonra otuz gün içinde sicile yazılır ve bunu sicil gazetesinde ilan ettirir. Kaydı olmayan esnaf odaya da yazılamaz.",
+      "Adres, meslek ya da temsilci değişirse yine otuz gün içinde bildirir. İşi bırakırken de aynı süre geçerlidir. Yükümlülüğü yerine getirmeyen kişi ruhsat veren kuruma bildirilir ve kayıt yapılana kadar faaliyeti durdurulur."
+     ],
+     "ornek": "1 Mart’ta dükkân açan esnaf, tescil için en geç 31 Mart’a kadar başvurur."
+    },
+    {
+     "b": "Bir esnaf, birden çok iş",
+     "m": [
+      "23",
+      "27"
+     ],
+     "p": [
+      "Her meslek için ayrı kayıt gerekir. Aynı meslekte açılan ikinci işyeri ise şubedir ve değişiklik olarak tescil edilir.",
+      "Kaydolunacak oda işyerinin yerine göre bulunur. İşi seyyar olanlarda ölçü ikametgâhtır. İlgili ihtisas odası yoksa karma odaya yazılır."
+     ],
+     "ornek": "Aynı ilde ikinci berber dükkânını açan kişi şube tescil ettirir. Bunun yanında lokanta açarsa ayrı bir meslek kaydı gerekir."
+    },
+    {
+     "b": "Eksik belge ve ret",
+     "m": [
+      "36",
+      "40"
+     ],
+     "p": [
+      "Müdürlük başvurunun şartlarını inceler. Eksik varsa yazıyla bildirir ve en çok otuz gün verir. Süre, her seferinde en çok otuz gün olmak üzere en çok iki kez uzatılabilir.",
+      "Eksik giderilmezse istek reddedilir. İlgili, kararın tebliğinden itibaren sekiz gün içinde asliye hukuk mahkemesine itiraz edebilir."
+     ],
+     "ornek": "İlk süre ve iki uzatma en çok 90 gün eder: 30 + 30 + 30."
+    },
+    {
+     "b": "Davet ve ceza",
+     "m": [
+      "38"
+     ],
+     "p": [
+      "Müdürlük tescil edilmesi gereken bir işin yaptırılmadığını öğrenirse kişiyi çağırır. Otuz gün içinde ya başvurması ya da tescile gerek olmadığını kanıtlaması istenir.",
+      "Hiç yanıt vermeyen kişiye para cezası verilir. Israr ederse ya da gerekçesi yetersiz bulunursa konu mahkemeye gider. Mahkeme karar verirse tescil resen yapılır."
+     ]
+    },
+    {
+     "b": "İlan ve belge",
+     "m": [
+      "28",
+      "32",
+      "33"
+     ],
+     "p": [
+      "Tescil tarihi, elektronik imzayla kaydın yapıldığı tarihtir. Hukuki sonuçlar ise ilan gününü izleyen iş gününden başlar.",
+      "Kayıt yaptırana sicil tasdiknamesi verilir. Bilgiler değişmediyse ya da yenisi düzenlenmediyse altı ay geçerlidir."
+     ],
+     "ornek": "İlan cuma günü yayımlanmışsa sonuçlar, araya tatil girmiyorsa pazartesi başlar.",
+     "dikkat": "Tescil tarihi ile sonuçların başladığı tarih aynı değildir."
+    }
+   ],
+   "temel": [
+    "Esnaf, işe başlayınca sicile yazılmak zorundadır.",
+    "Süre otuz gündür.",
+    "Oda kaydı için önce sicil kaydı gerekir."
+   ],
+   "sinav": [
+    "İşe başlayan otuz gün içinde tescil yaptırır (m.23).",
+    "Her meslek için ayrı kayıt yapılır (m.23).",
+    "Değişiklik ve sona erme de otuz gün içinde bildirilir (m.30).",
+    "Sicil tasdiknamesi altı ay geçerlidir (m.28).",
+    "Kayıt, ilanı izleyen iş gününden başlayarak sonuç doğurur (m.33).",
+    "Eksik için en çok otuz gün verilir, süre en çok iki kez uzatılır (m.36).",
+    "Karara itiraz sekiz gün içinde mahkemeye yapılır (m.40).",
+    "Geliri sınırın altı katını aşan esnafın kaydı ticaret siciline aktarılır (m.27)."
+   ],
+   "analiz": [
+    {
+     "m": "33",
+     "p": "Tescil ile ilanın tarihi farklı olabilir. Üçüncü kişiler bakımından ölçü ilanı izleyen iş günüdür."
+    },
+    {
+     "m": "23",
+     "p": "Aynı meslekte ikinci işyeri yeni esnaf kaydı değil, şubedir. Başka bir meslek ise ayrı kayıt ister."
+    },
+    {
+     "m": "27",
+     "p": "Sınırı biraz aşan esnaf istemedikçe ticaret siciline zorlanmaz. Altı katını aşanın kaydı ise müdürlükçe aktarılır."
+    },
+    {
+     "m": "34",
+     "p": "Harç ödenmeden işlem yapan müdür, harçtan yükümlüyle birlikte sorumlu olur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "İşe başlayınca tescil",
+       "30 gün"
+      ],
+      [
+       "Değişiklik ve sona erme bildirimi",
+       "30 gün"
+      ],
+      [
+       "Eksik giderme",
+       "En çok 30 gün; en çok 2 uzatma"
+      ],
+      [
+       "Karara itiraz",
+       "Tebliğden sonra 8 gün"
+      ],
+      [
+       "Tasdiknamenin geçerliliği",
+       "6 ay"
+      ]
+     ]
+    },
+    {
+     "ad": "Hangi odaya kaydolur?",
+     "basliklar": [
+      "Durum",
+      "Oda"
+     ],
+     "satirlar": [
+      [
+       "İşyeri sabit",
+       "İşyerinin bulunduğu yerdeki ihtisas odası"
+      ],
+      [
+       "İşi seyyar",
+       "İkametgâhının bulunduğu yerdeki ihtisas odası"
+      ],
+      [
+       "İhtisas odası yok",
+       "Karma oda"
+      ],
+      [
+       "Karma oda da yok",
+       "Mesleğiyle ilgili en yakın ihtisas odası"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "23",
+     "f": "1",
+     "alinti": "çalışmaya başladıkları tarihten itibaren durumlarını otuz gün içinde",
+     "anlam": "Süre."
+    },
+    {
+     "m": "28",
+     "f": "4",
+     "alinti": "altı ay geçerlidir",
+     "anlam": "Tasdikname."
+    },
+    {
+     "m": "33",
+     "f": "1",
+     "alinti": "ilan edildiği günü izleyen iş gününden itibaren hukuki sonuçlarını doğurur",
+     "anlam": "İlanın etkisi."
+    },
+    {
+     "m": "40",
+     "f": "1",
+     "alinti": "tebliğ tarihinden itibaren sekiz gün içinde",
+     "anlam": "İtiraz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "esnafsicil-tescil-k1",
+     "deste": "sure",
+     "on": "İşe başlayan esnaf kaç gün içinde tescil yaptırır?",
+     "arka": "Otuz",
+     "m": "23"
+    },
+    {
+     "id": "esnafsicil-tescil-k2",
+     "deste": "sure",
+     "on": "Sicil tasdiknamesi ne kadar geçerlidir?",
+     "arka": "Altı ay",
+     "m": "28"
+    },
+    {
+     "id": "esnafsicil-tescil-k3",
+     "deste": "sure",
+     "on": "Karara itiraz süresi?",
+     "arka": "Sekiz gün",
+     "m": "40"
+    },
+    {
+     "id": "esnafsicil-tescil-k4",
+     "deste": "makam",
+     "on": "İtiraz nereye yapılır?",
+     "arka": "Asliye hukuk mahkemesine",
+     "m": "40"
+    },
+    {
+     "id": "esnafsicil-tescil-k5",
+     "deste": "sayi",
+     "on": "Eksik giderme süresi en çok kaç kez uzatılır?",
+     "arka": "İki",
+     "m": "36"
+    },
+    {
+     "id": "esnafsicil-tescil-k6",
+     "deste": "kavram",
+     "on": "Aynı meslekte ikinci işyerinin adı?",
+     "arka": "Şube",
+     "m": "23"
+    },
+    {
+     "id": "esnafsicil-tescil-k7",
+     "deste": "sayi",
+     "on": "Kaydın ticaret siciline aktarılması için sınırın kaç katı aşılmalı?",
+     "arka": "Altı",
+     "m": "27"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Tescil başvurusu eksik çıkarsa",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Şartlarda eksik var mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "t"
+       ],
+       [
+        "Evet",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Verilen sürede giderildi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "t"
+       ],
+       [
+        "Hayır",
+        "r"
+       ]
+      ]
+     },
+     "t": {
+      "sonuc": "Tescil yapılır ve ilan edilir.",
+      "m": "41"
+     },
+     "r": {
+      "sonuc": "İstek reddedilir; sekiz gün içinde itiraz edilebilir.",
+      "m": "40"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 gün tescil, 30 gün eksik, 8 gün itiraz, 6 ay belge."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce sicil, sonra oda."
+    }
+   ],
+   "tuzak": [
+    "Kayıt, ilan günü değil, onu izleyen iş günü sonuç doğurur.",
+    "İtiraz Bakanlığa değil mahkemeye yapılır."
+   ]
+  }
+ ]
+}
