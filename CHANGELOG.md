@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’de transit, işleme ve geçici ithalat soruları
+
+- Gümrük Yönetmeliği dersine “İşleme, geçici ithalat ve ihracat” konusu eklendi: dahilde ve hariçte işleme, gümrük kontrolü altında işleme, geçici ithalat süreleri, ATA karnesi ve fiilî ihracat. Konunun 17 sorusu ve 8 hatırlatma kartı var.
+- Transit konusuna 13 özgün soru eklendi: transit beyanı, denizyolu ve boru hattı, kayıp eşya, beyana aykırılık.
+- Akademi’de toplam 1036 soru var.
+
 ## 24.12.2026: Bavul Röntgeni baştan yazıldı
 
 - Bavulun içi artık üç boyutlu eşyalardan hesaplanan röntgen görüntüsüyle gösterilir: kalınlaştıkça koyulaşma, üst üste binme, malzemeye göre renk, bavul iskeleti, fermuar ve tekerlek. Görüntüler sentetiktir ve ekranda böyle yazar; gerçek tarama kullanılmadı.
