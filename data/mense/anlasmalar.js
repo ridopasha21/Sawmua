@@ -22,7 +22,7 @@ export const ANLASMALAR = [
     not: 'Sanayi ürünü ve işlenmiş tarım ürünü A.TR ile gelir. Tarım ürünleri (1/98 sayılı Karar) ve AKÇT (kömür ve çelik) ürünleri menşe esasına bağlıdır: EUR.1 veya menşe beyanı, PEM 2023 kuralları.' },
   PEM('efta', 'EFTA', ['İsviçre', 'Norveç', 'İzlanda', 'Lihtenştayn'], null, 'Kümülasyon ibaresini belgede aramayacaklarını bildirdiler. 50-63. fasıllarda ikili tam kümülasyonla kazanılan menşei de kabul ediyorlar (9.1.2026 duyurusu).'),
   PEM('bosna', 'Bosna-Hersek', ['Bosna-Hersek'], null, 'Kümülasyon ibaresini belgede aramayacağını bildirdi.'),
-  PEM('kmakedonya', 'Kuzey Makedonya', ['Kuzey Makedonya'], null),
+  PEM('kmakedonya', 'Kuzey Makedonya', ['Kuzey Makedonya'], '1.1.2025', 'Anlaşmanın menşe protokolünü PEM Konvansiyonu’nun yürürlükteki son metnine bağlayan 1/2025 sayılı Ortak Komite Kararı, 12139 sayılı Kararla onaylandı (Resmî Gazete, 24.12.2026). Karar 1.1.2025’ten itibaren uygulanır; yürürlüğe girdiği gün metinde yazmaz, anlaşmanın 34. maddesine bırakılmıştır. Matristeki kural değişmedi: 2023 kuralları.'),
   PEM('karadag', 'Karadağ', ['Karadağ'], null),
   PEM('kosova', 'Kosova', ['Kosova'], null, 'EFTA ülkeleriyle arasında matriste kural yok; Türkiye, Kosova ve EFTA üçlüsünde çapraz kümülasyon kurulamaz.'),
   PEM('sirbistan', 'Sırbistan', ['Sırbistan'], '13.2.2026'),
