@@ -1,0 +1,507 @@
+{
+ "id": "2577",
+ "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+ "kisa": "2577",
+ "belge": "1.5.2577",
+ "aciklama": "Dava türleri, süreler, idareye başvuru, yürütmenin durdurulması, istinaf ve temyiz.",
+ "konular": [
+  {
+   "id": "dava",
+   "ad": "Dava açma: tür, süre, başvuru",
+   "dk": 35,
+   "maddeler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Hangi davanın açılacağını seçmek ve dava açma süresini, idareye başvurunun etkisiyle birlikte doğru hesaplamak.",
+   "temel": [
+    "İdarenin yaptığı iş seni etkilediyse iki şey isteyebilirsin: “bu işlemi yok say” (iptal davası) ya da “zararımı öde” (tam yargı davası).",
+    "Süre kaçarsa hak da kaçar. Genel kural altmış gün, vergi mahkemesinde otuz gündür. Saymaya, yazı sana ulaştıktan sonraki gün başlarsın.",
+    "Mahkemeden önce idareye “bunu düzelt” diyebilirsin. Bu başvuru süreyi dondurur, sıfırlamaz. Otuz gün ses çıkmazsa istek reddedilmiş sayılır."
+   ],
+   "sinav": [
+    "İptal davası: menfaati ihlal edilen açar; yetki, şekil, sebep, konu, maksat yönünden bakılır (m.2).",
+    "Süre: Danıştay ve idare mahkemesinde 60, vergi mahkemesinde 30 gün (m.7).",
+    "Süre tebliği izleyen gün başlar; son gün tatilse izleyen iş gününün bitimine uzar; çalışmaya ara vermeye rastlarsa aranın bitiminden itibaren 7 gün uzamış sayılır (m.8).",
+    "İdareye başvuruda 30 gün cevap yoksa ret sayılır (m.10, 11).",
+    "Üst makama başvuru süreyi durdurur; ret üzerine kalan süre işler (m.11).",
+    "İdari eylemde önce idareye: öğrenmeden 1 yıl, eylemden 5 yıl içinde (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Tebliğ gereken işlemde süre tebliği izleyen günden, ilanı gereken düzenleyici işlemde ilanı izleyen günden başlar. Düzenleyici işlem sana uygulanınca ikisine birden dava açabilirsin."
+    },
+    {
+     "m": "10",
+     "p": "Bu madde henüz işlem yokken yapılan başvuruyu düzenler: “şu işlemi yap” dersin. Otuz gün sonunda ret sayılır ve dava süresi oradan başlar. Kesin olmayan cevapta beklemek mümkündür ama başvurudan itibaren dört ayı geçemez."
+    },
+    {
+     "m": "11",
+     "p": "Bu madde var olan işleme karşıdır: kaldır, geri al, değiştir. Süre durur; ret veya zımni ret sonrası kaldığı yerden devam eder, başvuruya kadar geçen günler hesaba katılır."
+    },
+    {
+     "m": "13",
+     "p": "İdari eylemden (örneğin deponun çatısının çökmesi) doğan zararda idareye başvurmadan tam yargı davası açılamaz. İdari işlemden doğan zararda bu ön başvuru zorunlu değildir (m.12)."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İptal ve tam yargı",
+     "basliklar": [
+      "Ölçüt",
+      "İptal davası",
+      "Tam yargı davası"
+     ],
+     "satirlar": [
+      [
+       "Kim açar",
+       "Menfaati ihlal edilen",
+       "Kişisel hakkı doğrudan muhtel olan"
+      ],
+      [
+       "Ne ister",
+       "İşlemin iptali",
+       "Zararın giderilmesi"
+      ],
+      [
+       "Konusu",
+       "İdari işlem",
+       "İdari eylem ve işlem"
+      ]
+     ]
+    },
+    {
+     "ad": "Madde 10 ve madde 11",
+     "basliklar": [
+      "Ölçüt",
+      "m.10",
+      "m.11"
+     ],
+     "satirlar": [
+      [
+       "Ne zaman",
+       "İşlem yapılması istenir",
+       "Var olan işlem kaldırılsın istenir"
+      ],
+      [
+       "Cevapsızlık",
+       "30 günde ret sayılır",
+       "30 günde ret sayılır"
+      ],
+      [
+       "Dava süresi",
+       "Ret ile yeni başlar",
+       "Durur, sonra kaldığı yerden sürer"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "Danıştayda ve idare mahkemelerinde altmış ve vergi mahkemelerinde otuz gündür",
+     "anlam": "Özel kanunda ayrı süre yoksa."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "sürenin son günü tatil gününe rastlarsa, süre tatil gününü izleyen çalışma gününün bitimine kadar uzar",
+     "anlam": "Aradaki tatiller sayılır."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "idari dava açma süresini durdurur",
+     "anlam": "Durdurur; sıfırlamaz."
+    },
+    {
+     "m": "11",
+     "f": "3",
+     "alinti": "başvurma tarihine kadar geçmiş süre de hesaba katılır",
+     "anlam": "Hesap sorularının anahtarı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "2577-dava-k1",
+     "deste": "sure",
+     "on": "İdare mahkemesinde genel dava açma süresi?",
+     "arka": "60 gün",
+     "m": "7"
+    },
+    {
+     "id": "2577-dava-k2",
+     "deste": "sure",
+     "on": "Vergi mahkemesinde genel dava açma süresi?",
+     "arka": "30 gün",
+     "m": "7"
+    },
+    {
+     "id": "2577-dava-k3",
+     "deste": "sure",
+     "on": "İdare kaç gün susarsa istek reddedilmiş sayılır?",
+     "arka": "30 gün",
+     "m": "10"
+    },
+    {
+     "id": "2577-dava-k4",
+     "deste": "sure",
+     "on": "Kesin olmayan cevapta bekleme en çok ne kadar sürer?",
+     "arka": "Başvurudan itibaren 4 ay",
+     "m": "10"
+    },
+    {
+     "id": "2577-dava-k5",
+     "deste": "sure",
+     "on": "İdari eylemde başvuru süreleri?",
+     "arka": "Öğrenmeden 1 yıl, eylemden 5 yıl",
+     "m": "13"
+    },
+    {
+     "id": "2577-dava-k6",
+     "deste": "sure",
+     "on": "Süre çalışmaya ara vermede biterse kaç gün uzar?",
+     "arka": "7 gün",
+     "m": "8"
+    },
+    {
+     "id": "2577-dava-k7",
+     "deste": "kavram",
+     "on": "Üst makama başvuru dava süresine ne yapar?",
+     "arka": "Durdurur; kalan süre sonra işler",
+     "m": "11"
+    },
+    {
+     "id": "2577-dava-k8",
+     "deste": "sure",
+     "on": "Adli yargıdaki görev reddinden sonra kaç günde idari dava açılır?",
+     "arka": "Kesinleşmeyi izleyen günden 30 gün",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Üst makama başvuruda süre hesabı",
+    "adimlar": [
+     {
+      "ad": "İşlem tebliğ edilir",
+      "sure": "0",
+      "ayrinti": "Süre izleyen gün başlar (m.8)."
+     },
+     {
+      "ad": "Üst makama başvuru",
+      "sure": "20. gün",
+      "ayrinti": "Örnek: 20 gün geçmişken başvurulur; süre durur (m.11)."
+     },
+     {
+      "ad": "İdare susar",
+      "sure": "30 gün",
+      "ayrinti": "İstek reddedilmiş sayılır (m.11)."
+     },
+     {
+      "ad": "Süre yeniden işler",
+      "sure": "",
+      "ayrinti": "Geçen 20 gün hesaba katılır (m.11)."
+     },
+     {
+      "ad": "Dava",
+      "sure": "40 gün",
+      "ayrinti": "60 günden kalan 40 gün içinde idare mahkemesinde dava açılır (m.7, 11)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "İptal sebepleri Y-Ş-S-K-M: “Yaşlı Şoför Sabah Kahvesini Mutfakta içer.” Yetki, Şekil, Sebep, Konu, Maksat."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Vergi 30, idare 60: vergici acelecidir."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Üst makama başvuru kronometrede “durdur” tuşudur; “sıfırla” tuşu değildir."
+    }
+   ],
+   "tuzak": [
+    "Tatil günleri süreye dâhildir; yalnız son gün tatile rastlarsa uzar.",
+    "Eski kaynaklarda idarenin cevap süresi 60 gündür; güncel metinde 30 gündür.",
+    "4458’deki idari itiraz yolu özel düzenlemedir; bu genel kuralla karıştırma."
+   ]
+  },
+  {
+   "id": "yargilama",
+   "ad": "Yargılama ve kanun yolları",
+   "dk": 35,
+   "maddeler": [
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "20/A",
+    "27",
+    "28",
+    "33",
+    "45",
+    "46",
+    "52",
+    "53"
+   ],
+   "amac": "Dilekçenin mahkemedeki yolunu, yürütmenin durdurulması şartlarını ve karardan sonra hangi yola kaç günde gidileceğini bilmek.",
+   "temel": [
+    "Mahkeme önce dilekçeye bakar: doğru yere mi, doğru kişi mi, süresinde mi? Sorun yoksa karşı tarafa gönderir.",
+    "Dava açmak işlemi durdurmaz. Durdurmak için iki şart birden gerekir: zarar sonradan onarılamayacak ve işlem açıkça hukuka aykırı olacak.",
+    "Kararı beğenmeyen otuz gün içinde bölge idare mahkemesine (istinaf), bazı davalarda sonra Danıştay’a (temyiz) gider."
+   ],
+   "sinav": [
+    "İlk inceleme sırası: görev-yetki, idari merci tecavüzü, ehliyet, kesin ve yürütülmesi gereken işlem, süre aşımı, husumet, 3 ve 5’inci maddelere uygunluk (m.14).",
+    "Cevap süresi 30 gün; bir defaya mahsus en çok 30 gün uzatılır (m.16).",
+    "Yürütmenin durdurulması: iki şart birlikte; gerekçeli; itiraz 7 gün, bir defa (m.27).",
+    "İdare kararı en geç 30 gün içinde uygular (m.28).",
+    "İstinaf 30 gün (m.45), temyiz 30 gün (m.46). Bu yollara başvurmak kararı kendiliğinden durdurmaz (m.52).",
+    "İvedi yargılama: dava süresi 30 gün, temyiz 15 gün; ihaleden yasaklama kararları bu usulün dışındadır (m.20/A)."
+   ],
+   "analiz": [
+    {
+     "m": "27",
+     "p": "Vergi davasında farklı kural vardır: davanın açılması, tarh edilen vergi ve cezaların dava konusu bölümünün tahsilini durdurur. Ama ihtirazi kayıtla verilen beyanname üzerine yapılan işlemlerde ve tahsilat işlemlerinde kendiliğinden durmaz."
+    },
+    {
+     "m": "27",
+     "p": "Memurun atama, nakil, görev değişikliği ve görevlendirme işlemleri “uygulanmakla etkisi tükenecek” işlem sayılmaz; savunma alınmadan durdurma için bu gerekçe kullanılamaz."
+    },
+    {
+     "m": "28",
+     "p": "Karar uygulanmazsa idare aleyhine maddi ve manevi tazminat davası açılabilir. Kamu görevlisi kararı süresinde yerine getirmese bile dava ancak ilgili idareye açılır."
+    },
+    {
+     "m": "45",
+     "p": "Bölge idare mahkemesi kararı hukuka uygun bulursa başvuruyu reddeder; bulmazsa ilk kararı kaldırır ve işin esası hakkında kendisi karar verir. Dosyayı geri göndermek maddede sayılan hâllerle sınırlıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Savunma ve cevap",
+       "30 gün",
+       "16"
+      ],
+      [
+       "Yürütmeyi durdurma kararına itiraz",
+       "7 gün",
+       "27"
+      ],
+      [
+       "Kararın uygulanması",
+       "En çok 30 gün",
+       "28"
+      ],
+      [
+       "İstinaf",
+       "30 gün",
+       "45"
+      ],
+      [
+       "Temyiz",
+       "30 gün",
+       "46"
+      ],
+      [
+       "İvedi usulde dava",
+       "30 gün",
+       "20/A"
+      ],
+      [
+       "İvedi usulde temyiz",
+       "15 gün",
+       "20/A"
+      ]
+     ]
+    },
+    {
+     "ad": "Memur davalarında yetkili mahkeme",
+     "basliklar": [
+      "Dava",
+      "Yetkili idare mahkemesi"
+     ],
+     "satirlar": [
+      [
+       "Atama ve nakil",
+       "Yeni veya eski görev yeri"
+      ],
+      [
+       "Göreve son, emeklilik, uzaklaştırma",
+       "Son görev yeri"
+      ],
+      [
+       "Görevle ilişiği kesmeyen disiplin cezası, özlük hakları",
+       "Görevli bulunduğu yer"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "27",
+     "f": "1",
+     "alinti": "dava açılması dava edilen idari işlemin yürütülmesini durdurmaz",
+     "anlam": "Genel kural."
+    },
+    {
+     "m": "27",
+     "f": "2",
+     "alinti": "şartlarının birlikte gerçekleşmesi durumunda",
+     "anlam": "Tek şart yetmez."
+    },
+    {
+     "m": "28",
+     "f": "1",
+     "alinti": "hiçbir şekilde kararın idareye tebliğinden başlayarak otuz günü geçemez",
+     "anlam": "İdarenin uygulama süresi."
+    },
+    {
+     "m": "52",
+     "f": "1",
+     "alinti": "kararlarının yürütülmesini durdurmaz",
+     "anlam": "İstinaf ve temyiz de durdurmaz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "2577-yargilama-k1",
+     "deste": "sure",
+     "on": "Dava dilekçesine cevap süresi?",
+     "arka": "30 gün",
+     "m": "16"
+    },
+    {
+     "id": "2577-yargilama-k2",
+     "deste": "sure",
+     "on": "Yürütmeyi durdurma kararına itiraz süresi?",
+     "arka": "7 gün",
+     "m": "27"
+    },
+    {
+     "id": "2577-yargilama-k3",
+     "deste": "sure",
+     "on": "İdare yargı kararını en geç kaç günde uygular?",
+     "arka": "30 gün",
+     "m": "28"
+    },
+    {
+     "id": "2577-yargilama-k4",
+     "deste": "sure",
+     "on": "İstinaf süresi?",
+     "arka": "30 gün",
+     "m": "45"
+    },
+    {
+     "id": "2577-yargilama-k5",
+     "deste": "sure",
+     "on": "Temyiz süresi?",
+     "arka": "30 gün",
+     "m": "46"
+    },
+    {
+     "id": "2577-yargilama-k6",
+     "deste": "sure",
+     "on": "İvedi yargılamada dava açma süresi?",
+     "arka": "30 gün",
+     "m": "20/A"
+    },
+    {
+     "id": "2577-yargilama-k7",
+     "deste": "makam",
+     "on": "İstinafa hangi mahkeme bakar?",
+     "arka": "Bölge idare mahkemesi",
+     "m": "45"
+    },
+    {
+     "id": "2577-yargilama-k8",
+     "deste": "makam",
+     "on": "Atama davasında yetkili mahkeme?",
+     "arka": "Yeni veya eski görev yeri idare mahkemesi",
+     "m": "33"
+    },
+    {
+     "id": "2577-yargilama-k9",
+     "deste": "kavram",
+     "on": "Yürütmeyi durdurmanın iki şartı?",
+     "arka": "Telafisi güç veya imkânsız zarar ile açık hukuka aykırılık",
+     "m": "27"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Davanın yolu",
+    "adimlar": [
+     {
+      "ad": "Dilekçe",
+      "sure": "",
+      "ayrinti": "Harç alınır, kayıt yapılır; dava o tarihte açılmış sayılır (m.6)."
+     },
+     {
+      "ad": "İlk inceleme",
+      "sure": "15 gün",
+      "ayrinti": "Yedi yönden sırayla bakılır (m.14)."
+     },
+     {
+      "ad": "Dilekçe ve savunmalar",
+      "sure": "30’ar gün",
+      "ayrinti": "İki dilekçe, iki savunma (m.16)."
+     },
+     {
+      "ad": "Karar",
+      "sure": "",
+      "ayrinti": "İdare en geç 30 günde uygular (m.28)."
+     },
+     {
+      "ad": "İstinaf",
+      "sure": "30 gün",
+      "ayrinti": "Bölge idare mahkemesi (m.45)."
+     },
+     {
+      "ad": "Temyiz",
+      "sure": "30 gün",
+      "ayrinti": "46’ncı maddede sayılan davalarda Danıştay."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "İlk inceleme G-İ-E-K-S-H-D: Görev, İdari merci, Ehliyet, Kesin işlem, Süre, Husumet, Dilekçe düzeni."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Durdurma iki anahtarlı kasadır: ağır zarar ve açık aykırılık. Tek anahtarla açılmaz."
+    }
+   ],
+   "tuzak": [
+    "Ehliyet ile husumeti karıştırma: ehliyet davacıya, husumet davalıya ilişkindir.",
+    "Yanlış hasım davanın reddi sebebi değildir; dilekçe gerçek hasma tebliğ edilir.",
+    "İvedi usulde idareye başvuru (m.11) uygulanmaz."
+   ]
+  }
+ ]
+}

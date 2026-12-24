@@ -1,0 +1,430 @@
+{
+ "id": "4483",
+ "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
+ "kisa": "4483",
+ "belge": "1.5.4483",
+ "aciklama": "Soruşturma izni, ön inceleme, süreler, itiraz ve yetkili mahkeme.",
+ "konular": [
+  {
+   "id": "izin",
+   "ad": "Soruşturma izni ve ön inceleme",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Kimin suçu için kimin izin vereceğini, ihbarın hangi hâlde işleme konmayacağını ve ön incelemenin süresini bilmek.",
+   "temel": [
+    "Memur görevi yüzünden suç işlediği ileri sürülürse savcı hemen dava açamaz. Önce amirinden izin ister.",
+    "Amir dosyaya bakar, gerekirse birine inceletir ve otuz günde “izin veriyorum” ya da “vermiyorum” der.",
+    "Ağır suçta suçüstü yakalanan için bu izin yolu işlemez; genel kurallar uygulanır."
+   ],
+   "sinav": [
+    "Kapsam: genel idare esaslarına göre asli ve sürekli görev yapanların görevleri sebebiyle işledikleri suçlar (m.2).",
+    "İzin: ilçede kaymakam, ilde ve merkez ilçede vali, bölge kuruluşunda görev yapılan ilin valisi, merkez teşkilatında en üst idari amir (m.3).",
+    "Cumhurbaşkanı kararıyla atananlarda Cumhurbaşkanı veya ilgili bakan (m.3).",
+    "Suç tarihindeki görev esas alınır; ast ile üst birlikteyse üstün bağlı olduğu merci izin verir (m.3).",
+    "Karar: ön inceleme dâhil 30 gün, zorunlu hâlde bir defa en çok 15 gün uzar (m.7).",
+    "Soyut ihbar işleme konmaz; ama belge kesinse ad ve adres şartı aranmaz (m.4)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Dışarıda kalanlar: ağır cezayı gerektiren suçüstü, özel usule tabi olanlar ve disiplin işleri. Disiplin soruşturması izin beklemez."
+    },
+    {
+     "m": "4",
+     "p": "Savcı ihbarı alınca yalnız kaybolabilecek delilleri toplar, memurun ifadesine başvurmaz ve evrakın bir örneğini göndererek izin ister. İhbarcının kimliği gizli tutulur."
+    },
+    {
+     "m": "5",
+     "p": "Ön inceleme yapacakların kural olarak aynı kurumdan seçilmesi esastır. Birden fazlaysa biri başkan olur. Yargı mensupları ve askerler başka mercilerin ön incelemesinde görevlendirilemez."
+    },
+    {
+     "m": "8",
+     "p": "İzin, konusu olan olay ile ona bağlı çıkacak konuları kapsar. Tamamen ayrı bir suç ortaya çıkarsa yeni izin gerekir. Yalnız suçun hukuki niteliği değişirse yeni izin gerekmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim için kim izin verir?",
+     "basliklar": [
+      "Görevli",
+      "İzin mercii",
+      "Bent"
+     ],
+     "satirlar": [
+      [
+       "İlçede görevli memur",
+       "Kaymakam",
+       "a"
+      ],
+      [
+       "İlde ve merkez ilçede görevli memur, kaymakam",
+       "Vali",
+       "b"
+      ],
+      [
+       "Bölge düzeyindeki kuruluşta görevli memur",
+       "Görev yaptığı ilin valisi",
+       "c"
+      ],
+      [
+       "Bakanlık merkezinde görevli memur",
+       "En üst idari amir",
+       "d"
+      ],
+      [
+       "Cumhurbaşkanı kararıyla atanan",
+       "Cumhurbaşkanı veya ilgili bakan",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "",
+     "alinti": "görev yaptıkları ilin valisi",
+     "anlam": "Gümrük ve ticaret bölge müdürlükleri gibi bölge kuruluşları için önemli."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "ifadesine başvurmaksızın",
+     "anlam": "Savcı izin gelmeden memurun ifadesini almaz."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "ön inceleme dahil en geç otuz gün içinde verir",
+     "anlam": "Uzatma bir defa, en çok 15 gün."
+    },
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "Suçun hukuki niteliğinin değişmesi, yeniden izin alınmasını gerektirmez",
+     "anlam": "Olay aynıysa izin yeter."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4483-izin-k1",
+     "deste": "makam",
+     "on": "İlçedeki memur için izin mercii?",
+     "arka": "Kaymakam",
+     "m": "3"
+    },
+    {
+     "id": "4483-izin-k2",
+     "deste": "makam",
+     "on": "Bölge kuruluşundaki memur için izin mercii?",
+     "arka": "Görev yaptığı ilin valisi",
+     "m": "3"
+    },
+    {
+     "id": "4483-izin-k3",
+     "deste": "sure",
+     "on": "İzin kararı kaç günde verilir?",
+     "arka": "Ön inceleme dâhil 30 gün",
+     "m": "7"
+    },
+    {
+     "id": "4483-izin-k4",
+     "deste": "sure",
+     "on": "Süre en çok ne kadar uzar?",
+     "arka": "15 gün, bir defa",
+     "m": "7"
+    },
+    {
+     "id": "4483-izin-k5",
+     "deste": "kavram",
+     "on": "Ağır cezalık suçüstünde izin gerekir mi?",
+     "arka": "Hayır, genel hükümler uygulanır",
+     "m": "2"
+    },
+    {
+     "id": "4483-izin-k6",
+     "deste": "kavram",
+     "on": "Yetkili mercide hangi görev esas alınır?",
+     "arka": "Suç tarihindeki görev",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "İzin gerekir mi, kimden?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Suç görev sebebiyle mi işlendi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "x"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Ağır cezayı gerektiren suçüstü mü?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Görevli nerede çalışıyor?",
+      "secenek": [
+       [
+        "İlçede",
+        "k"
+       ],
+       [
+        "İlde, merkez ilçede ya da bölge kuruluşunda",
+        "v"
+       ],
+       [
+        "Bakanlık merkezinde",
+        "m"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "4483’teki izin yolu uygulanmaz; genel hükümler geçerlidir.",
+      "m": "2"
+     },
+     "k": {
+      "sonuc": "Kaymakam izin verir.",
+      "m": "3"
+     },
+     "v": {
+      "sonuc": "Vali izin verir.",
+      "m": "3"
+     },
+     "m": {
+      "sonuc": "Kuruluşun en üst idari amiri izin verir.",
+      "m": "3"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İlçe-kaymakam, il-vali, merkez-en üst amir: harita büyüdükçe makam büyür."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 + 15 = 45: iznin son günü."
+    }
+   ],
+   "tuzak": [
+    "Disiplin soruşturması için bu Kanun’daki izin aranmaz.",
+    "Ast ile üst birlikte suç işlemişse izin astın değil üstün merciinden istenir.",
+    "Yetki bizzat kullanılır; yokluğunda vekil kullanır."
+   ]
+  },
+  {
+   "id": "surec",
+   "ad": "İtiraz ve kovuşturma",
+   "dk": 20,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "amac": "Karara kimin, nereye, kaç günde itiraz edeceğini ve izinden sonra davanın nasıl yürüyeceğini bilmek.",
+   "temel": [
+    "İzin verilirse memur, verilmezse savcı ya da şikâyetçi itiraz eder. Herkes kendi aleyhine olan karara karşı çıkar.",
+    "İtiraz on gün içinde yapılır. Çoğu memur için bölge idare mahkemesi, üst düzey için Danıştay İkinci Dairesi bakar.",
+    "İzin kesinleşince dosya savcıya gider ve normal ceza süreci başlar."
+   ],
+   "sinav": [
+    "İtiraz süresi tebliğden itibaren 10 gün; karar en geç 3 ayda ve kesindir (m.9).",
+    "İzin verilmesine memur; verilmemesine savcılık veya şikâyetçi; işleme koymama kararına şikâyetçi itiraz eder (m.9).",
+    "İştirakte memur olmayan memurla, ast üstle aynı mahkemede yargılanır (m.10).",
+    "Hazırlık soruşturmasını genel hükümlere göre yetkili savcılık yapar (m.12).",
+    "Uydurma suç isnadında savcılık kendiliğinden soruşturma açar (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "Danıştay İkinci Dairesi’ne giden dosyalar üçüncü maddenin (e), (f), (g) ve (h) bentlerindeki görevlilere aittir; Cumhurbaşkanı’nca verilen izin (g) bendinde hariç tutulmuştur. Diğerleri için bölge idare mahkemesi bakar."
+    },
+    {
+     "m": "12",
+     "p": "Vali ve bakan yardımcıları için soruşturmayı Yargıtay Cumhuriyet Başsavcısı veya vekili, kaymakamlar için il Cumhuriyet başsavcısı veya vekili yapar."
+    },
+    {
+     "m": "15",
+     "p": "İftiranın iki sonucu vardır: savcılık resen soruşturur; memur ayrıca genel hükümlere göre tazminat isteyebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim itiraz eder?",
+     "basliklar": [
+      "Karar",
+      "İtiraz eden"
+     ],
+     "satirlar": [
+      [
+       "İzin verilmesi",
+       "Hakkında inceleme yapılan memur"
+      ],
+      [
+       "İzin verilmemesi",
+       "Cumhuriyet başsavcılığı veya şikâyetçi"
+      ],
+      [
+       "İhbarı işleme koymama",
+       "Şikâyetçi"
+      ]
+     ]
+    },
+    {
+     "ad": "Vali ve kaymakam",
+     "basliklar": [
+      "Aşama",
+      "Vali",
+      "Kaymakam"
+     ],
+     "satirlar": [
+      [
+       "Soruşturma",
+       "Yargıtay Cumhuriyet Başsavcısı veya vekili",
+       "İl Cumhuriyet başsavcısı veya vekili"
+      ],
+      [
+       "Yargılama",
+       "Yargıtay’ın ilgili ceza dairesi",
+       "İl ağır ceza mahkemesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "3",
+     "alinti": "kararının tebliğinden itibaren on gündür",
+     "anlam": "İtiraz süresi."
+    },
+    {
+     "m": "9",
+     "f": "5",
+     "alinti": "en geç üç ay içinde karara bağlanır. Verilen kararlar kesindir",
+     "anlam": "Başka itiraz yolu yoktur."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "ast memur, üst memurla aynı mahkemede yargılanır",
+     "anlam": "Bağlantı üstün mahkemesine çeker."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4483-surec-k1",
+     "deste": "sure",
+     "on": "İtiraz süresi?",
+     "arka": "10 gün",
+     "m": "9"
+    },
+    {
+     "id": "4483-surec-k2",
+     "deste": "sure",
+     "on": "İtiraz en geç ne kadar sürede karara bağlanır?",
+     "arka": "3 ay",
+     "m": "9"
+    },
+    {
+     "id": "4483-surec-k3",
+     "deste": "makam",
+     "on": "Kural olarak itiraza kim bakar?",
+     "arka": "Yetkili merciin çevresindeki bölge idare mahkemesi",
+     "m": "9"
+    },
+    {
+     "id": "4483-surec-k4",
+     "deste": "makam",
+     "on": "Kaymakam nerede yargılanır?",
+     "arka": "İl ağır ceza mahkemesinde",
+     "m": "13"
+    },
+    {
+     "id": "4483-surec-k5",
+     "deste": "makam",
+     "on": "Vali nerede yargılanır?",
+     "arka": "Yargıtay’ın ilgili ceza dairesinde",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İzin kararından davaya",
+    "adimlar": [
+     {
+      "ad": "Karar bildirilir",
+      "sure": "",
+      "ayrinti": "Savcılığa, memura ve varsa şikâyetçiye (m.9)."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "10 gün",
+      "ayrinti": "Aleyhine karar verilen itiraz eder (m.9)."
+     },
+     {
+      "ad": "İtiraz incelemesi",
+      "sure": "3 ay",
+      "ayrinti": "Bölge idare mahkemesi veya Danıştay İkinci Dairesi; karar kesindir (m.9)."
+     },
+     {
+      "ad": "Dosya savcılıkta",
+      "sure": "derhal",
+      "ayrinti": "İzin kesinleşince gönderilir (m.11)."
+     },
+     {
+      "ad": "Soruşturma ve dava",
+      "sure": "",
+      "ayrinti": "Genel hükümlere göre (m.12, 13)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10 gün itiraz, 3 ay karar: “On parmak, üç mevsim ayı.”"
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Karar kimi üzerse itirazı o yapar."
+    }
+   ],
+   "tuzak": [
+    "İtiraz üzerine verilen karara karşı ayrıca temyiz yoktur.",
+    "Memur, izin verilmemesine değil izin verilmesine itiraz eder."
+   ]
+  }
+ ]
+}

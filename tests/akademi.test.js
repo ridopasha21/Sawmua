@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import * as A from '../modules/akademi.js';
 import { degisenler, denetle, gorselSorunlari, icerikOku, maddeleriOku, oku, parmaklar } from '../scripts/akademi-denetle.mjs';
 
@@ -43,6 +44,12 @@ test('Akademi: ilan verisi kadroları, ortak ve özel konuları ve kesim tarihin
   assert.deepEqual(i.kadrolar[0].konular.filter(k => k.ders).map(k => k.ders).sort(), ['4458', '5607', 'gy']);
   assert.ok(!i.kadrolar.flatMap(k => k.konular).some(k => k.ders && /ikramiye|bazı maddeleri/i.test(k.ad)));
   assert.match(icerik.kadrolar.uyari, /örnek müfredat/);
+});
+
+test('Akademi: her hazır ders ilandaki bir konuya bağlı ve internetsiz listede var', () => {
+  const [i] = icerik.kadrolar.ilanlar, bagli = new Set([...i.ortakKonular, ...i.kadrolar.flatMap(k => k.konular)].map(k => k.ders).filter(Boolean));
+  assert.deepEqual([...bagli].sort(), [...A.DERSLER].sort());
+  const sw = readFileSync(new URL('../akademi/sw.js', import.meta.url), 'utf8'); assert.deepEqual(JSON.parse(/DERS = (\[[^\]]+\])/.exec(sw)[1].replaceAll("'", '"')), [...A.DERSLER]);
 });
 
 test('Akademi: maddesi değişen kayıt yayından çekilir', () => {

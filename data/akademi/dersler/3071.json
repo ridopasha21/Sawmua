@@ -1,0 +1,207 @@
+{
+ "id": "3071",
+ "ad": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
+ "kisa": "3071",
+ "belge": "1.5.3071",
+ "aciklama": "Dilekçenin şartları, incelenemeyecek dilekçeler ve cevap süreleri.",
+ "konular": [
+  {
+   "id": "dilekce",
+   "ad": "Dilekçe hakkı",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Geçerli bir dilekçenin şartlarını, incelenemeyecek dilekçeyi ve cevap sürelerini hatasız bilmek.",
+   "temel": [
+    "Dilekçe, devlete yazıyla derdini anlatmaktır. Kendin için de, herkesi ilgilendiren bir konu için de yazabilirsin.",
+    "Üç şey olmazsa dilekçe incelenmez: ad ve soyad, imza, adres.",
+    "Yanlış kuruma verdiysen o kurum doğru yere gönderir ve sana haber verir. En geç otuz günde gerekçeli cevap alırsın."
+   ],
+   "sinav": [
+    "Zorunlu ögeler: ad-soyad, imza, iş veya ikametgâh adresi (m.4).",
+    "Yabancı: Türkiye’de ikamet, karşılıklılık, dilekçenin Türkçe yazılması (m.3).",
+    "Yanlış makam: yetkili makama gönderilir, sahibine bilgi verilir (m.5).",
+    "İncelenemez: belli konusu olmayan, yargının görevine giren, zorunlu şartları taşımayan (m.6).",
+    "Cevap: en geç 30 gün, gerekçeli (m.7). TBMM Dilekçe Komisyonu: 60 gün; kurumlar Komisyona 30 günde cevap verir (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Yanlış makama verilen dilekçe reddedilmez ve iade edilmez. İki iş yapılır: yetkili makama gönderme ve dilekçe sahibine bilgi verme."
+    },
+    {
+     "m": "6",
+     "p": "Üç hâl sınırlı sayılmıştır. Kaba dil ya da aynı konuda ikinci başvuru bu maddede yazmaz."
+    },
+    {
+     "m": "7",
+     "p": "Sonuç otuz günde alınmamışsa bile işlemin hangi aşamada olduğu bildirilir; sonuç çıkınca ayrıca haber verilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Yetkili makamın cevabı",
+       "30 gün",
+       "7"
+      ],
+      [
+       "TBMM Dilekçe Komisyonunun karara bağlaması",
+       "60 gün",
+       "8"
+      ],
+      [
+       "Kurumların Komisyona cevabı",
+       "30 gün",
+       "8"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "adı-soyadı ve imzası ile iş veya ikametgâh adresinin bulunması gerekir",
+     "anlam": "Üç öge."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "yetkili idari makama gönderilir ve ayrıca dilekçe sahibine de bilgi verilir",
+     "anlam": "İki iş birlikte."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "en geç otuz gün içinde gerekçeli olarak cevap verilir",
+     "anlam": "Süre ve gerekçe."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "3071-dilekce-k1",
+     "deste": "sure",
+     "on": "Dilekçeye en geç kaç günde cevap verilir?",
+     "arka": "30 gün",
+     "m": "7"
+    },
+    {
+     "id": "3071-dilekce-k2",
+     "deste": "sure",
+     "on": "TBMM Dilekçe Komisyonu kaç günde sonuçlandırır?",
+     "arka": "60 gün",
+     "m": "8"
+    },
+    {
+     "id": "3071-dilekce-k3",
+     "deste": "sayi",
+     "on": "Dilekçede kaç zorunlu öge vardır?",
+     "arka": "Üç: ad-soyad, imza, adres",
+     "m": "4"
+    },
+    {
+     "id": "3071-dilekce-k4",
+     "deste": "kavram",
+     "on": "Yanlış makama verilen dilekçe ne olur?",
+     "arka": "Yetkili makama gönderilir, sahibine bilgi verilir",
+     "m": "5"
+    },
+    {
+     "id": "3071-dilekce-k5",
+     "deste": "kavram",
+     "on": "Yabancının dilekçesi hangi dilde yazılır?",
+     "arka": "Türkçe",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Dilekçe masaya geldi: ne yaparım?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Ad-soyad, imza ve adres var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "x"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Belli bir konusu var mı ve yargının işi dışında mı?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "x"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Konu bizim kurumun görevinde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "z"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "İncelenemez.",
+      "m": "6"
+     },
+     "y": {
+      "sonuc": "En geç 30 günde gerekçeli cevap verilir.",
+      "m": "7"
+     },
+     "z": {
+      "sonuc": "Yetkili makama gönderilir, sahibine bilgi verilir.",
+      "m": "5"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "Dilekçe A-İ-A ister: Ad-soyad, İmza, Adres."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "30-60-30: kurum 30, Meclis 60, kurumdan Meclis’e 30."
+    }
+   ],
+   "tuzak": [
+    "Telefon numarası ve T.C. kimlik numarası bu Kanun’da zorunlu öge olarak sayılmaz.",
+    "Yanlış makama verilen dilekçe “incelenemez” dilekçe değildir."
+   ]
+  }
+ ]
+}
