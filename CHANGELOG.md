@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye altı yeni ders
+
+- Gümrük genel tebliğlerinden altı ders eklendi: Onaylanmış Kişi Statüsü, Yetkilendirilmiş Gümrük Müşavirliği, Varış Öncesi Gümrük İşlemleri, Nihai Kullanım, Hariçte İşleme ve Geçici İhracat, Gümrük Kontrolü Altında İşleme.
+- Her derste konu özeti, öğretmen anlatımı, karşılaştırma tablosu, şema, hafıza kartı ve çözümlü soru var. Toplam 16 konu ve 99 soru; Akademi’de artık 58 ders, 1264 soru bulunuyor.
+- Dersler, 2025 ilanındaki kadroların ve müşavirlik sınavlarının konu listesine bağlandı.
+
 ## 24.12.2026: Akademi’de öğretmen anlatımı tamamlandı (son 13 ders)
 
 - Yetkilendirilmiş yükümlü (Kolaylaştırma), Gümrük Müşavirliği, Uzlaşma, Resmî Yazışma, İthalat Mevzuatı, Konteyner, Ön Ödeme, Mutemetler, Sınır Ticareti, Sonradan Kontrol, Sınır Kapıları, 640 sayılı KHK ve Mahkûmiyet İlanı derslerine 148 parçalık öğretmen anlatımı eklendi. Böylece 52 dersin tamamında bu bölüm var.

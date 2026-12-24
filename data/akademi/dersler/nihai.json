@@ -1,0 +1,477 @@
+{
+ "id": "nihai",
+ "ad": "Nihai Kullanım Tebliği (Seri No: 1)",
+ "kisa": "Nihai Kullanım Tebliği",
+ "belge": "9.5.22883",
+ "aciklama": "Belli bir işte kullanılacak eşyaya indirimli vergi: izin, devir, teminat ve denetim.",
+ "konular": [
+  {
+   "id": "izin",
+   "ad": "Nihai kullanım izni",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Nihai kullanım izninin kime, nasıl ve hangi hâllerde sonradan verildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Aynı eşya neden iki ayrı vergi görür?",
+     "m": [
+      "1",
+      "5"
+     ],
+     "p": [
+      "Tarife bazen eşyanın ne olduğuna değil, nerede kullanılacağına da bakar. Bir malzeme uçak yapımında kullanılırsa vergisi sıfır, piyasada satılırsa olağan oran olabilir. Gümrük bunu kapıda göremez; bu yüzden önce izin, sonra denetim gelir.",
+      "İzin beyanname tescil edilmeden istenir. Başvuru Tek Pencere Sistemi’nden yapılır. İdare kapasite raporuna, mali kayıtlara ve önceki izinlere bakarak firmanın bu işi gerçekten yapıp yapamayacağını tartar."
+     ],
+     "ornek": "Yılda 10 ton işleyebilen bir firma 200 tonluk izin istiyor. Kapasite raporu bu talebi karşılamaz; idare değerlendirmesinde bunu dikkate alır."
+    },
+    {
+     "b": "Devretmek ile göndermek aynı şey değil",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Devirde eşya başka bir izin hak sahibine geçer. O firma da aynı sözü vermiş olduğu için hak ve yükümlülük ona geçer.",
+      "Ara işleme göndermede eşya geçici olarak başka bir atölyeye gider. Sözü veren hâlâ ilk firmadır; bir aksaklıkta gümrük ona sorar. İki durumda da gümrük idaresinin izni gerekir."
+     ],
+     "ornek": "A firması parçaları kaplama için B atölyesine gönderdi, B’de parçalar kayboldu. Gümrüğün muhatabı izin hak sahibi A’dır.",
+     "dikkat": "Soruda “devretti” mi, “işlenmek üzere gönderdi” mi yazıyor? Cevap bu kelimeye bağlıdır."
+    },
+    {
+     "b": "Koşul değişirse: düzelt ya da iptal et",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Firmanın adresi veya ürünü değişmiş olabilir. Bu değişiklik iznin kullanılmasını engellemiyorsa izin belgesi düzeltilir. Engelliyorsa izin derhal iptal edilir ve kullanıma ayrılmamış eşyanın vergisi alınır.",
+      "Denetleyen idare ile izni veren idare farklıysa haberleşme gerekir. Denetleyen, iptali gerektiren durumu gördükten sonra beş iş günü içinde belgeleri gönderir. İptali izni veren idare yapar."
+     ],
+     "dikkat": "Denetleyici idare izni kendisi iptal etmez; belgeleri izni verene yollar."
+    },
+    {
+     "b": "Geç kalan firma: sonradan izin",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Eşya hâlâ geçici depolama yerinde veya antrepodaysa ve beyanname kapanmadıysa izin sonradan verilebilir. Çünkü eşya gümrüğün gözü önündedir.",
+      "Eşya çıktıysa yalnız güvenilir firmalara kapı açılır: yetkilendirilmiş yükümlü veya onaylanmış kişi. Tescilden itibaren üç ay içinde başvururlar; eşyanın aynı eşya olduğu ya da nihai kullanıma ayrıldığı tespit edilmelidir. İzin verilirse aradaki vergi farkı, teminat alınarak geri verilir veya kaldırılır."
+     ],
+     "ornek": "Onaylanmış kişi statüsündeki firma 10 Mart’ta beyannameyi tescil ettirdi, 2 Haziran’da izin istedi. Üç ay 10 Haziran’da dolar; başvuru süresindedir."
+    }
+   ],
+   "temel": [
+    "Bazı eşya, belli bir işte kullanılacaksa daha az vergiyle ya da vergisiz girer. Buna nihai kullanım denir.",
+    "Bunun için beyannameden önce izin alınır.",
+    "Eşya söz verilen yerde kullanılmazsa vergi farkı alınır."
+   ],
+   "sinav": [
+    "İzin, beyannamenin tescilinden önce yazılı istenir; başvuru Tek Pencere Sistemi’nden yapılır (m.5).",
+    "İzin hak sahibi eşyayı gümrük izniyle başka bir izin hak sahibine devredebilir (m.6).",
+    "İptal gerektiren bilgi, tespitten sonra beş iş günü içinde izni veren idareye gönderilir (m.7).",
+    "Yetkilendirilmiş yükümlü ve onaylanmış kişi, tescilden sonra üç ay içinde sonradan izin isteyebilir (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "İzin iki tür ithalatçıya verilir: eşyayı kendisi kullanana ya da kullanacak firmaya devredecek olana."
+    },
+    {
+     "m": "6",
+     "p": "Devirde hak ve yükümlülük devralana geçer. Eşya yalnız işlenmek için gönderilirse sorumluluk izin hak sahibinde kalır."
+    },
+    {
+     "m": "7",
+     "p": "Değişiklik iznin kullanılmasına engel değilse izin düzeltilir; engelse izin derhal iptal edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Devir ile işlemeye gönderme",
+     "basliklar": [
+      "Konu",
+      "Devir",
+      "Ara işleme gönderme"
+     ],
+     "satirlar": [
+      [
+       "Gümrük izni",
+       "Gerekir",
+       "Gerekir"
+      ],
+      [
+       "Karşı taraf",
+       "Başka bir izin hak sahibi",
+       "İzinde adı yazılı firma"
+      ],
+      [
+       "Sorumlu",
+       "Devralan",
+       "İzin hak sahibi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "beyannamenin tescil tarihinden önce yazılı olarak talepte bulunulur",
+     "anlam": "Kural önceden izindir."
+    },
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "eşyayı devralan izin hak sahibine geçer",
+     "anlam": "Devirde yükümlülük el değiştirir."
+    },
+    {
+     "m": "6",
+     "f": "3",
+     "alinti": "Bu durumda sorumluluk izin hak sahibine aittir",
+     "anlam": "İşlemeye göndermede el değiştirmez."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "beyannamenin tescilinden itibaren üç ay içinde",
+     "anlam": "Sonradan izin süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "nihai-izin-k1",
+     "deste": "sure",
+     "on": "İzin ne zaman istenir?",
+     "arka": "Beyanname tescilinden önce",
+     "m": "5"
+    },
+    {
+     "id": "nihai-izin-k2",
+     "deste": "sure",
+     "on": "Sonradan izin başvurusu süresi?",
+     "arka": "Tescilden itibaren 3 ay",
+     "m": "8"
+    },
+    {
+     "id": "nihai-izin-k3",
+     "deste": "sure",
+     "on": "İptal bilgisi kaç günde gönderilir?",
+     "arka": "5 iş günü",
+     "m": "7"
+    },
+    {
+     "id": "nihai-izin-k4",
+     "deste": "makam",
+     "on": "İzni kim verir?",
+     "arka": "Eşyanın serbest dolaşıma gireceği yetkili gümrük idaresi",
+     "m": "5"
+    },
+    {
+     "id": "nihai-izin-k5",
+     "deste": "kavram",
+     "on": "Devirde yükümlülük kime geçer?",
+     "arka": "Devralan izin hak sahibine",
+     "m": "6"
+    },
+    {
+     "id": "nihai-izin-k6",
+     "deste": "kavram",
+     "on": "Ara işleme göndermede sorumlu kim?",
+     "arka": "İzin hak sahibi",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "İzin sonradan verilebilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Eşya nerede?",
+      "secenek": [
+       [
+        "Geçici depolama yerinde veya antrepoda",
+        "b"
+       ],
+       [
+        "Teslim edildi",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Beyanname kapatılmış mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "v"
+       ],
+       [
+        "Evet",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Firma yetkilendirilmiş yükümlü veya onaylanmış kişi mi, üç ay geçmemiş mi?",
+      "secenek": [
+       [
+        "Evet",
+        "s"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "v": {
+      "sonuc": "İzin sonradan verilebilir. Tam beyanlı yaygın basitleştirilmiş usul ve sivil hava taşıtı eşyası hariçtir.",
+      "m": "8"
+     },
+     "s": {
+      "sonuc": "Eşyanın aynı eşya olduğu veya nihai kullanıma tahsis edildiği tespit edilirse verilebilir.",
+      "m": "8"
+     },
+     "n": {
+      "sonuc": "Tebliğe göre sonradan izin verilemez.",
+      "m": "8"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Devrettin mi yük gitti; gönderdin mi yük sende."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 iş günü iptal bilgisi, 3 ay sonradan izin."
+    }
+   ],
+   "tuzak": [
+    "Devir yalnız başka bir izin hak sahibine yapılır.",
+    "Ara işleme gönderilen firmanın bilgileri izin belgesinde yer almalıdır.",
+    "Üç aylık süre teslimden değil, beyannamenin tescilinden başlar."
+   ]
+  },
+  {
+   "id": "denetim",
+   "ad": "Teminat, denetim ve kapatma",
+   "dk": 20,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "amac": "Teminatın nasıl hesaplandığını, denetimi kimin yaptığını ve iznin nasıl kapandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Teminat neyi korur?",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Firma sözünü tutmazsa devlet alamadığı vergiyi teminattan karşılar. O yüzden teminat, asıl vergi ile uygulanan indirimli vergi arasındaki fark kadardır; ne eksik ne fazla."
+     ],
+     "ornek": "Eşyanın gümrük kıymeti 100.000 TL, asıl oran %8, nihai kullanım oranı %2. Yalnız gümrük vergisine bakarsak fark %6’dır ve teminat 6.000 TL olur. (Oranlar örnektir.)",
+     "dikkat": "Teminat eşyanın bütün vergisi değil, oran farkıdır."
+    },
+    {
+     "b": "Denetim: yerinde bakmak",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Gümrük üretim sürerken istediği zaman gelebilir; süreçte en az bir kez gelmesi zorunludur. Memur üç şeye bakar: Eşya izin verilen yerde mi? İşlendiyse izne uygun mu? Beklenen ürün çıkmış mı?",
+      "Bulgular denetim formuna yazılır. İzin bitince firma otuz gün içinde nihai denetim ister. Eşyanın süresinde ve doğru işte kullanıldığı görülürse izin sistemden kapatılır, teminat iade edilir."
+     ],
+     "ornek": "İzin 31 Mayıs’ta bitti. Firma 20 Haziran’da başvurdu; otuz gün dolmadığı için süresindedir. İzin bitmeden önce başvursaydı denetim başvuru tarihinde yapılırdı."
+    },
+    {
+     "b": "Denetleyen idare neden değişebilir?",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Kural basittir: izni kim verdiyse o denetler. Ama eşya İzmir Limanı’ndan girip Konya’daki fabrikada kullanılacaksa İzmir’deki memurun Konya’ya gitmesi anlamsızdır. Bu tür zorunlu durumlarda denetimi, kullanım yerine en yakın gümrük idaresi yapar.",
+      "O idarenin elinde belge olmalıdır. İzni veren idare, izin belgesini ve eklerini iznin verilmesini izleyen ilk iş günü içinde yollar."
+     ],
+     "ornek": "İzin cuma günü verildi. Belgeler en geç pazartesi, yani ilk iş günü içinde gönderilir."
+    },
+    {
+     "b": "Bildirim yükümlülüğü",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Eşya firmadan çıkmadan gümrüğün haberi olmalıdır. İşlenmek üzere başka firmaya gönderilmeden önce bildirim yapılır; işlem bitip eşya geri gelmeden önce bir bildirim daha yapılır. İstenen bilgi ve belgeyi hem izin hak sahibi hem de eşyayı işleyen firma vermek zorundadır."
+     ],
+     "dikkat": "Bildirim gönderdikten sonra değil, göndermeden önce yapılır."
+    }
+   ],
+   "temel": [
+    "Eşya az vergiyle girdiği için aradaki fark kadar teminat alınır.",
+    "Gümrük, eşyanın söz verilen işte kullanılıp kullanılmadığına yerinde bakar.",
+    "Doğru kullanıldığı görülünce teminat geri verilir."
+   ],
+   "sinav": [
+    "Teminat, indirimli oran ile asıl oran arasındaki fark kadardır (m.9).",
+    "Tahsis sürecinde en az bir kez denetim yapılır (m.10).",
+    "Nihai denetim için izin bitince otuz gün içinde başvurulur (m.10).",
+    "Kullanım yeri başka ildeyse denetimi o yere en yakın gümrük idaresi yapar (m.11).",
+    "Belgeler denetleyici idareye izni izleyen ilk iş günü içinde gönderilir (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Firma otuz günü beklemeden de başvurabilir. O zaman denetim başvuru tarihinde yapılır."
+    },
+    {
+     "m": "11",
+     "p": "Kural olarak izni veren idare denetler. İhtisas gümrüğü veya denizyolu zorunluluğu varsa ve kullanım yeri il dışındaysa istisna uygulanır."
+    },
+    {
+     "m": "12",
+     "p": "Eşya başka firmaya gönderilmeden önce ve işlemden sonra geri gelmeden önce bildirim yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim denetler?",
+     "basliklar": [
+      "Kullanım yeri",
+      "Denetleyici idare"
+     ],
+     "satirlar": [
+      [
+       "İzni veren idarenin ilinde",
+       "İzni veren gümrük idaresi"
+      ],
+      [
+       "Zorunlu nedenle il dışında",
+       "Kullanım yerine en yakın gümrük idaresi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "indirimli veya sıfır vergi oranı ile eşyaya isabet eden vergi oranı arasındaki fark kadar",
+     "anlam": "Teminatın ölçüsü."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "en az bir defa denetim yapılır",
+     "anlam": "Asgari denetim."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "otuz gün içerisinde",
+     "anlam": "Son başvuru süresi."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "iznin verilmesini takip eden ilk iş günü içinde",
+     "anlam": "Belge gönderme süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "nihai-denetim-k1",
+     "deste": "oran",
+     "on": "Teminat ne kadardır?",
+     "arka": "İki vergi oranı arasındaki fark kadar",
+     "m": "9"
+    },
+    {
+     "id": "nihai-denetim-k2",
+     "deste": "sayi",
+     "on": "Tahsis sürecinde en az kaç denetim?",
+     "arka": "Bir",
+     "m": "10"
+    },
+    {
+     "id": "nihai-denetim-k3",
+     "deste": "sure",
+     "on": "Nihai denetim başvurusu?",
+     "arka": "İznin bitiminden itibaren 30 gün",
+     "m": "10"
+    },
+    {
+     "id": "nihai-denetim-k4",
+     "deste": "sure",
+     "on": "Belgeler denetleyici idareye ne zaman gönderilir?",
+     "arka": "İlk iş günü içinde",
+     "m": "11"
+    },
+    {
+     "id": "nihai-denetim-k5",
+     "deste": "makam",
+     "on": "Kural olarak kim denetler?",
+     "arka": "İzni veren gümrük idaresi",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Teminattan iadeye",
+    "adimlar": [
+     {
+      "ad": "İzin",
+      "sure": "Tescilden önce",
+      "ayrinti": "Tek Pencere Sistemi’nden alınır (m.5)."
+     },
+     {
+      "ad": "Teminat",
+      "sure": "Vergi farkı",
+      "ayrinti": "İki oran arasındaki fark kadar (m.9)."
+     },
+     {
+      "ad": "Ara denetim",
+      "sure": "En az 1",
+      "ayrinti": "Üretim sürecinde yapılabilir (m.10)."
+     },
+     {
+      "ad": "Nihai denetim",
+      "sure": "30 gün",
+      "ayrinti": "Firmanın başvurusuyla yerinde yapılır (m.10)."
+     },
+     {
+      "ad": "Kapatma",
+      "sure": "İade",
+      "ayrinti": "İzin kapatılır, teminat geri verilir (m.10)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Teminat = asıl vergi eksi ödenen vergi."
+    },
+    {
+     "tip": "yer",
+     "metin": "Eşya nerede kullanılıyorsa göz orada."
+    }
+   ],
+   "tuzak": [
+    "Teminat, eşyanın vergilerinin tamamı kadar değil, oran farkı kadardır.",
+    "Otuz gün iznin bitiminden başlar, beyannameden değil.",
+    "En az bir denetim şarttır; üst sınır yoktur."
+   ]
+  }
+ ]
+}

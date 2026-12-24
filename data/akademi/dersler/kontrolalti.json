@@ -1,0 +1,453 @@
+{
+ "id": "kontrolalti",
+ "ad": "Gümrük Kontrolü Altında İşleme Tebliği (Seri No: 3)",
+ "kisa": "Kontrol Altında İşleme Tebliği",
+ "belge": "9.5.13587",
+ "aciklama": "Vergisi üründen alınan işleme rejimi: izin, süre, kıymet ve KDV.",
+ "konular": [
+  {
+   "id": "izin",
+   "ad": "İzin, süre ve sorumluluk",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "amac": "Rejimin amacını, izni kimin verdiğini ve sürelerin nasıl işlediğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Bu rejim hangi soruna çare?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Bazen hammaddenin vergisi, ondan yapılan üründen yüksektir. O zaman ürünü yurt dışında yaptırıp getirmek daha ucuz olur ve iş yurt dışına kayar. Gümrük kontrolü altında işleme bunu önler: eşya vergisi alınmadan içeri girer, gözetim altında işlenir, vergi çıkan ürün üzerinden hesaplanır.",
+      "Dahilde işlemeyle karıştırma. Orada amaç ürünü ihraç etmektir. Burada ürün Türkiye’de serbest dolaşıma girer."
+     ],
+     "ornek": "Hammaddenin vergisi %12, ürünün vergisi %3 olsun. Eşya bu rejimle işlenirse %12 değil, ürünün %3’ü üzerinden vergi hesaplanır. (Oranlar örnektir.)",
+     "dikkat": "Sorudaki ürün yurt içinde satılacaksa bu rejimi, ihraç edilecekse dahilde işlemeyi düşün."
+    },
+    {
+     "b": "İzni kim verir, ne ister?",
+     "m": [
+      "2",
+      "4"
+     ],
+     "p": [
+      "Başvuru gümrük müdürlüğüne formla yapılır. Bilgi yetersizse ek belge istenir. Eşyanın vergisi alınmadığı için teminat alınır. Rejim beyannamesini de izni veren müdürlük tescil eder; dosya tek elde kalır.",
+      "Formu imzalayan kişi, bilgilerin doğruluğunu ve bütün yükümlülükleri üstlenir. Sonradan iznini etkileyecek bir gelişme olursa izni veren müdürlüğe bildirir."
+     ]
+    },
+    {
+     "b": "Süre hesabı",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "İzin süresi iki yılı aşamaz. Gümrük süreyi işin gerçek ihtiyacına göre belirler. Süre izin tarihinde başlar, bittiği ayın son gününde sona erer. Haklı gerekçeyle üç aya kadar uzatılabilir."
+     ],
+     "ornek": "İzin 12 Mart 2026’da bir yıl için verildi. Bir yıl 12 Mart 2027’de dolar, ama süre ay sonuna gider: 31 Mart 2027.",
+     "dikkat": "Süre sonunu gün gün hesaplayıp 12 Mart demek yanlıştır."
+    },
+    {
+     "b": "Mücbir sebep ve telef olan eşya",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Yangın, sel gibi olay izin süresi içinde olmalı ve kamu kurumunun belgesiyle kanıtlanmalıdır. Firma, izin süresi sonundan itibaren bir ay içinde başvurur; geç başvuru değerlendirilmez.",
+      "Eşya geri gelmeyecek biçimde yok olduysa firmadan işlenmiş ürün beklemek anlamsızdır. İzin, ürünün serbest dolaşıma girmesi aranmadan kapatılır."
+     ],
+     "ornek": "Süre 31 Mart’ta bitti, yangın 20 Mart’ta çıktı. Firma en geç 30 Nisan’da başvurmalıdır."
+    }
+   ],
+   "temel": [
+    "Bazen hammaddenin vergisi yüksek, ondan yapılan ürünün vergisi düşüktür.",
+    "Bu rejimde eşya gümrük gözetiminde işlenir ve vergi, çıkan ürün üzerinden alınır.",
+    "İzni gümrük müdürlüğü verir; teminat alınır."
+   ],
+   "sinav": [
+    "Başvuru gümrük müdürlüğüne yapılır; beyanname de izni veren müdürlükçe tescil edilir (m.2).",
+    "İzin süresi iki yılı aşamaz ve izin tarihinde başlar (m.3).",
+    "Süre, bittiği ayın son gününde sona erer (m.3).",
+    "Haklı gerekçeyle üç aya kadar uzatılabilir (m.3).",
+    "Mücbir sebep başvurusu, izin süresinin sonundan itibaren bir ay içinde yapılır (m.3)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Eşya işlenirken ithalat vergisine ve ticaret politikası önlemlerine tabi tutulmaz. Ürün, kendi vergisiyle serbest dolaşıma girer."
+    },
+    {
+     "m": "3",
+     "p": "Eşya mücbir sebeple telef olur ve belgelenirse izin, eşyanın işlenmesi beklenmeden kapatılır."
+    },
+    {
+     "m": "4",
+     "p": "İzin sahibi, izni etkileyecek her gelişmeyi izni veren müdürlüğe bildirir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "İzin süresi",
+       "En çok 2 yıl"
+      ],
+      [
+       "Uzatma",
+       "3 aya kadar"
+      ],
+      [
+       "Mücbir sebep başvurusu",
+       "Süre sonundan itibaren 1 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "iki yılı aşmamak üzere belirlenir",
+     "anlam": "İzin süresinin üst sınırı."
+    },
+    {
+     "m": "3",
+     "f": "2",
+     "alinti": "izin belgesi süresinin bittiği ayın son günüdür",
+     "anlam": "Süre sonu ay sonuna gider."
+    },
+    {
+     "m": "3",
+     "f": "2",
+     "alinti": "üç aya kadar uzatılabilir",
+     "anlam": "Uzatma sınırı."
+    },
+    {
+     "m": "3",
+     "f": "5",
+     "alinti": "en geç izin süresi sonundan itibaren bir ay içerisinde",
+     "anlam": "Mücbir sebep başvurusu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kontrolalti-izin-k1",
+     "deste": "sure",
+     "on": "İzin en çok kaç yıl?",
+     "arka": "2 yıl",
+     "m": "3"
+    },
+    {
+     "id": "kontrolalti-izin-k2",
+     "deste": "sure",
+     "on": "Uzatma en çok?",
+     "arka": "3 ay",
+     "m": "3"
+    },
+    {
+     "id": "kontrolalti-izin-k3",
+     "deste": "sure",
+     "on": "Mücbir sebep başvurusu?",
+     "arka": "Süre sonundan itibaren 1 ay",
+     "m": "3"
+    },
+    {
+     "id": "kontrolalti-izin-k4",
+     "deste": "makam",
+     "on": "İzni kim verir?",
+     "arka": "Gümrük müdürlüğü",
+     "m": "2"
+    },
+    {
+     "id": "kontrolalti-izin-k5",
+     "deste": "makam",
+     "on": "Beyannameyi kim tescil eder?",
+     "arka": "İzni veren gümrük müdürlüğü",
+     "m": "2"
+    },
+    {
+     "id": "kontrolalti-izin-k6",
+     "deste": "kavram",
+     "on": "Süre hangi gün biter?",
+     "arka": "Bittiği ayın son günü",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "İznin ömrü",
+    "olaylar": [
+     {
+      "sure": "0",
+      "ad": "İzin tarihi",
+      "ayrinti": "Süre bu gün başlar (m.3)."
+     },
+     {
+      "sure": "En çok 2 yıl",
+      "ad": "İşleme dönemi",
+      "ayrinti": "Eşya gözetim altında işlenir (m.3)."
+     },
+     {
+      "sure": "Ay sonu",
+      "ad": "Süre sonu",
+      "ayrinti": "Sürenin bittiği ayın son günüdür (m.3)."
+     },
+     {
+      "sure": "+1 ay",
+      "ad": "Mücbir sebep başvurusu",
+      "ayrinti": "Bu süreden sonra yapılan başvuru değerlendirilmez (m.3)."
+     },
+     {
+      "sure": "+3 aya kadar",
+      "ad": "Uzatma",
+      "ayrinti": "Haklı gerekçe veya mücbir sebeple (m.3)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 yıl izin, 3 ay uzatma, 1 ay başvuru."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Hammadde gözetimde, vergi ürüne."
+    }
+   ],
+   "tuzak": [
+    "Süre, beyanname tescilinde değil izin tarihinde başlar.",
+    "Üç ay uzatma süresi, bir ay ise mücbir sebep başvurusunun süresidir."
+   ]
+  },
+  {
+   "id": "vergi",
+   "ad": "İşlem görmüş ürünün vergisi",
+   "dk": 20,
+   "maddeler": [
+    "4/A"
+   ],
+   "amac": "Ürünün gümrük kıymeti ile KDV matrahının neden farklı hesaplandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Gümrük kıymeti: bütün maliyet",
+     "m": [
+      "4/A"
+     ],
+     "p": [
+      "Yükümlü, ithal eşyanın kıymeti ile işleme maliyetini toplama yöntemini seçebilir. O zaman ürünün gümrük kıymetine her şey girer: ithal girdi, yurt içinden alınan girdi, işçilik, genel gider.",
+      "Yurt içi girdinin de girmesi şaşırtabilir. Ama vergilendirilen artık hammadde değil, bitmiş üründür; bitmiş ürünün değeri bütün bu kalemlerden oluşur."
+     ]
+    },
+    {
+     "b": "KDV: aynı eşyadan iki kez alınmaz",
+     "m": [
+      "4/A"
+     ],
+     "p": [
+      "Yurt içinden alınan girdinin KDV’si alınırken ödenmiştir. Üründen KDV hesaplanırken onu yeniden katmak çifte vergi olur. Bu yüzden KDV matrahına yalnız vergilendirilmemiş girdiler ile işleme maliyeti girer."
+     ],
+     "ornek": "Vergisi ödenmemiş ithal girdi 100.000 TL, KDV’si ödenmiş yurt içi girdi 30.000 TL, öbür işleme gideri 20.000 TL. Gümrük kıymeti 150.000 TL’dir. KDV hesabında 30.000 TL çıkarılır ve bu üç kalemden 120.000 TL kalır.",
+     "dikkat": "Çıkarılan tutar yalnız KDV hesabından çıkar, gümrük kıymetinden çıkmaz."
+    },
+    {
+     "b": "İki uzman, iki soru",
+     "m": [
+      "4/A"
+     ],
+     "p": [
+      "Gümrük şunu bilmek ister: rejimle gelen eşyanın ne kadarı ürüne girdi ve işlem mevzuata uygun mu? Bunu yetkilendirilmiş gümrük müşaviri raporlar.",
+      "İkinci soru: Girdiler için gerçekten ne kadar KDV ödendi? Bunu yeminli mali müşavir, beyanname beyanname gösterir."
+     ],
+     "dikkat": "Miktar gümrük müşavirinin, KDV mali müşavirin işidir."
+    },
+    {
+     "b": "Beyanname ne zaman kapanır?",
+     "m": [
+      "4/A"
+     ],
+     "p": [
+      "Muayene olağan biçimde yapılır ama beyanname hemen kapanmaz; kapatılabilir statüde raporları bekler. Raporlar, ürünün serbest dolaşıma girmesinden itibaren bir ay içinde hazırlanır ve izleyen ayın en geç 10’una kadar verilir.",
+      "Memur beyannameyi raporlarla karşılaştırır. Uygunsa kapatır, aykırılık varsa ilgili kanundaki yaptırımı uygular."
+     ]
+    }
+   ],
+   "temel": [
+    "Ürün serbest dolaşıma girerken gümrük kıymetine bütün maliyetler girer.",
+    "KDV’de ise daha önce KDV’si ödenmiş girdiler çıkarılır; aynı eşyadan iki kez KDV alınmaz.",
+    "Bunu iki rapor kanıtlar: biri miktarı, öbürü ödenen KDV’yi gösterir."
+   ],
+   "sinav": [
+    "Bu hükümler, yükümlü ithal eşyanın kıymeti ile işleme maliyetinin toplamı yöntemini seçerse uygulanabilir (4/A).",
+    "Gümrük kıymetine yurt içi girdiler de girer (4/A).",
+    "KDV matrahı, vergilendirilmemiş girdiler ile işleme maliyetinin toplamıdır (4/A).",
+    "Miktar raporunu yetkilendirilmiş gümrük müşaviri, KDV raporunu yeminli mali müşavir hazırlar (4/A).",
+    "Raporlar, izleyen ayın en geç 10’una kadar gümrük müdürlüğüne verilir (4/A)."
+   ],
+   "analiz": [
+    {
+     "m": "4/A",
+     "p": "Raporlar gelene kadar beyannameler kapatılabilir statüde bekler."
+    },
+    {
+     "m": "4/A",
+     "p": "Kullanılan eşya miktarı, ödenen KDV ve ilgili bedeller beyannamenin 44 numaralı hanesine yazılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki matrahın içeriği",
+     "basliklar": [
+      "Kalem",
+      "Gümrük kıymeti",
+      "KDV matrahı"
+     ],
+     "satirlar": [
+      [
+       "Vergisi ödenmemiş ithal girdi",
+       "Girer",
+       "Girer"
+      ],
+      [
+       "KDV’si ödenmiş yurt içi girdi",
+       "Girer",
+       "Girmez"
+      ],
+      [
+       "İşleme maliyeti",
+       "Girer",
+       "Girer"
+      ]
+     ]
+    },
+    {
+     "ad": "İki rapor",
+     "basliklar": [
+      "Rapor",
+      "Ne gösterir?"
+     ],
+     "satirlar": [
+      [
+       "Yetkilendirilmiş gümrük müşaviri",
+       "Rejim kapsamındaki eşyanın üründeki miktarı"
+      ],
+      [
+       "Yeminli mali müşavir",
+       "Girdiler için ödenen KDV"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4/A",
+     "f": "2",
+     "alinti": "üretiminde ortaya çıkan tüm maliyetlerdir",
+     "anlam": "İşleme maliyeti geniştir."
+    },
+    {
+     "m": "4/A",
+     "f": "4",
+     "alinti": "vergilendirilmeyen ürünlerin bedeli ile işleme maliyetinin toplamından oluşur",
+     "anlam": "KDV matrahı."
+    },
+    {
+     "m": "4/A",
+     "f": "5",
+     "alinti": "takip eden ayın en geç 10’una kadar",
+     "anlam": "Raporların son günü."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kontrolalti-vergi-k1",
+     "deste": "makam",
+     "on": "Miktar raporunu kim yazar?",
+     "arka": "Yetkilendirilmiş gümrük müşaviri",
+     "m": "4/A"
+    },
+    {
+     "id": "kontrolalti-vergi-k2",
+     "deste": "makam",
+     "on": "KDV raporunu kim yazar?",
+     "arka": "Yeminli mali müşavir",
+     "m": "4/A"
+    },
+    {
+     "id": "kontrolalti-vergi-k3",
+     "deste": "sure",
+     "on": "Raporlar ne zaman verilir?",
+     "arka": "İzleyen ayın en geç 10’unda",
+     "m": "4/A"
+    },
+    {
+     "id": "kontrolalti-vergi-k4",
+     "deste": "kavram",
+     "on": "KDV’si ödenmiş girdi KDV matrahına girer mi?",
+     "arka": "Girmez",
+     "m": "4/A"
+    },
+    {
+     "id": "kontrolalti-vergi-k5",
+     "deste": "kavram",
+     "on": "Yurt içi girdi gümrük kıymetine girer mi?",
+     "arka": "Girer",
+     "m": "4/A"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Üründen kapanışa",
+    "adimlar": [
+     {
+      "ad": "Beyan",
+      "sure": "Yöntem seçimi",
+      "ayrinti": "İthal eşya kıymeti ile işleme maliyeti toplanır."
+     },
+     {
+      "ad": "Muayene",
+      "sure": "Olağan usul",
+      "ayrinti": "Beyanname kapatılabilir statüde kalır."
+     },
+     {
+      "ad": "İki rapor",
+      "sure": "1 ay içinde",
+      "ayrinti": "Biri miktarı, öbürü ödenen KDV’yi gösterir."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "En geç ayın 10’u",
+      "ayrinti": "Gümrük müdürlüğüne verilir."
+     },
+     {
+      "ad": "Kapatma",
+      "sure": "Kontrolden sonra",
+      "ayrinti": "Aykırılık yoksa beyanname kapanır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kıymet hepsini toplar, KDV ödenmişi çıkarır."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Müşavir miktara, mali müşavir KDV’ye bakar."
+    }
+   ],
+   "tuzak": [
+    "İki raporun içeriği yer değiştirilerek sorulabilir.",
+    "KDV indirimi, gümrük kıymetinden indirim demek değildir."
+   ]
+  }
+ ]
+}

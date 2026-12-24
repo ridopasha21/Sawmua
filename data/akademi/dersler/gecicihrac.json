@@ -1,0 +1,714 @@
+{
+ "id": "gecicihrac",
+ "ad": "Hariçte İşleme ve Geçici İhracat Tebliği (Seri No: 1)",
+ "kisa": "Geçici İhracat Tebliği",
+ "belge": "9.5.13084",
+ "aciklama": "Tamire giden eşya, geçici çıkan taşıt, kiralama, fuar ve süre uzatımı.",
+ "konular": [
+  {
+   "id": "tamir",
+   "ad": "Tamir için çıkan eşya",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "4",
+    "5"
+   ],
+   "amac": "Tamir amaçlı hariçte işleme iznini, geri gelişte verginin nasıl hesaplandığını ve standart değişimi öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden ayrı izin belgesi yok?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Tamir basit ve sık yapılan bir iştir. Her bozulan parça için izin belgesi düzenlenseydi fabrika beklerdi. Bu yüzden gümrüğün onayladığı beyanname izin yerine geçer.",
+      "Memurun asıl işi iki sorudur: Eşya tamir edilebilir mi? Döndüğünde aynı eşya olduğunu nasıl anlarım? İkincisi için marka, seri numarası, model yılı ve özel işaret beyannamenin 44 numaralı kutusuna yazılır."
+     ],
+     "ornek": "Memur motorun tamir edilebilir olduğunu anlayamadı. Yetkili servisten teknik rapor veya sanayi odasından belge istenir. Belediyenin aracı içinse belediyenin yetkili teknik personelinin raporu yeterlidir."
+    },
+    {
+     "b": "Garantiden tamir ile paralı tamir",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Garanti kapsamında bedelsiz tamirde ithalatçı yeni bir şey satın almamıştır; vergi de alınmaz. Bunun için garanti belgesi, sözleşme veya imalat hatası yazısı, onaylı çevirisiyle verilir.",
+      "Tamir ücretliyse yurt dışından bir hizmet satın alınmıştır. Kıymet, tamir masrafıdır; yol, sigorta ve tamir sırasında ödenen öbür giderler de hesaba girer."
+     ],
+     "ornek": "Kıymeti 500.000 TL olan makine tamire gitti. Tamire 40.000 TL, navluna 6.000 TL, sigortaya 1.000 TL ödendi. Hesapta 500.000 TL değil, bu giderlerin toplamı olan 47.000 TL dikkate alınır.",
+     "dikkat": "Makinenin bütün kıymeti üzerinden vergi hesaplamak en sık yapılan hatadır."
+    },
+    {
+     "b": "Tamir olmadı, yenisi geldi",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Firma “tamir edemedik, aynısının yenisini yolladık” diyebilir. Gelen eşya giden eşya değildir. Garanti olsa bile serbest dolaşıma giriş rejimi uygulanır.",
+      "Bu haksız görünebilir; ama kapı tamamen kapalı değildir. Kusurlu eşya bedelsiz gönderilir ve satıcısında kalırsa, ilk ithalde ödenen gümrük vergileri geri verilebilir veya kaldırılabilir."
+     ],
+     "ornek": "Garantideki cihazın yerine yenisi geldi. Yeni cihaz için ithalat işlemi yapılır; eskisi satıcıda kaldığı için onun vergisinin geri verilmesi istenir."
+    },
+    {
+     "b": "Standart değişim ve filmler",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Fabrikada tek bir motor varsa tamire gidince üretim durur. Standart değişim bu durumda yardıma gelir: tamir bitene kadar kullanılmak üzere bir ikame motor geçici olarak getirilir. İki eşyanın işlemi aynı müdürlükte yapılır.",
+      "İkame motor, bozuk olan gitmeden önce de gelebilir. Bunun için dilekçeyle üretimin duracağı anlatılır ve ithalat vergilerini karşılayan teminat verilir.",
+      "Filmler ve ses bantları da yurt dışında işlenebilir. Dönüşte vergi, filmin değeri üzerinden değil, ödenen işçilik veya işleme masrafı üzerinden hesaplanır."
+     ]
+    }
+   ],
+   "temel": [
+    "Bozulan makine tamir için yurt dışına gönderilebilir. Buna tamir amaçlı hariçte işleme denir.",
+    "Ayrı bir izin belgesi yoktur; gümrüğün onayladığı beyanname izin yerine geçer.",
+    "Tamir garantiden bedelsiz yapıldıysa eşya dönüşte vergi ödemez."
+   ],
+   "sinav": [
+    "Tamir amaçlı izni gümrük idaresi verir; onaylı beyanname izin sayılır (m.3).",
+    "Bedelsiz tamirde tam muafiyet için garanti veya imalat hatası belgelenir (m.3).",
+    "Bedelli tamirde kıymet, tamir masrafına eşittir; navlun ve sigorta da dikkate alınır (m.3).",
+    "Standart değişimde ikame eşya, teminat verilerek önceden ithal edilebilir (m.4).",
+    "Filmin geri gelişinde kıymet, işçilik veya işleme masrafı kadardır (m.5)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Eşya serbest dolaşıma ilk girişinde kusurlu olduğu dikkate alınarak işlem görmüşse bedelsiz tamir muafiyeti uygulanmaz."
+    },
+    {
+     "m": "3",
+     "p": "Tamir edilemeyen eşyanın yerine yenisi gönderilirse, garanti olsa da serbest dolaşıma giriş hükümleri uygulanır."
+    },
+    {
+     "m": "4",
+     "p": "Standart değişimde geçici ihraç eşyası ile ikame eşyanın işlemleri aynı gümrük müdürlüğünde yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tamirin türüne göre vergi",
+     "basliklar": [
+      "Durum",
+      "Dönüşte sonuç"
+     ],
+     "satirlar": [
+      [
+       "Garantiden bedelsiz tamir",
+       "Tam muafiyet"
+      ],
+      [
+       "Bedelli tamir",
+       "Tamir masrafı ve diğer giderler üzerinden vergi"
+      ],
+      [
+       "Yerine yeni eşya",
+       "Serbest dolaşıma giriş hükümleri"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "Gümrük idaresi tarafından onaylanan beyanname hariçte işleme izni hükmündedir",
+     "anlam": "Ayrı izin belgesi yok."
+    },
+    {
+     "m": "3",
+     "f": "4",
+     "alinti": "tamir masraflarına eşit bir tutar esas alınmakla birlikte",
+     "anlam": "Bedelli tamirde kıymet."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "aynı gümrük müdürlüğü tarafından yapılır",
+     "anlam": "Standart değişimde tek müdürlük."
+    },
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "ithalat vergileri tutarını karşılayan teminat verilmesi halinde",
+     "anlam": "Önceden ithalin koşulu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gecicihrac-tamir-k1",
+     "deste": "makam",
+     "on": "Tamir amaçlı izni kim verir?",
+     "arka": "İlgili gümrük idaresi",
+     "m": "3"
+    },
+    {
+     "id": "gecicihrac-tamir-k2",
+     "deste": "kavram",
+     "on": "İzin yerine geçen belge?",
+     "arka": "Onaylı beyanname",
+     "m": "3"
+    },
+    {
+     "id": "gecicihrac-tamir-k3",
+     "deste": "kavram",
+     "on": "Bedelsiz garanti tamirinde vergi?",
+     "arka": "Tam muafiyet",
+     "m": "3"
+    },
+    {
+     "id": "gecicihrac-tamir-k4",
+     "deste": "kavram",
+     "on": "Bedelli tamirde kıymet?",
+     "arka": "Tamir masrafı; navlun ve sigorta da dikkate alınır",
+     "m": "3"
+    },
+    {
+     "id": "gecicihrac-tamir-k5",
+     "deste": "kavram",
+     "on": "İkame eşya önceden nasıl gelir?",
+     "arka": "Dilekçe ve teminatla",
+     "m": "4"
+    },
+    {
+     "id": "gecicihrac-tamir-k6",
+     "deste": "makam",
+     "on": "Film için başvuru nereye?",
+     "arka": "Doğrudan gümrük müdürlüğüne",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Tamirden dönen eşya vergi öder mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Dönen, gönderilen eşyanın kendisi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır, yenisi geldi",
+        "y"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Tamir garanti, kanuni yükümlülük veya imalat hatasından bedelsiz mi?",
+      "secenek": [
+       [
+        "Evet, belgesi var",
+        "c"
+       ],
+       [
+        "Hayır, ücret ödendi",
+        "p"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Eşya ilk ithalinde kusurlu sayılarak mı işlem görmüştü?",
+      "secenek": [
+       [
+        "Hayır",
+        "m"
+       ],
+       [
+        "Evet",
+        "k"
+       ]
+      ]
+     },
+     "y": {
+      "sonuc": "Serbest dolaşıma giriş rejimi hükümleri uygulanır.",
+      "m": "3"
+     },
+     "p": {
+      "sonuc": "Kıymet, tamir masrafıdır; navlun, sigorta ve diğer giderler de dikkate alınır.",
+      "m": "3"
+     },
+     "m": {
+      "sonuc": "İthalat vergilerinden tam muaftır.",
+      "m": "3"
+     },
+     "k": {
+      "sonuc": "Bedelsiz tamir muafiyeti uygulanmaz.",
+      "m": "3"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Garanti bedava, vergi de bedava."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yenisi geldiyse tamir değil, ithalat vardır."
+    }
+   ],
+   "tuzak": [
+    "Garanti kapsamında yeni eşya gelmesi muafiyet sağlamaz.",
+    "Tamir edilebilirlik önce gümrükçe tespit edilir; tespit edilemezse yetkili servis raporu veya oda belgesi istenir.",
+    "Standart değişimde iki eşyanın işlemi iki ayrı müdürlükte yürütülemez."
+   ]
+  },
+  {
+   "id": "tasit",
+   "ad": "Geçici çıkan taşıt ve kişisel eşya",
+   "dk": 20,
+   "maddeler": [
+    "6",
+    "7"
+   ],
+   "amac": "Üç yıllık süreyi, süre uzatımını ve geri getirilemeyen taşıtta yapılacakları bilmek.",
+   "anlatim": [
+    {
+     "b": "Üç yıl ve süre uzatımı",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Geçici çıkan taşıt üç yıl içinde dönmelidir. Hayat plana uymayabilir: kaza olur, sürücü hastalanır, ülkede karışıklık çıkar. İlgili yazılı olarak süre ister ve olayı belgeler.",
+      "Tebliğ burada kişiden yanadır. Belge uygun bulunursa başvurunun süresinde yapılıp yapılmadığına da, belgenin tarihine de bakılmaz; yeteri kadar ek süre verilir. Dilekçe yurt dışından herhangi bir haberleşme aracıyla da gönderilebilir."
+     ],
+     "ornek": "Araç üç yıl dolmadan kaza yapmış, sahibi hastanede kaldığı için dört ay geç başvurmuş. Polis raporu uygun bulunursa ek süre verilir."
+    },
+    {
+     "b": "Taşıt hiç dönmeyecekse",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Araç çalınmış veya yanmışsa süre uzatmak anlamsızdır. Bu kez kayıt kapatılır. Sahibi resmî raporun onaylı çevirisini, çıkış işleminin yapıldığı gümrük idaresine verir.",
+      "Gümrük iki yere yazar: trafik kaydının silinmesi için trafik tescile, motorlu taşıtlar vergisi için vergi dairesine. Yoksa olmayan araca her yıl vergi çıkmaya devam eder."
+     ],
+     "dikkat": "Başvuru herhangi bir gümrüğe değil, geçici çıkışın yapıldığı gümrük idaresine yapılır."
+    },
+    {
+     "b": "Memurlar ve çifte pasaport",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Yurt dışındaki kadroya atanan memurun görevi üç yılı aşabilir. Dönüşte görev süresini gösteren belgeyi sunar; gümrük süreyi değiştirir ve araç girer.",
+      "İki pasaportu olan kişi, aracı hangi pasaportla kaydettirdiyse kendisi de o pasaportla çıkmalıdır. Polis ve gümrük kayıtları uyuşmazsa aracın dönüp dönmediği izlenemez."
+     ]
+    },
+    {
+     "b": "Ticari olmayan eşya ve ev eşyası",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Kişisel eşya da üç yıl içinde, değiştirilmeden dönmelidir; mücbir sebeple süresi uzatılabilir. Ev eşyası ise farklıdır: insan yurt dışında on yıl yaşayıp eşyasıyla dönebilir. Bu yüzden ev eşyasında süre kısıtlaması yoktur."
+     ],
+     "ornek": "Buzdolabını altı yıl önce geri getirmek üzere çıkaran kişi için süre aşımı söz konusu olmaz.",
+     "dikkat": "Süresiz olan ev eşyasıdır, bütün kişisel eşya değil."
+    }
+   ],
+   "temel": [
+    "Yurt dışına geçici çıkan taşıt üç yıl içinde geri gelmelidir.",
+    "Kaza, hastalık, tutuklanma gibi bir engel varsa süre uzatılır.",
+    "Belgeler Türkçeye çevrilir; noter veya temsilcilik onaylar."
+   ],
+   "sinav": [
+    "Taşıt ve ticari olmayan eşya için kanuni süre üç yıldır (m.6, 7).",
+    "Mücbir sebep belgesi uygunsa başvurunun süresinde olup olmadığına bakılmaz (m.6).",
+    "Ev eşyasında süre kısıtlaması yoktur (m.7).",
+    "Çalınan veya yanan taşıt için trafik tescil ve vergi dairesine yazı yazılır (m.6).",
+    "Çifte pasaportlu kişi, araçla aynı pasaportla çıkış yapar (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Süre dilekçesi yurt dışından herhangi bir haberleşme aracıyla gönderilebilir. Adres açık yazılmalı, mücbir sebep belgesi eklenmelidir."
+    },
+    {
+     "m": "6",
+     "p": "Yurt dışı kadrolara atanan memur üç yılı aşarsa görev süresini gösteren belgeyi sunar."
+    },
+    {
+     "m": "7",
+     "p": "Beklenmeyen hâl veya mücbir sebep, ticari olmayan eşyada da süreyi uzatır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hangi olayda hangi belge?",
+     "basliklar": [
+      "Olay",
+      "Belge"
+     ],
+     "satirlar": [
+      [
+       "Kaza",
+       "Polis veya sigorta raporu"
+      ],
+      [
+       "Tutuklanma, el koyma",
+       "Adli merci kararı"
+      ],
+      [
+       "Arıza",
+       "Bakıma alındığını gösteren belge"
+      ],
+      [
+       "Hastalık",
+       "Hastane raporu"
+      ],
+      [
+       "Öğrenim",
+       "Öğrenim kurumunun belgesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "3",
+     "alinti": "müracaatın kanuni süre içinde yapılıp yapılmadığına ve mücbir sebep belgesinin tarihine bakılmaksızın",
+     "anlam": "Geç başvuru engel değildir."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "ev eşyası süre kısıtlamasına tabi değildir",
+     "anlam": "İstisna."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "168 inci maddesinde belirtilen 3 yıllık kanuni süre",
+     "anlam": "Genel süre."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gecicihrac-tasit-k1",
+     "deste": "sure",
+     "on": "Geçici çıkan taşıtın kanuni süresi?",
+     "arka": "3 yıl",
+     "m": "6"
+    },
+    {
+     "id": "gecicihrac-tasit-k2",
+     "deste": "sure",
+     "on": "Ev eşyasının süresi?",
+     "arka": "Süre kısıtlaması yok",
+     "m": "7"
+    },
+    {
+     "id": "gecicihrac-tasit-k3",
+     "deste": "kavram",
+     "on": "Kazada istenen belge?",
+     "arka": "Polis veya sigorta raporu",
+     "m": "6"
+    },
+    {
+     "id": "gecicihrac-tasit-k4",
+     "deste": "makam",
+     "on": "Çalınan araçta gümrük nereye yazar?",
+     "arka": "Trafik tescile ve vergi dairesine",
+     "m": "6"
+    },
+    {
+     "id": "gecicihrac-tasit-k5",
+     "deste": "makam",
+     "on": "Çeviriyi kim onaylar?",
+     "arka": "Noter veya yurt dışı temsilciliği",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Taşıt geri gelemiyorsa",
+    "gruplar": [
+     {
+      "ad": "Geçici engel: süre uzar",
+      "ogeler": [
+       {
+        "ad": "Kaza, arıza, el koyma",
+        "ayrinti": "Rapor, bakım belgesi veya adli karar eklenir (m.6)."
+       },
+       {
+        "ad": "Hastalık, tutuklanma",
+        "ayrinti": "Hastane raporu veya adli karar eklenir (m.6)."
+       },
+       {
+        "ad": "Doğal afet, iç karışıklık",
+        "ayrinti": "Mücbir sebebi gösteren belge eklenir (m.6)."
+       }
+      ]
+     },
+     {
+      "ad": "Kalıcı engel: kayıt kapanır",
+      "ogeler": [
+       {
+        "ad": "Çalınma, yanma, ağır hasar",
+        "ayrinti": "Çıkış işleminin yapıldığı gümrük idaresine resmî rapor verilir. Gümrük, trafik tescile ve vergi dairesine yazar (m.6)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Araba üç yıl, ev eşyası süresiz."
+    },
+    {
+     "tip": "yer",
+     "metin": "Belge yabancı dilde: noter ya da konsolosluk onaylar."
+    }
+   ],
+   "tuzak": [
+    "Geç yapılan başvuru, belge uygunsa tek başına ret nedeni değildir.",
+    "Ağır hasar hem süre uzatımında hem de geri getirilememede geçer; araç onarılacaksa süre uzar, getirilemeyecekse kayıt kapanır."
+   ]
+  },
+  {
+   "id": "ticari",
+   "ad": "Kiralama, müteahhitlik, fuar ve öbür çıkışlar",
+   "dk": 25,
+   "maddeler": [
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17"
+   ],
+   "amac": "Ticari eşyanın geçici çıkışında istenen belgeleri ve ek süreyi kimin verdiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kiralama: ölçü sözleşmedir",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Türk firması vincini yurt dışındaki firmaya kiraladı. Gümrük sözleşmeye bakar; aslı veya noter tasdikli örneği ve yeminli tercümanın çevirisi verilir. Onaylanan beyanname izin sayılır.",
+      "Süre üç yılı aşamaz. Kira beş yıllıksa firma, üç yıl dolmadan başvurur; süre sözleşmedeki kadar uzatılır. Vinç başkasının malıysa sahibinin noterden muvafakati gerekir."
+     ],
+     "ornek": "Kira sözleşmesi beş yıl, vinç 2 Nisan 2024’te çıktı. Üç yıl 2 Nisan 2027’de dolar. Uzatma başvurusu bu tarihten önce yapılmalıdır.",
+     "dikkat": "Finansal kiralamada tebliğ “uzatılır”, ticari kiralamada “uzatılabilir” der."
+    },
+    {
+     "b": "Yurt dışı müteahhitlik",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "İnşaat firması iş makinesini yurt dışı şantiyesine götürür. Burada süreyi ve uzatmayı gümrük değil, Bakanlık yönetir. Tebliğ Ekonomi Bakanlığını yazar; bu görev bugün Ticaret Bakanlığındadır.",
+      "Bakanlığın süre uzatım yazısı, süre bitmeden başvurulmuşsa gümrükte ek süre belgesi sayılır."
+     ],
+     "dikkat": "Müteahhitlik eşyasında ek süreyi gümrük müdürlüğü vermez, verilmiş yazıyı işleme alır."
+    },
+    {
+     "b": "Fuar ve öbür çıkışlar",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Fuara giden eşya satılmamıştır; bu yüzden kesin satış faturası istenmez, proforma fatura veya sevk irsaliyesi yeter. Beyannameye fuarın adı ve eşyanın ayırt edici özellikleri yazılır.",
+      "Tebliğde adı geçmeyen geçici çıkışlarda da kural aynıdır: beyanname, marka, seri numarası, model yılı ve özel işaret. Eşya dönünce memur bunlarla karşılaştırır."
+     ],
+     "ornek": "Fuara 12 halı gidiyor. Beyannameye yalnız “12 adet halı” yazılırsa dönüşte aynı halılar olduğu anlaşılmaz; ölçü, desen ve etiket numarası da yazılmalıdır."
+    },
+    {
+     "b": "Özel izin isteyen eşya ve genel süre",
+     "m": [
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+     ],
+     "p": [
+      "Üçgen trafikte, yani eşyanın bir ülkeden çıkıp başka ülkeden döndüğü işlemde INF-2 formu kullanılır ve hariçte işleme izin belgesi mutlaka aranır. Tütün ve radyoaktif cihaz için de ilgili kurumun izni istenir.",
+      "Tebliğde özel uzatma kuralı yoksa genel kural geçerlidir: süre bitmeden başvurulur ve mücbir sebep, beklenmeyen hâl ya da ekonomik gereklilik belgelenir.",
+      "Ticari olmayan eşya süresini aşıp eskimiş dönse bile kullanılmış eşya diye ayrıca izin istenmez."
+     ]
+    }
+   ],
+   "temel": [
+    "Kiraya verilen, fuara giden veya yurt dışı şantiyede kullanılan eşya geçici olarak çıkar.",
+    "Süre yine üç yıldır; uzatma yolu eşyaya göre değişir.",
+    "Gümrük, eşyanın dönünce tanınması için markasını ve seri numarasını yazar."
+   ],
+   "sinav": [
+    "Kiralamada gümrüğün onayladığı beyanname izin hükmündedir (m.9, 10).",
+    "Kiralamada ek süre, bitmeden başvurulursa sözleşme süresi kadardır (m.9, 10).",
+    "Müteahhitlik eşyasında ek süreyi ticaret bakanlığı verir; tebliğ eski adıyla Ekonomi Bakanlığını yazar (m.8).",
+    "Fuar eşyasında kesin satış faturası aranmaz, proforma fatura veya sevk irsaliyesi yeter (m.11).",
+    "INF-2 ile yapılan işlemde hariçte işleme izin belgesi aranır (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "Kiraya verenin malı değilse mal sahibinin noterde düzenlenmiş muvafakatnamesi istenir."
+    },
+    {
+     "m": "16",
+     "p": "Ticari olmayan eşya süreyi aşarak eski veya kusurlu dönse bile ayrıca izin aranmadan serbest dolaşıma girer."
+    },
+    {
+     "m": "17",
+     "p": "Genel kural: süre bitmeden başvurulur. Mücbir sebep, beklenmeyen hâl veya belgelenen ekonomik gereklilik ek süre sağlar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Ek süreyi kim verir?",
+     "basliklar": [
+      "Eşya",
+      "Ek süre"
+     ],
+     "satirlar": [
+      [
+       "Ticari ve finansal kiralama",
+       "Gümrük müdürlüğü, sözleşme süresi kadar"
+      ],
+      [
+       "Yurt dışı müteahhitlik",
+       "Bakanlık; yazısı gümrükte ek süre belgesi sayılır"
+      ],
+      [
+       "Öbür geçici ihracat",
+       "Gümrük müdürlüğü, yeteri kadar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "4",
+     "alinti": "ticari kiralama sözleşmesinde belirlenen süre kadar uzatılabilir",
+     "anlam": "Kiralamada ölçü sözleşmedir."
+    },
+    {
+     "m": "11",
+     "f": "2",
+     "alinti": "kesin satış faturası aranmayarak proforma fatura veya sevk irsaliyesinin",
+     "anlam": "Fuarda fatura kolaylığı."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "hariçte işleme izin belgesi mutlaka aranır",
+     "anlam": "INF-2 koşulu."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "bu sürenin bitiminden önce başvurulmak kaydıyla",
+     "anlam": "Süre bitmeden başvuru."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gecicihrac-ticari-k1",
+     "deste": "kavram",
+     "on": "Fuar eşyasında hangi belge yeter?",
+     "arka": "Proforma fatura veya sevk irsaliyesi",
+     "m": "11"
+    },
+    {
+     "id": "gecicihrac-ticari-k2",
+     "deste": "kavram",
+     "on": "INF-2’de mutlaka ne aranır?",
+     "arka": "Hariçte işleme izin belgesi",
+     "m": "13"
+    },
+    {
+     "id": "gecicihrac-ticari-k3",
+     "deste": "sure",
+     "on": "Kiralamada ek süre ne kadar?",
+     "arka": "Sözleşmedeki süre kadar",
+     "m": "9"
+    },
+    {
+     "id": "gecicihrac-ticari-k4",
+     "deste": "sure",
+     "on": "Genel süre?",
+     "arka": "3 yıl",
+     "m": "17"
+    },
+    {
+     "id": "gecicihrac-ticari-k5",
+     "deste": "kavram",
+     "on": "Mal başkasınınsa ne istenir?",
+     "arka": "Noterden muvafakatname",
+     "m": "9"
+    },
+    {
+     "id": "gecicihrac-ticari-k6",
+     "deste": "kavram",
+     "on": "Ayırt edici özellikler nereye yazılır?",
+     "arka": "Beyannameye",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kiraya verilen makinenin yolculuğu",
+    "adimlar": [
+     {
+      "ad": "Sözleşme",
+      "sure": "Türkçe tercümeli",
+      "ayrinti": "Aslı veya noter tasdikli örneği verilir (m.9)."
+     },
+     {
+      "ad": "Beyanname",
+      "sure": "İzin yerine geçer",
+      "ayrinti": "Gümrük müdürlüğü onaylar (m.9)."
+     },
+     {
+      "ad": "Kullanım",
+      "sure": "En çok 3 yıl",
+      "ayrinti": "Kanundaki genel süredir (m.9)."
+     },
+     {
+      "ad": "Ek süre",
+      "sure": "Bitmeden başvur",
+      "ayrinti": "Sözleşmedeki süre kadar uzatılabilir (m.9)."
+     },
+     {
+      "ad": "Dönüş",
+      "sure": "Aynı eşya",
+      "ayrinti": "Marka ve seri numarasıyla karşılaştırılır (m.12)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Fuara giderken satış yok, satış faturası da yok."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kira ne kadar, ek süre o kadar."
+    }
+   ],
+   "tuzak": [
+    "Kiralamada süre bittikten sonra başvurulursa bu tebliğdeki uzatma koşulu sağlanmaz.",
+    "Fuar eşyasına faturasız çıkış denmez; proforma fatura veya sevk irsaliyesi eklenir."
+   ]
+  }
+ ]
+}

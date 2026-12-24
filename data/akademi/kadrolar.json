@@ -241,13 +241,15 @@
        "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
       },
       {
-       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)"
+       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
+       "ders": "onaylanmis"
       },
       {
        "ad": "Gümrük Genel Tebliği (Serbest Dolaşıma Giriş)(Seri No: 15 )/ Boru Hatları veya Elektrik Telleri ile Taşınan Eşya"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
+       "ders": "gecicihrac"
       },
       {
        "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
@@ -256,10 +258,12 @@
        "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
+       "ders": "varisoncesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
+       "ders": "nihai"
       },
       {
        "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
@@ -274,13 +278,15 @@
        "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)"
+       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
+       "ders": "kontrolalti"
       },
       {
        "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
       },
       {
-       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği"
+       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+       "ders": "ygm"
       },
       {
        "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)"
@@ -395,10 +401,12 @@
        "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
       },
       {
-       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)"
+       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
+       "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
+       "ders": "gecicihrac"
       },
       {
        "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
@@ -407,10 +415,12 @@
        "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
+       "ders": "varisoncesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
+       "ders": "nihai"
       },
       {
        "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
@@ -425,13 +435,15 @@
        "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)"
+       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
+       "ders": "kontrolalti"
       },
       {
        "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
       },
       {
-       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği"
+       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+       "ders": "ygm"
       },
       {
        "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)"
@@ -679,10 +691,12 @@
        "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
       },
       {
-       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)"
+       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
+       "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
+       "ders": "gecicihrac"
       },
       {
        "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
@@ -691,10 +705,12 @@
        "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
+       "ders": "varisoncesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
+       "ders": "nihai"
       },
       {
        "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
@@ -709,13 +725,15 @@
        "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no:3)"
+       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no:3)",
+       "ders": "kontrolalti"
       },
       {
        "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
       },
       {
-       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği"
+       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+       "ders": "ygm"
       },
       {
        "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)"
@@ -917,10 +935,12 @@
        "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
       },
       {
-       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)"
+       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
+       "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
+       "ders": "gecicihrac"
       },
       {
        "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
@@ -929,13 +949,15 @@
        "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
+       "ders": "varisoncesi"
       },
       {
        "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No:1)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
+       "ders": "nihai"
       },
       {
        "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
@@ -944,7 +966,8 @@
        "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)"
+       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
+       "ders": "kontrolalti"
       },
       {
        "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
@@ -1185,10 +1208,12 @@
        "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
       },
       {
-       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)"
+       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
+       "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
+       "ders": "gecicihrac"
       },
       {
        "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
@@ -1197,13 +1222,15 @@
        "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
+       "ders": "varisoncesi"
       },
       {
        "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No:1)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
+       "ders": "nihai"
       },
       {
        "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
@@ -1212,7 +1239,8 @@
        "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)"
+       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
+       "ders": "kontrolalti"
       },
       {
        "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
@@ -3456,10 +3484,31 @@
        "ders": "konteyner"
       },
       {
-       "ad": "Gümrük genel tebliğleri (transit, geçici ithalat, hariçte işleme, posta ve hızlı kargo)"
+       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+       "ders": "ygm"
       },
       {
-       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği"
+       "ad": "Onaylanmış Kişi Statüsü Tebliği",
+       "ders": "onaylanmis"
+      },
+      {
+       "ad": "Varış Öncesi Gümrük İşlemleri Tebliği",
+       "ders": "varisoncesi"
+      },
+      {
+       "ad": "Nihai Kullanım Tebliği",
+       "ders": "nihai"
+      },
+      {
+       "ad": "Hariçte İşleme ve Geçici İhracat Tebliği",
+       "ders": "gecicihrac"
+      },
+      {
+       "ad": "Gümrük Kontrolü Altında İşleme Tebliği",
+       "ders": "kontrolalti"
+      },
+      {
+       "ad": "Öbür gümrük genel tebliğleri (transit, geçici ithalat, posta ve hızlı kargo)"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanunu",
@@ -3575,10 +3624,31 @@
        "ders": "konteyner"
       },
       {
-       "ad": "Gümrük genel tebliğleri (transit, geçici ithalat, hariçte işleme, posta ve hızlı kargo)"
+       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+       "ders": "ygm"
       },
       {
-       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği"
+       "ad": "Onaylanmış Kişi Statüsü Tebliği",
+       "ders": "onaylanmis"
+      },
+      {
+       "ad": "Varış Öncesi Gümrük İşlemleri Tebliği",
+       "ders": "varisoncesi"
+      },
+      {
+       "ad": "Nihai Kullanım Tebliği",
+       "ders": "nihai"
+      },
+      {
+       "ad": "Hariçte İşleme ve Geçici İhracat Tebliği",
+       "ders": "gecicihrac"
+      },
+      {
+       "ad": "Gümrük Kontrolü Altında İşleme Tebliği",
+       "ders": "kontrolalti"
+      },
+      {
+       "ad": "Öbür gümrük genel tebliğleri (transit, geçici ithalat, posta ve hızlı kargo)"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanunu",
