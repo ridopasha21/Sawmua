@@ -67,6 +67,13 @@ DERS = [
     (r'6183 sayılı amme alaca', '6183'),
     (r'5607 sayılı kaçak[çc]ılıkla mücadele kanununa göre ikramiye', 'ikramiye'),
     (r'3218 sayılı serbest bölgeler kanunu(?!n)', '3218'),
+    (r'taşınır mal yönetmeliği$', 'tasinir'),
+    (r'ön ödeme usul ve esasları hakkında yönetmelik', 'onodeme'),
+    (r'4734 sayılı kamu ihale kanunu(?!n)', '4734'),
+    (r'4735 sayılı kamu ihale sözleşmeleri kanunu(?!n)', '4735'),
+    (r'474 sayılı gümrük giriş tarife cetveli', '474'),
+    (r'2976 sayılı dış ticaretin düzenlenmesi', '2976'),
+    (r'gümrük uzlaşma yönetmeliği$', 'uzlasma'),
 ]
 
 

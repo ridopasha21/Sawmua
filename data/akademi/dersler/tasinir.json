@@ -1,0 +1,445 @@
+{
+ "id": "tasinir",
+ "ad": "Taşınır Mal Yönetmeliği",
+ "kisa": "Taşınır",
+ "belge": "21.5.9014",
+ "aciklama": "Kayıt ve kontrol yetkilisi, belgeler, sayım, hurda ve yönetim hesabı.",
+ "konular": [
+  {
+   "id": "gorevliler",
+   "ad": "Taşınırda görevliler, belgeler ve kayıt",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "10",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "36"
+   ],
+   "amac": "Bir kamu malının kime teslim edildiğini, kimin kaydettiğini ve hangi belgenin düzenlendiğini bilmek.",
+   "temel": [
+    "Taşınır, yerinden oynatılabilen maldır: masa, bilgisayar, kâğıt, araç gibi.",
+    "Kurum bir mal alınca onu deftere yazar. Yazan kişiye taşınır kayıt yetkilisi denir.",
+    "Bir başkası bu yazılanı kontrol eder. İki işi aynı kişi yapamaz; kendi ödevini kendin okuyup not veremezsin."
+   ],
+   "sinav": [
+    "Yönetmelik 2024’te yenilendi: 2006/11545 sayılı eski Yönetmelik kalktı, Taşınır İşlem Fişi yerine Varlık İşlem Fişi geldi (m.41).",
+    "Kapsam: genel yönetim kapsamındaki kamu idareleri (m.2).",
+    "Kayıt yetkilisini de kontrol yetkilisini de harcama yetkilisi görevlendirir; ikisi aynı kişide birleşemez (m.6).",
+    "Varlık İşlem Fişi en az üç nüsha düzenlenir, numarası her mali yıl 1’den başlar (m.10).",
+    "Taşınır Geçici Alındısı: muayene ve kabul hemen yapılamazsa, iki nüsha (m.10).",
+    "Değer tespit komisyonu en az üç kişidir; kayıt yetkilisi ve işin uzmanı da katılır (m.13).",
+    "Sicil numarası üç grup rakamdır: taşınır kodu, giriş yılının son iki rakamı, giriş sırası (m.36)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Teslim aldığı malı iade etmeyen personelin kurumla ilişiği kesilmez. Olağan yıpranmadan sorumluluk aranmaz."
+    },
+    {
+     "m": "6",
+     "p": "Kayıt yetkilisi için unvan şartı yoktur, bilgi ve nitelik aranır. Kontrol yetkilisi ise harcama yetkilisinin yardımcılarından veya bir alt kademe yöneticilerden seçilir. Belgelerin doğruluğundan ikisi birlikte sorumludur."
+    },
+    {
+     "m": "13",
+     "p": "Değer edinme şekline göre değişir: satın almada maliyet bedeli, bedelsiz devirde kayıtlı değer, müsaderede komisyonun belirlediği değer."
+    },
+    {
+     "m": "14",
+     "p": "Sıradan bakım ve onarım gideri malın değerine eklenmez; değer artıran harcama eklenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kayıt yetkilisi ve kontrol yetkilisi",
+     "basliklar": [
+      "Ölçüt",
+      "Kayıt yetkilisi",
+      "Kontrol yetkilisi"
+     ],
+     "satirlar": [
+      [
+       "Görevlendiren",
+       "Harcama yetkilisi",
+       "Harcama yetkilisi"
+      ],
+      [
+       "Kimlerden",
+       "Unvana bakılmaksızın, nitelikli personel",
+       "Yardımcılar veya bir alt kademe yönetici"
+      ],
+      [
+       "Ana işi",
+       "Teslim alma, kayıt, ambar",
+       "Kayıt ve hesabın uygunluğunu kontrol"
+      ]
+     ]
+    },
+    {
+     "ad": "Hangi belge?",
+     "basliklar": [
+      "Durum",
+      "Belge"
+     ],
+     "satirlar": [
+      [
+       "Giriş ve çıkış",
+       "Varlık İşlem Fişi"
+      ],
+      [
+       "Personele bilgisayar verme",
+       "Taşınır Teslim Belgesi"
+      ],
+      [
+       "Ambardan isteme",
+       "Taşınır İstek Belgesi"
+      ],
+      [
+       "Ortak alandaki eşya",
+       "Dayanıklı Taşınırlar Listesi"
+      ],
+      [
+       "Muayenesi yapılamayan mal",
+       "Taşınır Geçici Alındısı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "3",
+     "alinti": "aynı kişide birleşemez",
+     "anlam": "Kayıt ve kontrol ayrılığı."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "en az üç nüsha olarak düzenlenir",
+     "anlam": "Varlık İşlem Fişi."
+    },
+    {
+     "m": "5",
+     "f": "4",
+     "alinti": "kullanıcıları tarafından başkasına devredilemez",
+     "anlam": "Zimmetli mal elden ele geçmez."
+    },
+    {
+     "m": "5",
+     "f": "8",
+     "alinti": "olağan kullanımından kaynaklanan yıpranma",
+     "anlam": "Sorumluluğun sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tasinir-gorevliler-k1",
+     "deste": "sayi",
+     "on": "Varlık İşlem Fişi en az kaç nüsha?",
+     "arka": "3",
+     "m": "10"
+    },
+    {
+     "id": "tasinir-gorevliler-k2",
+     "deste": "sayi",
+     "on": "Taşınır Geçici Alındısı kaç nüsha?",
+     "arka": "2",
+     "m": "10"
+    },
+    {
+     "id": "tasinir-gorevliler-k3",
+     "deste": "sayi",
+     "on": "Değer tespit komisyonu en az kaç kişi?",
+     "arka": "3",
+     "m": "13"
+    },
+    {
+     "id": "tasinir-gorevliler-k4",
+     "deste": "makam",
+     "on": "Kayıt ve kontrol yetkilisini kim görevlendirir?",
+     "arka": "Harcama yetkilisi",
+     "m": "6"
+    },
+    {
+     "id": "tasinir-gorevliler-k5",
+     "deste": "kavram",
+     "on": "Personele verilen bilgisayar için hangi belge?",
+     "arka": "Taşınır Teslim Belgesi",
+     "m": "10"
+    },
+    {
+     "id": "tasinir-gorevliler-k6",
+     "deste": "kavram",
+     "on": "Ortak alandaki eşya için hangi belge?",
+     "arka": "Dayanıklı Taşınırlar Listesi",
+     "m": "10"
+    },
+    {
+     "id": "tasinir-gorevliler-k7",
+     "deste": "kavram",
+     "on": "Bedelsiz devirde hangi değer esas alınır?",
+     "arka": "Kayıtlı değer",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Kim ne yapar?",
+    "gruplar": [
+     {
+      "ad": "Harcama yetkilisi",
+      "ogeler": [
+       {
+        "ad": "Görevlendirir",
+        "ayrinti": "Kayıt ve kontrol yetkilisini seçer (m.6)."
+       },
+       {
+        "ad": "Sorumludur",
+        "ayrinti": "Taşınırın etkili ve hukuka uygun kullanımından (m.5)."
+       }
+      ]
+     },
+     {
+      "ad": "Kayıt yetkilisi",
+      "ogeler": [
+       {
+        "ad": "Teslim alır",
+        "ayrinti": "Sayar, tartar, ölçer, kaydeder (m.6)."
+       },
+       {
+        "ad": "Korur",
+        "ayrinti": "Ambardaki malı muhafaza eder (m.6)."
+       }
+      ]
+     },
+     {
+      "ad": "Kontrol yetkilisi",
+      "ogeler": [
+       {
+        "ad": "Denetler",
+        "ayrinti": "Hesabın mevzuata ve mali tablolara uygunluğuna bakar (m.6)."
+       },
+       {
+        "ad": "İmzalar",
+        "ayrinti": "Yönetim hesabı cetvelini imzalayıp sunar (m.6)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Teslim Belgesi kişiye, Liste odaya: kapının arkasında asılı kâğıt listedir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Üç fiş, iki alındı, üç komisyon: 3-2-3."
+    }
+   ],
+   "tuzak": [
+    "Taşınır İşlem Fişi artık Varlık İşlem Fişidir.",
+    "Kayıt yetkilisi olmak için belli bir unvan aranmaz.",
+    "Ortak alandaki eşya için Teslim Belgesi düzenlenmez."
+   ]
+  },
+  {
+   "id": "hareket",
+   "ad": "Çıkış, sayım, devir ve yönetim hesabı",
+   "dk": 30,
+   "maddeler": [
+    "18",
+    "21",
+    "22",
+    "23",
+    "24",
+    "27",
+    "28",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "39"
+   ],
+   "amac": "Malın kayıttan nasıl düşeceğini, sayımın ve ambar devrinin nasıl yapılacağını bilmek.",
+   "temel": [
+    "Kurumun malı kaybolur, kırılır ya da eskirse defterden düşülür. Ama önce tutanak tutulur.",
+    "Yılın sonunda herkesin malı sayılır; defterde yazan ile raftaki aynı mı diye bakılır.",
+    "Ambarın anahtarını devretmeden görevden ayrılamazsın."
+   ],
+   "sinav": [
+    "Tüketim malzemesi çıkışında ilk giren ilk çıkar esası uygulanır (m.22).",
+    "Kayıp, kırılma, fire: Kayıttan Düşme Teklif ve Onay Tutanağı ve Varlık İşlem Fişi (m.27).",
+    "Hurda komisyonu en az üç kişidir, biri işin uzmanıdır; çıkış harcama yetkilisinin onayıyla olur (m.28).",
+    "Satın alma dışındaki girişlerin ve çıkışların fişi en geç on gün içinde muhasebeye gider (m.30).",
+    "Sayım yıl sonunda ve gerekli görülen zamanlarda; kurul en az üç kişi (m.32).",
+    "On günü aşmayan geçici ayrılmada, yerine yetkili yoksa ambar kapalı tutulabilir (m.33)."
+   ],
+   "analiz": [
+    {
+     "m": "21",
+     "p": "Müsadere edilen veya mülkiyeti kamuya geçirilip idareye verilen eşya da Varlık İşlem Fişiyle kaydedilir; girişi, kullanan idare yapar."
+    },
+    {
+     "m": "24",
+     "p": "Aynı harcama biriminin ambarları arasındaki devirde de fiş düzenlenir ama muhasebeye gönderilmez."
+    },
+    {
+     "m": "28",
+     "p": "Ekonomik değeri olmayan veya imhası şart olan taşınır, harcama yetkilisinin onayıyla imha edilir ve ayrıca imha tutanağı düzenlenir."
+    },
+    {
+     "m": "39",
+     "p": "Kayıt hatası silinerek değil, hatalı kaydın çıkışı ve doğrusunun girişiyle düzeltilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kayıttan düşme ve hurda",
+     "basliklar": [
+      "Ölçüt",
+      "Yok olma, kırılma",
+      "Hurdaya ayırma"
+     ],
+     "satirlar": [
+      [
+       "Belge",
+       "Tutanak ve fiş",
+       "Komisyon değerlendirmesi, tutanak ve fiş"
+      ],
+      [
+       "Karar",
+       "Harcama yetkilisi değerlendirir",
+       "Komisyon karar verir, harcama yetkilisi onaylar"
+      ],
+      [
+       "Madde",
+       "27",
+       "28"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "22",
+     "f": "4",
+     "alinti": "ilk giren-ilk çıkar",
+     "anlam": "Tüketim malzemesinin sırası."
+    },
+    {
+     "m": "30",
+     "f": "1",
+     "alinti": "en geç on gün içinde",
+     "anlam": "Fişin muhasebeye gönderilmesi."
+    },
+    {
+     "m": "32",
+     "f": "1",
+     "alinti": "yıl sonlarında ve harcama yetkilisinin gerekli gördüğü durum ve zamanlarda",
+     "anlam": "Sayım zamanı."
+    },
+    {
+     "m": "33",
+     "f": "1",
+     "alinti": "devretmeden görevlerinden ayrılamazlar",
+     "anlam": "Ambar devri."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tasinir-hareket-k1",
+     "deste": "sure",
+     "on": "Diğer girişlerin fişi kaç günde muhasebeye gider?",
+     "arka": "En geç 10 gün",
+     "m": "30"
+    },
+    {
+     "id": "tasinir-hareket-k2",
+     "deste": "sayi",
+     "on": "Sayım kurulu en az kaç kişi?",
+     "arka": "3",
+     "m": "32"
+    },
+    {
+     "id": "tasinir-hareket-k3",
+     "deste": "sayi",
+     "on": "Hurda komisyonu en az kaç kişi?",
+     "arka": "3 (biri uzman)",
+     "m": "28"
+    },
+    {
+     "id": "tasinir-hareket-k4",
+     "deste": "sure",
+     "on": "Ambar hangi süreyi aşmayan ayrılmada kapalı tutulabilir?",
+     "arka": "10 gün",
+     "m": "33"
+    },
+    {
+     "id": "tasinir-hareket-k5",
+     "deste": "kavram",
+     "on": "Tüketim malzemesi çıkış esası?",
+     "arka": "İlk giren ilk çıkar",
+     "m": "22"
+    },
+    {
+     "id": "tasinir-hareket-k6",
+     "deste": "kavram",
+     "on": "Kayıt hatası nasıl düzeltilir?",
+     "arka": "Hatalı kaydın çıkışı, doğrunun girişi",
+     "m": "39"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir mal hurdaya nasıl ayrılır?",
+    "adimlar": [
+     {
+      "ad": "Bildirim",
+      "sure": "",
+      "ayrinti": "İlgili, malın hizmet dışı kalması gerektiğini bildirir (m.28)."
+     },
+     {
+      "ad": "Komisyon",
+      "sure": "En az 3 kişi",
+      "ayrinti": "Biri işin uzmanıdır (m.28)."
+     },
+     {
+      "ad": "Tutanak",
+      "sure": "",
+      "ayrinti": "Kayıttan Düşme Teklif ve Onay Tutanağı düzenlenir (m.28)."
+     },
+     {
+      "ad": "Onay",
+      "sure": "",
+      "ayrinti": "Harcama yetkilisi onaylar, mal kayıttan çıkar (m.28)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Buzdolabındaki süt gibi: önce giren önce içilir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Komisyonların hepsi en az 3, sürelerin ikisi de 10."
+    }
+   ],
+   "tuzak": [
+    "Sayım yalnız yıl sonunda yapılmaz.",
+    "Hurdaya ayırmada son söz harcama yetkilisinin onayıdır.",
+    "Aynı birimin ambarları arası devirde fiş düzenlenir ama muhasebeye gitmez."
+   ]
+  }
+ ]
+}

@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye göreve özel yedi ders
+
+- Taşınır Mal Yönetmeliği, Ön Ödeme Yönetmeliği, 4734 (kamu ihale), 4735 (ihale sözleşmeleri), 474 (tarife cetveli), 2976 (ek mali yükümlülük) ve Gümrük Uzlaşma Yönetmeliği. 12 konu, 87 soru, 78 hafıza kartı. Toplam 30 ders, 553 soru.
+- Taşınır Mal (2024) ve Ön Ödeme (2025) yönetmelikleri yenilendiği için dersler yürürlükteki metinlere dayanır; 2006/11545 ve 2005/9913 sayılı eskileri kullanılmadı.
+- Her yıl değişen parasal sınırlar (doğrudan temin, eşik değer, uzlaşma komisyonu yetkisi) soru yapılmadı.
+
 ## 24.12.2026: Akademi’de ortak konular genişledi, ad “Gümrük Asistanı”
 
 - Dört yeni ders: Resmî Yazışma Yönetmeliği, CİMER Yönetmeliği, 1 sayılı Cumhurbaşkanlığı Kararnamesi’nin Ticaret Bakanlığı bölümü ve Taşra Teşkilatı Yönetmeliği. 5176 dersine Etik Davranış İlkeleri Yönetmeliği konusu eklendi. 8 konu, 50 soru, 51 hafıza kartı.

@@ -34,6 +34,10 @@ BELGELER = {
     '7.5.8044': ('Kamu Görevlileri Etik Davranış İlkeleri Yönetmeliği', 38),
     '21.5.2646': ('Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik', 34),
     '21.5.5690': ('Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği', 13),
+    '21.5.9014': ('Taşınır Mal Yönetmeliği', 41),
+    '21.5.9600': ('Ön Ödeme Usul ve Esasları Hakkında Yönetmelik', 21),
+    '1.5.4734': ('Kamu İhale Kanunu', 60),
+    '1.5.4735': ('Kamu İhale Sözleşmeleri Kanunu', 35),
     '19.5.1': ('1 sayılı Cumhurbaşkanlığı Kararnamesi, Onaltıncı Bölüm', 25),
 }
 # Yalnız sınav ilanında anılan bölümü alınan uzun metinler: ilk ve son madde.
