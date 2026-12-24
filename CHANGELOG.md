@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Ara sıra düşen iki tarayıcı testi sağlamlaştırıldı
+
+- 23 Aralık'ta `main`'deki iki çalışmada (#182 ve #186) tarayıcı testleri düştü; aynı kod PR'da geçmişti. Site hatası değil, testlerdeki zamanlama yarışıydı.
+- Tanıtım testi, `oyunlar/gorsel.svg`'deki çizim yüklenmeden genişliğini bir kez ölçüyordu; artık çizim yüklenene kadar bekleyerek ölçer.
+- Vergi Masası → KEMT testi, KEMT sayfası kalemi göstermeden Yazdır'a basabiliyordu; artık kalemin belgeye gelmesini bekler.
+- Uygulama, vergi verisi ve `kemt/` dosyaları değişmedi.
+
 ## 24.12.2026: Akademi’ye 106 yeni soru
 
 - Soru bankası 96’dan 202’ye çıktı: 657 (62), Gümrük Kanunu (49), Gümrük Yönetmeliği (46), 5607 (45). Her sorunun dayanak cümlesi güncel madde metninde aranıp bulundu.
