@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 23.12.2026: Türü değişen mevzuat iki kez görünmez
+
+- Resmî site bir belgeyi başka türe taşıyınca (ör. yönetmelikten tebliğe) günlük güncelleme bunu artık aynı belge sayar. Eskiden eski kayıt “Güncel listeden çıkmış” diye ikinci kez kalıyordu.
+
 ## 23.12.2026: Mevzuat güncellemesi (akşam)
 
 - Metni değişti: Çevre Kanunu. 01.01.2027’den itibaren uygulanacak idari para cezaları işlendi (2027/1 sayılı Tebliğ, RG 23.12.2026/33469).
