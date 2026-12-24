@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’de transit, işleme ve geçici ithalat soruları
+
+- Gümrük Yönetmeliği dersine “İşleme, geçici ithalat ve ihracat” konusu eklendi: dahilde ve hariçte işleme, gümrük kontrolü altında işleme, geçici ithalat süreleri, ATA karnesi ve fiilî ihracat. Konunun 17 sorusu ve 8 hatırlatma kartı var.
+- Transit konusuna 13 özgün soru eklendi: transit beyanı, denizyolu ve boru hattı, kayıp eşya, beyana aykırılık.
+- Akademi’de toplam 1036 soru var.
+
 ## 24.12.2026: Akademi’ye 33 yeni soru ve bir yeni konu
 
 - Gümrük Yönetmeliği dersine “Taşıt kontrolü, yolcu ve basit beyan” konusu eklendi: gemi, tren ve uçağın kontrol yeri, transit gemiler, kurye kapları, onaylanmış kişi belgesinin iptali, basitleştirilmiş usul, sözlü beyan ve yeşil hat. Konunun 21 sorusu ve 8 hatırlatma kartı var.
