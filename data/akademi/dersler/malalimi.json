@@ -1,0 +1,588 @@
+{
+ "id": "malalimi",
+ "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği",
+ "kisa": "Mal Alımı İhaleleri",
+ "belge": "7.5.12917",
+ "aciklama": "Mal alımında yaklaşık maliyet, komisyon, ortak girişim, teminat, değerlendirme, karar ve sözleşme süreleri.",
+ "konular": [
+  {
+   "id": "hazirlik",
+   "ad": "İhaleye hazırlık, komisyon ve ilan",
+   "dk": 25,
+   "maddeler": [
+    "7",
+    "9",
+    "16",
+    "17",
+    "19",
+    "21",
+    "30",
+    "31",
+    "37"
+   ],
+   "amac": "Mal alımı ihalesinde yaklaşık maliyetten ilana kadar yapılacakları ve katılımcı türlerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Yaklaşık maliyet",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "İdare ihaleye çıkmadan önce malın KDV hariç tahmini bedelini dayanaklarıyla hesaplar. Yükleniciye verilecek malzeme bu hesaba girmez.",
+      "Tutar, teklif fiyatlarıyla birlikte açıklanır; pazarlıkta son yazılı tekliflerle birlikte."
+     ],
+     "dikkat": "Önceden sorulsa bile söylenmez, ilanda da yer almaz."
+    },
+    {
+     "b": "Kayıt, onay ve ilan",
+     "m": [
+      "9",
+      "16",
+      "19"
+     ],
+     "p": [
+      "Doküman hazırlanmadan önce EKAP’tan ihale kayıt numarası alınır. Sonra dosya ihale yetkilisinin onayına sunulur.",
+      "Doküman bitmeden ilan yapılamaz. İlan süresi hesaplanırken ilan günü sayılır, ihale günü sayılmaz."
+     ],
+     "ornek": "İlan 1 Mart’ta yayımlandı, ihale 8 Mart’ta. İlan süresi 1–7 Mart, yani yedi gündür."
+    },
+    {
+     "b": "İhale komisyonu",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Komisyon ilan ya da davet tarihini izleyen en geç üç gün içinde kurulur. En az beş ve tek sayıda kişiden oluşur; en az ikisi işin uzmanı, biri mali işlerden sorumlu personeldir.",
+      "Eksiksiz toplanır, çoğunlukla karar verir. Karşı oy kullanan gerekçesini yazar."
+     ],
+     "dikkat": "Çekimser oy kullanılamaz."
+    },
+    {
+     "b": "Birlikte katılma",
+     "m": [
+      "30",
+      "31"
+     ],
+     "p": [
+      "İş ortakları işin bütününü birlikte yapar ve birlikte sorumludur. En çok hissesi olan pilot ortaktır.",
+      "Konsorsiyumda her ortak uzman olduğu kısmı yapar. İdare izin vermediyse konsorsiyum ihaleye giremez."
+     ],
+     "ornek": "Üç firma aynı bilgisayarları birlikte teslim edecekse iş ortaklığı; biri cihazı, öteki yazılımı üstlenecekse konsorsiyum uygundur."
+    },
+    {
+     "b": "İş deneyimi ve süre indirimi",
+     "m": [
+      "21",
+      "37"
+     ],
+     "p": [
+      "Açık ihalede idare, teklif bedelinin yüzde onu ile kırkı arasında bir deneyim oranı belirler. Belge son beş yılda kesin kabulü yapılmış, tek sözleşmeye dayanan bir işten gelmelidir.",
+      "Ön ilan yapıldıysa kırk günlük süre yirmi dört güne kadar indirilebilir."
+     ],
+     "dikkat": "Birden çok sözleşmenin tutarları toplanarak deneyim gösterilemez."
+    }
+   ],
+   "temel": [
+    "Önce yaklaşık maliyet hesaplanır, sonra ihale kaydı ve onay alınır.",
+    "İhaleyi en az beş kişilik komisyon yürütür.",
+    "Birden çok firma iş ortaklığı ya da konsorsiyum olarak birlikte katılabilir."
+   ],
+   "sinav": [
+    "Yaklaşık maliyet KDV hariç hesaplanır ve tekliflerle birlikte açıklanana kadar gizlidir (m.7).",
+    "İhale kaydı ihale dokümanı hazırlanmadan önce EKAP’ta yapılır (m.9).",
+    "Komisyon ilan ya da davetten sonra en geç üç gün içinde kurulur (m.17).",
+    "Komisyon tek sayıda ve en az beş kişidir; çekimser oy yoktur (m.17).",
+    "Doküman hazır olmadan ilan yapılamaz (m.19).",
+    "İlan günü sayılır, ihale günü sayılmaz (m.19).",
+    "İş ortaklığı her ihaleye, konsorsiyum yalnız izin verilirse girer (m.30, 31).",
+    "Açık ihalede iş deneyimi, teklifin yüzde onu ile kırkı arasında istenir (m.37)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Yaklaşık maliyet önceden öğrenilirse teklifler ona göre şekillenir. Gizlilik bu yüzden teklifler açılana kadar sürer."
+    },
+    {
+     "m": "17",
+     "p": "Komisyon eksik toplanamaz. Yedek üyelerin baştan belirlenmesi bu yüzden zorunludur."
+    },
+    {
+     "m": "30",
+     "p": "İş ortaklığında herkes işin bütününden sorumludur. Konsorsiyumda herkes kendi uzmanlık kısmını üstlenir."
+    },
+    {
+     "m": "37",
+     "p": "Pilot ortak, istenen deneyimin en az yüzde yirmisini sağlamalı ve deneyimi öbür ortakların her birinden fazla olmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İş ortaklığı ve konsorsiyum",
+     "basliklar": [
+      "Konu",
+      "İş ortaklığı",
+      "Konsorsiyum"
+     ],
+     "satirlar": [
+      [
+       "İşi yapma biçimi",
+       "Bütününü birlikte",
+       "Uzmanlık kısımlarını ayrı ayrı"
+      ],
+      [
+       "İhaleye katılma",
+       "Her ihaleye",
+       "İdare izin verdiyse"
+      ],
+      [
+       "Öndeki ortak",
+       "Pilot ortak",
+       "Koordinatör ortak"
+      ]
+     ]
+    },
+    {
+     "ad": "İlan süresinin kısalması",
+     "basliklar": [
+      "Neden",
+      "Kısalma"
+     ],
+     "satirlar": [
+      [
+       "İlanın elektronik hazırlanıp gönderilmesi",
+       "7 gün"
+      ],
+      [
+       "Dokümana EKAP’tan doğrudan erişim",
+       "5 gün"
+      ],
+      [
+       "Usulüne uygun ön ilan",
+       "Kırk günlük süre en az 24 güne iner"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "17",
+     "f": "2",
+     "alinti": "tek sayıda olmak üzere başkan dahil en az beş kişiden oluşur",
+     "anlam": "Komisyon."
+    },
+    {
+     "m": "7",
+     "f": "5",
+     "alinti": "Bu aşamadan önce yaklaşık maliyet açıklanamaz ve ilan edilemez",
+     "anlam": "Gizlilik."
+    },
+    {
+     "m": "17",
+     "f": "5",
+     "alinti": "Komisyon üyeleri, kararlarda çekimser kalamaz",
+     "anlam": "Oy."
+    },
+    {
+     "m": "30",
+     "f": "4",
+     "alinti": "en çok hisseye sahip ortak, pilot ortak olarak gösterilmek zorundadır",
+     "anlam": "Pilot ortak."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "malalimi-hazirlik-k1",
+     "deste": "sayi",
+     "on": "Komisyon en az kaç kişidir?",
+     "arka": "Beş; tek sayı olmalı",
+     "m": "17"
+    },
+    {
+     "id": "malalimi-hazirlik-k2",
+     "deste": "sure",
+     "on": "Komisyon ne zaman kurulur?",
+     "arka": "İlan ya da davetten sonra en geç üç gün içinde",
+     "m": "17"
+    },
+    {
+     "id": "malalimi-hazirlik-k3",
+     "deste": "kavram",
+     "on": "Yaklaşık maliyette KDV var mı?",
+     "arka": "Hayır, hariç hesaplanır",
+     "m": "7"
+    },
+    {
+     "id": "malalimi-hazirlik-k4",
+     "deste": "sure",
+     "on": "Ön ilanla süre en az kaça iner?",
+     "arka": "Yirmi dört güne",
+     "m": "21"
+    },
+    {
+     "id": "malalimi-hazirlik-k5",
+     "deste": "oran",
+     "on": "Açık ihalede istenen iş deneyimi?",
+     "arka": "Teklifin yüzde onu ile kırkı arası",
+     "m": "37"
+    },
+    {
+     "id": "malalimi-hazirlik-k6",
+     "deste": "sayi",
+     "on": "Komisyonda kaç uzman bulunur?",
+     "arka": "En az iki",
+     "m": "17"
+    },
+    {
+     "id": "malalimi-hazirlik-k7",
+     "deste": "kavram",
+     "on": "Pilot ortak kimdir?",
+     "arka": "En çok hisseye sahip ortak",
+     "m": "30"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İlana kadar",
+    "adimlar": [
+     {
+      "ad": "Yaklaşık maliyet",
+      "sure": "",
+      "ayrinti": "KDV hariç, dayanaklarıyla (m.7)."
+     },
+     {
+      "ad": "İhale kaydı",
+      "sure": "",
+      "ayrinti": "EKAP’tan numara alınır (m.9)."
+     },
+     {
+      "ad": "Doküman",
+      "sure": "",
+      "ayrinti": "Hazır olmadan ilan yapılamaz (m.19)."
+     },
+     {
+      "ad": "Onay",
+      "sure": "",
+      "ayrinti": "İhale yetkilisi onaylar (m.16)."
+     },
+     {
+      "ad": "İlan",
+      "sure": "",
+      "ayrinti": "Kanundaki sürelere uyulur (m.19)."
+     },
+     {
+      "ad": "Komisyon",
+      "sure": "3 gün",
+      "ayrinti": "İlan tarihini izleyen süre (m.17)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 günde kur, 5 kişi, 2 uzman, 1 maliyeci."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Ortaklık birlikte pişirir, konsorsiyum yemekleri paylaşır."
+    }
+   ],
+   "tuzak": [
+    "Yaklaşık maliyet ilanda yazılmaz.",
+    "Komisyon, idarede yeterli personel yoksa Kanun kapsamındaki başka idareden üye alabilir."
+   ]
+  },
+  {
+   "id": "teklif",
+   "ad": "Teklif, karar ve sözleşme",
+   "dk": 25,
+   "maddeler": [
+    "53",
+    "54",
+    "55",
+    "58",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67"
+   ],
+   "amac": "Teminatları, belge eksikliğini, aşırı düşük teklifi ve karardan sözleşmeye giden süreleri öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Teminatlar",
+     "m": [
+      "53",
+      "54"
+     ],
+     "p": [
+      "Teklif veren, bedelin en az yüzde üçü kadar geçici teminat verir. Kazanan, sözleşmeden önce ihale bedelinin yüzde altısı kadar kesin teminat yatırır.",
+      "Geçici teminat mektubunun süresi, teklif geçerlilik süresinin bitiminden sonra en az otuz gün daha sürmelidir."
+     ],
+     "ornek": "2.000.000 liralık teklifte geçici teminat en az 60.000, ihale bu bedelle kazanılırsa kesin teminat 120.000 liradır.",
+     "dikkat": "İdarenin aldığı teminat haczedilemez."
+    },
+    {
+     "b": "Eksik belge ve eksik bilgi",
+     "m": [
+      "55"
+     ],
+     "p": [
+      "Sunulması istenen belge zarfta yoksa sonradan alınmaz. Belgede teklifin esasını etkilemeyen bir bilgi eksikse yazıyla istenir ve en az iki iş günü verilir.",
+      "Süresinde tamamlamayanın teklifi değerlendirme dışı kalır, geçici teminatı gelir yazılır."
+     ]
+    },
+    {
+     "b": "Aşırı düşük teklif ve yerli malı",
+     "m": [
+      "58",
+      "61",
+      "62"
+     ],
+     "p": [
+      "Aşırı düşük görünen teklif hemen elenmez; önce önemli bileşenleri için yazılı açıklama istenir.",
+      "İdare, yerli malı teklif edenlere yüzde on beşe kadar fiyat avantajı tanıyabilir. Oran ilanda ve şartnamede yazılır."
+     ],
+     "ornek": "Yerli teklif 110, öteki 100 lira, avantaj yüzde 15 olsun. Ötekine 110 × 0,15 = 16,5 eklenir, 116,5 olur; yerli teklif öne geçer."
+    },
+    {
+     "b": "Karar ve onay",
+     "m": [
+      "63",
+      "64"
+     ],
+     "p": [
+      "Komisyonun gerekçeli kararını ihale yetkilisi en geç beş iş günü içinde onaylar ya da gerekçesini yazarak iptal eder.",
+      "Belli istekliler arasındaki ihalede davet edilecek aday beşten ya da teklif veren üçten azsa ihale iptal edilir."
+     ],
+     "dikkat": "Birinci ve ikinci sıradakilerin ikisi de yasaklıysa karar onaylanamaz."
+    },
+    {
+     "b": "Bildirim ve sözleşme",
+     "m": [
+      "65",
+      "66",
+      "67"
+     ],
+     "p": [
+      "Karar onaydan sonra en geç üç gün içinde bütün isteklilere bildirilir. Sözleşme için on gün, 21/b ve 21/c’ye göre yapılan ihalelerde beş gün beklenir.",
+      "Kazanan davet yazısından sonra on gün içinde kesin teminatı verip imzalar. Yabancı istekliye on iki gün daha eklenir."
+     ],
+     "dikkat": "İmzadan önce yasaklılık bir kez daha sorulur."
+    }
+   ],
+   "temel": [
+    "Teklif veren geçici, ihaleyi kazanan kesin teminat yatırır.",
+    "Eksik belge tamamlatılmaz, eksik bilgi tamamlatılabilir.",
+    "Karar onaylanır, bildirilir ve bekleme süresinden sonra sözleşme yapılır."
+   ],
+   "sinav": [
+    "Geçici teminat teklifin en az yüzde üçü, kesin teminat ihale bedelinin yüzde altısıdır (m.54).",
+    "Teminatlar haczedilemez (m.54).",
+    "Bilgi eksikliği için en az iki iş günü verilir (m.55).",
+    "Aşırı düşük teklif açıklama istenmeden reddedilmez (m.58).",
+    "Yerli malına yüzde on beşe kadar fiyat avantajı tanınabilir (m.61).",
+    "İhale yetkilisi kararı en geç beş iş günü içinde onaylar ya da iptal eder (m.64).",
+    "Karar üç gün içinde bütün isteklilere bildirilir (m.65).",
+    "Kural olarak bildirimden sonra on gün geçmeden sözleşme imzalanmaz (m.65)."
+   ],
+   "analiz": [
+    {
+     "m": "55",
+     "p": "Belge hiç yoksa tamamlatılamaz. Belge var ama içinde teklifin esasını değiştirmeyen bir bilgi eksikse süre verilir."
+    },
+    {
+     "m": "61",
+     "p": "Fiyat avantajında yerli malı teklif edenin fiyatı düşürülmez; ötekilerin bedeline tutar eklenerek karşılaştırılır."
+    },
+    {
+     "m": "64",
+     "p": "Onaydan önce hem kazananın hem ikinci sıradakinin yasaklı olup olmadığı sorulur. İkisi de yasaklıysa ihale iptal edilir."
+    },
+    {
+     "m": "67",
+     "p": "Birinci sözleşmeyi imzalamazsa ikinci teklif sahibiyle, ihale yetkilisi fiyatını uygun görürse sözleşme yapılabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Geçici ve kesin teminat",
+     "basliklar": [
+      "Konu",
+      "Geçici",
+      "Kesin"
+     ],
+     "satirlar": [
+      [
+       "Oran",
+       "En az yüzde üç",
+       "Yüzde altı"
+      ],
+      [
+       "Neyin üzerinden?",
+       "Teklif edilen bedel",
+       "İhale bedeli"
+      ],
+      [
+       "Kim verir?",
+       "Bütün istekliler",
+       "Kazanan"
+      ]
+     ]
+    },
+    {
+     "ad": "Karardan sözleşmeye",
+     "basliklar": [
+      "Adım",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Onay ya da iptal",
+       "En geç 5 iş günü"
+      ],
+      [
+       "Bildirim",
+       "Onaydan sonra en geç 3 gün"
+      ],
+      [
+       "Bekleme",
+       "10 gün; 21/b ve 21/c’de 5 gün"
+      ],
+      [
+       "Sözleşmeye davet",
+       "3 gün içinde"
+      ],
+      [
+       "İmza",
+       "Tebliğden sonra 10 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "54",
+     "f": "1",
+     "alinti": "teklif edilen bedelin yüzde üçünden az olmamak üzere",
+     "anlam": "Geçici teminat."
+    },
+    {
+     "m": "54",
+     "f": "2",
+     "alinti": "ihale bedelinin yüzde altısı oranında kesin teminat alınır",
+     "anlam": "Kesin teminat."
+    },
+    {
+     "m": "55",
+     "f": "5",
+     "alinti": "iki iş gününden az olmamak üzere makul bir tamamlama süresi verilir",
+     "anlam": "Bilgi eksikliği."
+    },
+    {
+     "m": "64",
+     "f": "3",
+     "alinti": "karar tarihini izleyen en geç beş iş günü içinde ihale kararını onaylar",
+     "anlam": "Onay."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "malalimi-teklif-k1",
+     "deste": "oran",
+     "on": "Geçici teminat?",
+     "arka": "Teklifin en az yüzde üçü",
+     "m": "54"
+    },
+    {
+     "id": "malalimi-teklif-k2",
+     "deste": "oran",
+     "on": "Kesin teminat?",
+     "arka": "İhale bedelinin yüzde altısı",
+     "m": "54"
+    },
+    {
+     "id": "malalimi-teklif-k3",
+     "deste": "sure",
+     "on": "Bilgi eksikliğinde en az süre?",
+     "arka": "İki iş günü",
+     "m": "55"
+    },
+    {
+     "id": "malalimi-teklif-k4",
+     "deste": "sure",
+     "on": "Karar ne zaman onaylanır?",
+     "arka": "En geç beş iş günü",
+     "m": "64"
+    },
+    {
+     "id": "malalimi-teklif-k5",
+     "deste": "sure",
+     "on": "Kazanan sözleşmeyi kaç günde imzalar?",
+     "arka": "Tebliğden sonra on gün",
+     "m": "66"
+    },
+    {
+     "id": "malalimi-teklif-k6",
+     "deste": "sure",
+     "on": "Yabancı istekliye eklenen süre?",
+     "arka": "On iki gün",
+     "m": "66"
+    },
+    {
+     "id": "malalimi-teklif-k7",
+     "deste": "oran",
+     "on": "Yerli malı fiyat avantajı?",
+     "arka": "Yüzde on beşe kadar",
+     "m": "61"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Karardan imzaya",
+    "adimlar": [
+     {
+      "ad": "Komisyon kararı",
+      "sure": "",
+      "ayrinti": "Gerekçeli karar yetkilinin önüne gelir (m.64)."
+     },
+     {
+      "ad": "Onay",
+      "sure": "5 iş günü",
+      "ayrinti": "Yasaklılık önce sorulur (m.64)."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "3 gün",
+      "ayrinti": "Bütün isteklilere yapılır (m.65)."
+     },
+     {
+      "ad": "Bekleme",
+      "sure": "10 gün",
+      "ayrinti": "Bu süre geçmeden imza yok (m.65)."
+     },
+     {
+      "ad": "Davet ve imza",
+      "sure": "3 + 10 gün",
+      "ayrinti": "Kesin teminatla birlikte (m.66)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 geçici, 6 kesin: iki katı."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 onay, 3 bildir, 10 bekle, 3 davet, 10 imza."
+    }
+   ],
+   "tuzak": [
+    "Yüzde altı teklifin değil, ihale bedelinin yüzdesidir.",
+    "Eksik belge ile eksik bilgi aynı şey değildir."
+   ]
+  }
+ ]
+}

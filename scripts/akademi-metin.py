@@ -75,6 +75,9 @@ BELGELER = {
     '7.5.19783': ('Satış Sonrası Hizmetler Yönetmeliği', 10),
     '7.5.39730': ('Tüketici Hakem Heyetleri Yönetmeliği', 20),
     '9.5.19624': ('Tasfiye Genel Tebliği (Elektronik İhale Seri No: 1)', 8),
+    '7.5.12917': ('Mal Alımı İhaleleri Uygulama Yönetmeliği', 60),
+    '7.5.12918': ('Hizmet Alımı İhaleleri Uygulama Yönetmeliği', 60),
+    '21.5.4269': ('Ürünlerin Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
 # Cumhurbaşkanı kararlarının metni sitede yalnız PDF’tedir (pdftotext gerekir).

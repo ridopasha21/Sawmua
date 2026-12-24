@@ -1641,7 +1641,8 @@
        "ad": "Genel Ürün Güvenliği Yönetmeliği"
       },
       {
-       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik"
+       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik",
+       "ders": "pgd"
       },
       {
        "ad": "Ticarette Teknik Engeller Anlaşması"
@@ -1844,7 +1845,8 @@
        "ad": "Genel Ürün Güvenliği Yönetmeliği"
       },
       {
-       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik"
+       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik",
+       "ders": "pgd"
       },
       {
        "ad": "Ticarette Teknik Engeller Anlaşması"
@@ -2691,10 +2693,12 @@
        "ad": "3996 sayılı Bazı Yatırım ve Hizmetlerin Yap-İşlet-Devret Modeli Çerçevesinde Yaptırılması Hakkında Kanun ve Kanunun Uygulama Usul ve Esaslarına İlişkin Karar"
       },
       {
-       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "hizmetalimi"
       },
       {
-       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "malalimi"
       },
       {
        "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
@@ -2757,10 +2761,12 @@
        "ad": "3996 sayılı Bazı Yatırım ve Hizmetlerin Yap-İşlet-Devret Modeli Çerçevesinde Yaptırılması Hakkında Kanun ve Kanunun Uygulama Usul ve Esaslarına İlişkin Karar"
       },
       {
-       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "hizmetalimi"
       },
       {
-       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "malalimi"
       },
       {
        "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
@@ -3384,10 +3390,12 @@
        "ad": "Kamu Görevlileri Etik Kurulu İlke Kararları (Sosyal Medya Etik İlke Kararları-2021/81)"
       },
       {
-       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "malalimi"
       },
       {
-       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "hizmetalimi"
       },
       {
        "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
