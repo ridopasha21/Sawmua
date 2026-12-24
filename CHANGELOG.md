@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye güvenlik soruşturması, tebligat ve elektronik ticaret dersleri
+
+- Üç yeni ders: 7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu, Tebligat Kanununun Uygulanmasına Dair Yönetmelik, 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun.
+- 6 konu, 33 soru. Akademi’de artık 88 ders, 1711 soru var.
+- İlanda başka yazımla geçen altı konu (el konulan akaryakıt ve eşya yönetmelikleri, CİMER Yönetmeliği, Bağlayıcı Tarife Bilgisi, Bedelsiz İhracat ve Dahilde İşleme tebliğleri) zaten hazır olan derslerine bağlandı.
+
 ## 24.12.2026: Akademi’ye arama, yakalama ve yer değiştirme dersleri
 
 - Üç yeni ders: Adlî ve Önleme Aramaları Yönetmeliği; Yakalama, Gözaltına Alma ve İfade Alma Yönetmeliği; Ticaret Bakanlığı Yer Değiştirme Yönetmeliği.

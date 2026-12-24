@@ -1,0 +1,529 @@
+{
+ "id": "7315",
+ "ad": "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu",
+ "kisa": "Güvenlik Soruşturması Kanunu",
+ "belge": "1.5.7315",
+ "aciklama": "Kime hangi araştırma yapılır, kim değerlendirir ve veriler ne zaman silinir.",
+ "konular": [
+  {
+   "id": "kapsam",
+   "ad": "Kim, neye göre araştırılır?",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "amac": "Arşiv araştırması ile güvenlik soruşturmasını birbirinden ayırmak ve kime hangisinin yapıldığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Kanun neden var?",
+     "m": [
+      "1",
+      "14"
+     ],
+     "p": [
+      "Kamu görevine girecek kişi hakkında bilgi toplamak özel hayata dokunur. Bu yüzden kimin, neyi, ne kadar araştırabileceği kanunla belirlenmiştir.",
+      "Kanun; araştırılacak kişileri, bakılacak kayıtları, araştıran birimleri, komisyonu ve verinin silinme süresini düzenler. Eski 4045 sayılı Kanun’a yapılan atıflar artık bu Kanun’a yapılmış sayılır."
+     ]
+    },
+    {
+     "b": "Arşiv araştırması",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "Kayıtlara bakılarak yapılır. Adli sicil, kişinin aranıp aranmadığı, hakkında tahdit bulunup bulunmadığı, mahkeme kararları ve kamu görevinden çıkarılma kontrol edilir.",
+      "İlk defa veya yeniden kamu görevine atanacak kişi için yapılır. Kadronun ya da sözleşmenin türü sonucu değiştirmez."
+     ],
+     "ornek": "İstifa edip üç yıl sonra memurluğa dönen kişi yeniden atanmaktadır. Hakkında arşiv araştırması yapılır."
+    },
+    {
+     "b": "Güvenlik soruşturması",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Arşivdeki bilgilere üç başlık eklenir: kolluk ve istihbarattaki olgusal veriler, yabancılarla ilişik, terör ve suç örgütleriyle bağ.",
+      "Yalnız kayda bakılmaz, yerinden araştırma da yapılır. Yöntem denetlenebilir olmalı ve konu kişinin görevine yansıyacak nitelikte olmalıdır."
+     ],
+     "dikkat": "Güvenlik soruşturması dedikodu toplamak değildir; olgusal veri aranır."
+    },
+    {
+     "b": "Kimlere ikisi birlikte?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Yetkisiz kişinin öğrenmesi devlete zarar verebilecek bilgilerin bulunduğu gizlilik dereceli birimler ilk gruptur.",
+      "Savunma, jandarma, emniyet, sahil güvenlik ve istihbarat personeli, ceza infaz kurumu personeli, kamu öğretmenleri ve üst kademe yöneticiler de sayılmıştır."
+     ],
+     "ornek": "Bir bakanlığa genel müdür atanacak. Bu kadro üst kademe kamu yöneticiliği ise iki inceleme birlikte yapılır."
+    },
+    {
+     "b": "Araştırmayı kim yapar?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Yetkili birimler MİT Başkanlığı, Emniyet Genel Müdürlüğü ve mahalli mülki idare amirlikleridir. Kurum kendi personeline kendi başına araştırma yaptıramaz.",
+      "Birimler yalnız istenen kadar araştırır. Personel sorgu kayıtlarını silemez, öğrendiğini yetkisiz kişiyle paylaşamaz."
+     ]
+    }
+   ],
+   "temel": [
+    "Arşiv araştırması, var olan kayıtlara bakmaktır. Güvenlik soruşturması bunun üzerine eklenen daha geniş incelemedir.",
+    "İlk defa veya yeniden kamu görevine girecek herkes için arşiv araştırması yapılır.",
+    "Gizlilik dereceli birimlerde ve sayılan görevlerde ikisi birlikte yapılır."
+   ],
+   "sinav": [
+    "Arşiv araştırmasında çalıştırma şekli önemli değildir (m.3).",
+    "Üst kademe kamu yöneticileri ve öğretmenler için ikisi birlikte yapılır (m.3).",
+    "Arşiv araştırması mevcut kayıtlardan yapılır (m.4).",
+    "Güvenlik soruşturmasında yerinden araştırma da vardır (m.5).",
+    "Araştırmayı MİT Başkanlığı, Emniyet Genel Müdürlüğü ve mahalli mülki idare amirlikleri yapar (m.6).",
+    "Araştıran birim, kendisine iletilen taleple sınırlıdır (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "“Statüsüne bakılmaksızın” sözü önemlidir: memur da sözleşmeli de arşiv araştırmasına girer."
+    },
+    {
+     "m": "4",
+     "p": "Kesinleşmiş mahkeme kararının yanında devam eden soruşturma ve kovuşturmadaki olgular da kayıtlardan tespit edilir."
+    },
+    {
+     "m": "5",
+     "p": "Yerinden araştırma, denetime elverişli yöntemle ve göreve yansıyacak konularda yapılır."
+    },
+    {
+     "m": "6",
+     "p": "Görevli personel hukuka aykırı sorgulama yapamaz, sorgu kaydını silemez veya değiştiremez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki inceleme",
+     "basliklar": [
+      "Konu",
+      "Arşiv araştırması",
+      "Güvenlik soruşturması"
+     ],
+     "satirlar": [
+      [
+       "Yöntem",
+       "Mevcut kayıtlar",
+       "Mevcut kayıtlar ve yerinden araştırma"
+      ],
+      [
+       "Kapsam",
+       "Adli sicil, aranma, tahdit, kararlar, görevden çıkarma",
+       "Bunlara ek olarak kolluk ve istihbarat verisi, yabancılarla ilişik, örgüt bağı"
+      ],
+      [
+       "Kime?",
+       "Kamu görevine ilk defa veya yeniden atanacak herkes",
+       "Gizlilik dereceli birim ve sayılan görevler"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "ilk defa veya yeniden memuriyete yahut kamu görevine atanacaklar hakkında yapılır",
+     "anlam": "Genel kural."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "Kişinin adli sicil kaydının",
+     "anlam": "İlk kayıt."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "arşiv araştırmasındaki hususlara ilave olarak",
+     "anlam": "Ek inceleme."
+    },
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "kendilerine iletilen taleple sınırlı olarak",
+     "anlam": "Sınır."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "7315-kapsam-k1",
+     "deste": "kavram",
+     "on": "Kamu görevine ilk defa atanacak herkese ne yapılır?",
+     "arka": "Arşiv araştırması",
+     "m": "3"
+    },
+    {
+     "id": "7315-kapsam-k2",
+     "deste": "kavram",
+     "on": "Gizlilik dereceli birimde çalışacağa ne yapılır?",
+     "arka": "Güvenlik soruşturması ve arşiv araştırması birlikte",
+     "m": "3"
+    },
+    {
+     "id": "7315-kapsam-k3",
+     "deste": "makam",
+     "on": "İncelemeyi hangi üç birim yapar?",
+     "arka": "MİT, Emniyet Genel Müdürlüğü, mahalli mülki idare amirlikleri",
+     "m": "6"
+    },
+    {
+     "id": "7315-kapsam-k4",
+     "deste": "kavram",
+     "on": "Yabancılarla ilişik hangisinde araştırılır?",
+     "arka": "Güvenlik soruşturmasında",
+     "m": "5"
+    },
+    {
+     "id": "7315-kapsam-k5",
+     "deste": "kavram",
+     "on": "Adli sicil kaydı hangisinde bakılır?",
+     "arka": "Arşiv araştırmasında; soruşturma bunu da kapsar",
+     "m": "4"
+    },
+    {
+     "id": "7315-kapsam-k6",
+     "deste": "kavram",
+     "on": "Kanunun kaldırdığı eski kanun hangisidir?",
+     "arka": "4045 sayılı Kanun",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi inceleme yapılır?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Kişi ilk defa ya da yeniden kamu görevine mi atanıyor?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Görev gizlilik dereceli birimde ya da m.3/2’de sayılanlardan mı?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "ar"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Görev gizlilik dereceli birimde ya da m.3/2’de sayılanlardan mı?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "ar": {
+      "sonuc": "Arşiv araştırması yapılır.",
+      "m": "3"
+     },
+     "i": {
+      "sonuc": "Güvenlik soruşturması ve arşiv araştırması birlikte yapılır.",
+      "m": "3"
+     },
+     "y": {
+      "sonuc": "Bu Kanun’un 3. maddesindeki hâllerden biri yoktur.",
+      "m": "3"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Arşiv masada, soruşturma sahada."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Herkese arşiv, kritik göreve ikisi."
+    }
+   ],
+   "tuzak": [
+    "Güvenlik soruşturması arşiv araştırmasının yerine geçmez; ikisi birlikte yapılır.",
+    "Sözleşmeli personel arşiv araştırmasının dışında değildir."
+   ]
+  },
+  {
+   "id": "komisyon",
+   "ad": "Değerlendirme Komisyonu ve verilerin korunması",
+   "dk": 25,
+   "maddeler": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "14"
+   ],
+   "amac": "Toplanan bilginin kim tarafından değerlendirildiğini ve ne zaman silindiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Komisyonun kuruluşu",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Her kurumda bir Değerlendirme Komisyonu kurulur. Başkanı kurumun türüne göre değişir; bakanlıklarda bakan yardımcısıdır.",
+      "Üyeler teftiş ya da denetim, personel ve hukuk birimleri ile uygun görülen birimlerden gelir. Sayı en az beş ve tek olur, böylece oylar eşitlenmez."
+     ],
+     "ornek": "Altı kişilik komisyon kurulamaz: beşten fazladır ama çift sayıdır. Yedi kişi olabilir."
+    },
+    {
+     "b": "Verinin değerlendirilmesi",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Araştıran birim yalnız olguyu iletir. Bunun göreve engel olup olmadığını komisyon tartışır ve gerekçesini yazar.",
+      "Komisyonun yazısı atamaya yetkili amire gider. Mahkeme isterse bilgiler mahkemeye de sunulur; yargı denetimi ancak böyle yapılabilir."
+     ],
+     "dikkat": "Komisyon atamayı kendisi reddetmez, değerlendirmesini sunar."
+    },
+    {
+     "b": "Kişinin hakları",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Kişi, istihbarî faaliyete konu olmayan verileri hakkında bilgi isteyebilir, onlara erişebilir, düzeltilmesini ve silinmesini talep edebilir.",
+      "Veriler doğru ve güncel olmalı, yalnız amacıyla bağlantılı ve ölçülü kullanılmalıdır. 6698 sayılı Kanun’un genel ilkeleri burada da geçerlidir."
+     ],
+     "ornek": "Kayıtta beraat ettiği dava “devam ediyor” görünüyor. Kişi kaydın düzeltilmesini isteyebilir."
+    },
+    {
+     "b": "Gizlilik ve sorumluluk",
+     "m": [
+      "9",
+      "11"
+     ],
+     "p": [
+      "Bilgi, yasal olarak bilmesi gerekenden başkasına açıklanmaz. Amacı dışında işlenemez ve aktarılamaz.",
+      "Görevli kişi veriyle ilgili suç işlerse 6698 sayılı Kanun’un suç hükümleri, kabahat işlerse kabahat hükümleri uygulanır. Fiil daha ağır bir suçsa o suçun cezası verilir."
+     ]
+    },
+    {
+     "b": "Silme süresi",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Atama amacı ortadan kalkınca veri de gereksizleşir ve silinir. Amaç sürse bile iki yılın sonunda silme zorunludur.",
+      "Tek engel davadır. İşleme karşı dava açılmışsa veri, karar kesinleşene kadar delil olarak korunur."
+     ],
+     "ornek": "Veri 2025 Şubat’ta elde edildi, işleme karşı dava 2026 Mayıs’ta açıldı ve 2027 Mart’ta sürüyor. İki yıl dolmuş olsa da veri silinmez."
+    }
+   ],
+   "temel": [
+    "Araştırmayı yapan birim karar vermez; yorum katmadan veri gönderir.",
+    "Veriyi Değerlendirme Komisyonu değerlendirir, atamaya yetkili amire yazılı sunar.",
+    "Veriler en geç iki yılın sonunda silinir; dava varsa karar kesinleşene kadar saklanır."
+   ],
+   "sinav": [
+    "Komisyon başkan dahil en az beş kişiden ve tek sayıda oluşur (m.7).",
+    "Bakanlıklarda komisyona bakan yardımcısı, valiliklerde vali yardımcısı başkanlık eder (m.7).",
+    "Teftiş veya denetim, personel ve hukuk birimleri komisyonda yer alır (m.7).",
+    "Değerlendirme nesnel, gerekçeli ve yazılıdır (m.7).",
+    "İstihbarat faaliyetiyle elde edilen bilgi kişiye verilemez (m.8).",
+    "İşlemin her evresinde gizliliğe uyulur (m.9).",
+    "Veriler amaç kalkınca veya her durumda iki yılın sonunda silinir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Birimlerin gönderdiği veri olgusaldır; “uygundur” ya da “uygun değildir” yorumu içermez."
+    },
+    {
+     "m": "8",
+     "p": "Kişi, istihbarî faaliyete konu olmayan verilerine erişmeyi ve yanlışsa düzeltilmesini isteyebilir."
+    },
+    {
+     "m": "10",
+     "p": "İki yıl dolsa da işleme karşı dava açılmışsa veriler karar kesinleşmeden silinemez."
+    },
+    {
+     "m": "11",
+     "p": "Görevli kişinin veriyle ilgili suç veya kabahatinde 6698 sayılı Kanun’un hükümleri uygulanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Komisyona kim başkanlık eder?",
+     "basliklar": [
+      "Kurum",
+      "Başkan"
+     ],
+     "satirlar": [
+      [
+       "Bakanlık",
+       "Bakan yardımcısı"
+      ],
+      [
+       "Valilik",
+       "Vali yardımcısı"
+      ],
+      [
+       "Üniversite",
+       "Rektör yardımcısı"
+      ],
+      [
+       "TBMM Başkanlığı",
+       "Genel sekreter yardımcısı"
+      ],
+      [
+       "Diğer kurumlar",
+       "En üst yöneticinin görevlendirdiği üst kademe yöneticisi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "başkan dahil en az beş kişiden ve tek sayıda olacak şekilde oluşturulur",
+     "anlam": "Üye sayısı."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "nesnel ve gerekçeli değerlendirmelerini yazılı olarak atamaya yetkili amire sunar",
+     "anlam": "Sonuç."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "her durumda iki yılın sonunda değerlendirme komisyonlarınca silinir ve yok edilir",
+     "anlam": "Silme."
+    },
+    {
+     "m": "10",
+     "f": "3",
+     "alinti": "dava açılması hâlinde karar kesinleşmeden silinemez ve yok edilemez",
+     "anlam": "Dava."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "7315-komisyon-k1",
+     "deste": "sayi",
+     "on": "Komisyon en az kaç kişidir?",
+     "arka": "Beş ve tek sayıda",
+     "m": "7"
+    },
+    {
+     "id": "7315-komisyon-k2",
+     "deste": "makam",
+     "on": "Bakanlıkta komisyon başkanı kimdir?",
+     "arka": "Bakan yardımcısı",
+     "m": "7"
+    },
+    {
+     "id": "7315-komisyon-k3",
+     "deste": "makam",
+     "on": "Komisyon değerlendirmesini kime sunar?",
+     "arka": "Atamaya yetkili amire",
+     "m": "7"
+    },
+    {
+     "id": "7315-komisyon-k4",
+     "deste": "sure",
+     "on": "Veriler en geç ne zaman silinir?",
+     "arka": "İki yılın sonunda",
+     "m": "10"
+    },
+    {
+     "id": "7315-komisyon-k5",
+     "deste": "kavram",
+     "on": "Dava açılmışsa veriler ne zaman silinir?",
+     "arka": "Karar kesinleşmeden silinemez",
+     "m": "10"
+    },
+    {
+     "id": "7315-komisyon-k6",
+     "deste": "kavram",
+     "on": "Hangi bilgi kişiye verilemez?",
+     "arka": "İstihbarat faaliyetiyle elde edilen bilgi",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Verinin yolu",
+    "adimlar": [
+     {
+      "ad": "Talep",
+      "sure": "Kurumdan",
+      "ayrinti": "Araştıran birim taleple sınırlıdır (m.6)."
+     },
+     {
+      "ad": "Araştırma",
+      "sure": "Görevli birim",
+      "ayrinti": "Yorumsuz, olgusal veri toplanır (m.7)."
+     },
+     {
+      "ad": "Değerlendirme",
+      "sure": "Komisyon",
+      "ayrinti": "Nesnel ve gerekçeli (m.7)."
+     },
+     {
+      "ad": "Sunum",
+      "sure": "Atamaya yetkili amir",
+      "ayrinti": "Yazılı olarak (m.7)."
+     },
+     {
+      "ad": "Silme",
+      "sure": "En geç iki yıl",
+      "ayrinti": "Dava varsa karar kesinleşene kadar beklenir (m.10)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 kişi, tek sayı, 2 yıl."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Toplayan yorumlamaz, yorumlayan atamaz."
+    }
+   ],
+   "tuzak": [
+    "Atama kararını komisyon vermez; değerlendirmesini amire sunar.",
+    "İki yıl dolunca silme kuralı, dava varken işlemez."
+   ]
+  }
+ ]
+}

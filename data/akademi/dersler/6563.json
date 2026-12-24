@@ -1,0 +1,517 @@
+{
+ "id": "6563",
+ "ad": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+ "kisa": "Elektronik Ticaret Kanunu",
+ "belge": "1.5.6563",
+ "aciklama": "Sipariş, ticari elektronik ileti, pazar yeri kuralları, haksız uygulamalar ve lisans.",
+ "konular": [
+  {
+   "id": "sozlesme",
+   "ad": "Sipariş, bilgi verme ve ticari ileti",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Elektronik ortamda satış yapanın sözleşmeden önceki görevlerini ve ticari ileti kurallarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Taraflar",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Hizmet sağlayıcı, elektronik ticaret yapan kişidir. Aracı hizmet sağlayıcı ise başkasının ticaret yapabileceği ortamı sunar.",
+      "Bir firma iki rolü birden taşıyabilir. Kendi sitesinde ürün satarken hizmet sağlayıcı, başkalarına mağaza açtırırken aracıdır."
+     ],
+     "ornek": "Bir internet sitesinde yüz ayrı satıcı ürün satıyor. Siteyi işleten aracı, yüz satıcının her biri hizmet sağlayıcıdır."
+    },
+    {
+     "b": "Sözleşmeden önce bilgi",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Satıcı kim olduğunu, sözleşmenin hangi adımlarla kurulacağını, metnin saklanıp saklanmayacağını, hatanın nasıl düzeltileceğini ve gizlilik kurallarını bildirir.",
+      "Taraflar tüketici değilse bu kuralların aksini kararlaştırabilir. Yalnız e-postayla ya da benzeri kişisel yazışmayla yapılan sözleşmede bilgi verme kuralı uygulanmaz."
+     ],
+     "dikkat": "İki şirket arasındaki anlaşma esnektir; tüketiciye karşı esnetilemez."
+    },
+    {
+     "b": "Sipariş",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Toplam bedel ve şartlar, alıcı kart bilgisini girmeden önce açıkça görünmelidir. Sipariş gelince satıcı bunu gecikmeksizin elektronik yoldan teyit eder.",
+      "Sipariş ve teyit, karşı tarafın beyana erişebildiği anda yapılmış sayılır. Karşı tarafın o an okuması gerekmez."
+     ],
+     "ornek": "Satıcı teyit iletisini 21.00’de gönderdi, ileti o an alıcının kutusuna düştü. Alıcı sabah okusa da teyit 21.00’de gerçekleşmiştir."
+    },
+    {
+     "b": "Ticari ileti için onay",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Tüketiciye kampanya iletisi göndermek için önceden onay gerekir. Onay yazılı ya da elektronik yolla alınabilir ve iletinin içeriği onaya uygun olmalıdır.",
+      "Esnaf ve tacire onaysız ileti gönderilebilir. Alınan ürünün bakımı ve kullanımıyla ilgili bilgilendirme için de yeniden onay istenmez."
+     ],
+     "dikkat": "İletide gönderenin kim olduğu ve ona ulaşılacak bilgi mutlaka bulunur."
+    },
+    {
+     "b": "Reddetme hakkı",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Onay vermiş kişi her zaman vazgeçebilir ve sebep açıklamaz. Ret yolu kolay ve ücretsiz olmalıdır.",
+      "Gönderen, ret talebi ulaştıktan sonra üç iş günü içinde iletileri durdurur."
+     ],
+     "ornek": "Alıcı perşembe günü ret bildirdi, araya resmî tatil girmedi. Gönderimler en geç salı günü durur."
+    }
+   ],
+   "temel": [
+    "Hizmet sağlayıcı satışı yapandır; aracı hizmet sağlayıcı ise satış ortamını sağlayandır.",
+    "Alıcı ödeme yapmadan önce sözleşmenin şartlarını ve toplam bedeli açıkça görmelidir.",
+    "Ticari elektronik ileti kural olarak önceden alınan onayla gönderilir."
+   ],
+   "sinav": [
+    "Bilgi verme yükümlülüğü sözleşmeden önce yerine getirilir (m.3).",
+    "Siparişin alındığı gecikmeksizin elektronik yoldan teyit edilir (m.4).",
+    "Taraflar tüketici değilse bilgi verme ve sipariş kurallarının aksini kararlaştırabilir (m.3, 4).",
+    "Esnaf ve tacire ticari ileti için önceden onay aranmaz (m.6).",
+    "Alıcı gerekçe göstermeden iletiyi reddedebilir (m.8).",
+    "Ret talebinden sonra ileti üç iş günü içinde durdurulur (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Pazar yeri aracı hizmet sağlayıcıdır; orada ürün satan ise hizmet sağlayıcıdır."
+    },
+    {
+     "m": "4",
+     "p": "Toplam bedel, ödeme bilgisi girilmeden önce gösterilir; sonradan ek ücret çıkarılması bu kurala aykırıdır."
+    },
+    {
+     "m": "6",
+     "p": "Kişi iletişim bilgisini kendisi verdiyse, aldığı ürünün değişikliği, kullanımı ve bakımıyla ilgili ileti için yeniden onay aranmaz."
+    },
+    {
+     "m": "8",
+     "p": "Ret yolu kolay ve ücretsiz olmalıdır; iletide bu yol gösterilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Ticari iletide onay",
+     "basliklar": [
+      "Alıcı ya da ileti",
+      "Önceden onay"
+     ],
+     "satirlar": [
+      [
+       "Tüketiciye kampanya iletisi",
+       "Gerekir"
+      ],
+      [
+       "Esnafa veya tacire ileti",
+       "Gerekmez"
+      ],
+      [
+       "Alınan ürünün bakımıyla ilgili bilgi",
+       "Ayrıca gerekmez"
+      ],
+      [
+       "Ret bildirmiş alıcı",
+       "İleti durdurulur"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim kimdir?",
+     "basliklar": [
+      "Kişi",
+      "Rolü"
+     ],
+     "satirlar": [
+      [
+       "Pazar yerini işleten",
+       "Aracı hizmet sağlayıcı"
+      ],
+      [
+       "Pazar yerinde ürün satan",
+       "Hizmet sağlayıcı"
+      ],
+      [
+       "Kendi sitesinde satan",
+       "Hizmet sağlayıcı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "siparişin onaylanması aşamasında ve ödeme bilgilerinin girilmesinden önce",
+     "anlam": "Bedelin gösterilmesi."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "alıcılara ancak önceden onayları alınmak kaydıyla gönderilebilir",
+     "anlam": "Onay."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "hiçbir gerekçe belirtmeksizin ticari elektronik iletileri almayı reddedebilir",
+     "anlam": "Ret."
+    },
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "üç iş günü içinde alıcıya elektronik ileti göndermeyi durdurur",
+     "anlam": "Süre."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6563-sozlesme-k1",
+     "deste": "sure",
+     "on": "Ret talebinden sonra ileti kaç günde durdurulur?",
+     "arka": "Üç iş günü",
+     "m": "8"
+    },
+    {
+     "id": "6563-sozlesme-k2",
+     "deste": "kavram",
+     "on": "Kimlere onaysız ileti gönderilebilir?",
+     "arka": "Esnaf ve tacirlere",
+     "m": "6"
+    },
+    {
+     "id": "6563-sozlesme-k3",
+     "deste": "kavram",
+     "on": "Pazar yerini işleten nedir?",
+     "arka": "Aracı hizmet sağlayıcı",
+     "m": "2"
+    },
+    {
+     "id": "6563-sozlesme-k4",
+     "deste": "kavram",
+     "on": "Toplam bedel ne zaman gösterilir?",
+     "arka": "Ödeme bilgisi girilmeden önce",
+     "m": "4"
+    },
+    {
+     "id": "6563-sozlesme-k5",
+     "deste": "kavram",
+     "on": "Ret için gerekçe gerekir mi?",
+     "arka": "Hayır",
+     "m": "8"
+    },
+    {
+     "id": "6563-sozlesme-k6",
+     "deste": "kavram",
+     "on": "ETBİS nedir?",
+     "arka": "Elektronik Ticaret Bilgi Sistemi",
+     "m": "2"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir internet siparişi",
+    "adimlar": [
+     {
+      "ad": "Tanıtım bilgisi",
+      "sure": "Sözleşmeden önce",
+      "ayrinti": "Satıcı kendini ve adımları tanıtır (m.3)."
+     },
+     {
+      "ad": "Hata düzeltme",
+      "sure": "Sipariş verilmeden",
+      "ayrinti": "Alıcı yanlış girişi düzeltebilir (m.4)."
+     },
+     {
+      "ad": "Şartlar ve bedel",
+      "sure": "Ödeme bilgisinden önce",
+      "ayrinti": "Toplam bedel açıkça görülür (m.4)."
+     },
+     {
+      "ad": "Teyit",
+      "sure": "Gecikmeksizin",
+      "ayrinti": "Siparişin alındığı bildirilir (m.4)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Önce göster, sonra öde, hemen teyit et."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Ret, üç iş günü."
+    }
+   ],
+   "tuzak": [
+    "Tüketiciyle yapılan sözleşmede bilgi verme kuralı anlaşmayla kaldırılamaz.",
+    "Durdurma süresi üç takvim günü değil üç iş günüdür."
+   ]
+  },
+  {
+   "id": "pazaryeri",
+   "ad": "Pazar yerinin yükümlülükleri ve denetim",
+   "dk": 25,
+   "maddeler": [
+    "9",
+    "11",
+    "Ek 1",
+    "Ek 2",
+    "Ek 3",
+    "Ek 4"
+   ],
+   "amac": "Pazar yeri ile satıcı arasındaki dengeyi koruyan kuralları ve Bakanlığın yetkisini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İçerik sorumluluğu",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Pazar yeri milyonlarca ilanı tek tek denetleyemez, bu yüzden satıcının içeriğinden kural olarak sorumlu tutulmaz.",
+      "Hukuka aykırılığı öğrendiği anda durum değişir: içeriği gecikmeksizin kaldırır ve ilgili kamu kurumuna bildirir."
+     ],
+     "dikkat": "Aracının ayrıca sorumlu tutulduğu başka kanunlar varsa onlar uygulanır."
+    },
+    {
+     "b": "Marka şikâyeti",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Hak sahibi belgeyle başvurunca ürün kaldırılır. Pazar yeri durumu hem satıcıya hem hak sahibine bildirir.",
+      "Satıcı aksini gösteren belge sunarsa ürün yeniden yayımlanır. Son sözü pazar yeri değil, gerekirse mahkeme söyler."
+     ],
+     "ornek": "Marka sahibi sahte ürün iddiasıyla belgeli başvurdu, ürün kaldırıldı. Satıcı yetkili distribütörlük belgesini sundu; ürün yeniden yayımlanır."
+    },
+    {
+     "b": "Haksız uygulamalar",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Ödemeyi geciktirmek, satıcıyı kampanyaya zorlamak, sözleşmeyi tek taraflı değiştirmek ve verilmeyen hizmet için para almak her durumda haksızdır.",
+      "Kamu kurumuna veya mahkemeye başvurduğu için satıcıyı sıralamada geriye düşürmek de yasaktır. Amaç, zayıf taraf olan satıcıyı korumaktır."
+     ],
+     "ornek": "Bedel pazar yerine geçti, sipariş pazartesi günü alıcıya ulaştı. Tatil yoksa ödeme en geç izleyen pazartesi yapılır."
+    },
+    {
+     "b": "Pazar yerinin ek görevleri",
+     "m": [
+      "Ek 2",
+      "Ek 3"
+     ],
+     "p": [
+      "Pazar yeri kural olarak kendi markasını taşıyan ürünü kendi pazar yerinde satamaz; hem hakem hem oyuncu olamaz.",
+      "Satıcının tanıtıcı bilgilerini belgeyle doğrular. Başkasının tescilli markasını, onayı olmadan arama motoru reklamında kullanamaz; bu yasak satıcı için de geçerlidir."
+     ],
+     "dikkat": "Toplam satışının yarısından fazlasını internet dışında yapan kişinin markası için kendi ürün yasağı uygulanmaz."
+    },
+    {
+     "b": "Lisans ve denetim",
+     "m": [
+      "11",
+      "Ek 4"
+     ],
+     "p": [
+      "İşlem hacmi ve sayısı kanundaki eşikleri aşan pazar yeri Bakanlıktan lisans alır. Başvuru, eşiklerin aşıldığı yılı izleyen yılın mart ayında yapılır.",
+      "Bakanlık denetim yapabilir, belge ve kayıt isteyebilir. Bu yüzden iş ve işlem kayıtları on yıl saklanır."
+     ],
+     "ornek": "Pazar yeri eşikleri 2026’da aştı. Lisans başvurusunu 2027 Mart ayı içinde yapar."
+    }
+   ],
+   "temel": [
+    "Pazar yeri, satıcının koyduğu içerikten kural olarak sorumlu değildir ama hukuka aykırılığı öğrenince harekete geçmelidir.",
+    "Haksız ticari uygulamalar Kanunda örneklerle sayılmıştır.",
+    "Büyük pazar yerleri lisans alır; eşik ve ücretler kanunda belirlenir."
+   ],
+   "sinav": [
+    "Aykırılığı öğrenen pazar yeri içeriği gecikmeksizin kaldırır ve ilgili kuruma bildirir (m.9).",
+    "Fikri veya sınai hak şikâyetinde ürün kaldırılır; satıcının belgeye dayanan itirazıyla yeniden yayımlanır (m.9).",
+    "Satıcıya ödeme, şartlar oluşunca en geç beş iş günü içinde yapılır (Ek m.1).",
+    "Satıcı kampanyaya zorlanamaz (Ek m.1).",
+    "Pazar yeri kural olarak kendi markalı ürününü kendi pazar yerinde satamaz (Ek m.2).",
+    "Bilgi ve belgeler on yıl saklanır (m.11).",
+    "Lisans yenileme başvurusu mart ayında yapılır (Ek m.4)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "Şikâyet ve itiraz belgeye dayanır; yalnız “benim ürünüm” demek yetmez."
+    },
+    {
+     "m": "11",
+     "p": "Süre, iş veya işlemin gerçekleştiği tarihten başlar."
+    },
+    {
+     "m": "Ek 1",
+     "p": "Beş iş günü için iki şart birlikte aranır: bedel pazar yerinin eline geçmeli ve sipariş alıcıya ulaşmalıdır."
+    },
+    {
+     "m": "Ek 2",
+     "p": "Satıcının bilgileri belge üzerinden veya resmî elektronik sistemlerden doğrulanır; beyanı yeterli değildir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Haksız uygulama mı?",
+     "basliklar": [
+      "Pazar yerinin davranışı",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Satış fiyatını tek taraflı değiştirmek",
+       "Haksız"
+      ],
+      [
+       "Sözleşmeyi geçmişe dönük değiştirmek",
+       "Haksız"
+      ],
+      [
+       "Şikâyet ettiği için satıcıyı sıralamada düşürmek",
+       "Haksız"
+      ],
+      [
+       "Verilmeyen hizmet için bedel almak",
+       "Haksız"
+      ],
+      [
+       "Teslimden sonraki dördüncü iş günü ödeme yapmak",
+       "Süresinde"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "içeriği gecikmeksizin yayımdan kaldırarak hukuka aykırı hususu ilgili kamu kurum ve kuruluşlarına bildirir",
+     "anlam": "Haberdar olma."
+    },
+    {
+     "m": "11",
+     "f": "3",
+     "alinti": "iş veya işlemin gerçekleştiği tarihten itibaren on yıl süreyle saklamakla yükümlüdür",
+     "anlam": "Saklama."
+    },
+    {
+     "m": "Ek 1",
+     "f": "1",
+     "alinti": "Elektronik ticarette haksız ticari uygulamada bulunulamaz",
+     "anlam": "Yasak."
+    },
+    {
+     "m": "Ek 4",
+     "f": "1",
+     "alinti": "faaliyetine devam edebilmek için Bakanlıktan lisans almak ve lisansını yenilemek zorundadır",
+     "anlam": "Lisans."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6563-pazaryeri-k1",
+     "deste": "sure",
+     "on": "Satıcıya ödeme en geç ne zaman?",
+     "arka": "Bedel ele geçip sipariş ulaştıktan sonra beş iş günü",
+     "m": "Ek 1"
+    },
+    {
+     "id": "6563-pazaryeri-k2",
+     "deste": "sure",
+     "on": "Belgeler kaç yıl saklanır?",
+     "arka": "On yıl",
+     "m": "11"
+    },
+    {
+     "id": "6563-pazaryeri-k3",
+     "deste": "makam",
+     "on": "Lisansı kim verir?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "Ek 4"
+    },
+    {
+     "id": "6563-pazaryeri-k4",
+     "deste": "sure",
+     "on": "Lisans başvurusu hangi ay yapılır?",
+     "arka": "Mart",
+     "m": "Ek 4"
+    },
+    {
+     "id": "6563-pazaryeri-k5",
+     "deste": "kavram",
+     "on": "Aykırı içeriği öğrenen pazar yeri ne yapar?",
+     "arka": "Kaldırır ve ilgili kuruma bildirir",
+     "m": "9"
+    },
+    {
+     "id": "6563-pazaryeri-k6",
+     "deste": "kavram",
+     "on": "Satıcı itiraz ederse ürün ne olur?",
+     "arka": "Belgeye dayanan itirazda yeniden yayımlanır",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Marka ihlali şikâyeti",
+    "adimlar": [
+     {
+      "ad": "Şikâyet",
+      "sure": "Hak sahibi",
+      "ayrinti": "Bilgi ve belgeye dayanır (m.9)."
+     },
+     {
+      "ad": "Kaldırma",
+      "sure": "Pazar yeri",
+      "ayrinti": "Ürün yayımdan kaldırılır, iki tarafa bildirilir (m.9)."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "Satıcı",
+      "ayrinti": "Aksini gösteren belge sunar (m.9)."
+     },
+     {
+      "ad": "Yeniden yayım",
+      "sure": "Pazar yeri",
+      "ayrinti": "Mahkeme ve idareye başvuru hakkı saklıdır (m.9)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 iş günü ödeme, 10 yıl saklama, mart ayı lisans."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Bilmiyorsan sorumlu değilsin, öğrendiysen kaldır."
+    }
+   ],
+   "tuzak": [
+    "Pazar yerinin genel sorumsuzluğu, aykırılığı öğrendikten sonra susmasını korumaz.",
+    "Beş iş günü siparişin verildiği günden değil iki şartın gerçekleşmesinden sayılır."
+   ]
+  }
+ ]
+}
