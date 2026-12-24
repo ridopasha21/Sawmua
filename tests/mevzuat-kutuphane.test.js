@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { RESMI_ALANLAR } from '../data/mevzuat.js';
-import { TURLER, TUR_SIRASI, enIyiMadde, kutuphane, resmiAdres, sade, vurgula } from '../modules/mevzuat-kutuphane.js';
+import { TURLER, TUR_SIRASI, bolumler, enIyiMadde, kutuphane, resmiAdres, sade, vurgula } from '../modules/mevzuat-kutuphane.js';
 
 const kok = new URL('../data/mevzuat/', import.meta.url);
 const oku = y => JSON.parse(readFileSync(new URL(y, kok), 'utf8'));
@@ -170,4 +170,19 @@ test('alıntı, aranan sözcüklerin bir arada geçtiği yerden alınır', () =>
 test('arama kökü: “varlığı” yazınca “varlıklar” da bulunur', () => {
   assert.deepEqual(K.kokler('kültür varlığı'), ['kultur', 'varli']);
   assert.ok(maddeAra('kültür varlığı').some(x => x.belge.i === '1.5.2863' && x.madde === '32'));
+});
+
+test('bölüm başlıkları önceki maddenin metninden ayrılır, hiçbir satır kaybolmaz', () => {
+  const m = [{ n: '1', t: 'Hüküm.\nİKİNCİ BÖLÜM' }, { n: '2', b: 'Eşyanın Menşei', t: 'Hüküm.\nÜÇÜNCÜ KISIM\nCezalar\nBİRİNCİ BÖLÜM\nGenel' }, { n: '3', b: 'Amaç', t: 'Son.' }];
+  const { metin, baslik } = bolumler(m);
+  assert.deepEqual(metin, ['Hüküm.', 'Hüküm.', 'Son.']);
+  assert.deepEqual(baslik.map(b => [b.sira, b.devir, b.parca.map(p => p.kat + ':' + p.ad)]), [[1, true, ['İKİNCİ BÖLÜM:Eşyanın Menşei']], [2, false, ['ÜÇÜNCÜ KISIM:Cezalar', 'BİRİNCİ BÖLÜM:Genel']]]);
+  for (const i of ['1.5.4458', '7.5.13472', '1.5.6102']) {
+    const M = oku(`metin/${i}.json`), B = bolumler(M), once = new Map(B.baslik.map(b => [b.sira, b]));
+    M.forEach((x, n) => {
+      const b = once.get(n + 1), ek = b ? b.satirlar.slice(0, b.devir ? -1 : undefined) : [];
+      assert.deepEqual([...B.metin[n].split('\n'), ...ek].filter(Boolean), (x.t ?? '').split('\n').filter(Boolean), `${i} ${x.n}`);
+    });
+    assert.ok(B.baslik.length > 10, i);
+  }
 });

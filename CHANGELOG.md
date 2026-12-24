@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Mevzuatta içindekiler listesi
+
+- Yirmiden çok maddesi olan belgelerde “İçindekiler” açılır: kısım ve bölümlerden maddeye gidilir. Metinde bölüm başlıkları ayrı kutuda durur; önceki maddenin sonuna karışmaz.
+- Telefonda süzgeçler (tür, rejim, konu, yürürlük) kapalı başlar, sonuçlar arama kutusunun hemen altında görünür. Seçili süzgeç başlıkta yazar.
+
 ## 23.12.2026: Türü değişen mevzuat iki kez görünmez
 
 - Resmî site bir belgeyi başka türe taşıyınca (ör. yönetmelikten tebliğe) günlük güncelleme bunu artık aynı belge sayar. Eskiden eski kayıt “Güncel listeden çıkmış” diye ikinci kez kalıyordu.
