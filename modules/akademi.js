@@ -204,11 +204,40 @@ export function benzer(s, sorular, d = bosDurum()) {
 }
 
 // ---- Deneme sınavı
+/** Görevde yükselme denemesinde iki bölüm ayrı kotalanır; eksik soru öteki bölümden alınmaz. */
+export function denemeBolumleri(sorular, adet, { ortakDersler, ortakYuzde }) {
+  const ortak = new Set(ortakDersler), havuz = [[], []], ortakAdet = Math.round(adet * ortakYuzde / 100);
+  for (const s of new Map(sorular.map(s => [s.id, s])).values()) havuz[ortak.has(s.ders) ? 0 : 1].push(s);
+  return [ortakAdet, adet - ortakAdet].map((hedef, i) => ({ hedef, adet: Math.min(hedef, havuz[i].length), havuz: havuz[i] }));
+}
+
+/** Bir bölümün tam sayı kotalarını, kalan kapasite ve ders paylarına göre tamamlar. */
+function bolumKotalari(havuz, adet, pay) {
+  const kapasite = new Map();
+  for (const s of havuz) kapasite.set(s.ders, (kapasite.get(s.ders) ?? 0) + 1);
+  const ders = [...kapasite.keys()], toplam = ders.reduce((a, x) => a + (pay?.[x] ?? 0), 0);
+  const hedef = ders.map(x => adet * (toplam ? (pay?.[x] ?? 0) / toplam : 1 / ders.length));
+  const kota = ders.map(() => 0);
+  for (let n = 0; n < adet; n++) {
+    let i = -1;
+    for (let j = 0; j < ders.length; j++) {
+      if (kota[j] < kapasite.get(ders[j]) && (i < 0 || hedef[j] - kota[j] > hedef[i] - kota[i])) i = j;
+    }
+    if (i >= 0) kota[i]++;
+  }
+  return Object.fromEntries(ders.map((x, i) => [x, kota[i]]));
+}
+
 /** Soruları derslere eşit (ya da verilen paylarla), ders içinde konulara eşit dağıtır. */
-export function denemeKur(sorular, { adet, dakika, simdi, tohum, pay = null }) {
+export function denemeKur(sorular, { adet, dakika, simdi, tohum, pay = null, bolum = null, tamKota = null }) {
+  if (bolum) {
+    const parcalar = denemeBolumleri(sorular, adet, bolum), dagilim = parcalar.map(p => p.adet);
+    const sec = parcalar.flatMap((p, i) => denemeKur(p.havuz, { adet: p.adet, dakika, simdi, tohum: (tohum >>> 0) + i, tamKota: bolumKotalari(p.havuz, p.adet, pay) }).sorular);
+    return { sorular: sec, cevap: {}, isaret: [], sure: {}, i: 0, basla: simdi, bitis: simdi + dakika * 60000, dakika, dagilim };
+  }
   const r = rastgele(tohum), dersler = [...new Set(sorular.map(s => s.ders))], kota = {};
   const n = Math.min(adet, sorular.length), toplam = pay ? dersler.reduce((a, x) => a + (pay[x] ?? 0), 0) : 0;
-  for (const x of dersler) kota[x] = Math.floor(n * (toplam ? (pay[x] ?? 0) / toplam : 1 / dersler.length));
+  for (const x of dersler) kota[x] = tamKota?.[x] ?? Math.floor(n * (toplam ? (pay[x] ?? 0) / toplam : 1 / dersler.length));
   const sec = [];
   for (const x of dersler) {
     const kume = Object.values(Object.groupBy ? Object.groupBy(sorular.filter(s => s.ders === x), s => s.konu) : sorular.filter(s => s.ders === x).reduce((a, s) => ((a[s.konu] ??= []).push(s), a), {})).map(l => karistir(l, r));

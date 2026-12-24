@@ -191,8 +191,21 @@ function denemeBitir(sureDoldu = false) {
 function denemeEkrani(x) {
   if (d.acik) { if (!A.kalanSure(d.acik, Date.now())) return denemeBitir(true); return denemeCoz(); }
   if (x !== undefined && d.denemeler[+x]) return raporEkrani(d.denemeler[+x]);
-  const { ilan, kadro } = ilanSec(), pay = sinavDersleri(), havuz = sorulabilir().filter(s => pay[s.ders]), n = havuz.length, dk = a => Math.round(a * ilan.sure / ilan.soru);
-  const ac = adet => dugme(`${adet} soru, ${dk(adet)} dakika`, () => { d.acik = A.denemeKur(havuz, { pay, adet, dakika: dk(adet), simdi: Date.now(), tohum: tohum() }); kaydet(); yonlen(); }, adet === ilan.soru ? 'primary' : '');
+  const { ilan, kadro } = ilanSec();
+  // 2025 görevde yükselme ilanı: müşavirlik ve serbest çalışma denemeleri bu kurala tabi değil.
+  const bolum = ilan.id === '2025' && kadro ? { ortakDersler: ilan.ortakKonular.map(k => k.ders).filter(Boolean), ortakYuzde: ilan.ortak } : null;
+  const pay = sinavDersleri(), havuz = sorulabilir().filter(s => pay[s.ders]), n = bolum ? ilan.soru : havuz.length, dk = a => Math.round(a * ilan.sure / ilan.soru);
+  const ac = adet => {
+    const dagilim = bolum && A.denemeBolumleri(havuz, adet, bolum), toplam = dagilim ? dagilim.reduce((n, x) => n + x.adet, 0) : adet;
+    const kismi = toplam < adet, dk_ = dk(toplam);
+    if (!toplam) return null;
+    const tus = dugme(`${toplam} soru, ${dk_} dakika${kismi ? ' · Kısmi' : ''}`, () => {
+      d.acik = A.denemeKur(havuz, { pay, bolum, adet, dakika: dk_, simdi: Date.now(), tohum: tohum() }); kaydet(); yonlen();
+    }, adet === ilan.soru && !kismi ? 'primary' : '');
+    if (!dagilim) return tus;
+    const [o, z] = dagilim;
+    return kutu('div', '', tus, el('p', `${o.adet} ortak · ${z.adet} göreve özel${kismi ? ` (hedef ${o.hedef} / ${z.hedef}; soru havuzu yetersiz)` : ''}`, 'muted'));
+  };
   return sayfa('Deneme Sınavı', 'Süre işler, cevaplar sınav bitene kadar gösterilmez. Sayfa kapansa da kaldığın yerden sürer.',
     kutu('section', 'panel', el('h2', (kadro ? kadro.ad + ' · ' : '') + ilan.ad), el('p', ilan.ozet), kutu('div', 'ak-dugmeler', ...[...new Set([20, 40, ilan.soru].map(a => Math.min(a, n)))].map(ac)), el('p', `Bu deneme ${kadro ? 'kadronun hazır olan derslerini' : 'hazır olan dersleri'} kapsar: ${D.dersler.filter(r => pay[r.id]).map(r => r.kisa).join(', ')}. İlandaki diğer konular daha hazır olmadığı için gerçek sınavın tamamını temsil etmez.`, 'ak-not'), el('p', ilan.puanNotu, 'muted')),
     d.denemeler.length ? kutu('section', 'panel', el('h2', 'Önceki denemeler'), denemeListesi()) : null);
