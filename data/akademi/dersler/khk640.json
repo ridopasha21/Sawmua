@@ -61,25 +61,33 @@
     {
      "ad": "Silah yetkisi",
      "basliklar": [
-      "Yetkili olanlardan bazıları",
-      "Listede olmayanlardan bazıları"
+      "Unvan",
+      "m.39 listesinde mi?"
      ],
      "satirlar": [
       [
        "Gümrük Müdürü ve yardımcısı",
-       "Muayene memuru"
+       "Evet"
       ],
       [
        "Kaçakçılık ve İstihbarat Müdürü",
-       "Şef"
+       "Evet"
       ],
       [
        "Bölge Amiri, Kısım Amiri",
-       "Veznedar"
+       "Evet"
       ],
       [
        "Gümrük Muhafaza Memuru",
-       "Memur"
+       "Evet"
+      ],
+      [
+       "Gümrük Muayene Memuru",
+       "Hayır"
+      ],
+      [
+       "Şef, veznedar",
+       "Hayır"
       ]
      ]
     }

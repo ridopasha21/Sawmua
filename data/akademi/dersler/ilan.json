@@ -87,21 +87,29 @@
     {
      "ad": "Miktara bakılır mı?",
      "basliklar": [
-      "Bakılır",
-      "Bakılmaz"
+      "Eşya veya fiil",
+      "Miktara"
      ],
      "satirlar": [
       [
-       "Akaryakıt, sigara, tütün",
-       "Uyuşturucu, silah ve mühimmat"
+       "Akaryakıt, sigara, tütün, alkollü içki",
+       "Bakılır"
       ],
       [
-       "Et, çay, şeker, zeytin",
-       "Tarihi eser, sahte para, altın"
+       "Et, çay, şeker, zeytin, canlı hayvan",
+       "Bakılır"
       ],
       [
-       "Canlı hayvan, alkollü içki",
-       "Göçmen kaçakçılığı, GDO’lu ürün"
+       "Uyuşturucu, silah ve mühimmat",
+       "Bakılmaz"
+      ],
+      [
+       "Tarihi eser, sahte para, altın",
+       "Bakılmaz"
+      ],
+      [
+       "Göçmen kaçakçılığı, GDO’lu ürün",
+       "Bakılmaz"
       ]
      ]
     }
