@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye silah, uyuşturucu, eski eser ve gemi dersleri
+
+- Beş yeni ders: 6136 sayılı Kanun (silah ve bıçak), 2313 sayılı Kanun (uyuşturucu maddeler), 2863 sayılı Kanun (kültür varlıkları; ilandaki Birinci, Üçüncü ve Altıncı Bölümler), Limanlar Arası Deniz Taşımalarında Gümrük Gözetimi Tebliği, Dış Hatlara Sefer Yapan Gemilere Giriş Yönetmeliği.
+- 9 konu, 60 soru. Akademi’de artık 75 ders, 1515 soru var.
+
 ## 24.12.2026: Akademi’ye kambiyo, aklama, kabotaj ve işleme rejimleri
 
 - Beş yeni ders: Kambiyo Mevzuatı (1567 sayılı Kanun, 32 sayılı Karar, İhracat Bedelleri Tebliği), 5549 sayılı Kanun (yolcunun gümrüğe nakit açıklaması dahil), 815 sayılı Kabotaj Kanunu, Hariçte İşleme Tebliği (2007/5), Dahilde İşleme Tebliği (2006/12).

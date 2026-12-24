@@ -2,7 +2,7 @@
 // Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
 export const ANAHTAR = 'sawmua-akademi-v1';
 export const HARF = 'ABCDE';
-export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic', 'muafiyet', 'kolay', 'konteyner', 'ithalat', 'khk640', '5326', 'disiplin', 'hastalik', 'ilan', 'sonkontrol', 'ihracatyon', 'musavirlik', 'varisoncesi', 'nihai', 'gecicihrac', 'kontrolalti', 'ygm', 'onaylanmis', 'hizlikargo', 'atakarnesi', 'btb', 'tahsilat', 'karatasitlari', 'transit', 'tir', 'kambiyo', '5549', 'kabotaj', 'haricisleme', 'dahildeisleme']);
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic', 'muafiyet', 'kolay', 'konteyner', 'ithalat', 'khk640', '5326', 'disiplin', 'hastalik', 'ilan', 'sonkontrol', 'ihracatyon', 'musavirlik', 'varisoncesi', 'nihai', 'gecicihrac', 'kontrolalti', 'ygm', 'onaylanmis', 'hizlikargo', 'atakarnesi', 'btb', 'tahsilat', 'karatasitlari', 'transit', 'tir', 'kambiyo', '5549', 'kabotaj', 'haricisleme', 'dahildeisleme', '6136', '2313', '2863', 'denizgozetim', 'gemigiris']);
 export const BELGELER = Object.freeze({
   '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
   '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },
@@ -77,6 +77,11 @@ export const BELGELER = Object.freeze({
   '20.5.8914391': { ad: 'Türk Parası Kıymetini Koruma Hakkında 32 Sayılı Karar', kisa: '32 sayılı Karar', metin: 'mevzuat/metin/20.5.8914391.json', site: true },
   '9.5.24798': { ad: 'İhracat Bedelleri Hakkında Tebliğ (Tebliğ No: 2018-32/48)', kisa: 'İhracat Bedelleri Tebliği', metin: 'mevzuat/metin/9.5.24798.json', site: true },
   '9.5.10868': { ad: 'Dahilde İşleme Rejimi Tebliği (İhracat: 2006/12)', kisa: 'Dahilde İşleme Tebliği', metin: 'mevzuat/metin/9.5.10868.json', site: true },
+  '1.3.6136': { ad: '6136 sayılı Ateşli Silahlar ve Bıçaklar ile Diğer Aletler Hakkında Kanun', kisa: '6136 sayılı Kanun', metin: 'mevzuat/metin/1.3.6136.json', site: true },
+  '1.3.2313': { ad: '2313 sayılı Uyuşturucu Maddelerin Murakabesi Hakkında Kanun', kisa: '2313 sayılı Kanun', metin: 'mevzuat/metin/1.3.2313.json', site: true },
+  '1.5.2863': { ad: '2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanunu', kisa: '2863 sayılı Kanun', metin: 'mevzuat/metin/1.5.2863.json', site: true },
+  '9.5.18454': { ad: 'Limanlar Arası Deniz Taşımalarında Gümrük Gözetim ve Kontrolü Tebliği', kisa: 'Deniz Gözetim Tebliği', metin: 'mevzuat/metin/9.5.18454.json', site: true },
+  '3.5.51806': { ad: 'Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik', kisa: 'Gemilere Giriş Yönetmeliği', metin: 'mevzuat/metin/3.5.51806.json', site: true },
 });
 export const resmiAdres = belge => { const [tur, tertip, no] = belge.split('.'); return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`; };
 export const dayanakAdi = d => `${BELGELER[d.belge].kisa} m.${d.madde}` + (d.fikra ? ` (${d.fikra})` : '');
