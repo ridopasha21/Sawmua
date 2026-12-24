@@ -1,0 +1,507 @@
+{
+ "id": "varisoncesi",
+ "ad": "Varış Öncesi Gümrük İşlemleri Tebliği (Seri No: 1)",
+ "kisa": "Varış Öncesi Tebliği",
+ "belge": "9.5.31219",
+ "aciklama": "Eşya yoldayken beyanname açma: izin, BS-18, hat ve saha çıkışı.",
+ "konular": [
+  {
+   "id": "basvuru",
+   "ad": "Kim, hangi eşya için izin alır?",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Varış öncesi gümrükleme izninin koşullarını, başvuru yerini ve süresini bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden böyle bir kolaylık var?",
+     "m": [
+      "1",
+      "5"
+     ],
+     "p": [
+      "Gemi limana yanaşınca beyannameye başlarsan eşya günlerce bekler. Fabrika hammaddesini bekliyorsa üretim durur. Tebliğ bu yüzden işlemin eşya yoldayken başlamasına izin verir.",
+      "Kapsam dardır. Eşya, yerli üretimde girdi olabilecek türden olmalı; konteynerle denizden veya havayoluyla gelmeli; rejim serbest dolaşıma giriş ya da dahilde işleme olmalıdır. Eşya listesini Gümrükler Genel Müdürlüğü belirler."
+     ],
+     "ornek": "Bir fabrika plastik hammaddeyi konteynerle getiriyor: listede varsa yararlanabilir. Aynı hammaddeyi TIR’la getirirse yararlanamaz."
+    },
+    {
+     "b": "Firmada aranan güven",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Eşyayı görmeden işlem yapıyorsan firmaya güvenmen gerekir. Bu yüzden firma Türkiye’de yerleşik, en az üç yıldır çalışan, sanayici olan ve yılda en az beş milyon dolar fiili ihracat yapan bir firma olmalıdır.",
+      "Geçmişi de temiz olmalıdır. Yöneticilerinde kaçakçılık, sahtecilik gibi suçlardan mahkûmiyet bulunmaz; ödenmemiş vergi ve ceza borcu olmaz. Mali durumu ve kayıt düzenini yeminli mali müşavir olumlu raporla gösterir."
+     ],
+     "ornek": "Firma son on iki ayda 1.000 beyanname işlemiş, 25’inde vergi kaybından ceza almış. Oran yüzde 2,5 olur; sınır yüzde 2 olduğu için koşul sağlanmaz.",
+     "dikkat": "Oranlar üç yılın toplamına değil, her on iki aylık döneme ayrı ayrı uygulanır."
+    },
+    {
+     "b": "Kimden bu koşullar aranmaz?",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Yetkilendirilmiş yükümlü sertifikası olan firma daha sıkı bir elekten zaten geçmiştir. Ondan yeni başvuru istenmez, doğrudan yararlanır.",
+      "Resmî daireler ve sermayesinin tamamı devletin olan kuruluşlar başvurur ama m.4’teki koşullar onlardan aranmaz."
+     ],
+     "dikkat": "Yetkilendirilmiş yükümlü başvurmaz; kamu kuruluşu başvurur, yalnız koşullardan muaftır."
+    },
+    {
+     "b": "Başvuru, süre ve iptal",
+     "m": [
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Başvuru, şirket merkezinin bulunduğu ilin bağlı olduğu bölge müdürlüğüne yapılır. Eksik belge varsa 30 gün verilir; tamamlanmazsa başvuru gerekçesiyle reddedilir.",
+      "İzin, verildiği yılı izleyen takvim yılından sonraki üçüncü yılın son gününde biter. Uzatmak isteyen firma, bittiği yılın Kasım ayında yeniden başvurur."
+     ],
+     "ornek": "İzin 2026’da verildi. İzleyen takvim yılı 2027’dir. Onu takip eden üçüncü yıl 2030 olur; izin 31.12.2030’da biter. Uzatma başvurusu Kasım 2030’da yapılır."
+    }
+   ],
+   "temel": [
+    "Bu tebliğ, eşya daha yoldayken gümrük işlemine başlamayı sağlar.",
+    "Herkes yararlanamaz. Firma ya izin alır ya da yetkilendirilmiş yükümlü olur.",
+    "Eşya konteynerle denizden veya havayoluyla gelmelidir."
+   ],
+   "sinav": [
+    "Yalnız serbest dolaşıma giriş ve dahilde işleme rejiminde uygulanır (m.1).",
+    "Başvuru sahibi en az üç yıldır faaliyette olmalı ve yılda en az beş milyon dolar fiili ihracat yapmış olmalıdır (m.4).",
+    "Yetkilendirilmiş yükümlü ayrıca başvurmaz, doğrudan yararlanır (m.6).",
+    "Eksik belge için 30 gün süre verilir (m.7).",
+    "Uzatma başvurusu, iznin bittiği yılın Kasım ayında yapılır (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Vergi kaybına yol açan ihlalde sınır yüzde iki, usulsüzlükte yüzde beştir. Oran, son üç yılın her on iki ayı için ayrı hesaplanır."
+    },
+    {
+     "m": "5",
+     "p": "Hangi eşyanın yararlanacağını Gümrükler Genel Müdürlüğü belirler ve Bakanlık sitesinde duyurur."
+    },
+    {
+     "m": "8",
+     "p": "Yanlış bilgiyle alınan, koşulu kaybedilen veya taahhüdüne uyulmayan izin iptal edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İzinli firma ile yetkilendirilmiş yükümlü",
+     "basliklar": [
+      "Konu",
+      "İzinli firma",
+      "Yetkilendirilmiş yükümlü"
+     ],
+     "satirlar": [
+      [
+       "Başvuru",
+       "Bölge müdürlüğüne yapılır",
+       "Gerekmez"
+      ],
+      [
+       "m.4 koşulları",
+       "Aranır",
+       "Aranmaz"
+      ],
+      [
+       "Yararlanma süresi",
+       "İzin süresince",
+       "Sertifika geçerli oldukça"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "Türkiye Gümrük Bölgesine gelişinden önce başlanabilmesine",
+     "anlam": "Tebliğin bütün amacı budur."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "yılda asgari beş milyon FOB/ABD doları tutarında fiili ihracat",
+     "anlam": "İhracat eşiği."
+    },
+    {
+     "m": "6",
+     "f": "3",
+     "alinti": "Yetkilendirilmiş yükümlü statüsü sahiplerinden ayrıca başvuru alınmaz",
+     "anlam": "Doğrudan yararlanma."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "başvuru sahibine 30 günlük süre verilir",
+     "anlam": "Eksik tamamlama süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "varisoncesi-basvuru-k1",
+     "deste": "sayi",
+     "on": "Yıllık en az fiili ihracat?",
+     "arka": "5 milyon ABD doları (FOB)",
+     "m": "4"
+    },
+    {
+     "id": "varisoncesi-basvuru-k2",
+     "deste": "sure",
+     "on": "En az faaliyet süresi?",
+     "arka": "3 yıl",
+     "m": "4"
+    },
+    {
+     "id": "varisoncesi-basvuru-k3",
+     "deste": "oran",
+     "on": "Vergi kaybı doğuran ihlal sınırı?",
+     "arka": "Beyannamelerin yüzde 2’si",
+     "m": "4"
+    },
+    {
+     "id": "varisoncesi-basvuru-k4",
+     "deste": "oran",
+     "on": "Usulsüzlük cezası sınırı?",
+     "arka": "Beyannamelerin yüzde 5’i",
+     "m": "4"
+    },
+    {
+     "id": "varisoncesi-basvuru-k5",
+     "deste": "sure",
+     "on": "Eksik belge süresi?",
+     "arka": "30 gün",
+     "m": "7"
+    },
+    {
+     "id": "varisoncesi-basvuru-k6",
+     "deste": "makam",
+     "on": "Başvuru nereye yapılır?",
+     "arka": "Şirket merkezinin bağlı olduğu bölge müdürlüğüne",
+     "m": "6"
+    },
+    {
+     "id": "varisoncesi-basvuru-k7",
+     "deste": "makam",
+     "on": "Eşyayı kim belirler?",
+     "arka": "Gümrükler Genel Müdürlüğü",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu tebliğden yararlanabilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Eşya konteynerle denizden veya havayoluyla mı geliyor?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Rejim serbest dolaşıma giriş veya dahilde işleme mi?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Firma yetkilendirilmiş yükümlü mü?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "i"
+       ]
+      ]
+     },
+     "n": {
+      "sonuc": "Bu tebliğ uygulanmaz.",
+      "m": "1"
+     },
+     "y": {
+      "sonuc": "Ayrıca başvurmadan yararlanır.",
+      "m": "6"
+     },
+     "i": {
+      "sonuc": "Önce bölge müdürlüğüne başvurup izin alır.",
+      "m": "6"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 vergi kaybı, 5 usulsüzlük, 5 milyon ihracat, 3 yıl faaliyet."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kasım: yıl bitmeden izin yenilenir."
+    }
+   ],
+   "tuzak": [
+    "Karayoluyla gelen eşya kapsamda değildir.",
+    "Yüzde iki ile yüzde beş yer değiştirilerek sorulabilir.",
+    "Yetkilendirilmiş yükümlünün sertifikası askıya alınırsa yararlanması da o gün durur."
+   ]
+  },
+  {
+   "id": "islem",
+   "ad": "Beyannameden sahadan çıkışa",
+   "dk": 25,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "amac": "BS-18 kodlu beyannamenin varıştan önce ve sonra nasıl yürüdüğünü öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Beyannamenin dayanağı: özet beyan",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Eşya ortada yokken neyi beyan edeceksin? Taşıyıcının verdiği özet beyanı. Bu yüzden önce tescil edilmiş bir özet beyan bulunmalıdır. Beyannamede BS kutusuna BS-18 yazılır; sistem işlemin bu usulle yürüdüğünü buradan anlar.",
+      "Beyanname, özet beyanın ilgili satırındaki eşyanın hepsini kapsamalıdır. Satır bölünürse gelen eşya ile beyanname eşleştirilemez."
+     ],
+     "ornek": "Özet beyanın 3. satırında 40 palet var. Firma şimdilik 25 paleti beyan etmek istiyor. BS-18 ile bu yapılamaz; satırın tamamı beyan edilir."
+    },
+    {
+     "b": "Hat neden gizli tutulur?",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Firma eşya yoldayken muayeneye düştüğünü öğrenirse önlem alabilir. Bunu engellemek için hat, varış bildirimi onaylanana kadar bildirilmez.",
+      "Bu sürede belge kontrolü yapılabilir. Ama belge kontrolünün temiz çıkması son söz değildir: varış onayına kadar beyanname muayeneye çevrilebilir."
+     ],
+     "dikkat": "“Belge kontrolü bitti, artık muayene olmaz” ifadesi yanlıştır."
+    },
+    {
+     "b": "Eşya geldi: sarı, yeşil ve kırmızı",
+     "m": [
+      "13",
+      "14",
+      "15"
+     ],
+     "p": [
+      "Sarı veya yeşil hatta vergi ödenmiş ya da teminata bağlanmışsa, varış onayıyla beyanname serbest dolaşımda kapanmış, dahilde işlemede kapatılabilir olur. Geçici depolama kaydı yapılmaz; konteyner sahadan çıkar.",
+      "Kırmızı hatta kolaylık biter. BS-18 kodu iptal edilir, eşyanın geçici depolama girişi yapılır ve olağan muayene yürür."
+     ],
+     "ornek": "Uçakla gelen eşyanın vergisi varış bildirimi onaylandıktan sonra ödendi. Bu mümkündür; havayolu için tebliğ açıkça izin verir."
+    },
+    {
+     "b": "Eşya gelmezse veya bilgi değişirse",
+     "m": [
+      "11",
+      "12",
+      "16"
+     ],
+     "p": [
+      "Konteyner gemiye yüklenmemiş olabilir. Eşya boşaltma listesinde yoksa beyanname, yükümlünün talebiyle iptal edilir. Vergi ödenmişse geri verme hükümleri uygulanır.",
+      "Özet beyan varıştan önce değişirse ya da iptal edilirse iki yol vardır: beyanname talep üzerine iptal edilir veya idare gerekli düzeltmeyi yapıp işlemi tamamlar. Eşya çıktıktan sonra da iş bitmez; belgeler sonradan kontrolle incelenir ve firmanın koşulları taşıyıp taşımadığına bakılır."
+     ],
+     "ornek": "Vergisi ödenmiş BS-18 beyannamesindeki konteyner boşaltma listesinde yok. Yükümlü iptal ister, ardından geri verme başvurusunda bulunur."
+    }
+   ],
+   "temel": [
+    "Beyanname, eşya gelmeden özet beyana dayanılarak açılır.",
+    "Memur hangi hatta düştüğünü bilir ama firma, varış bildirimi onaylanana kadar öğrenemez.",
+    "Sarı ve yeşilde eşya, geçici depolama kaydı yapılmadan sahadan çıkar."
+   ],
+   "sinav": [
+    "Tescil edilmiş özet beyan olmadan beyanname açılamaz (m.9).",
+    "Beyannamenin BS kutusuna BS-18 yazılır (m.9).",
+    "Hat bilgisi varış bildirimi onayına kadar yükümlüye bildirilmez (m.10).",
+    "Kırmızı hatta BS-18 iptal edilir, geçici depolama girişi yapılır (m.13).",
+    "Boşaltma listesinde olmayan eşyanın beyannamesi yükümlünün talebiyle iptal edilir (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "Beyanname, özet beyanın ilgili satırındaki eşyanın tamamını kapsar. Satırın yarısı için beyanname açılamaz."
+    },
+    {
+     "m": "10",
+     "p": "Belge kontrolü yapılmış beyanname bile varış onayına kadar fiziki muayeneye gönderilebilir."
+    },
+    {
+     "m": "14",
+     "p": "Havayolunda vergi, varış bildiriminden sonra da ödenebilir veya teminata bağlanabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hatta göre sonuç",
+     "basliklar": [
+      "Hat",
+      "Geçici depolama kaydı",
+      "BS-18"
+     ],
+     "satirlar": [
+      [
+       "Sarı veya yeşil",
+       "Yapılmaz",
+       "Kalır"
+      ],
+      [
+       "Kırmızı",
+       "Giriş kaydı yapılır",
+       "İptal edilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "tescil edilmiş statüde bir özet beyanın bulunması gereklidir",
+     "anlam": "İlk koşul."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "varış bildirimi onayına kadar yükümlülere bildirilmez",
+     "anlam": "Hat gizli kalır."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "geçici depolama giriş-çıkış kaydı yapılmaz",
+     "anlam": "Sarı ve yeşil hat."
+    },
+    {
+     "m": "9",
+     "f": "3",
+     "alinti": "eşyanın tamamını kapsaması gerekir",
+     "anlam": "Satır bölünmez."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "varisoncesi-islem-k1",
+     "deste": "kavram",
+     "on": "Varış öncesi işlemin basitleştirilmiş usul kodu?",
+     "arka": "BS-18",
+     "m": "9"
+    },
+    {
+     "id": "varisoncesi-islem-k2",
+     "deste": "kavram",
+     "on": "Beyanname için önce ne tescil edilmeli?",
+     "arka": "Özet beyan",
+     "m": "9"
+    },
+    {
+     "id": "varisoncesi-islem-k3",
+     "deste": "kavram",
+     "on": "Kırmızı hatta BS-18’e ne olur?",
+     "arka": "İptal edilir",
+     "m": "13"
+    },
+    {
+     "id": "varisoncesi-islem-k4",
+     "deste": "kavram",
+     "on": "Hat ne zaman öğrenilir?",
+     "arka": "Varış bildirimi onayıyla",
+     "m": "10"
+    },
+    {
+     "id": "varisoncesi-islem-k5",
+     "deste": "kavram",
+     "on": "Dahilde işleme beyannamesi hangi statüye gelir?",
+     "arka": "Kapatılabilir",
+     "m": "14"
+    },
+    {
+     "id": "varisoncesi-islem-k6",
+     "deste": "kavram",
+     "on": "Serbest dolaşım beyannamesi hangi statüye gelir?",
+     "arka": "Kapanmış",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Gemi gelmeden biten işlem",
+    "adimlar": [
+     {
+      "ad": "Özet beyan",
+      "sure": "Tescil edilmiş",
+      "ayrinti": "Beyannamenin dayanağıdır (m.9)."
+     },
+     {
+      "ad": "Beyanname",
+      "sure": "BS-18",
+      "ayrinti": "Özet beyan satırının tamamı için verilir (m.9)."
+     },
+     {
+      "ad": "Kontrol",
+      "sure": "Hat gizli",
+      "ayrinti": "Belge kontrolü yapılır ya da belge kontrolü de aranmaz (m.10)."
+     },
+     {
+      "ad": "Varış onayı",
+      "sure": "Hat görünür",
+      "ayrinti": "Vergi ödenmişse beyanname kapanır (m.14)."
+     },
+     {
+      "ad": "Saha çıkışı",
+      "sure": "Sarı ve yeşil",
+      "ayrinti": "Geçici depolama kaydı yapılmadan çıkar (m.13, 15)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "BS-18: gelmeden bitir."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Kırmızı yanınca eşya sıraya girer: kod silinir, depoya kaydolur."
+    }
+   ],
+   "tuzak": [
+    "Hat bilgisi beyanname tescilinde değil, varış bildirimi onayında öğrenilir.",
+    "Belge kontrolünün bitmesi, muayene ihtimalini bitirmez.",
+    "“Kapanmış” serbest dolaşımın, “kapatılabilir” dahilde işlemenin statüsüdür."
+   ]
+  }
+ ]
+}

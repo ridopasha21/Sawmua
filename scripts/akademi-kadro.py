@@ -40,7 +40,9 @@ GUMRUK = [
     ('2009/15481 sayılı Karar: muafiyetler ve geçici ithalat', 'muafiyet'), ('Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği', 'kolay'),
     ('Gümrüksüz Satış Mağazaları Yönetmeliği', 'gsm'), ('Tasfiye Yönetmeliği', 'tasfiye'), ('Gümrük Uzlaşma Yönetmeliği', 'uzlasma'),
     ('Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği', 'sonkontrol'), ('Konteynerlerle İlgili Gümrük Sözleşmesi Yönetmeliği', 'konteyner'),
-    ('Gümrük genel tebliğleri (transit, geçici ithalat, hariçte işleme, posta ve hızlı kargo)', None), ('Yetkilendirilmiş Gümrük Müşavirliği Tebliği', None),
+    ('Yetkilendirilmiş Gümrük Müşavirliği Tebliği', 'ygm'), ('Onaylanmış Kişi Statüsü Tebliği', 'onaylanmis'), ('Varış Öncesi Gümrük İşlemleri Tebliği', 'varisoncesi'),
+    ('Nihai Kullanım Tebliği', 'nihai'), ('Hariçte İşleme ve Geçici İhracat Tebliği', 'gecicihrac'), ('Gümrük Kontrolü Altında İşleme Tebliği', 'kontrolalti'),
+    ('Öbür gümrük genel tebliğleri (transit, geçici ithalat, posta ve hızlı kargo)', None),
 ]
 KACAK = [
     ('5607 sayılı Kaçakçılıkla Mücadele Kanunu', '5607'), ('Elkonulan Eşya ve Alıkonulan Taşıtlar Yönetmeliği', 'elkoyma'),
@@ -146,6 +148,12 @@ DERS = [
     (r'ihracat yönetmeliği$', 'ihracatyon'),
     (r'1972 konteynerlerle ilgili gümrük sözleşmesi.*yönetmelik$', 'konteyner'),
     (r'ithalat mevzuatı|3577 sayılı ithalatta haksız rekabetin|ithalat rejimi? kararı 3350', 'ithalat'),
+    (r'gümrük genel tebliği ?\(varış öncesi', 'varisoncesi'),
+    (r'gümrük genel tebliği ?\(nihai kullanım', 'nihai'),
+    (r'gümrük genel tebliği ?\(hariçte işleme', 'gecicihrac'),
+    (r'gümrük genel tebliği ?\(gümrük kontrolü altında işleme', 'kontrolalti'),
+    (r'yetkilendirilmiş gümrük müşavirliği tebliği', 'ygm'),
+    (r'onaylanmış kişi statüsüne ilişkin gümrük genel tebliği', 'onaylanmis'),
 ]
 
 

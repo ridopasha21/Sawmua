@@ -1,0 +1,1111 @@
+{
+ "id": "ygm",
+ "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+ "kisa": "Yetkilendirilmiş Müşavirlik",
+ "belge": "9.5.34846",
+ "aciklama": "Yetki belgesi, tespit kodları, rapor süreleri ve bağımsızlık kuralları.",
+ "konular": [
+  {
+   "id": "yetki",
+   "ad": "Yetki belgesi",
+   "dk": 25,
+   "maddeler": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "21",
+    "23"
+   ],
+   "amac": "Yetki belgesinin nasıl alındığını, yenilendiğini, iade edildiğini ve vekâletin sınırlarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Kim bu kişi?",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Gümrük müşaviri, firmanın işini takip eder; firmanın yanında durur. Yetkilendirilmiş gümrük müşaviri ise gümrüğün gözü gibidir: bakar, sayar, rapor yazar. İkisi aynı anda yapılamaz. Bu yüzden iş takip eden şirkette ortaklığı olan, başvurmadan önce ayrılmak zorundadır.",
+      "Aranan nitelikler Gümrük Yönetmeliği’nin 576. maddesindedir. Tebliğ yalnız başvurunun nasıl yapılacağını anlatır."
+     ]
+    },
+    {
+     "b": "Başvuru ve belge",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Başvuru Genel Müdürlüğe yapılır. Dosyada başvuru formu, taahhütname, vekâlet bildirgesi ve diploma bulunur. Şirket çatısı altında çalışacaksa ortaklık belgeleri de eklenir. Başvuru en geç altmış günde sonuçlanır.",
+      "Vekâlet bildirgesi baştan istenir, çünkü antrepo kapısı müşavir hastalandı diye kapanamaz."
+     ],
+     "ornek": "Başvuru 1 Şubat’ta kayda alındı. Altmış gün 2 Nisan’da dolar (Şubat 28 gün ise); sonuç bu tarihe kadar verilmelidir."
+    },
+    {
+     "b": "Yenileme mi, değiştirme mi?",
+     "m": [
+      "8",
+      "9",
+      "10"
+     ],
+     "p": [
+      "Kişi aynı, bilgisi değişti: yenileme. Evlenip soyadı değişen müşavir belgesini yeniler. Çalıştığı şirket unvan değiştirdiyse yine yeniler.",
+      "Kişi başka firmaya geçti: değiştirme. Yeni ortaklığı gösteren belgeyle başvurur.",
+      "Görevi bırakmak isteyen, belgesini iade eder ve bir yıl yeni belge alamaz. Bu bekleme, işine geldiğinde girip çıkmayı önler."
+     ],
+     "dikkat": "Yenileme ve değiştirme günlük dilde yakın anlamlıdır; sınavda birbirinin yerine konur."
+    },
+    {
+     "b": "Vekâlet ve belgenin geri alınması",
+     "m": [
+      "21",
+      "23"
+     ],
+     "p": [
+      "Kısa yokluklarda vekil otuz güne kadar işi sürdürür; mücbir sebepte Genel Müdürlük süreyi uzatabilir. Belge iptal edilir veya geri alınırsa vekâlet bir takvim yılında toplam altmış günü geçemez.",
+      "Vekil “ben yalnız yerine baktım” diyemez; asıl yetkiliyle birlikte müteselsilen sorumludur.",
+      "Sahte belgeyle alınan yetki geri alınır ve kişi bir daha yetkilendirilmez."
+     ],
+     "ornek": "Müşavir 25 gün ameliyat izni aldı. Süre otuz günü aşmadığı için vekil işi sürdürür. İyileşmesi 45 gün sürecekse süreyi ancak Genel Müdürlük, mücbir sebep varsa uzatabilir."
+    }
+   ],
+   "temel": [
+    "Yetkilendirilmiş gümrük müşaviri iş takip etmez; gümrük adına tespit yapıp rapor yazar.",
+    "Bunun için gümrük müşavirinin ayrıca yetki belgesi alması gerekir.",
+    "Yanında, yokluğunda işi sürdürecek bir vekil gösterir."
+   ],
+   "sinav": [
+    "Başvuru Genel Müdürlüğe yapılır, en geç altmış günde sonuçlanır (m.6).",
+    "Dolaylı temsille çalışan şirkette ortaklığı olan, başvurudan önce ayrılmış olmalıdır (m.6).",
+    "Belgesini iade edene bir yıl yeni belge verilmez (m.10).",
+    "İzin ve hastalıkta vekâlet otuz günü aşamaz (m.21).",
+    "Sahte belgeyle alınan yetki belgesi geri alınır, kişiye bir daha verilmez (m.23)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Ad veya unvan değişirse belge süresi beklenmeden yenilenir."
+    },
+    {
+     "m": "9",
+     "p": "Ortağı olunan firma değişirse belge yenilenmez, değiştirilir; yeni belge düzenlenir."
+    },
+    {
+     "m": "21",
+     "p": "Vekil, yaptığı tespitten asıl yetkili ile birlikte müteselsilen sorumludur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yenileme, değiştirme, iade",
+     "basliklar": [
+      "Durum",
+      "İşlem"
+     ],
+     "satirlar": [
+      [
+       "Ad veya soyad değişti",
+       "Yenileme (m.8)"
+      ],
+      [
+       "Tüzel kişinin unvanı veya vergi numarası değişti",
+       "Yenileme (m.8)"
+      ],
+      [
+       "Ortağı olunan firma değişti",
+       "Değiştirme (m.9)"
+      ],
+      [
+       "Göreve devam etmek istemiyor",
+       "İade ve iptal (m.10)"
+      ],
+      [
+       "Meslekten çıkarma cezası",
+       "Geri alma (m.23)"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "en geç altmış gün içerisinde incelenerek sonuçlandırılır",
+     "anlam": "Başvurunun sonuçlanma süresi."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "bir yıl süreyle yetki belgesi verilmez",
+     "anlam": "İadenin sonucu."
+    },
+    {
+     "m": "21",
+     "f": "2",
+     "alinti": "otuz günü aşmamak üzere vekil tarafından",
+     "anlam": "Geçici yoklukta vekâlet."
+    },
+    {
+     "m": "23",
+     "f": "2",
+     "alinti": "bu kişilere bir daha yetki belgesi düzenlenmez",
+     "anlam": "Sahte belgenin sonucu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ygm-yetki-k1",
+     "deste": "sure",
+     "on": "Başvuru kaç günde sonuçlanır?",
+     "arka": "En geç 60 gün",
+     "m": "6"
+    },
+    {
+     "id": "ygm-yetki-k2",
+     "deste": "sure",
+     "on": "İade edene belge ne zaman verilmez?",
+     "arka": "1 yıl boyunca",
+     "m": "10"
+    },
+    {
+     "id": "ygm-yetki-k3",
+     "deste": "sure",
+     "on": "İzin ve hastalıkta vekâlet?",
+     "arka": "En çok 30 gün",
+     "m": "21"
+    },
+    {
+     "id": "ygm-yetki-k4",
+     "deste": "sure",
+     "on": "İptal ve geri almada vekâlet?",
+     "arka": "Takvim yılında toplam 60 gün",
+     "m": "21"
+    },
+    {
+     "id": "ygm-yetki-k5",
+     "deste": "makam",
+     "on": "Yetki belgesini kim düzenler?",
+     "arka": "Gümrükler Genel Müdürlüğü",
+     "m": "7"
+    },
+    {
+     "id": "ygm-yetki-k6",
+     "deste": "kavram",
+     "on": "Vekilin sorumluluğu?",
+     "arka": "Asıl yetkiliyle müteselsil",
+     "m": "21"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Belgede ne değişti?",
+    "gruplar": [
+     {
+      "ad": "Yenilenir",
+      "ogeler": [
+       {
+        "ad": "Süresi doldu",
+        "ayrinti": "Şartları taşıyorsa yenilenebilir (m.8)."
+       },
+       {
+        "ad": "Ad, soyad, unvan, vergi numarası",
+        "ayrinti": "Süre beklenmeden yenilenir (m.8)."
+       }
+      ]
+     },
+     {
+      "ad": "Değiştirilir",
+      "ogeler": [
+       {
+        "ad": "Ortağı olunan firma",
+        "ayrinti": "Yeni yetki belgesi düzenlenebilir (m.9)."
+       }
+      ]
+     },
+     {
+      "ad": "Biter",
+      "ogeler": [
+       {
+        "ad": "İade",
+        "ayrinti": "İptal edilir, bir yıl yenisi verilmez (m.10)."
+       },
+       {
+        "ad": "Sahte belge veya meslekten çıkarma",
+        "ayrinti": "Geri alınır, bir daha verilmez (m.23)."
+       },
+       {
+        "ad": "Ölüm",
+        "ayrinti": "Belge iptal edilir (m.23)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "60 gün sonuç, 1 yıl bekleme, 30 gün vekâlet."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Vekil de asıl da aynı raporun altındadır."
+    }
+   ],
+   "tuzak": [
+    "Ad değişikliği “değiştirme” değil, “yenileme” nedenidir.",
+    "İade eden bir yıl sonra yeniden başvurabilir; sahte belge kullanan başvuramaz."
+   ]
+  },
+  {
+   "id": "tespit",
+   "ad": "Tespit kodları",
+   "dk": 30,
+   "maddeler": [
+    "11",
+    "13"
+   ],
+   "amac": "Hangi kodun hangi işi anlattığını ve tespitin ne zaman zorunlu olmadığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kodları ezberlemeden okumak",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Harfler konuyu söyler: AN antrepo, GC geçici ithalat, GK gümrük kontrolü altında işleme, NK nihai kullanım, DR dahilde işleme rejimi, OK onaylanmış kişi, ZD zor durum, BD beyanname düzeltme, TK takas.",
+      "Menşe grubunda dört kod vardır: SK1 sonradan kontrol, INF4 tedarikçi beyanı, AT1 A.TR için serbest dolaşım durumu, EU2 onaylanmış ihracatçı başvurusudur. 2024’te üç kod eklendi: MH1 metal hurda, TP1 ticaret politikası önlemi, DK1 başka kurumların kontrolüne tabi eşyanın kullanım amacı."
+     ],
+     "ornek": "“Eşyanın üretimde öngörülen işte kullanılıp kullanılmadığı” sorulursa cevap NK1’dir."
+    },
+    {
+     "b": "Antrepoda kim, neye bakar?",
+     "m": [
+      "11",
+      "13"
+     ],
+     "p": [
+      "AN1’den AN5’e kadar olanlar dosya işidir: açma, genişletme, tadilat, adres, devir. AN6 ve AN8 kapı işidir: eşya girerken ve çıkarken orada durulur. AN7 altı ayda bir stok defterine bakar. AN9 elleçlemeyi izler.",
+      "AN6 ve AN8’i yapan kişi antreponun her açılış ve kapanışında gözetimi sağlar, kapıları mühürler. Antreponun sürekli işleri aynı kişiye verilir: özelde AN6, AN7, AN9; genelde AN7, AN8, AN9."
+     ],
+     "ornek": "Genel antrepoda mal giriş çıkışı için sözleşme yapılacak: kod AN8. Aynı antreponun elleçlemesi de aynı kişiye verilmelidir.",
+     "dikkat": "AN6 özel, AN8 geneldir. Seçeneklerde yerleri değiştirilir."
+    },
+    {
+     "b": "Sözleşme yoksa eşya giremez",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Geçerli AN6, AN7 ve AN8 sözleşmesi yapılmamış antrepoya eşya girişine izin verilmez. Üç yer bunun dışındadır: akaryakıt antrepoları, yolcu kapılarındaki gümrüksüz satış mağazaları ve gümrük idaresinin işlettiği antrepolar.",
+      "Müşavirin varlığı gümrüğün denetimini kaldırmaz. Müdürlük antrepoyu yılda en az iki kez denetler. Altı aylık AN7 yaptırılmadıysa müdür yardımcısı başkanlığında en az üç kişilik heyet sayım yapar."
+     ]
+    },
+    {
+     "b": "Ne zaman zorunlu değil?",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Küçük işte rapor ücreti yarardan fazla olabilir. DR1’de ithal eşyanın kıymeti on bin avroyu, SK1, GC1, GC2 ve GK1’de fatura toplamı 10.000 ABD dolarını aşmıyorsa tespit zorunlu değildir. SK1, GC1, GC2 ve GK1’de firma isterse yine yaptırabilir.",
+      "NK1’de ölçü teminattır: asgari ücret, alınan teminatı aşıyorsa zorunluluk yoktur. Sökülecek gemiler bunun dışındadır; onlarda tespit her durumda gerekir."
+     ],
+     "ornek": "Kontrole gelen ihraç faturası 9.800 ABD doları: SK1 zorunlu değildir. Fatura 10.000 ABD doları olsaydı yine zorunlu olmazdı; sınır aşılınca zorunludur."
+    },
+    {
+     "b": "Yakınlık yasağı",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Müşavir eşinin ve üçüncü derece dahil kan veya kayın hısımlarının işini yapamaz; boşanmış olması sonucu değiştirmez. Antrepo işleticisiyle ortaklığı bitmişse aynı antrepo için iki yıl bekler."
+     ],
+     "ornek": "Müşavir, eski eşinin kardeşinin antreposunda AN8 yapamaz. Evlilik bitse de kayın hısımlığına bağlı yasak sürer."
+    }
+   ],
+   "temel": [
+    "Her tespit işinin bir kodu vardır. Harfler konuyu, rakam işi gösterir.",
+    "AN antrepo, GC geçici ithalat, GK gümrük kontrolü altında işleme, NK nihai kullanımdır.",
+    "Küçük tutarlı bazı işlerde tespit yaptırmak zorunlu değildir."
+   ],
+   "sinav": [
+    "AN6 özel, AN8 genel antrepoda eşya giriş çıkışının tespitidir (m.11).",
+    "AN7, stok kayıtlarının altışar aylık dönemlerle tespitidir (m.11).",
+    "Geçerli AN6, AN7 ve AN8 sözleşmesi olmayan antrepoya kural olarak eşya konmaz (m.13).",
+    "Antrepolar yılda en az iki kez gümrük müdürlüğünce de denetlenir (m.13).",
+    "Üçüncü derece dahil kan ve kayın hısımının işi yapılamaz (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Özel antrepoda AN6, AN7 ve AN9; genel antrepoda AN7, AN8 ve AN9 aynı kişiye yaptırılır."
+    },
+    {
+     "m": "13",
+     "p": "AN7 yaptırılmamışsa sayımı, müdür yardımcısı başkanlığında en az üç kişilik heyet yapar."
+    },
+    {
+     "m": "13",
+     "p": "Antrepo işleticisiyle ortaklığı bitiren kişi, o antreponun tespitini iki yıl yapamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kodların anahtarı",
+     "basliklar": [
+      "Kod",
+      "Konu"
+     ],
+     "satirlar": [
+      [
+       "AN1–AN9",
+       "Genel ve özel antrepo"
+      ],
+      [
+       "GC1–GC2",
+       "Geçici ithalat"
+      ],
+      [
+       "GK1–GK2",
+       "Gümrük kontrolü altında işleme"
+      ],
+      [
+       "NK1",
+       "Nihai kullanım"
+      ],
+      [
+       "DR1–DR2",
+       "Dahilde işleme"
+      ],
+      [
+       "SK1, INF4, AT1, EU2",
+       "Menşe"
+      ],
+      [
+       "OK1",
+       "Onaylanmış kişi"
+      ],
+      [
+       "ZD1",
+       "Çok zor durum"
+      ],
+      [
+       "BD1",
+       "Beyanname düzeltme"
+      ],
+      [
+       "TK1",
+       "Takasta KKDF muafiyeti"
+      ],
+      [
+       "MH1, TP1, DK1",
+       "Metal hurda, önlem kapsamı, kullanım amacı"
+      ]
+     ]
+    },
+    {
+     "ad": "Tespit ne zaman zorunlu değil?",
+     "basliklar": [
+      "İşlem",
+      "Sınır"
+     ],
+     "satirlar": [
+      [
+       "DR1",
+       "İthal eşyanın kıymeti on bin avroyu aşmıyorsa"
+      ],
+      [
+       "SK1",
+       "Fatura toplamı 10.000 ABD dolarını aşmıyorsa"
+      ],
+      [
+       "GC1, GC2, GK1",
+       "Fatura toplamı 10.000 ABD dolarını aşmıyorsa"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "antrepoda stok kayıtlarının altışar aylık dönemler itibariyla tespitini",
+     "anlam": "AN7."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "yılda en az iki defa denetlenir",
+     "anlam": "İdarenin kendi denetimi."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "sözleşmenin bir yıl süreli olarak yapılması gerekir",
+     "anlam": "AN6, AN7 ve AN8 sözleşmesi."
+    },
+    {
+     "m": "13",
+     "f": "9",
+     "alinti": "iki yıl geçmedikçe aynı antreponun tespit işlemlerini yapamazlar",
+     "anlam": "Eski ortaklık yasağı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ygm-tespit-k1",
+     "deste": "kavram",
+     "on": "AN6 neyi tespit eder?",
+     "arka": "Özel antrepoya eşya giriş çıkışını",
+     "m": "11"
+    },
+    {
+     "id": "ygm-tespit-k2",
+     "deste": "kavram",
+     "on": "AN8 neyi tespit eder?",
+     "arka": "Genel antrepoya eşya giriş çıkışını",
+     "m": "11"
+    },
+    {
+     "id": "ygm-tespit-k3",
+     "deste": "kavram",
+     "on": "AN9?",
+     "arka": "Elleçleme işlemleri",
+     "m": "11"
+    },
+    {
+     "id": "ygm-tespit-k4",
+     "deste": "kavram",
+     "on": "ZD1?",
+     "arka": "Taksit isteyenin çok zor durumda olup olmadığı",
+     "m": "11"
+    },
+    {
+     "id": "ygm-tespit-k5",
+     "deste": "kavram",
+     "on": "NK1?",
+     "arka": "Eşyanın nihai kullanıma tahsis edilip edilmediği",
+     "m": "11"
+    },
+    {
+     "id": "ygm-tespit-k6",
+     "deste": "sayi",
+     "on": "Antrepo yılda en az kaç kez denetlenir?",
+     "arka": "2",
+     "m": "13"
+    },
+    {
+     "id": "ygm-tespit-k7",
+     "deste": "sure",
+     "on": "AN6, AN7, AN8 sözleşme süresi?",
+     "arka": "1 yıl",
+     "m": "13"
+    },
+    {
+     "id": "ygm-tespit-k8",
+     "deste": "sayi",
+     "on": "SK1’de zorunluluk sınırı?",
+     "arka": "10.000 ABD doları",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Kod haritası",
+    "gruplar": [
+     {
+      "ad": "Antrepo kapısı",
+      "ogeler": [
+       {
+        "ad": "AN6",
+        "ayrinti": "Özel antrepoda giriş ve çıkış (m.11)."
+       },
+       {
+        "ad": "AN8",
+        "ayrinti": "Genel antrepoda giriş ve çıkış (m.11)."
+       },
+       {
+        "ad": "AN9",
+        "ayrinti": "Elleçleme (m.11)."
+       }
+      ]
+     },
+     {
+      "ad": "Antrepo dosyası",
+      "ogeler": [
+       {
+        "ad": "AN1–AN4",
+        "ayrinti": "Açma, genişletme veya daraltma, tadilat, adres değişikliği (m.11)."
+       },
+       {
+        "ad": "AN5",
+        "ayrinti": "Devir (m.11)."
+       },
+       {
+        "ad": "AN7",
+        "ayrinti": "Altı aylık stok tespiti (m.11)."
+       }
+      ]
+     },
+     {
+      "ad": "Rejimler",
+      "ogeler": [
+       {
+        "ad": "GC1, GC2",
+        "ayrinti": "Geçici ithalatta kullanım ve ihraç (m.11)."
+       },
+       {
+        "ad": "GK1, GK2",
+        "ayrinti": "İbra ve üründeki miktar (m.11)."
+       },
+       {
+        "ad": "DR1, DR2",
+        "ayrinti": "Süre uzatımı ve eşyanın üründe kullanımı (m.11)."
+       },
+       {
+        "ad": "NK1",
+        "ayrinti": "Nihai kullanım (m.11)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "6 özel, 8 genel: büyük sayı, büyük kapı."
+    },
+    {
+     "tip": "kodlama",
+     "metin": "ZD: zor durum. NK: nihai kullanım. OK: onaylanmış kişi."
+    }
+   ],
+   "tuzak": [
+    "AN6 ile AN8 en çok karıştırılan çifttir.",
+    "Yolcu giriş çıkış kapılarındaki gümrüksüz mağazalar ve akaryakıt antrepoları, sözleşmesiz eşya girişi yasağının dışındadır.",
+    "DR1’de sınır avro, SK1’de dolardır."
+   ]
+  },
+  {
+   "id": "rapor",
+   "ad": "Sözleşme ve raporlar",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18"
+   ],
+   "amac": "Tespit sözleşmesinin nasıl kurulduğunu ve raporların sürelerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Sözleşme: her iş için ayrı",
+     "m": [
+      "14",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Yapılacak her tespit için ayrı sözleşme gerekir ve sözleşme sistem üzerinden düzenlenir. Bilgiler en geç yedi iş günü içinde gönderilir. Şirket ortağı olan müşavirin sözleşmesini şirketi temsil eden kişi de imzalar.",
+      "Müşavir değişirse eskisi ile yenisi ortak tutanak düzenler. Böylece bir eksiklik hangi dönemde oluştu, belli olur."
+     ]
+    },
+    {
+     "b": "Üç rapor türü",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Olumlu raporda her şey istenen biçimde tespit edilmiştir. Olumsuz raporda aykırılık bulunmuştur. Şartlı raporda ise bazı şeyler tespit edilememiştir ve bu yüzden olumlu görüş verilememektedir.",
+      "Şartlı rapor “küçük bir kusurla olumlu” demek değildir."
+     ],
+     "ornek": "Müşavir stokun bir bölümüne ulaşamadı. Ulaştığı kısım uygun olsa bile raporu olumlu veremez; şartlı rapor düzenler."
+    },
+    {
+     "b": "Süreler neden farklı?",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Kapıdaki iş günlüktür: sayım bilgisi ve günlük rapor aynı gün verilir. Aylık özet izleyen ayın ilk yedi iş gününde gelir. Altı aylık stok raporu için bir ay tanınır: 31 Temmuz ve 31 Ocak.",
+      "Yabancı ülkenin sorusuna cevap verilecekse araştırma gerekir; SK1’de en çok beş, INF4’te üç ay vardır. Süre kaçarsa Bakanlığın ilgili genel müdürlüğü ya olumsuz cevap verir ya da en çok bir ay ek süre tanır."
+     ],
+     "ornek": "Yabancı idarenin talep yazısı 10 Ocak tarihli. SK1 raporu en geç 10 Haziran’da, INF4 olsaydı 10 Nisan’da sunulurdu.",
+     "dikkat": "Süre müşavire ulaştığı günden değil, talep yazısının tarihinden sayılır."
+    },
+    {
+     "b": "OK1 ve hatalı rapor",
+     "m": [
+      "17",
+      "18"
+     ],
+     "p": [
+      "OK1 raporu sözleşmeyi izleyen otuz gün içinde yazılır; geç yazılan geçersizdir. Yükümlü de raporu alınca bekleyemez: düzenleme tarihini izleyen beş iş günü içinde başvurmalıdır. Rapor güncel durumu göstermelidir, bu yüzden iki süre de kısadır.",
+      "Tutanakla uyuşmayan rapor gerekçesi yazılarak iade edilir. Bu en çok iki kez yapılır; sonra sorumluluk hükümleri işler."
+     ]
+    }
+   ],
+   "temel": [
+    "Her tespit işi için ayrı sözleşme yapılır.",
+    "Rapor olumlu, olumsuz veya şartlı olabilir.",
+    "Her raporun kendi son günü vardır ve sistemden gönderilir."
+   ],
+   "sinav": [
+    "Sözleşme bilgileri en geç yedi iş günü içinde sisteme gönderilir (m.15).",
+    "AN6 ve AN8 aylık raporu, izleyen ayın ilk yedi iş gününde verilir (m.17).",
+    "AN7 raporu, dönemi izleyen ayın son gününe kadar sunulur (m.17).",
+    "Günlük rapor, tespit gününün sonuna kadar verilir (m.17).",
+    "SK1 raporu talep yazısından sonra en çok beş, INF4 üç ay içinde sunulur (m.17)."
+   ],
+   "analiz": [
+    {
+     "m": "17",
+     "p": "OK1, sözleşmeden sonraki otuz gün içinde rapora bağlanır; süreden sonraki rapor geçersizdir."
+    },
+    {
+     "m": "18",
+     "p": "OK1 raporu, düzenlendikten sonraki beş iş günü içinde başvuruyla sunulursa değerlendirilir."
+    },
+    {
+     "m": "18",
+     "p": "Hatalı rapor en çok iki kez düzeltilmek üzere iade edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Rapor takvimi",
+     "basliklar": [
+      "Tespit",
+      "Son gün"
+     ],
+     "satirlar": [
+      [
+       "Günlük rapor",
+       "Tespit gününün sonu"
+      ],
+      [
+       "AN6, AN8",
+       "İzleyen ayın ilk 7 iş günü"
+      ],
+      [
+       "AN7",
+       "İzleyen ayın son günü"
+      ],
+      [
+       "AN9",
+       "İzleyen ayın ilk 7 iş günü"
+      ],
+      [
+       "OK1",
+       "Sözleşmeyi izleyen 30 gün"
+      ],
+      [
+       "GK2",
+       "İzleyen ayın en geç 10’u"
+      ],
+      [
+       "DR2",
+       "Tebligattan sonra en geç 1 ay"
+      ],
+      [
+       "INF4",
+       "3 ay"
+      ],
+      [
+       "SK1",
+       "5 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "en geç yedi iş günü içinde sistem vasıtasıyla gönderilir",
+     "anlam": "Sözleşme bildirimi."
+    },
+    {
+     "m": "17",
+     "f": "2",
+     "alinti": "her dönemi takip eden ayın son gününe kadar sunulur",
+     "anlam": "AN7 raporu."
+    },
+    {
+     "m": "17",
+     "f": "2",
+     "alinti": "tespit işleminin yapıldığı günün sonuna kadar",
+     "anlam": "Günlük rapor."
+    },
+    {
+     "m": "18",
+     "f": "2",
+     "alinti": "en fazla iki defa iade edilebilir",
+     "anlam": "İade sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ygm-rapor-k1",
+     "deste": "sure",
+     "on": "Sözleşme kaç günde sisteme girilir?",
+     "arka": "7 iş günü",
+     "m": "15"
+    },
+    {
+     "id": "ygm-rapor-k2",
+     "deste": "sure",
+     "on": "AN7 ilk yarı raporu en geç?",
+     "arka": "31 Temmuz",
+     "m": "17"
+    },
+    {
+     "id": "ygm-rapor-k3",
+     "deste": "sure",
+     "on": "OK1 raporu?",
+     "arka": "Sözleşmeden sonra 30 gün",
+     "m": "17"
+    },
+    {
+     "id": "ygm-rapor-k4",
+     "deste": "sure",
+     "on": "SK1 raporu?",
+     "arka": "En çok 5 ay",
+     "m": "17"
+    },
+    {
+     "id": "ygm-rapor-k5",
+     "deste": "sure",
+     "on": "INF4 raporu?",
+     "arka": "3 ay",
+     "m": "17"
+    },
+    {
+     "id": "ygm-rapor-k6",
+     "deste": "sayi",
+     "on": "Rapor en çok kaç kez iade edilir?",
+     "arka": "2",
+     "m": "18"
+    },
+    {
+     "id": "ygm-rapor-k7",
+     "deste": "kavram",
+     "on": "Şartlı rapor nedir?",
+     "arka": "Bazı tespitler yapılamadığı için olumlu görüş verilemeyen rapor",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Raporların son günü",
+    "olaylar": [
+     {
+      "sure": "Aynı gün",
+      "ad": "Günlük rapor",
+      "ayrinti": "Zorunlu durumda izinle ertesi gün sonuna kadar (m.17)."
+     },
+     {
+      "sure": "7 iş günü",
+      "ad": "AN6, AN8 ve AN9",
+      "ayrinti": "İzleyen ayın ilk yedi iş günü (m.17)."
+     },
+     {
+      "sure": "30 gün",
+      "ad": "OK1",
+      "ayrinti": "Sözleşme tarihini izleyen süre (m.17)."
+     },
+     {
+      "sure": "3 ay",
+      "ad": "INF4",
+      "ayrinti": "Tedarikçi beyanı kontrolü (m.17)."
+     },
+     {
+      "sure": "5 ay",
+      "ad": "SK1",
+      "ayrinti": "Menşe belgesinin sonradan kontrolü (m.17)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "7 iş günü sözleşme, 7 iş günü aylık rapor, 30 gün OK1."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "INF4 üç, SK1 beş: kısa ad uzun süre."
+    }
+   ],
+   "tuzak": [
+    "AN7 dönemleri Ocak-Haziran ve Temmuz-Aralık’tır; son gün 31 Temmuz ve 31 Ocak olur.",
+    "OK1’de iki süre vardır: rapor için 30 gün, başvuru için 5 iş günü."
+   ]
+  },
+  {
+   "id": "sorumluluk",
+   "ad": "Bağımsızlık ve sorumluluk",
+   "dk": 20,
+   "maddeler": [
+    "19",
+    "20",
+    "22",
+    "24"
+   ],
+   "amac": "Yetkilendirilmiş müşavirin bağımsızlığını bozan ilişkileri ve ihlalin sonucunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Bağımsızlık neden bu kadar ayrıntılı?",
+     "m": [
+      "22"
+     ],
+     "p": [
+      "Gümrük, bu rapora bakarak eşyayı görmeden karar verir. Raporu yazanın firmayla çıkarı ortaksa raporun değeri kalmaz. Tebliğ bu yüzden örnekler sayar: ortaklık, kira sözleşmesi olmadan aynı adres, tespit dışında fatura, gider ödeme, belge takibi.",
+      "Danışmanlık hizmeti bu yasağın dışındadır. Halka açık şirkette birkaç hisse almak da sorun değildir; yönetim veya denetim kurulu görevi ya da en az yüzde 10 hisse sorun oluşturur."
+     ],
+     "ornek": "Müşavir, tespit yaptığı firmaya mevzuat danışmanlığı veriyor: sorun yok. Aynı firmanın beyannamesini kapatma işini de üstlenirse iş ilişkisi doğar."
+    },
+    {
+     "b": "Gör, yaz, hemen bildir",
+     "m": [
+      "22"
+     ],
+     "p": [
+      "Aykırılık veya ciddi şüphe varsa ay sonu raporu beklenmez; derhal müdürlüğe bildirilir ve günlük rapora yazılır. Antrepoya giren eşyada eksik veya fazla çıkarsa, orada görevli müşavir yardımcısı ve işleticiyle tutanak tutulur.",
+      "Rapor, sözleşme ve dayanak belgeler beş yıl saklanır. Gümrük sonradan sorduğunda cevap verilebilmelidir."
+     ]
+    },
+    {
+     "b": "Transit ve TIR belgeleri",
+     "m": [
+      "22"
+     ],
+     "p": [
+      "Antrepoda sonlandırılan transitte belge gönderme süresi sonuca bağlıdır. Boşaltma uygunsa en geç üç iş günü, uygun değilse boşaltmayı izleyen ilk iş günü içinde bordroyla gönderilir. TIR karnesinin Volet-2 yaprakları için süre on iş günüdür."
+     ],
+     "ornek": "Çarşamba günü yapılan boşaltmada iki koli eksik çıktı. Belgeler en geç perşembe günü gönderilir.",
+     "dikkat": "Sorun varsa süre uzamaz, kısalır."
+    },
+    {
+     "b": "Yardımcı kaydı, dosya ve ceza",
+     "m": [
+      "19",
+      "20",
+      "24"
+     ],
+     "p": [
+      "Her tespit için ayrı dosya açılır. AN6 ve AN8’de aynı günkü giriş ve çıkışlar tek dosyada toplanır. Müşavir yardımcısı işe başladıktan sonra yedi gün içinde sisteme girilir.",
+      "Kurala uymamanın karşılığı Gümrük Kanunu m.241’deki usulsüzlük cezasıdır. Bazı ihlallerde ceza rapor veya bordro başına kesilir. Para cezası verilmiş olması, disiplin işlemini engellemez."
+     ]
+    }
+   ],
+   "temel": [
+    "Raporu yazan kişi, raporladığı firmadan bağımsız olmalıdır.",
+    "Bir aykırılık görürse hemen gümrüğe bildirir.",
+    "Kurala uymazsa usulsüzlük cezası alır."
+   ],
+   "sinav": [
+    "Aykırılık veya ciddi şüphe derhal gümrük müdürlüğüne bildirilir (m.22).",
+    "Rapor ve belgeler beş yıl saklanır (m.22).",
+    "Yükümlüyle iş ilişkisi kurulamaz; danışmanlık bunun dışındadır (m.22).",
+    "Yardımcının bilgisi işe başlamadan sonraki yedi gün içinde sisteme girilir (m.20).",
+    "İhlalde Gümrük Kanunu m.241’deki usulsüzlük cezası uygulanır (m.24)."
+   ],
+   "analiz": [
+    {
+     "m": "22",
+     "p": "Halka açık şirkette ortaklık, yönetim veya denetim kurulu görevi ya da en az yüzde 10 hisse varsa sorun sayılır."
+    },
+    {
+     "m": "22",
+     "p": "Uygun boşaltmada transit belgeleri en geç üç iş günü, uygun olmayan boşaltmada ilk iş günü içinde gönderilir."
+    },
+    {
+     "m": "24",
+     "p": "Usulsüzlük cezası, disiplin işlemini engellemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İş ilişkisi sayılır mı?",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Kira sözleşmesi olmadan aynı adreste çalışmak",
+       "Sayılır"
+      ],
+      [
+       "Yükümlüyle ortaklık",
+       "Sayılır"
+      ],
+      [
+       "Tespit dışında karşılıklı fatura",
+       "Sayılır"
+      ],
+      [
+       "Yükümlüye danışmanlık vermek",
+       "Sayılmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "22",
+     "f": "1",
+     "alinti": "beş yıl süreyle muhafaza etmek",
+     "anlam": "Saklama süresi."
+    },
+    {
+     "m": "22",
+     "f": "1",
+     "alinti": "kira akdi olmaksızın aynı adreste faaliyet göstermesi",
+     "anlam": "İş ilişkisi karinesi."
+    },
+    {
+     "m": "20",
+     "f": "1",
+     "alinti": "işe başlama tarihinden itibaren yedi gün içinde sisteme kaydedilir",
+     "anlam": "Yardımcı kaydı."
+    },
+    {
+     "m": "24",
+     "f": "2",
+     "alinti": "geçici 6 ncı maddesinin uygulanmasına engel teşkil etmez",
+     "anlam": "Ceza ve disiplin birlikte."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ygm-sorumluluk-k1",
+     "deste": "sure",
+     "on": "Belgeler ne kadar saklanır?",
+     "arka": "5 yıl",
+     "m": "22"
+    },
+    {
+     "id": "ygm-sorumluluk-k2",
+     "deste": "sure",
+     "on": "Yardımcı ne zaman kaydedilir?",
+     "arka": "7 gün içinde",
+     "m": "20"
+    },
+    {
+     "id": "ygm-sorumluluk-k3",
+     "deste": "oran",
+     "on": "Halka açık şirkette hisse sınırı?",
+     "arka": "En az yüzde 10",
+     "m": "22"
+    },
+    {
+     "id": "ygm-sorumluluk-k4",
+     "deste": "kavram",
+     "on": "Danışmanlık iş ilişkisi mi?",
+     "arka": "Hayır",
+     "m": "22"
+    },
+    {
+     "id": "ygm-sorumluluk-k5",
+     "deste": "kavram",
+     "on": "İhlalde hangi ceza?",
+     "arka": "Usulsüzlük cezası (Kanun m.241)",
+     "m": "24"
+    },
+    {
+     "id": "ygm-sorumluluk-k6",
+     "deste": "sure",
+     "on": "Uygun olmayan boşaltma ne zaman bildirilir?",
+     "arka": "İlk iş günü içinde",
+     "m": "22"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bağımsızlık bozuldu mu?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Müşavirin yükümlüyle ortaklığı var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Şirket halka açık mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "x"
+       ],
+       [
+        "Evet",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "Yönetim veya denetim kurulunda mı ya da hissesi en az %10 mu?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Tespit ve danışmanlık dışında hizmet, fatura veya para alışverişi var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "İş ilişkisi vardır; kurala aykırıdır.",
+      "m": "22"
+     },
+     "y": {
+      "sonuc": "Bu bilgilere göre iş ilişkisi görünmüyor. Listenin sınırlı olmadığını unutma.",
+      "m": "22"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Hakem, maç yaptığı takımda oynayamaz."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 yıl sakla, 7 günde kaydet, yüzde 10’da dur."
+    }
+   ],
+   "tuzak": [
+    "Tebliğdeki iş ilişkisi listesi örnektir; “bunlarla sınırlı olmamak üzere” denir.",
+    "Aynı adreste çalışmak, kira sözleşmesi varsa tek başına iş ilişkisi sayılmaz."
+   ]
+  }
+ ]
+}
