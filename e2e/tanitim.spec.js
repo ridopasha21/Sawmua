@@ -78,6 +78,6 @@ test('Tanıtım: anlatımı olmayan ama hazır listede bulunan eşya çizimiyle 
   await expect(page.locator('#kimlik')).toContainText('Bu kodda örnek eşya: ');
   await expect(page.locator('#kimlik .ilk-ornek svg')).toBeVisible();
   await expect(page.locator('#uyari')).toBeVisible();
-  const kutu = await page.locator('#kimlik .ilk-ornek use').evaluate(u => u.getBoundingClientRect().width);
-  expect(kutu).toBeGreaterThan(40);
+  // Çizim oyunlar/gorsel.svg'den ayrıca yüklenir; yüklenene kadar genişlik 0 okunur, bu yüzden tek seferde değil bekleyerek ölçülür.
+  await expect.poll(() => page.locator('#kimlik .ilk-ornek use').evaluate(u => u.getBoundingClientRect().width)).toBeGreaterThan(40);
 });

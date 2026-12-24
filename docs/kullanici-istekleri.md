@@ -253,3 +253,8 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - İlk sürüm bitince yayımlansın. (proje sahibi 24.12.2026’da onayladı)
 - Her konuda en az 1000 soru hedeflensin, ama sayıyı tutturmak için gereksiz soru eklenmesin. (sürüyor: ilk sürümde 96, 24.12.2026’daki ilk ek partiyle 202 soru; 1000 hedefi ders başına alındı)
 - Açık: sınavın diğer ortak ve özel konuları; 2018 ve 2020 sınavlarının resmî soru ve cevapları (resmî adresleri 24.12.2026’da açılmıyordu).
+
+## Ana sayfa düzeni (24.12.2026)
+
+- Bölüm kartları üstte, hızlı vergi hesabı altta olsun; ilk sırada Mevzuat ve Akademi dursun.
+- GTİP sörfü, yolcu, taşıt ve tarife karşılaştırma tek üst başlıkta toplansın, ana sayfa kalabalık görünmesin. Başlık için “Mua” veya “Muayene” önerildi; “Muayene” kullanıldı.
