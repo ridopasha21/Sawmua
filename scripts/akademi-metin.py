@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 
+from karar_metni import maddeler as karar_maddeleri
 from mevzuat_metni import maddeler, paragraflar
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -120,9 +121,15 @@ BELGELER = {
     '3.5.20123327': ('Vekalet Ücretlerinin Dağıtımına Dair Usul ve Esaslar Hakkında Yönetmelik', 4),
     '21.5.4269': ('Ürünlerin Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
+    '20.5.5973': ('İhracat Destekleri Hakkında Karar', 40),
+    '20.5.10962': ('Hizmet İhracatının Tanımlanması, Sınıflandırılması ve Hizmet Sektörlerinin Desteklenmesi Hakkında Karar', 50),
+    '20.5.5986': ('E-İhracat Destekleri Hakkında Karar', 24),
+    '20.5.2635': ('İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar', 12),
 }
 # Cumhurbaşkanı kararlarının metni sitede yalnız PDF’tedir (pdftotext gerekir).
 PDF = {'20.5.4874'}
+# Değişiklikleri işlenmiş, dipnotlu ve geçici maddeli destek kararları ayrı ayrıştırıcıyla okunur.
+KARAR = {'20.5.5973', '20.5.10962', '20.5.5986', '20.5.2635'}
 # Yalnız sınav ilanında anılan bölümü alınan uzun metinler: ilk ve son madde.
 ARALIK = {'19.5.1': (441, 469)}
 # Sınav konusu ek maddelerinde olan kanunlar: ek maddeler de alınır (ör. Kooperatifler Kanunu’nun ceza hükümleri).
@@ -211,7 +218,7 @@ def kur_pdf(metin):
 
 def indir_pdf(kimlik):
     url = f'https://www.mevzuat.gov.tr/MevzuatMetin/{kimlik}.pdf'
-    r = subprocess.run(['curl', '-sS', '-f', '-m', '120', '-A', UA, url], capture_output=True)
+    r = subprocess.run(['curl', '-sS', '-f', '--retry', '2', '--retry-all-errors', '-m', '120', '-A', UA, url], capture_output=True)
     if r.returncode or not r.stdout.startswith(b'%PDF'):
         return ''
     r = subprocess.run(['pdftotext', '-layout', '-', '-'], input=r.stdout, capture_output=True)
@@ -221,7 +228,7 @@ def indir_pdf(kimlik):
 def indir(kimlik):
     tur, tertip, no = kimlik.split('.')
     url = f'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur={tur}&MevzuatNo={no}&MevzuatTertip={tertip}'
-    r = subprocess.run(['curl', '-sS', '-f', '-m', '120', '-A', UA, url], capture_output=True)
+    r = subprocess.run(['curl', '-sS', '-f', '--retry', '2', '--retry-all-errors', '-m', '120', '-A', UA, url], capture_output=True)
     return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else ''
 
 
@@ -230,7 +237,9 @@ def main():
     bugun = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).date().isoformat()
     yazildi = False
     for kimlik, (ad, en_az) in BELGELER.items():
-        if kimlik in PDF:
+        if kimlik in KARAR:
+            yeni = [] if dosya else karar_maddeleri(indir_pdf(kimlik))
+        elif kimlik in PDF:
             yeni = [] if dosya else kur_pdf(indir_pdf(kimlik))
         else:
             html = open(dosya, encoding='utf-8').read() if dosya else indir(kimlik)

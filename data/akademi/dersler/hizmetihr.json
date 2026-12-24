@@ -1,0 +1,602 @@
+{
+ "id": "hizmetihr",
+ "ad": "Hizmet İhracatının Tanımlanması ve Desteklenmesi Hakkında Karar (10962)",
+ "kisa": "Hizmet İhracatı",
+ "belge": "20.5.10962",
+ "aciklama": "Hizmet ihracatının tanımı, dört destek programı, oranlar ve yaptırım. 2564, 5447, 5448, 5449 ve 2014/10 sayılı kararların yerini aldı.",
+ "konular": [
+  {
+   "id": "kavram",
+   "ad": "Hizmet ihracatı ve programlar",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "49",
+    "50"
+   ],
+   "amac": "Hizmet ihracatının tanımını, sunum yollarını ve dört destek programını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Hizmet ihracatı nedir?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Yurt içinde yerleşik kişinin, yurt dışında yerleşik kişiye Kararın ekindeki listede yer alan bir hizmeti sunmasıdır.",
+      "Belirleyici olan hizmeti alanın yerleşik olduğu yerdir."
+     ],
+     "ornek": "Ankara'daki yazılım firmasının Almanya'daki şirkete program yazması hizmet ihracatıdır."
+    },
+    {
+     "b": "Üç sunum yolu",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Hizmet yurt içinden yurt dışına gidebilir, yurt içinde verilebilir ya da geçici olarak yurt dışına giden kişi eliyle sunulabilir."
+     ],
+     "ornek": "Yabancı öğrencinin Türkiye'de üniversite okuması yurt içi hizmet sunumudur.",
+     "dikkat": "Hizmetin Türkiye'de verilmesi, onun ihracat sayılmasına engel değildir."
+    },
+    {
+     "b": "Dört program",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Hizmet Sektörleri Atılım Programı ihracata hazırlar ve pazara girişi destekler. Markalaşma Programı markayı büyütür.",
+      "Sürdürülebilirlik Programı çevresel ve sosyal uyumu, Lojistik Dağıtım Ağları Programı yurt dışındaki depo ağını destekler."
+     ]
+    },
+    {
+     "b": "Markalaşma",
+     "m": [
+      "33"
+     ],
+     "p": [
+      "Üç alt başlık vardır: Marka, TURQUALITY ve E-TURQUALITY. Marka programı en fazla dört yıldır.",
+      "TURQUALITY ve E-TURQUALITY'de hedef pazar desteği pazar başına en fazla beş yıldır."
+     ],
+     "dikkat": "E-TURQUALITY'den yalnız bilişim ve dijital aracılık sektörü yararlanır."
+    },
+    {
+     "b": "Lojistik dağıtım ağı",
+     "m": [
+      "3",
+      "35",
+      "36"
+     ],
+     "p": [
+      "Ağ, merkez depo ile cep depolardan oluşur ve en az iki taşıma modunu birbirine bağlar.",
+      "Ağ, kullanıcılara uygulayacağı ücret tarifesini Bakanlık onayına sunar."
+     ],
+     "ornek": "Liman ve demir yolu bağlantılı merkez deposu ile şehir içi cep depoları olan yapı böyle bir ağdır."
+    },
+    {
+     "b": "Eski kararlar",
+     "m": [
+      "49"
+     ],
+     "p": [
+      "Bu Karar, hizmet ihracatı desteklerini tek metinde topladı ve beş kararı kaldırdı.",
+      "Eski kararlara göre başlamış işlemler için geçiş hükümleri vardır."
+     ],
+     "dikkat": "2025 sınav ilanındaki 2564, 5447, 5448, 5449 ve 2014/10 konularının yürürlükteki karşılığı bu Karardır."
+    }
+   ],
+   "temel": [
+    "Hizmet ihracatında sınırı eşya değil, hizmet aşar.",
+    "Yabancıya Türkiye'de verilen hizmet de hizmet ihracatı olabilir.",
+    "Karar 27 Şubat 2026'da yayımlandı ve beş eski kararın yerini aldı."
+   ],
+   "sinav": [
+    "Hizmeti yurt içinde yerleşik sunar, yurt dışında yerleşik alır (m.4).",
+    "Sunumun üç yolu vardır: sınır ötesi, yurt içi, gerçek kişi eliyle (m.5).",
+    "Dört program: Atılım, Markalaşma, Sürdürülebilirlik, Yurt Dışı Lojistik Dağıtım Ağları (m.2).",
+    "E-TURQUALITY yalnız bilişim ve dijital aracılık içindir (m.33).",
+    "Marka programı en fazla dört yıldır (m.33).",
+    "2014/10, 2564, 5447, 5448 ve 5449 sayılı kararlar kaldırılmıştır (m.49)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Hastanın tedavi için Türkiye'ye gelmesi “yurt içi hizmet sunumu”dur. Hizmet yurt içinde verilse de alan yurt dışında yerleşiktir."
+    },
+    {
+     "m": "2",
+     "p": "Müteahhitlik sektöründe Atılım Programı desteği yalnız işbirliği kuruluşuna verilir."
+    },
+    {
+     "m": "4",
+     "p": "Bu Karardaki tanım, istatistik ve vergi mevzuatının kendi hükümlerini değiştirmez."
+    },
+    {
+     "m": "3",
+     "p": "İşletici şirkette işbirliği kuruluşunun ya da yararlanıcının en az %51 payı olmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kaldırılan kararlar",
+     "basliklar": [
+      "Karar",
+      "Konusu"
+     ],
+     "satirlar": [
+      [
+       "2014/10",
+       "Teknik müşavirlik destekleri"
+      ],
+      [
+       "2564",
+       "Döviz kazandırıcı hizmetlerde markalaşma"
+      ],
+      [
+       "5447",
+       "Bilişim sektörü ve E-TURQUALITY"
+      ],
+      [
+       "5448",
+       "Hizmet ihracatının tanımı ve desteklenmesi"
+      ],
+      [
+       "5449",
+       "Yurt dışı lojistik dağıtım ağları"
+      ]
+     ]
+    },
+    {
+     "ad": "Hizmet sunumunun üç yolu",
+     "basliklar": [
+      "Yol",
+      "Hizmet nereden verilir?",
+      "Örnek"
+     ],
+     "satirlar": [
+      [
+       "Sınır ötesi",
+       "Yurt içinden yurt dışına",
+       "Yazılım satışı"
+      ],
+      [
+       "Yurt içi",
+       "Yurt içinde",
+       "Yabancı hastanın tedavisi"
+      ],
+      [
+       "Gerçek kişi eliyle",
+       "Geçici olarak gidilen ülkede",
+       "Yurt dışına giden danışman"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "yurt dışında yerleşik kişi veya kuruluşa sağlanan hizmet sunumlarını ifade eder",
+     "anlam": "Tanım."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "Yurt içi hizmet sunumunda hizmet yurt içinde sağlanır",
+     "anlam": "Yurt içi yol."
+    },
+    {
+     "m": "33",
+     "f": "3",
+     "alinti": "yalnızca bilişim veya dijital aracılık sektörü faydalanabilir",
+     "anlam": "E-TURQUALITY."
+    },
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "istatistik ve vergi mevzuatı hükümleri saklıdır",
+     "anlam": "Sınır."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hizmetihr-kavram-k1",
+     "deste": "sayi",
+     "on": "Hizmet ihracatı kaç yolla gerçekleşir?",
+     "arka": "Üç",
+     "m": "5"
+    },
+    {
+     "id": "hizmetihr-kavram-k2",
+     "deste": "kavram",
+     "on": "E-TURQUALITY hangi sektörler içindir?",
+     "arka": "Bilişim ve dijital aracılık",
+     "m": "33"
+    },
+    {
+     "id": "hizmetihr-kavram-k3",
+     "deste": "oran",
+     "on": "İşletici şirkette en az pay kaçtır?",
+     "arka": "%51",
+     "m": "3"
+    },
+    {
+     "id": "hizmetihr-kavram-k4",
+     "deste": "sure",
+     "on": "Marka programı en çok kaç yıldır?",
+     "arka": "Dört yıl",
+     "m": "33"
+    },
+    {
+     "id": "hizmetihr-kavram-k5",
+     "deste": "kavram",
+     "on": "HİSER neyin kısaltmasıdır?",
+     "arka": "Hizmet Sektörü Rekabet Gücünün Artırılması",
+     "m": "3"
+    },
+    {
+     "id": "hizmetihr-kavram-k6",
+     "deste": "kavram",
+     "on": "5448 sayılı Karar yürürlükte mi?",
+     "arka": "Hayır, kaldırıldı",
+     "m": "49"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "10962 sayılı Karar",
+    "merkez": "Hizmet ihracatı destekleri",
+    "gruplar": [
+     {
+      "ad": "Atılım Programı",
+      "ogeler": [
+       "İhracata hazırlık",
+       "Pazara giriş ve tutunma"
+      ]
+     },
+     {
+      "ad": "Markalaşma Programı",
+      "ogeler": [
+       "Marka",
+       "TURQUALITY",
+       "E-TURQUALITY"
+      ]
+     },
+     {
+      "ad": "Sürdürülebilirlik Programı",
+      "ogeler": [
+       "Çevresel, sosyal ve yönetişim boyutları"
+      ]
+     },
+     {
+      "ad": "Lojistik Dağıtım Ağları",
+      "ogeler": [
+       "Merkez depo",
+       "Cep depo"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 yol, 4 program, 5 eski karar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Hasta gelir, yazılım gider, danışman uçar: üç yol."
+    }
+   ],
+   "tuzak": [
+    "Eski notlarda 5448 ve 2564 sayılı kararlar yürürlükteymiş gibi geçer; ikisi de kaldırılmıştır.",
+    "TURQUALITY ile E-TURQUALITY karıştırılmaz; ikincisi iki sektöre özgüdür."
+   ]
+  },
+  {
+   "id": "destekler",
+   "ad": "Destek türleri, süreler ve müeyyide",
+   "dk": 25,
+   "maddeler": [
+    "6",
+    "8",
+    "9",
+    "10",
+    "13",
+    "16",
+    "17",
+    "19",
+    "20",
+    "22",
+    "24",
+    "25",
+    "27",
+    "28",
+    "29",
+    "35",
+    "38",
+    "39",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48"
+   ],
+   "amac": "Başlıca hizmet desteklerini, oranlarını, hedef ülke ilavesini ve yaptırımı öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Herkese açık destekler",
+     "m": [
+      "6",
+      "8",
+      "13"
+     ],
+     "p": [
+      "Acente komisyonu, yurt dışı birim ve yurt dışı etkinlik katılımı gibi destekler %50 oranındadır.",
+      "Birim desteğinde en fazla 25 birim ve ülke başına beş yıl sınırı vardır."
+     ],
+     "ornek": "Etkinlik prestijli sayılırsa üst sınır 2 kat uygulanır; oran değişmez."
+    },
+    {
+     "b": "Sektöre özgü destekler",
+     "m": [
+      "18",
+      "20",
+      "22",
+      "27",
+      "28"
+     ],
+     "p": [
+      "Sağlık turizminde komplikasyon sigortası ve hastanın ulaşımı desteklenir. Eğitimde uluslararası sıralama, filmde dublaj ve alt yazı desteklenir.",
+      "Bilişimde barındırma, dijital tanıtım ve platform komisyonu desteği vardır."
+     ]
+    },
+    {
+     "b": "Projeler",
+     "m": [
+      "10",
+      "24",
+      "25"
+     ],
+     "p": [
+      "HİSER, hizmet şirketlerini küme hâlinde ihracata hazırlar. Oran %75, süre üç yıl, uzatma iki yıla kadardır.",
+      "Teknik müşavirlikte yurt dışı ihaleden alınan sözleşme ödemesinin %10'u desteklenir."
+     ],
+     "ornek": "Sözleşme ödemesi 1.000 birimse destek, üst sınırlar içinde, 100 birimdir.",
+     "dikkat": "Teknik müşavirlikte bir ülkede en fazla 10 proje desteklenir."
+    },
+    {
+     "b": "Hedef ülke ve güncelleme",
+     "m": [
+      "43",
+      "44"
+     ],
+     "p": [
+      "Bazı desteklerde hedef ülke için oran en fazla 20 puan artar.",
+      "Üst sınırlar her takvim yılı başında en fazla yeniden değerleme oranında güncellenir."
+     ],
+     "dikkat": "İlave puan her desteğe değil, Kararda sayılan desteklere uygulanır."
+    },
+    {
+     "b": "Ödeme ve yaptırım",
+     "m": [
+      "45",
+      "47"
+     ],
+     "p": [
+      "Destek Türk lirasıyla ödenir. Aynı harcama için yalnız bir programdan yararlanılır.",
+      "Yanıltıcı belgede dosya reddedilir. Ödeme alınmamışsa altı ay, alınmışsa bir yıl yeni harcamalar desteklenmez."
+     ]
+    }
+   ],
+   "temel": [
+    "Genel oran %50'dir.",
+    "Bazı destekler tek sektöre özgüdür.",
+    "Aynı harcama yalnız bir programdan desteklenir."
+   ],
+   "sinav": [
+    "HİSER projesinde oran %75, süre üç yıldır (m.10).",
+    "Teknik müşavirlik projesinde oran, sözleşme ödemesinin %10'udur (m.24).",
+    "Birim desteği en fazla 25 birim ve ülke başına beş yıldır (m.8).",
+    "Prestijli etkinlikte üst sınır 2 kat uygulanır (m.13).",
+    "Hedef ülke ilavesi en fazla 20 puandır (m.44).",
+    "Ödeme Türk lirasıyla yapılır (m.45).",
+    "Üst sınırlar en fazla yeniden değerleme oranında güncellenir (m.43)."
+   ],
+   "analiz": [
+    {
+     "m": "43",
+     "p": "Hizmet desteklerinde güncelleme ölçüsü yeniden değerleme oranıdır. Mal ihracatı desteklerinde (5973) TÜFE ile Yİ-ÜFE'nin ortalamasıdır."
+    },
+    {
+     "m": "37",
+     "p": "Lojistik ağını kullanan firmalar başka ihracat desteklerinden yararlanmayı sürdürebilir."
+    },
+    {
+     "m": "46",
+     "p": "Başka mevzuattan ücret ya da prim teşviki alınan personelin gideri desteklenmez. Beş puanlık prim indirimi ile asgari ücret desteği bunun dışındadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sektöre özgü destekler",
+     "basliklar": [
+      "Destek",
+      "Sektör"
+     ],
+     "satirlar": [
+      [
+       "Komplikasyon sigortası",
+       "Sağlık turizmi"
+      ],
+      [
+       "Sağlık turisti ulaşımı",
+       "Sağlık turizmi"
+      ],
+      [
+       "Uluslararası sıralama",
+       "Eğitim"
+      ],
+      [
+       "Dublaj ve alt yazı",
+       "Kültürel ve kreatif endüstriler"
+      ],
+      [
+       "Platform komisyonu",
+       "Bilişim"
+      ],
+      [
+       "Mesleki sorumluluk sigortası",
+       "Teknik müşavirlik"
+      ]
+     ]
+    },
+    {
+     "ad": "Oranlar",
+     "basliklar": [
+      "Destek",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "Genel",
+       "%50"
+      ],
+      [
+       "HİSER projesi",
+       "%75"
+      ],
+      [
+       "Hizmet sektörü tanıtım projesi",
+       "%75"
+      ],
+      [
+       "Teknik müşavirlik projesi",
+       "Ödemenin %10'u"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "Projesinin süresi üç yıldır",
+     "anlam": "HİSER."
+    },
+    {
+     "m": "24",
+     "f": "1",
+     "alinti": "sözleşmeye konu ödemenin %10’u oranında",
+     "anlam": "Müşavirlik."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "en fazla 25 birim ve ülke başına en fazla beş yıl",
+     "anlam": "Birim."
+    },
+    {
+     "m": "45",
+     "f": "4",
+     "alinti": "aynı harcama için sadece bir destek programından faydalanılır",
+     "anlam": "Tek destek."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hizmetihr-destekler-k1",
+     "deste": "oran",
+     "on": "HİSER projesinde oran kaçtır?",
+     "arka": "%75",
+     "m": "10"
+    },
+    {
+     "id": "hizmetihr-destekler-k2",
+     "deste": "oran",
+     "on": "Teknik müşavirlik projesinde oran kaçtır?",
+     "arka": "Sözleşme ödemesinin %10'u",
+     "m": "24"
+    },
+    {
+     "id": "hizmetihr-destekler-k3",
+     "deste": "sure",
+     "on": "Birim desteği ülke başına kaç yıldır?",
+     "arka": "Beş yıl",
+     "m": "8"
+    },
+    {
+     "id": "hizmetihr-destekler-k4",
+     "deste": "sayi",
+     "on": "Bir ülkede en çok kaç müşavirlik projesi desteklenir?",
+     "arka": "10",
+     "m": "24"
+    },
+    {
+     "id": "hizmetihr-destekler-k5",
+     "deste": "oran",
+     "on": "Hedef ülke ilavesi en çok kaç puandır?",
+     "arka": "20",
+     "m": "44"
+    },
+    {
+     "id": "hizmetihr-destekler-k6",
+     "deste": "sure",
+     "on": "Tekno Hızlandırıcı İhracat Projesi en çok kaç yıldır?",
+     "arka": "İki yıl",
+     "m": "25"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Süreler",
+    "olaylar": [
+     {
+      "ad": "Tekno Hızlandırıcı",
+      "sure": "2 yıl",
+      "ayrinti": "Bilişim sektörü projesi."
+     },
+     {
+      "ad": "HİSER",
+      "sure": "3 + 2 yıl",
+      "ayrinti": "İşbirliği kuruluşu yürütür."
+     },
+     {
+      "ad": "Tanıtım projesi",
+      "sure": "4 yıl",
+      "ayrinti": "TİM ve ihracatçı birlikleri."
+     },
+     {
+      "ad": "Birim",
+      "sure": "5 yıl",
+      "ayrinti": "Ülke başına sayılır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 tekno, 3 HİSER, 4 tanıtım, 5 birim."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Müşavirde onda bir, HİSER'de dörtte üç."
+    }
+   ],
+   "tuzak": [
+    "Teknik müşavirlik projesinde oran %50 değil, sözleşme ödemesinin %10'udur.",
+    "HİSER hizmet, UR-GE mal ihracatı içindir; ikisinde de oran %75'tir."
+   ]
+  }
+ ]
+}

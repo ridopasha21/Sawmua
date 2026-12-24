@@ -1091,6 +1091,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Akademi, öğretmen anlatımı (24.12.2026, proje sahibinin isteğiyle): konu kaydında isteğe bağlı `anlatim` alanı, parça listesi: `b` başlık, `m` dayandığı maddeler, `p` paragraflar, isteğe bağlı `ornek` ve `dikkat`. Yazmadan önce dersin eski anlatımı da güncel madde metniyle karşılaştırılır. Kanundan cümle kopyalanmaz, öğretmen diliyle anlatılır; örnekteki hesap elle doğrulanır, her yıl değişen lira tutarı yazılmaz. `akademi-denetle.mjs` maddeleri ve boş parçaları denetler, anlatımın maddeleri de parmak izine girer.
 - Akademi, gümrük genel tebliğleri (24.12.2026): metin `data/mevzuat/metin/9.5.*` dosyalarından okunur (`site: true`), ayrıca kopyalanmaz. Tebliğde geçen eski bakanlık adları derste belirtilir; değişmiş dolar ve avro sınırları güncel metinden alınır.
 - Akademi, Cumhurbaşkanı kararları (20.5.x): site metni yalnız PDF verir; `scripts/akademi-metin.py` içindeki `PDF` kümesine eklenen belge `pdftotext` ile okunur, ekler alınmaz.
+- Akademi, destek kararları (5973, 10962, 5986, 2635): dipnotlu ve geçici maddeli oldukları için `KARAR` kümesindedir, `scripts/karar_metni.py` ayırır. 2025 ilanındaki 2014/10, 2564, 5447, 5448 ve 5449 sayılı kararlar 10962 ile kaldırıldı; bu konular `hizmetihr` dersine bağlıdır.
 - Site başlığı “Gümrük Asistanı” (proje sahibinin isteği).
 
 ### 24.12.2026: Yan menünün düzeni (Claude)

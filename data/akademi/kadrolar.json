@@ -1631,19 +1631,24 @@
        "ders": "ithalat"
       },
       {
-       "ad": "5448 Sayılı Hizmet İhracatının Tanımlanması, Sınıflandırılması Ve Desteklenmesi Hakkında Karar"
+       "ad": "5448 Sayılı Hizmet İhracatının Tanımlanması, Sınıflandırılması Ve Desteklenmesi Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "2564 Sayılı Döviz Kazandırıcı Hizmet Sektörleri Markalaşma Destekleri Hakkında Karar"
+       "ad": "2564 Sayılı Döviz Kazandırıcı Hizmet Sektörleri Markalaşma Destekleri Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "5449 Sayılı Yurt Dışı Lojistik Dağıtım Ağlarının Desteklenmesi Hakkında Karar"
+       "ad": "5449 Sayılı Yurt Dışı Lojistik Dağıtım Ağlarının Desteklenmesi Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "5447 Sayılı Türkiye Bilişim Sektörünün Uluslararasılaşması ve E-Turquality (Bilişimin Yıldızları) Programı Hakkında Karar"
+       "ad": "5447 Sayılı Türkiye Bilişim Sektörünün Uluslararasılaşması ve E-Turquality (Bilişimin Yıldızları) Programı Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "2014/10 Sayılı Teknik Müşavirlik Hizmetlerine Sağlanacak Devlet Yardımları Hakkında 2014/10 Sayılı Karar"
+       "ad": "2014/10 Sayılı Teknik Müşavirlik Hizmetlerine Sağlanacak Devlet Yardımları Hakkında 2014/10 Sayılı Karar",
+       "ders": "hizmetihr"
       },
       {
        "ad": "Yurt Dışı Etkinlik Organizatörlerinin Yetkilendirilmesine ve Değerlendirilmesine İlişkin Genelge"
@@ -1653,7 +1658,8 @@
        "ders": "3218"
       },
       {
-       "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı"
+       "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı",
+       "ders": "ihtisassb"
       },
       {
        "ad": "Serbest Bölgeler Uygulama Yönetmeliği (10.03.1993 tarih ve 21520 sayılı Resmi Gazete)",
@@ -1781,7 +1787,8 @@
        "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelgesi"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar",
+       "ders": "ihrdestek"
       },
       {
        "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge"
@@ -1814,7 +1821,8 @@
        "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge"
       },
       {
-       "ad": "5986 sayılı E-İhracat Destekleri Hakkında Karar"
+       "ad": "5986 sayılı E-İhracat Destekleri Hakkında Karar",
+       "ders": "eihracat"
       },
       {
        "ad": "Kolay İhracat Platformu"
@@ -1843,19 +1851,24 @@
        "ders": "ithalat"
       },
       {
-       "ad": "5448 Sayılı Hizmet İhracatının Tanımlanması, Sınıflandırılması Ve Desteklenmesi Hakkında Karar"
+       "ad": "5448 Sayılı Hizmet İhracatının Tanımlanması, Sınıflandırılması Ve Desteklenmesi Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "2564 Sayılı Döviz Kazandırıcı Hizmet Sektörleri Markalaşma Destekleri Hakkında Karar"
+       "ad": "2564 Sayılı Döviz Kazandırıcı Hizmet Sektörleri Markalaşma Destekleri Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "5449 Sayılı Yurt Dışı Lojistik Dağıtım Ağlarının Desteklenmesi Hakkında Karar"
+       "ad": "5449 Sayılı Yurt Dışı Lojistik Dağıtım Ağlarının Desteklenmesi Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "5447 Sayılı Türkiye Bilişim Sektörünün Uluslararasılaşması ve E-Turquality (Bilişimin Yıldızları) Programı Hakkında Karar"
+       "ad": "5447 Sayılı Türkiye Bilişim Sektörünün Uluslararasılaşması ve E-Turquality (Bilişimin Yıldızları) Programı Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "2014/10 Sayılı Teknik Müşavirlik Hizmetlerine Sağlanacak Devlet Yardımları Hakkında 2014/10 Sayılı Karar"
+       "ad": "2014/10 Sayılı Teknik Müşavirlik Hizmetlerine Sağlanacak Devlet Yardımları Hakkında 2014/10 Sayılı Karar",
+       "ders": "hizmetihr"
       },
       {
        "ad": "Yurt Dışı Etkinlik Organizatörlerinin Yetkilendirilmesine ve Değerlendirilmesine İlişkin Genelge"
@@ -1865,7 +1878,8 @@
        "ders": "3218"
       },
       {
-       "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı"
+       "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı",
+       "ders": "ihtisassb"
       },
       {
        "ad": "Serbest Bölgeler Uygulama Yönetmeliği (10.03.1993 tarih ve 21520 sayılı Resmi Gazete)",
@@ -1993,7 +2007,8 @@
        "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelgesi"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar",
+       "ders": "ihrdestek"
       },
       {
        "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge"
@@ -2026,7 +2041,8 @@
        "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge"
       },
       {
-       "ad": "5986 sayılı E-İhracat Destekleri Hakkında Karar"
+       "ad": "5986 sayılı E-İhracat Destekleri Hakkında Karar",
+       "ders": "eihracat"
       },
       {
        "ad": "Kolay İhracat Platformu"
