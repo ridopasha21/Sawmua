@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye yatırım teşvik, teftiş ve ön mali kontrol dersleri
+
+- Altı yeni ders: Yatırımlarda Devlet Yardımları Kararı (9903), Rehberlik ve Teftiş Başkanlığı Yönetmeliği, Kurumlar Arası Geçici Görevlendirme, Kamu Ön Mali Kontrol, 659 sayılı KHK ve Vekâlet Ücretlerinin Dağıtımı.
+- 12 konu, 64 soru. Akademi’de artık 173 ders, 2490 soru var.
+- 9903 sayılı Karar resmî sitede yalnız taranmış belge olarak duruyor. Metin oradan okundu, oranlar sayfa görüntüsüyle karşılaştırıldı.
+
 ## 24.12.2026: Akademi’ye Türk Ticaret Kanunu, gümrük tebliği ve ihracat dersleri
 
 - On yeni ders: Türk Ticaret Kanunu, TİM ve İhracatçı Birlikleri, Seferberlik ve Savaş Hâli, Sözleşmeli Bilişim Personeli, Döner Sermaye Muhasebesi, Boru Hattı ve Elektrik Teliyle Gelen Eşya (Seri 15), Akaryakıt Karıştırma, Tarife Bilgisi (Seri 11), Ozon İhracat Tebliği (2023/4), Zati Demirbaş Tabanca.

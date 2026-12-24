@@ -201,3 +201,9 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `ozonihr` Ozon Tabakasını İncelten Maddeler ve Florlu Sera Gazlarının İhracı Tebliği (2023/4) | – | |
 | `zatitabanca` Zati Demirbaş Tabanca Satışı Yönetmeliği | – | |
 | `ttk` Türk Ticaret Kanunu (6102) | – | |
+| `teftisyon` Rehberlik ve Teftiş Başkanlığı Yönetmeliği | – | |
+| `gecicigorev` Kurumlar Arası Geçici Görevlendirme Yönetmeliği | – | |
+| `onmali` Kamu Ön Mali Kontrol Yönetmeliği | – | |
+| `khk659` 659 sayılı KHK | – | |
+| `vekaletdag` Vekâlet Ücretlerinin Dağıtımı Yönetmeliği | – | |
+| `tesvik9903` Yatırımlarda Devlet Yardımları Hakkında Karar (9903; metni taranmış PDF’ten okundu, Karar değişirse elle yenilenir) | – | |

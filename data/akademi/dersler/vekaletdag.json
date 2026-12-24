@@ -1,0 +1,232 @@
+{
+ "id": "vekaletdag",
+ "ad": "Vekâlet Ücretlerinin Dağıtımı Yönetmeliği",
+ "kisa": "Vekâlet Ücreti",
+ "belge": "3.5.20123327",
+ "aciklama": "Kamu idareleri lehine doğan vekâlet ücretinin toplanması ve dağıtımı.",
+ "konular": [
+  {
+   "id": "vekalet",
+   "ad": "Vekâlet ücretinin dağıtımı",
+   "dk": 15,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "İdare davayı kazanınca doğan vekâlet ücretinin nerede toplandığını ve nasıl dağıtıldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Ücret nereden gelir?",
+     "m": [
+      "1",
+      "3",
+      "4"
+     ],
+     "p": [
+      "Mahkeme, icra ya da hakem idare lehine karar verince karşı tarafın ödeyeceği vekâlet ücretini belirler.",
+      "Tahsil edilen para avukata doğrudan verilmez. Merkez muhasebe birimindeki emanet hesabına yatar."
+     ]
+    },
+    {
+     "b": "Kimler yararlanır?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "İdareyi temsil eden hukuk birim amiri, hukuk müşaviri, muhakemat müdürü ve avukatlar yararlanır.",
+      "Aylığı 375 sayılı KHK’nın ek 10’uncu maddesine göre ödenenler dışarıda kalır."
+     ]
+    },
+    {
+     "b": "Nasıl dağıtılır?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Yüzde elli beşi dosyayı takip edene, yüzde kırkı yıl içinde altı aydan fazla çalışanlara eşit verilir. Yüzde beş Hazineye kalır.",
+      "Her kişi için yıllık bir üst sınır vardır."
+     ],
+     "ornek": "20.000 lira toplanmış ve dört kişi şartı taşıyorsa takip eden 11.000 lira alır, 8.000 lira dörde bölünür ve kişi başı 2.000 lira düşer. 1.000 lira Hazineye gider."
+    },
+    {
+     "b": "Artan para",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Üst sınırı aştığı için ödenemeyen para, sınırını dolduramayanlara ocak ayı sonuna kadar dağıtılır.",
+      "Yine de dağıtılamazsa tahsili izleyen üçüncü bütçe yılının sonunda gelir yazılır."
+     ],
+     "ornek": "2026’da tahsil edilip dağıtılamayan para, üçüncü bütçe yılı olan 2029’un sonunda gelir yazılır."
+    }
+   ],
+   "temel": [
+    "İdare davayı kazanınca karşı taraf vekâlet ücreti öder.",
+    "Para önce emanet hesabında toplanır.",
+    "Sonra hukuk birimindekilere belirli oranlarda dağıtılır."
+   ],
+   "sinav": [
+    "Dosyayı takip edene yüzde elli beş verilir (m.6).",
+    "Yüzde kırk, şartı taşıyanlara eşit dağıtılır (m.6).",
+    "Dağıtılmayan yüzde beş Hazineye gelir yazılır (m.6).",
+    "Eşit paydan yararlanmak için o yıl altı aydan fazla fiilen çalışmış olmak gerekir (m.6).",
+    "Kişinin yıllık tutarı bir üst sınırı geçemez (m.6).",
+    "Dağıtılamayan para, tahsili izleyen üçüncü bütçe yılının sonunda gelir yazılır (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Dosyaya birden çok avukat emek vermişse yüzde elli beşlik payı, katkılarına göre hukuk birim amiri paylaştırır."
+    },
+    {
+     "m": "7",
+     "p": "Sınırını dolduramayanlara, sınır dışında kalan paradan ocak ayı sonuna kadar ödeme yapılır."
+    },
+    {
+     "m": "5",
+     "p": "375 sayılı KHK’nın ek 10’uncu maddesine göre aylık alanlar bu dağıtımdan yararlanmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yüz liranın dağılımı",
+     "basliklar": [
+      "Pay",
+      "Kime?"
+     ],
+     "satirlar": [
+      [
+       "%55",
+       "Dosyayı takip edene"
+      ],
+      [
+       "%40",
+       "Şartı taşıyan bütün hukukçulara eşit"
+      ],
+      [
+       "%5",
+       "Hazineye gelir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "veya avukata %55’i",
+     "anlam": "Takip eden."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "altı aydan fazla süreyle hukuk biriminde fiilen görev yapmış olmak şartıyla",
+     "anlam": "Şart."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "%5’lik kısım muhasebe birimince Hazineye gelir kaydedilir",
+     "anlam": "Hazine."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "üçüncü bütçe yılının sonunda gelir kaydedilir",
+     "anlam": "Dağıtılamayan."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "vekaletdag-vekalet-k1",
+     "deste": "oran",
+     "on": "Dosyayı takip edenin payı nedir?",
+     "arka": "Yüzde elli beş",
+     "m": "6"
+    },
+    {
+     "id": "vekaletdag-vekalet-k2",
+     "deste": "oran",
+     "on": "Eşit dağıtılan pay nedir?",
+     "arka": "Yüzde kırk",
+     "m": "6"
+    },
+    {
+     "id": "vekaletdag-vekalet-k3",
+     "deste": "oran",
+     "on": "Hazineye kalan pay nedir?",
+     "arka": "Yüzde beş",
+     "m": "6"
+    },
+    {
+     "id": "vekaletdag-vekalet-k4",
+     "deste": "sure",
+     "on": "Eşit pay için ne kadar çalışmak gerekir?",
+     "arka": "O yıl altı aydan fazla",
+     "m": "6"
+    },
+    {
+     "id": "vekaletdag-vekalet-k5",
+     "deste": "kavram",
+     "on": "Para önce nerede toplanır?",
+     "arka": "Merkez muhasebe birimindeki emanet hesabında",
+     "m": "4"
+    },
+    {
+     "id": "vekaletdag-vekalet-k6",
+     "deste": "sure",
+     "on": "Dağıtılamayan para ne zaman gelir yazılır?",
+     "arka": "Üçüncü bütçe yılının sonunda",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Vekâlet ücretinin yolu",
+    "adimlar": [
+     {
+      "ad": "Karar",
+      "ayrinti": "Mahkeme idare lehine ücret belirler."
+     },
+     {
+      "ad": "Tahsil",
+      "ayrinti": "Karşı taraf öder."
+     },
+     {
+      "ad": "Emanet hesabı",
+      "ayrinti": "Merkez muhasebe biriminde."
+     },
+     {
+      "ad": "Dağıtım",
+      "ayrinti": "%55, %40 ve %5."
+     },
+     {
+      "ad": "Kalan",
+      "sure": "3. bütçe yılı sonu",
+      "ayrinti": "Gelir yazılır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "55, 40, 5: toplamı 100."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Emek 55, birlik 40, Hazine 5."
+    }
+   ],
+   "tuzak": [
+    "Yüzde kırklık pay emeğe göre değil, eşit dağıtılır.",
+    "Altı ay tam yetmez; altı aydan fazla çalışmış olmak gerekir."
+   ]
+  }
+ ]
+}

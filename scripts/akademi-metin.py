@@ -19,6 +19,8 @@ from mevzuat_metni import maddeler, paragraflar
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 # kimlik: (ad, en az madde sayısı); kimlik mevzuat.gov.tr'deki tür.tertip.no sırasıdır.
+# 20.5.9903 (yatırım teşvik kararı) bu listede yok: resmî sitede yalnız taranmış PDF var. Metni 24.12.2026'da o PDF'ten okundu,
+# oranlar sayfa görüntüsüyle tek tek karşılaştırıldı; Karar değişirse elle yenilenir.
 BELGELER = {
     '1.5.657': ('Devlet Memurları Kanunu', 200),
     '1.5.2709': ('Türkiye Cumhuriyeti Anayasası', 160),
@@ -112,6 +114,10 @@ BELGELER = {
     '21.5.8510': ('Seferberlik ve Savaş Hâli Yönetmeliği', 4),
     '7.5.12701': ('Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller', 4),
     '7.5.11285': ('Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği', 500),
+    '21.5.1025': ('Kurumlar Arası Geçici Görevlendirme Yönetmeliği', 4),
+    '7.5.42319': ('Kamu Ön Malî Kontrol Yönetmeliği', 4),
+    '4.5.659': ('659 sayılı Kanun Hükmünde Kararname', 4),
+    '3.5.20123327': ('Vekalet Ücretlerinin Dağıtımına Dair Usul ve Esaslar Hakkında Yönetmelik', 4),
     '21.5.4269': ('Ürünlerin Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
