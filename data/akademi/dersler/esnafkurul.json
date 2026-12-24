@@ -1,0 +1,244 @@
+{
+ "id": "esnafkurul",
+ "ad": "Esnaf ve Sanatkâr ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği",
+ "kisa": "Esnaf ve Tacir Ayrımı Kurulu",
+ "belge": "7.5.9429",
+ "aciklama": "Esnaf ile tacir ve sanayici ayrımını yapan kurulun görevi ve çalışması.",
+ "konular": [
+  {
+   "id": "kurul",
+   "ad": "Esnaf mı, tacir mi? Belirleme Kurulu",
+   "dk": 15,
+   "maddeler": [
+    "1",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Esnaf ile tacir ve sanayici ayrımını hangi kurulun yaptığını ve kurulun nasıl çalıştığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden böyle bir kurul var?",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "Esnaf esnaf siciline ve esnaf odasına, tacir ticaret siciline ve ticaret odasına yazılır. Kimin hangi tarafta olduğu belli olmazsa iki taraf da aynı kişiyi üye saymak isteyebilir.",
+      "Kurul bu karışıklığı önler. Hangi mesleklerin esnaf ve sanatkâr mesleği olduğunu belirler, esnaf ile tacir ve sanayiciyi ayırır."
+     ],
+     "ornek": "Mahalledeki küçük marangoz esnaf olabilir. Fabrikada seri mobilya üreten ise sanayicidir."
+    },
+    {
+     "b": "Ölçü nedir?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Kurul yalnız mesleğin adına bakmaz. Yıllık gayrisafi gelir ve bölgenin özelliği de değerlendirilir. Böylece aynı mesleği yapan iki kişiden biri esnaf, öbürü tacir sayılabilir."
+     ],
+     "dikkat": "Kişinin kendisini esnaf sayması yetmez; ölçüleri Kurul koyar."
+    },
+    {
+     "b": "Kurulda kimler bulunur?",
+     "m": [
+      "3",
+      "5"
+     ],
+     "p": [
+      "Başkanlığı bakanlığın üst yöneticisi yapar. Esnaf işlerinden sorumlu genel müdür, maliye, eğitim ve çalışma bakanlıklarının ilgili genel müdürleri ile TOBB ve TESK temsilcileri üyedir.",
+      "Yönetmelik 2005’ten kalma adlar kullanır. Metindeki müsteşarlık gibi makamlar bugünkü teşkilatta yoktur. Sınavda metindeki adla sorulabileceğini unutmayın."
+     ]
+    },
+    {
+     "b": "Toplantı ve karar",
+     "m": [
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "p": [
+      "Başkan yer, gün, saat ve gündemi yazıyla bildirir. Temsilciler yetki belgesiyle gelir. Kurul çoğunlukla toplanır, bulunanların çoğunluğuyla karar verir.",
+      "Oylar eşitse başkanın bulunduğu taraf kazanır. Kararlar imzalandıktan sonra Resmî Gazete’de ilan edilir."
+     ],
+     "ornek": "Sekiz temsilciden altısı gelmiş ve oylar üçe üç çıkmışsa başkanın oy verdiği görüş kabul edilir."
+    }
+   ],
+   "temel": [
+    "Kurul esnaf ve sanatkâr meslek kollarını belirler.",
+    "Esnaf ile taciri ayırır.",
+    "Kararları Resmî Gazete’de ilan edilir."
+   ],
+   "sinav": [
+    "Kurul 5362 sayılı Kanunun 63’üncü maddesiyle kurulmuştur (m.4).",
+    "Ayrımda yıllık gayrisafi gelir ve bölgenin özelliği dikkate alınır (m.6).",
+    "TOBB ve TESK birer temsilciyle yer alır (m.5).",
+    "Kurul başkanın çağrısıyla toplanır (m.7).",
+    "Temsilcilerin çoğunluğuyla toplanır, bulunanların çoğunluğuyla karar verir (m.8).",
+    "Eşitlikte başkanın tarafı çoğunluk sayılır (m.8).",
+    "Kararlar Resmî Gazete’de ilan edilir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Aynı iş, gelirine göre esnaflık da tacirlik de olabilir. Bu yüzden yalnız mesleğe değil gelire de bakılır."
+    },
+    {
+     "m": "5",
+     "p": "TOBB tacir ve sanayiciyi, TESK esnafı temsil eder. İki tarafın da kurulda bulunması ayrımın birlikte yapılmasını sağlar."
+    },
+    {
+     "m": "3",
+     "p": "Yönetmelik 2005 tarihli olduğundan eski kurum adlarını taşır. Esnaf işleri bugün Ticaret Bakanlığındadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kurul nasıl çalışır?",
+     "basliklar": [
+      "Konu",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "Çağrı",
+       "Başkan yapar"
+      ],
+      [
+       "Toplanma",
+       "Temsilcilerin çoğunluğu"
+      ],
+      [
+       "Karar",
+       "Bulunanların çoğunluğu"
+      ],
+      [
+       "Eşitlik",
+       "Başkanın bulunduğu taraf"
+      ],
+      [
+       "İlan",
+       "Resmî Gazete"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "Esnaf ve sanatkar meslek kollarını belirlemek",
+     "anlam": "Görev."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "Yıllık gayri safi gelirleri ve bölgelerin özelliklerine göre",
+     "anlam": "Ölçü."
+    },
+    {
+     "m": "8",
+     "f": "",
+     "alinti": "başkanın bulunduğu taraf çoğunluğu sağlamış sayılır",
+     "anlam": "Eşitlik."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "Resmi Gazete’de ilan olunur",
+     "anlam": "İlan."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "esnafkurul-kurul-k1",
+     "deste": "makam",
+     "on": "Esnaf ile taciri kim ayırır?",
+     "arka": "Belirleme Koordinasyon Kurulu",
+     "m": "4"
+    },
+    {
+     "id": "esnafkurul-kurul-k2",
+     "deste": "kavram",
+     "on": "Ayrımda hangi gelir ölçü alınır?",
+     "arka": "Yıllık gayrisafi gelir",
+     "m": "6"
+    },
+    {
+     "id": "esnafkurul-kurul-k3",
+     "deste": "kavram",
+     "on": "Kararlar nerede ilan edilir?",
+     "arka": "Resmî Gazete",
+     "m": "10"
+    },
+    {
+     "id": "esnafkurul-kurul-k4",
+     "deste": "makam",
+     "on": "Kurulu kim toplantıya çağırır?",
+     "arka": "Başkan",
+     "m": "7"
+    },
+    {
+     "id": "esnafkurul-kurul-k5",
+     "deste": "kavram",
+     "on": "Eşitlikte ne olur?",
+     "arka": "Başkanın tarafı çoğunluk sayılır",
+     "m": "8"
+    },
+    {
+     "id": "esnafkurul-kurul-k6",
+     "deste": "kavram",
+     "on": "Kurulda esnafı temsil eden kuruluş?",
+     "arka": "TESK",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Kurulda kimler var?",
+    "merkez": "Kurul",
+    "gruplar": [
+     {
+      "ad": "Kamu",
+      "ogeler": [
+       "Başkan",
+       "Esnaf işlerinden sorumlu genel müdür",
+       "Maliye, eğitim ve çalışma bakanlıkları"
+      ]
+     },
+     {
+      "ad": "Tacir ve sanayici",
+      "ogeler": [
+       "TOBB"
+      ]
+     },
+     {
+      "ad": "Esnaf",
+      "ogeler": [
+       "TESK"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Terazinin bir kefesinde TOBB, öbüründe TESK."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Meslek + gelir + bölge = esnaf mı, tacir mi?"
+    }
+   ],
+   "tuzak": [
+    "Ayrımı sicil müdürü değil, Kurul yapar.",
+    "Kurul üyelerin tamamıyla toplanmak zorunda değildir."
+   ]
+  }
+ ]
+}

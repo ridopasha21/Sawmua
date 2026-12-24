@@ -1,0 +1,244 @@
+{
+ "id": "ahilik",
+ "ad": "Ahilik Haftası Kutlamaları Yönetmeliği",
+ "kisa": "Ahilik Haftası",
+ "belge": "7.5.12349",
+ "aciklama": "Ahilik Haftasının zamanı, merkezi, kurul ve komiteleri, giderleri.",
+ "konular": [
+  {
+   "id": "ahilik",
+   "ad": "Ahilik Haftası kutlamaları",
+   "dk": 15,
+   "maddeler": [
+    "1",
+    "2",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Ahilik Haftasının ne zaman, nerede ve kimlerin sorumluluğunda kutlandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Ahilik ve haftanın amacı",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Ahilik, esnaf ve sanatkârlar arasında dürüstlük, dayanışma ve iyi ustalık anlayışını yaşatan eski bir gelenektir. Hafta bu kültürü tanıtmak ve gelecek kuşaklara aktarmak için düzenlenir.",
+      "Kutlamalar ülkenin her yerinde yapılır. Yurt dışında da tanıtım etkinlikleri olabilir."
+     ]
+    },
+    {
+     "b": "Ne zaman, nerede?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Hafta her yıl eylül ayında kutlanır. Kesin tarihi Merkez Yürütme Kurulu belirler. Gerekirse zaman ve süre, Kurulun teklifi ve Bakanın onayıyla değişir.",
+      "Merkez Kırşehir’dir. Oradaki resmî program yedi gündür. Resmî töreni Bakanlık, öbür etkinlikleri il komitesi hazırlar."
+     ],
+     "dikkat": "Yönetmelikte sabit bir gün yazmaz; yalnız ay bellidir."
+    },
+    {
+     "b": "Kurul ve komiteler",
+     "m": [
+      "8",
+      "9",
+      "10"
+     ],
+     "p": [
+      "Merkezde Yürütme Kurulu, illerde İl Kutlama Komitesi vardır. Kurul programları ve bütçeyi onaylar; şubat, mayıs, ağustos ve ekimde toplanır.",
+      "Komiteye mülki idare amiri ya da görevlendireceği yardımcısı başkanlık eder. Ticaret il müdürü doğal üyedir ve müdürlüğü sekretaryayı yürütür. Komite programından Kurula karşı sorumludur."
+     ],
+     "ornek": "Bir ilde vali yardımcısı başkanlığında toplanan komite, sergi ve panel içeren bir taslak hazırlar ve Kurula gönderir."
+    },
+    {
+     "b": "Giderler",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Kırşehir’deki komite programının giderine Bakanlık bütçesinden ayrılan pay kullanılır. Kalan tutar TOBB, TESK ve TESKOMB arasında eşit bölünür.",
+      "Öbür illerde Bakanlık payının yanında ildeki meslek kuruluşları ve komitedeki kurumlar katkı verir. Bağış ve sponsordan da yararlanılabilir."
+     ],
+     "ornek": "Bakanlık payından sonra 9 milyon lira gider kalmışsa üç kuruluşun her biri 3 milyon lira öder."
+    }
+   ],
+   "temel": [
+    "Ahilik Haftası her yıl eylül ayında kutlanır.",
+    "Merkez Kırşehir’dir.",
+    "Tarihi Merkez Yürütme Kurulu belirler."
+   ],
+   "sinav": [
+    "Kutlama tarihini Kurul belirler (m.5).",
+    "Zaman ve süre, Kurulun teklifi ve Bakanın onayıyla değiştirilebilir (m.5).",
+    "Kırşehir’deki resmî program yedi gün sürer (m.5).",
+    "Kurul şubat, mayıs, ağustos ve ekimde olmak üzere yılda dört kez toplanır (m.9).",
+    "İl kutlama komitesine mülki idare amiri ya da yardımcısı başkanlık eder (m.10).",
+    "Komitenin sekretaryasını ticaret il müdürlüğü yürütür (m.10).",
+    "Komite sonuç raporunu Kurula gönderir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Kırşehir’de iki program iç içedir. Resmî töreni Bakanlık, öbür etkinlikleri il komitesi hazırlar."
+    },
+    {
+     "m": "9",
+     "p": "Kurul merkezdedir ve onay verir. Komite ildedir, program taslağını hazırlar ve Kurula karşı sorumludur."
+    },
+    {
+     "m": "7",
+     "p": "Kırşehir’deki komite programının Bakanlıkça karşılanmayan gideri TOBB, TESK ve TESKOMB arasında eşit bölünür."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kurul ile Komite",
+     "basliklar": [
+      "Konu",
+      "Merkez Yürütme Kurulu",
+      "İl Kutlama Komitesi"
+     ],
+     "satirlar": [
+      [
+       "Başkan",
+       "Bakan ya da temsilcisi",
+       "Mülki idare amiri ya da yardımcısı"
+      ],
+      [
+       "Sekretarya",
+       "Esnaf ve Sanatkârlar Genel Müdürlüğü",
+       "Ticaret il müdürlüğü"
+      ],
+      [
+       "Görev",
+       "Programı ve bütçeyi onaylar",
+       "Taslağı hazırlar, sonucu raporlar"
+      ],
+      [
+       "Toplantı",
+       "Yılda dört kez",
+       "Mülki amirin uygun gördüğü tarihte"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "Eylül ayı içerisinde Kurulca belirlenecek tarihlerde gerçekleştirilir",
+     "anlam": "Zaman."
+    },
+    {
+     "m": "5",
+     "f": "4",
+     "alinti": "Kırşehir ili kutlamaların merkezidir",
+     "anlam": "Merkez."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "yılda dört defa Bakanlığın belirleyeceği yerde toplanır",
+     "anlam": "Toplantı."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "Komitenin sekretaryasını ticaret il müdürlüğü yürütür",
+     "anlam": "Sekretarya."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ahilik-ahilik-k1",
+     "deste": "sure",
+     "on": "Ahilik Haftası hangi aydadır?",
+     "arka": "Eylül",
+     "m": "5"
+    },
+    {
+     "id": "ahilik-ahilik-k2",
+     "deste": "kavram",
+     "on": "Kutlamaların merkezi neresidir?",
+     "arka": "Kırşehir",
+     "m": "5"
+    },
+    {
+     "id": "ahilik-ahilik-k3",
+     "deste": "sayi",
+     "on": "Kurul yılda kaç kez toplanır?",
+     "arka": "Dört",
+     "m": "9"
+    },
+    {
+     "id": "ahilik-ahilik-k4",
+     "deste": "makam",
+     "on": "İl komitesinin sekretaryasını kim yürütür?",
+     "arka": "Ticaret il müdürlüğü",
+     "m": "10"
+    },
+    {
+     "id": "ahilik-ahilik-k5",
+     "deste": "sure",
+     "on": "Kırşehir’deki resmî program kaç gündür?",
+     "arka": "Yedi",
+     "m": "5"
+    },
+    {
+     "id": "ahilik-ahilik-k6",
+     "deste": "makam",
+     "on": "İl komitesine kim başkanlık eder?",
+     "arka": "Mülki idare amiri ya da yardımcısı",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İldeki kutlama nasıl hazırlanır?",
+    "adimlar": [
+     {
+      "ad": "Kurul kararı",
+      "ayrinti": "Tarih ve çerçeve program belirlenir."
+     },
+     {
+      "ad": "Komite taslağı",
+      "ayrinti": "İl programı hazırlanır, Kurula gider."
+     },
+     {
+      "ad": "Onay",
+      "ayrinti": "Kurul programı onaylar."
+     },
+     {
+      "ad": "Kutlama",
+      "sure": "Eylül",
+      "ayrinti": "Etkinlikler yapılır."
+     },
+     {
+      "ad": "Sonuç raporu",
+      "ayrinti": "Komite Kurula gönderir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Eylülde Kırşehir’e: Ahi Evran’ın kenti."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Yılda 4 toplantı, 7 günlük program."
+    }
+   ],
+   "tuzak": [
+    "Haftanın tarihi sabit değildir; eylül içinde Kurul belirler.",
+    "İl komitesine ticaret il müdürü değil mülki amir başkanlık eder."
+   ]
+  }
+ ]
+}

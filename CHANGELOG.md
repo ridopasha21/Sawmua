@@ -6,6 +6,11 @@
 - Şubat 2026’da kalkan 30 Avro kolaylığı, 600 kg ve 30.000 Avro’luk ihracat sınırı ve 2026/4 sayılı Genelgeye kadarki değişiklikler işlendi. Kaynaklar arasındaki farklar ayrıca yazıldı.
 - Madde numarasına dokununca Tebliğin, Kararın, Kanunun ve Yönetmeliğin resmî metni yerinde açılır.
 
+## 24.12.2026: Akademi’ye esnaf ve kooperatif dersleri
+
+- Dokuz yeni ders: Esnaf ve Sanatkâr Sicili, Esnaf Fiyat Tarifeleri, Esnaf ve Tacir Ayrımı Kurulu, Ahilik Haftası, Esnaf Meslek Eğitimi, Kooperatif Bilgi Sistemi, Kooperatifçilik Eğitimi, Kooperatif Elektronik Genel Kurul, Kooperatif Genel Kurulu ve Bakanlık Temsilcisi.
+- 11 konu, 63 soru. Akademi’de artık 142 ders, 2170 soru var.
+
 ## 24.12.2026: Akademi’ye altı ders daha
 
 - Yeni dersler: Serbest Bölgeler Uygulama Yönetmeliği, Gümrük Laboratuvarları, Resmi Mühür, 5910 (TİM ve İhracatçı Birlikleri), Yurt Dışında Daimî Görev, Kamu İç Kontrol Yönetmeliği.
