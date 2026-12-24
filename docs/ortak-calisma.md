@@ -1055,3 +1055,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `tests/oyunlar-arena.test.js` kodları 2026 cetveliyle, alıntıları mevzuat metniyle, yolcu ve önlem sorularını sitenin kendi verisiyle karşılaştırır; unvan sınırlarını da denetler. Yeni soru koddan sonra `node scripts/oyun-verisi.mjs` ister.
 - Unvanlar oyun içidir; KEMT çıktısında ve resmî bir belgede kullanılmaz.
 - `oyunlar/3d/three.js`, three.js 0.188.0’dan yalnız kullanılan parçalarla üretilmiş yerel kopyadır (MIT, `oyunlar/3d/lisans.txt`). Yalnız üç boyutlu oyun açılınca yüklenir. Maskotlar ve rozetler sıfırdan modellendi.
+
+### 23.12.2026 · Claude · Mevzuatta türü değişen belge
+
+- mevzuat.gov.tr bir belgenin türünü sonradan düzeltebiliyor (2026/33–36 sayılı tebliğler 7’den 9’a taşındı). `mevzuat-kur.py` içindeki `turu_degisenler`, tertip ve sıra numarası, ad ve tarih birlikte tutunca belgeyi yeni kimliğiyle eski sırasında tutar. Biri tutmazsa ayrı belge sayılır.
