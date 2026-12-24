@@ -337,3 +337,15 @@ test('Sörf Excel: yeni süzgeç uygulanmadan indirilemez; doğru satırlar indi
   await expect(page.getByText('Süzgece uyan GTİP yok.')).toBeVisible();
   await expect(excel).toBeDisabled();
 });
+
+test('Sörf: süzgeç uygulanırken açılan satır liste yenilenince açık kalır', async ({ page }) => {
+  await page.goto('/sorf/#030111000000');
+  const satır = page.locator('.sorf-satir').first();
+  await expect(satır).toBeVisible({ timeout: 30000 });
+  await satır.evaluate(e => { e.dataset.eski = '1'; });
+  // Süzgeç 250 ms sonra listeyi yeniden çizer; satır o süre dolmadan açılır.
+  await page.evaluate(() => { document.querySelector('#olasi').dispatchEvent(new Event('change')); document.querySelector('.sorf-satir summary').click(); });
+  await expect(page.locator('.sorf-satir[data-eski]')).toHaveCount(0);
+  await expect(satır).toHaveAttribute('open', '');
+  await expect(satır).toContainText('Veri doğrulama aralığı');
+});

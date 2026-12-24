@@ -151,7 +151,8 @@ function ciz() {
   const yer = durum.kapsam === 'fasil' ? 'Fasıl ' + durum.fasil + ' (' + (fasilAdi(durum.fasil) ?? '') + ')' : 'Tüm cetvel';
   $('durum').textContent = yer + ': ' + toplam.toLocaleString('tr-TR') + ' GTİP' + (s.length !== toplam ? ', süzgece uyan ' + s.length.toLocaleString('tr-TR') : '') + '.';
   sayfala($('sayfa-ust'), s.length); sayfala($('sayfa-alt'), s.length);
-  const liste = $('liste'); liste.replaceChildren();
+  // Süzgeç gecikmeyle yeniden çizer; bu arada açılan satır kapanmasın.
+  const liste = $('liste'), acik = new Set([...liste.querySelectorAll('.sorf-satir[open]')].map(d => d.dataset.gtip)); liste.replaceChildren();
   if (!s.length) { liste.append(el('p', 'Süzgece uyan GTİP yok.', 'muted')); return; }
   for (const { satir, basliklar } of sayfaGruplari(s.slice(durum.sayfa * SAYFA, (durum.sayfa + 1) * SAYFA))) {
     for (const { tanim, derinlik } of basliklar) {
@@ -159,12 +160,12 @@ function ciz() {
       baslik.style.setProperty('--sorf-baslik-derinlik', Math.min(derinlik, 4));
       liste.append(baslik);
     }
-    liste.append(satirCiz(satir));
+    const d = satirCiz(satir); d.open = acik.has(satir.gtip); liste.append(d);
   }
 }
 
 function satirCiz(r) {
-  const d = el('details', '', 'sorf-satir'); const ozet = el('summary');
+  const d = el('details', '', 'sorf-satir'); d.dataset.gtip = r.gtip; const ozet = el('summary');
   const bas = el('div', '', 'sorf-bas');
   const tanim = el('span', '', 'sorf-tanim');
   if (r.tire > 0) {

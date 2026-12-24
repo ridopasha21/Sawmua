@@ -1358,6 +1358,254 @@
     "Tek acente veya tek distribütör olmak kendiliğinden ilişki sayılmaz.",
     "Altı aylık süre eşyanın tesliminden değil, beyannamenin tescilinden başlar."
    ]
+  },
+  {
+   "id": "tasit",
+   "ad": "Taşıt kontrolü, yolcu ve basit beyan",
+   "dk": 25,
+   "maddeler": [
+    "26",
+    "69",
+    "72",
+    "72/Ç",
+    "72/E",
+    "72/G",
+    "72/I",
+    "72/İ",
+    "72/J",
+    "72/K",
+    "72/M",
+    "72/Ö",
+    "72/P",
+    "72/R",
+    "72/T",
+    "73",
+    "134",
+    "135",
+    "137",
+    "144",
+    "147",
+    "148",
+    "150",
+    "169",
+    "170",
+    "173",
+    "178"
+   ],
+   "amac": "Gelen ve giden taşıtların kontrolünü, yolcu işlemlerini ve yazılı beyan dışındaki beyan yollarını süreleriyle öğrenmek.",
+   "temel": [
+    "Bir taşıt gelir: önce bildirim yapılır, sonra kontrol biter, en son yük ve yolcu iner.",
+    "Her eşya için uzun beyanname gerekmez. Bazı eşya sözle, bazısı yeşil hattan geçmekle beyan edilmiş olur.",
+    "Kolaylık, denetimden vazgeçmek değildir. Şüphe veya ihbar varsa kontrol yapılır."
+   ],
+   "sinav": [
+    "Denizyolu Genel Bildirimi gelişte de gidişte de en az iki saat önce verilir (m.72/Ç, 72/G).",
+    "48 saatten fazla bekleyen transit gemi serbest pratika almak zorundadır (m.72/J).",
+    "Eksik beyanı tamamlama süresi bir ayı geçemez; indirimli vergi belgesi için ek süre en çok üç aydır (m.144).",
+    "Bir aylık basitleştirilmiş işlemlerin tamamlayıcı beyanı, izleyen ayın ilk üç günü içinde verilir (m.150).",
+    "Mühürlü kurye kabı açılmaz, dıştan incelenir (m.134).",
+    "Statü belgesi iptal edilene iki yıl yeni statü verilmez (m.26)."
+   ],
+   "analiz": [
+    {
+     "m": "26",
+     "p": "Üç ayrı sonuç vardır: borç ödenmezse askıya alma, koşul kalkarsa geri alma, yanlış veya sahte bilgi varsa iptal. İptal, belgenin düzenlendiği tarihe kadar geriye yürür."
+    },
+    {
+     "m": "72/J",
+     "p": "Boğazdan geçen transit gemi kontrol edilmez. Ama 48 saatten fazla beklerse pratika alır ve öbür gemiler gibi kontrole girer."
+    },
+    {
+     "m": "72/T",
+     "p": "İlk uyarı yetmez; geçiş yinelenir. Uyarı tekrar ederse güvenli alanda ikinci seviye kontrol yapılır."
+    },
+    {
+     "m": "178",
+     "p": "Yeşil hattan geçmek sessiz bir beyandır. Koşullar yoksa eşya beyan edilmemiş sayılmaz; yanlış beyan nedeniyle cezai işlem yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Taşıta göre kontrol yeri",
+     "basliklar": [
+      "Taşıt",
+      "Gelişte",
+      "Gidişte"
+     ],
+     "satirlar": [
+      [
+       "Kara taşıtı",
+       "Giriş gümrük idaresi",
+       "Çıkış gümrük idaresi"
+      ],
+      [
+       "Tren",
+       "Gümrük bulunan ilk istasyon",
+       "Sınır istasyonu"
+      ],
+      [
+       "Uçak",
+       "İndiği yetkili havalimanı",
+       "Kalkacağı en son havalimanı"
+      ]
+     ]
+    },
+    {
+     "ad": "Statü belgesinin sonu",
+     "basliklar": [
+      "İşlem",
+      "Nedeni",
+      "Sonucu"
+     ],
+     "satirlar": [
+      [
+       "Askıya alma",
+       "Süresinde ödenmeyen kamu alacağı",
+       "Borç ödenene kadar yararlanılamaz"
+      ],
+      [
+       "Geri alma",
+       "Koşulun kalkması veya talep",
+       "Geri alma tarihinden sonra yararlanılamaz"
+      ],
+      [
+       "İptal",
+       "Yanlış, eksik bilgi veya sahte belge",
+       "Baştan geçersiz; iki yıl yeni statü yok"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "72/Ç",
+     "f": "4",
+     "alinti": "varışından en az iki saat önce",
+     "anlam": "Gelen gemi bildirimi."
+    },
+    {
+     "m": "72/J",
+     "f": "1",
+     "alinti": "48 saatten fazla bekleyen transit gemilerin serbest pratika almaları zorunludur",
+     "anlam": "Transit geminin kontrole girdiği eşik."
+    },
+    {
+     "m": "150",
+     "f": "2",
+     "alinti": "izleyen ayın ilk üç günü içinde verilmesi zorunludur",
+     "anlam": "Tamamlayıcı beyan süresi."
+    },
+    {
+     "m": "73",
+     "f": "3",
+     "alinti": "ilk kayıt tarihidir",
+     "anlam": "Eşyanın gümrüğe sunulma tarihi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-tasit-k1",
+     "deste": "sure",
+     "on": "Gelen gemi için Denizyolu Genel Bildirimi ne zaman verilir?",
+     "arka": "Varıştan en az 2 saat önce",
+     "m": "72/Ç"
+    },
+    {
+     "id": "gy-tasit-k2",
+     "deste": "sure",
+     "on": "Transit gemi kaç saati aşınca serbest pratika alır?",
+     "arka": "48 saat",
+     "m": "72/J"
+    },
+    {
+     "id": "gy-tasit-k3",
+     "deste": "sure",
+     "on": "Eksik beyanı tamamlama süresi?",
+     "arka": "En çok 1 ay",
+     "m": "144"
+    },
+    {
+     "id": "gy-tasit-k4",
+     "deste": "sure",
+     "on": "Tamamlayıcı beyan ne zaman verilir?",
+     "arka": "İzleyen ayın ilk 3 günü",
+     "m": "150"
+    },
+    {
+     "id": "gy-tasit-k5",
+     "deste": "sayi",
+     "on": "Ticari veya idari belgeyle işlemde diğer eşyanın kıymet sınırı?",
+     "arka": "CIF 500 avro",
+     "m": "148"
+    },
+    {
+     "id": "gy-tasit-k6",
+     "deste": "sure",
+     "on": "Statü belgesi iptal edilen kişi ne kadar bekler?",
+     "arka": "2 yıl",
+     "m": "26"
+    },
+    {
+     "id": "gy-tasit-k7",
+     "deste": "kavram",
+     "on": "Yeşil hattan geçmek ne sayılır?",
+     "arka": "Başka bir tasarruf yoluyla beyan",
+     "m": "178"
+    },
+    {
+     "id": "gy-tasit-k8",
+     "deste": "sure",
+     "on": "Konteyner eşyasında risk analizi ne kadar sürede biter?",
+     "arka": "24 saat",
+     "m": "69"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Gelen geminin gümrük yolu",
+    "adimlar": [
+     {
+      "ad": "Genel bildirim",
+      "sure": "2 saat önce",
+      "ayrinti": "Denizyolu Genel Bildirimi verilir (m.72/Ç)."
+     },
+     {
+      "ad": "Varış",
+      "sure": "Limanda",
+      "ayrinti": "Taşıtın varışı gümrük idaresine bildirilir (m.72/E)."
+     },
+     {
+      "ad": "Kontrol",
+      "sure": "Gerekirse",
+      "ayrinti": "İhbar, şüphe, çelişki veya risk analizi varsa gemi kontrol edilir (m.72/E)."
+     },
+     {
+      "ad": "Onay",
+      "sure": "Sistemde",
+      "ayrinti": "Bildirim ve ekli belgeler incelenip onaylanır (m.72/E)."
+     },
+     {
+      "ad": "Boşaltma",
+      "sure": "Onaydan sonra",
+      "ayrinti": "Eşya taşıttan indirilir (m.72/E)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Gemi iki saat önceden seslenir, iki gün bekleyen pratika alır."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Eksik beyan bir ay, ek süre üç ay, tamamlayıcı beyan üç gün."
+    }
+   ],
+   "tuzak": [
+    "48 saat kuralı transit gemi içindir; Türk limanına gelen gemi zaten kontrole tabidir.",
+    "Askıya alma ile iptal karıştırılmamalıdır: biri borç ödenince kalkar, öteki baştan geçersiz sayar.",
+    "Eşyanın gümrüğe sunulma tarihi beyannamenin değil, taşıtın sahaya girişindeki ilk kaydın tarihidir."
+   ]
   }
  ]
 }
