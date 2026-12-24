@@ -2,12 +2,17 @@
 // Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
 export const ANAHTAR = 'sawmua-akademi-v1';
 export const HARF = 'ABCDE';
-export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607']);
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483']);
 export const BELGELER = Object.freeze({
   '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
   '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },
   '7.5.13472': { ad: 'Gümrük Yönetmeliği', kisa: 'Gümrük Yönetmeliği', metin: 'mevzuat/metin/7.5.13472.json', site: true },
   '1.5.5607': { ad: '5607 sayılı Kaçakçılıkla Mücadele Kanunu', kisa: '5607', metin: 'mevzuat/metin/1.5.5607.json', site: true },
+  '1.5.2709': { ad: 'Türkiye Cumhuriyeti Anayasası', kisa: 'Anayasa', metin: 'akademi/metin/1.5.2709.json' },
+  '1.5.2577': { ad: '2577 sayılı İdari Yargılama Usulü Kanunu', kisa: '2577', metin: 'mevzuat/metin/1.5.2577.json', site: true },
+  '1.5.4982': { ad: '4982 sayılı Bilgi Edinme Hakkı Kanunu', kisa: '4982', metin: 'akademi/metin/1.5.4982.json' },
+  '1.5.3071': { ad: '3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun', kisa: '3071', metin: 'akademi/metin/1.5.3071.json' },
+  '1.5.4483': { ad: '4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun', kisa: '4483', metin: 'akademi/metin/1.5.4483.json' },
 });
 export const resmiAdres = belge => { const [tur, tertip, no] = belge.split('.'); return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`; };
 export const dayanakAdi = d => `${BELGELER[d.belge].kisa} m.${d.madde}` + (d.fikra ? ` (${d.fikra})` : '');
@@ -234,7 +239,7 @@ export function rozetler(d, dersler, bugun) {
   const n = d.denemeler.length, iyi = d.denemeler.some(x => x.puan >= 70), s = seri(d, bugun);
   r.push({ id: 'deneme-1', ad: 'İlk Deneme', nasil: 'Bir deneme sınavını bitir.', var: n >= 1 }, { id: 'deneme-5', ad: 'Beş Deneme', nasil: 'Beş deneme sınavı bitir.', var: n >= 5 },
     { id: 'deneme-70', ad: '70 ve Üzeri', nasil: 'En az 40 soruluk bir denemede 70 puana ulaş.', var: d.denemeler.some(x => x.puan >= 70 && x.toplam >= 40) }, { id: 'seri-7', ad: 'Yedi Gün Üst Üste', nasil: 'Yedi gün aralıksız çalış.', var: s >= 7 || (d.enSeri ?? 0) >= 7 });
-  r.push({ id: 'akademi', ad: 'SAWMUA Akademi Pilot Dersleri', nasil: 'Dört dersin rozetini al ve bir denemede 70 puana ulaş.', var: iyi && r.slice(0, dersler.length).every(x => x.var) });
+  r.push({ id: 'akademi', ad: 'SAWMUA Akademi Temel Dersleri', nasil: 'En az dört dersin rozetini al ve bir denemede 70 puana ulaş.', var: iyi && r.slice(0, dersler.length).filter(x => x.var).length >= 4 });
   return r;
 }
 

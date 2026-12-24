@@ -17,7 +17,8 @@ test('Akademi: kadro seçilince ortak ve özel konular gelir, yenileyince durur'
   await ac(page, 'kadro'); await expect(page.getByText('örnek müfredattır')).toBeVisible();
   await page.getByRole('button', { name: 'Gümrük Müdürü', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ortak konular (yüzde 40)' })).toBeVisible(); await expect(page.getByRole('heading', { name: 'Göreve özel konular (yüzde 60)' })).toBeVisible();
-  await expect(page.locator('.ak-mufredat .hazir')).toHaveCount(4);
+  const hazir = await page.evaluate(async () => { const [i] = (await (await fetch('../data/akademi/kadrolar.json')).json()).ilanlar; return [...i.ortakKonular, ...i.kadrolar.find(k => k.ad === 'Gümrük Müdürü').konular].filter(k => k.ders).length; });
+  expect(hazir).toBeGreaterThan(8); await expect(page.locator('.ak-mufredat .hazir')).toHaveCount(hazir);
   await page.reload(); await expect(page.getByRole('button', { name: 'Gümrük Müdürü', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 

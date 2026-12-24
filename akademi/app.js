@@ -27,7 +27,14 @@ function sinavDersleri() {
   const { ilan, kadro } = ilanSec(), ders = l => [...new Set((l ?? []).map(k => k.ders).filter(Boolean))], ortak = ders(ilan.ortakKonular), ozel = kadro ? ders(kadro.konular).filter(x => !ortak.includes(x)) : D.dersler.map(x => x.id).filter(x => !ortak.includes(x));
   return Object.fromEntries([...ortak.map(x => [x, ilan.ortak / ortak.length]), ...ozel.map(x => [x, ilan.ozel / ozel.length])]);
 }
-const plan = () => A.planKur(d, D.konular, { bugun: bugun(), vadeliKart: vadeliKart().length, vadeliSoru: vadeliSoru().length });
+/** Dersler ilandaki yerine göre ayrılır; kadro seçiliyse onun göreve özel dersleri öne gelir. */
+function dersGruplari() {
+  const { ilan, kadro } = ilanSec(), ait = l => new Set((l ?? []).map(k => k.ders).filter(Boolean)), ortak = ait(ilan.ortakKonular), ozel = kadro && ait(kadro.konular), al = f => D.dersler.filter(f);
+  return [['Göreve özel konular', al(x => !ortak.has(x.id) && (!ozel || ozel.has(x.id)))], ['Ortak konular', al(x => ortak.has(x.id))], ['Başka kadroların konuları', al(x => ozel && !ortak.has(x.id) && !ozel.has(x.id))]].filter(g => g[1].length);
+}
+/** Kadro seçiliyse plan yalnız o kadronun sorumlu olduğu dersleri sıralar. */
+const planKonulari = () => { const pay = sinavDersleri(); return D.konular.filter(k => pay[k.ders.id]); };
+const plan = () => A.planKur(d, planKonulari(), { bugun: bugun(), vadeliKart: vadeliKart().length, vadeliSoru: vadeliSoru().length });
 const yuzde = x => '%' + Math.round(x * 100);
 
 /** Her ekran aynı düzende: geri bağlantısı, başlık, bir satır açıklama, içerik. */
@@ -56,24 +63,31 @@ function anaEkran() {
     kutu('section', 'panel ak-bugun', kutu('div', '', el('h2', p.kalan > 0 ? `Sınava ${p.kalan} gün` : 'Bugün'), kutu('p', 'muted', kadro ? `${kadro.ad} · ${ilan.ad}. ` : 'Hedef kadronu seçince plan ve konu listesi ona göre çıkar. ', bag(kadro ? 'Değiştir' : 'Kadro seç', '#/kadro'))),
       kutu('ol', 'ak-isler', ...p.bugun.map(isSatiri)), kutu('p', 'ak-seri', el('strong', A.seri(d, bugun()) + ' gün'), ' üst üste · bu hafta ', el('strong', A.haftalik(d, bugun()) + ' / ' + A.HAFTA_HEDEF), ' gün')),
     kutu('nav', 'ak-bolumler', ...BOLUM.map(([k, ad]) => { const a = bag('', '#/' + k, 'panel ak-bolum'); a.dataset.bolum = k; a.append(el('strong', ad), el('small', bilgi[k])); return a; })),
-    haritaCiz(), kutu('p', 'muted', `Bu ilk sürümde dört ders var: ${D.dersler.map(x => x.kisa).join(', ')}. Sınavın diğer konuları daha hazır değil; çalışma planını yalnız buraya göre kurma. `, bag('Sınav konularının tamamı', '#/kadro')));
+    haritaCiz(), kutu('p', 'muted', `Şu an ${D.dersler.length} ders hazır. İlandaki bütün konular daha tamamlanmadı; çalışma planını yalnız buraya göre kurma. `, bag('Hangi konu hazır, bak', '#/kadro')));
   ekran.querySelector('.ak-bolumler').setAttribute('aria-label', 'Akademi bölümleri'); return h;
 }
 /** Öğrenme haritası: dersler sıra, konular durak. */
 function haritaCiz() {
-  return kutu('section', 'ak-harita', el('h2', 'Öğrenme haritası'), ...D.dersler.map(r => kutu('div', 'ak-yol', el('h3', r.kisa), kutu('ol', '', ...r.konular.map(k => {
-    const a = r.id + '-' + k.id, durum = A.konuTamam(d, a) ? 'tamam' : d.ders[a] || d.konu[a] ? 'suruyor' : 'yeni', b = bag('', `#/ders/${r.id}/${k.id}`, durum);
-    b.append(el('span', durum === 'tamam' ? '✓' : durum === 'suruyor' ? '•' : ''), el('strong', k.ad), el('small', { tamam: 'Tamamlandı', suruyor: 'Sürüyor', yeni: k.dk + ' dk' }[durum])); return kutu('li', '', b);
-  })))));
+  const ilk = planKonulari().find(k => !A.konuTamam(d, k.anahtar))?.ders.id;
+  return kutu('section', 'ak-harita', el('h2', 'Öğrenme haritası'), ...dersGruplari().flatMap(([ad, l]) => [el('h3', ad), ...l.map(r => {
+    const n = r.konular.filter(k => A.konuTamam(d, r.id + '-' + k.id)).length, e = kutu('details', 'ak-yol', kutu('summary', '', el('strong', r.ad), el('small', `${n} / ${r.konular.length} konu tamam`)), kutu('ol', '', ...r.konular.map(k => {
+      const a = r.id + '-' + k.id, durum = A.konuTamam(d, a) ? 'tamam' : d.ders[a] || d.konu[a] ? 'suruyor' : 'yeni', b = bag('', `#/ders/${r.id}/${k.id}`, durum);
+      b.append(el('span', durum === 'tamam' ? '✓' : durum === 'suruyor' ? '•' : ''), el('strong', k.ad), el('small', { tamam: 'Tamamlandı', suruyor: 'Sürüyor', yeni: k.dk + ' dk' }[durum])); return kutu('li', '', b);
+    })));
+    e.open = r.id === ilk; return e;
+  })]));
 }
 
 // ---- Dersler
 const SEVIYE = [['temel', 'Hiç bilmeyene'], ['sinav', 'Sınav odaklı'], ['analiz', 'Ayrıntılı mevzuat'], ['uzman', 'Uzman karşılaştırma']];
 let seviye = 'temel';
-const dersler = () => sayfa('Derslerim', 'Dersi aç, konuyu seç. Her konu dört düzeyde anlatılır.', ...D.dersler.map(r => kutu('section', 'panel', el('h2', r.ad), el('p', r.aciklama, 'muted'), kutu('ol', 'ak-konular', ...r.konular.map(k => {
-  const a = r.id + '-' + k.id, b = bag('', `#/ders/${r.id}/${k.id}`), n = konuSorulari(a).length; b.append(el('strong', k.ad), el('small', `${k.dk} dk · ${n} soru · ${k.kartlar.length} kart` + (d.konu[a] ? ` · başarı ${yuzde(A.basari(d.konu[a]))}` : '') + (d.ders[a] ? ' · okundu' : '')));
-  return kutu('li', '', b);
-})))));
+const dersler = acik => sayfa('Derslerim', 'Dersi aç, konuyu seç. Her konu dört düzeyde anlatılır.', ...dersGruplari().flatMap(([ad, l]) => [el('h2', ad, 'ak-grup'), ...l.map(r => {
+  const e = kutu('details', 'panel ak-ders', kutu('summary', '', el('strong', r.ad), el('small', r.konular.length + ' konu · ' + D.sorular.filter(s => s.ders === r.id).length + ' soru')), el('p', r.aciklama, 'muted'), kutu('ol', 'ak-konular', ...r.konular.map(k => {
+    const a = r.id + '-' + k.id, b = bag('', `#/ders/${r.id}/${k.id}`), n = konuSorulari(a).length; b.append(el('strong', k.ad), el('small', `${k.dk} dk · ${n} soru · ${k.kartlar.length} kart` + (d.konu[a] ? ` · başarı ${yuzde(A.basari(d.konu[a]))}` : '') + (d.ders[a] ? ' · okundu' : '')));
+    return kutu('li', '', b);
+  })));
+  e.open = r.id === acik; return e;
+})]));
 function duzey(k, s) {
   if (s === 'temel') return k.temel.map(x => el('p', x));
   if (s === 'sinav') return [liste(k.sinav)];
@@ -312,7 +326,7 @@ function sozluEkrani() {
 
 // ---- Kadro ve müfredat
 function kadroEkrani() {
-  const { ilan, kadro } = ilanSec(), sat = l => kutu('ul', 'ak-mufredat', ...l.map(k => { const r = k.ders && D.dersler.find(x => x.id === k.ders); return kutu('li', r ? 'hazir' : '', el('span', k.ad), r ? bag('Dersi hazır', '#/ders') : el('small', 'Ders hazır değil')); }));
+  const { ilan, kadro } = ilanSec(), sat = l => kutu('ul', 'ak-mufredat', ...l.map(k => { const r = k.ders && D.dersler.find(x => x.id === k.ders); return kutu('li', r ? 'hazir' : '', el('span', k.ad), r ? bag('Dersi hazır', '#/ders/' + r.id) : el('small', 'Ders hazır değil')); }));
   const tus = k => { const b = dugme(k.ad, () => { d.kadro = ilan.id + '/' + k.id; kaydet(); kadroEkrani(); ekran.querySelector('#kadro-konu')?.scrollIntoView({ block: 'nearest' }); }); b.setAttribute('aria-pressed', String(k === kadro)); return b; };
   const h = sayfa('Hedef kadro', 'Sorumlu olduğun konular seçtiğin ilandan gelir.', el('p', D.kadrolar.uyari, 'warning'),
     kutu('section', 'panel', el('h2', ilan.ad), el('p', ilan.ozet), kutu('p', 'ak-kaynak', ...ilan.kaynaklar.flatMap((k, i) => [i ? ' · ' : '', disBag(k.ad, k.url)])), el('p', ilan.dogrulama, 'muted'),
@@ -323,7 +337,7 @@ function kadroEkrani() {
 }
 
 // ---- Yönlendirme
-const EKRAN = { '': anaEkran, ders: (r, k) => k ? dersAc(r, k) : dersler(), ozet: ozetler, gorsel: gorseller, soru: soruBankasi, cikmis: cikmisEkrani, deneme: denemeEkrani, yanlis: yanlisEkrani, kart: kartEkrani, eksik: eksikEkrani, plan: planEkrani, analiz: analizEkrani, sozlu: sozluEkrani, kadro: kadroEkrani };
+const EKRAN = { '': anaEkran, ders: (r, k) => k ? dersAc(r, k) : dersler(r), ozet: ozetler, gorsel: gorseller, soru: soruBankasi, cikmis: cikmisEkrani, deneme: denemeEkrani, yanlis: yanlisEkrani, kart: kartEkrani, eksik: eksikEkrani, plan: planEkrani, analiz: analizEkrani, sozlu: sozluEkrani, kadro: kadroEkrani };
 let ilk = true;
 function yonlen() {
   kapat?.(); kapat = null; if (!D) return;

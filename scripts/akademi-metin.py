@@ -19,9 +19,17 @@ from mevzuat_metni import maddeler, paragraflar
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 # kimlik: (ad, en az madde sayısı); kimlik mevzuat.gov.tr'deki tür.tertip.no sırasıdır.
-BELGELER = {'1.5.657': ('Devlet Memurları Kanunu', 200)}
+BELGELER = {
+    '1.5.657': ('Devlet Memurları Kanunu', 200),
+    '1.5.2709': ('Türkiye Cumhuriyeti Anayasası', 160),
+    '1.5.3071': ('Dilekçe Hakkının Kullanılmasına Dair Kanun', 9),
+    '1.5.4483': ('Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun', 17),
+    '1.5.4982': ('Bilgi Edinme Hakkı Kanunu', 31),
+}
 BASLIK = re.compile(r'^[^.;]{3,140}:$')
-AYRIM = re.compile(r'^(?:KISIM|BÖLÜM|KİTAP)\b')
+AYRIM = re.compile(r'^(?:[A-ZÇĞİÖŞÜ]+ )?(?:KISIM|BÖLÜM|KİTAP)\b')
+# Anayasa'daki gibi numaralı üst başlık: “3. Üyelikle bağdaşmayan işler”
+UST = re.compile(r'^(?:[IVX]+|[A-ZÇĞİÖŞÜ]|\d+)\. .{3,140}[^.;:,]$')
 
 
 def kur(html):
@@ -33,6 +41,9 @@ def kur(html):
             break
         satir = [s for s in x['t'].split('\n') if s.strip()]
         yeni = ''
+        while len(satir) > 1 and UST.match(re.sub(r'\s*\[\d+\]', '', satir[-1]).strip()):
+            yeni = yeni or re.sub(r'\s*\[\d+\]', '', satir[-1]).strip()
+            satir.pop()
         if len(satir) > 1 and BASLIK.match(re.sub(r'\[\d+\]', '', satir[-1]).strip()):
             yeni = satir.pop()
         # Maddeden sonra gelen kısım ve bölüm adları metne ait değildir.
@@ -43,6 +54,8 @@ def kur(html):
         if re.fullmatch(r'\d+(?:/[A-ZÇĞİÖŞÜ])?', x['n'] or ''):
             cikti.append({'n': x['n'], 'b': re.sub(r'\[\d+\]', '', x.get('b') or baslik).strip(' :'), 't': '\n'.join(satir)})
         baslik = yeni
+    for x in cikti:
+        x['b'] = '' if x['b'] == '(…)' else x['b']
     return cikti
 
 
