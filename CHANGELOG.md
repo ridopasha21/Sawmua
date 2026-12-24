@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye 33 yeni soru ve bir yeni konu
+
+- Gümrük Yönetmeliği dersine “Taşıt kontrolü, yolcu ve basit beyan” konusu eklendi: gemi, tren ve uçağın kontrol yeri, transit gemiler, kurye kapları, onaylanmış kişi belgesinin iptali, basitleştirilmiş usul, sözlü beyan ve yeşil hat. Konunun 21 sorusu ve 8 hatırlatma kartı var.
+- 5607 sayılı Kanun dersine 12 özgün soru eklendi: yolcu ve gemi kaçakçılığı, arama, muhafaza, müsadere, tutanak ve ikramiye.
+- Her soru yürürlükteki madde metnine dayanır. Akademi’de toplam 1006 soru var.
+
 ## 24.12.2026: Gümrük Kanunu’na 37 yeni soru
 
 - Gümrük Kanunu 118 sorudan 155’e çıktı: karar süresi, bilgilerin gizliliği, geçici depolama, şartlı muafiyet, transit, antrepo, dahilde ve hariçte işleme, serbest bölge, imha, tasfiye, geri verme. Toplam 973 soru.
