@@ -28,7 +28,7 @@ const iz = metin => createHash('sha256').update(metin).digest('hex').slice(0, 12
 /** İçeriğin dayandığı bütün maddeler: "belge/madde". */
 export function dayanaklar({ dersler, sorular, sozlu }) {
   const x = new Set([...sorular, ...sozlu].map(s => s.dayanak.belge + '/' + s.dayanak.madde));
-  for (const d of dersler) for (const k of d.konular) for (const m of [...k.maddeler, ...k.kartlar.map(c => c.m), ...k.kritik.map(c => c.m), ...k.analiz.map(c => c.m)]) if (m) x.add(d.belge + '/' + m);
+  for (const d of dersler) for (const k of d.konular) for (const m of [...k.maddeler, ...k.kartlar.map(c => c.m), ...k.kritik.map(c => c.m), ...k.analiz.map(c => c.m)]) if (m) x.add((k.belge ?? d.belge) + '/' + m);
   return [...x].sort();
 }
 export const parmaklar = (icerik, metin) => Object.fromEntries(dayanaklar(icerik).map(a => { const [b, m] = ayir(a), t = metin[b]?.get(m); return [a, t === undefined ? null : iz(t)]; }));
@@ -62,10 +62,10 @@ export function denetle(icerik, metin) {
     const ad = d.id + '-' + k.id, n = icerik.sorular.filter(s => s.ders === d.id && s.konu === k.id).length;
     for (const x of ['amac', 'temel', 'sinav', 'analiz', 'uzman', 'kritik', 'kartlar', 'hafiza', 'tuzak', 'maddeler']) if (!k[x]?.length) h.push(ad + ': ' + x + ' bölümü boş');
     if (n < 5) h.push(ad + ': konuda beşten az soru var');
-    for (const m of k.maddeler) if (!var_(d.belge, m)) h.push(ad + ': madde metinde yok ' + m);
-    for (const x of k.kritik) if (!duzMetin(metin[d.belge].get(x.m)).includes(duzMetin(x.alinti))) h.push(ad + ': kritik hüküm alıntısı maddede geçmiyor ' + x.m);
+    for (const m of k.maddeler) if (!var_(k.belge ?? d.belge, m)) h.push(ad + ': madde metinde yok ' + m);
+    for (const x of k.kritik) if (!duzMetin(metin[k.belge ?? d.belge]?.get(x.m)).includes(duzMetin(x.alinti))) h.push(ad + ': kritik hüküm alıntısı maddede geçmiyor ' + x.m);
     for (const t of k.uzman) if (t.satirlar.some(r => r.length !== t.basliklar.length)) h.push(ad + ': karşılaştırma tablosunun sütunları tutmuyor');
-    for (const c of k.kartlar) { tek(c.id); if (!DESTELER[c.deste]) h.push(c.id + ': deste tanımsız'); if (!c.on || !c.arka) h.push(c.id + ': boş yüz'); if (c.m && !var_(d.belge, c.m)) h.push(c.id + ': madde metinde yok ' + c.m); }
+    for (const c of k.kartlar) { tek(c.id); if (!DESTELER[c.deste]) h.push(c.id + ': deste tanımsız'); if (!c.on || !c.arka) h.push(c.id + ': boş yüz'); if (c.m && !var_(k.belge ?? d.belge, c.m)) h.push(c.id + ': madde metinde yok ' + c.m); }
     h.push(...gorselSorunlari(k.gorsel).map(x => ad + ': ' + x));
   }
   for (const x of icerik.cikmis.kayitlar) h.push(...cikmisSorunlari(x).map(y => 'çıkmış ' + x.id + ': ' + y));

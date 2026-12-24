@@ -1,4 +1,4 @@
-# sawmua · Gümrük Muayene Asistanı
+# sawmua · Gümrük Asistanı
 
 Gümrük muayene memurları için bağımsız hesaplama, araştırma ve eğitim aracı.
 

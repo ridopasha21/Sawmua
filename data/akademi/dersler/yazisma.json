@@ -1,0 +1,653 @@
+{
+ "id": "yazisma",
+ "ad": "Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
+ "kisa": "Resmî Yazışma",
+ "belge": "21.5.2646",
+ "aciklama": "Belgenin bölümleri, imza ve paraf, gizlilik, cevap süreleri.",
+ "konular": [
+  {
+   "id": "bicim",
+   "ad": "Belgenin biçimi: başlıktan muhataba",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "amac": "Bir üst yazıyı yukarıdan aşağıya doğru sırayla ve ölçülerini bilerek kurabilmek.",
+   "temel": [
+    "Resmî yazı bir mektuptur ama kuralları bellidir. Herkes aynı biçimde yazarsa kimse karışmaz.",
+    "Yukarıdan aşağıya: T.C. ve kurumun adı, sayı ve tarih, konu, kime yazıldığı.",
+    "Artık yazılar bilgisayarda hazırlanır ve elektronik imzayla imzalanır; kâğıt ancak zorunlu hâlde kullanılır."
+   ],
+   "sinav": [
+    "Kural elektronik ortam ve güvenli elektronik imza; zorunlu hâl veya olağanüstü durumda el yazısı (m.4).",
+    "Elektronik belge tek nüsha; zorunlu hâlde en az iki nüsha, paraflısı hazırlayan idarede kalır (m.5).",
+    "A4; Times New Roman 12 punto veya Arial 11 punto; yazı alanında 9, iletişim kısmında 8 puntoya kadar inilebilir (m.6, 7).",
+    "Üst, sol ve sağ kenar 1,5 cm; logo kullanılırsa üst boşluk 0,5 cm (m.8). En fazla iki logo (m.9).",
+    "Sayı başında: E elektronik, Z zorunlu hâl, O olağanüstü durum (m.11).",
+    "Tarih, sayı ile aynı satırda ve en sağda (m.12). Konu, sayının alt satırında, sonuna noktalama konmaz (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Elektronik imzalı belge ayrıca çıktı alınıp elle imzalanmaz ve kâğıtta saklanmaz."
+    },
+    {
+     "m": "7",
+     "p": "İki yazı tipi, iki ayrı punto: Times 12, Arial 11. Sınav puntoları çapraz verir."
+    },
+    {
+     "m": "10",
+     "p": "İl ve ilçe teşkilatında ikinci satıra bakanlık değil, bağlı olunan mülki idarenin adı yazılır."
+    },
+    {
+     "m": "12",
+     "p": "Belge tarihi, en son yetkilinin elektronik imzasındaki zaman damgasının tarihidir; yazının hazırlandığı gün değil."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Elektronik ve zorunlu hâl",
+     "basliklar": [
+      "Ölçüt",
+      "Elektronik",
+      "Zorunlu veya olağanüstü"
+     ],
+     "satirlar": [
+      [
+       "İmza",
+       "Güvenli elektronik imza",
+       "El yazısı, mavi kalem"
+      ],
+      [
+       "Nüsha",
+       "Tek",
+       "En az iki"
+      ],
+      [
+       "Sayının başı",
+       "E",
+       "Z veya O"
+      ],
+      [
+       "Saklama",
+       "Elektronik",
+       "Fiziksel"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "tek nüsha olarak hazırlanır",
+     "anlam": "Elektronik belge."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "Times New Roman için 12 punto, Arial için 11 punto",
+     "anlam": "Esas ölçü."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "en fazla iki logo kullanılabilir",
+     "anlam": "Üçüncü logo olmaz."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "sonuna herhangi bir noktalama işareti konulmaksızın",
+     "anlam": "Konu satırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "yazisma-bicim-k1",
+     "deste": "sayi",
+     "on": "Times New Roman kaç punto?",
+     "arka": "12",
+     "m": "7"
+    },
+    {
+     "id": "yazisma-bicim-k2",
+     "deste": "sayi",
+     "on": "Arial kaç punto?",
+     "arka": "11",
+     "m": "7"
+    },
+    {
+     "id": "yazisma-bicim-k3",
+     "deste": "sayi",
+     "on": "Kenar boşluğu?",
+     "arka": "Üst, sol ve sağda 1,5 cm",
+     "m": "8"
+    },
+    {
+     "id": "yazisma-bicim-k4",
+     "deste": "kavram",
+     "on": "Sayının başındaki Z ne demek?",
+     "arka": "Zorunlu hâl",
+     "m": "11"
+    },
+    {
+     "id": "yazisma-bicim-k5",
+     "deste": "kavram",
+     "on": "Sayının başındaki O ne demek?",
+     "arka": "Olağanüstü durum",
+     "m": "11"
+    },
+    {
+     "id": "yazisma-bicim-k6",
+     "deste": "sayi",
+     "on": "Zorunlu hâlde en az kaç nüsha?",
+     "arka": "2",
+     "m": "5"
+    },
+    {
+     "id": "yazisma-bicim-k7",
+     "deste": "sayi",
+     "on": "Belgede en çok kaç logo?",
+     "arka": "2",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yazının üst yarısı",
+    "adimlar": [
+     {
+      "ad": "Başlık",
+      "sure": "",
+      "ayrinti": "T.C., idare, birim; ortada (m.10)."
+     },
+     {
+      "ad": "Sayı ve tarih",
+      "sure": "",
+      "ayrinti": "Aynı satır; sayı solda, tarih sağda (m.11, 12)."
+     },
+     {
+      "ad": "Konu",
+      "sure": "",
+      "ayrinti": "Sayının altında, noktalamasız (m.13)."
+     },
+     {
+      "ad": "Muhatap",
+      "sure": "",
+      "ayrinti": "İki satır boşluktan sonra ortada (m.14)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "12-11-9-8: Times 12, Arial 11, yazı alanı en az 9, iletişim en az 8."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "E-Z-O: Elektronik, Zorunlu, Olağanüstü."
+    }
+   ],
+   "tuzak": [
+    "Arial 12 değil 11 puntodur.",
+    "Konu satırının sonuna nokta konmaz.",
+    "Logo kullanınca değişen yalnız üst boşluktur."
+   ]
+  },
+  {
+   "id": "metin",
+   "ad": "İlgi, metin, imza, ek, dağıtım ve olur",
+   "dk": 30,
+   "maddeler": [
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24"
+   ],
+   "amac": "Yazının alt yarısındaki bölümlerin sırasını, imza ve paraf farkını bilmek.",
+   "temel": [
+    "Yazı bir önceki yazıya bağlıysa “İlgi” ile gösterilir. Sonra asıl söz, sonra imza gelir.",
+    "İmza, sözün sahibidir. Paraf, “ben de gördüm” işaretidir.",
+    "Yazı birden çok yere gidiyorsa altta dağıtım listesi olur: kimi yapacak, kimi yalnız bilecek."
+   ],
+   "sinav": [
+    "İlgi birden çoksa eski tarihliden yeniye doğru sıralanır (m.15).",
+    "Paragrafa 1,25 cm içeriden başlanır; metin iki yana hizalanır (m.16).",
+    "İmza en sağda; ad ilk harfi büyük, soyad büyük harf (m.17).",
+    "Sıra: imza, Ek, Dağıtım (m.18, 19).",
+    "Gereği: işi yapacak olan. Bilgi: yalnız haberi olacak olan (m.19).",
+    "Olur: birim yöneticisi teklif eder, makam imzalar; ibare ortaya büyük harfle “OLUR” yazılır (m.20).",
+    "Paraf bilgileri muhatapla paylaşılmaz (m.21)."
+   ],
+   "analiz": [
+    {
+     "m": "16",
+     "p": "Çok sayfalı yazıda sayı, tarih, konu, muhatap ve ilgi yalnız ilk sayfada; imza, ek ve dağıtım yalnız son sayfada yer alır."
+    },
+    {
+     "m": "17",
+     "p": "Elektronik yazışmada ad ve soyadın üstüne “e-imzalıdır” gibi bir ibare konmaz."
+    },
+    {
+     "m": "20",
+     "p": "Olurda belge tarihi, oluru alınan makamın imza tarihidir; teklif edenin değil."
+    },
+    {
+     "m": "22",
+     "p": "Birden çok birim birlikte hazırlamışsa parafların ardından “Koordinasyon” bölümü gelir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İmza ve paraf",
+     "basliklar": [
+      "Ölçüt",
+      "İmza",
+      "Paraf"
+     ],
+     "satirlar": [
+      [
+       "Kim",
+       "Yetkili makam",
+       "Hazırlayan ve inceleyenler"
+      ],
+      [
+       "Muhatap görür mü?",
+       "Evet",
+       "Hayır"
+      ],
+      [
+       "Elle atılırsa",
+       "Mavi kalem",
+       "Mavi kalem"
+      ],
+      [
+       "Madde",
+       "17",
+       "21"
+      ]
+     ]
+    },
+    {
+     "ad": "Gereği ve bilgi",
+     "basliklar": [
+      "Ölçüt",
+      "Gereği",
+      "Bilgi"
+     ],
+     "satirlar": [
+      [
+       "Kim yazılır",
+       "İşi yapacak olan",
+       "Haberi olması istenen"
+      ],
+      [
+       "Yeri",
+       "Dağıtım başlığının altı",
+       "Gereği ile aynı satırda, ortaya doğru"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "5",
+     "alinti": "önceki tarihli olandan başlanarak tarih sırasına göre sıralanır",
+     "anlam": "Eskiden yeniye."
+    },
+    {
+     "m": "19",
+     "f": "2",
+     "alinti": "Belgenin gereğini yerine getirme durumunda olanlar “Gereği:” kısmına",
+     "anlam": "İş verilen taraf."
+    },
+    {
+     "m": "21",
+     "f": "1",
+     "alinti": "belgeye ait paraf bilgileri paylaşılmaz",
+     "anlam": "Paraf içeride kalır."
+    },
+    {
+     "m": "20",
+     "f": "2",
+     "alinti": "yazı alanının ortasına büyük harflerle “OLUR” yazılır",
+     "anlam": "Olur ibaresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "yazisma-metin-k1",
+     "deste": "kavram",
+     "on": "İlgiler hangi sırayla yazılır?",
+     "arka": "Önceki tarihliden başlayarak",
+     "m": "15"
+    },
+    {
+     "id": "yazisma-metin-k2",
+     "deste": "sayi",
+     "on": "Paragraf kaç cm içeriden başlar?",
+     "arka": "1,25 cm",
+     "m": "16"
+    },
+    {
+     "id": "yazisma-metin-k3",
+     "deste": "kavram",
+     "on": "Dağıtımda “Gereği” kimin için?",
+     "arka": "İşi yerine getirecek olanlar",
+     "m": "19"
+    },
+    {
+     "id": "yazisma-metin-k4",
+     "deste": "kavram",
+     "on": "Paraf muhatapla paylaşılır mı?",
+     "arka": "Hayır",
+     "m": "21"
+    },
+    {
+     "id": "yazisma-metin-k5",
+     "deste": "kavram",
+     "on": "Elle atılan imza hangi renk kalemle?",
+     "arka": "Mavi",
+     "m": "17"
+    },
+    {
+     "id": "yazisma-metin-k6",
+     "deste": "kavram",
+     "on": "Olurda belge tarihi hangisidir?",
+     "arka": "Oluru alınan makamın imza tarihi",
+     "m": "20"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yazının alt yarısı",
+    "adimlar": [
+     {
+      "ad": "İlgi",
+      "sure": "",
+      "ayrinti": "Varsa; eskiden yeniye (m.15)."
+     },
+     {
+      "ad": "Metin",
+      "sure": "",
+      "ayrinti": "1,25 cm içeriden, iki yana hizalı (m.16)."
+     },
+     {
+      "ad": "İmza",
+      "sure": "",
+      "ayrinti": "En sağda (m.17)."
+     },
+     {
+      "ad": "Ek",
+      "sure": "",
+      "ayrinti": "İmzadan sonra, solda (m.18)."
+     },
+     {
+      "ad": "Dağıtım",
+      "sure": "",
+      "ayrinti": "Ekten sonra; gereği ve bilgi (m.19)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "İ-M-İ-E-D: İlgi, Metin, İmza, Ek, Dağıtım."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Doğum günü daveti: “Gereği” pastayı alacak olan, “Bilgi” yalnız gelecek olan."
+    }
+   ],
+   "tuzak": [
+    "Ek, dağıtımdan önce gelir.",
+    "İlgiler önem sırasına göre değil tarihe göre sıralanır."
+   ]
+  },
+  {
+   "id": "islem",
+   "ad": "Süre, gizlilik, gönderme ve iade",
+   "dk": 25,
+   "maddeler": [
+    "25",
+    "26",
+    "27",
+    "29",
+    "30",
+    "32",
+    "33",
+    "34",
+    "35"
+   ],
+   "amac": "Süresi yazılmamış taleplere cevap süresini ve ACELE, GÜNLÜDÜR, KİŞİYE ÖZEL farkını bilmek.",
+   "temel": [
+    "Bazı yazılar beklemez. Üstünde kırmızı “ACELE” yazar.",
+    "“GÜNLÜDÜR” yazıyorsa içinde son tarih vardır.",
+    "Süre yazılmamışsa da kafana göre beklemezsin: belge için beş iş günü, bilgi ve görüş için on beş iş günü."
+   ],
+   "sinav": [
+    "Süre yoksa: belge talebi 5 iş günü; bilgi ve görüş talebi 15 iş günü (m.33).",
+    "ACELE: derhâl ve süratle. GÜNLÜDÜR: belirtilen süre içinde (m.26). Sağ üst köşe, kırmızı.",
+    "KİŞİYE ÖZEL: zarf açılmadan kaydedilir, ilgilisine verilir (m.26).",
+    "“Hizmete Özel” elektronik ortamda, “Özel” ve üstü fiziksel ortamda yürütülür (m.25).",
+    "Süresinde cevap yoksa tekit yazısı yazılabilir (m.34).",
+    "Kurallara uymayan elektronik belge, ikinci iş gününün sonuna kadar bildirilerek reddedilebilir (m.30)."
+   ],
+   "analiz": [
+    {
+     "m": "25",
+     "p": "Gizlilik derecesinin belirlenmesinden, belgeyi hazırlayan memur değil imzacı makam sorumludur."
+    },
+    {
+     "m": "29",
+     "p": "Eski veya zorunlu hâldeki kâğıt belgenin örneğine “ASLI GİBİDİR” yazılır ve görevli ad, soyad, unvan, tarih ile imzalar."
+    },
+    {
+     "m": "32",
+     "p": "Yanlış gelen belgede asıl muhatap belliyse oraya gönderilebilir ve gönderene bilgi verilir; belli değilse kâğıt belge iade edilir, elektronik belgede durum gönderene bildirilir."
+    },
+    {
+     "m": "33",
+     "p": "Talebin ulaştığı tarih, kayıt sistemine giriş tarihidir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç ibare",
+     "basliklar": [
+      "İbare",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "ACELE",
+       "Derhâl ve süratle cevap"
+      ],
+      [
+       "GÜNLÜDÜR",
+       "Yazılan süre içinde cevap"
+      ],
+      [
+       "KİŞİYE ÖZEL",
+       "Zarf açılmadan ilgilisine"
+      ]
+     ]
+    },
+    {
+     "ad": "Süre yazılmamışsa",
+     "basliklar": [
+      "Talep",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Belge",
+       "En geç 5 iş günü"
+      ],
+      [
+       "Bilgi ve görüş",
+       "En geç 15 iş günü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "33",
+     "f": "1",
+     "alinti": "en geç beş iş günü",
+     "anlam": "Belge talebi."
+    },
+    {
+     "m": "33",
+     "f": "1",
+     "alinti": "en geç on beş iş günü içinde yerine getirir",
+     "anlam": "Bilgi ve görüş talebi."
+    },
+    {
+     "m": "25",
+     "f": "3",
+     "alinti": "Belgenin imzacısı olan yetkili makam, belgeye ait gizlilik derecesinin belirlenmesinden sorumludur",
+     "anlam": "Sorumlu: imzacı."
+    },
+    {
+     "m": "34",
+     "f": "1",
+     "alinti": "muhataba tekit yazısı yazılabilir",
+     "anlam": "Hatırlatma yazısı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "yazisma-islem-k1",
+     "deste": "sure",
+     "on": "Süre yazılmamış belge talebi?",
+     "arka": "5 iş günü",
+     "m": "33"
+    },
+    {
+     "id": "yazisma-islem-k2",
+     "deste": "sure",
+     "on": "Süre yazılmamış bilgi ve görüş talebi?",
+     "arka": "15 iş günü",
+     "m": "33"
+    },
+    {
+     "id": "yazisma-islem-k3",
+     "deste": "kavram",
+     "on": "Cevap gelmeyince yazılan hatırlatma?",
+     "arka": "Tekit yazısı",
+     "m": "34"
+    },
+    {
+     "id": "yazisma-islem-k4",
+     "deste": "kavram",
+     "on": "“Hizmete Özel” hangi ortamda yürütülür?",
+     "arka": "Elektronik",
+     "m": "25"
+    },
+    {
+     "id": "yazisma-islem-k5",
+     "deste": "sure",
+     "on": "Kurala uymayan elektronik belgenin reddi ne zamana kadar bildirilir?",
+     "arka": "Ulaşmayı izleyen ikinci iş gününün sonuna kadar",
+     "m": "30"
+    },
+    {
+     "id": "yazisma-islem-k6",
+     "deste": "makam",
+     "on": "Gizlilik derecesinden kim sorumludur?",
+     "arka": "Belgenin imzacısı olan makam",
+     "m": "25"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Cevap ne zaman?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Yazıda süre veya ibare var mı?",
+      "secenek": [
+       [
+        "ACELE",
+        "x"
+       ],
+       [
+        "GÜNLÜDÜR",
+        "y"
+       ],
+       [
+        "Yok",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Ne isteniyor?",
+      "secenek": [
+       [
+        "Belge",
+        "z"
+       ],
+       [
+        "Bilgi veya görüş",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Derhâl ve süratle.",
+      "m": "26"
+     },
+     "y": {
+      "sonuc": "Yazıda belirtilen süre içinde.",
+      "m": "26"
+     },
+     "z": {
+      "sonuc": "En geç 5 iş günü.",
+      "m": "33"
+     },
+     "w": {
+      "sonuc": "En geç 15 iş günü.",
+      "m": "33"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Belge hazırdır, 5 gün. Görüş düşünmek ister, 15 gün."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Tekit: tekrar et."
+    }
+   ],
+   "tuzak": [
+    "Süreler gün değil iş günüdür.",
+    "“Hizmete Özel” belge elektronik ortamda yürür; fiziksel zorunluluk “Özel” ve üstündedir."
+   ]
+  }
+ ]
+}

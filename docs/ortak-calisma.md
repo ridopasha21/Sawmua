@@ -1083,6 +1083,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 ### 24.12.2026 · Claude · Ana sayfa düzeni ve gizlenen GTİP tanıtım
 
-- Ana sayfada bölüm kartları üstte, hızlı vergi hesabı altta. Tarife Karşılaştırma, Sörf, Yolcu ve Taşıt “Muayene” kartının içinde (`details.mua-grup`). Menülerin sırası aynı.
+- Ana sayfada bölüm kartları üstte, hızlı vergi hesabı altta. KEMT, Tarife Karşılaştırma, Sörf, Yolcu ve Taşıt “Muayene” kartının içinde (`details.mua-grup`). Menülerin sırası aynı.
 - GTİP tanıtım proje sahibinin isteğiyle gizli: menü ve kart bağlantıları kalktı, `tanitim/kart.js` içindeki `GIZLI` kartı kapatır. Sayfa, veri ve testler duruyor; proje sahibi istemeden geri açılmaz.
 - `kemt/index.html`’de yalnız menü değişti.
+- Akademi: konu düzeyinde `belge` alanı varsa maddeler dersin belgesinden değil o belgeden okunur (5176 içindeki Etik Yönetmeliği). `scripts/akademi-metin.py` içindeki `ARALIK`, uzun metinden yalnız anılan bölümü alır (1 sayılı CBK m.441–469).
+- Site başlığı “Gümrük Asistanı” (proje sahibinin isteği).

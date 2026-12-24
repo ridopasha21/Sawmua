@@ -77,10 +77,12 @@
      "ders": "2577"
     },
     {
-     "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+     "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+     "ders": "cbk1"
     },
     {
-     "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik"
+     "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik",
+     "ders": "yazisma"
     },
     {
      "ad": "Atatürk İlkeleri ve İnkilap Tarihi"
@@ -90,7 +92,8 @@
      "ders": "6698"
     },
     {
-     "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği"
+     "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği",
+     "ders": "cimer"
     },
     {
      "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik",
@@ -198,7 +201,8 @@
        "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik"
@@ -334,7 +338,8 @@
        "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik"
@@ -591,7 +596,8 @@
        "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik"
@@ -809,7 +815,8 @@
        "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)"
@@ -1051,7 +1058,8 @@
        "ad": "Gümrüksüz Satış Mağazaları Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)"
@@ -1725,7 +1733,8 @@
        "ders": "3628"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
@@ -1767,13 +1776,15 @@
        "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Devlet Memurları Disiplin Yönetmeliği"
       },
       {
-       "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği"
+       "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği",
+       "ders": "cimer"
       },
       {
        "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik"
@@ -1835,7 +1846,8 @@
        "ders": "3628"
       },
       {
-       "ad": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
@@ -1880,10 +1892,12 @@
        "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
-       "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği"
+       "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği",
+       "ders": "cimer"
       },
       {
        "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik"
@@ -1945,7 +1959,8 @@
        "ders": "3628"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
@@ -1990,7 +2005,8 @@
        "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği"
@@ -2269,7 +2285,8 @@
        "ders": "6245"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik"
@@ -2281,7 +2298,8 @@
        "ad": "Merkezî Yönetim Harcama Belgeleri Yönetmeliği"
       },
       {
-       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "yazisma"
       },
       {
        "ad": "Resmi Mühür Yönetmeliği"
@@ -2465,13 +2483,15 @@
        "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği"
       },
       {
-       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "yazisma"
       },
       {
        "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik",
@@ -2558,13 +2578,15 @@
        "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
        "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği"
       },
       {
-       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "yazisma"
       },
       {
        "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik",
@@ -2947,7 +2969,8 @@
        "ders": "7201"
       },
       {
-       "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik"
+       "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik",
+       "ders": "yazisma"
       },
       {
        "ad": "Türkçe Dil Bilgisi ve Yazım Kuralları"
@@ -2995,10 +3018,12 @@
        "ders": "3071"
       },
       {
-       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
+       "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
+       "ders": "cbk1"
       },
       {
-       "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik"
+       "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik",
+       "ders": "yazisma"
       },
       {
        "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
@@ -3007,7 +3032,8 @@
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Atatürk İlkeleri ve Inkılap Tarihi"
@@ -3063,7 +3089,8 @@
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği"
       },
       {
-       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik"
+       "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
+       "ders": "tasra"
       },
       {
        "ad": "Atatürk İlkeleri ve Inkılap Tarihi"

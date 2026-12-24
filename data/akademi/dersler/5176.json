@@ -202,6 +202,264 @@
     "Memur hakkındaki etik başvurusu doğrudan Etik Kurula yapılmaz.",
     "Yönetmeliği Kurul hazırlar ama yürürlük için Cumhurbaşkanı onayı gerekir."
    ]
+  },
+  {
+   "id": "ilkeler",
+   "ad": "Etik davranış ilkeleri: hediye, çıkar çatışması, başvuru",
+   "dk": 30,
+   "maddeler": [
+    "5",
+    "9",
+    "11",
+    "13",
+    "15",
+    "18",
+    "19",
+    "23",
+    "28",
+    "29",
+    "31",
+    "32",
+    "37",
+    "38",
+    "40"
+   ],
+   "amac": "Hangi hediyenin yasak olduğunu, çıkar çatışmasında ilk yapılacak işi ve etik başvurusunun yolunu bilmek.",
+   "temel": [
+    "Etik, “kanun yasaklamasa da bu doğru mu?” diye sormaktır.",
+    "İşini gördüğün kişiden hediye alma. Takvim, kitap gibi herkese verilen küçük şeyler ayrıdır.",
+    "Amcanın işine bakman gerekiyorsa üstüne söyle; buna çıkar çatışması denir."
+   ],
+   "sinav": [
+    "Temel kural: hediye alınmaz, verilmez, görevden çıkar sağlanmaz (m.15).",
+    "Ekonomik değeri olmayan şey de hediye sayılabilir (m.15).",
+    "Yasak dışı: kitap ve takvim gibi eşya, halka açık yarışma ödülü, herkese açık etkinlik hatırası, sembolik tanıtım ürünü, piyasa şartlarında banka kredisi, şartlı kurum bağışı (m.15).",
+    "Yasak: iş ilişkisi olandan veda ve kutlama hediyesi, burs, seyahat, ücretsiz konaklama, hediye çeki, borç (m.15).",
+    "Çıkar çatışması fark edilince üste bildirilir (m.13).",
+    "Etik Sözleşme bir ay içinde imzalanır, özlük dosyasına konur (m.23).",
+    "Kurumda en az üç kişilik etik komisyonu (m.29). Kurul incelemesi en geç üç ay (m.28).",
+    "Başvuru: dilekçe, elektronik posta, tutanağa geçirilen sözlü başvuru; menfaat şartı yok (m.31, 32). Süre iki yıl (m.40)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Çatışmanın gerçekten sonucu etkilemesi gerekmez; “etkiliyormuş gibi gözüken” menfaat de yeterlidir."
+    },
+    {
+     "m": "15",
+     "p": "Kuruma bağış ancak kamu hizmetine tahsis, demirbaşa kayıt ve kamuoyuna açıklama şartlarıyla alınır. Makam aracı bu istisnaya girmez."
+    },
+    {
+     "m": "31",
+     "p": "Menfaat şartı aranmaz ama karalama amacı açık olan ve kimliği tespit edilemeyen başvuru değerlendirilmez."
+    },
+    {
+     "m": "38",
+     "p": "Disiplin kurulunun kararı ilgililere bildirilir, kamuoyuna duyurulmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Alınır mı?",
+     "basliklar": [
+      "Verilen",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Firmanın veda hediyesi",
+       "Yasak"
+      ],
+      [
+       "Yükümlünün getirdiği baklava",
+       "Yasak"
+      ],
+      [
+       "Firmadan alınan borç",
+       "Yasak"
+      ],
+      [
+       "Herkese dağıtılan tanıtım kalemi",
+       "Yasak dışı"
+      ],
+      [
+       "Halka açık yarışmanın ödülü",
+       "Yasak dışı"
+      ],
+      [
+       "Bankadan piyasa şartlarında kredi",
+       "Yasak dışı"
+      ]
+     ]
+    },
+    {
+     "ad": "Kurul ve disiplin kurulu",
+     "basliklar": [
+      "Ölçüt",
+      "Etik Kurul",
+      "Disiplin kurulu"
+     ],
+     "satirlar": [
+      [
+       "Kime bakar",
+       "Kurulun görev alanındaki üst görevliler",
+       "Bunun dışındaki kamu görevlileri"
+      ],
+      [
+       "Dayanak",
+       "m.28",
+       "m.38"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "2",
+     "alinti": "kamu görevlisine hediye verilmemesi ve görev sebebiyle çıkar sağlanmaması temel ilkedir",
+     "anlam": "Yasağın özü."
+    },
+    {
+     "m": "13",
+     "f": "2",
+     "alinti": "farkına varır varmaz durumu üstlerine bildirir",
+     "anlam": "Çatışmada ilk iş."
+    },
+    {
+     "m": "23",
+     "f": "2",
+     "alinti": "bir ay içinde",
+     "anlam": "Etik Sözleşme’nin süresi."
+    },
+    {
+     "m": "31",
+     "f": "3",
+     "alinti": "başvuranın menfaatinin etkilenmesi koşulu aranmaz",
+     "anlam": "Herkes başvurabilir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5176-ilkeler-k1",
+     "deste": "sure",
+     "on": "Etik Sözleşme ne kadar sürede imzalanır?",
+     "arka": "1 ay",
+     "m": "23"
+    },
+    {
+     "id": "5176-ilkeler-k2",
+     "deste": "sayi",
+     "on": "Etik komisyonu en az kaç kişidir?",
+     "arka": "3",
+     "m": "29"
+    },
+    {
+     "id": "5176-ilkeler-k3",
+     "deste": "sure",
+     "on": "Etik Kurul incelemesini ne kadar sürede bitirir?",
+     "arka": "3 ay",
+     "m": "28"
+    },
+    {
+     "id": "5176-ilkeler-k4",
+     "deste": "sure",
+     "on": "Etik başvurusunda süre sınırı?",
+     "arka": "2 yıl",
+     "m": "40"
+    },
+    {
+     "id": "5176-ilkeler-k5",
+     "deste": "kavram",
+     "on": "Etik başvurusunda menfaat şartı var mı?",
+     "arka": "Yok",
+     "m": "31"
+    },
+    {
+     "id": "5176-ilkeler-k6",
+     "deste": "kavram",
+     "on": "Yükümlünün getirdiği tatlı alınır mı?",
+     "arka": "Hayır, yasak kapsamında",
+     "m": "15"
+    },
+    {
+     "id": "5176-ilkeler-k7",
+     "deste": "kavram",
+     "on": "Etik Sözleşme nereye konur?",
+     "arka": "Özlük dosyasına",
+     "m": "23"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu hediye alınır mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Veren, kurumla iş, hizmet veya çıkar ilişkisi içinde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Herkese dağıtılan sembolik tanıtım ürünü mü?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Görevi etkileme ihtimali var mı?",
+      "secenek": [
+       [
+        "Var",
+        "y"
+       ],
+       [
+        "Yok, ör. halka açık yarışma ödülü",
+        "x"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Yasak kapsamı dışında sayılanlardandır.",
+      "m": "15"
+     },
+     "y": {
+      "sonuc": "Alınmaz.",
+      "m": "15"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1-3-3-2: 1 ay sözleşme, 3 kişi komisyon, 3 ay inceleme, 2 yıl başvuru."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Takvim duvara asılır, baklava mideye iner: takvim alınır, baklava alınmaz."
+    }
+   ],
+   "tuzak": [
+    "“Ekonomik değeri yoksa hediye değildir” yanlıştır.",
+    "Kuruma bağışlanan makam aracı istisnaya girmez.",
+    "Disiplin kurulu kararı kamuoyuna duyurulmaz."
+   ],
+   "belge": "7.5.8044"
   }
  ]
 }

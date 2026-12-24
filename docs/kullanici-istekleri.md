@@ -257,5 +257,6 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 ## Ana sayfa düzeni (24.12.2026)
 
 - Bölüm kartları üstte, hızlı vergi hesabı altta olsun; ilk sırada Mevzuat ve Akademi dursun.
-- GTİP sörfü, yolcu, taşıt ve tarife karşılaştırma tek üst başlıkta toplansın, ana sayfa kalabalık görünmesin. Başlık için “Mua” veya “Muayene” önerildi; “Muayene” kullanıldı.
+- GTİP sörfü, yolcu, taşıt ve tarife karşılaştırma tek üst başlıkta toplansın, ana sayfa kalabalık görünmesin. Başlık için “Mua” veya “Muayene” önerildi; “Muayene” kullanıldı. KEMT varakası da bu başlığın altında.
+- Ana sayfanın başlığı “Gümrük Asistanı” olsun.
 - GTİP tanıtım bölümü gizlensin; sayfa silinmedi, yalnız bağlantıları kalktı.

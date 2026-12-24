@@ -1,0 +1,198 @@
+{
+ "id": "cimer",
+ "ad": "Cumhurbaşkanlığı İletişim Merkezi (CİMER) Yönetmeliği",
+ "kisa": "CİMER",
+ "belge": "21.5.5690",
+ "aciklama": "Başvuru yolları, kapsam dışı başvurular, şikâyet ve cevap usulü.",
+ "konular": [
+  {
+   "id": "basvuru",
+   "ad": "CİMER başvurusu ve cevabı",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "CİMER’e nasıl başvurulduğunu, hangi başvurunun işleme alınmadığını ve şikâyeti kimin cevapladığını bilmek.",
+   "temel": [
+    "CİMER, vatandaşın devlete tek kapıdan yazmasıdır. Yazı oradan doğru kuruma gider.",
+    "Cevabı CİMER’in kendisi değil, işi yapan kurum verir.",
+    "Bir memur şikâyet edildiyse cevabı o memur yazmaz; bir üst amiri yazar."
+   ],
+   "sinav": [
+    "Dayandığı iki hak: dilekçe hakkı (3071) ve bilgi edinme hakkı (4982) (m.1).",
+    "Başvuru yolları: elektronik ve mobil, e-Devlet, ALO 150, mektup veya posta, şahsen (m.6).",
+    "Telefon ve elektronik başvuruda imza aranmaz (m.6).",
+    "İşleme alınmayanlar: yasama ve yargı faaliyeti, anlaşılmayan konu, özel hukuk talebi, başkasının kimliğiyle yapılan, yalnız adli makamı ilgilendiren suç ihbarı, somut bilgi içermeyen tahmin (m.5).",
+    "Personel hakkındaki şikâyet bir üst amire gönderilir (m.7).",
+    "Cevap kesin değilse ara cevap verilir (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "CİMER üzerinden verilen cevap resmî yazışma niteliğindedir ve kurum adına hukuki sonuç doğurur."
+    },
+    {
+     "m": "7",
+     "p": "Kurum kendisiyle ilgili görmediği başvuruyu gerekçesiyle ilgili kuruma iletir. Yetki uyuşmazlığında Daire Başkanlığının kararı uygulanır."
+    },
+    {
+     "m": "8",
+     "p": "“Doğrudan kuruma başvurun” diye cevap verilmez; istisnası, mevzuatında ıslak imza gibi özel usul öngörülen başvurulardır."
+    },
+    {
+     "m": "9",
+     "p": "Geri alma isteği ancak işlem sonuçlanmadan yapılabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç başvuru türü",
+     "basliklar": [
+      "Konu",
+      "3071",
+      "4982",
+      "CİMER"
+     ],
+     "satirlar": [
+      [
+       "Ne istenir",
+       "Dilek ve şikâyet",
+       "Bilgi ve belge",
+       "İkisi de"
+      ],
+      [
+       "Kim cevaplar",
+       "Yetkili makam",
+       "Bilgiyi tutan kurum",
+       "İlgili kurum, CİMER Kapısından"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "3",
+     "alinti": "Bu şekilde yapılan başvurularda imza aranmaz",
+     "anlam": "Telefon ve elektronik yol."
+    },
+    {
+     "m": "7",
+     "f": "4",
+     "alinti": "başvuru bir üst amire gönderilir",
+     "anlam": "Kimse kendi şikâyetini cevaplamaz."
+    },
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "gecikmeksizin bilgi verilerek ara cevap verilmesi sağlanır",
+     "anlam": "Kesin değilse ara cevap."
+    },
+    {
+     "m": "4",
+     "f": "4",
+     "alinti": "verilen cevapların resmi yazışma niteliğinde olduğu",
+     "anlam": "Cevap bağlayıcıdır."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "cimer-basvuru-k1",
+     "deste": "kavram",
+     "on": "CİMER hangi iki kanuna dayanır?",
+     "arka": "3071 ve 4982",
+     "m": "1"
+    },
+    {
+     "id": "cimer-basvuru-k2",
+     "deste": "sayi",
+     "on": "CİMER telefon hattı?",
+     "arka": "ALO 150",
+     "m": "6"
+    },
+    {
+     "id": "cimer-basvuru-k3",
+     "deste": "kavram",
+     "on": "Telefonla başvuruda imza aranır mı?",
+     "arka": "Hayır",
+     "m": "6"
+    },
+    {
+     "id": "cimer-basvuru-k4",
+     "deste": "makam",
+     "on": "Personel hakkındaki şikâyet kime gönderilir?",
+     "arka": "Bir üst amire",
+     "m": "7"
+    },
+    {
+     "id": "cimer-basvuru-k5",
+     "deste": "kavram",
+     "on": "Cevap kesinleşmediyse ne yapılır?",
+     "arka": "Ara cevap verilir",
+     "m": "8"
+    },
+    {
+     "id": "cimer-basvuru-k6",
+     "deste": "makam",
+     "on": "CİMER’i hangi kurum yürütür?",
+     "arka": "İletişim Başkanlığı",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Başvurunun yolu",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "",
+      "ayrinti": "Beş yoldan biriyle (m.6)."
+     },
+     {
+      "ad": "İlgili kuruma sevk",
+      "sure": "",
+      "ayrinti": "İvedilikle (m.7)."
+     },
+     {
+      "ad": "Şikâyetse üst amir",
+      "sure": "",
+      "ayrinti": "Bir üst amire gönderilir (m.7)."
+     },
+     {
+      "ad": "Ara cevap",
+      "sure": "",
+      "ayrinti": "Cevap kesin değilse (m.8)."
+     },
+     {
+      "ad": "Kesin cevap",
+      "sure": "",
+      "ayrinti": "Gerekçeli, sade, onaylı (m.8)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "1-5-0: bir telefon, beş başvuru yolu, sıfır imza (telefonla ve elektronik başvuruda)."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Okulda öğretmenini şikâyet ettin; cevabı öğretmen değil müdür verir."
+    }
+   ],
+   "tuzak": [
+    "Cevabı İletişim Başkanlığı değil ilgili kurum verir.",
+    "Suç ihbarı yalnız adli makamı ilgilendiriyorsa CİMER’de değerlendirilmez."
+   ]
+  }
+ ]
+}

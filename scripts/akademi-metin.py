@@ -31,16 +31,26 @@ BELGELER = {
     '1.5.6698': ('Kişisel Verilerin Korunması Kanunu', 28),
     '1.3.6245': ('Harcırah Kanunu', 55),
     '1.5.6331': ('İş Sağlığı ve Güvenliği Kanunu', 30),
+    '7.5.8044': ('Kamu Görevlileri Etik Davranış İlkeleri Yönetmeliği', 38),
+    '21.5.2646': ('Resmî Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik', 34),
+    '21.5.5690': ('Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği', 13),
+    '19.5.1': ('1 sayılı Cumhurbaşkanlığı Kararnamesi, Onaltıncı Bölüm', 25),
 }
+# Yalnız sınav ilanında anılan bölümü alınan uzun metinler: ilk ve son madde.
+ARALIK = {'19.5.1': (441, 469)}
 BASLIK = re.compile(r'^[^.;]{3,140}:$')
 AYRIM = re.compile(r'^(?:[A-ZÇĞİÖŞÜ]+ )?(?:KISIM|BÖLÜM|KİTAP)\b')
 # Anayasa'daki gibi numaralı üst başlık: “3. Üyelikle bağdaşmayan işler”
 UST = re.compile(r'^(?:[IVX]+|[A-ZÇĞİÖŞÜ]|\d+)\. .{3,140}[^.;:,]$')
 
 
-def kur(html):
+def kur(html, aralik=None):
     """[{n, b, t}] döndürür; yalnız asıl maddeler (ek ve geçici maddeler alınmaz)."""
     ham = maddeler(paragraflar(html))
+    if aralik:
+        no = lambda x: int(re.match(r'\d+', x['n'] or '0')[0]) if re.match(r'\d', x['n'] or '') else 0  # noqa: E731
+        bas = next((i for i, x in enumerate(ham) if no(x) == aralik[0]), len(ham))
+        ham = [x for x in ham[bas:] if aralik[0] <= no(x) <= aralik[1]]
     cikti, baslik = [], ''
     for x in ham:
         if cikti and re.match(r'(?:Ek|Geçici) ', x['n'] or ''):
@@ -78,7 +88,7 @@ def main():
     yazildi = False
     for kimlik, (ad, en_az) in BELGELER.items():
         html = open(dosya, encoding='utf-8').read() if dosya else indir(kimlik)
-        yeni = kur(html) if html else []
+        yeni = kur(html, ARALIK.get(kimlik)) if html else []
         if len(yeni) < en_az:
             print(f'{ad}: metin alınamadı ({len(yeni)} madde). Eski metin duruyor.')
             return 2
