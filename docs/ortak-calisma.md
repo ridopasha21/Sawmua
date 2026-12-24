@@ -1117,3 +1117,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Bavul her zaman karışıktır (kapsamda ve kapsam dışı en az birer eşya); aynı Ek-9 satırından bir eşya sorulur, bavulda en çok bir hediyelik eşya bulunur ki cevap tartışmasız olsun.
 - Türü ya da özel mevzuatı bilinmeden karar verilemeyen eşyada (silah, ilaç, gıda, eski eser) muafiyet sorulmaz.
 - Ek-9 değişirse yalnız `MIKTAR` listesindeki örnek miktarlar gözden geçirilir; `tests/xray.test.js` sınırın yanlış tarafında kalanı bulur.
+
+### 24.12.2026 · Claude · Oyunlar menüde Akademi’nin altında
+
+- Ana sayfa kartlarında, `kemt/index.html` dahil 13 sayfanın `.nav-list` menüsünde ve Araştırma’nın üst menüsünde Oyunlar, Akademi’den hemen sonra gelir; sıra numaraları buna göre kaydı. KEMT’in hesabına, formuna ve çıktısına dokunulmadı.

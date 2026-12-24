@@ -35,7 +35,7 @@ test('Ana sayfa: çalışma yerleri, hızlı hesap ve kullanım anlatımı', asy
   await content.locator('.mua-grup > summary').click();
   await expect(content.locator('.mua-grup a.tool-card:visible')).toHaveCount(5);
   await expect(content.locator('.mod-tuslari a')).toHaveText(['Genel vergi', 'Alkol', 'Sigara ve tütün', 'Altın ve ziynet', 'GK 235/3']);
-  await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Mevzuat/, /Akademi/, /Vergi Masası/, /Araştırma/, /Muayene/, /KEMT varakası/, /Tarife Karşılaştırma/, /GTİP sörfü/, /Yolcu muayenesi/, /Yabancı plakalı taşıt/, /Oyunlar/]);
+  await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Mevzuat/, /Akademi/, /Oyunlar/, /Vergi Masası/, /Araştırma/, /Muayene/, /KEMT varakası/, /Tarife Karşılaştırma/, /GTİP sörfü/, /Yolcu muayenesi/, /Yabancı plakalı taşıt/]);
   await expect(page.locator('.nav-list .nav-link:visible')).toHaveCount(7);
   await page.locator('.nav-list').getByRole('link', { name: /Araştırma/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Araştırma' })).toBeVisible();
