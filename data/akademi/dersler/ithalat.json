@@ -8,7 +8,7 @@
   {
    "id": "rejim",
    "ad": "İthalat Rejimi Kararı",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "2",
     "3",
@@ -26,6 +26,95 @@
     "16"
    ],
    "amac": "İthalatın genel kurallarını, izne tabi eşyayı ve vergi listelerinin mantığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Serbestlik kural, yasak istisna",
+     "m": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "p": [
+      "Karar'ı okurken şu soruyla başla: “Bu eşyanın getirilmesini engelleyen bir hüküm var mı?” Yoksa ithalat serbesttir. Engelin meşru sayılabilmesi için bir değeri koruması gerekir: kamu ahlakı, düzeni, güvenliği; insan, hayvan ve bitki sağlığı; sınai ve ticari mülkiyet.",
+      "Bazı eşyanın ithalatı kanunla belirli kurumlara bırakılmıştır. Bu eşyayı yalnız o kurum ya da onun yetkilendirdiği kişi getirebilir.",
+      "Rejimi yürütmek Ticaret Bakanlığının işidir. Bakanlık izin ve kontrol yetkisini tebliğ veya talimatla başka kamu kurumlarına ve ihracatçı birlikleri genel sekreterliklerine devredebilir."
+     ],
+     "ornek": "Bir firma taklit markalı çanta getirmek istiyor. Çantanın kendisi yasak değildir; engel, ticari mülkiyetin korunmasından doğar."
+    },
+    {
+     "b": "Kullanılmış eşya ailesi",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "İzne tabi beş hâl var: eski, kullanılmış, yenileştirilmiş, kusurlu ve yatık eşya. Ortak yanları, piyasaya yeni ve sağlam ürün gibi girememeleridir. Yatık eşya hiç kullanılmamış olabilir; bekleye bekleye dayanıklılığını yitirmiştir.",
+      "Fabrikada onarılıp yeni gibi yapılan makine de yeni sayılmaz. Yenileştirme eşyanın geçmişini silmez."
+     ],
+     "ornek": "Firma hiç kullanılmamış ama deposunda yıllarca beklemiş, özelliğini yitirmiş lastik getiriyor. “Kullanılmadı ki” demek yetmez; yatık eşya olarak izne tabidir.",
+     "dikkat": "“İzne tabi” ile “yasak” aynı şey değildir. İzin alınırsa ithalat yapılabilir."
+    },
+    {
+     "b": "Vergi kimlik numarası: kural ve üç istisna",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "İthalat bir ticari iz bırakır; bu izin sahibi vergi numarasıyla bulunur. Bu nedenle vergi numarası olan gerçek ve tüzel kişiler ile işlem yapma yetkisi tanınan ortaklıklar ithalat yapabilir.",
+      "Üç yerde numara aranmaz: özel anlaşmaya dayanan ithalat, kitap ve öteki yayınlar, uluslararası fuarda perakende satışına Bakanlıkça izin verilen eşya."
+     ],
+     "ornek": "Yabancı bir sergici, uluslararası fuarda getirdiği el işi ürünleri satmak istiyor. Bakanlık perakende satışa izin vermişse vergi numarası şartı aranmaz.",
+     "dikkat": "İstisna fuardaki her eşya için değil, perakende satışına izin verilen eşya içindir."
+    },
+    {
+     "b": "Liste okuma: oranlar çakışırsa",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Gümrük vergisi oranları I'den VII'ye kadar listelerdedir. Aynı eşya hem II sayılı listede hem V veya VI sayılı listede olabilir. O zaman ithalatçının yararına olan, düşük oran uygulanır.",
+      "VII sayılı liste farklı çalışır. Buradaki indirimli oran eşyanın belli bir ürünün imalatında kullanılması şartına bağlıdır. Eşya başka amaçla kullanılırsa indirimin gerekçesi ortadan kalkar."
+     ],
+     "ornek": "Bir eşya II sayılı listede yüzde 6, V sayılı listede yüzde 2 oranla yazılı olsun. Uygulanacak oran yüzde 2'dir. (Oranlar örnek için seçildi.)"
+    },
+    {
+     "b": "Toplu konut fonu",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Bazı tarife satırlarında gümrük vergisinin yanında toplu konut fonu da vardır. Hangi günün tutarı alınır sorusunun cevabı, gümrük yükümlülüğünün doğduğu tarihtir. Ödenmezse 6183 sayılı Kanun'a göre izlenir.",
+      "4458 m.167 kapsamında vergiden muaf ithalat fona da tabi değildir. Geçici gelen ve vergisi teminata bağlanan eşyada fon da teminata bağlanır; eşya yurt dışına çıkınca teminat çözülür."
+     ],
+     "ornek": "Sergi için geçici gelen fona tabi eşyanın fonu teminata bağlandı. Eşya sergi bitince yurt dışına çıktı. Fon tahsil edilmez, teminat geri verilir."
+    },
+    {
+     "b": "Bakanlık izni istenen iki ithalat",
+     "m": [
+      "11",
+      "13"
+     ],
+     "p": [
+      "Birincisi, yurt dışında iş yapan Türk müteahhidinin orada satın aldığı makine ve teçhizattır. Kesin ithal, geçici ithal ve süre uzatımı Bakanlık iznine bağlıdır.",
+      "İkincisi, 4734 sayılı Kanun'un 2. maddesindeki kamu kurumlarının serbest dolaşıma giriş ithalatıdır. İzin beyannamenin tescilinde aranır. Bu izin yalnız kamu ithalatı içindir; sağlık, tarım gibi başka mevzuatın istediği belgeyi ortadan kaldırmaz."
+     ],
+     "ornek": "Bir belediye laboratuvar cihazı ithal ediyor. Bakanlık iznini aldı ama cihaz için ayrıca başka bir kurumun uygunluğu gerekiyor. İki belge de tamamlanmalıdır.",
+     "dikkat": "Kamu ithalatı izninde rejime dikkat et: hüküm serbest dolaşıma giriş için yazılmıştır."
+    },
+    {
+     "b": "Muafiyet ve özel ithalatlar",
+     "m": [
+      "14",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Milli Savunma Bakanlığı ve onun adına ithalat yapan kamu kuruluşları gümrük vergisi, fon ve harçtan muaftır. Müzede sergilenecek eşyada da benzer muafiyet vardır; ölçütü Kültür ve Turizm Bakanlığı belirler. NATO ithalatında gümrüğe onaylı üç nüsha müracaat mektubuyla başvurulur.",
+      "Geçici gelen eşya sonradan burada kalacaksa kesin ithali yapılır. Eşya talep tarihinde hâlâ yeni ve kullanılmamışsa işi gümrük idaresi sonuçlandırır. Kullanılmışsa izin kuralı yeniden önüne çıkar."
+     ],
+     "ornek": "ATA karnesiyle gelen makine fuarda yalnız sergilendi, hiç kullanılmadı ve alıcı buldu. Bedeli ödenir, kısıtlayıcı başka hüküm de yoksa gümrük idaresi kesin ithali sonuçlandırır."
+    }
+   ],
    "temel": [
     "İthalat kural olarak serbesttir. Yasak ve kısıtlama istisnadır.",
     "Kullanılmış eşya getirmek için izin gerekir.",
@@ -241,7 +330,7 @@
   {
    "id": "haksiz",
    "ad": "İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "1",
     "2",
@@ -259,6 +348,97 @@
     "15"
    ],
    "amac": "Damping ve sübvansiyonu ayırt etmek; soruşturma, geçici ve kesin önlem sırasını bilmek.",
+   "anlatim": [
+    {
+     "b": "Damping: ucuzluk değil, karşılaştırma",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Ucuz mal satmak tek başına damping değildir. İki fiyat karşılaştırılır: Türkiye'ye ihraç fiyatı ve benzer malın normal değeri. İhraç fiyatı normal değerin altındaysa aradaki fark damping marjıdır.",
+      "Normal değer önce ihracatçı ya da menşe ülkenin iç satış fiyatından bulunur. Orada uygun satış yoksa iki yedek yol vardır: üçüncü ülkeye ihraç fiyatı veya maliyete makul kâr eklenerek bulunan fiyat."
+     ],
+     "ornek": "Mal kendi ülkesinde 100 dolara, Türkiye'ye 80 dolara satılıyor. Damping marjı 100 − 80 = 20 dolardır. Aynı mal içeride de 80 dolar olsaydı fiyat düşük olsa bile damping olmazdı."
+    },
+    {
+     "b": "Sübvansiyon: parayı veren devlettir",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Dampingde düşük fiyat firmanın tercihidir. Sübvansiyonda ise yabancı devlet doğrudan veya dolaylı mali katkı sağlar. Bu yüzden ölçü de değişir: damping marjı yerine sübvansiyon miktarı hesaplanır.",
+      "Her devlet desteği önlem gerektirmez. Desteğin belirli bir firmaya, firma grubuna, üretim dalına veya üretim dalı grubuna yönelik olması aranır. Herkesin yararlandığı genel destek bu ölçüte uymaz."
+     ],
+     "ornek": "Bir ülke bütün vatandaşlarının kullandığı yolu yaptı; çelik üreticisi de bu yoldan yararlanıyor. Yalnız çelik üreticilerine verilen ihracat primi ise belirli bir üretim dalına yöneliktir.",
+     "dikkat": "“Belirli olma” şartı dampingde değil, sübvansiyonda sorulur."
+    },
+    {
+     "b": "Zarar olmadan önlem olmaz",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Kanun yerli üretim dalını korur. Bu yüzden iki halka birbirine bağlanır: haksız ithalat ve ondan doğan zarar. Damping var ama yerli üretici etkilenmiyorsa önlem alınmaz. Üretici zor durumda ama nedeni başka ise yine alınmaz.",
+      "Zarar üç biçimde görülebilir: gerçekleşmiş maddi zarar, yaklaşan maddi zarar tehdidi, bir üretim dalının kurulmasının fiziki olarak gecikmesi."
+     ],
+     "ornek": "Türkiye'de henüz üretimi olmayan bir ürün için fabrika kuruluyor. Dampingli ithalat yüzünden yatırım durma noktasına geldi. Satış kaybı doğmamış olsa da üçüncü zarar türü gündeme gelir."
+    },
+    {
+     "b": "Kim inceler, kim karar verir, kim onaylar?",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Üç rolü karıştırma. Genel Müdürlük, zarar gören üreticinin yazılı şikâyeti üzerine ya da kendiliğinden inceleme yapar. Kurul soruşturma açılmasına veya durdurulmasına karar verir, sonuçları değerlendirir. Geçici ve kesin önlem kararı ise Bakanlığın onayına sunulur."
+     ],
+     "ornek": "Soruşturma sonunda Kurul kesin önlem gerektiğine karar verdi. Karar Bakanlıkça onaylanmadan vergi kesinleşmez.",
+     "dikkat": "Soruşturma açma kararı Kurulda biter; önlem kararı onay ister. Sınav bu farkı sorar."
+    },
+    {
+     "b": "Geçici önlem takvimi",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Soruşturma uzun sürer; bu arada zarar büyüyebilir. Ön belirleme yapılmışsa teminat biçiminde geçici önlem alınabilir. Fakat ilk altmış gün bekleme süresidir; karşı tarafın dinlenmesine imkân kalmalıdır.",
+      "Süre kural olarak dört aydır. İhracatın önemli kısmını yapan ihracatçılar isterse altı aya kadar çıkabilir. Marjdan düşük bir önlemin yetip yetmeyeceği inceleniyorsa bu süreler altı ve dokuz ay olarak belirlenebilir."
+     ],
+     "ornek": "Soruşturma 1 Mart'ta açıldı. İlk altmış gün nisan sonuna denk gelir. 10 Mayıs'ta alınan geçici önlem dört ay olursa 10 Eylül'e kadar sürer."
+    },
+    {
+     "b": "Vergi ne kadar olur?",
+     "m": [
+      "7",
+      "13"
+     ],
+     "p": [
+      "Üst sınır damping marjı veya sübvansiyon miktarıdır. Amaç ithalatçıyı cezalandırmak değil zararı gidermek olduğundan, daha düşük bir vergi yetiyorsa düşük olan uygulanır.",
+      "Aynı mal hem dampingli hem sübvansiyonlu olabilir. Aynı durumu gidermek için iki vergi üst üste konamaz. Vergi konması malın ithalini de yasaklamaz; mal vergisi ödenerek girer."
+     ],
+     "ornek": "Damping marjı yüzde 30 bulundu ama yüzde 18 vergi yerli üreticinin zararını gideriyor. Uygulanacak oran yüzde 18'dir."
+    },
+    {
+     "b": "Gümrükte tahsil, teminat farkı ve taahhüt",
+     "m": [
+      "8",
+      "9",
+      "11",
+      "14",
+      "15"
+     ],
+     "p": [
+      "Mükellef malı ithal edendir; yabancı ihracatçı değil. Gümrük idaresi bu vergiyi öteki ithalat vergilerinden ayrı tahsil eder ya da teminata bağlar. Ödenmezse 6183 sayılı Kanun'a göre izler.",
+      "Kesin vergi, daha önce alınan teminattan yüksek çıkarsa fark istenmez; düşük çıkarsa fazlası geri verilir. İki yönde de ithalatçı korunur. Soruşturma kapatılırsa teminatlar iade edilir.",
+      "İhracatçı zararı giderecek bir taahhüt verirse Kurul kabul edip soruşturmayı durdurabilir. Taahhüt tutulmazsa eldeki verilerle önlem alınabilir."
+     ],
+     "ornek": "Geçici önlemde 50.000 TL teminat alındı. Kesin vergi 60.000 TL çıkarsa 10.000 TL istenmez. 35.000 TL çıkarsa 15.000 TL geri verilir.",
+     "dikkat": "Önlem maddi zarar tehdidine dayanıyorsa teminatın tahsili kendiliğinden olmaz; Kurulun ayrıca belirleme yapması gerekir."
+    }
+   ],
    "temel": [
     "Damping, bir malın Türkiye’ye kendi normal değerinin altında satılmasıdır.",
     "Sübvansiyon, yabancı devletin üreticisine verdiği mali destektir.",

@@ -21,6 +21,80 @@
     "13"
    ],
    "amac": "Yabancı konteynerin geçici girişini, süresini ve süre aşımında yapılacakları bilmek.",
+   "anlatim": [
+    {
+     "b": "Konteyner eşya mı, kap mı?",
+     "m": [
+      "4",
+      "5",
+      "6"
+     ],
+     "p": [
+      "Konteyner içindeki malı taşır, sonra başka yük için yeniden kullanılır. Türkiye'de kalması beklenmediğinden geçici ithalat rejimine alınır. Dolu ya da boş gelmesi bu sonucu değiştirmez.",
+      "Kabın içindeki eşya ayrı bir konudur. Eşya serbest dolaşıma girerken konteyner geçici kalabilir. Palet ve sıradan ambalajı konteynerle karıştırma.",
+      "Türkiye'de yerleşik bir kişi konteyneri satın almış, satın almak için kiralamış ya da finansal kiralamayla getirmişse geçici izin yetkisi Bakanlıktadır."
+     ],
+     "ornek": "Ayakkabı dolu konteyner geldi. Ayakkabı serbest dolaşıma girdi, boşalan konteyner altı aylık sürede çıkarılacak. Tek araçta iki ayrı rejim izlenmiş olur."
+    },
+    {
+     "b": "Altı ay nasıl uzar?",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Saat, konteynerin limana geldiği gün değil, giriş formunun tescil edildiği gün işlemeye başlar. Süre altı aydır.",
+      "Uzatma isteği süre bitmeden, elektronik ortamda ve gerekçesiyle yapılır. İlk uzatmaya giriş gümrük idaresi karar verir ve en çok altı ay ekler. Sonraki istekler bölge müdürlüğüne gider."
+     ],
+     "ornek": "Form 10 Ocak'ta tescil edildi; süre 10 Temmuz'da dolar. 1 Temmuz'da gerekçeli istekte bulunan işletmeciye giriş gümrüğü en çok altı ay daha verebilir.",
+     "dikkat": "Gerekçe istenir, mücbir sebep belgesi istenmez. İkisi aynı şey değildir."
+    },
+    {
+     "b": "Form var, teminat yok",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "İşlemi hızlandıran şey sadeliktir: giriş formu elektronik verilir, başka belge ve teminat istenmez. Formu konteynerin sahibi, işletmecisi veya temsilcisi verir.",
+      "Kâğıt form yalnız sistem çalışmadığında kabul edilir. Sistem açılınca bilgiler en geç izleyen iş günü içinde girilir."
+     ],
+     "ornek": "Sistem cuma günü çöktü, form yazılı verildi. Cuma akşamı sistem düzeldi. Bilgiler en geç pazartesi, yani izleyen iş günü girilir."
+    },
+    {
+     "b": "Bir kez iç taşıma",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Yabancı konteyner içeride yük taşıyarak yerli taşımacıyla sınırsız rekabet etmesin diye iç taşıma bir kezle sınırlıdır. İzni giriş veya varış gümrük idaresi verir. Çeken ya da taşıyan araç Türk plakalı veya Türk bayraklı olmalıdır."
+     ],
+     "ornek": "Boşalan konteyner İzmir'den Ankara'ya bir yurt içi yükü taşıdı. Aynı geçici ithalat sırasında ikinci bir iç taşıma için izin verilmez.",
+     "dikkat": "“Bir kez” sınırı iç yük taşımayla ilgilidir; konteynerin yurt dışına çıkması iç taşıma sayılmaz."
+    },
+    {
+     "b": "Hasar görürse üç kapı",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Kazada ciddi hasar gören kabı dışarı çıkarmak anlamsız olabilir. İdare uygun görürse üç yoldan biri seçilir: hasarlı hâliyle vergilendirme, Hazineye masraf çıkarmadan terk, gümrük gözetiminde imha.",
+      "İmhada masraf rejimden yararlanana aittir. Geriye hurda kalırsa hurda o günkü durumuna göre vergilendirilir. Tamamen yok olduğu Kanun'un 186. maddesine göre kanıtlanırsa vergi aranmadan rejim biter."
+     ],
+     "ornek": "Konteyner yangında kullanılmaz oldu ve imha edildi. Geriye 800 kg metal hurda kaldı. Vergi yeni konteynere göre değil, hurdaya göre aranır."
+    },
+    {
+     "b": "Süre geçerse ve çıkış yapılırken",
+     "m": [
+      "11",
+      "13"
+     ],
+     "p": [
+      "Süre dolmuş ve sistemde çıkış bilgisi yoksa önce kişiye kanıtlama imkânı verilir. En geç on beş gün içinde tebligat yapılır; konteynerin süresinde yurt dışına çıktığını göstermesi için tebliğden itibaren otuz gün tanınır.",
+      "Kanıt gelmezse vergi, 4458 m.238'e göre ceza ve faiz istenir. Sonradan yabancı gümrüğün belgesiyle süresinde çıkış kanıtlanırsa kayıt kapatılır, alınanlar geri verilir.",
+      "Çıkışta kapı seçmek serbesttir. Girişteki kimliğe uyan konteyner yetkili herhangi bir gümrükten çıkabilir. Uygunluk numara ve işaretlerden anlaşılır; bu yüzden m.5 işaretleri önemlidir."
+     ],
+     "ornek": "Mersin'den giren konteyner İstanbul'dan çıkacak. Numarası giriş formuyla uyuşuyorsa Mersin'e geri götürülmesine gerek yoktur."
+    }
+   ],
    "temel": [
     "Konteyner, defalarca kullanılan sağlam taşıma kabıdır. İç hacmi en az bir metreküptür.",
     "Yabancı konteyner Türkiye’ye geçici olarak girer ve süresi içinde çıkar.",
@@ -218,6 +292,76 @@
     "26"
    ],
    "amac": "Onay plakasını, sözleşme dışı konteyneri ve Türk konteynerinin geçici çıkışını bilmek.",
+   "anlatim": [
+    {
+     "b": "Plaka bir kimliktir, garanti değildir",
+     "m": [
+      "5",
+      "17"
+     ],
+     "p": [
+      "Onay plakası, konteynerin gümrük mührü altında taşımaya uygun bulunduğunu gösterir. Fakat bugün kabın duvarı delinmişse eski onayın değeri kalmaz. Mühür açılmadan eşya çıkarılabiliyorsa güvence bozulmuştur.",
+      "Bu durumda plaka bulunsa da geçici giriş verilmez. Çözüm içerideki malı cezalandırmak değildir: eşya tam tespit edilip gümrük gözetiminde uygun bir konteynere aktarılabilir."
+     ],
+     "ornek": "Plakalı konteynerin yan duvarında elin girebileceği bir yarık var. Mühür sağlam görünse de teknik şart kaybolmuştur. Eşya sayılır ve uygun konteynere aktarılır."
+    },
+    {
+     "b": "Sözleşme dışı konteyner",
+     "m": [
+      "18"
+     ],
+     "p": [
+      "Sözleşme kapsamındaki konteyner tam kolaylıktan yararlanır. Kapsam dışındaki konteyner tamamen reddedilmez; 4458 m.133'teki kısmi muafiyetle geçici ithal edilir. Kısmi muafiyette verginin bir bölümü kullanım süresine göre ödenir."
+     ],
+     "ornek": "Sınavda “Sözleşme kapsamında olmayan konteyner Türkiye'ye giremez” seçeneği yanlıştır. Girer, fakat kısmi muafiyet hükümlerine göre girer."
+    },
+    {
+     "b": "Tamir parçası gelince eski parça ne olur?",
+     "m": [
+      "8",
+      "15"
+     ],
+     "p": [
+      "Tamir için gelen yeni parça da giriş formuyla geçici ithal edilir. Sökülen eski parçayı yurt dışına göndermek zorunlu değildir. Fakat Türkiye'de kalacaksa vergisi doğar; 8. maddedeki terk ve imha gibi istisnalar saklıdır."
+     ],
+     "ornek": "Kapısı değiştirilen konteynerin eski kapısı hurda olarak burada bırakılıyor. “İhracı zorunlu değil” cümlesi verginin de aranmayacağı anlamına gelmez.",
+     "dikkat": "Zorunlu olmayan şey ihraçtır, vergi değil."
+    },
+    {
+     "b": "Ayrı gelen aksam ve teçhizat",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Parça konteynerle girip ayrı çıkabilir ya da ayrı girip konteynerle çıkabilir. İki yönde de teminat aranmaz. Konteynerden bağımsız gelen parça izini kaybettirmesin diye ayrıca form düzenlenir."
+     ],
+     "ornek": "Soğutma ünitesi tek başına geldi, Türkiye'de konteynere takılıp onunla çıkacak. Teminat istenmez ama form verilir."
+    },
+    {
+     "b": "Yurttan çıkışta üç yıl",
+     "m": [
+      "19",
+      "20",
+      "21"
+     ],
+     "p": [
+      "Türkiye'den geçici çıkan konteyner uluslararası taşımada uzun süre dolaşabilir. Bu nedenle süre üç yıldır. Dolu ya da boş çıkabilir; çıkış formu verilir, teminat aranmaz.",
+      "Uzatmada kural girişten serttir: süre dolmadan başvurulur ve geçerli mücbir sebep belgesi sunulur. İsteği çıkış gümrük idaresi sonuçlandırır. Süre geçtikten sonra getirilen veya hiç getirilmeyende Gümrük Yönetmeliği m.453 uygulanır."
+     ],
+     "ornek": "5 Mayıs 2026'da çıkan konteynerin süresi 5 Mayıs 2029'da biter. İşletmeci yalnız “işimiz uzadı” derse çıkış yönünde bu yeterli değildir; mücbir sebep belgesi gerekir.",
+     "dikkat": "Yabancı girişinde 6 ay ve belgesiz gerekçe; yurttan çıkışta 3 yıl ve mücbir sebep belgesi. İki satırı birlikte ezberle."
+    },
+    {
+     "b": "Aykırılıkta hangi kanun?",
+     "m": [
+      "26"
+     ],
+     "p": [
+      "Yönetmelik kendi başına ayrı bir ceza listesi kurmaz. Olayın niteliğine göre 4458 sayılı Gümrük Kanunu, 5607 sayılı Kaçakçılıkla Mücadele Kanunu ve öteki mevzuat uygulanır. Süre aşımı ile kaçakçılık aynı şey değildir; önce fiilin ne olduğu belirlenir."
+     ],
+     "ornek": "Konteynerin çıkışı geciktiyse süre hükümlerine bakılır. Konteynerin gizli bölmesinde kaçak eşya bulunduysa kaçakçılık hükümleri de gündeme gelir."
+    }
+   ],
    "temel": [
     "Gümrük mührü altında taşımacılık için konteynerin onaylı olması gerekir. Bunun işareti onay plakasıdır.",
     "Teknik şartı taşımayan konteyner, plakası olsa bile geçici olarak giremez.",

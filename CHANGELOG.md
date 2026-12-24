@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’de öğretmen anlatımı tamamlandı (son 13 ders)
+
+- Yetkilendirilmiş yükümlü (Kolaylaştırma), Gümrük Müşavirliği, Uzlaşma, Resmî Yazışma, İthalat Mevzuatı, Konteyner, Ön Ödeme, Mutemetler, Sınır Ticareti, Sonradan Kontrol, Sınır Kapıları, 640 sayılı KHK ve Mahkûmiyet İlanı derslerine 148 parçalık öğretmen anlatımı eklendi. Böylece 52 dersin tamamında bu bölüm var.
+- Bu derslerin eski anlatımları da güncel metinle karşılaştırıldı; yanlış hüküm bulunmadı.
+
 ## 24.12.2026: Oyunlar, Akademi’nin hemen altında
 
 - Ana sayfadaki kartlarda, bilgisayardaki sol menüde ve Araştırma sayfasının menüsünde Oyunlar en alttan alınıp Akademi’nin hemen altına kondu.
