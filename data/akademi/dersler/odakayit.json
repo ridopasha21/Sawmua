@@ -1,0 +1,297 @@
+{
+ "id": "odakayit",
+ "ad": "Esnaf ve Sanatkârların Kayıt Olacakları Odaların Tespiti Hakkında Tebliğ",
+ "kisa": "Esnaf Oda Kaydı",
+ "belge": "9.5.32697",
+ "aciklama": "Esnafın hangi ihtisas ya da karma odaya kaydedileceği.",
+ "konular": [
+  {
+   "id": "odakaydi",
+   "ad": "Esnafın kayıt olacağı oda",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9"
+   ],
+   "amac": "Bir esnafın hangi odaya kaydedileceğini adım adım bulmak.",
+   "anlatim": [
+    {
+     "b": "Önce sicil",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Esnaf doğrudan odaya gitmez. Sicil müdürlüğü kaydı yapar ve bilgileri Esnaf ve Sanatkâr Bilgi Sistemi üzerinden odaya gönderir. Oda yönetim kurulu ilk toplantısında üyelik kararını alır.",
+      "Karar geriye yürür: üyelik sicile tescil tarihinden başlar."
+     ],
+     "ornek": "Sicile 3 Mart'ta tescil edilen berberin üyeliğine oda 20 Mart'ta karar verdi. Üyelik 3 Mart'tan başlar."
+    },
+    {
+     "b": "Yerin belirlenmesi",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Sabit iş yerinde sistemdeki iş yeri adresi, seyyarda ikametgâh esas alınır. Çalışma bölgesi mevzuatla sınırlanmışsa o bölgeye bakılır."
+     ],
+     "dikkat": "Gezici satıcının sattığı mahalle değil, evinin bulunduğu yer önemlidir."
+    },
+    {
+     "b": "Birden çok ihtisas odası",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Tebliğ beş basamaklı bir sıralama kurar. Önce aynı faaliyet kodundaki, sonra meslek kolundaki, sonra üst meslek kolundaki üye sayısına bakılır. Eşitlik sürerse toplam üye, en sonunda kuruluş tarihi karşılaştırılır."
+     ],
+     "ornek": "A odasında faaliyet kodunda 40, B odasında 55 üye varsa kayıt B'ye yapılır; öbür basamaklara bakılmaz."
+    },
+    {
+     "b": "Büyükşehirler",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Büyükşehir ilçesindeki yeni üye, ilçedeki oda ile il merkezindeki ilgili oda arasında dilekçeyle seçim yapar. Dilekçe iki nüshadır; biri sicil dosyasında kalır, öbürü odaya gider."
+     ]
+    },
+    {
+     "b": "Öbür iller",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Büyükşehir olmayan ilde ilçede oda yoksa birlik şube açabilir. Şube de yoksa Bakanlık, uzaklığa ve ulaşıma bakıp birliğin görüşünü alarak odayı belirler.",
+      "Şube hizmet veremiyorsa Bakanlık süre verir; eksik giderilmezse kayıtlar en yakın ilçedeki ilgili odaya aktarılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Önce sicil, sonra oda gelir.",
+    "İlk bakılan yer, mesleğin ihtisas odasıdır.",
+    "İhtisas odası yoksa karma oda, o da yoksa en yakın ihtisas odası."
+   ],
+   "sinav": [
+    "Sicile kaydı yapılmayan hiçbir şekilde odaya kaydedilmez (m.5).",
+    "Üyelik sicile tescil tarihinden başlar (m.5).",
+    "Sabit iş yerinde iş yeri adresine, seyyarda ikametgâha bakılır (m.5).",
+    "Birden çok ihtisas odasında sıra: faaliyet kodu, meslek kolu, üst meslek kolu, toplam üye, kuruluş tarihi (m.5).",
+    "Büyükşehirde üye ilçe odası ile il merkezindeki odayı seçebilir (m.6).",
+    "Büyükşehir olmayan illerde oda bulunmayan ilçede birlik şube açabilir (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Sıralamada bir basamakta eşitlik varsa ancak o zaman sonraki basamağa geçilir."
+    },
+    {
+     "m": "6",
+     "p": "Seçim hakkı dilekçeyle kullanılır; iki nüshadan biri sicil dosyasında kalır."
+    },
+    {
+     "m": "4",
+     "p": "İhtisas odası tek mesleğin, karma oda yeterli sayıya ulaşamayan değişik mesleklerin odasıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hangi oda?",
+     "basliklar": [
+      "Durum",
+      "Oda"
+     ],
+     "satirlar": [
+      [
+       "Sabit iş yeri",
+       "İş yeri adresindeki ihtisas odası"
+      ],
+      [
+       "Seyyar",
+       "İkametgâhındaki ihtisas odası"
+      ],
+      [
+       "Seyyar ama çalışma bölgesi sınırlı",
+       "Çalışma bölgesindeki ihtisas odası"
+      ],
+      [
+       "İhtisas odası yok",
+       "Karma oda"
+      ],
+      [
+       "Karma oda da yok",
+       "Mesleğiyle ilgili en yakın ihtisas odası"
+      ]
+     ]
+    },
+    {
+     "ad": "Birden çok ihtisas odası varsa",
+     "basliklar": [
+      "Sıra",
+      "Ölçüt"
+     ],
+     "satirlar": [
+      [
+       "1",
+       "Faaliyet kodunda üye sayısı çok olan"
+      ],
+      [
+       "2",
+       "Meslek kolunda üye sayısı çok olan"
+      ],
+      [
+       "3",
+       "Üst meslek kolunda üye sayısı çok olan"
+      ],
+      [
+       "4",
+       "Toplam üye sayısı çok olan"
+      ],
+      [
+       "5",
+       "Kuruluş tarihi eski olan"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "sicile kayıtları yapılmadıkça, hiçbir şekilde odaya kaydı yapılamaz",
+     "anlam": "Ön şart."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "İş yerleri seyyar olanların ikametgâhlarının bulunduğu yerdeki",
+     "anlam": "Seyyar esnaf."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "şahsın tercihini beyan eden dilekçeye uygun olarak",
+     "anlam": "Büyükşehirde tercih."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "odakayit-odakaydi-k1",
+     "deste": "kavram",
+     "on": "Odaya kayıttan önce ne yapılır?",
+     "arka": "Sicile kayıt",
+     "m": "5"
+    },
+    {
+     "id": "odakayit-odakaydi-k2",
+     "deste": "kavram",
+     "on": "Seyyar esnafta hangi adrese bakılır?",
+     "arka": "İkametgâh",
+     "m": "5"
+    },
+    {
+     "id": "odakayit-odakaydi-k3",
+     "deste": "kavram",
+     "on": "Bütün üye sayıları eşitse hangi oda seçilir?",
+     "arka": "Kuruluş tarihi eski olan",
+     "m": "5"
+    },
+    {
+     "id": "odakayit-odakaydi-k4",
+     "deste": "makam",
+     "on": "Oda bulunmayan ilçede şubeyi kim açar?",
+     "arka": "Birlik",
+     "m": "7"
+    },
+    {
+     "id": "odakayit-odakaydi-k5",
+     "deste": "makam",
+     "on": "Tereddütleri kim giderir?",
+     "arka": "Esnaf, Sanatkârlar ve Kooperatifçilik Genel Müdürlüğü",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi odaya kayıt?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Esnaf sicile kayıtlı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Yerinde mesleğinin ihtisas odası var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Önce sicile kayıt yapılır, odaya kaydedilemez.",
+      "m": "5"
+     },
+     "d": {
+      "sonuc": "İhtisas odasına kaydedilir; birden çoksa sıralama uygulanır.",
+      "m": "5"
+     },
+     "e": {
+      "soru": "Karma oda var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "f"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "f": {
+      "sonuc": "Karma odaya kaydedilir.",
+      "m": "5"
+     },
+     "g": {
+      "sonuc": "Mesleğiyle ilgili en yakın ihtisas odasına kaydedilir.",
+      "m": "5"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sıra",
+     "metin": "Faaliyet, meslek, üst meslek, üye, tarih."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Dükkânı olan dükkânına, seyyar olan evine göre."
+    }
+   ],
+   "tuzak": [
+    "Seyyar esnafta satış yaptığı pazar yerine değil ikametgâhına bakılır; çalışma bölgesi mevzuatla sınırlıysa o bölge esas alınır.",
+    "Üyelik oda kararının tarihinden değil sicile tescil tarihinden başlar.",
+    "Eşitlikte en son ölçüt kuruluş tarihidir, ilk ölçüt değildir."
+   ]
+  }
+ ]
+}

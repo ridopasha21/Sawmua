@@ -1,0 +1,313 @@
+{
+ "id": "sivilsav",
+ "ad": "7126 sayılı Sivil Savunma Kanunu",
+ "kisa": "Sivil Savunma",
+ "belge": "1.3.7126",
+ "aciklama": "Sivil savunmanın tanımı, sorumlular, yükümlüler, tahliye ve cezalar.",
+ "konular": [
+  {
+   "id": "sivilsavunma",
+   "ad": "Sivil savunma: tanım, sorumluluk, yükümlülük",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "8",
+    "12",
+    "13",
+    "14",
+    "18",
+    "28",
+    "40",
+    "41",
+    "44",
+    "47",
+    "49",
+    "56",
+    "57"
+   ],
+   "amac": "Sivil savunmanın ne olduğunu, kimlerin sorumlu ve yükümlü olduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Tanım",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Sivil savunma, halkın can ve mal kaybını en aza indirmek, önemli tesislerin çalışmasını sürdürmek ve cephe gerisinin moralini korumak için alınan silahsız önlemlerin tümüdür.",
+      "Düşman saldırısı kadar doğal afet ve büyük yangın da kapsamdadır."
+     ]
+    },
+    {
+     "b": "Hassas bölge",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Saldırıya hedef olabilecek yerleşim ve tesisler ile afet tehdidi altındaki yerler hassas bölgedir. Sivil savunma önce buralarda örgütlenir."
+     ],
+     "dikkat": "Kanun 1958'den kalma teşkilat adlarını taşır. Metindeki Sivil Savunma Genel Müdürlüğünün bugünkü karşılığı için AFAD mevzuatına bakılır."
+    },
+    {
+     "b": "Sorumlular",
+     "m": [
+      "5",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Vali ve kaymakam kendi sınırları içinde teşkilatın kurulmasından, donatılmasından, yönetilmesinden ve kontrolünden bizzat sorumludur. Kurumlar arasındaki yardımlaşmayı da onlar düzenler.",
+      "Belediye ve özel idare istekleri yerine getirir ve mülki amire karşı sorumludur."
+     ]
+    },
+    {
+     "b": "Yükümlüler ve eğitim",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "15 yaşını bitirmiş, 65 yaşını bitirmemiş kadın ve erkek yurttaşlara görev verilebilir. Askerlikle ilgili olanlar ve başka savunma görevi verilenler dışarıda kalır.",
+      "Görev verilenler eğitim ve tatbikata katılmak zorundadır; süre yılda 72 saati aşamaz."
+     ],
+     "ornek": "Günde 8 saatlik eğitim en çok 9 gün sürebilir: 9 × 8 = 72 saat."
+    },
+    {
+     "b": "Kurumların kendi hazırlığı",
+     "m": [
+      "28",
+      "40"
+     ],
+     "p": [
+      "Resmî ve özel kurumlar kendi alarm sistemlerini kurar; ekip, tesis ve malzeme giderini kendileri karşılar."
+     ],
+     "ornek": "Bir gümrük müdürlüğünün sivil savunma dolabındaki malzemenin gideri kurumun bütçesinden çıkar."
+    },
+    {
+     "b": "Olağanüstü yetki",
+     "m": [
+      "18",
+      "41"
+     ],
+     "p": [
+      "Tahliyeyi İçişleri Bakanlığı planlar, uygulanmasına Cumhurbaşkanı karar verir.",
+      "Vali ve kaymakam, askerî makamlarla önceden anlaşarak olağanüstü hâllerde gerekli taşıt, araç, ilaç ve binaya el koyabilir. Bedeli genel hükümlere göre sonradan ödenir."
+     ]
+    },
+    {
+     "b": "Cezalar",
+     "m": [
+      "44",
+      "49",
+      "56",
+      "57"
+     ],
+     "p": [
+      "Verilen görevi haklı neden olmadan yapmayan üç aydan bir yıla kadar hapis cezası alır. Halkı tatbikata katılmamaya kışkırtan ya da asılsız haber yayan için de ceza aynıdır.",
+      "Suç seferde ya da olağanüstü hâlde işlenirse ceza iki kat artırılır."
+     ],
+     "dikkat": "Kanundaki idarî para cezalarının tutarı her yıl değiştiği için burada verilmez."
+    }
+   ],
+   "temel": [
+    "Sivil savunma silahsızdır.",
+    "Yalnız savaşı değil doğal afeti ve büyük yangını da kapsar.",
+    "İlde vali, ilçede kaymakam bizzat sorumludur."
+   ],
+   "sinav": [
+    "Yükümlülük yaşı 15'i bitirmiş, 65'i bitirmemiş kadın ve erkek herkestir (m.13).",
+    "Eğitim ve tatbikat yılda 72 saati, yani 9 günü geçemez (m.14).",
+    "Tahliye planını uygulamaya Cumhurbaşkanı karar verir (m.18).",
+    "Kurumlar kendi alarm sistemini kendisi kurar (m.28) ve giderini kendisi karşılar (m.40).",
+    "Göreve özürsüz gitmeyene üç aydan bir yıla kadar hapis verilir (m.49).",
+    "Seferde ve olağanüstü hâllerde ceza iki kat artırılır (m.57)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Askerlikle ilişiği olan ya da başka millî savunma görevi verilen kişi bu yükümlülüğün dışındadır."
+    },
+    {
+     "m": "41",
+     "p": "Vali ve kaymakam olağanüstü hâllerde taşıta, malzemeye ve binaya bedeli sonradan ödenmek üzere el koyabilir."
+    },
+    {
+     "m": "44",
+     "p": "Vali ve kaymakam hakkında kovuşturma İçişleri Bakanının iznine bağlıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sürelerin ve sayıların özeti",
+     "basliklar": [
+      "Konu",
+      "Sayı"
+     ],
+     "satirlar": [
+      [
+       "Yükümlülük yaşı",
+       "15'i bitirmiş, 65'i bitirmemiş"
+      ],
+      [
+       "Eğitim ve tatbikat",
+       "Yılda en çok 72 saat (9 gün)"
+      ],
+      [
+       "Muhtarın listeyi vermesi",
+       "En geç 30 gün"
+      ],
+      [
+       "Göreve gitmeme",
+       "3 ay ile 1 yıl arası hapis"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim, neden sorumlu?",
+     "basliklar": [
+      "Makam",
+      "Sorumluluk"
+     ],
+     "satirlar": [
+      [
+       "Mülki idare amiri",
+       "Kendi sınırında teşkilatın kurulması, yönetimi, kontrolü"
+      ],
+      [
+       "Belediye ve özel idare",
+       "Sivil savunma isteklerini yerine getirme"
+      ],
+      [
+       "İçişleri Bakanlığı",
+       "Tahliyenin planlanması"
+      ],
+      [
+       "Cumhurbaşkanı",
+       "Tahliye planının uygulanmasına karar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "",
+     "alinti": "her türlü silahsız koruyucu ve kurtarıcı tedbir ve faaliyetleri",
+     "anlam": "Tanımın özü."
+    },
+    {
+     "m": "13",
+     "f": "",
+     "alinti": "15 yaşını bitirmiş ve 65 yaşını bitirmemiş kadın ve erkek bütün yurttaşlar",
+     "anlam": "Yükümlüler."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "yılda 72 saati (9 gün) geçemez",
+     "anlam": "Eğitim sınırı."
+    },
+    {
+     "m": "18",
+     "f": "",
+     "alinti": "tatbik mevkiine konulmasına Cumhurbaşkanı karar verir",
+     "anlam": "Tahliye."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sivilsav-sivilsavunma-k1",
+     "deste": "sayi",
+     "on": "Sivil savunma yükümlülüğü hangi yaşlar arasındadır?",
+     "arka": "15'i bitirmiş, 65'i bitirmemiş",
+     "m": "13"
+    },
+    {
+     "id": "sivilsav-sivilsavunma-k2",
+     "deste": "sure",
+     "on": "Eğitim ve tatbikat yılda en çok kaç saattir?",
+     "arka": "72 saat",
+     "m": "14"
+    },
+    {
+     "id": "sivilsav-sivilsavunma-k3",
+     "deste": "makam",
+     "on": "Tahliye planının uygulanmasına kim karar verir?",
+     "arka": "Cumhurbaşkanı",
+     "m": "18"
+    },
+    {
+     "id": "sivilsav-sivilsavunma-k4",
+     "deste": "sure",
+     "on": "Muhtar yükümlü listesini kaç günde verir?",
+     "arka": "30 gün",
+     "m": "13"
+    },
+    {
+     "id": "sivilsav-sivilsavunma-k5",
+     "deste": "makam",
+     "on": "İlçede sivil savunmadan kim bizzat sorumludur?",
+     "arka": "Kaymakam",
+     "m": "5"
+    },
+    {
+     "id": "sivilsav-sivilsavunma-k6",
+     "deste": "kavram",
+     "on": "Hassas bölge nedir?",
+     "arka": "Saldırı hedefi olabilecek ya da afete uğraması muhtemel yer",
+     "m": "2"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "merkez": "Sivil savunma",
+    "gruplar": [
+     {
+      "ad": "Neye karşı",
+      "ogeler": [
+       "Düşman saldırısı",
+       "Doğal afet",
+       "Büyük yangın"
+      ]
+     },
+     {
+      "ad": "Kim sorumlu",
+      "ogeler": [
+       "Vali ve kaymakam",
+       "Belediye ve özel idare",
+       "Kurumlar kendi tesisinden"
+      ]
+     },
+     {
+      "ad": "Kim yükümlü",
+      "ogeler": [
+       "15-65 yaş yurttaşlar",
+       "Kadın ve erkek",
+       "Yılda en çok 72 saat eğitim"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15, 65, 72, 9."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "9 gün × 8 saat = 72 saat."
+    }
+   ],
+   "tuzak": [
+    "Tanımda “silahsız” sözcüğü ayırıcıdır; silahlı savunma sivil savunma değildir.",
+    "Yalnız erkekler yükümlü değildir, kadınlar da kapsamdadır.",
+    "Tahliyeyi İçişleri Bakanlığı planlar ama uygulama kararını Cumhurbaşkanı verir."
+   ]
+  }
+ ]
+}

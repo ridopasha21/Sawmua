@@ -287,6 +287,12 @@ DERS = [
     (r'kooperatifler ve üst kuruluşlarının yönetim kurulu üyeleri ve denetçileri', 'kopbagdas'),
     (r'kooperatif ve üst kuruluşlarının olağan genel kurul toplantılarının birleştirilerek', 'kopbirlesik'),
     (r'bağımsız denetime tabi olacak tarım satış', 'birlikdenetim'),
+    (r'harcama yetkilileri hakkında', 'harcamayetki'),
+    (r'muhasebat genel müdürlüğü genel tebliğ.{0,12}83', 'fazlaaylik'),
+    (r'dış ticarette risk esaslı', 'tareks'),
+    (r'esnaf ve sanatkarların kayıt olacakları', 'odakayit'),
+    (r'237 sayılı taşıt', 'tasitkanun'),
+    (r'7126 sayılı sivil', 'sivilsav'),
 ]
 
 

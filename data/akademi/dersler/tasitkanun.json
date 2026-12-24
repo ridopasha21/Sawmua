@@ -1,0 +1,304 @@
+{
+ "id": "tasitkanun",
+ "ad": "237 sayılı Taşıt Kanunu",
+ "kisa": "Taşıt Kanunu",
+ "belge": "1.4.237",
+ "aciklama": "Kamu taşıtlarının edinilmesi, kullanılması, satılması ve cezalar.",
+ "konular": [
+  {
+   "id": "resmitasit",
+   "ad": "Resmî taşıtın edinilmesi ve kullanımı",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "9",
+    "10",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17"
+   ],
+   "amac": "Kamu kurumunun taşıtı nasıl edindiğini, kullandığını, elden çıkardığını ve kötüye kullanmanın cezasını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kapsam",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Kanun merkezî idareyi, mahalli idareleri, iktisadi devlet teşekküllerini ve bunların sermayesinin yarısından çoğuna sahip olduğu kuruluşları bağlar.",
+      "İş makineleri, hava taşıtları, zırhlı ambulanslar ve yalnız askerî amaçla kullanılan taşıtlar dışarıda bırakılmıştır."
+     ]
+    },
+    {
+     "b": "Önce hizmet alımı",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Taşıt satın almak bakım, sigorta ve sürücü gideri doğurur. Bu yüzden Kanun önce hizmet alımını ister. Hizmet alımı mümkün değilse, ekonomik değilse ya da sağlık, savunma ve güvenlik nedeniyle uygun görülmüyorsa başka yola gidilir.",
+      "Edinilen taşıt lüksten uzak, ucuz ve ekonomik olmalıdır."
+     ]
+    },
+    {
+     "b": "(T) işaretli cetvel",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Genel bütçeli dairelerin yıl içinde edineceği taşıtın cinsi, sayısı, kullanılacağı hizmet ve kaynağı bütçe kanununa bağlı bu cetvelde yazar.",
+      "Cetvelde olmayan taşıt edinilemez. Güvenlik kurumlarına ve Gümrükler Muhafaza Genel Müdürlüğüne hibe edilen taşıtlarda Cumhurbaşkanı kararı yeterlidir."
+     ],
+     "ornek": "Bir vakıf Gümrükler Muhafaza Genel Müdürlüğüne arazi aracı hibe etti. Cetvele yazılması beklenmez, Cumhurbaşkanı kararıyla edinilir."
+    },
+    {
+     "b": "Kullanım ve işaret",
+     "m": [
+      "7",
+      "14"
+     ],
+     "p": [
+      "Taşıt yalnız resmî hizmette kullanılır. Plakanın şeklini, rengini ve işaretini İçişleri Bakanlığı belirler; yan tarafına resmî hizmete ayrıldığı yazılır.",
+      "(1) sayılı cetveldeki makamların taşıtlarına bu yazı konmaz."
+     ]
+    },
+    {
+     "b": "Elden çıkarma",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Taşıt iki durumda satılabilir: hizmet konusu kalmamıştır ya da ekonomik ömrü dolmuştur. Ömrün dolduğunu, uzmanların bulunduğu bir komisyon raporla saptar."
+     ],
+     "dikkat": "Yurt dışı temsilciliğin taşıtı yurda getirilip satılırsa gümrük vergisini satıştan sonra Devlet Malzeme Ofisi öder."
+    },
+    {
+     "b": "Ceza",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Taşıtı tahsis edildiği iş dışında ya da özel işinde kullanan, buna izin veren, gerçeği değiştirip yararlanan bir yıla kadar hapisle cezalandırılır. Doğan masraf ve zarar ayrıca ödettirilir."
+     ],
+     "ornek": "Müdürün izniyle resmî araçla tatile giden memur da izni veren müdür de ceza kapsamındadır.",
+     "dikkat": "Suç yinelenirse hapis iki aydan az olamaz."
+    }
+   ],
+   "temel": [
+    "Asıl yol hizmet alımıdır, satın alma istisnadır.",
+    "Taşıt yalnız resmî hizmette kullanılır.",
+    "Özel işte kullanan da buna izin veren de cezalandırılır."
+   ],
+   "sinav": [
+    "Taşıt ihtiyacının hizmet alımıyla karşılanması esastır (m.7).",
+    "Genel bütçeli dairenin edineceği taşıt bütçe kanununa bağlı (T) işaretli cetvelde gösterilir (m.10).",
+    "Belediye ve il özel idaresi kendi meclisinin kararıyla taşıt edinir (m.10).",
+    "Gümrükler Muhafaza Genel Müdürlüğüne hibe edilen taşıt, (T) cetveline gerek olmadan Cumhurbaşkanı kararıyla edinilebilir (m.10).",
+    "Satış için hizmet konusunun kalmaması ya da ekonomik ömrün dolması gerekir (m.13).",
+    "Kötüye kullanmanın cezası bir yıla kadar hapistir; tekrarında iki aydan az olamaz (m.16)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Lüks ve gösterişten uzak, ucuz ve ekonomik taşıt alınması yalnız öneri değil şarttır."
+    },
+    {
+     "m": "13",
+     "p": "Hizmet konusu kalmayan taşıt satılmadan önce Devlet Malzeme Ofisine devredilir."
+    },
+    {
+     "m": "2",
+     "p": "Traktör, iş makinesi, hava taşıtı, zırhlı ambulans ve askerî taşıtlar bu Kanunun dışındadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Taşıtı kim, neyle edinir?",
+     "basliklar": [
+      "Kurum",
+      "Dayanak"
+     ],
+     "satirlar": [
+      [
+       "Genel bütçeli daire",
+       "Bütçe kanununa bağlı (T) işaretli cetvel"
+      ],
+      [
+       "Belediye, il özel idaresi, birlik",
+       "Kendi meclisinin kararı"
+      ],
+      [
+       "Kapsamdaki öbür kurumlar",
+       "Önceden alınmış Cumhurbaşkanı kararı"
+      ],
+      [
+       "Muhafazaya, askere, polise hibe",
+       "(T) cetveli aranmadan Cumhurbaşkanı kararı"
+      ]
+     ]
+    },
+    {
+     "ad": "Kapsam dışı taşıtlar",
+     "basliklar": [
+      "Taşıt",
+      "Neden"
+     ],
+     "satirlar": [
+      [
+       "Traktör, ziraat ve inşaat makinesi",
+       "2. maddede sayılmış"
+      ],
+      [
+       "Hava taşıtı",
+       "2. maddede sayılmış"
+      ],
+      [
+       "Zırhlı ambulans",
+       "2. maddede sayılmış"
+      ],
+      [
+       "Yalnız askerî amaçla kullanılan taşıt",
+       "Ordunun silah ve teçhizatından sayılır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "hizmet alımı suretiyle karşılamaları esastır",
+     "anlam": "Asıl yol."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "kendi meclislerinin kararı ile taşıt edinirler",
+     "anlam": "Mahalli idare."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "\"Resmi hizmete mahsustur\" ibaresi yazılır",
+     "anlam": "Yan yazı."
+    },
+    {
+     "m": "16",
+     "f": "",
+     "alinti": "bir seneye kadar hapis cezasına hükmolunur",
+     "anlam": "Ceza."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tasitkanun-resmitasit-k1",
+     "deste": "kavram",
+     "on": "Taşıt ihtiyacı esas olarak nasıl karşılanır?",
+     "arka": "Hizmet alımıyla",
+     "m": "7"
+    },
+    {
+     "id": "tasitkanun-resmitasit-k2",
+     "deste": "kavram",
+     "on": "(T) işaretli cetvel nerededir?",
+     "arka": "Yılı bütçe kanununa bağlıdır",
+     "m": "10"
+    },
+    {
+     "id": "tasitkanun-resmitasit-k3",
+     "deste": "makam",
+     "on": "Belediye taşıtı kimin kararıyla edinir?",
+     "arka": "Kendi meclisinin",
+     "m": "10"
+    },
+    {
+     "id": "tasitkanun-resmitasit-k4",
+     "deste": "makam",
+     "on": "Resmî plakanın şeklini kim belirler?",
+     "arka": "İçişleri Bakanlığı",
+     "m": "14"
+    },
+    {
+     "id": "tasitkanun-resmitasit-k5",
+     "deste": "makam",
+     "on": "Hizmet konusu kalmayan taşıt nereye devredilir?",
+     "arka": "Devlet Malzeme Ofisine",
+     "m": "13"
+    },
+    {
+     "id": "tasitkanun-resmitasit-k6",
+     "deste": "sure",
+     "on": "Taşıtı özel işinde kullananın cezası nedir?",
+     "arka": "Bir yıla kadar hapis",
+     "m": "16"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Kurum taşıtı nasıl edinir?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İhtiyaç hizmet alımıyla karşılanabiliyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır ya da ekonomik değil",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "Asıl yol budur, hizmet alınır.",
+      "m": "7"
+     },
+     "c": {
+      "soru": "Kurum belediye ya da il özel idaresi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Genel bütçeli daire",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Kendi meclisinin kararıyla edinir.",
+      "m": "10"
+     },
+     "e": {
+      "sonuc": "Taşıt bütçe kanununa bağlı (T) işaretli cetvelde gösterilmelidir.",
+      "m": "10"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "T cetveli: T, taşıt."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Bir yıla kadar hapis, tekrarında en az iki ay."
+    }
+   ],
+   "tuzak": [
+    "Mahalli idareler için Cumhurbaşkanı kararı aranır sanılır; kendi meclislerinin kararı yeter.",
+    "Cezada yalnız kullanan değil, izin veren de sorumludur.",
+    "(1) sayılı cetveldeki makam taşıtlarına yan yazı yazılmaz."
+   ]
+  }
+ ]
+}
