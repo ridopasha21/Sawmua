@@ -22,6 +22,7 @@ KONULAR = {
     'ÖTV': (['Özel Tüketim Vergisi'], 'data/rates.js, data/ucuncu-liste.js, modules/special.js'),
     'KDV': (['Katma Değer Vergisi'], 'data/rates.js'),
     'Gümrük mevzuatı': (['Gümrük Kanunu', 'Gümrük Yönetmeliği', 'Gümrük Genel Tebliği', 'Yolcu Beraberi'], 'data/mevzuat.js, scripts/import-mevzuat.py'),
+    'Hızlı kargo ve posta': (['Hızlı Kargo', 'Bazı Maddelerinin Uygulanması Hakkında Karar'], 'data/kargo/, modules/kargo.js, data/yolcu/, scripts/mevzuat-metin.py --ek'),
     'İhtisas gümrüğü': (['İhtisas Gümrük', 'Gümrük İdarelerinin Belirlenmesi'], 'data/gumruk/ihtisas.json, scripts/import-ihtisas.py'),
     'Ürün güvenliği ve denetimi': (['Ürün Güvenliği ve Denetimi', 'İthalat Denetimi Tebliği', 'Ticari Kalite Denetimi'], 'data/gumruk/urun-guvenligi.json, scripts/import-urun-guvenligi.py'),
     'Gözetim': (['Gözetim Uygulanmasına', 'Gözetim Uygulamasına', 'İthalatta Gözetim'], 'data/gumruk/gozetim.json, scripts/import-gozetim.py'),

@@ -17,6 +17,7 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | Bölüm | Son kontrol | Bulgu |
 | --- | --- | --- |
 | Yolcu Muayenesi (`data/yolcu/`) | – | |
+| Hızlı Kargo (`data/kargo/`) | – | |
 | Yabancı Plakalı Taşıtlar (`data/tasit/`) | – | |
 | Oyun soruları (`data/oyun-arena.js`, `data/oyun-mevzuat.js`, `data/mevzuat-soru/`) | – | |
 | Bavul Röntgeni açıklamaları (`data/xray/`) | – | |
