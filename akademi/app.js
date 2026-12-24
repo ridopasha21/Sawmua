@@ -163,7 +163,7 @@ function cikmisEkrani() {
   return sayfa('Çıkmış Sorular', D.cikmis.aciklama, el('p', D.cikmis.telif, 'ak-not'),
     resmi.length ? kutu('section', 'panel', el('h2', 'Çözümlü resmî sorular'), ...resmi.map(s => kutu('details', 'ak-ornek', el('summary', `${s.sinav.yil} · ${s.sinav.kadro} · ${s.sinav.no}. soru`), ...soruBasi(s), siklar(s, { sonuc: true }), cozum(s)))) : null,
     ...yillar.map(y => kutu('section', 'panel', el('h2', String(y)), arsiv(asil.filter(x => x.yil === y)))),
-    baska.length ? kutu('section', 'panel', el('h2', 'Başka sınavlardan açık resmî sorular'), el('p', 'Bunlar görevde yükselme sınavı değildir. Bakanlığın sitesinde giriş istemeden açılan, konusu yakın sınavlardır.'), arsiv(baska)) : null);
+    baska.length ? kutu('section', 'panel', el('h2', 'Başka sınavlardan açık resmî sorular'), el('p', 'Bunlar görevde yükselme sınavı değildir. Bakanlıkların sitelerinde giriş istemeden açılan, konusu yakın sınavlardır.'), arsiv(baska)) : null);
 }
 
 // ---- Deneme sınavı

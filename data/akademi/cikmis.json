@@ -110,11 +110,23 @@
    "sinav": "baska",
    "kurum": "Millî Eğitim Bakanlığı",
    "kadro": "Gümrük müşavir yardımcılığı",
-   "ad": "Gümrük müşavir yardımcılığı sınavı, B kitapçığı",
-   "kaynak": "https://www.ticaret.gov.tr/data/5c2217d513b8761984fbfb8d/GUMRUK%20MUSAVIR%20YARDIMCILIGI%20B.pdf",
+   "ad": "Gümrük müşavir yardımcılığı sınavı, A kitapçığı ve resmî cevap anahtarı",
+   "kaynak": "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2018_12/25134000_2._GRUP_GYMRYK_MYYAVYR_YARDIMCILIYI_A.pdf",
    "erisim": "acik",
    "kontrol": "2026-12-24",
-   "not": "23.12.2018, 100 soru, 150 dakika. Gümrük Kanunu ve Yönetmeliği çalışırken kendini denemek için yararlıdır. Mevzuat o günden sonra değişti; cevabı güncel maddeyle karşılaştır."
+   "not": "23.12.2018, 100 soru, beş şık. Cevap anahtarı belgenin son sayfasında. Gümrük Kanunu ve Yönetmeliği çalışırken kendini denemek için yararlıdır. Mevzuat o günden sonra değişti; cevabı güncel maddeyle karşılaştır."
+  },
+  {
+   "id": "2018-musavir",
+   "yil": 2018,
+   "sinav": "baska",
+   "kurum": "Millî Eğitim Bakanlığı",
+   "kadro": "Gümrük müşavirliği",
+   "ad": "Gümrük müşavirliği sınavı, A kitapçığı ve resmî cevap anahtarı",
+   "kaynak": "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2018_12/25134000_1._GRUP_GYMRYK_MYYAVYRLYYY_A.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "23.12.2018, 100 soru, beş şık. Cevap anahtarı belgenin son sayfasında. Müşavir yardımcılığı kitapçığından daha zordur. Mevzuat o günden sonra değişti; cevabı güncel maddeyle karşılaştır."
   }
  ]
 }
