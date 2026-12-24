@@ -243,3 +243,12 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Başka oyunlardan esinlenen, farklı oyunlar gelsin; maskotlar üç boyutlu animasyonla soru sorsun. (yapıldı: “Kapı Nöbeti” ve “Bavul Röntgeni”)
 - “GTİP Arena” kurulsun: dört seçenekli on soru, puana göre NİSA, STAJYER, UZMAN MUAYENE, BAŞMUAYENE ve RIDOPASHA unvanları, her unvana üç boyutlu sahne. Sorular güncel cetvel ve mevzuatla doğrulansın, yanlışlar sonunda dayanağıyla açıklansın, sonuç paylaşılabilsin. En unutulmaz an 10’da 10 olsun. (yapıldı; proje sahibi 23.12.2026’da yayımlanmasını onayladı)
 - GTİP Arena’da en alt unvan “Yeni Başlayan”, en üst unvan “Üstad” olsun. (yapıldı, 23.12.2026)
+
+### 24.12.2026: SAWMUA Akademi, Görevde Yükselme
+
+- Görevde yükselme sınavına sıfırdan hazırlayan bir eğitim bölümü kurulsun: dört düzeyde anlatım, görseller, hafıza teknikleri, beş şıklı ve her şıkkı açıklanan sorular, çıkmış sorular, deneme, yanlış defteri, kartlar, çalışma planı, analiz ve sözlü sınav hazırlığı. (ilk sürüm yapıldı: `akademi/`)
+- Gerçek çıkmış sorularla hazırlanan sorular hiçbir zaman karıştırılmasın; gerçek soru uydurulmasın; giriş isteyen sitelerin koruması aşılmasın. (kural)
+- Doğrulanamayan bilgiyle ve iki doğru cevabı olabilecek soruyla soru yazılmasın. (kural; `scripts/akademi-denetle.mjs`)
+- İlk sürüm bitince yayımlansın. (proje sahibi 24.12.2026’da onayladı)
+- Her konuda en az 1000 soru hedeflensin, ama sayıyı tutturmak için gereksiz soru eklenmesin. (sürüyor: ilk sürümde 96 soru)
+- Açık: sınavın diğer ortak ve özel konuları; 2018 ve 2020 sınavlarının resmî soru ve cevapları.

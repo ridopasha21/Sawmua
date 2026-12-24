@@ -1,5 +1,15 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: SAWMUA Akademi (görevde yükselme sınavı), ilk sürüm
+
+- Yeni bölüm: Akademi. 657 sayılı Kanun, Gümrük Kanunu, Gümrük Yönetmeliği ve 5607 sayılı Kanun için 16 konu; her konu dört düzeyde anlatım, şema, ezberlenecekler, sınav tuzakları ve çözümlü örneklerle.
+- 96 beş şıklı soru. Çözümde doğru cevabın nedeni, öteki dört şıkkın her birinin neden yanlış olduğu, madde alıntısı, sınav ipucu ve hafıza yöntemi var. Her sorunun üstünde kaynağı yazar; bu sorular sınavda sorulmuş gibi gösterilmez.
+- Süreli deneme: sayfa kapansa da sürer, süre bitince rapor çıkar. Yanlış defteri, 145 hafıza kartı (1, 3, 7, 14, 30 gün tekrar), “Akıllı Eksik Tamamlama Sistemi”, çalışma planı, başarı analizi, rozetler ve 12 sözlü sınav sorusu.
+- Kadro seçimi: 2025 ilanındaki 32 kadro grubunun ortak ve göreve özel konuları Bakanlığın listesinden. Yeni ilan çıkana kadar örnek müfredattır.
+- Çıkmış Sorular: 2018, 2020, 2022 ve 2025 sınavlarının resmî adresleri. Giriş isteyen kaynaktan soru kopyalanmaz; çözümlü çıkmış soru henüz yok.
+- İlerleme yalnız tarayıcıda durur, yedeği indirilebilir. Bir kez açılan dersler internetsiz de okunur.
+- Bir maddenin metni değişirse o maddeye bağlı soru ve kartlar yeniden doğrulanana kadar sorulmaz.
+
 ## 24.12.2026: Mevzuatta içindekiler listesi
 
 - Yirmiden çok maddesi olan belgelerde “İçindekiler” açılır: kısım ve bölümlerden maddeye gidilir. Metinde bölüm başlıkları ayrı kutuda durur; önceki maddenin sonuna karışmaz.

@@ -1,0 +1,1107 @@
+{
+ "id": "5607",
+ "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanunu",
+ "kisa": "5607",
+ "belge": "1.5.5607",
+ "aciklama": "Kaçakçılık suçları, nitelikli hâller, etkin pişmanlık, arama, elkoyma, müsadere ve görevliler.",
+ "konular": [
+  {
+   "id": "suc",
+   "ad": "Kaçakçılık suçları",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "3"
+   ],
+   "amac": "Üçüncü maddedeki suçları “ne yapıldı, hangi eşya ile, hangi cezayla” diye ayırt etmek. Fiilin adı değil, yapılış biçimi cezayı belirler.",
+   "temel": [
+    "Kaçakçılığın özü, eşyayı gümrüğün gözünden kaçırmaktır. Hiç göstermeden sokarsan birinci fıkra, gösterip yalanla vergisini ödemezsen ikinci fıkra uygulanır.",
+    "Kapı dışından sokmak cezayı artırır. Kaçak eşyayı kendisi sokmayan ama bilerek ve ticaret için alıp satan, taşıyan, saklayan da suçludur.",
+    "Akaryakıt, tütün ve alkolde ceza ağırlaşır; bu üçlüde sonuç üç yıldan az olamaz. Eşyanın değeri çok yüksekse ceza artar, düşükse iner."
+   ],
+   "sinav": [
+    "İşlemsiz sokma: 1-5 yıl hapis ve on bin güne kadar adli para cezası; kapı dışından ise üçte birden yarıya kadar artırım (m.3/1).",
+    "Aldatıcı işlemle vergiyi ödememe: 2-5 yıl (m.3/2).",
+    "Transit eşyasını gümrük bölgesinde bırakma ve geçici ithalat ile dahilde işleme eşyasını hileyle çıkmış gösterme: 1-3 yıl (m.3/3, 3/4).",
+    "İthali kanunla yasak eşya: 2-6 yıl ve yirmi bin güne kadar (m.3/7).",
+    "Hayali ihracat: 1-5 yıl; fark %10’u aşmıyorsa yalnız Gümrük Kanunu uygulanır (m.3/9).",
+    "Teşebbüs tamamlanmış gibi cezalandırılır (m.3/22). Değer fahişse yarıdan bir kata kadar artırım, hafifse yarıya, pek hafifse üçte bire kadar indirim (m.3/23)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Birinci ile ikinci fıkra farkı aldatmadır. Birincide eşya gümrük işlemine hiç sokulmaz. İkincide işlem yapılır gibi görünür ama aldatıcı davranışla vergi kısmen veya tamamen ödenmez."
+    },
+    {
+     "m": "3",
+     "p": "Beşinci fıkra iki şart ister: kişi ana suça iştirak etmemiş olmalı, eşyanın kaçak olduğunu bilerek ve ticari amaçla hareket etmelidir. Kişisel kullanım için bilmeden alan bu fıkraya girmez."
+    },
+    {
+     "m": "3",
+     "p": "Onuncu fıkranın listesi: akaryakıt, tütün, tütün mamulleri, makaron, yaprak sigara kâğıdı, etil alkol, metanol, alkollü içkiler. Ceza yarısından iki katına kadar artırılır ve sonuç üç yıldan az olamaz."
+    },
+    {
+     "m": "2",
+     "p": "Gümrüklenmiş değer ithal eşyasında CIF kıymet ile gümrük vergilerinin, ihraç eşyasında FOB kıymet ile gümrük vergilerinin toplamıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Fiil ve ceza",
+     "basliklar": [
+      "Fiil",
+      "Hapis",
+      "Adli para",
+      "Fıkra"
+     ],
+     "satirlar": [
+      [
+       "Gümrük işlemi yapmadan ülkeye sokma",
+       "1-5 yıl",
+       "10.000 güne kadar",
+       "3/1"
+      ],
+      [
+       "Aldatıcı işlemle vergiyi ödememe",
+       "2-5 yıl",
+       "10.000 güne kadar",
+       "3/2"
+      ],
+      [
+       "Transit eşyasını bölgede bırakma",
+       "1-3 yıl",
+       "5.000 güne kadar",
+       "3/3"
+      ],
+      [
+       "Geçici ithalat ve DİR eşyasını hileyle çıkmış gösterme",
+       "1-3 yıl",
+       "5.000 güne kadar",
+       "3/4"
+      ],
+      [
+       "Bilerek ve ticari amaçla alma, satma, taşıma, saklama",
+       "1-3 yıl",
+       "5.000 güne kadar",
+       "3/5"
+      ],
+      [
+       "Muaf eşyayı amaç dışı kullanma, devretme",
+       "6 ay-2 yıl",
+       "5.000 güne kadar",
+       "3/6"
+      ],
+      [
+       "İthali yasak eşyayı sokma",
+       "2-6 yıl",
+       "20.000 güne kadar",
+       "3/7"
+      ],
+      [
+       "İhracı yasak eşyayı çıkarma",
+       "1-3 yıl",
+       "5.000 güne kadar",
+       "3/8"
+      ],
+      [
+       "Hayali ihracat",
+       "1-5 yıl",
+       "10.000 güne kadar",
+       "3/9"
+      ]
+     ]
+    },
+    {
+     "ad": "3/1 ile 3/2",
+     "basliklar": [
+      "Ölçüt",
+      "3/1",
+      "3/2"
+     ],
+     "satirlar": [
+      [
+       "Gümrük işlemi",
+       "Yok",
+       "Var gibi, ama aldatıcı"
+      ],
+      [
+       "Alt sınır",
+       "1 yıl",
+       "2 yıl"
+      ],
+      [
+       "Kapı dışı artırımı",
+       "Var",
+       "Fıkrada düzenlenmemiştir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "gümrük kapıları dışından ülkeye sokulması halinde, verilecek ceza üçte birinden yarısına kadar artırılır",
+     "anlam": "Yer, cezayı artırır."
+    },
+    {
+     "m": "3",
+     "f": "2",
+     "alinti": "aldatıcı işlem ve davranışlarla",
+     "anlam": "Bu söz ikinci fıkranın anahtarıdır."
+    },
+    {
+     "m": "3",
+     "f": "5",
+     "alinti": "bu özelliğini bilerek ve ticarî amaçla",
+     "anlam": "İki şart birlikte aranır."
+    },
+    {
+     "m": "3",
+     "f": "10",
+     "alinti": "verilecek ceza üç yıldan az olamaz",
+     "anlam": "Akaryakıt, tütün, alkol."
+    },
+    {
+     "m": "3",
+     "f": "22",
+     "alinti": "teşebbüs aşamasında kalmış olsa bile, tamamlanmış gibi cezalandırılır",
+     "anlam": "Teşebbüste indirim yoktur."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5607-suc-k1",
+     "deste": "sure",
+     "on": "Eşyayı gümrük işlemi yapmadan ülkeye sokmanın hapis cezası?",
+     "arka": "1 yıldan 5 yıla kadar",
+     "m": "3"
+    },
+    {
+     "id": "5607-suc-k2",
+     "deste": "sure",
+     "on": "Aldatıcı işlemle vergi ödemeden ülkeye sokmanın hapis cezası?",
+     "arka": "2 yıldan 5 yıla kadar",
+     "m": "3"
+    },
+    {
+     "id": "5607-suc-k3",
+     "deste": "sure",
+     "on": "İthali kanunla yasak eşyayı ülkeye sokmanın hapis cezası?",
+     "arka": "2 yıldan 6 yıla kadar",
+     "m": "3"
+    },
+    {
+     "id": "5607-suc-k4",
+     "deste": "oran",
+     "on": "Eşya kapı dışından sokulursa ceza ne kadar artar?",
+     "arka": "Üçte birinden yarısına kadar",
+     "m": "3"
+    },
+    {
+     "id": "5607-suc-k5",
+     "deste": "sure",
+     "on": "Kaçak akaryakıt, tütün ve alkolde ceza en az kaç yıldır?",
+     "arka": "Üç yıl",
+     "m": "3"
+    },
+    {
+     "id": "5607-suc-k6",
+     "deste": "oran",
+     "on": "Hayali ihracatta yalnız Gümrük Kanunu’nun uygulandığı fark sınırı?",
+     "arka": "Yüzde onu aşmayan fark",
+     "m": "3"
+    },
+    {
+     "id": "5607-suc-k7",
+     "deste": "oran",
+     "on": "Eşyanın değeri fahişse ceza ne kadar artar?",
+     "arka": "Yarısından bir katına kadar",
+     "m": "3"
+    },
+    {
+     "id": "5607-suc-k8",
+     "deste": "oran",
+     "on": "Eşyanın değeri pek hafifse ceza ne kadar iner?",
+     "arka": "Üçte birine kadar",
+     "m": "3"
+    },
+    {
+     "id": "5607-suc-k9",
+     "deste": "kavram",
+     "on": "Kaçakçılıkta teşebbüs nasıl cezalandırılır?",
+     "arka": "Tamamlanmış gibi",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi fıkra? Fiili çöz",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Eşya nasıl bir hareketin konusu?",
+      "secenek": [
+       [
+        "Yurt dışından ülkeye sokuldu",
+        "b"
+       ],
+       [
+        "İçeride alındı, satıldı, taşındı",
+        "i"
+       ],
+       [
+        "Yurt dışına çıkarıldı ya da çıkmış gösterildi",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Eşyanın ithali kanun gereği yasak mı?",
+      "secenek": [
+       [
+        "Evet",
+        "f7"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "g": {
+      "soru": "Gümrük işlemi yapıldı mı?",
+      "secenek": [
+       [
+        "Hiç yapılmadı",
+        "f1"
+       ],
+       [
+        "Yapıldı ama aldatarak vergi ödenmedi",
+        "f2"
+       ]
+      ]
+     },
+     "i": {
+      "soru": "Kişi kaçak olduğunu bilerek ve ticari amaçla mı davrandı?",
+      "secenek": [
+       [
+        "Evet, ana suça katılmadan",
+        "f5"
+       ],
+       [
+        "Hayır",
+        "yok"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Ne yapıldı?",
+      "secenek": [
+       [
+        "İhracı kanunla yasak eşya çıkarıldı",
+        "f8"
+       ],
+       [
+        "Teşvik almak için olmayan ihracat gösterildi",
+        "f9"
+       ],
+       [
+        "Geçici gelen eşya hileyle çıkmış gösterildi",
+        "f4"
+       ],
+       [
+        "Transit eşyası içeride bırakıldı",
+        "f3"
+       ]
+      ]
+     },
+     "f1": {
+      "sonuc": "m.3/1: 1-5 yıl. Kapı dışından ise üçte birden yarıya artırım.",
+      "m": "3"
+     },
+     "f2": {
+      "sonuc": "m.3/2: 2-5 yıl.",
+      "m": "3"
+     },
+     "f3": {
+      "sonuc": "m.3/3: 1-3 yıl.",
+      "m": "3"
+     },
+     "f4": {
+      "sonuc": "m.3/4: 1-3 yıl.",
+      "m": "3"
+     },
+     "f5": {
+      "sonuc": "m.3/5: 1-3 yıl.",
+      "m": "3"
+     },
+     "f7": {
+      "sonuc": "m.3/7: 2-6 yıl ve yirmi bin güne kadar adli para.",
+      "m": "3"
+     },
+     "f8": {
+      "sonuc": "m.3/8: 1-3 yıl.",
+      "m": "3"
+     },
+     "f9": {
+      "sonuc": "m.3/9: 1-5 yıl. Fark %10’u aşmıyorsa yalnız Gümrük Kanunu.",
+      "m": "3"
+     },
+     "yok": {
+      "sonuc": "Beşinci fıkranın şartları birlikte gerçekleşmemiştir.",
+      "m": "3"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "hikâye",
+     "metin": "Dağdan sırtla geçiren birinci fıkra (kapı dışıysa daha ağır). Kapıdan gülümseyip sahte fatura veren ikinci fıkra. Çarşıda bilerek satan beşinci fıkra."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yalan bir yıl ekler: 3/1’in altı 1, 3/2’nin altı 2."
+    },
+    {
+     "tip": "akrostiş",
+     "metin": "Artırımlı liste A-T-A: Akaryakıt, Tütün, Alkol."
+    }
+   ],
+   "tuzak": [
+    "Teşebbüste genel hükümlere göre indirim beklenir ama bu Kanunda teşebbüs tamamlanmış gibi cezalandırılır.",
+    "%10 sınırı yalnız ihracattaki farklılık içindir (m.3/9).",
+    "Kanun gereği yasak ithalat suçtur. Genel düzenleyici işlemle yasaklanan eşyada Gümrük Kanunu m.235’teki idari para cezasına da bak.",
+    "Beşinci fıkrada “ticari amaç” şarttır."
+   ]
+  },
+  {
+   "id": "nitelikli",
+   "ad": "Nitelikli hâller ve etkin pişmanlık",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "13"
+   ],
+   "amac": "Cezayı artıran hâlleri oranlarıyla, cezayı azaltan ya da kaldıran pişmanlığı da zaman çizgisiyle öğrenmek.",
+   "temel": [
+    "Suçu kimlerle ve hangi sıfatla işlediğin cezayı değiştirir. Örgütle işlersen ceza iki kat artar, üç kişi birlikte işlerseniz yarı artar. Seni durdurmakla görevli kişiysen yine yarı artar.",
+    "Pişmanlıkta saat önemlidir. Kimse duymadan haber verir ve yakalanmayı sağlarsan ceza yoktur. Duyulduktan sonra yardım edersen ceza üçte iki iner.",
+    "Bir de ödeyerek pişmanlık vardır: gümrüklenmiş değerin iki katını Hazineye yatıran, soruşturmada yarı, davada üçte bir indirim alır."
+   ],
+   "sinav": [
+    "Örgüt faaliyeti: iki kat artırım. Üç veya daha fazla kişi: yarı oranında artırım (m.4/1, 4/2).",
+    "Görevli kişi ya da mesleğin kolaylığından yararlanma: yarı oranında artırım (m.4/4).",
+    "Belgede sahtecilik varsa bu suçtan ayrıca ceza verilir (m.4/5).",
+    "Kasten göz yuman görevli müşterek fail sayılır (m.4/6).",
+    "Güvenliği, çevreyi veya toplum sağlığını tehdit eden eşyada hapis 10 yıldan az olamaz (m.4/7).",
+    "Ödeme yoluyla pişmanlık: gümrüklenmiş değerin iki katı; soruşturmada yarı, kovuşturmada üçte bir indirim (m.5/2). İthali yasak eşyada, mükerrirlerde ve örgütlü suçta uygulanmaz."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Altıncı fıkra görevlinin hareketsizliğini cezalandırır: suçun işlenmesine kasten göz yuman, önleme, izleme ve araştırmayla görevli kişi, müşterek fail olarak sorumludur. Dördüncü fıkra ise suçu bizzat işleyen görevlinin cezasını yarı oranında artırır."
+    },
+    {
+     "m": "5",
+     "p": "Birinci fıkrada cezasızlık için iki şart var: haber resmî makamlar öğrenmeden verilmeli ve verilen bilgi yakalanmayı ya da eşyanın ele geçirilmesini sağlamalıdır."
+    },
+    {
+     "m": "5",
+     "p": "Ödenecek para CIF kıymetin değil gümrüklenmiş değerin iki katıdır. İhtarı soruşturmada Cumhuriyet savcısı yapar; yapılmamışsa kovuşturmada hâkim yapar."
+    },
+    {
+     "m": "13",
+     "p": "Etkin pişmanlık nedeniyle ceza verilmemesi veya davanın düşmesi, suç konusu eşyanın müsaderesine engel olmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Artıran hâller",
+     "basliklar": [
+      "Hâl",
+      "Etkisi",
+      "Fıkra"
+     ],
+     "satirlar": [
+      [
+       "Örgüt faaliyeti",
+       "2 kat artırım",
+       "4/1"
+      ],
+      [
+       "3 veya daha fazla kişi birlikte",
+       "Yarı oranında artırım",
+       "4/2"
+      ],
+      [
+       "Görevli kişi, meslek kolaylığı",
+       "Yarı oranında artırım",
+       "4/4"
+      ],
+      [
+       "Belgede sahtecilik",
+       "Ayrıca o suçtan ceza",
+       "4/5"
+      ],
+      [
+       "Güvenliği veya sağlığı tehdit eden eşya",
+       "10 yıldan az olamaz",
+       "4/7"
+      ]
+     ]
+    },
+    {
+     "ad": "Etkin pişmanlığın zamanı",
+     "basliklar": [
+      "Zaman",
+      "Ne yapılır?",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Haber alınmadan önce",
+       "Fiil, failler ve eşyanın yeri bildirilir, yakalama sağlanır",
+       "Ceza verilmez"
+      ],
+      [
+       "Haber alındıktan sonra",
+       "Fiilin bütünüyle ortaya çıkmasına yardım edilir",
+       "Üçte iki indirim"
+      ],
+      [
+       "Soruşturma bitene kadar",
+       "Gümrüklenmiş değerin iki katı ödenir",
+       "Yarı oranında indirim"
+      ],
+      [
+       "Hüküm verilinceye kadar",
+       "Gümrüklenmiş değerin iki katı ödenir",
+       "Üçte bir indirim"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "bir örgütün faaliyeti çerçevesinde işlenmesi halinde, verilecek ceza iki kat artırılır",
+     "anlam": "En ağır artırım."
+    },
+    {
+     "m": "4",
+     "f": "6",
+     "alinti": "kasten göz yuman kişi, işlenen suçun müşterek faili olarak sorumlu tutulur",
+     "anlam": "Görevli için önemli."
+    },
+    {
+     "m": "4",
+     "f": "7",
+     "alinti": "verilecek hapis cezası on yıldan az olamaz",
+     "anlam": "Alt sınır kuralı."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "resmî makamlar tarafından haber alınmadan önce",
+     "anlam": "Cezasızlığın ilk şartı."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "suç konusu eşyanın gümrüklenmiş değerinin iki katı kadar parayı Devlet Hazinesine",
+     "anlam": "CIF değil gümrüklenmiş değer."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5607-nitelikli-k1",
+     "deste": "oran",
+     "on": "Kaçakçılık örgüt faaliyeti çerçevesinde işlenirse ceza ne kadar artar?",
+     "arka": "İki kat",
+     "m": "4"
+    },
+    {
+     "id": "5607-nitelikli-k2",
+     "deste": "oran",
+     "on": "Üç veya daha fazla kişi birlikte işlerse ceza ne kadar artar?",
+     "arka": "Yarı oranında",
+     "m": "4"
+    },
+    {
+     "id": "5607-nitelikli-k3",
+     "deste": "kavram",
+     "on": "Kaçakçılığa kasten göz yuman görevli nasıl sorumlu olur?",
+     "arka": "Müşterek fail olarak",
+     "m": "4"
+    },
+    {
+     "id": "5607-nitelikli-k4",
+     "deste": "sure",
+     "on": "Toplum sağlığını tehdit eden eşyada hapis cezası en az kaç yıldır?",
+     "arka": "10 yıl",
+     "m": "4"
+    },
+    {
+     "id": "5607-nitelikli-k5",
+     "deste": "oran",
+     "on": "Haber alındıktan sonra yardım edene indirim?",
+     "arka": "Üçte iki",
+     "m": "5"
+    },
+    {
+     "id": "5607-nitelikli-k6",
+     "deste": "oran",
+     "on": "Etkin pişmanlıkta Hazineye ne kadar ödenir?",
+     "arka": "Gümrüklenmiş değerin iki katı",
+     "m": "5"
+    },
+    {
+     "id": "5607-nitelikli-k7",
+     "deste": "oran",
+     "on": "Soruşturma evresinde ödeyene indirim?",
+     "arka": "Yarı oranında",
+     "m": "5"
+    },
+    {
+     "id": "5607-nitelikli-k8",
+     "deste": "oran",
+     "on": "Kovuşturmada hükme kadar ödeyene indirim?",
+     "arka": "Üçte bir oranında",
+     "m": "5"
+    },
+    {
+     "id": "5607-nitelikli-k9",
+     "deste": "makam",
+     "on": "Soruşturmada etkin pişmanlığı kim ihtar eder?",
+     "arka": "Cumhuriyet savcısı",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Etkin pişmanlık saati: geciktikçe azalan indirim",
+    "olaylar": [
+     {
+      "sure": "Ceza yok",
+      "ad": "Resmî makamlar haber almadan önce",
+      "ayrinti": "Fiili, diğer failleri ve eşyanın yerini bildirir; bilgi yakalamayı veya ele geçirmeyi sağlar (m.5/1)."
+     },
+     {
+      "sure": "2/3 indirim",
+      "ad": "Haber alındıktan sonra yardım",
+      "ayrinti": "Fiilin bütünüyle ortaya çıkmasına hizmet ve yardım eder (m.5/1)."
+     },
+     {
+      "sure": "1/2 indirim",
+      "ad": "Soruşturma bitene kadar ödeme",
+      "ayrinti": "Gümrüklenmiş değerin iki katı Hazineye ödenir (m.5/2-a)."
+     },
+     {
+      "sure": "1/3 indirim",
+      "ad": "Hükme kadar ödeme",
+      "ayrinti": "Gümrüklenmiş değerin iki katı kovuşturma evresinde ödenir (m.5/2-b)."
+     },
+     {
+      "sure": "Uygulanmaz",
+      "ad": "Ödeme yolu kapalı olanlar",
+      "ayrinti": "İthali yasak eşya (m.3/7), mükerrirler ve örgütlü suç (m.5/2, 5/3)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İndirim merdiveni: tam, 2/3, 1/2, 1/3. Her gecikme bir basamak düşürür."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Görevli memur kapıdan geçen kamyonu görüp başını çevirir. Kanun onu seyirci değil, direksiyondaki kadar suçlu sayar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Örgüt = 2 kat, üç kişi = yarım kat."
+    }
+   ],
+   "tuzak": [
+    "Üç kişinin birlikte işlemesi ile örgüt aynı şey değildir; oranları farklıdır.",
+    "Ödeme yoluyla pişmanlıkta tutar CIF kıymet üzerinden değil gümrüklenmiş değer üzerinden hesaplanır.",
+    "Cezasızlık yalnız haber vermekle değil, bilginin sonuç sağlamasıyla olur.",
+    "Ceza verilmese de kaçak eşya müsadere edilebilir."
+   ]
+  },
+  {
+   "id": "elkoyma",
+   "ad": "Arama, elkoyma, müsadere ve tasfiye",
+   "dk": 25,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "13",
+    "15",
+    "16"
+   ],
+   "amac": "Kaçak eşya ve taşıt bulunduğunda atılacak adımları, sürelerini ve taşıtın hangi koşulda müsadere edileceğini bilmek.",
+   "temel": [
+    "Genel kural, aramanın Ceza Muhakemesi Kanunu’na göre yapılmasıdır. Gümrük salonları ve kapılarında ise gümrük görevlisi, kuşkulandığı kişiyi ve eşyasını gümrük kontrolü amacıyla arayabilir.",
+    "Elkoyma geçici bir tutmadır, müsadere ise mülkiyetin kalıcı olarak Devlete geçmesidir. Arada soruşturma ve mahkeme vardır.",
+    "Taşıt her kaçak olayında müsadere edilmez. Gizli bölme, yükün çoğunun kaçak olması ya da eşyanın yasak veya zararlı olması gerekir ve taşıtın bilerek kullanılmış olması aranır."
+   ],
+   "sinav": [
+    "Gümrük salonu ve kapılarında kaçak eşya kuşkusuyla arama gümrük görevlilerince yapılabilir; bulunan eşyaya derhal elkonulur (m.9/2).",
+    "Alıkonulan taşıt, değeri kadar teminat 30 gün içinde verilirse iade edilir (m.10/2).",
+    "Alıkonulmayan taşıt tebligattan itibaren 90 gün içinde alınmazsa tasfiye edilir (m.10/3).",
+    "Taşıtın müsaderesi için üç koşuldan biri yeter: gizli tertibat, ağırlıklı bölüm, yasak veya zararlı eşya (m.13).",
+    "Kaim değer eşyanın gümrüklenmiş değeridir (m.15).",
+    "Tasfiye kararı elkoymadan itibaren 6 ay, zarar veya değer kaybı tehlikesinde 1 ay içinde verilir (m.16)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "İkinci fıkranın sınırı yer bakımındandır: gümrük salonları ve gümrük kapıları. Üçüncü fıkra, belirlenen kapı ve yollar dışında rastlanan kişi ve araçların durdurulup aranmasını düzenler."
+    },
+    {
+     "m": "10",
+     "p": "Teminatın ölçüsü taşıtın değeridir. Kara taşıtında kasko değeri, deniz taşıtında sigortaya esas değer, sigortasız taşıtlar ile hava ve demiryolu taşıtlarında piyasa değeri esas alınır."
+    },
+    {
+     "m": "13",
+     "p": "Üç koşuldan yalnız biri yeterlidir, ama başta “bilerek” kullanma şartı vardır. (a) gizli tertibat, (b) yükün tamamı veya ağırlıklı bölümü ya da naklin bu aracı gerektirmesi, (c) yasak veya toplum ya da çevre sağlığına zararlı eşya."
+    },
+    {
+     "m": "16",
+     "p": "Karar soruşturmada hâkim, kovuşturmada mahkemece verilir. Süre içinde karar verilmezse eşya derhal tasfiye edilir. Kaçak akaryakıt bu fıkranın dışındadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Elkoyma, müsadere, tasfiye",
+     "basliklar": [
+      "Ölçüt",
+      "Elkoyma",
+      "Müsadere",
+      "Tasfiye"
+     ],
+     "satirlar": [
+      [
+       "Nedir?",
+       "Eşyanın geçici olarak alınması",
+       "Mülkiyetin Devlete geçmesi",
+       "Eşyanın satış, imha gibi yolla elden çıkarılması"
+      ],
+      [
+       "Dayanak",
+       "m.9, m.10",
+       "m.13 ve Türk Ceza Kanunu",
+       "m.16 ve Gümrük Kanunu"
+      ],
+      [
+       "Süre",
+       "Derhal",
+       "Kararla",
+       "6 ay veya 1 ay içinde karar"
+      ]
+     ]
+    },
+    {
+     "ad": "Taşıtta süreler",
+     "basliklar": [
+      "Durum",
+      "Süre",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Alıkonulan taşıt için teminat",
+       "30 gün",
+       "İade, yoksa derhal tasfiye"
+      ],
+      [
+       "Alıkonulmayan taşıtın teslim alınması",
+       "Tebligattan itibaren 90 gün",
+       "Alınmazsa tasfiye"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "gümrük kontrolü amacıyla gümrük görevlilerince aranabilir",
+     "anlam": "Yer: gümrük salonları ve kapıları."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "taşıtın değeri kadar teminatı alıkoyma tarihinden itibaren otuz gün içinde",
+     "anlam": "Teminatın miktarı ve süresi."
+    },
+    {
+     "m": "10",
+     "f": "3",
+     "alinti": "gümrük idaresince yapılacak tebligattan itibaren doksan gün içinde",
+     "anlam": "Alıkonulmayan taşıt."
+    },
+    {
+     "m": "13",
+     "f": "1-a",
+     "alinti": "özel olarak hazırlanmış gizli tertibat içerisinde saklanmış veya taşınmış olması",
+     "anlam": "Zula."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "el koyma tarihinden itibaren altı ay",
+     "anlam": "Tehlike varsa bir ay."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5607-elkoyma-k1",
+     "deste": "sure",
+     "on": "Alıkonulan taşıt için teminat kaç gün içinde verilir?",
+     "arka": "30 gün",
+     "m": "10"
+    },
+    {
+     "id": "5607-elkoyma-k2",
+     "deste": "sure",
+     "on": "Alıkonulmayan taşıt kaç günde teslim alınmalıdır?",
+     "arka": "Tebligattan itibaren 90 gün",
+     "m": "10"
+    },
+    {
+     "id": "5607-elkoyma-k3",
+     "deste": "sure",
+     "on": "Elkonulan eşya için tasfiye kararı kural olarak ne kadar sürede verilir?",
+     "arka": "6 ay",
+     "m": "16"
+    },
+    {
+     "id": "5607-elkoyma-k4",
+     "deste": "sure",
+     "on": "Bozulma veya değer kaybı tehlikesinde tasfiye kararı süresi?",
+     "arka": "1 ay",
+     "m": "16"
+    },
+    {
+     "id": "5607-elkoyma-k5",
+     "deste": "makam",
+     "on": "Soruşturmada tasfiye kararını kim verir?",
+     "arka": "Hâkim",
+     "m": "16"
+    },
+    {
+     "id": "5607-elkoyma-k6",
+     "deste": "makam",
+     "on": "Kovuşturmada tasfiye kararını kim verir?",
+     "arka": "Mahkeme",
+     "m": "16"
+    },
+    {
+     "id": "5607-elkoyma-k7",
+     "deste": "kavram",
+     "on": "Kaim değer nedir?",
+     "arka": "Eşyanın gümrüklenmiş değeri",
+     "m": "15"
+    },
+    {
+     "id": "5607-elkoyma-k8",
+     "deste": "sayi",
+     "on": "Taşıtın müsaderesi için sayılan kaç koşul vardır ve kaçı yeterlidir?",
+     "arka": "Üç koşul; biri yeterli",
+     "m": "13"
+    },
+    {
+     "id": "5607-elkoyma-k9",
+     "deste": "kavram",
+     "on": "Kara taşıtında teminata esas değer nedir?",
+     "arka": "Kasko değeri",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kaçak eşya bulundu: adım adım",
+    "adimlar": [
+     {
+      "ad": "Arama",
+      "sure": "",
+      "ayrinti": "Genel kural CMK’dır. Gümrük salonu ve kapısında gümrük görevlisi arayabilir (m.9)."
+     },
+     {
+      "ad": "Elkoyma",
+      "sure": "derhal",
+      "ayrinti": "Tespit edilen kaçak eşyaya derhal elkonulur (m.9)."
+     },
+     {
+      "ad": "Tutanakla teslim",
+      "sure": "",
+      "ayrinti": "Eşya; miktarı, cinsi, markası, seri numarası gibi özelliklerini gösteren tutanakla gümrük idaresine verilir (m.11)."
+     },
+     {
+      "ad": "Taşıtın durumu",
+      "sure": "30 / 90 gün",
+      "ayrinti": "Alıkonulan taşıt 30 gün içinde teminatla iade edilir. Alıkonulmayan taşıt 90 gün içinde teslim alınır (m.10)."
+     },
+     {
+      "ad": "Tasfiye kararı",
+      "sure": "6 ay / 1 ay",
+      "ayrinti": "Soruşturmada hâkim, kovuşturmada mahkeme karar verir (m.16)."
+     },
+     {
+      "ad": "Müsadere kararı",
+      "sure": "hükümle",
+      "ayrinti": "Eşya ve koşulları varsa taşıt müsadere edilir (m.13)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "Taşıtın müsaderesi Y-A-Z: Yasak veya zararlı eşya, Ağırlıklı bölüm, Zula (gizli tertibat)."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Teminat 30 gün, teslim alma 90 gün: üç katı."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Balık çürümeden karar verilir: bir ay. Demir bekler: altı ay."
+    }
+   ],
+   "tuzak": [
+    "Taşıtın müsaderesi için üç koşulun birlikte bulunması gerekmez, biri yeterlidir.",
+    "Teminat eşyanın değil taşıtın değeri kadardır.",
+    "Kaim değer CIF kıymet değil gümrüklenmiş değerdir.",
+    "Muhafaza süresinde karar çıkmazsa eşya beklemez, derhal tasfiye edilir."
+   ]
+  },
+  {
+   "id": "gorev",
+   "ad": "Görevliler, tutanak, silah ve ikramiye",
+   "dk": 20,
+   "maddeler": [
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24"
+   ],
+   "amac": "Kaçakçılıkla kimin mücadele ettiğini, tutanağın neleri içermesi gerektiğini, silah kullanmanın basamaklarını ve ikramiyenin dağılımını bilmek.",
+   "temel": [
+    "Kaçakçılıkla mücadele tek kurumun işi değildir: mülki amirler, gümrük, polis, jandarma ve sahil güvenlik birlikte yükümlüdür. Operasyon gerekiyorsa herkes işe başlar ve en büyük mülki amire de haber verir.",
+    "Tutanak olayın hafızasıdır. Nerede, ne zaman, kim, ne, nasıl sorularının cevabı yazılır, ilgililere okunur ve imzalatılır.",
+    "Silah son çaredir: önce “dur” denir, sonra havaya ateşle uyarı yinelenir. Doğrudan hedefe ateş, ancak silahla karşılık ya da meşru müdafaa hâlindedir."
+   ],
+   "sinav": [
+    "Görevliler: mülki amirler, gümrük personeli, Emniyet, Jandarma ve Sahil Güvenlik personeli (m.19).",
+    "Operasyon gerektiren olayda mahallin en büyük mülki amirine de bilgi verilir (m.19/2).",
+    "Davalar belirlenen asliye ceza mahkemelerinde görülür; resmî belgede sahtecilik bağlantılıysa ağır ceza (m.17).",
+    "Gümrük idaresi başvurusu üzerine davaya katılan olarak kabul edilir (m.18).",
+    "İkramiyenin %50’si muhbire, %50’si elkoyanlara; ihbar yoksa tamamı elkoyanlara (m.23/2).",
+    "Muhbirin kimliği izni olmadıkça veya ihbar kendisi hakkında suç oluşturmadıkça açıklanamaz (m.19/4)."
+   ],
+   "analiz": [
+    {
+     "m": "17",
+     "p": "Görevli mahkeme kural olarak asliye cezadır. Ağır ceza mahkemesi, kaçakçılıkla bağlantılı olarak resmî belgede sahtecilik suçu işlendiğinde görevlidir; özel belgede sahtecilik bu cümlede geçmez."
+    },
+    {
+     "m": "20",
+     "p": "Tutanakta üç grup bilgi bulunur: zaman, yer ve düzenleyenler ile karar veya emir bilgisi; olay, kanıtlar ve eşyanın ayrıntısı; ilgilinin kimliği ve varsa ifadesi. İmzadan kaçınma olursa nedeni yazılır."
+    },
+    {
+     "m": "22",
+     "p": "Basamaklar karada: “dur” uyarısı, havaya ateşle uyarının yinelenmesi, meşru müdafaada saldırıyı etkisiz kılacak oranda hedefe ateş. Denizde: işaretle ihtar, uyarı ateşi, durmaya zorlayacak ateş."
+    },
+    {
+     "m": "23",
+     "p": "Kaçakçılığı önleme, izleme ve soruşturmayla yükümlü olanlara muhbir ikramiyesi ödenmez. Elkoyma ikramiyesine yakalamaya bizzat ve fiilen katılanlar ile sayılan katkıları sağlayanlar hak kazanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İkramiyenin dağılımı",
+     "basliklar": [
+      "Durum",
+      "Muhbir",
+      "Elkoyanlar"
+     ],
+     "satirlar": [
+      [
+       "İhbarlı yakalama",
+       "%50",
+       "%50"
+      ],
+      [
+       "İhbarsız yakalama",
+       "—",
+       "Tamamı"
+      ]
+     ]
+    },
+    {
+     "ad": "Görevli mahkeme",
+     "basliklar": [
+      "Suç",
+      "Mahkeme"
+     ],
+     "satirlar": [
+      [
+       "5607 kapsamındaki suçlar",
+       "Belirlenen asliye ceza mahkemesi"
+      ],
+      [
+       "Bağlantılı resmî belgede sahtecilik varsa",
+       "Ağır ceza mahkemesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "17",
+     "f": "2",
+     "alinti": "görevli mahkeme ağır ceza mahkemesidir",
+     "anlam": "Yalnız bağlantılı resmî belgede sahtecilikte."
+    },
+    {
+     "m": "19",
+     "f": "2",
+     "alinti": "mahallin en büyük mülkî amirine de bilgi verirler",
+     "anlam": "Bilgi vermek için beklenmez, göreve başlanır."
+    },
+    {
+     "m": "20",
+     "f": "2",
+     "alinti": "İmzadan kaçınma halinde nedenleri tutanağa geçirilir",
+     "anlam": "Tutanak geçersiz olmaz."
+    },
+    {
+     "m": "22",
+     "f": "1",
+     "alinti": "havaya ateş edilmek suretiyle uyarı yinelenir",
+     "anlam": "Önce sözlü “dur” uyarısı."
+    },
+    {
+     "m": "23",
+     "f": "2",
+     "alinti": "İhbarsız yakalama olaylarında ikramiyenin tamamı elkoyma ikramiyesine hak kazananlara ödenir",
+     "anlam": "Muhbir yoksa bölünmez."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5607-gorev-k1",
+     "deste": "makam",
+     "on": "Kaçakçılık davaları hangi mahkemede görülür?",
+     "arka": "Belirlenen asliye ceza mahkemelerinde",
+     "m": "17"
+    },
+    {
+     "id": "5607-gorev-k2",
+     "deste": "makam",
+     "on": "Resmî belgede sahtecilik bağlantılıysa hangi mahkeme görevlidir?",
+     "arka": "Ağır ceza mahkemesi",
+     "m": "17"
+    },
+    {
+     "id": "5607-gorev-k3",
+     "deste": "makam",
+     "on": "Operasyon gerektiren olayda kime de bilgi verilir?",
+     "arka": "Mahallin en büyük mülki amirine",
+     "m": "19"
+    },
+    {
+     "id": "5607-gorev-k4",
+     "deste": "oran",
+     "on": "İhbarlı yakalamada muhbirin payı?",
+     "arka": "Yüzde elli",
+     "m": "23"
+    },
+    {
+     "id": "5607-gorev-k5",
+     "deste": "oran",
+     "on": "İhbarsız yakalamada elkoyanların payı?",
+     "arka": "Tamamı",
+     "m": "23"
+    },
+    {
+     "id": "5607-gorev-k6",
+     "deste": "kavram",
+     "on": "“Dur” uyarısına uyulmazsa ilk ne yapılır?",
+     "arka": "Havaya ateş edilerek uyarı yinelenir",
+     "m": "22"
+    },
+    {
+     "id": "5607-gorev-k7",
+     "deste": "kavram",
+     "on": "Tutanağı imzalamaktan kaçınılırsa ne yapılır?",
+     "arka": "Nedenleri tutanağa geçirilir",
+     "m": "20"
+    },
+    {
+     "id": "5607-gorev-k8",
+     "deste": "kavram",
+     "on": "Muhbirin kimliği ne zaman açıklanabilir?",
+     "arka": "İzni varsa veya ihbarın niteliği hakkında suç oluşturuyorsa",
+     "m": "19"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kapı dışında geçişte silah kullanma basamakları",
+    "adimlar": [
+     {
+      "ad": "“Dur” uyarısı",
+      "sure": "1",
+      "ayrinti": "Belirlenen kapı ve yollar dışından gümrük bölgesine giren, çıkan veya geçene “dur” denir (m.22/1)."
+     },
+     {
+      "ad": "Uyarının yinelenmesi",
+      "sure": "2",
+      "ayrinti": "Uymazsa havaya ateş edilerek uyarı yinelenir (m.22/1)."
+     },
+     {
+      "ad": "Doğrudan hedefe ateş",
+      "sure": "yalnız zorunluysa",
+      "ayrinti": "Silahla karşılığa yeltenilir veya meşru müdafaa durumuna düşülürse, saldırıyı etkisiz kılacak oranda (m.22/1)."
+     },
+     {
+      "ad": "Hukuki destek",
+      "sure": "sonra",
+      "ayrinti": "Silah kullanan memur hakkında soruşturma açılırsa kurum avukat sağlar ve ücretini karşılar (m.22/1)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "Görevliler M-G-E-J-S: Mülki amir, Gümrük, Emniyet, Jandarma, Sahil güvenlik."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Ses, hava, hedef: silahta üç basamak."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İkramiye pastası: haber veren yarısı, yakalayan yarısı."
+    }
+   ],
+   "tuzak": [
+    "Mülki amire bilgi vermek için göreve başlamak ertelenmez; ikisi aynı anda yapılır.",
+    "Ağır ceza kural değil istisnadır.",
+    "Kaçakçılığı önlemekle görevli memur muhbir ikramiyesi alamaz.",
+    "Hedefe ateş “dur” uyarısına uymayan herkes için serbest değildir."
+   ]
+  }
+ ]
+}
