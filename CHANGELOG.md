@@ -5,6 +5,11 @@
 - Hata gören kişi, sayfanın altındaki bölümden r.kardas@ticaret.gov.tr adresine e-posta yazabilir; konu satırına sayfanın adı kendiliğinden gelir. “Adresi kopyala” düğmesi, e-posta uygulaması açılmayan bilgisayarlar içindir.
 - Site kendisi bir şey göndermez. Bölüm yazdırılan belgelerde çıkmaz.
 
+## 24.12.2026: Sitenin yazısı Times New Roman
+
+- Bütün sayfaların yazı tipi proje sahibinin isteğiyle Times New Roman oldu. Bu yazı bulunmayan cihazlarda (ör. Android) ölçüsü aynı olan, serbest lisanslı Tinos yüklenir.
+- Oyunlardaki yazılı resimler (arena sonuç kartı, üç boyutlu rozet, Bavul Röntgeni etiketleri) de aynı yazıyı kullanır. GTİP gibi hizalı görünmesi gereken kodlar eşit aralıklı kaldı.
+
 ## 24.12.2026: Akademi’ye tüketici, ticaret ve tasfiye dersleri; düzenli bilgi kontrolü
 
 - On üç yeni ders: Sözleşmeli Personel Esasları, 5957 (hal), 5300 (lisanslı depoculuk), Mesafeli Sözleşmeler, İş Yeri Dışında Kurulan Sözleşmeler, Fiyat Etiketi, Garanti Belgesi, Satış Sonrası Hizmetler, Tüketici Hakem Heyetleri, Tasfiye Genel Tebliğleri (kaçak eşya; elektronik ihale), Sınır Ticareti Tebliği (2016/11), İhracat Sayılan Satış ve Teslimler Tebliği (2005/2).

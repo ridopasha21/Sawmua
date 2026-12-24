@@ -1139,3 +1139,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibi, çok kaynak derlendiği için hata olabileceğini ve düzenli kontrol istediğini belirtti. Her çarşamba ve pazar 20.17’de zamanlanmış görev çalışır: 10 Akademi dersi ile sitenin öbür bölümlerinden biri güncel resmî metinle baştan sona karşılaştırılır.
 - Çizelge `docs/bilgi-kontrolu.md`. Yalnız okunan ders “kontrol edildi” yazılır; yeni ders eklenince çizelgeye satırı da eklenir.
 - Vergi hesabı dosyalarında bulunan hata bu görevde değiştirilmez, kayıt açılıp proje sahibine sorulur.
+
+### 24.12.2026 · Claude · Yazı tipi Times New Roman
+
+- `panel.css` içindeki `body` yazısı `"Times New Roman",Times,Tinos,serif`; Tinos dosyaları `yazi/` altında (SIL OFL). Harfler küçük göründüğü için `font-size-adjust:.5` verildi. Yeni sayfada ayrı yazı tipi yazılmaz; tuvale (canvas) yazı çizen kod aynı listeyi kullanır.
+- KEMT ekranı da `panel.css` üzerinden bu yazıyı alır; hesap, form ve çıktı düzenine dokunulmadı.
