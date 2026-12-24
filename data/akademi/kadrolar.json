@@ -1624,7 +1624,8 @@
        "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı"
       },
       {
-       "ad": "Serbest Bölgeler Uygulama Yönetmeliği (10.03.1993 tarih ve 21520 sayılı Resmi Gazete)"
+       "ad": "Serbest Bölgeler Uygulama Yönetmeliği (10.03.1993 tarih ve 21520 sayılı Resmi Gazete)",
+       "ders": "serbestuyg"
       },
       {
        "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi"
@@ -1680,7 +1681,8 @@
        "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)"
       },
       {
-       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun"
+       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun",
+       "ders": "5910"
       },
       {
        "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik"
@@ -1832,7 +1834,8 @@
        "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı"
       },
       {
-       "ad": "Serbest Bölgeler Uygulama Yönetmeliği (10.03.1993 tarih ve 21520 sayılı Resmi Gazete)"
+       "ad": "Serbest Bölgeler Uygulama Yönetmeliği (10.03.1993 tarih ve 21520 sayılı Resmi Gazete)",
+       "ders": "serbestuyg"
       },
       {
        "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi"
@@ -1888,7 +1891,8 @@
        "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)"
       },
       {
-       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun"
+       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun",
+       "ders": "5910"
       },
       {
        "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik"
@@ -2071,7 +2075,8 @@
        "ad": "5434 sayılı Kanun (Geçici Madde.205)"
       },
       {
-       "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik"
+       "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik",
+       "ders": "daimigorev"
       },
       {
        "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik",
@@ -2201,7 +2206,8 @@
        "ad": "5434 sayılı Kanun (Geçici Madde.205)"
       },
       {
-       "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik"
+       "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik",
+       "ders": "daimigorev"
       },
       {
        "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik",
@@ -2327,7 +2333,8 @@
        "ad": "5434 sayılı Kanun (Geçici Madde.205)"
       },
       {
-       "ad": "Yurtdışı Daimi Görevlere Atanacak Personel Hakkında Yönetmelik"
+       "ad": "Yurtdışı Daimi Görevlere Atanacak Personel Hakkında Yönetmelik",
+       "ders": "daimigorev"
       },
       {
        "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik",
@@ -2663,7 +2670,8 @@
        "ders": "yazisma"
       },
       {
-       "ad": "Resmi Mühür Yönetmeliği"
+       "ad": "Resmi Mühür Yönetmeliği",
+       "ders": "resmimuhur"
       },
       {
        "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
@@ -3066,7 +3074,8 @@
        "ders": "harcama"
       },
       {
-       "ad": "Kamu İç Kontrol Yönetmeliği"
+       "ad": "Kamu İç Kontrol Yönetmeliği",
+       "ders": "ickontrolyon"
       },
       {
        "ad": "Kamu Ön Mali Kontrol Yönetmeliği"
@@ -3247,7 +3256,8 @@
        "ders": "gy"
       },
       {
-       "ad": "Gümrük Laboratuvarlarının Faaliyetleri Hakkında Yönetmelik"
+       "ad": "Gümrük Laboratuvarlarının Faaliyetleri Hakkında Yönetmelik",
+       "ders": "gumruklab"
       },
       {
        "ad": "3501 Sayılı Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme Hakkında Kanun"

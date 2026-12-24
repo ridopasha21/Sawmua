@@ -1,0 +1,614 @@
+{
+ "id": "serbestuyg",
+ "ad": "Serbest Bölgeler Uygulama Yönetmeliği",
+ "kisa": "Serbest Bölgeler Uygulama",
+ "belge": "7.5.34473",
+ "aciklama": "Faaliyet ruhsatı, bölgeye giriş, çalışma, mal hareketleri, yasak mallar, yaptırımlar ve tasfiye.",
+ "konular": [
+  {
+   "id": "duzen",
+   "ad": "Bölgede faaliyet, giriş ve çalışma düzeni",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "amac": "Serbest bölgede kimin nasıl çalıştığını, giriş belgelerini ve kurala uyulmazsa ne olduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Ruhsat",
+     "m": [
+      "4",
+      "10",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Bölgede iş yapmak isteyen, başvuru formunu Bölge Müdürlüğüne verir ve ücreti özel hesaba yatırır. Bölge Müdürlüğü görüşüyle Genel Müdürlüğe gönderir.",
+      "Ruhsat alan ve bölgede işyeri olan kişiye kullanıcı denir. Kullanıcı faaliyete başlamadan kayıt defterine yazılır."
+     ]
+    },
+    {
+     "b": "Kapıdan giriş",
+     "m": [
+      "13",
+      "16",
+      "20"
+     ],
+     "p": [
+      "Sürekli çalışanların giriş izin belgesi, görevlilerin görev kartı, kısa süreli gelenlerin özel izin belgesi vardır. Belgesini göstermeyen bölgeye alınmaz.",
+      "Gümrük muhafaza ya da güvenlik görevlisi kapıda aracı ve kişiyi gerektiğinde arayabilir."
+     ],
+     "ornek": "Bir günlük toplantıya gelen satıcı özel izin belgesiyle, aracı ziyaretçi araç giriş kartıyla girer."
+    },
+    {
+     "b": "Çalışma ve ikamet",
+     "m": [
+      "17",
+      "18",
+      "19"
+     ],
+     "p": [
+      "İşçi için Türk çalışma mevzuatı uygulanır. Yabancı personel için çalışma belgesi alınır.",
+      "İkamet yasaktır. Güvenlik görevlisi ya da işi gereği gece çalışması zorunlu olan kişiye Bölge Müdürlüğü sınırlı izin verir."
+     ],
+     "dikkat": "Bu izin kişinin yakınlarını kapsamaz."
+    },
+    {
+     "b": "Yaptırımlar",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Belge vermeme ya da talimata uymama gibi aykırılıklarda kullanıcının mal çıkış ve satış formları bir ay işleme konmaz. Eksik daha önce giderilirse işlem yeniden başlar.",
+      "Kaçak giriş çıkışta ya da küçük stok farkında süre üç aydır. Büyük fark ve vergi kaçırma, ruhsatın uyarısız iptaline yol açar."
+     ],
+     "ornek": "Kayıtta 1.000 koli olan maldan 960 koli bulundu ve fark açıklanamadı. Fark yüzde 4 olduğu için formlar üç ay durdurulur. 940 koli bulunsaydı fark yüzde 6 olur, ruhsat iptal edilirdi."
+    }
+   ],
+   "temel": [
+    "Serbest bölgede iş yapmak için faaliyet ruhsatı gerekir.",
+    "Giriş çıkışlar belge ya da kartla olur.",
+    "Kurala uyulmazsa işlemler durdurulur, ağır durumda ruhsat iptal edilir."
+   ],
+   "sinav": [
+    "Bölgenin sınırları Cumhurbaşkanı Kararında belirlenir (m.6).",
+    "Ruhsat başvurusu Bölge Müdürlüğüne yapılır, değerlendirmeyi Genel Müdürlük yapar (m.11).",
+    "Kısa süreli girişte Özel İzin Belgesi kullanılır (m.13).",
+    "Bölgede ikamet yasaktır; görev gereği sınırlı izin verilir (m.19).",
+    "Bölgede günde yirmi dört saat, haftada yedi gün çalışılabilir (m.20).",
+    "Kapıda araç ve kişiler gerektiğinde aranabilir (m.20).",
+    "Stokta yüzde beşi geçmeyen açıklanamayan fark, işlem formlarını üç ay durdurur (m.14).",
+    "Yüzde beşi aşan açıklanamayan fark, uyarısız ruhsat iptali nedenidir (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "11",
+     "p": "Müracaat ücreti yatırılmadan başvuru yapılmış sayılmaz. Ruhsat uygun görülmezse ücret geri verilir."
+    },
+    {
+     "m": "14",
+     "p": "Üç basamak vardır: bir ay durdurma, üç ay durdurma, ruhsatın iptali. Üç aylık yaptırımın yinelenmesi de iptal nedenidir."
+    },
+    {
+     "m": "20",
+     "p": "Kullanıcının işyerinde arama için Bölge Müdürlüğünün talebi ya da Gümrük Müdürlüğünün gerekli görmesi üzerine kurulan komisyon gerekir."
+    },
+    {
+     "m": "16",
+     "p": "Faaliyetin başlaması için sınırdaki önlemlerin alındığını Gümrük Muhafaza Müdürlüğü saptar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Giriş belgeleri",
+     "basliklar": [
+      "Belge",
+      "Kime verilir?"
+     ],
+     "satirlar": [
+      [
+       "Giriş İzin Belgesi",
+       "Kullanıcı, temsilcisi ve işçileri"
+      ],
+      [
+       "Görev Kartı",
+       "Kamu ve işletici görevlileri"
+      ],
+      [
+       "Özel İzin Belgesi",
+       "Kısa süreli ziyaretçi"
+      ],
+      [
+       "Araç Giriş Kartı",
+       "Belgesi olanın aracı"
+      ],
+      [
+       "Ziyaretçi Araç Giriş Kartı",
+       "Günlük gelen araç"
+      ]
+     ]
+    },
+    {
+     "ad": "Yaptırım basamakları",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Belge vermeme, talimata uymama gibi aykırılıklar",
+       "İşlem formları 1 ay durur"
+      ],
+      [
+       "Kaçak mal girişi ya da stokta %5’i geçmeyen fark",
+       "İşlem formları 3 ay durur"
+      ],
+      [
+       "3 yıl hiç faaliyette bulunmama",
+       "Ruhsat iptal edilebilir"
+      ],
+      [
+       "Stokta %5’i aşan fark ya da vergi kaçırma",
+       "Ruhsat uyarısız iptal edilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "19",
+     "f": "",
+     "alinti": "Bölgede ikamet yasaktır",
+     "anlam": "İkamet."
+    },
+    {
+     "m": "20",
+     "f": "",
+     "alinti": "günde yirmidört saat ve haftada yedi gün çalışma yapılabilir",
+     "anlam": "Çalışma."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "% 5’i geçmeyen sebebi açıklanamayan eksiklik veya fazlalığın tespiti halinde",
+     "anlam": "Üç ay durdurma."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "hiçbir uyarıya gerek kalmaksızın Genel Müdürlükçe iptal edilir",
+     "anlam": "İptal."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "serbestuyg-duzen-k1",
+     "deste": "kavram",
+     "on": "Kullanıcı kimdir?",
+     "arka": "Faaliyet ruhsatı olan ve bölgede işyeri bulunan kişi",
+     "m": "4"
+    },
+    {
+     "id": "serbestuyg-duzen-k2",
+     "deste": "makam",
+     "on": "Ruhsatı kim iptal eder?",
+     "arka": "Serbest Bölgeler Genel Müdürlüğü",
+     "m": "14"
+    },
+    {
+     "id": "serbestuyg-duzen-k3",
+     "deste": "oran",
+     "on": "Uyarısız iptal için stok farkı?",
+     "arka": "Yüzde beşten fazla, açıklanamayan",
+     "m": "14"
+    },
+    {
+     "id": "serbestuyg-duzen-k4",
+     "deste": "sure",
+     "on": "Kaç yıl faaliyetsizlik iptal nedenidir?",
+     "arka": "Üç",
+     "m": "14"
+    },
+    {
+     "id": "serbestuyg-duzen-k5",
+     "deste": "kavram",
+     "on": "Kısa süreli ziyaretçinin belgesi?",
+     "arka": "Özel İzin Belgesi",
+     "m": "13"
+    },
+    {
+     "id": "serbestuyg-duzen-k6",
+     "deste": "sayi",
+     "on": "İş akdi kaç nüsha yapılır?",
+     "arka": "Üç",
+     "m": "17"
+    },
+    {
+     "id": "serbestuyg-duzen-k7",
+     "deste": "makam",
+     "on": "İkamet iznini kim verir?",
+     "arka": "Bölge Müdürlüğü",
+     "m": "19"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Stok sayımında fark çıktı",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Farkın nedeni açıklanabiliyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Mal kalemi bazında yüzde beşi aşıyor mu?",
+      "secenek": [
+       [
+        "Hayır",
+        "c"
+       ],
+       [
+        "Evet",
+        "i"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Aynı işlem daha önce uygulandı mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "u"
+       ],
+       [
+        "Evet",
+        "i"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "Fire ya da mücbir sebep kanıtlanırsa sorumluluk kalkar.",
+      "m": "36"
+     },
+     "u": {
+      "sonuc": "İşlem formları üç ay işleme konmaz.",
+      "m": "14"
+     },
+     "i": {
+      "sonuc": "Ruhsat uyarısız iptal edilir.",
+      "m": "14"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 ay, 3 ay, iptal; sınır yüzde 5."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Bölge gece de çalışır ama kimse orada yaşamaz."
+    }
+   ],
+   "tuzak": [
+    "Gece çalışma izni ailesini kapsamaz.",
+    "Ruhsatı Bölge Müdürlüğü değil, Genel Müdürlük iptal eder."
+   ]
+  },
+  {
+   "id": "mal",
+   "ad": "Malların hareketi, sorumluluk ve tasfiye",
+   "dk": 25,
+   "maddeler": [
+    "30",
+    "31",
+    "32",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "52"
+   ],
+   "amac": "Bölge ile Türkiye ve yurt dışı arasındaki mal hareketinin hangi rejime girdiğini, yasak malları ve tasfiyeyi öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Türkiye ile alışveriş",
+     "m": [
+      "30",
+      "31"
+     ],
+     "p": [
+      "Türkiye’den bölgeye giden mal ihraç, bölgeden Türkiye’ye gelen mal ithal edilmiş sayılır. Bu yüzden iki yönde de beyanname gündeme gelir.",
+      "Küçük partiler için kolaylık vardır: 5.000 dolara kadar olan mal istenirse ihracat işlemine tabi tutulmaz."
+     ],
+     "ornek": "Bölgedeki firma Türkiye’den 3.000 dolarlık kırtasiye alıyorsa ihracat beyannamesi düzenletmek zorunda değildir."
+    },
+    {
+     "b": "Yurt dışı ile alışveriş, transit",
+     "m": [
+      "31",
+      "34"
+     ],
+     "p": [
+      "Bölge ile yabancı ülkeler ve öbür serbest bölgeler arasında dış ticaret rejimi uygulanmaz.",
+      "Yabancı ülkeden başka ülkeye giderken bölgede bekletilen ya da aktarılan eşya transit sayılmayı sürdürür. Bu hareketler Bölge Müdürlüğünün izniyle yapılır."
+     ]
+    },
+    {
+     "b": "Yasak ve koşullu mallar",
+     "m": [
+      "32"
+     ],
+     "p": [
+      "Ateşli silah, mühimmat, radyoaktif madde, tehlikeli ve zehirli atık getirilemez.",
+      "Yanıcı ve patlayıcı maddeler özel düzenek varsa getirilebilir. Uyuşturucu ve psikotrop maddelerde Sağlık Bakanlığının uyguladığı mevzuat geçerlidir."
+     ]
+    },
+    {
+     "b": "Kullanıcının sorumluluğu",
+     "m": [
+      "35",
+      "36",
+      "39"
+     ],
+     "p": [
+      "Kullanıcı mallarındaki kayıp ve eksiklikten Bölge Müdürlüğüne karşı sorumludur. Malın doğasından gelen fireyi ya da mücbir sebebi kanıtlarsa sorumluluktan kurtulur.",
+      "Kullanıcılar aralarında toptan satış yapabilir; bunu yazılı olarak bildirirler."
+     ],
+     "dikkat": "Hasarlı ya da kurcalanmış mal için üç kişilik komisyon kurulur ve durum tutanağa bağlanır."
+    },
+    {
+     "b": "İmha, terk ve tasfiye",
+     "m": [
+      "37",
+      "38",
+      "52"
+     ],
+     "p": [
+      "Bozulan ya da zarar veren malın imhasına, Gümrük ve Gümrük Muhafaza Müdürlüklerinin de bulunduğu komisyon karar verir.",
+      "Ruhsatı biten kullanıcıya bir ile altı ay arasında tahliye süresi verilir. Süre sonunda kalan mallar bir ay içinde sayılıp tutanağa bağlanır."
+     ],
+     "dikkat": "Tahliye süresi uzatılsa bile toplam altı ayı geçemez."
+    }
+   ],
+   "temel": [
+    "Türkiye’den bölgeye giden mal ihraç edilmiş sayılır.",
+    "Bölgeden Türkiye’ye gelen mal ithal edilmiş sayılır.",
+    "Bölge ile yurt dışı arasında dış ticaret rejimi uygulanmaz."
+   ],
+   "sinav": [
+    "Fatura bedeli 5.000 ABD dolarını geçmeyen Türkiye çıkışlı mal, istenirse ihracat işlemine tabi tutulmaz (m.30).",
+    "Bölge gümrük rejimleri bakımından Türkiye Gümrük Bölgesinin dışında, menşe bakımından içinde sayılır (m.30).",
+    "Bölgede bekleyen transit eşya transit olmayı sürdürür (m.31).",
+    "Ateşli silah, mühimmat, radyoaktif madde ve tehlikeli atık getirilemez (m.32).",
+    "Bölgeden satış toptan yapılır (m.35).",
+    "Kullanıcı mallarındaki açıklanamayan eksiklikten sorumludur (m.36).",
+    "İmhaya komisyon karar verir; işe yirmi dört saat içinde başlanır (m.37).",
+    "Tahliye süresi ek sürelerle birlikte altı ayı geçemez (m.52)."
+   ],
+   "analiz": [
+    {
+     "m": "30",
+     "p": "5.000 dolar kuralı zorunlu değildir; malın sahibi isterse yine ihracat işlemi yaptırabilir."
+    },
+    {
+     "m": "32",
+     "p": "Bölgede silah üretimi tümden yasak değildir; ilgili bakanlığın mevzuatına bağlıdır."
+    },
+    {
+     "m": "34",
+     "p": "Bölge adresli mal yer olmadığı için antrepoda dursa da serbest bölge hükümlerine tabidir."
+    },
+    {
+     "m": "52",
+     "p": "Süre sonunda çıkarılmayan mal üzerinde kullanıcının tasarruf yetkisi biter, sayım yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Mal hangi yöne gidiyor?",
+     "basliklar": [
+      "Yön",
+      "Uygulanan kural"
+     ],
+     "satirlar": [
+      [
+       "Türkiye’den bölgeye",
+       "İhracat"
+      ],
+      [
+       "Bölgeden Türkiye’ye",
+       "İthalat"
+      ],
+      [
+       "Yurt dışından bölgeye",
+       "Dış ticaret rejimi uygulanmaz"
+      ],
+      [
+       "Bölgeden yurt dışına",
+       "Serbest"
+      ]
+     ]
+    },
+    {
+     "ad": "Bölgeye mal getirme",
+     "basliklar": [
+      "Mal",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "Ateşli silah, radyoaktif madde, zehirli atık",
+       "Yasak"
+      ],
+      [
+       "Yanıcı, patlayıcı, parlayıcı madde",
+       "Özel düzenek varsa getirilebilir"
+      ],
+      [
+       "Uyuşturucu ve psikotrop madde",
+       "Sağlık Bakanlığının mevzuatına tabi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "30",
+     "f": "",
+     "alinti": "bu rejime göre ihraç edilmiş sayılır",
+     "anlam": "Türkiye’den bölgeye."
+    },
+    {
+     "m": "31",
+     "f": "",
+     "alinti": "bu rejime göre ithal edilmiş sayılır",
+     "anlam": "Bölgeden Türkiye’ye."
+    },
+    {
+     "m": "35",
+     "f": "",
+     "alinti": "Bölgeden yurtdışına veya Türkiye'ye toptan satış yaparlar",
+     "anlam": "Toptan."
+    },
+    {
+     "m": "52",
+     "f": "",
+     "alinti": "tahliye süresi hiçbir şekilde altı ayı geçemez",
+     "anlam": "Tahliye."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "serbestuyg-mal-k1",
+     "deste": "kavram",
+     "on": "Bölgeden Türkiye’ye gelen mal?",
+     "arka": "İthal edilmiş sayılır",
+     "m": "31"
+    },
+    {
+     "id": "serbestuyg-mal-k2",
+     "deste": "sayi",
+     "on": "İhracat işlemi istenmeyebilecek sınır?",
+     "arka": "Parti başına 5.000 ABD doları",
+     "m": "30"
+    },
+    {
+     "id": "serbestuyg-mal-k3",
+     "deste": "kavram",
+     "on": "Menşe bakımından bölge?",
+     "arka": "Türkiye Gümrük Bölgesi sayılır",
+     "m": "30"
+    },
+    {
+     "id": "serbestuyg-mal-k4",
+     "deste": "kavram",
+     "on": "Perakende satış yapılabilir mi?",
+     "arka": "Kullanıcı bölgeden toptan satış yapar",
+     "m": "35"
+    },
+    {
+     "id": "serbestuyg-mal-k5",
+     "deste": "sure",
+     "on": "İmhaya ne zaman başlanır?",
+     "arka": "Tebliğden sonra yirmi dört saat içinde",
+     "m": "37"
+    },
+    {
+     "id": "serbestuyg-mal-k6",
+     "deste": "sure",
+     "on": "Tahliye süresi?",
+     "arka": "En az bir, en çok altı ay",
+     "m": "52"
+    },
+    {
+     "id": "serbestuyg-mal-k7",
+     "deste": "makam",
+     "on": "Uyuşturucu ilaç girişinde hangi bakanlık?",
+     "arka": "Sağlık Bakanlığı",
+     "m": "32"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "merkez": "Serbest bölge",
+    "ad": "Malın yönü",
+    "gruplar": [
+     {
+      "ad": "Türkiye ile",
+      "ogeler": [
+       {
+        "ad": "Giriş: ihracat"
+       },
+       {
+        "ad": "Çıkış: ithalat"
+       },
+       {
+        "ad": "5.000 dolara kadar isteğe bağlı"
+       }
+      ]
+     },
+     {
+      "ad": "Yurt dışı ile",
+      "ogeler": [
+       {
+        "ad": "Dış ticaret rejimi yok"
+       },
+       {
+        "ad": "Transit ve aktarma izinle"
+       }
+      ]
+     },
+     {
+      "ad": "Bölge içinde",
+      "ogeler": [
+       {
+        "ad": "Kullanıcılar arası toptan satış"
+       },
+       {
+        "ad": "Yazılı bildirim"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Türkiye’den bakınca bölge bir yabancı ülke gibidir."
+    },
+    {
+     "tip": "karşılaştırma",
+     "metin": "Gümrükte dışarıda, menşede içeride."
+    }
+   ],
+   "tuzak": [
+    "Transit eşyanın bölgede bir süre kalması transit hâlini bozmaz.",
+    "Yanıcı madde tümden yasak değildir; özel düzenek gerekir."
+   ]
+  }
+ ]
+}

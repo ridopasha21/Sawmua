@@ -1,0 +1,557 @@
+{
+ "id": "gumruklab",
+ "ad": "Gümrük Laboratuvarlarının Faaliyetleri Hakkında Yönetmelik",
+ "kisa": "Gümrük Laboratuvarları",
+ "belge": "7.5.13519",
+ "aciklama": "Laboratuvarın birimleri, görevliler, numune, tahlil raporu ve ikinci tahlil.",
+ "konular": [
+  {
+   "id": "yapi",
+   "ad": "Laboratuvarın yapısı ve görevliler",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "amac": "Gümrük laboratuvarının hangi birimlerden oluştuğunu ve kimin ne yaptığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Laboratuvar ne işe yarar?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Muayene memuru, eşyanın ne olduğunu her zaman gözle anlayamaz. Bir tozun hangi kimyasal, bir kumaşın hangi lif olduğu tahlille ortaya çıkar. Laboratuvarın ilk görevi budur: eşyanın mahiyetini belirlemek ve tarife pozisyonunu saptamak.",
+      "İkinci görev dış ticaretteki yasak ve kısıtlamalarla ilgilidir. Bir maddenin girişi yasaksa, gelen eşyanın o madde olup olmadığını yine tahlil gösterir."
+     ],
+     "ornek": "Beyannamede “boya hammaddesi” yazan bir toz için iki soru sorulur: Hangi tarife pozisyonuna girer? Girişi kısıtlı bir kimyasal mıdır? Laboratuvar ikisine de yanıt verir."
+    },
+    {
+     "b": "Birimler",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Laboratuvarda beş tahlil birimi vardır: petrol, metal, gıda, temel kimya-polimer ve tekstil-kağıt. Bunların yanında kalite yönetim sistemi birimi, numune kabul bölümü, idari bölüm ve depolar bulunur.",
+      "Hangi numunenin hangi birime gideceği eşyanın yapısına göre belirlenir. Metal birimi yalnız metale bakmaz; seramik ve porselen de onun alanıdır."
+     ],
+     "dikkat": "Seramik ve porselen metal biriminde, plastik ve kauçuk temel kimya-polimer biriminde tahlil edilir."
+    },
+    {
+     "b": "Müdür ve birim sorumlusu",
+     "m": [
+      "4",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Müdür laboratuvarın bütününden sorumludur. Personeli görevlendirir, cihazların bakımını izletir ve tahlil raporlarını onaylar.",
+      "Birim sorumlusu kendi birimini yürütür. Gelen işi dağıtır, gerektiğinde tahlili kendisi yapar. Bu göreve, uygun lisans eğitimi olan ve gümrük laboratuvarında en az üç yıl çalışmış teknik personel getirilir. Görevlendirmeyi müdür yapar."
+     ]
+    },
+    {
+     "b": "Teknik ve yardımcı personel",
+     "m": [
+      "10",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Teknik personel kimyager ve mühendislerdir. Yeni başlayanlar deneyimli bir çalışanın gözetiminde çalışır. Memuriyete ilk kez girenlerde bu süre bir yıldır. Başka kurumdan gelen ya da açıktan atanan, asaleti onaylanmış kişide altı aydır.",
+      "Yardımcı personel cihaz temizliği, gaz değişimi ve numune arşivi gibi işleri yapar. Numune kabul memuru ise mührü denetler, kaydı yapar ve numuneyi ilgili birime yollar."
+     ],
+     "ornek": "Üniversiteden yeni mezun olup atanan kimyager bir yıl gözetimde çalışır. Başka bir kurumda beş yıl kimyagerlik yapıp naklen gelen kişi altı ay gözetimde çalışır."
+    }
+   ],
+   "temel": [
+    "Laboratuvar, eşyanın ne olduğunu tahlille belirler.",
+    "Her tahlil birimi belirli eşya grubuna bakar.",
+    "Laboratuvarı müdür yönetir, birimleri birim sorumluları yürütür."
+   ],
+   "sinav": [
+    "Laboratuvarın ilk görevi eşyanın mahiyetini ve tarife pozisyonunu tahlille belirlemektir (m.6).",
+    "Yasaklama ve kısıtlama kurallarının uygulanması için de tahlil yapılır (m.6).",
+    "Yükümlüye ait gizli bilgiler ve tescilli haklar korunur (m.6).",
+    "Tahlil raporlarını laboratuvar müdürü onaylar (m.7).",
+    "Birim sorumlusunda en az üç yıllık gümrük laboratuvarı deneyimi aranır (m.4).",
+    "İlk kez memur olan teknik personel bir yıl gözetim altında çalışır (m.10).",
+    "Naklen gelen, asaleti onaylı teknik personelde gözetim süresi altı aydır (m.10).",
+    "Numunenin mühürlü geldiğini numune kabul memuru denetler (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Tahlil yalnız tarife için değildir; dış ticaretteki yasak ve kısıtlamalar için de yapılır."
+    },
+    {
+     "m": "7",
+     "p": "Müdürün raporu onaylaması ile tahlilin yapılması ayrı işlerdir. Numuneyi kimyager tahlil eder."
+    },
+    {
+     "m": "4",
+     "p": "Yardımcı personelde en az ön lisans, teknik personelde en az lisans düzeyinde eğitim aranır."
+    },
+    {
+     "m": "10",
+     "p": "Gözetim süresi, kişinin memuriyete yeni başlayıp başlamadığına göre değişir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tahlil birimleri",
+     "basliklar": [
+      "Birim",
+      "Baktığı eşya"
+     ],
+     "satirlar": [
+      [
+       "Gıda",
+       "Tarım ve işlenmiş tarım ürünleri"
+      ],
+      [
+       "Metal",
+       "Metal, seramik, porselen"
+      ],
+      [
+       "Petrol",
+       "Mineral yakıt ve yağlar, bitümenli maddeler"
+      ],
+      [
+       "Tekstil-Kağıt",
+       "Kumaş, iplik, kağıt"
+      ],
+      [
+       "Temel kimya-polimer",
+       "Kimyasallar, plastik, kauçuk"
+      ]
+     ]
+    },
+    {
+     "ad": "Görevliler",
+     "basliklar": [
+      "Görevli",
+      "Öne çıkan işi"
+     ],
+     "satirlar": [
+      [
+       "Laboratuvar müdürü",
+       "Raporu onaylar, personeli görevlendirir"
+      ],
+      [
+       "Birim sorumlusu",
+       "İşi dağıtır, gerekirse tahlili kendi yapar"
+      ],
+      [
+       "Teknik personel",
+       "Tahlil ve ölçüm çalışmalarını yapar"
+      ],
+      [
+       "Yardımcı personel",
+       "Temizlik, gaz değişimi, numune arşivi"
+      ],
+      [
+       "Numune kabul memuru",
+       "Mührü denetler, kaydeder, etiketletip sevk eder"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "eşyanın mahiyetinin ne olduğunu laboratuvar tahlili ile tayin etmek",
+     "anlam": "Temel görev."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "Tahlil raporlarını onaylamak",
+     "anlam": "Müdürün yetkisi."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "gümrük laboratuvarında en az üç yıllık deneyime sahip",
+     "anlam": "Birim sorumlusu."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "altı ay süre ile deneyimli laboratuvar teknik personeli gözetiminde çalıştırılır",
+     "anlam": "Naklen gelen."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gumruklab-yapi-k1",
+     "deste": "makam",
+     "on": "Tahlil raporunu kim onaylar?",
+     "arka": "Laboratuvar müdürü",
+     "m": "7"
+    },
+    {
+     "id": "gumruklab-yapi-k2",
+     "deste": "sure",
+     "on": "Birim sorumlusunda kaç yıl deneyim aranır?",
+     "arka": "En az üç yıl",
+     "m": "4"
+    },
+    {
+     "id": "gumruklab-yapi-k3",
+     "deste": "sure",
+     "on": "İlk kez atanan teknik personel ne kadar gözetimde çalışır?",
+     "arka": "Bir yıl",
+     "m": "10"
+    },
+    {
+     "id": "gumruklab-yapi-k4",
+     "deste": "sure",
+     "on": "Naklen gelen teknik personel ne kadar gözetimde çalışır?",
+     "arka": "Altı ay",
+     "m": "10"
+    },
+    {
+     "id": "gumruklab-yapi-k5",
+     "deste": "kavram",
+     "on": "Seramik numunesine hangi birim bakar?",
+     "arka": "Metal birimi",
+     "m": "4"
+    },
+    {
+     "id": "gumruklab-yapi-k6",
+     "deste": "kavram",
+     "on": "Kauçuk numunesine hangi birim bakar?",
+     "arka": "Temel kimya-polimer birimi",
+     "m": "4"
+    },
+    {
+     "id": "gumruklab-yapi-k7",
+     "deste": "makam",
+     "on": "Numunenin mühürlü geldiğini kim denetler?",
+     "arka": "Numune kabul memuru",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Gümrük laboratuvarının birimleri",
+    "merkez": "Laboratuvar",
+    "gruplar": [
+     {
+      "ad": "Tahlil birimleri",
+      "ogeler": [
+       "Petrol",
+       "Metal",
+       "Gıda",
+       "Temel kimya-polimer",
+       "Tekstil-Kağıt"
+      ]
+     },
+     {
+      "ad": "Destek bölümleri",
+      "ogeler": [
+       "Numune kabul",
+       "İdari bölüm",
+       "Depolar"
+      ]
+     },
+     {
+      "ad": "Kalite",
+      "ogeler": [
+       "Kalite yönetim sistemi birimi"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Porselen tabak metal birimine gider: sert olan metalde."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 yıl deneyim, 1 yıl ilk atama, 6 ay nakil."
+    }
+   ],
+   "tuzak": [
+    "Seramik ve porselen, temel kimya biriminin değil metal biriminin işidir.",
+    "Raporu birim sorumlusu değil müdür onaylar."
+   ]
+  },
+  {
+   "id": "numune",
+   "ad": "Numune, tahlil raporu ve ikinci tahlil",
+   "dk": 25,
+   "maddeler": [
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "amac": "Numunenin laboratuvara gelişinden tasfiyesine kadar geçen aşamaları ve ikinci tahlilin şartlarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Numune nasıl gelmeli?",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Numune, Gümrük Yönetmeliğindeki numune alma kurallarına göre alınır. Eşyanın bütününü temsil etmelidir. En az iki adet ve mühürlü olur; biri şahit numune olarak saklanır.",
+      "İkinci numunenin nedeni itiraz olasılığıdır. İlk tahlil numuneyi tüketebilir. Şahit numune sayesinde sonuç yeniden denetlenebilir."
+     ]
+    },
+    {
+     "b": "İlk inceleme",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Tahlile geçmeden önce numune gözden geçirilir. Sayısı ve miktarı doğru mu, mührü sağlam ve okunaklı mı diye bakılır.",
+      "Eksik varsa numune muayene memuruna geri gönderilir. Uygun olmayan numuneyi kabul eden kimyager bundan sorumlu olur."
+     ],
+     "ornek": "Formda iki numune yazıyor, ama laboratuvara bir numune geliyor. Tahlil başlamaz; numune eksiğin giderilmesi için muayene memuruna döner."
+    },
+    {
+     "b": "Rapor",
+     "m": [
+      "7",
+      "16",
+      "17"
+     ],
+     "p": [
+      "Tahlilde ulusal ve uluslararası kabul görmüş yöntemler, kimya kaynaklarındaki yöntemler ya da kimyagerlerin geliştirdiği yöntemler kullanılır.",
+      "Raporda muayene memurunun sorduğu konular yanıtlanır. Tarife pozisyonu da istenmişse yazılır. Raporun gönderilmesi, izlenmesi ve arşivlenmesi elektronik ortamda yürür."
+     ],
+     "dikkat": "Muayene memuru tarife pozisyonunu öğrenmek istiyorsa bunu istekte belirtmelidir."
+    },
+    {
+     "b": "İkinci tahlil",
+     "m": [
+      "18",
+      "19"
+     ],
+     "p": [
+      "İkinci tahlil şahit numuneden yapılır. Numunenin mührü ve etiketi sağlam olmalıdır. Birinci tahlil eşyanın kendisinden yapılmışsa ve eşya hâlâ gümrük idaresindeyse ikinci tahlil de aynı eşyadan yapılır.",
+      "Şartlar sağlanmıyorsa laboratuvar tutanak düzenler ve kararı ilgili gümrük idaresine bırakır. Yükümlü gözlemci kimyager bulundurabilir. Gözlemci de raporu imzalar."
+     ],
+     "ornek": "Şahit numunenin mührü kırık çıkarsa laboratuvar tahlile devam etmez. Tutanak tutar, ne yapılacağına gümrük idaresi karar verir."
+    },
+    {
+     "b": "Artan numuneler",
+     "m": [
+      "15",
+      "20"
+     ],
+     "p": [
+      "Tahlil bitince kimyager numuneyi mühürler ve numune odasında saklatır. Sahibi numuneyi geri almayacağını yazıyla bildirmişse numune, sonucun tebliğinden on beş gün sonra tasfiye edilir.",
+      "Sahibi artan numuneyi bir ay içinde almazsa ekonomik değeri olanlar Tasfiye Hizmetleri Genel Müdürlüğüne geçer. Değeri olmayanlar türüne göre geri kazanıma verilir ya da imha edilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Numune en az iki adet ve mühürlü gelir.",
+    "Numunelerden biri şahit numune olarak saklanır.",
+    "İkinci tahlil şahit numuneden yapılır."
+   ],
+   "sinav": [
+    "Numuneler eşyanın bütününü temsil edecek biçimde alınır (m.13).",
+    "En az iki mühürlü numune gerekir; biri şahit numunedir (m.13).",
+    "Eksik numune, tamamlanması için muayene memuruna geri gönderilir (m.14).",
+    "Uygun olmayan numunenin kabulünden ilk incelemeyi yapan kimyager sorumludur (m.14).",
+    "Geri alınmayacağı yazıyla bildirilen numune, tebliğden on beş gün sonra tasfiye edilir (m.15).",
+    "Tarife pozisyonu raporda ancak istenmişse belirtilir (m.17).",
+    "İkinci tahlilde şahit numunenin mührü ve etiketi sağlam olmalıdır (m.18).",
+    "Bir ay içinde alınmayan ve ekonomik değeri olan artıklar Tasfiye Hizmetleri Genel Müdürlüğüne geçer (m.20)."
+   ],
+   "analiz": [
+    {
+     "m": "14",
+     "p": "Laboratuvar tahlilden önce sayı, miktar ve mühür denetimi yapar. Eksik varsa tahlile geçilmez, numune geri gider."
+    },
+    {
+     "m": "18",
+     "p": "Birinci tahlil eşyanın kendisinden yapılmışsa ikinci tahlil de aynı eşyadan yapılır. Bunun için eşya hâlâ gümrük idaresinde olmalıdır."
+    },
+    {
+     "m": "19",
+     "p": "Yükümlünün kimyageri gözlemcidir, tahlili yapmaz. Görüş yazarak imzalarsa laboratuvar buna ayrı bir görüşle karşılık verir."
+    },
+    {
+     "m": "15",
+     "p": "On beş günlük süre, sahibinin geri almayacağını yazıyla bildirdiği numune içindir. Bir aylık süre ise alınmayan artıklar içindir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Durum",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Geri alınmayacağı yazıyla bildirilen numunenin tasfiyesi",
+       "Tebliğden 15 gün sonra"
+      ],
+      [
+       "Artan numunenin sahibince alınması",
+       "Tebliğden itibaren 1 ay"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim sorumlu?",
+     "basliklar": [
+      "Konu",
+      "Sorumlu"
+     ],
+     "satirlar": [
+      [
+       "Uygun olmayan numunenin kabulü",
+       "İlk incelemeyi yapan kimyager"
+      ],
+      [
+       "Saklanan numunede mühür bozulması, dökülme",
+       "Numune odası memuru ya da görevlendirilen memur"
+      ],
+      [
+       "Tahlilden sonra numuneyi mühürleme",
+       "Tahlili yapan kimyager"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "birisi şahit numune olarak saklanmak kaydıyla, en az iki adet mühürlü numuneden oluşur",
+     "anlam": "Sayı."
+    },
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "varsa noksanlıkların tamamlanması için muayene memurlarına iade edilir",
+     "anlam": "İade."
+    },
+    {
+     "m": "15",
+     "f": "3",
+     "alinti": "tahlil sonucunun yükümlüsüne tebliğ tarihinden on beş gün sonra tasfiye edilir",
+     "anlam": "Tasfiye."
+    },
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "İkinci tahlil, şahit numune üzerinden yapılır",
+     "anlam": "İkinci tahlil."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gumruklab-numune-k1",
+     "deste": "sayi",
+     "on": "En az kaç mühürlü numune gelir?",
+     "arka": "İki",
+     "m": "13"
+    },
+    {
+     "id": "gumruklab-numune-k2",
+     "deste": "makam",
+     "on": "Eksik numune kime geri gönderilir?",
+     "arka": "Muayene memuruna",
+     "m": "14"
+    },
+    {
+     "id": "gumruklab-numune-k3",
+     "deste": "sure",
+     "on": "Geri alınmayacağı bildirilen numune ne zaman tasfiye edilir?",
+     "arka": "Tebliğden on beş gün sonra",
+     "m": "15"
+    },
+    {
+     "id": "gumruklab-numune-k4",
+     "deste": "kavram",
+     "on": "İkinci tahlil neyin üzerinden yapılır?",
+     "arka": "Şahit numune",
+     "m": "18"
+    },
+    {
+     "id": "gumruklab-numune-k5",
+     "deste": "sure",
+     "on": "Artan numune sahibince ne kadar sürede alınmalıdır?",
+     "arka": "Bir ay",
+     "m": "20"
+    },
+    {
+     "id": "gumruklab-numune-k6",
+     "deste": "makam",
+     "on": "Ekonomik değeri olan artık nereye geçer?",
+     "arka": "Tasfiye Hizmetleri Genel Müdürlüğüne",
+     "m": "20"
+    },
+    {
+     "id": "gumruklab-numune-k7",
+     "deste": "makam",
+     "on": "Uygun olmayan numunenin kabulünden kim sorumludur?",
+     "arka": "İlk incelemeyi yapan kimyager",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Numunenin yolu",
+    "adimlar": [
+     {
+      "ad": "Kabul",
+      "ayrinti": "Mühür ve sayı denetlenir, kayıt yapılır."
+     },
+     {
+      "ad": "İlk inceleme",
+      "ayrinti": "Eksik varsa muayene memuruna geri gider."
+     },
+     {
+      "ad": "Tahlil",
+      "ayrinti": "Kimyager yapar, sonuç sisteme işlenir."
+     },
+     {
+      "ad": "Rapor",
+      "ayrinti": "Müdür onaylar, sonuç gümrük idaresine gider."
+     },
+     {
+      "ad": "Artan numune",
+      "sure": "1 ay",
+      "ayrinti": "Alınmazsa değeri olan tasfiyeye geçer."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Şahit numune, ikinci tahlilde tanıklık eder."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 numune, 15 gün, 1 ay."
+    }
+   ],
+   "tuzak": [
+    "Tarife pozisyonu her raporda yazılmaz; istenmişse yazılır.",
+    "İkinci tahlil yeni alınan numuneden yapılmaz."
+   ]
+  }
+ ]
+}

@@ -232,6 +232,12 @@ DERS = [
     (r'uzaktan iletişim araçları yoluyla', 'uzaktanpgd'),
     (r'elektronik tebligat yön', 'etebligat'),
     (r'uygunluk değerlendirme kuruluşları ile onay', 'onaykurulus'),
+    (r'serbest bölgeler uygulama', 'serbestuyg'),
+    (r'gümrük laboratuvar', 'gumruklab'),
+    (r'resmi mühür', 'resmimuhur'),
+    (r'türkiye ihracatçılar meclisi ile ihracatçı birliklerinin kuruluş ve görevleri hakkında kanun', '5910'),
+    (r'yurtdışı(nda)? daim', 'daimigorev'),
+    (r'kamu iç kontrol yönetmeliği', 'ickontrolyon'),
 ]
 
 

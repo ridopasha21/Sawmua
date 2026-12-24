@@ -6,6 +6,12 @@
 - Şubat 2026’da kalkan 30 Avro kolaylığı, 600 kg ve 30.000 Avro’luk ihracat sınırı ve 2026/4 sayılı Genelgeye kadarki değişiklikler işlendi. Kaynaklar arasındaki farklar ayrıca yazıldı.
 - Madde numarasına dokununca Tebliğin, Kararın, Kanunun ve Yönetmeliğin resmî metni yerinde açılır.
 
+## 24.12.2026: Akademi’ye altı ders daha
+
+- Yeni dersler: Serbest Bölgeler Uygulama Yönetmeliği, Gümrük Laboratuvarları, Resmi Mühür, 5910 (TİM ve İhracatçı Birlikleri), Yurt Dışında Daimî Görev, Kamu İç Kontrol Yönetmeliği.
+- 11 konu, 59 soru. Akademi’de artık 133 ders, 2107 soru var.
+- 5910’da Anayasa Mahkemesi’nin iptal ettiği cümleler derse alınmadı.
+
 ## 24.12.2026: Akademi’ye ihale, ürün güvenliği ve ticaret dersleri
 
 - On bir yeni ders: Mal Alımı ve Hizmet Alımı İhaleleri Uygulama Yönetmelikleri, Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği, Genel Ürün Güvenliği, uzaktan satışta ürün denetimi, onaylanmış kuruluşlar, Elektronik Tebligat, Vergi, Resim ve Harç İstisnası Tebliği (2017/4), 5174 (odalar ve borsalar), 4572 (tarım satış kooperatifleri), 3996 (yap-işlet-devret).
