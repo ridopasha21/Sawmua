@@ -213,10 +213,12 @@
        "ders": "sonkontrol"
       },
       {
-       "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Akaryakıtın Teslimi, Muhafazası, Tasiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği"
+       "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Akaryakıtın Teslimi, Muhafazası, Tasiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği",
+       "ders": "akaryakit"
       },
       {
-       "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
+       "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği",
+       "ders": "elkoyma"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
@@ -1354,7 +1356,8 @@
        "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun"
       },
       {
-       "ad": "6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun"
+       "ad": "6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+       "ders": "6563"
       },
       {
        "ad": "6585 Sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun"
@@ -1463,7 +1466,8 @@
        "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun"
       },
       {
-       "ad": "6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun"
+       "ad": "6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+       "ders": "6563"
       },
       {
        "ad": "6585 Sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun"
@@ -1692,7 +1696,8 @@
        "ad": "Ofset Uygulamalarına İlişkin Tebliğ (İhracat: 2007/6)"
       },
       {
-       "ad": "Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12)"
+       "ad": "Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12)",
+       "ders": "ihracat"
       },
       {
        "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında UR-GE Proje Desteğine ilişkin Genelgesi"
@@ -1891,7 +1896,8 @@
        "ad": "Ofset Uygulamalarına İlişkin Tebliğ (İhracat: 2007/6)"
       },
       {
-       "ad": "Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12)"
+       "ad": "Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12)",
+       "ders": "ihracat"
       },
       {
        "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında UR-GE Proje Desteğine ilişkin Genelgesi"
@@ -2018,7 +2024,8 @@
        "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik"
       },
       {
-       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
+       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik",
+       "ders": "7315"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
@@ -2139,7 +2146,8 @@
        "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik"
       },
       {
-       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
+       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik",
+       "ders": "7315"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
@@ -2256,7 +2264,8 @@
        "ad": "Yurtdışı Daimi Görevlere Atanacak Personel Hakkında Yönetmelik"
       },
       {
-       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
+       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik",
+       "ders": "7315"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
@@ -2361,7 +2370,8 @@
        "ders": "tasinir"
       },
       {
-       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik"
+       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik",
+       "ders": "tebligat-yon"
       },
       {
        "ad": "Vekalet Ücretlerinin Dağıtımına Dair Usul ve Esaslar Hakkında Yönetmelik"
@@ -2446,7 +2456,8 @@
        "ders": "tasinir"
       },
       {
-       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik"
+       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik",
+       "ders": "tebligat-yon"
       },
       {
        "ad": "Vekalet Ücretlerinin Dağıtımına Dair Usul ve Esaslar Hakkında Yönetmelik"
@@ -3147,7 +3158,8 @@
        "ad": "G.G.T.(Tarife) Seri No 11; Tarife Bilgisi Başvurusu (BTB verilemeyen hallerde tarife bilgisinin verilmesi)"
       },
       {
-       "ad": "G.G.T.(Tarife) Seri No 14; Bağlayıcı Tarife Bilgisi (BTB) verilmesine ilişkin Tebliğ"
+       "ad": "G.G.T.(Tarife) Seri No 14; Bağlayıcı Tarife Bilgisi (BTB) verilmesine ilişkin Tebliğ",
+       "ders": "btb"
       },
       {
        "ad": "G.G.T.(Tarife Eşya Fihristi) Seri No 1; Alfabetik Eşya Fihristine ilişkin Tebliğ"
@@ -3274,7 +3286,8 @@
        "ders": "3071"
       },
       {
-       "ad": "Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği"
+       "ad": "Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği",
+       "ders": "cimer"
       },
       {
        "ad": "5187 sayılı Basın Kanunu"
@@ -3308,7 +3321,8 @@
        "ad": "Türkçe Dil Bilgisi ve Yazım Kuralları"
       },
       {
-       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik"
+       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik",
+       "ders": "tebligat-yon"
       }
      ]
     },

@@ -1,0 +1,569 @@
+{
+ "id": "tebligat-yon",
+ "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik",
+ "kisa": "Tebligat Yönetmeliği",
+ "belge": "7.5.15828",
+ "aciklama": "Tebligatın yolu, evrakı alabilecek kişiler, tebliğ tarihi, ilan ve gümrükte tebligat.",
+ "konular": [
+  {
+   "id": "usul",
+   "ad": "Tebliğin yolu, masrafı ve kime yapılacağı",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "5",
+    "8",
+    "13",
+    "16",
+    "17",
+    "20",
+    "21",
+    "25",
+    "27",
+    "29",
+    "34"
+   ],
+   "amac": "Tebligatın PTT ya da memurla nasıl yürütüldüğünü ve muhatap yerine kime bırakılacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "PTT ve memur",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Kural PTT’dir. Kanunda özel hüküm varsa, gecikme zarar doğuracaksa veya iki resmî merci aynı yerdeyse memur kullanılabilir.",
+      "Memur kurumun kendi memuru olabilir ya da kolluk olabilir. Kolluk için önce mahalli mülki idare amirine sebep yazılır; onun emri olmadan giden evrak geri döner."
+     ],
+     "ornek": "Gümrük müdürlüğü, ilçe emniyetine doğrudan tebliğ evrakı yolladı. Kaymakam emri olmadığı için evrak müdürlüğe iade edilir."
+    },
+    {
+     "b": "Masraf ve nüsha",
+     "m": [
+      "8",
+      "13"
+     ],
+     "p": [
+      "Tebligatı isteyen masrafı peşin öder. Verilen sürede ödemezse isteğinden vazgeçmiş sayılır; haklı sebebi varsa yeni süre verilir.",
+      "Evrak en az iki nüshadır: biri dosyada kalır, biri muhataba gider. Resen çıkarılan evrakı mercinin yetkili memuru imzalar."
+     ]
+    },
+    {
+     "b": "Hangi adres?",
+     "m": [
+      "16",
+      "17"
+     ],
+     "p": [
+      "İlk adres, eldeki belge ve beyanlara göre bilinen en son adrestir. Orada olmuyorsa adres kayıt sistemindeki yerleşim yeri bilinen son adres kabul edilir ve başka araştırma yapılmaz.",
+      "Kişi yolda ya da başka yerde görülürse evrak ancak kendisi kabul ederse verilir. Kendisi PTT’ye veya mercie gelirse de tebliğ yapılabilir."
+     ],
+     "dikkat": "Kişinin kabulü yalnız adresi dışında aranır; adresinde almaktan kaçınması tebliği engellemez."
+    },
+    {
+     "b": "Şirkete tebligat",
+     "m": [
+      "20",
+      "21"
+     ],
+     "p": [
+      "Tebliğ yetkili temsilciye yapılır; birkaç temsilci varsa biri yeter. Temsilci yoksa ya da alamayacak durumdaysa ondan sonra gelen veya evrak işine bakan çalışana verilir.",
+      "Onlar da yoksa durum mazbataya yazılır ve diğer bir çalışana bırakılır. Bu sıranın atlanması tebliği usulsüz yapar."
+     ],
+     "ornek": "Tebliğ memuru müdür yokken evrakı kapıdaki geçici işçiye verdi ve nedenini yazmadı. Usul yerine getirilmemiştir."
+    },
+    {
+     "b": "Evrakı alabilecek kişi",
+     "m": [
+      "25",
+      "29",
+      "34"
+     ],
+     "p": [
+      "Konutta aynı konutta oturan veya hizmetçi, iş yerinde sürekli çalışan evrakı alabilir. Kişi 18 yaşından küçük görünmemeli ve ehliyetsizliği açıkça anlaşılmamalıdır.",
+      "Bu kişi muhatabın geçici olarak ayrıldığını söylerse tutanağı imzalar ve evrakı alır. Almazsa evrak muhtara, ihtiyar heyetine veya kolluğa bırakılır ve kapıya ihbarname yapıştırılır."
+     ],
+     "dikkat": "Son hâlde tebliğ, ihbarnamenin yapıştırılmasından on beş gün sonra yapılmış sayılır."
+    }
+   ],
+   "temel": [
+    "Tebligat kural olarak PTT ile, bazı hâllerde memur eliyle yapılır.",
+    "Önce bilinen son adrese gidilir. Olmazsa adres kayıt sistemindeki adres kullanılır.",
+    "Muhatap yoksa evrak, Yönetmelikte sayılan kişilere belirli sırayla bırakılır."
+   ],
+   "sinav": [
+    "Memurla tebligat; özel hüküm, gecikmede zarar ve aynı yerdeki merciler arasında yapılır (m.5).",
+    "Mülki amirin emri olmadan kolluğa gönderilen evrak iade edilir (m.5).",
+    "Masraf peşin ödenir; süresinde ödenmezse talepten vazgeçilmiş sayılır (m.8).",
+    "Kişiye adresi dışında tebligat ancak kendisi kabul ederse yapılır (m.17).",
+    "Birden çok yetkili temsilciden birine tebliğ yeterlidir (m.20).",
+    "Muhatap yerine alacak kişi görünüşe göre 18 yaşından küçük olmamalıdır (m.34)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Memur eliyle tebliğin sebebi evrakta gösterilir. Kolluğun kullanılması için sebep mülki amire de yazılır."
+    },
+    {
+     "m": "16",
+     "p": "Adres kayıt sistemindeki adres bilinen son adres kabul edildiğinde ayrıca adres araştırılmaz."
+    },
+    {
+     "m": "21",
+     "p": "Şirkette sıra vardır: önce yetkili temsilci, sonra ondan sonra gelen ya da evrak işine bakan kişi, o da yoksa diğer bir çalışan."
+    },
+    {
+     "m": "29",
+     "p": "Evi ya da işi paylaşan kişi, muhatabın geçici ayrıldığını söylerse evrakı almak zorundadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Muhatap yoksa kime?",
+     "basliklar": [
+      "Yer",
+      "Evrakı alan"
+     ],
+     "satirlar": [
+      [
+       "Konut",
+       "Aynı konutta oturan veya hizmetçi"
+      ],
+      [
+       "İş yeri",
+       "Sürekli çalışan memur veya müstahdem"
+      ],
+      [
+       "Şirket",
+       "Temsilciden sonra gelen veya evrak görevlisi, yoksa diğer çalışan"
+      ],
+      [
+       "Otel, hastane, yurt",
+       "Yeri yöneten veya o kısmın amiri"
+      ],
+      [
+       "Kışla",
+       "Er için en yakın üst"
+      ]
+     ]
+    },
+    {
+     "ad": "PTT mi, memur mu?",
+     "basliklar": [
+      "Durum",
+      "Yol"
+     ],
+     "satirlar": [
+      [
+       "Olağan tebligat",
+       "PTT"
+      ],
+      [
+       "Gecikmesinde zarar doğabilecek iş",
+       "Memur"
+      ],
+      [
+       "Aynı yerdeki iki resmî merci",
+       "Memur"
+      ],
+      [
+       "Kolluk eliyle",
+       "Mahalli mülki idare amirinin emriyle"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "Mahalli mülki idare amirinin emri olmadan kolluğa gönderilen tebliğ evrakı gönderen mercie iade edilir",
+     "anlam": "Kolluk."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "gerekli masrafın verilmemesi halinde talepten vazgeçilmiş sayılır",
+     "anlam": "Masraf."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "o şahsın kabulü halinde mümkündür",
+     "anlam": "Adres dışı."
+    },
+    {
+     "m": "34",
+     "f": "1",
+     "alinti": "görünüşüne nazaran onsekiz yaşından aşağı olmaması",
+     "anlam": "Yaş."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tebligat-yon-usul-k1",
+     "deste": "makam",
+     "on": "Kolluğa tebligatı kimin emriyle yaptırırız?",
+     "arka": "Mahalli mülki idare amirinin",
+     "m": "5"
+    },
+    {
+     "id": "tebligat-yon-usul-k2",
+     "deste": "kavram",
+     "on": "Masraf süresinde verilmezse ne olur?",
+     "arka": "Talepten vazgeçilmiş sayılır",
+     "m": "8"
+    },
+    {
+     "id": "tebligat-yon-usul-k3",
+     "deste": "kavram",
+     "on": "İkinci adres hangisidir?",
+     "arka": "Adres kayıt sistemindeki yerleşim yeri",
+     "m": "16"
+    },
+    {
+     "id": "tebligat-yon-usul-k4",
+     "deste": "sayi",
+     "on": "Muhatap yerine alacak kişi en az kaç yaşında görünmelidir?",
+     "arka": "18",
+     "m": "34"
+    },
+    {
+     "id": "tebligat-yon-usul-k5",
+     "deste": "makam",
+     "on": "Er ve erbaşa tebliğ kime yapılır?",
+     "arka": "Kıta komutanı gibi en yakın üste",
+     "m": "22"
+    },
+    {
+     "id": "tebligat-yon-usul-k6",
+     "deste": "kavram",
+     "on": "Otelde bulunamayan kişinin evrakı kime verilir?",
+     "arka": "Oteli yönetene veya kısım amirine",
+     "m": "27"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Tebliğ memurunun adımları",
+    "adimlar": [
+     {
+      "ad": "Bilinen son adres",
+      "sure": "İlk durak",
+      "ayrinti": "Beyan ve belgeler esas alınır (m.16)."
+     },
+     {
+      "ad": "Adres kayıt sistemi",
+      "sure": "İlk adres olmazsa",
+      "ayrinti": "Ayrıca adres araştırılmaz (m.16)."
+     },
+     {
+      "ad": "Muhatap",
+      "sure": "Önce kendisi",
+      "ayrinti": "Yoksa sayılan kişilere verilir (m.25, 26)."
+     },
+     {
+      "ad": "Yaş ve ehliyet",
+      "sure": "Görünüşe göre 18",
+      "ayrinti": "Anlaşılamayan kişiye verilmez (m.34)."
+     },
+     {
+      "ad": "Mazbata",
+      "sure": "Yerinde",
+      "ayrinti": "Kime, ne zaman, nerede verildiği yazılır (m.35)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kolluğa giden yol kaymakamdan geçer."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Parasını ver, tebliğ yürüsün."
+    }
+   ],
+   "tuzak": [
+    "Kolluğa doğrudan tebliğ evrakı gönderilmez.",
+    "Muhatap yerine alan kişinin yaşı kimliğe değil görünüşe göre değerlendirilir."
+   ]
+  },
+  {
+   "id": "tarih",
+   "ad": "Tebliğ tarihi, ilan, yurt dışı ve gümrük",
+   "dk": 30,
+   "maddeler": [
+    "31",
+    "32",
+    "33",
+    "35",
+    "37",
+    "41",
+    "43",
+    "48",
+    "49",
+    "52",
+    "53",
+    "54",
+    "55",
+    "58",
+    "62",
+    "67",
+    "69",
+    "79"
+   ],
+   "amac": "Tebliğin hangi gün yapılmış sayıldığını hesaplamak ve özel hâlleri tanımak.",
+   "anlatim": [
+    {
+     "b": "Kapıya ihbarname",
+     "m": [
+      "31",
+      "32",
+      "33"
+     ],
+     "p": [
+      "Adreste kimse o anda yoksa ya da evrakı almaktan kaçınıyorsa evrak muhtara, ihtiyar heyetine veya kolluğa bırakılır. Kapıya ihbarname yapıştırılır.",
+      "Tebliğ tarihi yapıştırma günüdür. İhbarname on gün asılı kalır, evrak üç ay saklanır; bu iki süre tebliğ tarihini değiştirmez."
+     ],
+     "ornek": "İhbarname 5 Mart’ta yapıştırıldı, muhatap evrakı 12 Mart’ta muhtardan aldı. Tebliğ tarihi 5 Mart’tır."
+    },
+    {
+     "b": "İlan",
+     "m": [
+      "48",
+      "49",
+      "52"
+     ],
+     "p": [
+      "Adres hiçbir yoldan bulunamıyorsa meçhul sayılır. Merci sebebini göstererek ilan kararı verir; ilan gazetede ve elektronik ortamda yapılır.",
+      "Evrak ayrıca bir ay mercide asılır. Tebliğ, son ilandan yedi gün sonra yapılmış sayılır; merci bu süreyi on beş günü aşmadan uzatabilir."
+     ],
+     "ornek": "Son ilan 1 Haziran’da yayımlandı ve merci başka süre belirlemedi. Tebliğ 8 Haziran’da yapılmış sayılır.",
+     "dikkat": "İlan son çaredir; adres araştırması yapılmadan ilana gidilmez."
+    },
+    {
+     "b": "Usulsüz tebliğ ve tatil",
+     "m": [
+      "53",
+      "54",
+      "55"
+     ],
+     "p": [
+      "Usule aykırı tebliğ kendiliğinden yok sayılmaz. Muhatap öğrenmişse geçerlidir ve onun söylediği öğrenme tarihi esas alınır. Öğrenmemişse tebliğ yapılmamış sayılır.",
+      "Tebligat gece, resmî tatilde ve adli tatilde de yapılabilir."
+     ],
+     "dikkat": "Karşı taraf “aslında daha önce öğrendi” diyerek başka tarih ispatlayamaz."
+    },
+    {
+     "b": "Yurt dışı",
+     "m": [
+      "41",
+      "43"
+     ],
+     "p": [
+      "Yurt dışındaki Türk vatandaşına konsolosluk aracılığıyla tebligat yapılabilir. Önce bildirim gönderilir ve otuz gün içinde başvurması istenir.",
+      "Kişi başvurmazsa otuzuncu günün bitiminde tebliğ yapılmış sayılır. Duruşma günü gibi belirli bir gün taşıyan evrak, o günden en az üç ay önce ilgili bakanlığa gönderilir."
+     ]
+    },
+    {
+     "b": "İdari ve gümrük tebligatı",
+     "m": [
+      "67",
+      "69"
+     ],
+     "p": [
+      "Yargı ve mali tebligatın dışında kalan her tebligat idari tebligattır. Kurumların günlük tebliğleri çoğunlukla bu gruptadır.",
+      "Gümrükte ilgilisi işlem yerinde bulunuyorsa ve gümrük mevzuatı izin veriyorsa evrakı görevli memur doğrudan tebliğ eder; PTT beklenmez."
+     ],
+     "ornek": "Muayene sırasında yükümlü temsilcisi oradadır. Mevzuat izin veriyorsa görevli memur tebliği orada yapabilir."
+    }
+   ],
+   "temel": [
+    "Aynı evrak, bırakılma biçimine göre farklı günde tebliğ edilmiş sayılır.",
+    "İlan son çaredir; önce adres araştırılır.",
+    "Gece ve tatil günü tebligat yapılabilir."
+   ],
+   "sinav": [
+    "Muhtara veya kolluğa bırakılan evrakta tebliğ tarihi, ihbarnamenin kapıya yapıştırıldığı gündür (m.32).",
+    "Evrakı alan muhtar onu üç ay saklar (m.33).",
+    "İhbarname kapıda on gün kalır (m.33).",
+    "İlanla tebliğ, son ilandan yedi gün sonra yapılmış sayılır; merci süreyi en çok on beş güne çıkarabilir (m.52).",
+    "Usulsüz tebliği muhatap öğrenmişse tebliğ geçerlidir, tarih onun beyan ettiği tarihtir (m.53).",
+    "Davada hasım olan kişiye muhatap adına tebliğ yapılmaz (m.62).",
+    "Gümrükte işlem yerinde bulunan ilgiliye görevli memur tebliğ edebilir (m.69)."
+   ],
+   "analiz": [
+    {
+     "m": "37",
+     "p": "Yazı yazamayan kişide önce sol elin başparmağı bastırılır; bu bir tanık huzurunda yapılır."
+    },
+    {
+     "m": "43",
+     "p": "Yurt dışındaki Türk vatandaşı bildirimden sonra otuz gün içinde başvurmazsa tebligat otuzuncu günün bitiminde yapılmış sayılır."
+    },
+    {
+     "m": "53",
+     "p": "Muhatabın öğrenme tarihini karşı taraf ispatlamaya çalışamaz; beyan esas alınır."
+    },
+    {
+     "m": "79",
+     "p": "Adres kayıt sistemine göre gönderilen zarf açık mavidir; renk, adresin türünü hemen gösterir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tebliğ ne zaman yapılmış sayılır?",
+     "basliklar": [
+      "Yol",
+      "Tarih"
+     ],
+     "satirlar": [
+      [
+       "Muhatabın eline verme",
+       "Verildiği gün"
+      ],
+      [
+       "Muhtara bırakma, kapıya ihbarname",
+       "İhbarnamenin yapıştırıldığı gün"
+      ],
+      [
+       "Geçici ayrılış, evrak alınmadı, kapıya ihbarname",
+       "Yapıştırmadan 15 gün sonra"
+      ],
+      [
+       "İlan",
+       "Son ilandan 7 gün sonra"
+      ],
+      [
+       "Usulsüz ama öğrenilmiş",
+       "Muhatabın beyan ettiği gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "32",
+     "f": "1",
+     "alinti": "kapısına yapıştırıldığı tarih, tebliğ tarihi sayılır",
+     "anlam": "İhbarname."
+    },
+    {
+     "m": "33",
+     "f": "2",
+     "alinti": "kapıya yapıştırılan ihbarname on gün süreyle kapıda kalır",
+     "anlam": "On gün."
+    },
+    {
+     "m": "52",
+     "f": "1",
+     "alinti": "son ilan tarihinden itibaren yedi gün sonra yapılmış sayılır",
+     "anlam": "İlan."
+    },
+    {
+     "m": "69",
+     "f": "1",
+     "alinti": "işlemin yapıldığı yerde hazır bulunan ilgiliye tebligat, bu işle görevli memurlar vasıtasıyla yapılır",
+     "anlam": "Gümrük."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tebligat-yon-tarih-k1",
+     "deste": "sure",
+     "on": "Muhtar evrakı ne kadar saklar?",
+     "arka": "Üç ay",
+     "m": "33"
+    },
+    {
+     "id": "tebligat-yon-tarih-k2",
+     "deste": "sure",
+     "on": "İhbarname kapıda kaç gün kalır?",
+     "arka": "10 gün",
+     "m": "33"
+    },
+    {
+     "id": "tebligat-yon-tarih-k3",
+     "deste": "sure",
+     "on": "İlanla tebliğ ne zaman yapılmış sayılır?",
+     "arka": "Son ilandan 7 gün sonra",
+     "m": "52"
+    },
+    {
+     "id": "tebligat-yon-tarih-k4",
+     "deste": "sure",
+     "on": "Merci ilan süresini en çok kaç güne çıkarır?",
+     "arka": "15 gün",
+     "m": "52"
+    },
+    {
+     "id": "tebligat-yon-tarih-k5",
+     "deste": "sure",
+     "on": "Belirli gün içeren evrak yurt dışı için ne kadar önce gönderilir?",
+     "arka": "En az üç ay",
+     "m": "41"
+    },
+    {
+     "id": "tebligat-yon-tarih-k6",
+     "deste": "kavram",
+     "on": "Adres kayıt sistemi zarfı ne renktir?",
+     "arka": "Açık mavi",
+     "m": "79"
+    },
+    {
+     "id": "tebligat-yon-tarih-k7",
+     "deste": "sure",
+     "on": "İki ilan arasında en az ne kadar olur?",
+     "arka": "Bir hafta",
+     "m": "49"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Sayılarla tebligat",
+    "olaylar": [
+     {
+      "sure": "7 gün",
+      "ad": "İlan",
+      "ayrinti": "Son ilandan sonra tebliğ yapılmış sayılır (m.52)."
+     },
+     {
+      "sure": "10 gün",
+      "ad": "İhbarname",
+      "ayrinti": "Kapıda asılı kalır (m.33)."
+     },
+     {
+      "sure": "15 gün",
+      "ad": "Geçici ayrılış",
+      "ayrinti": "Evrak kabul edilmezse yapıştırmadan sonra işler (m.29)."
+     },
+     {
+      "sure": "30 gün",
+      "ad": "Yurt dışındaki vatandaş",
+      "ayrinti": "Başvurmazsa süre sonunda tebliğ edilmiş sayılır (m.43)."
+     },
+     {
+      "sure": "3 ay",
+      "ad": "Saklama",
+      "ayrinti": "Evrakı alan muhtar veya kolluk saklar (m.33)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "7 ilan, 10 kapı, 15 ayrılış, 30 yurt dışı, 3 ay saklama."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Mavi zarf, kayıtlı adres."
+    }
+   ],
+   "tuzak": [
+    "Muhatabın evrakı muhtardan aldığı gün tebliğ tarihi değildir; kapıya yapıştırma günüdür.",
+    "İhbarnamenin on gün kapıda kalması tebliği on gün ertelemez."
+   ]
+  }
+ ]
+}
