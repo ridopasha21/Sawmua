@@ -19,7 +19,7 @@ D = P + 'data/68cd50cf13b876c2509a3d82/'
 ILAN = {
     'id': '2025', 'yil': 2025, 'ad': '2025 yılı görevde yükselme sınavı', 'soru': 80, 'secenek': 5, 'sure': 120, 'ortak': 40, 'ozel': 60,
     'gecme': 60, 'sozluGecme': 70, 'kesim': '2025-09-16', 'kontrol': '2026-12-24',
-    'puan': {'tam': 100, 'goturen': 0},
+    'puan': {'tam': 100, 'goturen': 0}, 'kisa': 'Görevde yükselme',
     'ozet': '80 soru, beş şık, 120 dakika. Soruların yüzde 40’ı ortak, yüzde 60’ı göreve özel konulardan. Yazılıda 60, sözlüde 70 alan başarılı sayıldı; başarı puanı ikisinin ortalamasıydı.',
     'puanNotu': 'Puan bu ilanın kuralıyla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez.',
     'dogrulama': 'Sınavda 16.09.2025 tarihine kadarki mevzuat esas alındı. Akademi’deki dersler ve sorular ise mevzuatın bugünkü metnine göredir. İlan, konu listesi ve kılavuz 24.12.2026’da resmî sitelerden okundu.',
@@ -30,6 +30,57 @@ ILAN = {
         {'ad': 'Sınav uygulama kılavuzu', 'url': 'https://asym.ankara.edu.tr/wp-content/uploads/sites/372/2025/10/TICARET-BAKANLIGI-GY-YAZILI-SINAVI-UYGULAMA-KILAVUZU_13.12.2025_-1.pdf'},
     ],
 }
+# Müşavirlik sınavları: başlıklar ve oranlar Gümrük Yönetmeliği m.566-568'den, biçim son açık kılavuzdan (2022) elle yazıldı.
+# Yönetmelik düzenlemeleri tek tek saymaz; başlık altındaki belgeleri biz eşledik ve bunu ekranda söylüyoruz.
+YONETMELIK = {'ad': 'Gümrük Yönetmeliği m.566-571', 'url': 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13472&MevzuatTur=7&MevzuatTertip=5'}
+KILAVUZ22 = {'ad': '2022 sınavı uygulama kılavuzu (PDF)', 'url': 'https://ticaret.gov.tr/data/633ad82213b876e24815bb62/G%C3%BCmr%C3%BCk%20M%C3%BC%C5%9Favir%20ve%20M%C3%BC%C5%9Favir%20Yard%C4%B1mc%C4%B1l%C4%B1%C4%9F%C4%B1%20S%C4%B1nav%20Uygulama%20K%C4%B1lavuzu%202022.pdf'}
+DUYURU26 = {'ad': '2026 sınavı duyurusu', 'url': 'https://ticaret.gov.tr/duyurular/2026-yili-gumruk-musavirligi-ve-gumruk-musavir-yardimciligi-sinavi-duyurusu'}
+GUMRUK = [
+    ('4458 sayılı Gümrük Kanunu', '4458'), ('Gümrük Yönetmeliği', 'gy'), ('Gümrük müşavirliği mesleği (Kanun m.225-230, Yönetmelik m.561-573)', 'musavirlik'),
+    ('2009/15481 sayılı Karar: muafiyetler ve geçici ithalat', 'muafiyet'), ('Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği', 'kolay'),
+    ('Gümrüksüz Satış Mağazaları Yönetmeliği', 'gsm'), ('Tasfiye Yönetmeliği', 'tasfiye'), ('Gümrük Uzlaşma Yönetmeliği', 'uzlasma'),
+    ('Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği', 'sonkontrol'), ('Konteynerlerle İlgili Gümrük Sözleşmesi Yönetmeliği', 'konteyner'),
+    ('Gümrük genel tebliğleri (transit, geçici ithalat, hariçte işleme, posta ve hızlı kargo)', None), ('Yetkilendirilmiş Gümrük Müşavirliği Tebliği', None),
+]
+KACAK = [
+    ('5607 sayılı Kaçakçılıkla Mücadele Kanunu', '5607'), ('Elkonulan Eşya ve Alıkonulan Taşıtlar Yönetmeliği', 'elkoyma'),
+    ('Kaçak eşya yakalayanlara ikramiye yönetmeliği', 'ikramiye'), ('Kaçakçılık mahkûmiyetlerinin ilanı yönetmeliği', 'ilan'),
+]
+DISMALI = [
+    ('İthalat Rejimi Kararı ve 3577 sayılı Kanun (damping, sübvansiyon)', 'ithalat'), ('İhracat Yönetmeliği', 'ihracatyon'), ('2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun', '2976'),
+    ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 'sinirtic'), ('3218 sayılı Serbest Bölgeler Kanunu', '3218'), ('Dahilde işleme rejimi', None), ('1567 sayılı Kanun ve kambiyo mevzuatı', None),
+    ('3065 sayılı KDV Kanunu', '3065'), ('4760 sayılı ÖTV Kanunu', '4760'), ('6183 sayılı Kanun (kamu alacağının tahsili)', '6183'),
+    ('Uluslararası anlaşmalar (TIR, ATA, ortak transit)', None), ('AB mevzuatının gümrüğe ilişkin hükümleri (Gümrük Birliği)', None),
+    ('474 sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun', '474'), ('Türk Gümrük Tarife Cetveli ve İzahnamesi', None),
+]
+
+
+def musavir():
+    """İki müşavirlik sınavı: tek kadrolu ilan gibi durur, aynı ekranları kullanır."""
+    k = lambda l: [{'ad': a, **({'ders': d} if d else {})} for a, d in l]  # noqa: E731
+    ortak = {
+        'tur': 'musavirlik', 'yil': 2022, 'soru': 100, 'secenek': 5, 'sure': 150, 'gecme': 70, 'kesim': None, 'kontrol': '2026-12-24', 'puan': {'tam': 100, 'goturen': 0},
+        'agirlik': {'4458': 5, 'gy': 5, '5607': 2},
+        'uyari': 'Konu başlıkları ve oranlar Gümrük Yönetmeliği’nden, soru sayısı ve süre açık adresteki son kılavuzdan (2022) alındı. Yeni sınavın kılavuzunda bunlar değişebilir.',
+        'puanNotu': 'Puan 2022 kılavuzundaki kuralla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez; 70 alan başarılı sayılır.',
+        'dogrulama': 'Yönetmelik düzenlemeleri tek tek saymaz; başlıkların altındaki kanun ve yönetmelikleri biz eşledik. Derslerin denemedeki ağırlığı da resmî değildir: Gümrük Kanunu ve Yönetmeliği öne alındı. Son sınav 15.11.2026’da yapıldı.',
+        'kaynaklar': [YONETMELIK, KILAVUZ22, DUYURU26],
+    }
+    return [
+        {**ortak, 'id': 'gmy', 'ad': 'Gümrük müşavir yardımcılığı sınavı', 'kisa': 'Müşavir yardımcılığı', 'ortak': 20, 'ozel': 80, 'ortakEsit': True, 'sozluGecme': None,
+         'adlar': {'ortak': 'Genel yetenek ve genel kültür', 'ozel': 'Meslek konuları'},
+         'ozet': '100 soru, beş şık, 150 dakika. Soruların yüzde 20’si genel yetenek ve genel kültür, yüzde 80’i gümrük ve kaçakçılık mevzuatından. 70 alan başarılı sayılır; sözlüsü yoktur.',
+         'sozlu': 'Müşavir yardımcılığı sınavının sözlüsü yoktur; yalnız yazılı yapılır. Aşağıdaki sorularla yine de konuyu anlatmayı deneyebilirsin.',
+         'ortakKonular': k([('Türkçe', None), ('Matematik', None), ('T.C. İnkılap Tarihi ve Atatürkçülük', None), ('Vatandaşlık bilgisi: Anayasa', 'anayasa')]),
+         'kadrolar': [{'id': 'gmy', 'ad': 'Gümrük müşavir yardımcılığı', 'konular': k(GUMRUK + KACAK)}]},
+        {**ortak, 'id': 'gm', 'ad': 'Gümrük müşavirliği sınavı', 'kisa': 'Gümrük müşavirliği', 'ortak': 0, 'ozel': 100, 'sozluGecme': 70,
+         'adlar': {'ortak': '', 'ozel': 'Sınav konuları'},
+         'ozet': '100 soru, beş şık, 150 dakika. Gümrük ve kaçakçılık mevzuatına dış ticaret, kambiyo, vergi, uluslararası anlaşmalar ve Tarife Cetveli eklenir. Yazılıda 70 alan sözlüye girer.',
+         'sozlu': 'Müşavirlikte yazılıyı kazananlar sözlüye girer: bilgi 60, ifade ve muhakeme 20, mesleğe uygunluk 10, genel yetenek ve genel kültür 10 puan. Ortalaması 70 olan başarılıdır (Gümrük Yönetmeliği m.566). Aşağıdaki sorular görevde yükselme için hazırlandı; gümrük konuları burada da işine yarar.',
+         'ortakKonular': [], 'kadrolar': [{'id': 'gm', 'ad': 'Gümrük müşavirliği', 'konular': k(GUMRUK + KACAK + DISMALI)}]},
+    ]
+
+
 # Sayfa numarası → listede görünecek kısa kadro adı.
 AD = {
     1: 'Şube Müdürü (iç ticaret)', 2: 'Şef (iç ticaret)', 3: 'Şube Müdürü ve Dış Ticaret İşlemleri Müdürü', 4: 'Şef (dış ticaret)', 5: 'Şube Müdürü (gümrük)',
@@ -138,7 +189,7 @@ def main():
     if set(kadrolar) != set(AD) or not ilan.get('ortakKonular'):
         sys.exit('Tablodaki sayfalar beklenenden farklı; AD listesini ilana göre güncelle.')
     ilan['kadrolar'] = [kadrolar[n] for n in ONCE + [n for n in AD if n not in ONCE]]
-    veri = {'uyari': 'Yeni sınavın ilanı daha yayımlanmadı. Aşağıdaki liste 2025 ilanındandır ve örnek müfredattır; bir sonraki sınavda konular, soru sayısı ve kurallar değişebilir.', 'ilanlar': [ilan]}
+    veri = {'uyari': 'Yeni sınavın ilanı daha yayımlanmadı. Aşağıdaki liste 2025 ilanındandır ve örnek müfredattır; bir sonraki sınavda konular, soru sayısı ve kurallar değişebilir.', 'ilanlar': [ilan, *musavir()]}
     with open(os.path.join(KOK, 'data/akademi/kadrolar.json'), 'w') as f:
         json.dump(veri, f, ensure_ascii=False, indent=1)
         f.write('\n')

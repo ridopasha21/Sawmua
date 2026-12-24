@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye müşavir yardımcılığı ve müşavirlik sınavları
+
+- Proje sahibinin isteğiyle Akademi üç sınava hazırlıyor: görevde yükselme, gümrük müşavir yardımcılığı ve gümrük müşavirliği. Sınav “Hedef sınav” ekranından seçilir; dersler, plan, deneme (100 soru, 150 dakika) ve çıkmış sorular ona göre değişir.
+- Konular, oranlar ve geçme puanı Gümrük Yönetmeliği m.566-571’den; soru sayısı ve süre açık adresteki son kılavuzdan (2022). Başlıkların altındaki düzenlemeleri ve denemedeki ders ağırlığını biz belirledik; ekranda yazıyor.
+- Yeni ders: Gümrük Müşavirliği Mesleği ve Sınavı (2 konu, 12 soru, 14 hafıza kartı). Toplam 52 ders, 804 soru.
+- Hazır olmayan konular listede açıkça görünür: Türkçe, matematik, İnkılap Tarihi, kambiyo, uluslararası anlaşmalar, Tarife Cetveli İzahnamesi ve genel tebliğler.
+
 ## 24.12.2026: Akademi’ye yedi göreve özel ders daha
 
 - 640 sayılı KHK (yürürlükte kalan maddeler), 5326 sayılı Kabahatler Kanunu’nun genel hükümleri, Devlet Memurları Disiplin Yönetmeliği, Hastalık Raporları ile Hastalık ve Refakat İzni Yönetmeliği, Kaçakçılık Mahkûmiyeti Kesinleşenlerin İlanı Yönetmeliği, Sonradan Kontrol Yönetmeliği ve İhracat Yönetmeliği. 9 konu, 53 soru, 56 hafıza kartı. Toplam 51 ders, 792 soru.

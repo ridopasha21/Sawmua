@@ -47,8 +47,17 @@ test('Akademi: ilan verisi kadroları, ortak ve özel konuları ve kesim tarihin
   assert.match(icerik.kadrolar.uyari, /örnek müfredat/);
 });
 
+test('Akademi: müşavirlik sınavları Yönetmelikteki oran, puan ve konularla durur', () => {
+  const [, y, m] = icerik.kadrolar.ilanlar, ders = i => new Set(i.kadrolar[0].konular.map(k => k.ders).filter(Boolean));
+  assert.deepEqual([y.id, y.ortak, y.ozel, y.gecme, y.sozluGecme], ['gmy', 20, 80, 70, null]);
+  assert.deepEqual([m.id, m.ortak, m.ozel, m.gecme, m.sozluGecme], ['gm', 0, 100, 70, 70]);
+  for (const x of ['4458', 'gy', '5607', 'musavirlik']) assert.ok(ders(y).has(x) && ders(m).has(x), x);
+  for (const x of ['3065', 'ithalat', '474']) assert.ok(!ders(y).has(x) && ders(m).has(x), x); // m.567/2: yardımcılık yalnız (a) ve (b) bentlerinden sorar.
+  for (const i of [y, m]) { assert.ok(icerik.cikmis.kayitlar.some(k => k.ilan === i.id)); for (const k of i.kaynaklar) assert.match(new URL(k.url).hostname, /\.gov\.tr$/); }
+});
+
 test('Akademi: her hazır ders ilandaki bir konuya bağlı ve internetsiz listede var', () => {
-  const [i] = icerik.kadrolar.ilanlar, bagli = new Set([...i.ortakKonular, ...i.kadrolar.flatMap(k => k.konular)].map(k => k.ders).filter(Boolean));
+  const bagli = new Set(icerik.kadrolar.ilanlar.flatMap(i => [...i.ortakKonular, ...i.kadrolar.flatMap(k => k.konular)]).map(k => k.ders).filter(Boolean));
   assert.deepEqual([...bagli].sort(), [...A.DERSLER].sort());
   const sw = readFileSync(new URL('../akademi/sw.js', import.meta.url), 'utf8'); assert.deepEqual(JSON.parse(/DERS = (\[[^\]]+\])/.exec(sw)[1].replaceAll("'", '"')), [...A.DERSLER]);
 });

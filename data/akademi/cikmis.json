@@ -106,6 +106,7 @@
   },
   {
    "id": "2018-musavir-yardimcisi",
+   "ilan": "gmy",
    "yil": 2018,
    "sinav": "baska",
    "kurum": "Millî Eğitim Bakanlığı",
@@ -118,6 +119,7 @@
   },
   {
    "id": "2018-musavir",
+   "ilan": "gm",
    "yil": 2018,
    "sinav": "baska",
    "kurum": "Millî Eğitim Bakanlığı",
