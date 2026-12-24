@@ -1,0 +1,303 @@
+{
+ "id": "gemigiris",
+ "ad": "Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik",
+ "kisa": "Gemilere Giriş Yönetmeliği",
+ "belge": "3.5.51806",
+ "aciklama": "Yurt dışı seferi yapan gemilere girme belgesi, gümrük muhafaza vizesi ve belgesiz girebilenler.",
+ "konular": [
+  {
+   "id": "belge",
+   "ad": "Gemiye giriş belgesi ve belgesiz girebilenler",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "14",
+    "15",
+    "16",
+    "20"
+   ],
+   "amac": "Dış hatlara sefer yapan gemiye kimin hangi belgeyle girebileceğini ve gümrük muhafazanın rolünü öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kural neden var?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Yönetmelik üç amaç sayar: millî emniyet, gümrük haklarının korunması ve giriş çıkışta düzen.",
+      "Gemide henüz gümrüklenmemiş eşya bulunur. Gemiye giren kişi sayısı ve kapısı belirli olursa bu eşyanın gizlice çıkarılması zorlaşır."
+     ]
+    },
+    {
+     "b": "Yıllık belge",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Acenteler, armatörler, klas kuruluşları, kumanyacılar gibi işi gemide süren kişilere bir yıllık belge verilir. Belge takvim yılına bağlıdır: 1 Ocak’ta başlar, 31 Aralık’ta biter.",
+      "Yenisi gelene kadar eskisi geçerlidir; ancak bu kolaylık mart ayı sonunda biter."
+     ],
+     "ornek": "Acente memurunun 2026 belgesi var, yenisi çıkmadı. 20 Şubat 2027’de gemiye girebilir; nisan ayında eski belgeyle giremez."
+    },
+    {
+     "b": "Geçici belge ve başvuru",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Tamirat, gece bekçiliği gibi geçici iş için belge yalnız o iş için ve iş bitene kadar geçerlidir. Başvuru en büyük mülkiye amirine dilekçeyle yapılır; altı fotoğraf ve iki nüfus cüzdanı örneği eklenir.",
+      "Amir, gümrük muhafaza teşkilatından ve ilgili yerlerden soruşturma yaptırır; sonuç olumluysa belge verilir."
+     ]
+    },
+    {
+     "b": "Gümrük muhafazanın vizesi",
+     "m": [
+      "4",
+      "9"
+     ],
+     "p": [
+      "Kaçakçılığı önleme sorumluluğu gümrük muhafazada olduğu ve sabıkalı kaçakçı kayıtları orada tutulduğu için her belge Gümrük Muhafaza Müdürlüğünden vize alır.",
+      "Soruşturması olumlu bitmeyen gemiye giremez. Sonradan kaçakçılık gibi bir sebep çıkarsa belge geri alınır ve kişiye bir daha belge verilmez."
+     ],
+     "dikkat": "Belge almış olmak kalıcı bir hak değildir."
+    },
+    {
+     "b": "Belgeyle ne yapılamaz?",
+     "m": [
+      "5",
+      "6",
+      "7"
+     ],
+     "p": [
+      "Belge yalnız iş içindir; yolcu karşılamak ya da uğurlamak için kullanılamaz. Belge sahibi yabancıysa, yabancılara yasak işleri de yapamaz.",
+      "Giriş çıkış yalnız yolcu salonundan ve gümrük kontrolündeki yerlerden olur; her geçişte belge memura gösterilir."
+     ]
+    },
+    {
+     "b": "Belge aranmayanlar ve özel izinler",
+     "m": [
+      "10",
+      "14",
+      "15",
+      "16",
+      "20"
+     ],
+     "p": [
+      "Mahallin en büyük mülki ve askeri amiri, emniyet müdürü, jandarma komutanı ve savcı gibi kişiler belgesiz girer. Milletvekili gerekirse kimliğini gösterir; elçi ve konsoloslar kimlik belgesini ibraz eder.",
+      "Hasta ya da malul yolcunun yakını, zabıta amiri ile gümrük başmüdürünün birlikte verdiği izin kâğıdıyla girebilir. Sarı basın kartlı gazeteci de yetkili makam sakınca görmezse kartıyla girebilir."
+     ],
+     "dikkat": "Sağlıklı bir yolcunun yakını, gemiye çıkarak uğurlama yapamaz."
+    }
+   ],
+   "temel": [
+    "Yurt dışından gelen gemi, limanda durduğu sırada da gümrük kontrolü altındadır.",
+    "Gemiye herkes girip çıkabilseydi vergisiz eşya kolayca dışarı taşınırdı.",
+    "Yönetmelik bu yüzden girişi belgeye ve belirli kapılara bağlar."
+   ],
+   "sinav": [
+    "Görevi sürekli olanlara bir yıllık izin belgesi verilir; belge 1 Ocak ile 31 Aralık arasında geçerlidir (m.2).",
+    "Geçici iş için işin sonuna kadar geçerli geçici belge verilir (m.3).",
+    "Başvuru, mahallin en büyük mülkiye amirine yapılır (m.3).",
+    "Belgeleri Gümrük Muhafaza Müdürlüğü vize eder (m.4).",
+    "Belge yolcu karşılamak veya uğurlamak için kullanılamaz (m.5).",
+    "Giriş çıkış yolcu salonundan ve gümrük kontrolündeki yerlerden yapılır (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Eski yıllık belge, yenisi alınıncaya kadar geçerlidir; ama yeni belge o yılın mart ayı sonuna kadar alınmalıdır."
+    },
+    {
+     "m": "4",
+     "p": "Vize gümrük muhafazanındır, çünkü sabıkalı kaçakçıların kaydını o tutar."
+    },
+    {
+     "m": "9",
+     "p": "Kaçakçılık gibi sebeple belgesi geri alınana bir daha belge verilmez."
+    },
+    {
+     "m": "10",
+     "p": "Yolcu yakını yalnız hasta ve malul yolcuya refakat için, müşterek izinle girebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yıllık ve geçici belge",
+     "basliklar": [
+      "Konu",
+      "Yıllık belge",
+      "Geçici belge"
+     ],
+     "satirlar": [
+      [
+       "Kime?",
+       "Acente, armatör, kumanyacı gibi sürekli görevliye",
+       "Tamirat, gece bekçiliği gibi geçici işe geleni"
+      ],
+      [
+       "Ne kadar?",
+       "1 Ocak ile 31 Aralık arası",
+       "Hizmetin sonuna kadar"
+      ],
+      [
+       "Nereye başvurulur?",
+       "En büyük mülkiye amirine",
+       "En büyük mülkiye amirine"
+      ]
+     ]
+    },
+    {
+     "ad": "Belgesiz girebilenler",
+     "basliklar": [
+      "Kişi",
+      "Nasıl girer?"
+     ],
+     "satirlar": [
+      [
+       "Mahallin en büyük mülki ve askeri amiri, savcı, emniyet müdürü",
+       "İzin belgesi olmadan serbestçe"
+      ],
+      [
+       "Milletvekili",
+       "Gerekirse kimliğini göstererek"
+      ],
+      [
+       "Elçi ve konsolos",
+       "Kimlik belgesini ibraz ederek"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "1",
+     "alinti": "bir yıl süreli izin belgesi verilir",
+     "anlam": "Yıllık belge."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "Gümrük Muhafaza Müdürlüğünce vize olunması gerekir",
+     "anlam": "Vize makamı."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "yolcu karşılamak veya uğurlamak maksadiyle istimal olunmaz",
+     "anlam": "Yasak kullanım."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "belgeleri geri alınır ve bir daha yenisi verilmez",
+     "anlam": "Kaçakçılığın sonucu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gemigiris-belge-k1",
+     "deste": "sure",
+     "on": "Yıllık belge hangi tarihler arasında geçerli?",
+     "arka": "1 Ocak ile 31 Aralık",
+     "m": "2"
+    },
+    {
+     "id": "gemigiris-belge-k2",
+     "deste": "sure",
+     "on": "Yeni yıllık belge en geç ne zaman alınır?",
+     "arka": "Mart ayı sonuna kadar",
+     "m": "2"
+    },
+    {
+     "id": "gemigiris-belge-k3",
+     "deste": "makam",
+     "on": "Başvuru kime yapılır?",
+     "arka": "Mahallin en büyük mülkiye amirine",
+     "m": "3"
+    },
+    {
+     "id": "gemigiris-belge-k4",
+     "deste": "makam",
+     "on": "Belgeyi kim vize eder?",
+     "arka": "Gümrük Muhafaza Müdürlüğü",
+     "m": "4"
+    },
+    {
+     "id": "gemigiris-belge-k5",
+     "deste": "sayi",
+     "on": "Dilekçeye kaç fotoğraf eklenir?",
+     "arka": "Altı",
+     "m": "3"
+    },
+    {
+     "id": "gemigiris-belge-k6",
+     "deste": "kavram",
+     "on": "Belgeyle yolcu karşılanır mı?",
+     "arka": "Hayır",
+     "m": "5"
+    },
+    {
+     "id": "gemigiris-belge-k7",
+     "deste": "kavram",
+     "on": "Kaçakçılık nedeniyle belgesi alınan?",
+     "arka": "Bir daha belge alamaz",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Belge nasıl alınır?",
+    "adimlar": [
+     {
+      "ad": "Dilekçe",
+      "sure": "Altı fotoğraf",
+      "ayrinti": "En büyük mülkiye amirine verilir (m.3)."
+     },
+     {
+      "ad": "Soruşturma",
+      "sure": "İnceleme",
+      "ayrinti": "Gümrük muhafaza ve ilgili yerlerden sorulur (m.3)."
+     },
+     {
+      "ad": "Vize",
+      "sure": "Kaçakçı kaydına bakılır",
+      "ayrinti": "Gümrük Muhafaza Müdürlüğü vize eder (m.4)."
+     },
+     {
+      "ad": "Belge",
+      "sure": "Yıllık veya geçici",
+      "ayrinti": "İşin durumuna göre verilir (m.2, 3)."
+     },
+     {
+      "ad": "Giriş",
+      "sure": "Her seferinde",
+      "ayrinti": "Belge memura gösterilir (m.7)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Belge iş içindir, çiçekle karşılama için değil."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 yıl belge, mart sonu yenileme, 6 fotoğraf."
+    }
+   ],
+   "tuzak": [
+    "Başvuru gümrük müdürüne değil, mülkiye amirine yapılır; gümrük muhafaza vize eder.",
+    "Belgenin süresi verildiği günden değil, takvim yılına göre hesaplanır."
+   ]
+  }
+ ]
+}

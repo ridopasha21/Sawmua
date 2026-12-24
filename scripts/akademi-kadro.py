@@ -175,6 +175,11 @@ DERS = [
     (r'815 sayılı t', 'kabotaj'),
     (r'hariçte işleme rejimi mevzuatı', 'haricisleme'),
     (r'dahilde işleme rejimi', 'dahildeisleme'),
+    (r'6136 sayılı', '6136'),
+    (r'2313 sayılı', '2313'),
+    (r'2863 sayılı', '2863'),
+    (r'dış hatlara sefer', 'gemigiris'),
+    (r'türkiye limanları ve iskeleleri arasında deniz', 'denizgozetim'),
 ]
 
 
