@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye teknik düzenlemeler, ilave gümrük vergisi, tarife tebliğleri ve AKÇT
+
+- Sekiz yeni ders: Teknik Düzenlemeler Rejimi Kararı (6038), Dış Ticarette Teknik Düzenlemeler Yönetmeliği, İlave Gümrük Vergisi Kararı (3351), Yüklenme Senedi (Muhasebat 84), Tarife İzahnamesi (Seri 4), Tarife Açıklama Notları (Seri 6), AKÇT Anlaşması ve 1/95 sayılı Kararın 7 numaralı eki (idari yardımlaşma).
+- 13 konu, 69 soru. Akademi’de artık 196 ders, 2683 soru var.
+- 6038 sayılı Kararın resmî sitede yalnız taranmış PDF’i var; metin oradan okundu, müeyyide maddesi sayfa görüntüsüyle karşılaştırıldı. Karar değişirse elle yenilenir.
+
 ## 25.12.2026: Akademi’ye harcama yetkilileri, TAREKS, Taşıt ve Sivil Savunma kanunları
 
 - Altı yeni ders: Harcama Yetkilileri, Fazla Ödenen Aylık (Muhasebat 83), TAREKS (2025/28), Esnaf Oda Kaydı, 237 sayılı Taşıt Kanunu ve 7126 sayılı Sivil Savunma Kanunu.

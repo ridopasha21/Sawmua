@@ -1,0 +1,493 @@
+{
+ "id": "teknikyon",
+ "ad": "Dış Ticarette Teknik Düzenlemeler Yönetmeliği",
+ "kisa": "Dış Ticarette Teknik Düzenlemeler",
+ "belge": "7.5.40282",
+ "aciklama": "İhracat ve ithalatta ürün denetiminin adımları, uygunluk belgesi, TAREKS numarası, komisyon ve müeyyideler.",
+ "konular": [
+  {
+   "id": "ihracat",
+   "ad": "İhracat denetimi ve ihraç edilen ürünler",
+   "dk": 35,
+   "maddeler": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Tarım ürünü ihracatında denetim adımlarını, AB ve AB dışı ayrımını ve komisyonu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Başvurudan denetime",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "İhracatçı ya da temsilcisi ilgili ürün güvenliği denetimleri müdürlüğüne başvurur. Denetim en geç 24 saat içinde depo, antrepo veya işleme yerinden en elverişli olanında yapılır. Taze ürün beklerse bozulur; süre bu yüzden saatle belirlenmiştir.",
+      "Denetimde ihracatçı veya temsilcisi hazır bulunur. En çok dört takım numune alınır. Gerekirse ürün yeniden denetlenir."
+     ],
+     "dikkat": "Dört takım üst sınırdır; daha azı alınabilir."
+    },
+    {
+     "b": "Uygunluk belgesi ve numuneler",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Ürün uygunsa ihracatçıya gümrük idaresine sunulmak üzere uygunluk belgesi verilir. Belge kâğıtta da elektronik ortamda da olabilir. Parti numarasının belgeye yazılması, belge ile malı birbirine bağlar.",
+      "Numuneler Bakanlığın belirlediği süre boyunca ya da alıcı ile satıcı arasındaki anlaşmazlık çözülene kadar saklanır. Sonraki 15 gün içinde geri alınabilir."
+     ]
+    },
+    {
+     "b": "İstisna, takvim ve ihraç yasağı",
+     "m": [
+      "8",
+      "9",
+      "10"
+     ],
+     "p": [
+      "İthalatçının talebi belgelenirse Bakanlık standardın bazı maddelerinde istisna tanıyabilir. Yaş meyve ve sebze gibi ürünlerde kesim, toplama ve ihraç tarihini belirlemek üzere komisyon kurulabilir; firmalar bu tarihlere uymak zorundadır.",
+      "Uygunluk belgesi yoksa, süresi geçmişse, ambalajda parti numarası ve resmî işaret bulunmuyorsa ya da komisyon kararına uyulmamışsa ürün ihraç edilemez."
+     ],
+     "ornek": "Komisyon bir bölgede narenciye kesimini belirli bir günden sonra başlatmışsa, daha önce toplanan ürün uygunluk belgesi olsa bile ihraç edilemez."
+    },
+    {
+     "b": "AB'ye ihraç edilen ürün",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "AB'ye ihraç edilen ürün Türkiye'de piyasaya arz edilmiş sayılır ve iç piyasadaki gözetim ve denetim yoluyla incelenir. Sonuç Bakanlığa acilen bildirilir.",
+      "Bir AB ülkesi uygunsuzluk tespit ederse Türkiye'deki yetkili kuruluşun kendi denetim sonucu esas alınır. Burada hiçbir tespit yapılamıyorsa AB ülkesinin tespitine dayanılır."
+     ],
+     "dikkat": "Öncelik sırası sorulur: önce Türkiye'deki tespit, o yoksa AB ülkesininki."
+    },
+    {
+     "b": "AB dışına ihracatta iddia ve komisyon",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Bakanlığa ulaşan iddia üzerine ilgili kurumlardan ve ticaret müşavirliğinden bilgi istenir, ihracatçının yazılı savunması alınır. Dosyayı komisyon değerlendirir.",
+      "Komisyonda başkanla birlikte dört üye bulunur: başkan, Ürün Güvenliği ve Denetimi, İhracat ve Gümrükler genel müdürlüklerinin birer temsilcisi. İlk toplantıda tam sayı, ikinci toplantıda salt çoğunluk aranır. Karar oy çokluğuyla alınır, müeyyide bakan yardımcılığının onayıyla uygulanır."
+     ],
+     "ornek": "İlk toplantıya dört üyeden üçü gelirse toplantı ertelenir. İkinci toplantıya yine üç üye gelirse salt çoğunluk sağlandığı için komisyon toplanır.",
+     "dikkat": "Toplantı yeter sayısı ile karar yeter sayısını karıştırma."
+    }
+   ],
+   "temel": [
+    "Denetimi ticaret denetmenleri yapar, başvuruyu ihracatçı ya da temsilcisi yapar.",
+    "Uygun bulunan ürüne uygunluk belgesi verilir.",
+    "AB dışına ihraç edilen ürün için gelen iddiayı komisyon değerlendirir."
+   ],
+   "sinav": [
+    "Denetim en geç 24 saat içinde yapılır (m.5).",
+    "Numune en çok dört takım alınabilir (m.5).",
+    "Saklama süresi bitince numune 15 gün içinde geri alınabilir (m.7).",
+    "Komisyon başkan dahil dört üyeden oluşur (m.13).",
+    "Komisyon ilk toplantıda üye tam sayısıyla, ikinci toplantıda salt çoğunlukla toplanır (m.13).",
+    "Müeyyide kararı bakan yardımcılığı onayıyla uygulanır (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Belge var olsa bile süresi geçmişse ya da ambalajda parti numarası yoksa ürün ihraç edilemez."
+    },
+    {
+     "m": "11",
+     "p": "AB üyesi ülke uygunsuzluk bildirirse önce Türkiye'deki yetkili kuruluşun tespiti esas alınır; o tespit yapılamazsa AB ülkesininki geçer."
+    },
+    {
+     "m": "8",
+     "p": "Standart maddelerine istisna, ithalatçının talebinin belgelenmesine bağlıdır; ihracatçının kendi isteği yetmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "AB ve AB dışı ihracat",
+     "basliklar": [
+      "Ölçüt",
+      "AB üyesi ülke",
+      "AB dışı ülke"
+     ],
+     "satirlar": [
+      [
+       "Hukuki durum",
+       "Piyasaya arz edilmiş sayılır",
+       "Güvenli, tağşişsiz, yanıltmayan etiketli olmalı"
+      ],
+      [
+       "İnceleme yolu",
+       "Piyasa gözetimi ve denetimi",
+       "Bilgi toplama, savunma, komisyon"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler ve sayılar",
+     "basliklar": [
+      "Konu",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "Denetimin yapılması",
+       "En geç 24 saat"
+      ],
+      [
+       "Numune",
+       "En çok dört takım"
+      ],
+      [
+       "Numuneyi geri alma",
+       "Saklama süresinin bitiminden itibaren 15 gün"
+      ],
+      [
+       "Komisyon",
+       "Başkan dahil dört üye"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "en geç yirmi dört saat içinde",
+     "anlam": "Denetim süresi."
+    },
+    {
+     "m": "5",
+     "f": "4",
+     "alinti": "dört takımı geçmemek üzere",
+     "anlam": "Numune sınırı."
+    },
+    {
+     "m": "13",
+     "f": "3",
+     "alinti": "İkinci toplantıda salt çoğunluk aranır",
+     "anlam": "Toplantı yeter sayısı."
+    },
+    {
+     "m": "13",
+     "f": "4",
+     "alinti": "Karar oy çokluğuyla alınır",
+     "anlam": "Karar yeter sayısı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "teknikyon-ihracat-k1",
+     "deste": "sure",
+     "on": "İhracat denetimi en geç ne kadar sürede yapılır?",
+     "arka": "24 saat",
+     "m": "5"
+    },
+    {
+     "id": "teknikyon-ihracat-k2",
+     "deste": "sayi",
+     "on": "En çok kaç takım numune alınır?",
+     "arka": "Dört",
+     "m": "5"
+    },
+    {
+     "id": "teknikyon-ihracat-k3",
+     "deste": "sure",
+     "on": "Saklama süresi bitince numune kaç gün içinde geri alınabilir?",
+     "arka": "15 gün",
+     "m": "7"
+    },
+    {
+     "id": "teknikyon-ihracat-k4",
+     "deste": "sayi",
+     "on": "AB dışı ihracat iddialarını değerlendiren komisyon kaç üyelidir?",
+     "arka": "Başkan dahil dört",
+     "m": "13"
+    },
+    {
+     "id": "teknikyon-ihracat-k5",
+     "deste": "makam",
+     "on": "Komisyon raporuna dayalı müeyyide kimin onayıyla uygulanır?",
+     "arka": "Bakan yardımcılığı",
+     "m": "13"
+    },
+    {
+     "id": "teknikyon-ihracat-k6",
+     "deste": "makam",
+     "on": "Komisyona kim başkanlık eder?",
+     "arka": "Ürün Güvenliği ve Denetimi Genel Müdürü ya da görevlendireceği yardımcısı",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Tarım ürünü ihracatında denetim",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "ayrinti": "İhracatçı ya da temsilcisi müdürlüğe başvurur"
+     },
+     {
+      "ad": "Denetim",
+      "ayrinti": "En geç 24 saat içinde, ihracatçı hazırken"
+     },
+     {
+      "ad": "Numune",
+      "ayrinti": "En çok dört takım"
+     },
+     {
+      "ad": "Belge",
+      "ayrinti": "Uygunsa uygunluk belgesi"
+     },
+     {
+      "ad": "Gümrük",
+      "ayrinti": "Belge gümrük idaresine sunulur"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "24 saat, 4 takım, 15 gün, 4 üye."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce tam kadro, olmazsa salt çoğunluk."
+    }
+   ],
+   "tuzak": [
+    "Dört takım alt sınır sanılır; üst sınırdır.",
+    "Komisyon salt çoğunlukla ancak ikinci toplantıda toplanabilir.",
+    "AB'ye ihraç edilen ürün için bu komisyon değil, piyasa gözetimi ve denetimi işler."
+   ]
+  },
+  {
+   "id": "ithalat",
+   "ad": "İthalat denetimi, TAREKS ve müeyyide",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "14",
+    "15",
+    "16",
+    "17"
+   ],
+   "amac": "İthalatta denetimi kimin yaptığını, referans numarasının rolünü ve cezanın ölçütlerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Bakanlığın ithalat denetimi",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Bakanlıkça yürütülen ürün güvenliği denetimini bölge müdürlüklerine bağlı müdürlüklerdeki ticaret denetmenleri yapar. Bakanlık başka bir kuruluşu da kendi adına görevlendirebilir.",
+      "Denetim ithalatçı ya da temsilcisinin müracaatıyla başlar ve elektronik sistemden izlenir. Gerekirse test için numune alınır."
+     ]
+    },
+    {
+     "b": "TAREKS referans numarası",
+     "m": [
+      "4",
+      "14"
+     ],
+     "p": [
+      "TAREKS denetim, uygunluk ve izin işlemlerinin risk esaslı yürütüldüğü internet tabanlı uygulamadır. Uygun bulunan ürüne referans numarası verilir.",
+      "Numara yoksa gümrük idaresi ithalata izin vermez. Muayene memuru için kontrol noktası budur: denetim başka birimde yapılır, sonucu beyanname aşamasında aranır."
+     ],
+     "ornek": "İthalatçı “başvurumu yaptım, sonucu bekliyorum” derse numara henüz oluşmamıştır; ithalata izin verilemez.",
+     "dikkat": "Başvuru numarası ile referans numarası aynı şey değildir."
+    },
+    {
+     "b": "Öbür kuruluşlar ve ticari kalite",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Başka yetkili kuruluşların ithalatta yaptığı ürün güvenliği denetiminin esaslarını da Bakanlık belirler; kuruluş sonuçları istenen süre ve biçimde bildirir. Böylece sınırda tek bir uygulama dili oluşur.",
+      "İthal tarım ve gıda ürünlerinden gerekli görülenler ticari kalite yönünden de denetlenir. Uygun bulunmayanın ithaline izin verilmez."
+     ]
+    },
+    {
+     "b": "Müeyyide ve cezanın ölçüsü",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Aykırılıkta iki kaynağa gidilir: 7223 sayılı Kanunun 20 nci maddesi ve Rejim Kararının 13 üncü maddesi. İdari para cezasında riskin ve ihlalin ağırlığı, tekrar, firmanın mali durumu, gönüllü önlem ve ticari faaliyetin büyüklüğü gözetilir.",
+      "AB dışına ihracattaki ceza hesabında gerçekleşen FOB bedel, ihracatın gerçekleştiği tarihteki döviz satış kuruyla liraya çevrilir."
+     ],
+     "dikkat": "Taahhütname tahsilatında tebliğ günü, burada ihracat günü kullanılır."
+    }
+   ],
+   "temel": [
+    "İthalat denetimi başvuruyla başlar, elektronik sistemden yürür.",
+    "TAREKS referans numarası yoksa gümrük idaresi ithalata izin vermez.",
+    "İdari para cezasında firmanın durumu ve ihlalin ağırlığı gözetilir."
+   ],
+   "sinav": [
+    "Bakanlık denetimleri kendi adına yapmak üzere başka kuruluşu görevlendirebilir (m.14).",
+    "Uygun bulunan ürüne TAREKS referans numarası verilir (m.14).",
+    "Öbür yetkili kuruluşların denetim esaslarını da Bakanlık belirler (m.15).",
+    "Ticari kalitesi uygun bulunmayan ürünün ithaline izin verilmez (m.16).",
+    "FOB bedelin TL karşılığında ihracatın gerçekleştiği tarihteki döviz satış kuru esas alınır (m.17).",
+    "Ceza etkili, orantılı ve caydırıcı olmalıdır (m.17)."
+   ],
+   "analiz": [
+    {
+     "m": "14",
+     "p": "Referans numarası denetimin sonucudur; başvurunun yapılmış olması tek başına yetmez."
+    },
+    {
+     "m": "17",
+     "p": "Rejim Kararındaki %60'lık tahsilatta tebliğ tarihinin kuru, bu Yönetmelikteki FOB hesabında ihracat tarihinin kuru kullanılır."
+    },
+    {
+     "m": "17",
+     "p": "Gönüllü önlem, kuruluş istemeden firmanın yaptığı düzeltmedir ve cezanın belirlenmesinde dikkate alınır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kur hangi günün?",
+     "basliklar": [
+      "İşlem",
+      "Esas alınan gün"
+     ],
+     "satirlar": [
+      [
+       "İdari para cezası için FOB bedelin hesabı",
+       "İhracatın gerçekleştiği gün"
+      ],
+      [
+       "Rejim Kararındaki taahhütname tahsilatı",
+       "Vergi dairesinin tebliğ günü"
+      ]
+     ]
+    },
+    {
+     "ad": "İthalatta kim denetler?",
+     "basliklar": [
+      "Denetim",
+      "Denetleyen"
+     ],
+     "satirlar": [
+      [
+       "Bakanlıkça yürütülen ürün güvenliği",
+       "Ticaret denetmenleri ya da görevlendirilen kuruluş"
+      ],
+      [
+       "Öbür ürün güvenliği denetimleri",
+       "Diğer yetkili kuruluşlar"
+      ],
+      [
+       "Tarım ve gıdada ticari kalite",
+       "Ticaret denetmenleri"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "14",
+     "f": "7",
+     "alinti": "ithalatına ilgili gümrük idaresince izin verilmez",
+     "anlam": "TAREKS numarası yoksa."
+    },
+    {
+     "m": "14",
+     "f": "2",
+     "alinti": "bir başka kuruluşu görevlendirebilir",
+     "anlam": "Denetimin yaptırılması."
+    },
+    {
+     "m": "17",
+     "f": "4",
+     "alinti": "etkili, orantılı ve caydırıcı",
+     "anlam": "Cezanın niteliği."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "teknikyon-ithalat-k1",
+     "deste": "kavram",
+     "on": "TAREKS neyin kısaltmasıdır?",
+     "arka": "Dış Ticarette Risk Esaslı Kontrol Sistemi",
+     "m": "4"
+    },
+    {
+     "id": "teknikyon-ithalat-k2",
+     "deste": "kavram",
+     "on": "Referans numarası yoksa ne olur?",
+     "arka": "Gümrük idaresi ithalata izin vermez",
+     "m": "14"
+    },
+    {
+     "id": "teknikyon-ithalat-k3",
+     "deste": "kavram",
+     "on": "Gönüllü önlem nedir?",
+     "arka": "Yetkili kuruluş istemeden firmanın yaptığı düzeltici önlem",
+     "m": "4"
+    },
+    {
+     "id": "teknikyon-ithalat-k4",
+     "deste": "sure",
+     "on": "İdari para cezasında hangi günün kuru esas alınır?",
+     "arka": "İhracatın gerçekleştiği günün",
+     "m": "17"
+    },
+    {
+     "id": "teknikyon-ithalat-k5",
+     "deste": "makam",
+     "on": "Diğer kuruluşların ithalat denetimi esaslarını kim belirler?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "15"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "TAREKS referans numarasına giden yol",
+    "adimlar": [
+     {
+      "ad": "Müracaat",
+      "ayrinti": "İthalatçı ya da temsilcisi"
+     },
+     {
+      "ad": "Denetim",
+      "ayrinti": "Gerekirse numune alınır"
+     },
+     {
+      "ad": "Sonuç",
+      "ayrinti": "Uygunsa referans numarası"
+     },
+     {
+      "ad": "Gümrük",
+      "ayrinti": "Numara yoksa ithalata izin yok"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Numara yoksa geçiş yok."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Cezada beş ölçüt: risk, tekrar, mali durum, gönüllülük, büyüklük."
+    }
+   ],
+   "tuzak": [
+    "İthalat denetimi kendiliğinden başlar sanılır; ithalatçı ya da temsilcisinin müracaatı gerekir.",
+    "Referans numarasını gümrük idaresi vermez; elektronik sistem üzerinden denetim sonucunda verilir.",
+    "Riskin büyüklüğü tek ölçüt değildir; ihlalin tekrarı da cezada dikkate alınır."
+   ]
+  }
+ ]
+}

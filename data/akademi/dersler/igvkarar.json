@@ -1,0 +1,523 @@
+{
+ "id": "igvkarar",
+ "ad": "İthalatta İlave Gümrük Vergisi Kararı",
+ "kisa": "İlave Gümrük Vergisi",
+ "belge": "20.5.3351",
+ "aciklama": "İlave gümrük vergisinin kapsamı, A.TR ve menşe ilişkisi, vergi tavanı ve uygulanmayan hâller.",
+ "konular": [
+  {
+   "id": "uygulama",
+   "ad": "İlave gümrük vergisinin uygulanması",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "2",
+    "3"
+   ],
+   "amac": "Hangi eşyadan, hangi oranla ve hangi üst sınırla ilave gümrük vergisi alındığını hesaplayabilmek.",
+   "anlatim": [
+    {
+     "b": "İGV neye eklenir?",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "İlave gümrük vergisi, İthalat Rejimi Kararının II ve III sayılı listelerindeki eşyadan ekli tablolarda sayılanlara uygulanır. Asıl gümrük vergisinin yerine geçmez, onun yanında durur.",
+      "Gümrük vergisinin usul kuralları İGV'ye de uygulanır; ancak tahsilat ayrı yapılır ve tutar genel bütçeye gelir yazılır. Beyannamede ayrı satır görmenin nedeni budur."
+     ]
+    },
+    {
+     "b": "A.TR neden yetmez?",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "A.TR, eşyanın Türkiye ile AB arasında serbest dolaşımda olduğunu gösterir. Eşyanın nerede üretildiğini göstermez. İGV ise üretim ülkesine göre belirlenir.",
+      "Bu yüzden A.TR'li ama AB ve Türk menşeli olmayan eşyadan “Diğer Ülkeler” sütunundaki oranla İGV alınır."
+     ],
+     "ornek": "Almanya'da serbest dolaşıma girmiş, menşei Çin olan eşya A.TR ile gelirse gümrük vergisi yönünden gümrük birliğinden yararlanır. Eşya ekli tabloda ise “Diğer Ülkeler” oranıyla İGV alınır.",
+     "dikkat": "“A.TR varsa İGV yoktur” cümlesi yanlıştır."
+    },
+    {
+     "b": "Çapraz kümülasyon",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Türkiye'nin serbest ticaret anlaşmalarıyla bağlı olduğu çapraz menşe kümülasyonuna dahil bir ülke menşeli eşyada, tercihli menşe belgelenirse İGV alınmaz. Belge olmadan yalnız söz ya da fatura yetmez."
+     ]
+    },
+    {
+     "b": "Tavan ve hesabı",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Gümrük vergisi ile İGV toplamı, 474 sayılı Kanundaki haddin %50 artırılmış düzeyini aşamaz. Aşarsa bu tavan uygulanır.",
+      "Hesap üç adımdır: kanuni haddi bul, 1,5 ile çarp, sonra gümrük vergisi ile İGV toplamını bununla karşılaştır. Küçük olan uygulanır."
+     ],
+     "ornek": "Kanuni had %20 ise tavan 20 x 1,5 = %30 olur. Gümrük vergisi %10, tablo İGV'si %25 ise toplam %35'tir ve tavanı aşar. Toplam yük %30'da kalır; İGV'ye düşen pay %20'dir.",
+     "dikkat": "Haddin üzerine 50 puan eklenmez; haddin yarısı eklenir."
+    },
+    {
+     "b": "Sorumluluk ve yetki",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Menşein doğru beyan edilmesinden ithalatçı sorumludur. Tarife pozisyonunun numarası ya da tanımı değişse bile İGV uygulanmaya devam eder.",
+      "Tebliğ çıkarma ve özel, zorunlu durumları sonuçlandırma yetkisi Ticaret Bakanlığındadır."
+     ]
+    }
+   ],
+   "temel": [
+    "İlave gümrük vergisi (İGV), gümrük vergisine ek olarak ayrı tahsil edilir.",
+    "Oran, eşyanın tarife pozisyonuna ve ülke sütununa göre ekli tablolardan bulunur.",
+    "Gümrük vergisi ile İGV toplamının kanuni bir tavanı vardır."
+   ],
+   "sinav": [
+    "Kapsam, İthalat Rejimi Kararının II ve III sayılı listelerindeki eşyadan ekli tablolarda sayılanlardır (m.1).",
+    "A.TR ile gelse de AB ve Türk menşeli olmayan eşyadan “Diğer Ülkeler” oranıyla İGV alınır (m.2).",
+    "Çapraz menşe kümülasyonuna dahil ülke menşeli eşyada, tercihli menşe belgelenirse İGV alınmaz (m.2).",
+    "Toplam oran 474 sayılı Kanundaki hadlerin %50 artırılmış düzeyini aşamaz (m.2).",
+    "İGV genel bütçeye gelir yazılır (m.2).",
+    "Menşein doğru beyanından ithalatçı sorumludur (m.2)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "A.TR serbest dolaşımı kanıtlar, menşei kanıtlamaz. İGV ise menşee bakar."
+    },
+    {
+     "m": "2",
+     "p": "Tavan aşılırsa vergiden vazgeçilmez; yalnız tavandaki oran uygulanır."
+    },
+    {
+     "m": "2",
+     "p": "Tarife pozisyonunun numarası ya da tanımı değişse bile İGV uygulaması kesilmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "A.TR ile gelen eşya",
+     "basliklar": [
+      "Menşe",
+      "İGV"
+     ],
+     "satirlar": [
+      [
+       "AB menşeli",
+       "“Diğer Ülkeler” oranı uygulanmaz"
+      ],
+      [
+       "Türk menşeli",
+       "“Diğer Ülkeler” oranı uygulanmaz"
+      ],
+      [
+       "Başka ülke menşeli",
+       "“Diğer Ülkeler” oranı uygulanır"
+      ],
+      [
+       "Çapraz kümülasyon ülkesi menşeli, tercihli menşei belgeli",
+       "Alınmaz"
+      ]
+     ]
+    },
+    {
+     "ad": "Tavan hesabı (örnek oranlar)",
+     "basliklar": [
+      "Kanuni had",
+      "%50 artırılmış tavan",
+      "GV + İGV",
+      "Uygulanan toplam"
+     ],
+     "satirlar": [
+      [
+       "%20",
+       "%30",
+       "%10 + %15 = %25",
+       "%25"
+      ],
+      [
+       "%20",
+       "%30",
+       "%10 + %25 = %35",
+       "%30"
+      ],
+      [
+       "%40",
+       "%60",
+       "%30 + %40 = %70",
+       "%60"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "2",
+     "alinti": "Avrupa Birliği ve Türk menşeli olmayan eşyadan",
+     "anlam": "A.TR'li eşyada ölçü menşedir."
+    },
+    {
+     "m": "2",
+     "f": "3",
+     "alinti": "hadlerin % 50 artırılmış düzeyini aşamaz",
+     "anlam": "Tavan."
+    },
+    {
+     "m": "2",
+     "f": "4",
+     "alinti": "ayrı olarak tahsil olunur ve genel bütçeye irat kaydedilir",
+     "anlam": "Tahsil biçimi."
+    },
+    {
+     "m": "2",
+     "f": "7",
+     "alinti": "doğru beyan edilmesinden ithalatçı sorumludur",
+     "anlam": "Menşe beyanı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "igvkarar-uygulama-k1",
+     "deste": "kavram",
+     "on": "A.TR ile gelen üçüncü ülke menşeli eşyada hangi sütun uygulanır?",
+     "arka": "Diğer Ülkeler",
+     "m": "2"
+    },
+    {
+     "id": "igvkarar-uygulama-k2",
+     "deste": "oran",
+     "on": "Toplam verginin tavanı kanuni haddin kaçta kaç artırılmış düzeyidir?",
+     "arka": "%50",
+     "m": "2"
+    },
+    {
+     "id": "igvkarar-uygulama-k3",
+     "deste": "kavram",
+     "on": "İGV nereye gelir yazılır?",
+     "arka": "Genel bütçeye",
+     "m": "2"
+    },
+    {
+     "id": "igvkarar-uygulama-k4",
+     "deste": "kavram",
+     "on": "Menşe beyanından kim sorumludur?",
+     "arka": "İthalatçı",
+     "m": "2"
+    },
+    {
+     "id": "igvkarar-uygulama-k5",
+     "deste": "makam",
+     "on": "Tebliğ çıkarma ve özel durumları sonuçlandırma yetkisi kimdedir?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "3"
+    },
+    {
+     "id": "igvkarar-uygulama-k6",
+     "deste": "kavram",
+     "on": "Tavanın dayandığı kanun hangisidir?",
+     "arka": "474 sayılı Kanun",
+     "m": "2"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "A.TR ile geldi, İGV var mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Eşya ekli tablolarda yer alıyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "AB ya da Türk menşeli mi?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Bu Kararla İGV alınmaz.",
+      "m": "1"
+     },
+     "d": {
+      "sonuc": "“Diğer Ülkeler” oranı uygulanmaz.",
+      "m": "2"
+     },
+     "e": {
+      "soru": "Çapraz kümülasyon ülkesi menşeli ve tercihli menşei belgeli mi?",
+      "secenek": [
+       [
+        "Evet",
+        "f"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "f": {
+      "sonuc": "İGV alınmaz.",
+      "m": "2"
+     },
+     "g": {
+      "sonuc": "“Diğer Ülkeler” oranıyla İGV alınır.",
+      "m": "2"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "A.TR dolaşımı söyler, menşei söylemez."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Tavan: kanuni haddin bir buçuk katı."
+    }
+   ],
+   "tuzak": [
+    "A.TR varsa İGV hiç alınmaz sanılır; AB ya da Türk menşei yoksa alınır.",
+    "Tavan %50 değildir; kanuni haddin %50 artırılmış hâlidir.",
+    "İGV gümrük vergisiyle tek kalemde tahsil edilmez; ayrı tahsil edilir."
+   ]
+  },
+  {
+   "id": "istisna",
+   "ad": "İlave gümrük vergisi uygulanmayan hâller",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "3",
+    "2"
+   ],
+   "amac": "İGV'nin hiç uygulanmadığı altı durumu ezbere değil, mantığıyla bilmek.",
+   "anlatim": [
+    {
+     "b": "İhracatla biten işlemler",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Dahilde işleme rejiminde ithal girdiden üretilen ürün ihraç edilirken telafi edici vergi hesaplanıyorsa bu Karar hükümleri hesaba katılmaz.",
+      "Kapsamdaki eşyanın gümrük vergisi listedeki orandan ödenmiş ve eşya henüz gümrük gözetimindeyken A.TR düzenlenip AB'ye ihraç ediliyorsa da İGV uygulanmaz."
+     ],
+     "dikkat": "İkinci durumda üç unsur birlikte aranır: gümrük vergisi tahsili, gümrük gözetimi, A.TR ile AB'ye ihraç."
+    },
+    {
+     "b": "V ve VI sayılı listeler",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Aynı eşya İthalat Rejimi Kararına ekli V veya VI sayılı listede de yer alıyorsa İGV uygulanmaz. Hem II ya da III sayılı listeye hem bu listelere bakmak gerekir."
+     ]
+    },
+    {
+     "b": "Nihai kullanım",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Nihai kullanım kapsamında gümrük vergisi sıfır uygulanan eşya, aynı amaçla ithal ediliyorsa İGV'den de çıkar. Amaç değişirse istisnanın dayanağı ortadan kalkar."
+     ],
+     "ornek": "Belirli bir sanayi kolunda kullanılmak şartıyla vergisi sıfırlanan parça, o kullanım için ithal edildiğinde İGV ödenmez. Aynı parça serbest satış için getirilirse bu istisna işlemez."
+    },
+    {
+     "b": "Kontenjan ve teşvik belgesi",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Tarife kontenjanıyla sıfır ya da indirimli gümrük vergisi ödenen eşyaya İGV uygulanmaz. Kontenjan dışında kalan miktarda bu istisnaya dayanılamaz.",
+      "Yatırım teşvik belgesinde belirleyici olan, gümrük vergisi muafiyetinden gerçekten yararlanılmış olmasıdır."
+     ],
+     "dikkat": "“Teşvik belgesi var” cümlesi tek başına yetmez; muafiyetin kullanılıp kullanılmadığına bak."
+    }
+   ],
+   "temel": [
+    "Kural tabloda yer alan eşyada İGV alınmasıdır; istisnalar m.4'te sayılmıştır.",
+    "Gümrük vergisi özel bir rejimle sıfırlanmış ya da indirilmişse İGV de çoğu zaman uygulanmaz.",
+    "İstisna, eşyanın kendisine değil, geliş biçimine bağlıdır."
+   ],
+   "sinav": [
+    "Dahilde işlemede telafi edici vergi hesabında İGV dikkate alınmaz (m.4).",
+    "Eşya V veya VI sayılı listede de varsa İGV uygulanmaz (m.4).",
+    "Nihai kullanımla gümrük vergisi sıfırsa aynı amaçla ithalde İGV yoktur (m.4).",
+    "Tarife kontenjanında sıfır ya da indirimli vergi ile gelen eşyada İGV yoktur (m.4).",
+    "Yatırım teşvik belgesiyle gümrük vergisi muafiyetinden yararlanılan ithalatta İGV yoktur (m.4)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Teşvik belgesinin var olması yetmez; o ithalatta gümrük vergisi muafiyetinden yararlanılmış olması gerekir."
+    },
+    {
+     "m": "4",
+     "p": "Kontenjanda verginin tam sıfır olması şart değildir; indirimli vergi de yeter."
+    },
+    {
+     "m": "4",
+     "p": "Nihai kullanımda amaç aynı kalmalıdır; başka amaçla kullanılan eşya istisnadan yararlanamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İGV uygulanmayan hâller",
+     "basliklar": [
+      "Durum",
+      "Aranan şart"
+     ],
+     "satirlar": [
+      [
+       "Dahilde işleme",
+       "Telafi edici verginin hesaplanması"
+      ],
+      [
+       "AB'ye A.TR ile ihraç",
+       "Gümrük vergisi ödenmiş ve eşya gümrük gözetiminde"
+      ],
+      [
+       "V ve VI sayılı liste",
+       "Eşyanın bu listelerde de yer alması"
+      ],
+      [
+       "Nihai kullanım",
+       "Gümrük vergisinin sıfır olması ve aynı amaç"
+      ],
+      [
+       "Tarife kontenjanı",
+       "Sıfır ya da indirimli gümrük vergisi"
+      ],
+      [
+       "Yatırım teşvik belgesi",
+       "Gümrük vergisi muafiyetinden yararlanma"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "3",
+     "alinti": "V veya VI sayılı listede yer alması durumunda",
+     "anlam": "Liste istisnası."
+    },
+    {
+     "m": "4",
+     "f": "5",
+     "alinti": "ya da indirimli gümrük vergisi ile ithal edilen eşyaya ilave gümrük vergisi uygulanmaz",
+     "anlam": "Kontenjan."
+    },
+    {
+     "m": "4",
+     "f": "6",
+     "alinti": "gümrük vergisi muafiyetinden yararlanılarak gerçekleştirilen",
+     "anlam": "Teşvik belgesi şartı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "igvkarar-istisna-k1",
+     "deste": "kavram",
+     "on": "Kontenjanla indirimli vergi ödenen eşyada İGV alınır mı?",
+     "arka": "Alınmaz",
+     "m": "4"
+    },
+    {
+     "id": "igvkarar-istisna-k2",
+     "deste": "kavram",
+     "on": "Hangi sayılı listelerde de yer alan eşyada İGV uygulanmaz?",
+     "arka": "V ve VI",
+     "m": "4"
+    },
+    {
+     "id": "igvkarar-istisna-k3",
+     "deste": "kavram",
+     "on": "Teşvik belgeli ithalatta İGV'nin alınmaması neye bağlıdır?",
+     "arka": "Gümrük vergisi muafiyetinden yararlanılmasına",
+     "m": "4"
+    },
+    {
+     "id": "igvkarar-istisna-k4",
+     "deste": "kavram",
+     "on": "Dahilde işlemede İGV neyin hesabına katılmaz?",
+     "arka": "Telafi edici verginin",
+     "m": "4"
+    },
+    {
+     "id": "igvkarar-istisna-k5",
+     "deste": "kavram",
+     "on": "Nihai kullanım istisnasında gümrük vergisi kaç olmalıdır?",
+     "arka": "Sıfır",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "İGV nerede durur?",
+    "merkez": "İGV uygulanmaz",
+    "gruplar": [
+     {
+      "ad": "İhracata bağlı",
+      "ogeler": [
+       "Dahilde işlemede telafi edici vergi",
+       "AB’ye A.TR ile ihraç"
+      ]
+     },
+     {
+      "ad": "Listeye bağlı",
+      "ogeler": [
+       "V sayılı liste",
+       "VI sayılı liste"
+      ]
+     },
+     {
+      "ad": "Vergi kolaylığına bağlı",
+      "ogeler": [
+       "Nihai kullanım",
+       "Tarife kontenjanı",
+       "Yatırım teşvik belgesi"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İki ihracat, iki liste, üç kolaylık."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Gümrük vergisinde kolaylık varsa İGV'ye de bak."
+    }
+   ],
+   "tuzak": [
+    "Tarife kontenjanında İGV istisnası yalnız sıfır vergiyle sınırlı değildir.",
+    "Teşvik belgesi tek başına yetmez.",
+    "Dahilde işleme istisnası telafi edici vergiye ilişkindir; bütün dahilde işleme ithalatı için genel bir muafiyet cümlesi değildir."
+   ]
+  }
+ ]
+}

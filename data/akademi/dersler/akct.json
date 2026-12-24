@@ -1,0 +1,514 @@
+{
+ "id": "akct",
+ "ad": "Türkiye-AKÇT Serbest Ticaret Anlaşması (Kömür ve Çelik Ürünleri)",
+ "kisa": "AKÇT Anlaşması",
+ "belge": "soz-akct",
+ "aciklama": "Kömür ve çelik ürünlerinde serbest ticaret alanı, menşe, Ortak Komite, korunma tedbirleri ve tahkim.",
+ "konular": [
+  {
+   "id": "sta",
+   "ad": "Serbest ticaret alanı ve vergilerin kaldırılması",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "20"
+   ],
+   "amac": "AKÇT ürünlerinin neden gümrük birliğinden ayrı düşünüldüğünü ve ticaret kurallarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden ayrı bir anlaşma?",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Kömür ve çelik ürünleri AB'de ayrı bir kurucu antlaşmayla düzenlenmişti. Bu nedenle 1/95 sayılı Kararla kurulan gümrük birliği yanında, bu ürünler için 25 Temmuz 1996'da Brüksel'de ayrı anlaşma imzalandı.",
+      "Anlaşma serbest ticaret alanı kurar. Taraflar birbirine gümrük vergisi uygulamaz, ama üçüncü ülkelere karşı kendi tarifesini korur."
+     ],
+     "dikkat": "“AKÇT ürünü gümrük birliği kapsamındadır” cümlesi yanlıştır."
+    },
+    {
+     "b": "Menşe neden belirleyici?",
+     "m": [
+      "1",
+      "6"
+     ],
+     "p": [
+      "Serbest ticaret alanında ortak dış tarife olmadığından üçüncü ülke malı en düşük vergili ülkeden girip öbürüne geçebilir. Bunu önlemek için tercih yalnız Türkiye ya da Topluluk menşeli ürüne tanınır. Menşe kuralları Protokol 1'dedir."
+     ],
+     "ornek": "Fransa'da serbest dolaşıma giren üçüncü ülke menşeli çelik rulo, Ek 1'deki bir ürünse yalnız Fransa'dan geldiği için bu Anlaşmadan yararlanamaz; Topluluk menşeli olmalıdır."
+    },
+    {
+     "b": "Gümrük vergilerinin kaldırılması",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Vergiler yürürlükle birlikte kaldırıldı. İstisna olarak Ek II'deki ürünlerin Türkiye'ye ithalatında üç yıllık takvim uygulandı: ilk yıl %50, ikinci ve üçüncü yıl %25'er. Yeni vergi ve eş etkili tedbir de yasaklandı."
+     ],
+     "ornek": "Başlangıç vergisi %20 olan üründe birinci yıl %10, ikinci yıl %5 uygulanır, üçüncü indirimle sıfıra iner. İndirimler başlangıçtaki %20 üzerinden hesaplanır."
+    },
+    {
+     "b": "Miktar kısıtlaması ve aykırılık",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Miktar kısıtlamaları ve eş etkili tedbirler kademesiz, bir kerede kaldırıldı. Taraflardan biri öbürünün bu kurallara aykırı davrandığını düşünürse Ortak Komiteye gider. İstişareden sonra ya da başvurunun üzerinden 45 gün geçince uygun tedbir alabilir."
+     ],
+     "dikkat": "Süre tedbirin uygulanma süresi değil, tedbirden önceki bekleme süresidir."
+    },
+    {
+     "b": "Yürürlük",
+     "m": [
+      "20"
+     ],
+     "p": [
+      "Anlaşma, tarafların onay işlemlerini tamamladıklarını birbirlerine bildirdikleri tarihi izleyen ayın ilk günü yürürlüğe girer. Tarih imza günü değildir."
+     ]
+    }
+   ],
+   "temel": [
+    "AKÇT, Avrupa Kömür ve Çelik Topluluğunun kısaltmasıdır.",
+    "Bu ürünlerde Türkiye ile AB arasında gümrük birliği değil, serbest ticaret alanı kurulmuştur.",
+    "Tercih eşyanın menşeine bağlıdır."
+   ],
+   "sinav": [
+    "Anlaşma, Ek 1'de listelenen Türkiye veya Topluluk menşeli kömür ve çelik ürünlerine uygulanır (m.1).",
+    "Ek II ürünlerinde Türkiye'nin gümrük vergileri üç yılda kaldırılmıştır: %50, %25, %25 (m.3).",
+    "Yeni gümrük vergisi konulamaz (m.3).",
+    "Miktar kısıtlamaları yürürlükle birlikte tamamen kaldırılmıştır (m.4).",
+    "Aykırılık iddiası Ortak Komiteye götürülür; tedbir istişareden sonra ya da başvurudan 45 gün sonra alınabilir (m.5).",
+    "Menşe kuralları Protokol 1'dedir (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Serbest ticaret alanında taraflar üçüncü ülkelere kendi tarifelerini uygular; ortak tarife yoktur. Bu nedenle menşe belirleyicidir."
+    },
+    {
+     "m": "1",
+     "p": "A.TR serbest dolaşımı gösterir. AKÇT ürününde tercih için Topluluk ya da Türkiye menşei aranır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "AKÇT ürünü ve gümrük birliği ürünü",
+     "basliklar": [
+      "Ölçüt",
+      "AKÇT ürünü",
+      "Gümrük birliği kapsamındaki ürün"
+     ],
+     "satirlar": [
+      [
+       "Dayanak",
+       "1996 AKÇT Anlaşması",
+       "1/95 sayılı Karar"
+      ],
+      [
+       "İlişki",
+       "Serbest ticaret alanı",
+       "Gümrük birliği"
+      ],
+      [
+       "Aranan nitelik",
+       "Türkiye veya Topluluk menşei",
+       "Serbest dolaşımda bulunma"
+      ]
+     ]
+    },
+    {
+     "ad": "Ek II vergi indirimi",
+     "basliklar": [
+      "Yıl",
+      "İndirim",
+      "Kalan vergi"
+     ],
+     "satirlar": [
+      [
+       "Birinci yıl",
+       "%50",
+       "Yarısı"
+      ],
+      [
+       "İkinci yıl",
+       "%25",
+       "Dörtte biri"
+      ],
+      [
+       "Üçüncü yıl",
+       "%25",
+       "Sıfır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "",
+     "alinti": "menşeili kömür ve çelik ürünleri için uygulanacaktır",
+     "anlam": "Kapsamın ölçüsü menşedir."
+    },
+    {
+     "m": "2",
+     "f": "",
+     "alinti": "serbest ticaret alanı kuracaklardır",
+     "anlam": "İlişkinin türü."
+    },
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "menşe kuralları Protokol 1'de belirlenmiştir",
+     "anlam": "Menşe kuralları."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "akct-sta-k1",
+     "deste": "kavram",
+     "on": "AKÇT Anlaşması hangi ilişkiyi kurar?",
+     "arka": "Serbest ticaret alanı",
+     "m": "2"
+    },
+    {
+     "id": "akct-sta-k2",
+     "deste": "oran",
+     "on": "Ek II'de ilk yıl indirim oranı kaçtır?",
+     "arka": "%50",
+     "m": "3"
+    },
+    {
+     "id": "akct-sta-k3",
+     "deste": "sure",
+     "on": "Ek II'de vergiler kaç yılda kaldırıldı?",
+     "arka": "Üç yıl",
+     "m": "3"
+    },
+    {
+     "id": "akct-sta-k4",
+     "deste": "sure",
+     "on": "Uygun tedbir için başvurudan sonra beklenen süre kaç gündür?",
+     "arka": "45 gün",
+     "m": "5"
+    },
+    {
+     "id": "akct-sta-k5",
+     "deste": "kavram",
+     "on": "Menşe kuralları nerede düzenlenmiştir?",
+     "arka": "Protokol 1",
+     "m": "6"
+    },
+    {
+     "id": "akct-sta-k6",
+     "deste": "kavram",
+     "on": "Anlaşma hangi ürünleri kapsar?",
+     "arka": "Ek 1'deki kömür ve çelik ürünlerini",
+     "m": "1"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Ek II vergilerinin kalkması",
+    "olaylar": [
+     {
+      "ad": "Yürürlük",
+      "ayrinti": "Yeni vergi konulamaz"
+     },
+     {
+      "ad": "1. yıl",
+      "ayrinti": "%50 indirim"
+     },
+     {
+      "ad": "2. yıl",
+      "ayrinti": "%25 indirim daha"
+     },
+     {
+      "ad": "3. yıl",
+      "ayrinti": "Son %25, vergi sıfır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kömür çelikte menşe konuşur."
+    },
+    {
+     "tip": "sayı",
+     "metin": "50 + 25 + 25 = 100."
+    }
+   ],
+   "tuzak": [
+    "AKÇT ürünü de sanayi ürünü olduğu için gümrük birliğindedir sanılır; dayanağı ayrı anlaşmadır.",
+    "İkinci ve üçüncü yıl indirimleri başlangıçtaki vergi üzerindendir; kalan verginin dörtte biri değildir.",
+    "Miktar kısıtlaması kademeli değil, bir kerede kaldırılmıştır."
+   ]
+  },
+  {
+   "id": "komite",
+   "ad": "Rekabet, korunma ve uyuşmazlık çözümü",
+   "dk": 30,
+   "maddeler": [
+    "7",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18"
+   ],
+   "amac": "Damping, ciddi zarar ve uyuşmazlık hâlinde hangi sürelerin işlediğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Ortak Komite",
+     "m": [
+      "14",
+      "15"
+     ],
+     "p": [
+      "Komite taraf temsilcilerinden oluşur. Görüş ve bilgi alışverişi yapar, tavsiye verir, öngörülen hâllerde karar alır. Karar tarafların mutabakatıyla doğar ve bağlayıcıdır.",
+      "Başkanlığı Türkiye temsilcisi ile Komisyon temsilcisi altışar ay arayla yürütür."
+     ],
+     "dikkat": "Karar oy çokluğuyla değil, mutabakatla alınır."
+    },
+    {
+     "b": "Rekabet ve kamu yardımı",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Rekabeti kısıtlayan kuruluşlar arası anlaşma, hâkim durumun kötüye kullanılması ve kural dışı kamu yardımı Anlaşmayla bağdaşmaz. Türkiye çelik sektöründe vereceği yardımı yeterli süre önce Topluluğa bildirir. Görüş ayrılığı 30 gün içinde çözülmezse taraflar tahkime gidebilir."
+     ]
+    },
+    {
+     "b": "Damping",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Zarar gören taraf önce Komiteye bildirir. Komite üç ay içinde karar almazsa ya da tavsiyeye rağmen damping sürerse koruyucu tedbir alınabilir. Acil durumda geçici tedbire başvurulabilir; bunun süresi üç ayı geçemez."
+     ]
+    },
+    {
+     "b": "Ciddi zarar ve korunma",
+     "m": [
+      "12",
+      "16"
+     ],
+     "p": [
+      "Artan ithalat yerli üreticide ciddi zarara ya da sektörde ciddi rahatsızlığa yol açarsa konu Komiteye götürülür. 30 gün içinde çözüm bulunmazsa ithalatçı taraf tedbir alabilir. Durum beklemeye elvermiyorsa ön ve geçici tedbir hemen alınır, Komite derhal haberdar edilir."
+     ],
+     "ornek": "İthalatçı taraf 1 Mart'ta başvurmuş ve 31 Mart'a kadar çözüm çıkmamıştır. 30 günlük süre dolduğu için uygun tedbir alınabilir.",
+     "dikkat": "Damping süresi üç ay, ciddi zarar süresi 30 gündür."
+    },
+    {
+     "b": "Tahkim",
+     "m": [
+      "17",
+      "18"
+     ],
+     "p": [
+      "Taraflar 30 gün içinde birer hakem atar. Bu iki hakem üçüncüyü seçer; üçüncü hakem taraflardan birinin tabiiyetinde olamaz. İki ay içinde anlaşamazlarsa yedi kişilik listeden seçerler.",
+      "Kurul Brüksel'dedir ve oy çokluğuyla karar verir. Korunma önlemine ilişkin anlaşmazlıkta tahkim kararı taraflar için bağlayıcıdır."
+     ]
+    }
+   ],
+   "temel": [
+    "Anlaşmayı Türkiye/AKÇT Ortak Komitesi yürütür.",
+    "Komite kararını tarafların mutabakatıyla alır ve karar bağlayıcıdır.",
+    "Tedbir seçerken Anlaşmanın işleyişini en az etkileyene öncelik verilir."
+   ],
+   "sinav": [
+    "Komite başkanlığı altı aylık sürelerle değişir (m.15).",
+    "Dampingde Komite üç ay içinde karar almazsa zarar gören taraf tedbir alabilir (m.11).",
+    "Ciddi zarar hâlinde 30 gün içinde çözüm bulunamazsa ithalatçı taraf tedbir alabilir (m.16).",
+    "Acil geçici tedbir en çok üç ay yürürlükte kalır (m.11).",
+    "Tahkimde üç hakem vardır; karar oy çokluğuyla alınır (m.18).",
+    "Üçüncü hakem akit tarafların tabiiyetinde olamaz (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "14",
+     "p": "Komitede oylama ile azınlıkta bırakma yoktur; hakem kurulunda ise oy çokluğu geçerlidir."
+    },
+    {
+     "m": "7",
+     "p": "Rekabeti bozan anlaşma, hâkim durumun kötüye kullanılması ve kamu yardımı aynı maddede ele alınır."
+    },
+    {
+     "m": "16",
+     "p": "Bekleme süresi olayın acilliğine göre esner: ön ve geçici tedbir hemen alınabilir, Komite derhal haberdar edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Aykırı uygulamada istişare başvurusu",
+       "45 gün"
+      ],
+      [
+       "Devlet yardımı anlaşmazlığının tahkime götürülmesi",
+       "30 gün"
+      ],
+      [
+       "Dampingde Komite kararı",
+       "3 ay"
+      ],
+      [
+       "Ciddi zararda Komite çözümü",
+       "30 gün"
+      ],
+      [
+       "Hakem atama",
+       "30 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Karar nasıl alınır?",
+     "basliklar": [
+      "Organ",
+      "Karar"
+     ],
+     "satirlar": [
+      [
+       "Ortak Komite",
+       "Tarafların mutabakatı"
+      ],
+      [
+       "Hakem kurulu",
+       "Oy çokluğu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "2",
+     "alinti": "altı aylık sürelerle değişimli olarak",
+     "anlam": "Başkanlık."
+    },
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "Taraflar arasında mutabakat sağlayarak",
+     "anlam": "Karar biçimi."
+    },
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "üç hakem olacaktır",
+     "anlam": "Tahkim."
+    },
+    {
+     "m": "18",
+     "f": "4",
+     "alinti": "kararlarını oy çokluğuyla alacaktır",
+     "anlam": "Hakem kararı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "akct-komite-k1",
+     "deste": "sure",
+     "on": "Ortak Komite başkanlığı kaç ayda bir değişir?",
+     "arka": "Altı ay",
+     "m": "15"
+    },
+    {
+     "id": "akct-komite-k2",
+     "deste": "sayi",
+     "on": "Tahkimde kaç hakem bulunur?",
+     "arka": "Üç",
+     "m": "18"
+    },
+    {
+     "id": "akct-komite-k3",
+     "deste": "sure",
+     "on": "Taraflar hakemini kaç gün içinde atar?",
+     "arka": "30 gün",
+     "m": "18"
+    },
+    {
+     "id": "akct-komite-k4",
+     "deste": "sure",
+     "on": "Dampingde Komite kararı için süre nedir?",
+     "arka": "Üç ay",
+     "m": "11"
+    },
+    {
+     "id": "akct-komite-k5",
+     "deste": "kavram",
+     "on": "Hakem kurulu nerede bulunur?",
+     "arka": "Brüksel'de",
+     "m": "18"
+    },
+    {
+     "id": "akct-komite-k6",
+     "deste": "kavram",
+     "on": "Ortak Komite kararı taraflar için bağlayıcı mıdır?",
+     "arka": "Evet",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Ciddi zarar iddiası",
+    "adimlar": [
+     {
+      "ad": "Bildirim",
+      "ayrinti": "Bilgiler Ortak Komiteye verilir"
+     },
+     {
+      "ad": "30 gün",
+      "ayrinti": "Komite çözüm arar"
+     },
+     {
+      "ad": "Tedbir",
+      "ayrinti": "Çözüm yoksa ithalatçı taraf tedbir alır"
+     },
+     {
+      "ad": "Tahkim",
+      "ayrinti": "İnceleme başarısızsa altı ay içinde"
+     },
+     {
+      "ad": "Karar",
+      "ayrinti": "Üç hakem, bağlayıcı"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Damping 3 ay, ciddi zarar 30 gün, aykırılık 45 gün."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Komitede uzlaşma, hakemde çoğunluk."
+    }
+   ],
+   "tuzak": [
+    "Damping süresi ile ciddi zarar süresi yer değiştirilerek sorulur.",
+    "Üçüncü hakemi Komite atamaz; seçilen iki hakem uzlaşarak atar.",
+    "Geçici tedbir süresiz değildir; üç ayı aşamaz."
+   ]
+  }
+ ]
+}

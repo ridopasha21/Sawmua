@@ -1,0 +1,497 @@
+{
+ "id": "abyardimlasma",
+ "ad": "1/95 sayılı Ortaklık Konseyi Kararı Ek 7: Gümrükte İdari Yardımlaşma",
+ "kisa": "AB ile İdari Yardımlaşma",
+ "belge": "soz-okk-1-95-ek7",
+ "aciklama": "Türkiye ile AB gümrük idareleri arasında bilgi isteme, ret nedenleri, gizlilik ve bilginin kullanılması.",
+ "konular": [
+  {
+   "id": "talep",
+   "ad": "Yardımın türleri ve talep",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Türkiye ile AB gümrük idarelerinin birbirinden nasıl bilgi isteyeceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kim kimden ister?",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Gümrük birliğinde mal serbestçe dolaşır, kaçakçı da bundan yararlanmaya çalışır. İdareler bilgi paylaşmazsa bir tarafın gördüğünü öbürü bilemez. Ek 7 bu boşluğu kapatır.",
+      "Yardım isteyen idareye başvuran merci, istenene başvurulan merci denir. Amaç gümrük mevzuatına aykırılığı soruşturmak, incelemek ve önlemektir."
+     ],
+     "dikkat": "İki terim sınavda yer değiştirilir: başvuran isteyendir."
+    },
+    {
+     "b": "Talep üzerine yardım",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Bilgi istenebilir; ihraç edilen malın karşı tarafta gerçekten ithal edilip edilmediği sorulabilir. Şüpheli kişi, depo, mal hareketi ya da taşıt aracı üzerinde özel denetim de istenebilir."
+     ],
+     "ornek": "Türkiye'den bir AB ülkesine ihraç edilmiş görünen malın oraya hiç varmadığından kuşkulanılıyor. Türk idaresi karşı idareye malın kurallara uygun ithal edilip edilmediğini ve hangi gümrük işlemini gördüğünü sorabilir."
+    },
+    {
+     "b": "İhtiyari yardım",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Taraf, öbür tarafı ilgilendiren bir ihlali ya da yeni bir yöntemi öğrendiğinde talep beklemeden kendi mevzuatına uygun olarak haber verir. Bu yardım istek üzerine değil, bilgi edinilmesiyle doğar."
+     ]
+    },
+    {
+     "b": "Talebin biçimi",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Talep yazılıdır ve gerekli belgelerle gönderilir. Acil durumda sözlü talep kabul edilir, ancak derhal yazıyla teyit edilir. Talepte isteyen merci, istenen tedbir, amaç ve gerekçe, hukuki dayanak ile soruşturulan kişilere ilişkin bilgiler bulunur.",
+      "Eksik talep hemen reddedilmek zorunda değildir; düzeltilmesi istenebilir, bu arada ihtiyati tedbir için talimat verilebilir."
+     ],
+     "dikkat": "Sözlü talep yalnız acil durumda ve yazılı teyit şartıyla geçerlidir."
+    },
+    {
+     "b": "Talebin karşılanması",
+     "m": [
+      "5",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Başvurulan merci sanki kendi adına çalışıyormuş gibi araştırır; ama kendi mevzuatını uygular. Karşı tarafın görevlisi, izin ve belirlenen koşullarla incelemede hazır bulunabilir.",
+      "Sonuç belge, onaylı suret veya raporla iletilir. Aynı amaçla bilgisayar ortamındaki bilgi de verilebilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Yardım isteyene “başvuran merci”, istenene “başvurulan merci” denir.",
+    "Yardım talep üzerine ya da kendiliğinden yapılabilir.",
+    "Talep başvurulan tarafın kendi mevzuatına göre karşılanır."
+   ],
+   "sinav": [
+    "Ek 7, gümrük mevzuatının ihlalini soruşturma, inceleme ve önleme amacı taşır (m.2).",
+    "Ek, cezai konulardaki yardımlaşma hükümlerini etkilemez (m.2).",
+    "Talep yazılıdır; acil durumda sözlü olabilir ama derhal yazıyla teyit edilir (m.6).",
+    "Talepte merci, tedbir, amaç ve gerekçe, hukuki dayanak ve ilgili kişiler yazılır (m.6).",
+    "Görevliler öbür tarafın onayı ve koşullarıyla incelemelerde hazır bulunabilir (m.7).",
+    "Belge yerine bilgisayar ortamındaki bilgi de verilebilir (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Bilgi istenebileceği gibi kişi, depo, mal hareketi ve taşıt aracı üzerinde özel denetim de istenebilir."
+    },
+    {
+     "m": "7",
+     "p": "Karşı tarafın memuru onayla hazır bulunur; başka ülkenin toprağında kendi yetkisini kullanmaz."
+    },
+    {
+     "m": "4",
+     "p": "İhtiyari yardımda talep beklenmez; yeni kaçakçılık yöntemleri bu yolla paylaşılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yardım türleri",
+     "basliklar": [
+      "Tür",
+      "Başlangıcı",
+      "Örnek"
+     ],
+     "satirlar": [
+      [
+       "Talep üzerine yardım",
+       "Başvuran merciin talebi",
+       "İhraç edilen malın ithal edildiğinin doğrulanması"
+      ],
+      [
+       "İhtiyari yardım",
+       "Bilgiyi edinen tarafın kendisi",
+       "Yeni kaçakçılık yönteminin bildirilmesi"
+      ]
+     ]
+    },
+    {
+     "ad": "Özel denetim istenebilecekler",
+     "basliklar": [
+      "Unsur",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "Kişi",
+       "İhlale ilişkin makul gerekçe"
+      ],
+      [
+       "Depolama yeri",
+       "Kuşku duyulması için gerekçe"
+      ],
+      [
+       "Mal hareketi",
+       "İhlale yol açma olasılığının bildirilmesi"
+      ],
+      [
+       "Taşıt aracı",
+       "İhlalde kullanıldığına ilişkin makul gerekçe"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "derhal yazılı olarak teyid edilmek şartıyla kabul edilir",
+     "anlam": "Sözlü talep."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "başvurulan Tarafın mevzuatı",
+     "anlam": "Hangi hukuk uygulanır."
+    },
+    {
+     "m": "1",
+     "f": "",
+     "alinti": "gümrük konularında yardım talebinde bulunan",
+     "anlam": "Başvuran merci."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "abyardimlasma-talep-k1",
+     "deste": "kavram",
+     "on": "Yardım isteyen idareye ne denir?",
+     "arka": "Başvuran merci",
+     "m": "1"
+    },
+    {
+     "id": "abyardimlasma-talep-k2",
+     "deste": "kavram",
+     "on": "Kendisinden yardım istenen idareye ne denir?",
+     "arka": "Başvurulan merci",
+     "m": "1"
+    },
+    {
+     "id": "abyardimlasma-talep-k3",
+     "deste": "kavram",
+     "on": "Acil sözlü talepten sonra ne gerekir?",
+     "arka": "Derhal yazılı teyit",
+     "m": "6"
+    },
+    {
+     "id": "abyardimlasma-talep-k4",
+     "deste": "kavram",
+     "on": "Talep hangi tarafın mevzuatına göre karşılanır?",
+     "arka": "Başvurulan tarafın",
+     "m": "7"
+    },
+    {
+     "id": "abyardimlasma-talep-k5",
+     "deste": "kavram",
+     "on": "Talep beklenmeden yapılan yardıma ne denir?",
+     "arka": "İhtiyari yardım",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir yardım talebinin yolu",
+    "adimlar": [
+     {
+      "ad": "Yazılı talep",
+      "ayrinti": "Acilse sözlü, derhal teyit"
+     },
+     {
+      "ad": "İnceleme",
+      "ayrinti": "Başvurulan merci kendi mevzuatıyla"
+     },
+     {
+      "ad": "Bilgi toplama",
+      "ayrinti": "Kendi işi gibi araştırır"
+     },
+     {
+      "ad": "Cevap",
+      "ayrinti": "Belge, onaylı suret, rapor"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Başvuran sorar, başvurulan arar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kapıyı çalan evin kuralına uyar."
+    }
+   ],
+   "tuzak": [
+    "Talebin, isteyen ülkenin mevzuatına göre karşılanacağı sanılır; tersidir.",
+    "Sözlü talep yasak değildir; acil durumda yazılı teyit şartıyla kabul edilir.",
+    "Yargı merciinin talebiyle elde edilen bilgi, o merciin onayı olmadan bu yardıma girmez."
+   ]
+  },
+  {
+   "id": "sinir",
+   "ad": "Ret, gizlilik ve bilginin kullanılması",
+   "dk": 30,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "amac": "Yardımın hangi hâllerde reddedileceğini ve alınan bilginin nasıl kullanılacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "Yardımın reddi",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Egemenlik haklarını, kamu güvenliğini, kamu düzenini ya da temel çıkarları zedeleyecek yardım reddedilebilir. Kambiyoya veya gümrük vergisi dışındaki vergilere ilişkin talep ile sınai, ticari ve mesleki sırrı açığa çıkaracak talep de böyledir.",
+      "Ret sessizce yapılmaz; gerekçesiyle birlikte gecikmeden bildirilir."
+     ],
+     "ornek": "Karşı taraf bir firmanın üretim formülünü isterse bu sınai sır olduğundan yardım reddedilebilir. Ret nedeni karşı tarafa yazılır."
+    },
+    {
+     "b": "Gizlilik ve kişisel veri",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Ek kapsamında verilen her bilgi gizlidir. Bilgiyi alan taraf, kendi benzer bilgilerine sağladığı korumayı buna da uygular. Kişisel bilgi ancak iki tarafın koruma düzeyi aynıysa iletilebilir."
+     ],
+     "dikkat": "Bilginin gizli sayılması için üzerine “gizli” yazılması aranmaz."
+    },
+    {
+     "b": "Bilginin kullanılması",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Bilgi yalnız Ek'in amaçları için kullanılır. Başka amaç için bilgiyi veren mercinin önceden yazılı onayı gerekir ve onun koyacağı sınırlara uyulur.",
+      "Gümrük mevzuatına uyulmaması nedeniyle sonradan açılan adli ya da idari takibatta kullanım ise serbesttir; bilgiyi verene derhal bildirilir. Bilgi mahkemede kanıt olabilir."
+     ],
+     "dikkat": "Önceden onay başka amaç içindir; gümrük ihlali takibatı için bildirim yeter."
+    },
+    {
+     "b": "Bilirkişi, tanık ve masraf",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Başvurulan mercinin memuru, yetkisi çerçevesinde karşı tarafta bilirkişi ya da tanık olarak dinlenebilir. Talepte hangi konuda ve hangi sıfatla dinleneceği yazılır.",
+      "Taraflar masraf istemekten vazgeçmiştir. İstisna, devlet memuru olmayan bilirkişi ve tanıklar ile mütercim ve tercümanların ödenekleridir."
+     ]
+    },
+    {
+     "b": "Uygulayanlar ve öbür anlaşmalar",
+     "m": [
+      "14",
+      "15"
+     ],
+     "p": [
+      "Türkiye'de gümrük idaresinin merkez teşkilatı, karşı tarafta Komisyonun yetkili servisleri ve gerektiğinde üye devletlerin gümrük mercileri görevlidir.",
+      "Türkiye'nin üye devletlerle yaptığı ikili yardımlaşma anlaşmaları geçerliliğini korur; Ek onları tamamlar ve daha geniş yardımlaşmaya engel olmaz."
+     ]
+    }
+   ],
+   "temel": [
+    "Yardım mutlak değildir; sayılan nedenlerle reddedilebilir.",
+    "Alınan bilgi gizlidir ve yalnız Ek'in amaçları için kullanılır.",
+    "Ret kararı gerekçesiyle ve gecikmeden bildirilir."
+   ],
+   "sinav": [
+    "Ret nedenleri: egemenlik, kamu güvenliği ve düzeni, kambiyo veya gümrük dışı vergi düzenlemeleri, sınai, ticari ve mesleki sır (m.9).",
+    "Kendisinin yerine getiremeyeceği talepte bulunan merci bunu başvurusunda belirtir (m.9).",
+    "Başka amaçla kullanım için bilgiyi veren merciin önceden yazılı onayı gerekir (m.11).",
+    "Bilgi, gümrük mevzuatına aykırılıkla ilgili sonraki takibatta kullanılabilir (m.11).",
+    "Devlet memuru olmayan bilirkişi, tanık, mütercim ve tercüman ödenekleri dışında masraf istenmez (m.13).",
+    "Ek, üye ülkelerle yapılmış daha geniş yardımlaşma anlaşmalarını engellemez (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Kişisel bilgi ancak karşı tarafta eş düzeyde koruma varsa iletilir; ölçü olarak 108 sayılı Avrupa Konseyi Sözleşmesi anılır."
+    },
+    {
+     "m": "9",
+     "p": "Karşılıklılık zorunlu ret nedeni değildir: başvurulan merci nasıl karşılık vereceğine kendisi karar verir."
+    },
+    {
+     "m": "12",
+     "p": "Memur bilirkişi veya tanık olarak, verilen yetkinin sınırları içinde dinlenir; talepte konu ve sıfat yazılmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Ret nedenleri",
+     "basliklar": [
+      "Neden",
+      "Açıklama"
+     ],
+     "satirlar": [
+      [
+       "Egemenlik",
+       "Türkiye'nin ya da üye devletin egemenlik haklarının zedelenmesi"
+      ],
+      [
+       "Temel çıkar",
+       "Kamu güvenliği, kamu düzeni ve diğer temel çıkarlar"
+      ],
+      [
+       "Konu dışılık",
+       "Kambiyo ya da gümrük vergisi dışındaki vergi düzenlemeleri"
+      ],
+      [
+       "Sır",
+       "Sınai, ticari veya mesleki sırrın ihlali"
+      ]
+     ]
+    },
+    {
+     "ad": "Bilgi nerede kullanılır?",
+     "basliklar": [
+      "Kullanım",
+      "Koşul"
+     ],
+     "satirlar": [
+      [
+       "Ek 7'nin amacı",
+       "Serbestçe, gizliliğe uyarak"
+      ],
+      [
+       "Gümrük mevzuatına aykırılık takibatı",
+       "Mümkün; bilgiyi verene derhal bildirilir"
+      ],
+      [
+       "Başka amaç",
+       "Bilgiyi verenin önceden yazılı onayı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "her türlü bilgi gizli nitelik taşır",
+     "anlam": "Gizlilik."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "yazılı onayının önceden alınması suretiyle",
+     "anlam": "Başka amaç."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "gerekçeleriyle birlikte başvuran mercie gecikmeksizin bildirilir",
+     "anlam": "Ret bildirimi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "abyardimlasma-sinir-k1",
+     "deste": "kavram",
+     "on": "Bilgi başka amaçla kullanılacaksa ne gerekir?",
+     "arka": "Bilgiyi veren merciin önceden yazılı onayı",
+     "m": "11"
+    },
+    {
+     "id": "abyardimlasma-sinir-k2",
+     "deste": "kavram",
+     "on": "Yardım reddedilirse ne yapılır?",
+     "arka": "Karar gerekçesiyle, gecikmeden bildirilir",
+     "m": "9"
+    },
+    {
+     "id": "abyardimlasma-sinir-k3",
+     "deste": "kavram",
+     "on": "Ticari sırrın ihlali ret nedeni midir?",
+     "arka": "Evet",
+     "m": "9"
+    },
+    {
+     "id": "abyardimlasma-sinir-k4",
+     "deste": "kavram",
+     "on": "Hangi masraflar istenebilir?",
+     "arka": "Memur olmayan bilirkişi ve tanıklar ile mütercim ve tercümanların ödenekleri",
+     "m": "13"
+    },
+    {
+     "id": "abyardimlasma-sinir-k5",
+     "deste": "makam",
+     "on": "Ek'i Türkiye'de kim uygular?",
+     "arka": "Türk gümrük idaresi merkez teşkilatı",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Yardım ne zaman reddedilebilir?",
+    "merkez": "Ret nedenleri",
+    "gruplar": [
+     {
+      "ad": "Devlet",
+      "ogeler": [
+       "Egemenlik",
+       "Kamu güvenliği",
+       "Kamu düzeni"
+      ]
+     },
+     {
+      "ad": "Konu",
+      "ogeler": [
+       "Kambiyo",
+       "Gümrük dışı vergi"
+      ]
+     },
+     {
+      "ad": "Sır",
+      "ogeler": [
+       "Sınai",
+       "Ticari",
+       "Mesleki"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Devlet, konu, sır: üç ret kapısı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Emanet bilgi, izinsiz başka işte kullanılmaz."
+    }
+   ],
+   "tuzak": [
+    "Her masraf karşılıklı istenir sanılır; kural masraftan feragattir.",
+    "Bilginin takibatta kullanılması yasak değildir; gümrük mevzuatına aykırılık için mümkündür.",
+    "Taşra gümrük müdürlüğü doğrudan yetkili sanılır; Türkiye'de uygulama görevi merkez teşkilatındadır."
+   ]
+  }
+ ]
+}

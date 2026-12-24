@@ -222,3 +222,11 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `odakayit` Esnafın Kayıt Olacağı Oda Tebliği | – | |
 | `tasitkanun` Taşıt Kanunu (237) | – | |
 | `sivilsav` Sivil Savunma Kanunu (7126) | – | |
+| `teknikrejim` Teknik Düzenlemeler Rejimi Kararı (6038) | – | |
+| `teknikyon` Dış Ticarette Teknik Düzenlemeler Yönetmeliği | – | |
+| `igvkarar` İlave Gümrük Vergisi Kararı (3351) | – | |
+| `yuklenme` Yüklenme Senedi (Muhasebat 84) | – | |
+| `tarifeizahname` Tarife İzahnamesi Tebliği (Seri 4) | – | |
+| `tarifenotlari` Tarife Açıklama Notları Tebliği (Seri 6) | – | |
+| `akct` AKÇT Serbest Ticaret Anlaşması | – | |
+| `abyardimlasma` 1/95 sayılı Karar Ek 7 (idari yardımlaşma) | – | |

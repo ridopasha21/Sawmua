@@ -1,0 +1,267 @@
+{
+ "id": "yuklenme",
+ "ad": "Yurt Dışına Gönderilenler İçin Yüklenme Senedi (Muhasebat Sıra No: 84)",
+ "kisa": "Yüklenme Senedi",
+ "belge": "9.5.40455",
+ "aciklama": "Yurt dışına gönderilenlerden alınan yüklenme ve kefalet senedi, ihlalde borcun hesabı, faizi ve taksiti.",
+ "konular": [
+  {
+   "id": "senet",
+   "ad": "Yüklenme senedi ve borcun takibi",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Yurt dışına gönderilen görevliden senedin ne zaman alındığını ve ihlalde borcun nasıl tahsil edildiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Senet neden alınır?",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "Devlet, personelini ya da öğrencisini yurt dışına masraf yaparak gönderir ve karşılığında hizmet bekler. Senet bu beklentinin güvencesidir: yükümlülük yerine getirilmezse harcama geri istenir.",
+      "Üç ay veya daha uzun süreli görevlendirmede senet alınır. 1416 sayılı Kanuna göre gönderilen öğrenciler de bu kapsamdadır."
+     ],
+     "ornek": "Altı haftalık kursa giden memurdan bu Tebliğe göre senet istenmez. Dört aylık staja giden memurdan istenir."
+    },
+    {
+     "b": "Senedin içeriği ve onayı",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "İdareler senede, Tebliğe ve mevzuata aykırı olmamak üzere madde ekleyebilir. Onay ilgili birim amiri ya da noterce yapılır. Noter onayı kural değildir; ancak idare gerekli görürse istenir."
+     ],
+     "dikkat": "“Senet noterde düzenlenir” diyen seçenek yanlıştır."
+    },
+    {
+     "b": "Lira ile döviz neden ayrı tutulur?",
+     "m": [
+      "5",
+      "6",
+      "7"
+     ],
+     "p": [
+      "Lira harcaması lira olarak, dövizle yapılan harcama aynı cins ve miktarda döviz üzerinden borçlanılır. Döviz, tahsil günündeki efektif satış kuruyla liraya çevrilir. Aylık, yolluk, öğrenim gideri, kitap ve sağlık sigortası ayrı ayrı hesaba katılır.",
+      "Harcama birimi her ödemeyi takip listesine bu ayrımla yazar. İhlal olursa listeyi, senedi ve kararı 15 iş günü içinde takibe yetkili birime gönderir."
+     ],
+     "ornek": "Dövizle yapılan harcama 5.000 dolar olsun. Tahsil günü efektif satış kuru örnek olarak 42 lira ise bu kısmın aslı 5.000 x 42 = 210.000 lira eder; faiz ayrıca hesaplanır."
+    },
+    {
+     "b": "Faiz başlangıcı",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Özel kanunda başka hüküm yoksa borç aslına faiz, taahhüdün ihlal edildiği tarihten işler. Ceza koşulunda ise borçlunun temerrüde düşürülmesi gerekir; faiz o tarihten başlar."
+     ],
+     "dikkat": "İki tarih sınavda yer değiştirilerek sorulur."
+    },
+    {
+     "b": "Kayıt, tahsil ve taksit",
+     "m": [
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Takibe yetkili birim borcu 7201 sayılı Kanuna göre tebliğ eder ve muhasebe birimine bildirir. Muhasebe dövizli borcu kayda aldığı günün kuruyla liraya çevirip kaydeder; taksit ödenirken ise tahsil gününün kuru kullanılır.",
+      "Borç, ilgilinin durumu ve tutar gözetilerek en çok beş yıla kadar taksitlendirilebilir. Rızayla ödenmezse dosya hukuk birimine gider."
+     ]
+    }
+   ],
+   "temel": [
+    "Üç ay veya daha uzun süreyle yurt dışına gönderilenden senet alınır.",
+    "Lira harcaması ile döviz harcaması baştan sona ayrı izlenir.",
+    "Borcu harcama birimi listeler, takip birimi hesaplar, muhasebe birimi kaydeder."
+   ],
+   "sinav": [
+    "Senedi ilgili birim amiri veya noter onaylar; idare gerekli görmedikçe noter onayı aranmaz (m.4).",
+    "Döviz harcaması aynı cins dövizle, tahsil tarihindeki efektif satış kuru üzerinden liraya çevrilir (m.5).",
+    "Faiz borç aslı için ihlal tarihinde, ceza koşulu için temerrüt tarihinde başlar (m.5).",
+    "İhlalde liste, senet ve karar 15 iş günü içinde takibe yetkili birime gönderilir (m.6).",
+    "Borç en çok beş yıla kadar taksitlendirilebilir (m.9).",
+    "Tereddüdü Hazine ve Maliye Bakanlığı giderir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Muhasebe kaydında kayıt tarihinin kuru, tahsilde tahsil tarihinin kuru kullanılır."
+    },
+    {
+     "m": "6",
+     "p": "Birden çok harcama birimi varsa her biri kendi listesini düzenler."
+    },
+    {
+     "m": "7",
+     "p": "Rızayla ödenmeyen borç, dava ya da icra için hukuk birimine gider."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "Birim",
+      "İş"
+     ],
+     "satirlar": [
+      [
+       "Harcama birimi",
+       "Harcamaları listeler, ihlalde 15 iş günü içinde gönderir"
+      ],
+      [
+       "Takibe yetkili birim",
+       "Borcu ve faizi hesaplar, tebliğ eder"
+      ],
+      [
+       "Muhasebe birimi",
+       "Borcu kaydeder, tahsil eder"
+      ],
+      [
+       "Hukuk birimi",
+       "Dava veya icra yoluna gider"
+      ]
+     ]
+    },
+    {
+     "ad": "Faiz ne zaman başlar?",
+     "basliklar": [
+      "Alacak",
+      "Başlangıç"
+     ],
+     "satirlar": [
+      [
+       "Borç aslı",
+       "Taahhüdün ihlal edildiği tarih"
+      ],
+      [
+       "Ceza koşulu",
+       "Temerrüde düşürüldüğü tarih"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "senet için noter onayı aranmaz",
+     "anlam": "Onayın kuralı."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "tahsil tarihindeki",
+     "anlam": "Kur günü."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "on beş iş günü içinde takibe yetkili birime gönderilir",
+     "anlam": "Gönderme süresi."
+    },
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "azami beş yıla kadar taksitlendirilebilir",
+     "anlam": "Taksit sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "yuklenme-senet-k1",
+     "deste": "sure",
+     "on": "Senet için yurt dışı görevi en az ne kadar sürmelidir?",
+     "arka": "Üç ay",
+     "m": "4"
+    },
+    {
+     "id": "yuklenme-senet-k2",
+     "deste": "sure",
+     "on": "İhlalde belgeler kaç iş günü içinde gönderilir?",
+     "arka": "15 iş günü",
+     "m": "6"
+    },
+    {
+     "id": "yuklenme-senet-k3",
+     "deste": "sure",
+     "on": "Borç en çok kaç yıla taksitlendirilir?",
+     "arka": "Beş yıl",
+     "m": "9"
+    },
+    {
+     "id": "yuklenme-senet-k4",
+     "deste": "kavram",
+     "on": "Döviz borcunda hangi kur kullanılır?",
+     "arka": "Tahsil tarihindeki efektif satış kuru",
+     "m": "5"
+    },
+    {
+     "id": "yuklenme-senet-k5",
+     "deste": "kavram",
+     "on": "Ceza koşulunda faiz ne zaman başlar?",
+     "arka": "Temerrüde düşürüldüğü tarihte",
+     "m": "5"
+    },
+    {
+     "id": "yuklenme-senet-k6",
+     "deste": "makam",
+     "on": "Tereddütleri kim giderir?",
+     "arka": "Hazine ve Maliye Bakanlığı",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İhlalden tahsile",
+    "adimlar": [
+     {
+      "ad": "İhlal",
+      "ayrinti": "Borç aslına faiz bu tarihte başlar"
+     },
+     {
+      "ad": "Gönderme",
+      "ayrinti": "Harcama birimi 15 iş günü içinde"
+     },
+     {
+      "ad": "Hesap ve tebliğ",
+      "ayrinti": "Takibe yetkili birim"
+     },
+     {
+      "ad": "Kayıt",
+      "ayrinti": "Muhasebe birimi borç kaydeder"
+     },
+     {
+      "ad": "Tahsil",
+      "ayrinti": "Rızayla; olmazsa hukuk birimi"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "3 ay, 15 iş günü, 5 yıl."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Asıl ihlalle, ceza temerrütle."
+    }
+   ],
+   "tuzak": [
+    "Noter onayı zorunlu sanılır; idare gerekli görmedikçe aranmaz.",
+    "15 gün takvim günü değil, iş günüdür.",
+    "Kur, harcamanın yapıldığı günün kuru değildir."
+   ]
+  }
+ ]
+}

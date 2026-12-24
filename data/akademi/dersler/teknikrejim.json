@@ -1,0 +1,517 @@
+{
+ "id": "teknikrejim",
+ "ad": "Teknik Düzenlemeler Rejimi Kararı",
+ "kisa": "Teknik Düzenlemeler Rejimi",
+ "belge": "20.5.6038",
+ "aciklama": "Dış ticarete konu ürünlerin denetimi, ihracatçı ve ithalatçının sorumluluğu, önlemler ve müeyyideler.",
+ "konular": [
+  {
+   "id": "denetim",
+   "ad": "Dış ticarette ürün denetiminin esasları",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9"
+   ],
+   "amac": "Rejim Kararının neyi, kime ve hangi yöntemle denetlettiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kararın amacı ve kapsamı",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Bir ürün sınırdan girerken de çıkarken de iki soruyla karşılaşır: Güvenli mi, kendi teknik düzenlemesine uygun mu? Karar bu iki sorunun nasıl yanıtlanacağını ve uygun olmayan ürünün nasıl durdurulacağını düzenler.",
+      "Kapsam yalnız ithalat değildir. İhracatçı ile ithalatçının sorumluluğu, denetim yapan kuruluşlar, önlemler ve müeyyideler de Kararın içindedir."
+     ]
+    },
+    {
+     "b": "Teknik düzenleme, standart, ticari kalite",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Teknik düzenleme uyulması zorunlu mevzuattır. Ürünün niteliğini, üretim yöntemini, ambalajını, etiketini ya da uygunluk değerlendirmesini belirler. Standart ise tanınmış bir standardizasyon kuruluşunun kabul ettiği ve kendi başına uyum zorunluluğu olmayan gerekliliktir.",
+      "Ticari kalite bu ikisinin arasındadır: bir standardı veya özelliği zorunlu kılan teknik düzenlemede öngörülen asgari vasıfların tümüdür."
+     ],
+     "ornek": "Bir kuru meyvenin en küçük boyu yalnız bir standartta yazıyorsa bu bir gerekliliktir. Aynı ölçü zorunlu uygulamaya konulduğunda asgari vasıf hâline gelir ve ticari kalite denetiminde aranır.",
+     "dikkat": "Soru “uyum zorunluluğu” diyorsa önce bunun standardı mı teknik düzenlemeyi mi anlattığına bak."
+    },
+    {
+     "b": "Bakanlığın yetkileri",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Teknik mevzuatı dış ticarete uyarlamak, denetim yapmak ya da yaptırmak ve denetim yapacak kuruluşu belirlemek Ticaret Bakanlığının yetkisindedir. Teknik düzenlemesi bulunmayan üründe denetime esas özellikleri de Bakanlık tespit eder veya ettirir.",
+      "Bakanlık denetim ücretinin taban ve tavanını belirler, numune alımının ve laboratuvar yetkilendirmesinin esaslarını koyar. Dünya Ticaret Örgütüne ve Avrupa Komisyonuna yapılacak bildirimler de buradan geçer."
+     ],
+     "dikkat": "Öbür bakanlıkların kendi mevzuatından gelen denetim yetkisi ortadan kalkmaz."
+    },
+    {
+     "b": "Denetim nasıl yapılır?",
+     "m": [
+      "5",
+      "6",
+      "9"
+     ],
+     "p": [
+      "Denetimde risk analizi kullanılır. Kaynak sınırlıdır; dikkat riskli ürüne ve riskli firmaya yönelirse hem güvenlik artar hem ticaret boşuna yavaşlamaz.",
+      "İthalat denetimi insan sağlığını, can ve mal güvenliğini, hayvan ve bitki sağlığını, tüketiciyi ve çevreyi korur. Tarım ve gıda ürünlerinde bu ölçütlere ticari kalite eklenir."
+     ]
+    },
+    {
+     "b": "Sınır ile iç piyasa arasında bilgi akışı",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "İthalatta ciddi risk ya da uygunsuzluk görülürse Bakanlık, piyasa gözetiminden sorumlu kuruluşu bilgilendirir. İç piyasada bulunan risk de Bakanlığa acilen bildirilir; o kuruluş ithalatta önlem alınmasını isteyebilir."
+     ],
+     "ornek": "Piyasada bir oyuncağın parçasının kolayca koptuğu saptanırsa sorumlu kuruluş Bakanlığa haber verir ve ithalatta önlem alınmasını isteyebilir. Aynı oyuncağın yeni partisi sınırda dikkatle incelenebilir."
+    }
+   ],
+   "temel": [
+    "Karar, dış ticarete konu ürünün güvenli ve teknik düzenlemesine uygun olmasını ister.",
+    "Denetim her partiye değil, risk analizine göre yapılır.",
+    "Yetkinin merkezi Ticaret Bakanlığıdır; öbür yetkili kuruluşların kendi yetkileri saklıdır."
+   ],
+   "sinav": [
+    "Teknik düzenlemeye uymak zorunludur, standarda uymak kural olarak zorunlu değildir (m.3).",
+    "Ticari kalite, asgari vasıfların tümüdür (m.3).",
+    "Denetim risk analizi yöntemiyle yapılır (m.5).",
+    "İthalat denetiminde esas alınan değerler: insan sağlığı, can ve mal güvenliği, hayvan ve bitki sağlığı, tüketici, çevre (m.6).",
+    "Tarım ve gıda ürünlerinde bunlara ticari kalite de eklenir (m.9).",
+    "Uluslararası gözetim şirketini Bakanlık yetkilendirir (m.3)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Teknik düzenleme ile standart sınavda birbirinin yerine konur; ayıran ölçü zorunluluktur."
+    },
+    {
+     "m": "7",
+     "p": "Sınırda bulunan risk iç piyasaya, iç piyasada bulunan risk sınıra bildirilir. Bilgi iki yönlü akar."
+    },
+    {
+     "m": "4",
+     "p": "Bakanlık denetimi kendisi yapabilir, yaptırabilir ya da yapacak kuruluşu belirleyebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Teknik düzenleme ve standart",
+     "basliklar": [
+      "Ölçüt",
+      "Teknik düzenleme",
+      "Standart"
+     ],
+     "satirlar": [
+      [
+       "Uyum",
+       "Zorunlu",
+       "Kural olarak zorunlu değil"
+      ],
+      [
+       "Niteliği",
+       "İdari hükümleri de içeren mevzuat",
+       "Standardizasyon kuruluşunun kabul ettiği teknik gereklilik"
+      ]
+     ]
+    },
+    {
+     "ad": "Neye bakılır?",
+     "basliklar": [
+      "Ürün",
+      "Esas alınan ölçüt"
+     ],
+     "satirlar": [
+      [
+       "Genel olarak ithal ürün",
+       "İnsan, hayvan ve bitki sağlığı, güvenlik, tüketici, çevre"
+      ],
+      [
+       "Tarım ve gıda ürünü",
+       "Aynı ölçütler ve ticari kalite"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "risk analizi yöntemiyle yapılır",
+     "anlam": "Denetim yöntemi."
+    },
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "uyum zorunluluğu olmayan",
+     "anlam": "Standardın ayırt edici yönü."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "ticari kalite esas alınır",
+     "anlam": "Tarım ve gıda."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "teknikrejim-denetim-k1",
+     "deste": "kavram",
+     "on": "Teknik düzenlemeyi standarttan ayıran nedir?",
+     "arka": "Uyulmasının zorunlu olması",
+     "m": "3"
+    },
+    {
+     "id": "teknikrejim-denetim-k2",
+     "deste": "kavram",
+     "on": "Dış ticarette denetim hangi yöntemle yapılır?",
+     "arka": "Risk analizi",
+     "m": "5"
+    },
+    {
+     "id": "teknikrejim-denetim-k3",
+     "deste": "makam",
+     "on": "Uluslararası gözetim şirketini kim yetkilendirir?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "3"
+    },
+    {
+     "id": "teknikrejim-denetim-k4",
+     "deste": "kavram",
+     "on": "Tarım ve gıdada ayrıca neye bakılır?",
+     "arka": "Ticari kaliteye",
+     "m": "9"
+    },
+    {
+     "id": "teknikrejim-denetim-k5",
+     "deste": "kavram",
+     "on": "Ticari kalite nedir?",
+     "arka": "Teknik düzenlemede öngörülen asgari vasıfların tümü",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "İthalat denetiminde korunan değerler",
+    "merkez": "İthalat denetimi",
+    "gruplar": [
+     {
+      "ad": "Sağlık",
+      "ogeler": [
+       "İnsan sağlığı",
+       "Hayvan sağlığı ve yaşamı",
+       "Bitki sağlığı ve yaşamı"
+      ]
+     },
+     {
+      "ad": "Güvenlik",
+      "ogeler": [
+       "Can güvenliği",
+       "Mal güvenliği"
+      ]
+     },
+     {
+      "ad": "Toplum",
+      "ogeler": [
+       "Tüketici",
+       "Çevre",
+       "Sayılan öbür kamu yararları"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Düzenleme zorlar, standart önerir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Gıda gelince kalite de gelir."
+    }
+   ],
+   "tuzak": [
+    "Standart, zorunlu uygulamaya konulursa teknik düzenlemenin parçası olur; kendi başına zorunlu değildir.",
+    "Denetim yalnız ithalatta sanılır; Karar ihracatı da kapsar.",
+    "Ciddi risk, yalnız etkisi hemen görülen risk değildir; etkisi sonradan çıkan vakalar da girer."
+   ]
+  },
+  {
+   "id": "sorumluluk",
+   "ad": "Sorumluluk, önlem ve müeyyide",
+   "dk": 30,
+   "maddeler": [
+    "8",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "İhracatçı ile ithalatçının sorumluluğunu, uygunsuzlukta alınacak önlemi ve müeyyideyi ayırmak.",
+   "anlatim": [
+    {
+     "b": "İhracatçının iki ayrı yükü",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Ürün AB üyesi bir ülkeye gidiyorsa Türkiye'de piyasaya arz edilmiş sayılır. Böylece AB ile uyumlu iç piyasa kuralları bu ürüne de uygulanır.",
+      "Ürün AB dışına gidiyorsa ölçü üç parçadır: güvenli olacak, tağşişe konu olmayacak, işaret, etiket ve belgesi alıcıyı yanıltmayacak. İthalatçının yükümlülükleri ise 7223 sayılı Kanunun 9 uncu maddesindedir."
+     ],
+     "dikkat": "Ayrım ürünün cinsine göre değil, gideceği ülkeye göredir."
+    },
+    {
+     "b": "AB ile serbest dolaşım",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Türkiye'de veya bir AB ülkesinde mevzuatına uygun üretilmiş ya da serbest dolaşıma girmiş ürünün ihracı, ithali ve transiti engellenemez. Bunun dayanağı 1/95 sayılı Karardır.",
+      "Genel ahlak, kamu düzeni, kamu güvenliği, sağlık, kültür varlıkları, sınai ve ticari mülkiyet gibi gerekçelerle kısıtlama getirilebilir. Ancak kısıtlama keyfi ayrıma ya da örtülü ticaret engeline dönüşemez."
+     ]
+    },
+    {
+     "b": "Taslak bildirimi",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Yetkili kuruluş teknik düzenlemeyi yürürlüğe koyduktan sonra değil, taslak aşamasındayken Bakanlığa gönderir. Amaç hem uygulama birliğini sağlamak hem de Dünya Ticaret Örgütü ve AB bildirimlerini zamanında yapabilmektir."
+     ],
+     "dikkat": "Taslağı uluslararası kuruluşlara bildirilmek üzere kuruluş Bakanlığa iletir; doğrudan kendisi göndermez."
+    },
+    {
+     "b": "Ürüne uygulanan önlemler",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Uygunsuz ürünün ithaline veya ihracına izin verilmeyebilir. Eksik giderilebiliyorsa firma uyarılır. Giderilmiyorsa ya da giderilmesi imkânsızsa ürün kısmen veya tamamen imha edilir ya da işlevsiz hâle getirilir.",
+      "Bu önlemlerden biri ya da birkaçı birlikte alınabilir. Seçim riskle orantılıdır ve masraf idareye kalmaz."
+     ],
+     "ornek": "Kullanım kılavuzu eksik bir üründe eksiklik giderilebilir; uyarı akla gelen ilk önlemdir. Kendisi tehlikeli olan ve düzeltilemeyen üründe ise imha gündeme gelir."
+    },
+    {
+     "b": "Firmaya uygulanan müeyyideler",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Aykırı hareket eden, sahte belge kullanan veya belgede tahrifat yapan firma yazılı uyarılabilir, muafiyetlerden men edilebilir, ithalatı ya da ihracatı durdurulabilir.",
+      "Taahhütname alınmışsa ürün değerinin %60'ının Türk Lirası karşılığı vergi dairesince 6183 sayılı Kanuna göre tahsil edilir. İhracatta FOB, ithalatta CIF değer; kur olarak da tebliğ tarihindeki Merkez Bankası döviz satış kuru kullanılır."
+     ],
+     "ornek": "Taahhütnameli ithalatta ürünün CIF değeri 10.000 dolar, tebliğ günü döviz satış kuru örnek olarak 40 lira olsun. %60'ı 6.000 dolardır; tahsil edilecek tutar 6.000 x 40 = 240.000 lira olur.",
+     "dikkat": "Kur ithalat gününün değil, tebliğ gününün kurudur."
+    }
+   ],
+   "temel": [
+    "AB'ye ihraç edilen ürün Türkiye'de piyasaya arz edilmiş gibi değerlendirilir.",
+    "Önlem ürüne, müeyyide firmaya yöneliktir.",
+    "Önlem riskle orantılıdır; masrafı ithalatçı ya da ihracatçı öder."
+   ],
+   "sinav": [
+    "AB'ye ihracatta ürün piyasaya arz edilmiş sayılır (m.8).",
+    "AB dışına ihracatta ürün güvenli olacak, tağşişli olmayacak, etiketi alıcıyı yanıltmayacak (m.8).",
+    "Türkiye ile AB arasında mevzuatına uygun ürünün ihracı, ithali ve transiti engellenemez; sayılan kamu yararı gerekçeleri istisnadır (m.10).",
+    "Yetkili kuruluş teknik düzenlemeyi taslak aşamasında Bakanlığa bildirir (m.11).",
+    "Taahhütname verilmişse ihracatta FOB, ithalatta CIF değerin %60'ı tahsil edilir (m.13).",
+    "İthalatı veya ihracatı durdurma ile gözetim şirketine ilişkin müeyyide Resmî Gazete'de yayımlanır (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Kur, malın geldiği günün değil, vergi dairesinin ilgiliye tebliğ tarihinin döviz satış kurudur."
+    },
+    {
+     "m": "10",
+     "p": "Kısıtlama gerekçesi haklı olsa bile keyfi ayrım ya da örtülü ticaret engeli hâline getirilemez."
+    },
+    {
+     "m": "12",
+     "p": "Önce giderme imkânına bakılır; giderilemiyorsa kısmen veya tamamen imha gündeme gelir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Önlem ve müeyyide",
+     "basliklar": [
+      "Ölçüt",
+      "Önlem (m.12)",
+      "Müeyyide (m.13)"
+     ],
+     "satirlar": [
+      [
+       "Neye yönelir",
+       "Ürüne",
+       "Firmaya"
+      ],
+      [
+       "Örnek",
+       "İzin vermeme, uyarı, imha",
+       "Yazılı uyarı, muafiyetten men, durdurma, %60 tahsilat"
+      ],
+      [
+       "Ölçü",
+       "Riskle orantı",
+       "Fiilin ağırlığı"
+      ]
+     ]
+    },
+    {
+     "ad": "İhracatçının sorumluluğu",
+     "basliklar": [
+      "Gidilen yer",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "AB üyesi ülke",
+       "Piyasaya arz edilmiş sayılır"
+      ],
+      [
+       "AB dışı ülke",
+       "Güvenli, tağşişsiz, yanıltmayan işaret ve etiket"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "piyasaya arz edilmiş sayılır",
+     "anlam": "AB'ye ihracat."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "riskle orantılı olarak",
+     "anlam": "Önlemin ölçüsü."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "ithalat için CIF değerinin %60’ının",
+     "anlam": "Taahhütname müeyyidesi."
+    },
+    {
+     "m": "13",
+     "f": "3",
+     "alinti": "Resmî Gazete’de yayımlanır",
+     "anlam": "İlan edilen müeyyideler."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "teknikrejim-sorumluluk-k1",
+     "deste": "oran",
+     "on": "Taahhütnameye aykırılıkta değerin yüzde kaçı tahsil edilir?",
+     "arka": "%60",
+     "m": "13"
+    },
+    {
+     "id": "teknikrejim-sorumluluk-k2",
+     "deste": "kavram",
+     "on": "Tahsilatta ihracat için hangi değer esas alınır?",
+     "arka": "FOB",
+     "m": "13"
+    },
+    {
+     "id": "teknikrejim-sorumluluk-k3",
+     "deste": "kavram",
+     "on": "Tahsilatta ithalat için hangi değer esas alınır?",
+     "arka": "CIF",
+     "m": "13"
+    },
+    {
+     "id": "teknikrejim-sorumluluk-k4",
+     "deste": "makam",
+     "on": "Teknik düzenleme taslağı nereye bildirilir?",
+     "arka": "Bakanlığa (Ürün Güvenliği ve Denetimi Genel Müdürlüğü)",
+     "m": "11"
+    },
+    {
+     "id": "teknikrejim-sorumluluk-k5",
+     "deste": "kavram",
+     "on": "Önlemin masrafını kim karşılar?",
+     "arka": "İthalatçı ya da ihracatçı",
+     "m": "12"
+    },
+    {
+     "id": "teknikrejim-sorumluluk-k6",
+     "deste": "kavram",
+     "on": "Hangi müeyyideler Resmî Gazete'de yayımlanır?",
+     "arka": "Firmanın ithalat veya ihracatını durdurma ve gözetim şirketine ilişkin olanlar",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Uygunsuz ürün bulundu",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İthalatçı ya da ihracatçı uygunsuzluğu giderebilir mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Uyarı üzerine giderdi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "İzin verilmez; gerekirse ürün imha edilir ya da işlevsiz hâle getirilir.",
+      "m": "12"
+     },
+     "d": {
+      "sonuc": "Uyarı önlemi amacına ulaşmıştır.",
+      "m": "12"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Çıkan FOB, giren CIF, ikisi de yüzde altmış."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önlem mala, müeyyide firmaya."
+    }
+   ],
+   "tuzak": [
+    "Tahsilatta CIF ihracata, FOB ithalata yazılarak şaşırtılır; doğrusu tersidir.",
+    "Yazılı uyarı müeyyidesi Resmî Gazete'de yayımlanmaz.",
+    "AB'ye giden ürün iç piyasadan çıktığı için denetim dışı kalmaz."
+   ]
+  }
+ ]
+}
