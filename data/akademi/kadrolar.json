@@ -41,13 +41,16 @@
    ],
    "ortakKonular": [
     {
-     "ad": "TC Anayasası (Genel Esaslar)"
+     "ad": "TC Anayasası (Genel Esaslar)",
+     "ders": "anayasa"
     },
     {
-     "ad": "TC Anayasası (Temel hak ve ödevler)"
+     "ad": "TC Anayasası (Temel hak ve ödevler)",
+     "ders": "anayasa"
     },
     {
-     "ad": "TC Anayasası (Devletin Temel Organları)"
+     "ad": "TC Anayasası (Devletin Temel Organları)",
+     "ders": "anayasa"
     },
     {
      "ad": "657 sayılı Devlet Memurları Kanunu (1-212 maddeler)",
@@ -63,10 +66,12 @@
      "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
     },
     {
-     "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik"
+     "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik",
+     "ders": "4982"
     },
     {
-     "ad": "2577 İdari Yargılama Usulü Kanunu"
+     "ad": "2577 İdari Yargılama Usulü Kanunu",
+     "ders": "2577"
     },
     {
      "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
@@ -90,13 +95,15 @@
      "ad": "6245 sayılı Harcırah Kanunu"
     },
     {
-     "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun"
+     "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
+     "ders": "4483"
     },
     {
      "ad": "7201 sayılı Tebligat Kanunu"
     },
     {
-     "ad": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun"
+     "ad": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
+     "ders": "3071"
     },
     {
      "ad": "Ticaret Bakanlığı İmza Yetkileri Genelgesi"
@@ -1691,13 +1698,15 @@
        "ders": "657"
       },
       {
-       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun ve ilgili mevzuat ile Devlet Memurları Hakkında Uygulanan Soruşturma İşlem ve Usulleri"
+       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun ve ilgili mevzuat ile Devlet Memurları Hakkında Uygulanan Soruşturma İşlem ve Usulleri",
+       "ders": "4483"
       },
       {
        "ad": "6245 sayılı Harcırah Kanunu"
       },
       {
-       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu"
+       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+       "ders": "2577"
       },
       {
        "ad": "7201 sayılı Tebligat Kanunu"
@@ -1795,13 +1804,15 @@
        "ders": "657"
       },
       {
-       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun ve ilgili mevzuat ile Devlet Memurları Hakkında Uygulanan Soruşturma İşlem ve Usulleri"
+       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun ve ilgili mevzuat ile Devlet Memurları Hakkında Uygulanan Soruşturma İşlem ve Usulleri",
+       "ders": "4483"
       },
       {
        "ad": "6245 sayılı Harcırah Kanunu"
       },
       {
-       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu"
+       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+       "ders": "2577"
       },
       {
        "ad": "7201 sayılı Tebligat Kanunu"
@@ -1899,13 +1910,15 @@
        "ders": "657"
       },
       {
-       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun ve ilgili mevzuat ile Devlet Memurları Hakkında Uygulanan Soruşturma İşlem ve Usulleri"
+       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun ve ilgili mevzuat ile Devlet Memurları Hakkında Uygulanan Soruşturma İşlem ve Usulleri",
+       "ders": "4483"
       },
       {
        "ad": "6245 sayılı Harcırah Kanunu"
       },
       {
-       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu"
+       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+       "ders": "2577"
       },
       {
        "ad": "7201 sayılı Tebligat Kanunu"
@@ -2000,7 +2013,8 @@
        "ders": "657"
       },
       {
-       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu"
+       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+       "ders": "2577"
       },
       {
        "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
@@ -2012,10 +2026,12 @@
        "ad": "7201 sayılı Tebligat Kanunu"
       },
       {
-       "ad": "3071 sayılı Dilekçe Hakının Kullanılmasına Dair Kanun"
+       "ad": "3071 sayılı Dilekçe Hakının Kullanılmasına Dair Kanun",
+       "ders": "3071"
       },
       {
-       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun"
+       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
+       "ders": "4483"
       },
       {
        "ad": "4734 sayılı Kamu İhale Kanunu"
@@ -2088,7 +2104,8 @@
      "not": "İlandaki karşılığı: MERKEZ / ŞEF",
      "konular": [
       {
-       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu"
+       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+       "ders": "2577"
       },
       {
        "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
@@ -2097,10 +2114,12 @@
        "ad": "7201 sayılı Tebligat Kanunu"
       },
       {
-       "ad": "3071 sayılı Dilekçe Hakının Kullanılmasına Dair Kanun"
+       "ad": "3071 sayılı Dilekçe Hakının Kullanılmasına Dair Kanun",
+       "ders": "3071"
       },
       {
-       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun"
+       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
+       "ders": "4483"
       },
       {
        "ad": "659 sayılı Genel Bütçe Kapsamındaki Kamu İdareleri ve Özel Bütçeli İdarelerde Hukuk Hizmetlerinin Yürütülmesine İlişkin Kanun Hükmünde Kararname"
@@ -2155,7 +2174,8 @@
        "ad": "2004 sayılı İcra ve İflas Kanunu"
       },
       {
-       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu"
+       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+       "ders": "2577"
       },
       {
        "ad": "3218 sayılı Serbest Bölgeler Kanunu"
@@ -2165,7 +2185,8 @@
        "ders": "4458"
       },
       {
-       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun"
+       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
+       "ders": "4483"
       },
       {
        "ad": "5237 sayılı Türk Ceza Kanunu"
@@ -2290,7 +2311,8 @@
        "ad": "Taşınır Mal Yönetmeliği"
       },
       {
-       "ad": "5607 Sayılı Kaçakcılıkla Mücadele Kanunu"
+       "ad": "5607 Sayılı Kaçakcılıkla Mücadele Kanunu",
+       "ders": "5607"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
@@ -2346,7 +2368,8 @@
        "ad": "Taşınır Mal Yönetmeliği"
       },
       {
-       "ad": "5607 Sayılı Kaçakcılıkla Mücadele Kanunu"
+       "ad": "5607 Sayılı Kaçakcılıkla Mücadele Kanunu",
+       "ders": "5607"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
@@ -2378,10 +2401,12 @@
        "ad": "7201 sayılı Tebligat Kanunu"
       },
       {
-       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun"
+       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
+       "ders": "4483"
       },
       {
-       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu"
+       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+       "ders": "2577"
       },
       {
        "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
@@ -2419,7 +2444,8 @@
        "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
       },
       {
-       "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik"
+       "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik",
+       "ders": "4982"
       },
       {
        "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve İlgili Yönetmelik"
@@ -2463,10 +2489,12 @@
        "ad": "7201 sayılı Tebligat Kanunu"
       },
       {
-       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun"
+       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
+       "ders": "4483"
       },
       {
-       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu"
+       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+       "ders": "2577"
       },
       {
        "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
@@ -2504,7 +2532,8 @@
        "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
       },
       {
-       "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik"
+       "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik",
+       "ders": "4982"
       },
       {
        "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve İlgili Yönetmelik"
@@ -2845,10 +2874,12 @@
      "not": "İlandaki karşılığı: MERKEZ / ŞEF",
      "konular": [
       {
-       "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu"
+       "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu",
+       "ders": "4982"
       },
       {
-       "ad": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun"
+       "ad": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
+       "ders": "3071"
       },
       {
        "ad": "Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği"
@@ -2895,7 +2926,8 @@
        "ders": "657"
       },
       {
-       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu"
+       "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
+       "ders": "2577"
       },
       {
        "ad": "7201 sayılı Tebligat Kanunu"
@@ -2910,10 +2942,12 @@
        "ad": "6245 sayılı Harcırah Kanunu"
       },
       {
-       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun"
+       "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
+       "ders": "4483"
       },
       {
-       "ad": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun"
+       "ad": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
+       "ders": "3071"
       },
       {
        "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"

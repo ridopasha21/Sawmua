@@ -1,0 +1,439 @@
+{
+ "id": "4982",
+ "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu",
+ "kisa": "4982",
+ "belge": "1.5.4982",
+ "aciklama": "Başvuru, cevap süreleri, itiraz ve bilgi edinme hakkının sınırları.",
+ "konular": [
+  {
+   "id": "hak",
+   "ad": "Bilgi edinme hakkı ve başvuru",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "amac": "Kimin, nasıl başvuracağını, idarenin kaç iş gününde cevap vereceğini ve reddedilenin nereye gideceğini bilmek.",
+   "temel": [
+    "Devletin elindeki bilgiyi sormak herkesin hakkıdır. Neden sorduğunu açıklaman gerekmez.",
+    "İdare elindeki bilgiyi verir; senin için yeni araştırma yapmak zorunda değildir.",
+    "Cevap on beş iş gününde gelir. Reddedilirsen on beş gün içinde Bilgi Edinme Değerlendirme Kurulu’na itiraz edersin."
+   ],
+   "sinav": [
+    "Herkes hak sahibidir; yabancıya karşılıklılık ve kendisiyle ilgili olma şartı vardır (m.4).",
+    "Dilekçede ad, soyad, imza, adres; elektronik başvuru kimlik belirlenebiliyorsa olur (m.6).",
+    "Erişim süresi 15 iş günü; başka birim, başka kurum görüşü veya birden çok kurum varsa 30 iş günü; uzatma yazılı ve gerekçeli bildirilir (m.11).",
+    "Ret gerekçeli olur, başvuru yolları gösterilir (m.12).",
+    "Kurula itiraz 15 gün; Kurul 30 iş gününde karar verir; itiraz dava süresini durdurur (m.13).",
+    "Kurul 9 üye, görev süresi 4 yıl, en az ayda bir toplanır (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Ayrı veya özel bir çalışma, araştırma ya da analizle oluşturulabilecek bilgi için olumsuz cevap verilebilir. Bilgi başka kurumdaysa dilekçe oraya gönderilir ve ilgiliye yazıyla bildirilir."
+    },
+    {
+     "m": "9",
+     "p": "Belgede gizli ve açık bilgi birlikteyse ve ayrılabiliyorsa, gizli olan çıkarılır, kalan verilir. “İçinde gizli bilgi var” diye belgenin tamamı reddedilemez."
+    },
+    {
+     "m": "11",
+     "p": "Ücret bildirilince on beş iş günlük süre kesilir. Başvuran on beş iş günü içinde ödemezse talebinden vazgeçmiş sayılır."
+    },
+    {
+     "m": "13",
+     "p": "İtiraz süresi “gün”, Kurulun ve kurumların süreleri “iş günü”dür. Sınavda bu birim farkı sorulur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bilgi edinme ile dilekçe hakkı",
+     "basliklar": [
+      "Ölçüt",
+      "4982",
+      "3071"
+     ],
+     "satirlar": [
+      [
+       "Konu",
+       "Bilgi ve belge istemek",
+       "Dilek ve şikâyet"
+      ],
+      [
+       "Cevap süresi",
+       "15 iş günü (30’a uzar)",
+       "En geç 30 gün"
+      ],
+      [
+       "Türkiye’de yaşayan yabancı",
+       "Karşılıklılık ve ilgili olma",
+       "Karşılıklılık ve Türkçe yazma"
+      ],
+      [
+       "Ret hâlinde",
+       "Kurula itiraz veya dava",
+       "Dava yolu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "Herkes bilgi edinme hakkına sahiptir",
+     "anlam": "Gerekçe gösterme borcu yoktur."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "erişimi onbeş iş günü içinde sağlarlar",
+     "anlam": "Gün değil iş günü."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "kararın tebliğinden itibaren onbeş gün içinde Kurula itiraz edebilir",
+     "anlam": "Burada iş günü denmez."
+    },
+    {
+     "m": "13",
+     "f": "3",
+     "alinti": "idarî yargıya başvurma süresini durdurur",
+     "anlam": "Dava hakkı kaçmaz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4982-hak-k1",
+     "deste": "sure",
+     "on": "Bilgiye erişim süresi?",
+     "arka": "15 iş günü",
+     "m": "11"
+    },
+    {
+     "id": "4982-hak-k2",
+     "deste": "sure",
+     "on": "Uzatılmış erişim süresi?",
+     "arka": "30 iş günü",
+     "m": "11"
+    },
+    {
+     "id": "4982-hak-k3",
+     "deste": "sure",
+     "on": "Kurula itiraz süresi?",
+     "arka": "15 gün",
+     "m": "13"
+    },
+    {
+     "id": "4982-hak-k4",
+     "deste": "sure",
+     "on": "Kurul kaç günde karar verir?",
+     "arka": "30 iş günü",
+     "m": "13"
+    },
+    {
+     "id": "4982-hak-k5",
+     "deste": "sayi",
+     "on": "Kurul kaç üyelidir?",
+     "arka": "9",
+     "m": "14"
+    },
+    {
+     "id": "4982-hak-k6",
+     "deste": "sure",
+     "on": "Kurul üyelerinin görev süresi?",
+     "arka": "4 yıl",
+     "m": "14"
+    },
+    {
+     "id": "4982-hak-k7",
+     "deste": "makam",
+     "on": "Kurulun sekretaryasını kim yürütür?",
+     "arka": "Adalet Bakanlığı",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Başvurunun yolu",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "",
+      "ayrinti": "Ad, soyad, imza ve adresli dilekçe (m.6)."
+     },
+     {
+      "ad": "Erişim",
+      "sure": "15 iş günü",
+      "ayrinti": "Gerekirse 30 iş günü; uzatma yazılı bildirilir (m.11)."
+     },
+     {
+      "ad": "Ret",
+      "sure": "",
+      "ayrinti": "Gerekçe ve başvuru yolu yazılır (m.12)."
+     },
+     {
+      "ad": "Kurula itiraz",
+      "sure": "15 gün",
+      "ayrinti": "Dava süresi durur (m.13)."
+     },
+     {
+      "ad": "Kurul kararı",
+      "sure": "30 iş günü",
+      "ayrinti": "Sonra idari yargı (m.13)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15-30-15-30: cevap 15, uzarsa 30, itiraz 15, Kurul 30."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Kütüphaneciden kitap istersin, verir. “Bana kitap yaz” dersen vermeyebilir. İdare de elindekini verir."
+    }
+   ],
+   "tuzak": [
+    "Tüzel kişiler de başvurabilir; unvan, adres ve yetki belgesi gerekir.",
+    "Yayımlanmış bilgi başvuru konusu olmaz; ama nerede yayımlandığı bildirilir.",
+    "Kurula itiraz zorunlu bir dava şartı gibi yazılmamıştır; metin “itiraz edebilir” der."
+   ]
+  },
+  {
+   "id": "sinir",
+   "ad": "Bilgi edinme hakkının sınırları",
+   "dk": 20,
+   "maddeler": [
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30"
+   ],
+   "amac": "Hangi bilginin verilmeyeceğini, istisnanın istisnasını ve memurun sorumluluğunu bilmek.",
+   "temel": [
+    "Her bilgi verilmez. Devlet sırrı, ticari sır, özel hayat, süren soruşturma korunur.",
+    "Ama kapı tam kapalı değildir. İstihbarat bilgisi bile kişinin çalışma hayatını ve meslek onurunu etkiliyorsa kapsama girer.",
+    "Gümrükte en çok ticari sır çıkar: bir firmanın beyannamesi başka firmaya verilmez."
+   ],
+   "sinav": [
+    "Kapsam dışı: Devlet sırrı (m.16), ekonomik çıkar (m.17), istihbarat (m.18), soruşturmanın güvenliği (m.19, 20), özel hayat (m.21), haberleşme (m.22), ticari sır (m.23), tavsiye ve mütalaa (m.27).",
+    "Yargı denetimi dışındaki işlem, kişinin çalışma hayatını ve mesleki onurunu etkiliyorsa kapsamdadır (m.15).",
+    "Kişisel bilgi kamu yararıyla ancak en az yedi gün önceden haber ve yazılı rızayla açıklanır (m.21).",
+    "Edinilen bilgi ticari amaçla çoğaltılamaz ve kullanılamaz (m.29).",
+    "Yıllık rapor şubat sonuna kadar Kurula gönderilir (m.30)."
+   ],
+   "analiz": [
+    {
+     "m": "18",
+     "p": "Kural: istihbarat bilgisi kapsam dışı. İstisna: kişilerin çalışma hayatını ve meslek onurunu etkileyecek nitelikteyse kapsam içi."
+    },
+    {
+     "m": "23",
+     "p": "İki ayrı grup korunur: kanunda ticari sır sayılanlar ve gizli kalması kaydıyla kişilerden alınan ticari ve mali bilgiler."
+    },
+    {
+     "m": "25",
+     "p": "Yalnız personeli ve kurum içi uygulamayı ilgilendiren düzenleme kapsam dışıdır; ama o düzenlemeden etkilenen çalışan bilgi isteyebilir."
+    },
+    {
+     "m": "26",
+     "p": "Kurum içi görüş, bilgi notu ve tavsiye, kurum aksini kararlaştırmadıkça bilgi edinme kapsamındadır. Kural açıklık, istisna kapalılıktır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kural ve istisnası",
+     "basliklar": [
+      "Konu",
+      "Kural",
+      "İstisna"
+     ],
+     "satirlar": [
+      [
+       "İstihbarat",
+       "Kapsam dışı",
+       "Çalışma hayatı ve meslek onuru etkileniyorsa içeride"
+      ],
+      [
+       "Kurum içi düzenleme",
+       "Kapsam dışı",
+       "Etkilenen çalışan isteyebilir"
+      ],
+      [
+       "Özel hayat",
+       "Kapsam dışı",
+       "Rıza; kamu yararında 7 gün önce haber ve yazılı rıza"
+      ],
+      [
+       "Kurum içi görüş",
+       "Kapsam içi",
+       "Kurum aksini kararlaştırabilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "16",
+     "f": "",
+     "alinti": "bilgi edinme hakkı kapsamı dışındadır",
+     "anlam": "Devlet sırrı."
+    },
+    {
+     "m": "21",
+     "f": "2",
+     "alinti": "en az yedi gün önceden haber verilerek yazılı rızası alınmak koşuluyla",
+     "anlam": "Kamu yararı olsa da rıza gerekir."
+    },
+    {
+     "m": "27",
+     "f": "",
+     "alinti": "Tavsiye ve mütalaa talepleri bu Kanun kapsamı dışındadır",
+     "anlam": "“Sizce ne yapmalıyım?” sorusu bu Kanun’a girmez."
+    },
+    {
+     "m": "29",
+     "f": "2",
+     "alinti": "ticarî amaçla çoğaltılamaz ve kullanılamaz",
+     "anlam": "Alınan bilginin kullanım sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4982-sinir-k1",
+     "deste": "sure",
+     "on": "Kamu yararıyla kişisel bilgi açıklanacaksa kaç gün önce haber verilir?",
+     "arka": "En az 7 gün",
+     "m": "21"
+    },
+    {
+     "id": "4982-sinir-k2",
+     "deste": "sure",
+     "on": "Yıllık rapor ne zamana kadar gönderilir?",
+     "arka": "Şubat sonuna kadar",
+     "m": "30"
+    },
+    {
+     "id": "4982-sinir-k3",
+     "deste": "kavram",
+     "on": "Tavsiye ve mütalaa talebi kapsamda mı?",
+     "arka": "Hayır",
+     "m": "27"
+    },
+    {
+     "id": "4982-sinir-k4",
+     "deste": "kavram",
+     "on": "Kurum içi görüş ve bilgi notu kural olarak kapsamda mı?",
+     "arka": "Evet, kurum aksini kararlaştırmadıkça",
+     "m": "26"
+    },
+    {
+     "id": "4982-sinir-k5",
+     "deste": "makam",
+     "on": "Yıllık rapor nereye gönderilir?",
+     "arka": "Bilgi Edinme Değerlendirme Kurulu’na",
+     "m": "30"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu bilgi verilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Bilgi kurumun elinde hazır mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır, yeni çalışma ister",
+        "x"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Sır, özel hayat, ticari sır ya da süren soruşturma bilgisi içeriyor mu?",
+      "secenek": [
+       [
+        "Hayır",
+        "y"
+       ],
+       [
+        "Evet",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Gizli bölüm ayrılabiliyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "Hayır",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Olumsuz cevap verilebilir.",
+      "m": "7"
+     },
+     "y": {
+      "sonuc": "15 iş günü içinde verilir.",
+      "m": "11"
+     },
+     "z": {
+      "sonuc": "Gizli kısım çıkarılır, kalan verilir; gerekçe yazılır.",
+      "m": "9"
+     },
+     "w": {
+      "sonuc": "Verilmez; gerekçe ve başvuru yolu yazılır.",
+      "m": "12"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "Kapalı kapılar D-E-İ-S-Ö-H-T: Devlet sırrı, Ekonomi, İstihbarat, Soruşturma, Özel hayat, Haberleşme, Ticari sır."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Rıza + 7 gün: özel hayatın kapısı haftalık randevuyla açılır."
+    }
+   ],
+   "tuzak": [
+    "Soruşturma dosyası her zaman kapalı değildir; maddede sayılan sakıncalar aranır.",
+    "Gizliliği kaldırılan belge başka istisnaya girmiyorsa açık hâle gelir."
+   ]
+  }
+ ]
+}

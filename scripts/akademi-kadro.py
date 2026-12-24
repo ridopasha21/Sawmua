@@ -42,18 +42,24 @@ AD = {
 ONCE = [19, 20, 23, 5, 25, 27, 26, 6]  # Gümrük teşkilatının kadroları listede önce gelir.
 
 
+# Konu adı → ders kimliği. Adında kanun numarası geçen başka düzenlemeler (ikramiye yönetmeliği gibi) bağlanmasın diye ad baştan eşlenir.
+DERS = [
+    (r'657 sayılı devlet memurları kanunu', '657'),
+    (r'4458 sayılı gümrük kanunu(?!n)', '4458'),
+    (r'gümrük yönetmeliği$', 'gy'),
+    (r'5607 sayılı kaçak[çc]ılıkla mücadele kanunu(?!n)', '5607'),
+    (r'(?:t\.?c\.? )?anayasası', 'anayasa'),
+    (r'2577 (?:sayılı )?idari yargılama usulü kanunu(?!n)', '2577'),
+    (r'4982 sayılı bilgi edinme hakkı kanunu(?!n)', '4982'),
+    (r'3071 sayılı dilekçe hak', '3071'),
+    (r'4483 sayılı memurlar ve diğer kamu', '4483'),
+]
+
+
 def ders(ad):
-    """Konuyu hazır derse bağlar. İkramiye yönetmeliği gibi başka düzenlemeler, adında kanun numarası geçse de bağlanmaz."""
-    a = ad.lower().replace('i̇', 'i')
-    if re.match(r'657 sayılı devlet memurları kanunu', a):
-        return '657'
-    if re.match(r'4458 sayılı gümrük kanunu(?!n)', a):
-        return '4458'
-    if re.fullmatch(r'gümrük yönetmeliği', a):
-        return 'gy'
-    if re.match(r'5607 sayılı kaçakçılıkla mücadele kanunu(?!n)', a):
-        return '5607'
-    return None
+    """Konuyu hazır derse bağlar; dersi olmayan konu bağlanmaz."""
+    a = re.sub(r'\s+', ' ', ad.replace('İ', 'i').replace('I', 'ı').lower().replace('i̇', 'i')).strip()
+    return next((d for kalip, d in DERS if re.match(kalip, a)), None)
 
 
 def sayfalar(yol):

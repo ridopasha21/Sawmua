@@ -249,6 +249,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Görevde yükselme sınavına sıfırdan hazırlayan bir eğitim bölümü kurulsun: dört düzeyde anlatım, görseller, hafıza teknikleri, beş şıklı ve her şıkkı açıklanan sorular, çıkmış sorular, deneme, yanlış defteri, kartlar, çalışma planı, analiz ve sözlü sınav hazırlığı. (ilk sürüm yapıldı: `akademi/`)
 - Gerçek çıkmış sorularla hazırlanan sorular hiçbir zaman karıştırılmasın; gerçek soru uydurulmasın; giriş isteyen sitelerin koruması aşılmasın. (kural)
 - Doğrulanamayan bilgiyle ve iki doğru cevabı olabilecek soruyla soru yazılmasın. (kural; `scripts/akademi-denetle.mjs`)
+- 24.12.2026: Müfredatta “Ders hazır değil” yazan konuların dersleri de hazırlansın. (sürüyor; önce ortak konular, sonra gümrük kadrolarında en çok geçen göreve özel konular. İlk parti: Anayasa, 2577, 4982, 3071, 4483)
 - İlk sürüm bitince yayımlansın. (proje sahibi 24.12.2026’da onayladı)
 - Her konuda en az 1000 soru hedeflensin, ama sayıyı tutturmak için gereksiz soru eklenmesin. (sürüyor: ilk sürümde 96, 24.12.2026’daki ilk ek partiyle 202 soru; 1000 hedefi ders başına alındı)
 - Açık: sınavın diğer ortak ve özel konuları; 2018 ve 2020 sınavlarının resmî soru ve cevapları (resmî adresleri 24.12.2026’da açılmıyordu).

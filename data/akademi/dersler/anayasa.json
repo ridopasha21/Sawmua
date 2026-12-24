@@ -1,0 +1,1350 @@
+{
+ "id": "anayasa",
+ "ad": "Türkiye Cumhuriyeti Anayasası",
+ "kisa": "Anayasa",
+ "belge": "1.5.2709",
+ "aciklama": "Genel esaslar, temel hak ve ödevler, yasama, yürütme, idare ve yargı.",
+ "konular": [
+  {
+   "id": "genel",
+   "ad": "Genel esaslar",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Devletin şeklini, niteliklerini, değiştirilemeyen hükümleri ve üç yetkinin kimde olduğunu birbirine karıştırmadan söylemek.",
+   "temel": [
+    "Anayasa’nın ilk on bir maddesi devletin kimlik kartıdır: adı ne, neye benzer, dili ne, başkenti neresi, kim adına karar verir.",
+    "İlk üç madde kilitlidir. Değiştirilemez, değiştirilmesi teklif bile edilemez. Kilidi koyan dördüncü maddedir.",
+    "Egemenlik milletindir. Millet bu gücü üç kapıdan kullanır: yasama Meclis’in, yürütme Cumhurbaşkanı’nın, yargı mahkemelerin elindedir."
+   ],
+   "sinav": [
+    "Devletin şekli Cumhuriyettir (m.1).",
+    "Nitelikler: insan haklarına saygılı, Atatürk milliyetçiliğine bağlı, demokratik, laik ve sosyal bir hukuk Devleti (m.2).",
+    "Bölünmez bütünlük, Türkçe, bayrak, İstiklal Marşı ve başkent Ankara üçüncü maddededir (m.3).",
+    "Yasama yetkisi TBMM’nindir ve devredilemez (m.7). Yürütme hem yetki hem görevdir (m.8). Yargı bağımsız ve tarafsız mahkemelerce kullanılır (m.9).",
+    "Kadın erkek eşitliği için alınan tedbirler eşitliğe aykırı yorumlanamaz (m.10).",
+    "Anayasa yasama, yürütme, yargı, idare ve kişileri bağlar; kanunlar Anayasa’ya aykırı olamaz (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Koruma üç maddeyi kapsar: birinci, ikinci ve üçüncü. Dördüncü maddenin kendisi bu cümlede sayılmaz; sınavda “hangi maddeler sayılmıştır” sorusunun cevabı 1, 2 ve 3’tür."
+    },
+    {
+     "m": "6",
+     "p": "Egemenlik “kayıtsız şartsız Milletindir”. Millet onu yetkili organları eliyle kullanır; hiçbir kişiye, zümreye veya sınıfa bırakılamaz. Kaynağını Anayasa’dan almayan devlet yetkisi kullanılamaz."
+    },
+    {
+     "m": "8",
+     "p": "Yedinci ve dokuzuncu madde yalnız “yetki” der. Sekizinci madde yürütme için “yetki ve görev” der. Bu fark sınavda şık olarak karşına çıkar."
+    },
+    {
+     "m": "10",
+     "p": "Eşitlik iki ayrı ifadeyle korunur. Kadın erkek eşitliği için alınan tedbirler “aykırı olarak yorumlanamaz”; çocuk, yaşlı, özürlü, şehit yakını, malul ve gaziler için alınanlar “aykırı sayılmaz”."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç yetki yan yana",
+     "basliklar": [
+      "Yetki",
+      "Kimin",
+      "Maddedeki özel söz",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Yasama",
+       "TBMM",
+       "Devredilemez",
+       "7"
+      ],
+      [
+       "Yürütme",
+       "Cumhurbaşkanı",
+       "Yetki ve görev",
+       "8"
+      ],
+      [
+       "Yargı",
+       "Bağımsız ve tarafsız mahkemeler",
+       "Türk Milleti adına",
+       "9"
+      ]
+     ]
+    },
+    {
+     "ad": "İlk üç madde",
+     "basliklar": [
+      "Madde",
+      "Konusu"
+     ],
+     "satirlar": [
+      [
+       "1",
+       "Devletin şekli: Cumhuriyet"
+      ],
+      [
+       "2",
+       "Cumhuriyetin nitelikleri"
+      ],
+      [
+       "3",
+       "Bütünlük, resmî dil, bayrak, millî marş, başkent"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "değiştirilemez ve değiştirilmesi teklif edilemez",
+     "anlam": "İki yasak birden vardır: değiştirme ve teklif."
+    },
+    {
+     "m": "6",
+     "f": "3",
+     "alinti": "kaynağını Anayasadan almayan bir Devlet yetkisi kullanamaz",
+     "anlam": "Yetkinin tek kaynağı Anayasa’dır."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "Bu yetki devredilemez",
+     "anlam": "Yalnız yasama için yazılmıştır."
+    },
+    {
+     "m": "11",
+     "f": "2",
+     "alinti": "Kanunlar Anayasaya aykırı olamaz",
+     "anlam": "Üstünlüğün kısa anlatımı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "anayasa-genel-k1",
+     "deste": "kavram",
+     "on": "Devletin şekli nedir?",
+     "arka": "Cumhuriyet",
+     "m": "1"
+    },
+    {
+     "id": "anayasa-genel-k2",
+     "deste": "sayi",
+     "on": "Değiştirilmesi teklif edilemeyen hükümler hangi maddelerdedir?",
+     "arka": "1, 2 ve 3",
+     "m": "4"
+    },
+    {
+     "id": "anayasa-genel-k3",
+     "deste": "makam",
+     "on": "Yasama yetkisi kimindir?",
+     "arka": "Türk Milleti adına TBMM’nin",
+     "m": "7"
+    },
+    {
+     "id": "anayasa-genel-k4",
+     "deste": "makam",
+     "on": "Yürütme yetkisi ve görevi kimindir?",
+     "arka": "Cumhurbaşkanı’nın",
+     "m": "8"
+    },
+    {
+     "id": "anayasa-genel-k5",
+     "deste": "makam",
+     "on": "Yargı yetkisini kim kullanır?",
+     "arka": "Bağımsız ve tarafsız mahkemeler",
+     "m": "9"
+    },
+    {
+     "id": "anayasa-genel-k6",
+     "deste": "kavram",
+     "on": "Hangi yetki için “devredilemez” denir?",
+     "arka": "Yasama yetkisi",
+     "m": "7"
+    },
+    {
+     "id": "anayasa-genel-k7",
+     "deste": "kavram",
+     "on": "Egemenlik kimindir?",
+     "arka": "Kayıtsız şartsız Milletin",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Genel esaslar haritası",
+    "gruplar": [
+     {
+      "ad": "Kilitli hükümler",
+      "ogeler": [
+       {
+        "ad": "m.1 Devletin şekli",
+        "ayrinti": "Cumhuriyet"
+       },
+       {
+        "ad": "m.2 Nitelikler",
+        "ayrinti": "Demokratik, laik, sosyal hukuk Devleti"
+       },
+       {
+        "ad": "m.3 Simgeler",
+        "ayrinti": "Bütünlük, Türkçe, bayrak, marş, Ankara"
+       }
+      ]
+     },
+     {
+      "ad": "Yetkiler",
+      "ogeler": [
+       {
+        "ad": "m.7 Yasama",
+        "ayrinti": "TBMM; devredilemez"
+       },
+       {
+        "ad": "m.8 Yürütme",
+        "ayrinti": "Cumhurbaşkanı; yetki ve görev"
+       },
+       {
+        "ad": "m.9 Yargı",
+        "ayrinti": "Bağımsız ve tarafsız mahkemeler"
+       }
+      ]
+     },
+     {
+      "ad": "İlkeler",
+      "ogeler": [
+       {
+        "ad": "m.6 Egemenlik",
+        "ayrinti": "Milletin"
+       },
+       {
+        "ad": "m.10 Eşitlik",
+        "ayrinti": "Hiçbir kişi ve sınıfa imtiyaz yok"
+       },
+       {
+        "ad": "m.11 Üstünlük",
+        "ayrinti": "Herkesi bağlar"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "7-8-9 sırasını Y-Y-Y diye oku: Yasama, Yürütme, Yargı. Alfabe değil, olay sırası: kanun yapılır, uygulanır, denetlenir."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Evin üç kilitli çekmecesi var: tapu (Cumhuriyet), huyumuz (nitelikler), simgelerimiz (dil, bayrak, marş, başkent). Dördüncü madde anahtarı denize atar."
+    }
+   ],
+   "tuzak": [
+    "“Yürütme yalnızca bir yetkidir” cümlesi yanlıştır; sekizinci madde yetki ve görev der.",
+    "Devletin temel amaç ve görevleri beşinci maddededir; değiştirilemeyecek hükümler arasında sayılmaz.",
+    "Laiklik devletin şekli değil, Cumhuriyetin niteliğidir."
+   ]
+  },
+  {
+   "id": "haklar",
+   "ad": "Temel haklar ve ödevler",
+   "dk": 35,
+   "maddeler": [
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "19",
+    "20",
+    "21",
+    "23",
+    "33",
+    "34",
+    "36",
+    "38",
+    "40",
+    "42",
+    "51",
+    "66",
+    "67",
+    "68",
+    "70",
+    "73",
+    "74"
+   ],
+   "amac": "Bir hakkın nasıl sınırlanacağını, olağanüstü durumda bile dokunulamayan çekirdeği ve sınavda sorulan süreleri bilmek.",
+   "temel": [
+    "Haklar doğuştandır; kimse senden alamaz, sen de vazgeçemezsin. Devlet onları ancak kanunla ve Anayasa’da yazan sebeple daraltabilir.",
+    "Savaşta ve olağanüstü hâlde bile bazı haklara el sürülemez: yaşamak, inanmaya ya da inancını açıklamaya zorlanmamak, suçluluğu kanıtlanana kadar suçsuz sayılmak.",
+    "Üstünü, evini, eşyanı aramak için kural olarak hâkim kararı gerekir. Acele durumda yetkili makam yazılı emir verir, ama hâkim kısa sürede onaylamazsa işlem kendiliğinden düşer."
+   ],
+   "sinav": [
+    "Sınırlama: öze dokunmadan, Anayasa’daki sebeple ve ancak kanunla; ölçülü olmalı (m.13).",
+    "Durdurma: savaş, seferberlik ve olağanüstü hâl; çekirdek haklara dokunulamaz (m.15).",
+    "Gözaltı: en geç 48 saat, toplu suçta en çok 4 gün (m.19).",
+    "Acele arama ve elkoyma: 24 saatte hâkim onayına sunulur, hâkim 48 saatte kararını açıklar (m.20, 21).",
+    "Dernek kurmak ve toplantı düzenlemek önceden izne bağlı değildir (m.33, 34).",
+    "Vergi kanunla konulur; muaflık, istisna, indirim ve oranda sınırlar içinde değişiklik yetkisi Cumhurbaşkanı’na verilebilir (m.73).",
+    "Kamu Başdenetçisini TBMM gizli oyla dört yıl için seçer (m.74)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Beş ölçüt birlikte aranır: hakkın özüne dokunmama, Anayasa’nın ilgili maddesindeki sebep, kanun, Anayasa’nın sözü ve ruhu ile demokratik toplum ve laik Cumhuriyet gerekleri, ölçülülük."
+    },
+    {
+     "m": "15",
+     "p": "Sınırlama ile durdurma farklıdır. Sınırlama olağan dönemde kanunla yapılır. Durdurma savaş, seferberlik ve olağanüstü hâllerde, durumun gerektirdiği ölçüde ve milletlerarası yükümlülükler ihlal edilmeden olur."
+    },
+    {
+     "m": "23",
+     "p": "Yerleşme ve seyahat hürriyetinin sınırlama sebepleri ayrıdır. Yurt dışına çıkma ise ancak suç soruşturması veya kovuşturması sebebiyle ve hâkim kararıyla sınırlanabilir."
+    },
+    {
+     "m": "40",
+     "p": "Devlet, işlemlerinde hangi yola, hangi sürede başvurulacağını yazmak zorundadır. İdari yazıların sonundaki başvuru yolu cümlesinin dayanağı budur."
+    },
+    {
+     "m": "73",
+     "p": "Verginin konulması, değiştirilmesi, kaldırılması kanun ister. Cumhurbaşkanı’na verilebilecek yetki yalnız muaflık, istisna, indirim ve oranlarda, kanunun alt ve üst sınırları içindedir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sınırlama mı, durdurma mı?",
+     "basliklar": [
+      "Ölçüt",
+      "Sınırlama (m.13)",
+      "Durdurma (m.15)"
+     ],
+     "satirlar": [
+      [
+       "Ne zaman",
+       "Olağan dönemde de",
+       "Savaş, seferberlik, olağanüstü hâl"
+      ],
+      [
+       "Araç",
+       "Ancak kanunla",
+       "Durumun gerektirdiği ölçüde tedbir"
+      ],
+      [
+       "Sınır",
+       "Hakkın özü ve ölçülülük",
+       "Çekirdek haklar ve milletlerarası yükümlülükler"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Kişi hâkim önüne (bireysel)",
+       "En geç 48 saat",
+       "19"
+      ],
+      [
+       "Kişi hâkim önüne (toplu suç)",
+       "En çok 4 gün",
+       "19"
+      ],
+      [
+       "Yazılı emir hâkim onayına",
+       "24 saat",
+       "20, 21"
+      ],
+      [
+       "Hâkimin kararı",
+       "48 saat",
+       "20, 21"
+      ],
+      [
+       "Kamu Başdenetçisinin görev süresi",
+       "4 yıl",
+       "74"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "yalnızca Anayasanın ilgili maddelerinde belirtilen sebeplere bağlı olarak ve ancak kanunla sınırlanabilir",
+     "anlam": "Kararname ya da yönetmelikle değil, kanunla."
+    },
+    {
+     "m": "19",
+     "f": "5",
+     "alinti": "en geç kırksekiz saat ve toplu olarak işlenen suçlarda en çok dört gün",
+     "anlam": "İki süreyi karıştırma."
+    },
+    {
+     "m": "38",
+     "f": "",
+     "alinti": "Ceza sorumluluğu şahsidir",
+     "anlam": "Kimse başkasının suçundan cezalandırılamaz."
+    },
+    {
+     "m": "40",
+     "f": "2",
+     "alinti": "hangi kanun yolları ve mercilere başvuracağını ve sürelerini belirtmek zorundadır",
+     "anlam": "İdarenin yazılarında başvuru yolu gösterme borcu."
+    },
+    {
+     "m": "73",
+     "f": "3",
+     "alinti": "kanunla konulur, değiştirilir veya kaldırılır",
+     "anlam": "Verginin kanuniliği."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "anayasa-haklar-k1",
+     "deste": "sure",
+     "on": "Gözaltına alınan kişi en geç kaç saatte hâkim önüne çıkar?",
+     "arka": "48 saat",
+     "m": "19"
+    },
+    {
+     "id": "anayasa-haklar-k2",
+     "deste": "sure",
+     "on": "Toplu suçlarda bu süre en çok kaç gündür?",
+     "arka": "4 gün",
+     "m": "19"
+    },
+    {
+     "id": "anayasa-haklar-k3",
+     "deste": "sure",
+     "on": "Yetkili merciin arama emri kaç saatte hâkim onayına sunulur?",
+     "arka": "24 saat",
+     "m": "20"
+    },
+    {
+     "id": "anayasa-haklar-k4",
+     "deste": "sayi",
+     "on": "Seçme hakkı kaç yaşında başlar?",
+     "arka": "18 yaşını doldurunca",
+     "m": "67"
+    },
+    {
+     "id": "anayasa-haklar-k5",
+     "deste": "sure",
+     "on": "Seçim kanunu değişikliği ne kadar süre seçimlerde uygulanmaz?",
+     "arka": "Yürürlükten itibaren 1 yıl içinde yapılacak seçimlerde",
+     "m": "67"
+    },
+    {
+     "id": "anayasa-haklar-k6",
+     "deste": "makam",
+     "on": "Kamu Başdenetçisini kim seçer?",
+     "arka": "TBMM, gizli oyla dört yıl için",
+     "m": "74"
+    },
+    {
+     "id": "anayasa-haklar-k7",
+     "deste": "makam",
+     "on": "Vergi oranında sınırlar içinde değişiklik yetkisi kime verilebilir?",
+     "arka": "Cumhurbaşkanı’na",
+     "m": "73"
+    },
+    {
+     "id": "anayasa-haklar-k8",
+     "deste": "kavram",
+     "on": "Yurt dışına çıkma hürriyeti neye bağlı sınırlanır?",
+     "arka": "Suç soruşturması veya kovuşturması sebebiyle hâkim kararına",
+     "m": "23"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu müdahale Anayasa’ya uygun mu?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Durum hangisi?",
+      "secenek": [
+       [
+        "Olağan dönem",
+        "b"
+       ],
+       [
+        "Savaş, seferberlik ya da olağanüstü hâl",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Sınırlama kanunla mı yapılmış?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "x"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "Sebep hakkın kendi maddesinde yazıyor mu ve ölçülü mü?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "x"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Çekirdek haklara dokunuyor mu? (yaşam, inanç açıklamaya zorlama, geçmişe yürüyen ceza, suçsuzluk)",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "Hayır",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Uygun değil: kanun, sebep ve ölçülülük birlikte aranır.",
+      "m": "13"
+     },
+     "y": {
+      "sonuc": "Hakkın özüne de dokunulmuyorsa sınırlama uygundur.",
+      "m": "13"
+     },
+     "z": {
+      "sonuc": "Uygun değil: bu haklara hiçbir durumda dokunulamaz.",
+      "m": "15"
+     },
+     "w": {
+      "sonuc": "Durumun gerektirdiği ölçüde ve milletlerarası yükümlülüklere uygunsa olur.",
+      "m": "15"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "24-48: Emir bir günde hâkime gider, hâkim iki günde konuşur."
+    },
+    {
+     "tip": "akrostiş",
+     "metin": "Sınırlamada K-S-Ö-Ö: Kanun, Sebep, Öz, Ölçü."
+    }
+   ],
+   "tuzak": [
+    "Temel haklar Cumhurbaşkanlığı kararnamesiyle sınırlanamaz; ölçüt “ancak kanunla”dır.",
+    "Dernek kurmak için önceden izin gerekmez; dernek kapatmak için kural hâkim kararıdır.",
+    "Vatandaş sınır dışı edilemez; yurt dışına çıkışı ise hâkim kararıyla sınırlanabilir."
+   ]
+  },
+  {
+   "id": "yasama",
+   "ad": "Yasama: TBMM",
+   "dk": 30,
+   "maddeler": [
+    "75",
+    "76",
+    "77",
+    "78",
+    "80",
+    "83",
+    "87",
+    "88",
+    "89",
+    "90",
+    "95",
+    "96",
+    "98"
+   ],
+   "amac": "Meclis’in kuruluşunu, yeter sayılarını, kanunun yolculuğunu ve bugün geçerli olan denetim yollarını bilmek.",
+   "temel": [
+    "Meclis altı yüz milletvekilidir. Seçimi Cumhurbaşkanı seçimiyle aynı gün, beş yılda bir yapılır.",
+    "Kanunu yalnız milletvekilleri teklif eder. Meclis kabul eder, Cumhurbaşkanı on beş gün içinde yayımlar ya da gerekçesiyle geri gönderir.",
+    "Meclis hükûmeti dört yolla denetler: araştırma, genel görüşme, soruşturma ve yazılı soru. Gensoru artık yoktur."
+   ],
+   "sinav": [
+    "600 milletvekili (m.75), 18 yaşını dolduran seçilebilir (m.76), seçim beş yılda bir aynı gün (m.77).",
+    "Toplantı yeter sayısı üye tamsayısının en az üçte biri; karar yeter sayısı katılanların salt çoğunluğu, ama dörtte birin bir fazlasından az olamaz (m.96).",
+    "Yayımlama süresi 15 gün; geri gönderilen kanun üye tamsayısının salt çoğunluğuyla aynen kabul edilirse yayımlanır (m.89). Bütçe kanunu geri gönderilemez.",
+    "Genel ve özel af: üye tamsayısının beşte üçü (m.87).",
+    "Usulüne göre yürürlüğe konulmuş temel hak andlaşması ile kanun çatışırsa andlaşma esas alınır (m.90).",
+    "Siyasi parti grubu en az 20 üye (m.95)."
+   ],
+   "analiz": [
+    {
+     "m": "83",
+     "p": "İki koruma ayrıdır. Yasama sorumsuzluğu oy, söz ve düşünce içindir ve süreklidir. Yasama dokunulmazlığı ise tutma, sorguya çekme, tutuklama ve yargılamaya karşıdır; Meclis kararıyla kaldırılabilir."
+    },
+    {
+     "m": "96",
+     "p": "Üye sayısı 600 olduğuna göre toplantı için en az 200 üye gerekir. Karar için alt sınır dörtte birin bir fazlası, yani 151’dir."
+    },
+    {
+     "m": "89",
+     "p": "Meclis geri gönderilen kanunda yeni değişiklik yaparsa Cumhurbaşkanı değiştirilen kanunu tekrar geri gönderebilir. Kanun aynen kabul edilirse yayımlamak zorunludur."
+    },
+    {
+     "m": "98",
+     "p": "Yazılı soru Cumhurbaşkanı’na değil, Cumhurbaşkanı yardımcıları ve bakanlara sorulur ve en geç on beş gün içinde cevaplanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Denetim yolları",
+     "basliklar": [
+      "Yol",
+      "Nedir",
+      "Kime ilişkin"
+     ],
+     "satirlar": [
+      [
+       "Meclis araştırması",
+       "Belli konuda bilgi edinmek için inceleme",
+       "Belli bir konu"
+      ],
+      [
+       "Genel görüşme",
+       "Toplumu ve Devlet faaliyetlerini ilgilendiren konunun Genel Kurulda görüşülmesi",
+       "Belli bir konu"
+      ],
+      [
+       "Meclis soruşturması",
+       "106’ncı maddeye göre soruşturma",
+       "Cumhurbaşkanı yardımcıları ve bakanlar"
+      ],
+      [
+       "Yazılı soru",
+       "En geç 15 günde yazılı cevap",
+       "Cumhurbaşkanı yardımcıları ve bakanlar"
+      ]
+     ]
+    },
+    {
+     "ad": "Meclis’in sayıları",
+     "basliklar": [
+      "İş",
+      "Sayı",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Üye",
+       "600",
+       "75"
+      ],
+      [
+       "Toplanma",
+       "En az üçte bir",
+       "96"
+      ],
+      [
+       "Karar alt sınırı",
+       "Dörtte birin bir fazlası",
+       "96"
+      ],
+      [
+       "Af",
+       "Beşte üç",
+       "87"
+      ],
+      [
+       "Seçimlerin yenilenmesi",
+       "Beşte üç",
+       "116"
+      ],
+      [
+       "Parti grubu",
+       "En az 20 üye",
+       "95"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "87",
+     "f": "",
+     "alinti": "beşte üç çoğunluğunun kararı ile genel ve özel af ilânına",
+     "anlam": "Af için basit çoğunluk yetmez."
+    },
+    {
+     "m": "89",
+     "f": "1",
+     "alinti": "kabul edilen kanunları onbeş gün içinde yayımlar",
+     "anlam": "Geri gönderme de aynı sürede olur."
+    },
+    {
+     "m": "96",
+     "f": "1",
+     "alinti": "üye tamsayısının en az üçte biri ile toplanır",
+     "anlam": "Seçimler dâhil bütün işlerde."
+    },
+    {
+     "m": "90",
+     "f": "5",
+     "alinti": "milletlerarası andlaşma hükümleri esas alınır",
+     "anlam": "Temel hak andlaşmasının üstünlüğü."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "anayasa-yasama-k1",
+     "deste": "sayi",
+     "on": "TBMM kaç üyelidir?",
+     "arka": "600",
+     "m": "75"
+    },
+    {
+     "id": "anayasa-yasama-k2",
+     "deste": "sayi",
+     "on": "Milletvekili seçilme yaşı?",
+     "arka": "18 yaşını doldurmak",
+     "m": "76"
+    },
+    {
+     "id": "anayasa-yasama-k3",
+     "deste": "sure",
+     "on": "Seçimler kaç yılda bir yapılır?",
+     "arka": "5 yılda bir, Cumhurbaşkanı seçimiyle aynı gün",
+     "m": "77"
+    },
+    {
+     "id": "anayasa-yasama-k4",
+     "deste": "oran",
+     "on": "TBMM hangi oranla toplanır?",
+     "arka": "Üye tamsayısının en az üçte biri",
+     "m": "96"
+    },
+    {
+     "id": "anayasa-yasama-k5",
+     "deste": "oran",
+     "on": "Af için gereken çoğunluk?",
+     "arka": "Üye tamsayısının beşte üçü",
+     "m": "87"
+    },
+    {
+     "id": "anayasa-yasama-k6",
+     "deste": "sure",
+     "on": "Cumhurbaşkanı kanunu kaç günde yayımlar?",
+     "arka": "15 gün",
+     "m": "89"
+    },
+    {
+     "id": "anayasa-yasama-k7",
+     "deste": "sayi",
+     "on": "Siyasi parti grubu en az kaç üyeyle kurulur?",
+     "arka": "20",
+     "m": "95"
+    },
+    {
+     "id": "anayasa-yasama-k8",
+     "deste": "sure",
+     "on": "Yazılı soru kaç günde cevaplanır?",
+     "arka": "En geç 15 gün",
+     "m": "98"
+    },
+    {
+     "id": "anayasa-yasama-k9",
+     "deste": "makam",
+     "on": "Kanunu kim teklif eder?",
+     "arka": "Milletvekilleri",
+     "m": "88"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir kanunun yolculuğu",
+    "adimlar": [
+     {
+      "ad": "Teklif",
+      "sure": "",
+      "ayrinti": "Yalnız milletvekilleri teklif eder (m.88)."
+     },
+     {
+      "ad": "Görüşme ve kabul",
+      "sure": "",
+      "ayrinti": "En az üçte bir ile toplanılır; katılanların salt çoğunluğu karar verir (m.96)."
+     },
+     {
+      "ad": "Cumhurbaşkanı",
+      "sure": "15 gün",
+      "ayrinti": "Yayımlar ya da gerekçesiyle geri gönderir; bütçe kanunu geri gönderilemez (m.89)."
+     },
+     {
+      "ad": "Yeniden görüşme",
+      "sure": "",
+      "ayrinti": "Üye tamsayısının salt çoğunluğuyla aynen kabul edilirse yayımlanır (m.89)."
+     },
+     {
+      "ad": "Yayım",
+      "sure": "",
+      "ayrinti": "Resmî Gazete’de yayımlanır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "Denetim yolları G-A-S-Y: Genel görüşme, Araştırma, Soruşturma, Yazılı soru. Gensoru “gitti”."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Üçte birle kapı açılır (200), dörtte birin bir fazlası olmadan karar çıkmaz (151)."
+    }
+   ],
+   "tuzak": [
+    "Gensoru ve sözlü soru 2017 değişikliğiyle kaldırıldı; eski sorularda geçebilir.",
+    "Kanun teklifini artık Bakanlar Kurulu veremez.",
+    "Meclis araştırması ile Meclis soruşturması farklıdır; soruşturma kişiye yönelir."
+   ]
+  },
+  {
+   "id": "yurutme",
+   "ad": "Yürütme ve idare",
+   "dk": 35,
+   "maddeler": [
+    "101",
+    "104",
+    "105",
+    "106",
+    "116",
+    "117",
+    "118",
+    "119",
+    "123",
+    "124",
+    "125",
+    "126",
+    "127",
+    "128",
+    "129"
+   ],
+   "amac": "Cumhurbaşkanı’nın seçimini ve yetkilerini, kararnamenin sınırlarını ve idarenin memuru doğrudan ilgilendiren ilkelerini bilmek.",
+   "temel": [
+    "Yürütmenin başı Cumhurbaşkanı’dır. Halk seçer, beş yıl görev yapar, bir kişi en fazla iki kez seçilebilir.",
+    "Cumhurbaşkanı yürütme alanında kararname çıkarabilir. Ama kanunun düzenlediği konuya giremez; ikisi çelişirse kanun kazanır.",
+    "İdare bir bütündür. Yaptığı her işe karşı dava açılabilir. Memurun kusurunda dava memura değil idareye açılır."
+   ],
+   "sinav": [
+    "Seçilme: 40 yaş, yükseköğrenim, milletvekili seçilme yeterliliği; süre 5 yıl, en fazla iki defa (m.101).",
+    "Aday gösterenler: siyasi parti grupları, son seçimde en az %5 alan partiler, en az yüz bin seçmen (m.101).",
+    "Kararname: yürütme yetkisine ilişkin konularda; temel haklar, kişi hakları ve siyasi haklar düzenlenemez; kanun hükmü üstündür (m.104).",
+    "Olağanüstü hâl: ilk ilan en çok altı ay; aynı gün TBMM onayına sunulur (m.119).",
+    "Disiplin cezası için savunma hakkı şarttır; disiplin kararları yargı denetimine açıktır (m.129).",
+    "Memur suçunda ceza kovuşturması kural olarak idari merciin iznine bağlıdır (m.129)."
+   ],
+   "analiz": [
+    {
+     "m": "104",
+     "p": "Kararnamenin dört sınırı vardır: yalnız yürütme yetkisine ilişkin konular; temel haklar, kişi hakları ve siyasi haklar düzenlenemez; Anayasa’da münhasıran kanunla düzenlenmesi öngörülen konular düzenlenemez; kanunda açıkça düzenlenen konularda çıkarılamaz."
+    },
+    {
+     "m": "125",
+     "p": "Yargı yetkisi hukuka uygunluk denetimiyle sınırlıdır, yerindelik denetimi yapılamaz. Yürütmenin durdurulması için telafisi güç veya imkânsız zarar ile açık hukuka aykırılık birlikte aranır. İdare kendi eylem ve işlemlerinden doğan zararı öder."
+    },
+    {
+     "m": "126",
+     "p": "İllerin idaresi “yetki genişliği” esasına dayanır. Mahallî idareler ise “yerinden yönetim” ilkesine göre düzenlenir. İkisini karıştırma."
+    },
+    {
+     "m": "129",
+     "p": "Tazminat davası ancak idare aleyhine açılır; idare ödediğini kusurlu memura rücu eder. 657’nin on üçüncü maddesi aynı düzenin kanundaki karşılığıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kanun ile Cumhurbaşkanlığı kararnamesi",
+     "basliklar": [
+      "Ölçüt",
+      "Kanun",
+      "Kararname"
+     ],
+     "satirlar": [
+      [
+       "Çıkaran",
+       "TBMM",
+       "Cumhurbaşkanı"
+      ],
+      [
+       "Temel hakları düzenleme",
+       "Olur",
+       "Olmaz (olağan dönemde)"
+      ],
+      [
+       "Çatışırsa",
+       "Kanun uygulanır",
+       "Uygulanmaz"
+      ],
+      [
+       "Aynı konuda sonradan çıkarsa",
+       "Kanun geçerli olur",
+       "Kararname hükümsüz hâle gelir"
+      ]
+     ]
+    },
+    {
+     "ad": "İdare ilkeleri",
+     "basliklar": [
+      "İlke",
+      "Nerede",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Yetki genişliği",
+       "İllerin idaresi",
+       "126"
+      ],
+      [
+       "Yerinden yönetim",
+       "Mahallî idareler",
+       "127"
+      ],
+      [
+       "İdarenin bütünlüğü",
+       "Bütün idare",
+       "123"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "104",
+     "f": "17",
+     "alinti": "Kanunda açıkça düzenlenen konularda Cumhurbaşkanlığı kararnamesi çıkarılamaz",
+     "anlam": "Kararnamenin sınırı."
+    },
+    {
+     "m": "119",
+     "f": "1",
+     "alinti": "süresi altı ayı geçmemek üzere olağanüstü hal ilan edebilir",
+     "anlam": "İlk ilanın üst sınırı."
+    },
+    {
+     "m": "125",
+     "f": "1",
+     "alinti": "İdarenin her türlü eylem ve işlemlerine karşı yargı yolu açıktır",
+     "anlam": "Hukuk devletinin güvencesi."
+    },
+    {
+     "m": "129",
+     "f": "2",
+     "alinti": "savunma hakkı tanınmadıkça disiplin cezası verilemez",
+     "anlam": "Savunmasız ceza olmaz."
+    },
+    {
+     "m": "129",
+     "f": "5",
+     "alinti": "ancak idare aleyhine açılabilir",
+     "anlam": "Dava memura değil idareye."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "anayasa-yurutme-k1",
+     "deste": "sayi",
+     "on": "Cumhurbaşkanı seçilme yaşı?",
+     "arka": "40 yaşını doldurmuş olmak",
+     "m": "101"
+    },
+    {
+     "id": "anayasa-yurutme-k2",
+     "deste": "sure",
+     "on": "Cumhurbaşkanı’nın görev süresi?",
+     "arka": "5 yıl",
+     "m": "101"
+    },
+    {
+     "id": "anayasa-yurutme-k3",
+     "deste": "sayi",
+     "on": "Cumhurbaşkanı en fazla kaç defa seçilebilir?",
+     "arka": "İki defa",
+     "m": "101"
+    },
+    {
+     "id": "anayasa-yurutme-k4",
+     "deste": "sayi",
+     "on": "Kaç seçmen Cumhurbaşkanı adayı gösterebilir?",
+     "arka": "En az yüz bin",
+     "m": "101"
+    },
+    {
+     "id": "anayasa-yurutme-k5",
+     "deste": "sure",
+     "on": "Olağanüstü hâl ilk ilanda en çok ne kadar sürer?",
+     "arka": "6 ay",
+     "m": "119"
+    },
+    {
+     "id": "anayasa-yurutme-k6",
+     "deste": "kavram",
+     "on": "İllerin idaresi hangi esasa dayanır?",
+     "arka": "Yetki genişliği",
+     "m": "126"
+    },
+    {
+     "id": "anayasa-yurutme-k7",
+     "deste": "kavram",
+     "on": "Kararname ile kanun çelişirse hangisi uygulanır?",
+     "arka": "Kanun hükmü",
+     "m": "104"
+    },
+    {
+     "id": "anayasa-yurutme-k8",
+     "deste": "makam",
+     "on": "Millî Güvenlik Kurulu’na kim başkanlık eder?",
+     "arka": "Cumhurbaşkanı",
+     "m": "118"
+    },
+    {
+     "id": "anayasa-yurutme-k9",
+     "deste": "kavram",
+     "on": "Memurun yetkisini kullanırken verdiği zararda dava kime açılır?",
+     "arka": "İdareye; idare memura rücu eder",
+     "m": "129"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu konu kararnameyle düzenlenir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Konu yürütme yetkisine ilişkin mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "x"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Temel hak, kişi hakkı ya da siyasi hak mı?",
+      "secenek": [
+       [
+        "Evet",
+        "x2"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Kanunda açıkça düzenlenmiş ya da yalnız kanuna bırakılmış mı?",
+      "secenek": [
+       [
+        "Evet",
+        "x3"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Çıkarılamaz: kararname yalnız yürütme yetkisine ilişkin konularda olur.",
+      "m": "104"
+     },
+     "x2": {
+      "sonuc": "Olağan dönemde çıkarılamaz.",
+      "m": "104"
+     },
+     "x3": {
+      "sonuc": "Çıkarılamaz: alan kanunundur.",
+      "m": "104"
+     },
+     "y": {
+      "sonuc": "Çıkarılabilir. Sonradan kanun çıkarsa kararname hükümsüz kalır.",
+      "m": "104"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "40-5-2: Kırk yaşında aday, beş yıl görev, iki defa hak."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Kanun ile kararname dar bir koridorda karşılaşır. Yol hep kanunundur; kararname kenara çekilir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İL kelimesinde yetki GENİŞ, köyde yönetim YERİNDEN."
+    }
+   ],
+   "tuzak": [
+    "Olağanüstü hâl kararnamesi, olağan dönemdeki sınırların bir bölümüne bağlı değildir; soru kökünde hangi dönemin sorulduğuna bak.",
+    "Yerindelik denetimi yapılabilir diyen şık yanlıştır.",
+    "Yetki genişliği mahallî idarelerin değil, illerin idaresinin esasıdır."
+   ]
+  },
+  {
+   "id": "yargi",
+   "ad": "Yargı",
+   "dk": 25,
+   "maddeler": [
+    "138",
+    "139",
+    "141",
+    "142",
+    "146",
+    "148",
+    "150",
+    "153",
+    "159",
+    "160"
+   ],
+   "amac": "Mahkemelerin bağımsızlığını, Anayasa Mahkemesi’nin kuruluşunu ve yetkilerini, iptal kararının sonucunu bilmek.",
+   "temel": [
+    "Hâkime kimse emir veremez, tavsiyede bile bulunamaz. İdare de mahkeme kararını değiştiremez, geciktiremez.",
+    "Anayasa Mahkemesi kanunun Anayasa’ya uyup uymadığına bakar. Uymuyorsa iptal eder; iptal geriye yürümez.",
+    "Sayıştay, Meclis adına devletin gelirini, giderini ve malını denetler."
+   ],
+   "sinav": [
+    "Hâkimler Anayasa’ya, kanuna ve hukuka uygun vicdani kanaatlerine göre hüküm verir (m.138).",
+    "Anayasa Mahkemesi 15 üyelidir (m.146); kanunları, kararnameleri ve İçtüzüğü şekil ve esas bakımından, Anayasa değişikliklerini yalnız şekil bakımından denetler (m.148).",
+    "İptal davası: Cumhurbaşkanı, en fazla üyesi olan iki parti grubu, üye tamsayısının en az beşte biri (m.150).",
+    "İptal kararı Resmî Gazete’de yayımlanınca hüküm kalkar; yürürlük en çok bir yıl ertelenebilir; karar geriye yürümez (m.153).",
+    "Hâkimler ve Savcılar Kurulu 13 üyelidir (m.159).",
+    "Sayıştay TBMM adına denetler; vergi uyuşmazlıklarında Danıştay kararı esas alınır (m.160)."
+   ],
+   "analiz": [
+    {
+     "m": "138",
+     "p": "Görülmekte olan dava hakkında Meclis’te yargı yetkisinin kullanılmasıyla ilgili soru sorulamaz, görüşme yapılamaz, beyanda bulunulamaz. İdare kararı yerine getirmeyi de geciktiremez."
+    },
+    {
+     "m": "148",
+     "p": "Bireysel başvuru için olağan kanun yollarının tüketilmesi şarttır. Kanun yolunda gözetilmesi gereken hususlar bireysel başvuruda incelenmez."
+    },
+    {
+     "m": "153",
+     "p": "İptal kararı gerekçesi yazılmadan açıklanamaz. Mahkeme kanun koyucu gibi hareket ederek yeni bir uygulamaya yol açacak hüküm kuramaz."
+    },
+    {
+     "m": "160",
+     "p": "Sayıştay’ın kesin hükmüne karşı on beş gün içinde bir kez karar düzeltme istenebilir; bu kararlar için idari yargıya gidilemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Anayasa Mahkemesi neyi, nasıl denetler?",
+     "basliklar": [
+      "Konu",
+      "Şekil",
+      "Esas"
+     ],
+     "satirlar": [
+      [
+       "Kanun",
+       "Evet",
+       "Evet"
+      ],
+      [
+       "Cumhurbaşkanlığı kararnamesi",
+       "Evet",
+       "Evet"
+      ],
+      [
+       "TBMM İçtüzüğü",
+       "Evet",
+       "Evet"
+      ],
+      [
+       "Anayasa değişikliği",
+       "Evet",
+       "Hayır"
+      ],
+      [
+       "Olağanüstü hâl kararnamesi",
+       "Dava açılamaz",
+       "Dava açılamaz"
+      ]
+     ]
+    },
+    {
+     "ad": "Üye sayıları",
+     "basliklar": [
+      "Kurum",
+      "Üye",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Anayasa Mahkemesi",
+       "15",
+       "146"
+      ],
+      [
+       "Hâkimler ve Savcılar Kurulu",
+       "13",
+       "159"
+      ],
+      [
+       "Bilgi: TBMM",
+       "600",
+       "75"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "138",
+     "f": "2",
+     "alinti": "emir ve talimat veremez; genelge gönderemez; tavsiye ve telkinde bulunamaz",
+     "anlam": "Tavsiye bile yasaktır."
+    },
+    {
+     "m": "138",
+     "f": "4",
+     "alinti": "mahkeme kararlarını hiçbir suretle değiştiremez ve bunların yerine getirilmesini geciktiremez",
+     "anlam": "İdareyi de bağlar."
+    },
+    {
+     "m": "148",
+     "f": "1",
+     "alinti": "Anayasa değişikliklerini ise sadece şekil bakımından inceler ve denetler",
+     "anlam": "Esas denetimi yoktur."
+    },
+    {
+     "m": "153",
+     "f": "5",
+     "alinti": "İptal kararları geriye yürümez",
+     "anlam": "Eski işlemler kendiliğinden bozulmaz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "anayasa-yargi-k1",
+     "deste": "sayi",
+     "on": "Anayasa Mahkemesi kaç üyelidir?",
+     "arka": "15",
+     "m": "146"
+    },
+    {
+     "id": "anayasa-yargi-k2",
+     "deste": "sayi",
+     "on": "Hâkimler ve Savcılar Kurulu kaç üyelidir?",
+     "arka": "13",
+     "m": "159"
+    },
+    {
+     "id": "anayasa-yargi-k3",
+     "deste": "kavram",
+     "on": "Anayasa değişikliği hangi bakımdan denetlenir?",
+     "arka": "Yalnız şekil",
+     "m": "148"
+    },
+    {
+     "id": "anayasa-yargi-k4",
+     "deste": "sure",
+     "on": "İptal hükmünün yürürlüğü en çok ne kadar ertelenir?",
+     "arka": "1 yıl",
+     "m": "153"
+    },
+    {
+     "id": "anayasa-yargi-k5",
+     "deste": "oran",
+     "on": "İptal davası için kaç milletvekili gerekir?",
+     "arka": "Üye tamsayısının en az beşte biri",
+     "m": "150"
+    },
+    {
+     "id": "anayasa-yargi-k6",
+     "deste": "makam",
+     "on": "Sayıştay kimin adına denetler?",
+     "arka": "TBMM adına",
+     "m": "160"
+    },
+    {
+     "id": "anayasa-yargi-k7",
+     "deste": "sure",
+     "on": "Sayıştay kesin hükmüne karşı karar düzeltme süresi?",
+     "arka": "15 gün",
+     "m": "160"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Anayasa yargısı: üstten alta",
+    "katlar": [
+     {
+      "ad": "Anayasa",
+      "alt": "Hepsinin üstünde",
+      "ayrinti": [
+       "Kanunlar Anayasa’ya aykırı olamaz (m.11)."
+      ]
+     },
+     {
+      "ad": "Kanun, kararname, İçtüzük",
+      "alt": "Şekil ve esas denetimi",
+      "ayrinti": [
+       "Anayasa Mahkemesi denetler (m.148).",
+       "İptal davasını Cumhurbaşkanı, iki parti grubu ve üyelerin beşte biri açar (m.150)."
+      ]
+     },
+     {
+      "ad": "İdari işlem",
+      "alt": "İdari yargı",
+      "ayrinti": [
+       "Her türlü eylem ve işleme karşı yargı yolu açıktır (m.125)."
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "AYM 15, HSK 13: yüksek mahkeme iki basamak yukarıda."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Bozuk köprü bugün kapatılır; dün geçenler geri çağrılmaz. İptal de geriye yürümez."
+    }
+   ],
+   "tuzak": [
+    "Anayasa değişikliğinin esas bakımından denetlenebileceğini söyleyen şık yanlıştır.",
+    "Ana muhalefet partisi ölçütü eskidir; bugün en fazla üyeye sahip iki parti grubu yetkilidir.",
+    "Sayıştay yürütme adına değil TBMM adına denetler."
+   ]
+  }
+ ]
+}

@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye beş yeni ders
+
+- Sınavın ortak konularından beşi hazır: Anayasa, 2577 (idari dava), 4982 (bilgi edinme), 3071 (dilekçe), 4483 (memurların yargılanması). 12 konu, 86 soru, 85 hafıza kartı. Metinler mevzuat.gov.tr’den alındı.
+- Derslerim ve Öğrenme haritası, göreve özel ve ortak konular diye ayrıldı; dersler açılıp kapanıyor.
+- Hedef kadro seçilince çalışma planı yalnız o kadronun sorumlu olduğu dersleri sıralar.
+
 ## 24.12.2026: Akademi’ye 106 yeni soru
 
 - Soru bankası 96’dan 202’ye çıktı: 657 (62), Gümrük Kanunu (49), Gümrük Yönetmeliği (46), 5607 (45). Her sorunun dayanak cümlesi güncel madde metninde aranıp bulundu.
