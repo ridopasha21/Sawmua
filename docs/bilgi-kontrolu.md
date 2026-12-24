@@ -211,3 +211,8 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `hizmetihr` Hizmet İhracatı Kararı (10962) | – | |
 | `eihracat` E-İhracat Destekleri Hakkında Karar (5986) | – | |
 | `ihtisassb` İhtisas Serbest Bölge Destekleri Kararı (2635) | – | |
+| `disiplinamir` Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği | – | |
+| `esnafgk` Esnaf ve Sanatkârlar Genel Kurul Yönetmeliği | – | |
+| `kopbagdas` Kooperatiflerde Bağdaşmayan Görevler Tebliği | – | |
+| `kopbirlesik` Birleştirilmiş Olağan Genel Kurul Tebliği | – | |
+| `birlikdenetim` Birliklerin Bağımsız Denetimi Tebliği | – | |

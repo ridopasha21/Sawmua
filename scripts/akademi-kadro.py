@@ -282,6 +282,11 @@ DERS = [
     (r'2014/10 sayılı teknik müşavirlik|2564 sayılı döviz|5447 sayılı türkiye|5448 sayılı hizmet|5449 sayılı yurt', 'hizmetihr'),
     (r'5986 sayılı e-ihracat destekleri', 'eihracat'),
     (r'2635 sayılı ihtisas', 'ihtisassb'),
+    (r'ticaret bakanlığı disiplin amirleri', 'disiplinamir'),
+    (r'esnaf ve sanatkarlar meslek kuruluşlarının genel kurul toplantıları', 'esnafgk'),
+    (r'kooperatifler ve üst kuruluşlarının yönetim kurulu üyeleri ve denetçileri', 'kopbagdas'),
+    (r'kooperatif ve üst kuruluşlarının olağan genel kurul toplantılarının birleştirilerek', 'kopbirlesik'),
+    (r'bağımsız denetime tabi olacak tarım satış', 'birlikdenetim'),
 ]
 
 

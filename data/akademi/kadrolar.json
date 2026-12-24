@@ -1420,7 +1420,8 @@
        "ders": "4572"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği",
+       "ders": "esnafgk"
       },
       {
        "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği",
@@ -1479,13 +1480,16 @@
        "ders": "koopegks"
       },
       {
-       "ad": "Kooperatifler ve Üst Kuruluşlarının Yönetim Kurulu Üyeleri ve Denetçileri İle Bunların Eş ve Hısımlarının Bağdaşmayan Görevlerine İlişkin Tebliğ"
+       "ad": "Kooperatifler ve Üst Kuruluşlarının Yönetim Kurulu Üyeleri ve Denetçileri İle Bunların Eş ve Hısımlarının Bağdaşmayan Görevlerine İlişkin Tebliğ",
+       "ders": "kopbagdas"
       },
       {
-       "ad": "Bağımsız Denetime Tabi Olacak Tarım Satış Kooperatiflerinin Belirlenmesine Dair Tebliğ"
+       "ad": "Bağımsız Denetime Tabi Olacak Tarım Satış Kooperatiflerinin Belirlenmesine Dair Tebliğ",
+       "ders": "birlikdenetim"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Olağan Genel Kurul Toplantılarının Birleştirilerek Yapılması Hakkında Tebliğ"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Olağan Genel Kurul Toplantılarının Birleştirilerek Yapılması Hakkında Tebliğ",
+       "ders": "kopbirlesik"
       }
      ]
     },
@@ -1555,7 +1559,8 @@
        "ders": "4572"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği",
+       "ders": "esnafgk"
       },
       {
        "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği",
@@ -1602,13 +1607,16 @@
        "ders": "koopegks"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Olağan Genel Kurul Toplantılarının Birleştirilerek Yapılması Hakkında Tebliğ"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Olağan Genel Kurul Toplantılarının Birleştirilerek Yapılması Hakkında Tebliğ",
+       "ders": "kopbirlesik"
       },
       {
-       "ad": "Bağımsız Denetime Tabi Olacak Tarım Satış Kooperatiflerinin Belirlenmesine Dair Tebliğ"
+       "ad": "Bağımsız Denetime Tabi Olacak Tarım Satış Kooperatiflerinin Belirlenmesine Dair Tebliğ",
+       "ders": "birlikdenetim"
       },
       {
-       "ad": "Kooperatifler ve Üst Kuruluşlarının Yönetim Kurulu Üyeleri ve Denetçileri İle Bunların Eş ve Hısımlarının Bağdaşmayan Görevlerine İlişkin Tebliğ"
+       "ad": "Kooperatifler ve Üst Kuruluşlarının Yönetim Kurulu Üyeleri ve Denetçileri İle Bunların Eş ve Hısımlarının Bağdaşmayan Görevlerine İlişkin Tebliğ",
+       "ders": "kopbagdas"
       }
      ]
     },
@@ -2118,7 +2126,8 @@
        "ders": "yergenel"
       },
       {
-       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+       "ders": "disiplinamir"
       },
       {
        "ad": "Kurumlararası Geçici Görevlendirme Yönetmeliği",
@@ -2250,7 +2259,8 @@
        "ders": "disiplin"
       },
       {
-       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+       "ders": "disiplinamir"
       },
       {
        "ad": "Kurumlararası Geçici Görevlendirme Yönetmeliği",
@@ -2378,7 +2388,8 @@
        "ders": "disiplin"
       },
       {
-       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+       "ders": "disiplinamir"
       },
       {
        "ad": "Kurumlar Arası Geçici Görevlendirme Yönetmeliği",
@@ -3571,7 +3582,8 @@
        "ders": "yazisma"
       },
       {
-       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+       "ders": "disiplinamir"
       },
       {
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",
@@ -3631,7 +3643,8 @@
        "ders": "trafikisaret"
       },
       {
-       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+       "ders": "disiplinamir"
       },
       {
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",

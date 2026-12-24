@@ -1,0 +1,557 @@
+{
+ "id": "disiplinamir",
+ "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+ "kisa": "Disiplin Amirleri",
+ "belge": "7.5.46306",
+ "aciklama": "Merkez, taşra ve yurt dışında hangi personelin disiplin amirinin kim olduğu.",
+ "konular": [
+  {
+   "id": "merkez",
+   "ad": "Yönetmelik ve merkez teşkilatı",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "Ek 1"
+   ],
+   "amac": "Merkezde çalışan her unvanın disiplin amirini cetvelden bulabilmek.",
+   "anlatim": [
+    {
+     "b": "Bu Yönetmelik neyi çözer?",
+     "m": [
+      "1",
+      "2",
+      "4"
+     ],
+     "p": [
+      "657 sayılı Kanun disiplin cezasını disiplin amirinin vereceğini söyler ama her kurumda amirin kim olduğunu yazmaz. Onu kurumun kendi yönetmeliği belirler.",
+      "Ticaret Bakanlığında bu iş, 2026 tarihli Yönetmeliğin ekindeki Ek-1 cetvelle yapılır. Merkez, taşra ve yurt dışı üç ayrı bölümdür."
+     ],
+     "dikkat": "Sözleşmeli personel de cetvele girer. “Yalnız memur” diyen seçenek yanlıştır."
+    },
+    {
+     "b": "Usul nerede?",
+     "m": [
+      "3",
+      "5"
+     ],
+     "p": [
+      "Savunma süresi, zamanaşımı, itiraz ve cezaların türü burada yazmaz. Bunlar için 657 sayılı Kanun ile Devlet Memurları Disiplin Yönetmeliği uygulanır.",
+      "Bu yüzden sınavda iki soruyu ayırın: “kim verir” bu cetvelden, “nasıl verir” öbür iki metinden çıkar."
+     ]
+    },
+    {
+     "b": "Genel müdürlük zinciri",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Genel müdürlüklerin hepsinde aynı merdiven vardır. Personelin amiri daire başkanı, onunki genel müdür yardımcısı, onunki genel müdür, onunki Bakan Yardımcısıdır."
+     ],
+     "ornek": "Gümrükler Genel Müdürlüğünde bir uzman için disiplin amiri Daire Başkanıdır; Genel Müdür Yardımcısı uzmanın değil Daire Başkanının amiridir.",
+     "dikkat": "Personel Genel Müdüründe son basamak değişir: amiri doğrudan Bakandır."
+    },
+    {
+     "b": "Başkanlıklar ve müşavirlik",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Strateji Geliştirme Başkanı ile Acil Durumlar ve Savunma Planlaması Dairesi Başkanının amiri Bakan Yardımcısıdır.",
+      "Rehberlik ve Teftiş Başkanı, Basın ve Halkla İlişkiler Müşaviri ve Özel Kalem Müdürü Bakana bağlıdır. İç Denetim Biriminde ise iç denetçinin de diğer personelin de amiri Bakandır."
+     ],
+     "ornek": "Başmüfettiş, müfettiş ve müfettiş yardımcısı aynı satırdadır: üçünün de amiri Rehberlik ve Teftiş Başkanıdır."
+    }
+   ],
+   "temel": [
+    "Yönetmelik yalnız kimin disiplin amirinin kim olduğunu söyler.",
+    "Cevap 4. maddede değil, Ek-1 cetvelindedir.",
+    "Suçlar, cezalar, süreler 657 sayılı Kanunda ve Devlet Memurları Disiplin Yönetmeliğindedir."
+   ],
+   "sinav": [
+    "Memur da sözleşmeli personel de kapsamdadır (m.2).",
+    "Genel müdürlüklerde zincir aynıdır: personel, daire başkanı, genel müdür yardımcısı, genel müdür, Bakan Yardımcısı.",
+    "Personel Genel Müdürünün disiplin amiri Bakandır; öbür genel müdürlerinki Bakan Yardımcısıdır.",
+    "Rehberlik ve Teftiş Başkanı, Basın ve Halkla İlişkiler Müşaviri, Özel Kalem Müdürü ve iç denetçi doğrudan Bakana bağlanır.",
+    "Müfettişin disiplin amiri Rehberlik ve Teftiş Başkanıdır."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Madde yalnız cetvele gönderir. Sınavda cevap için cetvelin satırını hatırlamak gerekir."
+    },
+    {
+     "m": "5",
+     "p": "Usul bu Yönetmelikte yazmaz: savunma, süre, itiraz için 657 sayılı Kanuna ve Disiplin Yönetmeliğine bakılır."
+    },
+    {
+     "m": "Ek 1",
+     "p": "Bir üst basamak kuralı çoğu satırı çözer. Kuralın dışına çıkan satırlar ayrıca ezberlenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Genel müdürlüklerde ortak zincir",
+     "basliklar": [
+      "Personel",
+      "Disiplin amiri"
+     ],
+     "satirlar": [
+      [
+       "Diğer personel",
+       "Daire Başkanı"
+      ],
+      [
+       "Daire Başkanı",
+       "Genel Müdür Yardımcısı"
+      ],
+      [
+       "Genel Müdür Yardımcısı",
+       "Kendi Genel Müdürü"
+      ],
+      [
+       "Genel Müdür",
+       "Bakan Yardımcısı (Personel Genel Müdüründe Bakan)"
+      ]
+     ]
+    },
+    {
+     "ad": "Disiplin amiri doğrudan Bakan olanlar",
+     "basliklar": [
+      "Unvan",
+      "Birim"
+     ],
+     "satirlar": [
+      [
+       "Bakan Yardımcısı, Bakan Müşaviri, Bakanlık Müşaviri",
+       "Bakanlık Makamı"
+      ],
+      [
+       "Personel Genel Müdürü",
+       "Personel Genel Müdürlüğü"
+      ],
+      [
+       "Rehberlik ve Teftiş Başkanı",
+       "Rehberlik ve Teftiş Başkanlığı"
+      ],
+      [
+       "Basın ve Halkla İlişkiler Müşaviri",
+       "Müşavirlik"
+      ],
+      [
+       "Özel Kalem Müdürü",
+       "Özel Kalem Müdürlüğü"
+      ],
+      [
+       "İç denetçi ve birimdeki diğer personel",
+       "İç Denetim Birimi Başkanlığı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "disiplin amirleri Ek-1’de yer alan Cetvelde gösterilmiştir",
+     "anlam": "Asıl kural cetveldedir."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "657 sayılı Kanun ile Devlet Memurları Disiplin Yönetmeliği hükümleri uygulanır",
+     "anlam": "Usul başka metindedir."
+    },
+    {
+     "m": "Ek 1",
+     "f": "",
+     "alinti": "Personel Genel Müdürü | Bakan",
+     "anlam": "Genel müdürler içindeki istisna."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "disiplinamir-merkez-k1",
+     "deste": "makam",
+     "on": "Gümrükler Genel Müdürünün disiplin amiri kimdir?",
+     "arka": "Bakan Yardımcısı",
+     "m": "Ek 1"
+    },
+    {
+     "id": "disiplinamir-merkez-k2",
+     "deste": "makam",
+     "on": "Personel Genel Müdürünün disiplin amiri kimdir?",
+     "arka": "Bakan",
+     "m": "Ek 1"
+    },
+    {
+     "id": "disiplinamir-merkez-k3",
+     "deste": "makam",
+     "on": "Ticaret müfettişinin disiplin amiri kimdir?",
+     "arka": "Rehberlik ve Teftiş Başkanı",
+     "m": "Ek 1"
+    },
+    {
+     "id": "disiplinamir-merkez-k4",
+     "deste": "makam",
+     "on": "Genel müdürlükteki daire başkanının disiplin amiri kimdir?",
+     "arka": "Genel Müdür Yardımcısı",
+     "m": "Ek 1"
+    },
+    {
+     "id": "disiplinamir-merkez-k5",
+     "deste": "makam",
+     "on": "İç denetçinin disiplin amiri kimdir?",
+     "arka": "Bakan",
+     "m": "Ek 1"
+    },
+    {
+     "id": "disiplinamir-merkez-k6",
+     "deste": "kavram",
+     "on": "Yönetmelik sözleşmeli personeli kapsar mı?",
+     "arka": "Evet",
+     "m": "2"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Genel müdürlükte disiplin zinciri",
+    "katlar": [
+     {
+      "ad": "Bakan Yardımcısı",
+      "ayrinti": "Genel Müdürün disiplin amiri"
+     },
+     {
+      "ad": "Genel Müdür",
+      "ayrinti": "Genel Müdür Yardımcısının disiplin amiri"
+     },
+     {
+      "ad": "Genel Müdür Yardımcısı",
+      "ayrinti": "Daire Başkanının disiplin amiri"
+     },
+     {
+      "ad": "Daire Başkanı",
+      "ayrinti": "Diğer personelin disiplin amiri"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Merdiven kuralı: herkesin amiri bir üst basamaktadır."
+    },
+    {
+     "tip": "istisna",
+     "metin": "Personel, teftiş, basın, özel kalem, iç denetim: doğrudan Bakan."
+    }
+   ],
+   "tuzak": [
+    "Bütün genel müdürlerin amiri Bakan Yardımcısı sanılır; Personel Genel Müdürü ayrıdır.",
+    "Strateji Geliştirme Başkanı Bakana değil Bakan Yardımcısına bağlanmıştır.",
+    "2022 tarihli yönetmelik yürürlükten kalktı; eski cetvele göre hazırlanmış notlara güvenilmez."
+   ]
+  },
+  {
+   "id": "tasra",
+   "ad": "Taşra ve yurt dışı teşkilatı",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "Ek 1"
+   ],
+   "amac": "Bölge müdürlüğünden ticaret ataşeliğine kadar taşra ve yurt dışında disiplin amirini bulmak.",
+   "anlatim": [
+    {
+     "b": "Bölge müdürlüğü",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Bölge Müdürünün disiplin amiri Vali, Bölge Müdür Yardımcısının disiplin amiri Bölge Müdürüdür.",
+      "Gümrük, muhafaza, dış ticaret işlemleri, tasfiye, hukuk, personel, laboratuvar ve şube müdürlerinin amiri Bölge Müdür Yardımcısıdır. Ticaret denetmeni, denetmen yardımcısı ve ihracatı geliştirme uzmanı da bu satırdadır."
+     ],
+     "dikkat": "Gümrük Müdürünün amiri Bölge Müdürü değildir. En çok karıştırılan satır budur."
+    },
+    {
+     "b": "Müdürlük personeli",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Bir müdürlükte çalışan herkesin disiplin amiri o müdürlüğün müdürüdür. Gümrük müdürlüğündeki muayene memurunun amiri Gümrük Müdürüdür."
+     ],
+     "ornek": "Laboratuvar Müdürlüğünde çalışan kimyagerin amiri Laboratuvar Müdürü, Laboratuvar Müdürünün amiri Bölge Müdür Yardımcısıdır."
+    },
+    {
+     "b": "İl müdürlüğü ve ilçe",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Ticaret İl Müdürünün amiri Vali, il müdürlüğü personelinin amiri İl Müdürüdür.",
+      "İlçede görev yapan tüketici hakem heyeti raportörü İl Müdürüne değil Kaymakama bağlanmıştır."
+     ]
+    },
+    {
+     "b": "Serbest bölge",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Serbest Bölge Müdürünün amiri merkezdeki Serbest Bölgeler Genel Müdürüdür. Müdür yardımcısının amiri müdür, diğer personelin amiri müdür yardımcısıdır."
+     ],
+     "dikkat": "Taşra birimi deyip Vali işaretlemeyin."
+    },
+    {
+     "b": "Yurt dışı",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Ticaret müşaviri, başmüşaviri, ataşesi ve Daimi Temsilci Yardımcısının disiplin amiri Misyon Şefidir.",
+      "Müşavir yardımcısı ve diğer personel için birden çok makam sayılmıştır; sıralama yakın amirden başlar, Misyon Şefiyle biter."
+     ],
+     "ornek": "Bir ticaret ataşeliğindeki sekreter için cetvelde Ticaret Ataşesi/Misyon Şefi yazar."
+    }
+   ],
+   "temel": [
+    "Taşrada en üst birim amirinin disiplin amiri çoğunlukla validir.",
+    "Bir müdürlükte çalışan personelin amiri o müdürlüğün müdürüdür.",
+    "Yurt dışında zincirin sonu misyon şefidir."
+   ],
+   "sinav": [
+    "Bölge Müdürü ve Ticaret İl Müdürünün disiplin amiri Validir.",
+    "Gümrük Müdürü ile bölge müdürlüğündeki öbür müdürlerin disiplin amiri Bölge Müdür Yardımcısıdır.",
+    "Muayene memuru gibi gümrük müdürlüğü personelinin disiplin amiri Gümrük Müdürüdür.",
+    "İlçedeki tüketici hakem heyeti raportörünün disiplin amiri Kaymakamdır.",
+    "Serbest Bölge Müdürünün disiplin amiri Vali değil, Serbest Bölgeler Genel Müdürüdür."
+   ],
+   "analiz": [
+    {
+     "m": "Ek 1",
+     "p": "Gümrük Müdürünün amiri Bölge Müdürü değil Bölge Müdür Yardımcısıdır. Bölge Müdürü yalnız yardımcılarının disiplin amiridir."
+    },
+    {
+     "m": "Ek 1",
+     "p": "Ticaret denetmeni bölge müdürlüğünde müdürlerle aynı satırdadır, onun amiri de Bölge Müdür Yardımcısıdır."
+    },
+    {
+     "m": "Ek 1",
+     "p": "Serbest bölge müdürlüğü taşrada olsa da merkeze bağlanmıştır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Taşra cetveli",
+     "basliklar": [
+      "Personel",
+      "Disiplin amiri"
+     ],
+     "satirlar": [
+      [
+       "Bölge Müdürü",
+       "Vali"
+      ],
+      [
+       "Bölge Müdür Yardımcısı",
+       "Bölge Müdürü"
+      ],
+      [
+       "Gümrük Müdürü, Muhafaza Müdürü, Tasfiye Müdürü, Şube Müdürü, Ticaret Denetmeni",
+       "Bölge Müdür Yardımcısı"
+      ],
+      [
+       "Gümrük müdürlüğü personeli",
+       "Gümrük Müdürü"
+      ],
+      [
+       "Ticaret İl Müdürü",
+       "Vali"
+      ],
+      [
+       "İl müdürlüğü personeli",
+       "İl Müdürü"
+      ],
+      [
+       "İlçedeki hakem heyeti raportörü",
+       "Kaymakam"
+      ],
+      [
+       "Serbest Bölge Müdürü",
+       "Serbest Bölgeler Genel Müdürü"
+      ]
+     ]
+    },
+    {
+     "ad": "Yurt dışı cetveli",
+     "basliklar": [
+      "Personel",
+      "Disiplin amiri"
+     ],
+     "satirlar": [
+      [
+       "Daimi Temsilci Yardımcısı",
+       "Misyon Şefi"
+      ],
+      [
+       "Ticaret Başmüşaviri, Ticaret Müşaviri",
+       "Misyon Şefi"
+      ],
+      [
+       "Ticaret Ataşesi",
+       "Misyon Şefi"
+      ],
+      [
+       "Ataşelikteki diğer personel",
+       "Ticaret Ataşesi / Misyon Şefi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "Ek 1",
+     "f": "",
+     "alinti": "Bölge Müdürü | Vali",
+     "anlam": "Taşranın üst basamağı."
+    },
+    {
+     "m": "Ek 1",
+     "f": "",
+     "alinti": "Gümrük Müdürlüğünde Görevli Personel | Gümrük Müdürü",
+     "anlam": "Müdürlük personeli."
+    },
+    {
+     "m": "Ek 1",
+     "f": "",
+     "alinti": "Serbest Bölge Müdürü | Serbest Bölgeler Genel Müdürü",
+     "anlam": "Vali değil, merkez."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "disiplinamir-tasra-k1",
+     "deste": "makam",
+     "on": "Bölge Müdürünün disiplin amiri kimdir?",
+     "arka": "Vali",
+     "m": "Ek 1"
+    },
+    {
+     "id": "disiplinamir-tasra-k2",
+     "deste": "makam",
+     "on": "Gümrük Müdürünün disiplin amiri kimdir?",
+     "arka": "Bölge Müdür Yardımcısı",
+     "m": "Ek 1"
+    },
+    {
+     "id": "disiplinamir-tasra-k3",
+     "deste": "makam",
+     "on": "Gümrük müdürlüğündeki memurun disiplin amiri kimdir?",
+     "arka": "Gümrük Müdürü",
+     "m": "Ek 1"
+    },
+    {
+     "id": "disiplinamir-tasra-k4",
+     "deste": "makam",
+     "on": "Serbest Bölge Müdürünün disiplin amiri kimdir?",
+     "arka": "Serbest Bölgeler Genel Müdürü",
+     "m": "Ek 1"
+    },
+    {
+     "id": "disiplinamir-tasra-k5",
+     "deste": "makam",
+     "on": "İlçedeki hakem heyeti raportörünün disiplin amiri kimdir?",
+     "arka": "Kaymakam",
+     "m": "Ek 1"
+    },
+    {
+     "id": "disiplinamir-tasra-k6",
+     "deste": "makam",
+     "on": "Ticaret Ataşesinin disiplin amiri kimdir?",
+     "arka": "Misyon Şefi",
+     "m": "Ek 1"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Taşrada disiplin amiri kim?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Personel gümrük ve dış ticaret bölge müdürlüğünde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Bir müdürlüğün personeli mi, yoksa müdür ya da denetmen mi?",
+      "secenek": [
+       [
+        "Personel",
+        "d"
+       ],
+       [
+        "Müdür ya da denetmen",
+        "e"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Ticaret il müdürlüğünde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "f"
+       ],
+       [
+        "Hayır, serbest bölgede",
+        "g"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Kendi müdürü (örneğin Gümrük Müdürü).",
+      "m": "Ek 1"
+     },
+     "e": {
+      "sonuc": "Bölge Müdür Yardımcısı.",
+      "m": "Ek 1"
+     },
+     "f": {
+      "sonuc": "İl Müdürü; İl Müdürünün kendisi için Vali.",
+      "m": "Ek 1"
+     },
+     "g": {
+      "sonuc": "Serbest Bölge Müdür Yardımcısı; müdürün kendisi için Serbest Bölgeler Genel Müdürü.",
+      "m": "Ek 1"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Bölge ve il: Vali. İlçe: Kaymakam. Serbest bölge: Genel Müdür. Yurt dışı: Misyon Şefi."
+    },
+    {
+     "tip": "çeldirici",
+     "metin": "Müdürün amiri müdür yardımcısı değil, Bölge Müdür Yardımcısıdır."
+    }
+   ],
+   "tuzak": [
+    "Gümrük Müdürünün disiplin amiri diye Bölge Müdürü işaretlenir; cetvelde Bölge Müdür Yardımcısı yazar.",
+    "Serbest Bölge Müdürü için Vali seçilir; cetvel Genel Müdürü gösterir.",
+    "Şube müdürlüğündeki personelin amiri Şube Müdürüdür, Bölge Müdür Yardımcısı değildir."
+   ]
+  }
+ ]
+}

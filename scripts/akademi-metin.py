@@ -13,6 +13,8 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
+from html import unescape
 
 from karar_metni import maddeler as karar_maddeleri
 from mevzuat_metni import maddeler, paragraflar
@@ -119,6 +121,10 @@ BELGELER = {
     '7.5.42319': ('Kamu Ön Malî Kontrol Yönetmeliği', 4),
     '4.5.659': ('659 sayılı Kanun Hükmünde Kararname', 4),
     '3.5.20123327': ('Vekalet Ücretlerinin Dağıtımına Dair Usul ve Esaslar Hakkında Yönetmelik', 4),
+    '7.5.9443': ('Esnaf ve Sanatkârlar Meslek Kuruluşları Genel Kurul Yönetmeliği', 4),
+    '9.5.15071': ('Kooperatiflerde Bağdaşmayan Görevlere İlişkin Tebliğ', 3),
+    '9.5.24043': ('Kooperatiflerde Birleştirilmiş Olağan Genel Kurul Tebliği', 3),
+    '9.5.18480': ('Bağımsız Denetime Tabi Tarım Satış Kooperatifleri Tebliği', 3),
     '21.5.4269': ('Ürünlerin Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
     '20.5.5973': ('İhracat Destekleri Hakkında Karar', 40),
@@ -134,6 +140,8 @@ KARAR = {'20.5.5973', '20.5.10962', '20.5.5986', '20.5.2635'}
 ARALIK = {'19.5.1': (441, 469)}
 # Sınav konusu ek maddelerinde olan kanunlar: ek maddeler de alınır (ör. Kooperatifler Kanunu’nun ceza hükümleri).
 EKLI = {'1.5.1163'}
+# Asıl kuralı ekindeki cetvelde olan yönetmelik: cetvel “Ek 1” adıyla madde gibi eklenir (LibreOffice gerekir).
+CETVEL = {'7.5.46306': ('Disiplin Amirleri Cetveli', 'https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.46306-EK.doc')}
 BASLIK = re.compile(r'^[^.;]{3,140}:$')
 AYRIM = re.compile(r'^(?:[A-ZÇĞİÖŞÜ]+ )?(?:KISIM|BÖLÜM|KİTAP)\b')
 # Anayasa'daki gibi numaralı üst başlık: “3. Üyelikle bağdaşmayan işler”
@@ -142,7 +150,8 @@ UST = re.compile(r'^(?:[IVX]+|[A-ZÇĞİÖŞÜ]|\d+)\. .{3,140}[^.;:,]$')
 
 def kur(html, aralik=None, ekli=False):
     """[{n, b, t}] döndürür; yalnız asıl maddeler (geçici maddeler alınmaz, ek maddeler `ekli` ise alınır)."""
-    ham = maddeler(paragraflar(html))
+    # Resmî metinde bitişik yazılmış madde adı: “Madde12 —”
+    ham = maddeler(paragraflar(re.sub(r'>(Madde)(\d+\s+—)', r'>\1 \2', html)))
     if aralik:
         no = lambda x: int(re.match(r'\d+', x['n'] or '0')[0]) if re.match(r'\d', x['n'] or '') else 0  # noqa: E731
         bas = next((i for i, x in enumerate(ham) if no(x) == aralik[0]), len(ham))
@@ -232,6 +241,28 @@ def indir(kimlik):
     return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else ''
 
 
+def cetvel(url):
+    """Word ekindeki tabloyu “hücre | hücre” satırlarına çevirir; sıra numarası sütunu alınmaz. Okunamazsa boş döner."""
+    with tempfile.TemporaryDirectory() as d:
+        r = subprocess.run(['curl', '-sS', '-f', '--retry', '2', '-m', '120', '-A', UA, '-o', f'{d}/ek.doc', url], capture_output=True)
+        if r.returncode:
+            return ''
+        try:
+            subprocess.run(['soffice', '--headless', '--convert-to', 'html:HTML:EmbedImages', '--outdir', d, f'{d}/ek.doc'], capture_output=True, timeout=120)
+            ham = open(f'{d}/ek.html', encoding='utf-8', errors='replace').read()
+        except (OSError, subprocess.TimeoutExpired):
+            return ''
+    # Kelime ortasında biten biçim etiketi boşluk bırakmaz; satır ve paragraf sonu bırakır.
+    duz = lambda x: re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', '', re.sub(r'<br[^>]*>|</p>', ' ', x)))).strip()  # noqa: E731
+    satir = []
+    for tr in re.findall(r'<tr.*?</tr>', ham, re.S | re.I):
+        h = [duz(x) for x in re.findall(r'<t[dh].*?</t[dh]>', tr, re.S | re.I)]
+        h = [x for x in h if x and not re.fullmatch(r'\d+|[A-ZÇĞİÖŞÜ]|SIRA NO', x)]
+        if h:
+            satir.append(' | '.join(h))
+    return '\n'.join(satir)
+
+
 def main():
     dosya = sys.argv[sys.argv.index('--dosya') + 1] if '--dosya' in sys.argv else ''
     bugun = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).date().isoformat()
@@ -249,6 +280,10 @@ def main():
             return 2
         yol = os.path.join(KOK, 'data/akademi/metin', kimlik + '.json')
         eski = json.load(open(yol, encoding='utf-8')) if os.path.exists(yol) else {}
+        if kimlik in CETVEL:
+            ad_ek, url = CETVEL[kimlik]
+            ek = cetvel(url)
+            yeni += [{'n': 'Ek 1', 'b': ad_ek, 't': ek}] if ek else [x for x in eski.get('maddeler', []) if x['n'] == 'Ek 1']
         degisti = eski.get('maddeler') != yeni
         satirlar = ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in yeni)
         with open(yol, 'w', encoding='utf-8') as f:

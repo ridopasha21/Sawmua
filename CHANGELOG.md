@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye disiplin amirleri, esnaf genel kurulu ve kooperatif tebliğleri
+
+- Beş yeni ders: Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği (2026), Esnaf ve Sanatkârlar Genel Kurul Yönetmeliği, Kooperatiflerde Bağdaşmayan Görevler, Birleştirilmiş Olağan Genel Kurul ve Birliklerin Bağımsız Denetimi tebliğleri.
+- 8 konu, 48 soru. Akademi’de artık 182 ders, 2574 soru var.
+- Disiplin amirleri yönetmeliğinin asıl kuralı ekindeki cetveldedir. `scripts/akademi-metin.py` artık bu cetveli de okur (LibreOffice gerekir; yoksa eski cetvel durur).
+
 ## 24.12.2026: Akademi’ye ihracat ve hizmet ihracatı destekleri
 
 - Dört yeni ders: İhracat Destekleri (5973), Hizmet İhracatı (10962), E-İhracat Destekleri (5986) ve İhtisas Serbest Bölge Destekleri (2635).
