@@ -31,6 +31,7 @@ test('Akademi: hiçbir hazırlanmış soru resmî çıkmış soru diye görünme
   for (const s of icerik.sorular) if (s.etiket === 'resmi') assert.ok(s.sinav.kaynak); else assert.equal(s.sinav, undefined);
   for (const k of icerik.cikmis.kayitlar) { assert.deepEqual(A.cikmisSorunlari(k), []); assert.match(new URL(k.kaynak).hostname, /\.(gov|edu)\.tr$/); }
   assert.ok(icerik.cikmis.kayitlar.some(k => k.erisim === 'giris'));
+  for (const k of icerik.cikmis.kayitlar) if (/unvan|müşavir/i.test(k.ad)) assert.equal(k.sinav, 'baska', k.id + ': görevde yükselme sınavı gibi görünür');
   assert.equal(A.cikmisSorunlari({}).length, 5);
 });
 

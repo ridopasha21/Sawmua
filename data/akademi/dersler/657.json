@@ -3,8 +3,289 @@
  "ad": "657 sayılı Devlet Memurları Kanunu",
  "kisa": "657",
  "belge": "1.5.657",
- "aciklama": "Memurun ödevleri, yasakları, disiplin düzeni, izinleri ve memurluktan ayrılması.",
+ "aciklama": "Memurluğa giriş ve ilerleme, memurun ödevleri, yasakları, disiplin düzeni, izinleri ve memurluktan ayrılması.",
  "konular": [
+  {
+   "id": "ilerleme",
+   "ad": "Memurluğa giriş, ilerleme ve çalışma saatleri",
+   "dk": 25,
+   "maddeler": [
+    "48",
+    "53",
+    "54",
+    "56",
+    "64",
+    "68",
+    "76",
+    "86",
+    "91",
+    "92",
+    "98",
+    "99",
+    "100",
+    "101"
+   ],
+   "amac": "Memurluğun başından sonuna kadar olan yolu görmek: alınma şartları, adaylık, kademe ve derece ilerlemesi, yer değiştirme, vekâlet, sona erme. Ayrıca çalışma saatlerini kimin belirlediğini bilmek.",
+   "temel": [
+    "Memurluk bir merdivene benzer. Önce kapıdan girersin (alınma şartları), sonra denenirsin (adaylık), sonra basamak basamak çıkarsın (kademe ve derece).",
+    "Kademe küçük basamaktır: görevin değişmez, aylığın ilerler. Derece büyük basamaktır: üstte boş bir kadro ve bekleme süresi ister.",
+    "Kadron kaldırılsa bile memurluğun bitmez. Memurluğu yalnız Kanun’da sayılan hâller bitirir: çıkarılma, şart kaybı, çekilme, emeklilik ve ölüm."
+   ],
+   "sinav": [
+    "Adaylık bir yıldan az, iki yıldan çok olamaz; bu sürede başka kuruma nakil yapılamaz (m.54).",
+    "Adaylıkta birden fazla uyarma veya kınama ya da tek bir aylıktan kesme veya kademe durdurma ilişik kestirir; üç yıl yeniden alınmaz (m.56).",
+    "Kademe ilerlemesi için bulunulan kademede en az bir yıl gerekir; son sekiz yılı cezasız geçirene bir kademe daha uygulanır (m.64).",
+    "Derece yükselmesi için derecede en az 3 yıl, 3’üncü kademede 1 yıl ve üstte boş kadro gerekir (m.68/A).",
+    "Memur kendi isteğiyle en çok üç derece alt kadroya atanabilir (m.76). Kadrosu kaldırılan en geç altı ayda yeni kadroya atanır (m.91).",
+    "Haftalık çalışma 40 saattir (m.99). Günlük saatleri merkezde Cumhurbaşkanı, illerde vali belirler (m.100)."
+   ],
+   "analiz": [
+    {
+     "m": "48",
+     "p": "Mahkûmiyet şartında iki ayrı ölçü vardır. Kasten işlenen herhangi bir suçta bir yıl veya daha fazla hapis aranır. Zimmet, rüşvet, sahtecilik, kaçakçılık gibi adıyla sayılan suçlarda ise ceza süresine ve affa bakılmaz."
+    },
+    {
+     "m": "53",
+     "p": "Yüzde 3 oranı hesaplanırken kurumun yurt dışı teşkilatı hariç toplam dolu kadrosu esas alınır. Boş kadrolar hesaba girmez."
+    },
+    {
+     "m": "68",
+     "p": "(B) bendi, bekleme süresi aranmadan 1-4’üncü derecelere atama yolunu açar. Buna karşılık yükseköğrenim ve 12, 10 ya da 8 yıl hizmet ister. Dört yıldan az süreli yükseköğrenimde bu sürelere iki yıl eklenir."
+    },
+    {
+     "m": "86",
+     "p": "Memur eliyle vekâlette aylıksız vekâlet asıldır. Aynı kurumdan atanan vekile, vekâletin üç ayı aşan bölümü için aylık ödenir. Kurum dışından veya açıktan atananlar ile veznedarlık görevine atananlara göreve başladıkları tarihten itibaren ödenir."
+    },
+    {
+     "m": "101",
+     "p": "Gece nöbeti yasağı hamileliğin 24’üncü haftasından başlar, tabip raporu varsa daha erken başlar ve doğumdan sonra iki yıl sürer. Engelli memura isteği dışında gece nöbeti verilemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kademe ile derece",
+     "basliklar": [
+      "Ölçüt",
+      "Kademe ilerlemesi",
+      "Derece yükselmesi"
+     ],
+     "satirlar": [
+      [
+       "En az bekleme",
+       "Bulunduğu kademede 1 yıl",
+       "Derecede 3 yıl, 3’üncü kademede 1 yıl"
+      ],
+      [
+       "Boş kadro",
+       "Gerekmez, ilerlenecek kademe yeterlidir",
+       "Üst dereceden boş kadro gerekir"
+      ],
+      [
+       "Nasıl olur?",
+       "Başka işleme gerek kalmadan ilerlemiş sayılır",
+       "Nitelik şartı aranır, atama yapılır"
+      ]
+     ]
+    },
+    {
+     "ad": "m.68/B: süre beklemeden üst kadroya atama",
+     "basliklar": [
+      "Kadro",
+      "En az hizmet"
+     ],
+     "satirlar": [
+      [
+       "1’inci derece, ek göstergesi 5300 ve üstü",
+       "12 yıl"
+      ],
+      [
+       "1 ve 2’nci derece, ek göstergesi 5300’den az",
+       "10 yıl"
+      ],
+      [
+       "3 ve 4’üncü derece",
+       "8 yıl"
+      ],
+      [
+       "Dört yıldan az süreli yükseköğrenim",
+       "Bu sürelere 2 yıl eklenir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "54",
+     "f": "2",
+     "alinti": "adaylık süresi bir yıldan az iki yıldan çok olamaz",
+     "anlam": "Alt sınır da üst sınır da emredicidir."
+    },
+    {
+     "m": "56",
+     "f": "1",
+     "alinti": "birden fazla uyarma ve/veya kınama cezası almış olanlar",
+     "anlam": "Hafif cezada tek ceza ilişik kestirmez."
+    },
+    {
+     "m": "64",
+     "f": "4",
+     "alinti": "Son sekiz yıl içinde herhangi bir disiplin cezası almayan memurlara",
+     "anlam": "Uyarma bile bu ödülü engeller."
+    },
+    {
+     "m": "68",
+     "f": "A",
+     "alinti": "Derecesi içinde en az 3 yıl ve bu derecenin 3 üncü kademesinde 1 yıl bulunmuş",
+     "anlam": "İki süre birlikte aranır."
+    },
+    {
+     "m": "86",
+     "f": "2",
+     "alinti": "aylıksız vekalet asıldır",
+     "anlam": "Aylık ödenmesi istisnadır."
+    },
+    {
+     "m": "99",
+     "f": "1",
+     "alinti": "Memurların haftalık çalışma süresi genel olarak 40 saattir",
+     "anlam": "“Genel olarak” sözü, farklı süre belirlenebileceğini gösterir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "657-ilerleme-k1",
+     "deste": "sure",
+     "on": "Adaylık süresi en az ve en çok ne kadardır?",
+     "arka": "En az bir, en çok iki yıl",
+     "m": "54"
+    },
+    {
+     "id": "657-ilerleme-k2",
+     "deste": "sure",
+     "on": "Disiplin nedeniyle adaylıkta ilişiği kesilen kaç yıl memurluğa alınmaz?",
+     "arka": "Üç yıl",
+     "m": "56"
+    },
+    {
+     "id": "657-ilerleme-k3",
+     "deste": "sure",
+     "on": "Kurum, dolu kadrosunun yüzde kaçı kadar engelli çalıştırır?",
+     "arka": "Yüzde 3 (yurt dışı teşkilat hariç)",
+     "m": "53"
+    },
+    {
+     "id": "657-ilerleme-k4",
+     "deste": "sure",
+     "on": "Kaç yıl disiplin cezası almayana bir kademe ilerlemesi daha uygulanır?",
+     "arka": "Son sekiz yıl",
+     "m": "64"
+    },
+    {
+     "id": "657-ilerleme-k5",
+     "deste": "sure",
+     "on": "Derece yükselmesinde bekleme süreleri?",
+     "arka": "Derecede 3 yıl, 3’üncü kademede 1 yıl",
+     "m": "68"
+    },
+    {
+     "id": "657-ilerleme-k6",
+     "deste": "sure",
+     "on": "Memur isteğiyle en çok kaç derece aşağı atanabilir?",
+     "arka": "Üç derece",
+     "m": "76"
+    },
+    {
+     "id": "657-ilerleme-k7",
+     "deste": "sure",
+     "on": "Kadrosu kaldırılan memur en geç ne zaman yeni kadroya atanır?",
+     "arka": "Altı ay içinde",
+     "m": "91"
+    },
+    {
+     "id": "657-ilerleme-k8",
+     "deste": "sure",
+     "on": "Kurum içinden vekile aylık ne zaman ödenir?",
+     "arka": "Vekâletin 3 ayı aşan süresi için",
+     "m": "86"
+    },
+    {
+     "id": "657-ilerleme-k9",
+     "deste": "sure",
+     "on": "Memurun haftalık çalışma süresi genel olarak kaç saattir?",
+     "arka": "40 saat",
+     "m": "99"
+    },
+    {
+     "id": "657-ilerleme-k10",
+     "deste": "sure",
+     "on": "Doğumdan sonra gece nöbeti yasağı ne kadar sürer?",
+     "arka": "İki yıl",
+     "m": "101"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Memurluk merdiveni: kapıdan son güne",
+    "adimlar": [
+     {
+      "ad": "Alınma şartları",
+      "sure": "giriş",
+      "ayrinti": "Vatandaşlık, yaş, öğrenim, kamu haklarından yasaklı olmama, engel mahkûmiyetin bulunmaması (m.48)."
+     },
+     {
+      "ad": "Adaylık",
+      "sure": "1 - 2 yıl",
+      "ayrinti": "Eğitim ve staj devreleri geçilir. Bu sürede başka kuruma nakil yapılamaz (m.54)."
+     },
+     {
+      "ad": "Kademe ilerlemesi",
+      "sure": "en az 1 yıl",
+      "ayrinti": "Derece içinde, görev değişmeden aylık ilerler. Şartlar oluşunca kendiliğinden olur (m.64)."
+     },
+     {
+      "ad": "Derece yükselmesi",
+      "sure": "en az 3 yıl",
+      "ayrinti": "Boş üst kadro ve nitelik gerekir; 3’üncü kademede bir yıl geçirilir (m.68)."
+     },
+     {
+      "ad": "Yer değiştirme veya vekâlet",
+      "sure": "yol üstünde",
+      "ayrinti": "İstekle en çok üç derece aşağı atanılabilir (m.76). Aylıksız vekâlet asıldır (m.86)."
+     },
+     {
+      "ad": "Kadro kaldırılırsa",
+      "sure": "en geç 6 ay",
+      "ayrinti": "Memurluk bitmez; niteliğe uygun yeni kadroya atanır (m.91)."
+     },
+     {
+      "ad": "Sona erme",
+      "sure": "son",
+      "ayrinti": "Çıkarılma, şart kaybı, çekilme, emeklilik veya ölüm (m.98)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "hikâye",
+     "metin": "Aday bir merdivenin önünde durur. Bir ile iki yıl kapıda bekler. İçeri girince her yıl küçük bir basamak çıkar. Üç yılın sonunda büyük basamağa bakar: üstte boş yer varsa geçer."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "m.68/B için 12-10-8: derece küçüldükçe istenen hizmet artar. Kısa okula 2 yıl eklenir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "24 ve 2: gece nöbeti yasağı 24’üncü haftada başlar, doğumdan sonra 2 yıl sürer."
+    }
+   ],
+   "tuzak": [
+    "Adaylıkta tek bir uyarma cezası ilişik kestirmez; tek bir aylıktan kesme cezası kestirir.",
+    "Bir yıllık hapis sınırı her suç için geçerli değildir. Rüşvet, zimmet veya kaçakçılık gibi sayılan suçlarda süreye bakılmaz.",
+    "Yüzde 3 hesabında boş kadrolar ve yurt dışı kadrolar dışarıda bırakılır.",
+    "Kadronun kaldırılması ve görevden uzaklaştırma memurluğu sona erdirmez.",
+    "Çalışma saatlerini merkezde bakan değil Cumhurbaşkanı belirler."
+   ]
+  },
   {
    "id": "odev",
    "ad": "Ödevler, sorumluluklar ve yasaklar",

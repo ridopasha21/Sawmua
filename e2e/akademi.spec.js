@@ -74,7 +74,7 @@ test('Akademi: kart çevrilir, tekrar günü yazılır; plan ve eksik tamamlama 
 });
 
 test('Akademi: çıkmış sorular yalnız resmî adrese gider, giriş isteyen kaynak açıkça yazar', async ({ page }) => {
-  await ac(page, 'cikmis'); await expect(page.locator('.ak-arsiv')).not.toHaveCount(0); await expect(page.locator('#ekran')).toContainText('Giriş gerektirir'); await expect(page.locator('.ak-etiket-ai')).toHaveCount(0);
+  await ac(page, 'cikmis'); await expect(page.locator('.ak-arsiv')).not.toHaveCount(0); await expect(page.locator('#ekran')).toContainText('Giriş gerektirir'); await expect(page.locator('#ekran')).toContainText('Bunlar görevde yükselme sınavı değildir'); await expect(page.locator('.ak-etiket-ai')).toHaveCount(0);
   for (const h of await page.locator('.ak-arsiv a').evaluateAll(l => l.map(a => a.hostname))) expect(h).toMatch(/\.(gov|edu)\.tr$/);
 });
 

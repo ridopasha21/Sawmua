@@ -1,6 +1,6 @@
 {
  "aciklama": "Gerçek sınavların soruları ve cevap anahtarları için resmî adresler. Buraya yalnız resmî olarak yayımlanmış ve kaynağı doğrulanmış soru konur.",
- "telif": "Şu an içeride çözümlü çıkmış soru yok, çünkü resmî sayfalarda giriş istemeden açılan bir kitapçığa henüz ulaşılamadı. Siteler giriş istiyorsa bu koruma aşılmaz ve sorular kopyalanmaz; kendi aday hesabınla resmî adresten açabilirsin. Akademi’nin kendi soruları burada gösterilmez.",
+ "telif": "Şu an içeride çözümlü çıkmış soru yok, çünkü resmî sayfalarda giriş istemeden açılan bir görevde yükselme kitapçığına ulaşılamadı. Giriş isteyen sitelerin koruması aşılmaz ve sorular kopyalanmaz; kendi aday hesabınla resmî adresten açabilirsin. Akademi’nin kendi soruları burada gösterilmez.",
  "kayitlar": [
   {
    "id": "2025-sorular",
@@ -44,7 +44,7 @@
    "kaynak": "https://personel.ticaret.gov.tr/duyurular/gorevde-yukselme-yazili-sinavina-iliskin-itirazlar-hakkinda",
    "erisim": "belirsiz",
    "kontrol": "2026-12-24",
-   "not": "Sınav 08.11.2020’de yapıldı. Duyuru, soru ve cevaplar için sinavbasvuru.anadolu.edu.tr adresini gösteriyor; soruların bugün hâlâ açılıp açılmadığı doğrulanmadı."
+   "not": "Sınav 08.11.2020’de yapıldı. Duyuru, soru ve cevaplar için sinavbasvuru.anadolu.edu.tr adresini gösteriyor. 24.12.2026’daki denemede bu adres açılmadı."
   },
   {
    "id": "2020-ilan",
@@ -66,7 +66,55 @@
    "kaynak": "https://personel.gtb.gov.tr/duyurular/gorevde-yukselme-sinav-sorulari-ve-cevap-anahtarlari",
    "erisim": "belirsiz",
    "kontrol": "2026-12-24",
-   "not": "Ticaret Bakanlığının duyuru listesinde bu adla duruyor ve eski personel sitesine gidiyor. Sayfanın içeriği henüz okunmadı; sorular doğrulanınca buraya çözümleriyle eklenecek."
+   "not": "Ticaret Bakanlığının duyuru listesinde bu adla duruyor, ama bağlantı eski personel sitesine gidiyor. 24.12.2026’daki denemede bu adres artık açılmıyordu."
+  },
+  {
+   "id": "2018-unvan-istatistikci",
+   "yil": 2018,
+   "sinav": "baska",
+   "kurum": "Ticaret Bakanlığı",
+   "kadro": "İstatistikçi (merkez)",
+   "ad": "Unvan değişikliği sınavı soruları: İstatistikçi (merkez)",
+   "kaynak": "https://ticaret.gov.tr/data/652fbc3213b87635e4251247/%C4%B0STAT%C4%B0ST%C4%B0K%C3%87%C4%B0%201%20(MERKEZ)%20UNVAN%20DE%C4%9E%C4%B0%C5%9E%C4%B0KL%C4%B0%C4%9E%C4%B0%20SINAV%20SORULARI.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "Dört şıklı sorular. Sonunda 657 sayılı Kanun soruları da var. Belgede cevap anahtarı yok; 657 o günden sonra değişti, cevabı güncel maddeyle karşılaştır."
+  },
+  {
+   "id": "2018-unvan-gida",
+   "yil": 2018,
+   "sinav": "baska",
+   "kurum": "Ticaret Bakanlığı",
+   "kadro": "Gıda mühendisi",
+   "ad": "Unvan değişikliği sınavı soruları: Gıda mühendisi",
+   "kaynak": "https://ticaret.gov.tr/data/652fbc3213b87635e4251247/GIDA%201%20M%C3%9CHEND%C4%B0S%C4%B0%20UNVAN%20DE%C4%9E%C4%B0%C5%9E%C4%B0KL%C4%B0%C4%9E%C4%B0%20SINAV%20SORULARI.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "Dört şıklı sorular; alan soruları ağırlıklıdır. Belgede cevap anahtarı yok."
+  },
+  {
+   "id": "2018-unvan-programci",
+   "yil": 2018,
+   "sinav": "baska",
+   "kurum": "Ticaret Bakanlığı",
+   "kadro": "Programcı (taşra)",
+   "ad": "Unvan değişikliği sınavı soruları: Programcı (taşra)",
+   "kaynak": "https://ticaret.gov.tr/data/652fbc3213b87635e4251247/1PROGRAMCI%20(TA%C5%9ERA)%20UNVAN%20DE%C4%9E%C4%B0%C5%9E%C4%B0KL%C4%B0%C4%9E%C4%B0%20SINAV%20SORULARI.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "Dört şıklı sorular; alan soruları ağırlıklıdır. Belgede cevap anahtarı yok."
+  },
+  {
+   "id": "2018-musavir-yardimcisi",
+   "yil": 2018,
+   "sinav": "baska",
+   "kurum": "Millî Eğitim Bakanlığı",
+   "kadro": "Gümrük müşavir yardımcılığı",
+   "ad": "Gümrük müşavir yardımcılığı sınavı, B kitapçığı",
+   "kaynak": "https://www.ticaret.gov.tr/data/5c2217d513b8761984fbfb8d/GUMRUK%20MUSAVIR%20YARDIMCILIGI%20B.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "23.12.2018, 100 soru, 150 dakika. Gümrük Kanunu ve Yönetmeliği çalışırken kendini denemek için yararlıdır. Mevzuat o günden sonra değişti; cevabı güncel maddeyle karşılaştır."
   }
  ]
 }
