@@ -5,6 +5,7 @@
 - Soru bankası 96’dan 202’ye çıktı: 657 (62), Gümrük Kanunu (49), Gümrük Yönetmeliği (46), 5607 (45). Her sorunun dayanak cümlesi güncel madde metninde aranıp bulundu.
 - 657’ye yeni konu: memurluğa giriş, adaylık, kademe ve derece ilerlemesi, vekâlet, çalışma saatleri. Dersi, şeması ve 10 hafıza kartı var.
 - Çıkmış Sorular’a, Bakanlığın sitesinde açık duran dört kitapçığın bağlantısı eklendi (2018 unvan değişikliği ve gümrük müşavir yardımcılığı). Görevde yükselme sınavı olmadıkları için ayrı başlıkta durur.
+- Gümrük müşavirliği ve müşavir yardımcılığı kitapçıkları, sonunda resmî cevap anahtarı olan Millî Eğitim Bakanlığı belgelerine bağlandı.
 - 2018 ve 2020 görevde yükselme sorularının resmî adresleri artık açılmıyor; kayıtlarına yazıldı.
 - Şemalarda seçili adımın küçük yazısı açık temada okunmuyordu, düzeltildi.
 

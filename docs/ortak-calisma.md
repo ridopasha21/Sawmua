@@ -1077,5 +1077,5 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Sonra `node scripts/akademi-denetle.mjs`. Madde metni değişince günlük Mevzuat güncellemesi `--askiya` ile ilgili kayıtları yayından çeker. İçerik yeni metne göre elden geçirilince `--onayla` izi yeniler ve askıyı kaldırır; içeriği okumadan `--onayla` çalıştırılmaz.
 - Yeni ilan yayımlanınca `scripts/akademi-kadro.py` içindeki künye ilandan okunup yazılır ve Ek-2 tablosuyla çalıştırılır.
 - `kemt/index.html`’de yalnız menü değişti.
-- `cikmis.json` içinde görevde yükselme dışındaki sınavlar `sinav: "baska"` alır ve ekranda ayrı başlıkta görünür. Kitapçık metni kopyalanmaz, yalnız resmî bağlantı verilir. Bakanlığın sitesi olmayan dosyaya da “200” döner; bağlantı eklemeden önce gelenin gerçekten PDF olduğuna bakılır.
+- `cikmis.json` içinde görevde yükselme dışındaki sınavlar `sinav: "baska"` alır ve ekranda ayrı başlıkta görünür. Kitapçık metni kopyalanmaz, yalnız resmî bağlantı verilir (MEB kitapçıklarının üstünde çoğaltma yasağı yazılıdır). Bakanlığın sitesi olmayan dosyaya da “200” döner; bağlantı eklemeden önce gelenin gerçekten PDF olduğuna bakılır.
 - Yeni soru eklerken aynı bilgiyi ikinci kez soran kök yazılmaz; doğru şıkkın öbürlerinden belirgin uzun olmamasına ve A–E dağılımına bakılır.
