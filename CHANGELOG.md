@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye transit ve TIR dersleri
+
+- Gümrük Genel Tebliği (Transit Rejimi) (Seri No: 4) ve Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1) dersleri eklendi: 8 konu, 40 soru. Akademi’de artık 65 ders, 1387 soru var.
+- Müşavirlik sınavlarının listesindeki TIR, ATA ve transit satırları bu derslere bağlandı.
+
 ## 24.12.2026: Akademi’ye beş yeni ders daha
 
 - Beş gümrük tebliğinin dersi eklendi: Posta ve Hızlı Kargo, ATA Karnesi (Geçici İthalat Seri No: 4), Bağlayıcı Tarife Bilgisi (Tarife Seri No: 14), Tahsilat İşlemleri (Seri No: 2), Geçici İthal Edilen Kara Taşıtları.

@@ -42,12 +42,13 @@ GUMRUK = [
     ('Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği', 'sonkontrol'), ('Konteynerlerle İlgili Gümrük Sözleşmesi Yönetmeliği', 'konteyner'),
     ('Yetkilendirilmiş Gümrük Müşavirliği Tebliği', 'ygm'), ('Onaylanmış Kişi Statüsü Tebliği', 'onaylanmis'), ('Varış Öncesi Gümrük İşlemleri Tebliği', 'varisoncesi'),
     ('Nihai Kullanım Tebliği', 'nihai'), ('Hariçte İşleme ve Geçici İhracat Tebliği', 'gecicihrac'), ('Gümrük Kontrolü Altında İşleme Tebliği', 'kontrolalti'),
-    ('Öbür gümrük genel tebliğleri (transit, TIR)', None),
     ('Posta ve Hızlı Kargo Tebliği', 'hizlikargo'),
     ('Geçici İthalat Tebliği: ATA karnesi', 'atakarnesi'),
     ('Bağlayıcı Tarife Bilgisi Tebliği', 'btb'),
     ('Tahsilat İşlemleri Tebliği', 'tahsilat'),
     ('Geçici İthal Edilen Kara Taşıtları Tebliği', 'karatasitlari'),
+    ('Transit Rejimi Tebliği', 'transit'),
+    ('TIR İşlemleri Tebliği', 'tir'),
 ]
 KACAK = [
     ('5607 sayılı Kaçakçılıkla Mücadele Kanunu', '5607'), ('Elkonulan Eşya ve Alıkonulan Taşıtlar Yönetmeliği', 'elkoyma'),
@@ -57,7 +58,7 @@ DISMALI = [
     ('İthalat Rejimi Kararı ve 3577 sayılı Kanun (damping, sübvansiyon)', 'ithalat'), ('İhracat Yönetmeliği', 'ihracatyon'), ('2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun', '2976'),
     ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 'sinirtic'), ('3218 sayılı Serbest Bölgeler Kanunu', '3218'), ('Dahilde işleme rejimi', None), ('1567 sayılı Kanun ve kambiyo mevzuatı', None),
     ('3065 sayılı KDV Kanunu', '3065'), ('4760 sayılı ÖTV Kanunu', '4760'), ('6183 sayılı Kanun (kamu alacağının tahsili)', '6183'),
-    ('Uluslararası anlaşmalar (TIR, ATA, ortak transit)', None), ('AB mevzuatının gümrüğe ilişkin hükümleri (Gümrük Birliği)', None),
+    ('Uluslararası taşıma: TIR', 'tir'), ('ATA karnesiyle geçici ithalat', 'atakarnesi'), ('Ulusal ve ortak transit', 'transit'), ('AB mevzuatının gümrüğe ilişkin hükümleri (Gümrük Birliği)', None),
     ('474 sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun', '474'), ('Türk Gümrük Tarife Cetveli ve İzahnamesi', None),
 ]
 
@@ -164,6 +165,8 @@ DERS = [
     (r'gümrük genel tebliği ?\(tarife\) ?\(seri no: ?14', 'btb'),
     (r'gümrük genel tebliği ?\(tahsilat', 'tahsilat'),
     (r'geçici ithal edilen kara taşıtlarına', 'karatasitlari'),
+    (r'gümrük genel tebliği ?\(transit rejimi\)', 'transit'),
+    (r'gümrük genel tebliği ?\(t[ıi]r işlemleri\)', 'tir'),
 ]
 
 

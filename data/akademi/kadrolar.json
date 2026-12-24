@@ -238,7 +238,8 @@
        "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864) -Hariçte İşleme Rejimi Tebliği (İhracat:2007/5)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)",
+       "ders": "transit"
       },
       {
        "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
@@ -294,7 +295,8 @@
        "ders": "ygm"
       },
       {
-       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)",
+       "ders": "tir"
       }
      ]
     },
@@ -403,7 +405,8 @@
        "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864) -Hariçte İşleme Rejimi Tebliği (İhracat:2007/5)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)",
+       "ders": "transit"
       },
       {
        "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
@@ -456,7 +459,8 @@
        "ders": "ygm"
       },
       {
-       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)",
+       "ders": "tir"
       }
      ]
     },
@@ -698,7 +702,8 @@
        "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864) -Hariçte İşleme Rejimi Tebliği (İhracat:2007/5)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)",
+       "ders": "transit"
       },
       {
        "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
@@ -751,7 +756,8 @@
        "ders": "ygm"
       },
       {
-       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)",
+       "ders": "tir"
       }
      ]
     },
@@ -947,7 +953,8 @@
        "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)",
+       "ders": "transit"
       },
       {
        "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
@@ -970,7 +977,8 @@
        "ders": "varisoncesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No:1)",
+       "ders": "tir"
       },
       {
        "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
@@ -1225,7 +1233,8 @@
        "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)",
+       "ders": "transit"
       },
       {
        "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
@@ -1248,7 +1257,8 @@
        "ders": "varisoncesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No:1)",
+       "ders": "tir"
       },
       {
        "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
@@ -3533,9 +3543,6 @@
        "ders": "kontrolalti"
       },
       {
-       "ad": "Öbür gümrük genel tebliğleri (transit, TIR)"
-      },
-      {
        "ad": "Posta ve Hızlı Kargo Tebliği",
        "ders": "hizlikargo"
       },
@@ -3554,6 +3561,14 @@
       {
        "ad": "Geçici İthal Edilen Kara Taşıtları Tebliği",
        "ders": "karatasitlari"
+      },
+      {
+       "ad": "Transit Rejimi Tebliği",
+       "ders": "transit"
+      },
+      {
+       "ad": "TIR İşlemleri Tebliği",
+       "ders": "tir"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanunu",
@@ -3693,9 +3708,6 @@
        "ders": "kontrolalti"
       },
       {
-       "ad": "Öbür gümrük genel tebliğleri (transit, TIR)"
-      },
-      {
        "ad": "Posta ve Hızlı Kargo Tebliği",
        "ders": "hizlikargo"
       },
@@ -3714,6 +3726,14 @@
       {
        "ad": "Geçici İthal Edilen Kara Taşıtları Tebliği",
        "ders": "karatasitlari"
+      },
+      {
+       "ad": "Transit Rejimi Tebliği",
+       "ders": "transit"
+      },
+      {
+       "ad": "TIR İşlemleri Tebliği",
+       "ders": "tir"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanunu",
@@ -3770,7 +3790,16 @@
        "ders": "6183"
       },
       {
-       "ad": "Uluslararası anlaşmalar (TIR, ATA, ortak transit)"
+       "ad": "Uluslararası taşıma: TIR",
+       "ders": "tir"
+      },
+      {
+       "ad": "ATA karnesiyle geçici ithalat",
+       "ders": "atakarnesi"
+      },
+      {
+       "ad": "Ulusal ve ortak transit",
+       "ders": "transit"
       },
       {
        "ad": "AB mevzuatının gümrüğe ilişkin hükümleri (Gümrük Birliği)"
