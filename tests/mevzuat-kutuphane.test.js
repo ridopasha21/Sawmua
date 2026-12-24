@@ -107,3 +107,67 @@ test('“Hizmete özel” ibareli genelgenin metni sitede tutulmaz; künyesi ve 
   for (const b of o) { assert.equal(b.x, undefined, b.i); assert.match(resmiAdres(b), /ticaret\.gov\.tr/); }
   for (const b of dizin.belgeler.filter(b => b.x && b.t === 'genelge')) assert.ok(!oku(`metin/${b.i}.json`).some(x => /^\s*HİZMETE\s+ÖZEL/m.test(x.t ?? '')), b.i);
 });
+
+// --- madde araması ---
+const maddeVeri = oku('madde.json');
+K.maddeleriKoy(maddeVeri);
+const maddeAra = q => K.maddeBul(q, { ara: Object.fromEntries(K.maddeParcalari(q).map(p => [p, oku(`ara-madde/${p}.json`)])) });
+const istek = q => K.maddeIstekleri(q).map(x => `${x.belge.i} ${x.madde}`);
+
+test('madde dizini: her madde kendi belgesinin metninde var, bölüm dosyaları eksiksiz', () => {
+  for (const [i, liste] of maddeVeri.belgeler) {
+    const b = dizin.belgeler[i];
+    assert.deepEqual(oku(`metin/${b.i}.json`).filter(x => x.n).map(x => x.n), liste.map(x => x[0]), b.a);
+    assert.notEqual(K.durum(b).grup, 'yok', b.a);
+  }
+  assert.deepEqual(readdirSync(new URL('ara-madde/', kok)).sort(), maddeVeri.ara.map(p => p + '.json').sort());
+});
+
+test('madde isteği: memurun yazabileceği biçimler maddeyi bulur', () => {
+  for (const q of ['gk 235', 'gk235', 'GK m.235/1-c', 'gümrük kanunu 235/1', '4458 235', '4458 sayılı kanun 235. madde', 'gümrük kanununun 235 inci maddesi']) assert.deepEqual(istek(q), ['1.5.4458 235'], q);
+  assert.deepEqual(istek('madde 235'), ['1.5.4458 235', '7.5.13472 235']);
+  assert.deepEqual(istek('kaçakçılık kanunu 3'), ['1.5.5607 3']);
+  assert.deepEqual(istek('gk 218/a'), ['1.5.4458 218/A']);
+  assert.deepEqual(istek('gk geçici 6'), ['1.5.4458 Geçici 6']);
+  assert.deepEqual(istek('2009/15481 59'), ['20.5.200915481 59']);
+  for (const q of ['235', '2014/2', '2009/15481', '3350', 'antrepo teminat', '4458 sayılı kanun']) assert.deepEqual(istek(q), [], q);
+});
+
+test('konu araması ilgili maddeyi üstte verir', () => {
+  const ust = (q, n = 5) => maddeAra(q).slice(0, n).map(x => `${x.belge.i} ${x.madde}`);
+  for (const [q, m] of [['yolcu muafiyeti', '20.5.200915481 59'], ['hediye muafiyeti', '20.5.200915481 61'], ['numune alma', '7.5.13472 198'], ['royalti', '7.5.13472 56'], ['geri gelen eşya', '1.5.4458 168'],
+    ['beyannamenin düzeltilmesi', '7.5.13472 193'], ['itiraz', '1.5.4458 242'], ['btb', '7.5.13472 28'], ['yys', '1.5.4458 5']]) assert.ok(ust(q).includes(m), `${q}: ${ust(q)}`);
+  assert.deepEqual(maddeAra('gümrük kanunu'), [], 'belge adı yazıldıysa madde listesi çıkmaz');
+});
+
+test('belge araması: “A.TR” harf olarak değil ad olarak aranır; metin eşleşmesi çok anılana göre dizilmez', () => {
+  const ara = Object.fromEntries(dizin.ara.map(p => [p, oku(`ara/${p}.json`)]));
+  assert.ok(K.bul('A.TR', { ara }).every(x => /A\.\s?TR/i.test(x.belge.a) || /a tr/.test(sade(x.belge.a))));
+  const ilk = K.bul('yolcu muafiyeti', { ara, maddeler: maddeAra('yolcu muafiyeti') }).slice(0, 3).map(x => x.belge.i);
+  assert.ok(ilk.includes('20.5.200915481'), String(ilk));
+});
+
+test('değişiklik belgesi kendinden yeni belgeye bağlanmaz; eski yılın tarife cetveli yürürlükte görünmez', () => {
+  for (const [a, t, , h] of iliski) if (t === 'g' && dizin.belgeler[a].g && dizin.belgeler[h].g) assert.ok(dizin.belgeler[a].g >= dizin.belgeler[h].g, `${dizin.belgeler[a].a} → ${dizin.belgeler[h].a}`);
+  const cetvel = dizin.belgeler.filter(b => b.a === 'İstatistik Pozisyonlarına Bölünmüş Türk Gümrük Tarife Cetveli').sort((x, y) => y.g.localeCompare(x.g));
+  assert.ok(cetvel.length > 1);
+  assert.deepEqual(cetvel.filter(b => K.durum(b).grup === 'var').map(b => b.i), [cetvel[0].i]);
+});
+
+test('muayenede başvurulan temel kanunlar metniyle var; son maddeye dipnot karışmaz', () => {
+  for (const i of ['1.5.5237', '1.5.5271', '1.5.6102', '1.5.2863', '1.5.2918', '1.5.5549', '1.3.4250', '1.5.3093', '20.5.8914391']) assert.ok(K.belge(i)?.x, i);
+  const gk = oku('metin/1.5.4458.json');
+  assert.equal(gk.filter(x => x.n === 'Geçici 1').length, 1);
+  assert.ok(gk.find(x => x.n === '248').t.length < 200);
+  assert.equal(gk.at(-1).b, 'Dipnotlar');
+});
+
+test('alıntı, aranan sözcüklerin bir arada geçtiği yerden alınır', () => {
+  const t = 'Yolcu tanımı. ' + 'x '.repeat(300) + 'Yolcu beraberindeki eşya için muafiyet uygulanır.';
+  assert.match(enIyiMadde([{ n: '1', b: 'Yolcu', t }], ['yolcu', 'muafiye']).parca, /muafiyet uygulanır/);
+});
+
+test('arama kökü: “varlığı” yazınca “varlıklar” da bulunur', () => {
+  assert.deepEqual(K.kokler('kültür varlığı'), ['kultur', 'varli']);
+  assert.ok(maddeAra('kültür varlığı').some(x => x.belge.i === '1.5.2863' && x.madde === '32'));
+});

@@ -104,11 +104,27 @@ def _baslik_mi(t):
     return not DEGISIKLIK_NOTU.match(t) and len(t) <= 160 and not re.search(r'[.;,:|]$', t) and not re.match(r'^\(?\d+[).]|^[a-zçğıöşü]\)|^[–-]', t)
 
 
+# Birleştirilmiş kanun metninin sonundaki ekler: işlenemeyen hükümler, değiştiren mevzuatın yürürlük listesi, dipnotlar
+KUYRUK = re.compile(r'^(?=.{0,200}(?:KANUN|KARAR|YÖNETMELİ|TEBLİĞ|TÜZÜ|HÜKM))\W*[^a-zçğıöşü]*(?:İŞLENEMEYEN|EK VE DEĞİŞİKLİK GETİREN|EK VE DEĞİŞİKLİK YAPAN)')
+DIPNOT = re.compile(r'^\[1\]\s')
+
+
+def _hepsi_dipnot(paragraf):
+    n = sum(bool(re.match(r'^\[\d+\]', x)) for x in paragraf)
+    return n >= 1 and not any(MADDE.match(x) for x in paragraf)
+
+
 def maddeler(paragraf):
     """[{n: madde no ('' = maddeye girmeyen metin), b: başlık, t: metin}]; sıra kaynaktaki gibidir."""
-    out, cur = [], {'n': '', 'b': '', 'p': []}
-    for t in paragraf:
-        m = MADDE.match(t)
+    out, cur, kuyruk, numarali = [], {'n': '', 'b': '', 'p': []}, False, 0
+    for sira, t in enumerate(paragraf):
+        ad = numarali > 1 and (KUYRUK.search(t[:260]) and 'İşlenemeyen hükümler ve değişiklik listesi' or DIPNOT.match(t) and _hepsi_dipnot(paragraf[sira:]) and 'Dipnotlar')
+        if ad and not (kuyruk and cur['b'] == ad):   # son maddeden sonra gelen ekler son maddenin metni sayılmaz
+            out.append(cur)
+            cur, kuyruk = {'n': '', 'b': ad, 'p': [t]}, True
+            continue
+        m = None if kuyruk else MADDE.match(t)
+        numarali += bool(m)
         if m and (m['govde'] or m['not'] or len(t) < 40):
             baslik = ''
             # Önceki maddenin kendi satırı (ör. “Madde 42 – (Mülga: …)”) sonrakinin başlığı değildir.

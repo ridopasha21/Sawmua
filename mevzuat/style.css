@@ -22,8 +22,9 @@
 .mvz-durumu{display:inline-block;font-size:.72rem;font-weight:700;color:var(--muted);border:1px solid currentColor;border-radius:99px;padding:1px 8px;white-space:nowrap}
 .d-var{color:var(--ok)}.d-yok{color:var(--error)}.d-ileri{color:var(--warning)}.mvz-yururluk{font-size:.86rem;color:var(--muted);max-width:75ch}
 .mvz-kutu{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:.9rem;min-height:36px}.mvz-kutu input{width:20px;height:20px;min-height:0;margin:0;flex:none}
-#devam{margin:10px 0 18px}
-#devam button,.mvz-grup>button{width:100%;min-height:42px}
+.mvz-devam{margin:10px 0 18px}.mvz-devam:empty{margin:0}
+.mvz-durum small{font-weight:500;color:var(--muted)}h2.mvz-durum{font-size:1rem}
+.mvz-devam button,.mvz-grup>button{width:100%;min-height:42px}
 .mevzuat-sayfa mark{background:var(--warning-bg);color:inherit;border-bottom:2px solid var(--warning);padding:0}
 .mvz-kat>summary{cursor:pointer;font-weight:700}
 .mvz-kapsam{display:grid;gap:6px;padding-left:1.1rem;font-size:.88rem;line-height:1.5}

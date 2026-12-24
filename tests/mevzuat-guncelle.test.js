@@ -97,3 +97,10 @@ d = lambda son: G.denetle({'belgeler': b + [{'i': 'g', 'x': 1}]}, {'belgeler': b
 print(json.dumps([o('HİZMETE ÖZEL\\nT.C.'), o('T.C.\\nHizmete Özel Dumlupınar Bulvarı'), o('değerlendirilemeyecek hizmete özel yazılar'), d({'o': 1}), len(d({}))]))`);
   assert.deepEqual(r, [true, true, false, [], 1]);
 });
+
+test('madde ayırma: işlenemeyen hükümler ve dipnotlar son maddenin metni olmaz', () => {
+  const m = py(`print(json.dumps(K.metni.maddeler(['Yürürlük', 'Madde 1 – Yürürlüğe girer.[1]', 'Madde 2 – Bakan yürütür.', '1/1/1999 TARİHLİ VE 1 SAYILI KANUNA İŞLENEMEYEN HÜKÜMLER', 'Geçici Madde 1 – Eski hüküm.', '[1] Dipnot bir.', '[2] Dipnot iki.'])))`);
+  assert.deepEqual(m.map(x => [x.n, x.b]), [['1', 'Yürürlük'], ['2', ''], ['', 'İşlenemeyen hükümler ve değişiklik listesi'], ['', 'Dipnotlar']]);
+  assert.equal(m[1].t, 'Bakan yürütür.');
+  assert.match(m[2].t, /Geçici Madde 1/);
+});
