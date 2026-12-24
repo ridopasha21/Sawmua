@@ -2,7 +2,8 @@
 
 ## 24.12.2026: Akademi’de ortak konular genişledi, ad “Gümrük Asistanı”
 
-- Dört yeni ders: Resmî Yazışma Yönetmeliği, CİMER Yönetmeliği, 1 sayılı Cumhurbaşkanlığı Kararnamesi’nin Ticaret Bakanlığı bölümü ve Taşra Teşkilatı Yönetmeliği. 5176 dersine Etik Davranış İlkeleri Yönetmeliği konusu eklendi. 8 konu, 50 soru, 50 hafıza kartı.
+- Dört yeni ders: Resmî Yazışma Yönetmeliği, CİMER Yönetmeliği, 1 sayılı Cumhurbaşkanlığı Kararnamesi’nin Ticaret Bakanlığı bölümü ve Taşra Teşkilatı Yönetmeliği. 5176 dersine Etik Davranış İlkeleri Yönetmeliği konusu eklendi. 8 konu, 50 soru, 51 hafıza kartı.
+- Göreve özel konulardan üç ders: 6183 (amme alacaklarının tahsili), 5607’ye göre İkramiye Yönetmeliği ve 3218 (serbest bölgeler). 4 konu, 26 soru, 26 hafıza kartı. Akademi’de toplam 23 ders ve 466 soru var.
 - Bir dersin konusu artık dersin kanunundan başka bir belgeye dayanabilir (`konular[].belge`).
 - Ortak konulardan hazır olmayanlar: Atatürk İlkeleri ve İnkılap Tarihi ile İmza Yetkileri Genelgesi; 3628 ve 4982’nin yönetmelikleri de henüz işlenmedi.
 - Ana sayfadaki başlık “Gümrük Asistanı” oldu; KEMT varakası da “Muayene” kartının içine alındı.
