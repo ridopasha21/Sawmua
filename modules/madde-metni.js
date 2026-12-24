@@ -6,7 +6,7 @@ const KAYNAK = {
   anayasa: 'ANAYASA', kanun: 'GK', k5607: '5607', karar: 'KARAR', yonetmelik: 'GY', k32: 'K32', teblig: 'TEBLIG1', genelge: 'GENELGE',
 };
 let yukleniyor;
-export const metinleriYukle = () => (yukleniyor ??= import('../data/mevzuat-metin.js'));
+export const metinleriYukle = () => (yukleniyor ??= import('../data/mevzuat-metin.js?v=atif-241226'));
 
 // Metin kaynağının kendi kimlikleri (data/mevzuat-metin.js): serbest metindeki atıflar bunlarla bağlanır (ör. 'OTV:m.12/2-b').
 const DOGRUDAN = new Set(['ANAYASA', 'GK', '5607', 'KARAR', 'GY', 'K32', 'TEBLIG1', 'GENELGE', 'OTV', 'KDV', 'TRT', 'KDVK', 'KKDF']);
@@ -36,9 +36,21 @@ export function fikralar(metin) {
 /** Atfın metni: { metin, fikralar, fikra, kaynak:{ad,url}, indirme } ya da metin yoksa null. */
 export async function maddeMetni(ref) {
   const a = metinAnahtari(ref); if (!a) return null;
-  const { METIN, KAYNAKLAR, INDIRME } = await metinleriYukle();
+  const { METIN, KAYNAKLAR, INDIRME, EK_INDIRME } = await metinleriYukle();
   const metin = METIN[a.anahtar]; if (!metin) return null;
-  return { metin, fikralar: fikralar(metin), fikra: a.fikra, kaynak: KAYNAKLAR[a.anahtar.split(':')[0]], indirme: INDIRME };
+  const parca = fikralar(metin), f = a.fikra ? parca.find(p => p.no === a.fikra)?.metin : metin;   // “m.3/d”: fıkrasız maddenin bendi
+  const harf = /(?:\/\d+-|\/)([a-zçğıöşü])$/.exec(ref)?.[1];
+  return { metin, fikralar: parca, fikra: a.fikra, bent: f && harf ? bentMetni(f, harf) : null, kaynak: KAYNAKLAR[a.anahtar.split(':')[0]], indirme: EK_INDIRME?.[a.anahtar] ?? INDIRME };
+}
+
+// Bent harfleri sırayla aranır; metnin içinde geçen “(a) bendi” gibi sözler bent başı sayılmaz.
+const BENTLER = 'abcçdefgğhıijklmnoöprsştuüvyz';
+/** Fıkranın içinden tek bendi, fıkranın giriş sözüyle birlikte ayırır: { giris, metin }. Bulunamazsa null. */
+export function bentMetni(fikra, harf) {
+  const bas = [...fikra.matchAll(/(?:^|[\s])([a-zçğıöşü])\)\s/g)].filter(m => fikra[m.index + 1] !== '(').map(m => ({ h: m[1], i: m.index + m[0].indexOf(m[1]) }));
+  const k = bas.findIndex(b => b.h === harf); if (k < 0) return null;
+  const son = bas.slice(k + 1).find(b => BENTLER.indexOf(b.h) > BENTLER.indexOf(harf));
+  return { giris: fikra.slice(0, bas[0].i).trim(), metin: fikra.slice(bas[k].i, son ? son.i : fikra.length).trim() };
 }
 
 // Serbest metindeki atıflar: “GK m.235/3”, “ÖTV Kanunu m.12/2-b”, “2011/2304 sayılı BKK m.4”, “4760 sayılı Kanun m.11–12” …
@@ -89,8 +101,13 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 /** Resmî metin bloğu (HTML). Atıf yapılan fıkra vurgulanır. */
 export function metinHtml(r) {
-  const govde = r.fikralar.map(p => `<p${r.fikra && p.no === r.fikra ? ' class="atif-fikra"' : ''}>${esc(p.metin)}</p>`).join('');
-  return `<div class="resmi-metin-govde">${govde}</div><p class="resmi-metin-kaynak">Kaynak: <a href="${esc(r.kaynak.url)}" target="_blank" rel="noopener">${esc(r.kaynak.ad)}</a> · metin ${r.indirme.split('-').reverse().join('.')} tarihli resmî metinden${r.kaynak.ad.includes('Genelge') ? ' (taranmış PDF’ten okunmuştur; asıl için belgeye bakın)' : ''}</p>`;
+  const atif = r.fikra && r.fikralar.find(p => p.no === r.fikra);
+  const govde = r.fikralar.map(p => `<p${p === atif ? ' class="atif-fikra"' : ''}>${esc(p.metin)}</p>`).join('');
+  // Atıf bir fıkraya ya da bende yapılmışsa önce yalnız o gösterilir; uzun maddede aranmaz. Maddenin tamamı katlı durur.
+  const metin = r.bent || (atif && r.fikralar.length > 1)
+    ? `<div class="resmi-metin-govde">${r.bent?.giris ? `<p>${esc(r.bent.giris)}</p>` : ''}<p class="atif-fikra">${esc(r.bent?.metin ?? atif.metin)}</p></div><details class="madde-tamami"><summary>Maddenin tamamı</summary><div class="resmi-metin-govde">${govde}</div></details>`
+    : `<div class="resmi-metin-govde">${govde}</div>`;
+  return `${metin}<p class="resmi-metin-kaynak">Kaynak: <a href="${esc(r.kaynak.url)}" target="_blank" rel="noopener">${esc(r.kaynak.ad)}</a> · metin ${r.indirme.split('-').reverse().join('.')} tarihli resmî metinden${r.kaynak.ad.includes('Genelge') ? ' (taranmış PDF’ten okunmuştur; asıl için belgeye bakın)' : ''}</p>`;
 }
 
 /**
@@ -103,7 +120,7 @@ export function atifAcici({ bilgi = () => null, git = null } = {}) {
     if (kapat) { const p = kapat.closest('.atif-panel'); document.querySelectorAll(`[data-ref="${CSS.escape(p.dataset.ref)}"][aria-expanded="true"]`).forEach(x => x.setAttribute('aria-expanded', 'false')); p.remove(); return; }
     const gitB = e.target.closest('[data-atif-git]');
     if (gitB) { e.preventDefault(); git?.(gitB.dataset.atifGit); return; }
-    const b = e.target.closest('[data-ref]'); if (!b) return;
+    const b = e.target.closest('[data-ref]'); if (!b || b.classList.contains('atif-panel')) return;   // açık notun içindeki bağlantı ve açılır bölüm kendi işini yapsın
     e.preventDefault(); e.stopPropagation();
     const ref = b.dataset.ref;
     // Panelin yeri: açılır başlıktaysa kutunun içinde başlığın altı; liste satırındaysa satırın sonu; değilse paragrafın altı.
@@ -124,11 +141,11 @@ export function atifAcici({ bilgi = () => null, git = null } = {}) {
     if (ozet) ozet.insertAdjacentElement('afterend', panel); else if (satir) satir.append(panel); else blok.insertAdjacentElement('afterend', panel); b.setAttribute('aria-expanded', 'true');
     let r = null; try { r = await maddeMetni(ref); } catch { r = null; }
     if (!bilgi(ref) && r) { i.baslik = r.kaynak.ad + ' ' + ref.split(':')[1]; i.url = r.kaynak.url; panel.querySelector('.atif-baslik strong').textContent = i.baslik; }
-    const resmi = r ? `<h4>Maddenin resmî metni</h4>${metinHtml(r)}`
+    const resmi = r ? `<h4>${r.bent ? 'Bendin' : r.fikra && r.fikralar.length > 1 && r.fikralar.some(p => p.no === r.fikra) ? 'Fıkranın' : 'Maddenin'} resmî metni</h4>${metinHtml(r)}`
       : i.ek ? i.ek
         : `<p class="muted">Bu kaynağın madde metni sitede yok${i.url ? `; <a href="${esc(i.url)}" target="_blank" rel="noopener">kaynağı açın</a>` : ''}.</p>`;
     panel.querySelector('.atif-metin').innerHTML = resmi
-      + (i.ozet ? `<h4>Özet</h4><p>${esc(i.ozet)}</p>` : '')
+      + (i.ozet ? `<h4>${esc(i.ozetBaslik ?? 'Özet')}</h4><p>${esc(i.ozet)}</p>` : '')
       + (i.muayene ? `<div class="muayene"><strong>Muayenede nasıl uygulanır?</strong><p>${esc(i.muayene)}</p></div>` : '')
       + `<p class="atif-alt">${[i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">Resmî kaynağı aç</a>` : '', git ? `<button type="button" class="link-button" data-atif-git="${esc(ref)}">Mevzuat sekmesinde göster</button>` : ''].filter(Boolean).join(' · ')}</p>`;
   }, true);
