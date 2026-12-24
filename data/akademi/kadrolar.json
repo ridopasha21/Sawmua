@@ -1640,7 +1640,8 @@
        "ad": "CE İşareti Yönetmeliği"
       },
       {
-       "ad": "Genel Ürün Güvenliği Yönetmeliği"
+       "ad": "Genel Ürün Güvenliği Yönetmeliği",
+       "ders": "urunguvenligi"
       },
       {
        "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik",
@@ -1650,10 +1651,12 @@
        "ad": "Ticarette Teknik Engeller Anlaşması"
       },
       {
-       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği"
+       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği",
+       "ders": "onaykurulus"
       },
       {
-       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği"
+       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği",
+       "ders": "uzaktanpgd"
       },
       {
        "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki"
@@ -1845,7 +1848,8 @@
        "ad": "CE İşareti Yönetmeliği"
       },
       {
-       "ad": "Genel Ürün Güvenliği Yönetmeliği"
+       "ad": "Genel Ürün Güvenliği Yönetmeliği",
+       "ders": "urunguvenligi"
       },
       {
        "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik",
@@ -1855,10 +1859,12 @@
        "ad": "Ticarette Teknik Engeller Anlaşması"
       },
       {
-       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği"
+       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği",
+       "ders": "onaykurulus"
       },
       {
-       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği"
+       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği",
+       "ders": "uzaktanpgd"
       },
       {
        "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki"
@@ -2414,7 +2420,8 @@
        "ders": "hastalik"
       },
       {
-       "ad": "Elektronik Tebligat Yönetmeliği"
+       "ad": "Elektronik Tebligat Yönetmeliği",
+       "ders": "etebligat"
       },
       {
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü Yönetmeliği"
@@ -2505,7 +2512,8 @@
        "ders": "33899"
       },
       {
-       "ad": "Elektronik Tebligat Yönetmeliği"
+       "ad": "Elektronik Tebligat Yönetmeliği",
+       "ders": "etebligat"
       },
       {
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü Yönetmeliği"

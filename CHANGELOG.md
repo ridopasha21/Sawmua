@@ -1,9 +1,9 @@
 # Değişiklik geçmişi
 
-## 24.12.2026: Akademi’ye ihale, piyasa denetimi ve ticaret dersleri
+## 24.12.2026: Akademi’ye ihale, ürün güvenliği ve ticaret dersleri
 
-- Yedi yeni ders: Mal Alımı ve Hizmet Alımı İhaleleri Uygulama Yönetmelikleri, Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği, Vergi, Resim ve Harç İstisnası Tebliği (2017/4), 5174 (odalar ve borsalar), 4572 (tarım satış kooperatifleri), 3996 (yap-işlet-devret).
-- 11 konu, 60 soru. Akademi’de artık 123 ders, 2024 soru var.
+- On bir yeni ders: Mal Alımı ve Hizmet Alımı İhaleleri Uygulama Yönetmelikleri, Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği, Genel Ürün Güvenliği, uzaktan satışta ürün denetimi, onaylanmış kuruluşlar, Elektronik Tebligat, Vergi, Resim ve Harç İstisnası Tebliği (2017/4), 5174 (odalar ve borsalar), 4572 (tarım satış kooperatifleri), 3996 (yap-işlet-devret).
+- 15 konu, 84 soru. Akademi’de artık 127 ders, 2048 soru var.
 - 2017/4 sayılı Tebliğ’in Danıştay’ca iptal edilen cümleleri derse alınmadı.
 
 ## 24.12.2026: Her sayfanın altında hata bildirme bölümü

@@ -80,6 +80,9 @@ BELGELER = {
     '9.5.19624': ('Tasfiye Genel Tebliği (Elektronik İhale Seri No: 1)', 8),
     '7.5.12917': ('Mal Alımı İhaleleri Uygulama Yönetmeliği', 60),
     '7.5.12918': ('Hizmet Alımı İhaleleri Uygulama Yönetmeliği', 60),
+    '21.5.4022': ('Uygunluk Değerlendirme Kuruluşları ve Onaylanmış Kuruluşlar Yönetmeliği', 10),
+    '7.5.42348': ('Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği', 8),
+    '7.5.29033': ('Elektronik Tebligat Yönetmeliği', 10),
     '21.5.4269': ('Ürünlerin Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }

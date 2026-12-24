@@ -1,0 +1,285 @@
+{
+ "id": "uzaktanpgd",
+ "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği",
+ "kisa": "Uzaktan Satışta Ürün Denetimi",
+ "belge": "7.5.42348",
+ "aciklama": "İnternetten satılan üründe ilan bilgileri, platformun görevleri, numune ve erişim engeli.",
+ "konular": [
+  {
+   "id": "uzaktan",
+   "ad": "İnternetten satılan ürünün denetimi",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "amac": "İnternet, telefon ve televizyondan satılan ürünlerde satıcının, platformun ve denetleyen kuruluşun görevlerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Hangi satışlar?",
+     "m": [
+      "2",
+      "4",
+      "5"
+     ],
+     "p": [
+      "Mektup, katalog, telefon, televizyon ve internet gibi tarafların karşılaşmadığı her satış bu kapsamdadır. Hediye olarak verilen promosyon ürünü de kapsama girer.",
+      "Site Türkçe seçenek sunuyor, lira kabul ediyor ya da Türkiye’ye gönderiyorsa Türkiye’deki kullanıcıyı hedefliyor sayılır."
+     ],
+     "ornek": "Yabancı bir site yalnız İngilizce ama Türkiye’ye gönderim seçeneği var. Bu tek ölçü bile Türkiye’yi hedeflediğini gösterir."
+    },
+    {
+     "b": "Türkiye’de bir sorumlu",
+     "m": [
+      "5",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Bakanlığın listesindeki mevzuata giren ürünün Türkiye’de yerleşik bir sorumlusu olmalıdır. Sırayla imalatçı, ithalatçı, yetkili temsilci ve ifa hizmet sağlayıcıya bakılır.",
+      "Sorumlunun adı ve adresi ürünün üzerinde yer alır."
+     ]
+    },
+    {
+     "b": "İlanda ne bulunur?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Satıcının ve üreticinin ya da ithalatçının adı ve adresi, Türkçe uyarılar, uygunluk işaretleri, ürünün fotoğrafı ve tanımı yer alır.",
+      "Alıcı bu bilgileri satın almadan önce görmelidir. Telefonla satışta sözle, yazılı satışta yazıyla verilir."
+     ]
+    },
+    {
+     "b": "Platformun görevleri",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Aracı hizmet sağlayıcı ilan sayfasını bu bilgilerin girilebileceği biçimde düzenler. Kaldırma talebini yirmi dört saatte yerine getirir, bir temas noktası belirler.",
+      "Geri çağrılan ürünü satın alanlara e-postayla haber verir."
+     ],
+     "dikkat": "Platform kendisi de ithal edip satıyorsa iktisadi işletmeci olarak da sorumludur."
+    },
+    {
+     "b": "Denetim",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Kuruluş kimliğini açıklamadan internetten ürün alıp numune olarak inceleyebilir. Uygunsuz ürünün ilanını kaldırtır.",
+      "İlandaki bilgi eksikse satıcı uyarılır; iki iş gününde gidermezse 7223 sayılı Kanuna göre işlem yapılır."
+     ],
+     "dikkat": "Televizyondaki satışın durdurulması kararı Radyo ve Televizyon Üst Kuruluna, erişim engeli Bilgi Teknolojileri ve İletişim Kurumuna bildirilir."
+    }
+   ],
+   "temel": [
+    "Satışın internetten yapılması kuralları değiştirmez.",
+    "İlanda ürünün ve sorumlusunun kim olduğu yazılır.",
+    "Uygunsuz ürünün ilanı hızla kaldırılır."
+   ],
+   "sinav": [
+    "Satış Türkiye’deki kullanıcıyı hedefliyorsa ürün piyasada sayılır (m.5).",
+    "Türkçe seçeneği ya da Türk lirasıyla ödeme gibi tek bir ölçü yeter (m.5).",
+    "Listedeki mevzuata giren ürünün Türkiye’de yerleşik bir sorumlusu olmalıdır (m.5).",
+    "İlanda üretici bilgisi, uyarılar, işaretler ve ürünün fotoğrafı bulunur (m.6).",
+    "Platform, içeriği kaldırma talebini yirmi dört saatte yerine getirir (m.10).",
+    "Platform kayıtları en az on yıl saklar (m.10).",
+    "Denetçi kimliğini açıklamadan internetten numune alabilir (m.12).",
+    "İlan eksikliği için uyarılan satıcıya iki iş günü tanınır (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Yurt dışındaki site Türkiye’ye satış yapıyorsa “ben yabancıyım” diyemez; ölçülerden birinin bulunması yeterlidir."
+    },
+    {
+     "m": "9",
+     "p": "Depolama, paketleme, adresleme ve nakliyeden en az ikisini yapan firma ifa hizmet sağlayıcıdır. Ürüne kendi markasını koyarsa imalatçı sayılır."
+    },
+    {
+     "m": "10",
+     "p": "Platform satıcı değildir ama ilanı kaldırma, kayıt tutma ve geri çağırmayı alıcıya duyurma görevi vardır."
+    },
+    {
+     "m": "12",
+     "p": "İçerik yirmi dört saatte kaldırılmazsa ya da ürün yeniden görünürse erişim engeli kararı verilir ve Bilgi Teknolojileri ve İletişim Kurumuna bildirilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim kimdir?",
+     "basliklar": [
+      "Ad",
+      "Örnek"
+     ],
+     "satirlar": [
+      [
+       "Aracı hizmet sağlayıcı",
+       "Pek çok satıcının ürününü listeleyen site"
+      ],
+      [
+       "İfa hizmet sağlayıcı",
+       "Satıcı adına depolayan ve paketleyen firma"
+      ],
+      [
+       "İktisadi işletmeci",
+       "Ürünü satan üretici, ithalatçı, dağıtıcı"
+      ],
+      [
+       "Medya hizmet sağlayıcı",
+       "Tanıtımı yayımlayan televizyon kanalı"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İşlem",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "İçeriği kaldırma",
+       "24 saat"
+      ],
+      [
+       "İlandaki eksiği giderme",
+       "2 iş günü"
+      ],
+      [
+       "Kayıt saklama",
+       "En az 10 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "aşağıdaki koşullardan en az birini yerine getiren",
+     "anlam": "Hedefleme."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "yirmi dört saat içinde yerine getirir",
+     "anlam": "Kaldırma."
+    },
+    {
+     "m": "10",
+     "f": "7",
+     "alinti": "en az on yıl boyunca muhafaza eder",
+     "anlam": "Kayıt."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "kimlik açıklanmadan satın alınan ürünler numune olarak esas alınır",
+     "anlam": "Numune."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "uzaktanpgd-uzaktan-k1",
+     "deste": "sure",
+     "on": "Platform içeriği kaç saatte kaldırır?",
+     "arka": "Yirmi dört saat",
+     "m": "10"
+    },
+    {
+     "id": "uzaktanpgd-uzaktan-k2",
+     "deste": "sure",
+     "on": "İlan eksiği için tanınan süre?",
+     "arka": "İki iş günü",
+     "m": "12"
+    },
+    {
+     "id": "uzaktanpgd-uzaktan-k3",
+     "deste": "sure",
+     "on": "Platform kayıtları ne kadar saklar?",
+     "arka": "En az on yıl",
+     "m": "10"
+    },
+    {
+     "id": "uzaktanpgd-uzaktan-k4",
+     "deste": "makam",
+     "on": "Erişim engeli kararı kime bildirilir?",
+     "arka": "Bilgi Teknolojileri ve İletişim Kurumuna",
+     "m": "12"
+    },
+    {
+     "id": "uzaktanpgd-uzaktan-k5",
+     "deste": "makam",
+     "on": "Televizyondaki satışı durdurma kararı kime bildirilir?",
+     "arka": "Radyo ve Televizyon Üst Kuruluna",
+     "m": "12"
+    },
+    {
+     "id": "uzaktanpgd-uzaktan-k6",
+     "deste": "sayi",
+     "on": "İfa hizmeti için kaç hizmet gerekir?",
+     "arka": "Sayılan dört hizmetten en az ikisi",
+     "m": "4"
+    },
+    {
+     "id": "uzaktanpgd-uzaktan-k7",
+     "deste": "kavram",
+     "on": "Ürüne kendi markasını koyan ifa hizmet sağlayıcı ne sayılır?",
+     "arka": "İmalatçı",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Uygunsuz ürünün ilanı",
+    "adimlar": [
+     {
+      "ad": "Numune",
+      "sure": "",
+      "ayrinti": "Kimlik açıklanmadan alınabilir (m.12)."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "",
+      "ayrinti": "Platformdan içeriğin kaldırılması istenir (m.12)."
+     },
+     {
+      "ad": "Kaldırma",
+      "sure": "24 saat",
+      "ayrinti": "Sonuç kuruluşa bildirilir (m.10)."
+     },
+     {
+      "ad": "Erişim engeli",
+      "sure": "",
+      "ayrinti": "Kaldırılmazsa ya da ürün yeniden görünürse (m.12)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "24 saatte kaldır, 2 iş gününde düzelt, 10 yıl sakla."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Türkçe, lira, Türkiye’ye kargo: hedef Türkiye."
+    }
+   ],
+   "tuzak": [
+    "Hedefleme için ölçülerin tümü birden aranmaz; biri yeter.",
+    "Yalnız taşıma yapan kargo firması ifa hizmet sağlayıcı değildir."
+   ]
+  }
+ ]
+}

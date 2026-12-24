@@ -1,0 +1,304 @@
+{
+ "id": "onaykurulus",
+ "ad": "Uygunluk Değerlendirme Kuruluşları ve Onaylanmış Kuruluşlar Yönetmeliği",
+ "kisa": "Onaylanmış Kuruluşlar",
+ "belge": "21.5.4022",
+ "aciklama": "Ürünü test eden ve belgelendiren kuruluşların nitelikleri, görevlendirilmesi ve denetimi.",
+ "konular": [
+  {
+   "id": "onaylanmis",
+   "ad": "Uygunluk değerlendirme ve onaylanmış kuruluşlar",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17"
+   ],
+   "amac": "Ürünü test edip belgelendiren kuruluşların niteliklerini, görevlendirilmesini ve yaptırımları öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Üç kavram",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Yetkili kuruluş düzenlemeyi yürüten kamu kuruluşudur. Uygunluk değerlendirme kuruluşu ürünü test eder, muayene eder ve belgelendirir.",
+      "Bunlardan yetkili kuruluşun görevlendirdiği ve Komisyona bildirilen, onaylanmış kuruluş olur."
+     ],
+     "dikkat": "Uygunluk değerlendirme kuruluşu faaliyete başlayınca bir ay içinde yetkili kuruluşa bildirimde bulunur."
+    },
+    {
+     "b": "Bağımsızlık",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Kuruluş ulusal mevzuata göre kurulmuş tüzel kişi olmalı; değerlendireceği işletme ve ürünle bağı bulunmamalıdır.",
+      "Yöneticileri ve personeli o ürünü tasarlayan, üreten, satan ya da bakımını yapan kişi olamaz."
+     ],
+     "ornek": "Asansör firmasına tasarım danışmanlığı veren kuruluş, aynı asansörü onaylanmış kuruluş olarak belgelendiremez."
+    },
+    {
+     "b": "Görevlendirme",
+     "m": [
+      "6",
+      "7",
+      "9",
+      "10"
+     ],
+     "p": [
+      "Türkiye’de yerleşik kuruluş yetkili kuruluşa başvurur. Akreditasyon belgesi olan tercih edilir; belgesi olmayan yeterliğini başka kanıtlarla göstermelidir.",
+      "Bakanlık aracılığıyla Komisyona bildirilir. Numara verilip yayımlanınca statü kazanılır."
+     ],
+     "dikkat": "Yeterlik incelemesini yapan personel ile kararı veren personel farklı olmalıdır."
+    },
+    {
+     "b": "Görevi ve yaptırım",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Ürün uygun değilse düzeltme ister ve belge vermez. Belge verdikten sonra uygunsuzluk görürse belgeyi askıya alabilir ya da geri çekebilir.",
+      "Kuruluşun kendisi yetersiz bulunursa faaliyeti kısıtlanır ya da askıya alınır. Verilen sürede düzelmezse statüsüne son verilir."
+     ]
+    },
+    {
+     "b": "Yükleniciler ve yabancılar",
+     "m": [
+      "14",
+      "15",
+      "16",
+      "17"
+     ],
+     "p": [
+      "İşin bir bölümü ancak müşterinin rızasıyla yükleniciye verilir; belgeyi yine onaylanmış kuruluş düzenler ve sorumluluk ondadır.",
+      "AB dışındaki bir ülkenin kuruluşunun denk sayılması için hem AB’nin hem Türkiye’nin o ülkeyle tanıma anlaşması olmalıdır."
+     ]
+    }
+   ],
+   "temel": [
+    "Bazı ürünler satılmadan önce bağımsız bir kuruluşça incelenir.",
+    "Bu kuruluşa uygunluk değerlendirme kuruluşu denir.",
+    "Devletin görevlendirip Avrupa Komisyonuna bildirdiği kuruluş, onaylanmış kuruluştur."
+   ],
+   "sinav": [
+    "Her onaylanmış kuruluş uygunluk değerlendirme kuruluşudur; tersi doğru değildir (m.4).",
+    "Kuruluş tüzel kişi, bağımsız ve tarafsız olmalıdır (m.8).",
+    "Değerlendirdiği ürünü üreten, satan ya da danışmanlığını yapan olamaz (m.8).",
+    "Akredite kuruluşlar görevlendirmede tercih edilir (m.9).",
+    "Statü, Komisyonun numara verip bilgi sisteminde yayımlamasıyla kazanılır (m.10).",
+    "Süre belirtilmemişse belgeler on yıl saklanır (m.5).",
+    "Düzeltme süresi yirmi ile altmış iş günü arasındadır (m.12).",
+    "Yüklenicinin yaptığı işten onaylanmış kuruluş sorumludur (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Aynı kuruluş hem danışmanlık verip hem belgelendirirse kendi işini denetlemiş olur. Yasağın nedeni budur."
+    },
+    {
+     "m": "10",
+     "p": "Komisyon ve üye devletler akreditasyon belgesi kullanılmışsa iki hafta, kullanılmamışsa iki ay içinde itiraz edebilir."
+    },
+    {
+     "m": "12",
+     "p": "Olumsuzluk giderilmezse onaylanmış kuruluş statüsüne son verilir; kayıtlar yetkili kuruluşa teslim edilir."
+    },
+    {
+     "m": "17",
+     "p": "AB ülkesinde yerleşik onaylanmış kuruluş, karşılıklılık gözetilerek Türkiye’dekine denktir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki kuruluş",
+     "basliklar": [
+      "Konu",
+      "Uygunluk değerlendirme kuruluşu",
+      "Onaylanmış kuruluş"
+     ],
+     "satirlar": [
+      [
+       "Yaptığı iş",
+       "Muayene, test, belgelendirme",
+       "Aynı iş, teknik düzenleme kapsamında görevlendirilerek"
+      ],
+      [
+       "Avrupa Komisyonuna bildirim",
+       "Zorunlu değil",
+       "Zorunlu"
+      ],
+      [
+       "Kimlik kayıt numarası",
+       "Yok",
+       "Var"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Faaliyete yeni başlamayı bildirme",
+       "1 ay"
+      ],
+      [
+       "Komisyon itirazı, akreditasyon varsa",
+       "2 hafta"
+      ],
+      [
+       "Komisyon itirazı, akreditasyon yoksa",
+       "2 ay"
+      ],
+      [
+       "Olumsuzluğu giderme",
+       "20–60 iş günü"
+      ],
+      [
+       "Belge saklama",
+       "10 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "isimleri Komisyona bildirilen uygunluk değerlendirme kuruluşunu",
+     "anlam": "Tanım."
+    },
+    {
+     "m": "10",
+     "f": "4",
+     "alinti": "yayımlanması ile onaylanmış kuruluş statüsü kazanır",
+     "anlam": "Statü."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "yirmi iş gününden az, altmış iş gününden fazla olamayacak bir süre içinde",
+     "anlam": "Düzeltme."
+    },
+    {
+     "m": "14",
+     "f": "3",
+     "alinti": "ancak müşterinin rızasıyla",
+     "anlam": "Yüklenici."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "onaykurulus-onaylanmis-k1",
+     "deste": "kavram",
+     "on": "Onaylanmış kuruluş nedir?",
+     "arka": "Yetkili kuruluşça görevlendirilip Komisyona bildirilen kuruluş",
+     "m": "4"
+    },
+    {
+     "id": "onaykurulus-onaylanmis-k2",
+     "deste": "sure",
+     "on": "Belgeler ne kadar saklanır?",
+     "arka": "Süre yoksa on yıl",
+     "m": "5"
+    },
+    {
+     "id": "onaykurulus-onaylanmis-k3",
+     "deste": "sure",
+     "on": "Olumsuzluğu giderme süresi?",
+     "arka": "Yirmi ile altmış iş günü arası",
+     "m": "12"
+    },
+    {
+     "id": "onaykurulus-onaylanmis-k4",
+     "deste": "sure",
+     "on": "Akreditasyon varsa itiraz süresi?",
+     "arka": "İki hafta",
+     "m": "10"
+    },
+    {
+     "id": "onaykurulus-onaylanmis-k5",
+     "deste": "kavram",
+     "on": "TÜRKAK nedir?",
+     "arka": "Türk Akreditasyon Kurumu",
+     "m": "4"
+    },
+    {
+     "id": "onaykurulus-onaylanmis-k6",
+     "deste": "kavram",
+     "on": "Yükleniciye iş vermek için ne gerekir?",
+     "arka": "Müşterinin rızası",
+     "m": "14"
+    },
+    {
+     "id": "onaykurulus-onaylanmis-k7",
+     "deste": "kavram",
+     "on": "İşletme içi akredite birim kime hizmet verir?",
+     "arka": "Yalnız kendi işletmesine",
+     "m": "16"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Onaylanmış kuruluş olma",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "",
+      "ayrinti": "Varsa akreditasyon belgesiyle yetkili kuruluşa (m.7)."
+     },
+     {
+      "ad": "İnceleme",
+      "sure": "",
+      "ayrinti": "Akredite olan tercih edilir (m.9)."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "",
+      "ayrinti": "Bakanlık aracılığıyla Komisyona (m.10)."
+     },
+     {
+      "ad": "İtiraz süresi",
+      "sure": "2 hafta / 2 ay",
+      "ayrinti": "Akreditasyon belgesine göre (m.10)."
+     },
+     {
+      "ad": "Numara ve yayım",
+      "sure": "",
+      "ayrinti": "Statü bununla kazanılır (m.10)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Hem öğretmen hem öğrenci olunmaz: belgeleyen danışmanlık yapmaz."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 hafta, 2 ay; 20 ile 60 iş günü."
+    }
+   ],
+   "tuzak": [
+    "Yetkili kuruluşun seçmesi yetmez; statü yayımla kazanılır.",
+    "Denetleyen yetkili kuruluş ile onaylanmış kuruluş aynı şey değildir."
+   ]
+  }
+ ]
+}

@@ -154,3 +154,7 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `5174` 5174 Odalar ve Borsalar | – | |
 | `4572` 4572 Tarım Satış Kooperatifleri | – | |
 | `3996` 3996 Yap-İşlet-Devret | – | |
+| `urunguvenligi` Genel Ürün Güvenliği | – | |
+| `uzaktanpgd` Uzaktan Satışta Ürün Denetimi | – | |
+| `etebligat` Elektronik Tebligat | – | |
+| `onaykurulus` Onaylanmış Kuruluşlar | – | |
