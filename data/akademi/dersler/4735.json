@@ -8,7 +8,7 @@
   {
    "id": "sozlesme",
    "ad": "Sözleşme türleri, değişiklik ve kabul",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "2",
     "4",
@@ -24,6 +24,75 @@
     "30"
    ],
    "amac": "İmzalanan sözleşmede nelerin değişebileceğini ve işin nasıl teslim alınacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "Eşit taraflar ve değişmeyen metin",
+     "m": [
+      "2",
+      "4",
+      "7"
+     ],
+     "p": [
+      "İhalenin kuralları 4734'te, imzadan sonraki dönem 4735'tedir. İmzayla birlikte idare artık emreden değil, sözleşmenin bir tarafıdır. Kanun iki tarafın eşit hak ve yükümlülükte olduğunu söyler ve yorum yaparken de bu ilkenin gözetilmesini ister.",
+      "Sözleşme, ihale dokümanına aykırı hüküm taşıyamaz ve kural olarak ek sözleşme yapılamaz. Nedeni ihaleyi kaybedenlerdir: şartlar sonradan yumuşatılsaydı, onlar belki bu şartlarla daha iyi teklif verirdi."
+     ],
+     "ornek": "İhale dokümanında teslim süresi üç ay yazıyordu. Tarafların imzada süreyi altı aya çıkarması dokümana aykırıdır."
+    },
+    {
+     "b": "Bedel nasıl belirlenir?",
+     "m": [
+      "6",
+      "8"
+     ],
+     "p": [
+      "Sözleşme türünü bulmak için iki şeye bak: iş yapım mı, mal veya hizmet mi; bedel toplam mı, birim başına mı?",
+      "Yapımda uygulama projesine dayalı toplam bedel anahtar teslimi götürü bedeldir. Mal ve hizmette işin tamamına verilen toplam bedel götürü bedeldir. Her kalem için birim fiyat verilir ve miktarla çarpılırsa birim fiyat sözleşmesi olur. Yapımda iki yöntem birlikte kullanılırsa karma sözleşme doğar.",
+      "Fiyat farkı hükümleri imzadan sonra değiştirilemez."
+     ],
+     "ornek": "500 metre kablo çekimi için metre başına 200 lira teklif edildi. Bedel 100.000 liradır ve sözleşme birim fiyat sözleşmesidir.",
+     "dikkat": "“Anahtar teslimi” sözcüğü yalnız yapım işinde geçer."
+    },
+    {
+     "b": "Sonradan neler değişebilir?",
+     "m": [
+      "15",
+      "16",
+      "24"
+     ],
+     "p": [
+      "Değişiklik için bedel aşılmamalı ve iki taraf anlaşmalıdır. Konu da sınırlıdır: işin yeri; iş süresinden önce bitirilecekse süre ve buna uygun ödeme şartları. Yani anlaşmayla süre uzatılmaz.",
+      "Öngörülemeyen nedenle iş artışı zorunluysa aynı yükleniciye ek iş yaptırılabilir. Sınır, anahtar teslimi götürü bedel yapımda yüzde on, birim fiyatlı işlerde yüzde yirmidir.",
+      "Sözleşme zorunlu hâlde ve ihale yetkilisinin yazılı izniyle devredilebilir. Devralan, ilk ihaledeki şartları taşımalıdır. Devirden sonra üç yıl içinde aynı yüklenici kural olarak yeni devir yapamaz ve devir alamaz."
+     ],
+     "ornek": "Birim fiyatlı, 1.000.000 liralık temizlik işinde öngörülemeyen bir ihtiyaç çıktı. Şartları varsa en çok 200.000 liralık artış yapılabilir."
+    },
+    {
+     "b": "Mücbir sebep",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Deprem olması tek başına yükleniciyi kurtarmaz. Beş halka tamamlanmalıdır: olay yüklenicinin kusurundan doğmamış olacak, işe engel olacak, gücü engeli aşmaya yetmeyecek, izleyen yirmi gün içinde idareye yazılı bildirilecek ve yetkili makamca belgelenecek.",
+      "Olaylar da sayılmıştır: doğal afet, kanuni grev, genel salgın, seferberlik ve gerektiğinde Kurumun belirleyeceği benzer hâller."
+     ],
+     "ornek": "Sel, yüklenicinin deposunu 3 Mayıs'ta vurdu. Yüklenici yazıyı 30 Mayıs'ta verdi. Yirmi gün geçtiği için olay gerçek olsa bile şartlardan biri eksiktir.",
+     "dikkat": "Yasa dışı grev listede yoktur; Kanun “kanuni grev” der."
+    },
+    {
+     "b": "Kabul ve teminatın dönüşü",
+     "m": [
+      "11",
+      "13",
+      "30"
+     ],
+     "p": [
+      "Teslim edilen iş en az üç kişilik muayene ve kabul komisyonunca incelenir. Teslimden önce kabul yapılamaz. Bağımsız kullanılabilen bölüm için kısmi kabul mümkündür.",
+      "Kesin teminat borç kalmadığı anlaşılınca geri verilir. Yapımda yarısı geçici kabulden, kalanı ilişiksiz belgesi ve kesin kabulden sonra; öbür işlerde garanti süresi varsa yarısı önce, kalanı süre dolunca, garanti yoksa tamamı iade edilir. Sosyal güvenlik borcu bulunmadığı ayrıca aranır.",
+      "Yapım işinde teslim sorumluluğu bitirmez. Yüklenici ve alt yüklenici kesin kabulden sonra on beş yıl birlikte sorumlu kalır."
+     ],
+     "ornek": "Kesin kabulden on yıl sonra kötü malzeme yüzünden çatı çöktü. On beş yıl dolmadığı için yüklenici ve alt yüklenici sorumludur."
+    }
+   ],
    "temel": [
     "İhale bitince firmayla bir sözleşme imzalanır. İki taraf da bu sözlere uyar; devlet de firma da eşittir.",
     "Sözleşme imzadan sonra keyfe göre değiştirilemez.",
@@ -234,6 +303,71 @@
     "27"
    ],
    "amac": "Sözleşmenin kim tarafından, hangi hâlde bozulacağını ve teminatın akıbetini bilmek.",
+   "anlatim": [
+    {
+     "b": "İşi yarım bırakan yüklenici",
+     "m": [
+      "19",
+      "20"
+     ],
+     "p": [
+      "Yüklenici “param bitti, yapamıyorum” diye gerekçeli yazı verirse sözleşme feshedilir ve kesin teminat gelir yazılır. Mali güçlük mücbir sebep değildir; bu risk yükleniciye aittir.",
+      "Yüklenici çekilmiyor ama işi gereği gibi yapmıyorsa idare önce uyarır. İhtar en az on gün süreli olur ve nedenleri açıkça yazar. Durum sürerse sözleşme feshedilir. İhtar, düzeltme fırsatı vermek içindir; bu nedenle hile gibi yasak fiilde beklenmez."
+     ],
+     "ornek": "İş gecikti ve idare yedi gün süreli ihtar verip ardından feshetti. Süre on günden kısa olduğu için usule aykırıdır."
+    },
+    {
+     "b": "Mücbir sebep ve ölümde teminat",
+     "m": [
+      "17",
+      "23"
+     ],
+     "p": [
+      "Teminatın akıbetini kusura bakarak bul. Mücbir sebepte kusur yoktur, teminat geri verilir. Yüklenici ölürse sözleşme feshedilir ve teminat varislere verilir. İdare uygun görürse şartları taşıyan varis otuz gün içinde teminatı verip işi sürdürebilir.",
+      "İflasta sözleşme feshedilir ve işini yapmayan yüklenici gibi işlem görür, yalnız yasaklama uygulanmaz. Ağır hastalık ve tutuklulukta otuz gün içinde idarenin kabul edeceği bir vekille devam edilebilir."
+     ],
+     "ornek": "İki dosya düşün: biri depremde yıkılan, öteki iflas eden firma. Birincide teminat iade edilir, ikincide gelir yazılır.",
+     "dikkat": "İflasta teminat gider ama yasaklama verilmez."
+    },
+    {
+     "b": "İhaledeki hile sonradan çıkarsa",
+     "m": [
+      "21"
+     ],
+     "p": [
+      "Kural sözleşmenin feshi ve teminatın gelir yazılmasıdır. Ama iş neredeyse bitmişse fesih kamuya zarar verebilir. Bu nedenle dar bir istisna konmuştur.",
+      "İstisnada taahhüdün en az yüzde sekseni tamamlanmış olmalı ve tamamlatmakta kamu yararı bulunmalıdır. Ayrıca üç hâlden biri gerekir: yeniden ihaleye vakit yok, başka yükleniciye yaptırmak mümkün değil ya da yasak fiil işin bitmesine engel değil.",
+      "Yüklenici işi bitirse de kurtulmaz: yasaklanır ve teminat tutarı kadar ceza öder."
+     ],
+     "ornek": "Yüzde seksen beşi biten okulun yüklenicisinin sahte belge kullandığı anlaşıldı. Okul açılışa yetişmeyecekse idare işi bitirmesini isteyebilir, ama yasaklama ve ceza yine uygulanır.",
+     "dikkat": "Yüzde seksen yeterli değil, gerekli şartlardan biridir."
+    },
+    {
+     "b": "Fesih takvimi",
+     "m": [
+      "22"
+     ],
+     "p": [
+      "Fesih üç tarihten birinde olmuş sayılır: yüklenicinin fesih talebi idareye ulaşınca, ihtar süresi bitince ya da yasak fiil tespit edilince. İdare bundan sonra yedi gün içinde fesih kararını alır, beş gün içinde yükleniciye bildirir.",
+      "Gelir yazılan teminat, alındığı günden bu yana değer kaybettiği için endeksle güncellenir ve fark yükleniciden istenir. Teminat yüklenicinin borcundan düşülemez."
+     ],
+     "ornek": "İhtar süresi 10 Mart'ta bitti. Fesih kararı en geç 17 Mart'ta alınır; karar o gün alınırsa bildirim en geç 22 Mart'ta yapılır."
+    },
+    {
+     "b": "Yasak fiil, yasaklama ve ceza davası",
+     "m": [
+      "25",
+      "26",
+      "27"
+     ],
+     "p": [
+      "Sözleşme döneminin yasakları arasında hile, sahte belge, hileli malzeme, idareye zarar verme, taahhüdü yerine getirmeme ve izinsiz devir vardır. Sonuç, bir yıldan iki yıla kadar bütün kamu ihalelerinden yasaklamadır.",
+      "Fiil aynı zamanda suçsa savcılığa duyuru yapılır. İşin bitmiş ve kabul edilmiş olması bunu engellemez. Mahkeme, idari yasağın bitiminden başlamak üzere bir ila üç yıl daha yasaklama verebilir; suçun tekrarında yasak süreklidir."
+     ],
+     "ornek": "İdare iki yıl yasakladı, mahkeme de iki yıl verdi. Süreler üst üste binmez, art arda gelir; toplam dört yıl olur.",
+     "dikkat": "İdari yasak bir ila iki yıl, mahkemenin yasağı bir ila üç yıldır."
+    }
+   ],
    "temel": [
     "Firma işi yapmazsa sözleşme bozulur. Buna fesih denir.",
     "Kusur firmadaysa verdiği güvence parası yanar. Deprem gibi bir olay varsa parası geri verilir.",

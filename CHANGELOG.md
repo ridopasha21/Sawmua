@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’de öğretmen anlatımı (14 ders daha)
+
+- 2577, 6183, 5326, 7201, 5018, 4734, 4735, 3071, 4982, 5176, 4483, 3628, 6331 ve 6698 sayılı kanunların derslerine 152 parçalık öğretmen anlatımı eklendi. Böylece 52 dersin 18’inde bu bölüm var.
+- Bu derslerin eski anlatımları güncel metinle karşılaştırıldı; yanlış hüküm bulunmadı. Örneklerdeki tarih ve tutarlar ayrıca hesaplandı.
+
 ## 24.12.2026: Akademi’de öğretmen anlatımı (Gümrük Yönetmeliği ve 657)
 
 - Gümrük Yönetmeliği dersinin sekiz konusuna 53, 657 sayılı Kanun dersinin beş konusuna 32 parçalık öğretmen anlatımı eklendi.

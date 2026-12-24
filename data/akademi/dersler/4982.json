@@ -24,6 +24,73 @@
     "14"
    ],
    "amac": "Kimin, nasıl başvuracağını, idarenin kaç iş gününde cevap vereceğini ve reddedilenin nereye gideceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Hakkın sahibi kim?",
+     "m": [
+      "2",
+      "4",
+      "5"
+     ],
+     "p": [
+      "Bilgi edinme hakkı, devletin elindeki kayda bakabilme hakkıdır. Vatandaş bilgiyi neden istediğini açıklamaz. Kural bilginin açık olmasıdır; vermeyecek olan idare, istisnayı göstermek zorundadır.",
+      "Yabancı için iki sınır vardır: istediği bilgi kendisiyle ya da faaliyet alanıyla ilgili olmalı ve karşılıklılık bulunmalıdır. Vatandaşta bu ilgi aranmaz.",
+      "Kanun, kamu kurumu niteliğindeki meslek kuruluşlarını da kapsar. Dilek ve şikâyet için 3071 sayılı Kanun ayrıca uygulanmaya devam eder."
+     ],
+     "ornek": "Vatandaş, hiç gitmediği bir kapıdan geçen yıl kaç araç geçtiğini sorabilir. Aynı soruyu soran yabancıda ise ilgi ve karşılıklılık incelenir."
+    },
+    {
+     "b": "Başvuru nasıl yapılır, ne istenebilir?",
+     "m": [
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Başvuruda ad ve soyad, imza, ev ya da iş adresi ve istenen bilginin açık tanımı bulunur. Tüzel kişide unvan, adres, yetkilinin imzası ve yetki belgesi istenir. Kimlik yasal olarak belirlenebiliyorsa elektronik yoldan da başvurulabilir.",
+      "İdare elinde olan ya da görevi gereği elinde bulunması gereken bilgiyi verir. Yalnız sana cevap üretmek için ayrı araştırma yapmak zorunda değildir. Bilgi başka kurumdaysa dilekçeyi oraya gönderir ve sana yazar. Yayımlanmış bilgi başvuru konusu olmaz ama nerede bulunduğu söylenir."
+     ],
+     "ornek": "“Son beş yılın kayıtlarını tarayıp bana karşılaştırmalı analiz hazırlayın” isteği ayrı çalışma gerektirir ve olumsuz cevap verilebilir. Hazır bulunan yıllık raporun kopyası ise istenebilir."
+    },
+    {
+     "b": "Belge nasıl gösterilir?",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Kural, onaylı kopya vermektir. Kopya çıkarmak belgeye zarar verecekse ya da belgenin niteliği buna uygun değilse aslı incelettirilir, ses kaydı dinletilir, görüntü izletilir.",
+      "Belgenin bir bölümü gizliyse bütün belge kapatılmaz. Gizli kısım ayrılabiliyorsa çıkarılır, kalanı verilir ve ayırmanın gerekçesi yazılır. Erişim masrafı kadar ücret istenebilir."
+     ],
+     "ornek": "On sayfalık yazının iki sayfasında ticari sır var. İki sayfa ayrılabiliyorsa öteki sekiz sayfa gerekçesiyle birlikte verilir."
+    },
+    {
+     "b": "Süreler: on beş mi, otuz mu?",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Olağan süre on beş iş günüdür. Bilgi başka birimden gelecekse, başka kurumun görüşü gerekiyorsa ya da birden çok kurum ilgiliyse otuz iş gününe çıkar. Uzatma yazılı ve gerekçeli olur, ilk süre dolmadan bildirilir.",
+      "Ücret istenirse süre kesilir. Başvuran on beş iş günü içinde ödemezse vazgeçmiş sayılır. İsteği reddeden idare hem gerekçeyi hem başvuru yollarını yazar."
+     ],
+     "ornek": "Arada resmî tatil yoksa on beş iş günü üç takvim haftası eder. Cumartesi ve pazar sayılmaz.",
+     "dikkat": "Uzatma üç nedene bağlıdır; “işler yoğun” Kanunda sayılan bir neden değildir."
+    },
+    {
+     "b": "Ret gelince: Kurula itiraz",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Ret kararı tebliğ edilince, dava açmadan önce on beş gün içinde Bilgi Edinme Değerlendirme Kuruluna itiraz edilebilir. Kurul otuz iş günü içinde karar verir. Kurumlar Kurulun istediği belgeyi on beş iş günü içinde sunar.",
+      "İtiraz, dava açma süresini durdurur. Böylece Kurulu bekleyen kişinin dava hakkı kaybolmaz."
+     ],
+     "ornek": "Ret yazısı 3 Mayıs'ta tebliğ edildi. Kurula itirazın son günü 18 Mayıs'tır; burada takvim günü sayılır.",
+     "dikkat": "İtiraz on beş gün, Kurulun kararı otuz iş günü. Birimleri ayrı ezberle."
+    }
+   ],
    "temel": [
     "Devletin elindeki bilgiyi sormak herkesin hakkıdır. Neden sorduğunu açıklaman gerekmez.",
     "İdare elindeki bilgiyi verir; senin için yeni araştırma yapmak zorunda değildir.",
@@ -233,6 +300,87 @@
     "30"
    ],
    "amac": "Hangi bilginin verilmeyeceğini, istisnanın istisnasını ve memurun sorumluluğunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Sınırların mantığı",
+     "m": [
+      "16",
+      "17",
+      "18",
+      "22"
+     ],
+     "p": [
+      "Açıklık kuraldır ama bilgi bir başkasına ya da ülkeye ağır zarar verebilir. İstisnaları ezberlemek için “kim zarar görür?” diye sor. Devletin güvenliği zarar görürse Devlet sırrı, ülke ekonomisi zarar görürse ekonomik çıkar, istihbarat çalışması zarar görürse istihbarat, kişilerin yazışması açılırsa haberleşmenin gizliliği maddesi çalışır.",
+      "Devlet sırrında yalnız “gizli” damgası konuşulmaz; açıklamanın açıkça zarar vermesi ve bilginin niteliği itibarıyla sır olması aranır."
+     ],
+     "ornek": "Henüz açıklanmamış bir ekonomik kararın önceden sorulması, bazı kişilere haksız kazanç sağlayabileceği için reddedilebilir."
+    },
+    {
+     "b": "Kişinin mesleğini etkileyen gizli işlem",
+     "m": [
+      "15",
+      "18"
+     ],
+     "p": [
+      "Bazı işlemler yargı denetimine kapalı olabilir. Yine de işlem kişinin çalışma hayatını ve meslek onurunu etkiliyorsa kişi neden böyle bir işlem yapıldığını sorabilir. İstihbarat bilgisi için de aynı pencere açıktır.",
+      "Bilgiyi alabilmek, dava yolunu kendiliğinden açmaz. Kanun bu iki konuyu birbirinden ayırır."
+     ],
+     "ornek": "Bir görevli, meslek onurunu etkileyen bir işlemin bilgisini istedi. İşlem yargıya kapalı diye başvurusu hemen reddedilemez; ama alacağı bilgi, işlemi dava edilebilir hâle getirmez.",
+     "dikkat": "“Bilgi verilirse yargı yolu da açılır” yanlıştır."
+    },
+    {
+     "b": "Soruşturma dosyası",
+     "m": [
+      "19",
+      "20"
+     ],
+     "p": [
+      "İdari soruşturmada koruma, belirli sakıncalara bağlanmıştır: özel hayata açıkça haksız müdahale, kişilerin güvenliği, soruşturmanın güvenliği ve gizli bilgi kaynağının ortaya çıkması gibi. Adli dosyada suç işlenmesine yol açma, soruşturmayı ya da adil yargılanmayı bozma ölçülerine bakılır.",
+      "Demek ki “soruşturma var” demek yetmez. İdare, açıklamanın hangi sakıncayı doğuracağını göstermelidir."
+     ],
+     "ornek": "Tanığın adı istenirse güvenlik ve bilgi kaynağı sakıncası doğabilir. Soruşturmanın bittiği tarih sorulduğunda aynı sakınca kendiliğinden var sayılamaz."
+    },
+    {
+     "b": "Özel hayat ve ticari sır",
+     "m": [
+      "21",
+      "23"
+     ],
+     "p": [
+      "Sağlık, aile, şeref, mesleki ve ekonomik değerler korunur. Kişi izin verirse bilgi verilebilir. Kamu yararı gerektiriyorsa da kişi en az yedi gün önce haberdar edilir ve yazılı rızası alınır.",
+      "Gümrükte en çok ticari sırla karşılaşırsın. Kanunların ticari sır saydığı bilgi ile gizli kalması kaydıyla alınan ticari ve mali bilgi verilmez. Bir firmanın fiyatını rakibine vermek, bilgi edinme değil ticari sırrı açıklamak olur."
+     ],
+     "ornek": "Rakip firma, bir ithalatçının alış fiyatını istedi. İdare bu bilgiyi vermez. Aynı eşyaya ilişkin yayımlanmış genel istatistiğin nerede bulunduğunu ise bildirebilir.",
+     "dikkat": "Kamu yararı varsa rıza aranmaz diyen seçenek yanlıştır; maddede haber ve yazılı rıza birlikte geçer."
+    },
+    {
+     "b": "Kurumun kendi yazıları",
+     "m": [
+      "25",
+      "26",
+      "27",
+      "28"
+     ],
+     "p": [
+      "Üç kavramı ayır. Kurum içi düzenleme yalnız personeli ilgilendiriyorsa kapsam dışıdır, ama ondan etkilenen çalışan bilgi isteyebilir. Kurum içi görüş ve bilgi notu, aksine karar yoksa kapsam içindedir. Dışarıdan birinin “bana yol gösterin” demesi yani mütalaa talebi ise kapsam dışıdır.",
+      "Gizliliği kaldırılan belge de açılır; yeter ki başka bir istisnaya girmesin."
+     ],
+     "ornek": "“Bu eşyayı ithal etsem kazançlı olur mu?” sorusu mütalaa talebidir. “Şu konuda verdiğiniz kararın dayandığı görüşün kopyasını istiyorum” ise bilgi edinme başvurusudur.",
+     "dikkat": "Kurum içi düzenlemede kural kapalı, kurum içi görüşte kural açıktır."
+    },
+    {
+     "b": "Alınan bilginin sonu ve görevlinin sorumluluğu",
+     "m": [
+      "29",
+      "30"
+     ],
+     "p": [
+      "Başvuran bilgiyi alır ama ticari amaçla çoğaltamaz ve kullanamaz. Başvuruyu savsaklayan görevli hakkında disiplin cezası uygulanır; fiil suçsa ayrıca ceza kovuşturması yapılabilir.",
+      "Kurumlar önceki yılın başvuru sayılarını, retlerini ve itirazlarını rapor yapar, şubat sonuna kadar Kurula gönderir. Böylece hakkın gerçekten işleyip işlemediği izlenir."
+     ],
+     "ornek": "2026 yılının raporu 2027 Şubat ayının sonuna kadar gönderilir."
+    }
+   ],
    "temel": [
     "Her bilgi verilmez. Devlet sırrı, ticari sır, özel hayat, süren soruşturma korunur.",
     "Ama kapı tam kapalı değildir. İstihbarat bilgisi bile kişinin çalışma hayatını ve meslek onurunu etkiliyorsa kapsama girer.",

@@ -20,6 +20,68 @@
     "8"
    ],
    "amac": "Geçerli bir dilekçenin şartlarını, incelenemeyecek dilekçeyi ve cevap sürelerini hatasız bilmek.",
+   "anlatim": [
+    {
+     "b": "Dilekçe kimin hakkı, hangi konuda?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Dilekçe, yazıyla kapı çalmaktır. Kapı bir idari makam ya da Türkiye Büyük Millet Meclisi olabilir. Konu yalnız senin işin olmak zorunda değildir; kamuyu ilgilendiren bir dilek ya da şikâyet de yazılabilir.",
+      "Vatandaş için ek şart yoktur. Yabancıda üç şey aranır: Türkiye'de ikamet etmesi, ülkesinin Türk vatandaşlarına benzer hakkı tanıması yani karşılıklılık ve dilekçenin Türkçe yazılması. Karşılıklılık, iki ülkenin birbirinin insanına aynı kapıyı açmasıdır."
+     ],
+     "ornek": "Türkiye'de oturan bir yabancı, araç işlemi için kendi dilinde dilekçe verdi. İkamet ve karşılıklılık bulunsa bile Türkçe şartı eksiktir."
+    },
+    {
+     "b": "Üç zorunlu öge ve nedeni",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Dilekçede ad ve soyad, imza, iş ya da ikametgâh adresi bulunur. Ad kimin istediğini, imza bu isteğin gerçekten ona ait olduğunu, adres cevabın nereye gideceğini gösterir. Her ögenin bir işi vardır; bunu düşünürsen listeyi ezberlemene gerek kalmaz.",
+      "Adresin ikisi birden istenmez; iş adresi ya da ev adresi yeterlidir. Telefon ve kimlik numarası bu Kanunda zorunlu tutulmamıştır."
+     ],
+     "ornek": "Dilekçede ad, soyad, imza ve iş adresi var, telefon yok. Dilekçe 3071 bakımından tamamdır.",
+     "dikkat": "Seçeneklerde “tarih”, “telefon” ya da “T.C. kimlik numarası” zorunlu öge gibi verilir; maddede yoktur."
+    },
+    {
+     "b": "Yanlış kapıyı çalmak",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Vatandaşın devletin iç bölümlenmesini bilmesi beklenmez. Bu yüzden yanlış idareye verilen dilekçe geri çevrilmez.",
+      "Alan makamın iki görevi vardır: dilekçeyi yetkili makama göndermek ve sahibine bunu haber vermek. Haber verilmezse vatandaş cevabı kimden bekleyeceğini bilemez."
+     ],
+     "ornek": "Kişi pasaport şikâyetini gümrük müdürlüğüne verdi. Müdürlük dilekçeyi yetkili idareye yollar ve kişiye “dilekçeniz şuraya gönderildi” diye yazar."
+    },
+    {
+     "b": "Hangi dilekçe incelenmez?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Kanun üç hâl sayar. Birincisi belli bir konusu olmayandır; idare neyi inceleyeceğini bilemez. İkincisi yargının görevine girendir; idare mahkemenin yerine karar veremez. Üçüncüsü zorunlu ögelerden biri eksik olandır.",
+      "Yanlış makama verilmek bu listede yoktur, çünkü onun çözümü yönlendirmedir. Sınav iki maddeyi karıştırtmak ister."
+     ],
+     "ornek": "“Mahkeme kararını kaldırın” diye idareye yazılan dilekçe yargının görevine girer ve incelenemez. “Belgem kayboldu, yenisini verin” diye yanlış birime yazılan dilekçe ise yönlendirilir.",
+     "dikkat": "Eksik imza m.6, yanlış makam m.5 konusudur."
+    },
+    {
+     "b": "Cevap süresi ve Meclis yolu",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "İdare en geç otuz gün içinde gerekçeli cevap verir. İş bu sürede bitmese de susamaz; işin hangi aşamada olduğunu yazar, sonuç çıkınca yeniden bildirir. “İnceleniyor” cevabı son cevap değildir.",
+      "Meclise gelen dilekçeye Dilekçe Komisyonu bakar. Komisyon altmış gün içinde sonuçlandırır. Bir kuruma soru sorarsa kurum otuz gün içinde yanıtlar. Yani altmış gün Komisyonun, otuz gün idarenindir."
+     ],
+     "ornek": "Dilekçe 1 Mart'ta idareye ulaştı. Cevap en geç 31 Mart'ta verilmelidir. İnceleme bitmemişse o güne kadar aşama bildirilir.",
+     "dikkat": "Otuz gün takvim günüdür; “iş günü” yazmaz. İş günü 4982 sayılı Kanunda geçer."
+    }
+   ],
    "temel": [
     "Dilekçe, devlete yazıyla derdini anlatmaktır. Kendin için de, herkesi ilgilendiren bir konu için de yazabilirsin.",
     "Üç şey olmazsa dilekçe incelenmez: ad ve soyad, imza, adres.",
