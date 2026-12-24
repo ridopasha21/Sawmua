@@ -1,0 +1,558 @@
+{
+ "id": "yergenel",
+ "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmaları Genel Yönetmeliği",
+ "kisa": "Yer Değiştirme (Genel)",
+ "belge": "21.5.836525",
+ "aciklama": "Bütün memurlar için hizmet bölgeleri, zorunlu süre ve mazeretler. Bakanlık taşra personelinin yönetmeliği ayrı derstir.",
+ "konular": [
+  {
+   "id": "bolge",
+   "ad": "Hizmet bölgeleri, süreler ve dönem",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "8",
+    "9",
+    "16",
+    "17",
+    "18",
+    "19",
+    "22",
+    "23",
+    "28"
+   ],
+   "amac": "Genel Yönetmelikteki bölge düzenini, zorunlu süreyi ve bölge hizmetinden sayılan zamanları bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden bölge var?",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "Herkes büyük şehirde kalmak isterse uzak yerler memursuz kalır. Bölge düzeni bu yükü paylaştırır.",
+      "İller ekonomik, sosyal, kültürel ve ulaşım yönünden benzerliklerine göre gruplanır."
+     ]
+    },
+    {
+     "b": "Bölge sayısı ve süre",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Yönetmelik ülkeyi gelişmişlik sırasına göre altı bölgeye ayırır. Kurum kendi hizmetine göre başka bir ayrım yapabilir, ama üçten az ve altıdan çok bölge kuramaz.",
+      "Her bölgedeki zorunlu süreyi de kurum belirler; iki yıldan az olamaz."
+     ],
+     "ornek": "Bir kurum dört bölge kurup sürelerini üç yıl olarak belirleyebilir. İki bölge kuramaz."
+    },
+    {
+     "b": "Atama ne zaman yapılır?",
+     "m": [
+      "8",
+      "16"
+     ],
+     "p": [
+      "Kural haziran–eylül dönemidir. İşin yoğun mevsimi bu aylara denk gelen hizmetlerde mart ve ekim esas alınır.",
+      "Memur süresini doldurduğu hâlde kadro olmadığı için gidemezse fazla kalan süre, birinci bölge dışında, bir üst bölgenin süresinden düşülür."
+     ],
+     "dikkat": "Emekliliğe bir yıl kalan memur, nisan ayı içinde isterse ve sakınca yoksa yerinde bırakılabilir."
+    },
+    {
+     "b": "Bölge hizmetinden sayılan günler",
+     "m": [
+      "22",
+      "23"
+     ],
+     "p": [
+      "Yıllık izin, mazeret izni, hastalık izninin altı ayı aşmayan kısmı ve başarılı hizmet içi eğitim sayılır.",
+      "Aylıksız izin sayılmaz. Yetiştirilmek için yurt dışında geçirilen süre de sayılmaz."
+     ],
+     "ornek": "Bir yıl içinde 60 gün geçici görevle başka ile giden memurun bu 60 günü kendi kadrosunun bölgesinden sayılır."
+    },
+    {
+     "b": "Bakanlık personeli için uyarı",
+     "m": [
+      "28"
+     ],
+     "p": [
+      "Gümrük ve Dış Ticaret Bölge Müdürlüklerinde yer değiştirmeye tabi personelin kuralları, bu Yönetmeliğe bağlı olmaksızın Bakanlığın özel yönetmeliğinde belirlenir.",
+      "Yine de genel ilkeler sorulur; iki metnin sayılarını karıştırmamak gerekir."
+     ],
+     "dikkat": "Bakanlığın yönetmeliği Akademi’de ayrı derstir."
+    }
+   ],
+   "temel": [
+    "Memur aynı kurum içinde bölgeden bölgeye belirli sürelerle atanır.",
+    "Türkiye altı hizmet bölgesine ayrılmıştır; kurumlar kendi bölgelerini ayrıca belirleyebilir.",
+    "Amaç memurların ülkeye adil ve dengeli dağılmasıdır."
+   ],
+   "sinav": [
+    "Kurumun belirleyeceği bölge sayısı en az üç, en çok altıdır (m.5).",
+    "Zorunlu çalışma süresi en az iki yıldır (m.5).",
+    "Atamalar haziran–eylül döneminde yapılır (m.8).",
+    "Yurt dışında geçen süre birinci bölge hizmetinden sayılır (m.18).",
+    "Aylıksız izin süresi bölge hizmetinden sayılmaz (m.23).",
+    "Gümrük ve Dış Ticaret Bölge Müdürlükleri personeli ayrı yönetmeliğe tabidir (m.28)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Bölgeyi ve süreyi kurumlar belirler, ama sınır bu Yönetmeliktedir: en az üç bölge, en az iki yıl."
+    },
+    {
+     "m": "18",
+     "p": "Yurt dışı görevinden dönen ile yetiştirilmek için yurt dışına giden aynı değildir. İkincisinin süresi bölge hizmetinden sayılmaz (m.23)."
+    },
+    {
+     "m": "22",
+     "p": "Geçici görev yılda 90 güne kadar kadronun bulunduğu bölgeden, aşarsa geçirildiği yerden sayılır."
+    },
+    {
+     "m": "28",
+     "p": "Bölge müdürlüğü personelinin sorusu bu metinden değil, Bakanlığın kendi yönetmeliğinden cevaplanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bölge hizmetinden sayılır mı?",
+     "basliklar": [
+      "Süre",
+      "Sayılır mı?"
+     ],
+     "satirlar": [
+      [
+       "Yıllık izin ve mazeret izni",
+       "Evet"
+      ],
+      [
+       "657 m.105’teki izinlerin altı ayı aşan kısmı",
+       "Hayır"
+      ],
+      [
+       "Hizmet içi eğitimde başarılı geçen süre",
+       "Evet"
+      ],
+      [
+       "Aylıksız izin",
+       "Hayır"
+      ],
+      [
+       "Yetiştirilmek için yurt dışında geçen süre",
+       "Hayır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "4",
+     "alinti": "altıyı geçmemek ve en az üç bölge olmak üzere",
+     "anlam": "Bölge sayısı."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "her yılın Haziran - Eylül döneminde yapılır",
+     "anlam": "Dönem."
+    },
+    {
+     "m": "18",
+     "f": "",
+     "alinti": "yurt dışında geçirilen süreler birinci bölge hizmetinden",
+     "anlam": "Yurt dışı görevi."
+    },
+    {
+     "m": "23",
+     "f": "",
+     "alinti": "aylıksız izin almak suretiyle geçirilen süreler",
+     "anlam": "Sayılmayan süre."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "yergenel-bolge-k1",
+     "deste": "sayi",
+     "on": "Türkiye kaç hizmet bölgesine ayrılmıştır?",
+     "arka": "Altı",
+     "m": "5"
+    },
+    {
+     "id": "yergenel-bolge-k2",
+     "deste": "sure",
+     "on": "Zorunlu çalışma süresi en az ne kadardır?",
+     "arka": "İki yıl",
+     "m": "5"
+    },
+    {
+     "id": "yergenel-bolge-k3",
+     "deste": "sure",
+     "on": "Atama dönemi hangi aylardır?",
+     "arka": "Haziran–eylül",
+     "m": "8"
+    },
+    {
+     "id": "yergenel-bolge-k4",
+     "deste": "sayi",
+     "on": "Geçici görevin kendi bölgesinden sayılan yıllık sınırı?",
+     "arka": "90 gün",
+     "m": "22"
+    },
+    {
+     "id": "yergenel-bolge-k5",
+     "deste": "kavram",
+     "on": "Aylıksız izin bölge hizmetinden sayılır mı?",
+     "arka": "Hayır",
+     "m": "23"
+    },
+    {
+     "id": "yergenel-bolge-k6",
+     "deste": "kavram",
+     "on": "Yurt dışı görevinde geçen süre hangi bölgeden sayılır?",
+     "arka": "Birinci bölgeden, artanı bir alt bölgeden",
+     "m": "18"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Süreler nereye yazılır?",
+    "merkez": "Bölge hizmeti",
+    "gruplar": [
+     {
+      "ad": "Sayılır",
+      "ogeler": [
+       {
+        "ad": "Yıllık ve mazeret izni",
+        "m": "22"
+       },
+       {
+        "ad": "90 güne kadar geçici görev",
+        "m": "22"
+       },
+       {
+        "ad": "Başarılı hizmet içi eğitim",
+        "m": "22"
+       }
+      ]
+     },
+     {
+      "ad": "Sayılmaz",
+      "ogeler": [
+       {
+        "ad": "Aylıksız izin",
+        "m": "23"
+       },
+       {
+        "ad": "Yetiştirilmek için yurt dışı",
+        "m": "23"
+       },
+       {
+        "ad": "m.105 izninin 6 ayı aşan kısmı",
+        "m": "23"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Üç–altı bölge, iki yıl, doksan gün."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Maaşsız geçen gün bölgeye yazılmaz."
+    }
+   ],
+   "tuzak": [
+    "Gümrük bölge müdürlüğünde çalışan memura bu Yönetmeliğin değil, özel yönetmeliğin kuralı uygulanır.",
+    "Yurt dışına görevle gitmek ile yetişmeye gitmek ayrı sonuç doğurur."
+   ]
+  },
+  {
+   "id": "mazeret",
+   "ad": "Mazeret ve hizmet gereği yer değiştirme",
+   "dk": 30,
+   "maddeler": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "14/A",
+    "26",
+    "27"
+   ],
+   "amac": "Zorunlu süre dolmadan yer değiştirmenin hangi nedenlerle ve hangi belgeyle yapılabildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Süre dolmadan yer değişir mi?",
+     "m": [
+      "10",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Kural olarak zorunlu süre beklenir. İki istisna vardır: hizmetin gereği ve memurun mazereti.",
+      "Hizmet gereği atamada soruşturma sonunda memurun orada kalması sakıncalı bulunmuş olmalıdır. Eksik kalan süre başka yerde tamamlatılır."
+     ]
+    },
+    {
+     "b": "Sağlık mazereti",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Memurun kendisi, eşi, annesi, babası, bakmakla yükümlü olduğu çocukları ve vasisi olduğu kardeşi için istenebilir.",
+      "Rapor, tedavinin orada mümkün olmadığını ya da yerin sağlığı tehlikeye düşürdüğünü göstermelidir."
+     ],
+     "ornek": "Memurun annesinin tedavisi yalnız başka ilde yapılabiliyorsa üniversite hastanesinin kurul raporuyla istekte bulunulur.",
+     "dikkat": "Önce aynı bölge içinde başka bir yer aranır; olmazsa başka bölgeye geçilir."
+    },
+    {
+     "b": "Aile birliği mazereti",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Eş kamu personeliyse iki kurumun durumu ve ihtiyacı birlikte değerlendirilir. Eş özel sektörde ya da kendi adına çalışıyorsa son iki yılda 360 gün primi ve hâlen çalışıyor olması gerekir.",
+      "Eşin milletvekili, belediye başkanı, muhtar ya da noter olması da mazerettir."
+     ],
+     "ornek": "Eşi iki yılda 400 gün prim ödemiş ama başvuru günü işten ayrılmışsa bu şart sağlanmaz."
+    },
+    {
+     "b": "Can güvenliği mazereti",
+     "m": [
+      "14/A"
+     ],
+     "p": [
+      "Memurun, eşinin ya da bakmakla yükümlü olduğu çocuğunun tehdit altında kalacağı adli veya mülki makam belgesiyle gösterilir.",
+      "6284 sayılı Kanun uyarınca işyerinin değiştirilmesine karar verilen memur için de aynı yol vardır."
+     ],
+     "dikkat": "Bu atama haziran–eylül dönemini beklemez."
+    },
+    {
+     "b": "Mazeretin sürmesi ve bitmesi",
+     "m": [
+      "12",
+      "27"
+     ],
+     "p": [
+      "Sağlık ve aile birliği mazeretinin sürdüğü her yıl ocak ayında yeniden belgelenir. Mazeret biterse eksik kalan zorunlu süre tamamlanır.",
+      "Belgenin gerçek dışı olduğu anlaşılırsa atama iptal edilir ve soruşturma açılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Süre dolmadan iki yolla yer değişir: hizmetin gereği ya da memurun mazereti.",
+    "Üç mazeret vardır: sağlık, aile birliği ve can güvenliği.",
+    "Mazeret belgeyle kanıtlanır."
+   ],
+   "sinav": [
+    "Sağlık ve can güvenliği atamaları döneme bağlı değildir (m.12).",
+    "Sağlık ve aile birliği mazeretinin sürdüğü her yıl ocakta belgelenir (m.12).",
+    "Sağlık raporu eğitim ve araştırma ya da üniversite hastanesinden alınır (m.13).",
+    "Özel sektörde çalışan eş için son iki yılda 360 gün prim ve hâlen çalışma aranır (m.14).",
+    "Can güvenliği adli ya da mülki makam belgesiyle gösterilir (m.14/A).",
+    "Gerçek dışı belgeyle yapılan atama iptal edilir (m.27)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Dönem dışında atanma sağlık ve can güvenliği için yazılmıştır; aile birliği bu cümlede yoktur."
+    },
+    {
+     "m": "12",
+     "p": "Mazeret bitince eksik kalan zorunlu süre silinmez, tamamlanır."
+    },
+    {
+     "m": "14",
+     "p": "Eşlerden ikisi de aynı kurumdaysa memurun değil, kurumun daha çok ihtiyaç duyduğu yer esas alınır."
+    },
+    {
+     "m": "11",
+     "p": "Hizmet gereği atamada soruşturma yapılmış ve memurun orada kalmasında sakınca görülmüş olmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç mazeret",
+     "basliklar": [
+      "Mazeret",
+      "Belge",
+      "Dönem beklenir mi?",
+      "Her yıl ocakta belge"
+     ],
+     "satirlar": [
+      [
+       "Sağlık",
+       "Sağlık kurulu raporu",
+       "Hayır",
+       "Evet"
+      ],
+      [
+       "Aile birliği",
+       "Eşin çalıştığına ve evliliğe ilişkin belge",
+       "Evet",
+       "Evet"
+      ],
+      [
+       "Can güvenliği",
+       "Adli veya mülki makam belgesi",
+       "Hayır",
+       "Aranmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "her yıl Ocak ayında alacağı belgeyle belgelendirmek zorundadır",
+     "anlam": "Ocak kuralı."
+    },
+    {
+     "m": "12",
+     "f": "4",
+     "alinti": "Sağlık ve can güvenliği mazeretlerine dayalı olarak yapılacak yer değiştirme suretiyle atamalar, atanma dönemine tabi değildir",
+     "anlam": "Dönem istisnası."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "eğitim ve araştırma hastanesi veya üniversite hastanesinden alınacak sağlık kurulu raporu",
+     "anlam": "Rapor."
+    },
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "son iki yıl içinde 360 gün sosyal güvenlik primi",
+     "anlam": "Prim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "yergenel-mazeret-k1",
+     "deste": "kavram",
+     "on": "Üç mazeret hangileridir?",
+     "arka": "Sağlık, aile birliği, can güvenliği",
+     "m": "12"
+    },
+    {
+     "id": "yergenel-mazeret-k2",
+     "deste": "sure",
+     "on": "Mazeretin sürdüğü ne zaman belgelenir?",
+     "arka": "Her yıl ocak ayında",
+     "m": "12"
+    },
+    {
+     "id": "yergenel-mazeret-k3",
+     "deste": "sayi",
+     "on": "Eş için aranan prim günü?",
+     "arka": "Son iki yılda 360 gün",
+     "m": "14"
+    },
+    {
+     "id": "yergenel-mazeret-k4",
+     "deste": "makam",
+     "on": "Can güvenliği belgesini kim verir?",
+     "arka": "Adli veya mülki idare makamları",
+     "m": "14/A"
+    },
+    {
+     "id": "yergenel-mazeret-k5",
+     "deste": "makam",
+     "on": "Sağlık raporu nereden alınır?",
+     "arka": "Eğitim ve araştırma ya da üniversite hastanesinden",
+     "m": "13"
+    },
+    {
+     "id": "yergenel-mazeret-k6",
+     "deste": "kavram",
+     "on": "Belge gerçek dışıysa ne olur?",
+     "arka": "İşlem iptal edilir, soruşturma yapılır",
+     "m": "27"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi mazerete dayanabilirim?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Tehdit altında kaldığını gösteren adli veya mülki makam belgesi var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Tedavinin orada mümkün olmadığını gösteren sağlık kurulu raporu var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "s"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "e": {
+      "soru": "Eşinin çalıştığı yerle ilgili şartlar sağlanıyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "f"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Can güvenliği; dönem beklenmez.",
+      "m": "14/A"
+     },
+     "s": {
+      "sonuc": "Sağlık; dönem beklenmez.",
+      "m": "13"
+     },
+     "f": {
+      "sonuc": "Aile birliği mazereti.",
+      "m": "14"
+     },
+     "n": {
+      "sonuc": "Mazeret yok; zorunlu sürenin dolması beklenir.",
+      "m": "10"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "kısaltma",
+     "metin": "SAC: Sağlık, Aile, Can."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "İki yıl, 360 gün, her ocak."
+    }
+   ],
+   "tuzak": [
+    "Öğrenim durumu bu Yönetmelikte sayılan mazeretlerden değildir.",
+    "Sağlık mazereti yalnız memurun kendi hastalığını kapsamaz."
+   ]
+  }
+ ]
+}

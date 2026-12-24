@@ -202,6 +202,12 @@ DERS = [
     (r'2 sayılı genel kadro', 'cbk2'),
     (r'3 sayılı üst kademe', 'cbk3'),
     (r'merkez[iî] yönetim harcama belgeleri', 'harcama'),
+    (r'kamu zararlarının tahsiline', 'zarar'),
+    (r'devlet memurlarının şik[aâ]yet ve müracaat', 'sikayet'),
+    (r'devlet memurlarının yarım zamanlı', 'yarimzaman'),
+    (r'devlet memurlarının yer değiştirme', 'yergenel'),
+    (r'yetiştirilmek amacıyla yurt ?dışına', 'yurtdisi'),
+    (r'kamu görevlerine i̇?lk defa', 'ilkatama'),
 ]
 
 

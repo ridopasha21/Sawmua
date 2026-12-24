@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye altı memur yönetmeliği dersi
+
+- Altı yeni ders: Kamu Zararlarının Tahsili, Devlet Memurlarının Şikâyet ve Müracaatları, Yarım Zamanlı Çalışma, Yer Değiştirme (genel yönetmelik), Yurt Dışına Gönderilecek Memurlar, Kamu Görevlerine İlk Defa Atanacaklar İçin Sınavlar.
+- 8 konu, 46 soru. Akademi’de artık 103 ders, 1865 soru var.
+- Danıştayın iptal ettiği hükümler (ilk atama yönetmeliğinin 23. ve 25. maddelerinde) derse alınmadı.
+
 ## 24.12.2026: Akademi’ye kadro, üst kademe atama ve harcama belgeleri dersleri
 
 - Üç yeni ders: 2 sayılı Genel Kadro ve Usûlü Hakkında Cumhurbaşkanlığı Kararnamesi, 3 sayılı Üst Kademe Kamu Yöneticileri ve Atama Usûlleri Hakkında Cumhurbaşkanlığı Kararnamesi, Merkezî Yönetim Harcama Belgeleri Yönetmeliği.

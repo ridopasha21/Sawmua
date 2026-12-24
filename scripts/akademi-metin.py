@@ -59,6 +59,12 @@ BELGELER = {
     '19.5.3': ('Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usûllerine Dair Cumhurbaşkanlığı Kararnamesi', 8),
     '19.5.2': ('Genel Kadro ve Usûlü Hakkında Cumhurbaşkanlığı Kararnamesi', 10),
     '7.5.9815': ('Merkezî Yönetim Harcama Belgeleri Yönetmeliği', 50),
+    '21.5.200611058': ('Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik', 20),
+    '21.5.836525': ('Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik', 20),
+    '3.5.85743': ('Devlet Memurlarının Şikâyet ve Müracaatları Hakkında Yönetmelik', 8),
+    '21.5.10108': ('Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik', 8),
+    '3.5.77756': ('Yetiştirilmek Amacıyla Yurt Dışına Gönderilecek Devlet Memurları Hakkında Yönetmelik', 15),
+    '21.5.20023975': ('Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
 # Cumhurbaşkanı kararlarının metni sitede yalnız PDF’tedir (pdftotext gerekir).
