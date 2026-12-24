@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Gümrük Kanunu’na 37 yeni soru
+
+- Gümrük Kanunu 118 sorudan 155’e çıktı: karar süresi, bilgilerin gizliliği, geçici depolama, şartlı muafiyet, transit, antrepo, dahilde ve hariçte işleme, serbest bölge, imha, tasfiye, geri verme. Toplam 973 soru.
+
 ## 24.12.2026: Ana sayfaya dayanışma kartı
 
 - Ana sayfanın altına, sitenin meslek dayanışmasından doğduğunu ve gümrük camiasına ücretsiz kalacağını anlatan fotoğraflı kart eklendi. Fotoğraf, proje sahibinin isteğiyle yayımlandı.
