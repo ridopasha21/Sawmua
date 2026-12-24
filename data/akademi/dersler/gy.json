@@ -556,8 +556,15 @@
     "333",
     "334",
     "346",
+    "519",
     "526",
-    "538"
+    "536",
+    "538",
+    "545",
+    "551",
+    "553",
+    "555",
+    "556"
    ],
    "amac": "Altı antrepo tipini “kim işletir, kim sorumludur” sorusuyla ayırt etmek; devir, süre, sayım ve teminat kurallarını bilmek.",
    "temel": [
@@ -1840,6 +1847,248 @@
     "Kapatma başvurusunun üç ayı izin süresine eklenen yeni bir ihracat süresi değildir; ihracat izin süresi içinde yapılır.",
     "Süre sonu belge tarihiyle aynı gün değil, ayın son günüdür.",
     "Geçici ithal eşyası onarılıp geliştirilemez; yalnız olağan bakım yapılabilir."
+   ]
+  },
+  {
+   "id": "ozel",
+   "ad": "Diplomatik eşya, geri gelen eşya ve posta",
+   "dk": 25,
+   "maddeler": [
+    "434",
+    "436",
+    "437",
+    "438",
+    "439",
+    "440",
+    "441",
+    "443",
+    "444",
+    "446",
+    "447",
+    "449",
+    "451",
+    "452",
+    "453",
+    "457",
+    "459",
+    "460",
+    "462",
+    "468",
+    "469",
+    "474",
+    "476",
+    "477",
+    "482",
+    "483"
+   ],
+   "amac": "Olağan ithalat ve ihracattan ayrılan özel durumları tanımak: elçilik eşyası, ihraç edilip geri gelen eşya, posta kolileri, gemi yakıtı ve kumanyası.",
+   "temel": [
+    "Diplomatın eşyası için kural olarak beyan istenmez. Bu kolaylık karşılıklıdır: karşı ülke bizim diplomatımıza ne tanıyorsa biz de onu tanırız.",
+    "İhraç edilen eşya geri dönebilir. Neden döndüğü belgelenir, ihracat nedeniyle alınan destekler geri verilir.",
+    "Posta kolileri önce ikiye ayrılır: ticari olan ve olmayan. Ticari olmayanın işlemi daha basittir."
+   ],
+   "sinav": [
+    "Diplomatik muafiyet karşılıklılık şartına bağlıdır (m.439).",
+    "Muaf giren eşyanın devri veya satışı Dışişleri Bakanlığının önceden iznine tabidir (m.441).",
+    "Geri getirilme süresi fiilî ihraç tarihinde başlar (m.452).",
+    "Ticari nitelikte olmayan posta eşyasındaki beyan farkından ceza aranmaz (m.474).",
+    "Postanın tahsil ettiği vergiler en geç bir hafta içinde gümrük veznesine yatırılır (m.462).",
+    "Deniz taşımacılığında çıkış bildirimi yüklemeden önce verilir (m.437)."
+   ],
+   "analiz": [
+    {
+     "m": "440",
+     "p": "Diplomatın yanındaki eşya için beyan aranmaz ve eşya muayene edilmez. Şüphe ve yazılı, açık adresli, imzalı ihbar bu kuralın istisnasıdır."
+    },
+    {
+     "m": "453",
+     "p": "Üç yıl aşılırsa hem usulsüzlük cezası hem gümrük vergisi gündeme gelir. Üç yıl dolmadan yalnız verilen süre aşılmışsa ceza vardır, vergi alınmaz."
+    },
+    {
+     "m": "451",
+     "p": "Geri gelen eşyanın vergiden muaf girebilmesi için ihracatta yararlanılan menfaatin iade edildiğini gösteren belge gerekir."
+    },
+    {
+     "m": "476",
+     "p": "Türk bandıralı taşıt, vergisiz aldığı yakıt ve kumanyayı dış sefere çıkacağı limandan itibaren tüketmelidir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Geç gelen eşyanın sonucu",
+     "basliklar": [
+      "Durum",
+      "Usulsüzlük cezası",
+      "Gümrük vergisi"
+     ],
+     "satirlar": [
+      [
+       "Üç yıllık süre aşıldı",
+       "Uygulanır",
+       "Tahsil edilir"
+      ],
+      [
+       "Yalnız verilen süre aşıldı, üç yıl dolmadı",
+       "Uygulanır",
+       "Tahsil edilmez"
+      ]
+     ]
+    },
+    {
+     "ad": "Posta eşyasında beyan",
+     "basliklar": [
+      "Eşya",
+      "Beyan yolu",
+      "Beyan farkında ceza"
+     ],
+     "satirlar": [
+      [
+       "Ticari değil, belgesi var",
+       "Déclaration en Douane",
+       "Aranmaz"
+      ],
+      [
+       "Ticari değil, belgesi yok",
+       "Sözlü beyan formu",
+       "Özel kural yazılmamıştır"
+      ],
+      [
+       "Ticari",
+       "Gümrük beyannamesi",
+       "Kanun m.234’e göre"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "439",
+     "f": "1",
+     "alinti": "yabancı devletler tarafından da karşılıklı olarak gösterilmiş bulunması şarttır",
+     "anlam": "Karşılıklılık şartı."
+    },
+    {
+     "m": "441",
+     "f": "1",
+     "alinti": "Dışişleri Bakanlığının önceden iznine tabidir",
+     "anlam": "Muaf eşyanın devri ve satışı."
+    },
+    {
+     "m": "452",
+     "f": "1",
+     "alinti": "eşyanın fiilen ihraç edildiği tarihtir",
+     "anlam": "Geri getirme süresinin başlangıcı."
+    },
+    {
+     "m": "462",
+     "f": "3",
+     "alinti": "en geç bir hafta içinde",
+     "anlam": "Postanın tahsil ettiği parayı yatırma süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-ozel-k1",
+     "deste": "makam",
+     "on": "Muaf giren diplomatik eşyanın satışına kim izin verir?",
+     "arka": "Dışişleri Bakanlığı",
+     "m": "441"
+    },
+    {
+     "id": "gy-ozel-k2",
+     "deste": "kavram",
+     "on": "Diplomatik muafiyetin temel şartı?",
+     "arka": "Karşılıklılık",
+     "m": "439"
+    },
+    {
+     "id": "gy-ozel-k3",
+     "deste": "sure",
+     "on": "Geri getirme süresi ne zaman başlar?",
+     "arka": "Fiilen ihraç edildiği tarihte",
+     "m": "452"
+    },
+    {
+     "id": "gy-ozel-k4",
+     "deste": "sure",
+     "on": "Posta idaresi vergiyi gümrüğe ne zaman yatırır?",
+     "arka": "En geç 1 hafta içinde",
+     "m": "462"
+    },
+    {
+     "id": "gy-ozel-k5",
+     "deste": "sure",
+     "on": "Düzenli seferli geminin son Türk limanında bekleyişi ne kadara kadar seferin devamı sayılır?",
+     "arka": "3 ay",
+     "m": "482"
+    },
+    {
+     "id": "gy-ozel-k6",
+     "deste": "sure",
+     "on": "Denizyolunda çıkış bildirimi ne zaman verilir?",
+     "arka": "Eşya yüklenmeden önce",
+     "m": "437"
+    },
+    {
+     "id": "gy-ozel-k7",
+     "deste": "kavram",
+     "on": "Posta kolilerinin konulduğu yer ne sayılır?",
+     "arka": "Genel antrepo",
+     "m": "469"
+    },
+    {
+     "id": "gy-ozel-k8",
+     "deste": "kavram",
+     "on": "Elçilik mektubu ne yerine geçer?",
+     "arka": "Beyanname",
+     "m": "440"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Posta kolisinin yolu",
+    "adimlar": [
+     {
+      "ad": "Liste",
+      "sure": "Koli gelince",
+      "ayrinti": "Posta idaresi kolileri listeyle gümrüğe bildirir (m.456)."
+     },
+     {
+      "ad": "Ayırma",
+      "sure": "Muayene memuru",
+      "ayrinti": "Memur ticari ve ticari olmayan eşyayı ayırır (m.457)."
+     },
+     {
+      "ad": "Beyan",
+      "sure": "Eşyaya göre",
+      "ayrinti": "Ticari eşya gümrük beyannamesiyle beyan edilir (m.459)."
+     },
+     {
+      "ad": "Muayene",
+      "sure": "Posta memuru önünde",
+      "ayrinti": "Gerek görülen koli posta memurunun huzurunda açılır (m.460)."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "Vergi ödenince",
+      "ayrinti": "İşlemi biten koli alıcısına verilir (m.461)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "eşleştirme",
+     "metin": "Diplomatta karşılıklılık, geri gelende iade, postada ayırma."
+    },
+    {
+     "tip": "kısa kural",
+     "metin": "Üç yıl geçti, ceza da vergi de geldi."
+    }
+   ],
+   "tuzak": [
+    "Üç yıl dolmadan verilen süre aşılırsa vergi alınmaz ama usulsüzlük cezası yine uygulanır.",
+    "Diplomatın eşyası hiçbir zaman açılamaz demek yanlıştır; şüphe ve usulüne uygun yazılı ihbar istisnadır.",
+    "Ticari posta eşyasında ceza muafiyeti yoktur; muafiyet ticari olmayan eşyaya özgüdür."
    ]
   }
  ]
