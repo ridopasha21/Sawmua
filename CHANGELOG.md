@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’de ortak kanunların soruları
+
+- İdari Yargılama Usulü Kanunu dersine 16, 6183 sayılı Kanun dersine 14, Kabahatler Kanunu dersine 13, Tebligat Kanunu dersine 10 özgün soru eklendi.
+- Sorular bugüne kadar soru yazılmamış maddelerden hazırlandı: dilekçe ve duruşma, yetkili mahkeme, mirasçı ve temsilci sorumluluğu, mal bildirimi, tüzel kişiye tebligat, kabahatte yaş ve kusur.
+- Akademi’de toplam 1165 soru var.
+
 ## 24.12.2026: Akademi’de Gümrük Kanunu ve 657 soruları
 
 - Gümrük Kanunu dersine 27 özgün soru eklendi: serbest bölge, standart değişim, tasfiye, teminat, geri verme ve kaldırma, mesai dışı hizmet.
