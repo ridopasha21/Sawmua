@@ -260,3 +260,10 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - GTİP sörfü, yolcu, taşıt ve tarife karşılaştırma tek üst başlıkta toplansın, ana sayfa kalabalık görünmesin. Başlık için “Mua” veya “Muayene” önerildi; “Muayene” kullanıldı. KEMT varakası da bu başlığın altında.
 - Ana sayfanın başlığı “Gümrük Asistanı” olsun.
 - GTİP tanıtım bölümü gizlensin; sayfa silinmedi, yalnız bağlantıları kalktı.
+
+### 24.12.2026: Bavul Röntgeni’nin gerçekçi hale getirilmesi
+
+- Oyun gerçek bir X-ray ekranı gibi görünsün; bavullar karmaşık, eşyalar üst üste ve farklı açılarda olsun. Kolay, orta ve zor seviye bulunsun; zor seviyede eşya adı cevaptan önce hiçbir yerde görünmesin. (yapıldı)
+- Çalışan bir kontrol paneli, eğitici kartlar, puanlama ve sonuç raporu olsun. (yapıldı)
+- Gerçek görüntü yalnız kullanım hakkı varsa kullanılsın, sentetik görüntü gerçek tarama diye sunulmasın. (uyuldu: bütün görüntüler sentetik)
+- Bu değişiklik proje sahibi onaylamadan yayımlanmaz.
