@@ -8,7 +8,7 @@
   {
    "id": "meslek",
    "ad": "Müşavir, yardımcı ve stajyer: yetki ve şartlar",
-   "dk": 25,
+   "dk": 30,
    "maddeler": [
     "5",
     "225",
@@ -20,6 +20,89 @@
     "Geçici 6"
    ],
    "amac": "Gümrükte kimin kimin adına iş takip edebildiğini ve mesleğe giriş şartlarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Temsilde iki soru sor",
+     "m": [
+      "5",
+      "225"
+     ],
+     "p": [
+      "Kimin adına ve kimin hesabına? Doğrudan temsilde ikisi de eşya sahibidir; temsilci yalnız onun sözcüsüdür. Dolaylı temsilde hesap yine eşya sahibinindir ama temsilci kendi adını koyar.",
+      "Gümrük müşaviri dolaylı temsilcidir. Şirketin yetkili çalışanı ise kendi şirketi için doğrudan temsil yapar. Temsilci hangi temsil türüyle geldiğini söylemek ve belgesini göstermek zorundadır."
+     ],
+     "ornek": "Müşavir M, A şirketinin makinesini beyan ediyor. Beyanı M kendi adına, A'nın hesabına yapar. A'nın temsil belgeli çalışanı yapsaydı A'nın adına ve hesabına yapmış olurdu.",
+     "dikkat": "Yetkisiz temsilde sonuç ağırdır: kişi kendi adına ve kendi hesabına hareket etmiş sayılır."
+    },
+    {
+     "b": "Müşavir, yardımcı, stajyer",
+     "m": [
+      "226"
+     ],
+     "p": [
+      "Müşavir her türlü gümrük işlemini izleyip bitirebilir. Yardımcı bir müşavirin yanında ve onun adına çalışır. Stajyer öğrenir; gümrükte iş takip edemez.",
+      "Yardımcının ya da stajyerin hatasından doğan mali sorumluluk müşavirdedir. Yanında çalıştırdığı kişiyi denetlemek onun işidir."
+     ],
+     "ornek": "Yardımcı yanlış belge verdi, idare vergi kaybına uğradı. Mali sorumluluk, yardımcıyı çalıştıran müşavire aittir."
+    },
+    {
+     "b": "Yardımcı olma yolu",
+     "m": [
+      "227"
+     ],
+     "p": [
+      "Olağan yol dört duraklıdır: genel şartlar, uygun öğrenim, bir yıl staj, sınav. Kaçakçılık, rüşvet, sahtecilik gibi suçlardan hüküm giymek ya da memuriyetten çıkarılmak yolu kapatır.",
+      "Gümrük idaresinden ayrılanlar için iki kısa yol vardır. En az on beş yıl çalışıp ayrılan memur staj yapmadan sınava girer. Bu on beş yılın üç yılını muayene memuru, başmemur ya da müdür yardımcısı olarak geçiren ise stajsız ve sınavsız yardımcı olabilir."
+     ],
+     "ornek": "İki memur da on altı yıl çalışıp emekli oldu. Ayşe dört yıl muayene memurluğu yaptı, Burak hiç yapmadı. Öteki şartlar tamamsa Ayşe sınavsız, Burak sınavla yardımcı olur.",
+     "dikkat": "Kısa yol öğrenim ve sicil şartını kaldırmaz; yalnız staj veya sınavı kaldırır."
+    },
+    {
+     "b": "Müşavir olma yolu",
+     "m": [
+      "228"
+     ],
+     "p": [
+      "Olağan yol, iki yıl yardımcılık ve müşavirlik sınavıdır. Ön lisans mezunu yardımcı olabilir, fakat müşavirlik için aranan öğrenim koşulunda bu yol sayılmaz.",
+      "On yıl çalışıp bunun üç yılını şube müdürlüğü veya gümrük müdürlüğü gibi görevlerde geçirenler stajsız sınava girebilir. Başmüdür, müfettiş, daire başkanı gibi üst görevlerde en az on yıl çalışanlar ise sınavsız müşavir olabilir. Görevden istifa veya emeklilik gerekir."
+     ],
+     "ornek": "On iki yıl çalışıp dört yıl gümrük müdürlüğü yapan kişi ayrıldı. Sınava girebilir ama sınavsız müşavir olamaz. On yıl gümrük müfettişliği yapan kişi için ikinci yol açıktır."
+    },
+    {
+     "b": "İzin belgesi ve şirket",
+     "m": [
+      "227",
+      "228",
+      "229"
+     ],
+     "p": [
+      "Sınavı kazanmak mesleğe başlamak değildir. Başvuru belgeleri tamamlanınca altmış gün içinde izin belgesi verilir; faaliyet ondan sonra başlar.",
+      "Müşavirler şirket kurabilir, yardımcılar da ortak olabilir. Fakat kimse birden fazla müşavirlik şirketine ortak olamaz. Vergi kaybını bilen ya da bilmesi gereken imza sahibi, şirketle birlikte sorumlu olur."
+     ],
+     "ornek": "Sınav sonucu açıklandı, aday ertesi gün beyanname imzaladı. İzin belgesini almadığı için henüz mesleki faaliyette bulunamaz."
+    },
+    {
+     "b": "Beş yıl saklama",
+     "m": [
+      "230"
+     ],
+     "p": [
+      "Müşavir defter, vekâletname, sözleşme, yazışma ve faturalarını beş yıl saklar. Yetkili memur isteyince gösterir. Bu yükümlülük, işlemden yıllar sonra yapılan kontrolde gerçeği bulmak içindir."
+     ],
+     "ornek": "Müşavir, işi biten firmanın vekâletnamesini ertesi yıl imha etti. Firmayla ilişki bitse bile beş yıllık süre dolmamıştır."
+    },
+    {
+     "b": "Disiplin merdiveni ve üç sınav hakkı",
+     "m": [
+      "Geçici 6"
+     ],
+     "p": [
+      "Basamaklar hafiften ağıra dört tanedir: uyarma, kınama, geçici alıkoyma, meslekten çıkarma. Mesleğin onuruna aykırı davranışta ilk kez uyarma, tekrarında kınama uygulanır. Tarafsızlığını bozan veya görevini kusurlu yapan için geçici alıkoyma vardır.",
+      "Geçici alıkoyma en az altı ay, en çok bir yıldır. Uyarma ve kınamayı başmüdür, alıkoymayı Merkez Disiplin Kurulu, çıkarmayı Yüksek Disiplin Kurulu verir. Her sınava en çok üç kez girilebilir."
+     ],
+     "ornek": "Kişi yardımcılık sınavına üç, müşavirlik sınavına bir kez girdi. Müşavirlik için kalan hakkı ikidir; haklar iki sınav için ayrı sayılır."
+    }
+   ],
    "temel": [
     "Eşya sahibi gümrük işini kendisi yapabilir veya bir temsilci tutabilir.",
     "Gümrük müşaviri, başkasının hesabına ama kendi adına iş yapar. Buna dolaylı temsil denir.",
@@ -214,7 +297,7 @@
   {
    "id": "kural",
    "ad": "İş takibi, yükümlülükler ve sınav kuralları",
-   "dk": 25,
+   "dk": 30,
    "maddeler": [
     "561",
     "562",
@@ -231,6 +314,95 @@
     "578"
    ],
    "amac": "Müşavirin günlük çalışma kurallarını ve sınavın nasıl yapıldığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Vekâletname",
+     "m": [
+      "561"
+     ],
+     "p": [
+      "Müşavir, eşya sahibinin iradesini vekâletnameyle gösterir. Kural noter onayıdır. Kamu kurumunun verdiği vekâletnamede noter aranmaz, çünkü belge zaten resmî makamdan çıkar.",
+      "Vekâletnamede adresler, vergi bilgileri, işin kapsamı, karşılıklı sorumluluklar, tarih, varsa süre ve temsil türü bulunur. Posta ve hızlı kargo şirketi, belirlenen miktar ve değerdeki eşyada vekâletnamesiz işlem yapabilir."
+     ],
+     "ornek": "Bir üniversite hastanesi cihaz ithalatı için müşavire vekâlet verdi. Hastane kamu kurumuysa noter onayı istenmez. Özel hastanede istenir."
+    },
+    {
+     "b": "Yardımcının elinden gelen ve gelmeyen",
+     "m": [
+      "561"
+     ],
+     "p": [
+      "Ayırıcı ölçüt şudur: Yardımcı işin yürümesini sağlar ama eşya sahibini hukuken bağlayan adımı atamaz. Beyannameyi verebilir, muayenede bulunabilir, vekâleti varsa işlemi bitmiş eşyayı antrepodan çıkarabilir.",
+      "Tebliğ almak süre başlatır, itiraz etmek hakkı kullanmaktır. Bu iki iş yardımcının yetkisinde değildir. Tek başına iş takip edemez, fatura düzenleyemez."
+     ],
+     "ornek": "Ceza kararı gümrükte yardımcıya uzatıldı. “Yetkilinin yanında çalışıyorum” diyerek tebliğ alamaz; aksi hâlde eşya sahibinin itiraz süresi haberi olmadan işlemeye başlardı."
+    },
+    {
+     "b": "Müşavirin sorumluluğu ve sırrı",
+     "m": [
+      "562",
+      "563"
+     ],
+     "p": [
+      "Müşavir imzaladığı beyannamedeki bilgi ve eklerin doğruluğundan sorumludur. Kanun m.181'in ikinci fıkrası saklıdır. Öğrendiği ticari sırrı mesleği bıraksa bile açıklayamaz; adli veya idari inceleme bunun dışındadır.",
+      "Müşavirlik şirketi dışında bir şirkette çalışıyorsa yalnız o şirketin işini izler. Şirket ortağı olan müşavir ayrıca gerçek kişi olarak çalışamaz. Bağımsız çalışan serbest meslek makbuzu, şirket ise fatura düzenler."
+     ],
+     "ornek": "Müşavir bir otomobil fabrikasının kadrosuna girdi. Fabrikanın eşyasını takip edebilir, akşamları komşu firmanın beyannamesini imzalayamaz."
+    },
+    {
+     "b": "Değişikliği nereye bildirir?",
+     "m": [
+      "563",
+      "564"
+     ],
+     "p": [
+      "Adres, şirket unvanı ya da temsilci değişirse müşavir bir hafta içinde derneğe bildirir, dernek de bir hafta içinde idareye iletir. Yanında çalışanların işe başlama ve ayrılması da bir hafta içinde bildirilir.",
+      "Yeni işe alacağı yardımcı veya stajyerden ilişik kesme belgesi ister. İlk kez işe başlayanlarda bu belge olamaz ve aranmaz. Başka başmüdürlük bölgesinde iş alacaksa başlamadan önce ilgili gümrük müdürlüğüne haber verir."
+     ],
+     "ornek": "Şirket 3 Nisan'da unvan değiştirdi. Bildirim 10 Nisan'a kadar doğrudan bakanlığa değil, müşavirler derneğine yapılır."
+    },
+    {
+     "b": "İki sınavın konusu",
+     "m": [
+      "566",
+      "567"
+     ],
+     "p": [
+      "Yardımcılık sınavında yüzde yirmi genel yetenek ve genel kültür, yüzde seksen gümrük ve kaçakçılık mevzuatı vardır. Müşavirlik sınavında genel yetenek bölümü yoktur; dış ticaret ve kambiyo, uluslararası anlaşmalar, iktisadi ve mali konular, Tarife Cetveli ve İzahname eklenir.",
+      "Yardımcılıkta tek yazılı aşama, müşavirlikte yazılı ve sözlü aşama bulunur. Tarih ve koşullar en az bir ay önce duyurulur."
+     ],
+     "ornek": "Yüz soruluk yardımcılık sınavında yirmi soru genel yetenek ve kültürden, seksen soru mevzuattan gelir. Çalışma zamanını da buna yakın dağıtmak akıllıcadır."
+    },
+    {
+     "b": "Puan, kurul ve itiraz",
+     "m": [
+      "566",
+      "568",
+      "569",
+      "571"
+     ],
+     "p": [
+      "Yazılıda geçme puanı yetmiştir. Sözlüde her üye yüz üzerinden puan verir: bilgi 60, ifade ve muhakeme 20, mesleğe uygunluk 10, genel kültür 10. Üyelerin ortalaması en az yetmiş olmalıdır.",
+      "Kurul beş kişidir: Bakanlıktan dört, dernek başkanlarından bir. Sonuca duyurudan itibaren on gün içinde itiraz edilir; itiraz otuz gün içinde değerlendirilir."
+     ],
+     "ornek": "Beş üyenin puanları 80, 75, 65, 60 ve 75 olsun. Toplam 355, ortalama 71'dir. İki üye yetmişin altında verse de aday başarılıdır."
+    },
+    {
+     "b": "Yetkilendirilmiş gümrük müşaviri farklıdır",
+     "m": [
+      "573",
+      "575",
+      "576",
+      "578"
+     ],
+     "p": [
+      "Müşavir eşya sahibini temsil eder; yetkilendirilmiş gümrük müşaviri ise tespit yapıp rapor yazar. Bu yüzden tarafsız olmalıdır ve dolaylı temsil işi yapamaz. Müşavirlik belgesini sınav yoluyla alanlarda en az yedi yıl belge sahibi olma koşulu da vardır.",
+      "Raporu yanlışsa tespitin kapsamıyla sınırlı olarak vergi ve cezadan yükümlüyle birlikte sorumlu olur. Bizzat yapacağı işi başkasına yaptırırsa yetki belgesi iki yıl, mesleki bilgiyi başka amaçla kullanırsa beş yıl geri alınır."
+     ],
+     "ornek": "Yetkilendirilmiş müşavir, antreposunu denetlediği firmanın aynı zamanda beyannamesini takip etmek istiyor. Bu iki rol birlikte yürümez; hem denetleyen hem temsil eden olamaz.",
+     "dikkat": "Normal müşavir ile yetkilendirilmiş müşaviri aynı kişi sanma. İkincisinin işi temsil değil tespittir."
+    }
+   ],
    "temel": [
     "Müşavir, eşya sahibinden noter onaylı vekâletname alır.",
     "Yardımcı bazı işleri yapar; tebligat alamaz, itiraz edemez, fatura kesemez.",
