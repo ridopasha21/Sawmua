@@ -1369,7 +1369,8 @@
        "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu"
       },
       {
-       "ad": "6502 Sayılı Tüketicinin Korunması Hakkında Kanun"
+       "ad": "6502 Sayılı Tüketicinin Korunması Hakkında Kanun",
+       "ders": "6502"
       },
       {
        "ad": "İşyeri Dışında Kurulan Sözleşmeler Yönetmeliği"
@@ -1390,10 +1391,12 @@
        "ad": "Tüketici Hakem Heyetleri Yönetmeliği"
       },
       {
-       "ad": "5362 Sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu"
+       "ad": "5362 Sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu",
+       "ders": "5362"
       },
       {
-       "ad": "1163 Sayılı Kooperatifler Kanunu"
+       "ad": "1163 Sayılı Kooperatifler Kanunu",
+       "ders": "1163"
       },
       {
        "ad": "4572 Sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun"
@@ -1480,7 +1483,8 @@
        "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu"
       },
       {
-       "ad": "6502 Sayılı Tüketicinin Korunması Hakkında Kanun"
+       "ad": "6502 Sayılı Tüketicinin Korunması Hakkında Kanun",
+       "ders": "6502"
       },
       {
        "ad": "İşyeri Dışında Kurulan Sözleşmeler Yönetmeliği"
@@ -1501,10 +1505,12 @@
        "ad": "Tüketici Hakem Heyetleri Yönetmeliği"
       },
       {
-       "ad": "5362 Sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu"
+       "ad": "5362 Sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu",
+       "ders": "5362"
       },
       {
-       "ad": "1163 Sayılı Kooperatifler Kanunu"
+       "ad": "1163 Sayılı Kooperatifler Kanunu",
+       "ders": "1163"
       },
       {
        "ad": "4572 Sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun"
@@ -2537,7 +2543,8 @@
        "ad": "6102 sayılı Türk Ticaret Kanunu"
       },
       {
-       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun"
+       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun",
+       "ders": "6502"
       },
       {
        "ad": "7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu",
@@ -2782,13 +2789,16 @@
        "ders": "5607"
       },
       {
-       "ad": "1163 sayılı Kooperatifler Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "1163 sayılı Kooperatifler Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "1163"
       },
       {
-       "ad": "5362 sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "5362 sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "5362"
       },
       {
-       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "6502"
       },
       {
        "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
@@ -2881,13 +2891,16 @@
        "ders": "5607"
       },
       {
-       "ad": "1163 sayılı Kooperatifler Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "1163 sayılı Kooperatifler Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "1163"
       },
       {
-       "ad": "5362 sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "5362 sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "5362"
       },
       {
-       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "6502"
       },
       {
        "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",

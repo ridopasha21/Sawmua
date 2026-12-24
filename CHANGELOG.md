@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye tüketici, kooperatif ve esnaf dersleri
+
+- Üç yeni ders: 6502 sayılı Tüketicinin Korunması Hakkında Kanun, 1163 sayılı Kooperatifler Kanunu, 5362 sayılı Esnaf ve Sanatkârlar Meslek Kuruluşları Kanunu.
+- 9 konu, 47 soru. Akademi’de artık 94 ders, 1790 soru var.
+- Kooperatifler Kanunu’nun ceza hükümleri ek maddelerde olduğu için metin betiği bu kanunda ek maddeleri de alıyor.
+
 ## 24.12.2026: Akademi’ye devlet arşivi, istatistik ve perakende ticaret dersleri
 
 - Üç yeni ders: Devlet Arşiv Hizmetleri Hakkında Yönetmelik, 5429 sayılı Türkiye İstatistik Kanunu, 6585 sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun.
