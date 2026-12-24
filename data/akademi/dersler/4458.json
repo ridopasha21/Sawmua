@@ -546,12 +546,13 @@
       "50"
      ],
      "p": [
-      "Eşya sonsuza kadar bekleyemez. Özet beyanın verildiği tarihten itibaren denizyoluyla gelen eşyada kırk beş gün, diğer yollarla gelende yirmi gün içinde bir işlem veya kullanım seçilir ve buna ilişkin işlemler tamamlanır. Gemiyle gelen eşyanın süresinin uzun olması mantıklıdır; yük büyüktür, belge trafiği ağırdır.",
+      "Eşya sonsuza kadar bekleyemez. Kanuna göre özet beyanın verildiği tarihten itibaren denizyoluyla gelen eşyada kırk beş gün, diğer yollarla gelende yirmi gün içinde bir işlem veya kullanım seçilir ve buna ilişkin işlemler tamamlanır. Gemiyle gelen eşyanın süresinin uzun olması mantıklıdır; yük büyüktür, belge trafiği ağırdır.",
+      "Uygulamada özet beyan çoğunlukla eşya gelmeden verilir. O zaman süre yolda geçip gitmesin diye Gümrük Yönetmeliği m.77 başlangıcı kaydırır: özet beyan eşya sunulmadan önce verilmişse 45 ve 20 günlük süreler eşyanın gümrüğe sunulduğu tarihte başlar.",
       "İdare bu süreleri kısaltabilir ya da uzatabilir; uzatma gerçek ihtiyacı aşamaz. Yolcu ambarına konulan yolcu eşyası için süre üç aydır.",
       "Süre içinde gerekli işlemlere başlanmamış eşya, adli veya idari bir takibata konu değilse tasfiye edilir."
      ],
-     "ornek": "Uçakla gelen yedek parçanın özet beyanı 1 Haziran'da verildi. Süre yirmi gündür. Aynı parça gemiyle gelseydi kırk beş gün olacaktı.",
-     "dikkat": "Süre, eşyanın gelişinden ya da sunulmasından değil, özet beyanın verildiği tarihten başlar."
+     "ornek": "Uçakla gelen yedek parçanın özet beyanı 1 Haziran'da verildi, parça 2 Haziran'da gümrüğe sunuldu. Yirmi günlük süre 2 Haziran'dan başlar. Aynı parça gemiyle gelseydi kırk beş gün olacaktı.",
+     "dikkat": "Soru “Kanun m.46'ya göre” diye soruyorsa başlangıç özet beyanın verildiği tarihtir. Özet beyanın eşyadan önce verildiği bir olay anlatılıyorsa Yönetmelik m.77'deki sunma tarihi kuralını hatırla."
     },
     {
      "b": "Beyanın dört yolu ve beyannamenin gücü",
@@ -635,7 +636,7 @@
    ],
    "sinav": [
     "Özet beyan eşya Türkiye Gümrük Bölgesine getirilmeden önce giriş gümrük idaresine verilir (m.35/A).",
-    "İşlemlerin tamamlanma süresi: denizyolunda özet beyandan itibaren 45 gün, diğer yollarda 20 gün (m.46).",
+    "İşlemlerin tamamlanma süresi: denizyolunda özet beyandan itibaren 45 gün, diğer yollarda 20 gün (m.46); özet beyan eşyadan önce verildiyse süre sunma tarihinde başlar (Yönetmelik m.77).",
     "Beyan yazılı, bilgisayar yoluyla, sözlü veya bir tasarrufla yapılabilir (m.59).",
     "Aksine hüküm yoksa esas alınacak tarih tescil tarihidir (m.61).",
     "Muayene bildirildikten, yanlışlık tespit edildikten veya eşya teslim edildikten sonra kural olarak düzeltme izni verilmez (m.63).",
