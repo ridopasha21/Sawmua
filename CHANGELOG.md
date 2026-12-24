@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’de öğretmen anlatımı (Gümrük Yönetmeliği ve 657)
+
+- Gümrük Yönetmeliği dersinin sekiz konusuna 53, 657 sayılı Kanun dersinin beş konusuna 32 parçalık öğretmen anlatımı eklendi.
+- İki dersin eski anlatımları güncel metinle karşılaştırıldı; yanlış hüküm bulunmadı.
+
 ## 24.12.2026: Akademi’de öğretmen anlatımı (Gümrük Kanunu ve Kaçakçılık)
 
 - Derslere “Öğretmen anlatımı” bölümü eklendi. Konu baştan sona, gerekçesiyle, günlük işten örneklerle, hesaplarla ve “Dikkat” notlarıyla anlatılır. Her parçanın altında dayandığı maddeler yazar.
