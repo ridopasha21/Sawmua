@@ -1,0 +1,1310 @@
+{
+ "id": "5271",
+ "ad": "5271 sayılı Ceza Muhakemesi Kanunu",
+ "kisa": "CMK",
+ "belge": "1.5.5271",
+ "aciklama": "Genel hükümler ve soruşturma: tanık, yakalama, tutuklama, arama, elkoyma, ifade ve iddianame.",
+ "konular": [
+  {
+   "id": "temel",
+   "ad": "Kavramlar, süreler ve tanık",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "39",
+    "40",
+    "43",
+    "44",
+    "45",
+    "46",
+    "48",
+    "52",
+    "54",
+    "60",
+    "63"
+   ],
+   "amac": "Ceza yargılamasının evrelerini ve kişilerin adını doğru kullanmak; tanığın hak ve yükümlülüklerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İki evre",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Soruşturma, yetkili makamın suç şüphesini öğrenmesiyle başlar. Bu evrede deliller toplanır ve kişi şüphelidir.",
+      "Mahkeme iddianameyi kabul edince kovuşturma başlar ve aynı kişi artık sanık olur. Kovuşturma, hüküm kesinleşinceye kadar sürer; ilk derece kararının verilmesiyle bitmez."
+     ],
+     "ornek": "İddianame 1 Mart’ta yazıldı, 10 Mart’ta kabul edildi. Kişi 9 Mart’ta hâlâ şüphelidir."
+    },
+    {
+     "b": "Suçüstü ve toplu suç",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Suçüstü üç biçimde olur: suç işlenirken, hemen ardından izlenerek ya da pek az önce işlendiğini gösteren eşyayla yakalanma.",
+      "Toplu suç üç veya daha fazla kişinin işlediği suçtur. Aralarında önceden anlaşma aranmaz. Bu kavram gözaltı süresinin uzamasında işe yarar."
+     ],
+     "dikkat": "İki kişinin birlikte işlediği suç toplu suç değildir."
+    },
+    {
+     "b": "Sürelerin hesabı",
+     "m": [
+      "39",
+      "40"
+     ],
+     "p": [
+      "Gün sayılırken tebliğ günü hesaba katılmaz. Hafta ve ay olarak verilen sürede aynı adlı ya da aynı sayılı güne gidilir ve mesai bitiminde süre dolar.",
+      "Son gün tatilse süre tatilin ertesi günü biter. Kusuru olmadan süreyi kaçıran kişi eski hâle getirme isteyebilir."
+     ],
+     "ornek": "İki haftalık itiraz süresi olan karar çarşamba günü tebliğ edildi. Süre, iki hafta sonraki çarşamba günü mesai bitiminde dolar."
+    },
+    {
+     "b": "Tanık çağrısı ve dinlenmesi",
+     "m": [
+      "43",
+      "44",
+      "52",
+      "54"
+     ],
+     "p": [
+      "Tanık çağrı kâğıdıyla çağrılır ve gelmezse ne olacağı orada yazar. Mazeretsiz gelmeyen zorla getirilir, yol açtığı gider ondan alınır.",
+      "Tanıklar birbirini etkilemesin diye ayrı ayrı dinlenir. Tanıklıktan önce yemin edilir; soruşturmada savcı da yemin verir."
+     ],
+     "ornek": "Kaçakçılık davasında tutanağı düzenleyen muayene memuru tanık olarak çağrılırsa mazeretini bildirmeden gelmemezlik edemez."
+    },
+    {
+     "b": "Kim çekinebilir?",
+     "m": [
+      "45",
+      "46",
+      "48",
+      "60"
+     ],
+     "p": [
+      "Nişanlı, eş, eski eş, üstsoy, altsoy, belli dereceye kadar hısımlar ve evlatlık bağı olanlar çekinebilir. Hak önceden hatırlatılır ve dinleme sırasında bile kullanılabilir.",
+      "Avukat, hekim, mali müşavir ve noter gibi kişiler mesleği nedeniyle öğrendiğini söylemekten çekinebilir. Hiç kimse kendisini suçlayacak soruya cevap vermek zorunda değildir."
+     ],
+     "ornek": "Sanığın kuzeni dördüncü derece kan hısımıdır; hısımlık nedeniyle çekinemez.",
+     "dikkat": "Memur olmak tek başına tanıklıktan çekinme sebebi değildir."
+    },
+    {
+     "b": "Bilirkişi",
+     "m": [
+      "63"
+     ],
+     "p": [
+      "Bilirkişi uzmanlık veya teknik bilgi gerektiren konuda dinlenir. Eşyanın kimyasal bileşimi buna örnektir.",
+      "Hâkimin hukuk bilgisiyle çözeceği konu bilirkişiye sorulmaz. Soruşturmada bu yetkiyi savcı da kullanabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Yargılamanın iki evresi vardır: soruşturma ve kovuşturma. Sınır, iddianamenin kabulüdür.",
+    "Kişi soruşturmada şüpheli, kovuşturmada sanıktır.",
+    "Tanık gelmek, doğru söylemek ve yemin etmek zorundadır; bazı kişiler çekinebilir."
+   ],
+   "sinav": [
+    "Soruşturma suç şüphesinin öğrenilmesiyle başlar, iddianamenin kabulüyle biter (m.2).",
+    "İfadeyi kolluk veya savcı alır; sorguyu hâkim veya mahkeme yapar (m.2).",
+    "Şüphelinin avukatı müdafi, suçtan zarar görenin avukatı vekildir (m.2).",
+    "Toplu suç, üç veya daha fazla kişinin işlediği suçtur; iştirak iradesi aranmaz (m.2).",
+    "Gün ile belirlenen süre tebliğin ertesi günü başlar (m.39).",
+    "Üçüncü derece dahil kan hısımları tanıklıktan çekinebilir (m.45).",
+    "Hukuk bilgisiyle çözülebilecek konuda bilirkişiye başvurulmaz (m.63)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Suçüstü yalnız suç işlenirken yakalanmak değildir; hemen sonra izlenerek ya da pek az önce işlendiğini gösteren eşyayla yakalanmak da suçüstüdür."
+    },
+    {
+     "m": "39",
+     "p": "Haftalık ve aylık süreler, son günün mesai saati bitiminde dolar."
+    },
+    {
+     "m": "45",
+     "p": "Boşanmış eş de tanıklıktan çekinebilir; evlilik bağının sürmesi aranmaz."
+    },
+    {
+     "m": "60",
+     "p": "Sebepsiz çekinen tanığa en çok üç ay disiplin hapsi verilebilir; tanıklık edince serbest bırakılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Evreye göre adlar",
+     "basliklar": [
+      "Konu",
+      "Soruşturma",
+      "Kovuşturma"
+     ],
+     "satirlar": [
+      [
+       "Kişinin adı",
+       "Şüpheli",
+       "Sanık"
+      ],
+      [
+       "Başlangıcı",
+       "Suç şüphesinin öğrenilmesi",
+       "İddianamenin kabulü"
+      ],
+      [
+       "Bitişi",
+       "İddianamenin kabulü",
+       "Hükmün kesinleşmesi"
+      ]
+     ]
+    },
+    {
+     "ad": "İfade ile sorgu",
+     "basliklar": [
+      "Konu",
+      "İfade alma",
+      "Sorgu"
+     ],
+     "satirlar": [
+      [
+       "Kim yapar?",
+       "Kolluk veya savcı",
+       "Hâkim veya mahkeme"
+      ],
+      [
+       "Kimden?",
+       "Şüpheli",
+       "Şüpheli veya sanık"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "1",
+     "alinti": "İddianamenin kabulüyle başlayıp, hükmün kesinleşmesine kadar geçen evreyi",
+     "anlam": "Kovuşturma."
+    },
+    {
+     "m": "39",
+     "f": "1",
+     "alinti": "tebligatın yapıldığının ertesi günü işlemeye başlar",
+     "anlam": "Sürenin başlangıcı."
+    },
+    {
+     "m": "45",
+     "f": "3",
+     "alinti": "dinlenirken de her zaman tanıklıktan çekinebilirler",
+     "anlam": "Çekinme hakkı."
+    },
+    {
+     "m": "52",
+     "f": "1",
+     "alinti": "Her tanık, ayrı ayrı ve sonraki tanıklar yanında bulunmaksızın dinlenir",
+     "anlam": "Ayrı dinleme."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5271-temel-k1",
+     "deste": "kavram",
+     "on": "Soruşturma evresinde suç şüphesi altındaki kişi?",
+     "arka": "Şüpheli",
+     "m": "2"
+    },
+    {
+     "id": "5271-temel-k2",
+     "deste": "kavram",
+     "on": "Kovuşturma ne ile başlar?",
+     "arka": "İddianamenin kabulüyle",
+     "m": "2"
+    },
+    {
+     "id": "5271-temel-k3",
+     "deste": "sayi",
+     "on": "Toplu suç için kaç kişi gerekir?",
+     "arka": "Üç veya daha fazla",
+     "m": "2"
+    },
+    {
+     "id": "5271-temel-k4",
+     "deste": "kavram",
+     "on": "Müdafi kimdir?",
+     "arka": "Şüpheli veya sanığın avukatı",
+     "m": "2"
+    },
+    {
+     "id": "5271-temel-k5",
+     "deste": "sure",
+     "on": "Günlük süre ne zaman başlar?",
+     "arka": "Tebliğin ertesi günü",
+     "m": "39"
+    },
+    {
+     "id": "5271-temel-k6",
+     "deste": "sure",
+     "on": "Sebepsiz çekinmede disiplin hapsinin üst sınırı?",
+     "arka": "Üç ay",
+     "m": "60"
+    },
+    {
+     "id": "5271-temel-k7",
+     "deste": "kavram",
+     "on": "Kusursuz süre kaçıran ne isteyebilir?",
+     "arka": "Eski hâle getirme",
+     "m": "40"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Ceza yargılamasının yolu",
+    "adimlar": [
+     {
+      "ad": "Suç şüphesi",
+      "sure": "İhbar, şikâyet, öğrenme",
+      "ayrinti": "Soruşturma başlar (m.2)."
+     },
+     {
+      "ad": "Soruşturma",
+      "sure": "Kişi: şüpheli",
+      "ayrinti": "Deliller toplanır (m.160)."
+     },
+     {
+      "ad": "İddianame",
+      "sure": "Yeterli şüphe",
+      "ayrinti": "Savcı düzenler (m.170)."
+     },
+     {
+      "ad": "Kabul",
+      "sure": "En çok 15 gün inceleme",
+      "ayrinti": "Kovuşturma başlar (m.174, m.2)."
+     },
+     {
+      "ad": "Kovuşturma",
+      "sure": "Kişi: sanık",
+      "ayrinti": "Hüküm kesinleşince biter (m.2)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İfade karakolda, sorgu hâkimde."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Müdafi suçlananın, vekil zarar görenin yanındadır."
+    }
+   ],
+   "tuzak": [
+    "Kovuşturma iddianamenin yazılmasıyla değil kabulüyle başlar.",
+    "Hâkimin şüpheliyi dinlemesi ifade değil sorgudur."
+   ]
+  },
+  {
+   "id": "yakalama",
+   "ad": "Yakalama, gözaltı ve tutuklama",
+   "dk": 35,
+   "maddeler": [
+    "90",
+    "91",
+    "93",
+    "94",
+    "95",
+    "97",
+    "98",
+    "100",
+    "101",
+    "102",
+    "104",
+    "108",
+    "109",
+    "112"
+   ],
+   "amac": "Özgürlüğü kısıtlayan tedbirleri, kimin karar verdiğini ve sürelerini ayırmak.",
+   "anlatim": [
+    {
+     "b": "Kim yakalayabilir?",
+     "m": [
+      "90"
+     ],
+     "p": [
+      "Suç işlenirken rastlanan kişiyi vatandaş dahil herkes geçici olarak yakalayabilir. Suçüstünde izlenen kişinin kaçma ihtimali varsa ya da kimliği hemen belirlenemiyorsa da aynı yetki vardır.",
+      "Kolluk ayrıca, tutuklama kararı veya yakalama emri gerektiren acele durumda savcıya ya da amirine ulaşamıyorsa yakalayabilir. Yakalanana hakları hemen bildirilir, savcıya hemen haber verilir."
+     ],
+     "dikkat": "Hakların bildirilmesi karakola varınca değil, güvenlik sağlanır sağlanmaz yapılır."
+    },
+    {
+     "b": "Gözaltı süresi",
+     "m": [
+      "91"
+     ],
+     "p": [
+      "Olağan süre yakalama anından itibaren 24 saattir. Hâkime götürmek için gereken yol süresi ayrıca eklenir ama 12 saati geçemez.",
+      "Üç veya daha çok kişinin işlediği suçta savcı süreyi uzatabilir. Her uzatma bir günü, toplamı üç günü geçemez ve emir yazılı verilir."
+     ],
+     "ornek": "Kişi pazartesi 14.00’te yakalandı. Tek kişilik suçta gözaltı, yol hariç, salı 14.00’te dolar. Toplu suçta uzatmalarla en çok cuma 14.00’e kadar sürebilir."
+    },
+    {
+     "b": "Kaçakçılıkta suçüstü gözaltısı",
+     "m": [
+      "91"
+     ],
+     "p": [
+      "Kanun bazı suçlarda, yalnız suçüstünde, mülki amirin belirlediği kolluk amirine de gözaltı kararı verme yetkisi tanır. 5607 sayılı Kanun’un 3. maddesindeki suçlar bu listededir.",
+      "Bu gözaltı kural olarak en çok 24 saattir. Neden ortadan kalkınca veya süre dolunca savcıya bilgi verilir ve talimatına göre davranılır."
+     ],
+     "dikkat": "Her kolluk amiri değil, mülki amirin belirlediği amir yetkilidir."
+    },
+    {
+     "b": "Tutuklama şartları",
+     "m": [
+      "100",
+      "101"
+     ],
+     "p": [
+      "Üç şey birlikte aranır: somut delile dayanan kuvvetli suç şüphesi, kaçma veya delil karartma gibi bir neden ve ölçülülük.",
+      "Yalnız adli para cezası gerektiren suçta tutuklama olmaz. Hapsin üst sınırı iki yılı geçmeyen suçta da kural olarak yasaktır; vücut dokunulmazlığına karşı kasten işlenen suçlar ayrıktır.",
+      "Soruşturmada kararı, savcının istemiyle sulh ceza hâkimi verir. Kararda adli kontrolün neden yetmediği yazılır."
+     ],
+     "ornek": "Görevi kötüye kullanmada üst sınır iki yıldır; kural olarak tutuklama kararı verilemez."
+    },
+    {
+     "b": "Tutukluluk ne kadar sürer?",
+     "m": [
+      "102",
+      "108"
+     ],
+     "p": [
+      "Ağır ceza dışındaki işlerde en çok bir yıldır, zorunlu hâlde altı ay uzatılır. Ağır ceza işlerinde temel süre iki yıldır.",
+      "Soruşturma evresi için ayrı sınırlar vardır: ağır ceza dışında altı ay, ağır cezada bir yıl; bazı suçlarda ve toplu suçlarda daha uzundur. Bu evrede en geç otuzar günde bir inceleme yapılır."
+     ]
+    },
+    {
+     "b": "Adli kontrol",
+     "m": [
+      "109",
+      "112"
+     ],
+     "p": [
+      "Adli kontrol, kişiyi hapsetmeden denetlemektir. Yurt dışına çıkmama, düzenli imza verme, güvence yatırma ve konutunu terk etmeme bunlardandır.",
+      "Yükümlülüğe isteyerek uymayan kişi, alabileceği cezanın süresine bakılmadan hemen tutuklanabilir."
+     ],
+     "ornek": "Yurt dışına çıkış yasağı olan yolcu pasaport kontrolünde durdurulur; dayanağı çoğunlukla böyle bir karardır.",
+     "dikkat": "Adli kontrolde geçen süre kural olarak cezadan düşülmez."
+    }
+   ],
+   "temel": [
+    "Yakalama anlık bir tedbirdir, gözaltı saatlerle, tutuklama aylarla ölçülür.",
+    "Gözaltına savcı, tutuklamaya hâkim karar verir.",
+    "Tutuklama son çaredir; adli kontrol yetiyorsa tutuklanmaz."
+   ],
+   "sinav": [
+    "Suçu işlerken rastlanan kişiyi herkes geçici olarak yakalayabilir (m.90).",
+    "Gözaltı yakalama anından itibaren 24 saati geçemez; yol süresi en çok 12 saattir (m.91).",
+    "Toplu suçta savcı her defasında bir günü geçmemek üzere üç gün uzatabilir (m.91).",
+    "Tutuklama için kuvvetli suç şüphesini gösteren somut delil ve bir tutuklama nedeni gerekir (m.100).",
+    "Yalnız adli para cezasını gerektiren suçta tutuklama yapılamaz (m.100).",
+    "Soruşturmada tutukluluk en geç otuzar günde bir incelenir (m.108).",
+    "Tutuklama yasağı olan hâlde de adli kontrol uygulanabilir (m.109)."
+   ],
+   "analiz": [
+    {
+     "m": "91",
+     "p": "5607 sayılı Kanun’un 3. maddesindeki kaçakçılık suçlarında, suçüstü hâliyle sınırlı olarak, mülki amirin belirlediği kolluk amiri 24 saate kadar gözaltı kararı verebilir."
+    },
+    {
+     "m": "93",
+     "p": "Kelepçe her zaman takılmaz; kaçma veya zarar tehlikesinin belirtisi aranır."
+    },
+    {
+     "m": "97",
+     "p": "Yakalama tutanağına suç, koşullar, yer, zaman, yakalayan ve hakların anlatıldığı yazılır."
+    },
+    {
+     "m": "109",
+     "p": "Konutu terk etmeme altında geçen iki gün, cezadan bir gün olarak düşülür."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç tedbir",
+     "basliklar": [
+      "Konu",
+      "Gözaltı",
+      "Tutuklama",
+      "Adli kontrol"
+     ],
+     "satirlar": [
+      [
+       "Karar",
+       "Kural olarak savcı",
+       "Sulh ceza hâkimi veya mahkeme",
+       "Hâkim veya mahkeme"
+      ],
+      [
+       "Süre",
+       "24 saat, toplu suçta uzar",
+       "Aylar, üst sınırı vardır",
+       "Yükümlülüğe göre"
+      ],
+      [
+       "Şart",
+       "Somut delil ve zorunluluk",
+       "Kuvvetli şüphe ve tutuklama nedeni",
+       "Tutuklama sebeplerinin varlığı"
+      ]
+     ]
+    },
+    {
+     "ad": "Tutukluluk üst sınırı",
+     "basliklar": [
+      "Mahkeme",
+      "Süre",
+      "Zorunlu hâlde uzatma"
+     ],
+     "satirlar": [
+      [
+       "Ağır ceza dışındaki işler",
+       "1 yıl",
+       "6 ay"
+      ],
+      [
+       "Ağır ceza işleri",
+       "2 yıl",
+       "Toplam 3 yıl, bazı suçlarda 5 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "90",
+     "f": "4",
+     "alinti": "yakalanan kişiye kanunî haklarını derhal bildirir",
+     "anlam": "Haklar."
+    },
+    {
+     "m": "91",
+     "f": "1",
+     "alinti": "yakalama anından itibaren yirmidört saati geçemez",
+     "anlam": "Gözaltı."
+    },
+    {
+     "m": "101",
+     "f": "4",
+     "alinti": "Tutuklama kararı verilmezse, şüpheli veya sanık derhâl serbest bırakılır",
+     "anlam": "Serbest bırakma."
+    },
+    {
+     "m": "93",
+     "f": "1",
+     "alinti": "belirtilerin varlığı hâllerinde kelepçe takılabilir",
+     "anlam": "Kelepçe."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5271-yakalama-k1",
+     "deste": "sure",
+     "on": "Gözaltı süresi?",
+     "arka": "Yakalamadan itibaren 24 saat",
+     "m": "91"
+    },
+    {
+     "id": "5271-yakalama-k2",
+     "deste": "sure",
+     "on": "Hâkime götürme için en çok yol süresi?",
+     "arka": "12 saat",
+     "m": "91"
+    },
+    {
+     "id": "5271-yakalama-k3",
+     "deste": "sure",
+     "on": "Toplu suçta uzatma?",
+     "arka": "Birer günlük, en çok üç gün",
+     "m": "91"
+    },
+    {
+     "id": "5271-yakalama-k4",
+     "deste": "makam",
+     "on": "Gözaltı süresini kim uzatır?",
+     "arka": "Cumhuriyet savcısı, yazılı emirle",
+     "m": "91"
+    },
+    {
+     "id": "5271-yakalama-k5",
+     "deste": "makam",
+     "on": "Soruşturmada tutuklamaya kim karar verir?",
+     "arka": "Sulh ceza hâkimi",
+     "m": "101"
+    },
+    {
+     "id": "5271-yakalama-k6",
+     "deste": "sure",
+     "on": "Tutukluluk soruşturmada kaç günde bir incelenir?",
+     "arka": "En geç otuzar günde",
+     "m": "108"
+    },
+    {
+     "id": "5271-yakalama-k7",
+     "deste": "kavram",
+     "on": "Gözaltına kim itiraz edebilir?",
+     "arka": "Kişi, müdafi, temsilci, eş, birinci ve ikinci derece kan hısımı",
+     "m": "91"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Yakalanan kişinin saati",
+    "olaylar": [
+     {
+      "sure": "0",
+      "ad": "Yakalama",
+      "ayrinti": "Haklar derhâl bildirilir (m.90)."
+     },
+     {
+      "sure": "Hemen",
+      "ad": "Savcıya bilgi",
+      "ayrinti": "Emrine göre işlem yapılır (m.90)."
+     },
+     {
+      "sure": "Gecikmeden",
+      "ad": "Yakınına haber",
+      "ayrinti": "Savcının emriyle (m.95)."
+     },
+     {
+      "sure": "24 saat",
+      "ad": "Gözaltının olağan sonu",
+      "ayrinti": "Yol süresi en çok 12 saat, ayrıca (m.91)."
+     },
+     {
+      "sure": "+3 gün",
+      "ad": "Toplu suçta en çok uzatma",
+      "ayrinti": "Her defasında bir gün, yazılı emirle (m.91)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "24 gözaltı, 12 yol, 3 gün uzatma, 30 günde inceleme."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Savcı tutar, hâkim tutuklar."
+    }
+   ],
+   "tuzak": [
+    "24 saat karakola gelişten değil yakalama anından başlar.",
+    "12 saatlik yol süresi 24 saatin içinde değil, ona ek süredir."
+   ]
+  },
+  {
+   "id": "arama",
+   "ad": "Arama ve elkoyma",
+   "dk": 35,
+   "maddeler": [
+    "116",
+    "117",
+    "118",
+    "119",
+    "120",
+    "121",
+    "122",
+    "123",
+    "127",
+    "128",
+    "129",
+    "130",
+    "131",
+    "132",
+    "134",
+    "138"
+   ],
+   "amac": "Aramada ve elkoymada karar verecek makamı, 24 ve 48 saatlik süreleri ve özel kuralları öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Şüpheli ve üçüncü kişi",
+     "m": [
+      "116",
+      "117"
+     ],
+     "p": [
+      "Şüphelinin üstü, eşyası, konutu ve iş yeri makul şüpheyle aranabilir. Makul şüphe, somut olaylara dayanan ve başkasını da ikna edebilecek şüphedir.",
+      "Üçüncü kişide şart ağırdır: aranan kişinin veya delilin orada bulunduğunu kabul ettirecek olaylar olmalıdır."
+     ],
+     "ornek": "Şüpheli takip sırasında komşu depoya girdi. İzlenirken girilen yer olduğu için ağır şart burada aranmaz."
+    },
+    {
+     "b": "Emri kim verir?",
+     "m": [
+      "119"
+     ],
+     "p": [
+      "Sıralama şöyledir: hâkim, acele hâlde savcı, savcıya ulaşılamazsa kolluk amiri. Savcı ve kolluk amiri emri yazılı verir.",
+      "Konut, iş yeri ve kamuya açık olmayan kapalı alanda kolluk amiri bu sıradan çıkar. Böyle yerler için hâkim kararı ya da acele hâlde savcının yazılı emri gerekir."
+     ],
+     "ornek": "Savcıya ulaşılamayan bir gecede kolluk amiri, şüphelinin çantasının aranması için emir verebilir; evinin aranması için veremez.",
+     "dikkat": "Bu maddeler adli aramayı düzenler. Gümrük Kanunu’nun gümrük kontrolü yetkileri ayrıca incelenir."
+    },
+    {
+     "b": "Aramanın yapılışı",
+     "m": [
+      "118",
+      "119",
+      "120",
+      "121",
+      "122"
+     ],
+     "p": [
+      "Konut, iş yeri ve kapalı yerler kural olarak gece aranmaz. Savcı yoksa ihtiyar heyetinden veya komşulardan iki kişi bulundurulur; kişinin avukatı engellenemez.",
+      "Aranan kişi isterse aramanın dayanağını ve elkonulan eşyanın listesini gösteren belge alır. Kişinin kâğıtlarını okuyup inceleme yetkisi kollukta değil savcı ve hâkimdedir."
+     ],
+     "dikkat": "Bir şey bulunmamışsa kişi bunu gösteren belgeyi de isteyebilir."
+    },
+    {
+     "b": "Elkoyma ve 24/48 saat",
+     "m": [
+      "123",
+      "127"
+     ],
+     "p": [
+      "Delil olabilecek veya müsadere edilecek eşya muhafaza altına alınır. Kişi eşyayı rızasıyla vermezse elkonulur.",
+      "Hâkim kararı yoksa elkoyma 24 saat içinde hâkimin onayına sunulur. Hâkim, elkoymadan itibaren 48 saat içinde kararını açıklar. Açıklamazsa elkoyma kendiliğinden kalkar."
+     ],
+     "ornek": "Elkoyma pazartesi 10.00’da yapıldı. Salı 10.00’a kadar hâkime sunulur; karar çarşamba 10.00’a kadar açıklanmalıdır."
+    },
+    {
+     "b": "Mal varlığına elkoyma",
+     "m": [
+      "128"
+     ],
+     "p": [
+      "Taşınmaz, araç, banka hesabı, alacak ve ortaklık payı için şart ağırdır: somut delile dayanan kuvvetli şüphe, listede sayılan suç ve hâkim kararı gerekir.",
+      "Hapis cezası gerektiren kaçakçılık suçları listededir. Araçta karar sicile, taşınmazda tapu kütüğüne şerh verilerek uygulanır."
+     ],
+     "dikkat": "Bu elkoymada savcı veya kolluk amirinin acele emri yetmez."
+    },
+    {
+     "b": "Özel yerler ve beklenmeyen delil",
+     "m": [
+      "129",
+      "130",
+      "134",
+      "138"
+     ],
+     "p": [
+      "Avukat bürosu için mahkeme kararı ve savcı denetimi gerekir; baro başkanı veya temsilcisi bulunur. Bilgisayarda aramada başka yolla delil elde edilememesi de aranır.",
+      "Bir suç için arama yapılırken başka suçun delili çıkarsa bırakılmaz: muhafaza altına alınır ve savcılığa derhâl bildirilir."
+     ],
+     "ornek": "Kaçak sigara için yapılan aramada ruhsatsız tabanca bulundu. Tabanca muhafaza altına alınır ve savcıya hemen haber verilir."
+    },
+    {
+     "b": "Elkonulan eşyanın geleceği",
+     "m": [
+      "131",
+      "132"
+     ],
+     "p": [
+      "Delil olarak gerekmeyen ve müsadere edilmeyecek eşya geri verilir. Bozulacak veya değerini kaybedecek eşya hüküm kesinleşmeden elden çıkarılabilir; soruşturmada buna hâkim karar verir.",
+      "Karardan önce eşyanın sahibi dinlenir."
+     ]
+    }
+   ],
+   "temel": [
+    "Kural hâkim kararıdır. Gecikmesinde sakınca varsa savcı yazılı emir verir.",
+    "Savcıya da ulaşılamazsa kolluk amiri yazılı emir verebilir ama konut ve iş yeri için veremez.",
+    "Hâkim kararı olmadan yapılan elkoyma hâkimin onayına sunulur."
+   ],
+   "sinav": [
+    "Şüpheliyle ilgili aramada makul şüphe yeterlidir (m.116).",
+    "Konutta, iş yerinde ve kamuya açık olmayan kapalı alanda kolluk amirinin emriyle arama yapılamaz (m.119).",
+    "Konut, iş yeri ve kapalı yerlerde kural olarak gece araması yapılamaz (m.118).",
+    "Savcı yokken kapalı yer aramasında ihtiyar heyetinden veya komşulardan iki kişi bulundurulur (m.119).",
+    "Hâkim kararı olmayan elkoyma 24 saat içinde onaya sunulur; hâkim elkoymadan itibaren 48 saat içinde kararını açıklar (m.127).",
+    "Avukat bürosu ancak mahkeme kararıyla, savcı denetiminde aranır (m.130).",
+    "Aramada bulunan başka suça ait delil muhafaza edilir, savcılığa derhâl bildirilir (m.138)."
+   ],
+   "analiz": [
+    {
+     "m": "118",
+     "p": "Gece yasağı suçüstünde, gecikmesinde sakınca olan hâlde ve kaçan kişinin yeniden yakalanmasında uygulanmaz."
+    },
+    {
+     "m": "122",
+     "p": "Aranan kişinin belge ve kâğıtlarını okuyup inceleme yetkisi savcı ve hâkime aittir."
+    },
+    {
+     "m": "128",
+     "p": "Taşınmaz, araç, banka hesabı ve ortaklık payına elkoymaya yalnız hâkim karar verir; kuvvetli şüphe ve sayılan suçlar aranır."
+    },
+    {
+     "m": "129",
+     "p": "Posta gönderisini kolluk kural olarak açamaz; mühürleyip hâkime veya savcıya verir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim emir verebilir?",
+     "basliklar": [
+      "İşlem",
+      "Hâkim",
+      "Savcı (acele)",
+      "Kolluk amiri (savcıya ulaşılamazsa)"
+     ],
+     "satirlar": [
+      [
+       "Üst ve eşya araması",
+       "Evet",
+       "Evet",
+       "Evet"
+      ],
+      [
+       "Konut, iş yeri araması",
+       "Evet",
+       "Evet",
+       "Hayır"
+      ],
+      [
+       "Eşyaya elkoyma",
+       "Evet",
+       "Evet",
+       "Evet"
+      ],
+      [
+       "Taşınmaz, hesap, araç (m.128)",
+       "Evet",
+       "Hayır",
+       "Hayır"
+      ],
+      [
+       "Bilgisayarda arama",
+       "Evet",
+       "Evet",
+       "Hayır"
+      ]
+     ]
+    },
+    {
+     "ad": "24 ve 48 saat",
+     "basliklar": [
+      "İşlem",
+      "Süre",
+      "Aşılırsa"
+     ],
+     "satirlar": [
+      [
+       "Elkoymayı hâkime sunma",
+       "24 saat",
+       "Aykırı olur"
+      ],
+      [
+       "Hâkimin karar açıklaması",
+       "Elkoymadan itibaren 48 saat",
+       "Elkoyma kendiliğinden kalkar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "119",
+     "f": "1",
+     "alinti": "konutta, işyerinde ve kamuya açık olmayan kapalı alanlarda arama, hâkim kararı veya gecikmesinde sakınca bulunan hallerde Cumhuriyet savcısının yazılı emri ile yapılabilir",
+     "anlam": "Konut araması."
+    },
+    {
+     "m": "127",
+     "f": "3",
+     "alinti": "aksi hâlde elkoyma kendiliğinden kalkar",
+     "anlam": "48 saat."
+    },
+    {
+     "m": "120",
+     "f": "3",
+     "alinti": "Kişinin avukatının aramada hazır bulunmasına engel olunamaz",
+     "anlam": "Avukat."
+    },
+    {
+     "m": "121",
+     "f": "3",
+     "alinti": "resmî mühürle mühürlenir veya bir işaret konulur",
+     "anlam": "Mühür."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5271-arama-k1",
+     "deste": "sure",
+     "on": "Hâkim kararı olmayan elkoyma kaç saatte onaya sunulur?",
+     "arka": "24 saat",
+     "m": "127"
+    },
+    {
+     "id": "5271-arama-k2",
+     "deste": "sure",
+     "on": "Hâkim kararını ne zamana kadar açıklar?",
+     "arka": "Elkoymadan itibaren 48 saat",
+     "m": "127"
+    },
+    {
+     "id": "5271-arama-k3",
+     "deste": "makam",
+     "on": "Avukat bürosu hangi kararla aranır?",
+     "arka": "Mahkeme kararıyla",
+     "m": "130"
+    },
+    {
+     "id": "5271-arama-k4",
+     "deste": "sayi",
+     "on": "Savcı yokken konut aramasında kaç kişi bulundurulur?",
+     "arka": "İki: ihtiyar heyeti veya komşu",
+     "m": "119"
+    },
+    {
+     "id": "5271-arama-k5",
+     "deste": "makam",
+     "on": "Aranan kişinin kâğıtlarını kim inceler?",
+     "arka": "Savcı ve hâkim",
+     "m": "122"
+    },
+    {
+     "id": "5271-arama-k6",
+     "deste": "makam",
+     "on": "Bozulacak elkonulmuş eşya soruşturmada kimin kararıyla satılır?",
+     "arka": "Hâkimin",
+     "m": "132"
+    },
+    {
+     "id": "5271-arama-k7",
+     "deste": "kavram",
+     "on": "Şüphelinin üstünü aramak için hangi şüphe aranır?",
+     "arka": "Makul şüphe",
+     "m": "116"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Aramaya kim emir verir?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Hâkim kararı var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "v"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Gecikmesinde sakınca var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Cumhuriyet savcısına ulaşılıyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "s"
+       ],
+       [
+        "Hayır",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "Aranacak yer konut, iş yeri ya da kamuya kapalı alan mı?",
+      "secenek": [
+       [
+        "Evet",
+        "n"
+       ],
+       [
+        "Hayır",
+        "k"
+       ]
+      ]
+     },
+     "v": {
+      "sonuc": "Arama karara göre yapılır.",
+      "m": "119"
+     },
+     "n": {
+      "sonuc": "Arama yapılamaz; hâkim kararı ya da şartı varsa savcı emri gerekir.",
+      "m": "119"
+     },
+     "s": {
+      "sonuc": "Savcının yazılı emriyle aranır.",
+      "m": "119"
+     },
+     "k": {
+      "sonuc": "Kolluk amirinin yazılı emriyle aranır, sonuç başsavcılığa derhâl bildirilir.",
+      "m": "119"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "24 saatte sun, 48 saatte cevap al."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kapalı kapıyı kolluk amiri açamaz."
+    }
+   ],
+   "tuzak": [
+    "48 saat hâkime sunulduğu andan değil elkoyma anından sayılır.",
+    "Savcı emri yazılı olmalıdır; aramada “sözlü emir aldım” yetmez."
+   ]
+  },
+  {
+   "id": "sorusturma",
+   "ad": "İfade, savunma ve soruşturmanın sonucu",
+   "dk": 35,
+   "maddeler": [
+    "145",
+    "147",
+    "148",
+    "149",
+    "150",
+    "153",
+    "154",
+    "157",
+    "158",
+    "160",
+    "161",
+    "164",
+    "169",
+    "170",
+    "171",
+    "172",
+    "173",
+    "174"
+   ],
+   "amac": "Şüphelinin haklarını, savcı ile kolluk ilişkisini ve soruşturmanın nasıl bittiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İfade alırken söylenecekler",
+     "m": [
+      "145",
+      "147"
+     ],
+     "p": [
+      "Önce kimlik saptanır; kişi kimliği hakkında doğruyu söylemek zorundadır. Sonra yüklenen suç anlatılır ve hakları bildirilir: avukat, susma, yakınına haber verme, lehine delil toplanmasını isteme.",
+      "İşlem tutanağa yazılır. İmzadan çekinen varsa nedeni de yazılır."
+     ],
+     "ornek": "Şüpheli “konuşmak istemiyorum” derse bu, suçu kabul ettiği anlamına gelmez; tutanağa yazılır."
+    },
+    {
+     "b": "Yasak usuller",
+     "m": [
+      "148"
+     ],
+     "p": [
+      "Beyan özgür iradeye dayanır. Kötü davranma, yorma, aldatma, tehdit ve kanuna aykırı vaat yasaktır.",
+      "Bu yolla alınan ifade doğru bile olsa kullanılamaz; kişinin razı olması sonucu değiştirmez. Avukatsız kolluk ifadesi ise ancak hâkim veya mahkeme önünde doğrulanırsa hükme esas olur."
+     ],
+     "ornek": "“İfade verirsen eşyanı geri alırsın” demek kanuna aykırı yarar vaadidir."
+    },
+    {
+     "b": "Avukat",
+     "m": [
+      "149",
+      "150",
+      "153",
+      "154"
+     ],
+     "p": [
+      "Kişi her aşamada avukattan yararlanır; ifade sırasında en çok üç avukat bulunabilir. Görüşme gizlidir ve vekâletname istenmez.",
+      "Bazı hâllerde istenmese de avukat görevlendirilir: çocuk, kendini savunamayacak derecede malul, sağır ve dilsiz kişi ile alt sınırı beş yıldan fazla hapis gerektiren suçlar."
+     ],
+     "ornek": "Zimmetin temel hâlinde alt sınır beş yıldır, beş yıldan fazla değildir. Yalnız bu ölçüye bakılırsa zorunlu müdafi hâli doğmaz.",
+     "dikkat": "“Alt sınırı beş yıl” ile “alt sınırı beş yıldan fazla” aynı şey değildir."
+    },
+    {
+     "b": "Savcı ve adli kolluk",
+     "m": [
+      "160",
+      "161",
+      "164"
+     ],
+     "p": [
+      "Savcı suç izlenimini öğrenir öğrenmez araştırmaya başlar. Şüphelinin lehine olan delili de toplar.",
+      "Soruşturma işlemi yapan emniyet, jandarma, sahil güvenlik ve gümrük muhafaza görevlileri adli kolluktur. Adli işte savcının, diğer hizmetlerde kendi üstlerinin emrindedirler."
+     ],
+     "ornek": "Kaçak eşya yakalayan gümrük muhafaza memuru olayı savcıya derhâl bildirir ve onun emrine göre davranır.",
+     "dikkat": "Savcının istediği bilgi ve belgeyi diğer kamu görevlileri de gecikmeden vermek zorundadır."
+    },
+    {
+     "b": "İhbar ve şikâyet",
+     "m": [
+      "158",
+      "157"
+     ],
+     "p": [
+      "İhbar başsavcılığa veya kolluğa yapılır. Yanlış yere, örneğin valiliğe yapılan ihbar reddedilmez, başsavcılığa gönderilir. Sözlü ihbar tutanağa geçirilir.",
+      "Görevle bağlantılı bir suç kuruma ihbar edilirse kurum bunu gecikmeden başsavcılığa iletir. Soruşturma evresindeki işlemler gizlidir; bu gizlilik savunma hakkına zarar veremez."
+     ]
+    },
+    {
+     "b": "İddianame mi, takipsizlik mi?",
+     "m": [
+      "170",
+      "171",
+      "172"
+     ],
+     "p": [
+      "Toplanan delil yeterli şüphe oluşturuyorsa savcı iddianame düzenler. Lehe olan hususları da yazar. Yeterli şüphe yoksa kovuşturmaya yer olmadığına karar verir.",
+      "Üst sınırı üç yılı geçmeyen suçta savcı, şartları varsa davayı açmayı beş yıl erteleyebilir. Bu sürede kasıtlı suç işlenmezse dava açılmaz."
+     ],
+     "dikkat": "Tutuklama için kuvvetli, iddianame için yeterli, arama için makul şüphe aranır."
+    },
+    {
+     "b": "İtiraz ve iade",
+     "m": [
+      "173",
+      "174"
+     ],
+     "p": [
+      "Suçtan zarar gören, takipsizlik kararına tebliğden itibaren iki hafta içinde sulh ceza hâkimliğinde itiraz eder. İtiraz kabul edilirse savcı iddianame düzenler.",
+      "Mahkeme iddianameyi 15 gün içinde inceler. Eksik bulursa iade eder; bu sürede iade etmezse iddianame kabul edilmiş sayılır."
+     ],
+     "ornek": "Kararın tebliği 4 Kasım çarşamba ise itiraz süresi 18 Kasım çarşamba mesai bitiminde dolar."
+    }
+   ],
+   "temel": [
+    "Soruşturmanın başında Cumhuriyet savcısı vardır; adli kolluk onun emriyle çalışır.",
+    "Savcı şüphelinin lehine olan delili de toplar.",
+    "Soruşturma ya iddianameyle ya da kovuşturmaya yer olmadığı kararıyla sonuçlanır."
+   ],
+   "sinav": [
+    "Şüpheli kimlik sorularını doğru cevaplamak zorundadır; suç hakkında susabilir (m.147).",
+    "Yasak usulle alınan ifade, kişi razı olsa da delil olmaz (m.148).",
+    "Müdafisiz kolluk ifadesi, hâkim önünde doğrulanmadıkça hükme esas alınamaz (m.148).",
+    "Çocuk, malul, sağır ve dilsizde müdafi istek aranmadan görevlendirilir (m.150).",
+    "Gümrük muhafazanın soruşturma işlemi yapan görevlileri de adli kolluktur (m.164).",
+    "Savcı emri yazılı verir; acelede sözlü verip en kısa sürede yazıya döker (m.161).",
+    "Kovuşturmaya yer olmadığı kararına itiraz tebliğden itibaren iki haftadır (m.173)."
+   ],
+   "analiz": [
+    {
+     "m": "148",
+     "p": "Aynı olayda ikinci kez ifade almak gerekirse bunu yalnız savcı yapar."
+    },
+    {
+     "m": "158",
+     "p": "İhbar açıkça suç oluşturmuyorsa ya da soyut ve genelse soruşturma yapılmasına yer olmadığına karar verilir; kişiye şüpheli denmez."
+    },
+    {
+     "m": "171",
+     "p": "Üst sınırı üç yılı geçmeyen suçta savcı, şartları varsa kamu davasını beş yıl erteleyebilir."
+    },
+    {
+     "m": "174",
+     "p": "Mahkeme suçun hukuki nitelendirmesini beğenmediği için iddianameyi iade edemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Soruşturma nasıl biter?",
+     "basliklar": [
+      "Karar",
+      "Şart",
+      "Sonraki yol"
+     ],
+     "satirlar": [
+      [
+       "İddianame",
+       "Yeterli şüphe",
+       "Mahkeme 15 gün içinde inceler"
+      ],
+      [
+       "Kovuşturmaya yer olmadığı kararı",
+       "Yeterli şüphe yok veya kovuşturma olanağı yok",
+       "İki hafta içinde sulh ceza hâkimliğine itiraz"
+      ],
+      [
+       "Davanın açılmasının ertelenmesi",
+       "Üst sınır en çok üç yıl ve öteki şartlar",
+       "Beş yıl beklenir"
+      ]
+     ]
+    },
+    {
+     "ad": "Şüphelinin yükümü ve hakkı",
+     "basliklar": [
+      "Konu",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "Kimlik",
+       "Doğru söylemek zorunda"
+      ],
+      [
+       "Yüklenen suç",
+       "Açıklama yapmama hakkı var"
+      ],
+      [
+       "Avukat",
+       "Her aşamada yararlanır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "148",
+     "f": "3",
+     "alinti": "Yasak usullerle elde edilen ifadeler rıza ile verilmiş olsa da delil olarak değerlendirilemez",
+     "anlam": "Yasak usul."
+    },
+    {
+     "m": "160",
+     "f": "2",
+     "alinti": "şüphelinin lehine ve aleyhine olan delilleri toplayarak",
+     "anlam": "Tarafsız araştırma."
+    },
+    {
+     "m": "154",
+     "f": "1",
+     "alinti": "vekâletname aranmaksızın müdafii ile her zaman",
+     "anlam": "Avukatla görüşme."
+    },
+    {
+     "m": "174",
+     "f": "2",
+     "alinti": "Suçun hukukî nitelendirilmesi sebebiyle iddianame iade edilemez",
+     "anlam": "İade edilemez."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5271-sorusturma-k1",
+     "deste": "sure",
+     "on": "Kovuşturmaya yer olmadığı kararına itiraz süresi?",
+     "arka": "Tebliğden itibaren iki hafta",
+     "m": "173"
+    },
+    {
+     "id": "5271-sorusturma-k2",
+     "deste": "sure",
+     "on": "Mahkeme iddianameyi kaç günde inceler?",
+     "arka": "15 gün",
+     "m": "174"
+    },
+    {
+     "id": "5271-sorusturma-k3",
+     "deste": "sayi",
+     "on": "Soruşturmada ifadede en çok kaç avukat bulunur?",
+     "arka": "Üç",
+     "m": "149"
+    },
+    {
+     "id": "5271-sorusturma-k4",
+     "deste": "makam",
+     "on": "İkinci kez ifadeyi kim alır?",
+     "arka": "Cumhuriyet savcısı",
+     "m": "148"
+    },
+    {
+     "id": "5271-sorusturma-k5",
+     "deste": "sure",
+     "on": "Kamu davasının açılması kaç yıl ertelenir?",
+     "arka": "Beş yıl",
+     "m": "171"
+    },
+    {
+     "id": "5271-sorusturma-k6",
+     "deste": "kavram",
+     "on": "Süresinde iade edilmeyen iddianame ne olur?",
+     "arka": "Kabul edilmiş sayılır",
+     "m": "174"
+    },
+    {
+     "id": "5271-sorusturma-k7",
+     "deste": "makam",
+     "on": "Kuruma yapılan görev suçu ihbarı nereye gönderilir?",
+     "arka": "Cumhuriyet Başsavcılığına",
+     "m": "158"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Soruşturmada kim ne yapar?",
+    "gruplar": [
+     {
+      "ad": "Cumhuriyet savcısı",
+      "ogeler": [
+       {
+        "ad": "Yönetir",
+        "ayrinti": "Emir verir, delil toplatır (m.160, 161)"
+       },
+       {
+        "ad": "Karar verir",
+        "ayrinti": "İddianame veya kovuşturmaya yer olmadığı (m.170, 172)"
+       }
+      ]
+     },
+     {
+      "ad": "Adli kolluk",
+      "ogeler": [
+       {
+        "ad": "Uygular",
+        "ayrinti": "Savcının emrini yerine getirir (m.164)"
+       },
+       {
+        "ad": "Bildirir",
+        "ayrinti": "Elkoyduğu olayı derhâl bildirir (m.161)"
+       }
+      ]
+     },
+     {
+      "ad": "Sulh ceza hâkimi",
+      "ogeler": [
+       {
+        "ad": "İzin verir",
+        "ayrinti": "Hâkim kararı gereken işlemler (m.162)"
+       },
+       {
+        "ad": "İtirazı inceler",
+        "ayrinti": "Savcının kararına itiraz (m.173)"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 gün iddianame, 2 hafta itiraz, 5 yıl erteleme."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kimliğini söyle, suçu susabilirsin."
+    }
+   ],
+   "tuzak": [
+    "Susma hakkı kimlik bilgisini kapsamaz.",
+    "Kovuşturmaya yer olmadığı kararı beraat değildir; yeni delil ve sulh ceza hâkimliği kararıyla dava açılabilir."
+   ]
+  }
+ ]
+}

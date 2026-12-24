@@ -183,6 +183,10 @@ DERS = [
     (r'nakit kontrolleri genelgesi', 'nakit'),
     (r'ticaret bakanlığı döner sermaye', 'donersermaye'),
     (r'5607 sayılı kaçakçılıkla mücadele kanununa göre elkonulan akaryakıt', 'akaryakit'),
+    (r'7223 sayılı', '7223'),
+    (r'ihracat mevzuatı', 'ihracat'),
+    (r'5237 sayılı', '5237'),
+    (r'5271 sayılı', '5271'),
 ]
 
 

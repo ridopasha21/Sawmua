@@ -227,7 +227,8 @@
        "ders": "kapilar"
       },
       {
-       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği"
+       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği",
+       "ders": "ihracat"
       },
       {
        "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
@@ -396,7 +397,8 @@
        "ders": "kapilar"
       },
       {
-       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği"
+       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği",
+       "ders": "ihracat"
       },
       {
        "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
@@ -523,10 +525,12 @@
        "ders": "nakit"
       },
       {
-       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı"
+       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı",
+       "ders": "5237"
       },
       {
-       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları"
+       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları",
+       "ders": "5271"
       },
       {
        "ad": "Adli Kolluk Yönetmeliği",
@@ -707,7 +711,8 @@
        "ders": "kapilar"
       },
       {
-       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği"
+       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği",
+       "ders": "ihracat"
       },
       {
        "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
@@ -834,10 +839,12 @@
        "ders": "nakit"
       },
       {
-       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı"
+       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı",
+       "ders": "5237"
       },
       {
-       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları"
+       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları",
+       "ders": "5271"
       },
       {
        "ad": "Adli Kolluk Yönetmeliği",
@@ -969,7 +976,8 @@
        "ders": "tasra"
       },
       {
-       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)"
+       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)",
+       "ders": "ihracat"
       },
       {
        "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
@@ -1089,10 +1097,12 @@
        "ders": "nakit"
       },
       {
-       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı"
+       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı",
+       "ders": "5237"
       },
       {
-       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları"
+       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları",
+       "ders": "5271"
       },
       {
        "ad": "Adli Kolluk Yönetmeliği",
@@ -1261,7 +1271,8 @@
        "ders": "tasra"
       },
       {
-       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)"
+       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)",
+       "ders": "ihracat"
       },
       {
        "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
@@ -1584,7 +1595,8 @@
        "ad": "Teknik Düzenlemeler Rejimi Kararı"
       },
       {
-       "ad": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu"
+       "ad": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu",
+       "ders": "7223"
       },
       {
        "ad": "CE İşareti Yönetmeliği"
@@ -1782,7 +1794,8 @@
        "ad": "Teknik Düzenlemeler Rejimi Kararı"
       },
       {
-       "ad": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu"
+       "ad": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu",
+       "ders": "7223"
       },
       {
        "ad": "CE İşareti Yönetmeliği"
@@ -2471,10 +2484,12 @@
        "ders": "4483"
       },
       {
-       "ad": "5237 sayılı Türk Ceza Kanunu"
+       "ad": "5237 sayılı Türk Ceza Kanunu",
+       "ders": "5237"
       },
       {
-       "ad": "5271 sayılı Ceza Muhakemesi Kanunu"
+       "ad": "5271 sayılı Ceza Muhakemesi Kanunu",
+       "ders": "5271"
       },
       {
        "ad": "5326 sayılı Kabahatler Kanunu",
@@ -2497,7 +2512,8 @@
        "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun"
       },
       {
-       "ad": "7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu"
+       "ad": "7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu",
+       "ders": "7223"
       },
       {
        "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik"
