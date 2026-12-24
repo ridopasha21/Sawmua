@@ -193,6 +193,9 @@ DERS = [
     (r'güvenlik soruşturması ve arşiv', '7315'),
     (r'tebligat kanununun uygulanmasına', 'tebligat-yon'),
     (r'6563 sayılı', '6563'),
+    (r'devlet arşiv hizmetleri', '33899'),
+    (r'5429 sayılı', '5429'),
+    (r'6585 sayılı', '6585'),
 ]
 
 

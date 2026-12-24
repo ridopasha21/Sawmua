@@ -2,7 +2,7 @@
 // Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
 export const ANAHTAR = 'sawmua-akademi-v1';
 export const HARF = 'ABCDE';
-export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic', 'muafiyet', 'kolay', 'konteyner', 'ithalat', 'khk640', '5326', 'disiplin', 'hastalik', 'ilan', 'sonkontrol', 'ihracatyon', 'musavirlik', 'varisoncesi', 'nihai', 'gecicihrac', 'kontrolalti', 'ygm', 'onaylanmis', 'hizlikargo', 'atakarnesi', 'btb', 'tahsilat', 'karatasitlari', 'transit', 'tir', 'kambiyo', '5549', 'kabotaj', 'haricisleme', 'dahildeisleme', '6136', '2313', '2863', 'denizgozetim', 'gemigiris', 'nakit', 'donersermaye', 'akaryakit', '7223', 'ihracat', '5237', '5271', '8203', '8197', '38592', '7315', 'tebligat-yon', '6563']);
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic', 'muafiyet', 'kolay', 'konteyner', 'ithalat', 'khk640', '5326', 'disiplin', 'hastalik', 'ilan', 'sonkontrol', 'ihracatyon', 'musavirlik', 'varisoncesi', 'nihai', 'gecicihrac', 'kontrolalti', 'ygm', 'onaylanmis', 'hizlikargo', 'atakarnesi', 'btb', 'tahsilat', 'karatasitlari', 'transit', 'tir', 'kambiyo', '5549', 'kabotaj', 'haricisleme', 'dahildeisleme', '6136', '2313', '2863', 'denizgozetim', 'gemigiris', 'nakit', 'donersermaye', 'akaryakit', '7223', 'ihracat', '5237', '5271', '8203', '8197', '38592', '7315', 'tebligat-yon', '6563', '33899', '5429', '6585']);
 export const BELGELER = Object.freeze({
   '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
   '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },
@@ -95,6 +95,9 @@ export const BELGELER = Object.freeze({
   '1.5.7315': { ad: '7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu', kisa: 'Güvenlik Soruşturması Kanunu', metin: 'akademi/metin/1.5.7315.json', site: false },
   '7.5.15828': { ad: 'Tebligat Kanununun Uygulanmasına Dair Yönetmelik', kisa: 'Tebligat Yönetmeliği', metin: 'mevzuat/metin/7.5.15828.json', site: true },
   '1.5.6563': { ad: '6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun', kisa: 'Elektronik Ticaret Kanunu', metin: 'mevzuat/metin/1.5.6563.json', site: true },
+  '7.5.33899': { ad: 'Devlet Arşiv Hizmetleri Hakkında Yönetmelik', kisa: 'Devlet Arşiv Yönetmeliği', metin: 'akademi/metin/7.5.33899.json', site: false },
+  '1.5.5429': { ad: '5429 sayılı Türkiye İstatistik Kanunu', kisa: 'Türkiye İstatistik Kanunu', metin: 'akademi/metin/1.5.5429.json', site: false },
+  '1.5.6585': { ad: '6585 sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun', kisa: 'Perakende Ticaret Kanunu', metin: 'akademi/metin/1.5.6585.json', site: false },
 });
 export const resmiAdres = belge => { const [tur, tertip, no] = belge.split('.'); return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`; };
 export const dayanakAdi = d => `${BELGELER[d.belge].kisa} m.${d.madde}` + (d.fikra ? ` (${d.fikra})` : '');

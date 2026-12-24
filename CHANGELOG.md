@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye devlet arşivi, istatistik ve perakende ticaret dersleri
+
+- Üç yeni ders: Devlet Arşiv Hizmetleri Hakkında Yönetmelik, 5429 sayılı Türkiye İstatistik Kanunu, 6585 sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun.
+- 6 konu, 32 soru. Akademi’de artık 91 ders, 1743 soru var.
+
 ## 24.12.2026: Akademi’ye güvenlik soruşturması, tebligat ve elektronik ticaret dersleri
 
 - Üç yeni ders: 7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu, Tebligat Kanununun Uygulanmasına Dair Yönetmelik, 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun.
