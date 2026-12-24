@@ -182,6 +182,9 @@ def main():
     # Maddesi değişen oyun soruları yeniden yazılana kadar sorulmaz.
     if shutil.which('node'):
         subprocess.run(['node', os.path.join(BURASI, 'mevzuat-soru-denetle.mjs'), '--askiya'])
+        # Akademi 657 metnini ayrı tutar; siteye ulaşılamazsa eski metin kalır.
+        subprocess.run([sys.executable, os.path.join(BURASI, 'akademi-metin.py')])
+        subprocess.run(['node', os.path.join(BURASI, 'akademi-denetle.mjs'), '--askiya'])
         sys.stdout.flush()
     print('ÖZET', json.dumps(o, ensure_ascii=False))
     return 0

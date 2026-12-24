@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Akademi'nin kadro ve sınav konusu verisini Bakanlığın yayımladığı “Ek-2: Sınav Konuları” tablosundan kurar.
+
+  python3 scripts/akademi-kadro.py <Sınav Konuları.xlsx>  →  data/akademi/kadrolar.json
+
+Tablodaki konu adları olduğu gibi alınır. Yeni bir ilan yayımlanınca aşağıdaki ILAN künyesi ilandan elle okunup yazılır;
+ilanda bulunmayan bilgi null kalır, önceki yıldan taşınmaz.
+"""
+import html
+import json
+import os
+import re
+import sys
+import zipfile
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = 'https://personel.ticaret.gov.tr/'
+D = P + 'data/68cd50cf13b876c2509a3d82/'
+ILAN = {
+    'id': '2025', 'yil': 2025, 'ad': '2025 yılı görevde yükselme sınavı', 'soru': 80, 'secenek': 5, 'sure': 120, 'ortak': 40, 'ozel': 60,
+    'gecme': 60, 'sozluGecme': 70, 'kesim': '2025-09-16', 'kontrol': '2026-12-24',
+    'puan': {'tam': 100, 'goturen': 0},
+    'ozet': '80 soru, beş şık, 120 dakika. Soruların yüzde 40’ı ortak, yüzde 60’ı göreve özel konulardan. Yazılıda 60, sözlüde 70 alan başarılı sayıldı; başarı puanı ikisinin ortalamasıydı.',
+    'puanNotu': 'Puan bu ilanın kuralıyla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez.',
+    'dogrulama': 'Sınavda 16.09.2025 tarihine kadarki mevzuat esas alındı. Akademi’deki dersler ve sorular ise mevzuatın bugünkü metnine göredir. İlan, konu listesi ve kılavuz 24.12.2026’da resmî sitelerden okundu.',
+    'kaynaklar': [
+        {'ad': 'Sınav ilanı duyurusu', 'url': P + 'duyurular/2025-yili-gorevde-yukselme-sinav-ilani-19-09-2025'},
+        {'ad': 'İlan metni (PDF)', 'url': D + 'S%C4%B1nav%20%C4%B0lan%C4%B1.pdf'},
+        {'ad': 'Ek-2 sınav konuları (Excel)', 'url': D + 'S%C4%B1nav%20Konular%C4%B1.xlsx'},
+        {'ad': 'Sınav uygulama kılavuzu', 'url': 'https://asym.ankara.edu.tr/wp-content/uploads/sites/372/2025/10/TICARET-BAKANLIGI-GY-YAZILI-SINAVI-UYGULAMA-KILAVUZU_13.12.2025_-1.pdf'},
+    ],
+}
+# Sayfa numarası → listede görünecek kısa kadro adı.
+AD = {
+    1: 'Şube Müdürü (iç ticaret)', 2: 'Şef (iç ticaret)', 3: 'Şube Müdürü ve Dış Ticaret İşlemleri Müdürü', 4: 'Şef (dış ticaret)', 5: 'Şube Müdürü (gümrük)',
+    6: 'Şef (gümrük, merkez)', 7: 'Şube Müdürü ve Personel Müdürü (personel)', 8: 'Şef (personel)', 9: 'Eğitim Uzmanı', 10: 'Şube Müdürü (hukuk)', 11: 'Şef (hukuk)',
+    12: 'Hukuk Hizmetleri Müdürü', 13: 'Şef (bilgi teknolojileri)', 14: 'Şube Müdürü (destek hizmetleri)', 15: 'Şef (destek hizmetleri)', 16: 'Şube Müdürü (teftiş)',
+    17: 'Şef (teftiş)', 18: 'Şef (strateji)', 19: 'Gümrük Müdürü', 20: 'Gümrük Müdür Yardımcısı', 21: 'Tasfiye İşletme Müdürü', 22: 'İşletme Müdür Yardımcısı',
+    23: 'Gümrük Muhafaza Kaçakçılık ve İstihbarat Müdürü', 24: 'Laboratuvar Müdürü', 25: 'Bölge Amiri', 26: 'Kısım Amiri', 27: 'Şef (bölge müdürlükleri)',
+    28: 'Şef (döner sermaye)', 29: 'Şef (basın ve halkla ilişkiler)', 30: 'Memur', 31: 'Şoför', 32: 'Sivil Savunma Uzmanı',
+}
+ONCE = [19, 20, 23, 5, 25, 27, 26, 6]  # Gümrük teşkilatının kadroları listede önce gelir.
+
+
+def ders(ad):
+    """Konuyu hazır derse bağlar. İkramiye yönetmeliği gibi başka düzenlemeler, adında kanun numarası geçse de bağlanmaz."""
+    a = ad.lower().replace('i̇', 'i')
+    if re.match(r'657 sayılı devlet memurları kanunu', a):
+        return '657'
+    if re.match(r'4458 sayılı gümrük kanunu(?!n)', a):
+        return '4458'
+    if re.fullmatch(r'gümrük yönetmeliği', a):
+        return 'gy'
+    if re.match(r'5607 sayılı kaçakçılıkla mücadele kanunu(?!n)', a):
+        return '5607'
+    return None
+
+
+def sayfalar(yol):
+    z = zipfile.ZipFile(yol)
+    metin = lambda x: html.unescape(''.join(re.findall(r'<t[^>]*>(.*?)</t>', x, re.S)))  # noqa: E731
+    ortak = [metin(x) for x in re.findall(r'<si>(.*?)</si>', z.read('xl/sharedStrings.xml').decode(), re.S)]
+    bag = {}
+    for t in re.findall(r'<Relationship [^>]*>', z.read('xl/_rels/workbook.xml.rels').decode()):
+        bag[re.search(r' Id="([^"]+)"', t)[1]] = re.search(r'Target="([^"]+)"', t)[1]
+    for t in re.findall(r'<sheet [^>]*>', z.read('xl/workbook.xml').decode()):
+        veri, satir = z.read('xl/' + bag[re.search(r'r:id="([^"]+)"', t)[1]]).decode(), []
+        for r in re.findall(r'<row [^>]*>(.*?)</row>', veri, re.S):
+            h = {a: ortak[int(v)] if 't="s"' in o else v for a, o, v in re.findall(r'<c r="([A-Z]+)\d+"([^>]*)>(?:<f>.*?</f>)?<v>(.*?)</v>', r, re.S)}
+            if h:
+                satir.append(h)
+        yield html.unescape(re.search(r'name="([^"]+)"', t)[1]), satir
+
+
+def konular(satir):
+    bas = next(i for i, h in enumerate(satir) if h.get('A', '').strip() == 'SIRA NO')
+    s = [re.sub(r'\s+', ' ', h['B']).strip() for h in satir[bas + 1:] if h.get('B', '').strip()]
+    return [{'ad': x, **({'ders': ders(x)} if ders(x) else {})} for x in s]
+
+
+def main():
+    ilan, kadrolar = dict(ILAN), {}
+    for ad, satir in sayfalar(sys.argv[1]):
+        if ad == 'ORTAK':
+            ilan['ortakKonular'] = konular(satir)
+            continue
+        no = int(ad.split('-')[0])
+        yer = [re.sub(r'\s+', ' ', x).strip(' *') for x in (satir[1].get('B') or '').splitlines() if x.strip()]
+        kadrolar[no] = {'id': str(no), 'ad': AD[no], 'not': 'İlandaki karşılığı: ' + '; '.join(yer), 'konular': konular(satir)}
+    if set(kadrolar) != set(AD) or not ilan.get('ortakKonular'):
+        sys.exit('Tablodaki sayfalar beklenenden farklı; AD listesini ilana göre güncelle.')
+    ilan['kadrolar'] = [kadrolar[n] for n in ONCE + [n for n in AD if n not in ONCE]]
+    veri = {'uyari': 'Yeni sınavın ilanı daha yayımlanmadı. Aşağıdaki liste 2025 ilanındandır ve örnek müfredattır; bir sonraki sınavda konular, soru sayısı ve kurallar değişebilir.', 'ilanlar': [ilan]}
+    with open(os.path.join(KOK, 'data/akademi/kadrolar.json'), 'w') as f:
+        json.dump(veri, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    print(len(kadrolar), 'kadro,', len(ilan['ortakKonular']), 'ortak konu')
+
+
+if __name__ == '__main__':
+    main()

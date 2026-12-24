@@ -1,0 +1,98 @@
+import { test, expect, BUGUN } from './ortak.js';
+
+const oku = p => p.evaluate(() => JSON.parse(localStorage.getItem('sawmua-akademi-v1')));
+const ac = async (page, yol = '') => { await page.goto('/akademi/#/' + yol); await expect(page.locator('#ekran h1')).toBeVisible(); await expect(page.locator('#ekran')).not.toContainText('Dersler yükleniyor'); };
+
+test('Akademi: ana ekrandaki bölümlerin hepsi dolu açılır', async ({ page }) => {
+  const hata = []; page.on('pageerror', e => hata.push(e.message)); await ac(page);
+  await expect(page.locator('.ak-bolum')).toHaveCount(11);
+  for (const [k, ad] of [['ders', 'Derslerim'], ['ozet', 'Konu Özetleri'], ['gorsel', 'Görsel Öğren'], ['soru', 'Soru Bankası'], ['cikmis', 'Çıkmış Sorular'], ['deneme', 'Deneme Sınavı'], ['yanlis', 'Yanlışlarım'], ['kart', 'Hafıza Kartları'], ['plan', 'Çalışma Planım'], ['analiz', 'Başarı Analizim'], ['sozlu', 'Sözlü Sınav']]) {
+    await page.goto('/akademi/#/'); await page.locator(`[data-bolum=${k}]`).click(); await expect(page.locator('#ekran h1')).toHaveText(ad); await expect(page.locator('#ekran .panel').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  expect(hata).toEqual([]);
+});
+
+test('Akademi: kadro seçilince ortak ve özel konular gelir, yenileyince durur', async ({ page }) => {
+  await ac(page, 'kadro'); await expect(page.getByText('örnek müfredattır')).toBeVisible();
+  await page.getByRole('button', { name: 'Gümrük Müdürü', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Ortak konular (yüzde 40)' })).toBeVisible(); await expect(page.getByRole('heading', { name: 'Göreve özel konular (yüzde 60)' })).toBeVisible();
+  await expect(page.locator('.ak-mufredat .hazir')).toHaveCount(4);
+  await page.reload(); await expect(page.getByRole('button', { name: 'Gümrük Müdürü', exact: true })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('Akademi: ders dört düzeyde açılır, madde metni ve karar ağacı çalışır', async ({ page }) => {
+  await ac(page, 'ders/657/odev');
+  for (let n = 4; n <= 11; n++) await expect(page.locator('#b' + n)).toBeVisible();
+  await page.getByRole('button', { name: 'Uzman karşılaştırma' }).click(); await expect(page.locator('.ak-tablo').first()).toBeVisible();
+  await page.locator('.ak-agac-ic button').first().click(); await expect(page.locator('.ak-iz')).toBeVisible();
+  const m = page.locator('#b11 .ak-madde').first(); await m.locator('summary').click(); await expect(m).toContainText('mevzuat.gov.tr');
+  await page.getByRole('button', { name: 'Bu konuyu okudum' }).click(); await page.reload(); await expect(page.getByRole('button', { name: '✓ Okundu' })).toBeVisible();
+});
+
+test('Akademi: beş şık, dört yanlışın ayrı açıklaması, kaynak; yanlış deftere yazılır ve sonra çözülür', async ({ page }) => {
+  await ac(page, 'soru/konu/657-disiplin'); await expect(page.locator('button.ak-sik')).toHaveCount(5); await expect(page.locator('.ak-cozum')).toHaveCount(0);
+  await expect(page.locator('.ak-etiket-ai')).toHaveText('Yapay zekâ tarafından hazırlanmış özgün soru');
+  // Doğru şıkkı veriden bul, yanlış olanı seç.
+  const kok = await page.locator('.ak-soru').innerText();
+  const dogru = await page.evaluate(async t => (await (await fetch('../data/akademi/sorular/657.json')).json()).sorular.find(s => t.includes(s.kok) && s.secenekler.every(x => t.includes(x))).dogru, kok);
+  await page.locator('button.ak-sik').nth((dogru + 1) % 5).click();
+  await expect(page.locator('.ak-sonuc')).toContainText('Yanlış'); await expect(page.locator('.ak-yanlislar li')).toHaveCount(4); await expect(page.getByText('Bu bir tahmindir')).toBeVisible();
+  await expect(page.locator('.ak-gecerlilik a')).toHaveAttribute('href', /mevzuat\.gov\.tr/);
+  await page.getByRole('button', { name: 'Hata bildir' }).click(); await expect(page.getByRole('heading', { name: 'Hata bildir' })).toBeVisible();
+  await page.goto('/akademi/#/yanlis'); await expect(page.locator('.ak-defter > li')).toHaveCount(1);
+  await page.getByRole('link', { name: 'Yalnızca yanlışlarımı çöz' }).click(); await page.locator('button.ak-sik').nth(dogru).click(); await expect(page.locator('.ak-sonuc')).toHaveText('Doğru.');
+  await page.goto('/akademi/#/yanlis'); await expect(page.locator('.ak-defter')).toContainText('Toparlanıyor');
+});
+
+test('Akademi: denemede cevap gösterilmez, yenileyince sürer, süre bitince rapor çıkar', async ({ page }) => {
+  await ac(page, 'deneme'); await page.getByRole('button', { name: '20 soru, 30 dakika' }).click();
+  await expect(page.getByRole('timer')).toHaveText('30:00'); await page.locator('button.ak-sik').nth(1).click(); await expect(page.locator('.ak-sik.secili')).toHaveCount(1); await expect(page.locator('.ak-cozum')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Sonraki' }).click(); await page.getByRole('button', { name: 'İşaretle' }).click();
+  await page.clock.setFixedTime(new Date(BUGUN + 'T12:10:00+03:00')); await page.reload();
+  await expect(page.getByRole('timer')).toHaveText('20:00'); await expect(page.locator('.ak-kok')).toContainText('2.'); if (!await page.locator('.ak-izgara').isVisible()) await page.locator('.ak-numaralar summary').click();
+  await expect(page.locator('.ak-izgara .dolu')).toHaveCount(1); await expect(page.locator('.ak-izgara .isaret')).toHaveCount(1);
+  await page.clock.setFixedTime(new Date(BUGUN + 'T12:31:00+03:00')); await expect(page.locator('#ekran h1')).toHaveText('Deneme sonucu');
+  await expect(page.getByText('Süre dolduğu için')).toBeVisible(); await expect(page.locator('.ak-rapor')).toContainText('19'); await expect(page.locator('.ak-ornek')).toHaveCount(20);
+  await page.locator('.ak-ornek summary').first().click(); await expect(page.locator('.ak-ornek[open] .ak-yanlislar li')).toHaveCount(4);
+  const d = await oku(page); expect(d.acik).toBe(null); expect(d.denemeler[0].d + d.denemeler[0].y).toBe(1); expect(d.denemeler[0].b).toBe(19);
+});
+
+test('Akademi: sınavı bitir onay ister', async ({ page }) => {
+  await ac(page, 'deneme'); await page.getByRole('button', { name: '20 soru, 30 dakika' }).click(); await page.getByRole('button', { name: 'Sınavı bitir' }).click();
+  await expect(page.locator('.ak-onay')).toContainText('20 soru boş'); await page.getByRole('button', { name: 'Evet, bitir' }).click(); await expect(page.locator('.ak-puan strong')).toHaveText('0');
+});
+
+test('Akademi: kart çevrilir, tekrar günü yazılır; plan ve eksik tamamlama çalışır', async ({ page }) => {
+  await ac(page, 'kart/sure'); await page.getByRole('button', { name: 'Cevabı göster' }).click(); await page.getByRole('button', { name: 'Öğrendim' }).click();
+  expect(Object.values((await oku(page)).kart)[0].g).toBe('2026-12-23');
+  await page.goto('/akademi/#/plan'); await page.getByRole('button', { name: '60 günlük plan' }).click(); await expect(page.getByRole('heading', { name: /sınava 60 gün/ })).toBeVisible();
+  await page.goto('/akademi/#/eksik/4458-beyan'); await expect(page.locator('#ekran h1')).toHaveText('Akıllı Eksik Tamamlama Sistemi');
+  await page.getByRole('button', { name: 'Okudum, şemaya geç' }).click(); await page.getByRole('button', { name: 'Kartlara geç' }).click(); await expect(page.locator('.ak-serit .simdi')).toHaveText('Kart');
+  for (let i = 0; i < 5; i++) { await page.getByRole('button', { name: 'Cevabı göster' }).click(); await page.getByRole('button', { name: 'Öğrendim' }).click(); }
+  await page.getByRole('button', { name: 'Sonraki adım' }).click(); await expect(page.locator('.ak-serit .simdi')).toHaveText('İki kolay soru'); await expect(page.locator('button.ak-sik')).toHaveCount(5);
+});
+
+test('Akademi: çıkmış sorular yalnız resmî adrese gider, giriş isteyen kaynak açıkça yazar', async ({ page }) => {
+  await ac(page, 'cikmis'); await expect(page.locator('.ak-arsiv')).not.toHaveCount(0); await expect(page.locator('#ekran')).toContainText('Giriş gerektirir'); await expect(page.locator('.ak-etiket-ai')).toHaveCount(0);
+  for (const h of await page.locator('.ak-arsiv a').evaluateAll(l => l.map(a => a.hostname))) expect(h).toMatch(/\.(gov|edu)\.tr$/);
+});
+
+test.describe('kaynak ve bağlantı', () => {
+  test('Akademi: internet yokken açılmış ders okunur', async ({ page, context }) => {
+    await ac(page); await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForFunction(async () => (await caches.match(new URL('../data/akademi/sorular/5607.json', location.href))) !== undefined);
+    await context.setOffline(true); await page.goto('/akademi/#/ders/5607/suc'); await page.reload(); await expect(page.locator('#ekran h1')).toHaveText('Kaçakçılık suçları'); await context.setOffline(false);
+  });
+});
+test.describe('veri gelmezse', () => {
+  test.use({ serviceWorkers: 'block' });
+  test('Akademi: dersler ya da madde metni gelmezse uyarır, yeniden denenir', async ({ page }) => {
+    await page.route('**/data/akademi/sorular/gy.json', r => r.abort()); await page.goto('/akademi/'); await expect(page.getByText('Dersler yüklenemedi')).toBeVisible();
+    await page.unroute('**/data/akademi/sorular/gy.json'); await page.getByRole('button', { name: 'Yeniden dene' }).click(); await expect(page.locator('.ak-bolum')).toHaveCount(11);
+    await page.route('**/data/akademi/metin/**', r => r.abort()); await page.goto('/akademi/#/ders/657/odev'); const m = page.locator('#b11 .ak-madde').first(); await m.locator('summary').click(); await expect(m).toContainText('Resmî kaynaktan okuyabilirsin'); await expect(m.locator('a').first()).toHaveAttribute('href', /mevzuat\.gov\.tr/);
+  });
+  test('Akademi: maddesi değişen soru sorulmaz, derste uyarı çıkar', async ({ page }) => {
+    await page.route('**/data/akademi/askida.json', r => r.fulfill({ json: { maddeler: [{ belge: '1.5.657', madde: '125', tarih: '2026-12-20' }], kayitlar: [] } }));
+    await page.goto('/akademi/#/ders/657/disiplin'); await expect(page.locator('#ekran .warning')).toContainText('madde 125 değişti'); await expect(page.locator('.ak-ornek')).toHaveCount(0);
+  });
+});

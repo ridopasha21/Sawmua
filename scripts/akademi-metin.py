@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Akademi'nin dayandığı ama Mevzuat kitaplığında bulunmayan kanun metinlerini resmî siteden yeniler.
+
+  python3 scripts/akademi-metin.py            indirir; metin değiştiyse yazar (çıkış 0: yazıldı, 3: değişiklik yok, 2: siteye ulaşılamadı)
+  python3 scripts/akademi-metin.py --dosya X  indirilmiş HTML'den kurar
+
+Metin değiştirilmez; yalnız sayfa düzeni ve bir önceki maddenin sonuna yapışan madde başlığı ayrılır.
+Ardından `node scripts/akademi-denetle.mjs --askiya` çalıştırılır: maddesi değişen soru ve kart yeniden doğrulanana kadar çekilir.
+"""
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+
+from mevzuat_metni import maddeler, paragraflar
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+# kimlik: (ad, en az madde sayısı); kimlik mevzuat.gov.tr'deki tür.tertip.no sırasıdır.
+BELGELER = {'1.5.657': ('Devlet Memurları Kanunu', 200)}
+BASLIK = re.compile(r'^[^.;]{3,140}:$')
+AYRIM = re.compile(r'^(?:KISIM|BÖLÜM|KİTAP)\b')
+
+
+def kur(html):
+    """[{n, b, t}] döndürür; yalnız asıl maddeler (ek ve geçici maddeler alınmaz)."""
+    ham = maddeler(paragraflar(html))
+    cikti, baslik = [], ''
+    for x in ham:
+        if cikti and re.match(r'(?:Ek|Geçici) ', x['n'] or ''):
+            break
+        satir = [s for s in x['t'].split('\n') if s.strip()]
+        yeni = ''
+        if len(satir) > 1 and BASLIK.match(re.sub(r'\[\d+\]', '', satir[-1]).strip()):
+            yeni = satir.pop()
+        # Maddeden sonra gelen kısım ve bölüm adları metne ait değildir.
+        for i, s in enumerate(satir):
+            if i and AYRIM.match(s):
+                satir = satir[:i]
+                break
+        if re.fullmatch(r'\d+(?:/[A-ZÇĞİÖŞÜ])?', x['n'] or ''):
+            cikti.append({'n': x['n'], 'b': re.sub(r'\[\d+\]', '', x.get('b') or baslik).strip(' :'), 't': '\n'.join(satir)})
+        baslik = yeni
+    return cikti
+
+
+def indir(kimlik):
+    tur, tertip, no = kimlik.split('.')
+    url = f'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur={tur}&MevzuatNo={no}&MevzuatTertip={tertip}'
+    r = subprocess.run(['curl', '-sS', '-f', '-m', '120', '-A', UA, url], capture_output=True)
+    return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else ''
+
+
+def main():
+    dosya = sys.argv[sys.argv.index('--dosya') + 1] if '--dosya' in sys.argv else ''
+    bugun = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).date().isoformat()
+    yazildi = False
+    for kimlik, (ad, en_az) in BELGELER.items():
+        html = open(dosya, encoding='utf-8').read() if dosya else indir(kimlik)
+        yeni = kur(html) if html else []
+        if len(yeni) < en_az:
+            print(f'{ad}: metin alınamadı ({len(yeni)} madde). Eski metin duruyor.')
+            return 2
+        yol = os.path.join(KOK, 'data/akademi/metin', kimlik + '.json')
+        eski = json.load(open(yol, encoding='utf-8')) if os.path.exists(yol) else {}
+        degisti = eski.get('maddeler') != yeni
+        satirlar = ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in yeni)
+        with open(yol, 'w', encoding='utf-8') as f:
+            f.write(f'{{"belge":"{kimlik}","ad":"{ad}","kontrol":"{bugun}","maddeler":[\n{satirlar}\n]}}\n')
+        print(f'{ad}: {len(yeni)} madde, ' + ('metin değişti.' if degisti else 'değişiklik yok.'))
+        yazildi = yazildi or degisti
+    return 0 if yazildi else 3
+
+
+if __name__ == '__main__':
+    sys.exit(main())

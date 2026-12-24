@@ -1068,3 +1068,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 23.12.2026 · Claude · Mevzuatta türü değişen belge
 
 - mevzuat.gov.tr bir belgenin türünü sonradan düzeltebiliyor (2026/33–36 sayılı tebliğler 7’den 9’a taşındı). `mevzuat-kur.py` içindeki `turu_degisenler`, tertip ve sıra numarası, ad ve tarih birlikte tutunca belgeyi yeni kimliğiyle eski sırasında tutar. Biri tutmazsa ayrı belge sayılır.
+
+### 24.12.2026 · Claude · SAWMUA Akademi
+
+- Sayfa `akademi/` (`app.js` ekranlar, `bilesen.js` şema ve soru kutusu, `sw.js` internetsiz okuma; yalnız bu klasörün sayfasını yönetir, önce ağdan okur). Motor `modules/akademi.js`; DOM kullanmaz, tarih ve depo dışarıdan verilir. Hesap motoruyla bağı yoktur.
+- Veri `data/akademi/`: `dersler/<ders>.json`, `sorular/<ders>.json`, `sozlu.json`, `kadrolar.json`, `cikmis.json`, `metin/1.5.657.json` (657’nin maddeleri; Mevzuat kitaplığında bulunmadığı için ayrı), `parmak.json` (dayanılan maddelerin izi), `askida.json`.
+- Yeni soru `sorular/<ders>.json` içine tek satır: beş seçenek, `dogru` sırası, `neden`, `yanlis` (doğru olanın yeri boş), `ipucu`, `hafiza`, `dayanak` (belge, madde, fıkra, maddeden birebir `alinti`). Etiket: `ai`, `tarz` ya da `resmi`; `resmi` için `sinav` (yıl, kurum, no, kaynak) zorunludur.
+- Sonra `node scripts/akademi-denetle.mjs`. Madde metni değişince günlük Mevzuat güncellemesi `--askiya` ile ilgili kayıtları yayından çeker. İçerik yeni metne göre elden geçirilince `--onayla` izi yeniler ve askıyı kaldırır; içeriği okumadan `--onayla` çalıştırılmaz.
+- Yeni ilan yayımlanınca `scripts/akademi-kadro.py` içindeki künye ilandan okunup yazılır ve Ek-2 tablosuyla çalıştırılır.
+- `kemt/index.html`’de yalnız menü değişti.

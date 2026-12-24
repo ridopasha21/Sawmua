@@ -1,0 +1,243 @@
+// SAWMUA Akademi motoru: soru kaydı ve yayın denetimi, aralıklı tekrar, deneme, eksik tamamlama, çalışma planı ve rozetler.
+// Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
+export const ANAHTAR = 'sawmua-akademi-v1';
+export const HARF = 'ABCDE';
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607']);
+export const BELGELER = Object.freeze({
+  '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
+  '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },
+  '7.5.13472': { ad: 'Gümrük Yönetmeliği', kisa: 'Gümrük Yönetmeliği', metin: 'mevzuat/metin/7.5.13472.json', site: true },
+  '1.5.5607': { ad: '5607 sayılı Kaçakçılıkla Mücadele Kanunu', kisa: '5607', metin: 'mevzuat/metin/1.5.5607.json', site: true },
+});
+export const resmiAdres = belge => { const [tur, tertip, no] = belge.split('.'); return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`; };
+export const dayanakAdi = d => `${BELGELER[d.belge].kisa} m.${d.madde}` + (d.fikra ? ` (${d.fikra})` : '');
+
+/** Gerçek sınav sorusu ile hazırlanmış soru hiçbir yerde aynı adla görünmez. */
+export const ETIKET = Object.freeze({
+  resmi: 'Resmî çıkmış soru',
+  tarz: 'Çıkmış soru tarzında özgün soru',
+  ai: 'Yapay zekâ tarafından hazırlanmış özgün soru',
+});
+export const TURLER = Object.freeze({
+  kural: 'Doğrudan bilgi', kavram: 'Kavram', olay: 'Olay', karsilastirma: 'Karşılaştırma', sure: 'Süre', yetki: 'Yetkili makam',
+  olumsuz: 'Hangisi değildir?', oncul: 'Öncüllü', eslestirme: 'Eşleştirme', sira: 'Sıralama', yorum: 'Yorum', hesap: 'Hesaplama',
+});
+export const ZORLUK = Object.freeze({ 1: 'Kolay', 2: 'Orta', 3: 'Zor' });
+export const DESTELER = Object.freeze({ sayi: 'Sayılar', sure: 'Süreler', oran: 'Oranlar', makam: 'Yetkili makamlar', kavram: 'Kavramlar' });
+
+/** Dosyadaki soruyu ortak alanlarıyla tamamlar (etiket, geçerlilik tarihi, durum, kaynak). */
+export const sorulariAc = dosya => dosya.sorular.map(s => ({ ...dosya.varsayilan, ders: dosya.ders, kaynak: resmiAdres(s.dayanak.belge), ...s }));
+
+const duzelt = s => String(s ?? '').replace(/\[\d+\]/g, '').replace(/[’‘´]/g, "'").replace(/\s+/g, ' ').trim();
+export const duzMetin = duzelt;
+/** Yayın denetimi. Boş liste: soru yayımlanabilir. `madde`, dayanak maddenin güncel metnidir. */
+export function soruSorunlari(s, madde) {
+  const h = [], sec = s.secenekler ?? [], yanlis = s.yanlis ?? [];
+  if (!s.id || !s.ders || !s.konu || !s.alt) h.push('kimlik, ders, konu ya da alt konu eksik');
+  if (!s.kok || s.kok.length < 20) h.push('soru metni eksik');
+  if (sec.length !== 5 || sec.some(x => !String(x ?? '').trim())) h.push('beş seçenek yok');
+  if (new Set(sec.map(x => duzelt(x).toLocaleLowerCase('tr'))).size !== sec.length) h.push('aynı seçenek iki kez var');
+  if (sec.some(x => /^(hepsi|hiçbiri|yukarıdakilerin|tümü)/i.test(x))) h.push('“hepsi” ya da “hiçbiri” seçeneği var');
+  if (!Number.isInteger(s.dogru) || s.dogru < 0 || s.dogru > 4) h.push('doğru cevap tek ve A–E arasında değil');
+  if (!s.neden || s.neden.length < 30) h.push('doğru cevabın açıklaması yok');
+  if (yanlis.length !== 5 || yanlis.some((x, i) => (i === s.dogru) !== !x)) h.push('dört yanlış seçeneğin her birinin açıklaması yok');
+  if (new Set(yanlis.filter(Boolean)).size < 3) h.push('yanlış seçeneklerin açıklamaları birbirinin aynısı');
+  if (!s.ipucu || !s.hafiza) h.push('sınav ipucu ya da hafıza yöntemi yok');
+  if (!TURLER[s.tur]) h.push('soru türü tanımsız');
+  if (!ZORLUK[s.zorluk]) h.push('zorluk tanımsız');
+  if (!ETIKET[s.etiket]) h.push('kaynak türü etiketi yok');
+  if (s.etiket === 'resmi' && !(s.sinav?.yil && s.sinav?.kurum && s.sinav?.no && s.sinav?.kaynak)) h.push('resmî çıkmış sorunun sınav bilgisi eksik');
+  if (s.tur === 'oncul' && !(s.onculler?.length >= 3)) h.push('öncüller yok');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.gecerlilik ?? '')) h.push('geçerlilik tarihi yok');
+  if (!BELGELER[s.dayanak?.belge] || !s.dayanak?.madde) h.push('hukuki dayanak yok');
+  else if (madde === undefined) h.push('dayanak madde güncel metinde yok');
+  else if (!s.dayanak.alinti || !duzelt(madde).includes(duzelt(s.dayanak.alinti))) h.push('dayanak alıntısı maddede geçmiyor');
+  if (!/^https:\/\//.test(s.kaynak ?? '')) h.push('kaynak bağlantısı yok');
+  return h;
+}
+/** Maddesi değişen ya da bildirilen kayıtlar yeniden doğrulanana kadar sorulmaz. */
+export function yayinda(kayitlar, askida) {
+  const madde = new Set((askida?.maddeler ?? []).map(x => x.belge + '/' + x.madde)), soru = new Set(askida?.kayitlar ?? []);
+  return kayitlar.filter(k => (k.durum ?? 'yayinda') === 'yayinda' && !soru.has(k.id) && !madde.has((k.dayanak?.belge ?? k.belge) + '/' + (k.dayanak?.madde ?? k.m)));
+}
+
+// ---- Tarih
+export const gunEkle = (gun, n) => new Date(Date.parse(gun + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+export const gunFarki = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
+const gunMu = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) === s;
+
+// ---- Kayıt
+export const bosDurum = () => ({ v: 1, kadro: '', sinav: '', dakika: 45, soru: {}, kart: {}, ders: {}, konu: {}, eksik: {}, denemeler: [], gun: {}, gizli: [], bildirim: [], acik: null });
+const nesne = x => x && typeof x === 'object' && !Array.isArray(x);
+/** Bozuk ya da yabancı kayıt uygulamayı durdurmaz; tanınan alanlar alınır. */
+export function durumTemizle(ham) {
+  const d = bosDurum(); if (!nesne(ham) || ham.v !== 1) return d;
+  if (typeof ham.kadro === 'string') d.kadro = ham.kadro.slice(0, 60);
+  if (gunMu(ham.sinav)) d.sinav = ham.sinav;
+  if (Number.isFinite(ham.dakika)) d.dakika = Math.min(600, Math.max(10, Math.round(ham.dakika)));
+  for (const [id, x] of Object.entries(nesne(ham.soru) ? ham.soru : {})) if (nesne(x) && Number.isInteger(x.d) && Number.isInteger(x.y) && gunMu(x.g)) d.soru[id] = x;
+  for (const [id, x] of Object.entries(nesne(ham.kart) ? ham.kart : {})) if (nesne(x) && Number.isInteger(x.k) && gunMu(x.g)) d.kart[id] = x;
+  for (const [id, x] of Object.entries(nesne(ham.ders) ? ham.ders : {})) if (gunMu(x)) d.ders[id] = x;
+  for (const [id, x] of Object.entries(nesne(ham.konu) ? ham.konu : {})) if (/^[01]{1,10}$/.test(x)) d.konu[id] = x;
+  for (const [id, x] of Object.entries(nesne(ham.eksik) ? ham.eksik : {})) if (Number.isInteger(x)) d.eksik[id] = x;
+  for (const [g, n] of Object.entries(nesne(ham.gun) ? ham.gun : {})) if (gunMu(g) && Number.isInteger(n)) d.gun[g] = n;
+  if (Array.isArray(ham.denemeler)) d.denemeler = ham.denemeler.filter(x => nesne(x) && gunMu(x.t) && Number.isFinite(x.puan)).slice(-50);
+  if (Array.isArray(ham.gizli)) d.gizli = ham.gizli.filter(x => typeof x === 'string').slice(0, 500);
+  if (Array.isArray(ham.bildirim)) d.bildirim = ham.bildirim.filter(nesne).slice(-100);
+  if (nesne(ham.acik) && Array.isArray(ham.acik.sorular) && nesne(ham.acik.cevap) && Number.isFinite(ham.acik.bitis)) d.acik = { isaret: [], sure: {}, i: 0, ...ham.acik };
+  return d;
+}
+export function durumOku(depo = globalThis.localStorage) { try { return durumTemizle(JSON.parse(depo.getItem(ANAHTAR) ?? 'null')); } catch { return bosDurum(); } }
+/** Kayıt yapılamazsa (gizli pencere, dolu alan) false döner; ekran bunu söyler. */
+export function durumYaz(d, depo = globalThis.localStorage) { try { depo.setItem(ANAHTAR, JSON.stringify(d)); return true; } catch { return false; } }
+
+// ---- Aralıklı tekrar: aynı gün, sonra 1, 3, 7, 14 ve 30 gün. Sonuca göre ilerler, bekler ya da başa döner.
+export const ARALIK = Object.freeze([0, 1, 3, 7, 14, 30]);
+export function kartCevapla(d, id, sonuc, bugun) {
+  const e = d.kart[id] ?? { k: 0, n: 0 };
+  const k = sonuc === 'ogrendim' ? Math.min(e.k + 1, ARALIK.length - 1) : sonuc === 'zorlandim' ? Math.max(1, e.k) : 0;
+  d.kart[id] = { k, n: e.n + 1, s: sonuc, g: gunEkle(bugun, sonuc === 'zorlandim' ? Math.max(1, Math.floor(ARALIK[k] / 2)) : ARALIK[k]) };
+  d.gun[bugun] = (d.gun[bugun] ?? 0) + 1;
+  return d.kart[id];
+}
+/** Önce günü gelenler (en eskisi başta), sonra hiç görülmeyenler. */
+export function kartSirasi(kartlar, d, bugun, { yeni = 10 } = {}) {
+  const vade = kartlar.filter(k => d.kart[k.id] && d.kart[k.id].g <= bugun).sort((a, b) => d.kart[a.id].g.localeCompare(d.kart[b.id].g));
+  return [...vade, ...kartlar.filter(k => !d.kart[k.id]).slice(0, yeni)];
+}
+
+// ---- Soru cevabı ve yanlış defteri
+export const SEBEP = Object.freeze({
+  bilgi: 'Bilgi eksikliği', kavram: 'Kavram karışıklığı', sayi: 'Süre veya sayı hatası', okuma: 'Soruyu yanlış okuma',
+  istisna: 'İstisnayı gözden kaçırma', yorum: 'Mevzuat hükmünü eksik yorumlama',
+});
+/** Olası yanlış sebebi. Soru türünden ve süreden çıkan bir tahmindir; kesin teşhis diye gösterilmez. */
+export function olasiSebep(s, secilen, saniye = 0) {
+  if (secilen === null || secilen === undefined) return 'bilgi';
+  if (['olumsuz', 'eslestirme'].includes(s.tur) || (saniye > 0 && saniye < 6)) return 'okuma';
+  if (['sure', 'hesap'].includes(s.tur)) return 'sayi';
+  if (/istisna|dışında|hariç|yalnız/i.test(s.yanlis?.[secilen] ?? '')) return 'istisna';
+  if (['karsilastirma', 'kavram', 'yetki', 'sira'].includes(s.tur)) return 'kavram';
+  return ['yorum', 'oncul'].includes(s.tur) ? 'yorum' : 'bilgi';
+}
+export const konuAnahtari = s => s.ders + '-' + s.konu;
+export function cevapla(d, s, secilen, { bugun, saniye = 0 } = {}) {
+  const dogru = secilen === s.dogru, e = d.soru[s.id] ?? { d: 0, y: 0, k: 0 }, a = konuAnahtari(s);
+  const k = dogru ? Math.min(e.k + 1, ARALIK.length - 1) : 0;
+  const x = d.soru[s.id] = { ...e, d: e.d + dogru, y: e.y + !dogru, k, g: gunEkle(bugun, ARALIK[k]), t: bugun };
+  if (!dogru) Object.assign(x, { h: { t: bugun, s: secilen ?? null, z: olasiSebep(s, secilen, saniye) }, u: 0 });
+  else if (x.h) x.u = Math.min(2, (e.u ?? 0) + 1); // Yanlıştan sonra iki doğru: öğrenildi.
+  d.konu[a] = ((d.konu[a] ?? '') + (dogru ? '1' : '0')).slice(-10);
+  d.gun[bugun] = (d.gun[bugun] ?? 0) + 1;
+  return dogru;
+}
+export const YANLIS_DURUM = Object.freeze(['Tekrar gerekiyor', 'Toparlanıyor', 'Öğrenildi']);
+export function yanlislar(sorular, d, { konu = '', gun = '', ogrenilen = false } = {}) {
+  return sorular.filter(s => { const x = d.soru[s.id]; return x?.h && (ogrenilen || (x.u ?? 0) < 2) && (!konu || konuAnahtari(s) === konu) && (!gun || x.h.t >= gun); })
+    .sort((a, b) => d.soru[b.id].h.t.localeCompare(d.soru[a.id].h.t));
+}
+
+// ---- Seçim: tohumla tekrarlanabilir karıştırma
+export function rastgele(tohum) { let a = tohum >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+export function karistir(dizi, r) { const x = [...dizi]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+/** Karma tekrar: konular sırayla dönüşür, aynı konu arka arkaya yığılmaz. Günü gelen ve az görülen öne gelir. */
+export function calismaSec(sorular, d, { adet = 10, bugun, tohum = 1 }) {
+  const r = rastgele(tohum), oncelik = s => { const x = d.soru[s.id]; return !x ? 1 : x.g <= bugun ? 0 : 2; };
+  const kume = new Map();
+  for (const s of karistir(sorular, r).sort((a, b) => oncelik(a) - oncelik(b))) { const a = konuAnahtari(s); if (!kume.has(a)) kume.set(a, []); kume.get(a).push(s); }
+  const sec = [], sira = [...kume.values()].sort((a, b) => oncelik(a[0]) - oncelik(b[0]));
+  while (sec.length < adet && sira.some(x => x.length)) for (const x of sira) { if (x.length && sec.length < adet) sec.push(x.shift()); }
+  return sec;
+}
+export function benzer(s, sorular, d = bosDurum()) {
+  const uygun = sorular.filter(x => x.id !== s.id && konuAnahtari(x) === konuAnahtari(s));
+  return uygun.sort((a, b) => (b.alt === s.alt) - (a.alt === s.alt) || (d.soru[a.id] ? 1 : 0) - (d.soru[b.id] ? 1 : 0) || a.id.localeCompare(b.id))[0] ?? null;
+}
+
+// ---- Deneme sınavı
+/** Soruları derslere eşit (ya da verilen paylarla), ders içinde konulara eşit dağıtır. */
+export function denemeKur(sorular, { adet, dakika, simdi, tohum, pay = null }) {
+  const r = rastgele(tohum), dersler = [...new Set(sorular.map(s => s.ders))], kota = {};
+  const n = Math.min(adet, sorular.length), toplam = pay ? dersler.reduce((a, x) => a + (pay[x] ?? 0), 0) : 0;
+  for (const x of dersler) kota[x] = Math.floor(n * (toplam ? (pay[x] ?? 0) / toplam : 1 / dersler.length));
+  const sec = [];
+  for (const x of dersler) {
+    const kume = Object.values(Object.groupBy ? Object.groupBy(sorular.filter(s => s.ders === x), s => s.konu) : sorular.filter(s => s.ders === x).reduce((a, s) => ((a[s.konu] ??= []).push(s), a), {})).map(l => karistir(l, r));
+    for (let i = 0; i < kota[x] && kume.some(l => l.length);) for (const l of kume) if (l.length && i < kota[x]) { sec.push(l.shift()); i++; }
+  }
+  const var_ = new Set(sec.map(s => s.id));
+  for (const s of karistir(sorular, r)) { if (sec.length >= n) break; if (!var_.has(s.id)) sec.push(s); }
+  return { sorular: sec.sort((a, b) => dersler.indexOf(a.ders) - dersler.indexOf(b.ders)).map(s => s.id), cevap: {}, isaret: [], sure: {}, i: 0, basla: simdi, bitis: simdi + dakika * 60000, dakika };
+}
+export const kalanSure = (a, simdi) => Math.max(0, a.bitis - simdi);
+/** Puan kuralı seçilen ilandan gelir. Boş kural: her doğru eşit puan, yanlış doğruyu götürmez. */
+export const puanla = (dogru, yanlis, toplam, kural = {}) => {
+  const net = dogru - (kural.goturen ? yanlis / kural.goturen : 0);
+  return toplam ? Math.max(0, Math.round(net / toplam * (kural.tam ?? 100) * 100) / 100) : 0;
+};
+export function denemeRapor(a, bul, { kural = {}, onceki = null } = {}) {
+  const say = () => ({ d: 0, y: 0, b: 0, ms: 0 }), top = say(), ders = {}, konu = {};
+  const satir = a.sorular.map(bul).filter(Boolean).map(s => {
+    const c = a.cevap[s.id], sonuc = c === undefined || c === null ? 'b' : c === s.dogru ? 'd' : 'y', ms = a.sure[s.id] ?? 0;
+    for (const x of [top, ders[s.ders] ??= say(), konu[konuAnahtari(s)] ??= say()]) { x[sonuc]++; x.ms += ms; }
+    return { id: s.id, secilen: c ?? null, sonuc, ms };
+  });
+  const n = satir.length, oran = x => x.d / (x.d + x.y + x.b), sirali = Object.entries(konu).sort((x, y) => oran(x[1]) - oran(y[1]) || y[1].y - x[1].y);
+  const puan = puanla(top.d, top.y, n, kural);
+  return { ...top, toplam: n, puan, ders, konu, satir, ort: n ? Math.round(top.ms / n / 1000) : 0,
+    zayif: sirali.filter(x => oran(x[1]) < 0.7).slice(0, 3).map(x => x[0]), guclu: sirali.filter(x => oran(x[1]) >= 0.7).reverse().slice(0, 3).map(x => x[0]),
+    fark: onceki ? Math.round((puan - onceki.puan) * 100) / 100 : null };
+}
+
+// ---- Akıllı Eksik Tamamlama Sistemi
+export const EKSIK_ADIM = Object.freeze(['ozet', 'sema', 'kart', 'kolay', 'orta', 'zor', 'tekrar']);
+/** Son beş cevapta en az iki yanlış varsa konu eksik sayılır. Son üç cevap doğruysa gereksiz tekrar verilmez. */
+export const eksikMi = s => { const x = (s ?? '').slice(-5); return (x.match(/0/g) ?? []).length >= 2 && !x.endsWith('111'); };
+export const eksikKonular = d => Object.keys(d.konu).filter(k => eksikMi(d.konu[k])).sort((a, b) => basari(d.konu[a]) - basari(d.konu[b]));
+export const basari = s => s ? (s.match(/1/g) ?? []).length / s.length : 0;
+/** İki kolay, bir orta, bir zor soru. Aynı soru iki adımda kullanılmaz; konuda o zorluk yoksa en yakını alınır. */
+export function eksikSorulari(sorular) {
+  const kalan = [...sorular].sort((a, b) => a.zorluk - b.zorluk || a.id.localeCompare(b.id));
+  const kolay = kalan.splice(0, 2), zor = kalan.splice(-1, 1), orta = kalan.splice(Math.max(0, kalan.findIndex(s => s.zorluk === 2)), 1);
+  return { kolay, orta, zor };
+}
+
+// ---- Çalışma planı
+/** Kalan güne, günlük dakikaya ve başarıya göre bugünün işi ve önümüzdeki yedi gün. Her açılışta yeniden hesaplanır. */
+export function planKur(d, konular, { bugun, vadeliKart = 0, vadeliSoru = 0 }) {
+  const kalan = d.sinav ? gunFarki(bugun, d.sinav) : null;
+  const acik = konular.filter(k => !d.ders[k.anahtar]), eksik = eksikKonular(d).filter(k => konular.some(x => x.anahtar === k));
+  const tekrarDk = Math.min(Math.ceil(d.dakika * .4), Math.ceil(vadeliKart * .4 + vadeliSoru * 1.2));
+  // Sınava kalan sürenin son beşte biri tekrar ve denemeye ayrılır.
+  const dersGunu = kalan === null ? acik.length : Math.max(1, Math.floor(kalan * .8)), gunde = acik.length ? Math.max(1, Math.ceil(acik.length / dersGunu)) : 0;
+  const bugunIs = [];
+  if (vadeliKart) bugunIs.push({ tur: 'kart', ad: vadeliKart + ' kart tekrarı', dk: Math.ceil(vadeliKart * .4) });
+  if (eksik.length) bugunIs.push({ tur: 'eksik', konu: eksik[0], dk: 15 });
+  let kalanDk = Math.max(0, d.dakika - tekrarDk - (eksik.length ? 15 : 0));
+  acik.slice(0, Math.max(1, gunde)).forEach((k, i) => { if (i === 0 || kalanDk >= k.dk) { bugunIs.push({ tur: 'ders', konu: k.anahtar, dk: k.dk }); kalanDk -= k.dk; } });
+  if (vadeliSoru || !acik.length) bugunIs.push({ tur: 'soru', ad: '10 soruluk karma tekrar', dk: 12 });
+  const hafta = Array.from({ length: 7 }, (_, i) => {
+    const gun = gunEkle(bugun, i), liste = acik.slice(i * gunde, (i + 1) * gunde).map(k => k.anahtar);
+    return { gun, konular: liste, deneme: i === 6 || (kalan !== null && kalan > 0 && i === kalan - 1), sinav: kalan !== null && i === kalan };
+  }).filter(x => kalan === null || kalan < 0 || x.gun <= d.sinav);
+  const gerekli = acik.reduce((a, k) => a + k.dk, 0), sigan = kalan === null ? null : dersGunu * d.dakika;
+  return { kalan, bugun: bugunIs, hafta, gerekli, yetisir: sigan === null || gerekli <= sigan, onerilenDakika: kalan > 0 ? Math.ceil(gerekli / dersGunu) : null };
+}
+
+// ---- Seri, hafta ve rozetler: çalışma alışkanlığı içindir, meslekî unvan değildir.
+export function seri(d, bugun) { let n = 0, g = d.gun[bugun] ? bugun : gunEkle(bugun, -1); while (d.gun[g]) { n++; g = gunEkle(g, -1); } return n; }
+export const HAFTA_HEDEF = 5;
+export const haftalik = (d, bugun) => { const g = (new Date(bugun + 'T00:00:00Z').getUTCDay() + 6) % 7; return Array.from({ length: g + 1 }, (_, i) => gunEkle(bugun, -i)).filter(x => d.gun[x]).length; };
+export const konuTamam = (d, k) => Boolean(d.ders[k]) && (d.konu[k] ?? '').length >= 5 && basari(d.konu[k]) >= .7;
+export function rozetler(d, dersler, bugun) {
+  const r = dersler.map(x => ({ id: 'ders-' + x.id, ad: x.kisa + ' Temelleri Tamamlandı', nasil: 'Dersin bütün konularını oku ve her konuda son cevaplarının en az %70’ini doğru yap.', var: x.konular.every(k => konuTamam(d, x.id + '-' + k.id)) }));
+  const n = d.denemeler.length, iyi = d.denemeler.some(x => x.puan >= 70), s = seri(d, bugun);
+  r.push({ id: 'deneme-1', ad: 'İlk Deneme', nasil: 'Bir deneme sınavını bitir.', var: n >= 1 }, { id: 'deneme-5', ad: 'Beş Deneme', nasil: 'Beş deneme sınavı bitir.', var: n >= 5 },
+    { id: 'deneme-70', ad: '70 ve Üzeri', nasil: 'En az 40 soruluk bir denemede 70 puana ulaş.', var: d.denemeler.some(x => x.puan >= 70 && x.toplam >= 40) }, { id: 'seri-7', ad: 'Yedi Gün Üst Üste', nasil: 'Yedi gün aralıksız çalış.', var: s >= 7 || (d.enSeri ?? 0) >= 7 });
+  r.push({ id: 'akademi', ad: 'SAWMUA Akademi Pilot Dersleri', nasil: 'Dört dersin rozetini al ve bir denemede 70 puana ulaş.', var: iyi && r.slice(0, dersler.length).every(x => x.var) });
+  return r;
+}
+
+// ---- Çıkmış sorular
+/** Yayımlanabilir çıkmış soru kaydı: gerçek kaynağı ve sınav bilgisi olmayan kayıt “resmî” sayılmaz. */
+export const cikmisSorunlari = k => [!/^\d{4}$/.test(String(k.yil ?? '')) && 'yıl yok', !k.kurum && 'kurum yok', !/^https:\/\//.test(k.kaynak ?? '') && 'resmî kaynak yok', !['acik', 'giris', 'belirsiz'].includes(k.erisim) && 'erişim durumu yok', !k.kontrol && 'kontrol günü yok'].filter(Boolean);

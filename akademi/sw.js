@@ -1,0 +1,10 @@
+// Akademi'yi internet yokken de açar. Yalnız bu klasörün sayfasını yönetir; bağlantı varken önce ağdan okur, kopya yedektir.
+const KASA = 'sawmua-akademi-1', D = '../data/akademi/', DERS = ['657', '4458', 'gy', '5607'];
+const ILK = ['./', './style.css', './app.js', './bilesen.js', '../panel.css', '../panel.js', '../modules/akademi.js', ...['kadrolar', 'cikmis', 'sozlu', 'askida'].map(x => D + x + '.json'), ...DERS.flatMap(x => [`${D}dersler/${x}.json`, `${D}sorular/${x}.json`])];
+self.addEventListener('install', e => e.waitUntil(caches.open(KASA).then(k => k.addAll(ILK)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(x => x.startsWith('sawmua-akademi-') && x !== KASA).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(KASA).then(c => c.put(e.request, k)).catch(() => {}); } return r; })
+    .catch(async h => (await caches.match(e.request, { ignoreSearch: true })) ?? (e.request.mode === 'navigate' ? (await caches.match('./')) ?? Promise.reject(h) : Promise.reject(h))));
+});
