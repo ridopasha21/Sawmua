@@ -113,3 +113,10 @@ test('bilgi bankası, olaylar ve arama', () => {
   assert.ok(ara('teknik ret').maddeler.some(m => m.ref === 'pem:m.30'));
   assert.ok(ara('A.TR kaç ay geçerli', SORULAR).sorular.length);
 });
+
+test('Ukrayna: anlaşma yürürlükte olsa da vergi indirimi 1.1.2027’den önce gösterilmez', () => {
+  const once = belgeRehberi({ yon: 'ithalat', ulke: 'Ukrayna', esya: 'sanayi', onlem: 'yok', tarih: '2026-12-31' });
+  assert.equal(once.baslik, 'Vergi indirimi 1.1.2027 tarihinde başlıyor'); assert.equal(once.durum, 'istisna');
+  const sonra = belgeRehberi({ yon: 'ithalat', ulke: 'Ukrayna', esya: 'sanayi', onlem: 'yok', tarih: '2027-01-01' });
+  assert.match(sonra.baslik, /^İndirimli vergi için/); assert.equal(sonra.durum, 'uygun');
+});

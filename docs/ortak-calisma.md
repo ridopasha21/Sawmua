@@ -1149,9 +1149,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 24.12.2026 · Claude · Menşe bölümü
 
 - Sayfa `mense/`, motor `modules/mense-rehber.js`, veri `data/mense/`. `modules/mense.js` başka iştir: ülkeye göre vergi sütunlarını okur.
-- Elle yenilenen veri `data/mense/anlasmalar.js` içindedir: anlaşma kayıtları ve PEM Matrisi (`SATIRLAR`, `MATRIS_TARIHI`). Bakanlık yeni matris yayımlarsa yalnız bu ikisi değişir. Ukrayna 20.5.2026 tablosunda yok; yeni tabloda eklenir. Mısır’da iki kural takımının birlikte uygulanması, ikinci duyuruyla biter.
+- Elle yenilenen veri `data/mense/anlasmalar.js` içindedir: anlaşma kayıtları ve PEM Matrisi (`SATIRLAR`, `MATRIS_TARIHI`). Bakanlık yeni matris yayımlarsa yalnız bu ikisi değişir. Ukrayna 20.5.2026 tablosunda yok; yeni tabloda eklenir. Ukrayna’da vergi indirimi 1.1.2027’de başlar (`indirimBasla`); 2006/10895 m.68/A gereği çapraz kümülasyonda Bakanlığın duyurduğu liste esastır. Mısır’da iki kural takımının birlikte uygulanması, ikinci duyuruyla biter.
 - Maldivler’in Menşe Yönetmeliği yayımlandı ama Bakanlık sayfası anlaşmayı hâlâ onay sürecinde gösteriyordu; kayıtta bu yazılıdır.
-- 2006/10895 sayılı Karar kitaplıkta yok. Özetler Resmî Gazete’deki ilk metinden (28.9.2006) ve 8.1.2026 tarihli değişiklikten yazıldı; aradaki değişiklikler ayrıca kontrol edilmeli.
+- 2006/10895 sayılı Karar kitaplıkta yok. Özetler Resmî Gazete’deki ilk metinden (28.9.2006) ve on değişikliğinden yazıldı: 2007/11560, 2007/11795, 2008/13816, 2009/15216, 2013/5047, 2017/10340, 2018/11687, 3352, 3946, 10821. 2006–2018 için günlük fihristler (asıl ve birinci mükerrer) tarandı, sonrası mevzuat.gov.tr listesinden alındı.
 - `modules/madde-metni.js` artık `kitaplikKaydet` ile Mevzuat kitaplığındaki dosyalardan madde açabilir; öbür sayfaların davranışı değişmedi.
 - `tests/mense-rehber.test.js` bütün dayanakların maddesini ve anlaşma sürelerini yönetmelik metninden doğrular.
 - `kemt/index.html`: yalnız menüye Menşe bağlantısı eklendi; hesaba, forma ve çıktıya dokunulmadı.

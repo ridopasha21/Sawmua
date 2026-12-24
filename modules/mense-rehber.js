@@ -21,6 +21,7 @@ export function ulkeAnlasmalari(ad) {
 
 // ---------- 2. Belge süresi ----------
 const gunSayi = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+const bugun = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
 /** Tarihe ay ekler; ayın son günü taşarsa o ayın son gününe iner (31.8 + 6 ay = 28.2). */
 export function ayEkle(iso, ay) {
   const [y, m, d] = iso.split('-').map(Number), t = m - 1 + ay, yil = y + Math.floor(t / 12), a = ((t % 12) + 12) % 12;
@@ -37,7 +38,7 @@ export function belgeSuresi(duzenleme, ay, ibraz) {
 export const ESYA = { sanayi: 'Sanayi ürünü', islenmis: 'İşlenmiş tarım ürünü', tarim: 'Tarım ürünü', akct: 'AKÇT ürünü (kömür, çelik)' };
 
 /**
- * g: { yon:'ithalat'|'ihracat', ulke, esya, kiymet (Avro), nitelik:'ticari'|'paket'|'yolcu', onlem:'yok'|'var'|'buulke'|null, coklu:true|false|null }
+ * g: { yon:'ithalat'|'ihracat', ulke, esya, kiymet (Avro), nitelik:'ticari'|'paket'|'yolcu', onlem:'yok'|'var'|'buulke'|null, coklu:true|false|null, tarih:'YYYY-MM-DD' (yoksa bugün) }
  * Dönen: { baslik, durum, belgeler:[{ad, not, dayanak}], adimlar:[], uyarilar:[], anlasmalar:[], dayanak:[] }
  */
 export function belgeRehberi(g) {
@@ -85,6 +86,8 @@ export function belgeRehberi(g) {
     if (ticari || !a) { ekle(BELGE_ADI.sahadet + ' (alıcı isterse)', 'İhracatta genel bir zorunluluk değildir; alıcının ülkesi ya da sözleşme isterse yetkili makamdan alınır. Vergi indirimi sağlamaz.', 'yonetmelik:m.42'); }
     if (s.durum !== 'eksik') s.durum = a ? 'uygun' : 'istisna';
   }
+  // Anlaşma yürürlükte ama indirim henüz başlamadı: belge indirim sağlamaz.
+  if (a?.indirimBasla && (g.tarih ?? bugun()) < a.indirimBasla) { s.baslik = `Vergi indirimi ${a.indirimBasla.split('-').reverse().map(Number).join('.')} tarihinde başlıyor`; s.durum = 'istisna'; s.uyarilar.unshift(`${a.ad}: bu tarihten önce tercihli menşe belgesi vergi indirimi sağlamaz.`); }
   if (a?.not) s.uyarilar.push(a.not);
   s.dayanak = [...new Set(s.dayanak)];
   return s;

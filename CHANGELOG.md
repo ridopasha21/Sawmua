@@ -29,6 +29,9 @@
 - Muayene başlığına Menşe eklendi (`mense/`): hangi belge lazım, belge süresi, menşe belgeleri, kümülasyon, menşe hesabı, anlaşmalar, ithalatta kontrol, ihracat, bilgi bankası, örnek olaylar ve mevzuat.
 - Çapraz kümülasyon denetimi, girdi, üretim ve varış ülkelerini Bakanlığın 20.5.2026 tarihli Türkiye PEM Matrisi’ne göre karşılaştırır ve zincirin nerede koptuğunu gösterir.
 - 33 anlaşma kaydında belge, geçerlilik, beyan sınırı, tolerans ve kümülasyon yan yana durur. Dayanağa dokununca maddenin metni sitenin Mevzuat kitaplığından yerinde açılır.
+- Kuzey Makedonya kaydına menşe protokolünü yenileyen 12139 sayılı Karar (Resmî Gazete, 24.12.2026) işlendi; matristeki kural değişmedi.
+- Ukrayna’da vergi indiriminin 1.1.2027’de başladığı belge sonucunda gösterilir; bu tarihten önce belge indirim sağlıyor görünmez.
+- A.TR Kararı’nın (2006/10895) on değişikliği okundu: teknik rette ceza uygulanmaması, elektronik düzenleme ve çapraz kümülasyonda Bakanlık listesinin esas alınması eklendi.
 
 ## 24.12.2026: Akademi’ye afet, gizlilik ve stratejik plan dersleri
 
