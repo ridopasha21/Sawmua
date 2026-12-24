@@ -26,7 +26,7 @@ const getir = yol => { if (!bellek.has(yol)) bellek.set(yol, json(yol).catch(e =
 const OYUN = {
   arena: { grup: 'arena', ad: 'GTİP Arena', ozet: ADET + ' soruluk bilgi yarışması. YENİ BAŞLAYAN olarak gir, STAJYER, UZMAN MUAYENE ve BAŞMUAYENE derken 10’da 10 yap, ÜSTAD ol.', birim: 'doğru', ac: arenaAc },
   nobet: { grup: 'nobet', ad: 'Kapı Nöbeti', ozet: 'Üç boyutlu gümrük kapısı. Maskotlar sırayla gelip sorar; bilirsen bariyer açılır. Üç yanlışta nöbet biter, bakalım kaçını geçireceksin?', birim: 'geçiş', ac: nobetAc },
-  rontgen: { grup: 'nobet', ad: 'Bavul Röntgeni', ozet: 'Havalimanı tarama ekranı. Üst üste binmiş eşyayı biçiminden ve yoğunluğundan tanı; zor seviyede hiçbir ad ya da işaret yok.', birim: 'puan', rekor: 'xray', ac: xrayAc },
+  rontgen: { grup: 'nobet', ad: 'Bavul Röntgeni', ozet: 'Havalimanı tarama ekranı. Eşyayı görüntüden tanı, muafiyet kapsamında olmayanı bul; zor seviyede hiçbir ad ya da işaret yok.', birim: 'puan', rekor: 'xray', ac: xrayAc },
   muafiyet: { gizli: true, ust: 'rontgen', ad: 'Muafiyet Turu', birim: 'doğru', rekor: 'rontgen', ac: rontgenAc },
   gtip: { ad: 'GTİP Avcısı', ozet: 'Eşya çıkar, birbirine yakın dört pozisyondan doğrusunu seç.', birim: 'doğru', ac: gtipAc },
   ayrim: { ad: 'Hangisi, neden?', ozet: 'O mu, bu mu? İki pozisyon arasında kalan ' + ayrimHavuzu().length + ' eşya; cevabın gerekçesi ve dayanağıyla.', birim: 'doğru', ac: ayrimAc },

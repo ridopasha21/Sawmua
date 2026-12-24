@@ -1109,3 +1109,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Gerçek röntgen görüntüsü kullanılmadı: SIXray yalnız akademik kullanıma açık, PIDray’de gönüllülere yalnız araştırma sözü verilmiş, GDXray’in koşulları doğrulanamadı. Açık lisansı ve mahremiyeti doğrulanmadan gerçek görüntü eklenmez; sentetik görüntü gerçek tarama diye sunulmaz.
 - Güvenlik cihazını aşmaya ya da eşya gizlemeye yarayan bilgi eklenmez. Unvanlar oyuna özgüdür, resmî yeterlilik izlenimi verilmez.
 - Eski oyun `muafiyet` adıyla menüde gizli durur, rekor anahtarı `rontgen` olarak kaldı; yenisinin anahtarı `xray`.
+
+### 24.12.2026 · Claude · Bavul Röntgeni’nde muafiyet kararı
+
+- Oyunun asıl amacı muafiyet dışı eşyayı bulmaktır; görüntü tanıma buna hizmet eder. Kural `modules/xray-muafiyet.js` içindedir: Ek-9 miktarları `ek9Degerlendir` ile, hediyelik sınırı `SINIRLAR.hediyelik` ile değerlendirilir.
+- Bavul her zaman karışıktır (kapsamda ve kapsam dışı en az birer eşya); aynı Ek-9 satırından bir eşya sorulur, bavulda en çok bir hediyelik eşya bulunur ki cevap tartışmasız olsun.
+- Türü ya da özel mevzuatı bilinmeden karar verilemeyen eşyada (silah, ilaç, gıda, eski eser) muafiyet sorulmaz.
+- Ek-9 değişirse yalnız `MIKTAR` listesindeki örnek miktarlar gözden geçirilir; `tests/xray.test.js` sınırın yanlış tarafında kalanı bulur.

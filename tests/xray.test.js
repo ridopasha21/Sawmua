@@ -5,7 +5,8 @@ import { ESYA, KATEGORI, SENARYO } from '../data/xray/esyalar.js';
 import { MODEL } from '../data/xray/modeller.js';
 import { donusum, izdusur, Kurucu, MALZEME, renkTablosu, sinif } from '../modules/xray-motor.js';
 import { bavulKur, DER, dokunulan, esya, GEN, hat, SEVIYE, tohumla } from '../modules/xray-bavul.js';
-import { adCoz, cevapla, esyaPuani, kartBilgisi, rapor, secenekler } from '../modules/xray-oyun.js';
+import { adCoz, cevapla, esyaPuani, kararPuani, kartBilgisi, rapor, secenekler } from '../modules/xray-oyun.js';
+import { EN_AZ, HEDIYE, MIKTAR, miktarKarari, muafiyetKur } from '../modules/xray-muafiyet.js';
 import { EK9, GRUPLAR } from '../data/yolcu/esya.js';
 
 const poz = JSON.parse(readFileSync(new URL('../data/tarife/oyun-pozisyon.json', import.meta.url))), svg = readFileSync(new URL('../oyunlar/gorsel.svg', import.meta.url), 'utf8');
@@ -64,4 +65,21 @@ test('Puan ve rapor: yanlış, ipucu ve seçenek puanı düşürür; süre yaln�
   const tam = esyaPuani('zor', { bildi: true }); assert.ok(esyaPuani('zor', { bildi: true, yanlis: 1 }) < tam && esyaPuani('zor', { bildi: true, secenekli: true }) < tam && esyaPuani('orta', { bildi: true, ipucu: 1 }) < esyaPuani('orta', { bildi: true })); assert.equal(esyaPuani('zor', { bildi: false, yanlis: 2 }), 0); assert.ok(esyaPuani('kolay', { bildi: true, yanlis: 9 }) > 0); assert.ok(tam > esyaPuani('kolay', { bildi: true }));
   const k = (id, bildi, yanlis = 0) => ({ id, bildi, yanlis, ipucu: 0, secenekli: false, bakildi: bildi || yanlis > 0, sure: bildi ? 4 : 0 }), kayit = [...ESYA.slice(0, 10).map(e => k(e.id, true)), k('kolye', false, 1), k('yuzuk', false, 2)], v = rapor('zor', kayit, { sure: 60 });
   assert.deepEqual([v.toplam, v.dogru, v.yanlis, v.bos, v.yuzde, v.tahmin, v.ortalama], [12, 10, 2, 0, 83, 3, 4]); assert.equal(v.zorlanilan[0].kat, 'taki'); assert.equal(v.hiz, 0); assert.ok(rapor('zor', kayit, { sure: 60, sinir: 300 }).puan > v.puan); assert.equal(rapor('zor', []).oran, 0); assert.equal(v.unvan.ad, 'KARTAL GÖZ');
+});
+test('Muafiyet: miktarlar motorla aynı sonucu verir; kıymetler sınırın doğru tarafında', () => {
+  for (const [id, m] of Object.entries(MIKTAR)) { assert.ok(esya[id], id); for (const q of m.ic) assert.equal(miktarKarari(id, q, 30).disinda, false, id + q[1]); for (const q of m.dis) assert.equal(miktarKarari(id, q, 30).disinda, true, id + q[1]); }
+  for (const [id, [ic, dis]] of Object.entries(HEDIYE)) assert.ok(esya[id] && !esya[id].ek9 && ic <= 430 && dis > 430, id); assert.equal(miktarKarari('sigara', ['200', ''], 17).disinda, true); assert.match(miktarKarari('camsise', ['1', ''], 16).neden, /18 yaşından büyükler/);
+});
+test('Muafiyet: her bavul karışıktır; hem kapsamda hem kapsam dışı eşya sorulur ve karar tartışmasızdır', () => {
+  const karisik = m => { const q = m.esya.filter(x => x.sorulur); return q.some(x => x.disinda) && q.some(x => !x.disinda); }; let kuruldu = 0, toplam = 0;
+  for (const b of hepsi) { assert.equal(b.muafiyet.esya.length, b.esyalar.length); assert.ok(karisik(b.muafiyet), b.esyalar.map(e => e.id).join()); const n = b.muafiyet.esya.filter(x => x.sorulur).length; assert.ok(n >= EN_AZ[b.seviye], b.seviye + ' ' + n); }
+  for (const [s, liste] of Object.entries(bavul)) for (const b of liste) for (let i = 0; i < 60; i++) {
+    const ids = b.esyalar.map(e => e.id), m = muafiyetKur(ids, s, tohumla(i)); toplam++; if (!m) continue; kuruldu++; assert.ok(karisik(m)); const sorulan = m.esya.map((x, n) => ({ ...x, id: ids[n] })).filter(x => x.sorulur);
+    assert.ok(sorulan.filter(x => /hediyelik eşya$/.test(x.yazi)).length <= 1); const satir = sorulan.filter(x => MIKTAR[x.id]).map(x => MIKTAR[x.id].ek9 ?? esya[x.id].ek9).filter(x => x !== 'kucuk-ev'); assert.equal(new Set(satir).size, satir.length);
+    for (const x of sorulan) assert.ok(x.yazi && x.neden && x.dayanak, x.id); for (const x of m.esya) assert.ok(x.yazi);
+  } assert.ok(kuruldu > toplam * .9, kuruldu + ' / ' + toplam); assert.equal(muafiyetKur(['kalem', 'kitap', 'makas'], 'kolay', tohumla(1)), null);
+});
+test('Muafiyet puanı: kapsam dışı eşyayı bulmak en çok kazandırır, kaçırmak ve boşuna ayırmak rapora yazılır', () => {
+  assert.ok(kararPuani('zor', { karar: true, disinda: true }) > esyaPuani('zor', { bildi: true })); assert.equal(kararPuani('zor', { karar: false, disinda: true }), 0); assert.equal(kararPuani('zor', { karar: undefined, disinda: false }), 0);
+  const k = (id, karar, disinda) => ({ id, bildi: true, yanlis: 0, ipucu: 0, sure: 1, sorulur: true, karar, disinda }), v = rapor('orta', [k('sigara', true, true), k('kahve', false, true), k('cay', true, false), k('ruj', false, false)]); assert.deepEqual([v.dis, v.yakalanan, v.bosuna, v.yuzde], [2, 1, 1, 75]);
 });
