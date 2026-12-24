@@ -147,3 +147,10 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `eihale` Elektronik İhale | – | |
 | `sinirteblig` Sınır Ticareti Tebliği | – | |
 | `ihracatsayilan` İhracat Sayılan Satış | – | |
+| `malalimi` Mal Alımı İhaleleri | – | |
+| `hizmetalimi` Hizmet Alımı İhaleleri | – | |
+| `pgd` Piyasa Gözetimi ve Denetimi | – | |
+| `vrhi` Vergi, Resim ve Harç İstisnası | – | |
+| `5174` 5174 Odalar ve Borsalar | – | |
+| `4572` 4572 Tarım Satış Kooperatifleri | – | |
+| `3996` 3996 Yap-İşlet-Devret | – | |

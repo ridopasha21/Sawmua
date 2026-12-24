@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye ihale, piyasa denetimi ve ticaret dersleri
+
+- Yedi yeni ders: Mal Alımı ve Hizmet Alımı İhaleleri Uygulama Yönetmelikleri, Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği, Vergi, Resim ve Harç İstisnası Tebliği (2017/4), 5174 (odalar ve borsalar), 4572 (tarım satış kooperatifleri), 3996 (yap-işlet-devret).
+- 11 konu, 60 soru. Akademi’de artık 123 ders, 2024 soru var.
+- 2017/4 sayılı Tebliğ’in Danıştay’ca iptal edilen cümleleri derse alınmadı.
+
 ## 24.12.2026: Sitenin yazısı Times New Roman
 
 - Bütün sayfaların yazı tipi proje sahibinin isteğiyle Times New Roman oldu. Bu yazı bulunmayan cihazlarda (ör. Android) ölçüsü aynı olan, serbest lisanslı Tinos yüklenir.

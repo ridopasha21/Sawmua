@@ -1,0 +1,284 @@
+{
+ "id": "4572",
+ "ad": "4572 sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun",
+ "kisa": "4572 Tarım Satış Kooperatifleri",
+ "belge": "1.5.4572",
+ "aciklama": "Tarım satış kooperatifi ve birliğinin kuruluşu, organları, denetimi, vergi istisnaları ve anasözleşmesi.",
+ "konular": [
+  {
+   "id": "birlik",
+   "ad": "Tarım satış kooperatifleri ve birlikleri",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Üreticilerin ürünlerini değerlendirmek için kurduğu kooperatiflerin kuruluşunu, yönetimini ve denetimini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden kurulur?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Tek başına pazarlık gücü az olan üretici, ürününü birlikte satarak daha iyi fiyat arar. En az otuz üretici kooperatif, en az üç kooperatif birlik kurabilir.",
+      "Anasözleşmeyle ortaktan ürününün tümünü ya da belli bir kısmını teslim etmesi istenebilir."
+     ],
+     "dikkat": "Ortaklık payı rehin ve haciz edilemez, ama anasözleşmedeki koşullarla devredilebilir."
+    },
+    {
+     "b": "Yönetim",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Organlar genel kurul ve yönetim kuruludur. Yönetim kurulu en çok dört yıl için seçilir ve ayda bir toplanır; süresi dolan üye en çok altı ay daha görev yapabilir.",
+      "Birliği ya da kooperatifi borç altına sokacak işlemde en az iki imza aranır; biri genel müdüre ya da müdüre ait olmalıdır."
+     ],
+     "ornek": "Kooperatif kredi sözleşmesini iki yönetim kurulu üyesi imzalamış ama müdür ya da vekili imzalamamışsa Kanunun aradığı imza tamam değildir."
+    },
+    {
+     "b": "Denetim ve erken uyarı",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Bakanlığın belirlediği büyük birlikler bağımsız denetime tabidir; ötekiler 1163 sayılı Kanuna göre denetlenir.",
+      "Üst üste üç dönem zarar, zararın aktifin yüzde onuna ulaşması ya da borç ödeme güçlüğü durumunda uzman komitesi kurulur. Raporu ilk genel kurulda görüşülür."
+     ],
+     "dikkat": "Birlik, durumunu en çok iki yılda düzeltmeyen kooperatifi ortaklıktan çıkarır."
+    },
+    {
+     "b": "Vergi istisnaları",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Ortakla kooperatif arasındaki işlemler ve belgeleri vergi, resim ve harçtan istisnadır. Ortak içi işlemden doğan olumlu fark da gelir ve kurumlar vergisine girmez.",
+      "KDV ve gelir vergisi kesintisi hükümleri saklıdır."
+     ],
+     "ornek": "Kooperatif ortağından aldığı zeytini, niteliğini değiştirmeden ilk işleme tesisinde işleyip satarsa bu ortak içi işlem sayılır."
+    },
+    {
+     "b": "Anasözleşme ve öbür kanunlar",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Örnek anasözleşmeyi Bakanlık, birliklerin görüşünü alarak hazırlar. Değişen örneğe en çok altı ay içinde uyulmazsa kooperatif dağılmış sayılır.",
+      "Bu Kanunda hüküm yoksa sırayla örnek anasözleşme, 1163 sayılı Kanun ve anonim şirket hükümlerine bakılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Üreticiler ürünlerini birlikte ve daha iyi koşulla satmak için kooperatif kurar.",
+    "Kooperatifler birleşip birlik kurar.",
+    "Örnek anasözleşmeyi Bakanlık hazırlar."
+   ],
+   "sinav": [
+    "Kooperatif için en az otuz üretici, birlik için en az üç kooperatif gerekir (m.1).",
+    "Ortaklık payları rehnedilemez ve haczedilemez (m.1).",
+    "Organlar genel kurul ve yönetim kuruludur (m.4).",
+    "Yönetim kurulunun görev süresi en çok dört yıldır (m.4).",
+    "Taahhüt altına girmek için en az iki yetkili imzası gerekir; biri genel müdür ya da müdürdür (m.4).",
+    "Üst üste üç dönem zarar uzman komitesi kurulmasını gerektirir (m.5).",
+    "Ortak içi işlemden doğan olumlu fark gelir ve kurumlar vergisinden istisnadır (m.6).",
+    "Anasözleşmesini en çok altı ayda uyarlamayan kooperatif dağılmış sayılır (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Payın haczedilememesi, bir ortağın borcu yüzünden kooperatifin zayıflamasını önler."
+    },
+    {
+     "m": "4",
+     "p": "Müdür yönetim kurulunun doğal üyesidir; seçimle gelmez."
+    },
+    {
+     "m": "6",
+     "p": "İstisna ortakla yapılan iş içindir. Ortak olmayanla yapılan işin farkı ayrı hesapta izlenir ve vergilenir."
+    },
+    {
+     "m": "8",
+     "p": "Önce bu Kanun, sonra sayılan konularda örnek anasözleşme, sonra 1163 sayılı Kanun, sonra anonim şirket hükümleri uygulanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kooperatif ve birlik",
+     "basliklar": [
+      "Konu",
+      "Kooperatif",
+      "Birlik"
+     ],
+     "satirlar": [
+      [
+       "Ortağı",
+       "Üretici",
+       "Kooperatif"
+      ],
+      [
+       "En az ortak",
+       "30 üretici",
+       "3 kooperatif"
+      ],
+      [
+       "Yönetimdeki doğal üye",
+       "Müdür",
+       "Genel müdür"
+      ]
+     ]
+    },
+    {
+     "ad": "Sayılar",
+     "basliklar": [
+      "Konu",
+      "Sayı"
+     ],
+     "satirlar": [
+      [
+       "Yönetim kurulunun süresi",
+       "En çok 4 yıl"
+      ],
+      [
+       "Olağan toplantı",
+       "Ayda 1"
+      ],
+      [
+       "Huzur hakkı ödenebilen toplantı",
+       "Ayda en çok 2"
+      ],
+      [
+       "Kötü durumdaki kooperatife süre",
+       "En çok 2 yıl"
+      ],
+      [
+       "Anasözleşmeyi uyarlama",
+       "En çok 6 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "",
+     "alinti": "en az otuz üreticinin",
+     "anlam": "Kuruluş."
+    },
+    {
+     "m": "1",
+     "f": "",
+     "alinti": "ortaklık payları rehin ve haciz edilemez",
+     "anlam": "Pay."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "yüzde onuna tekabül etmesi",
+     "anlam": "Komite kurma nedeni."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "en çok altı ay içinde intibak ettirmeyen kooperatif ve birlikler dağılmış sayılır",
+     "anlam": "Uyarlama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4572-birlik-k1",
+     "deste": "sayi",
+     "on": "Kooperatif için en az kaç üretici?",
+     "arka": "Otuz",
+     "m": "1"
+    },
+    {
+     "id": "4572-birlik-k2",
+     "deste": "sayi",
+     "on": "Birlik için en az kaç kooperatif?",
+     "arka": "Üç",
+     "m": "1"
+    },
+    {
+     "id": "4572-birlik-k3",
+     "deste": "sure",
+     "on": "Yönetim kurulunun süresi?",
+     "arka": "En çok dört yıl",
+     "m": "4"
+    },
+    {
+     "id": "4572-birlik-k4",
+     "deste": "makam",
+     "on": "Örnek anasözleşmeyi kim hazırlar?",
+     "arka": "Birliklerin görüşünü alarak Bakanlık",
+     "m": "7"
+    },
+    {
+     "id": "4572-birlik-k5",
+     "deste": "sayi",
+     "on": "Bağlayıcı işlem için kaç imza?",
+     "arka": "En az iki",
+     "m": "4"
+    },
+    {
+     "id": "4572-birlik-k6",
+     "deste": "sure",
+     "on": "Genel müdürde aranan deneyim?",
+     "arka": "En az sekiz yıl",
+     "m": "4"
+    },
+    {
+     "id": "4572-birlik-k7",
+     "deste": "sure",
+     "on": "Uyarlama için son süre?",
+     "arka": "Altı ay",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Uygulanacak hükümlerin sırası",
+    "katlar": [
+     {
+      "ad": "4572 sayılı Kanun",
+      "ayrinti": "Her zaman ilk bakılan yer (m.8)."
+     },
+     {
+      "ad": "Örnek anasözleşme",
+      "ayrinti": "Kanunun ona bıraktığı konularda (m.8)."
+     },
+     {
+      "ad": "1163 sayılı Kooperatifler Kanunu",
+      "ayrinti": "Üsttekilerde hüküm yoksa (m.8)."
+     },
+     {
+      "ad": "Anonim şirket hükümleri",
+      "ayrinti": "En son bakılır (m.8)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 üretici, 3 kooperatif, 4 yıl, 2 imza."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Üç dönem zarar, komite kur."
+    }
+   ],
+   "tuzak": [
+    "Ortak dışı işlemden doğan kazanç vergiden istisna değildir.",
+    "Müdür seçilmez, atanır ama yönetim kurulunda yer alır."
+   ]
+  }
+ ]
+}
