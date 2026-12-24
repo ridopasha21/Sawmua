@@ -1,5 +1,16 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye Türk Ticaret Kanunu, gümrük tebliği ve ihracat dersleri
+
+- On yeni ders: Türk Ticaret Kanunu, TİM ve İhracatçı Birlikleri, Seferberlik ve Savaş Hâli, Sözleşmeli Bilişim Personeli, Döner Sermaye Muhasebesi, Boru Hattı ve Elektrik Teliyle Gelen Eşya (Seri 15), Akaryakıt Karıştırma, Tarife Bilgisi (Seri 11), Ozon İhracat Tebliği (2023/4), Zati Demirbaş Tabanca.
+- 19 konu, 109 soru. Akademi’de artık 167 ders, 2426 soru var.
+
+## 24.12.2026: Akademi’ye Sayıştay, iş hukuku, basın ve trafik dersleri
+
+- Yedi yeni ders: Sayıştay Kanunu, İş Kanunu, Toplu İş Sözleşmesi ve Grev (6356), Basın Kanunu, Karayolları Trafik Kanunu, Trafik İşaretleri, Akreditasyon Yönetmeliği.
+- 15 konu, 85 soru. Akademi’de artık 157 ders, 2317 soru var.
+- Her yıl değişen para cezası tutarları derslere yazılmadı.
+
 ## 24.12.2026: Menşe bölümü
 
 - Muayene başlığına Menşe eklendi (`mense/`): hangi belge lazım, belge süresi, menşe belgeleri, kümülasyon, menşe hesabı, anlaşmalar, ithalatta kontrol, ihracat, bilgi bankası, örnek olaylar ve mevzuat.

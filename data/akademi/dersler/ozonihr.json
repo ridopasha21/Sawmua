@@ -1,0 +1,228 @@
+{
+ "id": "ozonihr",
+ "ad": "Ozon Tabakasını İncelten Maddeler ve Florlu Sera Gazlarının İhracı Tebliği (2023/4)",
+ "kisa": "Ozon İhracat Tebliği",
+ "belge": "9.5.40164",
+ "aciklama": "Ozonu incelten maddeler ile hidroflorokarbonların ihracında yasak, izin ve kontrol belgesi.",
+ "konular": [
+  {
+   "id": "ozon",
+   "ad": "Ozon ve florlu gaz ihracatı",
+   "dk": 15,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ],
+   "amac": "Ozon tabakasını incelten maddeler ile florlu sera gazlarının ihracındaki yasak, izin ve kontrol belgesini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden sınır var?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Montreal Protokolü ozon tabakasını incelten maddeleri azaltmayı amaçlar. Kigali Değişikliği buna iklimi ısıtan hidroflorokarbonları ekledi.",
+      "Tebliğ bu sözleşmelerin ihracattaki karşılığıdır."
+     ]
+    },
+    {
+     "b": "Yasaklar",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Tabloda sayılan maddelerin ihracı yasaktır. Karbon tetraklorür ve bazı kloroflorokarbonlar bunlardandır. Bu maddeyi içeren ve onunla çalışan bazı mallar da yasağa girer.",
+      "Ayrıca Pekin değişikliklerine taraf olmayan ülkelere Ek-1 ve Ek-2’deki mallar gönderilemez."
+     ],
+     "dikkat": "İhracattan önce hem eşyanın GTİP’i hem varış ülkesi kontrol edilir."
+    },
+    {
+     "b": "İzin ve belge",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Hidroflorokarbon ihracı Çevre, Şehircilik ve İklim Değişikliği Bakanlığının iznine tabidir. Dökme olarak kap içinde gönderiliyorsa ihracatçı FARAVET’e kaydolur ve her sevkiyat için kontrol belgesi alır.",
+      "Gümrük idaresi belgeyi beyannamenin tescilinde arar."
+     ],
+     "ornek": "İki ayrı tarihte iki sevkiyat yapacak firma iki belge alır."
+    },
+    {
+     "b": "Belgenin kullanımı",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Belge yalnız başvuruda sunulan faturadaki eşya için geçerlidir, devredilemez. Takvim yılı bitince geçerliliği de biter.",
+      "Sevkiyattan sonra en geç on beş takvim günü içinde kapatılır. Sevkiyat yapılmazsa da kapatma gerekir."
+     ],
+     "ornek": "Aralıkta alınan belge, kullanılmasa bile 1 Ocak’ta geçersizdir."
+    }
+   ],
+   "temel": [
+    "Bazı gazlar ozon tabakasına zarar verir, bazıları da iklimi ısıtır.",
+    "Türkiye bunların ticaretini uluslararası sözleşmelere göre sınırlar.",
+    "Bir kısmının ihracı yasaktır, bir kısmı izne bağlıdır."
+   ],
+   "sinav": [
+    "Pekin değişikliklerine taraf olmayan ülkelere Ek-1 ve Ek-2’deki mallar gönderilemez (m.4).",
+    "Hidroflorokarbon ihracı Çevre, Şehircilik ve İklim Değişikliği Bakanlığının iznine tabidir (m.4).",
+    "Dökme hidroflorokarbonda her sevkiyat için kontrol belgesi aranır (m.4).",
+    "Belge takvim yılı bitince geçersizleşir ve devredilemez (m.4).",
+    "Belge sevkiyattan sonra en geç on beş takvim günü içinde kapatılır (m.4).",
+    "Tablodaki maddelerin ihracı yasaktır (m.5)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Bir belge birden çok beyannamede kullanılamaz. Aynı belgeyle birden çok kimyasal ihraç edilebilir."
+    },
+    {
+     "m": "4",
+     "p": "İhracat gerçekleşmese de ihracatçı belgeyi FARAVET üzerinden kapatır."
+    },
+    {
+     "m": "5",
+     "p": "Yasak, maddeyi içeren ve onunla çalışan bazı malları da kapsar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yasak mı, izin mi?",
+     "basliklar": [
+      "Eşya",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "Tablodaki maddeler (karbon tetraklorür gibi)",
+       "İhracı yasak"
+      ],
+      [
+       "Hidroflorokarbonlar (Ek-4)",
+       "Bakanlık iznine tabi"
+      ],
+      [
+       "Dökme hidroflorokarbon",
+       "Her sevkiyatta kontrol belgesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "8",
+     "alinti": "kontrol belgesi devredilemez",
+     "anlam": "Devir yok."
+    },
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığının iznine tabidir",
+     "anlam": "İzin."
+    },
+    {
+     "m": "4",
+     "f": "6",
+     "alinti": "en geç 15 takvim günü içerisinde yapılır",
+     "anlam": "Kapatma."
+    },
+    {
+     "m": "4",
+     "f": "7",
+     "alinti": "takvim yılının bitmesiyle sona erer",
+     "anlam": "Süre."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ozonihr-ozon-k1",
+     "deste": "makam",
+     "on": "Hidroflorokarbon ihracına kim izin verir?",
+     "arka": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+     "m": "4"
+    },
+    {
+     "id": "ozonihr-ozon-k2",
+     "deste": "sure",
+     "on": "Kontrol belgesi kaç günde kapatılır?",
+     "arka": "En geç 15 takvim günü",
+     "m": "4"
+    },
+    {
+     "id": "ozonihr-ozon-k3",
+     "deste": "sure",
+     "on": "Belgenin geçerliliği ne zaman biter?",
+     "arka": "Takvim yılı sonunda",
+     "m": "4"
+    },
+    {
+     "id": "ozonihr-ozon-k4",
+     "deste": "kavram",
+     "on": "Belge devredilebilir mi?",
+     "arka": "Hayır",
+     "m": "4"
+    },
+    {
+     "id": "ozonihr-ozon-k5",
+     "deste": "kavram",
+     "on": "FARAVET nedir?",
+     "arka": "Florlu gaz raporlarının ve lisansların tutulduğu veri tabanı",
+     "m": "3"
+    },
+    {
+     "id": "ozonihr-ozon-k6",
+     "deste": "kavram",
+     "on": "Belgeyi gümrük ne zaman arar?",
+     "arka": "Beyannamenin tescilinde",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Dökme hidroflorokarbon ihracı",
+    "adimlar": [
+     {
+      "ad": "Kayıt",
+      "ayrinti": "İhracatçı FARAVET’e kaydolur."
+     },
+     {
+      "ad": "Kontrol belgesi",
+      "ayrinti": "Tek sevkiyat için alınır."
+     },
+     {
+      "ad": "Beyanname",
+      "ayrinti": "Gümrük tescilde belgeyi arar."
+     },
+     {
+      "ad": "Sevkiyat",
+      "ayrinti": "Eşya gönderilir."
+     },
+     {
+      "ad": "Kapatma",
+      "sure": "15 takvim günü",
+      "ayrinti": "İhracatçı FARAVET’te kapatır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 belge, 1 sevkiyat, 1 beyanname, 15 gün."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yıl biter, belge biter."
+    }
+   ],
+   "tuzak": [
+    "Bir belge birden çok beyannamede kullanılamaz, ama birden çok kimyasalı kapsayabilir.",
+    "On beş gün iş günü değil, takvim günüdür."
+   ]
+  }
+ ]
+}
