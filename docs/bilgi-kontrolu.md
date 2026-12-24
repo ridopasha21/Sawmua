@@ -198,3 +198,4 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `tarifebilgi` Tarife Bilgisi Tebliği (Tarife Seri No: 11) | – | |
 | `ozonihr` Ozon Tabakasını İncelten Maddeler ve Florlu Sera Gazlarının İhracı Tebliği (2023/4) | – | |
 | `zatitabanca` Zati Demirbaş Tabanca Satışı Yönetmeliği | – | |
+| `ttk` Türk Ticaret Kanunu (6102) | – | |

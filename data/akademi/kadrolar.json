@@ -1355,7 +1355,8 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞUBE MÜDÜRÜ; İç Ticaret Genel Müdürlüğü; Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğü; Esnaf, Sanatkarlar ve Kooperatifçilik Genel Müdürlüğü; 2-TİCARET İL MÜDÜRLÜKLERİ / ŞUBE MÜDÜRÜ",
      "konular": [
       {
-       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)"
+       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)",
+       "ders": "ttk"
       },
       {
        "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun",
@@ -1489,7 +1490,8 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞEF; İç Ticaret Genel Müdürlüğü; Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğü; Esnaf, Sanatkarlar ve Kooperatifçilik Genel Müdürlüğü; 2-TİCARET İL MÜDÜRLÜKLERİ / ŞEF",
      "konular": [
       {
-       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)"
+       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)",
+       "ders": "ttk"
       },
       {
        "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun",
@@ -2638,7 +2640,8 @@
        "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu"
       },
       {
-       "ad": "6102 sayılı Türk Ticaret Kanunu"
+       "ad": "6102 sayılı Türk Ticaret Kanunu",
+       "ders": "ttk"
       },
       {
        "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun",
@@ -2950,7 +2953,8 @@
        "ad": "Ticaret Bakanlığı Elektronik Belge Yönetim Sistemi Uygulama Yönergesi"
       },
       {
-       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)"
+       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)",
+       "ders": "ttk"
       },
       {
        "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
@@ -3054,7 +3058,8 @@
        "ad": "Ticaret Bakanlığı Elektronik Belge Yönetim Sistemi Uygulama Yönergesi"
       },
       {
-       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)"
+       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)",
+       "ders": "ttk"
       },
       {
        "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",

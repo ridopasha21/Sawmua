@@ -1,9 +1,9 @@
 # Değişiklik geçmişi
 
-## 24.12.2026: Akademi’ye gümrük tebliği, ihracat ve seferberlik dersleri
+## 24.12.2026: Akademi’ye Türk Ticaret Kanunu, gümrük tebliği ve ihracat dersleri
 
-- Dokuz yeni ders: TİM ve İhracatçı Birlikleri, Seferberlik ve Savaş Hâli, Sözleşmeli Bilişim Personeli, Döner Sermaye Muhasebesi, Boru Hattı ve Elektrik Teliyle Gelen Eşya (Seri 15), Akaryakıt Karıştırma, Tarife Bilgisi (Seri 11), Ozon İhracat Tebliği (2023/4), Zati Demirbaş Tabanca.
-- 13 konu, 74 soru. Akademi’de artık 166 ders, 2391 soru var.
+- On yeni ders: Türk Ticaret Kanunu, TİM ve İhracatçı Birlikleri, Seferberlik ve Savaş Hâli, Sözleşmeli Bilişim Personeli, Döner Sermaye Muhasebesi, Boru Hattı ve Elektrik Teliyle Gelen Eşya (Seri 15), Akaryakıt Karıştırma, Tarife Bilgisi (Seri 11), Ozon İhracat Tebliği (2023/4), Zati Demirbaş Tabanca.
+- 19 konu, 109 soru. Akademi’de artık 167 ders, 2426 soru var.
 
 ## 24.12.2026: Akademi’ye Sayıştay, iş hukuku, basın ve trafik dersleri
 

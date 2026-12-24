@@ -271,6 +271,7 @@ DERS = [
     (r'g\.g\.t\.\(tarife\) seri no 11', 'tarifebilgi'),
     (r'ozon tabakasını incelten maddelerin ve florlu', 'ozonihr'),
     (r'ticaret bakanlığı zati demirbaş', 'zatitabanca'),
+    (r'6102 sayılı türk ticaret kanunu', 'ttk'),
 ]
 
 
