@@ -21,16 +21,36 @@ INDIRME = '2026-12-20'
 # Mevzuat kitaplığından (data/mevzuat/metin) alınan ek maddeler: Yolcu açıklamalarında anılanlar.
 EK = {'GK': ('1.5.4458', [61, 178, 179, 180]), '5607': ('1.5.5607', [15, 19]), 'GY': ('7.5.13472', [176, 177]), 'K32': ('20.5.8914391', [3, 4])}
 
+# Hızlı Kargo sayfasında (kargo/) anılanlar. KARGO, IHRYON ve BITKI bu dosyada yalnız kitaplıktan gelir; adları EK_KAYNAK'tadır.
+KARGO_EK = [
+    ('GK', '1.5.4458', [5, 24, 27, 30, 46, 50, 57, 65, 66, 73, 168, 169, 174, 175, 225, 234, 237]),
+    ('KARAR', '20.5.200915481', [45, 69, 70, 71, 86, 91, 92, 100, 113, 126, 127, 128]),
+    ('GY', '7.5.13472', [87, 129, 130, 153, 183, 459, 460, 462, 463, 465, 474, 475, 561]),
+    ('KARGO', '9.5.39511', list(range(1, 21))),
+    ('IHRYON', '7.5.10365', [9]),
+    ('BITKI', '7.5.46235', [17]),
+]
+_MBS = 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTertip=5&'
+EK_KAYNAK = {
+    'KARGO': {'ad': 'Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)', 'url': _MBS + 'MevzuatNo=39511&MevzuatTur=9'},
+    'IHRYON': {'ad': 'İhracat Yönetmeliği', 'url': _MBS + 'MevzuatNo=10365&MevzuatTur=7'},
+    'BITKI': {'ad': 'Bitki Karantinası Yönetmeliği', 'url': _MBS + 'MevzuatNo=46235&MevzuatTur=7'},
+}
+
+def bolum_basligi_at(t):
+    """Kitaplıkta maddenin sonuna yapışan sonraki kısım, bölüm ya da ayırım başlığını atar."""
+    return re.split(r'\n[A-ZÇĞİÖŞÜ]+ (?:KISIM|BÖLÜM|AYIRIM|AYRIM)\b', t)[0]
+
 def ek_maddeler():
     out = {}
-    for k, (dosya, nolar) in EK.items():
+    for k, dosya, nolar in [(k, d, n) for k, (d, n) in EK.items()] + KARGO_EK:
         maddeler = {x['n']: x['t'] for x in json.loads((KOK / f'data/mevzuat/metin/{dosya}.json').read_text(encoding='utf-8')) if x.get('n')}
         for n in nolar:
-            out[f'{k}:{n}'] = f'MADDE {n} – ' + duz(re.sub(r'\[\d+\]', '', maddeler[str(n)]))
+            out[f'{k}:{n}'] = f'MADDE {n} – ' + duz(re.sub(r'\[\d+\]', '', bolum_basligi_at(maddeler[str(n)])))
     return out
 
 def yaz(kaynaklar, veri):
-    ek = ek_maddeler(); veri = {**veri, **ek}
+    ek = ek_maddeler(); veri = {**veri, **ek}; kaynaklar = {**kaynaklar, **EK_KAYNAK}
     ek_gun = json.loads((KOK / 'data/mevzuat/dizin.json').read_text(encoding='utf-8'))['kontrol']
     js = ('// Üretildi: scripts/mevzuat-metin.py. Resmî metinler (FSEK m.31), indirme ' + INDIRME + '. Elle düzenlemeyin.\n'
           '// Genelge metni taranmış PDF’ten OCR ile okunmuştur; harf hatası olabilir, asıl için PDF’e bakın.\n'

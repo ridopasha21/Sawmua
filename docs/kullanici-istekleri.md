@@ -269,5 +269,6 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Gerçek görüntü yalnız kullanım hakkı varsa kullanılsın, sentetik görüntü gerçek tarama diye sunulmasın. (uyuldu: bütün görüntüler sentetik)
 - Bu değişiklik proje sahibi onaylamadan yayımlanmaz.
 - Oyunun amacı, muafiyet kapsamında olmayan eşyayı bulmak olarak kalsın; bavulda yalnız muafiyet dışı eşya değil, ikisi karışık bulunsun. Yeni oyun biçimi beğenildi. (yapıldı)
+- **Hızlı kargo (24.12.2026):** Muayene başlığında, Taşıt ve Yolcu gibi, hızlı kargoyu hem ithalat hem ihracat yönüyle baştan sona öğreten bir bölüm olsun. (yapıldı: `kargo/`)
 - **Hata bildirme (24.12.2026):** Bütün sayfaların altında, hata görenlerin r.kardas@ticaret.gov.tr adresine yazabileceği güzel bir dille anlatılsın. (yapıldı)
 - **Menşe (24.12.2026):** Taşıt ve Yolcu gibi öğretici bir bölüm olsun; menşe belgeleri, çapraz kümülasyon ve serbest ticaret anlaşmaları ithalat ve ihracat için anlatılsın. (yapıldı: `mense/`)

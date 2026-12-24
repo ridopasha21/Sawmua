@@ -1,6 +1,6 @@
 import { expect, test } from './ortak.js';
 
-const sayfalar = ['', 'akademi', 'alkol-tutun', 'avci', 'egitim', 'gtip', 'hesap', 'karsilastir-tarih', 'kart', 'kemt', 'mense', 'mevzuat', 'muayene-kontrol', 'oyunlar', 'sorf', 'tanitim', 'tarife', 'tasit', 'vergi', 'yolcu'];
+const sayfalar = ['', 'akademi', 'alkol-tutun', 'avci', 'egitim', 'gtip', 'hesap', 'kargo', 'karsilastir-tarih', 'kart', 'kemt', 'mense', 'mevzuat', 'muayene-kontrol', 'oyunlar', 'sorf', 'tanitim', 'tarife', 'tasit', 'vergi', 'yolcu'];
 for (const s of sayfalar) test(`Hata bildirme bölümü: /${s} sayfasının altında durur, yazdırılmaz`, async ({ page }) => {
   await page.goto(s ? `/${s}/` : '/');
   const bolum = page.locator('main .hata-bildirme');
