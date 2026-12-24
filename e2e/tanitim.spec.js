@@ -52,15 +52,14 @@ test('Tanıtım: fasıl ve pozisyondan seçim, on karşılaştırma', async ({ p
   await page.locator('#karsi-ziynet-yatirim > summary').click();
   await expect(page.locator('#karsi-ziynet-yatirim tbody tr')).toHaveCount(5);
 });
-test('Araştırma ve Sörf: hazır anlatımı olan kodda küçük kart, olmayanda hiçbir şey', async ({ page }) => {
+test('Bölüm gizli: Araştırma ve Sörf’te tanıtım kartı görünmez', async ({ page }) => {
   await page.goto('/kart/?gtip=847170989000');
-  await expect(page.locator('#tanitim-kart .tanit-kart')).toHaveAttribute('href', '../tanitim/?gtip=847170989000');
-  await page.goto('/kart/?gtip=840110000000');
   await expect(page.locator('#tanim')).not.toBeEmpty();
   await expect(page.locator('.tanit-kart')).toHaveCount(0);
   await page.goto('/sorf/#851632');
   await page.locator('.sorf-satir summary').first().click();
-  await expect(page.locator('.sorf-satir .tanit-kart').first()).toContainText('Saç şekillendirme');
+  await expect(page.locator('.sorf-ayrinti').first()).toBeVisible();
+  await expect(page.locator('.tanit-kart')).toHaveCount(0);
 });
 test('Tanıtım: telefonda hiçbir eşya ve bölüm yatay taşmaz', async ({ page }) => {
   test.slow();

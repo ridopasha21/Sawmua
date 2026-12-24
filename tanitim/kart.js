@@ -3,7 +3,9 @@ import { kodOrnekleri, tamKodEsya } from '../modules/tanitim.js';
 import { hazirCizim } from './sembol.js';
 import { cizim } from './cizim.js';
 /** Kartı döndürür veya null. Stil satır içi değil, panel.css içindeki .tanit-kart kuralındadır. */
+const GIZLI = true; // 24.12.2026: proje sahibi bölümü gizletti; false yapılınca kart geri gelir.
 export function tanitimKarti(gtip) {
+  if (GIZLI) return null;
   const x = tamKodEsya(gtip), o = x ? null : kodOrnekleri(gtip, 3);
   if (!x && o.duzey !== 12) return null; // Araştırma ve Sörf’te yalnız aynı 12 hanedeki örnek gösterilir.
   const a = Object.assign(document.createElement('a'), { className: 'tanit-kart', href: '../tanitim/?gtip=' + gtip });

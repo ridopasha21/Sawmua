@@ -1,5 +1,16 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Ana sayfada bölümler üstte
+
+- Çalışma yerleri kartları sayfanın başına alındı; ilk iki kart Mevzuat ve Akademi. Hızlı vergi hesabı kartların altına indi, işleyişi değişmedi.
+- Tarife Karşılaştırma, GTİP sörfü, Yolcu muayenesi ve Yabancı plakalı taşıt “Muayene” başlığı altında toplandı; karta basınca açılır. Menülerdeki yerleri değişmedi.
+- GTİP tanıtım gizlendi: ana sayfadan, menülerden, Araştırma ve Sörf’teki karttan ve Arena bağlantısından kalktı. Sayfa ve verisi silinmedi; geri açmak için bu değişikliğin menü bölümü ve `tanitim/kart.js` içindeki `GIZLI` geri alınır.
+
+## 24.12.2026: Akademi’ye yedi ders daha
+
+- Ortak konulardan yedi kanun daha hazır: 5018 (kamu mali yönetimi), 3628 (mal bildirimi), 5176 (etik kurul), 6698 (kişisel veriler), 7201 (tebligat), 6245 (harcırah), 6331 (iş sağlığı ve güvenliği). 15 konu, 102 soru, 95 hafıza kartı.
+- 5176 ve 3628’in ilanda birlikte anılan yönetmelikleri henüz işlenmedi.
+
 ## 24.12.2026: Ara sıra düşen iki tarayıcı testi sağlamlaştırıldı
 
 - 23 Aralık'ta `main`'deki iki çalışmada (#182 ve #186) tarayıcı testleri düştü; aynı kod PR'da geçmişti. Site hatası değil, testlerdeki zamanlama yarışıydı.

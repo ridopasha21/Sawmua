@@ -1080,3 +1080,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `kemt/index.html`’de yalnız menü değişti.
 - `cikmis.json` içinde görevde yükselme dışındaki sınavlar `sinav: "baska"` alır ve ekranda ayrı başlıkta görünür. Kitapçık metni kopyalanmaz, yalnız resmî bağlantı verilir (MEB kitapçıklarının üstünde çoğaltma yasağı yazılıdır). Bakanlığın sitesi olmayan dosyaya da “200” döner; bağlantı eklemeden önce gelenin gerçekten PDF olduğuna bakılır.
 - Yeni soru eklerken aynı bilgiyi ikinci kez soran kök yazılmaz; doğru şıkkın öbürlerinden belirgin uzun olmamasına ve A–E dağılımına bakılır.
+
+### 24.12.2026 · Claude · Ana sayfa düzeni ve gizlenen GTİP tanıtım
+
+- Ana sayfada bölüm kartları üstte, hızlı vergi hesabı altta. Tarife Karşılaştırma, Sörf, Yolcu ve Taşıt “Muayene” kartının içinde (`details.mua-grup`). Menülerin sırası aynı.
+- GTİP tanıtım proje sahibinin isteğiyle gizli: menü ve kart bağlantıları kalktı, `tanitim/kart.js` içindeki `GIZLI` kartı kapatır. Sayfa, veri ve testler duruyor; proje sahibi istemeden geri açılmaz.
+- `kemt/index.html`’de yalnız menü değişti.

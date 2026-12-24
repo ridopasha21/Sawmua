@@ -57,13 +57,16 @@
      "ders": "657"
     },
     {
-     "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması ve Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanun ve Kamu Görevlileri Etik Davranış İlkeleri İle Başvuru Usul Ve Esasları Hakkında Yönetmelik"
+     "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması ve Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanun ve Kamu Görevlileri Etik Davranış İlkeleri İle Başvuru Usul Ve Esasları Hakkında Yönetmelik",
+     "ders": "5176"
     },
     {
-     "ad": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu"
+     "ad": "6331 sayılı İş Sağlığı ve Güvenliği Kanunu",
+     "ders": "6331"
     },
     {
-     "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
+     "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu",
+     "ders": "5018"
     },
     {
      "ad": "4982 sayılı Bilgi Edinme Hakkı Kanunu ve İlgili Yönetmelik",
@@ -83,23 +86,27 @@
      "ad": "Atatürk İlkeleri ve İnkilap Tarihi"
     },
     {
-     "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu"
+     "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
+     "ders": "6698"
     },
     {
      "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği"
     },
     {
-     "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik"
+     "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik",
+     "ders": "3628"
     },
     {
-     "ad": "6245 sayılı Harcırah Kanunu"
+     "ad": "6245 sayılı Harcırah Kanunu",
+     "ders": "6245"
     },
     {
      "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
      "ders": "4483"
     },
     {
-     "ad": "7201 sayılı Tebligat Kanunu"
+     "ad": "7201 sayılı Tebligat Kanunu",
+     "ders": "7201"
     },
     {
      "ad": "3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun",
@@ -1702,17 +1709,20 @@
        "ders": "4483"
       },
       {
-       "ad": "6245 sayılı Harcırah Kanunu"
+       "ad": "6245 sayılı Harcırah Kanunu",
+       "ders": "6245"
       },
       {
        "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
        "ders": "2577"
       },
       {
-       "ad": "7201 sayılı Tebligat Kanunu"
+       "ad": "7201 sayılı Tebligat Kanunu",
+       "ders": "7201"
       },
       {
-       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik"
+       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik",
+       "ders": "3628"
       },
       {
        "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
@@ -1784,7 +1794,8 @@
        "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik"
       },
       {
-       "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu"
+       "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
+       "ders": "6698"
       },
       {
        "ad": "Ticaret Bakanlığı İmza Yetkileri Genelgesi"
@@ -1808,17 +1819,20 @@
        "ders": "4483"
       },
       {
-       "ad": "6245 sayılı Harcırah Kanunu"
+       "ad": "6245 sayılı Harcırah Kanunu",
+       "ders": "6245"
       },
       {
        "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
        "ders": "2577"
       },
       {
-       "ad": "7201 sayılı Tebligat Kanunu"
+       "ad": "7201 sayılı Tebligat Kanunu",
+       "ders": "7201"
       },
       {
-       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik"
+       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik",
+       "ders": "3628"
       },
       {
        "ad": "1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
@@ -1890,7 +1904,8 @@
        "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik"
       },
       {
-       "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu"
+       "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
+       "ders": "6698"
       },
       {
        "ad": "Ticaret Bakanlığı İmza Yetkileri Genelgesi"
@@ -1914,17 +1929,20 @@
        "ders": "4483"
       },
       {
-       "ad": "6245 sayılı Harcırah Kanunu"
+       "ad": "6245 sayılı Harcırah Kanunu",
+       "ders": "6245"
       },
       {
        "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
        "ders": "2577"
       },
       {
-       "ad": "7201 sayılı Tebligat Kanunu"
+       "ad": "7201 sayılı Tebligat Kanunu",
+       "ders": "7201"
       },
       {
-       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik"
+       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik",
+       "ders": "3628"
       },
       {
        "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
@@ -2017,13 +2035,16 @@
        "ders": "2577"
       },
       {
-       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
+       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu",
+       "ders": "5018"
       },
       {
-       "ad": "6245 sayılı Harcırah Kanunu"
+       "ad": "6245 sayılı Harcırah Kanunu",
+       "ders": "6245"
       },
       {
-       "ad": "7201 sayılı Tebligat Kanunu"
+       "ad": "7201 sayılı Tebligat Kanunu",
+       "ders": "7201"
       },
       {
        "ad": "3071 sayılı Dilekçe Hakının Kullanılmasına Dair Kanun",
@@ -2040,7 +2061,8 @@
        "ad": "659 sayılı Genel Bütçe Kapsamındaki Kamu İdareleri ve Özel Bütçeli İdarelerde Hukuk Hizmetlerinin Yürütülmesine İlişkin Kanun Hükmünde Kararname"
       },
       {
-       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve İlgili Yönetmelik"
+       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve İlgili Yönetmelik",
+       "ders": "3628"
       },
       {
        "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik"
@@ -2108,10 +2130,12 @@
        "ders": "2577"
       },
       {
-       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
+       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu",
+       "ders": "5018"
       },
       {
-       "ad": "7201 sayılı Tebligat Kanunu"
+       "ad": "7201 sayılı Tebligat Kanunu",
+       "ders": "7201"
       },
       {
        "ad": "3071 sayılı Dilekçe Hakının Kullanılmasına Dair Kanun",
@@ -2231,7 +2255,8 @@
        "ders": "657"
       },
       {
-       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
+       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu",
+       "ders": "5018"
       },
       {
        "ad": "4734 sayılı Kamu İhale Kanunu"
@@ -2240,7 +2265,8 @@
        "ad": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu"
       },
       {
-       "ad": "6245 sayılı Harcırah Kanunu"
+       "ad": "6245 sayılı Harcırah Kanunu",
+       "ders": "6245"
       },
       {
        "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)"
@@ -2261,7 +2287,8 @@
        "ad": "Resmi Mühür Yönetmeliği"
       },
       {
-       "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu"
+       "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
+       "ders": "6698"
       },
       {
        "ad": "Gizlilik Dereceli Belgelerde Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
@@ -2398,7 +2425,8 @@
        "ders": "657"
       },
       {
-       "ad": "7201 sayılı Tebligat Kanunu"
+       "ad": "7201 sayılı Tebligat Kanunu",
+       "ders": "7201"
       },
       {
        "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
@@ -2409,10 +2437,12 @@
        "ders": "2577"
       },
       {
-       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
+       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu",
+       "ders": "5018"
       },
       {
-       "ad": "6245 sayılı Harcırah Kanunu"
+       "ad": "6245 sayılı Harcırah Kanunu",
+       "ders": "6245"
       },
       {
        "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun"
@@ -2448,10 +2478,12 @@
        "ders": "4982"
       },
       {
-       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve İlgili Yönetmelik"
+       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve İlgili Yönetmelik",
+       "ders": "3628"
       },
       {
-       "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanun ve İlgili Yönetmelik"
+       "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanun ve İlgili Yönetmelik",
+       "ders": "5176"
       },
       {
        "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği"
@@ -2486,7 +2518,8 @@
        "ders": "657"
       },
       {
-       "ad": "7201 sayılı Tebligat Kanunu"
+       "ad": "7201 sayılı Tebligat Kanunu",
+       "ders": "7201"
       },
       {
        "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
@@ -2497,10 +2530,12 @@
        "ders": "2577"
       },
       {
-       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
+       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu",
+       "ders": "5018"
       },
       {
-       "ad": "6245 sayılı Harcırah Kanunu"
+       "ad": "6245 sayılı Harcırah Kanunu",
+       "ders": "6245"
       },
       {
        "ad": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun"
@@ -2536,10 +2571,12 @@
        "ders": "4982"
       },
       {
-       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve İlgili Yönetmelik"
+       "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve İlgili Yönetmelik",
+       "ders": "3628"
       },
       {
-       "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanun ve İlgili Yönetmelik"
+       "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanun ve İlgili Yönetmelik",
+       "ders": "5176"
       },
       {
        "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği"
@@ -2576,7 +2613,8 @@
        "ad": "2025 Yılı Merkezi Yönetim Bütçe Kanunu Ve Ekleri"
       },
       {
-       "ad": "5018 Sayılı Kamu Mali Yönetimi Ve Kontrol Kanunu"
+       "ad": "5018 Sayılı Kamu Mali Yönetimi Ve Kontrol Kanunu",
+       "ders": "5018"
       },
       {
        "ad": "6085 Sayılı Sayıştay Kanunu"
@@ -2888,7 +2926,8 @@
        "ad": "5187 sayılı Basın Kanunu"
       },
       {
-       "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması ve Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanun ve İlgili Yönetmelik"
+       "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması ve Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanun ve İlgili Yönetmelik",
+       "ders": "5176"
       },
       {
        "ad": "Kamu Görevlileri Etik Kurulu İlke Kararları (Sosyal Medya Etik İlke Kararları-2021/81)"
@@ -2900,10 +2939,12 @@
        "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği"
       },
       {
-       "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu"
+       "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
+       "ders": "6698"
       },
       {
-       "ad": "7201 sayılı Tebligat Kanunu"
+       "ad": "7201 sayılı Tebligat Kanunu",
+       "ders": "7201"
       },
       {
        "ad": "Resmi Yazışmalarda Uygulanacak Usûl ve Esasları Hakkında Yönetmelik"
@@ -2930,16 +2971,20 @@
        "ders": "2577"
       },
       {
-       "ad": "7201 sayılı Tebligat Kanunu"
+       "ad": "7201 sayılı Tebligat Kanunu",
+       "ders": "7201"
       },
       {
-       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu"
+       "ad": "5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu",
+       "ders": "5018"
       },
       {
-       "ad": "3628 sayılı Mal Bildiriminde Bulunulması Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik"
+       "ad": "3628 sayılı Mal Bildiriminde Bulunulması Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve ilgili Yönetmelik",
+       "ders": "3628"
       },
       {
-       "ad": "6245 sayılı Harcırah Kanunu"
+       "ad": "6245 sayılı Harcırah Kanunu",
+       "ders": "6245"
       },
       {
        "ad": "4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun",
@@ -2994,13 +3039,16 @@
        "ad": "237 sayılı Taşıt Kanunu"
       },
       {
-       "ad": "6245 sayılı Harcırah Kanunu"
+       "ad": "6245 sayılı Harcırah Kanunu",
+       "ders": "6245"
       },
       {
-       "ad": "7201 sayılı Tebligat Kanunu"
+       "ad": "7201 sayılı Tebligat Kanunu",
+       "ders": "7201"
       },
       {
-       "ad": "6331 sayılı İş Sağlığı ve İş Güvenliği Kanunu"
+       "ad": "6331 sayılı İş Sağlığı ve İş Güvenliği Kanunu",
+       "ders": "6331"
       },
       {
        "ad": "Karayolları Trafik Yönetmeliği"
@@ -3031,7 +3079,8 @@
      "not": "İlandaki karşılığı: MERKEZ / SİVİL SAVUNMA UZMANI",
      "konular": [
       {
-       "ad": "6331 Sayılı İş Sağlığı Ve Güvenliği Kanunu"
+       "ad": "6331 Sayılı İş Sağlığı Ve Güvenliği Kanunu",
+       "ders": "6331"
       },
       {
        "ad": "4 Sayılı Cumhurbaşkanlığı Kararnamesi (İlgili Bölümler)"
