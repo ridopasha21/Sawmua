@@ -119,7 +119,7 @@ export function arenaKur({ alan, durum, pozisyon, el, dugme, gorsel, belgeBagi, 
 const KART_RENK = { yeni: ['#2d5a4c', '#ffd96b'], stajyer: ['#1c5550', '#9fe0d2'], uzman: ['#123a6b', '#8cc6ff'], bas: ['#5a3d0e', '#ffd36b'], ustad: ['#7a4a05', '#ffdc72'] };
 /** 1080 × 1350 sonuç kartı. rozet: üç boyutlu rozetin resmi, yoksa simge yazılır. */
 async function kartCiz(rozet, puan, u, seviye) {
-  const G = 1080, Y = 1350, t = document.createElement('canvas'), c = t.getContext('2d'), [ic, vurgu] = KART_RENK[u.kod], yazi = (m, y, boy, renk, kalin = 800, en = G - 130) => { do { c.font = kalin + ' ' + boy + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; boy -= 2; } while (c.measureText(m).width > en && boy > 20); c.fillStyle = renk; c.fillText(m, G / 2, y); };
+  const G = 1080, Y = 1350, t = document.createElement('canvas'), c = t.getContext('2d'), [ic, vurgu] = KART_RENK[u.kod], yazi = (m, y, boy, renk, kalin = 800, en = G - 130) => { do { c.font = kalin + ' ' + boy + 'px "Times New Roman", Times, Tinos, serif'; boy -= 2; } while (c.measureText(m).width > en && boy > 20); c.fillStyle = renk; c.fillText(m, G / 2, y); };
   t.width = G; t.height = Y; c.textAlign = 'center'; const d = c.createRadialGradient(G / 2, 500, 60, G / 2, 560, 900); d.addColorStop(0, ic); d.addColorStop(1, '#081417'); c.fillStyle = d; c.fillRect(0, 0, G, Y);
   c.strokeStyle = vurgu; c.lineWidth = 5; c.globalAlpha = .75; c.beginPath(); c.roundRect(34, 34, G - 68, Y - 68, 44); c.stroke(); c.globalAlpha = 1;
   yazi('GTİP ARENA', 128, 58, '#fff'); yazi('sawmua' + (seviye === 'karisik' ? '' : ' · ' + ZORLUK[seviye].toLocaleLowerCase('tr') + ' sorular'), 176, 32, '#b9cfcb', 600);
