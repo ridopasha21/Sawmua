@@ -255,6 +255,30 @@ export function enIyiMadde(maddeler, kokler, uzunluk = 230) {
   return { n: iyi.x.n ?? '', b: iyi.x.b ?? '', parca: (a ? '…' : '') + t.slice(a, a + uzunluk).replace(/\s+/g, ' ').trim() + (a + uzunluk < t.length ? '…' : '') };
 }
 
+const BOLUM = /^(?:[A-ZÇĞİÖŞÜ]+\s+)?(?:KİTAP|KISIM|BÖLÜM|AYIRIM)(?![A-ZÇĞİÖŞÜa-zçğıöşü])/;
+/**
+ * Maddeler arasındaki kısım ve bölüm başlıkları. Resmî metinde başlık, önceki maddenin son satırlarında kalır.
+ * → { metin: maddenin başlıksız metni [sıra], baslik: [{ sira: başlığın önünde durduğu madde sırası, satirlar }] }
+ */
+export function bolumler(maddeler) {
+  const metin = maddeler.map(x => x.t ?? ''), baslik = [];
+  maddeler.forEach((x, i) => {
+    if (i + 1 >= maddeler.length || !maddeler[i + 1].n) return;
+    const s = metin[i].split('\n'); let ilk = -1;
+    for (let k = s.length - 1; k >= 0 && s.length - k < 14; k--) {
+      if (BOLUM.test(s[k])) ilk = k;
+      else if (s[k].length > 170 || (/[.;:,|]$/.test(s[k]) && !/^\(/.test(s[k]))) break;
+    }
+    if (ilk < 0) return;
+    const L = s.slice(ilk).filter(Boolean);
+    // Başlığın adı sonraki maddenin başlığı sanılmışsa geri alınır (Gümrük Kanunu'nda maddelerin ayrı başlığı yoktur).
+    if (BOLUM.test(L.at(-1)) && maddeler[i + 1].b) L.push(maddeler[i + 1].b);
+    const parca = []; for (const y of L) { if (BOLUM.test(y) || !parca.length) parca.push([y]); else if (!/^\(/.test(y)) parca.at(-1).push(y); }
+    baslik.push({ sira: i + 1, satirlar: L, parca: parca.map(([k, ...ad]) => ({ kat: k, ad: ad.join(' ') })), devir: L.at(-1) === maddeler[i + 1].b }); metin[i] = s.slice(0, ilk).join('\n');
+  });
+  return { metin, baslik };
+}
+
 /** Metni, aranan köklerle başlayan sözcüklere göre böler: [{t, v}] (v: vurgulu). */
 export function vurgula(metin, kokler) {
   if (!kokler.length) return [{ t: metin, v: false }];

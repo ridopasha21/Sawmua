@@ -1,7 +1,7 @@
 import { BELGELER, DEGISIKLIKLER } from '../data/mevzuat.js';
 import { REHBERLER } from '../data/rehberler.js';
 import { ara, eskimis } from '../modules/mevzuat-search.js';
-import { TUR_SIRASI, enIyiMadde, kutuphane, resmiAdres, sade, turAdi, vurgula } from '../modules/mevzuat-kutuphane.js';
+import { TUR_SIRASI, bolumler, enIyiMadde, kutuphane, resmiAdres, sade, turAdi, vurgula } from '../modules/mevzuat-kutuphane.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -178,6 +178,7 @@ function maddeSonuclari(L, no) {
 }
 
 async function listele() {
+  suzOzeti();
   if (!K) return;
   const no = ++istek, q = $('q').value.trim(), konu = $('konu').value === '' ? null : +$('konu').value;
   if (q && !maddeHazir) { try { K.maddeleriKoy(await bir('madde.json')); maddeHazir = true; } catch {} if (no !== istek) return; }
@@ -319,8 +320,11 @@ function metinCiz(host, b, m, madde) {
     const s = el('p', '', 'muted'); s.setAttribute('role', 'status');
     i.oninput = () => suz(i.value.trim(), s); ara.append(l, i, s); host.append(ara);
   }
-  const kutular = [];
-  for (const x of m) {
+  const kutular = [], B = bolumler(m), once = new Map(B.baslik.map(b => [b.sira, b.satirlar])), devreden = new Set(B.baslik.filter(b => b.devir).map(b => b.sira));
+  if (numarali.length > 20) host.append(icindekiler(b, m, B.baslik));
+  for (const [no, asil] of m.entries()) {
+    const x = { ...asil, t: B.metin[no], b: devreden.has(no) ? '' : asil.b };
+    if (once.has(no)) { const h = el('div', '', 'mvz-bolum'); for (const s of once.get(no)) h.append(el('p', s)); host.append(h); }
     const k = el('section', '', 'mvz-madde');
     if (x.n) {
       k.id = 'm-' + x.n; const h = el('h3'); h.append(Object.assign(el('a', /^\d/.test(x.n) ? 'Madde ' + x.n : x.n.replace(' ', ' Madde ')), { href: adres(b, x.n) })); if (x.b) h.append(' ' + x.b); k.append(h);
@@ -367,6 +371,25 @@ function metinCiz(host, b, m, madde) {
     }
   }
 }
+/** Uzun belgede kısım ve bölümlerden maddeye geçiş. */
+function icindekiler(b, m, basliklar) {
+  const d = el('details', '', 'mvz-icindekiler panel'); d.append(el('summary', 'İçindekiler'));
+  const kur = () => {
+    const sinir = basliklar.length ? basliklar : [{ sira: m.findIndex(x => x.n), parca: [{ kat: 'Maddeler', ad: '' }] }];
+    if (sinir[0].sira > m.findIndex(x => x.n)) sinir.unshift({ sira: m.findIndex(x => x.n), parca: [{ kat: 'Baştaki maddeler', ad: '' }] });
+    sinir.forEach((s, i) => {
+      const L = m.slice(s.sira, sinir[i + 1]?.sira ?? m.length).filter(x => x.n); if (!L.length) return;
+      const g = el('details'), su = el('summary'), yaz = p => (p.kat + (p.ad ? ': ' + p.ad : '')).replace(/\[\d+\]/g, '');
+      for (const p of s.parca.slice(0, -1)) d.append(el('p', yaz(p)));
+      su.append(el('span', yaz(s.parca.at(-1))), el('small', maddeYaz(L[0].n) + (L.length > 1 ? ' – ' + maddeYaz(L.at(-1).n) : '')));
+      const ul = el('ul');
+      for (const x of L) { const li = el('li'); li.append(Object.assign(el('a', maddeYaz(x.n) + (x.b ? ' ' + x.b.replace(/\s*\[\d+\]/g, '') : '')), { href: adres(b, x.n) })); ul.append(li); }
+      g.append(su, ul); d.append(g);
+    });
+  };
+  d.addEventListener('toggle', () => { if (d.children.length < 2) kur(); });
+  return d;
+}
 /** Üstteki maddeler yazıldıkça sayfa boyu değişir; kullanıcı dokunana kadar madde yerinde tutulur. */
 function maddeyeKay(k) {
   let n = 0, dur = false; const kes = () => { dur = true; };
@@ -389,6 +412,12 @@ function yon() {
   if (hedef) { hedef.closest('.mvz-kat').open = true; if (hedef.tagName === 'DETAILS') hedef.open = true; hedef.scrollIntoView({ block: 'center' }); }
 }
 
+// Telefonda süzgeçler kapalı başlar ki sonuç arama kutusunun hemen altında görünsün.
+$('suzgec').open = innerWidth > 700;
+function suzOzeti() {
+  const L = [tur, rejim !== null && D ? D.rejimler[rejim].kisa : null, $('konu').value ? $('konu').selectedOptions[0].textContent.replace(/ \(\d+\)$/, '') : null, $('yururlukte').checked ? 'yürürlükte' : null].filter(Boolean);
+  $('suz-ozet').textContent = L.length ? L.join(' · ') : 'tür, rejim, konu, yürürlük';
+}
 renderGuides(); renderDocs(); renderChanges(); turleriCiz();
 let bekle;
 /** Aranan yazı adreste durur; sayfa yenilenince ya da bağlantı paylaşılınca arama kaybolmaz. */
