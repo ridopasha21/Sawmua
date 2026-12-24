@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Oyunlar, Akademi’nin hemen altında
+
+- Ana sayfadaki kartlarda, bilgisayardaki sol menüde ve Araştırma sayfasının menüsünde Oyunlar en alttan alınıp Akademi’nin hemen altına kondu.
+
 ## 24.12.2026: Akademi’de öğretmen anlatımı (14 ders daha)
 
 - 2577, 6183, 5326, 7201, 5018, 4734, 4735, 3071, 4982, 5176, 4483, 3628, 6331 ve 6698 sayılı kanunların derslerine 152 parçalık öğretmen anlatımı eklendi. Böylece 52 dersin 18’inde bu bölüm var.
