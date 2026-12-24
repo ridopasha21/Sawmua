@@ -29,7 +29,8 @@ test('Araştırma: rehber sonucu sayfadaki rehberi açar; KEMT bağlantısı ve 
 test('Ana sayfa: çalışma yerleri, hızlı hesap ve kullanım anlatımı', async ({ page }) => {
   await page.goto('/');
   const content = page.locator('#workspace');
-  await expect(content.getByRole('heading', { level: 2 })).toHaveText(['Çalışma yerleri', 'Vergi hesapla', 'Nasıl kullanılır?']);
+  await expect(content.getByRole('heading', { level: 2 })).toHaveText(['Çalışma yerleri', 'Vergi hesapla', 'Nasıl kullanılır?', 'Gümrükte kimse yalnız değil.']);
+  const foto = content.locator('.dayanisma img'); await foto.scrollIntoViewIfNeeded(); await expect.poll(() => foto.evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
   await expect(content.locator('.tool-card:visible')).toHaveCount(6);
   await content.locator('.mua-grup > summary').click();
   await expect(content.locator('.mua-grup a.tool-card:visible')).toHaveCount(5);
