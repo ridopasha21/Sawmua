@@ -221,6 +221,17 @@ DERS = [
     (r'tasfiye genel tebliği \(elektronik', 'eihale'),
     (r'2016/11 sayılı sınır', 'sinirteblig'),
     (r'ihracat sayılan satış', 'ihracatsayilan'),
+    (r'mal alım', 'malalimi'),
+    (r'hizmet alım', 'hizmetalimi'),
+    (r'ürünlerin piyasa gözetimi', 'pgd'),
+    (r'ihracat,? transit ticaret', 'vrhi'),
+    (r'5174', '5174'),
+    (r'4572', '4572'),
+    (r'3996', '3996'),
+    (r'genel ürün güvenliği', 'urunguvenligi'),
+    (r'uzaktan iletişim araçları yoluyla', 'uzaktanpgd'),
+    (r'elektronik tebligat yön', 'etebligat'),
+    (r'uygunluk değerlendirme kuruluşları ile onay', 'onaykurulus'),
 ]
 
 

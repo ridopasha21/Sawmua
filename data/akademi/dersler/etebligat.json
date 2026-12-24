@@ -1,0 +1,307 @@
+{
+ "id": "etebligat",
+ "ad": "Elektronik Tebligat Yönetmeliği",
+ "kisa": "Elektronik Tebligat",
+ "belge": "7.5.29033",
+ "aciklama": "Elektronik tebligat zorunluluğu, adres alma, tebliğ günü, delil kayıtları ve saklama süreleri.",
+ "konular": [
+  {
+   "id": "etebligat",
+   "ad": "Elektronik tebligat",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "27"
+   ],
+   "amac": "Kimlere elektronik tebligat yapılmasının zorunlu olduğunu, tebligatın ne zaman yapılmış sayıldığını ve kayıtları öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kimler zorunlu?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Kamu idareleri, KİT’ler, meslek kuruluşları, bütün özel hukuk tüzel kişileri, noterler, avukatlar, arabulucular ve bilirkişiler zorunludur.",
+      "Sıradan bir gerçek kişi isterse adres alır. Aldıktan sonra ona da elektronik yolla tebligat yapılır."
+     ],
+     "ornek": "Gümrük idaresi cezayı şirkete tebliğ edecekse şirketin UETS adresine gönderir. Yolcunun böyle bir adresi yoksa Tebligat Kanunundaki öbür usuller uygulanır."
+    },
+    {
+     "b": "Başvuru ve adres",
+     "m": [
+      "6",
+      "7",
+      "8",
+      "13"
+     ],
+     "p": [
+      "Zorunlu olanların başvurusunu ilgili kurum ya da birlik bir ay içinde yapar. PTT adresi bir ay içinde oluşturur.",
+      "İsteğe bağlı başvuru PTT’ye ya da e-Devlet Kapısı üzerinden yapılabilir. Tüzel kişi en az bir, en çok on ana işlem yetkilisi belirler."
+     ]
+    },
+    {
+     "b": "Ne zaman tebliğ edilmiş sayılır?",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Mesaj adrese ulaştığı tarihi izleyen beşinci günün sonunda tebliğ edilmiş sayılır. Muhatabın okuması gerekmez.",
+      "PTT ulaşma anında bilgilendirme mesajı gönderir; mesaj gitmese de tebligat geçerlidir."
+     ],
+     "ornek": "Yazı 10 Haziran’da ulaştı. İzleyen beşinci gün 15 Haziran’dır; tebligat o günün sonunda yapılmış sayılır, itiraz süresi 16 Haziran’da işlemeye başlar.",
+     "dikkat": "Süre hesabında en çok yapılan hata, ulaşma gününü birinci gün saymaktır."
+    },
+    {
+     "b": "Delil ve kayıt",
+     "m": [
+      "12",
+      "14",
+      "15"
+     ],
+     "p": [
+      "UETS yazının ulaştığını, okunduğunu ve tebliğ edilmiş sayıldığını kaydeder. Kayıtlar makama en geç yirmi dört saatte bildirilir ve aksi ispat edilene kadar kesin delildir.",
+      "Delil kaydı otuz yıl, işlem ve erişim kaydı on yıl saklanır."
+     ]
+    },
+    {
+     "b": "Adresin kapatılması ve denetim",
+     "m": [
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "27"
+     ],
+     "p": [
+      "Zorunluluk kalkarsa ya da isteğe bağlı adres sahibi isterse adres bir ay içinde kapatılır. Kapatılan adrese tebligat yapılamaz ama sahibi altı ay erişebilir.",
+      "Kapatma geçmişe etkili olmaz ve adres başkasına verilemez. PTT’yi Adalet Bakanlığı denetler."
+     ]
+    }
+   ],
+   "temel": [
+    "Resmî yazı elektronik adrese de tebliğ edilebilir.",
+    "Sistemi PTT kurar ve işletir; adı UETS’dir.",
+    "Yazı adrese ulaştıktan sonra belli bir gün geçince tebliğ edilmiş sayılır."
+   ],
+   "sinav": [
+    "Kamu idareleri, bütün özel hukuk tüzel kişileri, noterler, avukatlar, arabulucular ve bilirkişiler için zorunludur (m.5).",
+    "Öteki kişiler isterse adres alır; aldıktan sonra onlar için de zorunlu olur (m.5).",
+    "Zorunlu olanlar için bir ay içinde PTT’ye başvurulur (m.6).",
+    "PTT adresi bir ay içinde oluşturur (m.8).",
+    "Tebligat, adrese ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır (m.9).",
+    "Bilgilendirme mesajının gelmemesi tebligatı geçersiz kılmaz (m.10).",
+    "Delil kayıtları aksi ispat edilene kadar kesin delildir (m.14).",
+    "Delil kayıtları otuz, işlem kayıtları on yıl saklanır (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "İdareyi davada vekille temsil edenlerin değil, bağlı oldukları birimin adresi kullanılır."
+    },
+    {
+     "m": "9",
+     "p": "Mesajın ne zaman okunduğu önemli değildir. Beş gün, adrese ulaştığı günden sonra sayılır."
+    },
+    {
+     "m": "10",
+     "p": "E-posta ya da kısa mesaj yalnız kolaylıktır; hukuki sonuç doğuran, UETS adresine ulaşmadır."
+    },
+    {
+     "m": "16",
+     "p": "Zorunlu bir sebeple elektronik yol kullanılamazsa Tebligat Kanunundaki öbür usuller uygulanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Zorunlu ve isteğe bağlı",
+     "basliklar": [
+      "Kişi",
+      "Durum"
+     ],
+     "satirlar": [
+      [
+       "Limited ve anonim şirket",
+       "Zorunlu"
+      ],
+      [
+       "Avukat, noter, bilirkişi",
+       "Zorunlu"
+      ],
+      [
+       "Belediye ve kamu idaresi",
+       "Zorunlu"
+      ],
+      [
+       "Memur ya da ev sahibi gerçek kişi",
+       "İsteğe bağlı, alınca zorunlu"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Tebliğ edilmiş sayılma",
+       "5. günün sonu"
+      ],
+      [
+       "Delil kaydının makama bildirilmesi",
+       "En geç 24 saat"
+      ],
+      [
+       "Delil kaydını saklama",
+       "30 yıl"
+      ],
+      [
+       "İşlem ve erişim kaydını saklama",
+       "10 yıl"
+      ],
+      [
+       "Kapatılan adrese erişim",
+       "6 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "6",
+     "alinti": "ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır",
+     "anlam": "Tebliğ günü."
+    },
+    {
+     "m": "10",
+     "f": "3",
+     "alinti": "tebligatın geçerliliğini etkilemez",
+     "anlam": "Bilgilendirme."
+    },
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "aksi ispat edilmedikçe kesin delil sayılır",
+     "anlam": "İspat."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "tebligatın elektronik yolla yapılması zorunludur",
+     "anlam": "İsteğe bağlı adres."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "etebligat-etebligat-k1",
+     "deste": "sure",
+     "on": "Ne zaman tebliğ edilmiş sayılır?",
+     "arka": "Ulaştığı tarihi izleyen beşinci günün sonunda",
+     "m": "9"
+    },
+    {
+     "id": "etebligat-etebligat-k2",
+     "deste": "sure",
+     "on": "Delil kayıtları kaç yıl saklanır?",
+     "arka": "Otuz",
+     "m": "15"
+    },
+    {
+     "id": "etebligat-etebligat-k3",
+     "deste": "sure",
+     "on": "İşlem kayıtları kaç yıl saklanır?",
+     "arka": "On",
+     "m": "15"
+    },
+    {
+     "id": "etebligat-etebligat-k4",
+     "deste": "makam",
+     "on": "Sistemi kim işletir?",
+     "arka": "PTT",
+     "m": "3"
+    },
+    {
+     "id": "etebligat-etebligat-k5",
+     "deste": "makam",
+     "on": "PTT’yi kim denetler?",
+     "arka": "Adalet Bakanlığı",
+     "m": "27"
+    },
+    {
+     "id": "etebligat-etebligat-k6",
+     "deste": "sayi",
+     "on": "Tüzel kişi kaç ana işlem yetkilisi belirler?",
+     "arka": "En az bir, en çok on",
+     "m": "13"
+    },
+    {
+     "id": "etebligat-etebligat-k7",
+     "deste": "sure",
+     "on": "Kapatılan adres ne kadar açık kalır?",
+     "arka": "Sahibinin erişimine altı ay",
+     "m": "18"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yazının yolculuğu",
+    "adimlar": [
+     {
+      "ad": "Makam",
+      "sure": "",
+      "ayrinti": "Mesajı hazırlar, imzalar, UETS’ye verir (m.9)."
+     },
+     {
+      "ad": "UETS",
+      "sure": "",
+      "ayrinti": "Zaman damgasıyla adrese ulaştırır (m.9)."
+     },
+     {
+      "ad": "Delil kaydı",
+      "sure": "en geç 24 saat",
+      "ayrinti": "Ulaştığı makama bildirilir (m.12)."
+     },
+     {
+      "ad": "Tebliğ",
+      "sure": "5. günün sonu",
+      "ayrinti": "Okunmasa da yapılmış sayılır (m.9)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 günde tebliğ, 24 saatte bildirim, 30 yıl delil."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Okudun okumadın, beşinci gün biter."
+    }
+   ],
+   "tuzak": [
+    "Beş gün mesajın okunduğu günden değil, adrese ulaştığı tarihten sonra sayılır.",
+    "Özel hukuk tüzel kişisi olan dernek ve vakıf da zorunlu olanlar arasındadır."
+   ]
+  }
+ ]
+}

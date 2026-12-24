@@ -1407,7 +1407,8 @@
        "ders": "1163"
       },
       {
-       "ad": "4572 Sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun"
+       "ad": "4572 Sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun",
+       "ders": "4572"
       },
       {
        "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği"
@@ -1529,7 +1530,8 @@
        "ders": "1163"
       },
       {
-       "ad": "4572 Sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun"
+       "ad": "4572 Sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun",
+       "ders": "4572"
       },
       {
        "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği"
@@ -1638,19 +1640,23 @@
        "ad": "CE İşareti Yönetmeliği"
       },
       {
-       "ad": "Genel Ürün Güvenliği Yönetmeliği"
+       "ad": "Genel Ürün Güvenliği Yönetmeliği",
+       "ders": "urunguvenligi"
       },
       {
-       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik"
+       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik",
+       "ders": "pgd"
       },
       {
        "ad": "Ticarette Teknik Engeller Anlaşması"
       },
       {
-       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği"
+       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği",
+       "ders": "onaykurulus"
       },
       {
-       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği"
+       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği",
+       "ders": "uzaktanpgd"
       },
       {
        "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki"
@@ -1708,7 +1714,8 @@
        "ad": "99/13812 Sayılı İhracat, İhracat Sayılan Satış Ve Teslimler İle Döviz Kazandırıcı Hizmet Ve Faaliyetlerde Vergi, Resim Ve Harç İstisnası Hakkında Karar"
       },
       {
-       "ad": "İhracat Transit Ticaret İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi Resim ve Harç İstisnası Hakkında Tebliğ (İhracat 2017/4)"
+       "ad": "İhracat Transit Ticaret İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi Resim ve Harç İstisnası Hakkında Tebliğ (İhracat 2017/4)",
+       "ders": "vrhi"
       },
       {
        "ad": "2021/4874 sayılı Sınır Ticaretinin Düzenlenmesine İlişkin Karar",
@@ -1841,19 +1848,23 @@
        "ad": "CE İşareti Yönetmeliği"
       },
       {
-       "ad": "Genel Ürün Güvenliği Yönetmeliği"
+       "ad": "Genel Ürün Güvenliği Yönetmeliği",
+       "ders": "urunguvenligi"
       },
       {
-       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik"
+       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik",
+       "ders": "pgd"
       },
       {
        "ad": "Ticarette Teknik Engeller Anlaşması"
       },
       {
-       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği"
+       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği",
+       "ders": "onaykurulus"
       },
       {
-       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği"
+       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği",
+       "ders": "uzaktanpgd"
       },
       {
        "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki"
@@ -1911,7 +1922,8 @@
        "ad": "99/13812 Sayılı İhracat, İhracat Sayılan Satış Ve Teslimler İle Döviz Kazandırıcı Hizmet Ve Faaliyetlerde Vergi, Resim Ve Harç İstisnası Hakkında Karar"
       },
       {
-       "ad": "İhracat Transit Ticaret İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi Resim ve Harç İstisnası Hakkında Tebliğ (İhracat 2017/4)"
+       "ad": "İhracat Transit Ticaret İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi Resim ve Harç İstisnası Hakkında Tebliğ (İhracat 2017/4)",
+       "ders": "vrhi"
       },
       {
        "ad": "2021/4874 sayılı Sınır Ticaretinin Düzenlenmesine İlişkin Karar",
@@ -2408,7 +2420,8 @@
        "ders": "hastalik"
       },
       {
-       "ad": "Elektronik Tebligat Yönetmeliği"
+       "ad": "Elektronik Tebligat Yönetmeliği",
+       "ders": "etebligat"
       },
       {
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü Yönetmeliği"
@@ -2499,7 +2512,8 @@
        "ders": "33899"
       },
       {
-       "ad": "Elektronik Tebligat Yönetmeliği"
+       "ad": "Elektronik Tebligat Yönetmeliği",
+       "ders": "etebligat"
       },
       {
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü Yönetmeliği"
@@ -2688,13 +2702,16 @@
        "ders": "4458"
       },
       {
-       "ad": "3996 sayılı Bazı Yatırım ve Hizmetlerin Yap-İşlet-Devret Modeli Çerçevesinde Yaptırılması Hakkında Kanun ve Kanunun Uygulama Usul ve Esaslarına İlişkin Karar"
+       "ad": "3996 sayılı Bazı Yatırım ve Hizmetlerin Yap-İşlet-Devret Modeli Çerçevesinde Yaptırılması Hakkında Kanun ve Kanunun Uygulama Usul ve Esaslarına İlişkin Karar",
+       "ders": "3996"
       },
       {
-       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "hizmetalimi"
       },
       {
-       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "malalimi"
       },
       {
        "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
@@ -2754,13 +2771,16 @@
        "ders": "4458"
       },
       {
-       "ad": "3996 sayılı Bazı Yatırım ve Hizmetlerin Yap-İşlet-Devret Modeli Çerçevesinde Yaptırılması Hakkında Kanun ve Kanunun Uygulama Usul ve Esaslarına İlişkin Karar"
+       "ad": "3996 sayılı Bazı Yatırım ve Hizmetlerin Yap-İşlet-Devret Modeli Çerçevesinde Yaptırılması Hakkında Kanun ve Kanunun Uygulama Usul ve Esaslarına İlişkin Karar",
+       "ders": "3996"
       },
       {
-       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "hizmetalimi"
       },
       {
-       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "malalimi"
       },
       {
        "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
@@ -2890,7 +2910,8 @@
        "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)"
       },
       {
-       "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "5174"
       },
       {
        "ad": "2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun",
@@ -2993,7 +3014,8 @@
        "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)"
       },
       {
-       "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "5174"
       },
       {
        "ad": "2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun",
@@ -3384,10 +3406,12 @@
        "ad": "Kamu Görevlileri Etik Kurulu İlke Kararları (Sosyal Medya Etik İlke Kararları-2021/81)"
       },
       {
-       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "malalimi"
       },
       {
-       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "hizmetalimi"
       },
       {
        "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",

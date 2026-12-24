@@ -1,0 +1,335 @@
+{
+ "id": "hizmetalimi",
+ "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği",
+ "kisa": "Hizmet Alımı İhaleleri",
+ "belge": "7.5.12918",
+ "aciklama": "Hizmet alımında personel maliyeti, iş deneyimi, yeterlik sınırları, sınır değer ve eşit teklif.",
+ "konular": [
+  {
+   "id": "hizmet",
+   "ad": "Hizmet alımına özgü kurallar",
+   "dk": 30,
+   "maddeler": [
+    "3",
+    "7",
+    "8",
+    "10",
+    "19",
+    "39",
+    "40",
+    "41",
+    "55",
+    "59",
+    "62",
+    "63",
+    "67"
+   ],
+   "amac": "Hizmet alımı ihalesinin mal alımından ayrılan yönlerini: personel maliyeti, iş deneyimi, sınır değer ve eşit teklifi öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Mal alımıyla ortak olanlar",
+     "m": [
+      "7",
+      "19",
+      "55",
+      "67"
+     ],
+     "p": [
+      "Yaklaşık maliyet yine KDV harictir ve teklifler açılana kadar gizlidir. Komisyon en az beş ve tek sayıda kişidir.",
+      "Geçici teminat en az yüzde üç, kesin teminat yüzde altıdır."
+     ],
+     "dikkat": "Bu ortak kuralları bir kez öğren, sonra yalnız farklara çalış."
+    },
+    {
+     "b": "Personel gideri",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Temizlik gibi personel çalıştırılan işlerde maliyet, on altı yaşından büyük işçinin brüt asgari ücreti ile işveren payının altında hesaplanamaz.",
+      "Asgari ücretin üstünde ödeme öngörülürse yüzde kaç fazla olacağı idari şartnamede gösterilir. Yemek ve yol eklenmişse brüt tutarları katılır."
+     ]
+    },
+    {
+     "b": "İş deneyimi",
+     "m": [
+      "39"
+     ],
+     "p": [
+      "Açık ihalede oran yüzde yirmi beş ile elli arasındadır. İş ortaklığında pilot ortak istenen tutarın en az yüzde yetmişini, öbürlerinin her biri en az yüzde onunu sağlar; öbürlerinin toplamı yüzde otuzdan az olamaz.",
+      "Birden çok yıla yayılan işlerde oran süreye göre azaltılır."
+     ],
+     "ornek": "İstenen deneyim 1.000.000 lira ise pilot ortak en az 700.000 lira gösterir. Kalan 300.000 lirayı iki ortak, her biri en az 100.000 olacak biçimde tamamlar."
+    },
+    {
+     "b": "Yeterlikte istenemeyecekler",
+     "m": [
+      "40",
+      "41"
+     ],
+     "p": [
+      "İdare “elli kişi çalıştırdığını belgele” ya da “üç kamyonun olsun” diyerek katılımı sınırlayamaz.",
+      "Personelin nitelikleri teknik şartnameye yazılır, belgeleri sözleşmeden sonra ve işe başlamadan önce alınır."
+     ],
+     "dikkat": "Kendi malı ekipman yeterlik koşulu olamaz ama işin niteliği gerektirirse fiyat dışı unsur olabilir."
+    },
+    {
+     "b": "Sınır değer",
+     "m": [
+      "59"
+     ],
+     "p": [
+      "Komisyon, Kurumun yöntemine göre sınır değeri hesaplar. Altında kalan teklif için dokümanda yazılı yola göre açıklama istenir ya da teklif doğrudan reddedilir.",
+      "Yaklaşık maliyet eşik değerin yarısına eşit ya da ondan fazlaysa açıklama istemek zorunludur."
+     ]
+    },
+    {
+     "b": "Yerli istekli ve eşitlik",
+     "m": [
+      "62",
+      "63"
+     ],
+     "p": [
+      "Yerli istekliye yüzde on beşe kadar fiyat avantajı tanınabilir; tutar yabancı isteklinin bedeline eklenir. Ortakları arasında yabancı bulunan ortak girişim bundan yararlanamaz.",
+      "En düşük fiyat eşitse son iki yılda az iş almış olana iki ya da bir puan, işin yapılacağı ilde kayıtlı olana bir puan verilir."
+     ],
+     "ornek": "Eşit teklifte son iki yılda hiç sözleşmesi olmayan ve iki yıldır o ildeki odaya kayıtlı firma 2 + 1 = 3 puan alır."
+    }
+   ],
+   "temel": [
+    "Süreç mal alımına çok benzer; komisyon, teminat ve süreler aynıdır.",
+    "Fark, işin insan emeğiyle yapılmasından doğar.",
+    "Personel giderinin alt sınırı, iş deneyimi oranları ve eşit teklif kuralı ayrıdır."
+   ],
+   "sinav": [
+    "Personel maliyeti brüt asgari ücret ve işveren payı toplamından az olamaz (m.10).",
+    "Açık ihalede iş deneyimi, teklifin yüzde yirmi beşi ile ellisi arasında istenir (m.39).",
+    "İş ortaklığında pilot ortak yüzde yetmiş, diğerlerinin her biri yüzde on deneyim sağlar (m.39).",
+    "Personel belgesi yeterlik koşulu yapılamaz (m.40).",
+    "Makine ve ekipman da yeterlik koşulu yapılamaz (m.41).",
+    "Komisyon sınır değeri hesaplar; altındaki teklif için ya açıklama istenir ya doğrudan ret uygulanır (m.59).",
+    "Fiyat eşitliğinde puanlama yapılır (m.63)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Fiyat kaynakları arasında öncelik sırası yoktur; idare birini, birkaçını ya da hepsini kullanabilir."
+    },
+    {
+     "m": "40",
+     "p": "Firma çalıştıracağı personeli ihaleden önce işe almak zorunda bırakılmaz. Nitelik belgeleri sözleşmeden sonra, işe başlamadan önce verilir."
+    },
+    {
+     "m": "59",
+     "p": "Hangi yolun kullanılacağı ilanda ve dokümanda önceden yazılır; komisyon teklifleri gördükten sonra seçemez."
+    },
+    {
+     "m": "63",
+     "p": "Mal alımında eşitlikte iş deneyim belgesinin tutarı öne çıkar; hizmette ise son iki yılda az iş almış ve işin yapılacağı ildeki firmaya puan verilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Mal ve hizmet alımının farkı",
+     "basliklar": [
+      "Konu",
+      "Mal",
+      "Hizmet"
+     ],
+     "satirlar": [
+      [
+       "Açık ihalede iş deneyimi",
+       "Yüzde 10–40",
+       "Yüzde 25–50"
+      ],
+      [
+       "Pilot ortağın deneyimi",
+       "En az yüzde 20",
+       "En az yüzde 70"
+      ],
+      [
+       "Aşırı düşük teklif",
+       "Açıklama istenir",
+       "Açıklama ya da doğrudan ret"
+      ],
+      [
+       "Fiyat avantajı",
+       "Yerli malına",
+       "Yerli istekliye"
+      ]
+     ]
+    },
+    {
+     "ad": "Eşit teklifte puan",
+     "basliklar": [
+      "Durum",
+      "Puan"
+     ],
+     "satirlar": [
+      [
+       "Son iki yılda sözleşmesi yok ya da toplamı yaklaşık maliyetten az",
+       "2"
+      ],
+      [
+       "Toplamı yaklaşık maliyet ile iki katı arasında",
+       "1"
+      ],
+      [
+       "En az bir yıldır işin yapılacağı ildeki odaya kayıtlı",
+       "1"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "40",
+     "f": "1",
+     "alinti": "personelin sayısı ya da niteliklerine ilişkin belge istenemez",
+     "anlam": "Personel."
+    },
+    {
+     "m": "41",
+     "f": "1",
+     "alinti": "yeterlik kriteri olarak belirlenemez",
+     "anlam": "Makine."
+    },
+    {
+     "m": "39",
+     "f": "5",
+     "alinti": "istenen iş deneyim tutarının en az % 70’ini",
+     "anlam": "Pilot ortak."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "işveren payı toplamından az olmamak üzere bulunan maliyetler",
+     "anlam": "Personel maliyeti."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hizmetalimi-hizmet-k1",
+     "deste": "oran",
+     "on": "Açık ihalede iş deneyimi aralığı?",
+     "arka": "Teklifin yüzde yirmi beşi ile ellisi",
+     "m": "39"
+    },
+    {
+     "id": "hizmetalimi-hizmet-k2",
+     "deste": "oran",
+     "on": "Pilot ortağın payı?",
+     "arka": "En az yüzde yetmiş",
+     "m": "39"
+    },
+    {
+     "id": "hizmetalimi-hizmet-k3",
+     "deste": "oran",
+     "on": "Diğer ortakların her birinin payı?",
+     "arka": "En az yüzde on",
+     "m": "39"
+    },
+    {
+     "id": "hizmetalimi-hizmet-k4",
+     "deste": "kavram",
+     "on": "Personel maliyetinin alt sınırı?",
+     "arka": "Brüt asgari ücret ve işveren payı",
+     "m": "10"
+    },
+    {
+     "id": "hizmetalimi-hizmet-k5",
+     "deste": "sure",
+     "on": "Personelde aranabilecek deneyim süresi?",
+     "arka": "Bir ile beş yıl arası",
+     "m": "40"
+    },
+    {
+     "id": "hizmetalimi-hizmet-k6",
+     "deste": "oran",
+     "on": "Yerli istekliye fiyat avantajı?",
+     "arka": "Yüzde on beşe kadar",
+     "m": "62"
+    },
+    {
+     "id": "hizmetalimi-hizmet-k7",
+     "deste": "makam",
+     "on": "Sınır değer yöntemini kim belirler?",
+     "arka": "Kamu İhale Kurumu",
+     "m": "59"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Teklif sınır değerin altında",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Yaklaşık maliyet, eşik değerin yarısına eşit ya da fazla mı?",
+      "secenek": [
+       [
+        "Evet",
+        "s"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "İlan ve dokümanda hangi yol yazıldı?",
+      "secenek": [
+       [
+        "Açıklama istenecek",
+        "s"
+       ],
+       [
+        "Doğrudan ret",
+        "r"
+       ]
+      ]
+     },
+     "s": {
+      "soru": "Açıklama verildi ve yeterli mi?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "r2"
+       ]
+      ]
+     },
+     "r": {
+      "sonuc": "Açıklama istenmeden reddedilir.",
+      "m": "59"
+     },
+     "r2": {
+      "sonuc": "Teklif reddedilir.",
+      "m": "59"
+     },
+     "k": {
+      "sonuc": "Teklif değerlendirmede kalır.",
+      "m": "59"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Hizmette 25–50, ortaklıkta 70 ve 10."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Mal eşyayı, hizmet insanı alır; insanın da asgari ücreti vardır."
+    }
+   ],
+   "tuzak": [
+    "Yüzde on ile kırk mal alımının oranıdır, hizmetin değil.",
+    "Fiyat avantajında mal alımında yerli malına, hizmette yerli istekliye bakılır."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "id": "urunguvenligi",
+ "ad": "Genel Ürün Güvenliği Yönetmeliği",
+ "kisa": "Genel Ürün Güvenliği",
+ "belge": "7.5.38396",
+ "aciklama": "Özel teknik düzenlemesi olmayan ürünlerde güvenlik, üretici ve dağıtıcının görevleri, önlemler.",
+ "konular": [
+  {
+   "id": "guvenliurun",
+   "ad": "Güvenli ürün ve üreticinin yükümlülükleri",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "14"
+   ],
+   "amac": "Özel teknik düzenlemesi olmayan ürünlerin güvenliğinin nasıl sağlandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Boşluğu dolduran kural",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Oyuncak ya da asansör gibi ürünlerin kendi yönetmeliği vardır. Kokulu mum gibi bir ürünün yoksa ya da var olan düzenleme o riski içermiyorsa bu Yönetmelik uygulanır.",
+      "Satışın mağazada ya da internette yapılması fark etmez."
+     ]
+    },
+    {
+     "b": "Güvenli ürün nasıl anlaşılır?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Normal ve öngörülebilir kullanımda risk taşımayan ya da yalnız kullanımına özgü asgari riski taşıyan ürün güvenlidir. Çocuk, yaşlı ve engellilerin durumu ayrıca gözetilir.",
+      "Standarda uygunluk ürünü güvenli saydırır. Yetkili kuruluş yeterli gerekçeyle bunun tersini gösterebilir."
+     ],
+     "ornek": "Bıçak kesicidir ama bu, kullanımına özgü bir risktir. Sapı kullanırken kırılan bıçak ise tehlikeli üründür."
+    },
+    {
+     "b": "Üretici ve dağıtıcı",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Üretici ürüne adını, adresini ve parti bilgisini koyar, riskleri açıklar, gerekirse ürünü çeker.",
+      "Dağıtıcı uygunsuz olduğunu bildiği ürünü satmaz, menşe belgelerini saklar, geri çağırma duyurusunu müşterinin göreceği yere koyar."
+     ],
+     "dikkat": "Uyarı yazmak tek başına yeterli değildir."
+    },
+    {
+     "b": "Bildirim ve önlem",
+     "m": [
+      "8",
+      "9",
+      "10"
+     ],
+     "p": [
+      "Ürünün riskli olduğunu öğrenen üretici ve dağıtıcı yetkili kuruluşa hemen bildirir. Kuruluş riske göre satışı durdurur, yasaklar, ürünü çektirir ya da geri çağırtır.",
+      "Riskli ürün ve alınan önlem kuruluşun internet sitesinde ilan edilir."
+     ],
+     "dikkat": "Aynı ürün grubunda birden çok kuruluş yetkiliyse uyuşmazlığı Piyasa Gözetimi ve Denetimi Koordinasyon Kurulu çözer."
+    },
+    {
+     "b": "Gönüllü düzeltmenin karşılığı",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Uygunsuzluğu kendisi fark eden, uyarı beklemeden tümüyle gideren üretici ve dağıtıcıya idari yaptırım uygulanmaz."
+     ],
+     "ornek": "Firma, sattığı ısıtıcının kablosunun ısındığını kendi testinde görüp ürünleri toplar ve kusuru giderirse ceza almaz. Aynı şeyi kuruluşun uyarısından sonra yaparsa bu kuraldan yararlanamaz."
+    }
+   ],
+   "temel": [
+    "Her ürünün ayrı bir teknik düzenlemesi yoktur.",
+    "Düzenleme boşsa bu Yönetmelik devreye girer.",
+    "Kural tektir: tüketiciye sunulan ürün güvenli olmalıdır."
+   ],
+   "sinav": [
+    "Teknik düzenleme yoksa ya da ilgili riski düzenlemiyorsa uygulanır (m.2).",
+    "Yeni, kullanılmış ve ıslah edilmiş ürünleri kapsar (m.2).",
+    "Tüketici için yapılmamış ama tüketicinin kullanması öngörülebilen ürün de kapsamdadır (m.2).",
+    "Daha güvenli bir ürünün bulunması ötekini tehlikeli yapmaz (m.5).",
+    "Üretici yalnız güvenli ürünü piyasaya verebilir (m.6).",
+    "Geri çağırma, diğer önlemler yetmediğinde başvurulan son çaredir (m.6, 8).",
+    "Savunma için en az on iş günü verilir; ciddi riskte önlemden sonra (m.8).",
+    "Uygunsuzluğu kendiliğinden tümüyle gideren üretici ve dağıtıcıya idari yaptırım uygulanmaz (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Hizmet sırasında tüketiciye sunulan ürün kapsamdadır; hizmeti sunanın kendi kullandığı ekipman kapsamda değildir."
+    },
+    {
+     "m": "4",
+     "p": "İmalatçı Türkiye’de değilse üretici sırasıyla yetkili temsilci, o yoksa ithalatçıdır."
+    },
+    {
+     "m": "5",
+     "p": "Standarda uygunluk güçlü bir karinedir ama kesin değildir. Kuruluş tehlikeyi gerekçelendirirse yine önlem alabilir."
+    },
+    {
+     "m": "14",
+     "p": "Bu kural gönüllü düzeltmeyi özendirir. Kuruluş uyardıktan sonra yapılan düzeltme bu korumayı sağlamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kapsamda mı?",
+     "basliklar": [
+      "Ürün",
+      "Kapsamda mı?"
+     ],
+     "satirlar": [
+      [
+       "Teknik düzenlemesi olmayan mum",
+       "Evet"
+      ],
+      [
+       "İkinci el bebek beşiği",
+       "Evet"
+      ],
+      [
+       "İnternetten satılan ürün",
+       "Evet"
+      ],
+      [
+       "Açıkça bilgi verilerek satılan antika",
+       "Hayır"
+      ],
+      [
+       "Kuaförün kendi kullandığı makine",
+       "Hayır"
+      ]
+     ]
+    },
+    {
+     "ad": "Üretici ve dağıtıcı",
+     "basliklar": [
+      "Konu",
+      "Üretici",
+      "Dağıtıcı"
+     ],
+     "satirlar": [
+      [
+       "Ürüne ad ve adres koyma",
+       "Zorunlu",
+       "Bu görev üreticinindir"
+      ],
+      [
+       "Geri çağırma duyurusu",
+       "Hazırlar",
+       "Müşterinin göreceği yere koyar"
+      ],
+      [
+       "Riskli ürünü bildirme",
+       "Zorunlu",
+       "Zorunlu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "Ürünün güvenli olması zorunludur",
+     "anlam": "Temel kural."
+    },
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "bir ürünün tehlikeli ürün olduğu anlamına gelmez",
+     "anlam": "Karşılaştırma."
+    },
+    {
+     "m": "8",
+     "f": "7",
+     "alinti": "son çare olarak uygulanır",
+     "anlam": "Geri çağırma."
+    },
+    {
+     "m": "8",
+     "f": "13",
+     "alinti": "on iş gününden az olmamak üzere makul bir süre verir",
+     "anlam": "Savunma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "urunguvenligi-guvenliurun-k1",
+     "deste": "kavram",
+     "on": "Ne zaman uygulanır?",
+     "arka": "Teknik düzenleme yoksa ya da riski düzenlemiyorsa",
+     "m": "2"
+    },
+    {
+     "id": "urunguvenligi-guvenliurun-k2",
+     "deste": "kavram",
+     "on": "Antika kapsamda mı?",
+     "arka": "Açıkça bilgi verilirse hayır",
+     "m": "2"
+    },
+    {
+     "id": "urunguvenligi-guvenliurun-k3",
+     "deste": "kavram",
+     "on": "Üretici yurt dışındaysa kim üreticidir?",
+     "arka": "Yetkili temsilci, yoksa ithalatçı",
+     "m": "4"
+    },
+    {
+     "id": "urunguvenligi-guvenliurun-k4",
+     "deste": "sure",
+     "on": "Savunma süresi?",
+     "arka": "En az on iş günü",
+     "m": "8"
+    },
+    {
+     "id": "urunguvenligi-guvenliurun-k5",
+     "deste": "kavram",
+     "on": "Son çare hangi önlemdir?",
+     "arka": "Geri çağırma",
+     "m": "8"
+    },
+    {
+     "id": "urunguvenligi-guvenliurun-k6",
+     "deste": "makam",
+     "on": "Görev uyuşmazlığını kim çözer?",
+     "arka": "Piyasa Gözetimi ve Denetimi Koordinasyon Kurulu",
+     "m": "8"
+    },
+    {
+     "id": "urunguvenligi-guvenliurun-k7",
+     "deste": "kavram",
+     "on": "Kendiliğinden düzelten işletmeciye yaptırım?",
+     "arka": "Uygunsuzluğu tümüyle giderdiyse uygulanmaz",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi mevzuat uygulanır?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Ürünün özel teknik düzenlemesi var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Düzenleme söz konusu sağlık ve güvenlik riskini kapsıyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "t"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "t": {
+      "sonuc": "Teknik düzenleme uygulanır.",
+      "m": "5"
+     },
+     "g": {
+      "sonuc": "Genel Ürün Güvenliği Yönetmeliği uygulanır.",
+      "m": "2"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Özel kural yoksa genel kural."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce uyar, sonra çek, en son çağır."
+    }
+   ],
+   "tuzak": [
+    "Ürünü uyarı etiketiyle satmak üreticinin öbür yükümlülüklerini kaldırmaz.",
+    "Kullanılmış ürün kapsam dışı değildir."
+   ]
+  }
+ ]
+}
