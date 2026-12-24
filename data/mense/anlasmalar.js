@@ -29,7 +29,7 @@ export const ANLASMALAR = [
   PEM('arnavutluk', 'Arnavutluk', ['Arnavutluk'], '5.5.2026', 'Yeni kurallara 5.5.2026’da geçti.'),
   PEM('moldova', 'Moldova', ['Moldova'], '20.2.2026'),
   PEM('gurcistan', 'Gürcistan', ['Gürcistan'], null),
-  PEM('ukrayna', 'Ukrayna', ['Ukrayna'], '31.10.2026', 'PEM Yönetmeliği kapsamına 31.10.2026’da alındı (m.2/1-m). 20.5.2026 tarihli matriste Ukrayna yok: çapraz kümülasyon için Bakanlığın yeni tablosunu bekle, ikili ticaret kuralları uygulanır.'),
+  { ...PEM('ukrayna', 'Ukrayna', ['Ukrayna'], '1.10.2026', 'Anlaşma 1.10.2026’da yürürlüğe girdi ama gümrük vergisi indirimleri 1.1.2027’den itibaren uygulanır (Bakanlığın 6.10.2026 tarihli anlaşma sayfası). PEM Yönetmeliği kapsamına 31.10.2026’da alındı (m.2/1-m). Bakanlığın yayımladığı son matriste (20.5.2026) Ukrayna yok: yeni tablo yayımlanana kadar çapraz kümülasyonu var sayma.'), indirimBasla: '2027-01-01' },
   PEM('faroe', 'Faroe Adaları', ['Faroe Adaları'], null),
   PEM('fas', 'Fas', ['Fas'], null, 'Matriste T/R görünür: 2023 kuralları.'),
   PEM('filistin', 'Filistin', ['Filistin'], null),

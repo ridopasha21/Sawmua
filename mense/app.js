@@ -162,7 +162,7 @@ $('#matris-kutu').innerHTML = `<h2>Türkiye PEM Matrisi</h2><p class="muted">Bak
   <p class="matris-aciklama">${Object.entries(HARF).map(([h, a]) => `<span><b class="harf h-${h}">${h}</b> ${esc(a)}</span>`).join('')}<span><b class="harf h-yok">—</b> kural yok</span></p>
   <div class="mense-tablo matris" tabindex="0" role="region" aria-label="PEM matrisi, yana kaydırılır"><table><thead><tr><th scope="col">Ülke</th>${MATRIS_ULKE.map(([k, a]) => `<th scope="col" title="${esc(a)}"><abbr title="${esc(a)}">${k}</abbr></th>`).join('')}</tr></thead>
   <tbody>${MATRIS_ULKE.map(([a, ad]) => `<tr${a === 'TR' ? ' class="tr-satir"' : ''}><th scope="row">${esc(ad)} <small>${a}</small></th>${MATRIS_ULKE.map(([b]) => { if (a === b) return '<td class="kendi"></td>'; const h = matrisHarf(a, b); return `<td><span class="harf h-${h ?? 'yok'}">${h ?? '—'}</span></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
-  ${L('B harfi bu sitenin kısaltmasıdır: Mısır ile Türkiye arasında iki kural takımı birlikte uygulanır.', 'AB satırındaki Türkiye kutusu yalnız tarım ve AKÇT ürünleri içindir.', 'Ukrayna bu tarihli tabloda yoktur; çapraz kümülasyon için Bakanlığın yeni tablosu beklenir.')}
+  ${L('B harfi bu sitenin kısaltmasıdır: Mısır ile Türkiye arasında iki kural takımı birlikte uygulanır.', 'AB satırındaki Türkiye kutusu yalnız tarım ve AKÇT ürünleri içindir.', 'Ukrayna bu tabloda yoktur. Anlaşmadaki vergi indirimi 1.1.2027’de başlar; çapraz kümülasyon için Bakanlığın yeni tablosunu bekle.')}
   <p><a href="${esc(MATRIS_URL)}" target="_blank" rel="noopener">Resmî tabloyu aç</a></p>`;
 
 // ---------- Menşe hesabı ----------
