@@ -185,6 +185,7 @@ test('Genelge oyunu: girişe kadarki belgeli navlun kıymete eklenir ve güncel 
 });
 
 test('Kapı Nöbeti: sahne açılır, üç yanlışta biter, çıkınca sahne kapanır', async ({ page }) => {
+  test.slow(); // Tur üç yanlışa kadar sürer, soru sayısı rastgeledir; ekran kartı olmayan sunucuda uzun tur 30 saniyeyi aşar.
   await ac(page, 'nobet');
   await expect(page.locator('.sahne canvas')).toHaveCount(1);
   const gorulen = new Set();
