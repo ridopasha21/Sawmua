@@ -1144,3 +1144,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - `panel.css` içindeki `body` yazısı `"Times New Roman",Times,Tinos,serif`; Tinos dosyaları `yazi/` altında (SIL OFL). Harfler küçük göründüğü için `font-size-adjust:.5` verildi. Yeni sayfada ayrı yazı tipi yazılmaz; tuvale (canvas) yazı çizen kod aynı listeyi kullanır.
 - KEMT ekranı da `panel.css` üzerinden bu yazıyı alır; hesap, form ve çıktı düzenine dokunulmadı.
+
+### 24.12.2026 · Claude · Hızlı Kargo bölümü
+
+- Proje sahibi, Taşıt ve Yolcu gibi hızlı kargoyu ithalat ve ihracat yönüyle baştan sona öğreten bir bölüm istedi. Sayfa `kargo/`, motor `modules/kargo.js`, veri `data/kargo/` (mevzuat, eşya, sorular, olaylar), testler `tests/kargo.test.js` ve `e2e/kargo.spec.js`.
+- Olayların girdisi karar motoruyla sınanır; `kaynakDenetimi` bütün dayanakları ve metin içindeki atıfları denetler. Kural değişince önce `data/kargo/esya.js` ve `data/kargo/mevzuat.js` düzeltilir.
+- Resmî madde metinleri `scripts/mevzuat-metin.py --ek` ile kitaplıktan gelir (`KARGO_EK`). Genelgelerde resmî metin kutusu yoktur; özet ve kaynak bağlantısı gösterilir.
+- Genelge madde numaraları değişikliklerden sonraki sırayladır. Genelgenin ekindeki kod listesi elimizde olmadığı için yalnız metinde açıklanan kodlar yazıldı. 2012/11 sayılı Tebliğ (hayvansal ürün) ve 2024/1 sayılı Nakit Kontrolleri Genelgesi işlenmedi.
+- Usulsüzlük cezasının ve öteki yıllık tutarların TL karşılığı yazılmadı. HİZMETE ÖZEL belge kullanılmadı.
+- `kemt/` içinde yalnız menüye satır eklendi; hesap, form ve çıktı değişmedi.
