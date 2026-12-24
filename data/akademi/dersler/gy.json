@@ -859,9 +859,19 @@
    "ad": "Transit, teminat ve geri verme",
    "dk": 25,
    "maddeler": [
+    "212",
+    "213",
+    "220",
     "221",
     "222",
     "223",
+    "225",
+    "227",
+    "228",
+    "233",
+    "238",
+    "239",
+    "241",
     "493",
     "494",
     "495",
@@ -1605,6 +1615,231 @@
     "48 saat kuralı transit gemi içindir; Türk limanına gelen gemi zaten kontrole tabidir.",
     "Askıya alma ile iptal karıştırılmamalıdır: biri borç ödenince kalkar, öteki baştan geçersiz sayar.",
     "Eşyanın gümrüğe sunulma tarihi beyannamenin değil, taşıtın sahaya girişindeki ilk kaydın tarihidir."
+   ]
+  },
+  {
+   "id": "isleme",
+   "ad": "İşleme, geçici ithalat ve ihracat",
+   "dk": 25,
+   "maddeler": [
+    "325",
+    "339",
+    "352",
+    "353",
+    "361",
+    "370",
+    "372",
+    "373",
+    "379",
+    "380",
+    "381",
+    "382",
+    "384",
+    "385",
+    "387",
+    "388",
+    "392",
+    "395",
+    "399",
+    "403",
+    "410",
+    "416",
+    "417",
+    "426"
+   ],
+   "amac": "Eşyanın vergi ödenmeden işlendiği veya kullanıldığı rejimleri birbirinden ayırmak ve sürelerini öğrenmek.",
+   "temel": [
+    "Eşya yurda girer, burada işlenir ve geri giderse bu dahilde işlemedir.",
+    "Eşya yurt dışına çıkar, orada işlenir ve geri gelirse bu hariçte işlemedir.",
+    "Eşya hiç değişmeden kullanılıp geri giderse bu geçici ithalattır."
+   ],
+   "sinav": [
+    "Rejimi kapatma başvurusu: dahilde işlemede üç ay, gümrük kontrolü altında işlemede bir ay (m.325).",
+    "Gümrük kontrolü altında işleme izni en çok iki yıldır; süre üç aya kadar uzatılabilir (m.372).",
+    "Geçici ithalatta süre kural olarak 24 ayı aşmaz (m.379, 380).",
+    "ATA karnesiyle geçici ithalatta ayrıca teminat aranmaz (m.382).",
+    "İzin süresi, belgenin bittiği ayın son günü sona erer (m.353, 372).",
+    "Deniz ve hava yoluyla çıkışta fiilî ihracat tarihi, taşıtın hareket ettiği tarihtir (m.416)."
+   ],
+   "analiz": [
+    {
+     "m": "353",
+     "p": "Süre belge tarihinde başlar ama tam o günde değil, bittiği ayın son gününde sona erer. Bu ayrıntı hesap sorularında önemlidir."
+    },
+    {
+     "m": "370",
+     "p": "Amaç vergiyi düşürmek ya da teknik düzenlemeye uygunluğu sağlamaktır. Hammaddenin vergisi yüksek, ürünün vergisi düşükse rejim anlam kazanır."
+    },
+    {
+     "m": "380",
+     "p": "Süre uzatmada 24 ay sınırı esastır. Mülkiyeti devredilemeyen eşya ve uzun süreli yatırım eşyası gibi hâllerde bu sınır aşılabilir."
+    },
+    {
+     "m": "381",
+     "p": "Eşya değişmeden kalmalıdır. Olağan bakım serbesttir, başka işlem yapılamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Rejimleri ayırma",
+     "basliklar": [
+      "Rejim",
+      "Eşyanın yönü",
+      "Eşyaya ne olur?"
+     ],
+     "satirlar": [
+      [
+       "Dahilde işleme",
+       "Yurda girer, ürün olarak çıkar",
+       "İşlenir"
+      ],
+      [
+       "Gümrük kontrolü altında işleme",
+       "Yurda girer, ürün olarak kalır",
+       "İşlenir, ürün serbest dolaşıma girer"
+      ],
+      [
+       "Geçici ithalat",
+       "Yurda girer, aynen çıkar",
+       "Değişmeden kullanılır"
+      ],
+      [
+       "Hariçte işleme",
+       "Yurttan çıkar, ürün olarak döner",
+       "Yurt dışında işlenir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "325",
+     "f": "1",
+     "alinti": "rejiminde üç ay, gümrük kontrolü altında işleme rejiminde ise bir ay içerisinde",
+     "anlam": "Kapatma başvurusunun süreleri."
+    },
+    {
+     "m": "372",
+     "f": "1",
+     "alinti": "azami iki yıl olarak belirlenir",
+     "anlam": "Gümrük kontrolü altında işleme izninin üst sınırı."
+    },
+    {
+     "m": "382",
+     "f": "2",
+     "alinti": "ayrıca başka bir belge ve teminat aranmaksızın işlem yapılır",
+     "anlam": "ATA karnesinin sağladığı kolaylık."
+    },
+    {
+     "m": "381",
+     "f": "2",
+     "alinti": "olağan bakım faaliyetleri dışında başka bir işleme tabi tutulamaz",
+     "anlam": "Geçici ithal eşyasına dokunma sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-isleme-k1",
+     "deste": "sure",
+     "on": "Dahilde işlemede (şartlı muafiyet) kapatma başvurusu süresi?",
+     "arka": "3 ay",
+     "m": "325"
+    },
+    {
+     "id": "gy-isleme-k2",
+     "deste": "sure",
+     "on": "Gümrük kontrolü altında işlemede kapatma başvurusu süresi?",
+     "arka": "1 ay",
+     "m": "325"
+    },
+    {
+     "id": "gy-isleme-k3",
+     "deste": "sure",
+     "on": "Gümrük kontrolü altında işleme izni en çok kaç yıl?",
+     "arka": "2 yıl",
+     "m": "372"
+    },
+    {
+     "id": "gy-isleme-k4",
+     "deste": "sure",
+     "on": "Geçici ithalatta esas alınan süre sınırı?",
+     "arka": "24 ay",
+     "m": "380"
+    },
+    {
+     "id": "gy-isleme-k5",
+     "deste": "sure",
+     "on": "İzin süresi ayın hangi günü biter?",
+     "arka": "Bittiği ayın son günü",
+     "m": "353"
+    },
+    {
+     "id": "gy-isleme-k6",
+     "deste": "kavram",
+     "on": "Yurtta işlenip çıkan eşyanın rejimi?",
+     "arka": "Dahilde işleme",
+     "m": "325"
+    },
+    {
+     "id": "gy-isleme-k7",
+     "deste": "sure",
+     "on": "İhracat eşyası geçici depoda ne kadar kalabilir?",
+     "arka": "1 ay",
+     "m": "417"
+    },
+    {
+     "id": "gy-isleme-k8",
+     "deste": "kavram",
+     "on": "Gemiyle çıkışta fiilî ihracat ne zaman gerçekleşir?",
+     "arka": "Gemi hareket edince",
+     "m": "416"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Geçici ithalatın yolu",
+    "adimlar": [
+     {
+      "ad": "İzin",
+      "sure": "Girişten önce",
+      "ayrinti": "İzin talep edilir; ATA karnesinin ibrazı ve tescili izin yerine geçer (m.382)."
+     },
+     {
+      "ad": "Giriş",
+      "sure": "Muayenede",
+      "ayrinti": "Seri numarası gibi ayırt edici özellikler beyannameye yazılır (m.384)."
+     },
+     {
+      "ad": "Kullanım",
+      "sure": "Kural olarak en çok 24 ay",
+      "ayrinti": "Eşya tahsis yerinde, değiştirilmeden kullanılır (m.381)."
+     },
+     {
+      "ad": "Çıkış",
+      "sure": "Süre dolmadan",
+      "ayrinti": "Memur girişteki ayniyete uygunluğu denetler (m.387)."
+     },
+     {
+      "ad": "Teminat",
+      "sure": "Çıkıştan sonra",
+      "ayrinti": "Dilekçeyle başvurulur, uygunsa teminat çözülür (m.388)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "eşleştirme",
+     "metin": "Dahilde işleme içeride, hariçte işleme dışarıda, geçici ithalat hiç işlemeden."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Kapatma üç ay ve bir ay, izin iki yıl, geçici ithalat yirmi dört ay."
+    }
+   ],
+   "tuzak": [
+    "Kapatma başvurusunun üç ayı izin süresine eklenen yeni bir ihracat süresi değildir; ihracat izin süresi içinde yapılır.",
+    "Süre sonu belge tarihiyle aynı gün değil, ayın son günüdür.",
+    "Geçici ithal eşyası onarılıp geliştirilemez; yalnız olağan bakım yapılabilir."
    ]
   }
  ]
