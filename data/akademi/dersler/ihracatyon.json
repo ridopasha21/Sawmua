@@ -1,0 +1,223 @@
+{
+ "id": "ihracatyon",
+ "ad": "İhracat Yönetmeliği",
+ "kisa": "İhracat Yön.",
+ "belge": "7.5.10365",
+ "aciklama": "İhracatın yürütülmesi, Birlik onayı, konsinye ve özellikli ihracat.",
+ "konular": [
+  {
+   "id": "ihracat",
+   "ad": "İhracat türleri, birlik onayı ve süreler",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "13",
+    "14",
+    "15",
+    "17",
+    "18"
+   ],
+   "amac": "İhracatın başlaması için aranan onayı ve özellikli ihracat türlerinin sürelerini bilmek.",
+   "temel": [
+    "İhracatçı önce İhracatçı Birliğinden onay alır, sonra gümrüğe gider.",
+    "Bazı malların ihracı için ayrıca izin veya kayıt gerekir.",
+    "Konsinye ihracatta mal önce gönderilir, satışı sonra kesinleşir."
+   ],
+   "sinav": [
+    "Birlik onayı veya kaydı bulunmayan beyannameyle mal çıkışı yapılmaz (m.17).",
+    "Kayda alınmış beyanname otuz gün içinde gümrüğe sunulur; bu süre uzatılmaz (m.7).",
+    "Konsinyede kesin satış bir yılda yapılır; iki yıl daha uzatılabilir (m.9).",
+    "Kesin satıştan sonraki yüz yirmi günde Birliğe ve aracı bankaya bilgi verilir (m.9).",
+    "Fuara gidecek mal için doğrudan gümrük idaresine başvurulur (m.10).",
+    "Bedelin yurda getirilmesi kambiyo mevzuatına bağlıdır (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Bedelsiz ihracat, karşılığında yurt dışından ödeme yapılmadan mal çıkarılmasıdır."
+    },
+    {
+     "m": "13",
+     "p": "Ticareti yasak mallar transit ticarete konu olamaz. İthalat ve ihracatın yasak olduğu ülkelerle de transit ticaret yapılamaz."
+    },
+    {
+     "m": "14",
+     "p": "Alıcının kabul etmediği malın yerine aynı bedel ve şartla mal göndermeyi gümrük idaresi sonuçlandırır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Başvuru yeri",
+     "basliklar": [
+      "İş",
+      "Yer"
+     ],
+     "satirlar": [
+      [
+       "Konsinye ihracat",
+       "İhracatçı Birlikleri Genel Sekreterliği"
+      ],
+      [
+       "Yurt dışı fuara mal gönderme",
+       "Gümrük idaresi"
+      ],
+      [
+       "Yanan veya çalınan mal",
+       "Bakanlık"
+      ],
+      [
+       "Alıcının kabul etmediği malın değişimi",
+       "Gümrük idaresi"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Kayıtlı beyannamenin sunulması",
+       "30 gün, uzatılmaz"
+      ],
+      [
+       "Konsinyede kesin satış",
+       "1 yıl, 2 yıl uzayabilir"
+      ],
+      [
+       "Kesin satışın bildirilmesi",
+       "120 gün"
+      ],
+      [
+       "Fuar beyannamesinin Birliğe gönderilmesi",
+       "15 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "onay tarihinden itibaren uzatılmamak üzere otuz gündür",
+     "anlam": "Sunma süresi."
+    },
+    {
+     "m": "9",
+     "f": "5",
+     "alinti": "ihraç tarihinden itibaren bir yıl içinde kesin satışının yapılması gerekir",
+     "anlam": "Konsinye."
+    },
+    {
+     "m": "17",
+     "f": "2",
+     "alinti": "onayı/kaydı bulunmayan gümrük beyannamelerine istinaden mal çıkışı yapılmaz",
+     "anlam": "Birlik onayı."
+    },
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "İhracat bedellerinin yurda getirilmesi hususu kambiyo mevzuatı hükümlerine tabidir",
+     "anlam": "Bedel."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihracatyon-ihracat-k1",
+     "deste": "sure",
+     "on": "Kayıtlı beyanname kaç günde gümrüğe sunulur?",
+     "arka": "30 gün, uzatılmaz",
+     "m": "7"
+    },
+    {
+     "id": "ihracatyon-ihracat-k2",
+     "deste": "sure",
+     "on": "Konsinyede kesin satış süresi?",
+     "arka": "1 yıl",
+     "m": "9"
+    },
+    {
+     "id": "ihracatyon-ihracat-k3",
+     "deste": "sure",
+     "on": "Konsinye süresi ne kadar uzatılabilir?",
+     "arka": "2 yıl",
+     "m": "9"
+    },
+    {
+     "id": "ihracatyon-ihracat-k4",
+     "deste": "sure",
+     "on": "Kesin satış kaç günde bildirilir?",
+     "arka": "120 gün",
+     "m": "9"
+    },
+    {
+     "id": "ihracatyon-ihracat-k5",
+     "deste": "makam",
+     "on": "Konsinye başvurusu nereye yapılır?",
+     "arka": "İhracatçı Birlikleri Genel Sekreterliğine",
+     "m": "9"
+    },
+    {
+     "id": "ihracatyon-ihracat-k6",
+     "deste": "kavram",
+     "on": "Bağlı muamele nedir?",
+     "arka": "İkiden fazla taraflı takas",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Konsinye ihracat",
+    "adimlar": [
+     {
+      "ad": "Birlik onayı",
+      "sure": "0",
+      "ayrinti": "Başvuru Genel Sekreterliğe yapılır (m.9)."
+     },
+     {
+      "ad": "Gümrüğe sunma",
+      "sure": "30 gün",
+      "ayrinti": "Onaylı beyanname verilir (m.9)."
+     },
+     {
+      "ad": "Kesin satış",
+      "sure": "1 yıl",
+      "ayrinti": "Haklı nedenle iki yıl daha uzatılabilir (m.9)."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "120 gün",
+      "ayrinti": "Birliğe ve aracı bankaya yapılır (m.9)."
+     },
+     {
+      "ad": "Satılmazsa",
+      "sure": "Süre içinde",
+      "ayrinti": "Mal yurda geri getirilir (m.9)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 gün sun, 1 yıl sat, 120 gün bildir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Konsinye, emanet bırakılan maldır: satılırsa haber ver, satılmazsa geri al."
+    }
+   ],
+   "tuzak": [
+    "Kayda bağlı ihracat ile ön izne bağlı ihracat farklıdır.",
+    "Basitleştirilmiş beyannameyle konsinyede bir yıllık süre uzatılmaz.",
+    "Serbest bölgeye satış da ihracat mevzuatına tabidir."
+   ]
+  }
+ ]
+}

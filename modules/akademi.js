@@ -2,7 +2,7 @@
 // Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
 export const ANAHTAR = 'sawmua-akademi-v1';
 export const HARF = 'ABCDE';
-export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic', 'muafiyet', 'kolay', 'konteyner', 'ithalat']);
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar', '3065', '4760', 'gsm', 'tasfiye', 'sinirtic', 'muafiyet', 'kolay', 'konteyner', 'ithalat', 'khk640', '5326', 'disiplin', 'hastalik', 'ilan', 'sonkontrol', 'ihracatyon']);
 export const BELGELER = Object.freeze({
   '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
   '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },
@@ -48,6 +48,13 @@ export const BELGELER = Object.freeze({
   '20.5.200915481': { ad: '4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481)', kisa: 'Muafiyet Kararı', metin: 'mevzuat/metin/20.5.200915481.json', site: true },
   '7.5.19689': { ad: 'Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği', kisa: 'Kolaylaştırma Yönetmeliği', metin: 'mevzuat/metin/7.5.19689.json', site: true },
   '7.5.8058': { ad: 'Konteynerlerle İlgili Sözleşme Hükümlerinin Uygulanmasına Dair Yönetmelik', kisa: 'Konteyner Yönetmeliği', metin: 'mevzuat/metin/7.5.8058.json', site: true },
+  '4.5.640': { ad: '640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında KHK', kisa: '640 sayılı KHK', metin: 'mevzuat/metin/4.5.640.json', site: true },
+  '1.5.5326': { ad: '5326 sayılı Kabahatler Kanunu', kisa: '5326', metin: 'mevzuat/metin/1.5.5326.json', site: true },
+  '21.5.3935': { ad: 'Devlet Memurları Disiplin Yönetmeliği', kisa: 'Disiplin Yönetmeliği', metin: 'akademi/metin/21.5.3935.json' },
+  '3.5.20112226': { ad: 'Memurların Hastalık Raporları ile Hastalık ve Refakat İzni Yönetmeliği', kisa: 'Hastalık Raporu Yönetmeliği', metin: 'akademi/metin/3.5.20112226.json' },
+  '7.5.19075': { ad: 'Kaçakçılık Mahkûmiyeti Kesinleşenlerin Kamuoyuna İlanı Yönetmeliği', kisa: 'Mahkûmiyet İlan Yönetmeliği', metin: 'akademi/metin/7.5.19075.json' },
+  '7.5.12555': { ad: 'Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği', kisa: 'Sonradan Kontrol Yönetmeliği', metin: 'akademi/metin/7.5.12555.json' },
+  '7.5.10365': { ad: 'İhracat Yönetmeliği', kisa: 'İhracat Yönetmeliği', metin: 'akademi/metin/7.5.10365.json' },
   '20.5.3350': { ad: 'İthalat Rejimi Kararı (3350)', kisa: 'İthalat Rejimi Kararı', metin: 'mevzuat/metin/20.5.3350.json', site: true },
   '1.5.3577': { ad: '3577 sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun', kisa: '3577', metin: 'mevzuat/metin/1.5.3577.json', site: true },
 });

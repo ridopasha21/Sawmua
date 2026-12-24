@@ -86,6 +86,13 @@ DERS = [
     (r'(?:2021/4874 sayılı )?sınır ticaretinin düzenlenmesine ilişkin karar', 'sinirtic'),
     (r'4458 sayılı gümrük kanununun bazı maddelerinin uygulanması hakkında (?:karar|2009/15481)', 'muafiyet'),
     (r'gümrük işlemlerinin kolaylaştırılması yönetmeliği$', 'kolay'),
+    (r'640 sayılı gümrük personeli', 'khk640'),
+    (r'5326 sayılı kabahatler', '5326'),
+    (r'devlet memurları disiplin yönetmeliği', 'disiplin'),
+    (r'devlet memurlarına verilecek hastalık raporları', 'hastalik'),
+    (r'kaçakçılık türleri ile ilgili mahk', 'ilan'),
+    (r'sonradan kontrol ve riskli', 'sonkontrol'),
+    (r'ihracat yönetmeliği$', 'ihracatyon'),
     (r'1972 konteynerlerle ilgili gümrük sözleşmesi.*yönetmelik$', 'konteyner'),
     (r'ithalat mevzuatı|3577 sayılı ithalatta haksız rekabetin|ithalat rejimi? kararı 3350', 'ithalat'),
 ]
