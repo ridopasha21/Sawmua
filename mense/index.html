@@ -1,0 +1,115 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menşe · sawmua</title>
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="../tasit/style.css?v=tasit-madde"><link rel="stylesheet" href="./style.css"><script type="module" src="../panel.js"></script><script type="module" src="./app.js"></script></head><body class="tasit-page mense-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
+<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../mevzuat/"><span class="nav-code">01</span> Mevzuat</a><a class="nav-link" href="../akademi/"><span class="nav-code">02</span> Akademi</a><a class="nav-link" href="../oyunlar/"><span class="nav-code">03</span> Oyunlar</a><a class="nav-link" href="../hesap/"><span class="nav-code">04</span> Vergi Masası</a><a class="nav-link" href="../kart/"><span class="nav-code">05</span> Araştırma</a><details class="nav-grup" open><summary class="nav-link"><span class="nav-code"></span> Muayene</summary><a class="nav-link" href="../kemt/"><span class="nav-code">06</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">07</span> Tarife Karşılaştırma</a><a class="nav-link" href="../sorf/"><span class="nav-code">08</span> GTİP sörfü</a><a class="nav-link" href="../yolcu/"><span class="nav-code">09</span> Yolcu muayenesi</a><a class="nav-link" href="../tasit/"><span class="nav-code">10</span> Yabancı plakalı taşıt</a><a class="nav-link" href="../kargo/"><span class="nav-code">11</span> Hızlı kargo</a><a class="nav-link" href="../mense/" aria-current="page"><span class="nav-code">12</span> Menşe</a><a class="nav-link" href="../kiymet/"><span class="nav-code">13</span> Gümrük kıymeti</a></details></nav>
+<p class="sidebar-note">Hesap bu cihazda yapılır; girilen bilgiler kaydedilmez ve gönderilmez.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a class="ust-ev" href="../" title="Ana sayfa"><span class="mark" aria-hidden="true">SM</span><span class="ust-marka">sawmua</span></a><span class="ust-sayfa">Menşe</span></p>
+<button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
+<header class="hero no-print"><h1>Menşe Rehberi</h1>
+<p class="muted">Eşya hangi ülkenin sayılır, hangi belge gerekir, belge geçerli mi, çapraz kümülasyon kurulur mu? İthalat ve ihracat için menşe belgeleri, serbest ticaret anlaşmaları ve örnek olaylar.</p>
+<p class="tasit-kontrol" id="kontrol"></p></header>
+
+<div class="tasit-sekmeler no-print" role="tablist" aria-label="Bölümler">
+  <button role="tab" id="t-belge" aria-controls="belge" aria-selected="true">Hangi Belge Lazım?</button>
+  <button role="tab" id="t-temel" aria-controls="temel" aria-selected="false">Menşe Nedir?</button>
+  <button role="tab" id="t-belgeler" aria-controls="belgeler" aria-selected="false">Menşe Belgeleri</button>
+  <button role="tab" id="t-kumulasyon" aria-controls="kumulasyon" aria-selected="false">Kümülasyon</button>
+  <button role="tab" id="t-hesap" aria-controls="hesap" aria-selected="false">Menşe Hesabı</button>
+  <button role="tab" id="t-anlasmalar" aria-controls="anlasmalar" aria-selected="false">Anlaşmalar</button>
+  <button role="tab" id="t-ithalat" aria-controls="ithalat" aria-selected="false">İthalatta Kontrol</button>
+  <button role="tab" id="t-ihracat" aria-controls="ihracat" aria-selected="false">İhracat</button>
+  <button role="tab" id="t-sss" aria-controls="sss" aria-selected="false">Bilgi Bankası</button>
+  <button role="tab" id="t-olaylar" aria-controls="olaylar" aria-selected="false">Örnek Olaylar</button>
+  <button role="tab" id="t-mevzuat" aria-controls="mevzuat" aria-selected="false">Mevzuat</button>
+</div>
+
+<section id="belge" role="tabpanel" aria-labelledby="t-belge" class="tasit-bolum">
+  <form id="belge-form" class="panel tasit-form" autocomplete="off">
+    <h2>Eşya ve ülke</h2>
+    <p class="muted">Bildiğin kadarını seç. İhracatta ülke, eşyanın gideceği ülkedir.</p>
+    <div class="tasit-alanlar" id="belge-alanlar"></div>
+    <div class="tasit-dugmeler"><button type="submit" class="primary">Belgeyi göster</button><button type="reset">Temizle</button></div>
+  </form>
+  <section id="belge-sonuc" aria-live="polite"></section>
+  <form id="sure-form" class="panel tasit-form" autocomplete="off">
+    <h2>Belgenin süresi doldu mu?</h2>
+    <p class="muted">Belgeyi seç; vize tarihini ya da beyanın yazıldığı tarihi gir.</p>
+    <div class="tasit-alanlar">
+      <label>Anlaşma ve belge<select id="sure-anlasma"></select></label>
+      <label>Belgenin tarihi<input type="date" id="sure-tarih"></label>
+      <label>Gümrüğe ibraz günü<input type="date" id="sure-ibraz"></label>
+    </div>
+    <div class="tasit-dugmeler"><button type="submit" class="primary">Süreyi hesapla</button></div>
+    <div id="sure-sonuc" aria-live="polite"></div>
+  </form>
+</section>
+<section id="temel" role="tabpanel" aria-labelledby="t-temel" class="tasit-bolum" hidden></section>
+<section id="belgeler" role="tabpanel" aria-labelledby="t-belgeler" class="tasit-bolum" hidden></section>
+<section id="kumulasyon" role="tabpanel" aria-labelledby="t-kumulasyon" class="tasit-bolum" hidden>
+  <div id="kumul-anlatim"></div>
+  <form id="capraz-form" class="panel tasit-form" autocomplete="off">
+    <h2>Çapraz kümülasyon kurulur mu?</h2>
+    <p class="muted">Girdinin menşe ülkesini, üretimin yapıldığı ülkeyi ve ürünün gideceği ülkeyi seç.</p>
+    <div class="tasit-alanlar">
+      <label>1. girdinin menşei<select id="c-g1"></select></label><label>2. girdinin menşei (varsa)<select id="c-g2"></select></label>
+      <label>Üretim ülkesi<select id="c-u"></select></label><label>Varış ülkesi<select id="c-v"></select></label>
+      <label>Girdinin faslı (isteğe bağlı)<input id="c-f" inputmode="numeric" maxlength="2" placeholder="Örn. 72"></label>
+    </div>
+    <div class="tasit-dugmeler"><button type="submit" class="primary">Kontrol et</button></div>
+    <div id="capraz-sonuc" aria-live="polite"></div>
+  </form>
+  <div class="panel" id="matris-kutu"></div>
+</section>
+<section id="hesap" role="tabpanel" aria-labelledby="t-hesap" class="tasit-bolum" hidden>
+  <form id="hesap-form" class="panel tasit-form" autocomplete="off">
+    <h2>Yabancı girdi oranı ve tolerans</h2>
+    <p class="muted">Bütün tutarları aynı para biriminde yaz. Ürünün kendi liste koşulu anlaşmanın ekindedir; bu hesap o koşulun yerine geçmez, onu uygular.</p>
+    <div class="tasit-alanlar">
+      <label>Anlaşma<select id="h-anlasma"></select></label>
+      <label>Ürünün faslı<input id="h-fasil" inputmode="numeric" maxlength="2" placeholder="Örn. 84"></label>
+      <label>Fabrika çıkış fiyatı<input id="h-fabrika" inputmode="decimal" placeholder="Örn. 1.000"></label>
+      <label>Menşeli olmayan girdilerin toplamı<input id="h-yabanci" inputmode="decimal" placeholder="Yoksa 0"></label>
+      <label data-liste>Listedeki azami yabancı girdi (%)<input id="h-liste" inputmode="decimal" placeholder="Koşul oran değilse boş"></label>
+      <label data-liste>Bunlardan liste koşulunu sağlamayan<input id="h-disi" inputmode="decimal" placeholder="Hepsi sağlıyorsa 0"></label>
+      <label data-ozbek hidden>Ürün 8413.70, 8502.13 veya 9406.90 mı?<select id="h-ozel"><option value="0">Hayır</option><option value="1">Evet</option></select></label>
+      <label>Yapılan iş yalnız paketleme, etiketleme, basit montaj gibi mi?<select id="h-basit"><option value="">Bilinmiyor</option><option value="0">Hayır, gerçek üretim var</option><option value="1">Evet</option></select></label>
+    </div>
+    <div class="tasit-dugmeler"><button type="submit" class="primary">Hesapla</button></div>
+    <div id="hesap-sonuc" aria-live="polite"></div>
+  </form>
+  <form id="katma-form" class="panel tasit-form" autocomplete="off">
+    <h2>Basit işlem görmüş ürün hangi ülkenin?</h2>
+    <p class="muted">PEM’de ortak ülke girdileri yalnız basit bir işlem gördüyse menşe katma değere göre belirlenir. Örnek: iki ülkenin eşyasından set yapıp paketlemek.</p>
+    <div class="tasit-alanlar">
+      <label>İşlemin yapıldığı ülke<select id="k-u"></select></label><label>Fabrika çıkış fiyatı<input id="k-f" inputmode="decimal"></label>
+      <label>1. girdinin menşei<select id="k-g1"></select></label><label>1. girdinin kıymeti<input id="k-k1" inputmode="decimal"></label>
+      <label>2. girdinin menşei<select id="k-g2"></select></label><label>2. girdinin kıymeti<input id="k-k2" inputmode="decimal"></label>
+    </div>
+    <div class="tasit-dugmeler"><button type="submit" class="primary">Hesapla</button></div>
+    <div id="katma-sonuc" aria-live="polite"></div>
+  </form>
+  <div id="hesap-anlatim"></div>
+</section>
+<section id="anlasmalar" role="tabpanel" aria-labelledby="t-anlasmalar" class="tasit-bolum" hidden>
+  <div class="sss-ust"><label class="sss-ara">Ülke veya belge ara<input type="search" id="anl-q" placeholder="Örn. Katar, menşe beyanı, TR-AZ"></label></div>
+  <p class="muted" id="anl-sayi" aria-live="polite"></p><div id="anl-liste" class="anl-izgara"></div>
+</section>
+<section id="ithalat" role="tabpanel" aria-labelledby="t-ithalat" class="tasit-bolum" hidden></section>
+<section id="ihracat" role="tabpanel" aria-labelledby="t-ihracat" class="tasit-bolum" hidden></section>
+<section id="sss" role="tabpanel" aria-labelledby="t-sss" class="tasit-bolum" hidden>
+  <div class="sss-ust"><label class="sss-ara">Sorularda ara<input type="search" id="sss-q" placeholder="Örn. A.TR, süre, şahadetname, tolerans"></label><div class="sss-kat" id="sss-kat" role="group" aria-label="Kategori"></div></div>
+  <p class="muted" id="sss-sayi"></p><div id="sss-liste"></div>
+</section>
+<section id="olaylar" role="tabpanel" aria-labelledby="t-olaylar" class="tasit-bolum" hidden>
+  <p class="muted">Önce kendi kararını seç, sonra değerlendirmeyi aç. Olaylar kurgusaldır.</p>
+  <div id="olay-liste"></div><h2>Kısa bilgi testi</h2><div id="test-liste"></div>
+</section>
+<section id="mevzuat" role="tabpanel" aria-labelledby="t-mevzuat" class="tasit-bolum" hidden>
+  <form id="ara-form" class="tasit-ara" role="search"><label>Menşe mevzuatında ara<input type="search" id="ara-q" placeholder="Örn. teknik ret, şahadetname, sonradan kontrol"></label><button class="primary">Ara</button></form>
+  <div id="ara-sonuc" aria-live="polite"></div>
+  <div class="piramit-izgara"><div><div class="piramit" id="piramit-katmanlar"></div><p class="muted piramit-not">Katmana dokun: düzenlemeler ve maddeler açılır.</p></div>
+    <div id="katman-ayrinti" class="panel katman-ayrinti" aria-live="polite"></div></div>
+</section>
+
+<footer class="footer">Bağımsız test uygulaması. Mevzuat özetleri bilgilendirme amaçlıdır; hükmün kendisi için resmî metin esastır.</footer>
+</main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../hesap/">Hesap</a><a href="../kart/">Araştırma</a><a href="../kemt/">KEMT</a><a href="../avci/">Tarife</a><a href="../tasit/">Taşıt</a><a href="../yolcu/">Yolcu</a><a href="../kargo/">Kargo</a><a href="../mense/" aria-current="page">Menşe</a><a href="../kiymet/">Kıymet</a><a href="../sorf/">Sörf</a><a href="../oyunlar/">Oyunlar</a><a href="../mevzuat/">Mevzuat</a><a href="../akademi/">Akademi</a></nav></body></html>

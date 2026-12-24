@@ -271,4 +271,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Oyunun amacı, muafiyet kapsamında olmayan eşyayı bulmak olarak kalsın; bavulda yalnız muafiyet dışı eşya değil, ikisi karışık bulunsun. Yeni oyun biçimi beğenildi. (yapıldı)
 - **Hızlı kargo (24.12.2026):** Muayene başlığında, Taşıt ve Yolcu gibi, hızlı kargoyu hem ithalat hem ihracat yönüyle baştan sona öğreten bir bölüm olsun. (yapıldı: `kargo/`)
 - **Hata bildirme (24.12.2026):** Bütün sayfaların altında, hata görenlerin r.kardas@ticaret.gov.tr adresine yazabileceği güzel bir dille anlatılsın. (yapıldı)
-- **Gümrük kıymeti (24.12.2026):** Taşıt ve Yolcu gibi, menşe ve kıymet konularını da baştan sona öğreten bölümler olsun. (kıymet yapıldı: `kiymet/`)
+- **Menşe (24.12.2026):** Taşıt ve Yolcu gibi öğretici bir bölüm olsun; menşe belgeleri, çapraz kümülasyon ve serbest ticaret anlaşmaları ithalat ve ihracat için anlatılsın. (yapıldı: `mense/`)
+- **Gümrük kıymeti (24.12.2026):** Taşıt ve Yolcu gibi, kıymeti de baştan sona öğreten bir bölüm olsun. (yapıldı: `kiymet/`)

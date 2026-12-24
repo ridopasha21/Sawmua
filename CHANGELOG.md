@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Menşe bölümü
+
+- Muayene başlığına Menşe eklendi (`mense/`): hangi belge lazım, belge süresi, menşe belgeleri, kümülasyon, menşe hesabı, anlaşmalar, ithalatta kontrol, ihracat, bilgi bankası, örnek olaylar ve mevzuat.
+- Çapraz kümülasyon denetimi, girdi, üretim ve varış ülkelerini Bakanlığın 20.5.2026 tarihli Türkiye PEM Matrisi’ne göre karşılaştırır ve zincirin nerede koptuğunu gösterir.
+- 33 anlaşma kaydında belge, geçerlilik, beyan sınırı, tolerans ve kümülasyon yan yana durur. Dayanağa dokununca maddenin metni sitenin Mevzuat kitaplığından yerinde açılır.
+
 ## 24.12.2026: Akademi’ye afet, gizlilik ve stratejik plan dersleri
 
 - Sekiz yeni ders: Kooperatif Denetimi, Kooperatif Proje Desteği, Sığınak Yönetmeliği, Afet Yönetim Merkezleri, KBRN Görev Yönetmeliği, 2941 Seferberlik, Stratejik Plan ve Raporlar, Gizlilik Dereceli Belgeler.
@@ -18,6 +24,11 @@
 - Faturadan gümrük kıymetine hesap: teslim şekline göre eklenecek giderleri sorar, eksik gideri sıfır saymaz, sonucu Vergi Masası’na aktarır.
 - Yöntem seçimi, kıymet şüphesinde izlenecek adımlar, navlun bölme, amortisman, indirgeme, ceza, tamamlayıcı beyan günü ve ihracat aralığı hesapları var.
 - Madde numarasına dokununca resmî metin açılır. Gümrük Kanunu, Gümrük Yönetmeliği ve Gümrük Genel Tebliği (Gümrük Kıymeti) (Seri No: 2) maddeleri `data/mevzuat-metin.js` dosyasına eklendi; Kanun’un 180. maddesinin sonuna karışan bölüm başlığı çıkarıldı.
+
+## 24.12.2026: Mevzuat günlük güncellemesi
+
+- Eklenen: 12139 sayılı Karar (24.12.2026 tarihli ve 33470 sayılı Resmî Gazete). Kuzey Makedonya Serbest Ticaret Anlaşması’nın menşe kurallarını düzenleyen Protokol 2’sini değiştiren 1/2025 sayılı Ortak Komite Kararı’nı onaylar.
+- Kaldırılan ya da metni değişen belge yok.
 
 ## 24.12.2026: Akademi’ye esnaf ve kooperatif dersleri
 
