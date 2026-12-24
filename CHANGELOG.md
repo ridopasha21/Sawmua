@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye yedi göreve özel ders daha
+
+- 640 sayılı KHK (yürürlükte kalan maddeler), 5326 sayılı Kabahatler Kanunu’nun genel hükümleri, Devlet Memurları Disiplin Yönetmeliği, Hastalık Raporları ile Hastalık ve Refakat İzni Yönetmeliği, Kaçakçılık Mahkûmiyeti Kesinleşenlerin İlanı Yönetmeliği, Sonradan Kontrol Yönetmeliği ve İhracat Yönetmeliği. 9 konu, 53 soru, 56 hafıza kartı. Toplam 51 ders, 792 soru.
+- Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği resmî mevzuat sitesinde bulunamadığı için ilan listesinde “hazırlanmadı” görünür.
+
 ## 24.12.2026: Akademi’ye Muafiyet Kararı, Kolaylaştırma, Konteyner ve İthalat Mevzuatı
 
 - Dört göreve özel ders: 2009/15481 sayılı Karar (muafiyetler, geçici ithalat, yolcu eşyası), Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği (yetkilendirilmiş yükümlü), Konteyner Yönetmeliği ve İthalat Mevzuatı (3350 sayılı İthalat Rejimi Kararı ile 3577 sayılı Kanun birlikte). 12 konu, 72 soru, 79 hafıza kartı. Toplam 44 ders, 739 soru.

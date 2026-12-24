@@ -1,0 +1,432 @@
+{
+ "id": "disiplin",
+ "ad": "Devlet Memurları Disiplin Yönetmeliği",
+ "kisa": "Disiplin Yön.",
+ "belge": "21.5.3935",
+ "aciklama": "Disiplin amirleri, kurullar, soruşturma, savunma, süreler ve itiraz.",
+ "konular": [
+  {
+   "id": "kurul",
+   "ad": "Disiplin amirleri ve kurulları",
+   "dk": 30,
+   "maddeler": [
+    "5",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "14",
+    "15",
+    "16",
+    "18",
+    "19",
+    "22",
+    "26"
+   ],
+   "amac": "Hangi cezayı kimin verdiğini, kurulların yapısını ve oylama kurallarını bilmek.",
+   "temel": [
+    "Hafif cezaları disiplin amiri verir. Ağır cezalarda kurul devreye girer.",
+    "İki tür kurul vardır: disiplin kurulu ve yüksek disiplin kurulu.",
+    "Kurullar kendileri yeni bir ceza seçemez; önlerine gelen cezayı kabul veya reddeder."
+   ],
+   "sinav": [
+    "Amir uyarma, kınama ve aylıktan kesme cezası verir (m.7). Bu yetki devredilemez (m.7).",
+    "Disiplin kurulu, kademe ilerlemesinin durdurulması teklifini değerlendirir (m.14).",
+    "Memurluktan çıkarma cezasını yüksek disiplin kurulu verir (m.18).",
+    "Kurullar bir başkan ve dört üyeden, varsa sendika temsilcisinden oluşur (m.9, 16). Görev süresi üç yıldır (m.19).",
+    "Oylama açık yapılır, çekimser kalınamaz, başkan son oy verir. Eşitlikte başkanın tarafı üstündür (m.22)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Bölge müdürünün disiplin amiri, bölge merkezinin bulunduğu ilin valisidir."
+    },
+    {
+     "m": "19",
+     "p": "Aylıktan kesme cezası alan beş yıl, kademe ilerlemesi durdurulan on yıl kurulda görev alamaz."
+    },
+    {
+     "m": "22",
+     "p": "Üye; kendisinin, eşinin, üçüncü dereceye kadar hısımlarının ve ceza teklif ettiği memurun işinde toplantıya katılamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Ceza ve yetki",
+     "basliklar": [
+      "Ceza",
+      "Veren veya karar veren",
+      "İtiraz yeri"
+     ],
+     "satirlar": [
+      [
+       "Uyarma, kınama, aylıktan kesme",
+       "Disiplin amiri",
+       "Disiplin kurulu"
+      ],
+      [
+       "Kademe ilerlemesinin durdurulması",
+       "Kurulun kabulünden sonra yetkili amir",
+       "Yüksek disiplin kurulu"
+      ],
+      [
+       "Memurluktan çıkarma",
+       "Yüksek disiplin kurulu",
+       "İdari yargı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "uyarma, kınama ve aylıktan kesme cezalarını vermeye yetkilidir",
+     "anlam": "Amirin sınırı."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "Disiplin amirliği yetkisi devredilemez",
+     "anlam": "Devir yasağı."
+    },
+    {
+     "m": "14",
+     "f": "2",
+     "alinti": "ayrı bir ceza tayinine yetkisi yoktur, cezayı kabul veya reddeder",
+     "anlam": "Kurulun sınırı."
+    },
+    {
+     "m": "22",
+     "f": "6",
+     "alinti": "Oylamada çekimser kalınamaz. Başkan oyunu en son kullanır",
+     "anlam": "Oylama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "disiplin-kurul-k1",
+     "deste": "makam",
+     "on": "Memurluktan çıkarma cezasını kim verir?",
+     "arka": "Yüksek disiplin kurulu",
+     "m": "18"
+    },
+    {
+     "id": "disiplin-kurul-k2",
+     "deste": "sure",
+     "on": "Kurul üyelerinin görev süresi?",
+     "arka": "3 yıl",
+     "m": "19"
+    },
+    {
+     "id": "disiplin-kurul-k3",
+     "deste": "sayi",
+     "on": "Kurul kaç kişiden oluşur?",
+     "arka": "Başkan ve 4 üye, varsa sendika temsilcisi",
+     "m": "9"
+    },
+    {
+     "id": "disiplin-kurul-k4",
+     "deste": "makam",
+     "on": "Bölge müdürünün disiplin amiri?",
+     "arka": "İlin valisi",
+     "m": "5"
+    },
+    {
+     "id": "disiplin-kurul-k5",
+     "deste": "sure",
+     "on": "Aylıktan kesme alan ne kadar kurulda görev alamaz?",
+     "arka": "5 yıl",
+     "m": "19"
+    },
+    {
+     "id": "disiplin-kurul-k6",
+     "deste": "kavram",
+     "on": "Oylar eşitse ne olur?",
+     "arka": "Başkanın tarafı üstün sayılır",
+     "m": "22"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Ceza ağırlaştıkça karar yukarı çıkar",
+    "katlar": [
+     {
+      "ad": "Memurluktan çıkarma",
+      "alt": "Yüksek disiplin kurulu",
+      "ayrinti": [
+       "Amirin isteği üzerine karar verir (m.18)."
+      ]
+     },
+     {
+      "ad": "Kademe durdurma",
+      "alt": "Kurul ve yetkili amir",
+      "ayrinti": [
+       "Disiplin kurulu teklifi değerlendirir (m.14).",
+       "Kabul edilirse yetkili amir verir (m.27)."
+      ]
+     },
+     {
+      "ad": "Uyarma, kınama, aylıktan kesme",
+      "alt": "Disiplin amiri",
+      "ayrinti": [
+       "Amir doğrudan verir (m.7)."
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 başkan, 4 üye, 3 yıl."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kurul terazi gibidir: evet ya da hayır der, yeni ceza yazmaz."
+    }
+   ],
+   "tuzak": [
+    "Kurul çıkarma yerine kademe durdurma veremez; reddeder.",
+    "Vekâleten görev yapan da o sürede disiplin amiridir.",
+    "Sendika temsilcisi gelmezse toplantı yeter sayısında hesaba katılmaz."
+   ]
+  },
+  {
+   "id": "usul",
+   "ad": "Soruşturma, savunma, süreler ve itiraz",
+   "dk": 35,
+   "maddeler": [
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "40"
+   ],
+   "amac": "Disiplin sürecinin adımlarını ve sürelerini sırasıyla bilmek.",
+   "temel": [
+    "Soruşturma yapılmadan ve savunma alınmadan disiplin cezası verilemez.",
+    "Her adımın bir süresi vardır. Süre geçerse ceza verilemez hâle gelir.",
+    "Memur cezaya yedi gün içinde itiraz edebilir, ayrıca mahkemeye gidebilir."
+   ],
+   "sinav": [
+    "Savunma için en az yedi gün verilir (m.30).",
+    "Karar süresi: amir on beş gün, disiplin kurulu otuz gün, yüksek disiplin kurulu en çok altı ay (m.31).",
+    "Zamanaşımı: soruşturmaya bir ayda, çıkarma cezasında kovuşturmaya altı ayda başlanır; ceza en geç iki yılda verilir (m.32).",
+    "İtiraz süresi tebliğden itibaren yedi gündür (m.35).",
+    "Silinme: uyarma ve kınamada beş yıl, aylıktan kesme ve kademe durdurmada on yıl sonra istenir (m.40)."
+   ],
+   "analiz": [
+    {
+     "m": "29",
+     "p": "Muhakkik savunma isteyemez ve ceza veremez. Yeni bir fiil öğrenirse amire yazılı bildirir."
+    },
+    {
+     "m": "37",
+     "p": "Ceza verildiği tarihten itibaren hüküm ifade eder. Aylıktan kesme, izleyen ay başında uygulanır."
+    },
+    {
+     "m": "38",
+     "p": "Adsız ihbar işleme konulmaz; ama somut delile dayanıyorsa soruşturma başlatılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Savunma",
+       "En az 7 gün",
+       "30"
+      ],
+      [
+       "Amirin kararı",
+       "15 gün",
+       "31"
+      ],
+      [
+       "Disiplin kurulunun kararı",
+       "30 gün",
+       "31"
+      ],
+      [
+       "Yüksek kurulun kararı",
+       "En çok 6 ay",
+       "31"
+      ],
+      [
+       "İtiraz",
+       "7 gün",
+       "35"
+      ],
+      [
+       "İtirazın karara bağlanması",
+       "30 gün",
+       "31"
+      ]
+     ]
+    },
+    {
+     "ad": "Zamanaşımı",
+     "basliklar": [
+      "Ceza",
+      "Başlama süresi",
+      "Üst sınır"
+     ],
+     "satirlar": [
+      [
+       "Uyarma, kınama, aylıktan kesme, kademe durdurma",
+       "Öğrenmeden itibaren 1 ay",
+       "Fiilden itibaren 2 yıl"
+      ],
+      [
+       "Memurluktan çıkarma",
+       "Öğrenmeden itibaren 6 ay",
+       "Fiilden itibaren 2 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "28",
+     "f": "1",
+     "alinti": "Soruşturma yapılmadan disiplin cezası verilemez",
+     "anlam": "İlk koşul."
+    },
+    {
+     "m": "30",
+     "f": "1",
+     "alinti": "Memura savunma hakkı tanınmadan disiplin cezası verilemez",
+     "anlam": "İkinci koşul."
+    },
+    {
+     "m": "32",
+     "f": "2",
+     "alinti": "işlendiği tarihten itibaren nihayet iki yıl içinde disiplin cezası verilmediği takdirde",
+     "anlam": "Üst sınır."
+    },
+    {
+     "m": "35",
+     "f": "2",
+     "alinti": "kararın ilgiliye tebliği tarihinden itibaren yedi gündür",
+     "anlam": "İtiraz süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "disiplin-usul-k1",
+     "deste": "sure",
+     "on": "Savunma için en az süre?",
+     "arka": "7 gün",
+     "m": "30"
+    },
+    {
+     "id": "disiplin-usul-k2",
+     "deste": "sure",
+     "on": "Amir cezayı kaç günde verir?",
+     "arka": "15 gün",
+     "m": "31"
+    },
+    {
+     "id": "disiplin-usul-k3",
+     "deste": "sure",
+     "on": "Disiplin kurulu kaç günde karar verir?",
+     "arka": "30 gün",
+     "m": "31"
+    },
+    {
+     "id": "disiplin-usul-k4",
+     "deste": "sure",
+     "on": "İtiraz süresi?",
+     "arka": "7 gün",
+     "m": "35"
+    },
+    {
+     "id": "disiplin-usul-k5",
+     "deste": "sure",
+     "on": "Kınama kaç yıl sonra silinebilir?",
+     "arka": "5 yıl",
+     "m": "40"
+    },
+    {
+     "id": "disiplin-usul-k6",
+     "deste": "sure",
+     "on": "Aylıktan kesme kaç yıl sonra silinebilir?",
+     "arka": "10 yıl",
+     "m": "40"
+    },
+    {
+     "id": "disiplin-usul-k7",
+     "deste": "sure",
+     "on": "Ceza verme yetkisinin üst sınırı?",
+     "arka": "Fiilden itibaren 2 yıl",
+     "m": "32"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir disiplin işinin yolu",
+    "adimlar": [
+     {
+      "ad": "Öğrenme",
+      "sure": "0",
+      "ayrinti": "Zamanaşımı işlemeye başlar (m.32)."
+     },
+     {
+      "ad": "Soruşturma",
+      "sure": "1 ay içinde",
+      "ayrinti": "Çıkarma cezasında bu süre altı aydır (m.32)."
+     },
+     {
+      "ad": "Savunma",
+      "sure": "En az 7 gün",
+      "ayrinti": "Son aşamada amir ister (m.30)."
+     },
+     {
+      "ad": "Karar",
+      "sure": "15 gün",
+      "ayrinti": "Amirin vereceği cezalarda (m.31)."
+     },
+     {
+      "ad": "Tebliğ",
+      "sure": "15 gün",
+      "ayrinti": "Çıkarma cezasında yedi gün (m.33)."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "7 gün",
+      "ayrinti": "Kurula yapılır (m.35)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "7 savun, 15 karar ver, 7 itiraz et."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Silinme: hafif 5, ağır 10."
+    }
+   ],
+   "tuzak": [
+    "Savunmayı muhakkik değil disiplin amiri ister.",
+    "İtiraz edilmeyen ceza kesinleşir, ama yargı yolu bütün cezalara açıktır.",
+    "Memuriyet biterse soruşturma yine tamamlanır; ölüm hâli dışındadır."
+   ]
+  }
+ ]
+}

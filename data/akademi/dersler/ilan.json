@@ -1,0 +1,265 @@
+{
+ "id": "ilan",
+ "ad": "Kaçakçılık Mahkûmiyeti Kesinleşenlerin İlanı Yönetmeliği",
+ "kisa": "Mahkûmiyet İlan Yön.",
+ "belge": "7.5.19075",
+ "aciklama": "Kesinleşmiş kaçakçılık hükümlerinin kamuoyuna ilan koşulları, eşikler ve süre.",
+ "konular": [
+  {
+   "id": "ilan",
+   "ad": "Kaçakçılık hükümlülerinin ilanı",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "6",
+    "7"
+   ],
+   "amac": "Kesinleşmiş kaçakçılık mahkûmiyetlerinin hangi koşulla ve nasıl ilan edildiğini bilmek.",
+   "temel": [
+    "Kaçakçılıktan kesin olarak mahkûm olan kişiler kamuoyuna duyurulabilir.",
+    "Bunun için kaçak eşyanın belli bir miktarı bulması gerekir. Uyuşturucu, silah gibi eşyada miktara bakılmaz.",
+    "İlan Bakanlığın internet sitesinde yapılır."
+   ],
+   "sinav": [
+    "Suç tarihinde on sekiz yaşını doldurmamış olanlar ilan edilmez (m.1).",
+    "Karar Genel Müdürlükçe verilir, Bakan onayıyla uygulanır (m.4).",
+    "Eşikler: akaryakıt 5.000 litre, sigara 5.000 paket, tütün 500 kg, alkollü içki 150 litre, canlı hayvan 50 baş (m.6).",
+    "İlan süresi üç aydır; suçun niteliğine göre bir katına kadar artırılabilir (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "İlan zorunlu değildir; Yönetmelik “ilan edilebilir” der."
+    },
+    {
+     "m": "6",
+     "p": "“Diğer eşya” için gümrüklenmiş değere bakılır; bu tutar her yıl yeniden değerleme oranında artar."
+    },
+    {
+     "m": "7",
+     "p": "İlanda hükümlünün adı, baba adı, doğum tarihi, doğum yeri ve mesleği ile eşyanın cinsi ve miktarı bulunur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Eşikler",
+     "basliklar": [
+      "Eşya",
+      "En az"
+     ],
+     "satirlar": [
+      [
+       "Akaryakıt",
+       "5.000 litre"
+      ],
+      [
+       "Sigara",
+       "5.000 paket"
+      ],
+      [
+       "Tütün, et, şeker",
+       "500 kg"
+      ],
+      [
+       "Zeytin",
+       "250 kg"
+      ],
+      [
+       "Zeytinyağı",
+       "250 litre"
+      ],
+      [
+       "Çay",
+       "150 kg"
+      ],
+      [
+       "Alkollü içki",
+       "150 litre"
+      ],
+      [
+       "Canlı hayvan",
+       "50 baş"
+      ]
+     ]
+    },
+    {
+     "ad": "Miktara bakılır mı?",
+     "basliklar": [
+      "Bakılır",
+      "Bakılmaz"
+     ],
+     "satirlar": [
+      [
+       "Akaryakıt, sigara, tütün",
+       "Uyuşturucu, silah ve mühimmat"
+      ],
+      [
+       "Et, çay, şeker, zeytin",
+       "Tarihi eser, sahte para, altın"
+      ],
+      [
+       "Canlı hayvan, alkollü içki",
+       "Göçmen kaçakçılığı, GDO’lu ürün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "2",
+     "alinti": "suçun işlendiği tarihte 18 yaşını doldurmamış olanlar için uygulanmaz",
+     "anlam": "Yaş sınırı."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "üç ay süre ile Bakanlık resmî internet sitesinde yayımlanır",
+     "anlam": "Süre ve yer."
+    },
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "karar Genel Müdürlükçe verilir ve Bakan Onayı ile icra edilir",
+     "anlam": "Karar ve onay."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ilan-ilan-k1",
+     "deste": "sayi",
+     "on": "Akaryakıtta ilan eşiği?",
+     "arka": "5.000 litre",
+     "m": "6"
+    },
+    {
+     "id": "ilan-ilan-k2",
+     "deste": "sayi",
+     "on": "Sigarada ilan eşiği?",
+     "arka": "5.000 paket",
+     "m": "6"
+    },
+    {
+     "id": "ilan-ilan-k3",
+     "deste": "sayi",
+     "on": "Alkollü içkide ilan eşiği?",
+     "arka": "150 litre",
+     "m": "6"
+    },
+    {
+     "id": "ilan-ilan-k4",
+     "deste": "sayi",
+     "on": "Canlı hayvanda ilan eşiği?",
+     "arka": "50 baş",
+     "m": "6"
+    },
+    {
+     "id": "ilan-ilan-k5",
+     "deste": "sure",
+     "on": "İlan ne kadar yayımlanır?",
+     "arka": "3 ay, bir katına kadar artırılabilir",
+     "m": "7"
+    },
+    {
+     "id": "ilan-ilan-k6",
+     "deste": "makam",
+     "on": "İlan kararını kim verir?",
+     "arka": "Gümrükler Muhafaza Genel Müdürlüğü, Bakan onayıyla",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu hüküm ilan edilebilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Mahkûmiyet kesinleşti mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "h"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Suç tarihinde 18 yaşını doldurmuş muydu?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Eşya uyuşturucu, silah, tarihi eser gibi miktara bakılmayanlardan mı?",
+      "secenek": [
+       [
+        "Evet",
+        "e"
+       ],
+       [
+        "Hayır",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "Miktar eşiği karşılıyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "e"
+       ],
+       [
+        "Hayır",
+        "m"
+       ]
+      ]
+     },
+     "e": {
+      "sonuc": "İlan edilebilir: Bakan onayı, 3 ay yayım.",
+      "m": "7"
+     },
+     "h": {
+      "sonuc": "İlan edilemez; hüküm kesinleşmeli.",
+      "m": "4"
+     },
+     "y": {
+      "sonuc": "Yönetmelik uygulanmaz.",
+      "m": "1"
+     },
+     "m": {
+      "sonuc": "Eşik altında kaldığı için ilan edilmez.",
+      "m": "6"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Sigara ve akaryakıt 5.000; tütün, et, şeker 500."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Çay ve içki 150; zeytin ve yağı 250."
+    }
+   ],
+   "tuzak": [
+    "Yaşta suç tarihine bakılır, hüküm tarihine değil.",
+    "Kesinleşmemiş hüküm ilan edilemez.",
+    "Uyuşturucuda miktar aranmaz."
+   ]
+  }
+ ]
+}

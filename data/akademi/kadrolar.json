@@ -146,7 +146,8 @@
        "ders": "5607"
       },
       {
-       "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)"
+       "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)",
+       "ders": "5326"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
@@ -205,7 +206,8 @@
        "ders": "gsm"
       },
       {
-       "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği"
+       "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği",
+       "ders": "sonkontrol"
       },
       {
        "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Akaryakıtın Teslimi, Muhafazası, Tasiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği"
@@ -310,7 +312,8 @@
        "ders": "5607"
       },
       {
-       "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)"
+       "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)",
+       "ders": "5326"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
@@ -363,7 +366,8 @@
        "ders": "gsm"
       },
       {
-       "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği"
+       "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği",
+       "ders": "sonkontrol"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
@@ -462,10 +466,12 @@
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Akaryakıtın Teslimi, Muhafazası, Tasfiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği"
       },
       {
-       "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik"
+       "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik",
+       "ders": "ilan"
       },
       {
-       "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname"
+       "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname",
+       "ders": "khk640"
       },
       {
        "ad": "Gümrük Muhafaza Hizmetleri Yönergesi"
@@ -556,7 +562,8 @@
        "ders": "ikramiye"
       },
       {
-       "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik"
+       "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik",
+       "ders": "ilan"
       },
       {
        "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında 2009/15481 sayılı Bakanlar Kurulu Kararı",
@@ -566,7 +573,8 @@
        "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki"
       },
       {
-       "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname"
+       "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname",
+       "ders": "khk640"
       },
       {
        "ad": "Gümrük Muhafaza Hizmetleri Yönergesi"
@@ -594,7 +602,8 @@
        "ders": "2976"
       },
       {
-       "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)"
+       "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)",
+       "ders": "5326"
       },
       {
        "ad": "3065 sayılı Katma Değer Vergisi Kanunu",
@@ -641,7 +650,8 @@
        "ders": "gsm"
       },
       {
-       "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği"
+       "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği",
+       "ders": "sonkontrol"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
@@ -740,10 +750,12 @@
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Akaryakıtın Teslimi, Muhafazası, Tasfiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği"
       },
       {
-       "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik"
+       "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik",
+       "ders": "ilan"
       },
       {
-       "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname"
+       "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname",
+       "ders": "khk640"
       },
       {
        "ad": "Gümrük Muhafaza Hizmetleri Yönergesi"
@@ -826,7 +838,8 @@
        "ders": "5607"
       },
       {
-       "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)"
+       "ad": "5326 Sayılı Kabahatler Kanunu (Genel Hükümler)",
+       "ders": "5326"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik",
@@ -879,7 +892,8 @@
        "ders": "gsm"
       },
       {
-       "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği"
+       "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği",
+       "ders": "sonkontrol"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
@@ -968,10 +982,12 @@
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Akaryakıtın Teslimi, Muhafazası, Tasfiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği"
       },
       {
-       "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik"
+       "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik",
+       "ders": "ilan"
       },
       {
-       "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname"
+       "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname",
+       "ders": "khk640"
       },
       {
        "ad": "Gümrük Muhafaza Hizmetleri Yönergesi"
@@ -1034,7 +1050,8 @@
      "not": "İlandaki karşılığı: MERKEZ / ŞEF; Gümrükler Genel Müdürlüğü; Gümrükler Muhafaza Genel Müdürlüğü; Ticaret Araştırmaları ve Risk Değerlendirme Genel Müdürlüğü",
      "konular": [
       {
-       "ad": "SONRADAN KONTROL VE RİSKLİ İŞLEMLERİN KONTROLÜ YÖNETMELİĞİ (27.10.2008 tarihli ve 27037 sayılı)"
+       "ad": "SONRADAN KONTROL VE RİSKLİ İŞLEMLERİN KONTROLÜ YÖNETMELİĞİ (27.10.2008 tarihli ve 27037 sayılı)",
+       "ders": "sonkontrol"
       },
       {
        "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)"
@@ -1065,7 +1082,8 @@
        "ders": "ikramiye"
       },
       {
-       "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik"
+       "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik",
+       "ders": "ilan"
       },
       {
        "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında 2009/15481 sayılı Bakanlar Kurulu Kararı",
@@ -1075,7 +1093,8 @@
        "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki"
       },
       {
-       "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname"
+       "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname",
+       "ders": "khk640"
       },
       {
        "ad": "Gümrük Muhafaza Hizmetleri Yönergesi"
@@ -1509,7 +1528,8 @@
        "ad": "İhracat Rejimi Kararı"
       },
       {
-       "ad": "İhracat Yönetmeliği"
+       "ad": "İhracat Yönetmeliği",
+       "ders": "ihracatyon"
       },
       {
        "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (96/31 Sayılı)"
@@ -1705,7 +1725,8 @@
        "ad": "İhracat Rejimi Kararı"
       },
       {
-       "ad": "İhracat Yönetmeliği"
+       "ad": "İhracat Yönetmeliği",
+       "ders": "ihracatyon"
       },
       {
        "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (96/31 Sayılı)"
@@ -1841,7 +1862,8 @@
        "ders": "gyy"
       },
       {
-       "ad": "Devlet Memurlarına Verilecek Hastalık Raporları ile Hastalık ve Refakat İznine İlişkin Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Devlet Memurlarına Verilecek Hastalık Raporları ile Hastalık ve Refakat İznine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "hastalik"
       },
       {
        "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik"
@@ -1875,7 +1897,8 @@
        "ders": "tasra"
       },
       {
-       "ad": "Devlet Memurları Disiplin Yönetmeliği"
+       "ad": "Devlet Memurları Disiplin Yönetmeliği",
+       "ders": "disiplin"
       },
       {
        "ad": "5690 Sayılı Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği",
@@ -1955,7 +1978,8 @@
        "ders": "gyy"
       },
       {
-       "ad": "Devlet Memurlarına Verilecek Hastalık Raporları ile Hastalık ve Refakat İznine İlişkin Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Devlet Memurlarına Verilecek Hastalık Raporları ile Hastalık ve Refakat İznine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "hastalik"
       },
       {
        "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik"
@@ -1970,7 +1994,8 @@
        "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik"
       },
       {
-       "ad": "Devlet Memurları Disiplin Yönetmeliği"
+       "ad": "Devlet Memurları Disiplin Yönetmeliği",
+       "ders": "disiplin"
       },
       {
        "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
@@ -2069,7 +2094,8 @@
        "ders": "gyy"
       },
       {
-       "ad": "Devlet Memurlarına Verilecek Hastalık Raporları ile Hastalık ve Refakat İznine İlişkin Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Devlet Memurlarına Verilecek Hastalık Raporları ile Hastalık ve Refakat İznine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "hastalik"
       },
       {
        "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik"
@@ -2084,7 +2110,8 @@
        "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik"
       },
       {
-       "ad": "Devlet Memurları Disiplin Yönetmeliği"
+       "ad": "Devlet Memurları Disiplin Yönetmeliği",
+       "ders": "disiplin"
       },
       {
        "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
@@ -2182,7 +2209,8 @@
        "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik"
       },
       {
-       "ad": "Devlet Memurlarına Verilecek Hastalık Raporları ile Hastalık ve Refakat İznine İlişkin Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Devlet Memurlarına Verilecek Hastalık Raporları ile Hastalık ve Refakat İznine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "hastalik"
       },
       {
        "ad": "Elektronik Tebligat Yönetmeliği"
@@ -2218,7 +2246,8 @@
        "ad": "Ticaret Bakanlığı İmza Yetkileri Genelgesi"
       },
       {
-       "ad": "Devlet Memurları Disiplin Yönetmeliği"
+       "ad": "Devlet Memurları Disiplin Yönetmeliği",
+       "ders": "disiplin"
       },
       {
        "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik"
@@ -2339,7 +2368,8 @@
        "ad": "5271 sayılı Ceza Muhakemesi Kanunu"
       },
       {
-       "ad": "5326 sayılı Kabahatler Kanunu"
+       "ad": "5326 sayılı Kabahatler Kanunu",
+       "ders": "5326"
       },
       {
        "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanunu",
@@ -2648,7 +2678,8 @@
        "ders": "2976"
       },
       {
-       "ad": "İhracat Yönetmeliği"
+       "ad": "İhracat Yönetmeliği",
+       "ders": "ihracatyon"
       }
      ]
     },
@@ -2746,7 +2777,8 @@
        "ders": "2976"
       },
       {
-       "ad": "İhracat Yönetmeliği"
+       "ad": "İhracat Yönetmeliği",
+       "ders": "ihracatyon"
       }
      ]
     },

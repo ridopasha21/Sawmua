@@ -1,0 +1,238 @@
+{
+ "id": "hastalik",
+ "ad": "Hastalık Raporları ile Hastalık ve Refakat İzni Yönetmeliği",
+ "kisa": "Hastalık Raporu Yön.",
+ "belge": "3.5.20112226",
+ "aciklama": "Memurun hastalık raporu, hastalık izni ve refakat izni.",
+ "konular": [
+  {
+   "id": "rapor",
+   "ad": "Hastalık raporu, hastalık izni ve refakat izni",
+   "dk": 30,
+   "maddeler": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Rapor sürelerini, raporu kimin verebileceğini ve refakat izninin koşullarını bilmek.",
+   "temel": [
+    "Hasta olan memur, raporunda yazan süre kadar izinli sayılır. Aylığı ve hakları korunur.",
+    "Tek hekimin verebileceği rapor sınırlıdır. Sınır aşılırsa sağlık kurulu devreye girer.",
+    "Yakını ağır hasta olan memur da refakat izni alabilir."
+   ],
+   "sinav": [
+    "Tek hekim bir defada en çok on gün rapor verir. Kontrol sonrası on gün daha verebilir (m.6).",
+    "Tek hekim raporlarının toplamı bir takvim yılında kırk günü geçemez (m.6).",
+    "İzin: kanser, verem, akıl hastalığı gibi hâllerde on sekiz aya, öteki hastalıklarda on iki aya kadar (m.6).",
+    "Rapor en geç ertesi gün mesai bitimine kadar disiplin amirine ulaştırılır (m.7).",
+    "Refakat raporu üç ayı geçmez, bir katına kadar uzatılır; toplam altı ayı geçemez (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "SGK ile sözleşmesi olmayan hekimin on günü aşmayan raporunu sözleşmeli hekim, aşan raporunu sağlık kurulu onaylar."
+    },
+    {
+     "m": "6",
+     "p": "Görevi sırasında veya görevinden dolayı kaza geçiren ya da saldırıya uğrayan memur iyileşinceye kadar izinlidir."
+    },
+    {
+     "m": "8",
+     "p": "Rapor yıllık izinden önce biterse memur kalan yıllık iznini kullanır. Rapor daha uzunsa bitiminde göreve başlar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Tek hekim, bir defada",
+       "10 gün"
+      ],
+      [
+       "Tek hekim, bir yılda toplam",
+       "40 gün"
+      ],
+      [
+       "Uzun tedavi gerektiren hastalık",
+       "18 ay"
+      ],
+      [
+       "Diğer hastalıklar",
+       "12 ay"
+      ],
+      [
+       "Refakat raporu",
+       "3 ay"
+      ],
+      [
+       "Refakatte toplam",
+       "6 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "4",
+     "alinti": "tek hekim raporu ile bir defada en çok on gün rapor verilebilir",
+     "anlam": "Tek seferlik sınır."
+    },
+    {
+     "m": "6",
+     "f": "6",
+     "alinti": "tek hekim tarafından verilecek raporların toplamı kırk günü geçemez",
+     "anlam": "Yıllık sınır."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "raporun düzenlendiği günü takip eden günün mesai saati bitimine kadar",
+     "anlam": "Teslim süresi."
+    },
+    {
+     "m": "10",
+     "f": "4",
+     "alinti": "refakat izninin toplam süresi altı ayı geçemez",
+     "anlam": "Refakat sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hastalik-rapor-k1",
+     "deste": "sure",
+     "on": "Tek hekim bir defada en çok kaç gün verir?",
+     "arka": "10 gün",
+     "m": "6"
+    },
+    {
+     "id": "hastalik-rapor-k2",
+     "deste": "sure",
+     "on": "Tek hekim raporları yılda en çok?",
+     "arka": "40 gün",
+     "m": "6"
+    },
+    {
+     "id": "hastalik-rapor-k3",
+     "deste": "sure",
+     "on": "Kanserde hastalık izni?",
+     "arka": "18 aya kadar",
+     "m": "6"
+    },
+    {
+     "id": "hastalik-rapor-k4",
+     "deste": "sure",
+     "on": "Diğer hastalıklarda izin?",
+     "arka": "12 aya kadar",
+     "m": "6"
+    },
+    {
+     "id": "hastalik-rapor-k5",
+     "deste": "sure",
+     "on": "Refakat izni toplam en çok?",
+     "arka": "6 ay",
+     "m": "10"
+    },
+    {
+     "id": "hastalik-rapor-k6",
+     "deste": "makam",
+     "on": "Rapor kime ulaştırılır?",
+     "arka": "Disiplin amirine",
+     "m": "7"
+    },
+    {
+     "id": "hastalik-rapor-k7",
+     "deste": "kavram",
+     "on": "Şüpheli raporda memur nereye gönderilir?",
+     "arka": "Hakem hastaneye",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Rapor nasıl geçerli olur?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Raporu veren SGK ile sözleşmeli mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Tek hekim raporu 10 günü veya yılda toplam 40 günü aşıyor mu?",
+      "secenek": [
+       [
+        "Hayır",
+        "g"
+       ],
+       [
+        "Evet",
+        "k"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Rapor süresi 10 günü aşıyor mu?",
+      "secenek": [
+       [
+        "Hayır",
+        "h"
+       ],
+       [
+        "Evet",
+        "s"
+       ]
+      ]
+     },
+     "g": {
+      "sonuc": "Rapor geçerlidir.",
+      "m": "6"
+     },
+     "k": {
+      "sonuc": "Sağlık kurulu raporu gerekir.",
+      "m": "6"
+     },
+     "h": {
+      "sonuc": "Sözleşmeli hekim onaylarsa geçerli olur.",
+      "m": "5"
+     },
+     "s": {
+      "sonuc": "Sözleşmeli sağlık kurulu onaylarsa geçerli olur.",
+      "m": "5"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10 bir defada, 40 bir yılda: dört kez on gün."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Refakat 3 artı 3 eşittir 6."
+    }
+   ],
+   "tuzak": [
+    "Aile hekimi raporu da tek hekim raporudur.",
+    "Aynı hasta için aynı dönemde iki memur refakat izni kullanamaz.",
+    "Şüpheli raporda memur, sonuç çıkana kadar izinli sayılır."
+   ]
+  }
+ ]
+}

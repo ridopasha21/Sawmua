@@ -42,6 +42,11 @@ BELGELER = {
     '7.5.9814': ('Muhasebe Yetkilisi Mutemetleri Hakkında Yönetmelik', 20),
     '7.5.8201': ('Adli Kolluk Yönetmeliği', 14),
     '19.5.1': ('1 sayılı Cumhurbaşkanlığı Kararnamesi, Onaltıncı Bölüm', 25),
+    '21.5.3935': ('Devlet Memurları Disiplin Yönetmeliği', 43),
+    '3.5.20112226': ('Memurların Hastalık Raporları ile Hastalık ve Refakat İzni Yönetmeliği', 14),
+    '7.5.12555': ('Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği', 20),
+    '7.5.10365': ('İhracat Yönetmeliği', 20),
+    '7.5.19075': ('Kaçakçılık Mahkûmiyeti Kesinleşenlerin İlanı Yönetmeliği', 9),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
 # Cumhurbaşkanı kararlarının metni sitede yalnız PDF’tedir (pdftotext gerekir).
