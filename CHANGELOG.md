@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Hızlı Kargo bölümü
+
+- Muayene başlığına “Hızlı kargo” eklendi (`kargo/`): gelen ve giden gönderide izlenecek yol, adım adım ithalat ve ihracat anlatımı, yasak ve şartlı eşya, muayene adımları, vergi hesabı, cezalar, 66 soruluk bilgi bankası, 29 örnek olay, 16 kısa test sorusu ve mevzuat.
+- Şubat 2026’da kalkan 30 Avro kolaylığı, 600 kg ve 30.000 Avro’luk ihracat sınırı ve 2026/4 sayılı Genelgeye kadarki değişiklikler işlendi. Kaynaklar arasındaki farklar ayrıca yazıldı.
+- Madde numarasına dokununca Tebliğin, Kararın, Kanunun ve Yönetmeliğin resmî metni yerinde açılır.
+
 ## 24.12.2026: Akademi’ye ihale, ürün güvenliği ve ticaret dersleri
 
 - On bir yeni ders: Mal Alımı ve Hizmet Alımı İhaleleri Uygulama Yönetmelikleri, Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği, Genel Ürün Güvenliği, uzaktan satışta ürün denetimi, onaylanmış kuruluşlar, Elektronik Tebligat, Vergi, Resim ve Harç İstisnası Tebliği (2017/4), 5174 (odalar ve borsalar), 4572 (tarım satış kooperatifleri), 3996 (yap-işlet-devret).

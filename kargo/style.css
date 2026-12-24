@@ -1,0 +1,17 @@
+/* Hızlı Kargo: tasit/style.css ve yolcu/style.css bileşenlerini kullanır; burada yalnız ekler var. */
+.kargo-page .sss-kat{margin:0 0 12px}
+.kargo-page .sss-madde[open]{padding-bottom:12px}
+.kargo-page .kart-izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:12px 0}
+.kargo-page .kart-izgara>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--sub);min-width:0}
+.kargo-page .kart-izgara b{display:block;margin-bottom:4px}
+.kargo-page .kart-izgara p{margin:4px 0}
+.kargo-page .tablo-kap{overflow-x:auto}
+.kargo-page .bilgi-tablo{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+.kargo-page .bilgi-tablo th,.kargo-page .bilgi-tablo td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+@media(max-width:620px){
+  .kargo-page .bilgi-tablo thead{display:none}
+  .kargo-page .bilgi-tablo tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+  .kargo-page .bilgi-tablo td{display:block;border:0;padding:2px 0}
+  .kargo-page .bilgi-tablo td[data-ad]::before{content:attr(data-ad) ": ";font-weight:700}
+  .kargo-page .bilgi-tablo td:first-child{font-weight:700}
+}
