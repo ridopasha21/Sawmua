@@ -255,6 +255,13 @@ DERS = [
     (r'2941 sayılı', 'seferberlik'),
     (r'kamu idarelerince hazırlanacak stratejik planlar', 'stratejikplan'),
     (r'gizlilik dereceli belgelerde', 'gizlilik'),
+    (r'6085 sayılı', 'sayistay'),
+    (r'4857 sayılı', 'iskanunu'),
+    (r'(6356|sendikalar ve toplu)', 'tis'),
+    (r'5187 sayılı', 'basin'),
+    (r'2918 sayılı', 'trafik'),
+    (r'trafik işaretleri hakkında', 'trafikisaret'),
+    (r'uygunluk değerlendirme kuruluşlarının akreditasyonu', 'akreditasyon'),
 ]
 
 

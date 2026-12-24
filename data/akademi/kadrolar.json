@@ -2726,7 +2726,8 @@
        "ders": "4735"
       },
       {
-       "ad": "4857 sayılı İş Kanunu"
+       "ad": "4857 sayılı İş Kanunu",
+       "ders": "iskanunu"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu / Tasfiye Edilecek Eşyaya İlişkin İşlemler",
@@ -2777,7 +2778,8 @@
        "ders": "donersermaye"
       },
       {
-       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)"
+       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)",
+       "ders": "tis"
       }
      ]
     },
@@ -2795,7 +2797,8 @@
        "ders": "4735"
       },
       {
-       "ad": "4857 sayılı İş Kanunu"
+       "ad": "4857 sayılı İş Kanunu",
+       "ders": "iskanunu"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu / Tasfiye Edilecek Eşyaya İlişkin İşlemler",
@@ -2846,7 +2849,8 @@
        "ders": "donersermaye"
       },
       {
-       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)"
+       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)",
+       "ders": "tis"
       }
      ]
     },
@@ -3075,7 +3079,8 @@
        "ders": "5018"
       },
       {
-       "ad": "6085 Sayılı Sayıştay Kanunu"
+       "ad": "6085 Sayılı Sayıştay Kanunu",
+       "ders": "sayistay"
       },
       {
        "ad": "4735 Sayılı Kamu İhale Sözleşmeleri Kanunu",
@@ -3335,7 +3340,8 @@
        "ad": "Sayaç İşlemleri Tebliği (Seri No 1) (Akaryakıt olarak tanımlanan dökme eşyanın gümrük işlemlerinde sayaç sisteminden geçen ürün miktarının yerinden ve uzaktan izlenebilmesi usul ve esasları)"
       },
       {
-       "ad": "Uygunluk Değerlendirme Kuruluşlarının Akreditasyonu Hakkında Yönetmelik"
+       "ad": "Uygunluk Değerlendirme Kuruluşlarının Akreditasyonu Hakkında Yönetmelik",
+       "ders": "akreditasyon"
       },
       {
        "ad": "4734 sayılı Kamu İhale Kanunu/İkinci Kısım-İhale Süreci",
@@ -3430,7 +3436,8 @@
        "ders": "cimer"
       },
       {
-       "ad": "5187 sayılı Basın Kanunu"
+       "ad": "5187 sayılı Basın Kanunu",
+       "ders": "basin"
       },
       {
        "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması ve Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanun ve İlgili Yönetmelik",
@@ -3548,7 +3555,8 @@
        "ders": "657"
       },
       {
-       "ad": "2918 sayılı Karayolları Trafik Kanunu"
+       "ad": "2918 sayılı Karayolları Trafik Kanunu",
+       "ders": "trafik"
       },
       {
        "ad": "237 sayılı Taşıt Kanunu"
@@ -3569,7 +3577,8 @@
        "ad": "Karayolları Trafik Yönetmeliği"
       },
       {
-       "ad": "Trafik İşaretleri Hakkında Yönetmelik"
+       "ad": "Trafik İşaretleri Hakkında Yönetmelik",
+       "ders": "trafikisaret"
       },
       {
        "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"

@@ -1,0 +1,285 @@
+{
+ "id": "trafikisaret",
+ "ad": "Trafik İşaretleri Hakkında Yönetmelik",
+ "kisa": "Trafik İşaretleri",
+ "belge": "7.5.4699",
+ "aciklama": "Trafik levhalarının grupları, ışıkların ve yol çizgilerinin anlamı, işaret koyma yetkisi.",
+ "konular": [
+  {
+   "id": "isaret",
+   "ad": "Levhalar, ışıklar ve çizgiler",
+   "dk": 20,
+   "maddeler": [
+    "2",
+    "3",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "14"
+   ],
+   "amac": "Trafik işaretlerinin türlerini, anlamlarını ve kimin koyabileceğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İşareti kim koyar?",
+     "m": [
+      "3",
+      "6",
+      "7"
+     ],
+     "p": [
+      "Trafik işareti herkes için aynı anlama gelmelidir. Bu yüzden standardını tek kurum, Karayolları Genel Müdürlüğü belirler.",
+      "İşareti yolun yapım ve bakımından sorumlu kuruluş koyar ve bakımını yapar. Hiçbir kişi kendiliğinden işaret koyamaz."
+     ],
+     "ornek": "Bir dükkân sahibi önündeki yola kendi park yasağı levhasını dikemez."
+    },
+    {
+     "b": "Levha grupları",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Levhalar beş gruba ayrılır. T grubu tehlikeyi haber verir. TT grubu yasak, kısıtlama ve zorunluluk bildirir; uyulması gerekir. B grubu bilgi verir. P grubu duraklama ve parkı düzenler.",
+      "Beşinci grup, erişme kontrollü yollarda kullanılan otoyol işaretleridir."
+     ]
+    },
+    {
+     "b": "Işıkların dili",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Yeşil geç, kırmızı dur demektir. Sarının anlamı sırasına bağlıdır: yeşilden sonra yanarsa yol kapanıyor, kırmızıyla birlikte yanarsa açılıyordur.",
+      "Yanıp sönen sarı dikkat ister. Yanıp sönen kırmızı ise dur levhası gibidir; durulur, yol açıksa devam edilir."
+     ],
+     "dikkat": "Sarı yandığında güvenle durabiliyorsan yaya geçidine girmeden durursun."
+    },
+    {
+     "b": "Yol çizgileri",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Devamlı çizginin soluna geçilmez ve üzerinden gidilmez. Kesik çizgi kurallara uyularak geçilir. İkisi yan yanaysa sana yakın olan geçerlidir.",
+      "Yol çalışmasında da işaretler konur ve çalışma boyunca yerinde tutulur. Çalışma bitince kaldırılır."
+     ],
+     "ornek": "Yan yana çizgilerden aracına yakın olan kesikse geçebilirsin; karşıdan gelene yakın olan düzse o geçemez."
+    }
+   ],
+   "temel": [
+    "Trafik işaretleri levha, ışık, ses ve yer çizgisinden oluşur.",
+    "İşaretlerin standardını Karayolları Genel Müdürlüğü belirler.",
+    "İşareti yolun yapım ve bakımından sorumlu kuruluş koyar."
+   ],
+   "sinav": [
+    "Levhalar beş gruptur: tehlike uyarı, trafik tanzim, bilgi, duraklama ve park etme, otoyol (m.8).",
+    "Tehlike uyarı T, trafik tanzim TT, bilgi B, park P harfiyle gösterilir (m.8).",
+    "Sarı ışık yeşilden sonra yanarsa yol kapanmak üzeredir (m.9).",
+    "Yanıp sönen kırmızı, dur levhası anlamındadır (m.9).",
+    "Yanıp sönen sarı, yavaş ve dikkatli geç demektir (m.9).",
+    "Devamlı çizgi geçilmez, kesik çizgi kurallara uyularak geçilir (m.10).",
+    "Yönetmeliği Ulaştırma ve Altyapı Bakanı yürütür (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Zabıta gibi trafiği düzenleme yetkisi olanlar da geçici işaret koyabilir. İş bitince işaret hemen kaldırılır."
+    },
+    {
+     "m": "9",
+     "p": "Sarı yandığında güvenle durulamayacak kadar yaklaşılmışsa geçilir; yoksa yaya geçidine girmeden durulur."
+    },
+    {
+     "m": "10",
+     "p": "Yan yana iki devamlı çizgi, yolu bölünmüş yol gibi ayırır; karşı bölüme geçilemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Levha grupları",
+     "basliklar": [
+      "Grup",
+      "Harfi",
+      "Ne bildirir?"
+     ],
+     "satirlar": [
+      [
+       "Tehlike uyarı",
+       "T",
+       "Yoldaki ve çevresindeki tehlikeleri"
+      ],
+      [
+       "Trafik tanzim",
+       "TT",
+       "Yasak, kısıtlama ve zorunlulukları"
+      ],
+      [
+       "Bilgi",
+       "B",
+       "Yerleşim yerleri ve hizmet birimlerini"
+      ],
+      [
+       "Duraklama ve park etme",
+       "P",
+       "Duraklama ve park düzenini"
+      ]
+     ]
+    },
+    {
+     "ad": "Işıklar",
+     "basliklar": [
+      "Işık",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "Yeşil",
+       "Yol açık"
+      ],
+      [
+       "Yeşilden sonra sarı",
+       "Yol kapanmak üzere"
+      ],
+      [
+       "Kırmızıyla birlikte sarı",
+       "Yol açılmak üzere"
+      ],
+      [
+       "Kırmızı",
+       "Yol kapalı, dur"
+      ],
+      [
+       "Yanıp sönen sarı",
+       "Yavaş ve dikkatli geç"
+      ],
+      [
+       "Yanıp sönen kırmızı",
+       "Dur, yol açıksa geç"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "Yolun trafiğe açık olduğunu gösterir",
+     "anlam": "Yeşil."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "Yolun trafiğe kapalı olduğunu ve mutlak bir duruş yapılmasını bildirir",
+     "anlam": "Kırmızı."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "Bu çizgi boyunca hiç bir sebeple soldaki şeride geçilemez",
+     "anlam": "Devamlı çizgi."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "hiçbir kuruluş veya kişi, kendiliğinden herhangi bir yere trafik işareti koyamaz",
+     "anlam": "Yetki."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "trafikisaret-isaret-k1",
+     "deste": "sayi",
+     "on": "Trafik işaret levhaları kaç gruptur?",
+     "arka": "Beş",
+     "m": "8"
+    },
+    {
+     "id": "trafikisaret-isaret-k2",
+     "deste": "kavram",
+     "on": "TT grubu ne bildirir?",
+     "arka": "Yasak, kısıtlama ve zorunlulukları",
+     "m": "8"
+    },
+    {
+     "id": "trafikisaret-isaret-k3",
+     "deste": "kavram",
+     "on": "Yanıp sönen kırmızı ne demektir?",
+     "arka": "Dur, yol açıksa devam et",
+     "m": "9"
+    },
+    {
+     "id": "trafikisaret-isaret-k4",
+     "deste": "kavram",
+     "on": "Devamlı çizgi geçilir mi?",
+     "arka": "Hayır",
+     "m": "10"
+    },
+    {
+     "id": "trafikisaret-isaret-k5",
+     "deste": "makam",
+     "on": "İşaretlerin standardını kim belirler?",
+     "arka": "Karayolları Genel Müdürlüğü",
+     "m": "3"
+    },
+    {
+     "id": "trafikisaret-isaret-k6",
+     "deste": "kavram",
+     "on": "Kırmızı ile birlikte yanan sarı ne bildirir?",
+     "arka": "Yolun açılmak üzere olduğunu",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "merkez": "Trafik işaretleri",
+    "gruplar": [
+     {
+      "ad": "Levhalar",
+      "ogeler": [
+       "Tehlike uyarı (T)",
+       "Trafik tanzim (TT)",
+       "Bilgi (B)",
+       "Duraklama ve park (P)",
+       "Otoyol"
+      ]
+     },
+     {
+      "ad": "Işık ve ses",
+      "ogeler": [
+       "Yeşil, sarı, kırmızı",
+       "Yanıp sönen ışık",
+       "Yaya ışığı",
+       "Sesli işaret"
+      ]
+     },
+     {
+      "ad": "Yer işaretleri",
+      "ogeler": [
+       "Devamlı çizgi",
+       "Kesik çizgi",
+       "Yaya geçidi",
+       "Park yasağı çizgisi"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "T tehlike, TT talimat, B bilgi, P park."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Çizgi kesikse geç, düzse geçme."
+    }
+   ],
+   "tuzak": [
+    "Yanıp sönen sarı ile yanıp sönen kırmızıyı karıştırma: biri yavaşlatır, öbürü durdurur.",
+    "Yan yana kesik ve düz çizgide, aracına yakın olan çizgiye uyarsın."
+   ]
+  }
+ ]
+}
