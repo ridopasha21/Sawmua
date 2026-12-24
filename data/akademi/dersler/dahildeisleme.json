@@ -1,0 +1,873 @@
+{
+ "id": "dahildeisleme",
+ "ad": "Dahilde İşleme Rejimi Tebliği (İhracat: 2006/12)",
+ "kisa": "Dahilde İşleme Tebliği",
+ "belge": "9.5.10868",
+ "aciklama": "Şartlı muafiyet ve geri ödeme, teminat, eşdeğer eşya, belge ve izin, taahhüdün kapatılması.",
+ "konular": [
+  {
+   "id": "sistem",
+   "ad": "İki sistem: şartlı muafiyet ve geri ödeme",
+   "dk": 35,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Dâhilde işlemenin iki yolunu, teminatı ve eşdeğer eşyayı ayırt etmek.",
+   "anlatim": [
+    {
+     "b": "Neden böyle bir rejim var?",
+     "m": [
+      "2",
+      "5"
+     ],
+     "p": [
+      "Türkiye’deki firma gömleği yurt dışına satacak. Kumaşa vergi öderse gömlek pahalanır ve rakibine yenilir. Rejim, ihraç edilecek üründe kullanılan girdiyi vergiden kurtarır.",
+      "Karşılığında firma bir söz verir: ürünü ihraç edeceğim. Bu söze ihracat taahhüdü denir."
+     ]
+    },
+    {
+     "b": "Şartlı muafiyet",
+     "m": [
+      "5",
+      "8"
+     ],
+     "p": [
+      "Eşya serbest dolaşıma girmeden gelir. Vergisi hesaplanır ama ödenmez; teminata bağlanır. İhracat yapılıp taahhüt kapatılınca teminat geri verilir.",
+      "Teminat para, banka teminat mektubu, Hazine tahvili veya bonosu olabilir. Bakanlık gerekirse tutarı verginin iki katına kadar artırabilir."
+     ],
+     "ornek": "İthalat vergisi 200.000 TL. Kural olarak teminat 200.000 TL’dir. Bakanlık artırırsa en çok 400.000 TL istenir. Yetkilendirilmiş yükümlüde %1 ile 2.000 TL yeterli olur."
+    },
+    {
+     "b": "Geri ödeme",
+     "m": [
+      "11",
+      "13"
+     ],
+     "p": [
+      "Eşya vergisi ödenerek serbest dolaşıma girer, ticaret politikası önlemleri de uygulanır. Ürün ihraç edilip taahhüt kapatılınca vergi geri istenir. Başvuru süresi üç aydır.",
+      "İadeye karar verildiği hâlde üç ay içinde ödenmezse sonrası için faiz işler."
+     ],
+     "ornek": "Taahhüt 10 Şubat’ta kapatıldı. Vergi iadesi başvurusu en geç 10 Mayıs’ta yapılır."
+    },
+    {
+     "b": "Eşdeğer eşya ve önceden ihracat",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Sipariş acil, ithal hammadde yolda. Firma depodaki yerli hammaddeyle üretip ihraç eder, ithal hammadde sonra gelir. Yerli olana eşdeğer eşya denir.",
+      "Eşdeğer sayılması için en az 8’li bazda aynı pozisyonda, aynı kalite ve teknik nitelikte olmalıdır. Tarım ürününde 12’li pozisyon aranır."
+     ],
+     "ornek": "Önceden ihracat yapan firma, karşılığında gelen hammaddeyi iç piyasada da kullanabilir. İhracatı henüz yapılmamış hammaddeyi ise kullanıp satamaz; stokta tutar."
+    },
+    {
+     "b": "İndirimli teminat",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Güvenilir firmadan az teminat istenir: yetkilendirilmiş yükümlü ve en büyük ihracatçılar %1, orta büyüklükteki imalatçı ihracatçılar %5, öbür onaylanmış kişiler %10."
+     ],
+     "dikkat": "Dampinge karşı vergi ve sübvansiyon vergisinde indirim uygulanmaz."
+    }
+   ],
+   "temel": [
+    "Dâhilde işleme, hammaddeyi vergisiz getirip ürünü ihraç etme düzenidir.",
+    "Birinci yolda vergi ödenmez, teminat verilir. İkinci yolda vergi ödenir, ihracattan sonra geri alınır.",
+    "Amaç, ihracatçının dünya fiyatından hammadde kullanmasıdır."
+   ],
+   "sinav": [
+    "Şartlı muafiyette vergi teminata bağlanır, ihracat gerçekleşince teminat iade edilir (m.5).",
+    "Geri ödemede vergi ithalatta alınır, ihracattan sonra geri verilir (m.11).",
+    "Şartlı muafiyette ticaret politikası önlemi uygulanmaz, geri ödemede uygulanır (m.5, 11).",
+    "İşletme malzemesinde KDV ve ÖTV tahsil edilir (m.5).",
+    "Eşdeğer eşya en az 8’li bazda aynı pozisyonda ve aynı nitelikte olmalıdır; tarımda 12’li aranır (m.6).",
+    "Geri ödeme başvurusu, taahhüt kapatıldıktan sonra üç ay içinde yapılır (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Bakanlık teminat oranını, doğan verginin iki katına kadar artırabilir."
+    },
+    {
+     "m": "6",
+     "p": "Önceden ihracat yapılabilir: önce yerli eşdeğer eşyayla üretip satar, sonra hammaddeyi getirir."
+    },
+    {
+     "m": "9",
+     "p": "İndirimli teminat, dampinge karşı vergi ve sübvansiyon vergisi için uygulanmaz."
+    },
+    {
+     "m": "6",
+     "p": "Önceden ihracattan sonra gelen eşyayı firma serbestçe kullanır; ihracatı yapılmamış eşya ise stokta durmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Şartlı muafiyet ve geri ödeme",
+     "basliklar": [
+      "Konu",
+      "Şartlı muafiyet",
+      "Geri ödeme"
+     ],
+     "satirlar": [
+      [
+       "İthalatta vergi",
+       "Ödenmez, teminat verilir",
+       "Ödenir"
+      ],
+      [
+       "Eşyanın durumu",
+       "Serbest dolaşımda değildir",
+       "Serbest dolaşıma girer"
+      ],
+      [
+       "Ticaret politikası önlemi",
+       "Uygulanmaz",
+       "Uygulanır"
+      ],
+      [
+       "İhracattan sonra",
+       "Teminat iade edilir",
+       "Vergi geri verilir"
+      ]
+     ]
+    },
+    {
+     "ad": "İndirimli teminat oranları",
+     "basliklar": [
+      "Firma",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "Yetkilendirilmiş yükümlü",
+       "%1"
+      ],
+      [
+       "Büyük ihracatçı onaylanmış kişi (25 milyon ABD doları ve üstü, imalatçı)",
+       "%1"
+      ],
+      [
+       "Orta ihracatçı onaylanmış kişi (5-25 milyon ABD doları, imalatçı)",
+       "%5"
+      ],
+      [
+       "Öbür onaylanmış kişiler",
+       "%10"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "vergisi teminata bağlanmak suretiyle",
+     "anlam": "Şartlı muafiyetin özü."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "ithalat esnasında alınan verginin",
+     "anlam": "Geri ödemenin konusu."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "asgari 8 (sekiz)’li bazda gümrük tarife istatistik pozisyonu, ticari kalite ve teknik özellikleri itibarıyla aynı kalite",
+     "anlam": "Eşdeğer eşya ölçütü."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "vergi tutarının 2 (iki) katına kadar artırılabilir",
+     "anlam": "Teminatın üst sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "dahildeisleme-sistem-k1",
+     "deste": "kavram",
+     "on": "Vergi ödenmeyen sistem?",
+     "arka": "Şartlı muafiyet",
+     "m": "5"
+    },
+    {
+     "id": "dahildeisleme-sistem-k2",
+     "deste": "kavram",
+     "on": "Verginin ödenip geri alındığı sistem?",
+     "arka": "Geri ödeme",
+     "m": "11"
+    },
+    {
+     "id": "dahildeisleme-sistem-k3",
+     "deste": "kavram",
+     "on": "Eşdeğer eşyada pozisyon ölçütü?",
+     "arka": "En az 8’li; tarımda 12’li",
+     "m": "6"
+    },
+    {
+     "id": "dahildeisleme-sistem-k4",
+     "deste": "oran",
+     "on": "Yetkilendirilmiş yükümlünün teminatı?",
+     "arka": "%1",
+     "m": "9"
+    },
+    {
+     "id": "dahildeisleme-sistem-k5",
+     "deste": "oran",
+     "on": "Teminat en çok ne kadar artırılabilir?",
+     "arka": "Verginin iki katına",
+     "m": "8"
+    },
+    {
+     "id": "dahildeisleme-sistem-k6",
+     "deste": "sure",
+     "on": "Geri ödeme başvurusu?",
+     "arka": "Kapatmadan sonra 3 ay",
+     "m": "13"
+    },
+    {
+     "id": "dahildeisleme-sistem-k7",
+     "deste": "kavram",
+     "on": "İşletme malzemesinde alınan vergiler?",
+     "arka": "KDV ve ÖTV",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Dâhilde işlemenin iki yolu",
+    "gruplar": [
+     {
+      "ad": "Şartlı muafiyet (m.5)",
+      "ogeler": [
+       {
+        "ad": "Girişte",
+        "ayrinti": "Vergi teminata bağlanır, önlem uygulanmaz."
+       },
+       {
+        "ad": "İhracattan sonra",
+        "ayrinti": "Teminat iade edilir."
+       }
+      ]
+     },
+     {
+      "ad": "Geri ödeme (m.11)",
+      "ogeler": [
+       {
+        "ad": "Girişte",
+        "ayrinti": "Vergi ödenir, önlem uygulanır."
+       },
+       {
+        "ad": "İhracattan sonra",
+        "ayrinti": "3 ay içinde başvuruyla vergi geri alınır."
+       }
+      ]
+     },
+     {
+      "ad": "Eşdeğer eşya (m.6)",
+      "ogeler": [
+       {
+        "ad": "Sanayi ürünü",
+        "ayrinti": "En az 8’li bazda aynı."
+       },
+       {
+        "ad": "Tarım ürünü",
+        "ayrinti": "12’li bazda aynı."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Şartlı: söz ver, öde-me. Geri ödeme: öde, sonra al."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "İndirim: 1, 5, 10."
+    }
+   ],
+   "tuzak": [
+    "Geri ödemede ticaret politikası önlemleri kalkmaz.",
+    "Eşdeğer eşya, benzer eşya demek değildir; kalite ve nitelik de aynı olmalıdır."
+   ]
+  },
+  {
+   "id": "belge",
+   "ad": "Belge, izin ve süreler",
+   "dk": 30,
+   "maddeler": [
+    "14",
+    "15",
+    "16",
+    "17",
+    "20",
+    "21",
+    "22",
+    "24",
+    "25"
+   ],
+   "amac": "Dâhilde işleme izin belgesi ile izni ayırmak, süre ve ek süre kurallarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Belge ve izin",
+     "m": [
+      "14",
+      "15",
+      "17"
+     ],
+     "p": [
+      "Belgeyi Bakanlık, izni gümrük idaresi verir. İzin daha basit işler içindir: tamir, montaj, etiketleme, ambalajlama, boyama gibi. Üretim projesi büyükse belge gerekir.",
+      "Ek-7’deki eşya basit işleme girse bile izinle değil belgeyle değerlendirilir."
+     ],
+     "ornek": "Yurt dışından gelen gömlekler Türkiye’de etiketlenip geri gönderilecek: gümrükten izin. İplikten kumaş dokunup ihraç edilecek: Bakanlıktan belge."
+    },
+    {
+     "b": "Başvuru nasıl değerlendirilir?",
+     "m": [
+      "16",
+      "17"
+     ],
+     "p": [
+      "İthal eşyanın üründe kullanıldığı tespit edilebilmeli, Türkiye’deki üretici zarar görmemeli, işlem katma değer yaratmalı ve firmanın geçmişi iyi olmalıdır.",
+      "Süs hayvanı, küçük ve büyükbaş hayvan, canlı balık (orkinos ve larva dışında) ile çevreyi kirleten eşya kabul edilmez."
+     ]
+    },
+    {
+     "b": "Süre",
+     "m": [
+      "20"
+     ],
+     "p": [
+      "Sektöre göre en çok 12 ay verilir. Gemi veya komple tesis gibi uzun işlerde proje süresi esas alınır. Süre belgenin tarihinde başlar, biteceği ayın son gününe kadar sürer."
+     ],
+     "ornek": "Belge 5 Nisan 2026’da 9 ay için verildi. 5 Ocak 2027’de biter; süre sonu 31 Ocak 2027’dir."
+    },
+    {
+     "b": "Ek süre",
+     "m": [
+      "21",
+      "22"
+     ],
+     "p": [
+      "İki yol vardır. Birincisi ilk ithalat tarihine bakar ve en çok üç ay kazandırır. İkincisi performansa bakar: ihracat taahhüdünün en az yüzde yirmi beşi yapılmışsa sürenin yarısı kadar ek süre verilebilir.",
+      "Belgede başvuru süre sonundan sonraki üç ay içinde yapılır; geçen başvuru değerlendirilmez."
+     ],
+     "ornek": "Taahhüt 1.000.000 dolar, yapılan ihracat 300.000 dolar: oran %30, şart sağlanır. 12 aylık belgeye 6 ay ek süre verilebilir."
+    },
+    {
+     "b": "Mücbir ve haklı sebep",
+     "m": [
+      "24",
+      "25"
+     ],
+     "p": [
+      "Afet, savaş, salgın hastalık, grev, iflas gibi hâller mücbir sebep veya fevkalade hâldir ve ilgili kurumun yazısıyla kanıtlanır.",
+      "Haklı sebep daha dardır. Örneğin önceden ihracatın karşılığı olan ithalat tamamlanamadıysa sürenin yarısına kadar ek süre verilebilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Büyük üretim projeleri için belgeyi Bakanlık verir.",
+    "Tamir, montaj, ambalaj gibi işler için izni gümrük idaresi verir.",
+    "İkisinin de bir süresi ve ihracat sözü vardır."
+   ],
+   "sinav": [
+    "İzin belgesi için Bakanlığa, izin için gümrük idaresine elektronik ortamda başvurulur (m.15).",
+    "Süre sektöre göre en çok 12 aydır; gemi, komple tesis ve savunma sanayiinde proje süresi kadar olabilir (m.20).",
+    "Süre sonu, bitişin rastladığı ayın son günüdür (m.20).",
+    "İhracatın en az yüzde yirmi beşi yapılmışsa sürenin yarısı kadar ek süre verilebilir (m.22).",
+    "Belgede ek süre başvurusu süre sonundan itibaren üç ay içinde yapılır (m.21).",
+    "Süs hayvanı, canlı balık ve küçük ve büyükbaş hayvan rejime alınmaz (m.17)."
+   ],
+   "analiz": [
+    {
+     "m": "22",
+     "p": "İlk ithalat tarihi esas alınarak verilen uzatma en çok üç aydır; bunun için yüzde yirmi beş şartı aranmaz."
+    },
+    {
+     "m": "14",
+     "p": "Bedelsiz gelen eşyanın işlenmesi kural olarak izinle yapılır; tarım ve savunma projeleri gibi istisnalar belgeye tabidir."
+    },
+    {
+     "m": "17",
+     "p": "Canlı balık yasağının istisnası orkinos ve larvadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Belge mi, izin mi?",
+     "basliklar": [
+      "Konu",
+      "İzin belgesi",
+      "İzin"
+     ],
+     "satirlar": [
+      [
+       "Veren",
+       "Bakanlık",
+       "Gümrük idaresi"
+      ],
+      [
+       "Tipik iş",
+       "Üretim projesi",
+       "Tamir, montaj, etiketleme, ambalaj"
+      ],
+      [
+       "Azami süre",
+       "12 ay",
+       "12 ay"
+      ],
+      [
+       "Kapatma",
+       "Bölge müdürlüğü",
+       "Gümrük idaresi"
+      ]
+     ]
+    },
+    {
+     "ad": "Ek süre",
+     "basliklar": [
+      "Dayanak",
+      "Şart",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "İlk ithalat tarihi",
+       "Yok",
+       "En çok 3 ay"
+      ],
+      [
+       "İhracat performansı",
+       "Taahhüdün en az %25’i",
+       "Sürenin yarısı"
+      ],
+      [
+       "Mücbir sebep",
+       "Belgelenmesi",
+       "Duruma göre"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "20",
+     "f": "1",
+     "alinti": "süresi sektörüne göre azami 12 (oniki) aya kadar tespit edilebilir",
+     "anlam": "Azami süre."
+    },
+    {
+     "m": "20",
+     "f": "3",
+     "alinti": "bitiminin rastladığı ayın son günüdür",
+     "anlam": "Süre sonu."
+    },
+    {
+     "m": "22",
+     "f": "2",
+     "alinti": "en az % 25 olması halinde",
+     "anlam": "Performans şartı."
+    },
+    {
+     "m": "22",
+     "f": "2",
+     "alinti": "belge orijinal süresinin yarısı kadar ek süre verilebilir",
+     "anlam": "Ek süre."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "dahildeisleme-belge-k1",
+     "deste": "makam",
+     "on": "İzin belgesini kim verir?",
+     "arka": "Bakanlık",
+     "m": "15"
+    },
+    {
+     "id": "dahildeisleme-belge-k2",
+     "deste": "makam",
+     "on": "Dâhilde işleme iznini kim verir?",
+     "arka": "Gümrük idaresi",
+     "m": "17"
+    },
+    {
+     "id": "dahildeisleme-belge-k3",
+     "deste": "sure",
+     "on": "Azami süre?",
+     "arka": "12 ay",
+     "m": "20"
+    },
+    {
+     "id": "dahildeisleme-belge-k4",
+     "deste": "oran",
+     "on": "Performansla ek süre için ihracat şartı?",
+     "arka": "En az %25",
+     "m": "22"
+    },
+    {
+     "id": "dahildeisleme-belge-k5",
+     "deste": "sure",
+     "on": "Belgede ek süre başvurusu?",
+     "arka": "Süre sonundan 3 ay",
+     "m": "21"
+    },
+    {
+     "id": "dahildeisleme-belge-k6",
+     "deste": "kavram",
+     "on": "Rejime alınmayan hayvanlar?",
+     "arka": "Süs hayvanı, canlı balık, küçük ve büyükbaş",
+     "m": "17"
+    },
+    {
+     "id": "dahildeisleme-belge-k7",
+     "deste": "kavram",
+     "on": "Süre ne zaman başlar?",
+     "arka": "Belgenin veya iznin tarihinde",
+     "m": "20"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Belge mi, izin mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İş; tamir, montaj, etiketleme gibi 14 üncü maddede sayılan bir işlem mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "k"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Eşya Ek-7’deki listede mi?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "i"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "Bakanlıktan dâhilde işleme izin belgesi istenir.",
+      "m": "15"
+     },
+     "i": {
+      "sonuc": "Gümrük idaresinden dâhilde işleme izni istenir.",
+      "m": "14"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Fabrika işi belge, tezgâh işi izin."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "12 ay, %25, yarısı, 3 ay."
+    }
+   ],
+   "tuzak": [
+    "Gümrük idaresi izin verir, izin belgesi vermez.",
+    "Yüzde yirmi beş, ithalatın değil ihracat taahhüdünün oranıdır."
+   ]
+  },
+  {
+   "id": "kapatma",
+   "ad": "İhracat, kapatma ve yaptırım",
+   "dk": 30,
+   "maddeler": [
+    "28",
+    "37",
+    "38",
+    "40",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46"
+   ],
+   "amac": "İhracat sözünün nasıl kapatıldığını, serbest bölgeye satışın ne zaman sayıldığını ve kurala uyulmazsa ne olacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Hesabı kapatmak",
+     "m": [
+      "37",
+      "38",
+      "40"
+     ],
+     "p": [
+      "Firma süre bitince üç ay içinde belgelerini verir. İzin belgesinde ilgili bölge müdürlüğüne, izinde gümrük idaresine gider. Eksik varsa bir ay süre verilir.",
+      "Her şey uygunsa taahhüt kapatılır; şartlı muafiyette teminat, geri ödemede vergi iade edilir."
+     ],
+     "ornek": "Süre sonu 31 Ocak. Belgeler en geç 30 Nisan’da verilir.",
+     "dikkat": "İdare “süren doldu” diye yazı göndermek zorunda değildir."
+    },
+    {
+     "b": "Hangi beyanname sayılır?",
+     "m": [
+      "38"
+     ],
+     "p": [
+      "Beyanname belge süresi içinde tescil edilmiş ve ihracat gerçekten yapılmış olmalıdır. Üzerinde belge sayısını içeren satır kodu bulunmalıdır.",
+      "Satır kodu unutulursa mal gitmiş olsa bile beyanname kural olarak taahhütten düşülmez."
+     ]
+    },
+    {
+     "b": "Serbest bölge tuzağı",
+     "m": [
+      "28",
+      "43"
+     ],
+     "p": [
+      "Serbest bölgeye göndermek ihracattır, ama iş orada bitmez. Süre bitiminden itibaren üç ay içinde mal başka ülkeye satılmalı, bölgedeki tesiste kullanılmalı, gemi inşasında, gümrüksüz mağazada veya kumanya olarak değerlendirilmelidir. Yoksa alınmayan vergi tahsil edilir."
+     ]
+    },
+    {
+     "b": "Ürün geri gelirse",
+     "m": [
+      "42"
+     ],
+     "p": [
+      "Müşteri malı geri gönderebilir. Belge süresi sürüyorsa, ihracat nedeniyle yararlanılan hakların teminatı alınarak ürün içeri alınır ve yeniden ihraç edilebilir. Süre bitmişse yeni bir belge veya izin gerekir."
+     ]
+    },
+    {
+     "b": "Kurala uyulmazsa",
+     "m": [
+      "44",
+      "45",
+      "46"
+     ],
+     "p": [
+      "İhraç edilmeyen eşyanın alınmamış vergisi tahsil edilir. İzin verilen miktarın üstünde ithalat da aynı sonuca yol açar.",
+      "İşletme malzemesinde ihracatın yüzde ikisi, değişmemiş eşyada yüzde biri aşılırsa yalnız aşan kısmın vergisi istenir. Sahte beyanname kullanan firma bir yıl indirimli teminattan yararlanamaz."
+     ],
+     "ornek": "FOB ihracat 500.000 dolar. Değişmemiş eşya sınırı %1 ile 5.000 dolardır. 8.000 dolarlık değişmemiş eşya getirildiyse 3.000 dolarlık kısmın vergisi istenir."
+    }
+   ],
+   "temel": [
+    "Hammadde vergisiz geldiyse ürün gitmelidir.",
+    "Firma sonunda belgelerini verip hesabını kapatır.",
+    "İhraç edilmeyen kısmın vergisi geriye dönük alınır."
+   ],
+   "sinav": [
+    "Kapatma belgeleri süre sonundan itibaren üç ay içinde verilir (m.37).",
+    "Eksik belge için bir ay süre tanınır; tamamlanmazsa eldeki belgelerle kapatılır (m.38).",
+    "Beyannamenin sayılması için satır kodunu taşıması zorunludur (m.38).",
+    "Serbest bölgeye giden eşya, süre bitiminden itibaren üç ay içinde başka ülkeye satılmalı veya sayılan biçimlerde kullanılmalıdır (m.28).",
+    "Sahte belge kullanan firmaya bir yıl indirimli teminat uygulanmaz (m.46)."
+   ],
+   "analiz": [
+    {
+     "m": "38",
+     "p": "Beyannamenin süre içinde tescil edilmesi yeterlidir; ama ihracatın gerçekten yapıldığı da aranır."
+    },
+    {
+     "m": "37",
+     "p": "Süreyi izlemek firmanın görevidir; idare ayrıca yazı göndermez."
+    },
+    {
+     "m": "43",
+     "p": "İhracatı yapılmamış eşya, ürün hâlinde ya da geldiği gibi stokta bulunmalıdır."
+    },
+    {
+     "m": "45",
+     "p": "İşletme malzemesinde genel sınır ihracatın yüzde ikisi, değişmemiş eşyada yüzde biridir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Serbest bölgeye ihracat ne zaman sayılır?",
+     "basliklar": [
+      "Süre bitiminden sonraki 3 ayda",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Başka ülkeye satıldı",
+       "Taahhüt kapatılır"
+      ],
+      [
+       "Serbest bölgedeki tesiste demirbaş oldu",
+       "Taahhüt kapatılır"
+      ],
+      [
+       "Gemiye kumanya verildi",
+       "Taahhüt kapatılır"
+      ],
+      [
+       "Depoda bekliyor",
+       "Alınmayan vergi tahsil edilir"
+      ]
+     ]
+    },
+    {
+     "ad": "Hariçte ve dâhilde kapatma",
+     "basliklar": [
+      "Konu",
+      "Dâhilde işleme",
+      "Hariçte işleme"
+     ],
+     "satirlar": [
+      [
+       "Başvuru süresi",
+       "3 ay",
+       "1 ay"
+      ],
+      [
+       "Eksik için ek süre",
+       "1 ay",
+       "1 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "37",
+     "f": "1",
+     "alinti": "en geç belge süresi sonundan itibaren üç ay içerisinde",
+     "anlam": "Kapatma süresi."
+    },
+    {
+     "m": "37",
+     "f": "2",
+     "alinti": "firmalara ayrıca yazılı olarak bildirimde bulunulmaz",
+     "anlam": "Sorumluluk firmada."
+    },
+    {
+     "m": "38",
+     "f": "3",
+     "alinti": "belge/izin sayısını içeren satır kodunun yer alması zorunludur",
+     "anlam": "Satır kodu."
+    },
+    {
+     "m": "43",
+     "f": "1",
+     "alinti": "firmanın stoklarında bulundurulması zorunludur",
+     "anlam": "Stok kuralı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "dahildeisleme-kapatma-k1",
+     "deste": "sure",
+     "on": "Kapatma belgeleri ne zaman verilir?",
+     "arka": "Süre sonundan 3 ay",
+     "m": "37"
+    },
+    {
+     "id": "dahildeisleme-kapatma-k2",
+     "deste": "sure",
+     "on": "Eksik belge için süre?",
+     "arka": "1 ay",
+     "m": "38"
+    },
+    {
+     "id": "dahildeisleme-kapatma-k3",
+     "deste": "kavram",
+     "on": "Beyannamede bulunması zorunlu kod?",
+     "arka": "Satır kodu",
+     "m": "38"
+    },
+    {
+     "id": "dahildeisleme-kapatma-k4",
+     "deste": "sure",
+     "on": "Serbest bölgeden satış süresi?",
+     "arka": "Süre bitiminden 3 ay",
+     "m": "28"
+    },
+    {
+     "id": "dahildeisleme-kapatma-k5",
+     "deste": "oran",
+     "on": "Değişmemiş eşyada sınır?",
+     "arka": "FOB ihracatın %1’i",
+     "m": "45"
+    },
+    {
+     "id": "dahildeisleme-kapatma-k6",
+     "deste": "oran",
+     "on": "İşletme malzemesinde genel sınır?",
+     "arka": "FOB ihracatın %2’si",
+     "m": "45"
+    },
+    {
+     "id": "dahildeisleme-kapatma-k7",
+     "deste": "sure",
+     "on": "Sahte belgede indirimli teminat yasağı?",
+     "arka": "1 yıl",
+     "m": "46"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Belge süresi bitince",
+    "olaylar": [
+     {
+      "sure": "0",
+      "ad": "Süre sonu",
+      "ayrinti": "Ayın son günü (m.20)."
+     },
+     {
+      "sure": "3 ay",
+      "ad": "Kapatma belgeleri",
+      "ayrinti": "Bölge müdürlüğüne ya da gümrüğe (m.37)."
+     },
+     {
+      "sure": "3 ay",
+      "ad": "Serbest bölge şartı",
+      "ayrinti": "Eşya satılmış veya kullanılmış olmalı (m.28)."
+     },
+     {
+      "sure": "+1 ay",
+      "ad": "Eksik tamamlama",
+      "ayrinti": "İdarenin bildirimiyle (m.38)."
+     },
+     {
+      "sure": "Sonuç",
+      "ad": "Kapatma",
+      "ayrinti": "Teminat iade edilir ya da vergi tahsil edilir (m.40, 45)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 ay getir, 1 ay tamamla."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Satır kodu yoksa beyanname sayılmaz."
+    }
+   ],
+   "tuzak": [
+    "Malın serbest bölgeye girmesi tek başına taahhüdü kesin kapatmaz.",
+    "“Bana yazı gelmedi” savunması süreyi kurtarmaz."
+   ]
+  }
+ ]
+}

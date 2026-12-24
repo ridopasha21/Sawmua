@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye kambiyo, aklama, kabotaj ve işleme rejimleri
+
+- Beş yeni ders: Kambiyo Mevzuatı (1567 sayılı Kanun, 32 sayılı Karar, İhracat Bedelleri Tebliği), 5549 sayılı Kanun (yolcunun gümrüğe nakit açıklaması dahil), 815 sayılı Kabotaj Kanunu, Hariçte İşleme Tebliği (2007/5), Dahilde İşleme Tebliği (2006/12).
+- 13 konu, 68 soru. Akademi’de artık 70 ders, 1455 soru var.
+
 ## 24.12.2026: Akademi’ye transit ve TIR dersleri
 
 - Gümrük Genel Tebliği (Transit Rejimi) (Seri No: 4) ve Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1) dersleri eklendi: 8 konu, 40 soru. Akademi’de artık 65 ders, 1387 soru var.
