@@ -158,10 +158,12 @@ function soruBankasi(mod, a) {
 // ---- Çıkmış sorular
 const ERISIM = { acik: 'Herkese açık', giris: 'Giriş gerektirir', belirsiz: 'Erişimi doğrulanmadı' };
 function cikmisEkrani() {
-  const yillar = [...new Set(D.cikmis.kayitlar.map(x => x.yil))].sort((a, b) => b - a), resmi = D.sorular.filter(s => s.etiket === 'resmi');
+  const asil = D.cikmis.kayitlar.filter(x => x.sinav !== 'baska'), baska = D.cikmis.kayitlar.filter(x => x.sinav === 'baska'), yillar = [...new Set(asil.map(x => x.yil))].sort((a, b) => b - a), resmi = D.sorular.filter(s => s.etiket === 'resmi');
+  const arsiv = kayitlar => kutu('ul', 'ak-arsiv', ...kayitlar.map(x => kutu('li', '', disBag(x.ad, x.kaynak), el('small', [x.kurum, x.kadro, ERISIM[x.erisim], 'son kontrol ' + tarihTr(x.kontrol)].filter(Boolean).join(' · ')), x.not ? el('p', x.not) : null)));
   return sayfa('Çıkmış Sorular', D.cikmis.aciklama, el('p', D.cikmis.telif, 'ak-not'),
     resmi.length ? kutu('section', 'panel', el('h2', 'Çözümlü resmî sorular'), ...resmi.map(s => kutu('details', 'ak-ornek', el('summary', `${s.sinav.yil} · ${s.sinav.kadro} · ${s.sinav.no}. soru`), ...soruBasi(s), siklar(s, { sonuc: true }), cozum(s)))) : null,
-    ...yillar.map(y => kutu('section', 'panel', el('h2', String(y)), kutu('ul', 'ak-arsiv', ...D.cikmis.kayitlar.filter(x => x.yil === y).map(x => kutu('li', '', disBag(x.ad, x.kaynak), el('small', [x.kurum, x.kadro, ERISIM[x.erisim], 'son kontrol ' + tarihTr(x.kontrol)].filter(Boolean).join(' · ')), x.not ? el('p', x.not) : null))))));
+    ...yillar.map(y => kutu('section', 'panel', el('h2', String(y)), arsiv(asil.filter(x => x.yil === y)))),
+    baska.length ? kutu('section', 'panel', el('h2', 'Başka sınavlardan açık resmî sorular'), el('p', 'Bunlar görevde yükselme sınavı değildir. Bakanlığın sitesinde giriş istemeden açılan, konusu yakın sınavlardır.'), arsiv(baska)) : null);
 }
 
 // ---- Deneme sınavı

@@ -250,5 +250,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Gerçek çıkmış sorularla hazırlanan sorular hiçbir zaman karıştırılmasın; gerçek soru uydurulmasın; giriş isteyen sitelerin koruması aşılmasın. (kural)
 - Doğrulanamayan bilgiyle ve iki doğru cevabı olabilecek soruyla soru yazılmasın. (kural; `scripts/akademi-denetle.mjs`)
 - İlk sürüm bitince yayımlansın. (proje sahibi 24.12.2026’da onayladı)
-- Her konuda en az 1000 soru hedeflensin, ama sayıyı tutturmak için gereksiz soru eklenmesin. (sürüyor: ilk sürümde 96 soru)
-- Açık: sınavın diğer ortak ve özel konuları; 2018 ve 2020 sınavlarının resmî soru ve cevapları.
+- Her konuda en az 1000 soru hedeflensin, ama sayıyı tutturmak için gereksiz soru eklenmesin. (sürüyor: ilk sürümde 96, 24.12.2026’daki ilk ek partiyle 202 soru; 1000 hedefi ders başına alındı)
+- Açık: sınavın diğer ortak ve özel konuları; 2018 ve 2020 sınavlarının resmî soru ve cevapları (resmî adresleri 24.12.2026’da açılmıyordu).
