@@ -1,0 +1,270 @@
+{
+ "id": "koopbis",
+ "ad": "Kooperatif Bilgi Sistemi Yönetmeliği",
+ "kisa": "Kooperatif Bilgi Sistemi",
+ "belge": "7.5.39276",
+ "aciklama": "KOOPBİS: sorumlular, yetkili, süreler ve ortakların erişimi.",
+ "konular": [
+  {
+   "id": "koopbis",
+   "ad": "Kooperatif Bilgi Sistemi",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "16",
+    "17"
+   ],
+   "amac": "Kooperatif bilgilerinin hangi sistemde tutulduğunu, bilgileri kimin işlediğini ve ortakların neyi görebildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Ne işe yarar?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "KOOPBİS, kooperatiflerin kayıtlarını tek yerde toplayan elektronik sistemdir. Ticaret sicili kayıtları, finansal tablolar, taşınmazlar, raporlar, genel kurul evrakı ve ortak bilgileri burada tutulur.",
+      "Sistem denetimi kolaylaştırır ve ortağın hakkını korur. Kurulması ve yönetimi Ticaret Bakanlığının görevidir. Kayıtların izlenmesini kooperatifin türüne göre ilgili genel müdürlük ve il müdürlüğü yapar."
+     ]
+    },
+    {
+     "b": "Bilgileri kim işler?",
+     "m": [
+      "6",
+      "10"
+     ],
+     "p": [
+      "Bilgi ve belgenin tam ve zamanında işlenmesinden yönetim kurulu üyeleri sorumludur. Her üye sistemde işlem yapabilir.",
+      "Kurul, bu işleri yürütmesi için bir ya da daha çok yetkili belirleyebilir. Yetkilinin ortak olması gerekmez. Atama talebi il müdürlüğüne iletilir."
+     ],
+     "ornek": "Kooperatif muhasebecisini yetkili atamış ve kayıt eksik kalmışsa yönetim kurulu “iş muhasebecinindi” diyerek sorumluluktan kurtulamaz."
+    },
+    {
+     "b": "Süreler",
+     "m": [
+      "7",
+      "8",
+      "11"
+     ],
+     "p": [
+      "Yeni ortak, kabul kararından sonra en geç on beş gün içinde kaydedilir. Bu kayıt ortağın genel kurula katılmasını engelleyecek kadar geciktirilemez.",
+      "Organlardaki ve hukuki durumdaki değişiklik on beş gün içinde il müdürlüğüne bildirilir. İl müdürlüğü bunu üç iş günü içinde sisteme işler."
+     ],
+     "ornek": "Ortaklığa kabul kararı 1 Nisan’da alınmışsa kayıt en geç 16 Nisan’da yapılmalıdır."
+    },
+    {
+     "b": "Ortak ne görebilir?",
+     "m": [
+      "12",
+      "13",
+      "14",
+      "16"
+     ],
+     "p": [
+      "Ortak e-Devlet Kapısından girer. Yıllık raporu, bilançoyu ve denetim raporlarını genel kuruldan en az on beş gün önce inceleyebilir. Genel kurula katılabilecek ortakların listesini de görür.",
+      "Genel kurulda yalnız KOOPBİS’ten alınan ortaklar listesi kullanılır. Listede olmayan kişi toplantıya katılamaz."
+     ],
+     "dikkat": "Elle hazırlanmış ortaklar listesi genel kurulda kullanılamaz."
+    }
+   ],
+   "temel": [
+    "KOOPBİS, kooperatiflerin ortak elektronik kayıt sistemidir.",
+    "Sistemi Ticaret Bakanlığı kurar.",
+    "Bilgilerin güncelliğinden yönetim kurulu üyeleri sorumludur."
+   ],
+   "sinav": [
+    "Yönetim kurulu üyelerinin her biri sistemde işlem yapabilir (m.10).",
+    "KOOPBİS yetkilisinin kooperatif ortağı olması gerekmez (m.10).",
+    "Yetkili atanması yönetim kurulunun sorumluluğunu kaldırmaz (m.10).",
+    "Yeni ortağın bilgisi en geç on beş gün içinde işlenir (m.11).",
+    "Ortak sisteme e-Devlet Kapısından girer (m.13).",
+    "Ortak, yıllık raporları genel kuruldan en az on beş gün önce inceleyebilir (m.13).",
+    "Genel kurula yalnız KOOPBİS’ten alınan listedeki ortaklar katılır (m.16)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "İlgili bakanlık kooperatifin türüne göre değişir. Tarımsal kooperatifte Tarım ve Orman, yapı kooperatifinde Çevre, Şehircilik ve İklim Değişikliği, öbürlerinde Ticaret Bakanlığıdır."
+    },
+    {
+     "m": "10",
+     "p": "Yetkili yalnız sistemdeki işlemleri yapar. Kooperatifi yönetme yetkisi kazanmaz."
+    },
+    {
+     "m": "16",
+     "p": "Sisteme girilemiyorsa işler tutanakla elle yapılır, sonra elektronik ortama aktarılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hangi kooperatif, hangi bakanlık?",
+     "basliklar": [
+      "Kooperatif",
+      "İlgili bakanlık"
+     ],
+     "satirlar": [
+      [
+       "Tarımsal amaçlı",
+       "Tarım ve Orman Bakanlığı"
+      ],
+      [
+       "Yapı",
+       "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı"
+      ],
+      [
+       "Diğerleri",
+       "Ticaret Bakanlığı"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Yeni ortağın kaydı",
+       "En geç 15 gün"
+      ],
+      [
+       "Ortak bilgisinin güncellenmesi",
+       "En geç 15 gün"
+      ],
+      [
+       "Organ değişikliğinin il müdürlüğüne bildirilmesi",
+       "En geç 15 gün"
+      ],
+      [
+       "İl müdürlüğünün değişikliği işlemesi",
+       "3 iş günü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "kooperatif yönetim kurulu üyeleri sorumludur",
+     "anlam": "Sorumlu."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "yönetim kurulu üyelerinin hukuki ve cezai sorumluluğunu ortadan kaldırmaz",
+     "anlam": "Yetkili."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "KOOPBİS’e erişim e-Devlet Kapısı üzerinden gerçekleştirilir",
+     "anlam": "Erişim."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "Bu listede kayıtlı olmayan kişiler genel kurul toplantısına katılamaz",
+     "anlam": "Liste."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "koopbis-koopbis-k1",
+     "deste": "makam",
+     "on": "KOOPBİS’i kim kurar?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "5"
+    },
+    {
+     "id": "koopbis-koopbis-k2",
+     "deste": "makam",
+     "on": "Bilgilerin güncelliğinden kim sorumludur?",
+     "arka": "Yönetim kurulu üyeleri",
+     "m": "6"
+    },
+    {
+     "id": "koopbis-koopbis-k3",
+     "deste": "sure",
+     "on": "Yeni ortak kaç gün içinde kaydedilir?",
+     "arka": "En geç on beş",
+     "m": "11"
+    },
+    {
+     "id": "koopbis-koopbis-k4",
+     "deste": "kavram",
+     "on": "Ortak sisteme nereden girer?",
+     "arka": "e-Devlet Kapısı",
+     "m": "13"
+    },
+    {
+     "id": "koopbis-koopbis-k5",
+     "deste": "makam",
+     "on": "Yapı kooperatifinde ilgili bakanlık?",
+     "arka": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+     "m": "4"
+    },
+    {
+     "id": "koopbis-koopbis-k6",
+     "deste": "sure",
+     "on": "İl müdürlüğü değişikliği kaç iş gününde işler?",
+     "arka": "Üç",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "KOOPBİS’i kimler kullanır?",
+    "merkez": "KOOPBİS",
+    "gruplar": [
+     {
+      "ad": "Kooperatif",
+      "ogeler": [
+       "Yönetim kurulu",
+       "KOOPBİS yetkilisi",
+       "Denetçi"
+      ]
+     },
+     {
+      "ad": "Ortak",
+      "ogeler": [
+       "Raporları inceler",
+       "Listeyi görür"
+      ]
+     },
+     {
+      "ad": "Kamu",
+      "ogeler": [
+       "Genel müdürlük",
+       "İl müdürlüğü"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Kooperatifte 15 gün, il müdürlüğünde 3 iş günü."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yetkili tuşa basar, sorumluluk kurulda kalır."
+    }
+   ],
+   "tuzak": [
+    "KOOPBİS yetkilisi atamak yönetim kurulunu sorumluluktan kurtarmaz.",
+    "Yetkili ortak olmak zorunda değildir."
+   ]
+  }
+ ]
+}

@@ -1414,19 +1414,24 @@
        "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği",
+       "ders": "esnafkurul"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Sicil Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar Sicil Yönetmeliği",
+       "ders": "esnafsicil"
       },
       {
-       "ad": "Ahilik Haftası Kutlamaları Yönetmeliği"
+       "ad": "Ahilik Haftası Kutlamaları Yönetmeliği",
+       "ders": "ahilik"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarınca Yapılacak Mesleki Eğitim Uygulamalarının Düzenlenmesine Dair Yönetmelik"
+       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarınca Yapılacak Mesleki Eğitim Uygulamalarının Düzenlenmesine Dair Yönetmelik",
+       "ders": "esnafegitim"
       },
       {
-       "ad": "Esnaf ve Sanatkarlarca Üretilen Mal ve Hizmetlerin Fiyat Tarifeleri Hakkında Yönetmelik"
+       "ad": "Esnaf ve Sanatkarlarca Üretilen Mal ve Hizmetlerin Fiyat Tarifeleri Hakkında Yönetmelik",
+       "ders": "esnaftarife"
       },
       {
        "ad": "Esnaf ve Sanatkar ile Tacir ve Sanayicinin Ayrımına İlişkin Karar"
@@ -1444,19 +1449,23 @@
        "ad": "Kooperatifçilik Proje Destek Yönetmeliği"
       },
       {
-       "ad": "Kooperatifçilik Eğitimi Yönetmeliği"
+       "ad": "Kooperatifçilik Eğitimi Yönetmeliği",
+       "ders": "koopegitim"
       },
       {
-       "ad": "Kooperatif Bilgi Sistemi Yönetmeliği"
+       "ad": "Kooperatif Bilgi Sistemi Yönetmeliği",
+       "ders": "koopbis"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Genel Kurul Toplantılarının Usul ve Esasları ile Bu Toplantılarda Bulundurulacak Bakanlık Temsilcisinin Nitelik ve Görevleri Hakkında Yönetmelik"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Genel Kurul Toplantılarının Usul ve Esasları ile Bu Toplantılarda Bulundurulacak Bakanlık Temsilcisinin Nitelik ve Görevleri Hakkında Yönetmelik",
+       "ders": "koopgenelkurul"
       },
       {
        "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik"
       },
       {
-       "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik"
+       "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik",
+       "ders": "koopegks"
       },
       {
        "ad": "Kooperatifler ve Üst Kuruluşlarının Yönetim Kurulu Üyeleri ve Denetçileri İle Bunların Eş ve Hısımlarının Bağdaşmayan Görevlerine İlişkin Tebliğ"
@@ -1537,37 +1546,46 @@
        "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği",
+       "ders": "esnafkurul"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Sicil Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar Sicil Yönetmeliği",
+       "ders": "esnafsicil"
       },
       {
-       "ad": "Ahilik Haftası Kutlamaları Yönetmeliği"
+       "ad": "Ahilik Haftası Kutlamaları Yönetmeliği",
+       "ders": "ahilik"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarınca Yapılacak Mesleki Eğitim Uygulamalarının Düzenlenmesine Dair Yönetmelik"
+       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarınca Yapılacak Mesleki Eğitim Uygulamalarının Düzenlenmesine Dair Yönetmelik",
+       "ders": "esnafegitim"
       },
       {
-       "ad": "Esnaf ve Sanatkarlarca Üretilen Mal ve Hizmetlerin Fiyat Tarifeleri Hakkında Yönetmelik"
+       "ad": "Esnaf ve Sanatkarlarca Üretilen Mal ve Hizmetlerin Fiyat Tarifeleri Hakkında Yönetmelik",
+       "ders": "esnaftarife"
       },
       {
        "ad": "Kooperatifçilik Proje Destek Yönetmeliği"
       },
       {
-       "ad": "Kooperatifçilik Eğitimi Yönetmeliği"
+       "ad": "Kooperatifçilik Eğitimi Yönetmeliği",
+       "ders": "koopegitim"
       },
       {
-       "ad": "Kooperatif Bilgi Sistemi Yönetmeliği"
+       "ad": "Kooperatif Bilgi Sistemi Yönetmeliği",
+       "ders": "koopbis"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Genel Kurul Toplantılarının Usul ve Esasları ile Bu Toplantılarda Bulundurulacak Bakanlık Temsilcisinin Nitelik ve Görevleri Hakkında Yönetmelik"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Genel Kurul Toplantılarının Usul ve Esasları ile Bu Toplantılarda Bulundurulacak Bakanlık Temsilcisinin Nitelik ve Görevleri Hakkında Yönetmelik",
+       "ders": "koopgenelkurul"
       },
       {
        "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik"
       },
       {
-       "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik"
+       "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik",
+       "ders": "koopegks"
       },
       {
        "ad": "Kooperatif ve Üst Kuruluşlarının Olağan Genel Kurul Toplantılarının Birleştirilerek Yapılması Hakkında Tebliğ"

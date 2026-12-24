@@ -165,3 +165,12 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `5910` 5910 TİM ve İhracatçı Birlikleri | – | |
 | `daimigorev` Yurt Dışı Daimî Görev | – | |
 | `ickontrolyon` Kamu İç Kontrol | – | |
+| `esnafsicil` Esnaf ve Sanatkâr Sicili | – | |
+| `esnaftarife` Esnaf Fiyat Tarifeleri | – | |
+| `esnafkurul` Esnaf ve Tacir Ayrımı Kurulu | – | |
+| `ahilik` Ahilik Haftası | – | |
+| `esnafegitim` Esnaf Meslek Eğitimi | – | |
+| `koopbis` Kooperatif Bilgi Sistemi | – | |
+| `koopegitim` Kooperatifçilik Eğitimi | – | |
+| `koopegks` Kooperatif Elektronik Genel Kurul | – | |
+| `koopgenelkurul` Kooperatif Genel Kurulu ve Temsilci | – | |

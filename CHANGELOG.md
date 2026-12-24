@@ -7,6 +7,11 @@
 - Yöntem seçimi, kıymet şüphesinde izlenecek adımlar, navlun bölme, amortisman, indirgeme, ceza, tamamlayıcı beyan günü ve ihracat aralığı hesapları var.
 - Madde numarasına dokununca resmî metin açılır. Gümrük Kanunu, Gümrük Yönetmeliği ve Gümrük Genel Tebliği (Gümrük Kıymeti) (Seri No: 2) maddeleri `data/mevzuat-metin.js` dosyasına eklendi; Kanun’un 180. maddesinin sonuna karışan bölüm başlığı çıkarıldı.
 
+## 24.12.2026: Akademi’ye esnaf ve kooperatif dersleri
+
+- Dokuz yeni ders: Esnaf ve Sanatkâr Sicili, Esnaf Fiyat Tarifeleri, Esnaf ve Tacir Ayrımı Kurulu, Ahilik Haftası, Esnaf Meslek Eğitimi, Kooperatif Bilgi Sistemi, Kooperatifçilik Eğitimi, Kooperatif Elektronik Genel Kurul, Kooperatif Genel Kurulu ve Bakanlık Temsilcisi.
+- 11 konu, 63 soru. Akademi’de artık 142 ders, 2170 soru var.
+
 ## 24.12.2026: Akademi’ye altı ders daha
 
 - Yeni dersler: Serbest Bölgeler Uygulama Yönetmeliği, Gümrük Laboratuvarları, Resmi Mühür, 5910 (TİM ve İhracatçı Birlikleri), Yurt Dışında Daimî Görev, Kamu İç Kontrol Yönetmeliği.
