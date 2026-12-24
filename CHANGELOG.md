@@ -3,7 +3,7 @@
 ## 24.12.2026: Akademi’ye Sayıştay, iş hukuku, basın ve trafik dersleri
 
 - Yedi yeni ders: Sayıştay Kanunu, İş Kanunu, Toplu İş Sözleşmesi ve Grev (6356), Basın Kanunu, Karayolları Trafik Kanunu, Trafik İşaretleri, Akreditasyon Yönetmeliği.
-- 13 konu, 85 soru. Akademi’de artık 157 ders, 2317 soru var.
+- 15 konu, 85 soru. Akademi’de artık 157 ders, 2317 soru var.
 - Her yıl değişen para cezası tutarları derslere yazılmadı.
 
 ## 24.12.2026: Akademi’ye afet, gizlilik ve stratejik plan dersleri
