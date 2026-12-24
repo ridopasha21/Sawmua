@@ -1,6 +1,7 @@
 // Bavul Röntgeni: bagaj kurma, yerleştirme, görülebilirlik denetimi ve dokunulan yeri bulma (DOM’suz).
 import { MODEL } from '../data/xray/modeller.js';
 import { ESYA, SENARYO } from '../data/xray/esyalar.js';
+import { MIKTAR, muafiyetKur, muafiyetliMi } from './xray-muafiyet.js';
 import { algila, donusum, izdusur, KOYU, Kurucu, yay, yuvarlak } from './xray-motor.js';
 
 export const OLCEK = 20, GEN = 1240, DER = 880, YAN = 580; // piksel/cm; üstten görüntü 62 × 44 cm, önden görüntü 62 × 29 cm
@@ -16,7 +17,7 @@ export const esya = Object.freeze(Object.fromEntries(ESYA.map(e => [e.id, e])));
 
 /** Hangi eşyalar: senaryonun eşyası daha sık, orta ve zorda benzerler birlikte gelir. Son oynananlar geri plana düşer. */
 export function esyaSec(seviye, senaryo, r = Math.random, son = []) {
-  const S = SEVIYE[seviye], agir = new Set(senaryo.agir.split(' ')), eski = new Set(son), sira = ESYA.filter(e => e.seviye <= S.en).map(e => ({ e, p: r() ** (1 / ((agir.has(e.id) ? 3.2 : 1) * (eski.has(e.id) ? .35 : 1))) })).sort((a, b) => b.p - a.p).map(x => x.e), out = [];
+  const S = SEVIYE[seviye], agir = new Set(senaryo.agir.split(' ')), eski = new Set(son), sira = ESYA.filter(e => e.seviye <= S.en).map(e => ({ e, p: r() ** (1 / ((agir.has(e.id) ? 3.2 : 1) * (muafiyetliMi(e.id) ? 1.7 : 1) * (eski.has(e.id) ? .35 : 1))) })).sort((a, b) => b.p - a.p).map(x => x.e), out = [];
   while (sira.length) { const e = sira.shift(); out.push(e.id); if (seviye !== 'kolay' && r() < .45) { const b = karistir(e.benzer, r).find(i => sira.some(x => x.id === i)); if (b) { sira.splice(sira.findIndex(x => x.id === b), 1); out.push(b); } } }
   return out;
 }
@@ -86,6 +87,8 @@ const maske = z => { const m = new Uint8Array(z.w * z.h); for (let i = 0; i < m.
 
 // İri eşya boş bavula sığar; küçükler sonra çevresine ve üstüne gelir.
 const IRI = new Set('laptop tablet mont kot drone lokma matkap fon kulaklik tansiyon ayakkabi topuklu piston semsiye sigara devrekarti'.split(' '));
+/** İlk n eşyanın yarısından çoğunda miktar sorulabilir ki bavul karışık olsun; aynı Ek-9 satırı bir kez sayılır. */
+const karisikOlsun = (d, n) => { d = [...d]; const satir = x => MIKTAR[x] && (MIKTAR[x].ek9 ?? (esya[x].ek9 === 'kucuk-ev' ? x : esya[x].ek9)), var_ = () => new Set(d.slice(0, n).map(satir).filter(Boolean)); for (let i = n - 1; i >= 0 && var_().size < Math.max(2, n * .55); i--) { const s = var_(), j = d.findIndex((x, y) => y >= n && satir(x) && !s.has(satir(x))); if (j < 0) break; if (!MIKTAR[d[i]]) [d[i], d[j]] = [d[j], d[i]]; } return d; };
 const buyukOnce = (d, n) => { const bas = d.slice(0, n); return [...bas.filter(i => IRI.has(i)), ...bas.filter(i => !IRI.has(i)), ...d.slice(n)]; };
 
 /** Bir bavul kurar. Parça parça çalışır ki tarama animasyonu takılmasın; ilerleme 0–1 arası bildirilir.
@@ -97,7 +100,7 @@ export async function bavulKur(seviye, { r = Math.random, son = [], bekle = null
   await ara(.05); const ust = [new Float32Array(GEN * DER), new Float32Array(GEN * DER)], yan = [new Float32Array(GEN * YAN), new Float32Array(GEN * YAN)], toplam = new Float32Array(KW * KH), sayi = new Int16Array(KW * KH);
   const bz = izdusur(bp.kati, donusum(), 'ust', OLCEK); kat(bz, ...ust, GEN, DER, bz.x + GEN / 2, bz.y + DER / 2); for (let y = 0; y < DER; y++) for (let x = 0; x < GEN; x++) { const i = y * GEN + x; toplam[(y / H | 0) * KW + (x / H | 0)] += KOYU(ust[0][i], ust[1][i]) / (H * H); }
   const by = izdusur(bp.kati, donusum(), 'yan', OLCEK); kat(by, ...yan, GEN, YAN, by.x + GEN / 2, by.y + YAN / 2); await ara(.14);
-  const yuk = new Float32Array(64 * 46), konan = [], aday = buyukOnce(esyaSec(seviye, senaryo, r, son), hedef); let alan = 0, buyuk = 0, deneme = 0; const icAlan = (bw - 3) * (bd - 3);
+  const yuk = new Float32Array(64 * 46), konan = [], aday = buyukOnce(karisikOlsun(esyaSec(seviye, senaryo, r, son), hedef), hedef); let alan = 0, buyuk = 0, deneme = 0; const icAlan = (bw - 3) * (bd - 3);
   for (const id of aday) {
     if (konan.length >= hedef || (deneme++ > hedef * 4 && konan.length >= S.sayi[0])) break; const p = new Kurucu(r); MODEL[id](p); let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const s of p.kati) for (let i = 0; i < s.v.length; i++) { const e = i % 3; if (s.v[i] < lo[e]) lo[e] = s.v[i]; if (s.v[i] > hi[e]) hi[e] = s.v[i]; }
     const boy = Math.max(hi[0] - lo[0], hi[1] - lo[1]), ayak = (hi[0] - lo[0]) * (hi[1] - lo[1]); if (ayak > 380 && buyuk >= 2) continue; if (konan.length && alan + ayak * .7 > icAlan * S.alan) continue;
@@ -114,10 +117,11 @@ export async function bavulKur(seviye, { r = Math.random, son = [], bekle = null
     kat(z, ...ust, GEN, DER, c.px, c.py); const u = maske(z); u.x = c.px; u.y = c.py; const zy = izdusur(p.kati, m, 'yan', OLCEK), dx = c.px - z.x, dz = Math.round(YAN / 2 - cz * OLCEK); kat(zy, ...yan, GEN, YAN, zy.x + dx, zy.y + dz); const v = maske(zy); v.x = zy.x + dx; v.y = zy.y + dz;
     konan.push({ id, k, kx: c.px / H, ky: c.py / H, ust: u, yan: v, ic: dolgu(k), icYan: dolgu(kaba(zy)) }); alan += ayak * .7; if (ayak > 380) buyuk++; await ara(.14 + .7 * konan.length / hedef);
   }
-  if (konan.length < S.sayi[0]) return bavulKur(seviye, { r, son, bekle }); // nadiren sığmaz; baştan kurulur
+  const muafiyet = konan.length < S.sayi[0] ? null : muafiyetKur(konan.map(q => q.id), seviye, r);
+  if (!muafiyet) return bavulKur(seviye, { r, son, bekle }); // nadiren sığmaz ya da karışık olmaz; baştan kurulur
   for (const q of konan) Object.assign(q, olc(q.k, q.kx, q.ky, toplam, sayi, true));
   const U = algila(...ust, GEN, DER, r); await ara(.93); const Y = algila(...yan, GEN, YAN, r); await ara(1);
-  return { seviye, senaryo, tur, acilar: { ust: { ...U, w: GEN, h: DER }, yan: { ...Y, w: GEN, h: YAN } }, esyalar: konan.map((q, no) => ({ no, id: q.id, gorunur: q.gorunur, ortme: q.ortme, ust: { ...q.ust, ic: q.ic, alan: q.k.alan }, yan: { ...q.yan, ic: q.icYan, alan: q.k.alan } })) };
+  return { seviye, senaryo, tur, muafiyet, acilar: { ust: { ...U, w: GEN, h: DER }, yan: { ...Y, w: GEN, h: YAN } }, esyalar: konan.map((q, no) => ({ no, id: q.id, gorunur: q.gorunur, ortme: q.ortme, ust: { ...q.ust, ic: q.ic, alan: q.k.alan }, yan: { ...q.yan, ic: q.icYan, alan: q.k.alan } })) };
 }
 
 /** Dokunulan noktadaki eşyalar; en olası olan başta. x, y görüntü pikseli, pay parmak payı (görüntü pikseli). Küçük eşya büyüğün üstünde öne geçer. */

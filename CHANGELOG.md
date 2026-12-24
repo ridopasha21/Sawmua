@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Bavul Röntgeni’nde amaç yine muafiyet dışı eşyayı bulmak
+
+- Eşya görüntüden tanındıktan sonra yolcunun yanındaki miktar ya da kıymet yazılır, “Muafiyet kapsamında mı?” diye sorulur; cevap Ek-9 sınırı ve madde numarasıyla açıklanır.
+- Her bavul karışıktır: muafiyete giren ve girmeyen eşya bir arada durur. Yolcunun yaşı da hesaba katılır.
+- En çok puanı kapsam dışı eşyayı bulmak kazandırır; raporda yakalanan, kaçırılan ve boşuna ayrılan eşya görünür.
+- Yakınlaştırılmış görüntüde dokunulan yerin birkaç piksel kayması düzeltildi.
+
 ## 24.12.2026: Bavul Röntgeni baştan yazıldı
 
 - Bavulun içi artık üç boyutlu eşyalardan hesaplanan röntgen görüntüsüyle gösterilir: kalınlaştıkça koyulaşma, üst üste binme, malzemeye göre renk, bavul iskeleti, fermuar ve tekerlek. Görüntüler sentetiktir ve ekranda böyle yazar; gerçek tarama kullanılmadı.
