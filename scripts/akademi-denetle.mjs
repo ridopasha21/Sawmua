@@ -28,7 +28,7 @@ const iz = metin => createHash('sha256').update(metin).digest('hex').slice(0, 12
 /** İçeriğin dayandığı bütün maddeler: "belge/madde". */
 export function dayanaklar({ dersler, sorular, sozlu }) {
   const x = new Set([...sorular, ...sozlu].map(s => s.dayanak.belge + '/' + s.dayanak.madde));
-  for (const d of dersler) for (const k of d.konular) for (const m of [...k.maddeler, ...k.kartlar.map(c => c.m), ...k.kritik.map(c => c.m), ...k.analiz.map(c => c.m)]) if (m) x.add((k.belge ?? d.belge) + '/' + m);
+  for (const d of dersler) for (const k of d.konular) for (const m of [...k.maddeler, ...k.kartlar.map(c => c.m), ...k.kritik.map(c => c.m), ...k.analiz.map(c => c.m), ...(k.anlatim ?? []).flatMap(c => c.m)]) if (m) x.add((k.belge ?? d.belge) + '/' + m);
   return [...x].sort();
 }
 export const parmaklar = (icerik, metin) => Object.fromEntries(dayanaklar(icerik).map(a => { const [b, m] = ayir(a), t = metin[b]?.get(m); return [a, t === undefined ? null : iz(t)]; }));
@@ -63,6 +63,8 @@ export function denetle(icerik, metin) {
     for (const x of ['amac', 'temel', 'sinav', 'analiz', 'uzman', 'kritik', 'kartlar', 'hafiza', 'tuzak', 'maddeler']) if (!k[x]?.length) h.push(ad + ': ' + x + ' bölümü boş');
     if (n < 5) h.push(ad + ': konuda beşten az soru var');
     for (const m of k.maddeler) if (!var_(k.belge ?? d.belge, m)) h.push(ad + ': madde metinde yok ' + m);
+    if (k.anlatim && k.anlatim.length < 4) h.push(ad + ': öğretmen anlatımı eksik');
+    for (const x of k.anlatim ?? []) { if (!x.b || !x.p?.length || !x.p.every(Boolean) || !x.m?.length) h.push(ad + ': anlatım parçası eksik ' + x.b); for (const m of x.m ?? []) if (!var_(k.belge ?? d.belge, m)) h.push(ad + ': anlatımın maddesi metinde yok ' + m); }
     for (const x of k.kritik) if (!duzMetin(metin[k.belge ?? d.belge]?.get(x.m)).includes(duzMetin(x.alinti))) h.push(ad + ': kritik hüküm alıntısı maddede geçmiyor ' + x.m);
     for (const t of k.uzman) if (t.satirlar.some(r => r.length !== t.basliklar.length)) h.push(ad + ': karşılaştırma tablosunun sütunları tutmuyor');
     for (const c of k.kartlar) { tek(c.id); if (!DESTELER[c.deste]) h.push(c.id + ': deste tanımsız'); if (!c.on || !c.arka) h.push(c.id + ': boş yüz'); if (c.m && !var_(k.belge ?? d.belge, c.m)) h.push(c.id + ': madde metinde yok ' + c.m); }

@@ -8,12 +8,100 @@
   {
    "id": "suc",
    "ad": "Kaçakçılık suçları",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "2",
     "3"
    ],
    "amac": "Üçüncü maddedeki suçları “ne yapıldı, hangi eşya ile, hangi cezayla” diye ayırt etmek. Fiilin adı değil, yapılış biçimi cezayı belirler.",
+   "anlatim": [
+    {
+     "b": "Kaçakçılık nedir, ne değildir?",
+     "m": [
+      "1",
+      "2",
+      "3"
+     ],
+     "p": [
+      "Kaçakçılık denince akla gece yarısı sınırdan geçen katırlar gelir. Kanunun baktığı şey ise daha geniştir: eşyanın gümrük denetiminden ya da vergisinden hukuka aykırı biçimde kaçırılması ve bu eşyanın sonradan ticarete sokulması. Bu yüzden suç dağ başında da, düzgün görünen bir beyannamenin arkasında da işlenebilir.",
+      "Her yanlış beyan kaçakçılık değildir. Gümrük Kanunundaki aykırılıklar kural olarak idari para cezasıyla karşılanır. Bu Kanundaki suçlar hapis ve adli para cezası gerektirir ve mahkemede görülür. Olaya bakarken iki soru sor: Fiil bu Kanunun 3. maddesindeki tanımlardan birine tam uyuyor mu? Kişi bunu bilerek mi yaptı?"
+     ],
+     "ornek": "Firma, tarife pozisyonunda gerçekten yanılmış ve eksik vergi hesaplanmış. Aldatma yoksa akla önce Gümrük Kanunu m.234 gelir. Aynı firma sahte fatura düzenleterek kıymeti düşük göstermişse artık 3/2 tartışılır."
+    },
+    {
+     "b": "3/1 ile 3/2: hiç göstermemek ve göstererek aldatmak",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Birinci fıkrada eşya gümrük işlemine hiç sokulmaz. Ceza bir yıldan beş yıla kadar hapis ve on bin güne kadar adli para cezasıdır. Eşya gümrük kapıları dışından sokulmuşsa ceza üçte birinden yarısına kadar artırılır.",
+      "İkinci fıkrada kapı doğrudur, beyanname de vardır; ama kişi aldatıcı işlem ve davranışlarla vergiyi kısmen veya tamamen ödemez. Alt sınır iki yıla çıkar, üst sınır yine beş yıldır. Kanun yalanı daha ağır görür, çünkü idarenin güveni kötüye kullanılmıştır.",
+      "İkinci fıkranın anahtarı “aldatıcı” sözcüğüdür. Verginin eksik ödenmiş olması tek başına yetmez."
+     ],
+     "ornek": "Birinci olay: TIR'ın dorsesindeki elektronik eşya gümrük memuruna hiç söylenmedi. Bu 3/1'dir. İkinci olay: aynı eşya beyan edildi ama sahte faturayla değeri çok düşük gösterildi. Bu 3/2'dir.",
+     "dikkat": "Kapı dışı artırımı yalnız birinci fıkrada yazılıdır."
+    },
+    {
+     "b": "Rejimi kötüye kullanmak: 3/3, 3/4 ve 3/6",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Eşya Türkiye'ye bir söz verilerek girmiş olabilir. “Buradan geçip gidecek” denir (transit), “işlenip çıkacak” denir (dahilde işleme), “kullanılıp geri götürülecek” denir (geçici ithalat), “şu amaçla kullanılacak” denir (muafiyet). Sözün bozulması ayrı fıkralarda düzenlenmiştir.",
+      "Transit eşyasını rejime aykırı olarak gümrük bölgesinde bırakan ve geçici ithalat ya da dahilde işleme eşyasını hile ile yurt dışına çıkmış gibi gösteren, bir yıldan üç yıla kadar hapis ve beş bin güne kadar adli para cezası alır.",
+      "Özel kanunu gereği vergiden muaf giren eşyayı amacı dışında kullandıran, satan, devreden ve bunu bilerek satın alan ya da kabul eden için ceza daha hafiftir: altı aydan iki yıla kadar hapis ve beş bin güne kadar adli para cezası."
+     ],
+     "ornek": "Transit beyanıyla İran'a gitmesi gereken eşya İstanbul'da bir depoya boşaltıldı: 3/3. Dahilde işleme izniyle gelen kumaş iç piyasada satıldı ve sahte belgeyle ihraç edilmiş gibi gösterildi: 3/4.",
+     "dikkat": "3/4'te hile aranır. Sürenin geçirilmesi kendiliğinden 3/4 değildir; Gümrük Kanunundaki rejim ihlali cezaları gündeme gelir."
+    },
+    {
+     "b": "Kaçak eşyayı alan ve satan: 3/5",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Kaçak mal alıcı bulduğu için gelir. Bu yüzden kaçakçılığa katılmayan ama malı ticarete sokan da cezalandırılır: satın alan, satışa arz eden, satan, taşıyan, saklayan. Ceza bir yıldan üç yıla kadar hapis ve beş bin güne kadar adli para cezasıdır.",
+      "Fıkranın şartları birlikte aranır: kişi asıl suça iştirak etmemiş olacak, eşyanın bu özelliğini bilecek ve ticari amaçla davranacak. Biri eksikse bu fıkra uygulanmaz. Asıl suça iştirak varsa kişi zaten birinci ile dördüncü fıkralardaki suçtan sorumlu olur."
+     ],
+     "ornek": "Esnaf, gümrük işlemi yapılmadığını bildiği 200 saati satmak için aldı: 3/5. Bir tüketici aynı saatten birini kaçak olduğunu bilmeden kendisi için aldı: 3/5'in şartları oluşmaz."
+    },
+    {
+     "b": "Yasak eşya ve hayali ihracat: 3/7, 3/8, 3/9",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "İthali kanun gereği yasak eşyayı ülkeye sokan iki yıldan altı yıla kadar hapis ve yirmi bin güne kadar adli para cezası alır; bunu bilerek alan, satan, taşıyan ve saklayan da aynı cezayı alır. Burada ticari amaç şartı yazılmamıştır. İhracı kanun gereği yasak eşyayı çıkarmanın cezası bir yıldan üç yıla kadardır.",
+      "“Kanun gereği yasak” sözüne dikkat et. Yasak bir tebliğ gibi genel düzenleyici işlemle konulmuşsa Gümrük Kanunu m.235'teki idari para cezası düzenlemesi akla gelir.",
+      "Hayali ihracat, teşvik, sübvansiyon veya parasal iadeden yararlanmak için gerçekleşmeyen ihracatı gerçekleşmiş göstermek ya da eşyanın cinsini, miktarını, evsafını, fiyatını farklı göstermektir. Ceza bir yıldan beş yıla kadar hapistir. Beyan ile gerçek arasındaki fark yüzde onu aşmıyorsa yalnız Gümrük Kanunu hükümlerine göre işlem yapılır."
+     ],
+     "ornek": "İhracatçı 1.000 adet beyan etti, 940 adet çıktı. Fark yüzde altıdır; yalnız Gümrük Kanunu uygulanır. Kutular boş çıksaydı ve amaç iade almak olsaydı 3/9 konuşulurdu."
+    },
+    {
+     "b": "Akaryakıt, tütün ve alkol: neden ayrı?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Bu üçlüde hem vergi kaybı büyük hem sağlık riski yüksektir. Bu yüzden onuncu fıkra, önceki fıkralardaki suçların konusu akaryakıt, tütün, tütün mamulleri, makaron, yaprak sigara kâğıdı, etil alkol, metanol veya alkollü içki olduğunda cezayı yarısından iki katına kadar artırır ve üç yılın altına inmesini engeller.",
+      "Ardından gelen fıkralar piyasadaki zinciri hedef alır. Ulusal marker seviyesi geçersiz akaryakıtın ticareti iki yıldan beş yıla kadar; bandrolsüz ya da taklit bandrollü tütün ve alkolün ticari amaçla üretilmesi, bulundurulması ve satılması üç yıldan altı yıla kadar hapis gerektirir. Ürünün yurda kaçak sokulduğu anlaşılırsa onuncu fıkraya dönülür.",
+      "Bandrolün taklidini yapmak ya da gerçek bandrolü yanıltarak almak ve amaç dışında kullanmak da üç yıldan altı yıla kadar hapis cezasına bağlanmıştır."
+     ],
+     "ornek": "Büfede satılan bandrolsüz sigara: kaynağı belli değilse on sekizinci fıkra (3-6 yıl). Yurda kaçak sokulduğu anlaşılırsa onuncu fıkra.",
+     "dikkat": "Marker akaryakıtın, bandrol tütün ve alkolün işaretidir. Şıklarda yer değiştirir."
+    },
+    {
+     "b": "Teşebbüs ve eşyanın değeri",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Ceza hukukunda suç yarım kalırsa ceza genellikle iner. Bu Kanunda inmez: teşebbüs aşamasında kalan fiil tamamlanmış gibi cezalandırılır. Kaçakçılıkta yakalanma çoğu zaman tam kapıda olur; indirim uygulansaydı neredeyse her olayda ceza hafiflerdi.",
+      "Cezayı eşyanın değeri de etkiler. Değer fahişse ceza yarısından bir katına kadar artırılır. Hafifse yarısına kadar, pek hafifse üçte birine kadar indirilir. Örneğin indirimin sonuna kadar uygulandığı bir olayda üç yıllık ceza, değer pek hafifse bir yıla kadar inebilir."
+     ],
+     "ornek": "Kapıda, kontrol sırasında dorsedeki kaçak eşya bulundu; araç daha ülkeye girmemişti. “Suç tamamlanmadı, indirim gerekir” savunması 3/22 karşısında geçmez."
+    }
+   ],
    "temel": [
     "Kaçakçılığın özü, eşyayı gümrüğün gözünden kaçırmaktır. Hiç göstermeden sokarsan birinci fıkra, gösterip yalanla vergisini ödemezsen ikinci fıkra uygulanır.",
     "Kapı dışından sokmak cezayı artırır. Kaçak eşyayı kendisi sokmayan ama bilerek ve ticaret için alıp satan, taşıyan, saklayan da suçludur.",
@@ -25,7 +113,7 @@
     "Transit eşyasını gümrük bölgesinde bırakma ve geçici ithalat ile dahilde işleme eşyasını hileyle çıkmış gösterme: 1-3 yıl (m.3/3, 3/4).",
     "İthali kanunla yasak eşya: 2-6 yıl ve yirmi bin güne kadar (m.3/7).",
     "Hayali ihracat: 1-5 yıl; fark %10’u aşmıyorsa yalnız Gümrük Kanunu uygulanır (m.3/9).",
-    "Teşebbüs tamamlanmış gibi cezalandırılır (m.3/22). Değer fahişse yarıdan bir kata kadar artırım, hafifse yarıya, pek hafifse üçte bire kadar indirim (m.3/23)."
+    "Teşebbüs tamamlanmış gibi cezalandırılır (m.3/22). Değer fahişse yarıdan bir kata kadar artırım, hafifse ceza yarısına, pek hafifse üçte birine kadar iner (m.3/23)."
    ],
    "analiz": [
     {
@@ -378,13 +466,87 @@
   {
    "id": "nitelikli",
    "ad": "Nitelikli hâller ve etkin pişmanlık",
-   "dk": 25,
+   "dk": 30,
    "maddeler": [
     "4",
     "5",
     "13"
    ],
    "amac": "Cezayı artıran hâlleri oranlarıyla, cezayı azaltan ya da kaldıran pişmanlığı da zaman çizgisiyle öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Aynı suç, farklı ağırlık",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Üçüncü madde “ne yaptın?” sorusunu cevaplar. Dördüncü madde “nasıl, kimlerle ve hangi sıfatla yaptın?” diye sorar. Cevap cezayı artırabilir.",
+      "Örgüt faaliyeti çerçevesinde işlenirse ceza iki kat, üç veya daha fazla kişi birlikte işlerse yarı oranında artar. Örgüt, süreklilik ve iş bölümü olan bir yapıdır; üç kişinin bir kez bir araya gelmesi kendiliğinden örgüt sayılmaz.",
+      "Suç bir tüzel kişinin faaliyeti çerçevesinde veya yararına işlenirse tüzel kişiye özgü güvenlik tedbirleri uygulanır. Şirket hapse girmez, ama şirket hakkında tedbir kararı verilir."
+     ],
+     "ornek": "Üç arkadaş bir defalık anlaşıp birlikte kaçak eşya getirdi: yarı oranında artırım. Yıllardır görev paylaşımıyla çalışan bir yapı aynı işi yaptı ve örgüt olduğu ispatlandı: iki kat artırım.",
+     "dikkat": "“Üç kişi” yarı, “örgüt” iki kat. Sayılar kolayca yer değiştirir."
+    },
+    {
+     "b": "Memur ve meslek sahibi için özel kurallar",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Kaçakçılığı önlemek, izlemek, araştırmak ve soruşturmakla görevli kişi suçu kendisi işlerse ceza yarı oranında artar. Meslek ve sanatının sağladığı kolaylıktan yararlanan kişi için de aynı artırım vardır; bu kişinin memur olması gerekmez.",
+      "Önlemekle, izlemekle veya araştırmakla görevli kişi suçu işlemeyip kasten göz yumarsa işlenen suçun müşterek faili sayılır. Burada kritik sözcük kasttır. Dalgınlıkla, yoğunlukta ya da yanlış değerlendirmeyle gözden kaçırmak bu fıkranın konusu değildir; bunun disiplin yönü ayrıca değerlendirilebilir."
+     ],
+     "ornek": "Memur, dorsedeki gizli bölmeyi gördü ve tanıdığı için aracı bıraktı: müşterek fail. Memur bölmeyi hiç fark etmedi: kasıt yoktur, bu fıkra uygulanmaz."
+    },
+    {
+     "b": "Sahte belge, tehlikeli eşya ve kamuoyuna ilan",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Kaçakçılık sahte belgeyle işlenmişse kişi iki ayrı suçtan ceza alır: kaçakçılık ve belgede sahtecilik. Biri diğerinin içinde erimez.",
+      "Eşya Devletin siyasi, iktisadi veya askerî güvenliğini bozacak ya da çevre veya toplum sağlığını tehdit edecek nitelikteyse, fiil daha ağır bir suç oluşturmadıkça hapis cezası on yıldan az olamaz.",
+      "Kaçak akaryakıt satışı, belgelere aykırı tank veya düzenekle yapılırsa cezalar iki kat artırılır. Tütün, alkol, akaryakıt, uyuşturucu, silah, elektronik eşya, canlı hayvan ve belli gıda maddelerinin kaçakçılığında mahkûmiyeti kesinleşenler ise Bakanlıkça kamuoyuna ilan edilebilir; bu zorunlu değil, takdire bağlıdır."
+     ],
+     "dikkat": "“On yıldan az olamaz” bir alt sınırdır, sabit ceza değildir."
+    },
+    {
+     "b": "Etkin pişmanlık: haber vererek",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Kanun, suçu çözmeye yardım edene kapı açar. Resmî makamlar haber almadan önce fiili, öteki failleri ve eşyanın saklandığı yeri bildiren iştirakçi, verdiği bilgi faillerin yakalanmasını veya eşyanın ele geçirilmesini sağlarsa cezalandırılmaz.",
+      "İki şart da önemlidir: bilgi önce gelmeli ve işe yaramalıdır. Haber alındıktan sonra yardım eden için kapı kapanmaz ama daralır: fiilin bütünüyle ortaya çıkmasına hizmet ederse cezası üçte iki oranında iner."
+     ],
+     "ornek": "Kişi depoyu haber verdi ama eşya bir gün önce başka yere taşınmıştı ve kimse yakalanamadı. Bilgi sonuç sağlamadığı için cezasızlık şartı oluşmaz."
+    },
+    {
+     "b": "Etkin pişmanlık: ödeyerek",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "İkinci yol paradır. Kişi, eşyanın gümrüklenmiş değerinin iki katını Devlet Hazinesine öderse cezası iner: soruşturma bitene kadar öderse yarı, dava açıldıktan sonra hüküm verilene kadar öderse üçte bir oranında.",
+      "Bu yolu şüpheliye soruşturmada Cumhuriyet savcısı ihtar eder; savcı ihtar etmediyse kovuşturmada hâkim ihtar eder.",
+      "Üç hâlde bu yol kapalıdır: suç ithali kanunla yasak eşyaya ilişkinse (3/7), kişi mükerrirse, suç örgüt faaliyeti çerçevesinde işlenmişse. Haber vererek pişmanlık bu üç sınırlamaya bağlanmamıştır."
+     ],
+     "ornek": "CIF kıymeti 60.000, vergileri 40.000 lira olan kaçak eşyada gümrüklenmiş değer 100.000 liradır. Ödenecek tutar 200.000 liradır. Soruşturmada öderse ceza yarı oranında, davada hükme kadar öderse üçte bir oranında iner.",
+     "dikkat": "İki kat, vergi ya da CIF değil gümrüklenmiş değer üzerinden hesaplanır."
+    },
+    {
+     "b": "Ceza kalktı diye eşya geri verilir mi?",
+     "m": [
+      "5",
+      "13"
+     ],
+     "p": [
+      "Hayır. Etkin pişmanlık kişiyle ilgilidir, eşyayla değil. Ceza verilmemesi ya da davanın düşmesi, suç konusu eşyanın müsaderesine engel olmaz.",
+      "Hükümdeki “sadece suç konusu eşya ile ilgili olarak” sözü önemlidir: engel olmama kuralı eşya için yazılmıştır, taşıtı kapsadığı söylenemez."
+     ],
+     "ornek": "Suçu haber verip ceza almayan kişi, depoda yakalanan kaçak sigaraların kendisine verilmesini isteyemez."
+    }
+   ],
    "temel": [
     "Suçu kimlerle ve hangi sıfatla işlediğin cezayı değiştirir. Örgütle işlersen ceza iki kat artar, üç kişi birlikte işlerseniz yarı artar. Seni durdurmakla görevli kişiysen yine yarı artar.",
     "Pişmanlıkta saat önemlidir. Kimse duymadan haber verir ve yakalanmayı sağlarsan ceza yoktur. Duyulduktan sonra yardım edersen ceza üçte iki iner.",
@@ -635,7 +797,7 @@
   {
    "id": "elkoyma",
    "ad": "Arama, elkoyma, müsadere ve tasfiye",
-   "dk": 25,
+   "dk": 30,
    "maddeler": [
     "9",
     "10",
@@ -645,6 +807,89 @@
     "16"
    ],
    "amac": "Kaçak eşya ve taşıt bulunduğunda atılacak adımları, sürelerini ve taşıtın hangi koşulda müsadere edileceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Üç kelimeyi ayır: elkoyma, müsadere, tasfiye",
+     "m": [
+      "9",
+      "13",
+      "16"
+     ],
+     "p": [
+      "Elkoyma, eşyanın soruşturma için geçici olarak alınmasıdır; mülkiyet henüz değişmez. Müsadere, mahkeme kararıyla mülkiyetin Devlete geçmesidir. Tasfiye ise eşyanın satış, tahsis veya imha gibi bir yolla elden çıkarılmasıdır.",
+      "Sıra çoğunlukla elkoyma, tasfiye, müsadere biçiminde işler. Tasfiyenin müsadere kararından önce yapılması şaşırtmasın: eşya beklerken çürür, değer kaybeder, depo dolar. Satılırsa bedeli emanete alınır, sonuca göre kime ait olduğuna bakılır."
+     ],
+     "ornek": "Yakalanan 5 ton muz, dava iki yıl sürecek diye bekletilmez. Tasfiye edilir, bedel emanet hesabında durur."
+    },
+    {
+     "b": "Arama: kural ve gümrük istisnası",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Genel kural, arama ve elkoymanın Ceza Muhakemesi Kanununa göre yapılmasıdır; yani kural olarak hâkim kararı, gecikmesinde sakınca olan hâllerde kanunun gösterdiği makamın yazılı emri gerekir.",
+      "Gümrük salonları ve gümrük kapıları özel yerlerdir. Buralarda kaçak eşya sakladığından kuşkulanılan kişinin üzeri, eşyası, yükü ve aracı gümrük kontrolü amacıyla gümrük görevlilerince aranabilir. Kaçak eşya bulunursa derhal elkonulur.",
+      "Belirlenen kapı ve yolların dışından gümrük bölgesine girmek, çıkmak ve geçmek yasaktır. Buralarda rastlanan kişi ve taşıtlar durdurulur ve aranır."
+     ],
+     "ornek": "Havalimanı gümrük salonunda, valizinde kaçak eşya olduğundan kuşkulanılan yolcunun valizini gümrük memuru arayabilir. Aynı memur şehir merkezindeki bir dükkânı bu fıkraya dayanarak arayamaz; genel kurallar geçerlidir.",
+     "dikkat": "İstisnanın sınırını iki sözcük çizer: yer (salon ve kapı) ve kuşku."
+    },
+    {
+     "b": "Taşıt: alıkonulan ve alıkonulmayan",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Suçta kullanılan taşıta elkonulur. Sonra taşıtın sahibine bırakılıp bırakılmayacağı ayrılır. Üç hâlde taşıt alıkonulur: gizli tertibat varsa, Türkiye'de sicile kayıtlı değilse ya da soruşturma ve kovuşturma sürerken kaçakçılıkta yeniden kullanılmışsa.",
+      "Alıkonulan taşıtı sahibi, alıkoyma tarihinden itibaren otuz gün içinde taşıtın değeri kadar teminat vererek geri alabilir. Vermezse taşıt, davanın sonucu beklenmeden tasfiye edilir.",
+      "Alıkonulmayan ama fiilen idareye veya yediemine teslim edilmiş taşıtı sahibi, gümrük idaresinin tebligatından itibaren doksan gün içinde masrafları ödeyerek alır. Almazsa bu taşıt da tasfiye edilir.",
+      "Taşıtın değeri kara taşıtında kasko değeri, deniz taşıtında tekne ve makine sigortasına esas değer, sigortasız taşıtlarda ve hava ile demiryolu taşıtlarında piyasa değeridir."
+     ],
+     "ornek": "Yabancı plakalı kamyon alıkonuldu ve kasko değeri 3.000.000 lira. İçindeki kaçak eşya 200.000 lira değerinde olsa da istenecek teminat 3.000.000 liradır.",
+     "dikkat": "30 gün alıkoymadan, 90 gün tebligattan başlar. Biri teminatla, öteki masrafla ilgilidir."
+    },
+    {
+     "b": "Taşıtın müsaderesi: önce bilerek, sonra üçten biri",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Taşıtın kalıcı olarak elden gitmesi ağır bir sonuçtur, bu yüzden kanun ölçü koymuştur. Taşıtın bilerek kullanılmış ya da kullanılmaya teşebbüs edilmiş olması gerekir; ayrıca üç koşuldan biri gerçekleşmelidir.",
+      "Koşullar şunlardır: eşyanın özel olarak hazırlanmış gizli tertibatta saklanması; kaçak eşyanın yükün tamamını ya da ağırlıklı bölümünü oluşturması veya naklinin bu aracı gerektirmesi; eşyanın giriş veya çıkışı yasak ya da toplum veya çevre sağlığına zararlı olması.",
+      "Eşya ve kazanç müsaderesinde ise Türk Ceza Kanunu hükümleri uygulanır."
+     ],
+     "ornek": "20 ton yasal yükün arasında 10 koli kaçak çay bulundu; gizli bölme yok, çay yükün küçük bir parçası. Üçüncü koşul da yoksa taşıtın müsaderesi için gerekenler oluşmaz. Çay ise müsadere konusudur."
+    },
+    {
+     "b": "Elkonulan eşyanın teslimi ve saklanması",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Elkonulan eşya; miktar, cins, marka, tip, model ve seri numarası gibi ayırt edici özelliklerini gösteren tutanakla gümrük idaresine teslim edilir. Tutanak ne kadar ayrıntılıysa eşyanın değiştirildiği iddiası o kadar zor ileri sürülür.",
+      "Özel tesis isteyen ya da depo kapasitesini aşan eşya ilgili idarelere, bu mümkün değilse ilçede kaymakamın, ilde valinin uygun göreceği yere konulur.",
+      "Bandrolsüz tütün ve alkol ürünleri, ilaçlar, tıbbi cihazlar ve elektronik sigara gibi eşyada kural, elkoyan idarenin numune alarak veya ayırt edici bilgileri tespit ederek tutanakla imha etmesidir. İlaç, tıbbi cihaz ve etil alkolden imha dışında tasfiyesi uygun görülenler yönetmelikle belirlenir.",
+      "Yükleme ve taşıma belgelerinde gösterilerek gelen yasak eşya, teminat altında geldiği yere veya başka bir ülkeye gönderilir. Toplum ve çevre sağlığı için tehlikeli eşya ile atıklar soruşturma açılmakla birlikte derhal getirildiği ülkeye iade edilir."
+     ]
+    },
+    {
+     "b": "Tasfiye kararı ve kaim değer",
+     "m": [
+      "15",
+      "16",
+      "16/A"
+     ],
+     "p": [
+      "Kaçak şüphesiyle elkonulan eşya için, elkoyma tarihinden itibaren altı ay içinde tasfiye kararı verilir. Eşya zarar görecek, değerini esaslı ölçüde yitirecek ya da saklanması ciddi külfet olacaksa süre bir aydır. Kararı soruşturmada hâkim, kovuşturmada mahkeme verir. Süre dolar ve karar çıkmazsa eşya derhal tasfiye edilir.",
+      "Satılan eşyanın bedeli emanete alınır. Sonunda iade kararı çıkarsa bedel, kanuni faiziyle sahibine ödenir. Müsadere yaptırımı uygulanabilecek eşya ise sahibine iade edilemez.",
+      "Eşya bulunamazsa yerine değeri konuşulur. Kaim değer, eşyanın gümrüklenmiş değeridir.",
+      "Kaçak akaryakıt bu düzenin dışındadır; teknik düzenlemelere uygun olup olmamasına göre ayrı usulle tahsis edilir, satılır veya bertaraf edilir."
+     ],
+     "ornek": "1 Şubat'ta elkonulan mobilya için karar süresi 1 Ağustos'a kadardır. Aynı gün elkonulan taze balık için bir aylık süre uygulanır.",
+     "dikkat": "Süre müsadereden değil, elkoyma tarihinden başlar. Karar savcının değil, hâkim veya mahkemenindir."
+    }
+   ],
    "temel": [
     "Genel kural, aramanın Ceza Muhakemesi Kanunu’na göre yapılmasıdır. Gümrük salonları ve kapılarında ise gümrük görevlisi, kuşkulandığı kişiyi ve eşyasını gümrük kontrolü amacıyla arayabilir.",
     "Elkoyma geçici bir tutmadır, müsadere ise mülkiyetin kalıcı olarak Devlete geçmesidir. Arada soruşturma ve mahkeme vardır.",
@@ -884,7 +1129,7 @@
   {
    "id": "gorev",
    "ad": "Görevliler, tutanak, silah ve ikramiye",
-   "dk": 20,
+   "dk": 25,
    "maddeler": [
     "17",
     "18",
@@ -896,6 +1141,83 @@
     "24"
    ],
    "amac": "Kaçakçılıkla kimin mücadele ettiğini, tutanağın neleri içermesi gerektiğini, silah kullanmanın basamaklarını ve ikramiyenin dağılımını bilmek.",
+   "anlatim": [
+    {
+     "b": "Kim görevli ve ne yapmakla yükümlü?",
+     "m": [
+      "19"
+     ],
+     "p": [
+      "Mülki amirler, gümrük personeli, Emniyet, Jandarma ve Sahil Güvenlik personeli kaçakçılığı önleme, izleme ve araştırmakla yükümlüdür. Bu bir yetki olduğu kadar ödevdir; “benim alanım değil” denilemez.",
+      "Operasyon gerektiren bir olay öğrenildiğinde görevli iki işi aynı anda yapar: göreve başlar ve mahallin en büyük mülki amirine bilgi verir. Bilgi verme bir izin isteme değildir, cevap beklenmez.",
+      "Görevlilerin suçla ilgili bilgi ve belge talebini kamu ve özel herkes eksiksiz karşılamak zorundadır. Savunma hakkına ilişkin hükümler saklıdır."
+     ],
+     "ornek": "Gümrük muhafaza ekibi gece bir depoya mal boşaltıldığını öğrendi. Kaymakama haber verir ama kaymakamın dönüşünü beklemeden kanuni işlemlere başlar."
+    },
+    {
+     "b": "İhbar edenin korunması",
+     "m": [
+      "19"
+     ],
+     "p": [
+      "İhbar, kaçakçılıkla mücadelenin en değerli kaynağıdır. İhbarcı korunmazsa ihbar da gelmez. Bu yüzden kimliği, izni olmadıkça hiçbir şekilde açıklanamaz. Tek istisna ihbarın niteliğinin ihbarcı hakkında suç oluşturmasıdır; örneğin bilerek asılsız ihbarda durum değişebilir.",
+      "Bu kişiler hakkında tanıkların korunmasına ilişkin hükümler de uygulanır. Koruma, suçtan elde edilen malvarlığını ihbar edenleri de kapsar."
+     ],
+     "ornek": "Yakalanan kişi ya da avukatı dosyada ihbarcının adını sorarsa memur, izin olmadan bu bilgiyi veremez."
+    },
+    {
+     "b": "Tutanak: olayın hafızası",
+     "m": [
+      "20"
+     ],
+     "p": [
+      "Duruşma aylar sonra yapılır; o gün herkes ayrıntıyı unutur, tutanak unutmaz. Bu yüzden kanun içeriğini tek tek sayar.",
+      "Birinci grup zaman ve yetkidir: tarih, yer, düzenleyenlerin adı ve unvanı, varsa hâkim kararının veya savcının yazılı emrinin tarih ve sayısı. İkinci grup olaydır: kanıtlar, eşya ve taşıtın türü, miktarı, niteliği, nerede ve nasıl elkonulduğu. Üçüncü grup kişidir: ilgilinin kimliği, işi, adresi ve varsa ifadesi.",
+      "Tutanağın ilgiliyi ilgilendiren kısmı kendisine okunur ya da okuması için verilir, bu da yazılıp imzalatılır. İmzadan kaçınırsa nedeni tutanağa geçirilir."
+     ],
+     "ornek": "“Araçta çok sayıda telefon bulundu” zayıf bir ifadedir. “Dorsenin sağ ön köşesinde, iki karton kutuda, kutusu açılmamış 48 adet telefon bulundu; marka, model ve seri numaraları ekli listededir” ise işe yarar bir kayıttır.",
+     "dikkat": "İlgilinin imzalamaması tutanağı geçersiz kılmaz."
+    },
+    {
+     "b": "Kontrollü teslimat ve silah kullanma",
+     "m": [
+      "21",
+      "22"
+     ],
+     "p": [
+      "Kontrollü teslimat, bütün zinciri ortaya çıkarmak için sevkiyatın gözetim altında sürmesine izin verilmesidir. Gümrük, Emniyet, Jandarma ve Sahil Güvenlik tarafından 4208 sayılı Kanunun ilgili hükümleri çerçevesinde yürütülür.",
+      "Karada silah kullanmanın basamakları vardır. Belirlenen kapı ve yollar dışından girmek, çıkmak veya geçmek isteyene önce “dur” denir. Uymazsa havaya ateş edilerek uyarı yinelenir. Doğrudan hedefe ateş ancak silahla karşılığa yeltenilir ya da meşru müdafaa durumuna düşülürse ve saldırıyı etkisiz kılacak ölçüde mümkündür.",
+      "Denizde sıra farklıdır: işaretle dur ihtarı, uyarı ateşi, kaçma sürerse durmaya zorlayacak şekilde ateş. Silah kullanan memur hakkında soruşturma açılırsa kurumu avukat sağlar ve ücretini öder."
+     ],
+     "ornek": "Sınırdan yaya geçen kişi “dur” uyarısına uymadı ve kaçtı, silahı yok. Havaya ateş edilerek uyarı yinelenebilir; kişi saldırmadıkça hedef alınamaz.",
+     "dikkat": "Karada hedefe ateş için saldırı ya da meşru müdafaa aranır. Uyarıya uymamak tek başına yetmez."
+    },
+    {
+     "b": "Dava hangi mahkemede, gümrük idaresi nerede?",
+     "m": [
+      "17",
+      "18"
+     ],
+     "p": [
+      "Bu Kanundaki suçlara, belirlenmiş asliye ceza mahkemeleri bakar. Suçla bağlantılı olarak resmî belgede sahtecilik de işlenmişse görevli mahkeme ağır ceza mahkemesidir. Özel belge, örneğin fatura söz konusuysa bu istisna uygulanmaz.",
+      "Mahkeme iddianamenin bir örneğini ilgili gümrük idaresine gönderir. İdare başvurursa davaya katılan olarak kabul edilir. Katılma kendiliğinden olmaz, başvuru gerekir."
+     ],
+     "ornek": "Sahte ticari faturayla işlenen kaçakçılık asliye cezada görülür. Aynı olayda resmî bir belge de sahte düzenlenmişse dosya ağır cezaya gider."
+    },
+    {
+     "b": "İkramiye: kim, ne kadar, ne zaman?",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Genel kural ikiye bölmektir: ikramiyenin yarısı muhbire, yarısı elkoyma ikramiyesine hak kazananlara verilir. İhbar yoksa tamamı elkoyanlarındır.",
+      "Kaçakçılıkla mücadele zaten görevi olan kişi muhbir ikramiyesi alamaz. Elkoyma ikramiyesine yakalamaya bizzat ve fiilen katılanlar ile teknik takip, bilgi toplama, analiz, fiziki takip, planlama ve sevk idare yoluyla katkı verenler hak kazanır.",
+      "Silah, uyuşturucu ve akaryakıt dışındaki eşyada hesap, giriş kaçağında CIF, çıkış kaçağında FOB kıymeti üzerinden yapılır. Sahipli yakalamada kıymetin yüzde ellisi, sahipsizde yüzde yirmi beşi esas alınır ve kararların kesinleşmesini izleyen üç ay içinde ödenir. Akaryakıtta ayrı oranlar vardır. Elkoyanlara ödenecek ikramiyede olay başına ve bir yıl için üst sınır da vardır."
+     ],
+     "ornek": "Sahipli yakalanan, CIF kıymeti 400.000 lira olan giriş kaçağı eşyada ikramiyeye esas tutar 200.000 liradır. İhbar varsa 100.000 lira muhbire, 100.000 lira elkoyanlara düşer; elkoyanların payında kanundaki üst sınırlar ayrıca uygulanır.",
+     "dikkat": "“Yüzde elli” iki yerde geçer: kıymetten ayrılan pay (sahipli) ve ikramiyenin bölüşümü. Karıştırma."
+    }
+   ],
    "temel": [
     "Kaçakçılıkla mücadele tek kurumun işi değildir: mülki amirler, gümrük, polis, jandarma ve sahil güvenlik birlikte yükümlüdür. Operasyon gerekiyorsa herkes işe başlar ve en büyük mülki amire de haber verir.",
     "Tutanak olayın hafızasıdır. Nerede, ne zaman, kim, ne, nasıl sorularının cevabı yazılır, ilgililere okunur ve imzalatılır.",

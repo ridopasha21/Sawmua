@@ -8,7 +8,7 @@
   {
    "id": "kavram",
    "ad": "Temel kavramlar, temsil, kararlar ve kıymet",
-   "dk": 25,
+   "dk": 35,
    "maddeler": [
     "3",
     "5",
@@ -20,6 +20,155 @@
     "27"
    ],
    "amac": "Kanunun dilini öğrenmek: gözetim ile kontrolü, rejim ile gümrükçe onaylanmış işlemi, doğrudan ile dolaylı temsili ayırt etmek. Bu tanımlar bütün diğer konuların anahtarıdır.",
+   "anlatim": [
+    {
+     "b": "Önce büyük resim: gümrük ne iş yapar?",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "Gümrük idaresinin iki temel işi vardır: gelen ve giden eşyanın vergisini doğru almak ve eşyaya uygulanacak kuralları (yasak, izin, standart, gözetim) uygulatmak. Kanunun neredeyse her maddesi bu iki işten birine hizmet eder. Bir hükmü ezberlemeden önce “bu kural vergiyi mi koruyor, yoksa önlemi mi?” diye sor; çoğu zaman cevabı kendin bulursun.",
+      "Bu iki işin yapılabilmesi için eşyanın gümrüğün gözünün önünde kalması gerekir. Kanun buna gümrük gözetimi der: gümrük mevzuatına uyulmasını sağlamak için idarenin genel olarak yürüttüğü işlemlerdir. Gümrük kontrolü ise daha somuttur: eşyayı muayene etmek, belgenin gerçek olup olmadığına bakmak, firmanın hesaplarını, taşıtı ve bagajı incelemek. Gözetim kesintisiz bir hâl, kontrol ise o hâlin içinde yapılan tek tek işlerdir."
+     ],
+     "ornek": "Limana inen konteyner, hiç açılmasa bile gözetim altındadır. Memur konteyneri açıp içindekini saydığında kontrol yapmış olur.",
+     "dikkat": "“Gözetim genel, kontrol somut” ayrımı şıklarda çoğunlukla tanımlar yer değiştirilerek sorulur."
+    },
+    {
+     "b": "Eşyanın kimliği: gümrük statüsü",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Eşyanın gümrük statüsü, Türkiye Gümrük Bölgesinde serbest dolaşımda olup olmadığını anlatır. Serbest dolaşımda olan eşya; tümüyle Türkiye'de elde edilmiş, serbest dolaşıma giriş rejimiyle ithal edilmiş ya da bunlardan üretilmiş eşyadır ve ülke içinde serbestçe alınıp satılır. Serbest dolaşımda olmayan eşya ise gümrükle işi bitmemiş eşyadır.",
+      "Statü menşe demek değildir. Çin malı bir telefon, ithalat işlemleri tamamlanınca serbest dolaşıma girer ama menşei Çin olarak kalır. Menşe “nerede yapıldı?”, statü “gümrükle hesabı kapandı mı?” sorusunun cevabıdır.",
+      "Kural olarak, serbest dolaşımdaki eşya Türkiye Gümrük Bölgesini fiilen terk edince bu statüsünü kaybeder; transit hükümleri saklıdır. Bu yüzden yurt dışına gidip dönen Türk malı da kendiliğinden vergisiz girmez, geri gelen eşya hükümlerinden yararlanması gerekir."
+     ],
+     "ornek": "Ankara'da üretilen bir makine serbest dolaşımdadır. Almanya'ya kesin ihraç edilip iki yıl sonra geri gelirse yeniden serbest dolaşıma girmesi gerekir; şartları taşıyorsa geri gelen eşya olarak ithalat vergilerinden muaf tutulur (m.168)."
+    },
+    {
+     "b": "Gümrükçe onaylanmış işlem ile gümrük rejimi aynı şey değildir",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Gelen eşya sahipsiz ve amaçsız bekleyemez; ona bir “kader” seçilir. Kanun bu seçeneklere gümrükçe onaylanmış işlem veya kullanım der. Beş tanedir: bir gümrük rejimine tabi tutma, serbest bölgeye girme, yeniden ihraç, imha ve gümrüğe terk.",
+      "Gümrük rejimi, bu beş seçenekten yalnızca birincisidir ve kendi içinde sekize ayrılır: serbest dolaşıma giriş, transit, antrepo, dahilde işleme, gümrük kontrolü altında işleme, geçici ithalat, hariçte işleme ve ihracat. Yani her rejim onaylanmış bir işlemdir, ama her onaylanmış işlem rejim değildir."
+     ],
+     "ornek": "Bozulmuş bir parti gıdayı sahibi ithal etmek istemiyor. İmha ettirebilir ya da gümrüğe terk edebilir; bunların ikisi de gümrükçe onaylanmış işlemdir ama rejim değildir.",
+     "dikkat": "Serbest bölge, imha, terk ve yeniden ihraç “rejim” diye sunulursa şık yanlıştır."
+    },
+    {
+     "b": "Gümrükte kim kimdir?",
+     "m": [
+      "3",
+      "181"
+     ],
+     "p": [
+      "Beyan sahibi, kendi adına beyanda bulunan ya da adına beyanda bulunulan kişidir. Yükümlü, gümrük yükümlülüğünü yerine getirmekle sorumlu bütün kişilerdir. Rejim hak sahibi, kendi adına ve hesabına beyanı yapan veya hesabına beyan yapılan ya da rejime ait hak ve yükümlülükleri devralan kişidir; transit rejiminde ona asıl sorumlu denir.",
+      "Bu ayrım vergi istenirken işe yarar. Beyan sahibi yükümlüdür, ama yükümlüler yalnız ondan ibaret olmayabilir: dolaylı temsilde hesabına beyan yapılan kişi de yükümlüdür."
+     ]
+    },
+    {
+     "b": "Temsil: adına mı, hesabına mı?",
+     "m": [
+      "5",
+      "181",
+      "225"
+     ],
+     "p": [
+      "Herkes gümrükteki işi için temsilci tayin edebilir. Doğrudan temsilde temsilci başkasının adına ve hesabına çalışır; imza temsilcinin elinden çıksa da işlem firmanındır. Dolaylı temsilde temsilci kendi adına, ama başkasının hesabına hareket eder. Gümrük müşavirleri dolaylı temsilci olarak iş takip eder.",
+      "Kelimeleri ayırmanın kolay yolu şudur: “ad” belgede kimin göründüğünü, “hesap” sonucun kimin cebine yazıldığını gösterir. İki temsil türünde de hesap müvekkilindir; değişen yalnız addır.",
+      "Temsilci üç şey yapmak zorundadır: temsilci olduğunu beyan etmek, temsilin doğrudan mı dolaylı mı olduğunu söylemek ve yetki belgesini göstermek. Bunu yapmayan ya da yetkisi olmayan kişi kendi adına ve kendi hesabına hareket etmiş sayılır; yani vergi de sorumluluk da ona döner.",
+      "Dolaylı temsilcinin vergiden sorumluluğu sınırsız değildir. Beyanda kullanılan verinin yanlış olduğunu bildiği veya mesleği gereği bilmesi gerektiği hâllerle sınırlıdır."
+     ],
+     "ornek": "Firma, müşavire sahte fatura verdi ve sahtelik dışarıdan anlaşılamıyor. Müşavirin vergiden sorumlu tutulması için bunu bildiğinin veya mesleği gereği bilmesi gerektiğinin ortaya konması gerekir. Hesabına beyan yapılan firma ise yükümlüdür.",
+     "dikkat": "Temsilci kural olarak Türkiye Gümrük Bölgesinde yerleşik olur; transit taşımacılık yapan ve arızi beyanda bulunan kişiler bunun istisnasıdır."
+    },
+    {
+     "b": "İdareden karar istemek",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Karar isteyen kişi yazılı başvurur ve gerekli bütün belgeleri verir. İdare, başvurunun kendisine ulaşmasından itibaren otuz gün içinde karar verir ve kararı yazılı tebliğ eder. Süreye uymak mümkün değilse süre aşılabilir; ama idare bunu susarak yapamaz. Süre dolmadan gerekçesini ve ihtiyaç duyduğu ek süreyi başvuru sahibine bildirir.",
+      "Ret kararı ve kişinin aleyhine olan kararlar gerekçeli yazılır, itiraz yolu da gösterilir. Kararlar derhal uygulanır.",
+      "Lehe verilmiş bir karar iki şekilde ortadan kalkar. Karar baştan sakatsa, yani yanlış veya eksik bilgiye dayanıyorsa, kişi bunu biliyor ya da bilmesi gerekiyorsa ve doğru bilgiyle o karar verilemeyecek idiyse iptal edilir. Bu üç şart birlikte aranır ve iptal, iptal kararının verildiği tarihten yürürlüğe girer. Karar baştan doğruysa ama şartı sonradan gerçekleşmemişse ya da kişi yükümlülüğüne uymamışsa karar değiştirilebilir veya iptal edilebilir; bu kez sonuç tebliğ tarihinden başlar."
+     ],
+     "ornek": "Bir firma eksik belgeyle izin aldı ve eksikliği biliyordu. Doğru bilgiyle izin verilmeyecekse karar iptal edilir. Aynı firma izni doğru bilgiyle almış ama sonradan şarta uymamışsa bu, ikinci gruba girer."
+    },
+    {
+     "b": "Bağlayıcı tarife ve menşe bilgisi",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Eşyanın hangi tarife pozisyonuna girdiğinden veya menşeinden emin olamayan kişi, idareden yazılı olarak bağlayıcı bilgi isteyebilir. Bu bilgi idareyi yalnız hak sahibine karşı, yalnız tarife pozisyonu veya menşe konusunda ve yalnız bilginin verildiği tarihten sonra tamamlanacak işlemlerde bağlar. Beyan edilen eşyanın bilgide tanımlanan eşyayla her bakımdan aynı olduğunu hak sahibi kanıtlar. Bağlayıcı tarife bilgisi altı yıl, bağlayıcı menşe bilgisi üç yıl geçerlidir. Yanlış veya eksik bilgiyle alınmış olanı iptal edilir.",
+      "Bilgi, dayandığı kural değişince ya da iptali veya değişikliği tebliğ edilince geçerliliğini kaybeder. Kanun burada iyi niyetli tüccarı korur: kişi, geçerlilik sona ermeden önce o bilgiye güvenerek bağlayıcı bir alım satım sözleşmesi yapmışsa, yayım veya tebliğ tarihinden itibaren altı ay daha bilgiyi kullanabilir."
+     ],
+     "ornek": "Firma, bağlayıcı bilgiye güvenip mayısta bağlayıcı sözleşme imzaladı. Haziranda kural değişti ve Resmî Gazete'de yayımlandı. Firma, yayımdan itibaren altı ay boyunca bu sözleşmeye konu eşyada eski bilgiyi kullanabilir.",
+     "dikkat": "Tarife 6 yıl, menşe 3 yıldır. Hatırlatıcı: tarife daha uzun ömürlüdür, menşe yarısı kadardır."
+    },
+    {
+     "b": "Belge verme, saklama ve sürelerin hesabı",
+     "m": [
+      "11",
+      "13",
+      "14"
+     ],
+     "p": [
+      "Gümrük işlemiyle ilgili kişiler istenen bilgi ve belgeyi vermek zorundadır; özel kanunlardaki gizlilik hükümlerini ileri sürerek bundan kaçınamazlar. Belgeler beş yıl saklanır.",
+      "Beş yılın başlangıcı hep bir yılın sonudur: serbest dolaşıma giriş ve ihracatta beyannamenin tescil edildiği yılın sonu, nihai kullanımda gözetimin bittiği yılın sonu, öteki rejimlerde rejimin sona erdiği yılın sonu, serbest bölgede eşyanın çıktığı yılın sonu.",
+      "Süre hafta veya ayla belirlenmişse, başladığı güne karşılık gelen günde mesai bitiminde sona erer. Son ayda o gün yoksa ayın son günü esas alınır. Son gün resmî tatile rastlarsa süre, izleyen ilk iş gününün çalışma saati sonunda biter. Yazılı başvuru taahhütlü postayla da gönderilebilir; postaya verildiği gün, idareye verildiği gün sayılır."
+     ],
+     "ornek": "10 Mart 2026'da tescil edilen ithalat beyannamesinin belgeleri, 2026 yılının sonundan başlayarak beş yıl, yani 31 Aralık 2031'e kadar saklanır. 31 Ocak 2025'te başlayan bir aylık süre ise 28 Şubat 2025'te biter, çünkü şubatta 31. gün yoktur.",
+     "dikkat": "Beş yılı tescil gününden saymak en sık yapılan hatadır."
+    },
+    {
+     "b": "Tarife ve menşe: verginin iki anahtarı",
+     "m": [
+      "15",
+      "17",
+      "18",
+      "19"
+     ],
+     "p": [
+      "Vergi, yükümlülüğün başladığı tarihte yürürlükte olan gümrük tarifesine göre hesaplanır. Bunun için önce “bu eşya ne?” (tarife pozisyonu), sonra “nerede yapıldı?” (menşe) sorusu cevaplanır. Aynı eşya, menşeine göre farklı oranla karşılaşabilir; anlaşmalı ülkeden gelen eşyada tercihli oran istenebilir.",
+      "Eşya tamamen bir ülkede elde edilmişse menşe tartışması yoktur: o ülkede çıkarılan maden, toplanan bitki, doğup yetiştirilen hayvan o ülkenindir. Üretim birden çok ülkede yapılmışsa eşyanın menşei, yeni bir ürünün imal edildiği ya da imalatın önemli bir aşamasının ve ekonomik yönden gerekli en son esaslı işçiliğin, bu amaçla donatılmış işletmede yapıldığı ülkedir.",
+      "Tercihli oran, şartlar sağlanıyorsa eşya teslim edildikten sonra da istenebilir."
+     ],
+     "ornek": "A ülkesinin kumaşı B ülkesinde kesilip dikilerek gömlek yapıldı, C ülkesinde yalnız kutulandı. C'deki işlem esaslı işçilik değildir; menşe C olmaz. Kesim ve dikimin yeterli olup olmadığına da ilgili menşe kuralına bakılarak karar verilir."
+    },
+    {
+     "b": "Gümrük kıymeti: vergiyi neyin üzerinden alıyoruz?",
+     "m": [
+      "24",
+      "25"
+     ],
+     "p": [
+      "Gümrük kıymeti kural olarak satış bedelidir: Türkiye'ye ihraç amacıyla yapılan satışta fiilen ödenen veya ödenecek fiyattır. “Ödenecek” sözü önemlidir; bedelin henüz ödenmemiş olması kıymeti değiştirmez. Satıcının borcunu karşılamak için üçüncü kişiye yapılan ödeme de fiyatın içindedir.",
+      "Alıcı ile satıcı arasında ilişki bulunması, bedeli reddetmek için tek başına yeterli değildir. İdare ilişkinin fiyatı etkileyip etkilemediğine bakar; etkilediği kanısına varırsa bunu yazılı bildirir ve beyan sahibine cevap hakkı tanır.",
+      "Satış bedeli kullanılamıyorsa kanun bir merdiven kurar ve basamak atlatmaz: aynı eşyanın satış bedeli, benzer eşyanın satış bedeli, Türkiye içindeki satış fiyatına dayalı kıymet, hesaplanmış kıymet. Yalnız son iki basamağın yeri, beyan sahibinin yazılı talebi ve idarenin uygun bulmasıyla değişebilir."
+     ],
+     "ornek": "Bedelsiz gönderilen numunede satış yoktur, dolayısıyla satış bedeli yöntemi işlemez. Önce aynı eşyanın yakın tarihli satış bedeli aranır; bulunursa benzer eşyaya hiç geçilmez.",
+     "dikkat": "Sıralama: aynı, benzer, indirgeme, hesaplama. Yer değiştirebilen yalnız son ikisidir."
+    },
+    {
+     "b": "Kıymete ne eklenir, ne eklenmez?",
+     "m": [
+      "27",
+      "28"
+     ],
+     "p": [
+      "Kural basittir: eşya Türkiye'deki giriş yerine ulaşana kadar yapılan ve fiyata girmemiş olan belli giderler eklenir; giriş yerinden sonrakiler eklenmez. Eklenenler kanunda tek tek sayılmıştır ve bu liste genişletilemez.",
+      "Eklenenler şunlardır: satın alma komisyonu dışındaki komisyonlar ve tellaliye, eşyayla tek eşya sayılan kaplar, ambalaj bedeli, alıcının üretim için bedelsiz ya da ucuza sağladığı malzeme, kalıp ve yurt dışında yapılan tasarım, satışın koşulu olan royalti ve lisans ücreti, tekrar satıştan satıcıya dönen pay, giriş yerine kadar navlun, sigorta, yükleme ve elleçleme.",
+      "Eklenmeyenler ise fiyattan ayırt edilebilmek şartıyla şunlardır: varıştan sonraki nakliye ve sigorta, ithalattan sonraki kurulum ve montaj, yazılı finansman anlaşmasına dayanan faiz, Türkiye'de çoğaltma hakkı bedeli, satın alma komisyonu ve Türkiye'de ödenecek ithalat vergileri."
+     ],
+     "ornek": "Fatura bedeli 100.000, Türkiye'deki limana kadar navlun 5.000, sigorta 500, alıcının ayrıca ödediği ambalaj 1.500, satın alma komisyonu 2.000, limandan fabrikaya nakliye 3.000, montaj 4.000 olsun. Eklenecekler navlun, sigorta ve ambalajdır; gümrük kıymeti 107.000 olur. Komisyon, iç nakliye ve montaj ayrı gösterildiği için dışarıda kalır.",
+     "dikkat": "“Komisyon eklenir” cümlesi eksiktir: satın alma komisyonu eklenmez, satış komisyonu eklenir."
+    }
+   ],
    "temel": [
     "Gümrük gözetimi güvenlik kamerası gibidir: genel olarak uygulanır, amacı kurallara uyulmasıdır. Gümrük kontrolü ise kapağı açıp bakmaktır: muayene, belge doğrulama, kayıt inceleme.",
     "Gümrüğe gelen eşyanın önünde beş kapı vardır: bir rejime girmek, serbest bölgeye girmek, yeniden ihraç edilmek, imha edilmek, gümrüğe terk edilmek. Rejim bu kapılardan yalnız biridir ve onun da içinde sekiz oda bulunur.",
@@ -328,7 +477,7 @@
   {
    "id": "beyan",
    "ad": "Beyan, tescil, muayene ve teslim",
-   "dk": 25,
+   "dk": 30,
    "maddeler": [
     "35/A",
     "38",
@@ -344,6 +493,142 @@
     "73"
    ],
    "amac": "Eşyanın gümrüğe gelişinden teslimine kadar olan adımları sırasıyla bilmek ve her adımın süresini, hukuki sonucunu açıklamak.",
+   "anlatim": [
+    {
+     "b": "Eşyanın yolculuğunu baştan sona gör",
+     "m": [
+      "33",
+      "34",
+      "36",
+      "39"
+     ],
+     "p": [
+      "Bu konu tek bir hikâyedir. Eşya yola çıkar, gelmeden haberi verilir (özet beyan), gelir ve gümrüğe sunulur, geçici olarak depolanır, bir işlem veya kullanım seçilir, beyanname tescil edilir, kontrol edilir, vergisi ödenir ya da teminata bağlanır ve teslim edilir. Teslim, denetimin bitişi değildir; sonradan kontrol kapısı açık kalır.",
+      "Türkiye Gümrük Bölgesine giriş ve çıkış gümrük kapılarından yapılır. Getirilen eşya girdiği andan itibaren gözetim altındadır. Serbest dolaşımda olmayan eşyada bu hâl, statüsü değişinceye, serbest bölgeye girinceye ya da yeniden ihraç veya imha edilinceye kadar sürer."
+     ],
+     "dikkat": "Sıralama sorularında zinciri kur: özet beyan, sunma, tescil, kontrol, ödeme veya teminat, teslim."
+    },
+    {
+     "b": "Özet beyan: kapıyı çalmadan önce haber vermek",
+     "m": [
+      "35/A",
+      "237"
+     ],
+     "p": [
+      "Özet beyan, eşya Türkiye Gümrük Bölgesine getirilmeden önce giriş gümrük idaresine verilir. Amacı vergi almak değil, idareye risk analizi yapabileceği bilgiyi zamanında ulaştırmaktır. Kara suları veya hava sahasından durmadan geçen taşıttaki eşya için aranmaz.",
+      "Bilgi elektronik olarak derhal iletilebiliyorsa başka bir gümrük idaresine verilmesine de izin verilebilir.",
+      "Özet beyandaki miktar ile gelen eşya tutmazsa süreç başlar. Eksik kapların neden eksik olduğu kanıtlanamazsa o eşyanın gümrük vergileri kadar, fazla kapların yanlışlıkla yüklendiği kanıtlanamazsa eşyanın CIF kıymeti kadar ceza alınır; fazla eşyanın mülkiyeti kamuya geçirilir. Dökme eşyada yüzde üçü aşmayan, Cumhurbaşkanı kararıyla belirlenen oranlar içindeki farklar kovuşturulmaz; doğalgaz ürünlerinde bu sınır yüzde altıdır, boru hattıyla gelenler bunun dışındadır."
+     ],
+     "ornek": "Manifestoda 100 kap yazıyor, 97 kap çıktı. Taşıyıcı 3 kabın yükleme limanında kaldığını süresi içinde belgelendirirse ceza yoktur. Belgelendiremezse o 3 kaptaki eşyanın vergisi kadar ceza ödenir.",
+     "dikkat": "Eksiklikte vergi kadar, fazlalıkta CIF kıymeti kadar. Ölçüler farklıdır."
+    },
+    {
+     "b": "Gümrüğe sunma ve geçici depolama",
+     "m": [
+      "39",
+      "41",
+      "45",
+      "47",
+      "48",
+      "49"
+     ],
+     "p": [
+      "Eşyayı gümrüğe, onu getiren ya da gelişten sonra taşıma sorumluluğunu üstlenen kişi sunar. Eşya, idarenin izniyle ve gösterdiği yerde boşaltılır. Acil bir tehlike varsa izin beklenmez, ama en yakın gümrük idaresine derhal haber verilir.",
+      "Sunulan eşya, kendisine bir işlem veya kullanım seçilinceye kadar geçici depolanan eşya adını alır. Bu bir rejim değil, bekleme hâlidir. Bu sırada eşya incelenebilir, numune alınabilir; görünüşü ve teknik özellikleri değişmeden korunmasını sağlayan elleçleme yapılabilir. İdare, doğabilecek vergi için teminat isteyebilir."
+     ],
+     "ornek": "Limanda depoda bekleyen makinenin sahibi, beyannameden önce makinenin modelini görmek istiyor. Talep ederse incelemesine izin verilebilir. Makineyi çalıştırıp kullanması ise bu iznin kapsamında değildir."
+    },
+    {
+     "b": "Karar süresi: 45 gün, 20 gün, 3 ay",
+     "m": [
+      "46",
+      "48",
+      "50"
+     ],
+     "p": [
+      "Eşya sonsuza kadar bekleyemez. Kanuna göre özet beyanın verildiği tarihten itibaren denizyoluyla gelen eşyada kırk beş gün, diğer yollarla gelende yirmi gün içinde bir işlem veya kullanım seçilir ve buna ilişkin işlemler tamamlanır. Gemiyle gelen eşyanın süresinin uzun olması mantıklıdır; yük büyüktür, belge trafiği ağırdır.",
+      "Uygulamada özet beyan çoğunlukla eşya gelmeden verilir. O zaman süre yolda geçip gitmesin diye Gümrük Yönetmeliği m.77 başlangıcı kaydırır: özet beyan eşya sunulmadan önce verilmişse 45 ve 20 günlük süreler eşyanın gümrüğe sunulduğu tarihte başlar.",
+      "İdare bu süreleri kısaltabilir ya da uzatabilir; uzatma gerçek ihtiyacı aşamaz. Yolcu ambarına konulan yolcu eşyası için süre üç aydır.",
+      "Süre içinde gerekli işlemlere başlanmamış eşya, adli veya idari bir takibata konu değilse tasfiye edilir."
+     ],
+     "ornek": "Uçakla gelen yedek parçanın özet beyanı 1 Haziran'da verildi, parça 2 Haziran'da gümrüğe sunuldu. Yirmi günlük süre 2 Haziran'dan başlar. Aynı parça gemiyle gelseydi kırk beş gün olacaktı.",
+     "dikkat": "Soru “Kanun m.46'ya göre” diye soruyorsa başlangıç özet beyanın verildiği tarihtir. Özet beyanın eşyadan önce verildiği bir olay anlatılıyorsa Yönetmelik m.77'deki sunma tarihi kuralını hatırla."
+    },
+    {
+     "b": "Beyanın dört yolu ve beyannamenin gücü",
+     "m": [
+      "59",
+      "60",
+      "61",
+      "62"
+     ],
+     "p": [
+      "Gümrük beyanı yazılı, bilgisayar veri işleme tekniğiyle, sözlü ya da eşya sahibinin isteğini gösteren bir davranışla yapılabilir. Yolcunun beyana tabi eşyası olmayanlara ayrılan kanaldan geçmesi, davranışla beyanın en tanıdık örneğidir.",
+      "Tescil, beyannameye tarih ve sayı verilmesidir. Sıradan bir kayıt gibi görünür ama iki büyük sonucu vardır. Birincisi, rejim hükümlerinin uygulanmasında aksine hüküm yoksa bu tarih esas alınır. İkincisi, tescil edilen beyanname beyan sahibini vergi ve para cezaları yönünden taahhüt gibi bağlar.",
+      "Beyanname ancak eşya gümrüğe sunulmuşsa tescil edilir. Kazıntılı ve silintili beyanname kabul edilmez; hata üstü okunacak şekilde çizilir, yanına doğrusu yazılıp imzalanır ve mühürlenir.",
+      "Beyan sahibi kural olarak Türkiye Gümrük Bölgesinde yerleşik olur. Transit ve geçici ithalat beyanı ile idarenin uygun bulduğu arızi beyanlarda bu şart aranmaz."
+     ],
+     "ornek": "Beyanname pazartesi tescil edildi, vergi oranı çarşamba yükseldi, eşya cuma teslim edildi. Hesapta pazartesi günkü oran kullanılır; teslim günü önemli değildir.",
+     "dikkat": "Dört tarih birbirine karıştırılır: varış, sunma, tescil, teslim. Verginin tarihi tescildir."
+    },
+    {
+     "b": "Hatayı fark ettin: düzeltme mi, iptal mi?",
+     "m": [
+      "63",
+      "64",
+      "73"
+     ],
+     "p": [
+      "Beyan sahibi beyannamedeki bilgiyi düzeltmek isteyebilir. İki sınır vardır: düzeltme başka bir eşyanın beyanına dönüşmemeli ve geç kalınmamış olmalıdır. Muayene yapılacağı bildirildikten, yanlışlık idarece tespit edildikten veya eşya teslim edildikten sonra kural olarak düzeltme yapılmaz.",
+      "Bunun gerekçesi açıktır: düzeltme dürüst hatayı onarmak içindir, yakalanma ihtimali belirince beyanı kurtarmak için değildir. Teslimden sonra düzeltme ise ancak sonradan kontrol hükümleri çerçevesinde, idarenin kendi yetkisiyle ya da beyan sahibinin talebiyle yapılabilir.",
+      "İptal farklıdır; beyannameyi ortadan kaldırır. Eşyanın yanlışlıkla o rejime sokulduğu ya da özel nedenlerle rejimin artık mümkün olmadığı belgelenirse iptal istenebilir. Muayene bildirilmişse sonucu beklenir. Yönetmelikteki hâller dışında teslimden sonra iptal olmaz ve iptal, cezayı kendiliğinden ortadan kaldırmaz."
+     ],
+     "ornek": "Firma 500 koli yazacağına 50 koli yazmış, muayene bildirimi gelmeden fark etmiş. Aynı eşya söz konusu olduğu için düzeltme istenebilir. Aynı firma gömlek yerine ayakkabı beyan ettiğini söyleseydi bu başka eşyanın beyanı olurdu ve düzeltmeye konu edilemezdi."
+    },
+    {
+     "b": "Kontrol ve muayene: kim, neyi, nasıl?",
+     "m": [
+      "65",
+      "66",
+      "67",
+      "68"
+     ],
+     "p": [
+      "İdare beyanın doğruluğunu iki yolla araştırır: belge üzerinde ve eşya üzerinde. Muayene yapıldıysa muayene sonucu, yapılmadıysa beyandaki bilgi esas alınır.",
+      "Muayene gümrük idaresinin izin verdiği yerlerde veya antrepoda yapılır. Taşıma, elleçleme ve tahlil giderleri beyan sahibine aittir. Beyan sahibi muayenede bulunabilir; idare isterse bulunmasını zorunlu da tutabilir. Usulüne uygun alınan numune için tazminat ödenmez. Tahlilden artan numune, sonuç bildirildikten sonra bir ay içinde alınmazsa gümrüğe terk edilmiş sayılır.",
+      "Tek kalemlik beyannamede eşyanın bir kısmı muayene edilirse sonuç tamamına uygulanır; beyan sahibi buna katılmıyorsa hepsinin muayenesini isteyebilir. Çok kalemli beyannamede her kalem ayrı beyan sayılır, bir kalemin fazlası ötekinin eksiğine sayılamaz.",
+      "Memur için kritik cümle şudur: beyannameyi kontrol edenler ile muayeneyi ve ikinci muayeneyi yapanlar, yaptıkları işten, vergi hesabından ve muafiyet uygulamasından duruma göre tek başlarına veya müteselsilen sorumludur. İkinci muayeneyi müfettişler, müfettiş yardımcıları, kontrolörler, stajyer kontrolörler ve gümrük idare amirleri her zaman yapabilir."
+     ],
+     "ornek": "Birinci kalemde 10 adet fazla, ikinci kalemde 10 adet eksik çıktı. “Toplam tutuyor” denemez; iki kalem ayrı ayrı değerlendirilir.",
+     "dikkat": "Numuneyi alma süresi bir aydır ve tahlilin bitişinden değil, sonucun bildirilmesinden başlar."
+    },
+    {
+     "b": "Teslim: anahtar vergi veya teminattır",
+     "m": [
+      "69",
+      "70"
+     ],
+     "p": [
+      "Rejimin şartları sağlanmış ve eşya bir yasağa takılmıyorsa eşya teslim edilir. Tescil bir gümrük yükümlülüğü doğuruyorsa vergiler ödenmedikçe ya da teminata bağlanmadıkça teslim yapılmaz. Kısmi muafiyetli geçici ithalat bu kuralın dışındadır, çünkü orada vergi ay ay doğar.",
+      "Bir beyannamedeki eşyanın tümünün aynı anda teslimi esastır; ancak her kalem ayrı beyanname gibi değerlendirilir.",
+      "Beyan sahibinden kaynaklanan nedenle muayene yapılamaz, belge verilmez ya da vergi ödenmezse, 46. maddedeki süreler dolunca eşya muayene edilir, durum tutanağa bağlanır ve eşya tasfiyeye gider. Antrepodaki eşya için ayrı süre vardır: beyanname verildiyse işlemler tescilden itibaren otuz günde bitirilir."
+     ],
+     "ornek": "Antrepodaki kumaş için serbest dolaşıma giriş beyannamesi tescil edildi ama vergi ödenmedi. Otuz gün geçince kumaş tasfiye yoluna girer; “antrepoda süre sınırsızdı” savunması burada geçmez, çünkü beyanname verilmiştir."
+    },
+    {
+     "b": "Basitleştirilmiş usul ve sonradan kontrol",
+     "m": [
+      "71",
+      "73"
+     ],
+     "p": [
+      "Her işlemde bütün belgeleri baştan istemek ticareti yavaşlatır. Bu yüzden idare üç kolaylığa izin verebilir: bazı belge veya bilgilerin eksik bırakılması, beyanname yerine ticari veya idari belge verilmesi, rejime kayıt yoluyla geçiş. Karşılığında beyan sahibi, yönetmelikteki istisnalar dışında, sonradan tamamlayıcı beyan verir. İlk beyan ile tamamlayıcı beyan ayrılmaz bir bütündür.",
+      "Hız verilen her yerde denetim teslimden sonraya kayar. İdare, teslimden sonra beyan sahibinin ve ticari ilgisi olan başka kişilerin yerlerinde belge ve veri inceleyebilir, mümkünse eşyayı da muayene edebilir. Yanlışlık bulunursa beyan yeni bulguya göre düzeltilir; ceza hükümleri saklıdır."
+     ],
+     "ornek": "Altı ay önce teslim edilmiş bir parti eşyada firmanın muhasebesi incelendi ve royalti ödemesinin kıymete eklenmediği anlaşıldı. Eşya ortada olmasa da beyan düzeltilir, eksik vergi istenir ve ceza hükümleri işletilir.",
+     "dikkat": "“Teslimle birlikte gümrüğün yetkisi biter” cümlesi yanlıştır."
+    }
+   ],
    "temel": [
     "Eşya gelmeden önce haberi gelir: özet beyan. Geldikten sonra eşya için bir işlem seçilir ve beyanname verilir. Beyanname tescil edilince artık bağlayıcıdır.",
     "Tescil bir fotoğraf anıdır. Hangi kural, hangi vergi oranı uygulanacaksa o anın kuralı ve oranıdır.",
@@ -351,7 +636,7 @@
    ],
    "sinav": [
     "Özet beyan eşya Türkiye Gümrük Bölgesine getirilmeden önce giriş gümrük idaresine verilir (m.35/A).",
-    "İşlemlerin tamamlanma süresi: denizyolunda özet beyandan itibaren 45 gün, diğer yollarda 20 gün (m.46).",
+    "İşlemlerin tamamlanma süresi: denizyolunda özet beyandan itibaren 45 gün, diğer yollarda 20 gün (m.46); özet beyan eşyadan önce verildiyse süre sunma tarihinde başlar (Yönetmelik m.77).",
     "Beyan yazılı, bilgisayar yoluyla, sözlü veya bir tasarrufla yapılabilir (m.59).",
     "Aksine hüküm yoksa esas alınacak tarih tescil tarihidir (m.61).",
     "Muayene bildirildikten, yanlışlık tespit edildikten veya eşya teslim edildikten sonra kural olarak düzeltme izni verilmez (m.63).",
@@ -592,7 +877,7 @@
   {
    "id": "rejim",
    "ad": "Gümrük rejimleri",
-   "dk": 30,
+   "dk": 40,
    "maddeler": [
     "74",
     "79",
@@ -623,6 +908,197 @@
     "179"
    ],
    "amac": "Her rejimi tek cümleyle anlatabilmek, bir olayı okuyunca hangi rejim olduğunu bulmak ve şartlı muafiyet ile ekonomik etkili rejim listelerini karıştırmamak.",
+   "anlatim": [
+    {
+     "b": "Rejimleri tek soruyla ayır: bu eşya neden geldi?",
+     "m": [
+      "3",
+      "79"
+     ],
+     "p": [
+      "Sekiz rejimi ezberlemek yerine eşyanın sahibine tek soru sor: “Bu eşyayı neden getirdin ya da gönderdin?” Burada kalsın diye getirdiyse serbest dolaşıma giriş, buradan geçsin diye getirdiyse transit, şimdilik beklesin diye koyduysa antrepo, işleyip satacaksa işleme rejimlerinden biri, kullanıp geri götürecekse geçici ithalattır. Yurt dışına işlensin diye gönderiyorsa hariçte işleme, satılıp gitsin diye gönderiyorsa ihracattır.",
+      "Kanun bazı rejimleri iki torbada toplar. Şartlı muafiyet düzenlemesi, serbest dolaşımda olmayan eşyanın vergisi alınmadan bekletildiği hâldir: transit, antrepo, şartlı muafiyet sistemiyle dahilde işleme, gümrük kontrolü altında işleme ve geçici ithalat. Ekonomik etkili rejimler ise antrepo, dahilde işleme, gümrük kontrolü altında işleme, geçici ithalat ve hariçte işlemedir.",
+      "İki listeyi karşılaştır: transit yalnız birincide, hariçte işleme yalnız ikincide vardır. Transit bir ekonomik faaliyet değil taşımadır; hariçte işlemede ise eşya zaten bizim serbest dolaşımdaki eşyamızdır, askıya alınacak ithalat vergisi yoktur. Serbest dolaşıma giriş ve ihracat iki listede de yoktur."
+     ],
+     "dikkat": "Fark sorusu hep iki isim üzerinden gelir: transit ve hariçte işleme."
+    },
+    {
+     "b": "İzin, teminat ve rejimin kapanması",
+     "m": [
+      "80",
+      "81",
+      "82",
+      "83"
+     ],
+     "p": [
+      "Ekonomik etkili rejimler izne bağlıdır. İzin, gerekli taahhütname ve teminat verilmişse ve idarenin denetim yükü beklenen ekonomik yararla orantılıysa verilir. İzin sahibi, sonradan ortaya çıkan ve izni etkileyebilecek her gelişmeyi bildirmek zorundadır.",
+      "Şartlı muafiyette vergi silinmez, askıda bekler. Bu yüzden teminat istenir. Eşyaya, eşdeğer eşyaya ya da işlenmiş ürüne gümrükçe onaylanmış yeni bir işlem veya kullanım verilince rejim sona erer. Rejimden doğan hak ve yükümlülükler, şartları taşıyan başka bir kişiye devredilebilir."
+     ],
+     "ornek": "Teminatı kiralık evin depozitosu gibi düşün. Ev sözleşmeye uygun boşaltılırsa depozito geri verilir; kurala uyulmazsa depozitoya başvurulur."
+    },
+    {
+     "b": "Serbest dolaşıma giriş: ithalatın son kapısı",
+     "m": [
+      "74",
+      "75",
+      "76",
+      "77"
+     ],
+     "p": [
+      "Eşyanın yerli eşya gibi serbestçe satılabilmesi için üç şart birlikte aranır: ticaret politikası önlemleri uygulanacak, ithalat için öngörülen öteki işlemler tamamlanacak, kanunen ödenmesi gereken vergiler tahsil edilecek. Verginin yatırılması tek başına yetmez.",
+      "Oran tescilden sonra ama vergi ödenmeden ya da teminata bağlanmadan önce düşerse beyan sahibi düşük oranın uygulanmasını isteyebilir. Tarımsal mali yükler bunun dışındadır; gecikme beyan sahibinden kaynaklanmışsa bu haktan yararlanılamaz.",
+      "Eşya belli bir amaçla kullanılacak diye indirimli ya da sıfır vergiyle girdiyse serbest dolaşıma girmiş olsa da gözetim sürer. Gözetim; eşya o amaçla kullanıldığında, indirim şartları ortadan kalktığında, ihraç ya da imha edildiğinde veya amaç dışı kullanım nedeniyle vergisi ödendiğinde biter."
+     ],
+     "ornek": "Yalnız belli bir üretimde kullanılmak şartıyla sıfır vergiyle gelen hammadde piyasaya olduğu gibi satılırsa amaç dışına çıkılmış olur ve vergi istenir."
+    },
+    {
+     "b": "Transit: geçerken gözden kaçmasın",
+     "m": [
+      "84",
+      "85",
+      "88",
+      "91"
+     ],
+     "p": [
+      "Transit, eşyanın gümrük gözetimi altında Türkiye Gümrük Bölgesinde bir noktadan diğerine taşınmasıdır. Yalnız yabancı ülkeden yabancı ülkeye geçiş değildir; yabancı ülkeden Türkiye'ye, Türkiye'den yabancı ülkeye ve bir iç gümrükten başka bir iç gümrüğe taşıma da transittir.",
+      "Rejimin iki ayrı bitiş aşaması vardır. Eşya ve belgeler varış gümrüğüne usulünce sunulunca rejim sona erer. Hareket ve varış idarelerindeki bilgiler karşılaştırılıp her şeyin uyumlu olduğu anlaşılınca rejim ibra edilir. Önce sona erme, sonra ibra gelir.",
+      "Karayolu taşımasında teminat zorunludur. Havayolu, boru hattı, demiryolu ve denizyolunda, yönetmelikteki hâller dışında aranmaz. Transit eşyası, şüphe veya ihbar yoksa varış gümrüğüne kadar muayene edilmeden, gerekirse mühürle veya memur eşliğinde gider."
+     ],
+     "ornek": "Kapıkule'den giren TIR'daki eşya Ankara'daki gümrük idaresine gidiyor. Eşya Türkiye'de kalacak olsa bile Kapıkule ile Ankara arasındaki yol transittir. Ankara'da serbest dolaşıma giriş beyanı verilir.",
+     "dikkat": "“Transitte teminat hiç aranmaz” da “her zaman aranır” da yanlıştır."
+    },
+    {
+     "b": "Antrepo: verginin beklediği depo",
+     "m": [
+      "93",
+      "94",
+      "95",
+      "96",
+      "100",
+      "101",
+      "102",
+      "105",
+      "106"
+     ],
+     "p": [
+      "Antrepoya, vergisi ödenmemiş serbest dolaşımda olmayan eşya konulur; antrepoya alınınca ihracat önlemlerinden yararlanabilecek serbest dolaşımdaki eşya da konulabilir. Tüccar için yararı şudur: malı yakında tutar, vergiyi satacağı zaman öder.",
+      "Genel antrepoyu herkes kullanabilir. Özel antrepoya yalnız işleticinin kendi eşyası konur. İşletici antrepoyu çalıştıran, kullanıcı eşyayı rejime beyan eden kişidir. İzin yalnız Türkiye'de yerleşik kişiye verilir. Yanıcı, patlayıcı ya da özel düzenek isteyen eşya ancak uygun antrepoya konur.",
+      "Kalış süresi sınırsızdır; idare gerek görürse yeni bir işlem veya kullanım seçilmesi için süre verebilir. Eşya, idarenin izniyle elleçlenebilir: havalandırılır, ayrılır, ambalajı yenilenir. Niteliği değiştirecek işçilik elleçleme değildir, ayrı izin ister.",
+      "İşletici yıl sonunda mevcut listesini verir ve idare her yıl sayım yapar. Eksik çıkan eşyanın vergisi duruma göre işletici veya kullanıcıdan alınır; doğal fire ve kusur olmadığı kanıtlanan kayıp için vergi aranmaz. Fazla çıkan eşya kayda alınır, geçerli nedeni kabul edilmezse tasfiye edilir."
+     ],
+     "ornek": "Bir ithalatçı 1.000 klimayı kışın antrepoya koyar. Yazın 400'ünü serbest dolaşıma sokup vergisini öder, 600'ünü yeniden ihraç eder. Yeniden ihraç edilen 600 klima için ithalat vergisi ödenmez.",
+     "dikkat": "Geçici depolamada süre sınırlıdır (20 veya 45 gün), antrepoda kural olarak sınırsızdır."
+    },
+    {
+     "b": "Dahilde işleme: getir, işle, ihraç et",
+     "m": [
+      "108",
+      "109",
+      "110",
+      "111",
+      "114"
+     ],
+     "p": [
+      "Amaç ihracatçıyı rahatlatmaktır. Üretici hammaddeyi getirir, işler, ürünü yurt dışına satar; içeride tüketilmeyecek eşya için vergi yükü taşımasın istenir. Bunun iki yolu vardır.",
+      "Şartlı muafiyet sisteminde vergi baştan alınmaz, teminata bağlanır; ürün ihraç edilince teminat geri verilir. Geri ödeme sisteminde vergi baştan ödenir; ürün ihraç edilince vergi geri verilir. Akılda kalsın: birincide geri gelen teminat, ikincide geri gelen vergidir.",
+      "Eşdeğer eşya, ithal eşyanın yerine kullanılan aynı özellik ve nitelikteki eşyadır. İzinle, ürün önce yerli eşdeğer eşyadan üretilip ihraç edilebilir, ithalat sonra yapılabilir. İzin kural olarak Türkiye Gümrük Bölgesinde yerleşik kişiye verilir; ticari olmayan ithalatta istisnası vardır.",
+      "Taahhüt yerine getirilmez ve yükümlülük doğarsa vergi, kural olarak dahilde işleme beyannamesinin tescil tarihindeki oran ve unsurlarla hesaplanır."
+     ],
+     "ornek": "Fabrika pamuk ipliğini teminatla getirir, gömlek dikip ihraç eder: şartlı muafiyet. İpliği vergisini ödeyerek alıp gömleği ihraç ettikten sonra vergisini geri isterse: geri ödeme."
+    },
+    {
+     "b": "Gümrük kontrolü altında işleme: işlenmiş hâliyle vergilendir",
+     "m": [
+      "123",
+      "124"
+     ],
+     "p": [
+      "Burada ürün ihraç edilmek için değil, Türkiye'de serbest dolaşıma girmek için işlenir. Eşya vergisi alınmadan işlenir, sonra ortaya çıkan işlenmiş ürün kendi vergisi üzerinden serbest dolaşıma girer. İşlenmiş ürünün vergisi hammaddeninkinden düşükse rejimin ekonomik anlamı ortaya çıkar.",
+      "İzin, yerleşik kişilere, üründe ithal eşyanın teşhis edilebildiği, eşyanın ekonomik olarak eski hâline döndürülemediği, menşe ve miktar kısıtlamalarının dolanılmadığı ve yerli üreticinin temel çıkarının zarar görmediği hâllerde verilir."
+     ],
+     "ornek": "Vergisi yüksek bir ara malın, fabrikada vergisi düşük bir ürüne dönüştürülüp iç piyasaya verilmesi bu rejimin tipik amacıdır.",
+     "dikkat": "Dahilde işlemede hedef ihracat, burada hedef iç piyasadır. Olay sorusunda önce ürünün nereye gittiğine bak."
+    },
+    {
+     "b": "Geçici ithalat: kullan ve geri götür",
+     "m": [
+      "128",
+      "129",
+      "130",
+      "133",
+      "134"
+     ],
+     "p": [
+      "Eşya Türkiye'de kullanılır, olağan yıpranma dışında değişmeden yeniden ihraç edilir. İşlenip başka bir ürüne dönüşüyorsa bu rejim uygulanmaz. Eşyanın aynı eşya olduğu tespit edilebilmelidir; edilemiyorsa kural olarak izin verilmez.",
+      "Azami süre yirmi dört aydır; özel süreler ve yönetmelikteki uzatma hâlleri saklıdır.",
+      "Tam muafiyette vergi alınmaz; bunun hangi hâllerde uygulanacağını Cumhurbaşkanı belirler. Kısmi muafiyette ise eşya serbest dolaşıma girseydi alınacak verginin her ay için yüzde üçü alınır. Aydan kısa süre tam ay sayılır ve toplam, serbest dolaşıma girişte alınacak vergiyi aşamaz."
+     ],
+     "ornek": "Serbest dolaşıma girse 200.000 lira vergisi olacak bir iş makinesi kısmi muafiyetle 4 ay 10 gün kaldı. Süre 5 ay sayılır. Aylık tutar 6.000 lira, toplam 30.000 liradır.",
+     "dikkat": "Yüzde üç, eşyanın kıymetinin değil, alınacak verginin yüzde üçüdür."
+    },
+    {
+     "b": "Hariçte işleme ve standart değişim",
+     "m": [
+      "135",
+      "137",
+      "142",
+      "143",
+      "144",
+      "145"
+     ],
+     "p": [
+      "Serbest dolaşımdaki eşya işlenmek üzere geçici olarak yurt dışına çıkar, işlenmiş hâliyle vergilerden tam veya kısmi muafiyetle geri gelir. Yurt dışına onarım için gönderilen makine en sık görülen örnektir.",
+      "Onarım garanti, kanuni yükümlülük veya imalat hatası nedeniyle bedelsiz yapıldıysa ve bu kanıtlanırsa dönüşte tam muafiyet vardır. Onarım bedelliyse vergi, gümrük kıymeti olarak tamir masrafı alınarak hesaplanır; makinenin tamamı yeniden vergilendirilmez.",
+      "Standart değişim sisteminde bozuk eşyanın kendisi yerine onun dengi olan ikame ürün gelir. İkame ürün aynı tarife pozisyonunda, aynı ticari nitelikte ve aynı teknik özellikte olmalıdır. Giden eşya kullanılmışsa gelen de kullanılmış olur; garanti veya imalat hatası nedeniyle bedelsiz veriliyorsa yenisi gelebilir. Teminatla, ikame ürünün önce gelmesine de izin verilebilir."
+     ],
+     "ornek": "Değeri 1.000.000 lira olan tezgâh Almanya'da 80.000 lira karşılığı onarıldı. Şartlar sağlanıyorsa vergi 1.000.000 lira üzerinden değil, 80.000 lira üzerinden hesaplanır."
+    },
+    {
+     "b": "İhracat ve serbest bölge",
+     "m": [
+      "150",
+      "151",
+      "152",
+      "156"
+     ],
+     "p": [
+      "İhracat, serbest dolaşımdaki eşyanın ihraç amacıyla çıkışıdır. Beyannamenin tescili ihracatın tamamlandığını göstermez. Eşya, tescildeki durumunu ve niteliğini koruyarak Türkiye Gümrük Bölgesini terk ettiğinde fiilen ihraç edilmiş sayılır.",
+      "Serbest bölge Türkiye Gümrük Bölgesinin parçasıdır. Ama serbest dolaşımda olmayan eşya bakımından, ithalat vergileri ve ticaret politikası önlemlerinin uygulanmasında bölge dışında kabul edilir. Serbest dolaşımdaki eşya da oraya konulunca normal olarak ihracata bağlı olanaklardan yararlanır. Kalış süresi sınırsızdır."
+     ],
+     "ornek": "İhracat beyannamesi salı tescil edildi, TIR cumartesi sınırdan çıktı. Fiilî ihracat cumartesi gerçekleşmiştir.",
+     "dikkat": "“Serbest bölge Türkiye Gümrük Bölgesinin dışındadır” cümlesi yanlıştır; belli yönlerden dışında kabul edilir."
+    },
+    {
+     "b": "Yeniden ihraç, imha, terk ve tasfiye",
+     "m": [
+      "163",
+      "164",
+      "177",
+      "178",
+      "179"
+     ],
+     "p": [
+      "Serbest dolaşımda olmayan eşya yurt dışına yeniden ihraç edilebilir. Sahibi istemiyorsa, Hazineye masraf çıkarmadan ve idarenin gözetiminde imha ettirebilir ya da gümrüğe terk edebilir.",
+      "Süresi geçen, terk edilen, sayımda fazla çıkan veya çabuk bozulma tehlikesi bulunan eşya tasfiyeye tabidir. Tasfiye yolları ihaleyle satış, yeniden ihraç amaçlı satış, perakende satış, kamu kuruluşlarına ve belli vakıf ve derneklere tahsis, imha ve özel yoldur.",
+      "Eşya sahibi için kapı hemen kapanmaz. İhale ilanı yayımlanıncaya veya perakende satış kararı alınıncaya kadar başvurarak bir rejime sokulmasını ya da yeniden ihracını isteyebilir. Bunun karşılığında ceza ve giderlerle birlikte eşyanın CIF değerinin yüzde birini, ikinci kez yararlanıyorsa yüzde üçünü öder. İlandan veya karardan sonra, satış gerçekleşmeden başvurursa oran yüzde ondur."
+     ],
+     "ornek": "Süresini kaçıran firma, CIF değeri 100.000 avro olan eşyası için ihale ilanından önce ilk kez başvurdu. Ceza ve giderlere ek olarak 1.000 avro karşılığı ödenir. İlandan sonra başvursaydı bu tutar 10.000 avro karşılığı olurdu."
+    },
+    {
+     "b": "Geri gelen eşya",
+     "m": [
+      "168",
+      "169",
+      "170"
+     ],
+     "p": [
+      "İhraç edilen serbest dolaşımdaki eşya, üç yıl içinde ve ayniyeti değişmeden geri gelirse, beyan sahibinin talebi üzerine ithalat vergilerinden muaf tutulur. Üç yıl beklenmeyen hâl veya mücbir sebeple uzatılabilir.",
+      "Muafiyet kendiliğinden uygulanmaz, talep edilmelidir. Dahilde işlemeden sonra ihraç edilip geri gelen üründe ise alınacak vergi dahilde işleme hükümlerine göre belirlenir."
+     ],
+     "ornek": "Alıcı, fuar için aldığı makineyi iki yıl sonra değişmemiş olarak iade etti. Talep edilirse muafiyet uygulanır. Dört yıl sonra ve mücbir sebep olmadan gelseydi uygulanmazdı.",
+     "dikkat": "Üç yıl ihraçtan itibaren hesaplanır. Bağlayıcı menşe bilgisi, geri verme başvurusu ve sonradan tebliğde de üç yıl vardır; hangi olaydan başladığını ayrı ayrı öğren."
+    }
+   ],
    "temel": [
     "Rejimi bulmak için iki soru sor: Eşya burada kalacak mı? Burada değişecek mi?",
     "Kalacaksa serbest dolaşıma giriş. Kalmayacak ve değişmeyecekse transit (geçiyor), antrepo (bekliyor) ya da geçici ithalat (kullanılıyor). İşlenip gidecekse dahilde işleme.",
@@ -945,7 +1421,7 @@
   {
    "id": "yukum",
    "ad": "Yükümlülük, ödeme, cezalar ve itiraz",
-   "dk": 35,
+   "dk": 45,
    "maddeler": [
     "181",
     "183",
@@ -974,6 +1450,169 @@
     "244"
    ],
    "amac": "Vergi borcunun ne zaman ve kim için doğduğunu, hangi aykırılığın kaç kat ceza gerektirdiğini ve karara karşı hangi yola hangi sürede gidileceğini bilmek. Bu konu özel bölümün en yoğun kısmıdır.",
+   "anlatim": [
+    {
+     "b": "Yükümlülük bir borçtur: ne zaman doğar?",
+     "m": [
+      "181",
+      "182",
+      "183",
+      "184",
+      "188",
+      "193"
+     ],
+     "p": [
+      "Gümrük yükümlülüğü, gümrük vergisini ödeme borcudur. Bütün konunun anahtarı bu borcun doğduğu gündür, çünkü vergi kural olarak o günkü oran ve unsurlarla hesaplanır.",
+      "Kurala uygun ithalatta yükümlülük, serbest dolaşıma giriş veya kısmi muafiyetli geçici ithalat beyannamesinin tescil tarihinde başlar. İhracat vergisine tabi eşyada da ihracat beyannamesinin tescili esas alınır.",
+      "Kurala aykırılıkta tarih, aykırılığın gerçekleştiği andır: kaçak girişte giriş tarihi, gözetim dışına çıkarmada çıkarıldığı tarih. Eşya bir şarta uyularak rejime alınmış ama o şarta aslında uyulmadığı sonradan anlaşılmışsa eşyanın rejime tabi tutulduğu tarihe dönülür.",
+      "Tarih kesin bulunamıyorsa idarenin yükümlülüğün doğduğu sonucuna vardığı tarih esas alınır; bilgiler daha eski bir tarihi gösteriyorsa en eski tarih kullanılır."
+     ],
+     "ornek": "Antrepodan 5 Mart'ta izinsiz çıkarılan eşya 20 Nisan'daki sayımda fark edildi. Çıkarılma tarihi belirlenebildiği için 5 Mart'taki oran uygulanır, 20 Nisan'daki değil."
+    },
+    {
+     "b": "Borçlu kim? Birden çoksa ne olur?",
+     "m": [
+      "181",
+      "182",
+      "183",
+      "192"
+     ],
+     "p": [
+      "Olağan ithalatta yükümlü beyan sahibidir. Dolaylı temsilde hesabına beyan yapılan kişi de yükümlüdür. Beyan için yanlış veri veren ve yanlış olduğunu bilen ya da bilmesi gereken kişi de vergiden sorumlu olur.",
+      "Kaçak giriş ve gözetimden çıkarmada halka genişler: fiili yapan, bilerek katılan ve eşyayı durumunu bilerek ya da bilmesi gerekirken alan veya elinde bulunduran kişiler sorumludur.",
+      "Aynı vergiden birden çok yükümlü sorumluysa müştereken ve müteselsilen sorumludurlar. Bunun anlamı, idarenin borcun tamamını herhangi birinden isteyebilmesidir; “ben yalnız yarısından sorumluyum” savunması idareye karşı işlemez."
+     ],
+     "ornek": "Kaçak sokulan eşyayı, belgesiz ve çok ucuz olduğunu görerek satın alan esnaf “ben sokmadım” diyerek kurtulamayabilir; bilmesi gerekiyorsa vergiden sorumludur.",
+     "dikkat": "Dolaylı temsilcinin sorumluluğu, verinin yanlışlığını bildiği veya mesleği gereği bilmesi gerektiği hâllerle sınırlıdır."
+    },
+    {
+     "b": "Tebliğ ve üç yıllık süre",
+     "m": [
+      "195",
+      "196",
+      "197"
+     ],
+     "p": [
+      "Vergi hesaplanır ve deftere ya da bilgisayara kaydedilir (tahakkuk), sonra yükümlüye bildirilir (tebliğ). Beyannamedeki tutar ile idarenin hesapladığı tutar eşitse ayrıca yazı gönderilmez; eşyanın teslimi tebliğ yerine geçer.",
+      "Sonradan yapılan denetimde hiç alınmadığı ya da eksik alındığı anlaşılan vergi, yükümlülüğün doğduğu tarihten itibaren üç yıl içinde tebliğ edilmelidir. Yükümlülüğün doğduğu olayla ilgili dava açılması bu süreyi durdurur.",
+      "Uzun süreli bir istisna vardır: alacak ceza gerektiren bir fiile ilişkinse, bu fiilin zamanaşımı daha uzunsa ve ceza davası açılmışsa Türk Ceza Kanunundaki süreler uygulanır. Üç şartın birlikte arandığına dikkat et."
+     ],
+     "ornek": "14 Mayıs 2024'te tescil edilen ithalat beyannamesinde eksik vergi bulundu; dava yok. Ek tahakkukun 14 Mayıs 2027'ye kadar tebliğ edilmesi gerekir. Kararın bu tarihten önce yazılması yetmez, tebliğ edilmesi şarttır.",
+     "dikkat": "Üç yıl tahakkuktan veya denetimden değil, yükümlülüğün doğduğu tarihten başlar."
+    },
+    {
+     "b": "Ödeme: 15 gün, istenirse 30 gün daha",
+     "m": [
+      "193",
+      "198",
+      "200",
+      "202",
+      "203",
+      "204",
+      "206",
+      "207"
+     ],
+     "p": [
+      "Sonradan bulunan vergi, tebliğden itibaren on beş gün içinde ödenir. İlgili, bu süre bitmeden yazılı ister ve teminat verirse süre otuz gün daha uzatılabilir; uzatılan dönem için tecil faizi alınır. İtiraz ödeme süresini keser; süre, idarenin veya yargının kararı tebliğ edilince yeniden başlar.",
+      "Hatalı beyan yüzünden alınmayan veya eksik alınan vergiye, yükümlülüğün başladığı tarihten kesinleşmeye kadar, 6183 sayılı Kanundaki gecikme zammı oranında faiz uygulanır.",
+      "Teminat, tutar kesinse o tutar kadar, kesin değilse doğabilecek en yüksek tutar kadar istenir. Birden çok işlem için toplu teminat verilebilir. Değeri düşerse ek teminat istenebilir; yükümlülük bitince teminat çözülür. Teminatı yükümlünün yerine başka biri de verebilir."
+     ],
+     "ornek": "Ek tahakkuk 3 Mart'ta tebliğ edildi. Firma 18 Mart'a kadar öder. 10 Mart'ta yazılı isteyip teminat verirse idare otuz gün daha tanıyabilir. Bu bir hak değil, idarenin verebileceği bir izindir.",
+     "dikkat": "On beş gün üç yerde birden geçer: ödeme, itiraz, uzlaşma. Üçü de tebliğden başlar."
+    },
+    {
+     "b": "Yükümlülük nasıl sona erer?",
+     "m": [
+      "186",
+      "208",
+      "209"
+     ],
+     "p": [
+      "En olağan yol ödemedir. Bunun dışında verginin kaldırılması, beyannamenin iptali, eşyanın teslimden önce zapt ve müsaderesi ya da imhası, terk edilmesi, doğal özelliği veya mücbir sebep yüzünden yok olması ve kaçak girişte eşyanın müsaderesi yükümlülüğü sona erdirir.",
+      "Bir de hiç doğmamış sayılma hâli vardır: yükümlü, eşyanın kendi özelliğinden, beklenmeyen hâl veya mücbir sebepten ya da idarenin izninden kaynaklanan nedenle yok olduğunu kanıtlarsa, bazı yükümlülüklerin yerine getirilememesi vergi borcu doğurmaz. Kanıt yükü yükümlüdedir."
+     ],
+     "ornek": "Geçici depodaki eşya yıldırım kaynaklı yangında yok oldu. Yükümlü bunu belgelendirirse gümrük yükümlülüğü doğmuş sayılmaz."
+    },
+    {
+     "b": "Fazla ödedim: geri verme ve kaldırma",
+     "m": [
+      "210",
+      "211",
+      "212",
+      "213",
+      "214",
+      "216",
+      "217"
+     ],
+     "p": [
+      "Geri verme ödenmiş vergi, kaldırma henüz ödenmemiş vergi içindir. İkisinin mantığı aynıdır: alınmaması gereken vergi alınmaz, alındıysa iade edilir. Bu hükümler Gümrük Kanunu kapsamında uygulanan para cezaları için de geçerlidir.",
+      "Kanunen ödenmemesi gereken vergi için başvuru süresi tebliğden itibaren üç yıldır. İdare hatayı kendisi bulursa aynı süre içinde kendiliğinden işlem yapar. Kusurlu ya da sözleşmeye aykırı olduğu için kabul edilmeyen eşyada süre bir yıldır; eşya, kusuru anlamaya yetecek ilk kullanım dışında kullanılmamış ve kural olarak yurt dışına çıkarılmış olmalıdır. Uluslararası anlaşma çerçevesindeki özel hâllerde de süre bir yıldır.",
+      "Vergi, kişinin kasıtlı tahrifatı yüzünden fazla ödenmişse geri verilmez. Geri verme kararının tebliğinden itibaren dört ay içinde ödeme yapılmazsa, talep üzerine kanuni faiz ödenir. Yanlışlıkla geri verilen vergi ise yeniden istenir."
+     ],
+     "ornek": "Makine, siparişten farklı modelde geldi ve firma hiç üretime almadan geri gönderdi. Vergi iadesi için sözleşmeye aykırı eşya hükmü uygulanır ve başvuru süresi bir yıldır. Aynı firma, oran yanlış uygulandığı için fazla ödeseydi süre üç yıl olurdu.",
+     "dikkat": "Neden önce gelir, süre sonra: hata varsa üç yıl, kusurlu eşya varsa bir yıl."
+    },
+    {
+     "b": "Ceza hesabı 1: vergi kaybı (m.234)",
+     "m": [
+      "234"
+     ],
+     "p": [
+      "Bu maddede cezanın ölçüsü vergi farkıdır. Serbest dolaşıma giriş ve kısmi muafiyetli geçici ithalatta tarife unsurlarında veya ölçülerde aykırılık varsa ve vergi farkı yüzde beşi aşıyorsa farkın üç katı ceza alınır. Kıymet noksan beyan edilmişse yine farkın üç katıdır.",
+      "Miktar farkı satış birimine göre yüzde beşi geçmiyorsa ya da eksik kıymet basit bir hesap hatasından doğmuşsa ceza farkın yarısıdır. Dahilde işleme, gümrük kontrolü altında işleme ve tam muafiyetli geçici ithalatta da farkın yarısı uygulanır; çünkü bu rejimlerde vergi zaten teminattadır veya hiç alınmayacaktır.",
+      "Yükümlü aykırılığı idareden önce kendisi bildirirse cezanın yalnız yüzde onu uygulanır. Kamu idarelerinde bu oranlı cezalar yerine usulsüzlük cezası uygulanır. Hesaplanan ceza, m.241/1'deki tutardan az olamaz."
+     ],
+     "ornek": "Beyana göre vergi 100.000 lira, muayeneye göre 112.000 lira çıktı; aykırılık tarife pozisyonunda. Fark 12.000 lira, yani yüzde beşin üstündedir. Eksik 12.000 lira vergi alınır, ayrıca 36.000 lira ceza kesilir. Firma bunu idareden önce bildirseydi ceza 3.600 lira olurdu.",
+     "dikkat": "Üç kat, verginin tamamının değil farkın üç katıdır."
+    },
+    {
+     "b": "Ceza hesabı 2: yasak, izin, antrepo ve rejim ihlali",
+     "m": [
+      "235",
+      "236",
+      "238"
+     ],
+     "p": [
+      "Vergi değil önlem ihlal edilmişse ölçü ağırlaşır ve eşyanın gümrüklenmiş değerine geçilir. İthalatta bu değer CIF kıymet ile gümrük vergilerinin toplamıdır. İthali yasak eşyada dört katı, izne veya uygunluk belgesine tabi olduğu hâlde bu durum saklanan eşyada iki katı ceza verilir.",
+      "Belge, Bakanlığın belirlediği süre içinde sonradan düzenlenir ya da denetim olumlu biterse yalnız usulsüzlük cezası uygulanır. İhracatta oranlar daha hafiftir: yasak eşyada iki kat, izin aykırılığında onda bir. Aykırılık idareden önce bildirilirse bu cezaların da yüzde onu uygulanır.",
+      "Antrepodan izinsiz eşya çıkarılması, değiştirilmesi veya sayımda eksik çıkması, verginin yanında gümrüklenmiş değerin iki katı cezayı gerektirir. Sayımda fazla çıkmada ise vergi tutarı kadar ceza alınır ve eşya tasfiyeye gider.",
+      "Dahilde işleme, gümrük kontrolü altında işleme ve geçici ithalat hükümlerinin ihlalinde temel ceza gümrüklenmiş değerin iki katıdır; tam muafiyetle gelen özel kullanıma mahsus taşıtta vergilerin dörtte biridir. Eşya gözetimden kaçırılmamışsa ya da yalnız süre geçmişse kanun daha hafif bir hesap öngörür; kısa gecikmeler ise usulsüzlük sayılır.",
+      "Yolcu, kişisel ve hediyelik eşya dışında kalan eşyayı beyanına aykırı olarak taşırsa gümrük vergileri iki kat alınır ve eşya teslim edilir. Vergi ödenmezse eşya gümrüğe terk edilmiş sayılır."
+     ],
+     "ornek": "CIF kıymeti 80.000, gümrük vergileri 20.000 lira olan eşya izne tabi ama bu durum beyan edilmemiş. Gümrüklenmiş değer 100.000 liradır, ceza 200.000 lira olur. Belge verilen süre içinde alınırsa ceza usulsüzlük tutarına iner.",
+     "dikkat": "Önce ölçüyü bul: vergi farkı mı, gümrüklenmiş değer mi, vergi tutarı mı? Katsayı ondan sonra gelir."
+    },
+    {
+     "b": "Usulsüzlük cezası",
+     "m": [
+      "231",
+      "232",
+      "241"
+     ],
+     "p": [
+      "Usulsüzlük cezası, kanunda ayrı bir ceza öngörülmemiş aykırılıklar içindir ve mevzuatta açıkça öngörülmüş olması gerekir. Tutarı her yıl yeniden değerleme oranında artar. Bu yüzden sınava çalışırken lirayı değil, katları öğren: bazı aykırılıklarda iki, dört, altı veya sekiz kat uygulanır.",
+      "Katlar gecikme uzadıkça büyür. Karayoluyla transitte süre yirmi dört saate kadar aşılırsa iki, kırk sekiz saate kadar dört, yetmiş iki saate kadar altı, daha fazlasında sekiz kat uygulanır.",
+      "Ceza kararını gümrük idaresinin amiri veya yardımcısı verir. İdare yükümlüye yazıyla yanlış açıklama yapmışsa para cezası ve faiz uygulanmaz."
+     ],
+     "ornek": "Transit taşıyan TIR, kendisine verilen süreyi 30 saat aştı. 24 saati geçti, 48 saati geçmedi; dört kat uygulanır."
+    },
+    {
+     "b": "Yükümlünün yolları: itiraz, tahlile itiraz, uzlaşma",
+     "m": [
+      "242",
+      "243",
+      "244"
+     ],
+     "p": [
+      "Vergiye, cezaya veya idari karara karşı tebliğden itibaren on beş gün içinde bir üst makama, üst makam yoksa aynı makama dilekçeyle itiraz edilir. İdare otuz gün içinde karar verip tebliğ eder. Dilekçe süresinde yanlış makama verilmişse süre kaçmış sayılmaz. Ret kararına karşı, işlemin yapıldığı yerdeki idari yargıya gidilir.",
+      "Tahlil sonucuna itiraz ayrı bir yoldur: on beş gün içinde yazılı yapılır, ikinci tahlili ilk tahlili yapan dışındaki iki kimyager yapar ve sonuç eşyanın teknik özellikleri yönünden kesindir.",
+      "Uzlaşma da on beş gün içinde istenir. İtiraz edilmemiş ya da itirazı henüz sonuçlanmamış alacaklar için mümkündür ve itiraz veya dava süresini durdurur. Uzlaşma olmazsa süre kaldığı yerden işler; beş günden az kalmışsa beş güne tamamlanır. İkinci kez uzlaşma istenemez.",
+      "Uzlaşılırsa tutanak kesindir, dava açılamaz. Tutar, tutanağın tebliğinden itibaren bir ay içinde ödenir. Kaçakçılık suçlarıyla ilişkili fiillerde uzlaşma yoktur; uzlaşılan cezada peşin ödeme indirimi de uygulanmaz."
+     ],
+     "ornek": "Firma, tebliğden sonraki 12. günde uzlaşma istedi; uzlaşma sağlanamadı. Geriye 3 gün kalmıştı. Süre 5 güne tamamlanır; itiraz için 5 günü vardır.",
+     "dikkat": "Önce idareye itiraz edilir, dava ret kararından sonra gelir. “Doğrudan dava açılır” şıkkı bu yüzden yanlıştır."
+    }
+   ],
    "temel": [
     "Vergi borcu bir olayla doğar. Usulünce beyan varsa olay beyannamenin tescilidir. Eşya gözetimden kaçırılırsa olay kaçırma anıdır.",
     "Cezada iki kova vardır. 234 kovası vergi kaybını, 235 kovası yasak ve izne aykırılığı toplar. Birincisi vergi farkının katıyla, ikincisi çoğunlukla gümrüklenmiş değerin katıyla ölçülür.",
