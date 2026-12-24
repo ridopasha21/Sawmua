@@ -262,6 +262,15 @@ DERS = [
     (r'2918 sayılı', 'trafik'),
     (r'trafik işaretleri hakkında', 'trafikisaret'),
     (r'uygunluk değerlendirme kuruluşlarının akreditasyonu', 'akreditasyon'),
+    (r'türkiye ihracatçılar meclisi ile ihracatçı birliklerinin kuruluş ve görevleri hakkında yönetmelik', 'timyon'),
+    (r'seferberlik ve savaş hali yönetmeliği', 'seferyon'),
+    (r'kamu kurum ve kuruluşlarının büyük ölçekli bilgi işlem', 'bilisimpers'),
+    (r'döner sermayeli işletmeler bütçe ve muhasebe', 'donermuh'),
+    (r'gümrük genel tebliği \(serbest dolaşıma giriş\) ?\(seri no: 15', 'boruhatti'),
+    (r'antrepolarda akaryakıt karıştırma', 'akarkar'),
+    (r'g\.g\.t\.\(tarife\) seri no 11', 'tarifebilgi'),
+    (r'ozon tabakasını incelten maddelerin ve florlu', 'ozonihr'),
+    (r'ticaret bakanlığı zati demirbaş', 'zatitabanca'),
 ]
 
 

@@ -253,7 +253,8 @@
        "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Serbest Dolaşıma Giriş)(Seri No: 15 )/ Boru Hatları veya Elektrik Telleri ile Taşınan Eşya"
+       "ad": "Gümrük Genel Tebliği (Serbest Dolaşıma Giriş)(Seri No: 15 )/ Boru Hatları veya Elektrik Telleri ile Taşınan Eşya",
+       "ders": "boruhatti"
       },
       {
        "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
@@ -639,7 +640,8 @@
        "ders": "nakit"
       },
       {
-       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik"
+       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik",
+       "ders": "zatitabanca"
       },
       {
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun",
@@ -1220,7 +1222,8 @@
        "ders": "nakit"
       },
       {
-       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik"
+       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik",
+       "ders": "zatitabanca"
       },
       {
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun",
@@ -1700,14 +1703,16 @@
        "ad": "Yeşil Mutabakat Eylem Planı hakkında 2021/15 sayılı Cumhurbaşkanlığı Genelgesi"
       },
       {
-       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)"
+       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)",
+       "ders": "ozonihr"
       },
       {
        "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun",
        "ders": "5910"
       },
       {
-       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik"
+       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik",
+       "ders": "timyon"
       },
       {
        "ad": "İhracat Rejimi Kararı"
@@ -1910,14 +1915,16 @@
        "ad": "Yeşil Mutabakat Eylem Planı hakkında 2021/15 sayılı Cumhurbaşkanlığı Genelgesi"
       },
       {
-       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)"
+       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)",
+       "ders": "ozonihr"
       },
       {
        "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun",
        "ders": "5910"
       },
       {
-       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik"
+       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik",
+       "ders": "timyon"
       },
       {
        "ad": "İhracat Rejimi Kararı"
@@ -2681,7 +2688,8 @@
        "ders": "33899"
       },
       {
-       "ad": "Kamu Kurum ve Kuruluşlarının Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller Hakkında Yönetmelik"
+       "ad": "Kamu Kurum ve Kuruluşlarının Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller Hakkında Yönetmelik",
+       "ders": "bilisimpers"
       },
       {
        "ad": "Merkezî Yönetim Harcama Belgeleri Yönetmeliği",
@@ -3163,7 +3171,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği"
+       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği",
+       "ders": "donermuh"
       },
       {
        "ad": "Muhasebe Yetkilisi Mutemetlerinin Görevlendirilmeleri, Yetkileri, Denetimi ve Çalışma Usul ve Esasları Hakkında Yönetmelik",
@@ -3228,7 +3237,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği"
+       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği",
+       "ders": "donermuh"
       },
       {
        "ad": "Muhasebe Yetkilisi Mutemetlerinin Görevlendirilmeleri, Yetkileri, Denetimi ve Çalışma Usul ve Esasları Hakkında Yönetmelik",
@@ -3298,7 +3308,8 @@
        "ad": "Sınıflandırma AVİ`leri; Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme uyarınca uygulanması gereken ekli Sınıflandırma Görüşleri (8971 s.CK)"
       },
       {
-       "ad": "G.G.T.(Tarife) Seri No 11; Tarife Bilgisi Başvurusu (BTB verilemeyen hallerde tarife bilgisinin verilmesi)"
+       "ad": "G.G.T.(Tarife) Seri No 11; Tarife Bilgisi Başvurusu (BTB verilemeyen hallerde tarife bilgisinin verilmesi)",
+       "ders": "tarifebilgi"
       },
       {
        "ad": "G.G.T.(Tarife) Seri No 14; Bağlayıcı Tarife Bilgisi (BTB) verilmesine ilişkin Tebliğ",
@@ -3334,7 +3345,8 @@
        "ders": "dahildeisleme"
       },
       {
-       "ad": "Antrepolarda Akaryakıt Karıştırma İşlemleri - Seri No 1 (Deniz yoluyla gelen serbest dolaşımda olmayan farklı gümrük tarife istatistik pozisyonu (GTİP) ve vergi oranına tabi akaryakıt ürünlerinin transit akaryakıtların depolandığı antrepolarda birbirleriyle karıştırılarak yurt dışına transit edilmesi)"
+       "ad": "Antrepolarda Akaryakıt Karıştırma İşlemleri - Seri No 1 (Deniz yoluyla gelen serbest dolaşımda olmayan farklı gümrük tarife istatistik pozisyonu (GTİP) ve vergi oranına tabi akaryakıt ürünlerinin transit akaryakıtların depolandığı antrepolarda birbirleriyle karıştırılarak yurt dışına transit edilmesi)",
+       "ders": "akarkar"
       },
       {
        "ad": "Sayaç İşlemleri Tebliği (Seri No 1) (Akaryakıt olarak tanımlanan dökme eşyanın gümrük işlemlerinde sayaç sisteminden geçen ürün miktarının yerinden ve uzaktan izlenebilmesi usul ve esasları)"
@@ -3383,7 +3395,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği"
+       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği",
+       "ders": "donermuh"
       },
       {
        "ad": "Muhasebe Yetkilisi Mutemetlerinin Görevlendirilmeleri, Yetkileri, Denetimi ve Çalışma Usul ve Esasları Hakkında Yönetmelik",
@@ -3616,7 +3629,8 @@
        "ders": "seferberlik"
       },
       {
-       "ad": "Seferberlik ve Savaş Hali Yönetmeliği"
+       "ad": "Seferberlik ve Savaş Hali Yönetmeliği",
+       "ders": "seferyon"
       },
       {
        "ad": "7126 sayılı Sivil Savunma Kanunu"

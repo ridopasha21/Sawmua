@@ -1,0 +1,513 @@
+{
+ "id": "zatitabanca",
+ "ad": "Zati Demirbaş Tabanca Satışı Yönetmeliği",
+ "kisa": "Zati Tabanca",
+ "belge": "7.5.34507",
+ "aciklama": "Silah taşıma yetkisi olan personele tabanca satışı, ödeme, kayıp, geri alma ve ruhsat.",
+ "konular": [
+  {
+   "id": "satis",
+   "ad": "Tabancanın satışı ve bedeli",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "amac": "Silah taşıma yetkisi olan personele tabancanın hangi bedelle ve nasıl satıldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Zati demirbaş tabanca",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Bakanlık tabancayı satın alır ve silah taşıma yetkisi olan personeline bedeliyle satar. Tabanca personelin olur, ama görev süresince Silah Takip Programında izlenir.",
+      "Emekli olunca kayıttan çıkar ve personelin kişisel malı olur."
+     ]
+    },
+    {
+     "b": "Fiyat ve satış",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Fiyatı genel müdür yardımcısının başkanlığında en az beş kişilik komisyon belirler. Karar Genel Müdürün onayıyla yürürlüğe girer.",
+      "Her personele bir tabanca ve en çok yüz mermi satılır. Görevde harcanan mermi kadar yenisi bedelsiz verilir."
+     ],
+     "ornek": "Görevde 12 mermi harcayan personele 12 mermi ücretsiz verilir."
+    },
+    {
+     "b": "Ödeme",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Bedel aylık bordrodan kesilir. Peşin isteyenden teslimi izleyen aybaşında tamamı, taksit isteyenden on iki ayda eşit tutarlar alınır.",
+      "Borcu sürerken emekli olan kalanı tek seferde ödemezse tabanca geri alınır, kesilen tutarlar kendisine ödenir."
+     ],
+     "ornek": "Bedeli 24.000 lira olan tabancanın aylık kesintisi 2.000 liradır."
+    },
+    {
+     "b": "Hasar ve kayıp",
+     "m": [
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Kusurun olup olmadığı idari soruşturmayla belirlenir. Kusursuz arızada onarımı idare yapar.",
+      "Kusurlu kayıpta ya da onarılamayacak hasarda yeni tabanca iki kat fiyatla satılır. Birden fazla kayıpta satış yapılmaz, zimmetle demirbaş tabanca verilir."
+     ],
+     "dikkat": "İzinsiz değişiklik, iz ya da işaret yapılamaz."
+    }
+   ],
+   "temel": [
+    "Zati demirbaş tabanca, Bakanlığın personele bedeliyle sattığı görev silahıdır.",
+    "Personel onu görev süresince taşımak ve kullanmak zorundadır.",
+    "Görevde olduğu sürece başkasına satamaz."
+   ],
+   "sinav": [
+    "Bedeli en az beş kişilik komisyon belirler, Genel Müdür onaylar (m.4).",
+    "Fiyat maliyetin altında olamaz (m.4).",
+    "Bir personele bir tabanca ve en çok yüz mermi satılır (m.5).",
+    "Görevde harcanan mermi bedelsiz yenilenir (m.5).",
+    "Taksitli alımda bedel on iki ayda kesilir (m.6).",
+    "Kusurlu kayıpta yeni tabanca iki kat fiyatla satılır (m.8).",
+    "İkinci kayıpta yeniden satış yapılmaz, demirbaş tabanca verilir (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Özel eğitim için istenen merminin ücretini personel öder."
+    },
+    {
+     "m": "7",
+     "p": "Kusursuz arızada onarım bedelsizdir. Kusurlu hasarda bedeli personel öder."
+    },
+    {
+     "m": "9",
+     "p": "Tabanca adli makamca alınırsa ya da onarımdaysa geçici olarak zimmetle demirbaş tabanca verilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kayıp ve hasar",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Kusursuz arıza",
+       "Bedelsiz onarım"
+      ],
+      [
+       "Kusurlu hasar, onarılamıyor",
+       "Yeni tabanca iki kat fiyatla"
+      ],
+      [
+       "Kusursuz kayıp",
+       "Yeniden satış"
+      ],
+      [
+       "Kusurlu kayıp",
+       "İki kat fiyatla satış"
+      ],
+      [
+       "Birden fazla kayıp",
+       "Satış yok, demirbaş tabanca"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "en fazla 100 adet mermi satılır",
+     "anlam": "Mermi."
+    },
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "maliyet bedelinin altında olamaz",
+     "anlam": "Fiyat."
+    },
+    {
+     "m": "6",
+     "f": "3",
+     "alinti": "12 ay içerisinde tahsil edilir",
+     "anlam": "Taksit."
+    },
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "yeniden tabanca satışı yapılmaz",
+     "anlam": "Mükerrer kayıp."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "zatitabanca-satis-k1",
+     "deste": "sayi",
+     "on": "Bir personele en çok kaç mermi satılır?",
+     "arka": "Yüz",
+     "m": "5"
+    },
+    {
+     "id": "zatitabanca-satis-k2",
+     "deste": "sayi",
+     "on": "Fiyat komisyonu en az kaç kişiliktir?",
+     "arka": "Beş",
+     "m": "4"
+    },
+    {
+     "id": "zatitabanca-satis-k3",
+     "deste": "sure",
+     "on": "Taksitli alımda bedel kaç ayda tahsil edilir?",
+     "arka": "On iki",
+     "m": "6"
+    },
+    {
+     "id": "zatitabanca-satis-k4",
+     "deste": "makam",
+     "on": "Komisyon kararını kim onaylar?",
+     "arka": "Gümrükler Muhafaza Genel Müdürü",
+     "m": "4"
+    },
+    {
+     "id": "zatitabanca-satis-k5",
+     "deste": "oran",
+     "on": "Kusurlu kayıpta fiyat kaç kattır?",
+     "arka": "İki",
+     "m": "8"
+    },
+    {
+     "id": "zatitabanca-satis-k6",
+     "deste": "kavram",
+     "on": "Görevde harcanan mermi için ücret alınır mı?",
+     "arka": "Hayır",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Tabanca kayboldu",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Bu ilk kayıp mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Personel kusurlu mu?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Yeniden satış yapılmaz, demirbaş tabanca verilir.",
+      "m": "8"
+     },
+     "d": {
+      "sonuc": "Yeni tabanca iki kat fiyatla satılır.",
+      "m": "8"
+     },
+     "e": {
+      "sonuc": "Yeniden tabanca satışı yapılır.",
+      "m": "8"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 kişi fiyat, 100 mermi, 12 taksit."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kusur varsa fiyat ikiye katlanır."
+    }
+   ],
+   "tuzak": [
+    "Mükerrer kayıpta kusursuz olmak da yeniden satışı sağlamaz.",
+    "Tabanca kaybında kusur, tahminle değil idari soruşturmayla belirlenir."
+   ]
+  },
+  {
+   "id": "geri",
+   "ad": "Geri alma ve ruhsat",
+   "dk": 20,
+   "maddeler": [
+    "6",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "amac": "Tabancanın hangi hâlde geri alındığını, hangi hâlde personelde kaldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Görev sürerken",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Personel tabancasını satamaz, devredemez, bağışlayamaz. Ruhsata da bunu gösteren bir not işlenir.",
+      "Tutuklama, gözaltı ya da görevden uzaklaştırmada tabanca geçici olarak alınır ve saklanır."
+     ]
+    },
+    {
+     "b": "Geri alınan hâller",
+     "m": [
+      "6",
+      "10"
+     ],
+     "p": [
+      "Memurluktan çıkarılan personel ile asaleti onaylanmadan ayrılan personelin tabancası geri alınır.",
+      "Borcu bitmiş personel görevdeyken ölürse tabanca saklanmak üzere alınır. Mirasçılardan biri bir yıl içinde isteyebilir."
+     ],
+     "dikkat": "Mirasçı için öbür mirasçıların noter onaylı rızası gerekir."
+    },
+    {
+     "b": "Personelde kalan hâller",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Yirmi hizmet yılını dolduran tabancasını saklar. Görevden doğan sakatlık nedeniyle sınıfı değişen personelde de aynı sonuç doğar.",
+      "On yılı dolduran, ayrıldığı tarihteki satış bedelinin yarısını tek seferde ödeyerek saklar."
+     ],
+     "ornek": "Satış bedeli 30.000 lira iken 14 hizmet yılıyla ayrılan kişi 15.000 lira öderse tabancayı saklar.",
+     "dikkat": "Memurluktan çıkarılan için bu kurallar işlemez."
+    },
+    {
+     "b": "İade ve kayıt",
+     "m": [
+      "12",
+      "13",
+      "14"
+     ],
+     "p": [
+      "Geri alınan tabancanın bedeli, ödeme günündeki satış fiyatından ödenir. Borç varsa kalan borç düşülür.",
+      "Ödeme bitince dört nüsha satış senedi düzenlenir ve bilgiler Silah Takip Programına yazılır."
+     ],
+     "ornek": "Satış fiyatı 30.000 lira, kalan borç 5.000 liraysa personele 25.000 lira ödenir."
+    }
+   ],
+   "temel": [
+    "Görevden ayrılan herkesin tabancası geri alınmaz.",
+    "Sonuç, hizmet yılına ve ayrılma nedenine göre değişir.",
+    "Memurluktan çıkarılan personelin tabancası geri alınır."
+   ],
+   "sinav": [
+    "Görevdeki personel tabancayı satamaz, devredemez, bağışlayamaz (m.10).",
+    "Asaleti onaylanmadan ayrılanın tabancası geri alınır (m.10).",
+    "Yirmi hizmet yılını dolduran tabancasını bedelsiz saklar (m.11).",
+    "On hizmet yılını dolduran, satış bedelinin yüzde ellisini öderse saklar (m.11).",
+    "Silah yetkisi olmayan unvana geçen, bedelin yüzde yüzünü daha öderse saklar (m.11).",
+    "Geri almada ödeme, o tarihteki satış fiyatı üzerinden yapılır (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Tutuklama, gözaltı ve görevden uzaklaştırmada tabanca geçici olarak alınıp saklanır."
+    },
+    {
+     "m": "6",
+     "p": "Borcu bitmiş personel görevdeyken ölürse, mirasçılardan biri bir yıl içinde öbürlerinin noter onaylı rızasıyla isteyebilir."
+    },
+    {
+     "m": "11",
+     "p": "Hizmet yılı kuralları, memurluktan çıkarılan personele uygulanmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Ayrılan personelin tabancası",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Memurluktan çıkarılma",
+       "Geri alınır"
+      ],
+      [
+       "Asalet onaylanmadan ayrılma",
+       "Geri alınır"
+      ],
+      [
+       "20 hizmet yılından sonra ayrılma",
+       "Personelde kalır"
+      ],
+      [
+       "10 hizmet yılından sonra ayrılma",
+       "Bedelin %50’si ödenirse kalır"
+      ],
+      [
+       "Silah yetkisi olmayan unvana geçme",
+       "Bedelin %100’ü daha ödenirse kalır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "başkasına devredemez, satamaz ve hibe edemez",
+     "anlam": "Yasak."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "tabanca satış bedelinin %50’sini tek seferde ödedikleri takdirde",
+     "anlam": "On yıl."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "ödemenin yapılacağı tarihteki silahın satış fiyatı üzerinden yapılır",
+     "anlam": "İade."
+    },
+    {
+     "m": "14",
+     "f": "2",
+     "alinti": "müsaadesi olmadan satılamaz, devredilemez ve hibe edilemez",
+     "anlam": "Ruhsat şerhi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "zatitabanca-geri-k1",
+     "deste": "sure",
+     "on": "Tabancanın bedelsiz kalması için kaç hizmet yılı gerekir?",
+     "arka": "Yirmi",
+     "m": "11"
+    },
+    {
+     "id": "zatitabanca-geri-k2",
+     "deste": "oran",
+     "on": "On yılı dolduran yüzde kaç öder?",
+     "arka": "Elli",
+     "m": "11"
+    },
+    {
+     "id": "zatitabanca-geri-k3",
+     "deste": "sure",
+     "on": "Mirasçı kaç yıl içinde istemelidir?",
+     "arka": "Bir",
+     "m": "6"
+    },
+    {
+     "id": "zatitabanca-geri-k4",
+     "deste": "sayi",
+     "on": "Satış senedi kaç nüsha düzenlenir?",
+     "arka": "Dört",
+     "m": "13"
+    },
+    {
+     "id": "zatitabanca-geri-k5",
+     "deste": "kavram",
+     "on": "Görevden uzaklaştırmada tabancaya ne olur?",
+     "arka": "Geçici olarak alınıp saklanır",
+     "m": "10"
+    },
+    {
+     "id": "zatitabanca-geri-k6",
+     "deste": "makam",
+     "on": "Geri almayı kim onaylar?",
+     "arka": "İdare amiri",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Görevden ayrılıyorum, tabancam ne olacak?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Memurluktan çıkarıldın mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "Tabanca geri alınır.",
+      "m": "10"
+     },
+     "c": {
+      "soru": "Kaç hizmet yılın var?",
+      "secenek": [
+       [
+        "20 ve üzeri",
+        "d"
+       ],
+       [
+        "10 ile 20 arası",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Tabanca sende kalır.",
+      "m": "11"
+     },
+     "e": {
+      "sonuc": "Satış bedelinin yüzde ellisini tek seferde ödersen sende kalır.",
+      "m": "11"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "20 yıl bedelsiz, 10 yıl yüzde elli."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Çıkarılan bırakır, emekli götürür."
+    }
+   ],
+   "tuzak": [
+    "Hizmet yılı memurlukta geçen bütün süre değil, silah taşıma yetkisi olan kadroda geçen süredir.",
+    "Geri alınan tabancanın bedeli eski alış fiyatından değil, ödeme günündeki satış fiyatından ödenir."
+   ]
+  }
+ ]
+}

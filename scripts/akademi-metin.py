@@ -109,6 +109,9 @@ BELGELER = {
     '1.5.6356': ('Sendikalar ve Toplu İş Sözleşmesi Kanunu', 4),
     '1.5.5187': ('Basın Kanunu', 4),
     '7.5.4699': ('Trafik İşaretleri Hakkında Yönetmelik', 4),
+    '21.5.8510': ('Seferberlik ve Savaş Hâli Yönetmeliği', 4),
+    '7.5.12701': ('Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller', 4),
+    '7.5.11285': ('Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği', 500),
     '21.5.4269': ('Ürünlerin Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
