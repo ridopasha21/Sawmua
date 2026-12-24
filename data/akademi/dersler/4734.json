@@ -1,0 +1,504 @@
+{
+ "id": "4734",
+ "ad": "4734 sayılı Kamu İhale Kanunu",
+ "kisa": "4734",
+ "belge": "1.5.4734",
+ "aciklama": "İlkeler, ihale usulleri, komisyon, teminat, karar ve şikâyet.",
+ "konular": [
+  {
+   "id": "hazirlik",
+   "ad": "İhalenin ilkeleri, usulleri ve hazırlığı",
+   "dk": 40,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "24",
+    "29",
+    "32"
+   ],
+   "amac": "Bir alımın hangi ilkelerle, hangi usulle ve hangi komisyonla yapılacağını bilmek.",
+   "temel": [
+    "Devlet bir şey alırken tanıdığından alamaz. Herkese duyurur, en iyi teklifi seçer. Buna ihale denir.",
+    "Kural herkese açık ihaledir. Diğer yollar yalnız Kanun’un saydığı hâllerde açılır.",
+    "Kurum önce malın aşağı yukarı kaça mal olacağını hesaplar ama bunu kimseye söylemez."
+   ],
+   "sinav": [
+    "Temel usuller: açık ihale ve belli istekliler arasında ihale (m.5).",
+    "İhale usulleri üçtür: açık, belli istekliler arasında, pazarlık (m.18). Doğrudan temin ayrıca düzenlenir (m.22).",
+    "Aralarında doğal bağlantı olmadıkça mal, hizmet ve yapım birlikte ihale edilemez; eşikten kaçmak için kısımlara bölünemez (m.5).",
+    "İhale komisyonu en az beş ve tek sayıda; ikisi uzman, biri mali personel; eksiksiz toplanır, çekimser kalınamaz (m.6).",
+    "Yaklaşık maliyet KDV hariç belirlenir, ilanda yer almaz, açıklanmaz (m.9).",
+    "Eşik değeri aşan açık ihalede ilan en az kırk gün önce (m.13).",
+    "Zeyilname son teklif gününden en az on gün önce ulaşacak şekilde gönderilir (m.29)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Karşı oy veren üye gerekçesini karara yazıp imzalar. İşlem dosyası ilan veya davetten sonraki üç gün içinde üyelere verilir."
+    },
+    {
+     "m": "9",
+     "p": "Gizlilik ihale açılışına kadardır: zarflar açılınca yaklaşık maliyet de açıklanır (m.36)."
+    },
+    {
+     "m": "11",
+     "p": "İhaleyi yapan idarenin ihale yetkilisi, bu ihaleye katılamaz; başkası adına veya alt yüklenici olarak da katılamaz."
+    },
+    {
+     "m": "22",
+     "p": "Doğrudan teminde ilan ve teminat yoktur ama yine sayılan hâllerden biri bulunmalıdır. Parasal sınırlar değiştiği için güncel tutara bakılmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İhale usulleri",
+     "basliklar": [
+      "Usul",
+      "Kim teklif verir?",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Açık ihale",
+       "Bütün istekliler",
+       "19"
+      ],
+      [
+       "Belli istekliler arasında",
+       "Ön yeterlik sonucu davet edilenler",
+       "20"
+      ],
+      [
+       "Pazarlık",
+       "Kanun’da sayılan hâllerde",
+       "21"
+      ]
+     ]
+    },
+    {
+     "ad": "Eşik değeri aşan ihalelerde ilan",
+     "basliklar": [
+      "Usul",
+      "En az süre"
+     ],
+     "satirlar": [
+      [
+       "Açık ihale",
+       "40 gün"
+      ],
+      [
+       "Belli istekliler, ön yeterlik ilanı",
+       "14 gün"
+      ],
+      [
+       "Pazarlık",
+       "25 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "4",
+     "alinti": "açık ihale usulü ve belli istekliler arasında ihale usulü temel usullerdir",
+     "anlam": "Temel usuller."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "en az beş ve tek sayıda kişiden oluşan",
+     "anlam": "İhale komisyonu."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "katma değer vergisi hariç olmak üzere yaklaşık maliyet belirlenir",
+     "anlam": "KDV dâhil değildir."
+    },
+    {
+     "m": "22",
+     "f": "1",
+     "alinti": "ilân yapılmaksızın ve teminat alınmaksızın",
+     "anlam": "Doğrudan teminin özelliği."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4734-hazirlik-k1",
+     "deste": "sayi",
+     "on": "İhale komisyonu en az kaç kişi?",
+     "arka": "5 ve tek sayıda",
+     "m": "6"
+    },
+    {
+     "id": "4734-hazirlik-k2",
+     "deste": "sayi",
+     "on": "Komisyonda işin uzmanı kaç kişi olmalı?",
+     "arka": "2",
+     "m": "6"
+    },
+    {
+     "id": "4734-hazirlik-k3",
+     "deste": "sure",
+     "on": "Eşik üstü açık ihalede ilan süresi?",
+     "arka": "En az 40 gün",
+     "m": "13"
+    },
+    {
+     "id": "4734-hazirlik-k4",
+     "deste": "sure",
+     "on": "Eşik üstü pazarlıkta ilan süresi?",
+     "arka": "En az 25 gün",
+     "m": "13"
+    },
+    {
+     "id": "4734-hazirlik-k5",
+     "deste": "sure",
+     "on": "Zeyilname en az kaç gün önce?",
+     "arka": "10 gün",
+     "m": "29"
+    },
+    {
+     "id": "4734-hazirlik-k6",
+     "deste": "kavram",
+     "on": "İki temel ihale usulü?",
+     "arka": "Açık ihale ve belli istekliler arasında ihale",
+     "m": "5"
+    },
+    {
+     "id": "4734-hazirlik-k7",
+     "deste": "kavram",
+     "on": "Yaklaşık maliyete KDV dâhil mi?",
+     "arka": "Hayır",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi yol?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Kanun’da sayılan özel bir hâl var mı?",
+      "secenek": [
+       [
+        "Yok",
+        "x"
+       ],
+       [
+        "Var",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Hangi hâl?",
+      "secenek": [
+       [
+        "Uzmanlık veya ileri teknoloji gerekiyor",
+        "y"
+       ],
+       [
+        "Ani ve beklenmeyen olay, ihale ivedi",
+        "z"
+       ],
+       [
+        "İhtiyacı yalnız tek kişi karşılayabiliyor",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Açık ihale usulü.",
+      "m": "19"
+     },
+     "y": {
+      "sonuc": "Belli istekliler arasında ihale usulü.",
+      "m": "20"
+     },
+     "z": {
+      "sonuc": "Pazarlık usulü.",
+      "m": "21"
+     },
+     "w": {
+      "sonuc": "Doğrudan temin.",
+      "m": "22"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "40-25-14: açık, pazarlık, ön yeterlik."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Komisyon bir el gibidir: en az beş parmak, biri mali, ikisi usta."
+    }
+   ],
+   "tuzak": [
+    "Doğrudan temin, m.18’de sayılan ihale usulleri arasında değildir.",
+    "Yaklaşık maliyet ilanda yazmaz ama teklifler açılınca okunur.",
+    "Komisyonda çekimser oy yoktur."
+   ]
+  },
+  {
+   "id": "sonuc",
+   "ad": "Teklif, karar, sözleşmeye davet ve şikâyet",
+   "dk": 40,
+   "maddeler": [
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "53",
+    "54",
+    "55",
+    "56",
+    "58"
+   ],
+   "amac": "Zarfların açılmasından sözleşmeye kadar geçen yolu ve itiraz sürelerini bilmek.",
+   "temel": [
+    "Zarflar herkesin önünde sırayla açılır. O anda kimse elenmez, kimse seçilmez.",
+    "Sonra komisyon oturup teklifleri inceler ve en avantajlı olanı seçer.",
+    "Haksızlık olduğunu düşünen önce idareye, sonra Kamu İhale Kurumuna gider."
+   ],
+   "sinav": [
+    "Geçici teminat: teklif bedelinin en az yüzde 3’ü (m.33). Kesin teminat: ihale bedelinin yüzde 6’sı (m.43).",
+    "Aşırı düşük teklif sorulmadan reddedilmez; önce yazılı açıklama istenir (m.38).",
+    "İhale yetkilisi kararı en geç beş iş günü içinde onaylar veya gerekçesiyle iptal eder (m.40).",
+    "Sonuç, onayı izleyen en geç üç gün içinde bütün isteklilere bildirilir (m.41).",
+    "Sözleşme için bekleme: on gün; pazarlık 21/b ve 21/c’de beş gün (m.41).",
+    "İdareye şikâyet: on gün; 21/b ve 21/c’de beş gün (m.55). İdare on gün içinde karar verir.",
+    "Yasaklama: yasak fiilde bir ila iki yıl; sözleşme yapmayana altı ay ila bir yıl (m.58)."
+   ],
+   "analiz": [
+    {
+     "m": "36",
+     "p": "İlk oturumda teklif reddedilmez, kabul edilmez, belge tamamlatılmaz; yalnız tespit ve tutanak vardır."
+    },
+    {
+     "m": "37",
+     "p": "Teklifin esasını değiştirmeyen bilgi eksikliği tamamlatılır. Fiyat değiştirilemez."
+    },
+    {
+     "m": "54",
+     "p": "Şikâyet ve itirazen şikâyet, dava açmadan önce tüketilmesi zorunlu idari yollardır."
+    },
+    {
+     "m": "56",
+     "p": "Kurum, itirazen şikâyette kural olarak yirmi gün içinde nihai kararını verir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Geçici ve kesin teminat",
+     "basliklar": [
+      "Ölçüt",
+      "Geçici",
+      "Kesin"
+     ],
+     "satirlar": [
+      [
+       "Ne zaman",
+       "Teklifle birlikte",
+       "Sözleşmeden önce"
+      ],
+      [
+       "Oran",
+       "En az yüzde 3",
+       "Yüzde 6"
+      ],
+      [
+       "Hesap",
+       "Teklif edilen bedel",
+       "İhale bedeli"
+      ],
+      [
+       "Madde",
+       "33",
+       "43"
+      ]
+     ]
+    },
+    {
+     "ad": "Şikâyet ve itirazen şikâyet",
+     "basliklar": [
+      "Ölçüt",
+      "Şikâyet",
+      "İtirazen şikâyet"
+     ],
+     "satirlar": [
+      [
+       "Nereye",
+       "İhaleyi yapan idare",
+       "Kamu İhale Kurumu"
+      ],
+      [
+       "Genel süre",
+       "10 gün",
+       "10 gün"
+      ],
+      [
+       "Madde",
+       "55",
+       "56"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "33",
+     "f": "1",
+     "alinti": "% 3’ünden az olmamak üzere",
+     "anlam": "Geçici teminat."
+    },
+    {
+     "m": "43",
+     "f": "1",
+     "alinti": "% 6 oranında kesin teminat alınır",
+     "anlam": "Kesin teminat."
+    },
+    {
+     "m": "36",
+     "f": "1",
+     "alinti": "hiçbir teklifin reddine veya kabulüne karar verilmez",
+     "anlam": "İlk oturumun sınırı."
+    },
+    {
+     "m": "54",
+     "f": "2",
+     "alinti": "dava açılmadan önce tüketilmesi zorunlu idari başvuru yollarıdır",
+     "anlam": "Önce şikâyet."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4734-sonuc-k1",
+     "deste": "oran",
+     "on": "Geçici teminat oranı?",
+     "arka": "En az yüzde 3",
+     "m": "33"
+    },
+    {
+     "id": "4734-sonuc-k2",
+     "deste": "oran",
+     "on": "Kesin teminat oranı?",
+     "arka": "Yüzde 6",
+     "m": "43"
+    },
+    {
+     "id": "4734-sonuc-k3",
+     "deste": "sure",
+     "on": "İhale yetkilisi kararı kaç günde onaylar?",
+     "arka": "En geç 5 iş günü",
+     "m": "40"
+    },
+    {
+     "id": "4734-sonuc-k4",
+     "deste": "sure",
+     "on": "Sonuç kaç günde bildirilir?",
+     "arka": "En geç 3 gün",
+     "m": "41"
+    },
+    {
+     "id": "4734-sonuc-k5",
+     "deste": "sure",
+     "on": "Bildirimden sonra genel bekleme süresi?",
+     "arka": "10 gün",
+     "m": "41"
+    },
+    {
+     "id": "4734-sonuc-k6",
+     "deste": "sure",
+     "on": "İdareye şikâyetin genel süresi?",
+     "arka": "10 gün",
+     "m": "55"
+    },
+    {
+     "id": "4734-sonuc-k7",
+     "deste": "sure",
+     "on": "Yasak fiilde yasaklama süresi?",
+     "arka": "1 yıldan 2 yıla kadar",
+     "m": "58"
+    },
+    {
+     "id": "4734-sonuc-k8",
+     "deste": "makam",
+     "on": "İtirazen şikâyet nereye yapılır?",
+     "arka": "Kamu İhale Kurumu",
+     "m": "54"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Karardan sözleşmeye",
+    "olaylar": [
+     {
+      "sure": "5 iş günü",
+      "ad": "Onay",
+      "ayrinti": "İhale yetkilisi onaylar veya iptal eder (m.40)."
+     },
+     {
+      "sure": "3 gün",
+      "ad": "Bildirim",
+      "ayrinti": "Bütün isteklilere sonuç bildirilir (m.41)."
+     },
+     {
+      "sure": "10 gün",
+      "ad": "Bekleme",
+      "ayrinti": "Bu süre geçmeden sözleşme imzalanamaz (m.41)."
+     },
+     {
+      "sure": "3 gün",
+      "ad": "Davet",
+      "ayrinti": "İstekli sözleşmeye çağrılır (m.42)."
+     },
+     {
+      "sure": "10 gün",
+      "ad": "İmza",
+      "ayrinti": "Kesin teminat verilir, sözleşme imzalanır (m.42)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3’le gir, 6’yla imzala: geçici yüzde 3, kesin yüzde 6."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Zarf açılışı doğum günü gibidir: hediyeler açılır ama hangisi en güzel denmez."
+    }
+   ],
+   "tuzak": [
+    "İlk oturumda kimse elenmez.",
+    "Aşırı düşük teklif açıklama istenmeden reddedilmez.",
+    "Önce idareye, sonra Kuruma başvurulur."
+   ]
+  }
+ ]
+}

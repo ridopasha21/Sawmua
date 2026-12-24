@@ -2,7 +2,7 @@
 // Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
 export const ANAHTAR = 'sawmua-akademi-v1';
 export const HARF = 'ABCDE';
-export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218']);
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma']);
 export const BELGELER = Object.freeze({
   '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
   '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },
@@ -28,6 +28,13 @@ export const BELGELER = Object.freeze({
   '1.3.6183': { ad: '6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun', kisa: '6183', metin: 'mevzuat/metin/1.3.6183.json', site: true },
   '7.5.34313': { ad: '5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre İkramiye Ödenmesi Hakkında Yönetmelik', kisa: 'İkramiye Yönetmeliği', metin: 'mevzuat/metin/7.5.34313.json', site: true },
   '1.5.3218': { ad: '3218 sayılı Serbest Bölgeler Kanunu', kisa: '3218', metin: 'mevzuat/metin/1.5.3218.json', site: true },
+  '21.5.9014': { ad: 'Taşınır Mal Yönetmeliği', kisa: 'Taşınır Mal Yönetmeliği', metin: 'akademi/metin/21.5.9014.json' },
+  '21.5.9600': { ad: 'Ön Ödeme Usul ve Esasları Hakkında Yönetmelik', kisa: 'Ön Ödeme Yönetmeliği', metin: 'akademi/metin/21.5.9600.json' },
+  '1.5.4734': { ad: '4734 sayılı Kamu İhale Kanunu', kisa: '4734', metin: 'akademi/metin/1.5.4734.json' },
+  '1.5.4735': { ad: '4735 sayılı Kamu İhale Sözleşmeleri Kanunu', kisa: '4735', metin: 'akademi/metin/1.5.4735.json' },
+  '1.5.474': { ad: '474 sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun', kisa: '474', metin: 'mevzuat/metin/1.5.474.json', site: true },
+  '1.5.2976': { ad: '2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun', kisa: '2976', metin: 'mevzuat/metin/1.5.2976.json', site: true },
+  '7.5.15261': { ad: 'Gümrük Uzlaşma Yönetmeliği', kisa: 'Uzlaşma Yönetmeliği', metin: 'mevzuat/metin/7.5.15261.json', site: true },
 });
 export const resmiAdres = belge => { const [tur, tertip, no] = belge.split('.'); return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`; };
 export const dayanakAdi = d => `${BELGELER[d.belge].kisa} m.${d.madde}` + (d.fikra ? ` (${d.fikra})` : '');

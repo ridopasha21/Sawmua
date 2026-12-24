@@ -1,0 +1,445 @@
+{
+ "id": "4735",
+ "ad": "4735 sayılı Kamu İhale Sözleşmeleri Kanunu",
+ "kisa": "4735",
+ "belge": "1.5.4735",
+ "aciklama": "Sözleşme türleri, değişiklik, kabul, fesih ve yasaklama.",
+ "konular": [
+  {
+   "id": "sozlesme",
+   "ad": "Sözleşme türleri, değişiklik ve kabul",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "4",
+    "6",
+    "7",
+    "8",
+    "10",
+    "11",
+    "13",
+    "15",
+    "16",
+    "24",
+    "30"
+   ],
+   "amac": "İmzalanan sözleşmede nelerin değişebileceğini ve işin nasıl teslim alınacağını bilmek.",
+   "temel": [
+    "İhale bitince firmayla bir sözleşme imzalanır. İki taraf da bu sözlere uyar; devlet de firma da eşittir.",
+    "Sözleşme imzadan sonra keyfe göre değiştirilemez.",
+    "Mal gelince en az üç kişi bakar: istenen gibi mi?"
+   ],
+   "sinav": [
+    "Kapsam: 4734’e tabi idarelerin bu Kanun’a göre yaptığı ihalelerin sözleşmeleri (m.2).",
+    "Taraflar eşit hak ve yükümlülüğe sahiptir; ek sözleşme kural olarak yapılamaz (m.4).",
+    "Türler: anahtar teslimi götürü bedel, götürü bedel, birim fiyat, karma (m.6).",
+    "Muayene ve kabul komisyonu en az üç kişidir (m.11).",
+    "Değişiklik: bedel aşılmadan ve anlaşarak, yalnız yer ile süre ve ödeme şartlarında (m.15).",
+    "Devir: zorunlu hâlde ve ihale yetkilisinin yazılı izniyle; üç yıl içinde yeni devir olmaz (m.16).",
+    "İş artışı: anahtar teslimi yapımda yüzde 10, birim fiyatlı işlerde yüzde 20 (m.24)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Eşitlik ilkesi, Kanun’un yorumunda da göz önünde tutulur."
+    },
+    {
+     "m": "10",
+     "p": "Mücbir sebep olayın kendisiyle kabul edilmez: kusur bulunmamalı, engel aşılamamalı ve yirmi gün içinde yazılı bildirilmelidir."
+    },
+    {
+     "m": "15",
+     "p": "Süre ancak öne çekilebilir: iş daha erken yapılacaksa süre ve ödeme şartı değişir."
+    },
+    {
+     "m": "30",
+     "p": "Yapım işlerinde yüklenici ve alt yüklenici, kesin kabulden sonra on beş yıl müteselsilen sorumludur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sözleşme türleri",
+     "basliklar": [
+      "Tür",
+      "Hangi işte?",
+      "Bedel nasıl?"
+     ],
+     "satirlar": [
+      [
+       "Anahtar teslimi götürü bedel",
+       "Yapım",
+       "İşin tamamı için toplam bedel"
+      ],
+      [
+       "Götürü bedel",
+       "Mal ve hizmet",
+       "İşin tamamı için toplam bedel"
+      ],
+      [
+       "Birim fiyat",
+       "Yapım, mal ve hizmet",
+       "Miktar çarpı birim fiyat"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "3",
+     "alinti": "eşit hak ve yükümlülüklere sahiptir",
+     "anlam": "Tarafların eşitliği."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "en az üç kişilik muayene ve kabul komisyonları",
+     "anlam": "Kabul komisyonu."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "yirmi gün içinde yüklenicinin idareye yazılı olarak bildirimde bulunması",
+     "anlam": "Mücbir sebep bildirimi."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "ihale yetkilisinin yazılı izni ile başkasına devredilebilir",
+     "anlam": "Devrin şartı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4735-sozlesme-k1",
+     "deste": "sayi",
+     "on": "Muayene ve kabul komisyonu en az kaç kişi?",
+     "arka": "3",
+     "m": "11"
+    },
+    {
+     "id": "4735-sozlesme-k2",
+     "deste": "sure",
+     "on": "Mücbir sebep kaç günde bildirilir?",
+     "arka": "20 gün",
+     "m": "10"
+    },
+    {
+     "id": "4735-sozlesme-k3",
+     "deste": "sure",
+     "on": "Devirden sonra yeni devir yasağı?",
+     "arka": "3 yıl",
+     "m": "16"
+    },
+    {
+     "id": "4735-sozlesme-k4",
+     "deste": "oran",
+     "on": "Birim fiyatlı işte iş artışı sınırı?",
+     "arka": "Yüzde 20",
+     "m": "24"
+    },
+    {
+     "id": "4735-sozlesme-k5",
+     "deste": "oran",
+     "on": "Anahtar teslimi yapımda iş artışı sınırı?",
+     "arka": "Yüzde 10",
+     "m": "24"
+    },
+    {
+     "id": "4735-sozlesme-k6",
+     "deste": "sure",
+     "on": "Yapımda kesin kabulden sonra sorumluluk?",
+     "arka": "15 yıl",
+     "m": "30"
+    },
+    {
+     "id": "4735-sozlesme-k7",
+     "deste": "makam",
+     "on": "Sözleşme devrine kim izin verir?",
+     "arka": "İhale yetkilisi, yazılı",
+     "m": "16"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Sözleşmede değişebilen ve değişemeyen",
+    "gruplar": [
+     {
+      "ad": "Anlaşarak değişebilir",
+      "ogeler": [
+       {
+        "ad": "Yer",
+        "ayrinti": "İşin yapılma veya teslim yeri (m.15)."
+       },
+       {
+        "ad": "Süre ve ödeme",
+        "ayrinti": "İş daha erken bitecekse (m.15)."
+       }
+      ]
+     },
+     {
+      "ad": "Şarta bağlı",
+      "ogeler": [
+       {
+        "ad": "İş artışı",
+        "ayrinti": "Yüzde 10 veya 20 sınırıyla (m.24)."
+       },
+       {
+        "ad": "Devir",
+        "ayrinti": "Yazılı izinle (m.16)."
+       }
+      ]
+     },
+     {
+      "ad": "Değişemez",
+      "ogeler": [
+       {
+        "ad": "Fiyat farkı esasları",
+        "ayrinti": "İmzadan sonra değiştirilemez (m.8)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3-20-3-15: üç kişi kabul, yirmi gün mücbir sebep, üç yıl devir yasağı, on beş yıl sorumluluk."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Anahtar bir tanedir, bir sıfırla 10; birim fiyat iki kelimedir, 20."
+    }
+   ],
+   "tuzak": [
+    "Kabul komisyonu en az üç, ihale komisyonu en az beş kişidir.",
+    "Mücbir sebep yirmi gün içinde yazıyla bildirilmelidir.",
+    "Süre uzatmak için karşılıklı anlaşma yetmez; anlaşmayla yalnız erken bitirme düzenlenir."
+   ]
+  },
+  {
+   "id": "fesih",
+   "ad": "Fesih, yasaklama ve ceza sorumluluğu",
+   "dk": 25,
+   "maddeler": [
+    "10",
+    "17",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "25",
+    "26",
+    "27"
+   ],
+   "amac": "Sözleşmenin kim tarafından, hangi hâlde bozulacağını ve teminatın akıbetini bilmek.",
+   "temel": [
+    "Firma işi yapmazsa sözleşme bozulur. Buna fesih denir.",
+    "Kusur firmadaysa verdiği güvence parası yanar. Deprem gibi bir olay varsa parası geri verilir.",
+    "Hile yapan bir süre devlet ihalelerine giremez."
+   ],
+   "sinav": [
+    "İdare feshi: en az on gün süreli ve nedenleri açık ihtara rağmen durum sürerse (m.20).",
+    "Yüklenicinin mali acz bildirimi üzerine fesih: teminat gelir yazılır (m.19).",
+    "Mücbir sebeple fesih: teminat iade edilir (m.23).",
+    "İhale sürecindeki yasak fiil sonradan anlaşılırsa da fesih gerekir; taahhüdün en az yüzde 80’i bitmiş ve kamu yararı varsa istisna vardır (m.21).",
+    "Fesih kararı yedi gün içinde alınır, beş gün içinde bildirilir (m.22).",
+    "Yasak fiilde bir yıldan iki yıla kadar ihalelerden yasaklama (m.26)."
+   ],
+   "analiz": [
+    {
+     "m": "17",
+     "p": "Yüklenici ölürse sözleşme feshedilir, teminat varislere verilir. İdare uygun görürse şartları taşıyan varise devredilebilir."
+    },
+    {
+     "m": "20",
+     "p": "Yasak fiil tespit edilmişse ihtar beklenmez; ihtar, işi gereği gibi yapmama hâline özgüdür."
+    },
+    {
+     "m": "21",
+     "p": "İstisna için yüzde 80’in yanında ivedilik gibi sayılan hâllerden birinin de bulunması gerekir."
+    },
+    {
+     "m": "27",
+     "p": "İş bitip kabul edilmiş olsa bile suç oluşturan fiil sonradan anlaşılırsa savcılığa suç duyurusu yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Teminata ne olur?",
+     "basliklar": [
+      "Durum",
+      "Kesin teminat",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Mali acz bildirimi",
+       "Gelir kaydedilir",
+       "19"
+      ],
+      [
+       "İşi gereği gibi yapmama",
+       "Gelir kaydedilir",
+       "20"
+      ],
+      [
+       "Yasak fiil",
+       "Gelir kaydedilir",
+       "20, 21"
+      ],
+      [
+       "Mücbir sebep",
+       "İade edilir",
+       "23"
+      ],
+      [
+       "Ölüm",
+       "Varislere verilir",
+       "17"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "20",
+     "f": "1",
+     "alinti": "en az on gün süreli ve nedenleri açıkça belirtilen ihtarına rağmen",
+     "anlam": "Fesihten önce ihtar."
+    },
+    {
+     "m": "23",
+     "f": "1",
+     "alinti": "kesin teminat ve varsa ek kesin teminatlar iade edilir",
+     "anlam": "Mücbir sebepte teminat."
+    },
+    {
+     "m": "22",
+     "f": "1",
+     "alinti": "yedi gün içinde idare tarafından fesih kararı alınır",
+     "anlam": "Fesih kararı süresi."
+    },
+    {
+     "m": "26",
+     "f": "1",
+     "alinti": "bir yıldan az olmamak üzere iki yıla kadar",
+     "anlam": "Yasaklama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4735-fesih-k1",
+     "deste": "sure",
+     "on": "Fesihten önceki ihtar en az kaç gün?",
+     "arka": "10 gün",
+     "m": "20"
+    },
+    {
+     "id": "4735-fesih-k2",
+     "deste": "sure",
+     "on": "Fesih kararı kaç günde alınır?",
+     "arka": "7 gün",
+     "m": "22"
+    },
+    {
+     "id": "4735-fesih-k3",
+     "deste": "sure",
+     "on": "Fesih kararı kaç günde bildirilir?",
+     "arka": "5 gün",
+     "m": "22"
+    },
+    {
+     "id": "4735-fesih-k4",
+     "deste": "oran",
+     "on": "Yasak fiile rağmen işe devam için tamamlanma oranı?",
+     "arka": "En az yüzde 80",
+     "m": "21"
+    },
+    {
+     "id": "4735-fesih-k5",
+     "deste": "sure",
+     "on": "Yasaklama süresi?",
+     "arka": "1 yıldan 2 yıla kadar",
+     "m": "26"
+    },
+    {
+     "id": "4735-fesih-k6",
+     "deste": "kavram",
+     "on": "Mücbir sebeple fesihte teminat ne olur?",
+     "arka": "İade edilir",
+     "m": "23"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Teminat yanar mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Fesih neden oldu?",
+      "secenek": [
+       [
+        "Mücbir sebep",
+        "x"
+       ],
+       [
+        "Yüklenici işi gereği gibi yapmadı",
+        "b"
+       ],
+       [
+        "Yüklenici mali acz bildirdi",
+        "y"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "En az on günlük ihtar sonuçsuz kaldı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "İhtar yapılmadı",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Teminat iade edilir.",
+      "m": "23"
+     },
+     "y": {
+      "sonuc": "Teminat gelir kaydedilir.",
+      "m": "19"
+     },
+     "z": {
+      "sonuc": "Sözleşme feshedilir, teminat gelir kaydedilir.",
+      "m": "20"
+     },
+     "w": {
+      "sonuc": "Bu sebeple fesih için önce ihtar gerekir.",
+      "m": "20"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10-7-5: on gün ihtar, yedi günde karar, beş günde bildirim."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Gökten gelen engelde para geri döner, elden gelen kusurda yanar."
+    }
+   ],
+   "tuzak": [
+    "Mücbir sebeple fesihte teminat gelir yazılmaz.",
+    "Yüzde 80 tek başına yetmez, kamu yararı ve sayılan hâllerden biri de gerekir.",
+    "Kabul yapılmış olması ceza sorumluluğunu kaldırmaz."
+   ]
+  }
+ ]
+}

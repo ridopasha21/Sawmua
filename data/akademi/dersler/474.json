@@ -1,0 +1,203 @@
+{
+ "id": "474",
+ "ad": "474 sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun",
+ "kisa": "474",
+ "belge": "1.5.474",
+ "aciklama": "Tarife cetvelinin dayanağı ve gümrük vergisi oranını değiştirme yetkisi.",
+ "konular": [
+  {
+   "id": "tarife",
+   "ad": "Gümrük giriş tarife cetveli ve yetki",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "amac": "Tarife cetvelini ve vergi oranını kimin, hangi sınırla değiştirebileceğini bilmek.",
+   "temel": [
+    "Yurda gelen her eşyanın bir numarası vardır. Bu numaraların listesi tarife cetvelidir.",
+    "Liste bütün dünyada ortak bir düzene dayanır: Armonize Sistem.",
+    "Oranı artırıp indirme yetkisi Cumhurbaşkanındadır ama sınırı vardır."
+   ],
+   "sinav": [
+    "Cetvel, Armonize Sistem Nomanklatürü esas alınarak düzenlenmiştir (m.1).",
+    "Pozisyonları, kodları ve notları açma, genişletme ve değiştirme yetkisi Cumhurbaşkanındadır (m.1).",
+    "Cumhurbaşkanı had ve nispetleri 50’ye kadar yükseltebilir, sıfıra indirebilir veya cetveldekini yüzde 50’sine kadar artırabilir (m.2).",
+    "Uluslararası anlaşma hükümleri saklıdır (m.2).",
+    "Yatırım maddelerinde vergi en çok beş yılda, yıllık eşit taksitle alınabilir (m.3).",
+    "Hazırlık komisyonu 15 günden az, iki aydan çok olmayan aralıklarla toplanır (m.5)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Ulusal alt açılımlar bu yetkiyle yapılır. Armonize Sistemin ilk altı hanesi uluslararası düzenden gelir."
+    },
+    {
+     "m": "2",
+     "p": "İki ayrı ölçü vardır: oranı 50’ye kadar yükseltmek veya cetveldeki oranı onun yüzde 50’si kadar artırmak. Birbirine karıştırılmamalıdır."
+    },
+    {
+     "m": "3",
+     "p": "Taksit yetkisi kamu ve özel sektör için eşit kullanılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Cumhurbaşkanının yetkileri",
+     "basliklar": [
+      "Konu",
+      "Sınır",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Kod ve not değişikliği",
+       "Usul ve esaslar dâhil",
+       "1"
+      ],
+      [
+       "Oranı yükseltme",
+       "50’ye kadar",
+       "2"
+      ],
+      [
+       "Oranı indirme",
+       "Sıfıra kadar",
+       "2"
+      ],
+      [
+       "Taksit",
+       "En çok 5 yıl",
+       "3"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "Armonize Sistem Nomanklatürü esas alınarak",
+     "anlam": "Cetvelin temeli."
+    },
+    {
+     "m": "2",
+     "f": "1",
+     "alinti": "50’ye kadar yükseltebilir, sıfıra kadar indirebilir",
+     "anlam": "Oran yetkisinin sınırı."
+    },
+    {
+     "m": "2",
+     "f": "1",
+     "alinti": "taraf olduğu uluslararası anlaşma hükümleri saklıdır",
+     "anlam": "Yetkinin dış sınırı."
+    },
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "en çok beş yıllık bir devre içinde ve yıllık eşit taksitlerle",
+     "anlam": "Yatırım maddesinde taksit."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "474-tarife-k1",
+     "deste": "makam",
+     "on": "Tarife cetvelini değiştirme yetkisi kimde?",
+     "arka": "Cumhurbaşkanı",
+     "m": "1"
+    },
+    {
+     "id": "474-tarife-k2",
+     "deste": "oran",
+     "on": "Gümrük vergisi en çok kaça yükseltilebilir?",
+     "arka": "50",
+     "m": "2"
+    },
+    {
+     "id": "474-tarife-k3",
+     "deste": "oran",
+     "on": "Gümrük vergisi en az kaça indirilebilir?",
+     "arka": "Sıfır",
+     "m": "2"
+    },
+    {
+     "id": "474-tarife-k4",
+     "deste": "sure",
+     "on": "Yatırım maddesinde taksit en çok kaç yıl?",
+     "arka": "5 yıl",
+     "m": "3"
+    },
+    {
+     "id": "474-tarife-k5",
+     "deste": "kavram",
+     "on": "Cetvel hangi nomanklatüre dayanır?",
+     "arka": "Armonize Sistem",
+     "m": "1"
+    },
+    {
+     "id": "474-tarife-k6",
+     "deste": "sure",
+     "on": "Komisyon hangi aralıklarla toplanır?",
+     "arka": "15 günden az, 2 aydan çok olmayan",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "474’ün üç yetkisi",
+    "gruplar": [
+     {
+      "ad": "Cetvel",
+      "ogeler": [
+       {
+        "ad": "Kod ve notlar",
+        "ayrinti": "Açma, genişletme, değiştirme (m.1)."
+       }
+      ]
+     },
+     {
+      "ad": "Oran",
+      "ogeler": [
+       {
+        "ad": "Yükseltme",
+        "ayrinti": "50’ye kadar (m.2)."
+       },
+       {
+        "ad": "İndirme",
+        "ayrinti": "Sıfıra kadar (m.2)."
+       }
+      ]
+     },
+     {
+      "ad": "Taksit",
+      "ogeler": [
+       {
+        "ad": "Yatırım maddeleri",
+        "ayrinti": "En çok beş yıl, yıllık eşit taksit (m.3)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Asansör gibi: oran sıfırıncı kat ile ellinci kat arasında gider gelir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "0-50-5: en alt, en üst, taksit yılı."
+    }
+   ],
+   "tuzak": [
+    "Yetki Bakanlıkta değil Cumhurbaşkanındadır.",
+    "Uluslararası anlaşma hükümleri saklı kalır.",
+    "Komisyon karar verip yürürlüğe koymaz; Cumhurbaşkanlığına sunar."
+   ]
+  }
+ ]
+}
