@@ -18,6 +18,11 @@
 - Şubat 2026’da kalkan 30 Avro kolaylığı, 600 kg ve 30.000 Avro’luk ihracat sınırı ve 2026/4 sayılı Genelgeye kadarki değişiklikler işlendi. Kaynaklar arasındaki farklar ayrıca yazıldı.
 - Madde numarasına dokununca Tebliğin, Kararın, Kanunun ve Yönetmeliğin resmî metni yerinde açılır.
 
+## 24.12.2026: Mevzuat günlük güncellemesi
+
+- Eklenen: 12139 sayılı Karar (24.12.2026 tarihli ve 33470 sayılı Resmî Gazete). Kuzey Makedonya Serbest Ticaret Anlaşması’nın menşe kurallarını düzenleyen Protokol 2’sini değiştiren 1/2025 sayılı Ortak Komite Kararı’nı onaylar.
+- Kaldırılan ya da metni değişen belge yok.
+
 ## 24.12.2026: Akademi’ye esnaf ve kooperatif dersleri
 
 - Dokuz yeni ders: Esnaf ve Sanatkâr Sicili, Esnaf Fiyat Tarifeleri, Esnaf ve Tacir Ayrımı Kurulu, Ahilik Haftası, Esnaf Meslek Eğitimi, Kooperatif Bilgi Sistemi, Kooperatifçilik Eğitimi, Kooperatif Elektronik Genel Kurul, Kooperatif Genel Kurulu ve Bakanlık Temsilcisi.
