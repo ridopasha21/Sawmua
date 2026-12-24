@@ -25,10 +25,33 @@ const arastirmaHedefleriniGuncelle = () => document.querySelectorAll('.sidebar a
 arastirmaHedefleriniGuncelle();
 masaustu.addEventListener('change', arastirmaHedefleriniGuncelle);
 
-const durum = { kapsam: 'fasil', fasil: '01', sayfa: 0, satirlar: [], hepsiHazir: false, is: 0 };
+const durum = { kapsam: 'fasil', fasil: '01', sayfa: 0, satirlar: [], fasilHazir: false, is: 0 };
 let veri = null, genel = null;
 const agacOnbellek = new Map();
-const agacYukle = f => agacOnbellek.get(f) ?? agacOnbellek.set(f, fetch(new URL(`../data/tarife/agac/${f}.json`, import.meta.url)).then(r => { if (!r.ok) throw new Error(f); return r.json(); })).get(f);
+function agacYukle(f) {
+  if (agacOnbellek.has(f)) return agacOnbellek.get(f);
+  const istek = fetch(new URL('../data/tarife/agac/' + f + '.json', import.meta.url))
+    .then(r => { if (!r.ok) throw new Error(f); return r.json(); })
+    .catch(hata => { agacOnbellek.delete(f); throw hata; });
+  agacOnbellek.set(f, istek);
+  return istek;
+}
+function excelHazir(satirlar = []) {
+  durum.gorunen = satirlar;
+  $('excel').disabled = !satirlar.length;
+}
+function yuklemeBaslat(mesaj) {
+  clearTimeout(zaman);
+  excelHazir();
+  $('durum').textContent = mesaj;
+  for (const id of ['liste', 'sayfa-ust', 'sayfa-alt']) $(id).replaceChildren();
+}
+function yuklemeHatasi(mesaj, tekrar) {
+  const dugme = el('button', 'Yeniden dene');
+  dugme.type = 'button';
+  dugme.onclick = tekrar;
+  $('durum').replaceChildren(mesaj + ' ', dugme);
+}
 
 // ---- Süzgeç denetimleri
 for (const o of SUZGEC_ONLEMLERI) {
@@ -50,33 +73,36 @@ async function ozetle(satirlar, is, ilerleme) {
     satirlar[i].ozet ??= satirOzeti(satirlar[i].gtip, tarih, veri);
     if (i % 60 === 59) { ilerleme?.(i + 1); await bekle(); }
   }
-  return true;
+  return is === durum.is;
 }
 
 async function fasilAc(f) {
-  const is = ++durum.is; durum.fasil = f; durum.sayfa = 0; durum.kapsam = 'fasil';
+  const is = ++durum.is; durum.fasil = f; durum.sayfa = 0; durum.kapsam = 'fasil'; durum.fasilHazir = false;
   $('fasil').value = f; $('kapsam').value = 'fasil'; $('fasil-kutu').hidden = false; $('pozisyon-kutu').hidden = false;
-  $('durum').textContent = 'Fasıl ' + f + ' yükleniyor…'; $('liste').replaceChildren();
+  yuklemeBaslat('Fasıl ' + f + ' yükleniyor…');
+  $('pozisyon').disabled = true;
   try {
     const agac = await agacYukle(f), satirlar = fasilSatirlari(agac);
     if (is !== durum.is) return;
     pozisyonDoldur(agac);
-    durum.satirlar = satirlar;
     const tamam = await ozetle(satirlar, is, n => { $('durum').textContent = 'Fasıl ' + f + ': ' + n + ' / ' + satirlar.length + ' satır hesaplandı…'; });
     if (!tamam) return;
+    durum.satirlar = satirlar;
+    durum.fasilHazir = true;
+    $('pozisyon').disabled = false;
     adresYaz();
     ciz();
-  } catch { if (is === durum.is) $('durum').textContent = 'Fasıl ' + f + ' yüklenemedi. Bağlantıyı kontrol edip yeniden dene.'; }
+  } catch { if (is === durum.is) yuklemeHatasi('Fasıl ' + f + ' yüklenemedi.', () => fasilAc(f)); }
 }
 
 // Tüm cetvel: önce tanım ve kodla süz (hızlı), sonra yalnız kalanların özetini hesapla; önlem süzgeci varsa hepsini hesaplar.
 async function hepsiAc() {
   const is = ++durum.is; durum.kapsam = 'hepsi'; durum.sayfa = 0; $('fasil-kutu').hidden = true; $('pozisyon-kutu').hidden = true;
-  $('liste').replaceChildren();
+  yuklemeBaslat('Cetvel süzülüyor…');
   if (!durum.tumu) {
     $('durum').textContent = 'Cetvel yükleniyor…';
     try { durum.tumu = (await Promise.all(fasillar().map(f => agacYukle(f.no)))).flatMap(fasilSatirlari); }
-    catch { if (is === durum.is) $('durum').textContent = 'Cetvel yüklenemedi. Bağlantıyı kontrol edip yeniden dene.'; return; }
+    catch { if (is === durum.is) yuklemeHatasi('Cetvel yüklenemedi.', hepsiAc); return; }
     if (is !== durum.is) return;
   }
   const s = secim();
@@ -91,6 +117,7 @@ async function hepsiAc() {
       adaylar = [...bulunan.filter(g => !varOlan.has(g)).map(g => harita.get(g)).filter(Boolean), ...adaylar];
     } catch { /* ad indeksi yüklenemezse yalnız sözcük eşleşmesi */ }
   }
+  if (is !== durum.is) return;
   if (!s.metin.trim() && !s.secili.length && !s.vergi) {
     durum.satirlar = []; $('durum').textContent = 'Tüm cetvelde ' + durum.tumu.length.toLocaleString('tr-TR') + ' GTİP var. Bir kod öneki, eşya adı ya da önlem seç.'; $('sayfa-ust').replaceChildren(); $('sayfa-alt').replaceChildren(); return;
   }
@@ -119,7 +146,7 @@ const sonuc = () => suz(durum.satirlar, durum.kapsam === 'hepsi' ? { ...secim(),
 
 function ciz() {
   const s = sonuc(), toplam = durum.satirlar.length;
-  durum.gorunen = s;
+  excelHazir(s);
   if (durum.sayfa * SAYFA >= s.length) durum.sayfa = 0;
   const yer = durum.kapsam === 'fasil' ? 'Fasıl ' + durum.fasil + ' (' + (fasilAdi(durum.fasil) ?? '') + ')' : 'Tüm cetvel';
   $('durum').textContent = yer + ': ' + toplam.toLocaleString('tr-TR') + ' GTİP' + (s.length !== toplam ? ', süzgece uyan ' + s.length.toLocaleString('tr-TR') : '') + '.';
@@ -224,7 +251,17 @@ function adresYaz() { const r = onek(); history.replaceState(null, '', '#' + (du
 
 // ---- Olaylar
 let zaman = 0;
-const yenile = () => { clearTimeout(zaman); zaman = setTimeout(() => { durum.sayfa = 0; if (durum.kapsam === 'hepsi') hepsiAc(); else { ciz(); adresYaz(); } }, 250); };
+const yenile = () => {
+  clearTimeout(zaman);
+  excelHazir();
+  for (const id of ['sayfa-ust', 'sayfa-alt']) $(id).replaceChildren();
+  if (durum.kapsam === 'hepsi') ++durum.is; // Gecikme sırasında biten eski sonucu yayımlama.
+  zaman = setTimeout(() => {
+    durum.sayfa = 0;
+    if (durum.kapsam === 'hepsi') hepsiAc();
+    else if (durum.fasilHazir) { ciz(); adresYaz(); }
+  }, 250);
+};
 $('ara').addEventListener('input', () => {
   // Fasıl kapsamında başka fasıldan bir kod yazılırsa o fasla geç.
   const r = $('ara').value.replace(/[\s.]/g, '');

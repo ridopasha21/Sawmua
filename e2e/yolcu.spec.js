@@ -133,3 +133,20 @@ test('Kırmızı hatta yanlış beyan ve aldatma şüphesi muafiyet veya otomati
   await expect(sonuc).toContainText('İnceleme tamamlanmadan muafiyet veya teslim sonucu gösterilmez.');
   await expect(sonuc).not.toContainText('Yeşil hatta yakalanan eşyada');
 });
+
+test('Ek-9: aynı tür iki alkollü içki satırı bir hakkı paylaşır', async ({ page }) => {
+  await page.goto('/yolcu/');
+  await page.selectOption('[name=hat]', 'yesil');
+  await page.fill('[name=yas]', '30');
+  await page.selectOption('.esya [name=tur]', 'ek9:alkol-yuksek');
+  await page.fill('.esya [name=miktar]', '0.75');
+  await page.click('#islem-form button[type=submit]');
+  await expect(page.locator('#islem-sonuc')).toContainText('Ek-9 sınırı içinde');
+  await page.click('#esya-ekle');
+  const yeni = page.locator('.esya').nth(1);
+  await yeni.locator('[name=tur]').selectOption('ek9:alkol-yuksek');
+  await yeni.locator('[name=miktar]').fill('0,75');
+  await page.click('#islem-form button[type=submit]');
+  await expect(page.locator('#islem-sonuc')).toContainText('0,5 litre fazla');
+  await expect(page.locator('#islem-sonuc')).toContainText('2 kalem birlikte değerlendirildi');
+});

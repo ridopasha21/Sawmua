@@ -54,6 +54,8 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
     const rate = currency === 'TL' ? d('1') : d(input.fx, 'Döviz kuru', {positive:true});
     if (currency !== 'TL' && (!validDate(input.fxDate) || !input.fxSource?.trim()))
       throw new Error('Manuel kur için kaynak ve tarih girin.');
+    if (currency !== 'TL' && input.fxDate > date)
+      throw new Error('Kur tarihi vergiye esas tarihten sonra olamaz.');
     customsValue = add(add(mul(d(input.value, 'FOB kıymeti', {positive:true}), rate),
       d(input.freight, 'Navlun')), d(input.insurance, 'Sigorta'));
     customsValue = add(customsValue, d(input.adjustments, 'Kıymete eklenecek diğer unsurlar'));

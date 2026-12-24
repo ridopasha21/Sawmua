@@ -150,7 +150,7 @@ async function tekAc(gecerli) {
 }
 /** Rejim ve genelge oyunları: konu seçilir; cevabın altında kısa bilgi, belgeden alıntı ve bağlantı. */
 async function konuluAc(oyun, giris, gecerli) {
-  const banka = await getir('mevzuat-soru/' + oyun + '.json'); if (!gecerli()) return;
+  const banka = await getir('mevzuat-soru/' + oyun + '.json' + (oyun === 'genelge' ? '?v=navlun-2024-23' : '')); if (!gecerli()) return;
   const hepsi = konuluSorular(banka), havuz = i => i < 0 ? hepsi : hepsi.filter(x => x.konu === i);
   konuSec(oyun, 'Her tur en çok 10 soru. Bilmediklerin yeniden gelir. ' + giris, banka.konular.map(k => k.ad), havuz, x => x.kimlik, konu => secmeli(oyun, maddeMaddeSorulari(havuz(konu), 10, Math.random, gorulenler()[oyun]), s => {
     const ogren = s.soru + ' ' + s.dogru + '. ' + s.bilgi;

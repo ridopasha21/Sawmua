@@ -171,3 +171,74 @@ test('KEMT: başka tarihli altın takı doğrulanmış KDV yokken girdileri tasl
   await expect(page.locator('#document')).toBeVisible();
   await page.pdf({path:testInfo.outputPath('altin-tamamlandi.pdf')});
 });
+
+test('KEMT: aynı tarihli eski arşivde bilinmeyen kesinti kesin yazılmaz; KDV önizlemesi hemen gelir',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('saw-gumruk-tax-recipes-v1',JSON.stringify([
+    {id:'eski-bilgisayar',name:'Kayıtlı dizüstü',date:'2026-12-22',gtip:'8471.30.00.00.00',unitValue:'10000,00',valueBasis:'CIF',
+      rates:{gv:{rate:'0'},igv:{rate:'0'},otvTotal:{rate:'0'},kdv:{rate:'20'}}}
+  ])));
+  await page.goto('/kemt/');
+  await page.locator('#tax-bank > summary').click();
+  await page.getByRole('button',{name:'Kayıtlı dizüstü sepete ekle'}).click();
+  await expect(page.locator('#bank-cart')).toContainText('ön hesabı: 12.480,00 TL');
+  await expect(page.locator('#bank-cart')).toContainText('kültür kesintisi doğrulanmadı');
+  await expect(page.locator('#bank-cart [data-cart-tax-preview]')).toContainText('KDV: 2.080,00 TL');
+  await expect(page.locator('#bank-cart [data-cart-tax-preview]')).toContainText('Kültür kesintisi: ?');
+  await page.getByRole('button',{name:'Sepeti belgeye aktar'}).click();
+  await expect(page.locator('#lines tbody td.customs-value')).toHaveText('-');
+  await expect(page.locator('[data-archive-value-preview]').last()).toContainText('12.480,00 TL');
+  await page.getByRole('button',{name:'1. kalemi yeniden hesapla'}).click();
+  await expect(page.locator('#bank-review-note')).toContainText('doğrulanmadı');
+  await expect(page.locator('#row-calc input[name=culture-amount]')).toHaveValue('');
+});
+
+test('KEMT: farklı tarihli arşivde tek TRT oranı KDV hesabına tıklamadan girer',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('saw-gumruk-tax-recipes-v1',JSON.stringify([
+    {id:'eski-radyo',name:'Kayıtlı radyo',date:'2026-12-21',gtip:'8527.12.00.00.00',unitValue:'10000,00',valueBasis:'CIF',
+      rates:{gv:{rate:'99'},igv:{rate:'99'},otvTotal:{rate:'99'},kdv:{rate:'99'}}}
+  ])));
+  await page.goto('/kemt/');
+  await page.locator('#tax-bank > summary').click();
+  await page.getByRole('button',{name:'Kayıtlı radyo sepete ekle'}).click();
+  await expect(page.locator('#bank-cart')).toContainText('ön hesabı: 19.042,56 TL');
+  await expect(page.locator('#bank-cart [data-cart-tax-preview]')).toContainText('TRT: 1.824,00 TL');
+  await expect(page.locator('#bank-cart [data-cart-tax-preview]')).toContainText('KDV: 3.173,76 TL');
+  await page.getByRole('button',{name:'Sepeti belgeye aktar'}).click();
+  await expect(page.locator('[data-archive-value-preview]').last()).toContainText('19.042,56 TL');
+});
+
+test('KEMT: birimli sepette artı ve eksi gram kesrini korur',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('saw-gumruk-tax-recipes-v1',JSON.stringify([
+    {id:'birimli-gomlek',name:'Birimli ürün',date:'2026-12-22',gtip:'6205.20.00.00.18',unit:'gram',unitValue:'1000,00',valueBasis:'CIF',
+      rates:{gv:{rate:'0'},igv:{rate:'0'},otvTotal:{rate:'0'},kdv:{rate:'20'}}}
+  ])));
+  await page.goto('/kemt/');
+  await page.locator('#tax-bank > summary').click();
+  await page.getByRole('spinbutton',{name:'Birimli ürün miktarı (gram)',exact:true}).fill('1.25');
+  await page.getByRole('button',{name:'Birimli ürün sepete ekle'}).click();
+  const qty=page.getByRole('spinbutton',{name:'Sepetteki Birimli ürün miktarı (gram)',exact:true});
+  await page.getByRole('button',{name:'Sepetteki Birimli ürün adedini artır'}).click();
+  await expect(qty).toHaveValue('2.25');
+  await expect(page.locator('#bank-cart')).toContainText('2.700,00 TL');
+  await page.getByRole('button',{name:'Sepetteki Birimli ürün adedini azalt'}).click();
+  await expect(qty).toHaveValue('1.25');
+  await expect(page.locator('#bank-cart')).toContainText('1.500,00 TL');
+});
+
+
+test('KEMT: eski sekme taslağındaki dört vergili arşiv satırı yazdırılamaz',async({page})=>{
+  await page.addInitScript(()=>{
+    const date='2026-12-22';
+    const rates={gv:{rate:'0'},igv:{rate:'0'},otvTotal:{rate:'0'},kdv:{rate:'20'}};
+    const row={description:'Eski dizüstü satırı',gtip:'8471.30.00.00.00',quantity:'1',unit:'adet',cif:'10000,00',tax:'2000,00',value:'12000,00',
+      gv:'0,00',igv:'0,00',otvTotal:'0,00',kdv:'2000,00',trt:'',culture:'',_bankDate:date,_calcDirection:'İthalat',
+      _savedCalc:{taxDate:date,cif:'10000.00',standardImport:true,complete:true,taxes:rates}};
+    sessionStorage.setItem('saw-gumruk-kemt-tab-draft-v1',JSON.stringify({version:1,fields:{},rows:[row],direction:'İthalat'}));
+  });
+  await page.goto('/kemt/');
+  await expect(page.locator('#lines tbody td.customs-value')).toHaveText('-');
+  await expect(page.locator('[data-archive-value-preview]')).toContainText('12.480,00 TL');
+  await page.emulateMedia({media:'print'});
+  await expect(page.locator('#document')).toBeHidden();
+  await expect(page.locator('#kemt-print-blocker')).toBeVisible();
+});

@@ -159,6 +159,31 @@ for (const [oyun, konu, belge] of [['rejim', 11, /m\./], ['genelge', 9, /^\d{4}\
   await expect(page.locator('.oyun-sonuc li')).toHaveCount(10);
   if (dogru) await expect(page.locator('.oyun-sonuc summary')).toHaveText('Bildiklerinin kısa notları (' + dogru + ')');
 });
+
+test('Genelge oyunu: girişe kadarki belgeli navlun kıymete eklenir ve güncel dayanak gösterilir', async ({page}) => {
+  await ac(page, 'genelge');
+  await page.getByRole('button', {name: /Kargo, posta ve numune/}).click();
+  const prompt = page.locator('#alan h3.soru');
+  let found = false;
+  for (let i = 0; i < 10 && await prompt.isVisible(); i++) {
+    const text = await prompt.textContent();
+    expect(text).not.toMatch(/Aynı satıcı, aynı kişiye, aynı gün|Sınıra bakarken kargo ücreti/);
+    if (text.includes('Belgelenen bu navlun gideri')) {
+      found = true;
+      const dogru = page.getByRole('button', {name:/^Evet, gümrük kıymetine ilave edilir/});
+      await dogru.click();
+      await expect(dogru).toHaveClass(/(^|\s)dogru(\s|$)/);
+      await expect(page.locator('.cevap blockquote')).toContainText('eşyanın kıymetine ilave edilir');
+      await expect(page.locator('.cevap a')).toHaveText('2024/23 sayılı Genelge');
+      await expect(page.locator('.cevap a')).toHaveAttribute('href', /mevzuat\/#belge=gnl-2024-23$/);
+    } else {
+      await page.locator('.secenekler button').first().click();
+    }
+    await page.locator('.cevap button').click();
+  }
+  expect(found).toBe(true);
+});
+
 test('Kapı Nöbeti: sahne açılır, üç yanlışta biter, çıkınca sahne kapanır', async ({ page }) => {
   await ac(page, 'nobet');
   await expect(page.locator('.sahne canvas')).toHaveCount(1);

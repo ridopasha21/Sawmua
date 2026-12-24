@@ -6,7 +6,21 @@ import { EK9, GRUPLAR, SINIRLAR, TEK_MAKTU, YILLIK, AB } from '../data/yolcu/esy
 import { decimal, add, mul, divideBy, fixed } from './decimal.js';
 
 const metin = v => String(v ?? '').trim();
-const sayi = v => { const s = metin(v).replace(/\./g, '').replace(',', '.'); if (!/^\d+(\.\d+)?$/.test(s)) return null; return Number(s); };
+// Miktarlarda tek nokta ya da virgül ondalık ayırıcıdır (örn. 0.75 L).
+const miktarOndalik = v => {
+  const s = metin(v);
+  if (/^\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) return s.replace(/\./g, '').replace(',', '.');
+  if (/^\d{1,3}(?:\.\d{3}){2,}$/.test(s)) return s.replace(/\./g, '');
+  return s.replace(',', '.');
+};
+const miktarKesir = v => {
+  try { return decimal(miktarOndalik(v), 'Miktar'); } catch { return null; }
+};
+export const yolcuMiktar = v => {
+  const r = miktarKesir(v);
+  return r ? Number(r[0]) / Number(r[1]) : null;
+};
+const sayi = yolcuMiktar;
 const ondalik = v => { const s = metin(v).replace(/\s/g, ''); return /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s.replace(',', '.'); };
 const tl = r => fixed(r, 2);
 
@@ -20,12 +34,18 @@ export const SONUC = Object.freeze({
 // ---------- 1. Ek-9 ve muafiyet ----------
 /**
  * Tek eşya satırı için Ek-9 değerlendirmesi.
- * e: { ek9: id | null, miktar, yas, telefonHakkiKullanildi (bool|null) }
+ * e: { ek9: id | null, miktar (tek kalem) veya miktarlar (aynı türün kalemleri), yas, telefonHakkiKullanildi (bool|null) }
  */
 export function ek9Degerlendir(e) {
   const satir = EK9.find(x => x.id === e.ek9);
   if (!satir) return null;
-  const miktar = sayi(e.miktar), d = ['karar:m.58', 'karar:m.60', 'ek9:' + satir.bolum];
+  if (e.ek9 === 'kucuk-ev' && e.miktarlar?.length > 1)
+    return { durum: 'eksik', fazla: null, metin: 'Küçük ev aletlerinde her tür için bir adet sınırı ayrı değerlendirilir. Kalemlerin aynı tür olup olmadığını kontrol edin.', dayanak: ['karar:m.58', 'karar:m.60', 'ek9:' + satir.bolum] };
+  const degerler = (e.miktarlar ?? [e.miktar]).map(miktarKesir);
+  const toplam = degerler.length && degerler.every(Boolean) ? degerler.reduce(([n, d], [m, e]) =>
+    d >= e ? [n + m * (d / e), d] : [n * (e / d) + m, e], [0n, 1n]) : null;
+  const miktar = toplam ? Number(toplam[0]) / Number(toplam[1]) : null;
+  const d = ['karar:m.58', 'karar:m.60', 'ek9:' + satir.bolum];
   if (satir.yas && e.yas != null && e.yas < satir.yas)
     return { durum: 'disinda', fazla: miktar, metin: satir.ad + ': 18 yaşından küçük yolcuya tütün ve alkol muafiyeti uygulanmaz.', dayanak: d };
   if (satir.ozel === 'telefon' && e.telefonHakkiKullanildi === true)
@@ -35,10 +55,12 @@ export function ek9Degerlendir(e) {
   if (satir.sinir == null)
     return { durum: 'kosullu', fazla: null, metin: satir.ad + ': makul miktarda; ' + (satir.ozel === 'recete' ? 'rapor veya reçete ibrazı şartıyla (Bakanlık SSS 7).' : 'özel şartlarla.'), dayanak: d };
   if (miktar == null) return { durum: 'eksik', fazla: null, metin: satir.ad + ' için miktar gerekli (' + satir.birim + ').', dayanak: d };
-  const fazla = Math.max(0, miktar - satir.sinir);
+  const fark = toplam[0] - BigInt(satir.sinir) * toplam[1];
+  const fazla = fark > 0n ? Number(fark) / Number(toplam[1]) : 0;
+  const fazlaMetni = fazla.toLocaleString('tr-TR', { maximumFractionDigits: 8, useGrouping: false });
   const ek = satir.ozel === 'veteriner' ? ' Veteriner sağlık raporu, orijin ve aşı belgesi ile veteriner kontrolü şartı vardır.' : '';
   return fazla
-    ? { durum: 'asim', fazla, metin: satir.ad + ': Ek-9 sınırı ' + satir.sinir + ' ' + satir.birim + '; ' + fazla + ' ' + satir.birim + ' fazla.' + ek, dayanak: d }
+    ? { durum: 'asim', fazla, metin: satir.ad + ': Ek-9 sınırı ' + satir.sinir + ' ' + satir.birim + '; ' + fazlaMetni + ' ' + satir.birim + ' fazla.' + ek, dayanak: d }
     : { durum: 'icinde', fazla: 0, metin: satir.ad + ': Ek-9 sınırı içinde (' + satir.sinir + ' ' + satir.birim + ').' + ek, dayanak: d };
 }
 
