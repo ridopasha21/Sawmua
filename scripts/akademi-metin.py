@@ -42,7 +42,10 @@ BELGELER = {
     '7.5.9814': ('Muhasebe Yetkilisi Mutemetleri Hakkında Yönetmelik', 20),
     '7.5.8201': ('Adli Kolluk Yönetmeliği', 14),
     '19.5.1': ('1 sayılı Cumhurbaşkanlığı Kararnamesi, Onaltıncı Bölüm', 25),
+    '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
+# Cumhurbaşkanı kararlarının metni sitede yalnız PDF’tedir (pdftotext gerekir).
+PDF = {'20.5.4874'}
 # Yalnız sınav ilanında anılan bölümü alınan uzun metinler: ilk ve son madde.
 ARALIK = {'19.5.1': (441, 469)}
 BASLIK = re.compile(r'^[^.;]{3,140}:$')
@@ -82,6 +85,56 @@ def kur(html, aralik=None):
     return cikti
 
 
+def kur_pdf(metin):
+    """PDF’ten çıkan metni aynı biçime getirir; ekler ve sayfa numaraları alınmaz."""
+    cikti, tampon, baslik = [], [], ''
+    for s in re.sub(r'\f', '\n', metin).split('\n'):
+        s = re.sub(r'\s+', ' ', s).strip()
+        if re.fullmatch(r'Sayfa \d+ / \d+', s):
+            continue
+        if re.match(r'EK ?[:-] ?\d', s, re.I):
+            break
+        m = re.match(r'MADDE (\d+)\s?- ?(.*)', s)
+        if not m:
+            # Boş satırdan sonra gelen, madde metnine benzemeyen satırlar sonraki maddenin başlığıdır.
+            tampon.append(s)
+            continue
+        son = len(tampon)
+        while son and tampon[son - 1]:
+            son -= 1
+        while son < len(tampon) and re.match(r'\d+ ', tampon[son]):  # tablo satırı başlık değildir
+            son += 1
+        baslik = ' '.join(tampon[son:])
+        if cikti:
+            cikti[-1]['ham'] += tampon[:son]
+        cikti.append({'n': m[1], 'b': baslik, 'ham': [m[2]]})
+        tampon = []
+    if cikti:
+        cikti[-1]['ham'] += tampon
+    for x in cikti:
+        satir = []
+        for s in x.pop('ham'):
+            if AYRIM.match(s):
+                break
+            if not s:
+                continue
+            if satir and not re.match(r'\(\d+\)|[a-zçğıöşü]\) ', s):
+                satir[-1] += ' ' + s
+            else:
+                satir.append(s)
+        x['t'] = '\n'.join(satir)
+    return cikti
+
+
+def indir_pdf(kimlik):
+    url = f'https://www.mevzuat.gov.tr/MevzuatMetin/{kimlik}.pdf'
+    r = subprocess.run(['curl', '-sS', '-f', '-m', '120', '-A', UA, url], capture_output=True)
+    if r.returncode or not r.stdout.startswith(b'%PDF'):
+        return ''
+    r = subprocess.run(['pdftotext', '-layout', '-', '-'], input=r.stdout, capture_output=True)
+    return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else ''
+
+
 def indir(kimlik):
     tur, tertip, no = kimlik.split('.')
     url = f'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur={tur}&MevzuatNo={no}&MevzuatTertip={tertip}'
@@ -94,8 +147,11 @@ def main():
     bugun = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).date().isoformat()
     yazildi = False
     for kimlik, (ad, en_az) in BELGELER.items():
-        html = open(dosya, encoding='utf-8').read() if dosya else indir(kimlik)
-        yeni = kur(html, ARALIK.get(kimlik)) if html else []
+        if kimlik in PDF:
+            yeni = [] if dosya else kur_pdf(indir_pdf(kimlik))
+        else:
+            html = open(dosya, encoding='utf-8').read() if dosya else indir(kimlik)
+            yeni = kur(html, ARALIK.get(kimlik)) if html else []
         if len(yeni) < en_az:
             print(f'{ad}: metin alınamadı ({len(yeni)} madde). Eski metin duruyor.')
             return 2

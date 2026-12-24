@@ -1,0 +1,440 @@
+{
+ "id": "4760",
+ "ad": "Özel Tüketim Vergisi Kanunu",
+ "kisa": "4760 (ÖTV)",
+ "belge": "1.5.4760",
+ "aciklama": "Listeler, vergiyi doğuran olay, istisnalar, matrah ve gümrükte tahsil.",
+ "konular": [
+  {
+   "id": "kapsam",
+   "ad": "Listeler, mükellef ve istisnalar",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "10"
+   ],
+   "amac": "Hangi malın hangi listede olduğunu, verginin ne zaman ve kimden alındığını bilmek.",
+   "temel": [
+    "ÖTV her maldan değil, Kanun’a ekli dört listedeki mallardan alınır.",
+    "Bir mal için bir kez alınır.",
+    "Otomobilde vergi, aracın ilk kez kullanıcıya geçtiği anda doğar."
+   ],
+   "sinav": [
+    "ÖTV bir defaya mahsustur; mallar tarife cetvelindeki numaralarla belirlenir (m.1).",
+    "(II) sayılı listede kayıt ve tescile tabi olanlarda ilk iktisap; ötekilerde ithalat veya imal edenin teslimi (m.1).",
+    "İthalatta vergi, gümrük yükümlülüğünün doğmasıyla doğar (m.3).",
+    "İhracat istisnasının iki şartı: yurt dışındaki müşteriye teslim ve gümrük bölgesinden çıkış (m.5).",
+    "Serbest bölgeye teslim ihracat sayılmaz (m.5). İstisna ancak bu Kanun’la konur; uluslararası anlaşmalar saklıdır (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Türkiye’de tescil edilmemiş aracı kullanmak üzere ithal etmek de ilk iktisaptır."
+    },
+    {
+     "m": "5",
+     "p": "Gümrüksüz satış mağazasına teslimde istisna yalnız (III) ve (IV) sayılı listedeki mallar içindir."
+    },
+    {
+     "m": "10",
+     "p": "Başka bir kanundaki genel vergi muafiyeti ÖTV’de geçmez. ÖTV istisnası için bu Kanun’da hüküm aranır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "ÖTV ne zaman doğar?",
+     "basliklar": [
+      "Mal",
+      "Vergiyi doğuran işlem"
+     ],
+     "satirlar": [
+      [
+       "(I) sayılı liste",
+       "İthalatçının veya imal edenin teslimi"
+      ],
+      [
+       "(II) liste, tescile tabi",
+       "İlk iktisap"
+      ],
+      [
+       "(II) liste, tescile tabi olmayan",
+       "İthalat veya imal edenin teslimi"
+      ],
+      [
+       "(III) ve (IV) sayılı liste",
+       "İthalat veya imal edenin teslimi"
+      ]
+     ]
+    },
+    {
+     "ad": "KDV ve ÖTV",
+     "basliklar": [
+      "Ölçüt",
+      "KDV",
+      "ÖTV"
+     ],
+     "satirlar": [
+      [
+       "Kaç kez alınır?",
+       "Her teslimde",
+       "Bir defa"
+      ],
+      [
+       "Kapsam",
+       "Her mal ve hizmet",
+       "Dört listedeki mallar"
+      ],
+      [
+       "Serbest bölgeye satış",
+       "İhracat",
+       "İhracat sayılmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "bir defaya mahsus olmak üzere özel tüketim vergisine tâbidir",
+     "anlam": "Tek aşamalı vergi."
+    },
+    {
+     "m": "3",
+     "f": "",
+     "alinti": "4458 sayılı Gümrük Kanununa göre gümrük yükümlülüğünün doğması",
+     "anlam": "İthalatta doğuş."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "yurt içinden serbest bölgelere yapılan teslimler ihracat sayılmaz",
+     "anlam": "KDV’den ayrılan nokta."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "Diğer kanunlarda yer alan istisna veya muafiyet hükümleri bu vergi bakımından geçersizdir",
+     "anlam": "İstisnanın kaynağı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4760-kapsam-k1",
+     "deste": "sayi",
+     "on": "Kanun’a ekli kaç liste vardır?",
+     "arka": "4",
+     "m": "1"
+    },
+    {
+     "id": "4760-kapsam-k2",
+     "deste": "sayi",
+     "on": "ÖTV kaç kez alınır?",
+     "arka": "1 kez",
+     "m": "1"
+    },
+    {
+     "id": "4760-kapsam-k3",
+     "deste": "kavram",
+     "on": "Aracın Türkiye’de ilk kez edinilmesi nedir?",
+     "arka": "İlk iktisap",
+     "m": "2"
+    },
+    {
+     "id": "4760-kapsam-k4",
+     "deste": "kavram",
+     "on": "İthalatta ÖTV ne zaman doğar?",
+     "arka": "Gümrük yükümlülüğü doğunca",
+     "m": "3"
+    },
+    {
+     "id": "4760-kapsam-k5",
+     "deste": "kavram",
+     "on": "Serbest bölgeye teslim ÖTV’de ihracat mı?",
+     "arka": "Hayır",
+     "m": "5"
+    },
+    {
+     "id": "4760-kapsam-k6",
+     "deste": "sure",
+     "on": "Belgesiz malda alış belgesi için süre?",
+     "arka": "10 gün",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "ÖTV hangi anda alınır?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Mal ekli dört listeden birinde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "(II) sayılı listede ve kayıt, tescile tabi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Mal ithal mi ediliyor?",
+      "secenek": [
+       [
+        "Evet",
+        "g"
+       ],
+       [
+        "Hayır, yurt içinde üretildi",
+        "u"
+       ]
+      ]
+     },
+     "y": {
+      "sonuc": "ÖTV yoktur.",
+      "m": "1"
+     },
+     "i": {
+      "sonuc": "İlk iktisapta bir kez alınır.",
+      "m": "1"
+     },
+     "g": {
+      "sonuc": "İthalatta gümrük yükümlülüğünün doğmasıyla doğar. (I) sayılı listede ithalatçının teslimi esastır.",
+      "m": "3"
+     },
+     "u": {
+      "sonuc": "İmal edenin ilk tesliminde alınır.",
+      "m": "1"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "ÖTV “özel”dir: dört listesi vardır ve bir kez vurur."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "4 liste, 1 kez."
+    }
+   ],
+   "tuzak": [
+    "Serbest bölge KDV’de ihracattır, ÖTV’de değildir.",
+    "Başka kanundaki muafiyet ÖTV’yi kaldırmaz.",
+    "Araçta her satışta değil, ilk iktisapta alınır."
+   ]
+  },
+  {
+   "id": "gumruk",
+   "ad": "Matrah, gümrükte tahsil ve sorumluluk",
+   "dk": 35,
+   "maddeler": [
+    "8",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "amac": "İthalde ÖTV’nin nasıl hesaplanıp alındığını ve memurun sorumluluğunu bilmek.",
+   "temel": [
+    "ÖTV’nin matrahı, ÖTV eklenmeden önceki KDV matrahıdır.",
+    "Yani önce ÖTV, sonra KDV hesaplanır.",
+    "Vergi ödenmeden işlem yapan memur da borçtan sorumlu olur."
+   ],
+   "sinav": [
+    "(II), (III)/(A) ve (IV) sayılı listelerde matrah: ÖTV hariç, KDV matrahını oluşturan unsurlar (m.11).",
+    "(III) sayılı listenin (B) cetvelinde matrah nihai tüketiciye perakende satış fiyatıdır (m.11).",
+    "(I) sayılı listede vergi maktudur; kilogram, litre gibi birimlerle uygulanır (m.11).",
+    "İthalatta ÖTV’yi gümrük idaresi hesaplar; ithalat vergileriyle aynı zamanda ödenir (m.14).",
+    "(II) sayılı listede verginin ödendiğini gösteren belgeyi aramadan işlem yapan gümrük memuru müteselsil sorumludur, mükellefe rücu edebilir (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Sorumluluk vergi, ceza ve gecikme faizini kapsar. Memur ödediğini mükelleften isteyebilir."
+    },
+    {
+     "m": "14",
+     "p": "İthalat vergilerine tabi olmayan malda ÖTV, beyannamenin tescil tarihindeki oran veya tutarla hesaplanır."
+    },
+    {
+     "m": "16",
+     "p": "İthalat vergileri teminata bağlanan işlemlerde ÖTV de aynı usule tabidir. Eksik ödemede 4458’in esasları uygulanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Matrah neye göre?",
+     "basliklar": [
+      "Mal",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "(I) sayılı liste",
+       "Maktu tutar (kg, litre…)"
+      ],
+      [
+       "(II) ve (IV) sayılı liste",
+       "ÖTV hariç KDV matrahı"
+      ],
+      [
+       "(III)/(A): alkollü içki, kolalı gazoz",
+       "ÖTV hariç KDV matrahı, asgari maktu vergi"
+      ],
+      [
+       "(III)/(B): sigara, tütün",
+       "Perakende satış fiyatı"
+      ]
+     ]
+    },
+    {
+     "ad": "Tecil süreleri",
+     "basliklar": [
+      "Durum",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "(I)/(B) malının imalatta kullanılması",
+       "12 ay"
+      ],
+      [
+       "İhraç kayıtlı teslim",
+       "3 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "3",
+     "alinti": "hesaplanacak özel tüketim vergisi hariç, katma değer vergisi matrahını oluşturan unsurlardan teşekkül eder",
+     "anlam": "Genel matrah."
+    },
+    {
+     "m": "11",
+     "f": "4",
+     "alinti": "bunların nihai tüketicilere perakende satış fiyatıdır",
+     "anlam": "Tütünde matrah."
+    },
+    {
+     "m": "13",
+     "f": "3",
+     "alinti": "mükellefle birlikte müteselsilen sorumludurlar",
+     "anlam": "Memurun sorumluluğu."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "İthalde alınan özel tüketim vergisi gümrük makbuzunda ayrıca gösterilir",
+     "anlam": "Makbuz kuralı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "4760-gumruk-k1",
+     "deste": "kavram",
+     "on": "Tütün mamulünde ÖTV matrahı?",
+     "arka": "Perakende satış fiyatı",
+     "m": "11"
+    },
+    {
+     "id": "4760-gumruk-k2",
+     "deste": "kavram",
+     "on": "İthalde ÖTV’yi kim hesaplar?",
+     "arka": "İlgili gümrük idaresi",
+     "m": "14"
+    },
+    {
+     "id": "4760-gumruk-k3",
+     "deste": "sure",
+     "on": "İmalatta kullanma için tecil süresi?",
+     "arka": "12 ay",
+     "m": "8"
+    },
+    {
+     "id": "4760-gumruk-k4",
+     "deste": "sure",
+     "on": "İhraç kayıtlı teslimde ihraç süresi?",
+     "arka": "3 ay",
+     "m": "8"
+    },
+    {
+     "id": "4760-gumruk-k5",
+     "deste": "kavram",
+     "on": "Memur ödediği vergiyi kimden isteyebilir?",
+     "arka": "Mükelleften (rücu)",
+     "m": "13"
+    },
+    {
+     "id": "4760-gumruk-k6",
+     "deste": "sure",
+     "on": "İthalde ÖTV ne zaman ödenir?",
+     "arka": "İthalat vergileriyle aynı zamanda",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İthalde vergi sırası",
+    "adimlar": [
+     {
+      "ad": "Gümrük vergisi",
+      "sure": "1",
+      "ayrinti": "Kıymet üzerinden hesaplanır."
+     },
+     {
+      "ad": "ÖTV",
+      "sure": "2",
+      "ayrinti": "ÖTV hariç KDV matrahı üzerinden (m.11)."
+     },
+     {
+      "ad": "KDV",
+      "sure": "3",
+      "ayrinti": "ÖTV de matraha eklenir (3065 m.21)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Merdiven: gümrük vergisi, ÖTV, KDV. Her basamak öncekinin üstünde."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "12 ve 3: imalatta bir yıl, ihraçta bir mevsim."
+    }
+   ],
+   "tuzak": [
+    "ÖTV kendi matrahına girmez ama KDV’nin matrahına girer.",
+    "Tütünde CIF değil perakende fiyat esastır.",
+    "Memurun sorumluluğu vergiyle sınırlı değildir; ceza ve faizi de kapsar."
+   ]
+  }
+ ]
+}

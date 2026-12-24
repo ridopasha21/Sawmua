@@ -79,6 +79,11 @@ DERS = [
     (r'adl[iî] kolluk yönetmeliği$', 'adlikolluk'),
     (r'5607 sayılı kaçak[çc]ılıkla mücadele kanununa göre elkonulan eşya ve alıkonulan', 'elkoyma'),
     (r'sivil hava meydanları, limanlar ve sınır kapıları', 'kapilar'),
+    (r'3065 sayılı katma değer vergisi kanunu(?!n)', '3065'),
+    (r'4760 sayılı özel tüketim vergisi kanunu(?!n)', '4760'),
+    (r'gümrüksüz satış mağazaları yönetmeliği$', 'gsm'),
+    (r'tasfiye yönetmeliği$', 'tasfiye'),
+    (r'(?:2021/4874 sayılı )?sınır ticaretinin düzenlenmesine ilişkin karar', 'sinirtic'),
 ]
 
 

@@ -1,0 +1,418 @@
+{
+ "id": "gsm",
+ "ad": "Gümrüksüz Satış Mağazaları Yönetmeliği",
+ "kisa": "Gümrüksüz satış",
+ "belge": "7.5.23831",
+ "aciklama": "Mağaza açma, tek işletmeci, satış kuralları, kayıtlar ve denetim.",
+ "konular": [
+  {
+   "id": "acilis",
+   "ad": "Mağaza açma, tek işletmeci ve teminat",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "18",
+    "19",
+    "20",
+    "29"
+   ],
+   "amac": "Mağazanın nerede, kim tarafından ve hangi izinle açıldığını bilmek.",
+   "temel": [
+    "Bu mağazalarda satılan eşyanın çoğu henüz Türkiye’ye “girmiş” sayılmaz; o yüzden vergisi ödenmemiştir.",
+    "Mağaza gümrük kapısındadır ve gümrük denetimi altındadır.",
+    "İzni gümrük müdürlüğü değil, Genel Müdürlük değerlendirir."
+   ],
+   "sinav": [
+    "Mağazanın deposu ve gemilere satış mağazası özel antrepo sayılır (m.3).",
+    "Yolcu sayısı: girişte en az 30.000, çıkışta en az 10.000 (m.4).",
+    "Gemilere satış mağazası: İstanbul Boğazı’nda bir, Çanakkale Boğazı’nda bir (m.4).",
+    "Her hudut kapısında tek işletmeci (m.5). Başvuru: kamu kuruluşları veya en az iki yıldır faal limited ve anonim şirketler (m.6).",
+    "İzin tebliğinden sonra altı ay içinde faaliyete geçilir (m.8). Devirde ön izin yapılmaz (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Giriş ve çıkış mağazası ayrı ayrı açılır. Fiziki ayrım mümkün değilse Genel Müdürlük tek mağazaya izin verebilir."
+    },
+    {
+     "m": "7",
+     "p": "Ön iznin uygun bulunması açılış izninin verileceği anlamına gelmez."
+    },
+    {
+     "m": "29",
+     "p": "Kaçakçılıktan kesin mahkûmiyet veya sistemle oynama nedeniyle izni iptal edilen firmaya beş yıl yeni izin verilmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Giriş ve çıkış mağazası",
+     "basliklar": [
+      "Ölçüt",
+      "Giriş",
+      "Çıkış"
+     ],
+     "satirlar": [
+      [
+       "En az yolcu",
+       "30.000",
+       "10.000"
+      ],
+      [
+       "Dönem",
+       "Son 12 ay veya önceki takvim yılı",
+       "Son 12 ay veya önceki takvim yılı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "toplam en az 30.000 yolcu, nakil vasıtası sürücü ve hizmetlisinin giriş",
+     "anlam": "Girişte alt sınır."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "mağaza işletmeciliği tek bir işletmeci tarafından yapılır",
+     "anlam": "Tek işletmeci."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "Ön izin başvurusunun uygun bulunması, mağaza veya depoya açılış izni verileceği anlamına gelmez",
+     "anlam": "Ön iznin değeri."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "tebliğ tarihini izleyen günden itibaren altı ay içinde faaliyete geçmeleri gerekir",
+     "anlam": "Faaliyete geçme."
+    },
+    {
+     "m": "29",
+     "f": "5",
+     "alinti": "beş yıl süre ile yeni mağaza ve depo açma ve işletme izni verilmez",
+     "anlam": "İptalin sonucu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gsm-acilis-k1",
+     "deste": "sayi",
+     "on": "Girişte mağaza için en az yolcu?",
+     "arka": "30.000",
+     "m": "4"
+    },
+    {
+     "id": "gsm-acilis-k2",
+     "deste": "sayi",
+     "on": "Çıkışta mağaza için en az yolcu?",
+     "arka": "10.000",
+     "m": "4"
+    },
+    {
+     "id": "gsm-acilis-k3",
+     "deste": "sure",
+     "on": "Şirket en az kaç yıldır faal olmalı?",
+     "arka": "2 yıl",
+     "m": "6"
+    },
+    {
+     "id": "gsm-acilis-k4",
+     "deste": "sure",
+     "on": "İzinden sonra faaliyete geçme süresi?",
+     "arka": "6 ay",
+     "m": "8"
+    },
+    {
+     "id": "gsm-acilis-k5",
+     "deste": "sure",
+     "on": "İzni iptal edilene kaç yıl izin verilmez?",
+     "arka": "5 yıl",
+     "m": "29"
+    },
+    {
+     "id": "gsm-acilis-k6",
+     "deste": "kavram",
+     "on": "Mağaza deposu hangi antrepo türü sayılır?",
+     "arka": "Özel antrepo",
+     "m": "3"
+    },
+    {
+     "id": "gsm-acilis-k7",
+     "deste": "sayi",
+     "on": "Boğazlarda kaç gemilere satış mağazası açılabilir?",
+     "arka": "2 (her boğazda 1)",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Mağaza açma yolu",
+    "adimlar": [
+     {
+      "ad": "Ön izin başvurusu",
+      "sure": "Gümrük müdürlüğü",
+      "ayrinti": "EK-1 formu ve belgeler (m.7)."
+     },
+     {
+      "ad": "Görüş",
+      "sure": "Bölge müdürlüğü",
+      "ayrinti": "Genel Müdürlüğe iletilir (m.7)."
+     },
+     {
+      "ad": "Değerlendirme",
+      "sure": "Genel Müdürlük",
+      "ayrinti": "Yer, yolcu sayısı, ihtiyaç ve denetim (m.7)."
+     },
+     {
+      "ad": "Açma izni başvurusu",
+      "sure": "Belgelerle",
+      "ayrinti": "Ön izin tek başına yetmez (m.7)."
+     },
+     {
+      "ad": "Faaliyet",
+      "sure": "6 ay içinde",
+      "ayrinti": "Teminat ve bilgisayar sistemi gerekir (m.8)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30-10: girerken otuz bin, çıkarken on bin."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Bir kapı, bir patron: tek işletmeci."
+    }
+   ],
+   "tuzak": [
+    "Girişte aranan yolcu sayısı çıkıştan fazladır.",
+    "Ön izin, izin değildir.",
+    "Devirde ön izin başvurusu yapılmaz."
+   ]
+  },
+  {
+   "id": "satis",
+   "ad": "Satış kuralları, kayıt ve denetim",
+   "dk": 35,
+   "maddeler": [
+    "11",
+    "12",
+    "14",
+    "21",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "30",
+    "33"
+   ],
+   "amac": "Kime, ne kadar ve hangi belgeyle satış yapılacağını; aykırılıkta ne olacağını bilmek.",
+   "temel": [
+    "Satış yalnız yolcunun kendisine yapılır.",
+    "Her satış için belge düzenlenir.",
+    "Kurala uymayan mağaza geçici olarak kapatılabilir."
+   ],
+   "sinav": [
+    "Çıkışta kişisel eşya listesindeki miktarlar 3 kat uygulanır (m.11).",
+    "18 yaşından küçüğe alkollü içki ve tütün satılamaz (m.11).",
+    "Girişte alışveriş, pasaport işleminden sonra ve gümrük muayenesinden önce yapılır (m.11).",
+    "Vekâletle bile yolcu dışındakine satış yapılamaz (m.12).",
+    "Aylık satış listesi izleyen ayın beşinci günü mesai bitimine kadar iletilir (m.25). Stok cetveli dörder aylıktır: Ocak, Mayıs, Eylül’ün ilk on günü (m.26).",
+    "Usulsüz satışta Genel Müdürlük mağazayı on gün ile bir yıl arasında durdurur (m.28)."
+   ],
+   "analiz": [
+    {
+     "m": "11",
+     "p": "Mağazada esas olarak serbest dolaşıma girmemiş eşya satılır. Serbest dolaşımdaki eşya için Genel Müdürlük izni gerekir."
+    },
+    {
+     "m": "28",
+     "p": "Müfettiş veya bölge müdürlüğü tedbir olarak on güne kadar durdurabilir; süreyi uzatmak Genel Müdürlük’ün yetkisidir."
+    },
+    {
+     "m": "30",
+     "p": "Hak sahibi olmayana veya limit üstü satışta işletmeciye Kanun’un 236/4. maddesi uygulanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Durdurma yetkisi",
+     "basliklar": [
+      "Kim?",
+      "Ne zaman?",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Müfettiş veya bölge müdürlüğü",
+       "Mevzuata aykırılık, tedbir",
+       "10 güne kadar"
+      ],
+      [
+       "Genel Müdürlük",
+       "Usulsüz satış",
+       "10 gün ile 1 yıl arası"
+      ]
+     ]
+    },
+    {
+     "ad": "Liste ve cetvel",
+     "basliklar": [
+      "Belge",
+      "Dönem",
+      "Ne zaman verilir?"
+     ],
+     "satirlar": [
+      [
+       "Aylık satış listesi",
+       "Her ay",
+       "İzleyen ayın 5’i"
+      ],
+      [
+       "Stok cetveli",
+       "4 ay",
+       "Ocak, Mayıs, Eylül’ün ilk 10 günü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "5",
+     "alinti": "yer alan eşyaya ilişkin miktarlar 3 kat olarak uygulanır",
+     "anlam": "Çıkışta üç kat."
+    },
+    {
+     "m": "11",
+     "f": "11",
+     "alinti": "18 yaşın altındakilere alkollü içki ve tütün mamulleri satılamaz",
+     "anlam": "Yaş sınırı."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "Vekâlet ve pasaport ibraz edilse dahi yolcu dışındaki bir kişiye satış yapılamaz",
+     "anlam": "Satış kime?"
+    },
+    {
+     "m": "25",
+     "f": "3",
+     "alinti": "en geç takip eden ayın beşinci günü mesai bitimine kadar",
+     "anlam": "Aylık liste."
+    },
+    {
+     "m": "28",
+     "f": "2",
+     "alinti": "on gün ilâ bir yıl arasında geçici olarak durdurulur",
+     "anlam": "Usulsüz satış."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gsm-satis-k1",
+     "deste": "sayi",
+     "on": "Çıkışta miktarlar kaç kat uygulanır?",
+     "arka": "3 kat",
+     "m": "11"
+    },
+    {
+     "id": "gsm-satis-k2",
+     "deste": "sayi",
+     "on": "Alkol ve tütün için yaş sınırı?",
+     "arka": "18",
+     "m": "11"
+    },
+    {
+     "id": "gsm-satis-k3",
+     "deste": "sure",
+     "on": "Aylık satış listesi ne zaman iletilir?",
+     "arka": "İzleyen ayın 5’ine kadar",
+     "m": "25"
+    },
+    {
+     "id": "gsm-satis-k4",
+     "deste": "sure",
+     "on": "Stok cetveli kaç aylık dönemi gösterir?",
+     "arka": "4 ay",
+     "m": "26"
+    },
+    {
+     "id": "gsm-satis-k5",
+     "deste": "sayi",
+     "on": "Satış belgesi kaç nüsha?",
+     "arka": "2",
+     "m": "23"
+    },
+    {
+     "id": "gsm-satis-k6",
+     "deste": "sayi",
+     "on": "Gemi satış listesi kaç nüsha?",
+     "arka": "3",
+     "m": "24"
+    },
+    {
+     "id": "gsm-satis-k7",
+     "deste": "makam",
+     "on": "Mağaza açılış saatini kim belirler?",
+     "arka": "İlgili gümrük müdürlüğü",
+     "m": "33"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Yıl içindeki bildirimler",
+    "olaylar": [
+     {
+      "sure": "Her ayın 5’i",
+      "ad": "Aylık satış listesi",
+      "ayrinti": "Önceki ayın satışları (m.25)."
+     },
+     {
+      "sure": "Ocak",
+      "ad": "Stok cetveli",
+      "ayrinti": "İlk on gün (m.26)."
+     },
+     {
+      "sure": "Mayıs",
+      "ad": "Stok cetveli",
+      "ayrinti": "İlk on gün (m.26)."
+     },
+     {
+      "sure": "Eylül",
+      "ad": "Stok cetveli",
+      "ayrinti": "İlk on gün (m.26)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2-3: satış belgesi iki, gemi listesi üç nüsha."
+    },
+    {
+     "tip": "akrostiş",
+     "metin": "OME: Ocak, Mayıs, Eylül. Stok cetvelinin ayları."
+    }
+   ],
+   "tuzak": [
+    "Üç kat kuralı girişte değil çıkıştadır.",
+    "Vekâletname satış için yetmez.",
+    "Stok cetveli aylık değil dört aylıktır."
+   ]
+  }
+ ]
+}

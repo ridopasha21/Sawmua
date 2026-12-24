@@ -1,0 +1,609 @@
+{
+ "id": "3065",
+ "ad": "Katma Değer Vergisi Kanunu",
+ "kisa": "3065 (KDV)",
+ "belge": "1.5.3065",
+ "aciklama": "Konu, mükellef, istisnalar, ithalatta matrah, beyan ve ödeme.",
+ "konular": [
+  {
+   "id": "konu",
+   "ad": "Verginin konusu, mükellef ve vergiyi doğuran olay",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Hangi işlemin KDV’ye girdiğini, vergiyi kimin ve ne zaman borçlandığını bilmek.",
+   "temel": [
+    "KDV, alışverişe eklenen vergidir. Mal ülkeye dışarıdan gelirken de alınır.",
+    "İthalatta vergiyi, malı getiren kişi borçlanır; satıcı yurt dışındadır.",
+    "Borç, gümrük vergisi borcunun başladığı anda doğar."
+   ],
+   "sinav": [
+    "Konu: Türkiye’de yapılan teslim ve hizmetler ile her türlü mal ve hizmet ithalatı (m.1).",
+    "Teslim: tasarruf hakkının devri (m.2). Hizmet: teslim ve mal ithalatı dışında kalan işlem (m.4).",
+    "İthalatta mükellef: mal ve hizmet ithal edenler; transitte gümrük veya geçiş işlemine muhatap olanlar (m.8).",
+    "Uluslararası taşımada yalnız iç parkura isabet eden kısım Türkiye’de yapılmış sayılır (m.7).",
+    "Vergiyi doğuran olay ithalatta gümrük vergisi ödeme mükellefiyetinin başlamasıdır (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "İthalatta “ticari faaliyet” aranmaz. Her türlü mal ve hizmet ithalatı kapsamdadır; bu yüzden yolcunun getirdiği eşya da istisna yoksa KDV’ye tabidir."
+    },
+    {
+     "m": "8",
+     "p": "Fatura düzenleme hakkı olmadığı hâlde faturada KDV gösteren kişi, gösterdiği vergiyi ödemek zorundadır."
+    },
+    {
+     "m": "10",
+     "p": "Fatura maldan önce kesilirse vergi, faturadaki miktarla sınırlı olarak o anda doğar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Teslim ve ithalat",
+     "basliklar": [
+      "Ölçüt",
+      "Yurt içi teslim",
+      "İthalat"
+     ],
+     "satirlar": [
+      [
+       "Mükellef",
+       "Teslimi yapan",
+       "İthal eden"
+      ],
+      [
+       "Vergi ne zaman doğar?",
+       "Teslim anında",
+       "Gümrük yükümlülüğü başlayınca"
+      ],
+      [
+       "Beyan yeri",
+       "Vergi dairesi",
+       "Gümrük idaresi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "Her türlü mal ve hizmet ithalatı",
+     "anlam": "İthalat, amacı ne olursa olsun konudadır."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "İthalatta mal ve hizmet ithal edenler",
+     "anlam": "İthalatta mükellef."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "hizmetin iç parkura isabet eden kısmı Türkiye'de yapılmış sayılır",
+     "anlam": "Uluslararası taşıma."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "İthalatta, Gümrük Kanununa göre gümrük vergisi ödeme mükellefiyetinin başl",
+     "anlam": "Vergiyi doğuran olay."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "3065-konu-k1",
+     "deste": "kavram",
+     "on": "Bir mal üzerindeki tasarruf hakkının devri nedir?",
+     "arka": "Teslim",
+     "m": "2"
+    },
+    {
+     "id": "3065-konu-k2",
+     "deste": "kavram",
+     "on": "Teslim ve mal ithalatı dışında kalan işlem?",
+     "arka": "Hizmet",
+     "m": "4"
+    },
+    {
+     "id": "3065-konu-k3",
+     "deste": "kavram",
+     "on": "İthalatta KDV mükellefi kimdir?",
+     "arka": "İthal eden",
+     "m": "8"
+    },
+    {
+     "id": "3065-konu-k4",
+     "deste": "kavram",
+     "on": "Transitte mükellef kimdir?",
+     "arka": "Gümrük veya geçiş işlemine muhatap olan",
+     "m": "8"
+    },
+    {
+     "id": "3065-konu-k5",
+     "deste": "kavram",
+     "on": "İthalatta KDV ne zaman doğar?",
+     "arka": "Gümrük vergisi ödeme mükellefiyeti başlayınca",
+     "m": "10"
+    },
+    {
+     "id": "3065-konu-k6",
+     "deste": "kavram",
+     "on": "Zincirleme satışta kaç teslim vardır?",
+     "arka": "Aradaki her safha ayrı teslimdir",
+     "m": "2"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "KDV borcu doğdu mu?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Mal yurt dışından mı geliyor?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır, yurt içi satış",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Teslimi yurt içinde istisna olan bir mal mı, ya da transit veya antrepo rejiminde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Malı satan bunu ticari faaliyeti içinde mi yapıyor?",
+      "secenek": [
+       [
+        "Evet",
+        "t"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "i": {
+      "sonuc": "İthalat istisnası uygulanır.",
+      "m": "16"
+     },
+     "g": {
+      "sonuc": "KDV doğar; ithal eden, gümrük vergisiyle birlikte öder.",
+      "m": "10"
+     },
+     "t": {
+      "sonuc": "KDV teslim anında doğar; satan beyan eder.",
+      "m": "10"
+     },
+     "y": {
+      "sonuc": "Kural olarak KDV konusuna girmez; m.1’deki diğer faaliyetlere bakılır.",
+      "m": "1"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İçeride satan, sınırda getiren öder."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Bir kamyon Kapıkule’den girip Habur’dan çıkıyor. KDV yalnız bizim yolumuzda yaptığı kilometreyi görür."
+    }
+   ],
+   "tuzak": [
+    "İthalat için ticari amaç aranmaz.",
+    "İthalatta mükellef yurt dışındaki satıcı değildir.",
+    "Trampada iki ayrı teslim vardır."
+   ]
+  },
+  {
+   "id": "istisna",
+   "ad": "İhracat, ithalat ve transit istisnaları",
+   "dk": 35,
+   "maddeler": [
+    "11",
+    "12",
+    "14",
+    "15",
+    "16"
+   ],
+   "amac": "İhracatta, geri gelen eşyada ve transitte KDV’nin neden alınmadığını ve şartlarını bilmek.",
+   "temel": [
+    "Yurt dışına satılan maldan KDV alınmaz.",
+    "Türkiye’de oturmayan yolcu önce vergiyi öder, mal gümrükten çıkınca geri alır.",
+    "Yurt içinde istisna olan mal, ithalde de istisnadır."
+   ],
+   "sinav": [
+    "İhracat teslimi: yurt dışındaki müşteriye, serbest bölgedeki alıcıya, gümrüksüz satış mağazasına veya yetkili gümrük antreposu işleticisine (m.12).",
+    "Tecil-terkin: ihracatçıya teslimi izleyen ay başından itibaren 3 ay içinde ihraç (m.11).",
+    "İthalat istisnası: teslimi istisna olan mal, geçici ithalat ve hariçte işlemede vergiden muaf eşya, transit, antrepo, geçici depolama, serbest bölge (m.16).",
+    "Geri gelen eşyada ihracat istisnasından yararlanılan tutar gümrük idaresine ödenir veya teminata bağlanır (m.16).",
+    "Transit taşımacılıkta yabancı mükellefe istisna karşılıklılık şartına bağlıdır (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "11",
+     "p": "Yolcu istisnasında vergi satışta alınır, çıkışta iade edilir. Yani “ödemeden al” değil “öde, çıkınca geri al” düzenidir."
+    },
+    {
+     "m": "12",
+     "p": "Malın ihraçtan önce yurt içinde alıcı adına işlenmesi, teslimin ihracat sayılmasını engellemez."
+    },
+    {
+     "m": "16",
+     "p": "Dışarıda işlem gören eşya geri geldiğinde kazandığı değer farkı istisnaya girmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İhracat teslimi: KDV ve ÖTV",
+     "basliklar": [
+      "Alıcı",
+      "KDV (3065 m.12)",
+      "ÖTV (4760 m.5)"
+     ],
+     "satirlar": [
+      [
+       "Yurt dışındaki müşteri",
+       "İhracat",
+       "İhracat"
+      ],
+      [
+       "Serbest bölgedeki alıcı",
+       "İhracat",
+       "İhracat sayılmaz"
+      ],
+      [
+       "Gümrüksüz satış mağazası",
+       "İhracat teslimi gibi istisna",
+       "Yalnız (III) ve (IV) sayılı liste istisna"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "gümrükten malın çıkışı anında fatura veya belgenin ibrazında tahsil edilen Katma Değer Vergisi iade olunur",
+     "anlam": "Yolcuya iade."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "teslim tarihini takip eden ay başından itibaren 3 ay içinde ihraç edilmesi halinde, tecil edilen vergi terkin olunur",
+     "anlam": "Tecil-terkin süresi."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "Bu Kanuna göre teslimleri vergiden istisna edilen mal ve hizmetlerin ithali",
+     "anlam": "İçeride istisna, sınırda da istisna."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "ihracat istisnasından faydalanılan miktarın gümrük idarelerine ödenmesi veya bu miktar kadar teminat gösterilmesi şarttır",
+     "anlam": "Geri gelen eşya."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "3065-istisna-k1",
+     "deste": "sure",
+     "on": "İhraç kayıtlı malda ihraç süresi?",
+     "arka": "3 ay",
+     "m": "11"
+    },
+    {
+     "id": "3065-istisna-k2",
+     "deste": "kavram",
+     "on": "İhraç kayıtlı teslimde vergi önce ne olur?",
+     "arka": "Tecil olunur",
+     "m": "11"
+    },
+    {
+     "id": "3065-istisna-k3",
+     "deste": "kavram",
+     "on": "Yabancı devlet temsilciliğine teslim istisnasının şartı?",
+     "arka": "Karşılıklılık",
+     "m": "15"
+    },
+    {
+     "id": "3065-istisna-k4",
+     "deste": "kavram",
+     "on": "Antrepodaki mal KDV’ye tabi midir?",
+     "arka": "Hayır, istisnadır",
+     "m": "16"
+    },
+    {
+     "id": "3065-istisna-k5",
+     "deste": "kavram",
+     "on": "Dışarıda işlenen eşyanın değer farkı istisna mı?",
+     "arka": "Hayır",
+     "m": "16"
+    },
+    {
+     "id": "3065-istisna-k6",
+     "deste": "kavram",
+     "on": "Serbest bölgedeki alıcıya teslim KDV’de ihracat mıdır?",
+     "arka": "Evet",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İhraç kayıtlı teslim",
+    "adimlar": [
+     {
+      "ad": "Teslim",
+      "sure": "Vergi tahsil edilmez",
+      "ayrinti": "İmalatçı malı ihracatçıya verir (m.11)."
+     },
+     {
+      "ad": "Tecil",
+      "sure": "Beyan dönemi",
+      "ayrinti": "Vergi tahakkuk eder, ertelenir (m.11)."
+     },
+     {
+      "ad": "İhraç",
+      "sure": "3 ay",
+      "ayrinti": "İzleyen ay başından sayılır (m.11)."
+     },
+     {
+      "ad": "Terkin",
+      "sure": "İhraçtan sonra",
+      "ayrinti": "Ertelenen vergi silinir (m.11)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 ay: malı üretene “üç ay içinde çıkar” denir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İçeride vergisizse kapıda da vergisizdir (m.16)."
+    }
+   ],
+   "tuzak": [
+    "3 ay, teslim gününden değil izleyen ay başından başlar.",
+    "Geri gelen eşya kendiliğinden KDV’siz girmez.",
+    "Yolcu istisnası satış anında uygulanmaz."
+   ]
+  },
+  {
+   "id": "matrah",
+   "ad": "İthalatta matrah, oran, beyan ve ödeme",
+   "dk": 40,
+   "maddeler": [
+    "20",
+    "21",
+    "23",
+    "24",
+    "25",
+    "26",
+    "28",
+    "29",
+    "34",
+    "39",
+    "40",
+    "41",
+    "46",
+    "48",
+    "51"
+   ],
+   "amac": "İthalatta KDV’yi doğru matrahtan hesaplamak ve ne zaman ödendiğini bilmek.",
+   "temel": [
+    "Matrah, verginin üzerinden hesaplandığı tutardır.",
+    "İthalatta malın kıymetine gümrük vergisi gibi yükler ve beyannamenin tesciline kadarki giderler eklenir.",
+    "KDV, gümrük vergisiyle birlikte ve aynı anda ödenir."
+   ],
+   "sinav": [
+    "İthalat matrahı: kıymet + ithalde ödenen vergi, resim, harç ve paylar + tescile kadarki vergilendirilmeyen giderler ve kur farkı gibi ödemeler (m.21).",
+    "Kanun’daki oran %10’dur. Cumhurbaşkanı dört katına kadar artırabilir, %1’e kadar indirebilir (m.28).",
+    "İthalatta vergilendirme dönemi gümrük bölgesine giriş veya çıkış anıdır (m.39).",
+    "İthalatta KDV gümrük giriş beyannamesi üzerine tarh edilir (m.40), gümrük vergisiyle birlikte ödenir (m.46).",
+    "Eksik alınan KDV’de Gümrük Kanunu’ndaki esaslara göre işlem yapılır (m.48); matrah farkında ceza da Gümrük Vergisi esaslarıyla uygulanır (m.51)."
+   ],
+   "analiz": [
+    {
+     "m": "21",
+     "p": "Gümrük vergisi kıymet esasına göre alınmıyorsa veya eşya muafsa CIF değer; o da belli değilse gümrükçe tespit edilecek değer esas alınır."
+    },
+    {
+     "m": "23",
+     "p": "Altın ziynet eşyasında matrah, külçe altın bedeli düşüldükten sonra kalan tutardır. İthalatta da böyledir."
+    },
+    {
+     "m": "48",
+     "p": "Fazla alınan KDV, indirim hakkına sahip olmayan mükellefe Gümrük Kanunu’na göre iade edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Matraha giren ve girmeyen",
+     "basliklar": [
+      "Unsur",
+      "Matrahta mı?",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Gümrük vergisi (ithalatta)",
+       "Evet",
+       "21"
+      ],
+      [
+       "Tescile kadarki giderler (ithalatta)",
+       "Evet",
+       "21"
+      ],
+      [
+       "Vade ve kur farkı",
+       "Evet",
+       "24"
+      ],
+      [
+       "Faturada gösterilen olağan iskonto",
+       "Hayır",
+       "25"
+      ],
+      [
+       "Hesaplanan KDV’nin kendisi",
+       "Hayır",
+       "25"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "21",
+     "f": "",
+     "alinti": "İthalat sırasında ödenen her türlü vergi, resim, harç ve paylar",
+     "anlam": "Matraha giren yükler."
+    },
+    {
+     "m": "21",
+     "f": "",
+     "alinti": "Gümrük beyannamesinin tescil tarihine kadar yapılan diğer giderler",
+     "anlam": "Zaman sınırı tescildir."
+    },
+    {
+     "m": "28",
+     "f": "",
+     "alinti": "dört katına kadar artırmaya, % 1 'e kadar indirmeye",
+     "anlam": "Cumhurbaşkanı’nın yetkisi."
+    },
+    {
+     "m": "46",
+     "f": "2",
+     "alinti": "İthalde alınan katma değer vergisi, gümrük vergisi ile birlikte ve aynı zamanda ödenir",
+     "anlam": "Ödeme zamanı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "3065-matrah-k1",
+     "deste": "oran",
+     "on": "Kanun’da yazılı KDV oranı?",
+     "arka": "%10",
+     "m": "28"
+    },
+    {
+     "id": "3065-matrah-k2",
+     "deste": "oran",
+     "on": "Oran en az kaça indirilebilir?",
+     "arka": "%1",
+     "m": "28"
+    },
+    {
+     "id": "3065-matrah-k3",
+     "deste": "sayi",
+     "on": "Oran en çok kaç katına çıkarılabilir?",
+     "arka": "4 katına",
+     "m": "28"
+    },
+    {
+     "id": "3065-matrah-k4",
+     "deste": "sure",
+     "on": "İthalde KDV ne zaman ödenir?",
+     "arka": "Gümrük vergisiyle aynı anda",
+     "m": "46"
+    },
+    {
+     "id": "3065-matrah-k5",
+     "deste": "sure",
+     "on": "Hangi tarihe kadarki giderler matraha girer?",
+     "arka": "Beyannamenin tescil tarihi",
+     "m": "21"
+    },
+    {
+     "id": "3065-matrah-k6",
+     "deste": "sure",
+     "on": "Kanun’a göre aylık KDV beyannamesi en geç ne zaman verilir?",
+     "arka": "İzleyen ayın 24’ü akşamına kadar",
+     "m": "41"
+    },
+    {
+     "id": "3065-matrah-k7",
+     "deste": "kavram",
+     "on": "Hesaplanan KDV matraha girer mi?",
+     "arka": "Hayır",
+     "m": "25"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "İthalat matrahı",
+    "katlar": [
+     {
+      "ad": "Giderler",
+      "alt": "Tescile kadar",
+      "ayrinti": [
+       "Vergilendirilmeyen giderler (m.21/c)",
+       "Fiyat ve kur farkı gibi ödemeler (m.21/c)"
+      ]
+     },
+     {
+      "ad": "Vergi ve yükler",
+      "alt": "İthalde ödenen",
+      "ayrinti": [
+       "Gümrük vergisi, ÖTV ve diğer paylar (m.21/b)"
+      ]
+     },
+     {
+      "ad": "Kıymet",
+      "alt": "Matrahın tabanı",
+      "ayrinti": [
+       "Gümrük vergisine esas kıymet (m.21/a)",
+       "Eşya muafsa CIF değer (m.21/a)"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "KVG: Kıymet, Vergiler, Giderler. Üçünü topla, KDV’yi bul."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "KDV en son hesaplanır, çünkü öteki vergilerin de üstüne oturur."
+    }
+   ],
+   "tuzak": [
+    "Kanun’daki %10, uygulanan oranla karıştırılmaz; oranlar kararla değişir.",
+    "Sınır malın girişi değil beyannamenin tescilidir.",
+    "İthalde KDV için ayın 24’ü beklenmez."
+   ]
+  }
+ ]
+}
