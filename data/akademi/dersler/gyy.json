@@ -1,0 +1,251 @@
+{
+ "id": "gyy",
+ "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",
+ "kisa": "Görevde yükselme",
+ "belge": "7.5.34593",
+ "aciklama": "Şartlar, başvuru, yazılı ve sözlü sınav, itiraz ve atama.",
+ "konular": [
+  {
+   "id": "sinav",
+   "ad": "Başvurudan atamaya görevde yükselme sınavı",
+   "dk": 35,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "7",
+    "8",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "18",
+    "19"
+   ],
+   "amac": "Gireceğin sınavın kurallarını sürelerine ve puanlarına kadar bilmek.",
+   "temel": [
+    "Daha üst bir göreve geçmek için önce yazılı, sonra sözlü sınava girersin.",
+    "Yazılıda 60, sözlüde 70 almak gerekir. İkisinin ortalaması başarı puanındır.",
+    "En yüksek puandan başlayarak, ilan edilen kadro kadar kişi atanır."
+   ],
+   "sinav": [
+    "Duyuru yazılıdan en az kırk beş gün önce; başvuru süresi en az on gün; aynı ilanda tek unvana başvuru (m.11).",
+    "Genel şart: Bakanlıkta en az iki yıl çalışmış olmak (m.7).",
+    "Şef: en az iki yıllık yükseköğrenim, sayılan kadrolarda en az iki yıl, en az dört yıl hizmet (m.8).",
+    "Müdür yardımcılığı: dört yıllık yükseköğrenim ile şef veya kısım amirliğinde iki yıl ya da muayene memurluğunda beş yıl (m.8).",
+    "Yazılıda en az 60, sözlüde en az 70 (m.12). Sözlüye kadro sayısının beş katına kadar aday çağrılır.",
+    "Eşitlikte sıra: hizmet süresi, üst öğrenim, mezuniyet notu (m.13).",
+    "Sonuca itiraz: beş iş günü (m.14). Atama: liste kesinleştikten sonra en geç otuz gün (m.15).",
+    "Sınav kurulu: beş asıl, beş yedek; üye tamsayısıyla toplanır, çekimser oy yok (m.16)."
+   ],
+   "analiz": [
+    {
+     "m": "11",
+     "p": "Görevden uzaklaştırılan personel, uzaklaştırma bir ceza kovuşturması sebebiyleyse sınava giremez. Aylıksız izindeki personel girebilir. Aday memur başvuramaz."
+    },
+    {
+     "m": "12",
+     "p": "Son sıradaki adayla aynı puanı alanların hepsi sözlüye çağrılır."
+    },
+    {
+     "m": "14",
+     "p": "Hatalı sorunun puanı iptal edilip silinmez, öteki sorulara eşit dağıtılır."
+    },
+    {
+     "m": "15",
+     "p": "Yedekten atama en çok altı ay içinde ve aynı unvan için yeni sınav duyurusuna kadar yapılabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yazılı ve sözlü",
+     "basliklar": [
+      "Ölçüt",
+      "Yazılı",
+      "Sözlü"
+     ],
+     "satirlar": [
+      [
+       "Geçme puanı",
+       "60",
+       "70"
+      ],
+      [
+       "Kim girer?",
+       "Şartları taşıyan başvuranlar",
+       "Kadronun beş katına kadar aday"
+      ],
+      [
+       "Başarı puanına etkisi",
+       "Yarı yarıya",
+       "Yarı yarıya"
+      ]
+     ]
+    },
+    {
+     "ad": "Görevde yükselme ve unvan değişikliği",
+     "basliklar": [
+      "Ölçüt",
+      "Görevde yükselme",
+      "Unvan değişikliği"
+     ],
+     "satirlar": [
+      [
+       "Örnek",
+       "Şef, gümrük müdürü",
+       "Avukat, mühendis, kimyager"
+      ],
+      [
+       "Dayanak",
+       "Üst göreve geçiş",
+       "Öğrenimle kazanılan unvan"
+      ],
+      [
+       "Madde",
+       "4, 8",
+       "5, 10"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "yazılı sınav tarihinden en az kırk beş gün önce",
+     "anlam": "Duyuru süresi."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "Yazılı sınavda en az altmış puan alanlar başarılı sayılır",
+     "anlam": "Yazılı barajı."
+    },
+    {
+     "m": "12",
+     "f": "3",
+     "alinti": "ilan edilen kadro sayısının beş katına kadar aday sözlü sınava alınır",
+     "anlam": "Sözlüye çağrı."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "yazılı ve sözlü sınav puanlarının aritmetik ortalaması",
+     "anlam": "Başarı puanı."
+    },
+    {
+     "m": "14",
+     "f": "2",
+     "alinti": "sonuçların ilan edildiği tarihten itibaren beş iş günü içinde itiraz edebilir",
+     "anlam": "İtiraz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gyy-sinav-k1",
+     "deste": "sayi",
+     "on": "Yazılıda geçme puanı?",
+     "arka": "60",
+     "m": "12"
+    },
+    {
+     "id": "gyy-sinav-k2",
+     "deste": "sayi",
+     "on": "Sözlüde geçme puanı?",
+     "arka": "70",
+     "m": "12"
+    },
+    {
+     "id": "gyy-sinav-k3",
+     "deste": "sayi",
+     "on": "Sözlüye kadronun kaç katı çağrılır?",
+     "arka": "5 katına kadar",
+     "m": "12"
+    },
+    {
+     "id": "gyy-sinav-k4",
+     "deste": "sure",
+     "on": "Duyuru sınavdan en az kaç gün önce?",
+     "arka": "45 gün",
+     "m": "11"
+    },
+    {
+     "id": "gyy-sinav-k5",
+     "deste": "sure",
+     "on": "Sonuca itiraz süresi?",
+     "arka": "5 iş günü",
+     "m": "14"
+    },
+    {
+     "id": "gyy-sinav-k6",
+     "deste": "sure",
+     "on": "Kazananlar ne zaman atanır?",
+     "arka": "En geç 30 gün içinde",
+     "m": "15"
+    },
+    {
+     "id": "gyy-sinav-k7",
+     "deste": "sayi",
+     "on": "Sınav kurulu kaç asıl üye?",
+     "arka": "5 asıl, 5 yedek",
+     "m": "16"
+    },
+    {
+     "id": "gyy-sinav-k8",
+     "deste": "kavram",
+     "on": "Puan eşitliğinde ilk ölçüt?",
+     "arka": "Hizmet süresi",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Duyurudan atamaya",
+    "adimlar": [
+     {
+      "ad": "Duyuru",
+      "sure": "45 gün önce",
+      "ayrinti": "Bakanlığın sitesinde yayımlanır (m.11)."
+     },
+     {
+      "ad": "Yazılı",
+      "sure": "60 puan",
+      "ayrinti": "Yüz üzerinden değerlendirilir (m.12)."
+     },
+     {
+      "ad": "Sözlü",
+      "sure": "70 puan",
+      "ayrinti": "Kadronun beş katına kadar aday (m.12)."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "5 iş günü",
+      "ayrinti": "Dilekçe Genel Müdürlüğe verilir (m.14)."
+     },
+     {
+      "ad": "Atama",
+      "sure": "30 gün",
+      "ayrinti": "Liste kesinleştikten sonra (m.15)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "45-60-70-5-30: duyur, yaz, konuş, itiraz et, atan."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Konuşmak yazmaktan zordur: sözlünün barajı 10 puan fazla."
+    }
+   ],
+   "tuzak": [
+    "Sözlü barajı 60 değil 70’tir.",
+    "Eşitlikte yaşa değil hizmet süresine bakılır.",
+    "Aylıksız izinde olmak sınava engel değildir."
+   ]
+  }
+ ]
+}

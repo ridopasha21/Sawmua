@@ -1,0 +1,227 @@
+{
+ "id": "mutemet",
+ "ad": "Muhasebe Yetkilisi Mutemetleri Hakkında Yönetmelik",
+ "kisa": "Mutemetler",
+ "belge": "7.5.9814",
+ "aciklama": "Mutemedin görevlendirilmesi, tahsilat, kontrol ve devir.",
+ "konular": [
+  {
+   "id": "mutemet",
+   "ad": "Mutemedin yetkisi, tahsilat ve kontrol",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "14",
+    "15",
+    "17",
+    "18",
+    "19"
+   ],
+   "amac": "Kamu adına para alan kişinin parayı ne zaman yatıracağını ve kimin denetleyeceğini bilmek.",
+   "temel": [
+    "Vezneye para yatırırsın; o parayı alan kişi muhasebe yetkilisi mutemedidir.",
+    "Aldığı her para için alındı, yani makbuz verir.",
+    "Parayı elinde tutamaz; belli sürede vezneye ya da bankaya yatırır."
+   ],
+   "sinav": [
+    "Veznedar, tahsildar ve icra memuru gibi görevliler mutemettir (m.5). Doğrudan muhasebe yetkilisine karşı sorumludurlar (m.7).",
+    "Birim dışındaki tahsilat en çok yedi günde, değerli kâğıt hasılatı en çok on beş günde bir ve mali yılın son iş gününde yatırılır (m.7).",
+    "Çekle tahsilatta çek en geç ertesi iş günü teslim edilir (m.7).",
+    "Kasa her günün sonunda kontrol edilir; vezne ve ambar her on beş günde en az bir, belirsiz günlerde (m.8, m.11).",
+    "Alındı: veznede en az iki, vezne dışında üç nüsha (m.14).",
+    "Yıl sonu sayımı en az üç kişilik kurulla (m.17). Devir iki gün içinde tamamlanır (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Unvanı veznedar olmayan personel de zorunluluk hâlinde görevlendirilebilir; muhasebe yetkilisinin muvafakati alınır, görevlendirmeyi harcama yetkilisi yapar."
+    },
+    {
+     "m": "10",
+     "p": "Limiti aşan para aynı gün bankaya yatırılamazsa muhasebe yetkilisi ve veznedarın müşterek muhafazasına alınır."
+    },
+    {
+     "m": "18",
+     "p": "Kesin ayrılan mutemet, hesabını verip ibra edilmedikçe görevinden ayrılamaz."
+    },
+    {
+     "m": "19",
+     "p": "Tahsilatı süresinde yatırmayıp üzerinde tutan, bir daha mali sorumluluk gerektiren görevde çalıştırılmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Muhasebe yetkilisi mutemedi ve harcama yetkilisi mutemedi",
+     "basliklar": [
+      "Ölçüt",
+      "Muhasebe yetkilisi mutemedi",
+      "Harcama yetkilisi mutemedi"
+     ],
+     "satirlar": [
+      [
+       "İşi",
+       "Para ve değer alır, verir, saklar",
+       "Avans veya krediyle harcama yapar"
+      ],
+      [
+       "Kime karşı sorumlu",
+       "Muhasebe yetkilisi",
+       "Harcama yetkilisi"
+      ],
+      [
+       "Yönetmelik",
+       "Bu Yönetmelik",
+       "Ön Ödeme Yönetmeliği"
+      ]
+     ]
+    },
+    {
+     "ad": "Yatırma süreleri",
+     "basliklar": [
+      "Ne?",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Tahsilat",
+       "En çok 7 günde bir"
+      ],
+      [
+       "Değerli kâğıt hasılatı",
+       "En çok 15 günde bir"
+      ],
+      [
+       "Çek",
+       "Ertesi iş günü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "doğrudan bağlı oldukları muhasebe yetkilisine karşı sorumludurlar",
+     "anlam": "Sorumluluk yönü."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "en çok yedi, değerli kağıt satış hasılatının ise en çok onbeş günde bir",
+     "anlam": "Yatırma süreleri."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "kasa işlemlerini her günün sonunda kontrol eder",
+     "anlam": "Günlük kontrol."
+    },
+    {
+     "m": "18",
+     "f": "4",
+     "alinti": "iki gün içinde tamamlanır",
+     "anlam": "Devir süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "mutemet-mutemet-k1",
+     "deste": "sure",
+     "on": "Birim dışı tahsilat en çok kaç günde yatırılır?",
+     "arka": "7 gün",
+     "m": "7"
+    },
+    {
+     "id": "mutemet-mutemet-k2",
+     "deste": "sure",
+     "on": "Değerli kâğıt hasılatı en çok kaç günde yatırılır?",
+     "arka": "15 gün",
+     "m": "7"
+    },
+    {
+     "id": "mutemet-mutemet-k3",
+     "deste": "sure",
+     "on": "Çek ne zaman teslim edilir?",
+     "arka": "En geç ertesi iş günü",
+     "m": "7"
+    },
+    {
+     "id": "mutemet-mutemet-k4",
+     "deste": "sayi",
+     "on": "Veznede alındı en az kaç nüsha?",
+     "arka": "2",
+     "m": "14"
+    },
+    {
+     "id": "mutemet-mutemet-k5",
+     "deste": "sayi",
+     "on": "Vezne dışında alındı kaç nüsha?",
+     "arka": "3",
+     "m": "14"
+    },
+    {
+     "id": "mutemet-mutemet-k6",
+     "deste": "sure",
+     "on": "Devir kaç günde tamamlanır?",
+     "arka": "2 gün",
+     "m": "18"
+    },
+    {
+     "id": "mutemet-mutemet-k7",
+     "deste": "kavram",
+     "on": "Mutemet kime karşı sorumludur?",
+     "arka": "Muhasebe yetkilisine",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Süre çizelgesi",
+    "olaylar": [
+     {
+      "sure": "Her gün",
+      "ad": "Kasa kontrolü",
+      "ayrinti": "Muhasebe yetkilisi yapar (m.8)."
+     },
+     {
+      "sure": "1 iş günü",
+      "ad": "Çek",
+      "ayrinti": "Vezneye teslim edilir (m.7)."
+     },
+     {
+      "sure": "7 gün",
+      "ad": "Tahsilat",
+      "ayrinti": "Vezneye veya bankaya yatırılır (m.7)."
+     },
+     {
+      "sure": "15 gün",
+      "ad": "Vezne ve ambar kontrolü",
+      "ayrinti": "En az bir kez, belirsiz günde (m.8)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1-7-15: çek yarın, para bir haftada, değerli kâğıt iki haftada."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İçeride iki, dışarıda üç nüsha: uzaktaki daha çok kanıt taşır."
+    }
+   ],
+   "tuzak": [
+    "Bu mutemet harcama yapan mutemet değildir.",
+    "Kontrol günleri önceden bildirilmez.",
+    "Vezne dışında alındı üç nüshadır."
+   ]
+  }
+ ]
+}

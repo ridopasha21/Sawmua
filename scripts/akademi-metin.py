@@ -38,6 +38,9 @@ BELGELER = {
     '21.5.9600': ('Ön Ödeme Usul ve Esasları Hakkında Yönetmelik', 21),
     '1.5.4734': ('Kamu İhale Kanunu', 60),
     '1.5.4735': ('Kamu İhale Sözleşmeleri Kanunu', 35),
+    '7.5.34593': ('Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği', 25),
+    '7.5.9814': ('Muhasebe Yetkilisi Mutemetleri Hakkında Yönetmelik', 20),
+    '7.5.8201': ('Adli Kolluk Yönetmeliği', 14),
     '19.5.1': ('1 sayılı Cumhurbaşkanlığı Kararnamesi, Onaltıncı Bölüm', 25),
 }
 # Yalnız sınav ilanında anılan bölümü alınan uzun metinler: ilk ve son madde.

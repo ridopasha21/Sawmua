@@ -74,6 +74,11 @@ DERS = [
     (r'474 sayılı gümrük giriş tarife cetveli', '474'),
     (r'2976 sayılı dış ticaretin düzenlenmesi', '2976'),
     (r'gümrük uzlaşma yönetmeliği$', 'uzlasma'),
+    (r'ticaret bakanlığı personeli görevde yükselme', 'gyy'),
+    (r'muhasebe yetkilisi mutemetleri', 'mutemet'),
+    (r'adl[iî] kolluk yönetmeliği$', 'adlikolluk'),
+    (r'5607 sayılı kaçak[çc]ılıkla mücadele kanununa göre elkonulan eşya ve alıkonulan', 'elkoyma'),
+    (r'sivil hava meydanları, limanlar ve sınır kapıları', 'kapilar'),
 ]
 
 

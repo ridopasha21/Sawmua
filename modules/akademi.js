@@ -2,7 +2,7 @@
 // Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
 export const ANAHTAR = 'sawmua-akademi-v1';
 export const HARF = 'ABCDE';
-export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma']);
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331', 'yazisma', 'cimer', 'cbk1', 'tasra', '6183', 'ikramiye', '3218', 'tasinir', 'onodeme', '4734', '4735', '474', '2976', 'uzlasma', 'gyy', 'mutemet', 'adlikolluk', 'elkoyma', 'kapilar']);
 export const BELGELER = Object.freeze({
   '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
   '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },
@@ -35,6 +35,11 @@ export const BELGELER = Object.freeze({
   '1.5.474': { ad: '474 sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun', kisa: '474', metin: 'mevzuat/metin/1.5.474.json', site: true },
   '1.5.2976': { ad: '2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun', kisa: '2976', metin: 'mevzuat/metin/1.5.2976.json', site: true },
   '7.5.15261': { ad: 'Gümrük Uzlaşma Yönetmeliği', kisa: 'Uzlaşma Yönetmeliği', metin: 'mevzuat/metin/7.5.15261.json', site: true },
+  '7.5.34593': { ad: 'Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği', kisa: 'Görevde Yükselme Yönetmeliği', metin: 'akademi/metin/7.5.34593.json' },
+  '7.5.9814': { ad: 'Muhasebe Yetkilisi Mutemetlerinin Görevlendirilmeleri, Yetkileri, Denetimi ve Çalışma Usul ve Esasları Hakkında Yönetmelik', kisa: 'Mutemetler Yönetmeliği', metin: 'akademi/metin/7.5.9814.json' },
+  '7.5.8201': { ad: 'Adli Kolluk Yönetmeliği', kisa: 'Adli Kolluk Yönetmeliği', metin: 'akademi/metin/7.5.8201.json' },
+  '7.5.19023': { ad: '5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği', kisa: 'Elkonulan Eşya Yönetmeliği', metin: 'mevzuat/metin/7.5.19023.json', site: true },
+  '21.5.979707': { ad: 'Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik', kisa: 'Sınır Kapıları Yönetmeliği', metin: 'mevzuat/metin/21.5.979707.json', site: true },
 });
 export const resmiAdres = belge => { const [tur, tertip, no] = belge.split('.'); return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`; };
 export const dayanakAdi = d => `${BELGELER[d.belge].kisa} m.${d.madde}` + (d.fikra ? ` (${d.fikra})` : '');

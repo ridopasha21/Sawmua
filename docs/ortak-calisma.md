@@ -1087,4 +1087,5 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - GTİP tanıtım proje sahibinin isteğiyle gizli: menü ve kart bağlantıları kalktı, `tanitim/kart.js` içindeki `GIZLI` kartı kapatır. Sayfa, veri ve testler duruyor; proje sahibi istemeden geri açılmaz.
 - `kemt/index.html`’de yalnız menü değişti.
 - Akademi: konu düzeyinde `belge` alanı varsa maddeler dersin belgesinden değil o belgeden okunur (5176 içindeki Etik Yönetmeliği). `scripts/akademi-metin.py` içindeki `ARALIK`, uzun metinden yalnız anılan bölümü alır (1 sayılı CBK m.441–469).
+- Akademi, göreve özel dersler (24.12.2026): Taşınır Mal ve Ön Ödeme için yürürlükteki yeni yönetmelikler (21.5.9014, 21.5.9600) kullanılır; ilanda adı geçen eski sayılara (2006/11545, 2005/9913) dönülmez. Her yıl değişen parasal sınırlardan soru yazılmaz.
 - Site başlığı “Gümrük Asistanı” (proje sahibinin isteği).

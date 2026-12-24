@@ -41,7 +41,7 @@ test('Akademi: ilan verisi kadroları, ortak ve özel konuları ve kesim tarihin
   assert.deepEqual([i.soru, i.secenek, i.sure, i.ortak, i.ozel, i.gecme, i.kesim], [80, 5, 120, 40, 60, 60, '2025-09-16']);
   for (const ad of ['Gümrük Müdürü', 'Gümrük Müdür Yardımcısı', 'Gümrük Muhafaza Kaçakçılık ve İstihbarat Müdürü', 'Bölge Amiri', 'Kısım Amiri']) assert.ok(i.kadrolar.some(k => k.ad === ad), ad);
   assert.equal(i.kadrolar.length, 32); assert.ok(i.ortakKonular.some(k => k.ders === '657'));
-  assert.deepEqual(i.kadrolar[0].konular.filter(k => k.ders).map(k => k.ders).sort(), ['2976', '3218', '4458', '474', '5607', '6183', 'gy', 'ikramiye', 'tasra', 'uzlasma']);
+  assert.deepEqual(i.kadrolar[0].konular.filter(k => k.ders).map(k => k.ders).sort(), ['2976', '3218', '4458', '474', '5607', '6183', 'gy', 'ikramiye', 'kapilar', 'tasra', 'uzlasma']);
   assert.ok(!i.kadrolar.flatMap(k => k.konular).some(k => k.ders && /ikramiye|bazı maddeleri/i.test(k.ad)));
   assert.match(icerik.kadrolar.uyari, /örnek müfredat/);
 });
