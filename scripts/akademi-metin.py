@@ -83,6 +83,9 @@ BELGELER = {
     '21.5.4022': ('Uygunluk Değerlendirme Kuruluşları ve Onaylanmış Kuruluşlar Yönetmeliği', 10),
     '7.5.42348': ('Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği', 8),
     '7.5.29033': ('Elektronik Tebligat Yönetmeliği', 10),
+    '21.5.848422': ('Resmi Mühür Yönetmeliği', 4),
+    '21.5.359': ('Yurtdışında Daimî Görevlere Atanacak Personel Hakkında Yönetmelik', 4),
+    '7.5.42320': ('Kamu İç Kontrol Yönetmeliği', 4),
     '21.5.4269': ('Ürünlerin Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
 }
