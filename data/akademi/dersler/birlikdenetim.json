@@ -1,0 +1,280 @@
+{
+ "id": "birlikdenetim",
+ "ad": "Bağımsız Denetime Tabi Tarım Satış Kooperatif Birlikleri Tebliği",
+ "kisa": "Birliklerin Bağımsız Denetimi",
+ "belge": "9.5.18480",
+ "aciklama": "Tarım satış kooperatif birliklerinin bağımsız denetime girme ve çıkma şartları.",
+ "konular": [
+  {
+   "id": "birlikden",
+   "ad": "Birliklerin bağımsız denetimi",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "6/A",
+    "7",
+    "8",
+    "10"
+   ],
+   "amac": "Bir tarım satış kooperatifleri birliğinin ne zaman bağımsız denetime girip çıktığını hesaplamak.",
+   "anlatim": [
+    {
+     "b": "Ölçütler",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Tebliğ büyük birlikleri hedefler. Büyüklük dört göstergeyle ölçülür: varlık, satış, ortak ve çalışan. Bunlardan üçü yeterlidir, böylece tek bir göstergedeki dalgalanma sonucu değiştirmez.",
+      "Ölçütleri sağlamayan birlik isteğe bağlı denetim yaptırabilir; o zaman 6102 sayılı Kanunun 397. maddesinin beşinci fıkrasındaki denetimden muaf olur."
+     ]
+    },
+    {
+     "b": "Giriş",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "En az üç ölçüt art arda iki dönem sağlanınca denetim bir sonraki dönem başlar. İki dönemde farklı ölçütlerin sağlanması sorun değildir."
+     ],
+     "ornek": "Birlik ilk dönemde aktif, çalışan ve ortak; ikinci dönemde aktif, satış ve ortak ölçütlerini sağladı. Üçüncü dönemden itibaren denetime tabidir.",
+     "dikkat": "Denetim, ölçütlerin sağlandığı ikinci dönemde değil, onu izleyen dönemde başlar."
+    },
+    {
+     "b": "Hesabı nasıl yapılır?",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Birliğin aktif, satış ve çalışan hesabına ortak kooperatifler ile bağlı ortaklıklar tam, iştirakler pay oranında katılır.",
+      "Çalışan sayısı aylık sayıların yıllık ortalamasıdır. Çırak ve stajyer öğrenci sayılmaz."
+     ],
+     "ornek": "Birlikte 100, bağlı ortaklıkta 30, yüzde 20 payla ortak olunan iştirakte 50 çalışan var. Hesap: 100 + 30 + 50 × 0,20 = 140. Sınır olan 150'nin altındadır."
+    },
+    {
+     "b": "Çıkış",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "En az üç ölçütte iki dönem üst üste sınırın altında kalan birlik denetimden çıkar. Düşüş yüzde yirmi ya da daha büyükse tek dönem yeter."
+     ],
+     "ornek": "Ortak sayısı sınırı 3.000'dir. Yüzde yirmi altı 2.400 eder; sayı 2.400 ya da daha azsa bu ölçüt hızlı çıkış için sayılır."
+    },
+    {
+     "b": "Denetçinin görevleri",
+     "m": [
+      "6/A"
+     ],
+     "p": [
+      "Denetçi yalnız mali tabloya bakmaz. Defterleri, en az üç ayda bir kayıtları, sermaye durumunu ve bağdaşmayan görev yasağını da inceler.",
+      "Telafisi güç bir durum görürse yönetim kuruluna derhal yazıyla bildirir. Raporunu genel kuruldan en az bir ay önce yönetim kuruluna verir; yönetim kurulu örneğini Genel Müdürlüğe gönderir."
+     ]
+    }
+   ],
+   "temel": [
+    "Tebliğ kooperatifi değil birliği denetime bağlar.",
+    "Dört ölçüt vardır; üçünü sağlamak yeter.",
+    "Giriş için iki dönem üst üste sağlamak gerekir."
+   ],
+   "sinav": [
+    "Ölçütler: aktif 40 milyon lira, satış 50 milyon lira, 3.000 ortak, 150 çalışan (m.4).",
+    "Dört ölçütten en az üçü art arda iki hesap döneminde sağlanırsa sonraki dönem denetim başlar (m.4).",
+    "Sağlanan ölçütlerin iki dönemde aynı olması gerekmez (m.4).",
+    "Çıkış: üç ölçüt iki dönem sınırın altında kalır ya da bir dönemde yüzde yirmi veya daha fazla altına düşer (m.7).",
+    "Denetime girmeyen birlik isteyerek de denetim yaptırabilir (m.4).",
+    "Denetçi raporu genel kuruldan en az bir ay önce yönetim kuruluna verilir (m.6/A)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Birlik denetime girince ona bağlı kooperatifler de girmiş sayılmaz. Tersi de doğrudur: yalnız iştiraki denetlenen birlik denetime girmez."
+    },
+    {
+     "m": "6",
+     "p": "İştirakteki çalışan, birliğin payı oranında sayılır; bağlı ortaklıkta tamamı sayılır."
+    },
+    {
+     "m": "7",
+     "p": "Çıkışta iki yol vardır: yavaş yol iki dönem, hızlı yol yüzde yirmi."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Dört ölçüt",
+     "basliklar": [
+      "Ölçüt",
+      "Alt sınır"
+     ],
+     "satirlar": [
+      [
+       "Aktif toplam",
+       "40 milyon lira"
+      ],
+      [
+       "Yıllık net satış hasılatı",
+       "50 milyon lira"
+      ],
+      [
+       "Bağlı kooperatiflerin ortak sayısı",
+       "3.000"
+      ],
+      [
+       "Çalışan sayısı",
+       "150"
+      ]
+     ]
+    },
+    {
+     "ad": "Giriş ve çıkış",
+     "basliklar": [
+      "Yön",
+      "Şart"
+     ],
+     "satirlar": [
+      [
+       "Giriş",
+       "En az üç ölçüt, art arda iki dönem"
+      ],
+      [
+       "Çıkış (yavaş)",
+       "En az üç ölçütte iki dönem sınırın altı"
+      ],
+      [
+       "Çıkış (hızlı)",
+       "En az üç ölçütte bir dönem, sınırın yüzde 20 ya da daha altı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "4",
+     "alinti": "art arda iki hesap döneminde sağlamaları durumunda",
+     "anlam": "Giriş."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "yüzde yirmi veya daha fazla altında kalmaları",
+     "anlam": "Hızlı çıkış."
+    },
+    {
+     "m": "6/A",
+     "f": "4",
+     "alinti": "genel kurul toplantısından en az bir ay önce yönetim kuruluna teslim edilir",
+     "anlam": "Rapor."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "birlikdenetim-birlikden-k1",
+     "deste": "sayi",
+     "on": "Dört ölçütten en az kaçı sağlanmalıdır?",
+     "arka": "3",
+     "m": "4"
+    },
+    {
+     "id": "birlikdenetim-birlikden-k2",
+     "deste": "sure",
+     "on": "Ölçütler kaç dönem üst üste sağlanmalıdır?",
+     "arka": "İki hesap dönemi",
+     "m": "4"
+    },
+    {
+     "id": "birlikdenetim-birlikden-k3",
+     "deste": "oran",
+     "on": "Tek dönemde çıkış için sınırın ne kadar altına düşülmelidir?",
+     "arka": "Yüzde 20 veya daha fazla",
+     "m": "7"
+    },
+    {
+     "id": "birlikdenetim-birlikden-k4",
+     "deste": "sayi",
+     "on": "Çalışan sayısı ölçütü kaçtır?",
+     "arka": "150",
+     "m": "4"
+    },
+    {
+     "id": "birlikdenetim-birlikden-k5",
+     "deste": "sayi",
+     "on": "Ortak sayısı ölçütü kaçtır?",
+     "arka": "3.000",
+     "m": "4"
+    },
+    {
+     "id": "birlikdenetim-birlikden-k6",
+     "deste": "sure",
+     "on": "Denetçi raporu genel kuruldan ne kadar önce verilir?",
+     "arka": "En az bir ay",
+     "m": "6/A"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Birlik denetime girer mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Dört ölçütten en az üçü bu dönem sağlandı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Önceki dönemde de en az üçü sağlanmış mıydı?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Denetime girmez; isterse kendisi yaptırabilir.",
+      "m": "4"
+     },
+     "d": {
+      "sonuc": "Sonraki hesap döneminden itibaren denetime tabidir.",
+      "m": "4"
+     },
+     "e": {
+      "sonuc": "Bir dönem daha beklenir.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "40 aktif, 50 satış, 3 bin ortak, 150 çalışan."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Dörtte üç, iki dönem."
+    }
+   ],
+   "tuzak": [
+    "Ölçütlerin iki dönemde aynı olması gerektiği sanılır; gerekmez.",
+    "Denetim sağlandığı dönemde değil, sonraki dönemde başlar.",
+    "Çırak ve stajyerler çalışan sayısına katılmaz."
+   ]
+  }
+ ]
+}

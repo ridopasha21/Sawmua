@@ -1,0 +1,262 @@
+{
+ "id": "kopbagdas",
+ "ad": "Kooperatiflerde Bağdaşmayan Görevlere İlişkin Tebliğ",
+ "kisa": "Kooperatifte Bağdaşmayan Görev",
+ "belge": "9.5.15071",
+ "aciklama": "Kooperatif yöneticileri, denetçileri ve yakınlarının alamayacağı görevler.",
+ "konular": [
+  {
+   "id": "bagdasmayan",
+   "ad": "Bağdaşmayan görevler",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "amac": "Kooperatif yöneticisinin ve yakınlarının hangi görevleri alamayacağını ayırt etmek.",
+   "anlatim": [
+    {
+     "b": "Yasağın nedeni",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Kooperatifi yöneten ya da denetleyen kişi, kooperatifin parasını kullanan şirkette de görev alırsa kendi çıkarı ile ortakların çıkarı çatışır. 1163 sayılı Kanunun Ek 3. maddesi bunu yasaklar.",
+      "Yasak yalnız yöneticiliği değil, ücretli personelliği ve danışmanlığı da kapsar."
+     ]
+    },
+    {
+     "b": "Yönetici ve denetçi",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "Şirketteki pay oranına bakılmaz; kooperatif ya da üst kuruluş ortaksa görev yasaktır. Vakıflar, dernekler, üretici birlikleri ve başka tür kooperatifler de kapsamdadır.",
+      "Birliğin yönetim kurulunun doğal üyesi olan genel müdür ile tüzel kişi üyenin temsilcisi de yasağa girer."
+     ],
+     "ornek": "Kooperatifin payı yüzde 0,1 olsa bile yönetim kurulu üyesi o şirkette danışman olamaz."
+    },
+    {
+     "b": "Eş ve hısımlar",
+     "m": [
+      "3",
+      "6"
+     ],
+     "p": [
+      "Eş ve ikinci derece dahil kan ve kayın hısımları, kooperatifte ve üst kuruluşunda görev alamaz. Şirkette ise ancak pay yüzde elliden fazlaysa yasak başlar.",
+      "Yasak, yöneticinin görevde bulunduğu dönemle sınırlıdır."
+     ],
+     "ornek": "Kooperatifin payı yüzde 40 olan şirkette yönetim kurulu üyesinin kardeşi çalışabilir, yüzde 60 olan şirkette işe alınamaz.",
+     "dikkat": "Yakını yöneticiden önce işe başlamışsa görevini sürdürür. Yasak yeni işe alma, sözleşme yenileme ve atamada uygulanır."
+    },
+    {
+     "b": "Seçilme ve ayrılma",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Seçilen kişi, genel kurul günü öbür görevinden ayrılmak zorundadır. Ayrılmazsa seçilmesi hükümsüzdür ve yedek çağrılır.",
+      "Yedekten gelen için gün, çağrının tebliğ edildiği tarihtir. Seçildikten sonra edinilen görev ise edinildiği gün kendiliğinden düşer; kişi kooperatifteki görevini korur."
+     ],
+     "ornek": "Yedek üye 15 Nisan'da seçildi, çağrı ona 3 Eylül'de tebliğ edildi. Şirketteki görevinden 3 Eylül itibarıyla ayrılır."
+    },
+    {
+     "b": "Denetçi ve ödeme",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Denetçiler aykırılık olup olmadığını araştırmakla yükümlüdür; yapmazlarsa Kanuna göre sorumlu olurlar.",
+      "Seçilmesi ya da sözleşmesi hükümsüz olana hangi ad altında olursa olsun ödeme yapılmaz."
+     ]
+    }
+   ],
+   "temel": [
+    "Yasak iki grubu bağlar: yönetici ve denetçi ile onların eş ve hısımları.",
+    "Yönetici için şirketteki pay önemsizdir; yakınlar için yüzde elliden fazla pay aranır.",
+    "Hısımlık ikinci dereceyi de kapsar."
+   ],
+   "sinav": [
+    "Yönetici ve denetçi, kooperatifin ortak olduğu şirkette pay ne olursa olsun görev alamaz (m.3, 4).",
+    "Eş ve hısımlar için şirketteki payın yüzde elliden fazla olması gerekir (m.3, 6).",
+    "Seçilen kişi seçildiği tarihte öbür görevinden ayrılır; ayrılmazsa seçilmesi hükümsüzdür (m.4).",
+    "Seçildikten sonra alınan yasak görev kendiliğinden sona erer (m.4).",
+    "Aykırılığı denetçiler araştırır (m.7).",
+    "Hükümsüz görev için ücret ve huzur hakkı ödenmez (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Zamanlama sonucu değiştirir: önceki görev bırakılmazsa seçilme gider, sonraki görev alınırsa o görev gider."
+    },
+    {
+     "m": "6",
+     "p": "Kooperatif yöneticisinin yakını, aynı birliğe bağlı başka kooperatifte çalışabilir. Birlik yöneticisinin yakını ise bağlı kooperatiflerde de çalışamaz."
+    },
+    {
+     "m": "3",
+     "p": "Hısım tanımı eşin anne, baba, kardeş, büyükanne ve büyükbabasını da kapsar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim için, hangi şirket?",
+     "basliklar": [
+      "Kişi",
+      "Yasak kapsamındaki şirket"
+     ],
+     "satirlar": [
+      [
+       "Yönetim kurulu üyesi ve denetçi",
+       "Payı ne olursa olsun ortak olunan her şirket"
+      ],
+      [
+       "Eş ve ikinci derece dahil hısımlar",
+       "Payı yüzde elliden fazla olan şirket"
+      ]
+     ]
+    },
+    {
+     "ad": "Görev ne zaman alındı?",
+     "basliklar": [
+      "Zaman",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Seçilmeden önce, seçilince bırakılmadı",
+       "Seçilme hükümsüz, yedek çağrılır"
+      ],
+      [
+       "Seçildikten sonra",
+       "Yasak görev kendiliğinden sona erer"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "4",
+     "alinti": "seçilmelerine ilişkin işlemler hükümsüz sayılacaktır",
+     "anlam": "Bırakmamanın sonucu."
+    },
+    {
+     "m": "4",
+     "f": "5",
+     "alinti": "edinme tarihi itibariyle kendiliğinden sona erer",
+     "anlam": "Sonradan alınan görev."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "ücret, maaş, huzur hakkı gibi bir ödeme yapılmaz",
+     "anlam": "Ödeme yasağı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kopbagdas-bagdasmayan-k1",
+     "deste": "oran",
+     "on": "Yakınlar için şirketteki pay sınırı nedir?",
+     "arka": "Yüzde elliden fazla",
+     "m": "3"
+    },
+    {
+     "id": "kopbagdas-bagdasmayan-k2",
+     "deste": "kavram",
+     "on": "Yönetici için şirketteki payın oranı önemli midir?",
+     "arka": "Hayır, her oranda yasak",
+     "m": "3"
+    },
+    {
+     "id": "kopbagdas-bagdasmayan-k3",
+     "deste": "kavram",
+     "on": "Seçilince eski görevini bırakmayanın durumu nedir?",
+     "arka": "Seçilmesi hükümsüz sayılır",
+     "m": "4"
+    },
+    {
+     "id": "kopbagdas-bagdasmayan-k4",
+     "deste": "makam",
+     "on": "Aykırılığı kim araştırır?",
+     "arka": "Kooperatifin denetçileri",
+     "m": "7"
+    },
+    {
+     "id": "kopbagdas-bagdasmayan-k5",
+     "deste": "sayi",
+     "on": "Hısımlık kaçıncı dereceye kadar sayılır?",
+     "arka": "İkinci derece dahil",
+     "m": "1"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu görev yasak mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Kişi yönetim kurulu üyesi ya da denetçi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır, eşi ya da hısımı",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "Ortak olunan her şirkette, vakıfta ve teşekkülde görev yasaktır.",
+      "m": "4"
+     },
+     "c": {
+      "soru": "Kooperatifin şirketteki payı yüzde elliden fazla mı?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Yönetici görevdeyken bu şirkette görev alamaz.",
+      "m": "6"
+     },
+     "e": {
+      "sonuc": "Bu şirkette görev alabilir.",
+      "m": "6"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kendisi: her pay. Yakını: yarıdan fazla."
+    },
+    {
+     "tip": "zaman",
+     "metin": "Önceki görev seçimi, sonraki görev kendini düşürür."
+    }
+   ],
+   "tuzak": [
+    "Yüzde elli sınırı yöneticinin kendisi için de aranır sanılır.",
+    "Yakınlar için yasak yalnız işe yeni alınmayı ilgilendirir; yönetici seçilmeden önce çalışan yakın görevine devam eder.",
+    "Yedek üye için ayrılma tarihi yedek seçildiği gün değil, çağrının tebliğ edildiği gündür."
+   ]
+  }
+ ]
+}
