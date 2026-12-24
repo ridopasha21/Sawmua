@@ -1,0 +1,477 @@
+{
+ "id": "ithalat",
+ "ad": "İthalat Mevzuatı (İthalat Rejimi Kararı ve 3577 sayılı Kanun)",
+ "kisa": "İthalat Mevzuatı",
+ "belge": "20.5.3350",
+ "aciklama": "İthalatın genel kuralları, vergi listeleri, damping ve sübvansiyona karşı önlemler.",
+ "konular": [
+  {
+   "id": "rejim",
+   "ad": "İthalat Rejimi Kararı",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "amac": "İthalatın genel kurallarını, izne tabi eşyayı ve vergi listelerinin mantığını bilmek.",
+   "temel": [
+    "İthalat kural olarak serbesttir. Yasak ve kısıtlama istisnadır.",
+    "Kullanılmış eşya getirmek için izin gerekir.",
+    "İthalat yapmak isteyen kişinin kural olarak vergi kimlik numarası olmalıdır."
+   ],
+   "sinav": [
+    "Serbestliğin sınırı: kamu ahlakı, düzeni ve güvenliği; insan, hayvan, bitki sağlığı; sınai ve ticari mülkiyet (m.5).",
+    "Eski, kullanılmış, yenileştirilmiş, kusurlu ve yatık eşya izne tabidir (m.7).",
+    "Vergi numarası üç hâlde aranmaz: özel anlaşma, kitap ve yayın, izinli fuarda perakende satış (m.8).",
+    "Vergi oranları I ila VII sayılı listelerdedir. II sayılı listedeki eşya V veya VI’da da varsa düşük oran uygulanır (m.9).",
+    "Kamu İhale Kanunu m.2’deki kurumların serbest dolaşıma giriş ithalatında Bakanlık izni aranır (m.13).",
+    "Milli Savunma Bakanlığının ithalatı vergi, fon ve harçtan muaftır (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Bakanlık, yetkisini tebliğ veya talimatla başka kamu kurumlarına ve ihracatçı birliklerine devredebilir."
+    },
+    {
+     "m": "10",
+     "p": "Toplu konut fonu, gümrük yükümlülüğünün doğduğu tarihteki miktar ve orana göre alınır."
+    },
+    {
+     "m": "16",
+     "p": "Geçici girmiş yeni ve kullanılmamış eşyanın kesin ithalini gümrük idaresi sonuçlandırır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İzin ve muafiyet",
+     "basliklar": [
+      "Durum",
+      "Kural",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Kullanılmış eşya",
+       "İzne tabi",
+       "7"
+      ],
+      [
+       "Kamu kurumunun ithalatı",
+       "Bakanlık izni",
+       "13"
+      ],
+      [
+       "Müteahhidin yurt dışından aldığı makine",
+       "Bakanlık izni",
+       "11"
+      ],
+      [
+       "Milli Savunma Bakanlığı",
+       "Vergi, fon ve harçtan muaf",
+       "14"
+      ],
+      [
+       "Müzede sergilenecek eşya",
+       "Vergi, harç ve fondan muaf",
+       "14"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "Eski, kullanılmış, yenileştirilmiş, kusurlu (defolu) ve yatık (zamanla dayanıklılığını yitirmiş) eşyanın ithali izne tabidir",
+     "anlam": "Beş tür eşya."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "önlemlerin kapsamı dışındaki eşyanın ithali serbesttir",
+     "anlam": "Serbestlik ilkesi."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "oranlarından daha düşük olanı uygulanır",
+     "anlam": "Listeler çakışırsa."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "gümrük beyannamesinin tescilinde Bakanlığın izni aranır",
+     "anlam": "Kamu ithalatı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ithalat-rejim-k1",
+     "deste": "kavram",
+     "on": "İthalatta ana kural nedir?",
+     "arka": "Serbestlik",
+     "m": "5"
+    },
+    {
+     "id": "ithalat-rejim-k2",
+     "deste": "sayi",
+     "on": "İthalatta kaç vergi listesi vardır?",
+     "arka": "7",
+     "m": "9"
+    },
+    {
+     "id": "ithalat-rejim-k3",
+     "deste": "makam",
+     "on": "İthalat rejiminde yetkili bakanlık?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "3"
+    },
+    {
+     "id": "ithalat-rejim-k4",
+     "deste": "sayi",
+     "on": "Vergi numarası kaç hâlde aranmaz?",
+     "arka": "3",
+     "m": "8"
+    },
+    {
+     "id": "ithalat-rejim-k5",
+     "deste": "sayi",
+     "on": "NATO ithalatında kaç nüsha müracaat mektubu verilir?",
+     "arka": "3",
+     "m": "15"
+    },
+    {
+     "id": "ithalat-rejim-k6",
+     "deste": "kavram",
+     "on": "İthalat bedeli hangi mevzuata göre ödenir?",
+     "arka": "Kambiyo mevzuatı",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu eşya ithal edilebilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İthali yasak veya kanunla belirli kuruma bırakılmış mı?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Eşya eski, kullanılmış, yenileştirilmiş, kusurlu veya yatık mı?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "İthalatçı m.13’teki kamu kurumlarından mı?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "s"
+       ]
+      ]
+     },
+     "y": {
+      "sonuc": "Yasaksa getirilemez; kuruma bırakılmışsa yalnız o kurum veya yetkilendirdiği getirir.",
+      "m": "5"
+     },
+     "i": {
+      "sonuc": "İzin gerekir.",
+      "m": "7"
+     },
+     "k": {
+      "sonuc": "Serbest dolaşıma girişte Bakanlık izni aranır.",
+      "m": "13"
+     },
+     "s": {
+      "sonuc": "İthali serbesttir; özel izin ve belgeler ayrıca aranır.",
+      "m": "5"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "EKYKY: Eski, Kullanılmış, Yenileştirilmiş, Kusurlu, Yatık."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İki liste yarışırsa kazanan, düşük olandır."
+    }
+   ],
+   "tuzak": [
+    "Yenileştirilmiş eşya yeni sayılmaz, izne tabidir.",
+    "Bakanlık izni, öteki kurumların izninin yerine geçmez.",
+    "Kitap ithalatında vergi kimlik numarası aranmaz."
+   ]
+  },
+  {
+   "id": "haksiz",
+   "ad": "İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "amac": "Damping ve sübvansiyonu ayırt etmek; soruşturma, geçici ve kesin önlem sırasını bilmek.",
+   "temel": [
+    "Damping, bir malın Türkiye’ye kendi normal değerinin altında satılmasıdır.",
+    "Sübvansiyon, yabancı devletin üreticisine verdiği mali destektir.",
+    "İkisi de yerli üreticiye zarar verirse ek vergi alınır: dampinge karşı vergi veya telafi edici vergi."
+   ],
+   "sinav": [
+    "Önlem için iki şey gerekir: dampingli veya sübvansiyonlu ithalat ve bundan doğan zarar (m.3).",
+    "Zarar üç türlüdür: maddi zarar, zarar tehdidi, üretim dalının kurulmasının gecikmesi (m.2).",
+    "İncelemeyi Genel Müdürlük yapar, soruşturma açılmasına Kurul karar verir (m.4, 6). Önlem kararını Bakanlık onaylar (m.6).",
+    "Geçici önlem soruşturmanın ilk altmış gününde uygulanmaz; dört ay geçerlidir (m.12).",
+    "Zararı daha düşük bir vergi gideriyorsa o uygulanır (m.7).",
+    "Kesin vergi teminattan yüksekse fark alınmaz, düşükse fark geri ödenir (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Vergi geriye dönük uygulanabilir ama süre, geçici önlem tarihinden itibaren doksan günü geçemez."
+    },
+    {
+     "m": "9",
+     "p": "Gümrük idaresi bu vergiyi öteki ithalat vergilerinden ayrı tahsil eder veya teminata bağlar."
+    },
+    {
+     "m": "13",
+     "p": "Aynı durum için iki vergi birlikte uygulanamaz. Vergi konulması ithalatı engellemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Damping ve sübvansiyon",
+     "basliklar": [
+      "Konu",
+      "Damping",
+      "Sübvansiyon"
+     ],
+     "satirlar": [
+      [
+       "Kaynağı",
+       "Firmanın düşük fiyatı",
+       "Devletin desteği"
+      ],
+      [
+       "Ölçüsü",
+       "Damping marjı",
+       "Sübvansiyon miktarı"
+      ],
+      [
+       "Uygulanan vergi",
+       "Dampinge karşı vergi",
+       "Telafi edici vergi"
+      ],
+      [
+       "Belirli firma veya sektöre yönelik olma",
+       "Aranmaz",
+       "Aranır"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Geçici önlem yasağı",
+       "İlk 60 gün",
+       "12"
+      ],
+      [
+       "Geçici önlem",
+       "4 ay",
+       "12"
+      ],
+      [
+       "İhracatçıların talebiyle",
+       "6 aya kadar",
+       "12"
+      ],
+      [
+       "Geriye dönük uygulama",
+       "En çok 90 gün",
+       "7"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "Soruşturmanın açılması tarihinden itibaren altmış gün içerisinde geçici önlem uygulanmaz",
+     "anlam": "Bekleme süresi."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "tarihten itibaren 90 günü geçemez",
+     "anlam": "Geriye dönük uygulama."
+    },
+    {
+     "m": "13",
+     "f": "3",
+     "alinti": "dampinge karşı vergi ve telafi edici vergi birlikte uygulanamaz",
+     "anlam": "Çifte önlem yasağı."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "ithalde alınan diğer vergilerden ayrı olarak tahsil olunur veya teminata bağlanır",
+     "anlam": "Tahsil."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ithalat-haksiz-k1",
+     "deste": "kavram",
+     "on": "Damping marjı nedir?",
+     "arka": "Normal değerin ihraç fiyatını aştığı miktar",
+     "m": "2"
+    },
+    {
+     "id": "ithalat-haksiz-k2",
+     "deste": "makam",
+     "on": "Soruşturma açılmasına kim karar verir?",
+     "arka": "İthalatta Haksız Rekabeti Değerlendirme Kurulu",
+     "m": "6"
+    },
+    {
+     "id": "ithalat-haksiz-k3",
+     "deste": "sure",
+     "on": "Geçici önlem kaç ay geçerlidir?",
+     "arka": "4 ay",
+     "m": "12"
+    },
+    {
+     "id": "ithalat-haksiz-k4",
+     "deste": "sure",
+     "on": "Geçici önlem en erken ne zaman?",
+     "arka": "Soruşturmadan 60 gün sonra",
+     "m": "12"
+    },
+    {
+     "id": "ithalat-haksiz-k5",
+     "deste": "sure",
+     "on": "Geriye dönük uygulama sınırı?",
+     "arka": "90 gün",
+     "m": "7"
+    },
+    {
+     "id": "ithalat-haksiz-k6",
+     "deste": "kavram",
+     "on": "Kesin vergi teminattan yüksekse?",
+     "arka": "Fark tahsil edilmez",
+     "m": "14"
+    },
+    {
+     "id": "ithalat-haksiz-k7",
+     "deste": "makam",
+     "on": "Vergiyi kim tahsil eder?",
+     "arka": "Gümrük idaresi",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Şikâyetten kesin önleme",
+    "adimlar": [
+     {
+      "ad": "Şikâyet veya resen inceleme",
+      "sure": "0",
+      "ayrinti": "Genel Müdürlük yapar (m.4, 5)."
+     },
+     {
+      "ad": "Soruşturma",
+      "sure": "Kurul kararı",
+      "ayrinti": "Yeterli delil varsa açılır (m.6, 10)."
+     },
+     {
+      "ad": "Geçici önlem",
+      "sure": "60 gün sonra",
+      "ayrinti": "Teminat şeklindedir, dört ay geçerlidir (m.12)."
+     },
+     {
+      "ad": "Kesin önlem",
+      "sure": "Sonuçta",
+      "ayrinti": "Kurul belirler, Bakanlık onaylar (m.13)."
+     },
+     {
+      "ad": "Hesaplaşma",
+      "sure": "Kesinleşince",
+      "ayrinti": "Teminat fazlaysa fark geri ödenir (m.14)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Damping firmadan, sübvansiyon devletten gelir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "60 bekle, 4 ay uygula, 90 gün geriye git."
+    }
+   ],
+   "tuzak": [
+    "Kurul karar verir, önlemi Bakanlık onaylar.",
+    "Dampingli malın ithali yasak değildir.",
+    "Damping tek başına yetmez; zarar da gerekir."
+   ],
+   "belge": "1.5.3577"
+  }
+ ]
+}

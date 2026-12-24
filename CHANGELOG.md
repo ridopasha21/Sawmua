@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye Muafiyet Kararı, Kolaylaştırma, Konteyner ve İthalat Mevzuatı
+
+- Dört göreve özel ders: 2009/15481 sayılı Karar (muafiyetler, geçici ithalat, yolcu eşyası), Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği (yetkilendirilmiş yükümlü), Konteyner Yönetmeliği ve İthalat Mevzuatı (3350 sayılı İthalat Rejimi Kararı ile 3577 sayılı Kanun birlikte). 12 konu, 72 soru, 79 hafıza kartı. Toplam 44 ders, 739 soru.
+- KDV dersindeki matrah şeması adım adım akış olarak gösteriliyor.
+
 ## 24.12.2026: Akademi’ye KDV, ÖTV, Gümrüksüz Satış, Tasfiye ve Sınır Ticareti
 
 - Beş göreve özel ders: 3065 (KDV), 4760 (ÖTV), Gümrüksüz Satış Mağazaları Yönetmeliği, Tasfiye Yönetmeliği ve 4874 sayılı Sınır Ticareti Kararı. 11 konu, 69 soru, 73 hafıza kartı. Toplam 40 ders, 667 soru.

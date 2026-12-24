@@ -171,7 +171,8 @@
        "ad": "815 sayılı Türkiye Sahillerinde Nakliyat-ı Bahriye (Kabotaj) ve Limanlarla Karasuları Dahilinde İcrayı Sa'nat ve Ticaret Hakkında Kanun ve Gümrük Gözetimine İlişkin Tebliğ"
       },
       {
-       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)"
+       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)",
+       "ders": "muafiyet"
       },
       {
        "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar"
@@ -188,10 +189,12 @@
        "ders": "gy"
       },
       {
-       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği"
+       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği",
+       "ders": "kolay"
       },
       {
-       "ad": "1972 Konteynerlerle İlgili Gümrük Sözleşmesi’nin ve Geçici İthalat Sözleşmesi’nin Konteynerlerle İlgili Hükümlerinin Uygulanmasına Dair Yönetmelik"
+       "ad": "1972 Konteynerlerle İlgili Gümrük Sözleşmesi’nin ve Geçici İthalat Sözleşmesi’nin Konteynerlerle İlgili Hükümlerinin Uygulanmasına Dair Yönetmelik",
+       "ders": "konteyner"
       },
       {
        "ad": "Gümrük Uzlaşma Yönetmeliği",
@@ -222,7 +225,8 @@
        "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği"
       },
       {
-       "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun"
+       "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
+       "ders": "ithalat"
       },
       {
        "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391) -Dahilde İşleme Tebliği (İhracat:2006/12) -İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ(İhracat 2005/2)"
@@ -325,7 +329,8 @@
        "ders": "6183"
       },
       {
-       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)"
+       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)",
+       "ders": "muafiyet"
       },
       {
        "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar"
@@ -342,10 +347,12 @@
        "ders": "gy"
       },
       {
-       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği"
+       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği",
+       "ders": "kolay"
       },
       {
-       "ad": "1972 Konteynerlerle İlgili Gümrük Sözleşmesi’nin ve Geçici İthalat Sözleşmesi’nin Konteynerlerle İlgili Hükümlerinin Uygulanmasına Dair Yönetmelik"
+       "ad": "1972 Konteynerlerle İlgili Gümrük Sözleşmesi’nin ve Geçici İthalat Sözleşmesi’nin Konteynerlerle İlgili Hükümlerinin Uygulanmasına Dair Yönetmelik",
+       "ders": "konteyner"
       },
       {
        "ad": "Gümrük Uzlaşma Yönetmeliği",
@@ -370,7 +377,8 @@
        "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği"
       },
       {
-       "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun"
+       "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
+       "ders": "ithalat"
       },
       {
        "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391) -Dahilde İşleme Tebliği (İhracat:2006/12)"
@@ -551,7 +559,8 @@
        "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik"
       },
       {
-       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında 2009/15481 sayılı Bakanlar Kurulu Kararı"
+       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında 2009/15481 sayılı Bakanlar Kurulu Kararı",
+       "ders": "muafiyet"
       },
       {
        "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki"
@@ -616,10 +625,12 @@
        "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar"
       },
       {
-       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği"
+       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği",
+       "ders": "kolay"
       },
       {
-       "ad": "1972 Konteynerlerle İlgili Gümrük Sözleşmesi’nin ve Geçici İthalat Sözleşmesi’nin Konteynerlerle İlgili Hükümlerinin Uygulanmasına Dair Yönetmelik"
+       "ad": "1972 Konteynerlerle İlgili Gümrük Sözleşmesi’nin ve Geçici İthalat Sözleşmesi’nin Konteynerlerle İlgili Hükümlerinin Uygulanmasına Dair Yönetmelik",
+       "ders": "konteyner"
       },
       {
        "ad": "Gümrük Uzlaşma Yönetmeliği",
@@ -644,7 +655,8 @@
        "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği"
       },
       {
-       "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun"
+       "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
+       "ders": "ithalat"
       },
       {
        "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391) -Dahilde İşleme Tebliği (İhracat:2006/12)"
@@ -833,7 +845,8 @@
        "ders": "6183"
       },
       {
-       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)"
+       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)",
+       "ders": "muafiyet"
       },
       {
        "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar"
@@ -850,10 +863,12 @@
        "ders": "gy"
       },
       {
-       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği"
+       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği",
+       "ders": "kolay"
       },
       {
-       "ad": "1972 Konteynerlerle İlgili Gümrük Sözleşmesi’nin ve Geçici İthalat Sözleşmesi’nin Konteynerlerle İlgili Hükümlerinin Uygulanmasına Dair Yönetmelik"
+       "ad": "1972 Konteynerlerle İlgili Gümrük Sözleşmesi’nin ve Geçici İthalat Sözleşmesi’nin Konteynerlerle İlgili Hükümlerinin Uygulanmasına Dair Yönetmelik",
+       "ders": "konteyner"
       },
       {
        "ad": "Gümrük Uzlaşma Yönetmeliği",
@@ -874,7 +889,8 @@
        "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)"
       },
       {
-       "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun"
+       "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
+       "ders": "ithalat"
       },
       {
        "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391)"
@@ -1052,7 +1068,8 @@
        "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik"
       },
       {
-       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında 2009/15481 sayılı Bakanlar Kurulu Kararı"
+       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında 2009/15481 sayılı Bakanlar Kurulu Kararı",
+       "ders": "muafiyet"
       },
       {
        "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki"
@@ -1098,7 +1115,8 @@
        "ders": "6183"
       },
       {
-       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)"
+       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)",
+       "ders": "muafiyet"
       },
       {
        "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar"
@@ -1111,10 +1129,12 @@
        "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar"
       },
       {
-       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği"
+       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği",
+       "ders": "kolay"
       },
       {
-       "ad": "1972 Konteynerlerle İlgili Gümrük Sözleşmesi’nin ve Geçici İthalat Sözleşmesi’nin Konteynerlerle İlgili Hükümlerinin Uygulanmasına Dair Yönetmelik"
+       "ad": "1972 Konteynerlerle İlgili Gümrük Sözleşmesi’nin ve Geçici İthalat Sözleşmesi’nin Konteynerlerle İlgili Hükümlerinin Uygulanmasına Dair Yönetmelik",
+       "ders": "konteyner"
       },
       {
        "ad": "Gümrük Uzlaşma Yönetmeliği",
@@ -1132,7 +1152,8 @@
        "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)"
       },
       {
-       "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun"
+       "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
+       "ders": "ithalat"
       },
       {
        "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391)"
@@ -1399,7 +1420,8 @@
        "ad": "Tarife Kontenjanları"
       },
       {
-       "ad": "3577 Sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun"
+       "ad": "3577 Sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
+       "ders": "ithalat"
       },
       {
        "ad": "5448 Sayılı Hizmet İhracatının Tanımlanması, Sınıflandırılması Ve Desteklenmesi Hakkında Karar"
@@ -1594,7 +1616,8 @@
        "ad": "Tarife Kontenjanları"
       },
       {
-       "ad": "3577 Sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun"
+       "ad": "3577 Sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
+       "ders": "ithalat"
       },
       {
        "ad": "5448 Sayılı Hizmet İhracatının Tanımlanması, Sınıflandırılması Ve Desteklenmesi Hakkında Karar"
@@ -2931,7 +2954,8 @@
        "ders": "474"
       },
       {
-       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)"
+       "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)",
+       "ders": "muafiyet"
       },
       {
        "ad": "Gümrük Yönetmeliği",
@@ -2977,7 +3001,8 @@
        "ad": "Tarım Ürünleri İthalatı Gümrük Genel Tebliği (Serbest Dolaşıma Giriş Rejimi) Seri No 2"
       },
       {
-       "ad": "İthalat Rejim Kararı 3350 Sayılı CK"
+       "ad": "İthalat Rejim Kararı 3350 Sayılı CK",
+       "ders": "ithalat"
       },
       {
        "ad": "Dahilde İşleme Rejimi Tebliği İhracat 2006-12"

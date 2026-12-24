@@ -84,6 +84,10 @@ DERS = [
     (r'gümrüksüz satış mağazaları yönetmeliği$', 'gsm'),
     (r'tasfiye yönetmeliği$', 'tasfiye'),
     (r'(?:2021/4874 sayılı )?sınır ticaretinin düzenlenmesine ilişkin karar', 'sinirtic'),
+    (r'4458 sayılı gümrük kanununun bazı maddelerinin uygulanması hakkında (?:karar|2009/15481)', 'muafiyet'),
+    (r'gümrük işlemlerinin kolaylaştırılması yönetmeliği$', 'kolay'),
+    (r'1972 konteynerlerle ilgili gümrük sözleşmesi.*yönetmelik$', 'konteyner'),
+    (r'ithalat mevzuatı|3577 sayılı ithalatta haksız rekabetin|ithalat rejimi? kararı 3350', 'ithalat'),
 ]
 
 
