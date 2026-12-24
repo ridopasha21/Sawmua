@@ -1,0 +1,260 @@
+{
+ "id": "koopegks",
+ "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik",
+ "kisa": "Kooperatif Elektronik Genel Kurul",
+ "belge": "7.5.39279",
+ "aciklama": "Elektronik Genel Kurul Sistemi, katılma, temsil, oy verme ve kayıtların saklanması.",
+ "konular": [
+  {
+   "id": "egks",
+   "ad": "Elektronik ortamda genel kurul",
+   "dk": 15,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Kooperatif genel kuruluna elektronik ortamda nasıl katılındığını ve oy verildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Hangi kooperatif yapabilir?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Kooperatif bu yöntemi uygulamak istiyorsa anasözleşmesine Yönetmeliğin ekindeki örnek hükmü koyar. Hüküm ayrı bir madde olur ve değiştirilmez.",
+      "Hüküm konulduktan sonra kooperatif, ortaklarına elektronik katılma olanağını sağlamak zorundadır. Sistemi kendisi kurabilir ya da hizmet satın alabilir."
+     ]
+    },
+    {
+     "b": "Katılma ve temsil",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Elektronik katılmak isteyen ortak bunu sistemden bildirir ve güvenli elektronik imzayla girer. Yerine temsilci de gönderebilir. Bu durumda temsilci yalnız başka bir ortak olabilir ve en çok bir ortağı temsil eder.",
+      "Elektronik katılacağını bildiren kişi fikrini değiştirirse bildirimini geri almalıdır. Geri almazsa salona gelip katılamaz."
+     ],
+     "ornek": "Ayşe, Mehmet’i temsilci seçti. Mehmet zaten bir ortağı temsil ediyorsa elektronik katılımda Ayşe’yi de temsil edemez."
+    },
+    {
+     "b": "Toplantı ve oylama",
+     "m": [
+      "9",
+      "10",
+      "11"
+     ],
+     "p": [
+      "Toplantı salonda ve sistemde aynı anda açılır. Şartların sağlandığını Bakanlık temsilcisi de saptar.",
+      "Başkan oylamaya geçildiğini bildirince oy kullanılır. Her madde ayrı oylanır, verilen oy değiştirilemez. Elektronik gönderilen karşı oy yazısı da tutanağa geçer."
+     ],
+     "dikkat": "Temsilci talimata uymasa bile oyu geçerlidir."
+    },
+    {
+     "b": "Kayıtlar",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Sistemdeki işlemler ve katılanların kimlik bilgileri on yıl saklanır. Kişisel verileri korumak için gereken önlemler alınır.",
+      "Belgeler güvenli elektronik imzayla imzalanabilir. Hizmet satın alınmışsa saklama yükümlülüğü o şirket için de geçerlidir."
+     ]
+    }
+   ],
+   "temel": [
+    "Kooperatif isterse genel kurula elektronik katılma olanağı tanır.",
+    "Bunun için anasözleşmede özel hüküm bulunmalıdır.",
+    "Kullanılan sisteme kısaca EGKS denir."
+   ],
+   "sinav": [
+    "Anasözleşmedeki örnek hüküm değiştirilmeden yer alır (m.5).",
+    "Sisteme güvenli elektronik imzayla girilir (m.8).",
+    "Elektronik katılımda yalnız ortaklar temsilci olabilir (m.7).",
+    "Bir ortak birden fazla ortağı temsil edemez (m.7).",
+    "Elektronik katılacağını bildiren, bunu geri almazsa salona gelemez (m.7).",
+    "Toplantı salonda ve elektronik ortamda aynı anda açılır (m.9).",
+    "Verilen oy değiştirilemez (m.11).",
+    "Kayıtlar on yıl saklanır (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Temsilci, temsil ettiği ortağın talimatına aykırı oy verse de oy geçerlidir. Ortak zararını temsilciden isteyebilir."
+    },
+    {
+     "m": "9",
+     "p": "Elektronik toplantı salondaki toplantının yerini almaz; ikisi birlikte yürür."
+    },
+    {
+     "m": "11",
+     "p": "Her gündem maddesi ayrı ayrı oylanır. Oylama, başkan oylamaya geçildiğini bildirince başlar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Katılım kuralları",
+     "basliklar": [
+      "Konu",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "Giriş",
+       "Güvenli elektronik imza"
+      ],
+      [
+       "Kim temsilci olabilir?",
+       "Yalnız ortak"
+      ],
+      [
+       "Kaç kişi temsil edilir?",
+       "En çok bir ortak"
+      ],
+      [
+       "Oy değiştirme",
+       "Yapılamaz"
+      ],
+      [
+       "Kayıt saklama",
+       "10 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "güvenli elektronik imzaları ile EGKS’ye girmeleriyle gerçekleşir",
+     "anlam": "Giriş."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "bir ortak birden fazla ortağı temsil edemez",
+     "anlam": "Temsil."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "fiili ve elektronik ortamda aynı anda açılır",
+     "anlam": "Açılış."
+    },
+    {
+     "m": "11",
+     "f": "3",
+     "alinti": "verdiği oyu değiştiremez",
+     "anlam": "Oy."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "koopegks-egks-k1",
+     "deste": "kavram",
+     "on": "EGKS nedir?",
+     "arka": "Elektronik Genel Kurul Sistemi",
+     "m": "4"
+    },
+    {
+     "id": "koopegks-egks-k2",
+     "deste": "kavram",
+     "on": "Sisteme neyle girilir?",
+     "arka": "Güvenli elektronik imza",
+     "m": "8"
+    },
+    {
+     "id": "koopegks-egks-k3",
+     "deste": "sure",
+     "on": "Kayıtlar kaç yıl saklanır?",
+     "arka": "On",
+     "m": "12"
+    },
+    {
+     "id": "koopegks-egks-k4",
+     "deste": "sayi",
+     "on": "Bir ortak elektronik katılımda kaç ortağı temsil edebilir?",
+     "arka": "En çok bir",
+     "m": "7"
+    },
+    {
+     "id": "koopegks-egks-k5",
+     "deste": "kavram",
+     "on": "Verilen oy değiştirilebilir mi?",
+     "arka": "Hayır",
+     "m": "11"
+    },
+    {
+     "id": "koopegks-egks-k6",
+     "deste": "kavram",
+     "on": "Talimata aykırı oy geçerli midir?",
+     "arka": "Evet, geçerlidir",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Ortak salona gelebilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Elektronik katılacağını bildirdi mi?",
+      "secenek": [
+       [
+        "Hayır",
+        "g"
+       ],
+       [
+        "Evet",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Bu bildirimini geri aldı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "g"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "g": {
+      "sonuc": "Salonda katılabilir.",
+      "m": "7"
+     },
+     "e": {
+      "sonuc": "Yalnız elektronik ortamda katılır.",
+      "m": "7"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Tek oy, tek temsil, tek kapı: imza."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 ortak temsil, 10 yıl saklama."
+    }
+   ],
+   "tuzak": [
+    "Elektronik genel kurul, salondaki toplantıyı kaldırmaz.",
+    "Talimata aykırı oy geçersiz olmaz."
+   ]
+  }
+ ]
+}
