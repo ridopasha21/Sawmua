@@ -272,6 +272,12 @@ DERS = [
     (r'ozon tabakasını incelten maddelerin ve florlu', 'ozonihr'),
     (r'ticaret bakanlığı zati demirbaş', 'zatitabanca'),
     (r'6102 sayılı türk ticaret kanunu', 'ttk'),
+    (r'ticaret bakanlığı rehberlik ve teftiş başkanlığı yönetmeliği', 'teftisyon'),
+    (r'kurumlar ?arası geçici görevlendirme', 'gecicigorev'),
+    (r'kamu ön mali kontrol', 'onmali'),
+    (r'659 sayılı', 'khk659'),
+    (r'vekalet ücretlerinin dağıtımına', 'vekaletdag'),
+    (r'2025/9903 sayılı|yatırımlarda devlet yardımları', 'tesvik9903'),
 ]
 
 

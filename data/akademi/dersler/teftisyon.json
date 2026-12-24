@@ -1,0 +1,772 @@
+{
+ "id": "teftisyon",
+ "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği",
+ "kisa": "Teftiş Yönetmeliği",
+ "belge": "7.5.34314",
+ "aciklama": "Müfettişin yetkisi, müfettiş yardımcılığı ve yeterlik, teftişin yapılması ve rapor türleri.",
+ "konular": [
+  {
+   "id": "yapi",
+   "ad": "Başkanlık ve müfettişin yetkisi",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "12",
+    "13",
+    "14",
+    "37",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "amac": "Rehberlik ve Teftiş Başkanlığının yapısını, müfettişin yetkisini ve denetlenenin yükümlülüğünü öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kuruluş ve bağlılık",
+     "m": [
+      "4",
+      "5",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Başkanlık doğrudan Bakana bağlıdır. Müfettiş teftişi, incelemeyi ve soruşturmayı Bakan adına yapar.",
+      "İşler üç grup başkanlığında yürür. Gümrük konularına Gümrük Grup Başkanlığı bakar."
+     ]
+    },
+    {
+     "b": "Rehberlik",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Başkanlığın işi yalnız ceza aramak değildir. Verimliliği artıran öneriler hazırlar, standartların oluşmasına katkı verir.",
+      "Teftişte önleyici, eğitici ve rehberlik eden yaklaşım öne çıkarılır."
+     ]
+    },
+    {
+     "b": "Görevden uzaklaştırma",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Rüşvet, zimmet, kaçakçılık ya da sahtecilik saptanan memuru müfettiş doğrudan uzaklaştırabilir. Görevde kalması telafisi güç sonuç doğurabilecek memur için de böyledir.",
+      "Memurun görevde kalması yalnız denetimi güçleştirecekse kararı, müfettişin önerisi üzerine Bakan verir."
+     ],
+     "ornek": "Kayıtları değiştirdiği saptanan memuru müfettiş doğrudan uzaklaştırabilir. Tanıklarla aynı odada çalıştığı için soruşturmayı güçleştiren memur için öneri yazar.",
+     "dikkat": "Suç kanıtlanamazsa tedbiri atamaya yetkili amir kaldırır."
+    },
+    {
+     "b": "Denetlenenin yükümlülüğü",
+     "m": [
+      "14",
+      "42",
+      "43",
+      "44"
+     ],
+     "p": [
+      "Denetlenen kişi ve birim, belge ve verileri gizli de olsa hemen gösterir, sayıma yardım eder ve çalışma yeri sağlar.",
+      "Görevli, hastalık gibi zorunlu nedenler dışında izne çıkmadan önce müfettişin olumlu görüşü alınır."
+     ]
+    }
+   ],
+   "temel": [
+    "Başkanlık doğrudan Bakana bağlıdır.",
+    "Müfettiş denetimi Bakan adına yapar.",
+    "Denetlenen birim, istenen her belgeyi gizli de olsa gösterir."
+   ],
+   "sinav": [
+    "Müfettiş, Bakan ve Başkan dışında kimseden talimat almaz (m.5).",
+    "Başkanı Cumhurbaşkanı atar (m.9).",
+    "Üç grup başkanlığı vardır: Gümrük, Dış Ticaret, İç Ticaret (m.3).",
+    "Müfettiş bazı ağır hâllerde memuru doğrudan görevden uzaklaştırabilir (m.13).",
+    "Uzaklaştırma, ilgiliye ve amirlerine yazıyla derhal bildirilir (m.13).",
+    "Görevlendirme olmadan kendiliğinden teftiş yapılamaz (m.41).",
+    "Denetlenen görevli izne çıkmadan önce müfettişin olumlu görüşü alınır (m.44)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Görevde kalması yalnız denetimi güçleştirecekse müfettiş uzaklaştırmaz; gerekçeli öneri yazar, kararı Bakan verir."
+    },
+    {
+     "m": "41",
+     "p": "Müfettiş idari işlere karışmaz, emir vermez. Acele önlem ya da Hazine hakkının korunması gerekiyorsa ayrık durum doğar."
+    },
+    {
+     "m": "37",
+     "p": "Müfettiş, yetersizliği rapor ya da yargı kararıyla saptanmadıkça görevinden alınamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Görevden uzaklaştırma",
+     "basliklar": [
+      "Durum",
+      "Kim karar verir?"
+     ],
+     "satirlar": [
+      [
+       "Görevde kalması telafisi güç durum doğurabilir",
+       "Müfettiş doğrudan"
+      ],
+      [
+       "Kaçakçılık, rüşvet, irtikâp ya da zimmette yolsuzluk saptandı",
+       "Müfettiş doğrudan"
+      ],
+      [
+       "Sahtecilik ya da kayıtta tahrifat yaptı",
+       "Müfettiş doğrudan"
+      ],
+      [
+       "Görevde kalması denetimi güçleştirecek",
+       "Müfettişin önerisiyle Bakan"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "Bakan ve Başkan dışında herhangi bir merciden talimat almazlar",
+     "anlam": "Bağımsızlık."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "Başkanlık doğrudan Bakana bağlıdır",
+     "anlam": "Bağlılık."
+    },
+    {
+     "m": "42",
+     "f": "1",
+     "alinti": "gizli de olsa bütün defter, belge ve verileri müfettişe hemen göstermek",
+     "anlam": "Gösterme."
+    },
+    {
+     "m": "44",
+     "f": "1",
+     "alinti": "izne ayrılmasından önce müfettişin olumlu görüşü alınır",
+     "anlam": "İzin."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "teftisyon-yapi-k1",
+     "deste": "makam",
+     "on": "Başkanlık kime bağlıdır?",
+     "arka": "Doğrudan Bakana",
+     "m": "5"
+    },
+    {
+     "id": "teftisyon-yapi-k2",
+     "deste": "makam",
+     "on": "Rehberlik ve Teftiş Başkanını kim atar?",
+     "arka": "Cumhurbaşkanı",
+     "m": "9"
+    },
+    {
+     "id": "teftisyon-yapi-k3",
+     "deste": "sayi",
+     "on": "Kaç konu grubu başkanlığı vardır?",
+     "arka": "Üç: Gümrük, Dış Ticaret, İç Ticaret",
+     "m": "3"
+    },
+    {
+     "id": "teftisyon-yapi-k4",
+     "deste": "kavram",
+     "on": "Gizli belge müfettişten saklanabilir mi?",
+     "arka": "Hayır",
+     "m": "42"
+    },
+    {
+     "id": "teftisyon-yapi-k5",
+     "deste": "kavram",
+     "on": "Müfettiş onaysız teftiş yapabilir mi?",
+     "arka": "Hayır",
+     "m": "41"
+    },
+    {
+     "id": "teftisyon-yapi-k6",
+     "deste": "makam",
+     "on": "Grup başkanlarını kim görevlendirir?",
+     "arka": "Bakan onayıyla müfettişler arasından",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Teftişin yapısı",
+    "katlar": [
+     {
+      "ad": "Bakan",
+      "ayrinti": "Denetim onun adına yapılır."
+     },
+     {
+      "ad": "Başkan",
+      "ayrinti": "Cumhurbaşkanınca atanır."
+     },
+     {
+      "ad": "Grup başkanları",
+      "ayrinti": "Gümrük, Dış Ticaret, İç Ticaret."
+     },
+     {
+      "ad": "Müfettişler",
+      "ayrinti": "Bağımsız çalışır."
+     },
+     {
+      "ad": "Müfettiş yardımcıları",
+      "ayrinti": "Üç yıllık yetişme dönemindedir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Suç şüphesi varsa müfettiş, engel varsa Bakan uzaklaştırır."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Talimat iki kişiden: Bakan ve Başkan."
+    }
+   ],
+   "tuzak": [
+    "Müfettiş denetlediği birime emir veren amir değildir.",
+    "İzne çıkmış görevli, zorunluluk yoksa denetim için geri çağrılmaz."
+   ]
+  },
+  {
+   "id": "yetisme",
+   "ad": "Müfettiş yardımcılığı ve yeterlik",
+   "dk": 20,
+   "maddeler": [
+    "16",
+    "17",
+    "18",
+    "19",
+    "23",
+    "24",
+    "25",
+    "26",
+    "28",
+    "29",
+    "32",
+    "33",
+    "34"
+   ],
+   "amac": "Müfettiş yardımcısının nasıl seçildiğini, yetiştirildiğini ve müfettiş olduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Giriş sınavı",
+     "m": [
+      "16",
+      "17",
+      "18",
+      "19"
+     ],
+     "p": [
+      "En az dört yıllık belirli bölümlerden mezun olanlar girebilir. Sınav yazılı ve sözlü iki bölümdür; yazılıyı geçemeyen sözlüye alınmaz.",
+      "Çağrılacak aday sayısı kadro sayısının yirmi katını geçemez. Son sıradakiyle aynı puanı alanlar da çağrılır."
+     ],
+     "ornek": "On kadro için en çok 200 aday çağrılır; eşit puanlılar buna eklenir."
+    },
+    {
+     "b": "Puan ve itiraz",
+     "m": [
+      "23",
+      "24",
+      "25"
+     ],
+     "p": [
+      "Yazılıda her gruptan en az 50, ortalamada en az 70 puan gerekir. Sözlüye kadronun en çok dört katı aday çağrılır.",
+      "İtiraz on gün içinde Başkanlığa yazılı yapılır."
+     ],
+     "ornek": "Bir gruptan 45 alan aday, ortalaması 85 olsa da başarısızdır."
+    },
+    {
+     "b": "Yetişme",
+     "m": [
+      "26",
+      "28"
+     ],
+     "p": [
+      "Üç yıl boyunca mesleki eğitim alınır, müfettiş yanında çalışılır ve tez hazırlanır.",
+      "İki yılı dolduran ve yeterli görülen yardımcıya Başkanın önerisi ve Bakanın onayıyla tek başına iş yapma yetkisi verilebilir."
+     ],
+     "dikkat": "Yetki verilen yardımcı, müfettişin görev, yetki ve sorumluluğunu taşır."
+    },
+    {
+     "b": "Yeterlik ve yükselme",
+     "m": [
+      "29",
+      "32",
+      "33",
+      "34"
+     ],
+     "p": [
+      "Yeterlik sınavına girmek için fiilen üç yıl çalışmak, yeterli bulunmak ve tezin kabul edilmesi gerekir.",
+      "Sınavda her gruptan en az 60, ortalamada en az 70 aranır. En az on yıl çalışan müfettiş başmüfettiş olabilir."
+     ],
+     "dikkat": "İkinci sınavda da başarısız olan memurluktan çıkmaz, uygun bir kadroya atanır."
+    }
+   ],
+   "temel": [
+    "Mesleğe müfettiş yardımcısı olarak girilir.",
+    "Yetişme dönemi üç yıldır.",
+    "Sonunda yeterlik sınavı yapılır."
+   ],
+   "sinav": [
+    "Giriş sınavı yazılı ve sözlüdür (m.16).",
+    "Duyuru en az otuz gün önce yapılır (m.17).",
+    "Yazılıda her gruptan en az elli, ortalama en az yetmiş puan aranır (m.23).",
+    "Sonuca on gün içinde itiraz edilir (m.24).",
+    "İki yılı dolduran ve yeterli görülen yardımcıya bağımsız iş yapma yetkisi verilebilir (m.26).",
+    "Yeterlikte her gruptan en az altmış, ortalama en az yetmiş puan aranır (m.32).",
+    "Başmüfettişlik için en az on yıl çalışmak gerekir (m.34)."
+   ],
+   "analiz": [
+    {
+     "m": "26",
+     "p": "Yardımcı, yetki verilmeden tek başına teftiş yapamaz. Yetkili yardımcı ise müfettişin bütün yetkisini kullanır."
+    },
+    {
+     "m": "28",
+     "p": "Bağdaşmayan davranışı saptanan yardımcı adaylığını doldurmuşsa yeterlik beklenmeden başka kadroya atanır."
+    },
+    {
+     "m": "33",
+     "p": "İkinci yeterlik sınavında da başarısız olanın Başkanlıkla ilişiği kesilir, Bakanlıkta uygun kadroya atanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki sınav",
+     "basliklar": [
+      "Konu",
+      "Giriş",
+      "Yeterlik"
+     ],
+     "satirlar": [
+      [
+       "Her gruptan en az",
+       "50",
+       "60"
+      ],
+      [
+       "Ortalama en az",
+       "70",
+       "70"
+      ],
+      [
+       "Aranan süre",
+       "Yok",
+       "Fiilen 3 yıl yardımcılık"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Ne?",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Sınav duyurusu",
+       "En az 30 gün önce"
+      ],
+      [
+       "İtiraz",
+       "10 gün"
+      ],
+      [
+       "Yetişme dönemi",
+       "3 yıl"
+      ],
+      [
+       "Bağımsız iş yetkisi",
+       "2 yıldan sonra"
+      ],
+      [
+       "Başmüfettişlik",
+       "En az 10 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "26",
+     "f": "2",
+     "alinti": "üç yıllık yetişme dönemine tabidirler",
+     "anlam": "Süre."
+    },
+    {
+     "m": "26",
+     "f": "6",
+     "alinti": "tek başlarına teftiş, denetleme, inceleme ve soruşturma yapamazlar",
+     "anlam": "Refakat."
+    },
+    {
+     "m": "29",
+     "f": "1",
+     "alinti": "fiilen en az üç yıl çalışmış olması",
+     "anlam": "Şart."
+    },
+    {
+     "m": "25",
+     "f": "2",
+     "alinti": "kazanılmış hak sayılmaz",
+     "anlam": "Sonuç."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "teftisyon-yetisme-k1",
+     "deste": "sure",
+     "on": "Yetişme dönemi kaç yıldır?",
+     "arka": "Üç",
+     "m": "26"
+    },
+    {
+     "id": "teftisyon-yetisme-k2",
+     "deste": "sure",
+     "on": "Bağımsız iş yetkisi için kaç yıl gerekir?",
+     "arka": "İki",
+     "m": "26"
+    },
+    {
+     "id": "teftisyon-yetisme-k3",
+     "deste": "sayi",
+     "on": "Yeterlikte her gruptan en az kaç puan gerekir?",
+     "arka": "Altmış",
+     "m": "32"
+    },
+    {
+     "id": "teftisyon-yetisme-k4",
+     "deste": "sure",
+     "on": "Sınav sonucuna itiraz süresi?",
+     "arka": "On gün",
+     "m": "24"
+    },
+    {
+     "id": "teftisyon-yetisme-k5",
+     "deste": "sure",
+     "on": "Başmüfettişlik için kaç yıl gerekir?",
+     "arka": "En az on",
+     "m": "34"
+    },
+    {
+     "id": "teftisyon-yetisme-k6",
+     "deste": "sayi",
+     "on": "Sınav kurulunda başkan dışında kaç müfettiş vardır?",
+     "arka": "Dört",
+     "m": "18"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Yardımcılıktan başmüfettişliğe",
+    "olaylar": [
+     {
+      "ad": "Giriş",
+      "sure": "0",
+      "ayrinti": "Yazılı ve sözlü sınav."
+     },
+     {
+      "ad": "Yetki",
+      "sure": "2. yıl",
+      "ayrinti": "Bağımsız iş yapma yetkisi verilebilir."
+     },
+     {
+      "ad": "Yeterlik",
+      "sure": "3. yıl",
+      "ayrinti": "Tez ve sınav."
+     },
+     {
+      "ad": "Başmüfettişlik",
+      "sure": "10. yıl",
+      "ayrinti": "Kıdem, başarı ve kadroya göre."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 yıl yetki, 3 yıl yeterlik, 10 yıl başmüfettiş."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Girişte 50, yeterlikte 60; ortalama hep 70."
+    }
+   ],
+   "tuzak": [
+    "Bağımsız iş yetkisi iki yıl dolunca kendiliğinden gelmez.",
+    "Sınavı kazanıp atanamayan için kazanılmış hak doğmaz."
+   ]
+  },
+  {
+   "id": "rapor",
+   "ad": "Teftişin yapılması ve raporlar",
+   "dk": 20,
+   "maddeler": [
+    "39",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "58",
+    "59",
+    "62"
+   ],
+   "amac": "Teftişin nasıl yürüdüğünü ve hangi durumda hangi raporun yazıldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Teftişe başlama",
+     "m": [
+      "39",
+      "47",
+      "48"
+     ],
+     "p": [
+      "Müfettiş önce durum tespiti yapar. Teftiş, önceki teftişin başladığı tarihe kadar geriye gider ya da onayda yazan süreyle sınırlıdır.",
+      "İşlemlerin tümüne bakılırsa tarama, bir kısmına bakılırsa yoklama yapılmış olur."
+     ]
+    },
+    {
+     "b": "Cevaplı rapor",
+     "m": [
+      "49",
+      "50"
+     ],
+     "p": [
+      "Adli takip gerektirmeyen eksik ve yanlışlar cevaplı rapora yazılır. Raporda hangi maddeye aykırı davranıldığı ve ne yapılması gerektiği belirtilir.",
+      "İlgili memurlar ve amirleri raporu on beşer günlük sürelerle yanıtlar."
+     ],
+     "ornek": "Bir beyannamede eksik alınan belge saptanmış, suç şüphesi yoksa bu konu cevaplı rapora girer."
+    },
+    {
+     "b": "Öbür raporlar",
+     "m": [
+      "51",
+      "52",
+      "53",
+      "54",
+      "55"
+     ],
+     "p": [
+      "Teftiş raporu genel değerlendirmedir. İnceleme raporu öneri ve görüş taşır. Sonradan kontrol raporu, teslim sonrası beyannamenin doğruluğuna bakar.",
+      "Memur hakkında 4483 kapsamındaki araştırma ön inceleme raporuyla, adliyeye gidecek konu soruşturma raporuyla, disiplin konusu idari soruşturma raporuyla sonuçlanır."
+     ],
+     "dikkat": "Uzlaşma işlemi yapılan vergi ve cezalar, suç konusu dışında rapora yazılmaz."
+    },
+    {
+     "b": "Raporun değerlendirilmesi",
+     "m": [
+      "56",
+      "58",
+      "59",
+      "62"
+     ],
+     "p": [
+      "Raporlar başlangıç, işin konusu, yapılan inceleme ve sonuç bölümlerinden oluşur. En az üç asıl üyeli komisyon raporu mevzuata uygunluk yönünden inceler.",
+      "Yapılacak işlem yoksa rapor saklıya alınır."
+     ]
+    }
+   ],
+   "temel": [
+    "Her işin niteliğine göre ayrı rapor türü vardır.",
+    "Raporu önce bir komisyon inceler.",
+    "Cevaplı rapor, denetlenen birimin yanıtını ister."
+   ],
+   "sinav": [
+    "Teftiş bir önceki teftişin başlama tarihine kadar gider (m.48).",
+    "Yöntem tarama ya da yoklamadır (m.48).",
+    "Cevaplı rapor on beşer günlük sürelerle karşılanır (m.50).",
+    "Soruşturma raporu, adli mercie gidecek konular içindir (m.54).",
+    "Ön inceleme raporu 4483 sayılı Kanuna göre düzenlenir (m.54).",
+    "Disiplin konusunda idari soruşturma raporu yazılır (m.55).",
+    "Raporlar dört bölümden oluşur (m.56).",
+    "Değerlendirme komisyonunda en az üç asıl üye bulunur (m.58)."
+   ],
+   "analiz": [
+    {
+     "m": "49",
+     "p": "Adli takip gerektirmeyen usulsüzlük cevaplı rapora yazılır."
+    },
+    {
+     "m": "62",
+     "p": "Aklama suçu inceleme raporu komisyona değil, doğrudan Mali Suçları Araştırma Kurulu Başkanlığına gönderilir."
+    },
+    {
+     "m": "48",
+     "p": "Tarama işlemlerin tamamına, yoklama bir kısmına bakmaktır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hangi rapor?",
+     "basliklar": [
+      "Konu",
+      "Rapor"
+     ],
+     "satirlar": [
+      [
+       "Adli takip gerektirmeyen eksik ve yanlışlar",
+       "Cevaplı rapor"
+      ],
+      [
+       "Birim hakkında genel değerlendirme",
+       "Teftiş raporu"
+      ],
+      [
+       "Mevzuattaki eksiklik için öneri",
+       "İnceleme raporu"
+      ],
+      [
+       "Teslimden sonra beyannamenin doğruluğu",
+       "Sonradan kontrol raporu"
+      ],
+      [
+       "4483 sayılı Kanuna göre inceleme",
+       "Ön inceleme raporu"
+      ],
+      [
+       "Adli mercie gidecek konu",
+       "Soruşturma raporu"
+      ],
+      [
+       "Disiplin yaptırımı",
+       "İdari soruşturma raporu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "48",
+     "f": "2",
+     "alinti": "işlemlerin tamamına bakılmak suretiyle tarama",
+     "anlam": "Yöntem."
+    },
+    {
+     "m": "50",
+     "f": "2",
+     "alinti": "on beşer günlük sürelerle karşılanması gerekir",
+     "anlam": "Süre."
+    },
+    {
+     "m": "55",
+     "f": "1",
+     "alinti": "disiplin yaptırımı ya da idari karar alınmasına esas olan",
+     "anlam": "Disiplin."
+    },
+    {
+     "m": "58",
+     "f": "2",
+     "alinti": "en az üç asıl ve yeter sayıda yedek üyeden",
+     "anlam": "Komisyon."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "teftisyon-rapor-k1",
+     "deste": "sure",
+     "on": "Cevaplı rapor kaçar günde karşılanır?",
+     "arka": "On beşer",
+     "m": "50"
+    },
+    {
+     "id": "teftisyon-rapor-k2",
+     "deste": "sayi",
+     "on": "Raporlar kaç bölümdür?",
+     "arka": "Dört",
+     "m": "56"
+    },
+    {
+     "id": "teftisyon-rapor-k3",
+     "deste": "kavram",
+     "on": "Bütün işlemlere bakılan yöntem nedir?",
+     "arka": "Tarama",
+     "m": "48"
+    },
+    {
+     "id": "teftisyon-rapor-k4",
+     "deste": "kavram",
+     "on": "Disiplin için hangi rapor yazılır?",
+     "arka": "İdari soruşturma raporu",
+     "m": "55"
+    },
+    {
+     "id": "teftisyon-rapor-k5",
+     "deste": "makam",
+     "on": "Aklama suçu raporu nereye gider?",
+     "arka": "Mali Suçları Araştırma Kurulu Başkanlığına",
+     "m": "62"
+    },
+    {
+     "id": "teftisyon-rapor-k6",
+     "deste": "sayi",
+     "on": "Komisyonda en az kaç asıl üye bulunur?",
+     "arka": "Üç",
+     "m": "58"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Cevaplı raporun yolu",
+    "adimlar": [
+     {
+      "ad": "Düzenleme",
+      "ayrinti": "Müfettiş eksiği ve dayanağını yazar."
+     },
+     {
+      "ad": "Komisyon",
+      "ayrinti": "Rapor değerlendirme komisyonu inceler."
+     },
+     {
+      "ad": "Birime gönderme",
+      "ayrinti": "Uygun bulunan rapor teftiş edilen birime gider."
+     },
+     {
+      "ad": "Yanıt",
+      "sure": "15’er gün",
+      "ayrinti": "İlgili memurlar ve amirleri karşılar."
+     },
+     {
+      "ad": "Müfettişe dönüş",
+      "ayrinti": "Son yanıt veren idare gönderir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Adliye varsa soruşturma, disiplin varsa idari soruşturma."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 gün yanıt, 4 bölüm, 3 üye."
+    }
+   ],
+   "tuzak": [
+    "Soruşturma raporu ile idari soruşturma raporu ayrı türlerdir.",
+    "Yoklama eksik teftiş değildir; Yönetmeliğin tanıdığı iki yöntemden biridir."
+   ]
+  }
+ ]
+}
