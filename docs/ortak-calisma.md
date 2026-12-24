@@ -1100,3 +1100,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `data/akademi/kadrolar.json` içindeki `ilanlar` artık üç sınav taşır: 2025 görevde yükselme, `gmy` (müşavir yardımcılığı) ve `gm` (müşavirlik). İkisi `scripts/akademi-kadro.py` içindeki `musavir()` ile yazılır; tek kadrolu ilan gibi aynı ekranları kullanır, `tur: "musavirlik"` taşır.
 - Oran, konu başlığı ve geçme puanı Gümrük Yönetmeliği m.566-571’dendir. Yeni kılavuz açık bir adreste yayımlanınca soru sayısı, süre ve `kesim` oradan güncellenir. `agirlik` resmî değildir, ekranda böyle yazar.
 - Yeni ders bu sınavların bir konusuna giriyorsa `GUMRUK`, `KACAK` ya da `DISMALI` listesine de yazılır. Müşavir yardımcılığı yalnız ilk ikisinden sorumludur (m.567/2).
+
+### 24.12.2026 · Claude · Bavul Röntgeni (X-ray simülatörü)
+
+- Dosyalar: motor `modules/xray-motor.js` (kapalı yüzeylerden ışın yolu, iki enerjili soğurma, renk), bavul kurma `modules/xray-bavul.js`, cevap ve puan `modules/xray-oyun.js`, üç boyutlu modeller `data/xray/modeller.js`, eşya bilgisi `data/xray/esyalar.js`, ekran `oyunlar/xray.js` ve `oyunlar/xray.css`. Testler `tests/xray.test.js` ve `e2e/oyunlar.spec.js`.
+- Yeni eşya: `modeller.js`’e model, `esyalar.js`’e aynı kimlikle bilgi eklenir (`kabul` eş anlamlılar, `benzer` karıştırılan eşyalar). `ozellik` ipucu olarak gösterildiği için eşyanın adını içermez; test denetler.
+- “Önden” görünüşü aynı yerleşimden yeniden hesaplanır, süs değildir. Dokunma alanı eşyanın kendi pikselleridir.
+- Gerçek röntgen görüntüsü kullanılmadı: SIXray yalnız akademik kullanıma açık, PIDray’de gönüllülere yalnız araştırma sözü verilmiş, GDXray’in koşulları doğrulanamadı. Açık lisansı ve mahremiyeti doğrulanmadan gerçek görüntü eklenmez; sentetik görüntü gerçek tarama diye sunulmaz.
+- Güvenlik cihazını aşmaya ya da eşya gizlemeye yarayan bilgi eklenmez. Unvanlar oyuna özgüdür, resmî yeterlilik izlenimi verilmez.
+- Eski oyun `muafiyet` adıyla menüde gizli durur, rekor anahtarı `rontgen` olarak kaldı; yenisinin anahtarı `xray`.

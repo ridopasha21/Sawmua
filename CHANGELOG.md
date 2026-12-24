@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Bavul Röntgeni baştan yazıldı
+
+- Bavulun içi artık üç boyutlu eşyalardan hesaplanan röntgen görüntüsüyle gösterilir: kalınlaştıkça koyulaşma, üst üste binme, malzemeye göre renk, bavul iskeleti, fermuar ve tekerlek. Görüntüler sentetiktir ve ekranda böyle yazar; gerçek tarama kullanılmadı.
+- Üç seviye (Kolay, Orta, Zor), 85 eşya, sekiz bavul senaryosu, beş bavul türü. Zor seviyede cevaptan önce ad, liste, işaret ya da eşya sayısı görünmez; ad elle yazılır, eş anlamlılar kabul edilir.
+- Yakınlaştırma, kaydırma, kontrast, parlaklık, negatif, keskinleştirme, malzeme ayırma, üç renk düzeni, önden görünüş ve tam ekran görüntünün kendisini değiştirir.
+- Cevaptan sonra bilgi kartı, bitişte rapor ve görüntü üzerinde inceleme var.
+- Eski Ek-9 oyunu silinmedi; Bavul Röntgeni’nin girişinden “Muafiyet Turu” olarak açılır.
+
 ## 24.12.2026: Akademi’ye 33 yeni soru ve bir yeni konu
 
 - Gümrük Yönetmeliği dersine “Taşıt kontrolü, yolcu ve basit beyan” konusu eklendi: gemi, tren ve uçağın kontrol yeri, transit gemiler, kurye kapları, onaylanmış kişi belgesinin iptali, basitleştirilmiş usul, sözlü beyan ve yeşil hat. Konunun 21 sorusu ve 8 hatırlatma kartı var.
