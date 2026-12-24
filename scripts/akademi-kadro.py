@@ -30,10 +30,10 @@ ILAN = {
         {'ad': 'Sınav uygulama kılavuzu', 'url': 'https://asym.ankara.edu.tr/wp-content/uploads/sites/372/2025/10/TICARET-BAKANLIGI-GY-YAZILI-SINAVI-UYGULAMA-KILAVUZU_13.12.2025_-1.pdf'},
     ],
 }
-# Müşavirlik sınavları: başlıklar ve oranlar Gümrük Yönetmeliği m.566-568'den, biçim son açık kılavuzdan (2022) elle yazıldı.
+# Müşavirlik sınavları: başlıklar ve oranlar Gümrük Yönetmeliği m.566-568'den, biçim 2026 sınavının kılavuzundan elle yazıldı.
 # Yönetmelik düzenlemeleri tek tek saymaz; başlık altındaki belgeleri biz eşledik ve bunu ekranda söylüyoruz.
 YONETMELIK = {'ad': 'Gümrük Yönetmeliği m.566-571', 'url': 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13472&MevzuatTur=7&MevzuatTertip=5'}
-KILAVUZ22 = {'ad': '2022 sınavı uygulama kılavuzu (PDF)', 'url': 'https://ticaret.gov.tr/data/633ad82213b876e24815bb62/G%C3%BCmr%C3%BCk%20M%C3%BC%C5%9Favir%20ve%20M%C3%BC%C5%9Favir%20Yard%C4%B1mc%C4%B1l%C4%B1%C4%9F%C4%B1%20S%C4%B1nav%20Uygulama%20K%C4%B1lavuzu%202022.pdf'}
+KILAVUZ26 = {'ad': '2026 sınavı uygulama kılavuzu (PDF)', 'url': 'https://sinav.hacettepe.edu.tr/2026%20Gumruk%20Mu%C2%A8savir%20ve%20Mu%C2%A8savir%20Yard%C4%B1mc%C4%B1l%C4%B1g%C4%B1%20S%C4%B1nav%20Uygulama%20K%C4%B1lavuzu_30092026.pdf.pdf'}
 DUYURU26 = {'ad': '2026 sınavı duyurusu', 'url': 'https://ticaret.gov.tr/duyurular/2026-yili-gumruk-musavirligi-ve-gumruk-musavir-yardimciligi-sinavi-duyurusu'}
 GUMRUK = [
     ('4458 sayılı Gümrük Kanunu', '4458'), ('Gümrük Yönetmeliği', 'gy'), ('Gümrük müşavirliği mesleği (Kanun m.225-230, Yönetmelik m.561-573)', 'musavirlik'),
@@ -59,17 +59,17 @@ def musavir():
     """İki müşavirlik sınavı: tek kadrolu ilan gibi durur, aynı ekranları kullanır."""
     k = lambda l: [{'ad': a, **({'ders': d} if d else {})} for a, d in l]  # noqa: E731
     ortak = {
-        'tur': 'musavirlik', 'yil': 2022, 'soru': 100, 'secenek': 5, 'sure': 150, 'gecme': 70, 'kesim': None, 'kontrol': '2026-12-24', 'puan': {'tam': 100, 'goturen': 0},
+        'tur': 'musavirlik', 'yil': 2026, 'soru': 100, 'secenek': 5, 'sure': 150, 'gecme': 70, 'kesim': '2026-10-05', 'kontrol': '2026-12-24', 'puan': {'tam': 100, 'goturen': 0},
         'agirlik': {'4458': 5, 'gy': 5, '5607': 2},
-        'uyari': 'Konu başlıkları ve oranlar Gümrük Yönetmeliği’nden, soru sayısı ve süre açık adresteki son kılavuzdan (2022) alındı. Yeni sınavın kılavuzunda bunlar değişebilir.',
-        'puanNotu': 'Puan 2022 kılavuzundaki kuralla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez; 70 alan başarılı sayılır.',
+        'uyari': 'Konu başlıkları ve oranlar Gümrük Yönetmeliği’nden, soru sayısı ve süre 2026 sınavının uygulama kılavuzundan alındı. O sınavda 05.10.2026’ya kadarki mevzuat esas tutuldu; yeni sınavın kılavuzunda bunlar değişebilir.',
+        'puanNotu': 'Puan 2026 kılavuzundaki kuralla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez; 70 alan başarılı sayılır.',
         'dogrulama': 'Yönetmelik düzenlemeleri tek tek saymaz; başlıkların altındaki kanun ve yönetmelikleri biz eşledik. Derslerin denemedeki ağırlığı da resmî değildir: Gümrük Kanunu ve Yönetmeliği öne alındı. Son sınav 15.11.2026’da yapıldı.',
-        'kaynaklar': [YONETMELIK, KILAVUZ22, DUYURU26],
+        'kaynaklar': [YONETMELIK, KILAVUZ26, DUYURU26],
     }
     return [
         {**ortak, 'id': 'gmy', 'ad': 'Gümrük müşavir yardımcılığı sınavı', 'kisa': 'Müşavir yardımcılığı', 'ortak': 20, 'ozel': 80, 'ortakEsit': True, 'sozluGecme': None,
          'adlar': {'ortak': 'Genel yetenek ve genel kültür', 'ozel': 'Meslek konuları'},
-         'ozet': '100 soru, beş şık, 150 dakika. Soruların yüzde 20’si genel yetenek ve genel kültür, yüzde 80’i gümrük ve kaçakçılık mevzuatından. 70 alan başarılı sayılır; sözlüsü yoktur.',
+         'ozet': '100 soru, beş şık, 150 dakika. İlk 20 soru Türkçe, matematik, İnkılap Tarihi ve vatandaşlıktan beşer; kalan 80’i gümrük ve kaçakçılık mevzuatından. 70 alan başarılı sayılır; sözlüsü yoktur.',
          'sozlu': 'Müşavir yardımcılığı sınavının sözlüsü yoktur; yalnız yazılı yapılır. Aşağıdaki sorularla yine de konuyu anlatmayı deneyebilirsin.',
          'ortakKonular': k([('Türkçe', None), ('Matematik', None), ('T.C. İnkılap Tarihi ve Atatürkçülük', None), ('Vatandaşlık bilgisi: Anayasa', 'anayasa')]),
          'kadrolar': [{'id': 'gmy', 'ad': 'Gümrük müşavir yardımcılığı', 'konular': k(GUMRUK + KACAK)}]},

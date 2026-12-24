@@ -53,7 +53,7 @@ test('Akademi: müşavirlik sınavları Yönetmelikteki oran, puan ve konularla 
   assert.deepEqual([m.id, m.ortak, m.ozel, m.gecme, m.sozluGecme], ['gm', 0, 100, 70, 70]);
   for (const x of ['4458', 'gy', '5607', 'musavirlik']) assert.ok(ders(y).has(x) && ders(m).has(x), x);
   for (const x of ['3065', 'ithalat', '474']) assert.ok(!ders(y).has(x) && ders(m).has(x), x); // m.567/2: yardımcılık yalnız (a) ve (b) bentlerinden sorar.
-  for (const i of [y, m]) { assert.ok(icerik.cikmis.kayitlar.some(k => k.ilan === i.id)); for (const k of i.kaynaklar) assert.match(new URL(k.url).hostname, /\.gov\.tr$/); }
+  for (const i of [y, m]) { assert.ok(icerik.cikmis.kayitlar.some(k => k.ilan === i.id)); for (const k of i.kaynaklar) assert.match(new URL(k.url).hostname, /\.(gov|edu)\.tr$/); }
 });
 
 test('Akademi: her hazır ders ilandaki bir konuya bağlı ve internetsiz listede var', () => {

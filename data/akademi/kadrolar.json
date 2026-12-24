@@ -3349,12 +3349,12 @@
   },
   {
    "tur": "musavirlik",
-   "yil": 2022,
+   "yil": 2026,
    "soru": 100,
    "secenek": 5,
    "sure": 150,
    "gecme": 70,
-   "kesim": null,
+   "kesim": "2026-10-05",
    "kontrol": "2026-12-24",
    "puan": {
     "tam": 100,
@@ -3365,8 +3365,8 @@
     "gy": 5,
     "5607": 2
    },
-   "uyari": "Konu başlıkları ve oranlar Gümrük Yönetmeliği’nden, soru sayısı ve süre açık adresteki son kılavuzdan (2022) alındı. Yeni sınavın kılavuzunda bunlar değişebilir.",
-   "puanNotu": "Puan 2022 kılavuzundaki kuralla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez; 70 alan başarılı sayılır.",
+   "uyari": "Konu başlıkları ve oranlar Gümrük Yönetmeliği’nden, soru sayısı ve süre 2026 sınavının uygulama kılavuzundan alındı. O sınavda 05.10.2026’ya kadarki mevzuat esas tutuldu; yeni sınavın kılavuzunda bunlar değişebilir.",
+   "puanNotu": "Puan 2026 kılavuzundaki kuralla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez; 70 alan başarılı sayılır.",
    "dogrulama": "Yönetmelik düzenlemeleri tek tek saymaz; başlıkların altındaki kanun ve yönetmelikleri biz eşledik. Derslerin denemedeki ağırlığı da resmî değildir: Gümrük Kanunu ve Yönetmeliği öne alındı. Son sınav 15.11.2026’da yapıldı.",
    "kaynaklar": [
     {
@@ -3374,8 +3374,8 @@
      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13472&MevzuatTur=7&MevzuatTertip=5"
     },
     {
-     "ad": "2022 sınavı uygulama kılavuzu (PDF)",
-     "url": "https://ticaret.gov.tr/data/633ad82213b876e24815bb62/G%C3%BCmr%C3%BCk%20M%C3%BC%C5%9Favir%20ve%20M%C3%BC%C5%9Favir%20Yard%C4%B1mc%C4%B1l%C4%B1%C4%9F%C4%B1%20S%C4%B1nav%20Uygulama%20K%C4%B1lavuzu%202022.pdf"
+     "ad": "2026 sınavı uygulama kılavuzu (PDF)",
+     "url": "https://sinav.hacettepe.edu.tr/2026%20Gumruk%20Mu%C2%A8savir%20ve%20Mu%C2%A8savir%20Yard%C4%B1mc%C4%B1l%C4%B1g%C4%B1%20S%C4%B1nav%20Uygulama%20K%C4%B1lavuzu_30092026.pdf.pdf"
     },
     {
      "ad": "2026 sınavı duyurusu",
@@ -3393,7 +3393,7 @@
     "ortak": "Genel yetenek ve genel kültür",
     "ozel": "Meslek konuları"
    },
-   "ozet": "100 soru, beş şık, 150 dakika. Soruların yüzde 20’si genel yetenek ve genel kültür, yüzde 80’i gümrük ve kaçakçılık mevzuatından. 70 alan başarılı sayılır; sözlüsü yoktur.",
+   "ozet": "100 soru, beş şık, 150 dakika. İlk 20 soru Türkçe, matematik, İnkılap Tarihi ve vatandaşlıktan beşer; kalan 80’i gümrük ve kaçakçılık mevzuatından. 70 alan başarılı sayılır; sözlüsü yoktur.",
    "sozlu": "Müşavir yardımcılığı sınavının sözlüsü yoktur; yalnız yazılı yapılır. Aşağıdaki sorularla yine de konuyu anlatmayı deneyebilirsin.",
    "ortakKonular": [
     {
@@ -3483,12 +3483,12 @@
   },
   {
    "tur": "musavirlik",
-   "yil": 2022,
+   "yil": 2026,
    "soru": 100,
    "secenek": 5,
    "sure": 150,
    "gecme": 70,
-   "kesim": null,
+   "kesim": "2026-10-05",
    "kontrol": "2026-12-24",
    "puan": {
     "tam": 100,
@@ -3499,8 +3499,8 @@
     "gy": 5,
     "5607": 2
    },
-   "uyari": "Konu başlıkları ve oranlar Gümrük Yönetmeliği’nden, soru sayısı ve süre açık adresteki son kılavuzdan (2022) alındı. Yeni sınavın kılavuzunda bunlar değişebilir.",
-   "puanNotu": "Puan 2022 kılavuzundaki kuralla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez; 70 alan başarılı sayılır.",
+   "uyari": "Konu başlıkları ve oranlar Gümrük Yönetmeliği’nden, soru sayısı ve süre 2026 sınavının uygulama kılavuzundan alındı. O sınavda 05.10.2026’ya kadarki mevzuat esas tutuldu; yeni sınavın kılavuzunda bunlar değişebilir.",
+   "puanNotu": "Puan 2026 kılavuzundaki kuralla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez; 70 alan başarılı sayılır.",
    "dogrulama": "Yönetmelik düzenlemeleri tek tek saymaz; başlıkların altındaki kanun ve yönetmelikleri biz eşledik. Derslerin denemedeki ağırlığı da resmî değildir: Gümrük Kanunu ve Yönetmeliği öne alındı. Son sınav 15.11.2026’da yapıldı.",
    "kaynaklar": [
     {
@@ -3508,8 +3508,8 @@
      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13472&MevzuatTur=7&MevzuatTertip=5"
     },
     {
-     "ad": "2022 sınavı uygulama kılavuzu (PDF)",
-     "url": "https://ticaret.gov.tr/data/633ad82213b876e24815bb62/G%C3%BCmr%C3%BCk%20M%C3%BC%C5%9Favir%20ve%20M%C3%BC%C5%9Favir%20Yard%C4%B1mc%C4%B1l%C4%B1%C4%9F%C4%B1%20S%C4%B1nav%20Uygulama%20K%C4%B1lavuzu%202022.pdf"
+     "ad": "2026 sınavı uygulama kılavuzu (PDF)",
+     "url": "https://sinav.hacettepe.edu.tr/2026%20Gumruk%20Mu%C2%A8savir%20ve%20Mu%C2%A8savir%20Yard%C4%B1mc%C4%B1l%C4%B1g%C4%B1%20S%C4%B1nav%20Uygulama%20K%C4%B1lavuzu_30092026.pdf.pdf"
     },
     {
      "ad": "2026 sınavı duyurusu",
