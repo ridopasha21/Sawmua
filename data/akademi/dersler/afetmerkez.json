@@ -1,0 +1,262 @@
+{
+ "id": "afetmerkez",
+ "ad": "Afet ve Acil Durum Yönetim Merkezleri Yönetmeliği",
+ "kisa": "Afet Yönetim Merkezleri",
+ "belge": "21.5.10810",
+ "aciklama": "Başkanlık, bakanlık, il ve ilçe merkezlerinin kuruluşu, sorumluları, denetimi ve bütçesi.",
+ "konular": [
+  {
+   "id": "merkez",
+   "ad": "Afet ve acil durum yönetim merkezleri",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "14"
+   ],
+   "amac": "Afet anında işlerin hangi merkezden yönetildiğini, her merkezin başında kimin bulunduğunu ve kime karşı sorumlu olduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Afet mi, acil durum mu?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Afet, toplumun kendi gücüyle baş edemediği, can, mal ve düzen kaybı doğuran olaydır. Doğadan, teknolojiden ya da insandan kaynaklanabilir.",
+      "Acil durum, normal yaşamı durduran ya da kesintiye uğratan ve acil müdahale gerektiren olaydır. Yönetim merkezi ikisinde de eşgüdümü sağlar."
+     ],
+     "ornek": "Bütün ili etkileyen, dışarıdan yardım gerektiren deprem afettir."
+    },
+    {
+     "b": "Merkezde kim var?",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "AFAD Başkanlığındaki merkez üç birimden oluşur: eşgüdüm, haberleşme ve idari işler. Meteoroloji Genel Müdürlüğü de buraya 24 saat çalışacak personel verir.",
+      "Bakanlık merkezini bakan yardımcısı yönetir. Günlük idaresi için en az daire başkanı düzeyinde bir yönetici görevlendirilir."
+     ]
+    },
+    {
+     "b": "İl ve ilçe merkezleri",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "İl merkezinden vali sorumludur. İlçe merkezi, nüfusu 50.000’i aşan ilçelerde ve valiliğin belirlediği öbür ilçelerde kurulur; başında kaymakam bulunur.",
+      "İlk değerlendirme alttan üste iletilir: ilçe ile, il Başkanlığa bildirir. İmkânlar yetmezse destek de aynı yoldan istenir."
+     ],
+     "ornek": "30.000 nüfuslu ama sık sel yaşayan ilçede de valilik kararıyla merkez kurulabilir.",
+     "dikkat": "Nüfusu az olan ilçede merkez kurulamaz demek yanlıştır."
+    },
+    {
+     "b": "Açıklama, denetim ve para",
+     "m": [
+      "9",
+      "10",
+      "11",
+      "14"
+     ],
+     "p": [
+      "Basına açıklamayı Afet İletişim Grubu yapar. Böylece halka tek kaynaktan bilgi verilir.",
+      "İl ve ilçe merkezlerini AFAD Başkanlığı denetler. Bakanlık merkezini o bakanlığın denetim birimi yılda bir kez denetler ve raporu Başkanlığa yollar. Bakanlık kendi giderini kendi bütçesinden öder; il ve ilçede valilik özel hesabı kullanılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Afet ve acil durum yönetim merkezi, müdahalenin eşgüdümünün sağlandığı yerdir.",
+    "Başkanlıkta, bakanlıklarda, illerde ve ilçelerde kurulur.",
+    "Bütün merkezler 24 saat esasına göre çalışır."
+   ],
+   "sinav": [
+    "Bakanlık merkezi bakan yardımcısı başkanlığında kurulur (m.6).",
+    "İl merkezinin başında vali ya da görevlendirdiği vali yardımcısı bulunur (m.7).",
+    "Nüfusu 50.000’i aşan ilçelerde merkez kurulur, başında kaymakam vardır (m.8).",
+    "Başkanlık merkezinin sürekli hazır olmasından Başkan sorumludur (m.5).",
+    "Basın açıklamasını Afet İletişim Grubu yapar (m.9).",
+    "Bakanlık merkezleri yılda bir kez denetlenir (m.10).",
+    "İl ve ilçe merkezlerinin gideri valilik özel hesabından karşılanır (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Afet, toplumun baş etme gücünü aşan olaydır. Acil durum ise normal yaşamı kesintiye uğratan ve acil müdahale isteyen olaydır."
+    },
+    {
+     "m": "8",
+     "p": "İlçe merkezi afet olunca talimat beklemeden toplanır."
+    },
+    {
+     "m": "7",
+     "p": "İlin gücü yetmezse Başkanlık merkezinden, ilçenin gücü yetmezse il merkezinden destek istenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Merkezler ve sorumluları",
+     "basliklar": [
+      "Merkez",
+      "Sorumlu",
+      "Yönergeyi onaylayan"
+     ],
+     "satirlar": [
+      [
+       "Başkanlık",
+       "AFAD Başkanı",
+       "İçişleri Bakanı"
+      ],
+      [
+       "Bakanlık",
+       "Bakan yardımcısı",
+       "İlgili bakan"
+      ],
+      [
+       "İl",
+       "Vali",
+       "Vali"
+      ],
+      [
+       "İlçe",
+       "Kaymakam",
+       "Kaymakam"
+      ]
+     ]
+    },
+    {
+     "ad": "Denetim ve bütçe",
+     "basliklar": [
+      "Merkez",
+      "Denetleyen",
+      "Gider"
+     ],
+     "satirlar": [
+      [
+       "Bakanlık",
+       "Kendi denetim birimi, yılda bir",
+       "Kendi bütçesi"
+      ],
+      [
+       "İl ve ilçe",
+       "AFAD Başkanlığı",
+       "Valilik özel hesabı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "bakanlıklarda bakan yardımcısı başkanlığında kurulur",
+     "anlam": "Bakanlık."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "nüfusu 50.000’in üzerindeki ilçeler",
+     "anlam": "İlçe."
+    },
+    {
+     "m": "8",
+     "f": "8",
+     "alinti": "talimat beklemeksizin",
+     "anlam": "Toplanma."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "TAMP kapsamında Afet İletişim Grubu tarafından yapılır",
+     "anlam": "Basın."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "afetmerkez-merkez-k1",
+     "deste": "kavram",
+     "on": "TAMP nedir?",
+     "arka": "Türkiye Afet Müdahale Planı",
+     "m": "4"
+    },
+    {
+     "id": "afetmerkez-merkez-k2",
+     "deste": "makam",
+     "on": "Bakanlık merkezine kim başkanlık eder?",
+     "arka": "Bakan yardımcısı",
+     "m": "6"
+    },
+    {
+     "id": "afetmerkez-merkez-k3",
+     "deste": "makam",
+     "on": "İl merkezinden kim sorumludur?",
+     "arka": "Vali",
+     "m": "7"
+    },
+    {
+     "id": "afetmerkez-merkez-k4",
+     "deste": "sayi",
+     "on": "İlçede merkez için nüfus ölçüsü nedir?",
+     "arka": "50.000’in üzeri",
+     "m": "8"
+    },
+    {
+     "id": "afetmerkez-merkez-k5",
+     "deste": "makam",
+     "on": "Basın açıklamasını kim yapar?",
+     "arka": "Afet İletişim Grubu",
+     "m": "9"
+    },
+    {
+     "id": "afetmerkez-merkez-k6",
+     "deste": "sure",
+     "on": "Bakanlık merkezi ne sıklıkla denetlenir?",
+     "arka": "Yılda bir",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Afet yönetiminin basamakları",
+    "katlar": [
+     {
+      "ad": "Başkanlık merkezi",
+      "ayrinti": "Ülke düzeyinde eşgüdüm. Sorumlusu AFAD Başkanı."
+     },
+     {
+      "ad": "Bakanlık merkezleri",
+      "ayrinti": "Bakan yardımcısı başkanlığında."
+     },
+     {
+      "ad": "İl merkezleri",
+      "ayrinti": "Vali sorumludur."
+     },
+     {
+      "ad": "İlçe merkezleri",
+      "ayrinti": "Kaymakam sorumludur."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İlçe ilden, il Başkanlıktan yardım ister."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "24 saat, 50.000 nüfus, yılda 1 denetim."
+    }
+   ],
+   "tuzak": [
+    "Bakanlık merkezinin olağan başkanı bakan yardımcısıdır.",
+    "İlçe merkezi afette talimat beklemez."
+   ]
+  }
+ ]
+}
