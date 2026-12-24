@@ -25,6 +25,75 @@
     "26"
    ],
    "amac": "Hangi cezayı kimin verdiğini, kurulların yapısını ve oylama kurallarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Ceza merdiveninde kim yetkili?",
+     "m": [
+      "7",
+      "14",
+      "18"
+     ],
+     "p": [
+      "Uyarma, kınama ve aylıktan kesmeyi disiplin amiri verir. Kademe ilerlemesinin durdurulmasında disiplin kurulunun kararı alınır. Memurluktan çıkarma ise yüksek disiplin kurulunundur.",
+      "Ceza ağırlaştıkça karar tek kişiden kurula geçer. Memurun mesleğini kaybetmesi gibi ağır bir sonuç için daha güçlü bir güvence aranır."
+     ],
+     "ornek": "Kınama gerektiren fiil için amir karar verebilir. Çıkarma gerektiren fiilde aynı amir yalnız dosyayı ve görüşünü yüksek disiplin kuruluna götürür.",
+     "dikkat": "Disiplin kurulu ile yüksek disiplin kurulunu karıştırma."
+    },
+    {
+     "b": "Disiplin amiri kim?",
+     "m": [
+      "5",
+      "7"
+     ],
+     "p": [
+      "Bölge müdürü bölge kuruluşundaki memurların, vali il ve ilçe kuruluşlarındaki memurların disiplin amiridir. Bölge müdürünün kendi disiplin amiri ise merkezin bulunduğu ilin valisidir. Diğer amirler kurumların özel yönetmelikleriyle belirlenir.",
+      "Yetki yardımcıya yazıyla devredilemez. Vekil ise devralan kişi gibi değildir; o süre boyunca makamın görevini yürüttüğü için yetkiyi kullanır."
+     ],
+     "ornek": "Bölge müdürü iznindeyken usulünce yerine bakan vekil disiplin amiri olarak hareket edebilir. İzinde olmayan müdür “disiplin işlerine sen bak” diyerek yetkisini yardımcısına veremez.",
+     "dikkat": "Vekâlet ile yetki devrini ayır."
+    },
+    {
+     "b": "Kurul neden başka ceza seçemez?",
+     "m": [
+      "14",
+      "18"
+     ],
+     "p": [
+      "Kurulun önüne belli bir ceza teklifi gelir. Kurul onu kabul ya da reddeder; “çıkarma ağır, kademe durduralım” diyerek yeni ceza koymaz. Böylece ceza seçme yetkisi ile onu denetleme yetkisi birbirine karışmaz.",
+      "Ret, memurun mutlaka cezasız kalacağı anlamına gelmez. Yetkili amir, ret kararından sonraki on beş gün içinde usulüne uygun başka bir ceza verebilir."
+     ],
+     "ornek": "Yüksek kurul çıkarmayı reddetti. Aynı toplantıda aylıktan kesme veremez; dosya amire döner ve amir koşulları varsa değerlendirme yapar."
+    },
+    {
+     "b": "Kurulun kuruluşu ve üyeler",
+     "m": [
+      "8",
+      "9",
+      "10",
+      "12",
+      "16",
+      "19"
+     ],
+     "p": [
+      "Kurulda bir başkan ve dört üye bulunur; memur sendika üyesiyse temsilci de yer alır. Başkan ve üyeler üç yıl için görevlendirilir, yeniden seçilebilirler.",
+      "Geçmişte aylıktan kesme alan beş yıl, kademe ilerlemesi durdurulan on yıl kurulda görev yapamaz. Aynı kişi disiplin kurulu ile yüksek disiplin kurulunda birlikte bulunamaz; itirazı daha önce karar veren kişinin incelemesi önlenir."
+     ],
+     "ornek": "2020'de aylıktan kesme cezası alan memur 2023'te kurul üyesi yapılamaz, çünkü beş yıl geçmemiştir."
+    },
+    {
+     "b": "Toplantı ve oylama",
+     "m": [
+      "22"
+     ],
+     "p": [
+      "Üye kendisi, eşi ya da üçüncü dereceye kadar hısımı hakkındaki toplantıya giremez. Cezayı teklif eden veya soruşturmayı yapan da karar masasına oturmaz.",
+      "Oylama açıktır, çekimser oy yoktur. Başkan en son oy verir; eşitlik olursa başkanın katıldığı taraf üstün gelir. Sendika temsilcisi davet edilip gelmezse kurul bu nedenle kilitlenmez."
+     ],
+     "ornek": "Altı kişilik toplantıda oylar üçe üç oldu. Başkan kabul yönünde oy verdiyse karar kabuldür.",
+     "dikkat": "Başkanın oyu iki oy değildir; eşitlikte yön belirler."
+    }
+   ],
    "temel": [
     "Hafif cezaları disiplin amiri verir. Ağır cezalarda kurul devreye girer.",
     "İki tür kurul vardır: disiplin kurulu ve yüksek disiplin kurulu.",
@@ -211,6 +280,86 @@
     "40"
    ],
    "amac": "Disiplin sürecinin adımlarını ve sürelerini sırasıyla bilmek.",
+   "anlatim": [
+    {
+     "b": "Soruşturmadan karara dört adım",
+     "m": [
+      "28",
+      "29",
+      "30"
+     ],
+     "p": [
+      "Önce fiil öğrenilir, sonra soruşturma açılır, deliller toplanır, savunma alınır ve karar verilir. Soruşturmayı ya da savunmayı atlamak, fiil gerçek olsa bile cezayı sakatlar.",
+      "Muhakkik belge inceler, ifade alır ve rapor yazar. Savunmayı isteyecek olan disiplin amiridir. İfade ile savunma aynı şey değildir: ifade olayı aydınlatır, savunma ise kesinleşen suçlamaya karşı cevaptır."
+     ],
+     "ornek": "Muhakkik memuru dinledi. Amir “zaten konuştu” diyerek savunma istemeden ceza veremez; iddiayı ve dayandığı bendi bildirip savunma ister.",
+     "dikkat": "Muhakkik ifadeyi alır, savunmayı isteyemez."
+    },
+    {
+     "b": "Savunma süresi nasıl sayılır?",
+     "m": [
+      "30"
+     ],
+     "p": [
+      "Memura en az yedi gün verilir. Yazıda hangi fiille suçlandığı, deliller ve Kanunun hangi bendi açıkça bulunur. Neyle suçlandığını bilmeyen kişi gerçek bir savunma yapamaz.",
+      "Süresinde savunma vermeyen hakkından vazgeçmiş sayılır. Bunun sonucu suçlamayı kabul etmek değildir; idare eldeki delillerle karar verir."
+     ],
+     "ornek": "Savunma yazısı 4 Mayıs'ta tebliğ edildi ve yedi gün verildi. Memur 11 Mayıs bitmeden cevap vermelidir.",
+     "dikkat": "Yedi gün en az süredir, idare daha uzun süre verebilir."
+    },
+    {
+     "b": "İki zamanaşımı saatini birlikte kur",
+     "m": [
+      "32"
+     ],
+     "p": [
+      "Birinci saat, fiil öğrenilince çalışır: çıkarma dışındaki cezalarda bir ay, çıkarmada altı ay içinde işe başlanır. İkinci saat, fiilin işlendiği gün çalışır: ceza en geç iki yılda verilmiş olmalıdır.",
+      "İki sınırdan biri kaçarsa yetki biter. Öğrenme geç olduysa bile iki yıllık dış sınır uzamaz."
+     ],
+     "ornek": "Fiil 10 Ocak 2024'te işlendi, 1 Aralık 2025'te öğrenildi. Kınama için soruşturmaya 1 Ocak 2026'ya kadar başlanır, ceza da 10 Ocak 2026'ya kadar verilmelidir. Burada iki yıl dolmak üzeredir.",
+     "dikkat": "Bir aylık süre ceza vermek için değil, soruşturmaya başlamak içindir."
+    },
+    {
+     "b": "Karar ve tebliğ süreleri",
+     "m": [
+      "31",
+      "33"
+     ],
+     "p": [
+      "Amir soruşturma bitince on beş günde karar verir. Disiplin kurulu dosyayı aldıktan sonra otuz günde, yüksek kurul en geç altı ayda karar verir. İtiraz mercii de otuz günde sonuçlandırır.",
+      "Amirin verdiği ceza on beş gün, çıkarma ve itiraz sonucu yedi gün içinde memura bildirilir. Kararın verildiği gün ile memurun öğrendiği gün ayrı olduğundan itiraz süresi tebliğle başlar."
+     ],
+     "ornek": "Kınama 3 Haziran'da verildi, 15 Haziran'da tebliğ edildi. İtiraz yedi günü 3 Haziran'dan değil, 15 Haziran'dan sayılır; son gün 22 Haziran'dır."
+    },
+    {
+     "b": "İtiraz mi, dava mı?",
+     "m": [
+      "35",
+      "36",
+      "37"
+     ],
+     "p": [
+      "Uyarma, kınama ve aylıktan kesmeye karşı disiplin kuruluna, kademe durdurmaya karşı yüksek disiplin kuruluna yedi gün içinde itiraz edilebilir. Memurluktan çıkarmada bu itiraz yolu gösterilmemiştir, idari yargıya gidilir.",
+      "Bütün disiplin cezaları için idari yargı açıktır. Ceza verildiği tarihte sonuç doğurur; aylıktan kesme uygulaması izleyen ay başında yapılır."
+     ],
+     "ornek": "17 Mart'ta aylıktan kesme cezası verildi. Ceza mart ayındaki aylığa değil, nisan ayı başında uygulanır.",
+     "dikkat": "Uyarma cezası da dava edilebilir."
+    },
+    {
+     "b": "Adsız ihbar, ayrılan memur ve silme",
+     "m": [
+      "34",
+      "38",
+      "40"
+     ],
+     "p": [
+      "Adı ve imzası bulunmayan şikâyet kural olarak işleme konmaz. İçinde doğrulanabilir somut delil varsa soruşturma başlatılır; çünkü kamu görevindeki ciddi bir fiil yalnız imza eksik diye görmezden gelinmez.",
+      "Memur soruşturma sürerken ayrılırsa, ölüm hali dışında dosya tamamlanır. Dönerse cezası uygulanabilir. Uyarma ve kınama beş yıl, aylıktan kesme ve kademe durdurma on yıl geçtikten sonra dosyadan silinmek üzere istenebilir. Silme kendiliğinden olmaz."
+     ],
+     "ornek": "İmzasız mektupta yalnız “bu memur kötü” yazıyor: işlem yok. Yanında tarihli belge ve kamera kaydı varsa konu araştırılır.",
+     "dikkat": "Beş ya da on yıl dolunca ceza kendiliğinden silinmez."
+    }
+   ],
    "temel": [
     "Soruşturma yapılmadan ve savunma alınmadan disiplin cezası verilemez.",
     "Her adımın bir süresi vardır. Süre geçerse ceza verilemez hâle gelir.",
