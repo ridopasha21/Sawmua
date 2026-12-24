@@ -24,6 +24,73 @@
     "19"
    ],
    "amac": "Kanun’un kamuya da uygulandığını, işverenin devredemediği sorumluluğu ve çalışmaktan kaçınma hakkını bilmek.",
+   "anlatim": [
+    {
+     "b": "Bu Kanun bizim dairede de geçerli",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "İş sağlığı ve güvenliği deyince akla fabrika gelir. Oysa Kanun kamu ve özel bütün işyerlerini, memuru, işçiyi, çırağı ve stajyeri kapsar. Çalışan tanımında kişinin statüsüne bakılmaz.",
+      "İstisnalar faaliyete göre belirlenmiştir: silahlı kuvvetlerin ve genel kolluğun kendi faaliyetleri, afet biriminin müdahalesi, ev hizmetleri, tek başına kendi hesabına çalışan kişi gibi. Silahlı kuvvetlerin fabrikası ya da dikimevi ise bu istisnaya girmez."
+     ],
+     "ornek": "Gümrük sahasında tır arkasında muayene yapan memur, kamu görevlisi olduğu için Kanunun dışında değildir; kapsam içindedir."
+    },
+    {
+     "b": "Sorumluluk devredilemez",
+     "m": [
+      "4",
+      "8"
+     ],
+     "p": [
+      "İşveren önlem alır, eğitir, denetler, risk değerlendirmesi yaptırır ve işi yapabilecek kişiye verir. İşyeri hekimi ya da uzman ona yol gösterir ama direksiyon işverende kalır.",
+      "Üç bahaneyi Kanun geçersiz sayar: “Dışarıdan firma tuttum”, “Çalışan da dikkat etmeliydi” ve “Masrafı çalışandan keseyim.” Hizmet almak sorumluluğu kaldırmaz, çalışanın yükümlülüğü işverenin sorumluluğunu etkilemez, maliyet çalışana yansıtılamaz.",
+      "Uzman ve hekim eksiği yazılı bildirir. Hayati tehlikede işveren gereğini yapmazsa durumu Bakanlığın yetkili birimine de bildirirler."
+     ],
+     "ornek": "İşveren baret parasını maaştan kesti. Tedbirin maliyeti çalışana yüklenemeyeceği için kesinti kurala aykırıdır."
+    },
+    {
+     "b": "Tehlike ile mücadelenin sırası",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Sıra mantığı basittir: tehlikeyi yok edebiliyorsan önce onu yap. Yok edemiyorsan analiz et, kaynağında azalt, daha az tehlikeli olanla değiştir. Herkesi koruyan önlem, tek kişiyi koruyan donanımdan önce gelir.",
+      "Çünkü kişisel donanım insanın her seferinde doğru takmasına bağlıdır. Korkuluk ise unutkan çalışanı da korur."
+     ],
+     "ornek": "Depoda gürültülü bir makine var. Önce sessiz makine ya da gürültüyü kaynağında kesen kapak düşünülür. Kulaklık dağıtmak ilk ve tek çözüm sayılmaz.",
+     "dikkat": "Toplu korunma kişisel korunmadan önce gelir; seçenekte sırayı ters verirler."
+    },
+    {
+     "b": "Risk, tehlike sınıfı ve acil durum",
+     "m": [
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Risk değerlendirmesinde yalnız makineye değil insana da bakılır: genç, yaşlı, engelli, gebe ya da emziren çalışanın durumu ayrıca düşünülür. Tehlike sınıfında işyerindeki asıl iş esas alınır.",
+      "Acil durum için plan, ekip, araç ve tatbikat hazırlanır. Ciddi ve önlenemeyen tehlikede çalışan işi bırakıp güvenli yere gidebilmelidir. Özel görevli ve donanımlı olmayan kişiden, zorunluluk yoksa çalışmayı sürdürmesi istenemez."
+     ],
+     "ornek": "Kimya fabrikasının yemekhanesinde aşçı çalışıyor. Tehlike sınıfı yemekhaneye değil, işyerinin asıl işi olan kimyasal üretime bakılarak belirlenir."
+    },
+    {
+     "b": "Çalışmaktan kaçınma ve çalışanın ödevi",
+     "m": [
+      "13",
+      "19"
+     ],
+     "p": [
+      "Ciddi ve yakın tehlike gören çalışan kurula, kurul yoksa işverene başvurur. Talep haklı bulunursa tedbir alınıncaya kadar çalışmayabilir; ücreti ve hakları sürer.",
+      "Tehlike önlenemez durumdaysa kapıda dilekçe yazılmaz. Çalışan önce güvenli yere gider. Bu ikinci hâlde başvuru sırası aranmaz.",
+      "Çalışanın da ödevi vardır: aldığı eğitime uyar, koruyucuyu doğru kullanır, güvenlik parçasını sökmez, tehlikeyi hemen haber verir."
+     ],
+     "ornek": "Rafın hafif eğildiğini gören çalışan başvuru yapar. Raf devrilmek üzereyse kurul toplantısını beklemeden uzaklaşır.",
+     "dikkat": "Birinci hâlde karar gerekir, önlenemez tehlikede gerekmez."
+    }
+   ],
    "temel": [
     "İş yerinde kimsenin canı yanmasın diye kurallar vardır. Bu kurallar devlet dairesinde de geçerlidir.",
     "Tedbiri almak işverenin işidir. Uzman tutması onu sorumluluktan kurtarmaz.",
@@ -213,6 +280,70 @@
     "25"
    ],
    "amac": "Sayı ve süreleri hatasız bilmek: 3 iş günü, 50 çalışan, 6 ay, temsilci sayıları.",
+   "anlatim": [
+    {
+     "b": "Uzman, hekim ve sağlık gözetimi",
+     "m": [
+      "6",
+      "15"
+     ],
+     "p": [
+      "İşveren uzman ve hekim görevlendirir; içeride yoksa ortak sağlık ve güvenlik biriminden hizmet alabilir. Diğer sağlık personeli için ek ölçü vardır: çok tehlikeli sınıf ve en az on çalışan.",
+      "Sağlık muayenesi işe girişte, iş değişiminde, bazı işe dönüşlerde ve belirli aralıklarla yapılır. Tehlikeli ve çok tehlikeli işte uygunluk raporu olmadan işe başlatılamaz. Masraf çalışana yüklenmez, sağlık bilgisi gizli tutulur."
+     ],
+     "ornek": "Tehlikeli işe alınan kişiye “bugün başla, raporu gelecek hafta getir” denemez. Rapor işten önce gelir."
+    },
+    {
+     "b": "Kaza olunca iki defter",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Birinci iş kayıttır: bütün kazalar kaydedilir ve incelenir. Kimse yaralanmamış olsa bile zarar veren ya da verebilecek olay incelenip raporlanır. Bugün boşa düşen raf, yarın birinin üstüne düşebilir.",
+      "İkinci iş bildirimdir. İşveren iş kazasını kazadan sonraki üç iş günü, meslek hastalığını öğrendiği günden itibaren üç iş günü içinde Sosyal Güvenlik Kurumuna bildirir. Sağlık hizmeti sunucusu için süre on gündür."
+     ],
+     "ornek": "Kaza cuma günü oldu ve arada resmî tatil yok. Pazartesi birinci, salı ikinci, çarşamba üçüncü iş günüdür.",
+     "dikkat": "İşverenin süresinde “iş günü”, sağlık kuruluşununkinde yalnız “gün” yazar."
+    },
+    {
+     "b": "Bilgi ve eğitim",
+     "m": [
+      "16",
+      "17"
+     ],
+     "p": [
+      "Eğitim yalnız işe girişte verilmez. İş, yer, araç ya da teknoloji değişince yenilenir. Kaza geçiren çalışana dönüşte ilave eğitim, altı aydan fazla uzak kalana bilgi yenileme eğitimi verilir.",
+      "Eğitim süresi çalışma süresidir ve bedeli çalışandan istenemez. Çalışana riskler, hakları ve acil durumda görevli kişiler de anlatılır."
+     ],
+     "ornek": "Yedi ay izinli kalan çalışan aynı masaya dönüyor. Süre altı ayı aştığı için işe başlamadan bilgi yenileme eğitimi alır."
+    },
+    {
+     "b": "Temsilci ve kurul",
+     "m": [
+      "18",
+      "20",
+      "22"
+     ],
+     "p": [
+      "Çalışan temsilcisi, arkadaşlarının sesi olur. Önce seçim yapılır, seçimle belirlenemezse atama olur. Sayı kalabalığa göre birden altıya çıkar. Birden fazla temsilci varsa baş temsilciyi kendi aralarında seçerler.",
+      "Kurul için iki koşul birlikte aranır: en az elli çalışan ve altı aydan fazla süren sürekli iş. Asıl ve alt işveren ilişkisinde toplam sayı da önem kazanabilir. İşveren, mevzuata uygun kurul kararını uygular."
+     ],
+     "ornek": "60 kişinin çalıştığı iş dört ay sürecek. Elli şartı var, altı aydan fazla sürme şartı yok; kurul zorunluluğu doğmaz. Temsilci sayısı ise 51 ile 100 arasında olduğu için ikidir.",
+     "dikkat": "Temsilci iki çalışanda başlar, kurul ellide."
+    },
+    {
+     "b": "İşin durdurulması",
+     "m": [
+      "25"
+     ],
+     "p": [
+      "Hayati tehlike varsa ceza yazıp çalışmaya devam ettirmek yetmez; tehlike giderilinceye kadar işyerinin ilgili bölümü ya da tamamı durdurulur. Kararı üç iş müfettişinden oluşan heyet, tespitten sonraki iki gün içinde verebilir. Acil durumda tespiti yapan müfettiş, heyet karar verene kadar durdurur.",
+      "İşveren altı iş günü içinde iş mahkemesine itiraz edebilir. Mahkeme altı iş günü içinde kesin karar verir. İtiraz kararı durdurmaz, çünkü tehlike dava açılınca kaybolmaz. Bu arada çalışanın ücreti ödenir ya da ücreti düşmeden başka iş verilir."
+     ],
+     "ornek": "İskelenin sol bölümü çökmek üzere, sağ bölüm ayrı ve güvenli. Etkilenecek alan sol bölümse yalnız o bölüm durdurulabilir.",
+     "dikkat": "İdare mahkemesi çeldiricidir; itiraz iş mahkemesine yapılır."
+    }
+   ],
    "temel": [
     "Kaza olursa saklanmaz; üç iş günü içinde Sosyal Güvenlik Kurumuna bildirilir.",
     "Elli kişi ve üstü çalışan yerde, iş de altı aydan uzunsa bir kurul kurulur.",

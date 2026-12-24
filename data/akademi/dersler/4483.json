@@ -8,7 +8,7 @@
   {
    "id": "izin",
    "ad": "Soruşturma izni ve ön inceleme",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "1",
     "2",
@@ -20,6 +20,71 @@
     "8"
    ],
    "amac": "Kimin suçu için kimin izin vereceğini, ihbarın hangi hâlde işleme konmayacağını ve ön incelemenin süresini bilmek.",
+   "anlatim": [
+    {
+     "b": "İzin sistemi neyi korur?",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Memur her gün birilerini memnun etmeyen karar verir. Her kızan kişi memuru hemen sanık yapabilseydi kimse karar veremezdi. Öte yandan memur suç işlerse korunmamalıdır. İzin sistemi bu iki kaygı arasında bir süzgeçtir: önce amir iddiaya bakar, sonra dosya savcıya açılır.",
+      "İki şart ararız. Kişi genel idare esaslarına göre yürütülen asli ve sürekli bir görevde olmalı, suç da görevi sebebiyle işlenmiş olmalıdır. Memurun komşusuyla kavgası görevi sebebiyle değildir, izin aranmaz.",
+      "Ağır cezayı gerektiren suçüstü hâli genel hükümlere bağlıdır. Disiplin işleri de ayrıdır; disiplin cezası için bu izin beklenmez."
+     ],
+     "ornek": "Memurun beyannameyi bilerek geciktirdiği iddiası görevle ilgilidir ve izin yolu konuşulur. Hafta sonu trafikte birini yaralaması görev sebebiyle değilse genel hükümlere tabidir.",
+     "dikkat": "Bazı suçlarda özel kanun izni kaldırır. Rüşvet ve zimmet gibi suçlar için 3628 m.17'ye bak."
+    },
+    {
+     "b": "İzni kim verir?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Memurun çalıştığı yere bak. İlçede kaymakam, ilde ve merkez ilçede vali, bakanlık merkezinde en üst idari amir izin verir. Bölge kuruluşunda ise yetki, görev yapılan ilin valisindedir; bölge müdüründe değildir.",
+      "Cumhurbaşkanı kararıyla atananlarda Cumhurbaşkanı ya da ilgili bakan yetkilidir. Suç tarihindeki görev esas alınır; memurun sonradan başka yere atanması mercii değiştirmez. Ast ile üst birlikteyse üstün mercii karar verir."
+     ],
+     "ornek": "Bölge müdürlüğüne bağlı görev yapan memur, olay günü Edirne'deydi, sonra Mersin'e atandı. İzin için olay günündeki görev yeri esas alınır ve Edirne Valisine bakılır.",
+     "dikkat": "Gümrük ve ticaret bölge müdürlüğü sorusunda doğru anahtar “görev yaptığı ilin valisi”dir."
+    },
+    {
+     "b": "İhbar gelince savcı ne yapar?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Savcı kaybolabilecek delili hemen toplar. Bunun dışında işlem yapmaz, memurun ifadesini almaz; evrakın örneğini göndererek izin ister. Başka görevliler de öğrendikleri suçu izin merciine iletir.",
+      "İhbar soyut olamaz. Kişi ya da olay belli olmalı, ciddi bulguya dayanmalı, ihbarcının doğru adı, imzası ve adresi bulunmalıdır. Bir istisna vardır: iddia kuşku bırakmayan belgeyle ortaya konmuşsa kimlik ve adresin doğruluğu aranmaz. İhbarcının kimliği gizli tutulur."
+     ],
+     "ornek": "“Oradaki herkes rüşvetçi” yazan imzasız kâğıt soyuttur, işleme konmaz. Adsız gelen dosyada tartışmasız resmî belgeler varsa yalnız adsız olduğu için geri çevrilemez."
+    },
+    {
+     "b": "Ön inceleme",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Ön inceleme mahkeme değildir. Amaç, izin vermek için yeterli neden bulunup bulunmadığını görmektir. Yetkili merci bunu kendisi yapabilir, denetim elemanına ya da memurun üstü olan görevlilere yaptırabilir. Kural, inceleyenin aynı kurumdan seçilmesidir.",
+      "Savcının alamadığı ifadeyi bu aşamada ön incelemeci alır. Belgeleri toplar ve görüşünü rapora yazar. Birden çok kişi görevliyse biri başkan olur, ayrı görüşler gerekçesiyle yazılır. Son kararı raporu yazan değil, yetkili merci verir ve gerekçesini gösterir.",
+      "Aynı konuda biten bir ön inceleme varsa yeni başvuru ancak sonucu etkileyecek yeni belgeyle işleme alınabilir."
+     ],
+     "ornek": "İki incelemeci farklı sonuca vardı. Oylama yapılmaz; iki görüş de rapora yazılır, vali kararını verir."
+    },
+    {
+     "b": "Karar süresi ve iznin sınırı",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Merci, suçu öğrendiği günden başlayarak ön inceleme dâhil otuz gün içinde karar verir. Zorunlu hâlde süre bir defa, en çok on beş gün uzar. Yani üst sınır kırk beş gündür.",
+      "İzin olay için verilir, suçun adı için değil. Aynı olayın hukuki adı değişirse yeni izin gerekmez. Olaydan tamamen ayrı bir fiil ortaya çıkarsa yeni izin gerekir."
+     ],
+     "ornek": "Suç 1 Mart'ta öğrenildi. Karar en geç 31 Mart'ta, süre uzatıldıysa en geç 15 Nisan'da verilir. Görevi kötüye kullanma diye başlayan aynı olay sonradan başka suç sayılırsa izin yenilenmez.",
+     "dikkat": "Süre ön incelemenin bittiği günden değil, suçun öğrenildiği günden işler."
+    }
+   ],
    "temel": [
     "Memur görevi yüzünden suç işlediği ileri sürülürse savcı hemen dava açamaz. Önce amirinden izin ister.",
     "Amir dosyaya bakar, gerekirse birine inceletir ve otuz günde “izin veriyorum” ya da “vermiyorum” der.",
@@ -254,6 +319,68 @@
     "15"
    ],
    "amac": "Karara kimin, nereye, kaç günde itiraz edeceğini ve izinden sonra davanın nasıl yürüyeceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kim hangi karara itiraz eder?",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "İtirazı ezberleme, “karar kimin işine gelmedi?” diye sor. İzin verilirse memur yargılanabilir, o itiraz eder. İzin verilmezse savcı işlem yapamaz ve şikâyetçi sonuç alamaz, onlar itiraz eder. İhbar hiç işleme konmazsa şikâyetçi itiraz eder.",
+      "Süre, kararın tebliğinden itibaren on gündür. Karar bu nedenle savcılığa, memura ve varsa şikâyetçiye bildirilir."
+     ],
+     "ornek": "İzin verilmesine ilişkin karar memura 5 Mayıs'ta tebliğ edildi. İtirazın son günü 15 Mayıs'tır."
+    },
+    {
+     "b": "İtirazı hangi yer inceler?",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Çoğu memur için, izin merciinin bulunduğu yerin bölge idare mahkemesi yetkilidir. Cumhurbaşkanı kararıyla atananlar ile Meclis ve Cumhurbaşkanlığı görevlileri, belediye başkanları gibi maddede bentleri sayılanlar için Danıştay İkinci Dairesine gidilir. Cumhurbaşkanlığı bendinde Cumhurbaşkanının verdiği izin bunun dışındadır.",
+      "İtiraz öncelikle incelenir, en geç üç ayda karara bağlanır ve karar kesindir. Memurun işi uzun süre belirsiz kalmasın diye yeni bir basamak konmamıştır."
+     ],
+     "ornek": "İlçede çalışan memur için kaymakam izin verdi. İtiraz, kaymakamlığın bağlı bulunduğu yargı çevresindeki bölge idare mahkemesine yapılır.",
+     "dikkat": "İlk derece idare mahkemesi çeldiricidir; metinde bölge idare mahkemesi yazar."
+    },
+    {
+     "b": "İzin kesinleşince",
+     "m": [
+      "11",
+      "12",
+      "13"
+     ],
+     "p": [
+      "İzne itiraz edilmezse, itiraz reddedilirse ya da izin vermeme kararına yapılan itiraz kabul edilirse yol açılır. Dosya derhâl savcılığa gider ve artık bilinen ceza süreci yürür.",
+      "Kural genel hükümlere göre yetkili savcılık ve mahkemedir. Valide soruşturmayı Yargıtay Cumhuriyet Başsavcısı ya da vekili yapar, davaya Yargıtayın ilgili ceza dairesi bakar. Kaymakamda il Cumhuriyet başsavcısı ya da vekili ile il ağır ceza mahkemesi yetkilidir."
+     ],
+     "ornek": "İzin kesinleşti diye memur suçlu sayılmaz. Yalnız savcının önündeki engel kalkmıştır; savcı yeterli delil bulamazsa dava açmayabilir."
+    },
+    {
+     "b": "Birlikte işlenen suç ve vekil",
+     "m": [
+      "10",
+      "14"
+     ],
+     "p": [
+      "Aynı olay iki mahkemede görülürse çelişen kararlar çıkabilir. Bu yüzden memur olmayan ortak memurla, ast memur üst memurla aynı mahkemede yargılanır. Bağlantı daha üstteki kişinin mahkemesine doğru çeker.",
+      "Vekil olarak görev yapan kişi, asıl görevlinin bağlı olduğu usule bağlıdır. Koltukta geçici oturması usulü değiştirmez."
+     ],
+     "ornek": "Kaymakam vekili hakkında kaymakam için geçerli usul uygulanır."
+    },
+    {
+     "b": "Uydurma ihbarın bedeli",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Şikâyet hakkı iftira hakkı değildir. İhbar, kişiyi mağdur etmek için uydurma bir suç yükleyerek yapılmışsa ve bu soruşturma ya da yargılama sonunda anlaşılırsa savcılık kendiliğinden harekete geçer.",
+      "Memur ayrıca savcılığa başvurabilir ve genel hükümlere göre tazminat davası açabilir. Bu yollar birbirine bağlı değildir."
+     ],
+     "ornek": "Şikâyetçi yanılmış ama gerçek bir olaya dayanmışsa durum farklıdır. Maddenin aradığı, mağdur etme amacı ve uydurma suç isnadıdır.",
+     "dikkat": "“Delil yetersizliği çıktı, şikâyetçi otomatik suçludur” sonucu çıkarılamaz."
+    }
+   ],
    "temel": [
     "İzin verilirse memur, verilmezse savcı ya da şikâyetçi itiraz eder. Herkes kendi aleyhine olan karara karşı çıkar.",
     "İtiraz on gün içinde yapılır. Çoğu memur için bölge idare mahkemesi, üst düzey için Danıştay İkinci Dairesi bakar.",
