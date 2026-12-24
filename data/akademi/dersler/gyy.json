@@ -25,6 +25,85 @@
     "19"
    ],
    "amac": "Gireceğin sınavın kurallarını sürelerine ve puanlarına kadar bilmek.",
+   "anlatim": [
+    {
+     "b": "Önce hedefini doğru sınıfa koy",
+     "m": [
+      "3",
+      "4",
+      "5",
+      "18"
+     ],
+     "p": [
+      "Görevde yükselme bulunduğun kadrodan daha üst bir göreve sınavla geçmektir. Unvan değişikliği ise öğreniminle kazandığın mühendis, avukat ya da kimyager gibi bir unvanın kadrosuna geçmektir.",
+      "Bu ayrım aranacak şartı değiştirir. Görevde yükselmede hangi kadroda ne kadar çalıştığın önemlidir; unvan değişikliğinde öğreniminle o unvanı kazanmış olman öne çıkar."
+     ],
+     "ornek": "Memur şef olmak istiyorsa görevde yükselme. Memurken bilgisayar mühendisliğini bitirip mühendis kadrosu istiyorsa unvan değişikliği.",
+     "dikkat": "Unvan değişikliğinde de sınavın usul kuralları görevde yükselmedekiyle aynıdır; değişen, aranan şarttır."
+    },
+    {
+     "b": "Başvuru günü şartlarını kontrol et",
+     "m": [
+      "7",
+      "8",
+      "11"
+     ],
+     "p": [
+      "Sınav günü değil son başvuru günü esas alınır. Genel şartlar yanında istediğin unvanın öğrenim ve hizmet şartı bulunur. İlanda birden çok kadro uygun görünse de yalnız bir unvana başvurabilirsin.",
+      "Duyuru sınavdan en az kırk beş gün önce yapılır, başvuru en az on gün açık kalır. Aday memur başvuramaz. Aylıksız izinde olmak ise sınava girmeyi tek başına engellemez."
+     ],
+     "ornek": "Son başvuru 20 Mayıs, iki yıllık hizmetin 2 Haziran'da doluyorsa sınav temmuzda olsa bile başvuru şartını taşımıyorsun.",
+     "dikkat": "Şart, sınav gününde değil son başvuru gününde tamamlanmış olmalıdır."
+    },
+    {
+     "b": "60, 70 ve sıralama",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Yazılıda en az altmış alırsın ve en yüksek puandan başlanarak kadronun beş katı içine girersen sözlüye çağrılırsın. Sözlüde en az yetmiş aranır. Başarı puanı ikisinin ortalamasıdır.",
+      "Barajı geçmek atanmak demek değildir. Boş kadro sayısı kadar aday sıralamadan alınır. Eşitlikte önce hizmet süresi, sonra daha üst öğrenim ve sonra mezuniyet notu karşılaştırılır."
+     ],
+     "ornek": "Yazılı 82, sözlü 76 ise başarı puanı (82 + 76) ÷ 2 = 79'dur. Dört kadro varsa sözlüye yirminci sıraya kadar aday çağrılır; yirminci sıradakiyle aynı yazılı puanı alanlar da gelir.",
+     "dikkat": "60 yazılının, 70 sözlünün barajıdır."
+    },
+    {
+     "b": "Sonuç yanlışsa ne yaparım?",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "İlandan sonraki beş iş günü içinde yazılı itiraz edersin. Hatalı soru bulunursa yalnız itiraz edene puan verilmez. O sorunun puanı öbür sorulara dağıtılır ve değerlendirme herkes için yeniden yapılır.",
+      "Sonuç internet sitesinde ilan edilince ayrıca tebligat beklemezsin. Süreyi ilan günü üzerinden kendin izlemelisin."
+     ],
+     "ornek": "Yüz soruluk sınavda dört soru iptal edildi. Dört puan kaybolmaz; kalan 96 sorunun her biri yaklaşık 1,0417 puan olur. 72 doğru yapanın puanı 75'tir.",
+     "dikkat": "Bir soru iptal edilince herkese o sorudan tam puan verilmez."
+    },
+    {
+     "b": "Atama ve yedek liste",
+     "m": [
+      "13",
+      "15"
+     ],
+     "p": [
+      "Liste kesinleşince ilan edilen kadro sayısı kadar atama en geç otuz günde yapılır. Şartı baştan taşımadığı sonradan anlaşılan kişinin sınavı geçersiz sayılır; başarılı olması eksik şartı kapatmaz.",
+      "Yedekler ancak boşalma olursa sıraya girer. Bu imkân liste kesinleştikten sonra en çok altı ay sürer ve aynı unvan için yeni sınav duyurusu yapılırsa biter."
+     ],
+     "ornek": "Asıl aday göreve başlamadı. Liste 1 Mart'ta kesinleştiyse yedekten atama 1 Eylül'e kadar düşünülebilir; ağustosta yeni sınav duyurulursa bu imkân daha erken biter."
+    },
+    {
+     "b": "Kurul nasıl tarafsız kalır?",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Sınav kurulu beş asıl ve beş yedek üyeden oluşur ve tam kadroyla toplanır. Çekimser oy yoktur. Üyenin eşi ya da ikinci dereceye kadar hısımı sınava giriyorsa o üye görev alamaz.",
+      "Kurul yalnız soruları hazırlamaz; puanlama, sıralama ve itirazlardan da sorumludur."
+     ],
+     "ornek": "Kurul üyesinin kardeşi sınava giriyor. Kardeş ikinci derece hısım olduğundan üye çekilir, yerine yedek üye gelir."
+    }
+   ],
    "temel": [
     "Daha üst bir göreve geçmek için önce yazılı, sonra sözlü sınava girersin.",
     "Yazılıda 60, sözlüde 70 almak gerekir. İkisinin ortalaması başarı puanındır.",

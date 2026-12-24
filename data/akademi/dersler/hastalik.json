@@ -18,6 +18,71 @@
     "10"
    ],
    "amac": "Rapor sürelerini, raporu kimin verebileceğini ve refakat izninin koşullarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Rapor geldi, ilk iki kontrol",
+     "m": [
+      "5",
+      "7"
+     ],
+     "p": [
+      "Önce raporu kimin düzenlediğine bakılır. SGK ile sözleşmeli hekimin raporu esas yoldur. Sözleşmesi olmayan hekimin raporu on günü geçmiyorsa sözleşmeli hekime, geçiyorsa sözleşmeli kurumun sağlık kuruluna onaylatılır.",
+      "Sonra teslim süresi kontrol edilir. Memur raporu en geç düzenlendiği günü izleyen gün mesai bitimine kadar disiplin amirine ulaştırır. Elektronik örnek yeterli olabilir, rapor bitiminde aslı da verilir."
+     ],
+     "ornek": "Rapor 14 Ekim'de düzenlendi. Örneği en geç 15 Ekim mesai bitiminde amire ulaşmalıdır; raporun son günü beklenmez.",
+     "dikkat": "Raporun geçerliliği ile zamanında ulaştırılması ayrı konulardır."
+    },
+    {
+     "b": "Tek hekimde 10 ve 40",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Tek hekim bir defada en çok on gün verebilir. Kontrol öngörülmüşse kontrolden sonra on gün daha verilebilir; daha uzun dinlenme sağlık kurulu ister. Bir yılda bütün tek hekim raporları toplanır ve kırk gün sınırına bakılır.",
+      "Aile hekiminin raporu da tek hekim raporudur. Farklı hastanelerden alınmış olması yıllık sayacı yeniden başlatmaz."
+     ],
+     "ornek": "Memur yıl içinde 10, 8, 10 ve 7 gün tek hekim raporu aldı. Toplam 35'tir. Yeni tek hekim raporunda yalnız 5 günlük pay kalır; aşan süre için sağlık kurulu yolu gerekir.",
+     "dikkat": "On gün tek seferin, kırk gün takvim yılının sınırıdır."
+    },
+    {
+     "b": "Uzun hastalıkta izin süresi",
+     "m": [
+      "6",
+      "9"
+     ],
+     "p": [
+      "Kanser, verem ve akıl hastalığı gibi uzun tedavide on sekiz aya, öbür hastalıklarda on iki aya kadar izin verilir. Süre sonunda hastalık sürüyorsa kurul raporuyla aynı süre kadar uzatılabilir. Bundan sonra da iyileşme yoksa emeklilik hükümleri gelir.",
+      "Aynı hastalık için aralıklı kullanılan izinler, araları bir yıldan kısaysa birlikte hesaplanır. Azami izni bitiren kişinin işe dönebilmesi için iyileştiğini gösteren sağlık kurulu raporu istenir."
+     ],
+     "ornek": "Memur aynı hastalıktan 7 ay izin kullandı, 5 ay çalıştı ve yeniden hastalandı. Araları bir yıldan kısa olduğu için ilk 7 ay hesaba katılır; 12 aylık ilk süreden geriye 5 ay kalır.",
+     "dikkat": "Görev kazası ya da saldırıda ölçü iyileşinceye kadar izindir."
+    },
+    {
+     "b": "Yıllık izinde hastalanırsam",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Hastalık izni ile yıllık izin iki ayrı haktır. Rapor yıllık izin bitmeden sona ererse kalan yıllık izin sürer. Rapor yıllık izni aşarsa memur rapor bitince göreve başlar, tatili kendiliğinden uzatmaz.",
+      "Hastalık nedeniyle kullanılamayan yıllık izin sonradan 657'nin kurallarına göre kullandırılır. İzin yanmaz, ama memur bunu kendisi hemen kullanamaz."
+     ],
+     "ornek": "Yıllık izin 1–20 Temmuz. Rapor 5–10 Temmuz ise memur 20 Temmuz'a kadar izinli kalır. Rapor 16–25 Temmuz ise 26 Temmuz'da göreve başlar.",
+     "dikkat": "Raporun bitişine kalan yıllık izin gününü kendiliğinden ekleme."
+    },
+    {
+     "b": "Yakınına refakat",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Bakmakla yükümlü olunan ana, baba, eş veya çocuk ağır kaza geçirmiş ya da uzun tedavi görüyorsa refakat izni istenebilir. Bakmakla yükümlü olunmayan ana, baba, eş, çocuk ve kardeşte ise refakat edilmediğinde hayatın tehlikeye girmesi aranır.",
+      "Sağlık kurulu raporunda en çok üç aylık süre gösterilir ve gerekirse aynı kadar uzatılır. Toplam altı aydır. Aynı hasta için iki kardeş memur aynı dönemde birlikte izin alamaz.",
+      "Hasta iyileşirse iznin bitimi beklenmeden göreve dönülür; iznin nedeni ortadan kalkmıştır."
+     ],
+     "ornek": "Üç aylık refakat izninin ikinci ayında hasta iyileşti. Memur kalan bir ayı kullanmaya devam edemez.",
+     "dikkat": "Refakatte tek hekim raporu değil, sağlık kurulu raporu gerekir."
+    }
+   ],
    "temel": [
     "Hasta olan memur, raporunda yazan süre kadar izinli sayılır. Aylığı ve hakları korunur.",
     "Tek hekimin verebileceği rapor sınırlıdır. Sınır aşılırsa sağlık kurulu devreye girer.",

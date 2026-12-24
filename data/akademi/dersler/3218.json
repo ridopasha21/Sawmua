@@ -22,6 +22,75 @@
     "12"
    ],
    "amac": "Serbest bölgenin neden hem Türkiye’nin içinde hem gümrük bakımından dışında sayıldığını anlamak.",
+   "anlatim": [
+    {
+     "b": "İçeride mi, dışarıda mı?",
+     "m": [
+      "1",
+      "6"
+     ],
+     "p": [
+      "Serbest bölge Türkiye toprağıdır; polis, ceza hukuku ve devletin egemenliği devam eder. Ancak ithalat vergisi, ticaret politikası önlemi ve kambiyo konularında gümrük bölgesinin dışında kabul edilir. Bu iki cümle çelişmez, çünkü ikinci cümle yalnız sayılan konular içindir.",
+      "Amaç ihracata dönük üretimi, yatırımı ve teknoloji girişini kolaylaştırmaktır. Eşya vergisi ödenmeden bölgede tutulur; Türkiye'nin iç pazarına geçince gümrük yönü ortaya çıkar."
+     ],
+     "ornek": "Çin'den gelen makine bölgede vergisiz bekleyebilir. Aynı makine Bursa'daki fabrikaya satılırsa Türkiye'ye ithal ediliyormuş gibi işlem görür.",
+     "dikkat": "“Dışında sayılır” sözünü bütün kanunlara yayma."
+    },
+    {
+     "b": "Kuran, işleten ve çalışan",
+     "m": [
+      "2",
+      "3",
+      "5"
+     ],
+     "p": [
+      "Bölgenin yerini ve sınırını Cumhurbaşkanı belirler. Kamu kurumu ya da yerli ve yabancı kişi bölgeyi kurup işletebilir, bunun için de Cumhurbaşkanı izin verir.",
+      "İşletici bölgeye hizmet verir. Kullanıcı ise ruhsat alarak orada kendi işini yapan kişidir. Bunu bir çarşı gibi düşünebilirsin: işletici çarşıyı yönetir, kullanıcı dükkânını çalıştırır.",
+      "Hazinenin özel mülkiyetindeki taşınmazda yatırımcı kullanıcı için kırk dokuz yıla kadar irtifak hakkı kurulabilir. Uzun süre, yatırımın kendini geri ödemesine zaman tanır."
+     ],
+     "ornek": "Bölgede yalnız depo kiralayıp ruhsatla ticaret yapan firma kullanıcıdır. Yolları, liman hizmetini ve ortak düzeni sağlayan firma işleticidir.",
+     "dikkat": "Bölgeyi kurma izni ile bölgede çalışma ruhsatı ayrı makam ve işlemlerdir."
+    },
+    {
+     "b": "Ücretin yönünü çöz",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Yurt dışından bölgeye gelen malda CIF değerin binde biri alınır. Bölgeden Türkiye'ye çıkan malda FOB değerin binde dokuzu alınır. Mal iç pazara yaklaştıkça oran yükselir.",
+      "Kural her harekete uygulanmaz. Yatırım safhasında kullanılan mal, geçici getirilen araç ya da fason üretim için gelen mal gibi istisnalar vardır. Hesaptan önce istisnaya bakılır."
+     ],
+     "ornek": "100.000 dolar CIF kıymetli mal yurt dışından bölgeye girerse ücret 100 dolar olur. Aynı tutarda FOB değerli mal bölgeden Türkiye'ye çıkarsa ücret 900 dolardır.",
+     "dikkat": "Binde bir CIF ile, binde dokuz FOB ile eşleşir."
+    },
+    {
+     "b": "Hangi yönde dış ticaret var?",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Serbest bölge ile Türkiye arasındaki ticaret dış ticaret rejimine tabidir. Bölgeden yurt dışına ya da başka serbest bölgeye yapılan ticarette bu rejim uygulanmaz.",
+      "Türkiye'den bölgeye gönderilen, bedeli 5.000 doları geçmeyen Türk malı isteğe bağlı olarak ihracat işlemi dışında bırakılabilir. Büyük işlemlerin formalitesini küçük ihtiyaçlara yüklememek amaçlanır.",
+      "Ödemelerde kural dövizdir; Cumhurbaşkanı Türk lirasıyla ödeme yapılmasına karar verebilir."
+     ],
+     "ornek": "Bölgedeki fabrikaya 3.000 dolarlık Türk malı kırtasiye satıldı. İhracat işlemi yapmak isteğe bağlıdır. 8.000 dolarlık satışta bu kolaylık yoktur.",
+     "dikkat": "İhracat işlemi yapılmazsa ihracata bağlı haklar da ayrıca düşünülmelidir."
+    },
+    {
+     "b": "Bölgede uygulanmayan ve uygulanan kurallar",
+     "m": [
+      "5",
+      "10",
+      "12"
+     ],
+     "p": [
+      "Bazı kanunlar bölgede uygulanmaz, ancak bölge hukuksuz bir alan değildir. Çalışanların sosyal güvenliğinde Türkiye'nin kuralları geçerlidir. Yabancı yönetici ve nitelikli personel çalıştırılabilir; esasları yönetmelik gösterir.",
+      "Asayişi polis sağlar. Belediye Kanununun tamamı da dışarıda bırakılmış değildir; su, kanalizasyon ve yangın gibi konularla ilgili bazı hükümler sürer."
+     ],
+     "ornek": "Bölgedeki firma yabancı mühendis çalıştırdığında “burası gümrük dışı” diyerek sosyal güvenlik yükümlülüğünden kaçınamaz."
+    }
+   ],
    "temel": [
     "Serbest bölge, Türkiye toprağıdır ama gümrük vergisi bakımından dışarısı gibi davranılır.",
     "Amaç ihracatı, yatırımı ve teknolojiyi artırmaktır.",
