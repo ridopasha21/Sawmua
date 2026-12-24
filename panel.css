@@ -5,7 +5,16 @@
 --isik:#ffffff14;--kenar:#40595d;--shadow:inset 0 1px 0 var(--isik),0 1px 0 #05090a,0 14px 28px -16px #000c;--shadow-ust:inset 0 1px 0 #ffffff24,0 2px 0 #05090a,0 26px 44px -20px #000;--tus:linear-gradient(#2a3f44,#1e2f33);--tus-alt:#0a1214;--oyuk:inset 0 1px 4px #0009,0 1px 0 #ffffff0d;--konsol:linear-gradient(165deg,#1c363b,#101f23 46%,#0b1619)}
 *{box-sizing:border-box}
 html{scroll-padding-top:14px}
-body{margin:0;background:linear-gradient(var(--bg2),var(--bg) 420px) fixed var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+/* Times New Roman bulunmayan cihazlarda ölçüsü aynı olan Tinos (SIL OFL) yüklenir. */
+@font-face{font-family:Tinos;font-style:normal;font-weight:400;font-display:swap;src:url(./yazi/tinos-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+@font-face{font-family:Tinos;font-style:normal;font-weight:400;font-display:swap;src:url(./yazi/tinos-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+20BA}
+@font-face{font-family:Tinos;font-style:italic;font-weight:400;font-display:swap;src:url(./yazi/tinos-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+@font-face{font-family:Tinos;font-style:italic;font-weight:400;font-display:swap;src:url(./yazi/tinos-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+20BA}
+@font-face{font-family:Tinos;font-style:normal;font-weight:700;font-display:swap;src:url(./yazi/tinos-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+@font-face{font-family:Tinos;font-style:normal;font-weight:700;font-display:swap;src:url(./yazi/tinos-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+20BA}
+@font-face{font-family:Tinos;font-style:italic;font-weight:700;font-display:swap;src:url(./yazi/tinos-latin-700-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+@font-face{font-family:Tinos;font-style:italic;font-weight:700;font-display:swap;src:url(./yazi/tinos-latin-ext-700-italic.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+20BA}
+body{margin:0;background:linear-gradient(var(--bg2),var(--bg) 420px) fixed var(--bg);color:var(--fg);font:15px/1.55 "Times New Roman",Times,Tinos,serif;font-size-adjust:.5}
 [hidden]{display:none!important}
 table,td,th,input[type=number],.num{font-variant-numeric:tabular-nums}
 
