@@ -1,0 +1,1037 @@
+{
+ "id": "tahsilat",
+ "ad": "Tahsilat İşlemleri Tebliği (Seri No: 2)",
+ "kisa": "Tahsilat",
+ "belge": "9.5.19313",
+ "aciklama": "Ek tahakkuk, para cezası, itiraz, gecikme faizi, taksitlendirme, geri verme ve terkin.",
+ "konular": [
+  {
+   "id": "tahakkuk",
+   "ad": "Ek tahakkuk ve ceza kararı",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Eksik alınan verginin nasıl isteneceğini, kime yazılacağını ve zamanaşımını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Vergi neden sonradan istenir?",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "Eşya çekildikten sonra yapılan kontrolde kodun, kıymetin veya menşein yanlış olduğu anlaşılabilir. Alınmayan ya da eksik alınan tutar ek tahakkukla istenir.",
+      "Çok küçük tutarlar için bu yol işletilmez; 6183 sayılı Kanun m.106’daki sınırın altındaki vergi aslı için ek tahakkuk yapılmaz ve ona bağlı ceza da kesilmez. Şartlı muafiyette vergi baştan tahakkuk ettirilip teminata bağlandığı için ihlalde yeniden tahakkuk yapılmaz."
+     ]
+    },
+    {
+     "b": "Müşavir ne zaman birlikte sorumlu?",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Dolaylı temsilde müşavir kendi adına, müşterisi hesabına beyanda bulunur. Yine de her hatanın bedelini ödemez. Ölçü şudur: yanlışı biliyor muydu ya da mesleği gereği bilmesi gerekir miydi?",
+      "Tebliğ örnek hâller sayar: beyanname elindeki belgeye uymuyorsa, belgeler birbiriyle çelişiyor ve araştırmamışsa, belgenin sahteliği ilk bakışta anlaşılıyorsa sorumluluk doğar."
+     ],
+     "ornek": "Faturada 12.000 euro yazarken müşavir beyannameye 2.000 euro yazdı. Belgeye uymayan beyan olduğundan birlikte sorumlu olur. Üreticinin gizlediği bir kimyasal ancak tahlille anlaşılıyorsa durum farklıdır."
+    },
+    {
+     "b": "Ceza ve iştirak",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Para cezasını gümrük idare amiri veya yardımcısı verir. Yazıda hangi yere, kaç gün içinde itiraz edileceği açıkça belirtilir.",
+      "Müşavire de ceza vermek için ortaklık, yani iştirak gerekir. İştirakte bilerek ve isteyerek davranma aranır."
+     ],
+     "dikkat": "Vergi için “bilmesi gerekirdi” yeter. Cezada iştirak için kasıt gerekir."
+    },
+    {
+     "b": "Üç yıl ve istisnası",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Vergi, yükümlülüğün doğduğu tarihten itibaren üç yıl içinde tahakkuk ettirilmelidir. İdare bu süreye kendiliğinden bakar; yükümlünün söylemesi gerekmez.",
+      "Olay kaçakçılık gibi bir suçsa ve ceza davası açılmışsa daha uzun olan ceza zamanaşımı uygulanır. Vergiye bağlı para cezası da verginin süresini izler."
+     ],
+     "ornek": "Yükümlülük 14 Mart 2024’te doğdu. Suç söz konusu değilse vergi 14 Mart 2027’ye kadar tahakkuk ettirilebilir."
+    }
+   ],
+   "temel": [
+    "Bazen vergi hiç alınmamış ya da eksik alınmıştır. Sonradan istenen vergiye ek tahakkuk denir.",
+    "Yazı önce asıl yükümlüye gider. Gümrük müşaviri ancak belirli durumlarda birlikte sorumlu olur.",
+    "Üç yıl geçtikten sonra kural olarak vergi istenmez."
+   ],
+   "sinav": [
+    "Ek tahakkuk 7201 sayılı Tebligat Kanunu’na göre tebliğ edilir (m.5).",
+    "Birden çok sorumlu varsa her birine ayrı ayrı tebliğ edilir (m.5).",
+    "Dolaylı temsilci, verilerin yanlış olduğunu biliyor ya da mesleği gereği bilmesi gerekiyorsa birlikte sorumludur (m.6).",
+    "Para cezasını gümrük idare amiri veya yardımcısı kararlaştırır (m.7).",
+    "Tahakkuk zamanaşımı üç yıldır (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Yükümlülerden biri borcu öderse öbürlerinin yükümlülüğü de biter."
+    },
+    {
+     "m": "6",
+     "p": "Asıl yükümlü onaylanmış kişi ise, yeterli teminatı varsa veya eşya teslim edilmeden kendisine tebligat yapılmışsa dolaylı temsilciye ayrıca tebligat yapılmaz."
+    },
+    {
+     "m": "8",
+     "p": "Cezada iştirak için fiilin kasten işlenmesi gerekir; dikkatsizlik yetmez."
+    },
+    {
+     "m": "9",
+     "p": "Fiil suç oluşturuyor ve ceza davası açılmışsa, ceza kanunundaki daha uzun süre uygulanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç yıl nereye uygulanır?",
+     "basliklar": [
+      "Alacak",
+      "Zamanaşımı"
+     ],
+     "satirlar": [
+      [
+       "Gümrük vergisi",
+       "Yükümlülük doğduktan sonra 3 yıl"
+      ],
+      [
+       "Vergiye bağlı para cezası",
+       "Verginin süresiyle aynı"
+      ],
+      [
+       "Vergiye bağlı olmayan ceza",
+       "5326 sayılı Kanun m.20"
+      ],
+      [
+       "Suç davası açılmışsa vergi",
+       "Kanundaki daha uzun süre"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "üç yıl içinde tahakkuk ettirilmeyen gümrük vergileri, bu süre dolduktan sonra ilgilisinden istenmez",
+     "anlam": "Tahakkuk zamanaşımı."
+    },
+    {
+     "m": "5",
+     "f": "4",
+     "alinti": "diğer yükümlüler açısından da yükümlülük sona erer",
+     "anlam": "Tek ödeme yeter."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "kasıtla yani bilerek ve istenilerek işlenmiş olması gerekir",
+     "anlam": "İştirakin koşulu."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "gümrük idare amirleri veya yardımcıları tarafından karara bağlanır",
+     "anlam": "Cezaya kim karar verir?"
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tahsilat-tahakkuk-k1",
+     "deste": "sure",
+     "on": "Tahakkuk zamanaşımı?",
+     "arka": "3 yıl",
+     "m": "9"
+    },
+    {
+     "id": "tahsilat-tahakkuk-k2",
+     "deste": "makam",
+     "on": "Para cezasına kim karar verir?",
+     "arka": "Gümrük idare amiri veya yardımcısı",
+     "m": "7"
+    },
+    {
+     "id": "tahsilat-tahakkuk-k3",
+     "deste": "kavram",
+     "on": "İştirakte hangi kusur aranır?",
+     "arka": "Kasıt",
+     "m": "8"
+    },
+    {
+     "id": "tahsilat-tahakkuk-k4",
+     "deste": "kavram",
+     "on": "Asıl yükümlü kimdir?",
+     "arka": "Hesabına beyanda bulunulan kişi",
+     "m": "3"
+    },
+    {
+     "id": "tahsilat-tahakkuk-k5",
+     "deste": "kavram",
+     "on": "Biri öderse öbürü?",
+     "arka": "Yükümlülüğü sona erer",
+     "m": "5"
+    },
+    {
+     "id": "tahsilat-tahakkuk-k6",
+     "deste": "kavram",
+     "on": "Zamanaşımını idare kendiliğinden dikkate alır mı?",
+     "arka": "Evet",
+     "m": "9"
+    },
+    {
+     "id": "tahsilat-tahakkuk-k7",
+     "deste": "kavram",
+     "on": "Dava açılması zamanaşımını ne yapar?",
+     "arka": "Durdurur",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Müşavir de sorumlu mu?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İşlem dolaylı temsille mi yapıldı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "x"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Müşavir verinin yanlış olduğunu biliyor ya da mesleği gereği bilmesi gerekiyor muydu?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Tebligatı gereksiz kılan durum var mı (statü belgesi, yeterli teminat, teslimden önce tebliğ)?",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "Hayır",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Muhatap, adına ve hesabına beyanda bulunulan kişidir.",
+      "m": "3"
+     },
+     "y": {
+      "sonuc": "Yalnız asıl yükümlüye tebliğ edilir.",
+      "m": "6"
+     },
+     "z": {
+      "sonuc": "Müşavire ayrıca tebligat yapılmaz.",
+      "m": "6"
+     },
+     "w": {
+      "sonuc": "İkisine de aynı anda tebliğ edilir.",
+      "m": "5"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Bilen veya bilmesi gereken müşavir borca ortak olur."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Vergide 3 yıl; bağlı ceza vergisini izler."
+    }
+   ],
+   "tuzak": [
+    "Müşavirin her eksik vergide sorumlu olduğu düşüncesi yanlıştır.",
+    "Sorumluluk için bilmesi gerekmesi yeterlidir; cezada iştirak için kasıt aranır."
+   ]
+  },
+  {
+   "id": "itiraz",
+   "ad": "İtiraz, kesinleşme ve gecikme",
+   "dk": 25,
+   "maddeler": [
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "amac": "İtiraz süresini, alacağın ne zaman kesinleştiğini ve faiz ile zam hesabını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İtiraz: önce idareye",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Karar tebliğ edilince on beş gün içinde bir üst makama dilekçe verilir. Üst makam yoksa aynı makama yazılır. İdare otuz gün içinde karar verir; yetişmezse nedenini ve ek süreyi bildirir."
+     ],
+     "ornek": "Tebliğ 4 Mayıs. On beş gün 19 Mayıs’ta dolar; o gün resmî tatil olduğundan süre izleyen iş gününe uzar.",
+     "dikkat": "Mahkemenin Kabahatler Kanunu’na göre verdiği cezaya karşı bu itiraz yolu kullanılmaz."
+    },
+    {
+     "b": "Borç ne zaman kesinleşir?",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Kesinleşme, artık tartışılamaz hâle gelmektir. İtiraz yoksa on beş günün bitiminde olur. İtiraz reddedilir ve dava açılmazsa dava süresinin bitiminde olur. Uzlaşılırsa uzlaşılan tutar kesinleşir."
+     ]
+    },
+    {
+     "b": "Faiz ve gecikme zammı",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "İki dönem vardır. Birincisi, verginin doğduğu günden kesinleştiği güne kadardır; burada gecikme zammı oranında faiz alınır. İkincisi, ödeme süresi geçtikten sonradır; burada gecikme zammı alınır.",
+      "Neden iki ayrı ad? İlkinde borç henüz kesin değildir; ikincisinde borçlu kesinleşmiş borcu ödememiştir."
+     ],
+     "ornek": "Aylık oranı %3 varsayalım. 100.000 TL için 50 günlük faiz: 100.000 × (3 × 12) × 50 ÷ 36.000 = 5.000 TL. Vade geçtikten 2 ay 10 gün sonra ödenirse zam: 2 ay için 6.000, 10 gün için 1.000, toplam 7.000 TL.",
+     "dikkat": "Oran zaman zaman değişir. Buradaki %3 yalnız hesap örneğidir."
+    },
+    {
+     "b": "Cezada farklı kurallar",
+     "m": [
+      "14",
+      "15"
+     ],
+     "p": [
+      "Para cezasına faiz de zam da işlemez. Ödeme süresi içinde istenirse, ilki peşin olmak üzere bir yıl içinde dört eşit taksitle ödenebilir.",
+      "Yükümlü ölürse vergi borcu mirası kabul edenlere payları kadar geçer. Ceza ise kişiseldir ve sona erer."
+     ]
+    }
+   ],
+   "temel": [
+    "Yazıyı alan kişi katılmıyorsa itiraz eder.",
+    "İtiraz edilmezse borç kesinleşir ve ödenmesi gerekir.",
+    "Geç ödemenin bedeli vardır; para cezasında ise faiz ve zam uygulanmaz."
+   ],
+   "sinav": [
+    "İtiraz süresi tebliğden itibaren on beş gündür (m.12).",
+    "İtiraz üst makama, üst makam yoksa aynı makama yapılır (m.12).",
+    "İtiraz otuz gün içinde sonuçlandırılır (m.12).",
+    "Yükümlülük başlangıcından kesinleşmeye kadar gecikme zammı oranında faiz işler (m.15).",
+    "Para cezalarına faiz ve gecikme zammı uygulanmaz (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Müşavir uzlaşma, yükümlü itiraz isterse itiraz uzlaşma sonucunu bekler."
+    },
+    {
+     "m": "14",
+     "p": "Yükümlü ölürse vergi borcu mirası reddetmeyen mirasçılara payları oranında geçer; para cezası geçmez."
+    },
+    {
+     "m": "14",
+     "p": "Zamanaşımına uğramış borcu yükümlü kendi isteğiyle öderse ödeme kabul edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Faiz ile zam",
+     "basliklar": [
+      "Konu",
+      "Gecikme zammı oranında faiz",
+      "Gecikme zammı"
+     ],
+     "satirlar": [
+      [
+       "Ne zaman?",
+       "Yükümlülük başlangıcından kesinleşmeye kadar",
+       "Vade bittikten sonra ödemeye kadar"
+      ],
+      [
+       "Nasıl?",
+       "Yıllık orana çevrilir, güne göre",
+       "Her ay ayrı, artan günler günlük"
+      ],
+      [
+       "Para cezasında?",
+       "Uygulanmaz",
+       "Uygulanmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "tebliğ tarihinden itibaren on beş gün içinde bir üst makama, üst makam yoksa aynı makama",
+     "anlam": "İtiraz süresi ve yeri."
+    },
+    {
+     "m": "12",
+     "f": "4",
+     "alinti": "otuz gün içerisinde sonuçlandırılması gerekmekle birlikte",
+     "anlam": "İdarenin süresi."
+    },
+    {
+     "m": "15",
+     "f": "5",
+     "alinti": "idari para cezalarına gecikme zammı oranında faiz ve gecikme zammı uygulanmaz",
+     "anlam": "Cezada faiz yok."
+    },
+    {
+     "m": "14",
+     "f": "6",
+     "alinti": "bu cezalar mirasçılarından takip edilmez",
+     "anlam": "Ceza mirasçıya geçmez."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tahsilat-itiraz-k1",
+     "deste": "sure",
+     "on": "İtiraz süresi?",
+     "arka": "15 gün",
+     "m": "12"
+    },
+    {
+     "id": "tahsilat-itiraz-k2",
+     "deste": "sure",
+     "on": "İtirazın sonuçlanması?",
+     "arka": "30 gün",
+     "m": "12"
+    },
+    {
+     "id": "tahsilat-itiraz-k3",
+     "deste": "kavram",
+     "on": "İtiraz edilmezse ne zaman kesinleşir?",
+     "arka": "15 günün bitiminde",
+     "m": "13"
+    },
+    {
+     "id": "tahsilat-itiraz-k4",
+     "deste": "kavram",
+     "on": "Para cezasına faiz işler mi?",
+     "arka": "Hayır",
+     "m": "15"
+    },
+    {
+     "id": "tahsilat-itiraz-k5",
+     "deste": "kavram",
+     "on": "Ölen yükümlünün para cezası?",
+     "arka": "Mirasçıdan istenmez",
+     "m": "14"
+    },
+    {
+     "id": "tahsilat-itiraz-k6",
+     "deste": "kavram",
+     "on": "Uzlaşılırsa alacak hangi tutarda kesinleşir?",
+     "arka": "Uzlaşılan tutarda",
+     "m": "13"
+    },
+    {
+     "id": "tahsilat-itiraz-k7",
+     "deste": "sayi",
+     "on": "Para cezası kaç taksitte ödenebilir?",
+     "arka": "1 yıl içinde 4 eşit taksit",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Karardan kesinleşmeye",
+    "olaylar": [
+     {
+      "sure": "0",
+      "ad": "Tebliğ",
+      "ayrinti": "Karar yükümlüye ulaşır (m.5)."
+     },
+     {
+      "sure": "15 gün",
+      "ad": "İtiraz süresi",
+      "ayrinti": "İtiraz yoksa bu sürenin sonunda kesinleşir (m.13)."
+     },
+     {
+      "sure": "30 gün",
+      "ad": "İtirazın incelenmesi",
+      "ayrinti": "Yetişmezse gerekçe ve ek süre bildirilir (m.12)."
+     },
+     {
+      "sure": "Dava süresi",
+      "ad": "İdari yargı",
+      "ayrinti": "İtiraz reddedilir ve dava açılmazsa sürenin sonunda kesinleşir (m.13)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 gün itiraz, 30 gün cevap, 1 yılda 4 taksit."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Vergi mirasla gider, ceza mezarda kalır."
+    }
+   ],
+   "tuzak": [
+    "Faiz ve zam aynı dönemi kapsamaz.",
+    "İtiraz dilekçesi doğrudan mahkemeye verilmez; önce idareye yapılır."
+   ]
+  },
+  {
+   "id": "tecil",
+   "ad": "Erteleme, tecil ve taksit",
+   "dk": 25,
+   "maddeler": [
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "26",
+    "27"
+   ],
+   "amac": "Ödeyemeyen yükümlüye tanınan yolları ve bunların koşullarını ayırt etmek.",
+   "anlatim": [
+    {
+     "b": "Kısa yol: otuz gün",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Yükümlü, on beş günlük ödeme süresi içinde ve teminat vererek erteleme isteyebilir. Süre başvurudan itibaren en çok otuz gündür ve tecil faizi alınır."
+     ]
+    },
+    {
+     "b": "Uzun yol: taksit",
+     "m": [
+      "18",
+      "19",
+      "20",
+      "23"
+     ],
+     "p": [
+      "Sonradan istenen vergi ve cezalar 6183 sayılı Kanun’a göre taksitlendirilebilir. En uzun süre otuz altı aydır. İdare daha kısa süre verebilir.",
+      "Başvuru gümrük müdürlüğüne yapılır. Tutar beş milyon liradan azsa müdürlük karar verir; beş milyon ve üzerindeyse dosya görüşle bölge müdürlüğüne gider."
+     ],
+     "ornek": "Borç 5.000.000 TL ise yetki bölge müdürlüğündedir. 4.999.000 TL olsaydı gümrük müdürlüğü karar verirdi."
+    },
+    {
+     "b": "Çok zor durum nasıl ölçülür?",
+     "m": [
+      "21"
+     ],
+     "p": [
+      "Yetkilendirilmiş gümrük müşaviri firmanın eldeki parasını ve kısa vadeli alacaklarını, kısa vadeli borçlarına böler. Sonuç 1 veya altındaysa firma borcunu ödemekte zorlanıyor demektir."
+     ],
+     "ornek": "Kasa 200.000, banka 300.000, kısa vadeli alacak 400.000, kısa vadeli borç 1.200.000 TL. Toplam 900.000 ÷ 1.200.000 = 0,75. Oran 1’in altında olduğundan çok zor durum vardır."
+    },
+    {
+     "b": "Taksit aksarsa",
+     "m": [
+      "26",
+      "27"
+     ],
+     "p": [
+      "Kalan borç istenebilir hâle gelir. Borçluya on beş gün verilir; ödenmezse teminat paraya çevrilir. Tecil hiç yapılmamış gibi normal vadeden itibaren gecikme zammı hesaplanır, ödenen tecil faizleri düşülür.",
+      "Borçlu isterse idare tecili yeniden geçerli sayabilir ve kalan tutar plana bağlanır."
+     ],
+     "dikkat": "Para cezasında gecikme zammı uygulanmadığı için, ödenmiş tecil faizi iade veya mahsup edilmez."
+    }
+   ],
+   "temel": [
+    "Borçlu zor durumdaysa ödeme ertelenebilir veya taksitlendirilebilir.",
+    "Kısa erteleme ile uzun taksitlendirme ayrı yollardır.",
+    "Taksit aksarsa kalan borcun tamamı istenebilir."
+   ],
+   "sinav": [
+    "Gümrük Kanunu’na göre erteleme, başvurudan itibaren en çok otuz gündür ve teminat ister (m.17).",
+    "6183’e göre tecil ve taksitlendirme en çok otuz altı aydır (m.23).",
+    "Beş milyon liraya kadar olan tutarda gümrük müdürlüğü, bu tutar ve üzerinde bölge müdürlüğü yetkilidir (m.19).",
+    "Çok zor durum oranı 1 ve altı ise kabul edilir (m.21).",
+    "Taksit aksarsa on beş gün verilir, sonra teminat paraya çevrilir (m.26)."
+   ],
+   "analiz": [
+    {
+     "m": "20",
+     "p": "Başvuru, tebliğden haczedilen malların paraya çevrilmesi aşamasına kadar yapılabilir."
+    },
+    {
+     "m": "22",
+     "p": "Maddi teminat gösteremeyen borçlu müteselsil kefil gösterebilir; kabul idarenin takdirindedir."
+    },
+    {
+     "m": "27",
+     "p": "İhlal edilen taksit son taksitse geçerli sayılma talebi, izleyen ayın sonuna kadar yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki erteleme yolu",
+     "basliklar": [
+      "Konu",
+      "Gümrük Kanunu m.198",
+      "6183 m.48"
+     ],
+     "satirlar": [
+      [
+       "En uzun süre",
+       "30 gün",
+       "36 ay"
+      ],
+      [
+       "Ne zaman istenir?",
+       "15 günlük ödeme süresinde",
+       "Haczedilen mal paraya çevrilene kadar"
+      ],
+      [
+       "Çok zor durum raporu",
+       "Tebliğ aramaz",
+       "Aranır"
+      ],
+      [
+       "Tecil faizi",
+       "Alınır",
+       "Alınır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "23",
+     "f": "4",
+     "alinti": "Azami tecil ve taksitlendirme süresi otuz altı aydır",
+     "anlam": "En uzun süre."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "teminat alınmak şartıyla başvuru tarihinden itibaren otuz güne kadar ertelenebilir",
+     "anlam": "Kısa erteleme."
+    },
+    {
+     "m": "21",
+     "f": "4",
+     "alinti": "ve altında olması borçlu açısından",
+     "anlam": "Çok zor durum ölçüsü."
+    },
+    {
+     "m": "26",
+     "f": "1",
+     "alinti": "on beş gün içinde ödenmesi gerektiği",
+     "anlam": "Aksayan taksit."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tahsilat-tecil-k1",
+     "deste": "sure",
+     "on": "Gümrük Kanunu’na göre erteleme?",
+     "arka": "En çok 30 gün",
+     "m": "17"
+    },
+    {
+     "id": "tahsilat-tecil-k2",
+     "deste": "sure",
+     "on": "6183’e göre en uzun taksit?",
+     "arka": "36 ay",
+     "m": "23"
+    },
+    {
+     "id": "tahsilat-tecil-k3",
+     "deste": "sayi",
+     "on": "Bölge müdürlüğünün yetkisi hangi tutardan başlar?",
+     "arka": "5.000.000 TL",
+     "m": "19"
+    },
+    {
+     "id": "tahsilat-tecil-k4",
+     "deste": "oran",
+     "on": "Çok zor durum oranı?",
+     "arka": "1 ve altı",
+     "m": "21"
+    },
+    {
+     "id": "tahsilat-tecil-k5",
+     "deste": "sure",
+     "on": "Aksayan taksitte ödeme süresi?",
+     "arka": "15 gün",
+     "m": "26"
+    },
+    {
+     "id": "tahsilat-tecil-k6",
+     "deste": "kavram",
+     "on": "Zor durum raporunu kim hazırlar?",
+     "arka": "Yetkilendirilmiş gümrük müşaviri",
+     "m": "21"
+    },
+    {
+     "id": "tahsilat-tecil-k7",
+     "deste": "sure",
+     "on": "Eksik belge süresi?",
+     "arka": "15 gün",
+     "m": "20"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Taksit isteyen borçlu",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "Form ve belgeler",
+      "ayrinti": "İlgili gümrük müdürlüğüne; eksik varsa on beş gün (m.20)."
+     },
+     {
+      "ad": "Zor durum",
+      "sure": "Oran 1 ve altı",
+      "ayrinti": "Kasa, banka ve kısa vadeli alacaklar kısa vadeli borca bölünür (m.21)."
+     },
+     {
+      "ad": "Karar",
+      "sure": "Yetkiye göre",
+      "ayrinti": "5 milyon liradan başlayarak bölge müdürlüğü (m.19)."
+     },
+     {
+      "ad": "Ödeme",
+      "sure": "En çok 36 ay",
+      "ayrinti": "Tecil faiziyle taksit taksit (m.23, 24)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 gün kısa yol, 36 ay uzun yol, oran 1, 15 gün son uyarı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Eldeki para borca yetmiyorsa oran birin altındadır."
+    }
+   ],
+   "tuzak": [
+    "Tam beş milyon lirada yetki bölge müdürlüğündedir.",
+    "Oranın 1’den büyük olması zor durumu değil, ödeme gücünü gösterir."
+   ]
+  },
+  {
+   "id": "geri",
+   "ad": "Geri verme, kaldırma ve terkin",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "29",
+    "30",
+    "31",
+    "32",
+    "34",
+    "38",
+    "39",
+    "40",
+    "42"
+   ],
+   "amac": "Fazla alınan verginin nasıl geri verildiğini ve hangi taleplerin reddedildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Geri verme mi, kaldırma mı?",
+     "m": [
+      "3",
+      "30"
+     ],
+     "p": [
+      "Yükümlü fazla vergiyi ödediyse geri verilir. Fazla tahakkuk var ama ödeme yoksa kaldırılır. Başvuru elektronik formla ve verginin tebliğini izleyen üç yıl içinde yapılır."
+     ],
+     "ornek": "Fazla vergi 2 Şubat 2025’te tebliğ edildi ve ödendi. Başvuru en geç 2 Şubat 2028’de yapılır."
+    },
+    {
+     "b": "“Beyanımla bağlıyım, isteyemem” yanlışı",
+     "m": [
+      "31",
+      "32"
+     ],
+     "p": [
+      "Beyannamede kilo yanlışlıkla fazla yazılmış ama ek belgede doğrusu varsa, fazla ödenen vergi istenebilir. Beyanın bağlayıcılığı idarenin fazla parayı iade sorumluluğunu kaldırmaz.",
+      "Vergiye on beş gün içinde itiraz etmemiş olmak da geri verme başvurusunu engellemez. İki yol ayrıdır."
+     ]
+    },
+    {
+     "b": "Hangi talepler reddedilir?",
+     "m": [
+      "38"
+     ],
+     "p": [
+      "Menşe belgesi karşı ülkede kontrole gönderilmiş ve süresinde sonuç alınamamışsa talep reddedilir.",
+      "Gözetimde belge almamak için kendi isteğiyle eşik kıymetten beyan yapan da sonradan farkın vergisini geri isteyemez. Bu, bilerek yapılmış bir tercihtir."
+     ]
+    },
+    {
+     "b": "Para nasıl ödenir?",
+     "m": [
+      "39",
+      "40"
+     ],
+     "p": [
+      "Önce borç sorgulanır. Yükümlünün gümrüğe günü gelmiş borcu varsa mahsup edilir; artan kısım vergi dairesi borcuna bakılarak kullanılır. Kalan, asıl yükümlünün banka hesabına yatırılır."
+     ],
+     "ornek": "İade 80.000 TL, gümrük borcu 50.000 TL, vergi dairesi borcu 10.000 TL. Mahsuptan sonra yükümlünün hesabına 20.000 TL geçer.",
+     "dikkat": "Para müşavirin değil, asıl yükümlünün hesabına gönderilir."
+    },
+    {
+     "b": "Terkin nedir?",
+     "m": [
+      "28",
+      "29"
+     ],
+     "p": [
+      "Zamanaşımına uğramış alacak izin alınarak kayıttan silinir. Tahsili imkânsız ya da masrafı alacaktan fazla olan çok küçük tutarlarda gümrük müdürü takipten vazgeçebilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Fazla alınan vergi geri verilir. Henüz ödenmemişse kaldırılır.",
+    "Başvuru üç yıl içinde yapılır.",
+    "Ödeme yapılmadan önce kişinin gümrüğe başka borcu olup olmadığına bakılır."
+   ],
+   "sinav": [
+    "Geri verme ödenmiş, kaldırma ödenmemiş vergi içindir (m.3).",
+    "Genel süre, verginin tebliğini izleyen üç yıldır (m.30).",
+    "Sözleşmeye aykırı eşyada başvuru süresi bir yıldır (m.30).",
+    "Başvuru otuz gün içinde sonuçlandırılır (m.31).",
+    "Geri vermede önce gümrük borcuna, sonra vergi dairesi borcuna mahsup yapılır (m.39)."
+   ],
+   "analiz": [
+    {
+     "m": "30",
+     "p": "Kontrolde fazlalık görülürse idare üç yıl içinde başvuru beklemeden de geri verir."
+    },
+    {
+     "m": "32",
+     "p": "Süresinde itiraz etmemiş olmak, geri verme başvurusunu engellemez."
+    },
+    {
+     "m": "31",
+     "p": "Yükümlünün beyanıyla bağlı olması, fazla ödenen verginin iadesini önlemez."
+    },
+    {
+     "m": "38",
+     "p": "Gözetimde kendi isteğiyle eşik kıymetten beyanda bulunan, sonra aradaki farkın vergisini geri isteyemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç kavram",
+     "basliklar": [
+      "Kavram",
+      "Durum"
+     ],
+     "satirlar": [
+      [
+       "Geri verme",
+       "Ödenmiş tutar yükümlüye döner"
+      ],
+      [
+       "Kaldırma",
+       "Ödenmemiş tutar istenmez"
+      ],
+      [
+       "Terkin",
+       "Tahsil edilemeyen alacak kayıttan silinir"
+      ]
+     ]
+    },
+    {
+     "ad": "Reddedilen talepler",
+     "basliklar": [
+      "Talep",
+      "Neden ret?"
+     ],
+     "satirlar": [
+      [
+       "Sonradan kontrolde süresinde sonuç alınamamış menşe belgesi",
+       "Belgenin doğruluğu gösterilememiştir"
+      ],
+      [
+       "Vergiyi etkileyen başka belgenin sonradan verilmesi",
+       "Menşe ve dolaşım belgesindeki istisnaya girmez"
+      ],
+      [
+       "Gözetimde kendi isteğiyle yüksek beyan",
+       "Yükümlünün tercihidir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "30",
+     "f": "1",
+     "alinti": "üç yıl içinde gümrük idaresine",
+     "anlam": "Genel süre."
+    },
+    {
+     "m": "39",
+     "f": "2",
+     "alinti": "gümrük idarelerine muaccel hale gelmiş borcunun bulunmaması gerekir",
+     "anlam": "Önce borç."
+    },
+    {
+     "m": "38",
+     "f": "1",
+     "alinti": "kendi isteğiyle ilgili gözetim tebliğinde belirlenen eşik kıymet üzerinden beyan yapılması",
+     "anlam": "Ret nedeni."
+    },
+    {
+     "m": "32",
+     "f": "1",
+     "alinti": "geri verme veya kaldırma başvurusunda bulunulmasına engel teşkil etmez",
+     "anlam": "İtiraz edilmemiş olsa da."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tahsilat-geri-k1",
+     "deste": "sure",
+     "on": "Geri verme başvurusunda genel süre?",
+     "arka": "3 yıl",
+     "m": "30"
+    },
+    {
+     "id": "tahsilat-geri-k2",
+     "deste": "sure",
+     "on": "Sözleşmeye aykırı eşyada süre?",
+     "arka": "1 yıl",
+     "m": "30"
+    },
+    {
+     "id": "tahsilat-geri-k3",
+     "deste": "sure",
+     "on": "Başvurunun sonuçlanması?",
+     "arka": "30 gün",
+     "m": "31"
+    },
+    {
+     "id": "tahsilat-geri-k4",
+     "deste": "kavram",
+     "on": "Ödenmemiş vergi için işlem?",
+     "arka": "Kaldırma",
+     "m": "3"
+    },
+    {
+     "id": "tahsilat-geri-k5",
+     "deste": "kavram",
+     "on": "Mahsup sırası?",
+     "arka": "Önce gümrük, sonra vergi dairesi borcu",
+     "m": "39"
+    },
+    {
+     "id": "tahsilat-geri-k6",
+     "deste": "sure",
+     "on": "Yargı kararının uygulanması?",
+     "arka": "30 gün",
+     "m": "42"
+    },
+    {
+     "id": "tahsilat-geri-k7",
+     "deste": "kavram",
+     "on": "Para kimin hesabına yatar?",
+     "arka": "Asıl yükümlünün",
+     "m": "40"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Alacak nasıl sona erer veya döner?",
+    "gruplar": [
+     {
+      "ad": "Yükümlü lehine",
+      "ogeler": [
+       {
+        "ad": "Geri verme",
+        "ayrinti": "Fazla ödenen tutar iade edilir (m.30)."
+       },
+       {
+        "ad": "Kaldırma",
+        "ayrinti": "Fazla tahakkuk eden tutar istenmez (m.30)."
+       }
+      ]
+     },
+     {
+      "ad": "İdarenin vazgeçmesi",
+      "ogeler": [
+       {
+        "ad": "Zamanaşımıyla terkin",
+        "ayrinti": "Süresi geçmiş alacak izinle silinir (m.28)."
+       },
+       {
+        "ad": "Tahsil imkânsızlığı",
+        "ayrinti": "Çok küçük tutarda gümrük müdürü takipten vazgeçer (m.29)."
+       }
+      ]
+     },
+     {
+      "ad": "Reddedilenler",
+      "ogeler": [
+       {
+        "ad": "Eşik kıymet",
+        "ayrinti": "Kendi isteğiyle yüksek beyan (m.38)."
+       },
+       {
+        "ad": "Kontrol sonucu gelmeyen menşe belgesi",
+        "ayrinti": "Süresinde cevap alınamaması (m.38)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 yıl genel, 1 yıl kusurlu eşya, 30 gün cevap."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Ödediysen geri, ödemediysen kaldır."
+    }
+   ],
+   "tuzak": [
+    "Terkin yükümlünün haklı olduğu anlamına gelmez.",
+    "Beyanın bağlayıcılığı, yanlış yazılan fazla verginin iadesine engel değildir."
+   ]
+  }
+ ]
+}

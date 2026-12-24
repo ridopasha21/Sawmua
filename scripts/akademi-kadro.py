@@ -42,7 +42,12 @@ GUMRUK = [
     ('Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği', 'sonkontrol'), ('Konteynerlerle İlgili Gümrük Sözleşmesi Yönetmeliği', 'konteyner'),
     ('Yetkilendirilmiş Gümrük Müşavirliği Tebliği', 'ygm'), ('Onaylanmış Kişi Statüsü Tebliği', 'onaylanmis'), ('Varış Öncesi Gümrük İşlemleri Tebliği', 'varisoncesi'),
     ('Nihai Kullanım Tebliği', 'nihai'), ('Hariçte İşleme ve Geçici İhracat Tebliği', 'gecicihrac'), ('Gümrük Kontrolü Altında İşleme Tebliği', 'kontrolalti'),
-    ('Öbür gümrük genel tebliğleri (transit, geçici ithalat, posta ve hızlı kargo)', None),
+    ('Öbür gümrük genel tebliğleri (transit, TIR)', None),
+    ('Posta ve Hızlı Kargo Tebliği', 'hizlikargo'),
+    ('Geçici İthalat Tebliği: ATA karnesi', 'atakarnesi'),
+    ('Bağlayıcı Tarife Bilgisi Tebliği', 'btb'),
+    ('Tahsilat İşlemleri Tebliği', 'tahsilat'),
+    ('Geçici İthal Edilen Kara Taşıtları Tebliği', 'karatasitlari'),
 ]
 KACAK = [
     ('5607 sayılı Kaçakçılıkla Mücadele Kanunu', '5607'), ('Elkonulan Eşya ve Alıkonulan Taşıtlar Yönetmeliği', 'elkoyma'),
@@ -154,6 +159,11 @@ DERS = [
     (r'gümrük genel tebliği ?\(gümrük kontrolü altında işleme', 'kontrolalti'),
     (r'yetkilendirilmiş gümrük müşavirliği tebliği', 'ygm'),
     (r'onaylanmış kişi statüsüne ilişkin gümrük genel tebliği', 'onaylanmis'),
+    (r'posta ve hızlı kargo yoluyla taşınan', 'hizlikargo'),
+    (r'gümrük genel tebliği ?\(geçici ithalat\)', 'atakarnesi'),
+    (r'gümrük genel tebliği ?\(tarife\) ?\(seri no: ?14', 'btb'),
+    (r'gümrük genel tebliği ?\(tahsilat', 'tahsilat'),
+    (r'geçici ithal edilen kara taşıtlarına', 'karatasitlari'),
 ]
 
 

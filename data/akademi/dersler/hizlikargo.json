@@ -1,0 +1,763 @@
+{
+ "id": "hizlikargo",
+ "ad": "Posta ve Hızlı Kargo Tebliği",
+ "kisa": "Hızlı Kargo",
+ "belge": "9.5.39511",
+ "aciklama": "Posta ve hızlı kargoyla gelen ve giden eşyada operatör yetkisi, beyan, muayene ve vergi.",
+ "konular": [
+  {
+   "id": "yetki",
+   "ad": "Operatör yetkisi nasıl alınır?",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "16",
+    "17"
+   ],
+   "amac": "Hızlı kargo firmasının ve posta idaresinin gümrükte kimin adına, hangi koşullarla işlem yaptığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden taşıyan firma işlem yapıyor?",
+     "m": [
+      "1",
+      "7"
+     ],
+     "p": [
+      "Bir uçakta binlerce küçük paket gelir. Her alıcı gümrüğe gelip beyanname verse ne alıcı yetişir ne gümrük. Bu yüzden mevzuat, taşıyan firmayı alıcının dolaylı temsilcisi yapar: firma kendi adına, alıcının hesabına işlem yapar.",
+      "Vekâletname de istenmez. Alıcı teslim belgesini imzaladığında yetkinin kendi hesabına kullanıldığını kabul etmiş olur."
+     ]
+    },
+    {
+     "b": "Kim operatör olabilir?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Hava yolunda hava kargo acentesi yetkisi, kara yolunda uygun uluslararası taşımacılık belgesi gerekir. Firmanın en az iki gümrük müşaviriyle çalışması, kesinleşmiş gümrük borcunun bulunmaması ve belirli kişilerin sayılan suçlardan mahkûm olmaması da aranır.",
+      "Depoda X-ray, otomatik barkod okuyucu, yürüyen bant ve kamera bulunur. Yalnız ihracat eşyası konulan depoda barkod okuyucu ve bant aranmaz.",
+      "Teminat mektubu da alınır. Neden? Paket dağıldıktan sonra eksik vergi çıkarsa devletin alacağı güvende olsun diye. Hava ve kara yetkisi birlikte istenirse teminat iki katıdır."
+     ],
+     "dikkat": "Teminat tutarı tebliğ değiştikçe yükselir. Sınavdan önce güncel tutara bakın."
+    },
+    {
+     "b": "Başvurunun yolu",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Dosya bölge müdürlüğüne verilir. Bir heyet yerinde bakar ve tutanak yazar. Bölge müdürlüğü görüşünü ekleyip başvurudan itibaren on beş gün içinde Bakanlığa gönderir. Bakanlık da on beş gün içinde karar verir.",
+      "İşlem birden çok bölgede yapılacaksa başvuruyu alan bölge, öbürlerinin görüşünü kendisi sorar."
+     ],
+     "ornek": "Başvuru 2 Kasım’da eksiksiz yapıldı. Bölge müdürlüğünün dosyayı en geç 17 Kasım’da Bakanlığa göndermesi gerekir."
+    },
+    {
+     "b": "Koşul kaybolursa",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Diyelim X-ray cihazı kaldırıldı ya da müşavir sayısı bire düştü. Operatör, koşulu yeniden sağlayana kadar yetkisini kullanamaz.",
+      "Kaçakçılık mahkûmiyeti daha ağırdır (Muafiyet Kararı m.128): belirli yönetici ve ortakların kesinleşmiş mahkûmiyetinde yetki iptal edilir ve üç yıl yeniden verilmez."
+     ],
+     "dikkat": "Tebliğe aykırılıkta, daha ağır bir ceza gerekmiyorsa Kanunun 241 inci maddesinin birinci fıkrası uygulanır."
+    }
+   ],
+   "temel": [
+    "İnternetten gelen küçük paketin sahibi gümrüğe gitmez. Onun yerine paketi taşıyan firma işlem yapar.",
+    "Bu yetkiyi alan hızlı kargo firmasına operatör denir.",
+    "Yetkiyi Bakanlık verir. Başvuru ise bölge müdürlüğüne yapılır."
+   ],
+   "sinav": [
+    "Operatör, dolaylı temsil yoluyla işlem yapan tüzel kişidir (m.3).",
+    "En az iki gümrük müşaviri çalıştırılır veya sözleşmeyle görevlendirilir (m.4).",
+    "Bölge müdürlüğü dosyayı başvurudan itibaren on beş gün içinde Bakanlığa gönderir, Bakanlık on beş gün içinde karar verir (m.6).",
+    "Alıcıdan veya göndericiden vekâletname istenmez (m.7).",
+    "Bir müşavir aynı anda yalnız bir hızlı kargo firmasıyla sözleşme yapabilir (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Posta idaresinden yalnız müşavir ve teknik altyapı koşulları aranır. Teminat mektubu istenmez."
+    },
+    {
+     "m": "7",
+     "p": "Firma bünyesinde çalışan müşavir, bu tebliğ dışında müşavirlik yapamaz."
+    },
+    {
+     "m": "17",
+     "p": "Koşulunu kaybeden operatörün yetkisi iptal edilmez; koşul yeniden sağlanana kadar kullandırılmaz."
+    },
+    {
+     "m": "17",
+     "p": "Muafiyet Kararı m.128’e göre belirli yönetici ve ortaklar kaçakçılıktan kesinleşmiş mahkûmiyet alırsa yetki iptal edilir ve üç yıl geçmeden yeniden verilmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hızlı kargo ile posta idaresi",
+     "basliklar": [
+      "Koşul",
+      "Hızlı kargo",
+      "Posta idaresi"
+     ],
+     "satirlar": [
+      [
+       "En az iki gümrük müşaviri",
+       "Aranır",
+       "Aranır"
+      ],
+      [
+       "X-ray, barkod, bant, kamera",
+       "Aranır",
+       "Aranır"
+      ],
+      [
+       "Teminat mektubu",
+       "Aranır",
+       "Aranmaz"
+      ],
+      [
+       "Taşımacılık yetki belgesi",
+       "Aranır",
+       "Aranmaz"
+      ],
+      [
+       "Vergi borcu bulunmaması",
+       "Aranır",
+       "Aranmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "dolaylı temsil yoluyla yapmaya yetkili tüzel kişileri",
+     "anlam": "Operatörün tanımı."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "vekâletname ibrazı aranmaz",
+     "anlam": "Vekâletnamesiz temsil."
+    },
+    {
+     "m": "6",
+     "f": "4",
+     "alinti": "Talep, Bakanlıkça on beş gün içinde karara bağlanır",
+     "anlam": "Karar süresi."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "bu koşul veya koşullar yeniden sağlanıncaya kadar",
+     "anlam": "Koşul kaybının sonucu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hizlikargo-yetki-k1",
+     "deste": "kavram",
+     "on": "Yetkili hızlı kargo firmasına ne denir?",
+     "arka": "Operatör",
+     "m": "3"
+    },
+    {
+     "id": "hizlikargo-yetki-k2",
+     "deste": "kavram",
+     "on": "Hangi temsil türü?",
+     "arka": "Dolaylı temsil",
+     "m": "1"
+    },
+    {
+     "id": "hizlikargo-yetki-k3",
+     "deste": "sayi",
+     "on": "En az kaç gümrük müşaviri?",
+     "arka": "2",
+     "m": "4"
+    },
+    {
+     "id": "hizlikargo-yetki-k4",
+     "deste": "sure",
+     "on": "Bölge müdürlüğünün dosyayı gönderme süresi?",
+     "arka": "Başvurudan itibaren 15 gün",
+     "m": "6"
+    },
+    {
+     "id": "hizlikargo-yetki-k5",
+     "deste": "makam",
+     "on": "Yetkiyi kim verir?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "7"
+    },
+    {
+     "id": "hizlikargo-yetki-k6",
+     "deste": "kavram",
+     "on": "Alıcıdan vekâletname istenir mi?",
+     "arka": "Hayır",
+     "m": "7"
+    },
+    {
+     "id": "hizlikargo-yetki-k7",
+     "deste": "sure",
+     "on": "Yetki iptal edilirse yeniden verilmez süresi?",
+     "arka": "3 yıl",
+     "m": "17"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yetkiye giden yol",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "Belgelerle",
+      "ayrinti": "İşlem yapılacak gümrük müdürlüğünün bağlı olduğu bölge müdürlüğüne (m.6)."
+     },
+     {
+      "ad": "Yerinde tespit",
+      "sure": "Heyet",
+      "ayrinti": "Koşullar tutanağa bağlanır (m.6)."
+     },
+     {
+      "ad": "Bakanlığa gönderme",
+      "sure": "15 gün",
+      "ayrinti": "Başvuru tarihinden itibaren, görüşle birlikte (m.6)."
+     },
+     {
+      "ad": "Karar",
+      "sure": "15 gün",
+      "ayrinti": "Bakanlık karara bağlar (m.6)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 müşavir, 15 gün bölge, 15 gün Bakanlık."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kargocu kapıda alıcının eli kolu gibidir: vekâletname sorulmaz."
+    }
+   ],
+   "tuzak": [
+    "Yetkiyi bölge müdürlüğü değil, Bakanlık verir.",
+    "Posta idaresi bütün koşullardan muaf değildir; müşavir ve altyapı ondan da aranır."
+   ]
+  },
+  {
+   "id": "beyan",
+   "ad": "Gönderilerin ayrılması ve beyanı",
+   "dk": 30,
+   "maddeler": [
+    "9",
+    "10"
+   ],
+   "amac": "Gelen paketin hangi gruba girdiğini ve basitleştirilmiş beyannamenin sınırlarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Bantta dört yol",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Paket barkoddan ve X-ray’den geçer, sonra dört gruptan birine düşer: doküman, belge kontrolüyle geçecek gönderi, muayene edilecek gönderi ve kolay beyan kapsamına girmeyen gönderi.",
+      "Barkod okununca elektronik boşaltma listesi oluşur. Bu liste beyannameyle karşılaştırılır; böylece kayıp ya da fazla paket ortaya çıkar. Yasak eşya görülürse gümrük hemen haberdar edilir."
+     ]
+    },
+    {
+     "b": "Doküman ile eşya farkı",
+     "m": [
+      "3",
+      "10"
+     ],
+     "p": [
+      "Doküman; kişisel mektup, kartpostal ve ticari değeri olmayan basılı kâğıttır. Vergisi olmadığı için hepsi tek kalemde toplanır. Operatör yine de ayrıntılı listeyi elektronik ortamda saklar.",
+      "Eşyada ise kıymet, tarife kodu ve ülke bilgisi gerekir, çünkü vergi ve yasak denetimi bunlara bağlıdır."
+     ],
+     "ornek": "300 mektup ve 40 küçük paket geldi. Mektuplar tek kalemde, 300 adet olarak yazılır. Paketlerin her biri için ayrı bilgi verilir."
+    },
+    {
+     "b": "Kolay ihracat",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Küçük üretici yurt dışına paketle satış yapsın diye ihracatta da aynı kolay beyanname kullanılır. Sınır iki tanedir: brüt 600 kilogram ve 30.000 avro. İkisinden biri aşılırsa bu yol kapanır.",
+      "Teşvik veya iade konusu olmayan ihracatta beyan, taşıt hareket gümrüğünü terk edene kadar yapılır. Yanlış fark edilirse sonraki yirmi dört saat içinde düzeltilebilir."
+     ],
+     "ornek": "Paket brüt 580 kilogram, değeri 34.000 avro. Ağırlık uygun ama değer sınırı aşıyor. Bu usulle beyan edilemez.",
+     "dikkat": "Sınırlar tebliğle yükseltilir. 600 kilogram ve 30.000 avro, 2026 yılındaki değişiklikle gelen tutarlardır."
+    },
+    {
+     "b": "Teslimden sonra iş bitmez",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Operatör, eşyayı verdiği günü ve alıcının kimlik, vergi veya telefon bilgisini teslimi izleyen üç iş günü içinde gümrüğe bildirir. Bu bilgi, bir kişinin çok sayıda paketle ticaret yapıp yapmadığını gösterir.",
+      "Kitap ve ilaç gibi muafiyetli bazı gönderilerde de aynı kişi adına ayda en çok beş taşıma senedi işlem görür. Fazlası ertesi aya kaydırılamaz."
+     ],
+     "ornek": "Paket cuma günü teslim edildi. İzleyen üç iş günü pazartesi, salı ve çarşambadır."
+    }
+   ],
+   "temel": [
+    "Bantta ilerleyen paketler barkod ve X-ray’den geçip dört gruba ayrılır.",
+    "Mektup ve belge gibi değersiz kâğıtlar toplu yazılır, eşya ise tek tek yazılır.",
+    "Küçük ihracat paketleri de aynı kolay beyannameyle çıkar."
+   ],
+   "sinav": [
+    "Yurt dışından gelen gönderiler dört kategoriye ayrılır (m.9).",
+    "Doküman gönderileri tek kalemde topluca beyan edilir (m.10).",
+    "İhracatta sınır brüt 600 kilogram ve 30.000 avrodur; ikisi de aşılmamalıdır (m.10).",
+    "Taşıt hareket gümrüğünü terk ettikten sonraki yirmi dört saat içinde ihracat beyanında düzeltme yapılabilir (m.10).",
+    "Teslim tarihi ve alıcı bilgisi, teslimi izleyen üç iş günü içinde gümrüğe iletilir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Tarife kodu kaç haneli? Gelen eşyada kural sekizli, posta yoluyla gelende altılı. İhracatta en az altılı."
+    },
+    {
+     "m": "10",
+     "p": "Hava yolunda işlem havalimanı gümrüklerinde yapılır. Kara yolunda yetkili gümrükleri Bakanlık belirler."
+    },
+    {
+     "m": "10",
+     "p": "Kara yolunda eşya transit rejimiyle taşınır. Gelen eşyada ulusal transitin asıl sorumlusu operatördür."
+    },
+    {
+     "m": "10",
+     "p": "Muafiyet Kararı m.126’da ihracat sınırı 30 kilogram ve 1.500 avrodur. Bakanlık bu sınırları on katına kadar artırabilir. Güncel sınırı tebliğden okuruz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kaç haneli kod?",
+     "basliklar": [
+      "Gönderi",
+      "Tarife kodu"
+     ],
+     "satirlar": [
+      [
+       "Hızlı kargoyla gelen, belge kontrolüne tabi eşya",
+       "Sekizli"
+      ],
+      [
+       "Posta yoluyla gelen eşya",
+       "Altılı"
+      ],
+      [
+       "İhracat eşyası",
+       "En az altılı"
+      ]
+     ]
+    },
+    {
+     "ad": "Dört kategori",
+     "basliklar": [
+      "Grup",
+      "Ne yapılır?"
+     ],
+     "satirlar": [
+      [
+       "Doküman",
+       "Belge kontrolü"
+      ],
+      [
+       "Basitleştirilmiş beyan kapsamı, düşük riskli",
+       "Belge kontrolü"
+      ],
+      [
+       "Basitleştirilmiş beyan kapsamı, seçilen",
+       "Muayene"
+      ],
+      [
+       "Bu kapsamın dışında kalan",
+       "Kendi usulüyle beyan"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "tek bir kalemde topluca beyan edilir",
+     "anlam": "Dokümanda toplu beyan."
+    },
+    {
+     "m": "10",
+     "f": "7",
+     "alinti": "600 kilogramı ve değeri",
+     "anlam": "İhracatta ağırlık sınırı."
+    },
+    {
+     "m": "10",
+     "f": "6",
+     "alinti": "terk ettikten sonraki yirmi dört saat içinde beyanda düzeltme yapılabilir",
+     "anlam": "Düzeltme süresi."
+    },
+    {
+     "m": "10",
+     "f": "4",
+     "alinti": "Posta yoluyla gelen eşyanın beyanında altılı tarife alt pozisyonu bilgisine yer verilir",
+     "anlam": "Postada altılı kod."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hizlikargo-beyan-k1",
+     "deste": "sayi",
+     "on": "Gelen gönderiler kaç gruba ayrılır?",
+     "arka": "4",
+     "m": "9"
+    },
+    {
+     "id": "hizlikargo-beyan-k2",
+     "deste": "kavram",
+     "on": "Doküman nasıl beyan edilir?",
+     "arka": "Tek kalemde, topluca",
+     "m": "10"
+    },
+    {
+     "id": "hizlikargo-beyan-k3",
+     "deste": "sayi",
+     "on": "İhracatta ağırlık sınırı?",
+     "arka": "Brüt 600 kg",
+     "m": "10"
+    },
+    {
+     "id": "hizlikargo-beyan-k4",
+     "deste": "sayi",
+     "on": "İhracatta değer sınırı?",
+     "arka": "30.000 avro",
+     "m": "10"
+    },
+    {
+     "id": "hizlikargo-beyan-k5",
+     "deste": "sure",
+     "on": "Taşıt gittikten sonra düzeltme?",
+     "arka": "24 saat",
+     "m": "10"
+    },
+    {
+     "id": "hizlikargo-beyan-k6",
+     "deste": "sure",
+     "on": "Teslim bilgisini iletme?",
+     "arka": "3 iş günü",
+     "m": "10"
+    },
+    {
+     "id": "hizlikargo-beyan-k7",
+     "deste": "sayi",
+     "on": "Postayla gelende tarife kodu?",
+     "arka": "Altılı",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu ihracat paketi kolay beyannameyle çıkar mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Brüt ağırlık 600 kilogramı geçiyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "h"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Değeri 30.000 avroyu geçiyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "h"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "h": {
+      "sonuc": "Bu tebliğdeki kolay usulün sınırı aşılmıştır.",
+      "m": "10"
+     },
+     "e": {
+      "sonuc": "Operatör basitleştirilmiş beyannameyle beyan edebilir.",
+      "m": "10"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "600 kilo, 30 bin avro, 24 saat, 3 iş günü."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Doküman desteyle, eşya taneyle yazılır."
+    }
+   ],
+   "tuzak": [
+    "Ağırlık ve değer sınırı birlikte aranır; birinin aşılması yeter.",
+    "24 saat, ihracat beyanındaki düzeltme içindir; teslim bilgisi için süre üç iş günüdür."
+   ]
+  },
+  {
+   "id": "kontrol",
+   "ad": "Muayene, vergi ve geri gelen eşya",
+   "dk": 20,
+   "maddeler": [
+    "11",
+    "12",
+    "13",
+    "15",
+    "18"
+   ],
+   "amac": "X-ray şüphesinde ne yapılacağını, verginin ne zaman ödeneceğini ve geri gelen eşyanın koşullarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Hangi paket açılır?",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Risk analizi seçer. X-ray’de şüpheli görüntü çıkarsa paket açılarak muayene edilir. Muayene memuru sarı hattaki paketi de gerekli görürse muayene edebilir.",
+      "Beyanda yanlışlık çıkarsa muhatap operatördür. Çünkü beyanı o vermiştir."
+     ]
+    },
+    {
+     "b": "Kıymet ve vergi",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Kıymete, Türkiye’deki giriş yerine kadar olan nakliye eklenir. Değer faturadan, satış fişinden veya ödeme belgesinden okunur. Belge yoksa ya da değer inandırıcı değilse kıymeti gümrük belirler."
+     ],
+     "ornek": "Ürün 80 avro, giriş yerine kadar nakliye 15 avro. Kıymet 95 avrodur."
+    },
+    {
+     "b": "Yedi günün başlangıcı",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Operatör vergiyi alıcıdan toplar ve gümrüğe yatırır. Hızlı kargoda süre, eşyanın operatöre teslimiyle başlar. Postada ise eşya alıcıya verilince başlar."
+     ],
+     "ornek": "Eşya operatöre 4 Mayıs’ta teslim edildi. Vergi en geç 11 Mayıs’ta ödenir. Aynı eşya postayla gelip alıcıya 9 Mayıs’ta verilseydi son gün 16 Mayıs olurdu.",
+     "dikkat": "Hızlı kargoda alıcının paketi geç alması süreyi uzatmaz."
+    },
+    {
+     "b": "Paket geri dönerse",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Kolay beyanla ihraç edilen eşya geri gelebilir. Vergisiz girebilmesi için ihracat nedeniyle alınan hak ve menfaatlerin geri verildiği gösterilir. KDV iadesi veya istisnasından yararlanılmışsa bu vergi tahsil edilir.",
+      "Yanlış ülkeye gelen paket ise operatörün beyanıyla yurt dışına gönderilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Bütün paketler açılmaz. Riskli olan seçilir.",
+    "Vergiyi alıcıdan firma alır, gümrüğe firma yatırır.",
+    "Yurt dışına satılan eşya geri gelirse alınan destek geri verilir."
+   ],
+   "sinav": [
+    "Gönderiler risk analizine göre kontrol edilir; X-ray’de şüphe varsa gönderi açılır (m.11).",
+    "Eşyanın cinsi ve değerinin doğru beyanından operatör sorumludur (m.11).",
+    "Tahsil edilen vergi, eşyanın operatöre teslimini izleyen yedi gün içinde ödenir (m.12).",
+    "Posta idaresinde yedi gün, eşyanın alıcıya tesliminden başlar (m.12).",
+    "Ticari belgeler beş yıl saklanır (m.15).",
+    "Bu usulle yapılan ihracatta ihracatçı birliği onayı aranmaz (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Nakliye gideri kıymete eklenir. Fatura yoksa veya değer düşük bulunursa kıymeti gümrük idaresi belirler."
+    },
+    {
+     "m": "13",
+     "p": "Yanlışlıkla gelen gönderinin geri gönderilmesine operatörün beyanıyla izin verilir."
+    },
+    {
+     "m": "18",
+     "p": "Muafiyet Kararı m.127’ye göre operatör ayrıca gümrük müşavirliği veya ordino adıyla ücret alamaz; ilk üç gün ardiye de isteyemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yedi gün ne zaman başlar?",
+     "basliklar": [
+      "Kim?",
+      "Başlangıç"
+     ],
+     "satirlar": [
+      [
+       "Hızlı kargo operatörü",
+       "Eşyanın operatöre teslimi"
+      ],
+      [
+       "Posta idaresi",
+       "Eşyanın alıcısına teslimi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "2",
+     "alinti": "şüphelenilen bir durum olması halinde gönderi açılarak muayene edilir",
+     "anlam": "Şüphede muayene."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "eşyanın operatöre teslimini takip eden yedi gün içerisinde ödenir",
+     "anlam": "Ödeme süresi."
+    },
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "beş yıl süreyle saklanır",
+     "anlam": "Saklama süresi."
+    },
+    {
+     "m": "18",
+     "f": "2",
+     "alinti": "ihracatçı birliği onayı aranmaz",
+     "anlam": "İhracatta kolaylık."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hizlikargo-kontrol-k1",
+     "deste": "sure",
+     "on": "Operatör vergiyi ne zaman öder?",
+     "arka": "Kendisine teslimden sonra 7 gün içinde",
+     "m": "12"
+    },
+    {
+     "id": "hizlikargo-kontrol-k2",
+     "deste": "sure",
+     "on": "Posta idaresinde 7 gün ne zaman başlar?",
+     "arka": "Alıcıya teslimden",
+     "m": "12"
+    },
+    {
+     "id": "hizlikargo-kontrol-k3",
+     "deste": "sure",
+     "on": "Belge saklama?",
+     "arka": "5 yıl",
+     "m": "15"
+    },
+    {
+     "id": "hizlikargo-kontrol-k4",
+     "deste": "makam",
+     "on": "Doğru beyandan kim sorumlu?",
+     "arka": "Operatör",
+     "m": "11"
+    },
+    {
+     "id": "hizlikargo-kontrol-k5",
+     "deste": "kavram",
+     "on": "Nakliye gideri kıymete girer mi?",
+     "arka": "Evet, giriş yerine kadar olan",
+     "m": "12"
+    },
+    {
+     "id": "hizlikargo-kontrol-k6",
+     "deste": "kavram",
+     "on": "İhracatçı birliği onayı?",
+     "arka": "Aranmaz",
+     "m": "18"
+    },
+    {
+     "id": "hizlikargo-kontrol-k7",
+     "deste": "kavram",
+     "on": "İhraç edilen eşya geri gelirse?",
+     "arka": "Alınan hak ve menfaat iade edilir",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Paket gümrükte",
+    "gruplar": [
+     {
+      "ad": "Kontrol",
+      "ogeler": [
+       {
+        "ad": "Risk analizi",
+        "ayrinti": "Her paket açılmaz (m.11)."
+       },
+       {
+        "ad": "X-ray şüphesi",
+        "ayrinti": "Paket açılır ve muayene edilir (m.11)."
+       }
+      ]
+     },
+     {
+      "ad": "Vergi",
+      "ogeler": [
+       {
+        "ad": "Kıymet",
+        "ayrinti": "Fatura değeri ve giriş yerine kadar nakliye (m.12)."
+       },
+       {
+        "ad": "Ödeme",
+        "ayrinti": "Operatör yedi gün içinde öder (m.12)."
+       }
+      ]
+     },
+     {
+      "ad": "Geri dönüş",
+      "ogeler": [
+       {
+        "ad": "İhraç edilen eşya döndü",
+        "ayrinti": "İhracattan alınan haklar iade edilmişse muafiyetle girer (m.13)."
+       },
+       {
+        "ad": "Yanlış gelen paket",
+        "ayrinti": "Operatörün beyanıyla yurt dışı edilir (m.13)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "7 gün öde, 5 yıl sakla, 3 gün ardiye alma."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kargocu paketi alınca, postacı paketi verince saymaya başlar."
+    }
+   ],
+   "tuzak": [
+    "Posta ile hızlı kargonun yedi günü aynı anda başlamaz.",
+    "Yanlış değer yalnız göndericinin sorunu değildir; beyandan operatör sorumludur."
+   ]
+  }
+ ]
+}
