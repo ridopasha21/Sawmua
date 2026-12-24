@@ -53,6 +53,13 @@ DERS = [
     (r'4982 sayılı bilgi edinme hakkı kanunu(?!n)', '4982'),
     (r'3071 sayılı dilekçe hak', '3071'),
     (r'4483 sayılı memurlar ve diğer kamu', '4483'),
+    (r'5018 sayılı kamu mal[iî] yönetimi ve kontrol kanunu(?!n)', '5018'),
+    (r'3628 sayılı mal bildiriminde', '3628'),
+    (r'5176 sayılı kamu görevlileri etik', '5176'),
+    (r'6698 sayılı kişisel veri', '6698'),
+    (r'7201 sayılı tebligat kanunu(?!n)', '7201'),
+    (r'6245 sayılı harcırah kanunu(?!n)', '6245'),
+    (r'6331 sayılı iş sağlığı ve (?:iş )?güvenliği kanunu(?!n)', '6331'),
 ]
 
 

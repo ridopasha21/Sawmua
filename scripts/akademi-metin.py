@@ -25,6 +25,12 @@ BELGELER = {
     '1.5.3071': ('Dilekçe Hakkının Kullanılmasına Dair Kanun', 9),
     '1.5.4483': ('Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun', 17),
     '1.5.4982': ('Bilgi Edinme Hakkı Kanunu', 31),
+    '1.5.5018': ('Kamu Malî Yönetimi ve Kontrol Kanunu', 70),
+    '1.5.3628': ('Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu', 18),
+    '1.5.5176': ('Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanun', 7),
+    '1.5.6698': ('Kişisel Verilerin Korunması Kanunu', 28),
+    '1.3.6245': ('Harcırah Kanunu', 55),
+    '1.5.6331': ('İş Sağlığı ve Güvenliği Kanunu', 30),
 }
 BASLIK = re.compile(r'^[^.;]{3,140}:$')
 AYRIM = re.compile(r'^(?:[A-ZÇĞİÖŞÜ]+ )?(?:KISIM|BÖLÜM|KİTAP)\b')

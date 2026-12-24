@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye yedi ders daha
+
+- Ortak konulardan yedi kanun daha hazır: 5018 (kamu mali yönetimi), 3628 (mal bildirimi), 5176 (etik kurul), 6698 (kişisel veriler), 7201 (tebligat), 6245 (harcırah), 6331 (iş sağlığı ve güvenliği). 15 konu, 102 soru, 95 hafıza kartı.
+- 5176 ve 3628’in ilanda birlikte anılan yönetmelikleri henüz işlenmedi.
+
 ## 24.12.2026: Akademi’ye beş yeni ders
 
 - Sınavın ortak konularından beşi hazır: Anayasa, 2577 (idari dava), 4982 (bilgi edinme), 3071 (dilekçe), 4483 (memurların yargılanması). 12 konu, 86 soru, 85 hafıza kartı. Metinler mevzuat.gov.tr’den alındı.

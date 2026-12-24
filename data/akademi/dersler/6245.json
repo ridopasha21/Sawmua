@@ -1,0 +1,430 @@
+{
+ "id": "6245",
+ "ad": "6245 sayılı Harcırah Kanunu",
+ "kisa": "6245",
+ "belge": "1.3.6245",
+ "aciklama": "Yol masrafı, gündelik, yer değiştirme masrafı, avans ve beyanname.",
+ "konular": [
+  {
+   "id": "genel",
+   "ad": "Harcırahın unsurları ve hak edenler",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "14",
+    "18",
+    "19",
+    "21"
+   ],
+   "amac": "Harcırahın dört unsurunu, geçici ve sürekli görev farkını ve memuriyet mahallini bilmek.",
+   "temel": [
+    "Devlet seni işi için başka yere gönderirse yol paranı ve günlük harcamanı öder. Buna harcırah denir.",
+    "Dört parçası vardır: yol masrafı, gündelik (yevmiye), aile masrafı, yer değiştirme masrafı.",
+    "Kısa süreli gidişte ilk ikisi, taşınarak tayinde dördü birden gündeme gelir."
+   ],
+   "sinav": [
+    "Unsurlar: yol masrafı, yevmiye, aile masrafı, yer değiştirme masrafı (m.5). İlgili birine, birkaçına veya tamamına hak kazanabilir.",
+    "Geçici görev: yol masrafı ve yevmiye (m.14). Sürekli göreve naklen atanma: dördü birden (m.10).",
+    "Aile ferdi: eş ile bakmakla yükümlü olunan usul, füru, erkek ve kız kardeş (m.3).",
+    "Hesapta en uygun ve mutat yol ve taşıt esas alınır (m.6).",
+    "Geçici görevde hastalanana en çok yedi gün yevmiye (m.19); kurum hastaneye yatırıp öderse o günler için verilmez.",
+    "Sınav veya sağlık yeterliği için gönderilene o yerde en çok yedi gün gündelik (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Memuriyet mahalli yalnız belediye sınırı değildir; o yerleşimin devamı sayılan ve kurum taşıtıyla gidilip gelinebilen yerler de içindedir. “Başka yer” bu alanın dışıdır."
+    },
+    {
+     "m": "7",
+     "p": "Harcırah memurun fiilen aldığı aylık derecesine göre hesaplanır; 1–4’üncü derece kadroda bulunup kazanılmış hakkı daha düşük olanlarda kadro derecesi esastır."
+    },
+    {
+     "m": "8",
+     "p": "Memur olmayan kişi geçici görevlendirilirse, 4’üncü dereceye kadar bir memura kıyasla kurumca takdir edilir."
+    },
+    {
+     "m": "9",
+     "p": "Naklen atanan kişi o sırada izinli olarak başka yerde olsa bile harcırah eski görev yerinden hesaplanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Geçici ve sürekli görev",
+     "basliklar": [
+      "Unsur",
+      "Geçici görev",
+      "Sürekli göreve nakil"
+     ],
+     "satirlar": [
+      [
+       "Yol masrafı",
+       "Var",
+       "Var"
+      ],
+      [
+       "Yevmiye",
+       "Var",
+       "Var"
+      ],
+      [
+       "Aile masrafı",
+       "Yok",
+       "Var"
+      ],
+      [
+       "Yer değiştirme masrafı",
+       "Yok",
+       "Var"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "Harcırah; yol masrafı, yevmiye, aile masrafı ve yer değiştirme masrafını ihtiva eder",
+     "anlam": "Dört unsur."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "bunlardan birine, birkaçına veya tamamına müstahak olabilir",
+     "anlam": "Hepsi her zaman verilmez."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "gidip gelmeye en uygun ve kullanılması mutat olan yol ve taşıt araçları üzerinden verilir",
+     "anlam": "En pahalı değil, en uygun."
+    },
+    {
+     "m": "19",
+     "f": "",
+     "alinti": "en çok yedi günü için yevmiye verilebilir",
+     "anlam": "Hastalıkta sınır."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6245-genel-k1",
+     "deste": "kavram",
+     "on": "Harcırahın dört unsuru?",
+     "arka": "Yol masrafı, yevmiye, aile masrafı, yer değiştirme masrafı",
+     "m": "5"
+    },
+    {
+     "id": "6245-genel-k2",
+     "deste": "kavram",
+     "on": "Geçici görevde hangi unsurlar verilir?",
+     "arka": "Yol masrafı ve yevmiye",
+     "m": "14"
+    },
+    {
+     "id": "6245-genel-k3",
+     "deste": "sure",
+     "on": "Geçici görevde hastalanana en çok kaç gün yevmiye?",
+     "arka": "7 gün",
+     "m": "19"
+    },
+    {
+     "id": "6245-genel-k4",
+     "deste": "sure",
+     "on": "Sınava gönderilene o yerde en çok kaç gün gündelik?",
+     "arka": "7 gün",
+     "m": "18"
+    },
+    {
+     "id": "6245-genel-k5",
+     "deste": "kavram",
+     "on": "Hangi yol esas alınır?",
+     "arka": "En uygun ve mutat olan",
+     "m": "6"
+    },
+    {
+     "id": "6245-genel-k6",
+     "deste": "kavram",
+     "on": "Kardeş aile ferdi sayılır mı?",
+     "arka": "Bakmakla yükümlüyse evet",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Harcırahın dört parçası",
+    "gruplar": [
+     {
+      "ad": "Her görevde",
+      "ogeler": [
+       {
+        "ad": "Yol masrafı",
+        "ayrinti": "Mutat yol ve taşıt (m.6)."
+       },
+       {
+        "ad": "Yevmiye",
+        "ayrinti": "Yiyecek ve yatacak için gündelik (m.14)."
+       }
+      ]
+     },
+     {
+      "ad": "Taşınınca eklenen",
+      "ogeler": [
+       {
+        "ad": "Aile masrafı",
+        "ayrinti": "Aile fertleri için (m.10)."
+       },
+       {
+        "ad": "Yer değiştirme masrafı",
+        "ayrinti": "Eşyanın taşınması için (m.10, 45)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "Y-Y-A-Y: Yol, Yevmiye, Aile, Yer değiştirme. “Yay gibi gerilip gidersin.”"
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Bir günlüğüne giden yalnız çantasını alır: yol ve yevmiye. Tayini çıkan evini alır: dördü birden."
+    }
+   ],
+   "tuzak": [
+    "Memuriyet mahalli ile il sınırı aynı şey değildir.",
+    "“Yevmiye” ile “gündelik” aynı şeydir."
+   ]
+  },
+  {
+   "id": "miktar",
+   "ad": "Gündelik oranları, süreler ve ödeme",
+   "dk": 30,
+   "maddeler": [
+    "28",
+    "33",
+    "39",
+    "42",
+    "45",
+    "47",
+    "48",
+    "49",
+    "56",
+    "57",
+    "59",
+    "60",
+    "61"
+   ],
+   "amac": "Gündelik oranını, yer değiştirme masrafını ve beyanname süresini hesaplayabilmek.",
+   "temel": [
+    "Görevdeyken öğle vaktini geçirirsen gündeliğin üçte biri, akşamı da geçirirsen üçte ikisi, geceyi de geçirirsen tamamı verilir.",
+    "Aynı yerde çok uzun kalınırsa gündelik azalır ve sonunda biter.",
+    "Dönünce bir ay içinde ne harcadığını beyanname ile yazarsın. Yazmazsan avans maaşından kesilir."
+   ],
+   "sinav": [
+    "Saatler: öğle 13.00, akşam 19.00. Biri 1/3, ikisi 2/3, gece dâhil tam (m.39).",
+    "Memuriyet mahalli içinde gündelik verilmez (m.39).",
+    "Yurt içi üst süre: bir yılda aynı yer, aynı iş, aynı kişi için 180 gün; ilk 90 gün tam, sonraki 90 gün 2/3 (m.42).",
+    "Yurt dışı: ilk 180 gün tam, sonrası 2/3 (m.42).",
+    "Yer değiştirme: kendisi için gündeliğin 20 katı, her aile ferdi için 10 katı (aile toplamı 40 katı aşamaz), her km için gündeliğin % 5’i (m.45).",
+    "Beyanname: dönüşten veya varıştan itibaren bir ay (m.59). 15 gün içinde yola çıkmayan parayı iade eder (m.59).",
+    "Harcırah borç için haczedilemez (m.61)."
+   ],
+   "analiz": [
+    {
+     "m": "39",
+     "p": "Ölçü, o yemek saatini görev yerinde veya yolda geçirmektir. Saat 14.00’te çıkıp 18.00’de dönen iki yemek saatini de geçirmemiştir; gündelik doğmaz."
+    },
+    {
+     "m": "42",
+     "p": "Araya ara verilmesi süreyi veya gündelik miktarını artırmaz. 33’üncü maddenin (b) bendindeki denetim elemanları için ayrı düzenleme vardır."
+    },
+    {
+     "m": "45",
+     "p": "Kilometre payı yalnız memurun kendisi için hesaplanır; aile fertleri için ayrıca kilometre payı yoktur."
+    },
+    {
+     "m": "60",
+     "p": "Maddi hata suç sayılmaz; gerçeğe aykırı beyanla istihkakı artıranın fazla aldığı para geri alınır ve disiplin işlemi yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Gündelik oranı",
+     "basliklar": [
+      "Geçirilen zaman",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "Öğle veya akşamdan biri",
+       "1/3"
+      ],
+      [
+       "Öğle ve akşam",
+       "2/3"
+      ],
+      [
+       "Gece de geçirilmiş",
+       "Tam"
+      ],
+      [
+       "Hiçbiri",
+       "Yok"
+      ]
+     ]
+    },
+    {
+     "ad": "Yer değiştirme masrafı",
+     "basliklar": [
+      "Kalem",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "Memurun kendisi",
+       "Gündeliğin 20 katı"
+      ],
+      [
+       "Her aile ferdi",
+       "Gündeliğin 10 katı"
+      ],
+      [
+       "Aile toplamı",
+       "En çok 40 kat"
+      ],
+      [
+       "Her km veya deniz mili",
+       "Gündeliğin % 5’i"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "39",
+     "f": "2",
+     "alinti": "birini geçirenlere 1/3, ikisini geçirenlere 2/3 oranında ve geceyi de geçirenlere tam gündelik verilir",
+     "anlam": "Oranların tamamı."
+    },
+    {
+     "m": "42",
+     "f": "1",
+     "alinti": "180 günden fazla verilemez",
+     "anlam": "Yurt içi üst sınır."
+    },
+    {
+     "m": "45",
+     "f": "1",
+     "alinti": "Kendisi için yurtiçi gündeliğinin yirmi katı",
+     "anlam": "Sabit bölüm."
+    },
+    {
+     "m": "61",
+     "f": "",
+     "alinti": "borç için haczedilemez",
+     "anlam": "Harcırahın koruması."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6245-miktar-k1",
+     "deste": "oran",
+     "on": "Yalnız öğleyi geçirene gündelik?",
+     "arka": "1/3",
+     "m": "39"
+    },
+    {
+     "id": "6245-miktar-k2",
+     "deste": "oran",
+     "on": "Öğle ve akşamı geçirene?",
+     "arka": "2/3",
+     "m": "39"
+    },
+    {
+     "id": "6245-miktar-k3",
+     "deste": "sure",
+     "on": "Yurt içinde geçici görev gündeliği üst süresi?",
+     "arka": "Bir yılda 180 gün",
+     "m": "42"
+    },
+    {
+     "id": "6245-miktar-k4",
+     "deste": "oran",
+     "on": "Yurt içinde ikinci 90 günün oranı?",
+     "arka": "2/3",
+     "m": "42"
+    },
+    {
+     "id": "6245-miktar-k5",
+     "deste": "sure",
+     "on": "Harcırah beyannamesi ne zaman verilir?",
+     "arka": "1 ay içinde",
+     "m": "59"
+    },
+    {
+     "id": "6245-miktar-k6",
+     "deste": "sayi",
+     "on": "Yer değiştirmede memurun sabit payı?",
+     "arka": "Gündeliğin 20 katı",
+     "m": "45"
+    },
+    {
+     "id": "6245-miktar-k7",
+     "deste": "sayi",
+     "on": "Aile fertleri için üst sınır?",
+     "arka": "Gündeliğin 40 katı",
+     "m": "45"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Görevde bir gün",
+    "olaylar": [
+     {
+      "sure": "13.00",
+      "ad": "Öğle",
+      "ayrinti": "Yalnız biri geçirilirse 1/3 (m.39)."
+     },
+     {
+      "sure": "19.00",
+      "ad": "Akşam",
+      "ayrinti": "İkisi geçirilirse 2/3 (m.39)."
+     },
+     {
+      "sure": "Gece",
+      "ad": "Konaklama",
+      "ayrinti": "Gece de geçirilirse tam (m.39)."
+     },
+     {
+      "sure": "1 ay",
+      "ad": "Beyanname",
+      "ayrinti": "Dönüşten itibaren (m.59)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "20-10-40-5: kendim 20, her fert 10, aile en çok 40, kilometreye yüzde 5."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Pasta üçe bölünür: öğle bir dilim, akşam bir dilim, gece son dilim."
+    }
+   ],
+   "tuzak": [
+    "Aile sınırı olan 40 kat, memurun kendi 20 katını kapsamaz; bent yalnız aile fertleri içindir.",
+    "Memuriyet mahalli içinde yol masrafı ödenebilir (m.28), ama gündelik verilmez."
+   ]
+  }
+ ]
+}

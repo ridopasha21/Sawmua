@@ -2,7 +2,7 @@
 // Saf işlevlerdir; tarih ve depo dışarıdan verilir. Öğrenme kaydı yalnız bu tarayıcıda tutulur, hiçbir yere gönderilmez.
 export const ANAHTAR = 'sawmua-akademi-v1';
 export const HARF = 'ABCDE';
-export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483']);
+export const DERSLER = Object.freeze(['657', '4458', 'gy', '5607', 'anayasa', '2577', '4982', '3071', '4483', '5018', '3628', '5176', '6698', '7201', '6245', '6331']);
 export const BELGELER = Object.freeze({
   '1.5.657': { ad: '657 sayılı Devlet Memurları Kanunu', kisa: '657', metin: 'akademi/metin/1.5.657.json' },
   '1.5.4458': { ad: '4458 sayılı Gümrük Kanunu', kisa: '4458', metin: 'mevzuat/metin/1.5.4458.json', site: true },
@@ -13,6 +13,13 @@ export const BELGELER = Object.freeze({
   '1.5.4982': { ad: '4982 sayılı Bilgi Edinme Hakkı Kanunu', kisa: '4982', metin: 'akademi/metin/1.5.4982.json' },
   '1.5.3071': { ad: '3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun', kisa: '3071', metin: 'akademi/metin/1.5.3071.json' },
   '1.5.4483': { ad: '4483 sayılı Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun', kisa: '4483', metin: 'akademi/metin/1.5.4483.json' },
+  '1.5.5018': { ad: '5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu', kisa: '5018', metin: 'akademi/metin/1.5.5018.json' },
+  '1.5.3628': { ad: '3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu', kisa: '3628', metin: 'akademi/metin/1.5.3628.json' },
+  '1.5.5176': { ad: '5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanun', kisa: '5176', metin: 'akademi/metin/1.5.5176.json' },
+  '1.5.6698': { ad: '6698 sayılı Kişisel Verilerin Korunması Kanunu', kisa: '6698', metin: 'akademi/metin/1.5.6698.json' },
+  '1.3.7201': { ad: '7201 sayılı Tebligat Kanunu', kisa: '7201', metin: 'mevzuat/metin/1.3.7201.json', site: true },
+  '1.3.6245': { ad: '6245 sayılı Harcırah Kanunu', kisa: '6245', metin: 'akademi/metin/1.3.6245.json' },
+  '1.5.6331': { ad: '6331 sayılı İş Sağlığı ve Güvenliği Kanunu', kisa: '6331', metin: 'akademi/metin/1.5.6331.json' },
 });
 export const resmiAdres = belge => { const [tur, tertip, no] = belge.split('.'); return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`; };
 export const dayanakAdi = d => `${BELGELER[d.belge].kisa} m.${d.madde}` + (d.fikra ? ` (${d.fikra})` : '');

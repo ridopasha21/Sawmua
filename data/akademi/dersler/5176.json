@@ -1,0 +1,207 @@
+{
+ "id": "5176",
+ "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanun",
+ "kisa": "5176",
+ "belge": "1.5.5176",
+ "aciklama": "Etik Kurulun yapısı, kapsamı, başvuru ve inceleme.",
+ "konular": [
+  {
+   "id": "kurul",
+   "ad": "Etik Kurul ve başvuru",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "amac": "Etik Kurulun kapsamını, kimin hakkında nereye başvurulacağını ve üç aylık süreyi bilmek.",
+   "temel": [
+    "Etik, kimse bakmasa da doğruyu yapmaktır. Bu Kanun memurun uyacağı doğruluk kurallarının başına bir Kurul koyar.",
+    "Büyük yöneticiyi Kurul inceler. Diğer görevliler kendi kurumunun disiplin kuruluna gider.",
+    "Etik incelemesi ceza ya da disiplin soruşturmasının önünü kesmez; hepsi ayrı yoldan yürür."
+   ],
+   "sinav": [
+    "Amaç: saydamlık, tarafsızlık, dürüstlük, hesap verebilirlik, kamu yararını gözetme (m.1).",
+    "Kapsam dışı: Cumhurbaşkanı, TBMM üyeleri, Cumhurbaşkanı yardımcıları ve bakanlar, TSK, yargı mensupları, üniversiteler (m.1).",
+    "Kurul 11 üyedir; üyeleri Cumhurbaşkanı seçer ve atar (m.2).",
+    "En az genel müdür veya eşiti: Kurula; diğerleri: kurumun yetkili disiplin kuruluna (m.4).",
+    "İnceleme en geç üç ayda biter (m.5).",
+    "Yönetmelikleri Kurul hazırlar, Cumhurbaşkanı onayıyla yürürlüğe girer (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Kapsam geniş, istisna dardır. Üniversiteler ve yargı mensupları bu Kanun’a tabi değildir; bu, etik kuralları olmadığı anlamına gelmez, bu Kanun uygulanmaz demektir."
+    },
+    {
+     "m": "4",
+     "p": "Ayırıcı ölçü unvandır: genel müdür veya eşiti. Kimin eşit sayılacağını Kurul belirler."
+    },
+    {
+     "m": "4",
+     "p": "Başvuru 3071’deki esaslara göre yapılır. Karalama amacı güden, haklı gerekçesi olmayan başvurular değerlendirilmez."
+    },
+    {
+     "m": "5",
+     "p": "Etik incelemesi, ceza ve disiplin kovuşturmasına engel değildir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kime, nereye?",
+     "basliklar": [
+      "Hakkında başvurulan",
+      "Merci"
+     ],
+     "satirlar": [
+      [
+       "Genel müdür ve üstü ya da eşiti",
+       "Kamu Görevlileri Etik Kurulu"
+      ],
+      [
+       "Diğer kamu görevlisi",
+       "Kurumun yetkili disiplin kurulu"
+      ],
+      [
+       "Üniversite, TSK, yargı mensubu",
+       "5176 uygulanmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "3",
+     "alinti": "yargı mensupları ve üniversiteler hakkında bu Kanun hükümleri uygulanmaz",
+     "anlam": "İstisnalar sınavın gözdesidir."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "en az genel müdür veya eşiti seviyedeki kamu görevlileri hakkında Kurula başvurulabilir",
+     "anlam": "Kurulun baktığı seviye."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "en geç üç ay içinde sonuçlandırmak zorundadır",
+     "anlam": "İnceleme süresi."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "Cumhurbaşkanı onayı ile yürürlüğe konulur",
+     "anlam": "Kurul hazırlar, Cumhurbaşkanı onaylar."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5176-kurul-k1",
+     "deste": "sayi",
+     "on": "Etik Kurul kaç üyelidir?",
+     "arka": "11",
+     "m": "2"
+    },
+    {
+     "id": "5176-kurul-k2",
+     "deste": "sure",
+     "on": "Kurul incelemeyi ne kadar sürede bitirir?",
+     "arka": "En geç 3 ay",
+     "m": "5"
+    },
+    {
+     "id": "5176-kurul-k3",
+     "deste": "makam",
+     "on": "Kurul üyelerini kim seçer ve atar?",
+     "arka": "Cumhurbaşkanı",
+     "m": "2"
+    },
+    {
+     "id": "5176-kurul-k4",
+     "deste": "makam",
+     "on": "Genel müdür hakkında etik başvurusu nereye?",
+     "arka": "Kamu Görevlileri Etik Kurulu’na",
+     "m": "4"
+    },
+    {
+     "id": "5176-kurul-k5",
+     "deste": "makam",
+     "on": "Memur hakkında etik başvurusu nereye?",
+     "arka": "Kurumun yetkili disiplin kuruluna",
+     "m": "4"
+    },
+    {
+     "id": "5176-kurul-k6",
+     "deste": "kavram",
+     "on": "Üniversiteler 5176 kapsamında mı?",
+     "arka": "Hayır",
+     "m": "1"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Etik başvurusu nereye?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Görevli 5176 kapsamında mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır (yargı, TSK, üniversite…)",
+        "x"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "En az genel müdür veya eşiti mi?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "z"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Bu Kanun uygulanmaz.",
+      "m": "1"
+     },
+     "y": {
+      "sonuc": "Kamu Görevlileri Etik Kurulu inceler, en geç 3 ay.",
+      "m": "4"
+     },
+     "z": {
+      "sonuc": "Kurumun yetkili disiplin kurulu değerlendirir.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "11-3: on bir üye, üç ay."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Futbol takımı on bir kişidir; Etik Kurul da adil oyunun takımıdır."
+    }
+   ],
+   "tuzak": [
+    "Memur hakkındaki etik başvurusu doğrudan Etik Kurula yapılmaz.",
+    "Yönetmeliği Kurul hazırlar ama yürürlük için Cumhurbaşkanı onayı gerekir."
+   ]
+  }
+ ]
+}

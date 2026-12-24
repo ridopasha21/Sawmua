@@ -1,0 +1,396 @@
+{
+ "id": "3628",
+ "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu",
+ "kisa": "3628",
+ "belge": "1.5.3628",
+ "aciklama": "Mal bildirimi süreleri, hediye, haksız mal edinme ve soruşturma usulü.",
+ "konular": [
+  {
+   "id": "bildirim",
+   "ad": "Mal bildirimi: kim, ne zaman, neyi",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "amac": "Mal bildiriminin konusunu, sürelerini ve verileceği yeri ezbere değil mantığıyla bilmek.",
+   "temel": [
+    "Kamu görevlisi göreve girerken “neyim var” diye yazar. Sonra malı çok değişirse yine yazar.",
+    "Yalnız kendi malını değil, eşinin ve velayeti altındaki çocuklarının malını da bildirir.",
+    "Bildirim gizli zarftaki sır gibidir; içeriği açıklanamaz."
+   ],
+   "sinav": [
+    "Atanmada: göreve giriş belgeleriyle birlikte; bildirim verilmeden atama yapılamaz (m.6).",
+    "Mal varlığında önemli değişiklik: bir ay (m.6). Görevden ayrılma: bir ay (m.6).",
+    "Seçimle gelinen görev: seçimin kesinleşmesinden sonra iki ay (m.6).",
+    "Yenileme: sonu 0 ve 5 ile biten yılların Şubat ayı sonuna kadar (m.7).",
+    "Konu: taşınmazlar ile aylık net ödemenin beş katını aşan her bir taşınır, hak ve alacak (m.5).",
+    "Yabancıdan hediye: değeri on aylık net asgari ücreti aşarsa bir ay içinde kuruma teslim (m.3)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Taşınmazda değer sınırı yoktur, hepsi bildirilir. Beş kat ölçüsü taşınırlar, haklar ve alacaklar için her biri ayrı ayrı uygulanır."
+    },
+    {
+     "m": "6",
+     "p": "Süreler ikiye ayrılır: seçimle gelen için iki ay, diğer olayların çoğunda bir ay. Atanmada ise süre yoktur; belge baştan verilir."
+    },
+    {
+     "m": "7",
+     "p": "Yeni bildirim eskisiyle karşılaştırılır. Yenileme, göreve devam eden içindir."
+    },
+    {
+     "m": "9",
+     "p": "Gizliliğin istisnası Kamu Görevlileri Etik Kuruludur; Kurul gerektiğinde bildirimleri inceleyebilir. İstenen bilgi en geç otuz günde verilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bildirim zamanları",
+     "basliklar": [
+      "Olay",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Atanma",
+       "Giriş belgeleriyle birlikte"
+      ],
+      [
+       "Seçilme",
+       "Kesinleşmeyi izleyen iki ay"
+      ],
+      [
+       "Önemli değişiklik",
+       "Bir ay"
+      ],
+      [
+       "Görevden ayrılma",
+       "İzleyen bir ay"
+      ],
+      [
+       "Yenileme",
+       "Sonu 0 ve 5 olan yılın Şubat sonu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "Mal varlığında önemli bir değişiklik olduğunda bir ay içinde",
+     "anlam": "Memurun en çok karşılaştığı süre."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "sonu (0) ve (5) ile biten yılların en geç şubat ayı sonuna kadar",
+     "anlam": "Beş yılda bir yenileme."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "eşlerine ve velayetleri altındaki çocuklarına ait bulunan taşınmaz malları",
+     "anlam": "Bildirim aileyi de kapsar."
+    },
+    {
+     "m": "3",
+     "f": "",
+     "alinti": "on aylık net asgari ücret toplamını aşan hediye",
+     "anlam": "Hediyenin değer sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "3628-bildirim-k1",
+     "deste": "sure",
+     "on": "Önemli mal değişikliği kaç ayda bildirilir?",
+     "arka": "1 ay",
+     "m": "6"
+    },
+    {
+     "id": "3628-bildirim-k2",
+     "deste": "sure",
+     "on": "Seçimle gelen ne zaman bildirir?",
+     "arka": "Seçimin kesinleşmesini izleyen 2 ay",
+     "m": "6"
+    },
+    {
+     "id": "3628-bildirim-k3",
+     "deste": "sure",
+     "on": "Bildirim hangi yıllarda yenilenir?",
+     "arka": "Sonu 0 ve 5 ile biten yıllarda, Şubat sonuna kadar",
+     "m": "7"
+    },
+    {
+     "id": "3628-bildirim-k4",
+     "deste": "oran",
+     "on": "Taşınırlarda bildirim sınırı?",
+     "arka": "Aylık net ödemenin 5 katından fazlası",
+     "m": "5"
+    },
+    {
+     "id": "3628-bildirim-k5",
+     "deste": "oran",
+     "on": "Yabancıdan alınan hediyede sınır?",
+     "arka": "On aylık net asgari ücret toplamı",
+     "m": "3"
+    },
+    {
+     "id": "3628-bildirim-k6",
+     "deste": "sure",
+     "on": "Sınırı aşan hediye kaç ayda teslim edilir?",
+     "arka": "1 ay",
+     "m": "3"
+    },
+    {
+     "id": "3628-bildirim-k7",
+     "deste": "makam",
+     "on": "Gerektiğinde bildirimleri inceleyebilen kurul?",
+     "arka": "Kamu Görevlileri Etik Kurulu",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Memurluk boyunca mal bildirimi",
+    "olaylar": [
+     {
+      "sure": "Girişte",
+      "ad": "İlk bildirim",
+      "ayrinti": "Verilmeden atama yapılamaz (m.6)."
+     },
+     {
+      "sure": "1 ay",
+      "ad": "Önemli değişiklik",
+      "ayrinti": "Ev, araba, büyük para gibi (m.6)."
+     },
+     {
+      "sure": "0 ve 5’li yıl",
+      "ad": "Yenileme",
+      "ayrinti": "En geç Şubat sonu (m.7)."
+     },
+     {
+      "sure": "1 ay",
+      "ad": "Ayrılış",
+      "ayrinti": "Ayrılma tarihini izleyen ay (m.6)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1-2-5-10: değişiklik 1 ay, seçim 2 ay, taşınırda 5 kat, hediyede 10 asgari ücret."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "0 ve 5’li yıllar yuvarlak yıllardır: 2030, 2035. Şubat kısa aydır, acele et."
+    }
+   ],
+   "tuzak": [
+    "Taşınmazda beş kat ölçüsü aranmaz.",
+    "Yenileme beş yılda bir “göreve giriş gününden” değil, sonu 0 ve 5 olan yılda yapılır.",
+    "Seçimle gelende süre iki aydır."
+   ]
+  },
+  {
+   "id": "sucmal",
+   "ad": "Haksız mal edinme, cezalar ve soruşturma",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19"
+   ],
+   "amac": "Bildirim suçlarını cezalarıyla eşleştirmek ve 4483 izninin neden aranmadığını bilmek.",
+   "temel": [
+    "Kazancına uymayan malın kaynağını gösteremezsen bu, haksız mal edinme sayılır.",
+    "Yanlış bildirim yapmak, hiç yapmamaktan daha ağır cezalandırılır.",
+    "Rüşvet ve benzeri suçlarda savcı idareden izin beklemez, doğrudan başlar."
+   ],
+   "sinav": [
+    "Haksız mal: kanuna veya genel ahlaka uygun sağlandığı ispat edilmeyen mal ya da gelire uymayan harcama (m.4).",
+    "Süresinde bildirim yoksa ihtar; 30 gün içinde mazeretsiz verilmezse üç aya kadar hapis (m.10).",
+    "Gerçeğe aykırı bildirim: altı aydan üç yıla kadar hapis (m.12).",
+    "Haksız mal edinme: üç yıldan beş yıla kadar hapis (m.13); mal zoralıma tabidir (m.14).",
+    "m.13’ten ceza alan müebbeten kamu hizmetinden yasaklanır (m.15).",
+    "m.17’deki suçlarda 4483 uygulanmaz; bu kural müsteşar, vali ve kaymakamlar için geçerli değildir."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Hemen ceza yoktur: önce ihtar, sonra otuz gün, sonra ceza. Soruşturma sırasında istenen bildirimde ise ceza daha ağırdır: üç aydan bir yıla."
+    },
+    {
+     "m": "15",
+     "p": "Yasaklama iki türlüdür: 11 ve 12’nci maddelerde ceza süresi kadar, 13’üncü maddede ömür boyu."
+    },
+    {
+     "m": "17",
+     "p": "İrtikâp, rüşvet, zimmet, görevle ilgili kaçakçılık ve ihaleye fesat bu listededir. Listedeki suçlarda idari izin aranmaz."
+    },
+    {
+     "m": "18",
+     "p": "Muhbirin kimliği rızası olmadan açıklanmaz; ihbar asılsız çıkarsa aleyhine takibat yapılanın istemi üzerine açıklanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Suç ve ceza",
+     "basliklar": [
+      "Fiil",
+      "Hapis",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "İhtara rağmen bildirmeme",
+       "Üç aya kadar",
+       "10"
+      ],
+      [
+       "Bildirim içeriğini açıklama",
+       "Üç ay – bir yıl",
+       "11"
+      ],
+      [
+       "Gerçeğe aykırı bildirim",
+       "Altı ay – üç yıl",
+       "12"
+      ],
+      [
+       "Haksız mal edinme",
+       "Üç – beş yıl",
+       "13"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "İhtarın kendisine tebliğinden itibaren otuz gün içinde",
+     "anlam": "Ceza için ihtar gerekir."
+    },
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "altı aydan üç yıla kadar hapis cezası verilir",
+     "anlam": "Gerçeğe aykırı bildirim."
+    },
+    {
+     "m": "15",
+     "f": "",
+     "alinti": "müebbeten kamu hizmetlerinden yasaklanma",
+     "anlam": "Haksız mal edinmenin ek sonucu."
+    },
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "doğrudan Cumhuriyet Başsavcılıklarına yapılır",
+     "anlam": "İhbarın yeri."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "3628-sucmal-k1",
+     "deste": "sure",
+     "on": "İhtardan sonra bildirim için süre?",
+     "arka": "30 gün",
+     "m": "10"
+    },
+    {
+     "id": "3628-sucmal-k2",
+     "deste": "sure",
+     "on": "Gerçeğe aykırı bildirimin cezası?",
+     "arka": "6 ay – 3 yıl hapis",
+     "m": "12"
+    },
+    {
+     "id": "3628-sucmal-k3",
+     "deste": "sure",
+     "on": "Haksız mal edinmede hapis?",
+     "arka": "3 – 5 yıl",
+     "m": "13"
+    },
+    {
+     "id": "3628-sucmal-k4",
+     "deste": "kavram",
+     "on": "Haksız edinilen mala ne olur?",
+     "arka": "Zoralımına hükmolunur",
+     "m": "14"
+    },
+    {
+     "id": "3628-sucmal-k5",
+     "deste": "makam",
+     "on": "m.17’deki suçların ihbarı nereye yapılır?",
+     "arka": "Cumhuriyet Başsavcılığına",
+     "m": "18"
+    },
+    {
+     "id": "3628-sucmal-k6",
+     "deste": "sure",
+     "on": "Savcının istediği mal bildirimi kaç günde verilir?",
+     "arka": "7 gün",
+     "m": "19"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bildirim verilmezse",
+    "adimlar": [
+     {
+      "ad": "Süre geçer",
+      "sure": "",
+      "ayrinti": "6’ncı maddedeki süreler (m.6)."
+     },
+     {
+      "ad": "İhtar",
+      "sure": "",
+      "ayrinti": "Bildirimin verileceği merci yapar (m.10)."
+     },
+     {
+      "ad": "Bekleme",
+      "sure": "30 gün",
+      "ayrinti": "İhtarın tebliğinden başlar (m.10)."
+     },
+     {
+      "ad": "Ceza",
+      "sure": "Üç aya kadar hapis",
+      "ayrinti": "Mazeretsiz bildirmeyene (m.10)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3-6-3 basamağı: bildirmeyene 3 aya kadar, yalan bildirene 6 aydan, haksız edinene 3 yıldan başlar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Susan az, yalan söyleyen çok, çalan en çok ceza alır."
+    }
+   ],
+   "tuzak": [
+    "m.17’deki 4483 istisnası müsteşar, vali ve kaymakama uygulanmaz; onlarda izin yine aranır.",
+    "Bildirmemede ihtar şarttır; doğrudan ceza verilmez."
+   ]
+  }
+ ]
+}

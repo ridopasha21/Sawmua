@@ -1,0 +1,429 @@
+{
+ "id": "6698",
+ "ad": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+ "kisa": "6698",
+ "belge": "1.5.6698",
+ "aciklama": "Kişisel veri, açık rıza, veri sorumlusu, başvuru ve şikâyet.",
+ "konular": [
+  {
+   "id": "isleme",
+   "ad": "Kişisel verinin işlenmesi ve aktarılması",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Hangi verinin hangi şartla işlenebileceğini, özel nitelikli veriyi ve veri sorumlusunu ayırt etmek.",
+   "temel": [
+    "Adın, telefonun, plakan, sağlık bilgin… Seni tanıtan her bilgi kişisel veridir.",
+    "Başkası bu bilgiyi kafasına göre kullanamaz. Ya sen “evet” dersin ya da Kanun izin verir.",
+    "Bazı bilgiler daha hassastır: sağlık, din, sabıka gibi. Onlar için kapı daha dardır."
+   ],
+   "sinav": [
+    "Kişisel veri: kimliği belirli veya belirlenebilir gerçek kişiye ilişkin her türlü bilgi (m.3). Tüzel kişi bu tanımın dışındadır.",
+    "Açık rıza: belirli konuya ilişkin, bilgilendirilmeye dayanan, özgür iradeyle açıklanan rıza (m.3).",
+    "Kural açık rızadır; Kanun’da sayılan hâllerde rıza aranmaz (m.5).",
+    "Özel nitelikli veriler: ırk, etnik köken, siyasi düşünce, din, kılık kıyafet, dernek-vakıf-sendika üyeliği, sağlık, cinsel hayat, ceza mahkûmiyeti, biyometrik ve genetik veri (m.6).",
+    "Sebep ortadan kalkınca veri silinir, yok edilir veya anonim hâle getirilir (m.7).",
+    "Yurt dışına aktarımda yeterlilik kararını Kurul verir; en geç dört yılda bir değerlendirilir (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Veri sorumlusu amaca ve araca karar verendir. Veri işleyen ise onun verdiği yetkiyle, onun adına çalışandır."
+    },
+    {
+     "m": "5",
+     "p": "Kamu kurumunun günlük işlemlerinde dayanak çoğu zaman rıza değil, “kanunlarda açıkça öngörülme” ya da “hukuki yükümlülük”tür."
+    },
+    {
+     "m": "6",
+     "p": "Liste sınırlıdır: telefon, adres veya maaş özel nitelikli veri olarak sayılmamıştır."
+    },
+    {
+     "m": "10",
+     "p": "Aydınlatma, verinin elde edilmesi sırasında yapılır; rıza alınması gerekmeyen hâllerde de yükümlülük olarak düzenlenmiştir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç kişi",
+     "basliklar": [
+      "Kavram",
+      "Kim?",
+      "Gümrükten örnek"
+     ],
+     "satirlar": [
+      [
+       "İlgili kişi",
+       "Verisi işlenen gerçek kişi",
+       "Yolcu"
+      ],
+      [
+       "Veri sorumlusu",
+       "Amacı ve aracı belirleyen",
+       "Veriyi kendi görevi için tutan kurum"
+      ],
+      [
+       "Veri işleyen",
+       "Sorumlu adına, onun yetkisiyle işleyen",
+       "Sistemi kurum adına çalıştıran firma"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "Kimliği belirli veya belirlenebilir gerçek kişiye ilişkin her türlü bilgiyi",
+     "anlam": "Tanımın kilidi: gerçek kişi."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "ilgili kişinin açık rızası olmaksızın işlenemez",
+     "anlam": "Kural budur."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "silinir, yok edilir veya anonim hâle getirilir",
+     "anlam": "Sebep kalkınca üç yol."
+    },
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "en geç dört yılda bir değerlendirilir",
+     "anlam": "Yeterlilik kararının gözden geçirilmesi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6698-isleme-k1",
+     "deste": "kavram",
+     "on": "Kişisel veri kime ait bilgidir?",
+     "arka": "Kimliği belirli veya belirlenebilir gerçek kişiye",
+     "m": "3"
+    },
+    {
+     "id": "6698-isleme-k2",
+     "deste": "kavram",
+     "on": "Açık rızanın üç unsuru?",
+     "arka": "Belirli konu, bilgilendirme, özgür irade",
+     "m": "3"
+    },
+    {
+     "id": "6698-isleme-k3",
+     "deste": "kavram",
+     "on": "Verisi işlenen gerçek kişiye ne denir?",
+     "arka": "İlgili kişi",
+     "m": "3"
+    },
+    {
+     "id": "6698-isleme-k4",
+     "deste": "kavram",
+     "on": "Sendika üyeliği hangi tür veridir?",
+     "arka": "Özel nitelikli kişisel veri",
+     "m": "6"
+    },
+    {
+     "id": "6698-isleme-k5",
+     "deste": "makam",
+     "on": "Yeterlilik kararını kim verir?",
+     "arka": "Kişisel Verileri Koruma Kurulu",
+     "m": "9"
+    },
+    {
+     "id": "6698-isleme-k6",
+     "deste": "sure",
+     "on": "Yeterlilik kararı en geç kaç yılda bir değerlendirilir?",
+     "arka": "4 yıl",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu veriyi işleyebilir miyim?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Veri gerçek kişiyi belirliyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "x"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Özel nitelikli mi?",
+      "secenek": [
+       [
+        "Hayır",
+        "c"
+       ],
+       [
+        "Evet",
+        "z"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Kanun izni veya m.5’teki başka bir şart var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Kişisel veri değildir.",
+      "m": "3"
+     },
+     "y": {
+      "sonuc": "Açık rıza aranmadan işlenebilir; ilkelere uyulur.",
+      "m": "5"
+     },
+     "w": {
+      "sonuc": "Açık rıza gerekir.",
+      "m": "5"
+     },
+     "z": {
+      "sonuc": "Kural yasaktır; yalnız m.6’daki şartlarla işlenir.",
+      "m": "6"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "Rıza B-B-Ö: Belirli konu, Bilgilendirme, Özgür irade."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Günlüğünü arkadaşına emanet ettin. Okuması için senin “evet”in gerekir; işi bitince de geri verir ya da yakar."
+    }
+   ],
+   "tuzak": [
+    "Şirketin unvanı veya cirosu bu Kanun’daki kişisel veri tanımına girmez; tanım gerçek kişiyi esas alır.",
+    "Açık rıza tek işleme şartı değildir."
+   ]
+  },
+  {
+   "id": "hak",
+   "ad": "Haklar, başvuru, şikâyet ve Kurul",
+   "dk": 25,
+   "maddeler": [
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "21",
+    "28"
+   ],
+   "amac": "İlgili kişinin başvuru yolunu, süreleri ve Kurulun yapısını bilmek.",
+   "temel": [
+    "Verin hakkında soru sormak hakkındır: “Bende ne var, kime verdiniz, yanlışsa düzeltin.”",
+    "Önce veriyi tutana sorarsın. Cevap gelmez ya da yetmezse Kurula şikâyet edersin.",
+    "Sırayı atlayamazsın: önce başvuru, sonra şikâyet."
+   ],
+   "sinav": [
+    "Veri sorumlusu başvuruyu en geç 30 günde ücretsiz sonuçlandırır (m.13).",
+    "Kurula şikâyet: cevabı öğrenmeden itibaren 30 gün, her hâlde başvurudan itibaren 60 gün (m.14).",
+    "Başvuru yolu tüketilmeden şikâyet olmaz (m.14).",
+    "Kurul 60 günde cevap vermezse talep reddedilmiş sayılır (m.15). Kurulun istediği belge 15 günde gönderilir (m.15).",
+    "İhlali giderme kararı en geç 30 günde yerine getirilir (m.15).",
+    "Kurul 9 üye: 5’ini TBMM, 4’ünü Cumhurbaşkanı seçer (m.21). Kurumun karar organı Kuruldur (m.19).",
+    "İdari para cezasına karşı idare mahkemesinde dava açılır (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Sır saklama yükümlülüğü görevden ayrıldıktan sonra da sürer. Veri sızarsa en kısa sürede hem ilgiliye hem Kurula bildirilir."
+    },
+    {
+     "m": "14",
+     "p": "İki süre birlikte işler: 30 gün cevabı öğrenmeye, 60 gün başvuru tarihine bağlıdır. Tazminat hakkı ayrıca saklıdır."
+    },
+    {
+     "m": "15",
+     "p": "15-60-30 dizisi: belge 15 gün, cevap 60 gün, kararın yerine getirilmesi 30 gün."
+    },
+    {
+     "m": "16",
+     "p": "Sicil kamuya açıktır ve veri işlemeye başlamadan önce kayıt gerekir; Kurul istisna getirebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Veri sorumlusunun cevabı",
+       "En geç 30 gün",
+       "13"
+      ],
+      [
+       "Kurula şikâyet",
+       "30 gün, her hâlde 60 gün",
+       "14"
+      ],
+      [
+       "Kurula belge gönderme",
+       "15 gün",
+       "15"
+      ],
+      [
+       "Kurulun cevabı",
+       "60 gün",
+       "15"
+      ],
+      [
+       "Kararın yerine getirilmesi",
+       "En geç 30 gün",
+       "15"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "4",
+     "alinti": "Bu yükümlülük görevden ayrılmalarından sonra da devam eder",
+     "anlam": "Emekli olunca bitmez."
+    },
+    {
+     "m": "13",
+     "f": "2",
+     "alinti": "en geç otuz gün içinde ücretsiz olarak sonuçlandırır",
+     "anlam": "Kural ücretsizdir."
+    },
+    {
+     "m": "14",
+     "f": "2",
+     "alinti": "başvuru yolu tüketilmeden şikâyet yoluna başvurulamaz",
+     "anlam": "Sıra zorunludur."
+    },
+    {
+     "m": "21",
+     "f": "2",
+     "alinti": "Kurul, dokuz üyeden oluşur",
+     "anlam": "5 TBMM + 4 Cumhurbaşkanı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6698-hak-k1",
+     "deste": "sure",
+     "on": "Veri sorumlusu kaç günde cevap verir?",
+     "arka": "En geç 30 gün",
+     "m": "13"
+    },
+    {
+     "id": "6698-hak-k2",
+     "deste": "sure",
+     "on": "Şikâyet süresi?",
+     "arka": "Cevabı öğrenmeden 30 gün, her hâlde başvurudan 60 gün",
+     "m": "14"
+    },
+    {
+     "id": "6698-hak-k3",
+     "deste": "sayi",
+     "on": "Kurulun üye sayısı ve seçimi?",
+     "arka": "9; 5’i TBMM, 4’ü Cumhurbaşkanı",
+     "m": "21"
+    },
+    {
+     "id": "6698-hak-k4",
+     "deste": "makam",
+     "on": "Kurumun karar organı?",
+     "arka": "Kurul",
+     "m": "19"
+    },
+    {
+     "id": "6698-hak-k5",
+     "deste": "makam",
+     "on": "Kurulun para cezasına karşı dava nerede açılır?",
+     "arka": "İdare mahkemesinde",
+     "m": "18"
+    },
+    {
+     "id": "6698-hak-k6",
+     "deste": "sure",
+     "on": "Kurulun istediği belge kaç günde gönderilir?",
+     "arka": "15 gün",
+     "m": "15"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Hakkını arama yolu",
+    "adimlar": [
+     {
+      "ad": "Veri sorumlusuna başvuru",
+      "sure": "30 gün",
+      "ayrinti": "En geç otuz günde sonuç (m.13)."
+     },
+     {
+      "ad": "Kurula şikâyet",
+      "sure": "30 / 60 gün",
+      "ayrinti": "Cevabı öğrenmeden 30, başvurudan 60 (m.14)."
+     },
+     {
+      "ad": "Kurul incelemesi",
+      "sure": "60 gün",
+      "ayrinti": "Cevap yoksa ret sayılır (m.15)."
+     },
+     {
+      "ad": "Kararın yerine getirilmesi",
+      "sure": "30 gün",
+      "ayrinti": "Gecikmeksizin, en geç otuz gün (m.15)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "9 = 5 + 4: Meclis çoğunluğu seçer."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce komşunun kapısı, sonra yönetici: önce veri sorumlusu, sonra Kurul."
+    }
+   ],
+   "tuzak": [
+    "Doğrudan Kurula şikâyet edilemez.",
+    "Şikâyetin üst sınırı 60 gün başvuru tarihinden sayılır, cevaptan değil."
+   ]
+  }
+ ]
+}
