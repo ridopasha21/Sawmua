@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye arama, yakalama ve yer değiştirme dersleri
+
+- Üç yeni ders: Adlî ve Önleme Aramaları Yönetmeliği; Yakalama, Gözaltına Alma ve İfade Alma Yönetmeliği; Ticaret Bakanlığı Yer Değiştirme Yönetmeliği.
+- 7 konu, 43 soru. Akademi’de artık 85 ders, 1678 soru var.
+- Danıştay’ın iptal ettiği ya da yürütmesini durdurduğu hükümler ile Ceza Muhakemesi Kanunu’yla artık örtüşmeyen yönetmelik hükümleri derse alınmadı.
+
 ## 24.12.2026: Akademi’ye ceza hukuku, ürün güvenliği ve ihracat dersleri
 
 - Dört yeni ders: 5237 sayılı Türk Ceza Kanunu (genel hükümler, kamu idaresine ve adliyeye karşı suçlar), 5271 sayılı Ceza Muhakemesi Kanunu (genel hükümler ve soruşturma), 7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu, İhracat Mevzuatı (bedelsiz, ön izinli, kayda bağlı ve konsinye ihracat).

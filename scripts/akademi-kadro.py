@@ -187,6 +187,9 @@ DERS = [
     (r'ihracat mevzuatı', 'ihracat'),
     (r'5237 sayılı', '5237'),
     (r'5271 sayılı', '5271'),
+    (r'adli ve önleme aramaları', '8203'),
+    (r'yakalama, gözaltına', '8197'),
+    (r'ticaret bakanlığı yer değiştirme', '38592'),
 ]
 
 
