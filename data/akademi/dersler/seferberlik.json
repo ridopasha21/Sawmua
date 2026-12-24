@@ -1,0 +1,269 @@
+{
+ "id": "seferberlik",
+ "ad": "Seferberlik ve Savaş Hali Kanunu (2941)",
+ "kisa": "2941 Seferberlik",
+ "belge": "1.5.2941",
+ "aciklama": "Seferberlik ve savaş halinin ilanı, kaldırılması, hazırlık görevleri ve cezalar.",
+ "konular": [
+  {
+   "id": "seferberlik",
+   "ad": "Seferberlik ve savaş hali",
+   "dk": 20,
+   "maddeler": [
+    "3",
+    "5",
+    "7",
+    "7/A",
+    "8",
+    "9",
+    "10",
+    "13",
+    "14",
+    "15",
+    "16",
+    "18"
+   ],
+   "amac": "Seferberlik ile savaş hali arasındaki farkı, bunlara kimin karar verdiğini ve kurumların hazırlık görevlerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kavramlar",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Seferberlik, Devletin bütün gücünün savaşın ihtiyaçlarına göre hazırlandığı ve kullanıldığı hâldir. Haklar kanunla kısmen ya da tamamen sınırlanabilir.",
+      "Ülkenin tümünde uygulanıyorsa genel, bir ya da birkaç bölgesinde uygulanıyorsa kısmi seferberliktir. Savaş hali ise savaş ilanından kaldırılmasına kadar süren dönemdir."
+     ],
+     "ornek": "Tehdit yalnız iki bölgeyi ilgilendiriyorsa kısmi seferberlik ilan edilebilir. O zaman bile başka bölgedeki kamyonlara yükümlülük getirilebilir."
+    },
+    {
+     "b": "Kim karar verir?",
+     "m": [
+      "10",
+      "14",
+      "16"
+     ],
+     "p": [
+      "Seferberliğe Cumhurbaşkanı karar verir. Karar hemen Resmî Gazete’de yayımlanır ve aynı gün Meclisin onayına sunulur.",
+      "Savaş ilanına Meclis karar verir; kaldırılması da Meclisin yetkisindedir. Meclis tatildeyken ülke ani saldırıya uğrarsa Cumhurbaşkanı silahlı kuvvet kullanılmasına karar verebilir."
+     ],
+     "dikkat": "Silahlı kuvvet kullanma kararı ile savaş ilanı ayrı kararlardır."
+    },
+    {
+     "b": "Barıştaki hazırlık",
+     "m": [
+      "5",
+      "7",
+      "7/A",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Hazırlık savaş çıkınca değil, barışta yapılır. Cumhurbaşkanı gerekli teşkilatı kurar. Her bakan kendi bakanlığında hazırlık birimini çalıştırır ve kaynaklarını belirler.",
+      "Kişiler, kurumlar ve şirketler de verilen görevi yapmak ve istenen bilgiyi vermek zorundadır. Bu bilgi yalnız seferberlik ve savaş planlamasında kullanılır."
+     ],
+     "ornek": "Bir nakliye şirketinden istenen araç listesi vergi denetiminde kullanılamaz."
+    },
+    {
+     "b": "Sona erme ve ceza",
+     "m": [
+      "13",
+      "16",
+      "18"
+     ],
+     "p": [
+      "Seferberliğin kaldırılmasında ilan usulü uygulanır. Uygulama, kaldırma kararının verildiği gün saat 24.00’te biter. Savaş hali ise kararda yazılı gün ve saatte sona erer.",
+      "Karar ve önlemlere uymayana hapis cezası verilir. Suç seferberlikte işlenmişse ceza bir kat, savaş halinde işlenmişse iki kat artırılır."
+     ],
+     "ornek": "Seferberliğin kaldırılmasına 5 Mayıs günü öğlen karar verilirse uygulama o gece 24.00’te biter."
+    }
+   ],
+   "temel": [
+    "Seferberlik, bütün güç ve kaynakların savaş ihtiyacına göre düzenlendiği hâldir.",
+    "Seferberliğe Cumhurbaşkanı, savaş ilanına Türkiye Büyük Millet Meclisi karar verir.",
+    "Hazırlık barış zamanında başlar."
+   ],
+   "sinav": [
+    "Seferberlik kararı hemen Resmî Gazete’de yayımlanır ve aynı gün Meclisin onayına sunulur (m.10).",
+    "Kısmi seferberlik ülkenin bir ya da birden çok bölgesinde uygulanır (m.3).",
+    "Seferberlik, kaldırma kararının verildiği gün saat 24.00’te biter (m.13).",
+    "Savaş halinin kaldırılmasına Meclis karar verir (m.16).",
+    "Yedek personel, Cumhurbaşkanının oluruyla en çok yedi gün silah altına alınabilir (m.7).",
+    "Verilen bilgiler başka amaçla kullanılamaz (m.9).",
+    "Suç savaş halinde işlenirse ceza iki kat artırılır (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "14",
+     "p": "Meclis tatildeyken ülke ani silahlı saldırıya uğrarsa Cumhurbaşkanı da silahlı kuvvet kullanılmasına karar verebilir. Bu, savaş ilanı yetkisinin geçmesi değildir."
+    },
+    {
+     "m": "10",
+     "p": "Kısmi seferberlikte, ilan edilen bölgenin dışındaki personel ve mallara da yükümlülük getirilebilir."
+    },
+    {
+     "m": "8",
+     "p": "Her bakan kendi bakanlığında hazırlık teşkilatını kurar ve çalıştırır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Seferberlik ve savaş",
+     "basliklar": [
+      "Konu",
+      "Seferberlik",
+      "Savaş"
+     ],
+     "satirlar": [
+      [
+       "Karar veren",
+       "Cumhurbaşkanı",
+       "Türkiye Büyük Millet Meclisi"
+      ],
+      [
+       "Meclisin rolü",
+       "Kararı onaylar",
+       "Kararı kendisi verir"
+      ],
+      [
+       "Sona erme",
+       "Kaldırma günü saat 24.00",
+       "Kararda belirtilen gün ve saat"
+      ]
+     ]
+    },
+    {
+     "ad": "Genel ve kısmi",
+     "basliklar": [
+      "Tür",
+      "Alan"
+     ],
+     "satirlar": [
+      [
+       "Genel seferberlik",
+       "Ülkenin tümü"
+      ],
+      [
+       "Kısmi seferberlik",
+       "Bir ya da birden çok bölge"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "Cumhurbaşkanı genel veya kısmi seferberlik ilanına karar verir",
+     "anlam": "Seferberlik."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "Savaş ilanına Türkiye Büyük Millet Meclisi tarafından karar verilir",
+     "anlam": "Savaş."
+    },
+    {
+     "m": "13",
+     "f": "",
+     "alinti": "kaldırılması kararının verildiği gün saat 24.00'te son verilir",
+     "anlam": "Bitiş."
+    },
+    {
+     "m": "16",
+     "f": "",
+     "alinti": "Savaş halinin kaldırılmasına Türkiye Büyük Millet Meclisince karar verilir",
+     "anlam": "Kaldırma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "seferberlik-seferberlik-k1",
+     "deste": "makam",
+     "on": "Seferberliğe kim karar verir?",
+     "arka": "Cumhurbaşkanı",
+     "m": "10"
+    },
+    {
+     "id": "seferberlik-seferberlik-k2",
+     "deste": "makam",
+     "on": "Savaş ilanına kim karar verir?",
+     "arka": "Türkiye Büyük Millet Meclisi",
+     "m": "14"
+    },
+    {
+     "id": "seferberlik-seferberlik-k3",
+     "deste": "sure",
+     "on": "Seferberlik kararı Meclise ne zaman sunulur?",
+     "arka": "Aynı gün",
+     "m": "10"
+    },
+    {
+     "id": "seferberlik-seferberlik-k4",
+     "deste": "sure",
+     "on": "Seferberlik ne zaman biter?",
+     "arka": "Kaldırma kararının verildiği gün 24.00’te",
+     "m": "13"
+    },
+    {
+     "id": "seferberlik-seferberlik-k5",
+     "deste": "sure",
+     "on": "Acil yedek personel en çok kaç gün silah altına alınır?",
+     "arka": "Yedi",
+     "m": "7"
+    },
+    {
+     "id": "seferberlik-seferberlik-k6",
+     "deste": "kavram",
+     "on": "Kısmi seferberlik nedir?",
+     "arka": "Bir ya da birden çok bölgede uygulanan seferberlik",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Seferberlik kararının yolu",
+    "adimlar": [
+     {
+      "ad": "Neden",
+      "ayrinti": "Savaşı gerektiren durum, ayaklanma ya da kalkışma."
+     },
+     {
+      "ad": "Karar",
+      "ayrinti": "Cumhurbaşkanı verir; gün ve saat yazılır."
+     },
+     {
+      "ad": "Yayım",
+      "sure": "Derhal",
+      "ayrinti": "Resmî Gazete."
+     },
+     {
+      "ad": "Meclis onayı",
+      "sure": "Aynı gün",
+      "ayrinti": "Toplantıda değilse hemen çağrılır."
+     },
+     {
+      "ad": "Kaldırma",
+      "sure": "O gün 24.00",
+      "ayrinti": "İlandaki usul uygulanır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Seferberliğe Cumhurbaşkanı, savaşa Meclis karar verir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Aynı gün onay, saat 24.00’te son, 7 gün yedek personel."
+    }
+   ],
+   "tuzak": [
+    "Savaş ilanı Cumhurbaşkanının yetkisi değildir.",
+    "Seferberlik ilanı için savaşın başlamış olması gerekmez."
+   ]
+  }
+ ]
+}

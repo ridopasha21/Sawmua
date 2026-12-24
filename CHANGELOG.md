@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 24.12.2026: Akademi’ye afet, gizlilik ve stratejik plan dersleri
+
+- Sekiz yeni ders: Kooperatif Denetimi, Kooperatif Proje Desteği, Sığınak Yönetmeliği, Afet Yönetim Merkezleri, KBRN Görev Yönetmeliği, 2941 Seferberlik, Stratejik Plan ve Raporlar, Gizlilik Dereceli Belgeler.
+- 11 konu, 62 soru. Akademi’de artık 150 ders, 2232 soru var.
+- 2941’in Anayasa Mahkemesi’nce iptal edilen 17’nci maddesi derse alınmadı.
+
 ## 24.12.2026: Hızlı Kargo bölümü
 
 - Muayene başlığına “Hızlı kargo” eklendi (`kargo/`): gelen ve giden gönderide izlenecek yol, adım adım ithalat ve ihracat anlatımı, yasak ve şartlı eşya, muayene adımları, vergi hesabı, cezalar, 66 soruluk bilgi bankası, 29 örnek olay, 16 kısa test sorusu ve mevzuat.
