@@ -1,0 +1,1124 @@
+{
+ "id": "tir",
+ "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)",
+ "kisa": "TIR Tebliği",
+ "belge": "9.5.14635",
+ "aciklama": "Firmanın ve taşıtın TIR’a kabulü, TIR karnesi, giriş kontrolü, süre ve güzergâh, eksiklik ve takip.",
+ "konular": [
+  {
+   "id": "onay",
+   "ad": "Firmanın ve taşıtın TIR’a kabulü",
+   "dk": 30,
+   "maddeler": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18"
+   ],
+   "amac": "Bir firmanın TIR sistemine nasıl girdiğini, nasıl çıkarıldığını ve taşıt onay belgesinin kurallarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden firma da taşıt da onaylanır?",
+     "m": [
+      "10",
+      "13"
+     ],
+     "p": [
+      "TIR’da gümrük, eşyayı her ülkede açmaz ve teminat istemez. Bunun yerine firmaya ve kasaya güvenir. Firma kötü niyetliyse ya da kasa mühre rağmen açılabiliyorsa sistem çöker.",
+      "Bu yüzden önce firma tezkiye edilir, sonra taşıt teknik kontrolden geçer. Konteynerde aynı görevi onay plakası görür."
+     ]
+    },
+    {
+     "b": "Firmanın yolu",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Firma önce Ulaştırma ve Altyapı Bakanlığından uluslararası taşıma yetki belgesi alır. Sonra bağlı olduğu ticaret odası aracılığıyla kefil kuruluşa başvurur. Kefil kuruluş inceler, uygun bulduğunu Genel Müdürlüğe gönderir. Son sözü, yani tezkiyeyi Genel Müdürlük söyler.",
+      "Adres, unvan veya ortak değişirse bu bilgi Ticaret Sicil Gazetesinde yayımlandıktan sonra en geç yedi gün içinde kefil kuruluşa bildirilir."
+     ],
+     "ornek": "Unvan değişikliği 4 Mayıs’ta yayımlandı. Firma bunu en geç 11 Mayıs’ta kefil kuruluşa bildirir."
+    },
+    {
+     "b": "Sistemden çıkış",
+     "m": [
+      "11",
+      "12",
+      "18"
+     ],
+     "p": [
+      "Firma kendisi ayrılabilir, şartları kaybedebilir ya da iki yıl hiç TIR taşıması yapmamış olabilir. Bu hâllerde tezkiye iptal edilir.",
+      "Ciddi bir ihlal varsa sonuç ihraçtır; geçici veya daimi olabilir. Daimi ihraçta taşıt onay belgeleri iptal edilir. Geçici ihraçta belgeler durur ama yenileme, ek süre ve yeni belge verilmez."
+     ],
+     "dikkat": "İki yıllık süreyi üç yıla çıkarma yetkisi Genel Müdürlüktedir. Soruda “üç yıldır” deniyorsa bu, kural değil uzatılmış süredir."
+    },
+    {
+     "b": "Taşıt onay belgesi",
+     "m": [
+      "14",
+      "15",
+      "18"
+     ],
+     "p": [
+      "Kamyon, kamyonet, brandalı ve özel amaçlı taşıt, römork ve yarı römork belge alır. Üç kişilik komisyon taşıtın teknik şartlara uyduğunu görürse belgeyi elektronik sistemden (ETOBS) üç yıl için düzenler.",
+      "Çekici yük taşımadığı için belge istemez. Ağır veya havaleli eşya zaten kapalı kasaya sığmadığından onu taşıyan taşıtta da belge aranmaz."
+     ]
+    },
+    {
+     "b": "Süre bitiyor, ne yapılır?",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Normal yol yenilemedir: bitime en fazla otuz gün kala, belgeyi düzenleyen idareye başvurulur. Belge en fazla üç defa yenilenir.",
+      "Taşıt yurt dışındayken süre biterse bir kez otuz gün ek süre alınır. Taşıma sürerken biterse belge o taşımanın sonuna kadar geçerli sayılır."
+     ],
+     "ornek": "Belge 20 Haziran’da bitiyor. Yenileme başvurusu en erken 21 Mayıs’ta yapılabilir (20 Haziran’dan otuz gün önce)."
+    }
+   ],
+   "temel": [
+    "TIR, eşyanın ülkelerden teminat yatırılmadan ve açılmadan geçmesini sağlayan bir sistemdir.",
+    "Bu güven iki belgeye dayanır: firmanın kabul edilmiş olması ve taşıtın uygun olması.",
+    "Uygun taşıta taşıt onay belgesi, uygun konteynere onay plakası verilir."
+   ],
+   "sinav": [
+    "Firmayı kefil kuruluş inceler, Genel Müdürlük tezkiye eder (m.10).",
+    "Adres, unvan ve ortak değişikliği yayımdan sonra en geç yedi gün içinde kefil kuruluşa bildirilir (m.10).",
+    "İki yıl TIR taşıması yapmayan firmanın tezkiyesi resen iptal edilir; süre üç yıla çıkarılabilir (m.11).",
+    "Taşıt onay belgesi üç kişilik komisyonca, üç yıl geçerli olmak üzere düzenlenir (m.15).",
+    "Belge en fazla üç defa yenilenebilir (m.16).",
+    "Çekicide ve ağır veya havaleli eşya taşıyan taşıtta onay belgesi aranmaz (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "11",
+     "p": "Tezkiye iptali ile ihraç farklıdır. İptal isteğe, şart kaybına veya taşıma yapmamaya; ihraç ciddi ihlale dayanır (m.12)."
+    },
+    {
+     "m": "16",
+     "p": "Belge yurt dışında biterse otuz gün ek süre yalnız bir kez verilir. Taşıma sırasında biterse o taşıma için ek süreye gerek yoktur."
+    },
+    {
+     "m": "18",
+     "p": "Geçici ihraçta mevcut taşıt onay belgesi iptal edilmez; yeni belge ve yenileme istekleri kabul edilmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tezkiye iptali ve ihraç",
+     "basliklar": [
+      "Konu",
+      "Tezkiye iptali",
+      "İhraç"
+     ],
+     "satirlar": [
+      [
+       "Nedeni",
+       "İstek, şart kaybı, iki yıl taşıma yapmama",
+       "Mevzuatın ciddi ihlali"
+      ],
+      [
+       "Türü",
+       "Tek tür",
+       "Geçici veya daimi"
+      ],
+      [
+       "Taşıt onay belgesi",
+       "Bu başlıkta özel hüküm yok",
+       "Daimide iptal edilir, geçicide yenilenmez"
+      ]
+     ]
+    },
+    {
+     "ad": "Belgenin süresi",
+     "basliklar": [
+      "Durum",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "İlk düzenleme",
+       "3 yıl"
+      ],
+      [
+       "Yenileme başvurusu",
+       "Bitime en fazla 30 gün kala"
+      ],
+      [
+       "Yenileme sayısı",
+       "En fazla 3"
+      ],
+      [
+       "Yurt dışında bitme",
+       "Bir kez 30 gün ek süre"
+      ],
+      [
+       "Taşıma sırasında bitme",
+       "Taşımanın sonuna kadar geçerli"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "2",
+     "alinti": "İki yıl içerisinde herhangi bir TIR taşıması yapmadığı tespit edilen firmaların tezkiyeleri Genel Müdürlükçe resen iptal edilir",
+     "anlam": "Kullanılmayan yetki."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "İhraç kararı yedi gün içinde",
+     "anlam": "Bildirim süresi."
+    },
+    {
+     "m": "16",
+     "f": "4",
+     "alinti": "Taşıt onay belgesi en fazla üç defa yenilenebilir",
+     "anlam": "Yenileme sınırı."
+    },
+    {
+     "m": "18",
+     "f": "2",
+     "alinti": "Çekiciler ile ağır veya havaleli eşya taşıyan taşıtlar için taşıt onay belgesi aranmaz",
+     "anlam": "İstisna."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tir-onay-k1",
+     "deste": "makam",
+     "on": "Firmayı kim tezkiye eder?",
+     "arka": "Genel Müdürlük",
+     "m": "10"
+    },
+    {
+     "id": "tir-onay-k2",
+     "deste": "makam",
+     "on": "Firma başvurusunu ilk kim inceler?",
+     "arka": "Kefil kuruluş",
+     "m": "10"
+    },
+    {
+     "id": "tir-onay-k3",
+     "deste": "sure",
+     "on": "Unvan değişikliği kaç günde bildirilir?",
+     "arka": "En geç 7 gün",
+     "m": "10"
+    },
+    {
+     "id": "tir-onay-k4",
+     "deste": "sure",
+     "on": "Kaç yıl taşıma yapmayanın tezkiyesi iptal edilir?",
+     "arka": "2 yıl",
+     "m": "11"
+    },
+    {
+     "id": "tir-onay-k5",
+     "deste": "sure",
+     "on": "Taşıt onay belgesi kaç yıl geçerli?",
+     "arka": "3 yıl",
+     "m": "15"
+    },
+    {
+     "id": "tir-onay-k6",
+     "deste": "sayi",
+     "on": "Belge kaç defa yenilenir?",
+     "arka": "En fazla 3",
+     "m": "16"
+    },
+    {
+     "id": "tir-onay-k7",
+     "deste": "sayi",
+     "on": "Onay komisyonu kaç kişidir?",
+     "arka": "3",
+     "m": "15"
+    },
+    {
+     "id": "tir-onay-k8",
+     "deste": "kavram",
+     "on": "Konteynerin belgesi nedir?",
+     "arka": "Konteyner onay plakası",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Firma TIR’a nasıl girer?",
+    "adimlar": [
+     {
+      "ad": "Yetki belgesi",
+      "sure": "Ulaştırma Bakanlığı",
+      "ayrinti": "Uluslararası taşıma yapma yetkisi alınır (m.10)."
+     },
+     {
+      "ad": "Başvuru",
+      "sure": "Oda aracılığıyla",
+      "ayrinti": "Belgelerle kefil kuruluşa gidilir (m.10)."
+     },
+     {
+      "ad": "İnceleme",
+      "sure": "Kefil kuruluş",
+      "ayrinti": "Uygun firmalar Genel Müdürlüğe gönderilir (m.10)."
+     },
+     {
+      "ad": "Tezkiye",
+      "sure": "Genel Müdürlük",
+      "ayrinti": "Firma veri bankasına girilir ve yayımlanır (m.10)."
+     },
+     {
+      "ad": "Taşıt onayı",
+      "sure": "3 yıl",
+      "ayrinti": "Yetkili gümrük idaresi taşıta belge verir (m.15)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Üç üç üç: 3 kişi, 3 yıl, 3 yenileme."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Çekici yük taşımaz, çeker; bu yüzden belge istemez."
+    }
+   ],
+   "tuzak": [
+    "Taşıt onay belgesini kefil kuruluş değil, yetkili gümrük idaresi düzenler.",
+    "Tezkiyeyi kefil kuruluş yapmaz; o inceler ve gönderir."
+   ]
+  },
+  {
+   "id": "karne",
+   "ad": "TIR karnesi",
+   "dk": 30,
+   "maddeler": [
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "37",
+    "56"
+   ],
+   "amac": "Karnenin kaç taşıma ve taşıt için geçerli olduğunu, hangi gümrük sayısıyla sınırlandığını ve ne zaman kabul edilmeyeceğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Karne ne sağlar?",
+     "m": [
+      "21"
+     ],
+     "p": [
+      "Karne, kefil kuruluşun arkasında durduğu bir gümrük belgesidir. Kurallara uyulduğu sürece gümrük vergisi ve teminat istenmez, eşya da olağan olarak açılmaz.",
+      "Kefilin garantisi için karnenin doğru ve Sözleşmeye uygun düzenlenmiş olması gerekir. Hatalı karne garantiyi tehlikeye atar."
+     ],
+     "dikkat": "“Muayene edilmez” kuralının istisnaları vardır: riskli taşıt, belge kontrolünde ciddi farklılık ve sistemin muayeneye ayırması gibi."
+    },
+    {
+     "b": "Tek yolculuk, tek taşıt",
+     "m": [
+      "19"
+     ],
+     "p": [
+      "Karne bir yolculukla biter; dönüşte yük varsa yeni karne gerekir. Kural olarak her taşıt veya konteyner için bir karne düzenlenir.",
+      "Çekici ile römorktan oluşan taşıt dizisi tek karneyle gidebilir. O zaman her taşıtın içindeki eşya manifestoda ayrı ayrı gösterilir. Ağır veya havaleli eşya normal eşyayla birlikte taşınıyorsa ona ayrı karne açılır."
+     ],
+     "ornek": "Bir taşıt dizisinin bir bölümünde kumaş, öbür bölümünde kasaya sığmayan bir türbin var. İki karne düzenlenir; türbinin karnesine “HEAVY OR BULKY GOODS” yazılır."
+    },
+    {
+     "b": "Sekiz kapı sınırı",
+     "m": [
+      "20"
+     ],
+     "p": [
+      "Eşya birkaç yerden yüklenip birkaç yere boşaltılabilir. Hareket ve varış gümrüklerinin toplamı sekizi geçemez.",
+      "Daha fazlası gerekiyorsa yollardan biri art arda iki karne kullanmaktır: ilk karne sekizinci gümrükte sonlandırılır, kalan eşya için yeni karne açılır."
+     ],
+     "ornek": "Üç gümrükten yükleme, beş gümrükte boşaltma: 3 + 5 = 8, sınır aşılmaz. Bir boşaltma daha eklenirse 9 olur, tek karne yetmez."
+    },
+    {
+     "b": "Süre ve kabul",
+     "m": [
+      "19",
+      "22",
+      "23"
+     ],
+     "p": [
+      "Süreyi kefil kuruluş belirler. Karne son gününde bile kabul edilmişse taşıma bitene kadar geçerlidir. Süresi bitmişse hiç kabul edilmez.",
+      "Silinti ve kazıntı karneyi geçersiz kılar. Hata varsa yanlış yazı okunacak biçimde çizilir, doğrusu yazılır, düzelten imzalar, gümrük mühürler."
+     ],
+     "ornek": "Karnenin son günü 10 Mart. Hareket gümrüğü 10 Mart’ta kabul etti, eşya 16 Mart’ta vardı. Karne geçerlidir."
+    },
+    {
+     "b": "İç taşıma ve fatura",
+     "m": [
+      "23",
+      "56"
+     ],
+     "p": [
+      "TIR uluslararası taşıma içindir. Mersin’den Ankara’ya, hatta Türkiye’deki bir serbest bölgeden bir iç gümrüğe giden taşımada kullanılamaz; orada ulusal transit vardır.",
+      "Karnedeki tanım eşyayı tam belirliyorsa fatura eklemek zorunlu değildir. “Fatura muhteviyatı eşya” gibi bir tanım varsa fatura şarttır."
+     ]
+    }
+   ],
+   "temel": [
+    "TIR karnesi, eşyanın yol boyunca gösterilen gümrük belgesidir.",
+    "Karne varsa gümrük vergisi için ayrıca teminat istenmez.",
+    "Karnenin yaprakları gümrüklerde sırayla koparılır."
+   ],
+   "sinav": [
+    "Karne tek yolculuk için geçerlidir (m.19).",
+    "Hareket ve varış gümrüklerinin toplamı sekizi geçemez (m.20).",
+    "Karneyi veren kefil kuruluş geçerlilik süresini belirler (m.22).",
+    "Süresinde kabul edilen karne, taşıma sonlanana kadar geçerlidir (m.22).",
+    "Yurt içinde başlayıp yurt içinde biten taşımada TIR karnesi kullanılamaz; serbest bölge de buna dâhildir (m.23)."
+   ],
+   "analiz": [
+    {
+     "m": "19",
+     "p": "Her taşıt için bir karne esastır. Taşıt dizisi veya aynı dizideki birden çok konteyner için tek karne düzenlenebilir."
+    },
+    {
+     "m": "19",
+     "p": "Normal eşya ile ağır veya havaleli eşya aynı taşımadaysa iki ayrı karne gerekir."
+    },
+    {
+     "m": "21",
+     "p": "Muayene edilmemek mutlak değildir; risk, ihbar, bozuk mühür gibi hâllerde eşya açılır."
+    },
+    {
+     "m": "56",
+     "p": "Kutudaki tanım “fatura muhteviyatı eşya” gibi belirsizse fatura eklemek zorunludur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kabul edilir mi?",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Süresi bitmiş karne",
+       "Kabul edilmez"
+      ],
+      [
+       "Süresinde kabul edilmiş, yolda süresi biten",
+       "Taşıma sonuna kadar geçerli"
+      ],
+      [
+       "Üzerinde silinti veya kazıntı var",
+       "Kabul edilmez"
+      ],
+      [
+       "Hata çizilip düzeltilmiş, imzalı ve mühürlü",
+       "Kabul edilir"
+      ],
+      [
+       "Hamilin dolduracağı kutular boş (hareket gümrüğünde)",
+       "Kabul edilmez"
+      ],
+      [
+       "Kayıp, çalıntı uyarısı çıkan",
+       "Veri girişine devam edilmez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "19",
+     "f": "2",
+     "alinti": "TIR karnesi tek bir yolculuk için geçerlidir",
+     "anlam": "Tek yolculuk."
+    },
+    {
+     "m": "20",
+     "f": "1",
+     "alinti": "hareket ve varış gümrük idarelerinin toplam sayısı sekizi geçemez",
+     "anlam": "Üst sınır."
+    },
+    {
+     "m": "22",
+     "f": "2",
+     "alinti": "TIR taşıması sonlandırılıncaya kadar geçerli kabul edilir",
+     "anlam": "Yolda biten süre."
+    },
+    {
+     "m": "23",
+     "f": "4",
+     "alinti": "yine bu Bölge içindeki bir gümrük idaresinde sona eren taşımalar için TIR karnesi kullanılamaz",
+     "anlam": "İç taşıma yasağı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tir-karne-k1",
+     "deste": "sayi",
+     "on": "Karne kaç yolculuk için geçerli?",
+     "arka": "1",
+     "m": "19"
+    },
+    {
+     "id": "tir-karne-k2",
+     "deste": "sayi",
+     "on": "Hareket ve varış gümrüklerinin toplamı?",
+     "arka": "En çok 8",
+     "m": "20"
+    },
+    {
+     "id": "tir-karne-k3",
+     "deste": "makam",
+     "on": "Karnenin süresini kim belirler?",
+     "arka": "Kefil kuruluş",
+     "m": "22"
+    },
+    {
+     "id": "tir-karne-k4",
+     "deste": "kavram",
+     "on": "TIR eşyasından teminat istenir mi?",
+     "arka": "Hayır, kurallara uyuluyorsa",
+     "m": "21"
+    },
+    {
+     "id": "tir-karne-k5",
+     "deste": "kavram",
+     "on": "İstanbul’dan İzmir’e TIR karnesi olur mu?",
+     "arka": "Hayır",
+     "m": "23"
+    },
+    {
+     "id": "tir-karne-k6",
+     "deste": "sure",
+     "on": "Asıl fatura taahhüdü kaç gün?",
+     "arka": "15 gün",
+     "m": "56"
+    },
+    {
+     "id": "tir-karne-k7",
+     "deste": "kavram",
+     "on": "Yaprak biterse?",
+     "arka": "Karne sonlandırılır, yeni karne açılır",
+     "m": "37"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu karne kabul edilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Taşıma yalnız Türkiye Gümrük Bölgesi içinde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Hareket gümrüğüne sunulduğunda karnenin süresi bitmiş mi?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Silinti veya kazıntı var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "Hayır",
+        "k"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "TIR karnesi kullanılamaz.",
+      "m": "23"
+     },
+     "y": {
+      "sonuc": "Kabul edilmez.",
+      "m": "22"
+     },
+     "z": {
+      "sonuc": "Kabul edilmez.",
+      "m": "19"
+     },
+     "k": {
+      "sonuc": "Öbür şartlar da tamamsa kabul edilir.",
+      "m": "19"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Tek karne, tek yol, sekiz kapı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kapıdan süresinde giren karne, yolda yaşlanmaz."
+    }
+   ],
+   "tuzak": [
+    "Sekiz sınırı yalnız varış gümrükleri için değil, hareket ve varışın toplamı içindir.",
+    "Kazınmış karne ile usulünce düzeltilmiş karne aynı değildir."
+   ]
+  },
+  {
+   "id": "sevk",
+   "ad": "Giriş, güzergâh ve kontrol",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "8",
+    "24",
+    "25",
+    "26",
+    "27",
+    "46",
+    "54",
+    "55"
+   ],
+   "amac": "Taşıt Türkiye’ye girerken neye bakıldığını, sürenin nasıl verildiğini ve hangi hâlde muayene yapılacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Sınıra gelmeden önce",
+     "m": [
+      "24",
+      "54"
+     ],
+     "p": [
+      "Taşıyıcı ön beyanı taşıt giriş gümrüğüne varmadan verir. Böylece gümrük riski önceden değerlendirir. Geç kalırsa firma ve eşya ayrıca risk değerlendirmesine alınır.",
+      "Yabancı firmanın Türkiye’de acentesi olması zorunlu değildir; işlemi firma temsilcisi veya sürücü yapabilir."
+     ]
+    },
+    {
+     "b": "Süre nasıl verilir?",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Süre mevsime ve yola göre belirlenir. Sınır yazın 120, kışın 168 saattir. Bunlar azami sürelerdir; riskli taşımada mümkün olan en kısa süre verilir.",
+      "Süre geçerse para cezası uygulanır. Sürücü gecikmeyi emniyet, jandarma, gümrük veya sağlık biriminden alacağı belgeyle açıklarsa ceza yoktur."
+     ],
+     "ornek": "Taşıt 3 Temmuz saat 08.00’de azami süreyle yola çıktı. 120 saat beş gündür; süre 8 Temmuz 08.00’de dolar."
+    },
+    {
+     "b": "Güzergâh ne zaman zorunlu?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Her TIR’a güzergâh çizilmez. İhbar, istihbarat, kuvvetli şüphe, risk verisi varsa ya da taşıta takip cihazı takılmışsa gümrük güzergâh belirler. Özel yük izin belgesindeki güzergâha da uyulur.",
+      "İhlalin iki sonucu birlikte gelir: para cezası ve fiziki kontrol."
+     ]
+    },
+    {
+     "b": "Taşıt ne zaman açılır?",
+     "m": [
+      "26",
+      "27"
+     ],
+     "p": [
+      "Mührü olmayan veya bozuk, brandası yırtık, kasası delik, ağırlığı tutmayan, ihbar bulunan ya da sistemin muayeneye ayırdığı taşıt açılır. Masraf taşımacınındır.",
+      "Sonuç temizse yeniden mühürlenir ve yeni mühür numarası karneye yazılır. Branda yırtığı gibi önemli bozukluk, gümrük gözetiminde onarılır."
+     ],
+     "dikkat": "Fazla eşya mühürlü bölümde olsa bile zula denen gizli yerde bulunursa kaçakçılık hükümleri uygulanır."
+    },
+    {
+     "b": "Memur refakati",
+     "m": [
+      "55"
+     ],
+     "p": [
+      "Refakat, son çaredir. Eşyanın vergi toplamı TIR’daki azami teminat tutarını aşmıyorsa refakat verilmez; çünkü kefil zararı karşılar.",
+      "Tutar aşılıyor ve ayrıca risk varsa önce araç takip sistemi kullanılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Taşıt sınıra gelmeden önce ön beyan verilir.",
+    "Gümrük branda, kasa ve mührü dışarıdan kontrol eder.",
+    "Sorun yoksa süre verilir ve taşıt yola çıkar."
+   ],
+   "sinav": [
+    "Ön beyan, taşıtın giriş gümrüğüne varışından önce verilir (m.24).",
+    "Süre nisan-eylül arasında en çok 120, ekim-mart arasında en çok 168 saattir (m.8).",
+    "Güzergâh, ihbar ve risk hâllerinde veya ATS takılınca gümrükçe belirlenir (m.4).",
+    "Güzergâh ihlalinde para cezası uygulanır ve taşıt fiziki kontrole alınır (m.4).",
+    "Riskli taşıtın muayene masrafı taşımacıya aittir (m.27)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Belgeyle ispatlanan arıza, kaza, hastalık gibi gecikmelerde ceza uygulanmaz. Herkesçe bilinen olağanüstü hâlde belge de aranmaz."
+    },
+    {
+     "m": "8",
+     "p": "Ulaştırma Bakanlığının özel izin belgesindeki süre daha uzunsa o süre esas alınır."
+    },
+    {
+     "m": "27",
+     "p": "Fazla eşya zulada saklanmışsa olay miktar farkı sayılmaz, kaçakçılık hükümleri uygulanır."
+    },
+    {
+     "m": "55",
+     "p": "Vergi toplamı azami teminat tutarını aşmıyorsa memur refakati hiçbir şekilde verilmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Nerede ne uygulanır?",
+     "basliklar": [
+      "Olay",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Verilen süre geçirildi, belge yok",
+       "Para cezası, gerekirse fiziki kontrol"
+      ],
+      [
+       "Gecikme arıza belgesiyle ispatlandı",
+       "Para cezası uygulanmaz"
+      ],
+      [
+       "Belirlenen güzergâhtan çıkıldı",
+       "Para cezası ve fiziki kontrol"
+      ],
+      [
+       "Mühür kopuk veya yok",
+       "Muayene, masraf taşımacıya"
+      ],
+      [
+       "Eşya zulada bulundu",
+       "5607 sayılı Kanun hükümleri"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "24",
+     "f": "1",
+     "alinti": "taşıtın giriş gümrük idaresine varışından önce elektronik ortamda",
+     "anlam": "Ön beyanın zamanı."
+    },
+    {
+     "m": "4",
+     "f": "3",
+     "alinti": "Ayrıca, bu taşıtlar fiziki kontrole tabi tutulur",
+     "anlam": "Güzergâh ihlalinin ikinci sonucu."
+    },
+    {
+     "m": "27",
+     "f": "1",
+     "alinti": "masrafları taşımacıya ait olmak üzere muayene edilir",
+     "anlam": "Masraf kimin?"
+    },
+    {
+     "m": "55",
+     "f": "1",
+     "alinti": "hiçbir şekilde memur refakati verilmez",
+     "anlam": "Refakatin sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tir-sevk-k1",
+     "deste": "sure",
+     "on": "Yazın en çok süre?",
+     "arka": "120 saat",
+     "m": "8"
+    },
+    {
+     "id": "tir-sevk-k2",
+     "deste": "sure",
+     "on": "Kışın en çok süre?",
+     "arka": "168 saat",
+     "m": "8"
+    },
+    {
+     "id": "tir-sevk-k3",
+     "deste": "kavram",
+     "on": "Ön beyan ne zaman verilir?",
+     "arka": "Taşıt giriş gümrüğüne varmadan önce",
+     "m": "24"
+    },
+    {
+     "id": "tir-sevk-k4",
+     "deste": "kavram",
+     "on": "Riskli taşıtta muayene masrafı kimin?",
+     "arka": "Taşımacının",
+     "m": "27"
+    },
+    {
+     "id": "tir-sevk-k5",
+     "deste": "kavram",
+     "on": "Zulada bulunan fazla eşya?",
+     "arka": "5607 sayılı Kanun uygulanır",
+     "m": "27"
+    },
+    {
+     "id": "tir-sevk-k6",
+     "deste": "kavram",
+     "on": "Yabancı firmaya acente zorunlu mu?",
+     "arka": "Hayır",
+     "m": "54"
+    },
+    {
+     "id": "tir-sevk-k7",
+     "deste": "kavram",
+     "on": "Güzergâh nereye yazılır?",
+     "arka": "Karnenin 22 no.lu kutusuna",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Giriş kapısında",
+    "adimlar": [
+     {
+      "ad": "Ön beyan",
+      "sure": "Varıştan önce",
+      "ayrinti": "Elektronik ortamda verilir (m.24)."
+     },
+     {
+      "ad": "Dış kontrol",
+      "sure": "Branda, kasa, mühür",
+      "ayrinti": "Sağlamlık ve karneye uygunluk (m.24)."
+     },
+     {
+      "ad": "Karne ve belgeler",
+      "sure": "Tescil",
+      "ayrinti": "Taşıt onay belgesi, tartı fişi, geçiş belgesi (m.25)."
+     },
+     {
+      "ad": "Risk varsa",
+      "sure": "Muayene",
+      "ayrinti": "Taşıt açılır, sonra yeniden mühürlenir (m.27)."
+     },
+     {
+      "ad": "Süre ve sevk",
+      "sure": "120 / 168 saat",
+      "ayrinti": "Volet-1 koparılır, taşıt yola çıkar (m.8, 26)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Yaz 5 gün (120), kış 7 gün (168)."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Volet-1 yola çıkarır, Volet-2 yolu bitirir."
+    }
+   ],
+   "tuzak": [
+    "Güzergâh her TIR için belirlenmez; risk, ATS veya özel izin belgesi gerekir.",
+    "Geç ön beyan karneyi geçersiz yapmaz, risk değerlendirmesine yol açar."
+   ]
+  },
+  {
+   "id": "takip",
+   "ad": "Varış, eksiklik ve takip",
+   "dk": 30,
+   "maddeler": [
+    "32",
+    "33",
+    "34",
+    "41",
+    "42",
+    "43",
+    "45",
+    "51"
+   ],
+   "amac": "Varışta eksik veya fazla çıkan eşyada izlenecek yolu ve kapanmayan karnenin takibini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Varışta ne olur?",
+     "m": [
+      "32",
+      "33",
+      "41"
+     ],
+     "p": [
+      "Karne Volet-2’den tescil edilir. Memur mührü, brandayı ve kasayı kontrol eder, eşya boşaltılır ve teslim tutanağı düzenlenir.",
+      "Eşya karneye uyuyorsa sistemde onay verilir, Volet-2 yaprağı koparılır. Böylece hareket tarafı taşımanın kapandığını görür."
+     ]
+    },
+    {
+     "b": "Eksik veya fazla çıkarsa",
+     "m": [
+      "34"
+     ],
+     "p": [
+      "Karne tam kapatılmaz, şartlı ibra edilir. Karne hamilinden nedenini belgelemesi istenir: eşya eksik yüklenmiş, yanlış yere boşaltılmış, kazada kaybolmuş ya da çalınmış olabilir.",
+      "Süre üç aydır. İstenirse üç ay uzar, haklı sebep varsa bir ay daha eklenir."
+     ],
+     "ornek": "Eksiklik tutanağı 15 Ocak’ta hamile bildirildi. İlk süre 15 Nisan’da, uzatma 15 Temmuz’da, haklı sebeple son ek süre 15 Ağustos’ta biter."
+    },
+    {
+     "b": "Belge gelmezse",
+     "m": [
+      "34"
+     ],
+     "p": [
+      "Eksik eşyanın gümrük vergisi karne hamilinden istenir. Buna Gümrük Kanunu m.235/5-c uyarınca verginin iki katı para cezası eklenir. Fazlalıkta ise m.235/5-d uygulanır.",
+      "Eşyanın pozisyonu bulunamıyorsa, girdiği faslın en yüksek vergili pozisyonu esas alınır."
+     ],
+     "ornek": "Eksik eşyanın gümrük vergileri 10.000 TL ise ceza 20.000 TL’dir. Toplam 30.000 TL istenir."
+    },
+    {
+     "b": "Takibat gerekmeyen farklar",
+     "m": [
+      "34"
+     ],
+     "p": [
+      "Kap sayısı tutuyor ama içindeki adet veya ağırlık farklıysa takibat yapılmaz.",
+      "Dökme eşya yolda doğal olarak azalıp çoğalabilir. Mevzuattaki oranın içinde kalan fark için işlem yapılmaz; oran aşılırsa yalnız aşan kısım takip edilir."
+     ],
+     "dikkat": "Oran aşılınca farkın tamamına değil, yalnız aşan kısma ceza uygulanır. Sınav bunu sever."
+    },
+    {
+     "b": "Karne hiç kapanmadıysa",
+     "m": [
+      "42",
+      "43"
+     ],
+     "p": [
+      "Volet-1 var, Volet-2 yoksa eşya nerede sorusu doğar. Giriş veya hareket gümrüğü iki ay içinde taşıyıcıya ve kefil kuruluşa yazar. Onların kanıt için bir ayı vardır.",
+      "Kanıt gelmezse vergi önce karne hamilinden istenir. Alınamazsa, bildirimden itibaren en geç iki yıl içinde kefil kuruluşa gidilir. Kıymet ve kur, karnenin giriş tescil tarihine göre belirlenir."
+     ],
+     "ornek": "Volet-1 2 Şubat’ta tescil edildi. Bildirim en geç 2 Nisan’da yapılır. Kefile 2 Nisan’da bildirilmişse ispat süresi 2 Mayıs’ta dolar."
+    }
+   ],
+   "temel": [
+    "Eşya varışta boşaltılır ve karneyle karşılaştırılır.",
+    "Tutuyorsa karne ibra edilir, yani o taşıma kapanır.",
+    "Tutmuyorsa nedenini belgelemek için süre verilir."
+   ],
+   "sinav": [
+    "Eksiklik veya fazlalıkta karneye “şartlı ibra edilmiştir” yazılır (m.34).",
+    "Belge için üç ay verilir, istenirse üç ay uzatılır, haklı sebeple bir ay daha eklenebilir (m.34).",
+    "Eksiklik belgelenemezse vergi alınır, ayrıca verginin iki katı para cezası uygulanır (m.34).",
+    "Kapanmayan karne, Volet-1 tescilinden itibaren iki ay içinde taşıyıcıya ve kefil kuruluşa bildirilir (m.42).",
+    "Vergi önce karne hamilinden, alınamazsa bildirimden itibaren en geç iki yıl içinde kefil kuruluştan istenir (m.42)."
+   ],
+   "analiz": [
+    {
+     "m": "34",
+     "p": "Kap sayısı tutuyorsa içindeki sayı veya ağırlık farkı için takibat yapılmaz."
+    },
+    {
+     "m": "34",
+     "p": "Dökme eşyada mevzuattaki fire oranına kadar olan fark için takibat yoktur; aşarsa yalnız aşan kısma bakılır."
+    },
+    {
+     "m": "42",
+     "p": "Takip işini varış değil, giriş veya hareket gümrük idaresi yürütür."
+    },
+    {
+     "m": "43",
+     "p": "Vergi, karnenin giriş tescil tarihindeki kıymet ve kurla hesaplanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Eksiklik veya fazlalığı belgeleme",
+       "3 ay + 3 ay + haklı sebeple 1 ay"
+      ],
+      [
+       "Kapanmayan karnenin bildirimi",
+       "Volet-1 tescilinden itibaren 2 ay"
+      ],
+      [
+       "Muhatapların ispatı",
+       "Bildirimden itibaren 1 ay"
+      ],
+      [
+       "Verginin kefile tebliği",
+       "Bildirimden itibaren en geç 2 yıl"
+      ],
+      [
+       "Açık kayıtların Genel Müdürlüğe bildirimi",
+       "6 ayda bir"
+      ]
+     ]
+    },
+    {
+     "ad": "Eksiklik ve fazlalık",
+     "basliklar": [
+      "Konu",
+      "Eksiklik",
+      "Fazlalık"
+     ],
+     "satirlar": [
+      [
+       "Belge gelirse",
+       "Şartlı ibra kaldırılır",
+       "Şartlı ibra kaldırılır"
+      ],
+      [
+       "Belge gelmezse",
+       "Vergi ve 235/5-c cezası",
+       "235/5-d işlemi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "34",
+     "f": "1",
+     "alinti": "“şartlı ibra edilmiştir” şerhi düşülür",
+     "anlam": "İlk işlem."
+    },
+    {
+     "m": "34",
+     "f": "4",
+     "alinti": "eşyanın gümrük vergilerinin iki katı idari para cezası uygulanır",
+     "anlam": "Eksikliğin cezası."
+    },
+    {
+     "m": "34",
+     "f": "7",
+     "alinti": "Kap adedi olarak beyana uygun",
+     "anlam": "Takibat yapılmayan durum."
+    },
+    {
+     "m": "42",
+     "f": "6",
+     "alinti": "Volet-1 yaprağının tescil tarihinden itibaren iki ay içerisinde",
+     "anlam": "Bildirim süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tir-takip-k1",
+     "deste": "sure",
+     "on": "Eksikliği belgeleme süresi?",
+     "arka": "3 ay",
+     "m": "34"
+    },
+    {
+     "id": "tir-takip-k2",
+     "deste": "sure",
+     "on": "Kapanmayan karnenin bildirim süresi?",
+     "arka": "2 ay",
+     "m": "42"
+    },
+    {
+     "id": "tir-takip-k3",
+     "deste": "sure",
+     "on": "Bildirimden sonra ispat süresi?",
+     "arka": "1 ay",
+     "m": "42"
+    },
+    {
+     "id": "tir-takip-k4",
+     "deste": "kavram",
+     "on": "Vergi önce kimden istenir?",
+     "arka": "Karne hamilinden",
+     "m": "42"
+    },
+    {
+     "id": "tir-takip-k5",
+     "deste": "oran",
+     "on": "Belgesiz eksiklikte para cezası?",
+     "arka": "Gümrük vergilerinin iki katı",
+     "m": "34"
+    },
+    {
+     "id": "tir-takip-k6",
+     "deste": "makam",
+     "on": "Takibi kim yürütür?",
+     "arka": "Giriş veya hareket gümrük idaresi",
+     "m": "42"
+    },
+    {
+     "id": "tir-takip-k7",
+     "deste": "kavram",
+     "on": "Vergi hangi tarihe göre hesaplanır?",
+     "arka": "Karnenin giriş tescil tarihi",
+     "m": "43"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Kapanmayan karne",
+    "olaylar": [
+     {
+      "sure": "0",
+      "ad": "Volet-1 tescili",
+      "ayrinti": "Süreler buradan başlar (m.42)."
+     },
+     {
+      "sure": "2 ay",
+      "ad": "Bildirim",
+      "ayrinti": "Taşıyıcıya ve kefil kuruluşa yazılır (m.42)."
+     },
+     {
+      "sure": "+1 ay",
+      "ad": "İspat süresi",
+      "ayrinti": "Çıkış veya boşaltma belgeyle kanıtlanır (m.42)."
+     },
+     {
+      "sure": "Sonra",
+      "ad": "Karne hamiline tahakkuk",
+      "ayrinti": "Vergi önce hamilden istenir (m.42)."
+     },
+     {
+      "sure": "En geç 2 yıl",
+      "ad": "Kefil kuruluş",
+      "ayrinti": "Bildirimden sayılır (m.42)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Eksikte 3+3+1; kapanmayanda 2 ay, 1 ay, 2 yıl."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce sürücünün firması, sonra kefili."
+    }
+   ],
+   "tuzak": [
+    "Şartlı ibra, karnenin kapandığı anlamına gelmez.",
+    "İki yıllık süre taşımanın başlangıcından değil, kefile yapılan bildirimden sayılır."
+   ]
+  }
+ ]
+}
