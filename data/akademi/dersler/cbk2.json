@@ -1,0 +1,518 @@
+{
+ "id": "cbk2",
+ "ad": "Genel Kadro ve Usûlü Hakkında Cumhurbaşkanlığı Kararnamesi",
+ "kisa": "2 sayılı CBK",
+ "belge": "19.5.2",
+ "aciklama": "Kadro ihdası, dağılımı, değişikliği ve bildirimi.",
+ "konular": [
+  {
+   "id": "ihdas",
+   "ad": "Kadronun doğuşu ve dağılımı",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "9",
+    "10",
+    "15"
+   ],
+   "amac": "Kadronun nasıl ihdas edildiğini, hangi cetvelde durduğunu ve ne zaman kullanılabildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kadro ne işe yarar?",
+     "m": [
+      "1",
+      "5"
+     ],
+     "p": [
+      "Devlette kişi alınmadan önce o kişinin oturacağı yer açılır. Kadro bu yerdir; unvanı, sınıfı ve derecesi bellidir.",
+      "Bu yer Cumhurbaşkanlığı Kararnamesiyle açılır. Kurum kendi yazısıyla kadro yaratamaz."
+     ],
+     "ornek": "Bir bölge müdürlüğünün yeni memura ihtiyacı olması, tek başına kadro doğurmaz."
+    },
+    {
+     "b": "Kapsam ve istisna",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "5018’e ekli (I), (II) ve (IV) sayılı cetvellerdeki idareler, bağlı döner sermayeler, fonlar ve kefalet sandıkları kapsamdadır.",
+      "Cumhurbaşkanlığı Genel Sekreterliği, Meclisin idari teşkilatı ve millî güvenlik nedeniyle gizli tutulan kadrolar dışarıda bırakılmıştır."
+     ],
+     "dikkat": "Bakanlıklar genel bütçeli olduğundan 5018’in (I) sayılı cetvelindedir, yani kapsamdadır."
+    },
+    {
+     "b": "Beş cetvel",
+     "m": [
+      "4",
+      "9"
+     ],
+     "p": [
+      "Memur, hâkim ve savcı, öğretim elemanı, sözleşmeli ve işçi için beş ayrı cetvel vardır.",
+      "Cetvelde yazmayan unvan kullanılamaz. Kurum kendi içinde yeni bir unvan uyduramaz."
+     ],
+     "ornek": "Muayene memuru kadrosu 657’ye tabi memur kadrosu olduğundan (I) sayılı cetvelde aranır."
+    },
+    {
+     "b": "Dağılım ve onay",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Kadrolar eklendikten sonra bir ay içinde merkez ve taşra birimlerine dağıtılır, bilgi sistemine kaydedilir.",
+      "Cumhurbaşkanlığı dağılımı onaylayınca kadro kullanılabilir. Sonradan birim değiştirmek de aynı yola bağlıdır."
+     ],
+     "ornek": "1 Haziran’da eklenen kadroların dağılımı haziran içinde yapılır; onay gelmeden atama yapılamaz."
+    }
+   ],
+   "temel": [
+    "Kadro, bir görevin unvanı, sınıfı ve derecesiyle açılmış yeridir. İhdas, bu yeri yaratmak demektir.",
+    "Kadro Cumhurbaşkanlığı Kararnamesiyle ihdas edilir.",
+    "İhdas yetmez; dağılım onaylanmadan kadro kullanılamaz."
+   ],
+   "sinav": [
+    "Kararname, 5018’e ekli (I), (II) ve (IV) sayılı cetvellerdeki idareleri kapsar; (III) sayılı cetvel sayılmamıştır (m.2).",
+    "Memur kadroları (I), işçi kadroları (V) sayılı cetveldedir (m.4).",
+    "Dağılım bir ay içinde yapılır (m.6).",
+    "Dağılımda unvan, sınıf, derece ve adet gösterilir (m.6).",
+    "Cetvelde olmayan unvan kullanılamaz (m.9).",
+    "190 sayılı KHK’ye yapılan atıf bu Kararnameye yapılmış sayılır (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Kapsamdaki (I), (II), (IV) rakamları 5018’in cetvelleridir. Dördüncü maddedeki (I)–(V) ise bu Kararnamenin kendi cetvelleridir. Aynı rakam iki ayrı listeyi gösterir."
+    },
+    {
+     "m": "6",
+     "p": "Yurt içi dağılım birim birim yapılır; yurt dışında yalnız toplam sayı gösterilir."
+    },
+    {
+     "m": "6",
+     "p": "Öğretim elemanı kadrosunu üniversite içinde dağıtan Yükseköğretim Kuruludur, üniversitenin görüşünü alır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kararnamenin cetvelleri",
+     "basliklar": [
+      "Cetvel",
+      "İçeriği"
+     ],
+     "satirlar": [
+      [
+       "(I)",
+       "657’ye tabi memur kadroları"
+      ],
+      [
+       "(II)",
+       "Hâkim ve savcı kadroları"
+      ],
+      [
+       "(III)",
+       "Öğretim elemanı kadroları"
+      ],
+      [
+       "(IV)",
+       "Sözleşmeli personel pozisyonları"
+      ],
+      [
+       "(V)",
+       "İşçi kadroları"
+      ]
+     ]
+    },
+    {
+     "ad": "Kapsam dışı kalanlar",
+     "basliklar": [
+      "Kim?",
+      "Neden ayrı?"
+     ],
+     "satirlar": [
+      [
+       "Cumhurbaşkanlığı Genel Sekreterliği",
+       "Kararnamede istisna"
+      ],
+      [
+       "TBMM Başkanlığı İdari Teşkilatı personeli",
+       "Kararnamede istisna"
+      ],
+      [
+       "Gizli kalması gereken kadrolar",
+       "Millî güvenlik"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "kadroları Cumhurbaşkanlığı Kararnamesiyle ihdas edilir",
+     "anlam": "İhdas."
+    },
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "Kadrolar, bu dağılımların Cumhurbaşkanlığınca onaylanmasını müteakip kullanılabilir",
+     "anlam": "Kullanma anı."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "ekli cetvellerde yer almayan kadro ve pozisyon unvanları kullanılamaz",
+     "anlam": "Unvan."
+    },
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "milli güvenlik sebebiyle gizli kalması gereken kadro ve pozisyonlar hakkında uygulanmaz",
+     "anlam": "İstisna."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "cbk2-ihdas-k1",
+     "deste": "kavram",
+     "on": "Kadro neyle ihdas edilir?",
+     "arka": "Cumhurbaşkanlığı Kararnamesiyle",
+     "m": "5"
+    },
+    {
+     "id": "cbk2-ihdas-k2",
+     "deste": "sure",
+     "on": "Dağılım ne kadar sürede yapılır?",
+     "arka": "Eklendiği tarihten itibaren bir ay içinde",
+     "m": "6"
+    },
+    {
+     "id": "cbk2-ihdas-k3",
+     "deste": "makam",
+     "on": "Kadro dağılımını kim onaylar?",
+     "arka": "Cumhurbaşkanlığı",
+     "m": "6"
+    },
+    {
+     "id": "cbk2-ihdas-k4",
+     "deste": "kavram",
+     "on": "Memur kadroları hangi cetvelde?",
+     "arka": "(I) sayılı cetvel",
+     "m": "4"
+    },
+    {
+     "id": "cbk2-ihdas-k5",
+     "deste": "kavram",
+     "on": "İşçi kadroları hangi cetvelde?",
+     "arka": "(V) sayılı cetvel",
+     "m": "4"
+    },
+    {
+     "id": "cbk2-ihdas-k6",
+     "deste": "makam",
+     "on": "Öğretim elemanı kadrosunu kim dağıtır?",
+     "arka": "Yükseköğretim Kurulu",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir kadronun yolculuğu",
+    "adimlar": [
+     {
+      "ad": "İhdas",
+      "sure": "",
+      "ayrinti": "Cumhurbaşkanlığı Kararnamesiyle (m.5)."
+     },
+     {
+      "ad": "Dağılım",
+      "sure": "1 ay",
+      "ayrinti": "Unvan, sınıf, derece ve adet yazılır (m.6)."
+     },
+     {
+      "ad": "Bilgi sistemine kayıt",
+      "sure": "",
+      "ayrinti": "İncelenmek üzere (m.6)."
+     },
+     {
+      "ad": "Onay",
+      "sure": "",
+      "ayrinti": "Cumhurbaşkanlığınca (m.6)."
+     },
+     {
+      "ad": "Kullanma",
+      "sure": "",
+      "ayrinti": "Atama artık yapılabilir (m.6)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Doğur, dağıt, onayla, kullan."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Bir memur, beş işçi."
+    }
+   ],
+   "tuzak": [
+    "Kararnameyle ihdas edilen kadroya hemen atama yapılmaz; dağılım onayı beklenir.",
+    "(IV) sayılı cetvel sözleşmeli içindir, işçi için değil."
+   ]
+  },
+  {
+   "id": "kullanim",
+   "ad": "Kadro değişikliği, izin ve bildirim",
+   "dk": 25,
+   "maddeler": [
+    "7",
+    "8",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Dolu ve boş kadrodaki değişikliği, izin gereken işlemleri ve bildirim takvimini bilmek.",
+   "anlatim": [
+    {
+     "b": "Dolu ve boş kadroda değişiklik",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Üzerinde memur bulunan kadroda yalnız derece değişir. Boş kadroda ihtiyaç hâlinde sınıf ve unvan da değişebilir, kadro iptal edilebilir.",
+      "Bu işlemler her kurum için yılda en çok iki kez yapılır. Kurumlar bu yüzden isteklerini toplu hazırlar."
+     ],
+     "ornek": "Boş bir veznedar kadrosu, ihtiyaç varsa kurumun talebi üzerine başka unvana çevrilebilir."
+    },
+    {
+     "b": "Sürekli işçi ve sözleşmeli",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "İşçi kadrosu; atölye, şantiye gibi işçi gerektiren birimlerle temizlik, koruma ve bakım gibi destek hizmetleri için ihdas edilebilir.",
+      "Sözleşmeli pozisyonu sayı, unvan, nitelik, ücret ve süre belirlenerek açılır. İkisinde de ihdas ve izin bitmeden kimse çalıştırılamaz."
+     ],
+     "dikkat": "Boş pozisyona açıktan alım ayrıca izne bağlıdır."
+    },
+    {
+     "b": "Açıktan ve nakil yoluyla atama",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Kurumların memur kadrolarına yıl içinde açıktan ya da nakille yapabileceği atama sayısını Cumhurbaşkanı belirler.",
+      "657’nin 59 ve 92’nci maddelerine göre yapılacak açıktan atamalarda ayrıca Cumhurbaşkanlığı izni aranır."
+     ],
+     "ornek": "Görevinden çekilmiş bir memurun 92’nci maddeyle geri alınması izin olmadan yapılamaz."
+    },
+    {
+     "b": "Bildirim takvimi",
+     "m": [
+      "8",
+      "12"
+     ],
+     "p": [
+      "Kurum, dolu ve boş kadrolarını yılda dört kez çıkarır: mart, haziran, eylül ve aralık sonu. Bilgi izleyen ayın yirmisine kadar sisteme işlenir.",
+      "Boş kadroya yapılan tek tek atamalar için ayrı bir yükümlülük vardır: bir ay içinde Strateji ve Bütçe Başkanlığına bildirilir."
+     ],
+     "ornek": "30 Eylül durumunu gösteren bilgi en geç 20 Ekim’de sistemde olmalıdır."
+    }
+   ],
+   "temel": [
+    "Dolu kadroda yalnız derece değişikliğinden söz edilir ve bunu Cumhurbaşkanlığı yapar.",
+    "Boş kadroda sınıf, unvan ve derece değişebilir, kadro iptal de edilebilir; bunu Cumhurbaşkanı yapar.",
+    "İşçi ve sözleşmeli çalıştırmak için önce ihdas ve izin tamamlanır."
+   ],
+   "sinav": [
+    "Değişiklik her kurum için yılda en fazla iki kez yapılır (m.7).",
+    "Sürekli işçi kadrosunu ve sözleşmeli pozisyonunu Cumhurbaşkanı ihdas edebilir (m.8).",
+    "Boş sözleşmeli pozisyona açıktan alım Cumhurbaşkanlığının iznine tabidir (m.8).",
+    "Boş kadroya yapılan atama bir ay içinde Strateji ve Bütçe Başkanlığına bildirilir (m.8).",
+    "657’nin 59 ve 92’nci maddelerine göre açıktan atama için Cumhurbaşkanlığı izni zorunludur (m.11).",
+    "Dolu-boş bilgisi mart, haziran, eylül ve aralık sonu itibarıyla düzenlenir, izleyen ayın yirmisine kadar sisteme işlenir (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Dolu ile boş kadroyu ayır: doluda yalnız derece, boşta sınıf, unvan ve derece. Karar makamı da farklı yazılmıştır."
+    },
+    {
+     "m": "8",
+     "p": "Birimler arası aktarma Cumhurbaşkanlığının, ihdas Cumhurbaşkanının işidir."
+    },
+    {
+     "m": "8",
+     "p": "Engelli ve eski hükümlü işçi atamaları ile askerlik dönüşü göreve başlayan sürekli işçi izin şartının dışındadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Dolu ve boş kadro",
+     "basliklar": [
+      "Konu",
+      "Dolu kadro",
+      "Boş kadro"
+     ],
+     "satirlar": [
+      [
+       "Ne değişir?",
+       "Derece",
+       "Sınıf, unvan ve derece"
+      ],
+      [
+       "Kim yapar?",
+       "Cumhurbaşkanlığı",
+       "Kurumun ya da bakanlığın talebiyle Cumhurbaşkanı"
+      ],
+      [
+       "İptal",
+       "Maddede sayılmamış",
+       "Yapılabilir"
+      ]
+     ]
+    },
+    {
+     "ad": "Dört dönemlik bildirim",
+     "basliklar": [
+      "Durum tarihi",
+      "Son gün"
+     ],
+     "satirlar": [
+      [
+       "31 Mart",
+       "20 Nisan"
+      ],
+      [
+       "30 Haziran",
+       "20 Temmuz"
+      ],
+      [
+       "30 Eylül",
+       "20 Ekim"
+      ],
+      [
+       "31 Aralık",
+       "20 Ocak"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "Bu değişiklik işlemleri her kurum için yılda en fazla iki defa yapılır",
+     "anlam": "Sayı sınırı."
+    },
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "İhdas ve izin işlemleri tamamlanmaksızın sürekli işçi ve sözleşmeli personel çalıştırılamaz",
+     "anlam": "Önce izin."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "anılan ayları izleyen ayın yirmisine kadar kamu personeli bilgi sistemine işlerler",
+     "anlam": "Bildirim."
+    },
+    {
+     "m": "11",
+     "f": "2",
+     "alinti": "uyarınca yapılabilecek açıktan atamalar için Cumhurbaşkanlığından izin alınması zorunludur",
+     "anlam": "Açıktan atama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "cbk2-kullanim-k1",
+     "deste": "sayi",
+     "on": "Kadro değişikliği yılda kaç kez yapılır?",
+     "arka": "En fazla iki",
+     "m": "7"
+    },
+    {
+     "id": "cbk2-kullanim-k2",
+     "deste": "makam",
+     "on": "Dolu kadroda dereceyi kim değiştirir?",
+     "arka": "Cumhurbaşkanlığı",
+     "m": "7"
+    },
+    {
+     "id": "cbk2-kullanim-k3",
+     "deste": "makam",
+     "on": "Sürekli işçi kadrosunu kim ihdas eder?",
+     "arka": "Cumhurbaşkanı",
+     "m": "8"
+    },
+    {
+     "id": "cbk2-kullanim-k4",
+     "deste": "sure",
+     "on": "Boş kadroya atama ne zaman bildirilir?",
+     "arka": "Bir ay içinde",
+     "m": "8"
+    },
+    {
+     "id": "cbk2-kullanim-k5",
+     "deste": "makam",
+     "on": "Bu atama nereye bildirilir?",
+     "arka": "Strateji ve Bütçe Başkanlığı",
+     "m": "8"
+    },
+    {
+     "id": "cbk2-kullanim-k6",
+     "deste": "sure",
+     "on": "Dolu-boş durumu ne zamana kadar işlenir?",
+     "arka": "İzleyen ayın yirmisine kadar",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Dolu-boş kadro bildiriminin takvimi",
+    "olaylar": [
+     {
+      "ad": "Mart sonu durumu",
+      "sure": "20 Nisan",
+      "ayrinti": "Son işleme günü."
+     },
+     {
+      "ad": "Haziran sonu durumu",
+      "sure": "20 Temmuz",
+      "ayrinti": "Son işleme günü."
+     },
+     {
+      "ad": "Eylül sonu durumu",
+      "sure": "20 Ekim",
+      "ayrinti": "Son işleme günü."
+     },
+     {
+      "ad": "Aralık sonu durumu",
+      "sure": "20 Ocak",
+      "ayrinti": "Son işleme günü."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Yılda iki değişiklik, dört bildirim, ayın yirmisi."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Dolu kadroda derece, boş kadroda her şey."
+    }
+   ],
+   "tuzak": [
+    "Yılda iki kez sınırı değişiklik içindir; bildirim yılda dört kezdir.",
+    "İzin alınmadan sözleşmeli çalıştırıp sonradan izin istemek olmaz."
+   ]
+  }
+ ]
+}
