@@ -1204,3 +1204,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kaynak doğrulama günü, işlemin yürürlük tarihi değildir. İşlem günündeki metin ve belge yetkili idare kaydıyla ayrıca denetlenir. Belirsizlik, muafiyet/ceza/ibra sonucu sayılmaz. TIR, ortak ve ulusal transit birbirinin yerine kullanılmaz.
 - Liste durumları yalnız kullanıcıca işaretlenir; PDF tarayıcıdan üretilen çalışma notudur. Kurum içi sistemlere, ödeme/teminat verisine ve gerçek beyannameye bağlanmaz.
 - Hukuki Güvence #301 canlı olmadığı sürece yayımlanmış Mevzuat ekranına yönlendir. Devreye girince gerçek profil bağlantısını ayrı, onaylı entegrasyonla aç. Oran ve hesap motorları değiştirilmez.
+
+### 25.12.2026 · Claude · Transit Muayenesi ve NCTS içeriği
+- Maviş’in kurduğu sayfanın üstüne yazıldı; dosya düzeni `docs/muayene-rehber-2.md` içinde. `transit.js` yalnız birleştirir, içerik `transit-*.js` dosyalarındadır.
+- `evalRehber` transit için `modules/muayene-rehber-transit.js`’i çağırır. Yanıt `bolumler` alanında sekiz başlıkla döner. Kullanıcının yazdığı serbest metin yanıta alınmaz.
+- Yeni atıf `Transit Tebliği m.…`, `TIR Tebliği m.…` ya da `İzinli Gönderici Tebliği m.…` diye yazılırsa kendiliğinden tıklanır. Aynı belgenin sonraki maddesi `m.…` diye yazılabilir; araya başka belge girerse adı yinelenir.
+- Bu iş, proje sahibinin açık onayı olmadan main’e birleştirilmez.

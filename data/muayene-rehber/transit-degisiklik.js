@@ -1,0 +1,26 @@
+// Transit bölümünde anılan maddelerin son değişiklik günü (2022 ve sonrası). İşlem tarihi daha eskiyse yardımcı uyarı verir.
+// Yönetmelik ve tebliğler resmî metindeki “RG” notundan okunur, testle denetlenir. GK m.241: Anayasa Mahkemesinin 2026/72 sayılı iptal kararının yürürlük günü.
+export const TRANSIT_DEGISIKLIK = Object.freeze({
+  'GK:241': '2026-06-02',
+  'GY:239': '2024-01-09',
+  'GY:241': '2024-01-09',
+  'T4:4': '2023-12-31',
+  'T4:9': '2023-12-31',
+  'T4:11': '2023-12-31',
+  'T4:17': '2024-11-16',
+  'T4:20': '2024-11-16',
+  'T4:21': '2024-11-16',
+  'T4:22': '2024-11-16',
+  'T4:23': '2024-11-16',
+  'T4:27': '2024-11-16',
+  'T4:29': '2024-11-16',
+  'T4:30': '2024-11-16',
+  'T4:33': '2024-11-16',
+  'T4:34': '2024-11-16',
+  'T4:35': '2024-11-16',
+  'T4:37': '2024-11-16',
+  'T4:45': '2024-11-16',
+  'TIRT:8': '2026-07-04',
+  'TIRT:18': '2026-07-04',
+  'TIRT:20': '2026-07-04',
+});
