@@ -217,6 +217,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Her yıl değişen TL tutarları yazılmaz. 2012/29 sayılı Genelge kendi içinde tutarsızdır; derste belirtildi.
 - `kemt/index.html` yalnız menü bağlantısı için değişti; hesaba, forma ve çıktıya dokunulmadı.
 
+### 25.12.2026 · Claude (günlük takip) · BTB güncellemesi
+
+- `scripts/import-btb.py --kontrol 2026-12-25 --yeni` 1 yeni kayıt getirdi (fasıl 84); `data/btb/84.json`, `data/btb/index.json` ve önbellek değişti. `kaynak-takip.py --izleri-yaz` ile kontrol tarihi 25.12.2026 yapıldı. PR birleştirilmedi.
+
 ### 25.12.2026 · Claude · Oyun soruları daha anlaşılır
 
 - Proje sahibi “Hangi madde, neden?” sorularının anlaşılmadığını bildirdi; öteki oyunların soruları da gözden geçirildi.
