@@ -31,7 +31,9 @@ export function cevrimdisiWorker(scope) {
     if (!event.clientId) return;
     event.respondWith((async () => {
       const client = await self.clients.get(event.clientId);
-      const id = client && new URL(client.url).searchParams.get('offline');
+      const adres = client && new URL(client.url);
+      const ayniEkran = adres && [giris.pathname, giris.pathname + 'index.html'].includes(adres.pathname);
+      const id = ayniEkran && adres.searchParams.get('offline');
       if (id) return (await kayit(url, id)) ?? webYok();
       return fetch(request);
     })());
