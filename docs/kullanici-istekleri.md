@@ -275,3 +275,9 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Gümrük kıymeti (24.12.2026):** Taşıt ve Yolcu gibi, kıymeti de baştan sona öğreten bir bölüm olsun. (yapıldı: `kiymet/`)
 - **Oyun soruları (25.12.2026):** “Hangi madde, neden?” oyununda ne sorulduğu anlaşılmıyor; bu sorular düzeltilsin, öteki oyunların soruları da gözden geçirilsin. (yapıldı)
 - **KEMT çıktısı (25.12.2026):** “Ek notlar” kutusunun altında KDV ile ilgili not olmasın. (yapıldı)
+
+### 25.12.2026 · Muayene Rehberi 2.0
+- Muayene’nin altında iki ayrı giriş: İhracat ve Özel Gümrük Rejimleri, Transit Muayenesi ve NCTS.
+- Öğrenme, işlem rehberi, olay analizi, SSS, örnek olay ve testler ayrıdır. Gerçek kontrol durumu kullanıcı tarafından işaretlenir, PDF çalışma notu resmî evrak değildir.
+- Yalnız doğrulanmış resmî dayanaklar gösterilir. Gerçek MRN, kurum içi ekran, ibra, ceza ve muafiyet sonucu taklit edilmez. Tarihsel mevzuat ve hukuki görüş sınırı açık yazılır.
+- Ayrı Git dalı ve taslak PR. Açık onay olmadan main veya canlı yayın değişmez.
