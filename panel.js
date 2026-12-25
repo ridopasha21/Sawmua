@@ -39,7 +39,7 @@ if (mobil) {
 }
 
 // Her sayfanın altında aynı hata bildirme bölümü durur. Site hiçbir şey göndermez; bağlantı kullanıcının kendi e-posta uygulamasını açar.
-const HATA_ADRESI = 'r.kardas@ticaret.gov.tr';
+const HATA_ADRESI = 'rdeucalion@gmail.com';
 const anaAlan = document.querySelector('main');
 if (anaAlan) {
   const yap = (ad, ozellik, ...cocuk) => { const o = Object.assign(document.createElement(ad), ozellik); o.append(...cocuk); return o; };
