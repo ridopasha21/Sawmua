@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Mevzuat’a 12139 sayılı Kuzey Makedonya menşe kararı
+
+- Türkiye–Kuzey Makedonya STA Ortak Komitesi’nin 1/2025 sayılı Kararını onaylayan 12139 sayılı Karar (RG 24.12.2026, sayı 33470) Mevzuat’a belge ve değişiklik kaydı olarak eklendi. Oranlar ve hesap değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
 ## 25.12.2026 · BTB günlük güncellemesi
 
 - Bakanlığın geçerli BTB listesinden 1 yeni kayıt eklendi (TR160000260059, 8428.90.90.90.00, 24.12.2026, engelliler için tekerlekli sandalye lifti); çıkan kayıt yok. Toplam 2.473 → 2.474. Kaynak izleri kontrol tarihi 25.12.2026.

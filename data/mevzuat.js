@@ -16,9 +16,14 @@ const RG_PIL = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-8.htm';
 const RG_AKARYAKIT = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf#page=1';
 const RG_SOGAN = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-3.htm';
 
+const RG_12139 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-11.pdf';
+
 const RG_SERI_219 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm';
 
 export const BELGELER = Object.freeze([
+  b({ id: '12139', tur: 'Cumhurbaşkanı Kararı', ad: '12139 sayılı Karar: Kuzey Makedonya STA menşe protokolü', no: '12139', kabul: '2026-12-23',
+      rg: { tarih: '2026-12-24', sayi: '33470', mukerrer: false },
+      url: RG_12139, konu: ['Kuzey Makedonya', 'STA', 'menşe', 'PEM', 'kümülasyon', 'Protokol 2'], kontrol: '2026-12-24' }),
   b({ id: '219', tur: 'Tebliğ', ad: '2027 gümrük usulsüzlük cezası ve diğer tutarlar (Gümrük İşlemleri Seri No: 219)', no: '219',
       rg: { tarih: '2026-12-10', sayi: '33456', mukerrer: false }, yururluk: '2027-01-01',
       url: RG_SERI_219, konu: ['usulsüzlük cezası', 'taşıt', '241', 'fazla çalışma', 'yeniden değerleme'], kontrol: '2026-12-23' }),
@@ -94,6 +99,10 @@ export const BELGELER = Object.freeze([
 
 // Resmî Gazete'de yayımlanan ve uygulamayı etkileyen değişiklikler. Yalnız resmî kaynağı görülen kayıtlar.
 export const DEGISIKLIKLER = Object.freeze([
+  { tarih: '2026-12-24', belge: '12139',
+    ozet: 'Türkiye–Kuzey Makedonya STA Ortak Komitesi’nin 22.12.2025 tarihli 1/2025 sayılı Kararı onaylandı (RG 33470). Yeni Protokol 2, PEM Konvansiyonu’nun güncel Lahika I ve ilgili Lahika II hükümlerine atıf yapıyor. Komite Kararı m.2, 01.01.2025’ten itibaren uygulanmasını öngörür; ayrı yürürlük tarihi STA m.34’e bağlıdır ve doğrulanmadı.',
+    url: RG_12139, durum: 'elle-kontrol',
+    uygulamada: 'Karar GV veya İGV oranlarını değiştirmiyor. Tercihli menşe için işlem tarihindeki ürün kuralını, menşe ispatını ve gerekiyorsa ilgili taraflar arasındaki kümülasyon matrisini ayrı kontrol et.' },
   { tarih: '2026-12-10', yururluk: '2027-01-01', belge: '219',
     ozet: '4458 sayılı Kanunun 241/1 kapsamındaki usulsüzlük cezası tabanı 1.909 TL. Tebliğ ayrıca fazla çalışma ücretleri ile Gümrük Yönetmeliği m.500 ve m.584 tutarlarını düzenler.',
     url: RG_SERI_219, uygulamada: 'Taşıt süre aşımı hesabında 2027 m.241 tabanı kullanılır. Yıl geçişinde uygulanacak ceza yılı ayrıca doğrulanır. İthalat vergisi oranları değişmez.' },
