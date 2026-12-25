@@ -1,0 +1,555 @@
+{
+ "id": "uzmanlik",
+ "ad": "Ticaret Uzmanlığı Yönetmeliği",
+ "kisa": "Ticaret Uzmanlığı",
+ "belge": "7.5.34780",
+ "aciklama": "Uzman yardımcısının yetiştirilmesi, tez, yeterlik sınavı, uzmanlığa atanma ve görevler.",
+ "konular": [
+  {
+   "id": "egitim",
+   "ad": "Uzman yardımcısının yetiştirilmesi",
+   "dk": 30,
+   "maddeler": [
+    "3",
+    "15",
+    "16",
+    "17",
+    "31",
+    "32",
+    "33"
+   ],
+   "amac": "Eğitim planını, uygulamalı eğitimin süresini ve gözetim altında çalışmayı bilmek.",
+   "anlatim": [
+    {
+     "b": "Eğitim planı",
+     "m": [
+      "3",
+      "15"
+     ],
+     "p": [
+      "Yetiştirme bir plana bağlıdır. Personel Genel Müdürlüğü birimlerin görüşünü alarak planı hazırlar, Bakan onaylar. Planda eğitimin yeri ve süresi yazılıdır.",
+      "Amaç yardımcıya Bakanlığın yapısını, mevzuatı ve uygulamasını, rapor ve araştırma tekniğini, bilimsel çalışma alışkanlığını kazandırmaktır."
+     ],
+     "dikkat": "Yönetmelikte “Genel Müdürlük” denince Personel Genel Müdürlüğü anlaşılır."
+    },
+    {
+     "b": "Mesleki ve uygulamalı eğitim",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Önce Bakanlığın görev alanına ilişkin mesleki eğitim verilir. Bunu bitiren yardımcı en çok altı ay uygulamalı eğitime alınabilir. Bu dönemde iş yapar, kurs, seminer, staj ve konferansa katılır.",
+      "Uygulamalı eğitim taşrada ya da yurt dışında da olabilir. O zaman tedbiri oradaki bölge, il ya da serbest bölge müdürü veya ticaret müşaviri ya da ataşesi alır."
+     ],
+     "ornek": "İzmir'de bölge müdürlüğünde staj yapan yardımcının eğitimi için gereken tedbirden Personel Genel Müdürü değil, bölge müdürü sorumludur."
+    },
+    {
+     "b": "Gözetim altında çalışma",
+     "m": [
+      "16",
+      "17"
+     ],
+     "p": [
+      "Eğitim bitince yardımcı merkezdeki bir birimde görevlendirilir. En az bir yıl daire başkanının ya da onun belirlediği uzmanın gözetiminde çalışır.",
+      "Mevzuatın uygulanması, araştırma, belge toplama, raporlama ve Bakanlığı temsil görevleri arasındadır. Daire başkanı ve üstü amirlerine karşı sorumludur."
+     ]
+    },
+    {
+     "b": "Uzmanın görevi",
+     "m": [
+      "31",
+      "32"
+     ],
+     "p": [
+      "Uzman da merkez birimlerinde çalışır; mevzuatın aksayan yönlerini bildirir, taslaklara katkı verir ve yardımcıların yetişmesine destek olur. Kıdem farkı görev kapsamını değiştirmez.",
+      "Bakanlık uzman ve yardımcıya hizmet içi eğitim, kurum dışı kurs ve yabancı dil eğitimi olanağı verebilir."
+     ]
+    },
+    {
+     "b": "Yurt dışı görevlendirme",
+     "m": [
+      "33"
+     ],
+     "p": [
+      "Uzman, mesleki inceleme için bir yılı aşmamak üzere yurt dışına geçici görevle gönderilebilir. Karşılığında bu sürenin iki katı kadar merkez teşkilatında çalışmayı taahhüt eder."
+     ],
+     "ornek": "Sekiz ay yurt dışında inceleme yapan uzman, 8 x 2 = 16 ay zorunlu hizmet taahhüt eder.",
+     "dikkat": "Süre değil, iki katı kadar hizmet istenir."
+    }
+   ],
+   "temel": [
+    "Eğitim planını Personel Genel Müdürlüğü hazırlar, Bakan onaylar.",
+    "Eğitim iki parçadır: mesleki eğitim ve uygulamalı eğitim.",
+    "Yardımcı eğitimden sonra gözetim altında çalışır."
+   ],
+   "sinav": [
+    "Uygulamalı eğitim altı aydan çok olamaz (m.15).",
+    "Uygulamalı eğitim merkez, taşra ve yurt dışı teşkilatında verilebilir (m.15).",
+    "Taşra ve yurt dışındaki eğitimde tedbirden oradaki müdür ya da müşavir sorumludur (m.15).",
+    "Eğitimden sonra en az bir yıl gözetim altında çalışılır (m.16).",
+    "Yardımcı, daire başkanı ve üstü amirlerine karşı sorumludur (m.17).",
+    "Mesleki inceleme için yurt dışına gönderilen uzman, sürenin iki katı zorunlu hizmet taahhüt eder (m.33)."
+   ],
+   "analiz": [
+    {
+     "m": "15",
+     "p": "Plan hazırlanırken birimlerin görüşü alınır; ama son söz Bakanın onayındadır."
+    },
+    {
+     "m": "15",
+     "p": "Eğitimin amacı yalnız mevzuat öğretmek değildir: yazışma, rapor, araştırma ve bilimsel çalışma alışkanlığı da sayılır."
+    },
+    {
+     "m": "33",
+     "p": "Yurt dışı incelemesi bir yılı aşamaz; en uzun hâlde taahhüt iki yıl olur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Mesleki ve uygulamalı eğitim",
+     "basliklar": [
+      "Ölçüt",
+      "Mesleki eğitim",
+      "Uygulamalı eğitim"
+     ],
+     "satirlar": [
+      [
+       "İçerik",
+       "Bakanlığın görev alanına giren konular",
+       "İş, kurs, seminer, staj, konferans"
+      ],
+      [
+       "Sıra",
+       "Önce",
+       "Mesleki eğitimden sonra"
+      ],
+      [
+       "Süre",
+       "Eğitim planında yazılır",
+       "Altı aydan çok olamaz"
+      ]
+     ]
+    },
+    {
+     "ad": "Dışarıdaki eğitimde sorumlu",
+     "basliklar": [
+      "Yer",
+      "Sorumlu"
+     ],
+     "satirlar": [
+      [
+       "Bölge müdürlüğü",
+       "Bölge müdürü"
+      ],
+      [
+       "Ticaret il müdürlüğü",
+       "İl müdürü"
+      ],
+      [
+       "Serbest bölge",
+       "Serbest bölge müdürü"
+      ],
+      [
+       "Yurt dışı",
+       "Ticaret müşaviri ya da ataşesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "bu plan Bakan tarafından onaylanır",
+     "anlam": "Onay."
+    },
+    {
+     "m": "15",
+     "f": "5",
+     "alinti": "süresi altı aydan çok olmamak üzere",
+     "anlam": "Uygulamalı eğitim."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "en az bir yıl",
+     "anlam": "Gözetim altında çalışma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "uzmanlik-egitim-k1",
+     "deste": "makam",
+     "on": "Eğitim planını kim onaylar?",
+     "arka": "Bakan",
+     "m": "15"
+    },
+    {
+     "id": "uzmanlik-egitim-k2",
+     "deste": "sure",
+     "on": "Uygulamalı eğitim en çok ne kadar sürer?",
+     "arka": "Altı ay",
+     "m": "15"
+    },
+    {
+     "id": "uzmanlik-egitim-k3",
+     "deste": "sure",
+     "on": "Eğitimden sonra gözetim altında en az ne kadar çalışılır?",
+     "arka": "Bir yıl",
+     "m": "16"
+    },
+    {
+     "id": "uzmanlik-egitim-k4",
+     "deste": "makam",
+     "on": "Eğitim planını kim hazırlar?",
+     "arka": "Personel Genel Müdürlüğü",
+     "m": "15"
+    },
+    {
+     "id": "uzmanlik-egitim-k5",
+     "deste": "makam",
+     "on": "Yurt dışındaki eğitimde tedbirden kim sorumludur?",
+     "arka": "Ticaret müşaviri veya ataşesi",
+     "m": "15"
+    },
+    {
+     "id": "uzmanlik-egitim-k6",
+     "deste": "kavram",
+     "on": "Yurt dışı incelemesinde zorunlu hizmet ne kadardır?",
+     "arka": "Geçici görev süresinin iki katı",
+     "m": "33"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yardımcının ilk yılları",
+    "adimlar": [
+     {
+      "ad": "Plan",
+      "ayrinti": "Personel Genel Müdürlüğü hazırlar, Bakan onaylar"
+     },
+     {
+      "ad": "Mesleki eğitim",
+      "ayrinti": "Görev alanı ve mevzuat"
+     },
+     {
+      "ad": "Uygulamalı eğitim",
+      "ayrinti": "En çok altı ay"
+     },
+     {
+      "ad": "Gözetimde çalışma",
+      "ayrinti": "En az bir yıl"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "6 ay uygulama, 1 yıl gözetim, 2 kat hizmet."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Personel hazırlar, Bakan onaylar."
+    }
+   ],
+   "tuzak": [
+    "Uygulamalı eğitim zorunlu altı ay sanılır; altı ay üst sınırdır.",
+    "Eğitim yalnız Ankara'da verilmez; taşra ve yurt dışı da olabilir.",
+    "Yönetmelikteki “Genel Müdürlük” Personel Genel Müdürlüğüdür."
+   ]
+  },
+  {
+   "id": "yeterlik",
+   "ad": "Tez ve yeterlik süreci",
+   "dk": 35,
+   "maddeler": [
+    "18",
+    "19",
+    "20",
+    "21",
+    "23",
+    "24",
+    "25",
+    "27",
+    "28",
+    "29",
+    "34"
+   ],
+   "amac": "Tez hakkından uzmanlığa kadar bütün süreleri sırasıyla bilmek.",
+   "anlatim": [
+    {
+     "b": "Tez hakkı ve konu",
+     "m": [
+      "18",
+      "19",
+      "20"
+     ],
+     "p": [
+      "Adaylık dahil 18 ay fiilen çalışan yardımcı tez hakkı kazanır. 30 gün içinde üç konu önerir; birim amiri birini onaylar ya da uygun bulmazsa konuyu kendisi belirler.",
+      "Danışman, daire başkanları ya da meslekte 10 yılını doldurmuş uzmanlar arasından seçilir. Konu ya da danışman bir kez değişebilir; bu ek süre vermez."
+     ]
+    },
+    {
+     "b": "Tezin teslimi",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Tez, konunun tebliğinden itibaren en geç bir yıl içinde danışmana verilir. Danışman raporunu ekleyip en geç 10 iş günü içinde Genel Müdürlüğe iletir.",
+      "Yetiştiremeyene bir kez, toplam altı ayı aşmamak üzere ek süre tanınır. Bu sürede de sunulmazsa unvan kaybedilir."
+     ],
+     "dikkat": "Altı ay ek süre kendiliğinden doğmaz; birim amiri verir."
+    },
+    {
+     "b": "Jüri ve savunma",
+     "m": [
+      "21",
+      "24"
+     ],
+     "p": [
+      "Jüri üç asıl üyeden oluşur ve üye tam sayısıyla toplanır. Danışman jüriye giremez, ama dinlenmek üzere çağrılabilir. Savunma, tezin jüriye tesliminden itibaren en geç 60 gün içindedir.",
+      "Üyelerin puan ortalaması 70 veya üstüyse tez başarılıdır."
+     ],
+     "ornek": "Üyeler 80, 75 ve 58 verirse toplam 213, ortalama 71'dir. Bir üye 70'in altında verse de tez başarılıdır.",
+     "dikkat": "Tezde ortalama yeter; tek tek her üyenin 70 vermesi aranmaz."
+    },
+    {
+     "b": "Yetersiz tez ve intihal",
+     "m": [
+      "25"
+     ],
+     "p": [
+      "Yetersiz bulunan yardımcı beş gün içinde tercihini bildirir: düzeltirse üç ay, yeni konu isterse altı ayı vardır.",
+      "İntihal saptanırsa tez yetersiz sayılır, disiplin işlemi yapılır ve yeni konuyla altı ay içinde tez hazırlanır."
+     ]
+    },
+    {
+     "b": "Yeterlik sınavı ve atanma",
+     "m": [
+      "27",
+      "28",
+      "29",
+      "34"
+     ],
+     "p": [
+      "Tezi kabul edilen ve üç yılını dolduran yardımcı sınava girer. Yazılıdan 70 alan sözlüye kalır; sözlüde de ortalama en az 70 olmalıdır. Sonuca beş iş günü içinde itiraz edilebilir.",
+      "Atanmak için dil belgesi sınav tarihinde geçerli ya da sınavdan sonraki iki yıl içinde alınmış olmalıdır. Şartları tamamlayamayan uzman yardımcılığı unvanını kaybeder ve memur kadrosuna atanır."
+     ],
+     "dikkat": "Tezde ve sözlüde üyelerin ortalaması, yazılıda tek not değerlendirilir."
+    }
+   ],
+   "temel": [
+    "Süreç iki aşamalıdır: tez savunması, sonra yeterlik sınavı.",
+    "Tez hakkı 18 ay, sınav hakkı üç yıl fiilî çalışmayla doğar.",
+    "Uzmanlığa atanmak için yabancı dil belgesi de gerekir."
+   ],
+   "sinav": [
+    "Yardımcı 30 gün içinde üç tez konusu sunar (m.20).",
+    "Tez, konunun tebliğinden itibaren en geç bir yılda verilir; bir kez en çok altı ay ek süre tanınır (m.23).",
+    "Jüri üç asıl üyeden oluşur; danışman jüride yer alamaz (m.21).",
+    "Savunma, tezin jüriye tesliminden itibaren en geç 60 gün içindedir (m.24).",
+    "Tezde ve sınavda başarı sınırı 70 puandır (m.24, m.27).",
+    "Dil belgesi, sınavdan itibaren en geç iki yıl içinde alınmış olmalıdır (m.28)."
+   ],
+   "analiz": [
+    {
+     "m": "25",
+     "p": "Tezi yetersiz bulunan iki yoldan birini seçer: düzeltmek (üç ay) ya da yeni konu (altı ay)."
+    },
+    {
+     "m": "25",
+     "p": "İntihalde seçim hakkı yoktur; yeni konu belirlenir ve ayrıca disiplin işlemi yapılır."
+    },
+    {
+     "m": "29",
+     "p": "Unvanı kaybetmek memurluktan çıkmak değildir; duruma uygun memur kadrosuna atanılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tez ikinci hak",
+     "basliklar": [
+      "Tercih",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Tezi düzeltmek",
+       "Üç ay"
+      ],
+      [
+       "Yeni tez konusu",
+       "Altı ay"
+      ],
+      [
+       "İntihal nedeniyle yeni konu",
+       "Altı ay"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Adım",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Üç tez konusu sunma",
+       "30 gün"
+      ],
+      [
+       "Tezi teslim",
+       "En geç bir yıl"
+      ],
+      [
+       "Ek süre",
+       "En çok altı ay, bir kez"
+      ],
+      [
+       "Danışman raporu ve iletme",
+       "En geç 10 iş günü"
+      ],
+      [
+       "Savunma",
+       "En geç 60 gün"
+      ],
+      [
+       "Sınavın yapılması",
+       "En geç altı ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "19",
+     "f": "1",
+     "alinti": "on sekiz ay süre ile Bakanlık birimlerinde fiilen çalışanlar",
+     "anlam": "Tez hakkı."
+    },
+    {
+     "m": "21",
+     "f": "3",
+     "alinti": "tez jürisinde bulunamaz",
+     "anlam": "Danışman."
+    },
+    {
+     "m": "24",
+     "f": "4",
+     "alinti": "aritmetik ortalaması en az yetmiş puan olan tez",
+     "anlam": "Tezde başarı."
+    },
+    {
+     "m": "28",
+     "f": "1",
+     "alinti": "en geç iki yıl içinde alınmış",
+     "anlam": "Dil belgesi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "uzmanlik-yeterlik-k1",
+     "deste": "sure",
+     "on": "Tez hakkı için kaç ay çalışmak gerekir?",
+     "arka": "18 ay",
+     "m": "19"
+    },
+    {
+     "id": "uzmanlik-yeterlik-k2",
+     "deste": "sayi",
+     "on": "Kaç tez konusu sunulur?",
+     "arka": "Üç",
+     "m": "20"
+    },
+    {
+     "id": "uzmanlik-yeterlik-k3",
+     "deste": "sure",
+     "on": "Tez en geç ne zaman teslim edilir?",
+     "arka": "Konunun tebliğinden itibaren bir yıl",
+     "m": "23"
+    },
+    {
+     "id": "uzmanlik-yeterlik-k4",
+     "deste": "sure",
+     "on": "Tez savunması en geç kaç gün içindedir?",
+     "arka": "60 gün",
+     "m": "24"
+    },
+    {
+     "id": "uzmanlik-yeterlik-k5",
+     "deste": "sure",
+     "on": "Düzeltme seçilirse süre nedir?",
+     "arka": "Üç ay",
+     "m": "25"
+    },
+    {
+     "id": "uzmanlik-yeterlik-k6",
+     "deste": "sure",
+     "on": "Yeni konu seçilirse süre nedir?",
+     "arka": "Altı ay",
+     "m": "25"
+    },
+    {
+     "id": "uzmanlik-yeterlik-k7",
+     "deste": "sayi",
+     "on": "Tezde başarı için en az kaç puan gerekir?",
+     "arka": "70",
+     "m": "24"
+    },
+    {
+     "id": "uzmanlik-yeterlik-k8",
+     "deste": "sure",
+     "on": "Sınav sonucuna itiraz süresi nedir?",
+     "arka": "Beş iş günü",
+     "m": "34"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Uzmanlığa giden yol",
+    "olaylar": [
+     {
+      "ad": "18. ay",
+      "ayrinti": "Tez hazırlama hakkı"
+     },
+     {
+      "ad": "30 gün",
+      "ayrinti": "Üç konu sunulur"
+     },
+     {
+      "ad": "1 yıl",
+      "ayrinti": "Tez teslimi"
+     },
+     {
+      "ad": "60 gün",
+      "ayrinti": "Savunma"
+     },
+     {
+      "ad": "3. yıl",
+      "ayrinti": "Yeterlik sınavı hakkı"
+     },
+     {
+      "ad": "Atama",
+      "ayrinti": "Dil belgesiyle"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "18 ay, 3 konu, 1 yıl, 60 gün, 70 puan."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Düzeltmek üç, yeniden yazmak altı ay."
+    }
+   ],
+   "tuzak": [
+    "Yazılıdan 70 alamayan sözlüye giremez; ortalama hesabı bunu değiştirmez.",
+    "Tez konusunun değişmesi ek süre kazandırmaz.",
+    "Tezdeki görüş Bakanlığın görüşü sayılmaz."
+   ]
+  }
+ ]
+}

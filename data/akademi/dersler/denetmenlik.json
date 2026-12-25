@@ -1,0 +1,540 @@
+{
+ "id": "denetmenlik",
+ "ad": "Ticaret Denetmenliği Yönetmeliği",
+ "kisa": "Ticaret Denetmenliği",
+ "belge": "7.5.36232",
+ "aciklama": "Denetmen yardımcısının yetişmesi, yeterlik sınavı, denetmenin görevleri, tarafsızlığı ve çalışma düzeni.",
+ "konular": [
+  {
+   "id": "yetisme",
+   "ad": "Denetmen yardımcılığı ve yeterlik",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "26",
+    "27",
+    "28"
+   ],
+   "amac": "Denetmen yardımcısının üç yıllık yetişme dönemini ve yeterlik sınavını bilmek.",
+   "anlatim": [
+    {
+     "b": "Kim denetmendir?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Yönetmelikte “denetmen” hem ticaret denetmenini hem yardımcısını anlatır. Görev ve sorumluluk kuralları bu yüzden yardımcıyı da bağlar. Yalnız denetmene ait bir yetki söz konusuysa metin “Ticaret Denetmeni” der."
+     ]
+    },
+    {
+     "b": "Birinci yılın üç dönemi",
+     "m": [
+      "21"
+     ],
+     "p": [
+      "Yardımcı önce büroyu, sonra ürünü, sonra sahayı öğrenir. İkinci dönemin sonunda ürünle ilgili araştırmasını elektronik ortamda Bölge Müdürlüğüne verir. Üçüncü dönemde denetmenle birlikte denetime çıkar.",
+      "Birinci yılın sonunda refakat eden denetmenin olumlu raporuyla, çalıştığı ürün grubunda tek başına denetim yetkisi alabilir."
+     ],
+     "ornek": "Yardımcı ilk yıl kuru meyve üzerinde çalışmışsa verilen yetki bu ürün grubuyla sınırlıdır. Oyuncak denetimine bu yetkiyle tek başına gidemez."
+    },
+    {
+     "b": "İkinci ve üçüncü yıl",
+     "m": [
+      "21"
+     ],
+     "p": [
+      "Çalışma altışar aylık dönemlere bölünür; her dönemde başka ürün grubunda deneyim kazanılır. Geçerli mazeretle eksik kalan çalışma, yeterlik sınavından sonra denetmenlik döneminde tamamlanır."
+     ]
+    },
+    {
+     "b": "Yeterlik sınavı",
+     "m": [
+      "22",
+      "23",
+      "24",
+      "26"
+     ],
+     "p": [
+      "En az üç yıl fiilen çalışan yardımcı sınava çağrılır ve sınav en geç altı ay içinde yapılır. Beş üyeli komisyon yazılı ve sözlüyü ayrı değerlendirir.",
+      "Her bölümden en az 70 gerekir. Sınav notu iki notun ortalamasıdır; ancak ortalama, düşük bölümü kurtarmaz."
+     ],
+     "ornek": "Yazılı 90, sözlü 65 alan adayın ortalaması 77,5'tir. Sözlü 70'in altında olduğu için aday başarısızdır.",
+     "dikkat": "Ortalamaya değil, önce her iki nota bak."
+    },
+    {
+     "b": "Başarısızlık",
+     "m": [
+      "27",
+      "28"
+     ],
+     "p": [
+      "Başarısız olan ya da mazeretsiz sınava girmeyen, bir yıl içinde ikinci hakkını kullanır. İkinci kez de başaramazsa unvanını kaybeder ve durumuna uygun memur kadrosuna atanır. Başarılı olan ticaret denetmeni olur."
+     ]
+    }
+   ],
+   "temel": [
+    "Yetişme üç yıldır; sonunda yazılı ve sözlü yeterlik sınavı vardır.",
+    "İlk yıl üç çalışma dönemine ayrılır.",
+    "Tek başına denetim yetkisi sınavdan önce de verilebilir."
+   ],
+   "sinav": [
+    "Birinci dönem büro işleri, ikinci dönem ürün üzerinde araştırma, üçüncü dönem denetime çıkmadır (m.21).",
+    "İkinci ve üçüncü yıl altışar aylık dönemlerle geçer (m.21).",
+    "Sınava girmek için en az üç yıl fiilî çalışma gerekir; sınav en geç altı ay içinde yapılır (m.23).",
+    "Komisyon toplam beş üyelidir (m.24).",
+    "Yazılı ve sözlüden ayrı ayrı en az 70 gerekir (m.26).",
+    "Başarısız olana bir yıl içinde ikinci hak verilir (m.27)."
+   ],
+   "analiz": [
+    {
+     "m": "26",
+     "p": "Ortalama 70 olsa bile bölümlerden birinde 70'in altında kalan başarılı sayılmaz."
+    },
+    {
+     "m": "27",
+     "p": "Yalnız sözlüde başarısız olan yeniden yazılıya girmez."
+    },
+    {
+     "m": "23",
+     "p": "Aylıksız izin ile toplamı üç ayı aşan hastalık ve refakat izinleri üç yıllık fiilî süreye katılmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Birinci yılın dönemleri",
+     "basliklar": [
+      "Dönem",
+      "Çalışma"
+     ],
+     "satirlar": [
+      [
+       "Birinci",
+       "Büro: dosya, arşiv, yazışma"
+      ],
+      [
+       "İkinci",
+       "Tarım ürünü ve ürün grubu üzerinde araştırma"
+      ],
+      [
+       "Üçüncü",
+       "Denetmenle birlikte denetim"
+      ]
+     ]
+    },
+    {
+     "ad": "Yeterlik sınavı",
+     "basliklar": [
+      "Konu",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "Bölümler",
+       "Yazılı ve sözlü"
+      ],
+      [
+       "Başarı",
+       "Her bölümden en az 70"
+      ],
+      [
+       "Komisyon",
+       "Beş üye"
+      ],
+      [
+       "İtirazın değerlendirilmesi",
+       "En geç on gün"
+      ],
+      [
+       "İkinci hak",
+       "Bir yıl içinde"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "23",
+     "f": "1",
+     "alinti": "en az üç yıl fiilen çalışanlar",
+     "anlam": "Sınav şartı."
+    },
+    {
+     "m": "26",
+     "f": "3",
+     "alinti": "ayrı ayrı yüz tam puan üzerinden en az yetmiş puan",
+     "anlam": "Başarı ölçütü."
+    },
+    {
+     "m": "27",
+     "f": "1",
+     "alinti": "bir yıl içinde ikinci kez sınav hakkı verilir",
+     "anlam": "İkinci hak."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "denetmenlik-yetisme-k1",
+     "deste": "sure",
+     "on": "Yeterlik sınavı için en az kaç yıl çalışmak gerekir?",
+     "arka": "Üç yıl",
+     "m": "23"
+    },
+    {
+     "id": "denetmenlik-yetisme-k2",
+     "deste": "sayi",
+     "on": "Yazılı ve sözlüden en az kaçar puan gerekir?",
+     "arka": "70",
+     "m": "26"
+    },
+    {
+     "id": "denetmenlik-yetisme-k3",
+     "deste": "sayi",
+     "on": "Yeterlik sınavı komisyonu kaç üyelidir?",
+     "arka": "Beş",
+     "m": "24"
+    },
+    {
+     "id": "denetmenlik-yetisme-k4",
+     "deste": "sure",
+     "on": "Sınav, hak kazanıldıktan sonra en geç ne zaman yapılır?",
+     "arka": "Altı ay içinde",
+     "m": "23"
+    },
+    {
+     "id": "denetmenlik-yetisme-k5",
+     "deste": "sure",
+     "on": "İtiraz en geç kaç günde değerlendirilir?",
+     "arka": "On gün",
+     "m": "26"
+    },
+    {
+     "id": "denetmenlik-yetisme-k6",
+     "deste": "kavram",
+     "on": "Sözlüde kalan yeniden yazılıya girer mi?",
+     "arka": "Girmez",
+     "m": "27"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Yardımcılıktan denetmenliğe",
+    "olaylar": [
+     {
+      "ad": "1. yıl",
+      "ayrinti": "Büro, araştırma, denetim dönemleri"
+     },
+     {
+      "ad": "2. yıl",
+      "ayrinti": "Altışar aylık uygulama dönemleri"
+     },
+     {
+      "ad": "3. yıl",
+      "ayrinti": "Uygulama sürer"
+     },
+     {
+      "ad": "Yeterlik",
+      "ayrinti": "En geç altı ay içinde sınav"
+     },
+     {
+      "ad": "Atama",
+      "ayrinti": "Başarılı olan denetmen olur"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Büro, araştırma, saha."
+    },
+    {
+     "tip": "sayı",
+     "metin": "3 yıl, 5 üye, 70 puan."
+    }
+   ],
+   "tuzak": [
+    "Başarıda ortalama değil, iki bölümün ayrı ayrı 70 olması aranır.",
+    "Tek başına denetim yetkisi denetmenliğe atanmayı beklemez.",
+    "İkinci sınavda da başarısız olan Bakanlıktan çıkarılmaz; memur kadrosuna atanır."
+   ]
+  },
+  {
+   "id": "gorev",
+   "ad": "Denetmenin görevi ve çalışma düzeni",
+   "dk": 30,
+   "maddeler": [
+    "28/A",
+    "29",
+    "30",
+    "31",
+    "33",
+    "34",
+    "35",
+    "37",
+    "39"
+   ],
+   "amac": "Denetimde kaç denetmenin görev alacağını, tarafsızlığı ve itiraz denetimini bilmek.",
+   "anlatim": [
+    {
+     "b": "Grup Başkanlığı",
+     "m": [
+      "28/A"
+     ],
+     "p": [
+      "Denetmenin görev merkezi, Bölge Müdürlüğüne bağlı il veya ilçelerde kurulan Ürün Güvenliği Denetimleri Grup Başkanlığıdır. Başkan ticaret denetmenleri arasından belirlenir. Denetim taleplerini karşılar, denetmenleri görevlendirir ve yıl sonunda çalışma raporu düzenler."
+     ]
+    },
+    {
+     "b": "Denetim yetkisi",
+     "m": [
+      "29",
+      "39"
+     ],
+     "p": [
+      "Denetmen numune alır, dosya ve belge ister, onaylı örnek alır, tutanak ve rapor düzenler. Uluslararası gözetim kuruluşlarını da denetler. Engellenirse kolluğu çağırır ve onun nezaretinde denetimi yürütür.",
+      "Kamu kurumları ve denetlenen firmalar kolaylık göstermekle yükümlüdür."
+     ]
+    },
+    {
+     "b": "Tarafsızlık ve gizlilik",
+     "m": [
+      "30"
+     ],
+     "p": [
+      "Üçüncü dereceye kadar akrabalık, akrabayla çıkar birliği ya da tarafsızlığa gölge düşüren uyuşmazlık varsa denetim yapılamaz. Görevlendirilen denetmen durumu Grup Başkanına bildirir.",
+      "Ticari sır niteliğindeki bilgi, mevzuat gereği açıklanması gerekmedikçe gizli tutulur."
+     ],
+     "ornek": "Denetmen, teyzesinin oğlunun firmasına görevlendirilirse bakılacak derece dörttür. Üçüncü derece sınırı aşılmıştır; yine de çıkar birliği ya da kuşku doğuran bir durum varsa denetim yapamaz."
+    },
+    {
+     "b": "Kaç kişi, nasıl karar?",
+     "m": [
+      "31"
+     ],
+     "p": [
+      "Dış ticarette tek, iç piyasada iki denetmen esastır. Birlikte çalışan denetmenler farklı görüşteyse bunu tutanağa geçirir; Grup Başkanı belge ve görüşleri inceleyip sonucu karara bağlar.",
+      "Denetmen kimlik belgesini istenmesini beklemeden gösterir."
+     ],
+     "dikkat": "“Dış ticaret iki, iç piyasa tek” diyen seçenek tersidir."
+    },
+    {
+     "b": "İtiraz, tatil ve mühür",
+     "m": [
+      "33",
+      "34",
+      "35"
+     ],
+     "p": [
+      "Uygun bulunmayan partiye itiraz edilirse ikinci denetime ilk denetmenler ile ilave bir denetmen gider. İlk denetmen izinli ya da başka görevdeyse kural uygulanmaz, ama sonuç kendisine bildirilir.",
+      "Mesai dışında ve tatilde görev verilebilir. Görevden ayrılan ya da bir aydan fazla aylıksız izne çıkan denetmen mührünü Grup Başkanına teslim eder."
+     ]
+    }
+   ],
+   "temel": [
+    "Denetmen sözcüğü denetmeni de denetmen yardımcısını da kapsar.",
+    "Görev merkezi Ürün Güvenliği Denetimleri Grup Başkanlığıdır.",
+    "Denetmen, kimliğini istenmeden gösterir."
+   ],
+   "sinav": [
+    "Dış ticaret denetiminde tek denetmen, iç piyasa denetiminde iki denetmen esastır (m.31).",
+    "Denetmenler anlaşamazsa tutanak tutulur, sonucu Grup Başkanı karara bağlar (m.31).",
+    "Üçüncü dereceye kadar akrabalık bulunan firmada denetim yapılamaz (m.30).",
+    "İtirazlı ikinci denetime ilk denetmenler ve ilave bir denetmen gider (m.34).",
+    "Denetim engellenirse kolluktan yardım istenir (m.29).",
+    "Tatilde ve mesai dışında da görev verilebilir (m.33)."
+   ],
+   "analiz": [
+    {
+     "m": "34",
+     "p": "İlk denetmen izinliyse ya da başka görevdeyse ikinci denetim onsuz yapılabilir; sonuç kendisine bildirilir."
+    },
+    {
+     "m": "31",
+     "p": "Dış ticarette ürün beklerken gecikme maliyetlidir; bu yüzden tek denetmen esastır. Gerekirse Genel Müdürlük iki denetmene karar verir."
+    },
+    {
+     "m": "30",
+     "p": "Yalnız akrabalık değil, uyuşmazlık gibi tarafsızlığa gölge düşüren hâller de engeldir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kaç denetmen?",
+     "basliklar": [
+      "Denetim",
+      "Esas"
+     ],
+     "satirlar": [
+      [
+       "Dış ticaret",
+       "Bir denetmen"
+      ],
+      [
+       "İç piyasa",
+       "İki denetmen"
+      ],
+      [
+       "İtiraz üzerine ikinci denetim",
+       "İlk denetmenler ve ilave bir denetmen"
+      ]
+     ]
+    },
+    {
+     "ad": "Ne olursa kime bildirilir?",
+     "basliklar": [
+      "Durum",
+      "Muhatap"
+     ],
+     "satirlar": [
+      [
+       "Akrabanın firmasına görevlendirilme",
+       "Grup Başkanı"
+      ],
+      [
+       "Uygunsuz ürünün ithal ya da ihraç bilgisi",
+       "Grup Başkanı, Bölge Müdürlüğüne iletilmek üzere"
+      ],
+      [
+       "Denetimin engellenmesi",
+       "Kolluk kuvvetleri"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "31",
+     "f": "3",
+     "alinti": "tek Denetmen tarafından yapılması esastır",
+     "anlam": "Dış ticaret."
+    },
+    {
+     "m": "31",
+     "f": "4",
+     "alinti": "iki Denetmen tarafından yapılması esastır",
+     "anlam": "İç piyasa."
+    },
+    {
+     "m": "31",
+     "f": "2",
+     "alinti": "istenmesini beklemeksizin göstererek",
+     "anlam": "Kimlik."
+    },
+    {
+     "m": "34",
+     "f": "1",
+     "alinti": "ilave bir Denetmen daha gönderilir",
+     "anlam": "İkinci denetim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "denetmenlik-gorev-k1",
+     "deste": "sayi",
+     "on": "Dış ticaret denetiminde kaç denetmen esastır?",
+     "arka": "Bir",
+     "m": "31"
+    },
+    {
+     "id": "denetmenlik-gorev-k2",
+     "deste": "sayi",
+     "on": "İç piyasa denetiminde kaç denetmen esastır?",
+     "arka": "İki",
+     "m": "31"
+    },
+    {
+     "id": "denetmenlik-gorev-k3",
+     "deste": "makam",
+     "on": "Denetmenler arasındaki görüş ayrılığını kim karara bağlar?",
+     "arka": "Grup Başkanı",
+     "m": "31"
+    },
+    {
+     "id": "denetmenlik-gorev-k4",
+     "deste": "kavram",
+     "on": "Kaçıncı dereceye kadar akrabalık denetime engeldir?",
+     "arka": "Üçüncü",
+     "m": "30"
+    },
+    {
+     "id": "denetmenlik-gorev-k5",
+     "deste": "sure",
+     "on": "Ne kadar süreyi aşan aylıksız izinde mühür teslim edilir?",
+     "arka": "Bir ay",
+     "m": "35"
+    },
+    {
+     "id": "denetmenlik-gorev-k6",
+     "deste": "kavram",
+     "on": "Denetim engellenirse kimden yardım istenir?",
+     "arka": "Kolluk kuvvetlerinden",
+     "m": "29"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Kaç denetmen gider?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İtiraz üzerine ikinci denetim mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "İlk denetmenler ve ilave bir denetmen gider.",
+      "m": "34"
+     },
+     "c": {
+      "soru": "Denetim dış ticarette mi, iç piyasada mı?",
+      "secenek": [
+       [
+        "Dış ticaret",
+        "d"
+       ],
+       [
+        "İç piyasa",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Tek denetmen esastır.",
+      "m": "31"
+     },
+     "e": {
+      "sonuc": "İki denetmen esastır.",
+      "m": "31"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Dışta bir, içte iki."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İtirazda eskiler artı bir."
+    }
+   ],
+   "tuzak": [
+    "İç piyasa ile dış ticaretin denetmen sayısı yer değiştirilerek sorulur.",
+    "Anlaşmazlıkta kıdemli denetmenin görüşü geçmez; Grup Başkanı karar verir.",
+    "Kimlik istenirse gösterilir diye bir kural yoktur; istenmeden gösterilir."
+   ]
+  }
+ ]
+}

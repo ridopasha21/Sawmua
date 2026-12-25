@@ -2431,13 +2431,16 @@
        "ders": "teftisyon"
       },
       {
-       "ad": "Ticaret Uzmanlığı Yönetmeliği (15. Madde)"
+       "ad": "Ticaret Uzmanlığı Yönetmeliği (15. Madde)",
+       "ders": "uzmanlik"
       },
       {
-       "ad": "Ticaret Denetmenliği Yönetmeliği (3. Bölüm)"
+       "ad": "Ticaret Denetmenliği Yönetmeliği (3. Bölüm)",
+       "ders": "denetmenlik"
       },
       {
-       "ad": "Tüketici Hakem Heyeti Raportörlüğü Yönetmeliği (3. Bölüm)"
+       "ad": "Tüketici Hakem Heyeti Raportörlüğü Yönetmeliği (3. Bölüm)",
+       "ders": "raportor"
       },
       {
        "ad": "Devlet Memurları Eğitimi Genel Planı"
@@ -3413,7 +3416,8 @@
        "ders": "akarkar"
       },
       {
-       "ad": "Sayaç İşlemleri Tebliği (Seri No 1) (Akaryakıt olarak tanımlanan dökme eşyanın gümrük işlemlerinde sayaç sisteminden geçen ürün miktarının yerinden ve uzaktan izlenebilmesi usul ve esasları)"
+       "ad": "Sayaç İşlemleri Tebliği (Seri No 1) (Akaryakıt olarak tanımlanan dökme eşyanın gümrük işlemlerinde sayaç sisteminden geçen ürün miktarının yerinden ve uzaktan izlenebilmesi usul ve esasları)",
+       "ders": "sayac"
       },
       {
        "ad": "Uygunluk Değerlendirme Kuruluşlarının Akreditasyonu Hakkında Yönetmelik",
