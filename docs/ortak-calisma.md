@@ -1188,3 +1188,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Sörf’te kullanıcı paket indirmeyi başlatır. Tarife fasıl ağaçları ve ad dizini, yerel vergi/önlem dosyaları, yerel emsal seçkisi ve ekran dosyaları indirilir. Dış siteler ve dış kaynak görselleri paketlenmez.
 - `sorf/sw.js` yalnız Sörf kapsamındadır. `modules/cevrimdisi-*.js` ortak altyapıdır. Paket tamamlanmadan seçilebilir olmaz; yenileme yarıda kalırsa önceki paket korunur. Çevrimdışı sekme aynı paketin dosyalarını kullanır, canlı verilerle karışmaz.
 - Ekranda indirme zamanı ve doğrulama uyarısı, Excel dosya adında çevrimdışı işareti ve hesapta paketin günü görünür. Bu indirme tarihi, verinin resmî güncelliğinin kanıtı değildir. Sörf’te internetsiz yeni sekme, filtre/arama, Excel ve başarısız yenileme Chromium regresyonları var.
+
+### Maviş · GTİP’e bağlı vergi dayanakları
+- Sörf rozeti ve Araştırma Vergiler paneli aynı `data/vergi-dayanaklari.js` kayıtlarını kullanır. Yalnız resmî genelge/tebliğ/karar ve kamuya açık GİB özelgeleri; belge tarihi, numara, vergi, eşya koşulu, sonuç ve URL tutulur.
+- Özelge için belgede yazan 12 haneyi aynen eşleştir; komşu GTİP’e veya bütün pozisyona yayma. Bir tebliğ ürün niteliğine bağlıysa pozisyon bağlantısının sadece konuyu işaretlediğini yaz. Vergiye esas tarihten sonraki belgeler gösterilmez.
+- İlk seçki: saat kayışı, meyve suyu, yem/premiks, altın ziynet/sikke ve televizyon. Bu arşiv kapsamlı değildir ve hesap motorunda muafiyet, oran veya tahakkuk değişikliği yapmaz. Çevrimdışı paket yenilendiğinde yerel kartlar da gelir; asıl kaynak internet ister.
