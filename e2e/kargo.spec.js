@@ -10,7 +10,8 @@ test('Hızlı kargo: ithalat ve ihracat yolu, vergi, anlatım, olay, mevzuat; ha
   const sonuc = page.locator('#yol-sonuc'), gonder = () => page.click('#yol-form button[type=submit]');
 
   // Kişiye gelen ucuz eşya: detaylı beyan
-  await page.selectOption('#yol-form [name=tur]', 'genel');
+  await expect(page.locator('#yol-form [name=tur] option').nth(1)).toHaveText('Diğer eşya');
+  await page.selectOption('#yol-form [name=tur]', { label: 'Diğer eşya' });
   await gonder(); await expect(sonuc).toContainText('Önce eksik bilgi tamamlanır');
   await page.selectOption('#yol-form [name=alici]', 'gercek');
   await page.selectOption('#yol-form [name=ticari]', '0');
@@ -31,6 +32,10 @@ test('Hızlı kargo: ithalat ve ihracat yolu, vergi, anlatım, olay, mevzuat; ha
   // Atıf: Tebliğ metni yerinde açılır
   await sonuc.locator('[data-ref="kargo:m.10/7"]').first().click();
   await expect(sonuc.locator('.atif-panel .atif-fikra').first()).toContainText('600 kilogramı');
+
+  await page.click('#t-muayene');
+  await expect(page.locator('#muayene')).toContainText('aynı takvim ayında alıcı adına düzenlenen taşıma senedi sayısını');
+  await expect(page.locator('#muayene')).not.toContainText('ayki');
 
   // Vergi
   await page.click('#t-vergi');
