@@ -23,6 +23,7 @@ test('Muayene menüsünden ihracat ve transit iki ayrı giriş olarak açılır'
 test('İhracat: kod yönlendirir, eksik HİR izni kesin sonuç vermez, PDF işaretliyken çalışır', async ({ page }) => {
   await page.goto('/muayene-rehber/?mod=ihracat#islem');
   const f = page.locator('#rehber-form');
+  await page.getByText('Bilgileri kendim gireceğim', {exact:true}).click();
   await f.locator('[name="date"]').fill('2026-12-25');
   await f.locator('[name="description"]').fill('ÖRNEK_GİRDİ_GİZLİ');
   await f.locator('[name="amount"]').fill('1 adet');
@@ -121,12 +122,12 @@ test('İhracat SSS yanıtında hukuki dayanak aynı kartta yer alır', async ({ 
 test('İhracat dersinde adımlar, roller ve hukuki dayanak aynı akışta görünür', async ({ page }) => {
   await page.setViewportSize({width:1280,height:800});
   await page.goto('/muayene-rehber/?mod=ihracat');
-  await expect(page.getByRole('heading',{name:'Tescil ve temsil'})).toBeVisible();
+  await expect(page.locator('#dersler .rehber-adimlar > li h4, #dersler .rehber-adimlar > li h3').first()).toBeVisible();
   await page.locator('[data-lesson=dir-kapatma]').click();
-  await expect(page.getByRole('heading',{name:'Kısmi teminat iadesi'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Kısmi teminat iadesi'}).first()).toBeVisible();
   await expect(page.getByRole('heading',{name:'Kim ne yapar?'})).toBeVisible();
-  await expect(page.getByRole('button',{name:'DİR Tebliği (2006/12) m.36',exact:true})).toBeVisible();
-  await expect(page.locator('#dersler .rehber-adimlar > li')).toHaveCount(6);
+  await expect(page.getByRole('button',{name:'DİR Tebliği m.36/4',exact:true}).first()).toBeVisible();
+  await expect(page.locator('#dersler .rehber-adimlar > li')).toHaveCount(7);
   if (process.env.REHBER_SCREENSHOTS) await page.screenshot({path:'/tmp/rehber306-ihracat.png'});
 });
 
@@ -144,4 +145,38 @@ test('Transit kap farkında ulusal ve ortak transit mobilde ayrı adımlarda gö
   await expect(step.nth(5)).toContainText('Bu, ibra değildir.');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   if (process.env.REHBER_SCREENSHOTS) { await step.first().scrollIntoViewIfNeeded(); await page.screenshot({path:'/tmp/rehber306-transit.png'}); }
+});
+
+test('İhracat karar ağacı sonucu konuya ve dayanağa götürür', async ({ page }) => {
+  await page.goto('/muayene-rehber/?mod=ihracat#islem');
+  const agac = page.locator('.rehber-agac');
+  await agac.getByRole('button', {name:'Daha önce çıkmıştı, geri geliyor'}).click();
+  for (let i = 0; i < 8 && await agac.locator('.rehber-secenekler').count(); i++) await agac.locator('.rehber-secenekler button').first().click();
+  await expect(agac.getByRole('heading', {name:/^Bulunan işlem: /})).toBeVisible();
+  const sonuc = page.locator('#rehber-sonuc');
+  await expect(sonuc.locator('.rehber-checks select').first()).toHaveValue('');
+  await expect(sonuc.getByRole('heading', {name:'İşlemin hukuki dayanağı'})).toBeVisible();
+  await agac.getByRole('button', {name:'Baştan başla'}).click();
+  await expect(sonuc).toBeEmpty();
+});
+
+test('İhracat: bütün konular telefonda taşmadan ve hatasız açılır', async ({ page }) => {
+  await page.setViewportSize({width:390,height:800});
+  const hata = []; page.on('pageerror', e => hata.push(e.message)); page.on('console', m => { if (m.type() === 'error') hata.push(m.text()); });
+  await page.goto('/muayene-rehber/?mod=ihracat');
+  const konu = page.getByLabel('Tüm konular');
+  const konular = await konu.locator('option').evaluateAll(x => x.map(o => o.value));
+  expect(konular).toHaveLength(17);
+  for (const id of konular) {
+    await konu.selectOption(id);
+    for (const seviye of ['Başlangıç','Uygulama','Uzman']) {
+      await page.getByRole('button', {name:seviye, exact:true}).click();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), id + ' ' + seviye).toBeLessThanOrEqual(390);
+    }
+  }
+  for (const s of ['islem','analiz','sss','ornekler','testler']) {
+    await page.locator('#rehber-sekmeler a').evaluateAll((x, h) => x.find(a => a.hash === '#' + h)?.click(), s);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), s).toBeLessThanOrEqual(390);
+  }
+  expect(hata).toEqual([]);
 });

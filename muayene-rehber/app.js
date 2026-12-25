@@ -28,7 +28,7 @@ const dayanaklar = (ids) => {
     const url = allowedSource(s.url);
     const link = url ? element('a', 'Resmî kaynağı aç', { href: url, target: '_blank', rel: 'noopener noreferrer' }) : null;
     add(div, details([s.title, s.provision].filter(Boolean).join(' · '),
-      s.yururluk ? p('Yürürlük: ' + s.yururluk) : null, p(s.scope),
+      s.yururluk ? p(s.yururluk) : null, p(s.scope),
       s.checked ? p('Kaynağın son kontrol tarihi: ' + trTarih(s.checked) + '. İşlem tarihinde hangi hükmün yürürlükte olduğunu ayrıca kontrol et.', 'muted kucuk') : null, link));
   }
   return div;
