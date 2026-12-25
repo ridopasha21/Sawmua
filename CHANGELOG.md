@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Akademi denemelerinde ortak ve göreve özel soru kotası
+
+- 2025 görevde yükselme ilanına göre denemelerde soruların %40’ı ortak, %60’ı göreve özel derslerden gelir (80 soruda 32/48). Havuz yetersizse öbür bölümden soru alınmaz; deneme “Kısmi” olarak gösterilir. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
 ## 26.12.2026: Mevzuat’a 12153 sayılı Karar ve gümrüksüz satış mağazaları değişikliği
 
 - 12153 sayılı Karar (RG 25.12.2026, sayı 33471): 4458 sayılı Kanuna göre tasfiye edilecek, 3350 sayılı Kararın eki II sayılı listedeki eşyaya nispi ek mali yükümlülük uygulanır; yayımı gününde yürürlüğe girdi.
