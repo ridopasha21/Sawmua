@@ -310,6 +310,26 @@ $('#senaryo-sec').addEventListener('click', e => {
     <h3>Birbirinden ayrı işlemler</h3>${L(a.ayrimlar)}</article>`;
 });
 
+{
+  const rehber = document.createElement('p');
+  rehber.className = 'muted no-print';
+  const baglanti = document.createElement('a');
+  baglanti.href = '../hukuki-guvence/?profil=235-3';
+  baglanti.textContent = 'Hukuki Güvence ve Yargı Denetimi';
+  rehber.append(baglanti);
+  $('#g2353').querySelector('.panel')?.append(rehber);
+}
+
+{
+  const rehber = document.createElement('p');
+  rehber.className = 'muted no-print';
+  const baglanti = document.createElement('a');
+  baglanti.href = '../hukuki-guvence/?profil=5607';
+  baglanti.textContent = 'Hukuki Güvence ve Yargı Denetimi';
+  rehber.append(baglanti);
+  $('#k5607').querySelector('.panel')?.append(rehber);
+}
+
 // ---------- Terk ve ambar ----------
 $('#terk').innerHTML = `<div class="panel"><h2>${esc(TERK.baslik)}</h2>${P('Dört işlem birbirinden ayrıdır ve her birinin dayanağı farklıdır:')}${L('Gönüllü terk: Yolcu eşyayı kendi isteğiyle bırakır (GK m.164/1).', 'Terk edilmiş sayılma: 235/3’teki iki kat vergi ödenmeyince kanun gereği doğar (GK m.235/3).', 'Ambara alma: Yolcu eşyayı sonra almak üzere bırakır (GK m.48/2).', 'El koyma: Kaçak eşya tespit edilince yapılır (5607 m.9/2).')}</div>`
   + TERK.islemler.map(t => `<details class="sss-madde"><summary>${esc(t.ad)}</summary>

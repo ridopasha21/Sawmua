@@ -275,3 +275,9 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Gümrük kıymeti (24.12.2026):** Taşıt ve Yolcu gibi, kıymeti de baştan sona öğreten bir bölüm olsun. (yapıldı: `kiymet/`)
 - **Oyun soruları (25.12.2026):** “Hangi madde, neden?” oyununda ne sorulduğu anlaşılmıyor; bu sorular düzeltilsin, öteki oyunların soruları da gözden geçirilsin. (yapıldı)
 - **KEMT çıktısı (25.12.2026):** “Ek notlar” kutusunun altında KDV ile ilgili not olmasın. (yapıldı)
+
+## Hukuki Güvence ve Yargı Denetimi (25.12.2026)
+
+“Ceza değerlendirmesinde kanuni unsurları, delilleri, uygulanacak mevzuatın tarihini ve yargısal riskleri birlikte kontrol edebileyim. Doğrulanmış kararların gerekçesiyle hükmünü ayrı görebileyim. Kanuni dayanak veya delil yoksa sistem cezayı sürdürmeyi önermesin.”
+
+Uygulama: karar destek ekranı, resmî emsal arşivi, karşılaştırma ve anonim metinde yerel kontrol. Bu bir ceza hesaplayıcı veya yargı öngörüsü değildir. Belge ve kişi bilgileri sunucuya aktarılmaz. Ayrıca onay verilmedikçe yayımlanmaz.
