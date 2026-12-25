@@ -326,6 +326,14 @@ DERS = [
     (r'i.{0,2}hracı kayda', 'ihrkayit'),
     (r'ce i.{0,2}şareti', 'ceisareti'),
     (r'5434 sayılı', 'kademeyas'),
+    (r'5973 sayılı i.{0,2}hracat destekleri hakkında karar kapsamında yurt dışı pazar', 'pazararast'),
+    (r'birim kira desteğine', 'birimkira'),
+    (r'tanıtım desteğine', 'tanitimdestek'),
+    (r'5973 sayılı i.{0,2}hracat destekleri hakkında karar kapsamında sektörel ticaret', 'ticheyet'),
+    (r'5973 sayılı i.{0,2}hracat destekleri hakkında karar kapsamında ur-ge', 'urge'),
+    (r'tasarım organizasyonu desteğine', 'tasarimorg'),
+    (r'turqual.{1,2}ty® tanıtım projesi', 'tqtanitim'),
+    (r'gemi ve yat sektöründe', 'gemitasarim'),
 ]
 
 

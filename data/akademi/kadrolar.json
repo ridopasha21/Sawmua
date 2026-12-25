@@ -1806,13 +1806,16 @@
        "ders": "ihracat"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında UR-GE Proje Desteğine ilişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında UR-GE Proje Desteğine ilişkin Genelgesi",
+       "ders": "urge"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Sektörel Ticaret Heyeti ve Alım Heyeti Desteğine ilişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Sektörel Ticaret Heyeti ve Alım Heyeti Desteğine ilişkin Genelgesi",
+       "ders": "ticheyet"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelgesi",
+       "ders": "pazararast"
       },
       {
        "ad": "5973 sayılı İhracat Destekleri Hakkında Karar",
@@ -1822,10 +1825,12 @@
        "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge"
       },
       {
-       "ad": "Birim Kira Desteğine İlişkin Genelge"
+       "ad": "Birim Kira Desteğine İlişkin Genelge",
+       "ders": "birimkira"
       },
       {
-       "ad": "Tanıtım Desteğine İlişkin Genelge"
+       "ad": "Tanıtım Desteğine İlişkin Genelge",
+       "ders": "tanitimdestek"
       },
       {
        "ad": "Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge"
@@ -1834,7 +1839,8 @@
        "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge"
       },
       {
-       "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge"
+       "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge",
+       "ders": "gemitasarim"
       },
       {
        "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge"
@@ -1843,10 +1849,12 @@
        "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge"
       },
       {
-       "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge"
+       "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge",
+       "ders": "tasarimorg"
       },
       {
-       "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge"
+       "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge",
+       "ders": "tqtanitim"
       },
       {
        "ad": "5986 sayılı E-İhracat Destekleri Hakkında Karar",
@@ -2038,13 +2046,16 @@
        "ders": "ihracat"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında UR-GE Proje Desteğine ilişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında UR-GE Proje Desteğine ilişkin Genelgesi",
+       "ders": "urge"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Sektörel Ticaret Heyeti ve Alım Heyeti Desteğine ilişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Sektörel Ticaret Heyeti ve Alım Heyeti Desteğine ilişkin Genelgesi",
+       "ders": "ticheyet"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelgesi",
+       "ders": "pazararast"
       },
       {
        "ad": "5973 sayılı İhracat Destekleri Hakkında Karar",
@@ -2054,10 +2065,12 @@
        "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge"
       },
       {
-       "ad": "Birim Kira Desteğine İlişkin Genelge"
+       "ad": "Birim Kira Desteğine İlişkin Genelge",
+       "ders": "birimkira"
       },
       {
-       "ad": "Tanıtım Desteğine İlişkin Genelge"
+       "ad": "Tanıtım Desteğine İlişkin Genelge",
+       "ders": "tanitimdestek"
       },
       {
        "ad": "Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge"
@@ -2066,7 +2079,8 @@
        "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge"
       },
       {
-       "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge"
+       "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge",
+       "ders": "gemitasarim"
       },
       {
        "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge"
@@ -2075,10 +2089,12 @@
        "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge"
       },
       {
-       "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge"
+       "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge",
+       "ders": "tasarimorg"
       },
       {
-       "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge"
+       "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge",
+       "ders": "tqtanitim"
       },
       {
        "ad": "5986 sayılı E-İhracat Destekleri Hakkında Karar",

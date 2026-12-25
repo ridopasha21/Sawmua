@@ -1,0 +1,285 @@
+{
+ "id": "ticheyet",
+ "ad": "Sektörel Ticaret Heyeti ve Alım Heyeti Desteklerine İlişkin Genelge (5973)",
+ "kisa": "Ticaret ve Alım Heyeti",
+ "belge": "gen-5973-heyet",
+ "aciklama": "Heyetleri kim düzenler, kaç şirket gerekir, onay ve ödeme başvurusu ne zaman yapılır? Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "heyet",
+   "ad": "Ticaret heyeti ve alım heyeti",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "6/A",
+    "7",
+    "8",
+    "8/A",
+    "9",
+    "17"
+   ],
+   "amac": "İki heyet türünü ayırmak; katılımcı sayısı, süre ve başvuru kurallarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Heyet türleri",
+     "m": [
+      "1",
+      "3",
+      "5"
+     ],
+     "p": [
+      "Ticaret heyetinde Türk şirketleri yurt dışındaki alıcılarla görüşmeye gider. Alım heyetinde yabancı alıcılar Türkiye’ye davet edilir."
+     ]
+    },
+    {
+     "b": "Kim düzenler?",
+     "m": [
+      "4",
+      "17"
+     ],
+     "p": [
+      "Düzenleyen, Genelgede sayılan işbirliği kuruluşudur: TİM, TOBB, DEİK, ihracatçı birlikleri, odalar, organize sanayi bölgeleri, sektör dernekleri gibi.",
+      "Aynı gider için Bakanlığın başka desteğinden yararlanılamaz."
+     ]
+    },
+    {
+     "b": "Hangi giderler?",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Ekonomi sınıfı ulaşım, konaklama, tercüman, salon, eşleştirme, tanıtım ve sergilenecek ürünün nakliyesi desteklenir. Yemek ve ikram desteklenmez.",
+      "İkili iş görüşmesi yoksa ya da program yalnız fuar ziyaretiyse destek verilmez."
+     ],
+     "ornek": "Bileti bir yönde business, bir yönde ekonomi olan katılımcının bilet tutarının tamamı destek dışı kalır."
+    },
+    {
+     "b": "Katılımcı sayısı",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Kural en az 8 şirkettir. Kuruluşun ya da katılımcıların çoğunluğunun merkezi teşvikte 4, 5 ve 6. bölgedeyse veya düzenleyen dış ticaret şirketi ya da konsorsiyumsa 5 şirket yeter."
+     ],
+     "ornek": "Merkezi 6. bölgede olan ticaret odası 6 şirketle heyet düzenleyebilir."
+    },
+    {
+     "b": "Onay ve değişiklik",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Onay başvurusu program başlamadan en az 1 ay önce İhracat Genel Müdürlüğüne yapılır. Program değişikliği 15 gün, bütçe artışı 3 gün önceden bildirilir."
+     ]
+    },
+    {
+     "b": "Ödeme ve ek puan",
+     "m": [
+      "7",
+      "9"
+     ],
+     "p": [
+      "Heyet bittikten sonra 3 ay içinde ödeme başvurusu yapılır; belgeler işbirliği kuruluşu adına düzenlenir.",
+      "Hedef ülkede destek oranı 20 puan, hedef sektörde ayrıca 5 puan artar."
+     ],
+     "dikkat": "3 aylık süre belgelerin toplandığı gün değil, faaliyetin bittiği gün başlar."
+    }
+   ],
+   "temel": [
+    "Desteği şirket değil işbirliği kuruluşu alır.",
+    "Kural olarak en az 8 şirketin katılması gerekir.",
+    "Heyetin en çok 10 günü desteklenir; yol sayılmaz."
+   ],
+   "sinav": [
+    "Onay başvurusu program başlamadan en az 1 ay önce yapılır (m.8).",
+    "Programa ilişkin değişiklik en az 15 gün, bütçe artışı en az 3 gün önce bildirilir (m.8).",
+    "Belirli bölgelerde ya da özel kuruluşlarda alt sınır 5 şirkettir (m.8).",
+    "İkili iş görüşmesi içermeyen program değerlendirilmez (m.6).",
+    "Ödeme başvurusu faaliyet bitiminden sonra 3 ay içinde yapılır (m.9).",
+    "Şirket ya da kuruluş başına en çok iki kişinin gideri desteklenir (m.5)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Heyeti TİM, TOBB, DEİK, ihracatçı birlikleri, odalar ve sektör kuruluşları düzenler. Böylece tek şirketin ulaşamayacağı alıcıya topluca ulaşılır."
+    },
+    {
+     "m": "6",
+     "p": "Heyetin özü ikili görüşmedir. Yalnız fuar gezmek ya da pazar görmek için yapılan program bu yüzden desteklenmez."
+    },
+    {
+     "m": "8",
+     "p": "Alım heyetinde yabancı davetli sayısına sınır konmamıştır; şirket sayısı şartı yerli katılımcıların işlevini korur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki heyet",
+     "basliklar": [
+      "Ölçüt",
+      "Ticaret heyeti",
+      "Alım heyeti"
+     ],
+     "satirlar": [
+      [
+       "Yön",
+       "Türk şirketleri yurt dışına gider",
+       "Yabancı alıcılar Türkiye’ye gelir"
+      ],
+      [
+       "Desteklenen kişi",
+       "Şirketten en çok 2",
+       "Davetli kuruluştan en çok 2"
+      ],
+      [
+       "Süre",
+       "En çok 10 gün",
+       "En çok 10 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Zaman çizgisi",
+     "basliklar": [
+      "İşlem",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Onay başvurusu",
+       "En az 1 ay önce"
+      ],
+      [
+       "Program değişikliği",
+       "En az 15 gün önce"
+      ],
+      [
+       "Bütçe artışı",
+       "En az 3 gün önce"
+      ],
+      [
+       "Ödeme başvurusu",
+       "Bitişten sonra 3 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "7",
+     "alinti": "en az 8 şirketin katıldığı başvurular değerlendirmeye alınır",
+     "anlam": "Katılımcı."
+    },
+    {
+     "m": "8",
+     "f": "10",
+     "alinti": "yol hariç en fazla 10 gündür",
+     "anlam": "Süre."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "İkili iş görüşmesi programı içermeyen sektörel ticaret heyeti/alım heyeti başvuruları",
+     "anlam": "Öz."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "program başlangıç tarihinden en az 1 ay önce",
+     "anlam": "Onay."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ticheyet-heyet-k1",
+     "deste": "sayi",
+     "on": "Kural olarak en az kaç şirket katılır?",
+     "arka": "8",
+     "m": "8"
+    },
+    {
+     "id": "ticheyet-heyet-k2",
+     "deste": "sure",
+     "on": "Onay başvurusu ne zaman yapılır?",
+     "arka": "En az 1 ay önce",
+     "m": "8"
+    },
+    {
+     "id": "ticheyet-heyet-k3",
+     "deste": "sure",
+     "on": "Ödeme başvurusu ne zaman yapılır?",
+     "arka": "Bitişten sonra 3 ay içinde",
+     "m": "9"
+    },
+    {
+     "id": "ticheyet-heyet-k4",
+     "deste": "kavram",
+     "on": "Alım heyetinde kim gelir?",
+     "arka": "Yabancı alıcılar Türkiye’ye gelir",
+     "m": "5"
+    },
+    {
+     "id": "ticheyet-heyet-k5",
+     "deste": "sure",
+     "on": "Desteklenen süre en çok kaç gündür?",
+     "arka": "10 gün, yol hariç",
+     "m": "8"
+    },
+    {
+     "id": "ticheyet-heyet-k6",
+     "deste": "makam",
+     "on": "Onayı hangi birim verir?",
+     "arka": "İhracat Genel Müdürlüğü",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Heyetin takvimi",
+    "adimlar": [
+     {
+      "ad": "1 ay önce",
+      "ayrinti": "Onay başvurusu"
+     },
+     {
+      "ad": "15 gün önce",
+      "ayrinti": "Program değişikliği için son gün"
+     },
+     {
+      "ad": "3 gün önce",
+      "ayrinti": "Bütçe artışı için son gün"
+     },
+     {
+      "ad": "Heyet",
+      "ayrinti": "En çok 10 gün, ikili görüşme"
+     },
+     {
+      "ad": "3 ay içinde",
+      "ayrinti": "Ödeme başvurusu"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Ticaret heyeti gider, alım heyeti gelir."
+    },
+    {
+     "tip": "sayı",
+     "metin": "8 şirket, 10 gün, 3 ay."
+    }
+   ],
+   "tuzak": [
+    "Heyete katılan şirket değil, düzenleyen kuruluş başvurur.",
+    "Business sınıfı biletin yalnız farkı değil tamamı dışarıda kalır.",
+    "Alt sınırın 5 olduğu hâller istisnadır."
+   ]
+  }
+ ]
+}

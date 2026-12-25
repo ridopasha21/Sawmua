@@ -25,6 +25,7 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 # 9.5.11799 (Kamu İç Kontrol Standartları) bu listede yok: madde değil 18 standarttan oluşur; 25.12.2026'da resmî metin standart numarasına göre elle bölündü.
 # bkk-2006-10895 (Gümrük Birliği Kararı), bkk-2017-9962, cbg-2019-6 ve cbg-2021-15 de bu listede yok: metinler Resmî Gazete’den alındı, sonraki değişiklikler elle işlendi (25.12.2026). Yeni değişiklik çıkarsa elle yenilenir; genelgelerde madde sayısı paragraf sırasıdır.
 # bkk-1999-13812, bkk-1995-7623, ihr-1996-31, ihr-2006-7 (ekleriyle) Bakanlığın ticaret.gov.tr’deki birleşik metinlerinden, 1.3.5434 (yalnız geçici 205) mevzuat.gov.tr’den 25.12.2026’da alındı; bunlar da elle yenilenir. 96/31 ve 2006/7 listeleri sık değişir.
+# gen-5973-* (5973 sayılı Karar’ın destek genelgeleri) Bakanlığın ticaret.gov.tr’deki güncel metinlerinden 25.12.2026’da alındı; değişiklik çıkarsa elle yenilenir.
 # 20.5.9903 (yatırım teşvik kararı) bu listede yok: resmî sitede yalnız taranmış PDF var. Metni 24.12.2026'da o PDF'ten okundu,
 # oranlar sayfa görüntüsüyle tek tek karşılaştırıldı; Karar değişirse elle yenilenir.
 # 20.5.6038 (Teknik Düzenlemeler Rejimi Kararı) da böyledir (25.12.2026). soz-okk-1-95-ek7, data/mevzuat/metin/soz-okk-1-95.json'daki

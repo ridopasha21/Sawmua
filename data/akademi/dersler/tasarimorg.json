@@ -1,0 +1,278 @@
+{
+ "id": "tasarimorg",
+ "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge (5973)",
+ "kisa": "Tasarım Organizasyonu",
+ "belge": "gen-5973-torg",
+ "aciklama": "Tasarım yarışması ve sergisi düzenleyen kuruluşlara destek; dereceye giren tasarımcının yurt dışı eğitimi. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "tasarim",
+   "ad": "Organizasyon ve yurt dışı eğitim desteği",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "13"
+   ],
+   "amac": "Organizasyonun başvuru süresini, logo şartını ve tasarımcının eğitim yükümlülüklerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Ne desteklenir?",
+     "m": [
+      "1",
+      "3",
+      "4"
+     ],
+     "p": [
+      "Tasarım yarışması, sergi ve benzeri organizasyonların giderleri desteklenir. Düzenleyen; ihracatçı birliği, oda, tasarım derneği gibi işbirliği kuruluşudur."
+     ]
+    },
+    {
+     "b": "Başvuru",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Kuruluş, faaliyetleri ve bütçeyi gösteren projesini organizasyondan en az üç ay önce sistem üzerinden Bakanlığa iletir. Desteklenecek olanı Bakanlık belirler."
+     ],
+     "ornek": "15 Eylül’deki yarışma için başvuru en geç 15 Haziran’da yapılır."
+    },
+    {
+     "b": "Logo, haber ve sponsorluk",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Yazılı ve görsel malzemede Bakanlık logosu kullanılır, en az 15 gün önce Bakanlığa bilgi verilir.",
+      "Sponsorun karşıladığı harcama destek kapsamına girmez."
+     ],
+     "ornek": "Salon kirasını sponsor ödemişse bu kira için destek istenmez; sponsor alınmayan jüri gideri istenebilir."
+    },
+    {
+     "b": "Tasarımcının yurt dışı eğitimi",
+     "m": [
+      "5",
+      "7"
+     ],
+     "p": [
+      "Yarışmada ilk üç dereceye giren tasarımcı, tanınmış bir tasarım okuluna başvurabilir. İlgili bölümden lisans mezuniyeti ve en az 60 dil puanı aranır.",
+      "Destek bir defa verilir; yaşam gideri toplam on iki ayı geçemez."
+     ]
+    },
+    {
+     "b": "Karşılıklı yükümlülük",
+     "m": [
+      "5",
+      "7"
+     ],
+     "p": [
+      "Kuruluşla sözleşme yapılır. Tasarımcı izinsiz program değiştiremez, dönünce istenirse bir yıl eğitim ve danışmanlık verir.",
+      "Mazeretsiz tamamlanmayan eğitimin desteği geri ödenir."
+     ]
+    },
+    {
+     "b": "Ödeme",
+     "m": [
+      "5",
+      "8",
+      "13"
+     ],
+     "p": [
+      "Ödeme başvurusu, ödeme belgesinden sonra en geç altı ay içinde yapılır. Para kuruluşa ödenir. Piyasa değerine uygun olmayan harcama desteklenmez."
+     ]
+    }
+   ],
+   "temel": [
+    "Desteği işbirliği kuruluşu alır, tasarımcı değil.",
+    "Başvuru organizasyondan en az üç ay önce yapılır.",
+    "Yarışmada ilk üçe giren tasarımcı yurt dışı eğitim için başvurabilir."
+   ],
+   "sinav": [
+    "Bakanlık logosu kullanılır ve organizasyondan en az 15 gün önce bilgi verilir (m.4).",
+    "Sponsorluk alınan harcama ayrıca desteklenmez (m.4).",
+    "Tasarımcı eğitim desteğinden bir kez yararlanır (m.5).",
+    "Yaşam gideri en çok on iki ay desteklenir (m.5).",
+    "En az 60 yabancı dil puanı aranır (m.7).",
+    "Eğitimini bitiren tasarımcı, istenirse 1 yıl eğitim ve danışmanlık verir (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Aynı harcamayı hem sponsorun hem devletin karşılaması çift ödeme olur. Genelge bunu önler."
+    },
+    {
+     "m": "5",
+     "p": "Ödeme tasarımcıya değil, harcamayı yapan işbirliği kuruluşuna yapılır; fatura ise tasarımcı adına düzenlenir."
+    },
+    {
+     "m": "7",
+     "p": "Destek karşılıksız değildir. Tasarımcı eğitimi geçerli mazeret olmadan bitirmezse aldığı desteği geri ödemeyi taahhüt eder."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Organizasyon başvurusu",
+       "En az üç ay önce"
+      ],
+      [
+       "Bakanlığa bilgi verme",
+       "En az 15 gün önce"
+      ],
+      [
+       "Ödeme başvurusu",
+       "Ödeme belgesinden sonra altı ay"
+      ],
+      [
+       "Eğitim belgesini iletme",
+       "Bitişten sonra en geç 3 ay"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "Kim?",
+      "Görevi"
+     ],
+     "satirlar": [
+      [
+       "İşbirliği kuruluşu",
+       "Organizasyonu yapar, ödemeyi yapar, desteği alır"
+      ],
+      [
+       "Tasarımcı",
+       "Okula başvurur, eğitimi tamamlar"
+      ],
+      [
+       "Bakanlık",
+       "Desteklenecek organizasyonu ve tasarımcıyı belirler"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "organizasyonun gerçekleşeceği tarihten en az üç ay önce",
+     "anlam": "Başvuru."
+    },
+    {
+     "m": "4",
+     "f": "4",
+     "alinti": "sponsorluk alınması halinde ilgili harcama desteklenmez",
+     "anlam": "Çift ödeme yok."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "bir defaya mahsus olmak üzere",
+     "anlam": "Eğitim desteği."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "ilk 3 dereceye giren tasarımcılardan",
+     "anlam": "Kimler?"
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tasarimorg-tasarim-k1",
+     "deste": "sure",
+     "on": "Organizasyon için ne zaman başvurulur?",
+     "arka": "En az üç ay önce",
+     "m": "6"
+    },
+    {
+     "id": "tasarimorg-tasarim-k2",
+     "deste": "sayi",
+     "on": "Eğitim için en az kaç dil puanı gerekir?",
+     "arka": "60",
+     "m": "7"
+    },
+    {
+     "id": "tasarimorg-tasarim-k3",
+     "deste": "sure",
+     "on": "Yaşam gideri en çok kaç ay desteklenir?",
+     "arka": "On iki ay",
+     "m": "5"
+    },
+    {
+     "id": "tasarimorg-tasarim-k4",
+     "deste": "kavram",
+     "on": "Kimler eğitim için başvurabilir?",
+     "arka": "İlk üç dereceye giren tasarımcılar",
+     "m": "7"
+    },
+    {
+     "id": "tasarimorg-tasarim-k5",
+     "deste": "sure",
+     "on": "Bakanlığa kaç gün önce bilgi verilir?",
+     "arka": "15 gün",
+     "m": "4"
+    },
+    {
+     "id": "tasarimorg-tasarim-k6",
+     "deste": "kavram",
+     "on": "Destek kime ödenir?",
+     "arka": "İşbirliği kuruluşuna",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yarışmadan yurt dışı eğitime",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "ayrinti": "Üç ay önce Bakanlığa"
+     },
+     {
+      "ad": "Yarışma",
+      "ayrinti": "Logo kullanılır"
+     },
+     {
+      "ad": "İlk üç",
+      "ayrinti": "Okula başvurur"
+     },
+     {
+      "ad": "Seçim",
+      "ayrinti": "Dil, okul ve derece değerlendirilir"
+     },
+     {
+      "ad": "Eğitim",
+      "ayrinti": "En çok on iki ay yaşam gideri"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "3 ay önce başvur, 15 gün önce haber ver."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Sponsor ödediyse devlet ödemez."
+    }
+   ],
+   "tuzak": [
+    "Destek ödemesi tasarımcıya değil kuruluşa yapılır.",
+    "Yarışmaya katılmak yetmez; ilk üç derece aranır.",
+    "Üç ay başvuru süresi ile altı ay ödeme başvurusu karıştırılır."
+   ]
+  }
+ ]
+}

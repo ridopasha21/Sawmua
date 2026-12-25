@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye ihracat destek genelgeleri dersleri
+
+- Sekiz yeni ders: 5973 sayılı Karar’ın yurt dışı pazar araştırması, birim kira, tanıtım, sektörel ticaret ve alım heyeti, UR-GE, tasarım organizasyonu, TURQUALITY® tanıtım projesi ile gemi ve yat tasarımı genelgeleri. Her derste konu anlatımı, tablo, şema, kart ve soru var; her yıl güncellenen destek üst sınırları yazılmadı.
+- Metinler Bakanlığın ticaret.gov.tr’deki güncel genelgelerinden alındı (`data/akademi/metin/gen-5973-*.json`); değişiklik çıkarsa elle yenilenir.
+- Toplam: 227 ders, 2.944 soru, 4.629 madde.
+
 ## 25.12.2026: Akademi’ye ihracat rejimi, yasak ve kayda bağlı mallar, vergi-resim-harç istisnası, CE işareti ve kademeli emeklilik
 
 - Altı yeni ders: Vergi, Resim ve Harç İstisnası Kararı (99/13812), İhracat Rejimi Kararı (95/7623), İhracı Yasak ve Ön İzne Bağlı Mallar Tebliği (96/31), İhracı Kayda Bağlı Mallar Tebliği (2006/7), “CE” İşareti Yönetmeliği, 5434 sayılı Kanunun geçici 205 inci maddesi.
