@@ -1172,3 +1172,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Zorunlu gider boşsa hesap yapılmaz. %10 navlun ve %3 sigorta yalnız kullanıcı şartların tamam olduğunu seçerse uygulanır (GY m.51/9).
 - Her yıl değişen TL tutarları yazılmaz. 2012/29 sayılı Genelge kendi içinde tutarsızdır; derste belirtildi.
 - `kemt/index.html` yalnız menü bağlantısı için değişti; hesaba, forma ve çıktıya dokunulmadı.
+
+### 25.12.2026 · Maviş · Tasfiye edilecek bazı eşyada nispi EMY
+
+- [12153 sayılı Karar, Resmî Gazete 25.12.2026/33471](https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-16.pdf) ilk sayfanın görüntüsünden doğrulandı. m.4 uyarınca yayım gününde yürürlükte; Geçici m.1 o gün işlemleri henüz tamamlanmamış eşyayı da kapsıyor.
+- m.2 yalnız 4458'e göre tasfiye edilecek ve 3350 eki II sayılı liste kapsamındaki eşyaya, mevcut nispi EMY'nin uygulanmasını öngörür. Karar oran/açık GTİP listesi yayımlamaz. Usul ve esasları Bakanlık belirler (m.3). Genel ithalat veya KEMT hesabı, oranlar ve tarife listeleri değiştirilmedi.
+- Mevzuat'ta 12153 numarasıyla aranan bilgi ve değişiklik kaydı eklendi. Test; yürürlük, geçiş, resmî kaynak ve ithalat hesabından ayrımı denetler.

@@ -16,9 +16,14 @@ const RG_PIL = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-8.htm';
 const RG_AKARYAKIT = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf#page=1';
 const RG_SOGAN = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-3.htm';
 
+const RG_12153 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-16.pdf';
+
 const RG_SERI_219 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm';
 
 export const BELGELER = Object.freeze([
+  b({ id: '12153', tur: 'Cumhurbaşkanı Kararı', ad: 'Tasfiye edilecek bazı eşyada ek mali yükümlülük', no: '12153', kabul: '2026-12-24',
+      rg: { tarih: '2026-12-25', sayi: '33471', mukerrer: false }, yururluk: '2026-12-25',
+      url: RG_12153, konu: ['tasfiye', 'ek mali yükümlülük', 'nispi EMY', '3350', 'II sayılı liste'], kontrol: '2026-12-25' }),
   b({ id: '219', tur: 'Tebliğ', ad: '2027 gümrük usulsüzlük cezası ve diğer tutarlar (Gümrük İşlemleri Seri No: 219)', no: '219',
       rg: { tarih: '2026-12-10', sayi: '33456', mukerrer: false }, yururluk: '2027-01-01',
       url: RG_SERI_219, konu: ['usulsüzlük cezası', 'taşıt', '241', 'fazla çalışma', 'yeniden değerleme'], kontrol: '2026-12-23' }),
@@ -94,6 +99,9 @@ export const BELGELER = Object.freeze([
 
 // Resmî Gazete'de yayımlanan ve uygulamayı etkileyen değişiklikler. Yalnız resmî kaynağı görülen kayıtlar.
 export const DEGISIKLIKLER = Object.freeze([
+  { tarih: '2026-12-25', yururluk: '2026-12-25', belge: '12153',
+    ozet: '4458 sayılı Kanuna göre tasfiye edilecek 3350 sayılı Kararın eki II sayılı liste kapsamındaki eşyaya, aynı Kararda öngörülen nispi ek mali yükümlülük uygulanır. 25 Aralık itibarıyla işlemleri tamamlanmamış eşya da kapsamdadır (m.2 ve Geçici m.1).',
+    url: RG_12153, durum: 'kapsam-disi', uygulamada: 'Tasfiye dosyasında II sayılı liste kapsamını, nispi yükümlülüğü ve işlemin tamamlanma durumunu kontrol et. Usul ve esasları Ticaret Bakanlığı belirler (m.3). Bu kayıt genel ithalat vergisi hesabını değiştirmez.' },
   { tarih: '2026-12-10', yururluk: '2027-01-01', belge: '219',
     ozet: '4458 sayılı Kanunun 241/1 kapsamındaki usulsüzlük cezası tabanı 1.909 TL. Tebliğ ayrıca fazla çalışma ücretleri ile Gümrük Yönetmeliği m.500 ve m.584 tutarlarını düzenler.',
     url: RG_SERI_219, uygulamada: 'Taşıt süre aşımı hesabında 2027 m.241 tabanı kullanılır. Yıl geçişinde uygulanacak ceza yılı ayrıca doğrulanır. İthalat vergisi oranları değişmez.' },
