@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Oyun soruları daha anlaşılır
+
+- “Hangi madde, neden?” oyununun bütün soruları baştan yazıldı: olay tam cümlelerle anlatılıyor ve ne sorulduğu belli bir soruyla bitiyor. Seçeneklerde önce sonuç (“Eksik verginin üç katı ceza”), altında kanunun açık adı ve maddesi yazıyor. Cevap açıklamaları iki seçeneğin farkını anlatıyor.
+- “Madde Madde” oyununda kısa ya da kapalı kalan 113 soru açıldı; kısaltma ve terimler soruda açıklanıyor.
+- GTİP Arena, “Hangisi, neden?” ve Rejim Dedektifi’nde yarım kalan soru cümleleri tamamlandı. Doğru cevaplar ve dayanaklar değişmedi.
+
 ## 25.12.2026: Akademi’ye 11 ihracat sorusu
 
 - Akademi’ye 11 yeni özgün soru eklendi: İhracı Yasak ve Ön İzne Bağlı Mallar (6), İhracı Kayda Bağlı Mallar (3) ve İhracat Rejimi Kararı (2). Toplam 3.621 soru, 258 ders.

@@ -36,7 +36,7 @@ const OYUN = {
   rejim: { grup: 'mevzuat', ad: 'Rejim Dedektifi', ozet: 'O mu, bu mu? Transitten serbest bölgeye her rejimden günlük olaylar. Her cevapta kısa bir bilgi.', birim: 'doğru', ac: g => konuluAc('rejim', 'Hangi rejimden soralım?', g) },
   genelge: { grup: 'mevzuat', ad: 'Genelge Ne Diyor?', ozet: 'O mu, bu mu? Kargodaki telefon, kırık ayna, kapıda bekleyen midye: genelgelerden gerçek durumlar.', birim: 'doğru', ac: g => konuluAc('genelge', 'Hangi konudan soralım?', g) },
   tek: { grup: 'mevzuat', ad: 'Madde Madde', ozet: 'O mu, bu mu? Gümrük Kanunu ve Gümrük Yönetmeliği’nin yürürlükteki her maddesinden bir soru.', birim: 'doğru', ac: tekAc },
-  madde: { grup: 'mevzuat', ad: 'Hangi madde, neden?', ozet: 'O mu, bu mu? ' + maddeHavuzu().length + ' olay, her birinde birbirine karışan iki madde. Cevap kanun metninden alıntıyla.', birim: 'doğru', ac: maddeAc },
+  madde: { grup: 'mevzuat', ad: 'Hangi madde, neden?', ozet: 'O mu, bu mu? ' + maddeHavuzu().length + ' gerçek hayattan olay: hangi ceza, hangi kural uygulanır? Cevap nedeniyle ve kanun metninden alıntıyla.', birim: 'doğru', ac: maddeAc },
   sure: { grup: 'mevzuat', ad: 'Kaç gün, kaç kat?', ozet: 'Süreler, ceza katları, muafiyet sınırları: ' + sureHavuzu().length + ' soru.', birim: 'doğru', ac: sureAc },
   dayanak: { grup: 'mevzuat', ad: 'Dayanak Avcısı', ozet: 'Bu tebliğ ya da yönetmelik hangi mevzuata dayanıyor?', birim: 'doğru', ac: dayanakAc },
 };
@@ -159,10 +159,12 @@ async function konuluAc(oyun, giris, gecerli) {
       secenekler: s.secenekler.map(x => ({ deger: x, ust: x })), aciklama: k => { k.append(el('p', s.bilgi)); dayanakYaz(k, s); } };
   }));
 }
+/** Seçeneğin altındaki madde, kısaltmasız: “GK m.234/1-b” → “Gümrük Kanunu m.234/1-b”. */
+const maddeAdi = e => e.replace(/^(GK|KMK|Karar) /, (_, k) => BELGE_ADI[{ GK: '1.5.4458', KMK: '1.5.5607', Karar: '20.5.200915481' }[k]] + ' ');
 function maddeAc() {
   konuSec('madde', 'Her tur en çok 10 olay. Bilmediklerin yeniden gelir. Konu seç:', MADDE_KONULARI, maddeHavuzu, x => x.olay, konu => secmeli('madde', maddeSorulari(10, Math.random, konu, gorulenler().madde), s => ({
-    kimlik: s.olay, baslik: s.olay, dogru: s.dogru[0], not: 'Hangi madde uygulanır?', yanlis: { metin: s.olay + ' ' + s.dogru[0] + ': ' + s.dogru[1] + '.', belge: s.belge, madde: s.madde },
-    secenekler: s.secenekler.map(([m, sonuc]) => ({ deger: m, ust: m, alt: sonuc })), aciklama: k => { k.append(el('p', s.neden)); dayanakYaz(k, s); } })));
+    kimlik: s.olay, baslik: s.olay, dogru: s.dogru[0], not: MADDE_KONULARI[s.konu], yanlis: { metin: s.olay + ' ' + s.dogru[1] + ' (' + maddeAdi(s.dogru[0]) + ').', belge: s.belge, madde: s.madde },
+    secenekler: s.secenekler.map(([m, sonuc]) => ({ deger: m, ust: sonuc, alt: maddeAdi(m) })), aciklama: k => { k.append(el('p', s.neden)); dayanakYaz(k, s); } })));
 }
 function sureAc() {
   konuSec('sure', 'Her tur en çok 10 soru. Bilmediklerin yeniden gelir. Konu seç:', SURE_GRUPLARI, sureHavuzu, x => x.soru, grup => secmeli('sure', sureSorulari(10, Math.random, grup, gorulenler().sure), s => ({
@@ -260,7 +262,7 @@ async function ayrimAc(gecerli) {
   const metin = await getir('oyun-pozisyon.json'); if (!gecerli()) return;
   const oyna = konu => secmeli('ayrim', ayrimSorulari(10, Math.random, konu, gorulenler().ayrim), s => ({
     fasil: s.dogru.slice(0, 2), kimlik: s.esya,
-    baslik: s.esya, gorsel: s.gorsel, dogru: s.dogru, not: 'O mu, bu mu?', yanlis: { metin: s.esya + ': ' + noktali4(s.dogru) },
+    baslik: s.esya, gorsel: s.gorsel, dogru: s.dogru, not: 'Bu eşya iki pozisyondan hangisine girer?', yanlis: { metin: s.esya + ': ' + noktali4(s.dogru) },
     secenekler: s.secenekler.map(k => ({ deger: k, ust: noktali4(k), alt: kisalt(metin[k]) })),
     aciklama: k => {
       k.append(el('p', s.neden)); if (s.olsaydi) k.append(el('p', s.olsaydi, 'olsaydi'));

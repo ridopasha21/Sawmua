@@ -1172,3 +1172,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Zorunlu gider boşsa hesap yapılmaz. %10 navlun ve %3 sigorta yalnız kullanıcı şartların tamam olduğunu seçerse uygulanır (GY m.51/9).
 - Her yıl değişen TL tutarları yazılmaz. 2012/29 sayılı Genelge kendi içinde tutarsızdır; derste belirtildi.
 - `kemt/index.html` yalnız menü bağlantısı için değişti; hesaba, forma ve çıktıya dokunulmadı.
+
+### 25.12.2026 · Claude · Oyun soruları daha anlaşılır
+
+- Proje sahibi “Hangi madde, neden?” sorularının anlaşılmadığını bildirdi; öteki oyunların soruları da gözden geçirildi.
+- Yeni oyun sorusu yazma kuralı: olay günlük dille ve tam cümlelerle anlatılır, açık bir soruyla biter; soruda ve seçenekte madde kısaltması (GK, KMK, m.) bulunmaz, zor terim soruda açıklanır. Seçenek, maddeyi ezbere bilmeyene de bir şey anlatır. `tests/oyunlar-mevzuat.test.js` bunun bir bölümünü denetler.
+- Metni değişen sorular “bildiğin” sayısından düşer ve oyuncuya yeniden gelir; “Madde Madde”de sayım maddeye bağlı olduğu için korunur.
