@@ -59,6 +59,9 @@ test('Transit: mühür ve eksik kayıt tespit edilir; kayıt, suç ve ibra üret
   const x = evalRehber(TRANSIT, { date, transitType:'ortak', stage:'varis', seal:'broken', issue:'eksik', description:'Makine', amount:'2 kap' });
   assert.equal(x.status, 'risk');
   assert.equal(x.risk, true);
+  assert.equal(x.lesson.id, 'kap-farki');
+  assert.match(x.flags.join(' '), /m\.240\/1/);
+  assert.match(evalRehber(TRANSIT, { date, transitType:'ulusal', stage:'varis', issue:'eksik', description:'Eşya', amount:'2 kap' }).flags.join(' '), /28 gündür/);
   assert.match(x.flags.join(' '), /Mühür/);
   assert.match(x.flags.join(' '), /suç, ceza, ibra veya teslim sonucu vermez/);
   assert.equal(evalRehber(TRANSIT, { date, transitType:'ortak', stage:'hareket', issue:'none', amount:'2', description:'Makine' }).status,'eksik');
@@ -69,4 +72,12 @@ test('Serbest dosya metni, örnek işlem numarası ve beyan ayrıntısı sonuçt
   const x = evalRehber(TRANSIT, { date, issue:'unknown', notes:secret, description:secret, code:secret, mrn:secret, amount:'1' });
   assert.equal(x.status, 'eksik');
   assert.ok(!JSON.stringify(x).includes(secret));
+});
+
+test('NCTS: eski memur rehberi ve güncel Faz-5 yükümlü kılavuzu ayrı kaynaklardır', () => {
+  const l = TRANSIT.lessons.find(x => x.id === 'bilge-ncts');
+  assert.match(l.intro, /2013 BİLGEv2/);
+  assert.match(l.steps.join(' '), /IE044/);
+  assert.match(l.steps.join(' '), /ibra mesajı değildir/);
+  assert.ok(l.refs.includes('n5-yuk') && l.refs.includes('ncts-memur-2013'));
 });

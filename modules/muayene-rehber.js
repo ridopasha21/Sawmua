@@ -56,7 +56,7 @@ export function evalRehber(data, input = {}) {
   const code = text(input.code), codeHint = transit ? null : rejimKodu(code);
   const named = data.lessons.find(x => x.id === input.lesson) ?? null;
   const suggested = codeHint && data.lessons.find(x => x.id === codeHint.lesson);
-  const transitTopic = input.transitType === 'tir' ? 'tir' : typeof input.issue === 'string' && Object.hasOwn(OLAY, input.issue) ? 'usulsuzluk' : input.stage === 'transit' ? 'yol' : input.stage;
+  const transitTopic = input.transitType === 'tir' ? 'tir' : ['eksik','fazla'].includes(input.issue) ? 'kap-farki' : typeof input.issue === 'string' && Object.hasOwn(OLAY, input.issue) ? 'usulsuzluk' : input.stage === 'transit' ? 'yol' : input.stage;
   const purpose = transit ? null : set(AMAC, text(input.purpose));
   const purposeLesson = purpose && data.lessons.find(x => x.id === purpose.lesson);
   const lesson = named ?? suggested ?? purposeLesson ?? (transit ? data.lessons.find(x => x.id === transitTopic) : null) ?? null;
@@ -82,6 +82,8 @@ export function evalRehber(data, input = {}) {
     if (seal === 'broken' || incident) { risk = true; flags.push(incident ?? OLAY.muhur); }
     if (seal === 'broken' && issue !== 'muhur' && incident) flags.push(OLAY.muhur);
     if (!issue || issue === 'unknown') missing.push('Fark veya olay bulunup bulunmadığı henüz doğrulanmadı.');
+    if (input.transitType === 'ulusal' && issue === 'eksik') flags.push('Aynı cins serbest dolaşımda olmayan eşya ve GY m.239/1-a kapsamı doğrulanırsa varış birimi hareket idaresine uyuşmazlık bildirir. İspat süresi bildirimden itibaren 28 gündür; ilgili istisna ve yazılı uzatma şartı ayrıca kontrol edilir.');
+    if (input.transitType === 'ortak' && issue === 'eksik') flags.push('Aynı cins serbest dolaşımda olmayan eşya ve GY m.240/1 kapsamı doğrulanırsa orijinal mühür durumu ve olası boşaltma/değiştirme tespiti, (a) ile (b) yolunu birbirinden ayırır.');
     if (risk) flags.push('Tespiti görevli birimin kayıtlarına ilet. İdari yaptırım ve adli bildirim şartları birbirinden ayrı değerlendirilir. Bu rehber suç, ceza, ibra veya teslim sonucu vermez.');
   } else {
     const expectedPurpose = purposeLesson && (purposeLesson.id === lesson?.id || (purposeLesson.id === 'dir' && lesson?.id === 'dir-kapatma'));

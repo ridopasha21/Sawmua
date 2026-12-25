@@ -53,6 +53,8 @@ test('Mobil transit: mühür riski, rol, delil ve kaynak gösterilir; örnek num
   await expect(page.locator('.rehber-status')).toHaveAttribute('data-status','risk');
   const out = page.locator('#rehber-sonuc');
   await expect(out).toContainText('Mühür');
+  await expect(out).toContainText('Kap eksiği ve fazlası');
+  await expect(out).toContainText('m.240/1');
   await expect(out).not.toContainText('GIZLI_EGITIM_17');
   await out.getByText('Yargısal risk', {exact:true}).click();
   await expect(out.getByRole('link', {name:/Yaptırım dayanakları/})).toHaveAttribute('href',/^\.\.\/mevzuat\//);

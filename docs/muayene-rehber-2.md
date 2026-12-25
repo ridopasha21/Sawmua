@@ -26,3 +26,7 @@ Kaynakların incelendiği tarih ile işlem tarihi farklıysa sistem güncel/tari
 - Hukuki Güvence ve Yargı Denetimi (#301) henüz yayımlanmamışsa canlıda kırık profil bağlantısı verilmez; mevcut Mevzuat bölümüne yönlendirilir. İhlal kontrolleri yaptırımın kanuni unsur ve delil incelemesinin yerine geçmez. Bu sürüm her ceza senaryosu için bağımsız tam metin içtihat arşivi üretmez.
 - Öğretici adım şemaları gerçek BİLGE/NCTS ekranı değildir. Gerçek MRN, GRN, teminat ve işlem kaydı sorgulanmaz veya paylaşılmaz. Ekranlar, teknik faz ve uygulama tarihi ayrı ele alınır.
 - Kurum içi formlar ve gerçek dosyalar kullanılmaz. Serbest girdi URL’ye, yazdırma çıktısına veya harici sistemlere geçirilmez. Kullanıcıdan kimlik, gerçek işlem numarası ya da gizli belge istenmez.
+
+### NCTS kılavuzu ve kap farkı
+
+Faz-5 yükümlü kılavuzu Kasım 2024 v1.0, bölüm 5–6 varış ve boşaltma işlemlerini açıklar. Kamuya açık memur kılavuzu 2013 BİLGEv2 ekranlarını gösterir ve yalnız tarihsel referans olarak işaretlendi. Kap eksiği/fazlası dersi GY m.239–241 ile GK m.235/5’in kapsamını koşula bağlar. IE044, idarenin muayene sonucu veya ibra değildir.

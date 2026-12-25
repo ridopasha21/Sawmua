@@ -1,9 +1,11 @@
 // Resmî açık kaynaklarla hazırlanmış eğitim ve karar destek içeriği.
+import { NCTS_KAYNAK, NCTS_DERS, NCTS_VAKA, NCTS_SSS } from './ncts-uygulama.js';
 export const TRANSIT = {
   "id": "transit",
   "title": "Transit Muayenesi ve NCTS",
   "intro": "Ulusal transit, ortak transit ve TIR akışlarını karıştırmadan hareketten ibraya kadar ilerle. Eğitim ve dosya kontrolü için hazırlanmıştır; resmî sisteme bağlı değildir. Kaynak kontrol tarihi bir hükmün her işlem tarihinde yürürlükte olduğunun teyidi değildir.",
   "sources": [
+    ...NCTS_KAYNAK,
     {
       "id": "gk",
       "title": "4458 sayılı Gümrük Kanunu",
@@ -126,6 +128,7 @@ export const TRANSIT = {
     }
   ],
   "lessons": [
+    ...NCTS_DERS,
     {
       "id": "temel",
       "title": "Transit türünü ve sorumluyu ayır",
@@ -532,6 +535,7 @@ export const TRANSIT = {
     }
   ],
   "faq": [
+    ...NCTS_SSS,
     {
       "q": "Ulusal transit, ortak transit ve TIR aynı mı?",
       "a": "Hayır. Ülke, eşya statüsü ve taşıma belgeleriyle uygulanacak rejimi belirle. TIR ayrı karne ve kefalet düzenidir. Ulusal/ortak transit işlemleri NCTS’de görünse de hukuki dayanakları ayrı olabilir.",
@@ -654,6 +658,7 @@ export const TRANSIT = {
     }
   ],
   "cases": [
+    ...NCTS_VAKA,
     {
       "lesson": "temel",
       "title": "Liman ile iç gümrük arasında gönderi",
