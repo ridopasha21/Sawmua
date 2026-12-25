@@ -30,6 +30,9 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 - **KEMT'in sütunları ve hesap yapısı** proje sahibinin anlattığı gibi kalır; vergilerin kendiliğinden dolması 19.12.2026'da onun isteğiyle eklendi. Tam vergi ve önlem listesi yalnız GTİP araştırması ve GTİP kartında.
 - **KEMT çıktısı imzalanacak belgedir (19.12.2026):** çıktıda taslak, “resmî değildir” gibi ifadeler olmaz; uyarılar yalnız ekranda. Kişi bilgileri (ad, soyad, pasaport no) yalnız çıktıya yazılır, kaydedilmez ve gönderilmez.
 - **Vergiye esas tarih** kendiliğinden dolar: KEMT'te olay tarihi, yoksa bugün; diğer sayfalarda bugün (Europe/Istanbul). Elle yazılan tarih ezilmez.
+- **Daha iyi yol (26.12.2026):** Proje sahibinin söylediğinden daha iyi bir yöntem varsa başlamadan önce söylenir.
+- **Önce sorulacaklar (26.12.2026):** yeni bölüm, görünüm değişikliği, vergi hesabını değiştirmek, silmek, para harcamak, dışarıya mesaj göndermek. Kalanında sormadan devam edilir.
+- **Düzeltme (26.12.2026):** Proje sahibinin bir düzeltmesi yalnız o işe uygulanır; aynı şeyi ikinci kez söylerse kural yapmak önerilir.
 - Dosya indirmek, form göndermek, ücret ödemek gibi işlerde güvenlik kuralları geçerli; tarayıcıya uzak kütüphane enjekte edilmez.
 
 ## Çalışma düzeni
