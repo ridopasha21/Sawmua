@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muayene kontrol listesi · sawmua</title>
   <link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css">
-  <script type="module" src="../panel.js"></script><script type="module" src="./app.js"></script>
+  <script type="module" src="../panel.js"></script><script type="module" src="./app.js"></script><script type="module" src="./tev.js"></script>
 </head>
 <body>
 <main class="kontrol-sayfa">
@@ -13,7 +13,7 @@
   <section class="hero">
     <h1>Muayene kontrol listesi</h1>
     <p class="muted">GTİP, işlem tarihi ve usule göre hangi belgeyi ve şartı kontrol edeceğini gör. Bir eşleşme, tek başına belge zorunluluğu veya muafiyet kararı değildir.</p>
-<nav class="related no-print" aria-label="İlgili sayfalar"><a id="kart-baglantisi" href="../kart/">Tarife Araştırma</a></nav>
+<nav class="related no-print" aria-label="İlgili sayfalar"><a id="kart-baglantisi" href="../kart/">Tarife Araştırma</a><a href="#tev">TEV rehberi ve hesabı</a></nav>
   </section>
   <form id="kontrol-form" class="panel kontrol-form no-print" autocomplete="off">
     <label for="kontrol-gtip">GTİP <input id="kontrol-gtip" name="gtip" inputmode="numeric" placeholder="8516.32.00.00.11" maxlength="22" required></label>
@@ -29,6 +29,43 @@
     <div class="kontrol-bas"><h2 id="kontrol-baslik"></h2><a id="yolcu-baglantisi" class="action no-print" href="../yolcu/" hidden>Yolcu Muayenesini aç</a></div>
     <p class="muted kontrol-not">“Doğrulanmadı” yerine “aranmaz” yazılmaz. Yalnız seçilen dosya ve işlem tarihinde geçerli resmî hükümler esas alınır.</p>
     <ol id="kontrol-satirlar" class="kontrol-liste"></ol>
+  </section>
+  <section id="tev" class="panel tev-panel no-print" aria-labelledby="tev-baslik">
+    <h2 id="tev-baslik">Telafi Edici Vergi (TEV)</h2>
+    <p>Dahilde İşleme Rejimi kapsamındaki bir ihracatta, ürüne giren serbest dolaşımda olmayan ithal girdiler için anlaşma ve belge şartlarına göre TEV doğabilir. Hesap, ihraç edilen ürünün satış bedelinden değil, o üründe kullanılan ve TEV’e tabi ithal girdilerin kıymetinden yapılır.</p>
+    <details>
+      <summary>Muayenede neyi kontrol ederim?</summary>
+      <ol>
+        <li><strong>Kapsam:</strong> DİİB/Dİİ, sarfiyat ve beyanname kalemlerini eşleştir. Girdi menşei, varış ülkesi, A.TR veya menşe ispatı ve ilgili anlaşmanın geri ödeme yasağı ile istisnalarını kontrol et. A.TR menşe ispatı değildir.</li>
+        <li><strong>Oran:</strong> İhracat beyannamesinin tescil tarihinde geçerli oranı kullan. 3350 sayılı Karar m.9/5 kapsamındaki AB ihracatında, Türkiye’de ithal ülke ve eşya için uygulanan oranı AB Ortak Gümrük Tarifesindeki en düşük oranla karşılaştır ve düşük olanı gir. 3351 sayılı Karar kapsamındaki İGV’yi bu TEV hesabına katma.</li>
+        <li><strong>Kur ve ödeme:</strong> Esas kur, ihracat tescil tarihindeki TCMB döviz satış kurudur. Gümrük Kanunu m.194 kapsamındaki normal akışta ödeme, eşyanın Türkiye Gümrük Bölgesi dışına çıktığı tarihe kadar yapılır. Önceden ihracatta yine o ihracatın tescil tarihi esas alınır; ödeme, buna karşılık gelen ithalat sırasında yapılır.</li>
+      </ol>
+      <div class="kontrol-kaynaklar">
+        <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4458.htm" target="_blank" rel="noopener noreferrer">4458 sayılı Kanun m.194</a>
+        <a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=10868&amp;MevzuatTertip=5&amp;MevzuatTur=9" target="_blank" rel="noopener noreferrer">2006/12 sayılı Tebliğ m.33</a>
+        <a href="https://ticaret.gov.tr/data/5b87048513b8761450e18dc5/2006_12_DIR_Tebli%C4%9Fi.pdf#page=50" target="_blank" rel="noopener noreferrer">Resmî Ek-8 örneği</a>
+        <a href="https://koop.ticaret.gov.tr/ithalat/ithalat-mevzuati/ithalat-rejimi-karari-igv-karari-ve-ithalat-tebligleri/1-ithalat-rejimi-kararikarar-sayisi3350karar-metni-ve-tablolar-konsolide-edilmis-olup-gunceldir" target="_blank" rel="noopener noreferrer">3350 sayılı Karar m.9/5</a>
+        <a href="https://ticaret.gov.tr/ithalat/ithalat-mevzuati/ithalat-rejimi-karari-igv-karari-ve-ithalat-tebligleri/2-ithalatta-ilave-gumruk-vergisi-uygulanmasina-iliskin-karar-karar-sayisi-3351-karar-metni-ve-tablolar-konsolide-edilmis-olup-gunceldir" target="_blank" rel="noopener noreferrer">3351 sayılı Karar m.4</a>
+      </div>
+    </details>
+    <h3>Bir ihracat beyannamesi için hesap</h3>
+    <p id="tev-kapsam" class="muted">Nispi GV için: kullanılan girdi kıymeti (USD) × uygulanacak GV oranı ÷ 100 × satış kuru + varsa TL cinsinden Toplu Konut Fonu (TKF). Kapsamı, kıymeti ve oranı dosyadan doğrula. Maktu/karma vergi, gecikme zammı ve mahsup bu hesapta yoktur. Bu tablo resmî Ek-8 yerine geçmez.</p>
+    <p class="muted"><strong>Öğrenme örneği:</strong> 1.000 USD girdi, örnek %5 GV ve 40 TL/USD kurla, TKF yoksa 2.000 TL anapara çıkar. Oran ve kur temsilidir.</p>
+    <form id="tev-form" aria-describedby="tev-kapsam" autocomplete="off">
+      <div class="tev-girdiler">
+        <label>İhracat beyannamesi tescil tarihi <input id="tev-tarih" type="date" required></label>
+        <label>Tescil tarihindeki TCMB USD satış kuru (TL) <input id="tev-kur" inputmode="decimal" maxlength="24" placeholder="ör. 40,1250"></label>
+      </div>
+      <div class="tev-kaydir" tabindex="0" role="region" aria-label="Yatay kaydırılabilir TEV hesap tablosu">
+        <table class="tev-tablo" aria-label="TEV anapara tablosu">
+          <thead><tr><th scope="col">İthal girdi / GTİP</th><th scope="col">Kullanılan kıymet (USD)</th><th scope="col">Uygulanacak GV (%)</th><th scope="col">TKF (TL; yoksa 0)</th><th scope="col">TEV anapara (TL)</th><th scope="col">İşlem</th></tr></thead>
+          <tbody id="tev-satirlar"></tbody>
+          <tfoot><tr><th scope="row" colspan="4">Toplam anapara (TL)</th><td id="tev-toplam">—</td><td></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="tev-islemler"><button type="button" id="tev-ekle">Girdi ekle</button><button type="submit" class="primary">TEV’i hesapla</button><button type="reset">Temizle</button></div>
+      <p id="tev-durum" role="status"></p>
+    </form>
   </section>
   <footer class="footer">Bağımsız çalışma yardımcısı. Resmî muayene, karar veya tahakkuk belgesi değildir. Form girdileri yalnız bu ekranda kullanılır.</footer>
 </main>
