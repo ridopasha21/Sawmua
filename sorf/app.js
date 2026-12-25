@@ -1,3 +1,4 @@
+import { sorfCevrimdisi } from './cevrimdisi.js';
 import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
 import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=excel-sutun';
@@ -12,7 +13,8 @@ const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 const SAYFA = 50;
 const bugun = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
-const tarih = bugun();
+const paket = await sorfCevrimdisi();
+const tarih = paket.date ?? bugun();
 
 // Fare/trackpad ile Sörf açık kalsın; dokunmatik mobilde mevcut sekmede devam et.
 const masaustu = matchMedia('(hover: hover) and (pointer: fine)');
@@ -278,7 +280,7 @@ const kaydir = adim => { const o = [...$('fasil').options].map(x => x.value); co
 $('fasil-onceki').onclick = () => kaydir(-1); $('fasil-sonraki').onclick = () => kaydir(1);
 $('excel').addEventListener('click', () => {
   const s = durum.gorunen ?? []; if (!s.length) return;
-  const ad = 'gtip-sorfu-' + (durum.kapsam === 'fasil' ? 'fasil-' + durum.fasil : 'cetvel') + '-' + tarih + '.xlsx';
+  const ad = 'gtip-sorfu-' + (paket.id ? 'cevrimdisi-' : '') + (durum.kapsam === 'fasil' ? 'fasil-' + durum.fasil : 'cetvel') + '-' + tarih + '.xlsx';
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([xlsxYaz(tablo(s), 'GTİP sörfü')], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), download: ad });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 });
