@@ -1,0 +1,583 @@
+{
+ "id": "ticarikalite",
+ "ad": "Tarım Ürünlerinde Ticari Kalite Denetimi Tebliği (2026/21)",
+ "kisa": "Ticari Kalite",
+ "belge": "9.5.42906",
+ "aciklama": "İhracat ve ithalatta ticari kalite denetimi, numune, geri çevirme ve ret, itiraz, TAREKS numarası.",
+ "konular": [
+  {
+   "id": "kapsam",
+   "ad": "Kapsam, risk analizi ve fiili denetim",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18"
+   ],
+   "amac": "Hangi üründe ticari kalite denetimi yapıldığını, denetimin nasıl başladığını ve uygunsuz ürüne ne olduğunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Bu denetim neye bakar?",
+     "m": [
+      "1",
+      "2",
+      "4"
+     ],
+     "p": [
+      "Ticari kalite, ürünün boy, sınıf, görünüş, ambalaj gibi özelliklerinin ilgili teknik düzenlemeye uyup uymadığıdır. Ürünün sağlığa zararlı olup olmadığı bu Tebliğin konusu değildir.",
+      "Ek-1 ihracattaki, Ek-2 ithalattaki ürünleri gösterir. Tarife kodu listede olduğu hâlde ilgili düzenlemeye girmeyen ürüne kapsam dışı denir."
+     ],
+     "dikkat": "Kapsam dışı demek, tarife kodu listede yok demek değildir. Kod vardır, ürün düzenlemeye girmez."
+    },
+    {
+     "b": "Kayıt, başvuru ve risk analizi",
+     "m": [
+      "5",
+      "6",
+      "7",
+      "11"
+     ],
+     "p": [
+      "Firma önce TAREKS'te tanımlanır ve en az bir kullanıcı yetkilendirir. Başvuru bu kullanıcı eliyle, sistem üzerinden yapılır.",
+      "Sistem firmanın sınıfına, ürüne, miktara, ülkeye ve önceki uygunsuzluklara bakarak hangi partinin denetleneceğini seçer."
+     ]
+    },
+    {
+     "b": "Risk Komisyonu ve özel izin",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Komisyon risk kurallarını belirler. En az üç kişidir, dört ayda bir toplanır, kararları gizli tutulur.",
+      "Genel Müdürlük, ithalatçının isteği belgelenirse düzenlemeye uymayan ürünün ihracına izin verebilir. Ülkenin ihtiyacı gerektirirse uygun olmayan ürünün ithaline de izin verebilir."
+     ],
+     "ornek": "Yabancı alıcı küçük boy ürünü özellikle istemiş ve bunu belgelemişse, ihracatçı Genel Müdürlükten izin isteyebilir."
+    },
+    {
+     "b": "Fiili denetim ve numune",
+     "m": [
+      "12",
+      "13",
+      "14"
+     ],
+     "p": [
+      "Fiili denetim gözle ve ölçerek yapılır, gerekirse analiz istenir. Firma hazır bulunur, denetmen kimliğini istenmeden gösterir.",
+      "Numuneyi denetmen ile firma birlikte mühürler. Analiz Bakanlık laboratuvarında ya da yetkilendirilmiş laboratuvarda yapılır; firma akredite laboratuvarı da seçebilir.",
+      "Birden fazla analiz varsa Bakanlık laboratuvarı esas alınır."
+     ]
+    },
+    {
+     "b": "İhracatta denetim",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Denetim depo, antrepo, liman ya da işleme yerinde yapılır. Ürün indirilmiş, işlenmiş ve etiketlenmiş olmalıdır.",
+      "Ürün hazır değilse, toleransı aşıyorsa ya da firma gelmemişse geri çevrilir. Eksik giderilince en az on iki saat sonra yeniden başvurulur."
+     ],
+     "ornek": "Saat 10.00'da geri çevrilen parti için yeniden başvuru en erken aynı gün 22.00'de yapılabilir."
+    },
+    {
+     "b": "İthalatta denetim",
+     "m": [
+      "17",
+      "18"
+     ],
+     "p": [
+      "Başvurunun ertesi iş günü bitene kadar belgeler sisteme yüklenir. Denetim ilgili gümrük idaresinde yapılır.",
+      "Dahilde işlemede izin belgesindeki vasıflara bakılır. İhraç edildikten sonra geri gelen üründe, bunun aynı ürün olduğunun saptanması yeterlidir.",
+      "Uygun olmayan ürün reddedilir ve gümrük idaresine ayrıca yazıyla bildirilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Ticari kalite denetimi gıda güvenliği kontrolü değildir.",
+    "Başvuru, denetim ve bildirim TAREKS üzerinden yürür.",
+    "Denetimi Ticaret Denetmenleri yapar; her ürün değil, risk analizinin seçtiği ürün denetlenir."
+   ],
+   "sinav": [
+    "İhracatta kapsam: ihracat rejimi ve dahilde işleme rejimi; ithalatta serbest dolaşıma giriş ve dahilde işleme rejimi (m.2).",
+    "Risk Komisyonu en az 3 kişiliktir ve yılda 3 kez olağan toplanır (m.9).",
+    "Numune en çok altmış gün saklanır; firma sürenin bitiminden itibaren on beş gün içinde geri alabilir (m.13).",
+    "İhracat denetimi belirlenen saatten itibaren en geç yirmi dört saat içinde yapılır, nakil vasıtası üzerinde yapılmaz (m.15).",
+    "İhracatta uygunsuz ürün geri çevrilir, ithalatta reddedilir (m.16, m.18).",
+    "Geri çevrilen ürün için yeni başvuru en az on iki saat sonra yapılır (m.16).",
+    "Reddedilen ithal ürün otuz günü geçmeyen sürede uygun hâle getirilebilir (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Aynı ürün hem gıda güvenliği hem ticari kalite yönünden incelenebilir. Bunlar ayrı denetimlerdir; bu Tebliğ yalnız ikincisini düzenler."
+    },
+    {
+     "m": "8",
+     "p": "Standarda uymayan ürünün ihracına alıcının isteği belgelenirse izin verilebilir. Bu ürün geri gelirse firma o yıl yeni izin isteyemez."
+    },
+    {
+     "m": "17",
+     "p": "Belge yüklemek için kural bir iş günüdür. Firma önceden yazılı bildirirse ek süre alabilir; süre kaçarsa başvuru iptal edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Uygunsuz ürün",
+     "basliklar": [
+      "Ölçüt",
+      "İhracat",
+      "İthalat"
+     ],
+     "satirlar": [
+      [
+       "İşlemin adı",
+       "Geri çevirme",
+       "Ret"
+      ],
+      [
+       "Düzeltme",
+       "Ürün uygun hâle getirilebilir",
+       "En çok otuz gün içinde uygun hâle getirilebilir"
+      ],
+      [
+       "Yeniden başvuru",
+       "En az on iki saat sonra",
+       "Uygun hâle getirilince"
+      ]
+     ]
+    },
+    {
+     "ad": "Denetimdeki süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "İhracat denetiminin yapılması",
+       "En geç yirmi dört saat"
+      ],
+      [
+       "İthalat denetimine başlanması",
+       "En geç yirmi dört saat"
+      ],
+      [
+       "İthalatta belge yükleme",
+       "En geç bir iş günü"
+      ],
+      [
+       "Numunenin saklanması",
+       "En çok altmış gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "2",
+     "alinti": "Bu Tebliğ gıda güvenliği kontrollerini kapsamaz",
+     "anlam": "Kapsam dışı."
+    },
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "Nakil vasıtası üzerinde denetim yapılmaz",
+     "anlam": "İhracat denetimi."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "geri çevirme işleminden en az on iki saat sonra yapılması gerekir",
+     "anlam": "Yeniden başvuru."
+    },
+    {
+     "m": "17",
+     "f": "3",
+     "alinti": "denetim başvurusu iptal edilir",
+     "anlam": "Belge yüklenmezse."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ticarikalite-kapsam-k1",
+     "deste": "makam",
+     "on": "Ticari kalite denetimini kim yapar?",
+     "arka": "Ticaret Denetmenleri",
+     "m": "7"
+    },
+    {
+     "id": "ticarikalite-kapsam-k2",
+     "deste": "sayi",
+     "on": "Risk Komisyonu yılda kaç kez olağan toplanır?",
+     "arka": "3",
+     "m": "9"
+    },
+    {
+     "id": "ticarikalite-kapsam-k3",
+     "deste": "sure",
+     "on": "Numune en çok ne kadar saklanır?",
+     "arka": "Altmış gün",
+     "m": "13"
+    },
+    {
+     "id": "ticarikalite-kapsam-k4",
+     "deste": "sure",
+     "on": "Geri çevrilen ürün için yeni başvuru en az ne kadar sonra yapılır?",
+     "arka": "On iki saat",
+     "m": "16"
+    },
+    {
+     "id": "ticarikalite-kapsam-k5",
+     "deste": "sure",
+     "on": "Reddedilen ithal ürün en çok kaç günde uygun hâle getirilir?",
+     "arka": "Otuz gün",
+     "m": "18"
+    },
+    {
+     "id": "ticarikalite-kapsam-k6",
+     "deste": "oran",
+     "on": "Komisyon en az kaç kişiliktir?",
+     "arka": "3 kişi",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İthalatta ticari kalite denetimi",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "ayrinti": "TAREKS üzerinden"
+     },
+     {
+      "ad": "Belge",
+      "ayrinti": "En geç bir iş günü içinde yüklenir"
+     },
+     {
+      "ad": "Risk analizi",
+      "ayrinti": "Fiili denetim gerekli mi?"
+     },
+     {
+      "ad": "Fiili denetim",
+      "ayrinti": "Muayene, gerekirse analiz"
+     },
+     {
+      "ad": "Sonuç",
+      "ayrinti": "Uygunsa referans numarası, değilse ret"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Giden geri çevrilir, gelen reddedilir."
+    },
+    {
+     "tip": "sayı",
+     "metin": "12 saat bekle, 24 saatte denetle, 30 günde düzelt, 60 gün sakla."
+    }
+   ],
+   "tuzak": [
+    "Risk analizi seçmezse referans numarası doğrudan oluşur; ürün fiilen denetlenmemiş olabilir.",
+    "Ticari kalite denetimi gıda güvenliği denetiminin yerine geçmez.",
+    "Araç üzerinde ihracat denetimi yapılmaz."
+   ]
+  },
+  {
+   "id": "sonuc",
+   "ad": "İtiraz, etiket, beyan ve sorumluluk",
+   "dk": 25,
+   "maddeler": [
+    "10",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "28",
+    "29",
+    "30"
+   ],
+   "amac": "Denetim sonucuna nasıl itiraz edildiğini, etiket kurallarını ve numaranın beyannameye nasıl yazıldığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Parti numarası ve etiket",
+     "m": [
+      "10",
+      "19"
+     ],
+     "p": [
+      "İhracatta aynı araçtaki ya da aynı başvurudaki bütün ürünlere tek parti numarası verilir. Numara ambalajda yoksa ürün ihraç edilemez.",
+      "Kapatılmış ambalaj ancak denetmen gözetiminde açılır. Etiket Türkçe ya da yabancı dilde olabilir; İngilizce dışındaki yabancı dilde firma Türkçe tercümeyi verir."
+     ],
+     "ornek": "Etiketi yalnız Arapça olan üründe firma Türkçe tercümeyi beyan eder; etiketi İngilizce olanda buna gerek yoktur."
+    },
+    {
+     "b": "İtiraz",
+     "m": [
+      "21",
+      "22"
+     ],
+     "p": [
+      "Firma sonuca sebep göstererek iki iş günü içinde itiraz eder. İtirazı Bölge Müdürlüğünün kurduğu üç kişilik heyet inceler.",
+      "Üyeler o üründe yetkili denetmenlerdir. Denetimi yapan görevli ve firmayla yakınlığı olan kişi heyete giremez."
+     ],
+     "ornek": "Cuma günü öğrenilen sonuca, arada resmî tatil yoksa salı gününün sonuna kadar itiraz edilir."
+    },
+    {
+     "b": "Heyetin kararı",
+     "m": [
+      "20",
+      "23"
+     ],
+     "p": [
+      "Analiz gerekiyorsa şahit numuneden ikinci analiz yapılır ve bunun sonucu kesindir. Heyet ilk sonucu doğrularsa ürün geri çevrilir ya da reddedilir; farklı sonuca varırsa heyetin kararı uygulanır.",
+      "İtirazdan bağımsız olarak, denetlenmiş ürün gerekirse ikinci kez denetlenebilir."
+     ]
+    },
+    {
+     "b": "Gümrük beyannamesi",
+     "m": [
+      "24",
+      "26"
+     ],
+     "p": [
+      "TAREKS referans numarası geçerlik süresi içinde beyannamenin 44 numaralı hanesine yazılır. Yazılmazsa ihracata ya da ithalata izin verilmez.",
+      "Numaradaki tarife kodu, firma, vergi numarası ve miktar beyannameyle aynı olmalıdır.",
+      "İhracatta devir, bölme, ülke, alıcı, taşıma şekli ve çıkış gümrüğü değişikliği yapılabilir. İthalatta değişiklik yapılamaz."
+     ]
+    },
+    {
+     "b": "Uygunluk Belgesi",
+     "m": [
+      "25"
+     ],
+     "p": [
+      "Varış ülkesi istiyorsa ya da ihracatçı yazılı olarak talep ederse kâğıt Uygunluk Belgesi düzenlenir. Kapsam dışı, hariçte işleme ve bedelsiz ihracat gibi uygunluk aranmadan çıkan ürüne bu belge verilmez."
+     ]
+    },
+    {
+     "b": "Sorumluluk ve yaptırım",
+     "m": [
+      "28",
+      "29",
+      "30"
+     ],
+     "p": [
+      "Ürün denetlenmese bile düzenlemeye uygunluğundan firma sorumludur. Yanlış ya da yanıltıcı beyanda Gümrük Kanunu ve teknik düzenleme hükümleri uygulanır.",
+      "Denetim bilgileri üçüncü kişilere ancak Genel Müdürlüğün izniyle verilir."
+     ],
+     "dikkat": "Referans numarasının doğrudan oluşması ürünün uygun olduğunun kanıtı değildir."
+    }
+   ],
+   "temel": [
+    "İtiraz süresi iki iş günüdür.",
+    "Referans numarası beyannamenin 44 numaralı hanesine yazılır.",
+    "Ürünün uygunluğundan, denetlenmiş olsun olmasın, firma sorumludur."
+   ],
+   "sinav": [
+    "İtiraz, denetim biriminin bağlı olduğu Bölge Müdürlüğüne yapılır (m.21).",
+    "Bilirkişi Heyeti üç kişiliktir; Bölge Müdürü ya da yardımcısı başkanlık eder (m.22).",
+    "Denetimi yapan görevli heyette yer alamaz (m.22).",
+    "İkinci analizin sonucu nihaidir (m.23).",
+    "İthalatta parti numarası ve Türk standardı numarası aranmaz (m.19).",
+    "İthalat referans numarasındaki bilgiler değiştirilemez; ihracatta bazı değişiklikler yapılabilir (m.26).",
+    "Ek-1/C ürünlerinde Bitki Sağlık Sertifikasının tarih ve seri numarası da beyannameye yazılır (m.24)."
+   ],
+   "analiz": [
+    {
+     "m": "22",
+     "p": "Heyetin tarafsızlığı iki yoldan korunur: denetimi yapan görevli üye olamaz, firmayla yakınlığı olan da heyetten çıkar."
+    },
+    {
+     "m": "29",
+     "p": "Risk analizi ürünü seçmemiş olsa bile firma uygunsuzluktan sorumludur. Referans numarası sorumluluğu kaldırmaz."
+    },
+    {
+     "m": "26",
+     "p": "İhracatta gideceği ülke ya da alıcı değişebilir; bunun için eldeki kâğıt Uygunluk Belgesi önce geri verilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İhracat ve ithalat farkları",
+     "basliklar": [
+      "Konu",
+      "İhracat",
+      "İthalat"
+     ],
+     "satirlar": [
+      [
+       "Parti numarası",
+       "Ambalajda zorunlu",
+       "Aranmaz"
+      ],
+      [
+       "Referans numarasında değişiklik",
+       "Belirli bilgilerde yapılabilir",
+       "Yapılamaz"
+      ],
+      [
+       "Uygunluk Belgesi",
+       "İstenirse kâğıt düzenlenir",
+       "Bu Tebliğde yok"
+      ]
+     ]
+    },
+    {
+     "ad": "İtirazın yolu",
+     "basliklar": [
+      "Adım",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "Süre",
+       "İki iş günü"
+      ],
+      [
+       "Makam",
+       "Bölge Müdürlüğü"
+      ],
+      [
+       "İnceleyen",
+       "Üç kişilik Bilirkişi Heyeti"
+      ],
+      [
+       "Analiz",
+       "Şahit numuneden ikinci analiz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "21",
+     "f": "1",
+     "alinti": "sebepleriyle birlikte en geç iki iş günü içinde itiraz edebilir",
+     "anlam": "İtiraz süresi."
+    },
+    {
+     "m": "22",
+     "f": "4",
+     "alinti": "Heyette yer alamaz",
+     "anlam": "Denetimi yapan görevli."
+    },
+    {
+     "m": "23",
+     "f": "3",
+     "alinti": "İkinci analizin neticesi nihai karar olarak kabul edilir",
+     "anlam": "Son söz."
+    },
+    {
+     "m": "26",
+     "f": "3",
+     "alinti": "değişiklik yapılamaz",
+     "anlam": "İthalat numarası."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ticarikalite-sonuc-k1",
+     "deste": "sure",
+     "on": "Denetim sonucuna itiraz süresi nedir?",
+     "arka": "İki iş günü",
+     "m": "21"
+    },
+    {
+     "id": "ticarikalite-sonuc-k2",
+     "deste": "makam",
+     "on": "İtiraz nereye yapılır?",
+     "arka": "Bölge Müdürlüğüne",
+     "m": "21"
+    },
+    {
+     "id": "ticarikalite-sonuc-k3",
+     "deste": "sayi",
+     "on": "Bilirkişi Heyeti kaç kişidir?",
+     "arka": "Üç",
+     "m": "22"
+    },
+    {
+     "id": "ticarikalite-sonuc-k4",
+     "deste": "sayi",
+     "on": "Referans numarası beyannamenin hangi hanesine yazılır?",
+     "arka": "44",
+     "m": "24"
+    },
+    {
+     "id": "ticarikalite-sonuc-k5",
+     "deste": "kavram",
+     "on": "İthalatta parti numarası aranır mı?",
+     "arka": "Aranmaz",
+     "m": "19"
+    },
+    {
+     "id": "ticarikalite-sonuc-k6",
+     "deste": "kavram",
+     "on": "İkinci analizin sonucu nedir?",
+     "arka": "Nihai karardır",
+     "m": "23"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Denetim sonucuna itiraz",
+    "adimlar": [
+     {
+      "ad": "Olumsuz sonuç",
+      "ayrinti": "Geri çevirme ya da ret"
+     },
+     {
+      "ad": "İtiraz",
+      "ayrinti": "İki iş günü, sebepleriyle"
+     },
+     {
+      "ad": "Heyet",
+      "ayrinti": "Üç kişi, Bölge Müdürlüğünde"
+     },
+     {
+      "ad": "İkinci analiz",
+      "ayrinti": "Gerekiyorsa şahit numuneden"
+     },
+     {
+      "ad": "Rapor",
+      "ayrinti": "Heyetin sonucu esas alınır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "İki iş günü, üç kişi, ikinci analiz son söz."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Numara denetimi gösterir, sorumluluğu silmez."
+    }
+   ],
+   "tuzak": [
+    "İtiraz genel müdürlüğe değil Bölge Müdürlüğüne yapılır.",
+    "Süre iki gün değil iki iş günüdür.",
+    "Uygun çıkan ürün de ikinci kez denetlenebilir."
+   ]
+  }
+ ]
+}

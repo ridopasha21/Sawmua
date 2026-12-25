@@ -1,0 +1,916 @@
+{
+ "id": "hmk",
+ "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu (seçilmiş maddeler)",
+ "kisa": "Hukuk Muhakemeleri",
+ "belge": "1.5.6100",
+ "aciklama": "Görev ve yetki, süreler, davanın aşamaları, ispat, istinaf ve temyiz, ihtiyati tedbir.",
+ "konular": [
+  {
+   "id": "ilke",
+   "ad": "Görev, yetki, ilkeler ve süreler",
+   "dk": 40,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "6",
+    "14",
+    "16",
+    "19",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "90",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "102",
+    "104"
+   ],
+   "amac": "Davanın hangi mahkemede açılacağını, hâkimin nelerle bağlı olduğunu ve sürelerin nasıl hesaplandığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Görevli mahkeme",
+     "m": [
+      "1",
+      "2",
+      "4"
+     ],
+     "p": [
+      "Görev, davaya hangi tür mahkemenin bakacağını gösterir. Aksi yazmadıkça asliye hukuk mahkemesi görevlidir; davanın değeri önemli değildir.",
+      "Kira uyuşmazlığı, ortaklığın giderilmesi ve yalnız zilyetliğin korunması davaları sulh hukuk mahkemesindedir. Görev yalnız kanunla belirlenir ve mahkeme bunu kendiliğinden inceler."
+     ]
+    },
+    {
+     "b": "Yetkili mahkeme",
+     "m": [
+      "6",
+      "14",
+      "16",
+      "19"
+     ],
+     "p": [
+      "Yetki, davanın hangi yerde açılacağını gösterir. Genel yetki davalının dava tarihindeki yerleşim yerindedir. Şubenin işlemi ve haksız fiil için ek seçenekler vardır.",
+      "Yetki kesin değilse davalı bunu cevap dilekçesinde ve yetkili mahkemeyi göstererek ileri sürer. Sürmezse dava orada görülür."
+     ],
+     "ornek": "Mersin'de oturan sürücü Adana'da kaza yapmışsa, zarar gören davayı Mersin'de, Adana'da ya da kendi yerleşim yerinde açabilir."
+    },
+    {
+     "b": "Yargılamanın ilkeleri",
+     "m": [
+      "24",
+      "25",
+      "26",
+      "27",
+      "28"
+     ],
+     "p": [
+      "Hâkim istek olmadan dava başlatamaz, tarafın söylemediği vakıayı kendiliğinden dikkate alamaz ve talepten fazlasına karar veremez.",
+      "Hukuki dinlenilme hakkı bilgi sahibi olmayı, açıklama ve ispatı, kararın gerekçeli olmasını kapsar. Duruşma kural olarak herkese açıktır."
+     ],
+     "dikkat": "Hâkim talepten azına karar verebilir."
+    },
+    {
+     "b": "Süre hesabı",
+     "m": [
+      "92",
+      "93"
+     ],
+     "p": [
+      "Gün olarak verilen sürede tebliğ günü sayılmaz. Hafta olarak verilen süre, son haftanın aynı gününde biter. Aradaki tatiller sayılır; yalnız son gün tatilse süre izleyen iş gününe geçer."
+     ],
+     "ornek": "İki haftalık süre için tebliğ çarşamba yapılmışsa süre iki hafta sonraki çarşamba biter."
+    },
+    {
+     "b": "Kesin süre ve eski hâle getirme",
+     "m": [
+      "90",
+      "94",
+      "95",
+      "96"
+     ],
+     "p": [
+      "Kanundaki süre kesindir. Hâkimin verdiği süre, kesin olduğu belirtilmemişse bir kez daha istenebilir; ikinci süre kesindir.",
+      "Elde olmayan nedenle süreyi kaçıran, engelin kalkmasından itibaren iki hafta içinde eski hâle getirme isteyebilir."
+     ]
+    },
+    {
+     "b": "Adli tatil",
+     "m": [
+      "102",
+      "104"
+     ],
+     "p": [
+      "Adli tatil 20 Temmuz'da başlar, 31 Ağustos'ta biter. Tatile tabi işlerde süre bu arada dolarsa tatilin bitiminden itibaren bir hafta uzamış sayılır. İvedi işlere tatilde de bakılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Görev kamu düzenindendir; mahkeme kendiliğinden bakar.",
+    "Genel yetkili mahkeme davalının yerleşim yeridir.",
+    "Hâkim talepten fazlasına karar veremez."
+   ],
+   "sinav": [
+    "Genel görevli mahkeme asliye hukuk mahkemesidir (m.2).",
+    "Kira uyuşmazlığı ve ortaklığın giderilmesi sulh hukuk mahkemesindedir (m.4).",
+    "Haksız fiilde fiilin ya da zararın yeri ile zarar görenin yerleşim yeri mahkemesi de yetkilidir (m.16).",
+    "Kesin olmayan yetkiye itiraz cevap dilekçesinde yapılır (m.19).",
+    "Tebliğ günü sayılmaz; resmî tatil süreye dahildir, son gün tatilse süre izleyen iş günü biter (m.92, m.93).",
+    "Kesin süreyi kaçıran o işlemi yapma hakkını kaybeder (m.94).",
+    "Eski hâle getirme, engel kalkınca iki hafta içinde istenir (m.96).",
+    "Adli tatil 20 Temmuz ile 31 Ağustos arasıdır (m.102)."
+   ],
+   "analiz": [
+    {
+     "m": "19",
+     "p": "Kesin olmayan yetkide itiraz edilmezse yanlış yerdeki mahkeme yetkili hâle gelir. Görevde bu olmaz, çünkü görev kamu düzenindendir."
+    },
+    {
+     "m": "26",
+     "p": "Davacı 100 istemişse hâkim 120 veremez, ama 80 verebilir."
+    },
+    {
+     "m": "104",
+     "p": "Süre adli tatilde biterse, tatile tabi işlerde tatilin bitiminden başlayarak bir hafta uzar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Görev ve yetki",
+     "basliklar": [
+      "Ölçüt",
+      "Görev",
+      "Yetki"
+     ],
+     "satirlar": [
+      [
+       "Soru",
+       "Hangi tür mahkeme?",
+       "Hangi yerdeki mahkeme?"
+      ],
+      [
+       "Niteliği",
+       "Kamu düzeninden",
+       "Kesin olabilir ya da olmayabilir"
+      ],
+      [
+       "Denetim",
+       "Kendiliğinden",
+       "Kesin değilse itirazla"
+      ]
+     ]
+    },
+    {
+     "ad": "Üç temel ilke",
+     "basliklar": [
+      "İlke",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "Tasarruf",
+       "Dava istek olmadan başlamaz"
+      ],
+      [
+       "Taraflarca getirilme",
+       "Vakıayı taraflar söyler"
+      ],
+      [
+       "Taleple bağlılık",
+       "İstenenden fazlası verilmez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "Göreve ilişkin kurallar, kamu düzenindendir",
+     "anlam": "Görev."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "davalı gerçek veya tüzel kişinin davanın açıldığı tarihteki yerleşim yeri mahkemesidir",
+     "anlam": "Genel yetki."
+    },
+    {
+     "m": "26",
+     "f": "1",
+     "alinti": "ondan fazlasına veya başka bir şeye karar veremez",
+     "anlam": "Taleple bağlılık."
+    },
+    {
+     "m": "94",
+     "f": "3",
+     "alinti": "o işlemi yapma hakkı ortadan kalkar",
+     "anlam": "Kesin süre."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hmk-ilke-k1",
+     "deste": "makam",
+     "on": "Genel görevli mahkeme hangisidir?",
+     "arka": "Asliye hukuk mahkemesi",
+     "m": "2"
+    },
+    {
+     "id": "hmk-ilke-k2",
+     "deste": "makam",
+     "on": "Kira davasına hangi mahkeme bakar?",
+     "arka": "Sulh hukuk mahkemesi",
+     "m": "4"
+    },
+    {
+     "id": "hmk-ilke-k3",
+     "deste": "makam",
+     "on": "Genel yetkili mahkeme neresidir?",
+     "arka": "Davalının yerleşim yeri mahkemesi",
+     "m": "6"
+    },
+    {
+     "id": "hmk-ilke-k4",
+     "deste": "sure",
+     "on": "Eski hâle getirme ne kadar sürede istenir?",
+     "arka": "İki hafta",
+     "m": "96"
+    },
+    {
+     "id": "hmk-ilke-k5",
+     "deste": "sure",
+     "on": "Adli tatil hangi tarihler arasındadır?",
+     "arka": "20 Temmuz ile 31 Ağustos",
+     "m": "102"
+    },
+    {
+     "id": "hmk-ilke-k6",
+     "deste": "kavram",
+     "on": "Tebliğ günü süreye katılır mı?",
+     "arka": "Katılmaz",
+     "m": "92"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Doğru mahkeme",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Kira ya da ortaklığın giderilmesi davası mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "Sulh hukuk mahkemesi görevlidir.",
+      "m": "4"
+     },
+     "c": {
+      "soru": "Kanun başka mahkemeyi görevlendirmiş mi?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "O mahkeme görevlidir.",
+      "m": "2"
+     },
+     "e": {
+      "sonuc": "Asliye hukuk mahkemesi görevlidir.",
+      "m": "2"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Görev türü, yetki yeri gösterir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Fazlası yok, azı olur."
+    }
+   ],
+   "tuzak": [
+    "Görev itirazı süreye bağlı değildir; mahkeme kendiliğinden bakar.",
+    "Aradaki tatil günleri süreden düşülmez.",
+    "Asliye hukuk mahkemesinin görevi davanın değerine bağlı değildir."
+   ]
+  },
+  {
+   "id": "dava",
+   "ad": "Davanın açılması ve yürütülmesi",
+   "dk": 45,
+   "maddeler": [
+    "107",
+    "109",
+    "114",
+    "115",
+    "116",
+    "117",
+    "118",
+    "119",
+    "127",
+    "128",
+    "137",
+    "141",
+    "150",
+    "176",
+    "177",
+    "186",
+    "307",
+    "308",
+    "309",
+    "310",
+    "311",
+    "313",
+    "315",
+    "316",
+    "317"
+   ],
+   "amac": "Dava dilekçesinden hükme kadar aşamaları, dava şartlarını ve davayı bitiren taraf işlemlerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Davanın açılması",
+     "m": [
+      "118",
+      "119"
+     ],
+     "p": [
+      "Dava, dilekçenin kaydedildiği tarihte açılmış sayılır. Dilekçede tarafların kimliği ve adresi, konu, vakıalar, deliller, hukuki sebep ve talep sonucu bulunur.",
+      "Adres ya da imza gibi tamamlanabilir eksiklik için bir haftalık kesin süre verilir. Tamamlanmazsa dava açılmamış sayılır."
+     ]
+    },
+    {
+     "b": "Dava şartları ve ilk itirazlar",
+     "m": [
+      "114",
+      "115",
+      "116",
+      "117"
+     ],
+     "p": [
+      "Görev, kesin yetki, ehliyet, hukuki yarar, gider avansı ve aynı davanın görülmüyor olması dava şartlarındandır. Mahkeme bunları her aşamada kendiliğinden araştırır.",
+      "Kesin olmayan yetki ve tahkim itirazı ise ilk itirazdır; cevap dilekçesinde söylenmezse dinlenmez."
+     ],
+     "ornek": "Aynı kişiler arasında aynı konuda süren bir dava varken ikinci kez açılan dava usulden reddedilir.",
+     "dikkat": "Görev ile kesin olmayan yetki ayrı gruplardadır."
+    },
+    {
+     "b": "Cevap",
+     "m": [
+      "127",
+      "128"
+     ],
+     "p": [
+      "Davalı iki hafta içinde cevap verir. Bu sürede hazırlamak çok zorsa bir kereye özgü en çok bir ay ek süre alabilir.",
+      "Cevap vermeyen davalı bütün vakıaları inkâr etmiş sayılır; davacı yine ispatla yükümlüdür."
+     ]
+    },
+    {
+     "b": "Ön inceleme ve sonrası",
+     "m": [
+      "137",
+      "141",
+      "186"
+     ],
+     "p": [
+      "Ön incelemede dava şartları bakılır, uyuşmazlık belirlenir, taraflar sulhe ya da arabuluculuğa teşvik edilir. Bu bitmeden tahkikata geçilmez.",
+      "Dilekçeler tamamlandıktan sonra iddia ve savunma genişletilemez; ıslah ve karşı tarafın açık izni bunun istisnasıdır."
+     ]
+    },
+    {
+     "b": "Islah, kısmi dava ve yeni düzen",
+     "m": [
+      "107",
+      "109",
+      "176",
+      "177"
+     ],
+     "p": [
+      "Islah, tarafın kendi usul işlemini düzeltmesidir. Aynı davada bir kez ve tahkikat bitene kadar yapılır.",
+      "Belirsiz alacak davası maddesi 2026'da kaldırılmıştır. Alacağının bir kısmını dava eden, tahkikat bitene kadar bir kez talebini artırabilir. Zamanaşımı artırılan kısımda da dava tarihinden kesilmiş sayılır."
+     ],
+     "ornek": "500.000 liralık alacağının 100.000 lirasını dava eden kişi, bilirkişi raporundan sonra ve tahkikat bitmeden talebini bir kez artırabilir.",
+     "dikkat": "Eski test kitaplarında belirsiz alacak davası hâlâ yazıyor olabilir."
+    },
+    {
+     "b": "Duruşmaya gelmemek, feragat, sulh",
+     "m": [
+      "150",
+      "307",
+      "308",
+      "309",
+      "310",
+      "313",
+      "315"
+     ],
+     "p": [
+      "İki taraf da gelmezse dosya işlemden kaldırılır; üç ay içinde yenilenmezse dava açılmamış sayılır.",
+      "Feragat davacının, kabul davalının işlemidir; izin gerektirmez, şarta bağlanmaz ve hüküm kesinleşinceye kadar yapılabilir. Sulh iki tarafın mahkeme önündeki sözleşmesidir ve şarta bağlanabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Aşamalar: dilekçeler, ön inceleme, tahkikat, sözlü yargılama, hüküm.",
+    "Dava şartlarını mahkeme her aşamada kendiliğinden araştırır.",
+    "Cevap süresi iki haftadır."
+   ],
+   "sinav": [
+    "Süresinde cevap vermeyen, ileri sürülen vakıaların tamamını inkâr etmiş sayılır (m.128).",
+    "İlk itirazlar yalnız kesin olmayan yetki ve tahkimdir; cevap dilekçesinde ileri sürülür (m.116, m.117).",
+    "Ek cevap süresi yazılı yargılamada en çok bir ay, basit yargılamada en çok iki haftadır (m.127, m.317).",
+    "Islah aynı davada bir kez, tahkikat bitene kadar yapılır (m.176, m.177).",
+    "İşlemden kaldırılan dosya üç ay içinde yenilenmezse dava açılmamış sayılır (m.150).",
+    "Feragat ve kabul, karşı tarafın iznine bağlı değildir (m.309).",
+    "Belirsiz alacak davası maddesi 16 Temmuz 2026'da kaldırıldı; kısmi davada talep tahkikat sonuna kadar bir kez artırılabilir (m.107, m.109)."
+   ],
+   "analiz": [
+    {
+     "m": "128",
+     "p": "Cevap vermemek davayı kabul etmek değildir. Davacı iddiasını yine ispat eder."
+    },
+    {
+     "m": "115",
+     "p": "Eksik dava şartı giderilebiliyorsa mahkeme önce kesin süre verir, hemen reddetmez."
+    },
+    {
+     "m": "309",
+     "p": "Feragat davacının, kabul davalının tek taraflı işlemidir. Sulh ise iki tarafın sözleşmesidir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Davayı bitiren taraf işlemleri",
+     "basliklar": [
+      "İşlem",
+      "Kim yapar?",
+      "Şarta bağlanır mı?"
+     ],
+     "satirlar": [
+      [
+       "Feragat",
+       "Davacı",
+       "Hayır"
+      ],
+      [
+       "Kabul",
+       "Davalı",
+       "Hayır"
+      ],
+      [
+       "Sulh",
+       "İki taraf birlikte",
+       "Evet, bağlanabilir"
+      ]
+     ]
+    },
+    {
+     "ad": "Yazılı ve basit yargılama",
+     "basliklar": [
+      "Ölçüt",
+      "Yazılı",
+      "Basit"
+     ],
+     "satirlar": [
+      [
+       "Cevap süresi",
+       "İki hafta",
+       "İki hafta"
+      ],
+      [
+       "Ek süre",
+       "En çok bir ay",
+       "En çok iki hafta"
+      ],
+      [
+       "İkinci dilekçeler",
+       "Var",
+       "Yok"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "128",
+     "f": "1",
+     "alinti": "vakıaların tamamını inkâr etmiş sayılır",
+     "anlam": "Cevap verilmezse."
+    },
+    {
+     "m": "115",
+     "f": "1",
+     "alinti": "davanın her aşamasında kendiliğinden araştırır",
+     "anlam": "Dava şartı."
+    },
+    {
+     "m": "176",
+     "f": "2",
+     "alinti": "ancak bir kez ıslah yoluna başvurabilir",
+     "anlam": "Islah."
+    },
+    {
+     "m": "107",
+     "f": "",
+     "alinti": "Mülga:16/7/2026-7589/19 md.",
+     "anlam": "Belirsiz alacak davası."
+    },
+    {
+     "m": "311",
+     "f": "1",
+     "alinti": "kesin hüküm gibi hukuki sonuç doğurur",
+     "anlam": "Feragat ve kabul."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hmk-dava-k1",
+     "deste": "sure",
+     "on": "Cevap süresi nedir?",
+     "arka": "İki hafta",
+     "m": "127"
+    },
+    {
+     "id": "hmk-dava-k2",
+     "deste": "kavram",
+     "on": "Cevap vermeyen davalı ne yapmış sayılır?",
+     "arka": "Vakıaların tamamını inkâr etmiş",
+     "m": "128"
+    },
+    {
+     "id": "hmk-dava-k3",
+     "deste": "sayi",
+     "on": "Bir davada kaç kez ıslah yapılır?",
+     "arka": "Bir",
+     "m": "176"
+    },
+    {
+     "id": "hmk-dava-k4",
+     "deste": "sure",
+     "on": "İşlemden kaldırılan dosya kaç ay içinde yenilenir?",
+     "arka": "Üç ay",
+     "m": "150"
+    },
+    {
+     "id": "hmk-dava-k5",
+     "deste": "kavram",
+     "on": "Feragat karşı tarafın iznini gerektirir mi?",
+     "arka": "Gerektirmez",
+     "m": "309"
+    },
+    {
+     "id": "hmk-dava-k6",
+     "deste": "kavram",
+     "on": "Sulh şarta bağlanabilir mi?",
+     "arka": "Bağlanabilir",
+     "m": "313"
+    },
+    {
+     "id": "hmk-dava-k7",
+     "deste": "kavram",
+     "on": "Sulh hukuk mahkemesinde hangi usul uygulanır?",
+     "arka": "Basit yargılama usulü",
+     "m": "316"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yazılı yargılamanın aşamaları",
+    "adimlar": [
+     {
+      "ad": "Dilekçeler",
+      "ayrinti": "Dava, cevap, ikinci dilekçeler"
+     },
+     {
+      "ad": "Ön inceleme",
+      "ayrinti": "Dava şartları, uyuşmazlığın belirlenmesi"
+     },
+     {
+      "ad": "Tahkikat",
+      "ayrinti": "Deliller incelenir"
+     },
+     {
+      "ad": "Sözlü yargılama",
+      "ayrinti": "Son sözler"
+     },
+     {
+      "ad": "Hüküm",
+      "ayrinti": "Karar açıklanır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Susan kabul etmez, inkâr eder."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Feragat davacıdan, kabul davalıdan."
+    }
+   ],
+   "tuzak": [
+    "Cevap vermemek kabul sayılmaz.",
+    "Görev, ilk itiraz değil dava şartıdır.",
+    "Eski kaynaklardaki belirsiz alacak davası maddesi artık yürürlükte değildir."
+   ]
+  },
+  {
+   "id": "ispat",
+   "ad": "İspat, kanun yolları ve geçici koruma",
+   "dk": 40,
+   "maddeler": [
+    "187",
+    "188",
+    "189",
+    "190",
+    "199",
+    "204",
+    "266",
+    "303",
+    "326",
+    "345",
+    "350",
+    "361",
+    "363",
+    "367",
+    "389",
+    "390",
+    "392",
+    "393",
+    "397",
+    "400"
+   ],
+   "amac": "İspat yükünü, istinaf ve temyiz sürelerini, ihtiyati tedbirin şartlarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Neyi, kim ispat eder?",
+     "m": [
+      "187",
+      "188",
+      "190"
+     ],
+     "p": [
+      "Yalnız çekişmeli ve sonucu etkileyen vakıalar ispat edilir. Vakıadan kendi lehine hak çıkaran, onu ispat eder.",
+      "Mahkeme önündeki ikrar vakıayı çekişmeli olmaktan çıkarır; maddi hata dışında ikrardan dönülmez."
+     ],
+     "ornek": "Davacı borç verdiğini, davalı bu borcu ödediğini ileri sürüyorsa ödemeyi davalı ispat eder."
+    },
+    {
+     "b": "Deliller",
+     "m": [
+      "189",
+      "199",
+      "204",
+      "266"
+     ],
+     "p": [
+      "Yazı, fotoğraf, ses kaydı ve elektronik veri belge sayılır. Hukuka aykırı elde edilen delil kullanılamaz.",
+      "Özel ya da teknik bilgi gereken konuda bilirkişiye başvurulur; hukuki soruyu hâkim kendisi çözer."
+     ],
+     "ornek": "Gümrük memurunun görevi içinde usulüne uygun düzenlediği tutanak, aksi ispat edilene kadar kesin delil sayılır."
+    },
+    {
+     "b": "Hüküm ve giderler",
+     "m": [
+      "303",
+      "326"
+     ],
+     "p": [
+      "Aynı taraflar, aynı sebep ve aynı konu hakkında kesinleşmiş hüküm varsa yeniden dava açılamaz. Yargılama gideri kural olarak aleyhine hüküm verilene yükletilir; iki taraf kısmen haklıysa haklılık oranında bölünür."
+     ]
+    },
+    {
+     "b": "İstinaf ve temyiz",
+     "m": [
+      "345",
+      "350",
+      "361",
+      "363"
+     ],
+     "p": [
+      "İlk derece kararına karşı bölge adliye mahkemesine, onun temyiz edilebilen kararına karşı Yargıtaya gidilir. Her ikisinde süre tebliğden itibaren iki haftadır.",
+      "Başvuru icrayı durdurmaz. Kanun yararına temyiz, kesinleşmiş kararın hukuki sonuçlarını ortadan kaldırmaz."
+     ],
+     "dikkat": "Parasal sınırlar her yıl değişir; güncel tutar ayrıca kontrol edilir."
+    },
+    {
+     "b": "İhtiyati tedbir ve delil tespiti",
+     "m": [
+      "389",
+      "390",
+      "392",
+      "393",
+      "397",
+      "400"
+     ],
+     "p": [
+      "Hakkın elde edilmesi zorlaşacaksa ya da gecikme ciddi zarar doğuracaksa tedbir istenir. Karşı taraf acele hâlde dinlenmeyebilir.",
+      "Kararın uygulanması bir hafta içinde istenir. Dava henüz açılmamışsa, uygulama isteminden itibaren iki hafta içinde açılır; aksi hâlde tedbir kalkar.",
+      "Kaybolacak delil için dava açılmadan önce de delil tespiti istenebilir."
+     ]
+    }
+   ],
+   "temel": [
+    "İspat yükü, vakıadan kendi lehine hak çıkaran taraftadır.",
+    "İstinaf ve temyiz süresi iki haftadır.",
+    "Tedbir isteyen, haklılığını yaklaşık olarak ispat eder."
+   ],
+   "sinav": [
+    "Hukuka aykırı elde edilen delil dikkate alınmaz (m.189).",
+    "Herkesçe bilinen ve ikrar edilen vakıalar çekişmeli sayılmaz (m.187).",
+    "Hukuki bilgiyle çözülecek konuda bilirkişiye gidilmez (m.266).",
+    "İstinafa ya da temyize başvurmak kural olarak icrayı durdurmaz (m.350, m.367).",
+    "Kişiler ve aile hukuku ile taşınmazın aynına ilişkin kararlar kesinleşmeden yerine getirilmez (m.350).",
+    "Tedbirin uygulanması bir hafta içinde istenir (m.393).",
+    "Dava öncesi tedbirde, uygulama isteminden başlayarak iki hafta içinde dava açılır (m.397)."
+   ],
+   "analiz": [
+    {
+     "m": "190",
+     "p": "Alacaklı borcun doğduğunu, borçlu ise ödediğini ispat eder. Her biri kendi lehine sonuç doğuran vakıayı taşır."
+    },
+    {
+     "m": "392",
+     "p": "Teminat, haksız tedbirden doğabilecek zararı karşılamak içindir. Resmî belge ya da kesin delil varsa mahkeme gerekçesini yazarak almayabilir."
+    },
+    {
+     "m": "303",
+     "p": "Kesin hüküm için taraflar, dava sebebi ve konu aynı olmalıdır. Biri farklıysa yeni dava açılabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İhtiyati tedbirde süreler",
+     "basliklar": [
+      "Adım",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Uygulamanın istenmesi",
+       "Bir hafta"
+      ],
+      [
+       "Esas davanın açılması",
+       "İki hafta"
+      ],
+      [
+       "Teminat için tazminat davası",
+       "Bir ay"
+      ]
+     ]
+    },
+    {
+     "ad": "Belgelerin gücü",
+     "basliklar": [
+      "Belge",
+      "Gücü"
+     ],
+     "satirlar": [
+      [
+       "İlam ve düzenleme şeklindeki noter senedi",
+       "Sahteliği ispat edilene kadar kesin delil"
+      ],
+      [
+       "Yetkili memurun usulünce düzenlediği belge",
+       "Aksi ispat edilene kadar kesin delil"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "190",
+     "f": "1",
+     "alinti": "kendi lehine hak çıkaran tarafa aittir",
+     "anlam": "İspat yükü."
+    },
+    {
+     "m": "345",
+     "f": "1",
+     "alinti": "İstinaf yoluna başvuru süresi iki haftadır",
+     "anlam": "İstinaf."
+    },
+    {
+     "m": "189",
+     "f": "2",
+     "alinti": "Hukuka aykırı olarak elde edilmiş olan deliller",
+     "anlam": "Delil yasağı."
+    },
+    {
+     "m": "390",
+     "f": "3",
+     "alinti": "yaklaşık olarak ispat etmek zorundadır",
+     "anlam": "Tedbir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hmk-ispat-k1",
+     "deste": "sure",
+     "on": "İstinaf süresi nedir?",
+     "arka": "İki hafta",
+     "m": "345"
+    },
+    {
+     "id": "hmk-ispat-k2",
+     "deste": "sure",
+     "on": "Temyiz süresi nedir?",
+     "arka": "İki hafta",
+     "m": "361"
+    },
+    {
+     "id": "hmk-ispat-k3",
+     "deste": "kavram",
+     "on": "İspat yükü kimdedir?",
+     "arka": "Vakıadan kendi lehine hak çıkaranda",
+     "m": "190"
+    },
+    {
+     "id": "hmk-ispat-k4",
+     "deste": "sure",
+     "on": "Tedbirin uygulanması ne kadar sürede istenir?",
+     "arka": "Bir hafta",
+     "m": "393"
+    },
+    {
+     "id": "hmk-ispat-k5",
+     "deste": "kavram",
+     "on": "İstinaf icrayı durdurur mu?",
+     "arka": "Kural olarak durdurmaz",
+     "m": "350"
+    },
+    {
+     "id": "hmk-ispat-k6",
+     "deste": "kavram",
+     "on": "Memurun usulünce düzenlediği belge ne zamana kadar kesin delildir?",
+     "arka": "Aksi ispat edilene kadar",
+     "m": "204"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Dava öncesi ihtiyati tedbir",
+    "adimlar": [
+     {
+      "ad": "Talep",
+      "ayrinti": "Görevli ve yetkili mahkemeden"
+     },
+     {
+      "ad": "Yaklaşık ispat",
+      "ayrinti": "Haklılık gösterilir"
+     },
+     {
+      "ad": "Teminat",
+      "ayrinti": "Kural olarak alınır"
+     },
+     {
+      "ad": "Uygulama",
+      "ayrinti": "Bir hafta içinde istenir"
+     },
+     {
+      "ad": "Dava",
+      "ayrinti": "İki hafta içinde açılır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Hak çıkaran ispat eder."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Bir hafta uygula, iki hafta dava aç."
+    }
+   ],
+   "tuzak": [
+    "Tedbirde tam ispat değil yaklaşık ispat aranır.",
+    "İstinaf başvurusu tek başına icrayı durdurmaz.",
+    "Sulh görüşmesindeki ikrar tarafı bağlamaz."
+   ]
+  }
+ ]
+}

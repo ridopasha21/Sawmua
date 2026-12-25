@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye hukuk muhakemeleri, icra ve iflas, ticari kalite, sivil savunma ve iç kontrol dersleri
+
+- Beş yeni ders: 6100 sayılı Hukuk Muhakemeleri Kanunu, 2004 sayılı İcra ve İflas Kanunu, Ticari Kalite Denetimi Tebliği (2026/21), Sivil Savunma ile İlgili Şahsi Mükellefiyet, Tahliye ve Seyrekleştirme Tüzüğü, Kamu İç Kontrol Standartları Tebliği.
+- 11 konu, 59 soru. Akademi’de artık 209 ders, 2827 soru var.
+- İlanda 2025/21 sayılı ticari kalite tebliği yazılıdır; ders onun yerine geçen 2026/21 sayılı Tebliğ’den hazırlandı.
+- İç kontrol dersinde madde olarak görünen sayı standart numarasıdır. Resmî metin maddelere değil standartlara ayrıldığı için elle bölündü.
+
 ## 25.12.2026: Akademi’ye istatistik programı, afet müdahale, trafik ve borçlar hukuku
 
 - Dört yeni ders: Resmî İstatistik Programı Yönetmeliği, Afet ve Acil Durum Müdahale Hizmetleri Yönetmeliği, Karayolları Trafik Yönetmeliği ve 6098 sayılı Türk Borçlar Kanunu.

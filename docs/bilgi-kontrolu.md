@@ -238,3 +238,8 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `afadmudahale` Afet Müdahale Hizmetleri Yönetmeliği | – | |
 | `trafikyon` Karayolları Trafik Yönetmeliği (seçilmiş maddeler) | – | |
 | `tbk` 6098 sayılı Türk Borçlar Kanunu (seçilmiş maddeler) | – | |
+| `hmk` Hukuk Muhakemeleri Kanunu (seçilmiş maddeler) | – | |
+| `iik` İcra ve İflas Kanunu (seçilmiş maddeler) | – | |
+| `ticarikalite` Ticari Kalite Denetimi Tebliği (2026/21) | – | |
+| `savunmayukum` Sivil Savunma Mükellefiyet ve Tahliye Tüzüğü (seçilmiş maddeler) | – | |
+| `ickontrol` Kamu İç Kontrol Standartları Tebliği | – | |
