@@ -27,7 +27,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 
 **Genel**
 - Memur başka siteye ihtiyaç duymasın; bir koda ait her şey tek ekranda, ama iç içe girip karmaşıklaşmadan.
-- Göz yormayan sakin renkler; ana sayfa kalabalık olmasın. Ana sayfada gündem ve değişiklik listesi değil, kullanım anlatımı dursun. İhracat ve Transit kartları yataydır (26.12.2026).
+- Göz yormayan sakin renkler; ana sayfa kalabalık olmasın. Ana sayfada gündem ve değişiklik listesi değil, kullanım anlatımı dursun. Muayene kartlarının hepsi aynı boydadır (26.12.2026).
 - Madde numarası tek başına yazılmaz; hükmün ne dediği görünür ya da dokununca açılır. Öğretici bölümlerde dayanak, ilgili işlemin yanında ve muayenede nasıl uygulandığıyla durur.
 - Çalışmayan özellik çalışıyor gibi, serbest metin analizi yapay zekâ gibi gösterilmez.
 - Site genelinde hata bildirme bölümü bulunur. GTİP tanıtım sayfası gizlidir; o istemeden açılmaz.

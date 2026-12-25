@@ -94,6 +94,3 @@
 .dayanisma .dayanisma-son{margin-top:22px;color:#f2c46d;font-weight:700;text-wrap:balance}
 @media(max-width:760px){.dayanisma{grid-template-columns:1fr}.dayanisma img{height:auto;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}.dayanisma-soz{padding:4px 24px 30px}}
 @media print{.dayanisma{display:none}}
-/* Uzun adlı bölümler yatay kart: telefonda tam satır, geniş ekranda iki sütun. */
-.home-section .mua-grup .tool-deck{grid-auto-flow:dense}.home-section .mua-grup .tool-card.yatay{grid-column:span 2}
-@media(max-width:640px){.home-section .mua-grup .tool-card.yatay{grid-column:1/-1}}
