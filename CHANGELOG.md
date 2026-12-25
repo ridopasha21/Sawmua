@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’de iki yeni ders: sosyal medya etiği ve dış ticaret istatistikleri
+
+- Akademi’ye iki yeni ders eklendi: Sosyal Medya Etik İlkeleri (Kamu Görevlileri Etik Kurulunun 2021/81 sayılı ilke kararı, 14 soru) ve Dış Ticaret İstatistikleri Metaverisi (TÜİK, 18 soru). Toplam 258 ders, 3.584 soru var.
+- TÜİK yayını çoğaltmayı yasakladığı için metni kopyalanmadı; bilgiler kendi cümlelerimizle özetlendi ve “özet” diye gösteriliyor.
+
 ## 25.12.2026: Akademi’de beş derse 39 yeni soru
 
 - Akademi’de beş derse 39 yeni soru eklendi: Görevde Yükselme (12), Döner Sermaye (8), Konteyner (7), Hariçte İşleme (7), Ön Ödeme (5). Toplam 3.552 soru var.

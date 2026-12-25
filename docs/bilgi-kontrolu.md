@@ -290,3 +290,5 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `ithalatliste` İthalat Rejimi Kararı Eki Listeler | – | |
 | `inkilap` İnkılap Kanunları | – | |
 | `spkilavuz` Stratejik Planlama Kılavuzu | – | |
+| `sosyalmedya` Sosyal Medya Etik İlkeleri | – | |
+| `disticaretist` Dış Ticaret İstatistikleri Metaverisi | – | |
