@@ -25,6 +25,13 @@ test('Mevzuat soruları: seçenekler farklı, sorular tekil, her konu bir tura y
   SURE_GRUPLARI.forEach((k, i) => assert.ok(sureHavuzu(i).length >= 10, k));
   assert.equal(maddeSorulari(10, tohum(3)).length, 10); assert.equal(sureSorulari(10, tohum(3)).length, 10);
 });
+test('“Hangi madde, neden?”: olay açık bir soruyla biter; soru ve sonuçlar madde kısaltmasına yaslanmaz', () => {
+  for (const x of MADDE_IKILEM) {
+    assert.ok(x.olay.endsWith('?'), x.olay); assert.notEqual(x.dogru[1], x.yanlis[1], x.olay);
+    for (const m of [x.olay, x.dogru[1], x.yanlis[1]]) assert.doesNotMatch(m, /\b(GK|KMK|GY)\b|\bm\.\d/, m);
+    for (const [m] of [x.dogru, x.yanlis]) assert.match(m, /^(GK|KMK|Karar) m\.\d/, m);
+  }
+});
 test('Bilinen mevzuat sorusu sona kalır', () => {
   const ilk = maddeSorulari(10, tohum(5)).map(x => x.olay);
   assert.ok(!maddeSorulari(10, tohum(5), -1, ilk).some(x => ilk.includes(x.olay)));

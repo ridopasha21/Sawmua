@@ -273,4 +273,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Hata bildirme (24.12.2026):** Bütün sayfaların altında, hata görenlerin r.kardas@ticaret.gov.tr adresine yazabileceği güzel bir dille anlatılsın. (yapıldı)
 - **Menşe (24.12.2026):** Taşıt ve Yolcu gibi öğretici bir bölüm olsun; menşe belgeleri, çapraz kümülasyon ve serbest ticaret anlaşmaları ithalat ve ihracat için anlatılsın. (yapıldı: `mense/`)
 - **Gümrük kıymeti (24.12.2026):** Taşıt ve Yolcu gibi, kıymeti de baştan sona öğreten bir bölüm olsun. (yapıldı: `kiymet/`)
+- **Oyun soruları (25.12.2026):** “Hangi madde, neden?” oyununda ne sorulduğu anlaşılmıyor; bu sorular düzeltilsin, öteki oyunların soruları da gözden geçirilsin. (yapıldı)
 - **KEMT çıktısı (25.12.2026):** “Ek notlar” kutusunun altında KDV ile ilgili not olmasın. (yapıldı)
