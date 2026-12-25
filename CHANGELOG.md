@@ -1,9 +1,8 @@
 # Değişiklik geçmişi
 
-## 25.12.2026: 2026 vergi dönemi arşive alındı (yıl geçişinin 0. adımı, taslak)
+## 25.12.2026: Akademi’ye 11 ihracat sorusu
 
-- `node scripts/donem-arsivle.mjs 2026` çalıştırıldı: 2026'nın kod listesi, TGTC değişiklik kaydı, ÖTV/KDV listesi ve GV/İGV ülke tabloları `data/arsiv/2026/` altına kopyalandı; `data/donemler.js` 2026 dönemini oradan okuyor. İçerik değişmedi, oranlar aynı.
-- `tests/donemler.test.js`: yıl geçişi provası, son yıl zaten arşivdeyse arşiv betiğini yeniden çalıştırmıyor.
+- Akademi’ye 11 yeni özgün soru eklendi: İhracı Yasak ve Ön İzne Bağlı Mallar (6), İhracı Kayda Bağlı Mallar (3) ve İhracat Rejimi Kararı (2). Toplam 3.621 soru, 258 ders.
 
 ## 25.12.2026: Akademi’ye 26 yeni soru
 
