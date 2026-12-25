@@ -26,10 +26,14 @@ jobs:
           node-version: 22
       - run: npm run test:unit
 
-  tarayici:
-    name: Tarayıcı testleri
+  tarayici-parca:
+    name: Tarayıcı parçası ${{ matrix.parca }}/4
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -38,13 +42,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e -- --reporter=github,html
+      - run: npm run test:e2e -- --fully-parallel --shard=${{ matrix.parca }}/4 --reporter=github,html
       - name: Hata raporunu sakla
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: tarayici-hata-raporu
+          name: tarayici-hata-raporu-${{ matrix.parca }}
           path: |
             playwright-report/
             test-results/
           retention-days: 7
+
+  # Kural setindeki zorunlu test adı budur: dört parçanın hepsi geçmeden geçmez.
+  tarayici:
+    name: Tarayıcı testleri
+    needs: tarayici-parca
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "$SONUC" = success
+        env:
+          SONUC: ${{ needs.tarayici-parca.result }}

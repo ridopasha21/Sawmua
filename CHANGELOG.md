@@ -9,9 +9,23 @@
 - Mevzuat’a iki belge eklendi: “4458 Sayılı Gümrük Kanununa Göre Tasfiye Edilecek Bazı Eşyaya Uygulanacak Ek Mali Yükümlülük Esaslarının Düzenlenmesi Hakkında Karar” (Karar Sayısı: 12153) ve 5015 sayılı Petrol Piyasası Kanunu’na göre 2027 yılında uygulanacak idari para cezaları hakkında Tebliğ. İkisi de 25.12.2026 tarihli ve 33471 sayılı Resmî Gazete’de yayımlandı.
 - Petrol Piyasası Kanunu’nun metni yenilendi: sonundaki ceza tablosu 2027 tutarlarını gösteriyor.
 
+## 26.12.2026: Testler ve bavul kurulumu hızlandı
+
+- Bavul Röntgeni’nde bavul yaklaşık üçte bir daha kısa sürede hazırlanıyor; görüntü ve eşya yerleşimi değişmedi.
+- Birim testleri yarı sürede bitiyor (34 saniyeden 16 saniyeye). Tarayıcı testleri GitHub’da dört parçaya bölünüp aynı anda çalışıyor; dördü de geçmeden değişiklik yayına alınmıyor. Hiçbir test kaldırılmadı.
+- Tarayıcı testleri sunucuda tek komutla başlıyor: `scripts/e2e.sh`.
+
 ## 25.12.2026: Akademi’ye 25 yeni soru
 
 - Akademi’ye 25 yeni özgün soru eklendi: boru hattı ve elektrik teliyle gelen eşya, antrepoda akaryakıt karıştırma, tarife bilgisi, TAREKS, yurt dışı yüklenme senedi, kurumlar arası geçici görevlendirme, şirket ve marka alım desteği, yurt dışı tanıtım desteği. Toplam 3.669 soru, 258 ders.
+
+## 26.12.2026: Çalışma notları sadeleşti
+
+- Yardımcıların okuduğu talimat ve istek dosyaları kısaltıldı, çelişen kurallar netleşti; eski metinler `docs/arsiv/` içinde. Sitede değişiklik yok.
+
+## 26.12.2026: Ana sayfada İhracat ve Transit kartları yatay
+
+- Muayene grubundaki İhracat ve Özel Gümrük Rejimleri ile Transit Muayenesi ve NCTS kartları telefonda tam satır, bilgisayarda iki sütun genişliğinde duruyor. Uzun adlar alt alta bölünmüyor.
 
 ## 25.12.2026: Oyun soruları daha anlaşılır
 
@@ -22,6 +36,14 @@
 ## 25.12.2026: Akademi’nin kısa derslerine 23 soru
 
 - Akademi’de soru sayısı az olan dokuz kısa derse 23 yeni özgün soru eklendi: vekâlet ücreti dağıtımı, işlenmiş tarım ürünleri tahlili, ozon tabakasını incelten maddelerin ihracı, akreditasyon, ihtisas serbest bölgeleri, UR-GE, ticaret heyetleri, memur eğitimi planı ve tarife izahnamesi. Toplam 3.644 soru, 258 ders.
+
+## 25.12.2026: İhracat ve Özel Gümrük Rejimleri bölümü yeniden yazıldı
+
+- Bölümde artık 17 konu var: kesin ihracat, fiilî çıkış ve kapanış, düzeltme ve iptal, dahilde işlemenin dört aşaması (giriş, üretim, kapatma ve teminat, süre aşımı ve ihlal), hariçte işleme, tamir ve garanti, geçici ihracat, geri gelen eşya, zati eşya, bedelsiz ihracat, konsinye, ticari kiralama, ihracat sayılan satışlar ve yerinde gümrükleme.
+- “İşlem Rehberi” sırayla soru sorar, işlemi bulur ve o işlemin kontrol listesini, belgelerini ve dayanaklarını açar. Hiçbir satır kendiliğinden işaretlenmez.
+- 45 çözümlü olay, 30 soru-cevap ve 41 yeni test sorusu eklendi. İki işlem yan yana karşılaştırılabilir, 12 sürenin son günü hesaplanır, altı belge örneği üzerinden nereye bakılacağı gösterilir.
+- Metindeki her madde numarasına basınca resmî metni açılır. İşlem tarihinden sonra değişen maddeler ayrıca uyarılır.
+- Gümrük Kanunu’nda birinci fıkrası bitişik yazılan maddeler de artık fıkra fıkra açılıyor; anılan fıkra bütün bölümlerde tek başına gösterilir.
 
 ## 25.12.2026: Transit Muayenesi ve NCTS bölümü yeniden yazıldı
 

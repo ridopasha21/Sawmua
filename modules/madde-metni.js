@@ -27,9 +27,9 @@ export function metinAnahtari(ref) {
   return k && m ? { anahtar: `${k}:${m[1]}`, fikra: m[2] ? Number(m[2]) : null } : null;
 }
 
-/** Madde metnini fıkralara böler: “(1) … (2) …” ya da Gümrük Kanunundaki “1. … 2. …” düzeni. Numaralar sırayla gelmezse bölmez. */
+/** Madde metnini fıkralara böler: “(1) … (2) …” ya da Gümrük Kanunundaki “1. … 2. …” düzeni. Numaradan sonra boşluk bırakılmamış olabilir (“1.Gümrük”). Numaralar sırayla gelmezse bölmez. */
 export function fikralar(metin) {
-  const aday = [...metin.matchAll(/(?:^|\s)(\((\d{1,2})\)|(\d{1,2})\s?\.)\s/g)];
+  const aday = [...metin.matchAll(/(?:^|\s)(\((\d{1,2})\)|(\d{1,2})\s?\.)(?=\s|[A-ZÇĞİÖŞÜ(])/g)];
   const parca = []; let beklenen = 1, tur = null;
   for (const m of aday) {
     const n = Number(m[2] ?? m[3]); const t = m[2] ? 'parantez' : 'nokta';
