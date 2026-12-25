@@ -307,6 +307,10 @@ DERS = [
     (r'ticaret denetmenliği yönetmeliği', 'denetmenlik'),
     (r'ticaret uzmanlığı yönetmeliği', 'uzmanlik'),
     (r'tüketici hakem heyeti raportörlüğü', 'raportor'),
+    (r'2022-2026 resm', 'istatprogram'),
+    (r'afet ve acil durum müdahale hizmetleri', 'afadmudahale'),
+    (r'karayolları trafik yönetmeliği', 'trafikyon'),
+    (r'6098 sayılı', 'tbk'),
 ]
 
 

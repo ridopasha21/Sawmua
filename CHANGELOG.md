@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye istatistik programı, afet müdahale, trafik ve borçlar hukuku
+
+- Dört yeni ders: Resmî İstatistik Programı Yönetmeliği, Afet ve Acil Durum Müdahale Hizmetleri Yönetmeliği, Karayolları Trafik Yönetmeliği ve 6098 sayılı Türk Borçlar Kanunu.
+- 9 konu, 45 soru. Akademi’de artık 204 ders, 2768 soru var.
+- Trafik Yönetmeliği ve Borçlar Kanunu dersleri seçilmiş maddeleri işler; ders adında yazılıdır.
+
 ## 25.12.2026: Akademi’ye sayaç işlemleri, denetmenlik, uzmanlık ve raportörlük
 
 - Dört yeni ders: Sayaç İşlemleri Tebliği (Seri 1), Ticaret Denetmenliği Yönetmeliği, Ticaret Uzmanlığı Yönetmeliği ve Tüketici Hakem Heyeti Raportörlüğü Yönetmeliği.
