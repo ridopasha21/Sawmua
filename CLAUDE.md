@@ -40,15 +40,7 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 - Depo: `ridopasha21/Sawmua`. Yeni iş için: `git fetch origin main && git checkout -B <dal> origin/main`.
 - Birim testleri: `npm run test:unit`. İki test takımı da her PR'da ve `main`'de GitHub Actions'ta çalışır (`.github/workflows/testler.yml`). Tarayıcı testleri `e2e/ortak.js`'teki sabit günde koşar; yeni test `test` ve `expect`'i oradan alır.
 - GV ve İGV yıl başına ayrı dosyadadır (`data/gumruk-YYYY.js`, liste `data/gumruk-donemleri.js`); eski yılın dosyası silinmez.
-- Tarayıcı testleri (Playwright yüklü ama paket bağlantısı yoksa köprü):
-  ```sh
-  P=$(npm root -g)/playwright   # ya da /opt/npm-tools/node_modules/playwright
-  mkdir -p node_modules/@playwright/test && ln -sfn $P node_modules/playwright
-  printf "export * from 'playwright/test';\nexport { default } from 'playwright/test';\n" > node_modules/@playwright/test/index.mjs
-  printf "module.exports = require('playwright/test');\n" > node_modules/@playwright/test/index.js
-  printf '{"name":"@playwright/test","version":"0.0.0-kopru","exports":{".":{"import":"./index.mjs","require":"./index.js"}}}\n' > node_modules/@playwright/test/package.json
-  node $P/cli.js test; rm -rf node_modules test-results playwright-report
-  ```
+- Tarayıcı testleri: `scripts/e2e.sh` (hepsi, yaklaşık 4 dakika) ya da `scripts/e2e.sh sorf kemt` (yalnız adı uyan dosyalar). Playwright bağlantısını kendisi kurar ve kaldırır. İtmeden önce birim testleri ve dokunulan bölümün tarayıcı testleri yerelde koşar; tam takım PR'da GitHub'da koşar, orada geçmeden birleştirilmez. Aynı takım yerelde bir daha beklenmez; ortak dosyaya (`panel.css` gibi) dokunulduysa yerelde de hepsi koşar.
 - PR ve birleştirme (`gh` vekil üzerinden çalışır; Actions yolları kapalı):
   ```sh
   N=$(gh api repos/ridopasha21/Sawmua/pulls -f title='…' -f head=<dal> -f base=main -F body=@pr.md --jq .number)

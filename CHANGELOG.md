@@ -5,6 +5,12 @@
 - Mevzuat’a iki belge eklendi: “4458 Sayılı Gümrük Kanununa Göre Tasfiye Edilecek Bazı Eşyaya Uygulanacak Ek Mali Yükümlülük Esaslarının Düzenlenmesi Hakkında Karar” (Karar Sayısı: 12153) ve 5015 sayılı Petrol Piyasası Kanunu’na göre 2027 yılında uygulanacak idari para cezaları hakkında Tebliğ. İkisi de 25.12.2026 tarihli ve 33471 sayılı Resmî Gazete’de yayımlandı.
 - Petrol Piyasası Kanunu’nun metni yenilendi: sonundaki ceza tablosu 2027 tutarlarını gösteriyor.
 
+## 26.12.2026: Testler ve bavul kurulumu hızlandı
+
+- Bavul Röntgeni’nde bavul yaklaşık üçte bir daha kısa sürede hazırlanıyor; görüntü ve eşya yerleşimi değişmedi.
+- Birim testleri yarı sürede bitiyor (34 saniyeden 16 saniyeye). Tarayıcı testleri GitHub’da dört parçaya bölünüp aynı anda çalışıyor; dördü de geçmeden değişiklik yayına alınmıyor. Hiçbir test kaldırılmadı.
+- Tarayıcı testleri sunucuda tek komutla başlıyor: `scripts/e2e.sh`.
+
 ## 25.12.2026: Akademi’ye 25 yeni soru
 
 - Akademi’ye 25 yeni özgün soru eklendi: boru hattı ve elektrik teliyle gelen eşya, antrepoda akaryakıt karıştırma, tarife bilgisi, TAREKS, yurt dışı yüklenme senedi, kurumlar arası geçici görevlendirme, şirket ve marka alım desteği, yurt dışı tanıtım desteği. Toplam 3.669 soru, 258 ders.
