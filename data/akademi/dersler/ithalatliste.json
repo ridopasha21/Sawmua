@@ -1,0 +1,225 @@
+{
+ "id": "ithalatliste",
+ "ad": "İthalat Rejimi Kararı Eki Listeler",
+ "kisa": "İthalat Listeleri",
+ "belge": "20.5.3350",
+ "aciklama": "I’den VII’ye kadar listeler, tercihli tarife ve toplu konut fonu nasıl okunur?",
+ "konular": [
+  {
+   "id": "liste",
+   "ad": "Listeler ve toplu konut fonu",
+   "dk": 20,
+   "maddeler": [
+    "9",
+    "10"
+   ],
+   "amac": "Bir eşya için hangi listeye bakılacağını ve listeler çakışınca ne yapılacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "Oran nerede yazılı?",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Karar’ın kendi maddelerinde oran yoktur. Maddeler hangi listeye bakılacağını ve listeler çakışırsa ne yapılacağını söyler; oranlar ekli yedi listededir."
+     ],
+     "dikkat": "Listeler sık değişir. İşlemde yükümlülüğün doğduğu gün geçerli olan listeye bakılır."
+    },
+    {
+     "b": "Düşük oran kuralı",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "II sayılı listedeki eşya V veya VI sayılı listede de olabilir. Bu durumda üç listedeki oranlar yan yana konur ve düşük olan alınır."
+     ],
+     "ornek": "Oran II’de %6,5, V’te %0 ise %0 uygulanır. V’teki oran %8 olsaydı II’deki %6,5 geçerli kalırdı."
+    },
+    {
+     "b": "VII sayılı liste: kullanım şartı",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Bu listede eşyanın yanında bir de üretilecek ürün yazılıdır. Eşya I sayılı liste kapsamında olmalı ve o ürünün imalinde kullanılmalıdır.",
+      "Oran kullanım yerine bağlı olduğundan nihai kullanım hükümleri uygulanır; gümrük eşyanın gerçekten o üretime gittiğini izler."
+     ]
+    },
+    {
+     "b": "Tercihli ülke ve hariç sektör",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Türkiye gelişme yolundaki ülkelere tek taraflı indirim tanır. Bu oranlar II sayılı listenin GTS sütunlarındadır, ülkeler EK-1’de sayılır.",
+      "Bir ülkenin bazı sektörleri hariç tutulabilir. O sektörün eşyasında ülke tercihsiz ülke gibi düşünülür: Diğer Ülkeler sütunu ile V ve VI’daki oranlardan düşük olan uygulanır."
+     ]
+    },
+    {
+     "b": "Toplu konut fonu",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "III sayılı listede bazı satırlarda T1 veya T2 işareti vardır. Fonun tutarı eşyanın bileşimine göre değişir. Tahlil sonucu Tablo 1’de bir kod verir, Tablo 2 o kodun tutarını gösterir.",
+      "Tutar, gümrük yükümlülüğünün doğduğu tarihe göre belirlenir. Mevzuatta toplu konut fonu denen yerler artık ek mali yükümlülük olarak okunur."
+     ]
+    }
+   ],
+   "temel": [
+    "Vergi oranları ve toplu konut fonu I–VII sayılı ekli listelerdedir.",
+    "III sayılı liste işlenmiş tarım ürünleridir.",
+    "VII sayılı listedeki oran nihai kullanım şartına bağlıdır."
+   ],
+   "sinav": [
+    "II ile V veya VI çakışırsa düşük oran uygulanır (9/1).",
+    "VII sayılı liste, I sayılı liste kapsamındaki eşya içindir (9/2).",
+    "Tek taraflı tercihli tarife II sayılı listenin GTS sütunlarındadır (9/3).",
+    "T1 ve T2 işaretli eşyada tahlil sonucuna göre fon bulunur (9/4).",
+    "Toplu konut fonuna yapılan atıflar ek mali yükümlülüğe yapılmış sayılır (10/4)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "VII sayılı listedeki oran eşyanın kendisine değil, kullanılacağı ürüne bağlıdır. Eşya listede görülse bile başka üretimde kullanılacaksa bu orandan yararlanılmaz."
+    },
+    {
+     "m": "9",
+     "p": "Tahlil önce bileşimi, bileşim Tablo 1’deki kodu, kod da Tablo 2’deki fon tutarını verir. Tahlil yapılmadan fon tutarı bulunamaz."
+    },
+    {
+     "m": "9",
+     "p": "Ülke tercihli listede olsa bile sektörü hariç tutulmuş olabilir. O zaman ülkenin tercihli sütunu değil, Diğer Ülkeler sütunu ile V ve VI sayılı listedeki oranlardan düşük olan uygulanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Listeler çakışınca",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "II ile V veya VI’da aynı eşya",
+       "Düşük oran"
+      ],
+      [
+       "I kapsamında ve VII’de aynı eşya",
+       "Belirtilen ürünün imalinde kullanılırsa VII’deki oran"
+      ],
+      [
+       "Hariç sektördeki tercihli ülke eşyası",
+       "D.Ü. sütunu, V ve VI’dan düşük olanı"
+      ],
+      [
+       "III’te T1 veya T2 işareti",
+       "Tahlil, Tablo 1, Tablo 2"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "daha düşük olanı uygulanır",
+     "anlam": "Çakışma."
+    },
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "ürünlerin imalinde kullanılmak kaydıyla",
+     "anlam": "VII sayılı liste."
+    },
+    {
+     "m": "9",
+     "f": "4",
+     "alinti": "tahlil sonuçlarına göre",
+     "anlam": "III sayılı liste."
+    },
+    {
+     "m": "10",
+     "f": "4",
+     "alinti": "ek mali yükümlülüğe yapılmış sayılır",
+     "anlam": "Fonun yeni adı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ithalatliste-liste-k1",
+     "deste": "sayi",
+     "on": "Karar’ın 9. maddesinde vergi oranı için kaç ekli liste sayılır?",
+     "arka": "Yedi",
+     "m": "9"
+    },
+    {
+     "id": "ithalatliste-liste-k2",
+     "deste": "kavram",
+     "on": "İşlenmiş tarım ürünleri hangi listededir?",
+     "arka": "III sayılı liste",
+     "m": "9"
+    },
+    {
+     "id": "ithalatliste-liste-k3",
+     "deste": "kavram",
+     "on": "Nihai kullanıma bağlı indirimli oran hangi listededir?",
+     "arka": "VII sayılı liste",
+     "m": "9"
+    },
+    {
+     "id": "ithalatliste-liste-k4",
+     "deste": "kavram",
+     "on": "Hangi listede “GTS Ülkeleri” bölümü vardır?",
+     "arka": "II sayılı liste",
+     "m": "9"
+    },
+    {
+     "id": "ithalatliste-liste-k5",
+     "deste": "kavram",
+     "on": "Tablo 2 neyi gösterir?",
+     "arka": "Tarım payını",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "III sayılı listede fon nasıl bulunur?",
+    "adimlar": [
+     {
+      "ad": "İşarete bak",
+      "ayrinti": "T1 veya T2"
+     },
+     {
+      "ad": "Tahlil sonucunu al",
+      "ayrinti": "Eşyanın bileşimi"
+     },
+     {
+      "ad": "Tablo 1",
+      "ayrinti": "Bileşimden kod numarası"
+     },
+     {
+      "ad": "Tablo 2",
+      "ayrinti": "Koddan tarım payı"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Üç tarım, yedi nihai kullanım."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Tablo 1 kodu, Tablo 2 tutarı verir."
+    }
+   ],
+   "tuzak": [
+    "VII sayılı listedeki oranı eşyanın kullanımına bakmadan uygulamayın.",
+    "V ve VI, II sayılı listeyle karşılaştırılır; her zaman kendiliğinden üstün değildir.",
+    "Tercihli ülkenin her sektörü tercihten yararlanmaz."
+   ]
+  }
+ ]
+}

@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye tarife cetveli, ithalat listeleri ve teknik engeller dersleri
+
+- Akademi’ye üç ders eklendi: Ticarette Teknik Engeller Anlaşması, İstatistik Pozisyonlarına Bölünmüş Türk Gümrük Tarife Cetveli, İthalat Rejimi Kararı Eki Listeler. Toplam 254 ders, 3.183 soru.
+- Tarife Cetveli dersi 12 rakamlı kodun yapısını ve altı genel yorum kuralını örnek eşyalarla anlatır. Kurallar 9376 sayılı Karar’ın ekindeki sayfa görüntüsüyle karşılaştırıldı.
+- Teknik Engeller dersi Anlaşma’nın 25/2/1995 tarihli Resmî Gazete’deki Türkçe metninden seçilmiş hükümlere dayanır.
+
 ## 25.12.2026: Akademi’ye sınıflandırma görüşleri ve idare hukuku dersleri
 
 - Akademi’ye dört ders eklendi: Armonize Sistem Sözleşmesi, Armonize Sistem Sınıflandırma Görüşleri, Devlet Memurları Eğitimi Genel Planı, İdare Hukuku’nun Anayasa’daki temel ilkeleri. Toplam 251 ders, 3.154 soru.

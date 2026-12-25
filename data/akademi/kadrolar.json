@@ -1643,7 +1643,8 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞUBE MÜDÜRÜ; İhracat Genel Müdürlüğü; İthalat Genel Müdürlüğü; Uluslararası Anlaşmalar ve Avrupa Birliği Genel Müdürlüğü; Uluslararası Hizmet Ticareti Genel Müdürlüğü; Ürün Güvenliği ve Denetimi Genel Müdürlüğü; 2-GÜMRÜK VE DIŞ TİCARET BÖLGE MÜDÜRLÜKLERİ / DIŞ TİCARET İŞLEMLERİ MÜDÜRÜ",
      "konular": [
       {
-       "ad": "İthalat Rejimi Kararı Eki Listeler"
+       "ad": "İthalat Rejimi Kararı Eki Listeler",
+       "ders": "ithalatliste"
       },
       {
        "ad": "İlave Gümrük Vergisi (İGV) Uygulaması",
@@ -1718,7 +1719,8 @@
        "ders": "pgd"
       },
       {
-       "ad": "Ticarette Teknik Engeller Anlaşması"
+       "ad": "Ticarette Teknik Engeller Anlaşması",
+       "ders": "tbt"
       },
       {
        "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği",
@@ -1892,7 +1894,8 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞEF; İhracat Genel Müdürlüğü; İthalat Genel Müdürlüğü; Uluslararası Anlaşmalar ve Avrupa Birliği Genel Müdürlüğü; Uluslararası Hizmet Ticareti Genel Müdürlüğü; Serbest Bölgeler Genel Müdürlüğü; Ürün Güvenliği ve Denetimi Genel Müdürlüğü; 2-DIŞ TİCARET İŞLEMLERİ MÜDÜRLÜĞÜ / ŞEF; 3-SERBEST BÖLGE MÜDÜRLÜKLERİ / ŞEF",
      "konular": [
       {
-       "ad": "İthalat Rejimi Kararı Eki Listeler"
+       "ad": "İthalat Rejimi Kararı Eki Listeler",
+       "ders": "ithalatliste"
       },
       {
        "ad": "İlave Gümrük Vergisi (İGV) Uygulaması",
@@ -1967,7 +1970,8 @@
        "ders": "pgd"
       },
       {
-       "ad": "Ticarette Teknik Engeller Anlaşması"
+       "ad": "Ticarette Teknik Engeller Anlaşması",
+       "ders": "tbt"
       },
       {
        "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği",
@@ -3445,7 +3449,8 @@
        "ders": "hssozlesme"
       },
       {
-       "ad": "İstatistik Pozisyonlarına Bölünmüş Türk Gümrük Tarife Cetveli (2025 Yılı için CK 2024/9376)"
+       "ad": "İstatistik Pozisyonlarına Bölünmüş Türk Gümrük Tarife Cetveli (2025 Yılı için CK 2024/9376)",
+       "ders": "tarifecetveli"
       },
       {
        "ad": "Sınıflandırma AVİ`leri; Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme uyarınca uygulanması gereken ekli Sınıflandırma Görüşleri (8971 s.CK)",
