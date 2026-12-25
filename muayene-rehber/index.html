@@ -6,32 +6,29 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Muayene Rehberi · sawmua</title>
-  <link rel="stylesheet" href="../panel.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../panel.css?v=muayene-menu">
+  <link rel="stylesheet" href="../tasit/style.css">
+  <link rel="stylesheet" href="./style.css?v=adim-adim">
   <script type="module" src="../panel.js"></script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=adim-adim"></script>
 </head>
 <body>
 <a class="skip no-print" href="#rehber-icerik">İçeriğe geç</a>
-<main class="rehber" id="rehber-icerik">
+<aside class="sidebar" aria-label="Çalışma paneli">
+<a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
+<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../mevzuat/"><span class="nav-code">01</span> Mevzuat</a><a class="nav-link" href="../akademi/"><span class="nav-code">02</span> Akademi</a><a class="nav-link" href="../oyunlar/"><span class="nav-code">03</span> Oyunlar</a><a class="nav-link" href="../hesap/"><span class="nav-code">04</span> Vergi Masası</a><a class="nav-link" href="../kart/"><span class="nav-code">05</span> Araştırma</a><details class="nav-grup" open><summary class="nav-link"><span class="nav-code"></span> Muayene</summary><a class="nav-link" href="../kemt/"><span class="nav-code">06</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">07</span> Tarife Karşılaştırma</a><a class="nav-link" href="../sorf/"><span class="nav-code">08</span> GTİP sörfü</a><a class="nav-link" href="../yolcu/"><span class="nav-code">09</span> Yolcu muayenesi</a><a class="nav-link" href="../tasit/"><span class="nav-code">10</span> Yabancı plakalı taşıt</a><a class="nav-link" href="../kargo/"><span class="nav-code">11</span> Hızlı kargo</a><a class="nav-link" href="../muayene-rehber/?mod=ihracat" data-rehber-nav="ihracat" aria-current="page"><span class="nav-code">12</span> İhracat ve Özel Gümrük Rejimleri</a><a class="nav-link" href="../muayene-rehber/?mod=transit" data-rehber-nav="transit"><span class="nav-code">13</span> Transit Muayenesi ve NCTS</a><a class="nav-link" href="../mense/"><span class="nav-code">14</span> Menşe</a><a class="nav-link" href="../kiymet/"><span class="nav-code">15</span> Gümrük kıymeti</a></details></nav>
+<p class="sidebar-note">Bağımsız eğitim ve çalışma rehberi. Girilen bilgiler kaydedilmez ve gönderilmez.</p></aside>
+<main class="workspace rehber" id="rehber-icerik">
   <div class="topbar no-print">
     <p class="breadcrumb"><a class="ust-ev" href="../" title="Ana sayfa"><span class="mark" aria-hidden="true">SM</span><span class="ust-marka">sawmua</span></a><span class="ust-sayfa">Muayene rehberi</span></p>
     <button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button>
   </div>
-  <header class="rehber-hero no-print">
-    <p class="eyebrow">Muayene · uygulama masası</p>
+  <header class="hero no-print">
     <h1 id="rehber-title">Muayene Rehberi</h1>
     <p class="muted" id="rehber-intro"></p>
-    <nav class="rehber-links" aria-label="Muayene araçları">
-      <a href="../yolcu/">Yolcu Muayenesi</a>
-      <a href="../tasit/">Yabancı Plakalı Taşıtlar</a>
-      <a href="../kargo/">Hızlı Kargo</a>
-      <a data-mode="ihracat" href="./?mod=ihracat">İhracat ve Özel Gümrük Rejimleri</a>
-      <a data-mode="transit" href="./?mod=transit">Transit Muayenesi ve NCTS</a>
-    </nav>
-    <p class="rehber-uyari">Eğitim ve karar desteğidir. Kurum sistemine bağlanmaz, beyanname veya MRN sorgulamaz, işlem tesis etmez. Gerçek MRN, kişi, firma, araç bilgisi veya kurum içi kayıt girmeyin.</p>
+    <details class="rehber-uyari"><summary>Eğitim rehberi · Gerçek işlem bilgisi girme</summary><p>Bu sayfa BİLGE veya NCTS’ye bağlanmaz, beyanname ya da MRN sorgulamaz. Kişi, firma, araç ve kurum içi kayıt bilgilerini girme. İşlem tarihinde yürürlükteki resmî metni esas al.</p></details>
   </header>
-  <nav id="rehber-sekmeler" class="rehber-sekmeler no-print" aria-label="Rehber bölümleri">
+  <nav id="rehber-sekmeler" class="tasit-sekmeler rehber-sekmeler no-print" aria-label="Rehber bölümleri">
     <a href="#ogren">Mevzuatı Öğren</a><a href="#islem">İşlem Rehberi</a><a href="#analiz">Olay Analizi</a><a href="#sss">SSS</a><a href="#ornekler">Örnek Olaylar</a><a href="#testler">Testler</a>
   </nav>
   <div id="rehber-govde" class="no-print">
@@ -64,5 +61,6 @@
   <footer class="footer no-print">SAWMUA · Bağımsız eğitim ve çalışma yardımcısı. Yalnız resmî işlem kaydı ve işlem tarihinde geçerli mevzuat esas alınır. Form bilgileri bu sayfada kalır.</footer>
   <noscript>Rehberi ve yerel kontrol listesini çalıştırmak için JavaScript gerekir.</noscript>
 </main>
+<nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../hesap/">Hesap</a><a href="../kart/">Araştırma</a><a href="../kemt/">KEMT</a><a href="../avci/">Tarife</a><a href="../tasit/">Taşıt</a><a href="../yolcu/">Yolcu</a><a href="../kargo/">Kargo</a><a href="../muayene-rehber/?mod=ihracat" data-rehber-nav="ihracat" aria-current="page">İhracat ve özel rejimler</a><a href="../muayene-rehber/?mod=transit" data-rehber-nav="transit">Transit ve NCTS</a><a href="../mense/">Menşe</a><a href="../kiymet/">Kıymet</a><a href="../sorf/">Sörf</a><a href="../oyunlar/">Oyunlar</a><a href="../mevzuat/">Mevzuat</a><a href="../akademi/">Akademi</a></nav>
 </body>
 </html>

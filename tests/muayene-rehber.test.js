@@ -81,3 +81,17 @@ test('NCTS: eski memur rehberi ve güncel Faz-5 yükümlü kılavuzu ayrı kayna
   assert.match(l.steps.join(' '), /ibra mesajı değildir/);
   assert.ok(l.refs.includes('n5-yuk') && l.refs.includes('ncts-memur-2013'));
 });
+
+test('Her ders adımı başlıklı; hızlı seçimler ve adım dayanakları ilgili derse ait', async () => {
+  const { ADIM_BASLIKLARI, HIZLI_KONULAR, ADIM_DAYANAKLARI } = await import('../data/muayene-rehber/adimlar.js');
+  for (const data of [IHRACAT, TRANSIT]) {
+    for (const [id] of HIZLI_KONULAR[data.id]) assert.ok(data.lessons.some(l => l.id === id), id);
+    for (const l of data.lessons) {
+      assert.equal(ADIM_BASLIKLARI[l.id]?.length, l.steps.length, l.id);
+      for (const [i,[sourceId]] of Object.entries(ADIM_DAYANAKLARI[l.id] ?? {})) {
+        assert.ok(l.steps[Number(i)], l.id);
+        assert.ok(l.refs.includes(sourceId), sourceId);
+      }
+    }
+  }
+});
