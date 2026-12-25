@@ -23,9 +23,9 @@
 
 - Yardımcıların okuduğu talimat ve istek dosyaları kısaltıldı, çelişen kurallar netleşti; eski metinler `docs/arsiv/` içinde. Sitede değişiklik yok.
 
-## 26.12.2026: Ana sayfada İhracat ve Transit kartları yatay
+## 26.12.2026: Ana sayfada bütün Muayene kartları aynı boyda
 
-- Muayene grubundaki İhracat ve Özel Gümrük Rejimleri ile Transit Muayenesi ve NCTS kartları telefonda tam satır, bilgisayarda iki sütun genişliğinde duruyor. Uzun adlar alt alta bölünmüyor.
+- İhracat ve Özel Gümrük Rejimleri ile Transit Muayenesi ve NCTS kartları öteki Muayene kartlarıyla aynı genişliğe döndü. Uzun adlar üç satıra iniyor.
 
 ## 25.12.2026: Oyun soruları daha anlaşılır
 

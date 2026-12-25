@@ -50,7 +50,7 @@ test('ana sayfada ve mobil menüde Araştırma, KEMT, Tarife Karşılaştırma, 
     assert.deepEqual([...mobil.matchAll(/href="(?:\.\.?\/)([^"]*)"/g)].map(m => m[1]).slice(0, 16), ['', 'hesap/', 'kart/', 'kemt/', 'avci/', 'tasit/', 'yolcu/', 'kargo/', 'muayene-rehber/?mod=ihracat', 'muayene-rehber/?mod=transit', 'mense/', 'kiymet/', 'sorf/', 'oyunlar/', 'mevzuat/', 'akademi/'], dosya);
   }
   const ana = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.deepEqual([...ana.matchAll(/class="panel tool-card(?: yatay)?" href="\.\/([^"]+)"/g)].map(m => m[1]), ['mevzuat/', 'akademi/', 'oyunlar/', 'hesap/', 'kart/', 'kemt/', 'avci/', 'sorf/', 'yolcu/', 'tasit/', 'kargo/', 'muayene-rehber/?mod=ihracat', 'muayene-rehber/?mod=transit', 'mense/', 'kiymet/']);
+  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['mevzuat/', 'akademi/', 'oyunlar/', 'hesap/', 'kart/', 'kemt/', 'avci/', 'sorf/', 'yolcu/', 'tasit/', 'kargo/', 'muayene-rehber/?mod=ihracat', 'muayene-rehber/?mod=transit', 'mense/', 'kiymet/']);
   const mua = ana.slice(ana.indexOf('<details class="mua-grup">'), ana.indexOf('</details>', ana.indexOf('<details class="mua-grup">')));
   assert.deepEqual([...mua.matchAll(/href="\.\/([^"]+)"/g)].map(m => m[1]), ['kemt/', 'avci/', 'sorf/', 'yolcu/', 'tasit/', 'kargo/', 'muayene-rehber/?mod=ihracat', 'muayene-rehber/?mod=transit', 'mense/', 'kiymet/']);
   assert.match(ana, /<form class="hizli-hesap" action="\.\/hesap\/" method="get"/);
