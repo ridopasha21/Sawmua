@@ -6,7 +6,7 @@ for (const s of sayfalar) test(`Hata bildirme bölümü: /${s} sayfasının alt�
   const bolum = page.locator('main .hata-bildirme');
   await expect(bolum).toHaveCount(1);
   await expect(bolum).toBeVisible();
-  await expect(bolum.getByRole('link', { name: 'r.kardas@ticaret.gov.tr' })).toHaveAttribute('href', /^mailto:r\.kardas@ticaret\.gov\.tr\?subject=SAWMUA%20hata%20bildirimi/);
+  await expect(bolum.getByRole('link', { name: 'rdeucalion@gmail.com' })).toHaveAttribute('href', /^mailto:rdeucalion@gmail\.com\?subject=SAWMUA%20hata%20bildirimi/);
   await page.emulateMedia({ media: 'print' });
   await expect(bolum).toBeHidden();
 });
@@ -16,5 +16,5 @@ test('Hata bildirme bölümü: adres kopyalanır', async ({ page, context }) => 
   await page.goto('/');
   await page.getByRole('button', { name: 'Adresi kopyala' }).click();
   await expect(page.locator('.hata-durum')).toHaveText('Adres kopyalandı.');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('r.kardas@ticaret.gov.tr');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('rdeucalion@gmail.com');
 });

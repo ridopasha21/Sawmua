@@ -6,7 +6,7 @@ test('GTİP Sörfü: fasıl gezme, önlem süzgeci, ayrıntı ve Excel', async (
   const hatalar = [];
   page.on('pageerror', e => hatalar.push(e.message));
   await page.route('**/data/gumruk/gozetim.json', route => route.fulfill({
-    json: { tebligler: { 'Örnek': { kiymet: 'CIF' } }, kurallar: [['961380000011', 'Örnek', '1800', 'ton-brut', '', 0, 0]] },
+    json: { meta: { kontrol: BUGUN }, tebligler: { 'Örnek': { kiymet: 'CIF' } }, kurallar: [['961380000011', 'Örnek', '1800', 'ton-brut', '', 0, 0]] },
   }));
   await page.goto('/sorf/#96');
   await expect(page.locator('.sorf-satir').first()).toBeVisible({ timeout: 20000 });
