@@ -1,0 +1,518 @@
+{
+ "id": "offset",
+ "ad": "Offset Uygulamalarına İlişkin Tebliğ (İhracat: 2007/6)",
+ "kisa": "Offset Uygulamaları",
+ "belge": "9.5.11471",
+ "aciklama": "Büyük kamu ihalelerini kazanan yabancı firmanın Türkiye’den ihracat sağlama taahhüdü.",
+ "konular": [
+  {
+   "id": "anlasma",
+   "ad": "Offset nedir, anlaşma nasıl kurulur?",
+   "dk": 18,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "9",
+    "10"
+   ],
+   "amac": "Hangi ihalede offset istendiğini, anlaşmanın tarafını ve onay yolunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Offset ne işe yarar?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Kamu yurt dışından büyük bir alım yaptığında ülkeden önemli bir döviz çıkar. Offset bu çıkışın bir bölümünü dengelemeyi amaçlar: ihaleyi kazanan yabancı firma, Türkiye’de üretilen malların veya hizmetlerin ihracatını sağlamayı üstlenir.",
+      "İhracat yeni alıcılara yapılabilir ya da mevcut alıcıya yapılan satış artırılabilir. İhracat potansiyelini geliştiren, onaylanmış başka işlemler de offset sayılır."
+     ],
+     "ornek": "Bir kamu kuruluşu yabancı firmadan 20 milyon ABD dolarlık tıbbi cihaz alır. Firma da Türkiye’de üretilen malların yeni alıcılara satılmasını sağlamayı taahhüt eder."
+    },
+    {
+     "b": "Hangi ihaleler kapsamda?",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "İhale kamu kuruluşunca açılmış, uluslararası, savunma alanı dışında ve en az 5 milyon ABD doları bedelli olmalıdır. İhaleyi kazanan da yabancı firma veya kuruluştur.",
+      "Kamu kuruluşu geniş tanımlanmıştır: sermayesinin en az yüzde 15’i kamuya ait olan şirketler de bu sayılır."
+     ],
+     "dikkat": "Metin Dış Ticaret Müsteşarlığından söz eder. Müsteşarlık kapatılmıştır; soruları Tebliğdeki adıyla okuyun."
+    },
+    {
+     "b": "Offset anlaşması ve tarafları",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Ana alım sözleşmesi neyin satın alındığını, offset anlaşması ise firmanın karşılığında ne yapacağını düzenler. İkincisi birincisine dayanır.",
+      "Anlaşma ihale tarafları arasında imzalanır. İhaleyi açan kuruluş kendi yerine başka bir kamu kuruluşunu belirleyebilir; bunun için Müsteşarlığın onayı gerekir. Takip görevi de anlaşmaya taraf olan kuruluştadır."
+     ]
+    },
+    {
+     "b": "Teminat ve ceza",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Firma, taahhüdünü yerine getirmezse ödeyeceği cezaya eşdeğer bir teminat verir. Teminatın bir kısmı, faaliyet takvimine uygun olarak anlaşma yürürlüğe girdikten sonra da verilebilir.",
+      "Ceza doğduğunda önce nakden ödeme beklenir. Ödeme zamanında yapılmazsa teminattan tahsil edilir."
+     ],
+     "ornek": "Ceza 300.000 ABD doları ise firmanın vereceği teminat da buna eşdeğer olmalıdır."
+    },
+    {
+     "b": "Onay süreci",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Taslak, öngörülen imza tarihinden en az 45 iş günü önce Müsteşarlığa gönderilir. Müsteşarlık değerlendirmesini bildirir, onaydan sonra anlaşma imzalanır.",
+      "İmzalanan anlaşmanın örneği en geç 30 iş günü içinde gönderilir."
+     ],
+     "dikkat": "45 iş günü en az, 30 iş günü en çok süredir. Sorularda bu iki yön yer değiştirebilir."
+    }
+   ],
+   "temel": [
+    "Offset, ihaleyi kazanan yabancı firmanın Türkiye’den ihracatı artırma taahhüdüdür.",
+    "Tebliğ savunma alanı dışındaki, en az 5 milyon ABD doları bedelli uluslararası ihaleleri kapsar.",
+    "Taahhütler, ana alım sözleşmesine dayanan ayrı bir offset anlaşmasında yazılır."
+   ],
+   "sinav": [
+    "Offset anlaşması ihale tarafları arasında imzalanır; onayla başka bir kamu kuruluşu taraf olabilir (m.4).",
+    "Taahhütleri, anlaşmaya taraf olan kamu kuruluşu takip eder (m.4).",
+    "Teminat, uygulanacak cezaya eşdeğerdir (m.9).",
+    "Para cezası ihaleyi açan kamu kuruluşuna nakden ödenir (m.9).",
+    "Taslak, imza tarihinden en az 45 iş günü önce onaya gönderilir (m.10).",
+    "İmzalı örnek en geç 30 iş günü içinde gönderilir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Üç koşul birlikte aranır: savunma alanına yönelik olmama, en az 5 milyon ABD doları bedel ve uluslararası ihale. Biri eksikse Tebliğ uygulanmaz."
+    },
+    {
+     "m": "9",
+     "p": "Ceza önce firmadan nakden istenir. Firma zamanında ödemezse teminata başvurulur."
+    },
+    {
+     "m": "10",
+     "p": "Onay imzadan önce gelir; anlaşma imzalandıktan sonra Müsteşarlığa yalnız örneği gönderilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki sözleşme",
+     "basliklar": [
+      "Belge",
+      "Konusu",
+      "Dayanağı"
+     ],
+     "satirlar": [
+      [
+       "Ana alım sözleşmesi",
+       "Kamunun ihtiyacı olan mal ve hizmet",
+       "İhale sonucu"
+      ],
+      [
+       "Offset anlaşması",
+       "Yabancı firmanın offset taahhütleri",
+       "Ana alım sözleşmesi"
+      ]
+     ]
+    },
+    {
+     "ad": "Onay takvimi",
+     "basliklar": [
+      "Adım",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Taslağın onaya gönderilmesi",
+       "İmzadan en az 45 iş günü önce"
+      ],
+      [
+       "İmzalı örneğin gönderilmesi",
+       "İmzadan sonra en geç 30 iş günü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "",
+     "alinti": "savunma alanına yönelik olmayan ve bedeli en az 5.000.000 (Beş milyon) ABD Doları olan uluslararası ihalelerde",
+     "anlam": "Kapsam."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "Offset anlaşmasına taraf olan kamu kuruluşu offset taahhütlerinin takibinden sorumludur",
+     "anlam": "Takip."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "uygulanacak cezai müeyyidelere eşdeğer teminat verilir",
+     "anlam": "Teminat."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "öngörülen imza tarihinden asgari 45 iş günü önce",
+     "anlam": "Onay süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "offset-anlasma-k1",
+     "deste": "sayi",
+     "on": "İhale bedeli en az ne kadar olmalı?",
+     "arka": "5 milyon ABD doları",
+     "m": "2"
+    },
+    {
+     "id": "offset-anlasma-k2",
+     "deste": "sure",
+     "on": "Taslak ne zaman onaya gönderilir?",
+     "arka": "İmzadan en az 45 iş günü önce",
+     "m": "10"
+    },
+    {
+     "id": "offset-anlasma-k3",
+     "deste": "sure",
+     "on": "İmzalı örnek ne zaman gönderilir?",
+     "arka": "En geç 30 iş günü içinde",
+     "m": "10"
+    },
+    {
+     "id": "offset-anlasma-k4",
+     "deste": "makam",
+     "on": "Taahhütleri kim takip eder?",
+     "arka": "Offset anlaşmasına taraf olan kamu kuruluşu",
+     "m": "4"
+    },
+    {
+     "id": "offset-anlasma-k5",
+     "deste": "makam",
+     "on": "Para cezası kime ödenir?",
+     "arka": "İhaleyi açan kamu kuruluşuna",
+     "m": "9"
+    },
+    {
+     "id": "offset-anlasma-k6",
+     "deste": "oran",
+     "on": "Bir şirketin kamu kuruluşu sayılması için kamu payı?",
+     "arka": "En az yüzde 15",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Offset anlaşmasının yolu",
+    "adimlar": [
+     {
+      "ad": "İhale",
+      "ayrinti": "Yabancı firma kazanır"
+     },
+     {
+      "ad": "Taslak",
+      "ayrinti": "İmzadan en az 45 iş günü önce onaya gider"
+     },
+     {
+      "ad": "Onay",
+      "ayrinti": "Müsteşarlık değerlendirir"
+     },
+     {
+      "ad": "İmza",
+      "ayrinti": "Kamu kuruluşu ve firma"
+     },
+     {
+      "ad": "Örnek",
+      "ayrinti": "En geç 30 iş günü içinde gönderilir"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Sen bizden alırsan biz de senden alırız: offset, alımın karşılığında satış sözüdür."
+    },
+    {
+     "tip": "sayı",
+     "metin": "45 iş günü önce taslak, 30 iş günü içinde imzalı örnek."
+    }
+   ],
+   "tuzak": [
+    "Savunma alımları bu Tebliğin dışındadır.",
+    "Ana alım sözleşmesi ile offset anlaşması aynı belge değildir.",
+    "Süreler takvim günü değil, iş günüdür."
+   ]
+  },
+  {
+   "id": "kredi",
+   "ad": "Ön onay, kredilendirme ve denetim",
+   "dk": 18,
+   "maddeler": [
+    "3",
+    "5",
+    "6",
+    "7",
+    "8",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Yapılan ihracatın taahhütten nasıl düşüldüğünü ve nasıl denetlendiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Ön onay kapısı",
+     "m": [
+      "3",
+      "5"
+     ],
+     "p": [
+      "Firma, yapmayı planladığı işlemi başlamadan önce anlaşmaya taraf olan kamu kuruluşuna yazılı bildirir ve onay alır. Onay; malın tanımı, üreticisi, ihracatçısı, alıcısı ve gideceği ülke gibi bilgilere göre verilir.",
+      "Ön onay yoksa ihracat gerçekten yapılmış olsa bile taahhütten düşülmez."
+     ],
+     "ornek": "Firma şubatta ihracatı tamamlar, martta onay ister. Ön onay almadan yapıldığı için bu ihracat kredilendirilmez."
+    },
+    {
+     "b": "Kredilendirme için belgeler",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "İhracat, gümrük beyannamesinin aslıyla veya noter tasdikli fotokopisiyle kanıtlanır. Yerli katkı payı ise firmanın bağlı olduğu sanayi veya ticaret odasının tasdik ettiği belgeyle gösterilir.",
+      "Bunlara anlaşmada yazılı ya da ayrıca istenen belgeler eklenir."
+     ]
+    },
+    {
+     "b": "Tutar nasıl belirlenir?",
+     "m": [
+      "3",
+      "7"
+     ],
+     "p": [
+      "Üç ana veri göz önünde tutulur: beyannamedeki FOB değer, yerli katkı payı ve ihracat artış miktarı.",
+      "Yerli katkı payı, ihraç bedelinden üretim için ithal edilen mal ve hizmetlerin bedeli düşülerek bulunan yüzdedir. İhracat artışı ise bu ihracat ile önceki üç takvim yılının yıllık ortalaması arasındaki farktır."
+     ],
+     "ornek": "İhraç bedeli 100, üretim için ithal edilen girdi 30 ise yerli katkı payı yüzde 70’tir. Aynı alıcıya önceki üç yılda 10, 20 ve 30 birim satılmışsa ortalama 20’dir; 50 birimlik yeni ihracatın artış miktarı 30 olur."
+    },
+    {
+     "b": "Serbest bölge ihracatı",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Serbest bölgede üretilen mal ve hizmetin yurt dışına ihracatı da Tebliğ ve anlaşma hükümleri çerçevesinde kredilendirilebilir. Yani üretimin serbest bölgede yapılması tek başına engel değildir."
+     ],
+     "dikkat": "Burada söz konusu olan serbest bölgeden Türkiye’ye satış değil, yurt dışına ihracattır."
+    },
+    {
+     "b": "Rapor, inceleme ve iptal",
+     "m": [
+      "11",
+      "12",
+      "13"
+     ],
+     "p": [
+      "Kamu kuruluşu, firmadan aldığı faaliyet raporlarını altı aylık dönemlerle Müsteşarlığa bildirir. Müsteşarlık her türlü bilgi ve belgeyi isteyip inceleyebilir.",
+      "Aykırılık bulunursa Müsteşarlık kamu kuruluşunu uyarır; kuruluş yanlış kredilendirmeyi iptal etmek zorundadır. Uygulamadaki ihtilafları idari yoldan çözmeye de Müsteşarlık yetkilidir."
+     ]
+    }
+   ],
+   "temel": [
+    "Kredilendirme, yapılan offset tutarının taahhütten düşülmesidir.",
+    "Ön onay alınmadan yapılan işlem kredilendirilmez.",
+    "Ön onayı ve kredilendirmeyi anlaşmaya taraf olan kamu kuruluşu yapar."
+   ],
+   "sinav": [
+    "Ön onay mal, üretici, ihracatçı, alıcı ve ülke bilgisine göre verilir (m.5).",
+    "Yerli katkı payını sanayi veya ticaret odası tasdik eder (m.6).",
+    "Hesapta beyannamedeki FOB değer, yerli katkı payı ve ihracat artış miktarı esas alınır (m.7).",
+    "Serbest bölgelerde üretilen malın ihracatı da kredilendirilebilir (m.8).",
+    "Faaliyet raporları altı aylık dönemlerle bildirilir (m.11).",
+    "Yanlış kredilendirmeyi yapan kamu kuruluşu iptal eder (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "İhracat artışı, aynı alıcıya aynı malda son üç takvim yılının ortalamasına göre bulunur. Böylece zaten yapılan ihracat yeni taahhüt gibi gösterilemez."
+    },
+    {
+     "m": "5",
+     "p": "Ön onay, işlem başlamadan önce yazılı alınır. Sonradan alınan onay eksikliği gidermez, çünkü Tebliğ ön onaysız işlemi kredilendirme dışında bırakır."
+    },
+    {
+     "m": "12",
+     "p": "Müsteşarlık inceler ve uyarır; kredilendirmeyi iptal etmek ise onu yapan kamu kuruluşunun yükümlülüğüdür."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kredilendirmede bakılanlar",
+     "basliklar": [
+      "Ölçüt",
+      "Nereden anlaşılır?"
+     ],
+     "satirlar": [
+      [
+       "FOB değer",
+       "Gümrük beyannamesi"
+      ],
+      [
+       "Yerli katkı payı",
+       "Oda tasdikli belge"
+      ],
+      [
+       "İhracat artış miktarı",
+       "Önceki 3 takvim yılının ortalamasıyla fark"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "İş",
+      "Yapan"
+     ],
+     "satirlar": [
+      [
+       "Ön onay",
+       "Anlaşmaya taraf kamu kuruluşu"
+      ],
+      [
+       "Kredilendirme",
+       "Anlaşmaya taraf kamu kuruluşu"
+      ],
+      [
+       "Rapor bildirme",
+       "Anlaşmaya taraf kamu kuruluşu"
+      ],
+      [
+       "İnceleme ve uyarı",
+       "Müsteşarlık"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "ön onay almadan gerçekleştirdiği işlemler için kredilendirme işlemleri yapılmaz",
+     "anlam": "Ön onay."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "gümrük beyannamesinin aslını veya noterden tasdikli fotokopisini",
+     "anlam": "Beyanname."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "ilgili gümrük beyannamesinde kayıtlı FOB değer",
+     "anlam": "Ölçüt."
+    },
+    {
+     "m": "11",
+     "f": "",
+     "alinti": "altı aylık dönemler halinde Müsteşarlığa bildirmekle yükümlüdür",
+     "anlam": "Rapor."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "offset-kredi-k1",
+     "deste": "kavram",
+     "on": "Kredilendirme nedir?",
+     "arka": "Yapılan offset tutarının taahhütten düşülmesi",
+     "m": "3"
+    },
+    {
+     "id": "offset-kredi-k2",
+     "deste": "kavram",
+     "on": "Hesapta hangi teslim değeri esas alınır?",
+     "arka": "Beyannamedeki FOB değer",
+     "m": "7"
+    },
+    {
+     "id": "offset-kredi-k3",
+     "deste": "sure",
+     "on": "Faaliyet raporları hangi dönemlerle bildirilir?",
+     "arka": "Altı aylık dönemler",
+     "m": "11"
+    },
+    {
+     "id": "offset-kredi-k4",
+     "deste": "makam",
+     "on": "Yerli katkı payı belgesini kim tasdik eder?",
+     "arka": "Bağlı olunan sanayi ve/veya ticaret odası",
+     "m": "6"
+    },
+    {
+     "id": "offset-kredi-k5",
+     "deste": "sure",
+     "on": "İhracat artışında hangi dönem ortalaması kullanılır?",
+     "arka": "Ön onay başvurusundan önceki 3 takvim yılı",
+     "m": "3"
+    },
+    {
+     "id": "offset-kredi-k6",
+     "deste": "makam",
+     "on": "Yanlış kredilendirmeyi kim iptal eder?",
+     "arka": "Onu yapan kamu kuruluşu",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Taahhütten düşme",
+    "adimlar": [
+     {
+      "ad": "Ön onay",
+      "ayrinti": "İşlemden önce, yazılı"
+     },
+     {
+      "ad": "İhracat",
+      "ayrinti": "Gümrük beyannamesiyle"
+     },
+     {
+      "ad": "Belge",
+      "ayrinti": "Beyanname, yerli katkı payı, istenen öbür belgeler"
+     },
+     {
+      "ad": "Kredilendirme",
+      "ayrinti": "FOB değer, yerli katkı, ihracat artışı"
+     },
+     {
+      "ad": "Rapor",
+      "ayrinti": "Altı ayda bir"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Önce onay, sonra ihracat, en son düşüm."
+    },
+    {
+     "tip": "sayı",
+     "metin": "3 yıl ortalama, 6 ay rapor."
+    }
+   ],
+   "tuzak": [
+    "Kredilendirme banka kredisi demek değildir.",
+    "CIF değil, FOB değer esas alınır.",
+    "Müsteşarlık kredilendirmeyi kendisi iptal etmez; kamu kuruluşunu uyarır."
+   ]
+  }
+ ]
+}

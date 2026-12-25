@@ -341,6 +341,9 @@ DERS = [
     (r'marka ve turqual', 'markaturq'),
     (r'aday memurların yetiştirilmelerine ilişkin genel yönetmelik', 'adaygenel'),
     (r'tarım ürünleri i.{0,2}thalatı gümrük genel tebliği', 'tarimtahlil'),
+    (r'of+set uygulamaları', 'offset'),
+    (r'yurt dışı etkinlik organizatör', 'organizator'),
+    (r'4 sayılı cumhurbaşkanlığı kararnamesi', 'afadcbk'),
 ]
 
 

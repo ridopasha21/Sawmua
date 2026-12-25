@@ -1,0 +1,814 @@
+{
+ "id": "afadcbk",
+ "ad": "4 sayılı Cumhurbaşkanlığı Kararnamesi: Afet ve Acil Durum Yönetimi Başkanlığı bölümü",
+ "kisa": "4 sayılı CBK: AFAD",
+ "belge": "19.5.4",
+ "aciklama": "AFAD’ın bağlılığı, temel kavramları, merkez birimleri ve illerdeki yapısı.",
+ "konular": [
+  {
+   "id": "kavram",
+   "ad": "AFAD ve afet yönetiminin kavramları",
+   "dk": 18,
+   "maddeler": [
+    "30",
+    "31",
+    "33",
+    "34"
+   ],
+   "amac": "AFAD’ın bağlı olduğu makamı ve afet yönetimi kavramlarını birbirinden ayırmak.",
+   "anlatim": [
+    {
+     "b": "Kurumun yeri",
+     "m": [
+      "30",
+      "33"
+     ],
+     "p": [
+      "Afet ve acil durum ile sivil savunma hizmetlerini yürütmek üzere İçişleri Bakanlığına bağlı AFAD kurulmuştur. Görevi yalnız yardım götürmek değildir; öncesinde hazırlık, sırasında müdahale ve sonrasında iyileştirme çalışmalarını koordine eder.",
+      "Başkan kurumun en üst amiridir ve hizmetlerin yürütülmesinden İçişleri Bakanına karşı sorumludur. Gerek görülürse Başkan kadrosu vali kadrosuyla değiştirilebilir."
+     ]
+    },
+    {
+     "b": "Afet ile acil durum",
+     "m": [
+      "31"
+     ],
+     "p": [
+      "Afet, toplumda fiziksel, ekonomik ve sosyal kayıp doğuran ve normal hayatı durduran olaydır. Kaynağı doğa, teknoloji veya insan olabilir.",
+      "Acil durum tanımında öne çıkan, acil müdahale gerekmesi ve olayın yarattığı kriz hâlidir."
+     ],
+     "ornek": "Deprem doğal, büyük bir kimyasal tesis patlaması teknolojik kaynaklı afete örnektir."
+    },
+    {
+     "b": "Evreleri ayırmak",
+     "m": [
+      "31"
+     ],
+     "p": [
+      "Hazırlık, etkin müdahale için önceden yapılan her türlü faaliyettir. Müdahale, olay sırasında can ve mal kurtarma, sağlık, yiyecek, barınma ve güvenlik hizmetidir. İyileştirme bozulan hayatı normalleştirir.",
+      "Zarar azaltma ise olası zararı yok etmeye veya azaltmaya yönelik risk yönetimi ve önleme tedbirleridir."
+     ],
+     "ornek": "Enkazdan yaralı çıkarmak müdahale, yıkılan mahalleyi yeniden kurmak iyileştirmedir.",
+     "dikkat": "“İaşe” yiyecek, “ibate” barındırma demektir; ikisi de müdahale tanımında geçer."
+    },
+    {
+     "b": "Akreditasyon ve sivil savunma",
+     "m": [
+      "31"
+     ],
+     "p": [
+      "Özel kuruluşlar ve sivil toplum kuruluşları Başkanlığın koordinasyonunda çalışabilmek için uygunluk belgesi alır; buna akreditasyon denir.",
+      "Sivil savunma, düşman saldırısına karşı halkın can ve mal kaybını en aza indiren silahsız tedbirlerdir. Önemli tesislerin korunması ve halkın moralinin yüksek tutulması da bunun içindedir."
+     ]
+    },
+    {
+     "b": "Başkan ve yardımcıları",
+     "m": [
+      "33",
+      "34"
+     ],
+     "p": [
+      "Başkan müdahaleyi koordine eder, üst makamları bilgilendirir, basın ilişkilerini planlar ve yıllık çalışma raporuyla eylem planını hazırlar.",
+      "İki başkan yardımcısı atanabilir. Onlar Başkanın verdiği görevleri yapar ve Başkana karşı sorumludur."
+     ]
+    }
+   ],
+   "temel": [
+    "AFAD, İçişleri Bakanlığına bağlı bir başkanlıktır.",
+    "Afet yönetimi hazırlık ve risk azaltma, müdahale ve iyileştirme evrelerinden oluşur.",
+    "Kurumun en üst amiri Başkandır; Bakana karşı sorumludur."
+   ],
+   "sinav": [
+    "Afet fiziksel, ekonomik ve sosyal kayıp doğuran olaydır; doğal, teknolojik veya insan kaynaklı olabilir (m.31).",
+    "Yönetim merkezi 24 saat esasına göre çalışır (m.31).",
+    "Akreditasyon, özel ve sivil kuruluşlara verilen uygunluk belgesidir (m.31).",
+    "Sivil savunma silahsız koruyucu ve kurtarıcı önlemlerdir (m.31).",
+    "Başkana yardımcı olmak üzere iki başkan yardımcısı atanabilir (m.34).",
+    "Gerekirse Başkan kadrosu bir vali kadrosuyla değiştirilebilir (m.33)."
+   ],
+   "analiz": [
+    {
+     "m": "31",
+     "p": "Müdahale olay sırasındaki can kurtarma, sağlık, yiyecek ve barınma işleridir. İyileştirme ise bozulan hayatı normale döndürür ve yeniden yapılanmayı kapsar."
+    },
+    {
+     "m": "31",
+     "p": "İnsani yardımın ölçüsü siyasi, ekonomik ve askeri amaçlardan bağımsız olmasıdır."
+    },
+    {
+     "m": "33",
+     "p": "Arama ve kurtarma birlik müdürlüklerinin görev yerini Başkan, ilgili kurumlarla ve sivil toplum kuruluşlarıyla koordine ederek belirler."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Evreler",
+     "basliklar": [
+      "Evre",
+      "Ne zaman?",
+      "Ne yapılır?"
+     ],
+     "satirlar": [
+      [
+       "Hazırlık ve risk azaltma",
+       "Olaydan önce",
+       "Plan, önlem, eğitim"
+      ],
+      [
+       "Müdahale",
+       "Olay sırasında",
+       "Can ve mal kurtarma, sağlık, iaşe, ibate"
+      ],
+      [
+       "İyileştirme",
+       "Olaydan sonra",
+       "Hayatı normalleştirme, yeniden yapılanma"
+      ]
+     ]
+    },
+    {
+     "ad": "Karıştırılan kavramlar",
+     "basliklar": [
+      "Kavram",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "Risk",
+       "Olası kaybın ölçüsü"
+      ],
+      [
+       "Risk azaltma",
+       "Riski önleyen, indiren veya paylaştıran planlı müdahale"
+      ],
+      [
+       "Risk yönetimi",
+       "Riski tespit, azaltma, paylaşma ve planlama esasları"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "30",
+     "f": "",
+     "alinti": "İçişleri Bakanlığına bağlı Afet ve Acil Durum Yönetimi Başkanlığının",
+     "anlam": "Bağlılık."
+    },
+    {
+     "m": "31",
+     "f": "",
+     "alinti": "doğal, teknolojik veya insan kaynaklı olayları",
+     "anlam": "Afet."
+    },
+    {
+     "m": "31",
+     "f": "",
+     "alinti": "siyasi, ekonomik ve askeri amaçlardan bağımsız yapılacak yardımları",
+     "anlam": "İnsani yardım."
+    },
+    {
+     "m": "34",
+     "f": "",
+     "alinti": "iki Başkan Yardımcısı atanabilir",
+     "anlam": "Yardımcılar."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "afadcbk-kavram-k1",
+     "deste": "makam",
+     "on": "AFAD hangi Bakanlığa bağlıdır?",
+     "arka": "İçişleri Bakanlığı",
+     "m": "30"
+    },
+    {
+     "id": "afadcbk-kavram-k2",
+     "deste": "sayi",
+     "on": "Kaç başkan yardımcısı atanabilir?",
+     "arka": "İki",
+     "m": "34"
+    },
+    {
+     "id": "afadcbk-kavram-k3",
+     "deste": "kavram",
+     "on": "Akreditasyon nedir?",
+     "arka": "Özel ve sivil kuruluşlara uygunluk belgesi verilmesi",
+     "m": "31"
+    },
+    {
+     "id": "afadcbk-kavram-k4",
+     "deste": "kavram",
+     "on": "Can ve mal kurtarma hangi evredir?",
+     "arka": "Müdahale",
+     "m": "31"
+    },
+    {
+     "id": "afadcbk-kavram-k5",
+     "deste": "kavram",
+     "on": "Yeniden yapılanma hangi evredir?",
+     "arka": "İyileştirme",
+     "m": "31"
+    },
+    {
+     "id": "afadcbk-kavram-k6",
+     "deste": "makam",
+     "on": "Başkan kime karşı sorumludur?",
+     "arka": "İçişleri Bakanına",
+     "m": "33"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Afet yönetiminin evreleri",
+    "adimlar": [
+     {
+      "ad": "Risk azaltma",
+      "ayrinti": "Olası riski önleme, indirme, paylaşma"
+     },
+     {
+      "ad": "Hazırlık",
+      "ayrinti": "Etkin müdahale için ön çalışma"
+     },
+     {
+      "ad": "Müdahale",
+      "ayrinti": "Can ve mal kurtarma, sağlık, iaşe"
+     },
+     {
+      "ad": "İyileştirme",
+      "ayrinti": "Hayatı normale döndürme"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Önce hazırlan, olunca koş, sonra onar."
+    },
+    {
+     "tip": "sayı",
+     "metin": "24 saat çalışan merkez, iki başkan yardımcısı."
+    }
+   ],
+   "tuzak": [
+    "AFAD Cumhurbaşkanlığına değil, İçişleri Bakanlığına bağlıdır.",
+    "Acil durum müdahale gerektiren kriz hâlidir; afet ise kayıp doğuran olaydır.",
+    "Afet yalnız doğal olayları kapsamaz."
+   ]
+  },
+  {
+   "id": "merkez",
+   "ad": "Merkez teşkilatı: hangi birim ne yapar?",
+   "dk": 22,
+   "maddeler": [
+    "35",
+    "36",
+    "37",
+    "38",
+    "41",
+    "42",
+    "43",
+    "48",
+    "48/A",
+    "48/C",
+    "49"
+   ],
+   "amac": "Dört genel müdürlüğün işlerini birbirinden ayırmak.",
+   "anlatim": [
+    {
+     "b": "Birimleri evreye göre hatırlayın",
+     "m": [
+      "35",
+      "36",
+      "37",
+      "38"
+     ],
+     "p": [
+      "Dört genel müdürlüğün üçü afetin evrelerini izler. Deprem ve Risk Azaltma olaydan önceyi, Afetlere Müdahale olay anını, Barınma ve Yapım İşleri sonrasını üstlenir. Dördüncüsü, Yönetim Hizmetleri, kurumun iç işlerini görür.",
+      "Bu mantık soruların çoğunu çözer; birkaç istisna ayrıca ezberlenir."
+     ]
+    },
+    {
+     "b": "Deprem ve Risk Azaltma",
+     "m": [
+      "36"
+     ],
+     "p": [
+      "Risk yönetimi ve zarar azaltma planlarını yapar, tehlike haritalarını hazırlar, ulusal deprem gözlem istasyonlarını kurup işletir. Gönüllülük ve farkındalık çalışmaları da buradadır.",
+      "Deprem gözlemi yapan üniversiteler ve kurumlar verilerini eş zamanlı olarak Başkanlığa aktarır. Büyüklük ve şiddet gibi temel verileri kamuoyuna resmî olarak yalnız Başkanlık duyurur."
+     ],
+     "ornek": "Bir üniversitenin istasyonu depremi kaydeder. Veriyi Başkanlığa aktarır; resmî duyuruyu Başkanlık yapar."
+    },
+    {
+     "b": "Afetlere Müdahale",
+     "m": [
+      "37"
+     ],
+     "p": [
+      "Yönetim merkezini idare eder, arama kurtarmayı planlar, itfaiye ve kurtarma hizmetlerinin standartlarını belirler. Uluslararası acil ve insani yardımı da yürütür.",
+      "Sivil savunma, seferberlik için sivil kaynak tespiti ve kimyasal, biyolojik, radyolojik ve nükleer tehlikelere karşı önlemler de bu birimdedir."
+     ],
+     "dikkat": "Afet lojistik depoları müdahaleyi çağrıştırsa da Barınma ve Yapım İşleri Genel Müdürlüğünün görevidir."
+    },
+    {
+     "b": "Barınma ve Yapım İşleri",
+     "m": [
+      "38"
+     ],
+     "p": [
+      "Bina hasar tespitini sağlar, geçici barınmayı kurar, afetzedelerin hak sahipliği, borçlandırma ve tahsilat işlemlerini yürütür. Kalıcı konutların yerini, projesini ve yapımını da üstlenir."
+     ],
+     "ornek": "Depremden sonra önce hasar tespiti yapılır, aileler geçici barınma alanına yerleşir, hak sahibi olanlar için kalıcı konut yapılır. Bu zincirin tamamı aynı genel müdürlüktedir."
+    },
+    {
+     "b": "Yönetim, denetim ve öbür birimler",
+     "m": [
+      "41",
+      "42",
+      "43",
+      "48",
+      "48/A"
+     ],
+     "p": [
+      "Yönetim Hizmetleri Genel Müdürlüğü personel, taşınır, satın alma, evrak ve bilişim işlerini yürütür; haberleşme ve erken uyarı sistemlerini de kurar.",
+      "Rehberlik ve Denetim Başkanlığı, Başkanın emri veya onayıyla inceleme, denetim ve soruşturma yapar. Bilgi edinme başvuruları Basın ve Halkla İlişkiler Müşavirliğinin, uluslararası ilişkiler Dış İlişkiler Dairesinin işidir."
+     ]
+    },
+    {
+     "b": "Araştırma ve eğitim merkezleri",
+     "m": [
+      "48/C",
+      "49",
+      "36"
+     ],
+     "p": [
+      "Afet Araştırmaları Merkezi bilimsel çalışma ve yayın yapar; çalışma esasları yönetmelikle düzenlenir. Eğitim Merkezi Müdürlüğü ise eğitim düzenler, merkez ve taşradaki eğitimleri denetler.",
+      "Eğitim Merkezinin iş ve işlemlerini Deprem ve Risk Azaltma Genel Müdürlüğü yürütür."
+     ]
+    }
+   ],
+   "temel": [
+    "Merkezde dört genel müdürlük vardır.",
+    "Olay öncesi çalışma Deprem ve Risk Azaltma, olay anı Afetlere Müdahale, sonrası Barınma ve Yapım İşleri Genel Müdürlüğündedir.",
+    "Personel, bütçe ve bilişim işleri Yönetim Hizmetleri Genel Müdürlüğündedir."
+   ],
+   "sinav": [
+    "Başkanlık merkez ve taşra teşkilatından oluşur (m.35).",
+    "Deprem büyüklüğü gibi temel verileri kamuoyuna resmî olarak yalnız Başkanlık duyurur (m.36).",
+    "Afet tehlike ve risk haritaları risk azaltma birimindedir (m.36).",
+    "KBRN tehlikelerine karşı önlem Afetlere Müdahale Genel Müdürlüğündedir (m.37).",
+    "Hasar tespiti ve hak sahipliği Barınma ve Yapım İşlerindedir (m.38).",
+    "Eğitim Merkezinin iş ve işlemlerini Deprem ve Risk Azaltma Genel Müdürlüğü yürütür (m.36)."
+   ],
+   "analiz": [
+    {
+     "m": "36",
+     "p": "Farklı kurumların farklı deprem verisi açıklaması karışıklık doğurur. Bu yüzden gözlem yapan kurumlar verilerini Başkanlığa eş zamanlı aktarır, resmî duyuruyu yalnız Başkanlık yapar."
+    },
+    {
+     "m": "38",
+     "p": "Geçici ve kalıcı barınma aynı genel müdürlüktedir; böylece çadırdan konuta geçiş tek elden yürütülür."
+    },
+    {
+     "m": "42",
+     "p": "Rehberlik ve Denetim Başkanlığı kendiliğinden değil, Başkanın emri veya onayı üzerine görev yapar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Dört genel müdürlük",
+     "basliklar": [
+      "Birim",
+      "Ağırlıklı iş"
+     ],
+     "satirlar": [
+      [
+       "Deprem ve Risk Azaltma",
+       "Plan, risk haritası, deprem gözlem ağı, gönüllülük"
+      ],
+      [
+       "Afetlere Müdahale",
+       "Yönetim merkezi, arama kurtarma, sivil savunma, KBRN"
+      ],
+      [
+       "Barınma ve Yapım İşleri",
+       "Hasar tespiti, geçici barınma, hak sahipliği, kalıcı konut"
+      ],
+      [
+       "Yönetim Hizmetleri",
+       "Personel, taşınır, satın alma, bilişim"
+      ]
+     ]
+    },
+    {
+     "ad": "Benzer görünen işler",
+     "basliklar": [
+      "İş",
+      "Birim"
+     ],
+     "satirlar": [
+      [
+       "Müdahale planlarının hazırlanmasını sağlamak",
+       "Afetlere Müdahale"
+      ],
+      [
+       "Ülke düzeyinde risk yönetimi planı yapmak",
+       "Deprem ve Risk Azaltma"
+      ],
+      [
+       "Erken uyarı ve haberleşme sistemi kurmak",
+       "Yönetim Hizmetleri"
+      ],
+      [
+       "Afet lojistik deposu kurmak",
+       "Barınma ve Yapım İşleri"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "36",
+     "f": "",
+     "alinti": "temel veriler kamuoyuna resmî olarak sadece Başkanlık tarafından duyurulur",
+     "anlam": "Deprem verisi."
+    },
+    {
+     "m": "37",
+     "f": "",
+     "alinti": "arama ve kurtarma hizmetlerinin standartlarını belirlemek",
+     "anlam": "Müdahale."
+    },
+    {
+     "m": "38",
+     "f": "",
+     "alinti": "Afet ve acil durum bölgelerinde geçici barınmayı sağlamak",
+     "anlam": "Barınma."
+    },
+    {
+     "m": "42",
+     "f": "",
+     "alinti": "Başkanın emri veya onayı üzerine aşağıdaki görevleri yapar",
+     "anlam": "Denetim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "afadcbk-merkez-k1",
+     "deste": "makam",
+     "on": "Risk haritasını hangi birim yapar?",
+     "arka": "Deprem ve Risk Azaltma Genel Müdürlüğü",
+     "m": "36"
+    },
+    {
+     "id": "afadcbk-merkez-k2",
+     "deste": "makam",
+     "on": "Yönetim merkezini hangi birim idare eder?",
+     "arka": "Afetlere Müdahale Genel Müdürlüğü",
+     "m": "37"
+    },
+    {
+     "id": "afadcbk-merkez-k3",
+     "deste": "makam",
+     "on": "Hasar tespitini hangi birim sağlar?",
+     "arka": "Barınma ve Yapım İşleri Genel Müdürlüğü",
+     "m": "38"
+    },
+    {
+     "id": "afadcbk-merkez-k4",
+     "deste": "makam",
+     "on": "Erken uyarı sistemini hangi birim kurar?",
+     "arka": "Yönetim Hizmetleri Genel Müdürlüğü",
+     "m": "41"
+    },
+    {
+     "id": "afadcbk-merkez-k5",
+     "deste": "makam",
+     "on": "Deprem büyüklüğünü resmî olarak kim duyurur?",
+     "arka": "Yalnız Başkanlık",
+     "m": "36"
+    },
+    {
+     "id": "afadcbk-merkez-k6",
+     "deste": "makam",
+     "on": "Bilgi edinme başvurusu hangi birimin işidir?",
+     "arka": "Basın ve Halkla İlişkiler Müşavirliği",
+     "m": "48/A"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "AFAD merkez teşkilatı",
+    "gruplar": [
+     {
+      "ad": "Genel müdürlükler",
+      "ogeler": [
+       {
+        "ad": "Deprem ve Risk Azaltma",
+        "ayrinti": "Olay öncesi"
+       },
+       {
+        "ad": "Afetlere Müdahale",
+        "ayrinti": "Olay anı"
+       },
+       {
+        "ad": "Barınma ve Yapım İşleri",
+        "ayrinti": "Olay sonrası"
+       },
+       {
+        "ad": "Yönetim Hizmetleri",
+        "ayrinti": "İç işleyiş"
+       }
+      ]
+     },
+     {
+      "ad": "Öbür birimler",
+      "ogeler": [
+       {
+        "ad": "Rehberlik ve Denetim Başkanlığı",
+        "ayrinti": "İnceleme ve soruşturma"
+       },
+       {
+        "ad": "Dış İlişkiler Dairesi",
+        "ayrinti": "Uluslararası ilişkiler"
+       },
+       {
+        "ad": "Hukuk Müşavirliği",
+        "ayrinti": "659 sayılı KHK görevleri"
+       },
+       {
+        "ad": "Basın ve Halkla İlişkiler",
+        "ayrinti": "Basın ve bilgi edinme"
+       },
+       {
+        "ad": "Özel Kalem",
+        "ayrinti": "Başkanın programı"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Önce Deprem ve Risk, sonra Müdahale, en son Barınma; Yönetim hepsine hizmet eder."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Dört genel müdürlük."
+    }
+   ],
+   "tuzak": [
+    "Müdahale planı ile risk planı ayrı birimlerdedir.",
+    "Sivil savunma ayrı bir daire değildir; Afetlere Müdahale Genel Müdürlüğünün işidir.",
+    "Lojistik depo müdahale birimine değil, Barınma ve Yapım İşlerine verilmiştir."
+   ]
+  },
+  {
+   "id": "il",
+   "ad": "İllerdeki yapı ve iş birliği",
+   "dk": 18,
+   "maddeler": [
+    "50",
+    "51",
+    "52",
+    "53",
+    "54"
+   ],
+   "amac": "İlde kimin sorumlu olduğunu ve AFAD’ın öbür kurumlarla ilişkisini bilmek.",
+   "anlatim": [
+    {
+     "b": "İl müdürlüğü ve vali",
+     "m": [
+      "52"
+     ],
+     "p": [
+      "Her ilde Başkanlığın taşra teşkilatı olarak valiye bağlı bir il afet ve acil durum müdürlüğü vardır. Müdürlüğün sevk ve idaresinden ve ildeki afet yönetiminden vali sorumludur.",
+      "Personelin il dışına geçici görevlendirilmesini Başkanlık da vali de yapabilir."
+     ]
+    },
+    {
+     "b": "İl müdürlüğünün işleri",
+     "m": [
+      "52"
+     ],
+     "p": [
+      "Müdürlük ilin risklerini belirler; risk azaltma, müdahale ve iyileştirme planlarını yapar ve uygular. İl yönetim merkezini işletir, hasarı tespit eder, eğitim verir.",
+      "Arama kurtarma malzemesi ile gıda ve barınma malzemesi için depo kurar. Sivil toplum kuruluşlarını ve gönüllüleri akredite eder. Tehlikeli maddelerin tespiti ve arındırılması da görevidir."
+     ],
+     "ornek": "Bir gönüllü arama kurtarma derneği ilde çalışmak istediğinde akreditasyonunu il müdürlüğü yapar ve belgesini verir."
+    },
+    {
+     "b": "Para nereden gelir?",
+     "m": [
+      "52"
+     ],
+     "p": [
+      "İl müdürlüğü yıllık bütçe teklifini hazırlar. Harcamaları, Başkanlık bütçesine bu amaçla konulan ödenekten yapılır."
+     ],
+     "dikkat": "Valiye bağlılık, giderin valilik veya il özel idaresi bütçesinden karşılanacağı anlamına gelmez."
+    },
+    {
+     "b": "Arama ve kurtarma birlikleri",
+     "m": [
+      "53",
+      "54"
+     ],
+     "p": [
+      "Başkanlığın belirlediği illerde, il müdürlüğünün bünyesinde arama ve kurtarma birlik müdürlüğü kurulabilir. Sayıları 20’yi geçemez ve il müdürlüğünün emrinde çalışırlar.",
+      "Bunların ve il müdürlüklerinin norm kadro ilkelerini, ilgili kurumların görüşü üzerine Başkanlık her il için ayrı belirler."
+     ]
+    },
+    {
+     "b": "İş birliği, veri ve geçici görev",
+     "m": [
+      "50",
+      "51"
+     ],
+     "p": [
+      "Başkanlık kamu kurumları, üniversiteler, yerel yönetimler, Kızılay, sivil toplum kuruluşları, özel sektör ve uluslararası kuruluşlarla iş birliği yapar. Kurumların ürettiği, afet yönetiminde kullanılabilecek veri Başkanlıkla bedelsiz paylaşılır.",
+      "Başka kurumların sivil ve askerî personeli ile öğretim elemanları Başkanlıkta geçici olarak görevlendirilebilir. Çalışma grupları daire başkanının teklifi ve Başkanın onayıyla kurulur."
+     ]
+    }
+   ],
+   "temel": [
+    "İl afet ve acil durum müdürlüğü, valiye bağlı taşra teşkilatıdır.",
+    "İldeki afet yönetiminden vali sorumludur.",
+    "Kurumlar afetle ilgili verilerini Başkanlıkla bedelsiz paylaşır."
+   ],
+   "sinav": [
+    "İl müdürlüğünün harcamaları Başkanlık bütçesindeki ödenekten yapılır (m.52).",
+    "İl müdürlüğü sivil toplum kuruluşlarını ve gönüllüleri akredite eder (m.52).",
+    "Arama ve kurtarma birlik müdürlüğü sayısı 20’yi geçemez (m.53).",
+    "Birlik müdürlükleri il müdürlüğünün emrinde görev yapar (m.53).",
+    "Norm kadroyu Başkanlık her il için ayrı belirler (m.54).",
+    "Çalışma grubu, daire başkanının teklifi ve Başkanın onayıyla kurulur (m.50)."
+   ],
+   "analiz": [
+    {
+     "m": "52",
+     "p": "Valiye bağlılık ile Başkanlığın taşra teşkilatı olma birlikte yürür: günlük sevk ve idare valide, usul ve esasların belirlenmesi Başkanlıktadır."
+    },
+    {
+     "m": "51",
+     "p": "Veri paylaşımı bedelsizdir, ama verinin önem derecesine göre bilgi güvenliği sağlanır."
+    },
+    {
+     "m": "53",
+     "p": "Birlik müdürlükleri her ilde kurulmaz; Başkanlığın belirlediği illerde kurulabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İlde kim ne yapar?",
+     "basliklar": [
+      "Yapı",
+      "Bağlılık"
+     ],
+     "satirlar": [
+      [
+       "İl afet ve acil durum müdürlüğü",
+       "Vali"
+      ],
+      [
+       "Arama ve kurtarma birlik müdürlüğü",
+       "İl afet ve acil durum müdürlüğü"
+      ]
+     ]
+    },
+    {
+     "ad": "Karar verenler",
+     "basliklar": [
+      "Konu",
+      "Yetkili"
+     ],
+     "satirlar": [
+      [
+       "Müdürlüğün sevk ve idaresi",
+       "Vali"
+      ],
+      [
+       "Personelin il dışı geçici görevlendirmesi",
+       "Başkanlık ve/veya vali"
+      ],
+      [
+       "Norm kadro ilke ve standartları",
+       "Başkanlık"
+      ],
+      [
+       "Çalışma grubunun kurulması",
+       "Başkanın onayı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "52",
+     "f": "",
+     "alinti": "ildeki afet ve acil durum faaliyetlerinin yönetiminden vali sorumludur",
+     "anlam": "Vali."
+    },
+    {
+     "m": "51",
+     "f": "",
+     "alinti": "her türlü veri ve envanter bilgisi Başkanlıkla bedelsiz olarak paylaşılır",
+     "anlam": "Veri."
+    },
+    {
+     "m": "53",
+     "f": "",
+     "alinti": "Bu şekilde kurulacak müdürlük sayısı yirmiyi geçemez",
+     "anlam": "Üst sınır."
+    },
+    {
+     "m": "52",
+     "f": "",
+     "alinti": "Başkanlık bütçesine bu amaçla konulacak ödenekten yapılır",
+     "anlam": "Bütçe."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "afadcbk-il-k1",
+     "deste": "makam",
+     "on": "İl müdürlüğü kime bağlıdır?",
+     "arka": "Valiye",
+     "m": "52"
+    },
+    {
+     "id": "afadcbk-il-k2",
+     "deste": "sayi",
+     "on": "Arama kurtarma birlik müdürlüğü en çok kaç olabilir?",
+     "arka": "20",
+     "m": "53"
+    },
+    {
+     "id": "afadcbk-il-k3",
+     "deste": "kavram",
+     "on": "Kurumlar veri paylaşımı için ücret alır mı?",
+     "arka": "Hayır, bedelsizdir",
+     "m": "51"
+    },
+    {
+     "id": "afadcbk-il-k4",
+     "deste": "makam",
+     "on": "Gönüllüleri ilde kim akredite eder?",
+     "arka": "İl afet ve acil durum müdürlüğü",
+     "m": "52"
+    },
+    {
+     "id": "afadcbk-il-k5",
+     "deste": "makam",
+     "on": "Norm kadroyu kim belirler?",
+     "arka": "Başkanlık, ilgili kurumların görüşüyle",
+     "m": "54"
+    },
+    {
+     "id": "afadcbk-il-k6",
+     "deste": "makam",
+     "on": "Çalışma grubunu kim onaylar?",
+     "arka": "Başkan",
+     "m": "50"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Merkezden ile",
+    "katlar": [
+     {
+      "ad": "Afet ve Acil Durum Yönetimi Başkanlığı",
+      "ayrinti": "Usul ve esas, ödenek, norm kadro"
+     },
+     {
+      "ad": "Vali",
+      "ayrinti": "İldeki yönetimden sorumlu"
+     },
+     {
+      "ad": "İl afet ve acil durum müdürlüğü",
+      "ayrinti": "Plan, merkez, eğitim, akreditasyon"
+     },
+     {
+      "ad": "Arama ve kurtarma birlik müdürlüğü",
+      "ayrinti": "Belirlenen illerde, en çok 20"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İlde direksiyon valide, yakıt Başkanlıkta."
+    },
+    {
+     "tip": "sayı",
+     "metin": "En çok 20 birlik müdürlüğü."
+    }
+   ],
+   "tuzak": [
+    "İl müdürlüğünün harcaması il özel idaresi bütçesinden değil, Başkanlık ödeneğinden yapılır.",
+    "Birlik müdürlüğü doğrudan Başkanlığa değil, il müdürlüğüne bağlı çalışır.",
+    "Çalışma grubunu daire başkanı tek başına kuramaz; Başkanın onayı gerekir."
+   ]
+  }
+ ]
+}
