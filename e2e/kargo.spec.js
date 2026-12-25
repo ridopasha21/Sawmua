@@ -10,12 +10,15 @@ test('Hızlı kargo: ithalat ve ihracat yolu, vergi, anlatım, olay, mevzuat; ha
   const sonuc = page.locator('#yol-sonuc'), gonder = () => page.click('#yol-form button[type=submit]');
 
   // Kişiye gelen ucuz eşya: detaylı beyan
-  await page.selectOption('#yol-form [name=tur]', 'genel');
+  await expect(page.locator('#yol-form [name=tur] option').nth(1)).toHaveText('Diğer eşya');
+  await page.selectOption('#yol-form [name=tur]', { label: 'Diğer eşya' });
   await gonder(); await expect(sonuc).toContainText('Önce eksik bilgi tamamlanır');
   await page.selectOption('#yol-form [name=alici]', 'gercek');
   await page.selectOption('#yol-form [name=ticari]', '0');
   await page.fill('#yol-form [name=kiymet]', '12');
   await gonder(); await expect(sonuc.locator('.secenekler')).toContainText('BS20');
+  await expect(sonuc.locator('.secenekler')).toContainText('yetkili operatör alıcı adına beyan verebilir');
+  await expect(sonuc.locator('.secenekler')).toContainText('Alıcı işlemi kendisi veya gümrük müşaviri aracılığıyla da yürütebilir');
   // Telefon: gelemez, gereksiz alanlar gizlenir, eski sonuç silinir
   await page.selectOption('#yol-form [name=tur]', 'telefon');
   await expect(sonuc).toBeEmpty();
@@ -31,6 +34,10 @@ test('Hızlı kargo: ithalat ve ihracat yolu, vergi, anlatım, olay, mevzuat; ha
   // Atıf: Tebliğ metni yerinde açılır
   await sonuc.locator('[data-ref="kargo:m.10/7"]').first().click();
   await expect(sonuc.locator('.atif-panel .atif-fikra').first()).toContainText('600 kilogramı');
+
+  await page.click('#t-muayene');
+  await expect(page.locator('#muayene')).toContainText('aynı takvim ayında alıcı adına düzenlenen taşıma senedi sayısını');
+  await expect(page.locator('#muayene')).not.toContainText('ayki');
 
   // Vergi
   await page.click('#t-vergi');
@@ -65,4 +72,29 @@ test('Hızlı kargo: ithalat ve ihracat yolu, vergi, anlatım, olay, mevzuat; ha
   }
   expect(istekler).toEqual([]);
   expect(hatalar).toEqual([]);
+});
+
+test('Hızlı kargo: AYM kararı ve kanunda doğrudan düzenlenen ihracat cezası ayrılır', async ({ page }) => {
+  await page.goto('/kargo/#ceza');
+  const ceza = page.locator('#ceza');
+  await expect(ceza.getByRole('link', { name: 'AYM E.2025/269, K.2026/72' })).toHaveAttribute('href', 'https://normkararlarbilgibankasi.anayasa.gov.tr/kbb/ND/2026/72');
+  await expect(ceza.getByRole('row').filter({ hasText: 'Operatörün yalnızca ikincil düzenlemeye aykırılığı' })).toContainText('Tek başına 241/1 cezası uygulanmaz');
+  await expect(ceza.getByRole('row').filter({ hasText: 'miktar veya cins farkı' }).getByRole('button', { name: 'GK m.241/3-j' })).toBeVisible();
+  await page.click('#t-olaylar');
+  await page.click('#olay-kat [data-yon=muayene]');
+  await expect(page.locator('#olay-m3')).toContainText('Beyanı düzelttir ve varsa kanuni yaptırım dayanağını incele');
+});
+
+test('Hızlı kargo: 12 Avro’luk telefon kılıfında detaylı beyan operatöre zorunlu değildir', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/kargo/#olaylar');
+  const ornek = page.locator('#olay-i1');
+  await expect(ornek).toBeVisible();
+  await ornek.locator('input[value=detayli]').check();
+  await ornek.getByRole('button', { name: 'Değerlendirmeyi göster' }).click();
+  const cevap = ornek.locator('.olay-cevap');
+  await expect(cevap).toContainText('Doğru. Normal usulde detaylı beyan, genel ithalat vergileri');
+  await expect(cevap).toContainText('Yetkili operatör Ayşe adına beyan verebilir');
+  await expect(cevap).toContainText('Ayşe işlemi kendisi veya gümrük müşaviri aracılığıyla da yürütebilir');
+  await expect(cevap).toContainText('Beyanı operatör veriyorsa BS20 kodunu kontrol et');
 });

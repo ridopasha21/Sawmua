@@ -34,7 +34,9 @@ test('satır metni: var, yok ve IMEI bilgisi', () => {
   assert.equal(s.durum, 'var');
   assert.ok(s.liste.some(x => /Sivil Havacılık/.test(x)));
   const yok = izinSatiri(veri, '6403.99.98.00.00');
-  assert.equal(yok.durum, 'yok'); assert.match(yok.metin, /Harita bilgisi/);
+  assert.equal(yok.durum, 'yok'); assert.match(yok.metin, /izin veya belge aranmadığı anlamına gelmez/);
+  assert.match(yok.metin, /Harita bilgisi.+serbest dolaşıma.+uygunluk belgesi/);
+  assert.match(yok.metin, /4734.+m\.5’teki istisnaları/);
   assert.equal(izinGenel(veri, '8517.13.00.00.00')[0].no, '2026/7');
   assert.equal(izinSatiri(veri, '8517.13.00.00.00').durum, 'bilgi');
   assert.equal(digerSatirlar('292429700032', '2026-12-20', { izin: veri }).find(x => x.id === 'izin').durum, 'var');

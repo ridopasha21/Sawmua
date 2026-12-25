@@ -46,7 +46,9 @@ export function ek9Degerlendir(e) {
     d >= e ? [n + m * (d / e), d] : [n * (e / d) + m, e], [0n, 1n]) : null;
   const miktar = toplam ? Number(toplam[0]) / Number(toplam[1]) : null;
   const d = ['karar:m.58', 'karar:m.60', 'ek9:' + satir.bolum];
-  if (satir.yas && e.yas != null && e.yas < satir.yas)
+  if (satir.yas && (e.yas == null || !Number.isInteger(e.yas) || e.yas < 0))
+    return { durum: 'eksik', fazla: null, metin: satir.ad + ': Tütün ve alkol muafiyetini değerlendirmek için yolcunun tamamladığı yaşı gir.', dayanak: d };
+  if (satir.yas && e.yas < satir.yas)
     return { durum: 'disinda', fazla: miktar, metin: satir.ad + ': 18 yaşından küçük yolcuya tütün ve alkol muafiyeti uygulanmaz.', dayanak: d };
   if (satir.ozel === 'telefon' && e.telefonHakkiKullanildi === true)
     return { durum: 'disinda', fazla: miktar, metin: 'Cep telefonu muafiyeti üç takvim yılında bir adettir; yolcunun bu süre içinde hakkını kullandığı görülüyor.', dayanak: d };

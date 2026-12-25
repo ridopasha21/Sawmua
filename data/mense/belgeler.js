@@ -11,7 +11,7 @@ export const BELGELER = [
     kim: 'İhracatçı başvurur, yetkili kuruluş (oda) onaylar, gümrük idaresi vize eder. Türkiye’de işlem MEDOS üzerinden elektronik yürür.',
     sure: 'PEM 2023 kurallarında on ay, 2012 kurallarında dört ay. Diğer anlaşmalarda süre değişir: “Anlaşmalar” tablosuna bak.',
     kutular: [['2', 'Belgenin kullanılacağı iki ülke veya ülke grubu.'], ['4', 'Menşe ülke. Zorunlu kutudur, boşsa teknik ret sebebidir.'], ['5', 'Varış ülkesi.'], ['7', 'Gözlemler: “ISSUED RETROSPECTIVELY”, “DUPLICATE”, “CUMULATION APPLIED WITH …”.'], ['8', 'Eşyanın tanımı: beyanname ve faturayla karşılaştır.'], ['11', 'Gümrük vizesi: mühür, tarih, imza.'], ['13-14', 'Sonradan kontrol talebi ve sonucu.']],
-    dikkat: 'Dolu ve mühürlü bir EUR.1, menşein doğru olduğunu tek başına kanıtlamaz. Ambalaj, etiket ya da ekli belgeler başka menşe izlenimi veriyorsa makul şüphe vardır.', dayanak: ['pem:m.19', 'pem:m.22', 'pem:m.30', 'pem:m.32', 'pem:m.46'] },
+    dikkat: 'Dolu ve mühürlü bir EUR.1, menşenin doğru olduğunu tek başına kanıtlamaz. Ambalaj, etiket ya da ekli belgeler başka menşe izlenimi veriyorsa makul şüphe vardır.', dayanak: ['pem:m.19', 'pem:m.22', 'pem:m.30', 'pem:m.32', 'pem:m.46'] },
   { id: 'beyan', ad: 'Menşe beyanı', grup: 'tercihli', kisa: 'İhracatçının fatura, teslimat notu veya başka ticari belge üzerine yazdığı standart metindir. EUR.1 ile aynı değerdedir.',
     kullanim: 'PEM 2023 ülkeleri, Birleşik Krallık, Güney Kore, Singapur, BAE.',
     kim: 'PEM’de 6.000 Avro’ya kadar her ihracatçı, üstünde yalnız onaylanmış ihracatçı. Birleşik Krallık, Kore ve Singapur’da kıymet sınırı olmadan her ihracatçı. BAE’de yalnız onaylanmış ihracatçı.',
