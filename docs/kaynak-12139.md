@@ -1,0 +1,6 @@
+# 24.12.2026 · Kuzey Makedonya STA Protokol 2 (12139)
+
+- [Resmî Gazete 33470, 12139 sayılı onay kararı ve eki](https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-11.pdf): belge ve taranmış ek 24.12.2026 tarihinde görüntüden karşılaştırıldı; PDF’nin ekinde güvenilir metin katmanı yok.
+- Ortak Komite’nin 22.12.2025 tarihli 1/2025 sayılı Kararı m.1 ve ek Protokol 2 m.1, PEM Konvansiyonu’nun güncel Lahika I ve ilgili Lahika II hükümlerine dinamik atıf yapar. Karar m.2, uygulama başlangıcını 01.01.2025 olarak belirtir; yürürlüğü STA m.34’e bağlar. Kesin yürürlük tarihi ayrıca doğrulanmadı. Uygulama başlangıcı, belirli taraflar için çapraz kümülasyonun mümkün olduğu tarih değildir.
+- [Ticaret Bakanlığı’nın yürürlükteki STA kaydı](https://ticaret.gov.tr/dis-iliskiler/serbest-ticaret-anlasmalari/yururlukte-bulunan-stalar/makedonya), temel anlaşma ve eklerini verir. Tercihli menşe değerlendirilirken işlem tarihindeki menşe kuralı, ispat belgesi ve varsa güncel matris ayrıca kontrol edilir.
+- Kapsam: Mevzuat değişiklik kaydı ve arama. GTİP veya GV/İGV satırı, ülke grubu, hesap motoru ve üretilen mevzuat kütüphanesi değiştirilmedi. İzleme: [#191](https://github.com/ridopasha21/Sawmua/issues/191).

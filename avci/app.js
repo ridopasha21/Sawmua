@@ -277,7 +277,7 @@ async function btbAra(host, metin, beyan) {
   try { [idx, hepsi] = await Promise.all([btbIndexYukle(), btbHepsi()]); } catch { host.lastChild.textContent = 'BTB listesi yüklenemedi.'; return; }
   const r = btbBenzer(hepsi, metin, beyan, 8);
   host.lastChild.remove();
-  host.append(el('p', 'BTB yalnız sahibine bağlayıcıdır; başka eşya için emsal ve inceleme ipucudur. Eşleşme kelime köklerine göredir; eşyanın aynı olduğu muayeneyle belirlenir. Kaynak: Ticaret Bakanlığı geçerli BTB kayıtları (kontrol ' + trTarih(idx.meta.kontrol) + ').', 'muted'));
+  host.append(el('p', 'Geçerli Türk BTB’si, şartları karşılanırsa gümrük idaresini hak sahibine karşı tarife pozisyonu yönünden bağlar (GK m.9). Kelime eşleşmesi, eşyanın karardaki eşyaya her bakımdan uygun olduğunu kanıtlamaz. Kaynak: Ticaret Bakanlığı geçerli BTB kayıtları (kontrol ' + trTarih(idx.meta.kontrol) + ').', 'muted'));
   if (!r.length) { host.append(el('p', 'Eşya bilgisine benzeyen geçerli BTB bulunmadı.')); return; }
   const farkli = r.filter(x => x.farkli).length;
   if (farkli) host.append(el('p', `${farkli} BTB kararında benzer eşya, beyan edilenden farklı bir kodda sınıflandırılmış. Tanımı ve gerekçeyi karşılaştır.`, 'avci-uyari'));

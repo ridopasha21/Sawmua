@@ -474,7 +474,7 @@ async function btbCiz() {
     dug.append(goster, ac); a.append(dug); return a;
   };
   const host = $('btb'); host.replaceChildren();
-  host.append(el('p', 'BTB yalnız sahibine ve BTB’deki eşyaya bağlayıcıdır (GK m.8–11); başka eşya için emsal ve inceleme ipucudur. ' + btbTaramaNotu(idx, tarih), 'muted'));
+  host.append(el('p', 'Geçerli Türk BTB’si, verildiği tarihten sonra tamamlanan işlemlerde, eşyanın kararda tanımlanan eşyaya her bakımdan uygunluğu kanıtlanırsa gümrük idaresini hak sahibine karşı yalnız tarife pozisyonu yönünden bağlar (GK m.9). Diğer kararlar incelemeye yardımcı olabilir. ' + btbTaramaNotu(idx, tarih), 'muted'));
   if (r.tam.length) r.tam.forEach(x => host.append(kart(x)));
   else host.append(el('p', 'Taranan listede bu kod için seçilen tarihe kadar başlamış eşleşme bulunmadı.'));
   if (r.yakin.length) {
