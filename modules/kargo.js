@@ -13,8 +13,8 @@ const buyuk = ([n, d], sinir) => n > BigInt(sinir) * d;
 export const ISLEMLER = Object.freeze({
   'bgb-muaf': 'Operatörün basitleştirilmiş beyanı, vergisiz teslim',
   'bgb-vergi': 'Operatörün basitleştirilmiş beyanı, tek ve maktu vergi',
-  detayli: 'Operatörün detaylı beyanı, genel vergiler',
-  genel: 'Genel ithalat: müşavir ya da doğrudan temsil',
+  detayli: 'Normal usulde detaylı beyan, genel ithalat vergileri',
+  genel: 'Genel ithalat: eşya sahibi veya yetkili temsilcisi',
   sozlu: 'Beyannameye konmaz; ayrılır, sözlü beyanla teslim',
   gelmez: 'Kargo ya da posta yoluyla teslim edilemez',
   iade: 'Mahrecine iade ya da gümrüğe terk',
@@ -60,8 +60,9 @@ export function ithalatYolu(g = {}) {
     if (buyuk(kiymet, SINIR.ust)) return sec('genel', neden + ' Kıymet 1500 Avro’yu aştığı için operatörün yetkisi dışındadır; işlemi eşya sahibi, doğrudan temsilcisi ya da gümrük müşaviri yapar.', ['karar:m.126/1-b', 'kanun:m.225/1']);
     if (kg && buyuk(kg, SINIR.kg)) dikkat.push('Karar m.62/5 yalnız tek ve maktu vergili gönderide 30 kg der. Bakanlık SSS’si detaylı beyanda da 30 kg yazar. 30 kg’ı aşan gönderide yolu amirinle teyit et.');
     dikkat.push('Detaylı beyanda Karar m.112 uygulanmaz: izin, uygunluk belgesi ve ürün güvenliği denetimi hangi eşyada aranıyorsa burada da aranır (Genelge I/2).');
-    return sec('detayli', neden + ' Gerçek kişiye gelen, ticari olmayan ve 1500 Avro’yu aşmayan eşya için operatör normal detaylı beyanname verir; gümrük vergisi, varsa ek yükler, ÖTV ve KDV genel oranlarla hesaplanır.',
-      ['karar:m.126/1-b', 'kargo:m.10/13', 'g22:I/2'], { kodu: 'BS20 (Detaylı Beyan modülü)' });
+    const agirlikNotu = !kg ? ' Operatörün bu yolu kullanabilmesi için brüt ağırlığı da kontrol et.' : '';
+    return sec('detayli', neden + ' Normal usulde detaylı beyan gerekir. Şartları karşılayan gönderide yetkili operatör alıcı adına beyan verebilir. Alıcı işlemi kendisi veya gümrük müşaviri aracılığıyla da yürütebilir. Uygulanacak vergiler ve diğer yükümlülükler genel ithalat hükümlerine göre belirlenir.' + agirlikNotu,
+      ['karar:m.126/1-b', 'kargo:m.10/13', 'g22:I/2', 'kanun:m.225/1'], { kodu: 'Operatör beyan verirse: BS20 (Detaylı Beyan modülü)' });
   };
 
   // Türe özgü şart (belge, süre, ön başvuru)
