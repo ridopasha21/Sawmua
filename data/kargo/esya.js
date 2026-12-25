@@ -6,9 +6,9 @@ export const SINIR = Object.freeze({ kitap: 150, ust: 1500, tuzel: 22, model: 30
 export const ORAN = Object.freeze({ ab: 30, diger: 60, otv4: 20 });
 
 export const ESYA = Object.freeze([
-  { id: 'genel', ad: 'Giyim, elektronik, ev eşyası ve öteki alışverişler', yol: 'gercek-genel', kural: 'Gerçek kişiye gelen genel eşyada basitleştirilmiş beyan Şubat 2026’da kalktı; kıymeti ne kadar düşük olursa olsun detaylı beyan gerekir.',
+  { id: 'genel', ad: 'Diğer eşya', yol: 'gercek-genel', kural: 'Gerçek kişiye gelen genel eşyada basitleştirilmiş beyan Şubat 2026’da kalktı; kıymeti ne kadar düşük olursa olsun detaylı beyan gerekir.',
     dayanak: ['karar:m.126/1-b', 'karar:m.62/3', 'g22:I/2'], belgeler: ['Fatura, satış fişi ya da ödeme belgesi', 'Navlunu gösteren belge', 'Eşyaya göre izin ya da uygunluk belgesi'],
-    not: 'Şirket adına gelen ve 22 Avro’yu geçmeyen, ticari olmayan eşya bunun istisnasıdır; tek ve maktu vergiyle teslim edilir.' },
+    not: 'Özel bir gruba girmeyen giyim, elektronik ve ev eşyası gibi gönderiler için kullan. Şirket adına gelen ve 22 Avro’yu geçmeyen ticari olmayan eşya tek ve maktu vergiyle teslim edilir.' },
   { id: 'kitap', ad: 'Kitap ve basılı yayın (kişisel)', yol: 'kiymetli', kural: 'Kişisel kullanım için gelen kitap ve benzeri basılı yayın basitleştirilmiş beyannameyle gelir.',
     dayanak: ['karar:m.45/1', 'karar:m.62/2', 'karar:m.126/1-a'], belgeler: ['Fatura ya da ödeme belgesi'], not: '1500 Avro’ya ve 30 kg’a kadar vergi çıkmaz. Aynı kişi ayda en çok beş taşıma senediyle yararlanır.' },
   { id: 'kitap-kurum', ad: 'Kütüphane, müze, okul ya da kamu kurumuna kitap', yol: 'kosulsuz', kural: 'Kamu kurumlarına, kütüphanelere, müzelere, eğitim ve araştırma kuruluşlarına gelen kitap ve basılı yayın, miktar ve nitelik olarak ticari değer taşımıyorsa muaftır.',
