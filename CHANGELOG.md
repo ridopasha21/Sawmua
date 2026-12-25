@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye sayaç işlemleri, denetmenlik, uzmanlık ve raportörlük
+
+- Dört yeni ders: Sayaç İşlemleri Tebliği (Seri 1), Ticaret Denetmenliği Yönetmeliği, Ticaret Uzmanlığı Yönetmeliği ve Tüketici Hakem Heyeti Raportörlüğü Yönetmeliği.
+- 8 konu, 40 soru. Akademi’de artık 200 ders, 2723 soru var.
+
 ## 25.12.2026: Akademi’ye teknik düzenlemeler, ilave gümrük vergisi, tarife tebliğleri ve AKÇT
 
 - Sekiz yeni ders: Teknik Düzenlemeler Rejimi Kararı (6038), Dış Ticarette Teknik Düzenlemeler Yönetmeliği, İlave Gümrük Vergisi Kararı (3351), Yüklenme Senedi (Muhasebat 84), Tarife İzahnamesi (Seri 4), Tarife Açıklama Notları (Seri 6), AKÇT Anlaşması ve 1/95 sayılı Kararın 7 numaralı eki (idari yardımlaşma).

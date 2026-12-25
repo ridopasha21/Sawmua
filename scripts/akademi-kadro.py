@@ -303,6 +303,10 @@ DERS = [
     (r'g.g.t.\(gümrük tarife cetveli açıklama', 'tarifenotlari'),
     (r'türkiye-ab arasında avrupa kömür', 'akct'),
     (r'türkiye-ab 1/95 sayılı ortaklık konseyi kararının 7', 'abyardimlasma'),
+    (r'sayaç işlemleri', 'sayac'),
+    (r'ticaret denetmenliği yönetmeliği', 'denetmenlik'),
+    (r'ticaret uzmanlığı yönetmeliği', 'uzmanlik'),
+    (r'tüketici hakem heyeti raportörlüğü', 'raportor'),
 ]
 
 

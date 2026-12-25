@@ -1,0 +1,508 @@
+{
+ "id": "sayac",
+ "ad": "Sayaç İşlemleri Tebliği (Seri No: 1)",
+ "kisa": "Sayaç İşlemleri",
+ "belge": "9.5.23356",
+ "aciklama": "Dökme akaryakıtın sayaçla ölçülmesi, arıza hâli, tahliye, miktar farkı ve depo işleticisinin sorumluluğu.",
+ "konular": [
+  {
+   "id": "sistem",
+   "ad": "Sayaç sistemi ve arıza hâli",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Dökme akaryakıtın hangi durumda sayaçla ölçüldüğünü ve sistem arızalanınca ne yapılacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "Sayaç ne zaman gerekir?",
+     "m": [
+      "1",
+      "3",
+      "4"
+     ],
+     "p": [
+      "Tebliğ dökme akaryakıtın gümrük işlemlerini düzenler. Gemi büyük miktarda ürün taşır; küçük bir ölçüm hatası büyük vergi farkı doğurur. Bu nedenle deniz yoluyla gelen ve giden dökme akaryakıtta sayaç kullanılır.",
+      "Diğer yollarla gelen veya kaplarla taşınan akaryakıtta tank ölçümü, tartım fişi ya da yükleme belgesindeki miktar esas alınır."
+     ],
+     "ornek": "Tankerle limana gelen motorin sayaçtan geçirilir. Kara tankeriyle gelen motorin tartım fişine göre antrepoya alınabilir.",
+     "dikkat": "İki ölçüt birlikte aranır: deniz yolu ve dökme."
+    },
+    {
+     "b": "Sistem nasıl izlenir?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Miktar, yoğunluk ve sıcaklık verisi otomatik aktarılır; sonuç hem sayaçta hem otomasyon ekranında görünür. Sistem kesintisiz güç kaynağına bağlıdır.",
+      "Bağlantı noktaları mühürlenir. Antrepo tankları ile öbür depolar arasında doğrudan bağlantı olmaz; teknik güvenlik nedeniyle LPG tankları arasında olabilir."
+     ]
+    },
+    {
+     "b": "Kalibrasyon ve belgeler",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Kalibrasyonu yetkili kuruluş süresi içinde yapar. Gümrük idaresi ölçümden şüphelenirse yenilenmesini ister.",
+      "Kalibrasyon sertifikası, sistem şeması ve mühür yerleri, mühür doğrulama raporu ve boru şeması üç yerde bulunur: antrepo, depo ve gümrük dosyası."
+     ],
+     "dikkat": "Belgenin aslı gösterilirse noter tasdiği gerekmez."
+    },
+    {
+     "b": "Arıza ve kesinti",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Arızada işlem güvenlik önlemi alınarak durdurulur ve o ana kadarki ölçüm yazılır. Gemi tankı, sahil tankı ve sayaç miktarı belirlendikten sonra gümrük personeli gözetiminde devam edilir.",
+      "Olay mesai dışında ya da tatil günündeyse tespitler tutanağa bağlanır, iş aksamaz; izleyen ilk iş günü idareye bildirilir."
+     ],
+     "ornek": "Cumartesi gecesi sayaç durursa tutanak düzenlenir, gözetim altında tahliye sürer ve pazartesi iş günü ise o gün bildirim yapılır."
+    },
+    {
+     "b": "İzin ve özel durumlar",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Sayaç sisteminde ve bağlantılarında izinsiz değişiklik yapılamaz. LPG basıncı yükselirse belirli tahliye yöntemleri kullanılabilir. Bu yöntemlerin uygulanamadığı zorunlu hâlde gaz yakılabilir ya da havaya salınabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Sayaç zorunluluğunu belirleyen iki ölçüt vardır: deniz yolu ve dökme eşya.",
+    "Sayaç gümrük idaresince otomasyon sistemi üzerinden izlenir.",
+    "Arızada tahmil-tahliye derhal durdurulur, ölçüm kayda alınır."
+   ],
+   "sinav": [
+    "Kara yoluyla ya da kaplarla gelen akaryakıt sayaçsız, tank ölçümü, tartım fişi veya yükleme belgesiyle işlem görür (m.4).",
+    "Aynı tesisteki antrepo ve depo için tek sayaç kullanılabilir (m.4).",
+    "Kalibrasyondan şüphe edilirse yenilenmesini gümrük idaresi ister (m.5).",
+    "Dört belge antrepoda, depoda ve gümrük dosyasında bulunur; noter tasdiklidir. Aslı gösterilirse tasdik aranmaz (m.6).",
+    "Sistemde izinsiz değişiklik yapılamaz (m.8).",
+    "Akaryakıt tanımına LPG ve biodizel girer; hammadde ve solvent nafta girmez (m.3)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Yoğunluk otomatik belirlenemezse gemi tahlil raporundaki değer kullanılabilir. Böylece ölçüm eksik veriyle durmaz."
+    },
+    {
+     "m": "7",
+     "p": "Mesai dışındaki arızada tutanakla ve gümrük personeli gözetiminde işe devam edilir, izleyen ilk iş günü idareye bildirilir."
+    },
+    {
+     "m": "8",
+     "p": "İşlem yokken hattaki ürünün faz değiştirmesi sayacı oynatabilir. Firma bildirirse bu veri dikkate alınmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sayaç gerekir mi?",
+     "basliklar": [
+      "Akaryakıtın gelişi",
+      "Ölçüm"
+     ],
+     "satirlar": [
+      [
+       "Deniz yoluyla, dökme",
+       "Sayaç sistemi"
+      ],
+      [
+       "Kara yoluyla",
+       "Tank ölçümü, tartım fişi ya da yükleme belgesi"
+      ],
+      [
+       "Kaplarla",
+       "Tank ölçümü, tartım fişi ya da yükleme belgesi"
+      ]
+     ]
+    },
+    {
+     "ad": "Bulundurulacak dört belge",
+     "basliklar": [
+      "Belge",
+      "Ne gösterir?"
+     ],
+     "satirlar": [
+      [
+       "Kalibrasyon sertifikası",
+       "Sayacın doğru ölçtüğünü"
+      ],
+      [
+       "Ölçüm sistemi şeması ve mühür yerleri",
+       "Sistemin kuruluşunu"
+      ],
+      [
+       "Mühür doğrulama raporu",
+       "Mühürlerin durumunu"
+      ],
+      [
+       "Boru şeması",
+       "Sayaca bağlı hatları"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "denizyoluyla yurt dışı edilmesinde sayaç sistemi kullanılır",
+     "anlam": "Zorunluluk."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "derhal sona erdirilir",
+     "anlam": "Arıza."
+    },
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "noter tasdiği aranmaz",
+     "anlam": "Asıl belge gösterilirse."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "Gümrük idaresinden izin alınmaksızın",
+     "anlam": "Değişiklik yasağı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sayac-sistem-k1",
+     "deste": "kavram",
+     "on": "Sayaç hangi yolla gelen dökme akaryakıtta kullanılır?",
+     "arka": "Deniz yoluyla",
+     "m": "4"
+    },
+    {
+     "id": "sayac-sistem-k2",
+     "deste": "kavram",
+     "on": "Arıza olunca tahliyeye ne yapılır?",
+     "arka": "Derhal sona erdirilir",
+     "m": "7"
+    },
+    {
+     "id": "sayac-sistem-k3",
+     "deste": "sayi",
+     "on": "Bulundurulması gereken kaç belge sayılmıştır?",
+     "arka": "Dört",
+     "m": "6"
+    },
+    {
+     "id": "sayac-sistem-k4",
+     "deste": "makam",
+     "on": "Kalibrasyonun yenilenmesini kim ister?",
+     "arka": "Gümrük idaresi",
+     "m": "5"
+    },
+    {
+     "id": "sayac-sistem-k5",
+     "deste": "sure",
+     "on": "Mesai dışındaki arıza ne zaman bildirilir?",
+     "arka": "İzleyen ilk iş günü",
+     "m": "7"
+    },
+    {
+     "id": "sayac-sistem-k6",
+     "deste": "kavram",
+     "on": "Yoğunluk sistemce bulunamazsa hangi değer alınabilir?",
+     "arka": "Gemi tahlil raporundaki değer",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Sayaç arızalandı",
+    "adimlar": [
+     {
+      "ad": "Durdur",
+      "ayrinti": "Tahmil-tahliye derhal sona erer"
+     },
+     {
+      "ad": "Kayda al",
+      "ayrinti": "Sayaç sonucu gümrükçe yazılır"
+     },
+     {
+      "ad": "Ölç",
+      "ayrinti": "Gemi tankı, sahil tankı, sayaç"
+     },
+     {
+      "ad": "Devam et",
+      "ayrinti": "İzinle ve personel gözetiminde"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Deniz ve dökme: sayaç."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Dur, yaz, ölç, devam et."
+    }
+   ],
+   "tuzak": [
+    "Bütün akaryakıt girişlerinde sayaç gerekir sanılır; kara yolu ve kaplı eşya dışındadır.",
+    "Arızada işin gün sonuna kadar beklemesi gerekmez; ölçümden sonra izinle devam edilir.",
+    "Noter tasdiği mutlak değildir."
+   ]
+  },
+  {
+   "id": "tahliye",
+   "ad": "Numune, tahliye ve sorumluluk",
+   "dk": 30,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "amac": "Akaryakıtın gemiden tanka alınmasında sırayı, miktar farkını ve depo işleticisinin sorumluluğunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Numune ve tahliye",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Önce numune alınıp laboratuvara gönderilir, ardından gümrük personeli gözetiminde tahliye başlar. Ürün boş tanka alınıyorsa tanktan da numune alınabilir.",
+      "Personel tahliyeden önce açılış, bitince kapanış endeks raporunu alır. İki rapor arasındaki fark sayaçtan geçen miktarı verir."
+     ],
+     "ornek": "Açılış endeksi 1.200.000 kg, kapanış endeksi 6.180.000 kg ise sayaçtan geçen miktar 4.980.000 kg'dır."
+    },
+    {
+     "b": "Beyan ile ölçüm farklıysa",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Fark Gümrük Yönetmeliği ekindeki fire oranı içindeyse sayaçla ölçülen miktar esas alınır. Oran aşılırsa antrepoda yapılacak ya da yaptırılacak ölçüme gidilir. LPG'de ise gözetim firmasının gemi ölçümü kullanılır."
+     ],
+     "dikkat": "Fire içindeki farkta beyan değil, sayaç esas alınır."
+    },
+    {
+     "b": "Ceza uygulanmayan ölçüm farkı",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Tank mühürlüyse, sayaç ve elektronik ölçüm giriş çıkış göstermiyorsa ve farkın eşyanın özelliğinden kaynaklandığı sistemle doğrulanıyorsa ceza ya da tasfiye yapılmaz; beyanname düzeltilir.",
+      "İzinsiz giriş çıkış varsa bu koruma işlemez."
+     ],
+     "ornek": "Yazın ısınan üründe hacim artabilir. Tank mühürlü ve sistemde hareket yoksa fark düzeltmeyle giderilir."
+    },
+    {
+     "b": "Depo işleticisinin sorumluluğu",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Depo işleticisi eşyanın gümrük gözetiminde kalmasını ve iyi korunmasını sağlar. İşletici ve/veya eşya sahibi, tespit edilen miktar üzerinden gümrüğe karşı mali bakımdan sorumludur.",
+      "Her özet beyan ve beyanname kapsamı akaryakıtın ayrı tanka alınması esastır. Aynı tanka ekleme, aynı cins ve nev'i ile aynı vergi oranı varsa izinle olur."
+     ],
+     "dikkat": "Aynı cins olması tek başına yetmez; vergi oranı da aynı olmalıdır."
+    },
+    {
+     "b": "Antrepo dışında rejime giriş",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Deniz yoluyla gelen akaryakıt antrepoya girmeden doğrudan serbest dolaşıma ya da başka rejime sokulabilir. Bunun için miktarın sayaçla belirlenmesi zorunludur.",
+      "LPG dışındaki ürün, işlemler bitene kadar antrepo açma ve işletme izni bulunan tesisteki tanka konulur."
+     ]
+    }
+   ],
+   "temel": [
+    "Numune tahliyeden önce alınır.",
+    "Tahliyeden önce ve sonra sayaç endeksi raporlanır.",
+    "Fire içindeki farkta sayaç ölçümü esas alınır."
+   ],
+   "sinav": [
+    "Numune, gemi tanklarını temsil edecek şekilde paçal ya da sahil tankından alınır (m.9).",
+    "Fark fire oranını aşarsa antrepoda yapılacak veya yaptırılacak ölçüm esas alınır; LPG'de gemi ölçümüne bakılır (m.9).",
+    "Aynı tanka yeni akaryakıt, ancak aynı cins ve nev'iden ve aynı vergi oranına tabiyse alınır (m.10).",
+    "Mühür, gümrük işlemleri tamamlanana kadar çıkarılmaz (m.10).",
+    "Antrepo rejimi dışında bir rejime doğrudan girişte sayaç zorunludur (m.11).",
+    "Kaynağı eşyanın özelliği olan ve sistemle desteklenen farkta ceza uygulanmaz (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "LPG basınç altında sıvı tutulan bir üründür. Bu yüzden fark çıkınca öbür akaryakıttan ayrı olarak gemi ölçümüne dönülür."
+    },
+    {
+     "m": "10",
+     "p": "Kısmen dolu tanka ürün alınmadan önce tanktaki miktar tespit edilir; tespit yapılmadan alınamaz."
+    },
+    {
+     "m": "9",
+     "p": "Cezasızlık için tankın mühürlü olması, sistemde giriş çıkış görünmemesi ve farkın eşyadan kaynaklanması birlikte aranır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Miktar farkı çıkarsa",
+     "basliklar": [
+      "Durum",
+      "Esas alınan ölçüm"
+     ],
+     "satirlar": [
+      [
+       "Fark fire oranı içinde",
+       "Sayaç"
+      ],
+      [
+       "Fire oranını aşıyor, LPG dışı ürün",
+       "Antrepoda yapılacak ya da yaptırılacak ölçüm"
+      ],
+      [
+       "Fire oranını aşıyor, LPG",
+       "Gözetim firmasının gemi ölçümü"
+      ]
+     ]
+    },
+    {
+     "ad": "Aynı tanka eklemenin şartları",
+     "basliklar": [
+      "Şart",
+      "Açıklama"
+     ],
+     "satirlar": [
+      [
+       "Cins ve nev'i",
+       "Aynı olmalı"
+      ],
+      [
+       "Vergi oranı",
+       "Aynı olmalı"
+      ],
+      [
+       "Mevcut miktar",
+       "Tahliyeden önce tespit edilmeli"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "4",
+     "alinti": "sayaç sistemi ile ölçülen miktar esas alınır",
+     "anlam": "Fire içindeki fark."
+    },
+    {
+     "m": "10",
+     "f": "3",
+     "alinti": "aynı cins ve nev’iden ve aynı vergi oranına tabi olması durumunda izin verilir",
+     "anlam": "Aynı tank."
+    },
+    {
+     "m": "10",
+     "f": "4",
+     "alinti": "Gümrük işlemleri tamamlanana kadar güvenlik mühürleri çıkarılmaz",
+     "anlam": "Mühür."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sayac-tahliye-k1",
+     "deste": "kavram",
+     "on": "Tahliyeden önce alınan sayaç raporunun adı nedir?",
+     "arka": "Açılış endeks raporu",
+     "m": "9"
+    },
+    {
+     "id": "sayac-tahliye-k2",
+     "deste": "kavram",
+     "on": "Fire içindeki farkta hangi miktar esas alınır?",
+     "arka": "Sayaçla ölçülen miktar",
+     "m": "9"
+    },
+    {
+     "id": "sayac-tahliye-k3",
+     "deste": "kavram",
+     "on": "LPG'de fire aşılırsa hangi ölçüme bakılır?",
+     "arka": "Gemi ölçümüne",
+     "m": "9"
+    },
+    {
+     "id": "sayac-tahliye-k4",
+     "deste": "kavram",
+     "on": "Farklı vergi oranlı iki parti aynı tanka alınabilir mi?",
+     "arka": "Alınamaz",
+     "m": "10"
+    },
+    {
+     "id": "sayac-tahliye-k5",
+     "deste": "kavram",
+     "on": "Tank mührü ne zamana kadar kalır?",
+     "arka": "Gümrük işlemleri tamamlanana kadar",
+     "m": "10"
+    },
+    {
+     "id": "sayac-tahliye-k6",
+     "deste": "kavram",
+     "on": "Eşya değiştirilmesinden mali bakımdan kim sorumludur?",
+     "arka": "Depo işleticisi ve/veya eşya sahibi",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Gemiden tanka",
+    "adimlar": [
+     {
+      "ad": "Numune",
+      "ayrinti": "Gemi tanklarını temsil eder"
+     },
+     {
+      "ad": "Açılış endeksi",
+      "ayrinti": "Tahliyeden önce"
+     },
+     {
+      "ad": "Tahliye",
+      "ayrinti": "Gümrük personeli gözetiminde"
+     },
+     {
+      "ad": "Kapanış endeksi",
+      "ayrinti": "Tahliye bitince"
+     },
+     {
+      "ad": "Mühür",
+      "ayrinti": "Tank bağlantıları mühürlenir"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Aynı cins, aynı vergi, aynı tank."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "LPG'de fark varsa gemiye dön."
+    }
+   ],
+   "tuzak": [
+    "Numune tahliyeden sonra alınır sanılır; kural öncesidir.",
+    "Her miktar farkı ceza doğurmaz.",
+    "Fire oranı Tebliğde yazmaz; Gümrük Yönetmeliğinin ekindedir."
+   ]
+  }
+ ]
+}

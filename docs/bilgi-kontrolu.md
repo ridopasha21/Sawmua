@@ -230,3 +230,7 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `tarifenotlari` Tarife Açıklama Notları Tebliği (Seri 6) | – | |
 | `akct` AKÇT Serbest Ticaret Anlaşması | – | |
 | `abyardimlasma` 1/95 sayılı Karar Ek 7 (idari yardımlaşma) | – | |
+| `sayac` Sayaç İşlemleri Tebliği (Seri 1) | – | |
+| `denetmenlik` Ticaret Denetmenliği Yönetmeliği | – | |
+| `uzmanlik` Ticaret Uzmanlığı Yönetmeliği | – | |
+| `raportor` Hakem Heyeti Raportörlüğü Yönetmeliği | – | |

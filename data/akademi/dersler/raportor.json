@@ -1,0 +1,525 @@
+{
+ "id": "raportor",
+ "ad": "Tüketici Hakem Heyeti Raportörlüğü Yönetmeliği",
+ "kisa": "Hakem Heyeti Raportörlüğü",
+ "belge": "7.5.45001",
+ "aciklama": "Raportörün atanması ve görevlendirilmesi, irtibat raportörü, görev, yetki, sorumluluk ve eğitim.",
+ "konular": [
+  {
+   "id": "kimler",
+   "ad": "Raportör kimdir, nerede çalışır?",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "12"
+   ],
+   "amac": "Kadrolu, görevlendirilen ve irtibat raportörünü birbirinden ayırmak.",
+   "anlatim": [
+    {
+     "b": "İki yoldan raportörlük",
+     "m": [
+      "3",
+      "4",
+      "5"
+     ],
+     "p": [
+      "Raportör kadrosuna atananlar asıl görevi bu olan memurlardır. Sayı yetmezse ilde il müdürü kendi personelinden, ilçede kaymakam ilçedeki memurlardan görevlendirme yapar. Her iki kişiye de raportör denir.",
+      "Görevlendirmede önce hukuk, iktisat, işletme gibi sayılan bölümlerin mezunlarına bakılır; yoksa yükseköğrenimli personele, o da yoksa lise mezununa geçilir."
+     ],
+     "ornek": "Kaymakamlıkta adalet meslek yüksekokulu mezunu memur varken lise mezunu memurun raportör olarak görevlendirilmesi sıraya aykırıdır."
+    },
+    {
+     "b": "İrtibat raportörü",
+     "m": [
+      "3",
+      "5"
+     ],
+     "p": [
+      "Hakem heyeti her ilçede bulunmaz. Tüketici başvurusunu yine kendi ilçesinde verebilsin diye kaymakam bir asıl, bir yedek irtibat raportörü görevlendirir."
+     ],
+     "dikkat": "İrtibat raportörü yalnız heyet oluşturulmayan ilçede bulunur."
+    },
+    {
+     "b": "Bağlılık ve görev yeri",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "İl müdürlüğüne atanan raportör, ihtiyaca göre il ya da ilçe heyetinde görevlendirilir. İlçedeyse kaymakamlığa bağlı çalışır.",
+      "Raportör başka birimde çalıştırılamaz. Şartları taşıyorsa şirket, kooperatif ve esnaf kuruluşu genel kurullarına Bakanlık temsilcisi olarak gidebilir; ilçede çalışıyorsa bu kaymakamlığa yazıyla bildirilir."
+     ]
+    },
+    {
+     "b": "Raportörün başkanlığı",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "İhtiyaç hâlinde raportör heyet başkanı olarak görevlendirilebilir. Bu sürede raportörlük görev ve yetkilerini kullanamaz; aynı kişi hem dosyayı hazırlayıp hem karara katılmaz."
+     ]
+    },
+    {
+     "b": "Huzur hakkı",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Kadrolu raportör bu işi aylığı karşılığı yaptığı için huzur hakkı almaz. Görevlendirilen raportör ile irtibat raportörüne ödeme yapılır; esasları Hazine ve Maliye Bakanlığının uygun görüşüyle Bakanlık belirler.",
+      "Kadrolu raportör başkanlık yaparsa başkanlıktan doğan huzur hakkını alır."
+     ],
+     "dikkat": "“Raportöre hiçbir durumda huzur hakkı ödenmez” cümlesi yanlıştır."
+    }
+   ],
+   "temel": [
+    "Raportör kadroya atanarak ya da görevlendirmeyle belirlenir.",
+    "Heyet bulunmayan ilçede irtibat raportörü görevlendirilir.",
+    "Raportör, heyet dışında başka işte çalıştırılamaz; tek istisna Bakanlık temsilciliğidir."
+   ],
+   "sinav": [
+    "İlde il müdürü, ilçede kaymakam görevlendirir (m.5).",
+    "İrtibat raportörü bir asıl ve bir yedektir (m.5).",
+    "İlçe heyetinde görevlendirilen raportör kaymakamlığa bağlı çalışır (m.6).",
+    "Görevlendirmede sıra: sayılan bölümlerin mezunu, yükseköğrenim görmüş personel, lise mezunu (m.5).",
+    "Heyet başkanı olan raportör bu süre boyunca raportör yetkisini kullanamaz (m.6).",
+    "Kadrolu raportöre huzur hakkı ödenmez; başkanlık yaparsa başkanlıktan dolayı ödenir (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Görevlendirme yalnız 657 sayılı Kanunun 4/A maddesindeki memurlar arasından yapılır; sözleşmeli personel görevlendirilemez."
+    },
+    {
+     "m": "6",
+     "p": "Genel kurulda Bakanlık temsilcisi olabilmek için ilgili mevzuattaki şartlar da aranır ve raportörlük işi aksatılmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç tür raportör",
+     "basliklar": [
+      "Tür",
+      "Nerede?",
+      "Nasıl belirlenir?"
+     ],
+     "satirlar": [
+      [
+       "Kadrolu raportör",
+       "İl ve ilçe hakem heyeti",
+       "Atama"
+      ],
+      [
+       "Görevlendirilen raportör",
+       "Raportör sayısı yetmeyen heyet",
+       "İlde il müdürü, ilçede kaymakam"
+      ],
+      [
+       "İrtibat raportörü",
+       "Heyet bulunmayan ilçe",
+       "Kaymakam; bir asıl, bir yedek"
+      ]
+     ]
+    },
+    {
+     "ad": "Huzur hakkı",
+     "basliklar": [
+      "Kişi",
+      "Ödenir mi?"
+     ],
+     "satirlar": [
+      [
+       "Kadrolu raportör",
+       "Hayır"
+      ],
+      [
+       "Görevlendirilen raportör",
+       "Evet"
+      ],
+      [
+       "İrtibat raportörü",
+       "Evet"
+      ],
+      [
+       "Heyet başkanı olan kadrolu raportör",
+       "Başkanlık nedeniyle evet"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "bir asıl ve bir yedek olmak üzere irtibat raportörü görevlendirilir",
+     "anlam": "İrtibat raportörü."
+    },
+    {
+     "m": "6",
+     "f": "4",
+     "alinti": "başkanlık yaptığı süre boyunca raportör görev ve yetkilerini kullanamaz",
+     "anlam": "Başkanlık."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "Raportör kadrosuna atananlara huzur hakkı ödenmez",
+     "anlam": "Huzur hakkı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "raportor-kimler-k1",
+     "deste": "makam",
+     "on": "İlçede raportörü kim görevlendirir?",
+     "arka": "Kaymakam",
+     "m": "5"
+    },
+    {
+     "id": "raportor-kimler-k2",
+     "deste": "makam",
+     "on": "İlde raportörü kim görevlendirir?",
+     "arka": "İl müdürü",
+     "m": "5"
+    },
+    {
+     "id": "raportor-kimler-k3",
+     "deste": "sayi",
+     "on": "İrtibat raportörü kaç kişidir?",
+     "arka": "Bir asıl, bir yedek",
+     "m": "5"
+    },
+    {
+     "id": "raportor-kimler-k4",
+     "deste": "kavram",
+     "on": "Kadrolu raportöre huzur hakkı ödenir mi?",
+     "arka": "Ödenmez",
+     "m": "12"
+    },
+    {
+     "id": "raportor-kimler-k5",
+     "deste": "kavram",
+     "on": "Raportör heyet dışında hangi görevi alabilir?",
+     "arka": "Genel kurulda Bakanlık temsilciliği",
+     "m": "6"
+    },
+    {
+     "id": "raportor-kimler-k6",
+     "deste": "kavram",
+     "on": "İrtibat raportörü nerede görevlendirilir?",
+     "arka": "Hakem heyeti oluşturulmayan ilçede",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "İlçede kim görevlendirilir?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İlçede tüketici hakem heyeti var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Raportör sayısı yeterli mi?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Kaymakam bir asıl, bir yedek irtibat raportörü görevlendirir.",
+      "m": "5"
+     },
+     "d": {
+      "sonuc": "Ek görevlendirme gerekmez.",
+      "m": "5"
+     },
+     "e": {
+      "sonuc": "Kaymakam ilçedeki memurlar arasından raportör görevlendirir.",
+      "m": "5"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Heyet yoksa irtibat var."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İlde müdür, ilçede kaymakam."
+    }
+   ],
+   "tuzak": [
+    "İrtibat raportörü heyet kararı hazırlamaz; başvuruyu alır ve iletir.",
+    "Lise mezunu da görevlendirilebilir, ama ancak yükseköğrenimli personel yoksa.",
+    "İlçedeki raportör il müdürlüğüne değil kaymakamlığa bağlı çalışır."
+   ]
+  },
+  {
+   "id": "gorevler",
+   "ad": "Raportörün görevi, yetkisi ve sorumluluğu",
+   "dk": 30,
+   "maddeler": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Raportörün yapacağı işleri ve oy hakkının bulunmadığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Başvurudan karara",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Raportör elden ya da postayla gelen başvuruyu gecikmeden sisteme girer, yazışmaları yapar, dosyayı hazırlar, inceleme yürütür ve karar taslağını yazar.",
+      "Toplantıda dosyayı sunar, tutanağı düzenler; karardan sonra tebligatı ve ücret bildirimlerini yapar."
+     ]
+    },
+    {
+     "b": "Oy hakkı neden yok?",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Uyuşmazlığı heyet çözer. Raportör hazırlayan ve sunan kişidir; oy kullanırsa hazırlık ile karar birleşir. Bu nedenle toplantıda hazır bulunur ama oy veremez."
+     ],
+     "ornek": "Heyette oylar eşit çıksa bile raportörün oyuyla sonuç belirlenemez."
+    },
+    {
+     "b": "İrtibat raportörünün işi",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Kaymakamlığa gelen yazılı başvuruyu sisteme kaydeder ve Bakanlıkça belirlenen yetkili heyete iletir. Dosyaya sunulan evrakı da gecikmeden gönderir.",
+      "İlçedeki bilirkişi incelemesi için koordinasyon sağlar, isteyen başvurucuya bilgi verir."
+     ],
+     "dikkat": "Karar taslağı ve tebligat irtibat raportörünün görevleri arasında sayılmaz."
+    },
+    {
+     "b": "Sorumluluk ve gizlilik",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Görev zamanında ve eksiksiz yapılır. Dosyadaki bütün bilgi gizlidir. Kişisel verinin işlenmesi ve aktarılmasında 6698 sayılı Kanuna uyulur."
+     ]
+    },
+    {
+     "b": "Eğitim",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Kadroya atananların adaylık eğitimi 83/6061 sayılı Genel Yönetmeliğe göre yapılır. İçeriği Personel Genel Müdürlüğü, ilgili genel müdürlüğün görüşünü alarak belirler.",
+      "Hizmet içi eğitim yüz yüze veya çevrim içi olabilir. Geçerli mazereti olmayan raportör katılmak zorundadır."
+     ]
+    }
+   ],
+   "temel": [
+    "Raportör dosyayı hazırlar, heyet karar verir.",
+    "Raportör toplantıda oy kullanamaz.",
+    "Hizmet içi eğitime katılım, mazeret yoksa zorunludur."
+   ],
+   "sinav": [
+    "Yazılı başvuru gecikmeden Tüketici Bilgi Sistemine kaydedilir (m.7).",
+    "Karar taslağını, tutanağı ve tebligatı raportör hazırlar ve yürütür (m.7).",
+    "Görev dağılımını heyet başkanı belirler (m.7).",
+    "İrtibat raportörü başvuruyu Bakanlıkça belirlenen yetkili heyete iletir (m.8).",
+    "Bilgi ve belgelerin gizliliği korunur, 6698 sayılı Kanuna uyulur (m.9).",
+    "Adaylık eğitiminin içeriğini Personel Genel Müdürlüğü belirler; Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğünün görüşü alınır (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Karar taslağı hazırlamak karar vermek değildir; heyet taslakla bağlı kalmaz."
+    },
+    {
+     "m": "8",
+     "p": "İrtibat raportörünün listesinde karar taslağı, tutanak ve tebligat yoktur; işi alma, iletme, koordinasyon ve bilgilendirmedir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Raportör ve irtibat raportörü",
+     "basliklar": [
+      "İş",
+      "Raportör",
+      "İrtibat raportörü"
+     ],
+     "satirlar": [
+      [
+       "Başvuruyu sisteme kaydetmek",
+       "Evet",
+       "Evet"
+      ],
+      [
+       "Yetkili heyete iletmek",
+       "Kendi heyeti bakar",
+       "Evet"
+      ],
+      [
+       "Karar taslağı hazırlamak",
+       "Evet",
+       "Hayır"
+      ],
+      [
+       "Tebligat yapmak",
+       "Evet",
+       "Hayır"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim belirler?",
+     "basliklar": [
+      "Konu",
+      "Makam"
+     ],
+     "satirlar": [
+      [
+       "Raportörler arasında iş bölümü",
+       "Heyet başkanı"
+      ],
+      [
+       "Adaylık eğitiminin içeriği",
+       "Bakanlık Personel Genel Müdürlüğü"
+      ],
+      [
+       "Hizmet içi eğitimin koordinasyonu",
+       "Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "toplantılarda oy kullanamaz",
+     "anlam": "Oy yasağı."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "tüketici hakem heyeti başkanı tarafından belirlenir",
+     "anlam": "İş bölümü."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "tüm bilgi ve belgelerin gizliliğine riayet etmek",
+     "anlam": "Gizlilik."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "raportor-gorevler-k1",
+     "deste": "kavram",
+     "on": "Raportör heyet toplantısında oy kullanır mı?",
+     "arka": "Kullanamaz",
+     "m": "7"
+    },
+    {
+     "id": "raportor-gorevler-k2",
+     "deste": "makam",
+     "on": "Raportörler arasında iş bölümünü kim yapar?",
+     "arka": "Heyet başkanı",
+     "m": "7"
+    },
+    {
+     "id": "raportor-gorevler-k3",
+     "deste": "kavram",
+     "on": "Yazılı başvuru nereye kaydedilir?",
+     "arka": "Tüketici Bilgi Sistemine",
+     "m": "7"
+    },
+    {
+     "id": "raportor-gorevler-k4",
+     "deste": "kavram",
+     "on": "Karar taslağını kim hazırlar?",
+     "arka": "Raportör",
+     "m": "7"
+    },
+    {
+     "id": "raportor-gorevler-k5",
+     "deste": "kavram",
+     "on": "Hizmet içi eğitime katılmak zorunlu mudur?",
+     "arka": "Geçerli mazeret yoksa evet",
+     "m": "11"
+    },
+    {
+     "id": "raportor-gorevler-k6",
+     "deste": "kavram",
+     "on": "Kişisel veride hangi kanuna uyulur?",
+     "arka": "6698 sayılı Kanun",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir başvurunun yolu",
+    "adimlar": [
+     {
+      "ad": "Kayıt",
+      "ayrinti": "Tüketici Bilgi Sistemi"
+     },
+     {
+      "ad": "Dosya",
+      "ayrinti": "İnceleme ve araştırma"
+     },
+     {
+      "ad": "Taslak",
+      "ayrinti": "Raportör hazırlar"
+     },
+     {
+      "ad": "Toplantı",
+      "ayrinti": "Raportör sunar, oy vermez"
+     },
+     {
+      "ad": "Tebligat",
+      "ayrinti": "Karar taraflara bildirilir"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Raportör sunar, heyet karar verir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İrtibat: al, ilet, bilgilendir."
+    }
+   ],
+   "tuzak": [
+    "Raportörün toplantıda bulunması oy hakkı olduğu anlamına gelmez.",
+    "İrtibat raportörü başvuruyu dilediği heyete gönderemez; yetkili heyeti Bakanlık belirler.",
+    "İş bölümünü il müdürü değil heyet başkanı yapar."
+   ]
+  }
+ ]
+}
