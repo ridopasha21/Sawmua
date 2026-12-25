@@ -1,0 +1,30 @@
+# Bölümler ve dosyaları
+
+Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklenince bu tablo güncellenir. Ayrıntı `docs/ortak-calisma.md` ve `docs/arsiv/` içinde bölüm adıyla aranır.
+
+| Bölüm | Sayfa | Motor | Veri | Not |
+|---|---|---|---|---|
+| Vergi Masası | `hesap/` | `modules/hesap-motoru.js` | | Hesabı `kemt/calculate.js` yapar; damping ve korunma yalnız uyarı olarak görünür, tutara eklenmez |
+| Araştırma | `kart/` | | | GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı. Ne sormalı (`kart/soru.js`, `modules/ayirt-edici.js`), Gerekçe sayfası (`kart/gerekce.js`), Kararlarım (`modules/kararlar.js`, yalnız tarayıcıda) |
+| KEMT varakası | `kemt/` | `kemt/calculate.js` | | Yazdırma öncesi kontrol `modules/ikinci-goz.js` |
+| GTİP Saptırması Avcısı | `avci/` | `modules/avci.js` | | Proje sahibinin açık onayıyla birleştirildi |
+| Yabancı Plakalı Taşıtlar | `tasit/` | `modules/tasit.js` | `data/tasit/` | Proje sahibinin açık onayıyla birleştirildi |
+| Yolcu Muayenesi | `yolcu/` | `modules/yolcu.js` | `data/yolcu/` | Arayüz `tasit/style.css` bileşenlerini kullanır; proje sahibi “onayımı beklemeden yap” dedi |
+| Hızlı Kargo | `kargo/` | `modules/kargo.js` | `data/kargo/` | 24.12.2026, proje sahibinin isteği; Yolcu’nun arayüz bileşenlerini kullanır |
+| GTİP Sörfü | `sorf/` | `modules/sorf.js` | Araştırma ile aynı modüller | 20.12.2026, proje sahibinin isteği; cetveli fasıl fasıl gezme, önleme göre süzme, Excel indirme |
+| Gümrük Kıymeti | `kiymet/` | `modules/kiymet.js` | `data/kiymet/` | 24.12.2026, proje sahibinin isteği |
+| Menşe | `mense/` | `modules/mense-rehber.js` | `data/mense/` | 24.12.2026, proje sahibinin isteği; anlaşma kayıtları ve PEM Matrisi elle yenilenir |
+| Muayene Rehberi (İhracat ve Özel Rejimler; Transit ve NCTS) | `muayene-rehber/` | `modules/muayene-rehber.js`, `modules/muayene-rehber-transit.js` | `data/muayene-rehber/` | 25.12.2026, proje sahibinin isteği; dosya düzeni `docs/muayene-rehber-2.md` |
+| Mevzuat | `mevzuat/` | `modules/mevzuat-kutuphane.js` | `data/mevzuat/` | 23.12.2026, proje sahibinin isteği; belgeler arası dayanak, değişiklik, kaldırma ve atıf bağları |
+| Akademi | `akademi/` | `modules/akademi.js` | `data/akademi/` | 24.12.2026, proje sahibinin isteği: görevde yükselme, gümrük müşavirliği ve müşavir yardımcılığı sınavları. Denetim `node scripts/akademi-denetle.mjs`; soru eklemeden önce `docs/ortak-calisma.md`’deki Akademi kaydı okunur |
+| Oyunlar | `oyunlar/` | aşağıda | aşağıda | |
+
+## Oyunlar
+
+- GTİP Arena: `oyunlar/arena.js`, `modules/oyunlar-arena.js`, sorular `data/oyun-arena.js`. Üç boyutlu sahneler `oyunlar/3d/`.
+- Bavul Röntgeni: `oyunlar/xray.js`, motor `modules/xray-motor.js`, eşyalar `data/xray/`.
+- Ustalık haritası: `modules/ustalik.js`.
+- Mevzuat oyunları: `modules/oyunlar-mevzuat.js`, sorular `data/oyun-mevzuat.js`.
+- “Madde Madde”, “Rejim Dedektifi” ve “Genelge Ne Diyor?” soruları: `data/mevzuat-soru/`. Kanun ya da Yönetmelik metni yenilenince `node scripts/mevzuat-soru-denetle.mjs --askiya`.
+
+Menüde olmayan sayfalar silinmedi.
