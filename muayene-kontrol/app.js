@@ -1,3 +1,4 @@
+import { cezaKararRehberi } from '../modules/ceza-karar-rehberi.js';
 import { kontrolGirdisi, muayeneKontrolListesi, USULLER, DURUM } from '../modules/muayene-kontrol.js';
 import { izinYukle } from '../modules/ithalat-izin.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
@@ -79,3 +80,5 @@ gtip.value = p.get('gtip') || '';
 tarih.value = p.get('tarih') || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
 if (Object.hasOwn(USULLER, p.get('usul'))) usul.value = p.get('usul');
 if (gtip.value) hesapla();
+
+cezaKararRehberi(document.querySelector('.kontrol-sayfa'), 'muayene');

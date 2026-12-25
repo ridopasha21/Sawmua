@@ -1,4 +1,5 @@
 // Yolcu muayenesi: arayüz. Kurallar modules/yolcu.js’te, veri data/yolcu/’da. Girilen bilgiler saklanmaz ve gönderilmez.
+import { cezaKararRehberi } from '../modules/ceza-karar-rehberi.js';
 import { SON_DONEM } from '../modules/donem.js';
 import { KATMANLAR, DUZENLEMELER, KONTROL, TARIHLER, CELISKILER, TERK, URL } from '../data/yolcu/mevzuat.js';
 import { EK9, GRUPLAR, SINIRLAR, TEK_MAKTU, AB } from '../data/yolcu/esya.js';
@@ -443,3 +444,5 @@ $('#ara-form').addEventListener('submit', e => {
 });
 
 sekme(location.hash.slice(1));
+
+cezaKararRehberi(document.querySelector('#g2353'), 'yolcu');
