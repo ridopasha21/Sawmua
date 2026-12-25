@@ -4,6 +4,10 @@
 
 - Bakanlığın geçerli BTB listesinden 1 yeni kayıt eklendi (TR160000260059, 8428.90.90.90.00, 24.12.2026, engelliler için tekerlekli sandalye lifti); çıkan kayıt yok. Toplam 2.473 → 2.474. Kaynak izleri kontrol tarihi 25.12.2026.
 
+## 25.12.2026: Akademi’de altı göreve özel derse 53 yeni soru
+
+- Akademi’de altı göreve özel derse 53 yeni soru eklendi: Dâhilde İşleme (12), Tasfiye (10), Sınır Ticareti (9), Hizmet İhracatı (9), Taşra Teşkilatı (7), Bakanlığın Görevleri (6). Toplam 3.460 soru var.
+
 ## 25.12.2026: Akademi’ye İnkılap Kanunları ve Stratejik Planlama Kılavuzu dersleri
 
 - Akademi’ye “Atatürk İlkeleri ve İnkılap Tarihi: İnkılap Kanunları” dersi eklendi (5 konu, 34 soru). Ders yalnız resmî kanun metinlerine dayanır: Anayasanın koruduğu inkılap kanunları, Hilafetin kaldırılması, öğretimin birleştirilmesi, Türk harfleri, takvim, soyadı, Lozan’ın onaylanması ve 5816 sayılı Kanun. Millî Mücadele’nin olay sırası, açık bir resmî metin bulunmadığı için derste yoktur.
