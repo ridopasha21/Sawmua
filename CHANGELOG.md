@@ -5,6 +5,11 @@
 - `node scripts/donem-arsivle.mjs 2026` çalıştırıldı: 2026'nın kod listesi, TGTC değişiklik kaydı, ÖTV/KDV listesi ve GV/İGV ülke tabloları `data/arsiv/2026/` altına kopyalandı; `data/donemler.js` 2026 dönemini oradan okuyor. İçerik değişmedi, oranlar aynı.
 - `tests/donemler.test.js`: yıl geçişi provası, son yıl zaten arşivdeyse arşiv betiğini yeniden çalıştırmıyor.
 
+## 25.12.2026: Akademi’ye 26 yeni soru
+
+- Akademi’ye 26 yeni özgün soru eklendi: Harcırah Kanunu (11), Merkezi Yönetim Harcama Belgeleri Yönetmeliği (8) ve İhracat Yönetmeliği (7). Toplam 3.610 soru, 258 ders.
+- İlanlardaki “Dış Ticaret İstatistiklerinin Derlenmesi ve Analiz İşlemleri” konusu Dış Ticaret İstatistikleri dersine bağlandı.
+
 ## 25.12.2026: Akademi’de iki yeni ders: sosyal medya etiği ve dış ticaret istatistikleri
 
 - Akademi’ye iki yeni ders eklendi: Sosyal Medya Etik İlkeleri (Kamu Görevlileri Etik Kurulunun 2021/81 sayılı ilke kararı, 14 soru) ve Dış Ticaret İstatistikleri Metaverisi (TÜİK, 18 soru). Toplam 258 ders, 3.584 soru var.
