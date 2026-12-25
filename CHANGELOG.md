@@ -13,6 +13,10 @@
 
 - Yardımcıların okuduğu talimat ve istek dosyaları kısaltıldı, çelişen kurallar netleşti; eski metinler `docs/arsiv/` içinde. Sitede değişiklik yok.
 
+## 26.12.2026: Ana sayfada İhracat ve Transit kartları yatay
+
+- Muayene grubundaki İhracat ve Özel Gümrük Rejimleri ile Transit Muayenesi ve NCTS kartları telefonda tam satır, bilgisayarda iki sütun genişliğinde duruyor. Uzun adlar alt alta bölünmüyor.
+
 ## 25.12.2026: Oyun soruları daha anlaşılır
 
 - “Hangi madde, neden?” oyununun bütün soruları baştan yazıldı: olay tam cümlelerle anlatılıyor ve ne sorulduğu belli bir soruyla bitiyor. Seçeneklerde önce sonuç (“Eksik verginin üç katı ceza”), altında kanunun açık adı ve maddesi yazıyor. Cevap açıklamaları iki seçeneğin farkını anlatıyor.
