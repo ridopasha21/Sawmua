@@ -365,6 +365,7 @@ DERS = [
     (r'.*stratejik planlama k[ıi]lavuzu', 'spkilavuz'),
     (r'.*sosyal medya etik', 'sosyalmedya'),
     (r'.*tuik.*metaveri', 'disticaretist'),
+    (r'.*istatistiklerinin derlenmesi', 'disticaretist'),
 ]
 
 
