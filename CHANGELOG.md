@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: KEMT çıktısındaki KDV notu kaldırıldı
+
+- Ziynet eşyasında külçe düşümsüz KDV seçildiğinde çıktının “Ek notlar” kutusuna kendiliğinden eklenen cümle kaldırıldı. Kutuda yalnız memurun yazdığı not yer alır; vergi tutarları değişmedi.
+
 ## 25.12.2026: Akademi’ye 11 ihracat sorusu
 
 - Akademi’ye 11 yeni özgün soru eklendi: İhracı Yasak ve Ön İzne Bağlı Mallar (6), İhracı Kayda Bağlı Mallar (3) ve İhracat Rejimi Kararı (2). Toplam 3.621 soru, 258 ders.

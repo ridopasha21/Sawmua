@@ -884,7 +884,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 22.12.2026 · Maviş · Ziynet KDV’sinde kalem bazında kullanıcı seçimi
 
 - Özel matrah kapalıyken düşümsüz hesap varsayılan olarak ön hesap kalır. Matrahı ayrı doğruladığını belirten kullanıcı “Bu KDV tutarını esas al” seçeneğiyle hesaplanan tutarı yeniden yazmadan kullanabilir. Vergilerin tamamı onayı ayrıca korunur.
-- Girdi değiştiğinde matrah seçimi iptal edilir. Tutar ürün havuzuna taşınmaz. Belge notunda KDV tutarının kullanıcı seçimiyle alındığı ve külçe bedelinin düşülmediği yazılır.
+- Girdi değiştiğinde matrah seçimi iptal edilir. Tutar ürün havuzuna taşınmaz. (Belge notu 25.12.2026’da kaldırıldı.)
 
 ### 22.12.2026 · Maviş · Sepette ve eşya tablosunda otomatik vergi ön hesabı
 
@@ -1172,3 +1172,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Zorunlu gider boşsa hesap yapılmaz. %10 navlun ve %3 sigorta yalnız kullanıcı şartların tamam olduğunu seçerse uygulanır (GY m.51/9).
 - Her yıl değişen TL tutarları yazılmaz. 2012/29 sayılı Genelge kendi içinde tutarsızdır; derste belirtildi.
 - `kemt/index.html` yalnız menü bağlantısı için değişti; hesaba, forma ve çıktıya dokunulmadı.
+
+### 25.12.2026 · Claude · KEMT çıktısında KDV notu kaldırıldı
+
+- Proje sahibinin isteğiyle ziynet eşyasında külçe düşümsüz KDV seçilince “Ek notlar” kutusuna kendiliğinden yazılan cümle kaldırıldı (`kemt/app.js`). Kutuda yalnız memurun yazdığı not çıkar; not yoksa kutu görünmez.
+- Hesap, kaydetme düğmesi ve kalem ekranındaki “kullanıcı seçimi” ibaresi değişmedi.

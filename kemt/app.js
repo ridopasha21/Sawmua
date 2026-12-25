@@ -226,9 +226,8 @@ function show({printing=false}={}) {
       meta.append(tag('dt',label),tag('dd',value));
     const head=$('lines').tHead,body=$('lines').tBodies[0], summary=$('summary');
     const taxSummary=$('tax-summary');
-    const kdvNotlari=items.filter(row=>row.kdvMatrahOnayi)
-      .map(row=>row.num+'. kalem: KDV tutarı kullanıcı seçimiyle esas alındı; külçe bedeli düşülmedi.');
-    $('notes-text').textContent=[$('notes').value.trim(),...kdvNotlari].filter(Boolean).join('\n');
+    // Çıktıya yalnız memurun yazdığı not girer; KDV seçimi kalem ekranında görünür.
+    $('notes-text').textContent=$('notes').value.trim();
     $('doc-notes').hidden=!$('notes-text').textContent;
     const colgroup=$('lines').querySelector('colgroup');
     const direct=items.some(row=>row.directValue!==null);
@@ -947,7 +946,7 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   $('calc-bases').textContent=[
     ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
     ...(result.kulceKdvOnHesap?[kdvKaydinaUygun(result,pending)
-      ?'Görünen matrahı ayrıca doğruladıysan “Külçe düşümsüz KDV ile kaydet” düğmesini kullan. Çıktıda kullanıcı seçimi belirtilir.'
+      ?'Görünen matrahı ayrıca doğruladıysan “Külçe düşümsüz KDV ile kaydet” düğmesini kullan.'
       :'Özel KDV için külçe bilgilerini tamamla. Düşümsüz matrahı ayrıca doğruladıysan vergileri onayla; kaydetme seçeneği açılır.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
