@@ -250,7 +250,6 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kanun, yönetmelik veya tebliğ metni yenilenince ya da derse yeni madde eklenince `node scripts/muayene-rehber-degisiklik.mjs` çalıştırılır; `ihracat-degisiklik.js` dosyasını üretir.
 - İşlenmeyen: ihracatta yerinde gümrüklemenin 2018/1 sayılı Genelgedeki ayrıntısı (HİZMETE ÖZEL). Her yıl değişen TL tutarları yazılmadı. Hukuki Güvence (#301) yayında olmadığı için hukuki denetim listesi sayfanın içindedir.
 - `modules/madde-metni.js`: “1.Gümrük” gibi boşluksuz yazılan fıkra numaraları da ayrılır; bu, bütün bölümlerdeki madde metinlerini etkiler.
-- Bölüm proje sahibinin açık onayı olmadan main’e birleştirilmez.
 
 ### 25.12.2026 · Maviş · Muayene Rehberi 2.0
 - Yeni statik sayfa `muayene-rehber/`; iki giriş aynı arayüzü, ayrı resmî kaynak/olay verileriyle kullanır. Motor `modules/muayene-rehber.js`, içerik `data/muayene-rehber/`. Muayene ve TEV sayfasına yalnız geçiş bağlantıları eklenir.
