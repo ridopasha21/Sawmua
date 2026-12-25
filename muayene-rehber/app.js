@@ -3,32 +3,12 @@ import { IHRACAT } from '../data/muayene-rehber/ihracat.js';
 import { TRANSIT } from '../data/muayene-rehber/transit.js';
 import { YARGI } from '../data/muayene-rehber/yargi.js';
 import { evalRehber } from '../modules/muayene-rehber.js';
+import { $, element, add, p, h, panel, kutu, zengin, list, button, a, select, field, input, details, trTarih } from './ortak.js';
+import { sema, cizelge, bolum, hatalar, ornekBelge, guvence, cozum, karsilastirma, sureHesabi, kararAgaci } from './gorsel.js';
 
-const $ = id => document.getElementById(id);
 const mode = new URLSearchParams(location.search).get('mod') === 'transit' ? 'transit' : 'ihracat';
 const data = mode === 'transit' ? TRANSIT : IHRACAT;
 const transit = mode === 'transit';
-const element = (tag, text = '', attrs = {}) => {
-  const n = document.createElement(tag);
-  n.textContent = text == null ? '' : String(text);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  return n;
-};
-const add = (parent, ...children) => { parent.append(...children.filter(n => n != null)); return parent; };
-const p = (s, cls) => element('p', s, cls ? { class: cls } : {});
-const h = (s, level = 3) => element('h' + level, s);
-const panel = (...c) => add(element('article', '', { class: 'panel' }), ...c);
-const list = (items, ordered = false, cls = '') => add(element(ordered ? 'ol' : 'ul', '', cls ? { class: cls } : {}), ...items.map(s => element('li', s)));
-const button = (s, cls = '') => element('button', s, cls ? { type: 'button', class: cls } : { type: 'button' });
-const a = (s, url) => element('a', s, { href: url });
-const select = (values, name) => {
-  const n = element('select', '', name ? { name } : {});
-  for (const [value, label] of values) n.append(element('option', label, { value }));
-  return n;
-};
-const field = (label, control) => add(element('label', '', { class: 'field' }), element('span', label), control);
-const input = (name, opts = {}) => element('input', '', { name, type: 'text', maxlength: '100', ...opts });
-const details = (title, ...children) => add(element('details'), element('summary', title), ...children);
 const sources = new Map(data.sources.map(s => [s.id, s]));
 const lessonMap = new Map(data.lessons.map(l => [l.id, l]));
 const statuses = [['required','Gerekli'],['conditional','Koşula bağlı'],['irrelevant','İlgisiz']];
@@ -48,7 +28,8 @@ const dayanaklar = (ids) => {
     const url = allowedSource(s.url);
     const link = url ? element('a', 'Resmî kaynağı aç', { href: url, target: '_blank', rel: 'noopener noreferrer' }) : null;
     add(div, details([s.title, s.provision].filter(Boolean).join(' · '),
-      p(s.scope), s.checked ? p('Kaynağın son kontrol tarihi: ' + s.checked + '. İşlem tarihinde hangi hükmün yürürlükte olduğunu ayrıca kontrol et.', 'muted kucuk') : null, link));
+      s.yururluk ? p('Yürürlük: ' + s.yururluk) : null, p(s.scope),
+      s.checked ? p('Kaynağın son kontrol tarihi: ' + trTarih(s.checked) + '. İşlem tarihinde hangi hükmün yürürlükte olduğunu ayrıca kontrol et.', 'muted kucuk') : null, link));
   }
   return div;
 };
@@ -57,15 +38,18 @@ const stepBasis = (lesson, index) => {
   const [sourceId, citation, explanation] = ADIM_DAYANAKLARI[lesson?.id]?.[index] ?? [];
   const url = allowedSource(sources.get(sourceId)?.url);
   if (!url || !explanation) return null;
+  // Metni sitede bulunan madde yerinde açılır; bulunmayan için resmî kaynağa bağlantı verilir.
+  const atif = zengin('span', citation);
   return add(element('div', '', {class:'rehber-adim-dayanak'}),
     add(element('div'), element('strong','Hukuki dayanak: '),
-      element('a', citation, {href:url, target:'_blank', rel:'noopener noreferrer'})),
+      atif.querySelector('[data-ref]') ? atif : element('a', citation, {href:url, target:'_blank', rel:'noopener noreferrer'})),
     p(explanation));
 };
+const adimBasligi = (lesson, index) => lesson.basliklar?.[index] ?? ADIM_BASLIKLARI[lesson.id]?.[index] ?? 'Kontrol adımı';
 const lessonSteps = lesson => add(element('ol', '', {class:'rehber-adimlar'}),
   ...lesson.steps.map((step, index) =>
     add(element('li'), add(element('div'),
-      h(ADIM_BASLIKLARI[lesson.id]?.[index] ?? 'Kontrol adımı', 4), p(step), stepBasis(lesson, index)))));
+      h(adimBasligi(lesson, index), 4), p(step), stepBasis(lesson, index)))));
 const duplicate = ids => [...new Set(ids)];
 const docs = items => {
   const host = element('div');
@@ -87,7 +71,7 @@ document.title = data.title + ' · sawmua';
 $('rehber-title').textContent = data.title;
 $('rehber-intro').textContent = transit
   ? 'Hareketten ibraya: beyanı, teminatı, mührü ve varış kaydını sırasıyla kontrol et.'
-  : 'Rejimi seç. Beyannameyi, eşyayı ve aranacak belgeleri hangi sırayla kontrol edeceğini gör.';
+  : 'Önündeki beyannamede neyi kontrol edeceğini, hangi belgeyi arayacağını ve işlemin dayanağını adım adım gör.';
 
 const sectionIds = ['ogren','islem','analiz','sss','ornekler','testler'];
 const switchSection = (id, focus = false) => {
@@ -111,7 +95,16 @@ for (const link of document.querySelectorAll('#rehber-sekmeler a')) {
 }
 
 const makeLessonSelect = (placeholder = null, name) =>
-  select([...(placeholder ? [['',placeholder]] : []), ...data.lessons.map(x => [x.id,x.title])], name);
+{
+  const s = select(placeholder ? [['',placeholder]] : [], name), gruplar = new Map();
+  for (const x of data.lessons) {
+    const o = element('option', x.title, { value: x.id });
+    if (!x.grup) { s.append(o); continue; }
+    if (!gruplar.has(x.grup)) { const g = element('optgroup', '', { label: x.grup }); gruplar.set(x.grup, g); s.append(g); }
+    gruplar.get(x.grup).append(o);
+  }
+  return s;
+};
 const levelHost = element('div');
 const levelButtons = element('div', '', { class: 'seviye-sec', role: 'group', 'aria-label': 'Anlatım seviyesi' });
 const activeLesson = makeLessonSelect();
@@ -128,25 +121,34 @@ const jurisprudence = () => details('Yargıdan uygulama dersleri',
 
 const levels = ['Başlangıç','Uygulama','Uzman'];
 let currentLevel = 0;
+const guvenceler = lesson => (data.guvence?.[lesson?.id] ?? []).map(guvence);
 const learn = () => {
   const lesson = lessonMap.get(activeLesson.value) || data.lessons[0];
   if (!lesson) return;
-  const useLesson = button('Bu konuda işlem rehberini aç', 'primary');
+  const useLesson = button('Bu konunun kontrol listesini aç', 'primary');
   const exercise = button('Bu konuda örnek çöz');
-  useLesson.addEventListener('click', () => { operationLesson.value = lesson.id; operationForm.dispatchEvent(new Event('input')); go('islem'); });
+  useLesson.addEventListener('click', () => { operationForm.reset(); operationLesson.value = lesson.id; operationForm.requestSubmit(); go('islem'); });
   exercise.addEventListener('click', () => { caseFilter.value = lesson.id; renderCases(); go('ornekler'); });
   for (const [index,b] of [...levelButtons.children].entries()) b.setAttribute('aria-pressed', String(index === currentLevel));
   for (const b of shortcuts.children) b.setAttribute('aria-pressed', String(b.dataset.lesson === lesson.id));
   const sample = data.cases.find(v => v.lesson === lesson.id);
+  const soru = data.sorular?.find(v => v.lesson === lesson.id) ?? sample;
   const groupedDocs = details('Hangi belgeleri aramalıyım?', docs(lesson.docs));
   if (currentLevel === 1) groupedDocs.open = true;
+  const bolumler = (lesson.detay ?? []).filter(b => (b.seviye ?? 0) === currentLevel).map(bolum);
+  const cizelgem = lesson.cizelge ? kutu('', h('Süreler'), cizelge(lesson.cizelge)) : null;
   const body = currentLevel < 2
-    ? [p(lesson.intro), h('Muayene adımları',3), lessonSteps(lesson),
-      groupedDocs, h('Kim ne yapar?',3), p(lesson.roles), h('Sonraki işlem',3), p(lesson.next),
+    ? [p(lesson.intro), lesson.sema ? kutu('', h('İşlemin akışı'), sema(lesson.sema)) : null, ...bolumler,
+      h('Muayene adımları',3), lessonSteps(lesson),
+      groupedDocs, ...(data.ornekBelgeler ?? []).filter(b => b.ders === lesson.id).map(ornekBelge),
+      currentLevel === 1 ? cizelgem : null, h('Kim ne yapar?',3), p(lesson.roles), h('Sonraki işlem',3), p(lesson.next),
+      details('Sık yapılan hatalar', hatalar(lesson.mistakes)),
       sample ? details('Örnek: ' + sample.title, p(sample.story)) : null]
-    : [h('İstisnalar ve yorum sınırı'), p(lesson.expert), h('Sık yapılan hatalar'), list(lesson.mistakes), p('Kurum içi ekranlar ve güncel içtihat bu rehberde taranmaz. Tereddütte işlem tarihinde yürürlükte olan metni kontrol et ve yetkili birime danış.', 'muted'), jurisprudence()];
+    : [h('İstisnalar ve yorum sınırı'), p(lesson.expert), ...bolumler, cizelgem, h('Sık yapılan hatalar'), hatalar(lesson.mistakes),
+      data.guvence?.[lesson.id] ? h('Yaptırımdan önce hukuki denetim') : null, ...guvenceler(lesson),
+      p('Kurum içi ekranlar ve güncel içtihat bu rehberde taranmaz. Tereddütte işlem tarihinde yürürlükte olan metni kontrol et ve yetkili birime danış.', 'muted'), jurisprudence()];
   levelHost.replaceChildren(add(element('div', '', { class: 'rehber-grid' }),
-    panel(h(lesson.title), ...body, sample ? details('Kısa test · beş seçenek', quizBody(sample, null, 'ders-secim')) : null, add(element('div', '', { class: 'rehber-islemler' }), useLesson, exercise)),
+    panel(h(lesson.title), ...body, soru ? details('Kısa test · beş seçenek', quizBody(soru, null, 'ders-secim')) : null, add(element('div', '', { class: 'rehber-islemler' }), useLesson, exercise)),
     panel(h(sourceHeading), dayanaklar(lesson.refs),
       details('Kaynakları hangi sırayla incelerim?', list([
         'Kanun ve işlem için uygulanabilir uluslararası sözleşme',
@@ -160,8 +162,10 @@ for (const [index,t] of levels.entries()) {
 }
 activeLesson.addEventListener('change', learn);
 const lessonToolbar = add(element('div','',{class:'rehber-ders-araclari'}),field('Tüm konular',activeLesson), levelButtons);
-add($('dersler'), panel(h('Konunu seç'), shortcuts, lessonToolbar), levelHost);
+const araclar = [karsilastirma(data.karsilastirma), sureHesabi(data.sureler)].filter(Boolean);
+add($('dersler'), panel(h('Konunu seç'), shortcuts, lessonToolbar, ...araclar), levelHost);
 
+let printView = null;
 const operationLesson = makeLessonSelect('Konu seç ya da rejim kodunu yaz', 'lesson');
 const commonFields = [
   field('Konu', operationLesson),
@@ -187,7 +191,7 @@ const specificFields = transit ? [
   field('Rejim kodu (varsa)',input('code',{inputmode:'numeric',maxlength:'4',placeholder:'Ör. 1000'})),
   field('Kıymet ve para birimi (varsa)',input('value',{maxlength:'40',placeholder:'Ör. 1000 EUR'})),
   field('Gideceği ülke (varsa)',input('country',{maxlength:'50'})),
-  field('İşlemin amacı (varsa)',select([['','Seçin'],['kesin','Kesin satış / çıkış'],['dir','Dahilde işleme'],['garanti','Garanti kapsamında tamir'],['tamir','Bedelli tamir veya işleme'],['fuar','Değişmeden geri gelecek fuar eşyası'],['iade','İade veya geri gelen eşya'],['zati','Zati eşya / bedelsiz işlem'],['diger','Diğer / ayrıca incele']],'purpose')),
+  field('İşlemin amacı (varsa)',select([['','Seçin'],['kesin','Kesin satış'],['dir','Dahilde işleme'],['isleme','Yurt dışında işlenecek'],['tamir','Bedelli tamir'],['garanti','Garanti kapsamında tamir'],['fuar','Aynen geri gelecek (fuar, sergi, ekipman)'],['iade','İhraç edilen eşya geri geliyor'],['zati','Kişisel eşya, ev eşyası'],['bedelsiz','Numune, bağış, garanti parçası gibi bedelsiz gönderim'],['konsinye','Satılana kadar bekleyecek (konsinye)'],['kiralama','Kiralık eşya'],['sayilan','Yurt içi teslim, ihracat sayılan satış']], 'purpose')),
   field('İzin / belge durumu',select(verified,'permit'))
 ];
 const submit = element('button', transit ? 'Transit Beyannamesinde Ne Yapmalıyım?' : 'Beyannamemi İncele', {type:'submit',class:'primary'});
@@ -199,7 +203,15 @@ const operationForm = add(element('form','',{id:'rehber-form',autocomplete:'off'
 const resultHost = element('div','',{id:'rehber-sonuc','aria-live':'polite'});
 const toast = p('', 'muted');
 toast.setAttribute('role','status');
-add($('islem-icerik'),panel(operationForm),resultHost,toast);
+const agac = kararAgaci(data.agac, s => {
+  if (!s) { printView = null; resultHost.replaceChildren(); toast.textContent = ''; return; }
+  const lesson = lessonMap.get(s.ders);
+  renderResult({ lesson, status: 'incele', headline: s.ad, refs: lesson.refs, checks: lesson.steps, flags: s.uyari ?? [], next: lesson.next, risk: true, legal: '../mevzuat/', kod: s.kod });
+  toast.textContent = 'Kontrol listesi hazır.';
+});
+add($('islem-icerik'), agac ? panel(h('Soruları yanıtla, işlemi bulalım'), agac) : null,
+  agac ? panel(details('Bilgileri kendim gireceğim', operationForm)) : panel(operationForm), resultHost, toast);
+if (agac) operationForm.parentElement.id = 'rehber-form-kutusu';
 
 const legalLink = raw => {
   const fallbacks = new Set(['../mevzuat/','../mevzuat/?q=4458%20235','../mevzuat/?q=4458%20238']);
@@ -207,27 +219,37 @@ const legalLink = raw => {
   const href = valid ? raw : '../mevzuat/';
   return a('Yaptırım dayanaklarını incele (Mevzuat)', href);
 };
-let printView = null;
 const checks = (entries, lesson) => {
   const host = element('ul','',{class:'rehber-checks'});
-  const choices = entries.map((entry,index) => {
-    const lbl = 'Kontrol durumu ' + (index + 1) + ': ' + entry;
+  const rows = entries.map((entry,index) => {
+    const lbl = 'Kontrol durumu ' + (index + 1) + ': ' + entry.metin;
     const control = select(checkStatuses);
     control.setAttribute('aria-label',lbl);
-    host.append(add(element('li'),add(element('div'),p(entry),stepBasis(lesson, lesson?.steps.indexOf(entry))),control));
-    return control;
+    const not = input('', { placeholder: 'Not (isteğe bağlı)', maxlength: '160', 'aria-label': 'Not ' + (index + 1) });
+    not.removeAttribute('name');
+    const adim = lesson?.steps.indexOf(entry.metin) ?? -1;
+    host.append(add(element('li'),add(element('div'),
+      entry.grup ? element('span', entry.grup, { class: 'rehber-badge' }) : adim >= 0 ? element('strong', adimBasligi(lesson, adim)) : null,
+      p(entry.metin),stepBasis(lesson, adim)),kutu('rehber-durum', control, not)));
+    return { ...entry, baslik: adim >= 0 ? adimBasligi(lesson, adim) : null, control, not };
   });
-  return {host, choices};
+  return {host, rows};
 };
 const printSheet = () => {
   $('rehber-baski').replaceChildren();
   if (!printView) return;
-  const { lesson, refs, entries, choices } = printView;
+  const { lesson, refs, rows } = printView;
   const statusLabel = new Map(checkStatuses);
+  const sayac = checkStatuses.map(([k, ad]) => [ad, rows.filter(r => r.control.value === k).length]).filter(([, n]) => n).map(([ad, n]) => ad + ': ' + n).join(' · ');
+  const tablo = add(element('table'), add(element('thead'), add(element('tr'), ...['No','Kontrol','Durum','Not'].map(x => element('th', x)))),
+    add(element('tbody'), ...rows.map((r, i) => add(element('tr'), element('td', String(i + 1)),
+      add(element('td'), r.baslik || r.grup ? element('strong', (r.baslik ?? r.grup) + '. ') : null, r.metin.replace(/^\d{4}: .+$/u, 'Rejim kodu ve rejim geçmişi kontrolü')),
+      element('td', statusLabel.get(r.control.value)), element('td', r.not.value)))));
   const printable = add(element('div'), element('h1','Muayene kontrol listesi',{id:'baski-baslik'}),
     p(data.title + (lesson ? ' · ' + lesson.title : '')),
-    p('Çalışma kopyası. Resmî belge, tahakkuk veya işlem kararı değildir. Beyanname ve kullanıcı girdileri çıktıya alınmaz.'),
-    list(entries.map((entry, i) => [entry.replace(/^\d{4}: .+$/u, 'Rejim kodu ve rejim geçmişi kontrolü'), statusLabel.get(choices[i].value)].join(' — ')), true));
+    element('p', 'Beyanname no: ........................   Tarih: ................   Kontrol eden: ........................'),
+    p('Çalışma kopyası. Resmî belge, tahakkuk veya işlem kararı değildir. Formdaki beyanname bilgileri çıktıya alınmaz; yalnız işaretlediğin durumlar ve yazdığın notlar yer alır.'),
+    element('p', sayac), tablo);
   const printSources = refs.map(id => sources.get(id)).filter(Boolean);
   if (printSources.length) add(printable,h('İşlemin hukuki dayanağı',2),list(printSources.map(s =>
     [s.title,s.provision,allowedSource(s.url)].filter(Boolean).join(' · '))));
@@ -237,27 +259,32 @@ addEventListener('beforeprint', printSheet);
 addEventListener('afterprint', () => $('rehber-baski').replaceChildren());
 const renderResult = (r) => {
   const l = r.lesson;
-  const entries = duplicate(r.checks || []);
-  const {host, choices} = checks(entries, l);
+  const entries = [...duplicate(r.checks || []).map(metin => ({ metin })),
+    ...(l?.docs ?? []).filter(d => d.status !== 'irrelevant').map(d => ({ metin: d.name + '. ' + d.reason, grup: d.status === 'required' ? 'Gerekli belge' : 'Koşula bağlı belge' }))];
+  const {host, rows} = checks(entries, l);
   const refs = duplicate(r.refs ?? []);
-  printView = entries.length ? {lesson:l,refs,entries,choices} : null;
+  printView = r.checks?.length ? {lesson:l,refs,rows} : null;
   const pdf = printView ? button('Yazdır / PDF olarak kaydet') : null;
   pdf?.addEventListener('click', () => { printSheet(); window.print(); });
-  const status = panel(h(r.headline, 2), (r.flags || []).length ? list(r.flags) : null);
+  const status = panel(h(r.headline, 2), r.kod ? p(r.kod) : null, (r.flags || []).length ? list(r.flags) : null);
   status.classList.add('rehber-status'); status.dataset.status = r.status;
-  const checklist = printView ? details('Muayene kontrol listesi (' + entries.length + ' adım)', p('Her satırı ancak dosyada kontrol ettikten sonra işaretle.', 'muted'),host,pdf) : null;
+  const checklist = printView ? details('Muayene kontrol listesi (' + entries.length + ' satır)', p('Her satırı ancak dosyada kontrol ettikten sonra işaretle. Hiçbir satır kendiliğinden işaretlenmez.', 'muted'),host,pdf) : null;
   if (checklist) checklist.open = true;
   const sourceTitle = h('İşlemin hukuki dayanağı');
   sourceTitle.tabIndex = -1;
   const sourceButton = button('İşlemin hukuki dayanağına git');
   sourceButton.addEventListener('click', () => sourceTitle.focus());
+  const denetim = guvenceler(l);
   const section = add(element('div','',{class:'rehber-grid'}),
-    panel(l ? h('İşlem türü: ' + l.title) : null,
-      l ? details('Belge ayrımı',docs(l.docs)) : null,
-      l?.roles ? details('Görev ve yetki ayrımı',p(l.roles)) : null,
+    panel(l ? h('İşlem türü: ' + l.title) : null, l ? p(l.intro) : null, sourceButton,
+      checklist,
+      l ? details('Belgeler: gerekli, koşula bağlı, ilgisiz',docs(l.docs)) : null,
+      l ? details('Dikkat edilecek riskler',hatalar(l.mistakes)) : null,
+      l?.roles ? details('Kim ne yapar?',p(l.roles)) : null,
+      l?.sonuc ? details('İşlemin sonucu',list(l.sonuc)) : null,
       r.next ? details('Sonraki aşama',p(r.next)) : null,
-      sourceButton, checklist,
-      r.risk ? details('Yargısal risk',p('İdari yaptırım ile adli değerlendirme ayrı yapılır. Bu sonuç yaptırım önerisi değildir.'),legalLink(r.legal),jurisprudence()) : null,
+      r.risk || denetim.length ? details('Yargısal risk',p('İdari yaptırım ile adli değerlendirme ayrı yapılır. Bu sonuç yaptırım önerisi değildir.'),...denetim,legalLink(r.legal),jurisprudence()) : null,
+      l?.hesap ? details('Vergi hesabı', p(l.hesap), a('Vergi Masası’nda hesapla', '../hesap/')) : null,
       links()),
     panel(sourceTitle, dayanaklar(refs)));
   resultHost.replaceChildren(status,section);
@@ -266,7 +293,10 @@ operationForm.addEventListener('submit', event => {
   event.preventDefault();
   const values = Object.fromEntries(new FormData(operationForm));
   delete values.sampleMrn; // Örnek numara dahi sonuç, bağlantı veya baskıya taşınmaz.
-  try { renderResult(evalRehber(data, values)); toast.textContent = 'Kontrol listesi hazır.'; }
+  try {
+    const r = evalRehber(data, values);
+    renderResult(r); toast.textContent = r.lesson ? 'Kontrol listesi hazır.' : 'Önce işlemin konusunu belirle.';
+  }
   catch { printView = null; resultHost.replaceChildren(); toast.textContent = 'Kontrol listesi açılamadı. Konuyu ve işlem bilgilerini kontrol et.'; }
 });
 operationForm.addEventListener('input', () => {
@@ -288,16 +318,19 @@ const JARGON = [
     ['Mühür fekki', 'Mührün açılması veya sökülmesi. Yetkili açma ve yeniden mühürleme kaydını, kayıtsız açılma ya da hasarla karıştırma. Bu terim tek başına suç tespiti değildir.'],
     ['Transit işleminin sonlandırılması / ibra', 'Varışta sunum ve kontrol kaydı ile hareket idaresinin transit yükümlülüklerinin tamamlanmasını teyit etmesi ayrı aşamalardır.'],
     ['Uyuşmazlık bildirimi', 'Beyanla fiilî tespit arasındaki farkın ilgili idareye işlem kaydı üzerinden bildirilmesi.'],
-  ] : [
-    ['Fiilî ihracat', 'Eşyanın fiilen gümrük bölgesinden çıkması. Beyannamenin tescili veya eşyanın çıkışa sevki tek başına bunu göstermez.'],
-    ['Taahhüt kapatma', 'DİİB veya izin kapsamındaki işlemlerin yetkili makamca taahhüt yönünden değerlendirilip sonuçlandırılması.'],
-    ['Teminat çözümü', 'İlgili koşullar doğrulandıktan sonra teminatın yetkili birimce serbest bırakılması. Taahhüt kapatma ile aynı işlem değildir.'],
-  ]),
+  ] : []),
+  ...(data.terimler ?? []),
 ];
 const faq = $('sss-icerik');
 faq.append(details('Gümrük terimleri · sahada kullanılan dil',
   ...JARGON.map(([term, meaning]) => details(term,p(meaning)))));
-for (const q of data.faq) faq.append(details(q.q,p(q.a),konuDayanagi('Yanıtın hukuki dayanağı', q.refs)));
+const sssSec = data.faq.some(q => q.lesson) ? makeLessonSelect('Bütün konular') : null;
+const sssKart = data.faq.map(q => { const d = details(q.q, p(q.a), q.yap ? kutu('rehber-yap', h('Muayene memuru ne yapar?', 4), p(q.yap)) : null, konuDayanagi('Yanıtın hukuki dayanağı', q.refs)); d.dataset.ders = q.lesson ?? ''; return d; });
+faq.append(...sssKart);
+if (sssSec) {
+  sssSec.addEventListener('change', () => sssKart.forEach(d => { d.hidden = Boolean(sssSec.value) && d.dataset.ders !== sssSec.value; }));
+  faq.before(panel(field('Konuya göre süz', sssSec)));
+}
 const quizBody = (q, onAnswered, prefix) => {
   const wrap = element('div');
   const form = element('form','',{method:'post',autocomplete:'off'});
@@ -317,7 +350,7 @@ const quizBody = (q, onAnswered, prefix) => {
     const correct = Number(selected) === q.answer;
     options.disabled = true;
     check.disabled = true;
-    feedback.replaceChildren(h(correct ? 'Doğru' : 'Bu seçenek olayın şartlarına uymuyor',4),p('En uygun yaklaşım: ' + q.options[q.answer]),p(q.explanation),konuDayanagi('Olayın hukuki dayanağı', q.refs));
+    feedback.replaceChildren(h(correct ? 'Doğru' : 'Bu seçenek uymuyor',4),p('En uygun yaklaşım: ' + q.options[q.answer]),p(q.explanation),...[cozum(q)].filter(Boolean),konuDayanagi('Olayın hukuki dayanağı', q.refs));
     onAnswered?.(correct);
   });
   add(wrap,p(q.story),add(form,options,check),feedback);
@@ -361,18 +394,18 @@ const testItems = element('div');
 const progress = p('', 'muted');
 progress.setAttribute('role','status');
 start.addEventListener('click', () => {
-  const pool = data.cases.filter(c => !testFilter.value || c.lesson === testFilter.value);
-  let completed = 0, correct = 0, next = 0;
+  const pool = [...(data.sorular ?? []), ...data.cases].filter(c => !testFilter.value || c.lesson === testFilter.value);
+  let completed = 0, correct = 0, next = 0; const yanlis = [];
   const renderQuestion = () => {
     const item = pool[next];
-    if (!item) { testItems.replaceChildren(panel(p('Test tamamlandı: ' + correct + ' / ' + pool.length + ' doğru.'))); return; }
+    if (!item) { testItems.replaceChildren(panel(p('Test tamamlandı: ' + correct + ' / ' + pool.length + ' doğru.'), yanlis.length ? p('Tekrar bak: ' + duplicate(yanlis).map(id => lessonMap.get(id)?.title).join(', ') + '.') : null)); return; }
     const advance = button(next + 1 < pool.length ? 'Sonraki soru' : 'Sonucu gör');
     advance.hidden = true;
     advance.addEventListener('click', () => { next++; renderQuestion(); testItems.querySelector('h3')?.focus(); });
-    const qHeading = h((next + 1) + '. ' + item.title);
+    const qHeading = h((next + 1) + '. ' + (item.title ?? lessonMap.get(item.lesson)?.title));
     qHeading.tabIndex = -1;
     testItems.replaceChildren(panel(qHeading,quizBody(item,ok => {
-      completed++; if (ok) correct++;
+      completed++; if (ok) correct++; else yanlis.push(item.lesson);
       progress.textContent = completed + ' / ' + pool.length + ' yanıtlandı · ' + correct + ' doğru';
       advance.hidden = false;
     },'test-secim'),add(element('div','',{class:'rehber-islemler'}),advance)));

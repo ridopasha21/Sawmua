@@ -42,3 +42,44 @@
 
 .rehber-adim-dayanak{border-inline-start:3px solid var(--line);padding-inline-start:10px;margin-block:8px 0;font-size:.92rem;line-height:1.5}
 .rehber-adim-dayanak p{margin:4px 0 0}.rehber-adim-dayanak a{margin:0}
+
+/* Madde atıfları ve açılan resmî metin */
+.rehber .ref-metin{display:inline;min-height:0;padding:0 1px;border:0;background:none;color:var(--link);font:inherit;text-align:start;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rehber .atif-panel{grid-column:1/-1}.rehber .atif-panel p{margin:0 0 .5em}
+.rehber .rehber-adimlar .atif-panel a{margin:0}
+
+/* İşlem şeması */
+.rehber ol.rehber-sema{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px}
+.rehber .rehber-sema li{position:relative;margin:0;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:9px 10px;background:var(--sub);display:grid;gap:3px;align-content:start}
+.rehber-sema strong{font-size:.82rem;color:var(--muted)}
+.rehber-sema li:not(:last-child)::after{content:"›";position:absolute;inset-inline-end:-16px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--gold);line-height:1}
+@media(max-width:700px){.rehber ol.rehber-sema{grid-template-columns:1fr;gap:18px}.rehber-sema li:not(:last-child)::after{inset-inline-end:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(90deg)}}
+
+/* Zaman çizelgesi */
+.rehber ol.rehber-cizelge{list-style:none;padding:0 0 0 14px;margin:0 0 14px;border-inline-start:3px solid var(--line)}
+.rehber .rehber-cizelge li{position:relative;margin:0;padding:0 0 12px}
+.rehber-cizelge li::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--gold-fill);border:2px solid var(--panel)}
+.rehber-cizelge p{margin:2px 0 0}
+
+/* Bölüm, tablo, hata, belge örneği */
+.rehber-bolum{margin:0 0 14px}
+.rehber-tablo{overflow-x:auto;margin:8px 0}.rehber-tablo table{width:100%;border-collapse:collapse;font-size:.93rem}
+.rehber-tablo th,.rehber-tablo td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}.rehber-tablo thead th{background:var(--sub)}
+.rehber ul.rehber-hatalar{list-style:none;padding:0}.rehber .rehber-hatalar li{border-inline-start:3px solid var(--gold);padding:2px 0 2px 10px;margin:0 0 10px}.rehber-hatalar p{margin:3px 0 0}
+.rehber dl.rehber-belge{display:grid;grid-template-columns:minmax(110px,.6fr) minmax(0,1.6fr);margin:8px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.rehber-belge dt,.rehber-belge dd{margin:0;padding:7px 9px;border-top:1px solid var(--line)}.rehber-belge dt{font-weight:650;background:var(--sub)}.rehber-belge .deger{font-weight:650}.rehber-belge p{margin:3px 0 0;font-size:.9rem}
+.rehber dl.rehber-zincir{display:grid;grid-template-columns:minmax(100px,150px) minmax(0,1fr);gap:6px 12px;margin:0}.rehber-zincir dt{font-weight:650}.rehber-zincir dd{margin:0}
+.rehber-cozum{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.rehber-yap{border-inline-start:3px solid var(--gold);padding-inline-start:10px;margin:10px 0}.rehber-yap p{margin:0}
+
+/* Karşılaştırma, süre ve karar ağacı */
+.rehber-kars-sec{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rehber-kars-satir{border-top:1px solid var(--line);padding:10px 0}.rehber .rehber-kars-satir h4{margin:0 0 6px}
+.rehber-kars-cift{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rehber-kars-cift p{margin:5px 0 0}
+.rehber-sure-sonuc strong{font-size:1.1rem}
+.rehber-secenekler{display:grid;gap:8px;margin:12px 0}.rehber-secenekler button{justify-content:flex-start;text-align:start;white-space:normal;min-height:46px;padding:9px 12px;font-weight:500}
+.rehber ol.rehber-iz{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:5px;font-size:.9rem;color:var(--muted)}.rehber .rehber-iz li{margin:0;display:flex;flex-wrap:wrap;gap:2px 8px}.rehber-iz strong{color:var(--fg)}
+.rehber-durum{display:grid;gap:6px;min-width:0}.rehber-durum input{width:100%;min-width:0}
+.rehber .rehber-checks li p{margin:3px 0 0}
+@media(max-width:700px){.rehber dl.rehber-belge,.rehber dl.rehber-zincir{grid-template-columns:1fr}.rehber-belge dd{border-top:0}.rehber-kars-sec{grid-template-columns:1fr 1fr}}
+@media print{#rehber-baski table{width:100%;border-collapse:collapse;font-size:10pt}#rehber-baski th,#rehber-baski td{border:1px solid #777;padding:4px 6px;text-align:left;vertical-align:top}#rehber-baski tr{break-inside:avoid}#rehber-baski .ref-metin{border:0;background:none;padding:0;font:inherit;color:inherit}#rehber-baski th:nth-child(3){width:20mm}#rehber-baski th:nth-child(4){width:40mm}}
