@@ -46,3 +46,31 @@ for (const ad of cevrimdisiAraclar) test('Çevrimdışı ekran: ' + (ad || 'ana 
   expect(hata).toEqual([]);
   expect(eksik).toEqual([]);
 });
+
+test('KEMT çevrimdışı paneli masaüstünde sepet sütunlarını kaydırmaz', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/kemt/');
+  const panel = page.locator('main.workspace > .arac-cevrimdisi');
+  await expect(panel).toBeVisible();
+  const konum = async () => Promise.all([
+    panel.boundingBox(), page.locator('.workspace > .controls').boundingBox(),
+    page.locator('#kemt-summary').boundingBox(),
+  ]);
+  for (const genislik of [1280, 1131, 1130]) {
+    await page.setViewportSize({ width: genislik, height: 800 });
+    const [ayar, alan, ozet] = await konum();
+    expect(Math.abs(ayar.x - alan.x)).toBeLessThan(2);
+    if (genislik > 1130) {
+      expect(alan.x + alan.width).toBeLessThan(ozet.x);
+      expect(Math.abs(alan.y - ozet.y)).toBeLessThan(2);
+      expect(Math.abs(ayar.x + ayar.width - ozet.x - ozet.width)).toBeLessThan(2);
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.locator('#event-date').fill('2026-12-22');
+  await page.locator('#tax-bank > summary').click();
+  await page.locator('#hazir > summary').click();
+  await page.locator('#hazir-ara').fill('Parfüm (EDP) 50');
+  await page.locator('#hazir-esyalar article').getByRole('button', { name: /sepete ekle/ }).click();
+  await expect(page.locator('#bank-cart')).toContainText('Tahmini CIF: 3.850,00 TL');
+});
