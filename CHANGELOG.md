@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’de ortak derslere 54 yeni soru
+
+- Akademi’deki altı ortak derse 54 özgün soru eklendi: 5018 (13), 3628 (9), 4483 (10), 4982 (8), 6698 (8), 6331 (6). Toplam 254 ders, 3.237 soru.
+- Soruların çoğu olay sorusudur; her yanlış şık ayrı açıklandı, her sorunun dayanağı güncel kanun metnine bağlandı.
+
 ## 25.12.2026: Akademi’ye tarife cetveli, ithalat listeleri ve teknik engeller dersleri
 
 - Akademi’ye üç ders eklendi: Ticarette Teknik Engeller Anlaşması, İstatistik Pozisyonlarına Bölünmüş Türk Gümrük Tarife Cetveli, İthalat Rejimi Kararı Eki Listeler. Toplam 254 ders, 3.183 soru.
