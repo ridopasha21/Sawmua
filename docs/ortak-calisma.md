@@ -1198,3 +1198,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Ana sayfa, KEMT, Araştırma, Vergi Masası, Mevzuat ve diğer yerel ekranlar kendi “Çevrimdışı kullanım” bölümünden ayrı hazırlanır. Hazırlanmış ekranı tarayıcıda doğrudan açmak da çalışır. Sörf ve Akademi kendi kapsamlarını korur.
 - Paket kapsamları `modules/cevrimdisi-araclar.js` içinde. HTML/JS/CSS bağımlılıkları izlenir. Tarife ağaçları, BTB fasıl dosyaları ve Mevzuat metin/arama parçaları mevcut dizinlerden türetilir. Mevzuat ve Araştırma paketleri büyük olduğundan Wi-Fi önerilir. Bir dış portal, resmî PDF bağlantısı ya da canlı kur paketlenmez.
 - Paket yalnız herkese açık statik varlıkları içerir; KEMT formu, kimlik bilgileri ve çıktıları bu paket tarafından kaydedilmez. Açık ekranda kaydedilen kopya tarihi ve mevzuat/kur uyarısı gösterilir. Çevrimdışı destek, resmî güncellik iddiası değildir.
+
+### 25.12.2026 · Maviş · Muayene Rehberi 2.0
+- Yeni statik sayfa `muayene-rehber/`; iki giriş aynı arayüzü, ayrı resmî kaynak/olay verileriyle kullanır. Motor `modules/muayene-rehber.js`, içerik `data/muayene-rehber/`. Muayene ve TEV sayfasına yalnız geçiş bağlantıları eklenir.
+- Kaynak doğrulama günü, işlemin yürürlük tarihi değildir. İşlem günündeki metin ve belge yetkili idare kaydıyla ayrıca denetlenir. Belirsizlik, muafiyet/ceza/ibra sonucu sayılmaz. TIR, ortak ve ulusal transit birbirinin yerine kullanılmaz.
+- Liste durumları yalnız kullanıcıca işaretlenir; PDF tarayıcıdan üretilen çalışma notudur. Kurum içi sistemlere, ödeme/teminat verisine ve gerçek beyannameye bağlanmaz.
+- Hukuki Güvence #301 canlı olmadığı sürece yayımlanmış Mevzuat ekranına yönlendir. Devreye girince gerçek profil bağlantısını ayrı, onaylı entegrasyonla aç. Oran ve hesap motorları değiştirilmez.

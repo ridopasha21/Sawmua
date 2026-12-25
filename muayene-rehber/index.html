@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Muayene Rehberi · sawmua</title>
+  <link rel="stylesheet" href="../panel.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="../panel.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip no-print" href="#rehber-icerik">İçeriğe geç</a>
+<main class="rehber" id="rehber-icerik">
+  <div class="topbar no-print">
+    <p class="breadcrumb"><a class="ust-ev" href="../" title="Ana sayfa"><span class="mark" aria-hidden="true">SM</span><span class="ust-marka">sawmua</span></a><span class="ust-sayfa">Muayene rehberi</span></p>
+    <button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button>
+  </div>
+  <header class="rehber-hero no-print">
+    <p class="eyebrow">Muayene · uygulama masası</p>
+    <h1 id="rehber-title">Muayene Rehberi</h1>
+    <p class="muted" id="rehber-intro"></p>
+    <nav class="rehber-links" aria-label="Muayene araçları">
+      <a href="../yolcu/">Yolcu Muayenesi</a>
+      <a href="../tasit/">Yabancı Plakalı Taşıtlar</a>
+      <a href="../kargo/">Hızlı Kargo</a>
+      <a data-mode="ihracat" href="./?mod=ihracat">İhracat ve Özel Gümrük Rejimleri</a>
+      <a data-mode="transit" href="./?mod=transit">Transit Muayenesi ve NCTS</a>
+    </nav>
+    <p class="rehber-uyari">Eğitim ve karar desteğidir. Kurum sistemine bağlanmaz, beyanname veya MRN sorgulamaz, işlem tesis etmez. Gerçek MRN, kişi, firma, araç bilgisi veya kurum içi kayıt girmeyin.</p>
+  </header>
+  <nav id="rehber-sekmeler" class="rehber-sekmeler no-print" aria-label="Rehber bölümleri">
+    <a href="#ogren">Mevzuatı Öğren</a><a href="#islem">İşlem Rehberi</a><a href="#analiz">Olay Analizi</a><a href="#sss">SSS</a><a href="#ornekler">Örnek Olaylar</a><a href="#testler">Testler</a>
+  </nav>
+  <div id="rehber-govde" class="no-print">
+    <section id="ogren" aria-labelledby="ogren-baslik">
+      <h2 id="ogren-baslik" tabindex="-1">Mevzuatı Öğren</h2>
+      <div id="dersler"></div>
+    </section>
+    <section id="islem" aria-labelledby="islem-baslik" hidden>
+      <h2 id="islem-baslik" tabindex="-1">İşlem Rehberi</h2>
+      <div id="islem-icerik"></div>
+    </section>
+    <section id="analiz" aria-labelledby="analiz-baslik" hidden>
+      <h2 id="analiz-baslik" tabindex="-1">Olay Analizi</h2>
+      <div id="analiz-icerik"></div>
+    </section>
+    <section id="sss" aria-labelledby="sss-baslik" hidden>
+      <h2 id="sss-baslik" tabindex="-1">Sıkça Sorulan Sorular</h2>
+      <div id="sss-icerik"></div>
+    </section>
+    <section id="ornekler" aria-labelledby="ornekler-baslik" hidden>
+      <h2 id="ornekler-baslik" tabindex="-1">Örnek Olaylar</h2>
+      <div id="ornekler-icerik"></div>
+    </section>
+    <section id="testler" aria-labelledby="testler-baslik" hidden>
+      <h2 id="testler-baslik" tabindex="-1">Testler</h2>
+      <div id="testler-icerik"></div>
+    </section>
+  </div>
+  <section id="rehber-baski" aria-labelledby="baski-baslik"></section>
+  <footer class="footer no-print">SAWMUA · Bağımsız eğitim ve çalışma yardımcısı. Yalnız resmî işlem kaydı ve işlem tarihinde geçerli mevzuat esas alınır. Form bilgileri bu sayfada kalır.</footer>
+  <noscript>Rehberi ve yerel kontrol listesini çalıştırmak için JavaScript gerekir.</noscript>
+</main>
+</body>
+</html>
