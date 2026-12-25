@@ -64,6 +64,8 @@ test('Ek-9: 600 sigara sınırda muaf, 601 fazla; 18 yaş altında muafiyet yok'
   assert.equal(ek9Degerlendir({ ek9: 'sigara', miktar: '601', yas: 30 }).fazla, 1);
   assert.equal(ek9Degerlendir({ ek9: 'sigara', miktar: '200', yas: 17 }).durum, 'disinda');
   assert.equal(ek9Degerlendir({ ek9: 'sigara', miktar: '200', yas: 18 }).durum, 'icinde');
+  assert.equal(ek9Degerlendir({ ek9: 'sigara', miktar: '200', yas: null }).durum, 'eksik');
+  assert.equal(ek9Degerlendir({ ek9: 'alkol-dusuk', miktar: '1' }).durum, 'eksik');
 });
 test('Ek-9: parfüm 600 ml, alkol 1 ve 2 litre, telefon hakkı', () => {
   assert.equal(ek9Degerlendir({ ek9: 'parfum', miktar: '600' }).durum, 'icinde');

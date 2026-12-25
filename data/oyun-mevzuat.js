@@ -109,7 +109,7 @@ export const SURE_SORULARI = Object.freeze([
 
   s(2, 'Yolcunun yanında getirdiği hediyelik eşyada muafiyet sınırı kaç Avro’dur?', '430 Avro', ['150 Avro', '300 Avro', '1.500 Avro'], KARAR, '61', 'her bir yolcu için toplam gerçek kıymeti 430 Avro\'yu geçmeyen eşya için uygulanır'),
   s(2, '15 yaşından küçük yolcu için hediyelik eşya muafiyeti kaç Avro’dur?', '150 Avro', ['430 Avro', '215 Avro', '75 Avro'], KARAR, '61', '15 yaşından küçük yolcular için bu miktar 150 Avro olarak uygulanır'),
-  s(2, 'Tütün ve alkol muafiyeti kaç yaşından büyük yolculara uygulanır?', '18', ['15', '21', '16'], KARAR, '60', 'alkollü ürünlere ilişkin muafiyet 18 yaşından büyükler için uygulanır'),
+  s(2, 'Tütün ve alkol muafiyetinden kaç yaşın altındaki yolcular yararlanamaz?', '18', ['15', '21', '16'], KARAR, '60', 'alkollü ürünlere ilişkin muafiyet 18 yaşından büyükler için uygulanır'),
   s(2, 'Kara hudut kapısından giren yolcu, muafiyetten ayda en fazla kaç kez yararlanır?', '10', ['4', '5', '15'], KARAR, '59', 'kara hudut kapısından giriş yapan yolcular için ayda en fazla 10 defa kullandırılır'),
   s(2, 'Yolcunun yanında gelmeyen kişisel eşyası, listenin (B) bölümündeyse ne zaman gelebilir?', '1 ay önce ya da 3 ay sonra', ['3 ay önce ya da 1 ay sonra', '1 ay önce ya da 1 ay sonra', '6 ay önce ya da 6 ay sonra'], KARAR, '58', 'yolcunun gelişinden bir ay önce veya üç ay sonra getirilebilir'),
   s(2, 'Yerleşim yerini Türkiye’ye taşıyan kişi, ev eşyası muafiyeti için yurt dışında en az ne kadar ikamet etmiş olmalı?', '24 ay', ['6 ay', '12 ay', '36 ay'], KARAR, '48', 'Türkiye Gümrük Bölgesi dışında devamlı olarak en az yirmidört ay ikamet ettikten sonra'),
