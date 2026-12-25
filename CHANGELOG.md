@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye İnkılap Kanunları ve Stratejik Planlama Kılavuzu dersleri
+
+- Akademi’ye “Atatürk İlkeleri ve İnkılap Tarihi: İnkılap Kanunları” dersi eklendi (5 konu, 34 soru). Ders yalnız resmî kanun metinlerine dayanır: Anayasanın koruduğu inkılap kanunları, Hilafetin kaldırılması, öğretimin birleştirilmesi, Türk harfleri, takvim, soyadı, Lozan’ın onaylanması ve 5816 sayılı Kanun. Millî Mücadele’nin olay sırası, açık bir resmî metin bulunmadığı için derste yoktur.
+- “Kamu İdareleri İçin Stratejik Planlama Kılavuzu” dersi eklendi (4 konu, 31 soru): görevliler, durum analizi, amaç ve hedefler, izleme ve güncelleme.
+- Akademi’de 256 ders, 3.407 soru var.
+
 ## 25.12.2026: Akademi’de göreve özel beş derse 45 yeni soru
 
 - Akademi’de göreve özel beş derse 45 özgün soru eklendi: İkramiye Yönetmeliği 10, Elkonulan Eşya Yönetmeliği 9, Sonradan Kontrol Yönetmeliği 9, Serbest Bölgeler Kanunu 8, Bağlayıcı Tarife Bilgisi Tebliği 9. Toplam 254 ders, 3.342 soru.

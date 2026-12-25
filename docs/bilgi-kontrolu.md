@@ -288,3 +288,5 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `tbt` Ticarette Teknik Engeller Anlaşması | – | |
 | `tarifecetveli` Türk Gümrük Tarife Cetveli (9376 sayılı Karar) | – | |
 | `ithalatliste` İthalat Rejimi Kararı Eki Listeler | – | |
+| `inkilap` İnkılap Kanunları | – | |
+| `spkilavuz` Stratejik Planlama Kılavuzu | – | |

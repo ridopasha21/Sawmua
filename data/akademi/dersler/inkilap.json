@@ -1,0 +1,1247 @@
+{
+ "id": "inkilap",
+ "ad": "Atatürk İlkeleri ve İnkılap Tarihi: İnkılap Kanunları",
+ "kisa": "İnkılap Kanunları",
+ "belge": "inkilap-kanunlari",
+ "aciklama": "İnkılap kanunları, Lozan’ın onaylanması ve Atatürk’ün hatırasını koruyan hükümler; yalnız yürürlükteki resmî kanun metinlerinden.",
+ "konular": [
+  {
+   "id": "koruma",
+   "ad": "Anayasanın koruduğu inkılap kanunları ve tarih sırası",
+   "dk": 25,
+   "maddeler": [
+    "Anayasa/174",
+    "Anayasa/134",
+    "430/Künye",
+    "431/Künye",
+    "671/Künye",
+    "677/Künye",
+    "697/Künye",
+    "698/Künye",
+    "1288/Künye",
+    "1353/Künye",
+    "2525/Künye",
+    "2590/Künye",
+    "2596/Künye",
+    "2429/1",
+    "2429/2"
+   ],
+   "amac": "Hangi kanunun Anayasada sayıldığını, hangisinin sayılmadığını ayırmak ve kanunları tarih sırasına koymak.",
+   "anlatim": [
+    {
+     "b": "Anayasa neyi koruyor?",
+     "m": [
+      "Anayasa/174"
+     ],
+     "p": [
+      "174’üncü madde bazı kanunları tek tek sayar ve Anayasanın hiçbir hükmünün bunları Anayasaya aykırı gösterecek biçimde yorumlanamayacağını söyler. Yani bu kanunlar, Anayasanın başka bir maddesi ileri sürülerek geçersiz sayılamaz.",
+      "Madde koruma nedenini de yazar: toplumu çağdaş uygarlık seviyesinin üstüne çıkarmak ve Cumhuriyetin laiklik niteliğini korumak."
+     ],
+     "dikkat": "Koruma, Anayasanın halkoyuyla kabul edildiği tarihte yürürlükte olan hükümler içindir."
+    },
+    {
+     "b": "Listede ne var, ne yok?",
+     "m": [
+      "Anayasa/174"
+     ],
+     "p": [
+      "Listede öğretimin birleştirilmesi, şapka, tekke ve zaviyeler, medeni nikâh, uluslararası rakamlar, Türk harfleri, unvanlar ve kisveler bulunur.",
+      "Hilafetin kaldırılması, takvim, saat ve soyadı kanunları ise listede yoktur. Bunlar da aynı dönemin kanunlarıdır; ayrım yalnız Anayasanın sayıp saymamasıdır."
+     ],
+     "ornek": "Soru “174’üncü maddede sayılmayan” kanunu istiyorsa Soyadı Kanunu doğru cevap olabilir. “Hangisi inkılap döneminde kabul edildi?” diye sorarsa aynı kanun yine doğru olabilir. Önce sorunun neyi sorduğuna bakın."
+    },
+    {
+     "b": "Kabul tarihleri ve eski ay adları",
+     "m": [
+      "430/Künye",
+      "671/Künye",
+      "1353/Künye",
+      "2596/Künye"
+     ],
+     "p": [
+      "3 Mart 1924’te öğretim birleştirilmiş ve Hilafet kaldırılmıştır. 1925 kasımında şapka ve tekke kanunları, aralık sonunda saat ve takvim kanunları gelmiştir. 1928’in mayısında rakamlar, kasımında harfler; 1934’te soyadı, unvanlar ve kisveler düzenlenmiştir.",
+      "Eski metinlerde ay adları farklıdır: teşrinievvel ekim, teşrinisani kasım, kanunuevvel aralık, kanunusani ocaktır. 1340 yılı 1924’e, 1341 yılı 1925’e karşılık gelir."
+     ],
+     "dikkat": "Kabul tarihi ile Resmî Gazete tarihi ayrıdır. Türk harfleri kanunu 1 Kasım’da kabul edilmiş, 3 Kasım 1928’de yayımlanmıştır."
+    },
+    {
+     "b": "Millî günler ve Yüksek Kurum",
+     "m": [
+      "2429/1",
+      "2429/2",
+      "Anayasa/134"
+     ],
+     "p": [
+      "Cumhuriyetin ilan edildiği 29 Ekim Ulusal Bayramdır ve Devlet adına yalnız o gün tören yapılır. 23 Nisan, 19 Mayıs ve 30 Ağustos resmî bayramdır.",
+      "Atatürk ilke ve inkılaplarını, Türk kültürünü, tarihini ve dilini araştırmak için Anayasa, Atatürk Kültür, Dil ve Tarih Yüksek Kurumunu öngörür. Kurum dört parçadan oluşur ve kamu tüzel kişiliği vardır."
+     ]
+    }
+   ],
+   "temel": [
+    "Anayasa 174’üncü maddede sekiz inkılap düzenlemesini sayar ve bunların Anayasaya aykırı yorumlanamayacağını söyler.",
+    "Koruma iki amaca dayanır: çağdaş uygarlık seviyesinin üstüne çıkmak ve Cumhuriyetin laiklik niteliğini korumak.",
+    "Soyadı, takvim ve saat kanunları inkılap döneminin kanunlarıdır ama 174’üncü maddede sayılmaz."
+   ],
+   "sinav": [
+    "Listenin ilk sırasında Tevhidi Tedrisat Kanunu vardır.",
+    "Medeni Kanundan korunan bölüm, evlenmenin evlendirme memuru önünde yapılması esası ve 110’uncu maddedir.",
+    "Hilafeti kaldıran 431 sayılı Kanun listede yer almaz.",
+    "Korunan hükümler, Anayasanın halkoyuyla kabul edildiği tarihte yürürlükte olan hükümlerdir.",
+    "Ulusal Bayram 29 Ekim’dir; bayram 28 Ekim günü saat 13.00’te başlar (2429, m.1)."
+   ],
+   "analiz": [
+    {
+     "m": "Anayasa/174",
+     "p": "Madde yeni bir yasak koymaz. Anayasanın başka bir hükmüne dayanarak bu kanunların geçersiz sayılmasını önler."
+    },
+    {
+     "m": "Anayasa/174",
+     "p": "Tarihler eski ay adlarıyla yazılıdır. Teşrinisani kasım, kanunuevvel aralık, kanunusani ocak ayıdır."
+    },
+    {
+     "m": "Anayasa/134",
+     "p": "Atatürk Araştırma Merkezi, Türk Dil Kurumu, Türk Tarih Kurumu ve Atatürk Kültür Merkezi bir Yüksek Kurumun dört parçasıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "174’üncü maddedeki sekiz düzenleme",
+     "basliklar": [
+      "Sıra",
+      "Kanun",
+      "Kısa konusu"
+     ],
+     "satirlar": [
+      [
+       "1",
+       "430",
+       "Öğretimin birleştirilmesi"
+      ],
+      [
+       "2",
+       "671",
+       "Şapka"
+      ],
+      [
+       "3",
+       "677",
+       "Tekke, zaviye ve türbeler"
+      ],
+      [
+       "4",
+       "743 (bir bölümü)",
+       "Medeni nikâh"
+      ],
+      [
+       "5",
+       "1288",
+       "Uluslararası rakamlar"
+      ],
+      [
+       "6",
+       "1353",
+       "Türk harfleri"
+      ],
+      [
+       "7",
+       "2590",
+       "Lakap ve unvanlar"
+      ],
+      [
+       "8",
+       "2596",
+       "Bazı kisveler"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "Anayasa/174",
+     "f": "",
+     "alinti": "Anayasaya aykırı olduğu şeklinde anlaşılamaz ve yorumlanamaz",
+     "anlam": "Korumanın kendisi."
+    },
+    {
+     "m": "Anayasa/174",
+     "f": "",
+     "alinti": "medeni nikah esası ile aynı kanunun 110 uncu maddesi hükmü",
+     "anlam": "Medeni Kanunun yalnız bu bölümü."
+    },
+    {
+     "m": "2429/1",
+     "f": "",
+     "alinti": "Türkiye'nin içinde ve dışında Devlet adına yalnız bugün tören yapılır",
+     "anlam": "29 Ekim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "inkilap-koruma-k1",
+     "deste": "sayi",
+     "on": "174’üncü madde kaç düzenleme sayar?",
+     "arka": "Sekiz",
+     "m": "Anayasa/174"
+    },
+    {
+     "id": "inkilap-koruma-k2",
+     "deste": "kavram",
+     "on": "Soyadı Kanunu 174’te sayılır mı?",
+     "arka": "Hayır",
+     "m": "Anayasa/174"
+    },
+    {
+     "id": "inkilap-koruma-k3",
+     "deste": "kavram",
+     "on": "Teşrinisani hangi aydır?",
+     "arka": "Kasım",
+     "m": "Anayasa/174"
+    },
+    {
+     "id": "inkilap-koruma-k4",
+     "deste": "sure",
+     "on": "Tevhidi Tedrisat ve Hilafetin kaldırılması hangi gün kabul edildi?",
+     "arka": "3 Mart 1924",
+     "m": "431/Künye"
+    },
+    {
+     "id": "inkilap-koruma-k5",
+     "deste": "kavram",
+     "on": "Zafer Bayramı ne zamandır?",
+     "arka": "30 Ağustos",
+     "m": "2429/2"
+    },
+    {
+     "id": "inkilap-koruma-k6",
+     "deste": "makam",
+     "on": "Yüksek Kurumun dört parçası nedir?",
+     "arka": "Atatürk Araştırma Merkezi, Türk Dil Kurumu, Türk Tarih Kurumu, Atatürk Kültür Merkezi",
+     "m": "Anayasa/134"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kabul tarihlerine göre sıra",
+    "adimlar": [
+     {
+      "ad": "3 Mart 1924",
+      "ayrinti": "Öğretimin birleştirilmesi, Hilafetin kaldırılması"
+     },
+     {
+      "ad": "25 ve 30 Kasım 1925",
+      "ayrinti": "Şapka; tekke, zaviye ve türbeler"
+     },
+     {
+      "ad": "26 Aralık 1925",
+      "ayrinti": "Saat ve takvim"
+     },
+     {
+      "ad": "1928",
+      "ayrinti": "20 Mayıs rakamlar, 1 Kasım harfler"
+     },
+     {
+      "ad": "1934",
+      "ayrinti": "21 Haziran soyadı, 26 Kasım unvanlar, 3 Aralık kisveler"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Sekiz düzenlemenin yılları: 1924’te bir, 1925’te iki, 1926’da bir, 1928’de iki, 1934’te iki."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Rakam ilkbaharda, harf sonbaharda: ikisi de 1928."
+    }
+   ],
+   "tuzak": [
+    "Soyadı Kanununu 174’üncü maddenin listesine eklemeyin.",
+    "Medeni Kanunun tamamı korunmaz; sayılan bölüm medeni nikâh esası ile 110’uncu maddedir.",
+    "Rakam kanunu ile harf kanununun aylarını karıştırmayın."
+   ]
+  },
+  {
+   "id": "laiklik",
+   "ad": "Hilafet, tekke ve zaviyeler, kisve ve unvanlar",
+   "dk": 25,
+   "maddeler": [
+    "431/1",
+    "431/8",
+    "431/9",
+    "431/10",
+    "671/1",
+    "677/1",
+    "2590/1",
+    "2596/1",
+    "2596/2",
+    "2596/3",
+    "2596/7"
+   ],
+   "amac": "Kurumları kaldıran kanunlar ile kıyafet ve unvanı düzenleyen kanunların kapsamını ayırmak.",
+   "anlatim": [
+    {
+     "b": "Hilafetin kaldırılması",
+     "m": [
+      "431/1",
+      "431/8",
+      "431/9",
+      "431/10"
+     ],
+     "p": [
+      "Kanun halifeyi görevinden almış ve makamı kaldırmıştır. Gerekçe, Hilafetin Hükümet ve Cumhuriyet kavramının içinde zaten var sayılmasıdır.",
+      "Padişahlığa ait saraylar, kasırlar, araziler ve içlerindeki eşya millete geçmiştir."
+     ]
+    },
+    {
+     "b": "Tekke, zaviye ve türbeler",
+     "m": [
+      "677/1"
+     ],
+     "p": [
+      "Bütün tekke ve zaviyeler kapatılmıştır. Kapanan, yapının tekke olarak kullanılmasıdır; sahibinin mülkiyet hakkı sürer ve yapıyı başka biçimde kullanabilir. O sırada usulüne uygun olarak cami veya mescit gibi kullanılanlar bırakılmıştır.",
+      "Şeyhlik, dervişlik, müritlik, falcılık, büyücülük gibi unvanları kullanmak ve bunlara ait hizmeti yapmak da yasaklanmıştır."
+     ],
+     "ornek": "Türk büyüklerinden birine ait bir türbe, Kültür Bakanlığı uygun görürse ziyarete açılabilir. Bakım için görevli de atanır.",
+     "dikkat": "Bu istisna sonradan eklenmiştir; 1925 metninde yoktur."
+    },
+    {
+     "b": "Şapka ve unvanlar",
+     "m": [
+      "671/1",
+      "2590/1"
+     ],
+     "p": [
+      "671 sayılı Kanun Meclis üyelerine, memurlara ve hizmetlilere şapka giyme yükümlülüğü getirir ve halkın genel başlığının da şapka olduğunu belirtir.",
+      "2590 sayılı Kanun Ağa, Hacı, Hoca, Efendi, Bey, Paşa, Hanım gibi unvanları kaldırır. Vatandaş kanun karşısında ve resmî belgede yalnız adıyla anılır."
+     ]
+    },
+    {
+     "b": "Ruhani kisve ve yabancı kıyafetler",
+     "m": [
+      "2596/1",
+      "2596/2",
+      "2596/3",
+      "2596/7"
+     ],
+     "p": [
+      "Hangi din ve mezhepten olursa olsun ruhaniler, ibadet yeri ve ayin dışında ruhani kıyafet taşıyamaz. Hükümet her din ve mezhepten yalnız bir ruhaniye geçici izin verebilir; süre bitince izin yenilenebilir.",
+      "İzci, spor kulübü ve okul gibi topluluklar yalnız düzenlemede belirlenen kıyafeti taşıyabilir. Yabancı ülkelerin siyasi ve askerî örgütlerine ait kıyafet ve işaretler ise yasaktır."
+     ],
+     "dikkat": "İzin kalıcı değildir ve sayı sınırı her din ve mezhep için ayrı uygulanır."
+    }
+   ],
+   "temel": [
+    "431 sayılı Kanun halifeyi görevden almış, Hilafet makamını kaldırmıştır.",
+    "677 sayılı Kanun tekke ve zaviyeleri kapatmış, tarikat unvanlarının kullanılmasını yasaklamıştır.",
+    "2596 sayılı Kanun bütün din ve mezheplerin ruhanilerine aynı kuralı uygular."
+   ],
+   "sinav": [
+    "Hilafetin kaldırılma gerekçesi, onun Hükümet ve Cumhuriyet kavramının içinde zaten bulunmasıdır (431, m.1).",
+    "Kapatma sırasında usulüne uygun olarak cami veya mescit gibi kullanılan yerler bırakılmıştır (677, m.1).",
+    "Türk büyüklerine ait ya da büyük sanat değeri olan türbeler Kültür Bakanlığınca halka açılabilir.",
+    "Hükümet her din ve mezhepten yalnız bir ruhaniye geçici izin verebilir (2596, m.1).",
+    "Vatandaşlar kanun karşısında ve resmî belgelerde yalnız adlarıyla anılır (2590, m.1)."
+   ],
+   "analiz": [
+    {
+     "m": "677/1",
+     "p": "Tekke sahibinin mülkiyeti sona ermez. Yapı tekke olarak kapanır, sahibi onu başka biçimde kullanabilir."
+    },
+    {
+     "m": "671/1",
+     "p": "Kanun iki ayrı şey söyler: Meclis üyeleri, memurlar ve hizmetliler şapka giymekle yükümlüdür; halkın genel başlığının da şapka olduğu belirtilir."
+    },
+    {
+     "m": "2596/7",
+     "p": "Ruhani kıyafet hükmü yayımdan altı ay sonra, öteki hükümler hemen yürürlüğe girmiştir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hangi kanun neyi düzenler?",
+     "basliklar": [
+      "Kanun",
+      "Konusu",
+      "İstisna veya sınır"
+     ],
+     "satirlar": [
+      [
+       "431",
+       "Hilafetin kaldırılması",
+       "–"
+      ],
+      [
+       "677",
+       "Tekke, zaviye, türbe ve tarikat unvanları",
+       "Cami veya mescit olarak kullanılanlar bırakıldı"
+      ],
+      [
+       "2590",
+       "Lakap ve unvanlar",
+       "–"
+      ],
+      [
+       "2596",
+       "Ruhani kisve",
+       "Her din ve mezhepten bir kişiye geçici izin"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "431/1",
+     "f": "",
+     "alinti": "Hilafet makamı mülgadır",
+     "anlam": "Makamın kaldırılması."
+    },
+    {
+     "m": "677/1",
+     "f": "",
+     "alinti": "cami veya mescit olarak istimal edilenler ipka edilir",
+     "anlam": "Bırakılan yerler."
+    },
+    {
+     "m": "2596/1",
+     "f": "",
+     "alinti": "yalnız bir ruhaniye",
+     "anlam": "Geçici iznin sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "inkilap-laiklik-k1",
+     "deste": "kavram",
+     "on": "“İlga” ne demektir?",
+     "arka": "Kaldırma",
+     "m": "431/1"
+    },
+    {
+     "id": "inkilap-laiklik-k2",
+     "deste": "kavram",
+     "on": "Tekke sahibinin mülkiyeti biter mi?",
+     "arka": "Hayır, başka biçimde kullanabilir",
+     "m": "677/1"
+    },
+    {
+     "id": "inkilap-laiklik-k3",
+     "deste": "makam",
+     "on": "Türbeyi halka kim açabilir?",
+     "arka": "Kültür Bakanlığı",
+     "m": "677/1"
+    },
+    {
+     "id": "inkilap-laiklik-k4",
+     "deste": "sure",
+     "on": "Ruhani kisve hükmü ne zaman yürürlüğe girdi?",
+     "arka": "Yayımdan altı ay sonra",
+     "m": "2596/7"
+    },
+    {
+     "id": "inkilap-laiklik-k5",
+     "deste": "kavram",
+     "on": "Padişahlık saraylarındaki eşya kime geçti?",
+     "arka": "Millete",
+     "m": "431/9"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Kaldırılanlar ve düzenlenenler",
+    "gruplar": [
+     {
+      "ad": "Kaldırılan makam",
+      "ogeler": [
+       {
+        "ad": "Hilafet",
+        "ayrinti": "431 sayılı Kanun"
+       }
+      ]
+     },
+     {
+      "ad": "Kapatılan yerler",
+      "ogeler": [
+       {
+        "ad": "Tekke, zaviye, türbe",
+        "ayrinti": "677 sayılı Kanun"
+       }
+      ]
+     },
+     {
+      "ad": "Kıyafet ve ad",
+      "ogeler": [
+       {
+        "ad": "Şapka",
+        "ayrinti": "671"
+       },
+       {
+        "ad": "Unvanlar",
+        "ayrinti": "2590"
+       },
+       {
+        "ad": "Ruhani kisve",
+        "ayrinti": "2596"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kisve kanununda bir sayısını hatırla: her din ve mezhepten bir kişi."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Tekke kapanır, tapu kalır."
+    }
+   ],
+   "tuzak": [
+    "Kisve yasağı yalnız bir dinin görevlilerine değil, hepsine uygulanır.",
+    "Türbe yasağının bugün istisnası vardır; bütün türbeler kapalıdır demeyin.",
+    "Unvanları kaldıran kanun ile tekkeleri kapatan kanundaki unvan yasağını karıştırmayın."
+   ]
+  },
+  {
+   "id": "egitim",
+   "ad": "Öğretimin birleştirilmesi, rakamlar ve Türk harfleri",
+   "dk": 25,
+   "maddeler": [
+    "430/1",
+    "430/2",
+    "430/3",
+    "430/4",
+    "430/5",
+    "1288/1",
+    "1288/2",
+    "1353/1",
+    "1353/2",
+    "1353/3",
+    "1353/4",
+    "1353/5",
+    "1353/6",
+    "1353/7",
+    "1353/8",
+    "1353/9"
+   ],
+   "amac": "Eğitim ve yazı düzenindeki değişikliği, geçiş tarihleriyle birlikte öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Öğretim neden tek elde toplandı?",
+     "m": [
+      "430/1",
+      "430/2",
+      "430/3"
+     ],
+     "p": [
+      "Kanundan önce okulların bir bölümü Maarif Vekâletine, bir bölümü Şer’iye ve Evkaf Vekâletine ya da özel vakıflara bağlıydı. Kanun bütün ilim ve öğretim kurumlarını Maarif Vekâletine bağlamış, medrese ve mektepleri de ona devretmiştir.",
+      "Yalnız okullar değil, bu okullar için ayrılmış ödenek de Maarif bütçesine aktarılmıştır."
+     ]
+    },
+    {
+     "b": "Din öğretimi ve askerî okullar",
+     "m": [
+      "430/4",
+      "430/5"
+     ],
+     "p": [
+      "Yüksek din uzmanı yetiştirmek için Darülfünunda bir İlahiyat Fakültesi, imamlık ve hatiplik gibi görevler için ayrı okullar açılması öngörülmüştür.",
+      "Askerî rüştiye ve idadiler ile yetim yurtları Maarife bağlanmıştır. 1925’te yapılan ekle Harp Okuluna kaynak olan askerî liseler bütçe ve kadrolarıyla Müdafaai Milliye Vekâletine geri verilmiştir."
+     ],
+     "dikkat": "Yetim yurtları (darüleytam) Sıhhiye Vekâletinden, askerî okullar Müdafaai Milliyeden gelmiştir."
+    },
+    {
+     "b": "Uluslararası rakamlar",
+     "m": [
+      "1288/1",
+      "1288/2"
+     ],
+     "p": [
+      "Devlet, il ve belediye gibi resmî kurumların yazı ve hesap işlerinde uluslararası rakam kullanılması zorunlu olmuştur. Kanun 20 Mayıs 1928’de kabul edilmiş, 1 Haziran 1929’da yürürlüğe girmiştir.",
+      "Kişiler arasındaki işlemlerde Hükümet uygulamayı kolay yerlerden başlayarak 1931 Haziranına kadar yaymakla yetkilendirilmiştir."
+     ]
+    },
+    {
+     "b": "Türk harfleri: ne zaman, nerede?",
+     "m": [
+      "1353/2",
+      "1353/3",
+      "1353/4",
+      "1353/5",
+      "1353/6",
+      "1353/8"
+     ],
+     "p": [
+      "Kanun yayımlandığı günden başlayarak her daire ve şirket, Türk harfli yazıyı kabul etmek zorundadır. Levha, ilan, gazete ve dergiler 1928 Aralık başından; kitaplar 1929 Ocak başından itibaren Türk harfleriyle basılır.",
+      "Devlet daireleri ile bankalar ve şirketler kendi işlemlerinde en geç 1 Ocak 1929’da yeni harfe geçer. Halkın eski harfli dilekçesi 1929 Haziranına kadar kabul edilir. Eski basılı defter ve cetveller 1930 Haziranına kadar kullanılabilir."
+     ],
+     "ornek": "Mart 1929’da bir vatandaş eski harflerle yazılmış dilekçe verirse daire bunu kabul eder; süre 1 Haziran 1929’a kadardır. Aynı tarihte yayımlanacak yeni bir kitap ise Türk harfleriyle basılmak zorundadır."
+    },
+    {
+     "b": "Eski belgeler ve okullar",
+     "m": [
+      "1353/7",
+      "1353/9"
+     ],
+     "p": [
+      "Eski harfli para, hisse senedi, bono ve hukuki değeri olan belgeler değiştirilmedikçe geçerlidir. Harf değişikliği kimsenin hakkını sona erdirmez.",
+      "Okullarda ise ara dönem yoktur: Türkçe öğretimde Türk harfleri kullanılır, eski harfli kitapla ders yapılamaz."
+     ]
+    }
+   ],
+   "temel": [
+    "430 sayılı Kanun bütün öğretim kurumlarını Maarif Vekâletine bağlamıştır.",
+    "1288 sayılı Kanun resmî işlemlerde uluslararası rakamları zorunlu kılmıştır.",
+    "1353 sayılı Kanun Türk harflerini kabul etmiş, geçişi adım adım 1930 yılına yaymıştır."
+   ],
+   "sinav": [
+    "Medrese ve mektepler Maarif Vekâletine devredilmiştir (430, m.2).",
+    "Yüksek din uzmanları için Darülfünunda İlahiyat Fakültesi kurulması öngörülmüştür (430, m.4).",
+    "Harp Okuluna kaynak olan askerî liseler 1925’te yeniden Müdafaai Milliye Vekâletine devredilmiştir (430, m.5).",
+    "Türkçe kitaplar Ocak 1929 başından itibaren Türk harfleriyle basılır (1353, m.5).",
+    "Para, hisse senedi ve hukuki değeri olan eski belgeler değiştirilene kadar geçerlidir (1353, m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "1353/2",
+     "p": "Türk harfli yazıyı kabul etme zorunluluğu yayımla birlikte başlar. Dairenin kendisinin yeni harfle yazması için ise en geç 1 Ocak 1929 beklenir."
+    },
+    {
+     "m": "1288/1",
+     "p": "Zorunluluk önce resmî kurumlar içindir. Kişiler arasındaki işlemlerde uygulama 1931 Haziranına kadar kademeli sağlanır."
+    },
+    {
+     "m": "430/4",
+     "p": "Kanun din öğretimini tümüyle kaldırmaz; onu da Maarif Vekâletinin kuracağı okullara verir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Türk harflerine geçişte tarihler",
+     "basliklar": [
+      "Konu",
+      "Tarih"
+     ],
+     "satirlar": [
+      [
+       "Türk harfli yazıların kabulü",
+       "Kanunun yayımı"
+      ],
+      [
+       "Levha, ilan, gazete ve dergi",
+       "1 Aralık 1928"
+      ],
+      [
+       "Kitaplar",
+       "1 Ocak 1929"
+      ],
+      [
+       "Devlet dairesi işlemleri",
+       "En geç 1 Ocak 1929"
+      ],
+      [
+       "Halkın eski harfli başvurusu",
+       "1 Haziran 1929’a kadar kabul"
+      ],
+      [
+       "Eski harfli matbu defter ve cetveller",
+       "1930 Haziranı başına kadar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "430/1",
+     "f": "",
+     "alinti": "bütün müessesatı ilmiye ve tedrisiye Maarif Vekaletine merbuttur",
+     "anlam": "Birlik ilkesi."
+    },
+    {
+     "m": "1353/5",
+     "f": "",
+     "alinti": "Türkçe basılacak kitapların Türk harfleriyle basılması mecburidir",
+     "anlam": "Kitap."
+    },
+    {
+     "m": "1353/9",
+     "f": "",
+     "alinti": "Eski harflerle matbu kitaplarla tedrisat icrası memnudur",
+     "anlam": "Okul."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "inkilap-egitim-k1",
+     "deste": "makam",
+     "on": "Okullar hangi vekâlete bağlandı?",
+     "arka": "Maarif Vekâletine",
+     "m": "430/1"
+    },
+    {
+     "id": "inkilap-egitim-k2",
+     "deste": "sure",
+     "on": "Rakam kanunu ne zaman yürürlüğe girdi?",
+     "arka": "1 Haziran 1929",
+     "m": "1288/2"
+    },
+    {
+     "id": "inkilap-egitim-k3",
+     "deste": "sure",
+     "on": "Gazeteler ne zaman Türk harfli basılmak zorunda kaldı?",
+     "arka": "1928 Aralık başında",
+     "m": "1353/4"
+    },
+    {
+     "id": "inkilap-egitim-k4",
+     "deste": "kavram",
+     "on": "Eski harfli hisse senedi geçersiz mi oldu?",
+     "arka": "Hayır, değiştirilene kadar geçerli",
+     "m": "1353/7"
+    },
+    {
+     "id": "inkilap-egitim-k5",
+     "deste": "kavram",
+     "on": "Darüleytam nedir?",
+     "arka": "Yetimler yurdu; Sıhhiye Vekâletinden Maarife geçti",
+     "m": "430/5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yazıda geçişin adımları",
+    "adimlar": [
+     {
+      "ad": "Kanunun yayımı",
+      "ayrinti": "Türk harfli yazı her yerde kabul edilir"
+     },
+     {
+      "ad": "Aralık 1928",
+      "ayrinti": "Levha, ilan, gazete, dergi"
+     },
+     {
+      "ad": "Ocak 1929",
+      "ayrinti": "Devlet işlemleri, bankalar, kitaplar"
+     },
+     {
+      "ad": "Haziran 1929",
+      "ayrinti": "Eski harfli başvurular son bulur"
+     },
+     {
+      "ad": "Haziran 1930",
+      "ayrinti": "Eski matbu defter ve cetveller son bulur"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Önce sokakta (levha, gazete), sonra masada (daire, kitap)."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Aralık 1928, Ocak 1929, Haziran 1929, Haziran 1930."
+    }
+   ],
+   "tuzak": [
+    "Rakam kanununun kabulü 1928, yürürlüğü 1929’dur.",
+    "Gazete ile kitabın başlama tarihi aynı değildir.",
+    "Askerî liselerin tamamının Maarifte kaldığını düşünmeyin; 1925 eki Harp Okuluna kaynak olanları ayırır."
+   ]
+  },
+  {
+   "id": "toplum",
+   "ad": "Takvim, saat, soyadı ve genel tatiller",
+   "dk": 18,
+   "maddeler": [
+    "697/1",
+    "697/2",
+    "698/1",
+    "698/2",
+    "698/3",
+    "2525/1",
+    "2525/2",
+    "2525/7",
+    "2525/14",
+    "2429/1",
+    "2429/2"
+   ],
+   "amac": "Günlük hayatı düzenleyen kanunların esaslarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Saat ve takvim",
+     "m": [
+      "697/1",
+      "697/2",
+      "698/1",
+      "698/2",
+      "698/3"
+     ],
+     "p": [
+      "Gün gece yarısı başlar, saat sıfırdan yirmi dörde kadar sayılır. Türkiye saati için Griniç’e göre 30’uncu derece boylam esas alınır; ileri saat uygulaması bir saati aşamaz.",
+      "Takvimde uluslararası başlangıç kabul edilmiştir. 31 Aralık 1341’in ertesi günü 1 Ocak 1926 olmuştur. Hicri kameri takvim özel hâllerde kullanılmaya devam eder, aylarının başlangıcını rasathane belirler."
+     ],
+     "dikkat": "Değişen yıl sayısıdır. Kanun gün atlatmaz."
+    },
+    {
+     "b": "Soyadı",
+     "m": [
+      "2525/1",
+      "2525/2",
+      "2525/7",
+      "2525/14"
+     ],
+     "p": [
+      "Her Türk öz adından başka soyadı da taşır; söyleyişte, yazıda ve imzada öz ad önce gelir.",
+      "Kanun soyadı olmayanların ve değiştirmek isteyenlerin adını iki yıl içinde bildirmesini istemiştir. Kanunun kendisi yayımından altı ay sonra yürürlüğe girmiştir."
+     ]
+    },
+    {
+     "b": "Bayram ve tatiller",
+     "m": [
+      "2429/1",
+      "2429/2"
+     ],
+     "p": [
+      "29 Ekim Ulusal Bayramdır; 28 Ekim saat 13.00’te başlar. Ramazan Bayramı arife günü saat 13.00’ten itibaren 3,5 gün, Kurban Bayramı 4,5 gündür.",
+      "Bütün bu günlerde resmî daireler kapalıdır. Özel işyerlerinin kapanma zorunluluğu ise yalnız 29 Ekim için yazılmıştır."
+     ],
+     "ornek": "Bayram tatili cuma akşamı biterse ertesi cumartesinin tamamı da tatildir."
+    },
+    {
+     "b": "Hangileri Anayasada sayılır?",
+     "m": [
+      "697/1",
+      "698/1",
+      "2525/1"
+     ],
+     "p": [
+      "Saat, takvim ve soyadı kanunları inkılap döneminde çıkmıştır ve yürürlüktedir. Anayasanın 174’üncü maddesindeki listede ise üçü de yoktur.",
+      "Bu yüzden bir soruda “inkılap döneminin kanunu” ile “Anayasada korunan inkılap kanunu” ayrı ayrı düşünülmelidir."
+     ],
+     "dikkat": "Takvim ile saat aynı gün, 26 Aralık 1925’te kabul edilmiştir; Soyadı Kanunu 21 Haziran 1934 tarihlidir."
+    }
+   ],
+   "temel": [
+    "Gün gece yarısından başlar ve saatler sıfırdan yirmi dörde kadar sayılır.",
+    "Uluslararası takvim başlangıcı kabul edilmiş, 31 Aralık 1341’i 1 Ocak 1926 izlemiştir.",
+    "Her Türk öz adından başka bir soyadı da taşır."
+   ],
+   "sinav": [
+    "Türkiye saati için 30’uncu derece boylam esas alınır (697, m.2).",
+    "İleri saat uygulaması bir saati aşamaz (697, m.2).",
+    "Hicri kameri takvim özel hâllerde kullanılmaya devam eder (698, m.3).",
+    "Öz ad önde, soyadı sonda kullanılır (2525, m.2).",
+    "Soyadı bildirimi için iki yıl süre verilmiştir (2525, m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "698/2",
+     "p": "Yıl 1341’den 1926’ya geçmiştir ama gün atlanmamıştır. 31 Aralık’ın ertesi yine 1 Ocak’tır."
+    },
+    {
+     "m": "2525/14",
+     "p": "Soyadı Kanunu yayımdan altı ay sonra yürürlüğe girmiş, iki yıllık bildirim süresi ise yayımdan başlatılmıştır."
+    },
+    {
+     "m": "2429/2",
+     "p": "Ulusal Bayram tektir: 29 Ekim. 23 Nisan, 19 Mayıs ve 30 Ağustos resmî bayramdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bayram ve tatil günleri",
+     "basliklar": [
+      "Gün",
+      "Kanundaki adı"
+     ],
+     "satirlar": [
+      [
+       "29 Ekim",
+       "Ulusal Bayram"
+      ],
+      [
+       "23 Nisan",
+       "Ulusal Egemenlik ve Çocuk Bayramı"
+      ],
+      [
+       "19 Mayıs",
+       "Atatürk’ü Anma ve Gençlik ve Spor Bayramı"
+      ],
+      [
+       "30 Ağustos",
+       "Zafer Bayramı"
+      ],
+      [
+       "1 Mayıs",
+       "Emek ve Dayanışma Günü"
+      ],
+      [
+       "15 Temmuz",
+       "Demokrasi ve Milli Birlik Günü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "697/1",
+     "f": "",
+     "alinti": "saatler sıfırdan yirmi dörde kadar sayılır",
+     "anlam": "Saat."
+    },
+    {
+     "m": "2525/2",
+     "f": "",
+     "alinti": "öz ad önde, soy adı sonda kullanılır",
+     "anlam": "Sıra."
+    },
+    {
+     "m": "2429/2",
+     "f": "",
+     "alinti": "29 Ekim günü özel işyerlerinin kapanması zorunludur",
+     "anlam": "Özel işyeri."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "inkilap-toplum-k1",
+     "deste": "sayi",
+     "on": "Türkiye saatinde hangi boylam esas alınır?",
+     "arka": "30’uncu derece",
+     "m": "697/2"
+    },
+    {
+     "id": "inkilap-toplum-k2",
+     "deste": "makam",
+     "on": "Hicri ayların başlangıcını kim belirler?",
+     "arka": "Rasathane",
+     "m": "698/3"
+    },
+    {
+     "id": "inkilap-toplum-k3",
+     "deste": "sure",
+     "on": "Ramazan Bayramı kaç gündür?",
+     "arka": "3,5 gün",
+     "m": "2429/2"
+    },
+    {
+     "id": "inkilap-toplum-k4",
+     "deste": "sure",
+     "on": "Kurban Bayramı kaç gündür?",
+     "arka": "4,5 gün",
+     "m": "2429/2"
+    },
+    {
+     "id": "inkilap-toplum-k5",
+     "deste": "sure",
+     "on": "Soyadı bildirim süresi neydi?",
+     "arka": "İki yıl",
+     "m": "2525/7"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Günlük hayatın kuralları",
+    "gruplar": [
+     {
+      "ad": "Zaman",
+      "ogeler": [
+       {
+        "ad": "Saat",
+        "ayrinti": "Gece yarısından, 0-24"
+       },
+       {
+        "ad": "Takvim",
+        "ayrinti": "1 Ocak 1926"
+       }
+      ]
+     },
+     {
+      "ad": "Kimlik",
+      "ogeler": [
+       {
+        "ad": "Soyadı",
+        "ayrinti": "Öz addan sonra"
+       }
+      ]
+     },
+     {
+      "ad": "Bayram",
+      "ogeler": [
+       {
+        "ad": "Ulusal Bayram",
+        "ayrinti": "Yalnız 29 Ekim"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Ramazan 3,5; Kurban bir gün fazlası, 4,5."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yıl değişti, gün atlanmadı."
+    }
+   ],
+   "tuzak": [
+    "23 Nisan’ı Ulusal Bayram olarak işaretlemeyin; Ulusal Bayram 29 Ekim’dir.",
+    "Hicri takvim bütünüyle kaldırılmamıştır.",
+    "Özel işyerlerinin kapanma zorunluluğu yalnız 29 Ekim içindir."
+   ]
+  },
+  {
+   "id": "lozan",
+   "ad": "Lozan’ın onaylanması ve Atatürk’ün hatırasının korunması",
+   "dk": 18,
+   "maddeler": [
+    "340/Künye",
+    "340/1",
+    "341/1",
+    "342/1",
+    "343/1",
+    "5816/Künye",
+    "5816/1",
+    "5816/2",
+    "5816/3"
+   ],
+   "amac": "Lozan’da imzalanan belgeleri tanımak ve 5816 sayılı Kanundaki suç ve cezaları ayırmak.",
+   "anlatim": [
+    {
+     "b": "Meclis neyi onayladı?",
+     "m": [
+      "340/1",
+      "340/Künye"
+     ],
+     "p": [
+      "Barış Antlaşması 24 Temmuz 1923’te Lozan’da imzalanmıştır. Meclis 340 sayılı Kanunla antlaşmayı ve onunla birlikte sekiz belgeyi kabul etmiştir.",
+      "Bu belgeler Boğazların yönetimi, Trakya sınırı, Türk ve Rum nüfusun değişimi, genel af, işgal edilen yerlerin boşaltılması ile Karaağaç, Bozcaada ve İmroz gibi konuları düzenler."
+     ],
+     "dikkat": "Nüfus değişimi sözleşmesi 30 Ocak 1923 tarihlidir; öteki belgeler 24 Temmuz’da imzalanmıştır."
+    },
+    {
+     "b": "Öteki üç kanun",
+     "m": [
+      "341/1",
+      "342/1",
+      "343/1"
+     ],
+     "p": [
+      "Aynı gün imzalanan üç belge ayrı kanunlarla kabul edilmiştir. 341 ikamet ve adli yetkiye, 342 ticarete, 343 Osmanlı Devletinin verdiği bazı imtiyazlara ilişkindir."
+     ]
+    },
+    {
+     "b": "İmza, kabul ve yayım",
+     "m": [
+      "340/Künye",
+      "340/1"
+     ],
+     "p": [
+      "Üç tarih birbirinden ayrılır. Antlaşma 24 Temmuz 1923’te imzalanmış, Meclis onu 1923 ağustosunda kabul etmiş, kanun 10 Eylül 1923’te Resmî Gazete’de yayımlanmıştır.",
+      "Soruda “imza” sözü geçiyorsa temmuz, “Meclisin kabulü” geçiyorsa ağustos tarihi aranır."
+     ]
+    },
+    {
+     "b": "Atatürk aleyhine işlenen suçlar",
+     "m": [
+      "5816/1",
+      "5816/2",
+      "5816/3"
+     ],
+     "p": [
+      "Kanun iki fiil grubunu ayırır. Atatürk’ün hatırasına alenen hakaret veya sövme bir yıldan üç yıla; onu temsil eden heykel, büst, abide ya da kabrini tahrip etme, kırma, bozma veya kirletme bir yıldan beş yıla kadar cezalandırılır.",
+      "Suç iki veya daha çok kişiyle toplu, umuma açık yerde ya da basın yoluyla işlenirse ceza yarı oranında artar. Esere karşı suçta zor kullanılması ya da buna teşebbüs edilmesi cezayı bir kat artırır."
+     ],
+     "ornek": "Bir kişi umuma açık bir meydandaki büstü kırarsa esere karşı suç, umuma açık yerde işlenmiş olur ve yarı oranında artırım gündeme gelir.",
+     "dikkat": "Savcılık şikâyet beklemez, kendiliğinden harekete geçer."
+    }
+   ],
+   "temel": [
+    "Lozan Barış Antlaşması 24 Temmuz 1923’te imzalanmış, Meclis onu 340 sayılı Kanunla kabul etmiştir.",
+    "Antlaşmayla birlikte Boğazlar, Trakya sınırı, nüfus değişimi ve başka konularda ayrı belgeler onaylanmıştır.",
+    "5816 sayılı Kanun Atatürk’ün hatırasına ve onu temsil eden eserlere karşı işlenen suçları düzenler."
+   ],
+   "sinav": [
+    "340 sayılı Kanun antlaşmanın yanında sekiz belge sayar.",
+    "Nüfus değişimi sözleşmesinin tarihi ötekilerden erkendir: 30 Ocak 1923.",
+    "Ticaret Mukavelenamesi 342 sayılı Kanunla onaylanmıştır.",
+    "Hatıraya alenen hakaret veya sövmenin cezası bir yıldan üç yıla kadar hapistir (5816, m.1).",
+    "Bu suçlarda savcılık şikâyet beklemeden harekete geçer (5816, m.3)."
+   ],
+   "analiz": [
+    {
+     "m": "340/1",
+     "p": "Kanunda karşı taraf olarak Britanya İmparatorluğu, Fransa, İtalya, Japonya, Yunanistan ve Romanya sayılır. Belçika ile Portekiz bazı hükümlere sonradan katılan devletlerdir."
+    },
+    {
+     "m": "5816/2",
+     "p": "İki artırım vardır. Toplu, umuma açık yerde ya da basınla işleme cezayı yarı oranında; esere karşı zor kullanma bir kat artırır."
+    },
+    {
+     "m": "5816/1",
+     "p": "Suça teşvik eden, suçu işleyen gibi cezalandırılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "5816 sayılı Kanunda ceza",
+     "basliklar": [
+      "Fiil",
+      "Ceza"
+     ],
+     "satirlar": [
+      [
+       "Hatıraya alenen hakaret veya sövme",
+       "1-3 yıl hapis"
+      ],
+      [
+       "Heykel, büst, abide veya kabri tahrip, kırma, bozma, kirletme",
+       "1-5 yıl ağır hapis"
+      ],
+      [
+       "Suça teşvik",
+       "Asıl fail gibi"
+      ],
+      [
+       "Toplu, umuma açık yerde veya basınla",
+       "Yarı oranında artırım"
+      ],
+      [
+       "Esere karşı suçta zor kullanma",
+       "Bir kat artırım"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "340/1",
+     "f": "",
+     "alinti": "Türk ve Rum ahalinin mübadelesine dair 30 kanunusani 1923 tarihinde",
+     "anlam": "Tarihi farklı belge."
+    },
+    {
+     "m": "5816/1",
+     "f": "",
+     "alinti": "bir yıldan üç yıla kadar hapis cezası",
+     "anlam": "Hakaret ve sövme."
+    },
+    {
+     "m": "5816/3",
+     "f": "",
+     "alinti": "Cumhuriyet savcılıklarınca re'sen takibat yapılır",
+     "anlam": "Şikâyet gerekmez."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "inkilap-lozan-k1",
+     "deste": "sure",
+     "on": "Lozan Barış Antlaşması ne zaman imzalandı?",
+     "arka": "24 Temmuz 1923",
+     "m": "340/1"
+    },
+    {
+     "id": "inkilap-lozan-k2",
+     "deste": "sayi",
+     "on": "340 sayılı Kanun antlaşmanın yanında kaç belge sayar?",
+     "arka": "Sekiz",
+     "m": "340/1"
+    },
+    {
+     "id": "inkilap-lozan-k3",
+     "deste": "kavram",
+     "on": "342 sayılı Kanunun konusu nedir?",
+     "arka": "Ticaret Mukavelenamesi",
+     "m": "342/1"
+    },
+    {
+     "id": "inkilap-lozan-k4",
+     "deste": "sure",
+     "on": "Hatıraya hakaretin cezası nedir?",
+     "arka": "1-3 yıl hapis",
+     "m": "5816/1"
+    },
+    {
+     "id": "inkilap-lozan-k5",
+     "deste": "makam",
+     "on": "Kovuşturmayı kim başlatır?",
+     "arka": "Cumhuriyet savcılığı, kendiliğinden",
+     "m": "5816/3"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Lozan’da imzalanan belgelerden bazıları",
+    "gruplar": [
+     {
+      "ad": "Sınır ve toprak",
+      "ogeler": [
+       {
+        "ad": "Trakya sınırı"
+       },
+       {
+        "ad": "Karaağaç, Bozcaada ve İmroz"
+       },
+       {
+        "ad": "İşgal altındaki yerlerin boşaltılması"
+       }
+      ]
+     },
+     {
+      "ad": "Boğazlar",
+      "ogeler": [
+       {
+        "ad": "Boğazların yönetim usulü"
+       }
+      ]
+     },
+     {
+      "ad": "İnsan ve hukuk",
+      "ogeler": [
+       {
+        "ad": "Nüfus değişimi",
+        "ayrinti": "30 Ocak 1923"
+       },
+       {
+        "ad": "Genel af"
+       },
+       {
+        "ad": "İkamet ve adli yetki",
+        "ayrinti": "341 sayılı Kanun"
+       }
+      ]
+     },
+     {
+      "ad": "Ticaret",
+      "ogeler": [
+       {
+        "ad": "Ticaret Mukavelenamesi",
+        "ayrinti": "342 sayılı Kanun"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "340 barış, 341 ikamet, 342 ticaret, 343 imtiyaz."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Söze üç, taşa beş: üst sınırlar."
+    }
+   ],
+   "tuzak": [
+    "İmza tarihi 24 Temmuz 1923, Meclisin kabulü ağustos 1923’tür.",
+    "Nüfus değişimi sözleşmesini 24 Temmuz tarihli saymayın.",
+    "Yarı oranında artırım ile bir kat artırımın şartlarını karıştırmayın."
+   ]
+  }
+ ]
+}
