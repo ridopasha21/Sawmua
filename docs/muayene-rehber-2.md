@@ -3,7 +3,7 @@
 ## Kapsam
 
 - **İhracat ve Özel Gümrük Rejimleri:** kesin ihracat, DİR ve taahhüt/teminat akışı, HİR, geçici ihracat, geri gelen eşya, zati eşya ve bedelsiz ihracat, diğer doğrulanan özel işlemler.
-- **Transit Muayenesi ve NCTS:** ulusal/ortak transit ve TIR ayrımı, NCTS, hareket, yol, varış ve ibra, teminat, düzensizlik, izinli gönderici/alıcı ve diğer basitleştirmeler.
+- **Transit Muayenesi ve NCTS:** ulusal/ortak transit ve TIR ayrımı, NCTS, hareket, yol, varış ve ibra, teminat, düzensizlik, izinli gönderici ve diğer basitleştirmeler.
 - İkisi de aynı menü düzenini ve aynı yerel arayüzü kullanır. Öğrenme, örnek olay ve test alanı gerçek işlem rehberinden ayrıdır. Rehber, başlığa ve girilen olgulara göre kontrol noktaları üretir. Kontrol listesi, yetkilinin yaptığı tespitle doldurulur; uygulama bir satırı kendiliğinden onaylamaz.
 - PDF, tarayıcının yazdırma özelliğiyle kaydedilen çalışma listesidir. Resmî muayene tutanağı, gümrük beyannamesi, karar veya imzaya hazır belge değildir.
 
@@ -30,3 +30,18 @@ Kaynakların incelendiği tarih ile işlem tarihi farklıysa sistem güncel/tari
 ### NCTS kılavuzu ve kap farkı
 
 Faz-5 yükümlü kılavuzu Kasım 2024 v1.0, bölüm 5–6 varış ve boşaltma işlemlerini açıklar. Kamuya açık memur kılavuzu 2013 BİLGEv2 ekranlarını gösterir ve yalnız tarihsel referans olarak işaretlendi. Kap eksiği/fazlası dersi GY m.239–241 ile GK m.235/5’in kapsamını koşula bağlar. IE044, idarenin muayene sonucu veya ibra değildir.
+
+### Transit bölümünün dosyaları (25.12.2026)
+
+| Dosya (`data/muayene-rehber/`) | İçerik |
+|---|---|
+| `transit-kaynak.js` | Belge kimlikleri (`gk`, `gy`, `t4`, `tirt`, `t14`, `kmk`) ve resmî kaynaklar |
+| `transit-dersler.js` | Dersler; her adım `[başlık, metin, dayanak, hükmün anlamı]` |
+| `transit-olaylar.js` | On iki usulsüzlüğün zinciri |
+| `transit-vakalar.js`, `transit-sss.js` | Örnek olaylar, SSS ve kısa testler |
+| `transit-tablo.js`, `transit-agac.js` | Karşılaştırma, çizelge, görev tablosu ve karar ağacı |
+| `transit-degisiklik.js` | Maddelerin son değişiklik günü |
+
+Yardımcının motoru `modules/muayene-rehber-transit.js`’dir. `tests/transit-dogruluk.test.js` her madde, fıkra ve bent atfını `data/mevzuat/metin/` içindeki resmî metinde arar, süreleri ve kat sayılarını da karşılaştırır. Mevzuat verisi yenilenip bu test düşerse önce ilgili metin okunur, sonra içerik düzeltilir.
+
+Doğrulanamayan noktalar içerikte açıkça yazılıdır: NCTS Faz 6’nın Türkiye’de fiilen devreye girişi, bugünkü memur ekranları ve Anayasa Mahkemesinin GK m.241/1 kararından sonraki idari uygulama.

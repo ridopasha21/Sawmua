@@ -4,6 +4,11 @@
 
 - Bakanlığın geçerli BTB listesinden 1 yeni kayıt eklendi (TR160000260059, 8428.90.90.90.00, 24.12.2026, engelliler için tekerlekli sandalye lifti); çıkan kayıt yok. Toplam 2.473 → 2.474. Kaynak izleri kontrol tarihi 25.12.2026.
 
+## 26.12.2026: Mevzuat güncellemesi
+
+- Mevzuat’a iki belge eklendi: “4458 Sayılı Gümrük Kanununa Göre Tasfiye Edilecek Bazı Eşyaya Uygulanacak Ek Mali Yükümlülük Esaslarının Düzenlenmesi Hakkında Karar” (Karar Sayısı: 12153) ve 5015 sayılı Petrol Piyasası Kanunu’na göre 2027 yılında uygulanacak idari para cezaları hakkında Tebliğ. İkisi de 25.12.2026 tarihli ve 33471 sayılı Resmî Gazete’de yayımlandı.
+- Petrol Piyasası Kanunu’nun metni yenilendi: sonundaki ceza tablosu 2027 tutarlarını gösteriyor.
+
 ## 25.12.2026: Akademi’ye 25 yeni soru
 
 - Akademi’ye 25 yeni özgün soru eklendi: boru hattı ve elektrik teliyle gelen eşya, antrepoda akaryakıt karıştırma, tarife bilgisi, TAREKS, yurt dışı yüklenme senedi, kurumlar arası geçici görevlendirme, şirket ve marka alım desteği, yurt dışı tanıtım desteği. Toplam 3.669 soru, 258 ders.
@@ -17,6 +22,14 @@
 ## 25.12.2026: Akademi’nin kısa derslerine 23 soru
 
 - Akademi’de soru sayısı az olan dokuz kısa derse 23 yeni özgün soru eklendi: vekâlet ücreti dağıtımı, işlenmiş tarım ürünleri tahlili, ozon tabakasını incelten maddelerin ihracı, akreditasyon, ihtisas serbest bölgeleri, UR-GE, ticaret heyetleri, memur eğitimi planı ve tarife izahnamesi. Toplam 3.644 soru, 258 ders.
+
+## 25.12.2026: Transit Muayenesi ve NCTS bölümü yeniden yazıldı
+
+- Bölümde 18 ders var: transit türleri, beyan, teminat, mühür, süre, hareket, yol, varış, ibra, araştırma, eksik ve fazla eşya, farklı cins, TIR, basitleştirme ve NCTS Faz 5 mesajları. Her adımın altında hükmün anlamı ve tıklanınca açılan resmî madde metni bulunuyor.
+- “Transit Beyannamesinde Ne Yapmalıyım?” sekiz başlıkta yanıt veriyor: aşama, belgeler, hükümler, muayene kontrolü, yetkili birim, sistem kaydı, ihlal değerlendirmesi ve sonraki aşama. Ayrıca soru sorarak doğru yolu bulan bir ağaç var.
+- On iki usulsüzlük, olaydan mevzuat dayanağına aynı sırayla anlatılıyor. İdari yaptırım ile adli bildirim ayrı gösteriliyor.
+- 48 örnek olay ayrıntılı çözümüyle, 18 kısa test ve 27 sık sorulan soru yazıldı. İzinli alıcı bilgisi, Gümrük Yönetmeliğindeki basitleştirmeler arasında yer almadığı için kaldırıldı.
+- Yazılan her madde, fıkra ve bent resmî metinle otomatik testte karşılaştırılıyor.
 
 ## 25.12.2026: KEMT çıktısındaki KDV notu kaldırıldı
 

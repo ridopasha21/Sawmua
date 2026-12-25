@@ -125,7 +125,7 @@ test('İhracat dersinde adımlar, roller ve hukuki dayanak aynı akışta görü
   await page.locator('[data-lesson=dir-kapatma]').click();
   await expect(page.getByRole('heading',{name:'Kısmi teminat iadesi'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Kim ne yapar?'})).toBeVisible();
-  await expect(page.getByRole('link',{name:'DİR Tebliği (2006/12) m.36',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'DİR Tebliği (2006/12) m.36',exact:true})).toBeVisible();
   await expect(page.locator('#dersler .rehber-adimlar > li')).toHaveCount(6);
   if (process.env.REHBER_SCREENSHOTS) await page.screenshot({path:'/tmp/rehber306-ihracat.png'});
 });
@@ -138,10 +138,28 @@ test('Transit kap farkında ulusal ve ortak transit mobilde ayrı adımlarda gö
   await expect(step).toHaveCount(7);
   await expect(step.nth(4)).toContainText('Ulusal transitte kap eksiği');
   await expect(step.nth(5)).toContainText('Ortak transitte kap eksiği');
-  await expect(step.nth(4).getByRole('link')).toHaveText('Gümrük Yönetmeliği m.239/1-a');
-  await expect(step.nth(5).getByRole('link')).toHaveText('Gümrük Yönetmeliği m.240/1-a ve b');
+  await expect(step.nth(4).locator('.rehber-adim-dayanak [data-ref]').first()).toHaveText('Gümrük Yönetmeliği m.239/1-a');
+  await expect(step.nth(5).locator('.rehber-adim-dayanak [data-ref]').first()).toHaveText('Gümrük Yönetmeliği m.240/1-a');
   await expect(step.nth(4)).toContainText('bildirimden itibaren 28 günde');
   await expect(step.nth(5)).toContainText('Bu, ibra değildir.');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   if (process.env.REHBER_SCREENSHOTS) { await step.first().scrollIntoViewIfNeeded(); await page.screenshot({path:'/tmp/rehber306-transit.png'}); }
+});
+
+test('Transit: karar ağacı ve sekiz başlıklı yanıt, usulsüzlük olayı ve açılan madde metni', async ({ page }) => {
+  await page.setViewportSize({width:390,height:800});
+  await page.goto('/muayene-rehber/?mod=transit#islem');
+  await page.getByText('Fark buldum: soruları yanıtla, yolu bul').click();
+  for (const ad of ['Varış idaresinde','Hayır, serbest dolaşımda değil','TIR karnesi','Kap eksik']) await page.getByRole('button',{name:ad,exact:true}).click();
+  const out = page.locator('#rehber-sonuc');
+  await expect(out.locator('.rehber-plan')).toHaveCount(8);
+  await expect(out.locator('.rehber-plan').nth(6)).toContainText('üç ay');
+  await expect(out).not.toContainText('Beyan edilen miktarı birimiyle');
+  await page.locator('#rehber-sekmeler a[href="#analiz"]').click();
+  const olay = page.locator('#analiz details').filter({has: page.locator('summary', {hasText:/^Transit süresi aşıldı$/})});
+  await olay.locator('summary').click();
+  await expect(olay).toContainText('Hukuki nitelendirme');
+  await olay.locator('[data-ref="T4:m.36/2"]').first().click();
+  await expect(page.locator('.atif-panel')).toContainText(/süre/i);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
