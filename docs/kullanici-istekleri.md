@@ -283,4 +283,5 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Ayrı Git dalı ve taslak PR. Açık onay olmadan main veya canlı yayın değişmez.
 - **İhracat ve Transit düzeni (25.12.2026):** “Bu iki modül, Yolcu ve Taşıt gibi derli toplu olsun. Muayene adımları, aranacak belgeler, görev ayrımı ve sonraki işlem tek tek anlatılsın. Hukuki dayanak da ilgili işlemin ve örnek olayın yanında gösterilsin.”
 - “Dayanak sadece madde numarası olmasın. İlgili adımın altında hükmün ne dediği ve muayenede nasıl uygulanacağı da yazılsın.”
-- **Transit Muayenesi ve NCTS (25.12.2026):** Hiç transit yapmamış bir memura işi baştan sona öğretsin. Ulusal transit, ortak transit ve TIR ayrı anlatılsın; “Transit Beyannamesinde Ne Yapmalıyım?” sorusuna aşama aşama yanıt versin. Her usulsüzlük kaçakçılık sayılmasın, doğrulanamayan bilgi doğrulanmış gibi yazılmasın. (hazır, PR’da; açık onay bekliyor)
+- **Transit Muayenesi ve NCTS (25.12.2026):** Hiç transit yapmamış bir memura işi baştan sona öğretsin. Ulusal transit, ortak transit ve TIR ayrı anlatılsın; “Transit Beyannamesinde Ne Yapmalıyım?” sorusuna aşama aşama yanıt versin. Her usulsüzlük kaçakçılık sayılmasın, doğrulanamayan bilgi doğrulanmış gibi yazılmasın. (yapıldı, 26.12.2026)
+- **Ana sayfa kartları (26.12.2026):** İhracat ve Transit kartları dikey değil, yatay olsun.
