@@ -363,6 +363,8 @@ DERS = [
     (r'ithalat rejimi kararı eki liste', 'ithalatliste'),
     (r'.*nk[ıi]lap tarihi', 'inkilap'),
     (r'.*stratejik planlama k[ıi]lavuzu', 'spkilavuz'),
+    (r'.*sosyal medya etik', 'sosyalmedya'),
+    (r'.*tuik.*metaveri', 'disticaretist'),
 ]
 
 
