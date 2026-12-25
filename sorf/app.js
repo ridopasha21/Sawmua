@@ -1,4 +1,4 @@
-import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel } from '../modules/vergi-dayanagi.js';
+import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel } from '../modules/vergi-dayanagi.js?v=ozelge-kunye';
 import { sorfCevrimdisi } from './cevrimdisi.js';
 import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js

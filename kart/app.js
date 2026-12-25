@@ -1,4 +1,4 @@
-import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel } from '../modules/vergi-dayanagi.js';
+import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel } from '../modules/vergi-dayanagi.js?v=ozelge-kunye';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';

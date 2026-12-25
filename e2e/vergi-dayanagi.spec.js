@@ -48,3 +48,16 @@ test('Sörf: 10 haneli kamera aramasında alt kod uyarısı, satırda ayrı verg
   await expect(panel).toContainText('GTİP değişikliği ve ÖTV kapsamı');
   await expect(panel).toContainText('yayın alma özelliği ve TRT bandrolü');
 });
+
+test('kamera özelgelerinde numaralar var, nüsha ve vergi sonucu yok', async ({ page }) => {
+  for (const yol of ['/sorf/#852589', '/kart/?gtip=852589']) {
+    await page.goto(yol);
+    const panel = page.locator(yol.includes('sorf') ? '#liste > .vergi-dayanak-panel' : '#oneriler .vergi-dayanak-panel');
+    for (const no of ['E-39044742-135-92912', '39044742-ÖTV 01.MADDE GENEL-1493']) {
+      const item = panel.getByRole('listitem').filter({ hasText: no });
+      await expect(item).toContainText('Resmî nüsha doğrulanmadı');
+      await expect(item).toContainText('8525.80.91.00.00');
+      await expect(item.getByRole('link')).toHaveCount(0);
+    }
+  }
+});

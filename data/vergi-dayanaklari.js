@@ -1,4 +1,5 @@
-// Yalnız resmî, kamuya açık kaynaklar. Tarih belgenin tarihidir, görüşün güncel veya bağlayıcı olduğu anlamına gelmez.
+// Vergi dayanakları resmî, kamuya açık kaynaklara dayanır. yalnizKunye işaretli özelgeler nüshası doğrulanmamış belge referanslarıdır.
+// Tarih belgenin tarihidir, görüşün güncel veya bağlayıcı olduğu anlamına gelmez.
 // 4/6/8/10/12 hane: dayanağın doğrulanan kapsamı. Konu eşlemesinde ve eski kodlarda koşulu açıkça belirt.
 export const VERGI_DAYANAKLARI = Object.freeze([
   {
@@ -59,6 +60,16 @@ export const VERGI_DAYANAKLARI = Object.freeze([
     sonuc: 'Yalnız tarife numarası değişti diye ÖTV kapsamı değişmez. GİB’in 24.10.2025 tarihli (IV) listesinde 8525.80 başlığı altındaki yalnız sayılan cihazlar kapsamdadır. Güncel listede değişiklik olup olmadığı ayrıca kontrol edilir. Çekim süresi veya güncel GTİP tek başına modeli sınıflandırmaz.',
     url: 'https://www.resmigazete.gov.tr/eskiler/2015/08/20150820-6.htm',
     ilgili: { ad: 'GİB (IV) sayılı liste, 24.10.2025 · 8525.80', url: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fozel-tuketim-vergisi-oranlari%2F24102025_IV_sayili_liste.pdf#page=4' },
+  },
+  {
+    id: 'ozelge-kunye-kamera-2013', vergi: 'ÖTV', tur: 'Özelge',
+    no: '39044742-ÖTV 01.MADDE GENEL-1493', tarih: '2013-09-16', baslangic: '2022-01-01',
+    kodlar: ['852589000000'], baslik: 'Kamera özelgesi', yalnizKunye: true, eskiGtip: '8525.80.91.00.00',
+  },
+  {
+    id: 'ozelge-kunye-kamera-2022', vergi: 'ÖTV', tur: 'Özelge',
+    no: 'E-39044742-135-92912', tarih: '2022-01-21',
+    kodlar: ['852589000000'], baslik: 'Kamera özelgesi', yalnizKunye: true, eskiGtip: '8525.80.91.00.00',
   },
   {
     id: 'trt-5610-kamera', vergi: 'TRT bandrolü', tur: 'Karar', no: '5610 sayılı Karar · Ek, sıra 9', tarih: '2022-05-26',
