@@ -60,3 +60,14 @@ test('nüshası doğrulanmamış kamera özelgeleri yalnız künye olarak doğru
   assert.equal(ara('852589000000', '2022-01-20').length, 1);
   assert.equal(ara('852583000000', T).length, 0);
 });
+
+test('yeni dayanaklar belgeyle eşleşen eşyada ve uygun tarihte görünür', () => {
+  const idler = (kod, tarih = T) => vergiDayanaklari(kod, tarih).map(x => x.id);
+  assert.deepEqual(idler('854999000000'), ['gib-38965']);
+  assert.deepEqual(idler('854939000000'), ['gib-38965']);
+  assert.deepEqual(idler('854929000000'), ['gib-38965']);
+  assert.deepEqual(idler('854999000000', '2026-04-29'), []);
+  assert.deepEqual(idler('852349100000'), ['otv-iv-optik-disk']);
+  assert.deepEqual(idler('852349200000'), ['otv-iv-optik-disk']);
+  assert.deepEqual(idler('852351100000'), []);
+});

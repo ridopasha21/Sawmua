@@ -1,4 +1,4 @@
-import { VERGI_DAYANAKLARI } from '../data/vergi-dayanaklari.js?v=ozelge-kunye';
+import { VERGI_DAYANAKLARI } from '../data/vergi-dayanaklari.js?v=dogrudan-kunye';
 
 export function dayanakKodu(gtip) {
   const d = String(gtip ?? '').trim().replace(/[.\s]/g, '');
@@ -30,6 +30,18 @@ const yaziKod = d => d.slice(0, 4) + (d.length > 4 ? '.' + d.slice(4).match(/.{2
 const kapsamEtiketi = x => x.altKodListesi.length
   ? 'Yalnız ilgili alt kod: ' + x.altKodListesi.map(yaziKod).join(', ')
   : (x.eslesen.length === 12 ? 'Eşleşen GTİP ' : 'Tarife bağlantısı ') + yaziKod(x.eslesen);
+
+// Kart açılmadan gösterilen referans; oran veya uygulanabilirlik iddiası değildir.
+export function vergiKunyeOzeti(kayitlar) {
+  if (!kayitlar.length) return null;
+  const kutu = el('span', '', 'vergi-kunye-ozeti');
+  for (const x of kayitlar) {
+    const durum = x.yalnizKunye ? ' · nüsha doğrulanmadı' : '';
+    const tarih = x.tarih.split('-').reverse().join('.');
+    kutu.append(el('span', x.tur + ' ' + x.no + ' · ' + tarih + durum));
+  }
+  return kutu;
+}
 
 export function vergiDayanagiPanel(kayitlar, { baslik = 'Vergi dayanakları' } = {}) {
   if (!kayitlar.length) return null;

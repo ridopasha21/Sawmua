@@ -1,4 +1,4 @@
-import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel } from '../modules/vergi-dayanagi.js?v=ozelge-kunye';
+import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
@@ -593,6 +593,8 @@ async function ara() {
   const gtipSatirlari = sonuc.map(s => {
     const li = el('li'), b = el('button'); b.type = 'button';
     b.append(el('span', noktali(s.gtip), 'num agac-kod'), ' ', s.tanim, el('small', s.ust));
+    const kunyeler = vergiKunyeOzeti(vergiDayanaklari(s.gtip, $('tarih').value || bugun));
+    if (kunyeler) b.append(kunyeler);
     b.addEventListener('click', () => { ol.hidden = true; $('q').value = noktali(s.gtip); kartGoster(s.gtip); });
     li.append(b); return li;
   });
@@ -636,7 +638,7 @@ $('arama').addEventListener('submit', e => {
   const d = $('q').value.replace(/\D/g, '');
   if (d.length === 12) { $('oneriler').hidden = true; kartGoster(d); } else ara();
 });
-$('tarih').addEventListener('change', () => { if (aktif) kartGoster(aktif); if (!$('oneriler').hidden && dayanakKodu($('q').value)) ara(); soru.yenile(); });
+$('tarih').addEventListener('change', () => { if (aktif) kartGoster(aktif); if (!$('oneriler').hidden) ara(); soru.yenile(); });
 $('kopyala').addEventListener('click', async () => {
   const b = $('kopyala');
   try { await navigator.clipboard.writeText(noktali(aktif)); b.textContent = 'Kopyalandı'; } catch { b.textContent = 'Kopyalanamadı; kodu elle seç'; }
