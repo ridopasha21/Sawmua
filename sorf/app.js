@@ -1,4 +1,4 @@
-import { vergiDayanaklari, vergiDayanagiPanel } from '../modules/vergi-dayanagi.js';
+import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel } from '../modules/vergi-dayanagi.js';
 import { sorfCevrimdisi } from './cevrimdisi.js';
 import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
@@ -156,6 +156,11 @@ function ciz() {
   sayfala($('sayfa-ust'), s.length); sayfala($('sayfa-alt'), s.length);
   // Süzgeç gecikmeyle yeniden çizer; bu arada açılan satır kapanmasın.
   const liste = $('liste'), acik = new Set([...liste.querySelectorAll('.sorf-satir[open]')].map(d => d.dataset.gtip)); liste.replaceChildren();
+  const onek = dayanakKodu(secim().metin);
+  if (s.length && onek && onek.length < 12) {
+    const p = vergiDayanagiPanel(vergiDayanaklari(onek, tarih, { altKodlar: true }), { baslik: 'Aranan koda ait vergi dayanakları' });
+    if (p) liste.append(p);
+  }
   if (!s.length) { liste.append(el('p', 'Süzgece uyan GTİP yok.', 'muted')); return; }
   for (const { satir, basliklar } of sayfaGruplari(s.slice(durum.sayfa * SAYFA, (durum.sayfa + 1) * SAYFA))) {
     for (const { tanim, derinlik } of basliklar) {
@@ -199,13 +204,14 @@ function satirCiz(r) {
     const c = el('span', 'ABD CROSS', 'sorf-rozet r-var sorf-cross-rozet');
     c.title = 'Ortak HS6: ' + r.ozet.cross + ' doğrulanmış ABD kararı'; rozet.append(c);
   }
-  if (vergiDayanaklari(r.gtip, tarih).length) rozet.append(el('span', 'Vergi dayanağı', 'sorf-rozet r-var'));
+  const vergiDayanakKayitlari = vergiDayanaklari(r.gtip, tarih);
+  if (vergiDayanakKayitlari.length) rozet.append(el('span', 'Vergi dayanağı', 'sorf-rozet r-var'));
   ozet.append(bas, yol, vergi, rozet); d.append(ozet);
-  d.addEventListener('toggle', () => { if (d.open && !d.dataset.dolu) { d.dataset.dolu = '1'; d.append(ayrinti(r)); } });
+  d.addEventListener('toggle', () => { if (d.open && !d.dataset.dolu) { d.dataset.dolu = '1'; d.append(ayrinti(r, vergiDayanakKayitlari)); } });
   return d;
 }
 
-function ayrinti(r) {
+function ayrinti(r, vergiDayanakKayitlari) {
   const k = el('div', '', 'sorf-ayrinti');
   const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip });
   arastirmaHedefi(a);
@@ -236,7 +242,7 @@ function ayrinti(r) {
   }
   if (!ul.children.length) ul.append(el('li', 'Diğer vergi ve önlem listelerinde kayıt yok.'));
   k.append(ul, ebtiPanel(r.gtip, veri.ebti), crossPanel(r.gtip, veri.cross));
-  const dayanak = vergiDayanagiPanel(vergiDayanaklari(r.gtip, tarih));
+  const dayanak = vergiDayanagiPanel(vergiDayanakKayitlari);
   if (dayanak) k.append(dayanak);
   return k;
 }

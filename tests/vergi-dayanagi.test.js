@@ -28,10 +28,22 @@ test('ilk katalogdaki kodlar TGTC 2026 tarife ağacına ve kamuya açık resmî 
     }
     assert.ok(x.kosul && x.sonuc && x.no);
     for (const k of x.kodlar) {
-      assert.match(k, /^(?:\d{4}|\d{6}|\d{12})$/);
-      if (x.tur === 'Özelge') assert.equal(k.length, 12);
+      assert.match(k, /^(?:\d{4}|\d{6}|\d{8}|\d{10}|\d{12})$/);
       const agac = JSON.parse(readFileSync(new URL('../data/tarife/agac/' + k.slice(0, 2) + '.json', import.meta.url)));
       assert.ok(agac.satirlar.some(r => r[0].length === 12 && r[0].startsWith(k)), k);
     }
   }
+});
+
+test('6, 8 ve 10 haneli arama: üst kapsam ile alt koda ait belge ayrı kalır', () => {
+  for (const q of ['8525.89', '8525.89.00', '8525.89.00.00', '8525.89.00.00.00']) {
+    assert.equal(vergiDayanaklari(q, T).some(x => x.id === 'otv-iv-kamera'), true);
+    const res = vergiDayanaklari(q, T, { altKodlar: true });
+    assert.deepEqual(res.find(x => x.id === 'trt-5610-kamera').altKodListesi, q.replaceAll('.', '').length < 12 ? ['852589000000'] : []);
+  }
+  assert.equal(vergiDayanaklari('8525.83.00', T, { altKodlar: true }).length, 0);
+  assert.equal(vergiDayanaklari('8525.89', '2021-12-31', { altKodlar: true }).length, 0);
+  assert.equal(vergiDayanaklari('9113.90.00', T, { altKodlar: true })[0].altKodListesi[0], '911390004000');
+  assert.deepEqual(vergiDayanaklari('9113.90.00.10', T, { altKodlar: true }), []);
+  assert.deepEqual(vergiDayanaklari('8525.8', T, { altKodlar: true }), []);
 });

@@ -1,5 +1,5 @@
 // Yalnız resmî, kamuya açık kaynaklar. Tarih belgenin tarihidir, görüşün güncel veya bağlayıcı olduğu anlamına gelmez.
-// 12 hane: özelgede geçen kod aynen. 4/6 hane: açıkça belirtilen pozisyon/alt pozisyon veya koşullu konu eşlemesi.
+// 4/6/8/10/12 hane: dayanağın doğrulanan kapsamı. Konu eşlemesinde ve eski kodlarda koşulu açıkça belirt.
 export const VERGI_DAYANAKLARI = Object.freeze([
   {
     id: 'gib-32091', vergi: 'KDV', tur: 'Özelge', no: 'E-39044742-130[Özelge]-1284078', tarih: '2024-09-20',
@@ -50,6 +50,22 @@ export const VERGI_DAYANAKLARI = Object.freeze([
     sonuc: 'KDV Kanunu 23/e uyarınca kapsamdaki eşyanın ithal ve tesliminde külçe altın bedeli matrahtan düşülür; bu, eşyanın tümü için KDV istisnası demek değildir.',
     url: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT_TEBLIGLER%2FUNIVERSAL%2F2026%2Fkdv_genteb.pdf#page=213',
     ilgili: { ad: 'KDV Kanunu madde 23/e', url: 'https://gib.gov.tr/mevzuat/kanun/436/madde/7919' },
+  },
+  {
+    id: 'otv-iv-kamera', vergi: 'ÖTV', tur: 'Tebliğ', no: 'ÖTV (IV) Sayılı Liste Uygulama Genel Tebliği · I/A/4',
+    tarih: '2015-08-20', baslangic: '2022-01-01',
+    kodlar: ['852589'], baslik: 'Kameralarda GTİP değişikliği ve ÖTV kapsamı',
+    kosul: '8525.89 güncel tarife bağlantısıdır, Tebliğde bu kod için model bazlı karar yoktur. Eski 8525.80.30.00.00’daki dijital kameralar ile 8525.80.91/99’daki görüntü kaydedici kameraların ayrımı eşyanın teknik özelliklerine göre incelenir.',
+    sonuc: 'Yalnız tarife numarası değişti diye ÖTV kapsamı değişmez. GİB’in 24.10.2025 tarihli (IV) listesinde 8525.80 başlığı altındaki yalnız sayılan cihazlar kapsamdadır. Güncel listede değişiklik olup olmadığı ayrıca kontrol edilir. Çekim süresi veya güncel GTİP tek başına modeli sınıflandırmaz.',
+    url: 'https://www.resmigazete.gov.tr/eskiler/2015/08/20150820-6.htm',
+    ilgili: { ad: 'GİB (IV) sayılı liste, 24.10.2025 · 8525.80', url: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fozel-tuketim-vergisi-oranlari%2F24102025_IV_sayili_liste.pdf#page=4' },
+  },
+  {
+    id: 'trt-5610-kamera', vergi: 'TRT bandrolü', tur: 'Karar', no: '5610 sayılı Karar · Ek, sıra 9', tarih: '2022-05-26',
+    kodlar: ['852589000000'], baslik: 'Kameralarda yayın alma özelliği ve TRT bandrolü',
+    kosul: 'GTİP yanında cihazın teknik özelliği ve ek listedeki eşya tanımı kontrol edilir. Kamera için teknik belgede radyo veya başka bir yolla yayın alma işlevi aranır. Wi‑Fi/Bluetooth ile dosya aktarımı, uzaktan kontrol veya görüntü gönderimi yayın alma işlevini tek başına göstermez.',
+    sonuc: 'Ek listenin 9. sırasında radyolu fotoğraf makineleri sayılır. 8525.89.00.00.00 kodunun listede bulunması, bu koddaki her kameranın bandrole tabi olduğunu göstermez.',
+    url: 'https://www.trt.net.tr/bandrol/mevzuat/2022-5610-sayili-cumhurbaskani-karari',
   },
   {
     id: 'trt-5610-tv', vergi: 'TRT bandrolü', tur: 'Karar', no: '5610 sayılı Karar · Ek, sıra 1', tarih: '2022-05-26',
