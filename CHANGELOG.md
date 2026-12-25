@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’de göreve özel beş derse 45 yeni soru
+
+- Akademi’de göreve özel beş derse 45 özgün soru eklendi: İkramiye Yönetmeliği 10, Elkonulan Eşya Yönetmeliği 9, Sonradan Kontrol Yönetmeliği 9, Serbest Bölgeler Kanunu 8, Bağlayıcı Tarife Bilgisi Tebliği 9. Toplam 254 ders, 3.342 soru.
+
 ## 25.12.2026: Akademi’de Anayasa dersine 24 yeni soru
 
 - Akademi’de Anayasa dersine 24 özgün soru eklendi (temel haklar, seçimler, Meclisin denetim yolları, olağanüstü hâl, mahallî idareler, Anayasa Mahkemesi). Ders 62 soruya çıktı. Toplam 254 ders, 3.297 soru.
