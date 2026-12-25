@@ -1,5 +1,7 @@
 # Değişiklik geçmişi
 
+
+
 ## 26.12.2026: Mevzuat güncellemesi
 
 - Mevzuat’a iki belge eklendi: “4458 Sayılı Gümrük Kanununa Göre Tasfiye Edilecek Bazı Eşyaya Uygulanacak Ek Mali Yükümlülük Esaslarının Düzenlenmesi Hakkında Karar” (Karar Sayısı: 12153) ve 5015 sayılı Petrol Piyasası Kanunu’na göre 2027 yılında uygulanacak idari para cezaları hakkında Tebliğ. İkisi de 25.12.2026 tarihli ve 33471 sayılı Resmî Gazete’de yayımlandı.
@@ -32,6 +34,14 @@
 ## 25.12.2026: Akademi’nin kısa derslerine 23 soru
 
 - Akademi’de soru sayısı az olan dokuz kısa derse 23 yeni özgün soru eklendi: vekâlet ücreti dağıtımı, işlenmiş tarım ürünleri tahlili, ozon tabakasını incelten maddelerin ihracı, akreditasyon, ihtisas serbest bölgeleri, UR-GE, ticaret heyetleri, memur eğitimi planı ve tarife izahnamesi. Toplam 3.644 soru, 258 ders.
+
+## 25.12.2026: İhracat ve Özel Gümrük Rejimleri bölümü yeniden yazıldı
+
+- Bölümde artık 17 konu var: kesin ihracat, fiilî çıkış ve kapanış, düzeltme ve iptal, dahilde işlemenin dört aşaması (giriş, üretim, kapatma ve teminat, süre aşımı ve ihlal), hariçte işleme, tamir ve garanti, geçici ihracat, geri gelen eşya, zati eşya, bedelsiz ihracat, konsinye, ticari kiralama, ihracat sayılan satışlar ve yerinde gümrükleme.
+- “İşlem Rehberi” sırayla soru sorar, işlemi bulur ve o işlemin kontrol listesini, belgelerini ve dayanaklarını açar. Hiçbir satır kendiliğinden işaretlenmez.
+- 45 çözümlü olay, 30 soru-cevap ve 41 yeni test sorusu eklendi. İki işlem yan yana karşılaştırılabilir, 12 sürenin son günü hesaplanır, altı belge örneği üzerinden nereye bakılacağı gösterilir.
+- Metindeki her madde numarasına basınca resmî metni açılır. İşlem tarihinden sonra değişen maddeler ayrıca uyarılır.
+- Gümrük Kanunu’nda birinci fıkrası bitişik yazılan maddeler de artık fıkra fıkra açılıyor; anılan fıkra bütün bölümlerde tek başına gösterilir.
 
 ## 25.12.2026: Transit Muayenesi ve NCTS bölümü yeniden yazıldı
 

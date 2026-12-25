@@ -4,7 +4,7 @@ import { sureSonu } from '../modules/muayene-rehber.js';
 
 /** İşlem şeması. adimlar: [[kim, ne]] */
 export const sema = adimlar => adimlar?.length ? add(element('ol', '', { class: 'rehber-sema', 'aria-label': 'İşlem şeması' }),
-  ...adimlar.map(([kim, ne]) => add(element('li'), element('strong', kim), element('span', ne)))) : null;
+  ...adimlar.map(([kim, ne, dal]) => add(element('li', '', dal ? { class: 'dal' } : {}), element('strong', kim), element('span', ne)))) : null;
 
 /** Zaman çizelgesi. olaylar: [[an, ne olur]] */
 export const cizelge = olaylar => olaylar?.length ? add(element('ol', '', { class: 'rehber-cizelge' }),

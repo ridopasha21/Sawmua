@@ -31,6 +31,10 @@ Kaynakların incelendiği tarih ile işlem tarihi farklıysa sistem güncel/tari
 
 Faz-5 yükümlü kılavuzu Kasım 2024 v1.0, bölüm 5–6 varış ve boşaltma işlemlerini açıklar. Kamuya açık memur kılavuzu 2013 BİLGEv2 ekranlarını gösterir ve yalnız tarihsel referans olarak işaretlendi. Kap eksiği/fazlası dersi GY m.239–241 ile GK m.235/5’in kapsamını koşula bağlar. IE044, idarenin muayene sonucu veya ibra değildir.
 
+### İhracat bölümünün içeriği (25.12.2026)
+
+17 ders, 45 olay, 30 soru-cevap, 41 test sorusu. İsteğe bağlı veri alanları: ders için `basliklar`, `sema`, `cizelge`, `detay`; bölüm için `agac`, `karsilastirma`, `sureler`, `ornekBelgeler`, `guvence`, `terimler`, `degisiklik`. `sema` satırının üçüncü değeri 1 ise kutu bir öncekinin seçeneğidir, araya ok konmaz.
+
 ### Transit bölümünün dosyaları (25.12.2026)
 
 | Dosya (`data/muayene-rehber/`) | İçerik |

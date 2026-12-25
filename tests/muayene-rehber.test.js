@@ -43,7 +43,7 @@ test('İhracat ve HİR/geri geliş kodu yönlendirir fakat işlem izni üretmez'
   assert.equal(x.status, 'eksik');
   assert.match(x.flags.join(' '), /İzin veya belgenin/);
   assert.equal(rejimKodu('2300').lesson, 'gecici');
-  assert.equal(evalRehber(IHRACAT, { date, purpose:'garanti', description:'Pompa', amount:'1' }).lesson.id, 'hir');
+  assert.equal(evalRehber(IHRACAT, { date, purpose:'garanti', description:'Pompa', amount:'1' }).lesson.id, 'hir-tamir');
   assert.equal(evalRehber(IHRACAT, { date, code:'2300', purpose:'tamir', description:'Pompa', amount:'1' }).status, 'risk');
   assert.equal(rejimKodu('6323').lesson, 'geri');
   assert.equal(rejimKodu('D.G.'), null);
@@ -87,7 +87,7 @@ test('Her ders adımı başlıklı; hızlı seçimler ve adım dayanakları ilgi
   for (const data of [IHRACAT, TRANSIT]) {
     for (const [id] of HIZLI_KONULAR[data.id]) assert.ok(data.lessons.some(l => l.id === id), id);
     for (const l of data.lessons) {
-      assert.equal(ADIM_BASLIKLARI[l.id]?.length, l.steps.length, l.id);
+      assert.equal((l.basliklar ?? ADIM_BASLIKLARI[l.id])?.length, l.steps.length, l.id);
       for (const [i,[sourceId, citation, explanation]] of Object.entries(ADIM_DAYANAKLARI[l.id] ?? {})) {
         assert.ok(l.steps[Number(i)], l.id);
         assert.ok(l.refs.includes(sourceId), sourceId);

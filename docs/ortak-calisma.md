@@ -243,6 +243,14 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Paket kapsamları `modules/cevrimdisi-araclar.js` içinde. HTML/JS/CSS bağımlılıkları izlenir. Tarife ağaçları, BTB fasıl dosyaları ve Mevzuat metin/arama parçaları mevcut dizinlerden türetilir. Mevzuat ve Araştırma paketleri büyük olduğundan Wi-Fi önerilir. Bir dış portal, resmî PDF bağlantısı ya da canlı kur paketlenmez.
 - Paket yalnız herkese açık statik varlıkları içerir; KEMT formu, kimlik bilgileri ve çıktıları bu paket tarafından kaydedilmez. Açık ekranda kaydedilen kopya tarihi ve mevzuat/kur uyarısı gösterilir. Çevrimdışı destek, resmî güncellik iddiası değildir.
 
+### 25.12.2026 · Claude · İhracat ve özel rejimler içeriği
+
+- İçerik dosyalara bölündü: `data/muayene-rehber/ihracat-dersler.js`, `-olaylar.js`, `-sss.js`, `-sorular.js`, `-arac.js` (karar ağacı, karşılaştırma, süreler, belge örnekleri, hukuki denetim, terimler). `ihracat.js` yalnız kaynakları tutar ve bunları birleştirir.
+- Atıf “GK m.168/1”, “DİR Tebliği m.36/4”, “2019/2 sayılı Genelge” diye yazılır; kısa adlar `modules/muayene-atif.js` içinde. Yalın “Tebliğ m.3” bağlanmaz. `tests/muayene-rehber-ihracat.test.js` her maddeyi, fıkrayı ve bendi resmî metinde arar.
+- Kanun, yönetmelik veya tebliğ metni yenilenince ya da derse yeni madde eklenince `node scripts/muayene-rehber-degisiklik.mjs` çalıştırılır; `ihracat-degisiklik.js` dosyasını üretir.
+- İşlenmeyen: ihracatta yerinde gümrüklemenin 2018/1 sayılı Genelgedeki ayrıntısı (HİZMETE ÖZEL). Her yıl değişen TL tutarları yazılmadı. Hukuki Güvence (#301) yayında olmadığı için hukuki denetim listesi sayfanın içindedir.
+- `modules/madde-metni.js`: “1.Gümrük” gibi boşluksuz yazılan fıkra numaraları da ayrılır; bu, bütün bölümlerdeki madde metinlerini etkiler.
+
 ### 25.12.2026 · Maviş · Muayene Rehberi 2.0
 - Yeni statik sayfa `muayene-rehber/`; iki giriş aynı arayüzü, ayrı resmî kaynak/olay verileriyle kullanır. Motor `modules/muayene-rehber.js`, içerik `data/muayene-rehber/`. Muayene ve TEV sayfasına yalnız geçiş bağlantıları eklenir.
 - Kaynak doğrulama günü, işlemin yürürlük tarihi değildir. İşlem günündeki metin ve belge yetkili idare kaydıyla ayrıca denetlenir. Belirsizlik, muafiyet/ceza/ibra sonucu sayılmaz. TIR, ortak ve ulusal transit birbirinin yerine kullanılmaz.

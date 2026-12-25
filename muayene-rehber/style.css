@@ -55,6 +55,11 @@
 .rehber-sema li:not(:last-child)::after{content:"›";position:absolute;inset-inline-end:-16px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--gold);line-height:1}
 @media(max-width:700px){.rehber ol.rehber-sema{grid-template-columns:1fr;gap:18px}.rehber-sema li:not(:last-child)::after{inset-inline-end:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(90deg)}}
 
+/* Seçenek ya da aynı aşamanın öteki sonucu olan kutunun önünde ok yok */
+.rehber .rehber-sema li.dal{border-top-style:dashed}.rehber-sema li:has(+ .dal)::after{content:none}
+.ref-ayrac{white-space:nowrap}.ref-ayrac .ref{white-space:normal}
+.rehber .panel>h3:not(:first-child),.rehber .panel>div>h3{margin-top:16px}
+
 /* Zaman çizelgesi */
 .rehber ol.rehber-cizelge{list-style:none;padding:0 0 0 14px;margin:0 0 14px;border-inline-start:3px solid var(--line)}
 .rehber .rehber-cizelge li{position:relative;margin:0;padding:0 0 12px}
@@ -84,3 +89,7 @@
 .rehber .rehber-checks li p{margin:3px 0 0}
 @media(max-width:700px){.rehber dl.rehber-belge,.rehber dl.rehber-zincir{grid-template-columns:1fr}.rehber-belge dd{border-top:0}.rehber-kars-sec{grid-template-columns:1fr 1fr}}
 @media print{#rehber-baski table{width:100%;border-collapse:collapse;font-size:10pt}#rehber-baski th,#rehber-baski td{border:1px solid #777;padding:4px 6px;text-align:left;vertical-align:top}#rehber-baski tr{break-inside:avoid}#rehber-baski .ref-metin{border:0;background:none;padding:0;font:inherit;color:inherit}#rehber-baski th:nth-child(3){width:20mm}#rehber-baski th:nth-child(4){width:40mm}}
+
+/* Telefonda alt menüdeki uzun ad iki satıra iner */
+.mobile-nav a[data-rehber-nav]{grid-template-columns:minmax(0,1fr);white-space:normal;line-height:1.1;font-size:.6rem;padding-inline:2px}
+.rehber-tablo th,.rehber-tablo td{overflow-wrap:normal;word-break:normal}.rehber-tablo td .ref{white-space:nowrap}

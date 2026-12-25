@@ -18,7 +18,13 @@ export const add = (parent, ...children) => { parent.append(...children.filter(n
 export const zengin = (tag, metin, attrs = {}) => {
   const n = element(tag, '', attrs);
   for (const x of atifParcala(metin)) {
-    if (x.ref) n.append(element('button', x.metin, { type: 'button', class: 'ref ref-metin', 'data-ref': x.ref, 'aria-expanded': 'false', title: 'Maddenin resmî metnini aç' }));
+    if (x.ref) {
+      const dugme = element('button', x.metin, { type: 'button', class: 'ref ref-metin', 'data-ref': x.ref, 'aria-expanded': 'false', title: 'Maddenin resmî metnini aç' });
+      const once = n.lastChild;
+      // Açılan ayraç satır sonunda yalnız kalmasın.
+      if (once?.nodeType === 3 && once.data.endsWith('(')) { once.data = once.data.slice(0, -1); n.append(add(element('span', '(', { class: 'ref-ayrac' }), dugme)); }
+      else n.append(dugme);
+    }
     else if (x.genelge) n.append(element('a', x.metin, { href: '../mevzuat/#belge=' + encodeURIComponent(x.genelge), target: '_blank', rel: 'noopener' }));
     else n.append(x.metin);
   }

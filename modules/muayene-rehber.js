@@ -49,9 +49,6 @@ const AMAC = Object.freeze({
 // Aynı konunun ayrı dersleri: aralarındaki fark çelişki sayılmaz.
 const AILE = [['kesin', 'cikis', 'duzeltme', 'yerinde'], ['dir', 'dir-uretim', 'dir-kapatma', 'dir-ihlal'], ['hir', 'hir-tamir']];
 const ayniKonu = (a, b) => a === b || AILE.some(x => x.includes(a) && x.includes(b));
-// Ayrı dersi henüz bulunmayan konu, kendisini kapsayan derse gider.
-const KAPSAYAN = { 'hir-tamir': 'hir', zati: 'zati-bedelsiz', bedelsiz: 'zati-bedelsiz', konsinye: 'diger', kiralama: 'diger', sayilan: 'diger' };
-const dersBul = (data, id) => data.lessons.find(x => x.id === id) ?? data.lessons.find(x => x.id === KAPSAYAN[id]);
 const IZINLI = ['dir', 'dir-uretim', 'dir-kapatma', 'dir-ihlal', 'hir', 'hir-tamir'];
 /** Süre sonu: { ay } takvim ayı, { gun } gün ekler; geçersiz tarihte null. Karşılığı olmayan ay günü, ayın son gününe iner. */
 export function sureSonu(iso, { ay = 0, gun = 0 } = {}) {
@@ -75,9 +72,9 @@ export function evalRehber(data, input = {}) {
   if (data.id === 'transit') return evalTransit(data, input, { gun: REHBER_GUNU, degisen: (d, x, gun) => sonradanDegisen(d, x, gun).map(degisenYaz) });
   const code = text(input.code), codeHint = rejimKodu(code);
   const named = data.lessons.find(x => x.id === input.lesson) ?? null;
-  const suggested = codeHint && dersBul(data, codeHint.lesson);
+  const suggested = codeHint && data.lessons.find(x => x.id === codeHint.lesson);
   const purpose = set(AMAC, text(input.purpose));
-  const purposeLesson = purpose && dersBul(data, purpose.lesson);
+  const purposeLesson = purpose && data.lessons.find(x => x.id === purpose.lesson);
   const lesson = named ?? suggested ?? purposeLesson ?? null;
   const missing = [], flags = [], checks = [];
   let risk = false;
