@@ -1,0 +1,230 @@
+{
+ "id": "afad5902",
+ "ad": "5902 sayılı Kanun: afet harcamaları ve kaynak yönetimi",
+ "kisa": "5902 sayılı Kanun",
+ "belge": "1.5.5902",
+ "aciklama": "5902 sayılı Kanun’un yürürlükte kalan hükümleri: afet ödeneği, özel hesap ve proje yaptırma.",
+ "konular": [
+  {
+   "id": "kaynak",
+   "ad": "Afet ödeneği ve özel hesap",
+   "dk": 15,
+   "maddeler": [
+    "15",
+    "23"
+   ],
+   "amac": "AFAD’ın afet parasını hangi yolla ve hangi kurallarla kullandığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Kanun’dan geriye ne kaldı?",
+     "m": [
+      "15",
+      "23"
+     ],
+     "p": [
+      "5902 sayılı Kanun AFAD’ı kuran kanundu. 2018’de teşkilat, görev ve atama maddeleri kaldırıldı. Sınav için önemli olan, yürürlükte kalan parasal hükümlerdir."
+     ],
+     "dikkat": "Teşkilat sorusunda dayanak 4 sayılı Cumhurbaşkanlığı Kararnamesidir."
+    },
+    {
+     "b": "Özel hesap nasıl çalışır?",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "AFAD bütçesinde afet ödeneği ayrılır, gider yazılarak özel hesaba aktarılır. Buradan uygun görülen kamu kurumlarına ve mahalli idarelere para gönderilebilir.",
+      "Para tersine de akabilir: kamu kurumları ve mahalli idareler AFAD hesabına katkı aktarabilir. Aktarılan para bütçeye gelir yazılmaz."
+     ],
+     "ornek": "Sel yaşayan bir ilçenin belediyesine özel hesaptan para gönderilirse belediye bunu bütçe geliri saymaz, özel hesapta izler."
+    },
+    {
+     "b": "Neden olağan kurallar uygulanmaz?",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Afette ihtiyaç saatler içinde doğar. Bu yüzden özel hesaptan yapılan harcamalar 5018 ve 4734 sayılı kanunların dışında tutulmuştur.",
+      "Kuralsızlık söz konusu değildir: harcama, muhasebe, denetim ve alım yöntemi ilgili kurumların birlikte belirlediği esaslara göre yürür."
+     ]
+    },
+    {
+     "b": "Yurt dışı yardımlar",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Başka ülkelerdeki afet ve insani krizler için ayrı bir ödenek vardır. Bu kaynaktan aktarmayı İçişleri Bakanlığı uygun görür. İhtiyaç hâlinde Cumhurbaşkanı kararıyla insani yardım kampanyası başlatılabilir."
+     ],
+     "ornek": "Komşu bir ülkedeki deprem için gönderilen yardım, uluslararası acil yardım ödeneğinin konusudur."
+    },
+    {
+     "b": "Araştırma ve yatırım",
+     "m": [
+      "15",
+      "23"
+     ],
+     "p": [
+      "AFAD gereksinim duyduğu araştırma, etüt ve projeyi yerli veya yabancı kişilere yaptırabilir; bu işlerde Kamu İhale Kanunu uygulanmaz.",
+      "Genel bütçeli idarelerin afetle ilgili yatırımlarını AFAD izler ve koordine eder."
+     ]
+    }
+   ],
+   "temel": [
+    "Kanun’un teşkilata ilişkin maddeleri 2018’de yürürlükten kalktı; o konular 4 sayılı Cumhurbaşkanlığı Kararnamesindedir.",
+    "Afet faaliyetleri için Başkanlık bütçesinde ödenek ayrılır ve özel hesaba aktarılır.",
+    "Özel hesaptan yapılan afet harcamaları 5018 ve 4734 sayılı kanunlara tabi değildir."
+   ],
+   "sinav": [
+    "Kamu kurumları ve mahalli idareler de özel hesaba aktarma yapabilir (23/1).",
+    "Aktarılan tutarlar kurum bütçesine gelir kaydedilmez, özel hesapta izlenir (23/1).",
+    "Yurt dışı acil yardımlar için ayrı ödenek ayrılır (23/2).",
+    "İnsani yardım kampanyası Cumhurbaşkanı kararıyla başlatılabilir (23/2).",
+    "Özel bütçeli kuruluşlar ve mahalli idareler kendi bütçelerinde afet ödeneği ayırabilir (23/3)."
+   ],
+   "analiz": [
+    {
+     "m": "23",
+     "p": "Afette ihale ve ödeme süreleri beklenemez. Kanun bu nedenle hesabı olağan bütçe ve ihale kurallarının dışına çıkarır, ama harcamanın denetimini ortak belirlenen kurallara bağlar."
+    },
+    {
+     "m": "23",
+     "p": "İstisna sınırsız değildir: harcama, afet ve acil durumda doğan ihtiyacın karşılanmasıyla sınırlıdır."
+    },
+    {
+     "m": "15",
+     "p": "Araştırma ve proje işlerinde de Kamu İhale Kanunu uygulanmaz; bunların usulü ayrı bir yönetmelikle belirlenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki ayrı ödenek",
+     "basliklar": [
+      "Ödenek",
+      "Kullanıldığı yer"
+     ],
+     "satirlar": [
+      [
+       "Afet ve acil durum faaliyetleri",
+       "Yurt içindeki afet ve acil durumlar"
+      ],
+      [
+       "Uluslararası acil yardım faaliyetleri",
+       "Yurt dışındaki afet, acil durum ve insani krizler"
+      ]
+     ]
+    },
+    {
+     "ad": "Aktarmayı kim uygun görür?",
+     "basliklar": [
+      "Ödenek",
+      "Uygun gören"
+     ],
+     "satirlar": [
+      [
+       "Afet ve acil durum",
+       "AFAD Başkanlığı"
+      ],
+      [
+       "Uluslararası acil yardım",
+       "İçişleri Bakanlığı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "23",
+     "f": "1",
+     "alinti": "4734 sayılı Kamu İhale Kanunu hükümlerine tabi değildir",
+     "anlam": "İstisna."
+    },
+    {
+     "m": "23",
+     "f": "1",
+     "alinti": "bütçelerine gelir kaydedilmeksizin özel hesaplarda izlenir",
+     "anlam": "Özel hesap."
+    },
+    {
+     "m": "23",
+     "f": "2",
+     "alinti": "Cumhurbaşkanı kararıyla insani yardım kampanyası başlatılabilir",
+     "anlam": "Kampanya."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "afad5902-kaynak-k1",
+     "deste": "makam",
+     "on": "İnsani yardım kampanyası kimin kararıyla başlatılabilir?",
+     "arka": "Cumhurbaşkanı",
+     "m": "23"
+    },
+    {
+     "id": "afad5902-kaynak-k2",
+     "deste": "kavram",
+     "on": "Aktarılan tutar kurum bütçesine gelir yazılır mı?",
+     "arka": "Hayır, özel hesapta izlenir",
+     "m": "23"
+    },
+    {
+     "id": "afad5902-kaynak-k3",
+     "deste": "makam",
+     "on": "Yurt dışı yardım aktarmasını kim uygun görür?",
+     "arka": "İçişleri Bakanlığı",
+     "m": "23"
+    },
+    {
+     "id": "afad5902-kaynak-k4",
+     "deste": "kavram",
+     "on": "Özel hesaptan afet harcaması hangi iki kanuna tabi değildir?",
+     "arka": "5018 ve 4734",
+     "m": "23"
+    },
+    {
+     "id": "afad5902-kaynak-k5",
+     "deste": "kavram",
+     "on": "Araştırma ve proje yaptırmada 4734 uygulanır mı?",
+     "arka": "Uygulanmaz",
+     "m": "15"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Afet parasının yolu",
+    "adimlar": [
+     {
+      "ad": "Ödenek",
+      "ayrinti": "AFAD bütçesinde ayrılır"
+     },
+     {
+      "ad": "Özel hesap",
+      "ayrinti": "Gider kaydedilerek aktarılır"
+     },
+     {
+      "ad": "Kurumlara aktarma",
+      "ayrinti": "Uygun görülen kuruma veya mahalli idareye"
+     },
+     {
+      "ad": "Harcama",
+      "ayrinti": "Afet ihtiyacıyla sınırlı"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Yurt içi AFAD’a, yurt dışı İçişleri Bakanlığına bakar."
+    },
+    {
+     "tip": "sayı",
+     "metin": "İki ödenek: biri ülke içi, biri ülke dışı."
+    }
+   ],
+   "tuzak": [
+    "AFAD’ın teşkilatı artık bu Kanun’da değil, 4 sayılı Kararname’dedir.",
+    "İstisna her AFAD harcamasını değil, afet ihtiyacıyla sınırlı harcamayı kapsar.",
+    "Mahalli idare afet ödeneği ayırabilir; tutarı kendisi belirler."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "id": "tasarimofis",
+ "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge (5973)",
+ "kisa": "Tasarımcı Şirket ve Ofis",
+ "belge": "gen-5973-ofis",
+ "aciklama": "Tasarımcı şirketlerin ve tasarım ofislerinin destek kapsamına alınması, desteklenen giderler, harcama yetkisi. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "ofis",
+   "ad": "Tasarımcı şirket ve tasarım ofisi desteği",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "18"
+   ],
+   "amac": "Kapsama alınma şartlarını, desteklenen giderleri ve harcama yetkisini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kimler için?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Moda ve endüstriyel tasarım alanındaki tasarımcı şirketler ile tasarım ofislerinin yurt dışında tanınması ve markalaşması desteklenir."
+     ]
+    },
+    {
+     "b": "Kapsama alınma",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Şirket yalnız tasarım alanında çalışmalı, tasarımcılar hissenin yarısından fazlasına sahip olmalıdır. Marka en az 1 yıldır yurt içinde tescilli olmalıdır.",
+      "Bakanlık planlama, marka yönetimi, pazarlama, tasarım süreci ve örgüt düzeyine bakarak karar verir."
+     ],
+     "ornek": "İki ortaklı şirkette tasarımcı %50, yatırımcı %50 paya sahipse şart karşılanmaz."
+    },
+    {
+     "b": "Desteklenen giderler",
+     "m": [
+      "4",
+      "5",
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Tanıtım, fuar, yurt dışı birim, tescil, istihdam ve danışmanlık giderlerinin %50’si karşılanır.",
+      "Birimdeki kurulum gideri için önce kiranın destek kapsamında olması gerekir. Tescil desteğinde başvurunun yapılmış olması yeterlidir."
+     ]
+    },
+    {
+     "b": "İstihdam ve danışmanlık",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Tasarımcı ve modelistin brüt ücreti desteklenir; ortak tasarımcının ücreti, işveren primi, fazla mesai ve ikramiye desteklenmez.",
+      "Danışmanlıkta yazılım desteklenir, donanım desteklenmez."
+     ],
+     "ornek": "Şirket modelistine maaş ve ikramiye ödemişse yalnız brüt maaş hesaba girer."
+    },
+    {
+     "b": "Süre ve tavan",
+     "m": [
+      "13",
+      "14",
+      "15"
+     ],
+     "p": [
+      "Destek, kapsama alınma tarihinde başlar ve en çok dört yıl sürer. Yıllık destek ihracatın yarısını geçemez; ilk yıl bu tavan aranmaz.",
+      "Ödeme belgesinden sonra altı ay içinde başvurulur, eksikler üç ayda tamamlanır."
+     ]
+    },
+    {
+     "b": "Harcama yetkisi",
+     "m": [
+      "18"
+     ],
+     "p": [
+      "En az %51 ortaklık gibi bir organik bağ varsa bağlı şirkete harcama yetkisi verilebilir. Ortaklık yapısı değişirse 2 ay içinde bildirilir.",
+      "Destek yine kapsamdaki şirkete ödenir."
+     ],
+     "dikkat": "Yurt dışındaki bağlı şirket için destek, ortaklık payı oranında hesaplanır."
+    }
+   ],
+   "temel": [
+    "Yararlanmak için önce Bakanlıkça destek kapsamına alınmak gerekir.",
+    "Tasarımcılar şirketin yarısından fazlasına sahip olmalıdır.",
+    "Destek oranı %50, süresi en çok 4 yıldır."
+   ],
+   "sinav": [
+    "Şirket yalnız moda ya da endüstriyel tasarım alanında çalışmalıdır (m.12).",
+    "Ortak tasarımcının ilgili bölümden en az lisans mezunu olması gerekir (m.12).",
+    "Markanın en az 1 yıl önce alınmış yurt içi tescili aranır (m.12).",
+    "Yıllık destek yıllık ihracatın yarısını geçemez; bu kural ilk destek yılında uygulanmaz (m.13).",
+    "Tasarımcı ortağa ödenen ücret desteklenmez (m.10).",
+    "Harcama yetkisi için organik bağ ve Bakanlık onayı gerekir (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Destek tasarımcıyı güçlendirmek içindir. Bu yüzden tasarımcının şirkette azınlıkta kalmaması ve işin yalnız tasarım olması istenir."
+    },
+    {
+     "m": "13",
+     "p": "Yeni kapsama alınan şirketin ihracatı henüz düşük olabilir; ihracata bağlı tavanın ilk yıl uygulanmaması bunu dikkate alır."
+    },
+    {
+     "m": "18",
+     "p": "Harcamayı yurt dışındaki bağlı şirket yapabilir ama ödeme her durumda destek kapsamındaki şirkete yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Desteklenen ve desteklenmeyen",
+     "basliklar": [
+      "Alan",
+      "Desteklenen",
+      "Desteklenmeyen"
+     ],
+     "satirlar": [
+      [
+       "Tanıtım",
+       "Yurt dışına yönelik tanıtım, fuar",
+       "Türkçe ya da yurt içine yönelik tanıtım"
+      ],
+      [
+       "İstihdam",
+       "Tasarımcı ve modelistin brüt ücreti",
+       "Ortağın ücreti, fazla mesai, ikramiye"
+      ],
+      [
+       "Danışmanlık",
+       "Yazılım ve uzman hizmeti",
+       "Donanım, ulaşım, konaklama"
+      ],
+      [
+       "Birim",
+       "Brüt kira, kurulum, dekorasyon",
+       "İlişkili kişiden kiralanan yer"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Destek süresi",
+       "En çok 4 yıl"
+      ],
+      [
+       "Destek başvurusu",
+       "6 ay"
+      ],
+      [
+       "Eksik tamamlama",
+       "3 ay"
+      ],
+      [
+       "Ortaklık değişikliğini bildirme",
+       "2 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "3",
+     "alinti": "tasarımcı/tasarımcıların şirket hissesinin %50’den fazlasına sahip olması gerekir",
+     "anlam": "Ortaklık."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "en fazla dört yıl süreyle",
+     "anlam": "Süre."
+    },
+    {
+     "m": "10",
+     "f": "3",
+     "alinti": "Tasarımcı ortaklara ödenen brüt ücret ve benzeri diğer ödemeler destek kapsamında değerlendirilmez",
+     "anlam": "Ortak."
+    },
+    {
+     "m": "18",
+     "f": "5",
+     "alinti": "Destek ödemesi her halükârda destek kapsamında bulunan tasarımcı şirket/tasarım ofisine yapılır",
+     "anlam": "Kime?"
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tasarimofis-ofis-k1",
+     "deste": "sayi",
+     "on": "Tasarımcı hissesi ne kadar olmalıdır?",
+     "arka": "%50’den fazla",
+     "m": "12"
+    },
+    {
+     "id": "tasarimofis-ofis-k2",
+     "deste": "sure",
+     "on": "Destek süresi en çok kaç yıldır?",
+     "arka": "Dört yıl",
+     "m": "13"
+    },
+    {
+     "id": "tasarimofis-ofis-k3",
+     "deste": "oran",
+     "on": "Destek oranı kaçtır?",
+     "arka": "%50",
+     "m": "4"
+    },
+    {
+     "id": "tasarimofis-ofis-k4",
+     "deste": "kavram",
+     "on": "Donanım gideri desteklenir mi?",
+     "arka": "Hayır",
+     "m": "11"
+    },
+    {
+     "id": "tasarimofis-ofis-k5",
+     "deste": "sure",
+     "on": "Ortaklık değişikliği ne zaman bildirilir?",
+     "arka": "2 ay içinde",
+     "m": "18"
+    },
+    {
+     "id": "tasarimofis-ofis-k6",
+     "deste": "sure",
+     "on": "Yurt içi marka tescili ne kadar eski olmalıdır?",
+     "arka": "En az 1 yıl",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Kapsama alınabilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Yalnız moda ya da endüstriyel tasarım mı yapıyor?",
+      "secenek": [
+       [
+        "Hayır",
+        "x"
+       ],
+       [
+        "Evet",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Tasarımcıların payı %50’den fazla mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "x"
+       ],
+       [
+        "Evet",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Marka en az 1 yıldır yurt içinde tescilli mi?",
+      "secenek": [
+       [
+        "Hayır",
+        "x"
+       ],
+       [
+        "Evet",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Bakanlık inceleyip karar verir.",
+      "m": "12"
+     },
+     "x": {
+      "sonuc": "Şart eksik; kapsama alınmaz.",
+      "m": "12"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Yarıdan çok pay, dört yıl destek, yarım yıl başvuru."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Patron tasarımcı, maaşı destek dışı."
+    }
+   ],
+   "tuzak": [
+    "Tam %50 pay yetmez; daha fazlası gerekir.",
+    "Yazılım desteklenir, bilgisayar desteklenmez.",
+    "Kapsama alınma başvurusu ile ödeme başvurusu ayrı işlemlerdir."
+   ]
+  }
+ ]
+}

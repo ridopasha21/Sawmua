@@ -1,3 +1,4 @@
+import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
@@ -145,6 +146,10 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   // Sağ üst: vergiler; sağ alt: gerekli belgeler ve izinler, sonra gözetim ve diğer önlemler.
   const ortak = { atla: ['emy', 'askiya', 'nihai', 'btb'], mense: $('mense').value, gecerli: () => aktif === d };
   vergiOnlemCiz($('diger-vergiler'), d, tarih, { ...ortak, bolumler: [['vergi', 'Diğer vergi ve yükümlülükler']], dipnot: false });
+  const dayanak = vergiDayanagiPanel(vergiDayanaklari(d, tarih));
+  const dayanakYeri = $('vergi-dayanaklari');
+  dayanakYeri.replaceChildren(...(dayanak ? [dayanak] : []));
+  dayanakYeri.hidden = !dayanak;
   vergiOnlemCiz($('belgeler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'damping', 'korunma', 'kota'], bolumler: [['onlem', '']], sira: ['denetim', 'izin', 'ihtisas', 'kullanilmis'], dipnot: false });
   vergiOnlemCiz($('onlemler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'denetim', 'izin', 'ihtisas', 'kullanilmis'], bolumler: [['onlem', 'Ticaret politikası önlemleri']], sira: ['damping', 'korunma', 'kota'] });
   saptirmaHazirla(d, tarih);
@@ -275,7 +280,7 @@ async function ekBilgiler(d, tarih, ozet) {
     else {
       blok.append(el('p', 'Menşe ' + ulke.ad + ': İGV %' + iv.oran.replace('.', ',') + (iv.dipnotUygulandi ? ' (dipnot)' : ' · ' + iv.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ') + ' sütunu') +
         (iv.digerUlkeler !== null ? ' · Diğer Ülkeler %' + iv.digerUlkeler.replace('.', ',') : '')));
-      if (iv.tercihli) blok.append(el('p', 'İndirimli İGV yalnız tercihli menşeinin belgelendirilmesiyle uygulanır; A.TR ile gelen AB ve Türk menşeli olmayan eşyada Diğer Ülkeler oranı alınır (3351 m.2/2).', 'muted'));
+      if (iv.tercihli) blok.append(el('p', 'İndirimli İGV yalnız tercihli menşenin belgelenmesiyle uygulanır; A.TR ile gelen AB ve Türk menşeli olmayan eşyada Diğer Ülkeler oranı alınır (3351 m.2/2).', 'muted'));
       for (const n of iv.dipnotlar) if (n.metin) blok.append(el('p', 'Dipnot (' + n.no + '): ' + n.metin, 'muted'));
       const k = el('p', '', 'kaynak'); k.append(dis(igvVeri.meta.karar + ', ' + iv.ek.replace(/^\d+ sayılı Karar /, '') + ' · satır ' + iv.satir, igvVeri.meta.url)); blok.append(k);
     }
@@ -360,7 +365,7 @@ async function agacCiz(d, fasilNo = d.slice(0, 2)) {
   const [agac, fas] = await Promise.all([agacYukle(fasilNo), fasilYukle(fasilNo)]);
   const bolum = genel.bolumler.find(b => b.fasillar.some(f => f.no === fasilNo));
   $('agac-baslik').replaceChildren(el('span', 'Tarife ağacı · ' + (bolum ? 'Bölüm ' + bolum.bolum + ' › ' : '') + 'Fasıl ' + fasilNo), el('span', fas?.baslik ?? '', 'agac-metin agac-fasil'));
-  if (!agac) { host.replaceChildren(bolumGezgini(fasilNo), el('p', 'Bu fasılın ağacı yüklenemedi.', 'muted')); return; }
+  if (!agac) { host.replaceChildren(bolumGezgini(fasilNo), el('p', 'Bu faslın tarife ağacı yüklenemedi.', 'muted')); return; }
   const s = agac.satirlar, sec = s.findIndex(r => r[0] === d), yol = sec >= 0 ? agacYolu(s, sec) : new Set();
   const liste = el('ul', '', 'agac-pozlar');
   // Pozisyon grupları tire 0 satırlarından başlar; pozisyon satırı cetvelde yazılmamışsa ilk kodlu satır grubun başıdır.
@@ -469,7 +474,7 @@ async function btbCiz() {
     dug.append(goster, ac); a.append(dug); return a;
   };
   const host = $('btb'); host.replaceChildren();
-  host.append(el('p', 'BTB yalnız sahibine ve BTB’deki eşyaya bağlayıcıdır (GK m.8–11); başka eşya için emsal ve inceleme ipucudur. ' + btbTaramaNotu(idx, tarih), 'muted'));
+  host.append(el('p', 'Geçerli Türk BTB’si, verildiği tarihten sonra tamamlanan işlemlerde, eşyanın kararda tanımlanan eşyaya her bakımdan uygunluğu kanıtlanırsa gümrük idaresini hak sahibine karşı yalnız tarife pozisyonu yönünden bağlar (GK m.9). Diğer kararlar incelemeye yardımcı olabilir. ' + btbTaramaNotu(idx, tarih), 'muted'));
   if (r.tam.length) r.tam.forEach(x => host.append(kart(x)));
   else host.append(el('p', 'Taranan listede bu kod için seçilen tarihe kadar başlamış eşleşme bulunmadı.'));
   if (r.yakin.length) {
@@ -588,6 +593,8 @@ async function ara() {
   const gtipSatirlari = sonuc.map(s => {
     const li = el('li'), b = el('button'); b.type = 'button';
     b.append(el('span', noktali(s.gtip), 'num agac-kod'), ' ', s.tanim, el('small', s.ust));
+    const kunyeler = vergiKunyeOzeti(vergiDayanaklari(s.gtip, $('tarih').value || bugun));
+    if (kunyeler) b.append(kunyeler);
     b.addEventListener('click', () => { ol.hidden = true; $('q').value = noktali(s.gtip); kartGoster(s.gtip); });
     li.append(b); return li;
   });
@@ -604,6 +611,10 @@ async function ara() {
       a.href = '../sorf/#' + onek;
       a.append(el('span', agacKod(onek), 'num agac-kod'), ' ', el('span', (alt ?? poz)?.[2] ?? 'Pozisyon', 'oneri-poz-ad'), el('small', say + ' kod' + (say > sonuc.length ? ', burada ilk ' + sonuc.length + ' görünüyor' : '') + ' · hepsini vergi ve önlemleriyle GTİP Sörfü’nde aç ›'));
       li.append(a); parcalar.push(li);
+      const dPanel = vergiDayanagiPanel(vergiDayanaklari(onek, $('tarih').value || bugun, { altKodlar: true }));
+      if (dPanel) {
+        const b = el('li', '', 'oneri-vergi-dayanagi'); b.append(dPanel); parcalar.push(b);
+      }
     }
   }
   if (!kodla) parcalar.push(...karar.oneriler(q, kod => { ol.hidden = true; kartGoster(kod); }));
@@ -627,7 +638,7 @@ $('arama').addEventListener('submit', e => {
   const d = $('q').value.replace(/\D/g, '');
   if (d.length === 12) { $('oneriler').hidden = true; kartGoster(d); } else ara();
 });
-$('tarih').addEventListener('change', () => { if (aktif) kartGoster(aktif); soru.yenile(); });
+$('tarih').addEventListener('change', () => { if (aktif) kartGoster(aktif); if (!$('oneriler').hidden) ara(); soru.yenile(); });
 $('kopyala').addEventListener('click', async () => {
   const b = $('kopyala');
   try { await navigator.clipboard.writeText(noktali(aktif)); b.textContent = 'Kopyalandı'; } catch { b.textContent = 'Kopyalanamadı; kodu elle seç'; }
@@ -668,5 +679,6 @@ genelYukle().then(g => $('guncellik').replaceChildren(...guncellik(g.kaynak).map
 takipCiz();
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
 if (!ilk && params.get('q')) { $('q').value = params.get('q').slice(0, 100); ara(); }
-if (ilk) kartGoster(ilk, { gecmis: false }).then(() => bolumeGit(location.hash));
+if (ilk.length === 12 || (ilk && !dayanakKodu(ilk))) kartGoster(ilk, { gecmis: false }).then(() => bolumeGit(location.hash));
+else if (ilk) { $('q').value = agacKod(ilk); ara(); }
 else genelYukle().then(() => { if (!aktif) $('agac').replaceChildren(bolumGezgini('', true)); });

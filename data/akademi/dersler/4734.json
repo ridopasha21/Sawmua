@@ -8,7 +8,7 @@
   {
    "id": "hazirlik",
    "ad": "İhalenin ilkeleri, usulleri ve hazırlığı",
-   "dk": 40,
+   "dk": 45,
    "maddeler": [
     "2",
     "4",
@@ -30,6 +30,82 @@
     "32"
    ],
    "amac": "Bir alımın hangi ilkelerle, hangi usulle ve hangi komisyonla yapılacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "İhale neden var?",
+     "m": [
+      "2",
+      "4",
+      "5"
+     ],
+     "p": [
+      "Özel kişi istediği dükkândan alışveriş yapar. Devlet yapamaz, çünkü harcadığı para herkesindir ve satmak isteyen herkesin eşit şansı olmalıdır. İhale, saydamlık, rekabet, eşit muamele, güvenirlik, gizlilik ve kamuoyu denetimi ilkelerini aynı anda işletmeye yarayan yöntemdir.",
+      "İki yasak bu ilkelerden çıkar. Aralarında doğal bağ olmayan mal, hizmet ve yapım işleri birlikte ihale edilemez, çünkü bu yalnız büyük firmaların girebildiği bir ihale yaratır. İş, eşik değerin altında kalsın diye bölünemez, çünkü bu daha hafif kurallara kaçmaktır.",
+      "Ödeneği bulunmayan iş için ihaleye çıkılamaz."
+     ],
+     "ornek": "Aynı yıl içinde bilinen 100 bilgisayar ihtiyacını eşik altında kalmak için beş ayrı alıma bölmek yasaktır. Bilgisayar ile bina boyasını tek ihaleye koymak da doğal bağ olmadığı için uygun değildir."
+    },
+    {
+     "b": "İhale komisyonu ve yaklaşık maliyet",
+     "m": [
+      "6",
+      "9"
+     ],
+     "p": [
+      "Komisyon en az beş ve tek sayıda kişidir. Tek sayı eşit oy çıkmasını önler. İkisi işin uzmanı, biri muhasebe ya da mali işlerden sorumlu personel olmalıdır. Komisyon eksiksiz toplanır, çoğunlukla karar verir ve kimse çekimser kalamaz. Karşı oy veren gerekçesini yazar ve imzalar.",
+      "Yaklaşık maliyet, idarenin ihaleden önce KDV hariç hesapladığı tahmini bedeldir. İlanda yazılmaz ve önceden kimseye söylenmez; bilinseydi herkes teklifini ona göre ayarlardı. Gizlilik, tekliflerin açıldığı ilk oturumda biter."
+     ],
+     "ornek": "Altı kişilik komisyon kurulursa sayı en az beşten fazla olsa da kurala aykırıdır; tek sayı değildir.",
+     "dikkat": "En az beş kişi, ihale komisyonudur. Kabul komisyonu en az üç kişidir ve başka kanundadır."
+    },
+    {
+     "b": "İhale usulünü seçmek",
+     "m": [
+      "18",
+      "19",
+      "20",
+      "21",
+      "22"
+     ],
+     "p": [
+      "Açık ihalede isteyen herkes teklif verir. Belli istekliler arasında ihalede önce yeterlik değerlendirmesi yapılır, yalnız davet edilenler teklif verir; uzmanlık ya da ileri teknoloji isteyen işler buna örnektir. Bu ikisi temel usuldür.",
+      "Pazarlık ancak sayılan hâllerde kullanılır: önceki ihalede teklif çıkmaması, afet ve ani olay, savunma ve güvenlikte ivedilik, araştırma geliştirme, özelliği belirlenemeyen karmaşık iş gibi.",
+      "Doğrudan temin ihale usulü değildir. İlan ve teminat aranmaz. Tek kişinin karşılayabildiği ihtiyaç, ilk alımla uyum, küçük tutarlı alım ve taşınmaz kiralama gibi hâllerde kullanılır. Parasal sınır güncellendiği için o yılın tutarına bakılır."
+     ],
+     "ornek": "Kapının röntgen cihazına, yalnız üreticisinde bulunan ve başkasının sağlayamadığı bir parça gerekiyor. Tek kişiden karşılanabildiği belirlenirse doğrudan temin yolu açılabilir.",
+     "dikkat": "“Kanundaki ihale usullerinden biri değildir” sorusunun cevabı doğrudan temindir."
+    },
+    {
+     "b": "Kim teklif verebilir, kim veremez?",
+     "m": [
+      "10",
+      "11",
+      "17"
+     ],
+     "p": [
+      "Yeterlik kuralları işi yapabilecek olanı ayırır: mali durum ve mesleki deneyim. Bunlar işle orantılı ve ilan edilmiş olmalıdır.",
+      "Bazı kişiler ise yetenekli olsa bile giremez. Yasaklılar, hileli iflas edenler, ihaleyi yapan idarenin ihale yetkilisi ile ihaleyi hazırlayan, yürüten ve onaylayan görevliler bunlardandır. Yasak bu görevlilerin eşlerini, üçüncü dereceye kadar kan ve ikinci dereceye kadar kayın hısımlarını da kapsar.",
+      "Başkası adına ya da alt yüklenici olarak girmek de aynı yasağa tabidir. Hile, sahte belge, teklifleri anlaşarak belirlemek ve kural olarak birden fazla teklif vermek yasak fiildir."
+     ],
+     "ornek": "Komisyon üyesinin kardeşi ikinci dereceden kan hısmıdır; o idarenin üyenin görevli olduğu ihalesine giremez."
+    },
+    {
+     "b": "Şartname, ilan ve değişiklik",
+     "m": [
+      "12",
+      "13",
+      "24",
+      "29"
+     ],
+     "p": [
+      "Teknik şartname ihtiyacı anlatır, firmayı tarif etmez. Marka, model, patent ya da menşe yazılamaz; teknik özelliğin belirlenemediği istisnada marka verilse bile rekabeti kapatmayacak düzenleme gerekir.",
+      "Eşik değere ulaşan ya da onu aşan ihalelerde ilan süreleri uzundur: açık ihalede kırk, pazarlıkta yirmi beş gün; belli istekliler usulünde ön yeterlik ilanı on dört gün önceden yapılır. Ön yeterliği geçenlere davet mektubu en az kırk gün önce gider.",
+      "İlandan sonra doküman kural olarak değişmez. Hatayı düzeltmek için zeyilname gönderilir. Doküman alan herkes, son teklif gününden en az on gün önce bilgi sahibi olmalıdır; gerekirse ihale bir kez, en çok yirmi gün ertelenir."
+     ],
+     "ornek": "Son teklif günü 30 Haziran. Zeyilnamenin isteklilere en geç 20 Haziran'da ulaşmış olması gerekir.",
+     "dikkat": "Belli istekliler usulünde iki süre var: ilan on dört, davet kırk gün."
+    }
+   ],
    "temel": [
     "Devlet bir şey alırken tanıdığından alamaz. Herkese duyurur, en iyi teklifi seçer. Buna ihale denir.",
     "Kural herkese açık ihaledir. Diğer yollar yalnız Kanun’un saydığı hâllerde açılır.",
@@ -259,7 +335,7 @@
   {
    "id": "sonuc",
    "ad": "Teklif, karar, sözleşmeye davet ve şikâyet",
-   "dk": 40,
+   "dk": 45,
    "maddeler": [
     "32",
     "33",
@@ -280,6 +356,91 @@
     "58"
    ],
    "amac": "Zarfların açılmasından sözleşmeye kadar geçen yolu ve itiraz sürelerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Teminatın görevi",
+     "m": [
+      "32",
+      "33",
+      "34",
+      "35",
+      "43"
+     ],
+     "p": [
+      "Geçici teminat isteklinin ciddi olduğunu, kesin teminat yüklenicinin işi bitireceğini güvenceye alır. Bu yüzden biri teklifle birlikte, öteki sözleşmeden önce verilir.",
+      "Geçici teminat teklif bedelinin en az yüzde üçüdür. Kesin teminat ihale bedelinin yüzde altısıdır; teklif sınır değerin altındaysa Kurum daha yüksek bir oran düzenleyebilir. Geçici teminat mektubunun süresi, teklif geçerlilik süresinden en az otuz gün uzun olur.",
+      "Para, teminat mektubu ve Devlet iç borçlanma senetleri kabul edilir. Mektup dışındaki teminatı komisyon teslim alamaz, muhasebe birimine yatırılır."
+     ],
+     "ornek": "Teklif 1.000.000 lira ise geçici teminat en az 30.000 liradır. İhale bu bedelle kalırsa olağan kesin teminat 60.000 lira olur."
+    },
+    {
+     "b": "İlk oturumda ne yapılır, ne yapılmaz?",
+     "m": [
+      "36"
+     ],
+     "p": [
+      "İhale saati gelince teklif sayısı duyurulur, zarflar alınış sırasıyla ve hazır bulunanların önünde açılır. Belgeler var mı, teklif mektubu ve geçici teminat usulüne uygun mu diye bakılır. Fiyatlar ve yaklaşık maliyet okunur, tutanak imzalanır.",
+      "Bu oturum fotoğraf çekmeye benzer: durum saptanır ama karar verilmez. Hiçbir teklif reddedilmez, kabul edilmez, belge düzeltilmez ve tamamlanmaz. Aceleyle karar verilmesi böylece önlenir."
+     ],
+     "ornek": "Bir isteklinin geçici teminatının eksik olduğu görüldü. Komisyon bunu tutanağa yazar; teklifi değerlendirme dışı bırakma kararını sonraki aşamada verir."
+    },
+    {
+     "b": "Değerlendirme ve aşırı düşük teklif",
+     "m": [
+      "37",
+      "38",
+      "39",
+      "40"
+     ],
+     "p": [
+      "Komisyon önce ilk oturumda eksiği saptananları eler. Teklifin esasını değiştirmeyen bilgi eksikliği yazıyla tamamlatılır. Fiyat hiçbir şekilde değiştirilemez.",
+      "Çok ucuz teklif her zaman kötü değildir; firma gerçekten avantajlı olabilir. Bu yüzden aşırı düşük teklif sahibine önce sorulur. Yazılı açıklaması yeterli bulunmazsa ya da açıklama yapmazsa teklif reddedilir.",
+      "İhale ekonomik açıdan en avantajlı teklifte kalır. Bu yalnız fiyatla ya da önceden duyurulan kalite, bakım maliyeti gibi unsurlarla belirlenir. İhale yetkilisi kararı en geç beş iş günü içinde onaylar veya gerekçe yazarak iptal eder."
+     ],
+     "ornek": "Rakiplerinin yarı fiyatını veren firma, stoktaki malı kullanacağını belgeyle açıkladı. Açıklama yeterli görülürse yalnız ucuz olduğu için elenmez.",
+     "dikkat": "Aşırı düşük teklif “hemen reddedilir” diyen seçenek yanlıştır."
+    },
+    {
+     "b": "Bildirimden sözleşmeye",
+     "m": [
+      "41",
+      "42"
+     ],
+     "p": [
+      "Karar onaylandıktan sonra en geç üç gün içinde bütün teklif sahiplerine bildirilir; elenen, neden elendiğini de öğrenir. Çünkü şikâyet hakkını kullanabilmesi için gerekçeyi bilmelidir.",
+      "Hemen sözleşme imzalanmaz. Şikâyete zaman tanımak için bildirimden itibaren on gün, afet ve ivedi güvenlik pazarlıklarında (21/b ve 21/c) beş gün beklenir. Ardından üç gün içinde kazanan davet edilir. Tebliği izleyen on gün içinde kesin teminatı verip sözleşmeyi imzalar; yabancı isteklilere on iki gün eklenir."
+     ],
+     "ornek": "Sonuç 1 Haziran'da bildirildi. On gün geçmeden, yani 11 Haziran bitmeden olağan usulde sözleşme imzalanamaz."
+    },
+    {
+     "b": "Hak arama yolu",
+     "m": [
+      "53",
+      "54",
+      "55",
+      "56"
+     ],
+     "p": [
+      "Yol iki basamaktır ve sırası değişmez. Önce ihaleyi yapan idareye şikâyet edilir. Süre olağan ihalede on, 21/b ve 21/c'de beş gündür ve başvuru sözleşme imzalanmadan yapılır.",
+      "İdare on gün içinde gerekçeli karar verir. Karar beğenilmezse bildirimden, idare susarsa karar süresinin bitiminden sonra on gün içinde Kamu İhale Kurumuna itirazen şikâyet edilir. Kurum kural olarak yirmi gün içinde kararını verir.",
+      "Bu iki yol tüketilmeden dava açılamaz. Kurum bağımsızdır; hiçbir makam kararı için talimat veremez."
+     ],
+     "ornek": "Elendiğini öğrenen istekli doğrudan idare mahkemesine gitti. Zorunlu idari başvuru yollarını atladığı için dava bu hâliyle incelenmez.",
+     "dikkat": "Şikâyet idareye, itirazen şikâyet Kuruma yapılır."
+    },
+    {
+     "b": "İhaleden yasaklama",
+     "m": [
+      "58"
+     ],
+     "p": [
+      "Yasaklama, güveni bozan kişiyi belli bir süre bütün kamu ihalelerinin dışında tutar. Yasak fiilde bir ile iki yıl arasındadır.",
+      "Kazandığı hâlde mücbir sebep olmadan sözleşme yapmayan için altı ay ile bir yıl arasındadır. Bu ikincisi hile değildir, ama süreci boşa çıkarır. Şahıs şirketinde bütün ortaklar, sermaye şirketinde sermayenin yarısından fazlasına sahip ortaklar da yasaklanır."
+     ],
+     "ornek": "Yüzde altmış paylı ortağı bulunan bir limited şirket sahte belge kullandı. Yasak yalnız şirkete değil, bu ortağa da verilir.",
+     "dikkat": "Yasak fiil bir ila iki yıl, sözleşme yapmama altı ay ila bir yıl."
+    }
+   ],
    "temel": [
     "Zarflar herkesin önünde sırayla açılır. O anda kimse elenmez, kimse seçilmez.",
     "Sonra komisyon oturup teklifleri inceler ve en avantajlı olanı seçer.",

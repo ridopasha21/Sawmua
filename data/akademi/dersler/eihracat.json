@@ -1,0 +1,295 @@
+{
+ "id": "eihracat",
+ "ad": "E-İhracat Destekleri Hakkında Karar (5986)",
+ "kisa": "E-İhracat Destekleri",
+ "belge": "20.5.5986",
+ "aciklama": "E-ihracatın tanımı, tanıtım, entegrasyon, komisyon ve sipariş karşılama destekleri, 2026 değişikliği ve müeyyide.",
+ "konular": [
+  {
+   "id": "eihracat",
+   "ad": "E-ihracat destekleri",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "20",
+    "21",
+    "24"
+   ],
+   "amac": "E-ihracatın tanımını, desteklenen giderleri ve 2026 değişikliğiyle nelerin kalktığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "E-ihracat nedir?",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Uzaktan iletişim araçlarıyla başka ülkeye yapılan ve e-ticaret olarak beyan edilen mal satışıdır.",
+      "Hem basitleştirilmiş gümrük beyannamesi hem gümrük beyannamesiyle yapılabilir."
+     ],
+     "ornek": "İnternet sitesinden Fransa'daki müşteriye satılan ve hızlı kargoyla basitleştirilmiş beyanla gönderilen elbise e-ihracattır."
+    },
+    {
+     "b": "Kimler yararlanır?",
+     "m": [
+      "2",
+      "17"
+     ],
+     "p": [
+      "Şirketler, E-İhracat Konsorsiyumları, perakende e-ticaret siteleri, pazaryerleri ve B2B platformları yararlanır.",
+      "Konsorsiyum statüsünü Bakanlık verir. Konsorsiyum, imalatçının ürününü yurt dışında uçtan uca satar."
+     ],
+     "dikkat": "Konsorsiyumdaki şirket, konsorsiyumun satış yaptığı ülkelerde tanıtım, sipariş karşılama ve komisyon desteğine ayrıca başvuramaz."
+    },
+    {
+     "b": "Tanıtım destekleri",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Pazaryeri içindeki reklam gideri %50 oranında desteklenir. Gider, reklamdan dönen satışın %20'sini aşan kısım için desteklenmez.",
+      "Öbür pazarlama faaliyetleri her ülke için üç yıl desteklenir."
+     ],
+     "ornek": "Reklamdan dönen satış 1.000 birimse en çok 200 birimlik reklam gideri dikkate alınır; %50 ile destek 100 birim olur."
+    },
+    {
+     "b": "Mağaza, entegrasyon ve teslim",
+     "m": [
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Pazaryerinde mağaza açma, sisteme bağlanma, komisyon ve müşteriye teslim ayrı ayrı desteklenir.",
+      "Sipariş karşılama, son depodan yurt dışındaki müşteriye ulaştırmadır. Gider, o ülkedeki e-ticaret satışının %10'uyla sınırlıdır."
+     ]
+    },
+    {
+     "b": "Hedef ülke ve üst sınır",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Hedef ülkelerde oran 20 puana kadar artabilir. Entegrasyon, mağaza, komisyon ve tanıtım projesinde bu ilave uygulanmaz.",
+      "Toplam destek giderin %75'ini geçemez."
+     ],
+     "ornek": "Oranı %50 olan tanıtım desteği hedef ülkede en çok %70'e çıkar."
+    },
+    {
+     "b": "2026 değişikliği ve yaptırım",
+     "m": [
+      "11",
+      "13",
+      "14",
+      "20"
+     ],
+     "p": [
+      "17 Ocak 2026'da sektörel heyet, geliştirme projesi ve Türkiye E-İhracat Platformu destekleri kaldırıldı.",
+      "Yanıltıcı belgede ödeme alınmamışsa altı ay, alınmışsa bir yıl başvuru yapılamaz. Tekrarında başvurular süresiz reddedilir."
+     ],
+     "dikkat": "Yanıltıcı belge düzenleyen hizmet sağlayıcıdan on yıl hizmet alınamaz."
+    }
+   ],
+   "temel": [
+    "E-ihracat, internetten yapılan ve e-ticaret olarak beyan edilen mal satışıdır.",
+    "Basitleştirilmiş ya da normal gümrük beyannamesiyle yapılabilir.",
+    "Desteklerin genel oranı %50'dir."
+   ],
+   "sinav": [
+    "Tanıtım, sipariş karşılama ve komisyon destekleri üç yıldır (m.4, 5, 6, 9).",
+    "Dijital pazaryeri tanıtım gideri, reklamdan dönen satışın %20'sini aşmamalıdır (m.4).",
+    "Sipariş karşılama gideri, ülkedeki e-ticaret satışının %10'unu aşmamalıdır (m.6).",
+    "En fazla 6 pazaryeri entegrasyonu desteklenir (m.7).",
+    "Destek, giderin %75'ini hiçbir hâlde aşamaz (m.16).",
+    "Hedef ülke ilavesi 7, 8, 9 ve 12. maddelerde uygulanmaz (m.16).",
+    "2026'da 11, 13 ve 14. maddeler kaldırılmıştır."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "E-ihracat için satışın “e-ticaret olarak beyan edilmesi” gerekir. Beyanname türü tek başına belirleyici değildir."
+    },
+    {
+     "m": "17",
+     "p": "Konsorsiyumun içindeki şirket, konsorsiyumun satış yaptığı ülkeler için üç desteğe ayrıca başvuramaz: dijital tanıtım, sipariş karşılama, komisyon."
+    },
+    {
+     "m": "2",
+     "p": "Yurt dışı pazaryeri yalnız yabancı ülkede yerleşik olan değildir. Üçten fazla yabancı ülkede faaliyet gösteren pazaryeri de sayılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Başlıca destekler",
+     "basliklar": [
+      "Destek",
+      "Süre",
+      "Özel sınır"
+     ],
+     "satirlar": [
+      [
+       "Dijital pazaryeri tanıtımı",
+       "Pazaryeri başına 3 yıl",
+       "Dönen satışın %20'si"
+      ],
+      [
+       "E-ihracat tanıtımı",
+       "Ülke başına 3 yıl",
+       "Yok"
+      ],
+      [
+       "Sipariş karşılama",
+       "Ülke başına 3 yıl",
+       "E-ticaret satışının %10'u"
+      ],
+      [
+       "Pazaryeri entegrasyonu",
+       "Pazaryeri başına 3 yıl",
+       "En fazla 6 entegrasyon"
+      ],
+      [
+       "Çevrim içi mağaza",
+       "Ülke başına 3 yıl",
+       "Bakanlığın belirlediği ülkeler"
+      ],
+      [
+       "Pazaryeri komisyonu",
+       "3 yıl",
+       "Hedef ülkelerdeki komisyon"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "1",
+     "alinti": "e-ticaret olarak beyan edilen mesafeli mal satışını",
+     "anlam": "Tanım."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "toplam satışlarının %20’sini aşmayan",
+     "anlam": "Tanıtım."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "en fazla 6 (altı) pazaryeri entegrasyonu için",
+     "anlam": "Entegrasyon."
+    },
+    {
+     "m": "16",
+     "f": "4",
+     "alinti": "desteğe konu giderlerin %75’ini aşamaz",
+     "anlam": "Üst sınır."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "eihracat-eihracat-k1",
+     "deste": "oran",
+     "on": "Sipariş karşılama gideri satışın en çok yüzde kaçı olabilir?",
+     "arka": "%10",
+     "m": "6"
+    },
+    {
+     "id": "eihracat-eihracat-k2",
+     "deste": "oran",
+     "on": "Dijital pazaryeri tanıtım gideri dönen satışın en çok yüzde kaçı olabilir?",
+     "arka": "%20",
+     "m": "4"
+    },
+    {
+     "id": "eihracat-eihracat-k3",
+     "deste": "sayi",
+     "on": "En fazla kaç pazaryeri entegrasyonu desteklenir?",
+     "arka": "6",
+     "m": "7"
+    },
+    {
+     "id": "eihracat-eihracat-k4",
+     "deste": "sure",
+     "on": "E-ihracat tanıtım desteği her ülke için kaç yıldır?",
+     "arka": "3 yıl",
+     "m": "5"
+    },
+    {
+     "id": "eihracat-eihracat-k5",
+     "deste": "oran",
+     "on": "Destek giderin en çok yüzde kaçı olabilir?",
+     "arka": "%75",
+     "m": "16"
+    },
+    {
+     "id": "eihracat-eihracat-k6",
+     "deste": "kavram",
+     "on": "Türkiye E-İhracat Platformu desteği sürüyor mu?",
+     "arka": "Hayır, 2026'da kaldırıldı",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Siparişin yolu ve destekler",
+    "adimlar": [
+     {
+      "ad": "Mağaza",
+      "ayrinti": "Yurt dışı pazaryerinde çevrim içi mağaza açılır."
+     },
+     {
+      "ad": "Entegrasyon",
+      "sure": "en çok 6",
+      "ayrinti": "Pazaryeri sistemine bağlanılır."
+     },
+     {
+      "ad": "Tanıtım",
+      "sure": "3 yıl",
+      "ayrinti": "Dijital reklam gideri desteklenir."
+     },
+     {
+      "ad": "Satış",
+      "ayrinti": "Pazaryeri komisyonu desteklenir."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "3 yıl",
+      "ayrinti": "Son depodan müşteriye ulaştırma desteklenir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Teslimde 10, tanıtımda 20, hepsinde 75."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 yıl, 6 pazaryeri."
+    }
+   ],
+   "tuzak": [
+    "%10 ile %20 karıştırılır: %10 sipariş karşılama, %20 dijital tanıtım içindir.",
+    "Hedef ülke puanı her desteğe eklenmez; komisyon, entegrasyon, mağaza ve tanıtım projesinde uygulanmaz."
+   ]
+  }
+ ]
+}

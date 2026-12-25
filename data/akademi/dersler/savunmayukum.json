@@ -1,0 +1,614 @@
+{
+ "id": "savunmayukum",
+ "ad": "Sivil Savunma ile İlgili Şahsi Mükellefiyet, Tahliye ve Planlama Tüzüğü (seçilmiş maddeler)",
+ "kisa": "Sivil Savunma Tüzüğü",
+ "belge": "2.5.63150",
+ "aciklama": "Sivil savunma mükellefliği, istisna ve tecil, tahliye, seyrekleştirme, kurumların sivil savunma planı.",
+ "konular": [
+  {
+   "id": "yukum",
+   "ad": "Sivil savunma mükellefiyeti",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13",
+    "16",
+    "17",
+    "19",
+    "20",
+    "23",
+    "24",
+    "86"
+   ],
+   "amac": "Kimlerin hangi sırayla görev alacağını, yoklamayı, istisna ile tecil arasındaki farkı bilmek.",
+   "anlatim": [
+    {
+     "b": "Mükellef kimdir, nerede görev alır?",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Kanunun mükellef saydığı yurttaş bulunduğu yerin ya da çalıştığı kurumun sivil savunma teşkilatında görev alır. O yerde yeterli kişi yoksa eksik yakın yerlerden tamamlanır.",
+      "Görev verirken sıra vardır: önce askerlik çağını geride bırakmış 51 yaş altı erkekler, en sonda 15-18 yaşındakiler. Gönüllü olan sırayı beklemez."
+     ]
+    },
+    {
+     "b": "Liste ve muayene",
+     "m": [
+      "4",
+      "5",
+      "8"
+     ],
+     "p": [
+      "Muhtarlıklardan, ihtiyacın % 50 fazlasını karşılayan liste istenir. Muhtar bunu en geç 30 günde verir.",
+      "Hekim ile muhtar ya da ihtiyar heyeti üyesinin de bulunduğu üç kişilik kurul yoklama ve muayene yapar. Gözle görülen engeli olan kişi hemen mükellefiyet dışına çıkarılır."
+     ],
+     "ornek": "200 kişilik kadro için 300 kişilik liste istenir."
+    },
+    {
+     "b": "Ayırma, yedek ve belge",
+     "m": [
+      "9",
+      "11",
+      "16",
+      "17"
+     ],
+     "p": [
+      "Muayeneden geçenler mesleğine, yaşına ve sağlığına göre servislere ayrılır; her teşkil % 15 yedekle kurulur. Görevlendirilene fotoğraflı belge verilir.",
+      "Boşalan yer önce bu yedekten, sonra genel yedekten doldurulur. Beş yılda bir belirleme baştan yapılır."
+     ],
+     "ornek": "200 kişilik kadronun yedeği 30 kişidir.",
+     "dikkat": "% 50 listede, % 15 yedektedir."
+    },
+    {
+     "b": "Mükellefin ödevleri",
+     "m": [
+      "12",
+      "13",
+      "19",
+      "20"
+     ],
+     "p": [
+      "Görevli mükellef adres değişikliğini muhtara bildirir ve her yıl yoklamasını yaptırır.",
+      "Eğitim, tatbikat, afet ve büyük yangın için ilanla ya da kişiye tebligatla çağrılabilir. Olağanüstü hâl veya seferberlik ilan edilirse çağrı beklemeden görev yerine gider."
+     ]
+    },
+    {
+     "b": "İstisna",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Sağlığı elvermeyenler, malullük raporu olanlar, diplomalı ebeler, gebeler ile 12 yaşına kadar çocuğu olan kadınlar mükellef tutulmaz.",
+      "Çocuk ya da bakmakla yükümlü olunan kişi hasta, sakat ve bakıma muhtaçsa yaşına bakılmaz."
+     ]
+    },
+    {
+     "b": "Tecil ve eğitim",
+     "m": [
+      "24",
+      "86"
+     ],
+     "p": [
+      "Bazı görevleri yürütenler genel teşkilata alınmaz: hâkim ve savcılar, müfettişler, polisler, gümrük muhafazanın silahlı memurları gibi. Kendi kurumları ihtiyaç duyarsa kurum içi teşkilde çalışabilirler.",
+      "Mükellefin eğitimi yılda 72 saati geçemez ve işi aksatmayacak saatlere konur."
+     ],
+     "dikkat": "Tecil, kurum içindeki sivil savunma görevinden kurtarmaz."
+    }
+   ],
+   "temel": [
+    "Görev, yaş ve askerlik durumuna göre sayılan bir sırayla verilir.",
+    "İstisna kişinin durumundan, tecil yaptığı görevden doğar.",
+    "Gönüllüler sıraya bağlı değildir."
+   ],
+   "sinav": [
+    "İlk sıra askerlik çağı dışına çıkmış ve 51 yaşını doldurmamış erkeklerdir (m.3).",
+    "Listeler kadro ihtiyacının % 50 fazlasıyla istenir; muhtar en geç 30 gün içinde verir (m.4).",
+    "Teşkillere % 15 yedekle ayrılır (m.9).",
+    "Yoklama ve muayene kurulu üç kişidir (m.5).",
+    "Mükellefler her yıl yoklama yaptırır; 5 yılda bir yeniden belirlenir (m.13, m.17).",
+    "Eğitim yılda 72 saati geçemez (m.86).",
+    "Gümrük muhafaza teşkilatındaki silahlı memurlar tecil edilenler arasındadır (m.24)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Sıra, askere gitmesi beklenmeyenlerden başlar. Amaç sivil savunmanın silahlı kuvvetlerin insan kaynağını tüketmemesidir."
+    },
+    {
+     "m": "24",
+     "p": "Tecil edilen kişi genel teşkilata alınmaz, ama kendi kurumunun sivil savunma hizmetinde görevlendirilebilir."
+    },
+    {
+     "m": "19",
+     "p": "Olağan durumda çağrı beklenir. Olağanüstü hâl ya da seferberlik ilan edilince mükellef ayrıca çağrı beklemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İstisna ve tecil",
+     "basliklar": [
+      "Ölçüt",
+      "İstisna",
+      "Tecil"
+     ],
+     "satirlar": [
+      [
+       "Dayandığı şey",
+       "Sağlık, ebelik, gebelik ya da bakım yükü",
+       "Yapılan görev"
+      ],
+      [
+       "Örnek",
+       "12 yaşına kadar çocuğu olan kadın",
+       "Hâkim, polis, silahlı gümrük muhafaza memuru"
+      ],
+      [
+       "Kendi kurumunun hizmeti",
+       "Mükellef değildir",
+       "Alınabilir"
+      ]
+     ]
+    },
+    {
+     "ad": "Akılda tutulacak sayılar",
+     "basliklar": [
+      "Sayı",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "% 50",
+       "Muhtardan istenen listedeki fazlalık"
+      ],
+      [
+       "% 15",
+       "Teşkillerdeki yedek"
+      ],
+      [
+       "30 gün",
+       "Muhtarın listeyi verme süresi"
+      ],
+      [
+       "5 yıl",
+       "Yeniden belirleme aralığı"
+      ],
+      [
+       "72 saat",
+       "Yıllık eğitimin üst sınırı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "",
+     "alinti": "askerlik çağı dışına çıkmış ve 51 yaşını doldurmamış erkekler",
+     "anlam": "İlk sıra."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "en geç 30 gün içinde vermeğe",
+     "anlam": "Muhtarın süresi."
+    },
+    {
+     "m": "19",
+     "f": "",
+     "alinti": "ayrıca tebligat beklemeden derhal belirli yerlerdeki görevleri başına giderler",
+     "anlam": "İlan hâlinde."
+    },
+    {
+     "m": "86",
+     "f": "",
+     "alinti": "yılda 72 saati (9 gün) geçemez",
+     "anlam": "Eğitim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "savunmayukum-yukum-k1",
+     "deste": "oran",
+     "on": "Teşkillere ayrılan yedek oranı nedir?",
+     "arka": "% 15",
+     "m": "9"
+    },
+    {
+     "id": "savunmayukum-yukum-k2",
+     "deste": "oran",
+     "on": "Muhtardan istenen liste ihtiyacın ne kadar fazlasıdır?",
+     "arka": "% 50",
+     "m": "4"
+    },
+    {
+     "id": "savunmayukum-yukum-k3",
+     "deste": "sure",
+     "on": "Muhtar listeyi kaç günde verir?",
+     "arka": "En geç 30 gün",
+     "m": "4"
+    },
+    {
+     "id": "savunmayukum-yukum-k4",
+     "deste": "sure",
+     "on": "Mükellefler kaç yılda bir yeniden belirlenir?",
+     "arka": "5 yılda bir",
+     "m": "17"
+    },
+    {
+     "id": "savunmayukum-yukum-k5",
+     "deste": "sure",
+     "on": "Yıllık eğitim en çok kaç saattir?",
+     "arka": "72 saat",
+     "m": "86"
+    },
+    {
+     "id": "savunmayukum-yukum-k6",
+     "deste": "kavram",
+     "on": "Gönüllüler sıraya bağlı mıdır?",
+     "arka": "Hayır",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Mükelleflikten göreve",
+    "adimlar": [
+     {
+      "ad": "Liste",
+      "ayrinti": "Muhtardan, % 50 fazlasıyla"
+     },
+     {
+      "ad": "Yoklama ve muayene",
+      "ayrinti": "Üç kişilik kurul"
+     },
+     {
+      "ad": "Ayırma",
+      "ayrinti": "Teşkillere, % 15 yedekle"
+     },
+     {
+      "ad": "Belge",
+      "ayrinti": "Fotoğraflı görev belgesi"
+     },
+     {
+      "ad": "Yıllık yoklama",
+      "ayrinti": "Her yıl"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Listede yüzde 50, yedekte yüzde 15."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İstisna kişiye, tecil göreve bakar."
+    }
+   ],
+   "tuzak": [
+    "Tecil edilen kişi kendi kurumunda görev alabilir.",
+    "% 50 ile % 15 karıştırılır: ilki liste, ikincisi yedektir.",
+    "Bakım yükü olan çocukta yaş sınırı, çocuk hasta ya da sakatsa aranmaz."
+   ]
+  },
+  {
+   "id": "tahliye",
+   "ad": "Tahliye, seyrekleştirme ve planlama",
+   "dk": 30,
+   "maddeler": [
+    "26",
+    "28",
+    "35",
+    "38",
+    "39",
+    "40",
+    "43",
+    "47",
+    "48",
+    "53",
+    "55",
+    "60",
+    "61",
+    "62",
+    "63",
+    "67",
+    "68",
+    "74",
+    "75",
+    "81",
+    "82"
+   ],
+   "amac": "Tahliye ile seyrekleştirmeyi ayırmak, hangi kurumun plan yapacağını ve planı kimin onaylayacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "Tahliye",
+     "m": [
+      "26",
+      "28",
+      "38"
+     ],
+     "p": [
+      "Tehlikeli bölgedeki halk ve taşınabilir milli servet daha güvenli bölgeye taşınır. Amaç hem can kaybını azaltmak hem servetin düşman eline geçmesini önlemektir.",
+      "Bölgeleri İçişleri Bakanlığının teklifi üzerine Milli Güvenlik Kurulu belirler. Kesinleşen planın uygulanması için ayrıca karar gerekir."
+     ]
+    },
+    {
+     "b": "Yakın tahliye ve kabul sınırı",
+     "m": [
+      "35",
+      "47",
+      "48"
+     ],
+     "p": [
+      "Hassas bölgeden çıkanlar kendi il ya da ilçelerinin çevresine gönderilirse buna yakın tahliye denir.",
+      "Kabul bölgesine gönderilecek nüfus oradaki mevcut nüfusu aşamaz. Süresinde çıkmayanı, en büyük mülki amirin emriyle zabıta çıkarır."
+     ],
+     "ornek": "Nüfusu 4.000 olan bir yere en çok 4.000 kişi yerleştirilebilir."
+    },
+    {
+     "b": "Seyrekleştirme",
+     "m": [
+      "39",
+      "40",
+      "43"
+     ],
+     "p": [
+      "Kalabalık bölgelerdeki halkın bir kısmı şehrin kenarına ve yakın köylere dağıtılır. Kamu görevlileri ve ekonomik hayat için gerekli kişiler kalır.",
+      "Tahliye kararıyla birlikte ya da Milli Güvenlik Kurulunun uygun bulmasıyla daha önce uygulanır. Ani tehlikede yerel mülki amirlik doğrudan karar verebilir."
+     ]
+    },
+    {
+     "b": "Kim plan yapar?",
+     "m": [
+      "55",
+      "62",
+      "63"
+     ],
+     "p": [
+      "Planlama üçe ayrılır: genel ya da bölgesel, hassas bölgelere ait, daire ve müesseselere ait.",
+      "Hassas bölgede yıllık ortalama personeli yüzü geçen ya da hassas sayılan kurum plan yapar. Aynı çatı altındaki kurumlar personel sayısına bakılmadan birlikte planlanır."
+     ],
+     "dikkat": "İlgili bakanlık ya da valilik, bu ölçütleri karşılamayan bazı kurumları da planlamaya alabilir."
+    },
+    {
+     "b": "Sorumlular ve onay",
+     "m": [
+      "53",
+      "60",
+      "61",
+      "67",
+      "68"
+     ],
+     "p": [
+      "İlde vali, ilçede kaymakam, köyde muhtar, kurumda en büyük amir ya da sahip sorumludur. Kurumda sivil savunma amirliğini, varsa sivil savunma uzmanı yürütür.",
+      "Bakanlığın planını bakanlık onaylar. Taşrada personeli ikiyüzü geçen kuruluşun planı valiliğin uygun görmesinden sonra bakanlığa, diğer kuruluşların planı valiliğe gider."
+     ]
+    },
+    {
+     "b": "Halk öğretimi ve tatbikat",
+     "m": [
+      "74",
+      "75",
+      "81",
+      "82"
+     ],
+     "p": [
+      "Halk öğretimi 15 yaşından yukarısını kapsar, yılda en az 10 saattir ve çağrılanın katılması zorunludur.",
+      "Genel tatbikat bütün yurdu, kısmi tatbikat bir ya da birkaç ili, ilçeyi veya servisi, özel tatbikat yalnız bir kurumu kapsar. Kurum özel tatbikatını önceden mülki amirliğe bildirir."
+     ]
+    }
+   ],
+   "temel": [
+    "Tahliye bölgeyi boşaltır, seyrekleştirme yoğunluğu azaltır.",
+    "Kurumda planın sorumlusu en büyük amirdir.",
+    "Tatbikat genel, kısmi ve özel olarak yapılır."
+   ],
+   "sinav": [
+    "Tahliye edilen yere tahliye bölgesi, gidilen yere kabul bölgesi denir (m.28).",
+    "Tahliye bölgelerini, İçişleri Bakanlığının teklifi üzerine Milli Güvenlik Kurulu belirler (m.28).",
+    "Kabul bölgesine gönderilecek nüfus oradaki nüfusun bir katını geçemez (m.47).",
+    "Hassas bölgede yıllık ortalama personeli yüzden fazla olan kurum plan yapmakla yükümlüdür (m.62).",
+    "Sivil savunma uzmanı olan kurumda sivil savunma amirliğini uzman yürütür (m.67).",
+    "Hassas olmayan ilçenin planını valilik onaylar (m.61).",
+    "Halk öğretimi yılda en az 10 saattir (m.75)."
+   ],
+   "analiz": [
+    {
+     "m": "40",
+     "p": "Seyrekleştirmede hizmeti yürüten görevliler kalır; önce çocuklar, çocuklu kadınlar, hastalar ve yaşlılar çıkarılır."
+    },
+    {
+     "m": "43",
+     "p": "Kural merkezden gelen emirdir. Ani tehlikede yerel mülki amirlik beklemeden seyrekleştirme yapabilir."
+    },
+    {
+     "m": "63",
+     "p": "Aynı çatı altındaki farklı kurumlar, personel sayısına bakılmadan ortak planla çalışır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tahliye ve seyrekleştirme",
+     "basliklar": [
+      "Ölçüt",
+      "Tahliye",
+      "Seyrekleştirme"
+     ],
+     "satirlar": [
+      [
+       "Amaç",
+       "Halkı ve milli serveti güvenli bölgeye taşımak",
+       "Nüfus yoğunluğunu ve kaybı azaltmak"
+      ],
+      [
+       "Kapsam",
+       "Tamamen ya da kısmen boşaltma",
+       "Halkın bir kısmını yakın yerlere dağıtma"
+      ],
+      [
+       "Gidilen yer",
+       "Kabul bölgesi",
+       "Şehrin kenarı ve yakın köyler"
+      ]
+     ]
+    },
+    {
+     "ad": "Planı kim onaylar?",
+     "basliklar": [
+      "Plan",
+      "İnceleyip onaylayan"
+     ],
+     "satirlar": [
+      [
+       "İl ve hassas ilçe",
+       "Sivil Savunma Genel Müdürlüğü"
+      ],
+      [
+       "Hassas olmayan ilçe",
+       "Valilik"
+      ],
+      [
+       "Bakanlık, bağlı ve ilgili kuruluş",
+       "Bakanlık"
+      ],
+      [
+       "İl ve ilçede personeli ikiyüzden fazla kuruluş",
+       "Valilik uygun görüşünden sonra bakanlık"
+      ],
+      [
+       "Diğer kuruluşlar ve özel sektör",
+       "Valilik"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "39",
+     "f": "",
+     "alinti": "zayiatı azaltmak için yapılır",
+     "anlam": "Seyrekleştirmenin amacı."
+    },
+    {
+     "m": "47",
+     "f": "",
+     "alinti": "o yerlerde mevcut nüfusun bir katını geçemez",
+     "anlam": "Kabul sınırı."
+    },
+    {
+     "m": "53",
+     "f": "",
+     "alinti": "bunların en büyük amirleri, sahipleri veya yetkili temsil organları görevli ve sorumludurlar",
+     "anlam": "Kurumda sorumlu."
+    },
+    {
+     "m": "67",
+     "f": "",
+     "alinti": "bu uzman tarafından yürütülür",
+     "anlam": "Uzman varsa."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "savunmayukum-tahliye-k1",
+     "deste": "kavram",
+     "on": "Tahliye edilenlerin gönderildiği yere ne denir?",
+     "arka": "Kabul bölgesi",
+     "m": "28"
+    },
+    {
+     "id": "savunmayukum-tahliye-k2",
+     "deste": "sayi",
+     "on": "Hassas bölgede plan yükümlülüğü hangi personel sayısından sonra başlar?",
+     "arka": "Yıllık ortalama yüzden fazla",
+     "m": "62"
+    },
+    {
+     "id": "savunmayukum-tahliye-k3",
+     "deste": "sure",
+     "on": "Halk öğretimi yılda en az kaç saattir?",
+     "arka": "10 saat",
+     "m": "75"
+    },
+    {
+     "id": "savunmayukum-tahliye-k4",
+     "deste": "kavram",
+     "on": "Yalnız bir kurumu kapsayan tatbikata ne denir?",
+     "arka": "Özel tatbikat",
+     "m": "81"
+    },
+    {
+     "id": "savunmayukum-tahliye-k5",
+     "deste": "sure",
+     "on": "Genel tatbikat en az ne kadar önce bildirilir?",
+     "arka": "Bir ay",
+     "m": "82"
+    },
+    {
+     "id": "savunmayukum-tahliye-k6",
+     "deste": "makam",
+     "on": "Hassas olmayan ilçenin planını kim onaylar?",
+     "arka": "Valilik",
+     "m": "61"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Tatbikat türleri",
+    "gruplar": [
+     {
+      "ad": "Genel",
+      "ogeler": [
+       {
+        "ad": "Bütün yurt",
+        "ayrinti": "Bakanlık direktifiyle, en az bir ay önce bilgi verilir"
+       }
+      ]
+     },
+     {
+      "ad": "Kısmi",
+      "ogeler": [
+       {
+        "ad": "İl, ilçe ya da servis",
+        "ayrinti": "Mülki amirin teklifi ve Bakanlık onayıyla da olur"
+       }
+      ]
+     },
+     {
+      "ad": "Özel",
+      "ogeler": [
+       {
+        "ad": "Daire ve fabrika",
+        "ayrinti": "Önceden mülki amirliğe bildirilir"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Tahliye boşaltır, seyrekleştirme azaltır."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Yüzden fazla personel plan yapar."
+    }
+   ],
+   "tuzak": [
+    "Seyrekleştirmede herkes çıkarılmaz.",
+    "Uzman varsa amir başka birini görevlendirmez, işi uzman yürütür.",
+    "Tüzük eski kurum adlarını taşır; sivil savunma görevleri bugün AFAD tarafından yürütülür."
+   ]
+  }
+ ]
+}

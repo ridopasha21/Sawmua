@@ -1,0 +1,511 @@
+{
+ "id": "ihrpasaport",
+ "ad": "İhracatçılara Hususi Damgalı Pasaport Verilmesi (2017/9962 sayılı Karar)",
+ "kisa": "İhracatçı Pasaportu",
+ "belge": "bkk-2017-9962",
+ "aciklama": "İhracat tutarı ve kişi sayısı, başvuru yolu, sorumluluk, pasaportun iadesi.",
+ "konular": [
+  {
+   "id": "sart",
+   "ad": "Kimler, kaç pasaport alabilir?",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "amac": "Hususi damgalı pasaport için ihracat tutarını, kişi sayısını ve kişide aranan şartları bilmek.",
+   "anlatim": [
+    {
+     "b": "Amaç ve temel ölçü",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "Karar, belirli tutarda ihracat yapan firmaların yetkililerine hususi damgalı pasaport verilmesini düzenler. Ölçü son üç takvim yılının yıllık ortalama ihracatıdır.",
+      "Mal ihracatı da hizmet ihracatı da sayılır."
+     ],
+     "ornek": "Üç yılda 300 bin, 600 bin ve 900 bin dolar ihracat yapan firmanın ortalaması 600 bin dolardır; alt sınırı geçer."
+    },
+    {
+     "b": "Kaç kişi alabilir?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Ortalaması 500 bin dolar ile 10 milyon dolar arasındaki firma bir yetkili için pasaport isteyebilir. 10, 25, 50 ve 100 milyon dolar eşikleri aşıldıkça sayı birer artar; en çok beştir.",
+      "Eşikteki tutar alt dilime girer."
+     ],
+     "ornek": "Ortalaması 30 milyon dolar olan firmanın üç yetkilisi pasaport alabilir."
+    },
+    {
+     "b": "Kişide aranan şartlar",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Kasten işlenen suçtan bir yıl ya da daha fazla hapis cezası almış olan ile zimmet, rüşvet, sahtecilik, kaçakçılık gibi suçlardan mahkûm olan pasaport alamaz. Bazı hâllerde af da engeli kaldırmaz.",
+      "Devletin güvenliğine karşı faaliyette bulunduğuna karar verilen yapılarla bağlantı da engeldir."
+     ],
+     "dikkat": "Pasaport verilmesi “verilebilir” diye düzenlenmiştir; şartlar ayrıca incelenir."
+    },
+    {
+     "b": "Firmaların belirlenmesi",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Mal ihracatı yapan firmaları Bakanlık resmî istatistiklerden belirler ve 15 Şubat’a kadar bildirir. Hizmet ihracatının belgelenmesini de Bakanlık düzenler.",
+      "Serbest bölgedeki firmanın yurt dışı satışı hesaba katılır. Yurt içinden getirilip işlenmeden satılan mal katılmaz."
+     ]
+    },
+    {
+     "b": "Firma yetkilisi kimdir?",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Firmanın sahibi, ortağı ya da çalışanı olabilir. Ortak bir şirketse o şirketin sahibi, ortağı ya da çalışanı da yararlanabilir. Eş ve çocuklar bu Karara dayanarak pasaport alamaz."
+     ]
+    }
+   ],
+   "temel": [
+    "Ölçü, son üç takvim yılının yıllık ortalama ihracatıdır.",
+    "Pasaport dört yıl süreyle verilebilir.",
+    "Eş ve çocuklara bu Karar uyarınca hususi pasaport verilmez."
+   ],
+   "sinav": [
+    "Alt sınır 500 bin ABD dolarıdır (m.5).",
+    "Dilimler 10, 25, 50 ve 100 milyon dolardır; kişi sayısı 1’den 5’e çıkar (m.5).",
+    "Mal ihracatçıları her yıl 15 Şubat’a kadar bildirilir (m.6).",
+    "Firma sahibi, ortağı ya da çalışanı pasaport alabilir (m.7).",
+    "Serbest bölgeden yurt dışına satış sayılır; yurt içinden getirilip işlenmeden satılan sayılmaz (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Sınırdaki tutar alt dilimde kalır. Ortalaması tam 10 milyon dolar olan firma bir pasaport alır; 10 milyonu aşan iki alır."
+    },
+    {
+     "m": "6",
+     "p": "Mal ihracatında firmanın ayrıca liste vermesi gerekmez, resmî istatistik esas alınır. Hizmet ihracatının nasıl belgeleneceğini Bakanlık belirler."
+    },
+    {
+     "m": "4",
+     "p": "Kaçakçılık ve sahtecilik gibi suçlarda ceza affa uğramış olsa bile engel sürer."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İhracata göre kişi sayısı",
+     "basliklar": [
+      "Yıllık ortalama ihracat (ABD doları)",
+      "Yetkili sayısı"
+     ],
+     "satirlar": [
+      [
+       "500 bin - 10 milyon",
+       "1"
+      ],
+      [
+       "10 milyon üzeri - 25 milyon",
+       "2"
+      ],
+      [
+       "25 milyon üzeri - 50 milyon",
+       "3"
+      ],
+      [
+       "50 milyon üzeri - 100 milyon",
+       "4"
+      ],
+      [
+       "100 milyon üzeri",
+       "5"
+      ]
+     ]
+    },
+    {
+     "ad": "Karıştırılan noktalar",
+     "basliklar": [
+      "Soru",
+      "Cevap"
+     ],
+     "satirlar": [
+      [
+       "Hangi yıllar?",
+       "Son üç takvim yılı"
+      ],
+      [
+       "Toplam mı, ortalama mı?",
+       "Yıllık ortalama"
+      ],
+      [
+       "Eş ve çocuklar?",
+       "Verilmez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "dört yıl süreyle hususi damgalı pasaport verilebilir",
+     "anlam": "Süre."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "yıllık ortalama ihracatı 500 bin ABD Doları",
+     "anlam": "Alt sınır."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "her yılın 15 Şubat tarihine kadar",
+     "anlam": "Bildirim."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "eş ve çocuklarına hususi damgalı pasaport verilmez",
+     "anlam": "Aile."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihrpasaport-sart-k1",
+     "deste": "sure",
+     "on": "Pasaport kaç yıl süreyle verilebilir?",
+     "arka": "Dört yıl",
+     "m": "4"
+    },
+    {
+     "id": "ihrpasaport-sart-k2",
+     "deste": "sayi",
+     "on": "Alt sınır nedir?",
+     "arka": "500 bin ABD doları",
+     "m": "5"
+    },
+    {
+     "id": "ihrpasaport-sart-k3",
+     "deste": "sayi",
+     "on": "100 milyon doların üzerinde kaç kişi alabilir?",
+     "arka": "5",
+     "m": "5"
+    },
+    {
+     "id": "ihrpasaport-sart-k4",
+     "deste": "sure",
+     "on": "Mal ihracatçıları ne zamana kadar bildirilir?",
+     "arka": "15 Şubat",
+     "m": "6"
+    },
+    {
+     "id": "ihrpasaport-sart-k5",
+     "deste": "kavram",
+     "on": "Ölçü alınan tutar nedir?",
+     "arka": "Son üç yılın yıllık ortalaması",
+     "m": "4"
+    },
+    {
+     "id": "ihrpasaport-sart-k6",
+     "deste": "kavram",
+     "on": "Firma çalışanı alabilir mi?",
+     "arka": "Alabilir",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "İhracat arttıkça kişi sayısı",
+    "katlar": [
+     {
+      "ad": "5 kişi",
+      "ayrinti": "100 milyon dolar üzeri"
+     },
+     {
+      "ad": "4 kişi",
+      "ayrinti": "50 milyon üzeri - 100 milyon"
+     },
+     {
+      "ad": "3 kişi",
+      "ayrinti": "25 milyon üzeri - 50 milyon"
+     },
+     {
+      "ad": "2 kişi",
+      "ayrinti": "10 milyon üzeri - 25 milyon"
+     },
+     {
+      "ad": "1 kişi",
+      "ayrinti": "500 bin - 10 milyon"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "10, 25, 50, 100: her eşik bir kişi ekler."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Üç yılın ortalaması, dört yılın pasaportu."
+    }
+   ],
+   "tuzak": [
+    "Eski kaynaklarda alt sınır 1 milyon dolar, süre iki yıl yazar; ikisi de değişti.",
+    "Üç yılın toplamı değil yıllık ortalaması alınır.",
+    "Pasaport firmaya değil firma yetkilisine verilir."
+   ]
+  },
+  {
+   "id": "usul",
+   "ad": "Başvuru, sorumluluk ve iade",
+   "dk": 20,
+   "maddeler": [
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Talep formunun yolunu ve şart kaybında yapılacakları bilmek.",
+   "anlatim": [
+    {
+     "b": "Formun hazırlanması",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Başvuran formu eksiksiz doldurur ve imzalar; firmayı temsile yetkili kişi de imzalar. Yetkileri gösteren belgeler eklenir."
+     ]
+    },
+    {
+     "b": "İki ayrı kontrol",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "İhracatçı birliği belgeleri inceler, genel sekreter ya da yetkilendirdiği yardımcısı imzalar. Bölge müdürlüğü bilgilerin tam olduğuna ve kişi sayısının aşılmadığına bakar, formu onaylar.",
+      "Onaylı formla başvuru şahsen yapılır."
+     ],
+     "ornek": "İki kişilik hakkı olan firmanın iki yetkilisi pasaport taşıyorsa üçüncü form bölge müdürlüğünde onaylanmaz."
+    },
+    {
+     "b": "Yanlış beyan",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Eksik, yanlış ya da yanıltıcı beyandan formu imzalayan başvuran, firma temsilcisi ve ihracatçı birliği imza yetkilisi sorumludur."
+     ]
+    },
+    {
+     "b": "Şart kaybedilirse",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Pasaport sahibi şartlardan birini kaybederse pasaportu derhal geri verir. Firma bölge müdürlüğüne, bölge müdürlüğü il nüfus ve vatandaşlık müdürlüğüne bildirir; pasaport orada iptal edilir."
+     ],
+     "ornek": "Firmadan ayrılan çalışan, pasaportunun süresi bitmemiş olsa da geri vermelidir."
+    },
+    {
+     "b": "Dört yıllık yaptırım",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "İade etmeyen kişiye dört yıl hususi pasaport verilmez. Kayıp nedeni suçtan mahkûmiyet ya da Kararın 4 üncü maddesindeki koşulların ihlaliyse, bildirimde bulunmayan öbür firma yetkilileri de aynı sonuçla karşılaşır.",
+      "Neden yalnız işten ayrılma gibi yetkili sıfatının kaybıysa yaptırım yalnız ilgili kişiyedir."
+     ],
+     "dikkat": "Bu ayrım 2025 değişikliğiyle geldi; eski kaynaklar bütün yetkilileri birlikte sayar."
+    }
+   ],
+   "temel": [
+    "Form önce ihracatçı birliğine, sonra bölge müdürlüğüne gider.",
+    "Başvuru şahsen yapılır.",
+    "Şartını kaybeden pasaportu derhal iade eder."
+   ],
+   "sinav": [
+    "Formu başvuran ve firmayı temsile yetkili kişi imzalar (m.8).",
+    "İhracatçı birliğinde genel sekreter ya da yetkilendirdiği yardımcısı imzalar (m.8).",
+    "Bölge müdürlüğünde bölge müdürü, yardımcısı ya da şube müdürü onaylar (m.8).",
+    "Pasaportu il nüfus ve vatandaşlık müdürlüğü iptal eder (m.10).",
+    "İade etmeyene dört yıl hususi pasaport verilmez (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "İki kontrol vardır: birlik kişinin gerçekten firma yetkilisi olduğuna, bölge müdürlüğü ayrıca kişi sayısının aşılmadığına bakar."
+    },
+    {
+     "m": "10",
+     "p": "Yalnız işten ayrılan kişi pasaportu geri vermezse yaptırım o kişiyedir. Suç ya da Karardaki şartın ihlali varsa bildirmeyen firma yetkilileri de etkilenir."
+    },
+    {
+     "m": "9",
+     "p": "Yanlış beyanda sorumluluk yalnız başvuranda değildir; formu imzalayan firma temsilcisi ve birlik görevlisi de sorumludur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Formu kim imzalar, kim onaylar?",
+     "basliklar": [
+      "Aşama",
+      "Kişi"
+     ],
+     "satirlar": [
+      [
+       "Firma",
+       "Başvuran ve firmayı temsile yetkili kişi"
+      ],
+      [
+       "İhracatçı birliği",
+       "Genel sekreter ya da yetkilendirdiği yardımcısı"
+      ],
+      [
+       "Bölge müdürlüğü",
+       "Bölge müdürü, yardımcısı ya da şube müdürü"
+      ]
+     ]
+    },
+    {
+     "ad": "Şart kaybedilince",
+     "basliklar": [
+      "Kim?",
+      "Ne yapar?"
+     ],
+     "satirlar": [
+      [
+       "Pasaport sahibi",
+       "Derhal iade eder"
+      ],
+      [
+       "Firma",
+       "Bölge müdürlüğüne bildirir"
+      ],
+      [
+       "Bölge müdürlüğü",
+       "Nüfus müdürlüğüne derhal bildirir"
+      ],
+      [
+       "İl nüfus ve vatandaşlık müdürlüğü",
+       "İptal eder"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "4",
+     "alinti": "gerekli diğer belgelerle birlikte şahsen yapılır",
+     "anlam": "Başvuru."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "pasaportunu derhal iade etmekle yükümlüdür",
+     "anlam": "İade."
+    },
+    {
+     "m": "10",
+     "f": "3",
+     "alinti": "ilgili kişiye dört yıl müddetle hususi damgalı pasaport verilmez",
+     "anlam": "Yaptırım."
+    },
+    {
+     "m": "8",
+     "f": "5",
+     "alinti": "Bakanlık yetkilidir",
+     "anlam": "Usul ve esaslar."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihrpasaport-usul-k1",
+     "deste": "makam",
+     "on": "Talep formu önce nereye sunulur?",
+     "arka": "İhracatçı birliğine",
+     "m": "8"
+    },
+    {
+     "id": "ihrpasaport-usul-k2",
+     "deste": "makam",
+     "on": "Formu kim onaylar?",
+     "arka": "Bölge müdürlüğü yetkilisi",
+     "m": "8"
+    },
+    {
+     "id": "ihrpasaport-usul-k3",
+     "deste": "makam",
+     "on": "Pasaportu kim iptal eder?",
+     "arka": "İl nüfus ve vatandaşlık müdürlüğü",
+     "m": "10"
+    },
+    {
+     "id": "ihrpasaport-usul-k4",
+     "deste": "sure",
+     "on": "İade etmeyene kaç yıl pasaport verilmez?",
+     "arka": "Dört yıl",
+     "m": "10"
+    },
+    {
+     "id": "ihrpasaport-usul-k5",
+     "deste": "kavram",
+     "on": "Başvuru vekille yapılır mı?",
+     "arka": "Karar şahsen başvuru ister",
+     "m": "8"
+    },
+    {
+     "id": "ihrpasaport-usul-k6",
+     "deste": "sure",
+     "on": "Şartını kaybeden ne zaman iade eder?",
+     "arka": "Derhal",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Talep formunun yolu",
+    "adimlar": [
+     {
+      "ad": "Firma",
+      "ayrinti": "Doldurulur, imzalanır"
+     },
+     {
+      "ad": "İhracatçı birliği",
+      "ayrinti": "İncelenir, imzalanır"
+     },
+     {
+      "ad": "Bölge müdürlüğü",
+      "ayrinti": "Kişi sayısı kontrol edilir, onaylanır"
+     },
+     {
+      "ad": "Başvuru",
+      "ayrinti": "Şahsen yapılır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Firma, birlik, bölge, başvuru."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Dört yıl pasaport, iade etmezsen dört yıl yok."
+    }
+   ],
+   "tuzak": [
+    "Eski metindeki on beş günlük iade süresi kalktı; iade derhal yapılır.",
+    "İptali emniyet müdürlüğü değil il nüfus ve vatandaşlık müdürlüğü yapar.",
+    "İhracatçı birliği onaylamaz, imzalar; onay bölge müdürlüğündedir."
+   ]
+  }
+ ]
+}

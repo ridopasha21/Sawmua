@@ -1,0 +1,559 @@
+{
+ "id": "btb",
+ "ad": "Bağlayıcı Tarife Bilgisi Tebliği (Tarife Seri No: 14)",
+ "kisa": "BTB",
+ "belge": "9.5.21559",
+ "aciklama": "Bağlayıcı tarife bilgisine başvuru, heyet kararı, bağlayıcılık, geçerlilik süresi ve iptal.",
+ "konular": [
+  {
+   "id": "basvuru",
+   "ad": "BTB başvurusu ve kararı",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "13",
+    "14"
+   ],
+   "amac": "Bağlayıcı tarife bilgisinin kime, nasıl ve ne kadar sürede verildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden önceden sorulur?",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Tarife kodu; vergi oranını, gözetimi, yasağı ve istenecek belgeyi belirler. Kod gümrükte tartışılırsa mal bekler, belki ceza çıkar. BTB bu tartışmayı eşya gelmeden bitirir.",
+      "İdare de kazanır: tartışmaya giden zaman, riskli eşyanın muayenesine kalır."
+     ]
+    },
+    {
+     "b": "Kim, nereye başvurur?",
+     "m": [
+      "4",
+      "7",
+      "11"
+     ],
+     "p": [
+      "Başvuru elektronik olarak veya formla yapılır. Her bölge müdürlüğü BTB vermez; tebliğ altı bölgeyi sayar.",
+      "Eşya ayrıntılı tarif edilir: bileşimi, üretim biçimi, kullanım yeri. Numune, fotoğraf veya katalog eklenir. Gizli kalması istenen bilgi varsa ayrıca belirtilir."
+     ],
+     "dikkat": "Bakanlık yetkilendireceği bölgeleri değiştirebilir. Bu liste tebliğin yürürlükteki metnindendir."
+    },
+    {
+     "b": "Tek eşya, tek başvuru",
+     "m": [
+      "7",
+      "9"
+     ],
+     "p": [
+      "Bir başvuruda bir kalem eşya bulunur. Aynı eşya için iki kez başvurmak da yasaktır. Neden? Yoksa kişi, istediği kodu bulana kadar bölge bölge dolaşabilirdi.",
+      "İkinci BTB fark edilirse o eşya için verilmiş bütün BTB’ler baştan hükümsüz sayılır ve usulsüzlük cezası uygulanır."
+     ],
+     "ornek": "Firma aynı eşya için önce İstanbul’dan, bir yıl sonra Ege’den BTB aldı. İkisi de verildikleri günden itibaren hükümsüzdür; yalnız ikincisi değil."
+    },
+    {
+     "b": "Heyet nasıl karar verir?",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Beş kişilik heyet; tarife cetveline, izahnamelere, Dünya Gümrük Örgütü görüşlerine ve eski BTB’lere bakar. Benzer eşyada geçerli bir BTB’den ayrılmak istiyorsa önce Bakanlığa sorar. Böylece aynı eşya iki ilde iki kod almaz.",
+      "Sonuç üç ay içinde çıkmayacaksa başvurana neden ve ek süre bildirilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Bir eşyanın tarife kodundan emin olmayan kişi, eşya gelmeden gümrüğe sorabilir.",
+    "Gümrük yazılı bir karar verir. Bu karara BTB denir.",
+    "Karar ücretsizdir ama tahlil gerekiyorsa masrafını isteyen öder."
+   ],
+   "sinav": [
+    "BTB, yazılı veya elektronik talep üzerine verilen idari karardır (m.4).",
+    "Altı bölge müdürlüğü verir: İstanbul, Ege, Orta Anadolu, Orta Akdeniz, Doğu Marmara ve Uludağ (m.4).",
+    "Bir başvuru yalnız bir kalem eşya için yapılır (m.9).",
+    "Heyet beş kişidir: başkan bölge müdür yardımcısı, bir gümrük veya şube müdürü ve üç muayene memuru (m.13).",
+    "Üç ayda sonuçlanamayacaksa gecikme nedeni ve ek süre bildirilir (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Aynı kişi aynı eşya için bir kez başvurur. İkinci BTB çıkarsa bütün BTB’ler baştan hükümsüz olur ve 241 inci maddenin birinci fıkrası uygulanır."
+    },
+    {
+     "m": "5",
+     "p": "Tahlil ücreti yatırılmazsa başvuru reddedilir."
+    },
+    {
+     "m": "13",
+     "p": "Benzer eşyada geçerli bir BTB’den farklı düşünen heyet, karar vermeden önce Bakanlığa sorar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Ücretsiz ne, ücretli ne?",
+     "basliklar": [
+      "Kalem",
+      "Kim öder?"
+     ],
+     "satirlar": [
+      [
+       "BTB’nin kendisi",
+       "Ücretsiz"
+      ],
+      [
+       "Kimyevi tahlil ve ekspertiz",
+       "Başvuran"
+      ],
+      [
+       "Numunenin geri gönderilmesi",
+       "Başvuran"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "BTB, talep edene ücretsiz olarak verilir",
+     "anlam": "Ücret kuralı."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "sadece bir kalem eşya için yapılır",
+     "anlam": "Başvurunun kapsamı."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "bir gümrük müdürü veya şube müdürü ve üç muayene memurundan oluşacak heyet",
+     "anlam": "Heyet."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "aynı eşya için sadece bir BTB müracaatında bulunabilir",
+     "anlam": "Tek başvuru."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "btb-basvuru-k1",
+     "deste": "kavram",
+     "on": "BTB’nin açılımı?",
+     "arka": "Bağlayıcı Tarife Bilgisi",
+     "m": "3"
+    },
+    {
+     "id": "btb-basvuru-k2",
+     "deste": "sayi",
+     "on": "BTB veren bölge müdürlüğü sayısı?",
+     "arka": "6",
+     "m": "4"
+    },
+    {
+     "id": "btb-basvuru-k3",
+     "deste": "kavram",
+     "on": "BTB ücretli mi?",
+     "arka": "Hayır; tahlil masrafı başvurana aittir",
+     "m": "5"
+    },
+    {
+     "id": "btb-basvuru-k4",
+     "deste": "sayi",
+     "on": "Bir başvuruda kaç kalem eşya?",
+     "arka": "1",
+     "m": "9"
+    },
+    {
+     "id": "btb-basvuru-k5",
+     "deste": "sayi",
+     "on": "Heyette kaç muayene memuru var?",
+     "arka": "3",
+     "m": "13"
+    },
+    {
+     "id": "btb-basvuru-k6",
+     "deste": "sure",
+     "on": "Olağan sonuçlanma süresi?",
+     "arka": "3 ay",
+     "m": "14"
+    },
+    {
+     "id": "btb-basvuru-k7",
+     "deste": "kavram",
+     "on": "Tahlil ücreti yatmazsa?",
+     "arka": "Başvuru reddedilir",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "BTB nasıl çıkar?",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "Tek kalem",
+      "ayrinti": "Elektronik ya da yazılı form ile yetkili bölge müdürlüğüne (m.7, 9)."
+     },
+     {
+      "ad": "Belge ve tahlil",
+      "sure": "Gerekirse",
+      "ayrinti": "Ek bilgi istenebilir, tahlil masrafı başvuranındır (m.5, 10)."
+     },
+     {
+      "ad": "Heyet",
+      "sure": "5 kişi",
+      "ayrinti": "İzahname, sınıflandırma kararı ve eski BTB’lere bakar (m.13)."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "3 ay",
+      "ayrinti": "Yetişmezse neden ve ek süre bildirilir (m.14)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 kalem, 5 kişi, 6 bölge, 3 ay."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Sorusu bedava, laboratuvarı paralı."
+    }
+   ],
+   "tuzak": [
+    "Başvuran ile hak sahibi farklı olabilir; temsilci başvurabilir.",
+    "Öngörülen tarife kodunu yazmak zorunlu değildir."
+   ]
+  },
+  {
+   "id": "etki",
+   "ad": "BTB’nin bağlayıcılığı ve sona ermesi",
+   "dk": 25,
+   "maddeler": [
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "amac": "BTB’nin gümrüğü ne kadar, hangi işlemlerde bağladığını ve ne zaman geçersiz olduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kimi, neyi bağlar?",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "BTB gümrük idaresini bağlar. Aynı eşya geldiğinde idare “bence kod başka” diyemez. Ama bağ yalnız tarife koduyla sınırlıdır; kıymet ve menşe ayrıca incelenir.",
+      "Karar geriye yürümez. BTB verilmeden tamamlanmış işlem için “kod yanlışmış” denilerek bu belgeye dayanılamaz.",
+      "Gelen eşyanın BTB’deki eşya olduğunu beyan sahibi kanıtlar."
+     ],
+     "ornek": "BTB 10 Mayıs’ta verildi. 2 Mayıs’ta bitmiş ithalatı bağlamaz. 12 Mayıs’ta tamamlanacak işlemi bağlar."
+    },
+    {
+     "b": "Altı yıl ve erken bitiş",
+     "m": [
+      "17",
+      "19",
+      "20"
+     ],
+     "p": [
+      "BTB altı yıl geçerlidir. Süresi dolmadan üç durumda geçerliliğini yitirir: cetvel değişir ve BTB buna uymaz, uymakla yükümlü olduğumuz Dünya Gümrük Örgütü kararı değişir veya idare iptal ya da değişikliği bildirir.",
+      "İlk iki durumda başlangıç Resmî Gazete günüdür. Üçüncüde kişinin haberi olması gerektiği için tebliğ günüdür."
+     ],
+     "ornek": "BTB 3 Haziran 2022’de verildi. Olağan süresi 3 Haziran 2028’de dolar. 1 Ocak 2027’de yayımlanan cetvel bu kodu kaldırırsa BTB o gün geçersiz olur."
+    },
+    {
+     "b": "Yanlış bilgi verilmişse",
+     "m": [
+      "19",
+      "20"
+     ],
+     "p": [
+      "Başvuran, ürünün içindeki bir maddeyi gizlemişse karar yanlış temele dayanır. Böyle bir BTB iptal edilir ve iptal, kararın verildiği tarihten itibaren sonuç doğurur."
+     ],
+     "dikkat": "Mükerrer BTB ise verildiği günden itibaren hükümsüzdür. İki sonucun başlangıcı aynı değildir."
+    },
+    {
+     "b": "Hak sahibine tanınan altı ay",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Diyelim kişi BTB’ye güvenip sözleşme imzaladı, sonra cetvel değişti. Gümrük Kanunu m.9, geçerliliğini yitiren BTB’yi altı ay daha kullanma imkânı tanır. Koşul, bağlayıcı sözleşmenin geçersizlikten önce yapılmış olmasıdır.",
+      "Bu haktan yalnız BTB’nin hak sahibi yararlanır."
+     ]
+    },
+    {
+     "b": "Karara katılmayan ne yapar?",
+     "m": [
+      "18",
+      "21"
+     ],
+     "p": [
+      "Hak sahibi Gümrük Kanunu m.242’ye göre itiraz edebilir. Menfaati bulunan başka biri de geçerli bir BTB’nin yeniden incelenmesini isteyebilir. İdare kendiliğinden de inceleyebilir."
+     ]
+    }
+   ],
+   "temel": [
+    "BTB alan kişi, gümrükte aynı eşyası için kodun değişmeyeceğini bilir.",
+    "Karar yalnız tarife kodunu bağlar; kıymeti ve menşei bağlamaz.",
+    "Mevzuat değişirse BTB süresi dolmadan da geçersiz olabilir."
+   ],
+   "sinav": [
+    "BTB altı yıl geçerlidir (m.17).",
+    "Yalnız verildiği tarihten sonra tamamlanacak işlemleri bağlar (m.16).",
+    "Eşyanın BTB’deki eşyayla aynı olduğunu beyan sahibi kanıtlar (m.16).",
+    "Yanlış veya eksik bilgiye dayanan BTB iptal edilir (m.19).",
+    "BTB’ye Gümrük Kanunu m.242 yoluyla itiraz edilebilir (m.21)."
+   ],
+   "analiz": [
+    {
+     "m": "15",
+     "p": "Geçersiz kalan BTB’yi, önceden yapılmış bağlayıcı sözleşme varsa altı ay daha kullanma hakkı yalnız hak sahibinindir. Bu hakkı Gümrük Kanunu m.9 verir."
+    },
+    {
+     "m": "20",
+     "p": "Cetvel değişikliğinde geçersizlik Resmî Gazete günü, iptal veya değişiklik bildiriminde tebliğ günü başlar."
+    },
+    {
+     "m": "18",
+     "p": "İnceleme üçüncü kişinin başvurusuyla da başlayabilir; bunun için menfaati bulunmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Geçersizlik ne zaman başlar?",
+     "basliklar": [
+      "Neden",
+      "Başlangıç"
+     ],
+     "satirlar": [
+      [
+       "Tarife cetveli değişti",
+       "Resmî Gazete’de yayım"
+      ],
+      [
+       "Dünya Gümrük Örgütü kararı değişti",
+       "Resmî Gazete’de yayım"
+      ],
+      [
+       "İptal veya değişiklik bildirildi",
+       "İlgiliye tebliğ"
+      ],
+      [
+       "Yanlış bilgi verilmişti",
+       "İptal kararının verildiği tarih"
+      ]
+     ]
+    },
+    {
+     "ad": "BTB neyi bağlar?",
+     "basliklar": [
+      "Konu",
+      "Bağlar mı?"
+     ],
+     "satirlar": [
+      [
+       "Tarife pozisyonu",
+       "Evet"
+      ],
+      [
+       "Gümrük kıymeti",
+       "Hayır"
+      ],
+      [
+       "Menşe",
+       "Hayır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "BTB, veriliş tarihinden itibaren 6 yıl geçerlidir",
+     "anlam": "Süre."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "yalnızca bilginin verildiği tarihten sonra tamamlanacak gümrük işlemlerine",
+     "anlam": "Zaman sınırı."
+    },
+    {
+     "m": "19",
+     "f": "2",
+     "alinti": "yanlış ve eksik bilgiye dayanan BTB iptal edilir",
+     "anlam": "İptal nedeni."
+    },
+    {
+     "m": "20",
+     "f": "3",
+     "alinti": "iptal kararının verildiği tarihten itibaren hüküm ifade eder",
+     "anlam": "İptalin başlangıcı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "btb-etki-k1",
+     "deste": "sure",
+     "on": "BTB kaç yıl geçerli?",
+     "arka": "6 yıl",
+     "m": "17"
+    },
+    {
+     "id": "btb-etki-k2",
+     "deste": "kavram",
+     "on": "BTB neyi bağlar?",
+     "arka": "Yalnız tarife pozisyonunu",
+     "m": "16"
+    },
+    {
+     "id": "btb-etki-k3",
+     "deste": "kavram",
+     "on": "Aynılığı kim kanıtlar?",
+     "arka": "Beyan sahibi",
+     "m": "16"
+    },
+    {
+     "id": "btb-etki-k4",
+     "deste": "kavram",
+     "on": "Yanlış bilgiyle alınan BTB?",
+     "arka": "İptal edilir",
+     "m": "19"
+    },
+    {
+     "id": "btb-etki-k5",
+     "deste": "kavram",
+     "on": "Cetvel değişince geçersizlik ne zaman?",
+     "arka": "Resmî Gazete’de yayımla",
+     "m": "20"
+    },
+    {
+     "id": "btb-etki-k6",
+     "deste": "kavram",
+     "on": "BTB’ye itiraz yolu?",
+     "arka": "Gümrük Kanunu m.242",
+     "m": "21"
+    },
+    {
+     "id": "btb-etki-k7",
+     "deste": "sure",
+     "on": "Sözleşmeye bağlı ek kullanım?",
+     "arka": "6 ay (Gümrük Kanunu m.9)",
+     "m": "15"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "BTB hâlâ kullanılabilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Verilişinden itibaren altı yıl doldu mu?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "BTB iptal edildi ya da değiştirildi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Tarife cetveli BTB’ye aykırı biçimde değişti mi?",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "Hayır",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "Gelen eşya BTB’deki eşyayla her bakımdan aynı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "o"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Süresi dolmuştur, kullanılamaz.",
+      "m": "17"
+     },
+     "y": {
+      "sonuc": "Kararın türüne göre tebliğ veya karar tarihinden itibaren geçersizdir.",
+      "m": "20"
+     },
+     "z": {
+      "sonuc": "Yayım tarihinden itibaren geçersizdir.",
+      "m": "20"
+     },
+     "o": {
+      "sonuc": "Gümrük, BTB’deki kodla işlem yapar.",
+      "m": "15"
+     },
+     "n": {
+      "sonuc": "BTB bu eşyayı bağlamaz.",
+      "m": "16"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "6 yıl geçerli, 6 ay ek hak."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "BTB kodu bağlar, kıymeti ve menşei bağlamaz."
+    }
+   ],
+   "tuzak": [
+    "Altı yıl mutlak değildir; cetvel değişikliği süreyi erken bitirebilir.",
+    "Başkasına ait BTB örnek olarak incelenebilir ama hak sahibine tanınan haklar başkasına geçmez."
+   ]
+  }
+ ]
+}

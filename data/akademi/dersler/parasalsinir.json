@@ -1,0 +1,281 @@
+{
+ "id": "parasalsinir",
+ "ad": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 99) (Parasal Sınırlar)",
+ "kisa": "Muhasebat Parasal Sınırlar",
+ "belge": "9.5.45020",
+ "aciklama": "Kasa, mutemet, avans ve alacak silme işlemlerinde parasal sınırların neye yaradığı.",
+ "konular": [
+  {
+   "id": "sinir",
+   "ad": "Parasal sınırların kullanıldığı işlemler",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "15"
+   ],
+   "amac": "Hangi işlemde sınır olduğunu ve sınır aşılınca kimin izin verdiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Tebliğ ne işe yarar?",
+     "m": [
+      "1",
+      "15"
+     ],
+     "p": [
+      "Birçok yönetmelik “sınırı Bakanlık belirler” der ama tutar yazmaz. Bu Tebliğ o tutarları tek yerde toplar.",
+      "İlanlarda Sıra No: 94 yazabilir. O tebliği 99 sıra numaralı Tebliğ yürürlükten kaldırmıştır. Tutarlar değiştiği için derste rakam yazılmamıştır; ekteki tablolara bakılmalıdır."
+     ],
+     "dikkat": "Eski tebliğin tablosunu ezberlemeyin."
+    },
+    {
+     "b": "Kasa ve mutemet",
+     "m": [
+      "3",
+      "5",
+      "6"
+     ],
+     "p": [
+      "Kasada bulundurulacak ve kasadan ödenecek paranın sınırı vardır. Yetmezse muhasebe birimi gerekçesiyle başvurur, Bakanlık yeni sınır belirler.",
+      "Muhasebe yetkilisi mutemedi tahsilatı en geç yedi gün içinde yatırır; tutar sınıra ulaşırsa yedi günü beklemez. Değerli kâğıt satan yetkili memurda süre on beş gündür."
+     ],
+     "ornek": "Mutemedin topladığı para üçüncü günde sınıra ulaşırsa yedinci gün beklenmez, para hemen veznesine teslim edilir."
+    },
+    {
+     "b": "Taşınır ve fatura",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Taşınır satılarak kayıttan çıkarılıyorsa sınır içindeki işleme harcama yetkilisi, sınırı aşana üst yönetici onay verir.",
+      "Özel kişilerin düzenlediği fatura kaybolursa noter onaylı örneğinin kabulünde Tebliğ’deki parasal alt sınır dikkate alınır."
+     ]
+    },
+    {
+     "b": "Avans",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Harcama yetkilisi mutemedine verilecek avansın sınırı tabloda gösterilir. Bazı idareler için ayrı sınır vardır. Bütçe kanunundaki sınır aşılmamak kaydıyla daha fazlasına ihtiyaç duyulursa gerekçeyle Bakanlıktan izin istenir."
+     ]
+    },
+    {
+     "b": "Alacak ve teminat mektubu",
+     "m": [
+      "11",
+      "12",
+      "13"
+     ],
+     "p": [
+      "Tahsili imkânsız ya da takip gideri alacağı aşan küçük tutarlar, belirlenen sınır içinde zaman aşımı beklenmeden silinebilir.",
+      "Düzenleme tarihinden on yıl geçtiği hâlde iade edilemeyen veya gelir yazılamayan teminat mektupları, sınır içinde kayıttan çıkarılıp bankaya iade edilir."
+     ],
+     "ornek": "Takibi için yapılacak posta ve icra masrafı alacaktan fazlaysa alacağın terkini gündeme gelebilir."
+    }
+   ],
+   "temel": [
+    "Tebliğ, 5018 sayılı Kanun ve ilgili mevzuatta uygulanacak parasal sınırları belirler.",
+    "Tutarlar Tebliğ’in ekindeki tablolardadır ve yenilenen tebliğle değişir.",
+    "Sıra No: 99 Tebliği, ilanlarda adı geçen Sıra No: 94 Tebliği’nin yerini almıştır."
+   ],
+   "sinav": [
+    "Kasa sınırı yetersizse muhasebe birimi gerekçeli başvurur, sınırı Bakanlık tespit eder (3).",
+    "Mutemet teklifinde son iki ayda yatırılan tutar ve tarihler yazılır (5).",
+    "Taşınırın satışla kayıttan çıkarılmasında sınır içinde harcama yetkilisi, üzerinde üst yönetici onay verir (9).",
+    "Bankaya iade edilecek eski teminat mektubunda düzenleme tarihinden on yıl geçmiş olmalıdır (12).",
+    "Kişilerden alacaklarda 3095 sayılı Kanun’a göre faiz uygulanır (13)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Mutemet topladığı parayı yedi güne kadar elinde tutabilir; tutar sınıra ulaşınca beklemeden yatırır. Amaç yüksek tutarın kasa dışında kalmasını önlemektir."
+    },
+    {
+     "m": "9",
+     "p": "Sınır burada yasak değil, onay makamını değiştiren bir eşiktir. Tutar büyüdükçe onay üst yöneticiye çıkar."
+    },
+    {
+     "m": "3",
+     "p": "Önceden özel izinle artırılmış sınır yeni Tebliğ’dekinden yüksekse uygulanmaya devam eder; yeni tebliğ onu düşürmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sınır aşılınca ne olur?",
+     "basliklar": [
+      "İşlem",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Taşınırın satışla kayıttan çıkarılması",
+       "Üst yönetici onayı"
+      ],
+      [
+       "Mutemedin topladığı para",
+       "Yedi gün beklenmeden yatırılır"
+      ],
+      [
+       "Yetkili memurun değerli kâğıt hasılatı",
+       "On beş gün beklenmeden yatırılır"
+      ],
+      [
+       "Avans ihtiyacı",
+       "Gerekçeyle Bakanlıktan izin"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "sınırlar dâhilinde ise harcama yetkilisinin, üzerinde ise ilgili üst yöneticinin onayı ile",
+     "anlam": "Onay."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "düzenlenme tarihi itibarıyla on yılı geçen",
+     "anlam": "Teminat mektubu."
+    },
+    {
+     "m": "3",
+     "f": "3",
+     "alinti": "muhasebe birimlerinin gerekçeli başvuruları üzerine Bakanlıkça",
+     "anlam": "Kasa sınırı."
+    },
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "(Sıra No: 94) (Parasal Sınırlar) yürürlükten kaldırılmıştır",
+     "anlam": "Eski tebliğ."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "parasalsinir-sinir-k1",
+     "deste": "makam",
+     "on": "Sınırı aşan taşınır satışında kim onay verir?",
+     "arka": "İlgili üst yönetici",
+     "m": "9"
+    },
+    {
+     "id": "parasalsinir-sinir-k2",
+     "deste": "sure",
+     "on": "Mutemet için beklenen azami süre?",
+     "arka": "Yedi gün",
+     "m": "5"
+    },
+    {
+     "id": "parasalsinir-sinir-k3",
+     "deste": "sure",
+     "on": "Yetkili memurlar için azami süre?",
+     "arka": "On beş gün",
+     "m": "6"
+    },
+    {
+     "id": "parasalsinir-sinir-k4",
+     "deste": "sure",
+     "on": "Bankaya iade edilecek eski teminat mektubunda aranan süre?",
+     "arka": "On yılı geçmiş olması",
+     "m": "12"
+    },
+    {
+     "id": "parasalsinir-sinir-k5",
+     "deste": "kavram",
+     "on": "Kişilerden alacaklarda hangi faiz kanunu uygulanır?",
+     "arka": "3095 sayılı Kanun",
+     "m": "13"
+    },
+    {
+     "id": "parasalsinir-sinir-k6",
+     "deste": "makam",
+     "on": "Yetersiz kasa sınırını kim yeniden belirler?",
+     "arka": "Hazine ve Maliye Bakanlığı (Muhasebat Genel Müdürlüğü)",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Parasal sınırlar nerede kullanılır?",
+    "gruplar": [
+     {
+      "ad": "Para tahsili ve kasa",
+      "ogeler": [
+       {
+        "ad": "Kasa",
+        "ayrinti": "Ödeme ve bulundurma sınırı"
+       },
+       {
+        "ad": "Mutemet",
+        "ayrinti": "Yedi gün beklemeden yatırma"
+       },
+       {
+        "ad": "Yetkili memur",
+        "ayrinti": "On beş gün beklemeden yatırma"
+       }
+      ]
+     },
+     {
+      "ad": "Harcama",
+      "ogeler": [
+       {
+        "ad": "Avans",
+        "ayrinti": "Harcama yetkilisi mutemedine"
+       },
+       {
+        "ad": "Kayıp fatura",
+        "ayrinti": "Noter onaylı örnek"
+       }
+      ]
+     },
+     {
+      "ad": "Kayıttan çıkarma",
+      "ogeler": [
+       {
+        "ad": "Taşınır",
+        "ayrinti": "Onay makamı değişir"
+       },
+       {
+        "ad": "Alacak",
+        "ayrinti": "6183 m.106 ve 5018 m.79"
+       },
+       {
+        "ad": "Teminat mektubu",
+        "ayrinti": "On yılı geçenler"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Tutar büyürse ya para hızlı yatar ya onay yukarı çıkar."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Mutemet 7 gün, yetkili memur 15 gün, teminat mektubu 10 yıl."
+    }
+   ],
+   "tuzak": [
+    "Tutarlar yenilenen tebliğle değişir; sınavdan önce ekteki güncel tabloya bakın.",
+    "Mutemet süresi yedi, değerli kâğıt satan yetkili memurun süresi on beş gündür.",
+    "Yeni tebliğ, daha yüksek özel izinleri kendiliğinden düşürmez."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,896 @@
+{
+ "id": "6502",
+ "ad": "Tüketicinin Korunması Hakkında Kanun",
+ "kisa": "6502 Tüketici",
+ "belge": "1.5.6502",
+ "aciklama": "Ayıplı mal, cayma hakkı, garanti, reklam ve tüketici hakem heyeti.",
+ "konular": [
+  {
+   "id": "ayip",
+   "ad": "Tüketici, haksız şart ve ayıp",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "10",
+    "11",
+    "12",
+    "13",
+    "15",
+    "16"
+   ],
+   "amac": "Kimin tüketici olduğunu, ayıplı mal ve hizmette hangi hakların kullanıldığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Kim tüketici, hangi işlem kapsamda?",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Belirleyici olan kişinin kimliği değil, amacıdır. Ticari ya da mesleki olmayan amaçla mal veya hizmet alan herkes tüketicidir; tüzel kişi de bu tanıma girebilir.",
+      "Karşı tarafta ise ticari veya mesleki amaçla hareket eden satıcı ya da sağlayıcı bulunur. Kamu tüzel kişileri de satıcı sayılabilir."
+     ],
+     "ornek": "Muayene memuru evi için buzdolabı alırsa tüketicidir. Aynı buzdolabını satmak için alan dükkân sahibi değildir."
+    },
+    {
+     "b": "Sözleşmenin temel ilkeleri",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Yazılı sözleşme en az on iki punto, açık ve okunabilir olur. Bir şart eksik kalmışsa sözleşme çökmez; eksiği düzenleyen hemen giderir.",
+      "Tüketiciyle konuşulmadan konulan ve dengeyi onun aleyhine bozan şart haksız şarttır. O şart hiç yazılmamış gibi olur, geri kalanı yürür."
+     ],
+     "dikkat": "Senet yalnız nama yazılı ve her taksit için ayrı düzenlenebilir."
+    },
+    {
+     "b": "Ayıp ne demek?",
+     "m": [
+      "8",
+      "13"
+     ],
+     "p": [
+      "Mal kararlaştırılana uymuyorsa, taşıması gereken özelliği taşımıyorsa ya da ambalaj ve reklamda söyleneni karşılamıyorsa ayıplıdır.",
+      "Hizmette de ölçü aynıdır. Zamanında başlamayan ya da vaat edilen özelliği taşımayan hizmet ayıplı sayılır."
+     ],
+     "ornek": "Kutusunda su geçirmez yazan ama su alan saat, çalışıyor olsa bile ayıplıdır."
+    },
+    {
+     "b": "İspat kimde?",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Ayıp teslimden sonraki altı ay içinde ortaya çıkarsa, kanun onun baştan beri var olduğunu kabul eder. Aksini satıcı ispatlar.",
+      "Bu kabul, malın ya da ayıbın niteliğiyle bağdaşmıyorsa uygulanmaz. Tüketici ayıbı alırken biliyorsa o ayıp için sorumluluk doğmaz."
+     ],
+     "ornek": "Ekim ayında teslim alınan telefon ocakta bozulursa altı ay dolmamıştır; ayıbın olmadığını satıcı ispatlar."
+    },
+    {
+     "b": "Dört seçimlik hak",
+     "m": [
+      "11",
+      "15"
+     ],
+     "p": [
+      "Malda dönme, bedelden indirim, ücretsiz onarım ve ayıpsız misliyle değişim vardır. Hizmette misliyle değişimin yerini hizmetin yeniden görülmesi alır.",
+      "Onarım ve değişim talebi otuz iş gününde, konut ve tatil amaçlı taşınmazda altmış iş gününde karşılanır. Bazı mallarda onarım için yönetmelikteki azami tamir süresi uygulanır."
+     ],
+     "ornek": "Tüketici onarım istedi, süresinde yapılmadı. Artık öteki haklarından birini seçebilir.",
+     "dikkat": "Bu hakların yanında Türk Borçlar Kanununa göre tazminat da istenebilir."
+    },
+    {
+     "b": "Zamanaşımı",
+     "m": [
+      "12",
+      "16"
+     ],
+     "p": [
+      "Malda süre teslimden, hizmette ifadan başlar ve iki yıldır. Konutta ve tatil amaçlı taşınmazda beş yıldır.",
+      "İkinci el satışta satıcının sorumluluğu bir yıldan, taşınmazda üç yıldan aşağı indirilemez. Ayıbı hileyle gizleyen zamanaşımına sığınamaz."
+     ]
+    }
+   ],
+   "temel": [
+    "Kanun her tüketici işlemini kapsar; satış, taşıma, sigorta ve bankacılık sözleşmesi de içindedir.",
+    "Tüketici, ticari veya mesleki olmayan amaçla hareket eden kişidir. Tüzel kişi de olabilir.",
+    "Ayıp karşısında seçim tüketicinindir; satıcı seçilen talebi yerine getirir."
+   ],
+   "sinav": [
+    "Yazılı sözleşme ve bilgilendirme en az on iki punto olur (m.4).",
+    "Tüketici işleminde bileşik faiz uygulanmaz (m.4).",
+    "Haksız şart kesin hükümsüzdür, sözleşmenin kalanı ayakta kalır (m.5).",
+    "Teslimden sonraki altı ayda çıkan ayıbın teslimde var olduğu kabul edilir (m.10).",
+    "Dört seçimlik hak: dönme, indirim, ücretsiz onarım, ayıpsız misliyle değişim (m.11).",
+    "Zamanaşımı malda iki yıl, konut ve tatil amaçlı taşınmazda beş yıldır (m.12).",
+    "Ayıp ağır kusur ya da hileyle gizlenmişse zamanaşımı işlemez (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Tüketicinin borcu için alınan kefalet adi kefalettir; satıcının tüketiciye verdiği kefalet kural olarak müteselsildir. İki yön karıştırılır."
+    },
+    {
+     "m": "10",
+     "p": "Altı aylık karine ispat yükünü satıcıya geçirir. Süre geçince hak bitmez, yalnız karine biter; zamanaşımı ayrı işler."
+    },
+    {
+     "m": "11",
+     "p": "Onarım ve değişim üretici ile ithalatçıdan da istenebilir. Dönme ve bedel indirimi için kanun bu genişletmeyi yapmamıştır."
+    },
+    {
+     "m": "8",
+     "p": "Ambalajda ya da reklamda yazan özelliğin bulunmaması da ayıptır; malın bozuk olması gerekmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Zamanaşımı süreleri",
+     "basliklar": [
+      "Konu",
+      "Süre",
+      "Başlangıç"
+     ],
+     "satirlar": [
+      [
+       "Mal",
+       "İki yıl",
+       "Teslim"
+      ],
+      [
+       "Konut ve tatil amaçlı taşınmaz",
+       "Beş yıl",
+       "Taşınmazın teslimi"
+      ],
+      [
+       "Hizmet",
+       "İki yıl",
+       "Hizmetin ifası"
+      ]
+     ]
+    },
+    {
+     "ad": "Seçimlik hak kime karşı?",
+     "basliklar": [
+      "Hak",
+      "Satıcı",
+      "Üretici veya ithalatçı"
+     ],
+     "satirlar": [
+      [
+       "Sözleşmeden dönme",
+       "Evet",
+       "Kanunda sayılmamış"
+      ],
+      [
+       "Bedelden indirim",
+       "Evet",
+       "Kanunda sayılmamış"
+      ],
+      [
+       "Ücretsiz onarım",
+       "Evet",
+       "Evet"
+      ],
+      [
+       "Ayıpsız misliyle değişim",
+       "Evet",
+       "Evet"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "Ticari veya mesleki olmayan amaçlarla hareket eden gerçek veya tüzel kişiyi",
+     "anlam": "Tüketici tanımı."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "Tüketiciyle akdedilen sözleşmelerde yer alan haksız şartlar kesin olarak hükümsüzdür",
+     "anlam": "Haksız şart."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "Teslim tarihinden itibaren altı ay içinde ortaya çıkan ayıpların, teslim tarihinde var olduğu kabul edilir",
+     "anlam": "Karine."
+    },
+    {
+     "m": "12",
+     "f": "3",
+     "alinti": "Ayıp, ağır kusur ya da hile ile gizlenmişse zamanaşımı hükümleri uygulanmaz",
+     "anlam": "Gizlenen ayıp."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6502-ayip-k1",
+     "deste": "sayi",
+     "on": "Sözleşme en az kaç punto yazılır?",
+     "arka": "On iki",
+     "m": "4"
+    },
+    {
+     "id": "6502-ayip-k2",
+     "deste": "sure",
+     "on": "Ayıbın teslimde var sayıldığı süre?",
+     "arka": "Teslimden sonra altı ay",
+     "m": "10"
+    },
+    {
+     "id": "6502-ayip-k3",
+     "deste": "sure",
+     "on": "Ayıplı malda zamanaşımı?",
+     "arka": "İki yıl; konutta beş yıl",
+     "m": "12"
+    },
+    {
+     "id": "6502-ayip-k4",
+     "deste": "sure",
+     "on": "Onarım veya değişim talebi en geç ne zaman karşılanır?",
+     "arka": "30 iş günü; konutta 60 iş günü",
+     "m": "11"
+    },
+    {
+     "id": "6502-ayip-k5",
+     "deste": "kavram",
+     "on": "Haksız şartın sonucu nedir?",
+     "arka": "Kesin hükümsüzlük; kalan hükümler geçerlidir",
+     "m": "5"
+    },
+    {
+     "id": "6502-ayip-k6",
+     "deste": "kavram",
+     "on": "Sipariş edilmeyen mal gelirse?",
+     "arka": "Tüketicinin iade ve saklama yükümlülüğü yoktur",
+     "m": "7"
+    },
+    {
+     "id": "6502-ayip-k7",
+     "deste": "kavram",
+     "on": "Anlamı belirsiz sözleşme hükmü nasıl yorumlanır?",
+     "arka": "Tüketicinin lehine",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Mal ayıplı çıktı: ne istenebilir?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Tüketici ayıbı sözleşme sırasında biliyor muydu?",
+      "secenek": [
+       [
+        "Evet",
+        "n"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Onarım ya da değişim satıcı için orantısız güçlük doğuruyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "h"
+       ]
+      ]
+     },
+     "n": {
+      "sonuc": "Bilinen ayıp için sözleşmeye aykırılık söz konusu olmaz.",
+      "m": "10"
+     },
+     "d": {
+      "sonuc": "Dönme ya da bedelden indirim seçilir.",
+      "m": "11"
+     },
+     "h": {
+      "sonuc": "Dört haktan biri serbestçe seçilir.",
+      "m": "11"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Dön, indir, onar, değiştir: dört hak."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Altı ay karine, iki yıl mal, beş yıl konut."
+    }
+   ],
+   "tuzak": [
+    "Altı ay hak arama süresi değildir; ispat yükünü belirleyen süredir.",
+    "Haksız şart sözleşmenin tamamını çökertmez.",
+    "Teşhirdeki malın satılık olmadığı yazılmamışsa satıştan kaçınılamaz."
+   ]
+  },
+  {
+   "id": "cayma",
+   "ad": "Taksit, kredi ve uzaktan satış",
+   "dk": 30,
+   "maddeler": [
+    "17",
+    "18",
+    "19",
+    "20",
+    "22",
+    "24",
+    "27",
+    "28",
+    "47",
+    "48"
+   ],
+   "amac": "Cayma sürelerini ve taksitin tamamının ne zaman istenebileceğini ayırt etmek.",
+   "anlatim": [
+    {
+     "b": "Cayma hakkının mantığı",
+     "m": [
+      "18",
+      "48"
+     ],
+     "p": [
+      "Tüketici vitrinde görmeden ya da acele kararla borca girebilir. Kanun ona düşünme süresi tanır; bu süre içinde gerekçe söylemeden vazgeçebilir.",
+      "Bildirimin süre içinde satıcıya yöneltilmesi yeter. Cayma hakkının anlatıldığını satıcı ispatlar."
+     ],
+     "ornek": "On dördüncü gün gönderilen cayma bildirimi satıcıya birkaç gün sonra ulaşsa da süresindedir."
+    },
+    {
+     "b": "Taksitle satış",
+     "m": [
+      "17",
+      "18",
+      "19",
+      "20"
+     ],
+     "p": [
+      "Sözleşme yazılı yapılır, cayma süresi yedi gündür. Malı bu sürede olağan incelemenin ötesinde kullanan caymayı kaybeder.",
+      "Taksitlerin aksaması hemen borcun tamamını doğurmaz. Satıcı bu hakkı saklı tutmuş ve kendi borcunu yerine getirmiş olmalı, tüketici kanundaki orana ulaşan taksitleri ödememiş olmalı ve otuz günlük süre verilmelidir."
+     ],
+     "ornek": "Bedeli 24.000 lira olan satışta ardışık iki taksit toplamı 2.000 lirada kalırsa onda bir olan 2.400 liraya ulaşmaz; borcun tamamı istenemez."
+    },
+    {
+     "b": "Tüketici kredisi",
+     "m": [
+      "22",
+      "24",
+      "27",
+      "28"
+     ],
+     "p": [
+      "Kredi yazılı ya da mesafeli kurulur. On dört gün içinde cayan tüketici anaparayı ve o güne kadar işleyen akdî faizi otuz gün içinde geri verir.",
+      "Kredide borcun tamamının istenmesi için ardışık en az iki taksidin ödenmemesi aranır; bedele oran şartı yoktur. Otuz günlük uyarı burada da zorunludur."
+     ],
+     "dikkat": "Erken ödeme yapan tüketiciye faiz ve öteki maliyet indirimi verilir."
+    },
+    {
+     "b": "İş yeri dışında ve mesafeli satış",
+     "m": [
+      "47",
+      "48"
+     ],
+     "p": [
+      "Kapıda ya da gezide yapılan satış iş yeri dışı, internetten ya da telefonla yapılan satış mesafelidir. İkisinde de cayma on dört gündür.",
+      "Kapıdan satış için satıcının Bakanlıktan yetki almış olması ve sözleşmenin yazılı yapılması gerekir. Mesafeli mal satışında ise teslim, kişiye özel hazırlanan mallar dışında otuz günü geçemez."
+     ],
+     "ornek": "İnternetten alınan hazır ürün otuz birinci günde hâlâ gelmediyse tüketici sözleşmeyi feshedebilir.",
+     "dikkat": "İş yeri dışı satışta cayma süresi bitmeden ödeme ya da senet istenemez."
+    }
+   ],
+   "temel": [
+    "Cayma, gerekçe göstermeden ve ceza ödemeden sözleşmeden vazgeçmektir.",
+    "Süre sözleşme türüne göre değişir: taksitle satışta yedi, ötekilerde on dört gün.",
+    "Cayma bildirimi süre içinde yöneltilirse yeter."
+   ],
+   "sinav": [
+    "Taksitle satış yazılı yapılmadıkça geçerli olmaz (m.17).",
+    "Taksitle satışta cayma yedi gündür (m.18).",
+    "Tüketici kredisi, iş yeri dışı ve mesafeli sözleşmede cayma on dört gündür (m.24, 47, 48).",
+    "Borcun tamamı istenmeden önce en az otuz gün süre verilir (m.19, 28).",
+    "Erken ödemede faiz ve komisyon indirimi yapılır (m.20, 27).",
+    "Mesafeli mal satışında teslim kural olarak otuz günü geçemez (m.48).",
+    "Tüketici cayma hakkı konusunda bilgilendirilmezse süre en çok bir yıl uzar (m.47, 48)."
+   ],
+   "analiz": [
+    {
+     "m": "19",
+     "p": "Taksitle satışta iki yol var: bedelin en az onda biri tutan ardışık iki taksit ya da en az dörtte biri tutan tek taksit. Kredide oran aranmaz, ardışık iki taksit yeter."
+    },
+    {
+     "m": "22",
+     "p": "Kredi kartında ödeme üç aydan uzun ertelenir ya da taksitlenirse sözleşme tüketici kredisi sayılabilir; bunun için faiz ya da benzeri bir karşılık da bulunmalıdır."
+    },
+    {
+     "m": "47",
+     "p": "İş yeri dışı satışta cayma süresi dolmadan ödeme istenemez. Bu yasak mesafeli sözleşme maddesinde yazmaz."
+    },
+    {
+     "m": "24",
+     "p": "Krediden cayan tüketici anaparayı ve işleyen faizi otuz gün içinde geri ödemezse caymamış sayılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Cayma süreleri",
+     "basliklar": [
+      "Sözleşme",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Taksitle satış",
+       "7 gün"
+      ],
+      [
+       "Tüketici kredisi",
+       "14 gün"
+      ],
+      [
+       "İş yeri dışında kurulan",
+       "14 gün"
+      ],
+      [
+       "Mesafeli",
+       "14 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Borcun tamamı ne zaman istenir?",
+     "basliklar": [
+      "Şart",
+      "Taksitle satış",
+      "Tüketici kredisi"
+     ],
+     "satirlar": [
+      [
+       "Hak saklı tutulmuş olmalı",
+       "Evet",
+       "Evet"
+      ],
+      [
+       "Ardışık iki taksit",
+       "Bedelin en az onda biri olmalı",
+       "Oran aranmaz"
+      ],
+      [
+       "Tek taksit",
+       "Bedelin en az dörtte biriyse",
+       "Yetmez"
+      ],
+      [
+       "Uyarı süresi",
+       "En az 30 gün",
+       "En az 30 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "17",
+     "f": "3",
+     "alinti": "Taksitle satış sözleşmesi yazılı olarak kurulmadıkça geçerli olmaz",
+     "anlam": "Şekil."
+    },
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "Tüketici, yedi gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin taksitle satış sözleşmesinden cayma hakkına sahiptir",
+     "anlam": "Yedi gün."
+    },
+    {
+     "m": "24",
+     "f": "1",
+     "alinti": "Tüketici, on dört gün içinde herhangi bir gerekçe göstermeksizin",
+     "anlam": "Kredide on dört gün."
+    },
+    {
+     "m": "48",
+     "f": "3",
+     "alinti": "mal satışlarında bu süre her hâlükârda otuz günü geçemez",
+     "anlam": "Teslim süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6502-cayma-k1",
+     "deste": "sure",
+     "on": "Taksitle satışta cayma süresi?",
+     "arka": "Yedi gün",
+     "m": "18"
+    },
+    {
+     "id": "6502-cayma-k2",
+     "deste": "sure",
+     "on": "Mesafeli sözleşmede cayma süresi?",
+     "arka": "On dört gün",
+     "m": "48"
+    },
+    {
+     "id": "6502-cayma-k3",
+     "deste": "sure",
+     "on": "Krediden cayan parayı ne zaman geri verir?",
+     "arka": "Bildirimden sonra otuz gün içinde",
+     "m": "24"
+    },
+    {
+     "id": "6502-cayma-k4",
+     "deste": "sure",
+     "on": "Bilgilendirme yoksa cayma ne zamana kadar kullanılır?",
+     "arka": "Normal sürenin bitiminden bir yıl sonraya kadar",
+     "m": "48"
+    },
+    {
+     "id": "6502-cayma-k5",
+     "deste": "kavram",
+     "on": "İş yeri dışı satışta cayma süresi içinde ödeme istenir mi?",
+     "arka": "Hayır",
+     "m": "47"
+    },
+    {
+     "id": "6502-cayma-k6",
+     "deste": "sure",
+     "on": "Taksitin tamamı istenmeden önce verilecek süre?",
+     "arka": "En az otuz gün",
+     "m": "19"
+    },
+    {
+     "id": "6502-cayma-k7",
+     "deste": "kavram",
+     "on": "Cayma bilgilendirmesini kim ispatlar?",
+     "arka": "Satıcı veya sağlayıcı",
+     "m": "48"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Hangi sözleşmede kaç gün?",
+    "gruplar": [
+     {
+      "ad": "7 gün",
+      "ogeler": [
+       {
+        "ad": "Taksitle satış",
+        "ayrinti": "Madde 18."
+       }
+      ]
+     },
+     {
+      "ad": "14 gün",
+      "ogeler": [
+       {
+        "ad": "Tüketici kredisi",
+        "ayrinti": "Madde 24."
+       },
+       {
+        "ad": "İş yeri dışı",
+        "ayrinti": "Madde 47."
+       },
+       {
+        "ad": "Mesafeli sözleşme",
+        "ayrinti": "Madde 48."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Taksit yedi, gerisi on dört."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Onda bir için iki taksit, dörtte bir için tek taksit."
+    }
+   ],
+   "tuzak": [
+    "Cayma ile sözleşmeden dönme aynı şey değildir: dönme ayıba, cayma yalnız iradeye dayanır.",
+    "Yazılı yapılmayan sözleşmenin geçersizliğini satıcı tüketici aleyhine ileri süremez."
+   ]
+  },
+  {
+   "id": "cozum",
+   "ad": "Etiket, garanti, reklam ve başvuru yolu",
+   "dk": 30,
+   "maddeler": [
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "61",
+    "62",
+    "63",
+    "66",
+    "68",
+    "70",
+    "73",
+    "80"
+   ],
+   "amac": "Satıcının etiket ve belge yükümlülüklerini, uyuşmazlıkta nereye gidileceğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Etiket ve indirim",
+     "m": [
+      "54"
+     ],
+     "p": [
+      "Etikette tüm vergiler dâhil fiyat, birim fiyat, üretim yeri ve ayırıcı özellik bulunur. Kasada başka fiyat çıkarsa tüketicinin yararına olan uygulanır.",
+      "İndirimde eski ve yeni fiyat birlikte gösterilir. Gerçekten indirim yapıldığını satıcı ispat eder."
+     ],
+     "ornek": "Rafta 180, kasada 210 lira yazan ürün 180 liraya satılır. Rafta 210, kasada 180 yazıyorsa yine 180 uygulanır."
+    },
+    {
+     "b": "Kılavuz, garanti ve servis",
+     "m": [
+      "55",
+      "56",
+      "57",
+      "58"
+     ],
+     "p": [
+      "Türkçe kılavuzu ve garanti belgesini üretici ya da ithalatçı hazırlar, tüketiciye satıcı ulaştırır. İthalatçı bu yüzden yalnız malı getirmiş olmakla kalmaz, belge ve servis yükümlüsü de olur.",
+      "Garanti teslimden başlar ve en az iki yıldır. Bakım ve onarım hizmeti ise Bakanlıkça belirlenen kullanım ömrü boyunca sürer."
+     ],
+     "ornek": "İki yıllık garantisi biten bir makinenin kullanım ömrü sürüyorsa üretici ya da ithalatçı servis hizmetini vermeye devam eder."
+    },
+    {
+     "b": "Reklam ve haksız uygulama",
+     "m": [
+      "61",
+      "62",
+      "63"
+     ],
+     "p": [
+      "Reklam doğru ve dürüst olmalıdır; iddianın doğruluğunu reklam veren ispatlar. Reklam olduğu söylenmeden yapılan tanıtım örtülü reklamdır ve yasaktır.",
+      "Rakip ürünle karşılaştırma yasak değildir. Reklam Kurulu durdurma, düzeltme, idari para cezası ve gerekli hâlde üç aya kadar tedbiren durdurma kararı verebilir."
+     ]
+    },
+    {
+     "b": "Tüketici hakem heyeti",
+     "m": [
+      "66",
+      "68",
+      "70"
+     ],
+     "p": [
+      "İllerde ticaret il müdürü, ilçelerde kaymakam ya da görevlendireceği memur başkanlık eder. Belediye, baro, satıcının bağlı olduğu meslek odası ve tüketici örgütlerinden birer üye bulunur.",
+      "Parasal sınırın altında heyete başvurmak zorunludur, üstünde ise heyete gidilemez. Sınır her yıl yeniden değerleme oranında artar."
+     ],
+     "ornek": "Yozgat’ta oturan tüketici Ankara’daki mağazadan alışveriş yaptıysa başvurusunu iki yerden birine yapabilir.",
+     "dikkat": "Heyet kararı ilamların yerine getirilmesi hükümlerine göre icra edilir."
+    },
+    {
+     "b": "Mahkeme ve itiraz",
+     "m": [
+      "70",
+      "73"
+     ],
+     "p": [
+      "Heyet kararına tebliğden itibaren iki hafta içinde tüketici mahkemesinde itiraz edilir. İtiraz icrayı durdurmaz; istek üzerine hâkim tedbir kararı verebilir.",
+      "İtiraz üzerine verilen karar kesindir. Tüketici, davasını kendi yerleşim yerinde de açabilir ve harç ödemez."
+     ]
+    }
+   ],
+   "temel": [
+    "Etiketle kasa farklıysa tüketicinin lehine olan fiyat uygulanır.",
+    "Garanti belgesini üretici ya da ithalatçı düzenler, tüketiciye satıcı verir.",
+    "Parasal sınırın altındaki uyuşmazlıkta hakem heyeti zorunlu ilk kapıdır."
+   ],
+   "sinav": [
+    "İndirimden önceki fiyatı ispat satıcıya aittir (m.54).",
+    "Garanti süresi teslimden başlayarak en az iki yıldır (m.56).",
+    "Bağımsız servis “özel servis” ibaresini kullanmak zorundadır (m.58).",
+    "Örtülü reklam yasaktır (m.61).",
+    "Karşılaştırmalı reklam yapılabilir (m.61).",
+    "Hakem heyeti başkan dâhil beş üyelidir (m.66).",
+    "Hakem heyeti kararına iki hafta içinde tüketici mahkemesinde itiraz edilir; mahkemenin kararı kesindir (m.70).",
+    "Piramit satış sistemini kurmak, yaymak ve tavsiye etmek yasaktır (m.80)."
+   ],
+   "analiz": [
+    {
+     "m": "55",
+     "p": "Kılavuzu hazırlamak üretici ve ithalatçının, vermek ve verdiğini ispat etmek satıcının işidir. Garanti belgesinde de aynı ayrım vardır."
+    },
+    {
+     "m": "57",
+     "p": "İhtiyari garanti kanuni hakların yerine geçmez, onlara eklenir."
+    },
+    {
+     "m": "70",
+     "p": "İtiraz icrayı kendiliğinden durdurmaz. İstek üzerine hâkim tedbirle durdurabilir."
+    },
+    {
+     "m": "73",
+     "p": "Tüketici davası tüketicinin yerleşim yerinde de açılabilir; bu bir seçim hakkıdır, tek yetkili yer değildir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim düzenler, kim verir?",
+     "basliklar": [
+      "Belge",
+      "Hazırlayan",
+      "Tüketiciye veren"
+     ],
+     "satirlar": [
+      [
+       "Türkçe kullanma kılavuzu",
+       "Üretici ve ithalatçı",
+       "Satıcı"
+      ],
+      [
+       "Garanti belgesi",
+       "Üretici ve ithalatçı",
+       "Satıcı"
+      ]
+     ]
+    },
+    {
+     "ad": "Hakem heyeti ile mahkeme",
+     "basliklar": [
+      "Konu",
+      "Tüketici hakem heyeti",
+      "Tüketici mahkemesi"
+     ],
+     "satirlar": [
+      [
+       "Ne zaman?",
+       "Parasal sınırın altındaki uyuşmazlık",
+       "Sınırın üstündeki uyuşmazlık ve heyet kararına itiraz"
+      ],
+      [
+       "Karar",
+       "Tarafları bağlar",
+       "İtiraz üzerine verilen karar kesindir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "54",
+     "f": "2",
+     "alinti": "fiyat ile kasa fiyatı arasında fark olması durumunda tüketici lehine olan fiyat uygulanır",
+     "anlam": "Kasa farkı."
+    },
+    {
+     "m": "56",
+     "f": "2",
+     "alinti": "Garanti süresi malın teslim tarihinden itibaren başlamak üzere asgari iki yıldır",
+     "anlam": "Garanti."
+    },
+    {
+     "m": "70",
+     "f": "3",
+     "alinti": "tebliğ tarihinden itibaren iki hafta içinde",
+     "anlam": "İtiraz süresi."
+    },
+    {
+     "m": "80",
+     "f": "2",
+     "alinti": "Piramit satış sisteminin kurulması, yayılması veya tavsiye edilmesi yasaktır",
+     "anlam": "Piramit satış."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6502-cozum-k1",
+     "deste": "kavram",
+     "on": "Etiket ile kasa farklıysa?",
+     "arka": "Tüketici lehine olan fiyat uygulanır",
+     "m": "54"
+    },
+    {
+     "id": "6502-cozum-k2",
+     "deste": "sure",
+     "on": "Garanti en az ne kadardır?",
+     "arka": "Teslimden itibaren iki yıl",
+     "m": "56"
+    },
+    {
+     "id": "6502-cozum-k3",
+     "deste": "makam",
+     "on": "Garanti belgesini kim verir?",
+     "arka": "Satıcı; düzenleyen üretici ya da ithalatçıdır",
+     "m": "56"
+    },
+    {
+     "id": "6502-cozum-k4",
+     "deste": "sayi",
+     "on": "Hakem heyeti kaç üyelidir?",
+     "arka": "Başkan dâhil beş",
+     "m": "66"
+    },
+    {
+     "id": "6502-cozum-k5",
+     "deste": "sure",
+     "on": "Hakem heyeti kararına itiraz süresi?",
+     "arka": "Tebliğden itibaren iki hafta",
+     "m": "70"
+    },
+    {
+     "id": "6502-cozum-k6",
+     "deste": "makam",
+     "on": "Reklamları hangi kurul denetler?",
+     "arka": "Reklam Kurulu",
+     "m": "63"
+    },
+    {
+     "id": "6502-cozum-k7",
+     "deste": "kavram",
+     "on": "Reklamdaki iddiayı kim ispatlar?",
+     "arka": "Reklam veren",
+     "m": "61"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Hakem heyetine giden yol",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "",
+      "ayrinti": "Tüketicinin yerleşim yerindeki ya da işlemin yapıldığı yerdeki heyete (m.68)."
+     },
+     {
+      "ad": "Bilgi ve belge",
+      "sure": "",
+      "ayrinti": "Heyet taraflardan ve kurumlardan ister (m.69)."
+     },
+     {
+      "ad": "Karar",
+      "sure": "",
+      "ayrinti": "Tarafları bağlar, ilam gibi yerine getirilir (m.70)."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "İki hafta",
+      "ayrinti": "Tüketici mahkemesine yapılır (m.70)."
+     },
+     {
+      "ad": "Kesin karar",
+      "sure": "",
+      "ayrinti": "Mahkemenin kararı kesindir (m.70)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İthalatçı yazar, satıcı verir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Beş üye, iki hafta, iki yıl."
+    }
+   ],
+   "tuzak": [
+    "Hakem heyetinin parasal sınırı her yıl yeniden değerlenir; güncel tutarı sınav yılına göre kontrol et.",
+    "İtiraz etmek kararın uygulanmasını kendiliğinden durdurmaz."
+   ]
+  }
+ ]
+}

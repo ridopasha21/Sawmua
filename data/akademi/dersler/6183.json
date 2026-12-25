@@ -8,22 +8,121 @@
   {
    "id": "koruma",
    "ad": "Alacağın korunması: teminat, ihtiyati haciz, tecil",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "1",
     "3",
+    "7",
     "9",
     "10",
+    "11",
     "13",
     "14",
     "15",
+    "16",
     "17",
     "22",
+    "26",
+    "27",
+    "33",
     "35",
+    "Mükerrer 35",
     "37",
-    "48"
+    "48",
+    "50",
+    "52"
    ],
    "amac": "Devletin alacağını kaybetmemek için hangi tedbiri ne zaman alacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "Kanunun kapsamı ve borçlu",
+     "m": [
+      "1",
+      "3",
+      "37"
+     ],
+     "p": [
+      "Bu Kanun, vergi ve para cezası gibi alacakların devlet eliyle, mahkeme kararı beklemeden toplanmasını sağlar. Kapsamda Devletin, il özel idarelerinin ve belediyelerin alacakları vardır. Sözleşmeden, haksız fiilden ve haksız iktisaptan doğan alacaklar dışarıdadır; orada idare sıradan bir alacaklı gibidir.",
+      "Borçlu yalnız vergiyi doğuran kişi değildir. Kanuni temsilci, mirasçı, vergi sorumlusu, kefil ve yabancı kişi temsilcisi de bu kavrama girer.",
+      "Özel kanunda ödeme zamanı yoksa süre tebliğden itibaren bir aydır. Sürenin son günü vade günüdür ve gecikme bu günden sonra başlar."
+     ],
+     "ornek": "Belediye bir dükkânını kira sözleşmesiyle verdi ve kirayı alamadı. Alacak sözleşmeden doğduğu için bu Kanun'un kapsamı dışındadır."
+    },
+    {
+     "b": "Teminat ve kefil",
+     "m": [
+      "9",
+      "10",
+      "11"
+     ],
+     "p": [
+      "Henüz kesinleşmemiş bir borçta risk varsa idare güvence ister. Vergi kaybına yol açan ağır hâllerde ilk hesaplara göre teminat istenir. Türkiye'de yerleşim yeri olmayan borçlunun durumu tahsili tehlikede gösteriyorsa teminat istenebilir.",
+      "Kabul edilenler: para, bankanın süresiz ve şartsız teminat mektubu, sigorta şirketinin süresiz ve şartsız kefalet senedi, Devlet iç borçlanma senetleri, sayılan başka menkul değerler ve haczedilen mallar.",
+      "Teminat bulamayan, noter onaylı sözleşmeyle kefil gösterebilir. Kefili kabul edip etmemek tahsil dairesinin takdirindedir."
+     ],
+     "ornek": "Borçlu, bir yıl süreli banka mektubu getirdi. Mektup süreli olduğu için kabul edilmez; süresiz ve şartsız olmalıdır."
+    },
+    {
+     "b": "İhtiyati haciz ve ihtiyati tahakkuk",
+     "m": [
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+     ],
+     "p": [
+      "İki tedbir ayrı soruna çare olur. Mal kaçacaksa ihtiyati haciz konur; mal tutulur ama henüz satılmaz. Vergi daha kâğıt üzerinde doğmamışsa ihtiyati tahakkuk yapılır; borç erkenden tahakkuk ettirilir.",
+      "İhtiyati haciz kanunda sayılan nedenlerden biri varsa, idarenin mahalli en büyük memurunun kararıyla derhâl uygulanır. Belli bir yerleşim yerinin bulunmaması, kaçma ya da mal kaçırma ihtimali, teminat göstermeme, mal bildirimi yapmama bunlardandır.",
+      "Borçlu hacizden, yokluğunda yapılmışsa tebliğden itibaren on beş gün içinde itiraz edebilir. Uygun teminat gösterirse haciz kaldırılır."
+     ],
+     "ornek": "Yükümlünün depodaki malları gece taşıdığı öğrenildi, vade ise iki ay sonra. Mal kaçırma ihtimali olduğu için vade beklenmeden ihtiyati haciz konabilir.",
+     "dikkat": "İhtiyati haciz mala, ihtiyati tahakkuk borca yöneliktir."
+    },
+    {
+     "b": "Şirket borcu kimden istenir?",
+     "m": [
+      "35",
+      "Mükerrer 35",
+      "33"
+     ],
+     "p": [
+      "Önce şirketin malına gidilir. Şirketten alınamayan ya da alınamayacağı anlaşılan borç için iki grup sorumlu olur ve ölçüleri farklıdır.",
+      "Limited şirket ortağı, sermaye payı oranında sorumludur. Payını devrettiyse devirden önceki borç için devralanla birlikte müteselsilen sorumlu kalır. Kanuni temsilci, örneğin müdür, ise oranla sınırlı olmadan bütün malvarlığıyla sorumlu olur; ödediğini şirketten geri isteyebilir.",
+      "Şirket tasfiyeye girmişse tasfiye memuru işlemi üç gün içinde bildirir ve kamu alacağını ayırmadan dağıtım yapamaz. Yaparsa dağıttığı tutarla sınırlı olmak üzere kendisi sorumlu olur."
+     ],
+     "ornek": "Limited şirketin 200.000 lira borcu alınamadı. Yüzde yirmi beş paylı ortaktan 50.000 lira istenebilir. Ortak aynı zamanda müdürse, temsilci sıfatıyla borcun tamamı gündeme gelir.",
+     "dikkat": "Ortakta pay oranı vardır, kanuni temsilcide yoktur."
+    },
+    {
+     "b": "Miras ve mal kaçırma",
+     "m": [
+      "7",
+      "26",
+      "27",
+      "50"
+     ],
+     "p": [
+      "Borçlu ölünce borç mirası reddetmemiş mirasçılara karşı izlenir. Ölüm günüyle birlikte üç gün takip bekletilir; mirası kabul ya da ret süresi içinde de takip geri bırakılır.",
+      "Borçlu mallarını bağışlayarak elinden çıkarmış olabilir. Borcu ödememiş ve malı yetmeyen borçlunun, ödeme süresinin başladığı tarihten geriye doğru iki yıl içindeki ve sonrasındaki bağışlamaları hükümsüzdür. Bunun için açılacak davada sınır, tasarrufun yapılmasından itibaren beş yıldır."
+     ],
+     "ornek": "Ödeme süresi 1 Mayıs 2026'da başlayan borçlu, taşınmazını Kasım 2024'te kardeşine bağışladı. İki yıllık geri dönüş 1 Mayıs 2024'e uzanır; bağış hükümsüzlük kapsamına girer.",
+     "dikkat": "İki yıl geriye bakma, beş yıl dava açma süresidir."
+    },
+    {
+     "b": "Tecil: borcu taksitlendirmek",
+     "m": [
+      "48",
+      "52"
+     ],
+     "p": [
+      "Tecil bir af değildir. Borcu vadesinde ödemek, haczin uygulanması ya da malların satılması borçluyu çok zor duruma düşürecekse, idare borcu zamana yayabilir.",
+      "Üç şeyi ara: çok zor durum, yazılı istek ve teminat. Süre en çok yetmiş iki aydır ve faiz alınır. Kanun belli bir tutara kadar teminat aramaz; tutar değişebildiği için güncel metne bakılır. Haciz yapılmışsa haczedilen mal değeri kadar teminat yerine geçer.",
+      "Gecikme zammı, tecilin yapıldığı güne kadar işler; ondan sonra tecil faizi söz konusudur. Zammın borçluya önceden bildirilmesi gerekmez."
+     ],
+     "ornek": "Borçlu, sözlü olarak taksit istedi ve ödemeye başladı. Yazılı istek ve idarenin kabulü olmadığı için tecil yoktur; gecikme zammı işlemeye devam eder."
+    }
+   ],
    "temel": [
     "Amme alacağı, devletin vergi ve ceza gibi alacağıdır. Bu Kanun onun nasıl toplanacağını anlatır.",
     "Borçlu kaçacak gibiyse idare beklemez, malını önceden tutar. Buna ihtiyati haciz denir.",
@@ -244,13 +343,14 @@
   {
    "id": "takip",
    "ad": "Cebren tahsil: ödeme emri, haciz, zamanaşımı",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "54",
     "55",
     "56",
     "58",
     "60",
+    "61",
     "62",
     "70",
     "71",
@@ -261,6 +361,89 @@
     "104"
    ],
    "amac": "Vadesi geçen borcun ödeme emrinden satışa kadar yolunu süreleriyle bilmek.",
+   "anlatim": [
+    {
+     "b": "Zorla tahsilin haritası",
+     "m": [
+      "54",
+      "56"
+     ],
+     "p": [
+      "Vade geçti ve borç ödenmedi. Artık tahsil dairesi üç yoldan birini ya da birkaçını kullanır: teminatı paraya çevirir veya kefile gider, borca yetecek malı haczedip satar, şartları varsa iflas ister.",
+      "Teminatlı borçta da borçlu birdenbire malını kaybetmez. Kendisine on beş gün içinde ödemesi, yoksa teminatın paraya çevrileceği bildirilir."
+     ],
+     "ornek": "Borç 50.000 lira ve elde aynı tutarda banka mektubu var. İdare on beş günlük bildirimi yapar, ödenmezse mektubu paraya çevirir."
+    },
+    {
+     "b": "Ödeme emri: ilk resmî uyarı",
+     "m": [
+      "55",
+      "58",
+      "60",
+      "61"
+     ],
+     "p": [
+      "Ödeme emri borçluya on beş gün verir: ya öde ya malını bildir. Aynı on beş gün içinde itiraz da edilebilir. Ama her itiraz dinlenmez; Kanun üç neden sayar: böyle bir borcum yok, kısmen ödedim, zamanaşımına uğradı.",
+      "Borcun bir kısmına itiraz ediliyorsa hangi kısmı olduğu ve miktarı açıkça gösterilmelidir, yoksa itiraz edilmemiş sayılır.",
+      "Hiç ses çıkarmayan borçlu, mal bildirene kadar bir defaya mahsus ve en çok üç ay hapisle zorlanabilir. Bu bir ceza değil, bildirimi sağlamak için baskı aracıdır; mal bildirilince sona erer. Malı yetmeyen, sonradan edindiği malı on beş gün içinde bildirir."
+     ],
+     "ornek": "Ödeme emri 6 Nisan'da tebliğ edildi. Ödeme, mal bildirimi ve itiraz için son gün 21 Nisan'dır.",
+     "dikkat": "“Param yok” bir itiraz nedeni değildir; mal bildirimiyle anlatılır."
+    },
+    {
+     "b": "Neler haczedilir, neler edilemez?",
+     "m": [
+      "62",
+      "70",
+      "71"
+     ],
+     "p": [
+      "Haciz borca yetecek kadar yapılır; idare borçlunun bütün malına el koyamaz. İdare kendi alacağı ile borçlunun menfaatini olabildiğince bağdaştırmak zorundadır.",
+      "Kişinin ve ailesinin yaşaması, borçlunun mesleğini sürdürmesi için gerekli şeyler haczedilemez: elbise, yatak, vazgeçilmez mutfak eşyası, meslek aletleri gibi. Bunlar alınırsa borçlu kazanamaz ve borç hiç ödenmez.",
+      "Aylık bütünüyle alınamaz. Kesinti dörtte birden az, üçte birden çok olamaz. Asgari ücreti aşmayan aylık gelirde ise en çok onda bir kesilir."
+     ],
+     "ornek": "Aylığı 60.000 lira ve asgari ücretin üzerinde olan borçludan ayda en az 15.000, en çok 20.000 lira kesilir."
+    },
+    {
+     "b": "Üçüncü kişideki para ve mal",
+     "m": [
+      "79"
+     ],
+     "p": [
+      "Borçlunun bankada parası, müşterisinde alacağı olabilir. Tahsil dairesi bu kişiye haciz bildirisi gönderir. Artık ödemeyi borçluya değil tahsil dairesine yapmalıdır; borçluya öderse bir kez de idareye ödemek zorunda kalır.",
+      "Borcu olmadığını ya da malın kendisinde bulunmadığını söyleyecek kişinin yedi günü vardır ve cevabı yazılı olmalıdır. Susarsa borç zimmetinde, mal elinde sayılır.",
+      "Yedi günü kaçıran için son kapı mahkemedir: bildirinin tebliğinden itibaren bir yıl içinde borçlu olmadığını kanıtlamak için dava açar."
+     ],
+     "ornek": "Tüccar, haciz bildirisini “zaten borcum yok” diye rafa kaldırdı. Yedi gün geçince borçlu sayılır; borcu olmadığını artık kendisi dava açıp ispatlamak zorundadır.",
+     "dikkat": "Ödeme emrinde on beş gün, haciz bildirisinde yedi gün."
+    },
+    {
+     "b": "Satış",
+     "m": [
+      "84"
+     ],
+     "p": [
+      "Haczedilen menkul mal, haczin üçüncü gününden başlayarak üç ay içinde satışa çıkarılır. İlk günlerin boş bırakılması borçluya son bir ödeme fırsatı da verir.",
+      "Bozulacak, çürüyecek ya da beklerse değeri çok düşecek mal için beklenmez, hemen paraya çevrilir. Bu hem alacaklıyı hem borçluyu korur."
+     ],
+     "ornek": "Haczedilen yirmi ton taze meyve üç ay bekletilemez; derhâl satışına başlanabilir."
+    },
+    {
+     "b": "Zamanaşımı: dolma, kesilme, durma",
+     "m": [
+      "102",
+      "103",
+      "104"
+     ],
+     "p": [
+      "Tahsil zamanaşımı beş yıldır ve vadenin rastladığı yılı izleyen takvim yılının başında başlar. Bu nedenle ocakta ve aralıkta vadesi gelen borçların süresi aynı gün işlemeye başlar.",
+      "Kesilme sayacı sıfırlar: ödeme, haciz, ödeme emri tebliği, mal bildirimi, teminata bağlama gibi bir olay olursa yeni beş yıl izleyen yılın başından işler. Durma ise sayacı dondurur: borçlu yurt dışında olduğu için takip yapılamıyorsa geçen süre korunur, engel kalkınca devam eder.",
+      "Zamanaşımı borcu tahsil edilemez hâle getirir, ama borçlunun kendi isteğiyle ödediği kabul edilir. Para cezalarında, özel kanunda ayrı bir zamanaşımı varsa o uygulanır."
+     ],
+     "ornek": "Vade 20 Mart 2026. Süre 1 Ocak 2027'de başlar, 31 Aralık 2031'de dolar. 2029'da ödeme emri tebliğ edilirse süre kesilir ve 1 Ocak 2030'da yeniden başlar, 31 Aralık 2034'te dolar.",
+     "dikkat": "Kesilmede baştan, durmada kaldığı yerden."
+    }
+   ],
    "temel": [
     "Borç zamanında ödenmezse önce bir kâğıt gelir: ödeme emri. 15 gün içinde öde ya da malını bildir.",
     "Ödenmezse mal haczedilir ve satılır. Ama borçlunun yatağı, iş aleti alınmaz.",

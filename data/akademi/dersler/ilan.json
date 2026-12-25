@@ -17,6 +17,68 @@
     "7"
    ],
    "amac": "Kesinleşmiş kaçakçılık mahkûmiyetlerinin hangi koşulla ve nasıl ilan edildiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "İlan bir ceza değil, duyurudur",
+     "m": [
+      "1",
+      "2",
+      "4"
+     ],
+     "p": [
+      "Mahkeme cezayı zaten vermiştir. İlanın işi kamuoyunu bilgilendirmek ve caydırıcılık sağlamaktır. Bu yüzden mahkeme kararı kesinleşmeden kimsenin adı yayımlanamaz; yargılaması süren kişi suçlu sayılmaz.",
+      "Yönetmelik 5607 sayılı Kanun'un 4. maddesine dayanır. “İlan edilir” değil “ilan edilebilir” denmiştir. Yani koşullar tamam olsa bile idarenin değerlendirme payı vardır."
+     ],
+     "ornek": "Ali kaçak sigaradan mahkûm oldu ama istinafa başvurdu. Karar kesinleşmediği için bu aşamada ilan edilemez.",
+     "dikkat": "Soruda “hakkında dava açılan” ya da “ilk derece mahkemesince mahkûm edilen” yazıyorsa dur: aranan, kesinleşmiş hükümdür."
+    },
+    {
+     "b": "Yaş hangi güne göre bulunur?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Korunan kişi, suçu işlerken çocuk olandır. Yargılama yıllar sürebilir; hüküm geldiğinde kişi yetişkin olmuş olabilir. Bu onun ilan edilmesine yol açmaz, çünkü bakılan gün suçun işlendiği gündür."
+     ],
+     "ornek": "Kerem 17 yaşındayken kaçakçılık suçu işledi, hüküm 20 yaşında kesinleşti. Yönetmelik ona uygulanmaz, adı ilan edilmez."
+    },
+    {
+     "b": "Miktar eşiği: “az olmama” ne demek?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Küçük olaylar ilan edilmesin diye eşya türüne göre alt sınır konmuştur. Kural “az olmama” olduğundan sınırın tam üstündeki miktar da yeterlidir. 5.000 litre akaryakıt eşiği karşılar, 4.999 litre karşılamaz.",
+      "Sayıları gruplayarak ezberle. Akaryakıt ve sigarada 5.000; tütün, et ve şekerde 500 kilogram; zeytin ve zeytinyağında 250; çay ve alkollü içkide 150; canlı hayvanda 50 baş."
+     ],
+     "ornek": "Bir olayda 200 kg çay, başka bir olayda 200 kg et var. Çayda sınır 150 kg olduğu için eşik aşılmıştır. Ette sınır 500 kg olduğu için aşılmamıştır.",
+     "dikkat": "Listede adı geçmeyen eşyada gümrüklenmiş değere bakılır. O tutar her yıl yeniden belirlendiği için güncel rakamı ayrıca kontrol et."
+    },
+    {
+     "b": "Miktara neden bazen bakılmaz?",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Uyuşturucu, silah, tarihî eser, sahte para, radyoaktif madde, göçmen kaçakçılığı gibi olaylarda zararın büyüklüğü kiloyla ölçülmez. Tek bir tarihî eser bile yeri doldurulamaz bir kayıptır. Bu yüzden alt sınır aranmaz."
+     ],
+     "ornek": "Hükümlüde 40 paket sigara ve bir tarihî sikke bulundu. Sigara eşiğin çok altındadır; sikke yönünden ise miktar koşulu yoktur."
+    },
+    {
+     "b": "Kim karar verir, nerede ve ne kadar yayımlanır?",
+     "m": [
+      "4",
+      "7"
+     ],
+     "p": [
+      "Zincir iki halkalıdır: Genel Müdürlük karar verir, Bakan onayıyla uygulanır. Bilgiler Bakanlığın resmî internet sitesinde üç ay kalır.",
+      "Suçun niteliği ağırsa Genel Müdürlük süreyi bir katına kadar artırabilir. Üç ayın bir katı üç aydır; toplam en çok altı ay eder. Başka iletişim araçlarıyla duyurmak da mümkündür."
+     ],
+     "ornek": "İlan 1 Şubat'ta yayımlandı. Olağan süre 1 Mayıs'ta dolar. Bir katı kadar artırılırsa 1 Ağustos'a kadar uzar.",
+     "dikkat": "“Bir katına kadar artırma” süreyi dokuz aya çıkarmaz; en çok ikiye katlar."
+    }
+   ],
    "temel": [
     "Kaçakçılıktan kesin olarak mahkûm olan kişiler kamuoyuna duyurulabilir.",
     "Bunun için kaçak eşyanın belli bir miktarı bulması gerekir. Uyuşturucu, silah gibi eşyada miktara bakılmaz.",

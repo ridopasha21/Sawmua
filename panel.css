@@ -5,7 +5,16 @@
 --isik:#ffffff14;--kenar:#40595d;--shadow:inset 0 1px 0 var(--isik),0 1px 0 #05090a,0 14px 28px -16px #000c;--shadow-ust:inset 0 1px 0 #ffffff24,0 2px 0 #05090a,0 26px 44px -20px #000;--tus:linear-gradient(#2a3f44,#1e2f33);--tus-alt:#0a1214;--oyuk:inset 0 1px 4px #0009,0 1px 0 #ffffff0d;--konsol:linear-gradient(165deg,#1c363b,#101f23 46%,#0b1619)}
 *{box-sizing:border-box}
 html{scroll-padding-top:14px}
-body{margin:0;background:linear-gradient(var(--bg2),var(--bg) 420px) fixed var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+/* Times New Roman bulunmayan cihazlarda ölçüsü aynı olan Tinos (SIL OFL) yüklenir. */
+@font-face{font-family:Tinos;font-style:normal;font-weight:400;font-display:swap;src:url(./yazi/tinos-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+@font-face{font-family:Tinos;font-style:normal;font-weight:400;font-display:swap;src:url(./yazi/tinos-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+20BA}
+@font-face{font-family:Tinos;font-style:italic;font-weight:400;font-display:swap;src:url(./yazi/tinos-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+@font-face{font-family:Tinos;font-style:italic;font-weight:400;font-display:swap;src:url(./yazi/tinos-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+20BA}
+@font-face{font-family:Tinos;font-style:normal;font-weight:700;font-display:swap;src:url(./yazi/tinos-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+@font-face{font-family:Tinos;font-style:normal;font-weight:700;font-display:swap;src:url(./yazi/tinos-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+20BA}
+@font-face{font-family:Tinos;font-style:italic;font-weight:700;font-display:swap;src:url(./yazi/tinos-latin-700-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+@font-face{font-family:Tinos;font-style:italic;font-weight:700;font-display:swap;src:url(./yazi/tinos-latin-ext-700-italic.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+20BA}
+body{margin:0;background:linear-gradient(var(--bg2),var(--bg) 420px) fixed var(--bg);color:var(--fg);font:15px/1.55 "Times New Roman",Times,Tinos,serif;font-size-adjust:.5}
 [hidden]{display:none!important}
 table,td,th,input[type=number],.num{font-variant-numeric:tabular-nums}
 
@@ -136,8 +145,8 @@ small{font-size:.8rem}
 .resmi-metin-govde p{margin:0 0 .55em}
 .resmi-metin-govde .atif-fikra{background:var(--warning-bg);color:var(--fg);outline:1px solid var(--warning);border-radius:4px;padding:2px 4px;margin-left:-4px}
 .resmi-metin-kaynak,.atif-alt{font-size:.78rem;color:var(--muted)}
-details.resmi-metin{margin-top:8px}
-details.resmi-metin>summary{cursor:pointer;color:var(--link);font-size:.86rem}
+details.resmi-metin,details.madde-tamami{margin-top:8px}
+details.resmi-metin>summary,details.madde-tamami>summary{cursor:pointer;color:var(--link);font-size:.86rem}
 .ek9-mini{width:100%;border-collapse:collapse;font-size:.84rem}.ek9-mini td{padding:3px 6px;border-bottom:1px solid var(--line)}.ek9-mini td:last-child{white-space:nowrap;text-align:right}
 .link-button{min-height:auto;padding:0;border:0;background:none;color:var(--link);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 
@@ -167,7 +176,10 @@ a[href$="kart/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 a[href$="kemt/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5'/%3E%3C/svg%3E")}
 a[href$="avci/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M5 8h14M5 8l-3 6h6zM19 8l-3 6h6zM8 20h8'/%3E%3C/svg%3E")}
 a[href$="tasit/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 16v-4l3-6h12l3 6v4zM3 12h18'/%3E%3Ccircle cx='7.5' cy='17' r='2'/%3E%3Ccircle cx='16.5' cy='17' r='2'/%3E%3C/svg%3E")}
+a[href$="mense/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E")}
 a[href$="yolcu/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14v12H5zM9 8V4h6v4M9 8v12M15 8v12'/%3E%3C/svg%3E")}
+a[href$="kargo/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6-3 6 3v7l-6 3-6-3zM9 6l6 3 6-3M15 9v7M2 9h4M1 13h5M3 17h5'/%3E%3C/svg%3E")}
+a[href$="kiymet/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 9-8 8-9-9V4h7z'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.2'/%3E%3Cpath d='M11 15l4-4'/%3E%3C/svg%3E")}
 a[href$="sorf/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16M4 10h16M4 15h10M4 20h6'/%3E%3C/svg%3E")}
 a[href$="oyunlar/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h4.2a2.3 2.3 0 1 1 4.6 0H17v4.2a2.3 2.3 0 1 1 0 4.6V21H4z'/%3E%3C/svg%3E")}
 a[href$="tanitim/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H4zM9 20h6M12 16v4M7.5 13l3-4 2.5 3 1.5-2 2.5 3'/%3E%3C/svg%3E")}
@@ -209,3 +221,18 @@ a[href$="/akademi/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 @media(min-width:921px){.breadcrumb .mark{display:none}}
 @media(max-width:640px){.ust-marka{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ust-sayfa{padding-left:0;border-left:0}}
 @media(max-width:360px){.breadcrumb{gap:8px}.ust-sayfa{font-size:.74rem;letter-spacing:.02em}.topbar{gap:8px}}
+.hata-bildirme{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--fg)}
+.hata-bildirme h2{margin:0 0 6px;font-size:1.05rem}.hata-bildirme p{margin:0;max-width:85ch;line-height:1.55}.hata-bildirme a{color:var(--link);font-weight:650;overflow-wrap:anywhere}
+.hata-bildirme .hata-not{margin-top:6px;color:var(--muted);font-size:.86rem}.hata-dugmeler{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.hata-durum{color:var(--muted);font-size:.88rem}
+@media print{.hata-bildirme{display:none!important}}
+
+.arac-cevrimdisi { margin-block: 0 1rem; padding: .7rem 1rem; }
+.arac-cevrimdisi > summary { cursor: pointer; font-weight: 700; }
+.arac-cevrimdisi > p { margin: .6rem 0; }
+.arac-cevrimdisi-ac { display: inline-block; margin-inline-start: .6rem; }
+.arac-cevrimdisi [hidden] { display: none; }
+@media print { .arac-cevrimdisi { display: none !important; } }
+
+/* Muayene Rehberi: URL moduna göre ortak menü ve kart simgeleri. */
+a[href$="muayene-rehber/?mod=ihracat"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h8l4 4v5M5 3v18h12v-4M13 3v5h4M8 12h4M8 16h4M14 14h8m-3-3 3 3-3 3'/%3E%3C/svg%3E")}
+a[href$="muayene-rehber/?mod=transit"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h12v11H3zM15 10h4l3 4v3h-7M15 14h7'/%3E%3Ccircle cx='6.5' cy='18' r='2'/%3E%3Ccircle cx='18.5' cy='18' r='2'/%3E%3C/svg%3E")}

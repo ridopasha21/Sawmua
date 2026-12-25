@@ -1,0 +1,514 @@
+{
+ "id": "basin",
+ "ad": "Basın Kanunu (5187)",
+ "kisa": "5187 Basın",
+ "belge": "1.5.5187",
+ "aciklama": "Basın özgürlüğü, süreli yayın beyannamesi, sorumluluk, düzeltme ve cevap hakkı, dava süreleri.",
+ "konular": [
+  {
+   "id": "yayin",
+   "ad": "Süreli yayın ve beyanname",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Basın özgürlüğünün sınırlarını, yayın türlerini ve süreli yayın çıkarmanın şartlarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Basın özgürlüğü",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Basın özgürdür. Bu özgürlük bilgi edinmeyi, yaymayı, eleştirmeyi ve yorumlamayı içerir.",
+      "Sınırlama ancak demokratik toplum düzeninin gereklerine uygun olarak ve Kanunda sayılan amaçlarla yapılabilir."
+     ]
+    },
+    {
+     "b": "Yayın türleri",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Belli aralıkla çıkan gazete, dergi ve internet haber siteleri süreli yayındır. Kitap gibi eserler süresiz yayındır.",
+      "Süreli yayınlar yayıldıkları alana göre yaygın, bölgesel ve yerel olarak ayrılır. Yaygın yayın ülkenin en az yüzde yetmişine ulaşır."
+     ],
+     "ornek": "Yalnız bir ilçede çıkan haftalık gazete yerel süreli yayındır."
+    },
+    {
+     "b": "Beyanname",
+     "m": [
+      "5",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Süreli yayın çıkarmak için kimseden izin istenmez. Cumhuriyet Başsavcılığına beyanname verilir, karşılığında alındı belgesi alınır.",
+      "Belgede eksik varsa Başsavcılık iki hafta içinde düzeltme ister. İki hafta içinde düzeltilmezse yayımın durdurulmasını mahkemeden talep eder."
+     ],
+     "dikkat": "Yayım durdurma kuralı internet haber sitelerine uygulanmaz."
+    },
+    {
+     "b": "Hakkın kaybı ve teslim",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Beyannameden sonra bir yıl içinde yayım başlamazsa ya da yayıma üç yıl ara verilirse beyanname hükümsüz kalır.",
+      "Basımcı her yayının iki imzalı nüshasını yayım günü Başsavcılığa verir. İnternet haber sitesi ise içeriğini iki yıl saklar."
+     ],
+     "ornek": "1 Mart 2025’te beyanname verilmiş, 1 Mart 2026’ya kadar yayım başlamamışsa yeniden beyanname gerekir."
+    }
+   ],
+   "temel": [
+    "Basın özgürdür; süreli yayın çıkarmak için izin alınmaz.",
+    "Beyanname vermek yeterlidir.",
+    "İnternet haber siteleri de bu Kanunun kapsamındadır."
+   ],
+   "sinav": [
+    "Beyanname, yönetim yerindeki Cumhuriyet Başsavcılığına verilir (m.7).",
+    "Her süreli yayının bir sorumlu müdürü olur (m.5).",
+    "Beyannamedeki değişiklik iki hafta içinde bildirilir (m.8).",
+    "Bir yıl içinde yayımlanmayan ya da üç yıl ara verilen yayının beyannamesi hükümsüz kalır (m.9).",
+    "Basımcı iki imzalı nüshayı yayım günü Başsavcılığa teslim eder (m.10).",
+    "İnternet haber sitesi içeriğini iki yıl saklar (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Özgürlük sınırsız değildir. Millî güvenlik, kamu düzeni ve başkalarının hakları gibi amaçlarla, demokratik toplum gereklerine uygun olarak sınırlanabilir."
+    },
+    {
+     "m": "8",
+     "p": "Eksiklik giderilmezse yayımı Başsavcılık durduramaz; asliye ceza mahkemesinden ister."
+    },
+    {
+     "m": "5",
+     "p": "Sorumlu müdür milletvekiliyse sorumluluğu üstlenecek bir müdür yardımcısı atanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yayın türleri",
+     "basliklar": [
+      "Tür",
+      "Özelliği"
+     ],
+     "satirlar": [
+      [
+       "Yaygın süreli yayın",
+       "Ülkenin en az yüzde yetmişinde yayımlanır"
+      ],
+      [
+       "Bölgesel süreli yayın",
+       "En az üç komşu ilde ya da bir coğrafi bölgede yayımlanır"
+      ],
+      [
+       "Yerel süreli yayın",
+       "Tek bir yerleşim biriminde yayımlanır"
+      ],
+      [
+       "Süresiz yayın",
+       "Kitap, armağan gibi belli aralıkla çıkmayan eser"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Değişikliğin bildirilmesi",
+       "2 hafta"
+      ],
+      [
+       "İlk yayım için sınır",
+       "1 yıl"
+      ],
+      [
+       "Yayıma ara verme sınırı",
+       "3 yıl"
+      ],
+      [
+       "İnternet içeriğini saklama",
+       "2 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "",
+     "alinti": "Basın özgürdür",
+     "anlam": "İlke."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "Cumhuriyet Başsavcılığına bir beyanname verilmesi yeterlidir",
+     "anlam": "Beyanname."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "Her süreli yayının bir sorumlu müdürü bulunur",
+     "anlam": "Sorumlu müdür."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "yayıma üç yıl müddetle ara verilirse beyanname hükümsüz kalır",
+     "anlam": "Hakkın kaybı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "basin-yayin-k1",
+     "deste": "makam",
+     "on": "Süreli yayın beyannamesi nereye verilir?",
+     "arka": "Cumhuriyet Başsavcılığına",
+     "m": "7"
+    },
+    {
+     "id": "basin-yayin-k2",
+     "deste": "kavram",
+     "on": "Yayın çıkarmak için izin gerekir mi?",
+     "arka": "Hayır, beyanname yeter",
+     "m": "7"
+    },
+    {
+     "id": "basin-yayin-k3",
+     "deste": "sayi",
+     "on": "Basımcı kaç nüsha teslim eder?",
+     "arka": "İki",
+     "m": "10"
+    },
+    {
+     "id": "basin-yayin-k4",
+     "deste": "sure",
+     "on": "İnternet haber sitesi içeriği kaç yıl saklanır?",
+     "arka": "İki",
+     "m": "10"
+    },
+    {
+     "id": "basin-yayin-k5",
+     "deste": "sure",
+     "on": "Beyannamedeki değişiklik ne kadar sürede bildirilir?",
+     "arka": "İki hafta",
+     "m": "8"
+    },
+    {
+     "id": "basin-yayin-k6",
+     "deste": "kavram",
+     "on": "Kitap hangi tür yayındır?",
+     "arka": "Süresiz yayın",
+     "m": "2"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Gazete çıkarmak",
+    "adimlar": [
+     {
+      "ad": "Sorumlu müdür",
+      "ayrinti": "Kanundaki şartları taşır."
+     },
+     {
+      "ad": "Beyanname",
+      "ayrinti": "Cumhuriyet Başsavcılığına verilir."
+     },
+     {
+      "ad": "Alındı belgesi",
+      "ayrinti": "Başsavcılık verir."
+     },
+     {
+      "ad": "Yayım",
+      "sure": "1 yıl içinde",
+      "ayrinti": "Süre geçerse beyanname hükümsüz kalır."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "Aynı gün",
+      "ayrinti": "İki imzalı nüsha verilir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Basın izinle değil, bildirimle çıkar."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 hafta değişiklik, 2 nüsha teslim, 2 yıl saklama."
+    }
+   ],
+   "tuzak": [
+    "Beyanname valiliğe ya da Bakanlığa verilmez.",
+    "Yayımı durdurma kararını savcı değil, mahkeme verir."
+   ]
+  },
+  {
+   "id": "sorumluluk",
+   "ad": "Sorumluluk, cevap hakkı ve dava",
+   "dk": 20,
+   "maddeler": [
+    "11",
+    "12",
+    "13",
+    "14",
+    "22",
+    "25",
+    "26",
+    "27"
+   ],
+   "amac": "Yayından kimin sorumlu olduğunu, düzeltme ve cevap hakkını ve dava sürelerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Cezai sorumluluk",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Yazıyı kim yazdıysa ilk sorumlu odur. Süreli yayında yazan belli değilse sorumlu müdüre ve onun bağlı olduğu yetkiliye geçilir.",
+      "Kitap gibi süresiz yayında sıra eser sahibi, yayımcı, basımcı biçimindedir."
+     ],
+     "dikkat": "Sorumlu müdürün karşı çıkmasına rağmen yayımlatan kişi, sonucundan kendisi sorumludur."
+    },
+    {
+     "b": "Tazminat ve haber kaynağı",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Yayından doğan maddi ve manevi zararı süreli yayında eser sahibi ile yayın sahibi birlikte öder. Zarar gören tamamını dilediğinden isteyebilir.",
+      "Yayın sahibi, sorumlu müdür ve eser sahibi haber kaynağını açıklamaya zorlanamaz."
+     ]
+    },
+    {
+     "b": "Düzeltme ve cevap",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Şerefi zedelenen ya da hakkında gerçeğe aykırı yayım yapılan kişi iki ay içinde cevap yazısı gönderir. Yazı hiçbir ekleme yapılmadan, aynı sayfada ve aynı puntoyla yayımlanır.",
+      "Yayımlanmazsa kişi on beş gün içinde sulh ceza hâkimine başvurur. Hâkim üç gün içinde duruşmasız karar verir."
+     ],
+     "ornek": "Haber 10 Nisan’da çıkmışsa cevap yazısı en geç 10 Haziran’da gönderilir.",
+     "dikkat": "Cevap yazısı suç unsuru içeremez ve ilgili yazıdan uzun olamaz."
+    },
+    {
+     "b": "Dava süreleri ve el koyma",
+     "m": [
+      "25",
+      "26",
+      "27"
+     ],
+     "p": [
+      "Ceza davası günlük yayın ve internet haber sitesi için dört, öbür eserler için altı ay içinde açılır. Bu davalar acele işlerdendir.",
+      "Savcı, soruşturmada kanıt olarak eserin en fazla üç adedine el koyabilir. Eserin tamamına el koymak için hâkim kararı gerekir."
+     ]
+    }
+   ],
+   "temel": [
+    "Yayın yoluyla işlenen suçtan önce eser sahibi sorumludur.",
+    "Kişi, hakkındaki yanlış habere cevap yazısı gönderebilir.",
+    "Gazeteci haber kaynağını açıklamaya zorlanamaz."
+   ],
+   "sinav": [
+    "Suç yayım anında oluşur (m.11).",
+    "Cevap yazısı yayımdan sonra iki ay içinde gönderilir (m.14).",
+    "Günlük yayın cevabı en geç üç günde, internet haber sitesi bir günde yayımlar (m.14).",
+    "Yayımlanmazsa on beş gün içinde sulh ceza hâkimine başvurulur (m.14).",
+    "Hâkim üç günde, duruşmasız karar verir (m.14).",
+    "Ceza davası günlük yayın ve internet sitesinde dört, öbür eserlerde altı ay içinde açılır (m.26).",
+    "Maddi ve manevi zarardan eser sahibi ile yayın sahibi birlikte sorumludur (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "11",
+     "p": "Süreli yayında eser sahibi belli değilse sorumluluk sorumlu müdüre ve onun bağlı olduğu yetkiliye geçer."
+    },
+    {
+     "m": "11",
+     "p": "Kitapta eser sahibi belli değilse yayımcı, o da belli değilse basımcı sorumlu olur."
+    },
+    {
+     "m": "14",
+     "p": "Hak sahibi ölürse mirasçılardan biri cevap hakkını kullanabilir; süreye bir ay eklenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Cevap yazısının yayımı",
+     "basliklar": [
+      "Yayın",
+      "En geç"
+     ],
+     "satirlar": [
+      [
+       "Günlük süreli yayın",
+       "3 gün içinde"
+      ],
+      [
+       "Öbür süreli yayınlar",
+       "3 günden sonraki ilk nüsha"
+      ],
+      [
+       "İnternet haber sitesi",
+       "1 gün içinde"
+      ]
+     ]
+    },
+    {
+     "ad": "Ceza davası süresi",
+     "basliklar": [
+      "Eser",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Günlük yayın ve internet haber sitesi",
+       "4 ay"
+      ],
+      [
+       "Öbür basılmış eserler",
+       "6 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "haber kaynaklarını açıklamaya ve bu konuda tanıklık yapmaya zorlanamaz",
+     "anlam": "Kaynak."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "yayım tarihinden itibaren iki ay içinde göndereceği",
+     "anlam": "Cevap."
+    },
+    {
+     "m": "26",
+     "f": "",
+     "alinti": "internet haber siteleri yönünden dört ay",
+     "anlam": "Dava."
+    },
+    {
+     "m": "11",
+     "f": "",
+     "alinti": "suç yayım anında oluşur",
+     "anlam": "Suç zamanı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "basin-sorumluluk-k1",
+     "deste": "sure",
+     "on": "Cevap yazısı kaç ay içinde gönderilir?",
+     "arka": "İki",
+     "m": "14"
+    },
+    {
+     "id": "basin-sorumluluk-k2",
+     "deste": "sure",
+     "on": "Günlük gazete cevabı kaç günde yayımlar?",
+     "arka": "En geç üç",
+     "m": "14"
+    },
+    {
+     "id": "basin-sorumluluk-k3",
+     "deste": "sure",
+     "on": "İnternet haber sitesi cevabı kaç günde yayımlar?",
+     "arka": "En geç bir",
+     "m": "14"
+    },
+    {
+     "id": "basin-sorumluluk-k4",
+     "deste": "makam",
+     "on": "Cevap yayımlanmazsa nereye başvurulur?",
+     "arka": "Sulh ceza hâkimine",
+     "m": "14"
+    },
+    {
+     "id": "basin-sorumluluk-k5",
+     "deste": "sure",
+     "on": "Günlük yayında ceza davası süresi nedir?",
+     "arka": "Dört ay",
+     "m": "26"
+    },
+    {
+     "id": "basin-sorumluluk-k6",
+     "deste": "kavram",
+     "on": "Süreli yayında ilk sorumlu kimdir?",
+     "arka": "Eser sahibi",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Düzeltme ve cevap",
+    "adimlar": [
+     {
+      "ad": "Yazıyı gönder",
+      "sure": "2 ay",
+      "ayrinti": "Yayımdan başlar."
+     },
+     {
+      "ad": "Yayın",
+      "sure": "1 ya da 3 gün",
+      "ayrinti": "Aynı yerde, aynı puntoyla."
+     },
+     {
+      "ad": "Hâkime başvuru",
+      "sure": "15 gün",
+      "ayrinti": "Yayımlanmazsa."
+     },
+     {
+      "ad": "Karar",
+      "sure": "3 gün",
+      "ayrinti": "Duruşma yapılmaz."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "3 günde incelenir",
+      "ayrinti": "Karar kesindir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 ay gönder, 15 gün başvur, 3 gün karar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Süreli yayında eser sahibi, sonra müdür. Kitapta eser sahibi, yayımcı, basımcı."
+    }
+   ],
+   "tuzak": [
+    "Cevap yazısı, cevap verdiği yazıdan uzun olamaz.",
+    "Dava süresi günlük yayında dört, öbür eserlerde altı aydır; karıştırma."
+   ]
+  }
+ ]
+}

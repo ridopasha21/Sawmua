@@ -1,0 +1,796 @@
+{
+ "id": "organizator",
+ "ad": "Yurt Dışı Etkinlik Organizatörlerinin Yetkilendirilmesi ve Değerlendirilmesi ile Gözlemcilerin Seçimi ve Görevlerine İlişkin Genelge",
+ "kisa": "Yurt Dışı Etkinlik Organizatörleri",
+ "belge": "gen-10962-organizator",
+ "aciklama": "Hizmet ihracatında yurt dışı etkinlik düzenleyenlerin belgesi, puanı, teminatı ve gözlemciler.",
+ "konular": [
+  {
+   "id": "belge",
+   "ad": "Geçici belge, B sınıfı ve A sınıfı",
+   "dk": 20,
+   "maddeler": [
+    "2",
+    "4",
+    "6",
+    "7",
+    "8",
+    "9",
+    "12",
+    "16"
+   ],
+   "amac": "Belge basamaklarını, her basamağın etkinlik ve puan koşulunu, teminatı ayırmak.",
+   "anlatim": [
+    {
+     "b": "Organizatör kimdir?",
+     "m": [
+      "2",
+      "4"
+     ],
+     "p": [
+      "Yurt dışında ticari etkinlik düzenleyip katılımcıların destekten yararlanmasını sağlamak isteyen yapı önce yetki almalıdır. Yetkiyi Ticaret Bakanlığında Uluslararası Hizmet Ticareti Genel Müdürlüğü verir.",
+      "Organizatör, Genelgede sayılan kuruluşlardan biri ya da anonim veya limited yapıdaki fuar şirketi olabilir. Sayılan kuruluşlar arasında Yükseköğretim Kurulu, DEİK, ihracatçı birlikleri ve ticaret odaları vardır."
+     ]
+    },
+    {
+     "b": "Geçici belge: deneme dönemi",
+     "m": [
+      "4",
+      "6",
+      "7"
+     ],
+     "p": [
+      "Başvuru uygun görülürse geçici belge düzenlenir. Belgenin iki yıllık süresi, düzenlendiği tarihten sonraki yılın başında işlemeye başlar.",
+      "Organizatör etkinlik düzenleme talebini belgenin düzenlenmesinden itibaren yapabilir; etkinliğin kendisi geçerlilik süresi içinde olmalıdır."
+     ],
+     "ornek": "Geçici belge 15 Eylül 2026’da düzenlenirse süre 1 Ocak 2027’de başlar ve iki yıl sürer."
+    },
+    {
+     "b": "B sınıfına geçiş",
+     "m": [
+      "8",
+      "12"
+     ],
+     "p": [
+      "Geçici belge sahibi iki yılda en az iki etkinlik yapmalı ve hiçbir yılı boş geçirmemelidir. Organizatör puanı da en az 70 olmalıdır. Bunları sağlayanın geçici belgesi süre sonunda B sınıfına dönüşür.",
+      "Hızlı yol da vardır: ilk takvim yılında en az iki etkinlik, en az 70 puan ve Genel Müdürlüğün uygun görmesiyle ikinci yıl B sınıfına geçilir."
+     ],
+     "ornek": "İki etkinliğin ikisini de ilk yıl yapıp ikinci yıl hiç etkinlik yapmayan ve hızlı yoldan geçmemiş organizatör, “her yıl en az 1” koşulunu sağlamaz."
+    },
+    {
+     "b": "Belge sahibinin yıllık borcu",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "B sınıfı belge sahibi takvim yılında en az iki, A sınıfı belge sahibi en az üç etkinlik düzenler. Sayı tek başına yetmez; etkinliklerin katılımcı koşulunu, organizatörün de puan koşulunu sağlaması gerekir."
+     ]
+    },
+    {
+     "b": "Teminat",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Teminat, katılımcıların zarar görmesine ve haksız ödemeye karşı güvencedir. A sınıfı 75.000, B sınıfı 100.000, geçici belge başvurusu 150.000 ABD dolarıdır. Nakit yatırılabilir ya da süresiz kat’i banka teminat mektubu verilebilir.",
+      "Belge sınıfı yükselince aradaki fark geri verilir, düşünce bir ay içinde tamamlanır. Kuruluşlar teminat vermez."
+     ],
+     "ornek": "B sınıfından A sınıfına yükselen organizatöre 100.000 - 75.000 = 25.000 ABD doları iade edilir.",
+     "dikkat": "Sınıf yükseldikçe teminat artmaz, azalır."
+    }
+   ],
+   "temel": [
+    "Organizatör önce geçici belge alır; koşulları sağlarsa B, sonra A sınıfı belgeye geçer.",
+    "Geçici belge, düzenlendiği yılı izleyen yılın başından itibaren iki yıl geçerlidir.",
+    "Belge yükseldikçe istenen teminat azalır."
+   ],
+   "sinav": [
+    "Geçici belge sahibi iki yılda en az 2 etkinlik yapar; her yıl en az 1 (m.8).",
+    "B sınıfı yılda en az 2, A sınıfı yılda en az 3 etkinlik düzenler (m.9).",
+    "Geçici belgenin B sınıfına dönüşmesi için organizatör puanı en az 70 olmalıdır (m.8).",
+    "70-79 puan B sınıfı belge getirir (m.12).",
+    "Teminat: A 75.000, B 100.000, geçici belge 150.000 ABD doları (m.16).",
+    "Tanımdaki kuruluşlardan teminat istenmez (m.16)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "İlk takvim yılında en az iki etkinlik yapan ve en az 70 puan alan organizatör, uygun görülürse iki yılın dolmasını beklemeden B sınıfına geçer."
+    },
+    {
+     "m": "16",
+     "p": "Teminat ters orantılıdır: geçmişi bilinmeyen yeni organizatörden en çok, kendini kanıtlamış A sınıfından en az güvence istenir."
+    },
+    {
+     "m": "4",
+     "p": "Organizatör ya sayılan kuruluşlardan biri ya da anonim veya limited yapıdaki fuar şirketidir; gerçek kişi organizatör olamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Belge basamakları",
+     "basliklar": [
+      "Belge",
+      "En az etkinlik",
+      "Teminat"
+     ],
+     "satirlar": [
+      [
+       "Geçici belge",
+       "2 yılda 2, her yıl en az 1",
+       "150.000 ABD doları"
+      ],
+      [
+       "B sınıfı",
+       "Yılda 2",
+       "100.000 ABD doları"
+      ],
+      [
+       "A sınıfı",
+       "Yılda 3",
+       "75.000 ABD doları"
+      ]
+     ]
+    },
+    {
+     "ad": "Teminat biçimi",
+     "basliklar": [
+      "Seçenek",
+      "Nereye?"
+     ],
+     "satirlar": [
+      [
+       "Nakit para",
+       "Ziraat Bankası ya da Ziraat Katılım Bankası hesabı"
+      ],
+      [
+       "Süresiz kat’i banka teminat mektubu",
+       "Genel Müdürlük"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "",
+     "alinti": "her yıl en az 1 olmak üzere, geçici belgenin geçerlilik süresi içerisinde toplamda asgari 2 yurt dışı etkinlik organizasyonu",
+     "anlam": "Geçici belge."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "B sınıfı belgeye sahip organizatör en az 2, A sınıfı belgeye sahip organizatör ise en az 3",
+     "anlam": "Yıllık sayı."
+    },
+    {
+     "m": "16",
+     "f": "",
+     "alinti": "Geçici belge müracaatında bulunanlar 150.000 ABD doları",
+     "anlam": "Teminat."
+    },
+    {
+     "m": "8",
+     "f": "",
+     "alinti": "geçici belgesi, B sınıfı belgeye dönüştürülür",
+     "anlam": "Yükselme."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "organizator-belge-k1",
+     "deste": "sure",
+     "on": "Geçici belge ne kadar geçerlidir?",
+     "arka": "İzleyen yılın başından itibaren 2 yıl",
+     "m": "4"
+    },
+    {
+     "id": "organizator-belge-k2",
+     "deste": "sayi",
+     "on": "B sınıfı yılda en az kaç etkinlik düzenler?",
+     "arka": "2",
+     "m": "9"
+    },
+    {
+     "id": "organizator-belge-k3",
+     "deste": "sayi",
+     "on": "A sınıfı yılda en az kaç etkinlik düzenler?",
+     "arka": "3",
+     "m": "9"
+    },
+    {
+     "id": "organizator-belge-k4",
+     "deste": "sayi",
+     "on": "B sınıfına geçiş için en az puan?",
+     "arka": "70",
+     "m": "8"
+    },
+    {
+     "id": "organizator-belge-k5",
+     "deste": "sayi",
+     "on": "Geçici belge teminatı?",
+     "arka": "150.000 ABD doları",
+     "m": "16"
+    },
+    {
+     "id": "organizator-belge-k6",
+     "deste": "sayi",
+     "on": "A sınıfı belge teminatı?",
+     "arka": "75.000 ABD doları",
+     "m": "16"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Belge basamakları",
+    "katlar": [
+     {
+      "ad": "A sınıfı belge",
+      "ayrinti": "Yılda en az 3 etkinlik, 75.000 ABD doları"
+     },
+     {
+      "ad": "B sınıfı belge",
+      "ayrinti": "Yılda en az 2 etkinlik, 100.000 ABD doları"
+     },
+     {
+      "ad": "Geçici belge",
+      "ayrinti": "2 yılda en az 2 etkinlik, 150.000 ABD doları"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Güven arttıkça teminat azalır."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Teminat 150-100-75; yıllık etkinlik B için 2, A için 3."
+    }
+   ],
+   "tuzak": [
+    "Geçici belgeden doğrudan A sınıfına değil, B sınıfına geçilir.",
+    "En yüksek teminat A sınıfında değil, geçici belgededir.",
+    "Geçici belgenin süresi düzenlendiği gün değil, sonraki yılın başında başlar."
+   ]
+  },
+  {
+   "id": "etkinlik",
+   "ad": "Etkinlik türleri, katılımcı sayısı ve organizatörün işleri",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "5",
+    "10",
+    "17",
+    "18"
+   ],
+   "amac": "Dört etkinlik türünü, en az katılımcı sayılarını ve bildirim sürelerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Dört etkinlik türü",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Türk hizmet ihracatı etkinliği Türk hizmet sektörlerini genel olarak tanıtır; sektörel olanı tek bir sektöre yönelir. Millî katılımda, yurt dışında zaten düzenlenen uluslararası bir etkinliğe organizatörün koordinasyonunda topluca gidilir.",
+      "Yabancı katılımlı etkinlikte ise Türkiye’de yerleşik katılımcıların yanında yabancı katılımcılar da yer alır."
+     ]
+    },
+    {
+     "b": "Asgari katılımcı ve sonucu",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Genel etkinlikte en az 20, öbür üç türde Türkiye’den en az 8 katılımcı aranır. Yabancı katılımlı etkinlikte buna en az iki yabancı katılımcı eklenir ve yabancıların oranı yüzde 10’dan az olamaz.",
+      "Sayı tutmazsa yaptırım bir sonraki takvim yılına ilişkindir: aynı organizatöre, türüne göre aynı etkinlik, aynı ülke veya aynı ülke ve sektör için izin verilmez."
+     ],
+     "ornek": "30 yerleşik ve 2 yabancı katılımcılı etkinlikte yabancı oranı 2/32, yani yaklaşık yüzde 6’dır. İki yabancı bulunsa da yüzde 10 koşulu sağlanmaz."
+    },
+    {
+     "b": "Millî katılımda yüzde 70 sınırı",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Millî katılım, uluslararası bir etkinlikte Türk hizmetlerini tanıtmak içindir. Türkiye’de yerleşik katılımcılar toplamın yüzde 70’ini geçerse etkinlik uluslararası olma özelliğini büyük ölçüde yitirir; ertesi yıl aynı etkinliğe millî katılım izni verilmez."
+     ],
+     "ornek": "Toplam 100 katılımcının 75’i Türkiye’de yerleşikse oran yüzde 75’tir ve sınır aşılmıştır."
+    },
+    {
+     "b": "Organizatörün takvimi",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Etkinlikten en geç yedi gün önce ülke, mevzuat ve pazar bilgisiyle katılımcı listesi iletilir. Etkinlik bittikten sonra istenen belgeler on gün içinde verilir.",
+      "İptal, tarih veya tür değişikliği en geç bir iş günü önce, geçici belge başvurusundaki bilgilerin değişmesi en geç bir ay içinde bildirilir."
+     ]
+    },
+    {
+     "b": "Katılımcının korunması",
+     "m": [
+      "5",
+      "10"
+     ],
+     "p": [
+      "Katılımcıyla yapılan sözleşmede, organizatörden kaynaklanan bir nedenle destekten yararlanamayan katılımcının zararının tazmin edileceği yazılır. Etkinlik iptal edilir ya da tarihi değişir ve katılımcı yeni tarihi istemezse ödediği para eksiksiz geri verilir.",
+      "Yetkili olmayan birinin düzenlediği organizasyona katılan firma ise yurt dışı etkinlik desteği alamaz."
+     ],
+     "dikkat": "Nakliye veya özel stant yapımını katılımcı üstlenirse bu sorumluluk sözleşmede açıkça yazılmalıdır."
+    },
+    {
+     "b": "Komite ve belge saklama",
+     "m": [
+      "17",
+      "18"
+     ],
+     "p": [
+      "Yurt dışı etkinlik komitesi yılda en az bir defa toplanır; sekretaryasını Genel Müdürlük yürütür. Başvurularda evrakın aslı istenmez, ama başvuran belgeleri destek başvurusundan itibaren on yıl saklamak zorundadır."
+     ]
+    }
+   ],
+   "temel": [
+    "Dört tür vardır: Türk hizmet ihracatı etkinliği, sektörel olanı, millî katılım ve yabancı katılımlı etkinlik.",
+    "Asgari katılımcı genel etkinlikte 20, öbürlerinde Türkiye’den 8’dir.",
+    "Organizatör etkinlik öncesi ve sonrası için belirli sürelere bağlıdır."
+   ],
+   "sinav": [
+    "Yabancı katılımlı etkinlikte 8 yerleşik katılımcıya ek olarak en az 2 yabancı katılımcı aranır (m.10).",
+    "Yabancı katılımcı oranı yüzde 10’un altına düşmemelidir (m.10).",
+    "Millî katılımda yerleşik katılımcı oranı yüzde 70’i geçerse ertesi yıl izin verilmez (m.10).",
+    "Pazar bilgisi ve katılımcı listesi başlangıçtan en geç 7 gün önce iletilir (m.5).",
+    "Etkinlik sonrası belgeler 10 gün içinde verilir (m.5).",
+    "İptal ve tarih değişikliği en geç bir iş günü önce bildirilir (m.5)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Yaptırım çoğu kez etkinliğe özeldir: sayı tutmazsa aynı organizatör ertesi takvim yılında aynı ülke veya aynı etkinlik için izin alamaz; belgesi kendiliğinden düşmez."
+    },
+    {
+     "m": "5",
+     "p": "Organizatör katılımcıyla yaptığı sözleşmeye tazmin ve iade hükmü koyar. Böylece kendi hatası yüzünden desteği kaçıran katılımcının zararı karşılanır."
+    },
+    {
+     "m": "10",
+     "p": "Belgesiz kişinin düzenlediği organizasyona katılan firma, yurt dışı etkinlik desteğinden yararlanamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "En az katılımcı sayısı",
+     "basliklar": [
+      "Etkinlik türü",
+      "En az"
+     ],
+     "satirlar": [
+      [
+       "Türk hizmet ihracatı etkinliği",
+       "20"
+      ],
+      [
+       "Sektörel Türk hizmet ihracatı etkinliği",
+       "8"
+      ],
+      [
+       "Millî katılım organizasyonu",
+       "8"
+      ],
+      [
+       "Yabancı katılımlı etkinlik",
+       "8 yerleşik ve 2 yabancı"
+      ]
+     ]
+    },
+    {
+     "ad": "Organizatörün süreleri",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Pazar bilgisi ve katılımcı listesi",
+       "Başlangıçtan en geç 7 gün önce"
+      ],
+      [
+       "Etkinlik sonrası belgeler",
+       "Bitişten itibaren 10 gün"
+      ],
+      [
+       "İptal veya değişiklik bildirimi",
+       "En geç 1 iş günü önce"
+      ],
+      [
+       "Başvuru bilgilerinde değişiklik",
+       "En geç 1 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "Türk hizmet ihracatı etkinliklerinin asgari 20 katılımcı ile gerçekleştirilmesi gerekir",
+     "anlam": "Genel etkinlik."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "Milli katılım organizasyonlarının asgari 8 katılımcı ile",
+     "anlam": "Millî katılım."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "organizasyonun başlama tarihinden en geç yedi gün önce",
+     "anlam": "Ön bilgi."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "etkinlik tarihinden en geç bir iş günü öncesinde bu durumu Genel Müdürlüğe bildirir",
+     "anlam": "İptal."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "organizator-etkinlik-k1",
+     "deste": "sayi",
+     "on": "Türk hizmet ihracatı etkinliğinde en az katılımcı?",
+     "arka": "20",
+     "m": "10"
+    },
+    {
+     "id": "organizator-etkinlik-k2",
+     "deste": "sayi",
+     "on": "Millî katılımda en az katılımcı?",
+     "arka": "8",
+     "m": "10"
+    },
+    {
+     "id": "organizator-etkinlik-k3",
+     "deste": "sayi",
+     "on": "Yabancı katılımlı etkinlikte en az yabancı?",
+     "arka": "2",
+     "m": "10"
+    },
+    {
+     "id": "organizator-etkinlik-k4",
+     "deste": "sure",
+     "on": "Etkinlik sonrası belgeler ne zaman verilir?",
+     "arka": "Bitişten itibaren 10 gün içinde",
+     "m": "5"
+    },
+    {
+     "id": "organizator-etkinlik-k5",
+     "deste": "oran",
+     "on": "Millî katılımda yerleşik katılımcı oranının sınırı?",
+     "arka": "Yüzde 70",
+     "m": "10"
+    },
+    {
+     "id": "organizator-etkinlik-k6",
+     "deste": "sure",
+     "on": "Yurt dışı etkinlik komitesi ne sıklıkla toplanır?",
+     "arka": "Yılda en az bir kez",
+     "m": "17"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Yurt dışı etkinlikler",
+    "gruplar": [
+     {
+      "ad": "Yalnız Türk hizmet sektörü",
+      "ogeler": [
+       {
+        "ad": "Türk hizmet ihracatı etkinliği",
+        "ayrinti": "En az 20 katılımcı"
+       },
+       {
+        "ad": "Sektörel etkinlik",
+        "ayrinti": "En az 8 katılımcı"
+       }
+      ]
+     },
+     {
+      "ad": "Uluslararası ortam",
+      "ogeler": [
+       {
+        "ad": "Millî katılım",
+        "ayrinti": "Var olan etkinliğe toplu katılım, en az 8"
+       },
+       {
+        "ad": "Yabancı katılımlı etkinlik",
+        "ayrinti": "8 yerleşik ve en az 2 yabancı"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Genel olan kalabalık ister: 20. Öbürlerinin hepsi 8 ile başlar."
+    },
+    {
+     "tip": "sayı",
+     "metin": "7 gün önce liste, 10 gün sonra belge, 1 iş günü önce iptal."
+    }
+   ],
+   "tuzak": [
+    "Millî katılımı organizatör sıfırdan düzenlemez; var olan uluslararası etkinliğe toplu gidilir.",
+    "Yüzde 10 yabancı katılımcının, yüzde 70 yerleşik katılımcının oranıdır.",
+    "Etkinlik puanı 50’nin altındaysa aynı etkinliğe ertesi yıl izin verilmez."
+   ]
+  },
+  {
+   "id": "puan",
+   "ad": "Puan, gözlemci ve yaptırımlar",
+   "dk": 22,
+   "maddeler": [
+    "4",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "19",
+    "20"
+   ],
+   "amac": "Puanın nasıl oluştuğunu, gözlemcinin işini ve belge yaptırımlarını ayırmak.",
+   "anlatim": [
+    {
+     "b": "Etkinlik puanı",
+     "m": [
+      "4",
+      "12"
+     ],
+     "p": [
+      "Her etkinlik 80 üzerinden puanlanır. Katılımcıların 50 üzerinden verdiği puanların ortalaması ile gözlemcinin 30 üzerinden verdiği puan toplanır.",
+      "Gözlemci görevini yapamazsa onun puanı, katılımcı ortalamasından orantılanarak bulunur."
+     ],
+     "ornek": "Katılımcı ortalaması 40, gözlemci puanı 24 ise etkinlik puanı 64’tür. Gözlemci yoksa 40/50 oranı 30’a uygulanır ve yine 24 bulunur."
+    },
+    {
+     "b": "Organizatör puanı",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Bir takvim yılındaki etkinlik puanlarının, katılımcı sayısına göre ağırlıklı ortalaması alınır. Buna Genel Müdürlüğün 20 üzerinden verdiği yıllık değerlendirme eklenir ve 100 üzerinden puan çıkar.",
+      "Sonuç, izleyen yılın en geç mart ayı sonuna kadar organizatöre bildirilir."
+     ],
+     "ornek": "30 katılımcılı etkinlikte 70, 10 katılımcılı etkinlikte 50 alınmışsa ortalama (30×70 + 10×50) / 40 = 65’tir. Yıllık değerlendirme 15 ise organizatör puanı 80 olur."
+    },
+    {
+     "b": "Gözlemci",
+     "m": [
+      "11",
+      "19",
+      "20"
+     ],
+     "p": [
+      "Genel Müdürlük denetimi gözlemci eliyle yapar. Gözlemci kursu yılda en az bir kez açılır; başaranlara iki yıl geçerli belge verilir. Bakanlığın yurt dışı temsilcisinden bu belge istenmez.",
+      "Gözlemci formları dağıtır, katılımcı listesini hazırlar, inceleme formunu doldurur ve raporunu etkinlikten sonra on gün içinde verir."
+     ]
+    },
+    {
+     "b": "Sınıf düşürme ve iptal",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Belge sahibi asgari etkinlik sayısını veya puanı tutturamazsa ya da izinsiz etkinlikte Bakanlık logosunu kullanırsa belgesi bir alt sınıfa iner.",
+      "Geçici belgenin altında sınıf yoktur; bu yüzden geçici belge sahibinde izinsiz logo kullanımı iptal nedenidir. Bu hâlde altı ay geçici belge verilmez."
+     ],
+     "ornek": "A sınıfı belge sahibi yıl içinde iki etkinlik yapar. En az üç gerektiğinden belgesi B sınıfına dönüştürülür.",
+     "dikkat": "Bilgi değişikliğini verilen ek bir ayda da bildirmemek iki grupta da iptal nedenidir."
+    },
+    {
+     "b": "Ağır yaptırımlar ve teminat",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Ülkenin imajını veya itibarını zedeleyen, etkinlik dışı işlerle uğraşan ya da Kararın yaptırım maddesindeki fiilleri işleyen organizatörün belgesi iptal edilir; iki yıl yeni geçici belge verilmez. İptalden önce yazılı görüşü alınır.",
+      "İki defa iptal görenin yeni talebi değerlendirilmez. Soruşturma sürerken teminat geri verilmez; haksız ödeme ve katılımcı mağduriyeti için kullanılabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Etkinlik puanı 80 üzerindendir: 50 katılımcıdan, 30 gözlemciden gelir.",
+    "Organizatör puanı 100 üzerindendir: etkinlik puanlarının ortalamasına 20 üzerinden yıllık değerlendirme eklenir.",
+    "Kimi aykırılık belgeyi düşürür, kimi iptal ettirir."
+   ],
+   "sinav": [
+    "Organizatör puanı en geç izleyen yılın mart ayı sonuna kadar bildirilir (m.12).",
+    "Gözlemci raporu etkinlikten sonra 10 gün içinde verilir (m.12, 20).",
+    "Gözlemci belgesi iki yıl geçerlidir (m.19).",
+    "Bakanlık yurt dışı temsilcisinden gözlemci belgesi istenmez (m.19).",
+    "Asgari etkinlik veya puanı tutmayan belge sahibinin belgesi bir alt sınıfa iner (m.14).",
+    "Ülke imajına zarar verenin belgesi iptal edilir, 2 yıl yeni geçici belge verilmez (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Ağırlık katılımcı sayısına göre verilir. Yüz katılımcılı etkinlikte alınan puan, on katılımcılı etkinlikteki puandan daha çok etki eder."
+    },
+    {
+     "m": "14",
+     "p": "Belge sahibinin izinsiz etkinlikte Bakanlık logosunu kullanması sınıf düşürür; aynı fiili geçici belge sahibi işlerse belgesi iptal edilir."
+    },
+    {
+     "m": "15",
+     "p": "İki defa belgesi veya geçici belgesi iptal edilen organizatörün yeni geçici belge talebi artık değerlendirmeye alınmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Puanın kaynakları",
+     "basliklar": [
+      "Kaynak",
+      "En çok"
+     ],
+     "satirlar": [
+      [
+       "Katılımcı formları",
+       "50"
+      ],
+      [
+       "Gözlemci",
+       "30"
+      ],
+      [
+       "Genel Müdürlüğün yıllık değerlendirmesi",
+       "20"
+      ]
+     ]
+    },
+    {
+     "ad": "Yaptırımlar",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Belge sahibinin asgari etkinlik veya puanı tutmaması",
+       "Bir alt belge sınıfı"
+      ],
+      [
+       "Belge değişikliğini ek sürede de bildirmemek",
+       "İptal ve 6 ay bekleme"
+      ],
+      [
+       "Ülke imajına zarar vermek",
+       "İptal ve 2 yıl bekleme"
+      ],
+      [
+       "İkinci kez iptal",
+       "Yeni talep değerlendirilmez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "50 üzerinden verilen puanların aritmetik ortalaması ve 30 üzerinden verilen gözlemci puanı toplanarak hesaplanır",
+     "anlam": "Etkinlik puanı."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "durumlarında belgeleri bir alt belge sınıfına dönüştürülür",
+     "anlam": "Sınıf düşürme."
+    },
+    {
+     "m": "15",
+     "f": "",
+     "alinti": "iki yıl süreyle yeni geçici belge düzenlenmez",
+     "anlam": "Ağır yaptırım."
+    },
+    {
+     "m": "19",
+     "f": "",
+     "alinti": "Belgenin geçerliliği düzenlendiği tarihten itibaren iki yıldır",
+     "anlam": "Gözlemci belgesi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "organizator-puan-k1",
+     "deste": "sayi",
+     "on": "Etkinlik puanı kaç üzerindendir?",
+     "arka": "80",
+     "m": "4"
+    },
+    {
+     "id": "organizator-puan-k2",
+     "deste": "sayi",
+     "on": "Gözlemci en çok kaç puan verir?",
+     "arka": "30",
+     "m": "12"
+    },
+    {
+     "id": "organizator-puan-k3",
+     "deste": "sure",
+     "on": "Gözlemci raporu ne zaman verilir?",
+     "arka": "Etkinlik bitiminden itibaren 10 gün içinde",
+     "m": "20"
+    },
+    {
+     "id": "organizator-puan-k4",
+     "deste": "sure",
+     "on": "Gözlemci belgesi ne kadar geçerlidir?",
+     "arka": "2 yıl",
+     "m": "19"
+    },
+    {
+     "id": "organizator-puan-k5",
+     "deste": "sure",
+     "on": "Ülke imajına zarar verende bekleme süresi?",
+     "arka": "2 yıl",
+     "m": "15"
+    },
+    {
+     "id": "organizator-puan-k6",
+     "deste": "makam",
+     "on": "Organizatörleri kim denetler?",
+     "arka": "Uluslararası Hizmet Ticareti Genel Müdürlüğü",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Organizatör puanının oluşması",
+    "adimlar": [
+     {
+      "ad": "Katılımcı formu",
+      "ayrinti": "50 üzerinden ortalama"
+     },
+     {
+      "ad": "Gözlemci",
+      "ayrinti": "30 üzerinden puan"
+     },
+     {
+      "ad": "Etkinlik puanı",
+      "ayrinti": "80 üzerinden"
+     },
+     {
+      "ad": "Yıllık değerlendirme",
+      "ayrinti": "20 üzerinden eklenir"
+     },
+     {
+      "ad": "Organizatör puanı",
+      "ayrinti": "100 üzerinden"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "50 + 30 + 20 = 100."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Küçük eksik sınıf düşürür, büyük kusur belge aldırır."
+    }
+   ],
+   "tuzak": [
+    "Etkinlik puanı 100 üzerinden değildir.",
+    "Altı ay ile iki yıllık bekleme süreleri farklı aykırılıklara aittir.",
+    "Belge iptal edilse de soruşturma sürerken teminat geri verilmez."
+   ]
+  }
+ ]
+}

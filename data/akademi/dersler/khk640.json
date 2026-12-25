@@ -15,6 +15,56 @@
     "Ek 2"
    ],
    "amac": "640 sayılı KHK’nin bugün yürürlükte kalan üç hükmünü bilmek.",
+   "anlatim": [
+    {
+     "b": "Bu KHK'dan bugün ne kaldı?",
+     "m": [
+      "39",
+      "40/A",
+      "Ek 2"
+     ],
+     "p": [
+      "640 sayılı KHK bir zamanlar bakanlığın kuruluş metniydi. Bakanlığın bugünkü teşkilatı ve görevleri 1 sayılı Cumhurbaşkanlığı Kararnamesi'nde olduğu için burada genel müdürlük görevi arama. Sınav için üç işe odaklan: silah, elektronik tebligat, ödül."
+     ],
+     "ornek": "Soru “Gümrükler Genel Müdürlüğünün görevleri nerede düzenlenir?” diyorsa cevap 640 sayılı KHK değil, 1 sayılı Kararname'dir."
+    },
+    {
+     "b": "Silah yetkisi unvana bağlıdır",
+     "m": [
+      "39"
+     ],
+     "p": [
+      "Yetki, kaçakçılıkla karşı karşıya gelebilecek görevlere verilmiştir. Bu yüzden listede muhafaza amir ve memurları ile gümrük müdürü, müdür yardımcısı ve bölge yöneticileri bulunur. Muayene memuru, şef ve veznedar sayılmamıştır.",
+      "Sayılan personelin yetkisi genel kolluk personeline tanınan yetkidir: taşıma, bulundurma ve kullanma. Kullanma da genel hükümlere bağlıdır; unvan sınırsız kullanım hakkı vermez."
+     ],
+     "ornek": "Aynı idarede gümrük muhafaza memuru ile muayene memuru birlikte çalışıyor. Birincisi m.39 listesindedir, ikincisi değildir. Aynı yerde çalışmak yetkiyi bulaştırmaz.",
+     "dikkat": "Silah ve mühimmatı personelin çalıştığı bölge değil, Gümrükler Muhafaza Genel Müdürlüğü temin eder."
+    },
+    {
+     "b": "Elektronik tebligatta beş gün",
+     "m": [
+      "40/A"
+     ],
+     "p": [
+      "Mesajın kutuya düştüğü gün ile tebliğ edilmiş sayıldığı gün farklıdır. Ulaştığı günü sayma; ertesi günden başla ve beşinci günün sonunu bul. Dava ve itiraz süresi tebliğ tarihine göre hesaplandığı için bu fark önemlidir.",
+      "Kişinin mesajı açıp açmaması sonucu değiştirmez. Bakanlık elektronik adres kullanma zorunluluğu getirebilir. Altyapı Vergi Usul Kanunu'nun 107/A maddesine göre kurulan sistemdir."
+     ],
+     "ornek": "Tebligat 3 Mart'ta adrese ulaştı. 4, 5, 6, 7 ve 8 Mart sayılır. Tebliğ 8 Mart'ın sonunda yapılmış sayılır.",
+     "dikkat": "Tebliğin yapılmış sayıldığı gün 3 Mart da değildir, mesajın okunduğu gün de değildir."
+    },
+    {
+     "b": "Ödülün iki basamağı",
+     "m": [
+      "Ek 2"
+     ],
+     "p": [
+      "Alt basamakta yüksek hizmet vardır: ekonomik menfaat, kültürel miras, çevre, sağlık ve güvenliğin korunması. Karşılığı aylığın iki katından beş katına kadardır.",
+      "Üst basamakta olağanüstü durumda hayatını ortaya koyma vardır. Karşılığı altı katından yirmi dört katına kadardır. Ölçü, fiilen alınan aylıktır; sözleşmelide aynı unvan ve hizmet yılındaki emsal personele bakılır."
+     ],
+     "ornek": "Aylığı 60.000 TL kabul edilen personel yüksek hizmetten ödüllendiriliyor. Alt sınır 120.000, üst sınır 300.000 TL olur. Hayatını ortaya koymuş olsaydı aralık 360.000 ile 1.440.000 TL arasında olurdu. (Aylık örnek için seçildi.)",
+     "dikkat": "Ödül otomatik değildir; “ödüllendirilebilir” denir ve yalnız m.39'da sayılan personel içindir."
+    }
+   ],
    "temel": [
     "Bu KHK eskiden bakanlığın bütün teşkilatını düzenlerdi. 2018’de çoğu maddesi kaldırıldı.",
     "Geriye asıl üç konu kaldı: silah taşıma yetkisi, elektronik tebligat ve başarılı personele ödül.",

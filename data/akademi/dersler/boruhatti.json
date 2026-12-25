@@ -1,0 +1,250 @@
+{
+ "id": "boruhatti",
+ "ad": "Boru Hattı ve Elektrik Teliyle Gelen Eşya (Serbest Dolaşım Seri 15)",
+ "kisa": "Boru Hattı Tebliği",
+ "belge": "9.5.22853",
+ "aciklama": "Sürekli akış hâlinde gelen eşyanın beyanı, fatura ve düzeltme süreleri, yetkili gümrük idaresi.",
+ "konular": [
+  {
+   "id": "hat",
+   "ad": "Boru hattı ve elektrik teliyle gelen eşya",
+   "dk": 15,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Sürekli akış hâlinde gelen gaz, petrol ve elektriğin nasıl beyan edildiğini ve sürelerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden ayrı kural var?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Hattan gelen gazı ya da elektriği durdurup gümrüğe göstermek mümkün değildir. Bu yüzden Tebliğ eşyanın sunulmadan serbest dolaşıma girmesine izin verir.",
+      "Kural boru hattı ve elektrik telleriyle gelen eşyayı kapsar. Eşya ay boyunca akabilir, kısım kısım ya da tek seferde gelebilir."
+     ]
+    },
+    {
+     "b": "Beyanname",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Ay boyunca akacak eşya için beyanname o ayın ilk on günü içinde tescil edilir. Tek seferde veya parça parça gelen eşyada ise geliş gününü izleyen ilk iş günü esas alınır.",
+      "Miktarı gösteren belge ile sözleşme ya da fatura beyannameyle birlikte verilir. Sermayesinin tamamı devletin olan kuruluştan sözleşme istenmeyebilir."
+     ],
+     "ornek": "Mart ayında akacak gazın beyannamesi en geç 10 Mart’ta tescil edilir."
+    },
+    {
+     "b": "Fatura ve düzeltme",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Beyanname verilirken gerçek miktar henüz bilinmez. Vergi, eldeki belgedeki miktar ve kıymetle hesaplanır.",
+      "Fatura, izleyen ayın yirmi altısına kadar verilir. Beyanname buna göre düzeltilir ve vergi aynı süre içinde ödenir."
+     ],
+     "ornek": "Mart gazının faturası en geç 26 Nisan’da verilir.",
+     "dikkat": "Yirmi altıncı gün süreye dahildir."
+    },
+    {
+     "b": "Gecikme ve yetki",
+     "m": [
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Beyanname geç tescil edilirse geçen gün için gecikme faizi alınır. Vergi geç ödenirse gecikme zammı alınır. İkisi de 6183 sayılı Kanundaki orana bağlıdır.",
+      "İşlemleri Ankara Gümrük Müdürlüğü yapar. Özel ve istisnai durumları Bakanlık sonuçlandırır."
+     ],
+     "dikkat": "Son gün tatile gelirse süre, izleyen çalışma gününün sonuna kadar uzar."
+    }
+   ],
+   "temel": [
+    "Doğal gaz ya da elektrik gibi eşya kamyonla gelmez, hat içinde durmadan akar.",
+    "Bu yüzden gümrüğe sunulmadan serbest dolaşıma girebilir.",
+    "Önce beklenen miktar beyan edilir, sonra gerçek fatura ile düzeltilir."
+   ],
+   "sinav": [
+    "Ay boyu akacak eşyanın beyannamesi o ayın ilk on günü içinde tescil edilir (m.4).",
+    "Tek seferde ya da kısım kısım gelen eşyada süre, gelişi izleyen ilk iş günüdür (m.4).",
+    "Fatura en geç izleyen ayın yirmi altıncı gününe kadar verilir (m.5).",
+    "Fazla ya da eksik çıkan tutar düzeltilir, vergi aynı sürede ödenir (m.5).",
+    "Beyannamede “BS-4” kodu seçilir (m.4).",
+    "Yetkili idare Ankara Gümrük Müdürlüğüdür (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Eşya fiziken sunulmaz. Buna yetkili gümrük idaresi izin verir."
+    },
+    {
+     "m": "4",
+     "p": "Kıymet, ay içinde teslimi beklenen miktar ile sözleşmedeki birim kıymete göre beyan edilir."
+    },
+    {
+     "m": "7",
+     "p": "Beyanname geç tescil edilirse gecikme faizi, vergi geç ödenirse gecikme zammı alınır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Son gün"
+     ],
+     "satirlar": [
+      [
+       "Ay boyu akan eşyanın beyannamesi",
+       "O ayın onuncu günü"
+      ],
+      [
+       "Tek seferde ya da kısım kısım gelen eşya",
+       "Gelişi izleyen ilk iş günü"
+      ],
+      [
+       "Faturanın verilmesi ve düzeltme",
+       "İzleyen ayın yirmi altıncı günü"
+      ]
+     ]
+    },
+    {
+     "ad": "Gecikme",
+     "basliklar": [
+      "Geciken iş",
+      "Alınan"
+     ],
+     "satirlar": [
+      [
+       "Beyannamenin tescili",
+       "Gecikme faizi"
+      ],
+      [
+       "Verginin ödenmesi",
+       "Gecikme zammı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "o ayın ilk on günü içinde tescil edilir",
+     "anlam": "Beyanname."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "takip eden ayın yirmi altıncı gününe",
+     "anlam": "Fatura."
+    },
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "gümrüğe sunulmaksızın serbest dolaşıma giriş rejimine tabi tutulmasına",
+     "anlam": "Sunma yok."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "Ankara Gümrük Müdürlüğü yetkilidir",
+     "anlam": "Yetki."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "boruhatti-hat-k1",
+     "deste": "sure",
+     "on": "Ay boyu akan eşyanın beyannamesi ne zaman tescil edilir?",
+     "arka": "O ayın ilk on günü içinde",
+     "m": "4"
+    },
+    {
+     "id": "boruhatti-hat-k2",
+     "deste": "sure",
+     "on": "Fatura en geç ne zaman verilir?",
+     "arka": "İzleyen ayın 26’sında",
+     "m": "5"
+    },
+    {
+     "id": "boruhatti-hat-k3",
+     "deste": "makam",
+     "on": "Hangi gümrük müdürlüğü yetkilidir?",
+     "arka": "Ankara",
+     "m": "6"
+    },
+    {
+     "id": "boruhatti-hat-k4",
+     "deste": "kavram",
+     "on": "Beyannamede hangi kod seçilir?",
+     "arka": "BS-4",
+     "m": "4"
+    },
+    {
+     "id": "boruhatti-hat-k5",
+     "deste": "kavram",
+     "on": "Eşya gümrüğe sunulur mu?",
+     "arka": "Hayır, izinle sunulmaz",
+     "m": "3"
+    },
+    {
+     "id": "boruhatti-hat-k6",
+     "deste": "kavram",
+     "on": "Sürenin son günü tatilse ne olur?",
+     "arka": "İzleyen çalışma gününün sonuna uzar",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir aylık doğal gazın beyanı",
+    "adimlar": [
+     {
+      "ad": "Beyanname",
+      "sure": "Ayın ilk 10 günü",
+      "ayrinti": "Beklenen miktar ve sözleşmedeki fiyatla."
+     },
+     {
+      "ad": "Akış",
+      "sure": "Ay boyunca",
+      "ayrinti": "Eşya hattan gelir."
+     },
+     {
+      "ad": "Fatura",
+      "sure": "İzleyen ayın 26’sına kadar",
+      "ayrinti": "Gerçek miktar ve kıymet belli olur."
+     },
+     {
+      "ad": "Düzeltme ve ödeme",
+      "sure": "Aynı süre",
+      "ayrinti": "Beyanname düzeltilir, vergi ödenir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10’unda beyanname, 26’sında fatura."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce tahmin, sonra fatura."
+    }
+   ],
+   "tuzak": [
+    "Faturanın son günü aynı ayın değil, izleyen ayın yirmi altısıdır.",
+    "İlk on gün kuralı, tek seferde gelen eşyaya uygulanmaz."
+   ]
+  }
+ ]
+}

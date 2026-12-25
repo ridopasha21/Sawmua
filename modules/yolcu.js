@@ -46,7 +46,9 @@ export function ek9Degerlendir(e) {
     d >= e ? [n + m * (d / e), d] : [n * (e / d) + m, e], [0n, 1n]) : null;
   const miktar = toplam ? Number(toplam[0]) / Number(toplam[1]) : null;
   const d = ['karar:m.58', 'karar:m.60', 'ek9:' + satir.bolum];
-  if (satir.yas && e.yas != null && e.yas < satir.yas)
+  if (satir.yas && (e.yas == null || !Number.isInteger(e.yas) || e.yas < 0))
+    return { durum: 'eksik', fazla: null, metin: satir.ad + ': Tütün ve alkol muafiyetini değerlendirmek için yolcunun tamamladığı yaşı gir.', dayanak: d };
+  if (satir.yas && e.yas < satir.yas)
     return { durum: 'disinda', fazla: miktar, metin: satir.ad + ': 18 yaşından küçük yolcuya tütün ve alkol muafiyeti uygulanmaz.', dayanak: d };
   if (satir.ozel === 'telefon' && e.telefonHakkiKullanildi === true)
     return { durum: 'disinda', fazla: miktar, metin: 'Cep telefonu muafiyeti üç takvim yılında bir adettir; yolcunun bu süre içinde hakkını kullandığı görülüyor.', dayanak: d };
@@ -368,6 +370,37 @@ export function maddeBul(ref) {
   const [did, mno] = String(ref).split(':');
   const d = DUZENLEMELER.find(x => x.id === did); if (!d) return null;
   return { duzenleme: d, madde: mno ? d.maddeler.find(x => x.no === mno) ?? null : null, katman: KATMANLAR.find(k => k.id === d.katman) };
+}
+
+// Açıklama metinlerindeki atıflar: “GK m.235/3”, “235/3”, “5607 m.11, 20”, “Karar m.62–63”, “Genelge m.1”, “Ek-9 (B)” …
+// Belge adı yazılmayan “m.178/3”, aynı metinde kendisinden önce anılan belgeye bağlanır; önünde belge yoksa çağıranın verdiği belgeye bağlanır ya da bağlanmaz.
+const ATIF_NO = '\\d{1,3}(?:\\/\\d{1,2}(?:-[a-zçğıöşü])?|\\/[a-zçğıöşü])?(?![\\d/\\p{L}])';
+const ATIF_BELGE = [['k32', '32 (?:sayılı|s\\.) Karar(?:ın)? m\\.\\s?'], ['kanun', '(?:GK|Gümrük Kanunu)\\s(?:m\\.\\s?)?'], ['k5607', '5607 (?:sayılı Kanun )?m\\.\\s?'], ['yonetmelik', 'GY m\\.\\s?'],
+  ['karar', '(?:2009\\/15481 sayılı )?Karar m\\.\\s?'], ['genelge', 'Genelge m\\.\\s?'], [null, '(?<![\\p{L}\\d])m\\.\\s?'], ['kanun', '(?<![\\d/.,])(?=235\\/[1-5])']];
+const ATIF_DESEN = new RegExp('(?:' + ATIF_BELGE.map(([, k]) => '(' + k + ')').join('|') + ')(' + ATIF_NO + ')((?:(?:, |[–-])(?:m\\.\\s?)?' + ATIF_NO + ')*)|Ek-9(?: \\(([AB])\\))?', 'gu');
+
+/** Açıklama metnini parçalara ayırır: [{ metin }, { metin, ref }]. ref, madde metnini açan düğmenin adresidir (“kanun:m.235/3”). */
+export function atifParcala(metin, belge = null) {
+  metin = String(metin ?? ''); const out = []; let son = 0;
+  const duz = t => { if (t) out.push({ metin: t }); };
+  for (const m of metin.matchAll(ATIF_DESEN)) {
+    const n = ATIF_BELGE.length;
+    if (m[0].startsWith('Ek-9')) { duz(metin.slice(son, m.index)); out.push({ metin: m[0], ref: m[n + 3] ? 'ek9:' + m[n + 3] : 'ek9' }); son = m.index + m[0].length; continue; }
+    const i = ATIF_BELGE.findIndex((_, j) => m[1 + j] !== undefined), b = ATIF_BELGE[i][0] ?? belge;
+    if (!b) continue;
+    belge = b; duz(metin.slice(son, m.index));
+    out.push({ metin: m[1 + i] + m[n + 1], ref: b + ':m.' + m[n + 1] });
+    for (const e of (m[n + 2] ?? '').matchAll(new RegExp('(, |[–-])((?:m\\.\\s?)?)(' + ATIF_NO + ')', 'gu'))) { duz(e[1]); out.push({ metin: e[2] + e[3], ref: b + ':m.' + e[3] }); }
+    son = m.index + m[0].length;
+  }
+  duz(metin.slice(son)); return out;
+}
+
+/** Atfın kaydı: tam madde yoksa aynı maddenin üst kaydı (“m.178/2” → “m.178”). tam: özet doğrudan bu atfa mı ait? */
+export function atifKaydi(ref) {
+  const b = maddeBul(ref); if (!b || b.madde || !ref.includes(':')) return b && { ...b, tam: Boolean(b.madde) };
+  for (let no = ref.split(':')[1]; /[/-]/.test(no);) { no = no.replace(/[/-][^/-]*$/, ''); const x = maddeBul(ref.split(':')[0] + ':' + no); if (x?.madde) return { ...x, tam: false }; }
+  return { ...b, tam: false };
 }
 
 export function ara(q, sorular = []) {

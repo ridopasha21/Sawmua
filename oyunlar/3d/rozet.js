@@ -12,7 +12,7 @@ const metal = (color, roughness = .24, ek = {}) => new MeshStandardMaterial({ co
 const ALTIN = 0xf2b632, KOYU_ALTIN = 0xc07f1c, CELIK = 0xc4d3dc, PETROL = 0x17706b;
 const koy = (g, geo, mat, x = 0, y = 0, z = 0) => { const m = new Mesh(geo, mat); m.position.set(x, y, z); g.add(m); return m; };
 const doku = (g, y, ciz) => { const c = document.createElement('canvas'); c.width = g; c.height = y; ciz(c.getContext('2d'), g, y); const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; return t; };
-const YAZI = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+const YAZI = '"Times New Roman", Times, Tinos, serif';
 const yazi = (metin, renk, zemin = null, g = 512, y = 128, boy = 78) => doku(g, y, c => { if (zemin) { c.fillStyle = zemin; c.fillRect(0, 0, g, y); } c.fillStyle = renk; c.font = '800 ' + boy + 'px ' + YAZI; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(metin, g / 2, y / 2 + 4); });
 const yildiz = (uc, dis, ic, kalin, pah = .03) => { const s = new Shape(); for (let i = 0; i <= uc * 2; i++) { const a = i / uc * Math.PI + Math.PI / 2, r = i % 2 ? ic : dis; s[i ? 'lineTo' : 'moveTo'](cos(a) * r, sin(a) * r); } return new ExtrudeGeometry(s, { depth: kalin, bevelEnabled: true, bevelSize: pah, bevelThickness: pah, bevelSegments: 3 }); };
 const disk = (r, kalin, mat, g, z = 0) => { const m = koy(g, new CylinderGeometry(r, r, kalin, 64), mat, 0, 0, z); m.rotation.x = Math.PI / 2; return m; };

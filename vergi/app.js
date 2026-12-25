@@ -41,7 +41,7 @@ function controls(){
     const link=tag('a',r.kind+' '+taxRateText(r)+' · '+r.authority);link.href=r.source;
     hint.append(link,' · ');
   }
-  if(otv||vat)hint.append('Standart ithalat matrahı açık ve ilgili satır boşsa oran otomatik uygulanır. “ÖTV uygulanmaz” her durumda %0’dır.');
+  if(otv||vat)hint.append('Standart ithalat matrahı açık ve ilgili satır boşsa oran otomatik uygulanır. “ÖTV uygulanmaz”, seçilen GTİP ve tarih için ÖTV alınmadığını gösterir. ÖTV kaydı yoksa vergi sıfır kabul edilmez.');
   const kapsam=kapsamUyarisi(date.value);
   if(kapsam){const p=tag('p',kapsam);p.className='degisim';hint.prepend(p);}
   renderExciseGuide($('general-otv-guide'),{

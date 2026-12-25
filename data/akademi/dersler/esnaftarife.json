@@ -1,0 +1,305 @@
+{
+ "id": "esnaftarife",
+ "ad": "Esnaf ve Sanatkârlarca Üretilen Mal ve Hizmetlerin Fiyat Tarifeleri Hakkında Yönetmelik",
+ "kisa": "Esnaf Fiyat Tarifeleri",
+ "belge": "7.5.11965",
+ "aciklama": "Fiyat tarifesinin hazırlanması, onayı, itiraz, uzlaşma komisyonu ve denetim.",
+ "konular": [
+  {
+   "id": "tarife",
+   "ad": "Esnaf fiyat tarifeleri",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Esnafın fiyat tarifesini kimin hazırladığını, kimin onayladığını ve itirazın nasıl sonuçlandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Tarife nedir, kim hazırlar?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Fiyat tarifesi, esnafın bir mal ya da hizmet için isteyebileceği en yüksek fiyatı gösterir. Berber, tamirci ya da fırıncı bu sınırın altında fiyat uygulayabilir, üstüne çıkamaz.",
+      "Tarifeyi esnafın bağlı olduğu oda hazırlar. Önceki tarifeden yola çıkar, maliyet hesabını ve belgelerini ekler. Maliyet hesabı yoksa istek reddedilir."
+     ],
+     "ornek": "Tarifede saç tıraşı 300 lira yazıyorsa berber 250 lira alabilir, ama 320 lira alamaz."
+    },
+    {
+     "b": "Birliğin incelemesi",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Oda tarifeyi birlik yönetim kuruluna sunar. Kurul otuz gün içinde ya aynen onaylar ya da gerekçesini yazarak reddeder.",
+      "Reddedilirse oda aynı tarifeyi yeniden sunabilir ya da yeni bir tarife hazırlayabilir. Onaylanan tarife yedi gün içinde mülki amirliğe, belediyeye ve odaya bildirilir."
+     ],
+     "dikkat": "Bakanlığın görüşü gereken tarifede otuz günlük süre, görüş beklenirken durur."
+    },
+    {
+     "b": "İtiraz ve uzlaşma komisyonu",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Mülki amir ya da belediye tarifeyi uygun bulmazsa on beş gün içinde uzlaşma komisyonuna gider. Komisyona mülki amir ya da yardımcısı başkanlık eder. Ticaret il müdürlüğü, defterdarlık, belediye, ticaret odası ve esnaf birliği temsilcileri de bulunur.",
+      "Komisyon on beş gün içinde karar verir. Oda yetkilisi görüş bildirir, ama oy kullanamaz. Karar üç gün içinde tebliğ edilir. İlgililer on gün içinde ticari davalara bakan mahkemeye itiraz edebilir; mahkemenin kararı kesindir."
+     ],
+     "ornek": "Tarife belediyeye 1 Haziran’da tebliğ edildiyse belediye en geç 16 Haziran’a kadar itiraz edebilir."
+    },
+    {
+     "b": "Ekmek ve simit",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Ekmek ve simit herkesi ilgilendirdiği için ayrı bir yol vardır. Birlik bu tarifeyi onaylamadan önce Türkiye Fırıncılar Federasyonunun ve Bakanlığın olumlu görüşü alınır.",
+      "Bakanlık olumlu görüş verirse komisyona itiraz edilemez. Olumsuz görüş verirse istek, komisyonda görüşülmek üzere mülki amirliğe gönderilir."
+     ]
+    },
+    {
+     "b": "Bulundurma ve denetim",
+     "m": [
+      "9",
+      "10",
+      "11"
+     ],
+     "p": [
+      "Esnaf tarifeyi müşterinin rahatça göreceği yere asar. Yeni tarifeyi odasından almadan yeni fiyatı uygulayamaz.",
+      "Denetimi esnafın kayıtlı olduğu oda yapar. Aykırılık görülürse üç nüsha tutanak düzenlenir: biri ilgiliye, biri odaya, biri birliğe."
+     ]
+    }
+   ],
+   "temel": [
+    "Tarife, uygulanabilecek en yüksek fiyatı gösterir.",
+    "Tarifeyi oda hazırlar, birlik onaylar.",
+    "Mülki amir ve belediye itiraz edebilir."
+   ],
+   "sinav": [
+    "Maliyet hesabı içermeyen tarife isteği reddedilir (m.5).",
+    "Birlik yönetim kurulu otuz gün içinde onaylar ya da gerekçesiyle reddeder (m.5).",
+    "Onaylanan tarife yedi gün içinde tebliğ edilir (m.5).",
+    "İtiraz süresi tebliğden itibaren on beş gündür (m.6).",
+    "Uzlaşma komisyonu on beş gün içinde toplanıp karar verir (m.6).",
+    "Simit ve ekmek tarifesi için Bakanlığın olumlu görüşü gerekir (m.5).",
+    "Komisyon kararına karşı on gün içinde mahkemeye gidilir; mahkeme kararı kesindir (m.6).",
+    "Tarifelere uyulup uyulmadığını oda denetler (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Birlik tarifeyi değiştirerek onaylayamaz. Ya aynen onaylar ya da gerekçe göstererek reddeder."
+    },
+    {
+     "m": "6",
+     "p": "İtiraz edilirse eski tarife uygulanmaya devam eder. Komisyon uygun bulmazsa yeni tarife yürürlüğe girmez."
+    },
+    {
+     "m": "7",
+     "p": "Komisyon üyelerin en az yarısıyla toplanır. Çekimser oy yoktur; eşitlikte başkanın bulunduğu taraf çoğunluk sayılır."
+    },
+    {
+     "m": "9",
+     "p": "Tarife onaylansa bile esnaf yeni tarifeyi odasından almadan yeni fiyatı uygulayamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Adım",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Birliğin incelemesi",
+       "30 gün"
+      ],
+      [
+       "Onaylanan tarifenin tebliği",
+       "7 gün"
+      ],
+      [
+       "Mülki amir ya da belediyenin itirazı",
+       "15 gün"
+      ],
+      [
+       "Komisyonun kararı",
+       "15 gün"
+      ],
+      [
+       "Komisyon kararının tebliği",
+       "3 gün"
+      ],
+      [
+       "Mahkemeye itiraz",
+       "10 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Olağan tarife ile ekmek ve simit",
+     "basliklar": [
+      "Konu",
+      "Olağan tarife",
+      "Ekmek ve simit"
+     ],
+     "satirlar": [
+      [
+       "Bakanlık görüşü",
+       "Gerekmez",
+       "Olumlu görüş gerekir"
+      ],
+      [
+       "Olumlu süreçte yürürlük",
+       "15 gün itiraz edilmezse",
+       "Birliğin tebliğinden itibaren"
+      ],
+      [
+       "Komisyona itiraz",
+       "Yapılabilir",
+       "Olumlu görüş varsa yapılamaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "8",
+     "alinti": "Fiyat tarifesinde yer alan fiyatlar azami hadleri gösterir",
+     "anlam": "Azami fiyat."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "Maliyet hesabı içermeyen tarife talepleri reddedilir",
+     "anlam": "Maliyet."
+    },
+    {
+     "m": "6",
+     "f": "6",
+     "alinti": "Mahkemenin bu konuda vereceği karar kesindir",
+     "anlam": "Mahkeme."
+    },
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "fiyat tarifesinde yer alan yeni ücretleri uygulayamazlar",
+     "anlam": "Uygulama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "esnaftarife-tarife-k1",
+     "deste": "makam",
+     "on": "Tarifeyi kim hazırlar?",
+     "arka": "Oda",
+     "m": "5"
+    },
+    {
+     "id": "esnaftarife-tarife-k2",
+     "deste": "makam",
+     "on": "Tarifeyi kim onaylar?",
+     "arka": "Birlik yönetim kurulu",
+     "m": "5"
+    },
+    {
+     "id": "esnaftarife-tarife-k3",
+     "deste": "sure",
+     "on": "Birlik kaç günde karar verir?",
+     "arka": "Otuz",
+     "m": "5"
+    },
+    {
+     "id": "esnaftarife-tarife-k4",
+     "deste": "sure",
+     "on": "Mülki amirin itiraz süresi?",
+     "arka": "On beş gün",
+     "m": "6"
+    },
+    {
+     "id": "esnaftarife-tarife-k5",
+     "deste": "sure",
+     "on": "Komisyon kararına karşı mahkemeye başvuru süresi?",
+     "arka": "On gün",
+     "m": "6"
+    },
+    {
+     "id": "esnaftarife-tarife-k6",
+     "deste": "kavram",
+     "on": "Tarifedeki fiyat neyi gösterir?",
+     "arka": "En yüksek sınırı",
+     "m": "5"
+    },
+    {
+     "id": "esnaftarife-tarife-k7",
+     "deste": "makam",
+     "on": "Tarifeye uyulmasını kim denetler?",
+     "arka": "Esnafın kayıtlı olduğu oda",
+     "m": "11"
+    },
+    {
+     "id": "esnaftarife-tarife-k8",
+     "deste": "sayi",
+     "on": "Denetim tutanağı kaç nüshadır?",
+     "arka": "Üç",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Olağan tarifenin yolu",
+    "adimlar": [
+     {
+      "ad": "Oda hazırlar",
+      "ayrinti": "Maliyet hesabı eklenir."
+     },
+     {
+      "ad": "Birlik inceler",
+      "sure": "30 gün",
+      "ayrinti": "Aynen onaylar ya da reddeder."
+     },
+     {
+      "ad": "Tebliğ",
+      "sure": "7 gün",
+      "ayrinti": "Mülki amir, belediye ve odaya."
+     },
+     {
+      "ad": "İtiraz süresi",
+      "sure": "15 gün",
+      "ayrinti": "İtiraz yoksa tarife yürürlüğe girer."
+     },
+     {
+      "ad": "Komisyon",
+      "sure": "15 gün",
+      "ayrinti": "İtiraz varsa karar verir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30, 7, 15, 15, 3, 10."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Oda yazar, birlik imzalar, vali ya da belediye itiraz eder."
+    }
+   ],
+   "tuzak": [
+    "Tarifedeki fiyattan ucuza satmak yasak değildir; tarife üst sınırdır.",
+    "Belediye tarifeyi onaylamaz, yalnız itiraz edebilir."
+   ]
+  }
+ ]
+}

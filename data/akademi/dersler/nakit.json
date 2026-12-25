@@ -1,0 +1,626 @@
+{
+ "id": "nakit",
+ "ad": "Nakit Kontrolleri Genelgesi (2024/1)",
+ "kisa": "Nakit Genelgesi",
+ "belge": "gnl-2024-1-2",
+ "aciklama": "Yolcunun yanındaki paranın beyanı, sayımı, belgesi, muhafazası ve uygulanacak kanun.",
+ "konular": [
+  {
+   "id": "beyan",
+   "ad": "Hangi nakit geçer, nasıl beyan edilir?",
+   "dk": 30,
+   "maddeler": [
+    "1.1",
+    "1.2",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10",
+    "4.1",
+    "4.2"
+   ],
+   "amac": "Yolcunun yanındaki nakdin hangisinin geçebileceğini, beyanın hangi belgeyle ve kaç nüsha yapıldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Bankadan geçmesi gereken paralar",
+     "m": [
+      "1.1",
+      "1.2"
+     ],
+     "p": [
+      "Borç, hediye, bağış, çeyiz, miras gibi kişisel sermaye hareketleri, yurt dışından alınan krediler ve ham elmas ihraç bedeli yurda ancak bankayla girer. Çıkışta liste daha uzundur: ithalat bedeli, gayrimenkul alım bedeli, kâr transferi, kredi geri ödemesi gibi.",
+      "Bunun dışındaki para yolcuyla gelebilir. Neden? Bankadan geçen para izlenir; elden taşınanın kaynağını bulmak zordur."
+     ],
+     "ornek": "Yolcu, yurt dışındaki amcasından kalan mirası valizle getiriyor. Beyan etse de olmaz; miras parası bankayla gelir."
+    },
+    {
+     "b": "Çıkışta sınır kaç?",
+     "m": [
+      "1.2"
+     ],
+     "p": [
+      "Döviz için sınır 10.000 avro veya eşitidir. Türk parası için Genelge 25.000 TL yazar; ancak Genelgenin dayandığı 32 sayılı Karar 14 Mart 2025 tarihli Kararla değişti ve tutar 185.000 TL oldu.",
+      "Üst hukuk kuralı değişince genelgedeki eski rakam uygulanmaz. Sınavda soru Genelgenin metnine göre sorulmuşsa kökü dikkatle oku."
+     ],
+     "dikkat": "Güncel sınır için her zaman 32 sayılı Karar’ın 3 ve 4 üncü maddelerine bak."
+    },
+    {
+     "b": "Ön beyandan belgeye",
+     "m": [
+      "2.1",
+      "2.2",
+      "2.3"
+     ],
+     "p": [
+      "Yolcu önce Ek-1 formunu doldurur. Nakit kamera önünde sayılır; bu, hem yolcuyu hem memuru korur.",
+      "Yolcu kendisi geldiyse Nakit Beyan Formu, gümrük açıklama istediyse Nakit Açıklama Tutanağı düzenlenir."
+     ]
+    },
+    {
+     "b": "Kontrol edilen bilgiler",
+     "m": [
+      "2.4",
+      "2.5",
+      "2.6"
+     ],
+     "p": [
+      "Giriş kaydı program üzerinden doğrulanır, kimliğin veya pasaportun aslı istenir. Paranın kaynağını gösteren belge de alınır; ihracat bedeliyse beyanname, sözleşme veya fatura gibi.",
+      "Başkası adına gelen kişinin noter onaylı vekâletnamesi olmalıdır. Çıkışta yolcunun gerçekten çıkıp çıkmadığına da bakılır; çıkmadıysa belge iptal edilir ve savcılığa bildirilir."
+     ]
+    },
+    {
+     "b": "İmza, nüsha ve düzeltme",
+     "m": [
+      "2.8",
+      "2.9",
+      "2.10"
+     ],
+     "p": [
+      "Belgeyi iki memur ve ilgili amir elektronik imzayla imzalar. Üç çıktının biri yolcuya verilir, ikisi idarede saklanır. Program çalışmazsa kâğıt belge ve tescil defteri kullanılır.",
+      "Hata teslimden önce anlaşılırsa belge düzeltilir, yanlış nüshalar da saklanır. Teslimden sonra yolcu 30 gün içinde başvurur, gümrük 15 gün içinde karar verir."
+     ],
+     "ornek": "Form 5 Mayıs’ta düzenlendi. Yolcu düzeltme için en geç 4 Haziran’da başvurur."
+    },
+    {
+     "b": "Aktarmalı yolcu",
+     "m": [
+      "4.1",
+      "4.2"
+     ],
+     "p": [
+      "Dış hattan gelip iç hatta geçen yolcu, para kabindeyse ilk indiği havalimanında, uçak altındaysa son havalimanında beyan eder. İç hattan dış hatta geçerken para kabindeyse dış hatta geçilen yerde, uçak altındaysa ilk havalimanında beyan edilir.",
+      "Kural şudur: para neredeyse ve gümrük onu nerede görebiliyorsa beyan orada yapılır."
+     ],
+     "ornek": "Paris’ten İstanbul’a inip Ankara’ya giden yolcunun parası el çantasında. Beyan İstanbul’da yapılır.",
+     "dikkat": "Yolcu gümrüklü sahadan çıktıktan sonra beyan edemez."
+    }
+   ],
+   "temel": [
+    "Nakit yalnız banknot değildir; çek, bono, poliçe ve ödeme emri de bu kurallara girer.",
+    "Bazı paralar ancak bankadan geçebilir; yolcu beyan etse bile yanında götüremez.",
+    "Yolcu kendiliğinden beyan ederse başka, gümrük sorunca açıklarsa başka belge düzenlenir."
+   ],
+   "sinav": [
+    "Kredi, miras, bağış ve ithalat bedeli gibi paralar ancak bankacılık sistemiyle geçer (Genelge 1.1, 1.2).",
+    "Kendiliğinden beyanda Nakit Beyan Formu, gümrük sorduğunda Nakit Açıklama Tutanağı düzenlenir (2.3).",
+    "Nakit kamera önünde sayılır (2.2).",
+    "Belge üç nüshadır: biri yolcuya verilir, ikisi idarede kalır (2.8).",
+    "Teslimden sonra düzeltme başvurusu en geç 30 gün içinde yapılır, 15 gün içinde karara bağlanır (2.10).",
+    "Araç sürücüsü ve yardımcısı da yolcu sayılır (4.1)."
+   ],
+   "analiz": [
+    {
+     "m": "1.2",
+     "p": "Genelgede çıkış sınırı 25.000 TL yazar. 32 sayılı Karar’daki tutar 14.3.2025 tarihli Kararla 185.000 TL oldu; güncel sınır budur. Döviz sınırı 10.000 avro veya eşitidir."
+    },
+    {
+     "m": "2.6",
+     "p": "Başkası adına beyanda noter onaylı vekâletname aranır ve uygunluğu programdan sorgulanır."
+    },
+    {
+     "m": "2.9",
+     "p": "Program çalışmazsa kâğıt belge ve tescil defteri kullanılır; kayıt en kısa sürede programa işlenir."
+    },
+    {
+     "m": "4.2",
+     "p": "Aktarmalı yolcuda beyan yeri, paranın kabinde mi uçak altında mı olduğuna göre değişir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Form mu, tutanak mı?",
+     "basliklar": [
+      "Konu",
+      "Nakit Beyan Formu",
+      "Nakit Açıklama Tutanağı"
+     ],
+     "satirlar": [
+      [
+       "Ne zaman?",
+       "Yolcu kendiliğinden beyan edince",
+       "Gümrük açıklama isteyince"
+      ],
+      [
+       "Ek",
+       "Ek-2",
+       "Ek-3"
+      ],
+      [
+       "Nüsha",
+       "Üç",
+       "Üç"
+      ]
+     ]
+    },
+    {
+     "ad": "Aktarmalı yolcu nerede beyan eder?",
+     "basliklar": [
+      "Yön",
+      "Kabin bagajı",
+      "Uçak altı bagaj"
+     ],
+     "satirlar": [
+      [
+       "Dış hattan iç hatta",
+       "İlk indiği havalimanı",
+       "Son havalimanı"
+      ],
+      [
+       "İç hattan dış hatta",
+       "Dış hatta geçtiği havalimanı",
+       "İlk havalimanı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2.2",
+     "f": "1",
+     "alinti": "kamera önünde sayılarak yapılır",
+     "anlam": "Sayım usulü."
+    },
+    {
+     "m": "2.8",
+     "f": "1",
+     "alinti": "nüshaların biri yolcuya verilir, ikisi idarede saklanır",
+     "anlam": "Nüshalar."
+    },
+    {
+     "m": "4.1",
+     "f": "1",
+     "alinti": "bu genelge hükümlerinin uygulanması bakımından yolcu olarak kabul edilir",
+     "anlam": "Sürücü de yolcudur."
+    },
+    {
+     "m": "4.2",
+     "f": "1",
+     "alinti": "beyan edilecek nakdin yolcu beraberinde olması esastır",
+     "anlam": "Beyanın şartı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "nakit-beyan-k1",
+     "deste": "kavram",
+     "on": "Kendiliğinden beyanda hangi belge?",
+     "arka": "Nakit Beyan Formu",
+     "m": "2.3"
+    },
+    {
+     "id": "nakit-beyan-k2",
+     "deste": "kavram",
+     "on": "Gümrük sorunca hangi belge?",
+     "arka": "Nakit Açıklama Tutanağı",
+     "m": "2.3"
+    },
+    {
+     "id": "nakit-beyan-k3",
+     "deste": "sayi",
+     "on": "Belge kaç nüshadır?",
+     "arka": "Üç: biri yolcuda, ikisi idarede",
+     "m": "2.8"
+    },
+    {
+     "id": "nakit-beyan-k4",
+     "deste": "sure",
+     "on": "Düzeltme başvurusu süresi?",
+     "arka": "En geç 30 gün",
+     "m": "2.10"
+    },
+    {
+     "id": "nakit-beyan-k5",
+     "deste": "sure",
+     "on": "Gümrük düzeltmeyi ne kadar sürede karara bağlar?",
+     "arka": "15 gün",
+     "m": "2.10"
+    },
+    {
+     "id": "nakit-beyan-k6",
+     "deste": "kavram",
+     "on": "Tır şoförü yolcu mudur?",
+     "arka": "Evet",
+     "m": "4.1"
+    },
+    {
+     "id": "nakit-beyan-k7",
+     "deste": "kavram",
+     "on": "Kredi parası valizle gelebilir mi?",
+     "arka": "Hayır, yalnız bankayla",
+     "m": "1.1"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Beyan nasıl işler?",
+    "adimlar": [
+     {
+      "ad": "Ön beyan",
+      "sure": "Ek-1 form",
+      "ayrinti": "Yolcu doldurup imzalar (2.1)."
+     },
+     {
+      "ad": "Sayım",
+      "sure": "Kamera önünde",
+      "ayrinti": "Cins ve miktar tespit edilir (2.2)."
+     },
+     {
+      "ad": "Belge",
+      "sure": "Form veya tutanak",
+      "ayrinti": "Beyana göre Ek-2 veya Ek-3 (2.3)."
+     },
+     {
+      "ad": "İmza",
+      "sure": "İki memur ve amir",
+      "ayrinti": "Elektronik imza (2.8)."
+     },
+     {
+      "ad": "Dağıtım",
+      "sure": "Üç nüsha",
+      "ayrinti": "Bir yolcuya, iki idareye (2.8)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 nüsha, 30 gün başvuru, 15 gün karar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kendi söyledi: form. Sen sordun: tutanak."
+    }
+   ],
+   "tuzak": [
+    "25.000 TL eski sınırdır; güncel Karar metni 185.000 TL yazar.",
+    "Beyan etmek, bankadan geçmesi gereken parayı serbest hâle getirmez."
+   ]
+  },
+  {
+   "id": "yaptirim",
+   "ad": "Kontrol, muhafaza ve yaptırım",
+   "dk": 30,
+   "maddeler": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "4.3"
+   ],
+   "amac": "Beyan yokken, açıklama yanlışken ya da para gizlenmişken hangi kanunun uygulanacağını ayırmak.",
+   "anlatim": [
+    {
+     "b": "Üç ayrı başlangıç",
+     "m": [
+      "3.1"
+     ],
+     "p": [
+      "Yolcu kendisi gelip beyan edebilir, gümrük ondan açıklama isteyebilir ya da memur aramada parayı bulabilir. Genelge yaptırımı bu üç başlangıca göre ayırır.",
+      "Memurun ilk işi hangi durumda olduğunu tutanağa doğru yazmaktır; uygulanacak kanun buna göre değişir."
+     ]
+    },
+    {
+     "b": "Beyan var ama para geçemez",
+     "m": [
+      "3.2"
+     ],
+     "p": [
+      "Yolcu dürüstçe beyan etse bile para yalnız bankayla geçebilen türdense form üzerine not düşülür, para muhafaza altına alınır ve geçişe izin verilmez.",
+      "Burada yalan yoktur, bu yüzden yüzde 10 ceza da yoktur."
+     ],
+     "ornek": "Yolcu 60.000 avro kredi parasını kendisi beyan ediyor. Ceza kesilmez; fakat para yurda sokulmaz."
+    },
+    {
+     "b": "Açıklama yok ya da yanlış",
+     "m": [
+      "3.3"
+     ],
+     "p": [
+      "Gümrük sordu, yolcu cevap vermedi veya eksik söyledi. Açıklanmayan kısmın yüzde 10’u idari para cezası kesilir, yanındaki bütün nakit muhafaza altına alınır.",
+      "Tutanağın örneği MASAK’a gider. Aynı olay 1567 sayılı Kanunu da ilgilendirebileceği için savcılığa bildirilir ve onun talimatı beklenir."
+     ],
+     "ornek": "Yolcu 20.000 avro dedi, 50.000 avro çıktı. Açıklanmayan 30.000 avrodur; ceza 3.000 avro karşılığıdır, 50.000 avronun tamamı muhafazaya alınır.",
+     "dikkat": "Cezanın tabanı farktır; muhafazanın konusu bütün paradır."
+    },
+    {
+     "b": "Çıkışta beyansız para",
+     "m": [
+      "3.4"
+     ],
+     "p": [
+      "Sınırı aşan nakdi beyan etmeden çıkarmaya çalışanın parası muhafaza altına alınır. Konu 1567 sayılı Kanun m.3 için savcılığa, şüpheli işlem olarak MASAK’a bildirilir.",
+      "Tutar yolcu beraberinde açıkta ise yolcudan önce Ek-1 formuyla ön beyan istenir."
+     ]
+    },
+    {
+     "b": "Gizlenmiş para",
+     "m": [
+      "3.4"
+     ],
+     "p": [
+      "Para, yolcu beraberi sayılmayan bir eşyanın içine saklanmışsa iş ağırlaşır. Yurda girişte 5607, yurttan çıkışta 1567 sayılı Kanunun üçüncü maddesinin ikinci fıkrası için savcılığa suç duyurusunda bulunulur.",
+      "Yönü karıştırmamak için kısa yol: girişte kaçakçılık, çıkışta kambiyo."
+     ],
+     "ornek": "İhraç yükündeki makinenin içine 300.000 dolar saklanmış. Çıkış yönü olduğu için 1567 uygulanır."
+    },
+    {
+     "b": "Yolcu nasıl seçilir?",
+     "m": [
+      "4.3"
+     ],
+     "p": [
+      "Gümrük herkese sormaz; farkındalık ve caydırıcılık sağlayacak sayıda yolcudan açıklama ister.",
+      "Seçim ya risk analizine ya da görevlinin değerlendirmesine dayanır; analizde diğer kurumlardan gelen bilgi de kullanılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Üç durum birbirinden ayrılır: yolcu beyan etti, gümrük sordu, gümrük parayı buldu.",
+    "Üç kanun vardır: 5549 aklamayı, 1567 kambiyoyu, 5607 kaçakçılığı düzenler.",
+    "Doğru kanunu seçmek için önce yön, sonra davranış sorulur."
+   ],
+   "sinav": [
+    "Bankadan geçmesi gereken para beyan edilse de geçirilmez, muhafaza altına alınır (3.2).",
+    "Açıklama yapılmaz veya yanlış yapılırsa açıklanmayan miktarın yüzde 10’u idari para cezasıdır (3.3).",
+    "Bu durumda yolcunun yanındaki bütün nakit muhafaza altına alınır (3.3).",
+    "Tutanağın bir örneği MASAK’a gönderilir, konu savcılığa da bildirilir (3.3).",
+    "Gizlenmiş nakitte girişte 5607, çıkışta 1567 sayılı Kanun esas alınır (3.4).",
+    "Yolcu, risk analizi veya görevlinin değerlendirmesiyle seçilir (4.3)."
+   ],
+   "analiz": [
+    {
+     "m": "3.3",
+     "p": "Yüzde 10 paranın tamamından değil, açıklanmayan kısımdan hesaplanır."
+    },
+    {
+     "m": "3.4",
+     "p": "Çıkışta sınırı aşan nakit beyan edilmemişse durum şüpheli sayılır; savcılığa ve MASAK’a bildirilir."
+    },
+    {
+     "m": "3.4",
+     "p": "Gizleme, paranın yolcu beraberinde sayılmayan eşya içinde bulunmasıdır."
+    },
+    {
+     "m": "4.3",
+     "p": "Açıklama istemek için suç şüphesi şart değildir; caydırıcılık için yeterli sayıda yolcudan istenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hangi durumda ne yapılır?",
+     "basliklar": [
+      "Durum",
+      "İşlem"
+     ],
+     "satirlar": [
+      [
+       "Beyan var, para bankalık",
+       "Geçişe izin yok, muhafaza"
+      ],
+      [
+       "Açıklama yok veya yanlış",
+       "Yüzde 10 ceza, tamamı muhafaza, MASAK ve savcılık"
+      ],
+      [
+       "Çıkışta sınır üstü, beyansız",
+       "Muhafaza, 1567 için savcılık, MASAK"
+      ]
+     ]
+    },
+    {
+     "ad": "Gizlenmiş nakit",
+     "basliklar": [
+      "Yön",
+      "Kanun"
+     ],
+     "satirlar": [
+      [
+       "Yurda girişte",
+       "5607 sayılı Kanun"
+      ],
+      [
+       "Yurttan çıkışta",
+       "1567 sayılı Kanun m.3, ikinci fıkra"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3.3",
+     "f": "1",
+     "alinti": "açıklanmayan miktarın %10’u tutarında idari para cezası uygulanarak yolcu beraberindeki tüm nakit muhafaza altına alınır",
+     "anlam": "Ceza ve muhafaza."
+    },
+    {
+     "m": "3.2",
+     "f": "1",
+     "alinti": "nakdin yurda girişine veya yurttan çıkışına izin verilmez",
+     "anlam": "Yasak para."
+    },
+    {
+     "m": "3.4",
+     "f": "1",
+     "alinti": "durum şüpheli kabul edilerek konu Mali Suçları Araştırma Kurulu Başkanlığına iletilir",
+     "anlam": "MASAK bildirimi."
+    },
+    {
+     "m": "4.3",
+     "f": "1",
+     "alinti": "risk analizlerine istinaden veya görevli personel tarafından yapılan değerlendirmeye dayanarak seçilir",
+     "anlam": "Seçim ölçütü."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "nakit-yaptirim-k1",
+     "deste": "oran",
+     "on": "Yanlış açıklamada ceza oranı?",
+     "arka": "Açıklanmayan miktarın yüzde 10’u",
+     "m": "3.3"
+    },
+    {
+     "id": "nakit-yaptirim-k2",
+     "deste": "kavram",
+     "on": "Muhafazaya alınan miktar?",
+     "arka": "Yolcunun yanındaki bütün nakit",
+     "m": "3.3"
+    },
+    {
+     "id": "nakit-yaptirim-k3",
+     "deste": "makam",
+     "on": "Tutanağın örneği kime gider?",
+     "arka": "MASAK’a",
+     "m": "3.3"
+    },
+    {
+     "id": "nakit-yaptirim-k4",
+     "deste": "kavram",
+     "on": "Girişte gizlenmiş nakit hangi kanun?",
+     "arka": "5607",
+     "m": "3.4"
+    },
+    {
+     "id": "nakit-yaptirim-k5",
+     "deste": "kavram",
+     "on": "Çıkışta gizlenmiş nakit hangi kanun?",
+     "arka": "1567 m.3, ikinci fıkra",
+     "m": "3.4"
+    },
+    {
+     "id": "nakit-yaptirim-k6",
+     "deste": "makam",
+     "on": "Çıkışta beyansız nakit nereye bildirilir?",
+     "arka": "Cumhuriyet savcılığına ve MASAK’a",
+     "m": "3.4"
+    },
+    {
+     "id": "nakit-yaptirim-k7",
+     "deste": "kavram",
+     "on": "Yolcu nasıl seçilir?",
+     "arka": "Risk analizi veya görevlinin değerlendirmesiyle",
+     "m": "4.3"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi yol?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Nakit başka bir eşyanın içine gizlenmiş mi?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "y": {
+      "soru": "Yolcu yurda mı giriyor?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır, çıkıyor",
+        "t"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Açıklama istendi, yapılmadı veya yanlış mı çıktı?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "Para yalnız bankayla geçebilen türden mi?",
+      "secenek": [
+       [
+        "Evet",
+        "m"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "5607 için savcılığa suç duyurusu.",
+      "m": "3.4"
+     },
+     "t": {
+      "sonuc": "1567 m.3 ikinci fıkra için savcılığa suç duyurusu.",
+      "m": "3.4"
+     },
+     "c": {
+      "sonuc": "Yüzde 10 ceza, tamamı muhafaza, MASAK ve savcılık.",
+      "m": "3.3"
+     },
+     "m": {
+      "sonuc": "Muhafaza altına alınır, geçişe izin verilmez.",
+      "m": "3.2"
+     },
+     "g": {
+      "sonuc": "Belge düzenlenir, geçiş yapılır.",
+      "m": "2.3"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Yalan söylersen onda biri gider, hepsi bekler."
+    },
+    {
+     "tip": "eşleştirme",
+     "metin": "Gizli giriş 5607, gizli çıkış 1567."
+    }
+   ],
+   "tuzak": [
+    "Ceza yüzde 10’dur ama muhafazaya alınan para yüzde 10 değil, tamamıdır.",
+    "Çıkışta gizlenen parada 5607 değil, 1567 esas alınır."
+   ]
+  }
+ ]
+}

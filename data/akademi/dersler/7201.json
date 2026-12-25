@@ -8,7 +8,7 @@
   {
    "id": "kime",
    "ad": "Tebligat kime ve nasıl yapılır",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "1",
     "2",
@@ -26,6 +26,79 @@
     "39"
    ],
    "amac": "Tebligatın sırasını, muhatap yoksa kime verileceğini ve kapıya yapıştırmayı bilmek.",
+   "anlatim": [
+    {
+     "b": "Tebligat neden bu kadar önemli?",
+     "m": [
+      "1",
+      "2",
+      "48"
+     ],
+     "p": [
+      "Dava, itiraz ve ödeme sürelerinin çoğu tebliğle başlar. Tebligat yanlışsa süre de yanlış hesaplanır. Bu yüzden Kanun yazının kişiye ulaştığını belgelemek ister.",
+      "Tebligat kural olarak PTT ya da memur eliyle yapılır. Geciktiğinde zarar doğacak işlerde idare kendi memurunu veya mülki amirin emriyle zabıtayı kullanabilir. Gümrük işlerinde, kendi kanununun izin verdiği hâlde, işlem yerinde bulunan ilgiliye memur doğrudan tebliğ eder."
+     ],
+     "ornek": "Muayene sırasında yükümlü sahada hazır bulunuyor. Gümrük mevzuatı imkân veriyorsa yazı postaya verilmeden memur eliyle orada tebliğ edilir."
+    },
+    {
+     "b": "Elektronik tebligat",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Kamu idareleri, noterler, baroya yazılı avukatlar, arabulucu ve bilirkişiler ile bütün özel hukuk tüzel kişileri için elektronik yol zorunludur. Öbür kişiler isterse adres alır ve ondan sonra kendileri için de zorunlu olur.",
+      "Tarih hesabında iletinin açılıp okunduğu gün önemsizdir. Elektronik adrese ulaştığı günü izleyen beşinci günün sonunda tebliğ yapılmış sayılır. Böylece kutusunu açmayan kişi süreyi durduramaz.",
+      "Zorunlu bir nedenle elektronik yol kullanılamazsa öbür usullere dönülür."
+     ],
+     "ornek": "İleti 10 Mart'ta ulaştı, 12 Mart'ta okundu. Tebliğ 15 Mart sonunda yapılmış sayılır. Yedi günlük süre varsa 16 Mart'ta başlar, 22 Mart'ta biter.",
+     "dikkat": "Bütün limited ve anonim şirketler tüzel kişi oldukları için zorunlu gruptadır."
+    },
+    {
+     "b": "Adres sırası",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Birinci durak bilinen en son adrestir. Adres elverişli değilse ya da tebligat yapılamazsa ikinci durak adres kayıt sistemindeki yerleşim yeri adresidir; kanun bu adresi bilinen en son adres sayar.",
+      "Kişi kendisi başvurur ya da kabul ederse tebligat her yerde yapılabilir."
+     ],
+     "ornek": "Yükümlü başka iş için gümrüğe geldi ve hakkındaki yazıyı almayı kabul etti. Adresinde olmaması tebligatı geçersiz kılmaz."
+    },
+    {
+     "b": "Muhatap yerine kim alabilir?",
+     "m": [
+      "11",
+      "12",
+      "13",
+      "16",
+      "17",
+      "18",
+      "22",
+      "39"
+     ],
+     "p": [
+      "Vekil varsa tebligat vekile yapılır; asile yapılan, vekili bulunan işte kuralı karşılamaz. Birden çok vekile tebliğ yapılmışsa ilk tarih geçerlidir.",
+      "Tüzel kişide yetkili temsilci alır. O iş saatinde yerinde değilse ya da alamayacak durumdaysa orada bulunan memur veya çalışan alır. Evde ise aynı konutta oturan veya hizmetçi alır. Otel, hastane, yurt gibi yerlerde yeri yöneten ya da kısım amiri muhatabı buldurur, bulunamazsa kendisi alır.",
+      "Alan kişi görünüşüne göre on sekiz yaşından küçük ve açıkça ehliyetsiz olmamalıdır. O davada karşı taraf olan kişi de alamaz; çıkarı olan birinin yazıyı saklaması önlenir."
+     ],
+     "ornek": "Karı koca arasındaki davada tebligat eve geldi ve davacı eş kapıyı açtı. Aynı konutta otursa da davada karşı taraf olduğu için diğer eş adına alamaz.",
+     "dikkat": "Memur kimlikteki yaşa değil görünüşe bakar: ölçü “görünüşüne nazaran” on sekiz yaştır."
+    },
+    {
+     "b": "Kapıda kimse yoksa",
+     "m": [
+      "20",
+      "21"
+     ],
+     "p": [
+      "Memur önce nedeni ayırt eder. Evdekiler muhatabın geçici olarak başka yere gittiğini söyler ve bunu imzalarsa evrak onlara verilir, tebliğ on beş gün sonra yapılmış sayılır. Bu süre, dönmesi için tanınan paydır.",
+      "Adreste kimse yoksa ya da alacak kişi almayı reddediyorsa evrak muhtara, ihtiyar heyeti üyesine veya zabıtaya teslim edilir, kapıya ihbarname yapıştırılır. Yapıştırma tarihi tebliğ tarihidir. Evde bulunmama hâlinde komşuya da haber verilir.",
+      "Adres kayıt sistemindeki adreste kişi hiç oturmamış ya da sürekli ayrılmış olsa bile aynı usul uygulanır. Kaydı güncel tutmak kişinin sorumluluğudur."
+     ],
+     "ornek": "İhbarname 3 Haziran'da kapıya yapıştırıldı, kişi evrakı muhtardan 12 Haziran'da aldı. Tebliğ tarihi 3 Haziran'dır.",
+     "dikkat": "Geçici ayrılıkta on beş gün eklenir, kapıya yapıştırma usulünde kural olarak eklenmez."
+    }
+   ],
    "temel": [
     "Tebligat, resmî bir yazıyı kişiye usulüne uygun ulaştırmaktır. Süreler o gün başlar.",
     "Postacı önce seni arar. Yoksan evdekine verir. Kimse yoksa ya da almazsa yazıyı muhtara bırakır, kapına kâğıt yapıştırır.",
@@ -208,11 +281,13 @@
   {
    "id": "usul",
    "ad": "İlan, usulsüz tebliğ ve özel hâller",
-   "dk": 25,
+   "dk": 30,
    "maddeler": [
     "8",
     "9",
     "23",
+    "24",
+    "27",
     "28",
     "29",
     "31",
@@ -220,11 +295,95 @@
     "33",
     "35",
     "36",
+    "45",
+    "48",
     "51",
     "52",
     "53"
    ],
    "amac": "Adres bilinmezse ne yapılacağını ve hatalı tebligatın sonucunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Tebliği kanıtlayan belge",
+     "m": [
+      "8",
+      "9",
+      "23",
+      "24"
+     ],
+     "p": [
+      "Tebliğ, mazbata denen tutanakla kanıtlanır. Yazının kimden çıktığı, kime, nerede, ne zaman verildiği ve alanın kim olduğu orada yazar. Muhatap yerine başkası aldıysa onun kimliği ve almaya ehil olduğu da belirtilir.",
+      "İmza atamayan kişiden, bir komşunun huzurunda sol el başparmak izi alınır. O parmak yoksa Kanundaki sıraya göre başka parmak kullanılır. Uygun komşu bulunmazsa muhtar, ihtiyar heyeti üyesi ya da zabıta çağrılır.",
+      "Davetiyede ise kişinin hangi makamda, hangi gün ve saatte bulunacağı ve konu kısaca yazar."
+     ],
+     "ornek": "Mazbatada evrakı alan “Ayşe” diye yazılmış, muhatapla ilişkisi ve ehliyeti belirtilmemiş. Bu eksiklik tebliğin usulsüz olduğu tartışmasını açar."
+    },
+    {
+     "b": "İlan son çaredir",
+     "m": [
+      "28",
+      "29",
+      "31"
+     ],
+     "p": [
+      "Adresi bilinmeyen kişiye ilanla ulaşılır. Ama “bulamadım” demek yetmez: muhtardan şerh alınır, resmî ve özel kurumlardan sorulur, zabıtaya araştırtılır.",
+      "İlan bir gazetede, bir internet haber sitesinde ve Basın İlan Kurumu İlan Portalı'nda yayımlanır, ayrıca merciin görünür yerine asılır. İkinci ilan zorunlu değildir; yapılırsa arada en az bir hafta bulunur.",
+      "Tebliğ son ilandan yedi gün sonra yapılmış sayılır. Merci daha uzun süre verebilir, ama on beş günü geçemez."
+     ],
+     "ornek": "İlk ilan 1 Eylül'de, ikincisi 10 Eylül'de yapıldı. Süre 1 Eylül'den değil 10 Eylül'den hesaplanır; tebliğ 17 Eylül'de yapılmış sayılır.",
+     "dikkat": "Yurt dışında adresi bilinen kişiye ilan gerekiyorsa ilan sureti iadeli taahhütlü mektupla da gönderilir."
+    },
+    {
+     "b": "Usulsüz tebliğ geçersiz midir?",
+     "m": [
+      "32"
+     ],
+     "p": [
+      "Usulsüz tebliğ kendiliğinden yok sayılmaz. Amaç kişinin öğrenmesidir; muhatap yine de öğrenmişse tebliğ geçerlidir. Tarih olarak, muhatabın öğrendiğini söylediği gün esas alınır.",
+      "Bu kural kişiyi korur. Süreyi, yanlış yapılan tebliğ gününden değil gerçekten öğrendiği günden başlatır."
+     ],
+     "ornek": "Evrak, görünüşü on iki yaşında olan bir çocuğa 5 Nisan'da verildi. Muhatap 20 Nisan'da öğrendiğini beyan etti. Süreler 20 Nisan'a göre hesaplanır."
+    },
+    {
+     "b": "Adres değişikliğini bildirmemek",
+     "m": [
+      "35"
+     ],
+     "p": [
+      "Kendisine bir kez usulüne uygun tebligat yapılan kişi adresini değiştirirse yenisini hemen bildirir. Bildirmezse önce adres kayıt sistemindeki yerleşim yeri adresine bakılır.",
+      "Orada da adres bulunamazsa evrak eski adresin kapısına asılır ve asılma tarihi tebliğ tarihi olur. Sonraki yazılar da o adrese çıkarılınca yapılmış sayılır. Tüzel kişide daha önce tebligat yapılmamış olsa bile resmî kayıttaki adres esas alınır."
+     ],
+     "ornek": "Ticaret sicilindeki adresinden taşınan ve kaydını değiştirmeyen şirkete, sicildeki eski adresinde bu usul uygulanabilir. “Taşınmıştık” savunması sonucu değiştirmez.",
+     "dikkat": "m.21'de gösterilen adreste bulunmama, m.35'te bildirilmeyen adres değişikliği vardır."
+    },
+    {
+     "b": "Elden, tatilde ve yurt dışında tebliğ",
+     "m": [
+      "27",
+      "33",
+      "36"
+     ],
+     "p": [
+      "Duruşmada ya da kalemde evrak, tutanağa geçirilerek veya imza karşılığında verilebilir. Bu tebliğ hükmündedir; ayrı mazbata gerekmez.",
+      "Resmî ve adli tatil günlerinde de tebligat yapılabilir. Tatilin süre hesabındaki etkisi ise ilgili usul kanunundan bulunur. Yurt dışında resmî görevdeki Türk memuruna Dışişleri Bakanlığı aracılığıyla tebliğ yapılır."
+     ],
+     "ornek": "Yazı bayramın ikinci günü tebliğ edildi. Bayramda yapıldığı için geçersiz sayılmaz."
+    },
+    {
+     "b": "Mali tebligat ve cezalar",
+     "m": [
+      "45",
+      "51",
+      "52",
+      "53"
+     ],
+     "p": [
+      "Tebligat üç gruba ayrılır: kazai, mali ve bunların dışında kalan idari tebligat. Mali tebligatta önce ilgili mali kanuna bakılır, orada açık hüküm yoksa bu Kanun'un genel hükümleri uygulanır.",
+      "Tebligatta görevli memur, muhtar ve ihtiyar heyeti üyeleri işledikleri ve kendilerine karşı işlenen suçlarda kamu görevlisi sayılarak değerlendirilir. Kendisinin ya da başkasının adını veya adresini yanlış bildirene altı aydan iki yıla kadar hapis öngörülür."
+     ],
+     "ornek": "Kapıda memura komşusunun adını kendi adı gibi söyleyen kişi, yalnız işi geciktirmiş olmaz; m.53'teki suçu gündeme getirir."
+    }
+   ],
    "temel": [
     "Adresini kimse bulamıyorsa yazı gazetede ve internette ilan edilir.",
     "Tebligat hatalı yapılmış ama sen yine de öğrenmişsen, öğrendiğini söylediğin gün geçerli olur.",

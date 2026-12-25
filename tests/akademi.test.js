@@ -41,14 +41,23 @@ test('Akademi: ilan verisi kadroları, ortak ve özel konuları ve kesim tarihin
   assert.deepEqual([i.soru, i.secenek, i.sure, i.ortak, i.ozel, i.gecme, i.kesim], [80, 5, 120, 40, 60, 60, '2025-09-16']);
   for (const ad of ['Gümrük Müdürü', 'Gümrük Müdür Yardımcısı', 'Gümrük Muhafaza Kaçakçılık ve İstihbarat Müdürü', 'Bölge Amiri', 'Kısım Amiri']) assert.ok(i.kadrolar.some(k => k.ad === ad), ad);
   assert.equal(i.kadrolar.length, 32); assert.ok(i.ortakKonular.some(k => k.ders === '657'));
-  assert.deepEqual(i.kadrolar[0].konular.filter(k => k.ders).map(k => k.ders).sort(), ['2976', '3065', '3218', '4458', '474', '4760', '5326', '5607', '6183', 'gsm', 'gy', 'ikramiye', 'ithalat', 'kapilar', 'kolay', 'konteyner', 'muafiyet', 'sinirtic', 'sonkontrol', 'tasra', 'uzlasma']);
+  assert.deepEqual(i.kadrolar[0].konular.filter(k => k.ders).map(k => k.ders).sort(), ['2976', '3065', '3218', '4458', '474', '4760', '5326', '5607', '6183', 'akaryakit', 'atakarnesi', 'boruhatti', 'btb', 'dahildeisleme', 'elkoyma', 'gbkarar', 'gecicihrac', 'gsm', 'gy', 'haricisleme', 'hizlikargo', 'ihracat', 'ikramiye', 'ithalat', 'kabotaj', 'kambiyo', 'kapilar', 'karatasitlari', 'kolay', 'konteyner', 'kontrolalti', 'muafiyet', 'nihai', 'onaylanmis', 'sinirtic', 'sonkontrol', 'tahsilat', 'tasra', 'tesvik9903', 'tir', 'transit', 'uzlasma', 'varisoncesi', 'ygm']);
   assert.ok(!i.kadrolar.flatMap(k => k.konular).some(k => k.ders && /ikramiye/i.test(k.ad)));
   assert.ok(i.kadrolar.flatMap(k => k.konular).filter(k => k.ders && /bazı maddeleri/i.test(k.ad)).every(k => k.ders === 'muafiyet'));
   assert.match(icerik.kadrolar.uyari, /örnek müfredat/);
 });
 
+test('Akademi: müşavirlik sınavları Yönetmelikteki oran, puan ve konularla durur', () => {
+  const [, y, m] = icerik.kadrolar.ilanlar, ders = i => new Set(i.kadrolar[0].konular.map(k => k.ders).filter(Boolean));
+  assert.deepEqual([y.id, y.ortak, y.ozel, y.gecme, y.sozluGecme], ['gmy', 20, 80, 70, null]);
+  assert.deepEqual([m.id, m.ortak, m.ozel, m.gecme, m.sozluGecme], ['gm', 0, 100, 70, 70]);
+  for (const x of ['4458', 'gy', '5607', 'musavirlik']) assert.ok(ders(y).has(x) && ders(m).has(x), x);
+  for (const x of ['3065', 'ithalat', '474']) assert.ok(!ders(y).has(x) && ders(m).has(x), x); // m.567/2: yardımcılık yalnız (a) ve (b) bentlerinden sorar.
+  for (const i of [y, m]) { assert.ok(icerik.cikmis.kayitlar.some(k => k.ilan === i.id)); for (const k of i.kaynaklar) assert.match(new URL(k.url).hostname, /\.(gov|edu)\.tr$/); }
+});
+
 test('Akademi: her hazır ders ilandaki bir konuya bağlı ve internetsiz listede var', () => {
-  const [i] = icerik.kadrolar.ilanlar, bagli = new Set([...i.ortakKonular, ...i.kadrolar.flatMap(k => k.konular)].map(k => k.ders).filter(Boolean));
+  const bagli = new Set(icerik.kadrolar.ilanlar.flatMap(i => [...i.ortakKonular, ...i.kadrolar.flatMap(k => k.konular)]).map(k => k.ders).filter(Boolean));
   assert.deepEqual([...bagli].sort(), [...A.DERSLER].sort());
   const sw = readFileSync(new URL('../akademi/sw.js', import.meta.url), 'utf8'); assert.deepEqual(JSON.parse(/DERS = (\[[^\]]+\])/.exec(sw)[1].replaceAll("'", '"')), [...A.DERSLER]);
 });
@@ -128,4 +137,10 @@ test('Akademi: seri, haftalık hedef ve rozet koşulları', () => {
   const r = () => A.rozetler(d, icerik.dersler, G); assert.ok(!r().find(x => x.id === 'ders-657').var); assert.ok(r().find(x => x.id === 'seri-7').var);
   for (const k of icerik.dersler[0].konular) { d.ders['657-' + k.id] = G; d.konu['657-' + k.id] = '11110'; }
   assert.deepEqual([r().find(x => x.id === 'ders-657').ad, r().find(x => x.id === 'ders-657').var], ['657 Temelleri Tamamlandı', true]); assert.ok(!r().at(-1).var);
+});
+
+test('öğretmen anlatımı: her parçanın başlığı, metni ve metinde bulunan maddesi var', () => {
+  const d = icerik.dersler.find(x => x.id === '4458'); assert.ok(d.konular.every(k => k.anlatim?.length >= 4));
+  const k = { ...d.konular[0], anlatim: d.konular[0].anlatim.map((x, i) => i ? x : { ...x, m: ['9999'] }) };
+  assert.ok(denetle({ ...icerik, dersler: icerik.dersler.map(x => x === d ? { ...d, konular: [k, ...d.konular.slice(1)] } : x) }, metin).some(x => x.includes('anlatımın maddesi metinde yok 9999')));
 });

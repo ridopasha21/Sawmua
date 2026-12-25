@@ -22,13 +22,29 @@ test('Akademi: kadro seçilince ortak ve özel konular gelir, yenileyince durur'
   await page.reload(); await expect(page.getByRole('button', { name: 'Gümrük Müdürü', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('Akademi: ders dört düzeyde açılır, madde metni ve karar ağacı çalışır', async ({ page }) => {
+test('Akademi: müşavirlik sınavı seçilince konular, deneme ve çıkmış sorular ona göre değişir', async ({ page }) => {
+  await ac(page, 'kadro'); await page.getByRole('button', { name: 'Müşavir yardımcılığı', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Genel yetenek ve genel kültür (yüzde 20)' })).toBeVisible(); await expect(page.getByRole('heading', { name: 'Meslek konuları (yüzde 80)' })).toBeVisible();
+  await ac(page, 'deneme'); await expect(page.getByRole('button', { name: '100 soru, 150 dakika' })).toBeVisible();
+  await ac(page, 'cikmis'); await expect(page.locator('.ak-arsiv').first()).toContainText('Gümrük müşavir yardımcılığı sınavı');
+  await ac(page, 'kadro'); await page.getByRole('button', { name: 'Gümrük müşavirliği', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Sınav konuları', exact: true })).toBeVisible();
+  await ac(page, 'sozlu'); await expect(page.locator('#ekran')).toContainText('yazılıyı kazananlar sözlüye girer');
+});
+
+test('Akademi: ders düzeylere göre açılır, madde metni ve karar ağacı çalışır', async ({ page }) => {
   await ac(page, 'ders/657/odev');
   for (let n = 4; n <= 11; n++) await expect(page.locator('#b' + n)).toBeVisible();
   await page.getByRole('button', { name: 'Uzman karşılaştırma' }).click(); await expect(page.locator('.ak-tablo').first()).toBeVisible();
   await page.locator('.ak-agac-ic button').first().click(); await expect(page.locator('.ak-iz')).toBeVisible();
   const m = page.locator('#b11 .ak-madde').first(); await m.locator('summary').click(); await expect(m).toContainText('mevzuat.gov.tr');
   await page.getByRole('button', { name: 'Bu konuyu okudum' }).click(); await page.reload(); await expect(page.getByRole('button', { name: '✓ Okundu' })).toBeVisible();
+});
+
+test('Akademi: öğretmen anlatımı ilk sırada açılır, öbür düzeylere geçilir', async ({ page }) => {
+  await ac(page, 'ders/4458/kavram');
+  await expect(page.getByRole('button', { name: 'Öğretmen anlatımı' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.ak-parca').first()).toContainText('Dayanak: m.3'); await expect(page.locator('.ak-ornekle').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Sınav odaklı' }).click(); await expect(page.locator('.ak-parca')).toHaveCount(0);
 });
 
 test('Akademi: beş şık, dört yanlışın ayrı açıklaması, kaynak; yanlış deftere yazılır ve sonra çözülür', async ({ page }) => {
@@ -93,7 +109,10 @@ test.describe('veri gelmezse', () => {
     await page.route('**/data/akademi/metin/**', r => r.abort()); await page.goto('/akademi/#/ders/657/odev'); const m = page.locator('#b11 .ak-madde').first(); await m.locator('summary').click(); await expect(m).toContainText('Resmî kaynaktan okuyabilirsin'); await expect(m.locator('a').first()).toHaveAttribute('href', /mevzuat\.gov\.tr/);
   });
   test('Akademi: maddesi değişen soru sorulmaz, derste uyarı çıkar', async ({ page }) => {
+    // Soru sayısı değişebilir; ölçüt, 125'e dayanan sorunun kalkması ve öbür maddelerin sorularının durmasıdır.
+    const m125 = page.locator('.ak-ornek').filter({ hasText: /m(adde|\.) ?125(?!\d)/i });
+    await page.goto('/akademi/#/ders/657/disiplin'); await expect(m125).not.toHaveCount(0);
     await page.route('**/data/akademi/askida.json', r => r.fulfill({ json: { maddeler: [{ belge: '1.5.657', madde: '125', tarih: '2026-12-20' }], kayitlar: [] } }));
-    await page.goto('/akademi/#/ders/657/disiplin'); await expect(page.locator('#ekran .warning')).toContainText('madde 125 değişti'); await expect(page.locator('.ak-ornek')).toHaveCount(0);
+    await page.reload(); await expect(page.locator('#ekran .warning')).toContainText('madde 125 değişti'); await expect(page.locator('.ak-ornek')).not.toHaveCount(0); await expect(m125).toHaveCount(0);
   });
 });

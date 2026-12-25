@@ -1,0 +1,241 @@
+{
+ "id": "tarifenotlari",
+ "ad": "Gümrük Tarife Cetveli Açıklama Notları Tebliği (Seri No: 6)",
+ "kisa": "Tarife Açıklama Notları",
+ "belge": "9.5.34111",
+ "aciklama": "AB ve ulusal açıklama notlarının yeri, amacı ve bağlayıcı tarife bilgisine etkisi.",
+ "konular": [
+  {
+   "id": "notlar",
+   "ad": "Açıklama notları ve bağlayıcı tarife bilgisi",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "5"
+   ],
+   "amac": "AB açıklama notlarının yerini, amacını ve bağlayıcı tarife bilgisine etkisini bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden AB notları?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Türkiye'nin tarife cetveli gümrük birliği nedeniyle AB Kombine Nomanklatürüyle uyumludur. Aynı eşya Türkiye'de başka, AB'de başka yere sınıflandırılırsa ortak tarife anlamını yitirir. AB'nin açıklama notları bu yüzden Türkiye'de de yürürlüğe konmuştur.",
+      "Notlar sınıflandırmayı kolaylaştırır; tamamlayıcı ve yol gösterici bir unsurdur."
+     ],
+     "dikkat": "Sınavda “hangi metnin notu” sorulur: açıklama notu Kombine Nomanklatüre aittir."
+    },
+    {
+     "b": "Notların kaynağı",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Tebliğ, AB Resmî Gazetesinde duyurulan açıklama notlarını ve sonraki değişikliklerini kapsar. Hangi tarihe kadarki değişikliklerin alındığı kapsam maddesinde tek tek yazılıdır."
+     ]
+    },
+    {
+     "b": "İçerideki notlar, dışarıdaki notlar",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Bölüm, fasıl ve alt pozisyon notları ile ek notlar Tarife Cetvelinin içindedir. Ek notlar AB Kombine Nomanklatüründen gelir. Açıklama notları ise Cetvelin dışında, tebliğ ekinde duran yardımcı metindir.",
+      "Yorum sırası düşünülürken önce Cetveldeki tanım ve notlar, sonra açıklayıcı kaynaklar okunur."
+     ],
+     "dikkat": "Ek not ile açıklama notu sık karıştırılır; ek not Cetvelin parçasıdır."
+    },
+    {
+     "b": "Bağlayıcı tarife bilgisine etkisi",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Bağlayıcı tarife bilgisi idareyi hak sahibine karşı belirli koşullarla bağlar. Ancak dayandığı sınıflandırma yeni açıklama notuna uymuyorsa, Tebliğin yürürlüğe girdiği tarihten itibaren geçerliliğini yitirir."
+     ],
+     "ornek": "Firmanın elinde henüz süresi dolmamış BTB vardır. Yeni not eşyayı başka pozisyonda açıklıyorsa firma artık bu BTB'ye dayanarak eski kodu beyan edemez."
+    },
+    {
+     "b": "Ulusal açıklama notları",
+     "m": [
+      "1",
+      "5"
+     ],
+     "p": [
+      "Açıklama Notları Seri No: 4 sayılı Tebliğ ulusal notları yürürlüğe koymuştur. Seri No: 6 yalnız Seri No: 3'ü kaldırdığından ulusal notlar bu hükümden etkilenmez. Seri No: 4'te de notlara uymayan BTB'nin geçerliliğini yitireceği yazılıdır."
+     ],
+     "dikkat": "Seri No: 6 daha yeni diye Seri No: 4'ün kendiliğinden kalktığı sanılmamalıdır."
+    }
+   ],
+   "temel": [
+    "Açıklama notları AB Kombine Nomanklatürünün notlarıdır; İzahname ise Armonize Sistemin.",
+    "Notlar tamamlayıcı ve yol gösterici bir unsurdur.",
+    "Notlara uymayan Bağlayıcı Tarife Bilgisi (BTB) geçerliliğini yitirir."
+   ],
+   "sinav": [
+    "Amaç, Türk Gümrük Tarife Cetveli uygulaması ile AB uygulaması arasında uyum ve yeknesaklıktır (m.1).",
+    "BTB, Tebliğin yürürlüğe girdiği tarihten itibaren geçerliliğini yitirir; geçmişe etkili bir sonuç yazılmamıştır (m.5).",
+    "Ek not, AB Kombine Nomanklatürünün notudur ve Cetvelin hazırlanmasında esas alınır (m.4).",
+    "Seri No: 6 AB notlarını, Seri No: 4 ulusal notları yürürlüğe koymuştur (m.1).",
+    "Seri No: 6, Seri No: 3'ü yürürlükten kaldırmıştır; Seri No: 4'ü kaldırmamıştır (m.5)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "BTB'nin geçersizleşmesi için ayrı bir iptal kararı beklenmez; sonuç Tebliğ hükmünden ve Kanunun 9 uncu maddesinden doğar."
+    },
+    {
+     "m": "1",
+     "p": "Üç kaynak iç içedir: Armonize Sistem İzahnamesi altı basamağı, AB notları Kombine Nomanklatür düzeyini, ulusal notlar Türkiye'ye özgü ihtiyacı açıklar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç açıklama kaynağı",
+     "basliklar": [
+      "Kaynak",
+      "Neyi açıklar?",
+      "Tebliğ"
+     ],
+     "satirlar": [
+      [
+       "İzahname",
+       "Armonize Sistem Nomanklatürü",
+       "Seri No: 4 (İzahname)"
+      ],
+      [
+       "AB açıklama notları",
+       "AB Kombine Nomanklatürü",
+       "Seri No: 6 (Açıklama Notları)"
+      ],
+      [
+       "Ulusal açıklama notları",
+       "Türk uygulamasındaki sınıflandırma",
+       "Seri No: 4 (Açıklama Notları)"
+      ]
+     ]
+    },
+    {
+     "ad": "Seriler",
+     "basliklar": [
+      "Tebliğ",
+      "Seri No: 6'nın etkisi"
+     ],
+     "satirlar": [
+      [
+       "Açıklama Notları Seri No: 3",
+       "Yürürlükten kaldırıldı"
+      ],
+      [
+       "Açıklama Notları Seri No: 4",
+       "Kaldırılmadı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "tamamlayıcı ve yol gösterici bir unsur olarak",
+     "anlam": "Notların niteliği."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "yürürlüğe girdiği tarihten itibaren geçerliliğini yitirir",
+     "anlam": "BTB'ye etkisi."
+    },
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "uyum ve yeknesaklığın temin edilmesi",
+     "anlam": "Amaç."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tarifenotlari-notlar-k1",
+     "deste": "kavram",
+     "on": "Açıklama notları neyin notlarıdır?",
+     "arka": "AB Kombine Nomanklatürünün",
+     "m": "1"
+    },
+    {
+     "id": "tarifenotlari-notlar-k2",
+     "deste": "kavram",
+     "on": "Notlara uymayan BTB'ye ne olur?",
+     "arka": "Tebliğin yürürlük tarihinden itibaren geçerliliğini yitirir",
+     "m": "5"
+    },
+    {
+     "id": "tarifenotlari-notlar-k3",
+     "deste": "kavram",
+     "on": "Ek not nedir?",
+     "arka": "Cetvelin hazırlanmasında esas alınan AB Kombine Nomanklatürü notu",
+     "m": "4"
+    },
+    {
+     "id": "tarifenotlari-notlar-k4",
+     "deste": "kavram",
+     "on": "Seri No: 6 hangi seriyi kaldırmıştır?",
+     "arka": "Seri No: 3",
+     "m": "5"
+    },
+    {
+     "id": "tarifenotlari-notlar-k5",
+     "deste": "kavram",
+     "on": "BTB'nin geçersizleşmesi Kanunun hangi maddesine dayanır?",
+     "arka": "4458 sayılı Kanunun 9 uncu maddesinin beşinci fıkrası",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "BTB hâlâ geçerli mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "BTB’deki sınıflandırma yeni açıklama notlarına uyuyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "Bu Tebliğ nedeniyle geçerliliğini yitirmez.",
+      "m": "5"
+     },
+     "c": {
+      "sonuc": "Tebliğin yürürlüğe girdiği tarihten itibaren geçersizdir.",
+      "m": "5"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İzahname dünyadan, açıklama notu Avrupa'dan."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Not değişti, BTB'ni kontrol et."
+    }
+   ],
+   "tuzak": [
+    "Seri numaraları karışır: İzahnamenin Seri No: 4'ü ile Açıklama Notlarının Seri No: 4'ü ayrı tebliğlerdir.",
+    "BTB'nin geçerlilik süresi dolmamış olsa bile notlara uymuyorsa geçerliliğini yitirir.",
+    "Fasıl notu ile açıklama notu aynı şey değildir; fasıl notu Cetvelin içindedir."
+   ]
+  }
+ ]
+}

@@ -5,7 +5,7 @@ import { EK9, GRUPLAR, SINIRLAR, TEK_MAKTU, AB } from '../data/yolcu/esya.js';
 import { KATEGORILER, SORULAR } from '../data/yolcu/sss.js';
 import { OLAYLAR, TEST } from '../data/yolcu/olaylar.js';
 import { ek9Degerlendir, yolcuMiktar, hediyelikHesap, ticariMahiyet, islemKarari, ISLEMLER, SENARYOLAR, adliDegerlendirme, ithalatVergileri, ikiKat,
-  tekMaktuOrani, maddeBul, ara, terkRehberi, SONUC, yillikTutar } from '../modules/yolcu.js?v=denetim-261223';
+  tekMaktuOrani, maddeBul, atifParcala, atifKaydi, ara, terkRehberi, SONUC, yillikTutar } from '../modules/yolcu.js?v=atif-241226';
 import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
 import { vergiOzeti } from '../modules/gtip-karti.js';
 import { otvKarari } from '../modules/ithalat-otv-kdv.js';
@@ -26,11 +26,18 @@ const refler = l => (l ?? []).map(refLink).join(' ');
 // Atfa tıklanınca maddenin resmî metni, özeti ve muayene notu yerinde açılır. Ek-9'da liste gösterilir.
 const ek9Tablo = bolum => `<h4>Ek-9 (${bolum}) listesi</h4><table class="ek9-mini"><tbody>${EK9.filter(x => x.bolum === bolum).map(x => `<tr><td>${esc(x.ad)}</td><td>${x.sinir} ${esc(x.birim)}</td></tr>`).join('')}</tbody></table>`;
 atifAcici({
-  bilgi: ref => { const b = maddeBul(ref); if (!b) return null;
-    return { baslik: b.duzenleme.ad + (b.madde && b.madde.no !== 'Genel' ? ' ' + b.madde.no : ''), ozet: b.madde?.ozet, muayene: b.madde?.muayene, url: b.duzenleme.url,
-      ek: b.duzenleme.id === 'ek9' && b.madde ? ek9Tablo(b.madde.no) : null }; },
+  bilgi: ref => { const b = atifKaydi(ref); if (!b) return null;
+    const no = ref.split(':')[1] ?? '';
+    return { baslik: b.duzenleme.ad + (no && no !== 'Genel' ? ' ' + no : ''), ozet: b.madde?.ozet, ozetBaslik: b.tam ? 'Özet' : 'Maddenin özeti', muayene: b.madde?.muayene, url: b.duzenleme.url,
+      ek: b.duzenleme.id === 'ek9' ? (no ? [no] : ['A', 'B']).map(ek9Tablo).join('') : null }; },
   git: ref => goster(ref),
 });
+// Açıklama metni: içindeki madde atıfları dokununca o maddeyi hemen altında açar. Aynı atıf bir paragrafta yalnız ilk geçtiği yerde düğme olur.
+function A(metin, belge) {
+  const gorulen = new Set();
+  return atifParcala(metin, belge).map(p => !p.ref || gorulen.has(p.ref) ? esc(p.metin) : (gorulen.add(p.ref), `<button type="button" class="ref ref-metin" data-ref="${esc(p.ref)}" title="Maddenin metnini aç">${esc(p.metin)}</button>`)).join('')
+    .replace(/\(?<button[^>]*>[^<]*<\/button>(?:’\p{L}+|[).,;:]+)*/gu, '<span class="atif-yan">$&</span>');   // parantez ve ek, atıftan ayrı satıra düşmesin
+}
 // Kanun → uygulama düzenlemesi → genelge → somut olay zinciri
 function zincir(dayanaklar, olay) {
   const grup = k => [...new Set(dayanaklar)].filter(r => maddeBul(r)?.duzenleme.katman === k);
@@ -165,20 +172,20 @@ function islemCiz(r) {
     + (hediye ? (hediye.uygulanmaz ? `<p>${esc(hediye.metin)}</p>` : (() => { const pr = hediye.birim === 'Avro' ? v => para(v).replace(' TL', ' Avro') : para;
       if (hediye.hepsiIthalat) return `<p>${esc(hediye.metin)} Girilen kıymet ${pr(hediye.girilenTl)}. Vergiyi “Vergi Hesabı” sekmesindeki ithalat vergileri bölümünde hesapla.</p>`;
       return `<p>${esc(hediye.metin)} ${hediye.ithalat.length ? 'Girilen toplam ' + pr(hediye.girilenTl) + '; 1500 Avro’yu aşan eşya ' + pr(hediye.ithalatTl) + ' (ithalat vergileri); hediyelik hesaba giren ' : 'Toplam '}${pr(hediye.toplamTl)}; sınır ${hediye.sinirAvro} Avro${hediye.birim === 'Avro' ? '' : ' = ' + para(hediye.sinirTl)}.${hediye.asim ? ' Tek ve maktu vergi matrahı ' + pr(hediye.matrah) + ', vergi <strong>' + pr(hediye.vergi) + '</strong>' + (hediye.birim === 'Avro' ? ' (Avro karşılığı; TL tutarı için tahakkuk günündeki kur gerekir)' : '') + '.' : ''}</p>${hediye.notlar.map(n => `<p class="muted">${esc(n)}</p>`).join('')}`; })()) : '')
-    + (!hediye && r.esyalar.some(x => x.tur.startsWith('grup:') || !x.tur) ? `<ul>${r.esyalar.filter(x => x.tur.startsWith('grup:') || !x.tur).map(x => `<li><strong>${esc(GRUPLAR.find(g => 'grup:' + g.id === x.tur)?.ad || 'Eşya')}</strong>${x.ad ? ' (' + esc(x.ad) + ')' : ''}: Ek-9 dışı eşya; 430 Avro (18 yaş altı 150 Avro) hediyelik eşya sınırıyla değerlendirilir. Hesap için eksik bilgiye bak.</li>`).join('')}</ul>` : '');
+    + (!hediye && r.esyalar.some(x => x.tur.startsWith('grup:') || !x.tur) ? `<ul>${r.esyalar.filter(x => x.tur.startsWith('grup:') || !x.tur).map(x => `<li><strong>${esc(GRUPLAR.find(g => 'grup:' + g.id === x.tur)?.ad || 'Eşya')}</strong>${x.ad ? ' (' + esc(x.ad) + ')' : ''}: Ek-9 dışı eşya; 430 Avro (15 yaş altı 150 Avro) hediyelik eşya sınırıyla değerlendirilir. Hesap için eksik bilgiye bak.</li>`).join('')}</ul>` : '');
   $('#islem-sonuc').innerHTML = `<article class="panel sonuc-kutu s-${karar.adli ? 'uygun-degil' : karar.secenekler.some(s => s.kod === 'inceleme') ? 'eksik' : karar.secenekler.length > 1 ? 'istisna' : 'uygun'}" tabindex="-1">
     <p class="sonuc-baslik">Gündeme gelen işlem${karar.secenekler.length > 1 ? 'ler' : ''}</p>
-    <ol class="secenekler">${karar.secenekler.map(s => `<li><strong>${esc(s.ad)}</strong><p>${esc(s.neden)}</p>${s.sonraki ? `<p class="muted">Sonraki aşama: ${esc(s.sonraki)}</p>` : ''}<p class="iliski"><span>Dayanak:</span> ${refler(s.dayanak)}</p></li>`).join('')}</ol>
+    <ol class="secenekler">${karar.secenekler.map(s => `<li><strong>${esc(s.ad)}</strong><p>${A(s.neden)}</p>${s.sonraki ? `<p class="muted">Sonraki aşama: ${A(s.sonraki)}</p>` : ''}<p class="iliski"><span>Dayanak:</span> ${refler(s.dayanak)}</p></li>`).join('')}</ol>
     ${karar.adli ? '<p class="uyari">Adli işlem değerlendirmesi otomatik hüküm değildir: memur olayı ve delilleri tespit eder; suçun unsurları ve el koyma kararı yetkili makamındır. Ayrıntı için “5607 Rehberi”.</p>' : ''}
     <p class="muted">Bu sonuç idari karar veya adli hüküm değildir; yetkili personelin değerlendirmesine sunulan hukuki olasılıklardır.</p>
-    <h3>Karar ağacı</h3><ol class="adimlar">${karar.adimlar.map(a => `<li><strong>${esc(a.soru)}</strong> ${esc(a.cevap)} ${refler(a.dayanak)}</li>`).join('')}</ol>
+    <h3>Karar ağacı</h3><ol class="adimlar">${karar.adimlar.map(a => `<li><strong>${esc(a.soru)}</strong> ${A(a.cevap)} ${refler(a.dayanak)}</li>`).join('')}</ol>
     <h3>Muafiyet değerlendirmesi</h3>${muafiyetHtml || '<p class="muted">Eşya girilmedi.</p>'}
     <h3>Ticari mahiyet: ${esc(ticari.baslik)}</h3><p>${esc(ticari.gerekce.join(' '))}</p>
     ${ticari.lehe.length ? `<p><strong>Lehe:</strong></p><ul>${ticari.lehe.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${ticari.aleyhe.length ? `<p><strong>Aleyhe:</strong></p><ul>${ticari.aleyhe.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-    <h3>Kontrol edilecek hususlar</h3><ul>${[...ticari.kontrol, ...karar.dikkat].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    ${eksik.length ? `<h3>Eksik bilgi</h3><ul>${eksik.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-    ${r.terk.length ? `<h3>Terk, ambar ve el koyma</h3><ul>${r.terk.map(t => `<li><strong>${esc(t.ad)}</strong>: ${esc(t.neden ?? t.nitelik)}</li>`).join('')}</ul>` : ''}
+    <h3>Kontrol edilecek hususlar</h3><ul>${[...ticari.kontrol, ...karar.dikkat].map(x => `<li>${A(x)}</li>`).join('')}</ul>
+    ${eksik.length ? `<h3>Eksik bilgi</h3><ul>${eksik.map(x => `<li>${A(x)}</li>`).join('')}</ul>` : ''}
+    ${r.terk.length ? `<h3>Terk, ambar ve el koyma</h3><ul>${r.terk.map(t => `<li><strong>${esc(t.ad)}</strong>: ${A(t.neden ?? t.nitelik)}</li>`).join('')}</ul>` : ''}
     <h3>Mevzuat zinciri</h3>${zincir(karar.dayanaklar, karar.secenekler.map(s => s.ad).join(' · '))}
     <div class="tasit-dugmeler"><button type="button" id="rapor-yazdir">Değerlendirme raporunu yazdır</button>${r.esyalar.find(x => x.gtip.length === 12) ? `<a class="action" href="../kart/?gtip=${r.esyalar.find(x => x.gtip.length === 12).gtip}">Araştırma’da aç</a>` : ''}<a class="action" href="../kemt/">KEMT’e geç</a></div>
   </article>`;
@@ -233,49 +240,85 @@ $('#ticari-form').addEventListener('submit', e => {
 
 // ---------- 235/3 rehberi ----------
 const BOLUM = (baslik, ...p) => `<details class="sss-madde"><summary>${esc(baslik)}</summary>${p.join('')}</details>`;
-const P = t => `<p>${t}</p>`;
+const P = t => `<p>${A(t)}</p>`;
+const L = (...l) => `<ul>${l.map(t => `<li>${A(t)}</li>`).join('')}</ul>`;
 $('#g2353').innerHTML = `<div class="panel"><h2>Gümrük Kanunu 235/3</h2><blockquote class="hukum">${esc(maddeBul('kanun:m.235/3').madde.ozet)}</blockquote><p class="iliski"><span>Dayanak:</span> ${refler(['kanun:m.235/3', 'genelge:m.1', 'genelge:m.3', 'genelge:m.4', 'genelge:m.5', 'karar:m.112'])}</p></div>`
-  + BOLUM('235/3 hangi fiilleri kapsar?', P('İki fiil: (1) kişisel ve hediyelik eşya kapsamı dışındaki eşyanın beyana aykırı olarak yolcunun üzerinde, eşyası arasında veya taşıma aracında çıkması; (2) başkasına ait eşyanın kendi eşyasıymış gibi gösterilmesi. Eşya ticari miktar ve mahiyette ya da ithali yasaksa 235/3 değil 5607 m.6/4 uygulanır.'))
-  + BOLUM('Beyana aykırılık nasıl değerlendirilir?', P('Yolcu salonunda beyan, hat tercihiyle yapılır: yeşil hat “gümrüğe tabi eşyam yoktur” beyanıdır (GY m.178, Genelge m.1). Muafiyet dışındaki eşya yeşil hatta çıkarsa beyana aykırılık vardır. Kırmızı hatta doğrudan beyanda bulunan yolcuya 235/3 uygulanmaz; beyan doğruysa ithalat rejimi veya Karar m.62–63, gerçeğe aykırıysa ve eşya ticari ise 235/1.'))
-  + BOLUM('Yeşil hattan geçmenin hukuki anlamı', P('Başka bir tasarruf yoluyla beyandır: eşyanın gümrüğe sunulduğu, beyannamenin tescil edildiği ve teslim edildiği kabul edilir (GY m.178/2). Şartlar sağlanmıyorsa inceleme sonucunda cezai işlem yapılır (m.178/3). Hat sisteminin çalışmadığı kapıdan beyansız geçiş de aynı hükümdedir.'))
-  + BOLUM('Kişisel ve hediyelik eşya kapsamı dışında kalma nasıl belirlenir?', P('Önce Ek-9: listedeki eşya miktarıyla, kıymete bakılmadan muaftır; aşan miktar kapsam dışıdır. Sonra hediyelik eşya: Ek-9 dışındaki ticari olmayan eşyanın toplamı 430 Avro’yu (15 yaş altı 150) aşarsa aşan kısım kapsam dışıdır. Telefon hediyelik eşya statüsünde getirilemez.'))
-  + BOLUM('Ticari miktar ve mahiyet neden önemlidir?', P('235/3 ile 5607 arasındaki ayrımı belirler: ticari değilse idari yaptırım (iki kat vergi, teslim), ticari ise adli süreç (el koyma, savcılık). Değerlendirme gerekçeli olmalı; “Ticari mi, Kişisel mi?” sekmesini kullan.'))
-  + BOLUM('Başkasına ait eşya', P('Başkasına ait olduğu hâlde kendi eşyası gibi gösterilen eşya 235/3’ün ikinci fiilidir. Eşyanın gerçek sahibi ve getirme amacı tutanağa yazılır; eşya ticari ise 5607 değerlendirilir.'))
-  + BOLUM('İki kat vergi nasıl hesaplanır, hangi vergiler dahildir?', P('Kıymet ne olursa olsun İthalat Rejimi Kararı oranları esas alınır; tek ve maktu vergi kullanılmaz (Genelge m.3). Normal zincir: GV ve İGV kıymet üzerinden, ÖTV (CIF + GV + İGV) üzerinden, KDV (CIF + GV + İGV + ÖTV) üzerinden; toplam iki ile çarpılır. Uygulamada GV, İGV, ÖTV ve KDV’nin hepsi iki kat alınır (GK m.3/8: gümrük vergileri ithalat vergilerinin tümü). Doktrinde KDV ve ÖTV’nin dahil olup olmadığı tartışıldığından “Vergi Hesabı” sekmesi yalnız GV + İGV’nin iki katını da gösterir.'))
-  + BOLUM('Ödeme yapılırsa ve yapılmazsa', P('Ödenirse eşya sahibine teslim edilir; Karar m.112 uyarınca diğer mevzuattan doğan kısıtlamalar dikkate alınmaz (Genelge m.4). Ödenmezse eşya gümrüğe terk edilmiş sayılır; GK 48/2’deki ambar süresi uygulanmaz (Genelge m.5) ve eşya tasfiyeye gider (GK m.177/1-l).'))
-  + BOLUM('Terk edilmiş sayılma hangi şartlarda gerçekleşir?', P('235/3 unsurları tespit edilmiş, iki kat vergiler hesaplanıp bildirilmiş ve ödenmemiş olmalı. Bu, yolcunun isteğiyle yapılan gönüllü terkten (GK 164) farklıdır; “Terk ve Ambar” sekmesine bak.'))
-  + BOLUM('235/3 ile 235/1 farkı', P('235/3 yolcu salonunda beyana aykırı, ticari olmayan yolcu eşyasına özgüdür; yaptırım vergilerin iki katıdır ve eşya teslim edilir. 235/1 serbest dolaşıma giriş beyanında yasaklı (a: gümrüklenmiş değerin dört katı) veya belgeye tabi (c: iki katı) eşya içindir; yolcuda kırmızı hatta yanlış beyan edilen ticari eşyada ve idari işlemle yasaklanmış eşyada uygulanır (Genelge m.2).'))
-  + BOLUM('235/3 ile 5607 m.6/4 nerede ayrılır?', P('İkisi de yolcunun beyanına aykırılığı arar. Eşya ticari miktar ve mahiyette değilse 235/3; ticari ise veya ithali (ihracı) yasaksa 5607 m.6/4 yollamasıyla 3. madde. Ticari mahiyet tereddütlüyse otomatik adli işlem yapılmaz; gerekçe ve amir değerlendirmesi gerekir.'))
+  + BOLUM('235/3 hangi fiilleri kapsar?',
+    P('GK m.235/3 yolcunun iki fiilini kapsar:'),
+    L('Kişisel ve hediyelik eşya kapsamı dışındaki eşyanın, beyana aykırı olarak yolcunun üzerinde, eşyası arasında veya taşıma aracında çıkması.', 'Başkasına ait eşyanın kendi eşyasıymış gibi gösterilmesi.'),
+    P('Eşya ticari miktar ve mahiyette değilse bu fıkra uygulanır. Ticari miktar ve mahiyetteyse veya ithali yasaksa 5607 m.6/4 uygulanır (Genelge m.1).'))
+  + BOLUM('Beyana aykırılık nasıl değerlendirilir?',
+    P('Önce yolcunun ne beyan ettiğine bakılır. Yolcu salonunda beyan, hat tercihiyle yapılır.'),
+    L('Yeşil hat: Yolcu “Gümrüğe tabi eşyam yoktur” demiş sayılır (Genelge m.1, GY m.178/1). Kontrolde muafiyet dışı eşya çıkarsa beyana aykırılık vardır.',
+      'Kırmızı hat, doğru beyan: 235/3 uygulanmaz. Ticari eşya ithalat rejimine girer. Ticari olmayan Ek-9 fazlası için yolcunun talebine göre ithalat ya da ambar işlemi yapılır (GK m.48/2). 430 Avro’yu aşan eşya Karar m.62–63 uyarınca vergilendirilip teslim edilir (Genelge m.2).',
+      'Kırmızı hat, yanlış beyan: Ticari eşyada GK m.235/1 uygulanır (Genelge m.2). Genelge, ticari olmayan eşyanın yanlış beyanını ayrıca düzenlemez; tereddütte amire danış.'))
+  + BOLUM('Yeşil hattan geçmenin hukuki anlamı',
+    P('Yolcu, yeşil hattan geçmekle “Gümrüğe tabi eşyam yoktur” demiş sayılır (2014/2 sayılı Genelge m.1). Bu, başka bir tasarruf yoluyla beyandır; hat sisteminin çalışmadığı kapıdan beyansız geçiş de böyledir (GY m.178/1). Muafiyet kapsamındaki eşya için ayrıca beyan gerekmez.'),
+    P('Şartlar sağlanıyorsa eşya gümrüğe sunulmuş, beyannamesi tescil edilmiş ve eşya teslim edilmiş kabul edilir (GY m.178/2). Şartlar GY m.175, 176, 177’dedir; yolcunun getirdiği eşyada ilk şart, eşyanın ticari mahiyette olmamasıdır.'),
+    P('Kontrolde muafiyet dışı eşya çıkarsa beyana aykırılık doğar ve cezai işlem yapılır (GY m.178/3): eşya ticari miktar ve mahiyetteyse veya ithali yasaksa 5607 m.6/4, ticari değilse GK m.235/3 uygulanır.'))
+  + BOLUM('Kişisel ve hediyelik eşya kapsamı dışında kalma nasıl belirlenir?',
+    P('Eşyaya şu sırayla bakılır:'),
+    L('Ek-9 listesinde mi? Listedeki eşya, yazılı miktara kadar muaftır (Karar m.58/1, m.60/1); kıymetine bakılmaz (Genelge m.1). Miktarı aşan kısım kapsam dışıdır. Tütün ve alkol muafiyeti 18 yaşın altındaki yolculara uygulanmaz (Karar m.60/2).',
+      'Listede yoksa ticari mi? Ticari miktar ve mahiyetteki eşya muafiyete girmez (Karar m.59/1).',
+      'Ticari değilse kıymeti ne kadar? Yolcu başına toplam 430 Avro’ya, 15 yaşından küçüklerde 150 Avro’ya kadar muaftır (Karar m.61/1); aşan kısım kapsam dışıdır (Karar m.63/1).'),
+    P('Transit yolcu bu hediyelik eşya muafiyetinden yararlanamaz (Karar m.59/1). Kara kapısından girenler muafiyeti ayda en fazla 10 kez kullanabilir (Karar m.59/2). Cep telefonu Ek-9 (B) listesindedir; Bakanlık açıklamasına göre hediyelik eşya olarak getirilemez.'))
+  + BOLUM('Ticari miktar ve mahiyet neden önemlidir?',
+    P('Yeşil hatta beyana aykırı çıkan eşyada hangi kanunun uygulanacağını belirler (Genelge m.1):'),
+    L('Ticari değilse GK m.235/3: gümrük vergileri iki kat alınır, ödenirse eşya teslim edilir.', 'Ticariyse 5607 m.6/4: eşyaya el konulur (5607 m.9/2) ve olay Cumhuriyet savcılığına bildirilir. Eşya sahibine iade edilemez (5607 m.16/1).'),
+    P('Mevzuatta sabit bir adet eşiği yoktur; ticari olmadığına kanaat getirecek olan gümrük idaresidir (GY m.169/1-a). Kanaatini gerekçesiyle yaz; “Ticari mi, Kişisel mi?” sekmesi göstergeleri sıralar.'))
+  + BOLUM('Başkasına ait eşya',
+    P('Başkasına ait eşyayı kendi eşyasıymış gibi göstermek, GK m.235/3’teki ikinci fiildir. Eşyanın kime ait olduğunu ve neden getirildiğini yolcuya sor, cevabını tutanağa yaz.'),
+    P('Eşya ticari miktar ve mahiyetteyse ve beyana aykırı çıktıysa 5607 m.6/4 değerlendirilir. Yolcu eşyanın başkasına ait olduğunu baştan söylediyse bu fiil oluşmaz; eşyanın muafiyeti ve ticari niteliği ayrıca incelenir.'))
+  + BOLUM('İki kat vergi nasıl hesaplanır, hangi vergiler dahildir?',
+    P('Kıymet ne olursa olsun İthalat Rejimi Kararı’na ekli listelerdeki oranlar esas alınır (Genelge m.3). Karar m.62/4’teki tek ve maktu vergi kullanılmaz.'),
+    L('GV ve İGV: CIF kıymet üzerinden.', 'ÖTV: CIF + GV + İGV üzerinden.', 'KDV: CIF + GV + İGV + ÖTV üzerinden.', 'Toplam iki ile çarpılır (GK m.235/3).'),
+    P('Kanuna göre “gümrük vergileri”, eşyaya uygulanan ithalat vergilerinin tümüdür (GK m.3/8-a); ithalat vergileri, gümrük vergisi ile eş etkili vergiler ve mali yüklerdir (GK m.3/9-a). Uygulamada dört vergi de iki kat alınır. KDV ve ÖTV’nin bu tanıma girip girmediği doktrinde tartışıldığından “Vergi Hesabı” sekmesi yalnız GV + İGV’nin iki katını da gösterir.'))
+  + BOLUM('Ödeme yapılırsa ve yapılmazsa',
+    L('Ödenirse eşya sahibine teslim edilir (GK m.235/3). Teslimde diğer mevzuattan doğan kısıtlamalar, örneğin uygunluk belgesi, aranmaz (Karar m.112, Genelge m.4).',
+      'Ödenmezse eşya gümrüğe terk edilmiş sayılır (GK m.235/3). Üç aylık ambar süresi (GK m.48/2) uygulanmaz (Genelge m.5); eşya tasfiye edilir (GK m.177/1-l).'))
+  + BOLUM('Terk edilmiş sayılma hangi şartlarda gerçekleşir?',
+    P('GK m.235/3’e göre iki şart birlikte aranır: fıkradaki fiil tespit edilmiş olmalı ve iki kat gümrük vergileri ödenmemiş olmalı. Yolcunun ayrıca terk dilekçesi vermesi gerekmez.'),
+    P('Memur verginin hesabını, yolcuya bildirildiğini ve ödenmediğini tutanağa yazar. Eşya ambara alınmaz (Genelge m.5), tasfiyeye gider (GK m.177/1-l).'),
+    P('Bu, yolcunun kendi isteğiyle yaptığı gönüllü terkten (GK m.164/1) farklıdır; ayrıntısı “Terk ve Ambar” sekmesinde.'))
+  + BOLUM('235/3 ile 235/1 farkı',
+    L('GK m.235/3: Yolcunun beyana aykırı, ticari olmayan eşyası içindir. Gümrük vergileri iki kat alınır, eşya teslim edilir.',
+      'GK m.235/1-a: Serbest dolaşıma giriş beyanında, eşyanın ithali genel düzenleyici idari işlemle yasaksa gümrüklenmiş değerin dört katı idari para cezası verilir.',
+      'GK m.235/1-c: Eşya izne veya belgeye tabi olduğu hâlde değilmiş ya da belge alınmış gibi beyan edilirse gümrüklenmiş değerin iki katı idari para cezası verilir.'),
+    P('Yolcuda 235/1, kırmızı hatta yanlış beyan edilen ticari eşyada ve idari işlemle yasaklanmış eşyada uygulanır (Genelge m.2).'))
+  + BOLUM('235/3 ile 5607 m.6/4 nerede ayrılır?',
+    P('İkisinde de eşyanın yolcunun beyanına aykırı çıkması aranır; ayrımı eşyanın niteliği yapar (Genelge m.1).'),
+    L('Ticari miktar ve mahiyette değilse GK m.235/3: vergiler iki kat alınır, eşya teslim edilir.', 'Ticari mahiyetteyse veya ithali ya da ihracı yasaksa 5607 m.6/4: kaçakçılık suçlarını düzenleyen 5607 m.3 uygulanır.'),
+    P('Başkasının eşyasını kendi eşyası gibi gösterme yalnız 235/3’te ayrıca sayılmıştır. Ticari mahiyette tereddüt varsa kendiliğinden adli işlem başlatma; gerekçeni yaz ve amirine danış.'))
   + BOLUM('Örnek olaylar', P('Yeşil hatta ikinci telefon (y1), başkasının bilgisayarı (y14), verginin ödenmemesi (y16), tek başına 1500 Avro’yu aşan çanta (y25), hat sistemi olmayan kapı (y39): “Örnek Olaylar” sekmesi.'))
   + `<div class="panel uyari-aciklayici"><strong>Karıştırılmaması gerekenler:</strong> 235/3’teki iki kat vergi (1) sıradan ithalat vergisi hesabı değildir; (2) 235/1 veya 241 gibi idari para cezası değildir; (3) ceza soruşturması değildir. Yargı kararları bu sürümde işlenmedi; güncel yorumda tereddüt varsa üst birime danışılmalı.</div>`;
 
 // ---------- 5607 rehberi ----------
-$('#k5607').innerHTML = `<div class="panel"><h2>5607 sayılı Kanun ve yolcu</h2><p>Yolcuların beyanlarına aykırı olarak üzerlerinde, eşyası arasında veya taşıma araçlarında çıkan eşyanın ticari mahiyette veya ithali ya da ihracının yasak olması hâlinde 3. madde uygulanır (m.6/4). Suçun unsurları oluşmadan adli işlem önerilmez; değerlendirme yetkili personel ve Cumhuriyet savcılığınındır.</p><p class="iliski"><span>Dayanak:</span> ${refler(['k5607:m.6/4', 'k5607:m.3/1', 'k5607:m.3/7', 'k5607:m.3/10', 'k5607:m.9/2', 'k5607:m.11/1', 'k5607:m.16/1', 'k5607:m.20'])}</p></div>
+$('#k5607').innerHTML = `<div class="panel"><h2>5607 sayılı Kanun ve yolcu</h2>${P('Yolcunun beyanına aykırı olarak üzerinde, eşyası arasında veya taşıma aracında çıkan eşya ticari mahiyetteyse ya da ithali veya ihracı yasaksa, kaçakçılık suçlarını düzenleyen 5607 m.3 uygulanır (5607 m.6/4). Eşya ticari ve yasak değilse yaptırım GK m.235/3’tür (Genelge m.1).')}${P('Memur suç hükmü vermez: olayı, eşyayı ve delilleri tespit eder. Suçun oluşup oluşmadığını Cumhuriyet savcılığı ve mahkeme değerlendirir.')}<p class="iliski"><span>Dayanak:</span> ${refler(['k5607:m.6/4', 'k5607:m.3/1', 'k5607:m.3/7', 'k5607:m.3/10', 'k5607:m.9/2', 'k5607:m.11/1', 'k5607:m.16/1', 'k5607:m.20'])}</p></div>
   <div class="sss-kat" id="senaryo-sec" role="group" aria-label="Senaryo">${SENARYOLAR.map(s => `<button type="button" data-senaryo="${s.id}" aria-pressed="false">${s.id}. ${esc(s.ad)}</button>`).join('')}</div>
   <div id="senaryo-sonuc" aria-live="polite"></div>`;
 $('#senaryo-sec').addEventListener('click', e => {
   const b = e.target.closest('[data-senaryo]'); if (!b) return;
   $('#senaryo-sec').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   const a = adliDegerlendirme(b.dataset.senaryo);
-  const L = l => `<ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const L = l => `<ul>${l.map(x => `<li>${A(x)}</li>`).join('')}</ul>`;
   $('#senaryo-sonuc').innerHTML = `<article class="panel sonuc-kutu s-${a.adli === true ? 'uygun-degil' : a.adli ? 'istisna' : 'uygun'}"><p class="sonuc-baslik">${esc(a.id + '. ' + a.ad)}</p>
-    <p><strong>Uygulanacak hüküm:</strong> ${esc(a.hukum)}</p><p>${esc(a.aciklama)}</p>
+    <p><strong>Uygulanacak hüküm:</strong> ${A(a.hukum)}</p><p>${A(a.aciklama)}</p>
     <h3>Tespit edilen fiil</h3><p>${esc(a.fiil)}</p><h3>İlgili kanun hükmü</h3><p class="iliski">${refler(a.dayanak)}</p>
     <h3>Suç unsurlarına ilişkin değerlendirme</h3>${L(a.unsurlar)}<h3>Somut deliller</h3>${L(a.deliller)}<h3>Eksik araştırmalar</h3>${L(a.eksik)}
-    <h3>Korunması gereken deliller</h3>${L(a.korunacak)}<h3>Yetkili birime bildirim</h3><p>${esc(a.bildirim)}</p>
-    <h3>Muhafaza veya el koyma usulü</h3><p>${esc(a.usul)}</p><h3>İlgili tutanaklar</h3>${L(a.tutanaklar)}<h3>Yetkili makam ve usul şartları</h3><p>${esc(a.makam)}</p>
+    <h3>Korunması gereken deliller</h3>${L(a.korunacak)}<h3>Yetkili birime bildirim</h3><p>${A(a.bildirim)}</p>
+    <h3>Muhafaza veya el koyma usulü</h3><p>${A(a.usul)}</p><h3>İlgili tutanaklar</h3>${L(a.tutanaklar)}<h3>Yetkili makam ve usul şartları</h3><p>${A(a.makam)}</p>
     <h3>Birbirinden ayrı işlemler</h3>${L(a.ayrimlar)}</article>`;
 });
 
 // ---------- Terk ve ambar ----------
-$('#terk').innerHTML = `<div class="panel"><h2>${esc(TERK.baslik)}</h2><p>Dört işlem birbirinden ayrıdır ve her biri kendi dayanağına bağlıdır. Gönüllü terk yolcunun isteğine, terk edilmiş sayılma kanundaki şarta, ambar yolcunun talebine, el koyma suç şüphesine dayanır.</p></div>`
+$('#terk').innerHTML = `<div class="panel"><h2>${esc(TERK.baslik)}</h2>${P('Dört işlem birbirinden ayrıdır ve her birinin dayanağı farklıdır:')}${L('Gönüllü terk: Yolcu eşyayı kendi isteğiyle bırakır (GK m.164/1).', 'Terk edilmiş sayılma: 235/3’teki iki kat vergi ödenmeyince kanun gereği doğar (GK m.235/3).', 'Ambara alma: Yolcu eşyayı sonra almak üzere bırakır (GK m.48/2).', 'El koyma: Kaçak eşya tespit edilince yapılır (5607 m.9/2).')}</div>`
   + TERK.islemler.map(t => `<details class="sss-madde"><summary>${esc(t.ad)}</summary>
-    <p><strong>Hukuki niteliği:</strong> ${esc(t.nitelik)}</p>
-    <p><strong>Uygulanabildiği durumlar:</strong></p><ul>${t.uygulanir.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    <p><strong>Uygulanamayacağı durumlar:</strong></p><ul>${t.uygulanmaz.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    <p><strong>Gereken belgeler:</strong></p><ul>${t.belgeler.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    <p><strong>İşlem sırası:</strong></p><ol>${t.sira.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-    <p><strong>Vergi ve kıymet ilişkisi:</strong> ${esc(t.vergi)}</p><p><strong>Sonraki aşama:</strong> ${esc(t.sonraki)}</p>
+    <p><strong>Hukuki niteliği:</strong> ${A(t.nitelik)}</p>
+    <p><strong>Uygulanabildiği durumlar:</strong></p><ul>${t.uygulanir.map(x => `<li>${A(x)}</li>`).join('')}</ul>
+    <p><strong>Uygulanamayacağı durumlar:</strong></p><ul>${t.uygulanmaz.map(x => `<li>${A(x)}</li>`).join('')}</ul>
+    <p><strong>Gereken belgeler:</strong></p><ul>${t.belgeler.map(x => `<li>${A(x)}</li>`).join('')}</ul>
+    <p><strong>İşlem sırası:</strong></p><ol>${t.sira.map(x => `<li>${A(x)}</li>`).join('')}</ol>
+    <p><strong>Vergi ve kıymet ilişkisi:</strong> ${A(t.vergi)}</p><p><strong>Sonraki aşama:</strong> ${A(t.sonraki)}</p>
     <p class="iliski"><span>Mevzuat:</span> ${refler(t.dayanak)}</p></details>`).join('')
   + `<p class="muted">Örnek olaylar: gönüllü terk (y15), terk edilmiş sayılma (y16), ambar (y17), ambar süresinin dolması (y35), el koyma (y3, y11).</p>`;
 
@@ -329,9 +372,9 @@ $('#sss-kat').addEventListener('click', e => { const b = e.target.closest('[data
 $('#sss-q').addEventListener('input', () => sssCiz());
 const katla = s => s.toLocaleLowerCase('tr-TR');
 const soruHtml = s => `<details class="sss-madde" id="sss-${s.id}"><summary>${esc(s.s)}</summary>
-  <p><strong>Kısa cevap:</strong> ${esc(s.c)}</p>
+  <p><strong>Kısa cevap:</strong> ${A(s.c)}</p>
   <p class="iliski"><span>Hukuki dayanak:</span> ${s.d.length ? refler(s.d) : '—'}${s.k ? ` <span class="etiket-aciklayici">Bakanlık açıklaması: ${esc(s.k)}</span>` : ''}</p>
-  <p><strong>İstisnalar:</strong> ${esc(s.i)}</p><p><strong>Memurun yapacağı işlem:</strong> ${esc(s.m)}</p><p class="ornek"><strong>Örnek:</strong> ${esc(s.o)}</p></details>`;
+  <p><strong>İstisnalar:</strong> ${A(s.i)}</p><p><strong>Memurun yapacağı işlem:</strong> ${A(s.m)}</p><p class="ornek"><strong>Örnek:</strong> ${A(s.o)}</p></details>`;
 function sssCiz() {
   const q = katla($('#sss-q').value.trim());
   const list = SORULAR.filter(s => (!sssKat || s.kat === sssKat) && (!q || katla(s.s + ' ' + s.c + ' ' + s.i + ' ' + s.m).includes(q)));
@@ -353,7 +396,7 @@ $('#olay-liste').addEventListener('click', e => {
   const kutu = art.querySelector('.olay-cevap'); kutu.hidden = false;
   kutu.innerHTML = `<p class="sonuc-baslik">${sec.length ? (tam ? 'Doğru.' : 'Değerlendirme farklı.') : ''} ${esc(o.dogru.map(k => ISLEMLER[k]).join(' · '))}</p>
     ${o.kesin ? '' : '<p class="uyari">Bu olayın sonucu yoruma veya eksik olguya bağlıdır; tek cevap dayatılmaz.</p>'}
-    <p>${esc(o.aciklama)}</p><p><strong>İşlem basamakları:</strong></p><ol>${o.adimlar.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="iliski"><span>Dayanak:</span> ${refler(o.dayanak)}</p>`;
+    <p>${A(o.aciklama)}</p><p><strong>İşlem basamakları:</strong></p><ol>${o.adimlar.map(x => `<li>${A(x)}</li>`).join('')}</ol><p class="iliski"><span>Dayanak:</span> ${refler(o.dayanak)}</p>`;
 });
 $('#test-liste').innerHTML = TEST.map((q, i) => `<article class="panel olay"><h3>${esc(q.s)}</h3><fieldset><legend class="sr">Cevap</legend>${karistir([q.d, ...q.y], i).map(c => `<label class="secenek"><input type="radio" name="t${i}" value="${esc(c)}"> ${esc(c)}</label>`).join('')}</fieldset>
   <button type="button" class="cevap" data-test="${i}">Cevabı göster</button><div class="olay-cevap" hidden></div></article>`).join('');
@@ -381,17 +424,17 @@ function katmanAc(kid, acik) {
       <dt>Yürürlük</dt><dd>${t.yururluk ? trTarih(t.yururluk) + (t.yururlukDayanak ? ' (' + esc(t.yururlukDayanak) + ')' : '') : 'Metnin yürürlük maddesine bak'}</dd>${t.degisiklik ? `<dt>Son değişiklik</dt><dd>${trTarih(t.degisiklik)}</dd>` : ''}<dt>Son kontrol</dt><dd>${trTarih(t.kontrol ?? KONTROL)}</dd>
       <dt>Resmî metin</dt><dd><a href="${esc(d.url)}" target="_blank" rel="noopener">Kaynağı aç</a></dd></dl>
       ${d.maddeler.map(m => `<details class="madde" id="${maddeId(d, m)}"${d.id === rd && m.no === rm ? ' open' : ''}><summary><b>${esc(m.no)}</b> ${esc(kisalt(m.ozet, 90))}</summary><p>${esc(m.ozet)}</p>
-        ${m.muayene ? `<div class="muayene"><strong>Muayenede nasıl uygulanır?</strong><p>${esc(m.muayene)}</p></div>` : ''}${m.ornek ? `<p class="ornek"><strong>Örnek:</strong> ${esc(m.ornek)}</p>` : ''}
+        ${m.muayene ? `<div class="muayene"><strong>Muayenede nasıl uygulanır?</strong><p>${A(m.muayene, d.id)}</p></div>` : ''}${m.ornek ? `<p class="ornek"><strong>Örnek:</strong> ${esc(m.ornek)}</p>` : ''}
         ${m.ust?.length ? `<p class="iliski"><span>Üst norm:</span> ${refler(m.ust)}</p>` : ''}${m.alt?.length ? `<p class="iliski"><span>Alt norm, uygulama:</span> ${refler(m.alt)}</p>` : ''}${resmiMetinKutusu(d.id + ':' + m.no)}</details>`).join('')}</article>`; }).join('');
 }
 function goster(ref) {
-  const b = maddeBul(ref); if (!b) return;
-  sekme('mevzuat'); katmanAc(b.duzenleme.katman, ref);
+  const b = atifKaydi(ref); if (!b) return;
+  sekme('mevzuat'); katmanAc(b.duzenleme.katman, b.madde ? b.duzenleme.id + ':' + b.madde.no : ref);
   const el = b.madde ? document.getElementById(maddeId(b.duzenleme, b.madde)) : $('#katman-ayrinti');
   el?.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 piramitCiz(); katmanAc('kanun');
-$('#celiskiler').insertAdjacentHTML('beforeend', CELISKILER.map(c => `<div class="celiski"><h3>${esc(c.konu)}</h3><p><strong>Bir kaynak:</strong> ${esc(c.a)}</p><p><strong>Diğer kaynak:</strong> ${esc(c.b)}</p><p><strong>Bu sitedeki tercih:</strong> ${esc(c.karar)}</p></div>`).join(''));
+$('#celiskiler').insertAdjacentHTML('beforeend', CELISKILER.map(c => `<div class="celiski"><h3>${esc(c.konu)}</h3><p><strong>Bir kaynak:</strong> ${A(c.a)}</p><p><strong>Diğer kaynak:</strong> ${A(c.b)}</p><p><strong>Bu sitedeki tercih:</strong> ${A(c.karar)}</p></div>`).join(''));
 $('#ara-form').addEventListener('submit', e => {
   e.preventDefault(); const r = ara($('#ara-q').value, SORULAR);
   $('#ara-sonuc').innerHTML = !r.maddeler.length && !r.sorular.length ? '<p class="muted">Sonuç yok.</p>'

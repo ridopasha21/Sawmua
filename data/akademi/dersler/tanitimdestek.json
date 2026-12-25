@@ -1,0 +1,299 @@
+{
+ "id": "tanitimdestek",
+ "ad": "Tanıtım Desteğine İlişkin Genelge (5973)",
+ "kisa": "Tanıtım Desteği",
+ "belge": "gen-5973-tanitim",
+ "aciklama": "Yurt dışı reklam ve tanıtımda birime ve markaya bağlı destek, desteklenmeyen giderler, başvuru. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "tanitim",
+   "ad": "Yurt dışı tanıtım desteği",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "11"
+   ],
+   "amac": "Birime bağlı ve marka tesciline bağlı tanıtımı ayırmak, desteklenmeyen giderleri bilmek.",
+   "anlatim": [
+    {
+     "b": "Amaç",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Türkiye’de üretilen ürünün yurt dışında tanınması istenir. Reklam, tanıtım ve pazarlama giderinin bir bölümü karşılanır."
+     ]
+    },
+    {
+     "b": "Kim yararlanır?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Şirket başvurudan en az 1 yıl önce kurulmuş olmalıdır. Tanıtımı yurt dışındaki bağlı şirketi de yapabilir; destek ortaklık oranına göre hesaplanır.",
+      "Marka önce Türkiye’de tescil başvurusu yapılmış ve tescil edilmiş olmalıdır."
+     ],
+     "ornek": "Markasını önce İtalya’da, sonra Türkiye’de tescil ettiren şirket bu markayla destek alamaz."
+    },
+    {
+     "b": "Birime mi, markaya mı bağlı?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Desteklenen yurt dışı birimi olan şirketin tanıtımı birime bağlıdır. Birimi olmayan ama tescilli markası olan şirketin tanıtımı markaya bağlıdır.",
+      "Aynı ülkede ikisinden birden yararlanılmaz."
+     ]
+    },
+    {
+     "b": "Süre ve hesap",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Dört yıllık süre ilk ödenen desteğin ödeme belgesi tarihiyle başlar ve ara verilse de işler.",
+      "Yıllık destek o ülkeye yapılan ihracatın yarısını geçemez."
+     ],
+     "ornek": "İnternet reklamı üç ülkede yayımlanmışsa bunlardan birinde marka tescili ya da başvurusu bulunması yeterlidir."
+    },
+    {
+     "b": "Desteklenmeyen giderler",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Ulaşım, konaklama, yemek, malzemenin nakliyesi, Türkçe tanıtım ve yurt içine yönelik tanıtım desteklenmez.",
+      "Yapım gideri, tanıtımın yurt dışında yayımlandığı gösterilirse desteklenir."
+     ],
+     "ornek": "Frankfurt’ta Türkçe yayın yapan radyodaki reklam desteklenmez."
+    },
+    {
+     "b": "Başvuru",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Malzemenin yurt dışına çıktığı belgelenir. Başvuru, ödeme belgesinden sonra 6 ay içinde ihracatçı birliğine yapılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Yurt dışına yönelik tanıtım desteklenir; yurt içine yönelik olan desteklenmez.",
+    "Aynı ülke için iki tanıtım türünden yalnız birinden yararlanılır.",
+    "Destek süresi 4, başvuru süresi 6 aydır: biri yıl, öbürü ay olarak."
+   ],
+   "sinav": [
+    "İlk tescili yurt içinde yapılmamış marka desteklenmez (m.4).",
+    "Türkçe yapılan tanıtım desteklenmez (m.7).",
+    "Tanıtım malzemesi bedelsiz ihracatla ya da iz bedeliyle gönderilir (m.7).",
+    "Geçici mağaza giderleri en çok 3 ay için kurulan mağazada desteklenir (m.7).",
+    "E-ticaret deposu birime bağlı tanıtımdan yararlandırmaz (m.5).",
+    "Yıllık destek ilgili ülkeye ihracatın yarısını geçemez (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Yurt dışında desteklenen birimi olan şirketin tanıtımı birime bağlıdır. Birimi olmayan şirket, yurt içinde tescilli markasına dayanır."
+    },
+    {
+     "m": "7",
+     "p": "Destek yabancı alıcıya ulaşmak içindir. Yurt dışında da olsa Türkçe yayın yapan organdaki reklam bu amaca uymaz."
+    },
+    {
+     "m": "7",
+     "p": "Malzemenin gerçekten yurt dışına çıktığı gümrük beyannamesi ya da kargo belgesiyle gösterilir. Yolcu beraberi numune formu da kullanılabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki tanıtım türü",
+     "basliklar": [
+      "Ölçüt",
+      "Birime bağlı",
+      "Marka tesciline bağlı"
+     ],
+     "satirlar": [
+      [
+       "Dayanak",
+       "Desteklenen yurt dışı birimi",
+       "Yurt içi marka tescil belgesi"
+      ],
+      [
+       "Birim kapanırsa",
+       "Sona erer",
+       "Koşulları varsa buna geçilir"
+      ],
+      [
+       "Aynı ülkede",
+       "İkisinden biri seçilir",
+       "İkisinden biri seçilir"
+      ]
+     ]
+    },
+    {
+     "ad": "Desteklenir mi?",
+     "basliklar": [
+      "Gider",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Yabancı dergide İngilizce reklam",
+       "Evet"
+      ],
+      [
+       "Yurt dışında Türkçe yayın yapan kanalda reklam",
+       "Hayır"
+      ],
+      [
+       "Tanıtım malzemesinin nakliyesi",
+       "Hayır"
+      ],
+      [
+       "Üç ayı aşmayan geçici mağaza",
+       "Evet"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "4",
+     "alinti": "tanıtım desteklerinin sadece birinden yararlanılabilir",
+     "anlam": "Tek tür."
+    },
+    {
+     "m": "4",
+     "f": "7",
+     "alinti": "İlk tescili yurt içinde gerçekleşmemiş markalar bu Genelge kapsamında desteklenmez",
+     "anlam": "Marka."
+    },
+    {
+     "m": "7",
+     "f": "5",
+     "alinti": "en fazla 3 ay için kurulan",
+     "anlam": "Geçici mağaza."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "ödeme belgesi tarihinden itibaren 6 ay içerisinde",
+     "anlam": "Başvuru."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tanitimdestek-tanitim-k1",
+     "deste": "kavram",
+     "on": "Birimi olmayan şirket hangi tanıtım türüne dayanır?",
+     "arka": "Marka tesciline bağlı tanıtıma",
+     "m": "5"
+    },
+    {
+     "id": "tanitimdestek-tanitim-k2",
+     "deste": "kavram",
+     "on": "Türkçe tanıtım desteklenir mi?",
+     "arka": "Hayır",
+     "m": "7"
+    },
+    {
+     "id": "tanitimdestek-tanitim-k3",
+     "deste": "sure",
+     "on": "Destek süresi kaç yıldır?",
+     "arka": "4 yıl",
+     "m": "6"
+    },
+    {
+     "id": "tanitimdestek-tanitim-k4",
+     "deste": "sure",
+     "on": "Başvuru süresi kaç aydır?",
+     "arka": "6 ay",
+     "m": "8"
+    },
+    {
+     "id": "tanitimdestek-tanitim-k5",
+     "deste": "sure",
+     "on": "Geçici mağaza en çok kaç aylıktır?",
+     "arka": "3 ay",
+     "m": "7"
+    },
+    {
+     "id": "tanitimdestek-tanitim-k6",
+     "deste": "kavram",
+     "on": "Tanıtım malzemesi nasıl gönderilir?",
+     "arka": "Bedelsiz ihracatla ya da iz bedeliyle",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi tanıtım türü?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Desteklenen yurt dışı birimi var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "Birime bağlı tanıtım.",
+      "m": "5"
+     },
+     "c": {
+      "soru": "Yurt içi marka tescili var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Marka tesciline bağlı tanıtım.",
+      "m": "5"
+     },
+     "e": {
+      "sonuc": "Bu destekten yararlanılamaz.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Birim varsa birime, yoksa markaya bağlan."
+    },
+    {
+     "tip": "sayı",
+     "metin": "4 yıl destek, 6 ay başvuru, 3 ay geçici mağaza."
+    }
+   ],
+   "tuzak": [
+    "Yurt dışında yapılması yetmez; tanıtım yabancı pazara yönelik olmalıdır.",
+    "Nakliye gideri tanıtım giderine girmez.",
+    "Marka devredilirse yeni sahibe ek süre doğmaz."
+   ]
+  }
+ ]
+}

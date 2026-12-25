@@ -1,0 +1,557 @@
+{
+ "id": "5429",
+ "ad": "5429 sayılı Türkiye İstatistik Kanunu",
+ "kisa": "Türkiye İstatistik Kanunu",
+ "belge": "1.5.5429",
+ "aciklama": "Resmî İstatistik Programı, veri verme yükümlülüğü ve istatistikî gizlilik.",
+ "konular": [
+  {
+   "id": "program",
+   "ad": "Resmî istatistik nasıl üretilir?",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "9",
+    "11",
+    "12"
+   ],
+   "amac": "Resmî İstatistik Programını, hangi istatistiğin resmî sayıldığını ve kurumların görevini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Resmî istatistik nedir?",
+     "m": [
+      "2",
+      "6"
+     ],
+     "p": [
+      "Bir sayının resmî istatistik olması için TÜİK ya da Programda görevli kurum tarafından üretilmiş olması gerekir. Kurumun kamu kurumu olması tek başına yetmez.",
+      "Dış ticaret istatistikleri buna örnektir. Kurumlar kendi kayıtlarından veri verir, sonuç Programdaki esaslara göre yayımlanır."
+     ],
+     "ornek": "Bir bakanlık, Programda olmayan bir konuda anket yaptı. Sonuç yararlı olabilir ama resmî istatistik değildir."
+    },
+    {
+     "b": "Program",
+     "m": [
+      "3",
+      "5"
+     ],
+     "p": [
+      "Program beş yıllıktır. Hangi istatistiğin hangi amaçla, yöntemle, sıklıkla ve kim tarafından üretileceğini gösterir.",
+      "TÜİK Başkanlığı hazırlar, Cumhurbaşkanı kararıyla yürürlüğe girer. Kurumların görevi de bu günde başlar. Her yıl izleme raporu yayımlanır."
+     ],
+     "dikkat": "Program değişikliği de Cumhurbaşkanı kararıyla yapılır ve Resmî Gazete’de yayımlanır."
+    },
+    {
+     "b": "İlkeler",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Kanun altı ilke sayar: güvenilirlik, tutarlılık, tarafsızlık, istatistikî gizlilik, güncellik ve şeffaflık.",
+      "Kullanılan yöntem kamuoyuna açıklanır. Böylece okuyan kişi sayının nasıl bulunduğunu denetleyebilir."
+     ]
+    },
+    {
+     "b": "Kurumların görevi",
+     "m": [
+      "9",
+      "11"
+     ],
+     "p": [
+      "Kurumlar topladıkları kayıtları resmî istatistik için ücret istemeden TÜİK’e verir ya da erişimine açar.",
+      "Tanımlar ortak olmalıdır; yoksa iki kurumun sayısı karşılaştırılamaz. Bu yüzden TÜİK sınıflamaları kullanılır veya kurumun sınıflaması bunlara çevrilir."
+     ],
+     "ornek": "Bir kurum ülkeleri kendi kodlarıyla izliyor. Bu kodları TÜİK sınıflamasına çevirecek tabloyu da hazırlar."
+    },
+    {
+     "b": "Sonuçların açıklanması",
+     "m": [
+      "12",
+      "6"
+     ],
+     "p": [
+      "Sonuçlar ilan edilen tarihte herkese aynı anda açılır. Yayımdan önce bir makama ya da kişiye verilmesi yasaktır.",
+      "Özel araştırma şirketi sonucunu basında açıklıyorsa araştırmanın kapsamını, örneklemini, yöntemini ve zamanını da açıklar."
+     ],
+     "dikkat": "Yayım öncesi bilgi yasağında üst makamlar için de istisna yoktur."
+    }
+   ],
+   "temel": [
+    "Resmî istatistik, TÜİK’in ya da Programda görevli kurumun ürettiği istatistiktir.",
+    "Program beş yıllıktır ve Cumhurbaşkanı kararıyla yürürlüğe girer.",
+    "Sonuç herkese aynı anda ve eşit şartlarda sunulur."
+   ],
+   "sinav": [
+    "Programı TÜİK Başkanlığı, İstatistik Konseyinin görüşünü alarak hazırlar (m.3).",
+    "Program, Cumhurbaşkanı kararının Resmî Gazete’de yayımlanmasıyla yürürlüğe girer (m.3).",
+    "Programda yer almayan çalışma resmî istatistik sayılmaz (m.6).",
+    "Kurumlar idari kayıtlarını ücret istemeden TÜİK’e açar (m.9).",
+    "Kurumlar TÜİK’in tanım ve sınıflamalarını kullanır (m.11).",
+    "Yayımlanmadan önce sonuç hiçbir kişi veya makama verilmez (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "İlkeler altı tanedir: güvenilirlik, tutarlılık, tarafsızlık, istatistikî gizlilik, güncellik ve şeffaflık."
+    },
+    {
+     "m": "6",
+     "p": "Özel anket şirketi sonucunu açıklayabilir ama kapsamını, örneklemini, yöntemini ve zamanını da açıklamak zorundadır."
+    },
+    {
+     "m": "11",
+     "p": "Kurum kendi sınıflamasını kullanacaksa bunun TÜİK sınıflamasına çevrilebilmesini sağlar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Resmî istatistik mi?",
+     "basliklar": [
+      "Çalışma",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "TÜİK’in Program kapsamındaki çalışması",
+       "Resmî istatistik"
+      ],
+      [
+       "Bakanlığın Programda görevli olduğu çalışma",
+       "Resmî istatistik"
+      ],
+      [
+       "Bakanlığın Programda bulunmayan çalışması",
+       "Resmî istatistik değil"
+      ],
+      [
+       "Özel şirketin anketi",
+       "Resmî istatistik değil"
+      ]
+     ]
+    },
+    {
+     "ad": "Sayım ile örnekleme",
+     "basliklar": [
+      "Yöntem",
+      "Kimden veri alınır?"
+     ],
+     "satirlar": [
+      [
+       "Sayım",
+       "İlgili bütün birimlerden"
+      ],
+      [
+       "Örnekleme",
+       "Kitleden seçilen birimlerden"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "3",
+     "alinti": "beş yıllık olarak hazırlanır ve Cumhurbaşkanlığına sunulur",
+     "anlam": "Süre."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "ücret talep etmeksizin Başkanlığa vermek veya kullanımına açmakla yükümlüdürler",
+     "anlam": "İdari veri."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "kullanıma açılmadan önce herhangi bir şahsa veya makama verilemez",
+     "anlam": "Eşitlik."
+    },
+    {
+     "m": "6",
+     "f": "4",
+     "alinti": "yapılan sayım veya araştırmalara ait sonuçlar resmî istatistik olarak kabul edilmez",
+     "anlam": "Resmî sayılmayan."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5429-program-k1",
+     "deste": "sure",
+     "on": "Program kaç yıllıktır?",
+     "arka": "Beş",
+     "m": "3"
+    },
+    {
+     "id": "5429-program-k2",
+     "deste": "makam",
+     "on": "Programı kim yürürlüğe koyar?",
+     "arka": "Cumhurbaşkanı",
+     "m": "3"
+    },
+    {
+     "id": "5429-program-k3",
+     "deste": "makam",
+     "on": "Programı kim hazırlar?",
+     "arka": "TÜİK Başkanlığı",
+     "m": "3"
+    },
+    {
+     "id": "5429-program-k4",
+     "deste": "kavram",
+     "on": "Bütün birimlerden veri toplamaya ne denir?",
+     "arka": "Sayım",
+     "m": "2"
+    },
+    {
+     "id": "5429-program-k5",
+     "deste": "kavram",
+     "on": "İdari veri kaç liraya verilir?",
+     "arka": "Ücretsiz",
+     "m": "9"
+    },
+    {
+     "id": "5429-program-k6",
+     "deste": "kavram",
+     "on": "Program dışı kurum çalışması nedir?",
+     "arka": "Resmî istatistik sayılmaz",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Programın yolu",
+    "adimlar": [
+     {
+      "ad": "Görüş",
+      "sure": "İstatistik Konseyi",
+      "ayrinti": "İstişarî görüş bildirir (m.3)."
+     },
+     {
+      "ad": "Hazırlık",
+      "sure": "TÜİK Başkanlığı",
+      "ayrinti": "Beş yıllık hazırlanır (m.3)."
+     },
+     {
+      "ad": "Karar",
+      "sure": "Cumhurbaşkanı",
+      "ayrinti": "Resmî Gazete’de yayımlanınca yürürlüğe girer (m.3)."
+     },
+     {
+      "ad": "İzleme",
+      "sure": "Her yıl",
+      "ayrinti": "Yıllık İzleme Raporu hazırlanır (m.3)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Programda yoksa resmî değildir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Beş yıllık program, altı ilke."
+    }
+   ],
+   "tuzak": [
+    "Kamu kurumunun yaptığı her istatistik kendiliğinden resmî istatistik olmaz.",
+    "İstatistik Konseyi Programı onaylamaz, görüş bildirir."
+   ]
+  },
+  {
+   "id": "gizli",
+   "ad": "Veri verme ve gizlilik",
+   "dk": 25,
+   "maddeler": [
+    "7",
+    "8",
+    "13",
+    "14",
+    "15",
+    "53",
+    "54"
+   ],
+   "amac": "Kimin veri vermek zorunda olduğunu ve istatistikî gizliliğin sınırını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Veri verme yükümlülüğü",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "TÜİK, istatistik için gerekli veriyi kişilerden, şirketlerden ve kurumlardan isteyebilir. Veri istenen biçimde, sürede, eksiksiz ve ücretsiz verilir.",
+      "TÜİK verinin doğruluğunu araştırabilir ve ek belge isteyebilir. Yükümlülük Anayasa’daki temel haklar çerçevesinde uygulanır."
+     ]
+    },
+    {
+     "b": "Üç kuralı",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Bir tabloda tek firmanın satırı varsa, sayı o firmanın sırrını açığa çıkarır. Bu yüzden hücrede üçten az birim varsa veri gizli sayılır.",
+      "Üç ya da daha fazla birim olsa bile biri veya ikisi hâkimse sonuç yine tahmin edilebilir; veri gizli kalır."
+     ],
+     "ornek": "Bir ildeki dört ithalatçıdan biri ithalatın yüzde 90’ını yapıyor. Hücrede dört firma olsa da veri gizlidir."
+    },
+    {
+     "b": "Gizli verinin kullanımı",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Gizli veri yalnız resmî istatistik için kullanılır. İdari, adli ve askerî makamlara verilmez, ispat aracı olmaz.",
+      "Bu kesinlik, insanların doğru bilgi vermesini sağlar. Kişi yazdığının vergi ya da ceza dosyasına girmeyeceğini bilir."
+     ],
+     "dikkat": "Yasak, görevli emekli olduktan sonra da sürer."
+    },
+    {
+     "b": "Bireysel veri ve araştırmacı",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Kimliği gösteren bölümler gizlenirse bireysel veri bilimsel araştırma için verilebilir. TÜİK Başkanlığının yazılı izni şarttır.",
+      "Veriyi alan araştırmacı onu başkasına veremez ve tek bir kişi ya da firmayı işaret eden sonuç yazamaz."
+     ]
+    },
+    {
+     "b": "Uyarı ve yaptırım",
+     "m": [
+      "15",
+      "53",
+      "54"
+     ],
+     "p": [
+      "Veriyi vermeyen veya eksik veren önce bir kez uyarılır, yedi gün içinde düzeltmesi istenir. Yine vermezse idari para cezası gündeme gelir.",
+      "Gizliliği çiğneyen kamu görevlisine ceza hükmü uygulanır. Zarar gören, tazminat isteyebilir ve ödenen tazminat kusurlu görevliye rücu edilir."
+     ],
+     "ornek": "Bir kişi anketteki bilgileri eksik verdi. Doğrudan ceza yazılmaz; önce uyarılır ve yedi gün süre tanınır."
+    }
+   ],
+   "temel": [
+    "İstenen veri eksiksiz, doğru ve ücretsiz verilir.",
+    "Gizli veri yalnız istatistik için kullanılır; mahkemeye bile verilmez.",
+    "Verinin sahibi yazılı onay verirse gizlilik kalkar."
+   ],
+   "sinav": [
+    "Tablo hücresindeki birim sayısı üçten azsa veri gizlidir (m.13).",
+    "Üç ve daha fazla birim olsa da bir veya iki birim hâkimse veri yine gizlidir (m.13).",
+    "Gizli veri ispat aracı olamaz (m.13).",
+    "Gizlilik yükümlülüğü görevden ayrıldıktan sonra da sürer (m.13).",
+    "Bireysel veri bilimsel araştırma için TÜİK Başkanlığının yazılı izniyle, kimlik gizlenerek verilebilir (m.14).",
+    "Veri vermeyen önce uyarılır ve yedi gün süre tanınır (m.54)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "TÜİK verilen bilginin doğruluğunu araştırabilir, ek belge isteyebilir."
+    },
+    {
+     "m": "13",
+     "p": "Herkese açık kaynaktan elde edilen veri gizli sayılmaz."
+    },
+    {
+     "m": "15",
+     "p": "Gizli verisi izinsiz açıklanan kişi maddi ve manevi zararını isteyebilir; kusurlu görevliye rücu edilir."
+    },
+    {
+     "m": "53",
+     "p": "Gizlilik yasağını çiğneyen kamu görevlisi Türk Ceza Kanunu’nun 258. maddesine göre cezalandırılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bu hücre gizli mi?",
+     "basliklar": [
+      "Hücredeki durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Bir ya da iki firma var",
+       "Gizli"
+      ],
+      [
+       "Dört firma var, biri hâkim",
+       "Gizli"
+      ],
+      [
+       "On firma var, hâkim olan yok",
+       "Gizli değil"
+      ],
+      [
+       "Firma yazılı onay verdi",
+       "Gizlilik kalkar"
+      ]
+     ]
+    },
+    {
+     "ad": "Bireysel veri kime verilir?",
+     "basliklar": [
+      "İsteyen",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Mahkeme veya savcılık",
+       "Gizli veri verilemez"
+      ],
+      [
+       "Vergi idaresi",
+       "Gizli veri verilemez"
+      ],
+      [
+       "Araştırmacı",
+       "Kimlik gizlenip yazılı izinle verilebilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "Başkanlığın belirleyeceği şekil, süre ve standartlarda eksiksiz ve doğru olarak ücretsiz vermekle yükümlüdür",
+     "anlam": "Yükümlülük."
+    },
+    {
+     "m": "13",
+     "f": "2",
+     "alinti": "herhangi bir hücresindeki istatistikî birim sayısının üçten az olması",
+     "anlam": "Üç kuralı."
+    },
+    {
+     "m": "13",
+     "f": "3",
+     "alinti": "istatistik amacı dışında kullanılamaz ve ispat aracı olamaz",
+     "anlam": "Kullanım yasağı."
+    },
+    {
+     "m": "14",
+     "f": "2",
+     "alinti": "bu verileri üçüncü şahıslara veremezler",
+     "anlam": "Bireysel veri."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5429-gizli-k1",
+     "deste": "sayi",
+     "on": "Hücrede kaçtan az birim varsa veri gizlidir?",
+     "arka": "Üçten az",
+     "m": "13"
+    },
+    {
+     "id": "5429-gizli-k2",
+     "deste": "kavram",
+     "on": "Gizli veri mahkemede delil olur mu?",
+     "arka": "Hayır",
+     "m": "13"
+    },
+    {
+     "id": "5429-gizli-k3",
+     "deste": "sure",
+     "on": "Uyarılan kişiye kaç gün verilir?",
+     "arka": "Yedi",
+     "m": "54"
+    },
+    {
+     "id": "5429-gizli-k4",
+     "deste": "kavram",
+     "on": "Gizliliği ne kaldırır?",
+     "arka": "Birimin yazılı onayı",
+     "m": "13"
+    },
+    {
+     "id": "5429-gizli-k5",
+     "deste": "makam",
+     "on": "Bireysel veri için izni kim verir?",
+     "arka": "TÜİK Başkanlığı, yazılı",
+     "m": "14"
+    },
+    {
+     "id": "5429-gizli-k6",
+     "deste": "kavram",
+     "on": "Veri ücretli mi verilir?",
+     "arka": "Hayır, ücretsiz",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hücredeki veri yayımlanır mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Hücrede üçten az birim mi var?",
+      "secenek": [
+       [
+        "Evet",
+        "o"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Bir ya da iki birim hâkim durumda mı?",
+      "secenek": [
+       [
+        "Evet",
+        "o"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "o": {
+      "soru": "İlgili birim yazılı onay verdi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "y": {
+      "sonuc": "Bu yönden gizlilik engeli yoktur.",
+      "m": "13"
+     },
+     "g": {
+      "sonuc": "Gizlidir; ancak tanınmayacak biçimde birleştirilerek yayımlanabilir.",
+      "m": "13"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Üçten az varsa sus."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İstatistik verisi mahkemeye gitmez."
+    }
+   ],
+   "tuzak": [
+    "Birim sayısının üç olması tek başına yetmez; hâkim birim varsa veri yine gizlidir.",
+    "Görevden ayrılan memur gizli veriyi açıklayamaz."
+   ]
+  }
+ ]
+}

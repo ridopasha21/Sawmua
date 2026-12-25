@@ -22,6 +22,16 @@ themeButton?.addEventListener('click', () => {
 });
 update();
 
+// İki rehber aynı sayfayı paylaşır; etkin bağlantıyı sorgu parametresi belirler.
+const rehberMenu = document.querySelectorAll('[data-rehber-nav]');
+if (rehberMenu.length) {
+  const mod = new URLSearchParams(location.search).get('mod') === 'transit' ? 'transit' : 'ihracat';
+  for (const link of rehberMenu) {
+    if (link.dataset.rehberNav === mod) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+}
+
 // Telefonda alt menü beş düğmedir; diğer modüller “Tümü” ile açılır. Betik çalışmazsa bütün bağlantılar görünür kalır.
 const mobil = document.querySelector('.mobile-nav');
 if (mobil) {
@@ -36,4 +46,35 @@ if (mobil) {
   document.addEventListener('pointerdown', e => { if (!mobil.contains(e.target)) ac(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobil.classList.contains('acik')) { ac(false); dugme.focus(); } });
   mobil.append(dugme); ac(false);
+}
+
+// Her sayfanın altında aynı hata bildirme bölümü durur. Site hiçbir şey göndermez; bağlantı kullanıcının kendi e-posta uygulamasını açar.
+const HATA_ADRESI = 'rdeucalion@gmail.com';
+const anaAlan = document.querySelector('main');
+if (anaAlan) {
+  const yap = (ad, ozellik, ...cocuk) => { const o = Object.assign(document.createElement(ad), ozellik); o.append(...cocuk); return o; };
+  const sayfaAdi = document.title.split(/\s[|·–—-]\s/).find(p => !/^sawmua$/i.test(p.trim())) || document.title;
+  const posta = `mailto:${HATA_ADRESI}?subject=${encodeURIComponent('SAWMUA hata bildirimi: ' + sayfaAdi.trim())}`;
+  const durum = yap('span', { className: 'hata-durum' });
+  durum.setAttribute('role', 'status');
+  const kopya = yap('button', { type: 'button', className: 'hata-kopya', textContent: 'Adresi kopyala' });
+  kopya.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(HATA_ADRESI); durum.textContent = 'Adres kopyalandı.'; }
+    catch { durum.textContent = 'Kopyalanamadı; adresi elle seçebilirsin.'; }
+  });
+  const bolum = yap('section', { className: 'hata-bildirme no-print' },
+    yap('h2', { id: 'hata-bildirme-baslik', textContent: 'Gözüne bir hata mı takıldı?' }),
+    yap('p', {}, 'Bu site, onu kullanan meslektaşların dikkatiyle daha doğru hâle geliyor. Yanlış bir oran, açılmayan bir bağlantı ya da eksik bir bilgi gördüysen ',
+      yap('a', { href: posta, textContent: HATA_ADRESI }), ' adresine yazman yeterli. Hangi sayfada ne gördüğünü kısaca anlat; gerisini birlikte düzeltelim.'),
+    yap('p', { className: 'hata-not', textContent: 'Lütfen kişi bilgisi, beyanname numarası veya kurum içi belge ekleme.' }),
+    yap('div', { className: 'hata-dugmeler' }, kopya, durum));
+  bolum.setAttribute('aria-labelledby', 'hata-bildirme-baslik');
+  const altNot = [...anaAlan.children].find(o => o.matches('footer.footer'));
+  if (altNot) altNot.before(bolum); else anaAlan.append(bolum);
+}
+
+// Akademi ve Sörf kendi çevrimdışı ekranını yönetir. Diğer ekranlarda ortak isteğe bağlı paket.
+const yolOffline = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).slice(-1)[0];
+if (!['akademi', 'sorf'].includes(yolOffline)) {
+  import('./modules/cevrimdisi-ekran.js').then(m => m.offlineKontrol()).catch(() => {});
 }

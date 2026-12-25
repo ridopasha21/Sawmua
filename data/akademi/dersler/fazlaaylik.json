@@ -1,0 +1,280 @@
+{
+ "id": "fazlaaylik",
+ "ad": "Fazla veya Yersiz Ödenen Aylıklar Tebliği (Muhasebat Sıra No: 83)",
+ "kisa": "Fazla Ödenen Aylık",
+ "belge": "9.5.40454",
+ "aciklama": "Kamu görevlisine fazla ya da yersiz ödenen aylığın geri alınması.",
+ "konular": [
+  {
+   "id": "fazla",
+   "ad": "Fazla ve yersiz ödenen aylık",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "amac": "Fazla ya da yersiz ödenen aylığın nasıl geri alındığını, sürelerini ve istisnalarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İki kavram",
+     "m": [
+      "1",
+      "4",
+      "5"
+     ],
+     "p": [
+      "Yanlış terfi ya da hak edilmeyen bir tazminat ödenmesi fazla ödemedir. Aylığını peşin alıp ay içinde ayrılanın çalışmadığı günler ise yersiz ödemeye dönüşür.",
+      "Gerçekleştirme görevlisi, harcama yetkilisi ve muhasebe yetkilisi önce bunu önlemekle yükümlüdür."
+     ]
+    },
+    {
+     "b": "Önce durdurmaya çalışılır",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Ayrılacağı bilinen kişi için gelecek ayın aylığı hazırlanmaz. Belge muhasebeye gitmişse işleme konmadan geri istenir; onaylanmış ama para hesaba geçmemişse bankaya yazılıp tutar bloke ettirilir."
+     ]
+    },
+    {
+     "b": "Ay içinde ayrılma",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Aylık ay başında peşin ödenir. İstifa eden ya da aylıksız izne çıkan, çalışmadığı günlerin karşılığını geri verir.",
+      "Emekliye ayrılma ve ölümde peşin aylık geri alınmaz."
+     ],
+     "ornek": "Aylığını 15'inde alan memur, 30 günlük ayda 20 günlük çalışma sonrası istifa etti. Geri alınacak kısım 10 günlük aylıktır.",
+     "dikkat": "Mesai bitiminde ayrılanın son günü çalışılmış sayılır, borca katılmaz."
+    },
+    {
+     "b": "Uzaklaştırma ve tutuklanma",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Aylığını aldıktan sonra görevden uzaklaştırılan, tutuklanan ya da gözaltına alınan için ayın kalan günleri hesaplanır ve bunun yalnız üçte biri borç çıkarılır. Çünkü bu kişilere aylıklarının üçte ikisi ödenmeye devam eder."
+     ],
+     "ornek": "Kalan günler için hesaplanan tutar 9.000 lira ise borç 3.000 liradır."
+    },
+    {
+     "b": "Takip ve tahsil",
+     "m": [
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Harcama birimi belgeleri 15 iş gününde takibe yetkili birime gönderir. O birim dosya açar ve beş iş gününde muhasebeye bildirir.",
+      "Kişi kendi isteğiyle ödemezse dosya hukuk birimine gider. Alacağa 3095 sayılı Kanuna göre faiz işler, tebligat 7201 sayılı Kanuna göre yapılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Fazla ödeme hatadan doğar; yersiz ödeme görevden ayrılmayla ortaya çıkar.",
+    "İki durumda da para faiziyle geri alınır.",
+    "Emeklilik ve ölümde peşin aylık geri alınmaz."
+   ],
+   "sinav": [
+    "Harcama birimi belgeleri 15 iş günü içinde takibe yetkili birime gönderir (m.4, 5, 6).",
+    "Ayrılanın geri ödeyeceği tutar tablosu 5 iş günü içinde düzenlenir (m.6).",
+    "Takibe yetkili birim muhasebeye 5 iş günü içinde bildirir (m.6, 8).",
+    "Görevden uzaklaştırılan ya da tutuklanan için hesaplanan tutarın üçte biri borç çıkarılır (m.6).",
+    "Faiz 3095 sayılı Kanuna göre hesaplanır (m.7).",
+    "Mesai bitiminde ayrılanın son günü borca katılmaz (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Emekliye ayrılma ve ölüm istisnadır. Aylıksız izin ve istifa istisna değildir."
+    },
+    {
+     "m": "8",
+     "p": "Kişi parayı kendiliğinden öderse takip dosyası açılmasına gerek kalmaz."
+    },
+    {
+     "m": "3",
+     "p": "Takibe yetkili birim merkezde strateji geliştirme birimidir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Belgelerin takibe yetkili birime gönderilmesi",
+       "15 iş günü"
+      ],
+      [
+       "Ayrılma sonrası hesap tablosunun düzenlenmesi",
+       "5 iş günü"
+      ],
+      [
+       "Takibe yetkili birimin muhasebeye bildirimi",
+       "5 iş günü"
+      ]
+     ]
+    },
+    {
+     "ad": "Ay içinde ayrılmada peşin aylık",
+     "basliklar": [
+      "Neden",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Emekliye ayrılma",
+       "Geri alınmaz"
+      ],
+      [
+       "Ölüm",
+       "Geri alınmaz"
+      ],
+      [
+       "İstifa, çekilme, aylıksız izin",
+       "Çalışılmayan süre geri alınır"
+      ],
+      [
+       "Görevden uzaklaştırma, tutuklanma, gözaltı",
+       "Hesaplanan tutarın 1/3'ü borç çıkarılır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "emekliye ayrılma veya ölüm halinde",
+     "anlam": "Geri alınmayan durum."
+    },
+    {
+     "m": "6",
+     "f": "8",
+     "alinti": "bulunan tutarın 1/3’ü ilgili adına borç çıkarılır",
+     "anlam": "Görevden uzaklaştırma."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "3095 sayılı Kanuni Faiz ve Temerrüt Faizine İlişkin Kanun hükümleri uygulanır",
+     "anlam": "Faiz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "fazlaaylik-fazla-k1",
+     "deste": "sure",
+     "on": "Belgeler takibe yetkili birime kaç iş gününde gönderilir?",
+     "arka": "15 iş günü",
+     "m": "4"
+    },
+    {
+     "id": "fazlaaylik-fazla-k2",
+     "deste": "sure",
+     "on": "Hesap tablosu ayrılmadan sonra kaç iş gününde düzenlenir?",
+     "arka": "5 iş günü",
+     "m": "6"
+    },
+    {
+     "id": "fazlaaylik-fazla-k3",
+     "deste": "oran",
+     "on": "Tutuklanan memur için hesaplanan tutarın ne kadarı borç çıkarılır?",
+     "arka": "Üçte biri",
+     "m": "6"
+    },
+    {
+     "id": "fazlaaylik-fazla-k4",
+     "deste": "kavram",
+     "on": "Emekli olanın peşin aylığı geri alınır mı?",
+     "arka": "Hayır",
+     "m": "6"
+    },
+    {
+     "id": "fazlaaylik-fazla-k5",
+     "deste": "makam",
+     "on": "Merkezde takibe yetkili birim hangisidir?",
+     "arka": "Strateji geliştirme birimi",
+     "m": "3"
+    },
+    {
+     "id": "fazlaaylik-fazla-k6",
+     "deste": "kavram",
+     "on": "Faiz hangi kanuna göre hesaplanır?",
+     "arka": "3095 sayılı Kanun",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Ay içinde ayrılanın aylığı",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Ayrılma nedeni emeklilik ya da ölüm mü?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "Peşin ödenen aylık geri alınmaz.",
+      "m": "6"
+     },
+     "c": {
+      "soru": "Görevden uzaklaştırma, tutuklanma ya da gözaltı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır, istifa ya da aylıksız izin",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Tablodaki tutarın üçte biri borç çıkarılır.",
+      "m": "6"
+     },
+     "e": {
+      "sonuc": "Çalışılmayan günlerin aylığı geri alınır.",
+      "m": "6"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 gönder, 5 hesapla, 5 bildir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Emekli ve ölende geri alma yok."
+    }
+   ],
+   "tuzak": [
+    "Süreler iş günüdür, takvim günü değildir.",
+    "Uzaklaştırılan memurun tutarının tamamı değil üçte biri borç çıkarılır.",
+    "Takip, memur başka yere atansa da ödemeyi yapan harcama birimine göre yürür."
+   ]
+  }
+ ]
+}

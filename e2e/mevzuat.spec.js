@@ -95,6 +95,8 @@ test('Mevzuatta konu yazılınca ilgili madde çıkar; belgeden dönünce arama 
   await expect(maddeler.getByRole('link', {name: /m\.59/})).toBeInViewport();
   await page.reload();
   await expect(page.getByRole('searchbox', {name: 'Ara'})).toHaveValue('yolcu muafiyeti');
+  // Alıntılar madde satırı görüş alanına girince yüklenir; üstteki kayıt sayısı değişebilir.
+  await maddeler.locator('li').first().scrollIntoViewIfNeeded();
   await expect(maddeler.locator('mark').first()).toBeVisible();
   await page.goto('/mevzuat/#belge=7.5.13472&m=10');
   await expect(page.locator('.mvz-metin .warning')).toContainText('m.3 ile m.22 arasındaki maddeler yok');

@@ -1,0 +1,278 @@
+{
+ "id": "tarimtahlil",
+ "ad": "Gümrük Genel Tebliği (Serbest Dolaşıma Giriş Rejimi) (Seri No: 2): İşlenmiş Tarım Ürünleri",
+ "kisa": "İşlenmiş Tarım Ürünü Tahlili",
+ "belge": "9.5.9475",
+ "aciklama": "İşlenmiş tarım ürününün beyanı, tahlili, Bileşim Tablosu ve teminatla teslim.",
+ "konular": [
+  {
+   "id": "tahlil",
+   "ad": "İşlenmiş tarım ürününün beyanı ve tahlili",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "amac": "Tarım payının nasıl bulunduğunu, tahlil ve itiraz sürecini bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden tahlil?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Çikolata, bisküvi, makarna gibi ürünler hem sanayi hem tarım ürünüdür. İçlerindeki tarım unsurlarına göre gümrük vergisinden ayrı bir tarım payı alınır.",
+      "Payın tutarı İthalat Rejimi Kararı eki listeden bulunur."
+     ]
+    },
+    {
+     "b": "Bileşim Tablosu",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Tahlilde bulunan oranlar Bileşim Tablosuna uygulanır ve bir kod çıkar. Listede kodun karşısındaki tutar Toplu Konut Fonu olarak tahsil edilir.",
+      "Tarım payı sabit tutarla belirlenen ürünlerde tabloya gerek yoktur."
+     ],
+     "ornek": "Bisküvide nişasta, şeker, süt yağı ve süt proteini oranları bulunur; tabloda bu oranların buluştuğu yer ürünün kodunu verir."
+    },
+    {
+     "b": "Beyan",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Yükümlü, üründeki tarım unsurlarını oran, kod ya da ana ürün olarak formda gösterir. Form beyannameye eklenir ve hukuken beyan sayılır."
+     ]
+    },
+    {
+     "b": "Numune ve rapor",
+     "m": [
+      "3",
+      "4",
+      "5"
+     ],
+     "p": [
+      "Numune eşyayı temsil etmeli ve en az iki tahlile yetmelidir. Mühürlenip belgelerle laboratuvara gönderilir.",
+      "Sonucu muayene memuru yükümlüye tarihli imzayla ya da yazıyla bildirir."
+     ]
+    },
+    {
+     "b": "İtiraz",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Yükümlü 15 gün içinde ikinci tahlil isteyebilir. İkinci tahlili ilk tahlili yapmamış iki kimyager yapar. Sonuç teknik bakımdan kesindir."
+     ],
+     "ornek": "Sonuç 1 Haziran’da bildirilmişse itiraz en geç 16 Haziran’da yapılır.",
+     "dikkat": "Bu süre ve usul Gümrük Kanunu’nun 243’üncü maddesinde de düzenlenmiştir."
+    },
+    {
+     "b": "Kolaylıklar",
+     "m": [
+      "7",
+      "9"
+     ],
+     "p": [
+      "Aynı gönderici, alıcı ve menşeden sürekli gelen aynı ürün için en çok bir yıllık rapor kullanılabilir.",
+      "Beklemek istemeyen yükümlü nakit teminat ve taahhütnameyle eşyasını alabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "İşlenmiş tarım ürününün içindeki tarım unsurlarına göre ayrıca Toplu Konut Fonu hesaplanır.",
+    "Unsurların oranı tahlille bulunur, Bileşim Tablosunda (Meursing Tablosu) bir koda çevrilir.",
+    "Yükümlü, unsurları beyannameye eklenen formla beyan eder."
+   ],
+   "sinav": [
+    "Tahlil gereken eşya İthalat Rejimi listesinde (T1) ya da (T2) ile gösterilir (m.1).",
+    "Numune en az iki tahlile yetecek miktarda alınır (m.3).",
+    "Sonuca 15 gün içinde itiraz edilip ikinci tahlil istenebilir (m.6).",
+    "İkinci tahlil sonucu teknik nitelik bakımından kesindir (m.6).",
+    "Sürekli ithalatta en çok bir yıllık rapora itibar edilebilir (m.7).",
+    "İstenirse eşya, nakit teminat ve taahhütnameyle sonuç beklenmeden teslim edilir (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Bisküvi ya da çikolata gibi ürünlerde un, şeker ve süt payı vergilendirmeyi değiştirir. Bu pay dışarıdan görülmez, laboratuvarda ölçülür."
+    },
+    {
+     "m": "3",
+     "p": "Numune iki tahlile yetecek kadar alınır, çünkü itiraz edilirse aynı eşya yeniden incelenecektir."
+    },
+    {
+     "m": "7",
+     "p": "Aynı gönderici, alıcı ve menşeden gelen aynı eşyada her seferinde tahlil yapmak gereksiz zaman ve para harcatır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tahlilden vergiye",
+     "basliklar": [
+      "Adım",
+      "Yapılan"
+     ],
+     "satirlar": [
+      [
+       "Numune",
+       "İki tahlile yetecek miktarda alınır, mühürlenir"
+      ],
+      [
+       "Tahlil",
+       "Tarım unsurlarının oranı bulunur"
+      ],
+      [
+       "Bileşim Tablosu",
+       "Orandan kod numarası çıkar"
+      ],
+      [
+       "Tarım payı listesi",
+       "Kodun karşısındaki fon tutarı alınır"
+      ]
+     ]
+    },
+    {
+     "ad": "Eski raporun kullanılması için aynı olması gerekenler",
+     "basliklar": [
+      "Koşul"
+     ],
+     "satirlar": [
+      [
+       "Gönderici"
+      ],
+      [
+       "Alıcı"
+      ],
+      [
+       "Menşe"
+      ],
+      [
+       "Eşyanın özelliklerini gösteren belgeler"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "",
+     "alinti": "en az iki tahlile yetecek miktarda alınacaktır",
+     "anlam": "Numune."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "15 gün içinde itiraz ile ikinci tahlil isteyebilirler",
+     "anlam": "İtiraz."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "İkinci tahlil sonucu, eşyanın teknik özellik ve niteliklerinin tayin ve tespiti bakımından kesindir",
+     "anlam": "Kesinlik."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "en fazla bir yıl öncesine dayanan",
+     "anlam": "Eski rapor."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tarimtahlil-tahlil-k1",
+     "deste": "kavram",
+     "on": "Meursing Tablosunun Türkçe adı nedir?",
+     "arka": "Bileşim Tablosu",
+     "m": "1"
+    },
+    {
+     "id": "tarimtahlil-tahlil-k2",
+     "deste": "sure",
+     "on": "Tahlil sonucuna itiraz süresi nedir?",
+     "arka": "15 gün",
+     "m": "6"
+    },
+    {
+     "id": "tarimtahlil-tahlil-k3",
+     "deste": "sayi",
+     "on": "Numune kaç tahlile yetmelidir?",
+     "arka": "En az iki",
+     "m": "3"
+    },
+    {
+     "id": "tarimtahlil-tahlil-k4",
+     "deste": "sure",
+     "on": "Sürekli ithalatta rapor en çok ne kadar eski olabilir?",
+     "arka": "Bir yıl",
+     "m": "7"
+    },
+    {
+     "id": "tarimtahlil-tahlil-k5",
+     "deste": "kavram",
+     "on": "Tarım payı karşılığı ne tahsil edilir?",
+     "arka": "Toplu Konut Fonu",
+     "m": "1"
+    },
+    {
+     "id": "tarimtahlil-tahlil-k6",
+     "deste": "makam",
+     "on": "Tahlil sonucunu yükümlüye kim bildirir?",
+     "arka": "Muayene memuru",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İşlenmiş tarım ürünü gümrükte",
+    "adimlar": [
+     {
+      "ad": "Beyan formu",
+      "ayrinti": "Beyannameye eklenir"
+     },
+     {
+      "ad": "Numune",
+      "ayrinti": "Mühürlenip laboratuvara gider"
+     },
+     {
+      "ad": "Tahlil raporu",
+      "ayrinti": "Oranlar ve kod yazılır"
+     },
+     {
+      "ad": "Bildirim",
+      "ayrinti": "Muayene memuru duyurur"
+     },
+     {
+      "ad": "İtiraz ya da tahsil",
+      "ayrinti": "15 gün içinde ikinci tahlil"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Bisküvinin içindeki un ve şeker vergiyi değiştirir."
+    },
+    {
+     "tip": "sayı",
+     "metin": "2 tahlillik numune, 15 gün itiraz, 1 yıllık rapor."
+    }
+   ],
+   "tuzak": [
+    "İtiraz süresi raporun yazıldığı gün değil, yükümlüye duyurulduğu gün başlar.",
+    "İşlenmiş tarım ürününün hepsinde tablo uygulanmaz; tarım payı sabit olanlarda gerekmez.",
+    "Teminatla teslim yükümlünün isteğine bağlıdır."
+   ]
+  }
+ ]
+}

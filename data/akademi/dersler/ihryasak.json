@@ -1,0 +1,279 @@
+{
+ "id": "ihryasak",
+ "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31)",
+ "kisa": "İhracı Yasak Mallar",
+ "belge": "ihr-1996-31",
+ "aciklama": "İhracı yasak mallar ile ön izne bağlı mallar ve izin veren kurumlar. Kurumlar Tebliğdeki adlarıyla yazılmıştır.",
+ "konular": [
+  {
+   "id": "listeler",
+   "ad": "Yasak ve ön izne bağlı mallar",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "1/A",
+    "Ek 1",
+    "Ek 2"
+   ],
+   "amac": "Hangi malın yasak, hangisinin ön izne bağlı olduğunu ve izni hangi alanın kurumunun verdiğini ayırt etmek.",
+   "anlatim": [
+    {
+     "b": "Tebliğin görevi",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Yasak ve ön izinler çok sayıda kanun, kararname ve anlaşmaya dağılmıştır. Tebliğ bunları iki listede toplar; her satırda dayanak yazılıdır."
+     ]
+    },
+    {
+     "b": "İhracı yasak mallar",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Eski eserler, hint keneviri, tütün tohumu ve fidesi, av ve yaban hayvanları, bazı ağaçların kütük ve kerestesi, doğadan toplanan çiçek soğanları, odun, sığla, yalankoz, Datça hurması, belirli fidanlar ve salep bu listededir.",
+      "Av hayvanlarında yaban domuzu, tilki, kurt gibi türler ayrılmıştır; onlar ön izne bağlıdır."
+     ],
+     "ornek": "Yolcu beraberinde yurt dışına satış için götürülen toz salep, yasak listesindeki eşyadır."
+    },
+    {
+     "b": "İhracı ön izne bağlı mallar",
+     "m": [
+      "Ek 2"
+     ],
+     "p": [
+      "Silah ve mühimmat, uyuşturucu maddeler, tehlikeli atıklar, tohumluklar, yemler, veteriner ilaçları, yarış atları, damızlık hayvanlar, nükleer eşya, şeker ve yaprak tütün bu listede yer alır.",
+      "İhracatçı önce ilgili kurumdan izin alır, sonra ihracat işlemini yürütür."
+     ],
+     "ornek": "Damızlık koç ihraç etmek isteyen firma önce tarım alanındaki Bakanlıktan izin alır.",
+     "dikkat": "Tebliğde “Çevre ve Orman” ve “Tarım ve Köyişleri” gibi eski Bakanlık adları durur."
+    },
+    {
+     "b": "Benzer malların ayrımı",
+     "m": [
+      "Ek 1",
+      "Ek 2"
+     ],
+     "p": [
+      "Sınavda aynı ürünün iki hâli sorulabilir. Zeytin fidanı kural olarak yasaktır; tescilli ve yurt içinde sertifikalı çeşitleri ön izne bağlıdır.",
+      "Tütünün tohumu ve fidesi yasak, yaprağı ön izinlidir."
+     ],
+     "dikkat": "Önce malın hangi hâlde olduğuna bakın, sonra listeyi seçin."
+    },
+    {
+     "b": "Bakanlığın yetkisi",
+     "m": [
+      "1/A"
+     ],
+     "p": [
+      "Ticaret Bakanlığı İhracat Genel Müdürlüğü muafiyet ve istisna tanımlayabilir, talimat verebilir, özel ve zorunlu durumları sonuçlandırabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Ek 1 yasak malları, Ek 2 ön izne bağlı malları gösterir.",
+    "Ön izne bağlı malda önce izin alınır, sonra ihracat işlemi yapılır.",
+    "Muafiyet ve istisna tanımlama yetkisi Ticaret Bakanlığı İhracat Genel Müdürlüğündedir."
+   ],
+   "sinav": [
+    "Kültür varlıkları, hint keneviri, tütün tohumu ve fidesi, salep yasaktır (Ek 1).",
+    "Ceviz, dut, kiraz, ıhlamur gibi ağaçların kütük, tomruk ve kerestesi yasaktır (Ek 1).",
+    "Harp araçları ile silah ve mühimmatta izni Milli Savunma Bakanlığı verir (Ek 2).",
+    "Uyuşturucu maddeler ile afyon ve haşhaş kellesinde izni Sağlık Bakanlığı verir (Ek 2).",
+    "Yarış atı, Ankara keçisi, tohumluk ve veteriner ilacı tarım alanındaki Bakanlığın iznine bağlıdır (Ek 2)."
+   ],
+   "analiz": [
+    {
+     "m": "Ek 1",
+     "p": "Yasakların çoğu ülkeye özgü tür ve kültür mirasını korur. Salep ve doğadan toplanan çiçek soğanı buna örnektir."
+    },
+    {
+     "m": "Ek 2",
+     "p": "Ön izinli mal ihraç edilebilir; ama konunun uzmanı kurum önce uygun görmelidir. Bu yüzden silahta savunma, ilaçta sağlık kurumu öne çıkar."
+    },
+    {
+     "m": "1/A",
+     "p": "2020’de eklenen bu maddeyle Ticaret Bakanlığı özel ve zorunlu durumları inceleyip izin verebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yasak mı, ön izin mi?",
+     "basliklar": [
+      "Mal",
+      "Durum"
+     ],
+     "satirlar": [
+      [
+       "Salep",
+       "Yasak"
+      ],
+      [
+       "Tütün tohumu ve fidesi",
+       "Yasak"
+      ],
+      [
+       "Yaprak tütün",
+       "Ön izin"
+      ],
+      [
+       "Doğadan toplanan çiçek soğanı",
+       "Yasak"
+      ],
+      [
+       "Kotalı doğal çiçek soğanı",
+       "Ön izin"
+      ]
+     ]
+    },
+    {
+     "ad": "Ön izin veren alan",
+     "basliklar": [
+      "Mal",
+      "Kurum"
+     ],
+     "satirlar": [
+      [
+       "Harp araçları, silah, mühimmat",
+       "Milli Savunma Bakanlığı"
+      ],
+      [
+       "Uyuşturucu maddeler",
+       "Sağlık Bakanlığı"
+      ],
+      [
+       "Tekel dışı bırakılan patlayıcı maddeler",
+       "İçişleri Bakanlığı, Emniyet Genel Müdürlüğü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "",
+     "alinti": "kanun, kararname ve uluslararası anlaşmalarla ihracı yasaklanmış veya belli kamu kurum ve kuruluşlarının ön iznine bağlanmış olan mallar",
+     "anlam": "Listelerin konusu."
+    },
+    {
+     "m": "1/A",
+     "f": "",
+     "alinti": "gerekli muafiyet ve istisnaları tanımlamaya",
+     "anlam": "Yetki."
+    },
+    {
+     "m": "Ek 1",
+     "f": "",
+     "alinti": "Kültür ve tabiat varlıkları (Eski eserler)",
+     "anlam": "Yasak."
+    },
+    {
+     "m": "Ek 2",
+     "f": "",
+     "alinti": "Afyon ve haşhaş kellesi: Sağlık Bakanlığı",
+     "anlam": "Ön izin."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihryasak-listeler-k1",
+     "deste": "kavram",
+     "on": "Salep ihracı serbest mi?",
+     "arka": "Yasak",
+     "m": "Ek 1"
+    },
+    {
+     "id": "ihryasak-listeler-k2",
+     "deste": "kavram",
+     "on": "Eski eser ihracı serbest mi?",
+     "arka": "Yasak",
+     "m": "Ek 1"
+    },
+    {
+     "id": "ihryasak-listeler-k3",
+     "deste": "makam",
+     "on": "Harp araçlarında ön izni kim verir?",
+     "arka": "Milli Savunma Bakanlığı",
+     "m": "Ek 2"
+    },
+    {
+     "id": "ihryasak-listeler-k4",
+     "deste": "makam",
+     "on": "Uyuşturucu maddelerde ön izni kim verir?",
+     "arka": "Sağlık Bakanlığı",
+     "m": "Ek 2"
+    },
+    {
+     "id": "ihryasak-listeler-k5",
+     "deste": "kavram",
+     "on": "Yarış atı ihracı neye bağlıdır?",
+     "arka": "Ön izne",
+     "m": "Ek 2"
+    },
+    {
+     "id": "ihryasak-listeler-k6",
+     "deste": "makam",
+     "on": "İstisna tanımlama yetkisi kimdedir?",
+     "arka": "Ticaret Bakanlığı İhracat Genel Müdürlüğü",
+     "m": "1/A"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "İki liste",
+    "gruplar": [
+     {
+      "ad": "Yasak",
+      "ogeler": [
+       {
+        "ad": "Kültür",
+        "ayrinti": "Eski eserler"
+       },
+       {
+        "ad": "Bitki",
+        "ayrinti": "Hint keneviri, salep, tütün tohumu, bazı fidanlar"
+       },
+       {
+        "ad": "Ağaç",
+        "ayrinti": "Ceviz, dut, kiraz tomruğu; odun"
+       }
+      ]
+     },
+     {
+      "ad": "Ön izin",
+      "ogeler": [
+       {
+        "ad": "Güvenlik",
+        "ayrinti": "Harp araçları, patlayıcı, nükleer eşya"
+       },
+       {
+        "ad": "Sağlık",
+        "ayrinti": "Uyuşturucu, afyon"
+       },
+       {
+        "ad": "Tarım ve hayvan",
+        "ayrinti": "Tohumluk, yem, yarış atı, damızlık"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Tütünün tohumu yasak, yaprağı izinli."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kotasız toplanan soğan yasak, kotalı soğan izinli."
+    }
+   ],
+   "tuzak": [
+    "Listede kurumlar Tebliğdeki eski adlarıyla geçer; görev bugün o alandaki kurumdadır.",
+    "Yem ve kimyevi olmayan gübre ön izne bağlıdır, yasak değildir.",
+    "2020 ve 2021’de kaldırılan sıralar eski kaynaklarda hâlâ görünebilir."
+   ]
+  }
+ ]
+}

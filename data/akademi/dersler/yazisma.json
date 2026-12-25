@@ -25,6 +25,72 @@
     "14"
    ],
    "amac": "Bir üst yazıyı yukarıdan aşağıya doğru sırayla ve ölçülerini bilerek kurabilmek.",
+   "anlatim": [
+    {
+     "b": "Tek biçim neden gerekli?",
+     "m": [
+      "1",
+      "3",
+      "4"
+     ],
+     "p": [
+      "Bir yazı onlarca kurumdan geçebilir. Sayının, konunun, imzanın yeri hep aynıysa alan kişi aradığını hemen bulur. Bu yüzden Yönetmelik bütün kamu kurumlarını kapsar.",
+      "Asıl ortam elektroniktir ve imza güvenli elektronik imzadır. Bilgisayarda hazırlanıp e-imzalanan yazının çıktısı alınıp bir de elle imzalanmaz. Kâğıt ve el yazısı imza, zorunlu hâl ve olağanüstü durum içindir."
+     ],
+     "ornek": "Yazı e-imzayla gönderildi, müdür “dosyada ıslak imzalısı da dursun” dedi. Yönetmelik bunu istemez; ikinci bir asıl oluşturmak karışıklık doğurur."
+    },
+    {
+     "b": "Nüsha ve kâğıt",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Elektronik belge tek nüshadır, çünkü sistemdeki kayıt herkese yeter. Kâğıt belgede en az iki nüsha gerekir: biri gider, paraflı olan kurumda kalır.",
+      "Boyut A4'tür. Kâğıtta üst yazının yalnız bir yüzü kullanılır; eklerde iki yüz kullanılabilir. Ekler başka boyutta da olabilir."
+     ],
+     "ornek": "Sistem çöktü, yazı elle imzalandı. İki nüsha hazırlandı; parafların göründüğü nüsha karşı kuruma değil, dosyaya girer."
+    },
+    {
+     "b": "Punto ve kenar boşluğu",
+     "m": [
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Times New Roman seçildiyse 12, Arial seçildiyse 11 punto esastır. Sığmazsa yazı alanında 9, iletişim bölümünde 8 puntoya kadar inilir. Eklerde bu yazı tipi zorunluluğu yoktur.",
+      "Üst, sol ve sağda 1,5 santimetre boşluk bırakılır. Logo kullanılırsa üst boşluk 0,5 santimetre olur; sol ve sağ değişmez. En çok iki logo kullanılır; üst idareninki solda durur."
+     ],
+     "ornek": "Soru “Arial 12 punto, üst boşluk 1,5 cm” diyorsa hatayı puntoda ara. Arial için ölçü 11'dir."
+    },
+    {
+     "b": "Başlık ve sayı satırı",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Başlık yazının kimden geldiğini söyler. İlk satır T.C., ikinci satır büyük harfle idare, üçüncü satır birimdir. İl ve ilçe teşkilatında ikinci satıra valilik veya kaymakamlık yazılır.",
+      "Sayı bir kimlik numarası gibi okunur: ortam harfi, kurum numarası, dosya planı kodu, kayıt numarası. E elektronik, Z zorunlu hâl, O olağanüstü durumdur; araya kısa çizgi konur."
+     ],
+     "ornek": "“E-12345678-903.07-45” sayısında E elektronik ortamı, 12345678 kurumu, 903.07 konunun dosya kodunu, 45 kayıt numarasını gösterir. (Numara örnektir.)"
+    },
+    {
+     "b": "Tarih, konu ve muhatap",
+     "m": [
+      "12",
+      "13",
+      "14"
+     ],
+     "p": [
+      "Tarih, sayı satırının en sağındadır. Elektronik yazıda taslağın yazıldığı gün değil, son yetkilinin e-imza zamanı esas alınır. Rakamla yazılırsa gün ve ay iki hanelidir.",
+      "Konu kısa olur, kelimelerin baş harfi büyüktür ve sonuna nokta konmaz. Muhatap konunun son satırından iki satır sonra ortalanır; kurum adı büyük harfle ve uygun yönelme ekiyle yazılır."
+     ],
+     "ornek": "Memur yazıyı 3 Kasım'da hazırladı, müdür 5 Kasım'da, bölge müdürü 6 Kasım'da imzaladı. Belge tarihi 06.11'dir.",
+     "dikkat": "“6.11.2026” biçimi rakamla tarih kuralına uymaz; gün iki haneli olmalıdır: 06.11.2026."
+    }
+   ],
    "temel": [
     "Resmî yazı bir mektuptur ama kuralları bellidir. Herkes aynı biçimde yazarsa kimse karışmaz.",
     "Yukarıdan aşağıya: T.C. ve kurumun adı, sayı ve tarih, konu, kime yazıldığı.",
@@ -224,6 +290,79 @@
     "24"
    ],
    "amac": "Yazının alt yarısındaki bölümlerin sırasını, imza ve paraf farkını bilmek.",
+   "anlatim": [
+    {
+     "b": "İlgi: yazının geçmişi",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Cevap yazıyorsan okuyan kişi neye cevap verdiğini görmelidir. İlgi bunu sağlar: hangi idarenin, hangi tarihli, hangi sayılı belgesi. Birden çoksa eskiden yeniye sıralanır ve a), b), c) harfleri kullanılır.",
+      "Önem sırası yapılmaz. En önemli belge en yeni ise sonda kalır."
+     ],
+     "ornek": "Üç yazı var: 12 Mart, 3 Şubat, 20 Mart. İlgi a) 3 Şubat, b) 12 Mart, c) 20 Mart olur.",
+     "dikkat": "Türk alfabesindeki bütün küçük harfler kullanılır; c'den sonra ç gelir."
+    },
+    {
+     "b": "Metin ve çok sayfalı yazı",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Paragraf 1,25 santimetre içeriden başlar ve metin iki yana hizalanır. Paragraflar arasında boş satır bırakılmaz. İlgi varsa metinden önce bir, yoksa muhataptan sonra iki satır boşluk olur.",
+      "Birden çok sayfada kimlik bilgileri baştadır: sayı, tarih, konu, muhatap, ilgi yalnız ilk sayfada. Kapanış sondadır: imza, ek, dağıtım yalnız son sayfada."
+     ],
+     "ornek": "Üç sayfalı yazının ikinci sayfasında ne konu satırı ne imza bulunur; metin ve her sayfada yer alması gereken alt bilgiler bulunur."
+    },
+    {
+     "b": "İmza ile parafı ayır",
+     "m": [
+      "17",
+      "21",
+      "22"
+     ],
+     "p": [
+      "İmza yetkili makamındır ve kurumu bağlar. Paraf, yazıyı hazırlayan ve inceleyenlerin iç kontrol izidir. Bu nedenle karşı taraf parafı görmez.",
+      "İmzada ad ilk harfi büyük, soyadı tamamen büyük yazılır. Elektronik yazıda adın üstüne “e-imzalıdır” yazılmaz. Birkaç birim birlikte çalıştıysa paraf sırasından sonra Koordinasyon bölümü gelir."
+     ],
+     "ornek": "Şef, şube müdürü ve müdür yardımcısı yazıyı inceledi, müdür imzaladı. İlk üçü paraf atar. Muhatap yalnız müdürün imzasını görür."
+    },
+    {
+     "b": "Ek ve dağıtım",
+     "m": [
+      "18",
+      "19"
+     ],
+     "p": [
+      "İmzanın ardından önce Ek, sonra Dağıtım gelir. Tek ek “Ek:” satırına yazılır; birden çoksa numaralanır ve sayfa ya da adet bilgisi parantezde gösterilir.",
+      "Dağıtımda iki sütun düşün. Gereği sütunundaki kurum iş yapacaktır, Bilgi sütunundaki yalnız haberdar edilir. Muhatabı yanlış sütuna yazmak işin sahipsiz kalmasına yol açar."
+     ],
+     "ornek": "Kapıdaki yeni uygulama yazısında işlemi yapacak gümrük müdürlükleri Gereği, haberdar edilecek dernek Bilgi bölümünde yer alır."
+    },
+    {
+     "b": "Olur yazısı",
+     "m": [
+      "20"
+     ],
+     "p": [
+      "Birim bir işi yapmak için makamın iznini istiyorsa olur alır. Teklif eden birim yöneticisidir, izni veren makamdır. İki imza arasında yazı alanının ortasında büyük harfle OLUR yazar.",
+      "Belge tarihi, teklifin değil olurun tarihidir. İzin o gün doğar."
+     ],
+     "ornek": "Şube 4 Mayıs'ta teklif etti, müdür 7 Mayıs'ta imzaladı. Belgenin tarihi 7 Mayıs'tır; 5 Mayıs'ta yapılan görevlendirme olura dayanmış olmaz."
+    },
+    {
+     "b": "Doğrulama ve iletişim bilgisi",
+     "m": [
+      "23",
+      "24"
+     ],
+     "p": [
+      "E-imzalı yazının çıktısında imzayı gözle denetleyemezsin. Belge doğrulama kodu ve karekod bunun içindir; doğrulama e-Devlet üzerinden yapılır.",
+      "Sayfa sonunda solda idarenin adresi ve iletişim yolları, sağda bilgi alınacak kişinin adı, unvanı ve telefonu bulunur."
+     ],
+     "ornek": "Vatandaş elindeki çıktının gerçek olup olmadığını merak ediyor. Kurumdan ıslak imza istemek yerine doğrulama koduyla belgenin aslına ulaşabilir."
+    }
+   ],
    "temel": [
     "Yazı bir önceki yazıya bağlıysa “İlgi” ile gösterilir. Sonra asıl söz, sonra imza gelir.",
     "İmza, sözün sahibidir. Paraf, “ben de gördüm” işaretidir.",
@@ -440,6 +579,77 @@
     "35"
    ],
    "amac": "Süresi yazılmamış taleplere cevap süresini ve ACELE, GÜNLÜDÜR, KİŞİYE ÖZEL farkını bilmek.",
+   "anlatim": [
+    {
+     "b": "Gizlilik derecesi ortamı belirler",
+     "m": [
+      "25"
+     ],
+     "p": [
+      "“Hizmete Özel” en alt derecedir ve elektronik ortamda yürür. “Özel” ve üstündeki belgeler ise fiziksel ortamda, ilgili mevzuata göre işlem görür.",
+      "Dereceyi hazırlayan memur önerebilir ama sorumluluk imzacı makamdadır. Yazıyı imzalayan, onun ne kadar gizli olduğuna da karar vermiş olur."
+     ],
+     "ornek": "“Hizmete Özel” yazı için kâğıt zorunlu değildir. “Özel” dereceli yazıyı sıradan elektronik yazı gibi göndermek ise yanlıştır."
+    },
+    {
+     "b": "ACELE, GÜNLÜDÜR, KİŞİYE ÖZEL",
+     "m": [
+      "26"
+     ],
+     "p": [
+      "ACELE gün söylemez, hız ister: derhâl ve süratle. GÜNLÜDÜR ise son günü olan yazıdır; süre metinde de belirtilir. İkisi sağ üst köşeye kırmızı yazılır, çok sayfalıda yalnız ilk sayfada bulunur.",
+      "KİŞİYE ÖZEL hızla ilgili değildir. Zarf açılmadan kaydedilir ve ilgilisine verilir."
+     ],
+     "ornek": "“Cevabınızın 15 Ekim'e kadar gönderilmesi” isteniyorsa ibare GÜNLÜDÜR'dür. Tarih yok, iş beklemiyorsa ACELE kullanılır."
+    },
+    {
+     "b": "Süre yazılmamışsa",
+     "m": [
+      "33",
+      "34"
+     ],
+     "p": [
+      "Belge zaten dosyadadır, bulup göndermek beş iş günü sürer. Bilgi ve görüş ise araştırma ister, on beş iş günü verilir. Süre yazının kaleme alındığı gün değil, kurum kayıt sistemine girince başlar. Özel mevzuatta başka süre varsa o uygulanır.",
+      "Süre geçince muhataba tekit yazısı yazılabilir. Tekit yeni bir istek değil, eskisini hatırlatmadır."
+     ],
+     "ornek": "Yazı 5 Ekim 2026 Pazartesi kayda girdi. Belge isteniyorsa son gün 12 Ekim, görüş isteniyorsa 26 Ekim'dir.",
+     "dikkat": "Beş ve on beş gün iş günüdür; cumartesi ve pazarı sayma."
+    },
+    {
+     "b": "Suret çıkarma",
+     "m": [
+      "27",
+      "29"
+     ],
+     "p": [
+      "E-imzalı belgenin çıktısını yetkili görevli alır; gerçekliği doğrulama koduyla denetlenir. Kâğıt belgenin örneğinde ise ASLI GİBİDİR yazılır, görevli adını, soyadını, unvanını ve tarihi yazıp imzalar.",
+      "Birden çok sayfada sayfa numarası, toplam sayfa sayısı da görünecek biçimde yazılır. Böylece eksik sayfa hemen anlaşılır."
+     ],
+     "ornek": "Eski yıldan kalan kâğıt kararın fotokopisi mahkemeye gidecek. Yalnız fotokopi çekmek yetmez; ASLI GİBİDİR kaydı ve görevlinin imzası gerekir."
+    },
+    {
+     "b": "Yanlış gelen belge",
+     "m": [
+      "32"
+     ],
+     "p": [
+      "Önce sor: asıl muhatap belli mi? Belliyse belge oraya gönderilebilir ve gönderene bilgi verilir. Belli değilse kâğıt belge gönderene iade edilir; elektronik belgede muhatap olunmadığı gönderene bildirilir."
+     ],
+     "ornek": "Mersin Gümrük Müdürlüğüne ait kâğıt yazı İzmir'e geldi ve içeriğinde Mersin açıkça yazıyor. Yazı Mersin'e gönderilir, gönderen kuruma da haber verilir."
+    },
+    {
+     "b": "Kurala uymayan yazı",
+     "m": [
+      "30",
+      "35"
+     ],
+     "p": [
+      "Rehbere uygun hazırlanan elektronik belgeyi idare işleme koymak zorundadır. Uygun değilse ikinci iş gününün sonuna kadar bildirerek reddedebilir.",
+      "Biçim hatasında hemen iade yoluna gidilmez. Önce cevap yazısında ilgili madde gösterilerek uyarılır. Hata sürerse sonraki belgeler gerekçeyle iade edilebilir; süreli belgeler bunun dışındadır."
+     ],
+     "ornek": "Bir kurum ikinci kez kurala aykırı yazı gönderdi ve üstünde GÜNLÜDÜR yazıyor. Biçim hatası nedeniyle iade edilmez, çünkü süreli iş aksar."
+    }
+   ],
    "temel": [
     "Bazı yazılar beklemez. Üstünde kırmızı “ACELE” yazar.",
     "“GÜNLÜDÜR” yazıyorsa içinde son tarih vardır.",

@@ -8,7 +8,7 @@
   {
    "id": "esas",
    "ad": "Kabahat, sorumluluk ve içtima",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "2",
     "3",
@@ -26,6 +26,89 @@
     "18"
    ],
    "amac": "Kabahatin ne olduğunu, kimin sorumlu tutulduğunu ve cezanın nasıl belirlendiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kabahat nedir, suçtan farkı ne?",
+     "m": [
+      "2",
+      "3",
+      "4",
+      "16"
+     ],
+     "p": [
+      "Her hukuka aykırılık mahkeme salonuna taşınmaz. Kanun bazı haksızlıklar için hapis değil idari yaptırım öngörür; bunlara kabahat denir. Yaptırım iki türlüdür: idari para cezası ve idari tedbir. Tedbirin en bilineni, eşyanın mülkiyetinin kamuya geçirilmesidir.",
+      "Bu Kanun, para cezası ya da mülkiyetin kamuya geçirilmesi öngören bütün kanunlar için ortak kuralları verir. Kanun yolunda ise yedektir: özel kanunda başka bir yol varsa o uygulanır.",
+      "Kanunilik ilkesi iki basamaklıdır. Hangi davranışın kabahat olduğunu, kanunun çizdiği çerçeve içinde idare düzenlemeyle doldurabilir. Ama yaptırımın türünü, süresini ve miktarını yalnız kanun belirler."
+     ],
+     "ornek": "Gümrük Kanunu kendi itiraz yolunu m.242'de düzenlemiştir. Bu nedenle gümrük para cezasında önce o özel yola bakılır, Kabahatler Kanunu'ndaki başvuru yoluna değil.",
+     "dikkat": "Yönetmelikle yeni bir para cezası miktarı konamaz."
+    },
+    {
+     "b": "Fiil ne zaman ve nasıl işlenir?",
+     "m": [
+      "5",
+      "7",
+      "9",
+      "13"
+     ],
+     "p": [
+      "Kabahat bir şeyi yaparak da yapmayarak da işlenir. Yapmamanın kabahat sayılması için kişinin o işi yapma yükümlülüğü bulunmalıdır.",
+      "Zamanı belirleyen davranıştır, sonuç değil. Bildirim yapılmadıysa sonucun ne gün ortaya çıktığına değil, bildirimin yapılması gereken zamana bakılır.",
+      "Ceza hukukundan iki önemli fark vardır. Kabahatte taksir kural olarak yeterlidir; dikkatsizlik cezayı kaldırmaz. Teşebbüs ise kural olarak cezasızdır, özel kanun ayrıca yazmışsa cezalandırılır."
+     ],
+     "ornek": "Beyannameye yanlış ağırlık yazan kişi “isteyerek yapmadım” diyor. Kanun özel olarak kast aramıyorsa bu savunma cezayı ortadan kaldırmaz."
+    },
+    {
+     "b": "Kim sorumlu tutulur?",
+     "m": [
+      "8",
+      "11",
+      "14"
+     ],
+     "p": [
+      "Kural, fiili işleyendir. Ama şirket adına çalışan kişi görevini yaparken kabahat işlerse tüzel kişiye de yaptırım uygulanabilir. Gerçek kişinin yanında çalışan ya da onu temsil eden için de aynı kural işler; iş sahibi sorumlu tutulabilir.",
+      "On beş yaşını doldurmamış çocuğa idari para cezası verilmez. Akıl hastalığı nedeniyle fiilinin anlamını kavrayamayan veya davranışlarını yönlendirme yeteneği önemli ölçüde azalmış olana da verilmez.",
+      "Birden çok kişi birlikte işlediyse ceza bölüşülmez. Her birine fail olarak ayrı ceza verilir ve birinin sorumlu olmaması ötekini kurtarmaz."
+     ],
+     "ornek": "On dört yaşındaki çocuk ile yetişkin bir kişi kabahati birlikte işledi. Çocuğa para cezası verilmez, yetişkin tam ceza alır.",
+     "dikkat": "Suç ortaklığındaki yardım eden, azmettiren ayrımı burada yoktur; katılan herkes faildir."
+    },
+    {
+     "b": "Birden çok fiil, birden çok ceza",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Önce fiil sayısını bul. Tek fiil birkaç kabahat oluşturuyorsa ve hepsi yalnız para cezası öngörüyorsa en ağırı verilir. Para cezası dışında bir tedbir de varsa her yaptırım ayrı ayrı uygulanır.",
+      "Aynı kabahat birkaç kez işlenmişse her biri için ayrı ceza vardır. Kesintisiz süren fiil ise karar verilene kadar tek sayılır.",
+      "Fiil hem suç hem kabahatse yalnız suçtan yaptırım uygulanır. Suçtan yaptırım uygulanamıyorsa kabahat yeniden devreye girer; böylece fiil karşılıksız kalmaz."
+     ],
+     "ornek": "İzinsiz bir faaliyet on gün aralıksız sürdü ve sonra tutanak tutuldu. On ayrı ceza değil, tek ceza verilir. Karardan sonra sürdürülürse yeni bir fiil başlar."
+    },
+    {
+     "b": "Para cezası ve indirimi",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Para cezası sabit (maktu) ya da bir tutara oranlı (nispi) olabilir. Alt ve üst sınır verilmişse idare rastgele seçmez; haksızlığın içeriğine, kusura ve kişinin ekonomik durumuna birlikte bakar.",
+      "Özel kanunda ödeme süresi yoksa tebliğden itibaren bir ay içinde ödenir. Bu sürede ödeyene yüzde yirmi beş indirim yapılır. Ödemek cezayı kabullenmek değildir; kanun yolu hakkı sürer.",
+      "Durumu elverişli olmayana, ilk taksit peşin ödenmek üzere bir yıl içinde dört eşit taksit tanınabilir. Taksit aksarsa kalanın tamamı istenir."
+     ],
+     "ornek": "8.000 liralık cezanın süresinde ödenmesi hâlinde 2.000 lira indirim yapılır, 6.000 lira ödenir. Kişi ardından yine başvuru yapabilir."
+    },
+    {
+     "b": "Mülkiyetin kamuya geçirilmesi",
+     "m": [
+      "18"
+     ],
+     "p": [
+      "Bu yaptırım para cezasından ağırdır, çünkü kişinin malını elinden alır. Bu nedenle ancak kanunda açık hüküm varsa uygulanır.",
+      "Karar eşyaya bağlıdır: faile ayrıca ceza verilmiş olması gerekmez. Kesinleşene kadar eşyaya el konulabilir ya da eşya kişinin muhafazasında bırakılabilir. Karar kesinleşince yerine getirilir ve eşya kural olarak Devlete geçer. Eşya yoksa onun yerine geçen değerin geçirilmesine de karar verilebilir."
+     ],
+     "ornek": "Failin kimliği belirlenemedi ama kabahate konu eşya bulundu. Kanunda açık hüküm varsa mülkiyetin kamuya geçirilmesine yine karar verilebilir."
+    }
+   ],
    "temel": [
     "Kabahat, suç kadar ağır olmayan ama kanunun idari yaptırım öngördüğü haksızlıktır.",
     "Karşılığı hapis değil, idari para cezası veya idari tedbirdir.",
@@ -256,7 +339,7 @@
   {
    "id": "yol",
    "ad": "Karar, zamanaşımı ve başvuru",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "20",
     "21",
@@ -272,6 +355,74 @@
     "31"
    ],
    "amac": "İdari yaptırım kararını kimin verdiğini, zamanaşımını ve başvuru sürelerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kararı kim verir?",
+     "m": [
+      "22",
+      "23",
+      "24"
+     ],
+     "p": [
+      "Önce ilgili kanuna bakılır; yetkili kurul, makam ya da görevli orada yazıyorsa odur. Yazmıyorsa kurumun en üst amiri yetkilidir. Yetki, kurumun görev alanıyla sınırlıdır.",
+      "Savcı ve mahkeme de karar verebilir. Savcı soruşturmada bir kabahat öğrenirse kuruma bildirebilir ya da kendisi karar verir. Soruşturulan fiilin suç değil kabahat olduğu anlaşılırsa kurum daha önce karar vermemişse savcı karar verir. Aynı şey dava sırasında ortaya çıkarsa kararı mahkeme verir."
+     ],
+     "ornek": "Kaçakçılık şüphesiyle açılan soruşturmada fiilin yalnız kabahat olduğu anlaşıldı ve gümrük henüz karar vermedi. Savcı idari yaptırım kararını verir."
+    },
+    {
+     "b": "Tutanak ve tebliğ",
+     "m": [
+      "25",
+      "26"
+     ],
+     "p": [
+      "Karar tutanağı dört soruyu cevaplamalıdır: kim, ne yaptı, bunu ne kanıtlıyor, kararı kim ne zaman verdi. Fiilin yeri ve zamanı da yazılır. Eksik tutanak, başvuruda idarenin en zayıf yanıdır.",
+      "Karar Tebligat Kanunu'na göre tebliğ edilir ve metinde hangi yola, nereye, kaç günde başvurulacağı yazılır. Kişi oradaysa tutanak kendisine imzalatılır, imzadan kaçınırsa bu durum yazılır ve bir örnek verilir. Tüzel kişiye ise karar her hâlde tebliğ edilir."
+     ],
+     "ornek": "Şirket çalışanı tutanağı yerinde imzaladı. Şirket hakkındaki karar bakımından bu yetmez; kararın ayrıca tüzel kişiye tebliği gerekir."
+    },
+    {
+     "b": "İki zamanaşımını ayır",
+     "m": [
+      "20",
+      "21"
+     ],
+     "p": [
+      "Soruşturma zamanaşımı ceza verilmeden önce işler; dolarsa artık para cezası verilemez. Fiilin işlenmesiyle ya da neticenin gerçekleşmesiyle başlar. Ceza miktarına göre üç, dört ya da beş yıldır; oranlı cezada sekiz yıldır. Fiil aynı zamanda suçsa ceza kanunundaki dava zamanaşımına bakılır.",
+      "Yerine getirme zamanaşımı ise karar kesinleştikten sonra işler; dolarsa verilmiş ceza artık tahsil edilemez. Kesinleşmeyi izleyen takvim yılının başında başlar. Miktara göre üç ila yedi yıl, mülkiyetin kamuya geçirilmesinde on yıldır."
+     ],
+     "ornek": "Ceza 10 Mart 2026'da kesinleşti. Yerine getirme zamanaşımı o gün değil 1 Ocak 2027'de başlar.",
+     "dikkat": "Sekiz yıl nispi cezada soruşturma, on yıl kamuya geçirmede yerine getirme süresidir."
+    },
+    {
+     "b": "Karara karşı başvuru",
+     "m": [
+      "27",
+      "28",
+      "31"
+     ],
+     "p": [
+      "Kişi, tebliğ ya da yüzüne okunmadan itibaren en geç on beş gün içinde sulh ceza yargı merciine başvurur. Başvurulmazsa karar kesinleşir. Başvuru harçsızdır.",
+      "Mücbir sebep varsa sebep kalkınca yedi gün daha vardır. Bu geç başvuru kesinleşmeyi engellemez, ama mahkeme yerine getirmeyi durdurabilir.",
+      "Mahkeme dilekçeyi kuruma gönderir, kurum on beş gün içinde işlem dosyasıyla cevap verir. Taraflar dinlenebilir. Sonuçta başvuru reddedilir ya da karar kaldırılır; alt ve üst sınırlı cezada miktar da değiştirilebilir.",
+      "Aynı işlemde idari yargının görevine giren başka bir karar da varsa hepsi idari yargıda birlikte görülür. Böylece iki mahkemenin çelişen karar vermesi önlenir."
+     ],
+     "ornek": "Aynı işlemle hem para cezası verildi hem ruhsat iptal edildi. Ruhsat iptali idari yargının işidir; para cezasına itirazlar da orada incelenir."
+    },
+    {
+     "b": "İtiraz ve vazgeçme",
+     "m": [
+      "29",
+      "30"
+     ],
+     "p": [
+      "Mahkemenin son kararına karşı tebliğden itibaren iki hafta içinde itiraz edilir ve karar dosya üzerinden verilir. Kanunda belirtilen küçük tutarlı cezalarda mahkeme kararı kesindir, itiraz yolu yoktur.",
+      "Başvuran karar çıkana kadar vazgeçebilir, ama aynı konuda yeniden başvuramaz. Kurum da karar çıkana kadar başvuruyu haklı bulup kendi kararını geri alabilir."
+     ],
+     "ornek": "Kurum, mahkeme karar vermeden cezanın yanlış kişiye kesildiğini fark etti. Kararını kendisi geri alır; mahkemenin kaldırmasını beklemek zorunda değildir.",
+     "dikkat": "On beş gün idarenin kararına başvuru, iki hafta mahkeme kararına itiraz süresidir."
+    }
+   ],
    "temel": [
     "İdari yaptırım kararını kanunda gösterilen makam verir. Kanun susuyorsa kurumun en üst amiri yetkilidir.",
     "Karar ilgiliye tebliğ edilir.",

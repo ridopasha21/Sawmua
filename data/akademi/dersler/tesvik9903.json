@@ -1,0 +1,869 @@
+{
+ "id": "tesvik9903",
+ "ad": "Yatırımlarda Devlet Yardımları Hakkında Karar (9903)",
+ "kisa": "Yatırım Teşvik",
+ "belge": "20.5.9903",
+ "aciklama": "Yatırım teşvik belgesi: programlar, gümrük vergisi muafiyeti ve öbür destekler, tamamlama vizesi, satış ve müeyyide.",
+ "konular": [
+  {
+   "id": "sistem",
+   "ad": "Teşvik sistemi ve programlar",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "36"
+   ],
+   "amac": "Teşvik sisteminin parçalarını, programları kimin yürüttüğünü ve aranan şartları öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Üç parçalı yapı",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Karar destekleri üç başlıkta toplar. Türkiye Yüzyılı Kalkınma Hamlesi proje seçerek, Sektörel Teşvik Sistemi yatırım konusuna bakarak destek verir.",
+      "Bölgesel teşvikler ise yatırımın yerine bakar ve öbür ikisine eklenir."
+     ],
+     "ornek": "Hedef yatırımlar arasında sayılan bir tesis 5. bölgede kurulursa sektörel destekle birlikte bölgesel prim desteğini de alır."
+    },
+    {
+     "b": "Bölgeler",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "İller sosyo-ekonomik gelişmişliğe göre altı bölgeye ayrılır. Liste Kararın 2 sayılı ekindedir.",
+      "Numara büyüdükçe gelişmişlik azalır, destek artar."
+     ],
+     "ornek": "Ankara, Bursa ve İstanbul 1. bölgede, Van ve Şırnak 6. bölgededir."
+    },
+    {
+     "b": "Kalkınma Hamlesi programları",
+     "m": [
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Üç programın her birinde ayrı bir değerlendirme komitesi projeyi tek tek inceler.",
+      "Teknoloji Hamlesi öncelikli ürünlere, Yerel Kalkınma Hamlesi illere özgü konulara, Stratejik Hamle dışa bağımlılığı azaltan yatırımlara bakar.",
+      "Stratejik Hamlede beş ölçütten en az üçünü karşılayan proje, fizibilite raporu için kalkınma ve yatırım bankasına gönderilir."
+     ],
+     "dikkat": "Üç programın konu listeleri de her yıl ocak ayında güncellenebilir."
+    },
+    {
+     "b": "Yatırımda aranan şartlar",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Yatırım, ek-3'teki konulardan birine girmeli ve oradaki şartı sağlamalıdır. Kalkınma Hamlesi ile dijital ve yeşil dönüşüm yatırımlarında bu aranmaz.",
+      "Asgari yatırım tutarı bölgeye göre değişir ve TL tutarları her yıl güncellenir."
+     ],
+     "ornek": "Yatırımcı belgeye başvurmadan önce makine almışsa bu harcama belgeye yazılmaz.",
+     "dikkat": "Marka, lisans, know-how gibi kalemlerin payı %25'i geçemez."
+    },
+    {
+     "b": "Dijital ve yeşil dönüşüm",
+     "m": [
+      "9",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Dijital program işletmenin işleyişine teknoloji katan, yeşil program kaynak verimli ve düşük karbonlu üretim amaçlayan yatırımlar içindir.",
+      "Desteklenmesine karar verilen bu yatırımlar öncelikli yatırım sayılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Yatırım teşviki, yatırımcıya teşvik belgesi verilerek uygulanır.",
+    "Belgeyi Sanayi ve Teknoloji Bakanlığı verir.",
+    "İller gelişmişliğe göre altı bölgeye ayrılır."
+   ],
+   "sinav": [
+    "Sistem üç parçadır: Türkiye Yüzyılı Kalkınma Hamlesi, Sektörel Teşvik Sistemi, bölgesel teşvikler (m.4).",
+    "Kalkınma Hamlesinde üç program vardır: Teknoloji, Yerel Kalkınma, Stratejik (m.4).",
+    "Sektörel sistem ikiye ayrılır: Öncelikli ve Hedef Yatırımlar (m.4).",
+    "Müracaatlar 31/12/2030'a kadar değerlendirilir (m.5).",
+    "Müracaattan önce yapılan harcama belgeye alınmaz (m.5).",
+    "Maddi olmayan duran varlık payı en çok %25'tir (m.5).",
+    "Stratejik Hamlede beş ölçütten üçü aranır (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Karardaki TL tutarları her yıl yeniden değerleme oranıyla güncellenir. Bu yüzden güncel tutar için tebliğe bakılır."
+    },
+    {
+     "m": "4",
+     "p": "Makine desteği yalnız Kalkınma Hamlesi programlarının listesinde vardır, Sektörel Teşvik Sisteminde yoktur."
+    },
+    {
+     "m": "8",
+     "p": "Yeşil ve dijital dönüşüm yatırımları, Karardaki asgari tutarı sağlıyorsa beş ölçütlü ön değerlendirmeye girmeden desteklenebilir."
+    },
+    {
+     "m": "5",
+     "p": "KOBİ olmayan yatırımcı ile Yerel Kalkınma Hamlesi yatırımcısı ekosistem geliştirme planı uygular. Payı sabit yatırım tutarının en az %2'sidir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Programları kim yürütür?",
+     "basliklar": [
+      "Program",
+      "Yürüten birim",
+      "Konu listesi"
+     ],
+     "satirlar": [
+      [
+       "Teknoloji Hamlesi",
+       "Stratejik Araştırmalar ve Verimlilik Genel Müdürlüğü",
+       "Öncelikli ürün listesi"
+      ],
+      [
+       "Yerel Kalkınma Hamlesi",
+       "Kalkınma Ajansları Genel Müdürlüğü",
+       "Yerel yatırım konuları listesi"
+      ],
+      [
+       "Dijital Dönüşüm",
+       "Milli Teknoloji Genel Müdürlüğü",
+       "Yok"
+      ],
+      [
+       "Yeşil Dönüşüm",
+       "Stratejik Araştırmalar ve Verimlilik Genel Müdürlüğü",
+       "Yok"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "altı bölgeye ayrılmıştır",
+     "anlam": "Bölge sayısı."
+    },
+    {
+     "m": "5",
+     "f": "5",
+     "alinti": "31/12/2030 tarihine kadar yapılacak olan teşvik belgesi",
+     "anlam": "Son müracaat."
+    },
+    {
+     "m": "5",
+     "f": "6",
+     "alinti": "teşvik belgesi kapsamına alınmaz",
+     "anlam": "Eski harcama."
+    },
+    {
+     "m": "8",
+     "f": "4",
+     "alinti": "beş kriterden üçünü sağladığı tespit edilen projeleri",
+     "anlam": "Ön değerlendirme."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tesvik9903-sistem-k1",
+     "deste": "sayi",
+     "on": "Karara göre kaç bölge vardır?",
+     "arka": "Altı",
+     "m": "3"
+    },
+    {
+     "id": "tesvik9903-sistem-k2",
+     "deste": "sure",
+     "on": "Teşvik belgesi müracaatının son tarihi nedir?",
+     "arka": "31/12/2030",
+     "m": "5"
+    },
+    {
+     "id": "tesvik9903-sistem-k3",
+     "deste": "oran",
+     "on": "Maddi olmayan duran varlıkların payı en çok kaçtır?",
+     "arka": "%25",
+     "m": "5"
+    },
+    {
+     "id": "tesvik9903-sistem-k4",
+     "deste": "sayi",
+     "on": "Stratejik Hamlede beş ölçütten kaçı aranır?",
+     "arka": "Üçü",
+     "m": "8"
+    },
+    {
+     "id": "tesvik9903-sistem-k5",
+     "deste": "makam",
+     "on": "Yerel Kalkınma Hamlesini hangi birim yürütür?",
+     "arka": "Kalkınma Ajansları Genel Müdürlüğü",
+     "m": "7"
+    },
+    {
+     "id": "tesvik9903-sistem-k6",
+     "deste": "kavram",
+     "on": "Sektörel Teşvik Sistemi hangi iki sistemden oluşur?",
+     "arka": "Öncelikli Yatırımlar ve Hedef Yatırımlar",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Teşvik sistemi",
+    "merkez": "9903 sayılı Karar",
+    "gruplar": [
+     {
+      "ad": "Türkiye Yüzyılı Kalkınma Hamlesi",
+      "ogeler": [
+       "Teknoloji Hamlesi",
+       "Yerel Kalkınma Hamlesi",
+       "Stratejik Hamle"
+      ]
+     },
+     {
+      "ad": "Sektörel Teşvik Sistemi",
+      "ogeler": [
+       "Öncelikli Yatırımlar",
+       "Hedef Yatırımlar"
+      ]
+     },
+     {
+      "ad": "Bölgesel teşvikler",
+      "ogeler": [
+       "Sigorta primi işveren hissesi",
+       "Sigorta primi (6. bölge)"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 program, 2 sistem, 6 bölge."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yerel program ajansla, dijital program milli teknolojiyle yürür."
+    }
+   ],
+   "tuzak": [
+    "Yerel yatırım konuları her il için dört konudur; bölge sayısı olan altıyla karıştırılmaz.",
+    "Dijital Dönüşüm yatırımlarında maddi olmayan varlık için %25 sınırı uygulanmaz."
+   ]
+  },
+  {
+   "id": "destek",
+   "ad": "Destek unsurları",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
+   ],
+   "amac": "Teşvik belgesinin sağladığı destekleri, gümrük yönü ağır basacak biçimde öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Gümrük vergisi muafiyeti",
+     "m": [
+      "2",
+      "13"
+     ],
+     "p": [
+      "Muafiyet, ithalatta gümrük vergisi oranının %0 uygulanması demektir. Belgedeki yatırım malı makine ve teçhizat içindir.",
+      "Ek-4'te sayılan makineler belge kapsamında gelebilir ama muafiyet alamaz."
+     ],
+     "dikkat": "Muafiyet eşyanın bütününe değil, yatırım malı makine ve teçhizata tanınır."
+    },
+    {
+     "b": "Belge çıkmadan ithalat",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Belge için müracaat edilmiş ama belge düzenlenmemişse ithalat durmaz. Bakanlığın görüşü alınır, Ticaret Bakanlığı teminatla izin verebilir.",
+      "Teminat, belge olsaydı alınmayacak vergi ve kesintilerin toplamı kadardır. Süre altı aydır ve eşyanın serbest dolaşıma girdiği gün başlar."
+     ],
+     "ornek": "Eşya 10 Mart'ta serbest dolaşıma girdiyse altı aylık süre 10 Eylül'de dolar. Uzatma için izleyen üç ay içinde Ticaret Bakanlığına başvurulur.",
+     "dikkat": "Başvurulmazsa teminat irat kaydedilir."
+    },
+    {
+     "b": "KDV ve finansal kiralama",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Makinenin ithali ve yurt içinden alımı KDV'den istisna edilebilir. Yazılım ve gayri maddi hak satışları da buna girer.",
+      "Kiralama şirketi ayrı belge almaz, yatırımcının belgesi kullanılır. İthalattan ikisi birlikte sorumlu olur."
+     ]
+    },
+    {
+     "b": "Faiz ve makine desteği",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Faiz ya da kâr payı desteği kredinin yükünü hafifletir, en çok beş yıl ödenir.",
+      "Makine desteği yalnız Kalkınma Hamlesi yatırımlarına verilir ve makine bedelinin %25'idir. Biri alınırsa öbürü alınamaz."
+     ],
+     "dikkat": "Faiz desteğinde kredinin en çok sabit yatırım tutarının %70'ine kadar olan kısmı dikkate alınır."
+    },
+    {
+     "b": "Vergi indirimi",
+     "m": [
+      "20"
+     ],
+     "p": [
+      "Gelir ya da kurumlar vergisi, yatırıma katkı tutarına ulaşılana kadar %60 indirimli uygulanır.",
+      "Katkı oranı programa göre değişir: %50, %40, %30, %20."
+     ],
+     "ornek": "Öncelikli yatırımda, indirime esas yatırım tutarı 100 birimse yatırıma katkı tutarı 30 birimdir."
+    },
+    {
+     "b": "Prim destekleri",
+     "m": [
+      "18",
+      "19",
+      "22"
+     ],
+     "p": [
+      "İşveren hissesi desteği 1. bölgede kural olarak yoktur, 6. bölgede 12 yıldır. Kalkınma Hamlesi yatırımlarında 6. bölgede 12, öbürlerinde 8 yıl uygulanır.",
+      "İşçi hissesi desteği yalnız 6. bölgededir ve 10 yıldır."
+     ],
+     "ornek": "3. bölgede organize sanayi bölgesine kurulan tesis, işveren hissesi desteğinde 4. bölgenin süresinden yararlanabilir."
+    },
+    {
+     "b": "Kullanılmış tesis ve makine",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Kullanılmış komple tesis, yurt dışında yapılan ekspertizden sonra ithal edilebilir. Serbest bölgeden getirilmesine izin verilmez.",
+      "Orta-yüksek ve yüksek teknolojili yatırımlarda kullanılmış makine de alınabilir; ek-4'tekiler dışarıdadır."
+     ],
+     "dikkat": "Kullanılmış tesis ve makine vergi indirimi, makine desteği ve faiz desteği alamaz."
+    }
+   ],
+   "temel": [
+    "Destek unsuru, belge sahibine tanınan kolaylığın adıdır.",
+    "Muafiyet makine ve teçhizat içindir.",
+    "Bazı destekler birbirinin yerine geçer, birlikte alınamaz."
+   ],
+   "sinav": [
+    "Yatırım malı makine ve teçhizata gümrük vergisi muafiyeti uygulanır (m.13).",
+    "Belge çıkmadan ithalat, Ticaret Bakanlığınca teminatla yapılabilir (m.13).",
+    "Teminat süresi bir defada altı aydır (m.13).",
+    "Süre uzatımı, bitimi izleyen üç ayda doğrudan Ticaret Bakanlığından istenir (m.13).",
+    "Finansal kiralamada yatırımcı ile şirket müteselsilen sorumludur (m.13).",
+    "Faiz desteği alan yatırım makine desteği alamaz (m.15, 16).",
+    "Yatırıma katkı oranları %50, %40, %30 ve %20'dir (m.20).",
+    "Serbest bölgeden kullanılmış komple tesis ithal edilemez (m.23)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Ek-4'teki makineler belge kapsamında ithal edilebilir ama gümrük vergisi muafiyetinden yararlanamaz."
+    },
+    {
+     "m": "18",
+     "p": "İşveren hissesi desteği 6. bölgede primin asgari ücrete denk gelen kısmının tamamı, öbür bölgelerde yarısıdır."
+    },
+    {
+     "m": "22",
+     "p": "Organize sanayi bölgesi ya da ek-5 ilçesi koşulu bir alt bölgenin, ikisi birden iki alt bölgenin süresini kazandırır."
+    },
+    {
+     "m": "23",
+     "p": "Kullanılmış komple tesis için en az iki Bakanlık personeli tesisin bulunduğu ülkede ekspertiz yapar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yatırıma katkı oranı",
+     "basliklar": [
+      "Program ya da sistem",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "Teknoloji ve Yerel Kalkınma Hamlesi",
+       "%50"
+      ],
+      [
+       "Stratejik Hamle",
+       "%40"
+      ],
+      [
+       "Öncelikli Yatırımlar",
+       "%30"
+      ],
+      [
+       "Hedef Yatırımlar",
+       "%20"
+      ]
+     ]
+    },
+    {
+     "ad": "İşveren hissesi desteğinin süresi",
+     "basliklar": [
+      "Bölge",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "1",
+       "Yok"
+      ],
+      [
+       "2",
+       "1 yıl"
+      ],
+      [
+       "3",
+       "2 yıl"
+      ],
+      [
+       "4",
+       "4 yıl"
+      ],
+      [
+       "5",
+       "8 yıl"
+      ],
+      [
+       "6",
+       "12 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "13",
+     "f": "4",
+     "alinti": "bir defada verilebilecek teminat süresi altı ay olup",
+     "anlam": "Teminat."
+    },
+    {
+     "m": "13",
+     "f": "3",
+     "alinti": "müteselsilen sorumludur",
+     "anlam": "Kiralama."
+    },
+    {
+     "m": "16",
+     "f": "3",
+     "alinti": "faiz veya kâr payı desteği sağlanmaz",
+     "anlam": "Tek destek."
+    },
+    {
+     "m": "23",
+     "f": "2",
+     "alinti": "serbest bölgelerden kullanılmış komple tesis ithaline izin verilmez",
+     "anlam": "Serbest bölge."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tesvik9903-destek-k1",
+     "deste": "sure",
+     "on": "Belge çıkmadan ithalatta teminat bir defada ne kadar süreyle verilir?",
+     "arka": "Altı ay",
+     "m": "13"
+    },
+    {
+     "id": "tesvik9903-destek-k2",
+     "deste": "makam",
+     "on": "Teminat süresini uzatmak için nereye başvurulur?",
+     "arka": "Ticaret Bakanlığına",
+     "m": "13"
+    },
+    {
+     "id": "tesvik9903-destek-k3",
+     "deste": "oran",
+     "on": "Stratejik Hamlede yatırıma katkı oranı kaçtır?",
+     "arka": "%40",
+     "m": "20"
+    },
+    {
+     "id": "tesvik9903-destek-k4",
+     "deste": "oran",
+     "on": "Hedef yatırımlarda yatırıma katkı oranı kaçtır?",
+     "arka": "%20",
+     "m": "20"
+    },
+    {
+     "id": "tesvik9903-destek-k5",
+     "deste": "sure",
+     "on": "6. bölgede işveren hissesi desteği kaç yıldır?",
+     "arka": "12 yıl",
+     "m": "18"
+    },
+    {
+     "id": "tesvik9903-destek-k6",
+     "deste": "sure",
+     "on": "6. bölgede işçi hissesi desteği kaç yıldır?",
+     "arka": "10 yıl",
+     "m": "19"
+    },
+    {
+     "id": "tesvik9903-destek-k7",
+     "deste": "kavram",
+     "on": "Makine desteği alan yatırım faiz desteği alabilir mi?",
+     "arka": "Hayır",
+     "m": "16"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Makine belge kapsamında nasıl ithal edilir?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Teşvik belgesi düzenlenmiş mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır, müracaat var",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Makine ek-4 listesinde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Teminat alınarak ithale izin verilebilir. Süre bir defada altı aydır.",
+      "m": "13"
+     },
+     "d": {
+      "sonuc": "Gümrük vergisi muafiyeti olmadan ithal edilir, yatırım tutarına katılabilir.",
+      "m": "13"
+     },
+     "e": {
+      "sonuc": "Yatırım malıysa gümrük vergisi muafiyeti uygulanır.",
+      "m": "13"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "50, 40, 30, 20: program değiştikçe onar onar iner."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "1, 2, 4, 8, 12: bölge ilerledikçe süre uzar."
+    }
+   ],
+   "tuzak": [
+    "Teminat süresinin uzatımı Sanayi ve Teknoloji Bakanlığından değil, Ticaret Bakanlığından istenir.",
+    "İşveren hissesi desteği 12 yıl, işçi hissesi desteği 10 yıldır; ikisi de 6. bölge için sorulur."
+   ]
+  },
+  {
+   "id": "belge",
+   "ad": "Belgenin izlenmesi, devir ve müeyyide",
+   "dk": 20,
+   "maddeler": [
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35"
+   ],
+   "amac": "Yatırım süresini, tamamlama vizesini, satış ve devir iznini ve belgenin iptalini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Süre ve ek süre",
+     "m": [
+      "29"
+     ],
+     "p": [
+      "Yatırımcı ne kadar sürede bitireceğini bildirir. Üç yıldan uzun süreyi Bakanlık üç yıla indirebilir.",
+      "Yetişmezse ilk sürenin yarısı kadar ek süre verilebilir. Mücbir sebepte ayrıca süre tanınabilir."
+     ],
+     "ornek": "İlk süresi 24 ay olan yatırıma 12 aya kadar ek süre verilebilir."
+    },
+    {
+     "b": "Tamamlama vizesi",
+     "m": [
+      "29"
+     ],
+     "p": [
+      "Süre bitince üç ay içinde vizeye başvurulur. Başvurmayana bildirim yapılır, iki ay daha beklenir, sonra belge iptal edilir.",
+      "Vize yerinde yapılan ekspertizle, bazı yatırımlarda yeminli mali müşavir raporuyla yapılır."
+     ]
+    },
+    {
+     "b": "Satış ve kiralama",
+     "m": [
+      "26",
+      "27"
+     ],
+     "p": [
+      "Vize müracaatından iki yıl geçene kadar makineyi satmak Bakanlık iznine bağlıdır. İzin verilirse o makinenin desteği geri alınır.",
+      "İki yıl dolmuş ve vize yapılmışsa satış serbesttir, destek geri istenmez."
+     ],
+     "ornek": "Vize müracaatı 1 Nisan 2026'da yapılmış ve vize tamamlanmışsa makine 1 Nisan 2028'den sonra serbestçe satılabilir.",
+     "dikkat": "Üretilen malı belge sahibinin satın alması koşuluyla kiralama da izne bağlıdır."
+    },
+    {
+     "b": "Devir ve yer değişikliği",
+     "m": [
+      "25",
+      "28"
+     ],
+     "p": [
+      "Vizesi yapılmamış belge, bütün hâlinde ve izinle devredilebilir. Devralan, kullanılmamış desteklerle devam eder.",
+      "Yatırım daha az desteklenen bölgeye taşınırsa aradaki fark geri alınır."
+     ]
+    },
+    {
+     "b": "Denetim ve müeyyide",
+     "m": [
+      "31",
+      "32"
+     ],
+     "p": [
+      "Bakanlık denetler; yatırımcı belge vermek ve yerinde incelemeye izin vermek zorundadır.",
+      "Aykırılıkta belge iptal edilir, destekler 6183 sayılı Kanuna göre geri alınır. Eksik küçükse yalnız ilgili kısım geri alınır."
+     ],
+     "dikkat": "Belgedeki makineyi süresinden önce satmak iptal sebebidir."
+    },
+    {
+     "b": "Başka destekler ve eski belgeler",
+     "m": [
+      "33",
+      "34"
+     ],
+     "p": [
+      "Aynı yatırım için kural olarak iki ayrı kurumdan destek alınmaz.",
+      "2012/3305 sayılı Karar kaldırılmıştır; yeni belgelerde 9903 sayılı Karar uygulanır."
+     ]
+    }
+   ],
+   "temel": [
+    "Yatırım bitince tamamlama vizesi yapılır.",
+    "Belgeyle alınan makine istenildiği an satılamaz.",
+    "Koşula uymayan yatırımcıdan destek geri alınır."
+   ],
+   "sinav": [
+    "Yatırımın başlangıcı, belge için müracaat tarihidir (m.29).",
+    "Ek süre, ilk sürenin yarısı kadar olabilir (m.29).",
+    "Tamamlama vizesine süre bitimini izleyen üç ayda başvurulur (m.29).",
+    "Bildirime rağmen iki ay içinde başvurulmazsa belge iptal edilir (m.29).",
+    "Vize müracaatından iki yıl geçmeden satış Bakanlık iznine bağlıdır (m.26).",
+    "Geri alma 6183 sayılı Kanuna göre yapılır (m.32).",
+    "2012/3305 sayılı Karar kaldırılmıştır (m.34)."
+   ],
+   "analiz": [
+    {
+     "m": "25",
+     "p": "Tamamlama vizesi yapılmamış belge izinle devredilebilir. Vizesi yapılmış belgenin bütün olarak devri uygun görülmez."
+    },
+    {
+     "m": "27",
+     "p": "Yatırımın bütün olarak kiralanması izne bağlıdır. İzin verilirse istihdama yönelik destekler durur."
+    },
+    {
+     "m": "32",
+     "p": "Yükümlülüğün bir kısmı yerine getirilmemiş ve iptal gerekmiyorsa yalnız ilgili destek geri alınır."
+    },
+    {
+     "m": "33",
+     "p": "Başka kamu kurumunun desteğinden yararlanan yatırım bu Karara göre müracaat edemez. Sübvansiyonlu kredi ve Teknoloji Hamlesi için ayrı kurallar vardır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Yatırım süresi 3 yıldan uzun istenirse",
+       "Bakanlık 3 yıla kadar düşürebilir"
+      ],
+      [
+       "Ek süre",
+       "İlk sürenin yarısı kadar"
+      ],
+      [
+       "Tamamlama vizesi müracaatı",
+       "Süre bitiminden sonra 3 ay"
+      ],
+      [
+       "Bakanlığın bildiriminden sonra",
+       "2 ay"
+      ],
+      [
+       "Sabit kıymetin serbestçe satılması",
+       "Vize müracaatından 2 yıl sonra"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "29",
+     "f": "1",
+     "alinti": "teşvik belgesi için Bakanlığa müracaat tarihidir",
+     "anlam": "Başlangıç."
+    },
+    {
+     "m": "29",
+     "f": "2",
+     "alinti": "ilk sürenin yarısı kadar ek süre verilebilir",
+     "anlam": "Ek süre."
+    },
+    {
+     "m": "26",
+     "f": "1",
+     "alinti": "sabit kıymetlerin satışı Bakanlığın iznine tabidir",
+     "anlam": "Satış."
+    },
+    {
+     "m": "32",
+     "f": "3",
+     "alinti": "6183 sayılı Kanun hükümleri çerçevesinde yatırımcıdan geri alınır",
+     "anlam": "Geri alma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tesvik9903-belge-k1",
+     "deste": "kavram",
+     "on": "Yatırımın başlangıç tarihi hangisidir?",
+     "arka": "Belge için müracaat tarihi",
+     "m": "29"
+    },
+    {
+     "id": "tesvik9903-belge-k2",
+     "deste": "sure",
+     "on": "Tamamlama vizesine kaç ay içinde başvurulur?",
+     "arka": "Üç ay",
+     "m": "29"
+    },
+    {
+     "id": "tesvik9903-belge-k3",
+     "deste": "sure",
+     "on": "Bildirimden sonra kaç ay beklenir?",
+     "arka": "İki ay",
+     "m": "29"
+    },
+    {
+     "id": "tesvik9903-belge-k4",
+     "deste": "oran",
+     "on": "Ek süre en çok ne kadardır?",
+     "arka": "İlk sürenin yarısı",
+     "m": "29"
+    },
+    {
+     "id": "tesvik9903-belge-k5",
+     "deste": "sure",
+     "on": "Makine ne zaman serbestçe satılır?",
+     "arka": "Vize yapılmışsa, vize müracaatından iki yıl sonra",
+     "m": "26"
+    },
+    {
+     "id": "tesvik9903-belge-k6",
+     "deste": "kavram",
+     "on": "Destek hangi kanuna göre geri alınır?",
+     "arka": "6183",
+     "m": "32"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Belgenin yaşamı",
+    "adimlar": [
+     {
+      "ad": "Müracaat",
+      "ayrinti": "Yatırımın başlangıç tarihi budur."
+     },
+     {
+      "ad": "Yatırım",
+      "sure": "ek süre: yarısı",
+      "ayrinti": "Öngörülen sürede bitirilir."
+     },
+     {
+      "ad": "Vize müracaatı",
+      "sure": "3 ay",
+      "ayrinti": "Süre bitince başvurulur."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "2 ay",
+      "ayrinti": "Başvurmayana yazılır, sonra iptal gelir."
+     },
+     {
+      "ad": "Serbest satış",
+      "sure": "2 yıl",
+      "ayrinti": "Vize müracaatından sayılır."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 ay başvur, 2 ay uyarı, 2 yıl bekle, sonra sat."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Vizesi yapılan belge artık el değiştirmez."
+    }
+   ],
+   "tuzak": [
+    "İki yıllık süre vizenin yapıldığı günden değil, vize için müracaat tarihinden sayılır.",
+    "İcra yoluyla erken satış da müeyyide sebebidir; satışı yatırımcının istemiş olması aranmaz."
+   ]
+  }
+ ]
+}

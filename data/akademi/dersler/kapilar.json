@@ -8,7 +8,7 @@
   {
    "id": "kapi",
    "ad": "Sınır kapısında yetki, arama ve güvenlik",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "1",
     "2",
@@ -30,6 +30,109 @@
     "31"
    ],
    "amac": "Sınır kapısında, limanda ve hava meydanında kimin ne yetkisi olduğunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden tek otorite?",
+     "m": [
+      "1",
+      "2",
+      "4"
+     ],
+     "p": [
+      "Bir kapıda polis, gümrük, sağlık, işletme ve özel güvenlik yan yana çalışır. Her biri yalnız kendi amirini dinlerse acil durumda kimin söz sahibi olduğu belirsiz kalır. Yönetmelik bu boşluğu mülki idare amiriyle doldurur.",
+      "Fakat amirin elinde her iş yoktur. Kurumların teknik hizmetleri ve ticari faaliyetleri dışarıda bırakılmıştır. Kapsama hava meydanları, limanlar ve karayolu sınır kapıları girer."
+     ],
+     "ornek": "Mülki idare amiri, kapıdaki araç kuyruğu için kurumları ortak çalışmaya çağırabilir. Ama bir beyannamenin tarife pozisyonunu belirleyemez; bu gümrüğün teknik işidir."
+    },
+    {
+     "b": "Valinin yetkisi ve devri",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Yetkinin sahibi validir. Vali bunu sürekli görevlendireceği vali yardımcısına veya kaymakama devredebilir. Devir sorumluluktan kaçış değildir: vali izler, denetler ve gerektiğinde yetkiyi bizzat kullanır.",
+      "Görevli amir izinli ya da hasta ise kapı sahipsiz bırakılmaz. Vali, mülki idare hizmetleri sınıfından bir vekil belirler."
+     ],
+     "ornek": "Kapıdan sorumlu kaymakam iki hafta izne çıktı. Yerine kapıdaki en kıdemli müdür kendiliğinden geçmez; vali mülki idareden vekil görevlendirir."
+    },
+    {
+     "b": "Giriş kartının iki kontrolü",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Kart kapının anahtarıdır; bu yüzden iki kaynaktan sorgulanır. Emniyet güvenlik tahkikatını yapar. Ayrıca kaçakçılık geçmişi için Kaçakçılık Bilgi Bankasına bakılır. İkisi tamamlanıp kart düzenlendikten sonra mülki idare amirliği onaylar.",
+      "Kural resmî ve özel bütün kuruluşların personelini ve araçlarını kapsar. Kart türleri ve park düzeni gibi ayrıntılar valinin onayladığı yönergeyle belirlenir."
+     ],
+     "ornek": "Özel bir temizlik firmasının işçisi kapıda çalışacak. “Kamu görevlisi değil” diye kontrol atlanmaz; aynı iki sorgu ve onay gerekir."
+    },
+    {
+     "b": "Arama: emir, yapan, mühür",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Emir yazılıdır ve aramayı kimin yapacağı içinde belirtilir. Acil durumda söz yeter ama yazılı teyit en kısa zamanda gelir. Böylece hız sağlanır, kayıt da kaybolmaz.",
+      "Kim arar sorusunun cevabı yere bağlıdır: gümrüklü alanda gümrük ve gümrük muhafaza, öteki sahada kolluk. Gümrük mührü sökülecekse ilgili kuruluş da işe katılır, çünkü mühür onun güvencesidir."
+     ],
+     "ornek": "Gümrüklü sahada mühürlü bir tırla ilgili acil ihbar geldi. Amir sözlü emir verir, gümrük birimi aramayı yapar, mühür ilgili idarenin katılımıyla açılır, emir en kısa zamanda yazıya dökülür.",
+     "dikkat": "Aramada iki ayrı soru vardır: emri kim verir ve aramayı kim yapar? Emir mülki idare amirinden, uygulama yetkili birimden gelir."
+    },
+    {
+     "b": "Bilgi ve personel yardımı",
+     "m": [
+      "9",
+      "15"
+     ],
+     "p": [
+      "Bir kurum yasa dışı bir durum öğrenirse hem kendi görevini yapar hem ilgili birime ve mülki idare amirine hemen iletir. Bilgiyi saklamak ya da yalnız başkasına havale etmek yetmez.",
+      "Amir isterse kurumlar birbirine geçici personel ve araç verir. Yardıma giden personel, gittiği birimin amirinin yönetiminde çalışır. Asıl görev aksatılmaz.",
+      "Yazışmalar mülki idare amirliği üzerinden yürür. Teknik, istatistiki, mali ve ticari konular doğrudan yazılır."
+     ],
+     "ornek": "Gümrük idaresinin tahsilat istatistiği doğrudan kendi bakanlığına gider. Kapıdaki güvenlik düzeniyle ilgili yazı ise amirlik üzerinden geçer."
+    },
+    {
+     "b": "Disiplin, uzaklaştırma ve izin",
+     "m": [
+      "11",
+      "13",
+      "14"
+     ],
+     "p": [
+      "Mülki idare amiri ilgili kurumdan disiplin işlemi isteyebilir, gerekirse kendisi de soruşturup uyarma veya kınama verebilir. Daha ağır cezalar bu yetkide sayılmaz. İtiraz yeri validir.",
+      "Görevden uzaklaştırmada kişinin düzeyine bak. Birinci derece amirde valinin muvafakati gerekir, öteki personelde amir kendisi karar verir. Mazeret izninde de yetkilidir; en büyük amirin yıllık izninde ise zamanlama için görüş bildirir."
+     ],
+     "ornek": "Kapıdaki bir memur ile kurumun birinci derece amiri aynı olayda sakıncalı görüldü. Memuru amir resen uzaklaştırabilir; kurum amiri için önce valinin muvafakatini alır."
+    },
+    {
+     "b": "Kurul ve Komisyonu ayır",
+     "m": [
+      "18",
+      "19"
+     ],
+     "p": [
+      "Kurul merkezdedir ve stratejiyi belirler; bu yüzden yılda iki toplantı kural olarak yeter. Komisyon kapının başındadır ve günlük aksaklıkları konuşur; bu yüzden her ay toplanır. Acil durumda Komisyon kriz merkezi gibi çalışır.",
+      "Kurula görevlendirilen İçişleri Bakan Yardımcısı, Komisyona mülki idare amiri başkanlık eder. Komisyonun sekretaryası il göç idaresi müdürlüğündedir."
+     ],
+     "ornek": "Limandaki kamera arızası Komisyonun aylık gündemine girer. Bütün limanlar için ortak güvenlik stratejisi ise Kurulun işidir."
+    },
+    {
+     "b": "Uçak, VIP salonu, terminal ve liman",
+     "m": [
+      "25",
+      "26",
+      "27",
+      "31"
+     ],
+     "p": [
+      "Uçağın güvenliğinde temel sorumluluk işletmecidedir. Yetkisiz kişinin uçağa yaklaşmasını önlemek ise güvenlik biriminin görevidir.",
+      "VIP salonu kontrolsüz geçiş yeri değildir. Yolcular ve bagajlar cihazla kontrol edilir, silah inişte alınmak üzere teslim edilir. Karşılayan ve uğurlayan kişiler hiçbir durumda aprona geçemez.",
+      "Limanda önlem ikiye ayrılır: karada polis, jandarma, gümrük muhafaza ve özel güvenlik; denizde Sahil Güvenlik, deniz polisi, gümrük muhafaza ve özel güvenlik. Gümrük muhafaza iki listede de vardır."
+     ],
+     "ornek": "Yakınını karşılamaya gelen kişi ayrı bölüm bulunmadığı için kontrolden geçerek terminale alındı. Bu izin ona uçağın yanına kadar gitme hakkı vermez."
+    }
+   ],
    "temel": [
     "Bir sınır kapısında polis, gümrük, sağlık gibi birçok kurum vardır. Hepsini bir kişi bir araya getirir: mülki idare amiri.",
     "Bu yetki asıl olarak valinindir; vali yardımcısına veya kaymakama devredebilir.",

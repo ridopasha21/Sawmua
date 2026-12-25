@@ -1,0 +1,259 @@
+{
+ "id": "kademeyas",
+ "ad": "5434 sayılı Kanun geçici 205 inci madde (kademeli emeklilik yaşı)",
+ "kisa": "Kademeli Emeklilik",
+ "belge": "1.3.5434",
+ "aciklama": "Fiilî hizmet yılı, kademeli yaş cetveli ve yaş şartının kaldırılması.",
+ "konular": [
+  {
+   "id": "yas",
+   "ad": "Kademeli emeklilik yaşı",
+   "dk": 25,
+   "maddeler": [
+    "Geçici 205"
+   ],
+   "amac": "Kademeli yaş cetvelinin nasıl okunduğunu ve bugün hangi hükümle birlikte uygulandığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Kimleri ilgilendirir?",
+     "m": [
+      "Geçici 205"
+     ],
+     "p": [
+      "Madde, Emekli Sandığına tabi iştirakçilerin, yani eski memurların emeklilik geçişini düzenler. Yasa değişikliğinden önce göreve başlamış olanlar içindir."
+     ]
+    },
+    {
+     "b": "Hizmet yılı şartı",
+     "m": [
+      "Geçici 205"
+     ],
+     "p": [
+      "Kadın 20, erkek 25 fiilî hizmet yılını doldurmalıdır. Bu yılı 1999’daki yürürlük tarihinde doldurmuş olanlar istekle emekli olabilir."
+     ],
+     "dikkat": "Hizmet yılı şartı bugün de sürer."
+    },
+    {
+     "b": "Kademeli yaş nasıl okunur?",
+     "m": [
+      "Geçici 205"
+     ],
+     "p": [
+      "Önce kişinin 23.5.2002’deki hizmeti bulunur. Sonra 20 ya da 25 yılı doldurmaya kaç yıl kaldığı hesaplanır ve cetveldeki satır okunur.",
+      "Kalan süre arttıkça yaş da artar."
+     ],
+     "ornek": "23.5.2002’de 18 yıl hizmeti olan erkek memurun 25 yıla 7 yılı kalmıştır. 6 yıl 6 aydan fazla, 8 yıldan az olduğu için cetveldeki yaşı 48’dir."
+    },
+    {
+     "b": "Fiilî hizmet zammı",
+     "m": [
+      "Geçici 205"
+     ],
+     "p": [
+      "Bazı görevlerde hizmete ek süre eklenir. Eklenen süre kadar yaş haddinden de indirim yapılır."
+     ],
+     "ornek": "Cetveldeki yaşı 50 olan kişiye 2 yıl zam eklenmişse yaş haddi 48 olur."
+    },
+    {
+     "b": "2023’teki değişiklik",
+     "m": [
+      "Geçici 205"
+     ],
+     "p": [
+      "5510 sayılı Kanunun geçici 95 inci maddesi, geçici 205 inci maddeye göre emekli olacakların yaş dışındaki şartları taşımasını yeterli saydı. Madde 7438 sayılı Kanunla eklendi ve 3.3.2023’te yürürlüğe girdi.",
+      "Hüküm sonraki başvurular içindir; geçmişe dönük ödeme yapılmaz."
+     ],
+     "ornek": "25 fiilî hizmet yılını dolduran erkek iştirakçi, cetveldeki yaşı beklemeden istekte bulunabilir.",
+     "dikkat": "Soru “geçici 205 inci maddedeki cetvele göre” diyorsa cetveldeki yaş sorulmaktadır."
+    }
+   ],
+   "temel": [
+    "Kadın iştirakçi 20, erkek iştirakçi 25 fiilî hizmet yılını doldurmalıdır.",
+    "Yaş, 23.5.2002’de hizmet süresini doldurmaya kalan yıla göre belirlenir.",
+    "Yaş kadında 40’tan 55’e, erkekte 44’ten 58’e çıkar."
+   ],
+   "sinav": [
+    "Madde 4447 sayılı Kanunla eklendi, kademeler 4759 sayılı Kanunla yeniden düzenlendi.",
+    "Kanunun yürürlüğe girdiği tarihte 20 veya 25 yılı dolduranlarda kademe aranmaz.",
+    "Fiilî hizmet zammı kadar süre yaş haddinden indirilir.",
+    "5510 sayılı Kanunun geçici 95 inci maddesi (7438 sayılı Kanun), bu maddeye göre aylık bağlanacaklarda yaş şartını aramaz.",
+    "Geçici 95 inci madde geriye dönük ödeme hakkı vermez."
+   ],
+   "analiz": [
+    {
+     "m": "Geçici 205",
+     "p": "1999’da emeklilik yaşı yükseltilince eski çalışanlar için yumuşak bir geçiş gerekti. Emekliliğe az kalan düşük yaşta, çok kalan daha yüksek yaşta emekli olur."
+    },
+    {
+     "m": "Geçici 205",
+     "p": "Cetvelde iki tarih karıştırılır. 38 ve 43 yaş, 1999’daki yürürlük tarihinde iki yıldan az kalanlar içindir. Öbür kademeler 23.5.2002’deki duruma bakar."
+    },
+    {
+     "m": "Geçici 205",
+     "p": "3.3.2023’te yürürlüğe giren geçici 95 inci madde yaşı kaldırdı, hizmet yılını kaldırmadı. Sınavda soru hangi maddeyi soruyorsa ona göre cevap verilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "23.5.2002’de kalan süreye göre yaş (seçilmiş satırlar)",
+     "basliklar": [
+      "Kadında kalan süre",
+      "Kadın yaşı",
+      "Erkekte kalan süre",
+      "Erkek yaşı"
+     ],
+     "satirlar": [
+      [
+       "2 yıl veya az",
+       "40",
+       "2 yıl veya az",
+       "44"
+      ],
+      [
+       "5 yıldan fazla, 6 yıl",
+       "44",
+       "6 yıl 6 aydan fazla, 8 yıl",
+       "48"
+      ],
+      [
+       "10 yıldan fazla, 11 yıl",
+       "49",
+       "14 yıldan fazla, 15 yıl 6 ay",
+       "53"
+      ],
+      [
+       "16 yıldan fazla, 17 yıl",
+       "55",
+       "21 yıl 6 aydan fazla, 22 yıl",
+       "58"
+      ]
+     ]
+    },
+    {
+     "ad": "Bugün hangi şart aranır?",
+     "basliklar": [
+      "Şart",
+      "Geçici 95 ile birlikte"
+     ],
+     "satirlar": [
+      [
+       "Hizmet yılı",
+       "Aranır: kadın 20, erkek 25"
+      ],
+      [
+       "Yaş",
+       "Aranmaz"
+      ],
+      [
+       "Geriye dönük ödeme",
+       "Yapılmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "Geçici 205",
+     "f": "",
+     "alinti": "Kadın iştirakçilerden 20, erkek iştirakçilerden 25 fiili hizmet yılını dolduranların",
+     "anlam": "Hizmet yılı."
+    },
+    {
+     "m": "Geçici 205",
+     "f": "",
+     "alinti": "kadın ise 40, erkek ise 44 yaşını",
+     "anlam": "İlk kademe."
+    },
+    {
+     "m": "Geçici 205",
+     "f": "",
+     "alinti": "16 tam yıldan fazla, 17 tam yıl kalan kadın iştirakçiler 55 yaşını",
+     "anlam": "Son kademe."
+    },
+    {
+     "m": "Geçici 205",
+     "f": "",
+     "alinti": "hizmetlerine eklenen fiilî hizmet süresi zammı kadar indirim yapılır",
+     "anlam": "Zam."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kademeyas-yas-k1",
+     "deste": "sayi",
+     "on": "Kadın iştirakçide aranan fiilî hizmet kaç yıldır?",
+     "arka": "20",
+     "m": "Geçici 205"
+    },
+    {
+     "id": "kademeyas-yas-k2",
+     "deste": "sayi",
+     "on": "Erkek iştirakçide aranan fiilî hizmet kaç yıldır?",
+     "arka": "25",
+     "m": "Geçici 205"
+    },
+    {
+     "id": "kademeyas-yas-k3",
+     "deste": "sayi",
+     "on": "Kademede en yüksek kadın yaşı kaçtır?",
+     "arka": "55",
+     "m": "Geçici 205"
+    },
+    {
+     "id": "kademeyas-yas-k4",
+     "deste": "sayi",
+     "on": "Kademede en yüksek erkek yaşı kaçtır?",
+     "arka": "58",
+     "m": "Geçici 205"
+    },
+    {
+     "id": "kademeyas-yas-k5",
+     "deste": "kavram",
+     "on": "Kademeler hangi tarihteki kalan süreye bakar?",
+     "arka": "23.5.2002",
+     "m": "Geçici 205"
+    },
+    {
+     "id": "kademeyas-yas-k6",
+     "deste": "kavram",
+     "on": "Yaş şartını kaldıran hüküm hangisidir?",
+     "arka": "5510 sayılı Kanun geçici 95",
+     "m": "Geçici 205"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Yaş şartının üç durağı",
+    "olaylar": [
+     {
+      "ad": "1999",
+      "ayrinti": "4447 sayılı Kanun geçici 205 inci maddeyi ekledi"
+     },
+     {
+      "ad": "23 Mayıs 2002",
+      "ayrinti": "4759 sayılı Kanun kademeleri yeniden düzenledi"
+     },
+     {
+      "ad": "3 Mart 2023",
+      "ayrinti": "7438 sayılı Kanunla yaş şartı aranmaz oldu"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Kadın 20 yıl, erkek 25 yıl."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Kadında 40’tan 55’e, erkekte 44’ten 58’e."
+    }
+   ],
+   "tuzak": [
+    "Yaşın kalkması hizmet yılı şartını kaldırmadı.",
+    "Kalan süre bugüne göre değil 23.5.2002’ye göre hesaplanır.",
+    "İşçi ve esnaf için ayrı kanunların geçici maddeleri vardır; bu madde Emekli Sandığı iştirakçileri içindir."
+   ]
+  }
+ ]
+}

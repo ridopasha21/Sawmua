@@ -1,0 +1,252 @@
+{
+ "id": "tarifeizahname",
+ "ad": "Gümrük Tarife Cetveli İzahnamesi Tebliği (Seri No: 4)",
+ "kisa": "Tarife İzahnamesi",
+ "belge": "9.5.39450",
+ "aciklama": "İzahnamenin niteliği ve bağlayıcılığı; fasıl, pozisyon, alt pozisyon ve notlar.",
+ "konular": [
+  {
+   "id": "izahname",
+   "ad": "Gümrük Tarife Cetveli İzahnamesi",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6"
+   ],
+   "amac": "İzahnamenin ne olduğunu, bağlayıcılığını ve tarife kodunun basamaklarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Cetvel ve İzahname",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Tarife Cetveli kısa tanımlardan oluşur. Bir eşyanın o tanıma girip girmediği çoğu zaman tanımdan anlaşılmaz. İzahname bu tanımları örnekle, kapsam ve dışlama açıklamasıyla genişletir.",
+      "Kaynağı Dünya Gümrük Örgütü Armonize Sistem Komitesidir. Komite değişiklik yapınca Türkiye de İzahnameyi tebliğle yeniler."
+     ]
+    },
+    {
+     "b": "Bağlayıcılığı",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "İzahname, Nomanklatürün uluslararası düzeyde resmî yorumunda zorunlu ve tamamlayıcı bir unsurdur. 4458 sayılı Kanun gereği hem idare hem mahkeme onu esas tutar.",
+      "Muayene memuru tarife görüşünü yazarken İzahnameye dayanabilir; mükellef de aynı kaynağa dayanarak itiraz edebilir."
+     ],
+     "dikkat": "“Yalnız yol göstericidir, bağlamaz” diyen seçenek İzahname için yanlıştır."
+    },
+    {
+     "b": "Tarife kodunu okumak",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Kod soldan sağa daralır. İlk iki rakam fasıl, ilk dört rakam pozisyon, ilk altı rakam alt pozisyondur. Bu altı basamak Armonize Sistemi kullanan ülkelerde ortaktır; sonraki basamaklar ülkenin kendi cetveline aittir.",
+      "Bölüm, birbirine benzeyen eşyanın fasıllarını bir araya getirir ama kodda görünmez."
+     ],
+     "ornek": "8471.30 alt pozisyonunda 84 fasıl, 84.71 pozisyon, 8471.30 alt pozisyondur.",
+     "dikkat": "Pozisyon “sonraki iki rakam” değildir; fasıl rakamlarıyla birlikte dört rakamdır."
+    },
+    {
+     "b": "Notlar ve Genel Yorum Kuralları",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Bölüm notu, fasıl notu ve alt pozisyon notu kendi düzeylerinde neyin girip neyin girmediğini anlatır. Genel Yorum Kuralları ise Cetvelde yer alan ve tarifenin nasıl yorumlanacağını gösteren kurallardır.",
+      "Not okunmadan yalnız tanıma bakılarak yapılan sınıflandırma, dışlayan bir notu gözden kaçırabilir."
+     ]
+    },
+    {
+     "b": "Yürürlük sırası",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Seri No: 4 sayılı Tebliğ kendinden önceki Seri No: 3'ü kaldırmıştır. Eski baskıya dayanan bir görüş, İzahname metni değişmişse geçerliliğini yitirebilir; bu yüzden hangi serinin kullanıldığına bakılır."
+     ]
+    }
+   ],
+   "temel": [
+    "İzahname, Armonize Sistem Nomanklatürünün resmî yorumudur.",
+    "İdari ve kazai uygulamalarda esas tutulur; yalnız tavsiye niteliğinde bir kitap değildir.",
+    "Fasıl 2, pozisyon 4, alt pozisyon 6 basamaktır."
+   ],
+   "sinav": [
+    "İzahnameyi hazırlayan Dünya Gümrük Örgütü Armonize Sistem Komitesidir (m.2).",
+    "Dayanak 4458 sayılı Kanunun 15 inci maddesinin yedinci fıkrasıdır (m.5).",
+    "Armonize Sistem Sözleşmesi 3501 sayılı Kanunla kabul edilmiştir (m.1).",
+    "Bölüm birbirine benzeyen eşyanın fasıllarını içeren gruptur; numarası tarife kodunda yer almaz (m.4).",
+    "Seri No: 4 sayılı Tebliğ, Seri No: 3'ü yürürlükten kaldırmıştır (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "“Zorunlu ve tamamlayıcı unsur” sözü iki şey anlatır: İzahnameye bakmak gerekir, ama İzahname Cetvelin yerine geçmez."
+    },
+    {
+     "m": "4",
+     "p": "Bölüm notu hangi eşyanın o bölüme girmediğini de söyler; sınıflandırmada dışlayan notlar kapsayanlar kadar önemlidir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kodun basamakları",
+     "basliklar": [
+      "Düzey",
+      "Basamak",
+      "8471.30 örneği"
+     ],
+     "satirlar": [
+      [
+       "Fasıl",
+       "İlk 2",
+       "84"
+      ],
+      [
+       "Pozisyon",
+       "İlk 4",
+       "84.71"
+      ],
+      [
+       "Alt pozisyon",
+       "İlk 6",
+       "8471.30"
+      ]
+     ]
+    },
+    {
+     "ad": "Notlar nerede durur?",
+     "basliklar": [
+      "Not",
+      "Yeri",
+      "İşi"
+     ],
+     "satirlar": [
+      [
+       "Bölüm notu",
+       "Bölüm başlığından sonra",
+       "Bölüme giren ve girmeyen eşyayı açıklar"
+      ],
+      [
+       "Fasıl notu",
+       "Fasıl başlığından sonra",
+       "Fasılla ilgili açıklama yapar"
+      ],
+      [
+       "Alt pozisyon notu",
+       "Alt pozisyona ilişkin",
+       "Altı basamak düzeyini açıklar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "zorunlu ve tamamlayıcı bir unsur olan İzahname hükümleri",
+     "anlam": "Niteliği."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "idari ve kazai uygulamalarda esas tutulur",
+     "anlam": "Bağlayıcılığı."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "altı basamaklı sayı gruplarını",
+     "anlam": "Alt pozisyon."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tarifeizahname-izahname-k1",
+     "deste": "sayi",
+     "on": "Fasıl kaç basamakla gösterilir?",
+     "arka": "İki",
+     "m": "4"
+    },
+    {
+     "id": "tarifeizahname-izahname-k2",
+     "deste": "sayi",
+     "on": "Tarife pozisyonu kaç basamaklıdır?",
+     "arka": "Dört",
+     "m": "4"
+    },
+    {
+     "id": "tarifeizahname-izahname-k3",
+     "deste": "sayi",
+     "on": "Alt pozisyon kaç basamaklıdır?",
+     "arka": "Altı",
+     "m": "4"
+    },
+    {
+     "id": "tarifeizahname-izahname-k4",
+     "deste": "makam",
+     "on": "İzahnameyi kim hazırlar?",
+     "arka": "Dünya Gümrük Örgütü Armonize Sistem Komitesi",
+     "m": "2"
+    },
+    {
+     "id": "tarifeizahname-izahname-k5",
+     "deste": "kavram",
+     "on": "İzahname nerede esas tutulur?",
+     "arka": "İdari ve kazai uygulamalarda",
+     "m": "5"
+    },
+    {
+     "id": "tarifeizahname-izahname-k6",
+     "deste": "kavram",
+     "on": "Armonize Sistem Sözleşmesini kabul eden kanun hangisidir?",
+     "arka": "3501 sayılı Kanun",
+     "m": "1"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Genelden özele tarife",
+    "katlar": [
+     {
+      "ad": "Alt pozisyon",
+      "ayrinti": "İlk 6 basamak"
+     },
+     {
+      "ad": "Pozisyon",
+      "ayrinti": "İlk 4 basamak"
+     },
+     {
+      "ad": "Fasıl",
+      "ayrinti": "İlk 2 basamak"
+     },
+     {
+      "ad": "Bölüm",
+      "ayrinti": "Fasılları içeren grup"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "2, 4, 6: fasıl, pozisyon, alt pozisyon."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İzahname açıklar, mahkeme de ona bakar."
+    }
+   ],
+   "tuzak": [
+    "İzahname yalnız gümrük idaresini ilgilendirir sanılır; yargı uygulamasında da esas tutulur.",
+    "Bölüm numarası tarife kodunun ilk iki rakamı değildir; ilk iki rakam fasıldır.",
+    "İzahname Cetvelin kendisi değildir."
+   ]
+  }
+ ]
+}

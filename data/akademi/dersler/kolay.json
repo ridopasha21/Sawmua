@@ -26,6 +26,84 @@
     "16"
    ],
    "amac": "Yetkilendirilmiş yükümlü statüsünün koşullarını ve başvuru süreçlerini süreleriyle bilmek.",
+   "anlatim": [
+    {
+     "b": "Güven karşılığında hız",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "İdarenin her firmaya aynı yoğunlukta bakması kaynak israfıdır. Yetkilendirilmiş yükümlü uygulamasında firma önce ayrıntılı incelenir; güven oluşunca basitleştirilmiş usullerden ve emniyet kontrolü kolaylıklarından yararlanır.",
+      "Başvuran, serbest bölgeler dâhil Türkiye Gümrük Bölgesinde yerleşik ve en az üç yıldır fiilen faaliyette olmalıdır. Sertifikalı şirketi devralan ya da birleşmeyle kurulan şirkette üç yıl şartının istisnası vardır."
+     ],
+     "ornek": "Kâğıt üzerinde beş yıl önce kurulmuş ama iki yıldır çalışan firma üç yıllık fiilî faaliyet şartını karşılamaz."
+    },
+    {
+     "b": "Dört anahtar",
+     "m": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Güvenilirlik kişilerin sicili ve firmanın gümrük geçmişiyle ilgilidir. Kayıt koşulu eşyanın hareketinin defterden izlenebilmesidir. Mali yeterlilik taahhütleri karşılayabilmektir. Emniyet koşulu ise tesisi, yükü ve aracı yetkisiz girişe karşı korumaktır.",
+      "Mali yapıyı yeminli mali müşavir önceki üç yıla bakarak raporlar. İflas veya konkordato işlemi başlatılmış olmamalıdır. Ocak ile mart arasında geçen yılın tabloları hazır değilse ikinci, üçüncü ve dördüncü önceki yıllar alınır."
+     ],
+     "ornek": "Şubat 2027'de başvuran firmanın 2026 tabloları henüz hazır değil. İncelemede 2025, 2024 ve 2023 esas alınır.",
+     "dikkat": "Dört koşuldan üçünü çok iyi sağlamak dördüncünün eksikliğini kapatmaz."
+    },
+    {
+     "b": "YYS-I ve YYS-II merdiveni",
+     "m": [
+      "4/A"
+     ],
+     "p": [
+      "Bunlar sertifikanın yerine geçmez, sertifikaya eklenir. İki basamakta da firma imalatçı olmalı ve taban ihracatı yapmalıdır. Üçüncü koşul seçeneklidir: ya işçi sayısı ya daha yüksek ihracat.",
+      "YYS-I için taban 5 milyon dolar; yanında 50 işçi veya 10 milyon dolar ihracat. YYS-II için taban 1 milyon dolar; yanında 30 işçi veya 5 milyon dolar ihracat."
+     ],
+     "ornek": "İmalatçı firma yılda 6 milyon dolar ihracat yapıyor, 40 işçisi var. YYS-I tabanını geçer ama 50 işçisi de 10 milyon dolarlık ihracatı da yoktur. YYS-II koşullarını ise sağlar."
+    },
+    {
+     "b": "Başvuru masası: ön inceleme",
+     "m": [
+      "9",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Başvuru yetkili bölge müdürlüğüne yapılır. Resmî daireler ile sermayesinin tamamı devlete ait kuruluşlarda dört koşul aranmaz; bunların adresi Orta Anadolu Bölge Müdürlüğüdür.",
+      "Ön inceleme belgeye bakar ve on beş iş gününde biter; bilgi verilerek on beş iş günü uzatılabilir. Eksik belge bildirilirse firma kırk beş iş günü içinde tamamlar."
+     ],
+     "ornek": "Sermayesinin yarısı devlete ait şirket bu istisnadan yararlanamaz, çünkü “tamamı” koşulu yoktur."
+    },
+    {
+     "b": "Yerinde inceleme",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Kâğıt üzerinde güvenli görünen depo gerçekte açık kapılı olabilir. Bu yüzden kayıt ve güvenlik koşullarını sonradan kontrol yetkilisi yerinde inceler. Süre doksan iş günüdür.",
+      "Giderilebilir eksik varsa firma taahhüt verir ve doksan iş gününe kadar ek süre alır. Sonra yirmi iş günü içinde eksiklerin tamamlanıp tamamlanmadığına bakılır."
+     ],
+     "ornek": "Depoda kamera eksik çıktı. Firma tamamlamayı taahhüt etti. Başvuru hemen reddedilmez; ek sürenin sonunda yeniden bakılır."
+    },
+    {
+     "b": "Sertifika ve ret",
+     "m": [
+      "14",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Her şey uygunsa sertifika düzenlenir. Götürü teminat istenmemişse bu iş beş iş gününde biter. Sertifika düzenlendiği gün değil, sonraki ilk iş günü geçerli olur ve süresizdir.",
+      "Yanlış bölge müdürlüğüne başvuru ya da belirli belgelerin eksikliği ön inceleme yapılmadan retle sonuçlanır. Sertifikası iptal edilen kişi de üç yıl dolmadan yaptığı başvuruda aynı sonuçla karşılaşır."
+     ],
+     "ornek": "Sertifika cuma günü düzenlendi. Pazartesi iş günüyse geçerlilik pazartesi başlar.",
+     "dikkat": "Süresiz olmak denetimsiz olmak değildir; askıya alma, geri alma, iptal ve izleme hükümleri sürer."
+    }
+   ],
    "temel": [
     "Yetkilendirilmiş yükümlü, gümrüğün güvendiği ve işini kolaylaştırdığı firmadır. Kısaltması YYS’dir.",
     "Bu statüyü almak için firma dört yönden incelenir: güvenilirlik, düzenli kayıt, mali yeterlilik, emniyet ve güvenlik.",
@@ -249,7 +327,7 @@
   {
    "id": "kolayliklar",
    "ad": "Teminat, eksik beyan, yeşil hat ve ihracatçı izinleri",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "20",
     "21",
@@ -270,6 +348,98 @@
     "151"
    ],
    "amac": "Sertifika sahibine tanınan kolaylıkları ve ek koşullarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Eksik belgeyle beyan",
+     "m": [
+      "20",
+      "24"
+     ],
+     "p": [
+      "Eşya geldi ama menşe belgesi yolda olabilir. Eksik beyan, firmanın eşyayı bekletmeden beyan etmesini sağlar. Belge tescilden itibaren bir ayda tamamlanır.",
+      "İndirimli vergi belgesi için firma ilk ay içinde isterse üç ayı geçmeyen ek süre verilebilir. Kıymetle ilgili eksikte daha uzun süreye ihtiyaç kanıtlanırsa üç ayı aşan süre de belirlenebilir."
+     ],
+     "ornek": "Beyanname 5 Mart'ta tescil edildi. Olağan tamamlama günü 5 Nisan'dır. İndirimli oran belgesi için 10 Nisan'da ek süre istenirse istek ilk süre içinde yapılmamış olur.",
+     "dikkat": "Belge süresinde gelmezse firma uyarılır ve usulsüzlük cezası uygulanır; eksik beyan bedelsiz unutma hakkı değildir."
+    },
+    {
+     "b": "Yeşil hatta belge nerede?",
+     "m": [
+      "21",
+      "144"
+     ],
+     "p": [
+      "Yeşil hatta idare belge istemez; belge ise vardır ve firmada saklanır. İdare istediği an gösterilir. Vergi, firmanın kendi banka hesabından elektronik olarak ya da GÜMKART'la ödenir.",
+      "Yeşil hat garanti edilmiş bir hak değildir. Risk analizi sonucunda verilir. Bazı tahlil eşyası baştan dışarıdadır ve idare belirli risklerde belge kontrolü ya da muayene öngörebilir."
+     ],
+     "ornek": "Firmanın beyannamesi dün yeşil hatta, bugün risk nedeniyle muayeneye ayrıldı. Sertifikanın varlığı muayeneye engel değildir."
+    },
+    {
+     "b": "Kısmi teminat: tek işlemde az teminat",
+     "m": [
+      "27",
+      "28"
+     ],
+     "p": [
+      "Antrepo, gümrük kontrolü altında işleme ve geçici ithalatta verginin tamamı yerine yüzde onu kadar teminat alınır. Her işlem ayrı ele alınır. Dâhilde ve hariçte işlemenin kendi teminat kuralları saklıdır.",
+      "ÖTV (I) sayılı listedeki eşyanın ÖTV'sinde, Bakanlığın belirlediği hâller dışında bu kolaylık yoktur."
+     ],
+     "ornek": "Geçici gelen makinenin ithalat vergisi 400.000 TL. Koşullar uygunsa teminat 40.000 TL olur. Serbest dolaşıma giriş bu üç rejim arasında sayılmaz."
+    },
+    {
+     "b": "Götürü teminat: bir yıla tek teminat",
+     "m": [
+      "32",
+      "33",
+      "35",
+      "38"
+     ],
+     "p": [
+      "Burada her işlemde yeniden teminat verilmez. Son bir yılda teminata konu olan verginin yüzde onu bulunur ve bir yıl kullanılır. İşlem yapıldıkça teminattan düşülmez.",
+      "Hesabın alt ve üst sınırı vardır. En az tutar dâhilde işleme kapsamdaysa 250 bin, değilse 75 bin Avro; istenebilecek en çok tutar 2 milyon Avrodur. ÖTV (I) sayılı listedeki eşyanın alacakları dışarıdadır."
+     ],
+     "ornek": "Dâhilde işlemeyi istemeyen firmanın yıllık vergisi 600 bin Avro. Yüzde onu 60 bin eder ama en az 75 bin Avro gerekir. Yıllık vergi 30 milyon Avro olsaydı yüzde onu 3 milyon ederdi; istenecek tutar 2 milyonla sınırlı kalırdı.",
+     "dikkat": "Oran ikisinde de yüzde on olduğu için karışır: kısmi teminat işleme, götürü teminat yıla bakar."
+    },
+    {
+     "b": "Kendi belgesini düzenleyen ihracatçı",
+     "m": [
+      "44",
+      "45",
+      "52"
+     ],
+     "p": [
+      "Onaylanmış ihracatçı iki belge kolaylığından yararlanabilir. Birincisi A.TR'yi gümrüğe vize için götürmeden düzenlemektir. İkincisi eşyanın kıymetine bakılmadan fatura beyanı yapmaktır.",
+      "Deneyim aranır. A.TR için bir yılda en az elli A.TR; fatura beyanı için aynı eşyada, yani aynı dörtlü pozisyonda en az elli EUR.1 veya EUR.MED gerekir."
+     ],
+     "ornek": "Firma 30 adet 84.13, 30 adet 84.14 pozisyonlu eşya için EUR.1 düzenledi. Toplam altmıştır ama hiçbir pozisyonda elliye ulaşmamıştır; fatura beyanı koşulu oluşmaz."
+    },
+    {
+     "b": "İhracatta yerinde gümrükleme",
+     "m": [
+      "44",
+      "57"
+     ],
+     "p": [
+      "Firma eşyayı ihracat gümrüğüne götürmeden kendi onaylı tesisinde işlemi yapar. Son bir yılda en az 5 milyon dolar fiilî ihracat, muayene ve numune için donanım, gerekirse tartı düzeni gerekir.",
+      "Aracı dış ticaret sermaye şirketi üzerinden yapılan ihracat bu hesaba katılmaz. Aranan firmanın kendi deneyimidir."
+     ],
+     "ornek": "Firma doğrudan 4 milyon, aracı şirket üzerinden 3 milyon dolarlık ihracat yaptı. Toplam 7 milyon olsa da hesapta 4 milyon vardır; koşul sağlanmaz."
+    },
+    {
+     "b": "Daha az kontrol, daha önde sıra",
+     "m": [
+      "145",
+      "149",
+      "151"
+     ],
+     "p": [
+      "Sertifika sahibinin beyannamesi belge kontrolüne daha az seçilir. Seçilirse kontrol öncelikle yapılır. YYS-I ve YYS-II sahiplerinde oran daha da azalabilir. Özet beyan azaltılmış bilgiyle verilebilir.",
+      "Sınırdan öncelikli geçiş ise her sertifika sahibinin her aracına tanınmaz. İzinli gönderici yetkisi kapsamında yapılan taşımalar içindir."
+     ],
+     "ornek": "Sertifikalı ama izinli gönderici olmayan firmanın aracı yalnız sertifikayı göstererek öncelikli geçiş isteyemez."
+    }
+   ],
    "temel": [
     "Sertifika sahibi, eksik belgeyle beyanname verebilir ve belgeyi sonra tamamlar.",
     "Teminatta da kolaylık vardır: her işlemde ayrı teminat yerine bir yıllık tek teminat verebilir.",
@@ -499,7 +669,7 @@
   {
    "id": "tesis",
    "ad": "İzinli gönderici, izinli alıcı, yerinde gümrükleme ve yaptırımlar",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "73",
     "76",
@@ -516,6 +686,94 @@
     "159"
    ],
    "amac": "Tesiste işlem izinlerini ve askıya alma, geri alma, iptal ayrımını bilmek.",
+   "anlatim": [
+    {
+     "b": "Başlat, bitir, ithal et, ihraç et",
+     "m": [
+      "76",
+      "96",
+      "121"
+     ],
+     "p": [
+      "Dört yetkiyi cümleyle ayır. İzinli gönderici transiti kendi tesisinde başlatır. İzinli alıcı transiti kendi tesisinde bitirir. İthalatta yerinde gümrükleme izni olan firma kendi ithalatını, ihracatta izni olan kendi ihracatını tesisinde yapar.",
+      "İlk ikisinde merkezde taşıma ve transit vardır. Son ikisinde firmanın ithalat veya ihracat işlemi vardır."
+     ],
+     "ornek": "Lojistik firması yabancıdan gelen transit eşyanın mührünü kendi onaylı tesisinde açtırıp transiti kapatıyorsa izinli alıcıdır. Aynı firma yeni bir transiti oradan başlatacaksa izinli gönderici yetkisi gerekir."
+    },
+    {
+     "b": "Lojistik yetkilerinde deneyim",
+     "m": [
+      "76",
+      "96"
+     ],
+     "p": [
+      "İki yetkide de uluslararası taşımacı yetki belgesi aranır. Bir yılda beş yüz transit yapılmış olması yeterlidir. Diğer seçenek, en az üç yüzü transit olmak üzere transit ve özet beyanın toplam beş yüze ulaşmasıdır.",
+      "Eşyayı boşaltacak, saklayacak, muayene ettirecek donanım da gerekir. İzinli göndericide kapsamlı teminat veya teminattan vazgeçme sertifikası, izinli alıcıda gümrüğe verilmiş teminat öne çıkar."
+     ],
+     "ornek": "Firma 280 transit ve 300 özet beyan yaptı. Toplam 580'dir ama transit sayısı üç yüzün altında kaldığı için ikinci seçenek sağlanmaz."
+    },
+    {
+     "b": "İzinli alıcı tesisine kimin eşyası girer?",
+     "m": [
+      "97",
+      "102"
+     ],
+     "p": [
+      "Tesis işletenin sertifikası yetmez; eşyası işlem görecek firmanın YYS-I statüsünde olması gerekir. Tesis bu yönüyle herkese açık antrepo gibi değildir.",
+      "Eşya ithal edilene veya başka yere sevk edilene kadar geçerli ya da zorlayıcı neden dışında kaybolur, zarar görür ya da değiştirilirse mali sorumluluk izinli alıcınındır. Yasak eşya, ÖTV (I) listesi ve sayılan bazı riskli eşya burada işlem görmez."
+     ],
+     "ornek": "Tesisten bir palet elektronik eşya eksik çıktı. İzinli alıcı “eşya benim değil” diyerek vergiden kurtulamaz; koruma görevi ondadır."
+    },
+    {
+     "b": "İthalatta yerinde gümrükleme",
+     "m": [
+      "121",
+      "126"
+     ],
+     "p": [
+      "Firma eşyayı ithalat gümrüğüne sunmadan onaylı tesisinde ithal eder. Bunun için kendisinin YYS-I olması, teminat vermesi ve muayene düzenini kurması gerekir.",
+      "Kolaylık kendi faaliyetine bağlıdır. Sayılan yasak ve kısıtlı eşya ile iştigal alanı dışındaki eşya bu izinle ithal edilemez."
+     ],
+     "ornek": "Beyaz eşya üreticisi motor parçalarını tesisinde ithal edebilir. İştigal alanıyla ilgisi olmayan bir parti oyuncağı aynı izinle getiremez."
+    },
+    {
+     "b": "Tesisin hafızası: kamera ve kayıt",
+     "m": [
+      "73"
+     ],
+     "p": [
+      "Gümrük memuru her an tesiste durmaz. Bu boşluğu kayıtlar doldurur. İhracatta yerinde gümrükleme izninde kamera görüntüsü en az bir ay, giriş ve çıkış kayıtları en az üç yıl saklanır ve istenince verilir."
+     ],
+     "ornek": "İhracattan iki ay sonra kayıt istendi. Kamera görüntüsünün asgari süresi dolmuş olabilir, ama giriş ve çıkış kaydı hâlâ bulunmalıdır."
+    },
+    {
+     "b": "Koşul bozulursa: bildir, düzelt, askı",
+     "m": [
+      "153",
+      "154"
+     ],
+     "p": [
+      "Firma koşulu bozan değişikliği gecikmeden bildirir. Bildirince düzeltmesi için otuz gün verilir. Bu sürede düzelmezse statü otuz gün askıya alınır; bilgi ve belge sunulursa otuz gün uzatılabilir.",
+      "İdare durumu kendisi bulursa ilk otuz günlük düzeltme aşaması yoktur, askı hemen uygulanır. Kesinleşmiş gümrük borcu ödenmezse askı otuz günle sınırlı değildir; borç ödenene kadar sürer."
+     ],
+     "ornek": "İki firmanın da güvenlik sistemi bozuldu. Birincisi bildirdi ve otuz günde onardı; askıya alınmadı. İkincisi sakladı, idare tespit etti; doğrudan askıya alındı."
+    },
+    {
+     "b": "Geri alma, iptal, yalnız yetki kaybı",
+     "m": [
+      "155",
+      "156",
+      "157",
+      "159"
+     ],
+     "p": [
+      "Geri alma, koşulun süre sonunda da sağlanamamasının sonucudur. İptal ise güvenin temelden bozulmasıdır: yanlış veya sahte belge, sayılan suçlardan kesinleşmiş karar, yetkinin başkasına kullandırılması. Üç yıllık başvuru yasağı iptaldedir.",
+      "Sertifika koşulu sağlam, yalnız bir iznin koşulu bozulmuşsa sertifikaya dokunulmaz; o izin askıya veya geri alınır. Bölge müdürlüğü beş yılda bir ön izleme de yapar."
+     ],
+     "ornek": "Firma izinli gönderici için gereken taşımacı yetki belgesini kaybetti ama güvenilirliği sürüyor. Etkilenen yetki izinli göndericidir, sertifikanın tamamı değildir.",
+     "dikkat": "“Geri alındı, üç yıl başvuramaz” cümlesi yanlıştır; üç yıl iptalin sonucudur."
+    }
+   ],
    "temel": [
     "İzinli gönderici, transite kendi tesisinde başlar. İzinli alıcı, transiti kendi tesisinde bitirir.",
     "İthalatta yerinde gümrükleme izni olan firma, ithal eşyasını gümrüğe götürmeden kendi tesisinde işlemden geçirir.",

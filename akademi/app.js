@@ -1,4 +1,4 @@
-// SAWMUA Akademi: görevde yükselme sınavına hazırlık. Bütün kayıt bu tarayıcıda kalır; sayfa hiçbir yere veri göndermez.
+// SAWMUA Akademi: görevde yükselme, gümrük müşavirliği ve müşavir yardımcılığı sınavlarına hazırlık. Bütün kayıt bu tarayıcıda kalır; sayfa hiçbir yere veri göndermez.
 import * as A from '../modules/akademi.js';
 import { bag, cozum, cubuk, disBag, dugme, el, etiketCipi, getir, gorselCiz, kaynakBaglari, kutu, liste, maddeKutusu, siklar, soruBasi, tablo, tarihTr } from './bilesen.js';
 
@@ -15,6 +15,8 @@ async function yukle() {
   const kartlar = A.yayinda(konular.flatMap(k => k.kartlar.map(c => ({ ...c, belge: (k.belge ?? k.ders.belge), konu: k.anahtar }))), askida);
   D = { kadrolar, cikmis, sozlu: A.yayinda(sozlu, askida), askida, dersler, konular, kartlar, sorular, soru: new Map(hepsi.map(s => [s.id, s])), konu: new Map(konular.map(k => [k.anahtar, k])) };
 }
+/** Hedef sınavın ekranda görünen adları; görevde yükselme varsayılandır. */
+const bolumAdi = ilan => ({ ortak: 'Ortak konular', ozel: 'Göreve özel konular', ...ilan.adlar });
 const sorulabilir = () => { const g = new Set(d.gizli); return D.sorular.filter(s => !g.has(s.id)); };
 const konuSorulari = k => sorulabilir().filter(s => A.konuAnahtari(s) === k);
 const konuAdi = k => { const x = D.konu.get(k); return x ? x.ders.kisa + ' · ' + x.ad : k; };
@@ -22,15 +24,17 @@ const dersAdi = i => D.dersler.find(x => x.id === i)?.ad ?? i;
 const vadeliKart = () => D.kartlar.filter(k => d.kart[k.id]?.g <= bugun());
 const vadeliSoru = () => sorulabilir().filter(s => d.soru[s.id]?.g <= bugun());
 const ilanSec = () => { const [i, k] = d.kadro.split('/'), ilan = D.kadrolar.ilanlar.find(x => x.id === i); return ilan ? { ilan, kadro: ilan.kadrolar.find(x => x.id === k) } : { ilan: D.kadrolar.ilanlar[0], kadro: null }; };
-/** Seçilen kadronun hazır dersleri ve payları: ortak konular ilandaki ortak oranı, göreve özel dersler kalanı eşit bölüşür. */
+/** Seçilen kadronun hazır dersleri ve payları: ortak konular ilandaki ortak oranı, göreve özel dersler kalanı (varsa ağırlığına göre) bölüşür. */
 function sinavDersleri() {
   const { ilan, kadro } = ilanSec(), ders = l => [...new Set((l ?? []).map(k => k.ders).filter(Boolean))], ortak = ders(ilan.ortakKonular), ozel = kadro ? ders(kadro.konular).filter(x => !ortak.includes(x)) : D.dersler.map(x => x.id).filter(x => !ortak.includes(x));
-  return Object.fromEntries([...ortak.map(x => [x, ilan.ortak / ortak.length]), ...ozel.map(x => [x, ilan.ozel / ozel.length])]);
+  const agir = x => ilan.agirlik?.[x] ?? 1, toplam = ozel.reduce((a, x) => a + agir(x), 0);
+  // ortakEsit: ortak bölümün hazır olmayan konularının payı hazır olana yüklenmez.
+  return Object.fromEntries([...ortak.map(x => [x, ilan.ortak / (ilan.ortakEsit ? ilan.ortakKonular.length : ortak.length)]), ...ozel.map(x => [x, ilan.ozel * agir(x) / toplam])]);
 }
 /** Dersler ilandaki yerine göre ayrılır; kadro seçiliyse onun göreve özel dersleri öne gelir. */
 function dersGruplari() {
-  const { ilan, kadro } = ilanSec(), ait = l => new Set((l ?? []).map(k => k.ders).filter(Boolean)), ortak = ait(ilan.ortakKonular), ozel = kadro && ait(kadro.konular), al = f => D.dersler.filter(f);
-  return [['Göreve özel konular', al(x => !ortak.has(x.id) && (!ozel || ozel.has(x.id)))], ['Ortak konular', al(x => ortak.has(x.id))], ['Başka kadroların konuları', al(x => ozel && !ortak.has(x.id) && !ozel.has(x.id))]].filter(g => g[1].length);
+  const { ilan, kadro } = ilanSec(), ait = l => new Set((l ?? []).map(k => k.ders).filter(Boolean)), ortak = ait(ilan.ortakKonular), ozel = kadro && ait(kadro.konular), al = f => D.dersler.filter(f), a = bolumAdi(ilan);
+  return [[a.ozel, al(x => !ortak.has(x.id) && (!ozel || ozel.has(x.id)))], [a.ortak, al(x => ortak.has(x.id))], [ilan.tur ? 'Bu sınavın dışındaki dersler' : 'Başka kadroların konuları', al(x => ozel && !ortak.has(x.id) && !ozel.has(x.id))]].filter(g => g[1].length);
 }
 /** Kadro seçiliyse plan yalnız o kadronun sorumlu olduğu dersleri sıralar. */
 const planKonulari = () => { const pay = sinavDersleri(); return D.konular.filter(k => pay[k.ders.id]); };
@@ -58,12 +62,12 @@ function anaEkran() {
   const yan = A.yanlislar(sorulabilir(), d).length, bilgi = {
     ders: okunan + ' / ' + D.konular.length + ' konu okundu', ozet: 'Sınavda sorulan hükümler', gorsel: 'Şema, akış ve karar ağaçları', soru: sorulabilir().length + ' çözümlü soru', cikmis: 'Resmî kitapçık ve anahtarlar',
     deneme: d.acik ? 'Yarım kalan denemen var' : d.denemeler.length ? 'Son puan: ' + d.denemeler.at(-1).puan : 'Süreli, beş şıklı', yanlis: yan ? yan + ' soru tekrar bekliyor' : 'Bekleyen yanlış yok', kart: vadeliKart().length ? vadeliKart().length + ' kartın günü geldi' : D.kartlar.length + ' kart', plan: p.kalan > 0 ? 'Sınava ' + p.kalan + ' gün' : 'Sınav tarihini gir', analiz: tamam + ' konu tamam', sozlu: D.sozlu.length + ' soru, cevap iskeletiyle' };
-  const h = el('h1', 'Görevde Yükselme'); h.tabIndex = -1;
+  const h = el('h1', d.kadro ? ilan.kisa : 'Sınava Hazırlık'); h.tabIndex = -1;
   ekran.replaceChildren(kutu('header', 'hero', h, el('p', 'Hiç bilmeyen birinin anlayacağı dilden başla; aynı konuyu sınav düzeyine kadar çıkar. Her soru ve her kart Kanun ya da Yönetmelik metnine bağlıdır.', 'muted')),
-    kutu('section', 'panel ak-bugun', kutu('div', '', el('h2', p.kalan > 0 ? `Sınava ${p.kalan} gün` : 'Bugün'), kutu('p', 'muted', kadro ? `${kadro.ad} · ${ilan.ad}. ` : 'Hedef kadronu seçince plan ve konu listesi ona göre çıkar. ', bag(kadro ? 'Değiştir' : 'Kadro seç', '#/kadro'))),
+    kutu('section', 'panel ak-bugun', kutu('div', '', el('h2', p.kalan > 0 ? `Sınava ${p.kalan} gün` : 'Bugün'), kutu('p', 'muted', kadro ? (ilan.tur ? '' : kadro.ad + ' · ') + ilan.ad + '. ' : 'Hangi sınava hazırlandığını seç; plan ve konu listesi ona göre çıkar. ', bag(kadro ? 'Değiştir' : 'Sınavını seç', '#/kadro'))),
       kutu('ol', 'ak-isler', ...p.bugun.map(isSatiri)), kutu('p', 'ak-seri', el('strong', A.seri(d, bugun()) + ' gün'), ' üst üste · bu hafta ', el('strong', A.haftalik(d, bugun()) + ' / ' + A.HAFTA_HEDEF), ' gün')),
     kutu('nav', 'ak-bolumler', ...BOLUM.map(([k, ad]) => { const a = bag('', '#/' + k, 'panel ak-bolum'); a.dataset.bolum = k; a.append(el('strong', ad), el('small', bilgi[k])); return a; })),
-    haritaCiz(), kutu('p', 'muted', `Şu an ${D.dersler.length} ders hazır. İlandaki bütün konular daha tamamlanmadı; çalışma planını yalnız buraya göre kurma. `, bag('Hangi konu hazır, bak', '#/kadro')));
+    haritaCiz(), kutu('p', 'muted', `Şu an ${D.dersler.length} ders hazır. Sınavın bütün konuları daha tamamlanmadı; çalışma planını yalnız buraya göre kurma. `, bag('Hangi konu hazır, bak', '#/kadro')));
   ekran.querySelector('.ak-bolumler').setAttribute('aria-label', 'Akademi bölümleri'); return h;
 }
 /** Öğrenme haritası: dersler sıra, konular durak. */
@@ -79,16 +83,18 @@ function haritaCiz() {
 }
 
 // ---- Dersler
-const SEVIYE = [['temel', 'Hiç bilmeyene'], ['sinav', 'Sınav odaklı'], ['analiz', 'Ayrıntılı mevzuat'], ['uzman', 'Uzman karşılaştırma']];
-let seviye = 'temel';
-const dersler = acik => sayfa('Derslerim', 'Dersi aç, konuyu seç. Her konu dört düzeyde anlatılır.', ...dersGruplari().flatMap(([ad, l]) => [el('h2', ad, 'ak-grup'), ...l.map(r => {
+const SEVIYE = [['anlatim', 'Öğretmen anlatımı'], ['temel', 'Hiç bilmeyene'], ['sinav', 'Sınav odaklı'], ['analiz', 'Ayrıntılı mevzuat'], ['uzman', 'Uzman karşılaştırma']];
+let seviye = 'anlatim';
+const dersler = acik => sayfa('Derslerim', 'Dersi aç, konuyu seç. Önce anlatımı oku, sonra özetle tekrar et.', ...dersGruplari().flatMap(([ad, l]) => [el('h2', ad, 'ak-grup'), ...l.map(r => {
   const e = kutu('details', 'panel ak-ders', kutu('summary', '', el('strong', r.ad), el('small', r.konular.length + ' konu · ' + D.sorular.filter(s => s.ders === r.id).length + ' soru')), el('p', r.aciklama, 'muted'), kutu('ol', 'ak-konular', ...r.konular.map(k => {
     const a = r.id + '-' + k.id, b = bag('', `#/ders/${r.id}/${k.id}`), n = konuSorulari(a).length; b.append(el('strong', k.ad), el('small', `${k.dk} dk · ${n} soru · ${k.kartlar.length} kart` + (d.konu[a] ? ` · başarı ${yuzde(A.basari(d.konu[a]))}` : '') + (d.ders[a] ? ' · okundu' : '')));
     return kutu('li', '', b);
   })));
   e.open = r.id === acik; return e;
 })]));
+const parca = x => kutu('section', 'ak-parca', el('h3', x.b), ...x.p.map(y => el('p', y)), x.ornek ? kutu('div', 'ak-ornekle', el('strong', 'Örnek'), el('p', x.ornek)) : null, x.dikkat ? kutu('div', 'ak-dikkat', el('strong', 'Dikkat'), el('p', x.dikkat)) : null, el('small', 'Dayanak: m.' + x.m.join(', ')));
 function duzey(k, s) {
+  if (s === 'anlatim') return k.anlatim.map(parca);
   if (s === 'temel') return k.temel.map(x => el('p', x));
   if (s === 'sinav') return [liste(k.sinav)];
   if (s === 'analiz') return k.analiz.map(x => kutu('div', 'ak-analiz', el('h4', 'Madde ' + x.m), el('p', x.p), maddeKutusu((k.belge ?? k.ders.belge), x.m)));
@@ -96,11 +102,11 @@ function duzey(k, s) {
 }
 function dersAc(r, i) {
   const k = D.konu.get(r + '-' + i); if (!k) return dersler();
-  const s = konuSorulari(k.anahtar), ask = D.askida.maddeler.filter(x => x.belge === (k.belge ?? k.ders.belge) && k.maddeler.includes(x.madde)), ornek = [...s].sort((a, b) => a.zorluk - b.zorluk).slice(0, 2);
+  const s = konuSorulari(k.anahtar), ask = D.askida.maddeler.filter(x => x.belge === (k.belge ?? k.ders.belge) && (k.maddeler.includes(x.madde) || k.anlatim?.some(y => y.m.includes(x.madde)))), ornek = [...s].sort((a, b) => a.zorluk - b.zorluk).slice(0, 2);
   const bol = (n, ad, ...x) => { const e = kutu('section', 'panel ak-ders-bolum', el('h2', n + '. ' + ad), ...x); e.id = 'b' + n; return e; };
   const icerik = el('div'), sekme = kutu('div', 'ak-duzeyler'); sekme.setAttribute('role', 'group'); sekme.setAttribute('aria-label', 'Anlatım düzeyi');
-  const sec = y => { seviye = y; [...sekme.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === y))); icerik.replaceChildren(...duzey(k, y)); };
-  for (const [y, ad] of SEVIYE) { const b = dugme(ad, () => sec(y)); b.dataset.s = y; sekme.append(b); }
+  const sec = y => { [...sekme.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === y))); icerik.replaceChildren(...duzey(k, y)); };
+  for (const [y, ad] of SEVIYE.filter(([y]) => k[y])) { const b = dugme(ad, () => { seviye = y; sec(y); }); b.dataset.s = y; sekme.append(b); }
   const okundu = dugme(d.ders[k.anahtar] ? '✓ Okundu' : 'Bu konuyu okudum', () => { if (d.ders[k.anahtar]) return; d.ders[k.anahtar] = bugun(); d.gun[bugun()] = (d.gun[bugun()] ?? 0) + 1; kaydet(); okundu.textContent = '✓ Okundu'; okundu.classList.add('ak-kutla'); }, 'primary');
   const sira = D.konular.indexOf(k), sonraki = D.konular[sira + 1];
   const h = sayfa(k.ad, (k.belge ? A.BELGELER[k.belge].ad : k.ders.ad) + ' · yaklaşık ' + k.dk + ' dk', ask.length ? el('p', `Bu konudaki madde ${ask.map(x => x.madde).join(', ')} değişti. Anlatım yeni metne göre kontrol edilene kadar bu maddeyi resmî kaynaktan oku; ilgili sorular ve kartlar sorulmuyor.`, 'warning') : null,
@@ -112,7 +118,7 @@ function dersAc(r, i) {
     bol(10, 'Kısa tekrar testi', el('p', `${Math.min(5, s.length)} soru. Önce kendin cevapla, sonra çözüme bak.`), bag('Testi başlat', `#/soru/konu/${k.anahtar}`, 'action')),
     bol(11, 'Resmî kaynak', el('p', `${k.belge ? A.BELGELER[k.belge].ad : k.ders.ad}. Bu konunun maddeleri: ${k.maddeler.join(', ')}.`), kaynakBaglari((k.belge ?? k.ders.belge), k.maddeler[0]), ...k.maddeler.map(m => maddeKutusu((k.belge ?? k.ders.belge), m))),
     kutu('div', 'ak-dugmeler ak-son', okundu, sonraki ? bag('Sonraki konu: ' + sonraki.ad, `#/ders/${sonraki.ders.id}/${sonraki.id}`, 'action') : null));
-  sec(seviye); return h;
+  sec(k[seviye] ? seviye : 'temel'); return h;
 }
 const ozetler = () => sayfa('Konu Özetleri', 'Sınavdan önce hızlı tekrar: özet, sayılar ve tuzaklar.', ...D.dersler.map(r => kutu('section', 'panel', el('h2', r.kisa), ...r.konular.map(k => kutu('details', 'ak-ozet', el('summary', k.ad), liste(k.sinav), el('h3', 'Sayılar ve makamlar'), kutu('dl', 'ak-ezber', ...k.kartlar.filter(c => c.deste !== 'kavram').map(c => kutu('div', '', el('dt', c.on), el('dd', c.arka)))), el('h3', 'Tuzaklar'), liste(k.tuzak), bag('Konunun tamamı', `#/ders/${r.id}/${k.id}`))))));
 function gorseller(a) {
@@ -172,12 +178,12 @@ function soruBankasi(mod, a) {
 // ---- Çıkmış sorular
 const ERISIM = { acik: 'Herkese açık', giris: 'Giriş gerektirir', belirsiz: 'Erişimi doğrulanmadı' };
 function cikmisEkrani() {
-  const asil = D.cikmis.kayitlar.filter(x => x.sinav !== 'baska'), baska = D.cikmis.kayitlar.filter(x => x.sinav === 'baska'), yillar = [...new Set(asil.map(x => x.yil))].sort((a, b) => b - a), resmi = D.sorular.filter(s => s.etiket === 'resmi');
+  const { ilan } = ilanSec(), kendi = x => ilan.tur ? x.ilan === ilan.id : x.sinav !== 'baska', asil = D.cikmis.kayitlar.filter(kendi), baska = D.cikmis.kayitlar.filter(x => !kendi(x)), yillar = [...new Set(asil.map(x => x.yil))].sort((a, b) => b - a), resmi = D.sorular.filter(s => s.etiket === 'resmi');
   const arsiv = kayitlar => kutu('ul', 'ak-arsiv', ...kayitlar.map(x => kutu('li', '', disBag(x.ad, x.kaynak), el('small', [x.kurum, x.kadro, ERISIM[x.erisim], 'son kontrol ' + tarihTr(x.kontrol)].filter(Boolean).join(' · ')), x.not ? el('p', x.not) : null)));
   return sayfa('Çıkmış Sorular', D.cikmis.aciklama, el('p', D.cikmis.telif, 'ak-not'),
     resmi.length ? kutu('section', 'panel', el('h2', 'Çözümlü resmî sorular'), ...resmi.map(s => kutu('details', 'ak-ornek', el('summary', `${s.sinav.yil} · ${s.sinav.kadro} · ${s.sinav.no}. soru`), ...soruBasi(s), siklar(s, { sonuc: true }), cozum(s)))) : null,
     ...yillar.map(y => kutu('section', 'panel', el('h2', String(y)), arsiv(asil.filter(x => x.yil === y)))),
-    baska.length ? kutu('section', 'panel', el('h2', 'Başka sınavlardan açık resmî sorular'), el('p', 'Bunlar görevde yükselme sınavı değildir. Bakanlıkların sitelerinde giriş istemeden açılan, konusu yakın sınavlardır.'), arsiv(baska)) : null);
+    baska.length ? kutu('section', 'panel', el('h2', 'Başka sınavlardan açık resmî sorular'), el('p', ilan.tur ? 'Bunlar seçtiğin sınavın soruları değildir; konusu yakın sınavlardır.' : 'Bunlar görevde yükselme sınavı değildir. Bakanlıkların sitelerinde giriş istemeden açılan, konusu yakın sınavlardır.'), arsiv(baska)) : null);
 }
 
 // ---- Deneme sınavı
@@ -207,7 +213,7 @@ function denemeEkrani(x) {
     return kutu('div', '', tus, el('p', `${o.adet} ortak · ${z.adet} göreve özel${kismi ? ` (hedef ${o.hedef} / ${z.hedef}; soru havuzu yetersiz)` : ''}`, 'muted'));
   };
   return sayfa('Deneme Sınavı', 'Süre işler, cevaplar sınav bitene kadar gösterilmez. Sayfa kapansa da kaldığın yerden sürer.',
-    kutu('section', 'panel', el('h2', (kadro ? kadro.ad + ' · ' : '') + ilan.ad), el('p', ilan.ozet), kutu('div', 'ak-dugmeler', ...[...new Set([20, 40, ilan.soru].map(a => Math.min(a, n)))].map(ac)), el('p', `Bu deneme ${kadro ? 'kadronun hazır olan derslerini' : 'hazır olan dersleri'} kapsar: ${D.dersler.filter(r => pay[r.id]).map(r => r.kisa).join(', ')}. İlandaki diğer konular daha hazır olmadığı için gerçek sınavın tamamını temsil etmez.`, 'ak-not'), el('p', ilan.puanNotu, 'muted')),
+    kutu('section', 'panel', el('h2', (kadro && !ilan.tur ? kadro.ad + ' · ' : '') + ilan.ad), el('p', ilan.ozet), kutu('div', 'ak-dugmeler', ...[...new Set([20, 40, ilan.soru].map(a => Math.min(a, n)))].map(ac)), el('p', `Bu deneme ${ilan.tur ? 'bu sınavın hazır olan derslerini' : kadro ? 'kadronun hazır olan derslerini' : 'hazır olan dersleri'} kapsar: ${D.dersler.filter(r => pay[r.id]).map(r => r.kisa).join(', ')}. Sınavın diğer konuları daha hazır olmadığı için gerçek sınavın tamamını temsil etmez.`, 'ak-not'), el('p', ilan.puanNotu, 'muted')),
     d.denemeler.length ? kutu('section', 'panel', el('h2', 'Önceki denemeler'), denemeListesi()) : null);
 }
 const denemeListesi = () => kutu('ol', 'ak-denemeler', ...d.denemeler.map((r, i) => { const b = bag('', '#/deneme/' + i); b.append(el('strong', String(r.puan)), kutu('span', '', tarihTr(r.t) + ' · ' + r.toplam + ' soru', el('small', `${r.d} doğru, ${r.y} yanlış, ${r.b} boş`)), cubuk(r.puan / 100, 'Puan')); return kutu('li', '', b); }).reverse());
@@ -306,11 +312,11 @@ function planEkrani() {
   tarih.onchange = () => { d.sinav = tarih.value; kaydet(); yonlen(); }; dk.onchange = () => { d.dakika = Math.min(600, Math.max(10, Math.round(+dk.value) || 45)); kaydet(); yonlen(); };
   const { kadro } = ilanSec(), gun = g => new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(g + 'T00:00:00Z'));
   return sayfa('Çalışma Planım', 'Plan her açılışta kalan güne ve başarına göre yeniden kurulur.',
-    kutu('section', 'panel', kutu('div', 'ak-suzgec', kutu('label', 'ak-secim', el('span', 'Sınav tarihi'), tarih), kutu('label', 'ak-secim', el('span', 'Günlük süre (dakika)'), dk)), kutu('div', 'ak-dugmeler', ...[30, 60, 90].map(n => dugme(n + ' günlük plan', () => { d.sinav = A.gunEkle(bugun(), n); kaydet(); yonlen(); }))), kutu('p', 'muted', kadro ? 'Hedef: ' + kadro.ad + '. ' : 'Hedef kadro seçilmedi. ', bag('Kadro seç', '#/kadro'))),
+    kutu('section', 'panel', kutu('div', 'ak-suzgec', kutu('label', 'ak-secim', el('span', 'Sınav tarihi'), tarih), kutu('label', 'ak-secim', el('span', 'Günlük süre (dakika)'), dk)), kutu('div', 'ak-dugmeler', ...[30, 60, 90].map(n => dugme(n + ' günlük plan', () => { d.sinav = A.gunEkle(bugun(), n); kaydet(); yonlen(); }))), kutu('p', 'muted', kadro ? 'Hedef: ' + kadro.ad + '. ' : 'Hedef sınav seçilmedi. ', bag('Sınavını seç', '#/kadro'))),
     p.kalan !== null && p.kalan < 0 ? el('p', 'Yazdığın sınav tarihi geçti. Yeni tarihi gir.', 'warning') : null,
     !p.yetisir ? el('p', `Bu süreyle kalan konular yetişmiyor. Günde yaklaşık ${p.onerilenDakika} dakika gerekir.`, 'warning') : null,
     kutu('section', 'panel', el('h2', p.kalan > 0 ? `Bugün · sınava ${p.kalan} gün` : 'Bugün'), kutu('ol', 'ak-isler', ...p.bugun.map(isSatiri))),
-    kutu('section', 'panel', el('h2', 'Önümüzdeki günler'), kutu('ol', 'ak-hafta', ...p.hafta.map((x, i) => kutu('li', x.sinav ? 'sinav' : '', el('strong', i ? gun(x.gun) : 'Bugün'), el('span', x.sinav ? 'Sınav günü. Kalemini ve kimliğini akşamdan hazırla.' : [...x.konular.map(konuAdi), x.deneme ? 'Deneme sınavı' : '', 'günü gelen kart ve sorular'].filter(Boolean).join(' · '))))), el('p', 'Plan yalnız bu sürümde hazır olan dört dersi dağıtır.', 'ak-not')));
+    kutu('section', 'panel', el('h2', 'Önümüzdeki günler'), kutu('ol', 'ak-hafta', ...p.hafta.map((x, i) => kutu('li', x.sinav ? 'sinav' : '', el('strong', i ? gun(x.gun) : 'Bugün'), el('span', x.sinav ? 'Sınav günü. Kalemini ve kimliğini akşamdan hazırla.' : [...x.konular.map(konuAdi), x.deneme ? 'Deneme sınavı' : '', 'günü gelen kart ve sorular'].filter(Boolean).join(' · '))))), el('p', 'Plan yalnız bu sürümde hazır olan dersleri dağıtır.', 'ak-not')));
 }
 
 // ---- Analiz, rozetler, yedek
@@ -332,8 +338,8 @@ function silDugmesi() { const b = dugme('Kaydımı sil', () => { if (b.dataset.e
 // ---- Sözlü sınav
 let sozluTur = '';
 function sozluEkrani() {
-  const turler = [...new Set(D.sozlu.map(s => s.tur))], l = D.sozlu.filter(s => !sozluTur || s.tur === sozluTur), ad = t => t[0].toLocaleUpperCase('tr') + t.slice(1);
-  return sayfa('Sözlü Sınav', 'Soruyu oku, cevabını yüksek sesle söyle, sonra iskeleti açıp neyi atladığına bak. Burada puan verilmez; komisyonun değerlendirmesini kimse önceden bilemez.', secim('Soru türü', [['', 'Hepsi'], ...turler.map(t => [t, ad(t)])], sozluTur, v => { sozluTur = v; sozluEkrani(); }),
+  const { ilan } = ilanSec(), turler = [...new Set(D.sozlu.map(s => s.tur))], l = D.sozlu.filter(s => !sozluTur || s.tur === sozluTur), ad = t => t[0].toLocaleUpperCase('tr') + t.slice(1);
+  return sayfa('Sözlü Sınav', 'Soruyu oku, cevabını yüksek sesle söyle, sonra iskeleti açıp neyi atladığına bak. Burada puan verilmez; komisyonun değerlendirmesini kimse önceden bilemez.', ilan.sozlu ? el('p', ilan.sozlu, 'ak-not') : null, secim('Soru türü', [['', 'Hepsi'], ...turler.map(t => [t, ad(t)])], sozluTur, v => { sozluTur = v; sozluEkrani(); }),
     ...l.map(s => kutu('section', 'panel ak-sozlu', kutu('p', 'ak-cipler', el('span', ad(s.tur)), etiketCipi({ etiket: 'ai' })), el('h2', s.soru), kutu('details', '', el('summary', 'Cevap iskeletini aç'), kutu('ul', 'ak-iskelet', ...s.iskelet.map(x => kutu('li', '', kutu('label', '', Object.assign(el('input'), { type: 'checkbox' }), el('span', x))))), kutu('p', '', el('strong', 'Anlatırken: '), s.puf), kutu('blockquote', '', el('p', '“' + s.dayanak.alinti + '”'), el('footer', A.dayanakAdi(s.dayanak))), maddeKutusu(s.dayanak.belge, s.dayanak.madde, s.dayanak.alinti)))));
 }
 
@@ -341,11 +347,12 @@ function sozluEkrani() {
 function kadroEkrani() {
   const { ilan, kadro } = ilanSec(), sat = l => kutu('ul', 'ak-mufredat', ...l.map(k => { const r = k.ders && D.dersler.find(x => x.id === k.ders); return kutu('li', r ? 'hazir' : '', el('span', k.ad), r ? bag('Dersi hazır', '#/ders/' + r.id) : el('small', 'Ders hazır değil')); }));
   const tus = k => { const b = dugme(k.ad, () => { d.kadro = ilan.id + '/' + k.id; kaydet(); kadroEkrani(); ekran.querySelector('#kadro-konu')?.scrollIntoView({ block: 'nearest' }); }); b.setAttribute('aria-pressed', String(k === kadro)); return b; };
-  const h = sayfa('Hedef kadro', 'Sorumlu olduğun konular seçtiğin ilandan gelir.', el('p', D.kadrolar.uyari, 'warning'),
+  const ad = bolumAdi(ilan), sinav = x => { const b = dugme(x.kisa, () => { d.kadro = x.id + '/' + (x.tur ? x.kadrolar[0].id : ''); kaydet(); kadroEkrani(); }); b.setAttribute('aria-pressed', String(x === ilan)); return b; };
+  const h = sayfa('Hedef sınav', 'Sınavını seç; konular, plan ve deneme ona göre değişir. İlerlemen silinmez.', kutu('div', 'ak-kadrolar ak-sinavlar', ...D.kadrolar.ilanlar.map(sinav)), el('p', ilan.uyari ?? D.kadrolar.uyari, 'warning'),
     kutu('section', 'panel', el('h2', ilan.ad), el('p', ilan.ozet), kutu('p', 'ak-kaynak', ...ilan.kaynaklar.flatMap((k, i) => [i ? ' · ' : '', disBag(k.ad, k.url)])), el('p', ilan.dogrulama, 'muted'),
-      kutu('div', 'ak-kadrolar', ...ilan.kadrolar.slice(0, 8).map(tus)), kutu('details', '', el('summary', 'Diğer kadrolar'), kutu('div', 'ak-kadrolar', ...ilan.kadrolar.slice(8).map(tus)))),
-    kadro ? (() => { const e = kutu('section', 'panel', el('h2', kadro.ad), kadro.not ? el('p', kadro.not, 'ak-not') : null, ilan.ortakKonular?.length ? el('h3', 'Ortak konular' + (ilan.ortak ? ` (yüzde ${ilan.ortak})` : '')) : null, ilan.ortakKonular?.length ? sat(ilan.ortakKonular) : null, el('h3', 'Göreve özel konular' + (ilan.ozel ? ` (yüzde ${ilan.ozel})` : '')), sat(kadro.konular), kutu('div', 'ak-dugmeler', bag('Çalışma planımı kur', '#/plan', 'action'))); e.id = 'kadro-konu'; return e; })() : bos('Bir kadro seç; ortak ve göreve özel konular ayrı ayrı çıksın.'));
-  if (kadro && ilan.kadrolar.indexOf(kadro) > 7) ekran.querySelector('.ak-kadrolar + details').open = true;
+      ...ilan.tur ? [] : [kutu('div', 'ak-kadrolar ak-kadro-ilk', ...ilan.kadrolar.slice(0, 8).map(tus)), kutu('details', '', el('summary', 'Diğer kadrolar'), kutu('div', 'ak-kadrolar', ...ilan.kadrolar.slice(8).map(tus)))]),
+    kadro ? (() => { const e = kutu('section', 'panel', el('h2', ilan.tur ? 'Konular' : kadro.ad), kadro.not ? el('p', kadro.not, 'ak-not') : null, ilan.ortakKonular?.length ? el('h3', ad.ortak + (ilan.ortak ? ` (yüzde ${ilan.ortak})` : '')) : null, ilan.ortakKonular?.length ? sat(ilan.ortakKonular) : null, el('h3', ad.ozel + (ilan.ortak ? ` (yüzde ${ilan.ozel})` : '')), sat(kadro.konular), kutu('div', 'ak-dugmeler', bag('Çalışma planımı kur', '#/plan', 'action'))); e.id = 'kadro-konu'; return e; })() : bos('Bir kadro seç; ortak ve göreve özel konular ayrı ayrı çıksın.'));
+  if (kadro && ilan.kadrolar.indexOf(kadro) > 7) ekran.querySelector('.ak-kadro-ilk + details').open = true;
   return h;
 }
 
@@ -359,7 +366,7 @@ function yonlen() {
 }
 async function basla() {
   try { await yukle(); yonlen(); }
-  catch { ekran.replaceChildren(kutu('section', 'panel ak-bos', el('h1', 'Görevde Yükselme'), el('p', 'Dersler yüklenemedi. İlerlemen duruyor; bağlantını kontrol edip yeniden dene.', 'warning'), dugme('Yeniden dene', basla, 'primary'))); }
+  catch { ekran.replaceChildren(kutu('section', 'panel ak-bos', el('h1', 'Sınava Hazırlık'), el('p', 'Dersler yüklenemedi. İlerlemen duruyor; bağlantını kontrol edip yeniden dene.', 'warning'), dugme('Yeniden dene', basla, 'primary'))); }
 }
 addEventListener('hashchange', yonlen); addEventListener('storage', e => { if (e.key === A.ANAHTAR && !d.acik) d = A.durumOku(); });
 basla();

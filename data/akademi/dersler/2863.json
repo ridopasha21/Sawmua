@@ -1,0 +1,634 @@
+{
+ "id": "2863",
+ "ad": "2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanunu",
+ "kisa": "2863 sayılı Kanun",
+ "belge": "1.5.2863",
+ "aciklama": "Birinci, Üçüncü ve Altıncı Bölümler: tanımlar, bildirim, yurt dışına çıkarma yasağı, ikramiye ve cezalar.",
+ "konular": [
+  {
+   "id": "kavram",
+   "ad": "Kültür varlığı, bildirim ve Devlet malı",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "23",
+    "24",
+    "25",
+    "64",
+    "67"
+   ],
+   "amac": "Neyin kültür varlığı sayıldığını, bulanın ne yapacağını ve ikramiyeyi öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kültür mü, tabiat mı, sit mi?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Kültür varlığı bilim, kültür, din ve sanatla ilgili ya da eski toplum yaşamına konu olmuş özgün değerdir. Tabiat varlığı doğanın oluşturduğu, ender ya da güzel olduğu için korunan değerdir.",
+      "Sit ise tek bir eşya değil, alandır: eski kent kalıntısı, önemli tarihî olayın geçtiği yer veya korunacak doğal alan."
+     ],
+     "ornek": "Roma dönemi heykeli kültür varlığı, mağara tabiat varlığı, antik kentin bütünü sittir."
+    },
+    {
+     "b": "Taşınır varlık örnekleri",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Fosil, iskelet, çakmaktaşı, seramik, heykel, ikon, mühür, sikke, el yazması, minyatür, tablo, nişan ve madalya Kanunda tek tek sayılır. Millî Mücadele belgeleri ile Atatürk’ün zati eşyası da bunların içindedir.",
+      "Abdülmecit’ten Vahdettin’e kadar altı padişahın ve aynı çağın sikkeleri yurt içinde tescilsiz alınıp satılabilir."
+     ],
+     "dikkat": "Bu sikke kolaylığı yalnız yurt içi alım satım içindir."
+    },
+    {
+     "b": "Bulan ne yapar?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Eseri bulan ya da arazisinde eser olduğunu öğrenen kişi en geç üç gün içinde haber verir. En yakın müze müdürlüğü, köyde muhtar, diğer yerlerde mülki amir yetkilidir.",
+      "Muhtar aldığı önlemle birlikte aynı gün mülki amire; mülki amir on gün içinde yazıyla Bakanlığa ve müzeye bildirir. Askerî bölgede ise üst komutanlığa haber verilir."
+     ]
+    },
+    {
+     "b": "Kimin malı?",
+     "m": [
+      "5",
+      "25"
+     ],
+     "p": [
+      "Taşınmaz kime ait olursa olsun içinden çıkan korunması gerekli varlık Devlet malı niteliğindedir. Vakıfların mazbut ve mülhak malları ayrı statüdedir.",
+      "Bakanlık varlığı tasnif ve tescil eder. Müzeye gerekli görülmeyen, belgeyle sahibine iade edilir ve sahibi onu dilediği gibi kullanabilir."
+     ]
+    },
+    {
+     "b": "İkramiye",
+     "m": [
+      "64"
+     ],
+     "p": [
+      "Süresinde haber verene ikramiye, varlığın nerede bulunduğuna göre verilir. Başkasının mülkünde bulunmuşsa bedelin yüzde 80’i bulan ile mülk sahibi arasında ikiye bölünür. Devlet arazisinde bulunmuşsa yüzde 40’ı bulana verilir.",
+      "Kendi mülkünde bulana ayrıca ikramiye verilmez; varlığı değer ödenerek satın alınabilir."
+     ],
+     "ornek": "Değer 100.000 lira. Komşunun tarlasında bulundu: 80.000 lira ikiye bölünür, bulana 40.000 lira düşer. Devlet arazisinde bulunsaydı yine 40.000 lira alırdı."
+    },
+    {
+     "b": "Susmanın sonucu",
+     "m": [
+      "67"
+     ],
+     "p": [
+      "Bildirim yükümlülüğüne mazeretsiz ve bilerek uymayan 6 aydan 3 yıla kadar hapis cezası alır.",
+      "Bildirilmemiş varlığı satan, alan veya kabul eden 2 yıldan 5 yıla kadar hapisle cezalandırılır; bu durumda bildirmeme için ayrıca ceza verilmez."
+     ]
+    }
+   ],
+   "temel": [
+    "Kültür varlığı yalnız müzedeki heykel değildir; sikke, fosil, el yazması ve su altındaki eser de olabilir.",
+    "Bu varlıklar kural olarak Devlet malı niteliğindedir; bulan kişi sahip olmaz.",
+    "Kanun, haber vereni ikramiyeyle ödüllendirir, saklayanı cezalandırır."
+   ],
+   "sinav": [
+    "Kültür varlığı insanın ürünü, tabiat varlığı doğanın ürünüdür (m.3).",
+    "Bulan kişi en geç üç gün içinde bildirir (m.4).",
+    "Bildirim müze müdürlüğüne, köyde muhtara, diğer yerlerde mülki idare amirine yapılır (m.4).",
+    "Mülki amir on gün içinde Bakanlığa ve müzeye yazıyla bildirir (m.4).",
+    "Korunması gerekli varlıklar Devlet malı niteliğindedir (m.5).",
+    "Başkasının mülkünde bulunan varlık için bedelin yüzde 80’i bulan ile mülk sahibi arasında paylaşılır (m.64)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Mazbut ve mülhak vakıf malları Devlet malı kuralının dışındadır."
+    },
+    {
+     "m": "23",
+     "p": "Son altı Osmanlı padişahının ve aynı çağın sikkeleri yurt içinde tescilsiz alınıp satılabilir; bu, yurt dışına çıkarma izni değildir."
+    },
+    {
+     "m": "25",
+     "p": "Müzeye alınmayan varlık belgeyle iade edilir; sahibi bir yıl içinde almazsa müzede kalabilir veya satılabilir."
+    },
+    {
+     "m": "64",
+     "p": "Varlık kendi mülkünde bulunmuşsa ayrıca ikramiye verilmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İkramiye",
+     "basliklar": [
+      "Bulunduğu yer",
+      "İkramiye"
+     ],
+     "satirlar": [
+      [
+       "Kendi mülkü",
+       "Ayrıca ikramiye yok"
+      ],
+      [
+       "Başkasının mülkü",
+       "Bedelin yüzde 80’i, yarı yarıya"
+      ],
+      [
+       "Devlete ait arazi",
+       "Bedelin yüzde 40’ı bulana"
+      ]
+     ]
+    },
+    {
+     "ad": "Bildirim süreleri",
+     "basliklar": [
+      "Kim?",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Bulan kişi",
+       "Üç gün"
+      ],
+      [
+       "Muhtar",
+       "Aynı gün"
+      ],
+      [
+       "Mülki amir",
+       "On gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "bunu en geç üç gün içinde",
+     "anlam": "Bulanın süresi."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "kültür ve tabiat varlıkları Devlet malı niteliğindedir",
+     "anlam": "Mülkiyet."
+    },
+    {
+     "m": "64",
+     "f": "1",
+     "alinti": "takdir olunacak bedelin % 80'i ikramiye olarak bulan ile mülk sahibi arasında yarı yarıya paylaştırılır",
+     "anlam": "Başkasının mülkü."
+    },
+    {
+     "m": "67",
+     "f": "1",
+     "alinti": "altı aydan üç yıla kadar hapis cezası ile cezalandırılır",
+     "anlam": "Bildirmemenin cezası."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "2863-kavram-k1",
+     "deste": "sure",
+     "on": "Bulan kaç gün içinde bildirir?",
+     "arka": "Üç gün",
+     "m": "4"
+    },
+    {
+     "id": "2863-kavram-k2",
+     "deste": "makam",
+     "on": "Köyde kime bildirilir?",
+     "arka": "Muhtara",
+     "m": "4"
+    },
+    {
+     "id": "2863-kavram-k3",
+     "deste": "sure",
+     "on": "Mülki amir ne kadar sürede bildirir?",
+     "arka": "On gün",
+     "m": "4"
+    },
+    {
+     "id": "2863-kavram-k4",
+     "deste": "oran",
+     "on": "Devlet arazisinde bulana ikramiye?",
+     "arka": "Yüzde 40",
+     "m": "64"
+    },
+    {
+     "id": "2863-kavram-k5",
+     "deste": "oran",
+     "on": "Başkasının mülkünde bulana düşen pay?",
+     "arka": "Bedelin yüzde 40’ı (yüzde 80’in yarısı)",
+     "m": "64"
+    },
+    {
+     "id": "2863-kavram-k6",
+     "deste": "kavram",
+     "on": "Fosil kültür mü, tabiat mı?",
+     "arka": "Kanun taşınır kültür ve tabiat varlıkları arasında sayar",
+     "m": "23"
+    },
+    {
+     "id": "2863-kavram-k7",
+     "deste": "sure",
+     "on": "İade edilen varlık ne kadar sürede alınmalı?",
+     "arka": "Bir yıl",
+     "m": "25"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Tarlada sikke bulundu",
+    "adimlar": [
+     {
+      "ad": "Bulma",
+      "sure": "1. gün",
+      "ayrinti": "Varlığa zarar verilmez."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "En geç 3 gün",
+      "ayrinti": "Müzeye, muhtara veya mülki amire (m.4)."
+     },
+     {
+      "ad": "Üst makama yazı",
+      "sure": "10 gün",
+      "ayrinti": "Mülki amir Bakanlığa ve müzeye yazar (m.4)."
+     },
+     {
+      "ad": "Tasnif ve tescil",
+      "sure": "Bilimsel inceleme",
+      "ayrinti": "Gereken varlık müzeye alınır (m.25)."
+     },
+     {
+      "ad": "İkramiye",
+      "sure": "Yerine göre",
+      "ayrinti": "Yüzde 80 paylaşılır veya yüzde 40 (m.64)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 gün, aynı gün, 10 gün."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Başkasının tarlası 80’i böl; Devletin tarlası 40."
+    }
+   ],
+   "tuzak": [
+    "Kendi tarlanda bulduğun eser senin olmaz; Devlet malıdır.",
+    "Alım satımı yurt içinde serbest olan etnografik eserin yurt dışına çıkışı ayrıca denetlenir."
+   ]
+  },
+  {
+   "id": "cikis",
+   "ad": "Yurt dışına çıkarma, ticaret ve cezalar",
+   "dk": 30,
+   "maddeler": [
+    "24",
+    "26",
+    "27",
+    "28",
+    "30",
+    "32",
+    "33",
+    "65",
+    "67",
+    "68",
+    "70",
+    "74",
+    "75"
+   ],
+   "amac": "Gümrük kapısında eski eserle karşılaşıldığında uygulanacak kuralı ve cezaları öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Çıkışta kural yasak",
+     "m": [
+      "32"
+     ],
+     "p": [
+      "Korunması gerekli taşınır varlık yurt dışına çıkarılamaz. Yolcunun hediye olarak aldığını ya da ailesinden kaldığını söylemesi kuralı değiştirmez.",
+      "Tek geçici yol sergidir: karşı ülkeden teminat alınır, eser sigortalanır, geri getirilmek üzere Cumhurbaşkanı karar verir."
+     ],
+     "ornek": "Yolcunun bavulunda Roma sikkeleri var. Sergi kararı yoktur; çıkışa izin verilmez, elkonulan sikkeler müzeye teslim edilir."
+    },
+    {
+     "b": "Girişte kural serbest",
+     "m": [
+      "32",
+      "33"
+     ],
+     "p": [
+      "Yurt dışından kültür varlığı getirmek serbesttir. Neden? Kanun ülkenin varlığını korur; gelen eser zenginlik katar.",
+      "Türkiye’de görevli diplomat, yabancı kökenli eserini girişte beyan ederse çıkışta yanında götürebilir. Girişteki beyan bu yüzden önemlidir."
+     ],
+     "dikkat": "Girişte beyan yoksa diplomat da çıkışta bu kolaylığa dayanamaz."
+    },
+    {
+     "b": "Kapıdaki uzman",
+     "m": [
+      "24"
+     ],
+     "p": [
+      "Etnografik eserlerin yurt içi satışı serbesttir; Devletin öncelikli alım hakkı saklıdır.",
+      "Millî Mücadele, Cumhuriyet tarihi ve Atatürk’e ait eserlerin yurt dışına çıkışını müzeler ya da bazı çıkış kapılarındaki ihtisas elemanları kontrol edebilir. Çıkması sakıncalı görülen eser, yurt içinde değerlendirilmek şartıyla sahibine geri verilir."
+     ]
+    },
+    {
+     "b": "Ticaret ve koleksiyon",
+     "m": [
+      "26",
+      "27",
+      "28",
+      "30"
+     ],
+     "p": [
+      "Müzeye alınması gerekmeyen taşınır varlığın ticareti Kültür ve Turizm Bakanlığının ruhsatnamesiyle yapılır. Ruhsatname üç yıl geçerlidir ve bitmeden bir ay önce yenilenebilir.",
+      "Tacir belirli bir iş yeri gösterir; evini dükkân ya da depo olarak gösteremez. Koleksiyoncu eserini değiştirmeden veya satmadan on beş gün önce Bakanlığa haber verir."
+     ]
+    },
+    {
+     "b": "Cezalar",
+     "m": [
+      "65",
+      "68",
+      "74"
+     ],
+     "p": [
+      "En ağır ceza yurt dışına çıkaranındır: 5 yıldan 12 yıla kadar hapis. Tescilli yere kasten zarar verenin cezası 2 yıldan 5 yıla kadardır; amaç yurt dışına kaçırmaksa bir kat artar.",
+      "İzinsiz kazı yapan 2 yıldan 5 yıla kadar, izinsiz define arayan 3 aydan 2 yıla kadar hapis alır. Bulduğunu soruşturma başlamadan teslim edene indirim yapılabilir."
+     ]
+    },
+    {
+     "b": "Elkonulan eserin yeri",
+     "m": [
+      "75"
+     ],
+     "p": [
+      "Suç nedeniyle elkonulan taşınır varlık müzeye teslim edilir. Gümrük ambarında tutulmaz, tasfiyeyle satılmaz.",
+      "Neden? Eserin korunması uzmanlık ister ve eser kural olarak Devlet malıdır."
+     ],
+     "dikkat": "Silah Milli Savunmaya, uyuşturucu mülki amirliğe, eski eser müzeye gider."
+    }
+   ],
+   "temel": [
+    "Yurt içinde satışı serbest olan bir eşyanın yurt dışına çıkışı yine de sınırlı olabilir.",
+    "Girişte kural serbestlik, çıkışta kural yasaktır.",
+    "Elkonulan eser gümrükte beklemez, müzeye gider."
+   ],
+   "sinav": [
+    "Korunması gerekli taşınır varlıklar yurt dışına çıkarılamaz (m.32).",
+    "Sergi için geçici çıkışa Cumhurbaşkanı karar verir; teminat ve sigorta şarttır (m.32).",
+    "Yurt dışından kültür varlığı getirmek serbesttir (m.33).",
+    "Ticaret için Kültür ve Turizm Bakanlığından üç yıllık ruhsatname alınır (m.27).",
+    "Kanuna aykırı yurt dışına çıkarmanın cezası 5 yıldan 12 yıla kadar hapistir (m.68).",
+    "Elkonulan taşınır varlık müzeye teslim edilir (m.75)."
+   ],
+   "analiz": [
+    {
+     "m": "32",
+     "p": "Diplomat, girişte beyan ettiği yabancı kökenli eseri çıkışta götürebilir; beyan etmediyse bu haktan yararlanamaz."
+    },
+    {
+     "m": "24",
+     "p": "Millî Mücadele ve Atatürk’e ait eserlerin çıkış kontrolünü müzeler veya kapıdaki ihtisas elemanları yapabilir."
+    },
+    {
+     "m": "74",
+     "p": "Kazı cezası yer sit alanı değilse üçte bir indirilir; yurt dışına kaçırma amacı varsa iki katına kadar artar."
+    },
+    {
+     "m": "67",
+     "p": "Bildirilmemiş varlığı satana ayrıca bildirmeme cezası verilmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Giriş ve çıkış",
+     "basliklar": [
+      "Yön",
+      "Kural",
+      "İstisna"
+     ],
+     "satirlar": [
+      [
+       "Çıkış",
+       "Yasak",
+       "Sergi için Cumhurbaşkanı kararı; diplomatın beyanlı eseri"
+      ],
+      [
+       "Giriş",
+       "Serbest",
+       "Kanun izin şartı koymaz"
+      ]
+     ]
+    },
+    {
+     "ad": "Cezalar",
+     "basliklar": [
+      "Fiil",
+      "Hapis"
+     ],
+     "satirlar": [
+      [
+       "Yurt dışına çıkarma",
+       "5 ile 12 yıl"
+      ],
+      [
+       "Bildirilmemiş varlığı satma, alma",
+       "2 ile 5 yıl"
+      ],
+      [
+       "İzinsiz kazı",
+       "2 ile 5 yıl"
+      ],
+      [
+       "Bildirmeme",
+       "6 ay ile 3 yıl"
+      ],
+      [
+       "İzinsiz define arama",
+       "3 ay ile 2 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "32",
+     "f": "1",
+     "alinti": "Yurt içinde korunması gerekli taşınır kültür ve tabiat varlıkları yurt dışına çıkarılamaz",
+     "anlam": "Çıkış yasağı."
+    },
+    {
+     "m": "33",
+     "f": "1",
+     "alinti": "Yurt dışından kültür varlığı getirmek serbesttir",
+     "anlam": "Giriş serbest."
+    },
+    {
+     "m": "68",
+     "f": "1",
+     "alinti": "beş yıldan oniki yıla kadar hapis",
+     "anlam": "Kaçırma cezası."
+    },
+    {
+     "m": "75",
+     "f": "1",
+     "alinti": "elkonulan taşınır kültür ve tabiat varlıkları müzeye teslim edilir",
+     "anlam": "Elkoyma sonrası."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "2863-cikis-k1",
+     "deste": "kavram",
+     "on": "Yurt dışından eser getirmek?",
+     "arka": "Serbest",
+     "m": "33"
+    },
+    {
+     "id": "2863-cikis-k2",
+     "deste": "makam",
+     "on": "Sergi için geçici çıkışa kim karar verir?",
+     "arka": "Cumhurbaşkanı",
+     "m": "32"
+    },
+    {
+     "id": "2863-cikis-k3",
+     "deste": "sure",
+     "on": "Yurt dışına kaçırmanın cezası?",
+     "arka": "5 yıldan 12 yıla kadar hapis",
+     "m": "68"
+    },
+    {
+     "id": "2863-cikis-k4",
+     "deste": "makam",
+     "on": "Elkonulan eser nereye verilir?",
+     "arka": "Müzeye",
+     "m": "75"
+    },
+    {
+     "id": "2863-cikis-k5",
+     "deste": "sure",
+     "on": "Ticaret ruhsatı kaç yıl geçerli?",
+     "arka": "Üç yıl",
+     "m": "27"
+    },
+    {
+     "id": "2863-cikis-k6",
+     "deste": "kavram",
+     "on": "Tacir evini depo gösterebilir mi?",
+     "arka": "Hayır",
+     "m": "28"
+    },
+    {
+     "id": "2863-cikis-k7",
+     "deste": "sure",
+     "on": "İzinsiz kazının cezası?",
+     "arka": "2 yıldan 5 yıla kadar hapis",
+     "m": "74"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Kapıda eski eser",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Eser yurda giriyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "g"
+       ],
+       [
+        "Hayır, çıkıyor",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Girişte beyan etmiş bir diplomatın yabancı kökenli eseri mi?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Sergi için Cumhurbaşkanı kararı var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "s"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "e": {
+      "soru": "Korunması gerekli varlık mı?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "g": {
+      "sonuc": "Yurt dışından getirmek serbesttir.",
+      "m": "33"
+     },
+     "d": {
+      "sonuc": "Beraberinde götürebilir.",
+      "m": "32"
+     },
+     "s": {
+      "sonuc": "Geçici çıkar, geri getirilir.",
+      "m": "32"
+     },
+     "y": {
+      "sonuc": "Çıkarılamaz; elkonulursa müzeye teslim edilir.",
+      "m": "75"
+     },
+     "n": {
+      "sonuc": "Bu Kanundaki çıkış yasağına girmez.",
+      "m": "32"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Eser için sınır tek yönlü kapıdır: girer, çıkamaz."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Çıkaran 5-12, satan 2-5, kazan 2-5."
+    }
+   ],
+   "tuzak": [
+    "Yurt içinde alım satımı serbest olması, yurt dışına çıkarma serbestliği anlamına gelmez.",
+    "Çıkış yasağının istisnası bakan kararıyla değil, Cumhurbaşkanı kararıyla olur."
+   ]
+  }
+ ]
+}

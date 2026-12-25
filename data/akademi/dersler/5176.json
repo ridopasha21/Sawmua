@@ -19,6 +19,71 @@
     "7"
    ],
    "amac": "Etik Kurulun kapsamını, kimin hakkında nereye başvurulacağını ve üç aylık süreyi bilmek.",
+   "anlatim": [
+    {
+     "b": "Etik kural neden ayrıca gerekli?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Kanunlar çoğu zaman en alt sınırı çizer: bunu yaparsan ceza alırsın. Etik ise daha yukarıdan bakar: yaptığın iş vatandaşın güvenini sarsar mı? Saydamlık, tarafsızlık, dürüstlük, hesap verebilirlik ve kamu yararı bu nedenle Kanunun ilk maddesindedir.",
+      "Kurul bu ilkeleri yönetmelikle belirler, ihlal iddiasını başvuruyla ya da kendiliğinden inceler ve kamuda etik kültürünü yaymaya çalışır."
+     ],
+     "ornek": "Memur, kuyrukta bekleyen tanıdığını öne aldı. Para almamış olsa bile eşitlik ve tarafsızlık bozulduğu için etik sorun vardır."
+    },
+    {
+     "b": "Kim kapsamda, kim değil?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Kanun çok geniş bir listeyle bütün kamu kurumlarının personelini kapsar. Bu yüzden kapsamı değil istisnaları öğren.",
+      "İstisnalar Cumhurbaşkanı, milletvekilleri, Cumhurbaşkanı yardımcıları ve bakanlar, Türk Silahlı Kuvvetleri ve yargı mensupları ile üniversitelerdir. Belediye çalışanı ve üst kurul üyesi istisna değildir."
+     ],
+     "ornek": "Belediye memuru hakkında 5176 uygulanır, üniversite çalışanı hakkında uygulanmaz.",
+     "dikkat": "Bakan kapsam dışıdır; bakanlığın genel müdürü kapsam içindedir."
+    },
+    {
+     "b": "On bir üyeli Kurul",
+     "m": [
+      "2",
+      "7"
+     ],
+     "p": [
+      "Kurulda farklı deneyimler bir araya getirilmiştir: bakanlık, belediye başkanlığı, yüksek yargı, üst düzey yöneticilik, üniversite ve meslek kuruluşu. Üyeleri ve Başkanı Cumhurbaşkanı seçip atar.",
+      "Üçer üye iki gruptan gelir: yüksek mahkeme ve Sayıştay emeklileri ile müsteşar, büyükelçi, vali gibi görevlerde bulunanlar. İki üye rektör ya da dekanlardan, birer üye eski bakan, il belediye başkanı ve meslek kuruluşu yöneticisindendir.",
+      "Yönetmelik taslağı Kuruldan, yürürlük onayı Cumhurbaşkanından gelir."
+     ],
+     "ornek": "Sayıyı toplayarak hatırla: 1 + 1 + 3 + 3 + 2 + 1 = 11."
+    },
+    {
+     "b": "Başvuru nereye yapılır?",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Ölçü unvandır. Hakkında başvurulan kişi en az genel müdür ya da eşiti ise Kurul, değilse kurumunun yetkili disiplin kurulu bakar. Kimin eşit sayılacağını Kurul belirler.",
+      "Vatandaş ile Türkiye'de ikamet eden yabancı gerçek kişi başvurabilir. Karalama amacı taşıyan, gerekçesiz ya da belgesiz başvuru değerlendirilmez. Kurumlar Kurulun istediği bilgi ve belgeyi vermek zorundadır."
+     ],
+     "ornek": "Bakanlık genel müdürü hakkındaki başvuru Kurula, gümrük memuru hakkındaki başvuru kurumunun disiplin kuruluna gider.",
+     "dikkat": "Başvurulacak yeri ihlalin ağırlığı değil, görevlinin düzeyi belirler."
+    },
+    {
+     "b": "Etik inceleme, mahkeme ve disiplin",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Kurul başvuruyu en geç üç ayda sonuçlandırır ve yalnız “etik ilke ihlal edildi mi?” sorusuna bakar. Suç var mı ya da hangi disiplin cezası verilir, bunlar başka yolların sorusudur. Etik incelemesi o yolları kapatmaz.",
+      "Mahkemede ise durum farklıdır. Uyuşmazlık yargıda görülüyorsa ya da karara bağlanmışsa etik başvurusu yapılamaz. İnceleme sürerken dava açıldığı anlaşılırsa işlem durur. Böylece iki ayrı makam aynı uyuşmazlıkta çelişen kararlar vermez."
+     ],
+     "ornek": "Bir genel müdür hakkında disiplin soruşturması var. Bu, Kurulun incelemesine engel olmaz. Aynı uyuşmazlık mahkemede ise Kurula başvurulamaz.",
+     "dikkat": "Disiplin yolu etik yolu kapatmaz, yargıya taşınmış uyuşmazlık kapatır."
+    }
+   ],
    "temel": [
     "Etik, kimse bakmasa da doğruyu yapmaktır. Bu Kanun memurun uyacağı doğruluk kurallarının başına bir Kurul koyar.",
     "Büyük yöneticiyi Kurul inceler. Diğer görevliler kendi kurumunun disiplin kuruluna gider.",
@@ -206,7 +271,7 @@
   {
    "id": "ilkeler",
    "ad": "Etik davranış ilkeleri: hediye, çıkar çatışması, başvuru",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "5",
     "9",
@@ -225,6 +290,87 @@
     "40"
    ],
    "amac": "Hangi hediyenin yasak olduğunu, çıkar çatışmasında ilk yapılacak işi ve etik başvurusunun yolunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Günlük işte etik",
+     "m": [
+      "5",
+      "9",
+      "11",
+      "18",
+      "19"
+     ],
+     "p": [
+      "Etik büyük olaylarda değil, masada başlar. Kamu yararını gözetirsin, herkese eşit davranırsın, nazik olursun. İş senin yetkinde değilse vatandaşı doğru birime yönlendirirsin.",
+      "Takdir yetkin varsa bu “istediğimi yaparım” demek değildir; kamu yararı ve hizmetin gereğine göre kullanırsın. Yetkini aşıp kurumun adına söz veremezsin. Bilgi isteyen kişiye de 4982 sayılı Kanunun sınırları içinde yardımcı olursun."
+     ],
+     "ornek": "Memur yükümlüye “bu cezayı ben sildiririm” dedi. Yetkisi olmayan bir konuda kurumunu bağlayan vaatte bulunmuştur."
+    },
+    {
+     "b": "Çıkar çatışması",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Görevinle kişisel yakınlığın karşı karşıya gelirse çıkar çatışması doğar. Kararının gerçekten etkilenmesi şart değildir. Dışarıdan bakan biri “etkilenmiş olabilir” diyorsa güven zaten sarsılır.",
+      "Bu durumu en iyi sen bilirsin; bu yüzden sorumluluk da sendedir. Fark eder etmez üstüne bildirir, o menfaatten uzak durursun. Bildirmek suçu kabul etmek değil, kendini korumaktır."
+     ],
+     "ornek": "Muayenesine atandığın beyanname kardeşinin firmasına ait. İşe başlamadan üstüne bildirirsin. “Zaten kurala uygun yapacağım” diyerek susman doğru değildir."
+    },
+    {
+     "b": "Hediye yasağını üç soruyla çöz",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Birinci soru: Veren kişiyle görevin nedeniyle iş, hizmet ya da menfaat ilişkin var mı? İkinci soru: Verilen şey tarafsızlığını etkiler ya da etkileme ihtimali taşır mı? Üçüncü soru: Maddede sayılan izinli hâllerden biri mi?",
+      "Ekonomik değerin küçük olması tek başına kurtarmaz. Hediyenin eşine, yakınına ya da başka birine verilmesi de sonucu değiştirmez; doğrudan ve dolaylı menfaat birlikte yasaktır.",
+      "Memur kamu kaynağıyla hediye de veremez. Yabancı kişi ve kuruluşlardan protokol gereği gelen hediyede 3628 sayılı Kanunun değer sınırı ayrıca uygulanır; sınırın altında kalan da beyan edilir."
+     ],
+     "ornek": "İşlemini yaptığın firma, çocuğuna burs vermeyi teklif etti. Burs sana değil çocuğuna verildiği için serbest değildir; dolaylı menfaattir.",
+     "dikkat": "“Değeri düşükse hediye sayılmaz” cümlesi yanlıştır."
+    },
+    {
+     "b": "Yasak olmayanlar ve kuruma bağış",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Kitap, takvim gibi eşya, halka açık yarışmada kazanılan ödül, herkese açık etkinlikteki sembolik hatıra ve herkese dağıtılan sembolik tanıtım ürünü yasak dışındadır. Ortak yanları, sana görevin için özel bir ayrıcalık tanımamalarıdır.",
+      "Kuruma bağışta kişi değil kamu yararlanmalıdır. Hizmete tahsis edilir, demirbaşa yazılır ve kamuoyuna açıklanır. Makam aracı ya da belli bir görevlinin kullanımına ayrılacak hediye bu kapıdan giremez."
+     ],
+     "ornek": "Bir firma okula bilgisayar bağışladı; demirbaşa yazıldı ve açıklandı. Şartlar uygunsa alınabilir. Aynı firma müdüre makam aracı vermek isterse alınamaz."
+    },
+    {
+     "b": "Sözleşme ve etik komisyonu",
+     "m": [
+      "23",
+      "29"
+     ],
+     "p": [
+      "Kamu görevlisi Etik Sözleşmeyi bir ay içinde imzalar ve belge özlük dosyasına girer. İlkeler artık personel mevzuatının bir parçasıdır.",
+      "Kurumda en az üç kişilik etik komisyonu bulunur. Komisyon ceza vermez; yol gösterir, kültürü yerleştirir ve uygulamayı değerlendirir. Kuruluşu üst yönetici yapar."
+     ],
+     "ornek": "Memur, bir davetin sorun olup olmadığından emin değil. Daveti kabul etmeden etik komisyonundan görüş alabilir.",
+     "dikkat": "Etik komisyonu, Etik Kurul ve disiplin kurulu üç ayrı yerdir."
+    },
+    {
+     "b": "Başvurudan karara",
+     "m": [
+      "28",
+      "31",
+      "32",
+      "37",
+      "38",
+      "40"
+     ],
+     "p": [
+      "Yazılı dilekçe, elektronik posta ya da tutanağa geçirilen sözlü beyanla başvurulur. Kişinin olaydan zarar görmesi gerekmez, tanık da başvurabilir. Ama kimliği belirlenemeyen başvuru değerlendirilmez.",
+      "Davranışın oluştuğu günü izleyen günden başlayarak iki yıl içinde başvurulmalıdır. Kurul üye tam sayısının salt çoğunluğuyla toplanır ve aynı çoğunlukla karar verir; on bir üyede bu altı kişidir. Disiplin kurulunun etik kararı ilgililere bildirilir, kamuoyuna açıklanmaz."
+     ],
+     "ornek": "Davranış 10 Mart 2026'da oldu. Süre 11 Mart 2026'da başlar; 10 Mart 2028'den sonra yapılan başvuru incelenmez."
+    }
+   ],
    "temel": [
     "Etik, “kanun yasaklamasa da bu doğru mu?” diye sormaktır.",
     "İşini gördüğün kişiden hediye alma. Takvim, kitap gibi herkese verilen küçük şeyler ayrıdır.",

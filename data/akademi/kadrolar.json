@@ -18,6 +18,7 @@
     "tam": 100,
     "goturen": 0
    },
+   "kisa": "Görevde yükselme",
    "ozet": "80 soru, beş şık, 120 dakika. Soruların yüzde 40’ı ortak, yüzde 60’ı göreve özel konulardan. Yazılıda 60, sözlüde 70 alan başarılı sayıldı; başarı puanı ikisinin ortalamasıydı.",
    "puanNotu": "Puan bu ilanın kuralıyla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez.",
    "dogrulama": "Sınavda 16.09.2025 tarihine kadarki mevzuat esas alındı. Akademi’deki dersler ve sorular ise mevzuatın bugünkü metnine göredir. İlan, konu listesi ve kılavuz 24.12.2026’da resmî sitelerden okundu.",
@@ -85,7 +86,8 @@
      "ders": "yazisma"
     },
     {
-     "ad": "Atatürk İlkeleri ve İnkilap Tarihi"
+     "ad": "Atatürk İlkeleri ve İnkilap Tarihi",
+     "ders": "inkilap"
     },
     {
      "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
@@ -166,24 +168,28 @@
        "ders": "6183"
       },
       {
-       "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun ve 32 Sayılı Karar"
+       "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun ve 32 Sayılı Karar",
+       "ders": "kambiyo"
       },
       {
-       "ad": "815 sayılı Türkiye Sahillerinde Nakliyat-ı Bahriye (Kabotaj) ve Limanlarla Karasuları Dahilinde İcrayı Sa'nat ve Ticaret Hakkında Kanun ve Gümrük Gözetimine İlişkin Tebliğ"
+       "ad": "815 sayılı Türkiye Sahillerinde Nakliyat-ı Bahriye (Kabotaj) ve Limanlarla Karasuları Dahilinde İcrayı Sa'nat ve Ticaret Hakkında Kanun ve Gümrük Gözetimine İlişkin Tebliğ",
+       "ders": "kabotaj"
       },
       {
        "ad": "4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481 sayılı BKK)",
        "ders": "muafiyet"
       },
       {
-       "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar"
+       "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar",
+       "ders": "gbkarar"
       },
       {
        "ad": "Sınır Ticaretinin Düzenlenmesine İlişkin Karar (2021/4874)",
        "ders": "sinirtic"
       },
       {
-       "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar"
+       "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar",
+       "ders": "tesvik9903"
       },
       {
        "ad": "Gümrük Yönetmeliği",
@@ -210,10 +216,12 @@
        "ders": "sonkontrol"
       },
       {
-       "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Akaryakıtın Teslimi, Muhafazası, Tasiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği"
+       "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Akaryakıtın Teslimi, Muhafazası, Tasiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği",
+       "ders": "akaryakit"
       },
       {
-       "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği"
+       "ad": "5607 Sayılı Kaçakçılıkla Mücadele Kanununa Göre El Konulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği",
+       "ders": "elkoyma"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
@@ -224,44 +232,56 @@
        "ders": "kapilar"
       },
       {
-       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği"
+       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği",
+       "ders": "ihracat"
       },
       {
        "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
        "ders": "ithalat"
       },
       {
-       "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391) -Dahilde İşleme Tebliği (İhracat:2006/12) -İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ(İhracat 2005/2)"
+       "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391) -Dahilde İşleme Tebliği (İhracat:2006/12) -İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ(İhracat 2005/2)",
+       "ders": "dahildeisleme"
       },
       {
-       "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864) -Hariçte İşleme Rejimi Tebliği (İhracat:2007/5)"
+       "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864) -Hariçte İşleme Rejimi Tebliği (İhracat:2007/5)",
+       "ders": "haricisleme"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)",
+       "ders": "transit"
       },
       {
-       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)"
+       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
+       "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Serbest Dolaşıma Giriş)(Seri No: 15 )/ Boru Hatları veya Elektrik Telleri ile Taşınan Eşya"
+       "ad": "Gümrük Genel Tebliği (Serbest Dolaşıma Giriş)(Seri No: 15 )/ Boru Hatları veya Elektrik Telleri ile Taşınan Eşya",
+       "ders": "boruhatti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
+       "ders": "gecicihrac"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
+       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)",
+       "ders": "tahsilat"
       },
       {
-       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
+       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)",
+       "ders": "hizlikargo"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
+       "ders": "varisoncesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
+       "ders": "nihai"
       },
       {
-       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
+       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)",
+       "ders": "karatasitlari"
       },
       {
        "ad": "Gümrük Genel Tebliği (Mahrece İade) (Seri No:2)"
@@ -270,19 +290,24 @@
        "ad": "Gümrük Genel Tebliği (Gümrük İşlemleri) (Seri No:16)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)",
+       "ders": "atakarnesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)"
+       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
+       "ders": "kontrolalti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
+       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)",
+       "ders": "btb"
       },
       {
-       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği"
+       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+       "ders": "ygm"
       },
       {
-       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)",
+       "ders": "tir"
       }
      ]
     },
@@ -336,14 +361,16 @@
        "ders": "muafiyet"
       },
       {
-       "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar"
+       "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar",
+       "ders": "gbkarar"
       },
       {
        "ad": "Sınır Ticaretinin Düzenlenmesine İlişkin Karar (2021/4874)",
        "ders": "sinirtic"
       },
       {
-       "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar"
+       "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar",
+       "ders": "tesvik9903"
       },
       {
        "ad": "Gümrük Yönetmeliği",
@@ -378,41 +405,52 @@
        "ders": "kapilar"
       },
       {
-       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği"
+       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği",
+       "ders": "ihracat"
       },
       {
        "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
        "ders": "ithalat"
       },
       {
-       "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391) -Dahilde İşleme Tebliği (İhracat:2006/12)"
+       "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391) -Dahilde İşleme Tebliği (İhracat:2006/12)",
+       "ders": "dahildeisleme"
       },
       {
-       "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864) -Hariçte İşleme Rejimi Tebliği (İhracat:2007/5)"
+       "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864) -Hariçte İşleme Rejimi Tebliği (İhracat:2007/5)",
+       "ders": "haricisleme"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)",
+       "ders": "transit"
       },
       {
-       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)"
+       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
+       "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
+       "ders": "gecicihrac"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
+       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)",
+       "ders": "tahsilat"
       },
       {
-       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
+       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)",
+       "ders": "hizlikargo"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
+       "ders": "varisoncesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
+       "ders": "nihai"
       },
       {
-       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
+       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)",
+       "ders": "karatasitlari"
       },
       {
        "ad": "Gümrük Genel Tebliği (Mahrece İade ) (Seri No:2)"
@@ -421,19 +459,24 @@
        "ad": "Gümrük Genel Tebliği (Gümrük İşlemleri) (Seri No:16)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)",
+       "ders": "atakarnesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)"
+       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
+       "ders": "kontrolalti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
+       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)",
+       "ders": "btb"
       },
       {
-       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği"
+       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+       "ders": "ygm"
       },
       {
-       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)",
+       "ders": "tir"
       }
      ]
     },
@@ -463,7 +506,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Akaryakıtın Teslimi, Muhafazası, Tasfiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Akaryakıtın Teslimi, Muhafazası, Tasfiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği",
+       "ders": "akaryakit"
       },
       {
        "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik",
@@ -477,47 +521,60 @@
        "ad": "Gümrük Muhafaza Hizmetleri Yönergesi"
       },
       {
-       "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun"
+       "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun",
+       "ders": "kambiyo"
       },
       {
-       "ad": "5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun"
+       "ad": "5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun",
+       "ders": "5549"
       },
       {
-       "ad": "Nakit Kontrolleri Genelgesi (2024/1)"
+       "ad": "Nakit Kontrolleri Genelgesi (2024/1)",
+       "ders": "nakit"
       },
       {
-       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı"
+       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı",
+       "ders": "5237"
       },
       {
-       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları"
+       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları",
+       "ders": "5271"
       },
       {
        "ad": "Adli Kolluk Yönetmeliği",
        "ders": "adlikolluk"
       },
       {
-       "ad": "Adli ve Önleme Aramaları Yönetmeliği"
+       "ad": "Adli ve Önleme Aramaları Yönetmeliği",
+       "ders": "8203"
       },
       {
-       "ad": "Yakalama, Gözaltına Alma ve İfade Alma Yönetmeliği"
+       "ad": "Yakalama, Gözaltına Alma ve İfade Alma Yönetmeliği",
+       "ders": "8197"
       },
       {
-       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik"
+       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik",
+       "ders": "konteslim"
       },
       {
-       "ad": "Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik"
+       "ad": "Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik",
+       "ders": "gemigiris"
       },
       {
-       "ad": "Türkiye Limanları ve İskeleleri Arasında Deniz Taşıtlarıyla Yapılan Taşıma ile Yükleme ve Boşaltmalarda Gümrük Gözetim ve Kontrolü Usul ve Esaslarına İlişkin Tebliğ (07.06.2013 tarihli RG)"
+       "ad": "Türkiye Limanları ve İskeleleri Arasında Deniz Taşıtlarıyla Yapılan Taşıma ile Yükleme ve Boşaltmalarda Gümrük Gözetim ve Kontrolü Usul ve Esaslarına İlişkin Tebliğ (07.06.2013 tarihli RG)",
+       "ders": "denizgozetim"
       },
       {
-       "ad": "2313 sayılı Uyuşturucu Maddelerin Murakabesi Hakkında Kanun"
+       "ad": "2313 sayılı Uyuşturucu Maddelerin Murakabesi Hakkında Kanun",
+       "ders": "2313"
       },
       {
-       "ad": "2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanunu’nun Birinci, Üçüncü ve Altıncı Bölümleri"
+       "ad": "2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanunu’nun Birinci, Üçüncü ve Altıncı Bölümleri",
+       "ders": "2863"
       },
       {
-       "ad": "6136 sayılı Ateşli Silahlar ve Bıçaklar ile Diğer Aletler Hakkında Kanun"
+       "ad": "6136 sayılı Ateşli Silahlar ve Bıçaklar ile Diğer Aletler Hakkında Kanun",
+       "ders": "6136"
       },
       {
        "ad": "Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik",
@@ -534,16 +591,20 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞUBE MÜDÜRÜ; Gümrükler Genel Müdürlüğü; Gümrükler Muhafaza Genel Müdürlüğü; Ticaret Araştırmaları ve Risk Değerlendirme Genel Müdürlüğü; 2-GÜMRÜK VE DIŞ TİCARET BÖLGE MÜDÜRLÜKLERİ / ŞUBE MÜDÜRÜ",
      "konular": [
       {
-       "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)"
+       "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)",
+       "ders": "istatprogram"
       },
       {
-       "ad": "5429 Sayılı Türkiye İstatistik Kanunu"
+       "ad": "5429 Sayılı Türkiye İstatistik Kanunu",
+       "ders": "5429"
       },
       {
-       "ad": "tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri"
+       "ad": "tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri",
+       "ders": "disticaretist"
       },
       {
-       "ad": "Dış Ticaret İstatistiklerinin Derlenmesi ve Analiz İşlemleri (Kapsam, Tanımlar, Hesaplama Kuralları, Verinin Niteliği ) International Merchandise Trade Statistics (IMTS) 2010 ve"
+       "ad": "Dış Ticaret İstatistiklerinin Derlenmesi ve Analiz İşlemleri (Kapsam, Tanımlar, Hesaplama Kuralları, Verinin Niteliği ) International Merchandise Trade Statistics (IMTS) 2010 ve",
+       "ders": "disticaretist"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu",
@@ -570,7 +631,8 @@
        "ders": "muafiyet"
       },
       {
-       "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki"
+       "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki",
+       "ders": "muhafazaihale"
       },
       {
        "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname",
@@ -584,10 +646,12 @@
        "ders": "adlikolluk"
       },
       {
-       "ad": "Nakit Kontrolleri Genelgesi (2024/1)"
+       "ad": "Nakit Kontrolleri Genelgesi (2024/1)",
+       "ders": "nakit"
       },
       {
-       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik"
+       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik",
+       "ders": "zatitabanca"
       },
       {
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun",
@@ -618,20 +682,24 @@
        "ders": "6183"
       },
       {
-       "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun ve 32 Sayılı Karar"
+       "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun ve 32 Sayılı Karar",
+       "ders": "kambiyo"
       },
       {
-       "ad": "815 sayılı Türkiye Sahillerinde Nakliyat-ı Bahriye (Kabotaj) ve Limanlarla Karasuları Dahilinde İcrayı Sa'nat ve Ticaret Hakkında Kanun ve Gümrük Gözetimine İlişkin Tebliğ"
+       "ad": "815 sayılı Türkiye Sahillerinde Nakliyat-ı Bahriye (Kabotaj) ve Limanlarla Karasuları Dahilinde İcrayı Sa'nat ve Ticaret Hakkında Kanun ve Gümrük Gözetimine İlişkin Tebliğ",
+       "ders": "kabotaj"
       },
       {
-       "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar"
+       "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar",
+       "ders": "gbkarar"
       },
       {
        "ad": "Sınır Ticaretinin Düzenlenmesine İlişkin Karar (2021/4874)",
        "ders": "sinirtic"
       },
       {
-       "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar"
+       "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar",
+       "ders": "tesvik9903"
       },
       {
        "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği",
@@ -662,41 +730,52 @@
        "ders": "kapilar"
       },
       {
-       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği"
+       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384) -Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12) -Çift Kullanımlı ve Hassas Maddelerin İhracatının Kontrolüne İlişkin Tebliğ (İhracat: 2003/12) -İhraci Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) -Türkiye’de İkamet Etmeyenlere Özel Fatura İle Yapılan Satışlar Hakkında Tebliğ (İhracat: 2003/3) -İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) -İhracat ve Diğer Döviz Kazandırıcı Faaliyetlerde Damga Vergisi ve Harç İstisnası Uygulama Genel Tebliği",
+       "ders": "ihracat"
       },
       {
        "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
        "ders": "ithalat"
       },
       {
-       "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391) -Dahilde İşleme Tebliği (İhracat:2006/12)"
+       "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391) -Dahilde İşleme Tebliği (İhracat:2006/12)",
+       "ders": "dahildeisleme"
       },
       {
-       "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864) -Hariçte İşleme Rejimi Tebliği (İhracat:2007/5)"
+       "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864) -Hariçte İşleme Rejimi Tebliği (İhracat:2007/5)",
+       "ders": "haricisleme"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)",
+       "ders": "transit"
       },
       {
-       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)"
+       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
+       "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
+       "ders": "gecicihrac"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
+       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)",
+       "ders": "tahsilat"
       },
       {
-       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
+       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)",
+       "ders": "hizlikargo"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
+       "ders": "varisoncesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
+       "ders": "nihai"
       },
       {
-       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
+       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)",
+       "ders": "karatasitlari"
       },
       {
        "ad": "Gümrük Genel Tebliği (Mahrece İade) (Seri No:2)"
@@ -705,19 +784,24 @@
        "ad": "Gümrük Genel Tebliği (Gümrük İşlemleri) (Seri No:16)"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)",
+       "ders": "atakarnesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no:3)"
+       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no:3)",
+       "ders": "kontrolalti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
+       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)",
+       "ders": "btb"
       },
       {
-       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği"
+       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+       "ders": "ygm"
       },
       {
-       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)",
+       "ders": "tir"
       }
      ]
     },
@@ -747,7 +831,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Akaryakıtın Teslimi, Muhafazası, Tasfiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Akaryakıtın Teslimi, Muhafazası, Tasfiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği",
+       "ders": "akaryakit"
       },
       {
        "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik",
@@ -761,47 +846,60 @@
        "ad": "Gümrük Muhafaza Hizmetleri Yönergesi"
       },
       {
-       "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun"
+       "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun",
+       "ders": "kambiyo"
       },
       {
-       "ad": "5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun"
+       "ad": "5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun",
+       "ders": "5549"
       },
       {
-       "ad": "Nakit Kontrolleri Genelgesi (2024/1)"
+       "ad": "Nakit Kontrolleri Genelgesi (2024/1)",
+       "ders": "nakit"
       },
       {
-       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı"
+       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı",
+       "ders": "5237"
       },
       {
-       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları"
+       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları",
+       "ders": "5271"
       },
       {
        "ad": "Adli Kolluk Yönetmeliği",
        "ders": "adlikolluk"
       },
       {
-       "ad": "Adli ve Önleme Aramaları Yönetmeliği"
+       "ad": "Adli ve Önleme Aramaları Yönetmeliği",
+       "ders": "8203"
       },
       {
-       "ad": "Yakalama, Gözaltına Alma ve İfade Alma Yönetmeliği"
+       "ad": "Yakalama, Gözaltına Alma ve İfade Alma Yönetmeliği",
+       "ders": "8197"
       },
       {
-       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik"
+       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik",
+       "ders": "konteslim"
       },
       {
-       "ad": "Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik"
+       "ad": "Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik",
+       "ders": "gemigiris"
       },
       {
-       "ad": "Türkiye Limanları ve İskeleleri Arasında Deniz Taşıtlarıyla Yapılan Taşıma ile Yükleme ve Boşaltmalarda Gümrük Gözetim ve Kontrolü Usul ve Esaslarına İlişkin Tebliğ (07.06.2013 tarihli RG)"
+       "ad": "Türkiye Limanları ve İskeleleri Arasında Deniz Taşıtlarıyla Yapılan Taşıma ile Yükleme ve Boşaltmalarda Gümrük Gözetim ve Kontrolü Usul ve Esaslarına İlişkin Tebliğ (07.06.2013 tarihli RG)",
+       "ders": "denizgozetim"
       },
       {
-       "ad": "2313 sayılı Uyuşturucu Maddelerin Murakabesi Hakkında Kanun"
+       "ad": "2313 sayılı Uyuşturucu Maddelerin Murakabesi Hakkında Kanun",
+       "ders": "2313"
       },
       {
-       "ad": "2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanunu’nun Birinci, Üçüncü ve Altıncı Bölümleri"
+       "ad": "2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanunu’nun Birinci, Üçüncü ve Altıncı Bölümleri",
+       "ders": "2863"
       },
       {
-       "ad": "6136 sayılı Ateşli Silahlar ve Bıçaklar ile Diğer Aletler Hakkında Kanun"
+       "ad": "6136 sayılı Ateşli Silahlar ve Bıçaklar ile Diğer Aletler Hakkında Kanun",
+       "ders": "6136"
       },
       {
        "ad": "Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik",
@@ -862,14 +960,16 @@
        "ders": "muafiyet"
       },
       {
-       "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar"
+       "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar",
+       "ders": "gbkarar"
       },
       {
        "ad": "Sınır Ticaretinin Düzenlenmesine İlişkin Karar (2021/4874)",
        "ders": "sinirtic"
       },
       {
-       "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar"
+       "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar",
+       "ders": "tesvik9903"
       },
       {
        "ad": "Gümrük Yönetmeliği",
@@ -900,53 +1000,68 @@
        "ders": "tasra"
       },
       {
-       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)"
+       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)",
+       "ders": "ihracat"
       },
       {
        "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
        "ders": "ithalat"
       },
       {
-       "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391)"
+       "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391)",
+       "ders": "dahildeisleme"
       },
       {
-       "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864)"
+       "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864)",
+       "ders": "haricisleme"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)",
+       "ders": "transit"
       },
       {
-       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)"
+       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
+       "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
+       "ders": "gecicihrac"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
+       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)",
+       "ders": "tahsilat"
       },
       {
-       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
+       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)",
+       "ders": "hizlikargo"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
+       "ders": "varisoncesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No:1)",
+       "ders": "tir"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
+       "ders": "nihai"
       },
       {
-       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
+       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)",
+       "ders": "karatasitlari"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)",
+       "ders": "atakarnesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)"
+       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
+       "ders": "kontrolalti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
+       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)",
+       "ders": "btb"
       },
       {
        "ad": "Gümrük Genel Tebliği (Gümrük İşlemleri) (Seri No:16)"
@@ -979,7 +1094,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Akaryakıtın Teslimi, Muhafazası, Tasfiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği"
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanununa Göre Elkonulan Akaryakıtın Teslimi, Muhafazası, Tasfiyesi ve Yapılan Masraflara İlişkin Uygulama Yönetmeliği",
+       "ders": "akaryakit"
       },
       {
        "ad": "Kaçakçılık Türleri ile İlgili Mahkûmiyet Hükmü Kesinleşenlerin Kamuoyuna İlan Edilmesine Dair Yönetmelik",
@@ -993,47 +1109,60 @@
        "ad": "Gümrük Muhafaza Hizmetleri Yönergesi"
       },
       {
-       "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun"
+       "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun",
+       "ders": "kambiyo"
       },
       {
-       "ad": "5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun"
+       "ad": "5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun",
+       "ders": "5549"
       },
       {
-       "ad": "Nakit Kontrolleri Genelgesi (2024/1)"
+       "ad": "Nakit Kontrolleri Genelgesi (2024/1)",
+       "ders": "nakit"
       },
       {
-       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı"
+       "ad": "5237 sayılı Türk Ceza Kanunu’nun Birinci Kitabı ile İkinci Kitabın Dördüncü Kısmı",
+       "ders": "5237"
       },
       {
-       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları"
+       "ad": "5271 sayılı Ceza Muhakemesi Kanunu’nun Birinci ve İkinci Kitapları",
+       "ders": "5271"
       },
       {
        "ad": "Adli Kolluk Yönetmeliği",
        "ders": "adlikolluk"
       },
       {
-       "ad": "Adli ve Önleme Aramaları Yönetmeliği"
+       "ad": "Adli ve Önleme Aramaları Yönetmeliği",
+       "ders": "8203"
       },
       {
-       "ad": "Yakalama, Gözaltına Alma ve İfade Alma Yönetmeliği"
+       "ad": "Yakalama, Gözaltına Alma ve İfade Alma Yönetmeliği",
+       "ders": "8197"
       },
       {
-       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik"
+       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik",
+       "ders": "konteslim"
       },
       {
-       "ad": "Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik"
+       "ad": "Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik",
+       "ders": "gemigiris"
       },
       {
-       "ad": "Türkiye Limanları ve İskeleleri Arasında Deniz Taşıtlarıyla Yapılan Taşıma ile Yükleme ve Boşaltmalarda Gümrük Gözetim ve Kontrolü Usul ve Esaslarına İlişkin Tebliğ (07.06.2013 tarihli RG)"
+       "ad": "Türkiye Limanları ve İskeleleri Arasında Deniz Taşıtlarıyla Yapılan Taşıma ile Yükleme ve Boşaltmalarda Gümrük Gözetim ve Kontrolü Usul ve Esaslarına İlişkin Tebliğ (07.06.2013 tarihli RG)",
+       "ders": "denizgozetim"
       },
       {
-       "ad": "2313 sayılı Uyuşturucu Maddelerin Murakabesi Hakkında Kanun"
+       "ad": "2313 sayılı Uyuşturucu Maddelerin Murakabesi Hakkında Kanun",
+       "ders": "2313"
       },
       {
-       "ad": "2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanunu’nun Birinci, Üçüncü ve Altıncı Bölümleri"
+       "ad": "2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanunu’nun Birinci, Üçüncü ve Altıncı Bölümleri",
+       "ders": "2863"
       },
       {
-       "ad": "6136 sayılı Ateşli Silahlar ve Bıçaklar ile Diğer Aletler Hakkında Kanun"
+       "ad": "6136 sayılı Ateşli Silahlar ve Bıçaklar ile Diğer Aletler Hakkında Kanun",
+       "ders": "6136"
       },
       {
        "ad": "Sivil Hava Meydanları, Limanlar ve Sınır Kapılarında Güvenliğin Sağlanması, Görev ve Hizmetlerin Yürütülmesi Hakkında Yönetmelik",
@@ -1054,16 +1183,20 @@
        "ders": "sonkontrol"
       },
       {
-       "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)"
+       "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)",
+       "ders": "istatprogram"
       },
       {
-       "ad": "5429 Sayılı Türkiye İstatistik Kanunu"
+       "ad": "5429 Sayılı Türkiye İstatistik Kanunu",
+       "ders": "5429"
       },
       {
-       "ad": "tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri"
+       "ad": "tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri",
+       "ders": "disticaretist"
       },
       {
-       "ad": "Dış Ticaret İstatistiklerinin Derlenmesi ve Analiz İşlemleri (Kapsam, Tanımlar, Hesaplama Kuralları, Verinin Niteliği ) 5429 Sayılı Türkiye İstatistik Kanunu, International Merchandise Trade Statistics (IMTS) 2010 ve tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri"
+       "ad": "Dış Ticaret İstatistiklerinin Derlenmesi ve Analiz İşlemleri (Kapsam, Tanımlar, Hesaplama Kuralları, Verinin Niteliği ) 5429 Sayılı Türkiye İstatistik Kanunu, International Merchandise Trade Statistics (IMTS) 2010 ve tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri",
+       "ders": "5429"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu",
@@ -1090,7 +1223,8 @@
        "ders": "muafiyet"
       },
       {
-       "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki"
+       "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki",
+       "ders": "muhafazaihale"
       },
       {
        "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname",
@@ -1104,10 +1238,12 @@
        "ders": "adlikolluk"
       },
       {
-       "ad": "Nakit Kontrolleri Genelgesi (2024/1)"
+       "ad": "Nakit Kontrolleri Genelgesi (2024/1)",
+       "ders": "nakit"
       },
       {
-       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik"
+       "ad": "Ticaret Bakanlığı Zati Demirbaş Tabanca Satışına Dair Yönetmelik",
+       "ders": "zatitabanca"
       },
       {
        "ad": "474 Sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun",
@@ -1138,14 +1274,16 @@
        "ders": "muafiyet"
       },
       {
-       "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar"
+       "ad": "Türkiye İle Avrupa Topluluğu Arasında Oluşturulan Gümrük Birliği’nin Uygulanmasına İlişkin Esaslar Hakkında 2006/10895 Sayılı Karar",
+       "ders": "gbkarar"
       },
       {
        "ad": "Sınır Ticaretinin Düzenlenmesine İlişkin Karar (2021/4874)",
        "ders": "sinirtic"
       },
       {
-       "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar"
+       "ad": "2025/9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar",
+       "ders": "tesvik9903"
       },
       {
        "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği",
@@ -1168,53 +1306,68 @@
        "ders": "tasra"
       },
       {
-       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)"
+       "ad": "İhracat Mevzuatı -İhracat Rejim Kararı (95/7623) -İhracat Yönetmeliği -Destekleme ve Fiyat İstikrar Fonu Hakkında Karar (88/13384)",
+       "ders": "ihracat"
       },
       {
        "ad": "İthalat Mevzuatı -İthalat Rejimi Kararı (Karar Sayısı: 3350) -İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
        "ders": "ithalat"
       },
       {
-       "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391)"
+       "ad": "Dahilde İşleme Rejimi Mevzuatı -Dahilde İşleme Rejimi Kararı (2005/8391)",
+       "ders": "dahildeisleme"
       },
       {
-       "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864)"
+       "ad": "Hariçte İşleme Rejimi Mevzuatı -Hariçte İşleme Rejimi Kararı (2007/11864)",
+       "ders": "haricisleme"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Transit Rejimi) (Seri No:4)",
+       "ders": "transit"
       },
       {
-       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)"
+       "ad": "Onaylanmış Kişi Statüsüne İlişkin Gümrük Genel Tebliği (Sıra No:1)",
+       "ders": "onaylanmis"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)"
+       "ad": "Gümrük Genel Tebliği (Hariçte İşleme-Geçici İhracat) (Seri No: 1)",
+       "ders": "gecicihrac"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)"
+       "ad": "Gümrük Genel Tebliği (Tahsilat İşlemleri) (Seri No: 2)",
+       "ders": "tahsilat"
       },
       {
-       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)"
+       "ad": "Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)",
+       "ders": "hizlikargo"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Varış öncesi Gümrük İşlemleri)(Seri No:1)",
+       "ders": "varisoncesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (TIR İşlemleri) (Seri No:1)",
+       "ders": "tir"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)"
+       "ad": "Gümrük Genel Tebliği (Nihai Kullanım) (Seri No:1)",
+       "ders": "nihai"
       },
       {
-       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)"
+       "ad": "Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği (Seri No:1)",
+       "ders": "karatasitlari"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)"
+       "ad": "Gümrük Genel Tebliği (Geçici İthalat) (Seri No:4)",
+       "ders": "atakarnesi"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)"
+       "ad": "Gümrük Genel Tebliği (Gümrük Kontrolü Altında İşleme) (Seri no: 3)",
+       "ders": "kontrolalti"
       },
       {
-       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)"
+       "ad": "Gümrük Genel Tebliği (Tarife) (Seri No:14)",
+       "ders": "btb"
       }
      ]
     },
@@ -1224,106 +1377,140 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞUBE MÜDÜRÜ; İç Ticaret Genel Müdürlüğü; Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğü; Esnaf, Sanatkarlar ve Kooperatifçilik Genel Müdürlüğü; 2-TİCARET İL MÜDÜRLÜKLERİ / ŞUBE MÜDÜRÜ",
      "konular": [
       {
-       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)"
+       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)",
+       "ders": "ttk"
       },
       {
-       "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun"
+       "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun",
+       "ders": "5957"
       },
       {
-       "ad": "6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun"
+       "ad": "6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+       "ders": "6563"
       },
       {
-       "ad": "6585 Sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun"
+       "ad": "6585 Sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun",
+       "ders": "6585"
       },
       {
-       "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu"
+       "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu",
+       "ders": "5300"
       },
       {
-       "ad": "6502 Sayılı Tüketicinin Korunması Hakkında Kanun"
+       "ad": "6502 Sayılı Tüketicinin Korunması Hakkında Kanun",
+       "ders": "6502"
       },
       {
-       "ad": "İşyeri Dışında Kurulan Sözleşmeler Yönetmeliği"
+       "ad": "İşyeri Dışında Kurulan Sözleşmeler Yönetmeliği",
+       "ders": "isyeridisi"
       },
       {
-       "ad": "Mesafeli Sözleşmeler Yönetmeliği"
+       "ad": "Mesafeli Sözleşmeler Yönetmeliği",
+       "ders": "mesafeli"
       },
       {
-       "ad": "Fiyat Etiketi Yönetmeliği"
+       "ad": "Fiyat Etiketi Yönetmeliği",
+       "ders": "etiket"
       },
       {
-       "ad": "Garanti Belgesi Yönetmeliği"
+       "ad": "Garanti Belgesi Yönetmeliği",
+       "ders": "garanti"
       },
       {
-       "ad": "Satış Sonrası Hizmetler Yönetmeliği"
+       "ad": "Satış Sonrası Hizmetler Yönetmeliği",
+       "ders": "satissonrasi"
       },
       {
-       "ad": "Tüketici Hakem Heyetleri Yönetmeliği"
+       "ad": "Tüketici Hakem Heyetleri Yönetmeliği",
+       "ders": "hakemheyeti"
       },
       {
-       "ad": "5362 Sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu"
+       "ad": "5362 Sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu",
+       "ders": "5362"
       },
       {
-       "ad": "1163 Sayılı Kooperatifler Kanunu"
+       "ad": "1163 Sayılı Kooperatifler Kanunu",
+       "ders": "1163"
       },
       {
-       "ad": "4572 Sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun"
+       "ad": "4572 Sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun",
+       "ders": "4572"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği",
+       "ders": "esnafgk"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği",
+       "ders": "esnafkurul"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Sicil Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar Sicil Yönetmeliği",
+       "ders": "esnafsicil"
       },
       {
-       "ad": "Ahilik Haftası Kutlamaları Yönetmeliği"
+       "ad": "Ahilik Haftası Kutlamaları Yönetmeliği",
+       "ders": "ahilik"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarınca Yapılacak Mesleki Eğitim Uygulamalarının Düzenlenmesine Dair Yönetmelik"
+       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarınca Yapılacak Mesleki Eğitim Uygulamalarının Düzenlenmesine Dair Yönetmelik",
+       "ders": "esnafegitim"
       },
       {
-       "ad": "Esnaf ve Sanatkarlarca Üretilen Mal ve Hizmetlerin Fiyat Tarifeleri Hakkında Yönetmelik"
+       "ad": "Esnaf ve Sanatkarlarca Üretilen Mal ve Hizmetlerin Fiyat Tarifeleri Hakkında Yönetmelik",
+       "ders": "esnaftarife"
       },
       {
-       "ad": "Esnaf ve Sanatkar ile Tacir ve Sanayicinin Ayrımına İlişkin Karar"
+       "ad": "Esnaf ve Sanatkar ile Tacir ve Sanayicinin Ayrımına İlişkin Karar",
+       "ders": "esnaftacir"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Kararı (No:3)"
+       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Kararı (No:3)",
+       "ders": "esnafmeslek"
       },
       {
-       "ad": "Esnaf ve Sanatkarların Kayıt Olacakları Odaların Tespiti Hakkında Tebliğ"
+       "ad": "Esnaf ve Sanatkarların Kayıt Olacakları Odaların Tespiti Hakkında Tebliğ",
+       "ders": "odakayit"
       },
       {
-       "ad": "Esnaf ve Sanatkar Odaları Arasında veya Esnaf ve Sanatkar Odaları ile Türkiye Odalar ve Borsalar Birliği Bünyesindeki Odalar Arasında Üye Kayıt Zorunluluğu Bakımından Çıkacak Anlaşmazlıkları Çözümlemek Üzere Oluşturulan Mutabakat Komitelerinin Çalışma Usul ve Esaslarınına İlişkin Tebliğ"
+       "ad": "Esnaf ve Sanatkar Odaları Arasında veya Esnaf ve Sanatkar Odaları ile Türkiye Odalar ve Borsalar Birliği Bünyesindeki Odalar Arasında Üye Kayıt Zorunluluğu Bakımından Çıkacak Anlaşmazlıkları Çözümlemek Üzere Oluşturulan Mutabakat Komitelerinin Çalışma Usul ve Esaslarınına İlişkin Tebliğ",
+       "ders": "odamutabakat"
       },
       {
-       "ad": "Kooperatifçilik Proje Destek Yönetmeliği"
+       "ad": "Kooperatifçilik Proje Destek Yönetmeliği",
+       "ders": "koopproje"
       },
       {
-       "ad": "Kooperatifçilik Eğitimi Yönetmeliği"
+       "ad": "Kooperatifçilik Eğitimi Yönetmeliği",
+       "ders": "koopegitim"
       },
       {
-       "ad": "Kooperatif Bilgi Sistemi Yönetmeliği"
+       "ad": "Kooperatif Bilgi Sistemi Yönetmeliği",
+       "ders": "koopbis"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Genel Kurul Toplantılarının Usul ve Esasları ile Bu Toplantılarda Bulundurulacak Bakanlık Temsilcisinin Nitelik ve Görevleri Hakkında Yönetmelik"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Genel Kurul Toplantılarının Usul ve Esasları ile Bu Toplantılarda Bulundurulacak Bakanlık Temsilcisinin Nitelik ve Görevleri Hakkında Yönetmelik",
+       "ders": "koopgenelkurul"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik",
+       "ders": "koopdenetim"
       },
       {
-       "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik"
+       "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik",
+       "ders": "koopegks"
       },
       {
-       "ad": "Kooperatifler ve Üst Kuruluşlarının Yönetim Kurulu Üyeleri ve Denetçileri İle Bunların Eş ve Hısımlarının Bağdaşmayan Görevlerine İlişkin Tebliğ"
+       "ad": "Kooperatifler ve Üst Kuruluşlarının Yönetim Kurulu Üyeleri ve Denetçileri İle Bunların Eş ve Hısımlarının Bağdaşmayan Görevlerine İlişkin Tebliğ",
+       "ders": "kopbagdas"
       },
       {
-       "ad": "Bağımsız Denetime Tabi Olacak Tarım Satış Kooperatiflerinin Belirlenmesine Dair Tebliğ"
+       "ad": "Bağımsız Denetime Tabi Olacak Tarım Satış Kooperatiflerinin Belirlenmesine Dair Tebliğ",
+       "ders": "birlikdenetim"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Olağan Genel Kurul Toplantılarının Birleştirilerek Yapılması Hakkında Tebliğ"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Olağan Genel Kurul Toplantılarının Birleştirilerek Yapılması Hakkında Tebliğ",
+       "ders": "kopbirlesik"
       }
      ]
     },
@@ -1333,94 +1520,124 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞEF; İç Ticaret Genel Müdürlüğü; Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğü; Esnaf, Sanatkarlar ve Kooperatifçilik Genel Müdürlüğü; 2-TİCARET İL MÜDÜRLÜKLERİ / ŞEF",
      "konular": [
       {
-       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)"
+       "ad": "6102 SAYILI TÜRK TİCARET KANUNU • Birinci Kitap; - Birinci Kısım, İkinci Kısım, Üçüncü Kısım, Dördüncü Kısım, Beşinci Kısım (Madde 1-88), • İkinci Kitap; - Dördüncü Kısım (Anonim Şirketler Madde 329-562)",
+       "ders": "ttk"
       },
       {
-       "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun"
+       "ad": "5957 Sayılı Sebze Ve Meyveler İle Yeterli Arz Ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun",
+       "ders": "5957"
       },
       {
-       "ad": "6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun"
+       "ad": "6563 Sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+       "ders": "6563"
       },
       {
-       "ad": "6585 Sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun"
+       "ad": "6585 Sayılı Perakende Ticaretin Düzenlenmesi Hakkında Kanun",
+       "ders": "6585"
       },
       {
-       "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu"
+       "ad": "5300 Sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu",
+       "ders": "5300"
       },
       {
-       "ad": "6502 Sayılı Tüketicinin Korunması Hakkında Kanun"
+       "ad": "6502 Sayılı Tüketicinin Korunması Hakkında Kanun",
+       "ders": "6502"
       },
       {
-       "ad": "İşyeri Dışında Kurulan Sözleşmeler Yönetmeliği"
+       "ad": "İşyeri Dışında Kurulan Sözleşmeler Yönetmeliği",
+       "ders": "isyeridisi"
       },
       {
-       "ad": "Mesafeli Sözleşmeler Yönetmeliği"
+       "ad": "Mesafeli Sözleşmeler Yönetmeliği",
+       "ders": "mesafeli"
       },
       {
-       "ad": "Fiyat Etiketi Yönetmeliği"
+       "ad": "Fiyat Etiketi Yönetmeliği",
+       "ders": "etiket"
       },
       {
-       "ad": "Garanti Belgesi Yönetmeliği"
+       "ad": "Garanti Belgesi Yönetmeliği",
+       "ders": "garanti"
       },
       {
-       "ad": "Satış Sonrası Hizmetler Yönetmeliği"
+       "ad": "Satış Sonrası Hizmetler Yönetmeliği",
+       "ders": "satissonrasi"
       },
       {
-       "ad": "Tüketici Hakem Heyetleri Yönetmeliği"
+       "ad": "Tüketici Hakem Heyetleri Yönetmeliği",
+       "ders": "hakemheyeti"
       },
       {
-       "ad": "5362 Sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu"
+       "ad": "5362 Sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu",
+       "ders": "5362"
       },
       {
-       "ad": "1163 Sayılı Kooperatifler Kanunu"
+       "ad": "1163 Sayılı Kooperatifler Kanunu",
+       "ders": "1163"
       },
       {
-       "ad": "4572 Sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun"
+       "ad": "4572 Sayılı Tarım Satış Kooperatif ve Birlikleri Hakkında Kanun",
+       "ders": "4572"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarının Genel Kurul Toplantıları ve Bu Toplantılarda Bulundurulacak Bakanlık Temsilcileri ve Hükümet Komiserleri Yönetmeliği",
+       "ders": "esnafgk"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Yönetmeliği",
+       "ders": "esnafkurul"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Sicil Yönetmeliği"
+       "ad": "Esnaf ve Sanatkarlar Sicil Yönetmeliği",
+       "ders": "esnafsicil"
       },
       {
-       "ad": "Ahilik Haftası Kutlamaları Yönetmeliği"
+       "ad": "Ahilik Haftası Kutlamaları Yönetmeliği",
+       "ders": "ahilik"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarınca Yapılacak Mesleki Eğitim Uygulamalarının Düzenlenmesine Dair Yönetmelik"
+       "ad": "Esnaf ve Sanatkarlar Meslek Kuruluşlarınca Yapılacak Mesleki Eğitim Uygulamalarının Düzenlenmesine Dair Yönetmelik",
+       "ders": "esnafegitim"
       },
       {
-       "ad": "Esnaf ve Sanatkarlarca Üretilen Mal ve Hizmetlerin Fiyat Tarifeleri Hakkında Yönetmelik"
+       "ad": "Esnaf ve Sanatkarlarca Üretilen Mal ve Hizmetlerin Fiyat Tarifeleri Hakkında Yönetmelik",
+       "ders": "esnaftarife"
       },
       {
-       "ad": "Kooperatifçilik Proje Destek Yönetmeliği"
+       "ad": "Kooperatifçilik Proje Destek Yönetmeliği",
+       "ders": "koopproje"
       },
       {
-       "ad": "Kooperatifçilik Eğitimi Yönetmeliği"
+       "ad": "Kooperatifçilik Eğitimi Yönetmeliği",
+       "ders": "koopegitim"
       },
       {
-       "ad": "Kooperatif Bilgi Sistemi Yönetmeliği"
+       "ad": "Kooperatif Bilgi Sistemi Yönetmeliği",
+       "ders": "koopbis"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Genel Kurul Toplantılarının Usul ve Esasları ile Bu Toplantılarda Bulundurulacak Bakanlık Temsilcisinin Nitelik ve Görevleri Hakkında Yönetmelik"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Genel Kurul Toplantılarının Usul ve Esasları ile Bu Toplantılarda Bulundurulacak Bakanlık Temsilcisinin Nitelik ve Görevleri Hakkında Yönetmelik",
+       "ders": "koopgenelkurul"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Denetimine Dair Yönetmelik",
+       "ders": "koopdenetim"
       },
       {
-       "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik"
+       "ad": "Kooperatiflerde Elektronik Ortamda Yapılacak Genel Kurullara İlişkin Yönetmelik",
+       "ders": "koopegks"
       },
       {
-       "ad": "Kooperatif ve Üst Kuruluşlarının Olağan Genel Kurul Toplantılarının Birleştirilerek Yapılması Hakkında Tebliğ"
+       "ad": "Kooperatif ve Üst Kuruluşlarının Olağan Genel Kurul Toplantılarının Birleştirilerek Yapılması Hakkında Tebliğ",
+       "ders": "kopbirlesik"
       },
       {
-       "ad": "Bağımsız Denetime Tabi Olacak Tarım Satış Kooperatiflerinin Belirlenmesine Dair Tebliğ"
+       "ad": "Bağımsız Denetime Tabi Olacak Tarım Satış Kooperatiflerinin Belirlenmesine Dair Tebliğ",
+       "ders": "birlikdenetim"
       },
       {
-       "ad": "Kooperatifler ve Üst Kuruluşlarının Yönetim Kurulu Üyeleri ve Denetçileri İle Bunların Eş ve Hısımlarının Bağdaşmayan Görevlerine İlişkin Tebliğ"
+       "ad": "Kooperatifler ve Üst Kuruluşlarının Yönetim Kurulu Üyeleri ve Denetçileri İle Bunların Eş ve Hısımlarının Bağdaşmayan Görevlerine İlişkin Tebliğ",
+       "ders": "kopbagdas"
       }
      ]
     },
@@ -1430,75 +1647,96 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞUBE MÜDÜRÜ; İhracat Genel Müdürlüğü; İthalat Genel Müdürlüğü; Uluslararası Anlaşmalar ve Avrupa Birliği Genel Müdürlüğü; Uluslararası Hizmet Ticareti Genel Müdürlüğü; Ürün Güvenliği ve Denetimi Genel Müdürlüğü; 2-GÜMRÜK VE DIŞ TİCARET BÖLGE MÜDÜRLÜKLERİ / DIŞ TİCARET İŞLEMLERİ MÜDÜRÜ",
      "konular": [
       {
-       "ad": "İthalat Rejimi Kararı Eki Listeler"
+       "ad": "İthalat Rejimi Kararı Eki Listeler",
+       "ders": "ithalatliste"
       },
       {
-       "ad": "İlave Gümrük Vergisi (İGV) Uygulaması"
+       "ad": "İlave Gümrük Vergisi (İGV) Uygulaması",
+       "ders": "igvkarar"
       },
       {
-       "ad": "Tarife Kontenjanları"
+       "ad": "Tarife Kontenjanları",
+       "ders": "kontenjan"
       },
       {
        "ad": "3577 Sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
        "ders": "ithalat"
       },
       {
-       "ad": "5448 Sayılı Hizmet İhracatının Tanımlanması, Sınıflandırılması Ve Desteklenmesi Hakkında Karar"
+       "ad": "5448 Sayılı Hizmet İhracatının Tanımlanması, Sınıflandırılması Ve Desteklenmesi Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "2564 Sayılı Döviz Kazandırıcı Hizmet Sektörleri Markalaşma Destekleri Hakkında Karar"
+       "ad": "2564 Sayılı Döviz Kazandırıcı Hizmet Sektörleri Markalaşma Destekleri Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "5449 Sayılı Yurt Dışı Lojistik Dağıtım Ağlarının Desteklenmesi Hakkında Karar"
+       "ad": "5449 Sayılı Yurt Dışı Lojistik Dağıtım Ağlarının Desteklenmesi Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "5447 Sayılı Türkiye Bilişim Sektörünün Uluslararasılaşması ve E-Turquality (Bilişimin Yıldızları) Programı Hakkında Karar"
+       "ad": "5447 Sayılı Türkiye Bilişim Sektörünün Uluslararasılaşması ve E-Turquality (Bilişimin Yıldızları) Programı Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "2014/10 Sayılı Teknik Müşavirlik Hizmetlerine Sağlanacak Devlet Yardımları Hakkında 2014/10 Sayılı Karar"
+       "ad": "2014/10 Sayılı Teknik Müşavirlik Hizmetlerine Sağlanacak Devlet Yardımları Hakkında 2014/10 Sayılı Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "Yurt Dışı Etkinlik Organizatörlerinin Yetkilendirilmesine ve Değerlendirilmesine İlişkin Genelge"
+       "ad": "Yurt Dışı Etkinlik Organizatörlerinin Yetkilendirilmesine ve Değerlendirilmesine İlişkin Genelge",
+       "ders": "organizator"
       },
       {
        "ad": "3218 Sayılı Serbest Bölgeler Kanunu",
        "ders": "3218"
       },
       {
-       "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı"
+       "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı",
+       "ders": "ihtisassb"
       },
       {
-       "ad": "Serbest Bölgeler Uygulama Yönetmeliği (10.03.1993 tarih ve 21520 sayılı Resmi Gazete)"
+       "ad": "Serbest Bölgeler Uygulama Yönetmeliği (10.03.1993 tarih ve 21520 sayılı Resmi Gazete)",
+       "ders": "serbestuyg"
       },
       {
-       "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi"
+       "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi",
+       "ders": "ihtisasgen"
       },
       {
-       "ad": "Teknik Düzenlemeler Rejimi Kararı"
+       "ad": "Teknik Düzenlemeler Rejimi Kararı",
+       "ders": "teknikrejim"
       },
       {
-       "ad": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu"
+       "ad": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu",
+       "ders": "7223"
       },
       {
-       "ad": "CE İşareti Yönetmeliği"
+       "ad": "CE İşareti Yönetmeliği",
+       "ders": "ceisareti"
       },
       {
-       "ad": "Genel Ürün Güvenliği Yönetmeliği"
+       "ad": "Genel Ürün Güvenliği Yönetmeliği",
+       "ders": "urunguvenligi"
       },
       {
-       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik"
+       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik",
+       "ders": "pgd"
       },
       {
-       "ad": "Ticarette Teknik Engeller Anlaşması"
+       "ad": "Ticarette Teknik Engeller Anlaşması",
+       "ders": "tbt"
       },
       {
-       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği"
+       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği",
+       "ders": "onaykurulus"
       },
       {
-       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği"
+       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği",
+       "ders": "uzaktanpgd"
       },
       {
-       "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki"
+       "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki",
+       "ders": "abyardimlasma"
       },
       {
        "ad": "Türkiye-AB Gümrük İşbirliği Konseyi Karşılıklı İdari Yardıma ilişkin Tavsiye Kararı (05.12.1953)"
@@ -1507,111 +1745,144 @@
        "ad": "Türkiye- AB Arasında 1/98 ve 2/2006 sayılı Ortaklık Konseyi Kararı"
       },
       {
-       "ad": "Türkiye-AB Arasında Avrupa Kömür ve Çelik Topluluğunu Kuran Andlaşmanın Yetki Alanına Giren Ürünlerin Ticareti ile İlgili Anlaşma (AKÇT STA)"
+       "ad": "Türkiye-AB Arasında Avrupa Kömür ve Çelik Topluluğunu Kuran Andlaşmanın Yetki Alanına Giren Ürünlerin Ticareti ile İlgili Anlaşma (AKÇT STA)",
+       "ders": "akct"
       },
       {
-       "ad": "Ticaretin Kolaylaştırılması Koordinasyon Komitesi konulu 2019/6 sayılı Cumhurbaşkanlığı Genelgesi"
+       "ad": "Ticaretin Kolaylaştırılması Koordinasyon Komitesi konulu 2019/6 sayılı Cumhurbaşkanlığı Genelgesi",
+       "ders": "kolaykomite"
       },
       {
-       "ad": "Yeşil Mutabakat Eylem Planı hakkında 2021/15 sayılı Cumhurbaşkanlığı Genelgesi"
+       "ad": "Yeşil Mutabakat Eylem Planı hakkında 2021/15 sayılı Cumhurbaşkanlığı Genelgesi",
+       "ders": "yesilmut"
       },
       {
-       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)"
+       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)",
+       "ders": "ozonihr"
       },
       {
-       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun"
+       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun",
+       "ders": "5910"
       },
       {
-       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik"
+       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik",
+       "ders": "timyon"
       },
       {
-       "ad": "İhracat Rejimi Kararı"
+       "ad": "İhracat Rejimi Kararı",
+       "ders": "ihrrejim"
       },
       {
        "ad": "İhracat Yönetmeliği",
        "ders": "ihracatyon"
       },
       {
-       "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (96/31 Sayılı)"
+       "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (96/31 Sayılı)",
+       "ders": "ihryasak"
       },
       {
-       "ad": "İhracı Kayda Bağlı Mallara İlişkin Tebliğ (2006/7 Sayılı)"
+       "ad": "İhracı Kayda Bağlı Mallara İlişkin Tebliğ (2006/7 Sayılı)",
+       "ders": "ihrkayit"
       },
       {
-       "ad": "Dahilde İşleme Rejimi Kararı (2005/8391 Sayılı)"
+       "ad": "Dahilde İşleme Rejimi Kararı (2005/8391 Sayılı)",
+       "ders": "dahildeisleme"
       },
       {
-       "ad": "İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ (İhracat: 2005/2)"
+       "ad": "İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ (İhracat: 2005/2)",
+       "ders": "ihracatsayilan"
       },
       {
-       "ad": "2006/12 Dahilde İşleme Rejimi Tebliği (İhracat 2006/12)/Tanımlar"
+       "ad": "2006/12 Dahilde İşleme Rejimi Tebliği (İhracat 2006/12)/Tanımlar",
+       "ders": "dahildeisleme"
       },
       {
-       "ad": "99/13812 Sayılı İhracat, İhracat Sayılan Satış Ve Teslimler İle Döviz Kazandırıcı Hizmet Ve Faaliyetlerde Vergi, Resim Ve Harç İstisnası Hakkında Karar"
+       "ad": "99/13812 Sayılı İhracat, İhracat Sayılan Satış Ve Teslimler İle Döviz Kazandırıcı Hizmet Ve Faaliyetlerde Vergi, Resim Ve Harç İstisnası Hakkında Karar",
+       "ders": "vrhikarar"
       },
       {
-       "ad": "İhracat Transit Ticaret İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi Resim ve Harç İstisnası Hakkında Tebliğ (İhracat 2017/4)"
+       "ad": "İhracat Transit Ticaret İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi Resim ve Harç İstisnası Hakkında Tebliğ (İhracat 2017/4)",
+       "ders": "vrhi"
       },
       {
        "ad": "2021/4874 sayılı Sınır Ticaretinin Düzenlenmesine İlişkin Karar",
        "ders": "sinirtic"
       },
       {
-       "ad": "2016/11 sayılı Sınır Ticaretinin Uygulanmasına İlişkin Tebliğ"
+       "ad": "2016/11 sayılı Sınır Ticaretinin Uygulanmasına İlişkin Tebliğ",
+       "ders": "sinirteblig"
       },
       {
-       "ad": "2017/9962 Sayılı İhracatçılara Hususi Damgalı Pasaport Verilmesine İlişkin Esaslar Hakkında Karar"
+       "ad": "2017/9962 Sayılı İhracatçılara Hususi Damgalı Pasaport Verilmesine İlişkin Esaslar Hakkında Karar",
+       "ders": "ihrpasaport"
       },
       {
-       "ad": "Ofset Uygulamalarına İlişkin Tebliğ (İhracat: 2007/6)"
+       "ad": "Ofset Uygulamalarına İlişkin Tebliğ (İhracat: 2007/6)",
+       "ders": "offset"
       },
       {
-       "ad": "Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12)"
+       "ad": "Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12)",
+       "ders": "ihracat"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında UR-GE Proje Desteğine ilişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında UR-GE Proje Desteğine ilişkin Genelgesi",
+       "ders": "urge"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Sektörel Ticaret Heyeti ve Alım Heyeti Desteğine ilişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Sektörel Ticaret Heyeti ve Alım Heyeti Desteğine ilişkin Genelgesi",
+       "ders": "ticheyet"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelgesi",
+       "ders": "pazararast"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar",
+       "ders": "ihrdestek"
       },
       {
-       "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge"
+       "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge",
+       "ders": "sirketalim"
       },
       {
-       "ad": "Birim Kira Desteğine İlişkin Genelge"
+       "ad": "Birim Kira Desteğine İlişkin Genelge",
+       "ders": "birimkira"
       },
       {
-       "ad": "Tanıtım Desteğine İlişkin Genelge"
+       "ad": "Tanıtım Desteğine İlişkin Genelge",
+       "ders": "tanitimdestek"
       },
       {
-       "ad": "Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge"
+       "ad": "Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge",
+       "ders": "yesilproje"
       },
       {
-       "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge"
+       "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge",
+       "ders": "tasarimofis"
       },
       {
-       "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge"
+       "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge",
+       "ders": "gemitasarim"
       },
       {
-       "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge"
+       "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge",
+       "ders": "markaturq"
       },
       {
-       "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge"
+       "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge",
+       "ders": "zincirmagaza"
       },
       {
-       "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge"
+       "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge",
+       "ders": "tasarimorg"
       },
       {
-       "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge"
+       "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge",
+       "ders": "tqtanitim"
       },
       {
-       "ad": "5986 sayılı E-İhracat Destekleri Hakkında Karar"
+       "ad": "5986 sayılı E-İhracat Destekleri Hakkında Karar",
+       "ders": "eihracat"
       },
       {
        "ad": "Kolay İhracat Platformu"
@@ -1627,75 +1898,96 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞEF; İhracat Genel Müdürlüğü; İthalat Genel Müdürlüğü; Uluslararası Anlaşmalar ve Avrupa Birliği Genel Müdürlüğü; Uluslararası Hizmet Ticareti Genel Müdürlüğü; Serbest Bölgeler Genel Müdürlüğü; Ürün Güvenliği ve Denetimi Genel Müdürlüğü; 2-DIŞ TİCARET İŞLEMLERİ MÜDÜRLÜĞÜ / ŞEF; 3-SERBEST BÖLGE MÜDÜRLÜKLERİ / ŞEF",
      "konular": [
       {
-       "ad": "İthalat Rejimi Kararı Eki Listeler"
+       "ad": "İthalat Rejimi Kararı Eki Listeler",
+       "ders": "ithalatliste"
       },
       {
-       "ad": "İlave Gümrük Vergisi (İGV) Uygulaması"
+       "ad": "İlave Gümrük Vergisi (İGV) Uygulaması",
+       "ders": "igvkarar"
       },
       {
-       "ad": "Tarife Kontenjanları"
+       "ad": "Tarife Kontenjanları",
+       "ders": "kontenjan"
       },
       {
        "ad": "3577 Sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
        "ders": "ithalat"
       },
       {
-       "ad": "5448 Sayılı Hizmet İhracatının Tanımlanması, Sınıflandırılması Ve Desteklenmesi Hakkında Karar"
+       "ad": "5448 Sayılı Hizmet İhracatının Tanımlanması, Sınıflandırılması Ve Desteklenmesi Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "2564 Sayılı Döviz Kazandırıcı Hizmet Sektörleri Markalaşma Destekleri Hakkında Karar"
+       "ad": "2564 Sayılı Döviz Kazandırıcı Hizmet Sektörleri Markalaşma Destekleri Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "5449 Sayılı Yurt Dışı Lojistik Dağıtım Ağlarının Desteklenmesi Hakkında Karar"
+       "ad": "5449 Sayılı Yurt Dışı Lojistik Dağıtım Ağlarının Desteklenmesi Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "5447 Sayılı Türkiye Bilişim Sektörünün Uluslararasılaşması ve E-Turquality (Bilişimin Yıldızları) Programı Hakkında Karar"
+       "ad": "5447 Sayılı Türkiye Bilişim Sektörünün Uluslararasılaşması ve E-Turquality (Bilişimin Yıldızları) Programı Hakkında Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "2014/10 Sayılı Teknik Müşavirlik Hizmetlerine Sağlanacak Devlet Yardımları Hakkında 2014/10 Sayılı Karar"
+       "ad": "2014/10 Sayılı Teknik Müşavirlik Hizmetlerine Sağlanacak Devlet Yardımları Hakkında 2014/10 Sayılı Karar",
+       "ders": "hizmetihr"
       },
       {
-       "ad": "Yurt Dışı Etkinlik Organizatörlerinin Yetkilendirilmesine ve Değerlendirilmesine İlişkin Genelge"
+       "ad": "Yurt Dışı Etkinlik Organizatörlerinin Yetkilendirilmesine ve Değerlendirilmesine İlişkin Genelge",
+       "ders": "organizator"
       },
       {
        "ad": "3218 Sayılı Serbest Bölgeler Kanunu",
        "ders": "3218"
       },
       {
-       "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı"
+       "ad": "2635 Sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Cumhurbaşkanı Kararı",
+       "ders": "ihtisassb"
       },
       {
-       "ad": "Serbest Bölgeler Uygulama Yönetmeliği (10.03.1993 tarih ve 21520 sayılı Resmi Gazete)"
+       "ad": "Serbest Bölgeler Uygulama Yönetmeliği (10.03.1993 tarih ve 21520 sayılı Resmi Gazete)",
+       "ders": "serbestuyg"
       },
       {
-       "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi"
+       "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi",
+       "ders": "ihtisasgen"
       },
       {
-       "ad": "Teknik Düzenlemeler Rejimi Kararı"
+       "ad": "Teknik Düzenlemeler Rejimi Kararı",
+       "ders": "teknikrejim"
       },
       {
-       "ad": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu"
+       "ad": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu",
+       "ders": "7223"
       },
       {
-       "ad": "CE İşareti Yönetmeliği"
+       "ad": "CE İşareti Yönetmeliği",
+       "ders": "ceisareti"
       },
       {
-       "ad": "Genel Ürün Güvenliği Yönetmeliği"
+       "ad": "Genel Ürün Güvenliği Yönetmeliği",
+       "ders": "urunguvenligi"
       },
       {
-       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik"
+       "ad": "Ürünlerin Piyasa Gözetimi ve Denetimine Dair Çerçeve Yönetmelik",
+       "ders": "pgd"
       },
       {
-       "ad": "Ticarette Teknik Engeller Anlaşması"
+       "ad": "Ticarette Teknik Engeller Anlaşması",
+       "ders": "tbt"
       },
       {
-       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği"
+       "ad": "Uygunluk Değerlendirme Kuruluşları ile Onaylanmış Kuruluşlar Yönetmeliği",
+       "ders": "onaykurulus"
       },
       {
-       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği"
+       "ad": "Uzaktan İletişim Araçları Yoluyla Piyasaya Arz Edilen Ürünlerin Piyasa Gözetimi ve Denetimi Yönetmeliği",
+       "ders": "uzaktanpgd"
       },
       {
-       "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki"
+       "ad": "Türkiye-AB 1/95 sayılı Ortaklık Konseyi Kararının 7 nolu eki",
+       "ders": "abyardimlasma"
       },
       {
        "ad": "Türkiye-AB Gümrük İşbirliği Konseyi Karşılıklı İdari Yardıma ilişkin Tavsiye Kararı (05.12.1953)"
@@ -1704,111 +1996,144 @@
        "ad": "Türkiye- AB Arasında 1/98 ve 2/2006 sayılı Ortaklık Konseyi Kararı"
       },
       {
-       "ad": "Türkiye-AB Arasında Avrupa Kömür ve Çelik Topluluğunu Kuran Andlaşmanın Yetki Alanına Giren Ürünlerin Ticareti ile İlgili Anlaşma (AKÇT STA)"
+       "ad": "Türkiye-AB Arasında Avrupa Kömür ve Çelik Topluluğunu Kuran Andlaşmanın Yetki Alanına Giren Ürünlerin Ticareti ile İlgili Anlaşma (AKÇT STA)",
+       "ders": "akct"
       },
       {
-       "ad": "Ticaretin Kolaylaştırılması Koordinasyon Komitesi konulu 2019/6 sayılı Cumhurbaşkanlığı Genelgesi"
+       "ad": "Ticaretin Kolaylaştırılması Koordinasyon Komitesi konulu 2019/6 sayılı Cumhurbaşkanlığı Genelgesi",
+       "ders": "kolaykomite"
       },
       {
-       "ad": "Yeşil Mutabakat Eylem Planı hakkında 2021/15 sayılı Cumhurbaşkanlığı Genelgesi"
+       "ad": "Yeşil Mutabakat Eylem Planı hakkında 2021/15 sayılı Cumhurbaşkanlığı Genelgesi",
+       "ders": "yesilmut"
       },
       {
-       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)"
+       "ad": "Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat 2023-4)",
+       "ders": "ozonihr"
       },
       {
-       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun"
+       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Kanun",
+       "ders": "5910"
       },
       {
-       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik"
+       "ad": "Türkiye İhracatçılar Meclisi ile İhracatçı Birliklerinin Kuruluş ve Görevleri Hakkında Yönetmelik",
+       "ders": "timyon"
       },
       {
-       "ad": "İhracat Rejimi Kararı"
+       "ad": "İhracat Rejimi Kararı",
+       "ders": "ihrrejim"
       },
       {
        "ad": "İhracat Yönetmeliği",
        "ders": "ihracatyon"
       },
       {
-       "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (96/31 Sayılı)"
+       "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (96/31 Sayılı)",
+       "ders": "ihryasak"
       },
       {
-       "ad": "İhracı Kayda Bağlı Mallara İlişkin Tebliğ (2006/7 Sayılı)"
+       "ad": "İhracı Kayda Bağlı Mallara İlişkin Tebliğ (2006/7 Sayılı)",
+       "ders": "ihrkayit"
       },
       {
-       "ad": "Dahilde İşleme Rejimi Kararı (2005/8391 Sayılı)"
+       "ad": "Dahilde İşleme Rejimi Kararı (2005/8391 Sayılı)",
+       "ders": "dahildeisleme"
       },
       {
-       "ad": "İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ (İhracat: 2005/2)"
+       "ad": "İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ (İhracat: 2005/2)",
+       "ders": "ihracatsayilan"
       },
       {
-       "ad": "2006/12 Dahilde İşleme Rejimi Tebliği (İhracat 2006/12)/Tanımlar"
+       "ad": "2006/12 Dahilde İşleme Rejimi Tebliği (İhracat 2006/12)/Tanımlar",
+       "ders": "dahildeisleme"
       },
       {
-       "ad": "99/13812 Sayılı İhracat, İhracat Sayılan Satış Ve Teslimler İle Döviz Kazandırıcı Hizmet Ve Faaliyetlerde Vergi, Resim Ve Harç İstisnası Hakkında Karar"
+       "ad": "99/13812 Sayılı İhracat, İhracat Sayılan Satış Ve Teslimler İle Döviz Kazandırıcı Hizmet Ve Faaliyetlerde Vergi, Resim Ve Harç İstisnası Hakkında Karar",
+       "ders": "vrhikarar"
       },
       {
-       "ad": "İhracat Transit Ticaret İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi Resim ve Harç İstisnası Hakkında Tebliğ (İhracat 2017/4)"
+       "ad": "İhracat Transit Ticaret İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi Resim ve Harç İstisnası Hakkında Tebliğ (İhracat 2017/4)",
+       "ders": "vrhi"
       },
       {
        "ad": "2021/4874 sayılı Sınır Ticaretinin Düzenlenmesine İlişkin Karar",
        "ders": "sinirtic"
       },
       {
-       "ad": "2016/11 sayılı Sınır Ticaretinin Uygulanmasına İlişkin Tebliğ"
+       "ad": "2016/11 sayılı Sınır Ticaretinin Uygulanmasına İlişkin Tebliğ",
+       "ders": "sinirteblig"
       },
       {
-       "ad": "2017/9962 Sayılı İhracatçılara Hususi Damgalı Pasaport Verilmesine İlişkin Esaslar Hakkında Karar"
+       "ad": "2017/9962 Sayılı İhracatçılara Hususi Damgalı Pasaport Verilmesine İlişkin Esaslar Hakkında Karar",
+       "ders": "ihrpasaport"
       },
       {
-       "ad": "Ofset Uygulamalarına İlişkin Tebliğ (İhracat: 2007/6)"
+       "ad": "Ofset Uygulamalarına İlişkin Tebliğ (İhracat: 2007/6)",
+       "ders": "offset"
       },
       {
-       "ad": "Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12)"
+       "ad": "Bedelsiz İhracata İlişkin Tebliğ (İhracat: 2008/12)",
+       "ders": "ihracat"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında UR-GE Proje Desteğine ilişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında UR-GE Proje Desteğine ilişkin Genelgesi",
+       "ders": "urge"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Sektörel Ticaret Heyeti ve Alım Heyeti Desteğine ilişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Sektörel Ticaret Heyeti ve Alım Heyeti Desteğine ilişkin Genelgesi",
+       "ders": "ticheyet"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelgesi"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar kapsamında Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelgesi",
+       "ders": "pazararast"
       },
       {
-       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar"
+       "ad": "5973 sayılı İhracat Destekleri Hakkında Karar",
+       "ders": "ihrdestek"
       },
       {
-       "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge"
+       "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge",
+       "ders": "sirketalim"
       },
       {
-       "ad": "Birim Kira Desteğine İlişkin Genelge"
+       "ad": "Birim Kira Desteğine İlişkin Genelge",
+       "ders": "birimkira"
       },
       {
-       "ad": "Tanıtım Desteğine İlişkin Genelge"
+       "ad": "Tanıtım Desteğine İlişkin Genelge",
+       "ders": "tanitimdestek"
       },
       {
-       "ad": "Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge"
+       "ad": "Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge",
+       "ders": "yesilproje"
       },
       {
-       "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge"
+       "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge",
+       "ders": "tasarimofis"
       },
       {
-       "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge"
+       "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge",
+       "ders": "gemitasarim"
       },
       {
-       "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge"
+       "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge",
+       "ders": "markaturq"
       },
       {
-       "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge"
+       "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge",
+       "ders": "zincirmagaza"
       },
       {
-       "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge"
+       "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge",
+       "ders": "tasarimorg"
       },
       {
-       "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge"
+       "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge",
+       "ders": "tqtanitim"
       },
       {
-       "ad": "5986 sayılı E-İhracat Destekleri Hakkında Karar"
+       "ad": "5986 sayılı E-İhracat Destekleri Hakkında Karar",
+       "ders": "eihracat"
       },
       {
        "ad": "Kolay İhracat Platformu"
@@ -1852,10 +2177,12 @@
        "ders": "cbk1"
       },
       {
-       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
+       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk2"
       },
       {
-       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi"
+       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk3"
       },
       {
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",
@@ -1866,31 +2193,40 @@
        "ders": "hastalik"
       },
       {
-       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik"
+       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik",
+       "ders": "yurtdisi"
       },
       {
-       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar"
+       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar",
+       "ders": "sozlesmeli"
       },
       {
-       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik"
+       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik",
+       "ders": "ilkatama"
       },
       {
-       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik",
+       "ders": "yergenel"
       },
       {
-       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+       "ders": "disiplinamir"
       },
       {
-       "ad": "Kurumlararası Geçici Görevlendirme Yönetmeliği"
+       "ad": "Kurumlararası Geçici Görevlendirme Yönetmeliği",
+       "ders": "gecicigorev"
       },
       {
-       "ad": "5434 sayılı Kanun (Geçici Madde.205)"
+       "ad": "5434 sayılı Kanun (Geçici Madde.205)",
+       "ders": "kademeyas"
       },
       {
-       "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik"
+       "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik",
+       "ders": "daimigorev"
       },
       {
-       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
+       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik",
+       "ders": "7315"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
@@ -1905,10 +2241,12 @@
        "ders": "cimer"
       },
       {
-       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik",
+       "ders": "yarimzaman"
       },
       {
-       "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği",
+       "ders": "38592"
       },
       {
        "ad": "Ticaret Bakanlığı Yurt Dışı Teşkilatında Görev Yapan Personelin Çalışma Usul Ve Esaslarına İlişkin Yönerge"
@@ -1920,7 +2258,8 @@
        "ad": "Ticaret Bakanlığı Personel Kimlik Kartı, Emekli Personel Kimlik Kartı Ve Giriş Kartı Yönergesi"
       },
       {
-       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik"
+       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik",
+       "ders": "sikayet"
       },
       {
        "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
@@ -1968,10 +2307,12 @@
        "ders": "cbk1"
       },
       {
-       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
+       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk2"
       },
       {
-       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi"
+       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk3"
       },
       {
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",
@@ -1982,35 +2323,44 @@
        "ders": "hastalik"
       },
       {
-       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik"
+       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik",
+       "ders": "yurtdisi"
       },
       {
-       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar"
+       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar",
+       "ders": "sozlesmeli"
       },
       {
-       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik"
+       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik",
+       "ders": "ilkatama"
       },
       {
-       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik",
+       "ders": "yergenel"
       },
       {
        "ad": "Devlet Memurları Disiplin Yönetmeliği",
        "ders": "disiplin"
       },
       {
-       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+       "ders": "disiplinamir"
       },
       {
-       "ad": "Kurumlararası Geçici Görevlendirme Yönetmeliği"
+       "ad": "Kurumlararası Geçici Görevlendirme Yönetmeliği",
+       "ders": "gecicigorev"
       },
       {
-       "ad": "5434 sayılı Kanun (Geçici Madde.205)"
+       "ad": "5434 sayılı Kanun (Geçici Madde.205)",
+       "ders": "kademeyas"
       },
       {
-       "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik"
+       "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik",
+       "ders": "daimigorev"
       },
       {
-       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
+       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik",
+       "ders": "7315"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
@@ -2021,10 +2371,12 @@
        "ders": "cimer"
       },
       {
-       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik",
+       "ders": "yarimzaman"
       },
       {
-       "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği",
+       "ders": "38592"
       },
       {
        "ad": "Ticaret Bakanlığı Yurt Dışı Teşkilatında Görev Yapan Personelin Çalışma Usul Ve Esaslarına İlişkin Yönerge"
@@ -2036,7 +2388,8 @@
        "ad": "Ticaret Bakanlığı Personel Kimlik Kartı, Emekli Personel Kimlik Kartı Ve Giriş Kartı Yönergesi"
       },
       {
-       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik"
+       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik",
+       "ders": "sikayet"
       },
       {
        "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
@@ -2084,10 +2437,12 @@
        "ders": "cbk1"
       },
       {
-       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi"
+       "ad": "2 sayılı Genel Kadro ve Usulü Hakkında Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk2"
       },
       {
-       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi"
+       "ad": "3 sayılı Üst Kademe Kamu Yöneticileri ile Kamu Kurum ve Kuruluşlarında Atama Usullerine Dair Cumhurbaşkanlığı Kararnamesi",
+       "ders": "cbk3"
       },
       {
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",
@@ -2098,60 +2453,76 @@
        "ders": "hastalik"
       },
       {
-       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik"
+       "ad": "Yetiştirilmek Amacıyla Yurtdışına Gönderilecek Devlet Memurları Hakkında Yönetmelik",
+       "ders": "yurtdisi"
       },
       {
-       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar"
+       "ad": "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar",
+       "ders": "sozlesmeli"
       },
       {
-       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik"
+       "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik",
+       "ders": "ilkatama"
       },
       {
-       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yer Değiştirme Suretiyle Atanmalarına İlişkin Yönetmelik",
+       "ders": "yergenel"
       },
       {
        "ad": "Devlet Memurları Disiplin Yönetmeliği",
        "ders": "disiplin"
       },
       {
-       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+       "ders": "disiplinamir"
       },
       {
-       "ad": "Kurumlar Arası Geçici Görevlendirme Yönetmeliği"
+       "ad": "Kurumlar Arası Geçici Görevlendirme Yönetmeliği",
+       "ders": "gecicigorev"
       },
       {
-       "ad": "5434 sayılı Kanun (Geçici Madde.205)"
+       "ad": "5434 sayılı Kanun (Geçici Madde.205)",
+       "ders": "kademeyas"
       },
       {
-       "ad": "Yurtdışı Daimi Görevlere Atanacak Personel Hakkında Yönetmelik"
+       "ad": "Yurtdışı Daimi Görevlere Atanacak Personel Hakkında Yönetmelik",
+       "ders": "daimigorev"
       },
       {
-       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik"
+       "ad": "Güvenlik Soruşturması ve Arşiv Araştırması Kanunu ve ilgili Yönetmelik",
+       "ders": "7315"
       },
       {
        "ad": "Ticaret Bakanlığı Taşra Teşkilatı Hakkında Yönetmelik",
        "ders": "tasra"
       },
       {
-       "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Yer Değiştirme Yönetmeliği",
+       "ders": "38592"
       },
       {
-       "ad": "Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik"
+       "ad": "Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik",
+       "ders": "adaygenel"
       },
       {
-       "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği (26. Madde)"
+       "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği (26. Madde)",
+       "ders": "teftisyon"
       },
       {
-       "ad": "Ticaret Uzmanlığı Yönetmeliği (15. Madde)"
+       "ad": "Ticaret Uzmanlığı Yönetmeliği (15. Madde)",
+       "ders": "uzmanlik"
       },
       {
-       "ad": "Ticaret Denetmenliği Yönetmeliği (3. Bölüm)"
+       "ad": "Ticaret Denetmenliği Yönetmeliği (3. Bölüm)",
+       "ders": "denetmenlik"
       },
       {
-       "ad": "Tüketici Hakem Heyeti Raportörlüğü Yönetmeliği (3. Bölüm)"
+       "ad": "Tüketici Hakem Heyeti Raportörlüğü Yönetmeliği (3. Bölüm)",
+       "ders": "raportor"
       },
       {
-       "ad": "Devlet Memurları Eğitimi Genel Planı"
+       "ad": "Devlet Memurları Eğitimi Genel Planı",
+       "ders": "egitimplani"
       },
       {
        "ad": "Eğitim Bilimleri -Eğitim Programı Geliştirme, -Eğitimde Ölçme ve Değerlendirme Yöntemleri, -Yetişkin Eğitimi, -Öğretim İlke ve Yöntemleri, -Öğretim Teknolojileri ve Materyal Tasarımı."
@@ -2199,27 +2570,31 @@
        "ders": "4734"
       },
       {
-       "ad": "659 sayılı Genel Bütçe Kapsamındaki Kamu İdareleri ve Özel Bütçeli İdarelerde Hukuk Hizmetlerinin Yürütülmesine İlişkin Kanun Hükmünde Kararname"
+       "ad": "659 sayılı Genel Bütçe Kapsamındaki Kamu İdareleri ve Özel Bütçeli İdarelerde Hukuk Hizmetlerinin Yürütülmesine İlişkin Kanun Hükmünde Kararname",
+       "ders": "khk659"
       },
       {
        "ad": "3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu ve İlgili Yönetmelik",
        "ders": "3628"
       },
       {
-       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik"
+       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik",
+       "ders": "33899"
       },
       {
        "ad": "Devlet Memurlarına Verilecek Hastalık Raporları ile Hastalık ve Refakat İznine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
        "ders": "hastalik"
       },
       {
-       "ad": "Elektronik Tebligat Yönetmeliği"
+       "ad": "Elektronik Tebligat Yönetmeliği",
+       "ders": "etebligat"
       },
       {
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü Yönetmeliği"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri hariç)"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri hariç)",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
@@ -2230,10 +2605,12 @@
        "ders": "tasinir"
       },
       {
-       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik"
+       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik",
+       "ders": "tebligat-yon"
       },
       {
-       "ad": "Vekalet Ücretlerinin Dağıtımına Dair Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Vekalet Ücretlerinin Dağıtımına Dair Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "vekaletdag"
       },
       {
        "ad": "2020/1 sayılı Dava ve İcra Takipleri ile Bunlara Bağlı İş ve İşlemlerde Uyulacak Usul ve Esaslar Hakkında Genelge"
@@ -2250,16 +2627,20 @@
        "ders": "disiplin"
       },
       {
-       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik"
+       "ad": "Devlet Memurlarının Şikayet ve Müracaatları Hakkında Yönetmelik",
+       "ders": "sikayet"
       },
       {
-       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik"
+       "ad": "Devlet Memurlarının Yarım Zamanlı Çalışma Hakkının Kullanımına İlişkin Yönetmelik",
+       "ders": "yarimzaman"
       },
       {
-       "ad": "Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik"
+       "ad": "Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik",
+       "ders": "adaygenel"
       },
       {
-       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "zarar"
       },
       {
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü İmza Yetkileri Yönergesi"
@@ -2292,19 +2673,23 @@
        "ders": "4483"
       },
       {
-       "ad": "659 sayılı Genel Bütçe Kapsamındaki Kamu İdareleri ve Özel Bütçeli İdarelerde Hukuk Hizmetlerinin Yürütülmesine İlişkin Kanun Hükmünde Kararname"
+       "ad": "659 sayılı Genel Bütçe Kapsamındaki Kamu İdareleri ve Özel Bütçeli İdarelerde Hukuk Hizmetlerinin Yürütülmesine İlişkin Kanun Hükmünde Kararname",
+       "ders": "khk659"
       },
       {
-       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik"
+       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik",
+       "ders": "33899"
       },
       {
-       "ad": "Elektronik Tebligat Yönetmeliği"
+       "ad": "Elektronik Tebligat Yönetmeliği",
+       "ders": "etebligat"
       },
       {
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü Yönetmeliği"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri hariç)"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri hariç)",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
@@ -2315,10 +2700,12 @@
        "ders": "tasinir"
       },
       {
-       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik"
+       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik",
+       "ders": "tebligat-yon"
       },
       {
-       "ad": "Vekalet Ücretlerinin Dağıtımına Dair Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Vekalet Ücretlerinin Dağıtımına Dair Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "vekaletdag"
       },
       {
        "ad": "2020/1 sayılı Dava ve İcra Takipleri ile Bunlara Bağlı İş ve İşlemlerde Uyulacak Usul ve Esaslar Hakkında Genelge"
@@ -2327,7 +2714,8 @@
        "ad": "Ticaret Bakanlığı İmza Yetkileri Genelgesi"
       },
       {
-       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "zarar"
       },
       {
        "ad": "Ticaret Bakanlığı Hukuk Hizmetleri Genel Müdürlüğü İmza Yetkileri Yönergesi"
@@ -2340,10 +2728,12 @@
      "not": "İlandaki karşılığı: TAŞRA / HUKUK HİZMETLERİ MÜDÜRÜ",
      "konular": [
       {
-       "ad": "İdare Hukuku"
+       "ad": "İdare Hukuku",
+       "ders": "idarehukuku"
       },
       {
-       "ad": "2004 sayılı İcra ve İflas Kanunu"
+       "ad": "2004 sayılı İcra ve İflas Kanunu",
+       "ders": "iik"
       },
       {
        "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
@@ -2362,10 +2752,12 @@
        "ders": "4483"
       },
       {
-       "ad": "5237 sayılı Türk Ceza Kanunu"
+       "ad": "5237 sayılı Türk Ceza Kanunu",
+       "ders": "5237"
       },
       {
-       "ad": "5271 sayılı Ceza Muhakemesi Kanunu"
+       "ad": "5271 sayılı Ceza Muhakemesi Kanunu",
+       "ders": "5271"
       },
       {
        "ad": "5326 sayılı Kabahatler Kanunu",
@@ -2376,22 +2768,28 @@
        "ders": "5607"
       },
       {
-       "ad": "6098 sayılı Türk Borçlar Kanunu"
+       "ad": "6098 sayılı Türk Borçlar Kanunu",
+       "ders": "tbk"
       },
       {
-       "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu"
+       "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu",
+       "ders": "hmk"
       },
       {
-       "ad": "6102 sayılı Türk Ticaret Kanunu"
+       "ad": "6102 sayılı Türk Ticaret Kanunu",
+       "ders": "ttk"
       },
       {
-       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun"
+       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun",
+       "ders": "6502"
       },
       {
-       "ad": "7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu"
+       "ad": "7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu",
+       "ders": "7223"
       },
       {
-       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "zarar"
       }
      ]
     },
@@ -2425,27 +2823,32 @@
        "ders": "cbk1"
       },
       {
-       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik"
+       "ad": "Devlet Arşiv Hizmetleri Hakkında Yönetmelik",
+       "ders": "33899"
       },
       {
-       "ad": "Kamu Kurum ve Kuruluşlarının Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller Hakkında Yönetmelik"
+       "ad": "Kamu Kurum ve Kuruluşlarının Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli İstihdamına İlişkin Esas ve Usuller Hakkında Yönetmelik",
+       "ders": "bilisimpers"
       },
       {
-       "ad": "Merkezî Yönetim Harcama Belgeleri Yönetmeliği"
+       "ad": "Merkezî Yönetim Harcama Belgeleri Yönetmeliği",
+       "ders": "harcama"
       },
       {
        "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
        "ders": "yazisma"
       },
       {
-       "ad": "Resmi Mühür Yönetmeliği"
+       "ad": "Resmi Mühür Yönetmeliği",
+       "ders": "resmimuhur"
       },
       {
        "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
        "ders": "6698"
       },
       {
-       "ad": "Gizlilik Dereceli Belgelerde Uygulanacak Usul ve Esaslar Hakkında Yönetmelik"
+       "ad": "Gizlilik Dereceli Belgelerde Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
+       "ders": "gizlilik"
       },
       {
        "ad": "Ticaret Bakanlığı Elektronik Belge Yönetim Sistemi Uygulama Yönergesi"
@@ -2470,23 +2873,28 @@
        "ders": "4735"
       },
       {
-       "ad": "4857 sayılı İş Kanunu"
+       "ad": "4857 sayılı İş Kanunu",
+       "ders": "iskanunu"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu / Tasfiye Edilecek Eşyaya İlişkin İşlemler",
        "ders": "4458"
       },
       {
-       "ad": "3996 sayılı Bazı Yatırım ve Hizmetlerin Yap-İşlet-Devret Modeli Çerçevesinde Yaptırılması Hakkında Kanun ve Kanunun Uygulama Usul ve Esaslarına İlişkin Karar"
+       "ad": "3996 sayılı Bazı Yatırım ve Hizmetlerin Yap-İşlet-Devret Modeli Çerçevesinde Yaptırılması Hakkında Kanun ve Kanunun Uygulama Usul ve Esaslarına İlişkin Karar",
+       "ders": "3996"
       },
       {
-       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "hizmetalimi"
       },
       {
-       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "malalimi"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
@@ -2513,10 +2921,12 @@
        "ders": "tasfiye"
       },
       {
-       "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği ile 2025 Yılı Döner Sermaye Bütçesi"
+       "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği ile 2025 Yılı Döner Sermaye Bütçesi",
+       "ders": "donersermaye"
       },
       {
-       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)"
+       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)",
+       "ders": "tis"
       }
      ]
     },
@@ -2534,23 +2944,28 @@
        "ders": "4735"
       },
       {
-       "ad": "4857 sayılı İş Kanunu"
+       "ad": "4857 sayılı İş Kanunu",
+       "ders": "iskanunu"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu / Tasfiye Edilecek Eşyaya İlişkin İşlemler",
        "ders": "4458"
       },
       {
-       "ad": "3996 sayılı Bazı Yatırım ve Hizmetlerin Yap-İşlet-Devret Modeli Çerçevesinde Yaptırılması Hakkında Kanun ve Kanunun Uygulama Usul ve Esaslarına İlişkin Karar"
+       "ad": "3996 sayılı Bazı Yatırım ve Hizmetlerin Yap-İşlet-Devret Modeli Çerçevesinde Yaptırılması Hakkında Kanun ve Kanunun Uygulama Usul ve Esaslarına İlişkin Karar",
+       "ders": "3996"
       },
       {
-       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "hizmetalimi"
       },
       {
-       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "malalimi"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
@@ -2577,10 +2992,12 @@
        "ders": "tasfiye"
       },
       {
-       "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği ile 2025 Yılı Döner Sermaye Bütçesi"
+       "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği ile 2025 Yılı Döner Sermaye Bütçesi",
+       "ders": "donersermaye"
       },
       {
-       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)"
+       "ad": "Sendikalar Ve Toplu İş Sözleşmesi Kanunu (Madde 33-75)",
+       "ders": "tis"
       }
      ]
     },
@@ -2626,20 +3043,24 @@
        "ders": "5607"
       },
       {
-       "ad": "1163 sayılı Kooperatifler Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "1163 sayılı Kooperatifler Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "1163"
       },
       {
-       "ad": "5362 sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "5362 sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "5362"
       },
       {
-       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "6502"
       },
       {
        "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
        "ders": "cbk1"
       },
       {
-       "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği",
+       "ders": "teftisyon"
       },
       {
        "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
@@ -2658,7 +3079,8 @@
        "ders": "5176"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik ve Tebliğ",
@@ -2668,10 +3090,12 @@
        "ad": "Ticaret Bakanlığı Elektronik Belge Yönetim Sistemi Uygulama Yönergesi"
       },
       {
-       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)"
+       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)",
+       "ders": "ttk"
       },
       {
-       "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "5174"
       },
       {
        "ad": "2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun",
@@ -2725,20 +3149,24 @@
        "ders": "5607"
       },
       {
-       "ad": "1163 sayılı Kooperatifler Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "1163 sayılı Kooperatifler Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "1163"
       },
       {
-       "ad": "5362 sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "5362 sayılı Esnaf ve Sanatkarlar Meslek Kuruluşları Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "5362"
       },
       {
-       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "6502 sayılı Tüketicinin Korunması Hakkında Kanun (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "6502"
       },
       {
        "ad": "1 Sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesi (Onaltıncı Bölüm)",
        "ders": "cbk1"
       },
       {
-       "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği",
+       "ders": "teftisyon"
       },
       {
        "ad": "Resmi Yazışmalarda Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
@@ -2757,7 +3185,8 @@
        "ders": "5176"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği",
+       "ders": "harcama"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik ve Tebliğ",
@@ -2767,10 +3196,12 @@
        "ad": "Ticaret Bakanlığı Elektronik Belge Yönetim Sistemi Uygulama Yönergesi"
       },
       {
-       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)"
+       "ad": "6102 sayılı Türk Ticaret Kanunu (Başlangıç Hükümleri-Ticaret Şirketleri-Denetime İlişkin Hükümler)",
+       "ders": "ttk"
       },
       {
-       "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)"
+       "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu (Tanımlar-Denetim-Hukuki ve Cezai Sorumluluk Hükümleri)",
+       "ders": "5174"
       },
       {
        "ad": "2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun",
@@ -2799,7 +3230,8 @@
        "ders": "5018"
       },
       {
-       "ad": "6085 Sayılı Sayıştay Kanunu"
+       "ad": "6085 Sayılı Sayıştay Kanunu",
+       "ders": "sayistay"
       },
       {
        "ad": "4735 Sayılı Kamu İhale Sözleşmeleri Kanunu",
@@ -2810,38 +3242,48 @@
        "ders": "onodeme"
       },
       {
-       "ad": "Kamu İdarelerince Hazırlanacak Stratejik Planlar Ve Performans Programları İle Faaliyet Raporlarına İlişkin Usul Ve Esaslar Hakkında Yönetmelik"
+       "ad": "Kamu İdarelerince Hazırlanacak Stratejik Planlar Ve Performans Programları İle Faaliyet Raporlarına İlişkin Usul Ve Esaslar Hakkında Yönetmelik",
+       "ders": "stratejikplan"
       },
       {
        "ad": "Taşınır Mal Yönetmeliği",
        "ders": "tasinir"
       },
       {
-       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri Hariç)"
+       "ad": "Merkezi Yönetim Harcama Belgeleri Yönetmeliği (Ekleri Hariç)",
+       "ders": "harcama"
       },
       {
-       "ad": "Kamu İç Kontrol Yönetmeliği"
+       "ad": "Kamu İç Kontrol Yönetmeliği",
+       "ders": "ickontrolyon"
       },
       {
-       "ad": "Kamu Ön Mali Kontrol Yönetmeliği"
+       "ad": "Kamu Ön Mali Kontrol Yönetmeliği",
+       "ders": "onmali"
       },
       {
-       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul Ve Esaslar Hakkında Yönetmelik"
+       "ad": "Kamu Zararlarının Tahsiline İlişkin Usul Ve Esaslar Hakkında Yönetmelik",
+       "ders": "zarar"
       },
       {
-       "ad": "Kamu İç Kontrol Standartları Tebliği"
+       "ad": "Kamu İç Kontrol Standartları Tebliği",
+       "ders": "ickontrol"
       },
       {
-       "ad": "Harcama Yetkilileri Hakkında Genel Tebliğ"
+       "ad": "Harcama Yetkilileri Hakkında Genel Tebliğ",
+       "ders": "harcamayetki"
       },
       {
-       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 83) (Fazla Veya Yersiz Ödenen Aylıkların Geri Alınması)"
+       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 83) (Fazla Veya Yersiz Ödenen Aylıkların Geri Alınması)",
+       "ders": "fazlaaylik"
       },
       {
-       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 84) (Kamu İdarelerince Yurt Dışına Gönderilenler İçin Yüklenme Senedi İle Muteber İmzalı Müteselsil Kefalet Senedinin Düzenlenmesi)"
+       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 84) (Kamu İdarelerince Yurt Dışına Gönderilenler İçin Yüklenme Senedi İle Muteber İmzalı Müteselsil Kefalet Senedinin Düzenlenmesi)",
+       "ders": "yuklenme"
       },
       {
-       "ad": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İdareleri İçin Stratejik Planlama Kılavuzu"
+       "ad": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İdareleri İçin Stratejik Planlama Kılavuzu",
+       "ders": "spkilavuz"
       },
       {
        "ad": "Ticaret Bakanlığı Kurumsal Risk Yönetimi Yönergesi"
@@ -2878,7 +3320,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği"
+       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği",
+       "ders": "donermuh"
       },
       {
        "ad": "Muhasebe Yetkilisi Mutemetlerinin Görevlendirilmeleri, Yetkileri, Denetimi ve Çalışma Usul ve Esasları Hakkında Yönetmelik",
@@ -2893,20 +3336,24 @@
        "ders": "tasinir"
       },
       {
-       "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği ile 2025 Yılı Döner Sermaye Bütçesi"
+       "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği ile 2025 Yılı Döner Sermaye Bütçesi",
+       "ders": "donersermaye"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1"
+       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1",
+       "ders": "tasfiyekacak"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
        "ders": "onodeme"
       },
       {
-       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)"
+       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)",
+       "ders": "parasalsinir"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)"
+       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)",
+       "ders": "eihale"
       }
      ]
     },
@@ -2940,7 +3387,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği"
+       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği",
+       "ders": "donermuh"
       },
       {
        "ad": "Muhasebe Yetkilisi Mutemetlerinin Görevlendirilmeleri, Yetkileri, Denetimi ve Çalışma Usul ve Esasları Hakkında Yönetmelik",
@@ -2951,24 +3399,28 @@
        "ders": "tasfiye"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1"
+       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1",
+       "ders": "tasfiyekacak"
       },
       {
        "ad": "Taşınır Mal Yönetmeliği",
        "ders": "tasinir"
       },
       {
-       "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği ile 2025 Yılı Döner Sermaye Bütçesi"
+       "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği ile 2025 Yılı Döner Sermaye Bütçesi",
+       "ders": "donersermaye"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
        "ders": "onodeme"
       },
       {
-       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)"
+       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)",
+       "ders": "parasalsinir"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)"
+       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)",
+       "ders": "eihale"
       }
      ]
     },
@@ -2994,59 +3446,75 @@
        "ders": "gy"
       },
       {
-       "ad": "Gümrük Laboratuvarlarının Faaliyetleri Hakkında Yönetmelik"
+       "ad": "Gümrük Laboratuvarlarının Faaliyetleri Hakkında Yönetmelik",
+       "ders": "gumruklab"
       },
       {
-       "ad": "3501 Sayılı Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme Hakkında Kanun"
+       "ad": "3501 Sayılı Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme Hakkında Kanun",
+       "ders": "hssozlesme"
       },
       {
-       "ad": "İstatistik Pozisyonlarına Bölünmüş Türk Gümrük Tarife Cetveli (2025 Yılı için CK 2024/9376)"
+       "ad": "İstatistik Pozisyonlarına Bölünmüş Türk Gümrük Tarife Cetveli (2025 Yılı için CK 2024/9376)",
+       "ders": "tarifecetveli"
       },
       {
-       "ad": "Sınıflandırma AVİ`leri; Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme uyarınca uygulanması gereken ekli Sınıflandırma Görüşleri (8971 s.CK)"
+       "ad": "Sınıflandırma AVİ`leri; Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme uyarınca uygulanması gereken ekli Sınıflandırma Görüşleri (8971 s.CK)",
+       "ders": "sinifgorus"
       },
       {
-       "ad": "G.G.T.(Tarife) Seri No 11; Tarife Bilgisi Başvurusu (BTB verilemeyen hallerde tarife bilgisinin verilmesi)"
+       "ad": "G.G.T.(Tarife) Seri No 11; Tarife Bilgisi Başvurusu (BTB verilemeyen hallerde tarife bilgisinin verilmesi)",
+       "ders": "tarifebilgi"
       },
       {
-       "ad": "G.G.T.(Tarife) Seri No 14; Bağlayıcı Tarife Bilgisi (BTB) verilmesine ilişkin Tebliğ"
+       "ad": "G.G.T.(Tarife) Seri No 14; Bağlayıcı Tarife Bilgisi (BTB) verilmesine ilişkin Tebliğ",
+       "ders": "btb"
       },
       {
        "ad": "G.G.T.(Tarife Eşya Fihristi) Seri No 1; Alfabetik Eşya Fihristine ilişkin Tebliğ"
       },
       {
-       "ad": "G.G.T.(Gümrük Tarife Cetveli izahnamesi) Seri No 4; Gümrük Tarife Cetveli izahnamesinin Yayımlanması"
+       "ad": "G.G.T.(Gümrük Tarife Cetveli izahnamesi) Seri No 4; Gümrük Tarife Cetveli izahnamesinin Yayımlanması",
+       "ders": "tarifeizahname"
       },
       {
-       "ad": "G.G.T.(Gümrük Tarife Cetveli Açıklama Notları) Seri No 6; Avrupa Birliği Kombine Nomanklatürü Açıklama Notlarının yürürlüğe konulması"
+       "ad": "G.G.T.(Gümrük Tarife Cetveli Açıklama Notları) Seri No 6; Avrupa Birliği Kombine Nomanklatürü Açıklama Notlarının yürürlüğe konulması",
+       "ders": "tarifenotlari"
       },
       {
-       "ad": "G.G.T.(Gümrük Tarife Cetveli Açıklama Notları) Seri No 4; Ulusal Gümrük Tarife Cetveli Açıklama Notlarının yürürlüğe konulması"
+       "ad": "G.G.T.(Gümrük Tarife Cetveli Açıklama Notları) Seri No 4; Ulusal Gümrük Tarife Cetveli Açıklama Notlarının yürürlüğe konulması",
+       "ders": "tarifenotlari"
       },
       {
-       "ad": "Dış Ticarette Risk Esaslı Kontrol Sistemi Tebliği (Ürün Güvenliği ve Denetimi: 2015/28) (TAREKS)"
+       "ad": "Dış Ticarette Risk Esaslı Kontrol Sistemi Tebliği (Ürün Güvenliği ve Denetimi: 2015/28) (TAREKS)",
+       "ders": "tareks"
       },
       {
-       "ad": "Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2025/21)"
+       "ad": "Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2025/21)",
+       "ders": "ticarikalite"
       },
       {
-       "ad": "Tarım Ürünleri İthalatı Gümrük Genel Tebliği (Serbest Dolaşıma Giriş Rejimi) Seri No 2"
+       "ad": "Tarım Ürünleri İthalatı Gümrük Genel Tebliği (Serbest Dolaşıma Giriş Rejimi) Seri No 2",
+       "ders": "tarimtahlil"
       },
       {
        "ad": "İthalat Rejim Kararı 3350 Sayılı CK",
        "ders": "ithalat"
       },
       {
-       "ad": "Dahilde İşleme Rejimi Tebliği İhracat 2006-12"
+       "ad": "Dahilde İşleme Rejimi Tebliği İhracat 2006-12",
+       "ders": "dahildeisleme"
       },
       {
-       "ad": "Antrepolarda Akaryakıt Karıştırma İşlemleri - Seri No 1 (Deniz yoluyla gelen serbest dolaşımda olmayan farklı gümrük tarife istatistik pozisyonu (GTİP) ve vergi oranına tabi akaryakıt ürünlerinin transit akaryakıtların depolandığı antrepolarda birbirleriyle karıştırılarak yurt dışına transit edilmesi)"
+       "ad": "Antrepolarda Akaryakıt Karıştırma İşlemleri - Seri No 1 (Deniz yoluyla gelen serbest dolaşımda olmayan farklı gümrük tarife istatistik pozisyonu (GTİP) ve vergi oranına tabi akaryakıt ürünlerinin transit akaryakıtların depolandığı antrepolarda birbirleriyle karıştırılarak yurt dışına transit edilmesi)",
+       "ders": "akarkar"
       },
       {
-       "ad": "Sayaç İşlemleri Tebliği (Seri No 1) (Akaryakıt olarak tanımlanan dökme eşyanın gümrük işlemlerinde sayaç sisteminden geçen ürün miktarının yerinden ve uzaktan izlenebilmesi usul ve esasları)"
+       "ad": "Sayaç İşlemleri Tebliği (Seri No 1) (Akaryakıt olarak tanımlanan dökme eşyanın gümrük işlemlerinde sayaç sisteminden geçen ürün miktarının yerinden ve uzaktan izlenebilmesi usul ve esasları)",
+       "ders": "sayac"
       },
       {
-       "ad": "Uygunluk Değerlendirme Kuruluşlarının Akreditasyonu Hakkında Yönetmelik"
+       "ad": "Uygunluk Değerlendirme Kuruluşlarının Akreditasyonu Hakkında Yönetmelik",
+       "ders": "akreditasyon"
       },
       {
        "ad": "4734 sayılı Kamu İhale Kanunu/İkinci Kısım-İhale Süreci",
@@ -3088,7 +3556,8 @@
        "ders": "elkoyma"
       },
       {
-       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği"
+       "ad": "Döner Sermayeli İşletmeler Bütçe ve Muhasebe Yönetmeliği",
+       "ders": "donermuh"
       },
       {
        "ad": "Muhasebe Yetkilisi Mutemetlerinin Görevlendirilmeleri, Yetkileri, Denetimi ve Çalışma Usul ve Esasları Hakkında Yönetmelik",
@@ -3103,20 +3572,24 @@
        "ders": "tasinir"
       },
       {
-       "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği ile 2025 Yılı Döner Sermaye Bütçesi"
+       "ad": "Ticaret Bakanlığı Döner Sermaye İşletmesi Yönetmeliği ile 2025 Yılı Döner Sermaye Bütçesi",
+       "ders": "donersermaye"
       },
       {
        "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
        "ders": "onodeme"
       },
       {
-       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)"
+       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)",
+       "ders": "parasalsinir"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)"
+       "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)",
+       "ders": "eihale"
       },
       {
-       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1"
+       "ad": "Tasfiye Genel Tebliği (Kaçak Eşya ve Kaçak Eşya Naklinde Kullanılan Taşıtlara İlişkin İşlemler) Seri No 1",
+       "ders": "tasfiyekacak"
       }
      ]
     },
@@ -3134,23 +3607,28 @@
        "ders": "3071"
       },
       {
-       "ad": "Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği"
+       "ad": "Cumhurbaşkanlığı İletişim Merkezi Yönetmeliği",
+       "ders": "cimer"
       },
       {
-       "ad": "5187 sayılı Basın Kanunu"
+       "ad": "5187 sayılı Basın Kanunu",
+       "ders": "basin"
       },
       {
        "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması ve Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanun ve İlgili Yönetmelik",
        "ders": "5176"
       },
       {
-       "ad": "Kamu Görevlileri Etik Kurulu İlke Kararları (Sosyal Medya Etik İlke Kararları-2021/81)"
+       "ad": "Kamu Görevlileri Etik Kurulu İlke Kararları (Sosyal Medya Etik İlke Kararları-2021/81)",
+       "ders": "sosyalmedya"
       },
       {
-       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Mal Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "malalimi"
       },
       {
-       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği"
+       "ad": "Hizmet Alımı İhaleleri Uygulama Yönetmeliği",
+       "ders": "hizmetalimi"
       },
       {
        "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
@@ -3168,7 +3646,8 @@
        "ad": "Türkçe Dil Bilgisi ve Yazım Kuralları"
       },
       {
-       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik"
+       "ad": "Tebligat Kanununun Uygulanmasına Dair Yönetmelik",
+       "ders": "tebligat-yon"
       }
      ]
     },
@@ -3218,7 +3697,8 @@
        "ders": "yazisma"
       },
       {
-       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+       "ders": "disiplinamir"
       },
       {
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",
@@ -3229,7 +3709,8 @@
        "ders": "tasra"
       },
       {
-       "ad": "Atatürk İlkeleri ve Inkılap Tarihi"
+       "ad": "Atatürk İlkeleri ve Inkılap Tarihi",
+       "ders": "inkilap"
       },
       {
        "ad": "Ulusal Güvenlik"
@@ -3252,10 +3733,12 @@
        "ders": "657"
       },
       {
-       "ad": "2918 sayılı Karayolları Trafik Kanunu"
+       "ad": "2918 sayılı Karayolları Trafik Kanunu",
+       "ders": "trafik"
       },
       {
-       "ad": "237 sayılı Taşıt Kanunu"
+       "ad": "237 sayılı Taşıt Kanunu",
+       "ders": "tasitkanun"
       },
       {
        "ad": "6245 sayılı Harcırah Kanunu",
@@ -3270,13 +3753,16 @@
        "ders": "6331"
       },
       {
-       "ad": "Karayolları Trafik Yönetmeliği"
+       "ad": "Karayolları Trafik Yönetmeliği",
+       "ders": "trafikyon"
       },
       {
-       "ad": "Trafik İşaretleri Hakkında Yönetmelik"
+       "ad": "Trafik İşaretleri Hakkında Yönetmelik",
+       "ders": "trafikisaret"
       },
       {
-       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği"
+       "ad": "Ticaret Bakanlığı Disiplin Amirleri Yönetmeliği",
+       "ders": "disiplinamir"
       },
       {
        "ad": "Ticaret Bakanlığı Personeli Görevde Yükselme ve Unvan Değişikliği Yönetmeliği",
@@ -3287,7 +3773,8 @@
        "ders": "tasra"
       },
       {
-       "ad": "Atatürk İlkeleri ve Inkılap Tarihi"
+       "ad": "Atatürk İlkeleri ve Inkılap Tarihi",
+       "ders": "inkilap"
       },
       {
        "ad": "Genel Kültür"
@@ -3304,43 +3791,474 @@
        "ders": "6331"
       },
       {
-       "ad": "4 Sayılı Cumhurbaşkanlığı Kararnamesi (İlgili Bölümler)"
+       "ad": "4 Sayılı Cumhurbaşkanlığı Kararnamesi (İlgili Bölümler)",
+       "ders": "afadcbk"
       },
       {
-       "ad": "2941 sayılı Seferberlik ve Savaş Hali Kanunu"
+       "ad": "2941 sayılı Seferberlik ve Savaş Hali Kanunu",
+       "ders": "seferberlik"
       },
       {
-       "ad": "Seferberlik ve Savaş Hali Yönetmeliği"
+       "ad": "Seferberlik ve Savaş Hali Yönetmeliği",
+       "ders": "seferyon"
       },
       {
-       "ad": "7126 sayılı Sivil Savunma Kanunu"
+       "ad": "7126 sayılı Sivil Savunma Kanunu",
+       "ders": "sivilsav"
       },
       {
-       "ad": "5902 sayılı Afet ve Acil Durum Yönetimi Başkanlığının Teşkilat ve Görevleri Hakkında Kanun (İlgili Maddeleri)"
+       "ad": "5902 sayılı Afet ve Acil Durum Yönetimi Başkanlığının Teşkilat ve Görevleri Hakkında Kanun (İlgili Maddeleri)",
+       "ders": "afad5902"
       },
       {
-       "ad": "Sivil Savunma ile İlgili Şahsi Mükellefiyet, Tahliye ve Seyrekleştirme, Planlama ve Diğer Hizmetler Tüzüğü"
+       "ad": "Sivil Savunma ile İlgili Şahsi Mükellefiyet, Tahliye ve Seyrekleştirme, Planlama ve Diğer Hizmetler Tüzüğü",
+       "ders": "savunmayukum"
       },
       {
-       "ad": "Afet ve Acil Durum Müdahale Hizmetleri Yönetmeliği"
+       "ad": "Afet ve Acil Durum Müdahale Hizmetleri Yönetmeliği",
+       "ders": "afadmudahale"
       },
       {
-       "ad": "Afet ve Acil Durum Yönetim Merkezleri Yönetmeliği"
+       "ad": "Afet ve Acil Durum Yönetim Merkezleri Yönetmeliği",
+       "ders": "afetmerkez"
       },
       {
-       "ad": "Sığınak Yönetmeliği"
+       "ad": "Sığınak Yönetmeliği",
+       "ders": "siginak"
       },
       {
        "ad": "Afet ve Acil Durum Yönetimi Başkanlığı Telsiz Kullanım ve İşletme Yönergesi"
       },
       {
-       "ad": "Kimyasal, Biyolojik, Radyolojik, Nükleer Tehdit ve Tehlikelere Dair Görev Yönetmeliği"
+       "ad": "Kimyasal, Biyolojik, Radyolojik, Nükleer Tehdit ve Tehlikelere Dair Görev Yönetmeliği",
+       "ders": "kbrn"
       },
       {
        "ad": "12.01.2024 tarihli Ticaret Bakanlığı Kimyasal, Biyolojik, Radyolojik ve Nükleer Tehdit ve Tehlikelere Dair Görev Yönergesi"
       },
       {
-       "ad": "Cumhurbaşkanlığının 15.09.2022 tarihli ve 6053 sayılı kararı ile yürürlüğe giren Türkiye Afet Müdahale Planı (TAMP)"
+       "ad": "Cumhurbaşkanlığının 15.09.2022 tarihli ve 6053 sayılı kararı ile yürürlüğe giren Türkiye Afet Müdahale Planı (TAMP)",
+       "ders": "tamp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "musavirlik",
+   "yil": 2026,
+   "soru": 100,
+   "secenek": 5,
+   "sure": 150,
+   "gecme": 70,
+   "kesim": "2026-10-05",
+   "kontrol": "2026-12-24",
+   "puan": {
+    "tam": 100,
+    "goturen": 0
+   },
+   "agirlik": {
+    "4458": 5,
+    "gy": 5,
+    "5607": 2
+   },
+   "uyari": "Konu başlıkları ve oranlar Gümrük Yönetmeliği’nden, soru sayısı ve süre 2026 sınavının uygulama kılavuzundan alındı. O sınavda 05.10.2026’ya kadarki mevzuat esas tutuldu; yeni sınavın kılavuzunda bunlar değişebilir.",
+   "puanNotu": "Puan 2026 kılavuzundaki kuralla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez; 70 alan başarılı sayılır.",
+   "dogrulama": "Yönetmelik düzenlemeleri tek tek saymaz; başlıkların altındaki kanun ve yönetmelikleri biz eşledik. Derslerin denemedeki ağırlığı da resmî değildir: Gümrük Kanunu ve Yönetmeliği öne alındı. Son sınav 15.11.2026’da yapıldı.",
+   "kaynaklar": [
+    {
+     "ad": "Gümrük Yönetmeliği m.566-571",
+     "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13472&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "ad": "2026 sınavı uygulama kılavuzu (PDF)",
+     "url": "https://sinav.hacettepe.edu.tr/2026%20Gumruk%20Mu%C2%A8savir%20ve%20Mu%C2%A8savir%20Yard%C4%B1mc%C4%B1l%C4%B1g%C4%B1%20S%C4%B1nav%20Uygulama%20K%C4%B1lavuzu_30092026.pdf.pdf"
+    },
+    {
+     "ad": "2026 sınavı duyurusu",
+     "url": "https://ticaret.gov.tr/duyurular/2026-yili-gumruk-musavirligi-ve-gumruk-musavir-yardimciligi-sinavi-duyurusu"
+    }
+   ],
+   "id": "gmy",
+   "ad": "Gümrük müşavir yardımcılığı sınavı",
+   "kisa": "Müşavir yardımcılığı",
+   "ortak": 20,
+   "ozel": 80,
+   "ortakEsit": true,
+   "sozluGecme": null,
+   "adlar": {
+    "ortak": "Genel yetenek ve genel kültür",
+    "ozel": "Meslek konuları"
+   },
+   "ozet": "100 soru, beş şık, 150 dakika. İlk 20 soru Türkçe, matematik, İnkılap Tarihi ve vatandaşlıktan beşer; kalan 80’i gümrük ve kaçakçılık mevzuatından. 70 alan başarılı sayılır; sözlüsü yoktur.",
+   "sozlu": "Müşavir yardımcılığı sınavının sözlüsü yoktur; yalnız yazılı yapılır. Aşağıdaki sorularla yine de konuyu anlatmayı deneyebilirsin.",
+   "ortakKonular": [
+    {
+     "ad": "Türkçe"
+    },
+    {
+     "ad": "Matematik"
+    },
+    {
+     "ad": "T.C. İnkılap Tarihi ve Atatürkçülük"
+    },
+    {
+     "ad": "Vatandaşlık bilgisi: Anayasa",
+     "ders": "anayasa"
+    }
+   ],
+   "kadrolar": [
+    {
+     "id": "gmy",
+     "ad": "Gümrük müşavir yardımcılığı",
+     "konular": [
+      {
+       "ad": "4458 sayılı Gümrük Kanunu",
+       "ders": "4458"
+      },
+      {
+       "ad": "Gümrük Yönetmeliği",
+       "ders": "gy"
+      },
+      {
+       "ad": "Gümrük müşavirliği mesleği (Kanun m.225-230, Yönetmelik m.561-573)",
+       "ders": "musavirlik"
+      },
+      {
+       "ad": "2009/15481 sayılı Karar: muafiyetler ve geçici ithalat",
+       "ders": "muafiyet"
+      },
+      {
+       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği",
+       "ders": "kolay"
+      },
+      {
+       "ad": "Gümrüksüz Satış Mağazaları Yönetmeliği",
+       "ders": "gsm"
+      },
+      {
+       "ad": "Tasfiye Yönetmeliği",
+       "ders": "tasfiye"
+      },
+      {
+       "ad": "Gümrük Uzlaşma Yönetmeliği",
+       "ders": "uzlasma"
+      },
+      {
+       "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği",
+       "ders": "sonkontrol"
+      },
+      {
+       "ad": "Konteynerlerle İlgili Gümrük Sözleşmesi Yönetmeliği",
+       "ders": "konteyner"
+      },
+      {
+       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+       "ders": "ygm"
+      },
+      {
+       "ad": "Onaylanmış Kişi Statüsü Tebliği",
+       "ders": "onaylanmis"
+      },
+      {
+       "ad": "Varış Öncesi Gümrük İşlemleri Tebliği",
+       "ders": "varisoncesi"
+      },
+      {
+       "ad": "Nihai Kullanım Tebliği",
+       "ders": "nihai"
+      },
+      {
+       "ad": "Hariçte İşleme ve Geçici İhracat Tebliği",
+       "ders": "gecicihrac"
+      },
+      {
+       "ad": "Gümrük Kontrolü Altında İşleme Tebliği",
+       "ders": "kontrolalti"
+      },
+      {
+       "ad": "Posta ve Hızlı Kargo Tebliği",
+       "ders": "hizlikargo"
+      },
+      {
+       "ad": "Geçici İthalat Tebliği: ATA karnesi",
+       "ders": "atakarnesi"
+      },
+      {
+       "ad": "Bağlayıcı Tarife Bilgisi Tebliği",
+       "ders": "btb"
+      },
+      {
+       "ad": "Tahsilat İşlemleri Tebliği",
+       "ders": "tahsilat"
+      },
+      {
+       "ad": "Geçici İthal Edilen Kara Taşıtları Tebliği",
+       "ders": "karatasitlari"
+      },
+      {
+       "ad": "Transit Rejimi Tebliği",
+       "ders": "transit"
+      },
+      {
+       "ad": "TIR İşlemleri Tebliği",
+       "ders": "tir"
+      },
+      {
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanunu",
+       "ders": "5607"
+      },
+      {
+       "ad": "Elkonulan Eşya ve Alıkonulan Taşıtlar Yönetmeliği",
+       "ders": "elkoyma"
+      },
+      {
+       "ad": "Kaçak eşya yakalayanlara ikramiye yönetmeliği",
+       "ders": "ikramiye"
+      },
+      {
+       "ad": "Kaçakçılık mahkûmiyetlerinin ilanı yönetmeliği",
+       "ders": "ilan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tur": "musavirlik",
+   "yil": 2026,
+   "soru": 100,
+   "secenek": 5,
+   "sure": 150,
+   "gecme": 70,
+   "kesim": "2026-10-05",
+   "kontrol": "2026-12-24",
+   "puan": {
+    "tam": 100,
+    "goturen": 0
+   },
+   "agirlik": {
+    "4458": 5,
+    "gy": 5,
+    "5607": 2
+   },
+   "uyari": "Konu başlıkları ve oranlar Gümrük Yönetmeliği’nden, soru sayısı ve süre 2026 sınavının uygulama kılavuzundan alındı. O sınavda 05.10.2026’ya kadarki mevzuat esas tutuldu; yeni sınavın kılavuzunda bunlar değişebilir.",
+   "puanNotu": "Puan 2026 kılavuzundaki kuralla hesaplanır: doğru sayısı ÷ soru sayısı × 100. Yanlış cevap doğruyu götürmez; 70 alan başarılı sayılır.",
+   "dogrulama": "Yönetmelik düzenlemeleri tek tek saymaz; başlıkların altındaki kanun ve yönetmelikleri biz eşledik. Derslerin denemedeki ağırlığı da resmî değildir: Gümrük Kanunu ve Yönetmeliği öne alındı. Son sınav 15.11.2026’da yapıldı.",
+   "kaynaklar": [
+    {
+     "ad": "Gümrük Yönetmeliği m.566-571",
+     "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13472&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+     "ad": "2026 sınavı uygulama kılavuzu (PDF)",
+     "url": "https://sinav.hacettepe.edu.tr/2026%20Gumruk%20Mu%C2%A8savir%20ve%20Mu%C2%A8savir%20Yard%C4%B1mc%C4%B1l%C4%B1g%C4%B1%20S%C4%B1nav%20Uygulama%20K%C4%B1lavuzu_30092026.pdf.pdf"
+    },
+    {
+     "ad": "2026 sınavı duyurusu",
+     "url": "https://ticaret.gov.tr/duyurular/2026-yili-gumruk-musavirligi-ve-gumruk-musavir-yardimciligi-sinavi-duyurusu"
+    }
+   ],
+   "id": "gm",
+   "ad": "Gümrük müşavirliği sınavı",
+   "kisa": "Gümrük müşavirliği",
+   "ortak": 0,
+   "ozel": 100,
+   "sozluGecme": 70,
+   "adlar": {
+    "ortak": "",
+    "ozel": "Sınav konuları"
+   },
+   "ozet": "100 soru, beş şık, 150 dakika. Gümrük ve kaçakçılık mevzuatına dış ticaret, kambiyo, vergi, uluslararası anlaşmalar ve Tarife Cetveli eklenir. Yazılıda 70 alan sözlüye girer.",
+   "sozlu": "Müşavirlikte yazılıyı kazananlar sözlüye girer: bilgi 60, ifade ve muhakeme 20, mesleğe uygunluk 10, genel yetenek ve genel kültür 10 puan. Ortalaması 70 olan başarılıdır (Gümrük Yönetmeliği m.566). Aşağıdaki sorular görevde yükselme için hazırlandı; gümrük konuları burada da işine yarar.",
+   "ortakKonular": [],
+   "kadrolar": [
+    {
+     "id": "gm",
+     "ad": "Gümrük müşavirliği",
+     "konular": [
+      {
+       "ad": "4458 sayılı Gümrük Kanunu",
+       "ders": "4458"
+      },
+      {
+       "ad": "Gümrük Yönetmeliği",
+       "ders": "gy"
+      },
+      {
+       "ad": "Gümrük müşavirliği mesleği (Kanun m.225-230, Yönetmelik m.561-573)",
+       "ders": "musavirlik"
+      },
+      {
+       "ad": "2009/15481 sayılı Karar: muafiyetler ve geçici ithalat",
+       "ders": "muafiyet"
+      },
+      {
+       "ad": "Gümrük İşlemlerinin Kolaylaştırılması Yönetmeliği",
+       "ders": "kolay"
+      },
+      {
+       "ad": "Gümrüksüz Satış Mağazaları Yönetmeliği",
+       "ders": "gsm"
+      },
+      {
+       "ad": "Tasfiye Yönetmeliği",
+       "ders": "tasfiye"
+      },
+      {
+       "ad": "Gümrük Uzlaşma Yönetmeliği",
+       "ders": "uzlasma"
+      },
+      {
+       "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği",
+       "ders": "sonkontrol"
+      },
+      {
+       "ad": "Konteynerlerle İlgili Gümrük Sözleşmesi Yönetmeliği",
+       "ders": "konteyner"
+      },
+      {
+       "ad": "Yetkilendirilmiş Gümrük Müşavirliği Tebliği",
+       "ders": "ygm"
+      },
+      {
+       "ad": "Onaylanmış Kişi Statüsü Tebliği",
+       "ders": "onaylanmis"
+      },
+      {
+       "ad": "Varış Öncesi Gümrük İşlemleri Tebliği",
+       "ders": "varisoncesi"
+      },
+      {
+       "ad": "Nihai Kullanım Tebliği",
+       "ders": "nihai"
+      },
+      {
+       "ad": "Hariçte İşleme ve Geçici İhracat Tebliği",
+       "ders": "gecicihrac"
+      },
+      {
+       "ad": "Gümrük Kontrolü Altında İşleme Tebliği",
+       "ders": "kontrolalti"
+      },
+      {
+       "ad": "Posta ve Hızlı Kargo Tebliği",
+       "ders": "hizlikargo"
+      },
+      {
+       "ad": "Geçici İthalat Tebliği: ATA karnesi",
+       "ders": "atakarnesi"
+      },
+      {
+       "ad": "Bağlayıcı Tarife Bilgisi Tebliği",
+       "ders": "btb"
+      },
+      {
+       "ad": "Tahsilat İşlemleri Tebliği",
+       "ders": "tahsilat"
+      },
+      {
+       "ad": "Geçici İthal Edilen Kara Taşıtları Tebliği",
+       "ders": "karatasitlari"
+      },
+      {
+       "ad": "Transit Rejimi Tebliği",
+       "ders": "transit"
+      },
+      {
+       "ad": "TIR İşlemleri Tebliği",
+       "ders": "tir"
+      },
+      {
+       "ad": "5607 sayılı Kaçakçılıkla Mücadele Kanunu",
+       "ders": "5607"
+      },
+      {
+       "ad": "Elkonulan Eşya ve Alıkonulan Taşıtlar Yönetmeliği",
+       "ders": "elkoyma"
+      },
+      {
+       "ad": "Kaçak eşya yakalayanlara ikramiye yönetmeliği",
+       "ders": "ikramiye"
+      },
+      {
+       "ad": "Kaçakçılık mahkûmiyetlerinin ilanı yönetmeliği",
+       "ders": "ilan"
+      },
+      {
+       "ad": "İthalat Rejimi Kararı ve 3577 sayılı Kanun (damping, sübvansiyon)",
+       "ders": "ithalat"
+      },
+      {
+       "ad": "İhracat Yönetmeliği",
+       "ders": "ihracatyon"
+      },
+      {
+       "ad": "2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun",
+       "ders": "2976"
+      },
+      {
+       "ad": "Sınır Ticaretinin Düzenlenmesine İlişkin Karar",
+       "ders": "sinirtic"
+      },
+      {
+       "ad": "3218 sayılı Serbest Bölgeler Kanunu",
+       "ders": "3218"
+      },
+      {
+       "ad": "3065 sayılı KDV Kanunu",
+       "ders": "3065"
+      },
+      {
+       "ad": "4760 sayılı ÖTV Kanunu",
+       "ders": "4760"
+      },
+      {
+       "ad": "6183 sayılı Kanun (kamu alacağının tahsili)",
+       "ders": "6183"
+      },
+      {
+       "ad": "Uluslararası taşıma: TIR",
+       "ders": "tir"
+      },
+      {
+       "ad": "ATA karnesiyle geçici ithalat",
+       "ders": "atakarnesi"
+      },
+      {
+       "ad": "Ulusal ve ortak transit",
+       "ders": "transit"
+      },
+      {
+       "ad": "AB mevzuatının gümrüğe ilişkin hükümleri (Gümrük Birliği)"
+      },
+      {
+       "ad": "474 sayılı Gümrük Giriş Tarife Cetveli Hakkında Kanun",
+       "ders": "474"
+      },
+      {
+       "ad": "Türk Gümrük Tarife Cetveli ve İzahnamesi",
+       "ders": "tarifeizahname"
+      },
+      {
+       "ad": "1567 sayılı Kanun ve kambiyo mevzuatı",
+       "ders": "kambiyo"
+      },
+      {
+       "ad": "Hariçte işleme rejimi",
+       "ders": "haricisleme"
+      },
+      {
+       "ad": "Dahilde işleme rejimi",
+       "ders": "dahildeisleme"
+      },
+      {
+       "ad": "Dış ticarette ürün denetimi: Teknik Düzenlemeler Yönetmeliği",
+       "ders": "teknikyon"
+      },
+      {
+       "ad": "İthalatta ilave gümrük vergisi",
+       "ders": "igvkarar"
       }
      ]
     }

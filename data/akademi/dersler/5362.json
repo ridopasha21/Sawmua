@@ -1,0 +1,867 @@
+{
+ "id": "5362",
+ "ad": "Esnaf ve Sanatkârlar Meslek Kuruluşları Kanunu",
+ "kisa": "5362 Esnaf",
+ "belge": "1.5.5362",
+ "aciklama": "Sicil ve oda kaydı, birlik, federasyon, TESK, denetim ve disiplin.",
+ "konular": [
+  {
+   "id": "kayit",
+   "ad": "Esnaf, sicil ve oda kaydı",
+   "dk": 30,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "13",
+    "61",
+    "62",
+    "67",
+    "68"
+   ],
+   "amac": "Kimin esnaf ve sanatkâr sayıldığını, sicile ve odaya nasıl kaydolduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kim esnaf ve sanatkârdır?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Ayırt edici özellik, kişinin emeğini işin içine koymasıdır. Dükkânda kendi elleriyle çalışan berber, terzi ya da tamirci buna örnektir.",
+      "Kazancı tacir ya da sanayici sayılacak büyüklükte olmamalıdır. Hangi mesleklerin bu kapsama girdiğini koordinasyon kurulu belirler."
+     ],
+     "ornek": "Gezici çalışan bileyici de esnaftır; sabit bir dükkân şart değildir."
+    },
+    {
+     "b": "Önce sicil, sonra oda",
+     "m": [
+      "6",
+      "67",
+      "68"
+     ],
+     "p": [
+      "Esnaf işe başladıktan sonra otuz gün içinde sicile tescil olur. Sicil, bilgileri elektronik ortamda ilgili odaya gönderir; oda yönetim kurulu üyeliği ilk toplantısında karara bağlar.",
+      "Sicil müdürlüğü birliğin içinde ayrı bir birimdir ama müdürünü Bakanlık onaylar."
+     ],
+     "ornek": "1 Mart’ta çalışmaya başlayan terzi, tescilini mart sonuna kadar yaptırmalıdır.",
+     "dikkat": "Her meslek için sicile ayrı kayıt yapılır."
+    },
+    {
+     "b": "Hangi odaya?",
+     "m": [
+      "3",
+      "5",
+      "6",
+      "7"
+     ],
+     "p": [
+      "Kişi, iş yerinin bulunduğu yerdeki kendi meslek odasına yazılır. Meslek odası yoksa karma odaya gider; seyyar çalışanda ikametgâha bakılır.",
+      "Aynı kişi hem esnaf odasına hem ticaret odasına üye olamaz. Bir yerde iki iş yapan, asıl işinin odasına kaydolur; isterse öbürüne de yazılır."
+     ],
+     "dikkat": "Odanın bölgesi ilçeyle sınırlıdır ama üyesi başka ilçede de iş yapabilir."
+    },
+    {
+     "b": "Oda nasıl kurulur?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "O yerde çalışan en az beş yüz kişi ister, Bakanlık izin verir. Mülki idare amirliği belgeleri on beş gün içinde inceleyip görüşüyle Bakanlığa gönderir.",
+      "Bakanlık bir ay içinde cevap vermezse oda kurulmuş sayılır."
+     ]
+    },
+    {
+     "b": "İş büyürse",
+     "m": [
+      "68"
+     ],
+     "p": [
+      "Yıllık alış, satış ya da hasılat esnaf hadlerini aşınca kişi istemedikçe ticaret siciline geçmeye zorlanmaz.",
+      "Had altı kat aşılırsa durum değişir; kayıt sicil eliyle ticaret siciline aktarılır."
+     ],
+     "ornek": "Had 1 birim kabul edilirse, 4 birimlik satışı olan esnaf yerinde kalabilir; 7 birime ulaşanın kaydı taşınır."
+    },
+    {
+     "b": "Fiyat tarifesi",
+     "m": [
+      "62"
+     ],
+     "p": [
+      "Tarifeyi oda hazırlar, birlik yönetim kurulu otuz günde karara bağlar. Bakanlığın görüşü isteniyorsa bu bekleme süreden sayılmaz.",
+      "Onaylanan tarife yedi günde ilgili yerlere bildirilir, itiraz olmazsa on beş gün sonra yürürlüğe girer. İtirazda son sözü mülki idare amirinin başkanlığındaki uzlaşma komisyonu söyler."
+     ],
+     "ornek": "Ekmek tarifesine belediye itiraz ederse tarife hemen uygulanmaz, komisyonun kararı beklenir.",
+     "dikkat": "Komisyon kararına karşı on gün içinde ticari davalara bakan mahkemeye itiraz edilir."
+    }
+   ],
+   "temel": [
+    "Esnaf ve sanatkâr, ekonomik faaliyetini sermayesiyle birlikte bedeni çalışmasına dayandırır.",
+    "Önce sicil, sonra oda: sicile kaydolmayan odaya üye olamaz.",
+    "Kişi aynı anda hem esnaf odasına hem ticaret veya sanayi odasına kaydedilemez."
+   ],
+   "sinav": [
+    "Oda en az beş yüz kişinin isteği ve Bakanlık izniyle kurulur (m.4).",
+    "Bakanlık bir ay içinde bildirimde bulunmazsa oda kurulmuş sayılır (m.4).",
+    "Odanın bölgesi kural olarak ilçedir (m.5).",
+    "İşe başlayan esnaf otuz gün içinde sicile tescil olur (m.68).",
+    "Kayıt sırasında ustalık belgesi istenmez (m.68).",
+    "Hadlerin altı katı aşılırsa kayıt ticaret siciline aktarılır (m.68).",
+    "Fiyat tarifesini oda hazırlar, birlik yönetim kurulu otuz gün içinde onaylar ya da reddeder (m.62)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Çalışma bölgesi odanın faaliyet sınırıdır, esnafın değil. Esnaf bölge dışında da iş yapabilir."
+    },
+    {
+     "m": "6",
+     "p": "Yalnız sermaye şirketi ortağı olmak esnaf odasına üyelik hakkı vermez; kişinin ayrıca esnaflık yapması gerekir."
+    },
+    {
+     "m": "68",
+     "p": "Had aşılınca kayıt hemen taşınmaz. Kişi istemedikçe zorlanamaz; altı kat aşılırsa sicil kaydı kendisi aktarır."
+    },
+    {
+     "m": "62",
+     "p": "Tarife azami haddi gösterir. Daha ucuza satmak tarifeye aykırı değildir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Oda türleri",
+     "basliklar": [
+      "Oda",
+      "Kimler kurar?"
+     ],
+     "satirlar": [
+      [
+       "İhtisas odası",
+       "Aynı meslekte çalışanlar"
+      ],
+      [
+       "Karma oda",
+       "İhtisas odası kuracak sayıya ulaşamayan değişik meslekler"
+      ]
+     ]
+    },
+    {
+     "ad": "Fiyat tarifesinin yolu",
+     "basliklar": [
+      "Adım",
+      "Kim?",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Hazırlama",
+       "Oda",
+       "-"
+      ],
+      [
+       "Onay veya ret",
+       "Birlik yönetim kurulu",
+       "30 gün"
+      ],
+      [
+       "Bildirme",
+       "Mülki idare, belediye ve oda",
+       "7 gün"
+      ],
+      [
+       "Yürürlük",
+       "İtiraz yoksa",
+       "15 gün sonra"
+      ],
+      [
+       "İtiraz varsa",
+       "Uzlaşma komisyonu",
+       "15 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "Esnaf ve sanatkârların sicile kayıtları yapılmadıkça, hiçbir şekilde odaya kaydı yapılamaz",
+     "anlam": "Önce sicil."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "esnaftan en az beşyüz kişinin isteği ve Bakanlık izni ile kurulur",
+     "anlam": "Kuruluş."
+    },
+    {
+     "m": "68",
+     "f": "",
+     "alinti": "esnaf ve sanatkâr sayılma hadlerinin altı katını aşanların kayıtları, sicil marifetiyle ticaret siciline aktarılır",
+     "anlam": "Aktarma."
+    },
+    {
+     "m": "62",
+     "f": "",
+     "alinti": "Fiyat tarifeleri, uygulanacak azami hadleri gösterir",
+     "anlam": "Tarife."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5362-kayit-k1",
+     "deste": "sayi",
+     "on": "Oda kurmak için en az kaç kişi ister?",
+     "arka": "Beş yüz",
+     "m": "4"
+    },
+    {
+     "id": "5362-kayit-k2",
+     "deste": "sure",
+     "on": "Sicile tescil süresi?",
+     "arka": "İşe başlamadan itibaren otuz gün",
+     "m": "68"
+    },
+    {
+     "id": "5362-kayit-k3",
+     "deste": "kavram",
+     "on": "Önce hangisi: oda mı, sicil mi?",
+     "arka": "Sicil",
+     "m": "6"
+    },
+    {
+     "id": "5362-kayit-k4",
+     "deste": "sayi",
+     "on": "Kayıt hangi sınırda ticaret siciline aktarılır?",
+     "arka": "Hadlerin altı katı aşılınca",
+     "m": "68"
+    },
+    {
+     "id": "5362-kayit-k5",
+     "deste": "makam",
+     "on": "Fiyat tarifesini kim onaylar?",
+     "arka": "Birlik yönetim kurulu",
+     "m": "62"
+    },
+    {
+     "id": "5362-kayit-k6",
+     "deste": "makam",
+     "on": "Sicil müdürlüğü nerede kurulur?",
+     "arka": "Birlik bünyesinde ayrı birim olarak",
+     "m": "67"
+    },
+    {
+     "id": "5362-kayit-k7",
+     "deste": "kavram",
+     "on": "Tarife neyi gösterir?",
+     "arka": "Azami haddi",
+     "m": "62"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yeni açılan dükkânın kaydı",
+    "adimlar": [
+     {
+      "ad": "Vergi kaydı ya da muafiyet",
+      "sure": "",
+      "ayrinti": "Üyelik şartlarındandır (m.7)."
+     },
+     {
+      "ad": "Sicile tescil",
+      "sure": "30 gün",
+      "ayrinti": "İşe başlamadan itibaren (m.68)."
+     },
+     {
+      "ad": "Bilgilerin odaya gitmesi",
+      "sure": "",
+      "ayrinti": "Sicil elektronik ortamda gönderir (m.6)."
+     },
+     {
+      "ad": "Üyelik kararı",
+      "sure": "",
+      "ayrinti": "Oda yönetim kurulu ilk toplantısında alır (m.6)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Sicil kapı, oda salon."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "500 kişi, 30 gün, 6 kat."
+    }
+   ],
+   "tuzak": [
+    "Odanın bölgesi ile esnafın çalışma alanı aynı şey değildir.",
+    "Belediye ruhsat verirken sicil tasdiknamesini ve oda belgesini istemek zorundadır."
+   ]
+  },
+  {
+   "id": "kurulus",
+   "ad": "Oda, birlik, federasyon, konfederasyon",
+   "dk": 30,
+   "maddeler": [
+    "9",
+    "15",
+    "16",
+    "17",
+    "19",
+    "26",
+    "28",
+    "34",
+    "36",
+    "42",
+    "45",
+    "46",
+    "49",
+    "51",
+    "53"
+   ],
+   "amac": "Dört kademeli yapıyı ve genel kurul kurallarını karıştırmadan öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Dört kademeyi yerleştir",
+     "m": [
+      "16",
+      "26",
+      "34"
+     ],
+     "p": [
+      "Oda en alttadır. İldeki odalar birliği, ülkedeki aynı meslek odaları federasyonu oluşturur. Birlik ve federasyonlar Konfederasyona kaydolur.",
+      "Birlik yatay, yani yere göre; federasyon dikey, yani mesleğe göre bir örgüttür. Bir oda ikisine birden üye olabilir."
+     ],
+     "ornek": "Bir ildeki berberler odası, ilin birliğine ve berberlerin federasyonuna kaydolur."
+    },
+    {
+     "b": "Organlar",
+     "m": [
+      "9",
+      "19",
+      "28",
+      "36"
+     ],
+     "p": [
+      "Hepsinde genel kurul, yönetim kurulu ve denetim kurulu vardır. Başkanlar kurulu yalnız birlikte ve Konfederasyondadır; disiplin kurulu ise birliktedir.",
+      "Üyeler dört yıl için seçilir. Yönetim kurulu üye sayısı kuruluş büyüdükçe artar."
+     ],
+     "ornek": "950 üyeli odada yönetim kurulu yedi, 1.500 üyelide dokuz, 2.300 üyelide on bir kişidir."
+    },
+    {
+     "b": "Genel kurul takvimi",
+     "m": [
+      "42",
+      "45",
+      "46"
+     ],
+     "p": [
+      "Dört yılda bir, aşağıdan yukarı doğru yapılır: önce odalar, sonra birlik, federasyon ve Konfederasyon. Böylece üst kuruluşa gidecekler belli olmuş olur.",
+      "İlk toplantı için üyelerin yarısından fazlası gelmelidir. Sağlanamazsa toplantı bir ayı geçmemek üzere ertelenir."
+     ],
+     "dikkat": "Herkes kendisi gelir; vekil kabul edilmez."
+    },
+    {
+     "b": "Seçim güvenliği",
+     "m": [
+      "49",
+      "50",
+      "51"
+     ],
+     "p": [
+      "Seçimi ilçe seçim kurulu başkanı olan hâkim gözetir. Liste asılır, itirazlar hâkimce karara bağlanır; oy gizli, sayım açıktır.",
+      "Denetleyen ile denetlenen ayrılır. Denetim veya disiplin kurulunda olan kişi aynı kuruluşun yönetimine giremez."
+     ],
+     "ornek": "Birlik denetim kurulu üyesinin kardeşi, aynı dönemde o birliğin yönetim kuruluna seçilemez."
+    },
+    {
+     "b": "Odanın sonu",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Üye sayısının yüzün altına düşmesi, aykırı kararın uyarıya rağmen iki ayda düzeltilmemesi ve mali durumun bir yılda düzelmemesi fesih sebepleri arasındadır.",
+      "Bakanlık teklif eder, karar asliye hukuk mahkemesinindir."
+     ],
+     "ornek": "Üyesi 520’den 300’e düşen oda, sırf bu yüzden feshedilmez."
+    }
+   ],
+   "temel": [
+    "Odalar ilde birlikte, meslekte federasyonda toplanır. Hepsinin üstünde Konfederasyon vardır.",
+    "Birlik yere, federasyon mesleğe göre kurulur.",
+    "Olağan genel kurul dört yılda bir yapılır."
+   ],
+   "sinav": [
+    "Her il merkezinde yalnız bir birlik bulunur (m.16).",
+    "Federasyon için aynı meslekteki odaların %60’ı karar almalı, kurucu oda 40’tan az olmamalıdır (m.26).",
+    "Federasyonların ve Konfederasyonun merkezi Ankara’dır (m.26, 34).",
+    "Konfederasyonun kısa adı TESK’tir (m.34).",
+    "Genel kurul ayları: oda ocak–mart, birlik mayıs, federasyon haziran, Konfederasyon eylül (m.42).",
+    "Seçim yargı gözetiminde, gizli oy ve açık tasnifle yapılır (m.49).",
+    "Genel kurula vekille katılınmaz (m.46)."
+   ],
+   "analiz": [
+    {
+     "m": "15",
+     "p": "Üye sayısı beş yüzün altına inince oda kendiliğinden kapanmaz. Fesih sebebi, üye mevcudunun yüzden aşağı düşmesidir ve mahkeme kararı gerekir."
+    },
+    {
+     "m": "9",
+     "p": "Disiplin kurulu odada yoktur. Oda üyesine disiplin cezasını birliğin disiplin kurulu verir."
+    },
+    {
+     "m": "45",
+     "p": "Fesih için genel kurul üyelerinin üçte ikisi, ana sözleşme değişikliği için yarısından fazlası aranır; ölçü toplantıya katılanlar değildir."
+    },
+    {
+     "m": "51",
+     "p": "Denetim ya da disiplin kurulu üyesi aynı kuruluşun yönetim kuruluna giremez. Yasak eşini ve yakın hısımlarını da kapsar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Dört kademe",
+     "basliklar": [
+      "Kuruluş",
+      "Neye göre?",
+      "Merkez"
+     ],
+     "satirlar": [
+      [
+       "Oda",
+       "Meslek ve ilçe",
+       "Kurulduğu yer"
+      ],
+      [
+       "Birlik",
+       "İl",
+       "İl merkezi"
+      ],
+      [
+       "Federasyon",
+       "Meslek dalı, ülke geneli",
+       "Ankara"
+      ],
+      [
+       "Konfederasyon (TESK)",
+       "Bütün birlik ve federasyonlar",
+       "Ankara"
+      ]
+     ]
+    },
+    {
+     "ad": "Olağan genel kurul ayları",
+     "basliklar": [
+      "Kuruluş",
+      "Ay"
+     ],
+     "satirlar": [
+      [
+       "Oda",
+       "Ocak, şubat, mart"
+      ],
+      [
+       "Birlik",
+       "Mayıs"
+      ],
+      [
+       "Federasyon",
+       "Haziran"
+      ],
+      [
+       "Konfederasyon",
+       "Eylül"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "16",
+     "f": "",
+     "alinti": "Bir ilde birden fazla birlik kurulamaz",
+     "anlam": "Tek birlik."
+    },
+    {
+     "m": "26",
+     "f": "",
+     "alinti": "kurucu oda adedinin 40'dan az olmaması şarttır",
+     "anlam": "Federasyon."
+    },
+    {
+     "m": "46",
+     "f": "",
+     "alinti": "Genel kurul üyelerinin toplantıya bizzat katılmaları gerekli olup, vekâlet kabul edilmez",
+     "anlam": "Vekil yok."
+    },
+    {
+     "m": "15",
+     "f": "",
+     "alinti": "Üye mevcudunun yüzden aşağıya düşmesi",
+     "anlam": "Fesih sebebi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5362-kurulus-k1",
+     "deste": "sayi",
+     "on": "Bir ilde kaç birlik kurulur?",
+     "arka": "Bir",
+     "m": "16"
+    },
+    {
+     "id": "5362-kurulus-k2",
+     "deste": "oran",
+     "on": "Federasyon için odaların ne kadarı karar almalı?",
+     "arka": "%60’ı; kurucu oda en az 40",
+     "m": "26"
+    },
+    {
+     "id": "5362-kurulus-k3",
+     "deste": "sure",
+     "on": "Olağan genel kurul kaç yılda bir?",
+     "arka": "Dört yılda bir",
+     "m": "42"
+    },
+    {
+     "id": "5362-kurulus-k4",
+     "deste": "kavram",
+     "on": "Birlik genel kurulu hangi ay?",
+     "arka": "Mayıs",
+     "m": "42"
+    },
+    {
+     "id": "5362-kurulus-k5",
+     "deste": "sayi",
+     "on": "Oda denetim kurulu kaç kişidir?",
+     "arka": "Üç",
+     "m": "9"
+    },
+    {
+     "id": "5362-kurulus-k6",
+     "deste": "kavram",
+     "on": "Genel kurula vekil gönderilir mi?",
+     "arka": "Hayır",
+     "m": "46"
+    },
+    {
+     "id": "5362-kurulus-k7",
+     "deste": "sure",
+     "on": "Yönetim kurulu en az ne sıklıkla toplanır?",
+     "arka": "Ayda bir",
+     "m": "53"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Meslek kuruluşlarının yapısı",
+    "katlar": [
+     {
+      "ad": "Konfederasyon (TESK)",
+      "ayrinti": "Birlik ve federasyonların üst kuruluşu (m.34)."
+     },
+     {
+      "ad": "Birlik ve federasyon",
+      "ayrinti": "Birlik ile göre, federasyon mesleğe göre (m.16, 26)."
+     },
+     {
+      "ad": "Oda",
+      "ayrinti": "İhtisas odası ya da karma oda (m.3)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Birlik il, federasyon iş."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Kurarken 500, dağılırken 100."
+    }
+   ],
+   "tuzak": [
+    "Oda kurma sayısı ile fesih sayısı aynı değildir: 500 ve 100.",
+    "Karma oda bir üst kuruluş değildir, oda türüdür."
+   ]
+  },
+  {
+   "id": "denetim",
+   "ad": "Disiplin, denetim ve sorumluluk",
+   "dk": 25,
+   "maddeler": [
+    "12",
+    "24",
+    "52",
+    "55",
+    "58",
+    "59"
+   ],
+   "amac": "Üyeye verilen disiplin cezasını, organların denetimini ve ceza sorumluluğunu ayırt etmek.",
+   "anlatim": [
+    {
+     "b": "Üyeye disiplin cezası",
+     "m": [
+      "24"
+     ],
+     "p": [
+      "Yetki birliğin disiplin kurulundadır. Cezalar uyarmadan başlar, uzun süreli üyelikten çıkarmaya kadar gider; çıkarılan üye o süre mesleğini yapamaz.",
+      "Bir yıl içinde uyarmalık fiili yineleyen kınama, kınamalık fiili yineleyen para cezası alır."
+     ],
+     "ornek": "Yıllık aidatı 1.000 lira olan odada para cezası 2.000 liradır; bir yıl içinde tekrarında 5.000 lira olur."
+    },
+    {
+     "b": "Savunma ve dava",
+     "m": [
+      "24"
+     ],
+     "p": [
+      "Yazılı savunma alınmadan ceza verilemez. Üyeye en az yedi gün tanınır; bu sürede savunma yapmayan hakkından vazgeçmiş sayılır.",
+      "Ceza on günde yazıyla bildirilir. Üye on beş gün içinde idare mahkemesine gidebilir, ama dava cezayı durdurmaz."
+     ],
+     "dikkat": "İdare mahkemesinin kararına karşı bölge idare mahkemesine başvurulur; oradaki karar kesindir."
+    },
+    {
+     "b": "İç denetim",
+     "m": [
+      "12",
+      "55"
+     ],
+     "p": [
+      "Denetim kurulu, kararların yerine getirilip getirilmediğini, aidatların toplanıp toplanmadığını inceler. Genel kurulu olağanüstü toplantıya çağırabilir.",
+      "Ayda bir toplanır; üç ayda bir yönetim kuruluna, dönem sonunda genel kurula rapor verir."
+     ],
+     "dikkat": "Özürsüz üst üste üç toplantıya gelmeyen denetim kurulu üyesi çekilmiş sayılır."
+    },
+    {
+     "b": "Bakanlık denetimi",
+     "m": [
+      "58"
+     ],
+     "p": [
+      "Denetim elemanı her türlü defter ve belgeyi ister, para ve varlığı saydırır. Yardım etmeyen personeli doğrudan görevden uzaklaştırabilir.",
+      "Organ üyesi seçimle geldiği için onu uzaklaştırmaya mahkeme karar verir. Mahkeme bu davayı bir ay içinde basit usulle sonuçlandırır."
+     ],
+     "ornek": "Kasayı saydırmayan muhasebeciyi denetim elemanı uzaklaştırabilir; aynı şeyi yapan oda başkanı için dava açılır."
+    },
+    {
+     "b": "Amaç dışı faaliyet ve men",
+     "m": [
+      "52",
+      "59"
+     ],
+     "p": [
+      "Kuruluş amacı dışında çalışırsa Bakanlık ya da Cumhuriyet başsavcılığı mahkemeden organların görevine son verilmesini ister. Yeni organlar en geç bir ay içinde seçilir.",
+      "Gecikmesi sakıncalı hâlde valilik kuruluşu faaliyetten men edebilir. Bu karar yirmi dört saatte hâkime sunulur, hâkim kırk sekiz saatte kararını açıklar."
+     ],
+     "dikkat": "Süre kaçarsa men kararı kendiliğinden yürürlükten kalkar."
+    }
+   ],
+   "temel": [
+    "Üyenin meslek kusuruna birlik disiplin kurulu bakar.",
+    "Kuruluşlar Bakanlığın gözetim ve denetimindedir.",
+    "Organ üyelerini görevden alma kararını mahkeme verir."
+   ],
+   "sinav": [
+    "Savunma alınmadan disiplin cezası verilemez; süre en az yedi gündür (m.24).",
+    "Disiplin kurulu en çok bir ayda başlar, en geç üç ayda bitirir (m.24).",
+    "Cezaya karşı on beş gün içinde idare mahkemesine gidilir (m.24).",
+    "Uzun süreli çıkarma altı aydan az, iki yıldan fazla olamaz (m.24).",
+    "Amaç dışı faaliyette organların görevine asliye hukuk mahkemesi son verir (m.52).",
+    "Valiliğin faaliyetten men kararı yirmi dört saat içinde hâkime sunulur (m.52).",
+    "Organ üyeleri ve personel görev suçlarında kamu görevlisi gibi ceza görür (m.59)."
+   ],
+   "analiz": [
+    {
+     "m": "58",
+     "p": "Personel ile organ üyesi ayrılır: personeli denetim elemanı doğrudan uzaklaştırabilir, organ üyesi için mahkeme kararı gerekir."
+    },
+    {
+     "m": "24",
+     "p": "Dava açmak cezanın uygulanmasını durdurmaz."
+    },
+    {
+     "m": "55",
+     "p": "Denetim kurulu ayda bir toplanır, sonucu üç ayda bir yönetim kuruluna, dönem sonunda genel kurula sunar."
+    },
+    {
+     "m": "52",
+     "p": "Men kararı hâkimin onayına zamanında sunulmaz ya da hâkim süresinde karar vermezse kendiliğinden kalkar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Disiplin cezaları",
+     "basliklar": [
+      "Ceza",
+      "Karşılığı"
+     ],
+     "satirlar": [
+      [
+       "Uyarma",
+       "Daha dikkatli olması yazıyla bildirilir"
+      ],
+      [
+       "Kınama",
+       "Kusurlu olduğu yazıyla bildirilir"
+      ],
+      [
+       "Para cezası",
+       "Yıllık aidatın iki katı; bir yıl içinde tekrarda beş katı"
+      ],
+      [
+       "Geçici çıkarma",
+       "1 aydan 6 aya kadar"
+      ],
+      [
+       "Uzun süreli çıkarma",
+       "6 aydan 2 yıla kadar"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim görevden uzaklaştırır?",
+     "basliklar": [
+      "Kişi",
+      "Yetkili"
+     ],
+     "satirlar": [
+      [
+       "Kuruluş personeli",
+       "Bakanlık denetim elemanı, doğrudan"
+      ],
+      [
+       "Organ üyesi",
+       "Asliye hukuk mahkemesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "24",
+     "f": "",
+     "alinti": "Üyenin yazılı savunması alınmadan disiplin cezası verilemez",
+     "anlam": "Savunma."
+    },
+    {
+     "m": "24",
+     "f": "",
+     "alinti": "Davanın açılmış olması idarece verilen cezanın yerine getirilmesini durdurmaz",
+     "anlam": "Dava etkisi."
+    },
+    {
+     "m": "52",
+     "f": "",
+     "alinti": "Faaliyetten men kararı, yirmidört saat içinde görevli hâkimin onayına sunulur",
+     "anlam": "Men kararı."
+    },
+    {
+     "m": "59",
+     "f": "",
+     "alinti": "adli olarak kamu görevlileri gibi ceza görürler",
+     "anlam": "Ceza sorumluluğu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5362-denetim-k1",
+     "deste": "sure",
+     "on": "Savunma için en az kaç gün verilir?",
+     "arka": "Yedi",
+     "m": "24"
+    },
+    {
+     "id": "5362-denetim-k2",
+     "deste": "sure",
+     "on": "Disiplin cezasına dava süresi?",
+     "arka": "On beş gün",
+     "m": "24"
+    },
+    {
+     "id": "5362-denetim-k3",
+     "deste": "makam",
+     "on": "Oda üyesine disiplin cezasını kim verir?",
+     "arka": "Birlik disiplin kurulu",
+     "m": "24"
+    },
+    {
+     "id": "5362-denetim-k4",
+     "deste": "oran",
+     "on": "Para cezası ne kadardır?",
+     "arka": "Yıllık aidatın iki katı; tekrarda beş katı",
+     "m": "24"
+    },
+    {
+     "id": "5362-denetim-k5",
+     "deste": "sure",
+     "on": "Uzun süreli çıkarmanın sınırları?",
+     "arka": "Altı aydan iki yıla kadar",
+     "m": "24"
+    },
+    {
+     "id": "5362-denetim-k6",
+     "deste": "makam",
+     "on": "Organların görevine kim son verir?",
+     "arka": "Asliye hukuk mahkemesi",
+     "m": "52"
+    },
+    {
+     "id": "5362-denetim-k7",
+     "deste": "sure",
+     "on": "Hâkim men kararını ne zaman açıklar?",
+     "arka": "Kırk sekiz saat içinde",
+     "m": "52"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Disiplin sürecinin süreleri",
+    "olaylar": [
+     {
+      "ad": "Soruşturmaya başlama",
+      "sure": "En çok 1 ay",
+      "ayrinti": "Şikâyetin kurula gelmesinden sonra."
+     },
+     {
+      "ad": "Savunma",
+      "sure": "En az 7 gün",
+      "ayrinti": "Süresinde savunma yapmayan vazgeçmiş sayılır."
+     },
+     {
+      "ad": "Sonuçlandırma",
+      "sure": "En geç 3 ay",
+      "ayrinti": "Kurul kararını verir."
+     },
+     {
+      "ad": "Tebliğ",
+      "sure": "10 gün",
+      "ayrinti": "Ceza yazılı bildirilir."
+     },
+     {
+      "ad": "Dava",
+      "sure": "15 gün",
+      "ayrinti": "Yetkili idare mahkemesinde."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "7 gün savunma, 10 gün tebliğ, 15 gün dava."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Personeli denetçi, organı mahkeme."
+    }
+   ],
+   "tuzak": [
+    "Disiplin cezasına karşı yol ticaret mahkemesi değil, idare mahkemesidir.",
+    "Oda, kendi üyesine disiplin cezası veremez; yetki birliktedir."
+   ]
+  }
+ ]
+}

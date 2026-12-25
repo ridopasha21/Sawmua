@@ -1,0 +1,270 @@
+{
+ "id": "etiket",
+ "ad": "Fiyat Etiketi Yönetmeliği",
+ "kisa": "Fiyat Etiketi",
+ "belge": "7.5.19819",
+ "aciklama": "Etikette bulunacak bilgiler, tarife ve fiyat listesi, indirimli satış.",
+ "konular": [
+  {
+   "id": "etiket",
+   "ad": "Etiket, tarife ve indirimli satış",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "8",
+    "9",
+    "10",
+    "11",
+    "13"
+   ],
+   "amac": "Etikette bulunması gerekenleri, indirimli fiyatın nasıl gösterileceğini ve hizmet yerlerindeki fiyat listesini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Etikette ne yazar?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Üretim yeri, malı ayıran özellik, vergiler dâhil satış fiyatı, birim fiyatı ve fiyatın başladığı tarih yazılır. Dil Türkçedir.",
+      "İthal malda üretildiği ülkenin adı Türkçe yazılır. Türkiye’de üretilende yerli üretim işareti kullanılır."
+     ],
+     "ornek": "Çin’de üretilip Almanya’dan getirilen oyuncağın etiketinde üretim yeri olarak Çin yazılır."
+    },
+    {
+     "b": "Etiket gerekmeyen durumlar",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Fiyatı üzerinde basılı kitap, dergi ve gazetede, arttırmayla satılan mallarda etiket aranmaz.",
+      "Altın gibi borsada fiyatı belirlenen mallarda etiket konmayabilir, ama birim fiyat iş yerinde görünür olmalıdır."
+     ]
+    },
+    {
+     "b": "Kasa ile raf farklıysa",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Tüketicinin lehine olan fiyat uygulanır. Etiketin değiştirilmesinin unutulmuş olması sonucu değiştirmez."
+     ],
+     "ornek": "Rafta 80, kasada 95 lira görünen ürün 80 liradan satılır. Rafta 95, kasada 80 ise yine 80 lira ödenir."
+    },
+    {
+     "b": "İndirimli satış",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "İndirimden önceki fiyat ile indirimli fiyat birlikte gösterilir. Önceki fiyat, son on gündeki en düşük fiyattır; böylece fiyatı önce yükseltip sonra indirmek işe yaramaz.",
+      "Açılış ve devirde indirim en çok üç ay, tasfiyede en çok altı ay sürer."
+     ],
+     "ornek": "Ürün on gün içinde 100, sonra 140 liradan satılıp 90 liraya indirildiyse önceki fiyat olarak 140 değil 100 yazılır."
+    },
+    {
+     "b": "Lokanta ve kafe",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Fiyat listesi giriş kapısının önünde ve masalarda bulunur. Masada karekod kullanılabilir, ama isteyen tüketiciye liste ayrıca verilir.",
+      "Servis, masa ya da kuver adıyla ek ücret istenemez. Fiyatlar Türk Lirasıyla yazılır."
+     ],
+     "dikkat": "Listede olmayan ürün de aykırılık sayılır; sunulan bütün ürünler listede yer alır."
+    }
+   ],
+   "temel": [
+    "Perakende satılan her malda tüketicinin görebileceği bir etiket bulunur.",
+    "Etikette fiyat, vergiler dâhil ve Türk Lirası olarak yazılır.",
+    "Kasa ile etiket farklıysa tüketicinin lehine olan fiyat uygulanır."
+   ],
+   "sinav": [
+    "İthal malın etiketinde üretildiği ülke Türkçe yazılır (m.5).",
+    "Açık satılan malda yalnız birim fiyat yeterlidir (m.5).",
+    "İndirimde, önceki on gün içindeki en düşük fiyat esas alınır (m.11).",
+    "Açılış ve devir indirimi üç ayı, tasfiye indirimi altı ayı geçemez (m.11).",
+    "Lokanta ve kafede servis, masa ya da kuver ücreti istenemez (m.8).",
+    "Fiyat listesi karekodla gösterilebilir, isteyene ayrıca verilir (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Üretim yeri ülkedir, fabrika ya da ithalatçının adresi değildir (m.4)."
+    },
+    {
+     "m": "11",
+     "p": "Meyve ve sebze gibi çabuk bozulan mallarda ve hizmetlerde on gün kuralı değil, bir önceki fiyat esas alınır."
+    },
+    {
+     "m": "10",
+     "p": "Fiyat farkında satıcının hatası ya da iyi niyeti aranmaz."
+    },
+    {
+     "m": "6",
+     "p": "Üzerinde etiketteki bilgiler zaten basılıysa ya da mal arttırmayla satılıyorsa ayrıca etiket gerekmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Etikette neler var?",
+     "basliklar": [
+      "Bilgi",
+      "Ne zaman?"
+     ],
+     "satirlar": [
+      [
+       "Üretim yeri, ayırıcı özellik, satış ve birim fiyatı",
+       "Kural olarak her malda"
+      ],
+      [
+       "Fiyatın uygulanmaya başladığı tarih",
+       "Kural olarak her malda"
+      ],
+      [
+       "Yerli üretim işareti",
+       "Türkiye’de üretilen malda"
+      ],
+      [
+       "Depozito tutarı",
+       "Ambalaj depozitoluysa"
+      ]
+     ]
+    },
+    {
+     "ad": "İndirim süreleri",
+     "basliklar": [
+      "Neden",
+      "En çok"
+     ],
+     "satirlar": [
+      [
+       "Açılış, devir, adres değişikliği",
+       "3 ay"
+      ],
+      [
+       "Tasfiye",
+       "6 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "kasa fiyatı arasında fark olması durumunda tüketici lehine olan fiyat uygulanır",
+     "anlam": "Fiyat farkı."
+    },
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "malın üretildiği ülke isminin Türkçe yazılması zorunludur",
+     "anlam": "İthal mal."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "önceki on gün içinde uygulanan en düşük fiyatı esas alınır",
+     "anlam": "İndirim."
+    },
+    {
+     "m": "8",
+     "f": "6",
+     "alinti": "servis ücreti, masa ücreti, kuver ücreti ve benzeri herhangi bir isim altında ilave ödeme talep edilemez",
+     "anlam": "Lokanta."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "etiket-etiket-k1",
+     "deste": "kavram",
+     "on": "Etiket ile kasa farklıysa?",
+     "arka": "Tüketicinin lehine olan fiyat",
+     "m": "10"
+    },
+    {
+     "id": "etiket-etiket-k2",
+     "deste": "sure",
+     "on": "İndirimde geriye kaç gün bakılır?",
+     "arka": "On gün",
+     "m": "11"
+    },
+    {
+     "id": "etiket-etiket-k3",
+     "deste": "sure",
+     "on": "Tasfiye indirimi en çok ne kadar sürer?",
+     "arka": "Altı ay",
+     "m": "11"
+    },
+    {
+     "id": "etiket-etiket-k4",
+     "deste": "sure",
+     "on": "Açılış indirimi en çok ne kadar sürer?",
+     "arka": "Üç ay",
+     "m": "11"
+    },
+    {
+     "id": "etiket-etiket-k5",
+     "deste": "kavram",
+     "on": "Kafede kuver alınabilir mi?",
+     "arka": "Hayır",
+     "m": "8"
+    },
+    {
+     "id": "etiket-etiket-k6",
+     "deste": "makam",
+     "on": "Denetimi kimler yapar?",
+     "arka": "Bakanlık, belediyeler ve ilgili odalar",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "İndirimden önceki fiyat hangisi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Satılan, meyve ve sebze gibi çabuk bozulan mal ya da hizmet mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "İndirimli fiyattan bir önceki fiyat.",
+      "m": "11"
+     },
+     "c": {
+      "sonuc": "İndirimden önceki on gün içinde uygulanan en düşük fiyat.",
+      "m": "11"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10 gün, 3 ay, 6 ay."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Raf ucuzsa raf, kasa ucuzsa kasa."
+    }
+   ],
+   "tuzak": [
+    "“Tüketici lehine” her zaman etiket fiyatı demek değildir; kasa ucuzsa kasa uygulanır.",
+    "Karekod tek başına yetmez, isteyene liste verilir."
+   ]
+  }
+ ]
+}

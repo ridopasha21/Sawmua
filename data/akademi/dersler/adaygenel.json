@@ -1,0 +1,543 @@
+{
+ "id": "adaygenel",
+ "ad": "Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik (83/6061)",
+ "kisa": "Aday Memur Eğitimi (Genel)",
+ "belge": "3.5.836061",
+ "aciklama": "Bütün kamu kurumlarında aday memurun temel eğitimi, hazırlayıcı eğitimi, stajı ve sınavları.",
+ "konular": [
+  {
+   "id": "egitim",
+   "ad": "Adaylık ve üç eğitim dönemi",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "8",
+    "31"
+   ],
+   "amac": "Üç eğitim döneminin sırasını, süresini ve içeriğini ayırmak.",
+   "anlatim": [
+    {
+     "b": "Aday memur kimdir?",
+     "m": [
+      "1",
+      "2",
+      "3"
+     ],
+     "p": [
+      "Devlet memurluğuna ilk kez atanan kişi önce adaydır. Adaylık en az bir, en çok iki yıl sürer.",
+      "Aday; temel eğitim, hazırlayıcı eğitim ve stajın her birinde başarılı olursa asli memur olur."
+     ]
+    },
+    {
+     "b": "Temel eğitim",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Bütün memurların bilmesi gereken konular anlatılır: Atatürk ilkeleri, Anayasa, devlet teşkilatı, 657 sayılı Kanun, yazışma, gizlilik, insan hakları gibi.",
+      "Süre 10 günden az, 2 aydan çok olamaz."
+     ],
+     "ornek": "Mühendis de sekreter de aynı konuları görür; anlatımın düzeyi öğrenim durumuna göre ayarlanır."
+    },
+    {
+     "b": "Hazırlayıcı eğitim",
+     "m": [
+      "4",
+      "5",
+      "31"
+     ],
+     "p": [
+      "Kurumun görevi, teşkilatı ve mevzuatı ile adayın kendi işi öğretilir. Süre 1 ay ile 3 ay arasındadır.",
+      "Temel eğitimin yapıldığı kurumda verilir."
+     ]
+    },
+    {
+     "b": "Staj",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Öğrenilenler görevde uygulanır. Süre en az 2 aydır ve adaylık bitmeden tamamlanır. Göreviyle ilgili olarak başka kurumda da yapılabilir."
+     ],
+     "ornek": "Gümrük idaresine atanan aday stajının bir bölümünü işiyle ilgili başka bir kurumda yapabilir."
+    },
+    {
+     "b": "Programı kim hazırlar?",
+     "m": [
+      "6",
+      "8"
+     ],
+     "p": [
+      "Temel eğitim programını Temel Eğitim Kurulu, hazırlayıcı eğitim ve staj programını kurumun kendisi hazırlar.",
+      "Kurum, dört temel konunun süresini kısaltamaz."
+     ],
+     "dikkat": "Yönetmelikte eski Devlet Personel Dairesinin adı geçer; metin 1983 tarihlidir. Sınavda kurumun bugünkü adı değil, kuralın kendisi önemlidir."
+    }
+   ],
+   "temel": [
+    "Aday memur sırasıyla temel eğitim, hazırlayıcı eğitim ve staj görür.",
+    "Temel eğitim bütün memurlar için ortaktır; öbürleri göreve özeldir.",
+    "Adaylık süresi bir yıldan az, iki yıldan çok olamaz."
+   ],
+   "sinav": [
+    "Temel eğitim 10 gün ile 2 ay arasındadır (m.4).",
+    "Hazırlayıcı eğitim 1 ay ile 3 ay arasındadır (m.4).",
+    "Staj en az 2 aydır ve adaylık süresi içinde biter (m.4).",
+    "Sınavlar eğitim sürelerine dahildir (m.4).",
+    "Staj başka bir kurumda da yaptırılabilir (m.4).",
+    "Dört konunun temel eğitimdeki süresi kısaltılamaz (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Sıra önemlidir: önce her memurun bilmesi gereken ortak bilgi, sonra kendi işinin bilgisi, en son uygulama gelir."
+    },
+    {
+     "m": "6",
+     "p": "Atatürk ilkeleri, 657 sayılı Kanun, inkılap tarihi ve millî güvenlik bilgileri memurluğun ortak temeli sayıldığından kurum bunların süresini kısaltamaz."
+    },
+    {
+     "m": "5",
+     "p": "Staj konularını Yönetmelik saymaz; işin içinde öğrenileceği için her kurum kendisi belirler."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç dönem",
+     "basliklar": [
+      "Dönem",
+      "Süre",
+      "İçerik"
+     ],
+     "satirlar": [
+      [
+       "Temel eğitim",
+       "10 gün - 2 ay",
+       "Memurların ortak bilgileri"
+      ],
+      [
+       "Hazırlayıcı eğitim",
+       "1 ay - 3 ay",
+       "Kurum, sınıf ve görev bilgisi"
+      ],
+      [
+       "Staj",
+       "En az 2 ay",
+       "Görevde uygulama"
+      ]
+     ]
+    },
+    {
+     "ad": "Süresi kısaltılamayan konular",
+     "basliklar": [
+      "Konu"
+     ],
+     "satirlar": [
+      [
+       "Atatürk ilkeleri"
+      ],
+      [
+       "657 sayılı Devlet Memurları Kanunu"
+      ],
+      [
+       "İnkılap tarihi"
+      ],
+      [
+       "Millî güvenlik bilgileri"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "Bu eğitimin süresi on günden az iki aydan çok olamaz",
+     "anlam": "Temel."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "Hazırlayıcı eğitim bir aydan az 3 aydan çok olamaz",
+     "anlam": "Hazırlayıcı."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "Staj iki aydan az olmamak kaydıyla adaylık süresi içinde tamamlanır",
+     "anlam": "Staj."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "birbirini takip eden sıra içinde devam eder",
+     "anlam": "Sıra."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "adaygenel-egitim-k1",
+     "deste": "sure",
+     "on": "Temel eğitim ne kadar sürer?",
+     "arka": "10 günden az, 2 aydan çok olamaz",
+     "m": "4"
+    },
+    {
+     "id": "adaygenel-egitim-k2",
+     "deste": "sure",
+     "on": "Hazırlayıcı eğitim ne kadar sürer?",
+     "arka": "1 aydan az, 3 aydan çok olamaz",
+     "m": "4"
+    },
+    {
+     "id": "adaygenel-egitim-k3",
+     "deste": "sure",
+     "on": "Staj en az ne kadardır?",
+     "arka": "2 ay",
+     "m": "4"
+    },
+    {
+     "id": "adaygenel-egitim-k4",
+     "deste": "kavram",
+     "on": "Ortak memur bilgileri hangi eğitimde verilir?",
+     "arka": "Temel eğitimde",
+     "m": "3"
+    },
+    {
+     "id": "adaygenel-egitim-k5",
+     "deste": "kavram",
+     "on": "Staj konularını kim belirler?",
+     "arka": "İlgili kurum",
+     "m": "5"
+    },
+    {
+     "id": "adaygenel-egitim-k6",
+     "deste": "sure",
+     "on": "Adaylık süresi nedir?",
+     "arka": "1 yıldan az, 2 yıldan çok olamaz",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Adaylıktan asli memurluğa",
+    "adimlar": [
+     {
+      "ad": "Atama",
+      "ayrinti": "Adaylık başlar"
+     },
+     {
+      "ad": "Temel eğitim",
+      "ayrinti": "10 gün - 2 ay"
+     },
+     {
+      "ad": "Hazırlayıcı eğitim",
+      "ayrinti": "1 - 3 ay"
+     },
+     {
+      "ad": "Staj",
+      "ayrinti": "En az 2 ay"
+     },
+     {
+      "ad": "Asli memurluk",
+      "ayrinti": "Hepsinde başarı gerekir"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Önce memurluğu, sonra kurumunu, sonra masanı öğren."
+    },
+    {
+     "tip": "sayı",
+     "metin": "10 gün-2 ay, 1-3 ay, en az 2 ay."
+    }
+   ],
+   "tuzak": [
+    "Stajın alt sınırı vardır; ayrı bir üst sınır yazılmamış, adaylık süresiyle sınırlanmıştır.",
+    "Sınav günleri eğitim süresine eklenmez, içindedir.",
+    "Temel eğitim öğrenim durumuna göre düzenlenir ama konuları ortaktır."
+   ]
+  },
+  {
+   "id": "sinav",
+   "ad": "Sınav, itiraz ve başarısızlık",
+   "dk": 20,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "20",
+    "22",
+    "25",
+    "28"
+   ],
+   "amac": "Başarı puanını, itiraz sürelerini ve başarısızlığın sonucunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Sorular nereden gelir?",
+     "m": [
+      "9",
+      "11"
+     ],
+     "p": [
+      "Temel eğitim için en az 100 soruluk bir havuz hazırlanır ve adaylara önceden verilir. Sınavda sorular bu havuzdan adayların önünde kura ile seçilir.",
+      "Hazırlayıcı eğitim ve staj sorularını kurum hazırlar."
+     ]
+    },
+    {
+     "b": "Sınav nasıl yapılır?",
+     "m": [
+      "10",
+      "22"
+     ],
+     "p": [
+      "Test, uzun cevaplı ya da uygulamalı olabilir. Kâğıtların köşesi kapalıdır. Sınavı en az üç kişilik Eğitim ve Sınav Yürütme Komisyonu yapar ve değerlendirir."
+     ]
+    },
+    {
+     "b": "Puan",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "100 üzerinden 60 alan başarılıdır. Buçuk yukarı tamamlanır. Başarısız kâğıt yeniden okunur.",
+      "Staj, staj değerlendirme belgesiyle değerlendirilir."
+     ],
+     "ornek": "59,5 alan adayın puanı 60 olur ve aday başarılı sayılır."
+    },
+    {
+     "b": "İlan ve itiraz",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Sonuç 2 gün içinde ilan edilir. Aday, duyurudan sonra 2 gün içinde dilekçeyle itiraz edebilir. Komisyon 10 gün içinde kesin karar verir."
+     ],
+     "ornek": "İtiraz eden aday, yanıtı beklerken hazırlayıcı eğitime katılmayı sürdürür."
+    },
+    {
+     "b": "Sınava girmemek ve iptal",
+     "m": [
+      "15",
+      "16",
+      "17",
+      "20"
+     ],
+     "p": [
+      "Sağlık nedeni dışında girmeyen, geç kalan ya da kopya çeken başarısız sayılır. Hastalanan aday sonra sınava alınır.",
+      "Sorular önceden görülmüş ya da çalınmışsa sınavı Merkezi Eğitim Yönetme Kurulu iptal eder."
+     ]
+    },
+    {
+     "b": "Başarısızlığın sonucu",
+     "m": [
+      "25",
+      "28"
+     ],
+     "p": [
+      "Üç dönemden birinde başarısız olduğu için görevine son verilen kişi üç yıl memurluğa alınmaz. Sağlık nedeniyle ayrılana bu uygulanmaz."
+     ],
+     "dikkat": "657 sayılı Kanun da aynı üç yıllık yasağı öngörür."
+    }
+   ],
+   "temel": [
+    "Temel ve hazırlayıcı eğitim 100 puan üzerinden değerlendirilir; 60 alan başarılıdır.",
+    "Sonuçlar iki gün içinde ilan edilir, itiraz süresi de iki gündür.",
+    "Herhangi bir dönemde başarısız olup ilişiği kesilen kişi üç yıl memur olamaz."
+   ],
+   "sinav": [
+    "Buçuklu puan bir üst tam puana tamamlanır (m.12).",
+    "Başarısız adayın kâğıdı bir kez daha okunur (m.12).",
+    "Komisyon itirazı 10 gün içinde yanıtlar; karar kesindir (m.14).",
+    "İtiraz sonuçlanana kadar aday sonraki eğitime devam eder (m.14).",
+    "Sağlık nedeni dışında sınava girmeyen başarısız sayılır (m.15).",
+    "Sınavı Eğitim ve Sınav Yürütme Komisyonu yapar; iptal Merkezi Eğitim Yönetme Kurulunundur (m.17, 22)."
+   ],
+   "analiz": [
+    {
+     "m": "11",
+     "p": "Temel eğitim soruları adaylara önceden verilen soru havuzundan, adayların önünde kura ile seçilir. Böylece sınav herkes için açık olur."
+    },
+    {
+     "m": "14",
+     "p": "İtiraz süresince eğitimin sürmesi, haklı çıkan adayın zaman yitirmesini önler."
+    },
+    {
+     "m": "25",
+     "p": "Üç yıl kuralı sağlık nedeniyle ayrılanlara uygulanmaz; çünkü ortada başarısızlık yoktur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sınav takvimi",
+     "basliklar": [
+      "Adım",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Sonucun ilanı",
+       "Sınav gününden sonra 2 gün"
+      ],
+      [
+       "İtiraz",
+       "Duyurudan sonra 2 gün"
+      ],
+      [
+       "İtiraza yanıt",
+       "10 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Hangisi kaç yıl saklanır?",
+     "basliklar": [
+      "Belge",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Cevap anahtarı ve kâğıtları",
+       "1 yıl"
+      ],
+      [
+       "Tutanak ve değerlendirme fişi",
+       "2 yıl"
+      ],
+      [
+       "Dava açılan dosya",
+       "Dava bitene kadar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "60 ve daha yukarı puan alanlar başarılı sayılır",
+     "anlam": "Puan."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "iki gün içinde dilekçe ile Eğitim ve Sınav Yürütme Komisyonu Başkanlığına yapılır",
+     "anlam": "İtiraz."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "Komisyon, dilekçelere on gün içinde cevap vermek zorundadır",
+     "anlam": "Yanıt."
+    },
+    {
+     "m": "25",
+     "f": "",
+     "alinti": "üç yıl süreyle Devlet memurluğuna alınmazlar",
+     "anlam": "Sonuç."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "adaygenel-sinav-k1",
+     "deste": "sayi",
+     "on": "Başarı puanı kaçtır?",
+     "arka": "60",
+     "m": "12"
+    },
+    {
+     "id": "adaygenel-sinav-k2",
+     "deste": "sure",
+     "on": "İtiraz süresi nedir?",
+     "arka": "2 gün",
+     "m": "14"
+    },
+    {
+     "id": "adaygenel-sinav-k3",
+     "deste": "sure",
+     "on": "Komisyon ne zamana kadar yanıt verir?",
+     "arka": "10 gün",
+     "m": "14"
+    },
+    {
+     "id": "adaygenel-sinav-k4",
+     "deste": "sure",
+     "on": "Başarısız olup ayrılan kaç yıl memur olamaz?",
+     "arka": "3 yıl",
+     "m": "25"
+    },
+    {
+     "id": "adaygenel-sinav-k5",
+     "deste": "makam",
+     "on": "Sınavları kim iptal eder?",
+     "arka": "Merkezi Eğitim Yönetme Kurulu",
+     "m": "17"
+    },
+    {
+     "id": "adaygenel-sinav-k6",
+     "deste": "sure",
+     "on": "Sınav tutanakları kaç yıl saklanır?",
+     "arka": "2 yıl",
+     "m": "28"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Sınavdan sonra",
+    "olaylar": [
+     {
+      "tarih": "Sınav günü",
+      "ad": "Kâğıtlar toplanır",
+      "ayrinti": "Tutanak düzenlenir"
+     },
+     {
+      "tarih": "2 gün içinde",
+      "ad": "Sonuç ilan edilir",
+      "ayrinti": "Başarısıza yazılı bildirilir"
+     },
+     {
+      "tarih": "Sonraki 2 gün",
+      "ad": "İtiraz",
+      "ayrinti": "Komisyon başkanlığına dilekçe"
+     },
+     {
+      "tarih": "10 gün içinde",
+      "ad": "Yanıt",
+      "ayrinti": "Kesin karar"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "İlan 2, itiraz 2, yanıt 10."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "59,5 da kurtarır: buçuk yukarı yuvarlanır."
+    }
+   ],
+   "tuzak": [
+    "Sınavı iptal eden kurul ile sınavı yapan komisyon farklıdır.",
+    "İtiraz dilekçesi mahkemeye değil komisyona verilir.",
+    "Cevap kâğıdı 1 yıl, tutanak 2 yıl saklanır."
+   ]
+  }
+ ]
+}

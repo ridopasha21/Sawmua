@@ -1,0 +1,513 @@
+{
+ "id": "gizlilik",
+ "ad": "Gizlilik Dereceli Belgelerde Uygulanacak Usul ve Esaslar Hakkında Yönetmelik",
+ "kisa": "Gizlilik Dereceli Belgeler",
+ "belge": "21.5.5529",
+ "aciklama": "Gizlilik dereceleri, yetkili makamlar, hazırlama, gönderme, saklama ve ihlal.",
+ "konular": [
+  {
+   "id": "derece",
+   "ad": "Gizlilik dereceleri",
+   "dk": 15,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "29",
+    "30"
+   ],
+   "amac": "Üç gizlilik derecesini ayırt etmeyi, dereceyi kimin verdiğini ve belgenin nasıl işaretlendiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden derece verilir?",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "Bazı belgelerin yetkisiz kişilerin eline geçmesi Devlete, kuruma ya da bir kişiye zarar verir. Derece, belgeyi görenin nasıl davranacağını bildirir.",
+      "Üç derece vardır. Çok Gizli, millî güvenliğe önemli derecede zarar verebilecek belge içindir. Gizli, Devletin menfaatlerine zarar verebilecek belge içindir. Hizmete Özel ise idari işe, kişiye ya da soruşturmaya zarar verebilecek belgede kullanılır."
+     ],
+     "ornek": "Süren bir idari soruşturmanın yazısı açığa çıkarsa soruşturma zarar görebilir. Böyle bir belge Hizmete Özel derecesi alabilir."
+    },
+    {
+     "b": "Kim verir, nasıl yazılır?",
+     "m": [
+      "5",
+      "8"
+     ],
+     "p": [
+      "Çok Gizli derecesini üst yönetici, Gizli derecesini birim yöneticisi verir. İkisi de bu yetkiyi olurla alt yöneticilere devredebilir. Hizmete Özel derecesini alt birim yöneticisi de verebilir.",
+      "Derece her sayfanın üst ve alt kenarının ortasına, kırmızı ve büyük harflerle yazılır."
+     ]
+    },
+    {
+     "b": "Doğru dereceyi seçmek",
+     "m": [
+      "5",
+      "29"
+     ],
+     "p": [
+      "Belgeye içerdiği bilgiden yüksek ya da düşük derece verilmez. Her yazıya yüksek derece verilirse işler yavaşlar ve derecenin anlamı kalmaz.",
+      "Tek başına düşük dereceli belgeler birleştiğinde daha önemli bir bilgi ortaya çıkabilir. O zaman bütününe daha yüksek derece verilir."
+     ],
+     "dikkat": "Başka idareden gelen belgenin derecesi yanlış görünüyorsa değiştirmek yerine sahibi idare uyarılır."
+    },
+    {
+     "b": "Süre ve komisyon",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Belgeye baştan bir tarih ya da olay konabilir. O gün gelince gizlilik, komisyon beklenmeden kalkar ya da düşer.",
+      "Süresi olmayan belgede komisyon karar verir. Komisyon üç kişiliktir ve oy çokluğuyla karar alır. Çok Gizli belgelerin komisyonu iki yılda bir, sonu çift rakamla biten yılın ocak ayında toplanır."
+     ],
+     "ornek": "Çok Gizli belge komisyonunun olağan toplantısı Ocak 2028’dedir; 2027’de olağan toplantı yoktur."
+    }
+   ],
+   "temel": [
+    "Üç derece vardır: Çok Gizli, Gizli, Hizmete Özel.",
+    "Belgeyi yalnız görevi gereği bilmesi gereken kişi görür.",
+    "Belgeye içeriğinden yüksek ya da düşük derece verilmez."
+   ],
+   "sinav": [
+    "Çok Gizli derecesini üst yönetici verir (m.5).",
+    "Gizli derecesini birim yöneticisi verir (m.5).",
+    "Hizmete Özel derecesini birim ya da alt birim yöneticisi verir (m.5).",
+    "Derece her sayfanın üst ve alt ortasına kırmızı, büyük harfle yazılır (m.8).",
+    "Çok Gizli ve Gizli belgede çalışana güvenlik soruşturması ile arşiv araştırması birlikte yapılır (m.10).",
+    "Çok Gizli belgenin komisyonu sonu çift rakamla biten yılların ocak ayında toplanır (m.7).",
+    "Komisyonlar üç kişiden oluşur ve oy çokluğuyla karar verir (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Ölçü, belge açığa çıkınca doğacak zarardır. Zarar büyüdükçe derece yükselir."
+    },
+    {
+     "m": "5",
+     "p": "Tek tek düşük dereceli olan belgeler bir araya gelince daha yüksek derece gerekebilir."
+    },
+    {
+     "m": "6",
+     "p": "Belgeye baştan süre konabilir. Süre dolunca komisyon kararı beklenmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç derece",
+     "basliklar": [
+      "Derece",
+      "Zarar",
+      "Dereceyi veren"
+     ],
+     "satirlar": [
+      [
+       "Çok Gizli",
+       "Millî güvenliğe önemli derecede zarar",
+       "Üst yönetici"
+      ],
+      [
+       "Gizli",
+       "Devletin menfaatlerine zarar",
+       "Birim yöneticisi"
+      ],
+      [
+       "Hizmete Özel",
+       "İdari faaliyete, kişiye ya da soruşturmaya zarar",
+       "Birim ya da alt birim yöneticisi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "Çok Gizli, Gizli ve Hizmete Özel olmak üzere üç adet millî gizlilik derecesi bulunur",
+     "anlam": "Dereceler."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "Çok Gizli gizlilik derecesini vermeye idarenin üst yöneticisi yetkilidir",
+     "anlam": "Yetki."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "tamamı büyük harflerle kırmızı renkli olarak işaretlenir",
+     "anlam": "İşaret."
+    },
+    {
+     "m": "29",
+     "f": "1",
+     "alinti": "içerdiği bilginin niteliğinden daha yüksek veya daha düşük gizlilik derecesi verilmez",
+     "anlam": "Ölçülülük."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gizlilik-derece-k1",
+     "deste": "sayi",
+     "on": "Kaç millî gizlilik derecesi vardır?",
+     "arka": "Üç",
+     "m": "4"
+    },
+    {
+     "id": "gizlilik-derece-k2",
+     "deste": "makam",
+     "on": "Çok Gizli derecesini kim verir?",
+     "arka": "Üst yönetici",
+     "m": "5"
+    },
+    {
+     "id": "gizlilik-derece-k3",
+     "deste": "makam",
+     "on": "Gizli derecesini kim verir?",
+     "arka": "Birim yöneticisi",
+     "m": "5"
+    },
+    {
+     "id": "gizlilik-derece-k4",
+     "deste": "kavram",
+     "on": "Bilmesi gereken ilkesi nedir?",
+     "arka": "Belgeyi yalnız görevi gerektirenin görmesi",
+     "m": "3"
+    },
+    {
+     "id": "gizlilik-derece-k5",
+     "deste": "kavram",
+     "on": "Derece hangi renkle yazılır?",
+     "arka": "Kırmızı",
+     "m": "8"
+    },
+    {
+     "id": "gizlilik-derece-k6",
+     "deste": "sayi",
+     "on": "Değerlendirme komisyonu kaç kişidir?",
+     "arka": "Üç",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Gizlilik basamakları",
+    "katlar": [
+     {
+      "ad": "Çok Gizli",
+      "ayrinti": "Devletin güvenliğine önemli derecede zarar."
+     },
+     {
+      "ad": "Gizli",
+      "ayrinti": "Devletin menfaatlerine zarar."
+     },
+     {
+      "ad": "Hizmete Özel",
+      "ayrinti": "İdari işe, kişiye ya da soruşturmaya zarar."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Derece yükseldikçe imza da yukarı çıkar."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 derece, 3 kişilik komisyon."
+    }
+   ],
+   "tuzak": [
+    "“Özel” adında ayrı bir gizlilik derecesi yoktur.",
+    "Her yazıya gizlilik derecesi vermek doğru değildir."
+   ]
+  },
+  {
+   "id": "islem",
+   "ad": "Gizli belgede işlemler",
+   "dk": 20,
+   "maddeler": [
+    "11",
+    "14",
+    "17",
+    "18",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "26",
+    "27"
+   ],
+   "amac": "Gizlilik dereceli belgenin nerede hazırlandığını, nasıl gönderildiğini, saklandığını ve sayıldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Çok Gizli belge ve büro",
+     "m": [
+      "11",
+      "14",
+      "17"
+     ],
+     "p": [
+      "Çok Gizli belgenin kaydı, gönderilmesi, saklanması için ayrı bir büro kurulur. Belge bu büroda ya da büronun denetimindeki odada hazırlanır.",
+      "İnceleyen personel belgeyi aynı gün geri verir. Çalışma uzun sürecekse üst yöneticiden ya da birim yöneticisinden olur alınır; süre on beş günü aşamaz. Belgeler her yıl ocakta sayılır."
+     ],
+     "ornek": "Büro dışında on gün çalışacak personel önce olur alır ve belgeyi kilitli dolapta ya da çelik kasada saklar."
+    },
+    {
+     "b": "Gizli belge",
+     "m": [
+      "22",
+      "23",
+      "24",
+      "26"
+     ],
+     "p": [
+      "Gizli belge kâğıt üzerinde, ağa bağlı olmayan cihazda hazırlanır. Kilitli dolapta ya da güvenli odada saklanır.",
+      "İki zarfla gönderilir. Derece yalnız iç zarfta yazılır; dıştan bakan belgenin gizli olduğunu anlamamalıdır. Zorunlu durumda PTT kullanılabilir. Çoğaltmaya birim yöneticisi izin verir."
+     ],
+     "dikkat": "Dış zarfa gizlilik derecesi yazılması kuralın amacına aykırıdır."
+    },
+    {
+     "b": "Hizmete Özel belge",
+     "m": [
+      "22",
+      "23",
+      "24"
+     ],
+     "p": [
+      "Hizmete Özel belge kural olarak elektronik ortamda hazırlanır, elektronik imzalanır ve şifrelenerek iletilir. Belge sisteminde yalnız yetki verilen personel görür.",
+      "Elektronik iletim olanaksızsa ya da belge kişiye özelse fiziksel ortamda gönderilir."
+     ]
+    },
+    {
+     "b": "İhlal ve imha",
+     "m": [
+      "20",
+      "21"
+     ],
+     "p": [
+      "Belgenin güvenliği ihlal edilirse üç kişilik araştırma komisyonu kurulur. Sayım dışında saptanan ihlalde çalışma on iş gününde biter. Sorumlular hakkında soruşturma için işlem yapılır.",
+      "Çok Gizli belgenin imhasına komisyon karar verir. Belge, yeniden birleştirilemeyecek biçimde yok edilir ve tutanak tutulur."
+     ]
+    }
+   ],
+   "temel": [
+    "Çok Gizli belgenin işlemlerini özel büro yürütür.",
+    "Gizli belge kâğıt üzerinde, Hizmete Özel belge elektronik ortamda hazırlanır.",
+    "Güvenlik ihlalinde araştırma komisyonu kurulur."
+   ],
+   "sinav": [
+    "Çok Gizli belge kural olarak aynı gün büroya geri verilir (m.17).",
+    "Uzun çalışmada olurla en fazla on beş gün büro dışında tutulabilir (m.17).",
+    "Çok Gizli belgeler her yıl ocak ayında sayılır (m.17).",
+    "Gizli belge iç içe iki zarfla gönderilir (m.24).",
+    "Ülke dışına Gizli belge diplomatik kuryeyle gider (m.24).",
+    "Gizli belge birim yöneticisinin izniyle çoğaltılır (m.26).",
+    "Sayım dışındaki ihlal on iş gününde araştırılır (m.21)."
+   ],
+   "analiz": [
+    {
+     "m": "21",
+     "p": "Sayımda bulunan ihlalde sonuç yirmi iş günü içinde bildirilir; komisyonda büro personeli yer almaz."
+    },
+    {
+     "m": "23",
+     "p": "Olağanüstü durumda Hizmete Özel belge de kâğıt üzerinde hazırlanır."
+    },
+    {
+     "m": "20",
+     "p": "Belge korunamayacak ve ele geçirilecekse görevli onu imha eder."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Gizli ve Hizmete Özel karşılaştırması",
+     "basliklar": [
+      "Konu",
+      "Gizli",
+      "Hizmete Özel"
+     ],
+     "satirlar": [
+      [
+       "Hazırlama",
+       "Fiziksel ortam",
+       "Elektronik ortam"
+      ],
+      [
+       "Gönderme",
+       "Çift zarf, görevli eliyle",
+       "Şifrelenerek elektronik"
+      ],
+      [
+       "Saklama",
+       "Kilitli dolap ya da güvenli oda",
+       "Belge sisteminde şifreli"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Çok Gizli belgeyi büroya iade",
+       "Kural olarak aynı gün"
+      ],
+      [
+       "Uzun çalışma",
+       "En fazla 15 gün"
+      ],
+      [
+       "Sayım yazısına cevap",
+       "15 gün"
+      ],
+      [
+       "Sayım dışı ihlalin araştırılması",
+       "10 iş günü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "17",
+     "f": "3",
+     "alinti": "en fazla on beş gün süreyle",
+     "anlam": "İnceleme."
+    },
+    {
+     "m": "24",
+     "f": "1",
+     "alinti": "Gizli belge iç içe çift zarf yapılarak muhatabına gönderilir",
+     "anlam": "Zarf."
+    },
+    {
+     "m": "23",
+     "f": "1",
+     "alinti": "Hizmete Özel belgenin ise elektronik ortamda hazırlanması esastır",
+     "anlam": "Ortam."
+    },
+    {
+     "m": "21",
+     "f": "2",
+     "alinti": "on iş günü içinde çalışmalar tamamlanır",
+     "anlam": "İhlal."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gizlilik-islem-k1",
+     "deste": "sure",
+     "on": "Çok Gizli belge uzun çalışmada en çok kaç gün tutulur?",
+     "arka": "On beş",
+     "m": "17"
+    },
+    {
+     "id": "gizlilik-islem-k2",
+     "deste": "sure",
+     "on": "Çok Gizli belgeler ne zaman sayılır?",
+     "arka": "Her yıl ocak ayında",
+     "m": "17"
+    },
+    {
+     "id": "gizlilik-islem-k3",
+     "deste": "kavram",
+     "on": "Gizli belge kaç zarfla gönderilir?",
+     "arka": "İki",
+     "m": "24"
+    },
+    {
+     "id": "gizlilik-islem-k4",
+     "deste": "kavram",
+     "on": "Hizmete Özel belge hangi ortamda hazırlanır?",
+     "arka": "Elektronik ortamda",
+     "m": "23"
+    },
+    {
+     "id": "gizlilik-islem-k5",
+     "deste": "makam",
+     "on": "Gizli belgenin çoğaltılmasına kim izin verir?",
+     "arka": "Birim yöneticisi",
+     "m": "26"
+    },
+    {
+     "id": "gizlilik-islem-k6",
+     "deste": "sayi",
+     "on": "Araştırma komisyonu kaç kişidir?",
+     "arka": "Üç",
+     "m": "21"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu belge nasıl gönderilir?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Belgenin derecesi nedir?",
+      "secenek": [
+       [
+        "Gizli",
+        "b"
+       ],
+       [
+        "Hizmete Özel",
+        "h"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Ülke dışına mı gidiyor?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Diplomatik kuryeyle gönderilir.",
+      "m": "24"
+     },
+     "c": {
+      "sonuc": "Çift zarfla, idarenin görevlisiyle; zorunlu halde PTT ile gönderilir.",
+      "m": "24"
+     },
+     "h": {
+      "sonuc": "Elektronik imzalanır, şifrelenir ve elektronik iletilir.",
+      "m": "24"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Gizli kâğıtta, Hizmete Özel ekranda."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 gün inceleme, 10 iş günü ihlal araştırması, 2 zarf."
+    }
+   ],
+   "tuzak": [
+    "Çok Gizli belge masada bırakılıp ertesi gün devam edilmez; olur gerekir.",
+    "Gizli belge elektronik ortamda hazırlanmaz."
+   ]
+  }
+ ]
+}

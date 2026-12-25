@@ -18,6 +18,56 @@
     "11"
    ],
    "amac": "5018 sayılı Kanun’un kelimelerini, Hazine birliğini ve kimin kime hesap verdiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kanunun ana düşüncesi",
+     "m": [
+      "1",
+      "5"
+     ],
+     "p": [
+      "Kamu parası kimsenin kendi parası değildir; kullanan kişi emanet kullanır. 5018 bu emaneti üç ölçüyle değerlendirir. Etkili olmak hedefe ulaşmak, ekonomik olmak ihtiyacı uygun maliyetle karşılamak, verimli olmak eldeki kaynaktan en çok sonucu almaktır.",
+      "Bu üç ölçünün işe yaraması için iki güvence gerekir. Biri hesap verebilirlik, öteki saydamlıktır. Kanunun kalan bölümleri bu iki güvenceyi kuran kurallardır: bütçe, harcama, muhasebe, raporlama ve kontrol."
+     ],
+     "ornek": "Kurum on yazıcı aldı ve üçü depoda kullanılmadan duruyor. Ucuza alınmış olsa bile alım etkili sayılmaz, çünkü ihtiyacı karşılamamıştır."
+    },
+    {
+     "b": "Hazine birliği",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Her daire kendi kasasını kursaydı Devlet toplam parasını göremez, bir yerde para dururken başka yerde borçlanırdı. Bu yüzden merkezî yönetimin para işleri Hazine birliğini sağlayacak biçimde yürütülür.",
+      "En katı kural genel bütçeli idareler içindir. Bunların bütün gelirleri Hazine veznesine girer, giderleri oradan ödenir; ayrı vezne açamazlar. Genel bütçeli idareler Kanuna ekli (I) sayılı cetveldedir."
+     ],
+     "ornek": "Bakanlığa bağlı bir taşra birimi, tahsil ettiği parayı kendi giderleri için ayrı kasada tutamaz. Gelir Hazineye girer, gider ayrıca bütçeden ödenir.",
+     "dikkat": "“Özel vezne açamaz” cümlesinin öznesi (I) sayılı cetveldeki idarelerdir."
+    },
+    {
+     "b": "Saydamlık ve hesap verme farkı",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "İkisi kardeş ama aynı değildir. Saydamlıkta bilgi kamuoyuna açılır; vatandaş sormadan da görebilir. Hesap vermede ise görevli, yetkili merciin karşısında yaptığını açıklar ve sorumluluk taşır.",
+      "Saydamlık için görevlerin açık tanımlanması, plan ve bütçelerin erişilebilir olması, teşvik ve desteklerin en geç yıllık dönemlerle açıklanması ve standart muhasebe gerekir. Hesap verme ise yalnız harcayanı değil, geliri toplayanı, kaydedeni ve raporlayanı da kapsar."
+     ],
+     "ornek": "Vergiyi eksik tahakkuk ettiren memur para harcamamıştır. Ama kaynağın elde edilmesinde görevli olduğu için o da hesap verme sorumluluğu altındadır."
+    },
+    {
+     "b": "Üst yönetici",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Bakanlıkta en üst yönetici, il özel idaresinde vali, belediyede belediye başkanı üst yöneticidir. Kaynağın iyi kullanılmasını ve mali yönetim sisteminin işlemesini gözetir.",
+      "Sorumluluğu Bakana, mahalli idarede ise meclise karşıdır. Her işi kendisi yapmaz; harcama yetkilileri, mali hizmetler birimi ve iç denetçiler aracılığıyla çalışır."
+     ],
+     "ornek": "Belediye başkanı bütçe uygulamasından kime karşı sorumludur? Belediye meclisine. Bakan cevabı burada yanlıştır.",
+     "dikkat": "Belediye meclisi başkanı ya da genel sekreter değil, belediye başkanı üst yöneticidir."
+    }
+   ],
    "temel": [
     "Devletin parası hepimizin parasıdır. Bu Kanun o paranın nasıl toplanıp nasıl harcanacağını söyler.",
     "Üç kelime hep yan yana durur: etkili, ekonomik, verimli. Yani doğru işi, az parayla, iyi sonuçla yapmak.",
@@ -217,6 +267,72 @@
     "24"
    ],
    "amac": "Bütçenin takvimini, süreleri ve ödenek oranlarını karıştırmadan bilmek.",
+   "anlatim": [
+    {
+     "b": "Bütçe ilkelerini anlamak",
+     "m": [
+      "13",
+      "15"
+     ],
+     "p": [
+      "Bütçe yalnız bir tablo değil, Meclisin idareye verdiği harcama iznidir. Bu nedenle ait olduğu yıl başlamadan kabul edilmesi beklenir.",
+      "Gayrisafilik ilkesi, gelirin ve giderin tam yazılmasıdır. Birbirinden düşülüp yalnız fark yazılsaydı Meclis ne kadar toplandığını ve ne kadar harcandığını göremezdi. Ayrıca belirli gelirler kural olarak belirli giderlere bağlanmaz; bütün gelir havuza girer, öncelik havuzdan belirlenir.",
+      "Bütçe izleyen iki yılın tahminiyle birlikte görüşülür. Böylece bugünkü kararın yarına yükü de görülür."
+     ],
+     "ornek": "Bir idare 10 milyon gelir topladı, bunun için 2 milyon harcadı. Bütçede 8 milyon gelir değil, 10 milyon gelir ve 2 milyon gider yazılır."
+    },
+    {
+     "b": "Bütçe takvimi",
+     "m": [
+      "16",
+      "17",
+      "18"
+     ],
+     "p": [
+      "Takvimi hikâye gibi izle. Eylülün ilk haftası sonuna kadar üç yılı kapsayan orta vadeli program yayımlanır ve süreç başlar. 15 Eylül'e kadar Bütçe Çağrısı ile Yatırım Genelgesi çıkar. İdareler gerekçeli tekliflerini hazırlar.",
+      "Cumhurbaşkanı, kanun teklifini mali yılbaşından en az yetmiş beş gün önce Meclise sunar. Meclis, Sayıştay ile düzenleyici ve denetleyici kurumlar ise bütçelerini eylül sonuna kadar doğrudan Meclise verir."
+     ],
+     "ornek": "Mali yıl 1 Ocak'ta başlar. Yetmiş beş gün geriye gidince 18 Ekim bulunur; teklif en geç bu dolaylarda Mecliste olmalıdır.",
+     "dikkat": "Önce program, sonra çağrı ve genelge, en son teklif."
+    },
+    {
+     "b": "Bütçe yetişmezse",
+     "m": [
+      "19"
+     ],
+     "p": [
+      "Devlet 1 Ocak'ta durmaz; maaş ödenir, hastane çalışır. Bu yüzden iki yedek vardır.",
+      "İlk yedek geçici bütçe kanunudur. Ödenekleri önceki yıl başlangıç ödeneklerinin belirli bir oranına göre saptanır. O da çıkarılamazsa önceki yılın bütçesi yeniden değerleme oranıyla artırılarak uygulanır. Yeni bütçe yürürlüğe girince bu geçici dönem sona erer."
+     ],
+     "ornek": "Geçici bütçe kanunu kabul edildiyse önceki yıl bütçesinin artırılması yoluna gidilmez; ikinci yedek yalnız birincisi de yoksa kullanılır."
+    },
+    {
+     "b": "Ödeneğin sınırları ve aktarma",
+     "m": [
+      "20",
+      "21"
+     ],
+     "p": [
+      "Ödenek üç bakımdan sınırlıdır: miktarı aşılamaz, amacı değiştirilemez, ait olduğu yıl içinde yapılan iş için kullanılır.",
+      "İhtiyaç değişirse aktarma yapılır. İdareler arasında aktarma kural olarak kanunla olur. İdare kendi bütçesi içinde, aktarma yapılacak tertipteki ödeneğin yüzde yirmisine kadar kendisi aktarabilir. Bu oran aşılacaksa Cumhurbaşkanlığının yetkisi başlar ve onun da sınırı kurum başlangıç ödenekleri toplamının yüzde yirmisidir."
+     ],
+     "ornek": "Aktarma yapılacak tertipte 500.000 lira var. İdare kendi kararıyla buraya en çok 100.000 lira aktarabilir.",
+     "dikkat": "Yüzde yirminin tabanına bak: idarede tertip, Cumhurbaşkanlığında kurumun toplamı."
+    },
+    {
+     "b": "Yedek ve örtülü ödenek",
+     "m": [
+      "23",
+      "24"
+     ],
+     "p": [
+      "Yedek ödenek, yetersizliği gidermek ve öngörülmeyen hizmet için konur. Genel bütçe ödeneklerinin yüzde ikisini geçemez; aktarmaya Cumhurbaşkanı yetkilidir ve dağılım yıl bitiminden sonra on beş gün içinde ilan edilir.",
+      "Örtülü ödenek kapalı istihbarat ve savunma ile Devletin yüksek menfaatleri içindir. Sınırı daha düşüktür: genel bütçe başlangıç ödenekleri toplamının binde beşi. Kişisel harcamada ve siyasi parti ihtiyacında kullanılamaz."
+     ],
+     "ornek": "Genel bütçe ödeneği 1.000 birim olsun. Yedek ödenek en çok 20, örtülü ödenek en çok 5 birimdir.",
+     "dikkat": "Yedekte yüzde iki, örtülüde binde beş."
+    }
+   ],
    "temel": [
     "Bütçe, devletin bir yıllık para planıdır. Ne kadar gelecek, ne kadar gidecek, önceden yazılır.",
     "Plan Eylül’de orta vadeli programla başlar, Meclise gider, yılbaşından önce Resmî Gazete’de yayımlanır.",
@@ -419,6 +535,58 @@
     "35"
    ],
    "amac": "Bir giderin talimattan ödemeye kadar hangi elden geçtiğini ve ön ödemenin sınırını bilmek.",
+   "anlatim": [
+    {
+     "b": "Önce ödenek, sonra söz",
+     "m": [
+      "26",
+      "27"
+     ],
+     "p": [
+      "Yüklenme, gelecekte ödeme yapacağını şimdiden bağlayıcı biçimde üstlenmektir. Bütçede karşılığı yoksa bu söz verilemez; verilirse Devlet ödeyemeyeceği bir borca girer. Yüklenmeye girilen tutarın ödeneği saklı tutulur ve başka işte kullanılamaz.",
+      "Yüklenme kural olarak yıl sonunda biter. Yemek, temizlik, güvenlik, yakacak gibi süreklilik isteyen sayılı işlerde ertesi yıla geçilebilir. Bunun üç sınırı vardır: ödeneğin yüzde ellisi, izleyen yılın haziranı ve on iki ay. Üst yöneticinin onayı gerekir."
+     ],
+     "ornek": "Temizlik işi için bütçede 1.000.000 lira var. Ertesi yıla geçen yüklenme en çok 500.000 lira olabilir ve haziran sonunu aşamaz."
+    },
+    {
+     "b": "Üç görevli, üç kontrol",
+     "m": [
+      "31",
+      "32",
+      "33",
+      "61"
+     ],
+     "p": [
+      "Parayı tek kişi harcasaydı hatayı kimse görmezdi. Kanun işi üçe böler. Harcama yetkilisi işin yapılmasına karar verip talimat verir. Gerçekleştirme görevlisi işi yaptırır, teslim alır, belgelendirir. Muhasebe yetkilisi belgeleri kontrol edip öder.",
+      "Harcama yetkilisi, ödenek tahsis edilen birimin en üst yöneticisidir. Talimatta gerekçe, işin konusu ve tutarı, süresi, ödeneği, gerçekleştirme usulü ve görevliler yazar. Kurul kararıyla yapılan harcamada sorumluluk kurula geçer.",
+      "Ödeme emri belgesini görevli düzenler, harcama yetkilisi imzalar. Gider, tutarın hak sahibine ödenmesiyle tamamlanır."
+     ],
+     "ornek": "Mal teslim alınmadan ödeme emri imzalandı. Zincirin ikinci halkası atlanmıştır; mal alınmadan ödeme, kamu zararı ölçütlerinden biridir.",
+     "dikkat": "Belgeyi düzenleyen ile imzalayan aynı görev değildir."
+    },
+    {
+     "b": "Avans ve kredi",
+     "m": [
+      "35"
+     ],
+     "p": [
+      "Normal sıra önce iş, sonra ödemedir. İvedi ya da zorunlu giderlerde ise para önceden verilebilir. Ön ödemenin iki şekli avans ve kredidir; harcama yetkilisinin uygun görmesi ve ödeneğin saklı tutulması birlikte aranır.",
+      "Yükleniciye verilen bütçe dışı avans başka bir kurumdur. Sözleşmede yazması, teminat alınması ve yüklenme tutarının yüzde otuzunu geçmemesi gerekir."
+     ],
+     "ornek": "2.000.000 liralık sözleşmede yükleniciye en çok 600.000 lira avans verilebilir; bu da teminat karşılığındadır."
+    },
+    {
+     "b": "Ödenemeyen para nereye gider?",
+     "m": [
+      "34"
+     ],
+     "p": [
+      "Ödeme emrine bağlanan ama ödenemeyen tutar emanet hesabına alınır. Mal ya da hizmetin alındığı yılı izleyen beşinci yılın sonuna kadar istenmezse bütçeye gelir yazılır. Mahkeme kararı gelirse yine ödenir.",
+      "Kurumun parası bütün borçlara yetmiyorsa ödeme kayda alınma sırasına göre yapılır. Vergi ve prim, tarifeye bağlı ödemeler, mahkeme ilamı ve gecikince ek yük doğuracak borçlar önceliklidir."
+     ],
+     "ornek": "2026'da alınan malın bedeli emanete kondu. Alacaklı 31 Aralık 2031'e kadar istemezse tutar gelir kaydedilir."
+    }
+   ],
    "temel": [
     "Bir şey satın almadan önce para ayrılmış olmalıdır. Ayrılmış para yoksa söz bile verilemez.",
     "Harcama yetkilisi “yapın” der. Görevli işi yaptırır ve belgeler. Muhasebe yetkilisi öder.",
@@ -635,6 +803,81 @@
     "74"
    ],
    "amac": "İç kontrolü iç denetimden, iç denetimi dış denetimden ayırmak; kamu zararı ve zamanaşımını bilmek.",
+   "anlatim": [
+    {
+     "b": "Faaliyet raporundan kesin hesaba",
+     "m": [
+      "41",
+      "42",
+      "43"
+     ],
+     "p": [
+      "Bütçe yılın başında verilen sözdür, kesin hesap yıl sonunda bu sözün sonucudur. Arada harcama yetkilileri birim raporunu, üst yönetici idare faaliyet raporunu hazırlar.",
+      "Kesin hesap kanunu teklifi izleyen yılın haziran sonuna kadar Meclise sunulur. Sayıştay, teklifin verilmesinden başlayarak yetmiş beş gün içinde genel uygunluk bildirimini verir. Meclis uygulama sonuçlarını bu kanunla onar.",
+      "Bu belgelerin verilmesi hesapları kapatmaz; Sayıştayın sonuçlanmamış denetimleri sürer."
+     ],
+     "ornek": "2026 bütçesinin kesin hesap teklifi 30 Haziran 2027'ye kadar verilir. Teklif o gün verilirse uygunluk bildiriminin son günü 13 Eylül 2027'dir.",
+     "dikkat": "Yetmiş beş gün iki yerde geçer: bütçe teklifinde yılbaşından önce, uygunluk bildiriminde tekliften sonra."
+    },
+    {
+     "b": "İç kontrol, ön mali kontrol, iç denetim",
+     "m": [
+      "55",
+      "56",
+      "57",
+      "58",
+      "60",
+      "63",
+      "64"
+     ],
+     "p": [
+      "İç kontrolü bütün ev, diğerlerini odalar gibi düşün. Ev; organizasyonu, yöntemi, kayıt düzenini ve denetimi kapsar.",
+      "Ön mali kontrol işlem yapılırken çalışır. Harcama birimi işi yürütürken, mali hizmetler birimi de belirlenen işlemlerde bakar. Hatayı para çıkmadan yakalamayı amaçlar.",
+      "İç denetim ise bağımsız ve nesnel bir değerlendirmedir. İç denetçi risk analizine göre çalışır, öneride bulunur ve kurumun gelişmesine yardım eder. Yıllık programı iç denetçiler hazırlar, üst yönetici onaylar."
+     ],
+     "ornek": "Ödeme emri imzalanmadan önce ödeneğin kontrol edilmesi ön mali kontroldür. Bir yılın satın alma sürecinin risk açısından incelenmesi iç denetimdir.",
+     "dikkat": "İç denetim iç kontrolün parçasıdır; eş anlamlısı değildir."
+    },
+    {
+     "b": "Dış denetim",
+     "m": [
+      "68"
+     ],
+     "p": [
+      "Dış denetimi Sayıştay yapar ve harcama sonrasıdır. Hesapların doğruluğuna, işlemlerin hukuka uygunluğuna ve kaynağın etkili, ekonomik, verimli kullanılıp kullanılmadığına bakar.",
+      "Sonucu Türkiye Büyük Millet Meclisine raporlar. Böylece harcama iznini veren Meclis, izin verdiği paranın akıbetini görür."
+     ],
+     "ornek": "İç denetçi raporunu üst yöneticiye, Sayıştay ise Meclise sunar. İki denetimi ayıran en kolay ölçü budur."
+    },
+    {
+     "b": "Kamu zararı",
+     "m": [
+      "71",
+      "72"
+     ],
+     "p": [
+      "Kamu zararı için üç parça gerekir: kamu görevlisinin kastı, kusuru ya da ihmali; mevzuata aykırı bir karar, işlem veya eylem; kamu kaynağında eksilme ya da artışın engellenmesi.",
+      "Son parçaya dikkat et. Yalnız cebinden para çıkması değil, girmesi gereken paranın girmemesi de zarardır. Bu nedenle gelirin mevzuata uygun tarh, tahakkuk veya tahsil edilmemesi maddede ayrıca sayılmıştır. Zarar, oluştuğu tarihten itibaren faiziyle istenir.",
+      "Yetkili kılınmayan kimse kamu adına para toplayamaz ve ödeme yapamaz; kamu hizmetiyle ilişkilendirip bağış toplamak da buna girer."
+     ],
+     "ornek": "Muayene memuru yanlış oran uygulayıp vergiyi 40.000 lira eksik tahakkuk ettirdi ve tahsil imkânı kalmadı. Kasa hiç para ödemedi, ama artış engellendiği için kamu zararı gündeme gelir.",
+     "dikkat": "Mevzuata aykırılık tek başına yetmez; kaynakta eksilme ya da artışa engel olmalıdır."
+    },
+    {
+     "b": "Ceza ve zamanaşımı",
+     "m": [
+      "70",
+      "73",
+      "74"
+     ],
+     "p": [
+      "Harcama yetkilisi ödeneği aşan talimat verdi, ama kamu zararı doğmadı. Bu durumda bir aylık net ödemelerinin iki katına kadar para cezası verilir. Cezayı üst yönetici verir, izleyen aybaşından itibaren aylık net ödemenin dörtte biri kesilerek tahsil edilir.",
+      "Zamanaşımı olay gününde değil, izleyen mali yılın başında başlar ve onuncu yılın sonunda dolar."
+     ],
+     "ornek": "Zarar 15 Nisan 2026'da oluştu. Süre 1 Ocak 2027'de başlar, 31 Aralık 2036'da dolar.",
+     "dikkat": "m.70 kamu zararı yoksa, m.71 kamu zararı varsa konuşulur."
+    }
+   ],
    "temel": [
     "Harcamadan önce bakılır: buna ön mali kontrol denir. Kurumun içinden bağımsız göz bakar: iç denetim. Sonra Sayıştay bakar: dış denetim.",
     "Memurun hatası yüzünden devletin parası eksilirse kamu zararı doğar ve faiziyle geri istenir.",

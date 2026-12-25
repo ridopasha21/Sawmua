@@ -23,6 +23,81 @@
     "18"
    ],
    "amac": "İhracatın başlaması için aranan onayı ve özellikli ihracat türlerinin sürelerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Birlikten gümrüğe olağan yol",
+     "m": [
+      "5",
+      "17"
+     ],
+     "p": [
+      "İhracatçı önce beyannamesini İhracatçı Birliği Genel Sekreterliğine onaylatır, sonra ihracatın yapılacağı gümrüğe gider. Gümrük, elektronik sistemdeki Birlik onay kodunu doğrular. Kod yoksa mal çıkmaz.",
+      "Birlik onayı malın gümrük kontrolünden geçtiği anlamına gelmez. Birlik ihracat kaydını, gümrük ise eşyayı ve çıkış işlemini denetler."
+     ],
+     "ornek": "Beyannamede tarife ve miktar doğru, ama onay kodu doğrulanmıyor. Memur “kod sonra gelir” diyerek çıkışı tamamlayamaz."
+    },
+    {
+     "b": "Ön izin ile kayıt aynı değildir",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Bazı malların çıkması özel bir kurumun ön iznine bağlıdır. Burada önce “gönderebilir miyim?” sorusuna izin alınır. Kayda bağlı ihracatta ise listedeki mal için beyanname Birlikçe kayda alınır.",
+      "Kayda alınmış beyanname onaydan sonra otuz gün içinde gümrüğe sunulur ve bu süre uzatılmaz. Miktar kısıtlaması uygulayan ülkelere yapılan bazı ihracatta Bakanlık başka süre belirleyebilir."
+     ],
+     "ornek": "Kayıt onayı 5 Eylül'de verildi. Beyanname en geç 5 Ekim'de gümrüğe sunulur. Ekimin 10'unda süre uzatma istemek sonuç vermez.",
+     "dikkat": "Kayıt da onaydır, fakat her onay kayda bağlı ihracat demek değildir."
+    },
+    {
+     "b": "Konsinye: mal gitti, satış daha sonra",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Konsinye ihracatta mal alıcıya kesin satılmadan gönderilir. Gerçek satış yurt dışında yapılır; bu yüzden sonucu izleyen süreler vardır. İlk hedef bir yıl içinde kesin satıştır, haklı nedenle iki yıl daha verilebilir.",
+      "Kesin satıştan sonraki yüz yirmi günde Birliğe ve aracı bankaya fatura ile bilgi verilir. Birlik de beş gün içinde gümrük ve bankayla bu bilgiyi paylaşır. Süresinde satılmayan malda geri getirme yolu düşünülür."
+     ],
+     "ornek": "Mal 1 Mart 2026'da ihraç edildi. Kesin satış için ilk süre 1 Mart 2027'dir. Satış 10 Ekim 2026'da olursa bildirim için 7 Şubat 2027'ye kadar süre vardır.",
+     "dikkat": "Bir yıl satışın, yüz yirmi gün bildirimin süresidir."
+    },
+    {
+     "b": "Fuara giden eşya",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Uluslararası fuar ya da sergiye gidecek mal için doğrudan gümrüğe başvurulur. Fuarda eşya önce tanıtılır, bazen sonra satılır. Bu yüzden olağan ihracattan ayrı bir akış kurulmuştur.",
+      "Gümrük, izin verdiği ticari fuar beyannamesinin örneğini kapanıştan sonra on beş gün içinde beyan edilen Birliğe gönderir. Bilim, sanat ve kültür etkinliğinde bu gönderme yükümü aynı değildir."
+     ],
+     "ornek": "Mobilya firması Frankfurt'taki ticari fuara örnek masa gönderiyor. İlk başvuru yeri Birlik değil, ilgili gümrük idaresidir."
+    },
+    {
+     "b": "Alıcı malı istemedi",
+     "m": [
+      "14",
+      "15"
+     ],
+     "p": [
+      "Alıcı kabul etmediği malın yerine aynı bedel ve şartla yenisini istiyorsa gümrük, giren ile çıkan eşyanın aynılığını izleyerek talebi sonuçlandırır. Mal başka alıcıya ya da başka fiyata satılacaksa yeni sözleşme ve Birlikçe onaylı fatura gerekir.",
+      "Mal yangın gibi zorunlu nedenle hiç teslim edilemediyse başvuruyu Bakanlık sonuçlandırır. Geri getirilmesi ekonomik olmayan malın yurt dışında terk edilmesinde de yetki Bakanlıktadır."
+     ],
+     "ornek": "Alıcı mavi istediği hâlde kırmızı ürün geldi, aynı bedelle doğru ürün gönderilecek: gümrük idaresi. Bütün ürünler yolda yandı: Bakanlık.",
+     "dikkat": "“Reddedildi” ile “teslim edilemedi” ayrı yollardır."
+    },
+    {
+     "b": "Transit ticaret ve bedel",
+     "m": [
+      "13",
+      "18"
+     ],
+     "p": [
+      "Transit ticaret, malın Türkiye'nin iç pazarına ihraç ya da ithal işlemi görmeden ülkeler arasında alınıp satılmasıdır. Uluslararası olarak yasaklı mal bu yolla da satılamaz. İthalat ve ihracat yasağı bulunan ülkeyle de transit ticaret yapılamaz.",
+      "İhracat bedelinin yurda gelmesi kambiyo mevzuatına göre izlenir. Gümrükteki çıkışın bitmesi, paranın bütün yükümlülüklerini de bitirmez."
+     ],
+     "ornek": "Türkiye'deki firma Çin'den aldığı makineyi Türkiye'ye sokmadan Mısır'a sattı. Mal ya da ülke yasak listesinde ise “makine bize gelmedi” savunması yasağı kaldırmaz."
+    }
+   ],
    "temel": [
     "İhracatçı önce İhracatçı Birliğinden onay alır, sonra gümrüğe gider.",
     "Bazı malların ihracı için ayrıca izin veya kayıt gerekir.",

@@ -8,7 +8,7 @@
   {
    "id": "mutemet",
    "ad": "Mutemedin yetkisi, tahsilat ve kontrol",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "2",
     "4",
@@ -25,6 +25,93 @@
     "19"
    ],
    "amac": "Kamu adına para alan kişinin parayı ne zaman yatıracağını ve kimin denetleyeceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "İki mutemedi ayır",
+     "m": [
+      "2",
+      "4",
+      "5"
+     ],
+     "p": [
+      "Muhasebe yetkilisi mutemedi para ve değer alır, saklar, verir. Harcama yetkilisi mutemedi ise avans ya da krediyle kurum için harcama yapar. İsimleri benzer, para yönleri farklıdır.",
+      "Veznedar, tahsildar ve icra memuru gibi unvanlar doğrudan bu gruptadır. Başka bir personelin görevlendirilmesi zorunluluk gerektirir ve iki imza ister: muhasebe yetkilisinin muvafakati, harcama yetkilisinin görevlendirmesi."
+     ],
+     "ornek": "Gümrük veznesinde vergi tahsil eden veznedar muhasebe yetkilisi mutemedidir. Kırtasiye almak için avans alan memur ise harcama yetkilisi mutemedidir."
+    },
+    {
+     "b": "Para kimin adına, sorumluluk kime karşı?",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Mutemet parayı kendi adına değil muhasebe yetkilisi adına ve hesabına alır. Bu yüzden doğrudan ona karşı sorumludur. Vezne ve ambardaki kayıptan da sorumludur.",
+      "Bina dışında toplanan para uzun süre elde tutulamaz. Tahsilat en çok yedi günde, değerli kâğıt hasılatı en çok on beş günde bir yatırılır. Ayrıca her durumda mali yılın son iş günü beklenen son noktadır."
+     ],
+     "ornek": "Tahsildar 28 Aralık'ta tahsilat yaptı. Yedi günlük üst sınır ocak ayına taşar ama para mali yılın son iş gününde yatırılmış olmalıdır.",
+     "dikkat": "Çek için süre ayrıdır: en geç ertesi iş günü."
+    },
+    {
+     "b": "Üç ayrı kontrol sıklığı",
+     "m": [
+      "8",
+      "9",
+      "11"
+     ],
+     "p": [
+      "Kasa her gün sonunda kontrol edilir. Kayıtla para karşılaştırılır, kasa defteri imzalanır. Vezne ve ambar ise on beş günde en az bir kez, önceden bilinmeyen bir günde denetlenir. Habersiz olması kontrolün gücüdür.",
+      "Birim dışında bir günden fazla görev yapan tahsildar ve icra memurunda ölçü iki ayda en az birdir. Ayrıca tahsilattan döndüğü günü izleyen on gün içinde kontrol edilir."
+     ],
+     "ornek": "Tahsildar 4 Mayıs'ta döndü. Kontrol, 5 Mayıs'tan başlayarak on gün içinde, yani 14 Mayıs'a kadar yapılır."
+    },
+    {
+     "b": "Kasa sınırı aşılırsa",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Kasada tutulacak en yüksek para önceden belirlenir. Genel bütçede bunu Bakanlık, öteki idarelerde üst yönetici belirler. Aşan kısım bankaya gider.",
+      "Banka kapandıysa para veznedarın tek başına sorumluluğuna bırakılmaz. Muhasebe yetkilisi ve veznedar onu birlikte koruma altına alır, ertesi gün yatırılır. İki kilitli kasada anahtarlar iki kişide durur; tek kişi kasayı açamaz."
+     ],
+     "ornek": "Sınır 100.000 TL, gün sonu kasa 130.000 TL ve banka kapalı. 30.000 TL ertesi gün yatırılmak üzere müşterek muhafazaya alınır, durum kasa defterine yazılır. (Tutarlar örnek içindir.)"
+    },
+    {
+     "b": "Alındı ve defter",
+     "m": [
+      "14",
+      "15"
+     ],
+     "p": [
+      "Alındı, paranın kimden, ne için, ne zaman alındığını gösterir. Hem ödeyeni hem mutemedi korur. Veznede en az iki nüsha, vezne dışında üç nüsha düzenlenir.",
+      "Kredi kartı başkasına aitse hem kart sahibi hem hizmetten yararlanan yazılır. Kasa defteri aynı gün işlenir; ertelenmiş kayıt, günlük kontrolü anlamsız kılar."
+     ],
+     "ornek": "Ayşe, Mehmet'in vergisini kendi kartıyla ödüyor. Alındıda yalnız Mehmet'in adı yetmez; Ayşe de kart sahibi olarak gösterilir."
+    },
+    {
+     "b": "Yıl sonu sayımı ve devir",
+     "m": [
+      "17",
+      "18"
+     ],
+     "p": [
+      "Yıl sonunda en az üç kişilik kurul değerleri sayar. Başkan muhasebe yetkilisi ya da yetki verdiği yardımcısıdır, mutemet de katılır. Para, çek, menkul kıymet, teminat mektubu ve değerli kâğıt için ayrı tutanak düzenlenir.",
+      "Mutemet değişirken sınır iki aydır. Daha kısa ayrılmada kasa defterinin günlük toplamı alınarak devir yapılır. Daha uzun ya da kesin ayrılmada yardımcı defterlerle birlikte tam devir gerekir ve iş iki gün içinde bitirilir."
+     ],
+     "ornek": "On gün izne çıkan veznedar için kısa devir yeter. Emekli olan veznedar ise bütün değerleri ve defterleri devreder; hesabını verip ibra edilmeden ayrılamaz."
+    },
+    {
+     "b": "Yetkisiz tahsil ve görevden alma",
+     "m": [
+      "19"
+     ],
+     "p": [
+      "Görevlendirilmemiş kişi, iyi niyetli olsa bile kamu adına para alamaz. Alırsa hakkında idari ve cezai işlem yapılabilir, kamu zararı hükümleri de uygulanır.",
+      "Görevini kurala göre yapmayan mutemet mutemetlikten alınır. Hesabını veremeyen ya da parayı süresinde yatırmayıp üzerinde tutan için sonuç daha ağırdır: bir daha mali sorumluluk gerektiren görevde çalıştırılmaz."
+     ],
+     "ornek": "Veznedar öğle arasındayken temizlik görevlisi “ben alıp veririm” diyerek vergi parasını aldı. Para sonradan eksiksiz teslim edilse bile tahsilat yetkisizdir."
+    }
+   ],
    "temel": [
     "Vezneye para yatırırsın; o parayı alan kişi muhasebe yetkilisi mutemedidir.",
     "Aldığı her para için alındı, yani makbuz verir.",

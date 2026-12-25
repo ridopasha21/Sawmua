@@ -1,0 +1,278 @@
+{
+ "id": "ilkatama",
+ "ad": "Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik",
+ "kisa": "İlk Atama Sınavları",
+ "belge": "21.5.20023975",
+ "aciklama": "A ve B grubu kadrolar, KPSS, yerleştirme ve atama.",
+ "konular": [
+  {
+   "id": "kpss",
+   "ad": "KPSS ile memurluğa giriş",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "5",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "16",
+    "17",
+    "20",
+    "22",
+    "24",
+    "25",
+    "26",
+    "27/A"
+   ],
+   "amac": "A ve B grubu kadrolara girişin farkını, KPSS sonucunun süresini ve atama aşamalarını bilmek.",
+   "anlatim": [
+    {
+     "b": "A ve B grubu",
+     "m": [
+      "2",
+      "5"
+     ],
+     "p": [
+      "Uzman yardımcılığı ve müfettiş yardımcılığı gibi, özel yarışma sınavıyla girilip sonunda yeterlik sınavı olan meslekler A grubudur.",
+      "İlk defa atama yapılan öbür kadrolar B grubudur; memur ve benzeri kadrolar buradadır."
+     ],
+     "ornek": "Bakanlığa memur olarak girmek B, ticaret uzman yardımcısı olarak girmek A grubunun yoludur."
+    },
+    {
+     "b": "KPSS sonucunun ömrü",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Sınavı ÖSYM yapar ve değerlendirir. Sonuç, açıklandığı günden başlayarak iki yıl geçerlidir.",
+      "Yeni sınav yapılamamışsa eldeki sonuç, bir sonraki sınavın sonucu açıklanıncaya kadar kullanılır."
+     ],
+     "ornek": "Sonuç 10 Eylül 2024’te açıklandıysa süre sınav gününden değil bu tarihten sayılır."
+    },
+    {
+     "b": "A grubunda giriş sınavı",
+     "m": [
+      "12",
+      "13",
+      "14",
+      "17"
+     ],
+     "p": [
+      "Kurum bir taban puan belirler ve kadronun en çok 20 katı adayı sınava çağırır. Sınav kurumun kendi mevzuatına göre yapılır.",
+      "Kurumun mevzuatında hüküm varsa giriş sınavı yapılmadan KPSS puanıyla da atama olabilir."
+     ],
+     "ornek": "15 kadro için en çok 300 aday giriş sınavına çağrılabilir."
+    },
+    {
+     "b": "B grubunda yerleştirme",
+     "m": [
+      "20",
+      "22",
+      "24"
+     ],
+     "p": [
+      "Aday tercihlerini yazar, puanına göre yerleştirilir. Tercih sırasında belge istenmez; bu yüzden aranan nitelikleri taşıdığından aday kendisi emin olmalıdır.",
+      "Boş kalan kadrolar için ek yerleştirme yapılabilir. Genel yerleştirmede yerleşmiş olan buna başvuramaz."
+     ],
+     "dikkat": "Yanlış kodlama yüzünden yerleşemeyen aday hak iddia edemez."
+    },
+    {
+     "b": "Atama aşaması",
+     "m": [
+      "25",
+      "26"
+     ],
+     "p": [
+      "Beş kişilik komisyon adayın niteliklerini inceler. Aday kimlik, adli sicil, askerlik ve sağlık durumunu beyan eder; idare doğruluğunu sonradan araştırır.",
+      "Beyan gerçeğe aykırı çıkarsa atama yapılmaz, yapılmışsa iptal edilir."
+     ],
+     "ornek": "Adli sicil bilgisini gizleyerek göreve başlayan kişinin ataması sonradan iptal edilir ve hakkında ceza hükümleri uygulanır."
+    }
+   ],
+   "temel": [
+    "A grubu, özel yarışma sınavıyla girilen ve yeterlik sınavı olan mesleklerdir.",
+    "B grubu, bunların dışında kalan ilk atama kadrolarıdır.",
+    "KPSS, A grubunda çoğunlukla ön elemedir; B grubunda yerleştirmenin kendisidir."
+   ],
+   "sinav": [
+    "KPSS’yi ÖSYM yapar (m.10).",
+    "Sonuç, açıklanmasından itibaren iki yıl geçerlidir (m.11).",
+    "Yeni sınav yapılamazsa sonuç, sonraki sınavın sonucu açıklanana kadar geçerli kalır (m.11).",
+    "Giriş sınavına kadronun en çok 20 katı aday çağrılır (m.17).",
+    "Ek yerleştirmeye, genel yerleştirmede yerleşenler başvuramaz (m.24).",
+    "Adayları beş kişilik komisyon inceler (m.25).",
+    "Yüksek puan tek başına görev hakkı doğurmaz (m.26)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "A grubunda kural giriş sınavıdır. Kurumun mevzuatında hüküm varsa yalnız KPSS puanıyla da atama yapılabilir."
+    },
+    {
+     "m": "25",
+     "p": "Aday önce beyanda bulunur, doğruluğu sonra araştırılır; atama bu araştırmayı beklemez. Yanlış beyan çıkarsa atama iptal edilir."
+    },
+    {
+     "m": "27/A",
+     "p": "Mahalli idareler iki yoldan birini seçebilir: merkezi yerleştirme ya da kendi yapacakları sınav."
+    },
+    {
+     "m": "17",
+     "p": "20 kat ile 5 kat karışmasın: ilki A grubu giriş sınavı, ikincisi mahalli idarelerin B grubu sınavı içindir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "A grubu ile B grubu",
+     "basliklar": [
+      "Konu",
+      "A grubu",
+      "B grubu"
+     ],
+     "satirlar": [
+      [
+       "Hangi kadrolar?",
+       "Yarışma ve yeterlik sınavlı meslekler",
+       "Bunların dışındaki ilk atamalar"
+      ],
+      [
+       "KPSS’nin rolü",
+       "Kural olarak ön eleme",
+       "Yerleştirmeye esas puan"
+      ],
+      [
+       "Son belirleme",
+       "Kurumun giriş sınavı",
+       "ÖSYM’nin yerleştirmesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "",
+     "alinti": "sonuçların açıklanmasından itibaren iki yıl süreyle geçerlidir",
+     "anlam": "Geçerlilik."
+    },
+    {
+     "m": "17",
+     "f": "",
+     "alinti": "kontenjanının 20 katından fazla olmamak üzere",
+     "anlam": "Çağrı sınırı."
+    },
+    {
+     "m": "24",
+     "f": "",
+     "alinti": "genel yerleştirme sırasında yerleşen adaylar başvuramaz",
+     "anlam": "Ek yerleştirme."
+    },
+    {
+     "m": "26",
+     "f": "",
+     "alinti": "görev almada tek başına bir hak teşkil etmez",
+     "anlam": "Puan hak değildir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ilkatama-kpss-k1",
+     "deste": "sure",
+     "on": "KPSS sonucu ne kadar geçerlidir?",
+     "arka": "İki yıl",
+     "m": "11"
+    },
+    {
+     "id": "ilkatama-kpss-k2",
+     "deste": "sayi",
+     "on": "A grubu giriş sınavına en çok kaç kat aday çağrılır?",
+     "arka": "20 kat",
+     "m": "17"
+    },
+    {
+     "id": "ilkatama-kpss-k3",
+     "deste": "sayi",
+     "on": "Mahalli idarelerin B grubu sınavına kaç kat aday çağrılır?",
+     "arka": "Beş kata kadar",
+     "m": "27/A"
+    },
+    {
+     "id": "ilkatama-kpss-k4",
+     "deste": "sayi",
+     "on": "Değerlendirme komisyonu kaç kişidir?",
+     "arka": "Beş",
+     "m": "25"
+    },
+    {
+     "id": "ilkatama-kpss-k5",
+     "deste": "makam",
+     "on": "KPSS’yi kim yapar?",
+     "arka": "ÖSYM",
+     "m": "10"
+    },
+    {
+     "id": "ilkatama-kpss-k6",
+     "deste": "kavram",
+     "on": "Tercihte belge istenir mi?",
+     "arka": "Hayır, atama aşamasında bakılır",
+     "m": "22"
+    },
+    {
+     "id": "ilkatama-kpss-k7",
+     "deste": "kavram",
+     "on": "Sahte belgeyle atanan ne olur?",
+     "arka": "Ataması iptal edilir, ceza hükümleri uygulanır",
+     "m": "25"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "B grubu kadroya giriş",
+    "adimlar": [
+     {
+      "ad": "KPSS",
+      "sure": "2 yıl geçerli",
+      "ayrinti": "ÖSYM yapar (m.10, 11)."
+     },
+     {
+      "ad": "Tercih",
+      "sure": "",
+      "ayrinti": "Belge istenmez, beyan esastır (m.22)."
+     },
+     {
+      "ad": "Yerleştirme",
+      "sure": "",
+      "ayrinti": "Puana ve tercihe göre (m.23)."
+     },
+     {
+      "ad": "İnceleme",
+      "sure": "",
+      "ayrinti": "Beş kişilik komisyon (m.25)."
+     },
+     {
+      "ad": "Atama",
+      "sure": "",
+      "ayrinti": "Nitelikleri uyanlar atanır (m.25)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "A’da Ayrıca sınav, B’de Bir sınav."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 yıl, 20 kat, 5 kişi."
+    }
+   ],
+   "tuzak": [
+    "Puanın geçerliliği sınav gününden değil, sonucun açıklanmasından başlar.",
+    "Yerleştirilmek atanmış olmak değildir; nitelikler ayrıca incelenir."
+   ]
+  }
+ ]
+}

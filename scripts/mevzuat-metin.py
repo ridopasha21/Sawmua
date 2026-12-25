@@ -8,6 +8,8 @@ Kaynaklar (resmî metinler, FSEK m.31 uyarınca serbest): mevzuat.gov.tr konsoli
                                                          otv.txt, kdv.txt, trt.txt: mevzuat.gov.tr 4760, 3065, 3093 sayfalarının metni;
                                                          kdvk.txt: GİB “güncel KDV oranları” PDF’i (pdftotext -layout);
                                                          kkdf.txt: RG 13.10.2011 eki 20111013-1-1-1.doc’un metni)
+  python3 scripts/mevzuat-metin.py --ek   (indirme gerektirmez: yalnız EK listesindeki maddeleri Mevzuat kitaplığındaki
+                                           resmî metinden, data/mevzuat/metin/, dosyaya ekler)
 """
 import json, re, sys
 from pathlib import Path
@@ -15,6 +17,59 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parents[1]
 SRC = Path(sys.argv[1] if len(sys.argv) > 1 else '/tmp/yk')
 INDIRME = '2026-12-20'
+
+# Mevzuat kitaplığından (data/mevzuat/metin) alınan ek maddeler: Yolcu açıklamalarında anılanlar.
+EK = {'GK': ('1.5.4458', [61, 178, 179, 180]), '5607': ('1.5.5607', [15, 19]), 'GY': ('7.5.13472', [176, 177]), 'K32': ('20.5.8914391', [3, 4])}
+
+# Hızlı Kargo sayfasında (kargo/) anılanlar. KARGO, IHRYON ve BITKI bu dosyada yalnız kitaplıktan gelir; adları EK_KAYNAK'tadır.
+KARGO_EK = [
+    ('GK', '1.5.4458', [5, 24, 27, 30, 46, 50, 57, 65, 66, 73, 168, 169, 174, 175, 225, 234, 237]),
+    ('KARAR', '20.5.200915481', [45, 69, 70, 71, 86, 91, 92, 100, 113, 126, 127, 128]),
+    ('GY', '7.5.13472', [87, 129, 130, 153, 183, 459, 460, 462, 463, 465, 474, 475, 561]),
+    ('KARGO', '9.5.39511', list(range(1, 21))),
+    ('IHRYON', '7.5.10365', [9]),
+    ('BITKI', '7.5.46235', [17]),
+]
+# Gümrük kıymeti bölümünde (kiymet/) anılanlar: kıymet maddeleri ve royalti tebliği.
+KIYMET_EK = [
+    ('GK', '1.5.4458', [*range(23, 32), 65, 181, 193, 197, 211, 234]),
+    ('GY', '7.5.13472', [*range(43, 58), 115, 116, 120, 375, 403, 587]),
+    ('KIYMET', '9.5.19831', list(range(1, 13))),
+]
+_MBS = 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTertip=5&'
+EK_KAYNAK = {
+    'KIYMET': {'ad': 'Gümrük Genel Tebliği (Gümrük Kıymeti) (Seri No: 2)', 'url': _MBS + 'MevzuatNo=19831&MevzuatTur=9'},
+    'KARGO': {'ad': 'Posta ve Hızlı Kargo Yoluyla Taşınan Eşyanın Gümrük İşlemlerine İlişkin Tebliğ (Seri No: 1)', 'url': _MBS + 'MevzuatNo=39511&MevzuatTur=9'},
+    'IHRYON': {'ad': 'İhracat Yönetmeliği', 'url': _MBS + 'MevzuatNo=10365&MevzuatTur=7'},
+    'BITKI': {'ad': 'Bitki Karantinası Yönetmeliği', 'url': _MBS + 'MevzuatNo=46235&MevzuatTur=7'},
+}
+
+def bolum_basligi_at(t):
+    """Kitaplıkta maddenin sonuna yapışan sonraki kısım, bölüm ya da ayırım başlığını atar."""
+    return re.split(r'\n[A-ZÇĞİÖŞÜ]+ (?:KISIM|BÖLÜM|AYIRIM|AYRIM)\b', t)[0]
+
+def ek_maddeler():
+    out = {}
+    for k, dosya, nolar in [(k, d, n) for k, (d, n) in EK.items()] + KARGO_EK + KIYMET_EK:
+        maddeler = {x['n']: x['t'] for x in json.loads((KOK / f'data/mevzuat/metin/{dosya}.json').read_text(encoding='utf-8')) if x.get('n')}
+        for n in nolar:
+            m = bolum_basligi_at(maddeler[str(n)])
+            m = re.sub(r'(?<=[a-zçğıöşü]),27(?=\s)', ',', re.sub(r'\s*\(\d{1,3}\)(?=\s*$|\s*\n)', '', re.sub(r'^\s*\[\d+\]\s*–\s*', '', m)))      # dipnot işaretleri
+            out[f'{k}:{n}'] = f'MADDE {n} – ' + duz(re.sub(r'\[\d+\]', '', m))
+    return out
+
+def yaz(kaynaklar, veri):
+    ek = ek_maddeler(); veri = {**veri, **ek}; kaynaklar = {**kaynaklar, **EK_KAYNAK}
+    ek_gun = json.loads((KOK / 'data/mevzuat/dizin.json').read_text(encoding='utf-8'))['kontrol']
+    js = ('// Üretildi: scripts/mevzuat-metin.py. Resmî metinler (FSEK m.31), indirme ' + INDIRME + '. Elle düzenlemeyin.\n'
+          '// Genelge metni taranmış PDF’ten OCR ile okunmuştur; harf hatası olabilir, asıl için PDF’e bakın.\n'
+          f'export const INDIRME = {json.dumps(INDIRME)};\n'
+          '// Mevzuat kitaplığından eklenen maddeler ve kitaplığın metin günü.\n'
+          f'export const EK_INDIRME = {json.dumps({k: ek_gun for k in ek}, ensure_ascii=False)};\n'
+          f'export const KAYNAKLAR = {json.dumps(kaynaklar, ensure_ascii=False, indent=1)};\n'
+          f'export const METIN = {json.dumps(veri, ensure_ascii=False, indent=1)};\n')
+    (KOK / 'data/mevzuat-metin.js').write_text(js, encoding='utf-8')
+    print(len(veri), 'madde;', round(len(js) / 1024), 'KB')
 
 def duz(t):
     return re.sub(r'\s+', ' ', t.replace('\xa0', ' ')).strip()
@@ -45,6 +100,11 @@ def bol(metin, etiket=r'(?:MADDE|Madde)'):
         if n not in out or len(govde) > len(out[n]):   # ilk geçen içindekiler satırı değil, asıl metin
             out[n] = govde
     return out
+
+if '--ek' in sys.argv:
+    mevcut = (KOK / 'data/mevzuat-metin.js').read_text(encoding='utf-8')
+    al = lambda ad: json.loads(re.search(r'export const ' + ad + r' = (\{.*?\n\});', mevcut, re.S).group(1))
+    yaz(al('KAYNAKLAR'), al('METIN')); sys.exit()
 
 def oku(ad):
     p = SRC / ad
@@ -93,10 +153,4 @@ for k, nolar in GEREKEN.items():
 if eksik:
     print('Bulunamayan:', ', '.join(eksik), file=sys.stderr)
 kaynaklar = {k: {'ad': v[0], 'url': v[1]} for k, v in KAYNAK.items()}
-js = ('// Üretildi: scripts/mevzuat-metin.py. Resmî metinler (FSEK m.31), indirme ' + INDIRME + '. Elle düzenlemeyin.\n'
-      '// Genelge metni taranmış PDF’ten OCR ile okunmuştur; harf hatası olabilir, asıl için PDF’e bakın.\n'
-      f'export const INDIRME = {json.dumps(INDIRME)};\n'
-      f'export const KAYNAKLAR = {json.dumps(kaynaklar, ensure_ascii=False, indent=1)};\n'
-      f'export const METIN = {json.dumps(veri, ensure_ascii=False, indent=1)};\n')
-(KOK / 'data/mevzuat-metin.js').write_text(js, encoding='utf-8')
-print(len(veri), 'madde;', round(len(js) / 1024), 'KB')
+yaz(kaynaklar, veri)

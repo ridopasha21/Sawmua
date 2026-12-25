@@ -24,6 +24,73 @@
     "21"
    ],
    "amac": "Harcırahın dört unsurunu, geçici ve sürekli görev farkını ve memuriyet mahallini bilmek.",
+   "anlatim": [
+    {
+     "b": "Harcırahın dört parçası",
+     "m": [
+      "5",
+      "10",
+      "14"
+     ],
+     "p": [
+      "Yol masrafı seni götürür, gündelik görevdeki yaşam giderini karşılar. Aile masrafı ve yer değiştirme masrafı ise evini taşıdığın tayinde ortaya çıkar. Bu yüzden kısa görevde ilk ikisi, sürekli göreve nakilde dördü birden gündeme gelir.",
+      "Dört unsurun Kanunda sayılması herkese dördünün verileceği anlamına gelmez. Kişinin hangi olay için yola çıktığı belirleyicidir."
+     ],
+     "ornek": "Üç günlük denetim için İzmir'e giden memur yol masrafı ve gündelik alır. Aynı memur İzmir'e naklen atanırsa ailesi ve taşınması da hesaba girer.",
+     "dikkat": "Geçici görevde ailesini yanında götürmek, aile masrafı hakkı doğurmaz."
+    },
+    {
+     "b": "Memuriyet mahalli nerede biter?",
+     "m": [
+      "3",
+      "14"
+     ],
+     "p": [
+      "Yanıt yalnız belediye tabelası değildir. Şehrin yerleşim bakımından devamı sayılan ve kurum taşıtıyla gidip gelinebilen yer de memuriyet mahalline girebilir. Kanun, her tabela değişiminde gündelik doğmasını istemez.",
+      "Bu sınırın dışına görevle gitmek geçici görev harcırahının kapısını açar. İçeride kalan görevde gündelik yoktur, ancak gerçekten gereken taşıt gideri ayrıca ödenebilir."
+     ],
+     "ornek": "Merkeze bitişik mahalleye kurum servisiyle gidip gelinebiliyorsa orası başka belediyede olsa bile koşulları incelenmeden “memuriyet mahalli dışı” denmez."
+    },
+    {
+     "b": "Yol nasıl seçilir?",
+     "m": [
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Yol masrafında ölçü en pahalı ya da en kolay yol değil, uygun ve alışılmış yoldur. Tarifeli taşıt varsa hesap onun üzerinden yapılır. İş farklı bir araç gerektiriyorsa yetkili amirin önceden verdiği yazılı emir aranır.",
+      "Tutar memurun aylık derecesine göre değişir. Memur olmayan bir uzman görevlendirilirse kurum onun bilgi düzeyini ve yapılacak işi dikkate alarak bir memura kıyasla belirler."
+     ],
+     "ornek": "Otobüsle gidilebilen yere acele görev için taksi gerekiyorsa emir yolculuktan önce alınır. Dönüşte “amir sonra onaylar” diye düşünmek risktir.",
+     "dikkat": "Yazılı emir önceden verilir."
+    },
+    {
+     "b": "Tayinde harcırah nereden başlar?",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Nakilde başlangıç noktası eski görev yeridir. Tayin haberi geldiğinde memurun tatilde ya da geçici görevde başka şehirde bulunması hesabı değiştirmez. Böylece aynı tayin için herkeste aynı ölçü kullanılır."
+     ],
+     "ornek": "Memurun görev yeri Van, izinli olduğu yer Antalya, yeni görev yeri Edirne. Harcırah Van ile Edirne arasında hesaplanır; Antalya çıkış noktası olmaz."
+    },
+    {
+     "b": "Hastalık, sınav ve dava yolculuğu",
+     "m": [
+      "14",
+      "18",
+      "19"
+     ],
+     "p": [
+      "Görevdeyken hastalanan memura iş göremediği günlerin en çok yedisi için gündelik verilebilir. Hastaneye yatışta gideri kurum karşılıyorsa o günler için gündelik verilmez; aynı ihtiyaç iki kez ödenmez.",
+      "Mesleki ya da sağlık yeterliği veya kurumun gerekli gördüğü sınav için gönderilene de orada en çok yedi gün gündelik ödenir. Görevle ilgili dava için giden sanık ya da davalıda ise sonucun kişi yararına çıkması aranır."
+     ],
+     "ornek": "Memur görev yerinde on gün evinde dinlenir gibi otelde hasta kaldı. Yalnız yedi gün için gündelik düşünülebilir.",
+     "dikkat": "Hastalıktaki yedi gün üst sınırdır, kendiliğinden verilen sabit süre değildir."
+    }
+   ],
    "temel": [
     "Devlet seni işi için başka yere gönderirse yol paranı ve günlük harcamanı öder. Buna harcırah denir.",
     "Dört parçası vardır: yol masrafı, gündelik (yevmiye), aile masrafı, yer değiştirme masrafı.",
@@ -224,6 +291,85 @@
     "61"
    ],
    "amac": "Gündelik oranını, yer değiştirme masrafını ve beyanname süresini hesaplayabilmek.",
+   "anlatim": [
+    {
+     "b": "Üç soruda gündelik",
+     "m": [
+      "39"
+     ],
+     "p": [
+      "Görevde geçen yemek saatlerini ve geceyi say. Öğle için 13.00, akşam için 19.00 ölçüdür. Biri geçirilmişse üçte bir, ikisi geçirilmişse üçte iki, gece de geçirilmişse tam gündelik vardır.",
+      "Çalışma saati sayılmaz. Uzun süren ama iki yemek saatini de içine almayan görev gündelik doğurmaz. Yolda geçen süre de hesaba girer."
+     ],
+     "ornek": "Memur 11.00'de çıktı, 20.00'de döndü. 13.00 ve 19.00'u görevde geçirdi: üçte iki. 11.00'de çıkıp ertesi gün 10.00'da döndüyse geceyi de geçirdi: ilk gün için tam gündelik.",
+     "dikkat": "Saat 13.30'da yola çıkan kişi o gün öğleyi görevde geçirmiş sayılmaz."
+    },
+    {
+     "b": "90 ve 180 gün",
+     "m": [
+      "42"
+     ],
+     "p": [
+      "Yurt içinde aynı kişi, aynı yer ve aynı iş için bir yıllık dönemde en çok yüz seksen gün gündelik alınır. İlk doksan gün tam, sonraki doksan gün üçte ikidir. Uzun kalışta kişinin giderlerini azaltacak bir düzen kurduğu varsayılır.",
+      "Yurt dışında ilk yüz seksen günden sonra ödeme bitmez, üçte ikiye iner. Araya birkaç gün izin girmesi sayacı sıfırlamaz. Bazı görev ve meslekler için ayrı hükümler vardır."
+     ],
+     "ornek": "Yurt içi gündelik 600 varsayılsın. 100 günlük aynı görevde ilk 90 gün 54.000, kalan 10 gün 4.000 eder. Toplam 58.000 olur.",
+     "dikkat": "Yurt içinde 180. günden sonra gündelik yok, yurt dışında üçte iki vardır."
+    },
+    {
+     "b": "Taşınma parasını hesaplayalım",
+     "m": [
+      "45",
+      "47"
+     ],
+     "p": [
+      "Yer değiştirme masrafı üç kalemdir: memurun kendisi için gündeliğin yirmi katı, her aile ferdi için on katı ve kilometre başına yüzde beşi. Aile ferdi kaç kişi olursa olsun aile toplamı kırk katı geçemez.",
+      "Kilometre, alışılmış ve elverişli en kısa yol üzerinden bulunur. Kişinin manzaralı yoldan gitmesi tutarı artırmaz."
+     ],
+     "ornek": "Gündelik 600, aile dört kişi, yol 500 km varsayılsın. Memur 12.000, aile 24.000, yol 500 × 30 = 15.000. Toplam 51.000 olur. Aile beş kişi olsaydı aile bölümü yine 24.000 kalırdı.",
+     "dikkat": "Kırk kat sınırı yalnız aile bölümü içindir."
+    },
+    {
+     "b": "Avans, beyanname ve son gün",
+     "m": [
+      "59",
+      "60"
+     ],
+     "p": [
+      "Harcırah yola çıkmadan peşin verilir; kesin tutar bilinmiyorsa avans ödenir. Kişisel nedenle on beş gün içinde yola çıkmayan parayı hemen geri verir.",
+      "Geçici görevde dönüşten, nakilde yeni yere varıştan başlayarak bir ay içinde beyanname ve belgeler verilir. Yanlışlıkla yazılan rakam ile bilerek artırılan hak aynı şey değildir. İkincisinde fazla para geri alınır ve disiplin ile ceza yolu açılabilir."
+     ],
+     "ornek": "Memur geçici görevden 12 Nisan'da döndü. Harcırah beyannamesini 12 Mayıs'a kadar verir.",
+     "dikkat": "On beş gün yola çıkma, bir ay belge verme süresidir."
+    },
+    {
+     "b": "Memuriyet mahallinde görev",
+     "m": [
+      "28",
+      "39",
+      "48",
+      "49"
+     ],
+     "p": [
+      "Şehir içindeki görevde gündelik yoktur; taşıt gerekiyorsa gerçek yol masrafı ödenebilir. Sürekli gezerek çalışan tebliğ memuru, veznedar ya da takip memuru gibi görevliler için ayrı düzen vardır, kart gibi araçlar kullanılır.",
+      "Görevi gereği memuriyet mahalli dışında sürekli gezici çalışan personel de olağan geçici görevli gibi hesaplanmaz. Bunlarda yetkili Bakanlığın uygun gördüğü unvanlara, gezilen gün için gündeliğin üçte biri tazminat olarak verilebilir."
+     ],
+     "ornek": "Masa başı memur şehir içindeki adliyeye bir kez gönderildi: yol masrafı düşünülebilir. Her gün evrak dağıtan görevli aynı kurala göre her gidişte ayrı ödeme isteyemez."
+    },
+    {
+     "b": "Hakkın korunması",
+     "m": [
+      "56",
+      "57",
+      "61"
+     ],
+     "p": [
+      "Harcırah işi yaptıran kurumun bütçesinden ödenir ve borç nedeniyle haczedilemez. Çünkü bu para kişinin zenginliği değil, görevini yapabilmesinin karşılığıdır.",
+      "Kadrosu kaldırılarak açıkta kalan ya da görevden uzaklaştırılıp aklanan kişi gibi özel durumlarda altı aylık başvuru süresi vardır. Mücbir sebep varsa süre, engel kalkınca başlar."
+     ],
+     "ornek": "Memurun maaşında başka bir borç nedeniyle haciz bulunsa da kendisine verilecek görev yolluğu bu borç için kesilemez."
+    }
+   ],
    "temel": [
     "Görevdeyken öğle vaktini geçirirsen gündeliğin üçte biri, akşamı da geçirirsen üçte ikisi, geceyi de geçirirsen tamamı verilir.",
     "Aynı yerde çok uzun kalınırsa gündelik azalır ve sonunda biter.",

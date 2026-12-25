@@ -19,6 +19,69 @@
     "9"
    ],
    "amac": "Mal bildiriminin konusunu, sürelerini ve verileceği yeri ezbere değil mantığıyla bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden mal bildirimi istenir?",
+     "m": [
+      "2",
+      "9"
+     ],
+     "p": [
+      "Kamu gücü kullanan kişinin malı, açıklanabilir bir kazançtan gelmelidir. Baştaki fotoğraf çekilmezse sonradan ne arttığı bilinemez. Mal bildirimi bu ilk fotoğraf, yenileme ise sonraki fotoğraftır.",
+      "Memurlar dışında seçilmiş kamu görevlileri, noterler ve Kanunda sayılan başka görevliler de kapsamdadır. Seçimle gelenlerden muhtarlar ve ihtiyar heyeti üyeleri hariç tutulmuştur.",
+      "Bildirim gizlidir, özel dosyada saklanır. Etik Kurul gerektiğinde inceleyebilir; banka gibi kuruluşlar istenen bilgiyi otuz gün içinde verir."
+     ],
+     "ornek": "Belediye başkanı bildirim verir, muhtar bu Kanuna göre vermez."
+    },
+    {
+     "b": "Neler yazılır?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Üç kişiyi düşün: kendin, eşin, velayetin altındaki çocuğun. Bunların taşınmazları değerine bakılmadan yazılır. Para, altın, araç, hisse ve alacak gibi şeylerde ise görevlinin aylık net ödemesinin beş katını aşma ölçüsü vardır.",
+      "Beş kat her mal için ayrı hesaplanır; küçük mallar toplanıp sınıra ulaştırılmaz. Malın kaynağı ile borçlar ve nedenleri de yazılır, çünkü amaç malın nereden geldiğini görmektir."
+     ],
+     "ornek": "Aylık net ödeme 60 birim olsun. Sınır 300 birimdir. 250 birimlik altın ile 200 birimlik motosiklet ayrı ayrı sınırın altındadır. Küçük bir tarla ise değerine bakılmadan yazılır.",
+     "dikkat": "Reşit çocuk velayet altında değildir; onun malı bu tanıma girmez."
+    },
+    {
+     "b": "Ne zaman verilir?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Atanmada bildirim giriş belgeleriyle birlikte verilir. Verilmezse atama yapılamaz. Bu, sonradan tamamlanacak bir evrak değildir.",
+      "Göreve başladıktan sonra çoğu olayda süre bir aydır: önemli mal değişikliği, görevden ayrılma, yönetim ya da denetim kurulu üyeliğine başlama. Seçimle gelinen görevde süre, seçimin kesinleşmesini izleyen iki aydır."
+     ],
+     "ornek": "Memur 10 Nisan'da ev aldı. Mal varlığındaki bu önemli değişikliği bir ay içinde, yani 10 Mayıs'a kadar bildirir. Beş yıllık yenilemeyi bekleyemez.",
+     "dikkat": "Ayrılan görevli de bildirim verir; sorumluluk son iş gününde bitmez."
+    },
+    {
+     "b": "Beş yılda bir yenileme",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Görevi sürenler, sonu sıfır ve beş ile biten yıllarda şubat sonuna kadar bildirimi yeniler. Takvim herkes için ortaktır; kişinin işe giriş tarihine göre değişmez.",
+      "Yetkili merci yeni bildirimi eskisiyle karşılaştırır. Kurum personelinde bildirim, özlük dosyasının tutulduğu makama verilir. Ayrılan kişi de görevdeyken vermesi gereken yere verir."
+     ],
+     "ornek": "2028'de göreve başlayan memur giriş bildirimini verir, ilk ortak yenilemeyi 2030 Şubat sonuna kadar yapar. 2033'ü beklemez."
+    },
+    {
+     "b": "Yabancıdan gelen hediye",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Resmî ziyarette verilen hediyeyi geri çevirmek bazen nezaketsizlik olur. Kanun bu yüzden değeri yüksek hediyeyi kişide bırakmaz, kuruma aktarır.",
+      "Yabancı devlet, uluslararası kuruluş ya da Türk uyruğunda olmayan kişiden gelen hediye, alındığı gün on aylık net asgari ücret toplamını aşıyorsa bir ay içinde kuruma teslim edilir. Yabancı devlet adamının ve uluslararası kuruluş temsilcisinin imzalı hatıra fotoğrafının çerçevesi bunun dışındadır."
+     ],
+     "ornek": "Hediye 5 Haziran'da alındı ve sınırın üstünde. 5 Temmuz'a kadar kuruma teslim edilir. Değer, teslim günündeki değil alındığı tarihteki değerdir.",
+     "dikkat": "Bu sınır “altındaysa her hediye serbest” demek değildir. Görevle ilişkili hediyede etik kuralları ayrıca uygulanır."
+    }
+   ],
    "temel": [
     "Kamu görevlisi göreve girerken “neyim var” diye yazar. Sonra malı çok değişirse yine yazar.",
     "Yalnız kendi malını değil, eşinin ve velayeti altındaki çocuklarının malını da bildirir.",
@@ -218,6 +281,71 @@
     "19"
    ],
    "amac": "Bildirim suçlarını cezalarıyla eşleştirmek ve 4483 izninin neden aranmadığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Haksız mal nedir?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "İki yol vardır. Ya malın kanuna ve genel ahlaka uygun kazanıldığı ispat edilemez ya da kişinin yaşayışındaki harcama geliriyle açıklanamaz. Yani yalnız tapuya değil, harcamaya da bakılır.",
+      "Zengin olmak yasak değildir. Miras, eşin kazancı ya da eski birikim malı açıklayabilir. Bu nedenle bildirime kaynağı doğru yazmak görevliyi korur."
+     ],
+     "ornek": "Memur gelirine göre çok pahalı bir ev aldı. Miras kaldığını belgelerse mal açıklanmıştır. Kaynağı ispatlayamaz ve gelirine uymazsa haksız mal konusu olur."
+    },
+    {
+     "b": "Bildirmemek ve yanlış bildirmek",
+     "m": [
+      "10",
+      "12"
+     ],
+     "p": [
+      "Unutmak ile yalan söylemek aynı değildir. Süresinde vermeyen kişiye önce ihtar gelir. Otuz gün içinde mazeretsiz vermezse üç aya kadar hapis cezası gündeme gelir.",
+      "Bilgiyi gerçeğe aykırı veren kişi için ihtar basamağı yoktur ve ceza altı aydan üç yıla kadardır. Soruşturma sırasında istenen bildirimi süresinde vermemek de ayrıca, üç aydan bir yıla kadar cezalandırılır."
+     ],
+     "ornek": "İhtar 1 Ekim'de tebliğ edildi. Memur 31 Ekim'e kadar bildirimini verirse ihtara uymuş olur.",
+     "dikkat": "Üç aya kadar ceza ihtara uymayana, üç aydan bir yıla kadar ceza soruşturmadaki bildirimi vermeyenedir."
+    },
+    {
+     "b": "Haksız malın sonuçları",
+     "m": [
+      "13",
+      "14",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Haksız mal edinen, bu malı kaçıran ya da gizleyen kişi üç yıldan beş yıla kadar hapis ve para cezası alır. Mal zoralımla elinden alınır. Mal bulunamazsa değerine eşit bedel Hazineye ödenir ve bu bedel 6183 sayılı Kanuna göre toplanır.",
+      "Kamu hizmetinden yasaklama haksız malda ömür boyudur. Bildirimin içeriğini açıklama ve gerçeğe aykırı bildirimde ise ceza süresi kadardır.",
+      "Bu bölümdeki cezalar ertelenemez, hapis paraya çevrilemez. Tek ayrıcalık, ihtara rağmen bildirim vermeme cezasıdır."
+     ],
+     "ornek": "Haksız edinilen araç satılmış ve bulunamıyor. Sonuç kaybolmaz; aracın değeri kadar para Hazineye ödetilir."
+    },
+    {
+     "b": "İzin aranmayan suçlar",
+     "m": [
+      "17",
+      "19"
+     ],
+     "p": [
+      "4483 izin ister, 3628 ise en ağır yolsuzluk suçlarında bu kapıyı kaldırır. İrtikâp, rüşvet, zimmet, görevle bağlantılı kaçakçılık, resmî ihaleye fesat ve Devlet sırrını açıklama bunlardandır. Savcı doğrudan soruşturur ve durumu amirine bildirir.",
+      "Kural müsteşar, vali ve kaymakam için uygulanmaz. Savcı, ihbarı doğrulayan belirti bulursa sanıktan mal bildirimi ister. Malın kaçırıldığı yolunda delil varsa bazı yakınlarından da ister. Bu bildirimin süresi yedi gündür."
+     ],
+     "ornek": "Gümrük memurunun rüşvet aldığı iddiasında savcı validen izin beklemez. Aynı memurun izin kapsamındaki başka bir görev suçu iddiasında ise 4483 yolu işler.",
+     "dikkat": "İstenen mal bildirimi yedi gün, m.10'daki ihtar otuz gündür."
+    },
+    {
+     "b": "İhbar ve ihbarcının korunması",
+     "m": [
+      "18"
+     ],
+     "p": [
+      "Bu suçlarda ihbar doğrudan savcılığa yapılır. Tutanak tutulur ve bir örneği ihbarcıya verilir. İhbarcının kimliği rızası olmadan açıklanmaz; insanlar korkmadan konuşabilsin diye.",
+      "Koruma sınırsız değildir. İhbar asılsız çıkarsa, hakkında takibat yapılan kişi isterse kimlik açıklanır. Müfettiş de delil bulduğunda dosyayı kendi masasında tutamaz, savcılığa iletir."
+     ],
+     "ornek": "Müfettiş incelemede rüşvet belirtisi buldu. İdari raporun bitmesini gerekçe göstererek bekletemez; Cumhuriyet başsavcılığına bildirir."
+    }
+   ],
    "temel": [
     "Kazancına uymayan malın kaynağını gösteremezsen bu, haksız mal edinme sayılır.",
     "Yanlış bildirim yapmak, hiç yapmamaktan daha ağır cezalandırılır.",

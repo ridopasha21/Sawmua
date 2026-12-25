@@ -23,6 +23,71 @@
     "11"
    ],
    "amac": "Devletin şeklini, niteliklerini, değiştirilemeyen hükümleri ve üç yetkinin kimde olduğunu birbirine karıştırmadan söylemek.",
+   "anlatim": [
+    {
+     "b": "Anayasa neyi kurar?",
+     "m": [
+      "1",
+      "2",
+      "3"
+     ],
+     "p": [
+      "Bir binada önce temeli atarsın. Anayasanın ilk üç maddesi Devletin temelidir: şekli Cumhuriyettir, nitelikleri sayılmıştır, bütünlüğü ve simgeleri bellidir.",
+      "Şekil ile nitelik arasındaki farkı bir soruyla ayır. “Türkiye Devleti nedir?” sorusunun cevabı Cumhuriyettir. “Bu Cumhuriyet nasıldır?” sorusunun cevabı demokratik, laik, sosyal bir hukuk Devleti olmasıdır. Dil, bayrak, marş ve başkent ise üçüncü maddededir."
+     ],
+     "ornek": "“Laiklik hangi maddede?” sorusunun cevabı m.2'dir. “Başkent Ankara” ise m.3'tür.",
+     "dikkat": "Cumhuriyet hem birinci maddenin konusu hem ikinci maddenin öznesidir. Devletin şekli denince m.1'i seç."
+    },
+    {
+     "b": "Kilitli hükümler",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Dördüncü madde üç odaya kilit takar: birinci, ikinci ve üçüncü maddeler. Kilit çifttir; bu hükümler değiştirilemez, değiştirilmeleri önerilemez.",
+      "Teklifin de yasak olmasının nedeni, konunun Mecliste oylamaya hiç gelmemesidir. Yalnız değiştirme yasaklansaydı aynı öneri sürekli gündeme taşınabilirdi."
+     ],
+     "ornek": "Beşinci madde devletin amaç ve görevlerini anlatır. Önemlidir ama dördüncü maddede sayılan kilitli hükümler arasında değildir."
+    },
+    {
+     "b": "Egemenlik ve üç yetki",
+     "m": [
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Egemenlik milletindir; millet onu yetkili organları eliyle kullanır. Hiçbir organ “bu yetki bende doğal olarak var” diyemez, yetkisini Anayasada göstermelidir.",
+      "Yetkiler üçe ayrılır. Yasama Meclisindir ve devredilemez. Yürütmeyi Cumhurbaşkanı kullanır; madde buna hem yetki hem görev der. Yargıyı bağımsız ve tarafsız mahkemeler Türk Milleti adına kullanır.",
+      "Devredilemezlik sözü yasama maddesinde geçer. Meclis, kanun yapma yetkisini bir bakana ya da kuruma bırakamaz."
+     ],
+     "ornek": "Bir kurum, dayanağı olmayan yeni bir yetkiyi iç yazıyla kendine tanıdı. Yazının altında yönetici imzası bulunması yetki kaynağı oluşturmaz."
+    },
+    {
+     "b": "Eşitlik herkese aynısını yapmak mıdır?",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Eşitlik, aynı durumda olana aynı davranmaktır. Dil, ırk, cinsiyet, düşünce ve inanç gibi nedenlerle ayrım yapılamaz, kimseye ayrıcalık tanınamaz.",
+      "Bazen gerçek eşitlik için destek gerekir. Kadın erkek eşitliğini yaşama geçiren tedbir ile çocuk, yaşlı, engelli, şehit yakını ve gazileri koruyan tedbir eşitliğe aykırı sayılmaz."
+     ],
+     "ornek": "Engelli kişiye ayrı giriş kapısı açmak ayrıcalık değildir. Tanıdığını kuyrukta öne almak ayrıcalıktır."
+    },
+    {
+     "b": "Anayasanın üstünlüğü",
+     "m": [
+      "5",
+      "11"
+     ],
+     "p": [
+      "Anayasa yalnız Meclise yazılmış bir kitap değildir. Yargıyı, idareyi, kuruluşları ve kişileri de bağlar. Kanun Anayasaya, yönetmelik de dayandığı kanuna uymak zorundadır; hukukta alt basamak üst basamağın sınırında kalır.",
+      "Devletin görevi yalnız yasak koymak değildir. İnsanların haklarını kullanmasının önündeki siyasal, ekonomik ve sosyal engelleri kaldırmaya da çalışır."
+     ],
+     "ornek": "Kurumun iç yazısı temel hakkı kanunda olmayan bir şartla daraltıyorsa sorun yazının yönetici tarafından imzalanıp imzalanmadığı değil, üst hukuk kurallarına uyup uymadığıdır."
+    }
+   ],
    "temel": [
     "Anayasa’nın ilk on bir maddesi devletin kimlik kartıdır: adı ne, neye benzer, dili ne, başkenti neresi, kim adına karar verir.",
     "İlk üç madde kilitlidir. Değiştirilemez, değiştirilmesi teklif bile edilemez. Kilidi koyan dördüncü maddedir.",
@@ -259,7 +324,7 @@
   {
    "id": "haklar",
    "ad": "Temel haklar ve ödevler",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "12",
     "13",
@@ -286,6 +351,107 @@
     "74"
    ],
    "amac": "Bir hakkın nasıl sınırlanacağını, olağanüstü durumda bile dokunulamayan çekirdeği ve sınavda sorulan süreleri bilmek.",
+   "anlatim": [
+    {
+     "b": "Hak nasıl sınırlanır?",
+     "m": [
+      "12",
+      "13",
+      "14"
+     ],
+     "p": [
+      "Temel hak kişiliğe bağlıdır; kişi ondan vazgeçemez ve hakkını devredemez. Ama hakların çoğu sınırsız da değildir. Sınırlamayı beş kapıdan geçirerek denetle.",
+      "Hakkın özü kalıyor mu? Sebep Anayasanın o hakla ilgili maddesinde var mı? Kanunla mı yapılmış? Demokratik toplum ve laik Cumhuriyetin gereklerine uygun mu? Ölçülü mü? Bir kapıda takılırsa sınırlama Anayasaya uygun değildir.",
+      "Ölçülülük, amaca ulaşmak için gereğinden ağır araç kullanmamaktır. Haklar da başkalarının haklarını ya da demokratik Cumhuriyeti yok etmek için kullanılamaz."
+     ],
+     "ornek": "Kısa bir güvenlik kontrolü yeterliyken bütün yolun aylarca kapatılması, sebep geçerli olsa bile ölçülülük sorunu doğurur.",
+     "dikkat": "Araç “ancak kanunla”dır. Kararname, yönetmelik ya da genelge ile sınırlama şıkkı çeldiricidir."
+    },
+    {
+     "b": "Olağanüstü dönem ve dokunulamayan haklar",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Savaş, seferberlik ve olağanüstü hâlde bazı hakların kullanılması geçici olarak durdurulabilir. Yine de tedbir durumun gerektirdiği kadar olur ve uluslararası yükümlülükler çiğnenmez.",
+      "Bir çekirdek vardır ki o dönemde de korunur: yaşam ve vücut bütünlüğü, inancı açıklamaya zorlanmama, suç ve cezanın geçmişe yürümemesi, suçu mahkemece saptanana kadar masum sayılma. Savaş hukukuna uygun fiillerden doğan ölümler yaşam hakkında ayrıca belirtilmiştir.",
+      "Yabancıların hakları da uluslararası hukuka uygun olarak kanunla sınırlanabilir."
+     ],
+     "ornek": "Olağanüstü hâlde çıkarılan bir kuralın, geçen yıl yapılmış ve o gün suç olmayan bir fiili cezalandırması mümkün değildir."
+    },
+    {
+     "b": "Yakalama, arama ve elkoyma süreleri",
+     "m": [
+      "19",
+      "20",
+      "21"
+     ],
+     "p": [
+      "Özgürlüğü kısıtlanan kişi hâkime çabuk ulaşmalıdır. Yakalanan kişi, en yakın mahkemeye gönderilme süresi hariç en geç kırk sekiz saat, toplu suçta en çok dört gün içinde hâkim önüne çıkarılır.",
+      "Üst, eşya ve konut aramasında kural hâkim kararıdır. Gecikme sakıncalıysa kanunla yetkili kılınan merci yazılı emir verebilir. Emir yirmi dört saat içinde hâkim onayına sunulur; hâkim, elkoymadan itibaren kırk sekiz saat içinde kararını açıklar. Yoksa elkoyma kendiliğinden kalkar."
+     ],
+     "ornek": "Eşyaya pazartesi 10.00'da yazılı emirle el kondu. Dosya salı 10.00'a kadar hâkime sunulur. Hâkimin kararı için son an çarşamba 10.00'dur; kırk sekiz saat sunuştan değil, elkoymadan başlar.",
+     "dikkat": "Gözaltındaki kırk sekiz saat ile elkoymadaki kırk sekiz saat aynı konu değildir."
+    },
+    {
+     "b": "Suç ve ceza güvenceleri",
+     "m": [
+      "36",
+      "38",
+      "40"
+     ],
+     "p": [
+      "Fiil işlendiği gün suç değilse sonradan ceza verilemez. Cezayı kanun koyar. Herkes yalnız kendi fiilinden sorumludur. Kimse kendisini ya da kanunda gösterilen yakınlarını suçlamaya zorlanamaz ve hukuka aykırı bulgu delil olamaz.",
+      "Herkes mahkemede iddia ve savunma yapabilir. Devlet de vatandaşın karanlıkta kalmaması için işlemine başvuru yerini ve süresini yazar. Ceza kararının altındaki başvuru yolu cümlesi, bir süs değil Anayasa gereğidir."
+     ],
+     "ornek": "Şirketin sürücüsü suç işledi. Sırf aynı şirkette çalışıyor diye muhasebeciye ceza verilemez; ayrıca kendi fiili araştırılır."
+    },
+    {
+     "b": "Seyahat, dernek, toplantı ve sendika",
+     "m": [
+      "17",
+      "23",
+      "33",
+      "34",
+      "51"
+     ],
+     "p": [
+      "Dernek, sendika ve toplantıda ortak ilke önceden izin alınmamasıdır. İzin aranmaması kural bulunmadığı anlamına gelmez; Anayasadaki sebeplerle kanun sınır koyabilir. Derneğe ya da sendikaya üyelik zorla olmaz, üyelikte kalmaya da kimse zorlanamaz.",
+      "Vatandaşın yurt dışına çıkması yalnız suç soruşturması ya da kovuşturması nedeniyle ve hâkim kararıyla sınırlanabilir. Vatandaş sınır dışı edilemez, yurda girmesi engellenemez."
+     ],
+     "ornek": "Gümrük kapısındaki memur, vatandaşın yurda girişini kendi takdiriyle reddedemez. Eşyasına ilişkin gümrük işlemi yapılması ise bundan ayrı bir konudur."
+    },
+    {
+     "b": "Vatandaşlık, seçim ve parti",
+     "m": [
+      "42",
+      "66",
+      "67",
+      "68",
+      "70"
+     ],
+     "p": [
+      "Türk anne ya da babanın çocuğu Türk'tür. On sekiz yaşını dolduran vatandaş oy kullanabilir. Seçimin güvencesi gizli oy, açık sayım ve yargı yönetimidir.",
+      "Memur siyasi partiye üye olamaz ama oy verebilir. Bu iki şeyi birbirine karıştırma. Kamu hizmetine girerken görevin gerektirdiği niteliklerden başka ayrım yapılamaz.",
+      "İlköğretim bütün vatandaşlar için zorunlu, Devlet okulunda parasızdır."
+     ],
+     "ornek": "Muayene memuru seçimde oy kullanır; bir partinin üyesi olması ise yasaktır."
+    },
+    {
+     "b": "Vergi, dilekçe ve kamu denetçisi",
+     "m": [
+      "73",
+      "74"
+     ],
+     "p": [
+      "Vergide üç cümleyi birbirine bağla: herkes mali gücüne göre öder, yük adaletli dağılır, vergi kanunla konur. Cumhurbaşkanına verilen yetki sınırsız değildir. Yalnız muaflık, istisna, indirim ve oranda, kanunun çizdiği alt ve üst sınırlar arasında değişiklik yapabilir.",
+      "Vatandaş dilekçe verebilir, bilgi isteyebilir ve kamu denetçisine başvurabilir. Kamu Denetçiliği Kurumu Meclis Başkanlığına bağlıdır ve idarenin işleyişini inceler. Başdenetçiyi Meclis gizli oyla dört yıl için seçer."
+     ],
+     "ornek": "Kanun bir vergide oranın yüzde 1 ile yüzde 40 arasında belirlenmesine izin veriyorsa yüzde 45 kararla konamaz.",
+     "dikkat": "Yeni bir vergi yaratmak ile var olan verginin oranını sınırlar içinde değiştirmek farklıdır."
+    }
+   ],
    "temel": [
     "Haklar doğuştandır; kimse senden alamaz, sen de vazgeçemezsin. Devlet onları ancak kanunla ve Anayasa’da yazan sebeple daraltabilir.",
     "Savaşta ve olağanüstü hâlde bile bazı haklara el sürülemez: yaşamak, inanmaya ya da inancını açıklamaya zorlanmamak, suçluluğu kanıtlanana kadar suçsuz sayılmak.",
@@ -568,7 +734,7 @@
   {
    "id": "yasama",
    "ad": "Yasama: TBMM",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "75",
     "76",
@@ -585,6 +751,86 @@
     "98"
    ],
    "amac": "Meclis’in kuruluşunu, yeter sayılarını, kanunun yolculuğunu ve bugün geçerli olan denetim yollarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Meclis nasıl oluşur?",
+     "m": [
+      "75",
+      "76",
+      "77",
+      "78",
+      "80"
+     ],
+     "p": [
+      "Meclis altı yüz milletvekilinden oluşur. On sekiz yaş seçilmek için de yeterlidir, ama Anayasada sayılan engellerin bulunmaması gerekir. Memur aday olacaksa önce görevinden çekilir.",
+      "Meclis ve Cumhurbaşkanı seçimleri beş yılda bir aynı gün yapılır. Milletvekili seçildiği ilin değil bütün milletin temsilcisidir.",
+      "Savaş nedeniyle seçim yapılamıyorsa Meclis seçimi bir yıl erteleyebilir. Ara seçim olağan durumda her dönemde bir kez ve genel seçimden otuz ay sonra yapılır; boşalma üye tamsayısının yüzde beşini bulursa üç ay içinde seçim kararı verilir."
+     ],
+     "ornek": "Altı yüzün yüzde beşi otuzdur. Otuz üyelik boşalırsa otuz ay kuralının istisnası gündeme gelir. Genel seçime bir yıl kala ise bu ara seçim yapılamaz."
+    },
+    {
+     "b": "Sorumsuzluk ve dokunulmazlık",
+     "m": [
+      "83"
+     ],
+     "p": [
+      "Milletvekilinin kürsüde özgür konuşması gerekir. Oyu, sözü ve düşüncesi nedeniyle sorumlu tutulmaz; buna yasama sorumsuzluğu denir ve üyelik bitince de sürer.",
+      "Dokunulmazlık ise başka bir suç iddiasında, Meclis kararı olmadan tutulmasını ve yargılanmasını engeller. Bu bir af değildir, yalnız geçici bir engeldir. Üyelik boyunca zamanaşımı da işlemez. Ağır cezayı gerektiren suçüstü ile maddede yazılan m.14 durumları kapsam dışıdır."
+     ],
+     "ornek": "Milletvekilinin kürsü konuşması sorumsuzluk, trafik kazası nedeniyle yargılanması dokunulmazlık sorusudur.",
+     "dikkat": "Dokunulmazlık kaldırılabilir. Sorumsuzlukta ise böyle bir kaldırma usulü yoktur."
+    },
+    {
+     "b": "Bir kanun nasıl doğar?",
+     "m": [
+      "87",
+      "88",
+      "89"
+     ],
+     "p": [
+      "Birinci adım tekliftir ve teklifi milletvekili verir. İkinci adım Meclisin görüşüp kabul etmesidir. Üçüncü adımda Cumhurbaşkanı on beş gün içinde yayımlar ya da gerekçeyle geri gönderir.",
+      "Geri gönderme kanunu öldürmez. Meclis onu üye tamsayısının salt çoğunluğuyla, yani en az 301 oyla aynen kabul ederse Cumhurbaşkanı yayımlar. Meclis yeni değişiklik yaparsa değişen kanun tekrar geri gönderilebilir.",
+      "Bütçe kanunu geri gönderilemez. Genel ve özel af için 600 üyenin beşte üçü, yani 360 oy aranır."
+     ],
+     "ornek": "Geri gelen kanun 290 oyla aynen kabul edildi. 301 oy bulunmadığı için aranan çoğunluk sağlanmamıştır.",
+     "dikkat": "Kanun teklifini bakan ya da Cumhurbaşkanı vermez; Anayasanın bugünkü metninde milletvekili verir. Bütçe kanununun teklifi ise ayrı maddede düzenlenmiştir."
+    },
+    {
+     "b": "Toplantı ve karar sayısı",
+     "m": [
+      "95",
+      "96"
+     ],
+     "p": [
+      "Toplanmak için en az üçte bir, yani 200 üye bulunur. Karar için katılanların yarısından fazlası gerekir. Bir de taban vardır: karar 151 oyun altına inemez.",
+      "Neden taban var? Az katılımda çok küçük bir grubun bütün millet adına karar almasını önlemek için. Anayasa bir iş için ayrı çoğunluk yazıyorsa o özel sayı uygulanır.",
+      "Siyasi parti grubu ise en az yirmi milletvekiliyle kurulur."
+     ],
+     "ornek": "Oturuma 220 kişi katıldı. Salt çoğunluk 111'dir ama 151 tabanı uygulanır. 320 kişi katılsaydı 161 oy gerekirdi."
+    },
+    {
+     "b": "Uluslararası antlaşmalar",
+     "m": [
+      "90"
+     ],
+     "p": [
+      "Antlaşmanın onaylanması kural olarak Meclisin bunu kanunla uygun bulmasına bağlıdır. Usulüne göre yürürlüğe giren antlaşma kanun hükmündedir ve Anayasaya aykırı olduğu iddiasıyla Anayasa Mahkemesine götürülemez.",
+      "Temel hak konusunda antlaşma ile kanun farklı şey söylüyorsa antlaşma uygulanır. Dikkat et, bu üstünlük cümlesi her antlaşma için değil, temel hak ve özgürlük antlaşmaları için yazılmıştır."
+     ],
+     "ornek": "Süresi bir yılı aşmayan bazı ekonomik, ticari ve teknik antlaşmalar, maddedeki şartlar varsa yayımlanarak yürürlüğe konabilir. Yayımından başlayarak iki ay içinde Meclisin bilgisine sunulur."
+    },
+    {
+     "b": "Meclisin denetim araçları",
+     "m": [
+      "98"
+     ],
+     "p": [
+      "Meclis bilgi almak istiyorsa araştırma, bir konuyu Genel Kurulda konuşmak istiyorsa genel görüşme, bir bakanın görev suçunu inceletecekse soruşturma, yazılı cevap istiyorsa yazılı soru yolunu kullanır.",
+      "Araştırma konuya, soruşturma kişiye yönelir. Yazılı soru Cumhurbaşkanı yardımcısı ve bakanlara yöneltilir, en geç on beş günde cevaplanır. Gensoru ve sözlü soru bugünkü listede yoktur."
+     ],
+     "ornek": "Trafik kazalarının nedenlerini öğrenmek için Meclis araştırması yapılır. Bir bakanın göreviyle ilgili suç iddiası için Meclis soruşturması istenir."
+    }
+   ],
    "temel": [
     "Meclis altı yüz milletvekilidir. Seçimi Cumhurbaşkanı seçimiyle aynı gün, beş yılda bir yapılır.",
     "Kanunu yalnız milletvekilleri teklif eder. Meclis kabul eder, Cumhurbaşkanı on beş gün içinde yayımlar ya da gerekçesiyle geri gönderir.",
@@ -829,7 +1075,7 @@
   {
    "id": "yurutme",
    "ad": "Yürütme ve idare",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "101",
     "104",
@@ -848,6 +1094,101 @@
     "129"
    ],
    "amac": "Cumhurbaşkanı’nın seçimini ve yetkilerini, kararnamenin sınırlarını ve idarenin memuru doğrudan ilgilendiren ilkelerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Cumhurbaşkanı nasıl seçilir?",
+     "m": [
+      "101",
+      "106",
+      "116"
+     ],
+     "p": [
+      "Aday kırk yaşını doldurmuş, yükseköğrenim yapmış ve milletvekili seçilme yeterliliği olan vatandaş olmalıdır. Süre beş yıl, seçilme sayısı en çok ikidir.",
+      "İlk turda geçerli oyların salt çoğunluğu aranır. Kimse alamazsa izleyen ikinci pazar ilk iki aday yarışır. İkinci dönemde Meclis seçimlerin yenilenmesine karar verirse Cumhurbaşkanı bir kez daha aday olabilir.",
+      "Makam boşalırsa kırk beş gün içinde seçim yapılır. Vekâleti Cumhurbaşkanı yardımcısı üstlenir."
+     ],
+     "ornek": "İlk turda oylar yüzde 48, 40 ve 12 dağıldı. En çok oyu alan seçilmiş sayılmaz; ilk iki aday ikinci tura kalır.",
+     "dikkat": "Meclisin seçimi yenileme kararında beşte üç, yani 360 oy gerekir."
+    },
+    {
+     "b": "Kanun mu, kararname mi?",
+     "m": [
+      "104",
+      "124"
+     ],
+     "p": [
+      "Kararname yürütmenin düzenleme aracıdır, ama kanunun yerine geçen ikinci bir kanun değildir. Dört soruyla sınırını bul: Konu yürütmeyle mi ilgili? Kişi hakları ya da siyasi haklar gibi yasak alana mı giriyor? Anayasa bu konuyu yalnız kanuna mı bırakmış? Kanun zaten açıkça düzenlemiş mi?",
+      "Kanun ile kararname farklıysa kanun uygulanır. Meclis aynı konuda sonradan kanun yaparsa kararname hükümsüz kalır.",
+      "Yönetmelik ise kanunun ya da kararnamenin uygulanmasını gösterir. Cumhurbaşkanı, bakanlıklar ve kamu tüzel kişileri kendi görev alanlarında yönetmelik çıkarabilir."
+     ],
+     "ornek": "Bakanlığın birimlerini düzenleyen kural kararname konusu olabilir. Oy hakkının şartını kararnameyle değiştirmek olağan dönemde mümkün değildir."
+    },
+    {
+     "b": "Olağanüstü hâl",
+     "m": [
+      "119"
+     ],
+     "p": [
+      "Cumhurbaşkanı, Anayasada sayılan nedenlerle en çok altı ay için olağanüstü hâl ilan edebilir. Karar aynı gün Resmî Gazetede yayımlanır ve Meclise sunulur. Meclis süreyi kısaltabilir, uzatabilir ya da olağanüstü hâli kaldırabilir. Cumhurbaşkanının talebiyle her uzatma en çok dört aydır; savaşta bu dört ay sınırı aranmaz.",
+      "Bu dönemin kararnamesi kanun hükmündedir ve bazı olağan sınırlara bağlı değildir. O da aynı gün Meclise gider. Meclis üç ay içinde görüşüp karara bağlamazsa kendiliğinden yürürlükten kalkar; savaş ve mücbir nedenle toplanamama ayrıktır."
+     ],
+     "ornek": "Kararname 1 Şubat'ta yayımlandı ve Meclis üç ay içinde karar vermedi. Toplanmaya engel sayılı hâl yoksa kararname kendiliğinden kalkar.",
+     "dikkat": "İlk ilanda altı ay, uzatmada dört ay, kararnamenin görüşülmesinde üç ay."
+    },
+    {
+     "b": "Cumhurbaşkanı ve bakanların sorumluluğu",
+     "m": [
+      "105",
+      "106"
+     ],
+     "p": [
+      "Suç iddiasında yol, önergeden Yüce Divana uzanan basamaklardır. Önerge üye tamsayısının salt çoğunluğuyla, yani 301 üyeyle verilir. Soruşturma açılması için 360, Yüce Divana sevk için 400 üyenin gizli oyu gerekir.",
+      "Soruşturmayı on beş kişilik komisyon yapar. Komisyonun süresi iki aydır ve bir ay uzatılabilir. Yüce Divan üç ayda bitirir, bir kez üç aylık ek süre olabilir.",
+      "Sayılar Cumhurbaşkanı ile Cumhurbaşkanı yardımcısı ve bakan için aynıdır. Fark, bakan ve yardımcıda bu yolun görevle ilgili suçlar için yazılmasıdır."
+     ],
+     "ornek": "Sayıları merdiven gibi hatırla: 301 istenir, 360 soruşturulur, 400 sevk edilir."
+    },
+    {
+     "b": "İdarenin yapısı ve yargı denetimi",
+     "m": [
+      "123",
+      "125",
+      "126",
+      "127"
+     ],
+     "p": [
+      "İdare bir bütündür ama her işi başkentten yürütülmez. İller merkezi idarenin parçasıdır ve yetki genişliğiyle yönetilir; vali merkez adına bazı kararları kendisi verir. Belediye gibi mahalli idare ise ayrı tüzel kişidir ve yerinden yönetim ilkesine dayanır.",
+      "İdarenin işlemi yargıya açıktır. Hâkim “hukuka uygun mu?” diye sorar, “ben olsam daha iyisini yapardım” diyerek idarenin yerine geçemez. İdari işlem davasında süre yazılı bildirimle başlar."
+     ],
+     "ornek": "Belediyenin parkı hangi sokağa yapacağı tercih olabilir. Hâkim daha güzel sokak seçemez, ama kararın hukuka aykırı olup olmadığını denetler.",
+     "dikkat": "Vali merkezin, belediye başkanı mahalli idarenin yanında düşünülür."
+    },
+    {
+     "b": "Memurun Anayasadaki güvencesi",
+     "m": [
+      "128",
+      "129"
+     ],
+     "p": [
+      "Asli ve sürekli kamu hizmetini memurlar ve diğer kamu görevlileri yürütür. Atanma, hak, yükümlülük ve özlük işleri kanunla düzenlenir; mali ve sosyal haklarda toplu sözleşme ayrıca yer alır.",
+      "Memura savunması alınmadan disiplin cezası verilemez ve disiplin kararı yargıya açıktır. Görev yetkisini kullanırken verdiği zarar için dava idareye açılır, idare şartları varsa memura rücu eder. Ceza kovuşturması ise kural olarak idari izne bağlıdır."
+     ],
+     "ornek": "Vatandaş hatalı işlem nedeniyle zarar gördü. Tazminat davasını doğrudan muayene memuruna değil idareye açar. İdare ödediğini, kusuru varsa memurdan isteyebilir."
+    },
+    {
+     "b": "Başkomutanlık ve Millî Güvenlik Kurulu",
+     "m": [
+      "117",
+      "118"
+     ],
+     "p": [
+      "Başkomutanlık Meclisin manevi varlığından ayrılamaz, Cumhurbaşkanı onu temsil eder. Genelkurmay Başkanı savaşta bu görevi Cumhurbaşkanlığı namına yerine getirir.",
+      "Millî Güvenlik Kurulu Cumhurbaşkanının başkanlığında toplanır ve tavsiye niteliğinde kararlar alır. Cumhurbaşkanı katılamazsa toplantıya Cumhurbaşkanı yardımcısı başkanlık eder."
+     ],
+     "ornek": "Kurulun üyeleri arasında Ticaret Bakanı sayılmaz. Gündem gerektirirse ilgili bakan çağrılıp görüşü alınabilir.",
+     "dikkat": "Kurul kararı emir değil tavsiyedir."
+    }
+   ],
    "temel": [
     "Yürütmenin başı Cumhurbaşkanı’dır. Halk seçer, beş yıl görev yapar, bir kişi en fazla iki kez seçilebilir.",
     "Cumhurbaşkanı yürütme alanında kararname çıkarabilir. Ama kanunun düzenlediği konuya giremez; ikisi çelişirse kanun kazanır.",
@@ -1118,7 +1459,7 @@
   {
    "id": "yargi",
    "ad": "Yargı",
-   "dk": 25,
+   "dk": 30,
    "maddeler": [
     "138",
     "139",
@@ -1132,6 +1473,84 @@
     "160"
    ],
    "amac": "Mahkemelerin bağımsızlığını, Anayasa Mahkemesi’nin kuruluşunu ve yetkilerini, iptal kararının sonucunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Bağımsızlık ve teminat",
+     "m": [
+      "138",
+      "139"
+     ],
+     "p": [
+      "Bağımsızlık karar verirken, teminat meslek hayatında korunmaktır. Hâkime kimse emir veremez, genelge yollayamaz, tavsiyede bulunamaz. Hâkim ve savcı azlolunamaz, Anayasadaki yaştan önce isteği dışında emekli edilemez.",
+      "İdare mahkeme kararına uymak zorundadır. Kararı beğenmemesi, değiştirme ya da geciktirme hakkı vermez; varsa kanun yoluna başvurur."
+     ],
+     "ornek": "Mahkeme eşyanın iadesine karar verdi. Müdürlük “bizce haklı değil” diyerek kararı yerine getirmeyi geciktiremez."
+    },
+    {
+     "b": "Duruşma, gerekçe ve mahkemelerin kuruluşu",
+     "m": [
+      "141",
+      "142"
+     ],
+     "p": [
+      "Duruşma kural olarak herkese açıktır; genel ahlak ya da kamu güvenliği kesin olarak gerektiriyorsa kapalı yapılabilir. Küçükler için özel kural konur. Her karar gerekçeli yazılır, çünkü taraf neden kazandığını ya da kaybettiğini bilmelidir.",
+      "Mahkemelerin kuruluşu ve usulü kanunla düzenlenir. Disiplin mahkemeleri dışında askerî mahkeme kurulamaz; savaş hâli için istisna vardır."
+     ],
+     "ornek": "Kapalı duruşma, gerekçesiz karar anlamına gelmez. Duruşma kapalı yapılsa bile karar gerekçeli yazılır."
+    },
+    {
+     "b": "Anayasa Mahkemesi neyi denetler?",
+     "m": [
+      "146",
+      "148"
+     ],
+     "p": [
+      "On beş üyeli Mahkeme, kanunu, Cumhurbaşkanlığı kararnamesini ve Meclis İçtüzüğünü hem şekil hem esas yönünden inceler. Şekil “doğru usulle mi yapıldı?”, esas “içeriği Anayasaya uygun mu?” sorusudur.",
+      "Anayasa değişikliğinde yalnız şekle bakar. Olağanüstü hâl ve savaş kararnamelerinde ise iptal davası açılamaz.",
+      "Mahkeme bireysel başvuruyu da inceler ve Yüce Divan olarak görev yapar. Üyelerin üçünü Meclis, on ikisini Cumhurbaşkanı seçer."
+     ],
+     "ornek": "Bir kanunun teklif ve oylama usulü tartışılıyorsa şekil, ayrımcılık yaptığı söyleniyorsa esas denetimi konuşulur."
+    },
+    {
+     "b": "İptal davası ve iptal kararının etkisi",
+     "m": [
+      "150",
+      "153"
+     ],
+     "p": [
+      "İptal davasını herkes açamaz. Yetkililer Cumhurbaşkanı, Mecliste en çok üyesi bulunan iki parti grubu ve üye tamsayısının beşte biri, yani 120 milletvekilidir.",
+      "İptal edilen hüküm karar yayımlanınca kalkar. Ani boşluk zarar verecekse Mahkeme yürürlüğü en çok bir yıl erteleyebilir. İptal geriye yürümez; geçmişte yapılmış işlemler yalnız bu kararla silinmez.",
+      "Mahkeme gerekçe yazılmadan iptal kararını açıklayamaz ve Meclisin yerine yeni kural koyamaz."
+     ],
+     "ornek": "Karar 1 Mart 2026'da yayımlandı. Erteleme yapılacaksa bir yılı geçemez; hüküm 1 Mart 2027'den öteye bırakılamaz."
+    },
+    {
+     "b": "Bireysel başvuru",
+     "m": [
+      "148"
+     ],
+     "p": [
+      "Kişi, hakkını kamu gücünün ihlal ettiğini söylüyorsa Anayasa Mahkemesine başvurabilir. Hak hem Anayasada güvenceye alınmış hem Avrupa İnsan Hakları Sözleşmesi kapsamında olmalıdır.",
+      "Önce olağan kanun yolları tüketilir. Anayasa Mahkemesi yeni bir temyiz mahkemesi değildir; kanun yolunda gözetilmesi gereken konuları yeniden incelemez."
+     ],
+     "ornek": "Kişi vergi davasını kaybetti ve istinaf yolu açıkken doğrudan Anayasa Mahkemesine gitti. Olağan yol bitmediği için başvuru şartı eksiktir.",
+     "dikkat": "Bireysel başvuruda kişi, iptal davasında m.150'deki yetkililer vardır."
+    },
+    {
+     "b": "Hâkimler ve Savcılar Kurulu ile Sayıştay",
+     "m": [
+      "159",
+      "160"
+     ],
+     "p": [
+      "Hâkimler ve Savcılar Kurulu on üç üyeli ve iki dairelidir. Başkanı Adalet Bakanıdır. Meslekle ilgili güvencelerin korunmasında rol alır ve mahkemelerin bağımsızlığı esasına göre çalışır.",
+      "Sayıştay merkezi yönetim bütçesindeki kamu idareleri ile sosyal güvenlik kurumlarını Meclis adına denetler, sorumluların hesaplarını hükme bağlar. Mahalli idarelerin hesaplarını da inceler. Kesin hükmüne karşı on beş gün içinde bir kez karar düzeltme istenir; idari yargıya gidilemez.",
+      "Vergi ve benzeri yükümlülükte Danıştay ile Sayıştay ayrı düşerse Danıştay kararı esas alınır."
+     ],
+     "ornek": "Sayıştay kararı 4 Mayıs'ta bildirildi. Karar düzeltme isteminin son günü 19 Mayıs'tır; o gün resmî tatile rastlarsa sürenin uzayıp uzamayacağına ilgili usul kuralı uygulanır.",
+     "dikkat": "Sayıştay hükûmet adına değil Meclis adına denetler."
+    }
+   ],
    "temel": [
     "Hâkime kimse emir veremez, tavsiyede bile bulunamaz. İdare de mahkeme kararını değiştiremez, geciktiremez.",
     "Anayasa Mahkemesi kanunun Anayasa’ya uyup uymadığına bakar. Uymuyorsa iptal eder; iptal geriye yürümez.",

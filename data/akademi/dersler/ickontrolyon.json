@@ -1,0 +1,540 @@
+{
+ "id": "ickontrolyon",
+ "ad": "Kamu İç Kontrol Yönetmeliği",
+ "kisa": "Kamu İç Kontrol",
+ "belge": "7.5.42320",
+ "aciklama": "İç kontrolün ilkeleri ve bileşenleri, sorumlular, güvence beyanı, eylem planları ve süreler.",
+ "konular": [
+  {
+   "id": "sistem",
+   "ad": "İç kontrolün amacı, ilkeleri ve bileşenleri",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "amac": "İç kontrolün ne olduğunu, hangi beş bileşenden oluştuğunu ve standartları kimin belirlediğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İç kontrol nedir?",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "İç kontrol, bir idarenin işlerini amacına ve mevzuata uygun yürütmesi için kurduğu düzenin bütünüdür. Kim neden sorumlu, hangi adım kimin onayından geçecek, hangi kayıt tutulacak gibi soruların yanıtı bu düzendedir.",
+      "Amacı kaynakların verimli kullanılması, usulsüzlüğün önlenmesi, güvenilir bilgi üretilmesi ve varlıkların korunmasıdır."
+     ],
+     "ornek": "Taşınırların belli aralıklarla sayılması bir iç kontrol uygulamasıdır. Kaybı erken gösterir ve sorumluyu belirler."
+    },
+    {
+     "b": "Temel ilkeler",
+     "m": [
+      "1",
+      "6"
+     ],
+     "p": [
+      "İç kontrol yönetimin sorumluluğundadır ve bütün görevlileri kapsar. Önce riskli alanlara bakılır. Her idare kendi hizmetine ve gücüne göre bir sistem kurar.",
+      "Sistem yılda en az bir kez değerlendirilir. Düzenleyici ve denetleyici kurumlar bu Yönetmeliğin dışındadır."
+     ],
+     "dikkat": "İç kontrol yalnız para ile ilgili işleri değil, bütün faaliyetleri kapsar."
+    },
+    {
+     "b": "Beş bileşen",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Kontrol ortamı temeldir: görevler açık, personel yeterli, etik değerler yerleşik olmalıdır. Risk değerlendirmede neyin yanlış gidebileceği belirlenir ve ölçülür. Kontrol faaliyetleri bu riskleri azaltır.",
+      "Bilgi ve iletişim, doğru bilginin ilgilisine zamanında ulaşmasını sağlar. İzleme ise düzenin gerçekten işleyip işlemediğini gösterir."
+     ],
+     "ornek": "Gümrükte yanlış kıymet kabul edilmesi bir risktir. Riskin saptanması risk değerlendirme, ikinci bir kişinin kontrolü ise kontrol faaliyetidir."
+    },
+    {
+     "b": "Bakanlığın rolü ve standartlar",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Hazine ve Maliye Bakanlığı standartları belirler, idareler arasında eşgüdüm sağlar ve rehberlik eder. İdareler hem mali hem mali olmayan işlerinde bu standartlara uymak zorundadır.",
+      "Her standardın genel şartları vardır. Bir standarda uymuş sayılmak için en az bu şartların yerine getirilmesi gerekir."
+     ]
+    }
+   ],
+   "temel": [
+    "İç kontrol yalnız mali işleri değil, bütün işleri kapsar.",
+    "Beş bileşeni vardır.",
+    "Standartları Hazine ve Maliye Bakanlığı belirler."
+   ],
+   "sinav": [
+    "Düzenleyici ve denetleyici kurumlar kapsam dışındadır (m.1).",
+    "İç kontrol yönetim sorumluluğu içinde yürütülür (m.6).",
+    "Öncelik riskli alanlardadır (m.6).",
+    "Sorumluluk bütün görevlileri kapsar (m.6).",
+    "Sistem yılda en az bir kez değerlendirilir (m.6).",
+    "Bileşenler: kontrol ortamı, risk değerlendirme, kontrol faaliyetleri, bilgi ve iletişim, izleme (m.7).",
+    "İdareler mali olmayan işlerinde de standartlara uyar (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "İç kontrol yalnız denetçinin işi değildir. Faaliyette yer alan her görevli sorumludur."
+    },
+    {
+     "m": "7",
+     "p": "Risk değerlendirme riski bulur ve ölçer. Kontrol faaliyeti ise riski kabul edilebilir düzeye indirir."
+    },
+    {
+     "m": "3",
+     "p": "İç denetim, iç kontrol tanımının içindedir; ikisi aynı şey değildir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Beş bileşen",
+     "basliklar": [
+      "Bileşen",
+      "Ne yapar?"
+     ],
+     "satirlar": [
+      [
+       "Kontrol ortamı",
+       "Görev, yetki ve etik yapıyı kurar"
+      ],
+      [
+       "Risk değerlendirme",
+       "Riski belirler, ölçer, sıralar"
+      ],
+      [
+       "Kontrol faaliyetleri",
+       "Riski kabul edilebilir düzeye indirir"
+      ],
+      [
+       "Bilgi ve iletişim",
+       "Bilgiyi kaydeder ve ilgilisine iletir"
+      ],
+      [
+       "İzleme",
+       "Sistemin işleyişini değerlendirir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "İç kontrol sistemi yılda en az bir kez değerlendirilir",
+     "anlam": "Sıklık."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "öncelikle riskli alanlar dikkate alınır",
+     "anlam": "Öncelik."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "idarenin bütün birimlerindeki malî ve malî olmayan her türlü faaliyet, süreç ve işlemleri kapsar",
+     "anlam": "Kapsam."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "Kamu İç Kontrol Standartlarını belirler ve bu standartlara uyulup uyulmadığını izler",
+     "anlam": "Bakanlık."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ickontrolyon-sistem-k1",
+     "deste": "sayi",
+     "on": "İç kontrolün kaç bileşeni vardır?",
+     "arka": "Beş",
+     "m": "7"
+    },
+    {
+     "id": "ickontrolyon-sistem-k2",
+     "deste": "makam",
+     "on": "İç kontrol standartlarını kim belirler?",
+     "arka": "Hazine ve Maliye Bakanlığı",
+     "m": "8"
+    },
+    {
+     "id": "ickontrolyon-sistem-k3",
+     "deste": "sure",
+     "on": "Sistem en az ne sıklıkta değerlendirilir?",
+     "arka": "Yılda bir",
+     "m": "6"
+    },
+    {
+     "id": "ickontrolyon-sistem-k4",
+     "deste": "kavram",
+     "on": "Riski kabul edilebilir düzeye indiren bileşen?",
+     "arka": "Kontrol faaliyetleri",
+     "m": "7"
+    },
+    {
+     "id": "ickontrolyon-sistem-k5",
+     "deste": "kavram",
+     "on": "Görev, yetki ve etik değerlerle ilgili bileşen?",
+     "arka": "Kontrol ortamı",
+     "m": "7"
+    },
+    {
+     "id": "ickontrolyon-sistem-k6",
+     "deste": "kavram",
+     "on": "Hangi kurumlar kapsam dışındadır?",
+     "arka": "Düzenleyici ve denetleyici kurumlar",
+     "m": "1"
+    },
+    {
+     "id": "ickontrolyon-sistem-k7",
+     "deste": "kavram",
+     "on": "Hangi alanlara öncelik verilir?",
+     "arka": "Riskli alanlara",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "İç kontrolün beş bileşeni",
+    "merkez": "İç kontrol",
+    "gruplar": [
+     {
+      "ad": "Temel",
+      "ogeler": [
+       "Kontrol ortamı"
+      ]
+     },
+     {
+      "ad": "Risk",
+      "ogeler": [
+       "Risk değerlendirme",
+       "Kontrol faaliyetleri"
+      ]
+     },
+     {
+      "ad": "Akış",
+      "ogeler": [
+       "Bilgi ve iletişim",
+       "İzleme"
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Ortamı kur, riski bul, önlem al, haber ver, izle."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 bileşen, yılda 1 değerlendirme."
+    }
+   ],
+   "tuzak": [
+    "İç kontrol yalnız mali işlemleri kapsamaz.",
+    "İç denetim, bileşenlerden biri olarak sayılmaz."
+   ]
+  },
+  {
+   "id": "sorumlu",
+   "ad": "Sorumlular, güvence beyanı ve eylem planı",
+   "dk": 25,
+   "maddeler": [
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "24"
+   ],
+   "amac": "İdarede kimin neden sorumlu olduğunu, eylem planlarını ve Bakanlığa bildirim sürelerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Üst yönetici ve harcama yetkilisi",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Üst yönetici idarede sistemin kurulmasını sağlar ve işleyişi izler. Harcama yetkilisi ise bunu kendi biriminde kurar, uygular ve raporlar.",
+      "İkisi de her yıl iç kontrol güvence beyanı imzalar. Üst yöneticinin beyanı idare faaliyet raporuna, harcama yetkilisininki birim faaliyet raporuna eklenir."
+     ],
+     "dikkat": "Yeterli güvence bulunmayan konular ve alınacak önlemler de beyana yazılır."
+    },
+    {
+     "b": "Diğer görevliler",
+     "m": [
+      "13",
+      "14",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Her çalışan kendi işindeki riski düşünür. Önlem gerektiren riskler yılda en az bir kez bir üst yöneticiye bildirilir. Acil olanlar beklemeden bildirilir.",
+      "Mali hizmetler birimi yöneticisi yönlendirir ve eğitim verir. Muhasebe yetkilisi kayıtların düzgün tutulmasından sorumludur. İç denetçi sistemi denetler ve üst yöneticiye rapor verir."
+     ],
+     "ornek": "Bir memur kasadaki kilidin bozulduğunu fark ederse yıllık bildirimi beklemez, hemen haber verir."
+    },
+    {
+     "b": "Kurul",
+     "m": [
+      "3",
+      "17"
+     ],
+     "p": [
+      "İç Kontrol İzleme ve Yönlendirme Kuruluna üst yönetici başkanlık eder. Kurulda merkez teşkilatı birimlerinin harcama yetkilileri bulunur. Üst yönetici gerek görürse başka kişileri de görevlendirir.",
+      "Kurul yılda en az iki kez toplanır. Sekretaryasını mali hizmetler birimi yürütür."
+     ]
+    },
+    {
+     "b": "Eylem planları",
+     "m": [
+      "18",
+      "19",
+      "20",
+      "21"
+     ],
+     "p": [
+      "Harcama yetkilisi biriminin eksiklerini gösteren ve giderecek adımları içeren iki plan çıkarır: uyum eylem planı ve risk kontrol eylem planı.",
+      "İdarenin uyum planını mali hizmetler birimi en çok iki yıllık dönemler için hazırlar, Kurul değerlendirir, üst yönetici onaylar. Onaydan sonra on iş günü içinde Bakanlığa gönderilir. Sonuçlar en az altı ayda bir izlenir."
+     ],
+     "ornek": "Plan 5 Ocak Pazartesi onaylanırsa 6 Ocak’tan sayılan on iş günü, arada tatil yoksa 19 Ocak Pazartesi dolar."
+    },
+    {
+     "b": "Rapor ne zaman gönderilir?",
+     "m": [
+      "22"
+     ],
+     "p": [
+      "Mali hizmetler birimi her yıl iç kontrol sistemi değerlendirme raporunu hazırlar. Üst yöneticinin onayladığı rapor ve plan sonuçları Bakanlığa gönderilir.",
+      "Merkezî yönetimdeki idareler ile sosyal güvenlik kurumları için son gün 15 Mart’tır. Mahallî idareler için 15 Mayıs’tır."
+     ]
+    }
+   ],
+   "temel": [
+    "Üst yönetici sistemin kurulmasını sağlar.",
+    "Harcama yetkilisi kendi birimindeki sistemi kurar.",
+    "İç denetçi sistemi denetler."
+   ],
+   "sinav": [
+    "Üst yönetici her yıl güvence beyanı imzalar, idare faaliyet raporuna ekler (m.11).",
+    "Harcama yetkilisi beyanını birim faaliyet raporuna ekler (m.12).",
+    "Yöneticiler ve personel riskleri yılda en az bir kez üst yöneticilerine bildirir (m.13).",
+    "Acil eylem gerektiren risk hemen bildirilir (m.13).",
+    "İzleme ve Yönlendirme Kurulu yılda en az iki kez toplanır (m.17).",
+    "İdarenin uyum eylem planı en çok iki yıllıktır (m.21).",
+    "Onaylanan plan on iş günü içinde Bakanlığa gönderilir (m.21).",
+    "Eylem sonuçları en az altı ayda bir izlenir (m.21)."
+   ],
+   "analiz": [
+    {
+     "m": "14",
+     "p": "Mali hizmetler birimi yöneticisi yönlendirir ve eğitir. Birimdeki sistemi kuran ise harcama yetkilisidir."
+    },
+    {
+     "m": "16",
+     "p": "İç denetçi sistemi kurmaz, denetler ve üst yöneticiye rapor verir."
+    },
+    {
+     "m": "22",
+     "p": "Değerlendirme raporu ve plan sonuçları mart ayının on beşine kadar gönderilir. Mahallî idareler için son gün 15 Mayıs’tır."
+    },
+    {
+     "m": "18",
+     "p": "Nüfusu 50.000’i geçmeyen belediyeler standartlara uyar, ama eylem planı hazırlamak zorunda değildir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim, ne yapar?",
+     "basliklar": [
+      "Görevli",
+      "Görevi"
+     ],
+     "satirlar": [
+      [
+       "Üst yönetici",
+       "Sistemin kurulmasını sağlar, izler"
+      ],
+      [
+       "Harcama yetkilisi",
+       "Biriminde kurar, uygular, raporlar"
+      ],
+      [
+       "Mali hizmetler birim yöneticisi",
+       "Yönlendirir, eğitir, eşgüdüm sağlar"
+      ],
+      [
+       "Muhasebe yetkilisi",
+       "Kayıtların usulüne uygunluğundan sorumludur"
+      ],
+      [
+       "İç denetçi",
+       "Denetler, öneri geliştirir"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Kurulun toplanması",
+       "Yılda en az 2 kez"
+      ],
+      [
+       "İdare uyum eylem planı",
+       "En çok 2 yıllık"
+      ],
+      [
+       "Planın Bakanlığa gönderilmesi",
+       "Onaydan sonra 10 iş günü"
+      ],
+      [
+       "Raporun gönderilmesi",
+       "15 Mart; mahallî idarede 15 Mayıs"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "2",
+     "alinti": "Üst Yöneticinin İç Kontrol Güvence Beyanını imzalar ve idare faaliyet raporuna ekler",
+     "anlam": "Beyan."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "Acil eylem gerektiren riskler ise derhal bildirilir",
+     "anlam": "Acil risk."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "Kurul, yılda en az iki kez olmak üzere toplanır",
+     "anlam": "Kurul."
+    },
+    {
+     "m": "21",
+     "f": "3",
+     "alinti": "üst yöneticinin onayını izleyen on iş günü içinde Bakanlığa gönderilir",
+     "anlam": "Bildirim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ickontrolyon-sorumlu-k1",
+     "deste": "sure",
+     "on": "Kurul yılda en az kaç kez toplanır?",
+     "arka": "İki",
+     "m": "17"
+    },
+    {
+     "id": "ickontrolyon-sorumlu-k2",
+     "deste": "sure",
+     "on": "İdare uyum eylem planı en çok kaç yıllıktır?",
+     "arka": "İki",
+     "m": "21"
+    },
+    {
+     "id": "ickontrolyon-sorumlu-k3",
+     "deste": "sure",
+     "on": "Plan kaç iş günü içinde Bakanlığa gider?",
+     "arka": "On",
+     "m": "21"
+    },
+    {
+     "id": "ickontrolyon-sorumlu-k4",
+     "deste": "makam",
+     "on": "Kurulun sekretaryasını kim yürütür?",
+     "arka": "Mali hizmetler birimi",
+     "m": "17"
+    },
+    {
+     "id": "ickontrolyon-sorumlu-k5",
+     "deste": "makam",
+     "on": "Birim uyum eylem planını kim yürürlüğe koyar?",
+     "arka": "Harcama yetkilisi",
+     "m": "19"
+    },
+    {
+     "id": "ickontrolyon-sorumlu-k6",
+     "deste": "sure",
+     "on": "Mahallî idare raporu ne zamana kadar gönderir?",
+     "arka": "15 Mayıs",
+     "m": "22"
+    },
+    {
+     "id": "ickontrolyon-sorumlu-k7",
+     "deste": "makam",
+     "on": "Sistemi kim denetler?",
+     "arka": "İç denetçi",
+     "m": "16"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "İç kontrolde sorumluluk",
+    "katlar": [
+     {
+      "ad": "Üst yönetici",
+      "ayrinti": "Sistemi kurdurur, izler"
+     },
+     {
+      "ad": "Kurul",
+      "ayrinti": "İzler, yönlendirir"
+     },
+     {
+      "ad": "Mali hizmetler birimi",
+      "ayrinti": "Eşgüdüm ve destek"
+     },
+     {
+      "ad": "Harcama yetkilisi",
+      "ayrinti": "Biriminde kurar"
+     },
+     {
+      "ad": "Personel",
+      "ayrinti": "Riski bildirir"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 toplantı, 2 yıllık plan, 10 iş günü, 15 Mart."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Üst yönetici kurdurur, harcama yetkilisi kurar, denetçi denetler."
+    }
+   ],
+   "tuzak": [
+    "Harcama yetkilisinin beyanı idare raporuna değil birim faaliyet raporuna eklenir.",
+    "İç denetçi sistemi kurmaktan sorumlu değildir."
+   ]
+  }
+ ]
+}

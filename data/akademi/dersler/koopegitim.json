@@ -1,0 +1,271 @@
+{
+ "id": "koopegitim",
+ "ad": "Kooperatifçilik Eğitimi Yönetmeliği",
+ "kisa": "Kooperatifçilik Eğitimi",
+ "belge": "7.5.39278",
+ "aciklama": "Eğitim şartına tabi kooperatifler, eğitimin süresi, katılım belgesi ve denetim.",
+ "konular": [
+  {
+   "id": "egitim",
+   "ad": "Kooperatif yöneticilerinin eğitimi",
+   "dk": 15,
+   "maddeler": [
+    "5",
+    "6",
+    "8",
+    "10",
+    "11",
+    "13",
+    "14",
+    "15",
+    "16",
+    "18",
+    "19"
+   ],
+   "amac": "Hangi kooperatiflerin yöneticilerinin eğitim almak zorunda olduğunu ve eğitimin süresini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden eğitim?",
+     "m": [
+      "1",
+      "5"
+     ],
+     "p": [
+      "Kooperatifi yönetenler başkalarının parasını yönetir. Bu yüzden belirli kooperatiflerin yönetim ve denetim kurulu üyeleri eğitim almak zorundadır. Yedek üyeler de buna dahildir.",
+      "Esnaf kredi ve kefalet, tarım satış, tarım kredi ve pancar ekicileri kooperatiflerinde ortak sayısına bakılmaz. Yapı ve taşıma kooperatiflerinde en az elli ortak aranır; yapıda ayrıca inşaat ruhsatı alınmış olmalıdır. Bin ortağı olan her kooperatif kapsamdadır."
+     ],
+     "ornek": "60 ortaklı bir taşıma kooperatifinin yöneticisi eğitim alır. 30 ortaklı taşıma kooperatifinde, ciro ölçüsü de aşılmıyorsa bu şart yoktur."
+    },
+    {
+     "b": "Süre ve içerik",
+     "m": [
+      "6",
+      "8"
+     ],
+     "p": [
+      "Seçilen kişi eğitimi en geç dokuz ayda tamamlar. Eğitim en az kırk ders saatidir: otuzu temel, onu destekleyici konulardır. Bir ders elli dakikadır.",
+      "Eğitimin en az beşte dördü tamamlanmalıdır. Yüz yüze ya da uzaktan yapılabilir."
+     ],
+     "ornek": "40 saatlik eğitimde en az 40 × 4/5 = 32 ders saati tamamlanmalıdır."
+    },
+    {
+     "b": "Belge",
+     "m": [
+      "11",
+      "13"
+     ],
+     "p": [
+      "Eğitimi tamamlayana katılım belgesi verilir. Belge sekiz yıl geçerlidir. Süre bitince görevini sürdürmek isteyen, dokuz ay içinde en az on saatlik yenileme eğitimi alır.",
+      "Sahte belge ya da gerçeğe aykırı bilgi saptanırsa Bakanlık belgeyi hemen iptal eder."
+     ]
+    },
+    {
+     "b": "Eğitimi kim verir, kim denetler?",
+     "m": [
+      "14",
+      "15",
+      "19"
+     ],
+     "p": [
+      "Eğitimi Bakanlık ya da yetkilendirdiği kuruluş verir. Üniversiteler, kamu kurumu niteliğindeki meslek kuruluşları ve kooperatif üst kuruluşları yetki alabilir. Yetki en çok dört yıllıktır.",
+      "İl müdürlükleri üyelerin eğitimi zamanında alıp almadığını denetler ve almayanları yazıyla uyarır."
+     ],
+     "dikkat": "Bakanlığın yetkilendirmediği kuruluşun verdiği eğitim bu şartı karşılamaz."
+    }
+   ],
+   "temel": [
+    "Bazı kooperatiflerin yönetim ve denetim kurulu üyeleri eğitim almak zorundadır.",
+    "Eğitim en az kırk ders saatidir.",
+    "Tamamlayan kişi katılım belgesi alır."
+   ],
+   "sinav": [
+    "Eğitim, seçimden sonra en geç dokuz ay içinde tamamlanır (m.6).",
+    "Kırk saatin otuzu temel, onu destekleyici konulardır (m.8).",
+    "Eğitimin en az beşte dördü tamamlanmalıdır (m.8).",
+    "Katılım belgesi sekiz yıl geçerlidir (m.13).",
+    "Yenileme eğitimi on saatten az olamaz (m.13).",
+    "Bin ve daha çok ortağı olan kooperatif, konusuna bakılmadan kapsamdadır (m.5).",
+    "Eğitim sağlayıcıya en çok dört yıllık yetki verilir (m.14).",
+    "Üyelerin eğitim alıp almadığını il müdürlükleri denetler (m.19)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Eğitimini almış kişi üst kuruluşta ya da farklı amaçlı bir kooperatifte görev alırsa yeniden eğitim istenmez."
+    },
+    {
+     "m": "5",
+     "p": "Yapı ve taşıma gibi alanlarda ölçü elli ortaktır. Esnaf kredi ve kefalet, tarım satış, tarım kredi ve pancar ekicileri kooperatiflerinde sayı aranmaz."
+    },
+    {
+     "m": "7",
+     "p": "Eğitim ücretini kişi öder. Genel kurul karar verirse kooperatiften geri alabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kimler eğitim alır?",
+     "basliklar": [
+      "Kooperatif",
+      "Şart"
+     ],
+     "satirlar": [
+      [
+       "Esnaf kredi ve kefalet, tarım satış, tarım kredi, pancar ekicileri",
+       "Ortak sayısı aranmaz"
+      ],
+      [
+       "Yapı, turizm geliştirme, gayrimenkul işletme",
+       "Ruhsat alınmış ve en az 50 ortak"
+      ],
+      [
+       "Taşıma",
+       "En az 50 ortak"
+      ],
+      [
+       "Her konuda",
+       "En az 1.000 ortak"
+      ]
+     ]
+    },
+    {
+     "ad": "Sayılarla eğitim",
+     "basliklar": [
+      "Konu",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "Tamamlama süresi",
+       "Seçimden sonra 9 ay"
+      ],
+      [
+       "Toplam ders",
+       "En az 40 saat"
+      ],
+      [
+       "Bir ders saati",
+       "50 dakika"
+      ],
+      [
+       "Belgenin geçerliliği",
+       "8 yıl"
+      ],
+      [
+       "Yenileme eğitimi",
+       "En az 10 saat"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "seçilmelerini takiben en geç 9 ay içinde",
+     "anlam": "Süre."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "en az 40 ders saatinden oluşur",
+     "anlam": "Ders."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "Eğitim süresinin en az 4/5’inin tamamlanması şarttır",
+     "anlam": "Devam."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "katılım belgesinin geçerlilik süresi 8 yıldır",
+     "anlam": "Belge."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "koopegitim-egitim-k1",
+     "deste": "sure",
+     "on": "Eğitim seçimden sonra en geç ne zaman tamamlanır?",
+     "arka": "Dokuz ay",
+     "m": "6"
+    },
+    {
+     "id": "koopegitim-egitim-k2",
+     "deste": "sayi",
+     "on": "Eğitim en az kaç ders saatidir?",
+     "arka": "Kırk",
+     "m": "8"
+    },
+    {
+     "id": "koopegitim-egitim-k3",
+     "deste": "oran",
+     "on": "Eğitimin ne kadarı tamamlanmalıdır?",
+     "arka": "En az beşte dördü",
+     "m": "8"
+    },
+    {
+     "id": "koopegitim-egitim-k4",
+     "deste": "sure",
+     "on": "Katılım belgesi kaç yıl geçerlidir?",
+     "arka": "Sekiz",
+     "m": "13"
+    },
+    {
+     "id": "koopegitim-egitim-k5",
+     "deste": "sayi",
+     "on": "Yenileme eğitimi en az kaç saattir?",
+     "arka": "On",
+     "m": "13"
+    },
+    {
+     "id": "koopegitim-egitim-k6",
+     "deste": "makam",
+     "on": "Eğitim şartını kim denetler?",
+     "arka": "İl müdürlükleri",
+     "m": "19"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yöneticinin eğitim yolu",
+    "adimlar": [
+     {
+      "ad": "Seçim",
+      "ayrinti": "Kişi kurul üyeliğine seçilir."
+     },
+     {
+      "ad": "Eğitim",
+      "sure": "9 ay içinde",
+      "ayrinti": "En az 40 ders saati."
+     },
+     {
+      "ad": "Belge",
+      "sure": "8 yıl geçerli",
+      "ayrinti": "Kayıt KOOPBİS’te tutulur."
+     },
+     {
+      "ad": "Yenileme",
+      "ayrinti": "En az 10 saatlik eğitim."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "9 ay, 40 saat, 8 yıl, 10 saat."
+    },
+    {
+     "tip": "hesap",
+     "metin": "40 saatin beşte dördü 32 saattir."
+    }
+   ],
+   "tuzak": [
+    "Yedek üyeler de eğitim alacaklar arasındadır.",
+    "Belge süresiz değildir."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,528 @@
+{
+ "id": "sayistay",
+ "ad": "Sayıştay Kanunu (6085)",
+ "kisa": "6085 Sayıştay",
+ "belge": "1.5.6085",
+ "aciklama": "Sayıştayın görevleri, denetim türleri, raporlar, hesap yargılaması ve kanun yolları.",
+ "konular": [
+  {
+   "id": "denetim",
+   "ad": "Sayıştayın görevi ve denetimi",
+   "dk": 20,
+   "maddeler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "34",
+    "35",
+    "36",
+    "38",
+    "41",
+    "44",
+    "45"
+   ],
+   "amac": "Sayıştayın kimi, kimin adına denetlediğini, denetim türlerini ve raporların nereye gittiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kimin adına?",
+     "m": [
+      "1",
+      "3",
+      "5"
+     ],
+     "p": [
+      "Bütçeyi Meclis kabul eder. Paranın kanuna uygun harcanıp harcanmadığını da Meclis bilmek ister. Bu işi onun adına Sayıştay yapar.",
+      "Sayıştayın iki yönü vardır. Denetler ve Meclise rapor sunar. Kamu zararı varsa sorumluları yargılar ve kesin hüküm verir. İki işte de bağımsızdır."
+     ]
+    },
+    {
+     "b": "Denetim türleri",
+     "m": [
+      "2",
+      "35",
+      "36"
+     ],
+     "p": [
+      "Düzenlilik denetimi iki parçadır: mali tabloların doğruluğu ve işlemlerin mevzuata uygunluğu. Performans denetimi ise hedeflere ulaşılıp ulaşılmadığını ölçer.",
+      "Sayıştay yerindelik denetimi yapamaz. Hukuka uygun bir karar için “gerekli değildi” diye rapor yazamaz."
+     ],
+     "ornek": "İdare, mevzuata uygun ihaleyle iki araç almıştır. Sayıştay ihalenin kurallara uygunluğunu inceler; “bir araç yeterdi” diyemez."
+    },
+    {
+     "b": "Sorumluluk",
+     "m": [
+      "6",
+      "7",
+      "9"
+     ],
+     "p": [
+      "Kamu kaynağını toplayan, harcayan ve yöneten herkes sorumludur. Kamu zararı, mevzuata aykırı işlemle zarar arasında bağ kurulursa sorumluya ödetilir.",
+      "Denetçinin istediği bilgi ve belge geciktirilmeden verilir. Performans denetimi ise kişiye mali ya da hukuki sorumluluk yüklemez."
+     ],
+     "dikkat": "Yetkisi olmadan harcama yapan kişi de sorumlu tutulur."
+    },
+    {
+     "b": "Raporlar",
+     "m": [
+      "38",
+      "41",
+      "44"
+     ],
+     "p": [
+      "Rapor idareye gönderilir; üst yönetici otuz gün içinde cevap verir. Sonra genel değerlendirme raporu hazırlanır ve Meclise sunulur.",
+      "Genel uygunluk bildirimi, kesin hesap teklifinin verilmesinden başlayarak en geç yetmiş beş günde Meclise gider. Raporlar, kanunun açıklanmasını yasakladığı durumlar dışında on beş gün içinde duyurulur."
+     ],
+     "ornek": "Rapor idareye 1 Mart’ta ulaşmışsa cevap en geç 31 Mart’ta verilir."
+    }
+   ],
+   "temel": [
+    "Sayıştay, Türkiye Büyük Millet Meclisi adına denetim yapar.",
+    "Ayrıca sorumluların hesap ve işlemlerini kesin hükme bağlar.",
+    "Bağımsız bir kurumdur; denetimine talimat verilemez."
+   ],
+   "sinav": [
+    "Denetim ikiye ayrılır: düzenlilik ve performans (m.36).",
+    "Düzenlilik denetimi, mali denetim ile uygunluk denetiminden oluşur (m.2).",
+    "Yerindelik denetimi yapılamaz (m.35).",
+    "Performans denetimi mali ve hukuki sorumluluk doğurmaz (m.7).",
+    "Üst yönetici denetim raporunu otuz gün içinde cevaplar (m.38).",
+    "Genel uygunluk bildirimi en geç yetmiş beş günde Meclise sunulur (m.41).",
+    "Raporlar on beş gün içinde kamuoyuna duyurulur (m.44)."
+   ],
+   "analiz": [
+    {
+     "m": "35",
+     "p": "Sayıştay, işlem hukuka uygun mu diye bakar. İdarenin yerine geçip “daha iyi bir seçenek vardı” diyemez."
+    },
+    {
+     "m": "4",
+     "p": "Kamu kurumu niteliğindeki meslek kuruluşları denetim alanının dışındadır."
+    },
+    {
+     "m": "7",
+     "p": "Kamu zararından sorumluluk için karar ya da işlem ile zarar arasında nedensellik bağı kurulmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Denetim türleri",
+     "basliklar": [
+      "Tür",
+      "Neye bakar?"
+     ],
+     "satirlar": [
+      [
+       "Mali denetim",
+       "Mali rapor ve tablolar doğru ve güvenilir mi?"
+      ],
+      [
+       "Uygunluk denetimi",
+       "Gelir, gider ve mal işlemleri mevzuata uygun mu?"
+      ],
+      [
+       "Performans denetimi",
+       "Belirlenen hedeflere ulaşıldı mı?"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Denetim raporuna cevap",
+       "30 gün"
+      ],
+      [
+       "Genel uygunluk bildirimi",
+       "75 gün"
+      ],
+      [
+       "Raporun duyurulması",
+       "15 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "işlevsel ve kurumsal bağımsızlığı olan bir kurumdur",
+     "anlam": "Bağımsız."
+    },
+    {
+     "m": "35",
+     "f": "1",
+     "alinti": "Sayıştay tarafından yerindelik denetimi yapılamaz",
+     "anlam": "Sınır."
+    },
+    {
+     "m": "7",
+     "f": "6",
+     "alinti": "performans denetimleri mali ve hukuki sorumluluk doğurmaz",
+     "anlam": "Performans."
+    },
+    {
+     "m": "41",
+     "f": "1",
+     "alinti": "en geç yetmişbeş gün içinde Türkiye Büyük Millet Meclisine sunar",
+     "anlam": "Bildirim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sayistay-denetim-k1",
+     "deste": "makam",
+     "on": "Sayıştay kimin adına denetler?",
+     "arka": "Türkiye Büyük Millet Meclisi",
+     "m": "1"
+    },
+    {
+     "id": "sayistay-denetim-k2",
+     "deste": "kavram",
+     "on": "Sayıştay denetimi hangi iki türden oluşur?",
+     "arka": "Düzenlilik ve performans denetimi",
+     "m": "36"
+    },
+    {
+     "id": "sayistay-denetim-k3",
+     "deste": "kavram",
+     "on": "Yerindelik denetimi yapılabilir mi?",
+     "arka": "Hayır",
+     "m": "35"
+    },
+    {
+     "id": "sayistay-denetim-k4",
+     "deste": "sure",
+     "on": "Üst yönetici rapora kaç günde cevap verir?",
+     "arka": "Otuz",
+     "m": "38"
+    },
+    {
+     "id": "sayistay-denetim-k5",
+     "deste": "sure",
+     "on": "Genel uygunluk bildirimi kaç günde sunulur?",
+     "arka": "Yetmiş beş",
+     "m": "41"
+    },
+    {
+     "id": "sayistay-denetim-k6",
+     "deste": "sure",
+     "on": "Raporlar kaç günde duyurulur?",
+     "arka": "On beş",
+     "m": "44"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu hangi denetimdir?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Hedeflere ulaşılıp ulaşılmadığına mı bakılıyor?",
+      "secenek": [
+       [
+        "Evet",
+        "p"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Mali tabloların doğruluğuna mı bakılıyor?",
+      "secenek": [
+       [
+        "Evet",
+        "m"
+       ],
+       [
+        "Hayır, işlemin mevzuata uygunluğuna",
+        "u"
+       ]
+      ]
+     },
+     "p": {
+      "sonuc": "Performans denetimi.",
+      "m": "36"
+     },
+     "m": {
+      "sonuc": "Mali denetim.",
+      "m": "2"
+     },
+     "u": {
+      "sonuc": "Uygunluk denetimi.",
+      "m": "2"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Düzenlilik kurala, performans sonuca bakar."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 gün duyuru, 30 gün cevap, 75 gün bildirim."
+    }
+   ],
+   "tuzak": [
+    "Performans denetiminden tazmin hükmü çıkmaz.",
+    "Sayıştay idarenin takdir yetkisini kaldıracak karar alamaz."
+   ]
+  },
+  {
+   "id": "yargi",
+   "ad": "Hesap yargılaması ve kanun yolları",
+   "dk": 20,
+   "maddeler": [
+    "23",
+    "26",
+    "48",
+    "49",
+    "50",
+    "53",
+    "55",
+    "56",
+    "57",
+    "58",
+    "78"
+   ],
+   "amac": "Kamu zararı saptanınca yargılamanın nasıl yapıldığını ve karara karşı hangi yolların bulunduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Yargılama nasıl başlar?",
+     "m": [
+      "48",
+      "49"
+     ],
+     "p": [
+      "Denetçi kamu zararı görürse sorumlulara sorar. Sorumlunun cevap için otuz günü vardır. Süresinde gelmeyen savunma dikkate alınmaz.",
+      "Denetçi yargılamaya esas raporu düzenler. Başkanlık raporu en geç on beş gün içinde daireye gönderir. Başsavcılığın yazılı düşüncesi de alınır."
+     ],
+     "dikkat": "Soruyu cevapsız bırakmak, sorumlunun kendi savunmasından vazgeçmesi demektir."
+    },
+    {
+     "b": "Daire ne karar verir?",
+     "m": [
+      "23",
+      "50"
+     ],
+     "p": [
+      "Daire bir hesap mahkemesidir. Bir başkan ve dört üyeyle toplanır, oy çokluğuyla karar verir.",
+      "İşlem mevzuata uygunsa bunu hükme bağlar. Kamu zararı varsa sorumluya ödetilmesine karar verir."
+     ]
+    },
+    {
+     "b": "Kanun yolları",
+     "m": [
+      "55",
+      "56",
+      "57"
+     ],
+     "p": [
+      "Temyiz süresi altmış gündür ve incelemeyi Temyiz Kurulu yapar. Kurulun kararı kesindir. Buna karşı on beş gün içinde bir kez karar düzeltme istenebilir.",
+      "Hesapta maddi hata, sahte belge ya da sonradan çıkan önemli belge gibi hallerde beş yıl içinde yargılamanın iadesi istenir. Bunu hükmü veren daire inceler."
+     ],
+     "ornek": "İlam 1 Haziran’da tebliğ edilmişse altmışıncı gün 31 Temmuz’dur."
+    },
+    {
+     "b": "İlamın yerine getirilmesi",
+     "m": [
+      "53",
+      "58"
+     ],
+     "p": [
+      "Kesinleşen ilam doksan gün içinde yerine getirilir. Bundan idarenin üst yöneticisi sorumludur. Tutara hüküm tarihinden kanuni faiz işler.",
+      "Aynı konuda çelişen ilamlar varsa Genel Kurul içtihadı birleştirir. Bu karar Resmî Gazete’de yayımlanır ve herkesi bağlar."
+     ]
+    }
+   ],
+   "temel": [
+    "Kamu zararı saptanınca önce sorumluların savunması alınır.",
+    "Yargılamayı Sayıştay daireleri yapar.",
+    "Daire kararı Temyiz Kurulunda incelenir."
+   ],
+   "sinav": [
+    "Daire bir başkan ve altı üyeden kurulur, bir başkan ve dört üyeyle toplanır (m.23).",
+    "Savunma için süre tebliğden sonra otuz gündür (m.48).",
+    "Temyiz süresi tebliğden başlayarak altmış gündür (m.55).",
+    "Temyiz Kurulu kararları kesindir (m.55).",
+    "Karar düzeltme on beş gün içinde, bir kez istenir (m.57).",
+    "Yargılamanın iadesi beş yıl içinde istenir (m.56).",
+    "Kesinleşen ilam doksan günde yerine getirilir (m.53).",
+    "Tazmin tutarına hüküm tarihinden faiz işler (m.53)."
+   ],
+   "analiz": [
+    {
+     "m": "56",
+     "p": "Yargılamanın iadesini istemek ilamın icrasını durdurmaz. Daire teminat karşılığında icranın geciktirilmesine karar verebilir."
+    },
+    {
+     "m": "53",
+     "p": "İlamın yerine getirilmesinden idarenin üst yöneticisi sorumludur."
+    },
+    {
+     "m": "78",
+     "p": "Suç oluşturan fiil bulunursa deliller hemen saptanır ve Başkanlığa bildirilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kanun yolları",
+     "basliklar": [
+      "Yol",
+      "Süre",
+      "İnceleyen"
+     ],
+     "satirlar": [
+      [
+       "Temyiz",
+       "60 gün",
+       "Temyiz Kurulu"
+      ],
+      [
+       "Karar düzeltme",
+       "15 gün",
+       "Temyiz Kurulu"
+      ],
+      [
+       "Yargılamanın iadesi",
+       "5 yıl",
+       "Hükmü veren daire"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "23",
+     "f": "1",
+     "alinti": "daireler birer hesap mahkemesidir",
+     "anlam": "Daire."
+    },
+    {
+     "m": "55",
+     "f": "3",
+     "alinti": "ilamın ilgiliye tebliğinden itibaren altmış gündür",
+     "anlam": "Temyiz."
+    },
+    {
+     "m": "56",
+     "f": "3",
+     "alinti": "ilamın tebliği tarihinden itibaren beş yıldır",
+     "anlam": "İade."
+    },
+    {
+     "m": "53",
+     "f": "1",
+     "alinti": "kesinleştikten sonra doksan gün içerisinde yerine getirilir",
+     "anlam": "İnfaz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sayistay-yargi-k1",
+     "deste": "makam",
+     "on": "Hesap yargılamasını kim yapar?",
+     "arka": "Sayıştay daireleri",
+     "m": "23"
+    },
+    {
+     "id": "sayistay-yargi-k2",
+     "deste": "sure",
+     "on": "Sorumlu kaç gün içinde savunma verir?",
+     "arka": "Otuz",
+     "m": "48"
+    },
+    {
+     "id": "sayistay-yargi-k3",
+     "deste": "sure",
+     "on": "Temyiz süresi kaç gündür?",
+     "arka": "Altmış",
+     "m": "55"
+    },
+    {
+     "id": "sayistay-yargi-k4",
+     "deste": "sure",
+     "on": "Karar düzeltme süresi kaç gündür?",
+     "arka": "On beş",
+     "m": "57"
+    },
+    {
+     "id": "sayistay-yargi-k5",
+     "deste": "sure",
+     "on": "Yargılamanın iadesi kaç yıl içinde istenir?",
+     "arka": "Beş",
+     "m": "56"
+    },
+    {
+     "id": "sayistay-yargi-k6",
+     "deste": "sure",
+     "on": "Kesinleşen ilam kaç günde yerine getirilir?",
+     "arka": "Doksan",
+     "m": "53"
+    },
+    {
+     "id": "sayistay-yargi-k7",
+     "deste": "makam",
+     "on": "İlamın son hüküm mercii neresidir?",
+     "arka": "Temyiz Kurulu",
+     "m": "26"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kamu zararından ilama",
+    "adimlar": [
+     {
+      "ad": "Savunma",
+      "sure": "30 gün",
+      "ayrinti": "Sorumluya sorulur."
+     },
+     {
+      "ad": "Yargılamaya esas rapor",
+      "ayrinti": "Denetçi düzenler."
+     },
+     {
+      "ad": "Daire hükmü",
+      "ayrinti": "Uygunluk ya da tazmin."
+     },
+     {
+      "ad": "Temyiz",
+      "sure": "60 gün",
+      "ayrinti": "Temyiz Kurulu inceler."
+     },
+     {
+      "ad": "Yerine getirme",
+      "sure": "90 gün",
+      "ayrinti": "Üst yönetici sorumludur."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 savunma, 60 temyiz, 90 infaz."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "15 gün düzelt, 5 yıl iade et."
+    }
+   ],
+   "tuzak": [
+    "Sayıştay ilamı Danıştayda temyiz edilmez.",
+    "Yargılamanın iadesini istemek ödemeyi kendiliğinden durdurmaz."
+   ]
+  }
+ ]
+}

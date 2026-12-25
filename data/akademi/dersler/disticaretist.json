@@ -1,0 +1,522 @@
+{
+ "id": "disticaretist",
+ "ad": "Dış Ticaret İstatistikleri Metaverisi (TÜİK)",
+ "kisa": "Dış ticaret istatistiği",
+ "belge": "tuik-dis-ticaret",
+ "aciklama": "TÜİK’in dış ticaret istatistiklerinde kapsam, sistemler, değer, ülke ve kodlar.",
+ "konular": [
+  {
+   "id": "kapsam",
+   "ad": "Kapsam ve ticaret sistemleri",
+   "dk": 20,
+   "maddeler": [
+    "Konu",
+    "Sistemler",
+    "Kapsanan",
+    "Kapsanmayan",
+    "İller",
+    "Kaynak"
+   ],
+   "amac": "Hangi malın hangi sistemde istatistiğe girdiğini ayırmak.",
+   "anlatim": [
+    {
+     "b": "Ne sayılır, ne sayılmaz?",
+     "m": [
+      "Konu",
+      "Kaynak"
+     ],
+     "p": [
+      "Dış ticaret istatistiği yalnız mal hareketini gösterir. Turizm, taşımacılık ya da yazılım hizmeti geliri burada görünmez.",
+      "Sayıların kaynağı ağırlıkla gümrük beyannameleridir. Ticaret Bakanlığı veriyi derler, TÜİK istatistiği üretip yayımlar."
+     ],
+     "ornek": "Bir Türk mühendislik firmasının yurt dışına proje satması hizmet ihracatıdır; bu tabloda aranmaz."
+    },
+    {
+     "b": "Aynı ay, iki rakam",
+     "m": [
+      "Sistemler"
+     ],
+     "p": [
+      "Genel ticaret sistemi ülkenin bütün ekonomik bölgesine bakar. Mal antrepoya ya da serbest bölgeye geldiği anda ithalat sayılır.",
+      "Özel ticaret sistemi serbest dolaşımın kapısında durur. Mal antrepoda beklerken sayılmaz, serbest dolaşıma girince sayılır."
+     ],
+     "ornek": "Ocakta yurt dışından antrepoya gelen makine martta serbest dolaşıma giriyor. Genel sistemde ocak, özel sistemde mart ithalatına yazılır.",
+     "dikkat": "İki sistemin rakamı karşılaştırılırken aynı sistemin verileri kullanılır."
+    },
+    {
+     "b": "Kapsam dışı işlemlerin ortak yanı",
+     "m": [
+      "Kapsanmayan",
+      "Kapsanan"
+     ],
+     "p": [
+      "Transit mal ülkeden geçer. Geçici gelen mal geri döner. Tamir için gelen eşya el değiştirmez. Bunlar ticaret hacmini olduğundan büyük göstermesin diye sayılmaz.",
+      "Dâhilde işleme farklıdır: girdi ithal edilir, ürün ihraç edilir. İki hareket de sayılır."
+     ],
+     "ornek": "Fuarda sergilenip geri dönecek makine sayılmaz. İhraç ürününde kullanılmak üzere dâhilde işleme kapsamında ithal edilen kumaş sayılır.",
+     "dikkat": "Finansal kiralama kapsamda, operasyonel kiralama kapsam dışındadır."
+    },
+    {
+     "b": "İl rakamlarını okumak",
+     "m": [
+      "İller"
+     ],
+     "p": [
+      "İhracat uzun süre yalnız firmanın merkezine göre dağıtıldı. Üretimi başka ilde olan firma bu tabloda merkezinin bulunduğu ilde görünür.",
+      "2022’den beri ihracat için faaliyet iline göre de veri üretilir. İthalatta böyle bir veri yoktur."
+     ],
+     "ornek": "Merkezi İstanbul’da, fabrikası Manisa’da olan firmanın ihracatı merkez adresine göre İstanbul’a, faaliyet iline göre ise yapılan hesapla faaliyetin bulunduğu illere yazılır."
+    }
+   ],
+   "temel": [
+    "Dış ticaret istatistiği sınırı geçen malı sayar, hizmeti saymaz.",
+    "İki ayrı sayım sistemi vardır: genel ve özel.",
+    "Sayıların kaynağı gümrük kayıtlarıdır."
+   ],
+   "sinav": [
+    "Genel ticaret sistemi serbest bölge ve antrepoları da kapsar.",
+    "Özel ticaret sistemi serbest dolaşım alanını esas alır.",
+    "Dâhilde ve hariçte işleme, sınır ticareti ve finansal kiralamayla ithalat kapsamdadır.",
+    "Bavul ticareti, transit, geçici ithalat ve ihracat, tamir ve bakım kapsam dışıdır.",
+    "Parasal olmayan altın sayılır, parasal altın sayılmaz.",
+    "Veriyi Ticaret Bakanlığı derler, TÜİK yayımlar."
+   ],
+   "analiz": [
+    {
+     "m": "Sistemler",
+     "p": "Aynı ay için iki farklı ihracat rakamı görmek hata değildir. Biri genel, öteki özel ticaret sistemine göre olabilir."
+    },
+    {
+     "m": "Kapsanmayan",
+     "p": "Ortak nokta, malın ülkede kalmaması ya da satışa konu olmamasıdır. Transit geçer gider, geçici gelen geri döner."
+    },
+    {
+     "m": "Kaynak",
+     "p": "Beyannamedeki yanlış kod ya da miktar, istatistiği de yanlış yapar. Muayene memurunun işi bu yönüyle istatistiğe de hizmet eder."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki ticaret sistemi",
+     "basliklar": [
+      "Ölçüt",
+      "Genel",
+      "Özel"
+     ],
+     "satirlar": [
+      [
+       "Esas alınan alan",
+       "Bütün ekonomik bölge",
+       "Serbest dolaşım alanı"
+      ],
+      [
+       "Serbest bölgenin üçüncü ülkeyle ticareti",
+       "Sayılır",
+       "Sayılmaz"
+      ],
+      [
+       "Antrepodan ülkeye giren mal",
+       "Antrepoya girişte sayılmıştır",
+       "Ülkeye girişte sayılır"
+      ]
+     ]
+    },
+    {
+     "ad": "Kapsanan ve kapsanmayan işlemler",
+     "basliklar": [
+      "Konu",
+      "Girer",
+      "Girmez"
+     ],
+     "satirlar": [
+      [
+       "Altın",
+       "Parasal olmayan",
+       "Parasal"
+      ],
+      [
+       "Kiralama",
+       "Finansal",
+       "Operasyonel (adi)"
+      ],
+      [
+       "Rejim",
+       "Dâhilde ve hariçte işleme",
+       "Transit, geçici ithalat ve ihracat"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "Sistemler",
+     "f": "2",
+     "alinti": "serbest bölge ve antrepo işlemleri de sayılır",
+     "anlam": "Genel sistem."
+    },
+    {
+     "m": "Sistemler",
+     "f": "3",
+     "alinti": "serbest dolaşım alanına giren ve bu alandan çıkan malları sayar",
+     "anlam": "Özel sistem."
+    },
+    {
+     "m": "Kapsanmayan",
+     "f": "1",
+     "alinti": "Yolcu beraberi eşya (bavul ticareti), transit ticaret",
+     "anlam": "Kapsam dışı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "disticaretist-kapsam-k1",
+     "deste": "kavram",
+     "on": "Serbest bölge ve antrepoyu sayan sistem hangisi?",
+     "arka": "Genel ticaret sistemi",
+     "m": "Sistemler"
+    },
+    {
+     "id": "disticaretist-kapsam-k2",
+     "deste": "kavram",
+     "on": "Hizmet ihracatı bu istatistiğe girer mi?",
+     "arka": "Girmez",
+     "m": "Konu"
+    },
+    {
+     "id": "disticaretist-kapsam-k3",
+     "deste": "kavram",
+     "on": "Hangi altın kapsamdadır?",
+     "arka": "Parasal olmayan altın",
+     "m": "Kapsanan"
+    },
+    {
+     "id": "disticaretist-kapsam-k4",
+     "deste": "makam",
+     "on": "Veriyi hangi bakanlık derler?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "Kaynak"
+    },
+    {
+     "id": "disticaretist-kapsam-k5",
+     "deste": "sayi",
+     "on": "Faaliyet illerine göre ihracat hangi yıldan beri üretiliyor?",
+     "arka": "2022",
+     "m": "İller"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu işlem istatistiğe girer mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Konu mal mı, hizmet mi?",
+      "secenek": [
+       [
+        "Hizmet",
+        "x"
+       ],
+       [
+        "Mal",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Transit, geçici, tamir ya da yolcu beraberi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Serbest bölge veya antrepo ile üçüncü ülke arasında mı?",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "Hayır",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Girmez.",
+      "m": "Konu"
+     },
+     "y": {
+      "sonuc": "Girmez.",
+      "m": "Kapsanmayan"
+     },
+     "z": {
+      "sonuc": "Yalnız genel ticaret sisteminde görünür.",
+      "m": "Sistemler"
+     },
+     "w": {
+      "sonuc": "İstatistiğe girer.",
+      "m": "Kapsanan"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Genel geniştir: bölgeyi de antrepoyu da alır."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Geçen, dönen, tamir olan sayılmaz."
+    }
+   ],
+   "tuzak": [
+    "Finansal kiralama girer, adi kiralama girmez.",
+    "Dâhilde işleme geçici ithalat gibi düşünülüp kapsam dışı sayılmaz.",
+    "İthalatta faaliyet iline göre veri yoktur."
+   ]
+  },
+  {
+   "id": "olcum",
+   "ad": "Değer, ülke, miktar ve kodlar",
+   "dk": 20,
+   "maddeler": [
+    "Ülke",
+    "Değer",
+    "Miktar",
+    "Kodlar",
+    "Sınıflamalar"
+   ],
+   "amac": "İstatistik tablosunu doğru okumak.",
+   "anlatim": [
+    {
+     "b": "FOB ve CIF farkı",
+     "m": [
+      "Değer"
+     ],
+     "p": [
+      "İhracat FOB, yani malın yükleme yerindeki değeriyle yazılır. İthalat CIF, yani navlun ve sigorta eklenmiş değerle yazılır.",
+      "Bu yüzden iki ülkenin aynı ticareti gösteren tabloları birbirini tam tutmaz."
+     ],
+     "ornek": "FOB değeri 100.000 dolar, navlunu 6.000, sigortası 1.000 dolar olan mal ithalat tablosunda 107.000 dolar görünür.",
+     "dikkat": "Dış ticaret açığı yorumlanırken bu ölçüt farkı akılda tutulur."
+    },
+    {
+     "b": "Hangi ülkenin satırına yazılır?",
+     "m": [
+      "Ülke"
+     ],
+     "p": [
+      "İthalatta malın üretildiği, yani menşe ülke esas alınır. Nereden yüklendiği sonucu değiştirmez.",
+      "İhracatta malın gideceği bilinen son ülke yazılır. Yoldaki aktarma limanı ülke sayılmaz."
+     ],
+     "ornek": "Hollanda limanından yüklenen Vietnam menşeli ayakkabı, ithalatta Vietnam satırındadır."
+    },
+    {
+     "b": "Kilogram ve ikinci ölçü",
+     "m": [
+      "Miktar"
+     ],
+     "p": [
+      "Miktar net ağırlıktır; kutu ve palet düşülür. Bazı mallarda ağırlık tek başına yeterli bilgi vermez.",
+      "Tarife cetvelinde adet, metrekare gibi yardımcı birim yazılıysa miktar o birimle de tutulur."
+     ],
+     "ornek": "Ayakkabı kilogramla birlikte çift olarak da izlenir; böylece çift başına değer hesaplanabilir.",
+     "dikkat": "Beyannamede brüt ağırlığın net yerine yazılması istatistiği de bozar."
+    },
+    {
+     "b": "Tek kod, dört okuma",
+     "m": [
+      "Kodlar",
+      "Sınıflamalar"
+     ],
+     "p": [
+      "12 basamağın ilk altısı bütün dünyada ortaktır. Yedinci ve sekizinci basamak Avrupa Birliği ile uyumu, son dört basamak Türkiye’nin kendi ayrımını gösterir.",
+      "Aynı veri başka gözle de sunulur: sanayi dalını görmek için NACE ya da ISIC, malın kullanım grubunu görmek için BEC kullanılır."
+     ],
+     "ornek": "İki ülkenin ithalatını karşılaştıracaksan 12 basamak değil, ortak olan 6 basamak kullanılır."
+    }
+   ],
+   "temel": [
+    "Her satırda mal, ülke, miktar ve değer bulunur.",
+    "İhracat ile ithalatın değeri ve ülkesi farklı ölçütlerle yazılır.",
+    "Malın kimliği 12 basamaklı koddur."
+   ],
+   "sinav": [
+    "İhracat FOB, ithalat CIF değerle gösterilir.",
+    "İthalatta menşe ülke, ihracatta gideceği bilinen son ülke yazılır.",
+    "Miktar net ağırlıktır; ambalaj sayılmaz.",
+    "Kur, Merkez Bankasının günlük kurudur.",
+    "2 basamak fasıl, 6 basamak HS, 8 basamak CN, 12 basamak GTİP’tir."
+   ],
+   "analiz": [
+    {
+     "m": "Değer",
+     "p": "CIF değer, FOB’a navlun ve sigortayı ekler. Bu yüzden aynı mal ithalat tablosunda karşı ülkenin ihracat tablosundakinden yüksek görünebilir."
+    },
+    {
+     "m": "Ülke",
+     "p": "Almanya’dan yüklenen Çin menşeli mal, ithalat tablosunda Çin satırında yer alır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İhracat ve ithalat nasıl yazılır?",
+     "basliklar": [
+      "Ölçüt",
+      "İhracat",
+      "İthalat"
+     ],
+     "satirlar": [
+      [
+       "Değer",
+       "FOB",
+       "CIF"
+      ],
+      [
+       "Ülke",
+       "Gideceği bilinen son ülke",
+       "Menşe ülke"
+      ],
+      [
+       "İl",
+       "Merkez adresi ve faaliyet ili",
+       "Yalnız merkez adresi"
+      ]
+     ]
+    },
+    {
+     "ad": "Kodun basamakları",
+     "basliklar": [
+      "Basamak",
+      "Adı"
+     ],
+     "satirlar": [
+      [
+       "2",
+       "Fasıl"
+      ],
+      [
+       "6",
+       "HS"
+      ],
+      [
+       "8",
+       "CN"
+      ],
+      [
+       "12",
+       "GTİP"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "Değer",
+     "f": "1",
+     "alinti": "İhracat FOB, ithalat CIF değerle gösterilir",
+     "anlam": "Değer."
+    },
+    {
+     "m": "Ülke",
+     "f": "1",
+     "alinti": "ithalatta malın menşe ülkesini, ihracatta malın gideceği bilinen son ülkeyi gösterir",
+     "anlam": "Ülke."
+    },
+    {
+     "m": "Kodlar",
+     "f": "2",
+     "alinti": "son 4 basamak ulusal ayrımdır",
+     "anlam": "Ulusal ayrım."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "disticaretist-olcum-k1",
+     "deste": "kavram",
+     "on": "İhracat hangi değerle gösterilir?",
+     "arka": "FOB",
+     "m": "Değer"
+    },
+    {
+     "id": "disticaretist-olcum-k2",
+     "deste": "kavram",
+     "on": "İthalat hangi değerle gösterilir?",
+     "arka": "CIF",
+     "m": "Değer"
+    },
+    {
+     "id": "disticaretist-olcum-k3",
+     "deste": "kavram",
+     "on": "İthalatta hangi ülke yazılır?",
+     "arka": "Menşe ülke",
+     "m": "Ülke"
+    },
+    {
+     "id": "disticaretist-olcum-k4",
+     "deste": "sayi",
+     "on": "HS kodu kaç basamaktır?",
+     "arka": "6",
+     "m": "Kodlar"
+    },
+    {
+     "id": "disticaretist-olcum-k5",
+     "deste": "sayi",
+     "on": "GTİP kaç basamaktır?",
+     "arka": "12",
+     "m": "Kodlar"
+    },
+    {
+     "id": "disticaretist-olcum-k6",
+     "deste": "kavram",
+     "on": "NACE neye göre ayırır?",
+     "arka": "Ekonomik faaliyete göre",
+     "m": "Sınıflamalar"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "12 basamağı okumak",
+    "adimlar": [
+     {
+      "ad": "İlk 2 basamak",
+      "ayrinti": "Fasıl"
+     },
+     {
+      "ad": "İlk 6 basamak",
+      "ayrinti": "HS, bütün dünyada ortak"
+     },
+     {
+      "ad": "İlk 8 basamak",
+      "ayrinti": "CN, Avrupa Birliği ile ortak"
+     },
+     {
+      "ad": "12 basamak",
+      "ayrinti": "GTİP, son 4 basamak ulusal"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Giderken FOB, gelirken CIF."
+    },
+    {
+     "tip": "sayı",
+     "metin": "2, 6, 8, 12: fasıl, dünya, Avrupa, Türkiye."
+    }
+   ],
+   "tuzak": [
+    "İthalatta yükleme ülkesi değil menşe ülke yazılır.",
+    "Brüt ağırlık istatistikte esas alınmaz."
+   ]
+  }
+ ]
+}

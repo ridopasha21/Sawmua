@@ -1,0 +1,589 @@
+{
+ "id": "5957",
+ "ad": "5957 sayılı Sebze ve Meyveler ile Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun",
+ "kisa": "Hal Kanunu",
+ "belge": "1.5.5957",
+ "aciklama": "Toptancı halleri, hale bildirim, künye, hal rüsumu, pazar yerleri ve hal hakem heyeti.",
+ "konular": [
+  {
+   "id": "hal",
+   "ad": "Haller, bildirim ve künye",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "amac": "Sebze ve meyvenin toptan nerede satıldığını, bildirimin neden ve nereye yapıldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kanun neyi çözmek istiyor?",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Sebze ve meyve çabuk bozulur, üreticiden tüketiciye çok el değiştirir. Kanun bu yolu kayda alır, üreticinin parasını ve tüketicinin sağlığını korur.",
+      "Malın kimliği künyedir: nerede, kimin tarafından, ne kadar üretildiğini gösterir."
+     ]
+    },
+    {
+     "b": "Hal nasıl kurulur?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Belediye sınırında belediye, büyükşehirde büyükşehir belediyesi hal kurar. Şirketler de belediyenin izniyle özel hal kurabilir.",
+      "Kurulan ya da kapatılan hal en geç bir ay içinde Bakanlığa bildirilir."
+     ]
+    },
+    {
+     "b": "Bildirim: gümrükle kesişen kural",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Hal dışında alınan mal hale bildirilir. İthal malda bildirim yeri, malın girdiği gümrük kapısının bulunduğu yerdeki haldir.",
+      "İhraç için alınan mal da bildirilir, ama bu kez üretildiği yerdeki hale."
+     ],
+     "ornek": "Mersin limanından giren ve Ankara’da satılacak muz, Mersin’deki hale bildirilir.",
+     "dikkat": "Bildirim yapılmış mal başka halde satışa zorlanamaz, ikinci kez rüsum istenemez."
+    },
+    {
+     "b": "Komisyoncu, tüccar, üretici örgütü",
+     "m": [
+      "2",
+      "5"
+     ],
+     "p": [
+      "Komisyoncu üreticinin malını onun hesabına satar ve en çok yüzde sekiz komisyon alır. Tüccar malı kendi hesabına alıp satar.",
+      "Üretici örgütü sayılmak için Bakanlıktan belge almak gerekir."
+     ],
+     "ornek": "100.000 liralık domates satan komisyoncu en çok 8.000 lira komisyon alabilir."
+    },
+    {
+     "b": "Üreticinin parası",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Komisyoncu kesintileri düştükten sonra parayı satıştan itibaren on beş iş günü içinde öder. Vadeli satışta süre otuz iş günüdür.",
+      "Ödemenin zamanında yapıldığını kanıtlamak satıcıya değil, meslek mensubuna düşer."
+     ]
+    }
+   ],
+   "temel": [
+    "Toptan alım satımın kural olarak yapıldığı yer toptancı halidir.",
+    "Hal dışındaki alımlar hale bildirilir.",
+    "Künye, malın nereden ve kimden geldiğini gösteren etikettir."
+   ],
+   "sinav": [
+    "İthal mal, girdiği gümrük kapısının bulunduğu yerdeki hale bildirilir (m.4).",
+    "Öbür mallar üretildiği yerdeki hale bildirilir (m.4).",
+    "Özel hal kurmak belediyenin iznine bağlıdır (m.3).",
+    "Komisyon oranı yüzde sekizi aşamaz (m.5).",
+    "Komisyoncu mal bedelini on beş, vadeli satışta otuz iş gününde öder (m.5).",
+    "Belgesi olan maldan ikinci kez hal rüsumu alınamaz (m.4)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Komisyoncu başkasının, tüccar kendi hesabına çalışır; ikisi de kendi adına işlem yapar."
+    },
+    {
+     "m": "4",
+     "p": "Bildirim izin değildir, bir beyandır. Amaç malın izlenmesidir."
+    },
+    {
+     "m": "4",
+     "p": "İhraç edilecek mal da bildirilir; ihraç edilmezse hal rüsumu doğar (m.8)."
+    },
+    {
+     "m": "5",
+     "p": "Bedelin zamanında ödendiğini üretici değil, meslek mensubu kanıtlar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Komisyoncu ve tüccar",
+     "basliklar": [
+      "Konu",
+      "Komisyoncu",
+      "Tüccar"
+     ],
+     "satirlar": [
+      [
+       "Kimin adına?",
+       "Kendi adına",
+       "Kendi adına"
+      ],
+      [
+       "Kimin hesabına?",
+       "Başkasının",
+       "Kendisinin"
+      ],
+      [
+       "Kazancı",
+       "Komisyon",
+       "Alış ve satış farkı"
+      ]
+     ]
+    },
+    {
+     "ad": "Hangi hale bildirilir?",
+     "basliklar": [
+      "Mal",
+      "Bildirim yeri"
+     ],
+     "satirlar": [
+      [
+       "İthal mal",
+       "Gümrük kapısının bulunduğu yerdeki hal"
+      ],
+      [
+       "Yurt içinde üretilen mal",
+       "Üretildiği yerdeki hal"
+      ],
+      [
+       "Hal bulunmayan yer",
+       "Bakanlığın belirleyeceği belediye hali"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "malın girdiği gümrük kapısının bulunduğu yerdeki toptancı haline",
+     "anlam": "İthal mal."
+    },
+    {
+     "m": "5",
+     "f": "5",
+     "alinti": "yüzde sekizi aşmamak üzere taraflarca serbestçe tespit edilir",
+     "anlam": "Komisyon."
+    },
+    {
+     "m": "5",
+     "f": "6",
+     "alinti": "satış tarihinden itibaren on beş iş günü içinde",
+     "anlam": "Ödeme."
+    },
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "toptancı hali kurulması ilgili belediyenin iznine tabidir",
+     "anlam": "İzin."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5957-hal-k1",
+     "deste": "kavram",
+     "on": "Künye nedir?",
+     "arka": "Malın üretim yerini, cinsini, miktarını ve kime ait olduğunu gösteren etiket ya da belge",
+     "m": "2"
+    },
+    {
+     "id": "5957-hal-k2",
+     "deste": "makam",
+     "on": "İthal sebze hangi hale bildirilir?",
+     "arka": "Girdiği gümrük kapısının bulunduğu yerdeki hale",
+     "m": "4"
+    },
+    {
+     "id": "5957-hal-k3",
+     "deste": "oran",
+     "on": "Komisyonun üst sınırı?",
+     "arka": "Yüzde sekiz",
+     "m": "5"
+    },
+    {
+     "id": "5957-hal-k4",
+     "deste": "sure",
+     "on": "Komisyoncu parayı ne zaman öder?",
+     "arka": "15 iş günü; vadelide 30 iş günü",
+     "m": "5"
+    },
+    {
+     "id": "5957-hal-k5",
+     "deste": "kavram",
+     "on": "Tüccar kimin hesabına çalışır?",
+     "arka": "Kendi hesabına",
+     "m": "2"
+    },
+    {
+     "id": "5957-hal-k6",
+     "deste": "makam",
+     "on": "Özel hale kim izin verir?",
+     "arka": "Belediye",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu alım hal dışında yapılabilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Mal ithal mi, ihraç için mi, sanayide kullanmak için mi alınıyor?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Mal üreticiden fatura ya da müstahsil makbuzuyla mı alınıyor?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "h"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "Hale bildirerek hal dışında alınabilir.",
+      "m": "4"
+     },
+     "d": {
+      "sonuc": "Perakende ya da halde toptan satmak veya kendi tüketimi içinse bildirerek alınabilir.",
+      "m": "4"
+     },
+     "h": {
+      "sonuc": "Başka bir istisna yoksa toptan alım halde yapılır.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Komisyoncu aracı, tüccar alıcı."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Yüzde 8, 15 iş günü, 30 iş günü."
+    }
+   ],
+   "tuzak": [
+    "Süreler takvim günü değil, iş günüdür.",
+    "İthal mal varış yerindeki değil, girişteki gümrük kapısının halindedir."
+   ]
+  },
+  {
+   "id": "rusum",
+   "ad": "Hal rüsumu, pazar yerleri ve uyuşmazlık",
+   "dk": 30,
+   "maddeler": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Hal rüsumu oranlarını, cezalı rüsumu, pazar yeri kurallarını ve hal hakem heyetini bilmek.",
+   "anlatim": [
+    {
+     "b": "Rüsumun oranı",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Kanun halde satışa yüzde bir, hal dışındaki satışa yüzde iki oran koyar. Böylece malın hale gelmesi özendirilir.",
+      "Cumhurbaşkanı bu oranları belirli sınırlar içinde değiştirebilir."
+     ],
+     "ornek": "50.000 liralık mal Kanundaki oranla halde 500, dışarıda 1.000 lira rüsum doğurur."
+    },
+    {
+     "b": "Rüsum alınmayan mallar",
+     "m": [
+      "8",
+      "4"
+     ],
+     "p": [
+      "İhraç edilecek, sanayide kullanılacak ya da sertifikalı ürünler bildirildiğinde rüsum alınmaz.",
+      "İhraç edilmeyip iç piyasada kalan kısımdan ise rüsum alınır."
+     ],
+     "ornek": "100 ton ihraç için alınan narenciyenin 20 tonu içeride satılırsa bu 20 ton için rüsum doğar.",
+     "dikkat": "İthal mal bu muaf mallar arasında sayılmamıştır."
+    },
+    {
+     "b": "Cezalı rüsum",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Bildirimsiz satılan ya da beyanı gerçeğe aykırı olan maldan yüzde yirmi beş oranında rüsum alınır. Hesapta bir önceki gün o halde oluşan en yüksek birim fiyat kullanılır.",
+      "Kararı belediye encümeni verir. Taşıyan ve depolayan da birlikte sorumludur."
+     ],
+     "ornek": "Bedeli 40.000 lira bulunan bildirimsiz mal için cezalı rüsum 10.000 liradır."
+    },
+    {
+     "b": "Pazar yerleri",
+     "m": [
+      "7",
+      "11"
+     ],
+     "p": [
+      "Semt pazarında yerlerin en az yüzde yirmisi üreticilere ayrılır. Üretici orada yalnız kendi ürettiğini satabilir.",
+      "Satış yerlerini belediye encümeni tahsis eder. Belediye halindeki işyerlerinin ise en çok yarısı satılabilir, kira süresi en fazla on yıldır."
+     ],
+     "dikkat": "Üretici pazarı, semt pazarının kurulduğu gün kurulamaz."
+    },
+    {
+     "b": "Hal hakem heyeti",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "İl merkezinde kurulur, gerekirse ilçede de kurulabilir. En az altı üyeyle toplanır; eşitlikte başkanın tarafı kazanır.",
+      "Parasal sınırın altındaki uyuşmazlıkta başvuru zorunludur ve karar mahkeme ilamı gibi uygulanır. İtiraz on beş gün içinde asliye ticaret mahkemesine yapılır."
+     ],
+     "dikkat": "Sınırın üstündeki uyuşmazlıkta heyetin kararı yalnız delil olur."
+    }
+   ],
+   "temel": [
+    "Hal rüsumu, toptan satış bedeli üzerinden alınan paydır.",
+    "Kanundaki oran halde yüzde bir, hal dışında yüzde ikidir.",
+    "Uyuşmazlıklara hal hakem heyeti bakar."
+   ],
+   "sinav": [
+    "Şartlara uyularak ihraç edilen maldan hal rüsumu alınmaz (m.8).",
+    "Kaçak satışta rüsum yüzde yirmi beş olarak cezalı alınır (m.8).",
+    "Cezalı rüsuma belediye encümeni karar verir (m.8).",
+    "Semt pazarında yerlerin en az yüzde yirmisi üreticiye ayrılır (m.7).",
+    "Hakem heyeti en az altı üyeyle toplanır, çekimser oy olmaz (m.10).",
+    "Karara on beş gün içinde asliye ticaret mahkemesinde itiraz edilir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Oranı Cumhurbaşkanı yüzde doksanına kadar azaltıp artırabilir; sınavda sorulan Kanundaki oranlardır."
+    },
+    {
+     "m": "8",
+     "p": "Nakliyeci ve depolayan da cezalı rüsumdan mal sahibiyle birlikte sorumludur."
+    },
+    {
+     "m": "10",
+     "p": "İtiraz kararın icrasını kendiliğinden durdurmaz; hâkim istek üzerine durdurabilir."
+    },
+    {
+     "m": "10",
+     "p": "Zorunlu başvurunun parasal sınırı her yıl yeniden belirlenir, bu yüzden güncel tutara ayrıca bakılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Oranlar",
+     "basliklar": [
+      "Durum",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "Halde satış",
+       "Yüzde 1"
+      ],
+      [
+       "Hal dışında satış",
+       "Yüzde 2"
+      ],
+      [
+       "Yetkili laboratuvar analizi belgelenen mal",
+       "Yarısı"
+      ],
+      [
+       "Bildirimsiz ya da gerçeğe aykırı beyanlı satış",
+       "Yüzde 25, cezalı"
+      ]
+     ]
+    },
+    {
+     "ad": "Pazar ve hal yerleri",
+     "basliklar": [
+      "Yer",
+      "Üreticiye ayrılan en az pay"
+     ],
+     "satirlar": [
+      [
+       "Semt pazarı",
+       "Yüzde 20, üreticilere"
+      ],
+      [
+       "Toptancı hali",
+       "Yüzde 20, üretici örgütlerine"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "satılan mallardan yüzde bir, toptancı hali dışında satılan mallardan yüzde iki",
+     "anlam": "Oran."
+    },
+    {
+     "m": "8",
+     "f": "8",
+     "alinti": "yüzde yirmi beşi oranında cezalı olarak alınır",
+     "anlam": "Ceza."
+    },
+    {
+     "m": "10",
+     "f": "9",
+     "alinti": "en az altı üye ile toplanır",
+     "anlam": "Toplantı."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "en az yüzde yirmisi özel satış yeri olarak üreticilere ayrılır",
+     "anlam": "Üretici payı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5957-rusum-k1",
+     "deste": "oran",
+     "on": "Halde satılan malın rüsumu?",
+     "arka": "Yüzde bir",
+     "m": "8"
+    },
+    {
+     "id": "5957-rusum-k2",
+     "deste": "oran",
+     "on": "Hal dışında satılan malın rüsumu?",
+     "arka": "Yüzde iki",
+     "m": "8"
+    },
+    {
+     "id": "5957-rusum-k3",
+     "deste": "oran",
+     "on": "Cezalı hal rüsumu?",
+     "arka": "Yüzde yirmi beş",
+     "m": "8"
+    },
+    {
+     "id": "5957-rusum-k4",
+     "deste": "makam",
+     "on": "Cezalı rüsuma kim karar verir?",
+     "arka": "Belediye encümeni",
+     "m": "8"
+    },
+    {
+     "id": "5957-rusum-k5",
+     "deste": "sayi",
+     "on": "Hakem heyeti en az kaç üyeyle toplanır?",
+     "arka": "Altı",
+     "m": "10"
+    },
+    {
+     "id": "5957-rusum-k6",
+     "deste": "sure",
+     "on": "Heyet kararına itiraz süresi?",
+     "arka": "15 gün",
+     "m": "10"
+    },
+    {
+     "id": "5957-rusum-k7",
+     "deste": "sure",
+     "on": "Belediye halindeki kira süresi en çok?",
+     "arka": "On yıl",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hal rüsumu ne kadar?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Satış kurala aykırı mı, yani bildirimsiz ya da yanlış beyanlı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "İhraç edilen ya da sanayide kullanılan, bildirilmiş mal mı?",
+      "secenek": [
+       [
+        "Evet",
+        "m"
+       ],
+       [
+        "Hayır",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "Halde mi satıldı?",
+      "secenek": [
+       [
+        "Evet",
+        "e"
+       ],
+       [
+        "Hayır",
+        "f"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Yüzde 25 cezalı rüsum.",
+      "m": "8"
+     },
+     "m": {
+      "sonuc": "Rüsum alınmaz.",
+      "m": "8"
+     },
+     "e": {
+      "sonuc": "Yüzde 1.",
+      "m": "8"
+     },
+     "f": {
+      "sonuc": "Yüzde 2.",
+      "m": "8"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1, 2, 25."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Hale gir bir, dışında iki."
+    }
+   ],
+   "tuzak": [
+    "Cezalı rüsumda kilo değil, bir önceki günün en yüksek birim fiyatı esas alınır.",
+    "Yüzde yirmi, hem semt pazarında hem halde geçer ama ayrılan kişiler farklıdır."
+   ]
+  }
+ ]
+}

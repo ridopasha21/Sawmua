@@ -1,0 +1,263 @@
+{
+ "id": "egitimplani",
+ "ad": "Devlet Memurları Eğitimi Genel Planı",
+ "kisa": "Memur Eğitimi Genel Planı",
+ "belge": "bkk-1983-egitimplani",
+ "aciklama": "Memurların hizmet öncesi ve hizmet içi eğitiminin ilkeleri, türleri ve sorumluları.",
+ "konular": [
+  {
+   "id": "plan",
+   "ad": "Eğitimin ilkeleri, türleri ve sorumluları",
+   "dk": 18,
+   "maddeler": [
+    "1.1",
+    "2.1",
+    "2.2",
+    "4.2"
+   ],
+   "amac": "Eğitim türlerini ayırmak ve eğitimden kimin sorumlu olduğunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Plan ne için hazırlandı?",
+     "m": [
+      "1.1"
+     ],
+     "p": [
+      "657 sayılı Kanun memur eğitiminin genel bir plana bağlanmasını ister. 1983’te yayımlanan bu Plan, eğitimin ilkelerini, türlerini ve sorumlularını belirler; her kurum kendi yıllık programını buna uygun yapar."
+     ],
+     "dikkat": "Plan eski tarihlidir; adı geçen bazı kurumlar sonradan kapatılmıştır. Derste kalıcı ilkeler işlenmiştir."
+    },
+    {
+     "b": "Hizmet öncesi ve hizmet içi",
+     "m": [
+      "2.2"
+     ],
+     "p": [
+      "Hizmet öncesi eğitim, kişi memur olmadan önceki okul ve kurslardır. Hizmet içi eğitim ise çalışan personelin göreviyle ilgili bilgi ve becerisini artırır."
+     ],
+     "ornek": "Kurum adına burslu okuyan öğrenci hizmet öncesi eğitimdedir; yeni beyanname programı kursuna giden muayene memuru hizmet içi eğitimdedir."
+    },
+    {
+     "b": "Aday memurun yolu",
+     "m": [
+      "2.2"
+     ],
+     "p": [
+      "Aday önce temel eğitimde memurların ortak bilgisini öğrenir. Sonra hazırlayıcı eğitimde kurumunu ve görevini tanır. Stajda ise bunları uygulayarak tecrübe kazanır."
+     ]
+    },
+    {
+     "b": "Asli memurun eğitimi",
+     "m": [
+      "2.2"
+     ],
+     "p": [
+      "Bilgi tazeleme, unutulan bilgiyi hatırlatır. İntibak eğitimi, mevzuat, teknoloji, araç veya görev değiştiğinde verilir. Üst göreve hazırlama eğitimi yükselecek memur içindir."
+     ],
+     "ornek": "Tarife cetveli yılbaşında değişti ve memurlara yeni cetvel anlatıldı: bu, değişikliklere intibak eğitimidir."
+    },
+    {
+     "b": "İlkeler",
+     "m": [
+      "2.1"
+     ],
+     "p": [
+      "Eğitim plana bağlıdır, süreklidir ve kariyere yardım eder. Eğitim alan kişi, kazandığı niteliğe ve eğitime gönderilme amacına uygun görevde çalıştırılır.",
+      "Eğitim yalnız sınıfta yapılmaz; iş başında uygulamalı da olabilir."
+     ]
+    },
+    {
+     "b": "Sorumlular",
+     "m": [
+      "4.2"
+     ],
+     "p": [
+      "Kurumdaki her türlü eğitimden en üst kademe yöneticisi sorumludur. Personel birimi planlar ve katılacakları belirler; eğitim birimi düzenler, yürütür, izler ve değerlendirir. İlk kademe amiri de yanındaki personeli iş sırasında yetiştirir."
+     ]
+    }
+   ],
+   "temel": [
+    "Plan, 657 sayılı Kanun’un öngördüğü eğitim düzeninin genel çerçevesidir.",
+    "Hizmet öncesi eğitim göreve başlamadan, hizmet içi eğitim görevdeyken verilir.",
+    "Eğitim süreklidir; bir kez verilip bitmez."
+   ],
+   "sinav": [
+    "Aday memur temel eğitim, hazırlayıcı eğitim ve staj görür (2.2).",
+    "Kurumdaki eğitimden en üst kademe yöneticisi sorumludur (4.2).",
+    "İlk kademe amiri, personeli iş başında eğitir (4.2).",
+    "Eğitimi personel birimi planlar, eğitim birimi yürütür (4.2).",
+    "Eğitim alan kişi, kazandığı niteliğe uygun görevde çalıştırılır (2.1)."
+   ],
+   "analiz": [
+    {
+     "m": "2.2",
+     "p": "Temel eğitim bütün adaylar için ortaktır. Hazırlayıcı eğitim kuruma ve kadroya göre değişir. Staj ise öğrenilenin uygulanmasıdır."
+    },
+    {
+     "m": "4.2",
+     "p": "Personel birimi “kim, hangi eğitime gidecek” sorusunu, eğitim birimi “eğitim nasıl yapılacak” sorusunu yanıtlar."
+    },
+    {
+     "m": "2.2",
+     "p": "Mevzuat değişince verilen eğitim bilgi tazeleme değil, değişikliklere intibak eğitimidir; çünkü yeni bir durum öğretilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Aday memurun eğitimi",
+     "basliklar": [
+      "Eğitim",
+      "İçerik"
+     ],
+     "satirlar": [
+      [
+       "Temel eğitim",
+       "Memurların ortak vasıfları"
+      ],
+      [
+       "Hazırlayıcı eğitim",
+       "Kurum ve adayın görevi"
+      ],
+      [
+       "Staj",
+       "Öğrenilenin uygulanması"
+      ]
+     ]
+    },
+    {
+     "ad": "Asli memurun eğitimi",
+     "basliklar": [
+      "Eğitim",
+      "Amaç"
+     ],
+     "satirlar": [
+      [
+       "Bilgi tazeleme",
+       "Bilineni hatırlatmak"
+      ],
+      [
+       "Değişikliklere intibak",
+       "Yeniliği öğretmek"
+      ],
+      [
+       "Üst göreve hazırlama",
+       "Yükselmeye hazırlamak"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2.1",
+     "f": "",
+     "alinti": "hizmet içi eğitimi eğitimin sürekliliği esasına göre yürütürler",
+     "anlam": "Süreklilik."
+    },
+    {
+     "m": "2.2",
+     "f": "",
+     "alinti": "Bütün aday memurların, asli memur olabilmeleri için tabi tutuldukları",
+     "anlam": "Temel eğitim."
+    },
+    {
+     "m": "4.2",
+     "f": "",
+     "alinti": "Her kurumun en üst kademe yöneticisi",
+     "anlam": "Sorumlu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "egitimplani-plan-k1",
+     "deste": "kavram",
+     "on": "Memurların ortak vasıflarını öğreten eğitim?",
+     "arka": "Temel eğitim",
+     "m": "2.2"
+    },
+    {
+     "id": "egitimplani-plan-k2",
+     "deste": "kavram",
+     "on": "Mevzuat değişince verilen eğitim?",
+     "arka": "Değişikliklere intibak eğitimi",
+     "m": "2.2"
+    },
+    {
+     "id": "egitimplani-plan-k3",
+     "deste": "makam",
+     "on": "Kurumdaki her türlü eğitimden kim sorumludur?",
+     "arka": "En üst kademe yöneticisi",
+     "m": "4.2"
+    },
+    {
+     "id": "egitimplani-plan-k4",
+     "deste": "makam",
+     "on": "Eğitime katılacak personeli kim belirler?",
+     "arka": "Personel plan ve yönetim birimi",
+     "m": "4.2"
+    },
+    {
+     "id": "egitimplani-plan-k5",
+     "deste": "makam",
+     "on": "İş başında eğitimi kim yaptırır?",
+     "arka": "İlk kademe amiri",
+     "m": "4.2"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Eğitim türleri",
+    "gruplar": [
+     {
+      "ad": "Aday memur",
+      "ogeler": [
+       {
+        "ad": "Temel eğitim",
+        "ayrinti": "Herkese ortak"
+       },
+       {
+        "ad": "Hazırlayıcı eğitim",
+        "ayrinti": "Kurum ve görev"
+       },
+       {
+        "ad": "Staj",
+        "ayrinti": "Uygulama"
+       }
+      ]
+     },
+     {
+      "ad": "Asli memur",
+      "ogeler": [
+       {
+        "ad": "Bilgi tazeleme",
+        "ayrinti": "Hatırlatma"
+       },
+       {
+        "ad": "İntibak",
+        "ayrinti": "Değişikliği öğretme"
+       },
+       {
+        "ad": "Üst göreve hazırlama",
+        "ayrinti": "Yükselme"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Temel ortak, hazırlayıcı kuruma özel, staj uygulama."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Adayda üç eğitim: temel, hazırlayıcı, staj."
+    }
+   ],
+   "tuzak": [
+    "Plan’da adı geçen Devlet Personel Dairesi gibi bazı kurumlar bugün yoktur; onların görevlerini ezberlemeyin.",
+    "Personel birimi planlar, eğitim birimi yürütür; ikisi karıştırılmasın.",
+    "Yurt dışı eğitimi için ihtiyacın yalnız yabancı ülkede karşılanabilmesi gerekir."
+   ]
+  }
+ ]
+}

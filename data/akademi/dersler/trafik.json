@@ -1,0 +1,773 @@
+{
+ "id": "trafik",
+ "ad": "Karayolları Trafik Kanunu (2918)",
+ "kisa": "2918 Trafik",
+ "belge": "1.5.2918",
+ "aciklama": "Araçların tescili ve muayenesi, trafik kuralları, kaza, sorumluluk, sigorta ve ceza puanı.",
+ "konular": [
+  {
+   "id": "tescil",
+   "ad": "Araç, tescil ve muayene",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "3",
+    "13",
+    "14",
+    "19",
+    "20",
+    "21",
+    "23",
+    "25",
+    "34",
+    "35",
+    "36"
+   ],
+   "amac": "Aracın nasıl tescil edildiğini, noter satışını, muayeneyi ve belgesiz sürmenin sonucunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Tescil",
+     "m": [
+      "19",
+      "20",
+      "21"
+     ],
+     "p": [
+      "Her motorlu aracın bir kimliği olur: tescil belgesi ve plaka. Bunlar alınmadan araç yola çıkarılamaz.",
+      "Yeni araç, satın alındığı ya da gümrükten çekildiği tarihten sonra üç ay içinde tescil ettirilir. İlk tescili elektronik ortamda yapılan bazı araçlarda süre satıştan sonra on beş iş günüdür."
+     ],
+     "ornek": "10 Mart’ta gümrükten çekilen otomobil için başvuru en geç 10 Haziran’da yapılır."
+    },
+    {
+     "b": "Gümrüğün rolü",
+     "m": [
+      "19",
+      "20"
+     ],
+     "p": [
+      "Araç yurda kesin olarak girince gümrük idaresi bunu on beş gün içinde, araç sahibinin beyan ettiği tescil kuruluşuna bildirir.",
+      "Turistin geçici olarak getirdiği araç ise kendi ülkesinin plakasıyla dolaşır; Türkiye’de tescil edilmez."
+     ],
+     "dikkat": "Gümrük bildirimi yapılmış olsa da başvuruyu araç sahibi yapar."
+    },
+    {
+     "b": "Satış ve devir",
+     "m": [
+      "20"
+     ],
+     "p": [
+      "Tescilli aracın satışını noter yapar. Noter önce borç ve kısıtlama kaydı olup olmadığına bakar.",
+      "Satış üç iş günü içinde trafik tescil kuruluşuna ve vergi dairesine bildirilir. Yeni sahibe bir ay geçerli geçici belge verilir."
+     ],
+     "dikkat": "Elden yapılan satış geçersizdir. Kayıtta eski sahip kalır, ceza ve vergi ona gelir."
+    },
+    {
+     "b": "Muayene ve sürücü belgesi",
+     "m": [
+      "34",
+      "35",
+      "36"
+     ],
+     "p": [
+      "Araçlar belirli aralıklarla muayene edilir. Muayeneye girmek için geçerli zorunlu sigorta gerekir.",
+      "Motorlu aracı yalnız sınıfına uygun sürücü belgesi olan kişi kullanır. Belgesi olmayana aracını veren işletene de ceza uygulanır."
+     ]
+    }
+   ],
+   "temel": [
+    "Trafiğe çıkan motorlu araç tescil edilir; belge ve plaka alır.",
+    "Araç satışı noterde yapılır.",
+    "Sürücü belgesi olmayan motorlu araç kullanamaz."
+   ],
+   "sinav": [
+    "İlk tescil, satın alma ya da gümrükten çekme tarihinden sonra üç ay içinde istenir (m.20).",
+    "Hurda aracın tescili bir ay içinde sildirilir (m.20).",
+    "Gümrük idaresi giriş işlemini on beş gün içinde tescil kuruluşuna bildirir (m.20).",
+    "Noter dışında yapılan satış ve devir geçersizdir (m.20).",
+    "Noter satışı üç iş günü içinde bildirir (m.20).",
+    "Geçerli trafik sigortası olmayan araç muayeneye alınmaz (m.34).",
+    "Geçici izinle gelen yabancı plakalı araç Türkiye’de tescil edilmez (m.19)."
+   ],
+   "analiz": [
+    {
+     "m": "20",
+     "p": "Noter satıştan önce araçta vergi ve trafik cezası borcu ile satışı kısıtlayan kayıt bulunmadığına bakar."
+    },
+    {
+     "m": "20",
+     "p": "Satışla birlikte eski sahibin motorlu taşıtlar vergisi yükümlülüğü biter, yeni sahibinki başlar."
+    },
+    {
+     "m": "34",
+     "p": "Kazaya karışan ve zabıtanın gerekli gördüğü araç, süresi dolmamış olsa da özel muayeneden geçer."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tescil süreleri",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "İlk tescil başvurusu",
+       "3 ay"
+      ],
+      [
+       "Hurda aracın kaydını sildirme",
+       "1 ay"
+      ],
+      [
+       "Gümrük idaresinin bildirimi",
+       "15 gün"
+      ],
+      [
+       "Noterin bildirimi",
+       "3 iş günü"
+      ],
+      [
+       "Noterin verdiği geçici belge",
+       "1 ay geçerli"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "20",
+     "f": "",
+     "alinti": "satın alma veya gümrükten çekme tarihinden itibaren üç ay içinde",
+     "anlam": "Tescil."
+    },
+    {
+     "m": "20",
+     "f": "",
+     "alinti": "Noterler tarafından yapılmayan her çeşit satış ve devirler geçersizdir",
+     "anlam": "Noter."
+    },
+    {
+     "m": "20",
+     "f": "",
+     "alinti": "gümrük idareleri bu durumu 15 gün içinde",
+     "anlam": "Gümrük."
+    },
+    {
+     "m": "21",
+     "f": "",
+     "alinti": "alınmadan karayollarına çıkarılamaz",
+     "anlam": "Belge ve plaka."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "trafik-tescil-k1",
+     "deste": "sure",
+     "on": "İlk tescil için başvuru süresi nedir?",
+     "arka": "Üç ay",
+     "m": "20"
+    },
+    {
+     "id": "trafik-tescil-k2",
+     "deste": "sure",
+     "on": "Gümrük idaresi kaç günde bildirir?",
+     "arka": "On beş",
+     "m": "20"
+    },
+    {
+     "id": "trafik-tescil-k3",
+     "deste": "makam",
+     "on": "Araç satışını kim yapar?",
+     "arka": "Noter",
+     "m": "20"
+    },
+    {
+     "id": "trafik-tescil-k4",
+     "deste": "sure",
+     "on": "Hurda aracın kaydı ne kadar sürede sildirilir?",
+     "arka": "Bir ay",
+     "m": "20"
+    },
+    {
+     "id": "trafik-tescil-k5",
+     "deste": "kavram",
+     "on": "Sigortasız araç muayeneye alınır mı?",
+     "arka": "Hayır",
+     "m": "34"
+    },
+    {
+     "id": "trafik-tescil-k6",
+     "deste": "sure",
+     "on": "Noter satışı kaç günde bildirir?",
+     "arka": "Üç iş günü",
+     "m": "20"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İthal otomobilin trafiğe çıkışı",
+    "adimlar": [
+     {
+      "ad": "Gümrükten çekme",
+      "ayrinti": "Üç aylık süre başlar."
+     },
+     {
+      "ad": "Gümrüğün bildirimi",
+      "sure": "15 gün",
+      "ayrinti": "Beyan edilen tescil kuruluşuna yapılır."
+     },
+     {
+      "ad": "Sigorta",
+      "ayrinti": "Zorunlu mali sorumluluk sigortası yaptırılır."
+     },
+     {
+      "ad": "Tescil başvurusu",
+      "sure": "3 ay",
+      "ayrinti": "Belgeler sunulur."
+     },
+     {
+      "ad": "Belge ve plaka",
+      "ayrinti": "Alınmadan yola çıkılamaz."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 ay tescil, 1 ay hurda, 15 gün gümrük, 3 iş günü noter."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Araba noterde el değiştirir."
+    }
+   ],
+   "tuzak": [
+    "İki kişinin kendi arasında yazdığı satış belgesi aracı devretmez.",
+    "Gümrüğün bildirimi, araç sahibinin başvuru görevini ortadan kaldırmaz."
+   ]
+  },
+  {
+   "id": "kural",
+   "ad": "Yolda uyulacak kurallar",
+   "dk": 25,
+   "maddeler": [
+    "46",
+    "47",
+    "48",
+    "52",
+    "57",
+    "68",
+    "71",
+    "74"
+   ],
+   "amac": "Trafikteki öncelik sırasını, geçiş hakkını, alkol sınırlarını ve yaya kurallarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Önce kime uyulur?",
+     "m": [
+      "46",
+      "47"
+     ],
+     "p": [
+      "Trafik sağdan akar. Bir yerde birden çok işaret varsa Kanun sırayı belirler: önce görevli, sonra ışık, sonra levha ve yer işareti.",
+      "Görevlinin öne geçmesinin nedeni, o andaki durumu görmesidir. Işık kazayı görmez, görevli görür."
+     ],
+     "ornek": "Işık kırmızıyken trafik polisi geç işareti yapıyorsa sürücü geçer."
+    },
+    {
+     "b": "Alkol ve uyuşturucu",
+     "m": [
+      "48"
+     ],
+     "p": [
+      "Hususi otomobilde sınır 0.50 promildir. Taksi, kamyon, otobüs gibi öbür araçlarda alt sınır 0.21 olarak uygulanır.",
+      "İlk ihlalde belge altı ay geri alınır. Beş yıl içinde ikincisinde iki yıl, sonrakilerde her seferinde beş yıl geri alınır. 1.00 promilin üstünde ayrıca ceza soruşturması yapılır."
+     ],
+     "ornek": "Kamyon sürücüsünde 0.30 promil ölçülürse ihlal vardır. Hususi otomobil sürücüsünde aynı ölçüm bu cezayı gerektirmez.",
+     "dikkat": "Uyuşturucuda sınır aranmaz ve belge iptal edilir."
+    },
+    {
+     "b": "Kavşakta geçiş",
+     "m": [
+      "57"
+     ],
+     "p": [
+      "Görevlinin, ışığın ve levhanın bulunmadığı kavşakta Kanunun sırası uygulanır. Bütün sürücüler önce geçiş üstünlüğü olan araçlara, sonra doğru giden tramvaya yol verir.",
+      "Tali yoldan gelen ana yoldakini, dönel kavşağa gelen içeridekini bekler. Yollar eşitse soldaki araç sağdan gelene yol verir."
+     ],
+     "dikkat": "Yeşil yansa bile kavşak içinde kalacaksan giremezsin."
+    },
+    {
+     "b": "Yaya ve geçiş üstünlüğü",
+     "m": [
+      "71",
+      "74"
+     ],
+     "p": [
+      "Işık ya da görevli yoksa sürücü, yaya geçidine yaklaşırken yavaşlar ve geçmek üzere olan yayaya durarak yol verir.",
+      "Geçiş üstünlüğü olan araçlarda ilk sıra cankurtaranındır. Bu hak görev sırasında, ses ve ışık işaretiyle kullanılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Trafik sağdan akar.",
+    "Görevlinin işareti ışıktan ve levhadan önce gelir.",
+    "Yaya geçidinde yaya önceliklidir."
+   ],
+   "sinav": [
+    "Uyma sırası: görevli, ışık, levha ve yer işareti, öbür kurallar (m.47).",
+    "Hususi otomobilde alkol sınırı 0.50 promildir (m.48).",
+    "Öbür araçlarda alt sınır 0.21 promil olarak uygulanır (m.48).",
+    "İlk alkol ihlalinde sürücü belgesi altı ay geri alınır (m.48).",
+    "1.00 promilin üstünde ayrıca Türk Ceza Kanunu uygulanır (m.48).",
+    "İşaretsiz kavşakta soldaki motorlu araç sağdan gelene yol verir (m.57).",
+    "Geçiş üstünlüğünde ilk sırada cankurtaran vardır (m.71)."
+   ],
+   "analiz": [
+    {
+     "m": "57",
+     "p": "Dönel kavşağa gelen, kavşağın içindekine yol verir. Tali yoldan çıkan da ana yoldakine yol verir."
+    },
+    {
+     "m": "71",
+     "p": "Geçiş üstünlüğü yalnız görev sırasında, sesli ve ışıklı işaretle ve kimseyi tehlikeye atmadan kullanılır."
+    },
+    {
+     "m": "48",
+     "p": "Uyuşturucu ya da uyarıcı madde aldığı saptanan sürücünün belgesi iptal edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Alkollü araç kullanma",
+     "basliklar": [
+      "Beş yıl içinde",
+      "Sürücü belgesi"
+     ],
+     "satirlar": [
+      [
+       "İlk kez",
+       "6 ay geri alınır"
+      ],
+      [
+       "İkinci kez",
+       "2 yıl geri alınır"
+      ],
+      [
+       "Üçüncü ve sonraki",
+       "Her seferinde 5 yıl geri alınır"
+      ]
+     ]
+    },
+    {
+     "ad": "Kavşakta kim yol verir?",
+     "basliklar": [
+      "Yol veren",
+      "Kime?"
+     ],
+     "satirlar": [
+      [
+       "Dönel kavşağa gelen",
+       "İçeridekine"
+      ],
+      [
+       "Tali yoldan çıkan",
+       "Ana yoldan gelene"
+      ],
+      [
+       "Motorsuz araç",
+       "Motorlu araca"
+      ],
+      [
+       "Soldaki motorlu araç",
+       "Sağdan gelene"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "46",
+     "f": "",
+     "alinti": "Karayollarında trafik sağdan akar",
+     "anlam": "İlke."
+    },
+    {
+     "m": "48",
+     "f": "",
+     "alinti": "0.50 promilin üzerinde alkollü olarak araç kullandığı tespit edilen",
+     "anlam": "Alkol."
+    },
+    {
+     "m": "57",
+     "f": "",
+     "alinti": "Motorlu araçlardan soldaki sağdan gelen araca",
+     "anlam": "Kavşak."
+    },
+    {
+     "m": "74",
+     "f": "",
+     "alinti": "yayalara durarak ilk geçiş hakkını vermek zorundadırlar",
+     "anlam": "Yaya."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "trafik-kural-k1",
+     "deste": "oran",
+     "on": "Hususi otomobilde alkol sınırı kaç promildir?",
+     "arka": "0.50",
+     "m": "48"
+    },
+    {
+     "id": "trafik-kural-k2",
+     "deste": "oran",
+     "on": "Hususi otomobil dışındaki araçta alt sınır kaçtır?",
+     "arka": "0.21 promil",
+     "m": "48"
+    },
+    {
+     "id": "trafik-kural-k3",
+     "deste": "sure",
+     "on": "İlk alkol ihlalinde belge ne kadar geri alınır?",
+     "arka": "Altı ay",
+     "m": "48"
+    },
+    {
+     "id": "trafik-kural-k4",
+     "deste": "kavram",
+     "on": "Polis “geç” derken kırmızı yanıyorsa hangisine uyulur?",
+     "arka": "Polisin işaretine",
+     "m": "47"
+    },
+    {
+     "id": "trafik-kural-k5",
+     "deste": "kavram",
+     "on": "İşaretsiz kavşakta kim yol verir?",
+     "arka": "Soldaki, sağdan gelene",
+     "m": "57"
+    },
+    {
+     "id": "trafik-kural-k6",
+     "deste": "kavram",
+     "on": "Geçiş üstünlüğünde ilk sıra kimin?",
+     "arka": "Cankurtaranın",
+     "m": "71"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Önce hangisine uyulur?",
+    "katlar": [
+     {
+      "ad": "Trafik görevlisi",
+      "ayrinti": "İşareti her şeyin önündedir."
+     },
+     {
+      "ad": "Trafik ışıkları",
+      "ayrinti": "Görevli yoksa ışığa bakılır."
+     },
+     {
+      "ad": "Levhalar ve yer işaretleri",
+      "ayrinti": "Işık yoksa bunlara uyulur."
+     },
+     {
+      "ad": "Öbür kurallar",
+      "ayrinti": "Yönetmelikteki genel kurallar."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İnsan, ışık, levha, kural."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "6 ay, 2 yıl, 5 yıl."
+    }
+   ],
+   "tuzak": [
+    "Kırmızı yanarken görevli geç diyorsa geçilir.",
+    "0.50 sınırı yalnız hususi otomobil içindir; kamyon ve taksi için uygulanmaz."
+   ]
+  },
+  {
+   "id": "kaza",
+   "ad": "Kaza, sorumluluk ve ceza",
+   "dk": 25,
+   "maddeler": [
+    "81",
+    "82",
+    "84",
+    "85",
+    "86",
+    "87",
+    "91",
+    "92",
+    "97",
+    "99",
+    "109",
+    "114",
+    "115",
+    "116",
+    "118"
+   ],
+   "amac": "Kazada ne yapılacağını, zararı kimin ödeyeceğini, sigortayı ve ceza puanını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kaza yerinde",
+     "m": [
+      "81",
+      "82"
+     ],
+     "p": [
+      "Kazaya karışan hemen durur, trafik için önlem alır, yetkiliye haber verir ve izinsiz ayrılmaz.",
+      "Kaza yerinden geçen araçların sürücüleri de ilk yardım önlemi almak ve haber vermekle yükümlüdür."
+     ],
+     "dikkat": "Yalnız maddi hasar varsa ve herkes yazılı anlaşırsa görevli beklenmeden ayrılınabilir."
+    },
+    {
+     "b": "Kim sorumlu?",
+     "m": [
+      "84",
+      "85",
+      "86"
+     ],
+     "p": [
+      "Kırmızı ışıkta geçmek, arkadan çarpmak ve geçme yasağına uymamak gibi davranışlar asli kusurdur.",
+      "Aracın işleteni, direksiyonda olmasa da zarardan sorumludur. Motorlu araç işletmek tehlike taşıdığı için kanun sorumluluğu geniş tutar."
+     ],
+     "ornek": "Şirket aracını kullanan çalışan yayaya çarparsa yaya, işleten şirketten de tazminat ister."
+    },
+    {
+     "b": "Sigorta",
+     "m": [
+      "91",
+      "92",
+      "97",
+      "99"
+     ],
+     "p": [
+      "Her işleten zorunlu mali sorumluluk sigortası yaptırır. Sigortasız araç trafikten men edilir.",
+      "Zarar gören önce sigortaya yazılı başvurur. On beş gün içinde cevap gelmezse ya da cevap isteği karşılamazsa dava açar veya tahkime gider."
+     ],
+     "dikkat": "Zorunlu sigorta manevi tazminatı ve araçta taşınan eşyayı karşılamaz."
+    },
+    {
+     "b": "Ceza ve ceza puanı",
+     "m": [
+      "115",
+      "116",
+      "118"
+     ],
+     "p": [
+      "Trafik cezası tebliğden sonra bir ay içinde ödenir. Gecikirse her ay yüzde beş faiz işler; toplam, cezanın iki katını geçemez.",
+      "Bir yılda 100 puanı dolduran sürücünün belgesi iki ay geri alınır. Aynı yıl ikinci kez dolarsa dört ay geri alınır, üçüncüsünde belge iptal edilir."
+     ],
+     "ornek": "Yabancı plakalı bir otomobil sınır kapısına ödenmemiş cezayla gelirse ceza alınmadan çıkışına izin verilmez."
+    }
+   ],
+   "temel": [
+    "Kaza yapan hemen durur ve yardım eder.",
+    "Zarardan aracı işleten sorumludur.",
+    "Zorunlu trafik sigortası bu sorumluluğu karşılar."
+   ],
+   "sinav": [
+    "Yalnız maddi hasarlı kazada taraflar yazılı anlaşıp ayrılabilir (m.81).",
+    "Arkadan çarpma asli kusurdur (m.84).",
+    "Zarar gören dava açmadan önce sigortaya yazılı başvurur (m.97).",
+    "Sigorta on beş gün içinde cevap verir (m.97).",
+    "Tazminat isteği iki yıl ve her durumda on yılda zamanaşımına uğrar (m.109).",
+    "Ceza tebliğden sonra bir ay içinde ödenir (m.115).",
+    "Bir yılda 100 ceza puanı dolarsa belge iki ay geri alınır (m.118).",
+    "Yabancı plakalı araç cezası ödenmeden ülkeden çıkamaz (m.115)."
+   ],
+   "analiz": [
+    {
+     "m": "85",
+     "p": "İşleten, aracı süren kişi olmasa bile zarardan sorumludur."
+    },
+    {
+     "m": "86",
+     "p": "İşleten kusursuz olduğunu ve kazanın mücbir sebepten ya da zarar görenin ağır kusurundan doğduğunu ispat ederse kurtulur."
+    },
+    {
+     "m": "92",
+     "p": "Manevi tazminat ve araçta taşınan eşyanın zararı zorunlu sigortanın dışındadır."
+    },
+    {
+     "m": "116",
+     "p": "Sürücüsü saptanamayan araçta tutanak plakaya düzenlenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Ceza puanı",
+     "basliklar": [
+      "Bir yıl içinde",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Birinci kez 100 puan",
+       "2 ay geri alma ve eğitim"
+      ],
+      [
+       "İkinci kez 100 puan",
+       "4 ay geri alma, psikoteknik değerlendirme ve muayene"
+      ],
+      [
+       "Üçüncü kez 100 puan",
+       "Süresiz iptal"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Sigortanın cevabı",
+       "15 gün"
+      ],
+      [
+       "Sigortanın ödemesi",
+       "8 iş günü"
+      ],
+      [
+       "Cezanın ödenmesi",
+       "1 ay"
+      ],
+      [
+       "Tazminat zamanaşımı",
+       "2 yıl, en çok 10 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "97",
+     "f": "",
+     "alinti": "dava yoluna gitmeden önce ilgili sigorta kuruluşuna yazılı başvuruda bulunması gerekir",
+     "anlam": "Başvuru."
+    },
+    {
+     "m": "109",
+     "f": "",
+     "alinti": "kaza gününden başlayarak on yıl içinde zamanaşımına uğrar",
+     "anlam": "Zamanaşımı."
+    },
+    {
+     "m": "115",
+     "f": "",
+     "alinti": "Trafik cezaları tahsil edilmeden yabancı plakalı aracın ülkeyi terk etmesine izin verilmez",
+     "anlam": "Yabancı plaka."
+    },
+    {
+     "m": "118",
+     "f": "",
+     "alinti": "toplam 100 ceza puanını dolduran sürücülerin sürücü belgeleri 2 ay süre ile geri alınır",
+     "anlam": "Ceza puanı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "trafik-kaza-k1",
+     "deste": "kavram",
+     "on": "Arkadan çarpan ne tür kusurludur?",
+     "arka": "Asli kusurlu",
+     "m": "84"
+    },
+    {
+     "id": "trafik-kaza-k2",
+     "deste": "sure",
+     "on": "Sigorta kaç günde cevap verir?",
+     "arka": "On beş",
+     "m": "97"
+    },
+    {
+     "id": "trafik-kaza-k3",
+     "deste": "sure",
+     "on": "Trafik cezası kaç ayda ödenir?",
+     "arka": "Bir",
+     "m": "115"
+    },
+    {
+     "id": "trafik-kaza-k4",
+     "deste": "sayi",
+     "on": "Belge kaç ceza puanında geri alınır?",
+     "arka": "100",
+     "m": "118"
+    },
+    {
+     "id": "trafik-kaza-k5",
+     "deste": "kavram",
+     "on": "Yabancı plakalı araç cezasını ödemeden çıkabilir mi?",
+     "arka": "Hayır",
+     "m": "115"
+    },
+    {
+     "id": "trafik-kaza-k6",
+     "deste": "sure",
+     "on": "Ölümlü kazada asli kusurlu sürücünün belgesi ne kadar geri alınır?",
+     "arka": "Bir yıl",
+     "m": "118"
+    },
+    {
+     "id": "trafik-kaza-k7",
+     "deste": "kavram",
+     "on": "Manevi tazminat zorunlu sigortada var mı?",
+     "arka": "Hayır",
+     "m": "92"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kazadan tazminata",
+    "adimlar": [
+     {
+      "ad": "Dur ve önlem al",
+      "ayrinti": "Yaralıya yardım et, zabıtaya haber ver."
+     },
+     {
+      "ad": "Kanıtı koru",
+      "ayrinti": "Kaza yerini değiştirme."
+     },
+     {
+      "ad": "Sigortaya başvur",
+      "ayrinti": "Yazılı yapılır."
+     },
+     {
+      "ad": "Cevap",
+      "sure": "15 gün",
+      "ayrinti": "Gelmezse yol açılır."
+     },
+     {
+      "ad": "Dava ya da tahkim",
+      "sure": "2 yıl",
+      "ayrinti": "Zararı öğrenmeden başlar."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Ceza puanı: 2 ay, 4 ay, iptal."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce sigorta, sonra mahkeme."
+    }
+   ],
+   "tuzak": [
+    "Sigortaya başvurmadan doğrudan dava açılamaz.",
+    "Yaralanmalı kazada taraflar kendi aralarında tutanak tutup ayrılamaz."
+   ]
+  }
+ ]
+}

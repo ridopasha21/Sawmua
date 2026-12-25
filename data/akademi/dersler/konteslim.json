@@ -1,0 +1,544 @@
+{
+ "id": "konteslim",
+ "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik",
+ "kisa": "Kontrollü Teslimat",
+ "belge": "7.5.12064",
+ "aciklama": "Kaçak eşyanın denetim altında yoluna devam etmesine izin verilerek faillere ulaşılması.",
+ "konular": [
+  {
+   "id": "sart",
+   "ad": "Kontrollü teslimat: tanım, türler, şartlar",
+   "dk": 18,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "8"
+   ],
+   "amac": "Dört türü ve uygulanma şartlarını ayırmak.",
+   "anlatim": [
+    {
+     "b": "Yöntemin mantığı",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "Kaçak eşya sınırda yakalanırsa çoğu kez yalnız taşıyıcı ele geçer. Kontrollü teslimatta eşyanın yola devam etmesine göz yumulmaz, izin verilir ve her adımı izlenir. Böylece alıcıya, finansöre ve örgütün öbür üyelerine ulaşılır.",
+      "Tanımda üç amaç vardır: failleri belirlemek, delil toplamak ve kaçak eşya ile fonları müsadere etmek."
+     ],
+     "ornek": "Bavuldaki uyuşturucuyu taşıyan kişi yalnız kuryeyse, onu izlemek malın asıl sahibine götürebilir."
+    },
+    {
+     "b": "Neler konu olabilir?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Uyuşturucu ve psikotrop maddeler başta gelir. Bunların yapımında kullanılan, uluslararası sözleşme tablolarındaki maddeler de kapsamdadır.",
+      "Bununla sınırlı değildir: kaçak veya kaçak olmasından şüphe edilen başka eşya, fonlar ve suçtan kaynaklanan malvarlığı değerleri de olabilir."
+     ],
+     "dikkat": "Eşyanın kaçak olduğunun kesinleşmesi gerekmez; şüphe yeterlidir."
+    },
+    {
+     "b": "Dört tür",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Tür, eşyanın sınırla ilişkisine göre belirlenir. Gelen eşyada kontrollü giriş, transit geçende kontrollü geçiş, Türkiye’den gidende kontrollü çıkış vardır.",
+      "Eşya ülke sınırını hiç aşmıyorsa yurt içi kontrollü teslimattır."
+     ],
+     "ornek": "İran’dan gelip Türkiye üzerinden Almanya’ya gidecek kaçak eşyanın denetimli yolculuğu kontrollü geçiştir."
+    },
+    {
+     "b": "Her türde aranan şartlar",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Kaçakçılık çok ciddi biçimde organize edilmiş olmalı, delile başka yoldan ulaşılamamalı, denetim son noktaya kadar boşluksuz sağlanabilmeli ve yeterli zaman bulunmalıdır.",
+      "Şartlar birlikte aranır."
+     ],
+     "ornek": "Eşyanın gideceği yola izleme ekibi yetişemiyorsa boşluksuz denetim ve zaman şartı sağlanmaz; yöntem uygulanamaz."
+    },
+    {
+     "b": "Yurt dışına uzanan teslimat",
+     "m": [
+      "5",
+      "8"
+     ],
+     "p": [
+      "Eşya Türkiye’den çıkacak veya transit geçecekse talep eden ülke, yöntemin boşluksuz işleyeceğini ve faillerin soruşturulacağını garanti eder.",
+      "Türk vatandaşlarının, eşyanın, taşıtın ve suç gelirinin iadesi de taahhüt edilir. Bu taahhütleri almak için girişimi ilgili Başkanlık yürütür."
+     ],
+     "dikkat": "Uyuşturucuyu yabancı ülke imha etmek isterse iade şartı aranmaz."
+    }
+   ],
+   "temel": [
+    "Kaçak eşya hemen yakalanmaz; yetkililerin bilgisi ve denetimi altında yoluna devam eder.",
+    "Amaç yalnız eşyayı değil, örgütü ve delilleri ortaya çıkarmaktır.",
+    "Hareketin yönüne göre dört tür vardır: giriş, geçiş, çıkış ve yurt içi."
+   ],
+   "sinav": [
+    "Uyuşturucu ve psikotrop maddelerin yanında öbür kaçak eşya da kapsamdadır (m.4).",
+    "Suçtan kaynaklanan malvarlığı değerleri de konu olabilir (m.4).",
+    "Faaliyet çok ciddi biçimde organize edilmiş olmalıdır (m.5).",
+    "Delillere ulaşmak için başka imkân bulunmamalıdır (m.5).",
+    "Çıkış ve geçişte talep eden ülkenin garantisi ve taahhüdü aranır (m.5).",
+    "Yabancı ülke imha isterse uyuşturucunun iadesi şart değildir (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Yöntem risklidir: kaçak eşyanın kaybolma ihtimali vardır. Bu yüzden başka yol kalmaması ve baştan sona boşluksuz denetim aranır."
+    },
+    {
+     "m": "5",
+     "p": "Eşya ülke dışına çıkınca Türk makamlarının denetimi biter. Bu nedenle karşı ülkenin soruşturma açma garantisi ve iade taahhüdü istenir."
+    },
+    {
+     "m": "8",
+     "p": "Uyuşturucunun geri getirilmesinin yararı olmayabilir; yabancı ülke imha etmek isterse iade şartından vazgeçilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Dört tür",
+     "basliklar": [
+      "Tür",
+      "Eşyanın yolu"
+     ],
+     "satirlar": [
+      [
+       "Kontrollü giriş",
+       "Yurt dışından Türkiye’ye"
+      ],
+      [
+       "Kontrollü geçiş",
+       "Türkiye üzerinden transit"
+      ],
+      [
+       "Kontrollü çıkış",
+       "Türkiye’de hazırlanıp yurt dışına"
+      ],
+      [
+       "Yurt içi kontrollü teslimat",
+       "Ülke içinde bir yerden başka yere"
+      ]
+     ]
+    },
+    {
+     "ad": "Şartlar",
+     "basliklar": [
+      "Şart",
+      "Hangi türde?"
+     ],
+     "satirlar": [
+      [
+       "Çok ciddi organize edilmiş faaliyet",
+       "Hepsinde"
+      ],
+      [
+       "Başka delil imkânı bulunmaması",
+       "Hepsinde"
+      ],
+      [
+       "Boşluksuz denetim ve yeterli zaman",
+       "Hepsinde"
+      ],
+      [
+       "Yabancı ülkenin garanti ve taahhüdü",
+       "Çıkış ve geçişte"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "yetkili makamların bilgisi ve denetimi altında nakillerini",
+     "anlam": "Tanım."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "başka bir imkan bulunmaması",
+     "anlam": "Son çare."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "herhangi bir boşluğa meydan vermeyecek şekilde denetimin sağlanabilmesi",
+     "anlam": "Denetim."
+    },
+    {
+     "m": "8",
+     "f": "",
+     "alinti": "yakalanan uyuşturucu maddelerin iadesi şartı aranmaz",
+     "anlam": "İmha."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "konteslim-sart-k1",
+     "deste": "kavram",
+     "on": "Yurt dışından gelen kaçak eşyanın denetimli girişi?",
+     "arka": "Kontrollü giriş",
+     "m": "4"
+    },
+    {
+     "id": "konteslim-sart-k2",
+     "deste": "kavram",
+     "on": "Transit kaçak eşyanın denetimli geçişi?",
+     "arka": "Kontrollü geçiş",
+     "m": "4"
+    },
+    {
+     "id": "konteslim-sart-k3",
+     "deste": "kavram",
+     "on": "Yöntem ne zaman kullanılır?",
+     "arka": "Başka delil imkânı yoksa",
+     "m": "5"
+    },
+    {
+     "id": "konteslim-sart-k4",
+     "deste": "kavram",
+     "on": "Yabancı garanti hangi türlerde gerekir?",
+     "arka": "Kontrollü çıkış ve geçişte",
+     "m": "5"
+    },
+    {
+     "id": "konteslim-sart-k5",
+     "deste": "kavram",
+     "on": "Denetimin niteliği ne olmalı?",
+     "arka": "Boşluksuz",
+     "m": "5"
+    },
+    {
+     "id": "konteslim-sart-k6",
+     "deste": "sayi",
+     "on": "Kaç kontrollü teslimat türü vardır?",
+     "arka": "Dört",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Kontrollü teslimat türleri",
+    "gruplar": [
+     {
+      "ad": "Sınırı aşan",
+      "ogeler": [
+       {
+        "ad": "Kontrollü giriş",
+        "ayrinti": "Yurt dışından Türkiye’ye"
+       },
+       {
+        "ad": "Kontrollü geçiş",
+        "ayrinti": "Türkiye’den transit"
+       },
+       {
+        "ad": "Kontrollü çıkış",
+        "ayrinti": "Türkiye’den yurt dışına"
+       }
+      ]
+     },
+     {
+      "ad": "Sınırı aşmayan",
+      "ogeler": [
+       {
+        "ad": "Yurt içi kontrollü teslimat",
+        "ayrinti": "Ülke içinde yerden yere"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Küçük balığı bırak, gözünü ayırma, seni büyüğe götürsün."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Dört tür: giriş, geçiş, çıkış, yurt içi."
+    }
+   ],
+   "tuzak": [
+    "Kontrollü teslimat eşyayı serbest bırakmak değildir; denetim hiç kesilmez.",
+    "Yalnız uyuşturucuya özgü değildir.",
+    "Yabancı ülke garantisi yurt içi teslimatta aranmaz."
+   ]
+  },
+  {
+   "id": "karar",
+   "ad": "Karar, uygulama ve son verme",
+   "dk": 18,
+   "maddeler": [
+    "4",
+    "6",
+    "7",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "amac": "Kimin istediğini, kimin karar verdiğini ve uygulamayı kimin bitirdiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kim talep eder?",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Talebi sahadaki birim doğrudan savcılığa götürmez. Emniyet, jandarma, sahil güvenlik ve gümrük muhafaza birimlerinin taleplerini, bağlı oldukları merkezdeki Başkanlık iletir.",
+      "Gümrük muhafaza için bu, Gümrükler Muhafaza Genel Müdürlüğünün kaçakçılıkla mücadeleden sorumlu Daire Başkanlığıdır."
+     ],
+     "ornek": "Kapıkule’deki gümrük muhafaza birimi kontrollü giriş gerektiğini düşünürse talebini Ankara’daki Daire Başkanlığına ulaştırır."
+    },
+    {
+     "b": "Karar",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Kararı Ankara Cumhuriyet Başsavcılığı verir. Dosya üzerinden inceler ve şartlar varsa ivedi karar verir.",
+      "Uyuşturucuda gizlice numune alınmasına ya da maddenin bir bölümünün veya tamamının başka maddeyle değiştirilmesine de karar verilebilir. Bunun için arama gerekiyorsa Ceza Muhakemesi Kanununa göre arama kararı alınır."
+     ]
+    },
+    {
+     "b": "MASAK ve yabancı ülkeler",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Mali Suçları Araştırma Kurulu talebini ilgili Başkanlığa yapar; Başkanlık savcılığa iletir. Gecikmede sakınca varsa Başkanlıklardan herhangi birine başvurabilir.",
+      "Yabancı ülkenin talebine de kural olarak Cumhuriyet Başsavcılığı karar verir."
+     ],
+     "dikkat": "Suçtan kaynaklanan malvarlığı değerlerine ilişkin yabancı taleplerde Yönetmelik ayrı bir merci göstermiştir; “kural olarak” sözü bu yüzdendir."
+    },
+    {
+     "b": "Uygulama ve acil son verme",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Karardan sonra uygulamayı Başkanlık veya onun uygun göreceği birim yürütür; yöntemi uygulayan birim seçer.",
+      "İzleme tehlikeye düşerse, delil kaybolacaksa veya failler kaçacaksa birim amiri mahkeme kararı beklemeden uygulamayı bitirir ve derhal Başkanlığa bilgi verir."
+     ],
+     "ornek": "Takip edilen araç izini kaybettirmek üzereyken birim amiri durdurma emri verir ve hemen Başkanlığa bildirir."
+    },
+    {
+     "b": "Mahkeme, koordinasyon ve görevlendirme",
+     "m": [
+      "10",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Uygulamaya nerede son verilirse yetkili mahkeme oranın mahkemesidir. Eşya birçok ilden geçmiş olsa da bu kural yetki karışıklığını önler.",
+      "Kurumlar arası iş birliğini ilgili Başkanlık yürütür. Gerekirse görevliler geçici olarak yurt dışına gönderilir; bu görevlendirme Harcırah Kanununa göre yapılır."
+     ],
+     "ornek": "Mersin’de başlayan yurt içi teslimata Ankara’da son verilirse yetki Ankara mahkemesindedir."
+    }
+   ],
+   "temel": [
+    "Talebi ilgili Başkanlık yapar, kararı Cumhuriyet Başsavcılığı verir.",
+    "Yönetmelikte Cumhuriyet Başsavcılığı, Ankara Cumhuriyet Başsavcılığıdır.",
+    "Tehlike doğarsa uygulamaya birim amiri son verir."
+   ],
+   "sinav": [
+    "Gümrük muhafaza birimlerinin talebini Gümrükler Muhafaza Genel Müdürlüğünün ilgili Daire Başkanlığı iletir (m.6).",
+    "Karar evrak üzerinde ve ivedi verilir (m.6).",
+    "Yabancı ülke talebine kural olarak Cumhuriyet Başsavcılığı karar verir (m.7).",
+    "Yöntemi uygulayan birim belirler (m.9).",
+    "Son vermede mahkeme kararı gerekmez (m.9).",
+    "Yetki, uygulamaya son verilen yer mahkemesindedir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Kararın tek merkezden, Ankara’dan verilmesi birçok ili ve ülkeyi ilgilendiren işlemde birliği sağlar."
+    },
+    {
+     "m": "9",
+     "p": "Eşya hareket hâlindeyken karar beklemek delil kaybettirebilir. Bu yüzden birim amiri uygulamayı hemen bitirir, derhal Başkanlığa bilgi verir."
+    },
+    {
+     "m": "10",
+     "p": "Kontrollü teslimat, Türk mahkemelerinin yargı yetkisini ortadan kaldırmaz; eşya yurt dışına çıksa da bu yetki sürer."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim hangi birimin talebini iletir?",
+     "basliklar": [
+      "Birim",
+      "Talebi ileten"
+     ],
+     "satirlar": [
+      [
+       "Emniyet",
+       "KOM ve Uyuşturucu ile Mücadele daire başkanlıkları"
+      ],
+      [
+       "Jandarma",
+       "Jandarma KOM Daire Başkanlığı"
+      ],
+      [
+       "Sahil Güvenlik",
+       "Sahil Güvenlik İstihbarat Başkanlığı"
+      ],
+      [
+       "Gümrük muhafaza",
+       "Gümrükler Muhafaza Genel Müdürlüğünün kaçakçılıkla mücadeleden sorumlu Daire Başkanlığı"
+      ]
+     ]
+    },
+    {
+     "ad": "Yetki sırası",
+     "basliklar": [
+      "Aşama",
+      "Yetkili"
+     ],
+     "satirlar": [
+      [
+       "Talep",
+       "Başkanlık"
+      ],
+      [
+       "Karar",
+       "Cumhuriyet Başsavcılığı"
+      ],
+      [
+       "Uygulama",
+       "Başkanlık veya uygun göreceği birim"
+      ],
+      [
+       "Acil son verme",
+       "Uygulayan birimin amiri"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "evrak üzerinde yapılacak inceleme üzerine ivedi olarak kontrollü teslimata karar verir",
+     "anlam": "Karar."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "mahkeme kararı gerekmeksizin kontrollü teslimatı uygulayan birim amiri tarafından kontrollü teslimat uygulamasına son verilir",
+     "anlam": "Son verme."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "uygulamaya son verilen yer mahkemesine aittir",
+     "anlam": "Mahkeme."
+    },
+    {
+     "m": "11",
+     "f": "",
+     "alinti": "ilgili kuruluşlar arasındaki işbirliği ve koordinasyon ilgili Başkanlık tarafından yürütülür",
+     "anlam": "Koordinasyon."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "konteslim-karar-k1",
+     "deste": "makam",
+     "on": "Kontrollü teslimata kim karar verir?",
+     "arka": "Cumhuriyet Başsavcılığı",
+     "m": "6"
+    },
+    {
+     "id": "konteslim-karar-k2",
+     "deste": "makam",
+     "on": "Hangi ilin başsavcılığı?",
+     "arka": "Ankara",
+     "m": "4"
+    },
+    {
+     "id": "konteslim-karar-k3",
+     "deste": "makam",
+     "on": "Tehlike doğarsa kim son verir?",
+     "arka": "Uygulayan birimin amiri",
+     "m": "9"
+    },
+    {
+     "id": "konteslim-karar-k4",
+     "deste": "makam",
+     "on": "Son vermede yetkili mahkeme?",
+     "arka": "Son verilen yer mahkemesi",
+     "m": "10"
+    },
+    {
+     "id": "konteslim-karar-k5",
+     "deste": "makam",
+     "on": "Koordinasyonu kim yürütür?",
+     "arka": "İlgili Başkanlık",
+     "m": "11"
+    },
+    {
+     "id": "konteslim-karar-k6",
+     "deste": "kavram",
+     "on": "Yurt dışı görevlendirme hangi kanuna göre yapılır?",
+     "arka": "6245 sayılı Harcırah Kanunu",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Talepten sona",
+    "adimlar": [
+     {
+      "ad": "Birim",
+      "ayrinti": "Bilgiyi ve talebi hazırlar"
+     },
+     {
+      "ad": "Başkanlık",
+      "ayrinti": "Yazılı talebi ivedi iletir"
+     },
+     {
+      "ad": "Cumhuriyet Başsavcılığı",
+      "ayrinti": "Evrak üzerinde karar verir"
+     },
+     {
+      "ad": "Uygulama",
+      "ayrinti": "İzleme ve gözleme"
+     },
+     {
+      "ad": "Son verme",
+      "ayrinti": "Yakalama ya da tehlike hâlinde"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Başkanlık ister, savcı karar verir, amir gerekirse keser."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Tek karar yeri: Ankara."
+    }
+   ],
+   "tuzak": [
+    "Kararı eşyanın bulunduğu yer savcılığı değil, Ankara Cumhuriyet Başsavcılığı verir.",
+    "MASAK kararı kendisi vermez; talebini ilgili Başkanlığa yapar.",
+    "Son verildiğinde Başkanlığa bilgi verilmesi gerekir; önceden izin aranmaz."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "id": "cbk3",
+ "ad": "Üst Kademe Kamu Yöneticileri ve Atama Usûlleri Hakkında Kararname",
+ "kisa": "3 sayılı CBK",
+ "belge": "19.5.3",
+ "aciklama": "Atama yetkisi, üst kademe yöneticide aranan şartlar ve görev süresi.",
+ "konular": [
+  {
+   "id": "atama",
+   "ad": "Atama yetkisi, şartlar ve görev süresi",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "7",
+    "13"
+   ],
+   "amac": "Hangi göreve kimin atama yaptığını, üst kademe yöneticide aranan şartları ve görev süresini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Atama yetkisi kimde?",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Anayasa yürütme yetkisini Cumhurbaşkanına verir; Cumhurbaşkanı bütün atamaya yetkili amirlerin yetkisine sahiptir. Hangi atamayı kendisinin yapacağı ekli cetvellerle ayrılmıştır.",
+      "(I) ve (II) sayılı cetvellerdeki görevlere Cumhurbaşkanı karar verir. Geri kalanlarda yetki Cumhurbaşkanı yardımcısı, bakan ya da atamaya yetkili amirdedir."
+     ],
+     "ornek": "Cetvellerde bulunmayan bir memur kadrosuna atamayı bakan yapar ya da bu yetkiyi bir alt yöneticiye devreder."
+    },
+    {
+     "b": "Üst kademe yöneticide aranan şartlar",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "(I) sayılı cetvel için üç şart birlikte aranır: 657’nin 48’inci maddesindeki genel şartlar, dört yıllık yükseköğrenim ve beş yıl çalışma.",
+      "Beş yıl kamuda, sosyal güvenliğe tabi olarak uluslararası kuruluşta ya da özel sektörde veya serbest çalışarak geçmiş olabilir."
+     ],
+     "ornek": "Dört yıllık fakülte mezunu, iki yıl kamuda ve üç yıl özel sektörde sigortalı çalışmış kişi çalışma şartını sağlar.",
+     "dikkat": "Süreler birbirine eklenebilir."
+    },
+    {
+     "b": "Görev süresi",
+     "m": [
+      "4",
+      "7"
+     ],
+     "p": [
+      "Üst kademe yöneticinin süresi, atandığı sırada görevde olan Cumhurbaşkanının süresini aşamaz. Cumhurbaşkanı değişince onların görevi de sona erer.",
+      "Hizmet aksamasın diye yerlerine atama yapılıncaya kadar çalışırlar. Yeniden atanmaları mümkündür."
+     ],
+     "dikkat": "(III) sayılı cetvelde süresi ayrıca yazılan görevler bu kuralın dışındadır."
+    },
+    {
+     "b": "Boşalan göreve görevlendirme",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "(I) sayılı cetveldeki görev boşalırsa atama yapılana kadar iş sahipsiz kalmasın diye görevlendirme yapılabilir. Bunu ilgili Cumhurbaşkanı yardımcısı ya da bakan yapar.",
+      "Rektörlük boşalırsa yetki Yükseköğretim Kurulu Başkanındadır. Görevlendirme aynı gün Cumhurbaşkanlığına bildirilir."
+     ],
+     "ornek": "(I) sayılı cetveldeki bir başkanlık pazartesi boşaldı, bakan salı günü birini görevlendirdi. Bildirim de salı günü yapılır."
+    },
+    {
+     "b": "Sözleşmeli çalıştırma",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "(I) sayılı cetveldeki görevlere atananlar sözleşmeli olarak da çalıştırılabilir. Sözleşmeyi idare adına kimin imzalayacağını Cumhurbaşkanı belirler.",
+      "Sözleşme süresi görev süresini aşamaz. Görev bitince ilişik kesilir ve sözleşme feshedilmiş sayılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Kararnameye ekli cetveller görevi belirler: (I) ve (II) sayılı cetveldekileri Cumhurbaşkanı atar.",
+    "Cetvellerde olmayan görevlere Cumhurbaşkanı yardımcısı, bakan ya da atamaya yetkili amir atama yapar.",
+    "Üst kademe yöneticinin görevi, onu atayan dönemin Cumhurbaşkanının göreviyle birlikte sona erer."
+   ],
+   "sinav": [
+    "(I) ve (II) sayılı cetveldeki görevlere Cumhurbaşkanı kararıyla atama yapılır (m.2).",
+    "Bakan, atama yetkisini alt kademedeki yöneticilere devredebilir (m.2).",
+    "(I) sayılı cetvel için en az dört yıllık yükseköğrenim ve en az beş yıl çalışma aranır (m.3).",
+    "Beş yıllık süreye özel sektörde ve serbest çalışılan süre de girer (m.3).",
+    "Yerlerine atama yapılıncaya kadar görevlerini sürdürürler (m.4).",
+    "Görev süresi dolmadan da Cumhurbaşkanınca görevden alınabilirler (m.4).",
+    "Kararnamedeki tereddütleri Cumhurbaşkanı giderir (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "(II) sayılı cetveldekileri de Cumhurbaşkanı atar ama Kararnamenin öbür hükümleri, örneğin üst kademe şartları ve görev süresi, onlara uygulanmaz."
+    },
+    {
+     "m": "2",
+     "p": "Boşalan (I) sayılı cetvel görevine kural olarak bakan ya da Cumhurbaşkanı yardımcısı görevlendirme yapabilir; rektörlükte bunu Yükseköğretim Kurulu Başkanı yapar. Görevlendirme atama değildir."
+    },
+    {
+     "m": "4",
+     "p": "Cumhurbaşkanının görevi bitince üst kademe yöneticinin görevi hukuken biter, ama yerine atama yapılana kadar masasını boşaltmaz."
+    },
+    {
+     "m": "7",
+     "p": "(III) sayılı cetveldeki görevlerin süresi ayrıca yazılmıştır; bunlar Cumhurbaşkanının görev süresine bağlanmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim atar?",
+     "basliklar": [
+      "Görev",
+      "Atayan"
+     ],
+     "satirlar": [
+      [
+       "(I) sayılı cetvel",
+       "Cumhurbaşkanı"
+      ],
+      [
+       "(II) sayılı cetvel",
+       "Cumhurbaşkanı"
+      ],
+      [
+       "Cetvellerde olmayan",
+       "Cumhurbaşkanı yardımcısı, bakan veya atamaya yetkili amir"
+      ]
+     ]
+    },
+    {
+     "ad": "Atama ile görevlendirme",
+     "basliklar": [
+      "Konu",
+      "Atama",
+      "Görevlendirme"
+     ],
+     "satirlar": [
+      [
+       "Ne zaman?",
+       "Göreve asıl kişi getirilirken",
+       "(I) sayılı cetveldeki görev boşalınca"
+      ],
+      [
+       "Kim yapar?",
+       "Cumhurbaşkanı",
+       "Cumhurbaşkanı yardımcısı veya bakan; rektörde YÖK Başkanı"
+      ],
+      [
+       "Bildirim",
+       "-",
+       "Aynı gün Cumhurbaşkanlığına"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "2",
+     "alinti": "yer alan kadro, pozisyon ve görevlere Cumhurbaşkanı kararıyla atama yapılır",
+     "anlam": "Atama."
+    },
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "En az dört yıllık yükseköğrenim mezunu olmak",
+     "anlam": "Öğrenim."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "Ancak bunlar, yerlerine atama yapılıncaya kadar görevlerine devam eder",
+     "anlam": "Devam."
+    },
+    {
+     "m": "2",
+     "f": "4",
+     "alinti": "Bu görevlendirmeler aynı gün Cumhurbaşkanlığına bildirilir",
+     "anlam": "Bildirim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "cbk3-atama-k1",
+     "deste": "makam",
+     "on": "(II) sayılı cetveldekileri kim atar?",
+     "arka": "Cumhurbaşkanı",
+     "m": "2"
+    },
+    {
+     "id": "cbk3-atama-k2",
+     "deste": "makam",
+     "on": "Cetvellerde olmayan göreve kim atama yapar?",
+     "arka": "Cumhurbaşkanı yardımcısı, bakan veya atamaya yetkili amir",
+     "m": "2"
+    },
+    {
+     "id": "cbk3-atama-k3",
+     "deste": "sure",
+     "on": "Üst kademe için kaç yıl çalışma aranır?",
+     "arka": "En az beş yıl",
+     "m": "3"
+    },
+    {
+     "id": "cbk3-atama-k4",
+     "deste": "kavram",
+     "on": "Üst kademe yöneticinin görevi ne zaman biter?",
+     "arka": "Atandığı tarihteki Cumhurbaşkanının görevi sona erince",
+     "m": "4"
+    },
+    {
+     "id": "cbk3-atama-k5",
+     "deste": "sure",
+     "on": "Boşalan göreve görevlendirme ne zaman bildirilir?",
+     "arka": "Aynı gün",
+     "m": "2"
+    },
+    {
+     "id": "cbk3-atama-k6",
+     "deste": "kavram",
+     "on": "Süresi biten yönetici yeniden atanabilir mi?",
+     "arka": "Evet",
+     "m": "4"
+    },
+    {
+     "id": "cbk3-atama-k7",
+     "deste": "makam",
+     "on": "Kararnamedeki tereddüdü kim giderir?",
+     "arka": "Cumhurbaşkanı",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu göreve kim atama yapar?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Görev (I) ya da (II) sayılı cetvelde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Bakan yetkisini alt kademeye devretmiş mi?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "m"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Cumhurbaşkanı kararıyla atama yapılır.",
+      "m": "2"
+     },
+     "d": {
+      "sonuc": "Yetki verilen alt kademe yöneticisi atar.",
+      "m": "2"
+     },
+     "m": {
+      "sonuc": "Cumhurbaşkanı yardımcısı, bakan veya atamaya yetkili amir atar.",
+      "m": "2"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Cetveldeyse Cumhurbaşkanı, değilse bakan."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Dört yıl okul, beş yıl iş."
+    }
+   ],
+   "tuzak": [
+    "Beş yıllık çalışmanın kamuda geçmesi şart değildir.",
+    "Görev süresi dolmak ile görevden ayrılmak aynı an olmayabilir; yerine atama beklenir."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,594 @@
+{
+ "id": "5174",
+ "ad": "5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu",
+ "kisa": "5174 Odalar ve Borsalar",
+ "belge": "1.5.5174",
+ "aciklama": "Oda, borsa ve TOBB’un kuruluşu, üyelik, organlar, denetim, disiplin ve para cezaları.",
+ "konular": [
+  {
+   "id": "kurulus",
+   "ad": "Odalar, borsalar ve Birlik",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "7",
+    "9",
+    "10",
+    "13",
+    "14",
+    "16",
+    "18",
+    "21",
+    "24",
+    "28",
+    "32",
+    "36",
+    "38",
+    "46",
+    "54",
+    "60",
+    "61"
+   ],
+   "amac": "Oda, borsa ve TOBB’un ne olduğunu, kimlerin kaydolduğunu ve organlarını tanımak.",
+   "anlatim": [
+    {
+     "b": "Oda nedir?",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "Oda; ticaret ve sanayi, ticaret, sanayi ya da deniz ticaret odası olabilir. Üyelerinin ortak ihtiyaçlarını karşılar, meslek disiplinini korur.",
+      "Dernek değildir; tüzel kişiliği olan, kamu kurumu niteliğinde bir meslek kuruluşudur."
+     ]
+    },
+    {
+     "b": "Kuruluş ve şube",
+     "m": [
+      "5",
+      "7"
+     ],
+     "p": [
+      "İlde oda kurulması için en az bin tacir, sanayici ya da deniz taciri Birliğe başvurur; Bakanlık karar verir.",
+      "Bir ilçede üye sayısı eşiği aşarsa oda şubesi açılır: tacir ve sanayicide bin, yalnız sanayicide iki yüz elli, deniz tacirinde yüz."
+     ]
+    },
+    {
+     "b": "Kayıt ve aidat",
+     "m": [
+      "9",
+      "10",
+      "24"
+     ],
+     "p": [
+      "Ticaret siciline kayıtlı tacir bulunduğu yerdeki odaya kaydolur. Tescili gereken değişikliği bir ay içinde bildirir.",
+      "Kayıt ücreti ve yıllık aidat brüt asgari ücretin yüzde onundan az, yarısından çok olamaz. Aidat haziran ve ekimde iki taksitte ödenir."
+     ],
+     "ornek": "Mart ayında kaydolan üye o yıl kayıt ücreti öder; aynı yıl için ayrıca yıllık aidat ödemez."
+    },
+    {
+     "b": "Organlar",
+     "m": [
+      "13",
+      "14",
+      "16",
+      "18"
+     ],
+     "p": [
+      "Odanın dört organı vardır: meslek komiteleri, meclis, yönetim kurulu, disiplin kurulu. Hepsi dört yıl için seçilir.",
+      "Meclis başkanı aynı zamanda yönetim kurulu ya da disiplin kurulu üyesi olamaz."
+     ]
+    },
+    {
+     "b": "Borsa ve Birlik",
+     "m": [
+      "28",
+      "32",
+      "46",
+      "54",
+      "60",
+      "61"
+     ],
+     "p": [
+      "Ticaret borsasında alım satım, fiyat tespiti ve tescil yapılır. Borsaya bağlı malı alıp satanlar kaydolmak zorundadır.",
+      "TOBB üst kuruluştur, merkezi Ankara’dadır. Genel Kurul her yıl mayıs ayının sonuna kadar toplanır."
+     ],
+     "dikkat": "Borsa işlemi süresinde tescil ettirilmezse tescil ücreti yüzde elli fazlasıyla alınır."
+    }
+   ],
+   "temel": [
+    "Tacirler ve sanayiciler odaya kaydolmak zorundadır.",
+    "Borsa, tarım ürünü gibi malların toptan alınıp satıldığı yerdir.",
+    "Odaların ve borsaların üst kuruluşu TOBB’dur."
+   ],
+   "sinav": [
+    "Odalar kamu kurumu niteliğinde meslek kuruluşlarıdır (m.4).",
+    "Odayı Birliğin olumlu görüşüyle Bakanlık kurar; en az bin kişinin başvurusu gerekir (m.5).",
+    "Ticaret siciline kayıtlı tacirler bulundukları yerdeki odaya kaydolur (m.9).",
+    "Değişiklikler bir ay içinde odaya bildirilir (m.10).",
+    "Oda organları dört yıl için seçilir (m.14, 16, 18, 21).",
+    "Kayıt ücreti ve yıllık aidat brüt asgari ücretin yüzde onu ile yarısı arasındadır (m.24).",
+    "Kambiyo ve kıymetli maden borsaları bu Kanunun dışındadır (m.28).",
+    "Birliğin merkezi Ankara’dadır (m.54)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Bu Kanunda sanayici sayılmak için en az on işçi çalıştırmak ve üretim yapmak aranır. Terzi, lokanta gibi işletmeler sanayici sayılmaz."
+    },
+    {
+     "m": "9",
+     "p": "Sanayi odası olan ilde sanayici, sanayi odasına kaydolunca ticaret odası yükümlülüğünü de yerine getirmiş olur."
+    },
+    {
+     "m": "14",
+     "p": "Meslek komitesi, oda örgütlenmesinin tabanıdır; meclis üyeleri de meslek gruplarından çıkar."
+    },
+    {
+     "m": "46",
+     "p": "Borsa yerinde yapılan işlem aynı gün, dışarıda yapılmasına izin verilen işlem en geç otuz gün içinde tescil ettirilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç kuruluş",
+     "basliklar": [
+      "Kuruluş",
+      "Ne yapar?",
+      "Kimden oluşur?"
+     ],
+     "satirlar": [
+      [
+       "Oda",
+       "Meslek hizmeti verir, üyelerini kaydeder",
+       "Tacir ve sanayiciler"
+      ],
+      [
+       "Borsa",
+       "Alım satımı, fiyatı tescil ve ilan eder",
+       "Borsaya bağlı malı alıp satanlar"
+      ],
+      [
+       "Birlik (TOBB)",
+       "Odaları ve borsaları bir araya getirir",
+       "Odalar ve borsalar"
+      ]
+     ]
+    },
+    {
+     "ad": "Organlar",
+     "basliklar": [
+      "Oda ve borsa",
+      "Birlik"
+     ],
+     "satirlar": [
+      [
+       "Meslek komiteleri",
+       "Genel Kurul"
+      ],
+      [
+       "Meclis",
+       "Oda ve borsa konseyleri"
+      ],
+      [
+       "Yönetim kurulu",
+       "Yönetim Kurulu"
+      ],
+      [
+       "Disiplin kurulu",
+       "Yüksek Disiplin Kurulu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "tüzel kişiliğe sahip kamu kurumu niteliğinde meslek kuruluşlarıdır",
+     "anlam": "Nitelik."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "en az bin tacir ve/veya sanayici",
+     "anlam": "Kuruluş."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "gerçekleşmesinden itibaren bir ay içinde, kayıtlı oldukları odalara bildirmek zorundadır",
+     "anlam": "Bildirim."
+    },
+    {
+     "m": "28",
+     "f": "",
+     "alinti": "Kambiyo ve kıymetli madenlerle ilgili borsalar bu Kanun kapsamı dışındadır",
+     "anlam": "Kapsam dışı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5174-kurulus-k1",
+     "deste": "sayi",
+     "on": "Oda kurulması için en az kaç başvuru?",
+     "arka": "Bin",
+     "m": "5"
+    },
+    {
+     "id": "5174-kurulus-k2",
+     "deste": "sure",
+     "on": "Değişiklik ne zaman bildirilir?",
+     "arka": "Bir ay içinde",
+     "m": "10"
+    },
+    {
+     "id": "5174-kurulus-k3",
+     "deste": "sayi",
+     "on": "Oda disiplin kurulu kaç asıl üyelidir?",
+     "arka": "Altı",
+     "m": "21"
+    },
+    {
+     "id": "5174-kurulus-k4",
+     "deste": "sure",
+     "on": "Organların görev süresi?",
+     "arka": "Dört yıl",
+     "m": "16"
+    },
+    {
+     "id": "5174-kurulus-k5",
+     "deste": "makam",
+     "on": "Odayı kim kurar?",
+     "arka": "Birliğin olumlu görüşüyle Bakanlık",
+     "m": "5"
+    },
+    {
+     "id": "5174-kurulus-k6",
+     "deste": "oran",
+     "on": "Yıllık aidatın üst sınırı?",
+     "arka": "Brüt asgari ücretin yarısı",
+     "m": "24"
+    },
+    {
+     "id": "5174-kurulus-k7",
+     "deste": "sayi",
+     "on": "Sanayici sayılmak için en az işçi?",
+     "arka": "On",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Örgütlenme",
+    "katlar": [
+     {
+      "ad": "TOBB",
+      "ayrinti": "Üst kuruluş, merkezi Ankara (m.54)."
+     },
+     {
+      "ad": "Odalar ve borsalar",
+      "ayrinti": "Ayrı tüzel kişilikleri vardır (m.4, 28)."
+     },
+     {
+      "ad": "Oda ve borsa meclisi",
+      "ayrinti": "Dört yıl için seçilir (m.16, 38)."
+     },
+     {
+      "ad": "Meslek komiteleri",
+      "ayrinti": "Meslek gruplarınca seçilir (m.14, 36)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Bin kişiyle kur, bir ayda bildir, dört yılda seç."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Komite tabanda, meclis ortada, yönetim başta."
+    }
+   ],
+   "tuzak": [
+    "Birliğin organları arasında meslek komitesi yoktur.",
+    "Döviz ve altın borsaları ticaret borsası değildir."
+   ]
+  },
+  {
+   "id": "denetim",
+   "ad": "Denetim, disiplin ve sorumluluk",
+   "dk": 25,
+   "maddeler": [
+    "76",
+    "77",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "100"
+   ],
+   "amac": "Bakanlığın denetim yetkisini, disiplin ve para cezalarını, organların görevine nasıl son verildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Bakanlığın denetimi",
+     "m": [
+      "100"
+     ],
+     "p": [
+      "Odalar, borsalar, Birlik ve bağlı kuruluşları Bakanlığın denetimine tabidir. Müfettiş isteyince belge, defter, para ve kayıt gösterilir.",
+      "Görevi başında kalması sakıncalı olan personel, müfettişin teklifiyle Bakanlıkça geçici olarak uzaklaştırılabilir. Bu sürede ödemesinin üçte ikisi verilir."
+     ]
+    },
+    {
+     "b": "Ceza sorumluluğu ve tahsilat",
+     "m": [
+      "76",
+      "77"
+     ],
+     "p": [
+      "Organ üyesi ya da personel görevi sırasında suç işlerse kamu görevlisi olarak cezalandırılır.",
+      "Ödenmeyen aidat ve ücretlere 6183 sayılı Kanuna göre gecikme zammı işler; tahsil zamanaşımı beş yıldır."
+     ]
+    },
+    {
+     "b": "Disiplin",
+     "m": [
+      "87",
+      "88",
+      "89",
+      "90",
+      "91",
+      "92"
+     ],
+     "p": [
+      "Yönetim kurulu ihbardan sonra on gün içinde soruşturma konusunda karar verir. Üyeye en az on gün savunma süresi tanınır.",
+      "Kınama alan üye beş yıl içinde aynı cezayı gerektiren davranışta bulunursa geçici çıkarma, geçici çıkarma alan üç yıl içinde kınamalık davranışta bulunursa uzun süreli çıkarma verilir."
+     ],
+     "ornek": "Satışa sunduğu malın miktarı hakkında gerçeğe aykırı bilgi veren üye kınanır.",
+     "dikkat": "Ceza davası açılması disiplin soruşturmasını engellemez."
+    },
+    {
+     "b": "Para cezası",
+     "m": [
+      "93"
+     ],
+     "p": [
+      "Eylemin ağırlığına göre yıllık aidatın iki, beş ya da on katı uygulanır. Bir yıl içinde her tekrarında ceza iki kat olur.",
+      "Otuz gün içinde idare mahkemesine itiraz edilebilir ama itiraz ödemeyi durdurmaz."
+     ],
+     "ornek": "Yıllık aidatı 4.000 lira olan üye adres değişikliğini bildirmezse cezası 8.000 liradır."
+    },
+    {
+     "b": "Organların görevine son verme ve kapanma",
+     "m": [
+      "94",
+      "95",
+      "96"
+     ],
+     "p": [
+      "Yazılı uyarıya karşın asli görevini yapmayan organın görevine asliye hukuk mahkemesi son verir. Yenisi en geç bir ay içinde seçilir ve eskinin süresini tamamlar.",
+      "Meclisinin üçte iki çoğunluğuyla amacını gerçekleştiremeyeceğine karar veren oda ya da borsa, Birliğin olumlu görüşüyle Bakanlıkça kapatılır."
+     ],
+     "dikkat": "Organ toplantılarında çekimser oy kullanılamaz."
+    }
+   ],
+   "temel": [
+    "Odaları, borsaları ve Birliği Ticaret Bakanlığı denetler.",
+    "Üyeye disiplin ya da para cezası verilebilir.",
+    "Organların görevine mahkeme son verir."
+   ],
+   "sinav": [
+    "Organ üyeleri ve personel görevleriyle ilgili suçlarda kamu görevlisi olarak cezalandırılır (m.76).",
+    "Alacaklarda tahsil zamanaşımı beş yıldır (m.77).",
+    "Disiplin cezaları uyarma, kınama, geçici çıkarma ve uzun süreli çıkarmadır (m.87).",
+    "Savunma için en az on gün verilir (m.90).",
+    "Uyarma dışındaki cezalara on beş gün içinde Yüksek Disiplin Kuruluna itiraz edilir (m.92).",
+    "Para cezası yıllık aidatın iki, beş ya da on katıdır (m.93).",
+    "Para cezasına otuz gün içinde idare mahkemesinde itiraz edilir (m.93).",
+    "Organın görevine asliye hukuk mahkemesi son verir (m.94)."
+   ],
+   "analiz": [
+    {
+     "m": "76",
+     "p": "Kuruluş kamu kurumu niteliğinde olduğu için parası ve belgeleri de özel korunur."
+    },
+    {
+     "m": "87",
+     "p": "Cezayı disiplin kurulu önerir, meclis verir. Tekrar edenin cezası ağırlaşır."
+    },
+    {
+     "m": "93",
+     "p": "Para cezası verilmesi disiplin cezası verilmesini engellemez; tekrarı hâlinde iki kat uygulanır."
+    },
+    {
+     "m": "94",
+     "p": "Acele hâlde odada ve borsada vali, Birlikte Cumhurbaşkanı faaliyetten men edebilir. Bu karar yirmi dört saat içinde hâkim onayına sunulur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Disiplin cezaları",
+     "basliklar": [
+      "Ceza",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "Uyarma",
+       "Daha dikkatli olması yazıyla bildirilir"
+      ],
+      [
+       "Kınama",
+       "Kusurlu sayıldığı yazıyla bildirilir"
+      ],
+      [
+       "Geçici çıkarma",
+       "2 aydan 12 aya kadar"
+      ],
+      [
+       "Uzun süreli çıkarma",
+       "Kayıt 5 yıl silinir"
+      ]
+     ]
+    },
+    {
+     "ad": "İdari para cezaları",
+     "basliklar": [
+      "Eylem",
+      "Ceza"
+     ],
+     "satirlar": [
+      [
+       "Kaydı ya da değişikliği yaptırmamak",
+       "Yıllık aidatın 2 katı"
+      ],
+      [
+       "Yetkili organ kararına uymamak",
+       "Yıllık aidatın 5 katı"
+      ],
+      [
+       "Sağlığa aykırı, hileli ya da standart dışı mal",
+       "Yıllık aidatın 10 katı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "76",
+     "f": "",
+     "alinti": "kamu görevlisi olarak cezalandırılırlar",
+     "anlam": "Ceza sorumluluğu."
+    },
+    {
+     "m": "90",
+     "f": "",
+     "alinti": "en az on günlük bir süre tanınması zorunludur",
+     "anlam": "Savunma."
+    },
+    {
+     "m": "93",
+     "f": "",
+     "alinti": "otuz gün içinde yetkili idare mahkemesine itiraz edilebilir",
+     "anlam": "İtiraz."
+    },
+    {
+     "m": "94",
+     "f": "",
+     "alinti": "o yerdeki asliye hukuk mahkemesince karar verilir",
+     "anlam": "Göreve son."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5174-denetim-k1",
+     "deste": "sure",
+     "on": "Savunma süresi?",
+     "arka": "En az on gün",
+     "m": "90"
+    },
+    {
+     "id": "5174-denetim-k2",
+     "deste": "sure",
+     "on": "Disiplin cezasına itiraz?",
+     "arka": "On beş gün",
+     "m": "92"
+    },
+    {
+     "id": "5174-denetim-k3",
+     "deste": "makam",
+     "on": "Disiplin cezasını kim verir?",
+     "arka": "Disiplin kurulunun teklifiyle meclis",
+     "m": "87"
+    },
+    {
+     "id": "5174-denetim-k4",
+     "deste": "sure",
+     "on": "Para cezasına itiraz?",
+     "arka": "Otuz gün, idare mahkemesine",
+     "m": "93"
+    },
+    {
+     "id": "5174-denetim-k5",
+     "deste": "makam",
+     "on": "Acele hâlde Birliği kim men eder?",
+     "arka": "Cumhurbaşkanı",
+     "m": "94"
+    },
+    {
+     "id": "5174-denetim-k6",
+     "deste": "sure",
+     "on": "Tahsil zamanaşımı?",
+     "arka": "Beş yıl",
+     "m": "77"
+    },
+    {
+     "id": "5174-denetim-k7",
+     "deste": "oran",
+     "on": "Görevden uzaklaştırılan personele ödeme?",
+     "arka": "Üçte ikisi",
+     "m": "100"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Disiplin soruşturması",
+    "adimlar": [
+     {
+      "ad": "İhbar ya da şikâyet",
+      "sure": "10 gün",
+      "ayrinti": "Yönetim kurulu soruşturma açılması konusunda karar verir (m.89)."
+     },
+     {
+      "ad": "Savunma",
+      "sure": "en az 10 gün",
+      "ayrinti": "Yazılı olarak istenir (m.90)."
+     },
+     {
+      "ad": "Disiplin kurulu",
+      "sure": "en çok 2 ay",
+      "ayrinti": "Ceza önerir ya da gerek görmez (m.89)."
+     },
+     {
+      "ad": "Meclis",
+      "sure": "",
+      "ayrinti": "Cezayı verir (m.87)."
+     },
+     {
+      "ad": "Tebliğ",
+      "sure": "10 gün",
+      "ayrinti": "Gerekçeli olarak bildirilir (m.92)."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "15 gün",
+      "ayrinti": "Yüksek Disiplin Kuruluna yapılır (m.92)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Aidatın 2, 5, 10 katı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kurul önerir, meclis verir, Yüksek Kurul inceler."
+    }
+   ],
+   "tuzak": [
+    "Uyarma cezasına Yüksek Disiplin Kurulunda itiraz edilemez.",
+    "İtiraz etmek para cezasının ödenmesini durdurmaz."
+   ]
+  }
+ ]
+}

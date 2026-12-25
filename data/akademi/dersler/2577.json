@@ -8,12 +8,14 @@
   {
    "id": "dava",
    "ad": "Dava açma: tür, süre, başvuru",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
+    "1",
     "2",
     "3",
     "4",
     "5",
+    "6",
     "7",
     "8",
     "9",
@@ -23,6 +25,80 @@
     "13"
    ],
    "amac": "Hangi davanın açılacağını seçmek ve dava açma süresini, idareye başvurunun etkisiyle birlikte doğru hesaplamak.",
+   "anlatim": [
+    {
+     "b": "İki dava, iki istek",
+     "m": [
+      "2",
+      "12"
+     ],
+     "p": [
+      "İdarenin bir işi seni etkilediğinde kendine şunu sor: ben o işlemin ortadan kalkmasını mı istiyorum, yoksa zararımın ödenmesini mi? Birincisi iptal davası, ikincisi tam yargı davasıdır.",
+      "İptal davasında menfaatin ihlal edilmiş olması yeter. Mahkeme işleme beş yönden bakar: yetki, şekil, sebep, konu ve maksat. Tam yargı davasında ölçü daha dardır; kişisel hakkın doğrudan zarar görmüş olmalıdır.",
+      "Zarar bir işlemden doğmuşsa seçenek çoktur: doğrudan tazminat istenebilir, iptal ve tazminat birlikte istenebilir ya da önce iptal kararı alınıp sonra tazminat davası açılabilir."
+     ],
+     "ornek": "Ataması yapılan memur hem eski yerine dönmek hem taşınma giderini almak istiyor. Atama işleminin iptalini ve zararının ödenmesini aynı davada isteyebilir.",
+     "dikkat": "Mahkeme idarenin yerine geçip karar veremez. Hukuka uygunluğu denetler, işin yerinde olup olmadığını denetlemez."
+    },
+    {
+     "b": "Dilekçe: ne yazılır, nereye verilir?",
+     "m": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "p": [
+      "Yargılama yazılı yürüdüğü için dilekçe davanın kalbidir. Taraflar ve adresleri, kimlik numarası, davanın konusu ve sebepleri, deliller ve işlemin tebliğ tarihi yazılır. Vergi davasında verginin türü ve yılı, tam yargıda istenen miktar da bulunur.",
+      "Mahkemenin olmadığı yerde dava hakkı kaybolmaz. Dilekçe idare veya vergi mahkemesi bulunmayan yerde asliye hukuk hâkimliğine, yurt dışında Türk konsolosluğuna verilebilir. Dava, harç ve posta ücreti alınıp kaydın yapıldığı tarihte açılmış sayılır.",
+      "Kural her işleme ayrı davadır. İşlemler arasında maddi ya da hukuki bağ veya sebep-sonuç ilişkisi varsa tek dilekçe yeter."
+     ],
+     "ornek": "Aynı muayeneye dayanan ek tahakkuk ile ona bağlı para cezası arasında sebep-sonuç bağı vardır; tek dilekçeyle dava edilebilir.",
+     "dikkat": "Harç eksikse dava hemen düşmez. Otuz gün süre verilir, yerine getirilmezse bildirim bir kez daha yapılır."
+    },
+    {
+     "b": "Dava süresini hesaplamak",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Özel kanunda başka süre yoksa Danıştay ve idare mahkemesinde altmış, vergi mahkemesinde otuz gün vardır. Üç adımla hesapla: tebliğ gününü yazma, ertesi günden saymaya başla, son güne bak.",
+      "Aradaki hafta sonları ve bayramlar sayılır. Yalnız son gün tatile gelirse süre izleyen iş gününün sonuna uzar. Son gün çalışmaya ara verme dönemine rastlarsa, aranın bitiminden itibaren yedi gün uzamış sayılır.",
+      "Düzenleyici işlemde süre ilandan sonra başlar. İlan süresini kaçıran kişi için kapı bütünüyle kapanmaz: işlem kendisine uygulanınca hem uygulama işlemini hem düzenlemeyi dava edebilir."
+     ],
+     "ornek": "Vergi işlemi 4 Mayıs 2026'da tebliğ edildi. Sayım 5 Mayıs'ta başlar, otuzuncu gün 3 Haziran'dır. Bu gün çarşambadır, uzama yoktur.",
+     "dikkat": "Tatil günleri süreden düşülmez."
+    },
+    {
+     "b": "İdareye başvurunun süreye etkisi",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "İki başvuru birbirine benzer ama sonucu farklıdır. Ortada işlem yoksa ve yapılmasını istiyorsan m.10, var olan işlemin kaldırılmasını, geri alınmasını veya değiştirilmesini istiyorsan m.11 uygulanır.",
+      "Her ikisinde otuz gün cevap gelmezse istek reddedilmiş sayılır. m.10'da dava süresi bu noktada yeni başlar. m.11'de ise başvurudan önce işlemeye başlamış olan süre durmuştur, retle birlikte kaldığı yerden devam eder.",
+      "m.11 başvurusu üst makama, üst makam yoksa işlemi yapana yapılır. Süreyi durdurması için dava süresi içinde yapılmış olmalıdır."
+     ],
+     "ornek": "Altmış günlük süresi olan kişi yirminci günde üst makama başvurdu ve cevap alamadı. Otuz gün sonra istek reddedilmiş sayılır ve elinde altmış değil kırk gün kalır.",
+     "dikkat": "m.11 süreyi sıfırlamaz. Hesap sorularındaki tuzak budur."
+    },
+    {
+     "b": "İdari eylem ve yanlış mahkeme",
+     "m": [
+      "9",
+      "13"
+     ],
+     "p": [
+      "İşlem yazılı bir karardır; eylem ise idarenin bir fiili ya da ihmalidir. Eylemde dava edecek bir karar olmadığı için önce idareye başvurulur ve zararın giderilmesi istenir.",
+      "Bunun iki sınırı vardır: eylemi öğrenmeden itibaren bir yıl ve her hâlde eylemden itibaren beş yıl. İdare reddederse ya da otuz gün susarsa dava süresi başlar.",
+      "Dava yanlışlıkla adli yargıda açılmış ve görev yönünden reddedilmişse hak yanmaz. Kararın kesinleşmesini izleyen günden itibaren otuz gün içinde görevli idari mahkemeye gidilir ve ilk başvuru tarihi esas alınır."
+     ],
+     "ornek": "Gümrük sahasında bakımsız bir kapı düşüp araca zarar verdi. Olay eylem niteliğindedir; araç sahibi önce idareye başvurur.",
+     "dikkat": "Beş yıl her hâlde uygulanan üst sınırdır. Öğrenme altıncı yılda olmuşsa bir yıllık süre işlemez."
+    }
+   ],
    "temel": [
     "İdarenin yaptığı iş seni etkilediyse iki şey isteyebilirsin: “bu işlemi yok say” (iptal davası) ya da “zararımı öde” (tam yargı davası).",
     "Süre kaçarsa hak da kaçar. Genel kural altmış gün, vergi mahkemesinde otuz gündür. Saymaya, yazı sana ulaştıktan sonraki gün başlarsın.",
@@ -244,23 +320,118 @@
   {
    "id": "yargilama",
    "ad": "Yargılama ve kanun yolları",
-   "dk": 35,
+   "dk": 40,
    "maddeler": [
     "14",
     "15",
     "16",
     "17",
     "18",
+    "19",
+    "20",
     "20/A",
     "27",
     "28",
+    "29",
+    "32",
     "33",
+    "35",
+    "37",
     "45",
     "46",
     "52",
     "53"
    ],
    "amac": "Dilekçenin mahkemedeki yolunu, yürütmenin durdurulması şartlarını ve karardan sonra hangi yola kaç günde gidileceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "İlk inceleme: davanın kapısı",
+     "m": [
+      "14",
+      "15"
+     ],
+     "p": [
+      "Mahkeme haklı mısın sorusuna geçmeden önce dosyanın kapıdan girip giremeyeceğine bakar. Sıra kanunda yazılıdır: görev ve yetki, idari merci tecavüzü, ehliyet, kesin ve yürütülmesi gereken işlem, süre, husumet, dilekçenin biçimi.",
+      "Her eksikliğin sonucu farklıdır. Ehliyet yoksa, işlem kesin değilse ya da süre geçmişse dava reddedilir. Hasım yanlışsa dava reddedilmez, dilekçe gerçek hasma gönderilir. Dilekçe biçime uymuyorsa düzeltilmesi için otuz gün verilir. Önce gidilmesi gereken idari merci atlanmışsa dilekçe o mercie gönderilir."
+     ],
+     "ornek": "Tüccar davayı gümrük müdürlüğü yerine yanlış bir kuruma karşı açtı. Süre içinde açılmışsa hakkını kaybetmez; mahkeme dilekçeyi doğru idareye tebliğ eder.",
+     "dikkat": "Aynı dilekçe yanlışı ikinci kez yapılırsa bu kez dava reddedilir."
+    },
+    {
+     "b": "Dosyanın olgunlaşması",
+     "m": [
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+     ],
+     "p": [
+      "Dilekçe karşı tarafa gider, savunma gelir, davacı ikinci dilekçeyi, davalı ikinci savunmayı verir. Her adımda cevap süresi otuz gündür ve haklı sebeple bir defa, en çok otuz gün uzatılabilir.",
+      "İdari yargıda hâkim yalnız getirilenle yetinmez; gerekli belgeyi kendiliğinden ister ve incelemeyi kendisi yürütür. Taraflardan birinin istemesiyle, kanunda sayılan davalarda duruşma yapılır. Duruşma davetiyesi en az otuz gün önce gönderilir, karar duruşmadan sonra en geç on beş gün içinde verilir."
+     ],
+     "ornek": "Savunma 1 Haziran'da idareye tebliğ edildi. Olağan süre 1 Temmuz'da biter. İdare haklı sebeple en çok otuz gün daha isteyebilir; süre geçtikten sonra yapılan istek kabul edilmez."
+    },
+    {
+     "b": "Yürütmenin durdurulması",
+     "m": [
+      "27"
+     ],
+     "p": [
+      "Dava açmak işlemi kendiliğinden durdurmaz. Çünkü idari işlem, aksi kararlaştırılana kadar hukuka uygun sayılır ve uygulanır. Mahkeme durdurmak için iki şartı birlikte arar: telafisi güç ya da imkânsız zarar ve açık hukuka aykırılık.",
+      "Kural olarak önce idarenin savunması beklenir. Uygulanınca etkisi tükenecek işlemlerde savunma beklenmeden geçici durdurma verilebilir. Memurun atanması, nakli ve görevlendirilmesi bu gruptan sayılmaz.",
+      "Vergi davasında kural terstir: dava, konusu olan verginin tahsilini kendiliğinden durdurur. İhtirazi kayıtla verilen beyannameye dayanan işlemlerde ve tahsilat işlemlerinde ise kendiliğinden durma yoktur, ayrıca istenmesi gerekir."
+     ],
+     "ornek": "Ödeme emrine karşı dava açıldı. Bu bir tahsilat işlemidir; dava açılması tahsili durdurmaz, yürütmenin durdurulması ayrıca istenir.",
+     "dikkat": "Karara itiraz süresi yedi gündür ve bir defa yapılır. İvedi yargılamada bu karara itiraz edilemez."
+    },
+    {
+     "b": "Doğru yerdeki mahkeme",
+     "m": [
+      "32",
+      "33",
+      "35",
+      "37"
+     ],
+     "p": [
+      "Genel kural, işlemi yapan idarenin bulunduğu yer mahkemesidir. Yetki kamu düzenindendir; taraflar anlaşarak değiştiremez.",
+      "Memur davalarında Kanun memurun yerini esas alır. Atama ve nakilde yeni ya da eski görev yeri; göreve son verme, emeklilik ve uzaklaştırmada son görev yeri; ilişiği kesmeyen disiplin cezası ve özlük haklarında görevli olunan yer yetkilidir.",
+      "Taşınmazda malın bulunduğu yer, gümrük vergilerinde vergiyi tarh ve tahakkuk ettiren, ödeme emrinde emri düzenleyen dairenin bulunduğu yer vergi mahkemesi yetkilidir."
+     ],
+     "ornek": "Kars'tan Edirne'ye atanan memur, atama işlemine karşı davasını Kars ya da Edirne için yetkili idare mahkemesinde açabilir."
+    },
+    {
+     "b": "İstinaf, temyiz ve ivedi yargılama",
+     "m": [
+      "45",
+      "46",
+      "20/A",
+      "52"
+     ],
+     "p": [
+      "İlk derece kararına karşı otuz gün içinde bölge idare mahkemesine istinaf başvurusu yapılır. Bu mahkeme kararı hukuka uygun bulmazsa kaldırır ve kural olarak işi kendisi yeniden karara bağlar.",
+      "Her karar Danıştay'a gitmez. Kanun temyize açık davaları sayar; düzenleyici işlemler, memurluktan çıkarma, serbest bölge uyuşmazlıkları bunlardandır. Temyiz süresi de otuz gündür. Parasal sınırlar yeniden değerleme ile değiştiği için güncel metinden kontrol edilmelidir.",
+      "İhale gibi beklemeyen işlerde ivedi usul vardır: dava süresi otuz, savunma on beş, temyiz on beş gündür. İstinaf basamağı yoktur ve m.11 başvurusu uygulanmaz. İhaleden yasaklama kararı bu usule girmez.",
+      "Üst mahkemeye başvurmak kararı durdurmaz; durdurma ayrıca istenir."
+     ],
+     "ornek": "İhale kararına karşı kişi önce üst makama başvurup otuz gün bekledi. İvedi usulde m.11 uygulanmadığı için süre durmamıştır ve dava süresi kaçabilir.",
+     "dikkat": "İhale işlemi ivedi, ihaleden yasaklama olağan usuldedir."
+    },
+    {
+     "b": "Kararın uygulanması ve yeniden yargılama",
+     "m": [
+      "28",
+      "29",
+      "53"
+     ],
+     "p": [
+      "İdare mahkeme kararını gecikmeden, en geç tebliğden itibaren otuz gün içinde uygular. Uygulanmazsa idareye karşı maddi ve manevi tazminat davası açılabilir. Kararı yerine getirmeyen kamu görevlisi olsa da tazminat davası idareye açılır.",
+      "Karar anlaşılmıyorsa ya da hükümleri çelişiyorsa açıklama istenir; bu istek kararın yerine getirilmesine kadar yapılabilir.",
+      "Yargılamanın yenilenmesi istisnai bir yoldur. Sonradan ele geçen belge, sahte belge, kasten yanlış bilirkişi beyanı, hile gibi sayılan nedenler ister. Süre genel olarak altmış gün, çelişen iki kararda on yıl, Avrupa İnsan Hakları Mahkemesi kararında bir yıldır."
+     ],
+     "ornek": "Dava kaybedildikten sonra karara esas alınan belgenin sahteliğine hükmedildi. Kişi bunu öğrendiği günü izleyen günden itibaren altmış gün içinde yargılamanın yenilenmesini isteyebilir."
+    }
+   ],
    "temel": [
     "Mahkeme önce dilekçeye bakar: doğru yere mi, doğru kişi mi, süresinde mi? Sorun yoksa karşı tarafa gönderir.",
     "Dava açmak işlemi durdurmaz. Durdurmak için iki şart birden gerekir: zarar sonradan onarılamayacak ve işlem açıkça hukuka aykırı olacak.",

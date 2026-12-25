@@ -8,16 +8,27 @@
   {
    "id": "ilerleme",
    "ad": "Memurluğa giriş, ilerleme ve çalışma saatleri",
-   "dk": 25,
+   "dk": 30,
    "maddeler": [
+    "33",
+    "37",
+    "40",
+    "47",
     "48",
+    "51",
     "53",
     "54",
+    "55",
     "56",
+    "61",
+    "61/A",
     "64",
+    "67",
     "68",
+    "73",
     "76",
     "86",
+    "90",
     "91",
     "92",
     "98",
@@ -26,6 +37,112 @@
     "101"
    ],
    "amac": "Memurluğun başından sonuna kadar olan yolu görmek: alınma şartları, adaylık, kademe ve derece ilerlemesi, yer değiştirme, vekâlet, sona erme. Ayrıca çalışma saatlerini kimin belirlediğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kapıdan giriş: kim memur olabilir?",
+     "m": [
+      "40",
+      "47",
+      "48",
+      "51",
+      "53"
+     ],
+     "p": [
+      "Memurluk kişiye değil kadroya bağlı bir iştir. Kurum boş kadrosunu ilan eder, şartları taşıyanlar sınava girer, başarı sırasına göre atama yapılır. İlan, başvuru süresinin bitiminden en az on beş gün önce verilir; amaç herkesin eşit biçimde haberdar olmasıdır.",
+      "Yaş şartı genel olarak on sekizdir. Meslek veya sanat okulu bitirenler, on beş yaşını doldurup mahkemeden erginlik kararı alarak daha erken girebilir.",
+      "Mahkûmiyet şartını iki soruyla çöz. Suç, kanunda adıyla sayılanlardan mı (zimmet, rüşvet, hırsızlık, sahtecilik, kaçakçılık gibi)? Öyleyse cezanın süresine bakılmaz ve af da engeli kaldırmaz. Değilse suç kasten mi işlenmiş ve ceza bir yıl ya da daha fazla hapis mi? İkisi birlikteyse yine engel vardır.",
+      "Kurumlar dolu kadrolarının yüzde üçü oranında engelli memur çalıştırır. Yurt dışı kadroları hesaba girmez."
+     ],
+     "ornek": "Taksirle yaralamadan iki yıl hapis cezası alan kişi yalnız bu nedenle elenmez, çünkü suç kasten işlenmemiştir. Kaçakçılıktan altı ay alan kişi ise elenir, çünkü suç adıyla sayılmıştır.",
+     "dikkat": "“Bir yıl” ölçüsü bütün suçlar için değildir. Önce suçun adına bak."
+    },
+    {
+     "b": "Adaylık: deneme dönemi",
+     "m": [
+      "54",
+      "55",
+      "56"
+     ],
+     "p": [
+      "Sınavı kazanan kişi doğrudan asli memur olmaz. En az bir, en çok iki yıl aday kalır; temel eğitim, hazırlayıcı eğitim ve staj görür. Bu sürede başka kuruma geçemez.",
+      "Adaylıkta disipline daha sıkı bakılır. Hafif cezalarda, yani uyarma ve kınamada, birden fazla ceza ilişik keser. Aylıktan kesme veya kademe ilerlemesinin durdurulmasında ise bir tanesi yeter. Eğitim ya da stajın birinde başarısızlık da ilişik keser.",
+      "İlişiği kesen teklif disiplin amirinden, onay atamaya yetkili amirden gelir. Kişi üç yıl memurluğa alınmaz; ilişik sağlık nedeniyle kesilmişse bu yasak uygulanmaz."
+     ],
+     "ornek": "Bir aday iki farklı olaydan bir uyarma ve bir kınama aldı. Cezalar farklı türde olsa da toplam birden fazladır, ilişiği kesilir."
+    },
+    {
+     "b": "Kademe ve derece",
+     "m": [
+      "64",
+      "68",
+      "37",
+      "67"
+     ],
+     "p": [
+      "Dereceyi kat, kademeyi basamak olarak düşün. Basamak çıkarken yaptığın iş değişmez, yalnız aylığın ilerler. Bunun için bulunduğun kademede bir yıl çalışmak ve çıkılacak basamağın var olması yeter; ayrı bir işlem gerekmez.",
+      "Kat değiştirmek daha zordur, çünkü orada boş oda gerekir. Üst dereceden boş kadro, derecede en az üç yıl, bu derecenin üçüncü kademesinde bir yıl ve görevin istediği nitelik birlikte aranır.",
+      "Kanun kadro bulamayanı büsbütün mağdur etmez. Diğer şartları taşıyıp yalnız kadrosuzluk yüzünden yükselemeyenin aylığı, öğrenim durumunun izin verdiği sınıra kadar üst dereceye çıkar. Son sekiz yılını cezasız geçiren memura da bir kademe ilerlemesi daha uygulanır."
+     ],
+     "ornek": "Derecesinde dört yıldır bulunan memur, bu derecenin üçüncü kademesinde sekiz aydır çalışıyor. Üç yıl tamam ama bir yıllık kademe şartı eksik; derece yükselmesi yapılamaz.",
+     "dikkat": "Kademe ilerlemesi için boş kadro aranmaz, derece yükselmesi için aranır."
+    },
+    {
+     "b": "Süre beklemeden üst kadroya atama",
+     "m": [
+      "68"
+     ],
+     "p": [
+      "Yönetici kadroları hep sıradan yükselmeyle doldurulsaydı kurum uygun kişiyi atayamazdı. Bu nedenle ilk dört dereceye, üç yıllık bekleme aranmadan daha aşağıdaki dereceden atama yapılabilir.",
+      "Karşılığında yükseköğrenim ve uzun hizmet istenir. Birinci derecede ek göstergesi 5300 ve üstü kadrolar için on iki, birinci ve ikinci derecenin 5300'den düşük kadroları için on, üçüncü ve dördüncü derece için sekiz yıl gerekir. Dört yıldan az süren yükseköğrenimde her birine iki yıl eklenir.",
+      "Bu yol eğitim ve öğretim ile sağlık hizmetleri sınıflarında uygulanmaz."
+     ],
+     "ornek": "İki yıllık yüksekokul mezunu, üçüncü derece kadroya atanmak istiyor. Sekiz yıla iki yıl eklenir, on yıl hizmeti olmalıdır."
+    },
+    {
+     "b": "Yer değiştirme, kadro kaldırma ve vekâlet",
+     "m": [
+      "73",
+      "76",
+      "86",
+      "90",
+      "91"
+     ],
+     "p": [
+      "Kurum memuru kazanılmış hak aylık derecesiyle, eşit ya da daha üst dereceli başka bir kadroya, başka bir yere atayabilir. Memur isterse en çok üç derece aşağıdaki kadroya da geçebilir. Aynı kurumda aynı sınıftaki iki memur karşılıklı yer değiştirmek isteyebilir, ama kabul edip etmemek amirin takdiridir.",
+      "Kadro kaldırılırsa memurluk bitmez. Memur en geç altı ayda kurumunda uygun kadroya atanır; olmazsa başka kuruma yerleştirilmek üzere bildirilir. Bu arada eski kadrosunun mali haklarını alır.",
+      "Geçici ayrılmalarda yerine vekil bırakılabilir. Memurun yaptığı vekâlet kural olarak aylıksızdır. Aynı kurumdan atanan vekil, görev üç aydan uzun sürerse yalnız üç ayı aşan süre için aylık alır. Kurum dışından ya da açıktan atanan ve veznedarlığa vekâlet eden, ilk günden alır."
+     ],
+     "ornek": "Aynı kurumdan bir memur, izinli arkadaşına beş ay vekâlet etti. Aylık beş ay için değil, üç ayı aşan iki ay için ödenir."
+    },
+    {
+     "b": "Çalışma saatleri ve gece nöbeti",
+     "m": [
+      "99",
+      "100",
+      "101"
+     ],
+     "p": [
+      "Genel ölçü haftada kırk saattir, cumartesi ve pazar tatildir. Hizmet gerektirirse kanun, Cumhurbaşkanlığı kararnamesi ya da bunlara dayanan yönetmelikle farklı süre belirlenebilir.",
+      "Kırk saatin güne nasıl yayılacağı ayrı bir karardır: merkezde Cumhurbaşkanı, illerde vali belirler. Gümrük kapısı gibi yirmi dört saat çalışan yerlerde çalışma düzenini kurum kurar.",
+      "Kurumun bu yetkisinin sınırı vardır. Hamileliğin yirmi dördüncü haftasından doğumdan sonraki iki yılın sonuna kadar kadın memura gece görevi verilemez; tabip raporu varsa yasak daha erken başlar. Engelli memura isteği dışında gece görevi verilemez."
+     ],
+     "ornek": "Sınır kapısında çalışan memur altı ay önce doğum yaptı. Personel eksik olsa da gece vardiyasına yazılamaz.",
+     "dikkat": "Engelli memurda yasak isteğe bağlıdır: isterse gece çalışabilir."
+    },
+    {
+     "b": "Memurluk nasıl biter?",
+     "m": [
+      "98",
+      "92",
+      "61"
+     ],
+     "p": [
+      "Memurluk beş yolla sona erer: çıkarma, şartlardan birinin baştan olmadığının anlaşılması veya sonradan kaybı, çekilme, emeklilik ve ölüm. Listede olmayan hâl memurluğu bitirmez.",
+      "Kendi isteğiyle çekilen, iki defayı aşmamak üzere geri dönebilir. Boş kadro ve sınıfın nitelikleri aranır. İstisnai memurluklara atananlar ise sınav ve atanma kurallarının dışındadır, ama ödev, yasak ve disiplin gibi hükümler onlara da uygulanır."
+     ],
+     "ornek": "Memur görevden uzaklaştırıldı. Listede böyle bir hâl olmadığı için memurluğu sürer; yalnız geçici olarak görevinin başında değildir."
+    }
+   ],
    "temel": [
     "Memurluk bir merdivene benzer. Önce kapıdan girersin (alınma şartları), sonra denenirsin (adaylık), sonra basamak basamak çıkarsın (kademe ve derece).",
     "Kademe küçük basamaktır: görevin değişmez, aylığın ilerler. Derece büyük basamaktır: üstte boş bir kadro ve bekleme süresi ister.",
@@ -289,24 +406,129 @@
   {
    "id": "odev",
    "ad": "Ödevler, sorumluluklar ve yasaklar",
-   "dk": 25,
+   "dk": 30,
    "maddeler": [
+    "4",
     "6",
     "7",
+    "8",
     "10",
     "11",
     "12",
     "13",
+    "14",
     "15",
     "16",
+    "18",
     "21",
     "26",
     "27",
     "28",
     "29",
+    "30",
     "31"
    ],
    "amac": "Memurun neyi yapmak zorunda olduğunu, neyi hiçbir koşulda yapamayacağını ve verdiği zarardan kime karşı sorumlu olduğunu ayırt etmek. Sınavda en çok kanunsuz emir, zararın ödenmesi ve ticaret yasağı karıştırılır.",
+   "anlatim": [
+    {
+     "b": "Emir zinciri",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Kamu hizmeti düzenli yürüsün diye emir kural olarak yerine getirilir. Ama memur bir makine değildir; hukuka aykırılığı gören ilk kişi çoğu zaman odur.",
+      "Bu yüzden Kanun üç adım kurar. Memur emri Anayasa'ya, kanuna, Cumhurbaşkanlığı kararnamesine ya da yönetmeliğe aykırı görürse yapmaz ve bunu emri verene bildirir. Amir ısrar edip emri yazıyla yenilerse memur yapar, sorumluluk amire geçer. Emrin konusu suçsa üçüncü adıma hiç gelinmez: yazı da kurtarmaz.",
+      "Yazının işlevi sorumluluğu taşımaktır. Sözlü ısrar bu sonucu doğurmaz."
+     ],
+     "ornek": "Amir, eksik belgeyle işlemi bitirmeni sözle istiyor. Aykırılığı ona bildirirsin; yazıyla yenilemedikçe yapma zorunluluğun doğmaz. Kaçak eşyayı görmezden gelmeni yazıyla isterse yine yapamazsın, çünkü konu suçtur.",
+     "dikkat": "Aykırılık daha üst amire değil, emri verene bildirilir."
+    },
+    {
+     "b": "Zararı kim öder?",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Önce zarar göreni bul. Zarar gören idareyse m.12, vatandaşsa m.13 uygulanır.",
+      "İdare zarar gördüyse ve memurun kastı, kusuru, ihmali ya da tedbirsizliği varsa zarar rayiç bedelle memurdan alınır. Rayiç, malın bugünkü piyasa değeridir; yıllar önceki alış fiyatı değil. Küçük zararlarda memur kabul ederse mahkemeye gitmeden kurul ya da amir kararıyla ödenir.",
+      "Vatandaş zarar gördüyse davayı memura değil kuruma açar. Böylece vatandaş ödeme gücü olan bir muhatap bulur, memur da her işlemde dava korkusuyla çalışmaz. Kurum ödedikten sonra sorumlu personele döner."
+     ],
+     "ornek": "Muayenede bir cihaz dikkatsizlik yüzünden kırıldı. Cihaz gümrüğünse m.12 ile rayiç bedel memurdan istenir. Cihaz tüccarınsa tüccar gümrüğe dava açar, gümrük sonra memura rücu eder."
+    },
+    {
+     "b": "Tarafsızlık ve sadakat",
+     "m": [
+      "6",
+      "7",
+      "8",
+      "18"
+     ],
+     "p": [
+      "Memur asli memurluğa atandıktan sonra en geç bir ay içinde yemin eder. Yemin adaylıkta değil, asli memurlukta yapılır.",
+      "Memur siyasi partiye üye olamaz ve bir partinin, kişinin ya da zümrenin yararını veya zararını hedefleyemez. Bunun nedeni, vatandaşın karşısındaki memurdan görüşüne bakılmadan hizmet alacağına güvenmesidir. İtibar ve güven yalnız iş saatinde değil, hizmet dışında da korunur.",
+      "Karşılığında memurun güvencesi vardır: kanunda yazılı hâller dışında memurluğuna son verilemez, aylığı ve hakları elinden alınamaz."
+     ],
+     "ornek": "Memur oy kullanabilir, ama partiye üye olamaz. Üyelik, disiplin hukukunda memurluktan çıkarma sebebidir."
+    },
+    {
+     "b": "Ticaret yasağının sınırı",
+     "m": [
+      "28"
+     ],
+     "p": [
+      "Yasağın amacı memurun zamanını ve yetkisini kazanç işine kaydırmamasıdır. Tacir ya da esnaf sayılmayı gerektiren iş, ticari mümessillik ve vekillik, kollektif ortaklık ve komandite ortaklık yasaktır.",
+      "Ortaklıklardaki ayrım rastgele değildir. Kollektif ortak ile komandite ortak şirketin işine ve borcuna doğrudan girer. Komanditer ortaklık ve anonim şirkette pay sahipliği ise maddede yasaklananlar arasında sayılmamıştır.",
+      "Memur büro açamaz, özel işyerinde çalışamaz. Üyesi olduğu yapı, kalkınma ve tüketim kooperatiflerinin kurullarında ise görev alabilir. Eşi ya da reşit olmayan çocuğu yasak sayılan bir işle uğraşıyorsa bu yasak değildir, on beş gün içinde bildirilmesi gerekir."
+     ],
+     "ornek": "Eşi dükkân açan memurdan dükkânı kapattırması istenmez. Memurun görevi durumu on beş gün içinde kurumuna bildirmektir; bildirmemek kınama sebebidir.",
+     "dikkat": "Komandite yasak, komanditer maddede sayılmamış. Bir harf grubu cevabı değiştirir."
+    },
+    {
+     "b": "Hediye, menfaat ve gizli bilgi",
+     "m": [
+      "29",
+      "30",
+      "31",
+      "15"
+     ],
+     "p": [
+      "Hediye yasağında görevde olup olmamak önemli değildir; menfaat sağlama amacı yeterlidir. İş sahibinden borç almak da yasaktır, çünkü borç da bağımlılık yaratır.",
+      "Denetlediğin ya da kurumunla ilgisi olan bir işletmeden, doğrudan veya aracıyla, hangi ad altında olursa olsun menfaat alamazsın. Gümrük memuru için ithalatçı, müşavir ve antrepo işletmesi bu kapsama giren örneklerdir.",
+      "Gizli bilgi yasağı görevden ayrılınca bitmez; açıklama için yetkili bakanın yazılı izni gerekir. Basına bilgiyi ise bakanın yetkili kıldığı görevli, illerde vali ya da onun yetkili kıldığı görevli verir."
+     ],
+     "ornek": "Emekli olan memur, görevdeyken öğrendiği gizli bir bilgiyi kitabında anlatmak istiyor. Emeklilik yetmez; yetkili bakanın yazılı izni gerekir."
+    },
+    {
+     "b": "Memurun hakları ve ortak hareket yasağı",
+     "m": [
+      "21",
+      "14",
+      "16",
+      "26",
+      "27"
+     ],
+     "p": [
+      "Memur kurumuyla ilgili işlerinde başvurabilir, uygulanan işlemlere karşı şikâyet edebilir ve dava açabilir. Başvuru en yakın amirden başlar; şikâyet edilen amir atlanır, çünkü kimse kendi hakkındaki şikâyeti inceleyemez.",
+      "Hizmeti durduracak biçimde birlikte çekilmek, işe gelmemek ya da işi yavaşlatmak yasaktır. Grev yasağı katılmayı da desteklemeyi ve teşviki de kapsar.",
+      "Memur kendisi, eşi ve velayeti altındaki çocukları için mal bildirimi verir. Resmî belge ve araçları görevi bitince geri verir; memur ölürse bu borç mirasçılarına geçer."
+     ],
+     "ornek": "Şube müdürünü şikâyet eden memur dilekçesini şube müdürüne değil, silsilede onun üstündeki amire verir."
+    },
+    {
+     "b": "Kamu görevlisi türleri",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Kanun kamu hizmetinin memur, sözleşmeli personel, geçici personel ve işçi eliyle gördürüleceğini söyler. Memuru ayıran ölçü, asli ve sürekli kamu hizmetini genel idare esaslarına göre yürütmesidir.",
+      "Sözleşmeli personel kural olarak özel bilgi isteyen geçici işler için, mali yılla sınırlı sözleşmeyle çalışır ve işçi sayılmaz."
+     ],
+     "ornek": "Gümrük işlemini yapan muayene memurunun görevi asli ve süreklidir; memur eliyle yürütülür.",
+     "dikkat": "“Sözleşmeli” kelimesi işçi anlamına gelmez; Kanun bunu açıkça belirtir."
+    }
+   ],
    "temel": [
     "Memurluğu bir emanet gibi düşün. Devlet sana yetki, araç ve bilgi emanet eder. Ödevler bu emaneti nasıl kullanacağını, yasaklar ise emaneti kişisel çıkara ya da siyasete çevirmemeni söyler.",
     "Amirin emri kural olarak yapılır. Emir hukuka aykırı görünüyorsa önce amirine söylersin. Amir emri yazıyla yenilerse yaparsın, sorumluluk ona geçer. Tek istisna var: Emir suçsa yazılı da olsa yapılmaz.",
@@ -566,11 +788,89 @@
   {
    "id": "disiplin",
    "ad": "Disiplin cezaları ve fiiller",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "125"
    ],
    "amac": "Beş disiplin cezasını ağırlık sırasıyla bilmek ve bir fiili okuyunca hangi cezayı gerektirdiğini ayırt etmek. Soruların çoğu birbirine çok benzeyen iki fiil arasında seçim yaptırır.",
+   "anlatim": [
+    {
+     "b": "Merdiveni kuran ölçü: niyet",
+     "m": [
+      "125"
+     ],
+     "p": [
+      "Beş ceza vardır: uyarma, kınama, aylıktan kesme, kademe ilerlemesinin durdurulması ve memurluktan çıkarma. Maddeyi satır satır ezberlemek yerine ağırlığı artıran nedeni ara.",
+      "En iyi örnek görevin yapılmamasıdır. Kayıtsızlık varsa uyarma, kusur varsa kınama, kasıtla tam ve zamanında yapmama varsa aylıktan kesme, verilen görevi kasten yapmama varsa kademe durdurma gerekir. Savaş, olağanüstü hâl ya da genel afet işinde amirin emrini yapmamak ise çıkarmadır.",
+      "Yani iki şey ağırlaştırır: kişinin niyeti ve işin yapıldığı ortam."
+     ],
+     "ornek": "Memur evrakı umursamadığı için bekletti: uyarma. Yanlış yere koyup kusurlu davrandı: kınama. Bile bile geciktirdi: aylıktan kesme. Bile bile hiç yapmadı: kademe durdurma.",
+     "dikkat": "Soruda “kayıtsız”, “kusurlu”, “kasıtlı” sözcüğünü bul; çoğu zaman cevap odur."
+    },
+    {
+     "b": "Devamsızlık ve geç kalma",
+     "m": [
+      "125"
+     ],
+     "p": [
+      "Göreve geç gelmek ya da erken ayrılmak uyarmadır, çünkü memur yine de işe gelmiştir. Hiç gelmeyince sayım başlar.",
+      "Özürsüz bir veya iki gün aylıktan kesme, kesintisiz üç ila dokuz gün kademe durdurma, bir yılda toplam yirmi gün çıkarmadır. İlk ağır basamakta günlerin art arda olması, son basamakta ise toplam aranır.",
+      "Kesintisiz on gün görevi terk eden memur için ayrıca çekilmiş sayılma hükmü vardır. O bir disiplin cezası değildir, m.94'ün sonucudur."
+     ],
+     "ornek": "Memur ocakta sekiz, mayısta yedi, ekimde beş gün özürsüz gelmedi. Hiçbiri tek başına çıkarma değildir, ama yıl içindeki toplam yirmi güne ulaştığı için çıkarma gerekir.",
+     "dikkat": "Dokuz günden sonra çıkarma başlar sanma; çıkarma için yıl içinde toplam yirmi gün aranır."
+    },
+    {
+     "b": "Amire ve iş sahibine davranış",
+     "m": [
+      "125"
+     ],
+     "p": [
+      "Aynı mantık burada da işler: davranıştan söze, sözden saldırıya gidildikçe ceza ağırlaşır. Amire hâl ve hareketle saygısızlık kınama, sözle saygısızlık aylıktan kesmedir. Amirine veya maiyetindekine karşı küçük düşürücü ya da aşağılayıcı fiil, hakaret ve tehdit kademe durdurmadır. Fiilî saldırı çıkarmadır.",
+      "İş sahibine karşı da basamaklar vardır: ilgisiz kalmak uyarma, kötü muamele ve sataşma kınama, yalan ve yanlış beyan aylıktan kesme, hakaret kademe durdurma, fiilî saldırı çıkarma."
+     ],
+     "ornek": "Memur bekleyen yükümlüyü umursamadı: uyarma. Yükümlüye laf atıp sataştı: kınama. Yükümlüye hakaret etti: kademe durdurma."
+    },
+    {
+     "b": "Resmî eşya, çıkar ve gizli bilgi",
+     "m": [
+      "125"
+     ],
+     "p": [
+      "Resmî eşyayı özel işte kullanmak ve kaybetmek kınamadır. Eşya özel menfaat sağlamak için kullanılmışsa aylıktan kesme olur. Göreviyle ilgili olarak çıkar sağlamak ise eşya olsun olmasın kademe durdurmadır.",
+      "Bilgide de iki basamak vardır. Açıklanması yasaklanan bilgiyi açıklamak kademe durdurma, yetki almadan gizli bilgiyi açıklamak çıkarmadır. Soruda bilginin “yasaklanan” mı “gizli” mi dendiğine bak.",
+      "Yetkisi olmadan basına demeç vermek kınama, gerçeğe aykırı rapor ve belge düzenlemek kademe durdurmadır."
+     ],
+     "ornek": "Resmî araçla bayramda akraba ziyaretine gitmek kınama, aynı araçla ücret karşılığı eşya taşımak ise menfaat için kullanmaya girer ve aylıktan kesme basamağını gündeme getirir."
+    },
+    {
+     "b": "Cezayı ağırlaştıran ve hafifleten kurallar",
+     "m": [
+      "125"
+     ],
+     "p": [
+      "Tekerrür, cezaya yol açan fiilin özlük dosyasından silinme süresi içinde yeniden işlenmesidir. İkinci fiilde bir derece ağır ceza uygulanır.",
+      "Fiiller farklı ama aynı derecede cezayı gerektiriyorsa ağırlaşma ikincide değil üçüncü uygulamada olur. Aynı hatayı tekrarlamak, farklı hatalar yapmaktan daha ağır görülmüştür.",
+      "Geçmiş hizmeti olumlu olan ve ödül ya da başarı belgesi alan memura bir derece hafif ceza uygulanabilir. Bu bir hak değil, takdirdir."
+     ],
+     "ornek": "Memur kınama aldı, iki yıl sonra aynı fiili işledi: aylıktan kesme uygulanır. İlk kınamadan sonra başka bir fiilden ikinci kınama alsaydı henüz ağırlaşma olmaz, üçüncü uygulamada aylıktan kesme gelirdi.",
+     "dikkat": "“Aynı fiil” görürsen ikinci, “ayrı fiil” görürsen üçüncü uygulamayı düşün."
+    },
+    {
+     "b": "Cezaların içeriği ve son kademe",
+     "m": [
+      "125",
+      "132"
+     ],
+     "p": [
+      "Uyarma ve kınama yazılı bildirimdir. Aylıktan kesme, brüt aylığın otuzda biri ile sekizde biri arasındadır. Kademe durdurma bir ila üç yıldır.",
+      "Öğrenimi nedeniyle çıkabileceği son kademede olan memurun durduracak kademesi kalmamıştır. Onun brüt aylığının dörtte biri ile yarısı arası kesilir, tekrarında görevine son verilir.",
+      "Cezalar verildiği gün hüküm doğurur ve derhal uygulanır. Yalnız aylıktan kesme, verildiği tarihi izleyen aybaşında uygulanır. Aylıktan kesme beş yıl, kademe durdurma on yıl boyunca daire başkanlığı ve üstü gibi üst kadrolara atanmayı engeller."
+     ],
+     "ornek": "Brüt aylığı 48.000 lira kabul edelim. Kesinti en az 1.600 lira (otuzda bir), en çok 6.000 lira (sekizde bir) olur.",
+     "dikkat": "Kesinti brüt aylıktan yapılır, net aylıktan değil."
+    }
+   ],
    "temel": [
     "Disiplin cezaları bir merdivendir. En altta “dikkatli ol” diyen uyarma, en üstte memurluğu bitiren çıkarma vardır. Arada kınama, aylıktan kesme ve kademe ilerlemesinin durdurulması bulunur.",
     "Cezayı fiilin adı değil, ağırlığı belirler. Aynı işi umursamazlıkla yapmazsan uyarma, kusurlu davranırsan kınama, kasıtla tam ve zamanında yapmazsan aylıktan kesme gerekir. Verilen görevi kasten hiç yapmamak ise kademe durdurmadır.",
@@ -898,7 +1198,7 @@
   {
    "id": "usul",
    "ad": "Disiplin usulü, süreler, itiraz ve görevden uzaklaştırma",
-   "dk": 30,
+   "dk": 35,
    "maddeler": [
     "126",
     "127",
@@ -916,6 +1216,91 @@
     "145"
    ],
    "amac": "Cezayı kimin vereceğini, soruşturmaya ne kadar sürede başlanacağını, savunma ve itiraz haklarını ezberlemek. Bu konuda sorular neredeyse yalnız süre ve yetkiliden gelir.",
+   "anlatim": [
+    {
+     "b": "Yetki: kim karar verir, kim uygular?",
+     "m": [
+      "126"
+     ],
+     "p": [
+      "Ceza ağırlaştıkça karar tek kişiden kurula geçer. Uyarma, kınama ve aylıktan kesmeyi disiplin amiri verir. Kademe durdurmada önce disiplin kurulu karar verir, sonra atamaya yetkili amir cezayı verir; il disiplin kurulu kararına dayanan hâllerde bunu vali yapar. Çıkarmaya yüksek disiplin kurulu karar verir.",
+      "Kurullar önlerine gelen teklifi ya kabul eder ya reddeder. Başka bir ceza seçemezler, çünkü ceza önermek amirin işidir. Ret olursa atamaya yetkili amir on beş gün içinde başka bir ceza verebilir."
+     ],
+     "ornek": "Yüksek disiplin kurulu, çıkarma teklifini ağır buldu ve kademe durdurmaya çevirmek istedi. Yapamaz; teklifi reddeder, yeni cezayı on beş gün içinde yetkili amir verir."
+    },
+    {
+     "b": "İki saat aynı anda işler: zamanaşımı",
+     "m": [
+      "127"
+     ],
+     "p": [
+      "Birinci saat fiilin öğrenilmesiyle başlar ve soruşturmanın açılmasını bekler. İlk dört cezada bir ay, çıkarmada altı aydır.",
+      "İkinci saat fiilin işlendiği gün başlar ve cezanın verilmesini bekler: iki yıl. İdare fiili geç öğrense bile bu iki yıl uzamaz.",
+      "Ceza yargı kararıyla iptal edilirse idare, kararın gerekçesine uyarak yeniden ceza verebilir. Bunu kalan zamanaşımı süresinde yapar; süre dolmuşsa ya da altı aydan az kalmışsa en geç altı ay içinde yapar."
+     ],
+     "ornek": "Fiil 1 Mart 2025'te işlendi, 20 Şubat 2027'de öğrenildi. Soruşturma için bir ay vardır, ama ceza en geç 1 Mart 2027'ye kadar verilmelidir. İki süreden hangisi önce dolarsa o sınırdır.",
+     "dikkat": "Bir ay ve altı ay soruşturmayı başlatma, iki yıl ceza verme süresidir."
+    },
+    {
+     "b": "Savunma olmadan ceza olmaz",
+     "m": [
+      "129",
+      "130",
+      "131"
+     ],
+     "p": [
+      "Memurun savunması alınmadan hiçbir disiplin cezası verilemez; uyarma da buna dahildir. Savunma için verilen süre yedi günden az olamaz. Süresinde savunma yapmayan bu hakkından vazgeçmiş sayılır ve işlem devam eder.",
+      "Çıkarma istendiğinde haklar genişler: memur soruşturma evrakını inceleyebilir, tanık dinletebilir, kendisi ya da vekili sözlü veya yazılı savunma yapabilir.",
+      "Aynı olay için ceza davası açılması disiplin işlemini geciktirmez. İki yol ayrı soruları cevaplar: ceza mahkemesi suç var mı diye, idare görev düzeni bozuldu mu diye bakar. Mahkûm olmamak disiplin cezasını engellemez."
+     ],
+     "ornek": "Memura savunma için beş gün verildi ve ardından kınama cezası kesildi. Süre yedi günden kısa olduğu için işlem hukuka aykırıdır."
+    },
+    {
+     "b": "Karar ve itiraz süreleri",
+     "m": [
+      "128",
+      "135"
+     ],
+     "p": [
+      "Disiplin amiri soruşturma bittikten sonra on beş gün içinde karar verir. Kademe durdurmada dosya on beş gün içinde kurula gider, kurul dosyayı aldıktan sonra otuz gün içinde kararını bildirir. Çıkarmada yüksek disiplin kurulunun süresi azami altı aydır.",
+      "Memur, kararın kendisine tebliğinden itibaren yedi gün içinde itiraz edebilir. Amirin verdiği üç ceza için disiplin kuruluna, kademe durdurma için yüksek disiplin kuruluna gidilir. İtiraz mercii otuz gün içinde karar verir.",
+      "İtiraz etmek zorunlu değildir, ama süresinde itiraz edilmeyen ceza kesinleşir. Disiplin cezalarına karşı idari yargı yolu açıktır."
+     ],
+     "ornek": "Kınama cezası 4 Mayıs'ta tebliğ edildi. İtiraz 11 Mayıs'a kadar disiplin kuruluna yapılır.",
+     "dikkat": "Savunma süresi en az yedi gündür ve uzatılabilir; itiraz süresi tam yedi gündür."
+    },
+    {
+     "b": "Cezanın dosyadan silinmesi",
+     "m": [
+      "132",
+      "133"
+     ],
+     "p": [
+      "Disiplin cezası ömür boyu taşınmaz. Uyarma ve kınamada beş, aylıktan kesme ve kademe durdurmada on yıl geçince memur silinmesini isteyebilir. Süre cezanın uygulanmasından başlar.",
+      "Silinme kendiliğinden olmaz: memur atamaya yetkili amire başvurur ve bu süredeki davranışları değerlendirilir. Kademe durdurmada disiplin kurulunun görüşü de alınır. Çıkarma cezası bu yolun dışındadır.",
+      "Silinme süresini, üst kadroya atanma engeliyle karıştırma. Aylıktan kesmede engel beş yıl, silinme on yıldır."
+     ],
+     "ornek": "Aylıktan kesme cezası uygulanan memur altı yıl sonra daire başkanlığı için engelini aşmıştır, ama cezanın silinmesini istemek için dört yıl daha bekler."
+    },
+    {
+     "b": "Görevden uzaklaştırma",
+     "m": [
+      "137",
+      "138",
+      "139",
+      "141",
+      "145"
+     ],
+     "p": [
+      "Bu bir ceza değil, görevi başında kalması sakıncalı görülen memur için geçici tedbirdir. Soruşturmanın her aşamasında alınabilir.",
+      "Yetkili dört kişidir: atamaya yetkili amir, bakanlık ve genel müdürlük müfettişleri, illerde vali, ilçelerde kaymakam. Kaymakam, ilçe idare şube başkanı için valinin onayını alır.",
+      "Tedbirin kötüye kullanılmaması için süreler kısadır. On iş günü içinde soruşturma başlamalıdır. Disiplin soruşturmasında tedbir en çok üç ay sürer; karar çıkmazsa memur görevine başlatılır. Ceza kovuşturmasında sabit üst süre yoktur, durum iki ayda bir incelenir.",
+      "Memur bu sürede aylığının üçte ikisini alır. Kanunun saydığı lehe sonuçlar gerçekleşirse kesilen üçte bir geri ödenir."
+     ],
+     "ornek": "Aylığı 45.000 lira kabul edilen memur üç ay görevden uzak kaldı. Ayda 30.000 lira aldı. Sonuç lehine olursa ayda 15.000 liradan toplam 45.000 lira kendisine ödenir.",
+     "dikkat": "Üç ay disiplin soruşturması, iki ayda bir inceleme ceza kovuşturması içindir."
+    }
+   ],
    "temel": [
     "Disiplin işlemi bir yolculuktur: fiil öğrenilir, soruşturma başlar, savunma alınır, ceza verilir, itiraz edilir, yıllar sonra ceza dosyadan silinir. Her durağın bir saati vardır.",
     "Hafif üç cezayı amir tek başına verir. Kademe durdurmada disiplin kurulu karar verir, atamaya yetkili amir uygular. Çıkarmaya ise yüksek disiplin kurulu karar verir.",
@@ -1184,8 +1569,12 @@
   {
    "id": "izin",
    "ad": "İzinler ve memurluktan çekilme",
-   "dk": 25,
+   "dk": 30,
    "maddeler": [
+    "77",
+    "78",
+    "81",
+    "83",
     "94",
     "95",
     "96",
@@ -1197,6 +1586,93 @@
     "108"
    ],
    "amac": "Yıllık, mazeret, hastalık ve aylıksız izin sürelerini birbirine karıştırmadan bilmek; çekilme biçiminin memurluğa dönüşü nasıl etkilediğini açıklamak. 104’üncü madde 2026’da değişti, eski kaynaklardaki süreler geçerli değildir.",
+   "anlatim": [
+    {
+     "b": "Yıllık izin: hesap ve devir",
+     "m": [
+      "102",
+      "103"
+     ],
+     "p": [
+      "Hizmeti bir yıldan on yıla kadar olan yirmi, on yıldan fazla olan otuz gün izin kullanır. Tam on yıl ilk gruptadır. Zorunlu hâlde yol için gidiş ve dönüşe en çok ikişer gün eklenebilir.",
+      "İznin zamanını amir uygun bulur; toptan ya da parça parça kullanılabilir. Birbirini izleyen iki yılın izni birleştirilebilir. İçinde bulunulan yıl ve ondan önceki yıl dışında kalan izinler düşer."
+     ],
+     "ornek": "Memurun 2024, 2025 ve 2026 yıllarından kullanılmamış izni var. 2026 yılında, 2026 ve 2025 izinlerini kullanabilir; 2024 izni düşmüştür.",
+     "dikkat": "“On yıl dahil” sözü sorulur: on yılı tam dolduran yirmi gün alır, otuz değil."
+    },
+    {
+     "b": "Doğum ve ebeveynlik izinleri",
+     "m": [
+      "104",
+      "108"
+     ],
+     "p": [
+      "Analık izni doğumdan önce sekiz, sonra on altı, toplam yirmi dört haftadır. Çoğul gebelikte doğum öncesine iki hafta eklenir. Sağlığı uygun olan kadın memur raporla, doğumdan önceki iki haftaya kadar çalışabilir; çalıştığı süre doğum sonrasına aktarılır, yanmaz.",
+      "Sonra süt izni gelir: ilk altı ay günde üç saat, ikinci altı ay günde bir buçuk saat. Hangi saatlerde kullanılacağını kadın memur seçer. İstenirse süt izni yerine yarım gün çalışma da vardır: birinci doğumda iki, ikincide dört, sonrakilerde altı ay.",
+      "Babanın izni on gündür. Doğum yapan memur analık izninin, eşi doğum yapan memur doğumun ardından yirmi dört aya kadar aylıksız izin alabilir."
+     ],
+     "ornek": "Tekil gebelikte memur, raporla doğuma üç hafta kalana kadar çalıştı. Doğum öncesi sekiz haftanın beşinde çalışmış oldu; doğum sonrası izni on altı değil yirmi bir hafta olur.",
+     "dikkat": "Eski kitaplarda on altı haftalık toplam süre görebilirsin. Yürürlükteki toplam yirmi dört haftadır."
+    },
+    {
+     "b": "Evlenme, ölüm ve öbür mazeretler",
+     "m": [
+      "104"
+     ],
+     "p": [
+      "Kanun bazı olaylarda amire takdir bırakmaz, memur isterse izin verilir. Kendisinin ya da çocuğunun evlenmesinde ve eşinin, çocuğunun, kendisinin veya eşinin ana, baba ve kardeşinin ölümünde bu süre yedi gündür.",
+      "Bunların dışındaki mazeretlerde on gün izin verilebilir; karar yetkili amirindir ve birim amirinin olumlu görüşü aranır. Zorunluluk varsa ikinci bir on gün daha verilebilir, ama bu ikincisi yıllık izinden düşülür. Öğretmenlere ikinci on gün verilmez.",
+      "En az yüzde yetmiş engelli ya da süreğen hastalığı olan çocuğun hastalanmasında, ana veya babadan yalnız biri yılda on güne kadar izin alır."
+     ],
+     "ornek": "Memurun eşinin kardeşi öldü. İstek üzerine yedi gün izin verilir. Memurun amcası ölseydi listede olmadığı için takdire bağlı mazeret izni istenirdi."
+    },
+    {
+     "b": "Hastalık ve refakat izni",
+     "m": [
+      "105",
+      "108"
+     ],
+     "p": [
+      "Kanser, verem ve akıl hastalığı gibi uzun tedavi isteyen hastalıkta on sekiz aya, öbür hastalıklarda on iki aya kadar izin verilir. Aylık ve özlük hakları korunur. Hastalık sürerse bu süreler bir kez daha aynı uzunlukta uzatılır; yine iyileşmeyen memura emeklilik hükümleri uygulanır.",
+      "Görevi sırasında veya görevinden dolayı kazaya ya da saldırıya uğrayan, meslek hastalığına tutulan memurda süre sınırı yoktur; iyileşinceye kadar izinli sayılır.",
+      "Yakınına refakat edecek memura sağlık kurulu raporuyla üç ay izin verilir, bir katına kadar uzatılabilir. Bundan sonra on sekiz aya kadar aylıksız izin istenebilir."
+     ],
+     "ornek": "Memur babasına refakat için üç ay izin aldı, sonra üç ay daha uzatıldı. Daha fazlası gerekiyorsa aylıksız izin yolu kalır.",
+     "dikkat": "Refakatte aylık korunan süre en çok altı aydır; on sekiz ay aylıksızdır."
+    },
+    {
+     "b": "Aylıksız izinler ve göreve dönüş",
+     "m": [
+      "108",
+      "77",
+      "78",
+      "81",
+      "83"
+     ],
+     "p": [
+      "Beş hizmet yılını dolduran memur, bütün memuriyeti boyunca en çok iki defada, toplam bir yıla kadar aylıksız izin alabilir. Kanun bunun için özel bir mazeret saymaz; izni verip vermemek idarenin takdirindedir.",
+      "Yurt dışında görev için süreler daha uzundur: yabancı ülkenin resmî kurumunda on, uluslararası kuruluşta yirmi bir yıla kadar. Bilgisini artırmak için yurt dışına gönderilene iki yıl verilir, gerekirse bir kat uzatılır.",
+      "Mazeret erken biterse on gün içinde dönülür; dönmeyen çekilmiş sayılır. Muvazzaf askerlikten dönen memur terhisten sonra otuz gün içinde başvurur, kurum da otuz gün içinde göreve başlatır."
+     ],
+     "ornek": "On yıllık memur daha önce yedi ay aylıksız izin kullandı. İkinci ve son defada en çok beş ay daha alabilir."
+    },
+    {
+     "b": "Çekilme: kapıyı nasıl kapattığın önemlidir",
+     "m": [
+      "94",
+      "95",
+      "96",
+      "97"
+     ],
+     "p": [
+      "Memur yazılı başvuruyla çekilmek isteyebilir. Yerine atanan gelene ya da isteği kabul edilene kadar görevini sürdürür. Bir ay içinde kimse gelmez veya vekil atanmazsa üstüne haber vererek ayrılabilir.",
+      "İzinsiz ve mazeretsiz görev terki kesintisiz on gün sürerse yazı aranmadan çekilme isteği sayılır.",
+      "Yeniden memur olmak için beklenecek süre, ayrılış biçimine göre artar: usulüne uygun ayrılan altı ay, çekilmiş sayılan ya da beklemeden giden bir yıl, devir teslimi bitirmeden giden üç yıl. Olağanüstü hâl, seferberlik, savaş veya afet bölgesinde kurala uymadan bırakan hiçbir surette dönemez."
+     ],
+     "ornek": "Ambar sorumlusu, sayımı ve teslimi bitirmeden ayrıldı. Bekleme süresi altı ay ya da bir yıl değil, üç yıldır.",
+     "dikkat": "Süreyi hizmet yılı değil, ayrılış biçimi belirler."
+    }
+   ],
    "temel": [
     "İzinleri dört rafa koy: dinlenmek için yıllık izin, olay için mazeret izni, sağlık için hastalık izni, uzun ayrılık için aylıksız izin.",
     "Yıllık izin hizmet süresine bakar: on yıla kadar (on yıl dahil) 20 gün, sonrası 30 gün.",

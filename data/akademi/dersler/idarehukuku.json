@@ -1,0 +1,478 @@
+{
+ "id": "idarehukuku",
+ "ad": "İdare Hukuku (Anayasa’daki temel ilkeler)",
+ "kisa": "İdare Hukuku",
+ "belge": "1.5.2709",
+ "aciklama": "İdarenin kuruluşu, denetimi ve sorumluluğu; Anayasa’daki temel kurallarla.",
+ "konular": [
+  {
+   "id": "teskilat",
+   "ad": "İdarenin kuruluşu",
+   "dk": 18,
+   "maddeler": [
+    "123",
+    "124",
+    "126",
+    "127",
+    "135"
+   ],
+   "amac": "Merkezden ve yerinden yönetimi, yetki genişliğini ve idari vesayeti birbirinden ayırmak.",
+   "anlatim": [
+    {
+     "b": "İdarenin bütünlüğü",
+     "m": [
+      "123"
+     ],
+     "p": [
+      "Türkiye’de çok sayıda idare vardır, ama hepsi aynı bütünün parçasıdır. Kuruluşları merkezden ve yerinden yönetim esaslarına dayanır.",
+      "Yeni bir kamu tüzel kişisi ancak kanunla ya da Cumhurbaşkanlığı kararnamesiyle doğar."
+     ]
+    },
+    {
+     "b": "Merkezden yönetim ve yetki genişliği",
+     "m": [
+      "126"
+     ],
+     "p": [
+      "Merkez bütün kararları başkentten verirse hizmet yavaşlar. Bu nedenle vali, merkez adına kendi ilinde bazı kararları alabilir. Buna yetki genişliği denir."
+     ],
+     "ornek": "Vali, merkeze sormadan ilde yetkisi içindeki bir kararı alır; karar yine Devlet tüzel kişiliği adınadır.",
+     "dikkat": "Yetki genişliği yeni bir tüzel kişi yaratmaz."
+    },
+    {
+     "b": "Yerinden yönetim",
+     "m": [
+      "127"
+     ],
+     "p": [
+      "Belediye, köy ve il özel idaresi kendi seçilmiş organlarıyla yönetilir ve ayrı tüzel kişiliğe sahiptir. Seçimleri beş yılda bir yapılır."
+     ]
+    },
+    {
+     "b": "Hiyerarşi ve vesayet",
+     "m": [
+      "127"
+     ],
+     "p": [
+      "Hiyerarşi aynı kurumun içindeki üst–ast ilişkisidir. İdari vesayet ise merkezin ayrı tüzel kişiler üzerindeki denetimidir ve kanunun gösterdiği sınırlar içinde kalır."
+     ],
+     "ornek": "Gümrük müdürü, şefinin işlemini düzeltebilir: hiyerarşi. Merkezi idare belediyenin kararını ancak kanunun tanıdığı yolla denetler: vesayet."
+    },
+    {
+     "b": "Yönetmelik",
+     "m": [
+      "124"
+     ],
+     "p": [
+      "Cumhurbaşkanı, bakanlıklar ve kamu tüzel kişileri görev alanlarına giren kanun ve kararnamelerin uygulanmasını sağlamak için yönetmelik çıkarabilir. Yönetmelik üst metne aykırı olamaz."
+     ]
+    }
+   ],
+   "temel": [
+    "İdare kuruluş ve görevleriyle bir bütündür.",
+    "Merkezden yönetim ile yerinden yönetim birlikte uygulanır.",
+    "Kamu tüzel kişiliği kanunla veya Cumhurbaşkanlığı kararnamesiyle kurulur."
+   ],
+   "sinav": [
+    "İllerin idaresi yetki genişliğine dayanır (126).",
+    "Mahalli idareler il, belediye ve köy tüzel kişilikleridir (127).",
+    "Merkezin mahalli idareler üzerindeki denetimi idari vesayettir (127).",
+    "Yönetmeliği Cumhurbaşkanı, bakanlıklar ve kamu tüzel kişileri çıkarabilir (124).",
+    "Yönetmelik, kanunlara ve Cumhurbaşkanlığı kararnamelerine aykırı olamaz (124)."
+   ],
+   "analiz": [
+    {
+     "m": "126",
+     "p": "Yetki genişliğinde vali merkez adına karar verir; ayrı bir tüzel kişi değildir. Bu yüzden yetki genişliği merkezden yönetimin yumuşatılmış biçimidir."
+    },
+    {
+     "m": "127",
+     "p": "Vesayet sınırsız bir emir yetkisi değildir. Kanunda gösterilen esas ve usuller içinde kullanılır."
+    },
+    {
+     "m": "127",
+     "p": "Hiyerarşi aynı tüzel kişinin içinde üst ile ast arasındadır. Vesayet ise merkez ile ayrı tüzel kişiler arasındadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hiyerarşi mi, vesayet mi?",
+     "basliklar": [
+      "İlişki",
+      "Örnek"
+     ],
+     "satirlar": [
+      [
+       "Hiyerarşi",
+       "Bölge müdürü ile gümrük müdürü"
+      ],
+      [
+       "İdari vesayet",
+       "Merkezi idare ile belediye"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim, neye dayanır?",
+     "basliklar": [
+      "Birim",
+      "Dayandığı ilke"
+     ],
+     "satirlar": [
+      [
+       "İl idaresi",
+       "Yetki genişliği"
+      ],
+      [
+       "Belediye",
+       "Yerinden yönetim"
+      ],
+      [
+       "Bakanlık",
+       "Merkezden yönetim"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "123",
+     "f": "",
+     "alinti": "İdare, kuruluş ve görevleriyle bir bütündür ve kanunla düzenlenir",
+     "anlam": "Bütünlük."
+    },
+    {
+     "m": "126",
+     "f": "",
+     "alinti": "İllerin idaresi yetki genişliği esasına dayanır",
+     "anlam": "Yetki genişliği."
+    },
+    {
+     "m": "127",
+     "f": "",
+     "alinti": "idari vesayet yetkisine sahiptir",
+     "anlam": "Vesayet."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "idarehukuku-teskilat-k1",
+     "deste": "kavram",
+     "on": "Merkezin mahalli idareler üzerindeki denetim yetkisi?",
+     "arka": "İdari vesayet",
+     "m": "127"
+    },
+    {
+     "id": "idarehukuku-teskilat-k2",
+     "deste": "kavram",
+     "on": "İllerin idaresi hangi esasa dayanır?",
+     "arka": "Yetki genişliği",
+     "m": "126"
+    },
+    {
+     "id": "idarehukuku-teskilat-k3",
+     "deste": "kavram",
+     "on": "Kamu tüzel kişiliği neyle kurulur?",
+     "arka": "Kanun veya Cumhurbaşkanlığı kararnamesi",
+     "m": "123"
+    },
+    {
+     "id": "idarehukuku-teskilat-k4",
+     "deste": "makam",
+     "on": "Kimler yönetmelik çıkarabilir?",
+     "arka": "Cumhurbaşkanı, bakanlıklar, kamu tüzel kişileri",
+     "m": "124"
+    },
+    {
+     "id": "idarehukuku-teskilat-k5",
+     "deste": "sure",
+     "on": "Mahalli idare seçimleri kaç yılda birdir?",
+     "arka": "Beş",
+     "m": "127"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "İdarenin yapısı",
+    "gruplar": [
+     {
+      "ad": "Merkezden yönetim",
+      "ogeler": [
+       {
+        "ad": "Başkent teşkilatı",
+        "ayrinti": "Cumhurbaşkanlığı, bakanlıklar"
+       },
+       {
+        "ad": "İl idaresi",
+        "ayrinti": "Yetki genişliği"
+       }
+      ]
+     },
+     {
+      "ad": "Yerinden yönetim",
+      "ogeler": [
+       {
+        "ad": "Mahalli idareler",
+        "ayrinti": "İl özel idaresi, belediye, köy"
+       },
+       {
+        "ad": "Öbür kamu tüzel kişileri",
+        "ayrinti": "Örneğin üniversiteler"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Aynı evin içi hiyerarşi, ayrı evler arası vesayet."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Yönetmelikte üç yetkili: Cumhurbaşkanı, bakanlık, kamu tüzel kişisi."
+    }
+   ],
+   "tuzak": [
+    "Yetki genişliği ile yerinden yönetim aynı şey değildir; ilki merkezin parçasıdır.",
+    "Vesayet kanunla çizilen sınırlar içindedir.",
+    "Her yönetmelik Resmî Gazete’de yayımlanmaz; hangilerinin yayımlanacağını kanun gösterir."
+   ]
+  },
+  {
+   "id": "denetim",
+   "ad": "Yargısal denetim, kamu görevlileri ve sorumluluk",
+   "dk": 20,
+   "maddeler": [
+    "40",
+    "125",
+    "128",
+    "129",
+    "137"
+   ],
+   "amac": "İdarenin denetlenmesini, kanunsuz emri ve zararın ödenmesini bilmek.",
+   "anlatim": [
+    {
+     "b": "Yargı yolu",
+     "m": [
+      "125"
+     ],
+     "p": [
+      "İdarenin yaptığı işlem ve eylem mahkemede denetlenebilir. Dava süresi, kararın ilgiliye yazılı olarak bildirildiği tarihten başlar."
+     ],
+     "dikkat": "Kararı kulaktan duymak süreyi başlatmaz; Anayasa yazılı bildirimi esas alır."
+    },
+    {
+     "b": "Yürütmenin durdurulması",
+     "m": [
+      "125"
+     ],
+     "p": [
+      "Dava açmak işlemi kendiliğinden durdurmaz. Mahkeme, telafisi güç veya imkânsız zarar ve açık hukuka aykırılık birlikte varsa gerekçe göstererek yürütmeyi durdurabilir."
+     ],
+     "ornek": "Tarihî bir yapının yıkım kararı uygulanırsa zarar geri döndürülemez; karar açıkça hukuka da aykırıysa iki şart birlikte vardır."
+    },
+    {
+     "b": "Kamu görevlileri",
+     "m": [
+      "128",
+      "129"
+     ],
+     "p": [
+      "Kamu hizmetinin asli ve sürekli işleri memurlar ve öbür kamu görevlilerince yürütülür. Nitelikleri, hakları ve yükümlülükleri kanunla düzenlenir.",
+      "Memur hakkında işlediği iddia edilen suçtan dolayı kovuşturma açılması, kanundaki istisnalar dışında idari merciin iznine bağlıdır."
+     ]
+    },
+    {
+     "b": "Kanunsuz emir",
+     "m": [
+      "137"
+     ],
+     "p": [
+      "Üstünden aldığı emri mevzuata aykırı bulan görevli onu uygulamaz ve aykırılığı emri verene bildirir. Üst ısrar edip emri yazıyla yenilerse görevli uygular ve sorumlu olmaz.",
+      "Konusu suç olan emir ise yazılı bile olsa uygulanmaz."
+     ],
+     "ornek": "Amir, eksik belgeli eşyanın teslimini yazıyla yenilerse aykırılığı bildirmiş memur ayrı durumdadır; ama rüşvet karşılığı işlem yaptırma emri yazılı da olsa yerine getirilemez."
+    },
+    {
+     "b": "Zararın ödenmesi",
+     "m": [
+      "40",
+      "125"
+     ],
+     "p": [
+      "İdare kendi eylem ve işlemlerinden doğan zararı öder. Resmî görevlinin haksız işlemi nedeniyle Devletin ödediği tazminat için sorumlu görevliye rücu edilebilir."
+     ]
+    }
+   ],
+   "temel": [
+    "İdarenin her türlü eylem ve işlemine karşı yargı yolu açıktır.",
+    "İdare, eylem ve işlemlerinden doğan zararı öder.",
+    "Kamu hizmetinin asli ve sürekli görevlerini memurlar ve öbür kamu görevlileri yürütür."
+   ],
+   "sinav": [
+    "Dava süresi yazılı bildirimle başlar (125).",
+    "Yürütmenin durdurulması için iki şart birlikte aranır (125).",
+    "Yazıyla yenilenen aykırı emir yerine getirilir, uygulayan sorumlu olmaz (137).",
+    "Konusu suç olan emir hiçbir şekilde yerine getirilmez (137).",
+    "Memur hakkında ceza kovuşturması kural olarak idari merciin iznine bağlıdır (129)."
+   ],
+   "analiz": [
+    {
+     "m": "125",
+     "p": "Telafisi güç zarar tek başına yetmez; işlem açıkça hukuka da aykırı olmalıdır. İki şarttan biri eksikse yürütme durdurulmaz."
+    },
+    {
+     "m": "137",
+     "p": "Memur aykırılığı görünce susmaz, emri verene bildirir. Üst ısrar eder ve emri yazıyla yenilerse sorumluluk emri verene geçer."
+    },
+    {
+     "m": "40",
+     "p": "İdare haksız işlemden doğan zararı öder, sonra sorumlu görevliye dönebilir. Buna rücu denir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kanunsuz emir",
+     "basliklar": [
+      "Emir",
+      "Ne yapılır?"
+     ],
+     "satirlar": [
+      [
+       "Mevzuata aykırı, ilk kez verilmiş",
+       "Yerine getirilmez, emri verene bildirilir"
+      ],
+      [
+       "Aykırı, yazıyla yenilenmiş",
+       "Yerine getirilir, uygulayan sorumlu olmaz"
+      ],
+      [
+       "Konusu suç",
+       "Hiçbir şekilde yerine getirilmez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "125",
+     "f": "",
+     "alinti": "şartlarının birlikte gerçekleşmesi durumunda gerekçe gösterilerek yürütmenin durdurulmasına",
+     "anlam": "İki şart."
+    },
+    {
+     "m": "125",
+     "f": "",
+     "alinti": "kendi eylem ve işlemlerinden doğan zararı ödemekle yükümlüdür",
+     "anlam": "Sorumluluk."
+    },
+    {
+     "m": "137",
+     "f": "",
+     "alinti": "Konusu suç teşkil eden emir, hiçbir suretle yerine getirilmez",
+     "anlam": "Suç olan emir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "idarehukuku-denetim-k1",
+     "deste": "kavram",
+     "on": "İdari davada süre neyle başlar?",
+     "arka": "Yazılı bildirimle",
+     "m": "125"
+    },
+    {
+     "id": "idarehukuku-denetim-k2",
+     "deste": "sayi",
+     "on": "Yürütmenin durdurulması için kaç şart birlikte aranır?",
+     "arka": "İki",
+     "m": "125"
+    },
+    {
+     "id": "idarehukuku-denetim-k3",
+     "deste": "kavram",
+     "on": "Yazıyla yenilenen aykırı emri uygulayan sorumlu mudur?",
+     "arka": "Hayır, konusu suç değilse",
+     "m": "137"
+    },
+    {
+     "id": "idarehukuku-denetim-k4",
+     "deste": "kavram",
+     "on": "İdarenin ödediği zararı sorumlu görevliden istemesi?",
+     "arka": "Rücu",
+     "m": "40"
+    },
+    {
+     "id": "idarehukuku-denetim-k5",
+     "deste": "makam",
+     "on": "Asli ve sürekli görevleri kim yürütür?",
+     "arka": "Memurlar ve diğer kamu görevlileri",
+     "m": "128"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Aykırı emir aldım, ne yapmalıyım?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Emrin konusu suç mu?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ],
+      "m": "137"
+     },
+     "b": {
+      "sonuc": "Hiçbir şekilde yerine getirme",
+      "m": "137"
+     },
+     "c": {
+      "soru": "Aykırılığı bildirdin; üst emri yazıyla yeniledi mi?",
+      "secenek": [
+       [
+        "Hayır",
+        "d"
+       ],
+       [
+        "Evet",
+        "e"
+       ]
+      ],
+      "m": "137"
+     },
+     "d": {
+      "sonuc": "Yerine getirme",
+      "m": "137"
+     },
+     "e": {
+      "sonuc": "Yerine getir; sorumlu olmazsın",
+      "m": "137"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Zor zarar ve açık aykırılık el ele verirse yürütme durur."
+    },
+    {
+     "tip": "sayı",
+     "metin": "İki şart birlikte: telafisi güç zarar, açık hukuka aykırılık."
+    }
+   ],
+   "tuzak": [
+    "Sözlü ısrar yetmez; emrin yazıyla yenilenmesi gerekir.",
+    "Konusu suç olan emirde yazı da memuru kurtarmaz.",
+    "Yürütmenin durdurulmasında şartlardan birinin varlığı yetmez."
+   ]
+  }
+ ]
+}

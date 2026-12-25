@@ -47,3 +47,11 @@ test('serbest metindeki atıflar bağlanır; belgesi belli olmayan atıf bağlan
   for (const r of ['KKDF:m.4', 'KDVK:m.1', 'OTV:m.12/2-b', 'KDV:m.21', 'TRT:m.4/a']) assert.ok(await maddeMetni(r), r);
   assert.equal((await maddeMetni('OTV:m.12/2-b')).fikra, 2);
 });
+
+test('fıkra ve bent atfında yalnız o bent, giriş sözüyle ayrılır; metin içindeki “(a) bendi” bent başı sayılmaz', async () => {
+  const l = (await maddeMetni('kanun:m.177/1-l')).bent;
+  assert.match(l.giris, /Bu Kanunun;$/); assert.match(l.metin, /^l\) .*üçüncü fıkrası/); assert.doesNotMatch(l.metin, / m\) Diğer/);
+  assert.match((await maddeMetni('kanun:m.235/1-a')).bent.metin, /dört katı idari para cezası verilir\.$/);
+  assert.match((await maddeMetni('K32:m.3/d')).bent.metin, /185\.000 TL/);
+  assert.equal((await maddeMetni('kanun:m.235/3')).bent, null);
+});

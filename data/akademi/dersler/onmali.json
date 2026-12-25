@@ -1,0 +1,523 @@
+{
+ "id": "onmali",
+ "ad": "Kamu Ön Mali Kontrol Yönetmeliği",
+ "kisa": "Ön Mali Kontrol",
+ "belge": "7.5.42319",
+ "aciklama": "Ön mali kontrolün niteliği, süreci, görevler ayrılığı ve kontrole giren işlemlerin süreleri.",
+ "konular": [
+  {
+   "id": "nitelik",
+   "ad": "Ön mali kontrolün niteliği ve süreci",
+   "dk": 20,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "25",
+    "26"
+   ],
+   "amac": "Ön mali kontrolün kimlerce, nasıl yapıldığını ve görüşün bağlayıcı olup olmadığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Nedir, kim yapar?",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "İdarenin gelir, gider, varlık ve yükümlülük işlemleri bütçeye, ödeneğe ve mevzuata uygunluk yönünden önceden kontrol edilir.",
+      "Kontrolü harcama birimleri ile mali hizmetler birimi yapar. Kaynakların verimli kullanılıp kullanılmadığına harcama birimi de bakar."
+     ],
+     "dikkat": "Düzenleyici ve denetleyici kurumlar bu Yönetmeliğin kapsamı dışındadır."
+    },
+    {
+     "b": "Görüşün değeri",
+     "m": [
+      "5",
+      "25"
+     ],
+     "p": [
+      "Görüş uyarıdır, emir değildir. Harcama yetkilisi olumsuz görüşe rağmen işlemi yapabilir; bu durumda gerekçesini yazar.",
+      "Böyle işlemlerin kaydı tutulur, her ay üst yöneticiye bildirilir ve denetçilere sunulur."
+     ],
+     "ornek": "Olumsuz görüş verilen bir satın almayı yapmak isteyen harcama yetkilisi, gerekçeli yazıyı ödeme emrine ekler."
+    },
+    {
+     "b": "Harcama biriminde",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Her görevli, kendi işleminden önceki işlemi de kontrol eder. Buna süreç kontrolü denir.",
+      "Ödeme emrini düzenleyen gerçekleştirme görevlisi, kontrol sonunda belgeye uygunluk şerhi düşer ve kontrol listesini ekler."
+     ]
+    },
+    {
+     "b": "Mali hizmetler biriminde",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Belgeler harcama yetkilisi imzalamadan önce gelir. Birim, görüş yazısını kontrol listesiyle birlikte gönderir.",
+      "Düzeltilebilecek eksik varsa, düzeltilmesi şartıyla uygun görüş verilebilir."
+     ]
+    },
+    {
+     "b": "Görevler ayrılığı",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Harcama yetkilisi ile muhasebe yetkilisi aynı kişide birleşemez.",
+      "Kontrolü yapan kişi kontrol edeceği işi hazırlayamaz, ihale ve kabul komisyonlarında yer alamaz."
+     ],
+     "ornek": "Sözleşme tasarısını kontrol edecek uzman, o ihalenin komisyonunda üye olamaz."
+    }
+   ],
+   "temel": [
+    "Ön mali kontrol, para harcanmadan önce yapılan kontroldür.",
+    "İki yerde yapılır: harcama birimi ve mali hizmetler birimi.",
+    "Sonucu öneri niteliğindedir."
+   ],
+   "sinav": [
+    "Görüş danışma ve önleyici niteliktedir, bağlamaz (m.5).",
+    "Uygun görüş alınmış olması sorumluluğu kaldırmaz (m.5).",
+    "Uygun görülmeyen işlem uygulanacaksa harcama yetkilisi gerekçesini yazar (m.5).",
+    "Harcama biriminde süreç kontrolü yapılır (m.6).",
+    "Ödeme emrine “Kontrol edilmiş ve uygun görülmüştür” yazılır (m.6).",
+    "Harcama yetkilisi ile muhasebe yetkilisi aynı kişi olamaz (m.9).",
+    "Uygun görülmediği hâlde yapılan işlemler her ay üst yöneticiye bildirilir (m.25)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Mali hizmetler birim yöneticisi aynı zamanda harcama yetkilisiyse kontrolü alt birim yöneticisi yapar."
+    },
+    {
+     "m": "9",
+     "p": "Kontrolü yapan kişi ihale ya da muayene ve kabul komisyonunda görev alamaz."
+    },
+    {
+     "m": "26",
+     "p": "Süre, evrakın girişini izleyen iş günüyle başlar. Üst yöneticinin onayıyla en çok bir katı kadar artırılabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kontrol yapan iki yer",
+     "basliklar": [
+      "Konu",
+      "Harcama birimi",
+      "Mali hizmetler birimi"
+     ],
+     "satirlar": [
+      [
+       "Kim?",
+       "Gerçekleştirme görevlisi",
+       "Birim yöneticisi"
+      ],
+      [
+       "Ne zaman?",
+       "İşlemler yürürken",
+       "Harcama yetkilisi imzalamadan önce"
+      ],
+      [
+       "Sonuç",
+       "Ödeme emrine şerh",
+       "Görüş yazısı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "danışma ve önleyici niteliği haiz olup",
+     "anlam": "Nitelik."
+    },
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "sorumluluğunu ortadan kaldırmaz",
+     "anlam": "Sorumluluk."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "Harcama yetkilisi ile muhasebe yetkilisi görevi aynı kişide birleşemez",
+     "anlam": "Ayrılık."
+    },
+    {
+     "m": "25",
+     "f": "1",
+     "alinti": "aylık dönemler itibarıyla üst yöneticiye bildirilir",
+     "anlam": "Bildirim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "onmali-nitelik-k1",
+     "deste": "kavram",
+     "on": "Ön mali kontrol görüşü bağlar mı?",
+     "arka": "Hayır",
+     "m": "5"
+    },
+    {
+     "id": "onmali-nitelik-k2",
+     "deste": "kavram",
+     "on": "Harcama biriminde hangi kontrol yapılır?",
+     "arka": "Süreç kontrolü",
+     "m": "6"
+    },
+    {
+     "id": "onmali-nitelik-k3",
+     "deste": "sure",
+     "on": "Aykırı işlemler hangi aralıkla üst yöneticiye bildirilir?",
+     "arka": "Aylık",
+     "m": "25"
+    },
+    {
+     "id": "onmali-nitelik-k4",
+     "deste": "makam",
+     "on": "Mali hizmetler biriminde kontrol yetkisi kimindir?",
+     "arka": "Birim yöneticisinin",
+     "m": "8"
+    },
+    {
+     "id": "onmali-nitelik-k5",
+     "deste": "kavram",
+     "on": "Kontrol eden ihale komisyonu üyesi olabilir mi?",
+     "arka": "Hayır",
+     "m": "9"
+    },
+    {
+     "id": "onmali-nitelik-k6",
+     "deste": "sure",
+     "on": "Kontrol süresi ne kadar artırılabilir?",
+     "arka": "En çok bir katı kadar",
+     "m": "26"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Harcamadan önceki kontrol",
+    "adimlar": [
+     {
+      "ad": "Hazırlık",
+      "ayrinti": "Harcama birimi süreç kontrolüyle belgeyi hazırlar."
+     },
+     {
+      "ad": "Gönderme",
+      "ayrinti": "İmzadan önce mali hizmetler birimine gider."
+     },
+     {
+      "ad": "Kontrol",
+      "ayrinti": "Bütçe, ödenek ve mevzuata bakılır."
+     },
+     {
+      "ad": "Görüş yazısı",
+      "ayrinti": "Uygun ya da nedenleriyle uygun değil."
+     },
+     {
+      "ad": "Karar",
+      "ayrinti": "Harcama yetkilisi uygular ya da gerekçe yazar."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kontrol uyarır, karar harcama yetkilisinindir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Paraya karar veren kasayı tutmaz."
+    }
+   ],
+   "tuzak": [
+    "“Uygun değildir” görüşü işlemi kendiliğinden durdurmaz.",
+    "Uygun görüş, harcama yetkilisini sorumluluktan kurtarmaz."
+   ]
+  },
+  {
+   "id": "islemler",
+   "ad": "Kontrole giren işlemler ve süreler",
+   "dk": 15,
+   "maddeler": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "18",
+    "19",
+    "20",
+    "21",
+    "24",
+    "26",
+    "28"
+   ],
+   "amac": "Mali hizmetler biriminin hangi işlemleri kaç günde kontrol ettiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Sözleşme ve taahhütler",
+     "m": [
+      "10",
+      "28"
+     ],
+     "p": [
+      "Belirli tutarı aşan sözleşme tasarıları kontrole girer. Tutar mal ve hizmet ile yapım işlerinde farklıdır, her yıl güncellenir.",
+      "Kontrol en geç on iş gününde bitirilir."
+     ],
+     "dikkat": "Yönetmelikte yazan tutarlar yıl başında arttığı için sınavda güncel duyuruya bakılır."
+    },
+    {
+     "b": "Ödenek işlemleri",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Ödenek gönderme belgesi üç, aktarma iki iş gününde sonuçlandırılır.",
+      "Mali hizmetler biriminin öbür alt birimleri bunları elektronik ortamda onaylamışsa kontrol yapılmış sayılır."
+     ],
+     "ornek": "Pazartesi kayda giren aktarma isteğinde süre salı başlar, çarşamba biter."
+    },
+    {
+     "b": "Personel işlemleri",
+     "m": [
+      "13",
+      "14",
+      "16",
+      "18"
+     ],
+     "p": [
+      "Kadro cetveli, geçici işçi pozisyonu ve sözleşmeli personel sözleşmesi beş iş gününde kontrol edilir.",
+      "Seyahat kartı listesi üç iş gününde kontrol edilir."
+     ]
+    },
+    {
+     "b": "Gelir ve harcırah",
+     "m": [
+      "20",
+      "21"
+     ],
+     "p": [
+      "Devlet İhale Kanununa göre yapılan belirli tutarın üzerindeki satış ve kiralama yedi iş gününde kontrol edilir.",
+      "Yurt dışı geçici görev harcırahı için süre on iş günüdür."
+     ]
+    },
+    {
+     "b": "İdarenin kendi düzenlemesi",
+     "m": [
+      "24",
+      "26"
+     ],
+     "p": [
+      "İdare, riskli gördüğü başka işlemleri de kontrole alabilir. Düzenlemeyi üst yönetici onaylar ve yılda bir değerlendirilir.",
+      "Süreler gerekirse üst yönetici onayıyla en çok bir katı kadar artırılır."
+     ],
+     "ornek": "On iş günlük süre en çok yirmi iş gününe çıkar."
+    }
+   ],
+   "temel": [
+    "Her harcama mali hizmetler birimine gitmez.",
+    "Yönetmelik işlemleri tek tek sayar.",
+    "Her işlemin kendi kontrol süresi vardır."
+   ],
+   "sinav": [
+    "Belirli tutarı aşan taahhüt evrakı ve sözleşme tasarıları on iş gününde kontrol edilir (m.10).",
+    "Ödenek gönderme belgesi üç iş günü (m.11).",
+    "Ödenek aktarma iki iş günü (m.12).",
+    "Kadro dağılım cetveli beş iş günü (m.13).",
+    "Gelir getirici işlem yedi iş günü (m.20).",
+    "Yurt dışı geçici görev harcırahı on iş günü (m.21).",
+    "İdare başka işlemleri de kontrole alabilir (m.24)."
+   ],
+   "analiz": [
+    {
+     "m": "28",
+     "p": "Parasal sınırlar her yıl yeniden değerleme oranıyla artar ve KDV hariçtir. Bu yüzden güncel tutara ayrıca bakılır."
+    },
+    {
+     "m": "10",
+     "p": "Kamulaştırma kapsamındaki harcamaların taahhüt evrakı, tutarı ne olursa olsun kontrole girmez."
+    },
+    {
+     "m": "24",
+     "p": "İdarenin kendi düzenlemesi üst yönetici onayıyla yürürlüğe girer, on iş gününde Bakanlığa bildirilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kontrol süreleri",
+     "basliklar": [
+      "İşlem",
+      "En geç iş günü"
+     ],
+     "satirlar": [
+      [
+       "Ödenek aktarma",
+       "2"
+      ],
+      [
+       "Ödenek gönderme belgesi",
+       "3"
+      ],
+      [
+       "Seyahat kartı listesi",
+       "3"
+      ],
+      [
+       "Kadro dağılım cetveli",
+       "5"
+      ],
+      [
+       "Geçici işçi pozisyonu",
+       "5"
+      ],
+      [
+       "Sözleşmeli personel sözleşmesi",
+       "5"
+      ],
+      [
+       "Gelir getirici işlem",
+       "7"
+      ],
+      [
+       "Taahhüt evrakı ve sözleşme tasarısı",
+       "10"
+      ],
+      [
+       "Yurt dışı geçici görev harcırahı",
+       "10"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "4",
+     "alinti": "en geç on iş günü içinde sonuçlandırılır",
+     "anlam": "Taahhüt."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "en geç iki iş günü içinde sonuçlandırılır",
+     "anlam": "Aktarma."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "en geç üç iş günü içinde sonuçlandırılır",
+     "anlam": "Gönderme."
+    },
+    {
+     "m": "28",
+     "f": "2",
+     "alinti": "katma değer vergisi dâhil değildir",
+     "anlam": "KDV."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "onmali-islemler-k1",
+     "deste": "sure",
+     "on": "Ödenek aktarma kaç iş gününde kontrol edilir?",
+     "arka": "İki",
+     "m": "12"
+    },
+    {
+     "id": "onmali-islemler-k2",
+     "deste": "sure",
+     "on": "Ödenek gönderme belgesi?",
+     "arka": "Üç iş günü",
+     "m": "11"
+    },
+    {
+     "id": "onmali-islemler-k3",
+     "deste": "sure",
+     "on": "Taahhüt evrakı?",
+     "arka": "On iş günü",
+     "m": "10"
+    },
+    {
+     "id": "onmali-islemler-k4",
+     "deste": "sure",
+     "on": "Kadro dağılım cetveli?",
+     "arka": "Beş iş günü",
+     "m": "13"
+    },
+    {
+     "id": "onmali-islemler-k5",
+     "deste": "sure",
+     "on": "Gelir getirici işlem?",
+     "arka": "Yedi iş günü",
+     "m": "20"
+    },
+    {
+     "id": "onmali-islemler-k6",
+     "deste": "kavram",
+     "on": "Parasal sınıra KDV dahil midir?",
+     "arka": "Hayır",
+     "m": "28"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Süre merdiveni (iş günü)",
+    "olaylar": [
+     {
+      "ad": "Ödenek aktarma",
+      "sure": "2",
+      "ayrinti": "En kısa süre."
+     },
+     {
+      "ad": "Ödenek gönderme",
+      "sure": "3",
+      "ayrinti": "İmzadan sonra gelir."
+     },
+     {
+      "ad": "Kadro cetveli",
+      "sure": "5",
+      "ayrinti": "Pozisyonlar da dahil."
+     },
+     {
+      "ad": "Gelir getirici işlem",
+      "sure": "7",
+      "ayrinti": "Satış, kiralama, trampa."
+     },
+     {
+      "ad": "Taahhüt ve sözleşme",
+      "sure": "10",
+      "ayrinti": "En uzun süre."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 aktar, 3 gönder, 5 kadro, 7 gelir, 10 sözleşme."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İş büyüdükçe süre uzar."
+    }
+   ],
+   "tuzak": [
+    "Süreler takvim günü değil, iş günüdür.",
+    "Ödenek gönderme belgesi, öbür işlemlerin aksine harcama yetkilisi imzaladıktan sonra gönderilir."
+   ]
+  }
+ ]
+}
