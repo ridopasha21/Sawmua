@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’de günlük eşyalarla sınıflandırma
+
+- Akademi’deki Sınıflandırma Görüşleri dersine (8971 sayılı Karar) iki yeni konu eklendi: “Birlikte satılan ve eksik sunulan eşya” ile “Günlük hayattan eşyalar”. Kahveyle satılan fincan, sürprizli yumurta, demonte bisiklet, drone, bit şampuanı, termos bardak gibi 18 görüş ve 15 özgün soru var. Metinler Resmî Gazete ekinin sayfa görüntüleriyle karşılaştırıldı. Toplam 254 ders, 3.273 soru, 4.985 madde.
+
 ## 25.12.2026: Akademi’de kamu ihale derslerine 21 yeni soru
 
 - Akademi’de 4734 sayılı Kamu İhale Kanunu dersine 12, 4735 sayılı Kamu İhale Sözleşmeleri Kanunu dersine 9 özgün soru eklendi. Toplam 254 ders, 3.258 soru.
