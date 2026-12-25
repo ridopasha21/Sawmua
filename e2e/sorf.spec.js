@@ -293,7 +293,7 @@ test('Sörf: EMY oranı ve maktu tutar görünür, menşeye bağlı dipnot kesin
   await expect(satır).toContainText('DTÖ üyesi olmayan ülkeler (Azerbaycan Cumhuriyeti hariç)');
   await page.getByRole('checkbox', { name: 'Ek mali yükümlülük (EMY)' }).check();
   await expect(satır).toBeVisible();
-  await page.getByRole('checkbox', { name: 'Olası eşleşmeleri de say' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Olası eşleşmeleri de göster' }).uncheck();
   await expect(page.locator('.sorf-satir')).toHaveCount(0);
 });
 

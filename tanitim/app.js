@@ -113,7 +113,7 @@ async function btbCiz(k, gtip) {
   } catch { k.replaceChildren(el('p', 'BTB kayıtları yüklenemedi.')); }
 }
 async function notCiz(k, gtip) {
-  try { const f = await json('fasil/' + gtip.slice(0, 2) + '.json'), d = kap('details', 'btb', el('summary', gtip.slice(0, 2) + '. fasıl notlarını aç (' + f.notlar.length + ' satır)')); d.append(...f.notlar.map(n => el('p', n))); k.replaceChildren(f.notlar.length ? d : el('p', 'Bu fasılın notu yok.', 'muted')); }
+  try { const f = await json('fasil/' + gtip.slice(0, 2) + '.json'), d = kap('details', 'btb', el('summary', gtip.slice(0, 2) + '. fasıl notlarını aç (' + f.notlar.length + ' satır)')); d.append(...f.notlar.map(n => el('p', n))); k.replaceChildren(f.notlar.length ? d : el('p', 'Bu fasla ait not yok.', 'muted')); }
   catch { k.replaceChildren(el('p', 'Fasıl notları yüklenemedi.')); }
 }
 

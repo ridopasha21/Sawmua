@@ -25,12 +25,12 @@
     </div>
     <label class="sorf-pozisyon" id="pozisyon-kutu">Pozisyon<select id="pozisyon"><option value="">Fasılın tümü</option></select></label>
   </div>
-  <label class="sorf-ara">Kod öneki ya da eşya adı<input id="ara" type="search" inputmode="search" autocomplete="off" placeholder="ör. 8517 ya da cep telefonu"></label>
-  <fieldset class="sorf-onlemler"><legend>Yalnız şu önlemlerin hepsi olanlar</legend><div id="onlem-secim"></div></fieldset>
+  <label class="sorf-ara">Kodun ilk haneleri veya eşya adı<input id="ara" type="search" inputmode="search" autocomplete="off" placeholder="ör. 8517 ya da cep telefonu"></label>
+  <fieldset class="sorf-onlemler"><legend>Seçilen önlemlerin tümüyle eşleşen eşyalar</legend><div id="onlem-secim"></div></fieldset>
   <fieldset class="sorf-onlemler"><legend>Yurt dışı tarife emsalleri</legend><label class="sorf-cip"><input id="ebti-suz" type="checkbox" value="ebti" disabled aria-describedby="ebti-durum"> AB EBTI</label> <small id="ebti-durum" class="muted" role="status">AB arşivi yükleniyor…</small> <label class="sorf-cip"><input id="cross-suz" type="checkbox" value="cross" disabled aria-describedby="cross-durum"> ABD CROSS</label> <small id="cross-durum" class="muted" role="status">ABD kararları yükleniyor…</small></fieldset>
   <div class="sorf-satir1">
     <label class="sorf-vergi-suz">Vergi<select id="vergi-suz"><option value="">hepsi</option><option value="ÖTV:ozel">ÖTV özel hesap (III liste vb.)</option><option value="ÖTV:oran">ÖTV oranlı</option><option value="İGV:oran">İGV var</option><option value="KDV:secim">KDV seçimli</option><option value="GV:yok">GV kaydı yok</option></select></label>
-    <label class="sorf-kutu"><input type="checkbox" id="olasi" checked> Olası eşleşmeleri de say</label>
+    <label class="sorf-kutu"><input type="checkbox" id="olasi" checked> Olası eşleşmeleri de göster</label>
     <button type="button" id="excel" disabled>Excel olarak indir</button>
   </div>
 </section>
@@ -47,7 +47,7 @@
 <li><strong>Olası</strong> (kesik çizgili): listede bu alt pozisyondan, 2026 cetvelinde olmayan eski bir kod var; eşya tanımına göre kontrol et.</li>
 <li><strong>Kontrol et</strong>: GV kaydı bulunamadığı için ek mali yükümlülüğe bakılamadı.</li>
 <li>Vergide <strong>–</strong> uygulanmaz, <strong>kayıt yok</strong> otomatik kayıt bulunamadı demektir (sıfır sayılmaz). <strong>III liste</strong> ve <strong>özel</strong>: ÖTV özel hesapla bulunur.</li>
-<li><strong>Kültür kesintisi</strong>: 2187 sayılı Kararın 10701 değişikliği sonrası listesine göre gösterilir. Teknik özellik veya kullanım şartı varsa “olası” olarak işaretlenir; kesin liste eşleşmelerini görmek için “Olası eşleşmeleri de say” seçimini kaldır. Rozetsiz satır otomatik olarak muaf sayılmaz.</li>
+<li><strong>Kültür kesintisi</strong>: 2187 sayılı Kararın 10701 değişikliği sonrası listesine göre gösterilir. Teknik özellik veya kullanım şartı varsa “olası” olarak işaretlenir; kesin liste eşleşmelerini görmek için “Olası eşleşmeleri de göster” seçimini kaldır. Rozetsiz satır otomatik olarak muaf sayılmaz.</li>
 <li><strong>KKDF</strong>: genel vadeli ithalatta pozitif oranı doğrulanan GTİP’te görünür. Kabul kredili, vadeli akreditif ve mal mukabili ithalatta genel oran %6’dır; belgelenmiş peşin ödeme, özel rejim ve istisnalar ayrıca değerlendirilir. Üstteki KKDF filtresi yalnız bu rozeti taşıyanları gösterir. Rozetin olmaması %0 demek değildir. <a href="https://gib.gov.tr/mevzuat/kanun/502/bkk/2132" target="_blank" rel="noopener">Genel kural</a> · <a href="https://www.resmigazete.gov.tr/eskiler/2015/04/20150410-21-1.pdf" target="_blank" rel="noopener">2015/7511 istisna listesi</a>.</li>
 </ul></details>
 <footer class="footer">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir. Kurum içi veri kullanılmaz.</footer>

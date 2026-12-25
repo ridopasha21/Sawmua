@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gümrük Asistanı</title>
+<title>Alkol ve tütün vergi hesabı · sawmua</title>
 <link rel="stylesheet" href="../panel.css">
 <link rel="stylesheet" href="../style.css">
 <script type="module" src="../panel.js"></script>
@@ -55,7 +55,7 @@
 </div></div>
 <details id="special-rules" class="manual-duties" hidden><summary>Doğruladığım ÖTV oran ve tutarlarıyla hesapla</summary>
 <label class="confirm-tax"><input type="checkbox" id="special-use" name="useSpecialOtv" value="yes"> Girdiğim GTİP ve tarihte III sayılı liste koşullarını doğruladım.</label>
-<small>Bilinen ürünlerde kaynaklı oran öncelikli. Bu bölümde sistem oran önermez. <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8010">4760 m.11</a> · <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8016">4760 m.12</a></small>
+<small>Resmî kaynaktan doğrulanmış oran varsa öncelikle o uygulanır. Bu bölümde sistem oran önermez. <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8010">4760 m.11</a> · <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8016">4760 m.12</a></small>
 <div class="field-grid extra-grid" id="special-values" hidden>
 <div><label for="special-pct">Nispi oran (%)</label><input id="special-pct" name="specialPct" type="number" min="0" step="any"></div>
 <div><label for="special-min" id="special-min-label">Asgari maktu (TL/birim)</label><input id="special-min" name="specialMin" type="number" min="0" step="any"></div>
@@ -92,13 +92,13 @@
 </div>
 <details id="beer-extra" class="wide" hidden>
 <summary>İleri düzey: bira nispi ÖTV matrahı</summary>
-<label for="excise-base">Doğrulanmış ÖTV hariç ithalat KDV matrahı (TL)</label>
+<label for="excise-base">İthalatta ÖTV hariç KDV matrahı (doğrulanmış tutar, TL)</label>
 <input name="exciseBase" id="excise-base" type="number" min="0.01" step="any" disabled>
 <small>Bu matrah bilinmiyorsa boş bırakın. Yalnız ÖTV alt sınırı gösterilir.</small>
 </details></div>
 <details id="manual-duties" class="manual-duties" hidden>
 <summary>Diğer Ülkeler · GV / İGV oranını elle gir</summary>
-<small id="manual-help">Yalnız otomatik oran bulunamayan vergi için kullanılır. Boş alan hesaplanmaz. Geçerli oran sıfırsa açıkça 0 girin. Sonuçta manuel olduğu belirtilir.</small>
+<small id="manual-help">Yalnız otomatik oran bulunamayan vergi için kullanılır. Alanı boş bırakırsan bu vergi hesaplanmaz. Geçerli oran sıfırsa açıkça 0 girin. Sonuçta manuel olduğu belirtilir.</small>
 <div class="field-grid extra-grid">
 <div id="manual-gv-fields" hidden>
 <label for="manual-gv">Gümrük vergisi (GV %)</label><input id="manual-gv" name="manualGv" type="number" min="0" step="any" disabled aria-describedby="manual-help">
