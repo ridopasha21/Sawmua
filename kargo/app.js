@@ -1,4 +1,5 @@
 // Hızlı kargo: arayüz. Kurallar modules/kargo.js’te, veri data/kargo/’da. Girilen bilgiler saklanmaz ve gönderilmez.
+import { cezaKararRehberi } from '../modules/ceza-karar-rehberi.js';
 import { SON_DONEM } from '../modules/donem.js';
 import { KATMANLAR, DUZENLEMELER, KONTROL, KODLAR, CELISKILER } from '../data/kargo/mevzuat.js';
 import { ESYA } from '../data/kargo/esya.js';
@@ -290,3 +291,5 @@ $('#ara-form').addEventListener('submit', e => {
 });
 
 sekme(location.hash.slice(1));
+
+cezaKararRehberi(document.querySelector('#ceza'), 'kargo');

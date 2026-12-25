@@ -40,7 +40,7 @@ test('Yolcu muayenesi: karar ağacı, ticari mahiyet, 235/3, 5607, terk, vergi, 
   await page.click('#ticari-form button[type=submit]');
   await expect(page.locator('#ticari-sonuc .sonuc-baslik')).toHaveText(/kuvvetli/);
 
-  await page.click('#t-g2353'); await expect(page.locator('#g2353 details')).toHaveCount(12);
+  await page.click('#t-g2353'); await expect(page.locator('#g2353 details:not(.ceza-karar-rehberi)')).toHaveCount(12);
   await page.click('#t-k5607'); await page.click('[data-senaryo=D]');
   await expect(page.locator('#senaryo-sonuc')).toContainText('Cumhuriyet savcılığına');
   await page.click('[data-senaryo=C]'); await expect(page.locator('#senaryo-sonuc')).toContainText('235/3');
