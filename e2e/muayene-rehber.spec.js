@@ -37,6 +37,8 @@ test('İhracat: kod yönlendirir, eksik HİR izni kesin sonuç vermez, PDF işar
   const print = page.locator('#rehber-baski');
   await expect(print).toContainText('İnceleme gerekli');
   await expect(print).toContainText('İşaretlenmedi');
+  await expect(print).toContainText('İşlemin hukuki dayanağı');
+  await expect(print).toContainText('4458');
   await expect(print).not.toContainText('ÖRNEK_GİRDİ_GİZLİ');
   await expect(print).not.toContainText('2100:');
   await f.locator('[name="permit"]').selectOption('yes');
@@ -63,6 +65,14 @@ test('Mobil transit: mühür riski, rol, delil ve kaynak gösterilir; örnek num
   await expect(out).toContainText('Mühür');
   await expect(out).toContainText('Kap eksiği ve fazlası');
   await expect(out).toContainText('m.240/1');
+  await expect(out.locator('.rehber-checks')).toContainText('Bu, ibra değildir.');
+  await out.getByRole('button', {name:'İşlemin hukuki dayanağına git'}).click();
+  const basis = out.getByRole('heading', {name:'İşlemin hukuki dayanağı'});
+  await expect(basis).toBeFocused();
+  const card = basis.locator('..').locator('summary').filter({hasText:'Gümrük Yönetmeliği'}).first();
+  await card.click();
+  await expect(card.locator('..').getByRole('link', {name:'Resmî kaynağı aç'})).toHaveAttribute('href', /mevzuat\.gov\.tr/);
+  await expect(page).toHaveURL(/#islem$/);
   await expect(out).not.toContainText('GIZLI_EGITIM_17');
   await out.getByText('Yargısal risk', {exact:true}).click();
   await expect(out.getByRole('link', {name:/Yaptırım dayanakları/})).toHaveAttribute('href',/^\.\.\/mevzuat\//);
@@ -78,6 +88,7 @@ test('Eğitim: vaka yanıtı kullanıcı seçmeden açılmaz ve testten ayrı ka
   await scenario.getByRole('radio').first().check();
   await scenario.getByRole('button', {name:'Yanıtı değerlendir'}).click();
   await expect(scenario.getByText('En uygun yaklaşım:',{exact:false})).toBeVisible();
+  await expect(scenario.getByRole('heading',{name:'Olayın hukuki dayanağı'})).toBeVisible();
   await page.locator('#rehber-sekmeler a[href="#testler"]').click();
   const tests = page.locator('#testler');
   await tests.getByRole('button',{name:'Testi başlat'}).click();
@@ -97,4 +108,40 @@ test('Rehber mobilde ortak alt gezinmeyi ve seçili simgeyi kullanır', async ({
   await mobile.getByRole('button',{name:'Tümü'}).click();
   await mobile.locator('[data-rehber-nav=ihracat]').click();
   await expect(page.locator('#rehber-title')).toContainText('İhracat');
+});
+
+test('İhracat SSS yanıtında hukuki dayanak aynı kartta yer alır', async ({ page }) => {
+  await page.goto('/muayene-rehber/?mod=ihracat#sss');
+  const faq = page.locator('#sss-icerik > details').nth(1);
+  await faq.locator(':scope > summary').click();
+  await expect(faq.getByRole('heading', {name:'Yanıtın hukuki dayanağı'})).toBeVisible();
+  await expect(faq.locator('details > summary').first()).not.toBeEmpty();
+});
+
+test('İhracat dersinde adımlar, roller ve hukuki dayanak aynı akışta görünür', async ({ page }) => {
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto('/muayene-rehber/?mod=ihracat');
+  await expect(page.getByRole('heading',{name:'Tescil ve temsil'})).toBeVisible();
+  await page.locator('[data-lesson=dir-kapatma]').click();
+  await expect(page.getByRole('heading',{name:'Kısmi teminat iadesi'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Kim ne yapar?'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'DİR Tebliği (2006/12) m.36',exact:true})).toBeVisible();
+  await expect(page.locator('#dersler .rehber-adimlar > li')).toHaveCount(6);
+  if (process.env.REHBER_SCREENSHOTS) await page.screenshot({path:'/tmp/rehber306-ihracat.png'});
+});
+
+test('Transit kap farkında ulusal ve ortak transit mobilde ayrı adımlarda gösterilir', async ({ page }) => {
+  await page.setViewportSize({width:390,height:800});
+  await page.goto('/muayene-rehber/?mod=transit');
+  await page.locator('[data-lesson=kap-farki]').click();
+  const step = page.locator('.rehber-adimlar > li');
+  await expect(step).toHaveCount(7);
+  await expect(step.nth(4)).toContainText('Ulusal transitte kap eksiği');
+  await expect(step.nth(5)).toContainText('Ortak transitte kap eksiği');
+  await expect(step.nth(4).getByRole('link')).toHaveText('Gümrük Yönetmeliği m.239/1-a');
+  await expect(step.nth(5).getByRole('link')).toHaveText('Gümrük Yönetmeliği m.240/1-a ve b');
+  await expect(step.nth(4)).toContainText('bildirimden itibaren 28 günde');
+  await expect(step.nth(5)).toContainText('Bu, ibra değildir.');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  if (process.env.REHBER_SCREENSHOTS) { await step.first().scrollIntoViewIfNeeded(); await page.screenshot({path:'/tmp/rehber306-transit.png'}); }
 });

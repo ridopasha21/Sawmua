@@ -29,3 +29,16 @@
 #rehber-baski{display:none}
 @media(max-width:700px){.rehber-grid{grid-template-columns:1fr;gap:0}.rehber-links a{font-size:.87rem}.rehber .panel{padding:12px}.rehber-checks li{grid-template-columns:1fr}}
 @media print{.rehber>.hata-bildirme,.rehber>.no-print{display:none!important}#rehber-baski{display:block;color:#111;font:11pt/1.4 system-ui,sans-serif}#rehber-baski li{break-inside:avoid;margin-bottom:5px}#rehber-baski h2{margin-top:12px}#rehber-baski h1{font-size:20pt}}
+
+/* Rehberi soldan sağa bölmek yerine ana işlem sırasını tek sütunda okut. */
+.rehber-hizli-konular{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.rehber-hizli-konular button{white-space:normal;text-align:start;min-height:44px}
+.rehber-hizli-konular button[aria-pressed=true]{border-color:var(--gold);background:var(--gold-fill);color:var(--gold-ink)}
+.rehber ol.rehber-adimlar{list-style:none;counter-reset:adim;padding:0;display:grid;gap:8px}
+.rehber .rehber-adimlar li{counter-increment:adim;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:12px;align-items:start;margin:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--sub)}
+.rehber-adimlar li::before{content:counter(adim);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--gold-fill);color:var(--gold-ink);font-weight:750}
+.rehber .rehber-adimlar h4{margin:0 0 4px}.rehber-adimlar p{margin:0;line-height:1.5}.rehber-adimlar a{display:inline-block;margin-top:6px}
+@media(max-width:1000px){.rehber-grid{grid-template-columns:1fr;gap:0}}
+
+.rehber-adim-dayanak{border-inline-start:3px solid var(--line);padding-inline-start:10px;margin-block:8px 0;font-size:.92rem;line-height:1.5}
+.rehber-adim-dayanak p{margin:4px 0 0}.rehber-adim-dayanak a{margin:0}
