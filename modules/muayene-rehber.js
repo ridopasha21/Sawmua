@@ -19,13 +19,13 @@ const KODLAR = Object.freeze({
 export function rejimKodu(kod) { return Object.hasOwn(KODLAR, kod) ? KODLAR[kod] : null; }
 
 const AMAC = Object.freeze({
-  kesin: { lesson:'kesin', note:'Satış ve kesin çıkış için işlem açıldığında ihracat şartlarını eşya, hedef ülke ve işlem tarihinde doğrula.' },
-  dir: { lesson:'dir', note:'İthal girdiyi ilgili DİİB/Dİİ, giriş ve çıkış kalemi ile sarfiyat kayıtlarına bağla. Belge kapatma ve teminat çözümü ayrı yetkidedir.' },
-  garanti: { lesson:'hir', note:'Garanti kapsamını, bedelsizlik nedenini, tamir kaydını ve ayniyeti belgele. Ücretsiz görünen faturadan otomatik muafiyet çıkarma.' },
-  tamir: { lesson:'hir', note:'Tamir işçiliği ve parça bedellerini, ilk geçici ihracat kaydı ve seri numarasıyla karşılaştır. Genel ithalat hesabını HİR hesabı yerine kullanma.' },
-  fuar: { lesson:'gecici', note:'Aynı şekilde geri gelecek eşya için süre, ayniyet ve varsa karne kayıtlarını teyit et. Satış veya işlemenin planlandığı durum aynı akış değildir.' },
-  iade: { lesson:'geri', note:'İlk ihracat kaydı, iade nedeni ve eşyadaki değişiklikleri doğrula. Önceki ihracat avantajlarının tasfiyesi veya iadesi ayrı kontrol olabilir.' },
-  zati: { lesson:'zati-bedelsiz', note:'Şahsi/ev eşyası ile ödeme yapılmayan ihracat ayrı kavramlardır. Kişisel kullanım, miktar, eşya özelliği ve uygulanan beyan usulü doğrulanır.' },
+  kesin: { lesson:'kesin', note:'Eşya kesin ihraç edilecekse eşyanın cinsine ve varış ülkesine göre işlem tarihinde geçerli şartları kontrol et.' },
+  dir: { lesson:'dir', note:'İthal girdiyi DİİB veya Dİİ’deki kalemle, ithalat ve ihracat beyannameleriyle ve sarfiyat kaydıyla karşılaştır. Belge kapatma ile teminat çözümü ayrı işlemlerdir. Her biri için yetkili birimi kontrol et.' },
+  garanti: { lesson:'hir', note:'Garanti kapsamını, bedelsizlik nedenini, tamir kaydını ve ayniyeti belgele. Tamir faturasında bedel yazmaması tek başına muafiyet için yeterli değildir.' },
+  tamir: { lesson:'hir', note:'Tamir faturasında işçilik ve parça bedellerini ayır. Makinenin seri numarasını ilk geçici ihracat kaydıyla karşılaştır. Genel ithalat hesabını HİR hesabı yerine kullanma.' },
+  fuar: { lesson:'gecici', note:'Aynı şekilde geri gelecek eşya için süre, ayniyet ve varsa karne kayıtlarını teyit et. Eşya satılacak ya da işlenecekse uygulanacak usulü ayrıca kontrol et.' },
+  iade: { lesson:'geri', note:'İlk ihracat kaydı, iade nedeni ve eşyadaki değişiklikleri doğrula. Önceki ihracatta bir avantaj sağlanmışsa geri gelişte bununla ilgili işlem gerekip gerekmediğini ayrıca kontrol et.' },
+  zati: { lesson:'zati-bedelsiz', note:'Zati eşya ile bedelsiz ihracatı aynı sayma. Eşyanın kişisel kullanıma mahsus olup olmadığını, cinsini, miktarını ve uygulanacak beyan usulünü kontrol et.' },
 });
 const ASAMA = Object.freeze({
   hareket: 'Beyan, eşya, teminat, tanımlama ve sevk şartlarını hareket idaresindeki yetkili işlem kayıtlarıyla karşılaştır.',
@@ -68,20 +68,20 @@ export function evalRehber(data, input = {}) {
   const outsideVersion = dateOk(date) && date !== REHBER_GUNU;
   if (!dateOk(date)) missing.push('Beyanname veya işlem tarihini doğrula.');
   else if (outsideVersion) flags.push('Bu seçki ' + REHBER_GUNU + ' günü incelendi. Seçtiğin tarihte yürürlükte olan metni ve geçiş hükümlerini ayrıca doğrula. Rehber tarihsel sürüm seçmez.');
-  if (!lesson) missing.push('İşlem türünü seç. Rejim kodu ancak tanımlı örneklerden biriyse ilgili rehberi önerebilir.');
-  if (!text(input.description)) missing.push('Eşyanın ayırt edici tanımı eksik: cinsini ve gerekli teknik özelliği teyit et.');
+  if (!lesson) missing.push('İşlem türünü seç. Girdiğin rejim kodu doğrulanmış örnekler arasındaysa ilgili rehber kendiliğinden açılır.');
+  if (!text(input.description)) missing.push('Eşyanın cinsi ve ayırt edici teknik özellikleri eksik. Dosyadan teyit et.');
   if (transit) {
     if (!['ulusal', 'ortak', 'tir'].includes(input.transitType)) missing.push('Ulusal transit, ortak transit ve TIR’dan hangisinin uygulandığını doğrula.');
     if (!stageNote) missing.push('Hareket, transit, varış veya ibra aşamasını belirt.');
     else checks.push(stageNote);
-    if (!text(input.amount) && stage !== 'ibra') missing.push('Beyan edilen kap veya miktarı, birimiyle birlikte teyit et.');
+    if (!text(input.amount) && stage !== 'ibra') missing.push('Beyannameye yazılan kap adedini veya eşya miktarını ölçü birimiyle birlikte teyit et.');
     if (input.transitType === 'tir') flags.push('TIR’da karne ve ilgili sözleşme/usul kayıtları kontrol edilir. Ortak transitin MRN, GRN veya NCTS ibra adımlarını TIR’a otomatik uygulama.');
-    else if (stage === 'hareket' && !['yes', 'no', 'na'].includes(input.guarantee)) missing.push('Teminat veya geçerli vazgeçme kaydını yetkili birimle teyit et.');
-    if (input.guarantee === 'no' && input.transitType !== 'tir') { risk = true; flags.push('Teminat kaydı eksik veya yetersiz olarak bildirildi. Varsa geçerli muafiyet/izin ile ilgili rejimde kullanılabilir tutarı teminat birimi doğrulamalı. Sevk sonucu verilmez.'); }
+    else if (stage === 'hareket' && !['yes', 'no', 'na'].includes(input.guarantee)) missing.push('Yetkili birimden teminatı veya teminattan vazgeçme kaydını teyit et.');
+    if (input.guarantee === 'no' && input.transitType !== 'tir') { risk = true; flags.push('Teminat kaydı eksik veya teminat yetersiz görünüyor. Teminat birimi bu işlem için kullanılabilir tutarı ve varsa geçerli izni veya muafiyeti doğrulamalı. Rehber sevk kararı vermez.'); }
     if (input.guarantee === 'na' && stage === 'hareket') flags.push('Teminat için “uygulanmaz” seçildi. Bunun hukuki dayanağını veya ilgili izin kaydını belge üzerinde teyit et.');
     if (seal === 'broken' || incident) { risk = true; flags.push(incident ?? OLAY.muhur); }
     if (seal === 'broken' && issue !== 'muhur' && incident) flags.push(OLAY.muhur);
-    if (!issue || issue === 'unknown') missing.push('Fark veya olay bulunup bulunmadığı henüz doğrulanmadı.');
+    if (!issue || issue === 'unknown') missing.push('Beyanla fiilî tespit arasında fark olup olmadığı henüz belli değil.');
     if (input.transitType === 'ulusal' && issue === 'eksik') flags.push('Aynı cins serbest dolaşımda olmayan eşya ve GY m.239/1-a kapsamı doğrulanırsa varış birimi hareket idaresine uyuşmazlık bildirir. İspat süresi bildirimden itibaren 28 gündür; ilgili istisna ve yazılı uzatma şartı ayrıca kontrol edilir.');
     if (input.transitType === 'ortak' && issue === 'eksik') flags.push('Aynı cins serbest dolaşımda olmayan eşya ve GY m.240/1 kapsamı doğrulanırsa orijinal mühür durumu ve olası boşaltma/değiştirme tespiti, (a) ile (b) yolunu birbirinden ayırır.');
     if (risk) flags.push('Tespiti görevli birimin kayıtlarına ilet. İdari yaptırım ve adli bildirim şartları birbirinden ayrı değerlendirilir. Bu rehber suç, ceza, ibra veya teslim sonucu vermez.');
@@ -94,13 +94,13 @@ export function evalRehber(data, input = {}) {
     if (named && suggested && named.id !== suggested.id) { risk = true; flags.push('Seçilen işlem türü ile kodun işaret ettiği rehber farklı. Birleşik rejim geçmişini ve tescil kaydını doğrula; bu fark tek başına ihlal değildir.'); }
     if (codeHint) checks.push(code + ': ' + codeHint.text + '. Kod, izin veya muafiyetin uygunluğunu tek başına kanıtlamaz.');
     const gtip = text(input.gtip);
-    if (gtip && (!/^[0-9.\s]+$/.test(gtip) || !/^\d{12}$/.test(gtip.replace(/[.\s]/g, '')))) missing.push('GTİP’teki eksik haneyi veya biçimi doğrula. Uygulama metinden GTİP atamaz.');
-    if (lesson && ['dir','dir-kapatma','hir','geri','gecici'].includes(lesson.id) && !text(input.amount)) missing.push('Miktar ve birim, belge veya önceki işlemle eşleştirilmeli.');
+    if (gtip && (!/^[0-9.\s]+$/.test(gtip) || !/^\d{12}$/.test(gtip.replace(/[.\s]/g, '')))) missing.push('GTİP’i 12 haneli olarak kontrol et. Rehber eşya açıklamasından GTİP belirlemez.');
+    if (lesson && ['dir','dir-kapatma','hir','geri','gecici'].includes(lesson.id) && !text(input.amount)) missing.push('Miktarı ve ölçü birimini belgeyle veya önceki işlem kaydıyla karşılaştır.');
     if (lesson && ['dir','dir-kapatma','hir'].includes(lesson.id) && !['yes','no'].includes(input.permit)) missing.push('İzin veya belgenin varlığını, geçerliliğini ve işlemi kapsayıp kapsamadığını yetkili kayıt üzerinden teyit et.');
     if (input.permit === 'no' && lesson && ['dir','dir-kapatma','hir'].includes(lesson.id)) { risk = true; flags.push('Belge veya izin bulunmadığı bildirildi. Sonradan düzenlenebileceğini varsayma, uygulanabilir istisna ve yetkili birim değerlendirmesini kontrol et.'); }
-    if (!text(input.value) && lesson && ['kesin','dir','dir-kapatma','hir','geri'].includes(lesson.id)) flags.push('Kıymet boş. İlgili faturayı, önceki işlem kıymetini ve bu rejimin vergilendirme usulünü ayrı ayrı doğrula.');
-    if (!text(input.country) && lesson && ['kesin','dir'].includes(lesson.id)) flags.push('Hedef ülke teyit edilmedi. Ürüne/ülkeye bağlı kısıtlar ve varsa belge veya TEV koşulu belirlenemez.');
-    if (risk) flags.push('Belge uyuşmazlığının kanuni dayanağını ve somut tespiti ayır. Rehber, yaptırım veya teslim kararı vermez.');
+    if (!text(input.value) && lesson && ['kesin','dir','dir-kapatma','hir','geri'].includes(lesson.id)) flags.push('Kıymet girilmedi. Faturayı, önceki işlemdeki kıymeti ve bu rejimde uygulanacak vergilendirme usulünü ayrı ayrı kontrol et.');
+    if (!text(input.country) && lesson && ['kesin','dir'].includes(lesson.id)) flags.push('Varış ülkesi belirtilmedi. Eşyaya ve ülkeye bağlı kısıtlar ile belge veya telafi edici vergi (TEV) şartı varsa ayrıca kontrol et.');
+    if (risk) flags.push('Belgedeki farkı somut olarak yaz. Yaptırım değerlendirilecekse kanuni dayanağı ayrıca göster. Rehber, yaptırım veya teslim kararı vermez.');
   }
   const status = risk ? 'risk' : missing.length ? 'eksik' : 'incele';
   return {

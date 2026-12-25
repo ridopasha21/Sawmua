@@ -3,7 +3,7 @@ import { NCTS_KAYNAK, NCTS_DERS, NCTS_VAKA, NCTS_SSS } from './ncts-uygulama.js'
 export const TRANSIT = {
   "id": "transit",
   "title": "Transit Muayenesi ve NCTS",
-  "intro": "Ulusal transit, ortak transit ve TIR akışlarını karıştırmadan hareketten ibraya kadar ilerle. Eğitim ve dosya kontrolü için hazırlanmıştır; resmî sisteme bağlı değildir. Kaynak kontrol tarihi bir hükmün her işlem tarihinde yürürlükte olduğunun teyidi değildir.",
+  "intro": "Ulusal transit, ortak transit ve TIR işlemlerini hareketten ibraya kadar ayrı ayrı incele. Bu rehber eğitim ve dosya kontrolü için hazırlanmıştır; resmî sisteme bağlı değildir. Kaynağın kontrol edildiği tarih, hükmün işlem tarihinde yürürlükte olduğunu göstermez.",
   "sources": [
     ...NCTS_KAYNAK,
     {
@@ -43,7 +43,7 @@ export const TRANSIT = {
       "title": "Gümrük Yönetmeliği",
       "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.13472.htm",
       "provision": "m.239–244 ve Ek-11",
-      "scope": "Transit aykırılıkları; özellikle yabancı hareketli ortak transit ile ulusal transit ayrımı.",
+      "scope": "Transit aykırılıkları; özellikle hareket idaresi yurt dışında bulunan ortak transit ile ulusal transit arasındaki ayrım.",
       "checked": "2026-12-25"
     },
     {
@@ -51,7 +51,7 @@ export const TRANSIT = {
       "title": "Ortak Transit Rejimine İlişkin Sözleşme (EUR-Lex)",
       "url": "https://eur-lex.europa.eu/eli/convention/1987/415/2025-02-01/eng",
       "provision": "Ek I m.8, 33–53",
-      "scope": "Ortak transit. Bağlantı 01.02.2025 konsolidasyonuna gider; işlem tarihinden sonraki veya önceki değişiklikler asli kararlardan ayrıca karşılaştırılır.",
+      "scope": "Bağlantı, Ortak Transit Sözleşmesi’nin 01.02.2025 tarihli birleştirilmiş metnine gider. İşlem tarihinde geçerli metni, resmî değişiklik kararlarıyla karşılaştır.",
       "checked": "2026-12-25"
     },
     {
@@ -88,7 +88,7 @@ export const TRANSIT = {
     },
     {
       "id": "opt",
-      "title": "Polonya Maliye idaresi · PUESC geçiş sunumu",
+      "title": "Polonya maliye idaresi · PUESC geçiş sunumu",
       "url": "https://puesc.gov.pl/documents/d/guest/prezentacja-ncts2-plus-faza-6-ics2-webinar-15-05-2026#page=6",
       "provision": "15.05.2026 sunumu, slayt 6 (07.04.2026 planı)",
       "scope": "Türkiye için 31.05 opt-out planını gösterir. Plan, 25.12.2026’daki opt-in durumunu veya üretim ekranını doğrulamaz.",
@@ -99,7 +99,7 @@ export const TRANSIT = {
       "title": "Ticaret Bakanlığı · Ortak Transit ve NCTS SSS",
       "url": "https://www.ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/ticari/ortak-transit-rejimi-ve-ncts",
       "provision": "Ortak transit, teminat ve basitleştirmeler",
-      "scope": "Rehber kaynak; kanun ya da sözleşmenin yerine geçmez.",
+      "scope": "Rehber niteliğindedir. Kanunun veya sözleşmenin yerine geçmez.",
       "checked": "2026-12-25"
     },
     {
@@ -182,7 +182,7 @@ export const TRANSIT = {
         "Varış bildirimi ile kontrol sonucunun iletimini ayrı statülerden izle; sonra hareket idaresinin ibra durumunu kontrol et.",
         "Faz-5’teki belgeli süreç eğitimde anlatılır. Faz-6’daki ayrı veya birleşik ENS akışını ilk AB girişine ve güzergâha göre resmî duyurulardan doğrula."
       ],
-      "expert": "Bakanlığın Faz sayfası Faz-6 için 01.06.2026’yı planlanan tarih olarak verir. PUESC’nin 07.04.2026 plan haritasında Türkiye için 31.05.2026 opt-out planı vardır; bu, bugün yerel ekranda opt-in/opt-out gerçekleşme tarihi kanıtı değildir. Haziran tarihli Bakanlık rotaları özellikle Bulgaristan’da ENS şartını açıklar, yerel NCTS ekranı doğrulanmış sayılmaz.",
+      "expert": "Bakanlığın Faz sayfası Faz-6 için 01.06.2026’yı planlanan tarih olarak verir. PUESC’nin 07.04.2026 plan haritasında Türkiye için 31.05.2026 opt-out planı vardır; bu, bugün yerel ekranda opt-in/opt-out gerçekleşme tarihi kanıtı değildir. Haziran tarihli Bakanlık rotaları özellikle Bulgaristan’da ENS şartını açıklar, Türkiye’de kullanılan NCTS ekranının sürümünü doğrulamaz.",
       "roles": "Beyan sahibi bildirimi hazırlayabilir; kabul ve kontrol sistemde yetkili işlem rollerince yürütülür. Bu rehber NCTS’ye bağlı değildir ve MRN sorgulamaz.",
       "next": "İşlem gününde kurumun güncel üretim rolünü ve yayımlanmış teknik duyuruyu teyit et.",
       "mistakes": [
@@ -211,7 +211,7 @@ export const TRANSIT = {
         "ct",
         "ct-g"
       ],
-      "intro": "Önce beyan ve taşıma birimini eşleştir. Sonra ayniyet, süre ve teminat şartları tamamlanırsa yetkili hareket iş akışında sevk edilir.",
+      "intro": "Önce beyan ve taşıma birimini eşleştir. Sonra ayniyet, süre ve teminat şartları tamamlanırsa yetkili hareket idaresi sevke izin verir.",
       "steps": [
         "Beyan/kabul statüsünü, önceki belgenin ilişkisini, taraf rollerini ve doğru varış idaresini kontrol et.",
         "Kalem kalem cins, miktar, kap işaretleri, brüt ağırlık, araç/konteyner kimliğini belgeler ve fiilî tespitle karşılaştır.",
@@ -221,7 +221,7 @@ export const TRANSIT = {
       ],
       "expert": "Kolay tanınabilir eşyanın yeterli ayrıntıda tanımı, miktarı ve seri numarası gibi özellikleri mevcutsa yetkili hareket idaresi alternatif ayniyeti değerlendirebilir. Mühürsüz sevk, taşıyıcının tercihi veya otomatik muafiyet değildir.",
       "roles": "Kabul/tescil, muayene ve teminat kontrolleri farklı rollerce yürütülebilir. Muayene memuru fiilî tespiti gerekçesiyle kaydeder; sevk kararı yetkili hareket iş akışındadır.",
-      "next": "Sevk bildirimi ve süre/aynıyet kaydı tamamlanır; koşul eksikse ilgili birime iletilir.",
+      "next": "Sevk bildirimini, süreyi ve ayniyet kaydını tamamla. Eksik şart varsa ilgili birime bildir.",
       "mistakes": [
         "Fiilî miktar farkını belgesiz düzeltmek",
         "Konteyner olarak çekici plakasını kaydetmek"
@@ -260,10 +260,10 @@ export const TRANSIT = {
       ],
       "intro": "Sınır geçişi, varış ve ibra değildir. Taşıma sırasında olay yaşandıysa önce ayniyeti ve eşyanın gözetimini koru.",
       "steps": [
-        "MRN/karne, taşıma birimi ve mührü kayıtla eşleştir; sınır geçişinin hangi makamda kaydedileceğini belirle.",
+        "MRN veya karne, taşıma birimi ve mührü kayıtla eşleştir; sınır geçişinin hangi makamda kaydedileceğini belirle.",
         "Kaza, mühür bozulması, aktarma veya rota değişikliğinde olayın yeri/zamanı, eski ve yeni araç/mühür ile eşya durumu belgelenir.",
         "Gerekli durumlarda taşıyıcının olay ülkesindeki yetkili gümrük idaresine gecikmeksizin bildirimi ve uygun kontrol kaydı aranır.",
-        "Belge ve ayniyeti kaybetmeden yetkili birime sevk/aktarma değerlendirmesi yaptır. Bulgunun olağan taşıma olayı mı, olası ihlal mi olduğunu ayrı değerlendir."
+        "Belge ve ayniyeti kaybetmeden yetkili birime sevk veya aktarma koşullarını değerlendirmesini iste. Bulgunun olağan taşıma olayı mı, olası ihlal mi olduğunu ayrı değerlendir."
       ],
       "expert": "Ortak transit Ek I m.44 taşıma sırasındaki olayları ve bildirim yükümlülüğünü düzenler. Çekicinin değişmesi, mühürlü yük bölmesinin açılması veya eşyanın aktarılması aynı olgu değildir; ilgili istisnayı ve fiilî durumu kontrol et.",
       "roles": "En yakın/yetkili gümrük idaresi taşıma olayının tespitini ve gerekli kayıtları yürütür; varış idaresi bu kaydı kendi kontrolünde dikkate alır.",
@@ -348,12 +348,12 @@ export const TRANSIT = {
         "Varışa ait imzalı evrak, alternatif ispat veya teslim belgesinin niteliğini yetkili makam inceler; özel teslim makbuzu tek başına yeterli varsayılmaz.",
         "Uyuşmazlık, tahsil yetkisi, usul ve teminat bağlantısını ayrı değerlendir; kaydı belgesiz kapatma."
       ],
-      "expert": "Hareket idaresi, eşya ve gerekli bilgilerin varışa sunulduğunu ve rejimin doğru sona erdiğini hareket/varış verilerini karşılaştırarak saptar. Araştırma, sonlandırma veya gümrük yükümlülüğünün tespiti için ayrı süreçtir.",
+      "expert": "Hareket idaresi, eşya ve gerekli bilgilerin varışa sunulduğunu ve rejimin doğru sona erdiğini hareket/varış verilerini karşılaştırarak saptar. Araştırma, sonlandırma veya gümrük yükümlülüğünün tespiti için yürütülen ayrı bir süreçtir.",
       "roles": "Varış idaresi kontrol sonucu ve ispat dosyasını iletir. Hareket idaresi ibra ve araştırma statüsünü yürütür; teminat idaresi kendi kayıtlarını ayrıca işler.",
       "next": "Uygun ibra kaydı veya açık araştırma/tahsil takip sonucu ve ilgili teminat kontrolü.",
       "mistakes": [
         "Teslim fişini otomatik ibra saymak",
-        "Yanlış MRN ile araştırmayı kapatmak"
+        "Araştırmayı yanlış MRN üzerinden kapatmak"
       ],
       "docs": [
         {
@@ -386,7 +386,7 @@ export const TRANSIT = {
         "İndirim veya vazgeçme varsa iznin kapsamını ve koşullarını doğrula; yoksa varsayılan indirim verilemez.",
         "Yetersizse yetkili makamın tamamlatma veya alternatif geçerli teminat kararı olmadan sevk etme. Sonlandırma, ibra ve teminat kaydını ayrı takip et."
       ],
-      "expert": "Kapsamlı teminatta referans tutarı toplam risk ölçüsüdür; kâğıttaki nominal tutar veya GRN tek başına kullanılabilir bakiye değildir. Bu rehber enterpole teminat oranı, otomatik tahsil/çözüm veya garanti üst sınırı üretmez.",
+      "expert": "Kapsamlı teminatta referans tutarı toplam risk ölçüsüdür; kâğıttaki nominal tutar veya GRN tek başına kullanılabilir bakiye değildir. Bu rehber tahminî teminat oranı, otomatik tahsil/çözüm veya garanti üst sınırı üretmez.",
       "roles": "Teminat idaresi ve izin makamı yetki/teminat kayıtlarını yönetir. Hareket idaresi ilgili işlemin geçerli ve yeterli teminata dayanmasını kontrol eder.",
       "next": "Teminat yeterliği teyit edilirse sevk sürecine dön; ibra veya yükümlülük takibinde teminat idaresi kaydını yeniden kontrol et.",
       "mistakes": [
@@ -649,7 +649,7 @@ export const TRANSIT = {
     },
     {
       "q": "Usulsüzlük bulunduğunda her zaman adli işlem mi yapılır?",
-      "a": "Hayır. Önce uygulanabilir rejim, tespit yeri, fiil ve deliller belirlenir. İdari yaptırımın kanuni şartları ile 5607 kapsamındaki adli unsurlar ve yetki ayrı değerlendirilir. Bilgi eksikken otomatik yaptırım yoktur.",
+      "a": "Hayır. Önce uygulanabilir rejim, tespit yeri, fiil ve deliller belirlenir. İdari yaptırımın kanuni şartları, 5607 kapsamındaki suç unsurları ve makamın yetkisi ayrı ayrı değerlendirilir. Bilgi eksikken otomatik yaptırım yoktur.",
       "refs": [
         "gk-y",
         "gy-u",
@@ -680,7 +680,7 @@ export const TRANSIT = {
     {
       "lesson": "temel",
       "title": "Taraf ülke ve eşyanın statüsü",
-      "story": "Almanya’ya giden bir yük için gönderici ülke adına bakarak T2 yazıldığını söylüyor. Önce ne doğrulanır?",
+      "story": "Almanya’ya giden bir yük için gönderici sadece varış ülkesine bakarak T2 yazıldığını söylüyor. Önce ne doğrulanır?",
       "options": [
         "Almanya’ya giden her yük T2 olur",
         "İhracat faturası T2’ye yeter",
@@ -757,7 +757,7 @@ export const TRANSIT = {
         "Kılavuz eski olsa da düğme aynıdır",
         "Sürüm ve yetkili ekranı güncel duyuru veya kurum kaydından doğrulamak",
         "Kılavuzda olmayan işlemi yasak saymak",
-        "Faz-6 tahmin tarihini canlı geçiş teyidi saymak",
+        "Faz-6 tahmin tarihini üretim ortamına geçildiğinin kanıtı saymak",
         "SAWMUA giriş kutusunu canlı NCTS kabul etmek"
       ],
       "answer": 1,
@@ -883,12 +883,12 @@ export const TRANSIT = {
       "options": [
         "Şoförün telefon videosuna dayanarak serbestçe aktarmak",
         "İlk mühür numarasını yeni taşıta taşımak",
-        "Usule göre yetkili idarenin kontrolü ve aktarma/mühür kaydını planlamak",
+        "Yetkili idarenin kontrolüyle aktarma ve mühür kayıtlarını usulüne göre planlamak",
         "Bütün taşımaları yasaklamak",
         "Yeni taşıtın adına bağımsız ithalat beyannamesi açmak"
       ],
       "answer": 2,
-      "explanation": "Ayniyet, sayım, eski ve yeni mühür ve taşıma birimi kaydedilir. Tehlike nedeniyle acil müdahale olmuşsa olay ve bildirim delili ayrıca toplanır; sonradan kayıt uydurulmaz.",
+      "explanation": "Ayniyet, sayım, eski ve yeni mühürler ve taşıma birimi kayda alınır. Tehlike nedeniyle acil müdahale olmuşsa olay ve bildirim delili ayrıca toplanır; sonradan kayıt uydurulmaz.",
       "refs": [
         "ct",
         "gy"
@@ -1049,7 +1049,7 @@ export const TRANSIT = {
         "GRN geçerliyse bakiye önemsiz",
         "Sonraki işlemin teminatından habersiz düşmek",
         "Düşük vergi tutarı varsaymak",
-        "Bir sonraki varışta tamamlama sözüyle göndermek",
+        "Varışta tamamlama sözüyle göndermek",
         "Yetkili makamda yeterli teminat sağlanmadan sevk etmemek"
       ],
       "answer": 4,
@@ -1137,7 +1137,7 @@ export const TRANSIT = {
     {
       "lesson": "usulsuzluk",
       "title": "Fazlalık transit idaresinde",
-      "story": "Ortak transit girişinde, aynı cinsten fazla 6 kap tespit edildi. Yer transit idaresi; henüz varış yok.",
+      "story": "Ortak transit girişinde, aynı cinsten 6 kap fazla tespit edildi. Yer transit idaresi; henüz varış yok.",
       "options": [
         "Varışa özgü cezayı doğrudan uygula",
         "Fazlalığı toplam miktara belgesiz ekle",
@@ -1181,7 +1181,7 @@ export const TRANSIT = {
         "Tüm kapları otomatik beyan fazlası say"
       ],
       "answer": 0,
-      "explanation": "Olay yeri/zamanı, depo girişi-çıkışı, mühür ve yük tutanağı, resmî aktarma izni olup olmadığı araştırılır. İdari ve adli süreçler ayrı eşiklerle değerlendirilir.",
+      "explanation": "Olay yeri/zamanı, depo girişi-çıkışı, mühür ve yük tutanakları incelenir, resmî aktarma izni olup olmadığı araştırılır. İdari ve adli süreçler ayrı eşiklerle değerlendirilir.",
       "refs": [
         "ct",
         "gy-u",
