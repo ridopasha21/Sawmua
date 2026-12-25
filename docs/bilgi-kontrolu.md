@@ -276,3 +276,8 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `kontenjan` İthalatta Kota ve Tarife Kontenjanı İdaresi (2010/339) | – | |
 | `muhafazaihale` Gümrükler Muhafaza 3/b Alımları (2009/15581) | – | |
 | `tamp` Türkiye Afet Müdahale Planı | – | |
+| `afad5902` 5902 sayılı Kanun (afet harcamaları) | – | |
+| `odamutabakat` Oda Üye Kaydı Mutabakat Komiteleri Tebliği | – | |
+| `parasalsinir` Muhasebat Genel Tebliği (Sıra No: 99) (Parasal Sınırlar) | – | |
+| `esnaftacir` Esnaf–Tacir Ayrımı Kararı (2007/12362) | – | |
+| `esnafmeslek` Esnaf Meslek Kolları Kurul Kararı (No: 3) | – | |

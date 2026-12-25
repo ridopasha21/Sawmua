@@ -1,0 +1,261 @@
+{
+ "id": "esnaftacir",
+ "ad": "Esnaf ve Sanatkâr ile Tacir ve Sanayicinin Ayrımına İlişkin Karar (2007/12362)",
+ "kisa": "Esnaf–Tacir Ayrımı",
+ "belge": "bkk-2007-12362",
+ "aciklama": "Bir işletme sahibinin esnaf mı tacir mi sayılacağı ve hangi sicile yazılacağı.",
+ "konular": [
+  {
+   "id": "ayrim",
+   "ad": "Esnaf mı, tacir mi?",
+   "dk": 16,
+   "maddeler": [
+    "1",
+    "2"
+   ],
+   "amac": "Bir kişinin esnaf mı tacir mi sayılacağını ölçütlerle belirlemek.",
+   "anlatim": [
+    {
+     "b": "Ayrım neden önemli?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Esnaf ile tacirin kayıt olacağı sicil ve oda farklıdır. Esnaf, esnaf ve sanatkâr siciline ve esnaf odasına; tacir ise ticaret siciline ve ticaret odasına yazılır."
+     ],
+     "ornek": "Küçük bir terzi esnaf odasına, bilanço esasına göre defter tutan bir konfeksiyon üreticisi ticaret odasına kaydolur."
+    },
+    {
+     "b": "Esnaf sayılmanın ölçütleri",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Meslek, Koordinasyon Kurulunun yayımladığı listede bulunmalıdır. Kişi işini parasıyla birlikte kendi emeğiyle yürütmelidir. Kazancı da onu tacir veya sanayici yapacak kadar yüksek olmamalıdır.",
+      "Basit usulde vergilendirilen, işletme hesabı tutan veya vergiden muaf kişiler, ayrıca parasal sınırı aşmıyorsa esnaf sayılır."
+     ],
+     "dikkat": "Ölçütlerin biri eksikse kişi esnaf sayılmaz."
+    },
+    {
+     "b": "Parasal sınır nasıl bulunur?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Karar tutar yazmaz, Vergi Usul Kanunu’nun 177. maddesine gönderir. Oradaki (1) ve (3) numaralı bentlerin sınırlarının yarısı, (2) numaralı bendin sınırının tamamı alınır."
+     ],
+     "ornek": "Bir yılın (1) numaralı bentteki sınırı 100 birim olsaydı, esnaf için ölçü 50 birim olurdu. (2) numaralı bentte 100 birimin tamamı kullanılırdı."
+    },
+    {
+     "b": "Satış sonradan artarsa",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Kayıtlı esnaf sonraki yıllarda sınırı aşarsa ticaret siciline geçmeye zorlanmaz; isterse geçer.",
+      "Satışı, alışı veya iş hasılatı sınırın altı katını aşarsa seçim hakkı kalmaz. Kaydı esnaf ve sanatkâr sicili eliyle ticaret siciline aktarılır."
+     ],
+     "ornek": "Sınırı 100 birim olan esnaf 300 birim satarsa isteğine bakılır; 650 birim satarsa kaydı aktarılır."
+    },
+    {
+     "b": "Kimler tacir ve sanayici sayılır?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Birinci sınıf tacir sayılıp bilanço esasına göre defter tutanlar ile işletme hesabı tuttuğu hâlde esnaf ölçütlerini taşımayanlar tacir ve sanayici sayılır; ticaret siciline kaydedilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Esnaf, işini sermayesiyle birlikte bedeni çalışmasına dayandırır.",
+    "Mesleği Koordinasyon Kurulunun ilan ettiği listede bulunmalıdır.",
+    "Kazancı tacir veya sanayici niteliğini kazandırmayacak miktarda olmalıdır."
+   ],
+   "sinav": [
+    "Vergi Usul Kanunu m.177’nin (1) ve (3) numaralı bentlerindeki sınırların yarısı esas alınır (1).",
+    "Aynı maddenin (2) numaralı bendindeki sınırın tamamı esas alınır (1).",
+    "Sınırı sonradan aşan esnaf, istemedikçe ticaret siciline kayda zorlanmaz (1).",
+    "Sınırın altı katını aşanın kaydı ticaret siciline aktarılır (1).",
+    "Bilanço esasına göre defter tutan birinci sınıf tacirler ticaret siciline kaydedilir (1)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Ölçütler birlikte aranır. Mesleği listede olsa da kazancı yüksek olan ya da işini yalnız sermayesiyle yürüten kişi esnaf sayılmaz."
+    },
+    {
+     "m": "1",
+     "p": "Bir iki yıl iyi satış yapan esnafın hemen oda değiştirmesi istenmemiştir; bu yüzden sınır aşımında önce isteğe bakılır, altı katta zorunlu aktarma başlar."
+    },
+    {
+     "m": "1",
+     "p": "Limitler Vergi Usul Kanunu’na bağlandığı için her yıl yenilenir; Karar’ın kendisi değişmeden tutar güncel kalır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kayıt nereye?",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Ölçütleri taşıyan, sınırı aşmayan",
+       "Esnaf ve sanatkâr sicili"
+      ],
+      [
+       "Sınırı aşan, altı katını aşmayan kayıtlı esnaf",
+       "İstemedikçe aktarılmaz"
+      ],
+      [
+       "Altı katı aşan kayıtlı esnaf",
+       "Ticaret siciline aktarılır"
+      ],
+      [
+       "Bilanço esasına göre defter tutan birinci sınıf tacir",
+       "Ticaret sicili"
+      ]
+     ]
+    },
+    {
+     "ad": "Vergi Usul Kanunu m.177 sınırının ne kadarı?",
+     "basliklar": [
+      "Bent",
+      "Esas alınan"
+     ],
+     "satirlar": [
+      [
+       "(1) ve (3)",
+       "Yarısı"
+      ],
+      [
+       "(2)",
+       "Tamamı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "ekonomik faaliyetini sermayesi ile birlikte bedeni çalışmasına dayandıran",
+     "anlam": "Esnafın niteliği."
+    },
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "kendileri istemedikçe ticaret siciline",
+     "anlam": "Zorlanmama."
+    },
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "hadlerinin altı katını aşanların ise kayıtlarının, esnaf ve sanatkâr sicili marifetiyle ticaret siciline aktarılması",
+     "anlam": "Zorunlu aktarma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "esnaftacir-ayrim-k1",
+     "deste": "sayi",
+     "on": "Kayıtlı esnaf, sınırın kaç katını aşınca aktarılır?",
+     "arka": "Altı katını",
+     "m": "1"
+    },
+    {
+     "id": "esnaftacir-ayrim-k2",
+     "deste": "oran",
+     "on": "m.177 (1) ve (3) numaralı bentlerdeki sınırın ne kadarı alınır?",
+     "arka": "Yarısı",
+     "m": "1"
+    },
+    {
+     "id": "esnaftacir-ayrim-k3",
+     "deste": "oran",
+     "on": "m.177 (2) numaralı bentteki sınırın ne kadarı alınır?",
+     "arka": "Tamamı",
+     "m": "1"
+    },
+    {
+     "id": "esnaftacir-ayrim-k4",
+     "deste": "kavram",
+     "on": "Esnafın işi neye dayanır?",
+     "arka": "Sermayesiyle birlikte bedeni çalışmasına",
+     "m": "1"
+    },
+    {
+     "id": "esnaftacir-ayrim-k5",
+     "deste": "makam",
+     "on": "Esnaf meslek kollarını kim belirler?",
+     "arka": "Koordinasyon Kurulu",
+     "m": "1"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Kayıtlı esnafın satışı arttı, ne olur?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Esnaf sayılma sınırını aştı mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "b"
+       ],
+       [
+        "Evet",
+        "c"
+       ]
+      ],
+      "m": "1"
+     },
+     "b": {
+      "sonuc": "Esnaf sicilinde kalır",
+      "m": "1"
+     },
+     "c": {
+      "soru": "Sınırın altı katını aştı mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "d"
+       ],
+       [
+        "Evet",
+        "e"
+       ]
+      ],
+      "m": "1"
+     },
+     "d": {
+      "sonuc": "Kendisi istemedikçe ticaret siciline zorlanmaz",
+      "m": "1"
+     },
+     "e": {
+      "sonuc": "Kaydı ticaret siciline aktarılır",
+      "m": "1"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Eliyle ve parasıyla çalışan esnaf, sınırı altıya katlayınca tacir."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Yarım, tam, altı kat: (1) ve (3) yarım, (2) tam, aktarma altı kat."
+    }
+   ],
+   "tuzak": [
+    "Sınır bir yıl aşıldı diye kayıt hemen aktarılmaz.",
+    "Yalnız meslek listesine bakmak yetmez; çalışma biçimi ve kazanç da aranır.",
+    "Karar eski Türk Ticaret Kanunu’na (6762) atıf yapar; bugünkü kanun 6102’dir."
+   ]
+  }
+ ]
+}

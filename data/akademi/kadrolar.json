@@ -1191,7 +1191,8 @@
        "ad": "tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri"
       },
       {
-       "ad": "Dış Ticaret İstatistiklerinin Derlenmesi ve Analiz İşlemleri (Kapsam, Tanımlar, Hesaplama Kuralları, Verinin Niteliği ) 5429 Sayılı Türkiye İstatistik Kanunu, International Merchandise Trade Statistics (IMTS) 2010 ve tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri"
+       "ad": "Dış Ticaret İstatistiklerinin Derlenmesi ve Analiz İşlemleri (Kapsam, Tanımlar, Hesaplama Kuralları, Verinin Niteliği ) 5429 Sayılı Türkiye İstatistik Kanunu, International Merchandise Trade Statistics (IMTS) 2010 ve tuik.gov.tr resmi sayfası altında yer alan dış ticaret istatistikleri başlığındaki Metaveri",
+       "ders": "5429"
       },
       {
        "ad": "4458 sayılı Gümrük Kanunu",
@@ -1456,17 +1457,20 @@
        "ders": "esnaftarife"
       },
       {
-       "ad": "Esnaf ve Sanatkar ile Tacir ve Sanayicinin Ayrımına İlişkin Karar"
+       "ad": "Esnaf ve Sanatkar ile Tacir ve Sanayicinin Ayrımına İlişkin Karar",
+       "ders": "esnaftacir"
       },
       {
-       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Kararı (No:3)"
+       "ad": "Esnaf ve Sanatkarlar ile Tacir ve Sanayiciyi Belirleme Koordinasyon Kurulu Kararı (No:3)",
+       "ders": "esnafmeslek"
       },
       {
        "ad": "Esnaf ve Sanatkarların Kayıt Olacakları Odaların Tespiti Hakkında Tebliğ",
        "ders": "odakayit"
       },
       {
-       "ad": "Esnaf ve Sanatkar Odaları Arasında veya Esnaf ve Sanatkar Odaları ile Türkiye Odalar ve Borsalar Birliği Bünyesindeki Odalar Arasında Üye Kayıt Zorunluluğu Bakımından Çıkacak Anlaşmazlıkları Çözümlemek Üzere Oluşturulan Mutabakat Komitelerinin Çalışma Usul ve Esaslarınına İlişkin Tebliğ"
+       "ad": "Esnaf ve Sanatkar Odaları Arasında veya Esnaf ve Sanatkar Odaları ile Türkiye Odalar ve Borsalar Birliği Bünyesindeki Odalar Arasında Üye Kayıt Zorunluluğu Bakımından Çıkacak Anlaşmazlıkları Çözümlemek Üzere Oluşturulan Mutabakat Komitelerinin Çalışma Usul ve Esaslarınına İlişkin Tebliğ",
+       "ders": "odamutabakat"
       },
       {
        "ad": "Kooperatifçilik Proje Destek Yönetmeliği",
@@ -3333,7 +3337,8 @@
        "ders": "onodeme"
       },
       {
-       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)"
+       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)",
+       "ders": "parasalsinir"
       },
       {
        "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)",
@@ -3399,7 +3404,8 @@
        "ders": "onodeme"
       },
       {
-       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)"
+       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)",
+       "ders": "parasalsinir"
       },
       {
        "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)",
@@ -3560,7 +3566,8 @@
        "ders": "onodeme"
       },
       {
-       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)"
+       "ad": "Muhasebat Genel Müdürlüğü Genel Tebliğ (Sıra No:94) (Parasal Sınırlar)",
+       "ders": "parasalsinir"
       },
       {
        "ad": "Tasfiye Genel Tebliği (Elektronik İhale Seri No:1)",
@@ -3783,7 +3790,8 @@
        "ders": "sivilsav"
       },
       {
-       "ad": "5902 sayılı Afet ve Acil Durum Yönetimi Başkanlığının Teşkilat ve Görevleri Hakkında Kanun (İlgili Maddeleri)"
+       "ad": "5902 sayılı Afet ve Acil Durum Yönetimi Başkanlığının Teşkilat ve Görevleri Hakkında Kanun (İlgili Maddeleri)",
+       "ders": "afad5902"
       },
       {
        "ad": "Sivil Savunma ile İlgili Şahsi Mükellefiyet, Tahliye ve Seyrekleştirme, Planlama ve Diğer Hizmetler Tüzüğü",

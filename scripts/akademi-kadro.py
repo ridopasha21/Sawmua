@@ -196,7 +196,7 @@ DERS = [
     (r'tebligat kanununun uygulanmasına', 'tebligat-yon'),
     (r'6563 sayılı', '6563'),
     (r'devlet arşiv hizmetleri', '33899'),
-    (r'5429 sayılı', '5429'),
+    (r'(?:.*)5429 sayılı', '5429'),
     (r'6585 sayılı', '6585'),
     (r'6502 sayılı', '6502'),
     (r'1163 sayılı', '1163'),
@@ -349,6 +349,11 @@ DERS = [
     (r'tarife kontenjanları$', 'kontenjan'),
     (r'2009/15581', 'muhafazaihale'),
     (r'.*türkiye afet müdahale planı', 'tamp'),
+    (r'5902 sayılı', 'afad5902'),
+    (r'esnaf ve sanatkar odaları arasında', 'odamutabakat'),
+    (r'muhasebat genel müdürlüğü genel tebliğ.{0,40}94', 'parasalsinir'),
+    (r'esnaf ve sanatkar ile tacir ve sanayicinin ayrımına', 'esnaftacir'),
+    (r'esnaf ve sanatkarlar ile tacir ve sanayiciyi belirleme koordinasyon kurulu kararı', 'esnafmeslek'),
 ]
 
 
