@@ -1,0 +1,567 @@
+{
+ "id": "markaturq",
+ "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge (5973)",
+ "kisa": "Marka ve TURQUALITY®",
+ "belge": "gen-5973-marka",
+ "aciklama": "Marka ve TURQUALITY® destek programlarına giriş, hedef pazar, gelişim yol haritası ve performans. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "giris",
+   "ad": "Programa giriş ve hedef pazar",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "34"
+   ],
+   "amac": "Başvuru şartlarını, ön incelemeyi, hedef pazarı ve gelişim yol haritasını bilmek.",
+   "anlatim": [
+    {
+     "b": "İki program",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Marka destek programı uluslararası marka olma yolundaki şirketler içindir. TURQUALITY® daha ileri düzeydeki markaları destekler.",
+      "Hangi düzeyde olunduğu ön incelemede ölçülür."
+     ]
+    },
+    {
+     "b": "Başvuru şartları",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Son üç yılın ortalama ihracatı en az 5 milyon ABD doları olmalı, marka yurt içinde ve en az bir Madrid Protokolü ülkesinde 1 yıl önce tescil edilmiş olmalıdır.",
+      "Son bir yılda en az 15 milyon dolar ihracat varsa ortalama ihracat ve 1 yıllık tescil şartı aranmaz."
+     ],
+     "ornek": "İhracatı yıllara göre 4, 5 ve 6 milyon dolar olan şirketin ortalaması 5 milyon dolardır; şart sağlanır."
+    },
+    {
+     "b": "Ön inceleme",
+     "m": [
+      "15",
+      "34"
+     ],
+     "p": [
+      "Bakanlık, şirketin son 1 yılda hizmet almadığı bir danışmanlık firmasını görevlendirir. Ücreti şirket 1 ay içinde öder.",
+      "Kapsama alınmayan şirket, müracaatlar arasında en az 6 ay olmak üzere yeniden inceleme isteyebilir."
+     ]
+    },
+    {
+     "b": "Gelişim yol haritası",
+     "m": [
+      "16",
+      "20"
+     ],
+     "p": [
+      "Şirketin 5 yıllık planıdır; ilki kapsama alınmanın bildirilmesinden sonra 6 ay içinde Bakanlığa verilir. Ön incelemeyi yapan firma bunu hazırlayamaz.",
+      "Destek ödemesi, yol haritası onaylandıktan sonra yapılır."
+     ]
+    },
+    {
+     "b": "Hedef pazar",
+     "m": [
+      "17",
+      "18"
+     ],
+     "p": [
+      "Şirket, hedef ülkesini Bakanlığa onaylatır. Beş yıllık süre, o pazardaki desteklenen ilk ödeme belgesiyle başlar.",
+      "Hiç destek alınmayan yıl, bir defaya mahsus olmak üzere sürenin sonuna eklenebilir."
+     ],
+     "ornek": "Almanya hedef pazar olarak ocakta onaylanmış, ilk desteklenen ödeme mayısta yapılmışsa 5 yıl mayısta başlar."
+    },
+    {
+     "b": "Sınırlar",
+     "m": [
+      "13",
+      "19"
+     ],
+     "p": [
+      "Bir holdingin aynı anda en çok 6 markası desteklenir. Yıllık parasal sınırlar her yıl güncellenir."
+     ],
+     "dikkat": "TURQUALITY® bir marka kalitesi unvanı gibi görünse de hukuken destek programının ve Bakanlık adına tescilli markanın adıdır."
+    }
+   ],
+   "temel": [
+    "İki program vardır: Marka destek programı ve TURQUALITY® destek programı.",
+    "Başvuran şirket önce danışmanlık firmasınca incelenir; kararı Bakanlık verir.",
+    "Her hedef pazar 5 yıl desteklenir ve önceden onaylanır."
+   ],
+   "sinav": [
+    "Son 3 yılın ortalama ihracatı en az 5.000.000 ABD doları olmalıdır (m.14).",
+    "Marka yurt içinde ve en az bir Madrid Protokolü ülkesinde en az 1 yıldır tescilli olmalıdır (m.14).",
+    "Son 1 yılda en az 15.000.000 dolar ihracat yapan şirkette bu iki şart aranmaz; tescillerin bulunması yeter (m.14).",
+    "İlk gelişim yol haritası kapsama alınmanın bildirilmesinden sonra 6 ay içinde verilir (m.20).",
+    "Ön incelemeyi yapan firma aynı şirketin yol haritasını hazırlayamaz (m.20).",
+    "Bir holdingin aynı anda en çok 6 markası kapsamda olabilir (m.19)."
+   ],
+   "analiz": [
+    {
+     "m": "14",
+     "p": "İhracat ve tescil şartı, desteğin gerçekten dışarıya açılmış markaya gitmesini sağlar. Çok yüksek ihracatı olan şirkette bu gösterge zaten vardır."
+    },
+    {
+     "m": "18",
+     "p": "Şirket istediği ülkedeki gideri sonradan bildiremez. Pazar önceden onaylanır; 5 yıl ise o pazardaki ilk desteklenen ödemeyle başlar."
+    },
+    {
+     "m": "20",
+     "p": "İnceleyen firma ile yol haritasını yazan firmanın ayrı olması çıkar çatışmasını önler."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Giriş şartları",
+     "basliklar": [
+      "Ölçüt",
+      "Genel yol",
+      "Yüksek ihracat yolu"
+     ],
+     "satirlar": [
+      [
+       "İhracat",
+       "3 yıllık ortalama en az 5 milyon dolar",
+       "Son 1 yılda en az 15 milyon dolar"
+      ],
+      [
+       "Marka tescili",
+       "En az 1 yıl önce alınmış",
+       "Tescilin bulunması yeterli"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Ön inceleme ücretinin ödenmesi",
+       "1 ay"
+      ],
+      [
+       "Ön inceleme raporu",
+       "Çalışmanın başlamasından sonra 1 ay"
+      ],
+      [
+       "Müracaatlar arasındaki süre",
+       "En az 6 ay"
+      ],
+      [
+       "İlk gelişim yol haritası",
+       "6 ay"
+      ],
+      [
+       "Hedef pazar desteği",
+       "5 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "son 3 yıllık ortalama ihracatının en az 5.000.000 ABD Doları tutarında olması",
+     "anlam": "İhracat."
+    },
+    {
+     "m": "14",
+     "f": "2",
+     "alinti": "son 1 yıl içerisinde en az 15.000.000 ABD Doları ihracat yapmış olan şirkette",
+     "anlam": "Kolay yol."
+    },
+    {
+     "m": "19",
+     "f": "1",
+     "alinti": "aynı anda en fazla 6 markası destek kapsamında olur",
+     "anlam": "Marka sayısı."
+    },
+    {
+     "m": "20",
+     "f": "6",
+     "alinti": "en geç 6 ay içerisinde Bakanlığa iletilmesi gerekir",
+     "anlam": "Yol haritası."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "markaturq-giris-k1",
+     "deste": "sayi",
+     "on": "Üç yıllık ortalama ihracat en az ne kadar olmalıdır?",
+     "arka": "5 milyon ABD doları",
+     "m": "14"
+    },
+    {
+     "id": "markaturq-giris-k2",
+     "deste": "sayi",
+     "on": "Bir holdingin en çok kaç markası desteklenir?",
+     "arka": "6",
+     "m": "19"
+    },
+    {
+     "id": "markaturq-giris-k3",
+     "deste": "sure",
+     "on": "Bir hedef pazar kaç yıl desteklenir?",
+     "arka": "5 yıl",
+     "m": "18"
+    },
+    {
+     "id": "markaturq-giris-k4",
+     "deste": "sure",
+     "on": "İlk gelişim yol haritası ne zaman verilir?",
+     "arka": "6 ay içinde",
+     "m": "20"
+    },
+    {
+     "id": "markaturq-giris-k5",
+     "deste": "kavram",
+     "on": "Hedef pazarı kim onaylar?",
+     "arka": "Bakanlık",
+     "m": "18"
+    },
+    {
+     "id": "markaturq-giris-k6",
+     "deste": "makam",
+     "on": "Ön incelemeyi kim yapar?",
+     "arka": "Bakanlığın görevlendirdiği yönetim danışmanlığı firması",
+     "m": "15"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Programa giriş",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "ayrinti": "Sistemden Bakanlığa"
+     },
+     {
+      "ad": "Ön inceleme",
+      "ayrinti": "Danışmanlık firması yapar"
+     },
+     {
+      "ad": "Karar",
+      "ayrinti": "Bakanlık değerlendirir"
+     },
+     {
+      "ad": "Yol haritası",
+      "ayrinti": "6 ay içinde, başka firmayla"
+     },
+     {
+      "ad": "Hedef pazar",
+      "ayrinti": "Onaylanır, 5 yıl desteklenir"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "3 yılda ortalama 5, 1 yılda 15 milyon."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Sınavı yapan ödevi yazamaz."
+    }
+   ],
+   "tuzak": [
+    "5 milyon dolar toplam değil, üç yılın ortalamasıdır.",
+    "Hedef pazar süresi onay günü değil, ilk desteklenen ödeme belgesiyle başlar.",
+    "Destek kapsama alınınca başlar ama ödeme yol haritası onaylanınca yapılır."
+   ]
+  },
+  {
+   "id": "destek",
+   "ad": "Desteklenen giderler ve performans",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "21",
+    "22",
+    "25",
+    "27",
+    "28",
+    "30",
+    "32"
+   ],
+   "amac": "Desteklenen giderleri, başvuru sürelerini ve performansın sonuçlarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Tanıtım",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Hedef pazarlardaki tanıtım desteklenir. Türkçe ve yurt içine yönelik tanıtım kural olarak desteklenmez.",
+      "Yabancı alıcıların yurt içinde ağırlandığı tanıtım ayrıca düzenlenmiştir: yol hariç en çok 5 gün ve her alıcıdan en çok 5 temsilci."
+     ]
+    },
+    {
+     "b": "Fuar ve danışmanlık",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Yurt dışı fuarda katılım, stant ve nakliye giderleri desteklenir. Fuara resmî katılımcı destek kapsamındaki şirket olmalıdır.",
+      "Yazılımda Teknolojik Ürün Belgesi aranır; donanım desteklenmez."
+     ]
+    },
+    {
+     "b": "Birim, franchise ve depolama",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Hedef pazardaki birimin brüt kirası, kurulumu ve dekorasyonu desteklenir. Yurt dışı temsilcisinin değerlendirmesi 2 yılda bir yenilenir.",
+      "Kendi bayisinden kiralanan yer desteklenmez."
+     ]
+    },
+    {
+     "b": "Tescil, ruhsat, istihdam ve araştırma",
+     "m": [
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Yurt dışı marka ve patent tescili, pazara giriş belgeleri, ruhsatlar, belirli çalışanların ücretleri ve pazar araştırmaları da desteklenir."
+     ]
+    },
+    {
+     "b": "Başvuru ve tavan",
+     "m": [
+      "13",
+      "21",
+      "22",
+      "25",
+      "27"
+     ],
+     "p": [
+      "Ödeme belgesinden sonra 6 ay içinde başvurulur; fuarda süre faaliyetin bitiminden sonra 3 aydır.",
+      "Yıllık destek ihracatın yarısını geçemez. Hedef ülkede oran 20 puan artar."
+     ],
+     "ornek": "Fuar 20 Mart’ta bitmişse başvuru en geç 20 Haziran’da yapılır; ödemenin ocakta yapılmış olması bunu değiştirmez."
+    },
+    {
+     "b": "Performans",
+     "m": [
+      "28",
+      "30",
+      "32"
+     ],
+     "p": [
+      "Şirket mali verilerini her yıl haziran sonuna kadar girer. Beşinci yılda ortalama puanı yetersizse oran %40’a, izleyen yıl yine yetersizse %25’e iner; sonra marka kapsamdan çıkarılır."
+     ],
+     "ornek": "Oranı %25’e inen marka izleyen yıl yeterli puan alırsa oran yeniden %50 olur.",
+     "dikkat": "Türk İhraç Ürünleri Fuarına seçilip mazeretsiz katılmamak başvuruları bir yıl kısıtlar."
+    }
+   ],
+   "temel": [
+    "Tanıtım, fuar, danışmanlık, birim, franchise, istihdam, tescil ve ruhsat giderleri desteklenir.",
+    "Genel başvuru süresi 6 ay, fuarda 3 aydır.",
+    "Performansı yetersiz markanın destek oranı düşer, sürerse marka kapsamdan çıkarılır."
+   ],
+   "sinav": [
+    "Yıllık destek toplam ihracatın yarısını geçemez (m.13).",
+    "Yurt dışındaki alıcılar için yurt içinde yapılan tanıtım en çok 5 gün desteklenir (m.4).",
+    "Yazılımın Teknolojik Ürün Belgesi (TÜR) bulunmalıdır (m.6).",
+    "Yerinde inceleme değerlendirmesi 2 yılda bir güncellenir (m.7).",
+    "Mali veriler her yıl haziran sonuna kadar sisteme girilir (m.30).",
+    "Oran, performansa göre %50’den %40’a, sonra %25’e inebilir (m.30).",
+    "TURQUALITY® ibaresini yalnız TURQUALITY® programındaki şirketler, kapsamda kaldıkça kullanır (m.28)."
+   ],
+   "analiz": [
+    {
+     "m": "22",
+     "p": "Fuarda birçok harcama önceden yapılır. Bu yüzden süre her ödemeden değil, faaliyetin bitiminden işler ve daha kısadır."
+    },
+    {
+     "m": "30",
+     "p": "Yaptırım basamaklıdır: şirkete toparlanma fırsatı verilir, puanı yeterli olursa oran yeniden %50’ye çıkar."
+    },
+    {
+     "m": "32",
+     "p": "Bakanlıkça seçildiği hâlde mazeretsiz fuara katılmayan şirketin ilgili marka başvuruları bir yıl kısıtlanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Performans basamakları",
+     "basliklar": [
+      "Aşama",
+      "Destek oranı"
+     ],
+     "satirlar": [
+      [
+       "5’inci yıl ortalaması yeterli",
+       "%50 sürer"
+      ],
+      [
+       "5’inci yıl ortalaması yetersiz",
+       "%40, izlemeye alınır"
+      ],
+      [
+       "İzleyen yıl yine yetersiz",
+       "%25"
+      ],
+      [
+       "Sonraki yıl yine yetersiz",
+       "Marka kapsamdan çıkarılır"
+      ]
+     ]
+    },
+    {
+     "ad": "Başvuru süresi",
+     "basliklar": [
+      "Gider",
+      "Süre",
+      "Başlangıç"
+     ],
+     "satirlar": [
+      [
+       "Fuar",
+       "3 ay",
+       "Faaliyetin sona ermesi"
+      ],
+      [
+       "Öbür giderler",
+       "6 ay",
+       "Ödeme belgesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "22",
+     "f": "1",
+     "alinti": "faaliyetin sona erdiği tarihten itibaren en geç 3 ay içerisinde",
+     "anlam": "Fuar."
+    },
+    {
+     "m": "30",
+     "f": "4",
+     "alinti": "destek oranı %40 olarak uygulanır ve şirketin performansı izlemeye alınır",
+     "anlam": "İlk basamak."
+    },
+    {
+     "m": "13",
+     "f": "3",
+     "alinti": "toplam ihracatının yarısından fazla olamaz",
+     "anlam": "Tavan."
+    },
+    {
+     "m": "28",
+     "f": "1",
+     "alinti": "kapsamda bulundukları süre boyunca kullanabilirler",
+     "anlam": "İbare."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "markaturq-destek-k1",
+     "deste": "sure",
+     "on": "Fuar gideri için başvuru süresi nedir?",
+     "arka": "Faaliyet bitiminden sonra 3 ay",
+     "m": "22"
+    },
+    {
+     "id": "markaturq-destek-k2",
+     "deste": "oran",
+     "on": "İlk performans yetersizliğinde oran kaça iner?",
+     "arka": "%40",
+     "m": "30"
+    },
+    {
+     "id": "markaturq-destek-k3",
+     "deste": "oran",
+     "on": "İkinci yetersizlikte oran kaça iner?",
+     "arka": "%25",
+     "m": "30"
+    },
+    {
+     "id": "markaturq-destek-k4",
+     "deste": "sure",
+     "on": "Mali veriler ne zamana kadar girilir?",
+     "arka": "Haziran sonuna kadar",
+     "m": "30"
+    },
+    {
+     "id": "markaturq-destek-k5",
+     "deste": "kavram",
+     "on": "Yazılımda hangi belge aranır?",
+     "arka": "Teknolojik Ürün Belgesi",
+     "m": "6"
+    },
+    {
+     "id": "markaturq-destek-k6",
+     "deste": "sure",
+     "on": "Yerinde inceleme kaç yılda bir güncellenir?",
+     "arka": "2 yılda bir",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Performans yetersizse",
+    "katlar": [
+     {
+      "ad": "Kapsamdan çıkarma",
+      "ayrinti": "Üst üste yetersizliğin sonu"
+     },
+     {
+      "ad": "%25",
+      "ayrinti": "İzleyen yıl da yetersiz"
+     },
+     {
+      "ad": "%40",
+      "ayrinti": "5’inci yılda yetersiz, izleme"
+     },
+     {
+      "ad": "%50",
+      "ayrinti": "Olağan oran"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "50, 40, 25, çıkış."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Fuar biter, üç ay başlar."
+    }
+   ],
+   "tuzak": [
+    "Fuarın 3 aylık süresi ile genel 6 ay karıştırılır.",
+    "Marka programındaki şirket TURQUALITY® ibaresini kullanamaz.",
+    "Donanım, ulaşım ve konaklama danışmanlık desteğine girmez."
+   ]
+  }
+ ]
+}

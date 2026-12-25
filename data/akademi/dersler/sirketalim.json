@@ -1,0 +1,304 @@
+{
+ "id": "sirketalim",
+ "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge (5973)",
+ "kisa": "Şirket ve Marka Alımı",
+ "belge": "gen-5973-sirketalim",
+ "aciklama": "Yurt dışındaki şirketi ya da markayı satın alan Türk şirketine kira, tanıtım, danışmanlık ve kredi faizi desteği. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "alim",
+   "ad": "Yurt dışından şirket ve marka alımı",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "13",
+    "14",
+    "15",
+    "16",
+    "18",
+    "19"
+   ],
+   "amac": "Kapsama alınma şartlarını, iki ayrı destek türünü ve süreleri bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden şirket satın alınır?",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "Yeni ülkede sıfırdan marka tanıtmak uzun sürer. Tanınan bir marka ya da şirket alınınca pazar payı ve dağıtım ağı da kazanılır."
+     ]
+    },
+    {
+     "b": "Kapsama alınma",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Başvuru İhracat Genel Müdürlüğüne yapılır. Satın alınan marka en az 5 yıldır tescilli olmalıdır.",
+      "Alıcı ile satıcı ilişkili kişi olmamalıdır; aralarındaki olağan distribütörlük ya da tedarik ilişkisi buna girmez."
+     ],
+     "ornek": "Türk şirketi, daha önce distribütörlüğünü yaptığı İtalyan markasını satın alırsa bu ticari ilişki tek başına engel değildir."
+    },
+    {
+     "b": "Kira ve tanıtım",
+     "m": [
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+     ],
+     "p": [
+      "Birimde satın alınan markanın ürünleri pazarlanır, yalnız net kira desteklenir. Süre 4 yıldır.",
+      "Yurt dışı temsilcisi birimi her destek yılı sonunda inceler. Kapanma 1 ay içinde bildirilir."
+     ]
+    },
+    {
+     "b": "İleri teknolojiye sahip şirket alımı",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Satın alma için danışmanlık ve kredi faizi desteklenir. Faiz desteği için şirketin değerini gösteren rapor zorunludur.",
+      "Komisyon, ihracat artışı ve teknoloji transferi gibi katkılara bakar."
+     ]
+    },
+    {
+     "b": "Tavan ve tek şirket",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Yıllık kira ya da tanıtım desteği, ilgili ürünlerin o ülkeye yıllık ihracatının beşte birini geçemez.",
+      "Bir marka ancak bir şirketle desteklenir. Markanın sahipliği biterse 1 ay içinde bildirilir."
+     ],
+     "ornek": "İlgili ihracat 5 milyon TL ise bu ölçüye göre yıllık destek en çok 1 milyon TL olur."
+    },
+    {
+     "b": "Ödeme başvurusu",
+     "m": [
+      "18",
+      "19"
+     ],
+     "p": [
+      "Ödeme belgesinden sonra 6 ay içinde ihracatçı birliğine başvurulur. Eksik 3 ayda tamamlanır."
+     ],
+     "dikkat": "Kapsama alınma aşamasındaki 6 aylık eksik süresiyle karıştırılmamalıdır."
+    }
+   ],
+   "temel": [
+    "Yabancı şirket ya da marka satın alan Türk şirketi desteklenir.",
+    "Birim kira ve tanıtım bir grup, ileri teknolojiye sahip şirket alımı ayrı bir gruptur.",
+    "Önce destek kapsamına alınma başvurusu yapılır."
+   ],
+   "sinav": [
+    "Marka en az 5 yıldır tescilli ve tescili geçerli olmalıdır (m.4).",
+    "Alıcı ve satıcı, olağan ticari ilişki dışında ilişkili kişi olmamalıdır (m.4).",
+    "Kapsama alınma başvurusundaki eksikler 6 ay içinde tamamlanır (m.4).",
+    "1 yıl kesintisiz destek başvurusu yapmayan şirket kapsamdan çıkarılır (m.4).",
+    "Yıllık kira ya da tanıtım desteği ilgili ihracatın beşte birini geçemez (m.15).",
+    "Bir marka en çok bir şirketle kapsama alınabilir (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Beş yıllık tescil, satın alınan markanın pazarda gerçekten yerleşmiş olduğunu gösterir. Amaç hazır pazar payı ve dağıtım ağı kazanmaktır."
+    },
+    {
+     "m": "4",
+     "p": "Aynı grubun şirketleri arasındaki devir gerçek bir satın alma sayılmayabilir. Bu yüzden ilişkili kişiler arasındaki alım dışarıda bırakılır."
+    },
+    {
+     "m": "13",
+     "p": "İleri teknoloji alımında aranan yarar, Türkiye’ye teknoloji aktarılmasıdır; başvuruyu ayrı bir komisyon değerlendirir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki destek grubu",
+     "basliklar": [
+      "Ölçüt",
+      "Kira ve tanıtım",
+      "İleri teknoloji alımı"
+     ],
+     "satirlar": [
+      [
+       "Ne desteklenir?",
+       "Birim kirası, tanıtım",
+       "Danışmanlık, kredi faizi"
+      ],
+      [
+       "Kim değerlendirir?",
+       "Şirket ve Marka Alımları Komisyonu",
+       "İleri Teknolojiye Sahip Şirket Alımları Komisyonu"
+      ],
+      [
+       "Ayırt edici koşul",
+       "5 yıllık tescil",
+       "Teknoloji transferi katkısı, değerleme raporu"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Olay",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Kapsama alınmada eksik tamamlama",
+       "6 ay"
+      ],
+      [
+       "Ret sonrası yeni başvuru",
+       "2 ay sonra"
+      ],
+      [
+       "Ödeme başvurusu",
+       "6 ay"
+      ],
+      [
+       "Ödeme başvurusunda eksik tamamlama",
+       "3 ay"
+      ],
+      [
+       "Marka sahipliğinin bittiğini bildirme",
+       "1 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "4",
+     "alinti": "en az 5 yıldır tescilli ve tescilinin geçerliliğini koruyan bir markaya sahip olması",
+     "anlam": "Tescil."
+    },
+    {
+     "m": "15",
+     "f": "8",
+     "alinti": "ilgili ülkeye yıllık ihracatının beşte birinden fazla olamaz",
+     "anlam": "Tavan."
+    },
+    {
+     "m": "15",
+     "f": "13",
+     "alinti": "Bir marka, bu Genelge kapsamında en fazla bir şirket ile destek kapsamına alınabilir",
+     "anlam": "Tek şirket."
+    },
+    {
+     "m": "14",
+     "f": "3",
+     "alinti": "Faiz ödemelerine ilişkin ödeme başvuruları 3 aylık dönemler halinde yapılır",
+     "anlam": "Faiz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sirketalim-alim-k1",
+     "deste": "sure",
+     "on": "Marka en az kaç yıldır tescilli olmalıdır?",
+     "arka": "5 yıl",
+     "m": "4"
+    },
+    {
+     "id": "sirketalim-alim-k2",
+     "deste": "oran",
+     "on": "Yıllık kira ya da tanıtım desteğinin ihracata göre tavanı nedir?",
+     "arka": "Beşte bir",
+     "m": "15"
+    },
+    {
+     "id": "sirketalim-alim-k3",
+     "deste": "sure",
+     "on": "Kira ve tanıtım desteği kaç yıl sürer?",
+     "arka": "4 yıl",
+     "m": "7"
+    },
+    {
+     "id": "sirketalim-alim-k4",
+     "deste": "sure",
+     "on": "Faiz desteği başvurusu hangi dönemlerle yapılır?",
+     "arka": "3 aylık",
+     "m": "14"
+    },
+    {
+     "id": "sirketalim-alim-k5",
+     "deste": "sayi",
+     "on": "Bir marka kaç şirketle kapsama alınır?",
+     "arka": "Bir",
+     "m": "15"
+    },
+    {
+     "id": "sirketalim-alim-k6",
+     "deste": "makam",
+     "on": "Kapsama alınma başvurusu nereye yapılır?",
+     "arka": "İhracat Genel Müdürlüğüne",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Şirket ve marka alımında destekler",
+    "gruplar": [
+     {
+      "ad": "Birim ve tanıtım",
+      "ogeler": [
+       {
+        "ad": "Birim kira",
+        "ayrinti": "Net kira, 4 yıl"
+       },
+       {
+        "ad": "Tanıtım",
+        "ayrinti": "Birime ya da tescile bağlı, 4 yıl"
+       }
+      ]
+     },
+     {
+      "ad": "İleri teknoloji",
+      "ogeler": [
+       {
+        "ad": "Danışmanlık",
+        "ayrinti": "İlişkili olmayan uzmandan"
+       },
+       {
+        "ad": "Kredi faizi",
+        "ayrinti": "3 aylık başvuru"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "5 yıllık marka, 4 yıl destek, beşte bir tavan."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kendi kardeşinden şirket alana destek yok."
+    }
+   ],
+   "tuzak": [
+    "Öbür birim kira desteğinde tavan ihracatın yarısıdır; burada beşte biridir.",
+    "Kapsama alınma eksiği 6 ay, ödeme eksiği 3 aydır.",
+    "Marka el değiştirirse destek kendiliğinden yeni sahibe geçmez."
+   ]
+  }
+ ]
+}

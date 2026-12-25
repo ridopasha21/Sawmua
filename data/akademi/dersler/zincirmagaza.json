@@ -1,0 +1,320 @@
+{
+ "id": "zincirmagaza",
+ "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge (5973)",
+ "kisa": "Zincir Mağaza Desteği",
+ "belge": "gen-5973-magaza",
+ "aciklama": "Yurt dışına açılan zincir mağaza markalarının başvuru şartları, desteklenen giderleri ve süreleri. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "zincir",
+   "ad": "Çok kanallı zincir mağaza desteği",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "15",
+    "18",
+    "20"
+   ],
+   "amac": "Başvuru şartlarını, birim ve franchise kurallarını, süreleri bilmek.",
+   "anlatim": [
+    {
+     "b": "Amaç",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Yurt içinde büyümüş perakende zincirinin yurt dışında mağaza açması desteklenir. Marka hem mağazada hem internet gibi başka kanallarda satış yapan bir zincirdir."
+     ]
+    },
+    {
+     "b": "Başvuru şartları",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Yurt içinde ticaret siciline kayıtlı en az 100 mağaza bulunmalıdır. Marka, yurt içinde ve Madrid Protokolüne taraf en az bir ülkede en az 1 yıl önce tescil edilmiş olmalıdır.",
+      "Uygun görülmeyen şirket 6 ay sonra yeniden başvurabilir."
+     ],
+     "ornek": "98 mağazası bulunan zincir, iki mağaza daha açıp kaydettirmeden bu şartı sağlamaz."
+    },
+    {
+     "b": "Neler desteklenir?",
+     "m": [
+      "4",
+      "5",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Yurt dışı tanıtımı, birimin brüt kirası, kurulumu ve dekorasyonu, marka tescili ve pazar araştırması raporları desteklenir.",
+      "Türkçe ya da yurt içine yönelik tanıtım desteklenmez."
+     ]
+    },
+    {
+     "b": "Franchise",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Mağazayı markanın izniyle başka işletmeci açar. İşletmeci, kiraya veren ve destek alan şirket ilişkili kişi olmamalıdır.",
+      "Hesap, destek alan şirkete yansıtılan tutar üzerinden yapılır."
+     ],
+     "ornek": "Mağaza açma gideri 100 birim, markaya yansıtılan 40 birimse hesap 40 birim üzerinden yapılır."
+    },
+    {
+     "b": "Yerinde inceleme ve bildirim",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Bakanlık yurt dışı temsilcisi birimi yerinde inceler; form 2 yılda bir yenilenir. Kapanma ve taşınma 1 ay içinde bildirilir.",
+      "Uygun bulunmayan birim için en az 6 ay sonra yeniden başvurulabilir."
+     ]
+    },
+    {
+     "b": "Süre, tavan ve başvuru",
+     "m": [
+      "11",
+      "12",
+      "13",
+      "15",
+      "18",
+      "20"
+     ],
+     "p": [
+      "Destek kapsama alınma tarihinde başlar. Süre sonunda performans ölçülür.",
+      "Yıllık destek ihracatın %20’sini geçemez. Ödeme belgesinden sonra 6 ay içinde başvurulur."
+     ],
+     "dikkat": "Kapsama alınmadan önce yapılan harcama desteklenmez."
+    }
+   ],
+   "temel": [
+    "Yurt içinde en az 100 fiziksel mağazası olan marka başvurabilir.",
+    "Tanıtım, birim, franchise, tescil ve pazar araştırması giderleri desteklenir.",
+    "Başvurular kayıtlı elektronik posta (KEP) üzerinden yürür."
+   ],
+   "sinav": [
+    "Marka hem yurt içinde hem en az bir Madrid Protokolü ülkesinde en az 1 yıldır tescilli olmalıdır (m.9).",
+    "Yıllık destek yıllık ihracatın %20’sini geçemez (m.13).",
+    "Ödeme ve faaliyet, kapsama alındıktan sonra gerçekleşmelidir (m.11).",
+    "Yerinde inceleme formu 2 yılda bir güncellenir (m.5).",
+    "Kapsama alınmayan şirket 6 ay sonra yeniden başvurabilir (m.10).",
+    "Kapanan ya da taşınan birim 1 ay içinde bildirilir (m.5)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Bu destekte markanın mağaza düzeni esastır. Temsilci birimin zincirin satış noktası olarak kurulup kurulmadığına bakar; ürünleri ayrıca değerlendirmez."
+    },
+    {
+     "m": "6",
+     "p": "Franchise’ta mağazayı başkası işletir. Destek, giderin markanın sahibine yansıyan bölümü üzerinden hesaplanır."
+    },
+    {
+     "m": "9",
+     "p": "100 mağaza şartı, iş modelinin yurt içinde denendiğini gösterir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yerinde inceleme",
+     "basliklar": [
+      "Destek",
+      "Güncelleme"
+     ],
+     "satirlar": [
+      [
+       "Birim kira (genel)",
+       "Her destek yılı sonunda"
+      ],
+      [
+       "Zincir mağaza",
+       "2 yılda bir"
+      ]
+     ]
+    },
+    {
+     "ad": "Sayılar",
+     "basliklar": [
+      "Konu",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "Yurt içi mağaza",
+       "En az 100"
+      ],
+      [
+       "Marka tescili",
+       "En az 1 yıl önce"
+      ],
+      [
+       "Yıllık destek",
+       "İhracatın en çok %20’si"
+      ],
+      [
+       "Ödeme başvurusu",
+       "6 ay"
+      ],
+      [
+       "Eksik tamamlama",
+       "3 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "yurt içinde en az 100 fiziksel perakende mağazası bulunması",
+     "anlam": "Mağaza."
+    },
+    {
+     "m": "13",
+     "f": "2",
+     "alinti": "yıllık destek tutarı yıllık ihracatının %20’sinden fazla olamaz",
+     "anlam": "Tavan."
+    },
+    {
+     "m": "5",
+     "f": "7",
+     "alinti": "2 yılda bir güncellenir",
+     "anlam": "İnceleme."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "ret bildirim tarihinden itibaren 6 ay sonra yeniden müracaatta bulunabilir",
+     "anlam": "Ret."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "zincirmagaza-zincir-k1",
+     "deste": "sayi",
+     "on": "Yurt içinde en az kaç mağaza gerekir?",
+     "arka": "100",
+     "m": "9"
+    },
+    {
+     "id": "zincirmagaza-zincir-k2",
+     "deste": "oran",
+     "on": "Yıllık desteğin ihracata göre tavanı nedir?",
+     "arka": "%20",
+     "m": "13"
+    },
+    {
+     "id": "zincirmagaza-zincir-k3",
+     "deste": "sure",
+     "on": "Yerinde inceleme formu ne sıklıkla yenilenir?",
+     "arka": "2 yılda bir",
+     "m": "5"
+    },
+    {
+     "id": "zincirmagaza-zincir-k4",
+     "deste": "sure",
+     "on": "Ret sonrası ne zaman yeniden başvurulur?",
+     "arka": "6 ay sonra",
+     "m": "10"
+    },
+    {
+     "id": "zincirmagaza-zincir-k5",
+     "deste": "kavram",
+     "on": "Başvuru süreci hangi yolla yürür?",
+     "arka": "KEP",
+     "m": "1"
+    },
+    {
+     "id": "zincirmagaza-zincir-k6",
+     "deste": "sure",
+     "on": "Kapanan birim ne zaman bildirilir?",
+     "arka": "1 ay içinde",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Zincir başvurabilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Yurt içinde en az 100 mağaza var mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "x"
+       ],
+       [
+        "Evet",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Yurt içi ve yurt dışı tescil en az 1 yıllık mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "x"
+       ],
+       [
+        "Evet",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Yurt içi tescil başvurusu yurt dışındakinden önce ya da aynı gün mü?",
+      "secenek": [
+       [
+        "Hayır",
+        "x"
+       ],
+       [
+        "Evet",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Öbür şartlar da varsa Bakanlığa başvurur.",
+      "m": "10"
+     },
+     "x": {
+      "sonuc": "Başvuru şartı eksik.",
+      "m": "9"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "100 mağaza, %20 tavan, 2 yılda bir inceleme."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce içeride yüz, sonra dışarıda söz."
+    }
+   ],
+   "tuzak": [
+    "Mağaza sayısı yurt dışında değil yurt içinde aranır.",
+    "Tavan ihracatın yarısı değil beşte biridir.",
+    "Kendi bayisinden ya da franchise’ından kiralanan birim desteklenmez."
+   ]
+  }
+ ]
+}

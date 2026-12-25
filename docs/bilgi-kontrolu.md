@@ -261,3 +261,10 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `tasarimorg` Tasarım Organizasyonu Desteğine İlişkin Genelge | – | |
 | `tqtanitim` TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge | – | |
 | `gemitasarim` Gemi ve Yat Sektörü Tasarım Desteğine İlişkin Genelge | – | |
+| `tasarimofis` Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge | – | |
+| `sirketalim` Şirket ve Marka Alım Desteğine İlişkin Genelge | – | |
+| `zincirmagaza` Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge | – | |
+| `yesilproje` Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge | – | |
+| `markaturq` Marka ve TURQUALITY® Desteğine İlişkin Genelge | – | |
+| `adaygenel` Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik | – | |
+| `tarimtahlil` Serbest Dolaşıma Giriş Rejimi Tebliği (Seri No: 2) | – | |

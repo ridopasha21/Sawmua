@@ -1822,7 +1822,8 @@
        "ders": "ihrdestek"
       },
       {
-       "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge"
+       "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge",
+       "ders": "sirketalim"
       },
       {
        "ad": "Birim Kira Desteğine İlişkin Genelge",
@@ -1833,20 +1834,24 @@
        "ders": "tanitimdestek"
       },
       {
-       "ad": "Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge"
+       "ad": "Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge",
+       "ders": "yesilproje"
       },
       {
-       "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge"
+       "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge",
+       "ders": "tasarimofis"
       },
       {
        "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge",
        "ders": "gemitasarim"
       },
       {
-       "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge"
+       "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge",
+       "ders": "markaturq"
       },
       {
-       "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge"
+       "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge",
+       "ders": "zincirmagaza"
       },
       {
        "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge",
@@ -2062,7 +2067,8 @@
        "ders": "ihrdestek"
       },
       {
-       "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge"
+       "ad": "Şirket ve Marka Alım Desteğine İlişkin Genelge",
+       "ders": "sirketalim"
       },
       {
        "ad": "Birim Kira Desteğine İlişkin Genelge",
@@ -2073,20 +2079,24 @@
        "ders": "tanitimdestek"
       },
       {
-       "ad": "Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge"
+       "ad": "Yeşil Mutabakata Uyum Projesi Desteğine İlişkin Genelge",
+       "ders": "yesilproje"
       },
       {
-       "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge"
+       "ad": "Tasarımcı Şirket ve Tasarım Ofisi Desteğine İlişkin Genelge",
+       "ders": "tasarimofis"
       },
       {
        "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge",
        "ders": "gemitasarim"
       },
       {
-       "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge"
+       "ad": "Marka ve TURQUALITY® Desteğine İlişkin Genelge",
+       "ders": "markaturq"
       },
       {
-       "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge"
+       "ad": "Çok Kanallı Zincir Mağaza Desteğine İlişkin Genelge",
+       "ders": "zincirmagaza"
       },
       {
        "ad": "Tasarım Organizasyonu Desteğine İlişkin Genelge",
@@ -2466,7 +2476,8 @@
        "ders": "38592"
       },
       {
-       "ad": "Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik"
+       "ad": "Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik",
+       "ders": "adaygenel"
       },
       {
        "ad": "Ticaret Bakanlığı Rehberlik ve Teftiş Başkanlığı Yönetmeliği (26. Madde)",
@@ -2598,7 +2609,8 @@
        "ders": "yarimzaman"
       },
       {
-       "ad": "Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik"
+       "ad": "Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik",
+       "ders": "adaygenel"
       },
       {
        "ad": "Kamu Zararlarının Tahsiline İlişkin Usul ve Esaslar Hakkında Yönetmelik",
@@ -3448,7 +3460,8 @@
        "ders": "ticarikalite"
       },
       {
-       "ad": "Tarım Ürünleri İthalatı Gümrük Genel Tebliği (Serbest Dolaşıma Giriş Rejimi) Seri No 2"
+       "ad": "Tarım Ürünleri İthalatı Gümrük Genel Tebliği (Serbest Dolaşıma Giriş Rejimi) Seri No 2",
+       "ders": "tarimtahlil"
       },
       {
        "ad": "İthalat Rejim Kararı 3350 Sayılı CK",

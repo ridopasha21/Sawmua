@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye destek genelgeleri, aday memur eğitimi ve tarım ürünü tahlili dersleri
+
+- Yedi yeni ders: 5973 sayılı Karar’ın Marka ve TURQUALITY®, çok kanallı zincir mağaza, tasarımcı şirket ve tasarım ofisi, şirket ve marka alımı, Yeşil Mutabakata uyum projesi genelgeleri; Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik; işlenmiş tarım ürünlerinin tahlili (Serbest Dolaşıma Giriş Rejimi Tebliği, Seri No: 2).
+- Destek genelgelerinin metni ticaret.gov.tr’den, Genel Yönetmelik’in metni mevzuat.gov.tr’deki PDF’ten alındı; değişiklik çıkarsa elle yenilenir. Her yıl güncellenen tutarlar yazılmadı.
+- Toplam: 234 ders, 2.994 soru, 4.753 madde.
+
 ## 25.12.2026: Akademi’ye ihracat destek genelgeleri dersleri
 
 - Sekiz yeni ders: 5973 sayılı Karar’ın yurt dışı pazar araştırması, birim kira, tanıtım, sektörel ticaret ve alım heyeti, UR-GE, tasarım organizasyonu, TURQUALITY® tanıtım projesi ile gemi ve yat tasarımı genelgeleri. Her derste konu anlatımı, tablo, şema, kart ve soru var; her yıl güncellenen destek üst sınırları yazılmadı.
