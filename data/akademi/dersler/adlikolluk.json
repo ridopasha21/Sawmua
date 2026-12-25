@@ -41,10 +41,10 @@
       "6"
      ],
      "p": [
-      "İhbar, şikâyet, yakalama ve el koyma gecikmeden iki yere bildirilir: Cumhuriyet başsavcılığı ve en üst dereceli kolluk amiri. Gümrükte bu amir, gümrük muhafaza kaçakçılık ve istihbarat müdürüdür.",
+      "İhbar, şikâyet, yakalama ve el koyma gecikmeden Cumhuriyet başsavcılığına bildirilir. Yönetmelik’in 2013 yılında değişen bazı hükümleri (kolluk amirine bildirim gibi) dava konusu oldu; bu ders ve sorular savcılığa bildirim kuralına dayanır.",
       "Bildirim yapıldı diye olay yeri kendi haline bırakılmaz. Delilin bozulmaması için gereken önlem alınır, soruşturma savcının talimatıyla sürdürülür."
      ],
-     "ornek": "Gece 02.30'da konteynerde kaçak eşya bulundu. Sabah mesaisi beklenmez; savcılığa ve müdüre hemen haber verilir, konteynerin durumu korunur."
+     "ornek": "Gece 02.30'da konteynerde kaçak eşya bulundu. Sabah mesaisi beklenmez; savcılığa hemen haber verilir, konteynerin durumu korunur."
     },
     {
      "b": "Sözlü emirle çalışmak",
@@ -92,10 +92,10 @@
     "Gümrük muhafazada da adli kolluk vardır."
    ],
    "sinav": [
-    "Gümrükte en üst dereceli kolluk amiri: gümrük muhafaza kaçakçılık ve istihbarat müdürü (m.3).",
+    "Adli kolluk, bağlı olduğu kolluk teşkilatının bir parçasıdır (m.5).",
     "Adli görevi olmayan üst, soruşturmayla ilgili emir veremez (m.5).",
     "Özlük işlerini kendi teşkilatı yürütür (m.5).",
-    "İhbar, şikâyet, el konulan olay ve yakalama derhâl Cumhuriyet başsavcılığına ve en üst dereceli kolluk amirine bildirilir (m.6).",
+    "İhbar, şikâyet, el konulan olay ve yakalama derhâl Cumhuriyet başsavcılığına bildirilir (m.6).",
     "Savcı emrini yazılı, acele hâlde sözlü verir; sözlü emir hemen yerine getirilir (m.6).",
     "Şüphelinin lehine ve aleyhine olan bütün deliller toplanır, fezlekeyle sunulur (m.6).",
     "Başsavcı her yıl sonunda adli kolluk sorumluları hakkında değerlendirme raporu düzenler (m.11)."
@@ -155,7 +155,7 @@
     {
      "m": "6",
      "f": "2",
-     "alinti": "derhâl Cumhuriyet başsavcılığına ve en üst dereceli kolluk amirine bildirir",
+     "alinti": "derhâl Cumhuriyet başsavcılığına",
      "anlam": "Bildirim."
     },
     {
@@ -182,9 +182,9 @@
     {
      "id": "adlikolluk-esaslar-k2",
      "deste": "makam",
-     "on": "Gümrükte en üst dereceli kolluk amiri kim?",
-     "arka": "Gümrük muhafaza kaçakçılık ve istihbarat müdürü",
-     "m": "3"
+     "on": "Adli kolluğun özlük işlerini kim yürütür?",
+     "arka": "Bağlı olduğu teşkilat",
+     "m": "5"
     },
     {
      "id": "adlikolluk-esaslar-k3",

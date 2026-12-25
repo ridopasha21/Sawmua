@@ -4,6 +4,11 @@
 
 - Bakanlığın geçerli BTB listesinden 1 yeni kayıt eklendi (TR160000260059, 8428.90.90.90.00, 24.12.2026, engelliler için tekerlekli sandalye lifti); çıkan kayıt yok. Toplam 2.473 → 2.474. Kaynak izleri kontrol tarihi 25.12.2026.
 
+## 25.12.2026: Akademi’de dokuz derse 53 yeni soru, Adli Kolluk dersi düzeltildi
+
+- Akademi’de dokuz derse 53 yeni soru eklendi: Mutemetler (12), Sınır Kapıları (10), Hastalık Raporu (9), Adli Kolluk (5), İlan (4), Dilekçe Hakkı (4), 474 sayılı Kanun (3), 2976 sayılı Kanun (3), 640 sayılı KHK (3). Toplam 3.513 soru var.
+- Adli Kolluk dersi düzeltildi: Yönetmelik’in 2013 değişikliğiyle gelen “en üst dereceli kolluk amiri” hükümleri dava konusu olduğu ve son durumu resmî metinden doğrulanamadığı için ders ve sorulardan çıkarıldı. İhbarın Cumhuriyet başsavcılığına derhâl bildirilmesi kuralı kaldı.
+
 ## 25.12.2026: Akademi’de altı göreve özel derse 53 yeni soru
 
 - Akademi’de altı göreve özel derse 53 yeni soru eklendi: Dâhilde İşleme (12), Tasfiye (10), Sınır Ticareti (9), Hizmet İhracatı (9), Taşra Teşkilatı (7), Bakanlığın Görevleri (6). Toplam 3.460 soru var.
