@@ -102,6 +102,10 @@ test('Ne Yapmalıyım: her aşama ve olayda sekiz başlık, türüne göre hük�
   assert.doesNotMatch(yediyi(eval_({ transitType: 'tir', stage: 'varis', issue: 'eksik', status: 'sdo' })), /28 gün/);
   const ihrac = yediyi(eval_({ transitType: 'ortak', stage: 'varis', issue: 'fazla', status: 'sd' }));
   assert.match(ihrac, /m\.242\/1/); assert.doesNotMatch(ihrac, /m\.235\/5-d/);
+  for (const issue of ['eksik', 'fazla', 'beyan']) {   // TIR’da ulusal transit süresi, sevkten önce de varış süreci yazılmaz
+    assert.doesNotMatch(JSON.stringify(eval_({ transitType: 'tir', stage: 'varis', issue }).checks), /28 gün/);
+    assert.doesNotMatch(JSON.stringify(eval_({ transitType: 'ulusal', stage: 'hareket', issue }).bolumler), /m\.239|m\.240/);
+  }
   const once = yediyi(eval_({ transitType: 'ulusal', stage: 'hareket', issue: 'eksik', status: 'sdo' }));
   assert.match(once, /m\.22\/2/); assert.doesNotMatch(once, /28 gün/);
 });

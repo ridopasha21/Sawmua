@@ -4,6 +4,7 @@ import { TRANSIT_KAYNAK, atifYaz } from './transit-kaynak.js';
 import { TRANSIT_DERS } from './transit-dersler.js';
 import { TRANSIT_OLAY } from './transit-olaylar.js';
 import { TRANSIT_KARSILASTIRMA, TRANSIT_CIZELGE, TRANSIT_GOREV } from './transit-tablo.js';
+import { TRANSIT_AGAC } from './transit-agac.js';
 import { TRANSIT_VAKA } from './transit-vakalar.js';
 import { TRANSIT_SSS, TRANSIT_SORU } from './transit-sss.js';
 import { TRANSIT_DEGISIKLIK } from './transit-degisiklik.js';
@@ -17,8 +18,8 @@ const GRUP = [
 const hepsi = new Map([...TRANSIT_DERS, ...NCTS_DERS].map(d => [d.id, d]));
 
 /** Olay kaydını sayfadaki zincir biçimine çevirir. */
-const zincir = o => ({ olay: o.olay, nitelik: o.nitelendirme, delil: o.deliller.join('; ') + '.', makam: o.makam, islem: o.islem.join(' '),
-  dayanak: o.dayanak.map(([ref, ne]) => `${atifYaz(ref)}: ${ne}`).join(' ') });
+const zincir = o => ({ olay: o.olay, nitelik: o.nitelendirme, delil: o.deliller, makam: o.makam, islem: o.islem,
+  dayanak: o.dayanak.map(([ref, ne]) => `${atifYaz(ref)}: ${ne}`) });
 
 const KIM = ['Rejim hak sahibi', 'Hareket idaresi', 'Yol ve transit idaresi', 'Varış idaresi', 'Hareket idaresi'];
 const SEMA = ['Beyanı, belgeleri ve teminatı verir', 'Kabul eder, kontrol eder, mühürler, serbest bırakır', 'Olayı ve sınır geçişini kaydeder', 'Mührü ve eşyayı kontrol eder, sonucu bildirir', 'Bilgileri karşılaştırır, ibra eder'];
@@ -28,6 +29,7 @@ const EK = {
   temel: { sema: KIM.map((kim, i) => [kim, SEMA[i]]),
     detay: [{ seviye: 1, baslik: TRANSIT_GOREV.baslik, p: [TRANSIT_GOREV.not],
       tablo: { ad: TRANSIT_GOREV.baslik, bas: ['Aşama', ...TRANSIT_GOREV.sutunlar], satir: TRANSIT_GOREV.satirlar.map(s => s.slice(0, 6)) } }] },
+  teminat: { hesap: 'Teminat, doğabilecek vergilerin tamamını en yüksek oranla karşılamalıdır. Tercihli oranı ve A.TR’yi dikkate alma (Transit Tebliği m.4/4). Vergi Masası’ndaki sonucu ön hesap olarak kullan.' },
   ncts: { cizelge: TRANSIT_CIZELGE.adimlar.map(([an, mesaj, ne, ref]) => [an, `${mesaj}. ${ne} ${atifYaz(ref)}.`]) },
 };
 
@@ -61,6 +63,7 @@ export const TRANSIT = {
   ],
   lessons: GRUP.flatMap(([grup, idler]) => idler.map(id => ({ ...hepsi.get(id), ...EK[id], grup }))),
   olaylar: TRANSIT_OLAY.map(o => ({ title: o.title, ders: o.ders, adli: o.adli, hata: o.hata, zincir: zincir(o) })),
+  agac: TRANSIT_AGAC,
   karsilastirma: {
     ilk: ['ulusal', 'ortak'],
     sutunlar: sutun.map(([id, i]) => ({ id, ad: TRANSIT_KARSILASTIRMA.sutunlar[i - 1] })),

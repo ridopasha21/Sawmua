@@ -2,7 +2,7 @@ import { ADIM_BASLIKLARI, HIZLI_KONULAR, ADIM_DAYANAKLARI } from '../data/muayen
 import { IHRACAT } from '../data/muayene-rehber/ihracat.js';
 import { TRANSIT } from '../data/muayene-rehber/transit.js';
 import { YARGI } from '../data/muayene-rehber/yargi.js';
-import { evalRehber } from '../modules/muayene-rehber.js';
+import { evalRehber, REHBER_GUNU } from '../modules/muayene-rehber.js';
 import { $, element, add, p, h, panel, kutu, zengin, list, button, a, select, field, input, details, trTarih } from './ortak.js';
 import { sema, cizelge, bolum, hatalar, ornekBelge, guvence, cozum, zincirListesi, karsilastirma, sureHesabi, kararAgaci } from './gorsel.js';
 
@@ -209,13 +209,19 @@ const toast = p('', 'muted');
 toast.setAttribute('role','status');
 const agac = kararAgaci(data.agac, s => {
   if (!s) { printView = null; resultHost.replaceChildren(); toast.textContent = ''; return; }
+  if (s.girdi) {   // Transit: ağacın yanıtları formdaki seçeneklere karşılık gelir.
+    renderResult({ ...evalRehber(data, { ...s.girdi, lesson: s.ders, date: REHBER_GUNU, description: '-', amount: '-', guarantee: s.girdi.guarantee ?? 'yes' }), headline: s.ad });
+    toast.textContent = 'Kontrol listesi hazır.';
+    return;
+  }
   const lesson = lessonMap.get(s.ders);
   renderResult({ lesson, status: 'incele', headline: s.ad, refs: lesson.refs, checks: lesson.steps, flags: s.uyari ?? [], next: lesson.next, risk: true, legal: '../mevzuat/', kod: s.kod });
   toast.textContent = 'Kontrol listesi hazır.';
 });
-add($('islem-icerik'), agac ? panel(h('Soruları yanıtla, işlemi bulalım'), agac) : null,
+if (transit) add($('islem-icerik'), panel(operationForm), panel(details('Fark buldum: soruları yanıtla, yolu bul', agac)), resultHost, toast);
+else add($('islem-icerik'), agac ? panel(h('Soruları yanıtla, işlemi bulalım'), agac) : null,
   agac ? panel(details('Bilgileri kendim gireceğim', operationForm)) : panel(operationForm), resultHost, toast);
-if (agac) operationForm.parentElement.id = 'rehber-form-kutusu';
+if (agac && !transit) operationForm.parentElement.id = 'rehber-form-kutusu';
 
 const legalLink = raw => {
   const fallbacks = new Set(['../mevzuat/','../mevzuat/?q=4458%20235','../mevzuat/?q=4458%20238']);

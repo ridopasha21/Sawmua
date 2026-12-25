@@ -122,13 +122,54 @@ function ozelDegerlendirme({ tur, asama, olay, muhur, statu, kod, saat, mazeret 
   return out;
 }
 
+// NCTS mesajlarına ve transit beyanı sürelerine bağlı olaylarda TIR’ın kendi usulü.
+const TIR_OLAY = {
+  sunulmama: {
+    nitelendirme: 'Karnenin varış veya çıkış idaresinde işlem görmediği anlaşılırsa takip başlar. Eşyanın kaçırıldığı bununla kanıtlanmış olmaz.',
+    makam: 'Takibi giriş veya hareket idaresi yürütür.',
+    islem: ['Eşyanın sevk edildiği idarede işlem görüp görmediğini araştır.', 'Karnenin Volet-1 tescilinden itibaren iki ay içinde taşıyıcıya ve kefil kuruluşa yazıyla bildir.', 'Bildirimden itibaren bir ay içinde boşaltma veya çıkış belgesini bekle.', 'Belge gelmezse vergi işlemini önce karne hamiline yönelt, kefil kuruluşa bilgi ver.'],
+    dayanak: [['tirt:m.42/6', 'İki ay içinde taşıyıcıya ve kefil kuruluşa bildirim.'], ['tirt:m.42/7', 'Bir ay içinde belge, yoksa vergi takibi. 5607 ihlali varsa suç duyurusu.']],
+  },
+  varis: {
+    nitelendirme: 'Karnedekinden farklı idarede boşaltma, haklı sebep ve ithalatçı yazısıyla istenebilir. Haklı sebep varsa güzergâh ihlali de sayılmaz.',
+    makam: 'Başvuruyu, aracın getirildiği gümrük idaresi değerlendirir.',
+    islem: ['Mücbir sebep, olağanüstü hâl veya haklı sebebi sor.', 'İthalatçının yazısını ve CMR, fatura gibi belgeleri al.', 'Mühür, süre ve eşya kontrolünü yap.', 'Kabul edilirse karneyi ve programı bu idareye göre işle.'],
+    dayanak: [['tirt:m.62', 'Farklı idarede boşaltma talebi ve şartları.'], ['tirt:m.4/3', 'Haklı sebep yoksa ve güzergâh zorunluysa GK m.241/6 cezası.']],
+  },
+};
+/** Olay zincirinden, girilen türe, aşamaya, statüye ve mühre uymayan işlem ve dayanakları çıkarır. */
+function uyarla(zincir, { tur, asama, statu, muhur }) {
+  if (!zincir) return null;
+  if (['eksik', 'fazla', 'beyan'].includes(zincir.id)) {
+    if (asama === 'hareket') return { ...zincir, nitelendirme: null,
+      islem: ['Eşyayı yeniden say, beyan edilen ve bulunan değeri ayrı ayrı yaz.', 'Tutanağı düzenle ve eşyayı serbest bırakma.', 'Sonucu gerekçesiyle sisteme gir, idare amirine sun.', 'Doğru bilgiyle yeni beyan ve yaptırım gerekip gerekmediği idare amirince değerlendirilir.'],
+      dayanak: [['t4:m.22/2', 'Rejimi bozacak aykırılıkta eşya serbest bırakılmaz.'], ['t4:m.21/2', 'Muayene bildirildikten veya hata bulunduktan sonra beyan düzeltilmez.'], ...(zincir.id === 'beyan' && tur !== 'tir' ? [['gy:m.243/1', 'Girişte belirgin farklı cins eşya.']] : [])],
+      makam: 'Hareket idaresi. Karar idare amirinindir.' };
+    if (statu === 'sd') return { ...zincir, nitelendirme: null,
+      islem: ['Statüyü ihracat beyannamesinden doğrula.', 'Farkı kalem kalem yaz ve yüzdesini hesapla.', 'Tespiti hareket ve ihracat idaresine bildir.', 'GK m.241’in ilgili bendini idare amirine sun.'],
+      dayanak: [['gy:m.242/1', 'İhraç eşyasındaki aykırılıkta uygulanacak hüküm.'], ['gk:m.241/3-j', 'Miktar veya cinste %10’dan fazla fark iki kat ceza bendidir.']] };
+    if (tur === 'ortak' && asama === 'transit') return { ...zincir, nitelendirme: null,
+      islem: ['Farkı kalem kalem yaz, mührü tespit et.', 'Uyuşmazlığı hareket idaresine bildir.', 'Kalan eşya için ulusal transit beyanı al.', 'Teminat, mühür ve süreyi yeniden belirle, sevk et.'],
+      dayanak: [['gy:m.240/3', 'Transit idaresinde eksik veya fazla eşya.']] };
+  }
+  if (tur === 'tir' && TIR_OLAY[zincir.id]) return { ...zincir, ...TIR_OLAY[zincir.id] };
+  const baslik = { 'Ulusal:': 'ulusal', 'Ortak, mühür sağlam:': 'ortak', 'Ortak, mühür bozuk:': 'ortak', 'TIR:': 'tir' };
+  const uygun = i => { const b = Object.keys(baslik).find(k => i.startsWith(k)); if (!b) return true;
+    return (!tur || baslik[b] === tur) && !(b.includes('sağlam') && muhur === 'broken') && !(b.includes('bozuk') && muhur === 'intact'); };
+  const tirSure = i => tur === 'tir' ? i.replace('28 günlük ispat süresini başlat', 'şartlı ibra kaydı düş ve üç aylık ispat süresi ver') : i;
+  return { ...zincir, islem: zincir.islem.filter(uygun).map(tirSure), dayanak: zincir.dayanak.filter(([r]) =>
+    !tur || !(tur === 'tir' ? /^(?:gy|t4):/ : tur === 'ulusal' ? /^(?:tirt:|gy:m\.240)/ : /^(?:tirt:|gy:m\.239\/1)/).test(r)) };
+}
+
 export function evalTransit(data, input = {}, { gun, degisen } = {}) {
   const ders = id => data.lessons.find(x => x.id === id) ?? null;
   const tur = Object.hasOwn(TUR, yazi(input.transitType)) ? input.transitType : null;
   const asama = Object.hasOwn(ASAMA, yazi(input.stage)) ? input.stage : null;
   const issue = yazi(input.issue), muhur = yazi(input.seal), tarih = yazi(input.date);
-  const zincir = TRANSIT_OLAY.find(o => o.id === (issue === 'diger' ? 'yukumluluk' : issue)) ?? (muhur === 'broken' ? TRANSIT_OLAY.find(o => o.id === 'muhur') : null);
-  const lesson = ders(input.lesson) ?? (tur === 'tir' ? ders('tir') : zincir ? ders(zincir.ders) : ders(DERS_ASAMA[asama]));
+  const ham = TRANSIT_OLAY.find(o => o.id === (issue === 'diger' ? 'yukumluluk' : issue)) ?? (muhur === 'broken' ? TRANSIT_OLAY.find(o => o.id === 'muhur') : null);
+  const zincir = uyarla(ham, { tur, asama, statu: yazi(input.status), muhur });
+  const fark = ['eksik', 'fazla', 'beyan'].includes(issue);
+  const lesson = ders(input.lesson) ?? (tur === 'tir' ? ders('tir') : fark && asama === 'hareket' ? ders('hareket') : zincir ? ders(zincir.ders) : ders(DERS_ASAMA[asama]));
   const eksik = [], uyari = [];
   const gercekTarih = /^\d{4}-\d{2}-\d{2}$/.test(tarih) && !Number.isNaN(Date.parse(tarih)) && new Date(tarih).toISOString().slice(0, 10) === tarih;
   const baskaGun = gercekTarih && tarih !== gun;
@@ -163,7 +204,7 @@ export function evalTransit(data, input = {}, { gun, degisen } = {}) {
     { baslik: '5. İşlem kimin yetkisinde?', tablo: { ad: 'Görev dağılımı', bas: ['Birim', 'Görevi'], satir: TRANSIT_GOREV.sutunlar.map((s, i) => [s, gorev[i + 1]]) }, p: zincir ? [zincir.makam] : [TRANSIT_GOREV.not] },
     { baslik: '6. Sistemde hangi kayıt yapılır?', l: T.kayit },
     { baslik: '7. İhlal varsa nasıl değerlendirilir?', l: zincir || ozel.length
-      ? [...(zincir ? [zincir.nitelendirme] : []), ...ozel, ...(zincir ? ['Adli yön: ' + zincir.adli, 'Sık hata: ' + zincir.hata] : [])]
+      ? [...(zincir?.nitelendirme ? [zincir.nitelendirme] : []), ...ozel, ...(zincir ? ['Adli yön: ' + zincir.adli, 'Sık hata: ' + zincir.hata] : [])]
       : ['Bir fark bildirmedin. Fark çıkarsa bu bölüm, seçtiğin olaya göre dolar.'] },
     { baslik: '8. Sonraki aşamaya geçmek için ne gerekir?', l: T.sonraki },
   ];
@@ -172,7 +213,7 @@ export function evalTransit(data, input = {}, { gun, degisen } = {}) {
   const status = risk ? 'risk' : eksik.length ? 'eksik' : 'incele';
   return {
     status, risk, lesson, bolumler,
-    refs: [...new Set([...(lesson?.refs ?? []), ...(zincir ? zincir.dayanak.map(([r]) => r.split(':')[0]) : [])])],
+    refs: [...new Set([...(lesson?.refs ?? []), ...(T?.hukum ?? []).map(([r]) => r.split(':')[0]), ...(zincir ? zincir.dayanak.map(([r]) => r.split(':')[0]) : [])])],
     headline: status === 'risk' ? 'Fark var: tespit et ve yetkili birime ilet' : status === 'eksik' ? 'Önce eksik bilgiyi tamamla' : 'Kontrol sırası hazır',
     checks: [...(zincir?.islem ?? []), ...(lesson?.steps ?? [])],
     flags: [...eksik, ...uyari],

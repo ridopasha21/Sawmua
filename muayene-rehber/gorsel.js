@@ -38,7 +38,7 @@ export const guvence = g => details(g.ad, p(g.hukum),
 /** Örnek olayın ayrıntılı çözümü. */
 const ZINCIR = [['olay', 'Olay'], ['nitelik', 'Hukuki nitelendirme'], ['delil', 'Deliller'], ['makam', 'Yetkili makam'], ['islem', 'İşlem'], ['dayanak', 'Dayanak']];
 export const zincirListesi = z => add(element('dl', '', { class: 'rehber-zincir' }),
-  ...ZINCIR.filter(([a]) => z[a]).flatMap(([a, ad]) => [element('dt', ad), zengin('dd', z[a])]));
+  ...ZINCIR.filter(([a]) => z[a]).flatMap(([a, ad]) => [element('dt', ad), Array.isArray(z[a]) ? add(element('dd'), list(z[a], a === 'islem')) : zengin('dd', z[a])]));
 export const cozum = c => {
   const k = c.cozum ?? {}, dizi = x => Array.isArray(x) ? x : [x], n = element('div', '', { class: 'rehber-cozum' });
   const ek = (ad, icerik) => { if (icerik) add(n, h(ad, 4), icerik); };
