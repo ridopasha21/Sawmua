@@ -358,6 +358,9 @@ DERS = [
     (r'devlet memurları eğitimi genel planı', 'egitimplani'),
     (r'idare hukuku', 'idarehukuku'),
     (r's.n.fland.rma av.', 'sinifgorus'),
+    (r'ticarette teknik engeller', 'tbt'),
+    (r'istatistik pozisyonlarına bölünmüş', 'tarifecetveli'),
+    (r'ithalat rejimi kararı eki liste', 'ithalatliste'),
 ]
 
 
