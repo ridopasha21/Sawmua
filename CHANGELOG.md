@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye esnaf, afet harcaması ve parasal sınır dersleri
+
+- Akademi’ye beş ders eklendi: 5902 sayılı Kanun’un yürürlükteki afet harcaması hükümleri, Mutabakat Komiteleri Tebliği, Muhasebat Parasal Sınırlar Tebliği, esnaf ile tacir ayrımı, esnaf meslek kolları. Toplam 247 ders, 3.119 soru.
+- İlanlarda geçen Sıra No: 94 Tebliği kaldırıldığı için yerine geçen Sıra No: 99 Tebliği işlendi; tutarlar yazılmadı.
+- 5429 sayılı Kanun dersine dört soru eklendi; ders, dış ticaret istatistikleri konusuna da bağlandı.
+
 ## 25.12.2026: Akademi’ye beş ders daha
 
 - Akademi’ye beş ders eklendi: İhtisas Serbest Bölge Destekleri Genelgesi, Kontrollü Teslimat, Kota ve Tarife Kontenjanı İdaresi, Gümrükler Muhafaza 3/b Alımları, Türkiye Afet Müdahale Planı (TAMP). Toplam 242 ders, 3.088 soru.

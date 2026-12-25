@@ -1,0 +1,277 @@
+{
+ "id": "odamutabakat",
+ "ad": "Odalar Arasında Üye Kaydı Anlaşmazlıklarını Çözen Mutabakat Komiteleri Tebliği",
+ "kisa": "Mutabakat Komiteleri",
+ "belge": "9.5.24588",
+ "aciklama": "Esnaf odası ile ticaret odası arasında üye kaydı anlaşmazlığının nasıl çözüldüğü.",
+ "konular": [
+  {
+   "id": "komite",
+   "ad": "Mutabakat komiteleri",
+   "dk": 18,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "amac": "Komitenin hangi konuya baktığını, süreleri ve itiraz yolunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden böyle bir komite var?",
+     "m": [
+      "1",
+      "2",
+      "5"
+     ],
+     "p": [
+      "Bir işletme sahibinin esnaf odasına mı, ticaret odasına mı kaydolacağı tartışmalı olabilir. Aynı kişiyi iki oda birden üye saymak isteyebilir. Komite bu anlaşmazlığı karara bağlar.",
+      "İki esnaf odası arasındaki anlaşmazlıklar da komitenin görevindedir."
+     ],
+     "ornek": "Büyüyen bir mobilya atölyesi hem marangozlar odasına hem ticaret odasına kayıtlıysa hangi kaydın silineceğini komite belirler."
+    },
+    {
+     "b": "Kim, nereye başvurur?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Aralarında anlaşmazlık bulunan odalar, kendi kaydı söz konusu olan kişi ve Bakanlık komitenin toplanmasını isteyebilir. Dilekçe sekretaryaya, yani Ticaret İl Müdürlüğüne verilir.",
+      "Sekretarya beş gün içinde katılımcı bilgilerini ister, otuz gün içinde belgeleri toplar ve toplantıyı yedi gün içinde yazılı olarak bildirir."
+     ]
+    },
+    {
+     "b": "Komite kimlerden oluşur?",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Başkan mülki amir veya görevlendireceği kişidir. Yanında ilgili odaların ve duruma göre birliğin temsilcileri bulunur.",
+      "Anlaşmazlığa konu kişi, kendi dosyasının görüşüldüğü komitede temsilci olamaz."
+     ],
+     "dikkat": "Aynı ilçedeki iki esnaf odası için komite ilçede, farklı ilçelerdeki odalar için ilde toplanır."
+    },
+    {
+     "b": "Karar nasıl alınır?",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Komite Kanun’a, Türk Ticaret Kanunu’na ve yürürlükteki Koordinasyon Kurulu kararına uyar. Birden çok kişi varsa her biri için ayrı karar verir.",
+      "Karar oy çokluğuyla alınır. Oylar eşitse başkanın oyu iki sayılır."
+     ],
+     "ornek": "Başkan ile bir oda kabul, öbür oda ile birlik temsilcisi ret oyu verirse sonuç 2’ye 2 görünür; başkanın oyu iki sayıldığı için karar kabuldür."
+    },
+    {
+     "b": "İtiraz ve kesinleşme",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Karar tebliğ edildikten sonra on gün içinde asliye hukuk mahkemesine itiraz edilebilir. Mahkemenin kararı kesindir. Süre geçerse komite kararı kesinleşir.",
+      "Sicil müdürlüğü kesinleşen karar kendisine ulaşınca üç gün içinde kaydı düzeltir. Aidat borcu, kaydın silinmesini durduramaz."
+     ]
+    }
+   ],
+   "temel": [
+    "Komite, kişinin hangi odaya kaydolacağı konusundaki anlaşmazlığı çözer.",
+    "Başvuru Ticaret İl Müdürlüğünün yürüttüğü sekretaryaya yapılır.",
+    "Komiteye mülki amir veya görevlendireceği kişi başkanlık eder."
+   ],
+   "sinav": [
+    "Ön hazırlık otuz gün içinde tamamlanır (6).",
+    "Toplantı yer ve tarihi taraflara yedi gün içinde yazılı bildirilir (6).",
+    "Kararlar oy çokluğuyla alınır; eşitlikte başkanın oyu iki sayılır (9).",
+    "Karara on gün içinde asliye hukuk mahkemesinde itiraz edilir (9).",
+    "Mahkemenin kararı kesindir (9).",
+    "Kaydın silinmesi aidat borcunun bulunmaması şartına bağlanamaz (9)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Komite bir mesleğin tamamı için kural koyamaz. Bunu yapmak Koordinasyon Kurulunun işidir; komite yalnız önündeki kişiye bakar."
+    },
+    {
+     "m": "9",
+     "p": "Aidat borcu ayrı bir alacaktır. Oda bu borcu isteyebilir ama yanlış kaydı sürdürmek için kullanamaz."
+    },
+    {
+     "m": "6",
+     "p": "Kişinin satış ve alış tutarları, esnaf mı tacir mi olduğunu anlamak için istenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İşlem",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Katılımcı bilgilerinin istenmesi",
+       "5 gün"
+      ],
+      [
+       "Ön hazırlık",
+       "30 gün"
+      ],
+      [
+       "Toplantının bildirilmesi",
+       "7 gün"
+      ],
+      [
+       "Karara itiraz",
+       "10 gün"
+      ],
+      [
+       "Kesinleşen kararın gönderilmesi",
+       "3 gün"
+      ],
+      [
+       "Sicil kaydının düzeltilmesi",
+       "3 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Nerede toplanır?",
+     "basliklar": [
+      "Odaların çalışma bölgesi",
+      "Toplantı yeri"
+     ],
+     "satirlar": [
+      [
+       "Aynı ilçe",
+       "İlçe"
+      ],
+      [
+       "Farklı ilçeler",
+       "İl"
+      ],
+      [
+       "İl merkez ilçeleri",
+       "İl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "Oyların eşit olması halinde Başkanın oyu iki sayılır",
+     "anlam": "Eşitlik."
+    },
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "tebliğinden itibaren on gün içinde yetkili Asliye Hukuk Mahkemesine",
+     "anlam": "İtiraz."
+    },
+    {
+     "m": "9",
+     "f": "5",
+     "alinti": "silme işlemi aidat borcunun bulunmaması şartına bağlanamaz",
+     "anlam": "Aidat."
+    },
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "birden fazla mesleğin tamamını ilgilendiren kararlar alınamaz",
+     "anlam": "Sınır."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "odamutabakat-komite-k1",
+     "deste": "sure",
+     "on": "Komite kararına itiraz süresi?",
+     "arka": "On gün",
+     "m": "9"
+    },
+    {
+     "id": "odamutabakat-komite-k2",
+     "deste": "makam",
+     "on": "İtiraz nereye yapılır?",
+     "arka": "Asliye hukuk mahkemesine",
+     "m": "9"
+    },
+    {
+     "id": "odamutabakat-komite-k3",
+     "deste": "sure",
+     "on": "Ön hazırlık süresi?",
+     "arka": "Otuz gün",
+     "m": "6"
+    },
+    {
+     "id": "odamutabakat-komite-k4",
+     "deste": "makam",
+     "on": "Komiteye kim başkanlık eder?",
+     "arka": "Mülki amir veya görevlendireceği kişi",
+     "m": "7"
+    },
+    {
+     "id": "odamutabakat-komite-k5",
+     "deste": "kavram",
+     "on": "Aidat borcu kayıt silmeyi engeller mi?",
+     "arka": "Hayır",
+     "m": "9"
+    },
+    {
+     "id": "odamutabakat-komite-k6",
+     "deste": "kavram",
+     "on": "Oy eşitliğinde ne olur?",
+     "arka": "Başkanın oyu iki sayılır",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Anlaşmazlığın çözüm yolu",
+    "adimlar": [
+     {
+      "ad": "Dilekçe",
+      "ayrinti": "Sekretaryaya verilir"
+     },
+     {
+      "ad": "Ön hazırlık",
+      "ayrinti": "30 gün içinde belgeler toplanır"
+     },
+     {
+      "ad": "Komite kararı",
+      "ayrinti": "Oy çokluğu ile"
+     },
+     {
+      "ad": "İtiraz",
+      "ayrinti": "10 gün, asliye hukuk mahkemesi"
+     },
+     {
+      "ad": "Kayıt düzeltme",
+      "ayrinti": "Karar ulaşınca 3 gün"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kişiye bakar, mesleğe bakmaz."
+    },
+    {
+     "tip": "sayı",
+     "metin": "5 iste, 30 hazırla, 7 bildir, 10 itiraz, 3 gönder."
+    }
+   ],
+   "tuzak": [
+    "İtiraz idare mahkemesine değil, asliye hukuk mahkemesinedir.",
+    "Anlaşmazlığa konu kişi komitede oda temsilcisi olamaz.",
+    "Komite bütün bir meslek için karar veremez."
+   ]
+  }
+ ]
+}
