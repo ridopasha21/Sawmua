@@ -1,0 +1,246 @@
+{
+ "id": "yesilmut",
+ "ad": "Yeşil Mutabakat Eylem Planı (2021/15 sayılı Cumhurbaşkanlığı Genelgesi)",
+ "kisa": "Yeşil Mutabakat",
+ "belge": "cbg-2021-15",
+ "aciklama": "Eylem Planının amacı ve Yeşil Mutabakat Çalışma Grubu. Madde olarak görünen sayı, Genelgenin paragraf sırasıdır.",
+ "konular": [
+  {
+   "id": "eylem",
+   "ad": "Yeşil Mutabakat Eylem Planı ve Çalışma Grubu",
+   "dk": 15,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "amac": "Eylem Planının amacını, kimin hazırladığını ve Çalışma Grubunun yapısını bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden gündeme geldi?",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Ülkeler iklim değişikliğiyle mücadeleyi ekonomi ve ticaret kurallarına da taşıyor. Avrupa Birliği 11 Aralık 2019’da Yeşil Mutabakatı açıkladı ve ekonomisini bu yönde dönüştürmeye başladı."
+     ]
+    },
+    {
+     "b": "Türkiye’yi neden ilgilendirir?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "AB ile Gümrük Birliği içindeyiz. Oradaki kurallar değiştiğinde Türkiye’den mal satan firma da etkilenir. Genelge, ihracatın rekabet gücünün ve AB ile bütünleşmenin korunmasını amaçlar."
+     ],
+     "ornek": "AB, ithal üründe karbon bilgisi isterse Türkiye’deki üreticinin de üretimindeki salımı ölçmesi gerekir."
+    },
+    {
+     "b": "Eylem Planı",
+     "m": [
+      "4",
+      "7"
+     ],
+     "p": [
+      "Planı Ticaret Bakanlığı, kamu ve özel sektörle birlikte hazırladı; Bakanlığın internet adresinde yayımlanacağı belirtildi.",
+      "Bütün kamu kurumları Plandaki görevini yapmak ve destek vermekle görevlidir."
+     ],
+     "dikkat": "Planı hazırlayan ile uygulamayı izleyen yapı ayrıdır."
+    },
+    {
+     "b": "Çalışma Grubu",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Gruba Ticaret Bakanlığının ilgili Bakan Yardımcısı başkanlık eder. Strateji ve Bütçe Başkan Yardımcısı ile ilgili bakanlıkların bakan yardımcıları katılır.",
+      "Sekretarya Uluslararası Anlaşmalar ve Avrupa Birliği Genel Müdürlüğündedir. Üniversiteler ve özel sektör de toplantılara çağrılabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Avrupa Yeşil Mutabakatı 11 Aralık 2019’da açıklandı.",
+    "Eylem Planını Ticaret Bakanlığı kamu ve özel sektörle birlikte hazırladı.",
+    "Uygulamayı Yeşil Mutabakat Çalışma Grubu izler."
+   ],
+   "sinav": [
+    "Genelgenin sayısı 2021/15’tir.",
+    "Amaç hem yeşil ekonomiye geçiş hem Gümrük Birliğiyle sağlanan bütünleşmenin korunmasıdır.",
+    "Çalışma Grubuna Ticaret Bakanlığının ilgili Bakan Yardımcısı başkanlık eder.",
+    "Sekretaryayı Uluslararası Anlaşmalar ve Avrupa Birliği Genel Müdürlüğü yürütür.",
+    "İhtisas çalışma grupları kurulabilir."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Avrupa Birliği Türkiye’nin Gümrük Birliği ortağıdır. Onun üretim ve ticaret kuralları değişince ihracatçının uyması gereken koşullar da değişir."
+    },
+    {
+     "m": "5",
+     "p": "Konu yalnız çevre konusu değildir. Bu yüzden Grupta enerji, tarım, ulaştırma, maliye ve sanayi bakanlıkları da bulunur."
+    },
+    {
+     "m": "6",
+     "p": "Grup çalışma usulünü kendisi belirler; ayrıntı için ihtisas grupları kurabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim, ne yapar?",
+     "basliklar": [
+      "Kim?",
+      "Görevi"
+     ],
+     "satirlar": [
+      [
+       "Ticaret Bakanlığı",
+       "Planı hazırlar ve internet sitesinde yayımlar"
+      ],
+      [
+       "Yeşil Mutabakat Çalışma Grubu",
+       "Uygulamayı izler, yönlendirir, koordine eder"
+      ],
+      [
+       "Uluslararası Anlaşmalar ve AB Genel Müdürlüğü",
+       "Sekretaryayı yürütür"
+      ],
+      [
+       "Kamu kurumları",
+       "Plandaki görevlerini yapar, destek verir"
+      ]
+     ]
+    },
+    {
+     "ad": "Üç belge",
+     "basliklar": [
+      "Belge",
+      "Tarih ya da sayı"
+     ],
+     "satirlar": [
+      [
+       "2030 Sürdürülebilir Kalkınma Gündemi",
+       "Birleşmiş Milletler, 193 üye"
+      ],
+      [
+       "Avrupa Yeşil Mutabakatı",
+       "11 Aralık 2019"
+      ],
+      [
+       "Yeşil Mutabakat Eylem Planı Genelgesi",
+       "2021/15"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "",
+     "alinti": "11 Aralık 2019 tarihinde Avrupa Yeşil Mutabakatı",
+     "anlam": "Tarih."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "Ticaret Bakanlığı tarafından kamu ve özel sektör kurum ve kuruluşları ile iş birliği içerisinde hazırlanan",
+     "anlam": "Hazırlayan."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "“Yeşil Mutabakat Çalışma Grubu” tesis edilmiştir",
+     "anlam": "İzleme."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "Uluslararası Anlaşmalar ve Avrupa Birliği Genel Müdürlüğü tarafından yürütülecektir",
+     "anlam": "Sekretarya."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "yesilmut-eylem-k1",
+     "deste": "makam",
+     "on": "Eylem Planını hangi Bakanlık hazırladı?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "4"
+    },
+    {
+     "id": "yesilmut-eylem-k2",
+     "deste": "makam",
+     "on": "Çalışma Grubuna kim başkanlık eder?",
+     "arka": "Ticaret Bakanlığının ilgili Bakan Yardımcısı",
+     "m": "5"
+    },
+    {
+     "id": "yesilmut-eylem-k3",
+     "deste": "makam",
+     "on": "Sekretaryayı kim yürütür?",
+     "arka": "Uluslararası Anlaşmalar ve AB Genel Müdürlüğü",
+     "m": "6"
+    },
+    {
+     "id": "yesilmut-eylem-k4",
+     "deste": "kavram",
+     "on": "Eylem Planı nerede yayımlanır?",
+     "arka": "Bakanlığın internet adresinde",
+     "m": "4"
+    },
+    {
+     "id": "yesilmut-eylem-k5",
+     "deste": "sure",
+     "on": "Avrupa Yeşil Mutabakatı ne zaman açıklandı?",
+     "arka": "11 Aralık 2019",
+     "m": "2"
+    },
+    {
+     "id": "yesilmut-eylem-k6",
+     "deste": "kavram",
+     "on": "Grup ayrıntılı çalışma için ne kurabilir?",
+     "arka": "İhtisas çalışma grupları",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Yeşil Mutabakat’ın yolu",
+    "olaylar": [
+     {
+      "ad": "11 Aralık 2019",
+      "ayrinti": "AB, Avrupa Yeşil Mutabakatını açıkladı"
+     },
+     {
+      "ad": "Hazırlık",
+      "ayrinti": "Ticaret Bakanlığı Eylem Planını kamu ve özel sektörle hazırladı"
+     },
+     {
+      "ad": "16 Temmuz 2021",
+      "ayrinti": "Genelge Resmî Gazete’de yayımlandı"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Mutabakat AB’nin, Eylem Planı Türkiye’nindir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Ticaretin planı, ticaretin sekretaryası."
+    }
+   ],
+   "tuzak": [
+    "Sekretarya çevre bakanlığında değil Ticaret Bakanlığındadır.",
+    "Eylem Planı Genelgenin içinde değil Bakanlığın internet adresinde yayımlanır.",
+    "Avrupa Yeşil Mutabakatı ile Türkiye’nin Eylem Planı aynı belge değildir."
+   ]
+  }
+ ]
+}

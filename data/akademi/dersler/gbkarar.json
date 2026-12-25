@@ -1,0 +1,898 @@
+{
+ "id": "gbkarar",
+ "ad": "Gümrük Birliğinin Uygulanmasına İlişkin Esaslar Hakkında Karar (2006/10895)",
+ "kisa": "Gümrük Birliği Kararı",
+ "belge": "bkk-2006-10895",
+ "aciklama": "A.TR dolaşım belgesi, sonradan kontrol, üçgen trafik, geri gelen eşya, tedarikçi beyanı ve INF formları.",
+ "konular": [
+  {
+   "id": "atr",
+   "ad": "A.TR belgesi: ne zaman, nasıl düzenlenir?",
+   "dk": 40,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "14",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "22",
+    "23",
+    "24",
+    "33"
+   ],
+   "amac": "A.TR’nin hangi eşyaya düzenlendiğini, süresini, sonradan ve ikinci nüsha verilmesini, onaylanmış ihracatçıyı bilmek.",
+   "anlatim": [
+    {
+     "b": "A.TR neyi gösterir?",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "Belge, eşyanın Türkiye’de ya da Toplulukta serbest dolaşımda olduğunu gösterir. Yani eşya ya orada tümüyle elde edilmiş ya da ithal edilip vergileri ödenmiştir.",
+      "Menşe başka bir sorudur. Üçüncü ülke malı da serbest dolaşıma girmişse A.TR ile taşınabilir."
+     ],
+     "ornek": "Kore’de üretilip Fransa’da vergileri ödenerek ithal edilen makine Türkiye’ye A.TR ile gelebilir. Makine yine Kore menşelidir.",
+     "dikkat": "“A.TR var, öyleyse AB menşelidir” sonucu yanlıştır."
+    },
+    {
+     "b": "Hangi eşya, hangi yol?",
+     "m": [
+      "5",
+      "33"
+     ],
+     "p": [
+      "Sanayi ürünleri ile işlenmiş tarım ürünleri A.TR ile dolaşır. AKÇT ürünleri dışarıdadır. Kapsam dışı eşya için belge verilse bile işleme konmaz.",
+      "Eşya iki taraf arasında doğrudan taşınır. Gerekirse üçüncü ülkeden aktarmayla geçebilir; ama orada gümrük gözetiminde kalmalı ve yalnız boşaltma, yükleme ya da iyi koşulda saklama işlemi görmelidir."
+     ]
+    },
+    {
+     "b": "Düzenleme ve vize",
+     "m": [
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "p": [
+      "Belgeyi ihracatçı doldurur, yetkili kişi veya kuruluş düzenler, gümrük idaresi vize eder. Belge ile eşya ve beyanname karşılaştırılır; gerekirse eşya muayene edilir.",
+      "Belgede silinti olmaz. Yanlışın üzeri çizilir, doğrusu yazılır ve düzeltme onaylanır.",
+      "Varış yeri üçüncü ülke olan eşyaya A.TR düzenlenmez, vize de verilmez."
+     ]
+    },
+    {
+     "b": "Sonradan verme ve ikinci nüsha",
+     "m": [
+      "12",
+      "14",
+      "16",
+      "17"
+     ],
+     "p": [
+      "İhracatta unutulan ya da biçim eksikliği nedeniyle kabul edilmeyen belge için sonradan A.TR verilebilir. Varış ülkesinin değişmesi de nedenler arasındadır.",
+      "Belge kaybolur, çalınır ya da hasar görürse ikinci nüsha istenir. Her iki belgenin üzerinde özel kayıt bulunur."
+     ],
+     "ornek": "Mühürsüz gönderilen A.TR teknik nedenle reddedilirse ihracatçı, ret nedenini gösteren belgeyle yeni A.TR ister."
+    },
+    {
+     "b": "Süre",
+     "m": [
+      "18"
+     ],
+     "p": [
+      "Belge vizeden başlayarak dört ay içinde ithalatçı ülke gümrüğüne verilir. Onaylanmış ihracatçıda süre, belgede yazılı fiilî ihraç tarihinden işler.",
+      "Gecikme olağan dışı bir nedenden kaynaklanmışsa belge kabul edilebilir. Eşya süresinde gümrüğe sunulmuşsa geç gelen belge kabul edilir."
+     ],
+     "ornek": "10 Mart’ta vize edilen belge 10 Temmuz’a kadar ibraz edilir. Belge kaybolup 1 Haziran’da ikinci nüsha alınsa da tarih değişmez."
+    },
+    {
+     "b": "Onaylanmış ihracatçı",
+     "m": [
+      "19",
+      "20",
+      "22",
+      "23",
+      "24"
+     ],
+     "p": [
+      "Sık A.TR kullanan, teminat veren ve kayıtları denetlenebilir olan ihracatçıya Bakanlık yetki verebilir. Bu ihracatçı belgeyi gümrüğe vize ettirmeden düzenler.",
+      "İhracat tarihini (13) numaralı kutuda belirtir. Kurala uymazsa yetkisi geçici olarak geri alınabilir ya da iptal edilebilir."
+     ]
+    }
+   ],
+   "temel": [
+    "A.TR, eşyanın Türkiye’de ya da Toplulukta serbest dolaşımda olduğunu gösterir; menşe belgesi değildir.",
+    "Sanayi ürünleri ile işlenmiş tarım ürünleri için düzenlenir.",
+    "İbraz süresi vizeden başlayarak dört aydır."
+   ],
+   "sinav": [
+    "Avrupa Kömür ve Çelik Topluluğu (AKÇT) ürünleri A.TR kapsamı dışındadır (m.5).",
+    "Üçüncü ülkeye gideceği anlaşılan eşya için A.TR düzenlenemez ve vize edilemez (m.8, m.10).",
+    "Unutma, yanlışlık ya da teknik nedenle ret hâlinde ihracattan sonra da A.TR verilebilir (m.12).",
+    "Teknik ret örnekleri: yanlış form, boş zorunlu kutu, mühür ya da imza eksikliği, fotokopi belge (m.14).",
+    "Sonradan verilen belgede “Sonradan Verilmiştir”, ikinci nüshada “İkinci Nüshadır” kaydı (8) numaralı kutuda bulunur (m.16, m.17).",
+    "Onaylanmış ihracatçı belgeyi gümrükte vize ettirmeden düzenleyebilir (m.19).",
+    "Belge süresinden sonra verilse de eşya süresinde gümrüğe sunulmuşsa kabul edilir (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Çin malı bir ürün Almanya’da ithal edilip vergisi ödenmişse serbest dolaşımdadır ve A.TR ile gelebilir. Menşei yine Çin’dir; bu yüzden menşee bağlı önlemler ayrıca incelenir."
+    },
+    {
+     "m": "14",
+     "p": "Teknik ret, belgenin sahte olduğu anlamına gelmez. Belgenin biçimi eksiktir; ihracatçı yeni belge alabilir."
+    },
+    {
+     "m": "18",
+     "p": "Süre vize gününden işler. İkinci nüshada da ilk belgenin vize tarihi esas alınır; belgeyi kaybetmek süreyi yenilemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki özel belge",
+     "basliklar": [
+      "Ölçüt",
+      "Sonradan verilen",
+      "İkinci nüsha"
+     ],
+     "satirlar": [
+      [
+       "Neden",
+       "İhracatta düzenlenmemesi, teknik ret, varış ülkesinin değişmesi",
+       "Çalınma, kayıp, hasar"
+      ],
+      [
+       "Kutu 8’deki kayıt",
+       "Sonradan Verilmiştir",
+       "İkinci Nüshadır"
+      ],
+      [
+       "Süre",
+       "Kendi vize tarihinden dört ay",
+       "İlk belgenin vize tarihinden dört ay"
+      ]
+     ]
+    },
+    {
+     "ad": "Basitleştirilmiş işlemin iki yolu",
+     "basliklar": [
+      "Yol",
+      "Nasıl olur?"
+     ],
+     "satirlar": [
+      [
+       "Önceden onay",
+       "Gümrük, vize sütununu ihracattan önce onaylar"
+      ],
+      [
+       "Özel mühür",
+       "İhracatçı yetki numaralı mührünü basar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "işlenmiş tarım ürünleri ile sanayi ürünleri için düzenlenir",
+     "anlam": "Kapsam."
+    },
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "dört ay içerisinde ithalatçı ülke gümrük idaresine ibraz edilmesi gerekir",
+     "anlam": "Süre."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "üçüncü ülkelere gönderileceği anlaşılan eşya için A.TR Dolaşım Belgelerini vize edemezler",
+     "anlam": "Yasak."
+    },
+    {
+     "m": "19",
+     "f": "1",
+     "alinti": "gümrük idaresine vize işlemi için ibraz zorunluluğu olmadan",
+     "anlam": "Onaylanmış ihracatçı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gbkarar-atr-k1",
+     "deste": "sure",
+     "on": "A.TR kaç ay içinde ibraz edilir?",
+     "arka": "Dört ay",
+     "m": "18"
+    },
+    {
+     "id": "gbkarar-atr-k2",
+     "deste": "kavram",
+     "on": "A.TR neyi gösterir?",
+     "arka": "Serbest dolaşımda olma durumunu",
+     "m": "3"
+    },
+    {
+     "id": "gbkarar-atr-k3",
+     "deste": "kavram",
+     "on": "AKÇT ürünü için A.TR düzenlenir mi?",
+     "arka": "Hayır",
+     "m": "5"
+    },
+    {
+     "id": "gbkarar-atr-k4",
+     "deste": "sayi",
+     "on": "“Sonradan Verilmiştir” kaydı hangi kutudadır?",
+     "arka": "8",
+     "m": "16"
+    },
+    {
+     "id": "gbkarar-atr-k5",
+     "deste": "sayi",
+     "on": "Onaylanmış ihracatçı ihracat tarihini hangi kutuda belirtir?",
+     "arka": "13",
+     "m": "20"
+    },
+    {
+     "id": "gbkarar-atr-k6",
+     "deste": "makam",
+     "on": "Onaylanmış ihracatçı yetkisini kim verir?",
+     "arka": "Bakanlık",
+     "m": "19"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi A.TR yolu?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Belge ihracat sırasında düzenlendi mi?",
+      "secenek": [
+       [
+        "Hayır",
+        "b"
+       ],
+       [
+        "Evet",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "Şartları varsa sonradan A.TR verilir.",
+      "m": "12"
+     },
+     "c": {
+      "soru": "Belge kayboldu, çalındı ya da hasar mı gördü?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "İkinci nüsha istenir; süre ilk vizeden işler.",
+      "m": "17"
+     },
+     "e": {
+      "soru": "İthalatçı ülke teknik nedenle reddetti mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "f"
+       ]
+      ]
+     },
+     "f": {
+      "sonuc": "Belge dört ay içinde ibraz edilir.",
+      "m": "18"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "A.TR “nereli” demez, “serbest dolaşımda” der."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Vizeden sonra dört ay."
+    }
+   ],
+   "tuzak": [
+    "A.TR ile gelen eşyanın menşei Türkiye ya da Avrupa Birliği olmayabilir.",
+    "İkinci nüshanın kendi vize tarihi yeni süre başlatmaz.",
+    "Teknik ret belgenin sahteliği demek değildir."
+   ]
+  },
+  {
+   "id": "kontrol",
+   "ad": "İthalatta A.TR ve sonradan kontrol",
+   "dk": 35,
+   "maddeler": [
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "34",
+    "35",
+    "36",
+    "39",
+    "40"
+   ],
+   "amac": "Belge eksik ya da şüpheliyse yapılacak işlemi, sonradan kontrolün süresini ve A.TR aranmayan hâlleri bilmek.",
+   "anlatim": [
+    {
+     "b": "Belge verilince neye bakılır?",
+     "m": [
+      "25",
+      "26",
+      "28"
+     ],
+     "p": [
+      "Belgenin usulüne uygun düzenlenip vize edildiğine, süresinde verildiğine ve fatura ile eşyaya uyduğuna bakılır.",
+      "Küçük farklılıklar, belgenin o eşyaya ait olduğu kesinse belgeyi geçersiz kılmaz. Açık yazım hatası da ret nedeni değildir."
+     ],
+     "ornek": "Faturadaki firma adında bir harf eksikse ve başka şüphe yoksa A.TR reddedilmez."
+    },
+    {
+     "b": "Belge ithalat sırasında yoksa",
+     "m": [
+      "27"
+     ],
+     "p": [
+      "İthalatçı beklemek istemezse vergi kanuni oranla ve kesin olarak alınır. Süresi içinde uygun A.TR verilirse ve belgenin o eşyaya ait olduğu anlaşılırsa vergi Gümrük Kanunu hükümlerine göre iade edilir.",
+      "Bunun için eşyanın süresinde gümrüğe sunulmuş olması gerekir."
+     ]
+    },
+    {
+     "b": "Sonradan kontrol istemek",
+     "m": [
+      "29",
+      "30"
+     ],
+     "p": [
+      "İthalatçı ülke makul şüphe duyarsa ya da örnekleme yaparsa belgeyi ihracatçı ülkeye gönderir. Türkiye’den giden istek Bakanlık üzerinden yürür.",
+      "Bu sırada tercihli vergi uygulanmaz. İki sütun arasındaki fark nakit ya da teminat mektubu olarak alınıp eşyanın işlemi tamamlanır; belge doğrulanırsa geri verilir."
+     ],
+     "ornek": "AB sütunu sıfır, diğer ülkeler sütunu yüzde 4 ise eşya kıymetinin yüzde 4’ü kadar güvence alınır."
+    },
+    {
+     "b": "Kontrolü yapmak ve cevaplamak",
+     "m": [
+      "31",
+      "32"
+     ],
+     "p": [
+      "Kontrolü belgeyi vize eden ülkenin gümrük idaresi yapar; ihracatçının hesaplarını inceleyebilir. Cevapta belgenin gerçekliği ve eşyanın serbest dolaşımda olup olmadığı açıkça yazılır.",
+      "Makul şüphe varken on ay içinde cevap gelmezse ya da cevap yetersizse tercih reddedilebilir."
+     ],
+     "dikkat": "On ay ibraz süresi değil, cevap için ölçü süredir."
+    },
+    {
+     "b": "A.TR aranmayan eşya",
+     "m": [
+      "34",
+      "35",
+      "36"
+     ],
+     "p": [
+      "Yolcunun yanındaki ticari olmayan eşyada, beyanından şüphe yoksa belge aranmaz. Doğrudan postayla gelen eşyada sarı etiket yoksa serbest dolaşımda sayılır.",
+      "Kümülasyon sisteminde koşulları taşıyan eşya da A.TR olmadan bu statüden yararlanır."
+     ]
+    },
+    {
+     "b": "Anlaşmazlık ve ceza",
+     "m": [
+      "39",
+      "40"
+     ],
+     "p": [
+      "Uygulamadaki tereddütleri Bakanlık çözer. İki ülke gümrük idareleri arasında çözülemeyen kontrol sorunları Gümrük İşbirliği Komitesine gider.",
+      "Yanıltıcı bilgi içeren belge düzenleyen ya da buna neden olan, ilgili ülkenin mevzuatına göre cezalandırılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Belge ithalatta yoksa vergi tam alınır; sonra usulüne uygun belge gelirse iade edilir.",
+    "Sonradan kontrolü ihracatçı ülkenin gümrük idaresi yapar.",
+    "Cevap için ölçü süre on aydır."
+   ],
+   "sinav": [
+    "Kontrol makul şüpheyle ya da örnekleme yoluyla istenir (m.29).",
+    "Kontrol sürerken tercihli rejim uygulanmaz; AB sütunu ile diğer ülkeler sütunu arasındaki fark nakit ya da teminat mektubu olarak alınır (m.30).",
+    "On ay içinde cevap gelmezse ya da cevap yetersizse serbest dolaşım uygulaması reddedilebilir (m.32).",
+    "Daktilo hatası gibi açık maddi hata belgenin reddini gerektirmez (m.28).",
+    "Ticari nitelikte olmayan yolcu eşyasında A.TR aranmaz (m.34).",
+    "Sarı etiketi olmayan posta gönderisinde A.TR aranmaz (m.35)."
+   ],
+   "analiz": [
+    {
+     "m": "27",
+     "p": "Eşya bekletilmeden çekilmek istenirse belge yokluğu ithalatı durdurmaz; yalnız indirimli vergi uygulanmaz. Belge sonradan gelince iade yolu açılır."
+    },
+    {
+     "m": "30",
+     "p": "Farkın teminata bağlanması iki tarafı da korur: eşya limanda beklemez, vergi de güvenceye alınır."
+    },
+    {
+     "m": "35",
+     "p": "Posta için kural tersinden kurulmuştur. Serbest dolaşımda olmayan eşyaya sarı etiket yapıştırılır; etiket yoksa serbest dolaşımda kabul edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Belge yok, belge şüpheli",
+     "basliklar": [
+      "Durum",
+      "Vergi",
+      "Sonra"
+     ],
+     "satirlar": [
+      [
+       "İthalatta belge yok",
+       "Kanuni oranla kesin tahsil",
+       "Uygun belge gelirse iade"
+      ],
+      [
+       "Belge kontrole gönderildi",
+       "Fark kadar nakit ya da teminat mektubu",
+       "Doğrulanırsa teminat iade"
+      ],
+      [
+       "On ayda cevap yok",
+       "Tercih reddedilebilir",
+       "İstisnai durumlar saklı"
+      ]
+     ]
+    },
+    {
+     "ad": "A.TR aranmayan hâller",
+     "basliklar": [
+      "Eşya",
+      "Şart"
+     ],
+     "satirlar": [
+      [
+       "Yolcu eşyası",
+       "Ticari değil, beyanından şüphe yok"
+      ],
+      [
+       "Posta gönderisi",
+       "Sarı etiketi yok"
+      ],
+      [
+       "Kümülasyon kapsamı eşya",
+       "67 nci maddedeki koşullar var"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "32",
+     "f": "3",
+     "alinti": "talep tarihinden itibaren on ay içerisinde cevap alınamaması",
+     "anlam": "Süre."
+    },
+    {
+     "m": "31",
+     "f": "1",
+     "alinti": "Sonradan kontrol, ihracatçı ülke gümrük idaresi tarafından yapılır",
+     "anlam": "Yetki."
+    },
+    {
+     "m": "28",
+     "f": "2",
+     "alinti": "bu belgelerin reddedilmesini gerektirmez",
+     "anlam": "Maddi hata."
+    },
+    {
+     "m": "27",
+     "f": "1",
+     "alinti": "kanuni vergi nispetleri üzerinden tahakkuk yapılarak vergiler kesin olarak tahsil edilir",
+     "anlam": "Belge yoksa."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gbkarar-kontrol-k1",
+     "deste": "sure",
+     "on": "Sonradan kontrolde cevap için ölçü süre nedir?",
+     "arka": "On ay",
+     "m": "32"
+    },
+    {
+     "id": "gbkarar-kontrol-k2",
+     "deste": "makam",
+     "on": "Sonradan kontrolü kim yapar?",
+     "arka": "İhracatçı ülke gümrük idaresi",
+     "m": "31"
+    },
+    {
+     "id": "gbkarar-kontrol-k3",
+     "deste": "kavram",
+     "on": "Daktilo hatası belgeyi geçersiz kılar mı?",
+     "arka": "Hayır",
+     "m": "28"
+    },
+    {
+     "id": "gbkarar-kontrol-k4",
+     "deste": "kavram",
+     "on": "Kontrol sürerken alınan güvence neye eşittir?",
+     "arka": "İki sütun arasındaki vergi farkına",
+     "m": "30"
+    },
+    {
+     "id": "gbkarar-kontrol-k5",
+     "deste": "kavram",
+     "on": "Yolcu eşyasında A.TR aranır mı?",
+     "arka": "Ticari değilse aranmaz",
+     "m": "34"
+    },
+    {
+     "id": "gbkarar-kontrol-k6",
+     "deste": "makam",
+     "on": "Kontrol talebi hangi Genel Müdürlüğe gönderilir?",
+     "arka": "Karardaki adıyla Avrupa Birliği ve Dış İlişkiler",
+     "m": "30"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Şüpheli A.TR’de izlenen yol",
+    "adimlar": [
+     {
+      "ad": "Şüphe",
+      "ayrinti": "Belge ya da eşya hakkında"
+     },
+     {
+      "ad": "Gönderme",
+      "ayrinti": "Bakanlık üzerinden kontrol istenir"
+     },
+     {
+      "ad": "Teminat",
+      "ayrinti": "Vergi farkı güvenceye alınır"
+     },
+     {
+      "ad": "Kontrol",
+      "ayrinti": "İhracatçı ülke yapar"
+     },
+     {
+      "ad": "Sonuç",
+      "ayrinti": "On ay ölçü alınır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Belgeyi kim verdiyse o kontrol eder."
+    },
+    {
+     "tip": "sayı",
+     "metin": "İbraz dört ay, cevap on ay."
+    }
+   ],
+   "tuzak": [
+    "Kontrolü ithalatçı ülke yapmaz, ister.",
+    "Belge yokluğunda alınan vergi teminat değil kesin tahsilattır.",
+    "Kararda A.TR aranmaması yolcu eşyasına vergi muafiyeti tanıyan bir kural değildir; statüyle ilgilidir."
+   ]
+  },
+  {
+   "id": "inf",
+   "ad": "Üçgen trafik, geri gelen eşya, tedarikçi beyanı",
+   "dk": 35,
+   "maddeler": [
+    "41",
+    "42",
+    "43",
+    "44",
+    "47",
+    "49",
+    "52",
+    "53",
+    "56",
+    "61",
+    "64",
+    "67",
+    "68/A",
+    "69",
+    "70",
+    "71",
+    "72",
+    "73",
+    "75"
+   ],
+   "amac": "INF 2, INF 3 ve INF 4 formlarının ne işe yaradığını ve tedarikçi beyanının sürelerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kıymet ve üçgen trafik",
+     "m": [
+      "41",
+      "42",
+      "43"
+     ],
+     "p": [
+      "Üçgen trafikte eşya Türkiye’den geçici çıkar, üçüncü ülkede işlenir ve Türkiye’ye değil bir AB ülkesine girer; tersi de olur. Amaç, çıkan eşyanın payı için yeniden vergi alınmamasıdır.",
+      "İzni ihracatın yapıldığı gümrük idaresi verir, eşya için INF 2 düzenlenir. Üçüncü ülke eşyasında bölgeye varıştan sonraki taşıma gideri, ayrılabiliyorsa kıymete girmez."
+     ],
+     "ornek": "Türkiye’den Fas’a gönderilip dikilen kumaş, gömlek olarak İspanya’ya INF 2 ile girebilir."
+    },
+    {
+     "b": "Vergi nasıl hesaplanır?",
+     "m": [
+      "47",
+      "49"
+     ],
+     "p": [
+      "Muafiyetten, formu serbest dolaşıma giriş beyannamesiyle birlikte veren beyan sahibi yararlanır.",
+      "Koşulları taşıyan eşyada yükümlü isterse yalnız işleme maliyeti kıymet kabul edilir ve işlenmiş ürünün vergi oranı buna uygulanır."
+     ]
+    },
+    {
+     "b": "Geri gelen eşya",
+     "m": [
+      "52",
+      "53",
+      "56"
+     ],
+     "p": [
+      "Bir taraftan ihraç edilip üç yıl içinde öbür tarafa dönen eşya, beyan sahibi isterse ithalat vergisinden muaftır. Eşya çıktığı hâliyle dönmelidir; bir parçasının dönmesi de olabilir.",
+      "Süre Gümrük Kanunundaki kurala göre uzatılabilir."
+     ],
+     "ornek": "Türkiye’den ABD’ye satılıp geri çevrilen makine iki yıl sonra Almanya’ya girerse bu muafiyet istenebilir."
+    },
+    {
+     "b": "INF 3",
+     "m": [
+      "61",
+      "64"
+     ],
+     "p": [
+      "İhracatçının isteğiyle ihracat sırasında, biri asıl olmak üzere üç nüsha düzenlenir. Bilgiler sonradan da saptanabiliyorsa ihracattan sonra verilebilir.",
+      "Kaybolursa düzenleyen gümrük idaresinden ikinci nüsha istenir."
+     ]
+    },
+    {
+     "b": "Tedarikçi beyanı",
+     "m": [
+      "69",
+      "70",
+      "71",
+      "72"
+     ],
+     "p": [
+      "Kümülasyon sistemindeki bir ülkenin menşeini taşıyan eşya Türkiye ile Topluluk arasında A.TR ile dolaşır; menşei ise tedarikçinin beyanıyla kanıtlanır.",
+      "Beyan fatura ya da benzeri belgeye, her sevkiyat için yazılır. Düzenli satışta en çok bir yıl geçerli uzun dönem beyanı verilebilir."
+     ],
+     "dikkat": "A.TR ile tedarikçi beyanı birbirinin yerine geçmez."
+    },
+    {
+     "b": "Tedarikçinin sorumluluğu ve INF 4",
+     "m": [
+      "68/A",
+      "73",
+      "75"
+     ],
+     "p": [
+      "Tedarikçi beyanının doğruluğundan sorumludur ve belgelerini üç yıl saklar. Şüphe varsa INF 4 istenir; gümrük idaresi formu üç ay içinde onaylar.",
+      "Kümülasyonun hangi ülkelerle yapılabildiği 2026’dan beri Bakanlığın internet duyurusundan izlenir."
+     ]
+    }
+   ],
+   "temel": [
+    "INF 2 üçgen trafik, INF 3 geri gelen eşya, INF 4 tedarikçi beyanı içindir.",
+    "Geri gelen eşyada ölçü süre üç yıldır.",
+    "Uzun dönem tedarikçi beyanı en çok bir yıl geçerlidir."
+   ],
+   "sinav": [
+    "Üçgen trafikte eşya bir parçadan çıkar, üçüncü ülkede işlenir, öbür parçada serbest dolaşıma girer (m.3).",
+    "Üçgen trafik iznini ihracat işleminin yapıldığı gümrük idaresi verir (m.42).",
+    "Geri gelen eşya ihraç edildiği hâliyle gelmelidir (m.52).",
+    "INF 3 üç nüsha düzenlenir (m.61).",
+    "Tedarikçi kayıt ve belgeleri üç yıl saklar (m.73).",
+    "INF 4 onayı üç ay içinde tamamlanır (m.75).",
+    "Çapraz kümülasyon yapılabilen ülkeler Bakanlığın internet sitesinden duyurulur (m.68/A)."
+   ],
+   "analiz": [
+    {
+     "m": "41",
+     "p": "Üçüncü ülkeden gelen eşya Gümrük Birliği bölgesine girdikten sonraki taşıma ve sigorta gideri, ayrıca gösterilebiliyorsa kıymete katılmaz."
+    },
+    {
+     "m": "71",
+     "p": "Aynı malı her hafta satan firma her sevkiyat için ayrı beyan yazmasın diye uzun dönem beyanı vardır. Menşe durumu değişirse alıcıya derhal bildirilir."
+    },
+    {
+     "m": "69",
+     "p": "A.TR eşyanın menşeini göstermez. Eşya işlenip üçüncü ülkeye menşe belgesiyle gidecekse menşe zinciri tedarikçi beyanıyla kurulur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç form",
+     "basliklar": [
+      "Form",
+      "Konusu",
+      "Kim ister?"
+     ],
+     "satirlar": [
+      [
+       "INF 2",
+       "Hariçte işleme, üçgen trafik",
+       "İzin sahibi"
+      ],
+      [
+       "INF 3",
+       "Geri gelen eşya",
+       "İhracatçı"
+      ],
+      [
+       "INF 4",
+       "Tedarikçi beyanının doğruluğu",
+       "Tedarikçi, talep üzerine başvurur"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Geri gelen eşya",
+       "Üç yıl"
+      ],
+      [
+       "Uzun dönem tedarikçi beyanı",
+       "En çok bir yıl"
+      ],
+      [
+       "Tedarikçinin belge saklaması",
+       "Üç yıl"
+      ],
+      [
+       "INF 4 onayı",
+       "Üç ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "52",
+     "f": "1",
+     "alinti": "üç yıl içerisinde geri gelen",
+     "anlam": "Geri gelen eşya."
+    },
+    {
+     "m": "71",
+     "f": "1",
+     "alinti": "düzenlendiği tarihten itibaren en çok bir yıl için geçerlidir",
+     "anlam": "Uzun dönem beyanı."
+    },
+    {
+     "m": "73",
+     "f": "1",
+     "alinti": "üç yıl süreyle saklar",
+     "anlam": "Belgeler."
+    },
+    {
+     "m": "42",
+     "f": "1",
+     "alinti": "ihracat işleminin yapıldığı gümrük idaresi tarafından izin verilir",
+     "anlam": "Üçgen trafik."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gbkarar-inf-k1",
+     "deste": "kavram",
+     "on": "INF 2 hangi işlem içindir?",
+     "arka": "Hariçte işlemede üçgen trafik",
+     "m": "42"
+    },
+    {
+     "id": "gbkarar-inf-k2",
+     "deste": "kavram",
+     "on": "INF 3 hangi işlem içindir?",
+     "arka": "Geri gelen eşya",
+     "m": "61"
+    },
+    {
+     "id": "gbkarar-inf-k3",
+     "deste": "kavram",
+     "on": "INF 4 neyi doğrular?",
+     "arka": "Tedarikçi beyanını",
+     "m": "75"
+    },
+    {
+     "id": "gbkarar-inf-k4",
+     "deste": "sure",
+     "on": "Geri gelen eşyada süre nedir?",
+     "arka": "Üç yıl",
+     "m": "52"
+    },
+    {
+     "id": "gbkarar-inf-k5",
+     "deste": "sure",
+     "on": "Uzun dönem tedarikçi beyanı en çok ne kadar geçerlidir?",
+     "arka": "Bir yıl",
+     "m": "71"
+    },
+    {
+     "id": "gbkarar-inf-k6",
+     "deste": "kavram",
+     "on": "Kümülasyon ülkeleri nereden öğrenilir?",
+     "arka": "Bakanlığın internet sitesinden",
+     "m": "68/A"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Üçgen trafik",
+    "adimlar": [
+     {
+      "ad": "Türkiye",
+      "ayrinti": "Geçici ihracat, INF 2"
+     },
+     {
+      "ad": "Üçüncü ülke",
+      "ayrinti": "İşleme faaliyeti"
+     },
+     {
+      "ad": "AB ülkesi",
+      "ayrinti": "Serbest dolaşıma giriş"
+     },
+     {
+      "ad": "Vergi",
+      "ayrinti": "Tam ya da kısmi muafiyet"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "INF 2 üçgen, INF 3 geri gelen, INF 4 tedarikçi."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Giden üç yılda dönerse vergisizdir."
+    }
+   ],
+   "tuzak": [
+    "INF 3 ile INF 2 karıştırılır; biri değişmeden dönen, öbürü işlenip gelen eşya içindir.",
+    "Tedarikçi beyanını gümrük idaresi değil tedarikçi düzenler.",
+    "Hariçte işleme kapsamında işlenen eşya, geri gelen eşya muafiyetinden yararlanmaz."
+   ]
+  }
+ ]
+}

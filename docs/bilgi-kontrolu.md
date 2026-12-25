@@ -243,3 +243,7 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `ticarikalite` Ticari Kalite Denetimi Tebliği (2026/21) | – | |
 | `savunmayukum` Sivil Savunma Mükellefiyet ve Tahliye Tüzüğü (seçilmiş maddeler) | – | |
 | `ickontrol` Kamu İç Kontrol Standartları Tebliği | – | |
+| `gbkarar` Gümrük Birliğinin Uygulanmasına İlişkin Esaslar Hakkında Karar (2006/10895) | – | |
+| `ihrpasaport` İhracatçılara Hususi Damgalı Pasaport Verilmesi (2017/9962 sayılı Karar) | – | |
+| `kolaykomite` Ticaretin Kolaylaştırılması Koordinasyon Komitesi (2019/6 sayılı Cumhurbaşkanlığı Genelgesi) | – | |
+| `yesilmut` Yeşil Mutabakat Eylem Planı (2021/15 sayılı Cumhurbaşkanlığı Genelgesi) | – | |
