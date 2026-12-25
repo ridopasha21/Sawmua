@@ -58,7 +58,7 @@ async function hesapla() {
   if (s !== surum) return;
   const satirlar = muayeneKontrolListesi(g, { izin: veri[0], ugd: veri[1], kosullu: veri[2] });
   const p = new URLSearchParams({ gtip: g.gtip, tarih: g.tarih, usul: g.usul });
-  if (location.search.slice(1) !== p.toString()) history.replaceState(null, '', '?' + p);
+  if (location.search.slice(1) !== p.toString()) history.replaceState(null, '', '?' + p + location.hash);
   $('kart-baglantisi').href = '../kart/?' + new URLSearchParams({ gtip: g.gtip, tarih: g.tarih });
   $('kontrol-baslik').textContent = noktali(g.gtip) + ' · ' + g.tarih.split('-').reverse().join('.') + ' · ' + USULLER[g.usul];
   $('yolcu-baglantisi').hidden = g.usul !== 'yolcu';
