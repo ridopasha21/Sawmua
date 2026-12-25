@@ -4,6 +4,10 @@
 
 - Bakanlığın geçerli BTB listesinden 1 yeni kayıt eklendi (TR160000260059, 8428.90.90.90.00, 24.12.2026, engelliler için tekerlekli sandalye lifti); çıkan kayıt yok. Toplam 2.473 → 2.474. Kaynak izleri kontrol tarihi 25.12.2026.
 
+## 25.12.2026: Akademi’de beş derse 39 yeni soru
+
+- Akademi’de beş derse 39 yeni soru eklendi: Görevde Yükselme (12), Döner Sermaye (8), Konteyner (7), Hariçte İşleme (7), Ön Ödeme (5). Toplam 3.552 soru var.
+
 ## 25.12.2026: Akademi’de dokuz derse 53 yeni soru, Adli Kolluk dersi düzeltildi
 
 - Akademi’de dokuz derse 53 yeni soru eklendi: Mutemetler (12), Sınır Kapıları (10), Hastalık Raporu (9), Adli Kolluk (5), İlan (4), Dilekçe Hakkı (4), 474 sayılı Kanun (3), 2976 sayılı Kanun (3), 640 sayılı KHK (3). Toplam 3.513 soru var.
