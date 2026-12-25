@@ -1188,3 +1188,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Sörf’te kullanıcı paket indirmeyi başlatır. Tarife fasıl ağaçları ve ad dizini, yerel vergi/önlem dosyaları, yerel emsal seçkisi ve ekran dosyaları indirilir. Dış siteler ve dış kaynak görselleri paketlenmez.
 - `sorf/sw.js` yalnız Sörf kapsamındadır. `modules/cevrimdisi-*.js` ortak altyapıdır. Paket tamamlanmadan seçilebilir olmaz; yenileme yarıda kalırsa önceki paket korunur. Çevrimdışı sekme aynı paketin dosyalarını kullanır, canlı verilerle karışmaz.
 - Ekranda indirme zamanı ve doğrulama uyarısı, Excel dosya adında çevrimdışı işareti ve hesapta paketin günü görünür. Bu indirme tarihi, verinin resmî güncelliğinin kanıtı değildir. Sörf’te internetsiz yeni sekme, filtre/arama, Excel ve başarısız yenileme Chromium regresyonları var.
+
+### Maviş · Diğer araçların çevrimdışı paketleri
+- Ana sayfa, KEMT, Araştırma, Vergi Masası, Mevzuat ve diğer yerel ekranlar kendi “Çevrimdışı kullanım” bölümünden ayrı hazırlanır. Hazırlanmış ekranı tarayıcıda doğrudan açmak da çalışır. Sörf ve Akademi kendi kapsamlarını korur.
+- Paket kapsamları `modules/cevrimdisi-araclar.js` içinde. HTML/JS/CSS bağımlılıkları izlenir. Tarife ağaçları, BTB fasıl dosyaları ve Mevzuat metin/arama parçaları mevcut dizinlerden türetilir. Mevzuat ve Araştırma paketleri büyük olduğundan Wi-Fi önerilir. Bir dış portal, resmî PDF bağlantısı ya da canlı kur paketlenmez.
+- Paket yalnız herkese açık statik varlıkları içerir; KEMT formu, kimlik bilgileri ve çıktıları bu paket tarafından kaydedilmez. Açık ekranda kaydedilen kopya tarihi ve mevzuat/kur uyarısı gösterilir. Çevrimdışı destek, resmî güncellik iddiası değildir.
