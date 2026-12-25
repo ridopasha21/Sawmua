@@ -361,6 +361,8 @@ DERS = [
     (r'ticarette teknik engeller', 'tbt'),
     (r'istatistik pozisyonlarına bölünmüş', 'tarifecetveli'),
     (r'ithalat rejimi kararı eki liste', 'ithalatliste'),
+    (r'.*nk[ıi]lap tarihi', 'inkilap'),
+    (r'.*stratejik planlama k[ıi]lavuzu', 'spkilavuz'),
 ]
 
 

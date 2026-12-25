@@ -86,7 +86,8 @@
      "ders": "yazisma"
     },
     {
-     "ad": "Atatürk İlkeleri ve İnkilap Tarihi"
+     "ad": "Atatürk İlkeleri ve İnkilap Tarihi",
+     "ders": "inkilap"
     },
     {
      "ad": "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
@@ -3278,7 +3279,8 @@
        "ders": "yuklenme"
       },
       {
-       "ad": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İdareleri İçin Stratejik Planlama Kılavuzu"
+       "ad": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İdareleri İçin Stratejik Planlama Kılavuzu",
+       "ders": "spkilavuz"
       },
       {
        "ad": "Ticaret Bakanlığı Kurumsal Risk Yönetimi Yönergesi"
@@ -3703,7 +3705,8 @@
        "ders": "tasra"
       },
       {
-       "ad": "Atatürk İlkeleri ve Inkılap Tarihi"
+       "ad": "Atatürk İlkeleri ve Inkılap Tarihi",
+       "ders": "inkilap"
       },
       {
        "ad": "Ulusal Güvenlik"
@@ -3766,7 +3769,8 @@
        "ders": "tasra"
       },
       {
-       "ad": "Atatürk İlkeleri ve Inkılap Tarihi"
+       "ad": "Atatürk İlkeleri ve Inkılap Tarihi",
+       "ders": "inkilap"
       },
       {
        "ad": "Genel Kültür"

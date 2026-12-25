@@ -1,0 +1,945 @@
+{
+ "id": "spkilavuz",
+ "ad": "Kamu İdareleri İçin Stratejik Planlama Kılavuzu",
+ "kisa": "Planlama Kılavuzu",
+ "belge": "kilavuz-sp-2021",
+ "aciklama": "Strateji ve Bütçe Başkanlığının Kılavuzu: hazırlık, durum analizi, amaç ve hedefler, izleme, güncelleme.",
+ "konular": [
+  {
+   "id": "hazirlik",
+   "ad": "Hazırlık süreci ve görevliler",
+   "dk": 20,
+   "maddeler": [
+    "1 Döngü",
+    "2.B Bakan",
+    "2.B Üst yönetici",
+    "2.B Kurul",
+    "2.B Birim",
+    "2.B Ekip",
+    "2.C"
+   ],
+   "amac": "Planlama sürecinde kimin neyi yaptığını ayırmak.",
+   "anlatim": [
+    {
+     "b": "Dört soru, bir döngü",
+     "m": [
+      "1 Döngü"
+     ],
+     "p": [
+      "Stratejik yönetim dört sorunun cevabıdır: neredeyiz, nereye ulaşmak istiyoruz, oraya nasıl ulaşırız, başarıyı nasıl takip eder ve değerlendiririz.",
+      "Durum analizi ilk soruyu, misyon ile hedefler ikincisini, performans programı üçüncüsünü, izleme ve değerlendirme sonuncusunu cevaplar."
+     ]
+    },
+    {
+     "b": "Üst düzeydeki görevliler",
+     "m": [
+      "2.B Bakan",
+      "2.B Üst yönetici",
+      "2.B Kurul"
+     ],
+     "p": [
+      "Bakan çalışmaların başladığını genelgeyle duyurur, misyon ve vizyon için perspektif verir, en üst düzeydeki tartışmaları çözer ve planı onaylar.",
+      "Üst yönetici Bakana karşı sorumludur. Kurul ise ekibi ve hazırlık programını onaylar, taslak misyon, vizyon, amaç ve hedef kartlarına son şeklini verir."
+     ]
+    },
+    {
+     "b": "Çalışan kadro",
+     "m": [
+      "2.B Birim",
+      "2.B Ekip"
+     ],
+     "p": [
+      "Bakanlıklarda ekip, SGB yöneticisinin başkanlığında harcama birimlerinin temsilcilerinden kurulur. Ekip hazırlık programını ve onaya sunulacak belgeleri hazırlar.",
+      "SGB toplantıları düzenler, iletişimi ve yazışmaları yürütür. Planı yazan birim olarak görülmez."
+     ],
+     "ornek": "Bir genel müdürlük ekibe üye vermek istemiyor, “planı strateji birimi yazsın” diyor. Kılavuza göre bu doğru değildir: SGB koordine eder, içerik harcama birimlerinin katılımıyla oluşur."
+    },
+    {
+     "b": "Hazırlık programı",
+     "m": [
+      "2.C"
+     ],
+     "p": [
+      "Program, hangi işin ne zaman ve kim tarafından yapılacağını gösterir. SGB onu Kurulun onayına sunar; Kurul son şeklini verir.",
+      "Onaydan sonra program idarenin intranet sayfasında duyurulur. Sonradan yapılacak değişikliklerin yolu da programda yazılır."
+     ],
+     "dikkat": "Programı hazırlayan ekip, sunan SGB, onaylayan Kuruldur."
+    }
+   ],
+   "temel": [
+    "Süreci Bakan Stratejik Plan Genelgesiyle başlatır.",
+    "Strateji Geliştirme Kurulu karar verir, ekip hazırlar, strateji geliştirme birimi (SGB) koordine eder.",
+    "Döngü dört soruya dayanır: neredeyiz, nereye ulaşmak istiyoruz, nasıl ulaşırız, başarıyı nasıl izleriz."
+   ],
+   "sinav": [
+    "SGB’nin görevi planı hazırlamak değil, çalışmaları koordine etmektir.",
+    "Hazırlık programını ve ekibi Kurul onaylar.",
+    "Üst yönetici Kurula başkanlık eder ve ekibin doğal başkanıdır.",
+    "Bakanlıklarda ekip SGB yöneticisinin başkanlığında çalışır.",
+    "Üst yönetici izlemeyi altı ayda bir, değerlendirmeyi yılda bir toplantıyla yapar."
+   ],
+   "analiz": [
+    {
+     "m": "2.B Birim",
+     "p": "Planı tek bir birimin yazması katılımcılığı bitirir. SGB bu yüzden yazan değil, toplayan ve düzenleyen birimdir."
+    },
+    {
+     "m": "2.C",
+     "p": "Hazırlık programı planın kendisi değildir; planlamanın nasıl yapılacağını gösteren iş programıdır."
+    },
+    {
+     "m": "2.B Bakan",
+     "p": "Bakan sürecin başında genelgeyle, ortasında misyon ve vizyona perspektif vererek, sonunda onayla yer alır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "Görevli",
+      "İşi"
+     ],
+     "satirlar": [
+      [
+       "Bakan",
+       "Genelgeyi yayımlar, planı onaylar"
+      ],
+      [
+       "Üst yönetici",
+       "Bakana karşı sorumludur, toplantıları yapar"
+      ],
+      [
+       "Strateji Geliştirme Kurulu",
+       "Ekibi ve hazırlık programını onaylar, taslakları nihai hale getirir"
+      ],
+      [
+       "Strateji geliştirme birimi",
+       "Koordinasyon, yazışma, toplantı düzeni"
+      ],
+      [
+       "Stratejik planlama ekibi",
+       "Hazırlık programını ve onaya sunulacak belgeleri hazırlar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2.B Birim",
+     "f": "",
+     "alinti": "SGB’nin görevi stratejik planı hazırlamak değil, plan çalışmalarını koordine etmektir",
+     "anlam": "Koordinasyon."
+    },
+    {
+     "m": "2.B Kurul",
+     "f": "",
+     "alinti": "stratejik planlama ekibini ve hazırlık programını onaylar",
+     "anlam": "Onay."
+    },
+    {
+     "m": "2.B Üst yönetici",
+     "f": "",
+     "alinti": "stratejik planlama ekibinin doğal başkanı",
+     "anlam": "Doğal başkan."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "spkilavuz-hazirlik-k1",
+     "deste": "makam",
+     "on": "Süreci genelgeyle kim duyurur?",
+     "arka": "Bakan",
+     "m": "2.B Bakan"
+    },
+    {
+     "id": "spkilavuz-hazirlik-k2",
+     "deste": "makam",
+     "on": "Hazırlık programını kim onaylar?",
+     "arka": "Strateji Geliştirme Kurulu",
+     "m": "2.C"
+    },
+    {
+     "id": "spkilavuz-hazirlik-k3",
+     "deste": "makam",
+     "on": "Resmî yazışma kimin aracılığıyla yapılır?",
+     "arka": "SGB",
+     "m": "2.B Birim"
+    },
+    {
+     "id": "spkilavuz-hazirlik-k4",
+     "deste": "makam",
+     "on": "Bakanlıkta ekibin başkanı kimdir?",
+     "arka": "SGB yöneticisi",
+     "m": "2.B Ekip"
+    },
+    {
+     "id": "spkilavuz-hazirlik-k5",
+     "deste": "kavram",
+     "on": "Program nerede duyurulur?",
+     "arka": "İdarenin intranet sayfasında",
+     "m": "2.C"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Hazırlığın sırası",
+    "adimlar": [
+     {
+      "ad": "Genelge",
+      "ayrinti": "Bakan duyurur"
+     },
+     {
+      "ad": "Ekip",
+      "ayrinti": "Harcama birimleri üye verir, Kurul onaylar"
+     },
+     {
+      "ad": "Hazırlık programı",
+      "ayrinti": "Ekip hazırlar, SGB sunar, Kurul onaylar"
+     },
+     {
+      "ad": "Planın hazırlanması",
+      "ayrinti": "Durum analizi, geleceğe bakış, hedefler"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kurul karar verir, ekip yazar, birim toplar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Program planın planıdır."
+    }
+   ],
+   "tuzak": [
+    "SGB planı tek başına yazar demeyin.",
+    "Ekibi üst yönetici değil Kurul onaylar.",
+    "Ekip başkanı bakanlıklarda ve öteki idarelerde aynı kişi değildir."
+   ]
+  },
+  {
+   "id": "analiz",
+   "ad": "Durum analizi: paydaş, PESTLE ve GZFT",
+   "dk": 20,
+   "maddeler": [
+    "3.G",
+    "3.G Öncelik",
+    "3.İ",
+    "3.J",
+    "3.J Ayrım"
+   ],
+   "amac": "“Neredeyiz?” sorusunu cevaplayan yöntemleri ayırmak.",
+   "anlatim": [
+    {
+     "b": "Paydaş kimdir?",
+     "m": [
+      "3.G",
+      "3.G Öncelik"
+     ],
+     "p": [
+      "Paydaş, idarenin hizmetiyle ilgisi olan, ondan etkilenen ya da onu etkileyen herkestir. İdarenin içindekiler iç, dışındakiler dış paydaştır.",
+      "Paydaş çok olduğunda hepsine aynı ölçüde zaman ayrılamaz. Bu yüzden etki ve önem derecesine göre sıralama yapılır."
+     ],
+     "ornek": "Bir gümrük idaresinde muayene memuru iç paydaş, ithalatçı firma dış paydaştır.",
+     "dikkat": "Bağlı, ilgili ve ilişkili kuruluşlar da dış paydaştır."
+    },
+    {
+     "b": "PESTLE: dışarıya bakmak",
+     "m": [
+      "3.İ"
+     ],
+     "p": [
+      "Yöntem idareyi etkileyen altı dış etkeni sıralar: politik, ekonomik, sosyokültürel, teknolojik, yasal ve çevresel.",
+      "Bulguları doğrudan GZFT’deki fırsat ve tehditlere girdi olur."
+     ],
+     "ornek": "Döviz kurundaki artış ekonomik, yeni çıkan bir kanun yasal etkendir."
+    },
+    {
+     "b": "GZFT: içeriyi ve dışarıyı birleştirmek",
+     "m": [
+      "3.J",
+      "3.J Ayrım"
+     ],
+     "p": [
+      "Güçlü ve zayıf yönler idarenin içindedir; kuruluş içi analizden çıkar. Fırsat ve tehditler dışarıdadır.",
+      "Güçlü yön yetenekli işgücü gibi somut ya da destekleyici kurum kültürü gibi soyut olabilir."
+     ],
+     "dikkat": "Aynı konu bakış açısına göre farklı yere girebilir. Belirleyici soru, idarenin onu kontrol edip edemediğidir."
+    },
+    {
+     "b": "Üç yöntemin birbirine bağlanması",
+     "m": [
+      "3.G",
+      "3.İ",
+      "3.J"
+     ],
+     "p": [
+      "Paydaş görüşleri idarenin nasıl göründüğünü, PESTLE çevrede ne olduğunu gösterir. İkisi de GZFT’ye girer ve planın dayanacağı ihtiyaçlar buradan çıkar.",
+      "Bu nedenle sıra önemlidir: önce dinlenir ve çevre taranır, sonra güçlü ve zayıf yönlerle fırsat ve tehditler yazılır."
+     ],
+     "ornek": "İthalatçılar bekleme süresinden yakınıyorsa bu paydaş görüşüdür. Nedeni idaredeki personel azlığıysa GZFT’ye zayıf yön olarak yazılabilir."
+    }
+   ],
+   "temel": [
+    "Paydaş, idareyi etkileyen ya da ondan etkilenen kişi, grup veya kurumdur.",
+    "PESTLE yalnız dış etkenleri inceler.",
+    "GZFT iç ve dış çevreyi birlikte değerlendirir."
+   ],
+   "sinav": [
+    "Çalışan ve yönetici iç paydaştır.",
+    "Paydaş önceliği etki ve önem derecesine göre belirlenir.",
+    "PESTLE: politik, ekonomik, sosyokültürel, teknolojik, yasal, çevresel etkenler.",
+    "Güçlü ve zayıf yönler iç çevreye, fırsat ve tehditler dış çevreye aittir.",
+    "Fırsat ve tehditler PESTLE sonuçlarından çıkarılır."
+   ],
+   "analiz": [
+    {
+     "m": "3.J",
+     "p": "Fırsat ile güçlü yönü ayırmanın yolu kontrolü sormaktır. İdare kendi değiştirebiliyorsa iç, değiştiremiyorsa dış etkendir."
+    },
+    {
+     "m": "3.G Öncelik",
+     "p": "Etki iki yönlüdür: idare paydaşı, paydaş da kararlarıyla idareyi etkiler. Önem ise idarenin verdiği değerdir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "GZFT’nin dört bölümü",
+     "basliklar": [
+      "Bölüm",
+      "Çevre",
+      "İdarenin kontrolü"
+     ],
+     "satirlar": [
+      [
+       "Güçlü yön",
+       "İç",
+       "Var"
+      ],
+      [
+       "Zayıf yön",
+       "İç",
+       "Var"
+      ],
+      [
+       "Fırsat",
+       "Dış",
+       "Yok"
+      ],
+      [
+       "Tehdit",
+       "Dış",
+       "Yok"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3.İ",
+     "f": "",
+     "alinti": "politik, ekonomik, sosyokültürel, teknolojik, yasal ve çevresel dış etkenlerin",
+     "anlam": "Altı etken."
+    },
+    {
+     "m": "3.J Ayrım",
+     "f": "",
+     "alinti": "Fırsatlar, idarenin kontrolü dışında ortaya çıkan",
+     "anlam": "Dış çevre."
+    },
+    {
+     "m": "3.G",
+     "f": "",
+     "alinti": "İdarenin çalışanları ve yöneticileri iç paydaşlara örnek",
+     "anlam": "İç paydaş."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "spkilavuz-analiz-k1",
+     "deste": "sayi",
+     "on": "PESTLE kaç etkene bakar?",
+     "arka": "Altı",
+     "m": "3.İ"
+    },
+    {
+     "id": "spkilavuz-analiz-k2",
+     "deste": "kavram",
+     "on": "Bağlı kuruluş hangi paydaştır?",
+     "arka": "Dış paydaş",
+     "m": "3.G"
+    },
+    {
+     "id": "spkilavuz-analiz-k3",
+     "deste": "kavram",
+     "on": "Yetenekli işgücü GZFT’de nereye girer?",
+     "arka": "Güçlü yönlere",
+     "m": "3.J Ayrım"
+    },
+    {
+     "id": "spkilavuz-analiz-k4",
+     "deste": "kavram",
+     "on": "Paydaşta “önem” neyi anlatır?",
+     "arka": "İdarenin paydaşın beklentisine verdiği değeri",
+     "m": "3.G Öncelik"
+    },
+    {
+     "id": "spkilavuz-analiz-k5",
+     "deste": "kavram",
+     "on": "Fırsat ve tehditler hangi analizden beslenir?",
+     "arka": "PESTLE",
+     "m": "3.J"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Durum analizinin üç aracı",
+    "gruplar": [
+     {
+      "ad": "Paydaş analizi",
+      "ogeler": [
+       {
+        "ad": "İç paydaş",
+        "ayrinti": "Çalışan, yönetici"
+       },
+       {
+        "ad": "Dış paydaş",
+        "ayrinti": "Yararlanan, öteki kurumlar"
+       }
+      ]
+     },
+     {
+      "ad": "PESTLE",
+      "ogeler": [
+       {
+        "ad": "Altı dış etken"
+       }
+      ]
+     },
+     {
+      "ad": "GZFT",
+      "ogeler": [
+       {
+        "ad": "İç çevre",
+        "ayrinti": "Güçlü ve zayıf yön"
+       },
+       {
+        "ad": "Dış çevre",
+        "ayrinti": "Fırsat ve tehdit"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kontrol bende ise iç, bende değilse dış."
+    },
+    {
+     "tip": "sayı",
+     "metin": "PESTLE altı harf, altı etken."
+    }
+   ],
+   "tuzak": [
+    "Bağlı ve ilgili kuruluşları iç paydaş saymayın.",
+    "PESTLE’yi idarenin iç yapısını inceleyen yöntem sanmayın.",
+    "Tehdit ile zayıf yönü karıştırmayın."
+   ]
+  },
+  {
+   "id": "hedef",
+   "ad": "Geleceğe bakış, amaç, hedef ve göstergeler",
+   "dk": 30,
+   "maddeler": [
+    "4.A",
+    "4.B",
+    "4.C",
+    "5.A",
+    "5.B",
+    "5.B Sorumlu",
+    "5.C",
+    "5.D",
+    "5.E",
+    "5.F"
+   ],
+   "amac": "Misyondan stratejiye kadar kavramları ve sayı sınırlarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Misyon, vizyon ve temel değerler",
+     "m": [
+      "4.A",
+      "4.B",
+      "4.C"
+     ],
+     "p": [
+      "Misyon idarenin ne yaptığını, nasıl yaptığını ve kimin için yaptığını anlatır. Vizyon ise plan döneminin de ötesinde ulaşılmak istenen yeri gösterir.",
+      "Temel değerler çalışma felsefesini yansıtır. Sayısı arttıkça her birinin davranış üzerindeki etkisi azaldığı için 10’dan fazlası istenmez."
+     ]
+    },
+    {
+     "b": "Amaç ile hedef",
+     "m": [
+      "5.A",
+      "5.B",
+      "5.B Sorumlu"
+     ],
+     "p": [
+      "Amaç, ulaşılacak sonucun genel ifadesidir. Hedef onu miktar ve süreyle somutlaştırır.",
+      "Planda iki ile yedi arasında amaç, her amaç için iki ile beş arasında hedef bulunur. Her hedefin tek bir sorumlu birimi vardır."
+     ],
+     "ornek": "“İhracatçının işini kolaylaştırmak” bir amaçtır. “Beyanname tamamlanma süresini plan dönemi sonuna kadar yarıya indirmek” hedeftir.",
+     "dikkat": "Amaçlardan biri mutlaka kurumsal kapasitenin geliştirilmesine ayrılır."
+    },
+    {
+     "b": "Beş gösterge türü",
+     "m": [
+      "5.C"
+     ],
+     "p": [
+      "Girdi kullanılan kaynağı, çıktı üretileni, sonuç ortaya çıkan etkiyi ölçer. Kalite yararlananın beklentisinin karşılanma düzeyini, verimlilik girdi ile çıktı arasındaki ilişkiyi gösterir."
+     ],
+     "ornek": "Bir kursta öğretmen sayısı girdi, mezun sayısı çıktı, mezunların işe girme oranı sonuç, memnuniyet oranı kalite, öğrenci başına maliyet verimlilik göstergesidir."
+    },
+    {
+     "b": "Strateji, risk ve maliyet",
+     "m": [
+      "5.D",
+      "5.E",
+      "5.F"
+     ],
+     "p": [
+      "Strateji hedefe nasıl ulaşılacağını gösterir. Seçenekler değerlendirilir, bir hedef için en çok beşi plana girer.",
+      "Risk kapasitesi idarenin alabileceği en yüksek risktir. Hedefin riski bunu aşıyorsa hedef yeniden gözden geçirilir.",
+      "Maliyet planda tahmin edilir. Hedef tek birimle ilgiliyse süreci o birimin yöneticisi, birden çok birimle ilgiliyse SGB yürütür."
+     ]
+    }
+   ],
+   "temel": [
+    "Misyon idarenin neden var olduğunu, vizyon uzun vadede nereye ulaşmak istediğini anlatır.",
+    "Amaç genel sonucu, hedef ölçülebilir ve süreli sonucu gösterir.",
+    "Performans göstergesi hedefe ne kadar yaklaşıldığını ölçer."
+   ],
+   "sinav": [
+    "Temel değer sayısı 10’u geçmemelidir.",
+    "Amaç sayısı en az iki, en fazla yedidir; biri kurumsal kapasiteye ilişkindir.",
+    "Her amaç için en az iki, en fazla beş hedef belirlenir.",
+    "Her hedefin en az bir, en fazla beş göstergesi olur.",
+    "Bir hedefin sorumluluğu tek bir harcama birimine verilir."
+   ],
+   "analiz": [
+    {
+     "m": "5.C",
+     "p": "Çıktı ile sonucu ayırın. Aşılanan çocuk sayısı çıktı, hastalıktaki azalma sonuçtur."
+    },
+    {
+     "m": "5.B Sorumlu",
+     "p": "Sorumlunun tek olması işin tek birimce yapılması demek değildir. İşbirliği yapan birimlerin sorumluluğu azalmaz."
+    },
+    {
+     "m": "5.F",
+     "p": "Planda maliyet tahmin edilir. Ayrıntılı maliyet, yıllık performans programının işidir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sayı sınırları",
+     "basliklar": [
+      "Unsur",
+      "En az",
+      "En fazla"
+     ],
+     "satirlar": [
+      [
+       "Temel değer",
+       "–",
+       "10"
+      ],
+      [
+       "Amaç",
+       "2",
+       "7"
+      ],
+      [
+       "Bir amacın hedefi",
+       "2",
+       "5"
+      ],
+      [
+       "Bir hedefin göstergesi",
+       "1",
+       "5"
+      ],
+      [
+       "Bir hedefin stratejisi",
+       "–",
+       "5"
+      ]
+     ]
+    },
+    {
+     "ad": "Gösterge türleri",
+     "basliklar": [
+      "Tür",
+      "Sorduğu soru",
+      "Örnek"
+     ],
+     "satirlar": [
+      [
+       "Girdi",
+       "Ne kullandık?",
+       "Çalışan personel sayısı"
+      ],
+      [
+       "Çıktı",
+       "Ne ürettik?",
+       "Aşılanan çocuk sayısı"
+      ],
+      [
+       "Sonuç",
+       "Ne değişti?",
+       "Hastalıktaki azalma"
+      ],
+      [
+       "Kalite",
+       "Beklenti karşılandı mı?",
+       "Memnuniyet oranı"
+      ],
+      [
+       "Verimlilik",
+       "Kaça ürettik?",
+       "Çocuk başına maliyet"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4.A",
+     "f": "",
+     "alinti": "Misyon bir idarenin var oluş sebebidir",
+     "anlam": "Misyon."
+    },
+    {
+     "m": "5.A",
+     "f": "",
+     "alinti": "en az iki, en fazla yedi olması",
+     "anlam": "Amaç sayısı."
+    },
+    {
+     "m": "5.B Sorumlu",
+     "f": "",
+     "alinti": "tek bir harcama birimine verilir",
+     "anlam": "Sorumlu birim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "spkilavuz-hedef-k1",
+     "deste": "sayi",
+     "on": "Bir planda en çok kaç amaç olur?",
+     "arka": "Yedi",
+     "m": "5.A"
+    },
+    {
+     "id": "spkilavuz-hedef-k2",
+     "deste": "sayi",
+     "on": "Bir amaç için kaç hedef belirlenir?",
+     "arka": "İki ile beş arası",
+     "m": "5.B"
+    },
+    {
+     "id": "spkilavuz-hedef-k3",
+     "deste": "kavram",
+     "on": "Maliyet bölü çıktı hangi göstergedir?",
+     "arka": "Verimlilik",
+     "m": "5.C"
+    },
+    {
+     "id": "spkilavuz-hedef-k4",
+     "deste": "kavram",
+     "on": "Risk kapasitesi nedir?",
+     "arka": "İdarenin alabileceği en yüksek risk seviyesi",
+     "m": "5.E"
+    },
+    {
+     "id": "spkilavuz-hedef-k5",
+     "deste": "kavram",
+     "on": "Detaylı maliyet nerede yapılır?",
+     "arka": "Performans programında",
+     "m": "5.F"
+    },
+    {
+     "id": "spkilavuz-hedef-k6",
+     "deste": "makam",
+     "on": "Birden çok birimle ilgili hedefin maliyetini kim yönetir?",
+     "arka": "SGB, birimlerle koordineli",
+     "m": "5.F"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Genelden özele",
+    "adimlar": [
+     {
+      "ad": "Misyon",
+      "ayrinti": "Neden varız?"
+     },
+     {
+      "ad": "Vizyon",
+      "ayrinti": "Nereye varmak istiyoruz?"
+     },
+     {
+      "ad": "Amaç",
+      "ayrinti": "2-7 genel sonuç"
+     },
+     {
+      "ad": "Hedef",
+      "ayrinti": "Her amaçta 2-5 ölçülebilir sonuç"
+     },
+     {
+      "ad": "Gösterge",
+      "ayrinti": "Her hedefte 1-5 ölçü"
+     },
+     {
+      "ad": "Strateji",
+      "ayrinti": "Her hedefte en çok 5 yol"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Amaç yediye, geri kalan beşe kadar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Misyon bugün, vizyon yarın."
+    }
+   ],
+   "tuzak": [
+    "Mezun sayısı sonuç değil çıktı göstergesidir.",
+    "Risk iştahı ile risk kapasitesi aynı şey değildir.",
+    "Hedefin alt sınırı iki, göstergenin alt sınırı birdir."
+   ]
+  },
+  {
+   "id": "izleme",
+   "ad": "İzleme, değerlendirme, güncelleme ve sunma",
+   "dk": 25,
+   "maddeler": [
+    "6",
+    "6 Kutu 16",
+    "6 Rapor",
+    "6 Toplantı",
+    "7",
+    "8"
+   ],
+   "amac": "Planın uygulanmasını izleyen işlemlerin süresini ve sorumlusunu bilmek.",
+   "anlatim": [
+    {
+     "b": "İzleme ve değerlendirme aynı şey mi?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "İzleme, uygulama sürerken düzenli veri toplamaktır. Değerlendirme, yapılanların amaca ne ölçüde hizmet ettiğini inceler.",
+      "Temel sorumluluk üst yöneticidedir. Göstergeleri ve riskleri hedeften sorumlu birimin harcama yetkilisi takip eder; sonuçları SGB toplar ve üst yöneticiye sunar."
+     ]
+    },
+    {
+     "b": "Hedef performansı nasıl hesaplanır?",
+     "m": [
+      "6 Kutu 16"
+     ],
+     "p": [
+      "Gösterge performansı hesaplanırken gerçekleşen değerden başlangıç değeri çıkarılır, sonuç hedeflenen artışa bölünür. Hedefin performansı, göstergelerin etki oranlarıyla ağırlıklı toplamıdır.",
+      "Birden çok gösterge varsa 100’ü aşan değer 100, negatif değer 0 kabul edilir. Tek göstergede değer aynen alınır."
+     ],
+     "ornek": "İki göstergeden birincinin etkisi yüzde 60, performansı 80; ikincinin etkisi yüzde 40, performansı 120 olsun. İkinci 100 sayılır: 48 + 40 = 88."
+    },
+    {
+     "b": "Rapor, tablo ve toplantı",
+     "m": [
+      "6 Rapor",
+      "6 Toplantı"
+     ],
+     "p": [
+      "İzleme raporu yılın ilk altı ayını kapsar ve Temmuz sonuna kadar üst yöneticiye sunulur. İzleme tabloları faaliyet raporuna konmaz; değerlendirme tabloları konur.",
+      "Toplantılar üst yöneticinin başkanlığında yapılır: izleme için altı ayda bir, değerlendirme için yılda bir."
+     ],
+     "dikkat": "İki tablo da Strateji ve Bütçe Başkanlığına gönderilmez."
+    },
+    {
+     "b": "Güncelleme ve sunma",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Güncelleme, planın kalan yılları için hedeflerde yapılan değişikliktir. Misyon, vizyon ve amaçlar aynı kalır. Bir dönemde en çok iki kez yapılır ve ilkinde değişen konu ikincide yeniden değiştirilemez.",
+      "Plan taslağı üst yöneticinin onayından sonra Strateji ve Bütçe Başkanlığına gider. Oradan gelen değerlendirmeye göre düzeltilir ve Bakan onayıyla yürürlüğe girer."
+     ],
+     "dikkat": "Güncelleme için Strateji ve Bütçe Başkanlığının uygun görüşü gerekir."
+    }
+   ],
+   "temel": [
+    "İzleme sürekli veri toplamadır; değerlendirme sonuca ne ölçüde ulaşıldığını inceler.",
+    "İzleme altı aylık, değerlendirme yıllık yapılır.",
+    "Güncelleme misyon, vizyon ve amaçlara dokunmaz."
+   ],
+   "sinav": [
+    "İzleme raporu ilk altı ay için hazırlanır, Temmuz sonuna kadar üst yöneticiye sunulur.",
+    "İzleme tabloları faaliyet raporuna girmez, değerlendirme tabloları girer.",
+    "Bir plan döneminde en çok iki güncelleme yapılır.",
+    "Güncelleme için Strateji ve Bütçe Başkanlığının uygun görüşü alınır.",
+    "Birden çok göstergesi olan hedefte yüzde 100’ü aşan performans 100, negatif olan 0 alınır."
+   ],
+   "analiz": [
+    {
+     "m": "6 Kutu 16",
+     "p": "Sınırlar, bir göstergedeki aşırı başarının ötekindeki başarısızlığı örtmesini önler. Tek gösterge varsa örtülecek bir şey olmadığından değer aynen alınır."
+    },
+    {
+     "m": "7",
+     "p": "İkinci güncellemede birincide değişen konular yeniden açılamaz."
+    },
+    {
+     "m": "6 Rapor",
+     "p": "İzleme raporu durum bildirir; değerlendirmeye odaklanmaz. Faaliyet raporuna yıllık değerlendirme girer."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İzleme ile değerlendirme",
+     "basliklar": [
+      "Ölçüt",
+      "İzleme",
+      "Değerlendirme"
+     ],
+     "satirlar": [
+      [
+       "Sorusu",
+       "Ne oluyor?",
+       "Amaca ulaşmayı ne ölçüde sağladı?"
+      ],
+      [
+       "Toplantı",
+       "Altı ayda bir",
+       "Yılda bir"
+      ],
+      [
+       "Faaliyet raporunda",
+       "Yer almaz",
+       "Yer alır"
+      ],
+      [
+       "Strateji ve Bütçe Başkanlığına",
+       "Tablosu gönderilmez",
+       "Tablosu gönderilmez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6 Rapor",
+     "f": "",
+     "alinti": "Temmuz ayının sonuna kadar hazırlanır ve üst yöneticiye sunulur",
+     "anlam": "Süre."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "en fazla iki kez yapılabilir",
+     "anlam": "Sınır."
+    },
+    {
+     "m": "8",
+     "f": "",
+     "alinti": "plan Bakan onayıyla yürürlüğe konulur",
+     "anlam": "Yürürlük."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "spkilavuz-izleme-k1",
+     "deste": "sure",
+     "on": "İzleme raporu ne zamana kadar hazırlanır?",
+     "arka": "Temmuz sonuna kadar",
+     "m": "6 Rapor"
+    },
+    {
+     "id": "spkilavuz-izleme-k2",
+     "deste": "sayi",
+     "on": "Plan kaç kez güncellenebilir?",
+     "arka": "En fazla iki kez",
+     "m": "7"
+    },
+    {
+     "id": "spkilavuz-izleme-k3",
+     "deste": "makam",
+     "on": "Temel sorumluluk kimdedir?",
+     "arka": "Üst yöneticide",
+     "m": "6"
+    },
+    {
+     "id": "spkilavuz-izleme-k4",
+     "deste": "makam",
+     "on": "Göstergeleri ve riskleri kim takip eder?",
+     "arka": "Hedeften sorumlu birimin harcama yetkilisi",
+     "m": "6"
+    },
+    {
+     "id": "spkilavuz-izleme-k5",
+     "deste": "sayi",
+     "on": "Kaç temel performans göstergesi seçilir?",
+     "arka": "5 ila 15",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir yılın takvimi",
+    "adimlar": [
+     {
+      "ad": "Ocak-Haziran",
+      "ayrinti": "Veri toplanır"
+     },
+     {
+      "ad": "Temmuz sonu",
+      "ayrinti": "İzleme raporu üst yöneticiye sunulur"
+     },
+     {
+      "ad": "İzleme toplantısı",
+      "ayrinti": "Altı aylık"
+     },
+     {
+      "ad": "Yıl sonu",
+      "ayrinti": "Değerlendirme tabloları hazırlanır"
+     },
+     {
+      "ad": "Değerlendirme toplantısı",
+      "ayrinti": "Yıllık"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Altı ayda izle, yılda değerlendir, dönemde iki güncelle."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yıldızı 100’de, eksiği 0’da kes."
+    }
+   ],
+   "tuzak": [
+    "Vizyonu değiştirmek güncelleme değildir.",
+    "İzleme tablosunu faaliyet raporuna koymayın.",
+    "Tek göstergeli hedefte 0 ve 100 sınırları uygulanmaz."
+   ]
+  }
+ ]
+}
