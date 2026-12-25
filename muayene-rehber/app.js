@@ -4,7 +4,7 @@ import { TRANSIT } from '../data/muayene-rehber/transit.js';
 import { YARGI } from '../data/muayene-rehber/yargi.js';
 import { evalRehber } from '../modules/muayene-rehber.js';
 import { $, element, add, p, h, panel, kutu, zengin, list, button, a, select, field, input, details, trTarih } from './ortak.js';
-import { sema, cizelge, bolum, hatalar, ornekBelge, guvence, cozum, karsilastirma, sureHesabi, kararAgaci } from './gorsel.js';
+import { sema, cizelge, bolum, hatalar, ornekBelge, guvence, cozum, zincirListesi, karsilastirma, sureHesabi, kararAgaci } from './gorsel.js';
 
 const mode = new URLSearchParams(location.search).get('mod') === 'transit' ? 'transit' : 'ihracat';
 const data = mode === 'transit' ? TRANSIT : IHRACAT;
@@ -186,6 +186,10 @@ const specificFields = transit ? [
     ['bosaltma','İzinsiz boşaltma'],['beyan','Beyana aykırılık'],['sunulmama','Varışa sunulmama'],['varis','Yanlış varış idaresi'],
     ['tasit','Taşıt değişikliği'],['kaza','Kaza veya mücbir sebep'],['kayip','Eşyanın kaybolması'],['diger','Diğer']
   ],'issue')),
+  field('Eşyanın statüsü', select([['','Seçin'],['sdo','Serbest dolaşımda değil'],['sd','Serbest dolaşımda (ihraç eşyası)']], 'status')),
+  field('Bulunan eşyanın 6’lı kodu', select([['','Bilinmiyor'],['same','Beyanla aynı'],['diff','Beyandan farklı']], 'hs6')),
+  field('Süre aşımı varsa kaç saat?', input('delay',{inputmode:'decimal',maxlength:'6',placeholder:'Ör. 30'})),
+  field('Gecikme için resmî belge', select([['unknown','Bilinmiyor'],['yes','Var'],['no','Yok']], 'excuse')),
   field('Olay notu (kişisel bilgi girmeyin)',input('notes',{maxlength:'160'}))
 ] : [
   field('Rejim kodu (varsa)',input('code',{inputmode:'numeric',maxlength:'4',placeholder:'Ör. 1000'})),
@@ -277,7 +281,7 @@ const renderResult = (r) => {
   const denetim = guvenceler(l);
   const section = add(element('div','',{class:'rehber-grid'}),
     panel(l ? h('İşlem türü: ' + l.title) : null, l ? p(l.intro) : null, sourceButton,
-      checklist,
+      ...(r.bolumler ?? []).map(b => kutu('rehber-plan', bolum(b))), checklist,
       l ? details('Belgeler: gerekli, koşula bağlı, ilgisiz',docs(l.docs)) : null,
       l ? details('Dikkat edilecek riskler',hatalar(l.mistakes)) : null,
       l?.roles ? details('Kim ne yapar?',p(l.roles)) : null,
@@ -371,6 +375,14 @@ const renderAnalysis = () => {
 analysisPick.addEventListener('change', renderAnalysis);
 add(analysis,panel(p('Bir eğitim vakası seç. Gerçek beyanname veya işlem bilgisi girme.', 'muted'),field('Eğitim vakası',analysisPick)),analysisView);
 renderAnalysis();
+// Usulsüzlük olayları: olaydan mevzuat dayanağına kadar aynı sırayla.
+if (data.olaylar) analysis.append(add(panel(h('Usulsüzlükler: olaydan dayanağa'),
+  p('Bir olayı aç. Her olayda sıra aynıdır: olay, hukuki nitelendirme, delil, yetkili makam, işlem ve dayanak.', 'muted'),
+  ...data.olaylar.map(o => {
+    const ders = button('Bu konunun dersini aç');
+    ders.addEventListener('click', () => { activeLesson.value = o.ders; learn(); go('ogren'); });
+    return details(o.title, zincirListesi(o.zincir), h('Ne zaman adli bildirim gerekir?', 4), p(o.adli), h('Sık yapılan hata', 4), p(o.hata), ders);
+  }))));
 
 const caseFilter = makeLessonSelect('Bütün konular');
 const casesHost = element('div');
