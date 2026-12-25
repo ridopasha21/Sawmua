@@ -32,7 +32,7 @@ const yasli = id => Boolean(MIKTAR[id] && EK9.find(x => x.id === satirNo(id)).ya
 /** Miktarı sınırla karşılaştırır; sonuç oyuncuya gösterilen gerekçedir. */
 export function miktarKarari(id, [miktar, yazi, hak], yas) {
   const e = EK9.find(x => x.id === satirNo(id)), d = ek9Degerlendir({ ek9: e.id, miktar, yas, telefonHakkiKullanildi: hak }), birim = e.birim.replace('kg', 'kilo'), genc = d.durum === 'disinda' && e.yas;
-  const neden = genc ? 'Tütün ve alkol muafiyeti 18 yaşından büyükler içindir; yolcu ' + yas + ' yaşında.' : e.id === 'telefon' ? 'Cep telefonunda sınır, üç takvim yılında bir adettir.' : 'Ek-9 sınırı ' + e.sinir.toLocaleString('tr-TR') + ' ' + birim + (e.id === 'kucuk-ev' ? ' (her tür küçük ev aletinden)' : '') + '.';
+  const neden = genc ? 'Tütün ve alkol muafiyeti 18 yaşın altındaki yolculara uygulanmaz; yolcu ' + yas + ' yaşında.' : e.id === 'telefon' ? 'Cep telefonunda sınır, üç takvim yılında bir adettir.' : 'Ek-9 sınırı ' + e.sinir.toLocaleString('tr-TR') + ' ' + birim + (e.id === 'kucuk-ev' ? ' (her tür küçük ev aletinden)' : '') + '.';
   return { yazi, disinda: d.durum !== 'icinde', neden, dayanak: '2009/15481 sayılı Karar m.58, m.60 ve Ek-9' };
 }
 const hediyeKarari = kiymet => ({ yazi: '1 adet, ' + kiymet.toLocaleString('tr-TR') + ' Avro; bavuldaki tek hediyelik eşya', disinda: kiymet > SINIRLAR.hediyelik, neden: 'Ek-9’da adı geçmez, hediyelik eşya sınırına bakılır: ' + SINIRLAR.hediyelik + ' Avro.', dayanak: '2009/15481 sayılı Karar m.59 ve m.61' });

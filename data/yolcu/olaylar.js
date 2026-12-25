@@ -84,7 +84,7 @@ export const OLAYLAR = [
     ['Hangisinin muaf sayılacağını belirle', 'Seçenekleri açıkla'], ['ek9:B', 'genelge:m.2']),
   O('y20', 'Aynı ailedeki yolcular', 'Anne, baba ve 12 ile 16 yaşlarında iki çocuk birlikte geliyor; aile toplam 1.500 Avro’luk hediyelik eşya ve 3 karton sigara taşıyor, hepsi babanın bavulunda.',
     { hat: 'kirmizi', beyanDogru: true, kapsam: null, ticari: 'kisisel' }, ['inceleme'], ['k5607', 'g2353'],
-    'Her yolcunun hakkı ayrıdır: yetişkinlere 430’ar, 12 yaşındaki çocuğa 150, 16 yaşındakine 430 Avro; sigara yalnız 18 yaş üstü. Eşyanın kime ait olduğu belirlenmeden muafiyet hesabı yapılamaz; karar ağacı ek inceleme ister.',
+    'Her yolcunun hakkı ayrıdır: yetişkinlere 430’ar, 12 yaşındaki çocuğa 150, 16 yaşındakine 430 Avro; 18 yaşın altındakilere sigara muafiyeti uygulanmaz. Eşyanın kime ait olduğu belirlenmeden muafiyet hesabı yapılamaz; karar ağacı ek inceleme ister.',
     ['Eşyanın kime ait olduğunu sor', 'Her yolcu için ayrı hesap yap'], ['karar:m.60', 'karar:m.61'], false),
   O('y21', 'Yasak eşyanın kırmızı hatta beyanı (idari yasak)', 'Yolcu kırmızı hatta, ithali genel düzenleyici idari işlemle yasaklanmış bir ürünü beyan eder.',
     { hat: 'kirmizi', yasak: 'idari' }, ['g2351', 'iade'], ['k5607', 'g2353'],

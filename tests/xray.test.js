@@ -68,7 +68,7 @@ test('Puan ve rapor: yanlış, ipucu ve seçenek puanı düşürür; süre yaln�
 });
 test('Muafiyet: miktarlar motorla aynı sonucu verir; kıymetler sınırın doğru tarafında', () => {
   for (const [id, m] of Object.entries(MIKTAR)) { assert.ok(esya[id], id); for (const q of m.ic) assert.equal(miktarKarari(id, q, 30).disinda, false, id + q[1]); for (const q of m.dis) assert.equal(miktarKarari(id, q, 30).disinda, true, id + q[1]); }
-  for (const [id, [ic, dis]] of Object.entries(HEDIYE)) assert.ok(esya[id] && !esya[id].ek9 && ic <= 430 && dis > 430, id); assert.equal(miktarKarari('sigara', ['200', ''], 17).disinda, true); assert.match(miktarKarari('camsise', ['1', ''], 16).neden, /18 yaşından büyükler/);
+  for (const [id, [ic, dis]] of Object.entries(HEDIYE)) assert.ok(esya[id] && !esya[id].ek9 && ic <= 430 && dis > 430, id); assert.equal(miktarKarari('sigara', ['200', ''], 17).disinda, true); assert.equal(miktarKarari('sigara', ['200', ''], 18).disinda, false); assert.match(miktarKarari('camsise', ['1', ''], 16).neden, /18 yaşın altındaki yolculara uygulanmaz/);
 });
 test('Muafiyet: her bavul karışıktır; hem kapsamda hem kapsam dışı eşya sorulur ve karar tartışmasızdır', () => {
   const karisik = m => { const q = m.esya.filter(x => x.sorulur); return q.some(x => x.disinda) && q.some(x => !x.disinda); }; let kuruldu = 0, toplam = 0;
