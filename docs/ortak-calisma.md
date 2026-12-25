@@ -1193,3 +1193,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Sörf rozeti ve Araştırma Vergiler paneli aynı `data/vergi-dayanaklari.js` kayıtlarını kullanır. Yalnız resmî genelge/tebliğ/karar ve kamuya açık GİB özelgeleri; belge tarihi, numara, vergi, eşya koşulu, sonuç ve URL tutulur.
 - Özelge için belgede yazan 12 haneyi aynen eşleştir; komşu GTİP’e veya bütün pozisyona yayma. Bir tebliğ ürün niteliğine bağlıysa pozisyon bağlantısının sadece konuyu işaretlediğini yaz. Vergiye esas tarihten sonraki belgeler gösterilmez.
 - İlk seçki: saat kayışı, meyve suyu, yem/premiks, altın ziynet/sikke ve televizyon. Bu arşiv kapsamlı değildir ve hesap motorunda muafiyet, oran veya tahakkuk değişikliği yapmaz. Çevrimdışı paket yenilendiğinde yerel kartlar da gelir; asıl kaynak internet ister.
+
+### Maviş · Diğer araçların çevrimdışı paketleri
+- Ana sayfa, KEMT, Araştırma, Vergi Masası, Mevzuat ve diğer yerel ekranlar kendi “Çevrimdışı kullanım” bölümünden ayrı hazırlanır. Hazırlanmış ekranı tarayıcıda doğrudan açmak da çalışır. Sörf ve Akademi kendi kapsamlarını korur.
+- Paket kapsamları `modules/cevrimdisi-araclar.js` içinde. HTML/JS/CSS bağımlılıkları izlenir. Tarife ağaçları, BTB fasıl dosyaları ve Mevzuat metin/arama parçaları mevcut dizinlerden türetilir. Mevzuat ve Araştırma paketleri büyük olduğundan Wi-Fi önerilir. Bir dış portal, resmî PDF bağlantısı ya da canlı kur paketlenmez.
+- Paket yalnız herkese açık statik varlıkları içerir; KEMT formu, kimlik bilgileri ve çıktıları bu paket tarafından kaydedilmez. Açık ekranda kaydedilen kopya tarihi ve mevzuat/kur uyarısı gösterilir. Çevrimdışı destek, resmî güncellik iddiası değildir.

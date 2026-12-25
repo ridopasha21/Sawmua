@@ -1,9 +1,9 @@
 import { depoAdi, paketOku, paketUrl } from './cevrimdisi-depo.js';
 
-const kapsam = scope => new URL('../', scope);
+const kok = new URL('../', import.meta.url);
 function cozumle(scope, path, base = scope) {
   const url = new URL(path, base);
-  if (url.origin !== new URL(scope).origin || !url.pathname.startsWith(kapsam(scope).pathname)) throw new Error('Paket kaynağı site dışında.');
+  if (url.origin !== new URL(scope).origin || !url.pathname.startsWith(kok.pathname)) throw new Error('Paket kaynağı site dışında.');
   url.hash = '';
   return url;
 }
@@ -37,7 +37,7 @@ export async function paketIndir(scope, ilk, ekler, ilerle) {
       if (url.pathname.endsWith('.json')) JSON.parse(body);
       await cache.put(key, response);
       stagedPaths.add(key.href); ilerle?.(stagedPaths.size);
-      return { url, body };
+      return { url, body: url.pathname.endsWith('.json') ? '' : body };
     })();
     tamam.set(key.href, istek);
     return istek;
@@ -60,7 +60,11 @@ export async function paketIndir(scope, ilk, ekler, ilerle) {
   }
   try {
     await toplu(ilk);
-    const json = async path => JSON.parse((await al(cozumle(scope, path))).body);
+    const json = async path => {
+      const u = cozumle(scope, path);
+      await al(u);
+      return (await cache.match(u, { ignoreSearch: true })).json();
+    };
     await toplu(await ekler(json));
     const downloadedAt = new Date().toISOString();
     const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date(downloadedAt));

@@ -62,3 +62,9 @@ if (anaAlan) {
   const altNot = [...anaAlan.children].find(o => o.matches('footer.footer'));
   if (altNot) altNot.before(bolum); else anaAlan.append(bolum);
 }
+
+// Akademi ve Sörf kendi çevrimdışı ekranını yönetir. Diğer ekranlarda ortak isteğe bağlı paket.
+const yolOffline = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).slice(-1)[0];
+if (!['akademi', 'sorf'].includes(yolOffline)) {
+  import('./modules/cevrimdisi-ekran.js').then(m => m.offlineKontrol()).catch(() => {});
+}
