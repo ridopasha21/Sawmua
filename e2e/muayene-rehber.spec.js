@@ -1,15 +1,23 @@
 import { test, expect } from './ortak.js';
 
 test('Muayene menüsünden ihracat ve transit iki ayrı giriş olarak açılır', async ({ page }) => {
+  await page.setViewportSize({width:1280,height:800});
   await page.goto('/');
   const menu = page.locator('.mua-grup');
   await menu.locator('summary').click();
   await menu.getByRole('link', { name: /İhracat ve Özel Gümrük Rejimleri/ }).click();
   await expect(page.locator('h1')).toContainText('İhracat');
   await expect(page.locator('#rehber-sekmeler a')).toHaveCount(6);
-  await page.locator('[data-mode="transit"]').click();
+  await expect(page.locator('main > header a')).toHaveCount(0);
+  const sidebar = page.locator('.sidebar');
+  await expect(sidebar).toBeVisible();
+  await expect(sidebar.locator('[data-rehber-nav=ihracat]')).toHaveAttribute('aria-current','page');
+  const transitNav = sidebar.locator('[data-rehber-nav=transit]');
+  await expect(transitNav.locator('.nav-code')).not.toHaveCSS('mask-image', 'none');
+  await transitNav.click();
   await expect(page.locator('h1')).toContainText('Transit');
-  await expect(page.getByRole('navigation', { name:'Muayene araçları' }).getByRole('link', { name:'Hızlı Kargo' })).toBeVisible();
+  await expect(sidebar.getByRole('link', { name:/Hızlı kargo/i })).toBeVisible();
+  await expect(transitNav).toHaveAttribute('aria-current','page');
 });
 
 test('İhracat: kod yönlendirir, eksik HİR izni kesin sonuç vermez, PDF işaretliyken çalışır', async ({ page }) => {
@@ -75,4 +83,18 @@ test('Eğitim: vaka yanıtı kullanıcı seçmeden açılmaz ve testten ayrı ka
   await tests.getByRole('button',{name:'Testi başlat'}).click();
   await expect(tests.getByRole('radio')).toHaveCount(5);
   await expect(tests.getByText('En uygun yaklaşım:',{exact:false})).toHaveCount(0);
+});
+
+test('Rehber mobilde ortak alt gezinmeyi ve seçili simgeyi kullanır', async ({ page }) => {
+  await page.setViewportSize({width:390,height:800});
+  await page.goto('/muayene-rehber/?mod=transit');
+  await expect(page.locator('.sidebar')).toBeHidden();
+  const mobile = page.getByRole('navigation',{name:'Mobil gezinme'});
+  const active = mobile.locator('[data-rehber-nav=transit]');
+  await expect(active).toBeVisible();
+  await expect(active).toHaveAttribute('aria-current','page');
+  expect(await active.evaluate(el=>getComputedStyle(el,'::before').maskImage)).not.toBe('none');
+  await mobile.getByRole('button',{name:'Tümü'}).click();
+  await mobile.locator('[data-rehber-nav=ihracat]').click();
+  await expect(page.locator('#rehber-title')).toContainText('İhracat');
 });

@@ -68,7 +68,7 @@ const links = () => add(element('nav', '', { class: 'rehber-links', 'aria-label'
   a('GTİP Araştırma', '../kart/'), a('Vergi Masası', '../hesap/'), a('Gümrüklenmiş değer ve belge', '../kemt/'),
   a('GTİP Görsel Tanıtım', '../tanitim/'), a('Mevzuat', '../mevzuat/'),
   transit ? null : a('Muayene · TEV', '../muayene-kontrol/#tev'));
-for (const l of document.querySelectorAll('[data-mode]')) if (l.dataset.mode === mode) l.setAttribute('aria-current','page');
+document.querySelector('.ust-sayfa').textContent = data.title;
 document.title = data.title + ' · sawmua';
 $('rehber-title').textContent = data.title;
 $('rehber-intro').textContent = data.intro;
