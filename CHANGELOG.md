@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: 2026 vergi dönemi arşive alındı (yıl geçişinin 0. adımı, taslak)
+
+- `node scripts/donem-arsivle.mjs 2026` çalıştırıldı: 2026'nın kod listesi, TGTC değişiklik kaydı, ÖTV/KDV listesi ve GV/İGV ülke tabloları `data/arsiv/2026/` altına kopyalandı; `data/donemler.js` 2026 dönemini oradan okuyor. İçerik değişmedi, oranlar aynı.
+- `tests/donemler.test.js`: yıl geçişi provası, son yıl zaten arşivdeyse arşiv betiğini yeniden çalıştırmıyor.
+
 ## 25.12.2026: Akademi’de beş derse 39 yeni soru
 
 - Akademi’de beş derse 39 yeni soru eklendi: Görevde Yükselme (12), Döner Sermaye (8), Konteyner (7), Hariçte İşleme (7), Ön Ödeme (5). Toplam 3.552 soru var.
