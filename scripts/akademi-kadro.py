@@ -316,6 +316,10 @@ DERS = [
     (r'bazı tarım ürünlerinin ihracatında', 'ticarikalite'),
     (r'sivil savunma ile ilgili şahsi', 'savunmayukum'),
     (r'(kamu )?iç kontrol standart', 'ickontrol'),
+    (r'türkiye i.{0,2}le avrupa topluluğu arasında oluşturulan gümrük birliği', 'gbkarar'),
+    (r'2017/9962 sayılı', 'ihrpasaport'),
+    (r'ticaretin kolaylaştırılması koordinasyon komitesi', 'kolaykomite'),
+    (r'yeşil mutabakat eylem planı', 'yesilmut'),
 ]
 
 

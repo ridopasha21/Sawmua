@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye Gümrük Birliği Kararı, ihracatçı pasaportu, Kolaylaştırma Komitesi ve Yeşil Mutabakat dersleri eklendi
+
+- Yeni ders: Gümrük Birliği Kararı (2006/10895). A.TR belgesi, sonradan kontrol, üçgen trafik, geri gelen eşya ve tedarikçi beyanı anlatıldı.
+- Yeni dersler: ihracatçılara hususi damgalı pasaport (2017/9962), Ticaretin Kolaylaştırılması Koordinasyon Komitesi (2019/6) ve Yeşil Mutabakat Eylem Planı (2021/15).
+- Metinler Resmî Gazete arşivinden alındı; Kararların sonraki değişiklikleri elle işlendi. Gümrük Birliği Kararı'nın geçici maddeleri ile yabancı dildeki kayıt listeleri metne alınmadı.
+- Akademi'de artık 213 ders ve 2.864 soru var.
+
 ## 25.12.2026: Akademi’ye hukuk muhakemeleri, icra ve iflas, ticari kalite, sivil savunma ve iç kontrol dersleri
 
 - Beş yeni ders: 6100 sayılı Hukuk Muhakemeleri Kanunu, 2004 sayılı İcra ve İflas Kanunu, Ticari Kalite Denetimi Tebliği (2026/21), Sivil Savunma ile İlgili Şahsi Mükellefiyet, Tahliye ve Seyrekleştirme Tüzüğü, Kamu İç Kontrol Standartları Tebliği.

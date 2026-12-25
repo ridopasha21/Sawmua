@@ -23,6 +23,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 # kimlik: (ad, en az madde sayısı); kimlik mevzuat.gov.tr'deki tür.tertip.no sırasıdır.
 # 9.5.11799 (Kamu İç Kontrol Standartları) bu listede yok: madde değil 18 standarttan oluşur; 25.12.2026'da resmî metin standart numarasına göre elle bölündü.
+# bkk-2006-10895 (Gümrük Birliği Kararı), bkk-2017-9962, cbg-2019-6 ve cbg-2021-15 de bu listede yok: metinler Resmî Gazete’den alındı, sonraki değişiklikler elle işlendi (25.12.2026). Yeni değişiklik çıkarsa elle yenilenir; genelgelerde madde sayısı paragraf sırasıdır.
 # 20.5.9903 (yatırım teşvik kararı) bu listede yok: resmî sitede yalnız taranmış PDF var. Metni 24.12.2026'da o PDF'ten okundu,
 # oranlar sayfa görüntüsüyle tek tek karşılaştırıldı; Karar değişirse elle yenilenir.
 # 20.5.6038 (Teknik Düzenlemeler Rejimi Kararı) da böyledir (25.12.2026). soz-okk-1-95-ek7, data/mevzuat/metin/soz-okk-1-95.json'daki

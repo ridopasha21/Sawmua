@@ -1,0 +1,251 @@
+{
+ "id": "kolaykomite",
+ "ad": "Ticaretin Kolaylaştırılması Koordinasyon Komitesi (2019/6 sayılı Cumhurbaşkanlığı Genelgesi)",
+ "kisa": "Kolaylaştırma Komitesi",
+ "belge": "cbg-2019-6",
+ "aciklama": "Komitenin dayanağı, üyeleri ve çalışması. Madde olarak görünen sayı, Genelgenin paragraf sırasıdır.",
+ "konular": [
+  {
+   "id": "komite",
+   "ad": "Ticaretin Kolaylaştırılması Koordinasyon Komitesi",
+   "dk": 15,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "amac": "Komitenin hangi anlaşmaya dayandığını, başkanını, toplantısını ve sekretaryasını bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden bir komite?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Dünya Ticaret Örgütü üyeleri sınır işlemlerini basitleştirmek için Ticaretin Kolaylaştırılması Anlaşmasını kabul etti. Anlaşma her üyeden ulusal bir komite kurmasını ister. Türkiye Anlaşmayı 2016’da onayladı."
+     ]
+    },
+    {
+     "b": "Kimlerden oluşur?",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Başkan Ticaret Bakanlığının ilgili Bakan Yardımcısıdır. Üyeler arasında sınırda izin ya da denetim yapan bakanlıklar, kurumlar ve özel sektör kuruluşları bulunur.",
+      "Bakanlıklar bakan yardımcısı düzeyinde daimi temas noktası belirler."
+     ],
+     "ornek": "Gıda ithalatında Tarım ve Orman Bakanlığının denetimi vardır. Sınırdaki beklemeyi konuşmak için bu Bakanlığın da masada olması gerekir."
+    },
+    {
+     "b": "Nasıl çalışır?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Komite yılda en az bir kez, gerekirse daha sık toplanır. Üniversite ve sivil toplum temsilcileri de çağrılabilir.",
+      "Teknik Komite çalışmaları destekler. İkisinin çalışma usulü Koordinasyon Komitesinin ilk toplantısında belirlenir."
+     ]
+    },
+    {
+     "b": "Eski yapı ne oldu?",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "2016/27 sayılı Genelgeyle kurulan Kurul vardı. 2019/6 sayılı Genelge onu kaldırdı; yeni Komite önceki çalışmaların devamıdır."
+     ],
+     "dikkat": "Soruda Kurul mu Komite mi yazdığına dikkat edin."
+    }
+   ],
+   "temel": [
+    "Dayanak, Dünya Ticaret Örgütünün Ticaretin Kolaylaştırılması Anlaşmasıdır.",
+    "Komiteye Ticaret Bakanlığının ilgili Bakan Yardımcısı başkanlık eder.",
+    "Komite yılda en az bir kez toplanır."
+   ],
+   "sinav": [
+    "Anlaşma üyelere ulusal komite kurma yükümlülüğü getirir (Anlaşma m.23/2; Genelge paragraf 1).",
+    "Komitede bakanlıkların yanında özel sektör kuruluşları da vardır.",
+    "Sekretaryayı Ticaret Bakanlığı yürütür.",
+    "Çalışmalara destek için Teknik Komite kurulur.",
+    "2016/27 sayılı Genelge yürürlükten kalkmıştır."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Gümrük işlemlerinde birçok kurumun izni ve denetimi bulunur. Komite bu kurumları özel sektörle aynı masaya getirir."
+    },
+    {
+     "m": "3",
+     "p": "Temas noktası sabit kişidir. Kurum her toplantıya başka birini göndermesin diye düzeyi de belirlenmiştir."
+    },
+    {
+     "m": "4",
+     "p": "Komite sıfırdan başlamaz; önceki Kurulun çalışmalarının devamıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Temas noktası düzeyi",
+     "basliklar": [
+      "Kurum",
+      "En az düzey"
+     ],
+     "satirlar": [
+      [
+       "Bakanlıklar",
+       "Bakan yardımcısı"
+      ],
+      [
+       "Kurum ve kuruluşlar",
+       "Başkan yardımcısı ya da yönetim kurulu üyesi"
+      ],
+      [
+       "Gümrük müşavirleri dernekleri",
+       "Tümünü temsilen yönetim kurulu başkanı"
+      ]
+     ]
+    },
+    {
+     "ad": "Eski ve yeni yapı",
+     "basliklar": [
+      "Genelge",
+      "Yapı"
+     ],
+     "satirlar": [
+      [
+       "2016/27 (kaldırıldı)",
+       "Ticaretin Kolaylaştırılması Kurulu"
+      ],
+      [
+       "2019/6",
+       "Ticaretin Kolaylaştırılması Koordinasyon Komitesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "",
+     "alinti": "ulusal düzeyde bir ticaretin kolaylaştırılması komitesi kurma yükümlülüğü",
+     "anlam": "Dayanak."
+    },
+    {
+     "m": "2",
+     "f": "",
+     "alinti": "Ticaret Bakanlığı ilgili Bakan Yardımcısı başkanlığında",
+     "anlam": "Başkan."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "yılda en az bir kez",
+     "anlam": "Toplantı."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "2016/27 sayılı Genelge yürürlükten kaldırılmıştır",
+     "anlam": "Eski Genelge."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kolaykomite-komite-k1",
+     "deste": "makam",
+     "on": "Komiteye kim başkanlık eder?",
+     "arka": "Ticaret Bakanlığı ilgili Bakan Yardımcısı",
+     "m": "2"
+    },
+    {
+     "id": "kolaykomite-komite-k2",
+     "deste": "sure",
+     "on": "Komite ne sıklıkta toplanır?",
+     "arka": "Yılda en az bir kez",
+     "m": "4"
+    },
+    {
+     "id": "kolaykomite-komite-k3",
+     "deste": "makam",
+     "on": "Sekretaryayı kim yürütür?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "4"
+    },
+    {
+     "id": "kolaykomite-komite-k4",
+     "deste": "kavram",
+     "on": "Komite hangi anlaşmaya dayanır?",
+     "arka": "Ticaretin Kolaylaştırılması Anlaşması",
+     "m": "1"
+    },
+    {
+     "id": "kolaykomite-komite-k5",
+     "deste": "kavram",
+     "on": "Destek için hangi yapı kurulur?",
+     "arka": "Teknik Komite",
+     "m": "5"
+    },
+    {
+     "id": "kolaykomite-komite-k6",
+     "deste": "sayi",
+     "on": "Kaldırılan genelge hangisidir?",
+     "arka": "2016/27",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Komitenin üyeleri",
+    "gruplar": [
+     {
+      "ad": "Kamu",
+      "ogeler": [
+       {
+        "ad": "Bakanlıklar",
+        "ayrinti": "Ticaret, Tarım ve Orman, Sağlık, Hazine ve Maliye gibi"
+       },
+       {
+        "ad": "Kurumlar",
+        "ayrinti": "TSE, KOSGEB, Strateji ve Bütçe Başkanlığı"
+       }
+      ]
+     },
+     {
+      "ad": "Özel sektör",
+      "ogeler": [
+       {
+        "ad": "Çatı kuruluşlar",
+        "ayrinti": "TOBB, TİM, DEİK, Bankalar Birliği"
+       },
+       {
+        "ad": "Taşımacılık ve gümrük",
+        "ayrinti": "Nakliyeciler, lojistik, gümrük müşavirleri dernekleri"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Koordinasyon Komitesi karar masası, Teknik Komite mutfaktır."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Yılda en az bir toplantı."
+    }
+   ],
+   "tuzak": [
+    "Komiteye Bakan değil ilgili Bakan Yardımcısı başkanlık eder.",
+    "Kurul 2016’daki, Komite 2019’daki yapının adıdır.",
+    "Çalışma usulünü Genelge değil Komitenin ilk toplantısı belirler."
+   ]
+  }
+ ]
+}
