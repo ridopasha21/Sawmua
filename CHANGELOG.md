@@ -1,5 +1,58 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Hukuki Güvence ve Yargı Denetimi
+
+- Yeni ekran `hukuki-guvence/`: GK m.234–242 ve 5607 için 16 işlem profili; kanuni dayanak, delil, kıymet, yetki, tebliğ, süre ve içtihat kontrolü. Danıştay, VDDK ve Anayasa Mahkemesinden resmî bağlantılı karar arşivi ve iki kararı karşılaştırma.
+- Anonim metin yalnız cihazda taranır; belge veya kişi bilgisi gönderilmez. Ceza hesaplamaz, dava sonucu öngörmez.
+- Ana sayfanın “Ayrıca” satırından ve Kargo, Yolcu, Taşıt, KEMT, Vergi Masası, Muayene sayfalarından bağlantı verildi. KEMT’in hesabı ve çıktısı değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 26.12.2026: Ceza kararı öncesi rehber (Kargo, Yolcu, Taşıt, Muayene)
+
+- Kargo cezaları, Yolcu 235/3, Taşıt işlem rehberi ve Muayene kontrol ekranlarına katlanır “Ceza kararı öncesi · delil, gerekçe ve emsal” bölümü eklendi: fiil, kanuni dayanak, delil, hesap, karar ve tebliğ için yapılacak kontroller.
+- Emsal olarak üç Anayasa Mahkemesi kararı resmî bağlantısıyla verildi: E.2025/269 K.2026/72 (GK m.241/1’deki “ikincil düzenlemelerle getirilen hükümlere” ibaresinin iptali, RG 02.06.2026), Al Nour (B. No 2022/47497) ve Mohammad Atamleh (B. No 2020/9691).
+- Otomatik ceza, hesap değişikliği veya kişi bilgisi girişi yok. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 26.12.2026: Akademi denemelerinde ortak ve göreve özel soru kotası
+
+- 2025 görevde yükselme ilanına göre denemelerde soruların %40’ı ortak, %60’ı göreve özel derslerden gelir (80 soruda 32/48). Havuz yetersizse öbür bölümden soru alınmaz; deneme “Kısmi” olarak gösterilir. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 26.12.2026: Mevzuat’a 12153 sayılı Karar ve gümrüksüz satış mağazaları değişikliği
+
+- 12153 sayılı Karar (RG 25.12.2026, sayı 33471): 4458 sayılı Kanuna göre tasfiye edilecek, 3350 sayılı Kararın eki II sayılı listedeki eşyaya nispi ek mali yükümlülük uygulanır; yayımı gününde yürürlüğe girdi.
+- Gümrüksüz Satış Mağazaları Yönetmeliği değişikliği (aynı gün): depo ve mağazalar arası sevkte elektronik bildirim; 25.01.2027’de yürürlüğe girer.
+- Oranlar, KEMT ve hesap değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 26.12.2026: Mevzuat’a 12139 sayılı Kuzey Makedonya menşe kararı
+
+- Türkiye–Kuzey Makedonya STA Ortak Komitesi’nin 1/2025 sayılı Kararını onaylayan 12139 sayılı Karar (RG 24.12.2026, sayı 33470) Mevzuat’a belge ve değişiklik kaydı olarak eklendi. Oranlar ve hesap değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 25.12.2026 · BTB günlük güncellemesi
+
+- Bakanlığın geçerli BTB listesinden 1 yeni kayıt eklendi (TR160000260059, 8428.90.90.90.00, 24.12.2026, engelliler için tekerlekli sandalye lifti); çıkan kayıt yok. Toplam 2.473 → 2.474. Kaynak izleri kontrol tarihi 25.12.2026.
+
+## 26.12.2026: Mevzuat güncellemesi
+
+- Mevzuat’a iki belge eklendi: “4458 Sayılı Gümrük Kanununa Göre Tasfiye Edilecek Bazı Eşyaya Uygulanacak Ek Mali Yükümlülük Esaslarının Düzenlenmesi Hakkında Karar” (Karar Sayısı: 12153) ve 5015 sayılı Petrol Piyasası Kanunu’na göre 2027 yılında uygulanacak idari para cezaları hakkında Tebliğ. İkisi de 25.12.2026 tarihli ve 33471 sayılı Resmî Gazete’de yayımlandı.
+- Petrol Piyasası Kanunu’nun metni yenilendi: sonundaki ceza tablosu 2027 tutarlarını gösteriyor.
+
+## 26.12.2026: Testler ve bavul kurulumu hızlandı
+
+- Bavul Röntgeni’nde bavul yaklaşık üçte bir daha kısa sürede hazırlanıyor; görüntü ve eşya yerleşimi değişmedi.
+- Birim testleri yarı sürede bitiyor (34 saniyeden 16 saniyeye). Tarayıcı testleri GitHub’da dört parçaya bölünüp aynı anda çalışıyor; dördü de geçmeden değişiklik yayına alınmıyor. Hiçbir test kaldırılmadı.
+- Tarayıcı testleri sunucuda tek komutla başlıyor: `scripts/e2e.sh`.
+
+## 25.12.2026: Akademi’ye 25 yeni soru
+
+- Akademi’ye 25 yeni özgün soru eklendi: boru hattı ve elektrik teliyle gelen eşya, antrepoda akaryakıt karıştırma, tarife bilgisi, TAREKS, yurt dışı yüklenme senedi, kurumlar arası geçici görevlendirme, şirket ve marka alım desteği, yurt dışı tanıtım desteği. Toplam 3.669 soru, 258 ders.
+
+## 26.12.2026: Çalışma notları sadeleşti
+
+- Yardımcıların okuduğu talimat ve istek dosyaları kısaltıldı, çelişen kurallar netleşti; eski metinler `docs/arsiv/` içinde. Sitede değişiklik yok.
+
+## 26.12.2026: Ana sayfada bütün Muayene kartları aynı boyda
+
+- İhracat ve Özel Gümrük Rejimleri ile Transit Muayenesi ve NCTS kartları öteki Muayene kartlarıyla aynı genişliğe döndü. Uzun adlar üç satıra iniyor.
+
 ## 25.12.2026: Oyun soruları daha anlaşılır
 
 - “Hangi madde, neden?” oyununun bütün soruları baştan yazıldı: olay tam cümlelerle anlatılıyor ve ne sorulduğu belli bir soruyla bitiyor. Seçeneklerde önce sonuç (“Eksik verginin üç katı ceza”), altında kanunun açık adı ve maddesi yazıyor. Cevap açıklamaları iki seçeneğin farkını anlatıyor.
@@ -9,6 +62,22 @@
 ## 25.12.2026: Akademi’nin kısa derslerine 23 soru
 
 - Akademi’de soru sayısı az olan dokuz kısa derse 23 yeni özgün soru eklendi: vekâlet ücreti dağıtımı, işlenmiş tarım ürünleri tahlili, ozon tabakasını incelten maddelerin ihracı, akreditasyon, ihtisas serbest bölgeleri, UR-GE, ticaret heyetleri, memur eğitimi planı ve tarife izahnamesi. Toplam 3.644 soru, 258 ders.
+
+## 25.12.2026: İhracat ve Özel Gümrük Rejimleri bölümü yeniden yazıldı
+
+- Bölümde artık 17 konu var: kesin ihracat, fiilî çıkış ve kapanış, düzeltme ve iptal, dahilde işlemenin dört aşaması (giriş, üretim, kapatma ve teminat, süre aşımı ve ihlal), hariçte işleme, tamir ve garanti, geçici ihracat, geri gelen eşya, zati eşya, bedelsiz ihracat, konsinye, ticari kiralama, ihracat sayılan satışlar ve yerinde gümrükleme.
+- “İşlem Rehberi” sırayla soru sorar, işlemi bulur ve o işlemin kontrol listesini, belgelerini ve dayanaklarını açar. Hiçbir satır kendiliğinden işaretlenmez.
+- 45 çözümlü olay, 30 soru-cevap ve 41 yeni test sorusu eklendi. İki işlem yan yana karşılaştırılabilir, 12 sürenin son günü hesaplanır, altı belge örneği üzerinden nereye bakılacağı gösterilir.
+- Metindeki her madde numarasına basınca resmî metni açılır. İşlem tarihinden sonra değişen maddeler ayrıca uyarılır.
+- Gümrük Kanunu’nda birinci fıkrası bitişik yazılan maddeler de artık fıkra fıkra açılıyor; anılan fıkra bütün bölümlerde tek başına gösterilir.
+
+## 25.12.2026: Transit Muayenesi ve NCTS bölümü yeniden yazıldı
+
+- Bölümde 18 ders var: transit türleri, beyan, teminat, mühür, süre, hareket, yol, varış, ibra, araştırma, eksik ve fazla eşya, farklı cins, TIR, basitleştirme ve NCTS Faz 5 mesajları. Her adımın altında hükmün anlamı ve tıklanınca açılan resmî madde metni bulunuyor.
+- “Transit Beyannamesinde Ne Yapmalıyım?” sekiz başlıkta yanıt veriyor: aşama, belgeler, hükümler, muayene kontrolü, yetkili birim, sistem kaydı, ihlal değerlendirmesi ve sonraki aşama. Ayrıca soru sorarak doğru yolu bulan bir ağaç var.
+- On iki usulsüzlük, olaydan mevzuat dayanağına aynı sırayla anlatılıyor. İdari yaptırım ile adli bildirim ayrı gösteriliyor.
+- 48 örnek olay ayrıntılı çözümüyle, 18 kısa test ve 27 sık sorulan soru yazıldı. İzinli alıcı bilgisi, Gümrük Yönetmeliğindeki basitleştirmeler arasında yer almadığı için kaldırıldı.
+- Yazılan her madde, fıkra ve bent resmî metinle otomatik testte karşılaştırılıyor.
 
 ## 25.12.2026: KEMT çıktısındaki KDV notu kaldırıldı
 

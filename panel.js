@@ -22,6 +22,16 @@ themeButton?.addEventListener('click', () => {
 });
 update();
 
+// İki rehber aynı sayfayı paylaşır; etkin bağlantıyı sorgu parametresi belirler.
+const rehberMenu = document.querySelectorAll('[data-rehber-nav]');
+if (rehberMenu.length) {
+  const mod = new URLSearchParams(location.search).get('mod') === 'transit' ? 'transit' : 'ihracat';
+  for (const link of rehberMenu) {
+    if (link.dataset.rehberNav === mod) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+}
+
 // Telefonda alt menü beş düğmedir; diğer modüller “Tümü” ile açılır. Betik çalışmazsa bütün bağlantılar görünür kalır.
 const mobil = document.querySelector('.mobile-nav');
 if (mobil) {

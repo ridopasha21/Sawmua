@@ -89,7 +89,7 @@ export const DUZENLEMELER = [
       muayene: 'Ek-9 eşyasında kıymete bakılmaz, listedeki miktara bakılır (2014/2 Genelge m.1). Cep telefonu Ek-9 (B) listesindedir ve üç takvim yılında bir adetle sınırlıdır.', ust: ['kanun:m.167/5-h'], alt: ['genelge:m.1'] },
     { no: 'm.59', ozet: 'Transit yolcular hariç, yolcu beraberinde getirilip serbest dolaşıma sokulan, ticari miktar ve mahiyette olmayan ve Ek-9 kapsamı dışındaki kişisel ve hediyelik eşyaya muafiyet tanınır. Kara hudut kapısından girenlere muafiyet ayda en fazla 10 defa kullandırılır.',
       muayene: 'Transit yolcuya hediyelik eşya muafiyeti uygulanmaz. Kara kapısında ayda 10 defa sınırı sistemden kontrol edilir.', ust: ['kanun:m.167/6-a'] },
-    { no: 'm.60', ozet: 'Ek-9’daki eşya için muafiyet karşılarındaki miktarlarla sınırlıdır; tütün, tütün ürünleri ve alkollü ürünlerde muafiyet 18 yaşından büyükler için uygulanır.',
+    { no: 'm.60', ozet: 'Ek-9’daki eşya için muafiyet karşılarındaki miktarlarla sınırlıdır; tütün, tütün ürünleri ve alkollü ürünlerde 18 yaşın altındaki yolcular bu muafiyetten yararlanamaz.',
       muayene: '18 yaşından küçük yolcunun yanındaki sigara veya alkol muafiyetten yararlanmaz; ailenin diğer yetişkinlerinin hakkına sayılması ayrıca değerlendirilir (kimin eşyası olduğu).' },
     { no: 'm.61', ozet: 'Ek-9 dışındaki eşyada muafiyet, her yolcu için toplam gerçek kıymeti 430 Avro’yu (15 yaşından küçükler için 150 Avro) geçmeyen eşyaya uygulanır.',
       muayene: 'Sınır yolcu başınadır; aile üyelerinin hakları birleştirilmeden önce eşyanın gerçekten kime ait olduğu değerlendirilir.' },

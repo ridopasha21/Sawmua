@@ -1,4 +1,5 @@
 // Yabancı plakalı taşıtlar: arayüz. Kurallar modules/tasit.js’te, veri data/tasit/’te. Girilen bilgiler saklanmaz.
+import { cezaKararRehberi } from '../modules/ceza-karar-rehberi.js';
 import { KATMANLAR, DUZENLEMELER, AYRI_KAPSAMLAR, KONTROL, TARIHLER } from '../data/tasit/mevzuat.js';
 import { KATEGORILER, SORULAR } from '../data/tasit/sss.js';
 import { OLAYLAR, SECENEKLER, TEST } from '../data/tasit/olaylar.js';
@@ -428,3 +429,5 @@ const ilkHash = location.hash.slice(1);
 if (ilkHash.startsWith('neyap-')) { sekme('neyap'); durumGoster(ilkHash.slice(6)); } else
  sekme(location.hash.slice(1));
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h.startsWith('neyap-')) { sekme('neyap'); durumGoster(h.slice(6)); } });
+
+cezaKararRehberi(document.querySelector('#rehber'), 'tasit');
