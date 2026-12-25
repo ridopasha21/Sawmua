@@ -1,0 +1,441 @@
+{
+ "id": "hssozlesme",
+ "ad": "Armonize Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme (3501 sayılı Kanun)",
+ "kisa": "Armonize Sistem Sözleşmesi",
+ "belge": "soz-hs-1983",
+ "aciklama": "Bütün dünyada aynı olan altılı tarife kodunun dayanağı ve ülkelerin yükümlülükleri.",
+ "konular": [
+  {
+   "id": "sistem",
+   "ad": "Armonize Sistem ve yükümlülükler",
+   "dk": 18,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "9"
+   ],
+   "amac": "Kodun hangi bölümünün uluslararası, hangi bölümünün ulusal olduğunu kaynağından öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden ortak kod?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Bir eşya her ülkede başka adla ve başka numarayla sınıflandırılırsa ticaret belgeleri ve istatistikler karşılaştırılamaz. Armonize Sistem bu sorunu ortak bir dil kurarak çözer.",
+      "Türkiye Sözleşme’ye 3501 sayılı Kanun’la katılmıştır."
+     ],
+     "ornek": "Türkiye’den çıkan bir eşyanın ilk altı basamağı, Sözleşme’yi tam uygulayan alıcı ülkede de aynı eşyayı anlatır."
+    },
+    {
+     "b": "Sistemin parçaları",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "Pozisyonlar, alt pozisyonlar, bunların kodları, notlar ve yorum için genel kurallar birlikte Armonize Sistem’i oluşturur. Bu metin Sözleşme’nin ekindedir ve ondan ayrı düşünülemez."
+     ],
+     "dikkat": "Yalnız koda bakıp notu okumamak sistemin yarısını görmemektir."
+    },
+    {
+     "b": "Tarafların sözü",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Taraf ülke kodları eksiltmeden, eklemeden ve değiştirmeden kullanır. Genel kuralları ve notları uygular, sıralamayı bozmaz.",
+      "Kendi ihtiyacı için daha ayrıntılı kod açabilir; bunu altıncı basamaktan sonra yapar."
+     ],
+     "ornek": "Bir ülke altılı bir alt pozisyonu kendi tarifesinde sekiz veya on basamağa bölerek ayrıntılandırabilir."
+    },
+    {
+     "b": "Kısmi uygulama",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Gelişme yolundaki taraf ülke, idari imkânları yetmiyorsa bazı alt pozisyonların uygulanmasını erteleyebilir. Bu kolaylık genel kuralın istisnasıdır."
+     ]
+    },
+    {
+     "b": "Vergi oranı serbest",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Sözleşme eşyanın nasıl adlandırılacağını düzenler, ne kadar vergi alınacağını düzenlemez. Oranlar ülkelerin kendi kararlarına ve başka anlaşmalara bağlıdır."
+     ]
+    }
+   ],
+   "temel": [
+    "Armonize Sistem yalnız kodlardan oluşmaz; notlar ve genel yorum kuralları da onun parçasıdır.",
+    "Taraflar ilk altı basamağı değiştirmeden kullanır.",
+    "Ülkeler altılı koddan sonra kendi alt ayrımlarını açabilir."
+   ],
+   "sinav": [
+    "Taraf ülke altılı kodları ilave veya değişiklik yapmadan kullanır (3).",
+    "Genel Kurallar ile bölüm, fasıl ve alt pozisyon notları uygulanır (3).",
+    "Ulusal alt ayrım altılı koddan daha ileri düzeyde açılır (3).",
+    "Sözleşme vergi oranı için yükümlülük getirmez (9).",
+    "Sözleşmenin eki ayrılmaz parçasıdır (2)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Türkiye’nin 12 basamaklı GTİP’inde ilk altı basamak Armonize Sistem’den gelir. Sonraki basamaklar bu sınırın içinde kalan bölgesel ve ulusal ayrımlardır."
+    },
+    {
+     "m": "9",
+     "p": "İki ülke aynı eşyayı aynı altılı kodda sınıflandırır ama farklı vergi alabilir. Sözleşme dili ortaklaştırır, tarifeyi değil."
+    },
+    {
+     "m": "3",
+     "p": "Notların kapsamı değiştirilemez; bir ülke “bizde bu eşya şu fasıldadır” diyerek nottan ayrılamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Uluslararası mı, ulusal mı?",
+     "basliklar": [
+      "Öge",
+      "Kim belirler?"
+     ],
+     "satirlar": [
+      [
+       "İlk altı basamak",
+       "Armonize Sistem"
+      ],
+      [
+       "Bölüm ve fasıl notları",
+       "Armonize Sistem"
+      ],
+      [
+       "Altılı koddan sonraki ayrımlar",
+       "Taraf ülke"
+      ],
+      [
+       "Vergi oranı",
+       "Taraf ülke"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "İlave veya değişiklik yapmaksızın Armonize Sistemin tüm pozisyonlarını ve alt pozisyonlarını",
+     "anlam": "Temel yükümlülük."
+    },
+    {
+     "m": "3",
+     "f": "3",
+     "alinti": "altılı sayısal koddan daha ileri bir seviyede ilave edilmeli ve kodlanmalıdır",
+     "anlam": "Ulusal ayrım."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "gümrük vergi oranlarıyla ilgili hiçbir yükümlülüğü üstlenmezler",
+     "anlam": "Oranlar."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hssozlesme-sistem-k1",
+     "deste": "sayi",
+     "on": "Armonize Sistem’in uluslararası kodu kaç basamaklıdır?",
+     "arka": "Altı",
+     "m": "3"
+    },
+    {
+     "id": "hssozlesme-sistem-k2",
+     "deste": "kavram",
+     "on": "Sözleşme vergi oranlarını belirler mi?",
+     "arka": "Hayır",
+     "m": "9"
+    },
+    {
+     "id": "hssozlesme-sistem-k3",
+     "deste": "kavram",
+     "on": "Notlar Armonize Sistem’e dâhil midir?",
+     "arka": "Evet",
+     "m": "1"
+    },
+    {
+     "id": "hssozlesme-sistem-k4",
+     "deste": "kavram",
+     "on": "Ulusal alt ayrım nerede açılır?",
+     "arka": "Altılı koddan sonra",
+     "m": "3"
+    },
+    {
+     "id": "hssozlesme-sistem-k5",
+     "deste": "kavram",
+     "on": "Sözleşmenin eki ne sayılır?",
+     "arka": "Ayrılmaz parçası",
+     "m": "2"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Kodun katları",
+    "katlar": [
+     {
+      "ad": "Ulusal ayrımlar",
+      "ayrinti": "Altıncı basamaktan sonra"
+     },
+     {
+      "ad": "Alt pozisyon",
+      "ayrinti": "İlk altı basamak, uluslararası"
+     },
+     {
+      "ad": "Pozisyon",
+      "ayrinti": "İlk dört basamak"
+     },
+     {
+      "ad": "Fasıl",
+      "ayrinti": "İlk iki basamak"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Altıya kadar dünya, altıdan sonra ülke."
+    },
+    {
+     "tip": "sayı",
+     "metin": "2 fasıl, 4 pozisyon, 6 alt pozisyon."
+    }
+   ],
+   "tuzak": [
+    "Sözleşme ülkelerin aynı vergiyi almasını gerektirmez.",
+    "Ulusal ayrım altılı kodun içine konamaz, ondan sonra açılır.",
+    "Genel yorum kuralları tavsiye değil, taahhüdün parçasıdır."
+   ]
+  },
+  {
+   "id": "komite",
+   "ad": "Komite, uyuşmazlık ve değişiklik",
+   "dk": 16,
+   "maddeler": [
+    "6",
+    "7",
+    "10",
+    "15",
+    "16",
+    "18"
+   ],
+   "amac": "Armonize Sistem Komitesinin görevini ve uyuşmazlığın hangi sırayla çözüldüğünü bilmek.",
+   "anlatim": [
+    {
+     "b": "Komite kimlerden oluşur?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Her taraf ülkenin temsilcileri Komite’de yer alır. Komite normal olarak yılda en az iki kez toplanır; toplantıları Genel Sekreterlik düzenler."
+     ]
+    },
+    {
+     "b": "Komite ne üretir?",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Açıklayıcı notlar ve sınıflandırma görüşleri hazırlar, uygulama birliğini sağlayacak tavsiyeler geliştirir. Teknolojideki yenilikler nedeniyle kodlarda değişiklik de önerir."
+     ],
+     "ornek": "Yeni çıkan bir elektronik cihazın hangi pozisyona gireceği tartışılıyorsa Komite’nin görüşü yol gösterir."
+    },
+    {
+     "b": "Uyuşmazlık çözümü",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Taraflar önce kendi aralarında görüşür. Sonuç çıkmazsa Komite, o da çözemezse Konsey tavsiyede bulunur.",
+      "Tavsiyenin bağlayıcı olması için tarafların bunu önceden kabul etmesi gerekir."
+     ],
+     "dikkat": "“Konseyin kararı her durumda bağlayıcıdır” ifadesi yanlıştır."
+    },
+    {
+     "b": "Değişiklik ve çekilme",
+     "m": [
+      "15",
+      "16",
+      "18"
+     ],
+     "p": [
+      "Konsey’in önerdiği değişiklik bildirimden altı ay sonra, önemli bir itiraz yoksa kabul edilmiş sayılır.",
+      "Sözleşme süresizdir. Çekilmek isteyen ülkenin kararı, Genel Sekreter belgeyi aldıktan bir yıl sonra geçerli olur. Sözleşme’ye ihtirazi kayıtla katılmak mümkün değildir."
+     ]
+    }
+   ],
+   "temel": [
+    "Komite her tarafın temsilcilerinden oluşur.",
+    "Açıklayıcı notları ve sınıflandırma görüşlerini Komite hazırlar.",
+    "Uyuşmazlıkta önce taraflar müzakere eder."
+   ],
+   "sinav": [
+    "Komite normal olarak yılda en az iki kez toplanır (6).",
+    "Uyuşmazlık müzakere, Komite ve Konsey sırasıyla ele alınır (10).",
+    "Komite ve Konsey tavsiyede bulunur; taraflar önceden anlaşırsa tavsiye bağlayıcı olur (10).",
+    "Çekilme, belgenin alınmasından bir yıl sonra geçerli olur (15).",
+    "Değişiklik önerisi altı ay içinde itiraz olmazsa kabul edilmiş sayılır (16).",
+    "Sözleşmeye ihtirazi kayıt konulamaz (18)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Sınıflandırma görüşleri ve açıklayıcı notlar, aynı eşyanın farklı ülkelerde farklı yorumlanmasını azaltır. Memurun sık baktığı izahnamenin uluslararası kaynağı budur."
+    },
+    {
+     "m": "10",
+     "p": "Sözleşme bir mahkeme kurmaz. Çözüm uzlaşmaya dayanır; bağlayıcılık ancak tarafların önceden anlaşmasıyla doğar."
+    },
+    {
+     "m": "18",
+     "p": "İhtirazi kayıt yasağı kodların her tarafta aynı kalmasını korur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Uyuşmazlık basamakları",
+     "basliklar": [
+      "Sıra",
+      "Yer"
+     ],
+     "satirlar": [
+      [
+       "1",
+       "Tarafların kendi arasında müzakere"
+      ],
+      [
+       "2",
+       "Armonize Sistem Komitesi"
+      ],
+      [
+       "3",
+       "Konsey"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İşlem",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Komite toplantısı",
+       "Yılda en az 2 kez"
+      ],
+      [
+       "Değişikliğe itiraz",
+       "6 ay"
+      ],
+      [
+       "Çekilmenin geçerliliği",
+       "1 yıl sonra"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "senede en az 2 kere toplanır",
+     "anlam": "Toplantı."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "Açıklayıcı Notları, Sınıflandırma Görüşlerini veya diğer Tavsiyeleri hazırlamak",
+     "anlam": "Görev."
+    },
+    {
+     "m": "18",
+     "f": "",
+     "alinti": "hiçbir ihtirazi kayıt konulamaz",
+     "anlam": "Kayıt yasağı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hssozlesme-komite-k1",
+     "deste": "sayi",
+     "on": "Komite yılda en az kaç kez toplanır?",
+     "arka": "İki",
+     "m": "6"
+    },
+    {
+     "id": "hssozlesme-komite-k2",
+     "deste": "makam",
+     "on": "Sınıflandırma görüşlerini kim hazırlar?",
+     "arka": "Armonize Sistem Komitesi",
+     "m": "7"
+    },
+    {
+     "id": "hssozlesme-komite-k3",
+     "deste": "sure",
+     "on": "Çekilme ne zaman geçerli olur?",
+     "arka": "Belgenin alınmasından bir yıl sonra",
+     "m": "15"
+    },
+    {
+     "id": "hssozlesme-komite-k4",
+     "deste": "sure",
+     "on": "Değişiklik önerisine itiraz için süre?",
+     "arka": "Altı ay",
+     "m": "16"
+    },
+    {
+     "id": "hssozlesme-komite-k5",
+     "deste": "kavram",
+     "on": "İhtirazi kayıt konulabilir mi?",
+     "arka": "Hayır",
+     "m": "18"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Uyuşmazlık nasıl çözülür?",
+    "adimlar": [
+     {
+      "ad": "Müzakere",
+      "ayrinti": "Taraflar kendi arasında görüşür"
+     },
+     {
+      "ad": "Komite",
+      "ayrinti": "Tavsiyede bulunur"
+     },
+     {
+      "ad": "Konsey",
+      "ayrinti": "Komite çözemezse tavsiyede bulunur"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Önce konuş, sonra Komite, en son Konsey."
+    },
+    {
+     "tip": "sayı",
+     "metin": "İki toplantı, altı ay itiraz, bir yıl çekilme."
+    }
+   ],
+   "tuzak": [
+    "Komite kararı kendiliğinden bağlayıcı değildir.",
+    "Uyuşmazlık doğrudan Konseye götürülmez.",
+    "Çekilme belge verilince hemen değil, bir yıl sonra geçerli olur."
+   ]
+  }
+ ]
+}

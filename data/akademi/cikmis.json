@@ -1,0 +1,134 @@
+{
+ "aciklama": "Gerçek sınavların soruları ve cevap anahtarları için resmî adresler. Buraya yalnız resmî olarak yayımlanmış ve kaynağı doğrulanmış soru konur.",
+ "telif": "Şu an içeride çözümlü çıkmış soru yok, çünkü resmî sayfalarda giriş istemeden açılan bir görevde yükselme kitapçığına ulaşılamadı. Giriş isteyen sitelerin koruması aşılmaz ve sorular kopyalanmaz; kendi aday hesabınla resmî adresten açabilirsin. Akademi’nin kendi soruları burada gösterilmez.",
+ "kayitlar": [
+  {
+   "id": "2025-sorular",
+   "yil": 2025,
+   "kurum": "Ankara Üniversitesi Açık ve Uzaktan Eğitim Fakültesi",
+   "kadro": "Bütün kadrolar",
+   "ad": "2025 yazılı sınavı sorularının yayımlanması",
+   "kaynak": "https://personel.ticaret.gov.tr/duyurular/2025-yili-gorevde-yukselme-yazili-sinavi-sorularinin-yayimlanmasina-iliskin-duyuru-15-12-2025",
+   "erisim": "giris",
+   "kontrol": "2026-12-24",
+   "not": "Sınav 13.12.2025’te yapıldı. Bakanlık duyurusuna göre sorular aday.ankara.edu.tr üzerinden kullanıcı adı ve şifreyle açılıyordu. Mevzuat kesim tarihi 16.09.2025."
+  },
+  {
+   "id": "2025-kilavuz",
+   "yil": 2025,
+   "kurum": "Ankara Üniversitesi Açık ve Uzaktan Eğitim Fakültesi",
+   "kadro": "Bütün kadrolar",
+   "ad": "2025 sınav uygulama kılavuzu",
+   "kaynak": "https://asym.ankara.edu.tr/wp-content/uploads/sites/372/2025/10/TICARET-BAKANLIGI-GY-YAZILI-SINAVI-UYGULAMA-KILAVUZU_13.12.2025_-1.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "Soru sayısı, süre, puan formülü ve salon kuralları. Soru içermez."
+  },
+  {
+   "id": "2022-ilan",
+   "yil": 2022,
+   "kurum": "İstanbul Üniversitesi",
+   "kadro": "Bütün kadrolar",
+   "ad": "2022 sınav ilanı",
+   "kaynak": "https://personel.ticaret.gov.tr/data/6334505e13b8769ec0648170/2-G%C3%B6revde%20Y%C3%BCkselme%20S%C4%B1nav%20%C4%B0lan%C4%B1.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "Sınavı İstanbul Üniversitesi yaptı: yüzde 40 ortak, yüzde 60 özel konu, geçme notu 60. Soru kitapçığının herkese açık resmî bir adresi bulunamadı."
+  },
+  {
+   "id": "2020-sorular",
+   "yil": 2020,
+   "kurum": "Anadolu Üniversitesi",
+   "kadro": "Bütün kadrolar",
+   "ad": "2020 yazılı sınavı soru ve cevapları duyurusu",
+   "kaynak": "https://personel.ticaret.gov.tr/duyurular/gorevde-yukselme-yazili-sinavina-iliskin-itirazlar-hakkinda",
+   "erisim": "belirsiz",
+   "kontrol": "2026-12-24",
+   "not": "Sınav 08.11.2020’de yapıldı. Duyuru, soru ve cevaplar için sinavbasvuru.anadolu.edu.tr adresini gösteriyor. 24.12.2026’daki denemede bu adres açılmadı."
+  },
+  {
+   "id": "2020-ilan",
+   "yil": 2020,
+   "kurum": "Anadolu Üniversitesi",
+   "kadro": "Bütün kadrolar",
+   "ad": "2020 sınav ilanı",
+   "kaynak": "https://personel.ticaret.gov.tr/data/5f5a694713b876f070a0fe8a/2020%20Y%C4%B1l%C4%B1%20G%C3%B6revde%20Y%C3%BCkselme%20S%C4%B1nav%C4%B1%20%C4%B0lan%C4%B1.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "Yüzde 40 ortak, yüzde 60 özel konu; geçme notu yazılıda 60, sözlüde 70."
+  },
+  {
+   "id": "2018-sorular",
+   "yil": 2018,
+   "kurum": "Gümrük ve Ticaret Bakanlığı",
+   "kadro": "Bütün kadrolar",
+   "ad": "2018 sınav soruları ve cevap anahtarları",
+   "kaynak": "https://personel.gtb.gov.tr/duyurular/gorevde-yukselme-sinav-sorulari-ve-cevap-anahtarlari",
+   "erisim": "belirsiz",
+   "kontrol": "2026-12-24",
+   "not": "Ticaret Bakanlığının duyuru listesinde bu adla duruyor, ama bağlantı eski personel sitesine gidiyor. 24.12.2026’daki denemede bu adres artık açılmıyordu."
+  },
+  {
+   "id": "2018-unvan-istatistikci",
+   "yil": 2018,
+   "sinav": "baska",
+   "kurum": "Ticaret Bakanlığı",
+   "kadro": "İstatistikçi (merkez)",
+   "ad": "Unvan değişikliği sınavı soruları: İstatistikçi (merkez)",
+   "kaynak": "https://ticaret.gov.tr/data/652fbc3213b87635e4251247/%C4%B0STAT%C4%B0ST%C4%B0K%C3%87%C4%B0%201%20(MERKEZ)%20UNVAN%20DE%C4%9E%C4%B0%C5%9E%C4%B0KL%C4%B0%C4%9E%C4%B0%20SINAV%20SORULARI.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "Dört şıklı sorular. Sonunda 657 sayılı Kanun soruları da var. Belgede cevap anahtarı yok; 657 o günden sonra değişti, cevabı güncel maddeyle karşılaştır."
+  },
+  {
+   "id": "2018-unvan-gida",
+   "yil": 2018,
+   "sinav": "baska",
+   "kurum": "Ticaret Bakanlığı",
+   "kadro": "Gıda mühendisi",
+   "ad": "Unvan değişikliği sınavı soruları: Gıda mühendisi",
+   "kaynak": "https://ticaret.gov.tr/data/652fbc3213b87635e4251247/GIDA%201%20M%C3%9CHEND%C4%B0S%C4%B0%20UNVAN%20DE%C4%9E%C4%B0%C5%9E%C4%B0KL%C4%B0%C4%9E%C4%B0%20SINAV%20SORULARI.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "Dört şıklı sorular; alan soruları ağırlıklıdır. Belgede cevap anahtarı yok."
+  },
+  {
+   "id": "2018-unvan-programci",
+   "yil": 2018,
+   "sinav": "baska",
+   "kurum": "Ticaret Bakanlığı",
+   "kadro": "Programcı (taşra)",
+   "ad": "Unvan değişikliği sınavı soruları: Programcı (taşra)",
+   "kaynak": "https://ticaret.gov.tr/data/652fbc3213b87635e4251247/1PROGRAMCI%20(TA%C5%9ERA)%20UNVAN%20DE%C4%9E%C4%B0%C5%9E%C4%B0KL%C4%B0%C4%9E%C4%B0%20SINAV%20SORULARI.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "Dört şıklı sorular; alan soruları ağırlıklıdır. Belgede cevap anahtarı yok."
+  },
+  {
+   "id": "2018-musavir-yardimcisi",
+   "ilan": "gmy",
+   "yil": 2018,
+   "sinav": "baska",
+   "kurum": "Millî Eğitim Bakanlığı",
+   "kadro": "Gümrük müşavir yardımcılığı",
+   "ad": "Gümrük müşavir yardımcılığı sınavı, A kitapçığı ve resmî cevap anahtarı",
+   "kaynak": "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2018_12/25134000_2._GRUP_GYMRYK_MYYAVYR_YARDIMCILIYI_A.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "23.12.2018, 100 soru, beş şık. Cevap anahtarı belgenin son sayfasında. Gümrük Kanunu ve Yönetmeliği çalışırken kendini denemek için yararlıdır. Mevzuat o günden sonra değişti; cevabı güncel maddeyle karşılaştır."
+  },
+  {
+   "id": "2018-musavir",
+   "ilan": "gm",
+   "yil": 2018,
+   "sinav": "baska",
+   "kurum": "Millî Eğitim Bakanlığı",
+   "kadro": "Gümrük müşavirliği",
+   "ad": "Gümrük müşavirliği sınavı, A kitapçığı ve resmî cevap anahtarı",
+   "kaynak": "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2018_12/25134000_1._GRUP_GYMRYK_MYYAVYRLYYY_A.pdf",
+   "erisim": "acik",
+   "kontrol": "2026-12-24",
+   "not": "23.12.2018, 100 soru, beş şık. Cevap anahtarı belgenin son sayfasında. Müşavir yardımcılığı kitapçığından daha zordur. Mevzuat o günden sonra değişti; cevabı güncel maddeyle karşılaştır."
+  }
+ ]
+}

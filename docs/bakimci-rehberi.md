@@ -6,17 +6,17 @@ Bu belge, sawmua'nın bakımına katılan veya projeyi devralan ikinci bir kişi
 
 1. [README](../README.md)'yi oku ve siteyi yerelde aç.
 2. `npm ci` ve `npm run test:unit` çalıştır; bütün testler geçmeli.
-3. [`kullanici-istekleri.md`](kullanici-istekleri.md) (ne isteniyor, neden), [`CHANGELOG.md`](../CHANGELOG.md) (son değişiklikler) ve [`ortak-calisma.md`](ortak-calisma.md)'nin en alttaki kayıtlarını oku.
+3. [`kullanici-istekleri.md`](kullanici-istekleri.md) (ne isteniyor), [`bolumler.md`](bolumler.md) (hangi bölüm hangi dosyada) ve [`ortak-calisma.md`](ortak-calisma.md)'nin en alttaki kayıtlarını oku. [`CHANGELOG.md`](../CHANGELOG.md) ve `arsiv/` geçmiş içindir; gerekince içinde ara.
 4. [Açık kayıtlara](https://github.com/ridopasha21/Sawmua/issues) ve [açık PR'lara](https://github.com/ridopasha21/Sawmua/pulls) bak.
 
-`CLAUDE.md` yapay zekâ yardımcısı için yazılmıştır, ama kuralların ve betiklerin en ayrıntılı listesi oradadır.
+`CLAUDE.md` yapay zekâ yardımcısı için yazılmıştır, ama kuralların özeti oradadır; betiklerin listesi [`veri-betikleri.md`](veri-betikleri.md) içindedir.
 
 ## 2. Değişmeyen kurallar
 
 - **Oran tahmin edilmez.** Resmî kaynakta görülmeyen oran, tutar veya tarih yazılmaz. Bilinmeyen değer sıfır sayılmaz, önceki yıldan taşınmaz; elle giriş yolu açık kalır.
 - **Yalnız resmî kaynak.** Ticari mevzuat programlarının ve sitelerinin içeriği, açıklaması veya düzeni alınmaz. BTB görselleri kopyalanmaz; Bakanlığın adresinden açılır.
 - **Kurum içi veri ve kişi bilgisi yok.** Bu kural kod, test, kayıt, PR ve ekran görüntüleri için de geçerlidir. Depo herkese açıktır.
-- **KEMT çıktısı imzalanacak belgedir.** Çıktıya “taslak” veya “resmî değildir” yazılmaz; uyarılar ekranda kalır. KEMT'in vergi düzeni proje sahibine sorulmadan değiştirilmez.
+- **KEMT çıktısı imzalanacak belgedir.** Çıktıya “taslak” veya “resmî değildir” yazılmaz; uyarılar ekranda kalır. KEMT'in sütunları ve hesap yapısı proje sahibine sorulmadan değiştirilmez.
 - **Yeni ana bölüm** yalnız proje sahibinin açık isteğiyle eklenir.
 
 ## 3. Depo nasıl düzenlenmiş?
@@ -26,8 +26,9 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 | Yer | İçerik |
 |---|---|
 | `index.html`, `panel.css`, `panel.js` | Ana sayfa, ortak tema ve menü |
-| `hesap/`, `kart/`, `kemt/`, `avci/`, `tasit/`, `yolcu/`, `sorf/`, `oyunlar/` | Menüdeki sayfalar |
+| `hesap/`, `kart/`, `kemt/`, `avci/`, `tasit/`, `yolcu/`, `kargo/`, `kiymet/`, `sorf/`, `oyunlar/` | Menüdeki sayfalar |
 | `mevzuat/` | Mevzuat kütüphanesi (menüde). Rejim ve yürürlük durumu `scripts/mevzuat_rejim.py` ve `scripts/mevzuat_yururluk.py`. Veri `data/mevzuat/`, günlük güncelleme `scripts/mevzuat-guncelle.py` (açıklaması dosyanın başında); baştan kurmak için `scripts/mevzuat-indir.py` ve `scripts/mevzuat-kur.py` |
+| `akademi/` | Görevde yükselme sınavına hazırlık (menüde). Motor `modules/akademi.js`, veri `data/akademi/`; soru ve ders denetimi `node scripts/akademi-denetle.mjs`, kadro ve konu listesi `scripts/akademi-kadro.py`, 657 metni `scripts/akademi-metin.py` |
 | `egitim/`, `muayene-kontrol/`, `vergi/`, `alkol-tutun/` | Ana sayfadan bağlanan, menüde olmayan sayfalar |
 | `modules/` | Arayüzden bağımsız motorlar ve veri okuyucular |
 | `kemt/calculate.js` | Vergi hesabı; Vergi Masası da bunu kullanır |
@@ -42,6 +43,7 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 1. Güncel `main`'den yeni dal aç: `git fetch origin main && git checkout -b <dal> origin/main`.
 2. Değişikliği yap. Hata düzeltiyorsan önce hatayı gösteren testi yaz.
 3. `npm test` geçsin. Arayüz değiştiyse telefonda ve bilgisayarda, açık ve koyu temada bak.
+   Tarayıcı testinde sayfa değiştirdikten veya ayrıca yüklenen bir şeyi (çizim, JSON) ölçmeden önce beklemeli denetim kullan (`expect(...).toHaveCount`, `expect.poll`). Tek seferlik `evaluate` okuması bilgisayarda geçer, GitHub'da ara sıra düşer.
 4. `CHANGELOG.md`'ye ne değiştiğini yaz. `kemt/` dosyalarına dokunduysan `docs/ortak-calisma.md`'ye de not düş.
 5. PR aç. `.github/workflows/testler.yml` “Birim testleri” ve “Tarayıcı testleri” işlerini çalıştırır; ikisi de geçmeden birleştirme. Başkasının veya diğer yardımcının PR'ını, sahibine sormadan birleştirme.
 6. Birkaç dakika sonra canlı sitede kontrol et.

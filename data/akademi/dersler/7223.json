@@ -1,0 +1,599 @@
+{
+ "id": "7223",
+ "ad": "7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu",
+ "kisa": "7223",
+ "belge": "1.5.7223",
+ "aciklama": "Güvenli ürün, imalatçı, ithalatçı ve dağıtıcının yükümlülükleri, denetim ve geri çağırma.",
+ "konular": [
+  {
+   "id": "isletmeci",
+   "ad": "Güvenli ürün ve işletmecilerin yükümlülükleri",
+   "dk": 35,
+   "maddeler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "amac": "Bir ürünün kanuna uygun sayılması için ne gerektiğini ve zincirdeki her kişinin neyi yapmakla yükümlü olduğunu ayırmak.",
+   "anlatim": [
+    {
+     "b": "Kapsam: ürün nereye gidiyor?",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Kanun, Türkiye piyasasına sunulacak bütün ürünleri kapsar. AB üyesi ülkeye giden ürün de Türkiye’de piyasaya arz edilmiş gibi sayılır; çünkü iki piyasada aynı teknik kurallar uygulanmak istenir.",
+      "AB dışındaki ülkeye giden ürün kapsam dışıdır. Yine de ürün güvenli olacak, tağşişli olmayacak, etiketi alıcıyı yanıltmayacaktır."
+     ],
+     "ornek": "Bir firma oyuncağı Almanya’ya gönderiyorsa Kanunun bütün hükümlerine uyar. Aynı oyuncağı AB üyesi olmayan bir ülkeye gönderiyorsa yalnız güvenlik, tağşiş ve etiket şartına bakılır."
+    },
+    {
+     "b": "Uygunluk ile güvenlik farkı",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Teknik düzenleme, ürünün taşıması gereken özellikleri yazan zorunlu kuraldır. Ürün buna uygunsa güvenli olduğu varsayılır; aksini iddia eden ispatlar.",
+      "Bazı ürünlerin teknik düzenlemesi yoktur ya da düzenlemede sağlık hükmü bulunmaz. O zaman genel ürün güvenliği mevzuatına bakılır. Yani düzenleme yok diye ürün denetimsiz kalmaz."
+     ],
+     "dikkat": "AB dışından gelen eski ve kullanılmış ürünlere de teknik düzenleme şartı uygulanır."
+    },
+    {
+     "b": "İmalatçı ve temsilcisi",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "İmalatçı işin başındadır: teknik dosyayı hazırlar, uygunluk değerlendirmesini yapar veya yaptırır, işareti koyar. Kullanım talimatı ve güvenlik kuralları Türkçe olur.",
+      "Yetkili temsilci yazıyla atanır ve verilen görevi yapar. Uygunluk belgelerini saklamak ise görev yazısında geçmese bile onun yükümlülüğüdür."
+     ]
+    },
+    {
+     "b": "İthalatçının üç anı",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Arzdan önce: işaret, belge ve imalatçı bilgilerinin tamam olduğunu teyit eder.",
+      "Ürün elindeyken: depolama ve taşımanın uygunluğu bozmamasını sağlar.",
+      "Arzdan sonra: uygunsuzluğu öğrenirse düzeltir, durdurur, çeker veya geri çağırır; risk varsa yetkili kuruluşa haber verir."
+     ],
+     "ornek": "İthalatçı prizin üzerinde gerekli işaretin bulunmadığını fark etti. Eksik giderilmeden ürünü piyasaya veremez."
+    },
+    {
+     "b": "Dağıtıcı ne zaman imalatçı olur?",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Dağıtıcının ana görevi doğrulamaktır: işaret, belge ve Türkçe talimat var mı diye bakar.",
+      "İki durumda imalatçı gibi sorumlu olur. Birincisi ürünü kendi markasıyla satması veya uygunluğu etkileyecek biçimde değiştirmesidir. İkincisi, imalatçı bulunamazken kimden aldığını 10 iş günü içinde bildirmemesidir."
+     ],
+     "ornek": "Mağazaya 1 Haziran’da tebliğ yapıldı. Mağaza 10 iş günü içinde bir önceki satıcının adını bildirirse imalatçı sayılmaz.",
+     "dikkat": "Süre iş günüdür; tebliğden başlar."
+    },
+    {
+     "b": "Zararı kim öder?",
+     "m": [
+      "6",
+      "12"
+     ],
+     "p": [
+      "Ürün birine veya bir mala zarar verirse imalatçı ya da ithalatçı öder. Birden çok sorumlu varsa her biri borcun tamamından sorumludur; hukukta buna müteselsil sorumluluk denir.",
+      "Zarar gören iki şeyi ispat eder: zararını ve zararın uygunsuzluktan doğduğunu. Zincirin izlenebilmesi için de her işletmeci bir önceki ve bir sonraki işletmeciyi kaydeder."
+     ]
+    }
+   ],
+   "temel": [
+    "Kanunun iki temel şartı vardır: ürün teknik düzenlemesine uygun olacak ve güvenli olacak.",
+    "Üründen sorumlu dört kişi sayılır: imalatçı, yetkili temsilci, ithalatçı, dağıtıcı. Hepsine birden iktisadi işletmeci denir.",
+    "AB dışından gelen üründe imalatçı yurt dışındadır; bu yüzden ithalatçının yükü ağırdır."
+   ],
+   "sinav": [
+    "AB ülkelerine ihraç edilen ürün piyasaya arz edilmiş sayılır; diğer ülkelere ihraç edilen ürün kapsam dışıdır ama güvenli olmak zorundadır (m.2).",
+    "Teknik düzenlemenin sağlık ve güvenlik hükümlerine uygun ürün, aksi ispatlanana kadar güvenli kabul edilir (m.5).",
+    "Zararı imalatçı veya ithalatçı öder; zararı ve nedensellik bağını zarar gören ispat eder (m.6).",
+    "Tazminatta zamanaşımı öğrenmeden itibaren 3 yıl, her hâlde zararın doğumundan itibaren 10 yıldır (m.6).",
+    "Dağıtıcı, istenen bilgiyi tebliğden itibaren 10 iş günü içinde vermezse imalatçı kabul edilir (m.11).",
+    "İzlenebilirlik kayıtları en az 10 yıl saklanır (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Özel kanun varsa önce o uygulanır; 7223 boş kalan yeri doldurur."
+    },
+    {
+     "m": "4",
+     "p": "AB dışından ithal edilen eski ve kullanılmış ürün de teknik düzenlemeye uygun olmak zorundadır."
+    },
+    {
+     "m": "6",
+     "p": "Sözleşmeye “imalatçı sorumlu değildir” yazmak işe yaramaz; bu madde hükümsüzdür."
+    },
+    {
+     "m": "11",
+     "p": "Ürünü kendi markasıyla satan ithalatçı veya dağıtıcı imalatçı sayılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "İşletmeci",
+      "Asıl görevi",
+      "Belgeyi saklama"
+     ],
+     "satirlar": [
+      [
+       "İmalatçı",
+       "Teknik dosyayı düzenler, işareti koyar",
+       "Piyasaya arzdan itibaren en az 10 yıl"
+      ],
+      [
+       "Yetkili temsilci",
+       "Yazılı verilen görevi yapar",
+       "Piyasaya arzdan itibaren en az 10 yıl"
+      ],
+      [
+       "İthalatçı",
+       "Arzdan önce işareti ve belgeyi teyit eder",
+       "İthal tarihinden itibaren en az 10 yıl"
+      ]
+     ]
+    },
+    {
+     "ad": "Karıştırılan kavramlar",
+     "basliklar": [
+      "Kavram",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "Piyasaya arz",
+       "Ürünün piyasada ilk kez bulundurulması"
+      ],
+      [
+       "Piyasada bulundurma",
+       "Bedelli veya bedelsiz her sağlama"
+      ],
+      [
+       "Piyasadan çekme",
+       "Tedarik zincirindeki ürünü durdurma"
+      ],
+      [
+       "Geri çağırma",
+       "Nihai kullanıcıdaki ürünü geri getirme"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "aksi ispatlanana kadar güvenli kabul edilir",
+     "anlam": "Uygunluk karinesi."
+    },
+    {
+     "m": "6",
+     "f": "4",
+     "alinti": "sözleşmelerin ilgili maddeleri hükümsüzdür",
+     "anlam": "Sorumsuzluk şartı."
+    },
+    {
+     "m": "2",
+     "f": "2",
+     "alinti": "bu Kanun kapsamında piyasaya arz edilmiş sayılır",
+     "anlam": "AB’ye ihracat."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "bu Kanun kapsamında imalatçı sayılırlar",
+     "anlam": "Kendi markasıyla satan."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "7223-isletmeci-k1",
+     "deste": "sure",
+     "on": "Tazminatta zamanaşımı?",
+     "arka": "Öğrenmeden 3 yıl, zararın doğumundan 10 yıl",
+     "m": "6"
+    },
+    {
+     "id": "7223-isletmeci-k2",
+     "deste": "sure",
+     "on": "İzlenebilirlik kaydı kaç yıl saklanır?",
+     "arka": "En az 10 yıl",
+     "m": "12"
+    },
+    {
+     "id": "7223-isletmeci-k3",
+     "deste": "sure",
+     "on": "Dağıtıcının bilgi verme süresi?",
+     "arka": "10 iş günü",
+     "m": "11"
+    },
+    {
+     "id": "7223-isletmeci-k4",
+     "deste": "kavram",
+     "on": "Piyasaya arz nedir?",
+     "arka": "Ürünün piyasada ilk kez bulundurulması",
+     "m": "3"
+    },
+    {
+     "id": "7223-isletmeci-k5",
+     "deste": "kavram",
+     "on": "Geri çağırma kime yöneliktir?",
+     "arka": "Nihai kullanıcının elindeki ürüne",
+     "m": "3"
+    },
+    {
+     "id": "7223-isletmeci-k6",
+     "deste": "kavram",
+     "on": "Nedenselliği kim ispat eder?",
+     "arka": "Zarar gören",
+     "m": "6"
+    },
+    {
+     "id": "7223-isletmeci-k7",
+     "deste": "kavram",
+     "on": "Yetkili temsilci nasıl atanır?",
+     "arka": "İmalatçı tarafından yazılı olarak",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "İktisadi işletmeciler",
+    "gruplar": [
+     {
+      "ad": "Üreten taraf",
+      "ogeler": [
+       {
+        "ad": "İmalatçı",
+        "ayrinti": "m.7"
+       },
+       {
+        "ad": "Yetkili temsilci",
+        "ayrinti": "m.8"
+       }
+      ]
+     },
+     {
+      "ad": "Piyasaya sokan ve satan",
+      "ogeler": [
+       {
+        "ad": "İthalatçı",
+        "ayrinti": "m.9"
+       },
+       {
+        "ad": "Dağıtıcı",
+        "ayrinti": "m.10"
+       }
+      ]
+     },
+     {
+      "ad": "İmalatçı sayılanlar",
+      "ogeler": [
+       {
+        "ad": "Kendi markasıyla satan",
+        "ayrinti": "m.11/1"
+       },
+       {
+        "ad": "Uygunluğu etkileyecek değişiklik yapan",
+        "ayrinti": "m.11/1"
+       },
+       {
+        "ad": "10 iş gününde bilgi vermeyen dağıtıcı",
+        "ayrinti": "m.11/2"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 yıl öğrenince, 10 yıl her hâlde. Belge 10 yıl, bilgi 10 iş günü."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Çekme raftan, çağırma evden."
+    }
+   ],
+   "tuzak": [
+    "AB dışına ihraç edilen ürün kapsam dışıdır ama güvenlik ve yanıltmama şartı yine aranır.",
+    "İthalatçının 10 yılı ithal tarihinden, imalatçınınki piyasaya arzdan başlar."
+   ]
+  },
+  {
+   "id": "denetim",
+   "ad": "Denetim, önlemler ve geri çağırma",
+   "dk": 35,
+   "maddeler": [
+    "13",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23"
+   ],
+   "amac": "Yetkili kuruluşun nasıl denetlediğini, hangi önlemi ne zaman aldığını ve işletmecinin nasıl kurtulacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Denetim nerede ve nasıl?",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Esas olan, ürünün piyasaya arzından kullanıcıya ulaşmasına kadarki denetimdir. Teknik düzenleme gerektiriyorsa ithalat ve ihracat sırasında da denetim yapılır. Gümrükteki ürün denetiminin dayanağı budur.",
+      "Denetim depoda, araçta, iş yerinde veya üretim tesisinde yapılabilir. İşaret ve belge kontrolüyle yetinilebilir ya da numune alınıp test edilebilir."
+     ],
+     "dikkat": "Uygunluk belgesi bulunması denetimi engellemez."
+    },
+    {
+     "b": "Risk değerlendirmesi ve savunma",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Yeterli gerekçe varsa risk değerlendirmesi yapılır. Tehlikenin niteliğine ve gerçekleşme olasılığına bakılır. Piyasada daha az riskli bir ürün bulunması, ötekini güvensiz yapmaz.",
+      "Nihai karardan önce işletmeciye savunma için en az 10 iş günü verilir. Ciddi riskte beklemek insanlara zarar verebileceğinden bu süre aranmaz."
+     ],
+     "ornek": "Kuruluş, ciddi risk taşımayan bir lamba için 5 iş günü savunma süresi verdi. Bu süre yetersizdir; en az 10 iş günü olmalıdır."
+    },
+    {
+     "b": "İnternet ve televizyonda satış",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Uygun olmayan ürün internette satılıyorsa önce aracı hizmet sağlayıcıya bildirim yapılır. 24 saat içinde içerik çıkarılmazsa o içeriğe erişimin engellenmesine karar verilir ve karar BTK’ya bildirilir.",
+      "Engel sitenin tamamına değil, ilgili içeriğe konur. Televizyon ve radyoda ise durdurma kararı RTÜK’e bildirilir."
+     ],
+     "dikkat": "Kimlik açıklanmadan internetten alınan ürün numune olarak geçerlidir."
+    },
+    {
+     "b": "Duyuru ve geri çağırma",
+     "m": [
+      "18",
+      "19"
+     ],
+     "p": [
+      "Önlem alan işletmeci bunu etkili biçimde duyurur: ürünün tanımı, sorun, alınan önlem, iletişim bilgisi ve sorundan sakınma yolu yazılır.",
+      "Diğer önlemler yetmezse ürün geri çağrılır. Kullanıcıya onarım, teslim tarihindeki perakende bedel veya eş değer güvenli ürün seçeneklerinden en az biri sunulur. Kullanıcı masraf ödemez."
+     ],
+     "ornek": "Bozuk ütü geri çağrıldı. Firma “kargo ücreti sizden” diyemez; bütün masraf firmanındır."
+    },
+    {
+     "b": "Ceza ve kurtuluş",
+     "m": [
+      "20",
+      "21",
+      "22"
+     ],
+     "p": [
+      "Ceza ile önlem ayrı şeylerdir; ceza kesilmesi ürünün toplatılmasını engellemez. Aynı uygunsuzluk iki yıl içinde tekrarlanırsa her tekrarda bir önceki cezanın iki katı uygulanır.",
+      "İşletmeci uyarı gelmeden uygunsuzluğu tamamen giderirse yaptırım uygulanmaz. İmalatçı veya ithalatçı, ürünü kendisinin arz etmediğini ya da kusurun başkasının müdahalesinden doğduğunu ispatlayarak da kurtulabilir. Karara karşı idari yargıya gidilir."
+     ],
+     "ornek": "İlk ceza 100 birimse, iki yıl içindeki ilk tekrarda 200, sonraki tekrarda 400 birim olur."
+    }
+   ],
+   "temel": [
+    "Denetimi yetkili kuruluş yapar; asıl yeri iç piyasadır, gerekince ithalat ve ihracatta da yapılır.",
+    "Önlem, riskin büyüklüğüne göre seçilir. En ağırı geri çağırmadır.",
+    "Belge sahibi olmak denetimden kurtarmaz."
+   ],
+   "sinav": [
+    "Dış ticarete konu ürünlerin denetim esaslarını Cumhurbaşkanı belirler (m.15).",
+    "Ciddi risk yoksa savunma için en az 10 iş günü verilir (m.16).",
+    "Uygun olmayan ürünün internetteki içeriği 24 saatte çıkarılmazsa erişim engeli kararı BTK’ya bildirilir (m.17).",
+    "Geri çağırmada kullanıcıya onarım, bedel veya değişim seçeneklerinden en az biri sunulur; masraf işletmecinindir (m.19).",
+    "Aynı uygunsuzluk iki yıl içinde tekrarlanırsa ceza her tekrarda iki katına çıkar (m.20).",
+    "Ceza tebliğden itibaren bir ay içinde ödenir; idari yargıya başvurulabilir (m.20, m.22)."
+   ],
+   "analiz": [
+    {
+     "m": "15",
+     "p": "Numune uygun çıkmazsa test ve muayene giderini imalatçı veya ithalatçı öder."
+    },
+    {
+     "m": "16",
+     "p": "Etiket veya teknik dosya eksikse kuruluş risk değerlendirmesi için yeterli gerekçe bulunduğunu varsayabilir."
+    },
+    {
+     "m": "21",
+     "p": "Uygunsuzluğu uyarı gelmeden kendisi tamamen gideren işletmeciye idari yaptırım uygulanmaz."
+    },
+    {
+     "m": "23",
+     "p": "Ticari sır korunur; sağlık ve güvenlik gerektiriyorsa açıklama bu kapsamda sayılmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Savunma",
+       "En az 10 iş günü"
+      ],
+      [
+       "İnternet içeriğinin çıkarılması",
+       "24 saat"
+      ],
+      [
+       "Cezanın ödenmesi",
+       "Tebliğden itibaren bir ay"
+      ],
+      [
+       "Tekerrür",
+       "İki yıl"
+      ]
+     ]
+    },
+    {
+     "ad": "Hangi kuruma bildirilir?",
+     "basliklar": [
+      "Tanıtım yeri",
+      "Kurum"
+     ],
+     "satirlar": [
+      [
+       "İnternet",
+       "Bilgi Teknolojileri ve İletişim Kurumu"
+      ],
+      [
+       "Televizyon ve radyo",
+       "Radyo ve Televizyon Üst Kurulu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "4",
+     "alinti": "denetim görevini orantılılık ve tarafsızlık ilkelerine riayet ederek yapar",
+     "anlam": "Denetim ilkeleri."
+    },
+    {
+     "m": "19",
+     "f": "4",
+     "alinti": "tüm masraflar ürünü geri çağıran iktisadi işletmeci tarafından üstlenilir",
+     "anlam": "Geri çağırma masrafı."
+    },
+    {
+     "m": "20",
+     "f": "9",
+     "alinti": "idari önlemlerin uygulanmasına engel teşkil etmez",
+     "anlam": "Ceza ve önlem birlikte."
+    },
+    {
+     "m": "16",
+     "f": "5",
+     "alinti": "on iş gününden az olmamak üzere makul bir süre verir",
+     "anlam": "Savunma süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "7223-denetim-k1",
+     "deste": "sure",
+     "on": "Savunma süresi en az kaç gündür?",
+     "arka": "10 iş günü",
+     "m": "16"
+    },
+    {
+     "id": "7223-denetim-k2",
+     "deste": "sure",
+     "on": "İnternet içeriği kaç saatte çıkarılmalı?",
+     "arka": "24 saat",
+     "m": "17"
+    },
+    {
+     "id": "7223-denetim-k3",
+     "deste": "sure",
+     "on": "Para cezası ne zaman ödenir?",
+     "arka": "Tebliğden itibaren bir ay içinde",
+     "m": "20"
+    },
+    {
+     "id": "7223-denetim-k4",
+     "deste": "makam",
+     "on": "Dış ticaret denetim esaslarını kim belirler?",
+     "arka": "Cumhurbaşkanı",
+     "m": "15"
+    },
+    {
+     "id": "7223-denetim-k5",
+     "deste": "makam",
+     "on": "Kuruluşlar arası görüş ayrılığını kim giderir?",
+     "arka": "Koordinasyonu Ticaret Bakanlığı sağlar",
+     "m": "15"
+    },
+    {
+     "id": "7223-denetim-k6",
+     "deste": "makam",
+     "on": "Televizyondaki satışın durdurulması nereye bildirilir?",
+     "arka": "RTÜK’e",
+     "m": "17"
+    },
+    {
+     "id": "7223-denetim-k7",
+     "deste": "oran",
+     "on": "Tekrarda ceza ne olur?",
+     "arka": "Bir öncekinin iki katı",
+     "m": "20"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Riskli üründe işlem sırası",
+    "adimlar": [
+     {
+      "ad": "Denetim",
+      "sure": "Belge, muayene, test",
+      "ayrinti": "Gerekirse numune alınır (m.16)."
+     },
+     {
+      "ad": "Risk değerlendirmesi",
+      "sure": "Yeterli gerekçe varsa",
+      "ayrinti": "Ciddi risk olup olmadığı belirlenir (m.16)."
+     },
+     {
+      "ad": "Savunma",
+      "sure": "En az 10 iş günü",
+      "ayrinti": "Ciddi risk varsa beklenmez (m.16)."
+     },
+     {
+      "ad": "Önlem",
+      "sure": "İşletmeci alır",
+      "ayrinti": "Almazsa yetkili kuruluş alır (m.17)."
+     },
+     {
+      "ad": "Geri çağırma",
+      "sure": "Diğerleri yetmezse",
+      "ayrinti": "Üç seçenekten en az biri sunulur (m.19)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "üçleme",
+     "metin": "Geri çağırmada onar, öde, değiştir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "10 iş günü savunma, 24 saat internet, 1 ay ödeme, 2 yıl tekrar."
+    }
+   ],
+   "tuzak": [
+    "Para cezası ödenmiş olması önlemi durdurmaz.",
+    "Ciddi riskte 10 iş günlük savunma süresi beklenmez."
+   ]
+  }
+ ]
+}

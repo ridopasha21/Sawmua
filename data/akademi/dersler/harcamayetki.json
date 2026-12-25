@@ -1,0 +1,512 @@
+{
+ "id": "harcamayetki",
+ "ad": "Harcama Yetkilileri Hakkında Genel Tebliğ",
+ "kisa": "Harcama Yetkilileri",
+ "belge": "9.5.42321",
+ "aciklama": "Harcama yetkilisinin belirlenmesi, yetkinin birleştirilmesi ve devri.",
+ "konular": [
+  {
+   "id": "kimdir",
+   "ad": "Harcama yetkilisi kimdir?",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "11"
+   ],
+   "amac": "Merkezde, taşrada ve mahalli idarede harcama yetkilisini bulmak.",
+   "anlatim": [
+    {
+     "b": "Ödenek ve yetki",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "5018 sayılı Kanun parayı harcayan kişiyi açıkça belirler ki hesap soracak bir muhatap olsun. Ödenek hangi birime verilmişse o birimin en üst yöneticisi harcama yetkilisidir.",
+      "Belirli bir birime bağlanmamış toplu ödenekte ve yurt dışı teşkilatında yetkiliyi üst yönetici belirler ve yazıyla bildirir."
+     ]
+    },
+    {
+     "b": "Taşra",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Merkez, taşraya ödenek gönderme belgesiyle para yollar. Belgeyi alan birimin en üst yöneticisi harcama yetkilisi olur."
+     ],
+     "ornek": "Bölge müdürlüğüne ödenek gönderme belgesiyle ödenek gelmişse harcama yetkilisi bölge müdürüdür.",
+     "dikkat": "İlçe biriminde yeterli personel yoksa görevi kaymakam, il müdürü ya da bölge müdürü yürütebilir."
+    },
+    {
+     "b": "Mahalli idareler",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Belediyede ve il özel idaresinde birimin en üst yöneticisi yetkilidir. İl özel idaresinin ilçedeki yetkisini kaymakam, mahalli idare birliğindekini birlik başkanı kullanır."
+     ]
+    },
+    {
+     "b": "Vekâlet",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Yetkili izne çıkar, hastalanır ya da görevden uzaklaştırılırsa vekâleten görevlendirilen kişi harcama yetkilisi olur. Yetki boşta kalmaz."
+     ]
+    },
+    {
+     "b": "Görevler ayrılığı",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Aynı kişi hem harcamaya karar verip hem ödeme yaparsa hatayı görecek kimse kalmaz. Bu yüzden harcama yetkilisi muhasebe yetkilisi de gerçekleştirme görevlisi de olamaz.",
+      "Ödeme emri belgesini düzenleyen görevli ihale ve muayene kabul komisyonlarında görev alamaz."
+     ],
+     "ornek": "Şube müdürü harcama yetkilisi olarak ödeme emrini imzalıyorsa aynı belgeyi gerçekleştirme görevlisi olarak hazırlayamaz."
+    }
+   ],
+   "temel": [
+    "Ödenek kime verilmişse harcama yetkisi oradadır.",
+    "Harcama yetkilisi, birimin en üst yöneticisidir.",
+    "Harcama yetkilisi ile muhasebe yetkilisi aynı kişi olamaz."
+   ],
+   "sinav": [
+    "Ödenek ya bütçeyle verilir ya da ödenek gönderme belgesiyle gönderilir (m.3).",
+    "Taşra biriminde ödenek gönderilen birimin en üst yöneticisi yetkilidir (m.5).",
+    "İl özel idaresinde ilçedeki yetkiyi kaymakam kullanır; mahalli idare birliğinde yetki birlik başkanınındır (m.6).",
+    "Geçici ayrılmada yetki, vekâleten görevlendirilen kişiye geçer (m.4).",
+    "Harcama yetkilisi kural olarak ihale yetkilisidir (m.11).",
+    "Harcama yetkilisi ile gerçekleştirme görevlisi de aynı kişi olamaz (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Belirli bir birime verilmemiş toplu ödeneklerde ve yurt dışı teşkilatında yetkiliyi üst yönetici belirler."
+    },
+    {
+     "m": "5",
+     "p": "İlçede personel yetersizse görevi kaymakam, il müdürü ya da bölge müdürü yürütebilir."
+    },
+    {
+     "m": "11",
+     "p": "Görevler ayrılığı üç kişiyi ayırır: harcayan, belgeyi hazırlayan, ödeyen."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim harcama yetkilisi?",
+     "basliklar": [
+      "Yer",
+      "Harcama yetkilisi"
+     ],
+     "satirlar": [
+      [
+       "Merkez birimi",
+       "Birimin en üst yöneticisi"
+      ],
+      [
+       "Ödenek gönderilen taşra birimi",
+       "O birimin en üst yöneticisi"
+      ],
+      [
+       "İl özel idaresinin ilçesi",
+       "Kaymakam"
+      ],
+      [
+       "Mahalli idare birliği",
+       "Birlik başkanı"
+      ],
+      [
+       "Yüksek mahkemeler",
+       "Genel Sekreter"
+      ]
+     ]
+    },
+    {
+     "ad": "Birleşemeyen görevler",
+     "basliklar": [
+      "Görev",
+      "Birleşemeyeceği görev"
+     ],
+     "satirlar": [
+      [
+       "Harcama yetkilisi",
+       "Muhasebe yetkilisi"
+      ],
+      [
+       "Harcama yetkilisi",
+       "Gerçekleştirme görevlisi"
+      ],
+      [
+       "Ön mali kontrol görevlisi",
+       "Mali işlem sürecindeki görevler"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "her bir harcama biriminin en üst yöneticisini",
+     "anlam": "Tanım."
+    },
+    {
+     "m": "11",
+     "f": "2",
+     "alinti": "harcama yetkilisi ve muhasebe yetkilisi görevi aynı kişide birleşemez",
+     "anlam": "Görevler ayrılığı."
+    },
+    {
+     "m": "11",
+     "f": "3",
+     "alinti": "harcama yetkilileri aynı zamanda ihale yetkilisidir",
+     "anlam": "İhale yetkisi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "harcamayetki-kimdir-k1",
+     "deste": "kavram",
+     "on": "Harcama yetkilisi kimdir?",
+     "arka": "Ödenek verilen birimin en üst yöneticisi",
+     "m": "3"
+    },
+    {
+     "id": "harcamayetki-kimdir-k2",
+     "deste": "makam",
+     "on": "İl özel idaresinde ilçedeki harcama yetkisini kim kullanır?",
+     "arka": "Kaymakam",
+     "m": "6"
+    },
+    {
+     "id": "harcamayetki-kimdir-k3",
+     "deste": "makam",
+     "on": "Mahalli idare birliğinde harcama yetkilisi kimdir?",
+     "arka": "Birlik başkanı",
+     "m": "6"
+    },
+    {
+     "id": "harcamayetki-kimdir-k4",
+     "deste": "makam",
+     "on": "Yüksek mahkemelerde harcama yetkilisi kimdir?",
+     "arka": "Genel Sekreter",
+     "m": "4"
+    },
+    {
+     "id": "harcamayetki-kimdir-k5",
+     "deste": "kavram",
+     "on": "Harcama yetkilisi izne çıkarsa yetki kimdedir?",
+     "arka": "Vekâleten görevlendirilen kişide",
+     "m": "4"
+    },
+    {
+     "id": "harcamayetki-kimdir-k6",
+     "deste": "makam",
+     "on": "Tebliğin uygulanmasındaki tereddütleri kim giderir?",
+     "arka": "Hazine ve Maliye Bakanlığı",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Yetkiliyi bul",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Ödenek belirli bir birime verilmiş ya da gönderilmiş mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır, toplu ödenek",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Birimin yöneticisi görevi başında mı?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır, izinli",
+        "e"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Harcama yetkilisini üst yönetici belirler.",
+      "m": "4"
+     },
+     "d": {
+      "sonuc": "Birimin en üst yöneticisi harcama yetkilisidir.",
+      "m": "4"
+     },
+     "e": {
+      "sonuc": "Vekâleten görevlendirilen kişi harcama yetkilisidir.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Ödenek nerede, yetki orada."
+    },
+    {
+     "tip": "istisna",
+     "metin": "İlçede özel idare: kaymakam."
+    }
+   ],
+   "tuzak": [
+    "Üst yönetici harcama yetkilisi sanılır; yetki birimin en üst yöneticisindedir.",
+    "Harcama yetkilisi belgeyi hazırlayan gerçekleştirme görevlisi olamaz.",
+    "Düzenleyici ve denetleyici kurumlar bu Tebliğin dışındadır."
+   ]
+  },
+  {
+   "id": "devir",
+   "ad": "Yetkinin birleştirilmesi ve devri",
+   "dk": 25,
+   "maddeler": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Birleştirme ile devri ayırmak, devrin şartlarını ve sınırını bilmek.",
+   "anlatim": [
+    {
+     "b": "Birleştirme",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Birbirine yakın birimlerin harcama yetkisi, aradaki bir üst yönetim kademesinde toplanabilir. Bunun için üst yönetici ile birim arasında bir yönetim kademesi bulunmalıdır.",
+      "Uygun görüşü merkezi yönetimde Hazine ve Maliye Bakanlığı verir, sonra üst yönetici onaylar."
+     ],
+     "ornek": "İki daire başkanlığının yetkisi, onların bağlı olduğu genel müdür yardımcısında birleştirilebilir; idarenin üst yöneticisinde birleştirilemez."
+    },
+    {
+     "b": "Devir",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Harcama yetkilisi yetkisini yardımcısına devreder. Yardımcısı yoksa hiyerarşide bir alttaki yöneticiye devreder.",
+      "İlçe müdürünün devredebilmesi için ilçe nüfusunun 50.000'i aşması gerekir."
+     ],
+     "dikkat": "Tebliğde bir tutar sınırı vardır. Bu tutarı aşan harcamada yetki, ödeme taksitle yapılsa bile devredilemez. Tutar her yıl yeniden değerleme oranıyla artar."
+    },
+    {
+     "b": "Devrin biçimi",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Devir yazılı olur ve sınırı açıkça belirtilir. Harcama türlerine göre birden çok kişiye devredilebilir, yeter ki yetkiler çakışmasın.",
+      "Mali hizmetler birimine ve muhasebe yetkilisine yazıyla bildirilir. Merkezde buna üst yönetici de eklenir."
+     ],
+     "ornek": "Kırtasiye alımları bir yardımcıya, bakım onarım öbür yardımcıya devredilebilir. Aynı tür iki kişiye verilirse çakışma olur."
+    },
+    {
+     "b": "Devirden sonra",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Devredenin idari sorumluluğu sürer. Devreden görevden ayrılsa da yerine gelen yeni bir işlem yapmadıkça devir geçerli kalır."
+     ]
+    },
+    {
+     "b": "Destek hizmetleri birimi",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Birimler, üst yöneticinin onayıyla mali işlemlerini destek hizmetleri birimine yaptırabilir. Harcama yetkililiği yine asıl birimde kalır.",
+      "İhale yetkisi de üst yöneticinin onayıyla destek hizmetleri yöneticisine devredilebilir; bu durumda onay belgesinden sözleşmenin imzasına kadar ihale işlemlerini o yürütür."
+     ]
+    }
+   ],
+   "temel": [
+    "Birleştirme yetkiyi yukarı taşır, devir aşağı indirir.",
+    "Devri harcama yetkilisi yapar, birleştirme için uygun görüş ve onay gerekir.",
+    "Devir sorumluluğu bütünüyle kaldırmaz."
+   ],
+   "sinav": [
+    "Üst yöneticide ve yardımcılarında harcama yetkisi birleştirilemez (m.7).",
+    "Merkezi yönetimde birleştirme için Hazine ve Maliye Bakanlığının uygun görüşü ve üst yöneticinin onayı gerekir (m.7).",
+    "Devir yardımcıya, yardımcı yoksa bir alt kademedeki yöneticiye yapılır (m.8).",
+    "Belirli tutarı aşan harcamada yetki hiçbir şekilde devredilemez; tutar her yıl yeniden değerlenir (m.8).",
+    "Devir yazılı olur, sınırı açıkça yazılır (m.9).",
+    "Devredenin idari sorumluluğu sürer (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Büyük harcamayı parça parça ödemek devir yasağını aşmaya yetmez; işin tamamına bakılır."
+    },
+    {
+     "m": "8",
+     "p": "Devreden ayrılsa bile yeni işlem yapılmadıkça devir geçerliliğini korur."
+    },
+    {
+     "m": "9",
+     "p": "Merkezde bildirim üç yere yapılır: üst yönetici, mali hizmetler birimi, muhasebe yetkilisi. Taşrada üst yönetici sayılmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Birleştirme ve devir",
+     "basliklar": [
+      "Konu",
+      "Birleştirme",
+      "Devir"
+     ],
+     "satirlar": [
+      [
+       "Yön",
+       "Bir üst yönetim kademesi",
+       "Yardımcı ya da bir alt kademe"
+      ],
+      [
+       "Karar",
+       "Uygun görüş ve üst yönetici onayı",
+       "Harcama yetkilisi"
+      ],
+      [
+       "Sınır",
+       "Üst yönetici ve yardımcılarına verilemez",
+       "Tebliğdeki tutarı aşan harcamada yapılamaz"
+      ]
+     ]
+    },
+    {
+     "ad": "Devrin bildirimi",
+     "basliklar": [
+      "Teşkilat",
+      "Bildirilecek yerler"
+     ],
+     "satirlar": [
+      [
+       "Merkez",
+       "Üst yönetici, mali hizmetler birimi, muhasebe yetkilisi"
+      ],
+      [
+       "Merkez dışı",
+       "Mali hizmetler birimi, muhasebe yetkilisi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "Üst yönetici ve yardımcılarına harcama yetkisinin birleştirilmesi suretiyle harcama yetkisi verilemez",
+     "anlam": "Birleştirme sınırı."
+    },
+    {
+     "m": "8",
+     "f": "4",
+     "alinti": "yetkiyi devredenin idari sorumluluğunu ortadan kaldırmaz",
+     "anlam": "Sorumluluk."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "Yetki devri yazılı olmak zorundadır",
+     "anlam": "Biçim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "harcamayetki-devir-k1",
+     "deste": "kavram",
+     "on": "Harcama yetkisi üst yöneticide birleştirilebilir mi?",
+     "arka": "Hayır",
+     "m": "7"
+    },
+    {
+     "id": "harcamayetki-devir-k2",
+     "deste": "makam",
+     "on": "Merkezi yönetimde birleştirme için kim uygun görüş verir?",
+     "arka": "Hazine ve Maliye Bakanlığı",
+     "m": "7"
+    },
+    {
+     "id": "harcamayetki-devir-k3",
+     "deste": "kavram",
+     "on": "Yardımcısı olmayan harcama yetkilisi kime devreder?",
+     "arka": "Bir alt kademedeki yöneticiye",
+     "m": "8"
+    },
+    {
+     "id": "harcamayetki-devir-k4",
+     "deste": "kavram",
+     "on": "Devir sözlü yapılabilir mi?",
+     "arka": "Hayır, yazılı olur",
+     "m": "9"
+    },
+    {
+     "id": "harcamayetki-devir-k5",
+     "deste": "sayi",
+     "on": "İlçe müdürünün devredebilmesi için ilçe nüfusu kaçı aşmalıdır?",
+     "arka": "50.000",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yetki nasıl devredilir?",
+    "adimlar": [
+     {
+      "ad": "Tutar",
+      "ayrinti": "Harcama Tebliğdeki devir sınırını aşmıyor olmalı"
+     },
+     {
+      "ad": "Kişi",
+      "ayrinti": "Yardımcı; yoksa bir alt kademedeki yönetici"
+     },
+     {
+      "ad": "Yazı",
+      "ayrinti": "Devir yazılı, sınırı açık"
+     },
+     {
+      "ad": "Bildirim",
+      "ayrinti": "Mali hizmetler ve muhasebe; merkezde üst yönetici de"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Birleşir yukarı, devredilir aşağı."
+    },
+    {
+     "tip": "sayı",
+     "metin": "İlçede devir için 50.000 nüfus."
+    }
+   ],
+   "tuzak": [
+    "Birden çok kişiye devir yasak sanılır; yetki çakışması olmayacaksa mümkündür.",
+    "Destek hizmetleri birimi işlemi yapsa da harcama yetkililiği asıl birimde kalır.",
+    "Ödemeyi bölmek devir yasağını kaldırmaz."
+   ]
+  }
+ ]
+}

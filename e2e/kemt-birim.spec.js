@@ -255,7 +255,8 @@ test('KEMT: düşümsüz KDV doğrudan kaydetme düğmesiyle seçilir; ikinci ti
   await expect(d.locator('#kulce-kdv-sonuc')).toContainText('ön hesap');
   await d.getByRole('button',{name:'Külçe düşümsüz KDV ile kaydet',exact:true}).click();
   await expect(page.locator('#lines tbody [data-column=kdv]')).toHaveText('11.070,00');
-  await expect(page.locator('#notes-text')).toContainText('kullanıcı seçimiyle esas alındı; külçe bedeli düşülmedi');
+  await expect(page.locator('#notes-text')).toHaveText('');
+  await expect(page.locator('#doc-notes')).toBeHidden();
   await expect(page.locator('#status')).toContainText('ürün havuzuna aktarılmadı');
   await page.reload();
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('66.420,00');

@@ -1,0 +1,611 @@
+{
+ "id": "6136",
+ "ad": "6136 sayılı Ateşli Silahlar ve Bıçaklar ile Diğer Aletler Hakkında Kanun",
+ "kisa": "6136 sayılı Kanun",
+ "belge": "1.3.6136",
+ "aciklama": "Silah ve bıçakların yurda sokulması, ruhsat, taşınamayacağı yerler ve cezalar.",
+ "konular": [
+  {
+   "id": "ruhsat",
+   "ad": "Kapsam, yurda sokma ve ruhsat",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "Ek 1",
+    "Ek 4",
+    "Ek 7"
+   ],
+   "amac": "Hangi silah ve bıçağın bu Kanuna girdiğini, yurda kimin silah sokabildiğini ve ruhsat kurallarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kanun neyi kapsar?",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "Kapsamda ateşli silahlar, mermileri, namlu ve sürgü gibi ana parçalar ve yalnız saldırı ya da savunma için yapılmış bıçaklar vardır. Sustalı çakı, kama, hançer, muşta bu gruptadır.",
+      "Mutfak bıçağı, tarım aleti, yivsiz av tüfeği ve sporda kullanılan yivli ateşsiz silahlar kural olarak dışarıdadır. Avda ya da sporda kullanılan ateşli yivli silah ise ruhsata tabidir."
+     ],
+     "dikkat": "Dışarıda kalan bir alet, sırf saldırı amacıyla taşınırsa yine cezası vardır (m.15)."
+    },
+    {
+     "b": "Yurda sokma yasağı ve istisnalar",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Kural yasaktır. Devlet kurumlarının alımları dışında Kanun bazı kişilere tek silah için kapı açar: karşılıklılık şartıyla diplomatlar, yabancı devletin armağan verdiği resmî görevliler, elçi, konsolos, dış görevdeki subay ve güvenlik memurları.",
+      "Armağan silahta belge şarttır; belge varsa vergi ve resim alınmaz."
+     ],
+     "ornek": "Konsolos dört yıllık görevinde ilk dönüşünde bir tabanca getirdi. İkinci bir tabanca getiremez; hak memuriyeti boyunca bir defadır."
+    },
+    {
+     "b": "Avcı ve yarışmacı yabancı",
+     "m": [
+      "Ek 4"
+     ],
+     "p": [
+      "Turist olarak ava ya da atıcılık yarışmasına gelen yabancı, tüfeğini gümrüğe beyan eder ve kapıdaki emniyet makamından izin alır. Silah ve mermi pasaportuna yazılır; bu kayıt taşıma izni yerine geçer.",
+      "Ülkeden ayrılırken silahı ve kullanmadığı mermileri geri çıkarmak zorundadır."
+     ],
+     "dikkat": "Bilimsel araştırma için gelenlerde izin Emniyet Genel Müdürlüğündendir."
+    },
+    {
+     "b": "Ruhsatın ömrü",
+     "m": [
+      "6",
+      "9"
+     ],
+     "p": [
+      "Ruhsat beş yıllıktır. Sebebi ortadan kalkarsa altı ay içinde bildirilir; süresi dolunca da altı ay içinde yenilenmezse iptal edilir.",
+      "Silahı ihmaliyle başkasının suçuna araç olan kişinin belgesi geri alınır ve bir daha izin verilmez. Silahını üçüncü kez kaybedene ise beş yıl izin yoktur."
+     ]
+    },
+    {
+     "b": "Bulundurma ruhsatı",
+     "m": [
+      "Ek 7"
+     ],
+     "p": [
+      "Ruhsat almasına engel hâli bulunmayan her Türk vatandaşı bulundurmak için silah alabilir. Ruhsat mesken ya da iş yeri için verilir.",
+      "Silah taşınma ya da poligona gitmek için bile dışarı çıkarılacaksa mahallin en büyük mülki amirinden nakil belgesi alınır; belgede gün ve güzergâh yazar."
+     ]
+    },
+    {
+     "b": "Silah taşınamayan yerler",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Duruşma salonu, psikiyatri bölümü, cezaevi, okul, yurt, miting, dernek kongresi, spor karşılaşması, grevdeki iş yeri ve Meclis binalarında ateşli silah taşınamaz.",
+      "Ruhsatlı kişi bu kurala uymazsa ruhsatı bulundurmaya çevrilir ve beş yıl taşıma ruhsatı alamaz."
+     ]
+    }
+   ],
+   "temel": [
+    "Bir silahın iki ayrı izni olabilir: evde tutmak için bulundurma, üstte gezdirmek için taşıma ruhsatı.",
+    "Yurt dışından silah getirmek kural olarak yasaktır; Kanun az sayıda istisna sayar.",
+    "Gümrük, istisnayı bilen ve belgeyi kontrol eden ilk kapıdır."
+   ],
+   "sinav": [
+    "Kanun ateşli silahları, mermilerini, ana parçalarını ve saldırı için yapılmış bıçakları kapsar (m.1).",
+    "Kanundaki istisnalar dışında bunların ülkeye sokulması yasaktır (m.2).",
+    "Sustalı çakı, kama, muşta gibi aletlerin yapımı yasaktır (m.4).",
+    "Yivsiz tüfek ile ev ve meslek bıçakları kural olarak Kanunun dışındadır (m.4).",
+    "Ruhsat beş yıl geçerlidir (m.6).",
+    "Bulundurma ruhsatlı silah, mülki amirin nakil belgesi olmadan mesken veya iş yerinden çıkarılamaz (Ek m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Yalnız bütün hâldeki silah değil; namlu, sürgü, gövde gibi ana parçalar da Kanuna tabidir."
+    },
+    {
+     "m": "2",
+     "p": "Resmî görevle yurt dışına giden kişiye yabancı devletçe armağan edilen silah, belgesi varsa vergi ve resim ödenmeden sokulabilir."
+    },
+    {
+     "m": "Ek 4",
+     "p": "Av veya yarışma için gelen yabancı, tüfeğini gümrüğe beyan eder, emniyetten izin alır; silah pasaporta yazılır ve ayrılırken geri çıkarılır."
+    },
+    {
+     "m": "Ek 1",
+     "p": "Taşıma ruhsatı her yerde silah taşıma hakkı vermez; duruşma salonu, okul, spor karşılaşması gibi yerler yasaktır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bulundurma ve taşıma ruhsatı",
+     "basliklar": [
+      "Konu",
+      "Bulundurma",
+      "Taşıma"
+     ],
+     "satirlar": [
+      [
+       "Ne hakkı verir?",
+       "Mesken veya iş yerinde tutma",
+       "Üstte taşıma"
+      ],
+      [
+       "Dışarı çıkarma",
+       "Nakil belgesiyle",
+       "Yasak yerler dışında serbest"
+      ],
+      [
+       "Süre",
+       "Beş yıl",
+       "Beş yıl"
+      ]
+     ]
+    },
+    {
+     "ad": "Yurda silah sokabilenler",
+     "basliklar": [
+      "Kişi",
+      "Koşul"
+     ],
+     "satirlar": [
+      [
+       "Diplomat",
+       "Karşılıklılık; tek silah"
+      ],
+      [
+       "Armağan edilen resmî görevli",
+       "Armağan belgesi"
+      ],
+      [
+       "Elçi, konsolos, dış görevdeki subay ve güvenlik memuru",
+       "Memuriyeti boyunca bir defa, tek silah"
+      ],
+      [
+       "Avcı turist ve yarışmacı",
+       "Gümrüğe beyan, emniyet izni, pasaport kaydı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "yenileme harcı alınmak şartı ile beş yıl için geçerlidir",
+     "anlam": "Ruhsat süresi."
+    },
+    {
+     "m": "Ek 7",
+     "f": "1",
+     "alinti": "Silah ruhsatı almasında mani hali bulunmayan her Türk vatandaşı bulundurmak maksadıyla silah satın alabilir",
+     "anlam": "Bulundurma hakkı."
+    },
+    {
+     "m": "Ek 4",
+     "f": "3",
+     "alinti": "silah, silah aksamı ve mermileri ilgili kişilerin pasaportuna kaydolunur",
+     "anlam": "Pasaport kaydı."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "resmi ruhsatı haiz bulunanlardan başkasına satamıyacakları",
+     "anlam": "Devir sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6136-ruhsat-k1",
+     "deste": "sure",
+     "on": "Silah ruhsatı kaç yıl geçerli?",
+     "arka": "Beş yıl",
+     "m": "6"
+    },
+    {
+     "id": "6136-ruhsat-k2",
+     "deste": "sure",
+     "on": "Süresi dolan ruhsat ne kadar içinde yenilenmeli?",
+     "arka": "Altı ay",
+     "m": "6"
+    },
+    {
+     "id": "6136-ruhsat-k3",
+     "deste": "kavram",
+     "on": "Yivsiz tüfek Kanuna tabi mi?",
+     "arka": "Kural olarak hayır",
+     "m": "4"
+    },
+    {
+     "id": "6136-ruhsat-k4",
+     "deste": "kavram",
+     "on": "Turistin av tüfeği nereye yazılır?",
+     "arka": "Pasaportuna",
+     "m": "Ek 4"
+    },
+    {
+     "id": "6136-ruhsat-k5",
+     "deste": "makam",
+     "on": "Nakil belgesini kim verir?",
+     "arka": "Mahallin en büyük mülki amiri",
+     "m": "Ek 7"
+    },
+    {
+     "id": "6136-ruhsat-k6",
+     "deste": "kavram",
+     "on": "Dış görevdeki elçi kaç silah getirebilir?",
+     "arka": "Memuriyeti boyunca bir defa, tek silah",
+     "m": "2"
+    },
+    {
+     "id": "6136-ruhsat-k7",
+     "deste": "kavram",
+     "on": "Üçüncü kez silahını kaybedene ne olur?",
+     "arka": "Belgesi geri alınır, beş yıl izin verilmez",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Yolcunun yanındaki silah",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Alet, spor veya meslek için kullanılan sıradan bir alet mi?",
+      "secenek": [
+       [
+        "Evet",
+        "s"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Yolcu av veya atıcılık yarışması için gelen yabancı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "p"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "İkinci maddedeki istisnalardan biri var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "s": {
+      "sonuc": "6136 sayılı Kanuna tabi değildir.",
+      "m": "4"
+     },
+     "p": {
+      "sonuc": "Gümrüğe beyan, emniyet izni ve pasaport kaydı gerekir.",
+      "m": "Ek 4"
+     },
+     "i": {
+      "sonuc": "Belgesi varsa yurda sokulmasına izin verilir.",
+      "m": "2"
+     },
+     "y": {
+      "sonuc": "Yurda sokulması yasaktır; ceza hükümleri uygulanır.",
+      "m": "12"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 yıl ruhsat, 6 ay yenileme."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Bulundurma ev içindir, taşıma üst içindir."
+    }
+   ],
+   "tuzak": [
+    "Yalnız mermi veya namlu getirmek de yasaktır.",
+    "Bulundurma ruhsatı, silahı arabada taşıma hakkı vermez."
+   ]
+  },
+  {
+   "id": "ceza",
+   "ad": "Kaçakçılık, taşıma ve cezalar",
+   "dk": 35,
+   "maddeler": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "Ek 5"
+   ],
+   "amac": "Silah ve bıçak suçlarını birbirinden ayırmak ve ele geçirilen silahın nereye gittiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Getiren ile taşıyan arasındaki fark",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Kanun, silahı piyasaya sokanı daha ağır cezalandırır. Ülkeye sokan, üreten, satan veya bu amaçla bulunduran 5 yıldan 12 yıla kadar hapis alır.",
+      "Kendisi için ruhsatsız silah alan veya taşıyan 2 yıldan 4 yıla kadar hapisle cezalandırılır. Tek silah ev veya iş yerindeyse aralık 1 yıldan 3 yıla iner."
+     ],
+     "ornek": "Yolcunun valizinden satmak için getirdiği 6 tabanca çıktı. Bu taşıma değil, ülkeye sokma suçudur; 12 nci madde uygulanır."
+    },
+    {
+     "b": "Ağırlaştıran hâller",
+     "m": [
+      "12",
+      "Ek 5"
+     ],
+     "p": [
+      "Suçu iki veya daha çok kişi birlikte işlerse aralık 8 yıldan 15 yıla çıkar. Örgüt faaliyeti varsa ceza bir kat artar.",
+      "Silah tam otomatik, dürbünlü, susturuculu ise veya sayı vahimse ceza yarı oranında; hem nitelik hem sayı ağırsa bir kat artar. Top, roketatar gibi savaş silahında da ayrıca bir kat artış vardır."
+     ]
+    },
+    {
+     "b": "Kurusıkı ve parça",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Kurusıkı tabanca bu Kanunun silahı değildir; ama gerçek mermi atar hâle getirilirse izinsiz üretim sayılır. Sayı ve nitelik vahim değilse ceza üçte birden yarıya kadar indirilir.",
+      "Namlu, sürgü, gövde gibi parçalar da silah gibi değerlendirilir. Silahın parça parça getirilmesi bu yüzden kurtarmaz."
+     ],
+     "dikkat": "Parçayı tek başına getirmek de 12 nci maddeye girer."
+    },
+    {
+     "b": "Mermide az sayı",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Mermi veya parçanın pek az sayıda bulundurulması mahkemece vahim görülmezse ceza altı aya kadar hapis ve adli para cezasıdır.",
+      "Bu değerlendirmeyi gümrük memuru değil, mahkeme yapar. Memur bir mermi bulsa da işlem yapar."
+     ]
+    },
+    {
+     "b": "Bıçak suçları",
+     "m": [
+      "14",
+      "15"
+     ],
+     "p": [
+      "Yasak bıçağı ülkeye sokmak, yapmak, yollamak 2 yıldan 5 yıla kadar hapistir. Sayı veya nitelik azsa ceza yarısına kadar iner.",
+      "Satan, satın alan, taşıyan, bulunduran için 6 aydan 1 yıla kadar hapis öngörülür."
+     ],
+     "ornek": "Yolcunun valizinde satılık 40 sustalı çakı var: 14 üncü madde. Şehirde cebinde sustalı ile yakalanan kişi: 15 inci madde."
+    },
+    {
+     "b": "Ele geçirilen silah",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Müsadere edilen ya da ele geçirilen silah, mermi ve bıçaklar tutanakla Milli Savunma Bakanlığı emrine verilir. Gümrükler Muhafaza Genel Müdürlüğü de ihtiyacını öncelikle bu silahlardan karşılayabilen kurumlar arasındadır.",
+      "Hatıra ve antika silahların bulundurulmasına izin verilmesi zorunludur; bu izin üstte taşıma hakkı vermez."
+     ]
+    }
+   ],
+   "temel": [
+    "Ateşli silah ile bıçağın cezaları ayrı maddelerdedir.",
+    "Her ikisinde de önce getirme, üretme ve ticaret; sonra taşıma ve bulundurma düzenlenir.",
+    "İlk grup ağır, ikinci grup daha hafif cezalıdır."
+   ],
+   "sinav": [
+    "Ateşli silahı ülkeye sokmak veya ticaretini yapmak 5 yıldan 12 yıla kadar hapistir (m.12).",
+    "Bu suçu iki veya daha çok kişi birlikte işlerse 8 yıldan 15 yıla kadar hapis verilir (m.12).",
+    "Ruhsatsız silah satın almak, taşımak, bulundurmak 2 yıldan 4 yıla kadar hapistir (m.13).",
+    "Tek silahı evde veya iş yerinde bulundurmak 1 yıldan 3 yıla kadar hapistir (m.13).",
+    "Yasak bıçağı ülkeye sokmak 2 yıldan 5 yıla kadar hapistir (m.14).",
+    "Ele geçirilen silah tutanakla Milli Savunma Bakanlığı emrine verilir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Ülkeye sokmaya kalkışmak da tamamlanmış suç gibi cezalandırılır; ayrıca teşebbüs indirimi aranmaz."
+    },
+    {
+     "m": "12",
+     "p": "Kurusıkı tabancayı gerçek silaha çevirmek, izinsiz üretim sayılır."
+    },
+    {
+     "m": "13",
+     "p": "Pek az sayıda mermi mahkemece vahim görülmezse ceza altı aya kadar hapistir."
+    },
+    {
+     "m": "Ek 5",
+     "p": "Savaş silahında 12 ve 13 üncü maddelerdeki cezalar bir kat artar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Ateşli silah suçları",
+     "basliklar": [
+      "Fiil",
+      "Hapis"
+     ],
+     "satirlar": [
+      [
+       "Ülkeye sokmak, üretmek, satmak",
+       "5 ile 12 yıl"
+      ],
+      [
+       "Aynı fiil, iki veya daha çok kişiyle",
+       "8 ile 15 yıl"
+      ],
+      [
+       "Satın almak, taşımak, bulundurmak",
+       "2 ile 4 yıl"
+      ],
+      [
+       "Tek silahı ev veya iş yerinde bulundurmak",
+       "1 ile 3 yıl"
+      ]
+     ]
+    },
+    {
+     "ad": "Bıçak suçları",
+     "basliklar": [
+      "Fiil",
+      "Hapis"
+     ],
+     "satirlar": [
+      [
+       "Ülkeye sokmak, yapmak, yollamak",
+       "2 ile 5 yıl"
+      ],
+      [
+       "Satmak, satın almak, taşımak, bulundurmak",
+       "6 ay ile 1 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "beş yıldan oniki yıla kadar hapis",
+     "anlam": "Ülkeye sokma ve ticaret."
+    },
+    {
+     "m": "12",
+     "f": "2",
+     "alinti": "sekiz yıldan onbeş yıla kadar hapis",
+     "anlam": "Birden çok fail."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "iki yıldan dört yıla kadar hapis",
+     "anlam": "Taşıma ve bulundurma."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "bir tutanak karşılığı Milli Savunma Bakanlığı emrine verilir",
+     "anlam": "Ele geçen silah."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "6136-ceza-k1",
+     "deste": "sure",
+     "on": "Ateşli silahı ülkeye sokmanın cezası?",
+     "arka": "5 yıldan 12 yıla kadar hapis",
+     "m": "12"
+    },
+    {
+     "id": "6136-ceza-k2",
+     "deste": "sure",
+     "on": "İki kişi birlikte sokarsa?",
+     "arka": "8 yıldan 15 yıla kadar hapis",
+     "m": "12"
+    },
+    {
+     "id": "6136-ceza-k3",
+     "deste": "sure",
+     "on": "Ruhsatsız taşımanın cezası?",
+     "arka": "2 yıldan 4 yıla kadar hapis",
+     "m": "13"
+    },
+    {
+     "id": "6136-ceza-k4",
+     "deste": "sure",
+     "on": "Yasak bıçağı ülkeye sokmanın cezası?",
+     "arka": "2 yıldan 5 yıla kadar hapis",
+     "m": "14"
+    },
+    {
+     "id": "6136-ceza-k5",
+     "deste": "makam",
+     "on": "Ele geçirilen silah kime verilir?",
+     "arka": "Milli Savunma Bakanlığı emrine",
+     "m": "10"
+    },
+    {
+     "id": "6136-ceza-k6",
+     "deste": "oran",
+     "on": "Örgüt faaliyetinde ceza?",
+     "arka": "Bir kat artar",
+     "m": "12"
+    },
+    {
+     "id": "6136-ceza-k7",
+     "deste": "kavram",
+     "on": "Kurusıkıyı gerçek silaha çevirmek?",
+     "arka": "İzinsiz üretim sayılır",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Ateşli silahta ceza basamakları",
+    "katlar": [
+     {
+      "ad": "Örgüt faaliyeti veya savaş silahı",
+      "m": "12",
+      "aciklama": "Ceza bir kat artar (m.12, Ek m.5)."
+     },
+     {
+      "ad": "İki veya daha çok kişi",
+      "m": "12",
+      "aciklama": "8 yıldan 15 yıla kadar."
+     },
+     {
+      "ad": "Ülkeye sokma ve ticaret",
+      "m": "12",
+      "aciklama": "5 yıldan 12 yıla kadar."
+     },
+     {
+      "ad": "Taşıma ve bulundurma",
+      "m": "13",
+      "aciklama": "2 yıldan 4 yıla kadar."
+     },
+     {
+      "ad": "Evde tek silah",
+      "m": "13",
+      "aciklama": "1 yıldan 3 yıla kadar."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Sok 5-12, birlikte 8-15, taşı 2-4, evde 1-3."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Bıçakta sınırdan geçirmek 2-5, cepte taşımak 6 ay-1 yıl."
+    }
+   ],
+   "tuzak": [
+    "Ateşli silahta 12 nci, bıçakta 14 üncü madde ülkeye sokmayı düzenler.",
+    "Ele geçirilen silah gümrükte satılmaz; Milli Savunma Bakanlığı emrine gider."
+   ]
+  }
+ ]
+}

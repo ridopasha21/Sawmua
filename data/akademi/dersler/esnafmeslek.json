@@ -1,0 +1,240 @@
+{
+ "id": "esnafmeslek",
+ "ad": "Esnaf ve Sanatkâr Meslek Kollarına İlişkin Koordinasyon Kurulu Kararı (No: 3)",
+ "kisa": "Esnaf Meslek Kolları",
+ "belge": "kk-2019-3",
+ "aciklama": "Hangi mesleklerin esnaf ve sanatkâr meslek kolu sayıldığını gösteren Kurul kararı.",
+ "konular": [
+  {
+   "id": "liste",
+   "ad": "Meslek kolları listesi",
+   "dk": 12,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "Ek"
+   ],
+   "amac": "Kararın ne belirlediğini, ne zaman yürürlüğe girdiğini ve listenin düzenini bilmek.",
+   "anlatim": [
+    {
+     "b": "Karar neyi belirler?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Esnaf sayılabilmek için mesleğin esnaf ve sanatkâr meslek kolu olarak ilan edilmesi gerekir. Koordinasyon Kurulu bu listeyi 5362 sayılı Kanun’a göre belirler ve Resmî Gazete’de yayımlar."
+     ],
+     "dikkat": "Liste, kişinin kazancı için bir ölçüt koymaz."
+    },
+    {
+     "b": "Liste nasıl düzenlenmiş?",
+     "m": [
+      "Ek"
+     ],
+     "p": [
+      "Meslekler A’dan K’ye kadar on bir sektör altında toplanır: ağaç işleri, eğlence ve organizasyon, elektrik ve bilgisayar, gıda ve tarım, giyim, hediyelik eşya ve basım, kuaför ve temizlik, metal ve otomotiv, pazar ve seyyar, ulaştırma, yapı sanatları."
+     ],
+     "ornek": "Marangozluk ağaç işleri, fırıncılık gıda ve tarım, taksicilik ulaştırma hizmetleri sektöründedir."
+    },
+    {
+     "b": "Faaliyet kodlarıyla eşleştirme",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "TÜİK’in ilan ettiği altılı faaliyet kodları listedeki mesleklerle eşleştirilir. Bu iş için Bakanlığın ilgili Genel Müdürlüğüne kararın yayımından sonra bir ay verilmiştir."
+     ]
+    },
+    {
+     "b": "Yürürlük",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "3 No.lu Karar, 2016’da yayımlanan 2 No.lu Karar’ın yerini almıştır. Karar 30 Ocak 2019’da alındı, 13 Şubat 2019’da yayımlandı ve 1 Mayıs 2019’da yürürlüğe girdi."
+     ],
+     "dikkat": "Sınavda karar, yayım ve yürürlük tarihleri birbirinin yerine sunulabilir."
+    }
+   ],
+   "temel": [
+    "Karar, esnaf ve sanatkâr meslek kollarını belirler.",
+    "Dayanağı 5362 sayılı Kanun’un 63. maddesidir.",
+    "Liste harflerle gösterilen on bir sektöre ayrılır."
+   ],
+   "sinav": [
+    "Meslekler TÜİK’in ilan ettiği NACE Rev.2 altılı faaliyet kodlarıyla eşleştirilir (2).",
+    "Eşleştirme için kararın yayımını izleyen bir ay öngörülmüştür (2).",
+    "Eşleştirmeyi Esnaf, Sanatkârlar ve Kooperatifçilik Genel Müdürlüğü yapar (2).",
+    "2 No.lu Karar yürürlükten kaldırılmıştır (3).",
+    "Karar 1 Mayıs 2019’da yürürlüğe girmiştir (4)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Mesleğin listede olması kişiyi tek başına esnaf yapmaz. Kazanç ve çalışma biçimi 2007/12362 sayılı Karar’a göre ayrıca incelenir."
+    },
+    {
+     "m": "2",
+     "p": "Faaliyet kodu vergi ve sicil kayıtlarında ortak dil sağlar; aynı iş her kurumda aynı kodla tanınır."
+    },
+    {
+     "m": "4",
+     "p": "Yayım ile yürürlük arasındaki süre kodların eşleştirilmesine ve kayıtların hazırlanmasına zaman bırakır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Karar’ın kimliği",
+     "basliklar": [
+      "Bilgi",
+      "Karşılığı"
+     ],
+     "satirlar": [
+      [
+       "Karar tarihi",
+       "30 Ocak 2019"
+      ],
+      [
+       "Yürürlük",
+       "1 Mayıs 2019"
+      ],
+      [
+       "Kaldırılan karar",
+       "2 No.lu Karar"
+      ],
+      [
+       "Dayanak",
+       "5362 sayılı Kanun m.63"
+      ]
+     ]
+    },
+    {
+     "ad": "Sektörlerden örnekler",
+     "basliklar": [
+      "Sektör",
+      "Örnek meslek"
+     ],
+     "satirlar": [
+      [
+       "Ağaç işleri",
+       "Marangozluk"
+      ],
+      [
+       "Gıda, tarım",
+       "Fırıncılık"
+      ],
+      [
+       "Metal, otomotiv, makine",
+       "Çilingirlik"
+      ],
+      [
+       "Ulaştırma hizmetleri",
+       "Taksicilik"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "",
+     "alinti": "“Esnaf ve Sanatkâr Meslek Kolları” ilişik listedeki şekilde belirlenmesine",
+     "anlam": "Konu."
+    },
+    {
+     "m": "2",
+     "f": "",
+     "alinti": "bu kararın yayınlanmasını takip eden 1 ay içinde",
+     "anlam": "Eşleştirme süresi."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "01/05/2019 tarihinde yürürlüğe girmesine",
+     "anlam": "Yürürlük."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "esnafmeslek-liste-k1",
+     "deste": "kavram",
+     "on": "Karar hangi kanuna dayanır?",
+     "arka": "5362 sayılı Kanun’un 63. maddesine",
+     "m": "1"
+    },
+    {
+     "id": "esnafmeslek-liste-k2",
+     "deste": "kavram",
+     "on": "Meslekler hangi sınıflamayla eşleştirilir?",
+     "arka": "NACE Rev.2 (altılı düzey)",
+     "m": "2"
+    },
+    {
+     "id": "esnafmeslek-liste-k3",
+     "deste": "sure",
+     "on": "Eşleştirme için öngörülen süre?",
+     "arka": "Bir ay",
+     "m": "2"
+    },
+    {
+     "id": "esnafmeslek-liste-k4",
+     "deste": "sayi",
+     "on": "Liste kaç sektöre ayrılır?",
+     "arka": "On bir",
+     "m": "Ek"
+    },
+    {
+     "id": "esnafmeslek-liste-k5",
+     "deste": "sure",
+     "on": "Karar ne zaman yürürlüğe girdi?",
+     "arka": "1 Mayıs 2019",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Kararın zaman çizgisi",
+    "olaylar": [
+     {
+      "tarih": "21.05.2016",
+      "ad": "2 No.lu Karar",
+      "ayrinti": "Önceki liste yayımlandı"
+     },
+     {
+      "tarih": "30.01.2019",
+      "ad": "3 No.lu Karar alındı",
+      "ayrinti": "Yeni liste belirlendi"
+     },
+     {
+      "tarih": "13.02.2019",
+      "ad": "Resmî Gazete",
+      "ayrinti": "Karar yayımlandı"
+     },
+     {
+      "tarih": "01.05.2019",
+      "ad": "Yürürlük",
+      "ayrinti": "Yeni liste uygulanmaya başladı"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Liste mesleği, 2007/12362 kişiyi inceler."
+    },
+    {
+     "tip": "sayı",
+     "metin": "3 No.lu Karar, 1 ay eşleştirme, 11 sektör."
+    }
+   ],
+   "tuzak": [
+    "Karar tarihi ile yürürlük tarihi aynı değildir.",
+    "Listede bulunmak tek başına esnaf saymaz.",
+    "Kodları ilan eden TÜİK, eşleştirmeyi yapan Bakanlığın Genel Müdürlüğüdür."
+   ]
+  }
+ ]
+}

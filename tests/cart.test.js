@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { prepareCart } from '../kemt/cart.js';
 const rates={gv:{rate:'2.7'},igv:{rate:'30'},otvTotal:{rate:'6.7'},kdv:{rate:'20'}};
-const a={id:'1',name:'Dyson Airwrap',date:'2026-12-15',gtip:'851632',unitValue:'11.000,00',rates};
+const a={id:'1',name:'Dyson Airwrap',date:'2026-12-15',gtip:'8516.32.00.00.19',unitValue:'11.000,00',rates};
 const b={...a,id:'2',name:'Kurgusal ikinci ürün',unitValue:'500,00'};
 test('Sepet birden fazla ürünü miktara göre yeniden hesaplar',()=>{
   const cart=new Map([['1','3'],['2','2']]);
@@ -31,5 +31,13 @@ test('Farklı tarihli CIF ve gram arşivi yalnız kıymet önerisiyle gelir; esk
   const gold={...b,date:'2026-12-21',unit:'gram',unitValue:'6.150,00',valueBasis:'CIF',kulce:{milyem:'916',fiyat:'6000'}};
   const [same,old]=prepareCart([a,gold],new Map([['1','1'],['2','1.125']]),'2026-12-15');
   assert.equal(same.kdv,'3115,00');
-  assert.deepEqual(old,{description:gold.name,gtip:'8516.32',quantity:'1.125',unit:'gram',directValue:'6918.75',_bankReview:{date:'2026-12-15',archivedDate:'2026-12-21'}});
+  assert.deepEqual(old,{description:gold.name,gtip:'8516.32.00.00.19',quantity:'1.125',unit:'gram',directValue:'6918.75',_bankReview:{date:'2026-12-15',archivedDate:'2026-12-21'}});
+});
+
+test('Arşivde kısa GTİP varsa opsiyonel vergi yok sayılamaz',()=>{
+  const [row]=prepareCart([{...a,gtip:'851632',valueBasis:'CIF'}],new Map([['1','1']]),a.date);
+  assert.equal(row._bankReview.opsiyonelBekliyor,true);
+  assert.equal(row.cif,'11000.00');
+  assert.equal(row.kdv,undefined);
+  assert.equal(row.value,undefined);
 });

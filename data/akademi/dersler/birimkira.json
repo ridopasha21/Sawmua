@@ -1,0 +1,308 @@
+{
+ "id": "birimkira",
+ "ad": "Birim Kira Desteğine İlişkin Genelge (5973)",
+ "kisa": "Birim Kira Desteği",
+ "belge": "gen-5973-kira",
+ "aciklama": "Yurt dışı mağaza, ofis ve depo kirasında destek: organik bağ, süre, yerinde inceleme, bildirim. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "birim",
+   "ad": "Yurt dışı birimin kira desteği",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "5/A",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "13"
+   ],
+   "amac": "Hangi birimin destekleneceğini, organik bağı, süreleri ve bildirim yükümlülüklerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Hangi birimler?",
+     "m": [
+      "3",
+      "5"
+     ],
+     "p": [
+      "Yurt dışındaki mağaza, ofis, depo, reyon ve stant gibi yerler birimdir. Burada Türkiye’de üretilen ürünler satılmalıdır.",
+      "Yabancı marka için fason üretilen ürünlerin satıldığı birim desteklenmez. Olumsuz “Türk Malı” imajı da engeldir."
+     ],
+     "ornek": "Mobilya firması Berlin’de mağaza açıp kendi ürettiği koltukları satarsa kira desteği isteyebilir."
+    },
+    {
+     "b": "Organik bağ",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Birimi yurt dışı şirket de açabilir. Türkiye’deki şirketin ona ortak olması ya da şirketin en az yüzde 51’ine sahip ortakların orada da ortak olması organik bağ kurar.",
+      "Destek yurt dışındaki ortaklık oranına göre hesaplanır."
+     ],
+     "ornek": "Türk şirketi yurt dışındaki şirketin yarısına sahipse hesaplanan destek de bu orana göre ödenir."
+    },
+    {
+     "b": "Süre ve tavan",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Dört yıllık süre, ülkedeki ilk birimin ilk desteklenen kira dönemiyle başlar ve ara verilse de işler.",
+      "Yıllık destek o ülkeye yapılan yıllık ihracatın yarısını geçemez."
+     ],
+     "ornek": "Ülkeye yıllık ihracatı 2 milyon TL olan şirket, kira ne olursa olsun yılda en çok 1 milyon TL destek alabilir."
+    },
+    {
+     "b": "Yerinde inceleme",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Bakanlık yurt dışı temsilcisi birimi ilk başvuruda ve her destek yılı sonunda görür. Kiranın piyasaya uygunluğunu ve Türk ürünlerinin satıldığını kontrol eder.",
+      "Uygun bulunmayan birim için ancak bildirimden en az 6 ay sonraki kira dönemlerine yeniden başvurulabilir."
+     ]
+    },
+    {
+     "b": "Değişiklikleri bildirme",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Kapanma, organik bağın bitmesi ve ortaklık değişikliği 1 ay içinde bildirilir; bildirilmezse haksız ödeme geri alınır.",
+      "Taşınma 3 ay içinde bildirilirse yeni adres eski birimin devamı sayılır."
+     ]
+    },
+    {
+     "b": "Başvuru, ek puan ve e-ticaret deposu",
+     "m": [
+      "5/A",
+      "10",
+      "13"
+     ],
+     "p": [
+      "Başvuru, ödeme belgesinden sonra 6 ay içinde ihracatçı birliğine sistem üzerinden yapılır.",
+      "Hedef ülkede destek oranı 20 puan, hedef sektörde ayrıca 5 puan artar. E-ticaret deposunda destek, Türkiye’de üretilen ürünlerin satış ya da çıkış oranına göre hesaplanır."
+     ],
+     "dikkat": "İlave puan oranı artırır; üst sınırı kaldırmaz."
+    }
+   ],
+   "temel": [
+    "Birimde Türkiye’de üretilen ürünler pazarlanmalıdır.",
+    "Destek süresi ülke başına 4 yıldır.",
+    "Başvuru, ödeme belgesinden sonra 6 ay içinde yapılır."
+   ],
+   "sinav": [
+    "Şirket başvurudan ve kira döneminden en az 1 yıl önce kurulmuş olmalıdır (m.4).",
+    "Kiraya verenle ilişkili kişi olunmamalı, yer konut olarak kullanılmamalıdır (m.5).",
+    "Yalnız net kira desteklenir (m.7).",
+    "Yıllık destek, o ülkeye yapılan yıllık ihracatın yarısını geçemez (m.7).",
+    "Yurt dışı temsilcisi birimi başvuruda ve her destek yılının sonunda yerinde inceler (m.8).",
+    "Kapanma ve ortaklık değişikliği 1 ay, taşınma 3 ay içinde bildirilir (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Birimi yurt dışındaki şirket açtıysa Türkiye’deki şirketle bağı gösterilmelidir. Buna organik bağ denir; ortaklıkla kurulur ve destek ortaklık oranına göre hesaplanır."
+    },
+    {
+     "m": "7",
+     "p": "Süre, ülkedeki ilk birimin ilk ödemesiyle başlar. Arada başvuru yapılmaması süreyi durdurmaz."
+    },
+    {
+     "m": "9",
+     "p": "Taşınma süresinde bildirilirse yeni adres eskinin devamı sayılır; bildirilmezse yeni birim olur ve sayı sınırını etkiler."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bildirim süreleri",
+     "basliklar": [
+      "Olay",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Birimin kapanması",
+       "1 ay"
+      ],
+      [
+       "Organik bağın sona ermesi",
+       "1 ay"
+      ],
+      [
+       "Ortaklık yapısının değişmesi",
+       "1 ay"
+      ],
+      [
+       "Taşınan birimin eskinin devamı sayılması için",
+       "3 ay"
+      ]
+     ]
+    },
+    {
+     "ad": "İlave destek puanı",
+     "basliklar": [
+      "Durum",
+      "Puan"
+     ],
+     "satirlar": [
+      [
+       "Hedef ülke",
+       "20"
+      ],
+      [
+       "Hedef ülkede hedef sektör",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "Türkiye’de üretilen ürünlerin pazarlanması gerekir",
+     "anlam": "Temel şart."
+    },
+    {
+     "m": "7",
+     "f": "5",
+     "alinti": "ilgili ülkeye yapılan yıllık ihracatının yarısından fazla olamaz",
+     "anlam": "Tavan."
+    },
+    {
+     "m": "4",
+     "f": "4",
+     "alinti": "en az 1 yıl önce kurulmuş olması gerekir",
+     "anlam": "Kuruluş."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "ödeme belgesi tarihinden itibaren 6 ay içerisinde",
+     "anlam": "Başvuru."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "birimkira-birim-k1",
+     "deste": "sure",
+     "on": "Kira desteği ülke başına kaç yıldır?",
+     "arka": "4 yıl",
+     "m": "7"
+    },
+    {
+     "id": "birimkira-birim-k2",
+     "deste": "sure",
+     "on": "Başvuru süresi nedir?",
+     "arka": "Ödeme belgesinden sonra 6 ay",
+     "m": "10"
+    },
+    {
+     "id": "birimkira-birim-k3",
+     "deste": "makam",
+     "on": "Birimi yerinde kim inceler?",
+     "arka": "Bakanlık yurt dışı temsilcisi",
+     "m": "8"
+    },
+    {
+     "id": "birimkira-birim-k4",
+     "deste": "kavram",
+     "on": "Hangi kira desteklenir?",
+     "arka": "Net kira",
+     "m": "7"
+    },
+    {
+     "id": "birimkira-birim-k5",
+     "deste": "sure",
+     "on": "Kapanan birim ne zaman bildirilir?",
+     "arka": "1 ay içinde",
+     "m": "9"
+    },
+    {
+     "id": "birimkira-birim-k6",
+     "deste": "sayi",
+     "on": "Hedef ülke için kaç puan eklenir?",
+     "arka": "20",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu birim desteklenir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Birimde Türkiye’de üretilen ürün mü pazarlanıyor?",
+      "secenek": [
+       [
+        "Hayır",
+        "x"
+       ],
+       [
+        "Evet",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Kiraya veren ilişkili kişi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Şirket en az 1 yıllık mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "x"
+       ],
+       [
+        "Evet",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Yerinde inceleme olumluysa desteklenebilir.",
+      "m": "8"
+     },
+     "x": {
+      "sonuc": "Desteklenmez.",
+      "m": "5"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "1 yaşında şirket, 4 yıl destek, 6 ay başvuru."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kapandıysa bir ay, taşındıysa üç ay."
+    }
+   ],
+   "tuzak": [
+    "Destek süresi her birim için değil ülke için işler.",
+    "Yurt içinde fason üretilen yabancı markalı ürünün birimi desteklenmez.",
+    "Aidat ve işletme gideri net kiraya girmez."
+   ]
+  }
+ ]
+}

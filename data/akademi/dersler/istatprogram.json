@@ -1,0 +1,528 @@
+{
+ "id": "istatprogram",
+ "ad": "Resmî İstatistik Programı Hazırlama ve Uygulama Yönetmeliği",
+ "kisa": "Resmî İstatistik Programı",
+ "belge": "7.5.40075",
+ "aciklama": "Beş yıllık Programın hazırlanması, çalışma grupları, izleme, veri yayımlama takvimi ve uluslararası veri gönderimi.",
+ "konular": [
+  {
+   "id": "hazirlama",
+   "ad": "Programın hazırlanması ve çalışma grupları",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "amac": "Resmî istatistiğin ne olduğunu, Programı kimin hazırladığını ve nasıl yürürlüğe girdiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Resmî istatistik nedir?",
+     "m": [
+      "4",
+      "7"
+     ],
+     "p": [
+      "TÜİK'in ya da Programda görevli kurumların derlediği verinin işlenmesiyle elde edilen bilgidir. Belirleyici olan, konunun ve üreten kurumun Programda yer almasıdır.",
+      "Kurumun Program dışındaki çalışması ve özel kişilerin araştırmaları bu adı taşıyamaz."
+     ],
+     "ornek": "Bir odanın üyelerine yaptığı anket Programda yoksa, sonucu “resmî istatistik” diye yayımlanamaz."
+    },
+    {
+     "b": "Programın içeriği",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Programda her istatistiğin amacı, kapsamı, yöntemi, sıklığı, iş planı ve sorumlu kurumu yazılıdır. Görevler Program yürürlüğe girince başlar ve beş yıl sürer.",
+      "Araştırmayı sözleşmeyle üçüncü kişiye yaptıran kurum, onun da istatistik ilkelerine uymasını sağlar."
+     ]
+    },
+    {
+     "b": "Çalışma grupları",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Üretimden sorumlu kurumların temsilcileri çalışma grubunda buluşur. Grup, yazılı teklif üzerine Konsey Başkanının onayıyla kurulur.",
+      "Katılım en az daire başkanı düzeyinde olur. Üyeler gizlilik sözleşmesi ve etik taahhütname imzalar."
+     ],
+     "dikkat": "Grup başkanı seçimle gelmez; TÜİK'in ilgili Daire Başkanıdır."
+    },
+    {
+     "b": "Raporlama ve sorumluluk",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Grup ocakta yıllık toplantı takvimini gönderir. Toplantı raporunu bir ay içinde, yıllık ilerleme raporunu izleyen yılın ocak ayı sonuna kadar sunar. Grup başkanı Konsey Başkanına karşı sorumludur."
+     ],
+     "ornek": "10 Mayıs'ta yapılan toplantının raporu en geç 10 Haziran'da sunulmuş olmalıdır."
+    },
+    {
+     "b": "Taslaktan yürürlüğe",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Hazırlık Konsey Başkanının onayıyla başlar. Taslak kurumların görüşü alındıktan sonra Konseye gelir; orada oy çokluğuyla karara bağlanır ve istişari görüşle Cumhurbaşkanlığına sunulur.",
+      "Program Cumhurbaşkanı Kararıyla Resmî Gazete'de yayımlanır ve ilgili yılın başında yürürlüğe girer."
+     ],
+     "dikkat": "Konsey toplanamazsa üyelerin görüşü resmî yazıyla istenir."
+    }
+   ],
+   "temel": [
+    "Program beş yıllık dönem için hazırlanır.",
+    "Hazırlığı TÜİK Başkanlığı koordine eder, çalışma grupları yürütür.",
+    "Programda yer almayan çalışma resmî istatistik sayılmaz."
+   ],
+   "sinav": [
+    "Taslağı çalışma grupları hazırlar, Konsey görüşünü verir, Program Cumhurbaşkanı Kararıyla yürürlüğe girer (m.11, m.12).",
+    "Çalışma grubu Konsey Başkanının onayıyla kurulur (m.9).",
+    "Grup başkanı, üretimde en fazla ağırlığa sahip olan Başkanlık Daire Başkanıdır (m.9).",
+    "Üretilen istatistik için yılda en az bir, planlanan için en az üç toplantı yapılır (m.9).",
+    "Toplantı raporu en geç bir ay içinde sunulur (m.10).",
+    "Kurumlar görev alanlarındaki veriyi istenince Başkanlığa verir (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Özel bir şirketin anketi ne kadar özenli olursa olsun, resmî istatistik kabul edilmez. Ölçüt kalite değil, Programda yer almaktır."
+    },
+    {
+     "m": "11",
+     "p": "Konsey oy çokluğuyla karar alsa da görüşü istişaridir. Programı yürürlüğe koyan Cumhurbaşkanı Kararıdır."
+    },
+    {
+     "m": "9",
+     "p": "Planlanan istatistikte henüz yöntem ve kaynak belli değildir. Bu yüzden daha sık toplantı istenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Toplantı sayısı",
+     "basliklar": [
+      "İstatistiğin durumu",
+      "Yılda en az"
+     ],
+     "satirlar": [
+      [
+       "Üretiliyor",
+       "Bir toplantı"
+      ],
+      [
+       "Üretilmesi planlanıyor",
+       "Üç toplantı"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "Aşama",
+      "Görevli"
+     ],
+     "satirlar": [
+      [
+       "Koordinasyon",
+       "TÜİK Başkanlığı"
+      ],
+      [
+       "Taslağın hazırlanması",
+       "Çalışma grupları"
+      ],
+      [
+       "İstişari görüş",
+       "İstatistik Konseyi"
+      ],
+      [
+       "Yürürlüğe koyma",
+       "Cumhurbaşkanı Kararı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "beş yıllık Program dönemi boyunca devam eder",
+     "anlam": "Dönem."
+    },
+    {
+     "m": "7",
+     "f": "6",
+     "alinti": "resmî istatistik olarak kabul edilmez",
+     "anlam": "Program dışı çalışma."
+    },
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "Konsey Başkanının onayı ile kurulur",
+     "anlam": "Çalışma grubu."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "Cumhurbaşkanı Kararı ile Resmî Gazete’de yayımlandıktan sonra",
+     "anlam": "Yürürlük."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "istatprogram-hazirlama-k1",
+     "deste": "sure",
+     "on": "Program kaç yıllık dönem için hazırlanır?",
+     "arka": "Beş yıl",
+     "m": "11"
+    },
+    {
+     "id": "istatprogram-hazirlama-k2",
+     "deste": "makam",
+     "on": "Çalışma grubu kimin onayıyla kurulur?",
+     "arka": "Konsey Başkanının",
+     "m": "9"
+    },
+    {
+     "id": "istatprogram-hazirlama-k3",
+     "deste": "makam",
+     "on": "Konsey Başkanı kimdir?",
+     "arka": "Türkiye İstatistik Kurumu Başkanı",
+     "m": "4"
+    },
+    {
+     "id": "istatprogram-hazirlama-k4",
+     "deste": "sayi",
+     "on": "Planlanan istatistik için yılda en az kaç toplantı yapılır?",
+     "arka": "Üç",
+     "m": "9"
+    },
+    {
+     "id": "istatprogram-hazirlama-k5",
+     "deste": "sure",
+     "on": "Toplantı raporu en geç ne zaman sunulur?",
+     "arka": "Bir ay içinde",
+     "m": "10"
+    },
+    {
+     "id": "istatprogram-hazirlama-k6",
+     "deste": "makam",
+     "on": "Programın yürütülmesinden kim sorumludur?",
+     "arka": "TÜİK Başkanlığı",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Programın yolu",
+    "adimlar": [
+     {
+      "ad": "Başlangıç",
+      "ayrinti": "Konsey Başkanının onayı"
+     },
+     {
+      "ad": "Taslak",
+      "ayrinti": "Çalışma grupları hazırlar"
+     },
+     {
+      "ad": "Görüş",
+      "ayrinti": "Kurumlar ve Konsey"
+     },
+     {
+      "ad": "Sunuş",
+      "ayrinti": "Cumhurbaşkanlığına"
+     },
+     {
+      "ad": "Yürürlük",
+      "ayrinti": "Karar Resmî Gazete’de yayımlanır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Üretilene bir, planlanana üç toplantı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Grup hazırlar, Konsey görüş verir, Karar yürütür."
+    }
+   ],
+   "tuzak": [
+    "Kurumun kendi derlediği her sayı resmî istatistik sanılır; Programda yer alması gerekir.",
+    "Konseyin kararı Programı kendiliğinden yürürlüğe koymaz.",
+    "“Başkanlık” bu Yönetmelikte Cumhurbaşkanlığı değil, TÜİK Başkanlığıdır."
+   ]
+  },
+  {
+   "id": "takvim",
+   "ad": "İzleme, değişiklik ve veri yayımlama takvimi",
+   "dk": 30,
+   "maddeler": [
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19"
+   ],
+   "amac": "Programla ilgili yıllık tarihleri ve UVYT, UVGS, RİPİZ kısaltmalarını ayırmak.",
+   "anlatim": [
+    {
+     "b": "İzleme",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Başkanlık her yıl izleme raporu hazırlar, Konseye sunar ve kamuoyuna duyurur. Rapor martta hazırlanır ve bir önceki yılı değerlendirir. Kurumların taahhüdüne uyup uymadığı UVYT üzerinden günlük izlenir."
+     ]
+    },
+    {
+     "b": "Programda değişiklik",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Kurum gerekçeli talebini en geç 15 Eylül'e kadar gönderir. Değişiklik Cumhurbaşkanı Kararıyla yapılır.",
+      "Konu ekleme, konu çıkarma ve sorumlu kurum değişikliği dışındaki ayrıntılar ile mevzuat ya da idari yapı değişikliğinin zorunlu kıldığı güncellemeleri Başkanlık karara bağlar."
+     ],
+     "ornek": "Bir kurumun adı kanunla değişmişse, bu güncelleme için kurum Başkanlığa başvurur."
+    },
+    {
+     "b": "Ulusal Veri Yayımlama Takvimi",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Takvim, istatistiği hangi kurumun ne zaman ve nasıl yayımlayacağını gösterir. Bilgi kasım sonuna kadar toplanır, takvim aralıkta açıklanır.",
+      "Kurum kendi sitesinde takvime bağlantı verir. Veriler meta verileriyle birlikte, kolay erişilecek biçimde sunulur."
+     ],
+     "ornek": "Yayım günü çarşamba ise, araya tatil girmediğinde değişiklik en geç pazartesi bildirilir.",
+     "dikkat": "Bildirimin gerekçeli olması da gerekir."
+    },
+    {
+     "b": "Uluslararası veri gönderimi",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Koordinasyonu Başkanlık sağlar. Uluslararası kuruluş kendi platformunu zorunlu kılmamışsa veri UVGS ile gönderilir. Zorunlu kılmışsa UVGS'de kayıt oluşturulur.",
+      "Gelecek yılın gönderim planı her aralıkta bildirilir."
+     ]
+    },
+    {
+     "b": "Kalite, platform ve gizlilik",
+     "m": [
+      "15",
+      "18",
+      "19"
+     ],
+     "p": [
+      "Kalite logosu, Programdaki istatistiğin ulusal kalite ilkelerine uygun bulunduğunu gösterir. Toplantı takvimi, tutanak ve üye bilgileri RİPİZ'de güncel tutulur.",
+      "Üretimde görev alan herkes gizli veriler için 5429 sayılı Kanuna bağlıdır; kişisel verilerde 6698 sayılı Kanun da gözetilir."
+     ]
+    }
+   ],
+   "temel": [
+    "UVYT hangi verinin ne zaman yayımlanacağını gösterir.",
+    "UVGS yurt dışına giden verinin düzenlenmesi ve izlenmesi içindir.",
+    "RİPİZ bütün koordinasyonun yürüdüğü platformdur."
+   ],
+   "sinav": [
+    "Yıllık izleme raporu mart ayında, önceki yıl için hazırlanır (m.13).",
+    "Değişiklik talebi en geç 15 Eylül'e kadar gönderilir (m.14).",
+    "Takvim bilgisi kasım ayının sonuna kadar iletilir, takvim aralıkta açıklanır (m.16).",
+    "Yayım tarihi değişecekse en geç iki iş günü önce, gerekçesiyle bildirilir (m.16).",
+    "Sonraki yılın uluslararası veri gönderim planı aralıkta bildirilir (m.17).",
+    "Program değişikliği Cumhurbaşkanı Kararıyla yapılır (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "16",
+     "p": "Yayım tarihinin önceden bilinmesi, verinin herkese aynı anda ulaşmasını ve kimsenin önceden yararlanmamasını sağlar."
+    },
+    {
+     "m": "14",
+     "p": "Konu eklemek ya da sorumlu kurumu değiştirmek ayrıntı değildir. Ayrıntı değişikliklerini Başkanlık karara bağlayabilir."
+    },
+    {
+     "m": "17",
+     "p": "Uluslararası kuruluş kendi platformunu zorunlu kılmışsa gönderim oradan yapılır, UVGS'de yalnız kayıt oluşturulur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yıl içindeki tarihler",
+     "basliklar": [
+      "Zaman",
+      "İş"
+     ],
+     "satirlar": [
+      [
+       "Ocak",
+       "Çalışma gruplarının toplantı takvimi ve ilerleme raporu"
+      ],
+      [
+       "Mart",
+       "Yıllık izleme raporu"
+      ],
+      [
+       "15 Eylül",
+       "Program değişikliği talebinin son günü"
+      ],
+      [
+       "Kasım sonu",
+       "UVYT bilgisinin iletilmesi"
+      ],
+      [
+       "Aralık",
+       "UVYT'nin kamuoyuna açıklanması"
+      ]
+     ]
+    },
+    {
+     "ad": "Üç kısaltma",
+     "basliklar": [
+      "Kısaltma",
+      "İşi"
+     ],
+     "satirlar": [
+      [
+       "UVYT",
+       "Verinin yayımlanacağı günü göstermek"
+      ],
+      [
+       "UVGS",
+       "Uluslararası kuruluşlara veri gönderimini izlemek"
+      ],
+      [
+       "RİPİZ",
+       "Program koordinasyonu, izleme ve takip"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "en geç ilgili yılın 15 Eylül tarihine kadar",
+     "anlam": "Değişiklik talebi."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "her yıl kasım ayının sonuna kadar",
+     "anlam": "Takvim bilgisi."
+    },
+    {
+     "m": "16",
+     "f": "8",
+     "alinti": "en geç iki iş günü önce",
+     "anlam": "Yayım tarihi değişikliği."
+    },
+    {
+     "m": "16",
+     "f": "9",
+     "alinti": "bir önceki yılın aralık ayında kamuoyuna açıklanır",
+     "anlam": "Takvimin ilanı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "istatprogram-takvim-k1",
+     "deste": "sure",
+     "on": "Değişiklik talebi en geç hangi gün gönderilir?",
+     "arka": "15 Eylül",
+     "m": "14"
+    },
+    {
+     "id": "istatprogram-takvim-k2",
+     "deste": "sure",
+     "on": "Yayım tarihi değişikliği en geç ne zaman bildirilir?",
+     "arka": "İki iş günü önce",
+     "m": "16"
+    },
+    {
+     "id": "istatprogram-takvim-k3",
+     "deste": "sure",
+     "on": "UVYT ne zaman açıklanır?",
+     "arka": "Bir önceki yılın aralık ayında",
+     "m": "16"
+    },
+    {
+     "id": "istatprogram-takvim-k4",
+     "deste": "sure",
+     "on": "Yıllık izleme raporu hangi ay hazırlanır?",
+     "arka": "Mart",
+     "m": "13"
+    },
+    {
+     "id": "istatprogram-takvim-k5",
+     "deste": "kavram",
+     "on": "UVGS neyi izler?",
+     "arka": "Uluslararası kuruluşlara veri gönderimini",
+     "m": "17"
+    },
+    {
+     "id": "istatprogram-takvim-k6",
+     "deste": "kavram",
+     "on": "Kalite logosu hangi istatistikler için değerlendirilir?",
+     "arka": "Programda yer alan resmî istatistikler",
+     "m": "15"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Programın bir yılı",
+    "olaylar": [
+     {
+      "ad": "Ocak",
+      "ayrinti": "Toplantı takvimi, ilerleme raporu"
+     },
+     {
+      "ad": "Mart",
+      "ayrinti": "İzleme raporu"
+     },
+     {
+      "ad": "15 Eylül",
+      "ayrinti": "Değişiklik talebi"
+     },
+     {
+      "ad": "Kasım sonu",
+      "ayrinti": "Takvim bilgisi"
+     },
+     {
+      "ad": "Aralık",
+      "ayrinti": "Takvimin açıklanması"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Mart izler, eylül değiştirir, kasım bildirir, aralık açıklar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Y yayım, G gönderim."
+    }
+   ],
+   "tuzak": [
+    "UVYT ile UVGS karıştırılır: biri yayım takvimi, öbürü gönderim sistemidir.",
+    "Takvimi açıklama ayı ile bilgiyi iletme ayı ayrıdır.",
+    "Yayım tarihi değişikliğinde iki gün değil, iki iş günü aranır."
+   ]
+  }
+ ]
+}

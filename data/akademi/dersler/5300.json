@@ -1,0 +1,562 @@
+{
+ "id": "5300",
+ "ad": "5300 sayılı Tarım Ürünleri Lisanslı Depoculuk Kanunu",
+ "kisa": "Lisanslı Depoculuk",
+ "belge": "1.5.5300",
+ "aciklama": "Lisanslı depo, ürün senedi, teminat, Tazmin Fonu ve yaptırımlar.",
+ "konular": [
+  {
+   "id": "depo",
+   "ad": "Lisanslı depo ve ürün senedi",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "8",
+    "13",
+    "15",
+    "17",
+    "20",
+    "21",
+    "23"
+   ],
+   "amac": "Lisanslı deponun nasıl kurulduğunu, ürün senedinin ne işe yaradığını ve ürünün geri verilmesini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Sistem ne işe yarar?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Hasat zamanı herkes aynı anda satarsa fiyat düşer. Lisanslı depo, ürünü bekletip senediyle satma ya da kredi alma imkânı verir.",
+      "Ürün depoda durur, el değiştiren senettir."
+     ],
+     "ornek": "Çiftçi temmuzda buğdayını depoya bırakır, senedini kasımda borsada satar. Buğday yerinden oynamamıştır."
+    },
+    {
+     "b": "Kim depo işletebilir?",
+     "m": [
+      "4",
+      "5",
+      "8",
+      "13"
+     ],
+     "p": [
+      "Yalnız anonim şirket. Önce kuruluş izni, şartlar tamamlanınca faaliyet izni alınır.",
+      "Kapasitenin ürün değerinin en az yüzde on beşi kadar teminat verilir. Lisans üç yıllıktır, uzatılabilir ama devredilemez."
+     ],
+     "ornek": "Kapasitesi 100 milyon liralık ürüne denk gelen depo en az 15 milyon lira teminat gösterir."
+    },
+    {
+     "b": "Ürün senedi",
+     "m": [
+      "15",
+      "17"
+     ],
+     "p": [
+      "Senet, ürünün aynı miktar, cins, sınıf ve kalitede geri verileceğinin güvencesidir. Elektronik ortamda da oluşturulabilir.",
+      "Aynı ürün için ikinci senet düzenlenemez. Senet kaybolursa mahkeme kararıyla yenisi verilir."
+     ],
+     "dikkat": "Teslim satış sayılmaz; hukuken saklamadır."
+    },
+    {
+     "b": "Haciz ve karıştırma",
+     "m": [
+      "17",
+      "20"
+     ],
+     "p": [
+      "Ürünü senede bağlanmış kişinin alacaklısı, deposundaki ürünü değil senedi haczettirir. Böylece senedi alan üçüncü kişi güvende olur.",
+      "Depo aynı tür, sınıf ve derecedeki ürünleri karıştırabilir. Küçük kalite farkı prim ve indirim tarifesiyle dengelenir."
+     ]
+    },
+    {
+     "b": "Ürünün geri alınması",
+     "m": [
+      "21",
+      "23"
+     ],
+     "p": [
+      "Sahibi isteyince ürün gecikmeden verilir, senet geri alınıp iptal edilir. Ücret ödenmediyse depo ürünü alıkoyabilir.",
+      "Azami süre dolmadan en az otuz gün önce sahibine yazılı haber verilir. Yine alınmazsa depo ürünü satabilir, kalan parayı yedi iş gününde öder."
+     ],
+     "ornek": "100 tonluk senedi olan kişi 40 ton isterse eski senet iptal edilir, 60 ton için yeni senet düzenlenir."
+    }
+   ],
+   "temel": [
+    "Çiftçi ya da tüccar ürününü lisanslı depoya bırakır, karşılığında ürün senedi alır.",
+    "Senet ürünün mülkiyetini temsil eder; satılabilir ve rehin verilebilir.",
+    "Depoya bırakmak satış değildir, ürün sahibinin malı kalır."
+   ],
+   "sinav": [
+    "Lisanslı depo işletmesi anonim şirket olur (m.4).",
+    "Teminat, kapasitenin ürün rayiç bedelinin yüzde on beşinden az olamaz (m.5).",
+    "Lisans üç yıl geçerlidir ve devredilemez (m.8, 13).",
+    "Aynı ürün için ikinci bir senet düzenlenemez (m.17).",
+    "Ürün ancak senedin haczi yoluyla haczedilir (m.17).",
+    "Kayıt ve belgeler on yıl saklanır (m.23)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Kuruluş izni ile faaliyet izni ayrıdır. Şirket kurulmuş olsa da faaliyet izni almadan ürün kabul edemez."
+    },
+    {
+     "m": "15",
+     "p": "Teslim satış değil vedia, yani saklama sözleşmesidir. Ürün aynı miktar, cins, sınıf ve kalitede geri verilir."
+    },
+    {
+     "m": "17",
+     "p": "Alacaklı depodaki buğdayı değil, onu temsil eden senedi haczettirir."
+    },
+    {
+     "m": "21",
+     "p": "Kısmi teslimde eski senet iptal edilir, kalan ürün için yeni senet düzenlenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim kimdir?",
+     "basliklar": [
+      "Terim",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "Mudi",
+       "Ürününü depoya bırakan ya da senedi elinde bulunduran kişi"
+      ],
+      [
+       "Yetkili sınıflandırıcı",
+       "Ürünü analiz edip sınıfını belirleyen laboratuvarı işleten"
+      ],
+      [
+       "Ürün senedi",
+       "Mülkiyeti temsil eden kıymetli evrak"
+      ],
+      [
+       "Borsa",
+       "Senedin alınıp satıldığı yer"
+      ]
+     ]
+    },
+    {
+     "ad": "Sayılar",
+     "basliklar": [
+      "Konu",
+      "Sayı"
+     ],
+     "satirlar": [
+      [
+       "Lisans süresi",
+       "3 yıl"
+      ],
+      [
+       "En az teminat",
+       "Yüzde 15"
+      ],
+      [
+       "Kayıt saklama",
+       "10 yıl"
+      ],
+      [
+       "Süre dolmadan haber verme",
+       "En az 30 gün önce"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "Bakanlıkça verilecek izinle anonim şirket şeklinde kurulur",
+     "anlam": "Kuruluş."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "ürün rayiç bedelinin %15’inden az olmamak üzere",
+     "anlam": "Teminat."
+    },
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "bu teslim satış değil vedia anlamındadır",
+     "anlam": "Teslimin niteliği."
+    },
+    {
+     "m": "17",
+     "f": "3",
+     "alinti": "ancak ürün senedinin haczi suretiyle yapılır",
+     "anlam": "Haciz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5300-depo-k1",
+     "deste": "kavram",
+     "on": "Ürün senedi neyi temsil eder?",
+     "arka": "Ürünün mülkiyetini",
+     "m": "3"
+    },
+    {
+     "id": "5300-depo-k2",
+     "deste": "kavram",
+     "on": "Mudi kimdir?",
+     "arka": "Ürününü depoya bırakan ya da senedi elinde bulunduran kişi",
+     "m": "3"
+    },
+    {
+     "id": "5300-depo-k3",
+     "deste": "sure",
+     "on": "Lisans kaç yıl geçerlidir?",
+     "arka": "Üç",
+     "m": "13"
+    },
+    {
+     "id": "5300-depo-k4",
+     "deste": "oran",
+     "on": "Teminat en az ne kadardır?",
+     "arka": "Yüzde on beş",
+     "m": "5"
+    },
+    {
+     "id": "5300-depo-k5",
+     "deste": "sure",
+     "on": "Kayıtlar kaç yıl saklanır?",
+     "arka": "On yıl",
+     "m": "23"
+    },
+    {
+     "id": "5300-depo-k6",
+     "deste": "kavram",
+     "on": "Depoya teslim satış mıdır?",
+     "arka": "Hayır, saklamadır",
+     "m": "15"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Buğdayın depodaki yolu",
+    "adimlar": [
+     {
+      "ad": "Analiz",
+      "sure": "",
+      "ayrinti": "Yetkili sınıflandırıcı sınıfını belirler (m.12)."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "",
+      "ayrinti": "Satış değil, saklamadır (m.15)."
+     },
+     {
+      "ad": "Ürün senedi",
+      "sure": "",
+      "ayrinti": "Mülkiyeti temsil eder (m.3)."
+     },
+     {
+      "ad": "Borsa",
+      "sure": "",
+      "ayrinti": "Senet alınıp satılır (m.22)."
+     },
+     {
+      "ad": "Geri alma",
+      "sure": "",
+      "ayrinti": "Senet geri verilir ve iptal edilir (m.21)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Buğday depoda durur, senet gezer."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 yıl lisans, 15 teminat, 10 yıl kayıt."
+    }
+   ],
+   "tuzak": [
+    "Ürün senedi borç senedi değildir, malı temsil eder.",
+    "Lisans tüm şubeleri kapsar ama başkasına devredilemez."
+   ]
+  },
+  {
+   "id": "zarar",
+   "ad": "Zarar, denetim ve yaptırımlar",
+   "dk": 25,
+   "maddeler": [
+    "6",
+    "7",
+    "18",
+    "24",
+    "25",
+    "27",
+    "28",
+    "29",
+    "32",
+    "33",
+    "34"
+   ],
+   "amac": "Ürün sahibinin zararının nasıl karşılandığını ve Bakanlığın yetkilerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Güvencelerin sırası",
+     "m": [
+      "6",
+      "25"
+     ],
+     "p": [
+      "Yangın gibi sigortalı bir hasarda sigorta öder. Depo yükümlülüğünü yerine getirmediyse zarar gören önce işletmeye başvurur.",
+      "İşletme yedi iş gününde ödemezse konu Bakanlığa ve borsaya gider. Rapora rağmen ödenmezse Fon önce nakit teminatı kullanır, yetmezse kendisi öder."
+     ]
+    },
+    {
+     "b": "Tazmin Fonu",
+     "m": [
+      "24"
+     ],
+     "p": [
+      "Tüzel kişiliği olan ayrı bir fondur. Yönetimi beş kişidir: Bakanlıktan iki, depolardan, borsalardan ve üreticilerden birer temsilci.",
+      "Geliri genel bütçeye ya da başka fona aktarılamaz."
+     ]
+    },
+    {
+     "b": "Ayrım yasağı",
+     "m": [
+      "32",
+      "33",
+      "18"
+     ],
+     "p": [
+      "Depo, şartları uyan herkesin ürününü almak zorundadır. Dolu olması, ürünün zararlı ya da elverişsiz olması dışında geri çeviremez.",
+      "Bırakılan ürünü sahibinin izni olmadan satamaz, rehin veremez, niteliğini değiştiremez."
+     ],
+     "ornek": "Deposunda yer olduğu hâlde rakip tüccarın fındığını almayan işletme bu yasağı çiğnemiş olur."
+    },
+    {
+     "b": "Askı ve iptal",
+     "m": [
+      "27",
+      "28"
+     ],
+     "p": [
+      "Bakanlık önce uyarır, süre verir. Eksiklik giderilmezse faaliyeti durdurabilir ya da lisansı en çok bir yıl askıya alabilir; yine düzelmezse iptal eder.",
+      "Askıdaki depo ürünleri korumayı sürdürür, ama yeni ürün alamaz ve o günler için kira isteyemez."
+     ],
+     "dikkat": "Depo hizmetine son verilecekse sahiplerine bildirimden sonra otuz gün geçmelidir."
+    },
+    {
+     "b": "Kişisel sorumluluk",
+     "m": [
+      "7",
+      "34"
+     ],
+     "p": [
+      "Kaçakçılık, dolandırıcılık ya da sahtecilik gibi suçlardan hapis cezası alanlar depo işletemez, ortak ve yönetici olamaz.",
+      "Yönetici ve personel, depo işlemleriyle ilgili suçlarda kamu görevlisi gibi cezalandırılır; düzenledikleri evrak resmî evrak sayılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Ürün sahibini üç güvence korur: sigorta, teminat ve Tazmin Fonu.",
+    "Depo, ürün kabulünde kişiler arasında ayrım yapamaz.",
+    "Bakanlık denetler, lisansı askıya alabilir ya da iptal edebilir."
+   ],
+   "sinav": [
+    "Fon yönetimi beş kişidir (m.24).",
+    "Zarar gören önce depo işletmesine başvurur; işletmenin yedi iş günü vardır (m.25).",
+    "Önce nakit teminat çözülür, yetmezse Fon öder (m.25).",
+    "Lisans en çok bir yıl askıya alınabilir (m.27).",
+    "İsteği dışında lisansı iptal edilen üç yıl depo işletemez (m.7).",
+    "Yönetici ve personel, işledikleri belirli suçlarda kamu görevlisi sayılır (m.34)."
+   ],
+   "analiz": [
+    {
+     "m": "25",
+     "p": "Fon ilk kapı değildir; sigorta, işletme ve teminat ondan önce gelir."
+    },
+    {
+     "m": "28",
+     "p": "Askıdaki depo çalışmayı bırakmaz, ama yeni ürün alamaz ve kira ücreti isteyemez."
+    },
+    {
+     "m": "32",
+     "p": "Ayrım yasağının üç istisnası vardır: depo doluysa, ürün zararlıysa ya da depolanmaya elverişsizse."
+    },
+    {
+     "m": "33",
+     "p": "İşletme, sahibinin izni olmadan ürünü satamaz ve rehin veremez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kabul etmeme nedenleri",
+     "basliklar": [
+      "Neden",
+      "Geçerli mi?"
+     ],
+     "satirlar": [
+      [
+       "Depo doludur",
+       "Evet"
+      ],
+      [
+       "Ürün öbür ürünlere zarar verir",
+       "Evet"
+      ],
+      [
+       "Ürün depolanmaya elverişsizdir",
+       "Evet"
+      ],
+      [
+       "Sahibi rakip bir firmadır",
+       "Hayır"
+      ]
+     ]
+    },
+    {
+     "ad": "Lisans askıdayken",
+     "basliklar": [
+      "İş",
+      "Yapılabilir mi?"
+     ],
+     "satirlar": [
+      [
+       "Eldeki ürünleri korumak ve teslim etmek",
+       "Evet"
+      ],
+      [
+       "Yeni ürün kabul etmek",
+       "Hayır"
+      ],
+      [
+       "Depo kira ücreti istemek",
+       "Hayır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "28",
+     "f": "1",
+     "alinti": "askıda kalınan günler için depo kira ücreti talep edemez",
+     "anlam": "Askı."
+    },
+    {
+     "m": "25",
+     "f": "1",
+     "alinti": "yedi iş günü içinde zararın tazmin edilmemesi",
+     "anlam": "İlk süre."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "üç yıl süreyle lisanslı depo işletemezler",
+     "anlam": "Yasak süresi."
+    },
+    {
+     "m": "24",
+     "f": "2",
+     "alinti": "toplam beş kişiden oluşur",
+     "anlam": "Fon yönetimi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5300-zarar-k1",
+     "deste": "sayi",
+     "on": "Fon yönetimi kaç kişidir?",
+     "arka": "Beş",
+     "m": "24"
+    },
+    {
+     "id": "5300-zarar-k2",
+     "deste": "sure",
+     "on": "İşletmenin zararı karşılama süresi?",
+     "arka": "Yedi iş günü",
+     "m": "25"
+    },
+    {
+     "id": "5300-zarar-k3",
+     "deste": "sure",
+     "on": "Lisans en çok ne kadar askıda kalır?",
+     "arka": "Bir yıl",
+     "m": "27"
+    },
+    {
+     "id": "5300-zarar-k4",
+     "deste": "sure",
+     "on": "Lisansı iptal edilenin yasağı?",
+     "arka": "Üç yıl",
+     "m": "7"
+    },
+    {
+     "id": "5300-zarar-k5",
+     "deste": "kavram",
+     "on": "Askıdaki depo yeni ürün alabilir mi?",
+     "arka": "Hayır",
+     "m": "28"
+    },
+    {
+     "id": "5300-zarar-k6",
+     "deste": "kavram",
+     "on": "Fon ne zaman öder?",
+     "arka": "Nakit teminat zarara yetmeyince",
+     "m": "25"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Zararı kim karşılar?",
+    "adimlar": [
+     {
+      "ad": "Sigorta",
+      "sure": "",
+      "ayrinti": "Kapsamdaki hasarı öder (m.6)."
+     },
+     {
+      "ad": "İşletmeye başvuru",
+      "sure": "7 iş günü",
+      "ayrinti": "Ödeme ya da anlaşma beklenir (m.25)."
+     },
+     {
+      "ad": "Borsa ve Bakanlık",
+      "sure": "",
+      "ayrinti": "Anlaşma aranır, heyet inceler (m.25)."
+     },
+     {
+      "ad": "Nakit teminat",
+      "sure": "",
+      "ayrinti": "Fon teminatı çözüp öder (m.25)."
+     },
+     {
+      "ad": "Fon",
+      "sure": "",
+      "ayrinti": "Yetmeyen kısmı karşılar (m.25)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Sigorta, işletme, teminat, Fon: sırayla."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 üye, 7 iş günü, 1 yıl askı, 3 yıl yasak."
+    }
+   ],
+   "tuzak": [
+    "Askıya alma ile iptal ayrıdır; aykırılık sürede giderilmezse iptale gidilir.",
+    "Fonun geliri başka fona ya da genel bütçeye aktarılamaz."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,530 @@
+{
+ "id": "trafikyon",
+ "ad": "Karayolları Trafik Yönetmeliği (seçilmiş maddeler)",
+ "kisa": "Trafik Yönetmeliği",
+ "belge": "7.5.8182",
+ "aciklama": "Ticari araç sürücüsünün sürüş ve dinlenme süreleri, takograf, geçiş hakkı, takip mesafesi, durma, duraklama ve park.",
+ "konular": [
+  {
+   "id": "surus",
+   "ad": "Sürüş süresi, dinlenme ve takograf",
+   "dk": 30,
+   "maddeler": [
+    "98",
+    "99"
+   ],
+   "amac": "Ticari araç sürücüsünün ne kadar kullanıp ne kadar dinleneceğini ve takograf zorunluluğunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Kimler için?",
+     "m": [
+      "98"
+     ],
+     "p": [
+      "Yük taşıyan araçta azami ağırlık 3,5 tonu, yolcu aracında kapasite sürücü dahil dokuz kişiyi aşıyorsa ve taşıma ticariyse kural uygulanır. Yorgun sürücünün ağır araçla yola çıkması bu yüzden sınırlanır."
+     ]
+    },
+    {
+     "b": "Sürüş ve mola",
+     "m": [
+      "98"
+     ],
+     "p": [
+      "24 saatlik dilimde toplam sürüş 9 saati, aralıksız sürüş 4,5 saati aşamaz. 4,5 saatin sonunda sürücü dinlenmeye çekilmiyorsa en az 45 dakika mola verir.",
+      "Mola sürüş içine en az 15'er dakikalık parçalarla da dağıtılabilir. Molada başka iş yapılmaz."
+     ],
+     "ornek": "Sabah 06.00'da yola çıkan sürücü mola vermezse en geç 10.30'da durmalıdır. 45 dakika sonra, 11.15'te yeniden yola çıkabilir.",
+     "dikkat": "Mola günlük dinlenmeye eklenmez."
+    },
+    {
+     "b": "Günlük dinlenme",
+     "m": [
+      "98"
+     ],
+     "p": [
+      "Her 24 saatte 11 saat kesintisiz dinlenilir. Dinlenme iki ya da üç parçaya bölünürse biri en az 8 saat olur ve toplam 12 saate çıkar.",
+      "Haftada en çok üç kez 9 saate indirilebilir. Araçta iki sürücü varsa her 30 saatte her biri en az 8 saat dinlenir."
+     ]
+    },
+    {
+     "b": "Hafta tatili ve feribot",
+     "m": [
+      "98"
+     ],
+     "p": [
+      "En çok 6 gün sürüşten sonra en az 24 saatlik hafta tatili yapılır. Birbirini izleyen iki haftada toplam sürüş 90 saati aşamaz.",
+      "Araç feribota ya da trene binecekse dinlenme bir kez bölünebilir. İki bölümün arası, gümrük işlemleri dahil 1 saati aşamaz ve dinlenme 2 saat uzar."
+     ],
+     "ornek": "Ro-Ro ile gelen TIR sürücüsünün gemiden inip dinlenmeyi sürdüreceği yere varması, gümrük işlemiyle birlikte 1 saat içinde olmalıdır."
+    },
+    {
+     "b": "Takograf ve çalışma belgesi",
+     "m": [
+      "98",
+      "99"
+     ],
+     "p": [
+      "Takograf hız ve sürüş süresini kaydeder. Şehirler arası yük ve yolcu taşıyan otobüs, kamyon ve çekicide zorunludur; şehir içi taşımada ve resmî taşıtta aranmaz.",
+      "1984 ve öncesinde üretilen araç şehirler arası çalışıyorsa sürücü çalışma belgesi kullanılır. Kayıt araçta 1 ay, işyerinde 5 yıl saklanır."
+     ]
+    }
+   ],
+   "temel": [
+    "Kural, 3,5 tonu aşan ticari yük aracı ile sürücüsü dahil dokuz kişiyi aşan ticari yolcu aracının sürücüsü içindir.",
+    "24 saatte en çok 9, aralıksız en çok 4,5 saat araç kullanılır.",
+    "Takograf, şehirler arası taşıma yapan otobüs, kamyon ve çekicide zorunludur."
+   ],
+   "sinav": [
+    "4,5 saatin sonunda en az 45 dakika mola verilir; mola en az 15 dakikalık parçalara bölünebilir (m.98).",
+    "24 saatte 11 saat kesintisiz dinlenilir (m.98).",
+    "Dinlenme bölünürse biri en az 8 saat olur ve toplam 12 saate çıkar (m.98).",
+    "En çok 6 günlük sürüşten sonra en az 24 saat hafta tatili yapılır (m.98).",
+    "Birleşik iki haftada sürüş 90 saati aşamaz (m.98).",
+    "Takograf kaydı araçta 1 ay, işyerinde 5 yıl saklanır (m.98).",
+    "Resmî taşıtta takograf zorunluluğu aranmaz (m.99)."
+   ],
+   "analiz": [
+    {
+     "m": "98",
+     "p": "Mola günlük dinlenmeden sayılmaz. Feribotta geçen bekleme ise başka iş sayılmadığından mola değerini yitirmez."
+    },
+    {
+     "m": "98",
+     "p": "11 saatlik dinlenme haftada en çok üç kez 9 saate indirilebilir. Bu, kuralın kendisi değil istisnasıdır."
+    },
+    {
+     "m": "98",
+     "p": "Feribot ya da tren nedeniyle dinlenme bölünürse, gümrük işlemleri dahil iki bölümün arası 1 saati aşamaz ve süre 2 saat uzar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Günlük sürüş",
+       "En çok 9 saat"
+      ],
+      [
+       "Aralıksız sürüş",
+       "En çok 4,5 saat"
+      ],
+      [
+       "Mola",
+       "En az 45 dakika"
+      ],
+      [
+       "Günlük dinlenme",
+       "11 saat"
+      ],
+      [
+       "Hafta tatili",
+       "En az 24 saat"
+      ],
+      [
+       "İki haftalık sürüş",
+       "En çok 90 saat"
+      ]
+     ]
+    },
+    {
+     "ad": "Takograf gerekir mi?",
+     "basliklar": [
+      "Araç",
+      "Durum"
+     ],
+     "satirlar": [
+      [
+       "Şehirler arası otobüs, kamyon, çekici",
+       "Zorunlu"
+      ],
+      [
+       "Şehir içi otobüs, kamyon, çekici",
+       "Aranmaz"
+      ],
+      [
+       "Resmî taşıt",
+       "Aranmaz"
+      ],
+      [
+       "1984 ve öncesi araç, şehirler arası",
+       "Yerine sürücü çalışma belgesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "98",
+     "f": "",
+     "alinti": "toplam olarak 9 saatten ve devamlı olarak 4,5 saatten fazla araç sürmeleri yasaktır",
+     "anlam": "Sürüş sınırı."
+    },
+    {
+     "m": "98",
+     "f": "",
+     "alinti": "en az 45 dakika mola almaları mecburidir",
+     "anlam": "Mola."
+    },
+    {
+     "m": "98",
+     "f": "",
+     "alinti": "1 ay süreyle araçlarda, 5 yıl süreyle de işyerlerinde",
+     "anlam": "Kayıt saklama."
+    },
+    {
+     "m": "99",
+     "f": "",
+     "alinti": "resmi taşıt olarak tescil edilmiş ve edilecek olanlarda takoğraf cihazı bulundurma ve kullanma zorunluluğu aranmaz",
+     "anlam": "Resmî taşıt."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "trafikyon-surus-k1",
+     "deste": "sure",
+     "on": "24 saatte en çok kaç saat sürülür?",
+     "arka": "9 saat",
+     "m": "98"
+    },
+    {
+     "id": "trafikyon-surus-k2",
+     "deste": "sure",
+     "on": "Aralıksız en çok kaç saat sürülür?",
+     "arka": "4,5 saat",
+     "m": "98"
+    },
+    {
+     "id": "trafikyon-surus-k3",
+     "deste": "sure",
+     "on": "4,5 saatin sonunda mola ne kadardır?",
+     "arka": "En az 45 dakika",
+     "m": "98"
+    },
+    {
+     "id": "trafikyon-surus-k4",
+     "deste": "sure",
+     "on": "Günlük kesintisiz dinlenme kaç saattir?",
+     "arka": "11 saat",
+     "m": "98"
+    },
+    {
+     "id": "trafikyon-surus-k5",
+     "deste": "sure",
+     "on": "Takograf kaydı işyerinde kaç yıl saklanır?",
+     "arka": "5 yıl",
+     "m": "98"
+    },
+    {
+     "id": "trafikyon-surus-k6",
+     "deste": "kavram",
+     "on": "Resmî taşıtta takograf aranır mı?",
+     "arka": "Aranmaz",
+     "m": "99"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir sürüş günü",
+    "adimlar": [
+     {
+      "ad": "4,5 saat",
+      "ayrinti": "Aralıksız sürüşün sınırı"
+     },
+     {
+      "ad": "45 dakika",
+      "ayrinti": "Mola"
+     },
+     {
+      "ad": "4,5 saat",
+      "ayrinti": "Toplam 9 saate ulaşılır"
+     },
+     {
+      "ad": "11 saat",
+      "ayrinti": "Günlük dinlenme"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "4,5 sür, 45 dakika dur."
+    },
+    {
+     "tip": "sayı",
+     "metin": "1 ay araçta, 5 yıl işyerinde."
+    }
+   ],
+   "tuzak": [
+    "Mola ile günlük dinlenme aynı şey değildir.",
+    "Kural özel otomobil sürücüsü için değil, sayılan ticari araçlar içindir.",
+    "Dinlenme bölünürse toplam 11 değil 12 saattir."
+   ]
+  },
+  {
+   "id": "kural",
+   "ad": "Geçiş, mesafe, durma ve park",
+   "dk": 30,
+   "maddeler": [
+    "95",
+    "103",
+    "104",
+    "107",
+    "109",
+    "111",
+    "112",
+    "113",
+    "114"
+   ],
+   "amac": "Yolda geçiş önceliğini, takip mesafesini ve durma ile duraklamanın farkını bilmek.",
+   "anlatim": [
+    {
+     "b": "Neye önce uyulur?",
+     "m": [
+      "95"
+     ],
+     "p": [
+      "Görevlinin işareti, ışık, levha ve genel kural çelişirse sıra bu biçimde işler. Görevli o andaki durumu gördüğü için en öndedir."
+     ],
+     "ornek": "Işık yeşilken görevli dur işareti veriyorsa durulur."
+    },
+    {
+     "b": "Takip mesafesi",
+     "m": [
+      "107"
+     ],
+     "p": [
+      "En az mesafe, saatteki hızın yarısı kadar metredir. İki saniyede gidilen yol da ölçü alınabilir. Tehlikeli madde taşıyan araç yerleşim yeri dışında en az 50 metre bırakır."
+     ],
+     "ornek": "90 km/s hızla giden sürücü en az 45 metre bırakır."
+    },
+    {
+     "b": "Geçme",
+     "m": [
+      "103",
+      "104"
+     ],
+     "p": [
+      "Sürücü arkadan geçilmediğinden, öndekinin geçmeye hazırlanmadığından ve yolun yeterince boş olduğundan emin olur; işaret verip soldan geçer.",
+      "Görüşün yetmediği tepe üstü ve dönemeçte, yaya ve okul geçidine, kavşağa ve demir yolu geçidine yaklaşırken geçme yasaktır."
+     ],
+     "dikkat": "Sola dönmek için yavaşlayan aracın sağındaki şeritten geçilebilir."
+    },
+    {
+     "b": "Kavşakta geçiş hakkı",
+     "m": [
+      "109"
+     ],
+     "p": [
+      "Görevli, levha ve ışık yoksa tali yoldan çıkan ana yoldakine, dönel kavşağa gelen içeridekine, dönen doğru gidene yol verir.",
+      "Kollar arasında fark belirtilmemişse motorlu araçlardan soldaki, sağdan gelene yol verir. Işık yeşil olsa da kavşağın içinde kalacaksa sürücü kavşağa girmez."
+     ]
+    },
+    {
+     "b": "Durma, duraklama, park",
+     "m": [
+      "111",
+      "112",
+      "113",
+      "114"
+     ],
+     "p": [
+      "Kırmızı ışık, dur emri ya da arıza yüzünden durmak durmadır. Yolcu indirmek veya yük boşaltmak için kısa süre beklemek duraklamadır. Beklemenin beş dakikayı geçmesi park sayılır.",
+      "Yaya geçidinde, kavşak ve tünelde, otobüs durağında ve park etmiş aracın yol tarafında duraklanmaz."
+     ],
+     "ornek": "Dörtlüleri yakıp sekiz dakika arkadaşını bekleyen sürücü, motoru çalışsa da park etmiş sayılır."
+    }
+   ],
+   "temel": [
+    "Önce görevlinin işaretine, sonra ışığa, sonra levhaya uyulur.",
+    "Takip mesafesi, hızın yarısı kadar metredir.",
+    "Durma zorunluluktan, duraklama ve park ise istekle olur."
+   ],
+   "sinav": [
+    "Duraklama bekleme amaçlıysa en çok 5 dakikadır; aşılırsa park sayılır (m.112).",
+    "Aracın çalışır durumda olması ya da içinde insan bulunması parkı duraklamaya çevirmez (m.114).",
+    "Dönel kavşağa gelen, içerideki araca yol verir (m.109).",
+    "İşaretsiz ve eşit kollu kavşakta soldaki motorlu araç, sağdan gelene yol verir (m.109).",
+    "Tehlikeli madde taşıyan araç, yerleşim yeri dışında en az 50 metre geriden izler (m.107).",
+    "Geçme soldan yapılır; tepe üstünde, dönemeçte, yaya geçidine ve kavşağa yaklaşırken yasaktır (m.103, m.104)."
+   ],
+   "analiz": [
+    {
+     "m": "95",
+     "p": "Görevli geç diyorsa ışık kırmızı olsa da görevliye uyulur; çünkü öncelik sırası görevliyle başlar."
+    },
+    {
+     "m": "107",
+     "p": "Yarı hız kuralı ile iki saniye kuralı aynı ihtiyacı karşılar: sürücünün tepki ve fren süresi."
+    },
+    {
+     "m": "103",
+     "p": "Şerit değiştirmeden bir şeridin öbüründen hızlı akması geçme sayılmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Durma, duraklama, park",
+     "basliklar": [
+      "Kavram",
+      "Neden?",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Durma",
+       "Trafik zorunluluğu",
+       "Zorunluluk sürdükçe"
+      ],
+      [
+       "Duraklama",
+       "Yolcu, yük ya da kısa bekleme",
+       "Beklemede en çok 5 dakika"
+      ],
+      [
+       "Park",
+       "Uzun süreli bırakma",
+       "Sınır yok, yasak yer kuralları geçerli"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim yol verir?",
+     "basliklar": [
+      "Karşılaşma",
+      "Yol veren"
+     ],
+     "satirlar": [
+      [
+       "Tali yol ile ana yol",
+       "Tali yoldan çıkan"
+      ],
+      [
+       "Dönel kavşak",
+       "Kavşağa yeni gelen"
+      ],
+      [
+       "Dönen ile doğru giden",
+       "Dönen"
+      ],
+      [
+       "Eşit kollu kavşakta iki motorlu araç",
+       "Soldaki"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "107",
+     "f": "",
+     "alinti": "saatteki hızının en az yarısı kadar metredir",
+     "anlam": "Takip mesafesi."
+    },
+    {
+     "m": "112",
+     "f": "",
+     "alinti": "bunun süresi en çok 5 dakikadır",
+     "anlam": "Duraklama."
+    },
+    {
+     "m": "109",
+     "f": "",
+     "alinti": "Motorlu araçlardan soldaki, sağdan gelen araca",
+     "anlam": "Eşit kavşak."
+    },
+    {
+     "m": "114",
+     "f": "",
+     "alinti": "içinde insan bulunması parketme amacını değiştirmez",
+     "anlam": "Park."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "trafikyon-kural-k1",
+     "deste": "sure",
+     "on": "Bekleme amaçlı duraklama en çok kaç dakikadır?",
+     "arka": "5 dakika",
+     "m": "112"
+    },
+    {
+     "id": "trafikyon-kural-k2",
+     "deste": "sayi",
+     "on": "80 km/s hızla en az kaç metre takip mesafesi bırakılır?",
+     "arka": "40 metre",
+     "m": "107"
+    },
+    {
+     "id": "trafikyon-kural-k3",
+     "deste": "sayi",
+     "on": "Tehlikeli madde aracı yerleşim yeri dışında en az kaç metre bırakır?",
+     "arka": "50 metre",
+     "m": "107"
+    },
+    {
+     "id": "trafikyon-kural-k4",
+     "deste": "kavram",
+     "on": "Dönel kavşakta kim önceliklidir?",
+     "arka": "Kavşak içindeki araç",
+     "m": "109"
+    },
+    {
+     "id": "trafikyon-kural-k5",
+     "deste": "kavram",
+     "on": "İlk olarak neye uyulur?",
+     "arka": "Yetkili görevlinin işaretine",
+     "m": "95"
+    },
+    {
+     "id": "trafikyon-kural-k6",
+     "deste": "kavram",
+     "on": "Geçme hangi yandan yapılır?",
+     "arka": "Soldan",
+     "m": "103"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Uyma sırası",
+    "katlar": [
+     {
+      "ad": "Görevli",
+      "ayrinti": "Uyarı ve işaretleri"
+     },
+     {
+      "ad": "Işık ve ses",
+      "ayrinti": "Işıklı ve sesli işaretler"
+     },
+     {
+      "ad": "Levha",
+      "ayrinti": "Levha ve yer işaretleri"
+     },
+     {
+      "ad": "Kural",
+      "ayrinti": "Kanun ve Yönetmelik"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Görevli, ışık, levha, kural."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Hızını ikiye böl, metre bırak."
+    }
+   ],
+   "tuzak": [
+    "Motoru çalışan araç duraklıyor sayılmaz; amaç park ise parktır.",
+    "Kırmızı ışıkta beklemek duraklama değil durmadır.",
+    "Eşit kavşakta öncelik soldan gelende değil, sağdan gelendedir."
+   ]
+  }
+ ]
+}

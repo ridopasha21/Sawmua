@@ -1,0 +1,301 @@
+{
+ "id": "3218",
+ "ad": "3218 sayılı Serbest Bölgeler Kanunu",
+ "kisa": "3218",
+ "belge": "1.5.3218",
+ "aciklama": "Kuruluş, gümrük bakımından durum, ücretler ve ticaret düzeni.",
+ "konular": [
+  {
+   "id": "esaslar",
+   "ad": "Serbest bölgenin kuruluşu, statüsü ve ticareti",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "amac": "Serbest bölgenin neden hem Türkiye’nin içinde hem gümrük bakımından dışında sayıldığını anlamak.",
+   "anlatim": [
+    {
+     "b": "İçeride mi, dışarıda mı?",
+     "m": [
+      "1",
+      "6"
+     ],
+     "p": [
+      "Serbest bölge Türkiye toprağıdır; polis, ceza hukuku ve devletin egemenliği devam eder. Ancak ithalat vergisi, ticaret politikası önlemi ve kambiyo konularında gümrük bölgesinin dışında kabul edilir. Bu iki cümle çelişmez, çünkü ikinci cümle yalnız sayılan konular içindir.",
+      "Amaç ihracata dönük üretimi, yatırımı ve teknoloji girişini kolaylaştırmaktır. Eşya vergisi ödenmeden bölgede tutulur; Türkiye'nin iç pazarına geçince gümrük yönü ortaya çıkar."
+     ],
+     "ornek": "Çin'den gelen makine bölgede vergisiz bekleyebilir. Aynı makine Bursa'daki fabrikaya satılırsa Türkiye'ye ithal ediliyormuş gibi işlem görür.",
+     "dikkat": "“Dışında sayılır” sözünü bütün kanunlara yayma."
+    },
+    {
+     "b": "Kuran, işleten ve çalışan",
+     "m": [
+      "2",
+      "3",
+      "5"
+     ],
+     "p": [
+      "Bölgenin yerini ve sınırını Cumhurbaşkanı belirler. Kamu kurumu ya da yerli ve yabancı kişi bölgeyi kurup işletebilir, bunun için de Cumhurbaşkanı izin verir.",
+      "İşletici bölgeye hizmet verir. Kullanıcı ise ruhsat alarak orada kendi işini yapan kişidir. Bunu bir çarşı gibi düşünebilirsin: işletici çarşıyı yönetir, kullanıcı dükkânını çalıştırır.",
+      "Hazinenin özel mülkiyetindeki taşınmazda yatırımcı kullanıcı için kırk dokuz yıla kadar irtifak hakkı kurulabilir. Uzun süre, yatırımın kendini geri ödemesine zaman tanır."
+     ],
+     "ornek": "Bölgede yalnız depo kiralayıp ruhsatla ticaret yapan firma kullanıcıdır. Yolları, liman hizmetini ve ortak düzeni sağlayan firma işleticidir.",
+     "dikkat": "Bölgeyi kurma izni ile bölgede çalışma ruhsatı ayrı makam ve işlemlerdir."
+    },
+    {
+     "b": "Ücretin yönünü çöz",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Yurt dışından bölgeye gelen malda CIF değerin binde biri alınır. Bölgeden Türkiye'ye çıkan malda FOB değerin binde dokuzu alınır. Mal iç pazara yaklaştıkça oran yükselir.",
+      "Kural her harekete uygulanmaz. Yatırım safhasında kullanılan mal, geçici getirilen araç ya da fason üretim için gelen mal gibi istisnalar vardır. Hesaptan önce istisnaya bakılır."
+     ],
+     "ornek": "100.000 dolar CIF kıymetli mal yurt dışından bölgeye girerse ücret 100 dolar olur. Aynı tutarda FOB değerli mal bölgeden Türkiye'ye çıkarsa ücret 900 dolardır.",
+     "dikkat": "Binde bir CIF ile, binde dokuz FOB ile eşleşir."
+    },
+    {
+     "b": "Hangi yönde dış ticaret var?",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Serbest bölge ile Türkiye arasındaki ticaret dış ticaret rejimine tabidir. Bölgeden yurt dışına ya da başka serbest bölgeye yapılan ticarette bu rejim uygulanmaz.",
+      "Türkiye'den bölgeye gönderilen, bedeli 5.000 doları geçmeyen Türk malı isteğe bağlı olarak ihracat işlemi dışında bırakılabilir. Büyük işlemlerin formalitesini küçük ihtiyaçlara yüklememek amaçlanır.",
+      "Ödemelerde kural dövizdir; Cumhurbaşkanı Türk lirasıyla ödeme yapılmasına karar verebilir."
+     ],
+     "ornek": "Bölgedeki fabrikaya 3.000 dolarlık Türk malı kırtasiye satıldı. İhracat işlemi yapmak isteğe bağlıdır. 8.000 dolarlık satışta bu kolaylık yoktur.",
+     "dikkat": "İhracat işlemi yapılmazsa ihracata bağlı haklar da ayrıca düşünülmelidir."
+    },
+    {
+     "b": "Bölgede uygulanmayan ve uygulanan kurallar",
+     "m": [
+      "5",
+      "10",
+      "12"
+     ],
+     "p": [
+      "Bazı kanunlar bölgede uygulanmaz, ancak bölge hukuksuz bir alan değildir. Çalışanların sosyal güvenliğinde Türkiye'nin kuralları geçerlidir. Yabancı yönetici ve nitelikli personel çalıştırılabilir; esasları yönetmelik gösterir.",
+      "Asayişi polis sağlar. Belediye Kanununun tamamı da dışarıda bırakılmış değildir; su, kanalizasyon ve yangın gibi konularla ilgili bazı hükümler sürer."
+     ],
+     "ornek": "Bölgedeki firma yabancı mühendis çalıştırdığında “burası gümrük dışı” diyerek sosyal güvenlik yükümlülüğünden kaçınamaz."
+    }
+   ],
+   "temel": [
+    "Serbest bölge, Türkiye toprağıdır ama gümrük vergisi bakımından dışarısı gibi davranılır.",
+    "Amaç ihracatı, yatırımı ve teknolojiyi artırmaktır.",
+    "Buradan Türkiye’ye mal çıkarmak, dışarıdan mal getirmek gibidir."
+   ],
+   "sinav": [
+    "Yer ve sınırı Cumhurbaşkanı belirler; kurulmasına ve işletilmesine de o izin verir (m.2).",
+    "İşletici bölgeyi işletir; kullanıcı, faaliyet ruhsatı alan ve bölgede işyeri olandır (m.3).",
+    "Hazine arazisinde kullanıcı lehine 49 yıla kadar irtifak hakkı (m.5).",
+    "Asayişi polis sağlar (m.5).",
+    "Türkiye Gümrük Bölgesinin parçasıdır; ithalat vergileri, ticaret politikası önlemleri ve kambiyo bakımından dışında sayılır (m.6).",
+    "Ücret: yurt dışından getirilen malda CIF değerin binde 1’i, Türkiye’ye çıkarılanda FOB değerin binde 9’u (m.7).",
+    "Bölge ile Türkiye arasında dış ticaret rejimi uygulanır; bölge ile diğer ülkeler arasında uygulanmaz (m.8).",
+    "Ödemeler dövizledir; Cumhurbaşkanı Türk lirasına karar verebilir (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Ruhsat makamı metinde hâlâ Ekonomi Bakanlığı diye geçer; bu görev bugün Ticaret Bakanlığındadır."
+    },
+    {
+     "m": "7",
+     "p": "Yatırım ve tesis safhasında kullanılan mallar ile fason üretim için getirilen mallar gibi istisnalar vardır."
+    },
+    {
+     "m": "8",
+     "p": "Bedeli 5.000 ABD dolarını geçmeyen Türkiye mahreçli mal, isteğe bağlı olarak ihracat işlemine tabi tutulmayabilir."
+    },
+    {
+     "m": "10",
+     "p": "Sosyal güvenlikte ayrıcalık yoktur: Türkiye’nin mevzuatı uygulanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İşletici ve kullanıcı",
+     "basliklar": [
+      "Ölçüt",
+      "İşletici",
+      "Kullanıcı"
+     ],
+     "satirlar": [
+      [
+       "Ne yapar",
+       "Bölgeyi işletir",
+       "Bölgede faaliyet gösterir"
+      ],
+      [
+       "İzin",
+       "Cumhurbaşkanı izni (m.2)",
+       "Faaliyet ruhsatı (m.5)"
+      ]
+     ]
+    },
+    {
+     "ad": "Ticaret yönü",
+     "basliklar": [
+      "Yön",
+      "Dış ticaret rejimi"
+     ],
+     "satirlar": [
+      [
+       "Bölge ile Türkiye’nin diğer yerleri",
+       "Uygulanır"
+      ],
+      [
+       "Bölge ile diğer ülkeler",
+       "Uygulanmaz"
+      ],
+      [
+       "Bölge ile başka serbest bölge",
+       "Uygulanmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "Türkiye Gümrük Bölgesinin parçaları olmakla beraber",
+     "anlam": "İçeride."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "Türkiye Gümrük Bölgesi dışında olduğu kabul edilen",
+     "anlam": "Vergi bakımından dışarıda."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "Serbest bölge ile Türkiye'nin diğer yerleri arasında yapılacak ticaret, dış ticaret rejimine tabidir",
+     "anlam": "İki taraf arasında dış ticaret."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "her türlü ödemeler dövizle yapılır",
+     "anlam": "Para birimi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "3218-esaslar-k1",
+     "deste": "makam",
+     "on": "Serbest bölgenin yer ve sınırını kim belirler?",
+     "arka": "Cumhurbaşkanı",
+     "m": "2"
+    },
+    {
+     "id": "3218-esaslar-k2",
+     "deste": "oran",
+     "on": "Yurt dışından getirilen malda ücret?",
+     "arka": "CIF değerin binde 1’i",
+     "m": "7"
+    },
+    {
+     "id": "3218-esaslar-k3",
+     "deste": "oran",
+     "on": "Türkiye’ye çıkarılan malda ücret?",
+     "arka": "FOB değerin binde 9’u",
+     "m": "7"
+    },
+    {
+     "id": "3218-esaslar-k4",
+     "deste": "sure",
+     "on": "İrtifak hakkı en çok kaç yıl?",
+     "arka": "49 yıl",
+     "m": "5"
+    },
+    {
+     "id": "3218-esaslar-k5",
+     "deste": "kavram",
+     "on": "Ödemeler hangi parayla?",
+     "arka": "Dövizle; Cumhurbaşkanı Türk lirasına karar verebilir",
+     "m": "9"
+    },
+    {
+     "id": "3218-esaslar-k6",
+     "deste": "makam",
+     "on": "Serbest bölgede asayişi kim sağlar?",
+     "arka": "Polis",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Serbest bölge ve komşuları",
+    "gruplar": [
+     {
+      "ad": "Türkiye ile",
+      "ogeler": [
+       {
+        "ad": "Dış ticaret rejimi",
+        "ayrinti": "Uygulanır (m.8)."
+       },
+       {
+        "ad": "Çıkan mal",
+        "ayrinti": "FOB değerin binde 9’u ücret (m.7)."
+       }
+      ]
+     },
+     {
+      "ad": "Diğer ülkelerle",
+      "ogeler": [
+       {
+        "ad": "Dış ticaret rejimi",
+        "ayrinti": "Uygulanmaz (m.8)."
+       },
+       {
+        "ad": "Gelen mal",
+        "ayrinti": "CIF değerin binde 1’i ücret (m.7)."
+       }
+      ]
+     },
+     {
+      "ad": "Bölge içinde",
+      "ogeler": [
+       {
+        "ad": "Ödeme",
+        "ayrinti": "Dövizle (m.9)."
+       },
+       {
+        "ad": "Çalışan",
+        "ayrinti": "Türkiye’nin sosyal güvenlik mevzuatı (m.10)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Gelen 1, giden 9: 1 gelir, 9 gider."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Havaalanının pasaporttan sonraki salonu: Türkiye’desin ama çıkmış sayılırsın."
+    }
+   ],
+   "tuzak": [
+    "Serbest bölge Türkiye toprağıdır; dışarıda sayılması belirli konularladır.",
+    "Binde 1 CIF, binde 9 FOB; oranları çapraz verme tuzağı."
+   ]
+  }
+ ]
+}

@@ -1,6 +1,8 @@
+import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
+import { sorfCevrimdisi } from './cevrimdisi.js';
 import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
-import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=emy';
+import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=excel-sutun';
 import { ebtiEsle, ebtiPanel } from '../modules/ebti.js';
 import { crossEsle, crossPanel } from '../modules/cross.js';
 import { xlsxYaz } from '../modules/xlsx-mini.js';
@@ -12,7 +14,8 @@ const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 const SAYFA = 50;
 const bugun = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
-const tarih = bugun();
+const paket = await sorfCevrimdisi();
+const tarih = paket.date ?? bugun();
 
 // Fare/trackpad ile Sörf açık kalsın; dokunmatik mobilde mevcut sekmede devam et.
 const masaustu = matchMedia('(hover: hover) and (pointer: fine)');
@@ -25,10 +28,33 @@ const arastirmaHedefleriniGuncelle = () => document.querySelectorAll('.sidebar a
 arastirmaHedefleriniGuncelle();
 masaustu.addEventListener('change', arastirmaHedefleriniGuncelle);
 
-const durum = { kapsam: 'fasil', fasil: '01', sayfa: 0, satirlar: [], hepsiHazir: false, is: 0 };
+const durum = { kapsam: 'fasil', fasil: '01', sayfa: 0, satirlar: [], fasilHazir: false, is: 0 };
 let veri = null, genel = null;
 const agacOnbellek = new Map();
-const agacYukle = f => agacOnbellek.get(f) ?? agacOnbellek.set(f, fetch(new URL(`../data/tarife/agac/${f}.json`, import.meta.url)).then(r => { if (!r.ok) throw new Error(f); return r.json(); })).get(f);
+function agacYukle(f) {
+  if (agacOnbellek.has(f)) return agacOnbellek.get(f);
+  const istek = fetch(new URL('../data/tarife/agac/' + f + '.json', import.meta.url))
+    .then(r => { if (!r.ok) throw new Error(f); return r.json(); })
+    .catch(hata => { agacOnbellek.delete(f); throw hata; });
+  agacOnbellek.set(f, istek);
+  return istek;
+}
+function excelHazir(satirlar = []) {
+  durum.gorunen = satirlar;
+  $('excel').disabled = !satirlar.length;
+}
+function yuklemeBaslat(mesaj) {
+  clearTimeout(zaman);
+  excelHazir();
+  $('durum').textContent = mesaj;
+  for (const id of ['liste', 'sayfa-ust', 'sayfa-alt']) $(id).replaceChildren();
+}
+function yuklemeHatasi(mesaj, tekrar) {
+  const dugme = el('button', 'Yeniden dene');
+  dugme.type = 'button';
+  dugme.onclick = tekrar;
+  $('durum').replaceChildren(mesaj + ' ', dugme);
+}
 
 // ---- Süzgeç denetimleri
 for (const o of SUZGEC_ONLEMLERI) {
@@ -50,33 +76,36 @@ async function ozetle(satirlar, is, ilerleme) {
     satirlar[i].ozet ??= satirOzeti(satirlar[i].gtip, tarih, veri);
     if (i % 60 === 59) { ilerleme?.(i + 1); await bekle(); }
   }
-  return true;
+  return is === durum.is;
 }
 
 async function fasilAc(f) {
-  const is = ++durum.is; durum.fasil = f; durum.sayfa = 0; durum.kapsam = 'fasil';
+  const is = ++durum.is; durum.fasil = f; durum.sayfa = 0; durum.kapsam = 'fasil'; durum.fasilHazir = false;
   $('fasil').value = f; $('kapsam').value = 'fasil'; $('fasil-kutu').hidden = false; $('pozisyon-kutu').hidden = false;
-  $('durum').textContent = 'Fasıl ' + f + ' yükleniyor…'; $('liste').replaceChildren();
+  yuklemeBaslat('Fasıl ' + f + ' yükleniyor…');
+  $('pozisyon').disabled = true;
   try {
     const agac = await agacYukle(f), satirlar = fasilSatirlari(agac);
     if (is !== durum.is) return;
     pozisyonDoldur(agac);
-    durum.satirlar = satirlar;
     const tamam = await ozetle(satirlar, is, n => { $('durum').textContent = 'Fasıl ' + f + ': ' + n + ' / ' + satirlar.length + ' satır hesaplandı…'; });
     if (!tamam) return;
+    durum.satirlar = satirlar;
+    durum.fasilHazir = true;
+    $('pozisyon').disabled = false;
     adresYaz();
     ciz();
-  } catch { if (is === durum.is) $('durum').textContent = 'Fasıl ' + f + ' yüklenemedi. Bağlantıyı kontrol edip yeniden dene.'; }
+  } catch { if (is === durum.is) yuklemeHatasi('Fasıl ' + f + ' yüklenemedi.', () => fasilAc(f)); }
 }
 
 // Tüm cetvel: önce tanım ve kodla süz (hızlı), sonra yalnız kalanların özetini hesapla; önlem süzgeci varsa hepsini hesaplar.
 async function hepsiAc() {
   const is = ++durum.is; durum.kapsam = 'hepsi'; durum.sayfa = 0; $('fasil-kutu').hidden = true; $('pozisyon-kutu').hidden = true;
-  $('liste').replaceChildren();
+  yuklemeBaslat('Cetvel süzülüyor…');
   if (!durum.tumu) {
     $('durum').textContent = 'Cetvel yükleniyor…';
     try { durum.tumu = (await Promise.all(fasillar().map(f => agacYukle(f.no)))).flatMap(fasilSatirlari); }
-    catch { if (is === durum.is) $('durum').textContent = 'Cetvel yüklenemedi. Bağlantıyı kontrol edip yeniden dene.'; return; }
+    catch { if (is === durum.is) yuklemeHatasi('Cetvel yüklenemedi.', hepsiAc); return; }
     if (is !== durum.is) return;
   }
   const s = secim();
@@ -91,6 +120,7 @@ async function hepsiAc() {
       adaylar = [...bulunan.filter(g => !varOlan.has(g)).map(g => harita.get(g)).filter(Boolean), ...adaylar];
     } catch { /* ad indeksi yüklenemezse yalnız sözcük eşleşmesi */ }
   }
+  if (is !== durum.is) return;
   if (!s.metin.trim() && !s.secili.length && !s.vergi) {
     durum.satirlar = []; $('durum').textContent = 'Tüm cetvelde ' + durum.tumu.length.toLocaleString('tr-TR') + ' GTİP var. Bir kod öneki, eşya adı ya da önlem seç.'; $('sayfa-ust').replaceChildren(); $('sayfa-alt').replaceChildren(); return;
   }
@@ -119,12 +149,18 @@ const sonuc = () => suz(durum.satirlar, durum.kapsam === 'hepsi' ? { ...secim(),
 
 function ciz() {
   const s = sonuc(), toplam = durum.satirlar.length;
-  durum.gorunen = s;
+  excelHazir(s);
   if (durum.sayfa * SAYFA >= s.length) durum.sayfa = 0;
   const yer = durum.kapsam === 'fasil' ? 'Fasıl ' + durum.fasil + ' (' + (fasilAdi(durum.fasil) ?? '') + ')' : 'Tüm cetvel';
   $('durum').textContent = yer + ': ' + toplam.toLocaleString('tr-TR') + ' GTİP' + (s.length !== toplam ? ', süzgece uyan ' + s.length.toLocaleString('tr-TR') : '') + '.';
   sayfala($('sayfa-ust'), s.length); sayfala($('sayfa-alt'), s.length);
-  const liste = $('liste'); liste.replaceChildren();
+  // Süzgeç gecikmeyle yeniden çizer; bu arada açılan satır kapanmasın.
+  const liste = $('liste'), acik = new Set([...liste.querySelectorAll('.sorf-satir[open]')].map(d => d.dataset.gtip)); liste.replaceChildren();
+  const onek = dayanakKodu(secim().metin);
+  if (s.length && onek && onek.length < 12) {
+    const p = vergiDayanagiPanel(vergiDayanaklari(onek, tarih, { altKodlar: true }), { baslik: 'Aranan koda ait vergi dayanakları' });
+    if (p) liste.append(p);
+  }
   if (!s.length) { liste.append(el('p', 'Süzgece uyan GTİP yok.', 'muted')); return; }
   for (const { satir, basliklar } of sayfaGruplari(s.slice(durum.sayfa * SAYFA, (durum.sayfa + 1) * SAYFA))) {
     for (const { tanim, derinlik } of basliklar) {
@@ -132,12 +168,12 @@ function ciz() {
       baslik.style.setProperty('--sorf-baslik-derinlik', Math.min(derinlik, 4));
       liste.append(baslik);
     }
-    liste.append(satirCiz(satir));
+    const d = satirCiz(satir); d.open = acik.has(satir.gtip); liste.append(d);
   }
 }
 
 function satirCiz(r) {
-  const d = el('details', '', 'sorf-satir'); const ozet = el('summary');
+  const d = el('details', '', 'sorf-satir'); d.dataset.gtip = r.gtip; const ozet = el('summary');
   const bas = el('div', '', 'sorf-bas');
   const tanim = el('span', '', 'sorf-tanim');
   if (r.tire > 0) {
@@ -168,12 +204,17 @@ function satirCiz(r) {
     const c = el('span', 'ABD CROSS', 'sorf-rozet r-var sorf-cross-rozet');
     c.title = 'Ortak HS6: ' + r.ozet.cross + ' doğrulanmış ABD kararı'; rozet.append(c);
   }
-  ozet.append(bas, yol, vergi, rozet); d.append(ozet);
-  d.addEventListener('toggle', () => { if (d.open && !d.dataset.dolu) { d.dataset.dolu = '1'; d.append(ayrinti(r)); } });
+  const vergiDayanakKayitlari = vergiDayanaklari(r.gtip, tarih);
+  if (vergiDayanakKayitlari.length) rozet.append(el('span', 'Vergi dayanağı', 'sorf-rozet r-var'));
+  ozet.append(bas, yol, vergi, rozet);
+  const kunyeler = vergiKunyeOzeti(vergiDayanakKayitlari);
+  if (kunyeler) ozet.append(kunyeler);
+  d.append(ozet);
+  d.addEventListener('toggle', () => { if (d.open && !d.dataset.dolu) { d.dataset.dolu = '1'; d.append(ayrinti(r, vergiDayanakKayitlari)); } });
   return d;
 }
 
-function ayrinti(r) {
+function ayrinti(r, vergiDayanakKayitlari) {
   const k = el('div', '', 'sorf-ayrinti');
   const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip });
   arastirmaHedefi(a);
@@ -204,6 +245,8 @@ function ayrinti(r) {
   }
   if (!ul.children.length) ul.append(el('li', 'Diğer vergi ve önlem listelerinde kayıt yok.'));
   k.append(ul, ebtiPanel(r.gtip, veri.ebti), crossPanel(r.gtip, veri.cross));
+  const dayanak = vergiDayanagiPanel(vergiDayanakKayitlari);
+  if (dayanak) k.append(dayanak);
   return k;
 }
 
@@ -224,7 +267,17 @@ function adresYaz() { const r = onek(); history.replaceState(null, '', '#' + (du
 
 // ---- Olaylar
 let zaman = 0;
-const yenile = () => { clearTimeout(zaman); zaman = setTimeout(() => { durum.sayfa = 0; if (durum.kapsam === 'hepsi') hepsiAc(); else { ciz(); adresYaz(); } }, 250); };
+const yenile = () => {
+  clearTimeout(zaman);
+  excelHazir();
+  for (const id of ['sayfa-ust', 'sayfa-alt']) $(id).replaceChildren();
+  if (durum.kapsam === 'hepsi') ++durum.is; // Gecikme sırasında biten eski sonucu yayımlama.
+  zaman = setTimeout(() => {
+    durum.sayfa = 0;
+    if (durum.kapsam === 'hepsi') hepsiAc();
+    else if (durum.fasilHazir) { ciz(); adresYaz(); }
+  }, 250);
+};
 $('ara').addEventListener('input', () => {
   // Fasıl kapsamında başka fasıldan bir kod yazılırsa o fasla geç.
   const r = $('ara').value.replace(/[\s.]/g, '');
@@ -240,7 +293,7 @@ const kaydir = adim => { const o = [...$('fasil').options].map(x => x.value); co
 $('fasil-onceki').onclick = () => kaydir(-1); $('fasil-sonraki').onclick = () => kaydir(1);
 $('excel').addEventListener('click', () => {
   const s = durum.gorunen ?? []; if (!s.length) return;
-  const ad = 'gtip-sorfu-' + (durum.kapsam === 'fasil' ? 'fasil-' + durum.fasil : 'cetvel') + '-' + tarih + '.xlsx';
+  const ad = 'gtip-sorfu-' + (paket.id ? 'cevrimdisi-' : '') + (durum.kapsam === 'fasil' ? 'fasil-' + durum.fasil : 'cetvel') + '-' + tarih + '.xlsx';
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([xlsxYaz(tablo(s), 'GTİP sörfü')], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), download: ad });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 });
@@ -274,7 +327,7 @@ function tazelikCiz() {
   $('ebti-durum').textContent = veri.ebti ? 'Ortak HS6’ya göre · arşiv: ' + trTarih(veri.ebti.meta.tarih) : 'AB arşivi yüklenemedi; süzgeç kullanılamıyor.';
   tazelikCiz();
   const eksik = Object.entries(veri).filter(([, v]) => !v).map(([k]) => k);
-  if (eksik.length) $('durum').before(el('p', 'Şu listeler yüklenemedi, ilgili sütunlar “yüklenemedi” der: ' + eksik.join(', ') + '.', 'warning'));
+  if (eksik.length) $('durum').before(el('p', 'Şu listeler yüklenemedi. İlgili sütunlarda “Yüklenemedi” yazısı görünür: ' + eksik.join(', ') + '.', 'warning'));
   const h = decodeURIComponent(location.hash.slice(1)).replace(/[\s.]/g, '');
   if (/^\d{3,12}$/.test(h) && fasilAdi(h.slice(0, 2))) $('ara').value = h.length === 4 ? pozKod(h) : h;
   fasilAc(/^\d{2,12}$/.test(h) && fasilAdi(h.slice(0, 2)) ? h.slice(0, 2) : '01');

@@ -25,6 +25,13 @@ test('Mevzuat soruları: seçenekler farklı, sorular tekil, her konu bir tura y
   SURE_GRUPLARI.forEach((k, i) => assert.ok(sureHavuzu(i).length >= 10, k));
   assert.equal(maddeSorulari(10, tohum(3)).length, 10); assert.equal(sureSorulari(10, tohum(3)).length, 10);
 });
+test('“Hangi madde, neden?”: olay açık bir soruyla biter; soru ve sonuçlar madde kısaltmasına yaslanmaz', () => {
+  for (const x of MADDE_IKILEM) {
+    assert.ok(x.olay.endsWith('?'), x.olay); assert.notEqual(x.dogru[1], x.yanlis[1], x.olay);
+    for (const m of [x.olay, x.dogru[1], x.yanlis[1]]) assert.doesNotMatch(m, /\b(GK|KMK|GY)\b|\bm\.\d/, m);
+    for (const [m] of [x.dogru, x.yanlis]) assert.match(m, /^(GK|KMK|Karar) m\.\d/, m);
+  }
+});
 test('Bilinen mevzuat sorusu sona kalır', () => {
   const ilk = maddeSorulari(10, tohum(5)).map(x => x.olay);
   assert.ok(!maddeSorulari(10, tohum(5), -1, ilk).some(x => ilk.includes(x.olay)));
@@ -80,4 +87,16 @@ test('Rejim ve genelge: belgesi yürürlükten kalkan ya da metni değişen soru
   const bozuk = denetleKonulu(b, metin); assert.deepEqual(bozuk, [b.konular[0].sorular[1], b.konular[0].sorular[3]]);
   const y = askiyaAlKonulu(b, bozuk); assert.equal(konuluSorular(y).length, 2); assert.deepEqual(y.askida.map(a => a[0]), ['K', 'K']);
   assert.deepEqual(JSON.parse(yaziKonulu(y)), y); assert.deepEqual(denetleKonulu(y, metin), []);
+});
+
+test('Kargo navlunu güncel II. bölüme dayanır; değiştirilmiş II. bölümün eski aynı gün sorusu etkin değildir', () => {
+  const banka = bankaOku('genelge'), metin = yururluktekiMetin();
+  const sorular = konuluSorular(banka);
+  const navlun = sorular.find(q => /Belgelenen bu navlun gideri/.test(q.soru));
+  assert.equal(navlun?.belge, 'gnl-2024-23');
+  assert.equal(navlun.dogru, 'Evet, gümrük kıymetine ilave edilir');
+  assert.match(navlun.bilgi, /27 Aralık 2024/);
+  assert.ok(!sorular.some(q => /yetki limitleri dahilinde.*kargo ücreti dikkate alınmaz|alıcısı ve göndericisi aynı olan gönderiler/.test(q.alinti)));
+  assert.ok(banka.askida.some(q => q[0] === 'Kargo, posta ve numune' && /Aynı satıcı, aynı kişiye, aynı gün/.test(q[3])));
+  assert.ok(denetleKonulu(banka, i => i === 'gnl-2024-23' ? [] : metin(i)).some(q => q[2] === navlun.soru));
 });

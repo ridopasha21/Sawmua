@@ -1,0 +1,232 @@
+{
+ "id": "kopbirlesik",
+ "ad": "Kooperatiflerde Birleştirilmiş Olağan Genel Kurul Tebliği",
+ "kisa": "Birleşik Genel Kurul",
+ "belge": "9.5.24043",
+ "aciklama": "Kooperatiflerde iki hesap döneminin tek genel kurulda görüşülmesi.",
+ "konular": [
+  {
+   "id": "birlesik",
+   "ad": "Birleştirilmiş genel kurul",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Olağan genel kurulların hangi şartla iki hesap dönemi için birlikte yapılabildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden birleştirme?",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "Küçük bir kooperatif için her yıl genel kurul toplamak masraflıdır. Tebliğ, ortakların kabul etmesi şartıyla iki dönemi tek toplantıda görüşme imkânı verir.",
+      "İmkân üst kuruluşa ortak olan kooperatiflere tanınmıştır."
+     ]
+    },
+    {
+     "b": "Karar nasıl alınır?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Birleştirme maddesi çağrıdaki gündemde yer alır ve genel kurulda kabul edilir. Reddedilirse sonraki genel kurulda yeniden görüşülebilir. Süre bitince aynı usulle tekrarlanabilir."
+     ],
+     "ornek": "Yönetim kurulunun görev süresinin bitmesine bir yıl kalmışsa iki yıllık birleştirme yapılamaz, çünkü birleştirme kalan süreyi geçemez."
+    },
+    {
+     "b": "Raporlar ve bütçe",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Bilanço, gelir-gider cetveli, faaliyet ve denetçi raporları her hesap devresinin bitiminden sonra altı ay içinde il müdürlüğüne ve üst kuruluşa verilir. Dış denetim raporu bunun dışındadır.",
+      "Tahmini bütçe birleştirilen her yıl için ayrı hazırlanır ve birleştirme kararının alındığı toplantıda karara bağlanır."
+     ],
+     "dikkat": "İl müdürlüğü kooperatifin türüne göre değişir: tarımda Tarım ve Orman, yapıda Çevre, Şehircilik ve İklim Değişikliği, diğerlerinde Ticaret Bakanlığının il müdürlüğüdür."
+    },
+    {
+     "b": "Ayrılan ortağın parası",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Devir dışında bir nedenle ayrılan ortağın alacağı, ayrıldığı yılın bilançosuna göre hesaplanır. Ödeme, hesap döneminin kapanmasını izleyen dördüncü ayın 25'inden sonra en geç bir ay içinde yapılır."
+     ],
+     "ornek": "Hesap dönemi 31 Aralık 2025'te kapandıysa ödeme 25 Nisan 2026'yı izleyen bir ay içinde yapılır."
+    },
+    {
+     "b": "İbra ve şartların kaybı",
+     "m": [
+      "8",
+      "10"
+     ],
+     "p": [
+      "Her dönemin raporu ve ibrası ayrı görüşülür. Yapı kooperatifinde bir dönem için bile ibra edilmeyen yönetici ve denetçi aynı genel kurulda yeniden seçilemez.",
+      "Yönetim kurulu üyeleri hakkında Kanunda sayılan suçlardan kamu davası açılırsa ya da Tebliğin şartlarına uyulmazsa birleştirme biter ve olağan genel kurul toplanır."
+     ]
+    }
+   ],
+   "temel": [
+    "Kural her yıl bir olağan genel kuruldur.",
+    "İstisna, en fazla iki hesap döneminin birleştirilmesidir.",
+    "Karar genel kurulda alınır, yönetim kurulu tek başına birleştiremez."
+   ],
+   "sinav": [
+    "Olağan toplantı hesap devresi sonundan itibaren 6 ay içinde ve en az yılda bir yapılır (m.4).",
+    "Birleştirme en fazla iki hesap dönemini kapsar (m.1, 4).",
+    "Kararı, üst kuruluşa ortak olan kooperatifler alabilir (m.4).",
+    "Süre yönetim kurulu ve denetçilerin kalan görev süresini geçemez (m.4).",
+    "Raporlar yine her yıl 6 ay içinde il müdürlüğüne verilir (m.6).",
+    "Her dönemin raporu ve ibrası ayrı görüşülür (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Üst kuruluşa ortak olma şartı bir güvencedir: toplantı seyrelince dışarıdan izleyen bir kuruluş kalır."
+    },
+    {
+     "m": "6",
+     "p": "Birleştirme toplantıyı geciktirir, hesabı değil. Raporlar her dönem için zamanında verilir."
+    },
+    {
+     "m": "7",
+     "p": "Ayrılan ortağın alacağı, bilançonun genel kurulda onaylanması beklenmeden hesaplanır; yoksa iki yıl beklemesi gerekirdi."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kural ve istisna",
+     "basliklar": [
+      "Konu",
+      "Olağan toplantı",
+      "Birleşik toplantı"
+     ],
+     "satirlar": [
+      [
+       "Sıklık",
+       "En az yılda bir",
+       "En fazla iki dönem için bir"
+      ],
+      [
+       "Rapor",
+       "6 ay içinde",
+       "Her dönem için yine 6 ay içinde"
+      ],
+      [
+       "İbra",
+       "O dönem için",
+       "Her dönem için ayrı ayrı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "6 ay içinde ve en az yılda bir defa yapılması zorunludur",
+     "anlam": "Genel kural."
+    },
+    {
+     "m": "4",
+     "f": "3",
+     "alinti": "yönetim kurulu ve denetçilerin geriye kalan görev süresini geçemez",
+     "anlam": "Süre sınırı."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "raporlar ve ibralar ayrı ayrı görüşülür",
+     "anlam": "İbra."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kopbirlesik-birlesik-k1",
+     "deste": "sayi",
+     "on": "En fazla kaç hesap dönemi birleştirilir?",
+     "arka": "2",
+     "m": "1"
+    },
+    {
+     "id": "kopbirlesik-birlesik-k2",
+     "deste": "sure",
+     "on": "Olağan toplantı hesap devresinden sonra kaç ay içinde yapılır?",
+     "arka": "6 ay",
+     "m": "4"
+    },
+    {
+     "id": "kopbirlesik-birlesik-k3",
+     "deste": "makam",
+     "on": "Raporlar nereye verilir?",
+     "arka": "İl müdürlüğüne ve üst kuruluşa",
+     "m": "6"
+    },
+    {
+     "id": "kopbirlesik-birlesik-k4",
+     "deste": "kavram",
+     "on": "İbra birleşik toplantıda nasıl yapılır?",
+     "arka": "Her hesap devresi için ayrı ayrı",
+     "m": "8"
+    },
+    {
+     "id": "kopbirlesik-birlesik-k5",
+     "deste": "sure",
+     "on": "Ayrılan ortağın alacağı ne zaman ödenir?",
+     "arka": "4. ayın 25'ini izleyen en geç bir ay içinde",
+     "m": "7"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Birleştirmenin yolu",
+    "adimlar": [
+     {
+      "ad": "Gündem",
+      "ayrinti": "Çağrıda birleştirme maddesi yer alır"
+     },
+     {
+      "ad": "Genel kurul kararı",
+      "ayrinti": "Her yıl için ayrı tahmini bütçe de kabul edilir"
+     },
+     {
+      "ad": "Ara yıl",
+      "sure": "6 ay içinde",
+      "ayrinti": "Raporlar il müdürlüğüne ve üst kuruluşa verilir"
+     },
+     {
+      "ad": "Birleşik toplantı",
+      "sure": "en fazla 2 dönem",
+      "ayrinti": "Raporlar ve ibralar dönem dönem görüşülür"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 dönem, 6 ay, 25'i, 1 ay."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Toplantı birleşir, hesap birleşmez."
+    }
+   ],
+   "tuzak": [
+    "Eski metinde üç hesap dönemi geçiyordu; 2021 değişikliğiyle iki döneme indi.",
+    "Birleştirme kararı alınca rapor verme yükümü kalkmaz.",
+    "Dış denetim raporu, il müdürlüğüne altı ayda verilecek raporların dışındadır."
+   ]
+  }
+ ]
+}

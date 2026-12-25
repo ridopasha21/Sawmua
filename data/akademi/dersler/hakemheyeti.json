@@ -1,0 +1,301 @@
+{
+ "id": "hakemheyeti",
+ "ad": "Tüketici Hakem Heyetleri Yönetmeliği",
+ "kisa": "Tüketici Hakem Heyeti",
+ "belge": "7.5.39730",
+ "aciklama": "Başvuru, yetki, heyetin oluşumu, karar ve itiraz.",
+ "konular": [
+  {
+   "id": "heyet",
+   "ad": "Tüketici hakem heyetinin çalışması",
+   "dk": 30,
+   "maddeler": [
+    "6",
+    "7",
+    "8",
+    "11",
+    "13",
+    "16",
+    "17",
+    "18",
+    "20",
+    "21",
+    "23",
+    "24",
+    "27"
+   ],
+   "amac": "Heyete ne zaman ve nereye başvurulacağını, heyetin nasıl karar verdiğini ve itirazı öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Ne zaman heyete gidilir?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Uyuşmazlığın değeri parasal sınırın altındaysa önce heyete gidilir, doğrudan mahkemeye gidilmez. Sınır her yıl değiştiği için güncel tutara bakılır.",
+      "Tek bir uyuşmazlık sınırı aşıyorsa tüketici aşan kısımdan vazgeçip heyete başvurabilir. Vazgeçtiği kısım için heyete yeniden gelemez."
+     ],
+     "dikkat": "Aralıkta yapılan başvuruda o yılın sınırı uygulanır; karar ocakta çıksa da değişmez."
+    },
+    {
+     "b": "Nereye ve nasıl başvurulur?",
+     "m": [
+      "7",
+      "11"
+     ],
+     "p": [
+      "Tüketicinin oturduğu yer ya da işlemin yapıldığı yerdeki heyete gidilir. İlçede heyet yoksa başvuru kaymakamlığa bırakılabilir.",
+      "Başvuru elden, postayla ya da e-Devlet üzerinden yapılır."
+     ],
+     "ornek": "İzmir’de oturan tüketici Ankara’da aldığı mal için iki ildeki heyetten birini seçebilir."
+    },
+    {
+     "b": "Heyet nasıl oluşur ve toplanır?",
+     "m": [
+      "8",
+      "16",
+      "18"
+     ],
+     "p": [
+      "Başkan, belediye, baro, meslek kuruluşu ve tüketici örgütü temsilcisiyle beş kişidir. En az üç kişiyle toplanır.",
+      "Çekimser oy yoktur. Üyeler kendilerinin, eşlerinin ya da yakın hısımlarının dosyasında bulunamaz."
+     ],
+     "ornek": "Dört üyeyle toplanan heyette oylar ikiye iki kaldıysa başkanın oy verdiği taraf kazanır."
+    },
+    {
+     "b": "Karar",
+     "m": [
+      "20",
+      "21",
+      "23",
+      "24"
+     ],
+     "p": [
+      "Karar altı ayda verilir, zor dosyada en çok üç ay uzatılabilir. İnceleme dosya üzerinden yapılır.",
+      "Karar tarafları bağlar ve ilam gibi icraya konabilir. On beş iş günü içinde tebliğ edilir."
+     ]
+    },
+    {
+     "b": "İtiraz",
+     "m": [
+      "27"
+     ],
+     "p": [
+      "Taraflar tebliğden itibaren on beş gün içinde heyetin ya da tüketicinin yerleşim yerindeki tüketici mahkemesine gidebilir.",
+      "İtiraz kararın uygulanmasını durdurmaz; istek üzerine hâkim durdurabilir. Mahkemenin kararı kesindir."
+     ]
+    }
+   ],
+   "temel": [
+    "Parasal sınırın altındaki tüketici uyuşmazlığında heyete başvuru zorunludur.",
+    "Heyet beş üyelidir ve dosya üzerinden karar verir.",
+    "Karar mahkeme ilamı gibi uygulanır, itiraz tüketici mahkemesine yapılır."
+   ],
+   "sinav": [
+    "Heyet, başkan dâhil beş üyeden oluşur (m.8).",
+    "En az üç üyeyle toplanır, çekimser oy kullanılamaz (m.16).",
+    "Başvuru en geç altı ayda karara bağlanır, en çok üç ay uzatılabilir (m.21).",
+    "Karar on beş iş günü içinde tebliğ edilir (m.23).",
+    "İtiraz süresi tebliğden itibaren on beş gündür (m.27).",
+    "İtiraz icrayı durdurmaz (m.27).",
+    "Başkan yoksa baro temsilcisi başkanlık eder (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Parasal sınır her yıl yeniden değerlemeyle artar. Hangi yılın sınırı uygulanacağını başvuru tarihi belirler."
+    },
+    {
+     "m": "7",
+     "p": "Tüketici kendi yerleşim yerini ya da işlemin yapıldığı yeri seçebilir."
+    },
+    {
+     "m": "16",
+     "p": "Oylar eşitse başkanın oy verdiği taraf çoğunluk sayılır."
+    },
+    {
+     "m": "23",
+     "p": "Tebliğ süresi iş günüyle, itiraz süresi takvim günüyle hesaplanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Heyette kimler var?",
+     "basliklar": [
+      "Üye",
+      "Kim görevlendirir?"
+     ],
+     "satirlar": [
+      [
+       "Başkan",
+       "İlde il müdürü, ilçede kaymakam ya da görevlendireceği memur"
+      ],
+      [
+       "Belediye üyesi",
+       "Belediye başkanı"
+      ],
+      [
+       "Avukat üye",
+       "Baro"
+      ],
+      [
+       "Meslek kuruluşu üyesi",
+       "Satıcı tacirse ticaret odası, esnafsa esnaf kuruluşu"
+      ],
+      [
+       "Tüketici üyesi",
+       "Tüketici örgütleri"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Bilgi ve belge verme",
+       "En çok 30 gün"
+      ],
+      [
+       "Karar",
+       "6 ay, en çok 3 ay uzar"
+      ],
+      [
+       "Kararın tebliği",
+       "15 iş günü"
+      ],
+      [
+       "İtiraz",
+       "15 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "başkan dâhil beş üyeden oluşur",
+     "anlam": "Oluşum."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "en az üç üyenin hazır bulunması ile toplanır",
+     "anlam": "Toplantı."
+    },
+    {
+     "m": "21",
+     "f": "1",
+     "alinti": "en geç altı ay içinde görüşülür ve karara bağlanır",
+     "anlam": "Karar süresi."
+    },
+    {
+     "m": "27",
+     "f": "1",
+     "alinti": "tebliğ tarihinden itibaren on beş gün içinde",
+     "anlam": "İtiraz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "hakemheyeti-heyet-k1",
+     "deste": "sayi",
+     "on": "Heyet kaç üyelidir?",
+     "arka": "Beş",
+     "m": "8"
+    },
+    {
+     "id": "hakemheyeti-heyet-k2",
+     "deste": "sayi",
+     "on": "En az kaç üyeyle toplanır?",
+     "arka": "Üç",
+     "m": "16"
+    },
+    {
+     "id": "hakemheyeti-heyet-k3",
+     "deste": "sure",
+     "on": "Karar süresi?",
+     "arka": "Altı ay, en çok üç ay uzatılabilir",
+     "m": "21"
+    },
+    {
+     "id": "hakemheyeti-heyet-k4",
+     "deste": "sure",
+     "on": "İtiraz süresi?",
+     "arka": "On beş gün",
+     "m": "27"
+    },
+    {
+     "id": "hakemheyeti-heyet-k5",
+     "deste": "makam",
+     "on": "İtiraz nereye yapılır?",
+     "arka": "Tüketici mahkemesine",
+     "m": "27"
+    },
+    {
+     "id": "hakemheyeti-heyet-k6",
+     "deste": "makam",
+     "on": "Başkan yoksa kim başkanlık eder?",
+     "arka": "Baro temsilcisi",
+     "m": "8"
+    },
+    {
+     "id": "hakemheyeti-heyet-k7",
+     "deste": "sure",
+     "on": "Üyelerin görev süresi?",
+     "arka": "Üç yıl",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Başvurudan itiraza",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "",
+      "ayrinti": "Elden, postayla ya da e-Devlet’ten (m.11)."
+     },
+     {
+      "ad": "Bilgi ve belge",
+      "sure": "En çok 30 gün",
+      "ayrinti": "Taraflardan istenir (m.13)."
+     },
+     {
+      "ad": "Karar",
+      "sure": "6 ay",
+      "ayrinti": "Dosya üzerinden, oy çokluğuyla (m.16, 21)."
+     },
+     {
+      "ad": "Tebliğ",
+      "sure": "15 iş günü",
+      "ayrinti": "Öncelikle elektronik ortamda (m.23)."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "15 gün",
+      "ayrinti": "Tüketici mahkemesine (m.27)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "5 üye, 3 ile toplan, 6 ayda karar, 15 günde itiraz."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Başkan yoksa baro."
+    }
+   ],
+   "tuzak": [
+    "Sınırın üstündeki uyuşmazlıkta heyete başvurulamaz; ama aşan kısımdan vazgeçilerek başvurulabilir.",
+    "Satıcı karara itiraz ettiği için ödemeyi bekletemez; bunun için hâkimin tedbir kararı gerekir."
+   ]
+  }
+ ]
+}

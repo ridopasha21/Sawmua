@@ -1,0 +1,1031 @@
+{
+ "id": "transit",
+ "ad": "Transit Rejimi Tebliği (Seri No: 4)",
+ "kisa": "Transit",
+ "belge": "9.5.23812",
+ "aciklama": "Ortak ve ulusal transitte teminat, beyan, sevk, varış, ibra ve takip işlemleri.",
+ "konular": [
+  {
+   "id": "teminat",
+   "ad": "Transitte teminat ve kefil",
+   "dk": 30,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "13",
+    "14"
+   ],
+   "amac": "Bireysel ve kapsamlı teminatı, teminat tutarının nasıl hesaplandığını ve kefilin sınırını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Teminat neyi güvenceye alır?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Bulgaristan’dan İran’a giden eşya Türkiye’den vergi ödemeden geçer. Yolda satılırsa devlet vergi kaybeder. Teminat bu riski karşılar.",
+      "Bu nedenle hesap kötümser yapılır: eşya burada kalsaydı alınacak en yüksek vergi bulunur. Tercihli tarife ya da kota indirimi düşülmez."
+     ],
+     "ornek": "Eşyanın kıymeti 1.000.000 TL olsun. Normal gümrük vergisi %10, tercihli oran %0. Teminat hesabında %0 değil %10 kullanılır; KDV gibi öbür vergiler de eklenir."
+    },
+    {
+     "b": "Bireysel mi, kapsamlı mı?",
+     "m": [
+      "4",
+      "5",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Yılda bir kez transit yapan için o işleme özel bireysel teminat yeterlidir. Her gün taşıma yapan firma ise bölge müdürlüğünden izin alıp tek kapsamlı teminatla çok sayıda işlem yapar.",
+      "Ulusal transitte bireysel teminat nakit verilebilir. Ortak transitte nakit TL ve döviz kabul edilmez."
+     ]
+    },
+    {
+     "b": "GRN ve süreler",
+     "m": [
+      "9",
+      "13"
+     ],
+     "p": [
+      "İzin verilince firma en geç üç ay içinde teminat mektubunu kefil aracılığıyla sunar. Mektup kabul edilince sistem bir GRN üretir ve bu numara beş yıl geçerlidir. Uzatma, sürenin bitimine en geç bir ay kala istenir.",
+      "Mektup hemen geri alınamaz. Kabulden itibaren altı ay geçmeli; ortak transitte GRN kapandıktan sonra on ay da beklenmelidir. Neden? Yurt dışındaki bir işlemin sorunu geç ortaya çıkabilir."
+     ],
+     "ornek": "GRN 1 Nisan 2026’da tanımlandı. 1 Nisan 2031’e kadar geçerlidir. Uzatma başvurusu en geç 1 Mart 2031’de yapılır."
+    },
+    {
+     "b": "Kefil kimdir, neyi öder?",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Kefil Türkiye’de yerleşik, teminat mektubu vermeye yetkili banka veya finans kuruluşudur. Taşımayı yapan kişi kendine kefil olamaz.",
+      "Kefilin sorumluluğu mektupta yazan en yüksek tutarla sınırlıdır ve para cezasını kapsamaz. Kendisine borç bildirimi gelirse on gün içinde teminat gümrüğüne haber verir."
+     ],
+     "dikkat": "Kefil sonradan kontrolde çıkan vergiyi de karşılar; yalnız cezayı karşılamaz."
+    }
+   ],
+   "temel": [
+    "Transitteki eşya vergisi ödenmeden Türkiye’den geçer. Yolda kaybolursa vergiyi teminat karşılar.",
+    "Tek sefer için bireysel, çok sefer için kapsamlı teminat verilir.",
+    "Teminat yoksa beyanname kabul edilmez."
+   ],
+   "sinav": [
+    "Teminat hesabında aynı eşyaya uygulanabilecek en yüksek oranlar esas alınır (m.4).",
+    "Ortak transitte bireysel teminat olarak nakit TL veya döviz kabul edilmez (m.4).",
+    "Kapsamlı teminatta başvuruyu bölge müdürlüğü, bireyselde hareket gümrük idaresi yürütür (m.5).",
+    "Kapsamlı teminat referans numarası (GRN) beş yıl geçerlidir (m.9).",
+    "Kefil, rejim hak sahibiyle aynı kişi olamaz; yükümlülüğü para cezasını kapsamaz (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Eşya serbest dolaşımda olsa da hesapta serbest dolaşımda değilmiş gibi davranılır; tercihli tarife dikkate alınmaz."
+    },
+    {
+     "m": "11",
+     "p": "Kapsamlı teminatta indirim ve vazgeçme, en az on milyon liralık teminat mektupları için istenebilir."
+    },
+    {
+     "m": "13",
+     "p": "Ortak transitte mektup, GRN kapatıldıktan sonra on ay geçmeden iade edilmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki teminat",
+     "basliklar": [
+      "Konu",
+      "Bireysel",
+      "Kapsamlı"
+     ],
+     "satirlar": [
+      [
+       "Kaç işlem?",
+       "Tek transit",
+       "Birden çok transit"
+      ],
+      [
+       "İlgili idare",
+       "Hareket gümrük idaresi",
+       "Bölge müdürlüğü"
+      ],
+      [
+       "Biçimi",
+       "Mektup, ulusal transitte nakit de olur",
+       "Teminat mektubu"
+      ],
+      [
+       "İzleme",
+       "O işlemle",
+       "GRN ile, beş yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "tek bir transit işlemini kapsayan bireysel teminat veya birden fazla işlemi kapsayan kapsamlı teminat",
+     "anlam": "İki tür."
+    },
+    {
+     "m": "4",
+     "f": "4",
+     "alinti": "ithalat vergileri dâhil en yüksek oranlar esas alınarak",
+     "anlam": "Hesap kuralı."
+    },
+    {
+     "m": "14",
+     "f": "2",
+     "alinti": "Kefil ve rejim hak sahibi aynı kişi olamaz",
+     "anlam": "Kefilin bağımsızlığı."
+    },
+    {
+     "m": "14",
+     "f": "3",
+     "alinti": "maksimum tutarla sınırlıdır ve para cezalarını kapsamaz",
+     "anlam": "Kefilin sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "transit-teminat-k1",
+     "deste": "kavram",
+     "on": "Tek işlem için teminat?",
+     "arka": "Bireysel teminat",
+     "m": "4"
+    },
+    {
+     "id": "transit-teminat-k2",
+     "deste": "kavram",
+     "on": "GRN nedir?",
+     "arka": "Kapsamlı teminatın referans numarası",
+     "m": "3"
+    },
+    {
+     "id": "transit-teminat-k3",
+     "deste": "sure",
+     "on": "GRN kaç yıl geçerli?",
+     "arka": "5 yıl",
+     "m": "9"
+    },
+    {
+     "id": "transit-teminat-k4",
+     "deste": "kavram",
+     "on": "Kefil para cezasını öder mi?",
+     "arka": "Hayır",
+     "m": "14"
+    },
+    {
+     "id": "transit-teminat-k5",
+     "deste": "sure",
+     "on": "Mektubun iadesi en erken ne zaman istenir?",
+     "arka": "Kabulünden 6 ay sonra",
+     "m": "9"
+    },
+    {
+     "id": "transit-teminat-k6",
+     "deste": "sure",
+     "on": "Ortak transitte mektup iadesi için bekleme?",
+     "arka": "GRN kapatıldıktan sonra 10 ay",
+     "m": "13"
+    },
+    {
+     "id": "transit-teminat-k7",
+     "deste": "sayi",
+     "on": "İndirim için en az kapsamlı teminat?",
+     "arka": "10 milyon TL",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi teminat?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Tek bir transit mi yapılacak?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "k"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "İşlem ortak transit mi?",
+      "secenek": [
+       [
+        "Evet",
+        "o"
+       ],
+       [
+        "Hayır",
+        "u"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "Kapsamlı teminat uygundur; bölge müdürlüğüne başvurulur.",
+      "m": "5"
+     },
+     "o": {
+      "sonuc": "Bireysel teminat verilir, nakit TL veya döviz olamaz.",
+      "m": "4"
+     },
+     "u": {
+      "sonuc": "Bireysel teminat verilir, nakit de olabilir.",
+      "m": "7"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Tek bilet bireysel, abonman kapsamlı."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "GRN 5 yıl, iade 6 ay, ortakta 10 ay."
+    }
+   ],
+   "tuzak": [
+    "Tercihli tarife belgesi, teminat tutarını düşürmez.",
+    "Bireysel ve kapsamlı teminat birlikte kullanılabilir."
+   ]
+  },
+  {
+   "id": "sevk",
+   "ad": "Beyandan sevke",
+   "dk": 30,
+   "maddeler": [
+    "3",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "24",
+    "25",
+    "27",
+    "29"
+   ],
+   "amac": "T1, T2 ve TR ayrımını, LRN ile MRN farkını, süre ve mühür kurallarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "T1, T2, TR nasıl seçilir?",
+     "m": [
+      "16",
+      "17"
+     ],
+     "p": [
+      "Önce sor: eşya yalnız Türkiye içinde mi transit olacak? Öyleyse sembol TR’dir, statüye bakılmaz.",
+      "Ortak transitse statüye bakılır. Birlik eşyası T2, öbürleri T1’dir. Türkiye’de üretilip Avrupa’ya giden mal Birlik eşyası değildir; bu yüzden T1 ile gider."
+     ],
+     "ornek": "Bursa’dan Almanya’ya ortak transitle gömlek gidiyor: T1. Aynı gömlek Bursa’dan Mersin Serbest Bölgesine ulusal transitle giderse: TR.",
+     "dikkat": "A.TR belgesi olması sembolü T2 yapmaz."
+    },
+    {
+     "b": "LRN’den MRN’ye",
+     "m": [
+      "17",
+      "19",
+      "20"
+     ],
+     "p": [
+      "Beyan gönderilince sistem LRN verir; bu, dosyanın geldiğini gösterir. Gümrük bilgi, belge ve eşyayı tamam bulup kabul edince MRN oluşur. İşlem bundan sonra MRN ile izlenir.",
+      "LRN alıp gümrüğe gitmeyenin beyanı otuz gün sonra reddedilir. Bu ret için usulsüzlük cezası kesilmez."
+     ]
+    },
+    {
+     "b": "Ne düzeltilebilir?",
+     "m": [
+      "21",
+      "22"
+     ],
+     "p": [
+      "Kabulden sonra eşya serbest bırakılana kadar yazılı istekle düzeltme yapılabilir. Ama eşyayı başka eşyaya çevirecek değişiklik olmaz; cins, tür, nitelik, marka ve numara değiştirilemez.",
+      "Muayene yapılacağı bildirilmiş veya yanlışlık zaten tespit edilmişse kapı kapanır. Yoksa herkes yakalanınca düzeltme isterdi."
+     ]
+    },
+    {
+     "b": "Süre: 120 ve 168 saat",
+     "m": [
+      "25"
+     ],
+     "p": [
+      "Ulusal transitte en uzun yol için nisan-eylül arasında en çok 120, ekim-mart arasında en çok 168 saat verilir. Kışın yol zor olduğu için süre uzundur.",
+      "Riskli eşyada veya takip cihazı takılan araçta mümkün olan en kısa süre verilir. Süre, araç yola çıktıktan sonra değiştirilemez."
+     ],
+     "ornek": "Araç 10 Ocak saat 14.00’te sevk edildi ve azami süre verildi. 168 saat, yani yedi gün sonrası 17 Ocak saat 14.00’tür."
+    },
+    {
+     "b": "Mühür",
+     "m": [
+      "27"
+     ],
+     "p": [
+      "Mühür, eşyanın yolda değişmediğini gösterir. Taşıt mühürlenmeye uygunsa eşyanın bulunduğu bölüm, değilse her kap ayrı mühürlenir. Seri numaralı büyük bir makine gibi kolay tanınan eşyada mühürden vazgeçilebilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Transit beyanı bilgisayardan verilir.",
+    "Önce geçici bir numara, kabulden sonra asıl numara alınır.",
+    "Taşıt mühürlenir, süre verilir ve yola çıkar."
+   ],
+   "sinav": [
+    "Ulusal transitte her zaman TR sembolü kullanılır (m.17).",
+    "Türkiye’de serbest dolaşımdaki ihraç eşyası ortak transitte T1 ile taşınır (m.16).",
+    "Beyan verilince LRN, kabul edilince MRN oluşur (m.17, 20).",
+    "LRN almış beyan için otuz gün içinde başvurulmazsa beyan reddedilir (m.19).",
+    "Ulusal transitte süre yazın en çok 120, kışın en çok 168 saattir (m.25)."
+   ],
+   "analiz": [
+    {
+     "m": "21",
+     "p": "Kabulden sonra eşyanın cinsi, türü, niteliği, marka ve numarası düzeltilemez. Muayene bildirilmişse hiçbir düzeltme yapılamaz."
+    },
+    {
+     "m": "25",
+     "p": "Ortak transitte süre, mücbir sebep dışında beş günden az olamaz."
+    },
+    {
+     "m": "27",
+     "p": "Kural mühürdür. Eşya kolay tanınacak kadar açık tanımlanmışsa mühürden vazgeçilebilir."
+    },
+    {
+     "m": "16",
+     "p": "T2 yalnız Birlik eşyası statüsündeki eşya içindir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Semboller",
+     "basliklar": [
+      "Sembol",
+      "Ne zaman?"
+     ],
+     "satirlar": [
+      [
+       "T1",
+       "Birlik dışı eşya; Türkiye’den giden ihraç eşyası"
+      ],
+      [
+       "T2",
+       "Birlik eşyası"
+      ],
+      [
+       "T",
+       "Aynı sevkiyatta T1 ve T2 birlikte"
+      ],
+      [
+       "TR",
+       "Ulusal transitin tamamı"
+      ]
+     ]
+    },
+    {
+     "ad": "Üç kısaltma",
+     "basliklar": [
+      "Kısaltma",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "LRN",
+       "Beyan gönderilince verilen yerel numara"
+      ],
+      [
+       "MRN",
+       "Beyan kabul edilince verilen ana numara"
+      ],
+      [
+       "TRB",
+       "Taşıtla giden transit refakat belgesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "17",
+     "f": "5",
+     "alinti": "eşya serbest dolaşımda olsun veya olmasın “TR” sembolü kullanılır",
+     "anlam": "Ulusal transit."
+    },
+    {
+     "m": "20",
+     "f": "2",
+     "alinti": "sistem bir ana referans numarası (MRN) oluşturur",
+     "anlam": "MRN’nin doğuşu."
+    },
+    {
+     "m": "27",
+     "f": "1",
+     "alinti": "eşyanın ayniyeti mühürlenerek sağlanır",
+     "anlam": "Genel kural."
+    },
+    {
+     "m": "25",
+     "f": "2",
+     "alinti": "beş günden az olmamak kaydıyla",
+     "anlam": "Ortak transitte alt sınır."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "transit-sevk-k1",
+     "deste": "kavram",
+     "on": "Ulusal transitin sembolü?",
+     "arka": "TR",
+     "m": "17"
+    },
+    {
+     "id": "transit-sevk-k2",
+     "deste": "kavram",
+     "on": "Kabulden sonra verilen numara?",
+     "arka": "MRN",
+     "m": "20"
+    },
+    {
+     "id": "transit-sevk-k3",
+     "deste": "sure",
+     "on": "Ulusal transitte yaz süresi?",
+     "arka": "En çok 120 saat",
+     "m": "25"
+    },
+    {
+     "id": "transit-sevk-k4",
+     "deste": "sure",
+     "on": "Ulusal transitte kış süresi?",
+     "arka": "En çok 168 saat",
+     "m": "25"
+    },
+    {
+     "id": "transit-sevk-k5",
+     "deste": "sure",
+     "on": "LRN’den sonra başvuru süresi?",
+     "arka": "30 gün",
+     "m": "19"
+    },
+    {
+     "id": "transit-sevk-k6",
+     "deste": "sure",
+     "on": "Ortak transitte en az süre?",
+     "arka": "5 gün",
+     "m": "25"
+    },
+    {
+     "id": "transit-sevk-k7",
+     "deste": "kavram",
+     "on": "Ayniyet genel olarak nasıl sağlanır?",
+     "arka": "Mühürle",
+     "m": "27"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Hareket gümrüğünde",
+    "adimlar": [
+     {
+      "ad": "Beyan",
+      "sure": "LRN",
+      "ayrinti": "Elektronik imzayla gönderilir (m.17)."
+     },
+     {
+      "ad": "Kabul",
+      "sure": "MRN",
+      "ayrinti": "Bilgi, belge ve eşya tamamsa (m.20)."
+     },
+     {
+      "ad": "Teminat ve kontrol",
+      "sure": "Yeterli mi?",
+      "ayrinti": "Teminat onaylanır, gerekirse muayene yapılır (m.23, 26)."
+     },
+     {
+      "ad": "Mühür ve süre",
+      "sure": "120 / 168 saat",
+      "ayrinti": "Ulusal transitte azami süreler (m.25, 27)."
+     },
+     {
+      "ad": "Sevk",
+      "sure": "TRB",
+      "ayrinti": "Refakat belgesi verilir, varışa bilgi gider (m.29)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Yaz 120, kış 168: beş gün ve yedi gün."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "L önce, M sonra: alfabedeki gibi."
+    }
+   ],
+   "tuzak": [
+    "LRN almak beyanın kabul edildiğini göstermez.",
+    "Türk malı olması eşyayı T2 yapmaz."
+   ]
+  },
+  {
+   "id": "varis",
+   "ad": "Yolda ve varışta",
+   "dk": 25,
+   "maddeler": [
+    "30",
+    "32",
+    "33",
+    "35",
+    "36",
+    "37",
+    "40",
+    "41",
+    "42",
+    "43"
+   ],
+   "amac": "Yolda olay çıkarsa ne yapılacağını, varışta transitin sonlanması ile ibranın farkını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Yolda işler ters giderse",
+     "m": [
+      "30"
+     ],
+     "p": [
+      "Araç kaza yaptı, mühür koptu, yol kapandı. Taşıyıcı saklamamalı, hemen en yakın gümrüğe haber vermeli ve eşyayla MRN’yi oraya sunmalıdır. Bu gümrüğe olay kaydı gümrük idaresi denir. Olay sisteme yazılır, uygun görülürse taşımaya izin verilir."
+     ],
+     "ornek": "Mersin’den Kapıkule’ye giden aracın mührü Aksaray’da kazada kırıldı. Taşıyıcı Kapıkule’ye varmayı beklemez; en yakın gümrüğe başvurur."
+    },
+    {
+     "b": "Transit sonlandı, peki kapandı mı?",
+     "m": [
+      "35",
+      "40",
+      "41"
+     ],
+     "p": [
+      "Eşya ve MRN varış gümrüğüne sunulunca transit sonlanır. Varış gümrüğü sonucu hareket gümrüğüne gönderir. Hareket gümrüğü iki tarafın bilgisini karşılaştırır, uygunsa rejimi ibra eder ve teminatı serbest bırakır.",
+      "Kapsamlı teminatta tutar, varış bilgisi gelince çözülür."
+     ],
+     "dikkat": "Sonlanma varışta, ibra harekettedir. Sınavda en çok bu ikisi karıştırılır."
+    },
+    {
+     "b": "Gecikme her zaman ceza mı?",
+     "m": [
+      "36"
+     ],
+     "p": [
+      "Hayır. Arıza, kaza, yol kapanması veya hastalık resmî birimden alınan belgeyle gösterilirse ceza uygulanmaz. Deprem ve sel gibi herkesin bildiği olaylarda da uygulanmaz.",
+      "Sınır kuyruğunda bekleyen araç tutanakla tespit edilir; süre, tutanaktaki saate göre hesaplanır."
+     ],
+     "ornek": "Süre saat 18.00’de doluyor. Araç 16.30’da kuyrukta tutanakla tespit edildi, gümrük sahasına 21.00’de girdi. Süre aşılmamıştır."
+    },
+    {
+     "b": "Kodlar ve kanıt",
+     "m": [
+      "37",
+      "42",
+      "43"
+     ],
+     "p": [
+      "Muayene edilip uygun bulunan eşyada A1, yalnız belge kontrolünde A2, uyuşmazlıkta B1 kodu kullanılır.",
+      "Sistem kaydı ulaşmazsa transitin bittiği başka belgeyle gösterilebilir: varış gümrüğünün onayladığı refakat belgesi fotokopisi gibi. Alındı formu ise yalnız teslim alındığını gösterir, bu işe yaramaz."
+     ]
+    }
+   ],
+   "temel": [
+    "Yolda mühür kırılırsa ya da kaza olursa en yakın gümrüğe gidilir.",
+    "Varışta eşya ve numara gümrüğe sunulunca transit sonlanır.",
+    "İki taraftaki bilgi tutuyorsa işlem kapatılır ve teminat çözülür."
+   ],
+   "sinav": [
+    "Kaza, mühür kırılması veya güzergâhtan zorunlu çıkışta en yakın gümrük derhâl bilgilendirilir (m.30).",
+    "Eşya, MRN ile varış gümrüğüne sunulduğunda transit sonlanır (m.35).",
+    "İbrayı hareket gümrük idaresi yapar (m.40).",
+    "Belgelenen arıza, kaza, yol kapanması gibi gecikmelerde ceza uygulanmaz (m.36).",
+    "Alındı belgesi, transitin sonlandığını ispatlayan alternatif kanıt sayılmaz (m.43)."
+   ],
+   "analiz": [
+    {
+     "m": "36",
+     "p": "Sınır kuyruğunda bekleyen araçta, tutanağın düzenlendiği tarih ve saat esas alınır."
+    },
+    {
+     "m": "36",
+     "p": "Süre aşımında ceza uygulanmadan eşyanın başka işleme geçmesine izin verilmez."
+    },
+    {
+     "m": "32",
+     "p": "Avrupa Birliği ülkeleri transit idaresi belirlenirken tek ülke gibi görülür. Ulusal transitte transit idaresi yoktur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sonlanma ile ibra",
+     "basliklar": [
+      "Konu",
+      "Sonlanma",
+      "İbra"
+     ],
+     "satirlar": [
+      [
+       "Kim yapar?",
+       "Varış gümrüğüne sunmayla olur",
+       "Hareket gümrük idaresi"
+      ],
+      [
+       "Ne zaman?",
+       "Eşya ve MRN sunulunca",
+       "Bilgiler karşılaştırılıp uygun bulununca"
+      ],
+      [
+       "Sonucu",
+       "Taşıma biter",
+       "Teminat serbest bırakılır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "30",
+     "f": "1",
+     "alinti": "derhal en yakın gümrük idaresini bilgilendirmesi gerekir",
+     "anlam": "Yolda olay."
+    },
+    {
+     "m": "35",
+     "f": "1",
+     "alinti": "ile birlikte gümrük idaresine sunulur ve bu durumda transit işlemi sonlanır",
+     "anlam": "Sonlanma."
+    },
+    {
+     "m": "41",
+     "f": "1",
+     "alinti": "rejimi ibra etmesi halinde teminatı serbest bırakır",
+     "anlam": "İbranın sonucu."
+    },
+    {
+     "m": "43",
+     "f": "1",
+     "alinti": "alındı, rejimin sonlandırılmasının alternatif kanıtı olarak kullanılamaz",
+     "anlam": "Alındının değeri."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "transit-varis-k1",
+     "deste": "makam",
+     "on": "İbrayı kim yapar?",
+     "arka": "Hareket gümrük idaresi",
+     "m": "40"
+    },
+    {
+     "id": "transit-varis-k2",
+     "deste": "kavram",
+     "on": "Transit ne zaman sonlanır?",
+     "arka": "Eşya ve MRN varış gümrüğüne sunulunca",
+     "m": "35"
+    },
+    {
+     "id": "transit-varis-k3",
+     "deste": "kavram",
+     "on": "Yolda mühür kırılırsa?",
+     "arka": "En yakın gümrüğe derhâl bilgi verilir",
+     "m": "30"
+    },
+    {
+     "id": "transit-varis-k4",
+     "deste": "kavram",
+     "on": "Alındı alternatif kanıt mıdır?",
+     "arka": "Hayır",
+     "m": "43"
+    },
+    {
+     "id": "transit-varis-k5",
+     "deste": "kavram",
+     "on": "Uygun muayene kodu?",
+     "arka": "A1",
+     "m": "37"
+    },
+    {
+     "id": "transit-varis-k6",
+     "deste": "kavram",
+     "on": "Yalnız belge kontrolü kodu?",
+     "arka": "A2",
+     "m": "37"
+    },
+    {
+     "id": "transit-varis-k7",
+     "deste": "kavram",
+     "on": "Uygunsuzluk kodu?",
+     "arka": "B1",
+     "m": "37"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yoldan ibraya",
+    "adimlar": [
+     {
+      "ad": "Yolda olay",
+      "sure": "Derhâl",
+      "ayrinti": "En yakın gümrük olayı kaydeder (m.30)."
+     },
+     {
+      "ad": "Varış",
+      "sure": "Süresinde",
+      "ayrinti": "Eşya ve MRN sunulur, transit sonlanır (m.35)."
+     },
+     {
+      "ad": "Kontrol",
+      "sure": "A1, A2, B1",
+      "ayrinti": "Sonuç hareket gümrüğüne bildirilir (m.37)."
+     },
+     {
+      "ad": "İbra",
+      "sure": "Hareket gümrüğü",
+      "ayrinti": "Bilgiler uyuyorsa rejim ibra edilir (m.40)."
+     },
+     {
+      "ad": "Teminat",
+      "sure": "Çözülür",
+      "ayrinti": "İbradan sonra serbest bırakılır (m.41)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Yolu başlatan kapatır: ibra hareket gümrüğünün işidir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "A iyi, B bozuk: A1 baktım, A2 belgeden, B1 uymadı."
+    }
+   ],
+   "tuzak": [
+    "Eşyanın varış gümrüğüne ulaşması tek başına ibra değildir.",
+    "Mührün kırılması, bildirim yapılmışsa kendiliğinden kaçakçılık anlamına gelmez."
+   ]
+  },
+  {
+   "id": "takip",
+   "ad": "Araştırma, tahsilat ve kefil",
+   "dk": 25,
+   "maddeler": [
+    "45",
+    "49",
+    "50",
+    "51",
+    "53",
+    "54",
+    "55",
+    "57"
+   ],
+   "amac": "Varış bilgisi gelmeyen transitte izlenecek süreci ve yükümlünün kim olduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Haber gelmeyince",
+     "m": [
+      "45"
+     ],
+     "p": [
+      "Süre dolduğu hâlde varış bilgisi gelmediyse sistem durum sorar. Cevap yeterli değilse hareket gümrüğü araştırma başlatır.",
+      "Önce varış gümrüğüne sorulur. Yirmi sekiz gün içinde cevap yoksa veya cevap olumsuzsa rejim hak sahibine sorulur; onun da en çok yirmi sekiz günü vardır."
+     ]
+    },
+    {
+     "b": "Karar ve tahsilat",
+     "m": [
+      "49",
+      "50",
+      "51"
+     ],
+     "p": [
+      "Hareket gümrüğü en geç altı ay içinde karar verir. Eşyanın vardığı gösterildiyse ibra eder; gösterilemediyse vergiyi ister. Usulsüzlük zaten belliyse her durumda araştırma beklenmez."
+     ],
+     "ornek": "Varış süresi 12 Şubat’ta doldu. Araştırma en geç 12 Ağustos’ta karara bağlanır; ibra yoksa kefile en geç 12 Kasım’da bildirim yapılır."
+    },
+    {
+     "b": "Kefile haber verilmezse",
+     "m": [
+      "53"
+     ],
+     "p": [
+      "Kefil, yıllar sonra habersiz bir borçla karşılaşmamalıdır. Bu yüzden ibra edilmeyen işlem dokuz ay içinde kendisine bildirilir. Ortak transitte ödenecek tutar da beyanın kabulünden itibaren üç yıl içinde bildirilir.",
+      "Bu bildirimler süresinde yapılmazsa ortak transitte kefil kurtulur. Rejim hak sahibinin borcu ise sürer."
+     ]
+    },
+    {
+     "b": "Borç kimin?",
+     "m": [
+      "54",
+      "55"
+     ],
+     "p": [
+      "Eşya transitten mevzuata aykırı çıkarılırsa rejim hak sahibi, eşyayı çıkaran, bunu bilerek katılan ve durumu bilerek satın alan birlikte sorumlu olur.",
+      "Yangında tamamen yok olan eşya için, bu durum kanıtlanırsa yükümlülük doğmaz; çünkü eşya ekonomiye girmemiştir."
+     ],
+     "ornek": "Şoför eşyayı yolda (E)’ye sattı. (E) eşyanın transitten kaçırıldığını biliyordu. Rejim hak sahibi, şoför ve (E) verginin tamamından birlikte sorumludur."
+    }
+   ],
+   "temel": [
+    "Varıştan haber gelmezse araştırma başlar.",
+    "Önce varış gümrüğüne, sonra rejim hak sahibine sorulur.",
+    "Eşya bulunamazsa vergi istenir ve kefile haber verilir."
+   ],
+   "sinav": [
+    "Her araştırma basamağında cevap için yirmi sekiz gün vardır (m.45).",
+    "Araştırma, varış süresinin sınırından itibaren en geç altı ayda karara bağlanır (m.49).",
+    "İbra edilmeyen işlem dokuz ay içinde kefile bildirilir (m.53).",
+    "Eşya mevzuata aykırı çıkarılırsa gümrük yükümlülüğü doğar (m.54).",
+    "Rejim hak sahibi ile eşyayı çıkaran ve bunu bilerek katılanlar birlikte sorumludur (m.55)."
+   ],
+   "analiz": [
+    {
+     "m": "53",
+     "p": "Ortak transitte bildirim süresinde yapılmazsa kefil kurtulur, rejim hak sahibi kurtulmaz."
+    },
+    {
+     "m": "54",
+     "p": "Eşyanın mücbir sebeple tamamen yok olduğu kanıtlanırsa yükümlülük doğmamış sayılır."
+    },
+    {
+     "m": "50",
+     "p": "Belirli hâllerde tahsilat için araştırma yapılması şart değildir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Aşama",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Varış gümrüğünün cevabı",
+       "28 gün"
+      ],
+      [
+       "Rejim hak sahibinin cevabı",
+       "28 gün"
+      ],
+      [
+       "Araştırma sonucuna karar",
+       "6 ay"
+      ],
+      [
+       "Kefile bildirim",
+       "9 ay"
+      ],
+      [
+       "Ortak transitte kefile tutar bildirimi",
+       "Beyanın kabulünden itibaren 3 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "49",
+     "f": "1",
+     "alinti": "en geç 6 ay içinde araştırma usulünün sonucuna karar verir",
+     "anlam": "Karar süresi."
+    },
+    {
+     "m": "53",
+     "f": "1",
+     "alinti": "dokuz ay içinde hareket gümrük idaresince kefile bildirilir",
+     "anlam": "Kefile bildirim."
+    },
+    {
+     "m": "53",
+     "f": "4",
+     "alinti": "Ancak rejim hak sahibinin yükümlülüğü devam eder",
+     "anlam": "Kefil kurtulsa da."
+    },
+    {
+     "m": "54",
+     "f": "1",
+     "alinti": "Eşyanın transit rejiminden mevzuata aykırı olarak çıkarılması",
+     "anlam": "Yükümlülüğün doğması."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "transit-takip-k1",
+     "deste": "sure",
+     "on": "Araştırmada cevap süresi?",
+     "arka": "28 gün",
+     "m": "45"
+    },
+    {
+     "id": "transit-takip-k2",
+     "deste": "sure",
+     "on": "Araştırma ne kadar sürede karara bağlanır?",
+     "arka": "En geç 6 ay",
+     "m": "49"
+    },
+    {
+     "id": "transit-takip-k3",
+     "deste": "sure",
+     "on": "Kefile bildirim süresi?",
+     "arka": "9 ay",
+     "m": "53"
+    },
+    {
+     "id": "transit-takip-k4",
+     "deste": "kavram",
+     "on": "Araştırma önce nerede başlar?",
+     "arka": "Varış gümrük idaresinde",
+     "m": "45"
+    },
+    {
+     "id": "transit-takip-k5",
+     "deste": "kavram",
+     "on": "Birden çok yükümlü nasıl sorumlu?",
+     "arka": "Müştereken ve müteselsilen",
+     "m": "55"
+    },
+    {
+     "id": "transit-takip-k6",
+     "deste": "kavram",
+     "on": "Kefile süresinde bildirilmezse ortak transitte?",
+     "arka": "Kefil kurtulur",
+     "m": "53"
+    },
+    {
+     "id": "transit-takip-k7",
+     "deste": "makam",
+     "on": "Açık beyanları aylık kim izler?",
+     "arka": "Bölge müdürlüğü",
+     "m": "57"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Haber gelmeyen transit",
+    "olaylar": [
+     {
+      "sure": "0",
+      "ad": "Varış süresi doldu",
+      "ayrinti": "Varış bilgisi yok (m.45)."
+     },
+     {
+      "sure": "28 gün",
+      "ad": "Varış gümrüğüne sorulur",
+      "ayrinti": "Cevap yoksa ya da olumsuzsa ikinci basamak (m.45)."
+     },
+     {
+      "sure": "28 gün",
+      "ad": "Rejim hak sahibine sorulur",
+      "ayrinti": "İbra için bilgi istenir (m.45)."
+     },
+     {
+      "sure": "6 ay",
+      "ad": "Karar",
+      "ayrinti": "İbra edilir veya tahsilata geçilir (m.49)."
+     },
+     {
+      "sure": "9 ay",
+      "ad": "Kefile bildirim",
+      "ayrinti": "İbra edilmediği bildirilir (m.53)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "28, 28, 6 ay, 9 ay."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce kapıya sor, sonra sahibine."
+    }
+   ],
+   "tuzak": [
+    "Altı ve dokuz ay beyanın verildiği günden değil, varış için tanınan süreden sayılır.",
+    "Kefilin kurtulması borcu ortadan kaldırmaz."
+   ]
+  }
+ ]
+}

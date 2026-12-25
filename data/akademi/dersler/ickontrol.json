@@ -1,0 +1,561 @@
+{
+ "id": "ickontrol",
+ "ad": "Kamu İç Kontrol Standartları Tebliği",
+ "kisa": "İç Kontrol Standartları",
+ "belge": "9.5.11799",
+ "aciklama": "Beş bileşen ve on sekiz standart. Derste madde olarak görünen sayı, standardın numarasıdır.",
+ "konular": [
+  {
+   "id": "ortam",
+   "ad": "Kontrol ortamı ve risk değerlendirme",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "amac": "İlk altı standardın ne istediğini ve hangi bileşene girdiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Standartların yapısı",
+     "m": [
+      "1",
+      "5"
+     ],
+     "p": [
+      "Kamu İç Kontrol Standartları beş bileşen altında on sekiz standarttan oluşur. Her standardın altında yerine getirilecek genel şartlar vardır.",
+      "Bu derste madde numarası olarak standart numarası kullanılır. Standart 1 etik değerlerle, Standart 5 planlamayla başlar."
+     ],
+     "dikkat": "Kontrol ortamı öbür dört bileşenin temelidir."
+    },
+    {
+     "b": "Etik değerler ve dürüstlük",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Personel davranış kurallarını bilmeli, yönetici uygulamada örnek olmalıdır. Hizmet alana da personele de adil ve eşit davranılır.",
+      "İdarenin bilgi ve belgeleri doğru, tam ve güvenilir olmalıdır."
+     ]
+    },
+    {
+     "b": "Misyon, görev tanımı ve hassas görev",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "İdarenin amacı ve her birimin görevi yazılı olur ve duyurulur. Kimin hangi yetki ve sorumluluğu taşıdığı görev dağılım çizelgesinde gösterilir.",
+      "Hassas görevler için ayrıca prosedür belirlenir; yöneticiler verilen işin sonucunu izler."
+     ],
+     "ornek": "Mühür ve anahtar teslimi hassas görev sayılırsa, kimin ne zaman devraldığını gösteren yazılı bir yöntem kurulur."
+    },
+    {
+     "b": "Personelin yeterliliği",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Her göreve en uygun kişi seçilir, eğitim ihtiyacı belirlenir ve eğitim her yıl planlanır. İşe alma ve yükselmede liyakat gözetilir.",
+      "Performans yılda en az bir kez değerlendirilir ve sonuç kişiyle konuşulur. Yetersiz olan geliştirilir, yüksek performans ödüllendirilir."
+     ]
+    },
+    {
+     "b": "Yetki devri",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Devrin sınırı yazılı belirlenir ve ilgililere bildirilir. Devredilen yetki, işin önemiyle uyumlu olmalı; alan kişi gerekli bilgi ve deneyime sahip bulunmalıdır.",
+      "Alan kişi belli aralıklarla bilgi verir, devreden de bu bilgiyi ister."
+     ],
+     "ornek": "Müdür belirli yazıların imzasını şefe bırakıyorsa hangi yazılar olduğunu yazıyla gösterir ve düzenli bilgi alır."
+    },
+    {
+     "b": "Planlama ve risk",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "İdare stratejik plan ve performans programı hazırlar, bütçesini bunlara uydurur. Hedefler belirli ve ölçülebilir olur.",
+      "Sonra bu hedefleri engelleyecek riskler her yıl belirlenir, olasılığı ve etkisi değerlendirilir, önlemler eylem planına bağlanır."
+     ],
+     "dikkat": "Risk çalışması bir kez yapılıp bırakılmaz, yılda en az bir kez yinelenir."
+    }
+   ],
+   "temel": [
+    "Beş bileşen vardır: kontrol ortamı, risk değerlendirme, kontrol faaliyetleri, bilgi ve iletişim, izleme.",
+    "Toplam on sekiz standart vardır.",
+    "İlk dört standart kontrol ortamı, 5 ve 6 risk değerlendirme bileşenindedir."
+   ],
+   "sinav": [
+    "Personelin performansı yılda en az bir kez değerlendirilir ve sonuç kendisiyle görüşülür (Standart 3).",
+    "Yetki devri yazılıdır, sınırları gösterilir (Standart 4).",
+    "Yetki devralan belli dönemlerde bilgi verir, devreden bu bilgiyi arar (Standart 4).",
+    "Hedefler spesifik, ölçülebilir, ulaşılabilir, ilgili ve süreli olur (Standart 5).",
+    "Riskler her yıl belirlenir, olasılık ve etkileri yılda en az bir kez analiz edilir (Standart 6).",
+    "Hassas görevlere ilişkin prosedürler belirlenir ve duyurulur (Standart 2)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Etik kuralın yazılı olması yetmez. Personelin onu bilmesi ve yöneticinin örnek olması istenir."
+    },
+    {
+     "m": "4",
+     "p": "Yetki devri işi kişiye bırakıp unutmak değildir. Bilgi akışı iki tarafın da ödevidir."
+    },
+    {
+     "m": "6",
+     "p": "Risk, idarenin hedefine ulaşmasını engelleyebilecek olaydır. Bu yüzden önce hedef, sonra risk belirlenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Beş bileşen",
+     "basliklar": [
+      "Bileşen",
+      "Standartlar"
+     ],
+     "satirlar": [
+      [
+       "Kontrol ortamı",
+       "1 - 4"
+      ],
+      [
+       "Risk değerlendirme",
+       "5 - 6"
+      ],
+      [
+       "Kontrol faaliyetleri",
+       "7 - 12"
+      ],
+      [
+       "Bilgi ve iletişim",
+       "13 - 16"
+      ],
+      [
+       "İzleme",
+       "17 - 18"
+      ]
+     ]
+    },
+    {
+     "ad": "İlk altı standart",
+     "basliklar": [
+      "No",
+      "Konu"
+     ],
+     "satirlar": [
+      [
+       "1",
+       "Etik değerler ve dürüstlük"
+      ],
+      [
+       "2",
+       "Misyon, organizasyon yapısı ve görevler"
+      ],
+      [
+       "3",
+       "Personelin yeterliliği ve performansı"
+      ],
+      [
+       "4",
+       "Yetki devri"
+      ],
+      [
+       "5",
+       "Planlama ve programlama"
+      ],
+      [
+       "6",
+       "Risklerin belirlenmesi ve değerlendirilmesi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "",
+     "alinti": "en az yılda bir kez değerlendirilmeli",
+     "anlam": "Performans."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "yetki devredene bilgi vermeli, yetki devreden ise bu bilgiyi aramalıdır",
+     "anlam": "Yetki devri."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "spesifik, ölçülebilir, ulaşılabilir, ilgili ve süreli olmalıdır",
+     "anlam": "Hedefin özellikleri."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "yılda en az bir kez analiz edilmelidir",
+     "anlam": "Risk analizi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ickontrol-ortam-k1",
+     "deste": "sayi",
+     "on": "İlk standart hangisidir?",
+     "arka": "Etik değerler ve dürüstlük",
+     "m": "1"
+    },
+    {
+     "id": "ickontrol-ortam-k2",
+     "deste": "sure",
+     "on": "Personel performansı ne sıklıkta değerlendirilir?",
+     "arka": "Yılda en az bir kez",
+     "m": "3"
+    },
+    {
+     "id": "ickontrol-ortam-k3",
+     "deste": "sure",
+     "on": "Riskler ne sıklıkta analiz edilir?",
+     "arka": "Yılda en az bir kez",
+     "m": "6"
+    },
+    {
+     "id": "ickontrol-ortam-k4",
+     "deste": "kavram",
+     "on": "Yetki devri nasıl yapılır?",
+     "arka": "Yazılı ve sınırları gösterilerek",
+     "m": "4"
+    },
+    {
+     "id": "ickontrol-ortam-k5",
+     "deste": "kavram",
+     "on": "İşe alma ve yükselmede hangi ilkeye uyulur?",
+     "arka": "Liyakat",
+     "m": "3"
+    },
+    {
+     "id": "ickontrol-ortam-k6",
+     "deste": "kavram",
+     "on": "Risklere karşı alınacak önlemler neye dönüştürülür?",
+     "arka": "Eylem planına",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "İç kontrolün beş bileşeni",
+    "katlar": [
+     {
+      "ad": "İzleme",
+      "ayrinti": "Standart 17 - 18"
+     },
+     {
+      "ad": "Bilgi ve iletişim",
+      "ayrinti": "Standart 13 - 16"
+     },
+     {
+      "ad": "Kontrol faaliyetleri",
+      "ayrinti": "Standart 7 - 12"
+     },
+     {
+      "ad": "Risk değerlendirme",
+      "ayrinti": "Standart 5 - 6"
+     },
+     {
+      "ad": "Kontrol ortamı",
+      "ayrinti": "Standart 1 - 4, hepsinin temeli"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Önce ortam, sonra risk, ardından kontrol, bilgi, izleme."
+    },
+    {
+     "tip": "sayı",
+     "metin": "4 + 2 + 6 + 4 + 2 = 18 standart."
+    }
+   ],
+   "tuzak": [
+    "Planlama ve programlama kontrol faaliyeti değil, risk değerlendirme standardıdır.",
+    "Yetki devri kontrol ortamındadır, kontrol faaliyetlerinde değildir.",
+    "Performans sonucu yalnız dosyaya konmaz, personelle görüşülür."
+   ]
+  },
+  {
+   "id": "faaliyet",
+   "ad": "Kontrol faaliyetleri, bilgi ve izleme",
+   "dk": 30,
+   "maddeler": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18"
+   ],
+   "amac": "Görevler ayrılığını, faaliyetlerin sürekliliğini, raporlamayı ve iç kontrolün değerlendirilmesini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kontrol yöntemi seçmek",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Gözden geçirme, örnekleme, karşılaştırma, onaylama ve doğrulama gibi yöntemlerden riske uygun olan seçilir. Kontrol işlemden önce, işlem sırasında ya da sonra yapılabilir.",
+      "Kontrolün maliyeti beklenen faydayı aşmamalıdır."
+     ]
+    },
+    {
+     "b": "Yazılı prosedür",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Mali karar ve işlemlerin nasıl yapılacağı yazılı olur. Yazı, işin başlamasını, uygulanmasını ve sonuçlanmasını kapsar; güncel, mevzuata uygun ve anlaşılır tutulur."
+     ]
+    },
+    {
+     "b": "Görevler ayrılığı ve amirin kontrolü",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Onaylama, uygulama, kaydetme ve kontrol farklı kişilerdedir. Personel azsa yönetici riskin farkında olur ve ek önlem alır.",
+      "Hiyerarşik kontrolde yönetici personelin işini izler, onaylar ve hatanın giderilmesi için talimat verir."
+     ],
+     "ornek": "İki memurlu bir serviste tahsilatı yapan memurun kayıtlarını amirin her gün örnekleme ile incelemesi böyle bir ek önlemdir."
+    },
+    {
+     "b": "Süreklilik ve bilgi sistemleri",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Personel yetersizliği, sistem değişikliği ya da olağanüstü durum işi durdurmamalıdır. Gerekirse vekil görevlendirilir, ayrılan personel işlerini raporla devreder.",
+      "Bilgi sisteminde veri girişi ve erişim yetkiye bağlanır; hatayı önleyen, bulan ve düzelten yöntemler kurulur."
+     ]
+    },
+    {
+     "b": "Bilgi, rapor, kayıt ve bildirim",
+     "m": [
+      "13",
+      "14",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Yönetici ve personel işine gereken bilgiye zamanında ulaşır. İdare her yıl amaçlarını ve performans programını, ayrıca bütçesinin ilk altı aylık sonucunu kamuoyuna açıklar.",
+      "Gelen ve giden evrak zamanında kaydedilir, kişisel veriler korunur.",
+      "Yolsuzluğu bildirme yolu bellidir ve bildiren kişi bu nedenle haksızlığa uğratılmaz."
+     ]
+    },
+    {
+     "b": "İzleme ve iç denetim",
+     "m": [
+      "17",
+      "18"
+     ],
+     "p": [
+      "İç kontrol yılda en az bir kez değerlendirilir. Değerlendirmeye birimler katılır; sonuçta alınacak önlemler eylem planına yazılır.",
+      "İç denetim fonksiyonel olarak bağımsızdır ve İç Denetim Koordinasyon Kurulunun standartlarına göre yürür."
+     ],
+     "dikkat": "İç kontrol yönetimin ve bütün personelin işidir; iç denetim onu bağımsız olarak inceler."
+    }
+   ],
+   "temel": [
+    "Aynı işi onaylayan, uygulayan, kaydeden ve kontrol eden kişi farklı olur.",
+    "Kontrolün maliyeti beklenen faydayı aşmaz.",
+    "İç kontrol sistemi yılda en az bir kez değerlendirilir."
+   ],
+   "sinav": [
+    "Kontroller işlem öncesi, süreç ve işlem sonrası olabilir (Standart 7).",
+    "Personel azlığından görevler ayrılamıyorsa yönetici riskin farkında olur ve önlem alır (Standart 9).",
+    "Gerekli hâllerde usulüne uygun vekil görevlendirilir (Standart 11).",
+    "Görevinden ayrılan personel iş durumunu ve belgeleri içeren rapor hazırlar (Standart 11).",
+    "Hata ve yolsuzluğu bildirene haksız, ayrımcı davranılmaz (Standart 16).",
+    "İç denetim fonksiyonel olarak bağımsızdır (Standart 18)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "Bir kişi hem ödemeyi onaylayıp hem kaydederse yaptığı hatayı kimse görmez. Ayrım bu nedenle konmuştur."
+    },
+    {
+     "m": "7",
+     "p": "Yüz liralık malı korumak için bin liralık kontrol kurulmaz. Fayda ile maliyet karşılaştırılır."
+    },
+    {
+     "m": "17",
+     "p": "Değerlendirme yalnız iç raporlara dayanmaz. Yönetici görüşü, şikâyetler, iç ve dış denetim raporları birlikte dikkate alınır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Karıştırılan üç standart",
+     "basliklar": [
+      "Standart",
+      "Sorduğu soru"
+     ],
+     "satirlar": [
+      [
+       "9 Görevler ayrılığı",
+       "İşin aşamaları farklı kişilerde mi?"
+      ],
+      [
+       "10 Hiyerarşik kontroller",
+       "Yönetici yapılan işi izliyor ve onaylıyor mu?"
+      ],
+      [
+       "11 Faaliyetlerin sürekliliği",
+       "Biri ayrılınca iş yürüyor mu?"
+      ]
+     ]
+    },
+    {
+     "ad": "Kontrolün zamanı",
+     "basliklar": [
+      "Tür",
+      "Örnek"
+     ],
+     "satirlar": [
+      [
+       "İşlem öncesi",
+       "Ödeme emrini imzadan önce incelemek"
+      ],
+      [
+       "Süreç",
+       "Sayım sürerken örnekleme yapmak"
+      ],
+      [
+       "İşlem sonrası",
+       "Kapanan dosyayı sonradan incelemek"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "görevleri farklı kişilere verilmelidir",
+     "anlam": "Görevler ayrılığı."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "maliyeti beklenen faydayı aşmamalıdır",
+     "anlam": "Fayda ve maliyet."
+    },
+    {
+     "m": "16",
+     "f": "",
+     "alinti": "haksız ve ayırımcı bir muamele yapılmamalıdır",
+     "anlam": "Bildiren personel."
+    },
+    {
+     "m": "17",
+     "f": "",
+     "alinti": "yılda en az bir kez değerlendirmelidir",
+     "anlam": "Değerlendirme."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ickontrol-faaliyet-k1",
+     "deste": "kavram",
+     "on": "Onaylama ile kaydetme aynı kişide olabilir mi?",
+     "arka": "Olmamalıdır",
+     "m": "9"
+    },
+    {
+     "id": "ickontrol-faaliyet-k2",
+     "deste": "sure",
+     "on": "İç kontrol sistemi ne sıklıkta değerlendirilir?",
+     "arka": "Yılda en az bir kez",
+     "m": "17"
+    },
+    {
+     "id": "ickontrol-faaliyet-k3",
+     "deste": "kavram",
+     "on": "Kontrolün maliyeti için ölçü nedir?",
+     "arka": "Beklenen faydayı aşmamak",
+     "m": "7"
+    },
+    {
+     "id": "ickontrol-faaliyet-k4",
+     "deste": "kavram",
+     "on": "Görevden ayrılan personel ne hazırlar?",
+     "arka": "İş durumunu içeren rapor",
+     "m": "11"
+    },
+    {
+     "id": "ickontrol-faaliyet-k5",
+     "deste": "makam",
+     "on": "İç denetim standartlarını kim belirler?",
+     "arka": "İç Denetim Koordinasyon Kurulu",
+     "m": "18"
+    },
+    {
+     "id": "ickontrol-faaliyet-k6",
+     "deste": "sure",
+     "on": "İdare bütçesinin ilk kaç aylık sonucunu kamuoyuna açıklar?",
+     "arka": "Altı ay",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir ödemede görevler ayrılığı",
+    "adimlar": [
+     {
+      "ad": "Onay",
+      "ayrinti": "Birinci kişi"
+     },
+     {
+      "ad": "Uygulama",
+      "ayrinti": "İkinci kişi"
+     },
+     {
+      "ad": "Kayıt",
+      "ayrinti": "Üçüncü kişi"
+     },
+     {
+      "ad": "Kontrol",
+      "ayrinti": "Dördüncü kişi"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Onayla, uygula, kaydet, kontrol et: dört iş ayrı elde."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kontrol pahalıysa yöntem yanlıştır."
+    }
+   ],
+   "tuzak": [
+    "Personel azlığı görevler ayrılığını önemsiz kılmaz; yönetici başka önlem alır.",
+    "Hiyerarşik kontrol, amirin kontrolüdür; iç denetim ise bağımsızdır.",
+    "Vekil görevlendirme sürekliliğin aracıdır, yetki devri değildir."
+   ]
+  }
+ ]
+}

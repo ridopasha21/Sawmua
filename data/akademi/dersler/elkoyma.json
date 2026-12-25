@@ -1,0 +1,305 @@
+{
+ "id": "elkoyma",
+ "ad": "5607’ye Göre Elkonulan Eşya ve Alıkonulan Taşıtlara İlişkin Uygulama Yönetmeliği",
+ "kisa": "Elkonulan eşya",
+ "belge": "7.5.19023",
+ "aciklama": "Teslim yeri, numune, imha, muhafaza ücreti ve masraflar.",
+ "konular": [
+  {
+   "id": "esya",
+   "ad": "Elkonulan eşyanın teslimi, numunesi, imhası ve masrafı",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16"
+   ],
+   "amac": "Yakalanan kaçak eşyanın kime teslim edileceğini, nasıl imha edileceğini ve masrafı kimin ödeyeceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Önce kapsam: akaryakıt burada yok",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Bu Yönetmelik kaçak şüphesiyle el konulan eşyanın ve alıkonulan taşıtın yakalama sonrasını düzenler. Kaçak akaryakıt özel güvenlik ve tasfiye kuralları gerektirdiği için dışarıda bırakılmıştır.",
+      "Eşyada el koyma, taşıtta alıkoyma denir. Taşıtın değeri bulunurken kara taşıtında kasko değeri, eşyada ise varsa mahkemenin belirlediği bedel esas olur."
+     ],
+     "ornek": "Kamyonda 5.000 paket kaçak sigara bulundu. Sigara el konulan eşya, taşımada kullanılan kamyon koşulları varsa alıkonulan taşıttır."
+    },
+    {
+     "b": "Tespit ve numune",
+     "m": [
+      "4",
+      "7"
+     ],
+     "p": [
+      "El koyma anında eşyayı tarif eden bilgiler yazılır: cins, miktar, marka, seri numarası ve ayırt edici özellik. Amaç, mahkemedeki eşya ile sahada yakalananın aynı eşya olduğunu gösterebilmektir.",
+      "Tahlil gerekiyorsa her çeşitten en az iki tahlile yetecek numune alınır. İlk sonuca itiraz edilirse ikinci tahlil yapılabilmelidir."
+     ],
+     "ornek": "Üç ayrı marka içki bulundu. Yalnız birinden numune almak yetmez; her markadan iki tahlile yetecek miktar ayrılır.",
+     "dikkat": "Bandrolsüz tütün, içki ve ilaçta miktar ayrıca sayılmıştır: örneğin sigarada on paket, şişelenmiş içkide iki şişe."
+    },
+    {
+     "b": "Eşyanın gideceği doğru kapı",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Kural, en yakın gümrük idaresine teslimdir. Fakat bazı eşya yanlış depoda zarar görür ya da tehlike yaratır. Döviz ve altın ilgili mali kuruma, kültür varlığı müzeye, hava taşıtı havalimanı işletmesine teslim edilir.",
+      "Radyoaktif madde bulunduğunda ilgili uzman kuruma, valiliğe ve gümrük idaresine hemen bildirim yapılır. Uzman gelmeden eşyayı alıp götürmek delili koruma değil, tehlikeyi büyütmedir."
+     ],
+     "ornek": "Yolcunun valizinden tarihî sikke çıktı. Sıradan eşya ambarı yerine müzeye teslim gerekir; tutanakta sikke sayısı ve özellikleri yazılır."
+    },
+    {
+     "b": "İmha hangi anda yapılır?",
+     "m": [
+      "7",
+      "8",
+      "10"
+     ],
+     "p": [
+      "Bandrolü bulunan tütün ve içki için önce tasfiye kararı istenir. El koymadan başlayarak altı ay içinde karar bildirilmezse numune ayrılır ve eşya imha edilir. Bandrolsüz ürünlerde akış daha hızlı düzenlenmiştir; numunesi alınan eşya için imhaya geçilir.",
+      "İmhayı başkan ve en az iki üyeden oluşan komisyon yapar. Eşyanın yeniden piyasaya dönememesi gerekir. İşlem görüntüye alınır ve kayıt beş yıl saklanır."
+     ],
+     "ornek": "Bandrollü 2.000 paket sigaraya 10 Mart'ta el konuldu, tasfiye kararı gelmedi. 10 Eylül'de altı ay dolar; numune korunarak imha adımına geçilir.",
+     "dikkat": "Önce numune, sonra imha."
+    },
+    {
+     "b": "Saklama ve taşıma parasını kim öder?",
+     "m": [
+      "11",
+      "12",
+      "14",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Muhafaza, taşıma ve imha giderleri döner sermayeden karşılanır. Alımlarda Kamu İhale Kanunu uygulanmaz, ama bu denetimsiz harcama demek değildir. Fiyat araştırılır ve harcama talimatı alınır; önce kamunun elindeki araç kullanılır.",
+      "Satışla tasfiye edilen eşyada muhafaza ücreti satış bedelinin yüzde on beşidir. Birden çok depo eşyayı sakladıysa bu pay sürelerine göre bölünür. Eşya sahibine yediemin olarak bırakılmışsa ona saklama ücreti ödenmez."
+     ],
+     "ornek": "Eşya 80.000'e satıldı, saklama payı 12.000 oldu. İlk depo 20, ikinci depo 40 gün sakladıysa paylar 4.000 ve 8.000 olur.",
+     "dikkat": "Yüzde on beş, eşyanın yakalama günündeki değerinden değil satış bedelinden bulunur."
+    }
+   ],
+   "temel": [
+    "Kaçak eşya yakalanınca önce ne olduğu tek tek yazılır.",
+    "Sonra güvenli bir yere teslim edilir. İlaç, para, tarihî eser gibi özel şeyler kendi uzman kurumuna gider.",
+    "İmha edilecekse bir komisyon bakar ve her şey videoya çekilir."
+   ],
+   "sinav": [
+    "Kaçak akaryakıt bu Yönetmelik’in dışındadır (m.1).",
+    "Kural: en yakın gümrük idaresine teslim (m.5). Hava taşıtı, para, kültür varlığı ve ilaç gibi eşya doğrudan ilgili kuruma gider.",
+    "Numune en az iki tahlile yetecek miktarda alınır (m.4).",
+    "Bandrollü tütün, alkollü içki ve benzerinde tasfiye kararı istenir; elkoymadan itibaren altı ayda karar bildirilmezse numune alınıp imha edilir (m.8).",
+    "İmha komisyonu: başkan ve en az iki üye (m.10). Video kaydı beş yıl saklanır (m.8).",
+    "Masraflar döner sermayeden karşılanır; alımlarda 4734 uygulanmaz (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Yükleme, boşaltma ve taşıma işini elkoyan birim sağlar. Teslim tutanakla yapılır."
+    },
+    {
+     "m": "7",
+     "p": "Numune, karar kesinleşince onu saklayan birim tarafından imha edilir ve tutanağa bağlanır."
+    },
+    {
+     "m": "12",
+     "p": "Satışla tasfiye edilen eşyada muhafaza ücreti satış bedelinin yüzde 15’idir. Sahibine yediemin olarak bırakılan eşya için ücret ödenmez."
+    },
+    {
+     "m": "15",
+     "p": "Önce elkonulan araç ya da idarenin aracı kullanılır; mümkün değilse masraf için harcama talimatı alınır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Nereye teslim edilir?",
+     "basliklar": [
+      "Eşya",
+      "Yer"
+     ],
+     "satirlar": [
+      [
+       "Genel eşya ve taşıt",
+       "En yakın gümrük idaresi"
+      ],
+      [
+       "Hava taşıtı",
+       "DHMİ müdürlüğü"
+      ],
+      [
+       "Döviz, altın, sahte para",
+       "Merkez Bankası şubesi veya mal müdürlüğü"
+      ],
+      [
+       "Kültür varlığı",
+       "Müze"
+      ],
+      [
+       "Gıda ve canlı hayvan",
+       "Tarım ve Orman Bakanlığı birimleri"
+      ]
+     ]
+    },
+    {
+     "ad": "Elkoyma ve alıkoyma",
+     "basliklar": [
+      "Ölçüt",
+      "Elkoyma",
+      "Alıkoyma"
+     ],
+     "satirlar": [
+      [
+       "Konusu",
+       "Eşya",
+       "Taşıt"
+      ],
+      [
+       "5607’deki yeri",
+       "m.9",
+       "m.10"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "kaçak akaryakıt hariç",
+     "anlam": "Kapsam dışı kalan."
+    },
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "en az iki tahlil yapılmasına yetecek miktarda",
+     "anlam": "Numune miktarı."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "Elkoyma tarihinden itibaren altı ay içinde",
+     "anlam": "Karar bekleme süresi."
+    },
+    {
+     "m": "8",
+     "f": "6",
+     "alinti": "beş yıl süreyle muhafaza edilir",
+     "anlam": "Video kaydı."
+    },
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "4734 sayılı Kamu İhale Kanunu hükümleri uygulanmaz",
+     "anlam": "Alımlardaki istisna."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "elkoyma-esya-k1",
+     "deste": "makam",
+     "on": "Elkonulan hava taşıtı nereye teslim edilir?",
+     "arka": "DHMİ müdürlüğüne",
+     "m": "5"
+    },
+    {
+     "id": "elkoyma-esya-k2",
+     "deste": "makam",
+     "on": "Döviz ve sahte para nereye teslim edilir?",
+     "arka": "Merkez Bankası şubesi veya mal müdürlüğü",
+     "m": "5"
+    },
+    {
+     "id": "elkoyma-esya-k3",
+     "deste": "sure",
+     "on": "Bandrollü tütünde karar en çok ne kadar beklenir?",
+     "arka": "6 ay",
+     "m": "8"
+    },
+    {
+     "id": "elkoyma-esya-k4",
+     "deste": "sure",
+     "on": "İmha videosu kaç yıl saklanır?",
+     "arka": "5 yıl",
+     "m": "8"
+    },
+    {
+     "id": "elkoyma-esya-k5",
+     "deste": "sayi",
+     "on": "İmha komisyonu en az kaç kişi?",
+     "arka": "3 (başkan ve 2 üye)",
+     "m": "10"
+    },
+    {
+     "id": "elkoyma-esya-k6",
+     "deste": "oran",
+     "on": "Satılan eşyada muhafaza ücreti?",
+     "arka": "Satış bedelinin yüzde 15’i",
+     "m": "12"
+    },
+    {
+     "id": "elkoyma-esya-k7",
+     "deste": "kavram",
+     "on": "Masraflar nereden karşılanır?",
+     "arka": "Döner sermaye gelirlerinden",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yakalanan eşyanın yolu",
+    "adimlar": [
+     {
+      "ad": "Tespit",
+      "sure": "",
+      "ayrinti": "Cinsi, miktarı, markası ve ayırt edici özellikleri yazılır (m.4)."
+     },
+     {
+      "ad": "Numune",
+      "sure": "2 tahlillik",
+      "ayrinti": "Tahlil gerekiyorsa tutanakla alınır (m.4)."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "",
+      "ayrinti": "En yakın gümrük idaresine veya özel kuruma (m.5)."
+     },
+     {
+      "ad": "Tasfiye veya imha",
+      "sure": "",
+      "ayrinti": "İmha komisyonla ve videoyla yapılır (m.8, m.10)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2-6-5: iki tahlillik numune, altı ay bekleme, beş yıl video."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Lunaparkta bulunan eşya gibi: ilaç revire, para vezneye, eski vazo müzeye."
+    }
+   ],
+   "tuzak": [
+    "Kaçak akaryakıtın kendi yönetmeliği vardır.",
+    "Komisyon başkan dâhil en az üç kişidir.",
+    "Sahibine yediemin bırakılan eşyada ücret ödenmez."
+   ]
+  }
+ ]
+}

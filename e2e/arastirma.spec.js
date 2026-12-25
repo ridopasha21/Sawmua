@@ -26,13 +26,17 @@ test('Araştırma: rehber sonucu sayfadaki rehberi açar; KEMT bağlantısı ve 
   await expect(page.locator('#rehberler details[open]')).toHaveCount(1);
 });
 
-test('Ana sayfa: hızlı hesap, çalışma yerleri ve kullanım anlatımı', async ({ page }) => {
+test('Ana sayfa: çalışma yerleri, hızlı hesap ve kullanım anlatımı', async ({ page }) => {
   await page.goto('/');
   const content = page.locator('#workspace');
-  await expect(content.getByRole('heading', { level: 2 })).toHaveText(['Çalışma yerleri', 'Nasıl kullanılır?']);
-  await expect(content.locator('.tool-card')).toHaveCount(10);
+  await expect(content.getByRole('heading', { level: 2 })).toHaveText(['Çalışma yerleri', 'Vergi hesapla', 'Nasıl kullanılır?', 'Gümrükte kimse yalnız değil.', 'Gözüne bir hata mı takıldı?']);
+  const foto = content.locator('.dayanisma img'); await foto.scrollIntoViewIfNeeded(); await expect.poll(() => foto.evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
+  await expect(content.locator('.tool-card:visible')).toHaveCount(6);
+  await content.locator('.mua-grup > summary').click();
+  await expect(content.locator('.mua-grup a.tool-card:visible')).toHaveCount(10);
   await expect(content.locator('.mod-tuslari a')).toHaveText(['Genel vergi', 'Alkol', 'Sigara ve tütün', 'Altın ve ziynet', 'GK 235/3']);
-  await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Vergi Masası/, /Araştırma/, /KEMT varakası/, /Tarife Karşılaştırma/, /Yabancı plakalı taşıt/, /Yolcu muayenesi/, /GTİP sörfü/, /Oyunlar/, /GTİP tanıtım/, /Mevzuat/]);
+  await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Mevzuat/, /Akademi/, /Oyunlar/, /Vergi Masası/, /Araştırma/, /Muayene/, /KEMT varakası/, /Tarife Karşılaştırma/, /GTİP sörfü/, /Yolcu muayenesi/, /Yabancı plakalı taşıt/, /Hızlı kargo/, /İhracat ve Özel Gümrük Rejimleri/, /Transit Muayenesi ve NCTS/, /Menşe/, /Gümrük kıymeti/]);
+  await expect(page.locator('.nav-list .nav-link:visible')).toHaveCount(7);
   await page.locator('.nav-list').getByRole('link', { name: /Araştırma/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Araştırma' })).toBeVisible();
   await page.setViewportSize({width: 320, height: 720});
@@ -137,7 +141,9 @@ test('Araştırma: üst menü telefonda katlanır, masaüstünde hizalı ve gör
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await ac.click();
   await expect(ac).toHaveAttribute('aria-expanded', 'true');
-  await expect(moduller.getByRole('link')).toHaveCount(8);
+  await expect(moduller.locator('a')).toHaveCount(12);
+  const muayene = moduller.locator('.kart-muayene > summary');
+  await muayene.click();
   await expect(moduller.getByRole('link', { name: 'Yabancı plakalı taşıt' })).toHaveAttribute('href', '../tasit/');
   await moduller.getByRole('link', { name: 'GTİP sörfü' }).focus();
   await page.keyboard.press('Escape');
@@ -159,6 +165,11 @@ test('Araştırma: üst menü telefonda katlanır, masaüstünde hizalı ve gör
     expect(yataySigiyor, `${width}px`).toBe(true);
     if (width < 960) await ac.click();
   }
+  await expect(muayene).toBeVisible();
+  if (!await moduller.getByRole('link', { name: 'GTİP sörfü' }).isVisible()) await muayene.click();
+  await page.keyboard.press('Escape');
+  await expect(moduller.getByRole('link', { name: 'GTİP sörfü' })).toBeHidden();
+  await muayene.click();
   await moduller.getByRole('link', { name: 'GTİP sörfü' }).click();
   await expect(page).toHaveURL(/\/sorf\/$/);
 });

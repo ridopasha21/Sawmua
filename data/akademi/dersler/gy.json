@@ -1,0 +1,2884 @@
+{
+ "id": "gy",
+ "ad": "Gümrük Yönetmeliği",
+ "kisa": "Yönetmelik",
+ "belge": "7.5.13472",
+ "aciklama": "Kanunun uygulaması: özet beyan, geçici depolama, kontrol hatları, muayene, antrepo tipleri, transit ve teminat.",
+ "konular": [
+  {
+   "id": "ozet",
+   "ad": "Özet beyan, boşaltma ve geçici depolama",
+   "dk": 30,
+   "maddeler": [
+    "61",
+    "67",
+    "74",
+    "75",
+    "76",
+    "77",
+    "79",
+    "84"
+   ],
+   "amac": "Eşyanın gelmeden önceki haberini, taşıttan inişini ve geçici depoda bekleyişini süreleriyle birlikte öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Eşya gelmeden önce neden haber istiyoruz?",
+     "m": [
+      "61",
+      "67"
+     ],
+     "p": [
+      "Bir gemi limana yanaştığında içinde ne olduğunu o anda öğrenmek geç kalmaktır. Özet beyan, riskli yükü eşya gelmeden seçebilmek için istenir. Bu yüzden süreler taşıtın hızına ve yükün türüne göre ayarlanmıştır.",
+      "Her eşya için gerekmez. Elektrik enerjisi, boru hattıyla gelen eşya, mektup ve basılı yayın, yolcu eşyası, ATA, CPD ve TIR karnesi kapsamındaki eşya listededir. Ortak yönleri, riskin düşük olması ya da bilginin zaten başka bir belgeyle gelmesidir. Yolcu eşyası geçici depolamaya konulursa özet beyan verilir."
+     ],
+     "ornek": "TIR karnesiyle gelen yükün bilgisi karnede ve elektronik kayıtlarda zaten vardır. Aynı bilgiyi bir de özet beyanla istemek tekrardan ibaret olurdu."
+    },
+    {
+     "b": "Denizde ve havada süreler",
+     "m": [
+      "67"
+     ],
+     "p": [
+      "Denizde üç kural vardır. Konteynerde özet beyan, eşya hareket limanında gemiye yüklenmeden en az yirmi dört saat önce verilir. Dökme ve ambalajlı eşyada ilk limana varmadan en az dört saat önce yeterlidir. Karadeniz, Akdeniz ve Avrupa Topluluğu limanlarından gelen eşyada süre, varıştan en az iki saat öncedir ve bu kural ilk ikisinin istisnasıdır.",
+      "Konteynerin farkı şudur: kapalı kutunun içi yolda değişmez ve gemiye bindikten sonra geri çevirmesi zordur. Bu yüzden kontrol yüklemeden önceye çekilmiştir. Yakın limandan gelen gemi ise birkaç saatte vardığı için iki saatle yetinilir.",
+      "Havada ölçü uçuş süresidir. Son hareket havalimanından Türkiye'deki ilk havalimanına uçuş dört saatten azsa özet beyan en geç uçak havalanana kadar; daha uzunsa inişten en az dört saat önce verilir."
+     ],
+     "ornek": "Şanghay'dan gelen konteyner: yüklemeden 24 saat önce. Köstence'den gelen konteyner: varıştan 2 saat önce. Brezilya'dan gelen dökme soya: varıştan 4 saat önce.",
+     "dikkat": "Sınavda önce limanın nerede olduğuna, sonra konteyner olup olmadığına bak. Yakın liman kuralı öncedir."
+    },
+    {
+     "b": "Demiryolu, karayolu ve süre başlangıcı",
+     "m": [
+      "67",
+      "77"
+     ],
+     "p": [
+      "Trende özet beyan, giriş gümrük idaresine varıştan en az iki saat önce verilir. Karayolunda özet beyan bilgilerini de içeren transit beyanı, taşıt giriş gümrüğüne varmadan elektronik olarak verilir; uluslararası sözleşme kapsamında başlamış transit bunun dışındadır.",
+      "Kanundaki kırk beş ve yirmi günlük bekleme süreleri özet beyana bağlanmıştır. Özet beyan eşya sunulmadan önce verildiyse bu süreler eşyanın gümrüğe sunulduğu tarihte başlar. Taşıt birden fazla limana uğruyorsa eşyanın boşaltılacağı idareye giriş kaydı esas alınır. Transitle gelen eşyada başlangıç, varış gümrüğüne sunulma tarihidir."
+     ],
+     "ornek": "Gemi 3 Nisan'da Mersin'e, 8 Nisan'da eşyanın boşaltılacağı İskenderun'a girdi. Kırk beş gün 8 Nisan'daki giriş kaydından başlar.",
+     "dikkat": "“Sunulma” ve “verilme” tarihleri şıklarda yan yana konur. Özet beyan önce verildiyse sunulma tarihine git."
+    },
+    {
+     "b": "Boşaltma listesi: beyan ile gerçeğin buluştuğu yer",
+     "m": [
+      "74",
+      "75"
+     ],
+     "p": [
+      "Eşya gümrük gözetiminde indirilir. Boşaltmayı izleyen yirmi dört saat içinde boşaltma listesi düzenlenir; gümrük memuru, taşıt sahibi, sürücüsü ya da temsilcisi ve depo personeli imzalar. Üç nüshanın biri gümrükte, biri eşyayı teslim edende, biri depo işletmesinde kalır.",
+      "Sonra liste özet beyanla karşılaştırılır. Referans özet beyandır: beyanda var, listede yoksa eksiklik; listede var, beyanda yoksa fazlalık vardır. Farklılık tutanağa bağlanır ve takibat başlar; özet beyanı verene bildirim yapılır.",
+      "Her fark ceza doğurmaz. Havayolunda bağlantının karıştığı, on gün içinde ve belirtilerle ispatlanırsa; trende mühürler sağlam ve şüphe yoksa Demiryollarının gerekçeli yazısıyla; dökme eşyada belirlenen oranlar içinde kalınırsa takibat yapılmaz ya da kaldırılır."
+     ],
+     "ornek": "Özet beyanda 200, listede 203 kap var. Üç kap özet beyan fazlasıdır. Önce açıklama istenir; yanlış yükleme kanıtlanamazsa Kanun m.237 uygulanır.",
+     "dikkat": "Eksik ve fazla, listeye göre değil özet beyana göre adlandırılır."
+    },
+    {
+     "b": "Bekleme süresi durur mu, uzar mı?",
+     "m": [
+      "76"
+     ],
+     "p": [
+      "Kural, işlemlerin süresinde bitmesidir. Ama kişinin elinde olmayan işler yüzünden süre erimesin diye iki kolaylık vardır.",
+      "Birincisi durmadır. Adli veya idari takibat ile izin, uygunluk belgesi, lisans, gözetim belgesi ve tahlil raporu gibi işlemlerde geçen günler hesaba katılmaz; işlem bitince kalan süre işlemeye devam eder. İkincisi uzatmadır. Süre bitmeden yazılı başvurulursa gümrük müdürlüğü süreyi uzatabilir; bir ayı aşan talepte gerekçe aranır.",
+      "Süre durduğu hâlde eşya yanlışlıkla tasfiyelik sayılmışsa, ihale ilanı yayımlanana ya da satış veya tahsis kararı alınana kadar başvurularak belge iptal ettirilebilir."
+     ],
+     "ornek": "Karayoluyla gelen eşyada 20 günün 12'si geçti, uygunluk belgesi için başvuru yapıldı ve belge 15 günde çıktı. 15 gün sayılmaz; geriye yine 8 gün kalır.",
+     "dikkat": "Durma sıfırlama değildir. Süre baştan başlamaz, kaldığı yerden sürer."
+    },
+    {
+     "b": "Geçici depolama yeri, yolcu ambarı ve rezerve",
+     "m": [
+      "77",
+      "78",
+      "79",
+      "84"
+     ],
+     "p": [
+      "Eşya bir işlem seçilene kadar geçici depolanan eşyadır. Ambar, depo, ardiye ve hangar gibi yerler geçici depolama yeridir; ağır eşya için liman içindeki açık alanlar da böyle sayılır. Depo olmayan yerde idarenin izin verdiği yere konulabilir, bu kez eşya sahibinden teminat istenir.",
+      "Yolcu eşyası ve idarece teslim alınan geçici ithal kişisel kara taşıtları üç ay kalabilir; talep edilirse mücbir sebep belgesi aranmadan üç aya kadar uzatılabilir.",
+      "Kırık, tamire muhtaç kaplar ve dağılmış eşya, depoya alınır alınmaz muayene edilip tutanağa bağlanır ve rezerve yerine konur. Kıymetli maden, mücevher, antika ve sanat eşyası da oraya konur. Rezerve yeri işletme personeli ile gümrük memurunun çift kilidi altındadır; tek anahtarla açılamaz."
+     ],
+     "ornek": "Koli depoya ezilmiş geldi. Hemen tutanak tutulmazsa hasarın taşıyıcıda mı, depoda mı olduğu sonradan anlaşılamaz. Tutanağın amacı bu soruyu baştan kapatmaktır."
+    }
+   ],
+   "temel": [
+    "Özet beyan, eşyanın “geliyorum” mesajıdır. Ne kadar önce verileceği taşıta ve yüke göre değişir: konteynerde yüklemeden bir gün önce, uçakta uçuşun uzunluğuna göre.",
+    "Eşya gümrük gözetiminde indirilir ve bir boşaltma listesi yapılır. Bu liste ile özet beyan yan yana konur: beyanda var, listede yoksa eksik; listede var, beyanda yoksa fazla.",
+    "Bir işlem seçilene kadar eşya “geçici depolanan eşya” sayılır. Kırık dökük kaplar ile altın, antika gibi değerli eşya ayrı ve korumalı rezerve yerine konur."
+   ],
+   "sinav": [
+    "Konteyner: gemiye yüklenmeden en az 24 saat önce. Dökme ve ambalajlı eşya: ilk limana varmadan en az 4 saat önce (m.67).",
+    "Karadeniz, Akdeniz ve Avrupa Topluluğu limanlarından deniz taşıması: ilk limana varmadan en az 2 saat önce (m.67/1-c).",
+    "Havayolu: kısa uçuşta en geç havalanma anı, uzun uçuşta inişten en az 4 saat önce. Demiryolu: varıştan en az 2 saat önce (m.67).",
+    "Boşaltma listesi 24 saat içinde, üç nüsha düzenlenir (m.74).",
+    "Beyanda var listede yok: özet beyan eksiği. Listede var beyanda yok: özet beyan fazlası (m.75).",
+    "Yolcu eşyası geçici depolama yerinde 3 ay kalabilir (m.79)."
+   ],
+   "analiz": [
+    {
+     "m": "67",
+     "p": "Kısa uçuş, son hareket havalimanı ile Türkiye’deki ilk havalimanı arasındaki süresi dört saatten az olan uçuştur; diğerleri uzun sayılır. Denizde (c) bendi, konteyner ve dökme kuralının istisnasıdır: yakın limanlardan gelen konteynerde de iki saat uygulanır."
+    },
+    {
+     "m": "77",
+     "p": "Özet beyan eşya sunulmadan önce verildiyse Kanunun 46’ncı maddesindeki 45 ve 20 günlük süreler, eşyanın gümrüğe sunulduğu tarihte başlar. Birden fazla limana uğranırsa boşaltmanın yapılacağı idareye giriş kaydı esas alınır."
+    },
+    {
+     "m": "76",
+     "p": "Adli veya idari takibat ile izin, tahlil raporu gibi belgelerin alınması sırasında geçen süre hesaba katılmaz. Süre uzatımı için sürenin bitiminden önce yazılı başvuru gerekir; bir ayı aşan talepte gerekçe belirtilir."
+    },
+    {
+     "m": "61",
+     "p": "Elektrik, boru hattı eşyası, mektup ve basılı yayın, yolcu eşyası, ATA ve TIR karnesi kapsamı eşya için özet beyan aranmaz. Yolcu eşyası geçici depolanırsa ise özet beyan verilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Özet beyan süreleri",
+     "basliklar": [
+      "Taşıma",
+      "En geç ne zaman?",
+      "Bent"
+     ],
+     "satirlar": [
+      [
+       "Deniz, konteyner",
+       "Yüklemeden 24 saat önce",
+       "67/1-a"
+      ],
+      [
+       "Deniz, dökme veya ambalajlı",
+       "İlk limana varıştan 4 saat önce",
+       "67/1-b"
+      ],
+      [
+       "Deniz, Karadeniz, Akdeniz ve Avrupa Topluluğu limanları",
+       "İlk limana varıştan 2 saat önce",
+       "67/1-c"
+      ],
+      [
+       "Hava, uçuş 4 saatten az",
+       "Uçağın havalandığı ana kadar",
+       "67/2-a-1"
+      ],
+      [
+       "Hava, diğer uçuşlar",
+       "İlk inişten 4 saat önce",
+       "67/2-a-2"
+      ],
+      [
+       "Demiryolu",
+       "Varıştan 2 saat önce",
+       "67/3"
+      ],
+      [
+       "Karayolu",
+       "Taşıt varmadan önce",
+       "67/4"
+      ]
+     ]
+    },
+    {
+     "ad": "Eksiklik ve fazlalık",
+     "basliklar": [
+      "Durum",
+      "Özet beyan",
+      "Boşaltma listesi"
+     ],
+     "satirlar": [
+      [
+       "Özet beyan eksiği",
+       "Var",
+       "Yok"
+      ],
+      [
+       "Özet beyan fazlası",
+       "Yok",
+       "Var"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "67",
+     "f": "1-a",
+     "alinti": "eşyanın gemiye yüklenmesinden en az yirmi dört saat önce",
+     "anlam": "Varıştan değil yüklemeden önce."
+    },
+    {
+     "m": "67",
+     "f": "2-a-1",
+     "alinti": "en geç uçağın havalandığı ana kadar",
+     "anlam": "Kısa mesafeli uçuş."
+    },
+    {
+     "m": "74",
+     "f": "1",
+     "alinti": "Üç nüsha olarak düzenlenip gümrük idaresince tasdik edilen",
+     "anlam": "Bir nüsha gümrükte kalır."
+    },
+    {
+     "m": "75",
+     "f": "3",
+     "alinti": "Boşaltma listesinde kayıtlı olmadığı halde özet beyanda kayıtlı bulunan eşya özet beyan eksiğidir",
+     "anlam": "Referans belge özet beyandır."
+    },
+    {
+     "m": "84",
+     "f": "3",
+     "alinti": "çift kilit altında bulundurulur",
+     "anlam": "İşletme personeli ve gümrük memurları birlikte."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-ozet-k1",
+     "deste": "sure",
+     "on": "Konteyner eşyasında özet beyan ne zaman verilir?",
+     "arka": "Gemiye yüklenmeden en az 24 saat önce",
+     "m": "67"
+    },
+    {
+     "id": "gy-ozet-k2",
+     "deste": "sure",
+     "on": "Uzun mesafeli uçuşta özet beyan ne zaman verilir?",
+     "arka": "İlk havalimanına inişten en az 4 saat önce",
+     "m": "67"
+    },
+    {
+     "id": "gy-ozet-k3",
+     "deste": "sure",
+     "on": "Demiryolunda özet beyan ne zaman verilir?",
+     "arka": "Giriş gümrük idaresine varıştan en az 2 saat önce",
+     "m": "67"
+    },
+    {
+     "id": "gy-ozet-k4",
+     "deste": "sure",
+     "on": "Kısa mesafeli uçuş kaç saatten az sürer?",
+     "arka": "Dört saatten az",
+     "m": "67"
+    },
+    {
+     "id": "gy-ozet-k5",
+     "deste": "sure",
+     "on": "Boşaltma listesi kaç saat içinde verilir?",
+     "arka": "Boşaltmadan sonra 24 saat içinde",
+     "m": "74"
+    },
+    {
+     "id": "gy-ozet-k6",
+     "deste": "sayi",
+     "on": "Boşaltma listesi kaç nüsha düzenlenir?",
+     "arka": "Üç",
+     "m": "74"
+    },
+    {
+     "id": "gy-ozet-k7",
+     "deste": "sure",
+     "on": "Yolcu eşyası geçici depolama yerinde ne kadar kalabilir?",
+     "arka": "Üç ay",
+     "m": "79"
+    },
+    {
+     "id": "gy-ozet-k8",
+     "deste": "kavram",
+     "on": "Kıymetli maden, antika ve sanat eşyası nereye konur?",
+     "arka": "Rezerve yerine, mühür tatbik edilerek",
+     "m": "84"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Özet beyan saati: varıştan geriye doğru",
+    "olaylar": [
+     {
+      "sure": "24 saat",
+      "ad": "Konteyner, deniz",
+      "ayrinti": "Eşya hareket limanında gemiye yüklenmeden en az 24 saat önce (m.67/1-a)."
+     },
+     {
+      "sure": "4 saat",
+      "ad": "Dökme ve ambalajlı eşya, deniz",
+      "ayrinti": "Türkiye’deki ilk varış limanına gelmeden (m.67/1-b)."
+     },
+     {
+      "sure": "4 saat",
+      "ad": "Uzun mesafeli uçuş",
+      "ayrinti": "İlk havalimanına inilmeden (m.67/2)."
+     },
+     {
+      "sure": "2 saat",
+      "ad": "Yakın limanlar ve demiryolu",
+      "ayrinti": "Karadeniz, Akdeniz ve Avrupa Topluluğu limanlarından deniz taşıması; demiryolunda giriş idaresine varmadan (m.67/1-c, m.67/3)."
+     },
+     {
+      "sure": "Kalkış anı",
+      "ad": "Kısa mesafeli uçuş",
+      "ayrinti": "En geç uçağın havalandığı ana kadar (m.67/2)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kutu ağırdır, bir gün önceden haber ister (24). Dökme ve uzun uçuş 4, tren ve yakın liman 2."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Memur iki listeyi üst üste koyar. Beyanda adı olup inmeyen yolcu “eksik”, adı olmadan inen “fazla”dır."
+    }
+   ],
+   "tuzak": [
+    "Konteynerde süre varıştan değil yüklemeden hesaplanır.",
+    "Yakın limandan gelen konteynerde 24 saat değil 2 saat kuralı uygulanır.",
+    "Eksik ve fazla nitelemesi boşaltma listesine göre değil özet beyana göre yapılır.",
+    "Yolcu eşyasında özet beyan aranmaz, ama geçici depolanırsa verilmesi gerekir."
+   ]
+  },
+  {
+   "id": "muayene",
+   "ad": "Kontrol hatları, muayene ve tahlil",
+   "dk": 35,
+   "maddeler": [
+    "180",
+    "182",
+    "183",
+    "184",
+    "185",
+    "187",
+    "189",
+    "192",
+    "196",
+    "199",
+    "585",
+    "588",
+    "589",
+    "590"
+   ],
+   "amac": "Bir beyannamenin hangi hatta neden düştüğünü, muayenenin nasıl yapıldığını ve tahlile itirazın yolunu bilmek. Bu konu doğrudan muayene memurunun günlük işidir.",
+   "anlatim": [
+    {
+     "b": "Dört renk ne anlatır?",
+     "m": [
+      "180",
+      "184"
+     ],
+     "p": [
+      "Beyannamenin nasıl kontrol edileceğini ve hangi memura gideceğini bilgisayar sistemi, risk kriterlerine göre belirler. Böylece hem gerçekten riskli eşyaya zaman kalır hem de seçim kişisel tercihe bırakılmaz.",
+      "Kırmızı hatta hem belge hem eşya kontrol edilir. Sarı hatta yalnız beyanname ve ekleri incelenir. Yeşil hatta ikisine de bakılmaz. Mavi hat ise yalnız ihracatta, onaylanmış kişi statüsündeki firmalar içindir; kontrol eşya çıktıktan sonra yapılır.",
+      "Yetkilendirilmiş yükümlü sertifikası sahiplerinin beyannameleri kontrole seçilirse öncelikle ele alınır. Bu bir muafiyet değil, sıra kolaylığıdır."
+     ],
+     "ornek": "Aynı firmanın iki beyannamesi aynı gün farklı renge düşebilir. Renk firmanın karnesi değil, o işlemin risk sonucudur.",
+     "dikkat": "Mavi hat “kontrolsüz” değildir, kontrolü sonraya kalan hattır. İthalatta mavi hat yoktur."
+    },
+    {
+     "b": "Belge kontrolü: sarı hatta neye bakılır?",
+     "m": [
+      "183",
+      "193"
+     ],
+     "p": [
+      "Memur beyannameyi ve eklerini yan yana koyar: fatura ile kıymet, taşıma belgesi ile miktar, menşe belgesi ile menşe, izin belgeleri ile eşyanın tarifesi birbirini tutuyor mu? Tarife, kıymet, miktar ve kısıtlayıcı önlemler incelenir, uygunsa sistemde onay verilir.",
+      "Ciddi bir farklılık görülür ve muayene gerekirse memur eşyayı kendiliğinden açmaz. Beyannamenin kendisine havale edildiği tarih ve saatten itibaren en geç yirmi dört saat içinde idare amirine bildirir. Amir uygun görürse beyanname muayene memuruna geçer; uygun görmezse ilk memur kaldığı yerden devam eder.",
+      "Fark tespit edilirse sistemde düzeltme yapılır ve idare amirince beyan sahibine tebliğ edilir."
+     ],
+     "ornek": "Faturada “pamuklu gömlek”, çeki listesinde “deri ceket” yazıyor. Memur bunu amire bildirir, muayene kararı verilirse eşya açılır.",
+     "dikkat": "24 saat, farkın bulunduğu andan değil havale anından başlar."
+    },
+    {
+     "b": "Tam ve kısmi muayene",
+     "m": [
+      "182",
+      "187",
+      "189",
+      "190"
+     ],
+     "p": [
+      "Muayene yalnız kapağı açıp bakmak değildir. Kapların cinsi, markası, numarası ve adedi; eşyanın ağırlığı ve ölçüsü; tarifesi, menşei ve kıymeti hakkındaki beyanın doğruluğu araştırılır.",
+      "Tam muayenede eşyanın tamamı, kısmi muayenede onu temsil edecek yeterli miktarı kontrol edilir. Yöntemi sistem belirler; belirlememişse muayene memuru eşyanın niteliğine göre seçer. Kısmi muayenede fark çıkarsa ya da memur gerek görürse tam muayeneye geçilir ve gerekçesi sisteme yazılır.",
+      "Muayene izinli yerlerde veya antrepoda yapılır; beyan sahibi isterse idare amiri başka bir yerde yapılmasına izin verebilir. Taşıma, açma, tartma, kapatma ve numune gönderme giderlerinin hepsi beyan sahibine aittir.",
+      "Memur, eşya hâlâ gözetim altındaysa bir hatayı düzeltmek veya eksiği tamamlamak için yeniden muayene yapabilir. Muayeneyi tamamlayamazsa amirin oluruyla başka memur görevlendirilir."
+     ],
+     "ornek": "100 kolilik partiden 10 koli açıldı, birinde beyan edilmeyen eşya bulundu. “Oranı düşük” denilip geçilemez; tam muayeneye geçilir.",
+     "dikkat": "Açılan kapların numaraları kısmi muayenede mutlaka kaydedilir. Sonradan “hangisine bakıldı?” sorusunun cevabı budur."
+    },
+    {
+     "b": "Farklılık bulundu: ne olur?",
+     "m": [
+      "192",
+      "193"
+     ],
+     "p": [
+      "Önce farkın nedenine bakılır. Eksiklik telef, kayıp, çalınma ya da noksan gönderme yüzünden olmuş ve bu anlaşılmışsa eksik kısmın kıymeti matrahtan düşülür. Fark, eşyanın tabiatından kaynaklanan ve yönetmelik ekindeki oranlar içinde kalan bir fireyse tespit edilen miktar üzerinden işlem yapılır, ceza uygulanmaz.",
+      "Tarife, miktar, kıymet veya menşe farkında yalnız vergi hesabı yapılıp bırakılmaz. Yeni tarife eşyayı izne, gözetime ya da ek yükümlülüğe sokuyor mu; olay kaçakçılık mevzuatını ilgilendiriyor mu? Bunlara da bakılır."
+     ],
+     "ornek": "Eşyanın tarifesi değişince vergi farkı çok küçük çıktı, ama yeni pozisyon uygunluk belgesine tabi. Asıl mesele vergi değil, belgedir."
+    },
+    {
+     "b": "Muayene edilmeyen eşya",
+     "m": [
+      "185"
+     ],
+     "p": [
+      "Bazı eşya, kaynağı ve niteliği nedeniyle muayene dışında tutulur: Cumhurbaşkanının zatı ve ikametgâhı için gelen eşya, gizliliği önceden bildirilen belli kurum eşyası, yabancı devlet başkanları ile ailelerinin ve refakatlerindeki görevlilerin eşyası, yabancı temsilciliklerin resmî görevle ilgili eşyası, içinde gizli evrak bulunan mühürlü kurye çantaları.",
+      "Burada ölçü kişinin unvanı kadar eşyanın amacıdır: temsilcilik için “resmî bir görevin yapılması ile ilgili” olma şartı aranır."
+     ],
+     "dikkat": "Kurye çantasının “mühürlü” olması aranır. Mührü olmayan çanta bu istisnaya girmez."
+    },
+    {
+     "b": "Laboratuvar tahlili ve numune",
+     "m": [
+      "196",
+      "197",
+      "199"
+     ],
+     "p": [
+      "Bir tozun hangi kimyasal olduğunu göz söyleyemez. Bazı tarife pozisyonlarındaki eşya, listede yer alan eşya ve tarifesi muayeneyle belirlenemeyen eşya laboratuvara gönderilir. Aynı gönderici, alıcı ve menşeli eşya sürekli geliyorsa ve belgelerde fark yoksa, en çok bir yıllık tahlil raporuna itibar edilebilir; kanunda ayrı tutulan eşya ve tam muayeneye düşen beyannamede bu kolaylığın sınırları vardır.",
+      "Numune eşyayı temsil etmeli ve en az iki tahlile yetmelidir. İkinci tahlil ihtimali baştan hesaba katılır. Petrol ürünleri ve alkolde en az bir litre, öteki sıvılarda en az yarım litre, tozlarda en az 250 gram alınır; orijinal ambalajlı, kıymetli ve az bulunan numune istisnadır.",
+      "Etiket kabın kapağına değil kendisine yapıştırılır, ağzı mühürlenir. Numune için eşya sahibine bedel ödenmez."
+     ],
+     "ornek": "Etiket kapağa yapıştırılırsa kapaklar karıştığında iki firmanın numunesi yer değiştirebilir. Kuralın nedeni budur."
+    },
+    {
+     "b": "Tahlile ve karara itiraz",
+     "m": [
+      "585",
+      "588",
+      "589",
+      "590"
+     ],
+     "p": [
+      "Vergiye, cezaya ve idari karara itiraz tebliğden itibaren on beş gün içinde, gerekçeli dilekçeyle yapılır. İdare önce şekle bakar: süresinde mi, veren yükümlü ya da temsilcisi mi? Taahhütlü postada, dilekçenin postaya verildiği gün; öteki yollarda idarenin kaydına girdiği gün esas alınır.",
+      "Tahlil sonucuna da on beş gün içinde itiraz edilir. İkinci tahlili, ilkini yapan dışındaki iki kimyager yapar. Yükümlü, gümrük kimyageri olmayan bir gözlemci bulundurabilir; gözlemci gelmezse tahlil onsuz yapılır.",
+      "İkinci tahlilin sonucu eşyanın teknik özelliği yönünden kesindir. Kesinlik bununla sınırlıdır; hangi tarife pozisyonunun uygulanacağına ve vergiye ilişkin hukuki tartışma ayrıca itiraz konusu olabilir."
+     ],
+     "ornek": "Tahlil “ürün yüzde 60 polyester” dedi, ikinci tahlil de aynı sonucu verdi. Artık oran tartışılmaz. Ama bu üründe hangi pozisyonun uygulanacağı tartışılabilir.",
+     "dikkat": "Adi postayla gönderilen dilekçede postaya verme günü değil, idarenin kayıt günü esas alınır."
+    }
+   ],
+   "temel": [
+    "Sistem beyannameye bir renk verir. Kırmızıda hem belgeye hem eşyaya bakılır, sarıda yalnız belgeye. Yeşilde ikisine de bakılmaz. Mavi yalnız ihracattadır; kontrol, eşya çıktıktan sonra yapılır.",
+    "Muayene eşyanın tamamına (tam) ya da onu temsil eden kısmına (kısmi) yapılır. Kısmi muayenede bir fark çıkarsa tamamı açılır.",
+    "Kodu gözle anlaşılamayan eşya laboratuvara gider. Sonuca itiraz edilirse ilk tahlili yapmayan iki kimyager bakar ve onların sonucu kesindir."
+   ],
+   "sinav": [
+    "Dört hat: kırmızı, sarı, mavi, yeşil (m.180). Hattı ve görevli memuru sistem risk kriterlerine göre belirler.",
+    "Kısmi muayenede farklılık bulunursa tam muayene yapılır (m.182/3).",
+    "Belge kontrolündeki memur muayene gerekli görürse en geç 24 saat içinde idare amirine bildirir (m.183/2).",
+    "Muayene giderlerini beyan sahibi karşılar (m.189).",
+    "Numune en az iki tahlile yetecek miktarda alınır (m.199).",
+    "Tahlil sonucuna itiraz 15 gün içinde yapılır (m.588); ikinci tahlil kesindir (m.590)."
+   ],
+   "analiz": [
+    {
+     "m": "180",
+     "p": "Kırmızı ile sarı arasındaki tek fark muayenedir. Yeşil ile mavi arasındaki fark kontrolün ertelenmesidir: mavi hatta onaylanmış kişilerin ihracat beyanı, çıkış tamamlandıktan sonra kontrol edilir."
+    },
+    {
+     "m": "182",
+     "p": "Muayene altı şeyi kapsar: kapların cins, marka, numara ve adedi; ağırlık ve ölçü; tarife; menşe; kıymet. Yöntemi sistem belirler, belirlemediyse muayene memuru seçer."
+    },
+    {
+     "m": "183",
+     "p": "Belge kontrolündeki memur muayeneye kendisi geçemez. Amir uygun görürse beyanname muayene memuruna havale edilir, uygun görmezse memur kaldığı yerden devam eder."
+    },
+    {
+     "m": "589",
+     "p": "İkinci tahlili, ilk tahlili yapanın dışında iki kimyager yapar. Yükümlü isterse gözlemci kimyager bulunabilir; gelmezse tahlil onsuz yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Dört hat",
+     "basliklar": [
+      "Hat",
+      "Belge kontrolü",
+      "Muayene",
+      "Özelliği"
+     ],
+     "satirlar": [
+      [
+       "Kırmızı",
+       "Var",
+       "Var",
+       "En sıkı kontrol"
+      ],
+      [
+       "Sarı",
+       "Var",
+       "Yok",
+       "Beyanname ve ekler incelenir"
+      ],
+      [
+       "Mavi",
+       "Çıkıştan sonra",
+       "Çıkıştan önce yok",
+       "Yalnız ihracat, onaylanmış kişi"
+      ],
+      [
+       "Yeşil",
+       "Yok",
+       "Yok",
+       "Belge kontrolü de muayene de yok"
+      ]
+     ]
+    },
+    {
+     "ad": "Tam ve kısmi muayene",
+     "basliklar": [
+      "Ölçüt",
+      "Tam",
+      "Kısmi"
+     ],
+     "satirlar": [
+      [
+       "Kapsam",
+       "Eşyanın tamamı",
+       "Temsil edecek yeterli miktar"
+      ],
+      [
+       "Fark çıkarsa",
+       "Zaten tamamına bakılmıştır",
+       "Tam muayeneye geçilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "180",
+     "f": "2-a",
+     "alinti": "eşyanın muayenesi ile birlikte belge kontrolünün de yapıldığı hattır",
+     "anlam": "Kırmızı hat."
+    },
+    {
+     "m": "180",
+     "f": "2-c",
+     "alinti": "eşyanın çıkış işlemlerinin tamamlanmasından önce belge kontrolüne veya muayeneye tabi tutulmadığı hattır",
+     "anlam": "Mavi hat."
+    },
+    {
+     "m": "182",
+     "f": "3",
+     "alinti": "Kısmi muayene esnasında bir farklılık tespit edilmesi",
+     "anlam": "Tam muayeneye geçiş sebebi."
+    },
+    {
+     "m": "183",
+     "f": "2",
+     "alinti": "en geç yirmidört saat içinde bu hususu idare amirine bildirir",
+     "anlam": "Süre havaleden itibaren işler."
+    },
+    {
+     "m": "590",
+     "f": "1",
+     "alinti": "İkinci tahlil sonucu, eşyanın teknik özellik ve niteliklerinin tayin ve tespiti bakımından kesindir",
+     "anlam": "Üçüncü tahlil yoktur."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-muayene-k1",
+     "deste": "kavram",
+     "on": "Hem belge kontrolü hem muayene yapılan hat?",
+     "arka": "Kırmızı",
+     "m": "180"
+    },
+    {
+     "id": "gy-muayene-k2",
+     "deste": "kavram",
+     "on": "Yalnız belge kontrolü yapılan hat?",
+     "arka": "Sarı",
+     "m": "180"
+    },
+    {
+     "id": "gy-muayene-k3",
+     "deste": "kavram",
+     "on": "Yalnız ihracatta, onaylanmış kişilerin yararlandığı hat?",
+     "arka": "Mavi",
+     "m": "180"
+    },
+    {
+     "id": "gy-muayene-k4",
+     "deste": "sure",
+     "on": "Belge kontrolündeki memur muayene gereğini kaç saatte bildirir?",
+     "arka": "24 saat",
+     "m": "183"
+    },
+    {
+     "id": "gy-muayene-k5",
+     "deste": "makam",
+     "on": "Muayenenin gerekli olduğu kime bildirilir?",
+     "arka": "İdare amirine",
+     "m": "183"
+    },
+    {
+     "id": "gy-muayene-k6",
+     "deste": "sure",
+     "on": "Tahlil sonucuna itiraz süresi?",
+     "arka": "Tebliğden itibaren 15 gün",
+     "m": "588"
+    },
+    {
+     "id": "gy-muayene-k7",
+     "deste": "sayi",
+     "on": "İkinci tahlili kaç kimyager yapar?",
+     "arka": "İlkini yapan dışında iki kimyager",
+     "m": "589"
+    },
+    {
+     "id": "gy-muayene-k8",
+     "deste": "sayi",
+     "on": "Numune en az kaç tahlile yetecek kadar alınır?",
+     "arka": "İki",
+     "m": "199"
+    },
+    {
+     "id": "gy-muayene-k9",
+     "deste": "kavram",
+     "on": "Muayenenin gerektirdiği taşıma ve elleçleme giderini kim karşılar?",
+     "arka": "Beyan sahibi",
+     "m": "189"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Beyanname hangi hatta?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Çıkış işlemi tamamlanmadan önce belgeye bakılacak mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Eşya da muayene edilecek mi?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "s"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Onaylanmış kişinin ihracatı mı ve kontrol çıkıştan sonra mı yapılacak?",
+      "secenek": [
+       [
+        "Evet",
+        "m"
+       ],
+       [
+        "Hayır, kontrol yok",
+        "y"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "Kırmızı hat: muayene ve belge kontrolü birlikte.",
+      "m": "180"
+     },
+     "s": {
+      "sonuc": "Sarı hat: yalnız beyanname ve ekleri kontrol edilir.",
+      "m": "180"
+     },
+     "m": {
+      "sonuc": "Mavi hat: kontrol çıkıştan sonra yapılır.",
+      "m": "180"
+     },
+     "y": {
+      "sonuc": "Yeşil hat: belge kontrolü de muayene de yok.",
+      "m": "180"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Trafik ışığı: kırmızıda dur ve her şeyi göster, sarıda yavaşla ve kâğıdını göster, yeşilde geç. Mavi denizdir: ihracat gitti, sonra bakarız."
+    },
+    {
+     "tip": "akrostiş",
+     "metin": "K-S-M-Y: Kasa açılır, Sayfa okunur, Mal gider, Yol açık."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İkinci tahlil: iki kimyager, ikinci ve son söz."
+    }
+   ],
+   "tuzak": [
+    "Mavi hat ithalatta yoktur ve “kontrolsüz” değildir; kontrol sonraya kalır.",
+    "Sarı hatta muayene yapılmaz, ama ciddi fark görülürse amirin oluruyla muayeneye geçilebilir.",
+    "Belge kontrolündeki memur 24 saati kendisine havale edilen tarih ve saatten hesaplar.",
+    "Diplomatik temsilciliklerin resmî görevle ilgili eşyası muayeneye tabi tutulmaz (m.185)."
+   ]
+  },
+  {
+   "id": "antrepo",
+   "ad": "Antrepo tipleri ve antrepo işlemleri",
+   "dk": 30,
+   "maddeler": [
+    "329",
+    "330",
+    "331",
+    "333",
+    "334",
+    "346",
+    "519",
+    "526",
+    "536",
+    "538",
+    "545",
+    "551",
+    "553",
+    "555",
+    "556"
+   ],
+   "amac": "Altı antrepo tipini “kim işletir, kim sorumludur” sorusuyla ayırt etmek; devir, süre, sayım ve teminat kurallarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Altı harfi bir soruyla çöz: kim sorumlu?",
+     "m": [
+      "329"
+     ],
+     "p": [
+      "Antrepo tipleri harf harf ezberlenince birbirine karışır. Bunun yerine iki soru sor: Bu depoyu herkes kullanabilir mi? Eşya eksilirse kim öder?",
+      "Herkes kullanabiliyorsa genel antrepodur: A, B ve F. A tipinde işletici stok kaydını tutar ve eksiklikten sorumludur. B tipinde işletici yalnız yeri kiralar; beyannameyi kullanıcı verir, sorumluluk da onundur. F tipini gümrük idaresi işletir.",
+      "Yalnız işleticinin eşyası konuluyorsa özel antrepodur: C, D ve E. Üçünde de işletici ile kullanıcı aynı kişidir. C düz özel antrepodur. D'de vergi, Kanun m.104/3 uyarınca eşyanın antrepoya girdiği tarihteki unsurlara göre hesaplanabilir. E'de ayrı bir antrepo binası şart değildir; izin sahibinin depolama yeri antrepo sayılır ya da depo olmadan da rejim hükümleri uygulanır."
+     ],
+     "ornek": "Bir lojistik firması deposunu onlarca ithalatçıya açtı, stokları kendisi izliyor: A tipi. Aynı firma yalnız raf kiralıyor, beyannameyi müşteriler veriyor: B tipi. Otomobil fabrikası kendi parçaları için depo açtı: özel antrepo.",
+     "dikkat": "A, B ve F genel; C, D ve E özeldir. F alfabede özel grubun ardından gelir ama geneldir."
+    },
+    {
+     "b": "Antrepoya ne girer, ne izinle girer?",
+     "m": [
+      "330",
+      "331"
+     ],
+     "p": [
+      "Serbest dolaşımda olmayan eşya vergisi ve ticaret politikası önlemleri uygulanmadan antrepoya konulur. İhracat önlemlerinden yararlanacak serbest dolaşımdaki eşya da konulabilir; ama bu eşyanın sonunda ihraç edilmesi ya da başka bir onaylanmış işleme girmesi zorunludur.",
+      "Bazı eşya ancak bölge müdürlüğünün izniyle alınır: Türkiye'ye girmesi veya transiti yasak eşya, başka ülke malı izlenimi veren eşya, yerli ürünleri yabancı gösterecek etiket ve damgalar, fikri ve sınai hakları ihlal eden eşya, süresi dolduğu için tasfiyesi gereken ya da terk edilen eşya.",
+      "İzin aranmasının nedeni basittir: antrepo bekleme yeridir, yasağı aşma yeri değildir."
+     ],
+     "ornek": "Üzerinde “Made in Italy” yazan ama başka ülkede üretilmiş çantalar antrepoya sıradan eşya gibi alınamaz; bölge müdürlüğünün izni gerekir."
+    },
+    {
+     "b": "Antrepoda satış ve devir",
+     "m": [
+      "333"
+     ],
+     "p": [
+      "Eşya antrepodayken satılabilir. Yeni alıcı, devirden itibaren beş iş günü içinde eşyaya yeni bir işlem veya kullanım seçer ya da yeni antrepo beyannamesi verir. Gecikirse geçen her gün için usulsüzlük cezası uygulanır.",
+      "Devirle vergi, para cezası ve öteki hukuki sorumluluklar da yeni sahibine geçer. Bu yüzden zincirleme devir engellenmiştir: yeni antrepo beyannamesi verilmeden eşya ikinci kez devredilemez. Haciz veya ihtiyati tedbir varsa engel çözülmeden işlem yapılmaz.",
+      "Solvent ve baz yağ için özel sınır vardır: devralan serbest dolaşıma sokacaksa satışla devre izin verilmez."
+     ],
+     "ornek": "Cuma günü devralınan eşya için beş iş günü, araya resmî tatil girmezse izleyen cuma dolar. Takvim günü sayan kişi süreyi yanlış hesaplar.",
+     "dikkat": "Beş gün değil, beş iş günü."
+    },
+    {
+     "b": "Süre, elleçleme ve montaj",
+     "m": [
+      "334",
+      "335",
+      "336",
+      "346"
+     ],
+     "p": [
+      "Antrepoda kalış süresi sınırsızdır. Ancak yeni bir rejim için beyanname tescil edilirse işlemler otuz günde bitirilir; bitirilmezse eşya tasfiyeye gider. İdare bir süre koymuşsa o da bağlar; eşya başka antrepoya taşınmış olsa bile süre ilk girişten hesaplanır.",
+      "Elleçleme, eşyayı korumak, görünüşünü düzeltmek veya dağıtıma hazırlamak için yapılan ve yönetmelik ekinde sayılan işlemlerdir. İzin yazılı istenir. Antrepo içinde yapılacaksa denetleyici gümrük müdürlüğü, dışında yapılacaksa müdürlüğün görüşü üzerine bölge müdürlüğü karar verir.",
+      "Farklı eşyaların karıştırılması veya montajı, ürün transit olarak gönderilecekse ve yanlış menşe göstermek gibi hilelere yol açmayacaksa izne bağlı olarak yapılabilir."
+     ],
+     "ornek": "Tişörtlerin yeniden paketlenmesi elleçleme listesindeyse izinle yapılır. Kumaşın tişörte dikilmesi elleçleme değildir; işleme rejimleri gerekir."
+    },
+    {
+     "b": "Teminat, stok kaydı ve sayım",
+     "m": [
+      "526",
+      "536",
+      "538"
+     ],
+     "p": [
+      "Antrepodaki eşyanın vergisi askıdadır, bu yüzden teminat alınır. Eşya için ayrı ayrı, toplu, götürü ya da yaygın götürü verilebilir. Akaryakıt antrepolarında ve Özel Tüketim Vergisi (I) sayılı liste eşyasında antrepo işleticilerine özgü götürü düzen uygulanmaz.",
+      "A, C, D ve E tiplerinde stok kaydını işletici tutar. B tipinde stok kaydı tutulmayabilir; kontrol beyanname ve belgeler üzerinden yürür. F tipinde gümrük kayıtları stok kaydının yerini alır.",
+      "İşletici yıl sonunda mevcut listesini verir, idare sayım yapar. Yetkilendirilmiş gümrük müşavirinin altışar aylık fiziki sayım yapıp rapor sunduğu antrepolar bu yıllık sayımın dışındadır. Eksik çıkarsa vergi alınır, ayrıca gümrüklenmiş değerin iki katı ceza uygulanır. Fazla çıkan eşya kayda alınır, nedeni belgelenemezse tasfiye edilir."
+     ],
+     "ornek": "Defterde 500, rafta 480 televizyon var. 20 televizyonun vergisi ve gümrüklenmiş değerinin iki katı ceza istenir; eksikliği sorumlu olan kişi A tipinde işletici, B tipinde kullanıcıdır."
+    },
+    {
+     "b": "Açma izni, güvenlik ve tank",
+     "m": [
+      "519",
+      "545",
+      "551",
+      "553",
+      "555",
+      "556"
+     ],
+     "p": [
+      "İzin kamu kurumlarına, belediyelere ve anonim ya da limited şirketlere verilir ve süresizdir. Genel antrepo gümrük müdürlüğüne en fazla elli kilometre uzakta olmalı, büyükşehirde 5.000, diğer yerlerde 3.000 metrekareden küçük olmamalıdır; alanın en az yüzde yirmisi kapalı olur. Soğuk hava gibi özel depolar bu büyüklük şartının dışındadır.",
+      "Yetkilendirilmiş gümrük müşaviri bulunmayan antrepoda çift kilit zorunludur; kapı gümrük memuru ile işletme personeli birlikte olmadan açılmaz. Zorunlu hâlde açılırsa kimin emriyle açıldığı ve ne yapıldığı tutanağa yazılır, gümrüğe en hızlı araçla bildirilir.",
+      "Tanktaki sıvı, tahlil sonucu belli olmadan çıkarılamaz; transit çıkış bunun dışındadır. Acele hâlde örnek alınıp tahlile gönderilmişse çekilebilir. Fuar ve sergi yeri özel antrepo sayılır, ama sergilenmek üzere getirilen eşyaya geçici ithalat hükümleri uygulanır.",
+      "Antrepo kapansa bile dosyası kapanıştan itibaren beş yıl saklanır."
+     ],
+     "ornek": "Gece yangın çıktı ve gümrük memuru yok. Kapı açılır, eşya kurtarılır, sonra tutanak düzenlenir ve durum bildirilir. Önce anahtar beklenmez.",
+     "dikkat": "Sınırlar: 50 km, 5.000 ve 3.000 m², yüzde 20 kapalı alan."
+    }
+   ],
+   "temel": [
+    "Antrepo, vergisi henüz ödenmemiş eşyanın gözetim altında beklediği depodur. Herkese açıksa genel (A, B, F), yalnız işleticinin eşyası içinse özeldir (C, D, E).",
+    "Tipleri sorumluluktan ezberle. A’da işletici sorumludur. B’de kullanıcı sorumludur, işletici yeri kiralar. F’yi gümrük işletir. C, D ve E’de işletici ile kullanıcı aynı kişidir.",
+    "Antrepodaki eşya satılabilir. Alan kişi beş iş günü içinde yeni bir işlem başlatmak ya da yeni antrepo beyannamesi vermek zorundadır."
+   ],
+   "sinav": [
+    "Genel: A, B, F. Özel: C, D, E (m.329).",
+    "A’da işletici, B’de kullanıcı sorumludur; F gümrük idarelerince işletilir (m.329).",
+    "Kalış süresi sınırsızdır; tescil edilen yeni beyannamenin işlemleri 30 günde biter (m.346).",
+    "Devirde devralan 5 iş günü içinde işlem yapar; sorumluluk devralana geçer (m.333).",
+    "Fuar ve sergiye konulan, vergiden muaf olan ya da ihraç için konulan eşyada teminat aranmaz (m.526/7).",
+    "Sayımda noksan çıkan eşyada gümrüklenmiş değerin iki katı ceza alınır (m.538/3)."
+   ],
+   "analiz": [
+    {
+     "m": "329",
+     "p": "D tipi, C’den Kanunun 104/3 hükmünün uygulanmasıyla ayrılır: vergi, eşyanın antrepoya girdiği tarihteki oran ve unsurlara göre hesaplanabilir. E tipinde ise ayrı bir antrepo binası gerekmeyebilir; izin hak sahibinin depolama yeri antrepo sayılır."
+    },
+    {
+     "m": "331",
+     "p": "Türkiye’ye girmesi veya transiti yasak eşya, yanıltıcı menşe izlenimi veren eşya ve fikrî haklara tecavüz eden eşya, ancak bölge müdürlüğü izniyle antrepoya konulabilir."
+    },
+    {
+     "m": "333",
+     "p": "Devirle vergiler ve para cezaları dahil hukuki sorumluluk devralana geçer. Yeni antrepo beyannamesi verilmeden eşya ikinci kez devredilemez. Hacizli veya ihtiyati tedbirli eşyada engel çözülmeden işlem yapılmaz."
+    },
+    {
+     "m": "526",
+     "p": "Teminat ayrı ayrı, toplu, götürü veya yaygın götürü verilebilir. Akaryakıt antrepolarında ve ÖTV (I) sayılı liste eşyasında 527’nci maddenin götürü düzeni uygulanmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Altı antrepo tipi",
+     "basliklar": [
+      "Tip",
+      "Tür",
+      "Kim işletir?",
+      "Kim sorumlu?"
+     ],
+     "satirlar": [
+      [
+       "A",
+       "Genel",
+       "İşletici",
+       "İşletici; stok kaydını tutar"
+      ],
+      [
+       "B",
+       "Genel",
+       "İşletici, yeri kiralar",
+       "Kullanıcı; beyannameyi de verir"
+      ],
+      [
+       "C",
+       "Özel",
+       "İşletici = kullanıcı",
+       "Bu kişi"
+      ],
+      [
+       "D",
+       "Özel",
+       "İşletici = kullanıcı",
+       "Bu kişi; Kanun m.104/3 uygulanır"
+      ],
+      [
+       "E",
+       "Özel",
+       "İşletici = kullanıcı",
+       "Bu kişi; kendi deposu antrepo sayılır"
+      ],
+      [
+       "F",
+       "Genel",
+       "Gümrük idaresi",
+       "Gümrük idaresince işletilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "329",
+     "f": "1",
+     "alinti": "genel antrepoların, A, B ve F tipleri; özel antrepoların, C, D ve E tipleri bulunur",
+     "anlam": "Temel ayrım."
+    },
+    {
+     "m": "329",
+     "f": "1-e",
+     "alinti": "F tipi antrepo, gümrük idarelerince işletilen genel antrepo tipidir",
+     "anlam": "F: gümrük işletir."
+    },
+    {
+     "m": "333",
+     "f": "3-a",
+     "alinti": "beş iş günü içerisinde devralan tarafından",
+     "anlam": "Yükümlülük devralandadır."
+    },
+    {
+     "m": "333",
+     "f": "3-b",
+     "alinti": "eşya ile ilgili hukuki sorumluluklar devralana geçer",
+     "anlam": "Vergi ve cezalar dahil."
+    },
+    {
+     "m": "346",
+     "f": "1",
+     "alinti": "Eşyanın antrepo rejimi altında kalış süresi sınırsızdır",
+     "anlam": "İstisnalar ikinci ve üçüncü fıkrada."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-antrepo-k1",
+     "deste": "kavram",
+     "on": "Genel antrepo tipleri?",
+     "arka": "A, B ve F",
+     "m": "329"
+    },
+    {
+     "id": "gy-antrepo-k2",
+     "deste": "kavram",
+     "on": "Özel antrepo tipleri?",
+     "arka": "C, D ve E",
+     "m": "329"
+    },
+    {
+     "id": "gy-antrepo-k3",
+     "deste": "kavram",
+     "on": "İşleticisinin sorumlu olduğu ve stok kaydı tuttuğu genel antrepo?",
+     "arka": "A tipi",
+     "m": "329"
+    },
+    {
+     "id": "gy-antrepo-k4",
+     "deste": "kavram",
+     "on": "Antrepo işleticisinin yalnız yeri kiraladığı tip?",
+     "arka": "B tipi",
+     "m": "329"
+    },
+    {
+     "id": "gy-antrepo-k5",
+     "deste": "makam",
+     "on": "F tipi antrepoyu kim işletir?",
+     "arka": "Gümrük idareleri",
+     "m": "329"
+    },
+    {
+     "id": "gy-antrepo-k6",
+     "deste": "sure",
+     "on": "Devralan kaç gün içinde yeni işlem yapmalıdır?",
+     "arka": "Beş iş günü",
+     "m": "333"
+    },
+    {
+     "id": "gy-antrepo-k7",
+     "deste": "makam",
+     "on": "Girmesi yasak eşya kimin izniyle antrepoya konur?",
+     "arka": "Gümrük ve ticaret bölge müdürlüğü",
+     "m": "331"
+    },
+    {
+     "id": "gy-antrepo-k8",
+     "deste": "oran",
+     "on": "Sayımda noksan çıkan eşyanın cezası?",
+     "arka": "Gümrüklenmiş değerin iki katı",
+     "m": "538"
+    },
+    {
+     "id": "gy-antrepo-k9",
+     "deste": "sure",
+     "on": "Antrepodaki eşya için tescil edilen beyannamenin işlemleri kaç günde biter?",
+     "arka": "30 gün",
+     "m": "346"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi antrepo tipi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Antrepoyu herkes kullanabiliyor mu?",
+      "secenek": [
+       [
+        "Evet, genel",
+        "b"
+       ],
+       [
+        "Hayır, yalnız işletici",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Kim işletiyor?",
+      "secenek": [
+       [
+        "Gümrük idaresi",
+        "f"
+       ],
+       [
+        "Özel işletici",
+        "s"
+       ]
+      ]
+     },
+     "s": {
+      "soru": "Eşyadan kim sorumlu?",
+      "secenek": [
+       [
+        "İşletici",
+        "ta"
+       ],
+       [
+        "Kullanıcı",
+        "tb"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "İzin sahibinin kendi depolama yeri mi antrepo sayılıyor?",
+      "secenek": [
+       [
+        "Evet",
+        "te"
+       ],
+       [
+        "Hayır",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "Vergilendirmede Kanun m.104/3 (girişteki unsurlar) uygulanıyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "td"
+       ],
+       [
+        "Hayır",
+        "tc"
+       ]
+      ]
+     },
+     "f": {
+      "sonuc": "F tipi genel antrepo.",
+      "m": "329"
+     },
+     "ta": {
+      "sonuc": "A tipi genel antrepo.",
+      "m": "329"
+     },
+     "tb": {
+      "sonuc": "B tipi genel antrepo.",
+      "m": "329"
+     },
+     "tc": {
+      "sonuc": "C tipi özel antrepo.",
+      "m": "329"
+     },
+     "td": {
+      "sonuc": "D tipi özel antrepo.",
+      "m": "329"
+     },
+     "te": {
+      "sonuc": "E tipi özel antrepo.",
+      "m": "329"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "Genel “ABF”: Ağabey Bütün Firmalara açık. Özel “CDE”: Cebimdeki Depo Elimde."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "B = Benim eşyam, benim sorumluluğum (kullanıcı). A = Antrepocu sorumlu. F tipini gümrük idaresinin kendisi işletir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Devir 5 iş günü: bir çalışma haftası."
+    }
+   ],
+   "tuzak": [
+    "F özel değil genel antrepodur; harf sırasına aldanma.",
+    "Devir süresi beş gün değil beş iş günüdür.",
+    "B tipinde stok kaydı tutulmaz; kontrole beyanname ve belgeler esas olur.",
+    "Aynı yer birden fazla gümrük antreposu olarak tanımlanamaz."
+   ]
+  },
+  {
+   "id": "transit",
+   "ad": "Transit, teminat ve geri verme",
+   "dk": 30,
+   "maddeler": [
+    "212",
+    "213",
+    "220",
+    "221",
+    "222",
+    "223",
+    "225",
+    "227",
+    "228",
+    "233",
+    "238",
+    "239",
+    "241",
+    "493",
+    "494",
+    "495",
+    "498",
+    "502",
+    "504"
+   ],
+   "amac": "Transitte ne zaman teminat aranmadığını, toplu ile götürü teminatın farkını ve fazla ödenen verginin nasıl geri alınacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Transitin oyuncuları ve belgesi",
+     "m": [
+      "212",
+      "213",
+      "221"
+     ],
+     "p": [
+      "Transitte üç yer ve bir sorumlu vardır. Hareket gümrük idaresi beyanı kabul eder ve eşyayı yola çıkarır. Varış gümrük idaresi eşyayı teslim alır. Rejim hak sahibi ise yolculuk boyunca vergiden, belgelerden ve bilgilerin doğruluğundan sorumludur.",
+      "Tek bir transit belgesi yoktur; rejime göre değişir. Ortak ve ulusal transitte transit refakat belgesi, TIR Sözleşmesinde TIR karnesi, geçici ithalat sözleşmesinde ATA karnesi, NATO kapsamında Form 302, basitleştirilmiş demiryolunda CIM taşıma belgesi, basitleştirilmiş deniz ve hava taşımasında manifesto kullanılır.",
+      "Yolcunun yanındaki, kişisel ve hediyelik muafiyeti aşan ama ticari nitelikte olmayan eşya için sözlü beyanla ulusal transit yapılabilir."
+     ],
+     "ornek": "Beyan Türkçe ve sistem üzerinden, rejim hak sahibi tarafından yapılır. Kendisi yapmak istemezse doğrudan ya da dolaylı temsilci kullanabilir."
+    },
+    {
+     "b": "Teminat neden bazı yollarda aranmaz?",
+     "m": [
+      "222",
+      "235"
+     ],
+     "p": [
+      "Transitte eşya vergisi ödenmeden ülke içinde dolaşır. Kamyon yoldan çıkabilir, yük boşaltılabilir; bu yüzden karayolunda teminat zorunludur.",
+      "Uçak, gemi ve boru hattında eşyanın yolda gözden kaybolması zordur, teminat aranmaz. Demiryolunda ise Yönetmelik muafiyeti yalnız basitleştirilmiş usulle yapılan taşımaya tanır. Kanun m.85 demiryolunu genel sayar ve yönetmelikteki hâlleri saklı tutar; iki metin birbirini tamamlar.",
+      "Bakanlık istisnai hâllerde teminat yerine memur refakati uygulanmasını belirleyebilir."
+     ],
+     "ornek": "Aynı eşya Ankara'ya kamyonla gidiyorsa teminat aranır, uçakla gidiyorsa aranmaz.",
+     "dikkat": "Soru “Yönetmeliğe göre” diyorsa demiryolunda basitleştirilmiş usul şartını ara."
+    },
+    {
+     "b": "Mühür ve yoldaki aksilikler",
+     "m": [
+      "223",
+      "225",
+      "227",
+      "228"
+     ],
+     "p": [
+      "Eşyanın yolda değişmediğini göstermenin olağan yolu mühürdür. Eşya tanımından ve seri numarası gibi özelliklerinden kolayca tanınabiliyorsa mühürsüz sevke de karar verilebilir. Deniz ve havada, idare gerekli görmedikçe mühür yapılmaz.",
+      "Eşya yolda yok olursa kanıt aranır ve kanıtı kimin vereceği yazılıdır: suçüstü şeklindeki hırsızlıkta Cumhuriyet savcılığı belgesi, herkesçe bilinen olaylarda en büyük mülki amirin belgesi, trafik kazasında kaza raporu ve en yakın gümrük idaresinin tespiti üzerine gümrük amirinin kararı. Kanıtlanırsa vergi aranmaz.",
+      "İki özel kural daha vardır: yasak eşyanın transitine bölge müdürlüğü izin verir; bir Türk limanından diğerine transit eşyayı yalnız Türk bandıralı gemi taşır."
+     ],
+     "ornek": "Kamyon devrildi ve yük yandı. Sürücünün beyanı yetmez; kaza raporu alınır ve en yakın gümrük idaresi durumu yerinde tespit eder."
+    },
+    {
+     "b": "Varışta eksik ya da fazla çıktı",
+     "m": [
+      "239",
+      "241"
+     ],
+     "p": [
+      "Serbest dolaşımda olmayan eşya varışta eksik çıkarsa varış idaresi hareket idaresine uyuşmazlık bildirir. Rejim hak sahibi, eksikliğin yükleme yerindeki hatadan ya da yanlış beyandan kaynaklandığını bildirimden itibaren yirmi sekiz gün içinde kanıtlayabilir; yazılı başvuruyla yirmi sekiz gün daha verilebilir.",
+      "Kanıtlayamazsa vergi alınır, ayrıca vergilerin iki katı ceza uygulanır. Beklemek istemeyen yükümlü, vergiyi ve cezayı varış bildirimini izleyen üç gün içinde ödeyerek işi kapatabilir; rejim ibra edilir.",
+      "Fark eşyanın tabiatından kaynaklanıyor ve yönetmelik ekindeki oranlar içindeyse takibat yapılmaz. Oran aşılmışsa tamamı değil, yalnız aşan kısım takip edilir."
+     ],
+     "ornek": "Fire oranının yüzde bir olduğunu varsayalım. 10.000 kilo yükte 150 kilo eksik çıktı. 100 kilo fire içindedir; takibat yalnız 50 kilo için yapılır.",
+     "dikkat": "Yirmi sekiz gün eksikliği açıklama, üç gün beklemeden ödeme süresidir."
+    },
+    {
+     "b": "Teminat çeşitleri",
+     "m": [
+      "493",
+      "494",
+      "495",
+      "498"
+     ],
+     "p": [
+      "Toplu teminat, bir kişinin bir gümrük idaresine verdiği ve oradaki işlemlerinde ortak kullandığı teminattır. Götürü teminat, güvenilir kişilerin her işlem için ayrı ayrı teminat vermek yerine verdiği tek teminattır. İkisi de transit rejimini kapsamaz.",
+      "Götürü teminattan yetkilendirilmiş yükümlüler, onaylanmış kişiler ve kendi düzenlemesi çerçevesinde antrepo işleticileri yararlanır. Tutar, önceki yıl teminata konu toplam değerin yüzde onudur. Dahilde işleme de kapsanıyorsa 250.000, kapsanmıyorsa 75.000 avronun altına inemez; 2.000.000 avroyu aşmayan tutarda verilebilir.",
+      "Teminat olarak nakit, süresiz banka teminat mektubu, Devlet iç borçlanma senetleri, belli kuruluşların garanti mektupları ve kabul edilen dövizler verilebilir. Mektup nakde çevrilmeden önce, sürenin bitiminden yirmi gün önce hak sahibi uyarılır."
+     ],
+     "ornek": "Önceki yıl teminata konu değeri 4.000.000 avro olan ve dahilde işlemesi olmayan firmada yüzde on, 400.000 avrodur. Değer 500.000 avro olsaydı yüzde on 50.000 çıkardı, ama alt sınır nedeniyle 75.000 avro istenirdi."
+    },
+    {
+     "b": "Geri verme başvurusu nasıl yürür?",
+     "m": [
+      "500",
+      "502",
+      "504"
+     ],
+     "p": [
+      "Başvuruyu vergiyi ödeyen, ödemekle yükümlü olan, temsilcisi ya da hakkı devralan kişi elektronik formla yapar. İdare hatayı kendisi bulursa da aynı düzen işletilir ve hak sahibine bildirim yapılır.",
+      "Başvuru süresi nedene göre değişir: Kanun m.211'deki genel hâlde üç yıl, kusurlu eşya gibi hâllerde bir yıldır. Karar süresi ise idareye aittir: bilgi ve belgeler tamamlanınca talep otuz gün içinde karara bağlanır.",
+      "Kararı verecek makam tutara göre değişir: küçük tutarda gümrük müdürlüğü, ortada bölge müdürlüğü, büyük tutarda Bakanlık. Sınırlar her yıl yeniden değerleme oranında arttığı için rakamı güncel metinden kontrol et."
+     ],
+     "ornek": "Bir beyanname ve ona bağlı ceza kararı için iki ayrı form gerekmez; tek form düzenlenir ve yetkili makam toplam tutara göre bulunur.",
+     "dikkat": "Üç yıl kişinin başvuru, otuz gün idarenin karar süresidir."
+    }
+   ],
+   "temel": [
+    "Transitte eşya henüz vergisi ödenmemiş hâlde yola çıkar. Devlet iki güvence ister: vergi için teminat, eşyanın değişmemesi için mühür.",
+    "Bazı yollarda teminat aranmaz, çünkü eşyanın yolda kaybolması zordur: uçak, gemi, boru hattı ve basitleştirilmiş usuldeki tren.",
+    "Toplu teminat bir gümrük idaresine verilen ortak kumbaradır. Götürü teminat ise güvenilir firmaların geçen yılki işlerine göre tek seferde verdiği daha küçük teminattır."
+   ],
+   "sinav": [
+    "Transitte teminat aranmayan taşımalar: havayolu, boru hattı, denizyolu, basitleştirilmiş usulde demiryolu (m.222).",
+    "Ayniyet kural olarak mühürle sağlanır; deniz ve havada idare gerekli görmedikçe mühür yapılmaz (m.223).",
+    "Götürü teminat, önceki yıl teminata konu toplam değerin %10’udur (m.494).",
+    "Götürü teminattan yetkilendirilmiş yükümlü ve onaylanmış kişi statüsündekiler ile antrepo işleticileri yararlanabilir (m.493/5).",
+    "Teminat mektubu nakde çevrilmeden önce, sürenin bitiminden 20 gün önce tebligat yapılır (m.498).",
+    "Geri verme başvurusu Kanun m.211 için 3 yıldır; idare 30 günde karara bağlar (m.502, m.504)."
+   ],
+   "analiz": [
+    {
+     "m": "222",
+     "p": "Kanunun 85’inci maddesi demiryolunu genel olarak sayar; Yönetmelik ise muafiyeti 235’inci madde çerçevesindeki basitleştirilmiş usulle sınırlar. Soruda hangi metnin esas alındığına dikkat et."
+    },
+    {
+     "m": "493",
+     "p": "Toplu teminat transit dışındaki bütün işlemlerde o idarede kullanılır, takip edilebiliyorsa diğer idarelerde de geçerlidir. Götürü teminat da transiti kapsamaz."
+    },
+    {
+     "m": "494",
+     "p": "%10 kuralının alt sınırları vardır: dahilde işleme de kapsamdaysa 250.000 avro, değilse 75.000 avro. Üst sınır olarak 2.000.000 avroyu aşmayan tutarda verilebilir."
+    },
+    {
+     "m": "502",
+     "p": "Üç yıllık süre gümrük vergilerinin yükümlüye tebliğ edildiği tarihte başlar. Başvuru elektronik formla, ödeyen veya ödemekle yükümlü kişi tarafından yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Toplu ve götürü teminat",
+     "basliklar": [
+      "Ölçüt",
+      "Toplu",
+      "Götürü"
+     ],
+     "satirlar": [
+      [
+       "Mantık",
+       "Bir idaredeki bütün işlemler için ortak teminat",
+       "Her işlem için ayrı teminat yerine tek teminat"
+      ],
+      [
+       "Kim yararlanır?",
+       "İşlem yapan kişi",
+       "Yetkilendirilmiş yükümlü, onaylanmış kişi, antrepo işleticisi"
+      ],
+      [
+       "Tutar",
+       "Verilen teminat kadar",
+       "Önceki yıl teminata konu değerin %10’u (sınırlarla)"
+      ],
+      [
+       "Transit",
+       "Kapsam dışı",
+       "Kapsam dışı"
+      ]
+     ]
+    },
+    {
+     "ad": "Transitte güvence",
+     "basliklar": [
+      "Yol",
+      "Teminat",
+      "Mühür"
+     ],
+     "satirlar": [
+      [
+       "Karayolu",
+       "Kural olarak aranır",
+       "Kural olarak yapılır"
+      ],
+      [
+       "Havayolu, denizyolu",
+       "Aranmaz",
+       "İdare gerekli görürse"
+      ],
+      [
+       "Boru hattı",
+       "Aranmaz",
+       "—"
+      ],
+      [
+       "Demiryolu",
+       "Yalnız basitleştirilmiş usulde aranmaz",
+       "Kural olarak yapılır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "222",
+     "f": "1",
+     "alinti": "teminat verilmesi zorunludur",
+     "anlam": "Kural bu, istisnalar bentlerde."
+    },
+    {
+     "m": "223",
+     "f": "1",
+     "alinti": "genel kural olarak mühürleme ile sağlanır",
+     "anlam": "Ayniyet: eşyanın aynı eşya olması."
+    },
+    {
+     "m": "494",
+     "f": "1",
+     "alinti": "bir önceki yılda gümrük işlemleri nedeniyle teminat konusu olan toplam değerin %10’udur",
+     "anlam": "Alt ve üst sınırlar ayrıca var."
+    },
+    {
+     "m": "498",
+     "f": "1",
+     "alinti": "sürenin bitiminden yirmi gün önce tebligat yapılarak",
+     "anlam": "Uyarı yapılmadan nakde çevrilmez."
+    },
+    {
+     "m": "502",
+     "f": "5",
+     "alinti": "başvuru süresi üç yıldır",
+     "anlam": "Tebliğ tarihinden başlar."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-transit-k1",
+     "deste": "oran",
+     "on": "Götürü teminat tutarı nasıl bulunur?",
+     "arka": "Bir önceki yıl teminata konu toplam değerin %10’u",
+     "m": "494"
+    },
+    {
+     "id": "gy-transit-k2",
+     "deste": "sure",
+     "on": "Teminat mektubu için uyarı tebligatı ne zaman yapılır?",
+     "arka": "Sürenin bitiminden 20 gün önce",
+     "m": "498"
+    },
+    {
+     "id": "gy-transit-k3",
+     "deste": "sure",
+     "on": "Kanun m.211 kapsamında geri verme başvurusu süresi?",
+     "arka": "Üç yıl",
+     "m": "502"
+    },
+    {
+     "id": "gy-transit-k4",
+     "deste": "sure",
+     "on": "Geri verme talebi kaç günde karara bağlanır?",
+     "arka": "30 gün",
+     "m": "504"
+    },
+    {
+     "id": "gy-transit-k5",
+     "deste": "sayi",
+     "on": "Transitte teminat aranmayan kaç taşıma türü sayılmıştır?",
+     "arka": "Dört: hava, boru hattı, deniz, basitleştirilmiş demiryolu",
+     "m": "222"
+    },
+    {
+     "id": "gy-transit-k6",
+     "deste": "kavram",
+     "on": "Transitte ayniyet kural olarak nasıl sağlanır?",
+     "arka": "Mühürleme ile",
+     "m": "223"
+    },
+    {
+     "id": "gy-transit-k7",
+     "deste": "kavram",
+     "on": "Toplu ve götürü teminat transitte kullanılır mı?",
+     "arka": "Hayır, transit rejimi hariç tutulmuştur",
+     "m": "493"
+    },
+    {
+     "id": "gy-transit-k8",
+     "deste": "kavram",
+     "on": "Garanti mektubuna aykırı davranan yükümlüye ne olur?",
+     "arka": "Bir yıl boyunca bu haktan yararlandırılmaz",
+     "m": "495"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Transit eşyasının yolu",
+    "adimlar": [
+     {
+      "ad": "Transit beyanı",
+      "sure": "",
+      "ayrinti": "Hareket gümrük idaresine verilir; rejim hak sahibi bilgilerin doğruluğundan sorumludur (m.221)."
+     },
+     {
+      "ad": "Teminat",
+      "sure": "",
+      "ayrinti": "Verilir. Hava, deniz, boru hattı ve basitleştirilmiş demiryolunda aranmaz (m.222)."
+     },
+     {
+      "ad": "Ayniyet",
+      "sure": "",
+      "ayrinti": "Kural mühürdür. Tanım eşyayı kolayca tanıtıyorsa mühürsüz sevke izin verilebilir (m.223)."
+     },
+     {
+      "ad": "Taşıma",
+      "sure": "",
+      "ayrinti": "İstisnai hâllerde teminat yerine memur refakati uygulanabilir (m.222/3)."
+     },
+     {
+      "ad": "Varış ve ibra",
+      "sure": "",
+      "ayrinti": "Eşya ve belgeler varış idaresine sunulunca rejim sona erer; bilgiler uyuşursa ibra edilir (Kanun m.84/4)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "akrostiş",
+     "metin": "Teminatsız dörtlü HaBeDeD: Hava, Boru, Deniz, (basit) Demiryolu."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Götürü = “geçen yılın onda biri”."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Banka mektubu yakılmadan yirmi gün önce kapı çalınır: “Yükümlülüğünü yerine getir.”"
+    }
+   ],
+   "tuzak": [
+    "Demiryolunda teminat her zaman aranmaz denemez; Yönetmelik basitleştirilmiş usul şartı koyar.",
+    "Toplu teminat transit rejiminde kullanılmaz.",
+    "Deniz ve havada mühür hiç yapılmaz değil, gerekli görülürse yapılır.",
+    "30 gün idarenin karar süresidir; başvuru süresi üç yıldır."
+   ]
+  },
+  {
+   "id": "kiymet",
+   "ad": "Bağlayıcı bilgi, menşe ve gümrük kıymeti",
+   "dk": 30,
+   "maddeler": [
+    "28",
+    "29",
+    "31",
+    "38",
+    "39",
+    "40",
+    "41",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "53",
+    "55",
+    "56",
+    "57"
+   ],
+   "amac": "Eşyanın tarifesini, menşeini ve kıymetini belirleyen kuralları süreleriyle öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Üç soru: ne, nereli, kaça?",
+     "m": [
+      "28",
+      "38",
+      "44"
+     ],
+     "p": [
+      "Bir eşyanın gümrük vergisini bulmak üç sorunun cevabına bağlıdır. Ne olduğu tarife pozisyonunu, nereli olduğu menşeini, kaça alındığı kıymetini verir. Birinde yapılan hata sonucu bozar; doğru kıymet, yanlış tarifeyle işe yaramaz.",
+      "Sırayı da böyle kur. Önce tarife bulunur, çünkü hangi önlem ve oranın uygulanacağını o gösterir. Menşe, aynı satırda hangi sütunun okunacağını belirler. Kıymet ise oranın çarpılacağı tutardır."
+     ],
+     "ornek": "Aynı ayakkabı için pozisyon doğru, menşe yanlış yazılırsa ilave vergi gözden kaçabilir. Vergi kaybının nedeni kıymet değil menşe olur."
+    },
+    {
+     "b": "Bağlayıcı tarife ve menşe bilgisi başvurusu",
+     "m": [
+      "28",
+      "29"
+     ],
+     "p": [
+      "İşlemden önce sorulan soru, sonradan çıkacak uyuşmazlığı önler. Başvuru yazılıdır ve yalnız bir kalem eşya için yapılır. Bir kalem, aynı tarife alt açılımındaki ve aynı vergi oranına tabi eşya demektir.",
+      "Tarife bilgisinde cevap üç ay içinde verilemeyecekse idare bunu ve ek süreyi bildirir. Menşe bilgisi, belgeler tamamlandıktan sonra beş ay içinde bildirilir. İkisine de Gümrük Kanunu m.242'ye göre itiraz edilebilir, çünkü ikisi de idari karardır."
+     ],
+     "ornek": "Firma üç farklı kimyasal için bilgi istiyor ve üçü farklı alt pozisyonda. Tek form yetmez, üç ayrı başvuru yapılır.",
+     "dikkat": "Kanunda geçerlilik süresi (6 ve 3 yıl), Yönetmelikte cevap süresi (3 ve 5 ay) sorulur."
+    },
+    {
+     "b": "Süre işlemez hâle gelirse: mücbir sebep",
+     "m": [
+      "31"
+     ],
+     "p": [
+      "Kanundaki süreler kural olarak uzamaz. Ama doğal afet, kanuni grev ve lokavt, genel salgın, seferberlik, savaş, terör, ağır kaza ve ağır hastalık gibi hâllerde, sebep ortadan kalkana kadar süre işlemez.",
+      "Kişi süreyi kaçırdıktan sonra başvurursa sebebin süre içinde ortaya çıktığını belgeyle kanıtlamalıdır. İdare belgelere bakarak ek süre verir. Süreyi baştan başlatmak söz konusu değildir."
+     ],
+     "ornek": "On beş günlük sürenin onuncu gününde şehir sel altında kaldı ve on gün ulaşım kesildi. Bu on gün sayılmaz; sebep kalkınca kalan beş gün işler."
+    },
+    {
+     "b": "Menşe belgesi ne zaman gerekir?",
+     "m": [
+      "38",
+      "39",
+      "40",
+      "41"
+     ],
+     "p": [
+      "Menşe şahadetnamesi her ithalatta istenen bir kâğıt değildir. Menşee bağlı bir önlem, ilave vergi veya ek mali yük varsa eşyanın o ülkeden olmadığını göstermek için istenir. Belge sonradan sunulacaksa beyannamenin tescilinden itibaren altı ay süre tanınır; uzatma en fazla otuz gündür.",
+      "Ticari olmayan ve CIF kıymeti 430 avroyu geçmeyen eşyada aranmaz. Aynı göndericiden aynı alıcıya gelen koliler tek bütün sayılır; eşyayı bölmek sınırın altına inmeyi sağlamaz.",
+      "Belgede gönderen, alıcı, kapların marka ve sayısı, eşyanın cinsi ve ağırlığı, makamın tasdiki bulunur. Şüphe varsa eşyanın ambalajı ve markası incelenir; yine kanaat oluşmazsa belge, ihraç ülkesinde doğrulanmak üzere sonradan kontrole gönderilir."
+     ],
+     "ornek": "Aynı gönderici aynı alıcıya aynı anda 300 ve 250 avroluk iki koli yolladı. Toplam 550 avrodur; 430 avro kolaylığı uygulanmaz."
+    },
+    {
+     "b": "Kıymet merdiveni",
+     "m": [
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49"
+     ],
+     "p": [
+      "Birinci basamak satış bedelidir ve ithalatların çoğu burada biter. Bedel henüz ödenmemişse ödeneceği tarihteki tutar alınır.",
+      "İkinci basamak aynı eşyanın, üçüncü basamak benzer eşyanın Türkiye'ye satış bedelidir. Aynı ülkede üretilmiş olmaları gerekir. Ticari düzey ve miktar farklıysa kesin delile dayanan düzeltme yapılır. Aynı eşya her yönüyle aynıdır, görünüşteki küçük farklar bunu bozmaz; benzer eşya ise aynı işi gören ve ticari olarak yerine geçebilen eşyadır.",
+      "Dördüncü basamak indirgemedir: Türkiye'deki en büyük miktarlı satışın birim fiyatından geriye doğru gidilir; kâr ve genel gider, yurt içi nakliye ve sigorta, Türkiye'deki vergiler düşülür. Beşinci basamak hesaplanmış kıymettir: malzeme, üretim, kâr, genel gider ve giriş yerine kadar taşıma toplanır. Bunlar da olmazsa Kanun m.26'daki esaslara gidilir."
+     ],
+     "ornek": "Türkiye'de 1.000 liraya satılan ürünün kârı ve genel gideri 250, yurt içi taşıması 50, Türkiye'de ödenen vergileri 200 lira olsun. İndirgemeyle kıymet 500 liradır.",
+     "dikkat": "İndirgeme yukarıdan aşağı iner, hesaplanmış kıymet aşağıdan yukarı çıkar. Yalnız bu ikisinin sırası değişebilir."
+    },
+    {
+     "b": "İlişki, royalti, istisnai kıymet ve kur",
+     "m": [
+      "53",
+      "55",
+      "56",
+      "57"
+     ],
+     "p": [
+      "Alıcı ile satıcı arasındaki ilişki yalnız sayılan hâllerde kabul edilir: birbirinin yöneticisi veya ortağı olmak, işçi ve işveren olmak, iki firmanın oy hakkı veren hisselerinin en az yüzde beşinin aynı kişilerde bulunması, birinin diğerini kontrol etmesi, aynı aileden olmak gibi. Tek acente ya da tek distribütör olmak kendiliğinden ilişki sayılmaz.",
+      "Royalti ancak iki şart birlikte varsa eklenir: ödeme bu eşyayla ilgili olacak ve satış koşulu olarak yapılacak.",
+      "Kıymetin bir parçası henüz bilinmiyorsa istisnai kıymetle beyan yapılabilir. Konsinye gelen çabuk bozulan eşya ve fiyatın sonradan gözden geçirileceği sözleşmeler tipik örneklerdir.",
+      "Kıymet Türk Lirası olarak beyan edilir. Çeviride, yükümlülüğün başladığı tarihteki Merkez Bankası döviz satış kuru kullanılır."
+     ],
+     "ornek": "Futbol kulübü logolu tişört ithal ediliyor. Satıcı, kulübe lisans ücreti ödenmeden satış yapmıyor: ödeme hem eşyayla ilgili hem satış koşuludur, kıymete eklenir.",
+     "dikkat": "Kur, fatura veya ödeme gününün değil, yükümlülüğün başladığı günün kurudur; alış değil satış kurudur."
+    }
+   ],
+   "temel": [
+    "Bir eşyanın vergisini üç soru belirler: Bu ne (tarife), nereli (menşe), kaça (kıymet)?",
+    "Tereddüdü olan kişi, işlemden önce idareden yazılı ve bağlayıcı bilgi isteyebilir.",
+    "Kıymette önce satış bedeline bakılır. O olmazsa sıradaki yönteme geçilir; yöntem atlanmaz."
+   ],
+   "sinav": [
+    "BTB başvurusu ve BMB başvurusu yalnız bir kalem eşya için yapılır (m.28, 29).",
+    "BMB, belgeler tamamlandıktan sonra beş ay içinde bildirilir (m.29). BTB üç ayda bildirilemiyorsa ek süre belirtilir (m.28).",
+    "Ticari olmayan ve CIF kıymeti 430 avroyu geçmeyen eşyada menşe şahadetnamesi aranmaz (m.39).",
+    "Menşe şahadetnamesi sonradan sunulacaksa süre altı ay, uzatma en fazla otuz gün (m.38).",
+    "Ortaklık payında ilişki sınırı en az %5 (m.55).",
+    "Yalnız indirgeme ile hesaplanmış kıymetin sırası, talep ve uygun görmeyle değişebilir (m.44)."
+   ],
+   "analiz": [
+    {
+     "m": "31",
+     "p": "Mücbir sebep süreyi bitirmez, durdurur. Sebep ortadan kalkınca süre kaldığı yerden işler; kanıtlayan belge sunulursa ek süre verilir."
+    },
+    {
+     "m": "43",
+     "p": "“Aynı eşya” ile “benzer eşya” ayrı kavramlardır, ama ikisinde de aynı ülkede üretilmiş olma şartı vardır."
+    },
+    {
+     "m": "48",
+     "p": "İndirgeme yönteminde yurt içi satıştan geriye gidilir: kâr ve genel gider, yurt içi nakliye ve sigorta, Türkiye’de ödenen vergiler düşülür."
+    },
+    {
+     "m": "56",
+     "p": "Royalti ancak eşyayla ilgiliyse ve satış koşulu olarak ödeniyorsa eklenir; ikisi birlikte aranır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bağlayıcı bilgi",
+     "basliklar": [
+      "Bilgi",
+      "Konusu",
+      "Bildirim süresi"
+     ],
+     "satirlar": [
+      [
+       "Bağlayıcı Tarife Bilgisi",
+       "Eşyanın cetveldeki yeri",
+       "Üç ay; yetişmezse ek süre belirtilir"
+      ],
+      [
+       "Bağlayıcı Menşe Bilgisi",
+       "Eşyanın menşei",
+       "Belgeler tamamlanınca beş ay"
+      ]
+     ]
+    },
+    {
+     "ad": "Kıymet yöntemleri",
+     "basliklar": [
+      "Yöntem",
+      "Neye bakar?",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "1. Satış bedeli",
+       "Fiilen ödenen veya ödenecek fiyat",
+       "45"
+      ],
+      [
+       "2. Aynı eşya",
+       "Aynı eşyanın Türkiye’ye satışı",
+       "46"
+      ],
+      [
+       "3. Benzer eşya",
+       "Benzer eşyanın Türkiye’ye satışı",
+       "47"
+      ],
+      [
+       "4. İndirgeme",
+       "Türkiye’deki satıştan geriye gidiş",
+       "48"
+      ],
+      [
+       "5. Hesaplanmış kıymet",
+       "Üretim maliyeti ve kâr",
+       "49"
+      ],
+      [
+       "6. Son yöntem",
+       "Kanun m.26’daki esaslar",
+       "50"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "29",
+     "f": "6",
+     "alinti": "beş ay içinde başvuru sahibine bildirilmesi gerekir",
+     "anlam": "Süre, belgeler tamamlanınca başlar."
+    },
+    {
+     "m": "38",
+     "f": "2",
+     "alinti": "beyannamenin tescil tarihinden itibaren altı aylık süre verilir",
+     "anlam": "Menşe şahadetnamesinin sonradan ibrazı."
+    },
+    {
+     "m": "44",
+     "f": "1",
+     "alinti": "Bir yönteme göre belirlenemeyen kıymet için sıra dahilinde olmak üzere izleyen yönteme geçilir",
+     "anlam": "Yöntem atlanmaz."
+    },
+    {
+     "m": "56",
+     "f": "1",
+     "alinti": "Ödeme bu eşyanın satış koşulu olarak yapılmalıdır",
+     "anlam": "Royaltinin ikinci şartı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-kiymet-k1",
+     "deste": "sure",
+     "on": "Bağlayıcı Menşe Bilgisi kaç ayda bildirilir?",
+     "arka": "5 ay",
+     "m": "29"
+    },
+    {
+     "id": "gy-kiymet-k2",
+     "deste": "sure",
+     "on": "Menşe şahadetnamesinin sonradan ibraz süresi?",
+     "arka": "6 ay",
+     "m": "38"
+    },
+    {
+     "id": "gy-kiymet-k3",
+     "deste": "sure",
+     "on": "Bu süre en fazla ne kadar uzatılır?",
+     "arka": "30 gün",
+     "m": "38"
+    },
+    {
+     "id": "gy-kiymet-k4",
+     "deste": "sayi",
+     "on": "Menşe şahadetnamesi aranmayan kıymet sınırı?",
+     "arka": "CIF 430 avro (ticari olmayan)",
+     "m": "39"
+    },
+    {
+     "id": "gy-kiymet-k5",
+     "deste": "oran",
+     "on": "Alıcı ile satıcıda ilişki sayılan ortak pay?",
+     "arka": "En az %5",
+     "m": "55"
+    },
+    {
+     "id": "gy-kiymet-k6",
+     "deste": "sure",
+     "on": "Satış sonrası fiyat düzeltmesi hangi sürede yapılmalı?",
+     "arka": "Tescilden itibaren 1 yıl",
+     "m": "45"
+    },
+    {
+     "id": "gy-kiymet-k7",
+     "deste": "kavram",
+     "on": "Numunesi alınmayan BTB eşyası için süre?",
+     "arka": "Tebliğden itibaren 1 ay",
+     "m": "28"
+    },
+    {
+     "id": "gy-kiymet-k8",
+     "deste": "makam",
+     "on": "Eksik bilgili menşe şahadetnamesini kim onaylar?",
+     "arka": "Gümrük idare amiri",
+     "m": "40"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kıymet yöntemleri sırası",
+    "adimlar": [
+     {
+      "ad": "Satış bedeli",
+      "sure": "1",
+      "ayrinti": "Fiilen ödenen veya ödenecek fiyat (m.45)."
+     },
+     {
+      "ad": "Aynı eşya",
+      "sure": "2",
+      "ayrinti": "Aynı veya yakın tarihte ihraç edilen aynı eşya (m.46)."
+     },
+     {
+      "ad": "Benzer eşya",
+      "sure": "3",
+      "ayrinti": "İkame edebilen benzer eşya (m.47)."
+     },
+     {
+      "ad": "İndirgeme",
+      "sure": "4",
+      "ayrinti": "Yurt içi satış fiyatından indirimle (m.48)."
+     },
+     {
+      "ad": "Hesaplanmış kıymet",
+      "sure": "5",
+      "ayrinti": "Üretim gideri, kâr ve nakliye (m.49)."
+     },
+     {
+      "ad": "Son yöntem",
+      "sure": "6",
+      "ayrinti": "Kanun’un 26’ncı maddesindeki esaslar (m.50)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kendi fiyatım, ikizimin fiyatı, kuzenimin fiyatı, raftan geriye, fabrikadan ileriye, en son makul olan."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "BTB 3 ay, BMB 5 ay, menşe belgesi 6 ay."
+    }
+   ],
+   "tuzak": [
+    "430 avro sınırı yalnız ticari olmayan eşya içindir; aynı göndericiden aynı alıcıya gelen koliler birlikte değerlendirilir.",
+    "Tek acente veya tek distribütör olmak kendiliğinden ilişki sayılmaz.",
+    "Altı aylık süre eşyanın tesliminden değil, beyannamenin tescilinden başlar."
+   ]
+  },
+  {
+   "id": "tasit",
+   "ad": "Taşıt kontrolü, yolcu ve basit beyan",
+   "dk": 30,
+   "maddeler": [
+    "26",
+    "69",
+    "72",
+    "72/Ç",
+    "72/E",
+    "72/G",
+    "72/I",
+    "72/İ",
+    "72/J",
+    "72/K",
+    "72/M",
+    "72/Ö",
+    "72/P",
+    "72/R",
+    "72/T",
+    "73",
+    "134",
+    "135",
+    "137",
+    "144",
+    "147",
+    "148",
+    "150",
+    "169",
+    "170",
+    "173",
+    "178"
+   ],
+   "amac": "Gelen ve giden taşıtların kontrolünü, yolcu işlemlerini ve yazılı beyan dışındaki beyan yollarını süreleriyle öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Taşıt kontrolünün mantığı",
+     "m": [
+      "72",
+      "69"
+     ],
+     "p": [
+      "Eşya yurda tek başına girmez, bir taşıtla girer. Bu yüzden gümrük kontrolü eşyadan önce taşıtla başlar. Kara, deniz, hava ve demiryolu taşıtlarının hepsi gözetime tabidir ve kontrol günün her saatinde yapılabilir.",
+      "Kontrolün ilk parçası taşıt gelmeden yapılır. İdare özet beyandaki bilgilere bakarak emniyet ve güvenlik için risk analizi yapar. Konteynerle taşınan eşyada bunun için özet beyanın tescilinden sonra yirmi dört saati vardır. Ciddi tehdit görülürse eşyanın yüklenmemesi istenir.",
+      "Taşıt detaylı aranmışsa sonuç tutanağa geçirilir. Tutanak hem memuru hem taşıtı işleteni korur, çünkü neyin arandığı ve ne bulunduğu sonradan tartışılmaz."
+     ],
+     "ornek": "Uzak bir limanda gemiye yüklenecek konteynerin özet beyanı pazartesi 10.00'da tescil edildi. Risk analizi en geç salı 10.00'da biter ve gerekiyorsa eşyanın yüklenmemesi bildirilir."
+    },
+    {
+     "b": "Gemiler: bildirim, Boğazlar ve 48 saat",
+     "m": [
+      "72/Ç",
+      "72/E",
+      "72/G",
+      "72/I",
+      "72/İ",
+      "72/J",
+      "72/K"
+     ],
+     "p": [
+      "Türk limanına gelen gemi varıştan, yabancı limana giden gemi hareketten en az iki saat önce Denizyolu Genel Bildirimini verir. Gelen gemide eşya, bildirim sistemde onaylandıktan sonra indirilir. Giden gemi bildirim işlemleri bitmeden hareket edemez.",
+      "Boğazlardan geçerek bir Türk limanına giden gemi ile yalnız geçip giden transit gemi farklıdır. Transit gemi Montrö gereği kontrol edilmez, dışarıdan gözetim altında bulundurulabilir. Ama liman sahasında ya da Boğazda 48 saatten fazla beklerse serbest pratika almak zorundadır ve ardından öbür gemiler gibi kontrole girer.",
+      "Serbest pratika alınınca Denizyolu Genel Bildirimi için yine iki saatlik süre vardır, ama bu kez önce değil sonradır: pratikayı izleyen en geç iki saat içinde verilir.",
+      "Harp gemileri eşya taşımıyorsa gözetim dışındadır. Eşya getirirlerse liste hâlinde gümrüğe bildirirler."
+     ],
+     "ornek": "Karadeniz'den Akdeniz'e geçen gemi arıza nedeniyle Boğazda elli saat bekledi. 48 saat aşıldığı için pratika alır, iki saat içinde bildirimini verir ve kontrole tabi olur.",
+     "dikkat": "İki saat üç yerde geçer: gelişte varıştan önce, gidişte hareketten önce, pratikada ise alındıktan sonra."
+    },
+    {
+     "b": "Tren, uçak, yolcu bildirimi ve radyasyon",
+     "m": [
+      "72/M",
+      "72/Ö",
+      "72/P",
+      "72/R",
+      "72/T"
+     ],
+     "p": [
+      "Gelen tren gümrük idaresi bulunan ilk istasyonda, giden tren sınır istasyonunda kontrol edilir. Aradaki yolda zorlayıcı neden olmadıkça duramaz, yolcu ve eşya alıp indiremez.",
+      "Gelen uçak indiği yetkili havalimanında, giden uçak kalkacağı en son havalimanında kontrol edilir. Giden uçağın kontrolünün yolcular binmeden yapılması esastır.",
+      "Hava ve deniz yolcuları için yolcu bildirimi, ilk varış limanına gelmeden ya da limandan ayrılmadan en az iki saat önce verilir. Kısa mesafede bu süre taşıtın hareket anına kadardır.",
+      "Radyasyon sistemi uyarı verirse önce geçiş tekrarlanır, çünkü ilk uyarı yanlış olabilir. Uyarı yinelenirse kişi, eşya ya da taşıt güvenli alana alınır ve ikinci seviye kontrol yapılıp sonuç Türkiye Atom Enerjisi Kurumuna bildirilir."
+     ],
+     "ornek": "Ankara'dan kalkıp İstanbul'da duran ve oradan yurt dışına giden uçağın çıkış kontrolü İstanbul'da yapılır; en son kalktığı havalimanı orasıdır."
+    },
+    {
+     "b": "Kurye kapları",
+     "m": [
+      "134",
+      "135",
+      "137"
+     ],
+     "p": [
+      "Kurye, resmî ve gizli evrak taşır. Memur kabı dıştan inceler, kurye mektubunun uygunluğuna ve resmî mühre bakar. Her şey yerindeyse kap açılmadan geçer.",
+      "Mühür bozuksa, mektup gösterilmiyorsa ya da kap mektuba uymuyorsa memur kabı kendisi açmaz. Dışarıdan gelen kaba gümrük mührü vurulur, tutanak tutulur ve kap kuryenin sorumluluğunda Esenboğa Gümrük Müdürlüğüne gönderilir. Yani kuşku yerinde açma değil, sevk doğurur.",
+      "Zorunlu hâllerde kaptan ya da pilot geçici kurye olabilir. Bu sıfat yalnız taşıdığı kaba tanınır, kendisine başka bir ayrıcalık vermez."
+     ],
+     "ornek": "Pilotun getirdiği resmî kap muayene edilmez, ama pilotun kendi bavulu olağan kurallara tabidir."
+    },
+    {
+     "b": "Eşyanın sunulma tarihi ve eksik beyan",
+     "m": [
+      "73",
+      "144",
+      "150"
+     ],
+     "p": [
+      "Birçok süre eşyanın gümrüğe sunulduğu günden sayılır. Bu gün beyannamenin değil, taşıtın gümrük işlemlerinin yapıldığı alana girişine ait ilk kaydın tarihidir.",
+      "Basitleştirilmiş usul “önce eşyayı al, evrakı sonra tamamla” düşüncesine dayanır. Eksik beyanda bilgi ve belgeler tescilden itibaren en çok bir ay içinde tamamlanır. İndirimli ya da sıfır vergi için gereken belgede, yeterli neden varsa en çok üç ay ek süre verilebilir. Eksik olan kıymetse daha uzun süre tanınabilir.",
+      "Bir ay içindeki basitleştirilmiş işlemler tek bir tamamlayıcı beyanda toplanabilir ve izleyen ayın ilk üç gününde verilir. İstisnai kıymette ise süre farklıdır: eksik unsurun kesinleştiği ayı izleyen ayın yirmi altıncı günü akşamına kadar beyan ve ödeme yapılır."
+     ],
+     "ornek": "Mart ayında yapılan yirmi basitleştirilmiş işlem için tamamlayıcı beyan en geç 3 Nisan'da verilir. Kâr payına bağlı kıymet unsuru mart ayında kesinleştiyse son gün 26 Nisan'dır.",
+     "dikkat": "İlk üç gün ile yirmi altıncı gün aynı maddededir. Soruda kıymet unsuru sonradan kesinleşiyorsa ikincisini seç."
+    },
+    {
+     "b": "Sözle ve geçerek beyan",
+     "m": [
+      "169",
+      "170",
+      "173",
+      "178"
+     ],
+     "p": [
+      "Yazılı beyanname ağır bir işlemdir. Ticari olmayan eşyada iki hafif yol vardır. Birincisi sözlü beyandır: yolcunun vergiye tabi ama ticari miktarda olmayan eşyası, sınır halkının elde taşıdığı ihtiyaç eşyası gibi.",
+      "İkincisi başka bir tasarruf yoluyla beyandır: kişi hiçbir şey söylemeden yeşil hattan geçer. Hukuk bunu “beyana tabi eşyam yok” cümlesi sayar. Koşullar varsa eşya aynı anda sunulmuş, beyannamesi tescil edilmiş ve teslim edilmiş kabul edilir.",
+      "Koşullar yoksa bu sessiz cümle yanlış beyandır ve cezai işlem yapılır. Sözlü beyanda işlemi temsilci yürütüyor ve doğruluk konusunda tereddüt varsa gümrük yazılı beyan isteyebilir."
+     ],
+     "ornek": "Yolcu, bavulunda satmak için getirdiği kırk telefonla yeşil hattan geçti. Söz söylemedi ama beyanda bulundu; beyanı gerçeğe uymadığı için cezai işlem yapılır."
+    },
+    {
+     "b": "Kolaylaştırılmış teslim ve statü belgesi",
+     "m": [
+      "147",
+      "148",
+      "26"
+     ],
+     "p": [
+      "Aşı, kan ürünü, organ gibi özelliği olan eşya bekletilemez. Bunlarda basitleştirilmiş usul için yetkilendirilmiş yükümlü ya da onaylanmış kişi olma şartı aranmaz.",
+      "Bu tür eşyanın çoğunu ve CIF kıymeti 500 avroyu geçmeyen diğer eşyayı aynı idareden sürekli ithal edenler, beyanname yerine ticari ya da idari belgeyle işlem yapma iznini altı ay için alabilir.",
+      "Onaylanmış kişi statü belgesinin sonunu üç kelimeyle ayır. Borç ödenmediyse askıya alınır ve ödeyince döner. Koşul ortadan kalktıysa ya da sahibi istediyse geri alınır, sonuç ileriye doğrudur. Yanlış bilgi ya da sahte belge varsa iptal edilir, sonuç düzenlenme tarihine kadar geriye gider ve iki yıl yeni statü verilmez."
+     ],
+     "ornek": "Firma koşulu sonradan kaybetti: belge geri alınır, geçmiş işlemleri etkilenmez. Firma belgeyi sahte evrakla almıştı: belge iptal edilir ve düzenlendiği tarihten itibaren geçersiz sayılır.",
+     "dikkat": "Askı geçicidir, geri alma ileriye, iptal geriye etkilidir."
+    }
+   ],
+   "temel": [
+    "Bir taşıt gelir: önce bildirim yapılır, sonra kontrol biter, en son yük ve yolcu iner.",
+    "Her eşya için uzun beyanname gerekmez. Bazı eşya sözle, bazısı yeşil hattan geçmekle beyan edilmiş olur.",
+    "Kolaylık, denetimden vazgeçmek değildir. Şüphe veya ihbar varsa kontrol yapılır."
+   ],
+   "sinav": [
+    "Denizyolu Genel Bildirimi gelişte de gidişte de en az iki saat önce verilir (m.72/Ç, 72/G).",
+    "48 saatten fazla bekleyen transit gemi serbest pratika almak zorundadır (m.72/J).",
+    "Eksik beyanı tamamlama süresi bir ayı geçemez; indirimli vergi belgesi için ek süre en çok üç aydır (m.144).",
+    "Bir aylık basitleştirilmiş işlemlerin tamamlayıcı beyanı, izleyen ayın ilk üç günü içinde verilir (m.150).",
+    "Mühürlü kurye kabı açılmaz, dıştan incelenir (m.134).",
+    "Statü belgesi iptal edilene iki yıl yeni statü verilmez (m.26)."
+   ],
+   "analiz": [
+    {
+     "m": "26",
+     "p": "Üç ayrı sonuç vardır: borç ödenmezse askıya alma, koşul kalkarsa geri alma, yanlış veya sahte bilgi varsa iptal. İptal, belgenin düzenlendiği tarihe kadar geriye yürür."
+    },
+    {
+     "m": "72/J",
+     "p": "Boğazdan geçen transit gemi kontrol edilmez. Ama 48 saatten fazla beklerse pratika alır ve öbür gemiler gibi kontrole girer."
+    },
+    {
+     "m": "72/T",
+     "p": "İlk uyarı yetmez; geçiş yinelenir. Uyarı tekrar ederse güvenli alanda ikinci seviye kontrol yapılır."
+    },
+    {
+     "m": "178",
+     "p": "Yeşil hattan geçmek sessiz bir beyandır. Koşullar yoksa eşya beyan edilmemiş sayılmaz; yanlış beyan nedeniyle cezai işlem yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Taşıta göre kontrol yeri",
+     "basliklar": [
+      "Taşıt",
+      "Gelişte",
+      "Gidişte"
+     ],
+     "satirlar": [
+      [
+       "Kara taşıtı",
+       "Giriş gümrük idaresi",
+       "Çıkış gümrük idaresi"
+      ],
+      [
+       "Tren",
+       "Gümrük bulunan ilk istasyon",
+       "Sınır istasyonu"
+      ],
+      [
+       "Uçak",
+       "İndiği yetkili havalimanı",
+       "Kalkacağı en son havalimanı"
+      ]
+     ]
+    },
+    {
+     "ad": "Statü belgesinin sonu",
+     "basliklar": [
+      "İşlem",
+      "Nedeni",
+      "Sonucu"
+     ],
+     "satirlar": [
+      [
+       "Askıya alma",
+       "Süresinde ödenmeyen kamu alacağı",
+       "Borç ödenene kadar yararlanılamaz"
+      ],
+      [
+       "Geri alma",
+       "Koşulun kalkması veya talep",
+       "Geri alma tarihinden sonra yararlanılamaz"
+      ],
+      [
+       "İptal",
+       "Yanlış, eksik bilgi veya sahte belge",
+       "Baştan geçersiz; iki yıl yeni statü yok"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "72/Ç",
+     "f": "4",
+     "alinti": "varışından en az iki saat önce",
+     "anlam": "Gelen gemi bildirimi."
+    },
+    {
+     "m": "72/J",
+     "f": "1",
+     "alinti": "48 saatten fazla bekleyen transit gemilerin serbest pratika almaları zorunludur",
+     "anlam": "Transit geminin kontrole girdiği eşik."
+    },
+    {
+     "m": "150",
+     "f": "2",
+     "alinti": "izleyen ayın ilk üç günü içinde verilmesi zorunludur",
+     "anlam": "Tamamlayıcı beyan süresi."
+    },
+    {
+     "m": "73",
+     "f": "3",
+     "alinti": "ilk kayıt tarihidir",
+     "anlam": "Eşyanın gümrüğe sunulma tarihi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-tasit-k1",
+     "deste": "sure",
+     "on": "Gelen gemi için Denizyolu Genel Bildirimi ne zaman verilir?",
+     "arka": "Varıştan en az 2 saat önce",
+     "m": "72/Ç"
+    },
+    {
+     "id": "gy-tasit-k2",
+     "deste": "sure",
+     "on": "Transit gemi kaç saati aşınca serbest pratika alır?",
+     "arka": "48 saat",
+     "m": "72/J"
+    },
+    {
+     "id": "gy-tasit-k3",
+     "deste": "sure",
+     "on": "Eksik beyanı tamamlama süresi?",
+     "arka": "En çok 1 ay",
+     "m": "144"
+    },
+    {
+     "id": "gy-tasit-k4",
+     "deste": "sure",
+     "on": "Tamamlayıcı beyan ne zaman verilir?",
+     "arka": "İzleyen ayın ilk 3 günü",
+     "m": "150"
+    },
+    {
+     "id": "gy-tasit-k5",
+     "deste": "sayi",
+     "on": "Ticari veya idari belgeyle işlemde diğer eşyanın kıymet sınırı?",
+     "arka": "CIF 500 avro",
+     "m": "148"
+    },
+    {
+     "id": "gy-tasit-k6",
+     "deste": "sure",
+     "on": "Statü belgesi iptal edilen kişi ne kadar bekler?",
+     "arka": "2 yıl",
+     "m": "26"
+    },
+    {
+     "id": "gy-tasit-k7",
+     "deste": "kavram",
+     "on": "Yeşil hattan geçmek ne sayılır?",
+     "arka": "Başka bir tasarruf yoluyla beyan",
+     "m": "178"
+    },
+    {
+     "id": "gy-tasit-k8",
+     "deste": "sure",
+     "on": "Konteyner eşyasında risk analizi ne kadar sürede biter?",
+     "arka": "24 saat",
+     "m": "69"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Gelen geminin gümrük yolu",
+    "adimlar": [
+     {
+      "ad": "Genel bildirim",
+      "sure": "2 saat önce",
+      "ayrinti": "Denizyolu Genel Bildirimi verilir (m.72/Ç)."
+     },
+     {
+      "ad": "Varış",
+      "sure": "Limanda",
+      "ayrinti": "Taşıtın varışı gümrük idaresine bildirilir (m.72/E)."
+     },
+     {
+      "ad": "Kontrol",
+      "sure": "Gerekirse",
+      "ayrinti": "İhbar, şüphe, çelişki veya risk analizi varsa gemi kontrol edilir (m.72/E)."
+     },
+     {
+      "ad": "Onay",
+      "sure": "Sistemde",
+      "ayrinti": "Bildirim ve ekli belgeler incelenip onaylanır (m.72/E)."
+     },
+     {
+      "ad": "Boşaltma",
+      "sure": "Onaydan sonra",
+      "ayrinti": "Eşya taşıttan indirilir (m.72/E)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Gemi iki saat önceden seslenir, iki gün bekleyen pratika alır."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Eksik beyan bir ay, ek süre üç ay, tamamlayıcı beyan üç gün."
+    }
+   ],
+   "tuzak": [
+    "48 saat kuralı transit gemi içindir; Türk limanına gelen gemi zaten kontrole tabidir.",
+    "Askıya alma ile iptal karıştırılmamalıdır: biri borç ödenince kalkar, öteki baştan geçersiz sayar.",
+    "Eşyanın gümrüğe sunulma tarihi beyannamenin değil, taşıtın sahaya girişindeki ilk kaydın tarihidir."
+   ]
+  },
+  {
+   "id": "isleme",
+   "ad": "İşleme, geçici ithalat ve ihracat",
+   "dk": 30,
+   "maddeler": [
+    "325",
+    "339",
+    "352",
+    "353",
+    "361",
+    "370",
+    "372",
+    "373",
+    "379",
+    "380",
+    "381",
+    "382",
+    "384",
+    "385",
+    "387",
+    "388",
+    "392",
+    "395",
+    "399",
+    "403",
+    "410",
+    "416",
+    "417",
+    "426"
+   ],
+   "amac": "Eşyanın vergi ödenmeden işlendiği veya kullanıldığı rejimleri birbirinden ayırmak ve sürelerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Önce rejimi seç",
+     "m": [
+      "370",
+      "381",
+      "395"
+     ],
+     "p": [
+      "Dört rejim iki soruyla ayrılır. Eşya hangi yöne gidiyor ve üzerinde işlem yapılıyor mu?",
+      "Yurda girip işlenen eşya için ürünün nereye gideceğine bak. Ürün yurt dışına satılacaksa dahilde işleme, ürün Türkiye'de serbest dolaşıma girecekse gümrük kontrolü altında işleme düşünülür. Yurda girip hiç işlenmeden dönecekse geçici ithalattır. Yurttan çıkıp dışarıda işlenerek dönecekse hariçte işlemedir."
+     ],
+     "ornek": "Kumaş getirip gömlek dikerek ihraç etmek dahilde işlemedir. Fuarda sergilenecek makineyi getirip geri götürmek geçici ithalattır. Motoru onarım için yurt dışına göndermek hariçte işlemedir."
+    },
+    {
+     "b": "Dahilde işlemede süre hesabı",
+     "m": [
+      "353",
+      "325"
+     ],
+     "p": [
+      "İzin süresi belge tarihinde başlar, bittiği ayın son gününe kadar uzar. İthalat da ihracat da bu süre içinde yapılmalıdır.",
+      "Süre bitince ikinci bir takvim başlar: şartlı muafiyet sisteminde rejimi kapatmak için en geç üç ay içinde denetleyici gümrük idaresine başvurulur. Bu üç ay evrak süresidir, yeni ihracat hakkı vermez. Başvuru yapılmazsa idare rejimi kendiliğinden kapatabilir.",
+      "Mücbir sebep, beklenmeyen hâl ya da haklı gerekçe varsa izin süresi uzatılabilir."
+     ],
+     "ornek": "On iki ay süreli izin 10 Mart 2026 tarihli olsun. Süre 10 Mart 2027'de değil, 31 Mart 2027'de biter. Kapatma başvurusunun son günü 30 Haziran 2027'dir.",
+     "dikkat": "Kapatma süresi dahilde işlemede üç ay, gümrük kontrolü altında işlemede bir aydır."
+    },
+    {
+     "b": "Eşdeğer eşya ve miktar hesabı",
+     "m": [
+      "352",
+      "361"
+     ],
+     "p": [
+      "Eşdeğer eşya, ithal hammaddenin yerine kullanılan ve serbest dolaşımda bulunan eşyadır. Üretim beklemesin diye kabul edilir. Bunun için ithal eşyasıyla ilk sekiz rakamı aynı tarife kodunu taşımalı, aynı ticari kalite ve teknik özellikte olmalıdır. Tarım ürünlerinde karşılaştırma on iki rakamın tamamıyla yapılır.",
+      "Ürünlerin bir kısmı ihraç edilmeyip vergiye tabi olursa ne kadar ithal hammaddeye vergi düştüğünü bulmak gerekir. Tek tür ürün varsa oran yeter: vergiye tabi ürün miktarı toplam ürüne bölünür, çıkan katsayı ithal hammadde miktarıyla çarpılır.",
+      "Birden çok ürün çıkıyor ve hammaddenin bütün unsurları her üründe bulunuyorsa, önce her ürüne düşen hammadde payı bulunur. Bu yöntemde fireler hesaba katılmaz."
+     ],
+     "ornek": "1.000 kilo hammaddeden 800 adet tek tür ürün çıktı, 200'ü yurt içinde kaldı. Katsayı 200 bölü 800, yani dörtte birdir. Vergi 250 kilo hammadde üzerinden hesaplanır."
+    },
+    {
+     "b": "Gümrük kontrolü altında işleme",
+     "m": [
+      "370",
+      "372",
+      "373"
+     ],
+     "p": [
+      "Bazen hammaddenin vergisi, ondan yapılan ürünün vergisinden yüksektir. Hammadde önce serbest dolaşıma sokulsa üretici fazla vergi öder. Bu rejimde eşya vergisi ödenmeden işlenir ve serbest dolaşıma işlenmiş ürün olarak girer.",
+      "İkinci kullanım yeri teknik uygunluktur: eşya ancak işlendikten sonra Türkiye'deki teknik düzenlemeye uyuyorsa işleme bu rejimle yapılabilir.",
+      "İzin en çok iki yıl için verilir ve bittiği ayın son gününde sona erer. Uzatma en çok üç aydır. Rejime girişte eşyaya düşen vergiler teminata bağlanır."
+     ],
+     "ornek": "Hammadde 100.000 lira ve vergisi yüzde on, ürün 120.000 lira ve vergisi yüzde iki olsun. Hammadde ithalinde 10.000, ürün üzerinden 2.400 lira vergi çıkar. Rejimin sağladığı fark 7.600 liradır.",
+     "dikkat": "İki yıl izin süresi, üç ay uzatma, bir ay kapatma başvurusudur."
+    },
+    {
+     "b": "Geçici ithalat: süre ve uzatma",
+     "m": [
+      "379",
+      "380",
+      "381"
+     ],
+     "p": [
+      "Eşya değişmeden kullanılır ve geri gider. Bu yüzden giriş ayniyeti korunur, yalnız olağan bakım yapılır ve eşya izin verilen yerde, izin verilen amaçla kullanılır.",
+      "Süreyi gümrük idaresi belirler ve kural olarak ek sürelerle birlikte yirmi dört ayı geçmez. Süre, eşyanın teslim edildiği tarihten hesaplanır. Rejimi kapatıp aynı amaçla yeniden başvurmak sayacı sıfırlamaz; önceki süre de toplama girer.",
+      "Yirmi dört ayı aşan uzatma sayılı eşyada mümkündür. Mülkiyeti devredilemeyen eşya ve yirmi dört aydan uzun süren yatırımda kullanılan eşya bunların başında gelir. Çıkış için gereken izin ve belgelerin beklendiği süre, işlemeyen süre sayılır."
+     ],
+     "ornek": "On sekiz ay kullanılan makine antrepoya alındı, sonra aynı kişi aynı amaçla yeniden izin istedi. Kural olarak yirmi dört ay değil, kalan altı ay verilebilir."
+    },
+    {
+     "b": "ATA karnesi, teminat ve taşıtlar",
+     "m": [
+      "382",
+      "384",
+      "385",
+      "387",
+      "388",
+      "392"
+     ],
+     "p": [
+      "ATA karnesi hem beyanname hem teminat işini görür. Karnenin ibrazı izin talebi, tescili ise rejime giriş izni sayılır. Ayrıca teminat istenmez.",
+      "Karnesiz işlemde teminat alınır. Kısmi muafiyette her ay için vergilerin yüzde üçü tahsil edilir, kalan tutar teminata bağlanır.",
+      "Memur girişte seri numarası gibi ayırt edici özellikleri beyannameye yazar. Çünkü çıkışta sorulacak tek soru şudur: giden eşya, gelen eşya mı? Eşya çıkınca teminat kendiliğinden dönmez, giriş yapılan idareye dilekçeyle başvurulur.",
+      "Taşıtlarda belge denetimi önce gelir. Mülkiyet belgesi başkasının adınaysa vekâletname gerekir, sigortanın süresi geçerli olmalı ve Türkiye'nin tamamını kapsamalıdır."
+     ],
+     "ornek": "İthalat vergileri 100.000 lira olan makine kısmi muafiyetle dört ay kalacak. Aylık tahsilat 3.000 lira, dört ayda 12.000 liradır.",
+     "dikkat": "ATA karnesinde ayrıca teminat aranmaz; bu, vergi riski yok demek değil, güvencenin karnenin kendisinde olması demektir."
+    },
+    {
+     "b": "Hariçte işleme",
+     "m": [
+      "395",
+      "399",
+      "403",
+      "410"
+     ],
+     "p": [
+      "Serbest dolaşımdaki eşya işlenmek ya da onarılmak üzere yurt dışına gider ve ürün olarak vergiden tam ya da kısmi muafiyetle döner. Amaç, dönüşte kendi eşyamızı yeniden vergilendirmemektir.",
+      "Standart değişimde giden eşya beklenmez, yerine ikame ürün gelir. Önceden ithalatta ise ikame ürün, bizimki daha çıkmadan teminatla getirilir.",
+      "Kıymet hesabında yolun iki yönü farklıdır. Gidiş navlunu ve sigortası geçici ihraç eşyasının kıymetine katılmaz; dönüşte, Türkiye'ye giriş yerine kadar olan navlun ve sigorta işleme maliyetine eklenir."
+     ],
+     "ornek": "Yurt dışına onarıma giden motor için gidişte 5.000, onarıma 40.000, dönüşte giriş yerine kadar 6.000 lira ödendi. İşleme maliyeti 46.000 liradır; gidiş navlunu dahil edilmez."
+    },
+    {
+     "b": "Eşya ne zaman ihraç edilmiş sayılır?",
+     "m": [
+      "416",
+      "417",
+      "339",
+      "426"
+     ],
+     "p": [
+      "İhracatın tarihi, beyannamenin değil çıkışın tarihidir. Karada ve demiryolunda eşyanın sınırdan fiilen geçtiği, denizde ve havada taşıtın hareket ettiği, yakıt ve kumanya tesliminde ise teslimin yapıldığı gün esas alınır.",
+      "İhraç için geçici depoya konulan eşya bir ay kalabilir, en çok üç ay ek süre verilebilir. Süre biterse yükümlüye tebligat yapılır ve otuz gün daha beklenir. Yine çıkarılmazsa eşya gümrüğe terk edilmiş sayılır.",
+      "Antrepolar arasında nakil rejimi bitirmez. Sorumluluk, eşya ikinci antrepoya girip stok kaydına geçince yeni işleticiye geçer. Serbest bölgede ekte sayılan elleçleme işlemleri için önceden izin gerekmez."
+     ],
+     "ornek": "Beyannamesi 28 Mart'ta tescil edilen eşya gemiye 30 Mart'ta yüklendi, gemi 2 Nisan'da kalktı. İhracat tarihi 2 Nisan'dır.",
+     "dikkat": "Denizde yükleme tarihi değil, hareket tarihi sorulur."
+    }
+   ],
+   "temel": [
+    "Eşya yurda girer, burada işlenir ve geri giderse bu dahilde işlemedir.",
+    "Eşya yurt dışına çıkar, orada işlenir ve geri gelirse bu hariçte işlemedir.",
+    "Eşya hiç değişmeden kullanılıp geri giderse bu geçici ithalattır."
+   ],
+   "sinav": [
+    "Rejimi kapatma başvurusu: dahilde işlemede üç ay, gümrük kontrolü altında işlemede bir ay (m.325).",
+    "Gümrük kontrolü altında işleme izni en çok iki yıldır; süre üç aya kadar uzatılabilir (m.372).",
+    "Geçici ithalatta süre kural olarak 24 ayı aşmaz (m.379, 380).",
+    "ATA karnesiyle geçici ithalatta ayrıca teminat aranmaz (m.382).",
+    "İzin süresi, belgenin bittiği ayın son günü sona erer (m.353, 372).",
+    "Deniz ve hava yoluyla çıkışta fiilî ihracat tarihi, taşıtın hareket ettiği tarihtir (m.416)."
+   ],
+   "analiz": [
+    {
+     "m": "353",
+     "p": "Süre belge tarihinde başlar ama tam o günde değil, bittiği ayın son gününde sona erer. Bu ayrıntı hesap sorularında önemlidir."
+    },
+    {
+     "m": "370",
+     "p": "Amaç vergiyi düşürmek ya da teknik düzenlemeye uygunluğu sağlamaktır. Hammaddenin vergisi yüksek, ürünün vergisi düşükse rejim anlam kazanır."
+    },
+    {
+     "m": "380",
+     "p": "Süre uzatmada 24 ay sınırı esastır. Mülkiyeti devredilemeyen eşya ve uzun süreli yatırım eşyası gibi hâllerde bu sınır aşılabilir."
+    },
+    {
+     "m": "381",
+     "p": "Eşya değişmeden kalmalıdır. Olağan bakım serbesttir, başka işlem yapılamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Rejimleri ayırma",
+     "basliklar": [
+      "Rejim",
+      "Eşyanın yönü",
+      "Eşyaya ne olur?"
+     ],
+     "satirlar": [
+      [
+       "Dahilde işleme",
+       "Yurda girer, ürün olarak çıkar",
+       "İşlenir"
+      ],
+      [
+       "Gümrük kontrolü altında işleme",
+       "Yurda girer, ürün olarak kalır",
+       "İşlenir, ürün serbest dolaşıma girer"
+      ],
+      [
+       "Geçici ithalat",
+       "Yurda girer, aynen çıkar",
+       "Değişmeden kullanılır"
+      ],
+      [
+       "Hariçte işleme",
+       "Yurttan çıkar, ürün olarak döner",
+       "Yurt dışında işlenir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "325",
+     "f": "1",
+     "alinti": "rejiminde üç ay, gümrük kontrolü altında işleme rejiminde ise bir ay içerisinde",
+     "anlam": "Kapatma başvurusunun süreleri."
+    },
+    {
+     "m": "372",
+     "f": "1",
+     "alinti": "azami iki yıl olarak belirlenir",
+     "anlam": "Gümrük kontrolü altında işleme izninin üst sınırı."
+    },
+    {
+     "m": "382",
+     "f": "2",
+     "alinti": "ayrıca başka bir belge ve teminat aranmaksızın işlem yapılır",
+     "anlam": "ATA karnesinin sağladığı kolaylık."
+    },
+    {
+     "m": "381",
+     "f": "2",
+     "alinti": "olağan bakım faaliyetleri dışında başka bir işleme tabi tutulamaz",
+     "anlam": "Geçici ithal eşyasına dokunma sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-isleme-k1",
+     "deste": "sure",
+     "on": "Dahilde işlemede (şartlı muafiyet) kapatma başvurusu süresi?",
+     "arka": "3 ay",
+     "m": "325"
+    },
+    {
+     "id": "gy-isleme-k2",
+     "deste": "sure",
+     "on": "Gümrük kontrolü altında işlemede kapatma başvurusu süresi?",
+     "arka": "1 ay",
+     "m": "325"
+    },
+    {
+     "id": "gy-isleme-k3",
+     "deste": "sure",
+     "on": "Gümrük kontrolü altında işleme izni en çok kaç yıl?",
+     "arka": "2 yıl",
+     "m": "372"
+    },
+    {
+     "id": "gy-isleme-k4",
+     "deste": "sure",
+     "on": "Geçici ithalatta esas alınan süre sınırı?",
+     "arka": "24 ay",
+     "m": "380"
+    },
+    {
+     "id": "gy-isleme-k5",
+     "deste": "sure",
+     "on": "İzin süresi ayın hangi günü biter?",
+     "arka": "Bittiği ayın son günü",
+     "m": "353"
+    },
+    {
+     "id": "gy-isleme-k6",
+     "deste": "kavram",
+     "on": "Yurtta işlenip çıkan eşyanın rejimi?",
+     "arka": "Dahilde işleme",
+     "m": "325"
+    },
+    {
+     "id": "gy-isleme-k7",
+     "deste": "sure",
+     "on": "İhracat eşyası geçici depoda ne kadar kalabilir?",
+     "arka": "1 ay",
+     "m": "417"
+    },
+    {
+     "id": "gy-isleme-k8",
+     "deste": "kavram",
+     "on": "Gemiyle çıkışta fiilî ihracat ne zaman gerçekleşir?",
+     "arka": "Gemi hareket edince",
+     "m": "416"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Geçici ithalatın yolu",
+    "adimlar": [
+     {
+      "ad": "İzin",
+      "sure": "Girişten önce",
+      "ayrinti": "İzin talep edilir; ATA karnesinin ibrazı ve tescili izin yerine geçer (m.382)."
+     },
+     {
+      "ad": "Giriş",
+      "sure": "Muayenede",
+      "ayrinti": "Seri numarası gibi ayırt edici özellikler beyannameye yazılır (m.384)."
+     },
+     {
+      "ad": "Kullanım",
+      "sure": "Kural olarak en çok 24 ay",
+      "ayrinti": "Eşya tahsis yerinde, değiştirilmeden kullanılır (m.381)."
+     },
+     {
+      "ad": "Çıkış",
+      "sure": "Süre dolmadan",
+      "ayrinti": "Memur girişteki ayniyete uygunluğu denetler (m.387)."
+     },
+     {
+      "ad": "Teminat",
+      "sure": "Çıkıştan sonra",
+      "ayrinti": "Dilekçeyle başvurulur, uygunsa teminat çözülür (m.388)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "eşleştirme",
+     "metin": "Dahilde işleme içeride, hariçte işleme dışarıda, geçici ithalat hiç işlemeden."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Kapatma üç ay ve bir ay, izin iki yıl, geçici ithalat yirmi dört ay."
+    }
+   ],
+   "tuzak": [
+    "Kapatma başvurusunun üç ayı izin süresine eklenen yeni bir ihracat süresi değildir; ihracat izin süresi içinde yapılır.",
+    "Süre sonu belge tarihiyle aynı gün değil, ayın son günüdür.",
+    "Geçici ithal eşyası onarılıp geliştirilemez; yalnız olağan bakım yapılabilir."
+   ]
+  },
+  {
+   "id": "ozel",
+   "ad": "Diplomatik eşya, geri gelen eşya ve posta",
+   "dk": 30,
+   "maddeler": [
+    "434",
+    "436",
+    "437",
+    "438",
+    "439",
+    "440",
+    "441",
+    "443",
+    "444",
+    "446",
+    "447",
+    "449",
+    "451",
+    "452",
+    "453",
+    "457",
+    "459",
+    "460",
+    "462",
+    "468",
+    "469",
+    "474",
+    "476",
+    "477",
+    "482",
+    "483"
+   ],
+   "amac": "Olağan ithalat ve ihracattan ayrılan özel durumları tanımak: elçilik eşyası, ihraç edilip geri gelen eşya, posta kolileri, gemi yakıtı ve kumanyası.",
+   "anlatim": [
+    {
+     "b": "Diplomatik muafiyetin temeli",
+     "m": [
+      "438",
+      "439"
+     ],
+     "p": [
+      "Diplomatın eşyası, kişiye iyilik olsun diye değil, devletler arası görevin engellenmemesi için kolaylıkla geçer. Bu nedenle ölçü karşılıklılıktır: bizim diplomatımıza ne tanınıyorsa o ülkenin diplomatına da o tanınır. Az tanıyana az tanınır.",
+      "Yararlananlar üç kümede toplanır: yabancı devlet başkanları, aileleri ve refakatçileri; diplomatik pasaportla resmî ziyaret ya da görev için gelen heyetler; Türkiye'deki temsilcilik ve uluslararası kuruluşların görevlileri. Hangi ülkeye hangi ölçünün uygulanacağını Dışişleri Bakanlığı bildirir."
+     ],
+     "ornek": "Yabancı ülke bizim diplomatımıza taşıt muafiyeti tanımıyorsa, onun diplomatına da bu konuda tam muafiyet tanınmaz."
+    },
+    {
+     "b": "Bavul, mektup ve devir",
+     "m": [
+      "440",
+      "441",
+      "443"
+     ],
+     "p": [
+      "Diplomatın yanındaki kişisel eşya, ev eşyası ve göreviyle ilgili eşya için beyan aranmaz ve eşya muayene edilmez. İstisna, şüphe ile yazılı, açık adresli ve imzalı ihbardır. İsimsiz bir telefon bu şartı karşılamaz.",
+      "Sonradan gelen eşya, resmî kullanım eşyası ve taşıtlar için elçilik mektubu düzenlenir. Dışişleri Bakanlığınca vize edilmiş mektup beyanname yerine geçer. Mektup yoksa olağan beyanname verilir.",
+      "Muaf giren eşya, alıcı da muaf olsa Dışişleri Bakanlığının önceden izni olmadan devredilemez. İzin alındıktan sonra alıcıya bakılır: muafiyeti varsa yeni elçilik mektubu ya da beyannameyle işlem yapılır, muafiyeti yoksa beyanname verilir ve vergiler alınır."
+     ],
+     "ornek": "Diplomat otomobilini vergi muafiyeti olmayan bir kişiye satıyor. Önce Dışişleri izni alınır, sonra alıcı beyanname verip gümrük vergilerini öder.",
+     "dikkat": "İzin her devirde gerekir; vergi ise alıcının muafiyeti yoksa alınır."
+    },
+    {
+     "b": "Geçici çıkan taşıt ve eşya",
+     "m": [
+      "444",
+      "452",
+      "453"
+     ],
+     "p": [
+      "Türkiye'de yerleşik kişinin yurt dışına götürdüğü kendi taşıtı Taşıt Takip Programına kaydedilir ve en geç üç yılda geri getirilir. Ticari olmayan eşya için geçici ihracat beyanname ve taahhütnamesi verilir. Süre fiilî çıkışta başlar; partiler hâlinde çıkışta her partinin süresi ayrıdır.",
+      "Geç kalmanın sonucu hangi sürenin aşıldığına bağlıdır. Üç yıl dolmadan yalnız idarenin verdiği süre aşılmışsa usulsüzlük cezası kesilir, vergi alınmaz. Üç yıl ya da uzatılmış süresi aşılmışsa hem ceza hem vergi vardır.",
+      "Üç yıl, doğal afet, savaş, iç karışıklık, resmî yasak gibi hâllerde uzatılabilir. Eşya hiç dönmezse ihracat vergisine tabi olanlardan bu vergi alınır."
+     ],
+     "ornek": "İdare iki yıl süre verdi, eşya otuzuncu ayda döndü. Verilen süre aşıldı ama üç yıl dolmadı: ceza var, vergi yok. Kırkıncı ayda uzatmasız dönseydi ikisi de olurdu."
+    },
+    {
+     "b": "Satılan eşya geri gelirse",
+     "m": [
+      "446",
+      "447",
+      "449",
+      "451"
+     ],
+     "p": [
+      "Kesin ihraç edilen eşyanın muafiyetle dönebilmesi için neden döndüğü kanıtlanmalıdır. Eşya gittiği ülkenin mevzuatına takılmış, kusurlu ya da sözleşmeye aykırı olduğu için reddedilmiş veya ihracatçının elinde olmayan bir nedenle kullanılamamış olabilir. Kanıt yurt dışındaki alıcıdan ya da yetkili kurumdan gelir.",
+      "Kusur nedeniyle dönen eşya ilk kullanım dışında kullanılmamış olmalıdır. İlk kullanım hoş görülür, çünkü bazı kusurlar ancak kullanınca anlaşılır.",
+      "İkinci şart dengedir: ihracat nedeniyle alınan destek ve vergi iadesi geri verilir. Yararlanılıp yararlanılmadığı hemen anlaşılamıyorsa teminat verilerek eşya beklemeden alınabilir. Eskiden ihraç edilen makinenin parçaları da, ona ait olduğu anlaşılırsa muaf döner.",
+      "Konsinye satışta geri dönüş baştan olasıdır; bu yüzden ayniyeti gösteren bilgiler çıkışta beyannameye eklenir."
+     ],
+     "ornek": "İhraç edilen makine ilk çalıştırmada arıza verdi ve alıcı reddetti. İlk kullanım engel değildir; alıcının belgesi sunulur ve alınan vergi iadesi geri ödenirse eşya muaf girer.",
+     "dikkat": "Eşyanın Türk malı olması tek başına yetmez; dönüş nedeni ve menfaat iadesi de aranır."
+    },
+    {
+     "b": "Posta kolisinin yolculuğu",
+     "m": [
+      "457",
+      "459",
+      "460",
+      "462",
+      "468",
+      "469",
+      "474"
+     ],
+     "p": [
+      "Koli önce posta idaresinin sorumluluğundaki, genel antrepo sayılan yere girer. Memur ticari olanla olmayanı ayırır. Bütün sonraki adımlar bu ayrıma bağlıdır.",
+      "Ticari değilse üzerindeki Déclaration en Douane beyanname sayılır, bu belge yoksa sözlü beyan formu düzenlenir. Muayene örnekleme ile yapılır. Belgedeki değer uygun bulunmazsa kıymet kuralları uygulanır, ama belgedeki bilgiden doğan fark için ceza aranmaz.",
+      "Ticari ise gümrük beyannamesi verilir, olağan muayene kuralları işler ve farkta Kanun m.234 uygulanır.",
+      "Gümrük veznesi olmayan yerde vergiyi posta idaresi toplar ve en geç bir hafta içinde gümrük veznesine öder. Eşya başka bir gümrüğe gidecekse transit hükümleri uygulanır."
+     ],
+     "ornek": "Hediye kolisinde 50 avro yazıyor, memur değeri 90 avro buluyor. Kıymet düzeltilir, ama ticari olmayan eşya olduğu için bu farktan ceza kesilmez."
+    },
+    {
+     "b": "Gemi ve uçağa yakıt, kumanya",
+     "m": [
+      "476",
+      "477",
+      "482"
+     ],
+     "p": [
+      "Dış sefere çıkan taşıtın yakıtı ve yiyeceği yurt dışında tüketilecektir. Bu yüzden antrepodan ya da geçici depodan verilen, serbest dolaşımda olmayan yakıt ve kumanyadan vergi aranmaz. Verme işlemi transit hükümlerine göre yapılır.",
+      "Türk bandıralı taşıt bu eşyayı dış sefere çıkacağı limandan itibaren tüketmelidir. Türk limanları arasındaki seferde kullanırsa muafiyetin nedeni ortadan kalkar.",
+      "Talep, gidilecek yer ve miktarla yazılı bildirilir. Şüphe ya da ihbar yoksa muayene yapılmaz, yükleme gözetim altında olur. Düzenli seferli geminin yeniden dış sefere çıkmadan son Türk limanında üç aya kadar beklemesi seferin devamı sayılır."
+     ],
+     "ornek": "Dış seferden dönen düzenli seferli gemi son Türk limanında iki ay bekleyip yeniden dış sefere çıkıyor. İki ay üç ayın altında olduğundan bekleme, seferin devamıdır."
+    },
+    {
+     "b": "Çıkış bildirimi, imha ve yükümlülük",
+     "m": [
+      "437",
+      "434",
+      "436",
+      "483"
+     ],
+     "p": [
+      "Çıkış bildirimi, taşıtın bölgeyi terk ettiği ana kadar verilir. Denizde ise yüklemeden önce verilir, çünkü beyannamedeki miktarla bildirimdeki miktar elektronik ortamda karşılaştırılır. Fark sınırı aşarsa yüklemeye izin çıkmaz. Kombine taşımacılıkta özet beyanı, taşınan aracın işleticisi verir.",
+      "Serbest dolaşımda olmayan eşyanın imhasında gümrük yalnız haberdar edilmez, denetleyebileceği kadar zaman önce yazılı bildirim alır. İmhadan çıkan artık ve atık da gözetim altında kalır, çünkü ekonomik değeri olabilir.",
+      "Gümrük yükümlülüğü normal usulde beyannamenin tescil tarihinde, basitleştirilmiş usulde basitleştirilmiş işleme ait belgenin tescil edildiği ya da kaydın yapıldığı tarihte başlar. Oran ve kur bu tarihe göre bulunur."
+     ],
+     "ornek": "Beyanname 5 Mayıs'ta tescil edildi, vergi 9 Mayıs'ta ödendi. Yükümlülük 5 Mayıs'ta başladı; 9 Mayıs'taki kur kullanılmaz."
+    }
+   ],
+   "temel": [
+    "Diplomatın eşyası için kural olarak beyan istenmez. Bu kolaylık karşılıklıdır: karşı ülke bizim diplomatımıza ne tanıyorsa biz de onu tanırız.",
+    "İhraç edilen eşya geri dönebilir. Neden döndüğü belgelenir, ihracat nedeniyle alınan destekler geri verilir.",
+    "Posta kolileri önce ikiye ayrılır: ticari olan ve olmayan. Ticari olmayanın işlemi daha basittir."
+   ],
+   "sinav": [
+    "Diplomatik muafiyet karşılıklılık şartına bağlıdır (m.439).",
+    "Muaf giren eşyanın devri veya satışı Dışişleri Bakanlığının önceden iznine tabidir (m.441).",
+    "Geri getirilme süresi fiilî ihraç tarihinde başlar (m.452).",
+    "Ticari nitelikte olmayan posta eşyasındaki beyan farkından ceza aranmaz (m.474).",
+    "Postanın tahsil ettiği vergiler en geç bir hafta içinde gümrük veznesine yatırılır (m.462).",
+    "Deniz taşımacılığında çıkış bildirimi yüklemeden önce verilir (m.437)."
+   ],
+   "analiz": [
+    {
+     "m": "440",
+     "p": "Diplomatın yanındaki eşya için beyan aranmaz ve eşya muayene edilmez. Şüphe ve yazılı, açık adresli, imzalı ihbar bu kuralın istisnasıdır."
+    },
+    {
+     "m": "453",
+     "p": "Üç yıl aşılırsa hem usulsüzlük cezası hem gümrük vergisi gündeme gelir. Üç yıl dolmadan yalnız verilen süre aşılmışsa ceza vardır, vergi alınmaz."
+    },
+    {
+     "m": "451",
+     "p": "Geri gelen eşyanın vergiden muaf girebilmesi için ihracatta yararlanılan menfaatin iade edildiğini gösteren belge gerekir."
+    },
+    {
+     "m": "476",
+     "p": "Türk bandıralı taşıt, vergisiz aldığı yakıt ve kumanyayı dış sefere çıkacağı limandan itibaren tüketmelidir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Geç gelen eşyanın sonucu",
+     "basliklar": [
+      "Durum",
+      "Usulsüzlük cezası",
+      "Gümrük vergisi"
+     ],
+     "satirlar": [
+      [
+       "Üç yıllık süre aşıldı",
+       "Uygulanır",
+       "Tahsil edilir"
+      ],
+      [
+       "Yalnız verilen süre aşıldı, üç yıl dolmadı",
+       "Uygulanır",
+       "Tahsil edilmez"
+      ]
+     ]
+    },
+    {
+     "ad": "Posta eşyasında beyan",
+     "basliklar": [
+      "Eşya",
+      "Beyan yolu",
+      "Beyan farkında ceza"
+     ],
+     "satirlar": [
+      [
+       "Ticari değil, belgesi var",
+       "Déclaration en Douane",
+       "Aranmaz"
+      ],
+      [
+       "Ticari değil, belgesi yok",
+       "Sözlü beyan formu",
+       "Özel kural yazılmamıştır"
+      ],
+      [
+       "Ticari",
+       "Gümrük beyannamesi",
+       "Kanun m.234’e göre"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "439",
+     "f": "1",
+     "alinti": "yabancı devletler tarafından da karşılıklı olarak gösterilmiş bulunması şarttır",
+     "anlam": "Karşılıklılık şartı."
+    },
+    {
+     "m": "441",
+     "f": "1",
+     "alinti": "Dışişleri Bakanlığının önceden iznine tabidir",
+     "anlam": "Muaf eşyanın devri ve satışı."
+    },
+    {
+     "m": "452",
+     "f": "1",
+     "alinti": "eşyanın fiilen ihraç edildiği tarihtir",
+     "anlam": "Geri getirme süresinin başlangıcı."
+    },
+    {
+     "m": "462",
+     "f": "3",
+     "alinti": "en geç bir hafta içinde",
+     "anlam": "Postanın tahsil ettiği parayı yatırma süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gy-ozel-k1",
+     "deste": "makam",
+     "on": "Muaf giren diplomatik eşyanın satışına kim izin verir?",
+     "arka": "Dışişleri Bakanlığı",
+     "m": "441"
+    },
+    {
+     "id": "gy-ozel-k2",
+     "deste": "kavram",
+     "on": "Diplomatik muafiyetin temel şartı?",
+     "arka": "Karşılıklılık",
+     "m": "439"
+    },
+    {
+     "id": "gy-ozel-k3",
+     "deste": "sure",
+     "on": "Geri getirme süresi ne zaman başlar?",
+     "arka": "Fiilen ihraç edildiği tarihte",
+     "m": "452"
+    },
+    {
+     "id": "gy-ozel-k4",
+     "deste": "sure",
+     "on": "Posta idaresi vergiyi gümrüğe ne zaman yatırır?",
+     "arka": "En geç 1 hafta içinde",
+     "m": "462"
+    },
+    {
+     "id": "gy-ozel-k5",
+     "deste": "sure",
+     "on": "Düzenli seferli geminin son Türk limanında bekleyişi ne kadara kadar seferin devamı sayılır?",
+     "arka": "3 ay",
+     "m": "482"
+    },
+    {
+     "id": "gy-ozel-k6",
+     "deste": "sure",
+     "on": "Denizyolunda çıkış bildirimi ne zaman verilir?",
+     "arka": "Eşya yüklenmeden önce",
+     "m": "437"
+    },
+    {
+     "id": "gy-ozel-k7",
+     "deste": "kavram",
+     "on": "Posta kolilerinin konulduğu yer ne sayılır?",
+     "arka": "Genel antrepo",
+     "m": "469"
+    },
+    {
+     "id": "gy-ozel-k8",
+     "deste": "kavram",
+     "on": "Elçilik mektubu ne yerine geçer?",
+     "arka": "Beyanname",
+     "m": "440"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Posta kolisinin yolu",
+    "adimlar": [
+     {
+      "ad": "Liste",
+      "sure": "Koli gelince",
+      "ayrinti": "Posta idaresi kolileri listeyle gümrüğe bildirir (m.456)."
+     },
+     {
+      "ad": "Ayırma",
+      "sure": "Muayene memuru",
+      "ayrinti": "Memur ticari ve ticari olmayan eşyayı ayırır (m.457)."
+     },
+     {
+      "ad": "Beyan",
+      "sure": "Eşyaya göre",
+      "ayrinti": "Ticari eşya gümrük beyannamesiyle beyan edilir (m.459)."
+     },
+     {
+      "ad": "Muayene",
+      "sure": "Posta memuru önünde",
+      "ayrinti": "Gerek görülen koli posta memurunun huzurunda açılır (m.460)."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "Vergi ödenince",
+      "ayrinti": "İşlemi biten koli alıcısına verilir (m.461)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "eşleştirme",
+     "metin": "Diplomatta karşılıklılık, geri gelende iade, postada ayırma."
+    },
+    {
+     "tip": "kısa kural",
+     "metin": "Üç yıl geçti, ceza da vergi de geldi."
+    }
+   ],
+   "tuzak": [
+    "Üç yıl dolmadan verilen süre aşılırsa vergi alınmaz ama usulsüzlük cezası yine uygulanır.",
+    "Diplomatın eşyası hiçbir zaman açılamaz demek yanlıştır; şüphe ve usulüne uygun yazılı ihbar istisnadır.",
+    "Ticari posta eşyasında ceza muafiyeti yoktur; muafiyet ticari olmayan eşyaya özgüdür."
+   ]
+  }
+ ]
+}

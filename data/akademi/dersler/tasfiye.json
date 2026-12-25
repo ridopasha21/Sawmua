@@ -1,0 +1,652 @@
+{
+ "id": "tasfiye",
+ "ad": "Tasfiye Yönetmeliği",
+ "kisa": "Tasfiye",
+ "belge": "7.5.18511",
+ "aciklama": "Ambar, tespit ve tahakkuk, tasfiye yolları, ihale, hak sahibi ve imha.",
+ "konular": [
+  {
+   "id": "tespit",
+   "ad": "Ambar, sayım, tespit ve tasfiye yolları",
+   "dk": 40,
+   "maddeler": [
+    "3",
+    "10",
+    "12",
+    "14",
+    "18",
+    "21",
+    "25",
+    "27",
+    "30",
+    "31",
+    "32",
+    "68"
+   ],
+   "amac": "Eşyanın ambara girişinden tasfiye kararına kadar geçen işlemleri süreleriyle bilmek.",
+   "anlatim": [
+    {
+     "b": "Tasfiyenin yolculuğu",
+     "m": [
+      "3",
+      "30",
+      "31",
+      "32"
+     ],
+     "p": [
+      "Tasfiye, eşyanın gümrükte sahipsiz ya da kaçak kalıp sonunda satılması, verilmesi ya da yok edilmesidir. Yolculuk dört durakta ilerler: eşya tasfiyelik olur, listesi çıkarılır, muayene memuru onu yerinde görüp bedelini yazar, komisyon tasfiye yolunu seçer.",
+      "Bu sırayı bilmek soruları kolaylaştırır. Liste, eşyanın ne olduğunu haber verir. Tespit ve tahakkuk belgesi ise eşyanın değerini ve vergisini ortaya koyar. İkisini hazırlayan kişiler de aynı değildir: listeyi antrepo ya da geçici depolama işleticisi, belgeyi gümrük muayene memuru düzenler."
+     ],
+     "ornek": "Antrepodaki eşya 1 Haziran'da tasfiyelik oldu. İşletici en geç 11 Haziran'da listeyi verir. Gümrük, tespit ve tahakkuk belgesini en geç 1 Temmuz'da işletmeye gönderir.",
+     "dikkat": "Tasfiye listesi ile tespit ve tahakkuk belgesi ayrı belgelerdir."
+    },
+    {
+     "b": "Bozulan eşya beklemez",
+     "m": [
+      "3",
+      "12",
+      "30"
+     ],
+     "p": [
+      "Domates, canlı hayvan ya da saklanması tehlikeli kimyasal için olağan süreler anlamsızdır; eşya beklerken değerini yitirir. Bu yüzden bekletilmeyecek eşyada liste iki iş günü içinde düzenlenir, gümrük belgeyi hemen hazırlar.",
+      "Kaçak eşyada mahkemenin sözü beklenir, ama değer kaybı varsa gümrük tasfiye için ara karar ister. El koymadan sonra bir ay içinde karar çıkmazsa eşya hemen tasfiye yoluna alınır."
+     ],
+     "ornek": "3 Ağustos'ta el konulan dondurulmuş gıda için ara karar istendi. 3 Eylül'e kadar karar verilmezse belge iki iş günü içinde düzenlenip işletme müdürlüğüne gönderilir."
+    },
+    {
+     "b": "Kaçak eşya ambarına giriş",
+     "m": [
+      "10",
+      "18"
+     ],
+     "p": [
+      "Ambar memurunun ilk işi saymaktır. Tutanakta yazan ile önüne gelen karşılaştırılır; marka, model, seri numarası, hasar ve adet yazılır. Fark varsa eşya geri çevrilmez, fark tutanağa yazılarak teslim alınır ve ilgili yerlere bildirilir.",
+      "Eşyayı getiren görevli tutanağı imzalamıyorsa eşya alınmaz. İmza, sorumluluğun kimden kime geçtiğini gösterir.",
+      "Araçta ayrıca en az dört cepheden fotoğraf çekilir. Yıllar sonra “bu çizik yoktu” tartışmasını o fotoğraf çözer."
+     ],
+     "ornek": "Tutanakta 100 telefon yazıyor, ambara 98 geldi. Memur 98 telefonu, eksik olduğunu tutanağa yazarak teslim alır; 100 yazıp imzalamaz.",
+     "dikkat": "Fark varsa şerhle alınır, imza yoksa hiç alınmaz."
+    },
+    {
+     "b": "Eşyanın bedeli nasıl bulunur?",
+     "m": [
+      "31"
+     ],
+     "p": [
+      "4458 sayılı Kanuna göre tasfiye edilen eşyada başlangıç noktası gümrüklenmiş değerdir; yani eşyanın kıymeti ile vergi ve mali yükleri birlikte düşünülür. Oranlar için beyannamenin tescil tarihine, beyanname yoksa tespit ve tahakkuk belgesinin tescil edildiği güne bakılır.",
+      "Kaçak eşyada bir sıra vardır: önce mahkemenin belirlediği bedel, yoksa tutanaktaki bedel, o da yoksa rayiç. Yargının sözü varken idare yeni bir rakam aramaz.",
+      "Maktu vergiler gümrüklenmiş değere girer ama ihalenin başlangıç bedeline eklenmez; alıcıdan ayrıca alınır. Katılanlar bunu bilerek teklif verir."
+     ],
+     "ornek": "Mahkeme eşyanın bedelini 80.000 olarak belirledi, tutanakta 95.000 yazıyor. Esas alınacak bedel 80.000'dir; yüksek olanı seçmezsin.",
+     "dikkat": "Perakende satışta fiyat, belgedeki bedele bağlı kalmadan piyasaya göre belirlenir."
+    },
+    {
+     "b": "Altı yol ve onları seçen komisyon",
+     "m": [
+      "32",
+      "68"
+     ],
+     "p": [
+      "Tasfiye yolları ihale, yeniden ihraç amaçlı satış, perakende satış, tahsis, özel yolla tasfiye ve imhadır. Yolu komisyon, eşyanın teslim alındığı ya da alınması gereken günden başlayarak on beş gün içinde belirler. Eşya henüz elden çıkmadıysa komisyon yolu değiştirebilir.",
+      "Komisyon en az üç kişidir ve sayı tektir; böylece oylar eşit çıkmaz. Çekimser kalmak yasaktır, çünkü karar vermek görevin kendisidir. Karşı olan üye nedenini yazar ve imzalar."
+     ],
+     "ornek": "Dört kişilik komisyon kurulamaz. Üç kişilik komisyonda iki kabul, bir ret varsa karar kabuldür; ret veren üye gerekçesini yazar."
+    },
+    {
+     "b": "Sayım, devir ve saklama",
+     "m": [
+      "21",
+      "25",
+      "27"
+     ],
+     "p": [
+      "Ambarın güvenliği kayda dayanır. Yıllık sayım en çok doksan günde bitirilir. Eşya çok fazlaysa örnekleme yapılabilir; bu durumda kıymetli eşya öne alınır.",
+      "Ambar memuru eşyayı, defteri ve belgeleri devretmeden görevinden ayrılamaz. Devir de en geç doksan günde tamamlanır, ek süreye bölge müdürlüğü karar verir. Belgeler beş yıl, uyuşmazlık varsa sonuçlanıncaya kadar saklanır."
+     ],
+     "ornek": "Ambar memuru başka ile atandı. “Yeni görevime başladım, anahtarı bıraktım” demesi yetmez; tam sayım ve tutanakla devir gerekir.",
+     "dikkat": "Sayımın da devrin de üst sınırı 90 gündür; ek süreyi işletme müdürü değil, bölge müdürlüğü değerlendirir."
+    },
+    {
+     "b": "Mahkeme “iade edin” derse",
+     "m": [
+      "12",
+      "14"
+     ],
+     "p": [
+      "İade kararı çıkınca gümrük, sahibine eşyayı almak üzere otuz gün verir. Bu sürede alınmayan eşya yeniden tasfiye yoluna girer; devlet sahibi belli olan eşyayı da sonsuza kadar bekletmez.",
+      "Kaçakta kullanılan taşıt alıkonulduğunda da sahibine teminat yatırması için otuz gün tanınır. Teminat gelmezse izleyen on gün içinde işletme müdürlüğü gümrükten tespit ve tahakkuk belgesini ister."
+     ],
+     "ornek": "Taşıt 1 Mart'ta alıkonuldu. Teminat için süre 31 Mart'ta dolar; işletme müdürlüğü belgeyi en geç 10 Nisan'da ister."
+    }
+   ],
+   "temel": [
+    "Tasfiye, sahipsiz kalan veya kaçak çıkan eşyanın satılarak, verilerek ya da imha edilerek elden çıkarılmasıdır.",
+    "Önce eşyanın ne olduğu ve bedeli tespit edilir. Bu belgeyi muayene memuru düzenler.",
+    "Sonra bir komisyon hangi yolla tasfiye edileceğine karar verir."
+   ],
+   "sinav": [
+    "Tasfiye listesi: tasfiyelik hâle gelişten itibaren en geç on gün; bekletilmeyecek eşyada iki iş günü (m.30).",
+    "Tespit ve tahakkuk belgesi en geç otuz gün içinde işletme müdürlüğüne gönderilir (m.30). Belgeyi gümrük muayene memurları düzenler (m.31).",
+    "Bedelde gümrüklenmiş değer esas alınır (m.31).",
+    "Altı yol: ihale, yeniden ihraç amaçlı satış, perakende satış, tahsis, özel yolla tasfiye, imha (m.32).",
+    "Yıllık sayım en fazla doksan gün (m.25). Devir en geç doksan gün; ek süreyi bölge müdürlüğü verir (m.27).",
+    "Defter ve belgeler beş yıl saklanır (m.21). Komisyon en az üç ve tek sayıda kişidir; çekimser kalınmaz (m.68)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "5607 m.10 kapsamında alıkonulan taşıt için otuz gün içinde teminat yatırılmazsa tasfiye hazırlığı başlar."
+    },
+    {
+     "m": "14",
+     "p": "Mahkeme iade kararı verirse sahibine otuz günlük süre tanınır. Alınmayan eşya 4458 m.177’ye göre tasfiye edilir."
+    },
+    {
+     "m": "31",
+     "p": "Kaçak eşyada sıra: mahkemenin belirlediği bedel, yoksa tespit tutanağındaki bedel, o da yoksa rayiç değer."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Tasfiye listesi",
+       "10 gün",
+       "30"
+      ],
+      [
+       "Bekletilmeyecek eşyada liste",
+       "2 iş günü",
+       "30"
+      ],
+      [
+       "Tespit ve tahakkuk belgesinin gönderilmesi",
+       "30 gün",
+       "30"
+      ],
+      [
+       "Tasfiye yolunun belirlenmesi",
+       "15 gün",
+       "32"
+      ],
+      [
+       "Yıllık sayım",
+       "90 gün",
+       "25"
+      ]
+     ]
+    },
+    {
+     "ad": "Bedelin esası",
+     "basliklar": [
+      "Eşya",
+      "Esas"
+     ],
+     "satirlar": [
+      [
+       "4458’e göre tasfiyelik",
+       "Gümrüklenmiş değer"
+      ],
+      [
+       "Kaçak",
+       "Mahkeme bedeli, tutanak bedeli, rayiç"
+      ],
+      [
+       "Perakende satılacak",
+       "Serbest piyasa koşulları"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "30",
+     "f": "1",
+     "alinti": "tasfiyelik hale geldiği tarihten itibaren en geç on gün içinde",
+     "anlam": "Liste süresi."
+    },
+    {
+     "m": "31",
+     "f": "1",
+     "alinti": "gümrük muayene memurlarınca düzenlenecek tespit ve tahakkuk belgesinde gösterilir",
+     "anlam": "Belgeyi düzenleyen."
+    },
+    {
+     "m": "31",
+     "f": "1",
+     "alinti": "eşyanın bedelinin tespitinde gümrüklenmiş değer esas alınır",
+     "anlam": "Bedel."
+    },
+    {
+     "m": "27",
+     "f": "3",
+     "alinti": "defter ve belgeleri devretmedikçe görevinden ayrılamaz",
+     "anlam": "Devir kuralı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tasfiye-tespit-k1",
+     "deste": "sure",
+     "on": "Tasfiye listesi kaç günde düzenlenir?",
+     "arka": "En geç 10 gün",
+     "m": "30"
+    },
+    {
+     "id": "tasfiye-tespit-k2",
+     "deste": "sure",
+     "on": "Bekletilmeyecek eşyada liste süresi?",
+     "arka": "En geç 2 iş günü",
+     "m": "30"
+    },
+    {
+     "id": "tasfiye-tespit-k3",
+     "deste": "makam",
+     "on": "Tespit ve tahakkuk belgesini kim düzenler?",
+     "arka": "Gümrük muayene memuru",
+     "m": "31"
+    },
+    {
+     "id": "tasfiye-tespit-k4",
+     "deste": "sayi",
+     "on": "Kaç tasfiye yolu vardır?",
+     "arka": "6",
+     "m": "32"
+    },
+    {
+     "id": "tasfiye-tespit-k5",
+     "deste": "sure",
+     "on": "Defterler kaç yıl saklanır?",
+     "arka": "5 yıl",
+     "m": "21"
+    },
+    {
+     "id": "tasfiye-tespit-k6",
+     "deste": "sayi",
+     "on": "Araç en az kaç cepheden fotoğraflanır?",
+     "arka": "4",
+     "m": "18"
+    },
+    {
+     "id": "tasfiye-tespit-k7",
+     "deste": "sure",
+     "on": "Yıllık sayım en çok kaç gün sürer?",
+     "arka": "90 gün",
+     "m": "25"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Eşyadan karara",
+    "adimlar": [
+     {
+      "ad": "Tasfiyelik hâle gelme",
+      "sure": "0",
+      "ayrinti": "Süre dolar veya karar verilir."
+     },
+     {
+      "ad": "Tasfiye listesi",
+      "sure": "10 gün",
+      "ayrinti": "Depo veya antrepo işleticisi düzenler (m.30)."
+     },
+     {
+      "ad": "Tespit ve tahakkuk",
+      "sure": "30 gün",
+      "ayrinti": "Muayene memuru eşyayı görerek düzenler (m.30, 31)."
+     },
+     {
+      "ad": "Yolun belirlenmesi",
+      "sure": "15 gün",
+      "ayrinti": "Teslimden sonra komisyon karar verir (m.32)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10-30-15: listele, tespit et, yolu seç."
+    },
+    {
+     "tip": "akrostiş",
+     "metin": "İYİ PTÖ: İhale, Yeniden ihraç, İmha, Perakende, Tahsis, Özel yol."
+    }
+   ],
+   "tuzak": [
+    "Kaçak eşyada ilk bakılan rayiç değer değil mahkemenin bedelidir.",
+    "Tasfiye yöntemi sonradan değiştirilebilir.",
+    "Devrini yapmayan ambar memuru görevinden ayrılamaz."
+   ]
+  },
+  {
+   "id": "satis",
+   "ad": "İhale, hak sahibi, tahsis ve imha",
+   "dk": 45,
+   "maddeler": [
+    "34",
+    "35",
+    "38",
+    "39",
+    "40",
+    "41",
+    "43",
+    "44",
+    "48",
+    "56",
+    "57",
+    "58",
+    "59",
+    "61",
+    "62",
+    "64"
+   ],
+   "amac": "İhale yüzdelerini, hak sahibinin son şansını ve imha kurallarını bilmek.",
+   "anlatim": [
+    {
+     "b": "İhale salonunda adım adım",
+     "m": [
+      "34",
+      "35",
+      "38",
+      "39"
+     ],
+     "p": [
+      "Satış en az beş gün önce duyurulur. Katılmak isteyen, esas bedelin en az yüzde onu kadar teminat yatırır; bir milyon lirayı geçen eşyada teminat sabittir. Ardından açık artırma yapılır ve eşya en yüksek teklifi verene bırakılır.",
+      "En yüksek teklif esas bedelin en az yüzde yetmiş beşine ulaşırsa satış yapılır. Altında kalırsa iş hemen bitmez; teklif kaydedilir ve değerlendirmeye gider. Yüzde elli ve üstündeki teklif işletme müdürüne, daha düşük teklif bölge müdürlüğüne sunulur."
+     ],
+     "ornek": "Esas bedel 200.000 ise teminat en az 20.000, satış eşiği 150.000'dir. 120.000 teklif yüzde altmıştır, işletme müdürünün önüne gider. 90.000 teklif yüzde kırk beştir, bölge müdürlüğüne gider.",
+     "dikkat": "Yüzde 75'in altındaki teklif kendiliğinden ret değildir."
+    },
+    {
+     "b": "Ödeme, teslim ve son çekilen",
+     "m": [
+      "40",
+      "41"
+     ],
+     "p": [
+      "Alıcı bedeli yedi günde, bekletilmeyecek eşyada iki iş gününde öder. Ödedikten sonra eşyayı on günde, bekletilmeyecek eşyada üç günde alır. Yeniden ihraç için satılan eşya ise otuz gün içinde yurt dışı edilir.",
+      "Alıcı ödemezse teminatı gelir kaydedilir ve sıra artırmadan en son çekilene gelir. Ona verdiği teklif üzerinden alma imkânı tanınır; teklifinin yeterli düzeyde olması aranır."
+     ],
+     "ornek": "Esas bedel 100.000; kazanan 90.000, son çekilen 85.000 teklif etti. Kazanan ödemedi. Son çekilenin teklifi yüzde 75'i geçtiği için eşya ona 85.000'den önerilir.",
+     "dikkat": "Önce ödeme süresi, sonra teslim süresi işler; ikisini toplayıp tek süre yapma."
+    },
+    {
+     "b": "Eksik ya da fazla çıkan eşya",
+     "m": [
+      "41"
+     ],
+     "p": [
+      "Sayı ya da ağırlıkla satılan eşya teslimde farklı çıkabilir. Fazlası alıcının isteğiyle, ihalede oluşan birim fiyattan ona satılır. İstemezse yeniden satışa çıkarılır.",
+      "Eksikte eldeki miktar verilir ve bedel ona göre düzeltilir. Eksik en az yüzde otuzsa alıcı ihalenin iptalini de isteyebilir; çünkü bu kadar eksik mal, almaya karar verdiği mal değildir."
+     ],
+     "ornek": "1.000 kilo eşya 50.000'e satıldı, 650 kilo çıktı. Eksik yüzde 35'tir. Alıcı 650 kiloyu 32.500'e alabilir ya da iptal isteyebilir."
+    },
+    {
+     "b": "Kimler ihaleye giremez?",
+     "m": [
+      "43"
+     ],
+     "p": [
+      "Eşyanın bedelini bilen, satışı yürüten ya da sisteme erişen kişi alıcı olursa rekabet bozulur. Bu yüzden Genel Müdürlük ve işletme müdürlüğü çalışanları, bölge müdürlüğünde tasfiyeyle görevli olanlar, bunların eşleri ve birinci derece hısımları ihaleye giremez.",
+      "İşletme müdürlüğünden ayrılan kişi için de bir yıllık yasak vardır. İçeriden edinilen bilginin eskimesi beklenir."
+     ],
+     "ornek": "İşletme müdürlüğünde çalışan memurun babası birinci derece hısımdır, ihaleye giremez. Kardeşi ikinci derecedir; yalnız bu hısımlık nedeniyle yasaklı olmaz."
+    },
+    {
+     "b": "Eşya sahibinin son şansı",
+     "m": [
+      "57"
+     ],
+     "p": [
+      "Tasfiyelik olmak eşyanın hemen yitirildiği anlamına gelmez. Hak sahibi, satış gerçekleşmeden önce eşyayı bir gümrük rejimine sokmak isteyebilir. Ne kadar geç kalırsa o kadar çok öder: ilan ya da karar öncesinde CIF kıymetin yüzde biri, sonrasında yüzde onu.",
+      "Eşyanın bir bölümü seçilemez, istek tamamı için yapılır. Yoksa sahip değerli kısmı alır, değersizi idarede bırakırdı.",
+      "Süresinde bitmeyen işlem için ayrıca yüzde üç ödenerek yeni bir imkân istenebilir. Bazı tasfiye hallerinde, örneğin kaçak eşyada, bu yol hiç yoktur."
+     ],
+     "ornek": "CIF kıymeti 40.000 dolar olan eşyada başvuru ilandan önceyse 400, ilandan sonra ama satıştan önceyse 4.000 dolar karşılığı ödenir.",
+     "dikkat": "Yüzde bir ile yüzde on, vergi üzerinden değil CIF kıymet üzerinden hesaplanır."
+    },
+    {
+     "b": "Satış dışındaki yollar",
+     "m": [
+      "48",
+      "56",
+      "58",
+      "59",
+      "61",
+      "62"
+     ],
+     "p": [
+      "İthali yasak ya da kısıtlı eşya içeride satılamaz; yalnız yeniden ihraç amacıyla satılır. Kamunun işine yarayacak eşya bedelsiz tahsis edilebilir ve tahsis edilen, otuz iş günü içinde teslim alır. Özel yolla satışta ise bir bedel vardır.",
+      "Perakende satışta fiyat on beş günlük aralarla gözden geçirilir, doksan günde satılamayacağı anlaşılan eşya başka yola gönderilir.",
+      "İmha son çaredir: sağlığa zararlı, değerini yitirmiş ya da başka türlü tasfiye edilemeyen eşya yok edilir. Mahkeme imhaya karar vermişse komisyon bunu yeniden tartışmaz."
+     ],
+     "ornek": "Bir okula bedelsiz bilgisayar verilmesi tahsistir. Aynı bilgisayarların belirlenen bedelle bir kamu kurumuna satılması özel yolla tasfiyedir.",
+     "dikkat": "Tahsis bedelsiz, özel yolla satış bedellidir."
+    },
+    {
+     "b": "Satıştan gelen para kime gider?",
+     "m": [
+      "44",
+      "64"
+     ],
+     "p": [
+      "Para belli bir sırayla dağıtılır: önce hizmet ve masraflar için yüzde on beş, sonra gümrük vergileri, ardından satış masrafı için ayrılan pay ve para cezaları. Artan kısım, sahibinin hakkının sürdüğü hallerde onun adına bir yıl emanette bekler.",
+      "Kaçak eşyada para yargı sonucunu bekler. Sahip haklı çıkarsa vergiler ve cezalar düşüldükten sonra kalan, el koyma gününden işleyen yasal faiziyle ödenir.",
+      "Taksit yalnız kaçak dışındaki satışlarda, en çok on iki ay için ve teminatla olur. Vergi ve giderler taksite bölünmez."
+     ],
+     "ornek": "5607 kapsamındaki otomobili alan kişi altı taksit istiyor. Teminat gösterse bile olmaz; bu satışlarda taksit yapılmaz."
+    }
+   ],
+   "temel": [
+    "İhale açık artırmayla yapılır; eşya en yüksek bedeli verene satılır.",
+    "İhaleye girmek için teminat yatırılır.",
+    "Eşyanın sahibi, belirli bir ana kadar başvurup eşyasını kurtarabilir."
+   ],
+   "sinav": [
+    "Teminat: ihaleye esas bedelin en az yüzde onu (m.35). İlan: satıştan en az beş gün önce (m.34).",
+    "Teklif esas bedelin en az yüzde yetmiş beşini bulursa satış yapılır (m.38).",
+    "Bedel yedi günde, bekletilmeyecek eşyada iki iş gününde ödenir (m.40). Teslim on gün, bekletilmeyecekte üç gün (m.41).",
+    "Hak sahibi eşyayı gümrük rejimine tabi tutmak isteyebilir. İlan veya karardan önce CIF’in yüzde biri, sonra ama satıştan önce yüzde onu ödenir (m.57).",
+    "Yasak veya kısıtlı eşya yalnız yeniden ihraç amacıyla satılır (m.56).",
+    "Mahkeme kararı dışındaki imhaya komisyon karar verir (m.61)."
+   ],
+   "analiz": [
+    {
+     "m": "41",
+     "p": "Eksiklik ihale miktarının en az yüzde otuzuysa alıcı ihalenin iptalini de isteyebilir."
+    },
+    {
+     "m": "44",
+     "p": "5607 kapsamındaki satışlarda taksit yapılmaz. Ötekilerde taksit on iki ayı geçemez; vergi ve giderler taksitlenmez."
+    },
+    {
+     "m": "57",
+     "p": "Hak sahibi eşyanın bir kısmı için değil, tamamı için talepte bulunabilir."
+    },
+    {
+     "m": "64",
+     "p": "Artan para sahibi adına emanete alınır; bir yıl içinde alınmazsa döner sermayeye geçer."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Olağan ve bekletilmeyecek eşya",
+     "basliklar": [
+      "İş",
+      "Olağan",
+      "Bekletilmeyecek"
+     ],
+     "satirlar": [
+      [
+       "Bedelin ödenmesi",
+       "7 gün",
+       "2 iş günü"
+      ],
+      [
+       "Teslim alma",
+       "10 gün",
+       "3 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Hak sahibinin ödeyeceği",
+     "basliklar": [
+      "Aşama",
+      "CIF’in"
+     ],
+     "satirlar": [
+      [
+       "İlan veya karardan önce",
+       "%1’i"
+      ],
+      [
+       "İlan veya karardan sonra, satıştan önce",
+       "%10’u"
+      ],
+      [
+       "Süresinde bitirilemezse ek olarak",
+       "%3’ü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "35",
+     "f": "1",
+     "alinti": "eşyanın ihaleye esas bedelinin en az yüzde onu oranında teminat alınır",
+     "anlam": "Teminat oranı."
+    },
+    {
+     "m": "38",
+     "f": "2",
+     "alinti": "ihaleye esas bedelin en az yüzde yetmiş beşini bulması halinde satış yapılır",
+     "anlam": "Satış eşiği."
+    },
+    {
+     "m": "40",
+     "f": "1",
+     "alinti": "İhalenin tamamlanmasını izleyen yedi gün içinde, bekletilmeyecek eşyada iki iş günü içinde",
+     "anlam": "Ödeme."
+    },
+    {
+     "m": "56",
+     "f": "1",
+     "alinti": "İthalatı yasak veya kısıtlamaya tabi eşya sadece yeniden ihraç amacıyla satılır",
+     "anlam": "Yasak eşya."
+    },
+    {
+     "m": "57",
+     "f": "1",
+     "alinti": "Bu eşya için kısmi talep yapılamaz",
+     "anlam": "Hak sahibi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tasfiye-satis-k1",
+     "deste": "oran",
+     "on": "İhale teminatı en az ne kadar?",
+     "arka": "%10",
+     "m": "35"
+    },
+    {
+     "id": "tasfiye-satis-k2",
+     "deste": "oran",
+     "on": "Satış için teklif esas bedelin en az yüzde kaçı?",
+     "arka": "%75",
+     "m": "38"
+    },
+    {
+     "id": "tasfiye-satis-k3",
+     "deste": "sure",
+     "on": "İhale bedeli kaç günde ödenir?",
+     "arka": "7 gün",
+     "m": "40"
+    },
+    {
+     "id": "tasfiye-satis-k4",
+     "deste": "sure",
+     "on": "Eşya kaç günde teslim alınır?",
+     "arka": "10 gün",
+     "m": "41"
+    },
+    {
+     "id": "tasfiye-satis-k5",
+     "deste": "oran",
+     "on": "İlandan önce hak sahibi CIF’in ne kadarını öder?",
+     "arka": "%1",
+     "m": "57"
+    },
+    {
+     "id": "tasfiye-satis-k6",
+     "deste": "oran",
+     "on": "İlandan sonra, satıştan önce?",
+     "arka": "%10",
+     "m": "57"
+    },
+    {
+     "id": "tasfiye-satis-k7",
+     "deste": "sure",
+     "on": "Taksit en çok kaç ay?",
+     "arka": "12 ay",
+     "m": "44"
+    },
+    {
+     "id": "tasfiye-satis-k8",
+     "deste": "sure",
+     "on": "Emanetteki para kaç yıl bekler?",
+     "arka": "1 yıl",
+     "m": "64"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İhale takvimi",
+    "adimlar": [
+     {
+      "ad": "İlan",
+      "sure": "En az 5 gün önce",
+      "ayrinti": "Resmî Gazete için gönderilir, ilan tahtasına asılır (m.34)."
+     },
+     {
+      "ad": "Artırma",
+      "sure": "%10 teminat",
+      "ayrinti": "%75 eşiği aranır (m.35, 38)."
+     },
+     {
+      "ad": "Ödeme",
+      "sure": "7 gün",
+      "ayrinti": "Bekletilmeyecekte 2 iş günü (m.40)."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "10 gün",
+      "ayrinti": "Bekletilmeyecekte 3 gün (m.41)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10-75-7-10: teminat, eşik, ödeme, teslim."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Geç kalan on kat öder: ilandan önce %1, sonra %10."
+    }
+   ],
+   "tuzak": [
+    "Teminat oranı ile teslim süresi ikisi de 10’dur; biri yüzde, öteki gün.",
+    "Kaçak eşya satışında taksit yoktur.",
+    "Hak sahibi eşyanın bir bölümünü seçip alamaz."
+   ]
+  }
+ ]
+}

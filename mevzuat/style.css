@@ -22,8 +22,9 @@
 .mvz-durumu{display:inline-block;font-size:.72rem;font-weight:700;color:var(--muted);border:1px solid currentColor;border-radius:99px;padding:1px 8px;white-space:nowrap}
 .d-var{color:var(--ok)}.d-yok{color:var(--error)}.d-ileri{color:var(--warning)}.mvz-yururluk{font-size:.86rem;color:var(--muted);max-width:75ch}
 .mvz-kutu{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:.9rem;min-height:36px}.mvz-kutu input{width:20px;height:20px;min-height:0;margin:0;flex:none}
-#devam{margin:10px 0 18px}
-#devam button,.mvz-grup>button{width:100%;min-height:42px}
+.mvz-devam{margin:10px 0 18px}.mvz-devam:empty{margin:0}
+.mvz-durum small{font-weight:500;color:var(--muted)}h2.mvz-durum{font-size:1rem}
+.mvz-devam button,.mvz-grup>button{width:100%;min-height:42px}
 .mevzuat-sayfa mark{background:var(--warning-bg);color:inherit;border-bottom:2px solid var(--warning);padding:0}
 .mvz-kat>summary{cursor:pointer;font-weight:700}
 .mvz-kapsam{display:grid;gap:6px;padding-left:1.1rem;font-size:.88rem;line-height:1.5}
@@ -91,3 +92,10 @@
 .mvz-rejim-bag{gap:4px 14px;margin:4px 0;font-size:.88rem}
 .mvz-cip[aria-pressed=true] small{color:inherit}
 .mvz-guncel{font-size:.86rem;margin-top:6px}.mvz-guncel:not(.stale){color:var(--muted)}
+.mvz-suzgec>summary{min-height:40px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:650}.mvz-suzgec>summary small{font-weight:500;color:var(--muted)}
+.mvz-suzgec>summary:before,.mvz-icindekiler summary:before{content:"›";color:var(--link);font-weight:700}.mvz-suzgec[open]>summary:before,.mvz-icindekiler details[open]>summary:before,.mvz-icindekiler[open]>summary:before{transform:rotate(90deg)}
+.mvz-bolum{margin:22px 0 10px;padding:10px 14px;border-radius:8px;background:var(--sub)}.mvz-bolum p{margin:0;font-weight:700;font-size:.9rem;line-height:1.45}
+.mvz-icindekiler{padding:4px 14px;margin:0 0 12px}.mvz-icindekiler summary{min-height:42px;display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:650;font-size:.88rem}
+.mvz-icindekiler details{border-top:1px solid var(--line)}.mvz-icindekiler details summary span{flex:1;min-width:0}.mvz-icindekiler details summary small{color:var(--muted);white-space:nowrap}
+.mvz-icindekiler>p{margin:14px 0 6px;font-weight:750;font-size:.86rem;color:var(--link)}
+.mvz-icindekiler ul{list-style:none;margin:0 0 10px;padding:0 0 0 16px;display:grid;gap:2px}.mvz-icindekiler li a{display:block;padding:7px 0;font-size:.88rem;line-height:1.4}

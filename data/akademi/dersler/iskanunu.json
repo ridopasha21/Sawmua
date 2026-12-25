@@ -1,0 +1,869 @@
+{
+ "id": "iskanunu",
+ "ad": "İş Kanunu (4857)",
+ "kisa": "4857 İş Kanunu",
+ "belge": "1.5.4857",
+ "aciklama": "İş sözleşmesi, fesih, iş güvencesi, çalışma süresi, ücret ve izinler.",
+ "konular": [
+  {
+   "id": "sozlesme",
+   "ad": "İş sözleşmesi ve kapsam",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "8",
+    "10",
+    "11",
+    "13",
+    "14",
+    "15",
+    "28"
+   ],
+   "amac": "Kimin işçi sayıldığını, Kanunun nerede uygulanmadığını ve iş sözleşmesi türlerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kime uygulanır?",
+     "m": [
+      "1",
+      "2",
+      "4"
+     ],
+     "p": [
+      "İş sözleşmesiyle çalışan gerçek kişi işçidir. İşveren şirket, dernek ya da kamu kurumu olabilir. Kanun, sayılan istisnalar dışında bütün işyerlerine uygulanır.",
+      "Deniz ve hava taşıma işleri, ev hizmetleri, sporcular ve elli ya da daha az işçili tarım işleri kapsam dışıdır."
+     ],
+     "ornek": "Limanda gemiden konteyner indiren işçiye İş Kanunu uygulanır. Gemide çalışan gemi adamına uygulanmaz."
+    },
+    {
+     "b": "Sözleşmenin şekli ve süresi",
+     "m": [
+      "8",
+      "10",
+      "11"
+     ],
+     "p": [
+      "Kanun ayrıca istemedikçe şekil şartı yoktur. Süresi bir yıl ve daha uzunsa yazılı yapılır.",
+      "Süreye bağlanmayan sözleşme belirsiz sürelidir. Belirli süre için işin ya da olayın niteliğinden doğan nesnel bir neden aranır. Esaslı neden yokken üst üste yapılırsa sözleşme baştan belirsiz süreli sayılır."
+     ],
+     "dikkat": "Bu kural, işçinin bildirim ve iş güvencesi haklarının boşa çıkarılmasını önler."
+    },
+    {
+     "b": "Eşit davranma",
+     "m": [
+      "5",
+      "13"
+     ],
+     "p": [
+      "İşveren dil, ırk, cinsiyet, engellilik, siyasal düşünce ve inanç gibi nedenlerle ayrım yapamaz. Kısmi süreli çalışana da haklı neden olmadan farklı davranamaz.",
+      "Kısmi süreli işçinin bölünebilir parasal hakları çalıştığı süreyle orantılı ödenir."
+     ],
+     "ornek": "Haftada 45 saat çalışana 3.000 lira prim veriliyorsa 15 saat çalışana aynı esasla 1.000 lira düşer."
+    },
+    {
+     "b": "Deneme ve işyeri devri",
+     "m": [
+      "6",
+      "15"
+     ],
+     "p": [
+      "Deneme süresi en çok iki aydır. Bu sürede iki taraf da bildirimsiz ve tazminatsız ayrılabilir; çalışılan günün ücreti ödenir.",
+      "İşyeri devredilince sözleşmeler sürer. İşçinin kıdemi eski işverendeki başlangıcından hesaplanır. Yalnız devir nedeniyle işçi çıkarılamaz."
+     ]
+    }
+   ],
+   "temel": [
+    "İşçi, iş sözleşmesine dayanarak çalışan gerçek kişidir.",
+    "İşveren tüzel kişi ya da kamu kurumu da olabilir.",
+    "Sözleşme kural olarak belirsiz sürelidir."
+   ],
+   "sinav": [
+    "Deniz ve hava taşıma işlerinde bu Kanun uygulanmaz (m.4).",
+    "Gemiye yükleme ve boşaltma işlerinde ise uygulanır (m.4).",
+    "Süresi bir yıl ve daha uzun sözleşme yazılı yapılır (m.8).",
+    "Süreksiz iş en çok otuz iş günü sürer (m.10).",
+    "Deneme süresi en çok iki aydır; toplu sözleşmeyle dört aya çıkar (m.15).",
+    "Esaslı neden yoksa belirli süreli sözleşme üst üste yapılamaz (m.11).",
+    "İşyeri devrinde sözleşme bütün hak ve borçlarıyla devralana geçer (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Devreden işveren, devirden önce doğan borçlardan devralanla birlikte iki yıl daha sorumludur."
+    },
+    {
+     "m": "5",
+     "p": "Aynı ya da eşit değerde iş için cinsiyet nedeniyle düşük ücret verilemez. Ayrımcılıkta dört aya kadar ücret tutarında tazminat istenebilir."
+    },
+    {
+     "m": "14",
+     "p": "Çağrı üzerine çalışmada süre kararlaştırılmamışsa haftada yirmi saat sayılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sözleşme türleri",
+     "basliklar": [
+      "Ayrım",
+      "Tür",
+      "Özelliği"
+     ],
+     "satirlar": [
+      [
+       "Süre",
+       "Belirsiz süreli",
+       "Genel kural"
+      ],
+      [
+       "Süre",
+       "Belirli süreli",
+       "Nesnel neden ve yazılı şekil gerekir"
+      ],
+      [
+       "Çalışma biçimi",
+       "Tam süreli",
+       "Haftalık normal süre"
+      ],
+      [
+       "Çalışma biçimi",
+       "Kısmi süreli",
+       "Tam süreliye göre önemli ölçüde az"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Deneme",
+       "En çok 2 ay (toplu sözleşmeyle 4)"
+      ],
+      [
+       "Süreksiz iş",
+       "En çok 30 iş günü"
+      ],
+      [
+       "Devredenin sorumluluğu",
+       "2 yıl"
+      ],
+      [
+       "Yazılı şekil",
+       "1 yıl ve daha uzun sözleşme"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "",
+     "alinti": "bunun süresi en çok iki ay olabilir",
+     "anlam": "Deneme."
+    },
+    {
+     "m": "8",
+     "f": "",
+     "alinti": "Süresi bir yıl ve daha fazla olan iş sözleşmelerinin yazılı şekilde yapılması zorunludur",
+     "anlam": "Şekil."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "en çok otuz iş günü süren işlere süreksiz iş",
+     "anlam": "Süreksiz iş."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "devir tarihinden itibaren iki yıl ile sınırlıdır",
+     "anlam": "Devir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "iskanunu-sozlesme-k1",
+     "deste": "sure",
+     "on": "Deneme süresi en çok ne kadardır?",
+     "arka": "İki ay",
+     "m": "15"
+    },
+    {
+     "id": "iskanunu-sozlesme-k2",
+     "deste": "sure",
+     "on": "Toplu sözleşmeyle deneme süresi kaç aya çıkar?",
+     "arka": "Dört",
+     "m": "15"
+    },
+    {
+     "id": "iskanunu-sozlesme-k3",
+     "deste": "sure",
+     "on": "Hangi sözleşme yazılı yapılmalıdır?",
+     "arka": "Süresi bir yıl ve daha uzun olan",
+     "m": "8"
+    },
+    {
+     "id": "iskanunu-sozlesme-k4",
+     "deste": "sure",
+     "on": "Süreksiz iş en çok kaç iş günü sürer?",
+     "arka": "Otuz",
+     "m": "10"
+    },
+    {
+     "id": "iskanunu-sozlesme-k5",
+     "deste": "kavram",
+     "on": "Ev hizmetlerinde bu Kanun uygulanır mı?",
+     "arka": "Hayır",
+     "m": "4"
+    },
+    {
+     "id": "iskanunu-sozlesme-k6",
+     "deste": "sure",
+     "on": "İşyerini devreden kaç yıl daha sorumludur?",
+     "arka": "İki",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu işe İş Kanunu uygulanır mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Deniz ya da hava taşıma işi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "h"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Ev hizmeti, sporculuk ya da 50 ve daha az işçili tarım işi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "h"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "h": {
+      "sonuc": "Bu Kanun uygulanmaz.",
+      "m": "4"
+     },
+     "e": {
+      "sonuc": "Öbür istisnalar da yoksa Kanun uygulanır.",
+      "m": "1"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Gemide değil, iskelede İş Kanunu."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "2 ay deneme, 2 yıl devir sorumluluğu, 30 iş günü süreksiz."
+    }
+   ],
+   "tuzak": [
+    "Gemi adamı ile limandaki yükleme işçisi aynı kurala bağlı değildir.",
+    "Nedensiz yinelenen belirli süreli sözleşme baştan belirsiz süreli sayılır."
+   ]
+  },
+  {
+   "id": "fesih",
+   "ad": "Sözleşmenin sona ermesi",
+   "dk": 25,
+   "maddeler": [
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "24",
+    "25",
+    "26",
+    "27"
+   ],
+   "amac": "Bildirim sürelerini, iş güvencesini, haklı nedenle feshi ve işe iade yolunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Bildirim süreleri",
+     "m": [
+      "17",
+      "27"
+     ],
+     "p": [
+      "Taraflardan biri sözleşmeyi bitirecekse önceden haber verir. Süre iki, dört, altı ya da sekiz haftadır. Sözleşmeyle artırılabilir, azaltılamaz.",
+      "İşveren beklemek istemezse bu sürenin ücretini peşin ödeyebilir. Bildirim süresinde işçiye günde en az iki saat iş arama izni verilir."
+     ],
+     "ornek": "İki yıl çalışan işçinin süresi altı haftadır; 1,5 yıl ile 3 yıl arasındadır."
+    },
+    {
+     "b": "İş güvencesi",
+     "m": [
+      "18",
+      "19"
+     ],
+     "p": [
+      "İşyerinde otuz ya da daha çok işçi varsa ve işçinin en az altı ay kıdemi bulunuyorsa işveren geçerli bir neden göstermek zorundadır. Neden işçinin yeterliliği, davranışı ya da işletmenin gerekleri olabilir.",
+      "Bildirim yazılıdır ve neden açıkça yazılır. Davranış ya da verim nedeniyle çıkarılacak işçinin önce savunması alınır."
+     ],
+     "dikkat": "Sendika üyeliği ve hamilelik geçerli neden değildir."
+    },
+    {
+     "b": "İşe iade",
+     "m": [
+      "20",
+      "21"
+     ],
+     "p": [
+      "İşçi bir ay içinde arabulucuya başvurur. Anlaşma olmazsa iki hafta içinde dava açabilir. Nedenin geçerli olduğunu işveren kanıtlar.",
+      "Fesih geçersiz bulunursa işveren işçiyi bir ayda işe başlatır. Başlatmazsa dört ile sekiz aylık ücret arasında tazminat öder. Çalıştırılmayan süre için de en çok dört aylık ücret ödenir."
+     ]
+    },
+    {
+     "b": "Haklı nedenle hemen fesih",
+     "m": [
+      "24",
+      "25",
+      "26"
+     ],
+     "p": [
+      "Sağlık, ahlak ve iyi niyet kuralına aykırılık ve zorlayıcı neden hâllerinde bildirim süresi beklenmez. Hırsızlık, sataşma ve cinsel taciz bunlara örnektir.",
+      "Ahlak kuralına aykırılıkta hak, öğrenmeden sonra altı iş günü içinde kullanılır. Olayın üstünden bir yıl geçince de kullanılamaz."
+     ],
+     "ornek": "İşveren hırsızlığı pazartesi öğrenmiş ve altı iş günü geçtiği hâlde feshetmemişse bu nedenle hemen fesih hakkını yitirir."
+    }
+   ],
+   "temel": [
+    "Belirsiz süreli sözleşmeyi bitirmek isteyen, önceden bildirir.",
+    "Bildirim süresi kıdeme göre iki haftadan sekiz haftaya uzar.",
+    "İş güvencesi kapsamındaki işçi geçerli neden olmadan çıkarılamaz."
+   ],
+   "sinav": [
+    "Bildirim süreleri iki, dört, altı ve sekiz haftadır (m.17).",
+    "İş güvencesi için otuz işçi ve altı ay kıdem gerekir (m.18).",
+    "Fesih bildirimi yazılı olur, neden açıkça yazılır (m.19).",
+    "İşe iade için bir ay içinde arabulucuya başvurulur (m.20).",
+    "Anlaşma olmazsa iki hafta içinde dava açılır (m.20).",
+    "İşe başlatmamanın tazminatı en az dört, en çok sekiz aylık ücrettir (m.21).",
+    "Ahlak kuralına aykırılıkta fesih hakkı altı iş günü içinde kullanılır (m.26).",
+    "İş arama izni günde en az iki saattir (m.27)."
+   ],
+   "analiz": [
+    {
+     "m": "18",
+     "p": "Sendika üyeliği, hamilelik, hak aramak için başvuru gibi nedenler geçerli fesih nedeni değildir."
+    },
+    {
+     "m": "26",
+     "p": "Altı iş günü öğrenmeden, bir yıl ise olaydan başlar. İşçi maddi çıkar sağlamışsa bir yıllık sınır uygulanmaz."
+    },
+    {
+     "m": "21",
+     "p": "İşçi, kesinleşen kararın tebliğinden sonra on iş günü içinde işe başlamak için başvurmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bildirim süreleri",
+     "basliklar": [
+      "Çalışma süresi",
+      "En az bildirim"
+     ],
+     "satirlar": [
+      [
+       "6 aydan az",
+       "2 hafta"
+      ],
+      [
+       "6 ay – 1,5 yıl",
+       "4 hafta"
+      ],
+      [
+       "1,5 – 3 yıl",
+       "6 hafta"
+      ],
+      [
+       "3 yıldan fazla",
+       "8 hafta"
+      ]
+     ]
+    },
+    {
+     "ad": "İşe iade takvimi",
+     "basliklar": [
+      "Adım",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Arabulucuya başvuru",
+       "1 ay"
+      ],
+      [
+       "Dava",
+       "2 hafta"
+      ],
+      [
+       "Kesinleşen karardan sonra işverene başvuru",
+       "10 iş günü"
+      ],
+      [
+       "İşverenin işe başlatması",
+       "1 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "17",
+     "f": "",
+     "alinti": "İşi üç yıldan fazla sürmüş işçi için, bildirim yapılmasından başlayarak sekiz hafta sonra",
+     "anlam": "Bildirim."
+    },
+    {
+     "m": "18",
+     "f": "",
+     "alinti": "Otuz veya daha fazla işçi çalıştıran işyerlerinde en az altı aylık kıdemi olan",
+     "anlam": "Güvence."
+    },
+    {
+     "m": "19",
+     "f": "",
+     "alinti": "İşveren fesih bildirimini yazılı olarak yapmak",
+     "anlam": "Usul."
+    },
+    {
+     "m": "21",
+     "f": "",
+     "alinti": "en az dört aylık ve en çok sekiz aylık ücreti tutarında tazminat",
+     "anlam": "Tazminat."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "iskanunu-fesih-k1",
+     "deste": "sure",
+     "on": "Üç yıldan çok çalışana en az kaç hafta önce bildirilir?",
+     "arka": "Sekiz",
+     "m": "17"
+    },
+    {
+     "id": "iskanunu-fesih-k2",
+     "deste": "sayi",
+     "on": "İş güvencesi için en az kaç işçi gerekir?",
+     "arka": "Otuz",
+     "m": "18"
+    },
+    {
+     "id": "iskanunu-fesih-k3",
+     "deste": "sure",
+     "on": "İş güvencesi için kaç ay kıdem gerekir?",
+     "arka": "Altı",
+     "m": "18"
+    },
+    {
+     "id": "iskanunu-fesih-k4",
+     "deste": "sure",
+     "on": "İşe iade için arabulucuya ne kadar sürede başvurulur?",
+     "arka": "Bir ay",
+     "m": "20"
+    },
+    {
+     "id": "iskanunu-fesih-k5",
+     "deste": "sure",
+     "on": "Haklı neden öğrenilince fesih kaç iş gününde yapılır?",
+     "arka": "Altı",
+     "m": "26"
+    },
+    {
+     "id": "iskanunu-fesih-k6",
+     "deste": "sure",
+     "on": "İş arama izni günde en az kaç saattir?",
+     "arka": "İki",
+     "m": "27"
+    },
+    {
+     "id": "iskanunu-fesih-k7",
+     "deste": "makam",
+     "on": "Geçerli nedeni kim ispat eder?",
+     "arka": "İşveren",
+     "m": "20"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İşe iade yolu",
+    "adimlar": [
+     {
+      "ad": "Fesih bildirimi",
+      "ayrinti": "Yazılı ve nedenli olmalı."
+     },
+     {
+      "ad": "Arabulucu",
+      "sure": "1 ay",
+      "ayrinti": "Başvuru zorunlu."
+     },
+     {
+      "ad": "Dava",
+      "sure": "2 hafta",
+      "ayrinti": "Anlaşma olmazsa iş mahkemesi."
+     },
+     {
+      "ad": "İşçinin başvurusu",
+      "sure": "10 iş günü",
+      "ayrinti": "Kesinleşen karardan sonra."
+     },
+     {
+      "ad": "İşe başlatma",
+      "sure": "1 ay",
+      "ayrinti": "Başlatmazsa 4–8 aylık tazminat."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2-4-6-8 hafta: her basamakta iki artar."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 işçi, 6 ay kıdem."
+    }
+   ],
+   "tuzak": [
+    "Doğrudan dava açılamaz; önce arabulucuya gidilir.",
+    "Altı iş günü fesih hakkı ile altı aylık kıdem karıştırılmamalı."
+   ]
+  },
+  {
+   "id": "sure",
+   "ad": "Çalışma süresi, ücret ve izin",
+   "dk": 25,
+   "maddeler": [
+    "32",
+    "34",
+    "35",
+    "41",
+    "46",
+    "47",
+    "53",
+    "56",
+    "63",
+    "66",
+    "68",
+    "69",
+    "74"
+   ],
+   "amac": "Haftalık çalışma süresini, fazla çalışma ücretini, dinlenmeyi ve yıllık izni öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Çalışma süresi",
+     "m": [
+      "63",
+      "66",
+      "68",
+      "69"
+     ],
+     "p": [
+      "Haftalık süre en çok kırk beş saattir. Taraflar anlaşırsa günlere farklı dağıtılabilir; günlük süre on bir saati aşamaz.",
+      "Her an iş görmeye hazır beklenen süre çalışmadan sayılır. Ara dinlenmesi sayılmaz. Gece çalışması kural olarak yedi buçuk saati geçemez."
+     ],
+     "ornek": "08.00–17.00 arasında bir saat ara verilen işyerinde günlük çalışma 8 saattir."
+    },
+    {
+     "b": "Fazla çalışma",
+     "m": [
+      "41"
+     ],
+     "p": [
+      "Haftada kırk beş saati aşan her saat yüzde elli zamlı ödenir. Sözleşmede daha kısa bir hafta kararlaştırılmışsa aradaki saatler yüzde yirmi beş zamlıdır.",
+      "İşçi isterse para yerine serbest zaman alır: bir saatlik fazla çalışmaya bir buçuk saat."
+     ],
+     "ornek": "Saat ücreti 200 lira olan işçi haftada 49 saat çalışırsa 4 saat için 4 × 300 = 1.200 lira fazla çalışma ücreti alır."
+    },
+    {
+     "b": "Ücretin korunması",
+     "m": [
+      "32",
+      "34",
+      "35"
+     ],
+     "p": [
+      "Ücret en geç ayda bir ödenir. Bono ya da kuponla ödenemez. Ödeme günü üstünden yirmi gün geçerse işçi çalışmaktan kaçınabilir; bu grev sayılmaz.",
+      "Ücretin en çok dörtte biri haczedilebilir. Nafaka alacaklısının hakkı ayrıdır."
+     ]
+    },
+    {
+     "b": "Tatil, izin ve doğum",
+     "m": [
+      "46",
+      "47",
+      "53",
+      "56",
+      "74"
+     ],
+     "p": [
+      "Yedi günde en az yirmi dört saat kesintisiz hafta tatili verilir. Bayramda çalışana ayrıca bir günlük ücret ödenir.",
+      "Yıllık izin en az 14, 20 ya da 26 gündür. Bölünürse bir parçası en az on gün olmalıdır.",
+      "Doğum izni doğumdan önce sekiz, sonra on altı hafta olmak üzere yirmi dört haftadır. Çoğul gebelikte önceki süreye iki hafta eklenir."
+     ],
+     "ornek": "Altı yıl çalışan 30 yaşındaki işçinin izni en az 20 gündür. Araya giren bayram günleri bu 20 günden düşülmez."
+    }
+   ],
+   "temel": [
+    "Haftalık çalışma süresi en çok kırk beş saattir.",
+    "Bunu aşan çalışma fazla çalışmadır ve zamlı ödenir.",
+    "Yıllık izin en az bir yıl çalışınca doğar."
+   ],
+   "sinav": [
+    "Fazla çalışmanın saati yüzde elli zamlıdır (m.41).",
+    "Sözleşmedeki süre 45 saatten azsa 45’e kadarki bölüm yüzde yirmi beş zamlıdır (m.41).",
+    "Hafta tatili kesintisiz en az yirmi dört saattir (m.46).",
+    "Yıllık izin 14, 20 ve 26 gün olarak basamaklanır (m.53).",
+    "Ücret en geç ayda bir ödenir (m.32).",
+    "Yirmi gün ödenmeyen işçi çalışmaktan kaçınabilir (m.34).",
+    "Ücretin en çok dörtte biri haczedilir (m.35).",
+    "Doğum izni toplam yirmi dört haftadır (m.74)."
+   ],
+   "analiz": [
+    {
+     "m": "53",
+     "p": "Yıllık izin hakkından vazgeçilemez. On sekiz ve daha küçük, elli ve daha büyük yaştakilere en az yirmi gün verilir."
+    },
+    {
+     "m": "56",
+     "p": "İzne rastlayan hafta tatili ve bayram günleri izinden sayılmaz. Bölünürse bir parçası en az on gün olur."
+    },
+    {
+     "m": "68",
+     "p": "Ara dinlenmesi çalışma süresinden sayılmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yıllık izin",
+     "basliklar": [
+      "Çalışma süresi",
+      "En az izin"
+     ],
+     "satirlar": [
+      [
+       "1 – 5 yıl (5 dahil)",
+       "14 gün"
+      ],
+      [
+       "5 yıldan fazla, 15 yıldan az",
+       "20 gün"
+      ],
+      [
+       "15 yıl ve fazlası",
+       "26 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Ara dinlenmesi",
+     "basliklar": [
+      "Günlük iş",
+      "En az"
+     ],
+     "satirlar": [
+      [
+       "4 saat ve daha az",
+       "15 dakika"
+      ],
+      [
+       "4 saatten çok, 7,5 saate kadar",
+       "30 dakika"
+      ],
+      [
+       "7,5 saatten çok",
+       "1 saat"
+      ]
+     ]
+    },
+    {
+     "ad": "Zamlar",
+     "basliklar": [
+      "Çalışma",
+      "Zam"
+     ],
+     "satirlar": [
+      [
+       "45 saati aşan (fazla çalışma)",
+       "%50"
+      ],
+      [
+       "Sözleşme süresini aşan, 45’e kadar",
+       "%25"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "63",
+     "f": "",
+     "alinti": "Genel bakımdan çalışma süresi haftada en çok kırkbeş saattir",
+     "anlam": "Süre."
+    },
+    {
+     "m": "41",
+     "f": "",
+     "alinti": "saat başına düşen miktarının yüzde elli yükseltilmesi suretiyle ödenir",
+     "anlam": "Zam."
+    },
+    {
+     "m": "53",
+     "f": "",
+     "alinti": "Yıllık ücretli izin hakkından vazgeçilemez",
+     "anlam": "İzin."
+    },
+    {
+     "m": "35",
+     "f": "",
+     "alinti": "aylık ücretlerinin dörtte birinden fazlası haczedilemez",
+     "anlam": "Haciz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "iskanunu-sure-k1",
+     "deste": "sayi",
+     "on": "Haftalık çalışma en çok kaç saattir?",
+     "arka": "Kırk beş",
+     "m": "63"
+    },
+    {
+     "id": "iskanunu-sure-k2",
+     "deste": "oran",
+     "on": "Fazla çalışma zammı nedir?",
+     "arka": "Yüzde elli",
+     "m": "41"
+    },
+    {
+     "id": "iskanunu-sure-k3",
+     "deste": "sayi",
+     "on": "Üç yıl çalışan en az kaç gün izin alır?",
+     "arka": "On dört",
+     "m": "53"
+    },
+    {
+     "id": "iskanunu-sure-k4",
+     "deste": "sayi",
+     "on": "Yirmi yıl çalışan en az kaç gün izin alır?",
+     "arka": "Yirmi altı",
+     "m": "53"
+    },
+    {
+     "id": "iskanunu-sure-k5",
+     "deste": "oran",
+     "on": "Ücretin en çok ne kadarı haczedilir?",
+     "arka": "Dörtte biri",
+     "m": "35"
+    },
+    {
+     "id": "iskanunu-sure-k6",
+     "deste": "sure",
+     "on": "Ücret en geç ne sıklıkla ödenir?",
+     "arka": "Ayda bir",
+     "m": "32"
+    },
+    {
+     "id": "iskanunu-sure-k7",
+     "deste": "sayi",
+     "on": "Gece çalışması genel kuralda kaç saati geçemez?",
+     "arka": "Yedi buçuk",
+     "m": "69"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Yıllık izin kaç gün?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "En az bir yıl çalıştı mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "y"
+       ],
+       [
+        "Evet",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Ne kadar çalıştı?",
+      "secenek": [
+       [
+        "5 yıl ya da az",
+        "o"
+       ],
+       [
+        "5 yıldan çok, 15 yıldan az",
+        "p"
+       ],
+       [
+        "15 yıl ve fazla",
+        "r"
+       ]
+      ]
+     },
+     "y": {
+      "sonuc": "İzin hakkı henüz doğmamıştır.",
+      "m": "53"
+     },
+     "o": {
+      "sonuc": "En az 14 gün.",
+      "m": "53"
+     },
+     "p": {
+      "sonuc": "En az 20 gün.",
+      "m": "53"
+     },
+     "r": {
+      "sonuc": "En az 26 gün.",
+      "m": "53"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "14, 20, 26: her basamakta altı artar."
+    },
+    {
+     "tip": "hesap",
+     "metin": "1 saat fazla çalışma = 1,5 saat ücret ya da 1,5 saat serbest zaman."
+    }
+   ],
+   "tuzak": [
+    "Fazla çalışma günlük değil, haftalık 45 saate göre bulunur.",
+    "İşçinin yıllık izni ile memurun izni aynı değildir."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "id": "2976",
+ "ad": "2976 sayılı Dış Ticaretin Düzenlenmesi Hakkında Kanun",
+ "kisa": "2976",
+ "belge": "1.5.2976",
+ "aciklama": "Ek mali yükümlülükler, yetki, tahsil ve yaptırım.",
+ "konular": [
+  {
+   "id": "ek-mali",
+   "ad": "Dış ticarette ek mali yükümlülük",
+   "dk": 15,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "amac": "İlave ve ek mali yükümlülüklerin hangi kanuna dayandığını ve ihlalinin sonucunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Vergi değilse nedir?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Dış ticarette devlet yalnız para toplamak istemez, piyasayı da yönlendirir. Bir malın ithalatı yerli üretimi zorluyorsa ya da ihracatın düzenlenmesi gerekiyorsa vergi dışında ek bir mali yükümlülük konabilir.",
+      "2976 bu aracın çerçeve kanunudur. Hangi eşyadan ne kadar alınacağını kendisi yazmaz; konuyu, yetkiyi, tahsil yolunu ve cezayı belirler."
+     ],
+     "ornek": "Bir eşyada gümrük vergisi sıfır olabilir. Buna rağmen yürürlükteki bir kararla ek mali yükümlülük varsa o ayrıca aranır.",
+     "dikkat": "Vergi oranının sıfır olması bütün mali yükümlülüklerin sıfır olduğu anlamına gelmez."
+    },
+    {
+     "b": "Kararı okurken aranacak bilgiler",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Kanun yetkiyi Cumhurbaşkanına verir. Karar ise bir yemek tarifi gibidir: yükümlülüğün türü, miktarı, tahsili, takibi, iadesi, bütçeye mi fona mı gideceği ve fonun nasıl kullanılacağı orada yazar.",
+      "Bir eşyanın yükümlülüğünü ararken yalnız 2976'ya bakmak yetmez. Beyannamenin tarihine uyan kararı bulup eşyayı, ülkeyi, oranı ve istisnayı kararın kendisinden okursun."
+     ],
+     "ornek": "Karar bir eşya için yükümlülük getirmiş ama belli bir ülkeyi kapsam dışında bırakmış olabilir. Menşe okunmadan tutar hesaplamak yanlış sonuç verir."
+    },
+    {
+     "b": "Hangi kanunla tahsil edilir?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Ek mali yükümlülük bir kamu alacağıdır. Ödenmezse takip ve tahsilde 6183 sayılı Kanun uygulanır. 2976 bunu açıkça yazdığı için “gümrükte alınıyor, öyleyse yalnız 4458 uygulanır” sonucuna gidemezsin.",
+      "4458 vergi tahakkuku, itiraz ve gümrük cezaları bakımından önemli bir kanundur. Burada aranan özel cevap ise tahsil usulüdür."
+     ],
+     "ornek": "Yükümlülük kesinleşti ve vadesinde ödenmedi. Ödeme emri gibi zorla tahsil araçları 6183 düzeni içinde değerlendirilir."
+    },
+    {
+     "b": "İki kat cezayı hesaplamak",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Yaptırım, yükümlülüğü yerine getirmeden dış ticaret işlemini yapan için yazılmıştır. Taban eşyanın bedeli değil, eksik kalan ek mali yükümlülüktür. Ceza bu eksikliğin iki katıdır.",
+      "Cezanın ödenmesi asıl yükümlülüğü silmez. Eksik tutar ile para cezası iki ayrı alacaktır."
+     ],
+     "ornek": "Ödenmesi gereken 100.000 lira, ödenen 70.000 lira. Eksik 30.000 liradır, ceza 60.000 lira olur. Eksik asıl ile birlikte istenecek toplam 90.000 liradır.",
+     "dikkat": "Cezayı 100.000 lira üzerinden hesaplama; ödenen kısım için eksiklik yoktur."
+    },
+    {
+     "b": "474 ile yan yana",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "474 tarife cetveli ve gümrük vergisi oranı yetkisini düzenler. 2976 ise vergi ve benzeri yükümlülüklerin dışındaki ek mali yükümlülüğün kanunudur.",
+      "Kapsam sözcüğü de ayırt eder. 474 giriş tarifesine ilişkindir; 2976 ithalatla birlikte ihracat ve öbür dış ticaret işlemlerini de içerir. İki kanunda yetkili Cumhurbaşkanıdır, bu nedenle yetkiliye bakarak ayrım yapamazsın."
+     ],
+     "ornek": "Soruda “ihracat işlemi üzerine vergi dışında ek mali yükümlülük” ifadesi geçiyorsa aranacak kanun 2976'dır."
+    }
+   ],
+   "temel": [
+    "Devlet dış ticareti ülke yararına düzenlemek için vergiden ayrı bir para da isteyebilir.",
+    "Bunun adı ek mali yükümlülüktür. Kararı Cumhurbaşkanı verir.",
+    "Ödemeden işlem yapan, eksik kalanın iki katı ceza öder."
+   ],
+   "sinav": [
+    "Konu: ithalat, ihracat ve diğer dış ticaret işlemleri; vergi ve benzeri yükümlülükler dışındaki ek mali yükümlülükler (m.1).",
+    "Düzenleme yetkisi Cumhurbaşkanındadır (m.2).",
+    "Nevi, miktar, tahsil, takip, iade ve fon Cumhurbaşkanı kararında gösterilir (m.3).",
+    "Tahsilde 6183 sayılı Kanun uygulanır (m.3).",
+    "Yaptırım: noksan ek mali yükümlülüğün iki katı para cezası (m.4)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Kanun vergi koymaz; vergi dışındaki ek yükümlülüğün çerçevesini çizer."
+    },
+    {
+     "m": "3",
+     "p": "Paranın bütçeye gelir yazılması da fonda toplanması da mümkündür; bunu karar belirler."
+    },
+    {
+     "m": "4",
+     "p": "Cezanın ölçüsü eşyanın değeri değil, ödenmeyen kısımdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "474 ve 2976",
+     "basliklar": [
+      "Ölçüt",
+      "474",
+      "2976"
+     ],
+     "satirlar": [
+      [
+       "Konu",
+       "Tarife ve gümrük vergisi oranı",
+       "Vergi dışında ek mali yükümlülük"
+      ],
+      [
+       "İşlem",
+       "Giriş (ithalat)",
+       "İthalat, ihracat ve diğer dış ticaret"
+      ],
+      [
+       "Yetki",
+       "Cumhurbaşkanı",
+       "Cumhurbaşkanı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "vergi ve benzeri yükümlülükler dışında ek mali yükümlülükler",
+     "anlam": "Kanun’un konusu."
+    },
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "Ek mali yükümlülüklerin tahsilinde 6183 sayılı",
+     "anlam": "Tahsil usulü."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "noksan ek mali yükümlülüğün iki katı para cezasına",
+     "anlam": "Yaptırım."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "2976-ek-mali-k1",
+     "deste": "oran",
+     "on": "Noksan ek mali yükümlülüğün cezası?",
+     "arka": "İki katı",
+     "m": "4"
+    },
+    {
+     "id": "2976-ek-mali-k2",
+     "deste": "makam",
+     "on": "Ek mali yükümlülük koyma yetkisi kimde?",
+     "arka": "Cumhurbaşkanı",
+     "m": "2"
+    },
+    {
+     "id": "2976-ek-mali-k3",
+     "deste": "kavram",
+     "on": "Tahsilde hangi kanun uygulanır?",
+     "arka": "6183",
+     "m": "3"
+    },
+    {
+     "id": "2976-ek-mali-k4",
+     "deste": "kavram",
+     "on": "Kanun hangi işlemleri kapsar?",
+     "arka": "İthalat, ihracat ve diğer dış ticaret işlemleri",
+     "m": "1"
+    },
+    {
+     "id": "2976-ek-mali-k5",
+     "deste": "kavram",
+     "on": "Cezanın hesabında esas ne?",
+     "arka": "Noksan kalan ek mali yükümlülük",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Ek mali yükümlülüğün yolu",
+    "adimlar": [
+     {
+      "ad": "Karar",
+      "sure": "",
+      "ayrinti": "Cumhurbaşkanı türünü ve miktarını belirler (m.3)."
+     },
+     {
+      "ad": "İşlem",
+      "sure": "",
+      "ayrinti": "İthalat, ihracat veya diğer dış ticaret (m.1)."
+     },
+     {
+      "ad": "Tahsil",
+      "sure": "",
+      "ayrinti": "6183 sayılı Kanun uygulanır (m.3)."
+     },
+     {
+      "ad": "Eksik ödeme",
+      "sure": "2 kat",
+      "ayrinti": "Noksan kısmın iki katı ceza (m.4)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Ek ders gibi: asıl vergi ayrı, bu ek."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Eksik 1 ise ceza 2."
+    }
+   ],
+   "tuzak": [
+    "Ceza eşya değerinden değil noksan yükümlülükten hesaplanır.",
+    "Yalnız ithalatı değil ihracatı da kapsar.",
+    "Tahsilde 4458 değil 6183 uygulanır."
+   ]
+  }
+ ]
+}

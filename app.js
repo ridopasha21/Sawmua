@@ -1,5 +1,5 @@
 import { syncBandrol } from './modules/bandrol-controls.js';
-import { calculate, getExciseRate, getCustomsRate, normalizeTariff, profiles, validDate } from './hesaplama.js';
+import { calculate, getExciseRate, getCustomsRate, normalizeTariff, profiles, validDate } from './hesaplama.js?v=otv-kur-kontrolu';
 
 import { PASSENGERS } from './modules/special.js';
 
@@ -37,6 +37,10 @@ function adjust() {
   try{selectedGtip=normalizeTariff(byId(tea?'tea-gtip':'special-gtip').value);}catch{}
   const context = element.value + ':' + date.value + ':' + (selectedGtip||'');
   if (manualContext !== context) {
+    // ÖTV doğrulaması yalnız seçili ürün, tarih ve GTİP için geçerli.
+    byId('special-use').checked = false;
+    byId('special-rules').open = false;
+    for (const id of ['special-pct','special-min','special-unit','special-fixed','special-base','special-source','special-since','excise-base']) byId(id).value = '';
     for (const id of ['manual-gv','manual-gv-source','manual-igv','manual-igv-source']) byId(id).value = '';
     byId('manual-duties').open = false;
     const extra= form.querySelector('#finish-taxes');
@@ -110,7 +114,7 @@ function render(input, result) {
   const lines = byId('lines'), unresolved = byId('unresolved');
   lines.replaceChildren();
   unresolved.replaceChildren(...result.unresolved.map(item => create('li',item)));
-  const summary = ['Gümrük Muayene Asistanı - TEST', profiles[input.profile][0], scope];
+  const summary = ['Gümrük Asistanı - TEST', profiles[input.profile][0], scope];
   const show = (label, value) => {
     const row = create('div', '');
     row.className = 'line';

@@ -44,6 +44,8 @@ test('Mevzuat menüde; belgede dayanak haritası, madde bağları ve belge içi 
 
 test('Mevzuatta metin içi arama alıntı gösterir; tür süzgeci ve kaldırılmış işareti; yatay taşma yok', async ({ page }) => {
   await page.goto('/mevzuat/?q=antrepo%20teminat');
+  await expect(page.locator('#maddeler mark').first()).toBeVisible();
+  await page.locator('#kutuphane li').first().scrollIntoViewIfNeeded();   // alıntı, satır ekrana gelince yüklenir
   await expect(page.locator('#kutuphane mark').first()).toBeVisible();
   await expect(page.locator('#kutuphane li', {hasText: 'Antrepolarda Teminat Uygulaması'}).first()).toContainText('Yürürlükten kaldırılmış');
   await page.getByRole('button', {name: 'Uluslararası'}).click();
@@ -81,4 +83,36 @@ test('Mevzuat son güncelleme gününü yazar, güncelleme gecikirse uyarır', a
   await page.clock.setFixedTime(gun(20));
   await page.reload();
   await expect(page.locator('#guncel.stale')).toContainText('20 gündür güncellenmedi');
+});
+
+test('Mevzuatta konu yazılınca ilgili madde çıkar; belgeden dönünce arama ve yer korunur', async ({ page }) => {
+  await page.goto('/mevzuat/');
+  await page.getByRole('searchbox', {name: 'Ara'}).fill('yolcu muafiyeti');
+  const maddeler = page.getByRole('list', {name: 'Maddeler'});
+  await maddeler.getByRole('link', {name: /m\.59 Yolcu beraberi eşya/}).click();
+  await expect(page.locator('[id="m-59"]')).toBeInViewport();
+  await page.goBack();
+  await expect(maddeler.getByRole('link', {name: /m\.59/})).toBeInViewport();
+  await page.reload();
+  await expect(page.getByRole('searchbox', {name: 'Ara'})).toHaveValue('yolcu muafiyeti');
+  await expect(maddeler.locator('mark').first()).toBeVisible();
+  await page.goto('/mevzuat/#belge=7.5.13472&m=10');
+  await expect(page.locator('.mvz-metin .warning')).toContainText('m.3 ile m.22 arasındaki maddeler yok');
+});
+
+test('Mevzuatta içindekiler listesinden maddeye gidilir; telefonda süzgeçler kapalı başlar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/mevzuat/?q=numune%20alma');
+  await expect(page.getByRole('button', {name: 'Kanun', exact: true})).toBeHidden();
+  await expect(page.getByRole('list', {name: 'Maddeler'}).locator('li').first()).toBeInViewport();
+  await page.locator('#suzgec > summary').click();
+  await page.getByRole('button', {name: 'Kanun', exact: true}).click();
+  await expect(page.locator('#suz-ozet')).toHaveText('Kanun');
+  await page.goto('/mevzuat/#belge=1.5.4458');
+  await page.getByText('İçindekiler', {exact: true}).click();
+  await page.locator('.mvz-icindekiler summary', {hasText: 'Geri Gelen Eşya'}).click();
+  await page.locator('.mvz-icindekiler').getByRole('link', {name: /^m\.169/}).click();
+  await expect(page.locator('[id="m-169"]')).toBeInViewport();
+  await expect(page.locator('.mvz-bolum', {hasText: 'Geri Gelen Eşya'})).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });

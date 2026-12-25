@@ -1,0 +1,611 @@
+{
+ "id": "5176",
+ "ad": "5176 sayılı Kamu Görevlileri Etik Kurulu Kurulması Hakkında Kanun",
+ "kisa": "5176",
+ "belge": "1.5.5176",
+ "aciklama": "Etik Kurulun yapısı, kapsamı, başvuru ve inceleme.",
+ "konular": [
+  {
+   "id": "kurul",
+   "ad": "Etik Kurul ve başvuru",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "amac": "Etik Kurulun kapsamını, kimin hakkında nereye başvurulacağını ve üç aylık süreyi bilmek.",
+   "anlatim": [
+    {
+     "b": "Etik kural neden ayrıca gerekli?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Kanunlar çoğu zaman en alt sınırı çizer: bunu yaparsan ceza alırsın. Etik ise daha yukarıdan bakar: yaptığın iş vatandaşın güvenini sarsar mı? Saydamlık, tarafsızlık, dürüstlük, hesap verebilirlik ve kamu yararı bu nedenle Kanunun ilk maddesindedir.",
+      "Kurul bu ilkeleri yönetmelikle belirler, ihlal iddiasını başvuruyla ya da kendiliğinden inceler ve kamuda etik kültürünü yaymaya çalışır."
+     ],
+     "ornek": "Memur, kuyrukta bekleyen tanıdığını öne aldı. Para almamış olsa bile eşitlik ve tarafsızlık bozulduğu için etik sorun vardır."
+    },
+    {
+     "b": "Kim kapsamda, kim değil?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Kanun çok geniş bir listeyle bütün kamu kurumlarının personelini kapsar. Bu yüzden kapsamı değil istisnaları öğren.",
+      "İstisnalar Cumhurbaşkanı, milletvekilleri, Cumhurbaşkanı yardımcıları ve bakanlar, Türk Silahlı Kuvvetleri ve yargı mensupları ile üniversitelerdir. Belediye çalışanı ve üst kurul üyesi istisna değildir."
+     ],
+     "ornek": "Belediye memuru hakkında 5176 uygulanır, üniversite çalışanı hakkında uygulanmaz.",
+     "dikkat": "Bakan kapsam dışıdır; bakanlığın genel müdürü kapsam içindedir."
+    },
+    {
+     "b": "On bir üyeli Kurul",
+     "m": [
+      "2",
+      "7"
+     ],
+     "p": [
+      "Kurulda farklı deneyimler bir araya getirilmiştir: bakanlık, belediye başkanlığı, yüksek yargı, üst düzey yöneticilik, üniversite ve meslek kuruluşu. Üyeleri ve Başkanı Cumhurbaşkanı seçip atar.",
+      "Üçer üye iki gruptan gelir: yüksek mahkeme ve Sayıştay emeklileri ile müsteşar, büyükelçi, vali gibi görevlerde bulunanlar. İki üye rektör ya da dekanlardan, birer üye eski bakan, il belediye başkanı ve meslek kuruluşu yöneticisindendir.",
+      "Yönetmelik taslağı Kuruldan, yürürlük onayı Cumhurbaşkanından gelir."
+     ],
+     "ornek": "Sayıyı toplayarak hatırla: 1 + 1 + 3 + 3 + 2 + 1 = 11."
+    },
+    {
+     "b": "Başvuru nereye yapılır?",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Ölçü unvandır. Hakkında başvurulan kişi en az genel müdür ya da eşiti ise Kurul, değilse kurumunun yetkili disiplin kurulu bakar. Kimin eşit sayılacağını Kurul belirler.",
+      "Vatandaş ile Türkiye'de ikamet eden yabancı gerçek kişi başvurabilir. Karalama amacı taşıyan, gerekçesiz ya da belgesiz başvuru değerlendirilmez. Kurumlar Kurulun istediği bilgi ve belgeyi vermek zorundadır."
+     ],
+     "ornek": "Bakanlık genel müdürü hakkındaki başvuru Kurula, gümrük memuru hakkındaki başvuru kurumunun disiplin kuruluna gider.",
+     "dikkat": "Başvurulacak yeri ihlalin ağırlığı değil, görevlinin düzeyi belirler."
+    },
+    {
+     "b": "Etik inceleme, mahkeme ve disiplin",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Kurul başvuruyu en geç üç ayda sonuçlandırır ve yalnız “etik ilke ihlal edildi mi?” sorusuna bakar. Suç var mı ya da hangi disiplin cezası verilir, bunlar başka yolların sorusudur. Etik incelemesi o yolları kapatmaz.",
+      "Mahkemede ise durum farklıdır. Uyuşmazlık yargıda görülüyorsa ya da karara bağlanmışsa etik başvurusu yapılamaz. İnceleme sürerken dava açıldığı anlaşılırsa işlem durur. Böylece iki ayrı makam aynı uyuşmazlıkta çelişen kararlar vermez."
+     ],
+     "ornek": "Bir genel müdür hakkında disiplin soruşturması var. Bu, Kurulun incelemesine engel olmaz. Aynı uyuşmazlık mahkemede ise Kurula başvurulamaz.",
+     "dikkat": "Disiplin yolu etik yolu kapatmaz, yargıya taşınmış uyuşmazlık kapatır."
+    }
+   ],
+   "temel": [
+    "Etik, kimse bakmasa da doğruyu yapmaktır. Bu Kanun memurun uyacağı doğruluk kurallarının başına bir Kurul koyar.",
+    "Büyük yöneticiyi Kurul inceler. Diğer görevliler kendi kurumunun disiplin kuruluna gider.",
+    "Etik incelemesi ceza ya da disiplin soruşturmasının önünü kesmez; hepsi ayrı yoldan yürür."
+   ],
+   "sinav": [
+    "Amaç: saydamlık, tarafsızlık, dürüstlük, hesap verebilirlik, kamu yararını gözetme (m.1).",
+    "Kapsam dışı: Cumhurbaşkanı, TBMM üyeleri, Cumhurbaşkanı yardımcıları ve bakanlar, TSK, yargı mensupları, üniversiteler (m.1).",
+    "Kurul 11 üyedir; üyeleri Cumhurbaşkanı seçer ve atar (m.2).",
+    "En az genel müdür veya eşiti: Kurula; diğerleri: kurumun yetkili disiplin kuruluna (m.4).",
+    "İnceleme en geç üç ayda biter (m.5).",
+    "Yönetmelikleri Kurul hazırlar, Cumhurbaşkanı onayıyla yürürlüğe girer (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Kapsam geniş, istisna dardır. Üniversiteler ve yargı mensupları bu Kanun’a tabi değildir; bu, etik kuralları olmadığı anlamına gelmez, bu Kanun uygulanmaz demektir."
+    },
+    {
+     "m": "4",
+     "p": "Ayırıcı ölçü unvandır: genel müdür veya eşiti. Kimin eşit sayılacağını Kurul belirler."
+    },
+    {
+     "m": "4",
+     "p": "Başvuru 3071’deki esaslara göre yapılır. Karalama amacı güden, haklı gerekçesi olmayan başvurular değerlendirilmez."
+    },
+    {
+     "m": "5",
+     "p": "Etik incelemesi, ceza ve disiplin kovuşturmasına engel değildir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kime, nereye?",
+     "basliklar": [
+      "Hakkında başvurulan",
+      "Merci"
+     ],
+     "satirlar": [
+      [
+       "Genel müdür ve üstü ya da eşiti",
+       "Kamu Görevlileri Etik Kurulu"
+      ],
+      [
+       "Diğer kamu görevlisi",
+       "Kurumun yetkili disiplin kurulu"
+      ],
+      [
+       "Üniversite, TSK, yargı mensubu",
+       "5176 uygulanmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "3",
+     "alinti": "yargı mensupları ve üniversiteler hakkında bu Kanun hükümleri uygulanmaz",
+     "anlam": "İstisnalar sınavın gözdesidir."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "en az genel müdür veya eşiti seviyedeki kamu görevlileri hakkında Kurula başvurulabilir",
+     "anlam": "Kurulun baktığı seviye."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "en geç üç ay içinde sonuçlandırmak zorundadır",
+     "anlam": "İnceleme süresi."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "Cumhurbaşkanı onayı ile yürürlüğe konulur",
+     "anlam": "Kurul hazırlar, Cumhurbaşkanı onaylar."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5176-kurul-k1",
+     "deste": "sayi",
+     "on": "Etik Kurul kaç üyelidir?",
+     "arka": "11",
+     "m": "2"
+    },
+    {
+     "id": "5176-kurul-k2",
+     "deste": "sure",
+     "on": "Kurul incelemeyi ne kadar sürede bitirir?",
+     "arka": "En geç 3 ay",
+     "m": "5"
+    },
+    {
+     "id": "5176-kurul-k3",
+     "deste": "makam",
+     "on": "Kurul üyelerini kim seçer ve atar?",
+     "arka": "Cumhurbaşkanı",
+     "m": "2"
+    },
+    {
+     "id": "5176-kurul-k4",
+     "deste": "makam",
+     "on": "Genel müdür hakkında etik başvurusu nereye?",
+     "arka": "Kamu Görevlileri Etik Kurulu’na",
+     "m": "4"
+    },
+    {
+     "id": "5176-kurul-k5",
+     "deste": "makam",
+     "on": "Memur hakkında etik başvurusu nereye?",
+     "arka": "Kurumun yetkili disiplin kuruluna",
+     "m": "4"
+    },
+    {
+     "id": "5176-kurul-k6",
+     "deste": "kavram",
+     "on": "Üniversiteler 5176 kapsamında mı?",
+     "arka": "Hayır",
+     "m": "1"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Etik başvurusu nereye?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Görevli 5176 kapsamında mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır (yargı, TSK, üniversite…)",
+        "x"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "En az genel müdür veya eşiti mi?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "z"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Bu Kanun uygulanmaz.",
+      "m": "1"
+     },
+     "y": {
+      "sonuc": "Kamu Görevlileri Etik Kurulu inceler, en geç 3 ay.",
+      "m": "4"
+     },
+     "z": {
+      "sonuc": "Kurumun yetkili disiplin kurulu değerlendirir.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "11-3: on bir üye, üç ay."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Futbol takımı on bir kişidir; Etik Kurul da adil oyunun takımıdır."
+    }
+   ],
+   "tuzak": [
+    "Memur hakkındaki etik başvurusu doğrudan Etik Kurula yapılmaz.",
+    "Yönetmeliği Kurul hazırlar ama yürürlük için Cumhurbaşkanı onayı gerekir."
+   ]
+  },
+  {
+   "id": "ilkeler",
+   "ad": "Etik davranış ilkeleri: hediye, çıkar çatışması, başvuru",
+   "dk": 35,
+   "maddeler": [
+    "5",
+    "9",
+    "11",
+    "13",
+    "15",
+    "18",
+    "19",
+    "23",
+    "28",
+    "29",
+    "31",
+    "32",
+    "37",
+    "38",
+    "40"
+   ],
+   "amac": "Hangi hediyenin yasak olduğunu, çıkar çatışmasında ilk yapılacak işi ve etik başvurusunun yolunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Günlük işte etik",
+     "m": [
+      "5",
+      "9",
+      "11",
+      "18",
+      "19"
+     ],
+     "p": [
+      "Etik büyük olaylarda değil, masada başlar. Kamu yararını gözetirsin, herkese eşit davranırsın, nazik olursun. İş senin yetkinde değilse vatandaşı doğru birime yönlendirirsin.",
+      "Takdir yetkin varsa bu “istediğimi yaparım” demek değildir; kamu yararı ve hizmetin gereğine göre kullanırsın. Yetkini aşıp kurumun adına söz veremezsin. Bilgi isteyen kişiye de 4982 sayılı Kanunun sınırları içinde yardımcı olursun."
+     ],
+     "ornek": "Memur yükümlüye “bu cezayı ben sildiririm” dedi. Yetkisi olmayan bir konuda kurumunu bağlayan vaatte bulunmuştur."
+    },
+    {
+     "b": "Çıkar çatışması",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Görevinle kişisel yakınlığın karşı karşıya gelirse çıkar çatışması doğar. Kararının gerçekten etkilenmesi şart değildir. Dışarıdan bakan biri “etkilenmiş olabilir” diyorsa güven zaten sarsılır.",
+      "Bu durumu en iyi sen bilirsin; bu yüzden sorumluluk da sendedir. Fark eder etmez üstüne bildirir, o menfaatten uzak durursun. Bildirmek suçu kabul etmek değil, kendini korumaktır."
+     ],
+     "ornek": "Muayenesine atandığın beyanname kardeşinin firmasına ait. İşe başlamadan üstüne bildirirsin. “Zaten kurala uygun yapacağım” diyerek susman doğru değildir."
+    },
+    {
+     "b": "Hediye yasağını üç soruyla çöz",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Birinci soru: Veren kişiyle görevin nedeniyle iş, hizmet ya da menfaat ilişkin var mı? İkinci soru: Verilen şey tarafsızlığını etkiler ya da etkileme ihtimali taşır mı? Üçüncü soru: Maddede sayılan izinli hâllerden biri mi?",
+      "Ekonomik değerin küçük olması tek başına kurtarmaz. Hediyenin eşine, yakınına ya da başka birine verilmesi de sonucu değiştirmez; doğrudan ve dolaylı menfaat birlikte yasaktır.",
+      "Memur kamu kaynağıyla hediye de veremez. Yabancı kişi ve kuruluşlardan protokol gereği gelen hediyede 3628 sayılı Kanunun değer sınırı ayrıca uygulanır; sınırın altında kalan da beyan edilir."
+     ],
+     "ornek": "İşlemini yaptığın firma, çocuğuna burs vermeyi teklif etti. Burs sana değil çocuğuna verildiği için serbest değildir; dolaylı menfaattir.",
+     "dikkat": "“Değeri düşükse hediye sayılmaz” cümlesi yanlıştır."
+    },
+    {
+     "b": "Yasak olmayanlar ve kuruma bağış",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Kitap, takvim gibi eşya, halka açık yarışmada kazanılan ödül, herkese açık etkinlikteki sembolik hatıra ve herkese dağıtılan sembolik tanıtım ürünü yasak dışındadır. Ortak yanları, sana görevin için özel bir ayrıcalık tanımamalarıdır.",
+      "Kuruma bağışta kişi değil kamu yararlanmalıdır. Hizmete tahsis edilir, demirbaşa yazılır ve kamuoyuna açıklanır. Makam aracı ya da belli bir görevlinin kullanımına ayrılacak hediye bu kapıdan giremez."
+     ],
+     "ornek": "Bir firma okula bilgisayar bağışladı; demirbaşa yazıldı ve açıklandı. Şartlar uygunsa alınabilir. Aynı firma müdüre makam aracı vermek isterse alınamaz."
+    },
+    {
+     "b": "Sözleşme ve etik komisyonu",
+     "m": [
+      "23",
+      "29"
+     ],
+     "p": [
+      "Kamu görevlisi Etik Sözleşmeyi bir ay içinde imzalar ve belge özlük dosyasına girer. İlkeler artık personel mevzuatının bir parçasıdır.",
+      "Kurumda en az üç kişilik etik komisyonu bulunur. Komisyon ceza vermez; yol gösterir, kültürü yerleştirir ve uygulamayı değerlendirir. Kuruluşu üst yönetici yapar."
+     ],
+     "ornek": "Memur, bir davetin sorun olup olmadığından emin değil. Daveti kabul etmeden etik komisyonundan görüş alabilir.",
+     "dikkat": "Etik komisyonu, Etik Kurul ve disiplin kurulu üç ayrı yerdir."
+    },
+    {
+     "b": "Başvurudan karara",
+     "m": [
+      "28",
+      "31",
+      "32",
+      "37",
+      "38",
+      "40"
+     ],
+     "p": [
+      "Yazılı dilekçe, elektronik posta ya da tutanağa geçirilen sözlü beyanla başvurulur. Kişinin olaydan zarar görmesi gerekmez, tanık da başvurabilir. Ama kimliği belirlenemeyen başvuru değerlendirilmez.",
+      "Davranışın oluştuğu günü izleyen günden başlayarak iki yıl içinde başvurulmalıdır. Kurul üye tam sayısının salt çoğunluğuyla toplanır ve aynı çoğunlukla karar verir; on bir üyede bu altı kişidir. Disiplin kurulunun etik kararı ilgililere bildirilir, kamuoyuna açıklanmaz."
+     ],
+     "ornek": "Davranış 10 Mart 2026'da oldu. Süre 11 Mart 2026'da başlar; 10 Mart 2028'den sonra yapılan başvuru incelenmez."
+    }
+   ],
+   "temel": [
+    "Etik, “kanun yasaklamasa da bu doğru mu?” diye sormaktır.",
+    "İşini gördüğün kişiden hediye alma. Takvim, kitap gibi herkese verilen küçük şeyler ayrıdır.",
+    "Amcanın işine bakman gerekiyorsa üstüne söyle; buna çıkar çatışması denir."
+   ],
+   "sinav": [
+    "Temel kural: hediye alınmaz, verilmez, görevden çıkar sağlanmaz (m.15).",
+    "Ekonomik değeri olmayan şey de hediye sayılabilir (m.15).",
+    "Yasak dışı: kitap ve takvim gibi eşya, halka açık yarışma ödülü, herkese açık etkinlik hatırası, sembolik tanıtım ürünü, piyasa şartlarında banka kredisi, şartlı kurum bağışı (m.15).",
+    "Yasak: iş ilişkisi olandan veda ve kutlama hediyesi, burs, seyahat, ücretsiz konaklama, hediye çeki, borç (m.15).",
+    "Çıkar çatışması fark edilince üste bildirilir (m.13).",
+    "Etik Sözleşme bir ay içinde imzalanır, özlük dosyasına konur (m.23).",
+    "Kurumda en az üç kişilik etik komisyonu (m.29). Kurul incelemesi en geç üç ay (m.28).",
+    "Başvuru: dilekçe, elektronik posta, tutanağa geçirilen sözlü başvuru; menfaat şartı yok (m.31, 32). Süre iki yıl (m.40)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "Çatışmanın gerçekten sonucu etkilemesi gerekmez; “etkiliyormuş gibi gözüken” menfaat de yeterlidir."
+    },
+    {
+     "m": "15",
+     "p": "Kuruma bağış ancak kamu hizmetine tahsis, demirbaşa kayıt ve kamuoyuna açıklama şartlarıyla alınır. Makam aracı bu istisnaya girmez."
+    },
+    {
+     "m": "31",
+     "p": "Menfaat şartı aranmaz ama karalama amacı açık olan ve kimliği tespit edilemeyen başvuru değerlendirilmez."
+    },
+    {
+     "m": "38",
+     "p": "Disiplin kurulunun kararı ilgililere bildirilir, kamuoyuna duyurulmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Alınır mı?",
+     "basliklar": [
+      "Verilen",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Firmanın veda hediyesi",
+       "Yasak"
+      ],
+      [
+       "Yükümlünün getirdiği baklava",
+       "Yasak"
+      ],
+      [
+       "Firmadan alınan borç",
+       "Yasak"
+      ],
+      [
+       "Herkese dağıtılan tanıtım kalemi",
+       "Yasak dışı"
+      ],
+      [
+       "Halka açık yarışmanın ödülü",
+       "Yasak dışı"
+      ],
+      [
+       "Bankadan piyasa şartlarında kredi",
+       "Yasak dışı"
+      ]
+     ]
+    },
+    {
+     "ad": "Kurul ve disiplin kurulu",
+     "basliklar": [
+      "Ölçüt",
+      "Etik Kurul",
+      "Disiplin kurulu"
+     ],
+     "satirlar": [
+      [
+       "Kime bakar",
+       "Kurulun görev alanındaki üst görevliler",
+       "Bunun dışındaki kamu görevlileri"
+      ],
+      [
+       "Dayanak",
+       "m.28",
+       "m.38"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "2",
+     "alinti": "kamu görevlisine hediye verilmemesi ve görev sebebiyle çıkar sağlanmaması temel ilkedir",
+     "anlam": "Yasağın özü."
+    },
+    {
+     "m": "13",
+     "f": "2",
+     "alinti": "farkına varır varmaz durumu üstlerine bildirir",
+     "anlam": "Çatışmada ilk iş."
+    },
+    {
+     "m": "23",
+     "f": "2",
+     "alinti": "bir ay içinde",
+     "anlam": "Etik Sözleşme’nin süresi."
+    },
+    {
+     "m": "31",
+     "f": "3",
+     "alinti": "başvuranın menfaatinin etkilenmesi koşulu aranmaz",
+     "anlam": "Herkes başvurabilir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "5176-ilkeler-k1",
+     "deste": "sure",
+     "on": "Etik Sözleşme ne kadar sürede imzalanır?",
+     "arka": "1 ay",
+     "m": "23"
+    },
+    {
+     "id": "5176-ilkeler-k2",
+     "deste": "sayi",
+     "on": "Etik komisyonu en az kaç kişidir?",
+     "arka": "3",
+     "m": "29"
+    },
+    {
+     "id": "5176-ilkeler-k3",
+     "deste": "sure",
+     "on": "Etik Kurul incelemesini ne kadar sürede bitirir?",
+     "arka": "3 ay",
+     "m": "28"
+    },
+    {
+     "id": "5176-ilkeler-k4",
+     "deste": "sure",
+     "on": "Etik başvurusunda süre sınırı?",
+     "arka": "2 yıl",
+     "m": "40"
+    },
+    {
+     "id": "5176-ilkeler-k5",
+     "deste": "kavram",
+     "on": "Etik başvurusunda menfaat şartı var mı?",
+     "arka": "Yok",
+     "m": "31"
+    },
+    {
+     "id": "5176-ilkeler-k6",
+     "deste": "kavram",
+     "on": "Yükümlünün getirdiği tatlı alınır mı?",
+     "arka": "Hayır, yasak kapsamında",
+     "m": "15"
+    },
+    {
+     "id": "5176-ilkeler-k7",
+     "deste": "kavram",
+     "on": "Etik Sözleşme nereye konur?",
+     "arka": "Özlük dosyasına",
+     "m": "23"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu hediye alınır mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Veren, kurumla iş, hizmet veya çıkar ilişkisi içinde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Herkese dağıtılan sembolik tanıtım ürünü mü?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Görevi etkileme ihtimali var mı?",
+      "secenek": [
+       [
+        "Var",
+        "y"
+       ],
+       [
+        "Yok, ör. halka açık yarışma ödülü",
+        "x"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Yasak kapsamı dışında sayılanlardandır.",
+      "m": "15"
+     },
+     "y": {
+      "sonuc": "Alınmaz.",
+      "m": "15"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1-3-3-2: 1 ay sözleşme, 3 kişi komisyon, 3 ay inceleme, 2 yıl başvuru."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Takvim duvara asılır, baklava mideye iner: takvim alınır, baklava alınmaz."
+    }
+   ],
+   "tuzak": [
+    "“Ekonomik değeri yoksa hediye değildir” yanlıştır.",
+    "Kuruma bağışlanan makam aracı istisnaya girmez.",
+    "Disiplin kurulu kararı kamuoyuna duyurulmaz."
+   ],
+   "belge": "7.5.8044"
+  }
+ ]
+}

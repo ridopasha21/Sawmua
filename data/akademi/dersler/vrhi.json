@@ -1,0 +1,596 @@
+{
+ "id": "vrhi",
+ "ad": "İhracat 2017/4: Vergi, Resim ve Harç İstisnası Tebliği",
+ "kisa": "Vergi, Resim ve Harç İstisnası",
+ "belge": "9.5.23598",
+ "aciklama": "İhracatta vergi, resim ve harç istisnası: belgesiz ve belgeli işlemler, taahhüt, krediler ve yaptırım.",
+ "konular": [
+  {
+   "id": "istisna",
+   "ad": "İstisnanın kapsamı: belgesiz ve belgeli işlemler",
+   "dk": 25,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "amac": "Hangi işlemde belge gerekmediğini, hangisinde belge alınmasının zorunlu olduğunu ayırmak.",
+   "anlatim": [
+    {
+     "b": "Neyden istisna?",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "İhracat işlemleri ve bunlar için düzenlenen kâğıtlar banka ve sigorta muameleleri vergisinden, damga vergisinden, harçlardan ve hal rüsumundan istisnadır.",
+      "Amaç ihracatçının maliyetini düşürmektir. KDV bu Tebliğin konusu değildir."
+     ]
+    },
+    {
+     "b": "Belgesiz, yani resen",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "İhracat karşılığı ödeme, ihracat anlaşması, alacağın devri, transit ticaret malının alımı ve satımı, aynen ihraç edilecek malın alımı bu gruptadır.",
+      "İşlemi yapan banka, noter ya da idare ihracatla ilgisini gösteren belgeye bakıp istisnayı kendisi uygular."
+     ],
+     "ornek": "İhracatçı, yurt dışındaki alıcıyla imzaladığı sözleşme için Bakanlıktan belge almaz; sözleşmenin ihracata ilişkin olduğunu göstermesi yeter."
+    },
+    {
+     "b": "Belgeli işlemler",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Dahilde işleme, ihracat sayılan satış ve teslim ile döviz kazandırıcı hizmette önce belge alınır. İstisna belgede yazılı tutarla sınırlıdır.",
+      "Damga vergisi ve harç istisnası için sözleşmenin iki tarafının da o işle ilgili belgesi bulunmalıdır."
+     ],
+     "dikkat": "Belge süresi bittikten sonra yapılan işleme istisna uygulanmaz."
+    },
+    {
+     "b": "Belge ve süresi",
+     "m": [
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Başvuru elektronik ortamda Ticaret Bakanlığına yapılır. Belgenin süresi en çok yirmi dört aydır; proje bazlı bazı işlerde proje süresi kadar olur.",
+      "Belge, taahhüt kapatılana kadar değiştirilebilir. Ek süre başvurusu süre bitiminden sonraki üç ay içinde yapılır."
+     ],
+     "dikkat": "Bu belgeyle gümrükte ithalat yapılamaz."
+    }
+   ],
+   "temel": [
+    "İhracatla ilgili işlemlerden bazı vergi, resim ve harçlar alınmaz.",
+    "Bazı işlemlerde istisna kendiliğinden uygulanır.",
+    "Bazılarında önce Bakanlıktan belge alınır."
+   ],
+   "sinav": [
+    "İstisna BSMV, damga vergisi, harçlar ve hal rüsumunu kapsar (m.4).",
+    "Dahilde işleme, ihracat sayılan satış ve döviz kazandırıcı hizmette belge zorunludur (m.4).",
+    "Belgesiz işlemlerde istisnayı işlemi yapan kuruluş resen uygular (m.5).",
+    "Vergi resim harç istisnası belgesi ithal hakkı vermez (m.7).",
+    "Belgenin süresi kural olarak en çok yirmi dört aydır (m.8).",
+    "Ek süre için belge süresi bitiminden sonraki üç ay içinde başvurulur (m.8).",
+    "Damga vergisi ve harç istisnası için işin iki tarafının da belgesi olmalıdır (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "İhracatçı genel istisnadan belge göstermeden yararlanır. Belge, malın yurt dışına çıkmadığı ama döviz kazandıran işlerde aranır."
+    },
+    {
+     "m": "5",
+     "p": "İşlemin ihracatla ilgili olduğu yine de kanıtlanmalıdır; belgesiz olması ispatsız olduğu anlamına gelmez."
+    },
+    {
+     "m": "7",
+     "p": "Belge yalnız vergi kolaylığı sağlar. Bununla ithalat yapılamaz; ithalat için dahilde işleme izin belgesi gerekir."
+    },
+    {
+     "m": "8",
+     "p": "Proje bazındaki işlerde belge süresi projenin süresi kadar olabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Belge gerekir mi?",
+     "basliklar": [
+      "İşlem",
+      "Belge"
+     ],
+     "satirlar": [
+      [
+       "İhracat bedelinin ödenmesi, ihracat anlaşması",
+       "Gerekmez"
+      ],
+      [
+       "Transit ticaret malının alınıp satılması",
+       "Gerekmez"
+      ],
+      [
+       "Aynen ihraç edilecek malın alımı",
+       "Gerekmez"
+      ],
+      [
+       "Yurt dışı müteahhitlik hizmeti",
+       "Gerekir"
+      ],
+      [
+       "İhracat sayılan satış ve teslim",
+       "Gerekir"
+      ]
+     ]
+    },
+    {
+     "ad": "İki belge",
+     "basliklar": [
+      "Konu",
+      "Dahilde işleme izin belgesi",
+      "Vergi resim harç istisnası belgesi"
+     ],
+     "satirlar": [
+      [
+       "İthalat hakkı",
+       "Verir",
+       "Vermez"
+      ],
+      [
+       "Kullanıldığı yer",
+       "İhracat için girdi temini",
+       "İhracat sayılan satış, döviz kazandırıcı hizmet"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "Bakanlıktan belge alınması zorunludur",
+     "anlam": "Belge zorunluluğu."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "ithal hakkı içermediğinden, ithalata mesnet teşkil etmez",
+     "anlam": "İthal hakkı yok."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "süreleri azami 24 (yirmidört) aydır",
+     "anlam": "Süre."
+    },
+    {
+     "m": "8",
+     "f": "5",
+     "alinti": "belge süresi sonundan itibaren 3 (üç) ay içerisinde",
+     "anlam": "Ek süre başvurusu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "vrhi-istisna-k1",
+     "deste": "sure",
+     "on": "Belgenin süresi en çok?",
+     "arka": "Kural olarak yirmi dört ay",
+     "m": "8"
+    },
+    {
+     "id": "vrhi-istisna-k2",
+     "deste": "sure",
+     "on": "Ek süre için başvuru?",
+     "arka": "Süre bitiminden sonra üç ay içinde",
+     "m": "8"
+    },
+    {
+     "id": "vrhi-istisna-k3",
+     "deste": "kavram",
+     "on": "Belge ithalat hakkı verir mi?",
+     "arka": "Hayır",
+     "m": "7"
+    },
+    {
+     "id": "vrhi-istisna-k4",
+     "deste": "kavram",
+     "on": "İstisnaya giren rüsum hangisi?",
+     "arka": "Hal rüsumu",
+     "m": "4"
+    },
+    {
+     "id": "vrhi-istisna-k5",
+     "deste": "makam",
+     "on": "Belgeyi kim düzenler?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "7"
+    },
+    {
+     "id": "vrhi-istisna-k6",
+     "deste": "kavram",
+     "on": "Transit ticarette belge gerekir mi?",
+     "arka": "Hayır, resen uygulanır",
+     "m": "5"
+    },
+    {
+     "id": "vrhi-istisna-k7",
+     "deste": "kavram",
+     "on": "Grup firmasında hisse ölçüsü?",
+     "arka": "En az yüzde elli",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Belge gerekir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İşlem dahilde işleme, ihracat sayılan satış ya da döviz kazandırıcı hizmet mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "İşlem belge süresi içinde mi yapıldı?",
+      "secenek": [
+       [
+        "Evet",
+        "s1"
+       ],
+       [
+        "Hayır",
+        "s2"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "İhracatla ya da transit ticaretle ilgisi kanıtlandı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "s3"
+       ],
+       [
+        "Hayır",
+        "s4"
+       ]
+      ]
+     },
+     "s1": {
+      "sonuc": "Belgedeki tutarla sınırlı istisna uygulanır.",
+      "m": "6"
+     },
+     "s2": {
+      "sonuc": "İstisna uygulanmaz.",
+      "m": "4"
+     },
+     "s3": {
+      "sonuc": "İşlemi yapan kuruluş resen uygular.",
+      "m": "5"
+     },
+     "s4": {
+      "sonuc": "İstisna uygulanmaz.",
+      "m": "5"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Mal dışarı çıkıyorsa resen, döviz içeri geliyorsa belgeyle."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "24 ay belge, 3 ay başvuru."
+    }
+   ],
+   "tuzak": [
+    "Belge almak zorunlu olan işte belgeden önce yapılan işleme istisna uygulanmaz.",
+    "İstisna, belgede yazılı tutarla sınırlıdır."
+   ]
+  },
+  {
+   "id": "taahhut",
+   "ad": "Taahhüt, krediler ve yaptırım",
+   "dk": 25,
+   "maddeler": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "amac": "İhracat taahhüdünün nasıl kapatıldığını, kredilerdeki süreleri ve taahhüt yerine gelmezse ne olacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Taahhüdün kapatılması",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Belge süresi bitince üç ay içinde başvurulur. Merkez Bankasının ilgili şubesi belgeleri inceleyip taahhüdü kapatır, firmaya ve vergi dairesine bildirir.",
+      "Eksik varsa bir ay verilir; tamamlanmazsa eldeki belgelerle resen kapatılır."
+     ],
+     "dikkat": "Hesap KDV hariç satış fiyatıyla yapılır."
+    },
+    {
+     "b": "Belgeli ve belgesiz krediler",
+     "m": [
+      "11",
+      "14"
+     ],
+     "p": [
+      "Belgeli kredide istisna belge süresi kadardır. Belgesiz ihracat kredisinde yirmi dört aydır.",
+      "Transit ticarette alış bedelinin transferinden itibaren on sekiz aydır; vadeli akreditifte işlemlerin başlangıcından sayılır."
+     ],
+     "ornek": "İki yıllık kredi alan firma sözünün yarısını yerine getirdiğini belgelerse süreye altı ay daha eklenir, toplam otuz ay olur."
+    },
+    {
+     "b": "Borcu kapatmak yetmez",
+     "m": [
+      "12",
+      "15",
+      "16"
+     ],
+     "p": [
+      "Krediyi erken ödemek ihracat sözünü ortadan kaldırmaz. İstisna krediye değil, yapılacak ihracata verilmiştir.",
+      "Belgesiz krediyi kullanan ana ortaklık ya da grup firmasıysa grubun diğer firmalarının ihracatı da sayılır."
+     ]
+    },
+    {
+     "b": "Mücbir sebep",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Deprem, sel, yangın, grev, kamu otoritesinin faaliyeti durdurması, devletçe konulan yasak gibi hâllerde ek süre verilebilir.",
+      "Belgeli işlemde Bakanlığa belge süresinden sonra üç ay, belgesiz kredide bankaya bir ay içinde başvurulur."
+     ]
+    },
+    {
+     "b": "Yaptırım",
+     "m": [
+      "18",
+      "19",
+      "20"
+     ],
+     "p": [
+      "Taahhüdün gerçekleşmeyen kısmına düşen istisna, 213 ve 6183 sayılı kanunlara göre geri alınır. Belge iptal edilirse istisnanın tümü istenir.",
+      "Sahteciliği sabit olan firmaya bir yıl belge düzenlenmez."
+     ],
+     "ornek": "1.000.000 dolarlık sözün 750.000 dolarını yerine getiren firmadan, istisnanın dörtte biri geri istenir.",
+     "dikkat": "Elektronik ortamda sunulan belgelerin asılları en az on yıl saklanır."
+    }
+   ],
+   "temel": [
+    "İstisna bir söze karşılık verilir: ihracat yapılacak ya da döviz kazanılacak.",
+    "Bu söze ihracat taahhüdü denir.",
+    "Söz tutulmazsa alınmayan vergi geri istenir."
+   ],
+   "sinav": [
+    "Taahhüt kapatma başvurusu belge süresi bitince üç ay içinde yapılır (m.10).",
+    "Kapatmayı Türkiye Cumhuriyet Merkez Bankası şubesi yapar (m.10).",
+    "Kapatmada KDV hariç satış fiyatı esas alınır (m.10).",
+    "Müeyyideli kapatmaya altmış gün içinde Bakanlığa itiraz edilebilir (m.10).",
+    "Belgesiz ihracat kredisinde istisna süresi yirmi dört aydır (m.14).",
+    "Transit ticarette istisna süresi on sekiz aydır (m.14).",
+    "Krediyi erken ödemek taahhüdü ortadan kaldırmaz (m.12, 15).",
+    "Sahtecilik sabit olursa firmaya bir yıl belge verilmez (m.19)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Kredi borcu bitince söz bitmez. İhracat yapılmazsa istisna geri alınır."
+    },
+    {
+     "m": "14",
+     "p": "Taahhüdün yarısı yapılmışsa banka süreyi altı ay uzatır."
+    },
+    {
+     "m": "17",
+     "p": "Mücbir sebepte belgeli işlemde Bakanlığa üç ay, belgesiz kredide bankaya bir ay içinde başvurulur."
+    },
+    {
+     "m": "19",
+     "p": "Yalnız gerçekleşmeyen kısma düşen istisna geri alınır. Belge iptal edilirse uygulanan istisnanın tümü istenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İşlem",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Taahhüt kapatma başvurusu",
+       "3 ay"
+      ],
+      [
+       "Eksik belgeyi tamamlama",
+       "1 ay"
+      ],
+      [
+       "Kapatmaya itiraz",
+       "60 gün"
+      ],
+      [
+       "Belgesiz kredi",
+       "24 ay, yarısı yapılmışsa 6 ay ek"
+      ],
+      [
+       "Transit ticaret",
+       "18 ay"
+      ],
+      [
+       "Belge asıllarını saklama",
+       "En az 10 yıl"
+      ]
+     ]
+    },
+    {
+     "ad": "Taahhüdü kim kapatır?",
+     "basliklar": [
+      "Kredi ya da belge",
+      "Kapatan"
+     ],
+     "satirlar": [
+      [
+       "Vergi resim harç istisnası belgesi",
+       "Merkez Bankası şubesi"
+      ],
+      [
+       "Belgesiz ihracat kredisi",
+       "Krediyi veren banka"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "Katma Değer Vergisi hariç satış fiyatı esas alınır",
+     "anlam": "Kapatma ölçüsü."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "ihracat taahhüdünü ortadan kaldırmaz",
+     "anlam": "Erken ödeme."
+    },
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "yararlanma süresi 24 (yirmi dört) aydır",
+     "anlam": "Belgesiz kredi."
+    },
+    {
+     "m": "19",
+     "f": "1",
+     "alinti": "gerçekleştirilmeyen ihracat taahhüdüne tekabül eden kısımları",
+     "anlam": "Yaptırım."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "vrhi-taahhut-k1",
+     "deste": "sure",
+     "on": "Kapatma başvurusu ne zaman yapılır?",
+     "arka": "Belge süresi bitiminden sonra üç ay içinde",
+     "m": "10"
+    },
+    {
+     "id": "vrhi-taahhut-k2",
+     "deste": "sure",
+     "on": "Müeyyideli kapatmaya itiraz süresi?",
+     "arka": "Altmış gün",
+     "m": "10"
+    },
+    {
+     "id": "vrhi-taahhut-k3",
+     "deste": "sure",
+     "on": "Transit ticarette istisna süresi?",
+     "arka": "On sekiz ay",
+     "m": "14"
+    },
+    {
+     "id": "vrhi-taahhut-k4",
+     "deste": "sure",
+     "on": "Belgesiz kredide istisna süresi?",
+     "arka": "Yirmi dört ay",
+     "m": "14"
+    },
+    {
+     "id": "vrhi-taahhut-k5",
+     "deste": "oran",
+     "on": "Altı ay ek süre için ne kadar ihracat aranır?",
+     "arka": "Taahhüdün yüzde ellisi",
+     "m": "14"
+    },
+    {
+     "id": "vrhi-taahhut-k6",
+     "deste": "sure",
+     "on": "Sahtecilikte belge yasağı?",
+     "arka": "Bir yıl",
+     "m": "19"
+    },
+    {
+     "id": "vrhi-taahhut-k7",
+     "deste": "makam",
+     "on": "Belgeli taahhüdü kim kapatır?",
+     "arka": "Merkez Bankasının ilgili şubesi",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Belgeden kapatmaya",
+    "adimlar": [
+     {
+      "ad": "Belge alınır",
+      "sure": "en çok 24 ay",
+      "ayrinti": "Taahhüt tutarı yazılır (m.8)."
+     },
+     {
+      "ad": "İş yapılır",
+      "sure": "",
+      "ayrinti": "İstisnalar kaydedilir (m.4)."
+     },
+     {
+      "ad": "Kapatma başvurusu",
+      "sure": "3 ay",
+      "ayrinti": "Belgeler elektronik ortamda sunulur (m.10)."
+     },
+     {
+      "ad": "Kapatma",
+      "sure": "",
+      "ayrinti": "Merkez Bankası kapatır, vergi dairesine bildirir (m.10)."
+     },
+     {
+      "ad": "İtiraz",
+      "sure": "60 gün",
+      "ayrinti": "Müeyyide varsa Bakanlığa yapılır (m.10)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Belgesiz kredi 24, transit 18, itiraz 60."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kredi biter, söz bitmez."
+    }
+   ],
+   "tuzak": [
+    "Yanlış işlem yapan kuruluşun görevlisi de asıl borçludan alınamayan tutardan sorumlu olabilir.",
+    "Mücbir sebepte belgesiz kredinin başvuru süresi üç ay değil, bir aydır."
+   ]
+  }
+ ]
+}

@@ -206,3 +206,33 @@ test('EMY: Sörf oranı, maktu tutarı, menşe dipnotunu ve belirsizliği ayrı 
   assert.equal(xlsx[4][i], '');
   assert.match(xlsx[6][i], /Doğrulanmadı/);
 });
+
+test('Excel sütun sırası ve gözetim eşiklerinin aktarımı', () => {
+  const gtip = '961380000011', tanim = 'Gazlı çakmak', yol = ['Çakmaklar', 'Cep çakmakları'];
+  const gozetim = {
+    tebligler: { A: { kiymet: 'CIF' }, B: {}, C: { tur: 'belge' }, D: { yururluk: '2026-12-29' } },
+    kurallar: [
+      [gtip, 'A', '1800', 'ton-brut', 'Örnek kapsam koşulu', 0, 0],
+      [gtip, 'B', '2.5', 'adet', '', 0, 0],
+      [gtip, 'C', null, null, '', 0, 0],
+      [gtip, 'D', '49', 'kg-brut', '', 0, 0],
+      ['961380000099', 'E', '999', 'adet', '', 0, 1],
+    ],
+  };
+  const satir = kaynak => ({ gtip, tanim, yol, ozet: satirOzeti(gtip, T, { ...v, gozetim: kaynak }) });
+  const [bas, dolu, bos, olasi, yuklenemedi] = tablo([
+    satir(gozetim), satir({ ...gozetim, kurallar: [] }), satir({ ...gozetim, kurallar: [gozetim.kurallar[4]] }), satir(null),
+  ]);
+  assert.deepEqual(bas, ['GTİP', 'Üst tanımlar', 'Eşyanın tanımı', 'Ürün güvenliği ve denetimi', 'Gözetim', 'GV', 'İGV', 'ÖTV', 'KDV',
+    ...ONLEMLER.filter(o => !['denetim', 'gozetim'].includes(o.id)).map(o => o.ad)]);
+  assert.deepEqual(dolu.slice(0, 3), ['9613.80.00.00.11', 'Çakmaklar › Cep çakmakları', 'Gazlı çakmak']);
+  assert.match(dolu[4], /A · Birim CIF eşiği: 1\.800 ABD \$\/ton \(brüt ağırlık\) · Örnek kapsam koşulu/);
+  assert.match(dolu[4], /B · Birim kıymet eşiği: 2,5 ABD \$\/adet/);
+  assert.match(dolu[4], /C · Gözetim belgesi \(kıymet eşiği yok\)/);
+  assert.match(dolu[4], /D .*49 ABD \$\/kg \(brüt ağırlık\).*henüz uygulanmaz/);
+  assert.doesNotMatch(dolu[4], /999/);
+  assert.equal(bos[4], '');
+  assert.equal(olasi[4], 'olası');
+  assert.equal(yuklenemedi[4], 'yüklenemedi');
+  assert.equal(dolu.length, bas.length);
+});

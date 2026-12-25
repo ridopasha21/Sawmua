@@ -1,0 +1,1500 @@
+{
+ "id": "muafiyet",
+ "ad": "4458 Sayılı Kanunun Bazı Maddelerinin Uygulanması Hakkında Karar (2009/15481)",
+ "kisa": "Muafiyet Kararı",
+ "belge": "20.5.200915481",
+ "aciklama": "Nihai kullanım, geçici ithalat, yolcu ve şahsi eşya muafiyetleri, teminat ve fazla çalışma.",
+ "konular": [
+  {
+   "id": "nihai",
+   "ad": "Nihai kullanım ve yurda gelmeden serbest dolaşım",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "amac": "Eşyanın kullanım amacına göre indirimli vergiden nasıl yararlandığını ve sorumluluğun kimde kaldığını bilmek.",
+   "anlatim": [
+    {
+     "b": "İki farklı kişi, iki farklı izin",
+     "m": [
+      "4",
+      "5",
+      "6"
+     ],
+     "p": [
+      "Nihai kullanım, bir eşyanın belli bir işte kullanılacağı için daha düşük vergiyle girmesidir. Devlet indirimi eşyaya değil kullanım amacına verir; bu yüzden eşya girdikten sonra da onu izler.",
+      "İzni alan kişi eşyayı kendisi amaca uygun kullanacak olabilir ya da kullanacak kişiye devretmek üzere getirebilir. Talep yazılıdır ve beyanname tescil edilmeden önce yapılır. Sonradan “aslında bu amaçla almıştım” demek yetmez.",
+      "Nihai kullanım vergisi normal vergiden düşük değilse bu yola gerek kalmaz; ortada korunacak bir indirim yoktur."
+     ],
+     "ornek": "Normal vergisi yüzde 6, nihai kullanım vergisi yüzde 2 olan eşyada indirim dört puandır. İki oran da yüzde 6 olsaydı nihai kullanım uygulanmazdı.",
+     "dikkat": "İzin talebi tescilden sonra değil, tescilden önce yapılır."
+    },
+    {
+     "b": "Teminat hangi parayı korur?",
+     "m": [
+      "4",
+      "7",
+      "12"
+     ],
+     "p": [
+      "Teminat, normalde ödenecek vergi ile nihai kullanım nedeniyle ödenen vergi arasındaki fark kadardır. İdare zaten tahsil ettiği tutarı yeniden güvenceye almaz; yalnız vazgeçtiği kısmı korur.",
+      "Eşya izindeki amaca süresinde verildiği anlaşılınca teminat çözülür. Çünkü indirimin şartı yerine gelmiştir."
+     ],
+     "ornek": "Vergi matrahı 200.000, normal oran yüzde 6, indirimli oran yüzde 2 olsun. Normal vergi 12.000, ödenen vergi 4.000 olur. Teminat aradaki 8.000 içindir."
+    },
+    {
+     "b": "Eşyayı izlemek: kayıt, denetim ve devir",
+     "m": [
+      "8",
+      "9",
+      "11"
+     ],
+     "p": [
+      "İzin sahibi eşyanın nereye gittiğini gösteren kayıt tutar ve bunu beş yıl saklar. Denetim iznini veren idarenin işidir; eşya başka ilde kullanılıyorsa oradaki en yakın yetkili idare devreye girer.",
+      "Eşya izinle devredilebilir. Devralan da aynı amaca bağlı kalır; devir, amaçtan kurtulma yolu değildir.",
+      "Eşya başka işte kullanılırsa alınmayan vergiler istenir, ceza hükümleri de ayrıca saklıdır."
+     ],
+     "ornek": "İzin Mersin'de alındı, eşya Konya'da kullanılıyor. Denetimi Mersin'den gelip yapmak şart değildir; kullanım yerine en yakın yetkili idare denetler.",
+     "dikkat": "Vergiyi ödemek cezayı kendiliğinden ortadan kaldırmaz."
+    },
+    {
+     "b": "Gemi ve uçak için 30 gün",
+     "m": [
+      "13",
+      "14",
+      "15"
+     ],
+     "p": [
+      "Gemi ve hava taşıtında özel bir akış vardır, çünkü bu araçlar gümrük sahasında bekletilen kutulu eşya gibi değildir. Gemide bildirimden, hava taşıtında uygunluk belgesinin tarihinden sonra otuz gün içinde işlem yapılır.",
+      "Gemide bağlama limanındaki idari kayıtlar, hava taşıtında ulaştırma tarafının uygun görüşü önem taşır. Bu araçlar için olağan özet beyan ve gümrüğe sunma adımları uygulanmaz."
+     ],
+     "ornek": "Hava taşıtının uygunluk belgesi 5 Mart tarihliyse otuz günlük süre 4 Nisan'da dolar."
+    }
+   ],
+   "temel": [
+    "Bazı eşya, belirli bir işte kullanılacaksa daha az vergi öder veya hiç ödemez. Buna nihai kullanım denir.",
+    "Bunun için önceden izin alınır. Aradaki vergi farkı teminata bağlanır.",
+    "Eşya söz verilen işte kullanılınca teminat geri verilir."
+   ],
+   "sinav": [
+    "İzin, beyannamenin tescilinden önce yazılı olarak istenir (m.6).",
+    "İzin iki kişiye verilebilir: eşyayı kendisi kullanacak ithalatçıya veya kullanacak firmaya devretmek için ithal edene (m.5).",
+    "Teminat, normal vergi ile indirimli vergi arasındaki farktır (m.7).",
+    "Kayıt ve belgeler beş yıl saklanır (m.8).",
+    "Gemi ve hava taşıtı, Türkiye’ye getirilmeden serbest dolaşıma girebilir (m.13, 14). Özet beyan ve gümrüğe sunma hükümleri uygulanmaz (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Nihai kullanım vergisi öteki hâllerdeki vergiden düşük değilse bu hükümler uygulanmaz. Sökülecek gemiler bunun dışındadır."
+    },
+    {
+     "m": "8",
+     "p": "Kural olarak denetleyen, izni veren gümrük idaresidir. Eşya başka ilde kullanılacaksa oraya en yakın yetkili idare denetler."
+    },
+    {
+     "m": "13",
+     "p": "Gemide bayrak şahadetnamesi tarihinden itibaren en geç bir yıl içinde sicile başvurulur. Bildirimden sonra işlem otuz günde biter."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Gemi ve hava taşıtı",
+     "basliklar": [
+      "Konu",
+      "Gemi",
+      "Hava taşıtı"
+     ],
+     "satirlar": [
+      [
+       "Aranan belge",
+       "Bayrak Şahadetnamesi",
+       "Teknik Uygunluk Belgesi"
+      ],
+      [
+       "İşlemin süresi",
+       "Sicil bildiriminden sonra 30 gün",
+       "Belge tarihinden itibaren 30 gün"
+      ],
+      [
+       "Uygun görüş",
+       "Aranmaz",
+       "Ulaştırma Bakanlığı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "beyannamenin tescil tarihinden önce yazılı olarak talepte bulunmaları gerekir",
+     "anlam": "İznin zamanı."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "arasındaki fark, teminata bağlanır",
+     "anlam": "Teminatın konusu."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "kayıtları beş yıl süre ile tutmak",
+     "anlam": "Saklama süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "muafiyet-nihai-k1",
+     "deste": "sure",
+     "on": "Nihai kullanım kayıtları kaç yıl tutulur?",
+     "arka": "5 yıl",
+     "m": "8"
+    },
+    {
+     "id": "muafiyet-nihai-k2",
+     "deste": "sure",
+     "on": "Gemide sicile başvuru süresi?",
+     "arka": "Şahadetnameden itibaren en geç 1 yıl",
+     "m": "13"
+    },
+    {
+     "id": "muafiyet-nihai-k3",
+     "deste": "kavram",
+     "on": "Teminata bağlanan tutar nedir?",
+     "arka": "Normal vergi ile indirimli vergi arasındaki fark",
+     "m": "7"
+    },
+    {
+     "id": "muafiyet-nihai-k4",
+     "deste": "makam",
+     "on": "Hava taşıtına Teknik Uygunluk Belgesini kim verir?",
+     "arka": "Sivil Havacılık Genel Müdürlüğü",
+     "m": "14"
+    },
+    {
+     "id": "muafiyet-nihai-k5",
+     "deste": "kavram",
+     "on": "İzin ne zaman istenir?",
+     "arka": "Beyannamenin tescilinden önce",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Nihai kullanımın yolu",
+    "adimlar": [
+     {
+      "ad": "İzin talebi",
+      "sure": "Tescilden önce",
+      "ayrinti": "Yazılı başvuru yapılır (m.6)."
+     },
+     {
+      "ad": "Teminat",
+      "sure": "İthalatta",
+      "ayrinti": "Vergi farkı teminata bağlanır (m.7)."
+     },
+     {
+      "ad": "Kullanım ve denetim",
+      "sure": "Kayıt 5 yıl",
+      "ayrinti": "Eşya söz verilen işte kullanılır (m.8)."
+     },
+     {
+      "ad": "Teminatın iadesi",
+      "sure": "Sonunda",
+      "ayrinti": "Doğru kullanım saptanınca geri verilir (m.12)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "hikâye",
+     "metin": "İndirimli bilet alan yolcu düşün: bileti önceden alırsın, fark için depozito bırakırsın, doğru koltuğa oturunca depozitonu alırsın."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Gemi: 1 yıl sicil, 30 gün işlem."
+    }
+   ],
+   "tuzak": [
+    "Teminat verginin tamamı değil, farkıdır.",
+    "İzin tescilden sonra istenmez.",
+    "Eşya izinle başka bir izin sahibine devredilebilir."
+   ]
+  },
+  {
+   "id": "gecici",
+   "ad": "Geçici ithalat: taşıt, eşya ve süreler",
+   "dk": 45,
+   "maddeler": [
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "23",
+    "27",
+    "34",
+    "35",
+    "36",
+    "37",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "amac": "Tam muafiyetle geçici ithalatın koşullarını, sürelerini ve teminatını bilmek.",
+   "anlatim": [
+    {
+     "b": "Yabancı plakalı aracın üç şartı",
+     "m": [
+      "16",
+      "17",
+      "18"
+     ],
+     "p": [
+      "Vergisiz geçici girişte ana düşünce basittir: araç da kullanan da yurt dışına bağlıdır, araç bir süre sonra çıkacaktır. Bu yüzden aracın yurt dışında yerleşik bir kişi adına kayıtlı olması ve yurt dışında yerleşik kişilerce kullanılması aranır. Ticari taşıtta bir de sınır aşan taşıma şartı vardır.",
+      "Türkiye'de yerleşik kişinin direksiyona geçmesi istisnadır. Acil durum ya da araç sahibinin araçta bulunması gibi haller dar yorumlanır. Sahibin izniyle kullanımda da süreklilik olmaz ve sahibin Türkiye'de bulunması gerekir."
+     ],
+     "ornek": "Almanya'da yaşayan kişi aracıyla geldi, sonra uçakla geri döndü. Türkiye'de yaşayan kardeşi “izni var” diyerek aracı kullanamaz; sahibi artık burada değildir.",
+     "dikkat": "Sahibin yazılı izni tek başına yetmez."
+    },
+    {
+     "b": "Hangi araç ne kadar kalır?",
+     "m": [
+      "19",
+      "20",
+      "44"
+     ],
+     "p": [
+      "Süreyi ezberlerken aracın ne işe yaradığını düşün. Ticari taşıt taşıma işini bitirecek kadar kalır. Öğrencinin aracı öğrenim, görevlinin aracı görev süresine bağlanır. Yurt dışından emekli olan için iki yıl öngörülür.",
+      "Kişisel taşıtlarda karada yirmi dört ay, havada altı ay, denizde ve iç suda on sekiz ay vardır. Demiryolu taşıtı için süre on iki aydır.",
+      "Genel üst sınır da yirmi dört aydır; uzatma hükümleri ayrıca değerlendirilir."
+     ],
+     "ornek": "Aynı kişi kişisel uçağıyla ve yatıyla geldi. Uçak altı ay, yat on sekiz ay kalabilir; Turizmi Teşvik Kanunu kapsamındaki deniz taşıtlarında ise o Kanundaki süreler uygulanır.",
+     "dikkat": "Hava altı, deniz on sekiz aydır; ikisi sık karıştırılır."
+    },
+    {
+     "b": "Konteyner neden kolay girer?",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Konteyner sürekli sınır geçen bir taşıma kabıdır. Her girişte ağır işlem istenirse ticaret durur. Bu yüzden üzerinde sahibini, numarasını ve ağırlığını gösteren işaretler aranır, takip bunlarla yapılır.",
+      "İçerideki kullanım sınırlıdır. Konteyner yurt dışına çıkmadan önce dahili taşımada bir kez kullanılabilir. Amaç boş dönüşü azaltmaktır, konteyneri iç piyasada çalıştırmak değildir."
+     ],
+     "ornek": "İzmir'de boşalan konteyner Ankara'ya bir yük taşıyıp çıkış yoluna girebilir. Ardından ikinci bir iç taşıma daha yapması bu kolaylığa uymaz."
+    },
+    {
+     "b": "Sergi, numune, üretim aracı: hepsinin süresi ayrı",
+     "m": [
+      "34",
+      "35",
+      "36",
+      "37",
+      "39"
+     ],
+     "p": [
+      "Sergilenecek eşya, numune, üretimde kullanılacak kalıp ve yedek üretim aracı ayrı başlıklarda düzenlenir. Yedek üretim aracı, asıl makine gelene ya da onarılana kadar işi yürütür; bu yüzden süresi altı aydır. Alıcının inceleyip karar vereceği eşyada süre iki aydır.",
+      "Özel kalıp ve aletlerde üretimin büyük kısmının yurt dışına gitmesi beklenir; oran yüzde yetmiş beştir. Eşya bedelsiz verilmiş özel aletse üretimin tamamının ihracı aranır."
+     ],
+     "ornek": "Kalıpla 1.000 parça üretilecek. En az 750 parçanın ihracı gerekir. Yurt dışındaki müşterinin bedelsiz verdiği özel aletle üretimde ise 1.000 parçanın tamamı ihraç edilir.",
+     "dikkat": "Yedek üretim aracı altı ay, inceleme için gelen eşya iki aydır."
+    },
+    {
+     "b": "Kısmi muafiyet: her ay yüzde üç",
+     "m": [
+      "40",
+      "41",
+      "42"
+     ],
+     "p": [
+      "Eşya tam muafiyet hallerine girmiyorsa kısmi muafiyet düşünülebilir. Bu yolda eşyanın serbest dolaşıma girseydi ödeyeceği verginin yüzde üçü her ay için alınır. Mantık kiraya benzer: burada yararlandığın süre kadar ödersin.",
+      "Teminat, alınan bu kısmın dışında kalan vergi için verilir.",
+      "Tüketilecek eşya, ayniyeti belirlenemeyen eşya ve ekonomiye zarar verecek eşya kısmi muafiyetten de yararlanamaz. Geri çıkacağı bilinmeyen eşyaya geçici denemez."
+     ],
+     "ornek": "Tam vergi 100.000 ve eşya 5 ay kalacak. Alınacak tutar 100.000 × 0,03 × 5 = 15.000 olur; güvenceye alınacak kısım 85.000'dir.",
+     "dikkat": "Yüzde üç eşyanın kıymetinin değil, verginin yüzde üçüdür."
+    },
+    {
+     "b": "Geçici gelen eşya kimseye verilmez",
+     "m": [
+      "43"
+     ],
+     "p": [
+      "Geçici ithal eşya kiraya verilemez, ödünç bırakılamaz, satılamaz. Bunlardan biri yapılırsa eşya artık ülkede ekonomik hayata karışmış olur ve muafiyetin nedeni kalkar.",
+      "Ticari hava taşıtının kiralanması ayrı tutulmuştur. Burada bile izin sahibinin gümrüğe karşı sorumluluğu sürer."
+     ],
+     "ornek": "Yabancı plakalı araçla gelen kişi aracını iki haftalığına komşusuna kiralarsa sürenin dolmamış olması ihlali ortadan kaldırmaz."
+    }
+   ],
+   "temel": [
+    "Geçici ithalat, yabancı eşyanın bir süre kullanılıp geri götürülmesidir.",
+    "Taşıt kural olarak yurt dışında yerleşik kişinin olmalı ve onun tarafından kullanılmalıdır.",
+    "Eşya bu sürede satılamaz, kiralanamaz, ödünç verilemez."
+   ],
+   "sinav": [
+    "Kişisel kara taşıtı yirmi dört ay, kişisel hava taşıtı altı ay, kişisel deniz taşıtı on sekiz ay kalabilir (m.20).",
+    "Demiryolu taşıtı on iki ay kalabilir (m.20).",
+    "Süre belirlenmemişse Müsteşarlık belirler; uzatma dışında yirmi dört ayı geçemez (m.44).",
+    "Yasak, tüketilebilir ve ayniyeti saptanamayan eşya rejimden yararlanamaz (m.40).",
+    "Kısmi muafiyette her ay için alınan yüzde üçün dışında kalan vergi teminata bağlanır (m.42).",
+    "Önemli ekonomik etkisi olmayan eşyaya bir kez ve en çok üç ay izin verilir; süre uzatılmaz (m.39)."
+   ],
+   "analiz": [
+    {
+     "m": "17",
+     "p": "Yurtta yerleşik kişi acil durumda, araç sahibi de araçtaysa kişisel kara taşıtını kullanabilir."
+    },
+    {
+     "m": "19",
+     "p": "Yerleşim yerini yurt dışına taşıyacak kişinin getirdiği taşıt en fazla üç ay içinde çıkarılır."
+    },
+    {
+     "m": "43",
+     "p": "Ticari hava taşıtı izin süresi içinde başka hava yolu şirketine kiralanabilir. İhlalde yine izin sahibi sorumludur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Eşya",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Kişisel kara taşıtı",
+       "24 ay",
+       "20"
+      ],
+      [
+       "Binek ve yük hayvanı",
+       "6 ay",
+       "20"
+      ],
+      [
+       "Demiryolu taşıtı",
+       "12 ay",
+       "20"
+      ],
+      [
+       "Kişisel hava taşıtı",
+       "6 ay",
+       "20"
+      ],
+      [
+       "Kişisel deniz taşıtı",
+       "18 ay",
+       "20"
+      ],
+      [
+       "Üretim aracı ve parçası",
+       "6 ay",
+       "36"
+      ],
+      [
+       "İnceleyip satın alma",
+       "2 ay",
+       "37"
+      ],
+      [
+       "Ekonomik etkisi olmayan eşya",
+       "3 ay",
+       "39"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "40",
+     "f": "1",
+     "alinti": "Ayniyet tespitinin yapılması mümkün olmayan eşya",
+     "anlam": "Rejim dışı."
+    },
+    {
+     "m": "43",
+     "f": "1",
+     "alinti": "kiralanamaz, ödünç verilemez, bir başkasının kullanımına bırakılamaz ve satılamaz",
+     "anlam": "Yapılamayacaklar."
+    },
+    {
+     "m": "39",
+     "f": "1",
+     "alinti": "hiçbir koşulda üç ayı geçemez",
+     "anlam": "Uzatılamayan süre."
+    },
+    {
+     "m": "42",
+     "f": "1",
+     "alinti": "% 3’ü dışında kalan tutar için teminat aranır",
+     "anlam": "Kısmi muafiyette teminat."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "muafiyet-gecici-k1",
+     "deste": "sure",
+     "on": "Kişisel kara taşıtı ne kadar kalır?",
+     "arka": "24 ay",
+     "m": "20"
+    },
+    {
+     "id": "muafiyet-gecici-k2",
+     "deste": "sure",
+     "on": "Kişisel hava taşıtı ne kadar kalır?",
+     "arka": "6 ay",
+     "m": "20"
+    },
+    {
+     "id": "muafiyet-gecici-k3",
+     "deste": "sure",
+     "on": "Kişisel deniz taşıtı ne kadar kalır?",
+     "arka": "18 ay",
+     "m": "20"
+    },
+    {
+     "id": "muafiyet-gecici-k4",
+     "deste": "sure",
+     "on": "Demiryolu taşıtı ne kadar kalır?",
+     "arka": "12 ay",
+     "m": "20"
+    },
+    {
+     "id": "muafiyet-gecici-k5",
+     "deste": "sure",
+     "on": "Müşteri incelemesi için gelen eşya ne kadar kalır?",
+     "arka": "2 ay",
+     "m": "37"
+    },
+    {
+     "id": "muafiyet-gecici-k6",
+     "deste": "oran",
+     "on": "Özel araçla üretilen ürünün en az ne kadarı ihraç edilir?",
+     "arka": "%75’i",
+     "m": "34"
+    },
+    {
+     "id": "muafiyet-gecici-k7",
+     "deste": "oran",
+     "on": "Kısmi muafiyette her ay alınan oran?",
+     "arka": "%3",
+     "m": "42"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Ne kadar kalabilir?",
+    "olaylar": [
+     {
+      "sure": "2 ay",
+      "ad": "İncelenip satın alınacak eşya",
+      "ayrinti": "Alıcı inceler, sonra karar verir (m.37)."
+     },
+     {
+      "sure": "3 ay",
+      "ad": "Ekonomik etkisi olmayan eşya",
+      "ayrinti": "Bir defa, uzatma yok (m.39)."
+     },
+     {
+      "sure": "6 ay",
+      "ad": "Hava taşıtı, üretim aracı",
+      "ayrinti": "Kişisel hava taşıtı (m.20), üretim aracı ve parçası (m.36)."
+     },
+     {
+      "sure": "12 ay",
+      "ad": "Demiryolu taşıtı",
+      "ayrinti": "m.20"
+     },
+     {
+      "sure": "18 ay",
+      "ad": "Kişisel deniz taşıtı",
+      "ayrinti": "Turizmi Teşvik Kanunu kapsamı ayrı (m.20)."
+     },
+     {
+      "sure": "24 ay",
+      "ad": "Kişisel kara taşıtı",
+      "ayrinti": "Genel üst sınır da 24 aydır (m.20, 44)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Hava 6, ray 12, deniz 18, kara 24: her basamakta altı ay artar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Uçak hızlıdır, çabuk gider: 6 ay. Araba yavaştır, uzun kalır: 24 ay."
+    }
+   ],
+   "tuzak": [
+    "Konteyner içeride yalnız bir kez dahili trafikte kullanılır (m.23).",
+    "Numune gösteriden başka işte kullanılamaz (m.35).",
+    "Kısmi muafiyet, yasak eşyayı kurtarmaz (m.40)."
+   ]
+  },
+  {
+   "id": "sahsi",
+   "ad": "Yerleşim nakli, evlilik, miras ve öğrenci muafiyetleri",
+   "dk": 40,
+   "maddeler": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "107"
+   ],
+   "amac": "Gerçek kişilerin muafiyetlerini koşul ve süreleriyle ayırt etmek.",
+   "anlatim": [
+    {
+     "b": "Yerleşmek için gelenin dört testi",
+     "m": [
+      "46",
+      "47",
+      "48"
+     ],
+     "p": [
+      "Ev eşyası ve kişisel eşya için önce kişiye bak: yurt dışında en az yirmi dört ay yerleşik olmuş mu? Sonra eşyaya, zamana ve kullanım niyetine geç. Araçta ek olarak en geç son girişten altı ay önce kişi adına kayıt ve yaş şartı aranır.",
+      "Yılda altı aydan az Türkiye'de bulunmak yurt dışında yerleşmeyi bozmaz. Fakat burada geçen bu günler yirmi dört aya katılmaz. Bir şeyin süreyi kesmemesi ile süreye sayılması aynı değildir.",
+      "Evlilikle Türk vatandaşı olan bu yoldan yararlanamaz. Bazı kamu görevlilerinde ve vatandaşlığa geçenlerde ise yirmi dört ay aranmaz."
+     ],
+     "ornek": "Kişi 26 ay önce yurt dışına yerleşti, bu dönemde toplam 3 ay Türkiye'de kaldı. Yerleşme bozulmaz, ama sayılacak süre 23 aydır; bir ay eksiktir.",
+     "dikkat": "“Bozmaz” sözünü “sayılır” diye okuma."
+    },
+    {
+     "b": "Araçta yaş ve kayıt hesabı",
+     "m": [
+      "47"
+     ],
+     "p": [
+      "Araç, model yılı da dahil edilerek en çok üç yaşında olabilir. Burada bakılan an kişinin döndüğü yıl değil, aracın adına kaydedildiği yıldır. Kanun koyucu eski aracı ucuz yoldan içeri sokma niyetini kayıt anında arar.",
+      "Aile bir ünite sayılır ve bir aile için bir araç düşünülür. İşlem altı ay içinde yapılır, ticari araç kapsam dışıdır. Aynı kolaylığa yeniden başvurmak için beş yıl geçmesi gerekir."
+     ],
+     "ornek": "2024 model araç 2026'da kişi adına kaydedilmişse yıllar 2024, 2025 ve 2026 diye sayılır: üç yaş. Aynı araç 2027'de kaydedilseydi dört yaşında olurdu.",
+     "dikkat": "Model yılı da sayıya girer; farkı alıp bırakma."
+    },
+    {
+     "b": "Çeyiz ve düğün hediyesi",
+     "m": [
+      "50",
+      "52"
+     ],
+     "p": [
+      "Evlenip Türkiye'ye yerleşecek kişinin yurt dışında en az on iki ay yaşamış olması aranır. Yerleşmek için gelenin yirmi dört ayıyla karıştırma.",
+      "Eşya evlenmeden iki ay önce ya da evlendikten sonraki dört ay içinde gelebilir. Önce gelirse evlilik henüz gerçekleşmediği için teminat istenir. Eşyanın parça parça gelmesi mümkündür.",
+      "Düğün hediyelerinde ayrı bir kıymet sınırı uygulanır; çeyizin kendisiyle hediyeyi aynı satırda değerlendirme."
+     ],
+     "ornek": "Düğün 20 Haziran'da ise çeyiz 20 Nisan'dan başlayarak ve 20 Ekim'e kadar getirilebilir. Nisan'da gelen parti için teminat verilir.",
+     "dikkat": "Yerleşmede 24 ay, evlenmede 12 aydır."
+    },
+    {
+     "b": "Miras kalan eşya",
+     "m": [
+      "53",
+      "54"
+     ],
+     "p": [
+      "Mirasta eşya, ölen kişiden geldiği için mirasçının yurt dışında oturması aranmaz; bakılan şey ölenin mülkiyetidir. Araç ölümden en az altı ay önce ölenin adına kayıtlı olmalı ve yaş şartını taşımalıdır.",
+      "Ticari araç ve işletmeye ait stok gibi şeyler miras kalsa bile kişisel eşya sayılmaz. Mirasçılığı gösteren belgenin tarihinden başlayarak yirmi dört ay içinde işlem yapılır."
+     ],
+     "ornek": "Mirasçılık belgesi 10 Mart 2026 tarihliyse yirmi dört aylık süre 10 Mart 2028'de dolar.",
+     "dikkat": "Süre ölüm gününden değil, mirasçılık belgesinden başlar."
+    },
+    {
+     "b": "Öğrencinin eşyası ve ikinci konut",
+     "m": [
+      "55",
+      "57"
+     ],
+     "p": [
+      "Öğrenci eğitim için gereken eşyayı yılda birden çok kez getirebilir; ev eşyasında hak bir defadır. Kitap ve ders aracı eğitim sürdükçe yenilenir, oda bir kez döşenir.",
+      "İkinci konut eşyasında kişi yurt dışında en az yirmi dört ay yerleşik olmalı, konutun sahibi ya da en az bir yıllık kiracısı olmalıdır. Eşya önceden kullanılmış olur ve bir konut için bir kez yararlanılır."
+     ],
+     "ornek": "Kişi Antalya'daki evini dokuz aylığına kiralamışsa bir yıllık kira şartı yoktur. Bu durumda eşya teminatlı geçici ithalat yoluyla değerlendirilir."
+    },
+    {
+     "b": "Eşya geldi, iş bitti mi?",
+     "m": [
+      "49",
+      "56",
+      "107"
+     ],
+     "p": [
+      "Kişisel eşya kişiyle birlikte, ondan önce ya da girişten sonraki altı ay içinde gelebilir. Mesleki malzeme kapsam dışıdır; elde taşınan mesleki aletler ayrı tutulur.",
+      "Muaf giren eşya bir yıl boyunca satılamaz, kiralanamaz, ödünç ya da rehin verilemez. İdare bu sürede muafiyetin kişisel ihtiyaç için kullanıldığını izler."
+     ],
+     "ornek": "15 Mayıs'ta muaf giren televizyon ertesi yılın 1 Nisan'ında satılırsa bir yıl dolmamıştır; alınmayan vergiler gündeme gelir.",
+     "dikkat": "Olağan eşyada bir yıl, engelli eşyası ve araçlarda daha uzun süreler vardır."
+    }
+   ],
+   "temel": [
+    "Yurt dışından Türkiye’ye kesin dönen kişi, kullanılmış aracını ve ev eşyasını vergisiz getirebilir.",
+    "Evlilik, miras ve öğrencilik için de ayrı muafiyetler vardır.",
+    "Her birinin süresi farklıdır; sınavda en çok bu süreler sorulur."
+   ],
+   "sinav": [
+    "Araç ve ev eşyası için yurt dışında en az yirmi dört ay ikamet gerekir. Görevden dönen kamu görevlisi ve Türk vatandaşlığına geçen kişide bu aranmaz (m.46, 48).",
+    "Araç, son girişten en az altı ay önce kişinin adına kayıtlı ve üç yıldan eski olmamalıdır (m.47).",
+    "Aynı kişi araç muafiyetinden yeniden ancak beş yıl sonra yararlanabilir (m.47).",
+    "Çeyiz: evlilikten iki ay önce, dört ay sonra (m.52). Hediye başına 430, toplam 3.000 Avro (m.50).",
+    "Miras: veraset ilamından itibaren yirmi dört ay (m.54).",
+    "Bu eşya bir yıl boyunca izinsiz devredilemez (m.107)."
+   ],
+   "analiz": [
+    {
+     "m": "46",
+     "p": "Evlilik yoluyla Türk vatandaşlığına geçen kişi araç muafiyetinden yararlanamaz."
+    },
+    {
+     "m": "52",
+     "p": "Eşya evlenmeden önce getirilirse vergiler kadar teminat aranır."
+    },
+    {
+     "m": "57",
+     "p": "Yurt dışında yerleşik kişi, Türkiye’deki evi için ev eşyası muafiyetini bir kez kullanır. Ev kendisinin olmalı veya en az bir yıllığına kiralanmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Muafiyet",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Araç, yerleşim nakli",
+       "Girişten itibaren 6 ay",
+       "47"
+      ],
+      [
+       "Ev eşyası, yerleşim nakli",
+       "Beraberinde, önce veya 6 ay içinde",
+       "49"
+      ],
+      [
+       "Çeyiz ve hediye",
+       "2 ay önce, 4 ay sonra",
+       "52"
+      ],
+      [
+       "Miras",
+       "İlamdan itibaren 24 ay",
+       "54"
+      ],
+      [
+       "Yurttan çıkarılan ev eşyası",
+       "Dönüşten itibaren 6 ay",
+       "56"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "47",
+     "f": "2",
+     "alinti": "aile ünitesine tanınır",
+     "anlam": "Kişi başına değil."
+    },
+    {
+     "m": "50",
+     "f": "2",
+     "alinti": "her bir hediyenin kıymeti 430 Avro ve toplam hediye kıymeti 3.000 Avro",
+     "anlam": "Hediye sınırı."
+    },
+    {
+     "m": "52",
+     "f": "1",
+     "alinti": "evlilik akdinden iki ay önce veya dört ay sonraki süreler içerisinde",
+     "anlam": "Çeyiz süresi."
+    },
+    {
+     "m": "54",
+     "f": "1",
+     "alinti": "veraset ilamı tarihinden itibaren yirmidört ay içinde",
+     "anlam": "Miras süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "muafiyet-sahsi-k1",
+     "deste": "sure",
+     "on": "Araç muafiyeti için yurt dışı ikameti?",
+     "arka": "En az 24 ay",
+     "m": "46"
+    },
+    {
+     "id": "muafiyet-sahsi-k2",
+     "deste": "sure",
+     "on": "Araç kaç yıldan eski olamaz?",
+     "arka": "3 yıl",
+     "m": "47"
+    },
+    {
+     "id": "muafiyet-sahsi-k3",
+     "deste": "sure",
+     "on": "Araç muafiyeti ne zaman yenilenir?",
+     "arka": "5 yıl sonra",
+     "m": "47"
+    },
+    {
+     "id": "muafiyet-sahsi-k4",
+     "deste": "sure",
+     "on": "Çeyiz evlilikten ne kadar sonra gelebilir?",
+     "arka": "4 ay",
+     "m": "52"
+    },
+    {
+     "id": "muafiyet-sahsi-k5",
+     "deste": "sayi",
+     "on": "Evlilik hediyesinde toplam sınır?",
+     "arka": "3.000 Avro",
+     "m": "50"
+    },
+    {
+     "id": "muafiyet-sahsi-k6",
+     "deste": "sure",
+     "on": "Miras eşyası ne kadar sürede getirilir?",
+     "arka": "24 ay",
+     "m": "54"
+    },
+    {
+     "id": "muafiyet-sahsi-k7",
+     "deste": "kavram",
+     "on": "Muafiyet kime tanınır?",
+     "arka": "Aile ünitesine",
+     "m": "47"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Araç muafiyeti var mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Kişi kim?",
+      "secenek": [
+       [
+        "Yurt dışından kesin dönen",
+        "b"
+       ],
+       [
+        "Görevi biten kamu görevlisi",
+        "c"
+       ],
+       [
+        "Evlilikle vatandaş olan",
+        "h"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "En az 24 ay yurt dışında yaşadı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "h"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Araç en az 6 ay önce adına kayıtlı ve 3 yıldan eski değil mi?",
+      "secenek": [
+       [
+        "Evet",
+        "e"
+       ],
+       [
+        "Hayır",
+        "h"
+       ]
+      ]
+     },
+     "e": {
+      "sonuc": "Muafiyet için girişten itibaren 6 ay içinde beyanda bulunur.",
+      "m": "47"
+     },
+     "h": {
+      "sonuc": "Araç muafiyeti uygulanmaz.",
+      "m": "46"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "hikâye",
+     "metin": "Düğün: çeyiz iki ay önceden yola çıkar, geç kalan sandık dört ay beklenir."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Araç: 24 ay otur, 6 ay sahip ol, 3 yaşı geçme, 5 yıl bekle."
+    }
+   ],
+   "tuzak": [
+    "Muafiyet kişi başına değil, aile ünitesinedir.",
+    "Ticari araç bu muafiyetle getirilemez.",
+    "Çeyizde yirmi dört değil, on iki ay yurt dışında bulunma aranır."
+   ]
+  },
+  {
+   "id": "yolcu",
+   "ad": "Yolcu, posta, kargo ve depodaki yakıt",
+   "dk": 45,
+   "maddeler": [
+    "45",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "95",
+    "96",
+    "107",
+    "109"
+   ],
+   "amac": "Yolcu eşyası sınırlarını, tek ve maktu vergi oranlarını ve standart depo miktarlarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Bavulu üç sepete ayır",
+     "m": [
+      "58",
+      "59",
+      "61"
+     ],
+     "p": [
+      "Yolcu eşyasında önce kişisel eşya listesine bak. Listede olan eşya listedeki miktar kadar muaftır. Listede olmayan eşya hediyelik sayılabiliyorsa kıymet sınırına bakılır. Ticari miktar ya da nitelik varsa bu kolaylıktan çıkılır.",
+      "Hediyelikte yetişkin için 430 Avro, on beş yaşından küçük için 150 Avro sınırı vardır. Sınır kişi başınadır; bir eşyanın kıymeti kişiler arasında bölünmez.",
+      "Kara sınır kapısından ayda en çok on giriş hakkı dikkate alınır. Transit yolcu bu muafiyetin dışındadır."
+     ],
+     "ornek": "Anne, baba ve 10 yaşındaki çocuk ayrı ayrı hediyelik getirdi. Sınırlar 430, 430 ve 150 Avro'dur. 900 Avro'luk tek saat için üç hak toplanamaz.",
+     "dikkat": "Hediyelik hakkında yaş sınırı 15, alkol ve tütünde 18'dir."
+    },
+    {
+     "b": "Alkol ve tütünde yaş",
+     "m": [
+      "60",
+      "109"
+     ],
+     "p": [
+      "On sekiz yaşından küçük yolcu alkol ve tütün muafiyetinden yararlanamaz. Aile büyüğünün yanında olması sonucu değiştirmez; hak kişinin kendisine bağlıdır.",
+      "Listede miktarı aşan alkol ve tütün, öbür eşya gibi vergisi ödenip alınacak sıradan bir fazlalık değildir. Bu ürünlerin kendi kuralına bakılır."
+     ],
+     "ornek": "İki yetişkin ve 17 yaşında bir genç birlikte geldi. Aile için üç değil, iki kişilik tütün hakkı hesaplanır."
+    },
+    {
+     "b": "Tek ve maktu vergi nasıl hesaplanır?",
+     "m": [
+      "62",
+      "63"
+     ],
+     "p": [
+      "Maktu vergi, küçük kıymetli ve ticari olmayan eşyada bütün vergileri ayrı ayrı hesaplamak yerine tek oran uygular. Posta ve hızlı kargoda gerçek kişiye gelen eşya için bu yol çok dardır: sağlık raporu ya da reçeteyle gelen ilaç ve takviye edici gıda ile kişisel kullanıma ait kitap ve benzeri basılı yayın.",
+      "Oran eşyanın geldiği yere göre değişir: doğrudan Avrupa Birliği'nden gelirse yüzde 30, öbür ülkelerden gelirse yüzde 60. ÖTV'nin (IV) sayılı listesindeki eşyada yüzde 20 daha eklenir. Kitap ve benzeri basılı yayında oran sıfırdır.",
+      "Yolcunun yanında getirdiği, sınırı aşan ama 1.500 Avro'yu geçmeyen ticari olmayan eşyada yalnız aşan kısım vergilenir."
+     ],
+     "ornek": "Yolcu Avrupa Birliği'nden 630 Avro'luk hediyelik getirdi. Muaf kısım 430, aşan kısım 200 Avro'dur. Yüzde 30 oranla vergi 60 Avro karşılığıdır.",
+     "dikkat": "Vergi 630'un değil, aşan 200 Avro'nun üzerinden alınır."
+    },
+    {
+     "b": "Kıymeti kim belirler?",
+     "m": [
+      "63"
+     ],
+     "p": [
+      "Fatura ya da benzeri belge varsa kıymet oradan okunur. Belge yoksa ya da gösterilen değer inandırıcı değilse idare kıymeti belirler. Bu yetki rastgele rakam yazma yetkisi değildir; benzer eşyaya bakılır.",
+      "Tek başına 1.500 Avro'yu aşan eşya maktu vergi kolaylığından çıkar, olağan vergilere tabi olur. Posta eşyasında taşıma gideri de kıymete eklenir."
+     ],
+     "ornek": "Posta gönderisinde eşya 1.000 Avro, taşıma 40 Avro ise hesap 1.040 Avro üzerinden yürür."
+    },
+    {
+     "b": "Mağazadan aldım, dışarıdan da getirdim",
+     "m": [
+      "64"
+     ],
+     "p": [
+      "Giriş kapısındaki gümrüksüz satış mağazası ayrı bir ikinci hak vermez. Aynı cins eşyada hak ya yurt dışından getirilenle ya da mağazadan alınanla kullanılır.",
+      "Muayenede yolcunun yalnız bavuluna değil, mağaza poşetine ve satış belgesine de bakmanın nedeni budur."
+     ],
+     "ornek": "Yolcu yurt dışından sigara hakkını doldurarak geldi. Varışta mağazadan yeniden sigara alırsa bu ikinci alım için aynı muafiyeti kullanamaz.",
+     "dikkat": "İki ayrı yer, iki ayrı hak demek değildir."
+    },
+    {
+     "b": "Depodaki yakıt ve kilometre",
+     "m": [
+      "95",
+      "96",
+      "107"
+     ],
+     "p": [
+      "Araç deposundaki yakıtın muaf olması, aracın yoluna devam edebilmesi içindir; akaryakıt ticareti için değildir. Bu yüzden çekici, kamyon, tanker ve otobüste litre sınırı; otomobilde ve hususi minibüs ile kamyonette ayda dört kullanım sınırı vardır. Avrupa Birliği ülkelerinden giriş yapanlarda bu sayı sınırı aranmaz.",
+      "Bir sonraki girişte kilometre de karşılaştırılır. Muaf yakıtla gidilmesi gereken yol gidilmemişse eksik mesafeye düşen yakıtın vergisi istenir. Yakıt başka araca aktarılamaz, depolanamaz ve satılamaz."
+     ],
+     "ornek": "Depo sınırı 550 litre olan çekici 600 litreyle geldi. Muaf kısmı aşan miktar 50 litredir; bu 50 litre için litre başına ÖTV'nin yüzde 50 fazlası alınır.",
+     "dikkat": "Portatif yedek bidonda sınır ayrıdır: on litre."
+    }
+   ],
+   "temel": [
+    "Yolcu, kişisel eşyasını ve belirli değere kadar hediyelik eşyayı vergisiz getirir.",
+    "Sınır aşılırsa yalnız aşan kısım için tek bir oranla vergi alınır.",
+    "Aracın kendi deposundaki yakıt da belirli miktara kadar vergisizdir."
+   ],
+   "sinav": [
+    "Hediyelik eşya: 430 Avro; on beş yaşından küçükte 150 Avro (m.61).",
+    "Tütün ve alkol muafiyeti on sekiz yaşından büyüklere uygulanır (m.60).",
+    "Oran: AB’den doğrudan gelen %30, öteki ülkeler %60, ÖTV (IV) sayılı liste için ayrıca %20 (m.62).",
+    "Tek başına 1.500 Avro’yu aşan eşyada normal ithalat vergileri uygulanır (m.63).",
+    "Kara kapısında yolcu muafiyeti ayda en fazla on kez kullanılır (m.59).",
+    "Depo: TIR çekicisi 550, 15 tona kadar kamyon 300, 15 ton üzeri 400, otobüs 300 litre (m.96)."
+   ],
+   "analiz": [
+    {
+     "m": "45",
+     "p": "Postayla gelen kişisel kitap ve basılı yayında sınır gönderi başına 150 Avro’dur."
+    },
+    {
+     "m": "62",
+     "p": "Postayla ilaç getirmek için sağlık kuruluşu raporu veya doktor reçetesi gerekir."
+    },
+    {
+     "m": "96",
+     "p": "AB’den gelenler dışında otomobilin yakıt muafiyeti ayda en fazla dört kez kullanılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tek ve maktu vergi",
+     "basliklar": [
+      "Eşya",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "AB’den doğrudan gelen",
+       "%30"
+      ],
+      [
+       "Diğer ülkelerden gelen",
+       "%60"
+      ],
+      [
+       "ÖTV (IV) sayılı listedeki",
+       "Ayrıca %20"
+      ],
+      [
+       "Kişisel kitap",
+       "%0"
+      ]
+     ]
+    },
+    {
+     "ad": "Standart depo",
+     "basliklar": [
+      "Taşıt",
+      "Litre"
+     ],
+     "satirlar": [
+      [
+       "TIR çekicisi",
+       "550"
+      ],
+      [
+       "15 tona kadar kamyon ve tanker",
+       "300"
+      ],
+      [
+       "15 tonun üstünde kamyon ve tanker",
+       "400"
+      ],
+      [
+       "Otobüs",
+       "300"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "61",
+     "f": "1",
+     "alinti": "430 Avro'yu geçmeyen eşya için uygulanır",
+     "anlam": "Hediye sınırı."
+    },
+    {
+     "m": "61",
+     "f": "1",
+     "alinti": "15 yaşından küçük yolcular için bu miktar 150 Avro",
+     "anlam": "Çocuk yolcu."
+    },
+    {
+     "m": "60",
+     "f": "2",
+     "alinti": "18 yaşından büyükler için uygulanır",
+     "anlam": "Tütün ve alkol."
+    },
+    {
+     "m": "96",
+     "f": "1",
+     "alinti": "TIR çekicilerinde 550 litreyi",
+     "anlam": "Depo sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "muafiyet-yolcu-k1",
+     "deste": "sayi",
+     "on": "Yetişkin yolcunun hediyelik eşya sınırı?",
+     "arka": "430 Avro",
+     "m": "61"
+    },
+    {
+     "id": "muafiyet-yolcu-k2",
+     "deste": "sayi",
+     "on": "15 yaşından küçük yolcuda sınır?",
+     "arka": "150 Avro",
+     "m": "61"
+    },
+    {
+     "id": "muafiyet-yolcu-k3",
+     "deste": "oran",
+     "on": "AB dışından gelen eşyada tek vergi?",
+     "arka": "%60",
+     "m": "62"
+    },
+    {
+     "id": "muafiyet-yolcu-k4",
+     "deste": "oran",
+     "on": "AB’den doğrudan gelende tek vergi?",
+     "arka": "%30",
+     "m": "62"
+    },
+    {
+     "id": "muafiyet-yolcu-k5",
+     "deste": "sayi",
+     "on": "TIR çekicisinde muaf yakıt?",
+     "arka": "550 litre",
+     "m": "96"
+    },
+    {
+     "id": "muafiyet-yolcu-k6",
+     "deste": "sayi",
+     "on": "Kara kapısında yolcu muafiyeti ayda kaç kez?",
+     "arka": "En fazla 10",
+     "m": "59"
+    },
+    {
+     "id": "muafiyet-yolcu-k7",
+     "deste": "sayi",
+     "on": "Bidonla taşınan muaf yakıt?",
+     "arka": "Araç başına 10 litre",
+     "m": "95"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Yolcunun hediyelik eşyası",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Eşya ticari miktarda mı?",
+      "secenek": [
+       [
+        "Evet",
+        "t"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Toplam değer 430 Avro’yu geçiyor mu? (15 yaş altında 150)",
+      "secenek": [
+       [
+        "Hayır",
+        "m"
+       ],
+       [
+        "Evet",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Tek başına 1.500 Avro’yu aşan eşya var mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "k"
+       ],
+       [
+        "Evet",
+        "n"
+       ]
+      ]
+     },
+     "t": {
+      "sonuc": "Yolcu muafiyeti uygulanmaz.",
+      "m": "59"
+     },
+     "m": {
+      "sonuc": "Vergi alınmaz.",
+      "m": "61"
+     },
+     "k": {
+      "sonuc": "Muaf kısım düşülür, kalana tek ve maktu vergi uygulanır.",
+      "m": "63"
+     },
+     "n": {
+      "sonuc": "O eşyaya normal ithalat vergileri uygulanır.",
+      "m": "63"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Depo: otobüs 300, küçük kamyon 300, büyük kamyon 400, TIR 550."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "AB yakın: 30. Dünya uzak: iki katı, 60."
+    }
+   ],
+   "tuzak": [
+    "Aşımda bütün eşya değil, aşan kısım vergilenir.",
+    "Yaş sınırları farklıdır: hediyede 15, tütün ve alkolde 18.",
+    "Transit yolcu hediyelik eşya muafiyetinden yararlanamaz."
+   ]
+  },
+  {
+   "id": "ortak",
+   "ad": "Ortak hükümler, geri gelen eşya, teminat ve fazla çalışma",
+   "dk": 40,
+   "maddeler": [
+    "104",
+    "107",
+    "109",
+    "111",
+    "113",
+    "115",
+    "117",
+    "118",
+    "120",
+    "121",
+    "122",
+    "123",
+    "125",
+    "126",
+    "127",
+    "130",
+    "131"
+   ],
+   "amac": "Muaf eşyadaki kısıtlamaları, fazla çalışma ücretini ve dökme eşya farkını bilmek.",
+   "anlatim": [
+    {
+     "b": "Engelli için eşya ve araç",
+     "m": [
+      "104"
+     ],
+     "p": [
+      "Engellinin günlük hayatı için üretilmiş özel eşya ile motorlu aracı ayır. Araçta özel tertibat, motor sınırı ve kimin kullanacağı ayrı ayrı sorulur. Otomobilde motor hacmi 1600 cc'ye kadar, elektriklide motor gücü en çok 160 kW olabilir.",
+      "El ve ayak fonksiyonunu tümüyle yitiren kişi aracı kendisi kullanamaz. Bu durumda binişi kolaylaştıran tertibatlı uygun araç, üçüncü dereceye kadar hısım ya da iş sözleşmeli sürücü tarafından kullanılabilir. Arazi taşıtı iki yolda da kapsam dışıdır."
+     ],
+     "ornek": "Aracı engelli kişinin kuzeni kullanmak istiyor. Kuzen dördüncü derece hısımdır; sürücü olarak iş sözleşmesi yoksa hısımlık şartı karşılanmaz.",
+     "dikkat": "Elektrikli araçta silindir hacmine değil, kilovata bak."
+    },
+    {
+     "b": "Muaf eşya ne zaman serbest kalır?",
+     "m": [
+      "107"
+     ],
+     "p": [
+      "Muaf eşya kural olarak bir yıl, engelliler için gelen eşya üç yıl devredilemez. Süre, eşya amacına göre kullanılsın diye konur. Engelli aracında olağan devir için süre daha uzundur ve on yıl sonunda vergi aranmadan devir yapılabilir.",
+      "Engelli kişi vefat ederse aracın mirasçıya geçmesi vergi doğurmaz. Mirasçı aracı beş yıl dolmadan engelli olmayan birine satarsa vergiler alınır. Beş yılın başlangıcı ölüm değil, aracın serbest dolaşıma girdiği tarihtir."
+     ],
+     "ornek": "Araç 2021 Nisan'ında girdi, sahibi 2024'te vefat etti. Mirasçı 2026 Mayıs'ında satarsa girişten beri beş yıl dolmuştur; bu nedenle vergi istenmez.",
+     "dikkat": "Mirasa geçiş ile mirasçının satışı iki ayrı olaydır."
+    },
+    {
+     "b": "Teminat her zaman istenir mi?",
+     "m": [
+      "115"
+     ],
+     "p": [
+      "Teminat, alınmayan ya da ertelenen vergiyi korur. Kamu idaresinin verdiği garanti mektubu, küçük tutarlı sözlü beyan ve gümrük gözetimi altındaki bazı taşımalar gibi hallerde risk düşük olduğundan teminat aranmaz.",
+      "Bu liste sayma yoluyladır. Kendi başına “risk az” diyerek yeni bir istisna üretemezsin."
+     ],
+     "ornek": "Serbest dolaşıma sözlü beyanla girecek, tek başına gelen ticari eşyanın kıymeti 450 Avro ise 500 Avro sınırının içindedir ve teminat aranmaz. 520 Avro'luk eşyada bu istisna kullanılmaz."
+    },
+    {
+     "b": "Vergi hangi olayda geri verilir?",
+     "m": [
+      "117",
+      "118",
+      "119"
+     ],
+     "p": [
+      "Vergi ödenmiş ama eşya beklenen ekonomik kullanıma hiç girememiş olabilir. Yanlış adrese gönderme, siparişte hata, sonradan gelen kamu yasağı ya da çalınan eşyanın bulunup yeniden rejime konması bu düşüncenin örnekleridir.",
+      "Çoğu durumda eşyanın gümrük kontrolü altında yurt dışına çıkması istenir. İhraç yerine imha, antrepo ya da serbest bölge gibi yollara da izin verilebilir. Eşya içeride kullanılmaya devam ederken verginin geri istenmesi çelişki olurdu."
+     ],
+     "ornek": "Yanlış adrese gönderilen makine geri yollanacak. Verginin geri verilmesi için onu satıcıya ya da satıcının gösterdiği adrese ihraç etmek gerekir.",
+     "dikkat": "Yanlış adres halinde herhangi bir ülkeye satış yetmez; satıcı veya onun gösterdiği adres aranır."
+    },
+    {
+     "b": "Hangi gerekçe tek başına yetmez?",
+     "m": [
+      "120"
+     ],
+     "p": [
+      "Eşyanın satılamaması ticari risktir; devlet bu zararı vergiyi geri vererek üstlenmez. Serbest dolaşıma girmiş eşyanın imhasına gümrük idaresinin karar vermesi de, açıkça sayılan haller dışında, geri verme nedeni olmaz.",
+      "İndirimli tarife için sunulan belge sahte ya da geçersiz çıkarsa, yükümlünün bunda payı olmaması da geri verme sağlamaz. Belgeyi seçen ve kullanan taraf ithalatçıdır."
+     ],
+     "ornek": "İthalatçı sezon geçtiği için 2.000 montu satamadı. Bu, siparişteki hata ya da kullanım yasağı değildir; vergi geri istenemez."
+    },
+    {
+     "b": "Mesai dışı hizmet ve kargo",
+     "m": [
+      "121",
+      "122",
+      "123",
+      "125",
+      "126",
+      "127"
+     ],
+     "p": [
+      "Mesai dışında hizmet isteyen, başvurusunu mesai saatleri içinde yapar. Böylece idare personel ayırabilir. Ücret her görevli memur için aynıdır, hafta içi ile hafta sonu arasında tarife farkı yoktur. Yolcudan bu ücret alınmaz.",
+      "Hızlı kargoda şirket küçük gönderileri dolaylı temsilci olarak beyan eder; işlemi kendi adına yaptığı için sorumluluğu da vardır. Eşyanın ilk üç gününde ardiye istenmez."
+     ],
+     "ornek": "Eşya ayın 6'sında kargo sahasına geldi ve 8'inde alındı. İlk üç gün içinde kaldığı için ardiye ücreti doğmaz.",
+     "dikkat": "Dolaylı temsilci yalnız evrak taşıyan aracı değildir."
+    }
+   ],
+   "temel": [
+    "Muaf giren eşya hemen satılamaz. Süresi dolmadan satılırsa vergisi alınır.",
+    "Mesai dışında gümrük hizmeti isteyen kişi fazla çalışma ücreti öder. Yolcudan bu ücret alınmaz.",
+    "Dökme eşya yolda biraz eksilebilir; küçük farklar için takibat yapılmaz."
+   ],
+   "sinav": [
+    "Devir yasağı: yerleşim nakli, çeyiz, miras ve işyeri naklinde bir yıl; engelli eşyasında üç yıl (m.107).",
+    "Engelli aracında on yıl dolunca devirde vergi aranmaz. Varis beş yıl geçmeden satarsa vergi alınır (m.107).",
+    "Fazla çalışma personel başına normal günde yedi, tatilde on dört saati geçemez (m.122).",
+    "Hafta içi ve hafta sonu saat ücreti aynıdır (m.122). Birden çok memur varsa her biri için aynı tutar tahakkuk eder (m.123).",
+    "Dökme eşyada fark: Ek-13’teki oran, listede yoksa %3, doğal gaz ürünlerinde %6 (m.131)."
+   ],
+   "analiz": [
+    {
+     "m": "111",
+     "p": "Hastalık, kaza, tutukluluk ve yükümlünün iflası mücbir sebeptir. Ulaştırmadaki beklenmeyen değişiklik ise beklenmeyen hâldir."
+    },
+    {
+     "m": "117",
+     "p": "Geri verme ödenmiş vergi içindir, kaldırma ödenmemiş vergi içindir."
+    },
+    {
+     "m": "127",
+     "p": "Kargo şirketi, bildirimden sonraki ilk üç gün için ardiye ücreti alamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Devir kısıtları",
+     "basliklar": [
+      "Eşya",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Yerleşim nakli, çeyiz, miras, işyeri nakli",
+       "1 yıl"
+      ],
+      [
+       "Engellilerin eşyası",
+       "3 yıl"
+      ],
+      [
+       "Engelli aracının engelli olmayana satışı",
+       "10 yıl"
+      ],
+      [
+       "Varisin satışı",
+       "5 yıl"
+      ]
+     ]
+    },
+    {
+     "ad": "Dökme eşyada fark",
+     "basliklar": [
+      "Eşya",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "Ek-13’te yer alan",
+       "Ekteki oran"
+      ],
+      [
+       "Ek-13’te yer almayan",
+       "%3"
+      ],
+      [
+       "Boru hattı dışındaki doğal gaz ürünleri",
+       "%6"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "122",
+     "f": "3",
+     "alinti": "normal günlerde yedi; hafta tatili, ulusal ve dini bayramlar ile genel tatil günlerinde ondört saati geçemez",
+     "anlam": "Saat sınırı."
+    },
+    {
+     "m": "125",
+     "f": "1",
+     "alinti": "yolcu taşımacılığı yapan taşıtlardan fazla çalışma ücreti tahsil edilmez",
+     "anlam": "Yolcu ayrıcalığı."
+    },
+    {
+     "m": "131",
+     "f": "1",
+     "alinti": "Ek-13’teki listede yer almayan eşyada %3’ü aşmayan",
+     "anlam": "Dökme eşya."
+    },
+    {
+     "m": "117",
+     "f": "1",
+     "alinti": "kaldırma deyimi henüz ödenmemiş olan gümrük vergilerinin",
+     "anlam": "İki kavramın farkı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "muafiyet-ortak-k1",
+     "deste": "sayi",
+     "on": "Normal günde fazla çalışma sınırı?",
+     "arka": "Personel başına 7 saat",
+     "m": "122"
+    },
+    {
+     "id": "muafiyet-ortak-k2",
+     "deste": "sayi",
+     "on": "Tatilde fazla çalışma sınırı?",
+     "arka": "Personel başına 14 saat",
+     "m": "122"
+    },
+    {
+     "id": "muafiyet-ortak-k3",
+     "deste": "oran",
+     "on": "Listede olmayan dökme eşyada fark sınırı?",
+     "arka": "%3",
+     "m": "131"
+    },
+    {
+     "id": "muafiyet-ortak-k4",
+     "deste": "oran",
+     "on": "Doğal gaz ürünlerinde fark sınırı?",
+     "arka": "%6",
+     "m": "131"
+    },
+    {
+     "id": "muafiyet-ortak-k5",
+     "deste": "sure",
+     "on": "Çeyiz eşyası ne kadar devredilemez?",
+     "arka": "1 yıl",
+     "m": "107"
+    },
+    {
+     "id": "muafiyet-ortak-k6",
+     "deste": "kavram",
+     "on": "Kaldırma nedir?",
+     "arka": "Ödenmemiş verginin alınmamasına karar verilmesi",
+     "m": "117"
+    },
+    {
+     "id": "muafiyet-ortak-k7",
+     "deste": "sure",
+     "on": "Engelli aracı ne zaman vergisiz devredilir?",
+     "arka": "10 yıl sonra",
+     "m": "107"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Muaf eşya ne zaman serbest kalır?",
+    "olaylar": [
+     {
+      "sure": "1 yıl",
+      "ad": "Çeyiz, miras, yerleşim nakli",
+      "ayrinti": "İşyeri nakli eşyası da bu gruptadır (m.107/4)."
+     },
+     {
+      "sure": "3 yıl",
+      "ad": "Engellilerin eşyası",
+      "ayrinti": "104 üncü maddedeki eşya (m.107/4)."
+     },
+     {
+      "sure": "5 yıl",
+      "ad": "Varise kalan engelli aracı",
+      "ayrinti": "Varis engelli olmayana bu süreden önce satarsa vergi alınır (m.107/5)."
+     },
+     {
+      "sure": "10 yıl",
+      "ad": "Engelli aracı",
+      "ayrinti": "Bu süre dolunca devirde vergi aranmaz (m.107/5)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Fazla çalışma: normal gün 7, tatil iki katı 14."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Dökme fark: 3, gazda iki katı 6."
+    }
+   ],
+   "tuzak": [
+    "Yolcu işlemleri nöbetle yürür, ücret alınmaz.",
+    "İflas mücbir sebep sayılır.",
+    "Alkol ve tütün, yolcu hükümleri dışında bu Karar’daki muafiyetlerden yararlanamaz."
+   ]
+  }
+ ]
+}

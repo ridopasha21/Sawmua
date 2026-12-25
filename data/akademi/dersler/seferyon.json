@@ -1,0 +1,510 @@
+{
+ "id": "seferyon",
+ "ad": "Seferberlik ve Savaş Hâli Yönetmeliği",
+ "kisa": "Seferberlik Yön.",
+ "belge": "21.5.8510",
+ "aciklama": "Seferberlik ilanı, sefer görev emri, çağrıya uyma, erteleme ve araç seferberliği.",
+ "konular": [
+  {
+   "id": "sefer",
+   "ad": "Seferberlik ilanı ve sefer görevi",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "14",
+    "15",
+    "19",
+    "24",
+    "25",
+    "26",
+    "36",
+    "37",
+    "39",
+    "40",
+    "41",
+    "42",
+    "44",
+    "48",
+    "49",
+    "94"
+   ],
+   "amac": "Seferberliğin nasıl ilan edildiğini, sefer görev emri olanın ne yapacağını ve ertelemeyi öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İlan",
+     "m": [
+      "24",
+      "25",
+      "26"
+     ],
+     "p": [
+      "Savaşı gerektiren bir durum ya da ülkenin bütünlüğünü tehlikeye düşüren bir kalkışma olursa Cumhurbaşkanı genel veya kısmi seferberliğe karar verir.",
+      "Karar Resmî Gazete’de yayımlanır ve aynı gün Meclisin onayına sunulur. Kısmi seferberlikte hangi yerleri kapsadığı da yazılır."
+     ],
+     "dikkat": "Meclis toplantı hâlinde değilse hemen toplantıya çağrılır."
+    },
+    {
+     "b": "Sefer görev emri",
+     "m": [
+      "36",
+      "37",
+      "39"
+     ],
+     "p": [
+      "Yedek personelin hangi birliğe gideceği barışta belirlenir ve kendisine sefer görev emri verilir. Dağıtımı Millî Savunma Bakanlığı yapar.",
+      "Askerliğe elverişsiz duruma gelen ya da yaş sınırı dışına çıkan kişinin emri kaldırılır."
+     ]
+    },
+    {
+     "b": "Çağrıya uymak",
+     "m": [
+      "40",
+      "41",
+      "42"
+     ],
+     "p": [
+      "Duyuruyu duyan kişi kendi numarasını kontrol eder. Numara tutuyorsa başka uyarı beklemeden altı saat içinde yola çıkar, kırk sekiz saat içinde birliğine katılır.",
+      "Yurt dışındaki kişi büyükelçiliğe ya da konsolosluğa başvurur. Çağrıya uymayanları muhtarlar kolluğa bildirir."
+     ],
+     "ornek": "İlan 08.00’de yapılmışsa sefer görevli kişi en geç 14.00’te yola çıkar."
+    },
+    {
+     "b": "Erteleme",
+     "m": [
+      "48",
+      "49"
+     ],
+     "p": [
+      "Bazı görevlerde bulunanların sefer görevi ertelenmiş sayılır. Hâkimler, savcılar, mülki idare amirleri ve milletvekilleri bunlardandır.",
+      "Kurum başka personeli için erteleme isteyecekse önce o işi yapabilecek birini arar. Bulamazsa teklifini bakanlığına gönderir, son kararı Millî Savunma Bakanlığı verir."
+     ],
+     "dikkat": "Kurum amiri kendi onayıyla erteleme yapamaz."
+    }
+   ],
+   "temel": [
+    "Seferberliğe Cumhurbaşkanı karar verir.",
+    "Sefer görev emri, yedek personele barışta verilir.",
+    "Kurumlar vazgeçilmez personeli için erteleme isteyebilir."
+   ],
+   "sinav": [
+    "Karar hemen Resmî Gazete’de yayımlanır ve aynı gün Meclisin onayına sunulur (m.24).",
+    "Sefer görevli kişi ilandan sonra en geç altı saatte yola çıkar (m.40).",
+    "Kırk sekiz saat içinde birliğine katılır (m.40).",
+    "Hazırlık toplantısı her yıl nisan ayında yapılır (m.19).",
+    "Duyuru ve sevk planları her yıl ocak ayında güncellenir (m.44).",
+    "Erteleme işlemini Millî Savunma Bakanlığı yapar (m.48).",
+    "Tatbikat en çok kırk beş gün sürer (m.94)."
+   ],
+   "analiz": [
+    {
+     "m": "42",
+     "p": "Yoldaki araç sürücüsü, sefer görev emrini gösteren kişiyi öncelikle aracına almak zorundadır."
+    },
+    {
+     "m": "49",
+     "p": "Kurum önce o işi yapabilecek başka personel arar. Bulamazsa erteleme ister."
+    },
+    {
+     "m": "26",
+     "p": "Seferberlik, kaldırılma kararının verildiği günün son saatinde biter."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Seferberlik takvimi",
+     "basliklar": [
+      "Ne zaman?",
+      "Ne yapılır?"
+     ],
+     "satirlar": [
+      [
+       "Ocak",
+       "Duyuru ve sevk planları güncellenir"
+      ],
+      [
+       "Nisan",
+       "İl ve ilçelerde hazırlık toplantısı yapılır"
+      ],
+      [
+       "Aralık",
+       "Askerlik şubesi personel bilgisini mülki amire bildirir"
+      ]
+     ]
+    },
+    {
+     "ad": "Çağrıda süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Yola çıkmak",
+       "6 saat"
+      ],
+      [
+       "Birliğe katılmak",
+       "48 saat"
+      ],
+      [
+       "Görevli aracı getirmek",
+       "6 saat"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "24",
+     "f": "3",
+     "alinti": "aynı gün Türkiye Büyük Millet Meclisinin onayına sunulur",
+     "anlam": "Onay."
+    },
+    {
+     "m": "40",
+     "f": "1",
+     "alinti": "en geç altı saat içerisinde yola çıkar ve kırk sekiz saat içerisinde birliklerine",
+     "anlam": "Çağrı."
+    },
+    {
+     "m": "48",
+     "f": "1",
+     "alinti": "barıştan itibaren Millî Savunma Bakanlığınca yapılır",
+     "anlam": "Erteleme."
+    },
+    {
+     "m": "94",
+     "f": "4",
+     "alinti": "süresi en çok kırk beş gündür",
+     "anlam": "Tatbikat."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "seferyon-sefer-k1",
+     "deste": "makam",
+     "on": "Seferberliğe kim karar verir?",
+     "arka": "Cumhurbaşkanı",
+     "m": "24"
+    },
+    {
+     "id": "seferyon-sefer-k2",
+     "deste": "sure",
+     "on": "Sefer görevli kaç saatte yola çıkar?",
+     "arka": "En geç altı",
+     "m": "40"
+    },
+    {
+     "id": "seferyon-sefer-k3",
+     "deste": "sure",
+     "on": "Birliğine kaç saatte katılır?",
+     "arka": "Kırk sekiz",
+     "m": "40"
+    },
+    {
+     "id": "seferyon-sefer-k4",
+     "deste": "makam",
+     "on": "Personel ertelemesini hangi bakanlık yapar?",
+     "arka": "Millî Savunma Bakanlığı",
+     "m": "48"
+    },
+    {
+     "id": "seferyon-sefer-k5",
+     "deste": "sure",
+     "on": "Hazırlık toplantısı hangi ay yapılır?",
+     "arka": "Nisan",
+     "m": "19"
+    },
+    {
+     "id": "seferyon-sefer-k6",
+     "deste": "sure",
+     "on": "Tatbikat en çok kaç gün sürer?",
+     "arka": "Kırk beş",
+     "m": "94"
+    },
+    {
+     "id": "seferyon-sefer-k7",
+     "deste": "makam",
+     "on": "Yurt dışındaki sefer görevli nereye başvurur?",
+     "arka": "Büyükelçilik ya da konsolosluğa",
+     "m": "40"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Seferberlik ilan edilince",
+    "adimlar": [
+     {
+      "ad": "Karar",
+      "ayrinti": "Cumhurbaşkanı verir."
+     },
+     {
+      "ad": "Yayım ve onay",
+      "sure": "Aynı gün",
+      "ayrinti": "Resmî Gazete ve Meclis."
+     },
+     {
+      "ad": "Duyuru",
+      "ayrinti": "Köy ve mahalleye kadar ulaşır."
+     },
+     {
+      "ad": "Yola çıkış",
+      "sure": "6 saat",
+      "ayrinti": "Çağrı işareti ve numara kontrol edilir."
+     },
+     {
+      "ad": "Katılış",
+      "sure": "48 saat",
+      "ayrinti": "Birliğe ya da toplanma merkezine."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "6 saatte çık, 48 saatte katıl, 45 gün tatbikat."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Ocakta plan, nisanda toplantı."
+    }
+   ],
+   "tuzak": [
+    "Sefer görevli kişi ayrıca çağrı kâğıdı beklemez.",
+    "Ertelemeyi kurum kendisi yapamaz, yalnız ister."
+   ]
+  },
+  {
+   "id": "arac",
+   "ad": "Araç ve mal seferberliği",
+   "dk": 20,
+   "maddeler": [
+    "15",
+    "16",
+    "71",
+    "74",
+    "76",
+    "77",
+    "82",
+    "84",
+    "87",
+    "88",
+    "97"
+   ],
+   "amac": "Araçlara verilen sefer görevini, muayene ve satışla ilişkisini ve araç ertelemesini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden araç gerekir?",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Seferberlikte ordunun taşıt, iş makinesi ve malzeme ihtiyacı artar. Bunun bir bölümü kişilerin ve kurumların araçlarından karşılanır.",
+      "Bu nedenle araçlar barışta sayılır ve gerekli olanlara görev verilir. Toplanan bilgiler başka amaçla kullanılamaz."
+     ]
+    },
+    {
+     "b": "Araç sefer görev emri",
+     "m": [
+      "76",
+      "82"
+     ],
+     "p": [
+      "Emir aracın sahibine tebliğ edilir. Araç muayenesinde emrin olup olmadığına bakılır.",
+      "Emir altmış gün içinde tebliğ edilememişse aracın bilgisi muayene istasyonlarına gönderilir. O aracın muayenesi ancak tebliğden sonra yapılır."
+     ],
+     "dikkat": "Muayene istasyonunun bu kontrolü yapma sorumluluğu vardır."
+    },
+    {
+     "b": "Satış ve nakil",
+     "m": [
+      "84"
+     ],
+     "p": [
+      "Görevli araç satılırsa yükümlülük sona ermez, son sahibine geçer. Satışı yapan noter emri yeni sahibe tebliğ eder ve il afet ve acil durum müdürlüğüne bildirir.",
+      "Aracın geçici olarak trafikten çekilmesi de görevi bitirmez."
+     ],
+     "ornek": "Sefer görevli bir kamyoneti alan kişi, noterde emri de teslim alır."
+    },
+    {
+     "b": "İlan gününde",
+     "m": [
+      "77",
+      "88"
+     ],
+     "p": [
+      "Seferberlik duyurulunca emir çağrı yerine geçer. Sahibi ya da sürücüsü aracı altı saat içinde toplanma bölgesindeki komisyona götürür.",
+      "Komisyon aracı muayene ettirir ve değerini belirler. Göreve devamı zorunlu görülen bazı araçlar için barışta erteleme yapılabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Gerekli görülen araçlara barışta sefer görev emri verilir.",
+    "Emir aracın sahibine tebliğ edilir.",
+    "Araç satılınca yükümlülük yeni sahibe geçer."
+   ],
+   "sinav": [
+    "Araç, duyurudan sonra altı saat içinde komisyona getirilir (m.77).",
+    "Sefer görev emri “getir emri” yerine geçer (m.77).",
+    "Muayene istasyonu emri kontrol eder (m.82).",
+    "Altmış günde tebliğ edilemeyen aracın muayenesi, tebliğden sonra yapılır (m.82).",
+    "Satışta noter emri yeni sahibe tebliğ eder (m.84).",
+    "Kaynakların kullanımında öncelik Türk Silahlı Kuvvetlerinindir (m.16)."
+   ],
+   "analiz": [
+    {
+     "m": "84",
+     "p": "Araç geçici olarak trafikten çekilse de yükümlülük sürer."
+    },
+    {
+     "m": "88",
+     "p": "Kurumun hizmet alımıyla kullandığı ve göreve devamı uygun görülen aracın emri ertelenebilir."
+    },
+    {
+     "m": "77",
+     "p": "Komisyon aracı muayene ettirir, kira ya da satın alma değerini belirler ve aynı gün gönderir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Araç görevi",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Araç satıldı",
+       "Noter emri yeni sahibe tebliğ eder"
+      ],
+      [
+       "Geçici olarak trafikten çekildi",
+       "Yükümlülük sürer"
+      ],
+      [
+       "Emir 60 günde tebliğ edilemedi",
+       "Muayene tebliğden sonra yapılır"
+      ],
+      [
+       "Seferberlik ilan edildi",
+       "6 saatte komisyona getirilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "77",
+     "f": "1",
+     "alinti": "duyurudan sonraki altı saat içinde",
+     "anlam": "Getirme."
+    },
+    {
+     "m": "84",
+     "f": "3",
+     "alinti": "aracı elinde bulunduran son sahibi üzerinde devam eder",
+     "anlam": "Yükümlü."
+    },
+    {
+     "m": "82",
+     "f": "1",
+     "alinti": "araç muayenesini yapan makamlar sorumludur",
+     "anlam": "Kontrol."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "öncelikle Türk Silahlı Kuvvetlerinin ihtiyaçlarına yönelik olmak üzere",
+     "anlam": "Öncelik."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "seferyon-arac-k1",
+     "deste": "sure",
+     "on": "Görevli araç kaç saatte getirilir?",
+     "arka": "Altı",
+     "m": "77"
+    },
+    {
+     "id": "seferyon-arac-k2",
+     "deste": "makam",
+     "on": "Aracı kim teslim alır?",
+     "arka": "Millî Müdafaa Mükellefiyeti Komisyonu",
+     "m": "77"
+    },
+    {
+     "id": "seferyon-arac-k3",
+     "deste": "makam",
+     "on": "Satışta emri yeni sahibe kim tebliğ eder?",
+     "arka": "Noter",
+     "m": "84"
+    },
+    {
+     "id": "seferyon-arac-k4",
+     "deste": "sure",
+     "on": "Emir kaç günde tebliğ edilemezse muayene bekler?",
+     "arka": "Altmış",
+     "m": "82"
+    },
+    {
+     "id": "seferyon-arac-k5",
+     "deste": "kavram",
+     "on": "Geçici trafikten çekme yükümlülüğü bitirir mi?",
+     "arka": "Hayır",
+     "m": "84"
+    },
+    {
+     "id": "seferyon-arac-k6",
+     "deste": "makam",
+     "on": "Araç ertelemesini kim yapar?",
+     "arka": "Millî Savunma Bakanlığı",
+     "m": "88"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Görevli aracın yolu",
+    "adimlar": [
+     {
+      "ad": "Sayım",
+      "ayrinti": "İldeki araçlar saptanır."
+     },
+     {
+      "ad": "Görev emri",
+      "ayrinti": "Sahibine tebliğ edilir."
+     },
+     {
+      "ad": "Kontrol",
+      "ayrinti": "Muayenede emre bakılır."
+     },
+     {
+      "ad": "Getirme",
+      "sure": "6 saat",
+      "ayrinti": "İlandan sonra komisyona."
+     },
+     {
+      "ad": "Değer ve sevk",
+      "sure": "Aynı gün",
+      "ayrinti": "Birliğe gönderilir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Emir araca bağlıdır; araç kimdeyse emir ondadır."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "6 saat getirme, 60 gün tebliğ."
+    }
+   ],
+   "tuzak": [
+    "Aracı satmak yükümlülüğü ortadan kaldırmaz, yeni sahibe geçirir.",
+    "Personel ertelemesi ile araç ertelemesi ayrı işlemlerdir."
+   ]
+  }
+ ]
+}

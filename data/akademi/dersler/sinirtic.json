@@ -1,0 +1,611 @@
+{
+ "id": "sinirtic",
+ "ad": "Sınır Ticaretinin Düzenlenmesine İlişkin Karar",
+ "kisa": "Sınır ticareti",
+ "belge": "20.5.4874",
+ "aciklama": "4874 sayılı Karar: iller, belgeler, ithalat, yasaklar ve yaptırımlar.",
+ "konular": [
+  {
+   "id": "belge",
+   "ad": "Kapsam, yetkililer ve belgeler",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "15",
+    "18"
+   ],
+   "amac": "Sınır ticaretini kimin, hangi illerde ve hangi belgeyle yapabildiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Kapsamı haritada düşün",
+     "m": [
+      "2",
+      "4"
+     ],
+     "p": [
+      "Sınır ticareti bütün Türkiye için açılmış ucuz bir ithalat yolu değildir. Sınır illerinin kendi ihtiyacını komşudan kısa sürede karşılaması ve illerin canlanması amaçlanır.",
+      "Kapsam on üç ildir. Kuzeyden güneye ve batıya doğru izle: Artvin, Ardahan, Kars, Iğdır, Ağrı, Van, Hakkâri, Şırnak, Mardin, Şanlıurfa, Gaziantep, Kilis, Hatay."
+     ],
+     "ornek": "Erzurum'daki tacir komşu ülkeye yakın olsa da Erzurum listede yoktur. Edirne ve Kırklareli de sınır ili olduğu hâlde kapsamda değildir."
+    },
+    {
+     "b": "Kim yapabilir?",
+     "m": [
+      "4",
+      "18"
+     ],
+     "p": [
+      "Aranan iki bağ vardır: ilde yerleşik iş ve en az bir yıllık faaliyet. Esnaf sicile kayıtlı gerçek kişidir; tacir gerçek kişi de şirket de olabilir.",
+      "Belediye, vakıf, dernek ve bunların şirketleri dışarıda bırakılmıştır. Ayrıcalığın kamu gücüyle rekabete dönüşmesi istenmez. Bu kuruluşlar işlemden bir ad altında kesinti de alamaz."
+     ],
+     "ornek": "Van'da altı ay önce şirket kuran kişi bir yılını doldurmadığı için henüz bu tanıma uymaz. Belediye şirketi yirmi yıldır faaliyette olsa da kapsam dışıdır."
+    },
+    {
+     "b": "Komisyon karar verir, belgeyi başkası düzenler",
+     "m": [
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     "p": [
+      "Başvuru ticaret odasına yapılır, İl Değerlendirme Komisyonu inceler. Komisyona vali veya vali yardımcısı başkanlık eder. Uygun görüş çıkınca iki belge farklı elden çıkar: Sınır Ticareti Belgesi valilikten, İthalat Uygunluk Belgesi odadan.",
+      "Komisyon üye tam sayısının salt çoğunluğuyla toplanır, katılanların oy çokluğuyla karar verir. Üye, üçüncü dereceye kadar hısımının işinde oy kullanamaz."
+     ],
+     "ornek": "On bir üyeli bir komisyon en az altı üyeyle toplanır. Üyelerden birinin kardeşinin başvurusu görüşülürken o üye toplantıya katılamaz. (Üye sayısı örnektir.)",
+     "dikkat": "Odaya başvurmak, odanın her iki belgeyi de düzenlediği anlamına gelmez."
+    },
+    {
+     "b": "Birinci belge kişiye bakar",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Sınır Ticareti Belgesi “bu kişi sınır ticareti yapabilir” der. Üç yıl geçerlidir; süre bitmeden başvurulursa birer yıl uzatılabilir.",
+      "Yetki kişiye verildiği için devredilemez. Devredilirse belge iptal edilir; kişiye ve ilişkili firmalarına bir daha verilmez."
+     ],
+     "ornek": "Belge 1 Mart 2026'da düzenlendi. Süre 1 Mart 2029'da dolar. Uzatma için bu tarihten önce başvurulur; uygun bulunursa üç yıl değil bir yıl eklenir."
+    },
+    {
+     "b": "İkinci belge ürüne bakar",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "İthalat Uygunluk Belgesi “bu kişi şu ürünü getirebilir” der. Her ürün için ayrıdır, doksan gün geçerlidir ve uzatılmaz. Tarım ürünlerinde daha kısa da düzenlenebilir.",
+      "Bir ürün, ilin o sektördeki yıllık değer limitinin yüzde beşini geçemez. Böylece limitin tamamı tek üründe tükenmez. Limit yıl içinde değişmez, artan kısım ertesi yıla geçmez."
+     ],
+     "ornek": "İlin yıllık tarım limiti 4 milyon dolar olsun. Bir ürüne verilen belgelerin toplamı en çok 200.000 dolar olabilir.",
+     "dikkat": "“Bir yıl uzatılabilir” cümlesi Sınır Ticareti Belgesi içindir; doksan günlük belge için söylenirse yanlıştır."
+    },
+    {
+     "b": "Merkez kapanır mı, ara mı verilir?",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Yeni kapı yetkilendirme, merkez kurma veya kapatma Bakanlığın ilgili kurumlardan görüş almasını ve sonunda Cumhurbaşkanına sunulmasını gerektirir. Altyapı veya güvenlik eksiği varsa daha hafif yol vardır: Bakanlık faaliyete geçici ara verebilir. Bu süre altı ayı geçemez, eksik giderilmezse merkez yine açılmaz."
+     ],
+     "ornek": "Merkezin giriş çıkış denetimi yapılamıyor. Bakanlık ara verdi, altı ay sonunda eksik sürüyor. “Altı ay doldu, kendiliğinden açılır” sonucu yanlıştır."
+    }
+   ],
+   "temel": [
+    "Sınır ticareti, Doğu ve Güneydoğu’daki 13 sınır ilinin komşu ülkelerle yaptığı özel ticarettir.",
+    "Amaç, bu illere ticari canlılık kazandırmaktır.",
+    "Bunu yapmak için önce kişinin, sonra her ürünün belgesi gerekir."
+   ],
+   "sinav": [
+    "Kapsam: Artvin, Ardahan, Kars, Iğdır, Ağrı, Van, Hakkâri, Şırnak, Mardin, Şanlıurfa, Gaziantep, Kilis, Hatay (m.2).",
+    "Yapabilenler: illerde en az bir yıldır faal esnaf ve tacir (m.4). Belediye, vakıf ve dernekler tacir sayılmaz.",
+    "İl Değerlendirme Komisyonu’na vali veya vali yardımcısı başkanlık eder (m.4).",
+    "Sınır Ticareti Belgesi: valilikçe, üç yıl; bir yıllık sürelerle uzatılabilir (m.6).",
+    "İthalat Uygunluk Belgesi: odaca, her ürün için ayrı, 90 gün; uzatılamaz (m.8).",
+    "Bir ürüne verilen belgelerin toplamı ilin yıllık sektör limitinin yüzde beşini geçemez (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Belge devredilemez. Devri saptanan kişiye bir daha belge verilmez."
+    },
+    {
+     "m": "7",
+     "p": "Limitler her yıl Aralık sonuna kadar valiliklere bildirilir. Yıl içinde değişmez, sonraki yıla devretmez."
+    },
+    {
+     "m": "15",
+     "p": "Sınır Ticaret Merkezi’nin faaliyetine eksiklikler nedeniyle verilen ara altı ayı geçemez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki belge",
+     "basliklar": [
+      "Ölçüt",
+      "Sınır Ticareti Belgesi",
+      "İthalat Uygunluk Belgesi"
+     ],
+     "satirlar": [
+      [
+       "Neyi gösterir?",
+       "Kişinin yetkisini",
+       "Bir ürünün ithal iznini"
+      ],
+      [
+       "Kim düzenler?",
+       "Valilik",
+       "Ticaret odası"
+      ],
+      [
+       "Süre",
+       "3 yıl",
+       "90 gün"
+      ],
+      [
+       "Uzatma",
+       "1’er yıl",
+       "Uzatılamaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "3",
+     "alinti": "Sınır Ticareti Belgesi üç yıl süreyle geçerlidir",
+     "anlam": "Kişi belgesinin süresi."
+    },
+    {
+     "m": "8",
+     "f": "4",
+     "alinti": "düzenlendiği tarihten itibaren 90 gün olup, bu süre uzatılamaz",
+     "anlam": "Ürün belgesinin süresi."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "her bir ürün için ayrı bir İthalat Uygunluk Belgesi",
+     "anlam": "Ürün başına belge."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "yıllık ithalat değer limitinin %5’ini geçemez",
+     "anlam": "Ürün sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sinirtic-belge-k1",
+     "deste": "sayi",
+     "on": "Sınır ticareti kaç ili kapsar?",
+     "arka": "13",
+     "m": "2"
+    },
+    {
+     "id": "sinirtic-belge-k2",
+     "deste": "sure",
+     "on": "Sınır Ticareti Belgesi kaç yıl geçerli?",
+     "arka": "3 yıl",
+     "m": "6"
+    },
+    {
+     "id": "sinirtic-belge-k3",
+     "deste": "sure",
+     "on": "İthalat Uygunluk Belgesi kaç gün geçerli?",
+     "arka": "90 gün",
+     "m": "8"
+    },
+    {
+     "id": "sinirtic-belge-k4",
+     "deste": "makam",
+     "on": "Sınır Ticareti Belgesini kim düzenler?",
+     "arka": "Valilik",
+     "m": "6"
+    },
+    {
+     "id": "sinirtic-belge-k5",
+     "deste": "makam",
+     "on": "İthalat Uygunluk Belgesini kim düzenler?",
+     "arka": "İl ticaret (ve sanayi) odası",
+     "m": "8"
+    },
+    {
+     "id": "sinirtic-belge-k6",
+     "deste": "oran",
+     "on": "Bir ürünün limitteki payı en çok?",
+     "arka": "%5",
+     "m": "7"
+    },
+    {
+     "id": "sinirtic-belge-k7",
+     "deste": "sure",
+     "on": "Esnaf en az ne zamandır faal olmalı?",
+     "arka": "1 yıl",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Belgeden kapıya",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "Ticaret odası",
+      "ayrinti": "Esnaf veya tacir başvurur (m.6)."
+     },
+     {
+      "ad": "Değerlendirme",
+      "sure": "Komisyon",
+      "ayrinti": "İl Değerlendirme Komisyonu karar verir (m.5)."
+     },
+     {
+      "ad": "Sınır Ticareti Belgesi",
+      "sure": "3 yıl",
+      "ayrinti": "Valilik düzenler (m.6)."
+     },
+     {
+      "ad": "İthalat Uygunluk Belgesi",
+      "sure": "90 gün",
+      "ayrinti": "Her ürün için ayrı (m.8)."
+     },
+     {
+      "ad": "İthalat",
+      "sure": "Yetkili kapı",
+      "ayrinti": "Beyanname ve menşe şahadetnamesi aranır (m.9, 18)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kişi belgesi ehliyet, ürün belgesi bilet: ehliyet üç yıl, bilet 90 gün."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 yıl, 90 gün, %5."
+    }
+   ],
+   "tuzak": [
+    "Belgeyi komisyon uygun görür ama düzenleyen başkasıdır.",
+    "90 günlük belge uzatılamaz.",
+    "Belediye sınır ticareti yapamaz."
+   ]
+  },
+  {
+   "id": "islem",
+   "ad": "İthalat, yasaklar ve yaptırımlar",
+   "dk": 30,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "17",
+    "18",
+    "19"
+   ],
+   "amac": "Sınır ticareti eşyasını gümrükte doğru işlemek ve aykırılıkta ne yapılacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "Otuz gün ve değer sınırı",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "İthalat küçük ve yerel kalsın diye iki ölçü birlikte uygulanır: otuz gün ve 75.000 ABD doları karşılığı Türk lirası. Belgenin doksan gün geçerli olması, doksan günde sınırsız mal getirilebileceği anlamına gelmez."
+     ],
+     "ornek": "Esnaf 1 Haziran'da 50.000 dolarlık ürün getirdi. Aynı otuz günlük dönemde en çok 25.000 dolarlık ürün daha getirebilir."
+    },
+    {
+     "b": "Tek ve maktu vergi",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Birçok vergiyi ayrı ayrı hesaplamak yerine tek oran uygulanır. Bu oran KDV ve ÖTV oranlarının toplamıdır. Ürünün ÖTV'si yoksa geriye KDV oranı kalır."
+     ],
+     "ornek": "Ürünün KDV oranı yüzde 20, ÖTV oranı yüzde 10 kabul edilsin. Tek ve maktu vergi oranı yüzde 30'dur; 1.000 TL'lik eşyada 300 TL eder.",
+     "dikkat": "Oranlar toplanır. Olağan ithalatta olduğu gibi önce ÖTV'yi matraha ekleyip üzerine KDV hesaplama."
+    },
+    {
+     "b": "Menşe ve satış yeri",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Kolaylık komşu ülkenin kendi ürünü içindir. Menşe şahadetnamesi bu yüzden istenir. Komşudan geçen ama başka ülkede üretilen mal kapsama girmez.",
+      "Ürün yalnız kapsamdaki illerde satılabilir. Faturada İthalat Uygunluk Belgesinin tarih ve sayısı bulunur; ürünün nereden geldiği böyle izlenir."
+     ],
+     "ornek": "İran'dan gelen kutuda “Çin malı” yazıyorsa malın İran üzerinden gelmesi yetmez. Van'da ithal edilen uygun ürünün Hakkâri'de satışı mümkündür, Ankara'da satışı değildir."
+    },
+    {
+     "b": "Yasaklı olan ve olmayan önlem",
+     "m": [
+      "11",
+      "18",
+      "19"
+     ],
+     "p": [
+      "Damping, sübvansiyon veya korunma önlemine tabi ürün sınır ticaretiyle getirilemez. Yoksa tedbir yan kapıdan aşılmış olurdu. Petrol ürünleri, canlı hayvan ve hayvansal ürünler de dışarıdadır.",
+      "Gözetim farklıdır: gözetim mevzuatı bu eşyaya uygulanmaz. İzne tabi ürün ise tümden yasak değildir, ilgili makam izin verirse getirilebilir. Transit ticaret ve dâhilde işleme yapılamaz."
+     ],
+     "ornek": "İki ürün düşün: biri dampinge karşı vergiye, öteki yalnız gözetime tabi. Birincisi sınır ticaretine konu olamaz; ikincisinde gözetim belgesi aranmaz."
+    },
+    {
+     "b": "Denetim muafiyeti sorumluluğu kaldırmaz",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Ürün, teknik düzenlemelere uygunluk için yapılan ithalat ve ihracat denetiminden muaftır. Fakat güvensiz üründen ithalatçı 7223 sayılı Kanun'a göre sorumludur. Tarım ve Orman Bakanlığının denetimine giren ürünlerde de genel hükümler geçerlidir."
+     ],
+     "ornek": "Elektrikli ısıtıcı gümrükte teknik denetime takılmadı ama satışta yangın tehlikesi taşıdığı anlaşıldı. İthalatçı “denetlenmedi” diyerek sorumluluktan kurtulamaz."
+    },
+    {
+     "b": "Beyanname, kapı ve ihracat",
+     "m": [
+      "10",
+      "13",
+      "14",
+      "18"
+     ],
+     "p": [
+      "İşlem özel olsa da gümrük beyannamesi verilir. İhracatta fatura ve ihracatçı birliğinin onayladığı beyanname yetkili gümrüğe sunulur.",
+      "Kapı ile ülke eşleştirilmiştir. Örneğin Sarp Gürcistan, Gürbulak İran, Dilucu Nahçıvan, Öncüpınar Suriye içindir. Sınır Ticaret Merkezleri Sarısu, Esendere, Kapıköy ve Dilucu'dur."
+     ],
+     "ornek": "Şırnaklı tacir Habur'dan Irak ile sınır ticareti yapabilir. Aynı kapı Suriye ile sınır ticareti için gösterilmemiştir."
+    },
+    {
+     "b": "Aykırılığın ağır sonucu",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Sahte menşe belgesinde olağan ithalatta ödenecek vergi ve yüklerin tamamı alınır, ayrıca 4458 m.234/1-a'ya göre ceza uygulanır. Kapsam dışı ilde satışta gümrük vergisi ve ek yükler tahsil edilir. Belgeden fazla ithalatta fazlalık için gümrük mevzuatı işler.",
+      "Bu üç durumda İthalat Uygunluk Belgesini valilik iptal eder ve bir daha belge verilmez. Fiil kaçakçılık suçuysa 5607 sayılı Kanun da uygulanır."
+     ],
+     "ornek": "Belgede 10 ton yazıyor, 12 ton geldi. İşlem 2 ton için gümrük mevzuatına göre yapılır; belge de iptal edilir."
+    }
+   ],
+   "temel": [
+    "İthalatta tek ve maktu vergi uygulanır.",
+    "Eşya mutlaka o komşu ülkede üretilmiş olmalıdır.",
+    "Getirilen ürün yalnız kapsamdaki illerde satılabilir."
+   ],
+   "sinav": [
+    "30 gün içinde en fazla 75.000 ABD Doları karşılığı eşya (m.9).",
+    "Tek ve maktu vergi = KDV oranı + ÖTV oranı (m.9).",
+    "Menşe şahadetnamesi aranır; üçüncü ülke malına izin yoktur (m.9).",
+    "Damping, sübvansiyon ve korunma önlemine tabi ürünler ile petrol ürünleri konu edilemez (m.11). Canlı hayvan ve hayvansal ürün ticareti yapılamaz.",
+    "Gözetim mevzuatı bu eşyaya uygulanmaz (m.19). Transit ticaret ve dâhilde işleme yapılamaz (m.18).",
+    "İller dışında satılan eşyanın gümrük vergisi ve ek mali yükleri 6183’e göre tahsil edilir (m.17)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Ürünler teknik düzenleme denetiminden muaftır; ama güvenli olması ithalatçının sorumluluğundadır."
+    },
+    {
+     "m": "17",
+     "p": "Sahte menşe belgesinde vergilerin tamamı alınır ve 4458 m.234/1-a’ya göre para cezası uygulanır."
+    },
+    {
+     "m": "18",
+     "p": "İşlem “özel” olsa da gümrük beyannamesi düzenlenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Aykırılık ve sonucu",
+     "basliklar": [
+      "Aykırılık",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Gerçek dışı menşe belgesi",
+       "Vergilerin tamamı + 4458 m.234/1-a cezası"
+      ],
+      [
+       "Kapsam dışı ilde satış",
+       "Gümrük vergisi ve ek yükler 6183’e göre"
+      ],
+      [
+       "Belgedekinden fazla ithalat",
+       "Fazlası için gümrük mevzuatı"
+      ],
+      [
+       "Üçünde de",
+       "İthalat Uygunluk Belgesi iptal, bir daha verilmez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "30 gün içerisinde en fazla 75.000 ABD Doları karşılığı Türk Lirası değerinde eşya ithal edilebilir",
+     "anlam": "Değer sınırı."
+    },
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "katma değer vergisi ile özel tüketim vergisi oranları toplamı olarak hesaplanır",
+     "anlam": "Tek ve maktu vergi."
+    },
+    {
+     "m": "9",
+     "f": "3",
+     "alinti": "Üçüncü ülke menşeli ürünlerin bu Karar kapsamında ithalatına izin verilmez",
+     "anlam": "Menşe."
+    },
+    {
+     "m": "19",
+     "f": "1",
+     "alinti": "ithalatta gözetim uygulanmasına ilişkin mevzuat hükümleri, bu Karar kapsamındaki eşya için uygulanmaz",
+     "anlam": "Gözetim yok."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sinirtic-islem-k1",
+     "deste": "sayi",
+     "on": "30 günde en fazla ithalat değeri?",
+     "arka": "75.000 ABD Doları",
+     "m": "9"
+    },
+    {
+     "id": "sinirtic-islem-k2",
+     "deste": "kavram",
+     "on": "Tek ve maktu vergi neyin toplamıdır?",
+     "arka": "KDV ve ÖTV oranlarının",
+     "m": "9"
+    },
+    {
+     "id": "sinirtic-islem-k3",
+     "deste": "kavram",
+     "on": "Üçüncü ülke malı getirilebilir mi?",
+     "arka": "Hayır",
+     "m": "9"
+    },
+    {
+     "id": "sinirtic-islem-k4",
+     "deste": "kavram",
+     "on": "Gözetim uygulanır mı?",
+     "arka": "Hayır",
+     "m": "19"
+    },
+    {
+     "id": "sinirtic-islem-k5",
+     "deste": "kavram",
+     "on": "Dâhilde işleme yapılabilir mi?",
+     "arka": "Hayır",
+     "m": "18"
+    },
+    {
+     "id": "sinirtic-islem-k6",
+     "deste": "kavram",
+     "on": "Sınır ticaretini izlemekten kim sorumludur?",
+     "arka": "İlgili valiler",
+     "m": "18"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Yetkili kapılar",
+    "gruplar": [
+     {
+      "ad": "Gürcistan",
+      "ogeler": [
+       {
+        "ad": "Sarp",
+        "ayrinti": "Artvin (m.13)."
+       },
+       {
+        "ad": "Türkgözü",
+        "ayrinti": "Ardahan (m.13)."
+       },
+       {
+        "ad": "Aktaş",
+        "ayrinti": "Ardahan ve Kars (m.13)."
+       }
+      ]
+     },
+     {
+      "ad": "İran",
+      "ogeler": [
+       {
+        "ad": "Gürbulak",
+        "ayrinti": "Ağrı ve Iğdır (m.13)."
+       },
+       {
+        "ad": "Kapıköy",
+        "ayrinti": "Van (m.13)."
+       },
+       {
+        "ad": "Esendere",
+        "ayrinti": "Hakkâri (m.13)."
+       }
+      ]
+     },
+     {
+      "ad": "Irak",
+      "ogeler": [
+       {
+        "ad": "Habur",
+        "ayrinti": "Şırnak ve Hakkâri (m.13)."
+       },
+       {
+        "ad": "Derecik",
+        "ayrinti": "Hakkâri (m.13)."
+       },
+       {
+        "ad": "Üzümlü",
+        "ayrinti": "Hakkâri (m.13)."
+       }
+      ]
+     },
+     {
+      "ad": "Suriye",
+      "ogeler": [
+       {
+        "ad": "Nusaybin",
+        "ayrinti": "Mardin (m.13)."
+       },
+       {
+        "ad": "Akçakale",
+        "ayrinti": "Şanlıurfa (m.13)."
+       },
+       {
+        "ad": "Karkamış",
+        "ayrinti": "Gaziantep (m.13)."
+       },
+       {
+        "ad": "Öncüpınar",
+        "ayrinti": "Kilis (m.13)."
+       },
+       {
+        "ad": "Cilvegözü",
+        "ayrinti": "Hatay (m.13)."
+       }
+      ]
+     },
+     {
+      "ad": "Nahçıvan",
+      "ogeler": [
+       {
+        "ad": "Dilucu",
+        "ayrinti": "Kars ve Iğdır (m.13)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30-75: otuz günde yetmiş beş bin."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Van’daki esnaf Kapıköy’den İran üzümü getirir. Ankara’ya gönderirse vergisi peşinden gelir."
+    }
+   ],
+   "tuzak": [
+    "Yasak olan önlemler damping, sübvansiyon ve korunmadır; gözetim değildir.",
+    "Vergi KDV’den ibaret değildir, ÖTV oranı da eklenir.",
+    "Beyanname yine düzenlenir."
+   ]
+  }
+ ]
+}

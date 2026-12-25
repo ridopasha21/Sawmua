@@ -1,0 +1,816 @@
+{
+ "id": "esnafgk",
+ "ad": "Esnaf ve Sanatkârlar Meslek Kuruluşları Genel Kurul Yönetmeliği",
+ "kisa": "Esnaf Genel Kurulu",
+ "belge": "7.5.9443",
+ "aciklama": "Genel kurul takvimi, çoğunluk, yargı gözetiminde seçim, Bakanlık temsilcisi.",
+ "konular": [
+  {
+   "id": "toplanti",
+   "ad": "Toplantı zamanı, çağrı ve çoğunluk",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Oda, birlik, federasyon ve Konfederasyon genel kurulunun ne zaman, nasıl toplanıp karar aldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Takvim neden kademeli?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Birliğin genel kurulunu odaların temsilcileri, Konfederasyonun genel kurulunu birlik ve federasyonların temsilcileri oluşturur. Bu yüzden önce alttaki kuruluş seçimini bitirir.",
+      "Oda yılın ilk üç ayında, birlik mayısta, federasyon haziranda, Konfederasyon eylülde toplanır. Hepsi dört yılda birdir."
+     ]
+    },
+    {
+     "b": "İlan ve bilgilendirme",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Toplantının yeri, tarihi, saati ve gündemi en az 15 gün önce e-esnaf ve sanatkâr veri tabanında yayımlanır. Oda ve birlik ayrıca yerel gazetede, federasyon ve Konfederasyon ülke çapında yayımlanan gazetede ilan verir.",
+      "Raporlar da 15 gün önce üyelerin bilgisine sunulur, bir üst kuruluşa yazıyla haber verilir."
+     ]
+    },
+    {
+     "b": "Zamanında yapılmazsa",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Toplantıyı yapmayan kuruluşun işlemlerini üç kişilik bir kurul yürütür. Oda için birlik, birlik ve federasyon için Konfederasyon, Konfederasyon için Bakanlık görevlendirir. Genel kurul iki ay içinde yapılır."
+     ],
+     "ornek": "Bir oda mart sonuna kadar toplanmadı. Üç kişilik kurulu bağlı olduğu birlik görevlendirir; kurul 10 Nisan'da görevlendirilmişse genel kurul 10 Haziran'a kadar yapılır.",
+     "dikkat": "Her zaman bir üst kuruluş devreye girer. Bakanlık yalnız en üstteki Konfederasyon için görevlendirir."
+    },
+    {
+     "b": "Gündem",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Gündemde olmayan bir konu, hazır bulunanların beşte birinin yazılı isteği üzerine oylanarak eklenebilir. Bakanlığın istediği konu ise oylamasız gündeme girer.",
+      "Ana sözleşme değişikliği ve fesih bu yolla eklenemez; ilan edilen gündemde bulunmaları gerekir."
+     ],
+     "ornek": "Toplantıda 150 üye varsa gündeme konu eklemek için en az 30 üyenin yazılı isteği gerekir."
+    },
+    {
+     "b": "Olağanüstü toplantı",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Yönetim kurulu, denetim kurulu, haklı sebep varsa Bakanlık ya da yeterli sayıda üyenin noter kanalıyla başvurusu olağanüstü toplantıya yol açar.",
+      "Olağanüstü toplantıda çağrıdaki gündemin dışına hiç çıkılamaz."
+     ]
+    },
+    {
+     "b": "Çoğunluk",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "İlk toplantıda üyelerin yarıdan fazlası aranır. Sağlanamazsa toplantı en çok bir ay ertelenir; ara odada en az beş, öbürlerinde en az iki gündür.",
+      "İkinci toplantıda odalar için eşik düşer: yönetim ve denetim kurulu üye toplamının beş katı yeter. Öbür kuruluşlarda yarıdan fazla kuralı sürer.",
+      "Üye toplantıya kendisi katılır, vekil gönderemez. Birden çok temsil hakkı olanın her hakkı için ayrı oyu vardır."
+     ],
+     "ornek": "Yönetim kurulunda 7, denetim kurulunda 3 üyesi olan odada ikinci toplantı için en az (7+3) × 5 = 50 üye gerekir."
+    }
+   ],
+   "temel": [
+    "Olağan genel kurul dört yılda bir yapılır.",
+    "Sıra aşağıdan yukarıya gider: oda, birlik, federasyon, Konfederasyon.",
+    "Çağrıyı yönetim kurulu yapar."
+   ],
+   "sinav": [
+    "Oda ocak, şubat ve martta; birlik mayısta; federasyon haziranda; Konfederasyon eylülde toplanır (m.5).",
+    "Yer, tarih, saat ve gündem en az 15 gün önce ilan edilir (m.5).",
+    "Yeni kurulan kuruluş ilk genel kurulunu 90 gün içinde yapar (m.5).",
+    "Açılış için üyelerin yarıdan fazlası gerekir (m.8).",
+    "İki toplantı arasında odada en az 5, öbürlerinde en az 2 gün bulunur; erteleme bir ayı geçemez (m.8).",
+    "Fesih için üyelerin üçte ikisi, ana sözleşme değişikliği için yarıdan fazlası gerekir (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Aylar basamakla artar. Alt kuruluş seçimini bitirir, üst kuruluşun genel kurul üyeleri ondan sonra belli olur."
+    },
+    {
+     "m": "6",
+     "p": "İki konu ilan edilen gündemde yoksa konuşulamaz: ana sözleşme değişikliği ve fesih."
+    },
+    {
+     "m": "8",
+     "p": "İkinci toplantıda kolaylık yalnız odalara tanınmıştır. Öbür kuruluşlarda yine yarıdan fazla aranır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Olağan genel kurul ayları",
+     "basliklar": [
+      "Kuruluş",
+      "Ay"
+     ],
+     "satirlar": [
+      [
+       "Oda",
+       "Ocak, Şubat, Mart"
+      ],
+      [
+       "Birlik",
+       "Mayıs"
+      ],
+      [
+       "Federasyon",
+       "Haziran"
+      ],
+      [
+       "Konfederasyon",
+       "Eylül"
+      ]
+     ]
+    },
+    {
+     "ad": "Karar çoğunlukları",
+     "basliklar": [
+      "Konu",
+      "Çoğunluk"
+     ],
+     "satirlar": [
+      [
+       "Olağan kararlar",
+       "Toplantıya katılan üyelerin çoğunluğu"
+      ],
+      [
+       "Ana sözleşme değişikliği",
+       "Genel kurul üyelerinin yarısından fazlası"
+      ],
+      [
+       "Fesih",
+       "Genel kurul üyelerinin üçte ikisi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "olağan genel kurul toplantıları yönetim kurulu tarafından yapılacak çağrı üzerine, dört yılda bir",
+     "anlam": "Dönem."
+    },
+    {
+     "m": "8",
+     "f": "",
+     "alinti": "İki toplantı arasındaki süre odalarda beş, diğerlerinde iki günden az olamaz",
+     "anlam": "Ara süresi."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "vekâlet kabul edilmez",
+     "anlam": "Bizzat katılım."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "esnafgk-toplanti-k1",
+     "deste": "sure",
+     "on": "Olağan genel kurul kaç yılda bir yapılır?",
+     "arka": "4 yıl",
+     "m": "5"
+    },
+    {
+     "id": "esnafgk-toplanti-k2",
+     "deste": "sure",
+     "on": "Toplantı en az kaç gün önce ilan edilir?",
+     "arka": "15 gün",
+     "m": "5"
+    },
+    {
+     "id": "esnafgk-toplanti-k3",
+     "deste": "sure",
+     "on": "Yeni kuruluş ilk genel kurulunu ne kadar sürede yapar?",
+     "arka": "90 gün",
+     "m": "5"
+    },
+    {
+     "id": "esnafgk-toplanti-k4",
+     "deste": "sayi",
+     "on": "Fesih kararı için hangi çoğunluk gerekir?",
+     "arka": "Genel kurul üyelerinin üçte ikisi",
+     "m": "8"
+    },
+    {
+     "id": "esnafgk-toplanti-k5",
+     "deste": "sure",
+     "on": "Odada iki toplantı arasında en az kaç gün olur?",
+     "arka": "5 gün",
+     "m": "8"
+    },
+    {
+     "id": "esnafgk-toplanti-k6",
+     "deste": "kavram",
+     "on": "Genel kurulda vekâletle oy kullanılır mı?",
+     "arka": "Hayır",
+     "m": "9"
+    },
+    {
+     "id": "esnafgk-toplanti-k7",
+     "deste": "sayi",
+     "on": "Başkanlık divanında kaç kâtip üye bulunur?",
+     "arka": "3",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Toplantıdan karara",
+    "adimlar": [
+     {
+      "ad": "Çağrı ve ilan",
+      "sure": "en az 15 gün önce",
+      "ayrinti": "Yer, tarih, saat, gündem"
+     },
+     {
+      "ad": "İlk toplantı",
+      "ayrinti": "Üyelerin yarıdan fazlası aranır"
+     },
+     {
+      "ad": "Çoğunluk yoksa erteleme",
+      "sure": "en çok 1 ay",
+      "ayrinti": "Odada en az 5, öbürlerinde en az 2 gün sonra"
+     },
+     {
+      "ad": "Divan seçimi",
+      "ayrinti": "Başkan, başkan vekili, üç kâtip"
+     },
+     {
+      "ad": "Görüşme ve karar",
+      "ayrinti": "Katılanların çoğunluğu"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sıra",
+     "metin": "Oda kışta, birlik mayısta, federasyon haziranda, Konfederasyon eylülde."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "4 yıl, 15 gün, 90 gün, 1 ay."
+    }
+   ],
+   "tuzak": [
+    "Fesih ile ana sözleşme değişikliğinin çoğunluğu karıştırılır.",
+    "İki günlük ara odalar için değildir.",
+    "Genel kurul zamanında yapılmazsa oda için görev Bakanlığın değil, bağlı olunan birliğindir."
+   ]
+  },
+  {
+   "id": "secim",
+   "ad": "Seçim ve seçilme şartları",
+   "dk": 35,
+   "maddeler": [
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Yargı gözetimindeki seçimin sürelerini, seçilme şartlarını ve görev yasaklarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Seçimin güvencesi: yargı",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Seçimi kuruluşun yönetimi değil, ilçe seçim kurulu başkanı olan hâkim denetler. Liste ona en az 20 gün önce üç nüsha hâlinde verilir.",
+      "Hâkim listeyi en geç iki günde onaylar, liste yedi gün ilan edilir. Bu sürede yapılan itirazı hâkim en geç iki günde kesin karara bağlar."
+     ]
+    },
+    {
+     "b": "Sandık ve oy",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Sandık kurulu bir başkan ve iki üyedir. Kurul, kamu görevlileri ya da aday olmayan üyeler arasından atanır; başkan yoksa en yaşlı üye başkanlık eder.",
+      "Bin kişiden kalabalık genel kurulda her bin kişi için bir sandık konur; iki yüze kadar fazlalık sayılmaz. Oylama saat 17.00'ye kadar sürer, sırada bekleyen oyunu kullanır."
+     ],
+     "ornek": "2.150 üyeli genel kurulda iki sandık yeter, çünkü 150 kişilik fazlalık dikkate alınmaz."
+    },
+    {
+     "b": "Sonuç, itiraz, iptal",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Sonuçlara tutanağın düzenlenmesinden sonra iki gün içinde itiraz edilir; hâkim aynı gün kesin karar verir.",
+      "Hâkim seçimi durdurur ya da iptal ederse üç iş günü içinde il seçim kuruluna gidilir. İl seçim kurulu en geç iki iş gününde kesin karar verir.",
+      "İptal kesinleşince seçim, bir aydan az ve iki aydan fazla olmayan bir süre içinde bir pazar günü yenilenir."
+     ],
+     "dikkat": "İl seçim kurulu yolu yalnız durdurma ve iptal kararı içindir."
+    },
+    {
+     "b": "Seçilme şartları",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Yönetim kurulu için en az ilkokul, denetim ve disiplin kurulu için en az lise aranır. Denetimde liseli üye yoksa ilköğretim ya da ortaokul mezunu da seçilebilir.",
+      "Adayın kesintisiz en az iki yıldır odaya kayıtlı ve hâlen çalışıyor olması gerekir. Yeni kurulan odada bu süre aranmaz.",
+      "Şartı görev sırasında kaybedenin üyeliği kendiliğinden düşer; en çok oy alan yedek çağrılır."
+     ]
+    },
+    {
+     "b": "Görev yasakları",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Denetim ve disiplin kurulu üyesi aynı kuruluşun yönetiminde bulunamaz. Eşi, üstsoyu, altsoyu ve ikinci derece kan hısımları da aynı dönemde organlarda görev alamaz.",
+      "Bir kişi bir kuruluştaki üyeliğinin yanında en fazla iki kuruluşta daha organ üyesi olabilir."
+     ],
+     "ornek": "Bir odanın yönetim kurulu üyesi, bağlı birliğin yönetiminde ve bir federasyonun denetiminde de görev alabilir. Dördüncü bir üyelik alamaz."
+    }
+   ],
+   "temel": [
+    "Seçim tek dereceli, gizli oylu ve açık tasniflidir.",
+    "Seçim hâkim gözetiminde yapılır.",
+    "Seçilecek kişi kesintisiz en az iki yıldır odaya kayıtlı ve çalışıyor olmalıdır."
+   ],
+   "sinav": [
+    "Liste seçimden en az 20 gün önce ilçe seçim kuruluna üç nüsha verilir (m.11).",
+    "Onaylanan liste 7 gün ilan edilir (m.11).",
+    "Sandık kurulu bir başkan ve iki üyedir; ayrıca üç yedek belirlenir (m.11).",
+    "Oy verme en geç 17.00'ye kadar sürer; sırada bekleyen oyunu kullanır (m.11).",
+    "Yönetim kurulu için en az ilkokul, denetim ve disiplin kurulu için en az lise aranır (m.12).",
+    "Bir kişi en çok üç organ üyeliği taşır; aynı kişi birlik ve federasyon başkanı olamaz (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "11",
+     "p": "İptal kesinleşince yeni seçim bir aydan az, iki aydan fazla olmayan bir sürede, pazar günü yapılır; o gün yalnız seçim yapılır."
+    },
+    {
+     "m": "12",
+     "p": "Eğitim şartı görev ağırlığına göre artar: yönetimde ilkokul, denetimde lise. Denetimde liseli üye yoksa ortaokul mezunu da seçilebilir."
+    },
+    {
+     "m": "13",
+     "p": "Denetleyen ile yönetilen ayrı tutulur: denetim ve disiplin kurulu üyesi aynı kuruluşun yönetiminde bulunamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Seçim takvimi",
+     "basliklar": [
+      "Adım",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Listenin ilçe seçim kuruluna verilmesi",
+       "Toplantıdan en az 20 gün önce"
+      ],
+      [
+       "Hâkimin onayı",
+       "En geç 2 gün"
+      ],
+      [
+       "Listenin ilanı",
+       "7 gün"
+      ],
+      [
+       "Listeye itirazın karara bağlanması",
+       "En geç 2 gün"
+      ],
+      [
+       "Sonuçlara itiraz",
+       "Tutanaktan sonra 2 gün"
+      ],
+      [
+       "Oy pusulalarının saklanması",
+       "3 ay"
+      ]
+     ]
+    },
+    {
+     "ad": "En az eğitim şartı",
+     "basliklar": [
+      "Kurul",
+      "Şart"
+     ],
+     "satirlar": [
+      [
+       "Yönetim kurulu",
+       "İlkokul"
+      ],
+      [
+       "Denetim kurulu",
+       "Lise; bulunmazsa ortaokul"
+      ],
+      [
+       "Disiplin kurulu",
+       "Lise"
+      ],
+      [
+       "Konfederasyon denetimine dışarıdan seçilen",
+       "Dört yıllık yüksekokul ve denetim formasyonu"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "11",
+     "f": "",
+     "alinti": "yargı gözetiminde gizli oyla ve açık tasnifle yapılır",
+     "anlam": "Seçimin biçimi."
+    },
+    {
+     "m": "11",
+     "f": "",
+     "alinti": "üç nüsha olarak o yer ilçe seçim kurulu başkanlığına",
+     "anlam": "Listenin verileceği yer."
+    },
+    {
+     "m": "13",
+     "f": "",
+     "alinti": "Aynı kişi birlik ve federasyon başkanı olamaz",
+     "anlam": "İki başkanlık birleşmez."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "esnafgk-secim-k1",
+     "deste": "sure",
+     "on": "Katılacaklar listesi seçimden en az kaç gün önce verilir?",
+     "arka": "20 gün",
+     "m": "11"
+    },
+    {
+     "id": "esnafgk-secim-k2",
+     "deste": "sure",
+     "on": "Onaylı liste kaç gün ilan edilir?",
+     "arka": "7 gün",
+     "m": "11"
+    },
+    {
+     "id": "esnafgk-secim-k3",
+     "deste": "sayi",
+     "on": "Sandık kurulu kaç kişiden oluşur?",
+     "arka": "Bir başkan ve iki üye",
+     "m": "11"
+    },
+    {
+     "id": "esnafgk-secim-k4",
+     "deste": "sure",
+     "on": "Seçim belgeleri ne kadar saklanır?",
+     "arka": "3 ay",
+     "m": "11"
+    },
+    {
+     "id": "esnafgk-secim-k5",
+     "deste": "kavram",
+     "on": "Yönetim kurulu üyeliği için en az eğitim nedir?",
+     "arka": "İlkokul",
+     "m": "12"
+    },
+    {
+     "id": "esnafgk-secim-k6",
+     "deste": "sayi",
+     "on": "Bir kişi en çok kaç organ üyeliği taşıyabilir?",
+     "arka": "3",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Seçimin yolu",
+    "adimlar": [
+     {
+      "ad": "Liste ilçe seçim kuruluna",
+      "sure": "en az 20 gün önce",
+      "ayrinti": "Üç nüsha, mühürlü"
+     },
+     {
+      "ad": "Hâkim onayı",
+      "sure": "en geç 2 gün",
+      "ayrinti": "Eksikler tamamlattırılır"
+     },
+     {
+      "ad": "İlan ve itiraz",
+      "sure": "7 gün",
+      "ayrinti": "İtiraz en geç 2 günde kesin karara bağlanır"
+     },
+     {
+      "ad": "Oy verme",
+      "sure": "17.00'ye kadar",
+      "ayrinti": "Gizli oy, açık tasnif"
+     },
+     {
+      "ad": "Sonuca itiraz",
+      "sure": "2 gün",
+      "ayrinti": "Hâkim aynı gün inceler"
+     },
+     {
+      "ad": "Kesin sonuç",
+      "ayrinti": "Hâkim ilan eder"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "20 gün liste, 7 gün ilan, 2 gün itiraz, 3 ay saklama."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yöneten ilkokul, denetleyen lise."
+    }
+   ],
+   "tuzak": [
+    "Hâkimin listeye itiraz kararı kesindir; il seçim kuruluna yalnız seçimi durdurma ya da iptal kararı götürülür.",
+    "İki yıllık kayıt şartı yeni kurulan odalarda aranmaz.",
+    "Üç görev sınırı ilk görevle birlikte sayılır: en fazla iki kuruluşta daha görev alınır."
+   ]
+  },
+  {
+   "id": "temsilci",
+   "ad": "Bakanlık temsilcisi",
+   "dk": 20,
+   "maddeler": [
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19"
+   ],
+   "amac": "Temsilciyi kimin görevlendirdiğini, niteliklerini ve toplantıdaki yetkilerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden zorunlu?",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Genel kurulun mevzuata uygun yapıldığını dışarıdan bir göz doğrular. Temsilcinin imzası olmayan liste ve tutanak hüküm ifade etmez.",
+      "Kuruluş görevini yapıp temsilci istemişse, temsilcinin gelmemesinin yükünü taşımaz: durum mülki idare amirine bildirilir, yine gelen olmazsa bir saat sonra toplantı başlar."
+     ]
+    },
+    {
+     "b": "Kim görevlendirir?",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Federasyon ve Konfederasyon için Genel Müdürlük, oda ve birlik için valilik görevlendirir. Genel Müdürlük gerekli görürse alt basamağa da temsilci yollayabilir.",
+      "Başvuru toplantıdan en az 15 gün önce yazıyla yapılır; ilanın ve toplantı kararının belgesi eklenir."
+     ],
+     "dikkat": "15. maddede kaymakamlık sayılmaz; oda ilçede olsa da temsilciyi valilik görevlendirir."
+    },
+    {
+     "b": "Nitelikleri",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Temsilci ilgili birimlerde asil memur olmalı, en az lise ve dengi okulu bitirmeli, Bakanlığın düzenlediği eğitime katılmış olmalıdır. Aday memur temsilci olamaz."
+     ]
+    },
+    {
+     "b": "Toplantıdaki yetkileri",
+     "m": [
+      "18"
+     ],
+     "p": [
+      "Temsilci ilanı, listeyi ve yeter sayıyı kontrol eder, sakınca yoksa görüşmelerin başlamasına izin verir. Gündemden çıkılırsa divana sözle hatırlatır.",
+      "Düzen sürekli bozulursa divanın görüşünü alıp bir saate kadar ara verebilir. Aradan sonra da sürdürülemiyorsa divanın uygun görüşüyle toplantıyı durdurup erteler."
+     ],
+     "ornek": "Divan seçiminde açık oylamanın sayımına itiraz edildi. Oyları temsilci sayar ve kesin sonucu belirler."
+    },
+    {
+     "b": "Ücret",
+     "m": [
+      "19"
+     ],
+     "p": [
+      "Her temsilciye her toplantı için iş gününde brüt asgari ücretin onda biri net ödenir. Toplantı tatile rastlarsa ücret yüzde elli artar.",
+      "Tutarı toplantıyı yapan kuruluş, görevlendirmenin yazıyla bildirilmesinden sonra üç iş günü içinde muhasebe birimine yatırır."
+     ],
+     "ornek": "Brüt asgari ücret 40.000 lira varsayılırsa iş günü ücreti 4.000, pazar günü ücreti 6.000 liradır."
+    }
+   ],
+   "temel": [
+    "Temsilci olmadan yapılan genel kurul geçerli olmaz.",
+    "Temsilci toplantıyı yönetmez, denetler.",
+    "Toplantıyı yöneten başkanlık divanıdır."
+   ],
+   "sinav": [
+    "Konfederasyon ve federasyona Genel Müdürlük, birlik ve odaya valilik temsilci görevlendirir (m.15).",
+    "Temsilci en az 15 gün önce yazıyla istenir (m.16).",
+    "Temsilci en az lise mezunu, asil memur ve eğitim almış olmalıdır (m.17).",
+    "Temsilci gelmez ve ikinci bildirimden sonra da gelmezse bir saat sonra toplantı başlar (m.14).",
+    "Toplantıya en çok bir saat ara verebilir (m.18).",
+    "Ücret iş gününde brüt asgari ücretin onda biridir, tatilde %50 artar (m.19)."
+   ],
+   "analiz": [
+    {
+     "m": "14",
+     "p": "Kural geçersizliktir, istisna kuruluşu korur: usulüne uygun başvurmuşsa temsilcinin gelmemesi toplantıyı durdurmaz."
+    },
+    {
+     "m": "18",
+     "p": "Ara verme ile erteleme ayrıdır. Arada divanın görüşü alınır, ertelemede uygun görüşü şarttır."
+    },
+    {
+     "m": "15",
+     "p": "Genel Müdürlük gerekli görürse oda ve birlik toplantısına da temsilci gönderebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Temsilciyi kim görevlendirir?",
+     "basliklar": [
+      "Toplantı",
+      "Makam"
+     ],
+     "satirlar": [
+      [
+       "Konfederasyon",
+       "Genel Müdürlük"
+      ],
+      [
+       "Federasyon",
+       "Genel Müdürlük"
+      ],
+      [
+       "Birlik",
+       "Valilik"
+      ],
+      [
+       "Oda",
+       "Valilik"
+      ]
+     ]
+    },
+    {
+     "ad": "Ara verme ve erteleme",
+     "basliklar": [
+      "Durum",
+      "Şart",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Düzen sürekli bozuluyor",
+       "Divanın görüşü alınır",
+       "Bir saate kadar ara"
+      ],
+      [
+       "Aradan sonra da sürdürülemiyor",
+       "Divanın uygun görüşü gerekir",
+       "Toplantı durdurulur ve ertelenir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "yine gelmezse bir saat sonra toplantıya başlanır",
+     "anlam": "Temsilci gelmezse."
+    },
+    {
+     "m": "17",
+     "f": "",
+     "alinti": "asil memur olarak çalışıyor olmak",
+     "anlam": "Nitelik."
+    },
+    {
+     "m": "18",
+     "f": "",
+     "alinti": "toplantıya bir saate kadar ara vermek",
+     "anlam": "Ara yetkisi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "esnafgk-temsilci-k1",
+     "deste": "makam",
+     "on": "Oda genel kuruluna temsilciyi kim görevlendirir?",
+     "arka": "Valilik",
+     "m": "15"
+    },
+    {
+     "id": "esnafgk-temsilci-k2",
+     "deste": "makam",
+     "on": "Federasyon genel kuruluna temsilciyi kim görevlendirir?",
+     "arka": "Genel Müdürlük",
+     "m": "15"
+    },
+    {
+     "id": "esnafgk-temsilci-k3",
+     "deste": "sure",
+     "on": "Temsilci en az kaç gün önce istenir?",
+     "arka": "15 gün",
+     "m": "16"
+    },
+    {
+     "id": "esnafgk-temsilci-k4",
+     "deste": "kavram",
+     "on": "Temsilci en az hangi okulu bitirmiş olmalıdır?",
+     "arka": "Lise ve dengi",
+     "m": "17"
+    },
+    {
+     "id": "esnafgk-temsilci-k5",
+     "deste": "sure",
+     "on": "Temsilci en çok ne kadar ara verebilir?",
+     "arka": "Bir saat",
+     "m": "18"
+    },
+    {
+     "id": "esnafgk-temsilci-k6",
+     "deste": "oran",
+     "on": "Tatil günü ücreti ne kadar artar?",
+     "arka": "%50",
+     "m": "19"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Temsilci gelmedi, toplantı ne olur?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Temsilci usulüne uygun istenmiş ve görevlendirilmiş mi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Mülki idare amirine bildirilince geldi mi?",
+      "secenek": [
+       [
+        "Geldi",
+        "d"
+       ],
+       [
+        "Gelmedi",
+        "e"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Temsilcisiz yapılan toplantı geçerli olmaz.",
+      "m": "14"
+     },
+     "d": {
+      "sonuc": "Toplantı temsilciyle başlar.",
+      "m": "14"
+     },
+     "e": {
+      "sonuc": "Bir saat sonra toplantıya başlanır.",
+      "m": "14"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Üst iki kuruluşa Ankara, alt iki kuruluşa Vali."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 gün önce iste, 1 saat bekle, onda bir öde."
+    }
+   ],
+   "tuzak": [
+    "Temsilci oy sayımını genel olarak yapmaz; yalnız divan seçimindeki itirazda sayar.",
+    "Ücret Bakanlıktan çıkmaz; tutarı toplantıyı yapan kuruluş yatırır.",
+    "Toplantı yeter sayısını saptayan tutanağı temsilci en az iki üyeyle imzalar."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "id": "ikramiye",
+ "ad": "5607 sayılı Kanuna Göre İkramiye Ödenmesi Hakkında Yönetmelik",
+ "kisa": "İkramiye",
+ "belge": "7.5.34313",
+ "aciklama": "Muhbir ve el koyma ikramiyesi: pay, oran, kıymet, ödeme zamanı.",
+ "konular": [
+  {
+   "id": "esaslar",
+   "ad": "İkramiyenin paylaşımı, oranı ve zamanı",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "4",
+    "10",
+    "12",
+    "13",
+    "14",
+    "15",
+    "17",
+    "18",
+    "19"
+   ],
+   "amac": "Bir yakalamada ikramiyenin kime, hangi oranda ve ne zaman ödeneceğini söyleyebilmek.",
+   "anlatim": [
+    {
+     "b": "İkramiye kime, niçin verilir?",
+     "m": [
+      "2",
+      "4",
+      "15"
+     ],
+     "p": [
+      "İkramiye, kaçakçılığı ortaya çıkarmaya yardım edenle yakalamaya fiilen emek veren görevliyi ödüllendirir. Muhbir haber verendir. El koyma ikramiyesine hak kazanan ise olayda gerçekten görev yapan kolluk görevlisidir.",
+      "Yalnız kapıda eşyayı tutan memur değil, izleme ya da analizle yakalamaya somut katkı sağlayan görevli de hak kazanabilir. Fakat kaçakçılığı önlemekle yükümlü kişi “haber verdim” diyerek muhbir payı alamaz."
+     ],
+     "ornek": "Kaçakçılık biriminin memuru iş dışında öğrendiği bilgiyi verdi. Görevi nedeniyle muhbir ikramiyesi alamaz; olayda gerçekten görev yapmışsa el koyma payı ayrıca değerlendirilir.",
+     "dikkat": "Hazırlık çalışması yapan ile hiçbir katkısı olmayan aynı listeye yazılmaz."
+    },
+    {
+     "b": "Önce oran, sonra paylaşım",
+     "m": [
+      "15",
+      "17",
+      "19"
+     ],
+     "p": [
+      "Kaçak eşya sahipliyse değerinin yüzde ellisi, sahipsizse yüzde yirmi beşi ikramiyeye esas olur. Muhbir varsa bulunan ikramiye iki eşit parçaya ayrılır: yarısı muhbire, yarısı el koyanlara.",
+      "El koyma tarafındaki kişiler payı eşit bölüşür. Muhbir yoksa toplamın tamamı el koyanlarındır. Oranı doğru bulmadan paylaşım yapmak iki yüzde elliyi birbirine karıştırmana neden olur."
+     ],
+     "ornek": "Sahipli eşyanın değeri 200.000 ise ikramiye 100.000'dir. Muhbir varsa 50.000 muhbire; kalan 50.000 beş görevliye bölünürse kişi başı 10.000 olur.",
+     "dikkat": "Sahipli eşyada muhbirin payı eşya değerinin değil, ikramiyenin yarısıdır."
+    },
+    {
+     "b": "Değer hangi noktada ölçülür?",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Eşya Türkiye'ye kaçak sokuluyorsa giriş noktasına kadar taşıma ve sigortayı içeren CIF kullanılır. Türkiye'den çıkarılıyorsa çıkış noktasındaki FOB esas alınır. Kaçakçılık hangi yöne gidiyorsa ölçü de ona göre değişir.",
+      "Sahipli eşyanın değerini gümrük tarafı belirler. Sahipsiz eşyada mülki amirin görevlendirdiği üç kişilik kurul, mali idare, Ticaret Bakanlığı ve oda temsilcisiyle karar verir."
+     ],
+     "ornek": "FOB bedeli 90.000, Türkiye'ye taşıma ve sigortası 10.000 olan giriş kaçağında CIF 100.000'dir. Çıkış kaçağında aynı eşyanın FOB değeri 90.000 kullanılır."
+    },
+    {
+     "b": "Para ne zaman ödenir?",
+     "m": [
+      "13",
+      "19"
+     ],
+     "p": [
+      "Olağan kaçak eşyada karar kesinleştikten sonraki üç ay içinde ödeme yapılır. Sahipli silah ve mühimmatta dörtte bir dava açılınca, kalan dörtte üç karar kesinleşince ödenir. Sahipli uyuşturucu ile kaçak ya da bandrolsüz tütün ve alkolde de yarı yarıya iki aşama vardır.",
+      "Bu farkın nedeni, suç türüne göre ödülün bir bölümünü dava başlarken verme tercihidir. Belgede yakalamanın muhbirli olup olmadığı, görevli listesi ve yargı aşaması gösterilir."
+     ],
+     "ornek": "Sahipli silahta hesaplanan değer 40.000 olsun. Dava açılınca 10.000, karar kesinleşince 30.000 ikramiye ödemesi gündeme gelir.",
+     "dikkat": "Olağan kaçak eşyada davanın açılması ödeme için yetmez, karar kesinleşir."
+    },
+    {
+     "b": "Birden çok birim ve ülke",
+     "m": [
+      "10",
+      "12",
+      "18"
+     ],
+     "p": [
+      "Müşterek operasyonda talebi operasyonu yürüten asli birim yapar. Kontrollü teslimatta eşya bir ülkeden başka yere izlenmiş olabilir; bu durumda talebi teslimata son verilen yerdeki birim yapar.",
+      "El koyan görevlinin payında yalnız Türkiye'de el konulan değer sayılır. Muhbir hesabında yurt dışında el konulan mal da dikkate alınabilir. Bilgi sınır ötesinde sonuç vermişken yakalama görevi ülkeyle sınırlı kalmıştır.",
+      "Çok küçük ikramiyelerde dosya hazırlanmaz; ölçü olay günündeki memur aylık katsayısına bağlı göstergeyle hesaplanır."
+     ],
+     "ornek": "Kontrollü teslimat İzmir'de başladı, Kars'ta bitirildi. Talebi başlangıç yeri olduğu için İzmir değil, son verilen yer olduğu için Kars birimi yapar."
+    }
+   ],
+   "temel": [
+    "Kaçak eşyayı yakalayan ve haber veren kişiye ödül verilir. Bunun adı ikramiyedir.",
+    "Haber veren varsa ödül ikiye bölünür: yarısı ona, yarısı yakalayanlara.",
+    "Yakalayanlar kendi payını eşit bölüşür."
+   ],
+   "sinav": [
+    "Paylaşım: yüzde elli muhbire, yüzde elli el koyana; ihbar yoksa tamamı el koyana (m.15).",
+    "Pay eşit dağıtılır. Üst sınırı dolduran kişinin payı ötekilere aktarılamaz (m.15).",
+    "Kaçakçılığı önleme, izleme ve soruşturmakla yükümlü olana muhbir ikramiyesi ödenmez (m.15).",
+    "Kaçak eşya: sahipliyse değerin yüzde ellisi, sahipsizse yüzde yirmi beşi; kararın kesinleşmesini izleyen üç ay içinde (m.19).",
+    "Değer: giriş kaçağında CIF, çıkış kaçağında FOB (m.17).",
+    "Silah ve mühimmat, sahipli: yüzde 25 dava açılınca, yüzde 75 karar kesinleşince (m.19).",
+    "Kontrollü teslimatta talebi, teslimata son verilen yerdeki birim yapar (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "15",
+     "p": "Damga vergisi hariç vergi, resim ve harç alınmaz."
+    },
+    {
+     "m": "17",
+     "p": "Sahipsiz eşyanın değerini üç kişilik heyet belirler; sahipli eşyada müdahil veya en yakın gümrük idaresi."
+    },
+    {
+     "m": "12",
+     "p": "El koyana yalnız Türkiye Gümrük Bölgesi’nde el konulan değer üzerinden ödenir; muhbirde yurt dışında el konulan da hesaba katılır."
+    },
+    {
+     "m": "18",
+     "p": "Tutar belli bir gösterge karşılığının altında kalıyorsa dosya hiç hazırlanmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sahipli ve sahipsiz",
+     "basliklar": [
+      "Eşya",
+      "Sahipli",
+      "Sahipsiz"
+     ],
+     "satirlar": [
+      [
+       "Kaçak eşya",
+       "Değerin %50’si",
+       "Değerin %25’i"
+      ],
+      [
+       "Silah ve mühimmat",
+       "%25 dava, %75 kesinleşme",
+       "Değerin %50’si"
+      ],
+      [
+       "Uyuşturucu, tütün ve alkol",
+       "Yarısı dava, yarısı kesinleşme",
+       "Tamamı, müsadere kesinleşince"
+      ]
+     ]
+    },
+    {
+     "ad": "Kıymet",
+     "basliklar": [
+      "Kaçak",
+      "Esas"
+     ],
+     "satirlar": [
+      [
+       "Giriş kaçağı",
+       "CIF"
+      ],
+      [
+       "Çıkış kaçağı",
+       "FOB"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "2",
+     "alinti": "yüzde ellisi muhbirlere, yüzde ellisi el koyma ikramiyesine hak kazananlara",
+     "anlam": "Yarı yarıya."
+    },
+    {
+     "m": "15",
+     "f": "3",
+     "alinti": "İhbarsız yakalama olaylarında ikramiyenin tamamı el koyma ikramiyesine hak kazananlara ödenir",
+     "anlam": "Muhbir yoksa."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "çıkış kaçağı eşyanın FOB, giriş kaçağı eşyanın CIF kıymeti esas alınır",
+     "anlam": "Değerin esası."
+    },
+    {
+     "m": "19",
+     "f": "1",
+     "alinti": "sahipsiz yakalanmışsa değerinin yüzde yirmi beşi",
+     "anlam": "Sahipsiz kaçak eşya."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ikramiye-esaslar-k1",
+     "deste": "oran",
+     "on": "İhbarlı olayda muhbirin payı?",
+     "arka": "%50",
+     "m": "15"
+    },
+    {
+     "id": "ikramiye-esaslar-k2",
+     "deste": "oran",
+     "on": "Sahipli kaçak eşyada ikramiye oranı?",
+     "arka": "Değerin %50’si",
+     "m": "19"
+    },
+    {
+     "id": "ikramiye-esaslar-k3",
+     "deste": "oran",
+     "on": "Sahipsiz kaçak eşyada ikramiye oranı?",
+     "arka": "Değerin %25’i",
+     "m": "19"
+    },
+    {
+     "id": "ikramiye-esaslar-k4",
+     "deste": "sure",
+     "on": "İkramiye hangi sürede ödenir?",
+     "arka": "Kararın kesinleşmesini izleyen 3 ay içinde",
+     "m": "19"
+    },
+    {
+     "id": "ikramiye-esaslar-k5",
+     "deste": "kavram",
+     "on": "Giriş kaçağında hangi kıymet?",
+     "arka": "CIF",
+     "m": "17"
+    },
+    {
+     "id": "ikramiye-esaslar-k6",
+     "deste": "kavram",
+     "on": "Çıkış kaçağında hangi kıymet?",
+     "arka": "FOB",
+     "m": "17"
+    },
+    {
+     "id": "ikramiye-esaslar-k7",
+     "deste": "sayi",
+     "on": "Sahipsiz eşyanın değerini kaç kişilik heyet belirler?",
+     "arka": "3",
+     "m": "17"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Kaçak eşyada ikramiye",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Eşya sahipli mi yakalandı?",
+      "secenek": [
+       [
+        "Sahipli",
+        "x"
+       ],
+       [
+        "Sahipsiz",
+        "y"
+       ]
+      ]
+     },
+     "x": {
+      "soru": "İhbar var mı?",
+      "secenek": [
+       [
+        "Var",
+        "p"
+       ],
+       [
+        "Yok",
+        "q"
+       ]
+      ]
+     },
+     "y": {
+      "soru": "İhbar var mı?",
+      "secenek": [
+       [
+        "Var",
+        "r"
+       ],
+       [
+        "Yok",
+        "s"
+       ]
+      ]
+     },
+     "p": {
+      "sonuc": "Değerin %50’si; yarısı muhbire, yarısı el koyanlara.",
+      "m": "19"
+     },
+     "q": {
+      "sonuc": "Değerin %50’si; tamamı el koyanlara.",
+      "m": "15"
+     },
+     "r": {
+      "sonuc": "Değerin %25’i; yarısı muhbire, yarısı el koyanlara.",
+      "m": "19"
+     },
+     "s": {
+      "sonuc": "Değerin %25’i; tamamı el koyanlara.",
+      "m": "15"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "CIF içeri girer, FOB dışarı çıkar: “Ci” giriş, “Fob” firar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Sahibi yoksa ödül de yarıya iner: 50, sonra 25."
+    }
+   ],
+   "tuzak": [
+    "Oran eşyanın değerine, yarı yarıya paylaşım ise çıkan ikramiyeye uygulanır.",
+    "Muhafaza memuruna muhbir ikramiyesi ödenmez."
+   ]
+  }
+ ]
+}

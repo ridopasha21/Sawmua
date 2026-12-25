@@ -1,0 +1,489 @@
+{
+ "id": "kabotaj",
+ "ad": "815 sayılı Türkiye Sahillerinde Nakliyatı Bahriye (Kabotaj) ve Limanlarla Kara Suları Dahilinde İcrayı San’at ve Ticaret Hakkında Kanun",
+ "kisa": "Kabotaj Kanunu",
+ "belge": "1.3.815",
+ "aciklama": "Türk limanları arasında taşıma hakkı, yabancı geminin sınırı ve yaptırımlar.",
+ "konular": [
+  {
+   "id": "hak",
+   "ad": "Kabotaj hakkı",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "amac": "Türk limanları arasında taşımanın neden Türk bayraklı gemilere ayrıldığını ve yabancı geminin ne yapabileceğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Eski dili çözelim",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Kanun 1926 tarihlidir. “Türkiye sancağını hamil” Türk bayrağı taşıyan, “sefain” gemiler, “hamule” yük, “ecnebi” yabancı, “munhasır” yalnız ona ait demektir.",
+      "Bu beş kelimeyi bilince birinci madde açılır: Türk limanları arasında yük ve yolcu taşıma yalnız Türk bayraklı gemilerindir."
+     ]
+    },
+    {
+     "b": "Neden böyle bir ayrıcalık var?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Kıyı taşımacılığı hem ekonomi hem güvenlik işidir. Cumhuriyet’in ilk yıllarında bu hak yabancılardan alınıp Türk bayrağına verildi.",
+      "Taşımaya ek olarak liman içindeki çekme ve kılavuzluk gibi liman hizmetleri de aynı ayrıcalığın içindedir."
+     ]
+    },
+    {
+     "b": "Yabancı gemi ne yapabilir?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "İki şey yapabilir: yurt dışından getirdiğini boşaltmak, yurt dışına gidecek olanı yüklemek. İki Türk limanı arasında yük alıp bırakamaz.",
+      "Aynı seferde birkaç Türk limanına uğrayabilir; önemli olan yükün nerede alınıp nerede bırakıldığıdır."
+     ],
+     "ornek": "Yabancı gemi Cenova’dan 100 konteyner getirdi. 60’ını İzmir’e, 40’ını Mersin’e boşalttı: uygundur. İzmir’den 10 konteyner alıp Mersin’e bıraksaydı kabotaj ihlali olurdu."
+    },
+    {
+     "b": "Kişilere ayrılan işler",
+     "m": [
+      "2",
+      "3"
+     ],
+     "p": [
+      "Kara sularında deniz taşıtı bulundurup ticaret yapmak, balıkçılık, dalgıçlık, kum çıkarma, Türk gemilerinde kaptanlık ve tayfalık Türk vatandaşlarına ayrılmıştır. Burada ölçü bayrak değil vatandaşlıktır.",
+      "2013’te bir istisna eklendi: petrol hakkı sahibi yabancılar kara sularında petrol arama ve üretim yapabilir."
+     ]
+    },
+    {
+     "b": "Geçici izin",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Hükûmet yabancı kurtarma gemilerine ve petrol faaliyetlerinde kullanılan araçlara geçici izin verebilir. Türk kurtarma gemilerinde yabancı uzman çalıştırılmasına da izin verilebilir."
+     ],
+     "dikkat": "Bu izin geçicidir ve ileride kullanılacak bir hak doğurmaz."
+    }
+   ],
+   "temel": [
+    "Kabotaj, bir ülkenin kendi limanları arasındaki deniz taşımasıdır.",
+    "Bu iş Türkiye’de yalnız Türk bayrağı taşıyan gemilere aittir.",
+    "Yabancı gemi yurt dışından yük getirir ve yurt dışına yük götürür."
+   ],
+   "sinav": [
+    "Türk limanları arasında yük ve yolcu taşımak yalnız Türk bayraklı gemilerin hakkıdır (m.1).",
+    "Yabancı gemi, yabancı ülkeden aldığı yolcu ve yükü Türk limanlarına çıkarabilir (m.1).",
+    "Yabancı gemi, yabancı limana gidecek yolcu ve yükü Türk limanından alabilir (m.1).",
+    "Kara sularında balıkçılık, dalgıçlık, kılavuzluk ve kaptanlık gibi işler Türk vatandaşlarına aittir (m.3).",
+    "Petrol hakkı sahibi yabancı, kara sularında petrol arayabilir ve üretebilir (m.3)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "1 inci maddede ölçü geminin bayrağı, 2 ve 3 üncü maddelerde kişinin vatandaşlığıdır."
+    },
+    {
+     "m": "1",
+     "p": "Yabancı geminin birden çok Türk limanına uğraması yasak değildir. Yasak olan, bir Türk limanından aldığını başka bir Türk limanına bırakmasıdır."
+    },
+    {
+     "m": "4",
+     "p": "Hükûmetin verdiği izin geçicidir ve hak doğurmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yabancı bayraklı gemi",
+     "basliklar": [
+      "Sefer",
+      "Yapabilir mi?"
+     ],
+     "satirlar": [
+      [
+       "Pire’den İzmir’e yük getirmek",
+       "Evet"
+      ],
+      [
+       "İzmir’den Pire’ye yük götürmek",
+       "Evet"
+      ],
+      [
+       "İzmir’den Mersin’e yük taşımak",
+       "Hayır"
+      ],
+      [
+       "Pire yükünün bir kısmını İzmir’e, kalanını Mersin’e boşaltmak",
+       "Evet"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "yalnız Türkiye sancağını hamil sefain ve merakibe munhasırdır",
+     "anlam": "Kabotaj hakkı."
+    },
+    {
+     "m": "1",
+     "f": "2",
+     "alinti": "Türk liman ve limanlarından ecnebi liman ve limanlarına gidecek yolcu ve hamuleyi de alırlar",
+     "anlam": "Yabancı geminin hakkı."
+    },
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "petrol hakkı sahibi yabancılar da Türk kara suları dâhilinde petrol arama ve üretim faaliyetlerini icra edebilirler",
+     "anlam": "İstisna."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "muvakkaten ve hiç bir hak temin etmemek şartiyle",
+     "anlam": "İznin niteliği."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kabotaj-hak-k1",
+     "deste": "kavram",
+     "on": "Kabotaj nedir?",
+     "arka": "Ülkenin kendi limanları arasında deniz taşıması",
+     "m": "1"
+    },
+    {
+     "id": "kabotaj-hak-k2",
+     "deste": "kavram",
+     "on": "“Türkiye sancağını hamil” ne demek?",
+     "arka": "Türk bayrağı taşıyan",
+     "m": "1"
+    },
+    {
+     "id": "kabotaj-hak-k3",
+     "deste": "kavram",
+     "on": "Yabancı gemi İzmir-Mersin yükü taşır mı?",
+     "arka": "Hayır",
+     "m": "1"
+    },
+    {
+     "id": "kabotaj-hak-k4",
+     "deste": "kavram",
+     "on": "Kara sularında dalgıçlık kimin hakkı?",
+     "arka": "Türk vatandaşlarının",
+     "m": "3"
+    },
+    {
+     "id": "kabotaj-hak-k5",
+     "deste": "kavram",
+     "on": "Petrol istisnası kime?",
+     "arka": "Petrol hakkı sahibi yabancılara",
+     "m": "3"
+    },
+    {
+     "id": "kabotaj-hak-k6",
+     "deste": "kavram",
+     "on": "Hükûmetin izni kalıcı mı?",
+     "arka": "Hayır, geçici ve hak doğurmaz",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu taşımayı yapabilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Gemi Türk bayraklı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Yük bir Türk limanından alınıp başka bir Türk limanına mı bırakılacak?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "Türk limanları arasında taşıma yapabilir.",
+      "m": "1"
+     },
+     "x": {
+      "sonuc": "Yapamaz; bu kabotajdır.",
+      "m": "1"
+     },
+     "y": {
+      "sonuc": "Yapabilir; yurt dışı taşımasıdır.",
+      "m": "1"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Yabancı gemi getirir ve götürür, gezdirmez."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Gemide bayrak, işte vatandaşlık."
+    }
+   ],
+   "tuzak": [
+    "Yabancı geminin Türk limanına girmesi tek başına kabotaj ihlali değildir.",
+    "Malın Türk malı olması sonucu değiştirmez; ölçü geminin bayrağı ve sefer hattıdır."
+   ]
+  },
+  {
+   "id": "ceza",
+   "ad": "Yaptırım ve yürürlük",
+   "dk": 15,
+   "maddeler": [
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "amac": "Kabotaj ihlalinde kime ne uygulanacağını, kararı kimin vereceğini ve Kanunun yürürlük tarihini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kime ceza verilir?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Kabotaj taşıması yapan geminin kaptanı ve yabancı deniz taşıtının sahibi idari para cezası alır. Vatandaşa ayrılan işi yapan yabancıya da ayrı bir idari para cezası verilir.",
+      "Ceza tutarları zamanla değiştiği için burada rakam verilmez."
+     ]
+    },
+    {
+     "b": "Gemiye ne olur?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Donatanı yabancı olan gemi, ceza tahsil edilene kadar uygun bir limanda tutulur ve masrafı kendisi öder. Bu bir teminat işlevi görür: gemi giderse cezayı tahsil etmek zorlaşır."
+     ],
+     "ornek": "Ceza 10 Haziran’da kesildi, 14 Haziran’da ödendi. Gemi bu dört gün boyunca tutulur; liman masrafı gemiye aittir."
+    },
+    {
+     "b": "Kararı kim verir?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Kanun yetkiyi ikiye böler. Para cezasına o yerin mülki amiri karar verir. Gemiyi tutmak ve seferden alıkoymak gibi tedbirlere liman başkanı karar verir."
+     ],
+     "dikkat": "Sınavda iki makam yer değiştirilerek sorulabilir."
+    },
+    {
+     "b": "Yürürlük",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Kanun nisan ayında kabul edildi, 1 Temmuz 1926’da yürürlüğe girdi. 1 Temmuz’un Denizcilik ve Kabotaj Bayramı olarak kutlanmasının nedeni budur."
+     ]
+    }
+   ],
+   "temel": [
+    "Kurala uymayan gemiye ve kişiye idari para cezası verilir.",
+    "Yabancı gemi ceza ödenene kadar limanda tutulur.",
+    "1 Temmuz bu Kanunun yürürlük günüdür."
+   ],
+   "sinav": [
+    "Kabotaj yapan geminin kaptanına ve yabancı deniz taşıtının sahibine idari para cezası verilir (m.5).",
+    "Donatanı yabancı olan gemi, ceza tahsil edilene kadar masrafı kendisine ait olmak üzere tutulur (m.5).",
+    "Para cezasına mülki amir karar verir (m.5).",
+    "Tutma ve seferden alıkoyma gibi tedbirlere liman başkanı karar verir (m.5).",
+    "Kanun 1 Temmuz 1926’da yürürlüğe girmiştir (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Birinci grupta kaptan ve taşıt sahibi, ikinci grupta Türk vatandaşına ayrılan işi yapan yabancı cezalandırılır."
+    },
+    {
+     "m": "5",
+     "p": "Gemi satılmaz ve müsadere edilmez; ceza ödenene kadar tutulur."
+    },
+    {
+     "m": "6",
+     "p": "Kanunun kabulü nisan 1926, yürürlüğü 1 Temmuz 1926’dır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim karar verir?",
+     "basliklar": [
+      "İşlem",
+      "Makam"
+     ],
+     "satirlar": [
+      [
+       "İdari para cezası",
+       "Mülki amir"
+      ],
+      [
+       "Gemiyi tutma",
+       "Liman başkanı"
+      ],
+      [
+       "Seferden alıkoyma",
+       "Liman başkanı"
+      ]
+     ]
+    },
+    {
+     "ad": "İki ihlal",
+     "basliklar": [
+      "Konu",
+      "Kabotaj taşıması (m.1)",
+      "Vatandaşa ayrılan işler (m.2, 3)"
+     ],
+     "satirlar": [
+      [
+       "Cezalanan",
+       "Kaptan ve yabancı taşıtın sahibi",
+       "İşi yapan yabancı"
+      ],
+      [
+       "Taşıta etkisi",
+       "Ceza ödenene kadar tutulur",
+       "Seferden alıkonulur"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "idarî para cezası tahsil edilinceye kadar elverişli bir limanda masrafları kendisine ait olmak üzere tutulur",
+     "anlam": "Yabancı gemi."
+    },
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "idarî para cezalarına o yerin mülkî amiri",
+     "anlam": "Ceza makamı."
+    },
+    {
+     "m": "5",
+     "f": "3",
+     "alinti": "diğer idarî tedbirlere liman başkanı tarafından karar verilir",
+     "anlam": "Tedbir makamı."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "1 temmuz 1926 tarihinden muteberdir",
+     "anlam": "Yürürlük."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kabotaj-ceza-k1",
+     "deste": "makam",
+     "on": "Para cezasına kim karar verir?",
+     "arka": "Mülki amir",
+     "m": "5"
+    },
+    {
+     "id": "kabotaj-ceza-k2",
+     "deste": "makam",
+     "on": "Gemiyi tutmaya kim karar verir?",
+     "arka": "Liman başkanı",
+     "m": "5"
+    },
+    {
+     "id": "kabotaj-ceza-k3",
+     "deste": "kavram",
+     "on": "Yabancı gemi ne zamana kadar tutulur?",
+     "arka": "Ceza tahsil edilene kadar",
+     "m": "5"
+    },
+    {
+     "id": "kabotaj-ceza-k4",
+     "deste": "kavram",
+     "on": "Tutmanın masrafı kimin?",
+     "arka": "Geminin kendisine ait",
+     "m": "5"
+    },
+    {
+     "id": "kabotaj-ceza-k5",
+     "deste": "sure",
+     "on": "Kanunun yürürlük tarihi?",
+     "arka": "1 Temmuz 1926",
+     "m": "6"
+    },
+    {
+     "id": "kabotaj-ceza-k6",
+     "deste": "kavram",
+     "on": "Vatandaşa ayrılan işi yapan yabancıya?",
+     "arka": "İdari para cezası ve seferden alıkoyma",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yabancı gemi kabotaj yaptı",
+    "adimlar": [
+     {
+      "ad": "Tespit",
+      "sure": "Limanda",
+      "ayrinti": "İki Türk limanı arasında taşıma yapılmış (m.1)."
+     },
+     {
+      "ad": "Para cezası",
+      "sure": "Mülki amir",
+      "ayrinti": "Kaptana ve taşıt sahibine (m.5)."
+     },
+     {
+      "ad": "Tutma",
+      "sure": "Liman başkanı",
+      "ayrinti": "Elverişli limanda, masraf gemiye ait (m.5)."
+     },
+     {
+      "ad": "Bırakma",
+      "sure": "Ceza ödenince",
+      "ayrinti": "Tahsille tutma nedeni kalkar (m.5)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Parayı vali tarafı, gemiyi liman tarafı tutar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "1 Temmuz Kabotaj Bayramı, Kanunun doğum günü."
+    }
+   ],
+   "tuzak": [
+    "Para cezasına liman başkanı karar vermez.",
+    "Kanunun kabul tarihi ile yürürlük tarihi farklıdır."
+   ]
+  }
+ ]
+}

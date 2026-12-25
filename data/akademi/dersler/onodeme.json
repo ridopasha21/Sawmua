@@ -1,0 +1,543 @@
+{
+ "id": "onodeme",
+ "ad": "Ön Ödeme Usul ve Esasları Hakkında Yönetmelik",
+ "kisa": "Ön ödeme",
+ "belge": "21.5.9600",
+ "aciklama": "Mutemet, avans, kredi, mahsup süreleri ve bütçe dışı avans.",
+ "konular": [
+  {
+   "id": "avans",
+   "ad": "Mutemet, avans ve mahsup",
+   "dk": 35,
+   "maddeler": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "13",
+    "17"
+   ],
+   "amac": "Avansı kimin alacağını, nerede kullanılacağını ve ne zaman kapatılacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "Ön ödeme neden istisna?",
+     "m": [
+      "1",
+      "2",
+      "4",
+      "7"
+     ],
+     "p": [
+      "Kamuda olağan sıra şudur: önce iş yapılır, belge gelir, sonra ödeme yapılır. Ön ödeme bu sırayı ters çevirir. Bu yüzden yalnız kanunun izin verdiği hâllerde veya beklenemeyecek ivedi ya da zorunlu giderde kullanılır.",
+      "İki kilit vardır: harcama yetkilisinin uygun görmesi ve karşılığı ödeneğin saklı tutulması. İkinci kilit, paranın başka işe harcanıp karşılıksız kalmasını önler. Düzenleyici ve denetleyici kurumlar bu Yönetmeliğin dışındadır."
+     ],
+     "ornek": "Gümrük binasında su borusu patladı, tesisatçı bugün gelmeli. Bütün ödeme işlemlerinin bitmesi beklenemez; ödenek varsa harcama yetkilisinin uygun görmesiyle avans verilebilir."
+    },
+    {
+     "b": "Mutemedin sınırı",
+     "m": [
+      "5",
+      "7"
+     ],
+     "p": [
+      "Mutemet, harcama yetkilisinin yazılı olarak görevlendirdiği kişidir. Kural her birime bir mutemettir; gerekirse birden çok olabilir. Fakat mutemet sayısını artırarak avans sınırı aşılamaz, toplam tutara bakılır. Yönetmelikte sayılan bazı hizmetlerde sınır her mutemet için ayrı uygulanır.",
+      "Avans hangi iş için alındıysa o işte kullanılır. Mutemet önce cebinden harcayıp sonra avans isteyemez. Parayı da yalnız muhasebe biriminin veznesinden veya banka hesabından alabilir."
+     ],
+     "ornek": "Yazıcı tamiri için alınan avanstan artan para kırtasiyeye harcandı. İki gider de kuruma ait olsa bile kural çiğnenmiştir; avans yalnız tamir içindi."
+    },
+    {
+     "b": "Mahsup süresini hesapla",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Mahsup, belgeleri verip kalan parayı iade ederek hesabı kapatmaktır. Avansta süre bir aydır; yurt dışı teşkilatı harcamalarında üç aydır.",
+      "Süre, son ayda avansın verildiği güne denk gelen günün mesai bitiminde dolar. O ayda öyle bir gün yoksa ayın son günü alınır. İş erken bitti diye bir ay beklenmez: son harcamadan sonra üç iş günü içinde artan para geri verilir."
+     ],
+     "ornek": "Avans 31 Ocak 2027'de verildi. Şubatta 31. gün olmadığından süre 28 Şubat'ın mesai bitiminde dolar. İş 5 Şubat'ta bittiyse artan para izleyen üç iş günü içinde iade edilir.",
+     "dikkat": "Bir ay hesabın kapanma süresidir; artan parayı bir ay elde tutma hakkı değildir."
+    },
+    {
+     "b": "Hangi tarihli belge geçer?",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Avanstan önceki tarihi taşıyan belge kural olarak kabul edilmez, çünkü harcama avansla yapılmamıştır. Harcırah, eğitim ücreti ve yurt dışı teşkilatının bazı zorunlu giderleri için istisnalar sayılmıştır.",
+      "Önceki avans kapatılmadan aynı iş için yenisi verilmez. Kapatılan belge tutarı kadar yeniden avans alınabilir."
+     ],
+     "ornek": "Avans 10 Mayıs'ta alındı, fatura 8 Mayıs tarihli. Kural olarak kabul edilmez. 12 Mayıs tarihli fatura kabul edilebilir."
+    },
+    {
+     "b": "Mutemet değişirse",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Devir için harcama yetkilisinin yazılı izni şarttır. Avans devrinde elden ele geçen para ve belge vardır; bu yüzden tutanak düzenlenir. Kredide para bankadadır; bu yüzden yeni mutemedin imza örneği önem kazanır."
+     ],
+     "ornek": "Mutemet hastalandı, 4.000 TL nakit ve iki faturayı arkadaşına bıraktı. Yazılı izin ve tutanak olmadan bu devir geçerli bir devir değildir."
+    },
+    {
+     "b": "Yıl sonunda takvim kesilir",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Ödenek yıllıktır. Bu nedenle bir aylık süre dolmamış olsa da mutemet mali yıl sonunda belgelerini verir, artan parayı iade eder. Kapatılmayan ve mahsup döneminde kapatılacağı bildirilmeyen tutar mutemedin adına borç yazılır."
+     ],
+     "ornek": "Avans 20 Aralık'ta alındı. Olağan süre 20 Ocak'a kadar görünür ama hesap yıl sonunda kapatılmalıdır."
+    },
+    {
+     "b": "Avans, ihalenin yerine geçmez",
+     "m": [
+      "8",
+      "17"
+     ],
+     "p": [
+      "Ön ödeme yalnız paranın ödeme zamanıyla ilgilidir. Malın nasıl alınacağını ihale mevzuatı belirler. Malın teslim alındığını da görevli kişi veya komisyon onaylar.",
+      "İhtiyaç ivedi denerek alınan paranın bekletilmesi çelişkidir. Olağan durumda işe en geç beş gün içinde başlanır. İhtiyaç ortadan kalkarsa para bekletilmeden iade edilir."
+     ],
+     "ornek": "“Avans aldım, dilediğim firmadan dilediğim usulle alırım” sözü yanlıştır. Alım yine kurumun tabi olduğu ihale kurallarına göre yapılır.",
+     "dikkat": "Beş gün işe başlama, üç iş günü artığı iade, bir ay mahsup süresidir. Üçünü aynı satırda tekrar et."
+    }
+   ],
+   "temel": [
+    "Kurumun acele bir ihtiyacı çıkarsa bir memura önceden para verilir. Buna avans denir.",
+    "Parayı alan memura mutemet denir. Bakkala para verilen çocuk gibi: fişi ve para üstünü geri getirir.",
+    "Hesabı kapatmak için kural olarak bir ayı vardır."
+   ],
+   "sinav": [
+    "Yönetmelik 2025’te yenilendi: 2005/9913 sayılı eski Yönetmelik kalktı (m.19).",
+    "Dayanak: 5018 sayılı Kanun m.35 (m.3). Düzenleyici ve denetleyici kurumlar kapsam dışıdır (m.2).",
+    "Şart: harcama yetkilisinin uygun görmesi ve ödeneğin saklı tutulması (m.7).",
+    "Avans yalnız verildiği işte kullanılır; mutemet avans almadan harcama yapamaz (m.7).",
+    "Mahsup: bir ay; yurt dışı teşkilatında üç ay (m.9).",
+    "Avanstan önceki tarihli belge kural olarak kabul edilmez (m.9).",
+    "İşe en geç beş gün içinde başlanır, artık üç iş günü içinde iade edilir (m.17)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Her harcama birimine bir mutemet; gerekirse birden fazla. Birden fazla olunca toplam avans birimin sınırını kural olarak aşamaz."
+    },
+    {
+     "m": "6",
+     "p": "Devir harcama yetkilisinin yazılı izniyle olur. Avansta tutanak, kredide yeni mutemedin imza örneği öne çıkar."
+    },
+    {
+     "m": "13",
+     "p": "Yıl sonunda süre dolmamış olsa bile hesap kapatılır. Kapatılmayan tutar mutemet adına borç yazılır."
+    },
+    {
+     "m": "17",
+     "p": "Ön ödeme bir alım usulü değildir; alım yine ihale mevzuatına göre yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Avans ve kredi",
+     "basliklar": [
+      "Ölçüt",
+      "Avans",
+      "Kredi"
+     ],
+     "satirlar": [
+      [
+       "Verilme",
+       "Mutemede veya hesaba",
+       "Banka veya muhasebe birimi nezdinde açılır"
+      ],
+      [
+       "Mahsup",
+       "1 ay",
+       "3 ay"
+      ],
+      [
+       "Yurt dışı teşkilatı",
+       "3 ay",
+       "3 ay"
+      ],
+      [
+       "Madde",
+       "7 ve 9",
+       "10 ve 12"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "bir ay içinde",
+     "anlam": "Avansta mahsup süresi."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "yalnızca o işte kullanılır",
+     "anlam": "Amaç dışı kullanım yok."
+    },
+    {
+     "m": "7",
+     "f": "6",
+     "alinti": "Mutemetler avans almadan harcama yapamaz",
+     "anlam": "Önce avans, sonra harcama."
+    },
+    {
+     "m": "17",
+     "f": "2",
+     "alinti": "en geç beş gün içinde başlanılmasını",
+     "anlam": "İşe başlama süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "onodeme-avans-k1",
+     "deste": "sure",
+     "on": "Avansta mahsup süresi?",
+     "arka": "1 ay",
+     "m": "9"
+    },
+    {
+     "id": "onodeme-avans-k2",
+     "deste": "sure",
+     "on": "Yurt dışı teşkilatı avansında mahsup süresi?",
+     "arka": "3 ay",
+     "m": "9"
+    },
+    {
+     "id": "onodeme-avans-k3",
+     "deste": "sure",
+     "on": "Ön ödeme verilince işe başlama süresi?",
+     "arka": "En geç 5 gün",
+     "m": "17"
+    },
+    {
+     "id": "onodeme-avans-k4",
+     "deste": "sure",
+     "on": "Artık ne zaman iade edilir?",
+     "arka": "Son harcamayı izleyen 3 iş günü",
+     "m": "17"
+    },
+    {
+     "id": "onodeme-avans-k5",
+     "deste": "makam",
+     "on": "Mutemedi kim görevlendirir?",
+     "arka": "Harcama yetkilisi, yazılı olarak",
+     "m": "4"
+    },
+    {
+     "id": "onodeme-avans-k6",
+     "deste": "makam",
+     "on": "Ön ödemenin devrine kim izin verir?",
+     "arka": "Harcama yetkilisi, yazılı",
+     "m": "6"
+    },
+    {
+     "id": "onodeme-avans-k7",
+     "deste": "kavram",
+     "on": "Kapatılmayan ön ödeme yıl sonunda ne olur?",
+     "arka": "Mutemet adına borç kaydedilir",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Avansın yolu",
+    "adimlar": [
+     {
+      "ad": "Uygun görme",
+      "sure": "",
+      "ayrinti": "Harcama yetkilisi uygun görür, ödenek saklı tutulur (m.7)."
+     },
+     {
+      "ad": "İşe başlama",
+      "sure": "5 gün",
+      "ayrinti": "Olağanüstü durum yoksa en geç bu sürede (m.17)."
+     },
+     {
+      "ad": "Artığın iadesi",
+      "sure": "3 iş günü",
+      "ayrinti": "Son harcama tarihini izleyen günlerde (m.17)."
+     },
+     {
+      "ad": "Mahsup",
+      "sure": "1 ay",
+      "ayrinti": "Belgeler muhasebe yetkilisine verilir (m.9)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "hikâye",
+     "metin": "Annen bakkala yolladı: ekmek parasıyla şeker alamazsın, fişi ve üstünü getirirsin."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "5-3-1: beş günde başla, üç iş gününde artığı ver, bir ayda kapat."
+    }
+   ],
+   "tuzak": [
+    "Avans 1 ay, kredi 3 aydır; karıştırma.",
+    "Yurt dışı teşkilatı avansında süre 3 aya çıkar.",
+    "Ön ödeme alım usulü değildir."
+   ]
+  },
+  {
+   "id": "kredi",
+   "ad": "Kredi ve bütçe dışı avans",
+   "dk": 25,
+   "maddeler": [
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16"
+   ],
+   "amac": "Kredinin avanstan farkını ve yükleniciye verilen avansın sınırını bilmek.",
+   "anlatim": [
+    {
+     "b": "Krediyi avanstan ayıran şey",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Kredide para mutemedin eline verilmez, banka veya muhasebe birimi nezdinde hazır tutulur. Mutemet ödeme talimatı düzenler; banka parayı doğrudan alacaklıya öder.",
+      "Burada “kredi” bankadan borç almak değildir. Kurumun kendi ödeneğinden ayrılmış ödeme imkânıdır. Avanstaki gibi uygun görme, ödenek ve yalnız o işte kullanma koşulları aranır."
+     ],
+     "ornek": "Kurum 200.000 TL kredi açtırdı. Mutemet 60.000 TL'lik fatura için talimat verdi. Banka 60.000 TL'yi satıcıya öder; mutemet bu parayı elden taşımaz."
+    },
+    {
+     "b": "Üç ay ve devir tuzağı",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Kredide mahsup süresi üç aydır. Süre, son ayda aynı güne denk gelen günün mesai bitiminde dolar. İş erken bittiyse son harcamadan sonra üç iş günü içinde artan tutar iade edilir.",
+      "Kredi başka mutemede geçerse süre sıfırlanmaz. Aksi hâlde mutemet değiştirerek süre sonsuza kadar uzatılabilirdi."
+     ],
+     "ornek": "Kredi 10 Mart'ta açıldı, 1 Mayıs'ta yeni mutemede devredildi. Son gün 1 Ağustos değil 10 Haziran'dır."
+    },
+    {
+     "b": "Akreditif: yurt dışından alım",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Yabancı satıcı parasını, idare de malı garanti altına almak ister. Banka araya girer; buna akreditif karşılığı kredi denir. Genel bütçeli idarelerde bunu merkez birimleri açtırır.",
+      "Yıl sonunda akreditif artığı ertesi yıla geçer, ama eski yılın ödeneği iptal olur. Karşılığı yeni bütçeye ayrıca ödenek kaydedilir."
+     ],
+     "ornek": "Kasım ayında yabancı firmadan cihaz için akreditif açıldı, teslim şubatta. Kalan tutar devreder; fakat eski ödenek kendiliğinden yaşamaya devam etmez.",
+     "dikkat": "Devreden, kredi artığıdır; ödenek değil."
+    },
+    {
+     "b": "Mahsup dönemi",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Yıl biterken iş yapılmış ama belge incelemesi bitmemiş olabilir. Bunun için mahsup dönemi vardır. Ancak iş yıl içinde yapılmış olmalı ve belge geç gelecekse durum yıl sonuna kadar yazılı bildirilmelidir.",
+      "Belgenin tarihi, ön ödemenin verildiği gün ile o bütçe yılının son günü arasında kalmalıdır. Bu dönemde de kapanmayan tutar mutemede borç yazılır, ödenek iptal edilir."
+     ],
+     "ornek": "Mal 28 Aralık'ta teslim alındı, fatura 30 Aralık tarihli ama muhasebeye ocakta verilecek. Durum yıl bitmeden yazıyla bildirildiyse mahsup döneminde kapatılabilir. 3 Ocak tarihli fatura ise eski yılın mahsubuna girmez."
+    },
+    {
+     "b": "Bütçe dışı avans: yükleniciye ödenen para",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Burada para mutemede değil, işi alan yükleniciye verilir. Risk büyür; bu yüzden sözleşmede yazması ve aynı tutarda teminat alınması gerekir.",
+      "Olağan sınır mal ve hizmette yüzde 10, yapımda yüzde 15'tir. Zorunluluk varsa üst yönetici kararıyla yüzde 30'a kadar çıkılır; aşan kısım için faiz alınır."
+     ],
+     "ornek": "10 milyon TL'lik yapım işinde olağan sınır 1,5 milyon, en yüksek sınır 3 milyon TL'dir. 2,5 milyon TL verilirse faiz tamamına değil, aşan 1 milyon TL'ye uygulanır.",
+     "dikkat": "Kamu idareleri arasındaki alımda teminat aranmaz, faiz de alınmaz."
+    },
+    {
+     "b": "Bütçe dışı avans nasıl kapanır?",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Önce dayanağa bak. Sözleşmeye dayanıyorsa şartname ve sözleşme esaslarına göre, genelde hakedişlerden düşülerek kapanır. Özel kanuna dayanıyorsa ve orada süre yoksa bir ay uygulanır. Ertesi yılın aylığı gibi giderlerde ise o giderin asıl ödeme tarihi esas alınır."
+     ],
+     "ornek": "Özel kanun süre yazmamışsa kredideki üç ayı uygulama; buradaki süre bir aydır."
+    }
+   ],
+   "temel": [
+    "Kredi, paranın cebe değil bankaya konmasıdır. Mutemet bankaya kime ödeneceğini yazar.",
+    "Kredide hesabı kapatmak için üç ay vardır.",
+    "İşi yapan firmaya da önceden para verilebilir ama karşılığında güvence alınır."
+   ],
+   "sinav": [
+    "Kredi mutemet veya idare adına banka ya da muhasebe birimi nezdinde açılır (m.10).",
+    "Ödeme, mutemedin kredi ödeme talimatıyla alacaklıya doğrudan yapılır (m.11).",
+    "Mahsup üç ay; iş biterse son harcamadan sonra üç iş günü içinde artık iade edilir (m.12).",
+    "Devralan mutemet için süre ilk açılış tarihinden işler (m.12).",
+    "Bütçe dışı avans: mal ve hizmette yüzde 10, yapımda yüzde 15; üst yönetici kararıyla en çok yüzde 30 (m.15).",
+    "Kamu idarelerinin birbirinden alımında bütçe dışı avans için teminat alınmaz (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Akreditif karşılığı kredi yabancı ülkeden alım içindir. Artığı ertesi yıla devreder ama ödeneği iptal olunur."
+    },
+    {
+     "m": "12",
+     "p": "Süre, açıldığı güne denk gelen günün mesai bitiminde dolar; o ayda öyle bir gün yoksa ayın son günü esas alınır."
+    },
+    {
+     "m": "15",
+     "p": "Sınırları aşan kısım için Merkez Bankasının avans faizi alınır; toplam yine yüzde 30’u geçemez."
+    },
+    {
+     "m": "16",
+     "p": "Özel kanuna dayanan bütçe dışı avans, kanununda süre yoksa bir ay içinde mahsup edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Bütçe dışı avans sınırları",
+     "basliklar": [
+      "İş",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "Mal ve hizmet alımı",
+       "Yüzde 10’a kadar"
+      ],
+      [
+       "Yapım işi",
+       "Yüzde 15’e kadar"
+      ],
+      [
+       "Üst yönetici kararıyla, faizli",
+       "En çok yüzde 30"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "üç ay içinde muhasebe yetkilisine vermek",
+     "anlam": "Kredide mahsup süresi."
+    },
+    {
+     "m": "15",
+     "f": "2",
+     "alinti": "yüklenme tutarının yüzde onuna",
+     "anlam": "Mal ve hizmet alımı sınırı."
+    },
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "yüklenme tutarının yüzde otuzunu geçmemek üzere",
+     "anlam": "Genel üst sınır."
+    },
+    {
+     "m": "12",
+     "f": "6",
+     "alinti": "ilk mutemede açıldığı tarihten itibaren",
+     "anlam": "Devir süreyi baştan başlatmaz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "onodeme-kredi-k1",
+     "deste": "sure",
+     "on": "Kredide mahsup süresi?",
+     "arka": "3 ay",
+     "m": "12"
+    },
+    {
+     "id": "onodeme-kredi-k2",
+     "deste": "oran",
+     "on": "Mal ve hizmet alımında bütçe dışı avans?",
+     "arka": "Yüzde 10’a kadar",
+     "m": "15"
+    },
+    {
+     "id": "onodeme-kredi-k3",
+     "deste": "oran",
+     "on": "Yapım işinde bütçe dışı avans?",
+     "arka": "Yüzde 15’e kadar",
+     "m": "15"
+    },
+    {
+     "id": "onodeme-kredi-k4",
+     "deste": "oran",
+     "on": "Bütçe dışı avansın en üst sınırı?",
+     "arka": "Yüzde 30",
+     "m": "15"
+    },
+    {
+     "id": "onodeme-kredi-k5",
+     "deste": "kavram",
+     "on": "Kredide ödeme hangi belgeyle yapılır?",
+     "arka": "Kredi ödeme talimatı",
+     "m": "11"
+    },
+    {
+     "id": "onodeme-kredi-k6",
+     "deste": "sure",
+     "on": "Devralan mutemedin mahsup süresi ne zaman başlar?",
+     "arka": "Kredinin ilk açıldığı tarihte",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Bütçe dışı avansın basamakları",
+    "katlar": [
+     {
+      "ad": "Yüzde 30",
+      "alt": "En üst sınır",
+      "ayrinti": [
+       "Üst yönetici kararı ve aşan kısma faiz gerekir (m.15)."
+      ]
+     },
+     {
+      "ad": "Yüzde 15",
+      "alt": "Yapım işleri",
+      "ayrinti": [
+       "Aynı tutarda teminat karşılığında (m.15)."
+      ]
+     },
+     {
+      "ad": "Yüzde 10",
+      "alt": "Mal ve hizmet alımı",
+      "ayrinti": [
+       "Sözleşmede belirtilmesi gerekir (m.15)."
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10-15-30: mal ve hizmet, yapım, tavan."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Avans cepte bir ay, kredi bankada üç ay."
+    }
+   ],
+   "tuzak": [
+    "Devir, kredinin süresini baştan başlatmaz.",
+    "Yüzde 15 yapım işidir, mal alımı değil.",
+    "Kamu idareleri arasındaki alımda teminat alınmaz."
+   ]
+  }
+ ]
+}

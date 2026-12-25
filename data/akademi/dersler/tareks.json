@@ -1,0 +1,226 @@
+{
+ "id": "tareks",
+ "ad": "Dış Ticarette Risk Esaslı Kontrol Sistemi Hakkında Tebliğ (2025/28)",
+ "kisa": "TAREKS",
+ "belge": "9.5.42552",
+ "aciklama": "TAREKS’te firma ve kullanıcı tanımlama, sorumluluk, yetki iptali.",
+ "konular": [
+  {
+   "id": "tareks",
+   "ad": "TAREKS tanımlama ve yetki",
+   "dk": 15,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "amac": "Firmanın ve kullanıcının TAREKS'te nasıl tanımlandığını, yetkinin nasıl bittiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Sistem ne işe yarar?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Ürün güvenliği denetimi her parti eşyada elle yapılamaz. TAREKS başvuruları elektronik ortamda alır ve riske göre ayırır.",
+      "Bu Tebliğ hangi eşyanın denetleneceğini değil, sisteme kimin nasıl gireceğini düzenler."
+     ],
+     "dikkat": "Hangi ürünün denetleneceği her yıl yayımlanan Ürün Güvenliği ve Denetimi tebliğlerinde yazar."
+    },
+    {
+     "b": "Firma tanımlama",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Firma sisteme tanımlanmadan işlem yapılamaz. Tanımlamayı yalnız imza sirkülerindeki yetkili kişi yapar ve taahhütnameyi elektronik olarak imzalar."
+     ]
+    },
+    {
+     "b": "Kullanıcılar",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Yetkili, bir ya da daha çok kullanıcı belirler; kendisi de işlem yapabilir. Süreyi, uzatmayı, askıya almayı ve azli sistem üzerinden o yürütür.",
+      "Girilen bilgilerin doğruluğundan firma ile kullanıcı birlikte sorumludur."
+     ],
+     "ornek": "Bir ithalatçı, işlemlerini yürüten müşavirlik çalışanını kullanıcı olarak yetkilendirir. Yanlış beyanda sorumluluk yalnız çalışanda kalmaz, firma da sorumludur."
+    },
+    {
+     "b": "Kamu kurumu kullanıcısı",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Kurum kullanıcısı e-imza ya da mobil imzayla başvurur. İşlem yapabilmesi için kurumu Genel Müdürlüğe resmî yazı gönderir."
+     ]
+    },
+    {
+     "b": "Yetkinin bitmesi",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Ölüm, gaiplik ya da fiil ehliyetinin sınırlanması hâlinde yetkiyi Genel Müdürlük iptal eder. Vergi numarası değişen firmada bütün yetkiler kendiliğinden değil, Genel Müdürlüğün re'sen işlemiyle iptal edilir."
+     ],
+     "ornek": "Limited şirket birleşme sonucu yeni vergi numarası aldı. Eski numaraya bağlı bütün yetkili ve kullanıcılar iptal edilir, tanımlama yeniden yapılır."
+    }
+   ],
+   "temel": [
+    "TAREKS, ürün güvenliği denetim, uygunluk ve izin işlemlerinin yapıldığı internet uygulamasıdır.",
+    "Önce firma, sonra kullanıcı tanımlanır.",
+    "Firmayı yalnız firma yetkilisi tanımlar."
+   ],
+   "sinav": [
+    "Firma tanımlamayı yalnız firma yetkilisi yapar (m.4).",
+    "Kullanıcı birden çok olabilir; yetkili de kullanıcı gibi işlem yapabilir (m.5).",
+    "Kullanıcı e-imza, mobil imza ya da e-Devlet şifresiyle girer (m.5).",
+    "Yanlış bilgiden firma ile kullanıcı birlikte sorumludur (m.5).",
+    "Vergi numarası değişirse bütün yetkiler re'sen iptal edilir (m.7).",
+    "2011/53 sayılı eski Tebliğ yürürlükten kalktı (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Kullanıcı e-Devlet şifresiyle işlem yapabilir ama taahhütnamenin imzası e-imza ya da mobil imza ister."
+    },
+    {
+     "m": "7",
+     "p": "Kullanıcı yetkiden vazgeçerse iptali yetkili yapar; yapmazsa kullanıcı Genel Müdürlüğe yazar."
+    },
+    {
+     "m": "6",
+     "p": "Kamu kurumu kullanıcısının tanımlanması yetmez; kurumun resmî yazıyla başvurması da gerekir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "Kişi",
+      "İş"
+     ],
+     "satirlar": [
+      [
+       "Firma yetkilisi",
+       "Firmayı tanımlar, kullanıcı belirler, yetkiyi uzatır, askıya alır, azleder"
+      ],
+      [
+       "Firma kullanıcısı",
+       "Firma adına işlem yapar"
+      ],
+      [
+       "Kamu kurumu kullanıcısı",
+       "Kurum adına işlem yapar, kurum yazısı gerekir"
+      ],
+      [
+       "Genel Müdürlük",
+       "Vergi numarası değişince ya da ölümde yetkiyi iptal eder"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "yalnızca firma yetkilisi tarafından yapılır",
+     "anlam": "Firma tanımlama."
+    },
+    {
+     "m": "5",
+     "f": "5",
+     "alinti": "firma ve kullanıcısı birlikte sorumludur",
+     "anlam": "Sorumluluk."
+    },
+    {
+     "m": "7",
+     "f": "4",
+     "alinti": "Genel Müdürlük tarafından re’sen iptal edilir",
+     "anlam": "Vergi numarası değişince."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tareks-tareks-k1",
+     "deste": "kavram",
+     "on": "TAREKS'in açılımı nedir?",
+     "arka": "Dış Ticarette Risk Esaslı Kontrol Sistemi",
+     "m": "3"
+    },
+    {
+     "id": "tareks-tareks-k2",
+     "deste": "makam",
+     "on": "Firma tanımlamayı kim yapar?",
+     "arka": "Yalnız firma yetkilisi",
+     "m": "4"
+    },
+    {
+     "id": "tareks-tareks-k3",
+     "deste": "kavram",
+     "on": "Yanlış beyandan kim sorumludur?",
+     "arka": "Firma ve kullanıcısı birlikte",
+     "m": "5"
+    },
+    {
+     "id": "tareks-tareks-k4",
+     "deste": "kavram",
+     "on": "Vergi numarası değişince yetkilere ne olur?",
+     "arka": "Re'sen iptal edilir",
+     "m": "7"
+    },
+    {
+     "id": "tareks-tareks-k5",
+     "deste": "makam",
+     "on": "TAREKS hangi Genel Müdürlükçe yürütülür?",
+     "arka": "Ürün Güvenliği ve Denetimi Genel Müdürlüğü",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "TAREKS’e ilk giriş",
+    "adimlar": [
+     {
+      "ad": "Giriş",
+      "ayrinti": "Firma yetkilisi Bakanlığın E-İmza Uygulamaları bölümüne girer"
+     },
+     {
+      "ad": "Taahhütname",
+      "ayrinti": "TAREKS taahhütnamesini imzalar"
+     },
+     {
+      "ad": "Firma tanımlandı",
+      "ayrinti": "Sonuç bildirilen e-posta adresine gelir"
+     },
+     {
+      "ad": "Kullanıcı",
+      "ayrinti": "Yetkili, kullanıcıları belirler ve taahhütnameyi imzalar"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sıra",
+     "metin": "Önce firma, sonra kullanıcı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yeni vergi numarası, yeni başlangıç."
+    }
+   ],
+   "tuzak": [
+    "Gümrük müşaviri firmayı tanımlayamaz; tanımlama firma yetkilisinindir. Müşavir kullanıcı olarak yetkilendirilebilir.",
+    "Kullanıcı sayısı bir ile sınırlı değildir.",
+    "Bildirim e-postaya gelmezse Bakanlık sorumlu olmaz."
+   ]
+  }
+ ]
+}

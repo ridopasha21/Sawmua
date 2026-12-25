@@ -29,6 +29,7 @@ from concurrent.futures import ProcessPoolExecutor
 BURASI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BURASI)
 import mevzuat_iliski as iliski  # noqa: E402
+import mevzuat_madde as madde  # noqa: E402
 import mevzuat_kaldirma as kaldirma  # noqa: E402
 import mevzuat_metni as metni  # noqa: E402
 import mevzuat_rejim as rejim  # noqa: E402
@@ -414,6 +415,8 @@ def main(k, kontrol, tam=None):
             il.add((a, t, km, h, hm))
     # Metni alınamayan değişiklik karar ve tebliğleri: adından
     il |= iliski.addan(belge, coz)
+    # Değişiklik belgesi kendinden sonra çıkan belgeyi değiştirmiş olamaz: aynı adlı eski belge kastedilmiştir (ör. 3350'den önceki İthalat Rejimi Kararı).
+    il = {x for x in il if not (x[1] == 'g' and x[0] in kimlik and x[3] in kimlik and (kimlik[x[0]].get('g') or '9') < (kimlik[x[3]].get('g') or ''))}
     # Aynı iki belge arasında ad ya da listeden gelen güçlü ilişki varsa, maddesiz atıf tekrar yazılmaz.
     guclu = {(a, c) for a, t, _, c, _ in il if t != 'a'}
     maddeli = {(a, t, km, c) for a, t, km, c, hm in il if hm}
@@ -456,6 +459,7 @@ def main(k, kontrol, tam=None):
     yaz(CIKTI + '/iliski.json', sorted([sira[a], t, km, sira[h], hm] for a, t, km, h, hm in il))
     rejim.calistir(CIKTI, {b['i']: metin[b['i']][0] for b in belge if b.get('o') and b['i'] in metin})
     yururluk.calistir(CIKTI)
+    madde.calistir(CIKTI)
     print('belge', len(belge), collections.Counter(b['t'] for b in belge))
     print('metin', len(metin), 'ocr', sum(x == 2 for _, x in metin.values()), '| ilişki', len(il), collections.Counter(x[1] for x in il))
     print('RG taraması', aralik)

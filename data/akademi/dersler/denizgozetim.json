@@ -1,0 +1,572 @@
+{
+ "id": "denizgozetim",
+ "ad": "Limanlar Arası Deniz Taşımalarında Gümrük Gözetimi Tebliği",
+ "kisa": "Deniz Gözetim Tebliği",
+ "belge": "9.5.18454",
+ "aciklama": "Türk limanları arasında taşınan eşyanın beyannamesi, mühürlenmesi, yabancı limana uğrama ve cezalar.",
+ "konular": [
+  {
+   "id": "beyan",
+   "ad": "Kabotaj beyannamesi ve yükleme boşaltma",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "12",
+    "13"
+   ],
+   "amac": "Türk limanları arasında taşınan eşyanın hangi belgeyle, kimin gözetiminde yüklenip boşaltıldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden yurt içi taşıma izlenir?",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "Mersin’den İzmir’e giden eşya ülke dışına çıkmaz, vergisi de doğmaz. Yine de gemi denizdeyken başka bir gemiden yük alabilir ya da kaçak eşyayı yurt içi yükü gibi gösterebilir.",
+      "Tebliğ bu yüzden limanda ne yüklendiğini belgeye bağlar ve varışta aynı eşyanın inip inmediğine baktırır. Her eşya değil, ek-1’de sayılan eşya bu kontrole girer."
+     ]
+    },
+    {
+     "b": "Beyannameyi kim, nasıl verir?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Beyannameyi kaptan ve acente üç nüsha düzenler, imzalar ve yükleme gümrüğüne verir. Gümrük muhafaza personeli imzalayıp mühürler.",
+      "Kaptan, eşyayı yazdığı limana götüreceğini ve beyannamedekinden başka sefer harici yükü olmadığını da beyan eder. Silinti ve kazıntı kabul edilmez."
+     ],
+     "dikkat": "Beyan edilmemiş eşya çıkarsa ek beyan ya da yeni beyanname olmadan yüklemeye izin verilmez."
+    },
+    {
+     "b": "Yükleme günü",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Eşya kap ve içeriği kontrol edilerek gözetim altında yüklenir. Mesai biterse fazla çalışma ücreti yatırılarak devam edilebilir; yatırılmazsa ambarlar mühürlenir ve ertesi iş günü beklenir.",
+      "Yükleme bitince gerek görülürse ambar mühürlenir; mühür adedi ve yeri üç nüshaya da yazılır."
+     ],
+     "ornek": "Yükleme saat 17.00’de bitmedi, ücret yatırılmadı. Memur tutanak tutar, ambarı mühürler, yükleme ertesi iş günü sürer."
+    },
+    {
+     "b": "Yolda ilave yük",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Gemi ikinci bir limandan yük alacaksa kaptandaki iki nüsha istenir, taşınan eşya ve mühür kontrol edilir.",
+      "Şüphe yoksa eski nüshalar kapatılır: biri orada kalır, biri ilk hareket gümrüğüne gider. Eldeki yük ile yeni yük tek yeni beyannameye yazılır."
+     ]
+    },
+    {
+     "b": "Boşaltma ve gümrüksüz liman",
+     "m": [
+      "7",
+      "9"
+     ],
+     "p": [
+      "Varışta iki nüshaya bakılarak boşaltılır. Uygunsa biri orada saklanır, diğeri hareket gümrüğüne döner; böylece ilk gümrük yükün yerine ulaştığını bilir.",
+      "Gümrük idaresi olmayan limanda aynı işi liman başkanlığı yapar ve sonucu en yakın gümrük idaresine yazıyla bildirir."
+     ]
+    },
+    {
+     "b": "Konteyner ve istisnalar",
+     "m": [
+      "12",
+      "13"
+     ],
+     "p": [
+      "Kabotaj eşyası konteynerle taşınacaksa konteyner serbest dolaşımda ya da geçici ithal edilmiş olmalı ve dört yandan okunan KABOTAJ etiketi taşımalıdır.",
+      "Kamu kurumlarının eşyası, gemi adamlarının ihtiyacı ve kumanya, balıkçı gemisinin tuttuğu ürün, tek liman başkanlığı sınırındaki taşıma ve Yönetmelik m.263’teki taşımalar kapsam dışıdır."
+     ]
+    }
+   ],
+   "temel": [
+    "Kabotaj, bir ülkenin kendi limanları arasındaki deniz taşımasıdır.",
+    "Eşya yurt içinde kalsa da yolda kaçak eşya karışabilir; bu yüzden gümrük bu taşımayı izler.",
+    "İzlemenin belgesi kabotaj beyannamesidir."
+   ],
+   "sinav": [
+    "Tebliğ, Türkiye Gümrük Bölgesindeki limanlar ve iskeleler arasındaki taşımaya uygulanır (m.1).",
+    "Kontrole tabi eşya ek-1’de sayılır ve ek-2’deki beyannameyle sunulur (m.4).",
+    "Beyanname üç nüsha düzenlenir (m.5).",
+    "Birinci nüsha yükleme gümrüğünde kalır, ikinci ve üçüncü nüsha kaptana verilir (m.5).",
+    "Gümrük idaresi olmayan yerde yetki ve sorumluluk liman başkanlığındadır (m.9).",
+    "Kamu kurumlarının eşyası ve kumanya gibi beş hâl istisnadır (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Beyannamede silinti ve kazıntı yapılamaz. Yer yetmezse birden fazla beyanname kullanılır."
+    },
+    {
+     "m": "5",
+     "p": "Yükleme mesai içinde bitmezse iki yol vardır: fazla çalışma ücreti yatırılıp devam edilir ya da ambarlar mühürlenip ertesi iş günü sürdürülür."
+    },
+    {
+     "m": "6",
+     "p": "İlave yük alınacaksa eski iki nüsha kapatılır, eski ve yeni yük için yeni beyanname düzenlenir."
+    },
+    {
+     "m": "12",
+     "p": "Kabotaj eşyası konteynerle taşınacaksa dört yandan okunan KABOTAJ etiketi gerekir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç nüsha nereye gider?",
+     "basliklar": [
+      "Nüsha",
+      "Yüklemede",
+      "Boşaltmadan sonra"
+     ],
+     "satirlar": [
+      [
+       "Birinci",
+       "Yükleme gümrüğünde alıkonulur",
+       "Yerinde kalır"
+      ],
+      [
+       "İkinci ve üçüncü",
+       "Kaptana verilir",
+       "Biri boşaltma gümrüğünde kalır, biri hareket gümrüğüne gönderilir"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim yetkili?",
+     "basliklar": [
+      "Yer",
+      "Yetkili"
+     ],
+     "satirlar": [
+      [
+       "Gümrük idaresi bulunan liman",
+       "Gümrük idaresi"
+      ],
+      [
+       "Gümrük idaresi bulunmayan liman",
+       "Liman başkanlığı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "üç nüsha olarak düzenlenerek imzalanan beyanname",
+     "anlam": "Nüsha sayısı."
+    },
+    {
+     "m": "4",
+     "f": "6",
+     "alinti": "Beyannamelerde silinti veya kazıntı yapılamaz",
+     "anlam": "Belgenin güveni."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "liman başkanlıkları yetkili ve sorumludur",
+     "anlam": "Gümrük yoksa."
+    },
+    {
+     "m": "12",
+     "f": "3",
+     "alinti": "“beyaz renk” üzerine “siyah yazılı” etiketlerle",
+     "anlam": "Konteyner etiketi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "denizgozetim-beyan-k1",
+     "deste": "sayi",
+     "on": "Kabotaj beyannamesi kaç nüshadır?",
+     "arka": "Üç",
+     "m": "5"
+    },
+    {
+     "id": "denizgozetim-beyan-k2",
+     "deste": "makam",
+     "on": "Birinci nüsha kimde kalır?",
+     "arka": "Yükleme gümrük idaresinde",
+     "m": "5"
+    },
+    {
+     "id": "denizgozetim-beyan-k3",
+     "deste": "makam",
+     "on": "Gümrük idaresi yoksa kim yetkili?",
+     "arka": "Liman başkanlığı",
+     "m": "9"
+    },
+    {
+     "id": "denizgozetim-beyan-k4",
+     "deste": "kavram",
+     "on": "İlave yük alınırsa ne yapılır?",
+     "arka": "Eski ve yeni yük için yeni beyanname düzenlenir",
+     "m": "6"
+    },
+    {
+     "id": "denizgozetim-beyan-k5",
+     "deste": "kavram",
+     "on": "Konteynerde hangi etiket olur?",
+     "arka": "Beyaz üzerine siyah KABOTAJ yazısı",
+     "m": "12"
+    },
+    {
+     "id": "denizgozetim-beyan-k6",
+     "deste": "kavram",
+     "on": "Balıkçı gemisinin denizden tuttuğu ürün?",
+     "arka": "Tebliğ uygulanmaz",
+     "m": "13"
+    },
+    {
+     "id": "denizgozetim-beyan-k7",
+     "deste": "kavram",
+     "on": "Aynı liman başkanlığı sınırı içindeki taşıma?",
+     "arka": "Tebliğ uygulanmaz",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Beyannamenin yolculuğu",
+    "adimlar": [
+     {
+      "ad": "Beyan",
+      "sure": "Üç nüsha",
+      "ayrinti": "Kaptan ve acente imzalar (m.5)."
+     },
+     {
+      "ad": "Yükleme",
+      "sure": "Gözetim altında",
+      "ayrinti": "Kap ve içerik beyannameyle karşılaştırılır (m.5)."
+     },
+     {
+      "ad": "Mühür",
+      "sure": "Gerek görülürse",
+      "ayrinti": "Mühür adedi üç nüshaya da yazılır (m.5)."
+     },
+     {
+      "ad": "Boşaltma",
+      "sure": "İki nüsha ile",
+      "ayrinti": "Kaptandaki nüshalar esas alınır (m.7)."
+     },
+     {
+      "ad": "Geri bildirim",
+      "sure": "En seri şekilde",
+      "ayrinti": "Bir nüsha hareket gümrüğüne döner (m.7)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "3 nüsha: 1 yüklemede, 1 boşaltmada, 1 geri dönüşte."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Gümrük yoksa liman başkanı var."
+    }
+   ],
+   "tuzak": [
+    "Gümrük idaresi bulunmayan yerde kaymakam değil, liman başkanlığı yetkilidir.",
+    "İlave yükte yalnız yeni yük için değil, eski ve yeni yük birlikte beyan edilir."
+   ]
+  },
+  {
+   "id": "sefer",
+   "ad": "Yer değişikliği, yabancı liman ve cezalar",
+   "dk": 30,
+   "maddeler": [
+    "8",
+    "10",
+    "11",
+    "12",
+    "14"
+   ],
+   "amac": "Gemi yolda karar değiştirirse veya yabancı bir limana uğrarsa ne yapılacağını ve aykırılığın sonucunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Boşaltma yeri değişirse",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Kaptan yükün tamamını yol üzerindeki gümrüklü bir limana indirebilir; işlemi o gümrük yapar. Bir kısmını indirirse kaptandaki nüshaların ilgili bölümü doldurulup tasdik edilir, kalan yük yoluna devam eder.",
+      "Liman yol üzerinde değilse önce o yer gümrüğüne haber verilir."
+     ]
+    },
+    {
+     "b": "Yabancı limana uğramak",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Türk limanları arasında giden Türk bayraklı gemi yabancı limana uğrayacaksa hareketten en az iki saat önce bildirir. Kabotaj eşyasının bulunduğu ambar mühürlenir.",
+      "Dönüşte ilk limana varıştan en az iki saat önce yine bildirim gerekir ve gemi dış seferden gelmiş gibi kontrol edilir. Neden? Yabancı limanda ne yüklendiğini gümrük görmemiştir."
+     ],
+     "ornek": "Gemi Türkiye’deki ilk limana 15.00’te varacak. Bildirim en geç 13.00’te yapılmalıdır."
+    },
+    {
+     "b": "Dış seferde kabotaj yükü almak",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Uluslararası seferdeki Türk bayraklı gemi Türk limanından yurt içi yükü almak isterse iki saat önce bildirir. İki tür eşya ayrılır, ambarlar ayrı ayrı mühürlenir.",
+      "Gerekirse gemiye gümrük muhafaza personeli refakat eder. Konteynerle taşımada istif planı da verilir; plan, hangi eşyanın gemide nerede olduğunu gösterir."
+     ]
+    },
+    {
+     "b": "Aykırılığın üç sonucu",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Beyannamesiz taşıma, bildirim yapmama, silinti ya da durma emrine uymama Gümrük Kanunu m.241 usulsüzlüğüdür.",
+      "Eşya serbest dolaşımda değilse ve kaçaksa iş 5607 sayılı Kanuna geçer. Serbest dolaşımdaki eşya yabancı bayraklı gemiyle taşınmışsa 815 sayılı Kanun için mülki idare amirine gidilir."
+     ],
+     "dikkat": "Miktar farkında önce Gümrük Kanunu m.237’deki sınırların aşılıp aşılmadığına bakılır."
+    }
+   ],
+   "temel": [
+    "Gemi yurt dışına uğradığı anda, içine yabancı eşya karışma ihtimali doğar.",
+    "Bu yüzden bildirim, mühür ve ayrı ambar gibi tedbirler artar.",
+    "Aykırılığın sonucu, eşyanın serbest dolaşımda olup olmamasına göre değişir."
+   ],
+   "sinav": [
+    "Yükün tamamı, varış yolu üzerindeki gümrüklü bir limana boşaltılabilir (m.8).",
+    "Yol dışındaki limana boşaltma için o yer gümrüğüne en seri şekilde bildirim yapılır (m.8).",
+    "Yabancı limana uğrayacak veya oradan gelen gemi en az iki saat önce bildirimde bulunur (m.10).",
+    "Yabancı limana uğrayarak gelen gemi, harici sefer yapan gemi gibi kontrol edilir (m.10).",
+    "Usul aykırılıklarında Gümrük Kanunu m.241 uygulanır (m.14).",
+    "Kaçak eşyada 5607 sayılı Kanun uygulanır (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "İki saatlik süre hem çıkışta hem dönüşte vardır: harekete göre ve ilk limana varışa göre hesaplanır."
+    },
+    {
+     "m": "11",
+     "p": "Harici seferden dönerken kabotaj eşyası alan gemide iki tür eşya ayrılır, ambarlar ayrı ayrı mühürlenir."
+    },
+    {
+     "m": "14",
+     "p": "Her eksiklik veya fazlalık ceza doğurmaz; Gümrük Kanunu m.237’deki miktar ve oranların aşılması aranır."
+    },
+    {
+     "m": "14",
+     "p": "Yabancı bayraklı gemiyle taşıma tespit edilirse konu mülki idare amirine götürülür."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Aykırılık ve sonucu",
+     "basliklar": [
+      "Tespit",
+      "Uygulanacak hüküm"
+     ],
+     "satirlar": [
+      [
+       "Beyannamesiz, bildirimsiz veya beyana aykırı taşıma",
+       "Gümrük Kanunu m.241"
+      ],
+      [
+       "Eşya serbest dolaşımda değil ve kaçak",
+       "5607 sayılı Kanun"
+      ],
+      [
+       "Serbest dolaşımdaki eşya yabancı bayraklı gemide",
+       "815 sayılı Kanun, mülki idare amiri eliyle"
+      ]
+     ]
+    },
+    {
+     "ad": "Boşaltma yeri değişirse",
+     "basliklar": [
+      "Durum",
+      "Ne yapılır?"
+     ],
+     "satirlar": [
+      [
+       "Tamamı, yol üzerindeki limana",
+       "O yer gümrüğü işlemi yapar"
+      ],
+      [
+       "Bir kısmı, yol üzerindeki limana",
+       "Nüshaların ilgili kısmı tasdik edilip kaptana geri verilir"
+      ],
+      [
+       "Yol dışındaki limana",
+       "O yer gümrüğüne önceden bildirilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "geminin limandan hareketinden en az iki saat önce",
+     "anlam": "Çıkıştan önce."
+    },
+    {
+     "m": "10",
+     "f": "3",
+     "alinti": "harici sefer yapan gemiler gibi kontrole tabi tutulur",
+     "anlam": "Dönüşte."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "ambarlar ayrı ayrı mühürlenir",
+     "anlam": "Karışmayı önler."
+    },
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "Geminin seyir halinde iken kontrol amacıyla yol kesmesi istenildiği halde yol kesmemesi",
+     "anlam": "Ceza sebebi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "denizgozetim-sefer-k1",
+     "deste": "sure",
+     "on": "Yabancı limana uğrayacak gemi ne zaman bildirir?",
+     "arka": "Hareketten en az iki saat önce",
+     "m": "10"
+    },
+    {
+     "id": "denizgozetim-sefer-k2",
+     "deste": "sure",
+     "on": "Yabancı limandan gelen gemi ne zaman bildirir?",
+     "arka": "İlk limana varıştan en az iki saat önce",
+     "m": "10"
+    },
+    {
+     "id": "denizgozetim-sefer-k3",
+     "deste": "kavram",
+     "on": "Yabancı limana uğrayan gemi nasıl kontrol edilir?",
+     "arka": "Harici sefer yapan gemi gibi",
+     "m": "10"
+    },
+    {
+     "id": "denizgozetim-sefer-k4",
+     "deste": "kavram",
+     "on": "Usul aykırılığında hangi madde?",
+     "arka": "Gümrük Kanunu m.241",
+     "m": "14"
+    },
+    {
+     "id": "denizgozetim-sefer-k5",
+     "deste": "kavram",
+     "on": "Kaçak eşyada hangi kanun?",
+     "arka": "5607 sayılı Kanun",
+     "m": "14"
+    },
+    {
+     "id": "denizgozetim-sefer-k6",
+     "deste": "makam",
+     "on": "Yabancı bayraklı taşıma kime bildirilir?",
+     "arka": "Mülki idare amirine",
+     "m": "14"
+    },
+    {
+     "id": "denizgozetim-sefer-k7",
+     "deste": "kavram",
+     "on": "Yol dışındaki limana boşaltma?",
+     "arka": "O yer gümrüğüne bildirimle",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi yaptırım?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Eşya serbest dolaşımda olmayan kaçak eşya mı?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Eşya yabancı bayraklı gemiyle mi taşındı?",
+      "secenek": [
+       [
+        "Evet",
+        "m"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Beyanname, bildirim veya miktar aykırılığı var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "u"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "5607 sayılı Kanun uygulanır.",
+      "m": "14"
+     },
+     "m": {
+      "sonuc": "815 sayılı Kanun için mülki idare amirine bildirilir.",
+      "m": "14"
+     },
+     "u": {
+      "sonuc": "Gümrük Kanunu m.241 uygulanır.",
+      "m": "14"
+     },
+     "n": {
+      "sonuc": "Yaptırım gerekmez.",
+      "m": "14"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Yabancı liman: iki saat önce haber, dönüşte dış sefer muamelesi."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "241 usul, 5607 kaçak, 815 bayrak."
+    }
+   ],
+   "tuzak": [
+    "Yabancı limana uğramak yasak değildir; bildirim ve mühür gerekir.",
+    "Yük fazlası çıkması her zaman kaçakçılık değildir; önce eşyanın durumu belirlenir."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,471 @@
+{
+ "id": "tarifecetveli",
+ "ad": "İstatistik Pozisyonlarına Bölünmüş Türk Gümrük Tarife Cetveli (9376 sayılı Karar)",
+ "kisa": "Tarife Cetveli",
+ "belge": "cbk-2024-9376",
+ "aciklama": "Cetvelin sütunları, 12 rakamlı kod ve altı genel yorum kuralı.",
+ "konular": [
+  {
+   "id": "yapi",
+   "ad": "Cetvelin yapısı, 12 rakamlı kod ve 1–3 numaralı kurallar",
+   "dk": 25,
+   "maddeler": [
+    "Karar",
+    "A",
+    "B",
+    "Kural 1",
+    "Kural 2",
+    "Kural 3"
+   ],
+   "amac": "Kodun katmanlarını okumak ve ilk üç yorum kuralını sırayla uygulamak.",
+   "anlatim": [
+    {
+     "b": "Cetvelin dört sütunu",
+     "m": [
+      "Karar",
+      "A"
+     ],
+     "p": [
+      "Birinci sütunda pozisyon numarası, ikincide eşyanın tanımı, üçüncüde ölçü birimi, dördüncüde kanuni vergi haddi vardır. Tekstil fasıllarında iki ölçü birimi birlikte kullanılır.",
+      "Dördüncü sütun 474 sayılı Kanun’la belirlenen hadleri gösterir. Memurun beyannamede uyguladığı oran ise ithalat listelerinden gelir."
+     ],
+     "dikkat": "Bu ders 2025 cetvelini anlatır. Cetvel her yıl yenilenir; işlemde beyan tarihinde geçerli olanına bakılır."
+    },
+    {
+     "b": "Kodu parçalara ayırmak",
+     "m": [
+      "A"
+     ],
+     "p": [
+      "İlk altı rakam bütün Armonize Sistem ülkelerinde ortaktır. Sonraki iki rakam Avrupa Birliğinin ayrımıdır. 9 ve 10. rakamları Türkiye farklı vergi uygulamaları için açar, son ikisi istatistik içindir."
+     ],
+     "ornek": "0101.21.00.00.00 gibi bir kodda 0101.21 dünyada ortak kısımdır; geri kalan üç ikili sırayla Kombine Nomanklatür, millî açılım ve istatistiktir."
+    },
+    {
+     "b": "Cetvel değişince eski tarife bilgisi",
+     "m": [
+      "B"
+     ],
+     "p": [
+      "Yeni cetvelin getirdiği hükümlere uymayan bağlayıcı tarife bilgisi kendiliğinden geçerliliğini kaybeder. Uyan bilgi ise bu hükümden etkilenmez."
+     ]
+    },
+    {
+     "b": "Kural 1: başlık değil, metin ve not",
+     "m": [
+      "Kural 1"
+     ],
+     "p": [
+      "Bölüm ve fasıl başlıkları kitabın içindekiler sayfası gibidir. Doğru rafı bulmaya yarar, kararı vermez.",
+      "Karar pozisyon metnine ve bölüm ile fasıl notlarına göre verilir. Öteki kurallar bunlar aksini söylemedikçe devreye girer."
+     ]
+    },
+    {
+     "b": "Kural 2: eksik, sökülmüş ve karışık eşya",
+     "m": [
+      "Kural 2"
+     ],
+     "p": [
+      "2-a eksik eşyayı ele alır. Eşya henüz bitmemiş olsa da bitmiş hâlinin ayırt edici niteliğini taşıyorsa bitmiş sayılır. Parça parça getirilen eşya da aynı yerdedir.",
+      "2-b maddeleri genişletir. Bir maddeden söz eden pozisyon, o maddenin karışımlarını da kapsar. Birden çok madde varsa seçim Kural 3’e göre yapılır."
+     ],
+     "ornek": "Selesi takılmamış bisiklet hâlâ bisiklettir. Kutuda sökülmüş gelen masa da masadır."
+    },
+    {
+     "b": "Kural 3: üç basamaklı seçim",
+     "m": [
+      "Kural 3"
+     ],
+     "p": [
+      "Eşya iki pozisyona da uyuyorsa önce en özel tanım aranır. Bu sonuç vermezse eşyaya esas niteliğini veren madde veya parça bulunur. O da bulunamazsa geçerli pozisyonlardan numarası en büyük olan alınır."
+     ],
+     "ornek": "Esas niteliği saptanamayan bir eşya 4011 ve 7315 pozisyonlarına aynı ölçüde uyuyorsa 7315 seçilir.",
+     "dikkat": "Takımda parçaları tek tek anlatan pozisyonlar eşit derecede özel sayılır; 3-a orada seçim yaptırmaz."
+    }
+   ],
+   "temel": [
+    "Kod 12 rakamdır: 6 Armonize Sistem, 2 Kombine Nomanklatür, 2 millî açılım, 2 istatistik.",
+    "Başlıklar yol gösterir; sınıflandırma pozisyon metni ve notlarla yapılır.",
+    "Kural 3 kendi içinde sıralıdır: en özel, esas nitelik, numarada sonuncu."
+   ],
+   "sinav": [
+    "9376 sayılı Karar 2025 yılının cetvelini yürürlüğe koydu; cetvel her yıl yenilendiği için güncel kod o yılın cetvelinden alınır.",
+    "Kanuni vergi haddi sütunu 474 sayılı Kanun’la belirlenen hadleri gösterir (A).",
+    "Bitmemiş eşya, ayırt edici niteliği taşıyorsa bitmiş gibi sınıflandırılır (Kural 2-a).",
+    "Sökülmüş veya monte edilmemiş eşya da aynı pozisyondadır (Kural 2-a).",
+    "İlk iki yol sonuç vermezse numara sırasında sonuncu pozisyon alınır (Kural 3-c)."
+   ],
+   "analiz": [
+    {
+     "m": "A",
+     "p": "4. sütundaki kanuni had, ithalatta ödenen oran demek değildir. Uygulanacak oran İthalat Rejimi Kararı’nın eki listelerdedir."
+    },
+    {
+     "m": "Kural 1",
+     "p": "Fasıl başlığında eşyanın adını görmek yetmez. Not eşyayı o fasıldan çıkarıyorsa başlık hiçbir işe yaramaz."
+    },
+    {
+     "m": "Kural 3",
+     "p": "Takımın parçalarını ayrı ayrı anlatan pozisyonlar eşit derecede özel sayılır. Biri daha ayrıntılı görünse bile 3-a ile seçim yapılmaz, 3-b’ye geçilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "12 rakamlı kod",
+     "basliklar": [
+      "Rakamlar",
+      "Neyi gösterir?"
+     ],
+     "satirlar": [
+      [
+       "1–6",
+       "Armonize Sistem Nomanklatürü"
+      ],
+      [
+       "7–8",
+       "AB Kombine Nomanklatürü"
+      ],
+      [
+       "9–10",
+       "Farklı vergi uygulamaları için millî açılım"
+      ],
+      [
+       "11–12",
+       "İstatistik kodu"
+      ]
+     ]
+    },
+    {
+     "ad": "Kural 3’ün sırası",
+     "basliklar": [
+      "Bent",
+      "Ölçüt"
+     ],
+     "satirlar": [
+      [
+       "3-a",
+       "En özel tanımlayan pozisyon"
+      ],
+      [
+       "3-b",
+       "Esas niteliği veren madde veya eşya"
+      ],
+      [
+       "3-c",
+       "Numara sırasında sonuncu pozisyon"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "Kural 1",
+     "f": "",
+     "alinti": "başlıkları sadece gösterici niteliktedir",
+     "anlam": "Başlık."
+    },
+    {
+     "m": "Kural 2",
+     "f": "",
+     "alinti": "ayırdedici niteliğini içermesi gerekir",
+     "anlam": "Bitmemiş eşya."
+    },
+    {
+     "m": "Kural 3",
+     "f": "",
+     "alinti": "pozisyonların numara sırasına göre sonuncusunda",
+     "anlam": "Son çare."
+    },
+    {
+     "m": "A",
+     "f": "",
+     "alinti": "9-10 uncu rakamlar farklı vergi uygulamalarımız nedeniyle açılan pozisyonları",
+     "anlam": "Millî açılım."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tarifecetveli-yapi-k1",
+     "deste": "sayi",
+     "on": "Cetvelde kod kaç rakamlıdır?",
+     "arka": "12",
+     "m": "A"
+    },
+    {
+     "id": "tarifecetveli-yapi-k2",
+     "deste": "sayi",
+     "on": "Armonize Sistem kodu kaç rakamdır?",
+     "arka": "6",
+     "m": "A"
+    },
+    {
+     "id": "tarifecetveli-yapi-k3",
+     "deste": "kavram",
+     "on": "11 ve 12. rakamlar neyi gösterir?",
+     "arka": "İstatistik kodunu",
+     "m": "A"
+    },
+    {
+     "id": "tarifecetveli-yapi-k4",
+     "deste": "kavram",
+     "on": "Kural 3-b neyi arar?",
+     "arka": "Esas niteliği veren madde veya eşyayı",
+     "m": "Kural 3"
+    },
+    {
+     "id": "tarifecetveli-yapi-k5",
+     "deste": "kavram",
+     "on": "Fasıl başlığı bağlayıcı mıdır?",
+     "arka": "Hayır, göstericidir",
+     "m": "Kural 1"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "12 rakamlı kodun katları",
+    "katlar": [
+     {
+      "ad": "11–12",
+      "ayrinti": "İstatistik kodu"
+     },
+     {
+      "ad": "9–10",
+      "ayrinti": "Millî açılım, vergi farkı"
+     },
+     {
+      "ad": "7–8",
+      "ayrinti": "AB Kombine Nomanklatürü"
+     },
+     {
+      "ad": "1–6",
+      "ayrinti": "Armonize Sistem, bütün dünyada ortak"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "6 + 2 + 2 + 2 = 12."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Özel, esas, son: Kural 3’ün üç adımı."
+    }
+   ],
+   "tuzak": [
+    "Fasıl başlığına bakıp kod seçmeyin; pozisyon metnini ve notları okuyun.",
+    "Bitmemiş eşyada ölçüt fiyatı değil, ayırt edici niteliktir.",
+    "3-c’ye 3-a ve 3-b denenmeden geçilmez.",
+    "Son pozisyon, vergisi en yüksek olan değil numarası en büyük olandır."
+   ]
+  },
+  {
+   "id": "kurallar",
+   "ad": "4, 5 ve 6 numaralı kurallar",
+   "dk": 15,
+   "maddeler": [
+    "Kural 4",
+    "Kural 5",
+    "Kural 6"
+   ],
+   "amac": "Benzer eşya, mahfaza, ambalaj ve alt pozisyon kurallarını uygulamak.",
+   "anlatim": [
+    {
+     "b": "Kural 4: en çok benzeyen",
+     "m": [
+      "Kural 4"
+     ],
+     "p": [
+      "Daha çok yeni eşyada akla gelir. İlk üç kural bir yer göstermiyorsa eşya en çok benzediği eşyanın yanına konur."
+     ],
+     "dikkat": "Benzerliğe hemen başvurmak hatadır. Önce ilk üç kural denenir."
+    },
+    {
+     "b": "Kural 5-a: eşyasına göre yapılmış kutu",
+     "m": [
+      "Kural 5"
+     ],
+     "p": [
+      "Kutu eşyaya göre biçimlendirilmiş, uzun süre kullanılmaya uygun, eşyayla birlikte gelmiş ve normalde birlikte satılan türdeyse eşyasının koduna girer.",
+      "Kutunun kendisi asıl eşya ise bu kural uygulanmaz."
+     ],
+     "ornek": "Kemanla gelen keman kutusu kemanla birliktedir. İçinde çay bulunan işlemeli gümüş kutuda ise esas nitelik kutudadır."
+    },
+    {
+     "b": "Kural 5-b: olağan ambalaj",
+     "m": [
+      "Kural 5"
+     ],
+     "p": [
+      "Eşyanın ambalajında normal olarak kullanılan kutu, şişe ve torba ayrıca sınıflandırılmaz.",
+      "Sürekli kullanıma elverişli olduğu açıkça belli olan ambalaj bunun dışındadır."
+     ]
+    },
+    {
+     "b": "Kural 6: alt pozisyona inmek",
+     "m": [
+      "Kural 6"
+     ],
+     "p": [
+      "Dörtlü pozisyon bulunduktan sonra aynı yöntem alt pozisyonda yeniden işletilir. Yalnız aynı seviyedeki alt pozisyonlar karşılaştırılır.",
+      "Aksi yazılı değilse bölüm ve fasıl notları burada da geçerlidir."
+     ]
+    }
+   ],
+   "temel": [
+    "Hiçbir kurala oturmayan eşya en çok benzediği eşyanın pozisyonuna gider.",
+    "Eşyaya özel yapılmış uzun ömürlü kutu eşyasıyla birlikte sınıflandırılır.",
+    "Alt pozisyonlar yalnız aynı seviyede karşılaştırılır."
+   ],
+   "sinav": [
+    "Mahfaza kuralı için özel biçim, uzun süreli kullanım, birlikte ithal ve birlikte satılma aranır (Kural 5-a).",
+    "Esas niteliği mahfaza olan eşyaya 5-a uygulanmaz.",
+    "Sürekli kullanıma açıkça elverişli ambalaja 5-b uygulanmaz.",
+    "Alt pozisyonda ilgili bölüm ve fasıl notları da uygulanır (Kural 6)."
+   ],
+   "analiz": [
+    {
+     "m": "Kural 5",
+     "p": "Gitar kutusu gitarla gelirse gitarla birlikte gider. Boş gelirse ait olduğu eşya yanında olmadığı için kural işlemez."
+    },
+    {
+     "m": "Kural 5",
+     "p": "Tekrar tekrar doldurulan çelik tüp sıradan ambalaj değildir. Sürekli kullanıma elverişli olduğu açıksa içindekiyle birlikte sınıflandırılmaz."
+    },
+    {
+     "m": "Kural 6",
+     "p": "Önce pozisyon kesinleşir, sonra tek çizgili alt pozisyonlar birbiriyle, ardından iki çizgililer kendi aralarında karşılaştırılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kutu ve ambalaj",
+     "basliklar": [
+      "Eşya",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Kemana göre yapılmış, kemanla gelen kutu",
+       "Kemanla birlikte"
+      ],
+      [
+       "Tek başına gelen keman kutusu",
+       "Ayrı sınıflandırılır"
+      ],
+      [
+       "Eşyanın olağan karton kutusu",
+       "Eşyayla birlikte"
+      ],
+      [
+       "Sürekli kullanıma elverişli olduğu açık ambalaj",
+       "5-b uygulanmaz"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "Kural 4",
+     "f": "",
+     "alinti": "en çok benzeyen eşyanın bulunduğu pozisyonda",
+     "anlam": "Benzerlik."
+    },
+    {
+     "m": "Kural 5",
+     "f": "",
+     "alinti": "bir bütün olarak esas niteliği mahfaza olan eşyaya uygulanmaz",
+     "anlam": "İstisna."
+    },
+    {
+     "m": "Kural 6",
+     "f": "",
+     "alinti": "sadece aynı seviyedeki alt pozisyonların mukayese edilebilirliği",
+     "anlam": "Aynı seviye."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tarifecetveli-kurallar-k1",
+     "deste": "kavram",
+     "on": "Kural 4’ün ölçütü nedir?",
+     "arka": "En çok benzeyen eşya",
+     "m": "Kural 4"
+    },
+    {
+     "id": "tarifecetveli-kurallar-k2",
+     "deste": "kavram",
+     "on": "Kolyeyle gelen, ona göre yapılmış kolye kutusu?",
+     "arka": "Kolyeyle birlikte sınıflandırılır",
+     "m": "Kural 5"
+    },
+    {
+     "id": "tarifecetveli-kurallar-k3",
+     "deste": "kavram",
+     "on": "Sürekli kullanıma elverişli ambalajda 5-b uygulanır mı?",
+     "arka": "Hayır",
+     "m": "Kural 5"
+    },
+    {
+     "id": "tarifecetveli-kurallar-k4",
+     "deste": "kavram",
+     "on": "Tek çizgili alt pozisyon neyle karşılaştırılır?",
+     "arka": "Aynı seviyedekilerle",
+     "m": "Kural 6"
+    },
+    {
+     "id": "tarifecetveli-kurallar-k5",
+     "deste": "kavram",
+     "on": "Alt pozisyonda fasıl notu uygulanır mı?",
+     "arka": "Aksi yazılı değilse evet",
+     "m": "Kural 6"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kuralların sırası",
+    "adimlar": [
+     {
+      "ad": "Kural 1",
+      "ayrinti": "Pozisyon metni ve notlar"
+     },
+     {
+      "ad": "Kural 2",
+      "ayrinti": "Bitmemiş eşya, karışım"
+     },
+     {
+      "ad": "Kural 3",
+      "ayrinti": "Özel, esas nitelik, sonuncu"
+     },
+     {
+      "ad": "Kural 4",
+      "ayrinti": "En çok benzeyen"
+     },
+     {
+      "ad": "Kural 5",
+      "ayrinti": "Mahfaza ve ambalaj"
+     },
+     {
+      "ad": "Kural 6",
+      "ayrinti": "Alt pozisyon"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Dört benzer, beş kutu, altı alt."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kutu eşyasına benziyorsa ve onunla geldiyse onunla gider."
+    }
+   ],
+   "tuzak": [
+    "Kural 4 kolay yol değildir; ilk üç kural sonuç vermezse başvurulur.",
+    "Mahfazanın pahalı ve asıl değer olduğu eşyada 5-a düşünülmeden uygulanmaz.",
+    "Tek çizgili alt pozisyonu iki çizgiliyle karşılaştırmayın."
+   ]
+  }
+ ]
+}

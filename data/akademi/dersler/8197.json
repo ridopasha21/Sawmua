@@ -1,0 +1,563 @@
+{
+ "id": "8197",
+ "ad": "Yakalama, Gözaltına Alma ve İfade Alma Yönetmeliği",
+ "kisa": "Yakalama Yönetmeliği",
+ "belge": "7.5.8197",
+ "aciklama": "Yakalama, haklar, sağlık kontrolü, gözaltı, nezarethane ve ifade kuralları.",
+ "konular": [
+  {
+   "id": "yakalama",
+   "ad": "Yakalama ve ilk işlemler",
+   "dk": 30,
+   "maddeler": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "15",
+    "18",
+    "19"
+   ],
+   "amac": "Yakalanan kişiye ilk saatlerde yapılacak işlemleri ve çocuklara özgü kuralları öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kim, hangi hâlde yakalar?",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Suçüstünde herkes yakalayabilir. Kolluk ayrıca yakalama emri bulunan kişiyi, acele hâlde kuvvetli delil bulunan şüpheliyi ve görevine zorla karşı koyanı yakalar.",
+      "Yakalama hâkim kararıyla, savcının emriyle veya doğrudan yapılabilir. Yönetmelik hâlleri saydığı için bunların dışında kimse “ne olur ne olmaz” diye yakalanmaz."
+     ]
+    },
+    {
+     "b": "İlk dakikalar",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Önce kaba üst araması yapılır; kişi kendine ya da başkasına zarar vermesin diye silah ve benzeri alınır. Sonra yakalama sebebi, susma, müdafi ve itiraz hakları bildirilir.",
+      "Yakalama tutanağa bağlanır ve bir sureti kişiye verilir. Hakların anlatıldığını gösteren form da imzalatılıp örneği verilir."
+     ],
+     "ornek": "Kişi koşarak kaçarken yakalandı ve yanında form yok. Hakları hemen sözlü söylenir; yazılı bildirim ilk fırsatta yapılır."
+    },
+    {
+     "b": "Haber verme",
+     "m": [
+      "6",
+      "8"
+     ],
+     "p": [
+      "Kolluk yakalamayı savcıya hemen bildirir. Yakınına haber verme savcının emriyle ve gecikmeden yapılır; kişi isterse yakını yerine başka birini gösterebilir.",
+      "Yakalanan yabancıysa ülkesinin büyükelçiliği veya konsolosluğu aranır. Kişi buna yazılı olarak karşı çıkarsa aranmaz."
+     ],
+     "dikkat": "Haber verme uzatma kararında da tekrarlanır."
+    },
+    {
+     "b": "Sağlık kontrolü",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Gözaltına alınacak ya da zor kullanılarak yakalanan kişi hekime götürülür. Yer değişikliği, süre uzatımı, serbest bırakma ve sevk öncesinde de rapor alınır.",
+      "Böylece kişinin gözaltına nasıl girdiği ve nasıl çıktığı belgelenir. Hekime götüren görevlinin soruşturmayı yürütenden farklı olması da bu yüzdendir."
+     ],
+     "ornek": "Gözaltındaki kişi başka karakola nakledilecek. Nakilden önce yeniden hekim raporu alınır."
+    },
+    {
+     "b": "Çocuklar",
+     "m": [
+      "19"
+     ],
+     "p": [
+      "On iki yaşını doldurmamış çocuk suç nedeniyle yakalanamaz. Yalnız kimlik ve suç tespiti yapılır, kimlik belli olunca hemen serbest bırakılır.",
+      "On iki yaşını doldurmuş ama on sekizini doldurmamış çocuk yakalanabilir. Bu çocuk istemese de müdafiden yararlanır ve soruşturmayı savcı bizzat yapar."
+     ],
+     "dikkat": "On beş yaşını doldurmamış sağır ve dilsiz çocuk da on iki yaş altıyla aynı kurala bağlıdır."
+    }
+   ],
+   "temel": [
+    "Yakalama özgürlüğe geçici bir müdahaledir; sebebi ve hakları kişiye hemen bildirilir.",
+    "Kaba üst araması güvenlik içindir, delil aramak için değildir.",
+    "Çocuk için ayrı ve daha koruyucu kurallar vardır."
+   ],
+   "sinav": [
+    "Suçüstünde herkes yakalayabilir (m.6).",
+    "Haklar yazılı bildirilir; hemen mümkün değilse sözlü bildirilir (m.6).",
+    "Yakalama derhâl savcıya, savcının emriyle de bir yakınına bildirilir (m.6, 8).",
+    "Yabancının yakalandığı, yazılı olarak karşı çıkmazsa konsolosluğuna haber verilir (m.8).",
+    "Gözaltına alınacak veya zorla yakalanan kişi hekim kontrolünden geçer (m.9).",
+    "On iki yaşını doldurmamış çocuk suç nedeniyle yakalanamaz (m.19).",
+    "On iki ile on sekiz yaş arasındaki çocuğun soruşturmasını savcı bizzat yapar (m.19)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Kelepçe kural değildir; kaçma ya da zarar verme tehlikesinin belirtisi gerekir. Çocuğa ise takılamaz."
+    },
+    {
+     "m": "8",
+     "p": "Yakınına haber vermek kolluğun kendi kararıyla değil, savcının emriyle ve gecikmeden yapılır."
+    },
+    {
+     "m": "9",
+     "p": "İfadeyi alan görevli ile hekime götüren görevli farklı kişidir. Personel yetmiyorsa bu durum belgelenir."
+    },
+    {
+     "m": "18",
+     "p": "Serbest bırakılan kişi, aynı fiil için yeni ve yeterli delil ile savcı kararı olmadan yeniden yakalanamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yaşa göre yakalama",
+     "basliklar": [
+      "Yaş",
+      "Suç nedeniyle yakalama",
+      "Kim soruşturur?"
+     ],
+     "satirlar": [
+      [
+       "12’yi doldurmamış",
+       "Yapılamaz, yalnız kimlik ve suç tespiti",
+       "Başsavcılığa bildirilir"
+      ],
+      [
+       "12’yi doldurmuş, 18’i doldurmamış",
+       "Yapılabilir, derhâl başsavcılığa sevk edilir",
+       "Savcı bizzat"
+      ],
+      [
+       "18’i doldurmuş",
+       "Yapılabilir",
+       "Savcı ve emrindeki kolluk"
+      ]
+     ]
+    },
+    {
+     "ad": "Kime haber verilir?",
+     "basliklar": [
+      "Durum",
+      "Haber verilen"
+     ],
+     "satirlar": [
+      [
+       "Her yakalama",
+       "Cumhuriyet savcısı"
+      ],
+      [
+       "Türk vatandaşı",
+       "Bir yakını veya belirlediği kişi"
+      ],
+      [
+       "Yabancı",
+       "Karşı çıkmazsa büyükelçilik veya konsolosluk"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "4",
+     "alinti": "herhâlde yazılı, bunun hemen mümkün olmaması hâlinde sözlü olarak derhâl bildirilir",
+     "anlam": "Haklar."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "belirtilerin varlığı hâllerinde kelepçe takılabilir",
+     "anlam": "Kelepçe."
+    },
+    {
+     "m": "9",
+     "f": "4",
+     "alinti": "tıbbî muayeneye götüren kolluk görevlisinin farklı olması zorunludur",
+     "anlam": "Farklı görevli."
+    },
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "yeni ve yeterli delil elde edilmedikçe ve Cumhuriyet savcısının kararı olmadıkça",
+     "anlam": "Yeniden yakalama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "8197-yakalama-k1",
+     "deste": "makam",
+     "on": "Suçüstünde kim yakalayabilir?",
+     "arka": "Herkes",
+     "m": "6"
+    },
+    {
+     "id": "8197-yakalama-k2",
+     "deste": "kavram",
+     "on": "Haklar hangi biçimde bildirilir?",
+     "arka": "Yazılı; hemen olamıyorsa sözlü",
+     "m": "6"
+    },
+    {
+     "id": "8197-yakalama-k3",
+     "deste": "sayi",
+     "on": "Hekim raporu kaç nüsha düzenlenir?",
+     "arka": "Üç",
+     "m": "9"
+    },
+    {
+     "id": "8197-yakalama-k4",
+     "deste": "sayi",
+     "on": "Suç nedeniyle yakalanamama hangi yaşa kadardır?",
+     "arka": "12 yaşını doldurana kadar",
+     "m": "19"
+    },
+    {
+     "id": "8197-yakalama-k5",
+     "deste": "makam",
+     "on": "Gözaltına karşı nereye başvurulur?",
+     "arka": "Sulh ceza hâkimine",
+     "m": "15"
+    },
+    {
+     "id": "8197-yakalama-k6",
+     "deste": "kavram",
+     "on": "Yabancı yakalanınca kime haber verilir?",
+     "arka": "Karşı çıkmazsa konsolosluğuna",
+     "m": "8"
+    },
+    {
+     "id": "8197-yakalama-k7",
+     "deste": "makam",
+     "on": "Kadının üstünü kim arar?",
+     "arka": "Kadın görevli veya görevlendirilen kadın",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Yakalamadan sonraki ilk işlemler",
+    "adimlar": [
+     {
+      "ad": "Kaba üst araması",
+      "sure": "Hemen",
+      "ayrinti": "Silah ve benzeri alınır (m.6)."
+     },
+     {
+      "ad": "Haklar",
+      "sure": "Derhâl",
+      "ayrinti": "Yazılı, olmazsa sözlü (m.6)."
+     },
+     {
+      "ad": "Savcıya bilgi",
+      "sure": "Derhâl",
+      "ayrinti": "Kişi ve uygulanan tedbir bildirilir (m.6)."
+     },
+     {
+      "ad": "Yakınına haber",
+      "sure": "Gecikmeden",
+      "ayrinti": "Savcının emriyle (m.6)."
+     },
+     {
+      "ad": "Hekim kontrolü",
+      "sure": "Gözaltından önce",
+      "ayrinti": "Yakalanma anındaki sağlık belirlenir (m.9)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Arama, hak, savcı, yakın, hekim."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "12’ye kadar yakalanmaz, 18’e kadar savcı bizzat."
+    }
+   ],
+   "tuzak": [
+    "Hekim kontrolü yalnız çıkışta değil, girişte de yapılır.",
+    "Yabancı yazılı olarak karşı çıkarsa konsolosluğa haber verilmez."
+   ]
+  },
+  {
+   "id": "gozalti",
+   "ad": "Gözaltı, nezarethane ve ifade",
+   "dk": 30,
+   "maddeler": [
+    "11",
+    "12",
+    "13",
+    "14",
+    "17",
+    "23",
+    "24",
+    "25",
+    "26"
+   ],
+   "amac": "Gözaltı süresini, nezarethane düzenini ve geçerli bir ifadenin şartlarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Süre hesabı",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Gözaltı 24 saattir ve yakalama anından sayılır. En yakın hâkime götürmek için geçen yol süresi bu 24 saatin dışındadır ama 12 saati aşamaz.",
+      "Toplu suçta delil toplamak güçse ya da şüpheli çoksa savcı yazılı emirle süreyi uzatır. Her uzatma en çok bir gün, toplam üç gündür."
+     ],
+     "ornek": "Kişi salı 14.00’te yakalandı, karakola 16.00’da getirildi. Olağan gözaltı çarşamba 14.00’te dolar, 16.00’da değil.",
+     "dikkat": "Süre için 5271 sayılı Kanun’un 91. maddesindeki özel hükümler ayrıca bilinmelidir; Kanun, Yönetmelikten önce gelir."
+    },
+    {
+     "b": "Nezarethane düzeni",
+     "m": [
+      "11",
+      "25"
+     ],
+     "p": [
+      "Kadın ile erkek, çocuk ile yetişkin, birbirine hasım olanlar ve aynı suçla ilgisi olanlar ayrı tutulur. Zorunluluk yoksa beşten fazla kişi bir arada kalmaz.",
+      "Nezarethane en az 7 metrekare, 2,5 metre yüksek olmalı ve duvar aralığı en az 2 metre olmalıdır. Gözaltındakinin yemek ve sağlık giderini ilgili Bakanlık bütçesi karşılar."
+     ]
+    },
+    {
+     "b": "Çıkış ve sevk",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Gözaltı süresi bir hak edilmiş bekletme süresi değildir. İşlemler bitince kişi savcılığa sevk edilir; yakalama sebebi kalkmışsa savcının emriyle bırakılır.",
+      "Emanete alınan eşya ve para eksiksiz geri verilir, tutanağa yazılır ve imzalatılır."
+     ],
+     "ornek": "İşlemler altı saatte bitti. Kalan 18 saatin dolması beklenmez, kişi hemen sevk edilir."
+    },
+    {
+     "b": "İfade nasıl alınır?",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Önce kimlik belirlenir; şüpheli kimlik sorusunu doğru cevaplamak zorundadır. Ardından suç anlatılır, müdafi ve susma hakkı hatırlatılır, lehine delil isteyebileceği söylenir.",
+      "Müdafi ifade sırasında yanında oturur ve hakları hatırlatır. Soruya onun yerine cevap veremez. İfade tutanağını ifade veren ve müdafi okuyup imzalar."
+     ],
+     "dikkat": "İmzadan çekinen olursa nedeni tutanağa yazılır."
+    },
+    {
+     "b": "Yasak yöntemler",
+     "m": [
+      "24"
+     ],
+     "p": [
+      "İşkence, ilaç, yorma, aldatma, tehdit ve kanuna aykırı yarar vaadi yasaktır. Böyle alınan ifade, kişi sonradan razı olduğunu söylese de kullanılamaz.",
+      "Aynı olayda ikinci kez ifade gerekiyorsa kolluk bunu alamaz; yalnız savcı alabilir. Kural, kişinin tekrar tekrar sorgulanmasını önler."
+     ],
+     "ornek": "Memur “ortağını söylersen dosyayı kapatırım” dedi. Bu, kanuna aykırı yarar vaadidir; ifade delil olmaz."
+    }
+   ],
+   "temel": [
+    "Gözaltı süresi en uzun süredir; iş bitince kişi bekletilmez.",
+    "Nezarethanede kimin kiminle kalacağı kurala bağlıdır.",
+    "İfade özgür iradeyle verilir; baskıyla alınan ifade delil olmaz."
+   ],
+   "sinav": [
+    "Gözaltı yakalama anından itibaren 24 saati geçemez; yol için en çok 12 saat eklenir (m.13).",
+    "Toplu suçta savcı her defasında bir günü geçmeden üç gün uzatabilir (m.14).",
+    "Zorunluluk yoksa bir nezarethanede beşten fazla kişi tutulmaz (m.11).",
+    "Aynı suçla ilgisi olanlar bir araya konulmaz (m.11).",
+    "Müdafi, şüpheli yerine cevap veremez (m.23).",
+    "Yeniden ifade gerekiyorsa bunu yalnız savcı alır (m.24).",
+    "Nezarethaneleri başsavcı veya görevlendirdiği savcı denetler (m.26)."
+   ],
+   "analiz": [
+    {
+     "m": "13",
+     "p": "24 saat karakola varışla değil yakalama anıyla başlar."
+    },
+    {
+     "m": "17",
+     "p": "Gözaltı süresi dolmasa da işlemi biten kişi derhâl savcılığa sevk edilir."
+    },
+    {
+     "m": "23",
+     "p": "Müdafi hukukî yardım yapar ve hakları hatırlatır; onun beyanı ve her müdahalesi tutanağa geçer."
+    },
+    {
+     "m": "24",
+     "p": "Yasak yöntemle alınan ifade, kişi razı olsa da delil sayılmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Konu",
+      "Süre",
+      "Ne zaman?"
+     ],
+     "satirlar": [
+      [
+       "Olağan gözaltı",
+       "24 saat",
+       "Yakalama anından"
+      ],
+      [
+       "Yol",
+       "En çok 12 saat",
+       "24 saate ek"
+      ],
+      [
+       "Toplu suçta uzatma",
+       "Birer gün, en çok 3 gün",
+       "Savcının yazılı emriyle"
+      ]
+     ]
+    },
+    {
+     "ad": "Nezarethanede ayırma",
+     "basliklar": [
+      "Kişiler",
+      "Birlikte tutulur mu?"
+     ],
+     "satirlar": [
+      [
+       "Erkek ile kadın",
+       "Hayır"
+      ],
+      [
+       "Çocuk ile yetişkin",
+       "Hayır"
+      ],
+      [
+       "Birbirine hasım olanlar",
+       "Hayır"
+      ],
+      [
+       "Aynı suçla ilgisi olanlar",
+       "Hayır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "13",
+     "f": "2",
+     "alinti": "yakalama anından itibaren yirmidört saati geçemez",
+     "anlam": "Süre."
+    },
+    {
+     "m": "11",
+     "f": "2",
+     "alinti": "zarurî hâller dışında beşten fazla kişi bir arada bulundurulmaz",
+     "anlam": "Beş kişi."
+    },
+    {
+     "m": "23",
+     "f": "1",
+     "alinti": "Müdafiîn beyanı ve her türlü müdahalesi tutanağa geçirilir",
+     "anlam": "Müdafi."
+    },
+    {
+     "m": "24",
+     "f": "2",
+     "alinti": "rıza ile verilmiş olsa da delil olarak değerlendirilemez",
+     "anlam": "Yasak yöntem."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "8197-gozalti-k1",
+     "deste": "sure",
+     "on": "Olağan gözaltı süresi?",
+     "arka": "Yakalamadan itibaren 24 saat",
+     "m": "13"
+    },
+    {
+     "id": "8197-gozalti-k2",
+     "deste": "sure",
+     "on": "Yol için en çok kaç saat?",
+     "arka": "12 saat",
+     "m": "13"
+    },
+    {
+     "id": "8197-gozalti-k3",
+     "deste": "sayi",
+     "on": "Nezarethanede en çok kaç kişi?",
+     "arka": "Zorunluluk yoksa beş",
+     "m": "11"
+    },
+    {
+     "id": "8197-gozalti-k4",
+     "deste": "sayi",
+     "on": "Nezarethane en az kaç metrekaredir?",
+     "arka": "7 metrekare",
+     "m": "25"
+    },
+    {
+     "id": "8197-gozalti-k5",
+     "deste": "makam",
+     "on": "Aynı olayda yeniden ifadeyi kim alır?",
+     "arka": "Yalnız Cumhuriyet savcısı",
+     "m": "24"
+    },
+    {
+     "id": "8197-gozalti-k6",
+     "deste": "makam",
+     "on": "Nezarethaneyi kim denetler?",
+     "arka": "Başsavcı veya görevlendirdiği savcı, ayrıca kolluğun yetkili birimi",
+     "m": "26"
+    },
+    {
+     "id": "8197-gozalti-k7",
+     "deste": "kavram",
+     "on": "Suç hakkında susmak neyidir?",
+     "arka": "Kanunî hakkı",
+     "m": "23"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Gözaltının saati",
+    "olaylar": [
+     {
+      "sure": "0",
+      "ad": "Yakalama",
+      "ayrinti": "Süre bu anda başlar (m.13)."
+     },
+     {
+      "sure": "İşlem bitince",
+      "ad": "Savcılığa sevk",
+      "ayrinti": "Sürenin dolması beklenmez (m.17)."
+     },
+     {
+      "sure": "24 saat",
+      "ad": "Olağan son",
+      "ayrinti": "Yol süresi ayrıca en çok 12 saat (m.13)."
+     },
+     {
+      "sure": "+3 gün",
+      "ad": "Toplu suçta en çok uzatma",
+      "ayrinti": "Her defasında bir gün, yazılı emirle (m.14)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "24 saat, 12 saat, 3 gün; 5 kişi, 7 metrekare."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Müdafi hatırlatır, cevaplamaz."
+    }
+   ],
+   "tuzak": [
+    "Uzatma her suçta değil, toplu işlenen suçta mümkündür.",
+    "Aynı suçun şüphelileri aynı odaya konulmaz; hasım olanlar da ayrılır."
+   ]
+  }
+ ]
+}

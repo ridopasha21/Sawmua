@@ -1,0 +1,508 @@
+{
+ "id": "koopgenelkurul",
+ "ad": "Kooperatif ve Üst Kuruluşlarının Genel Kurul Toplantılarının Usul ve Esasları ile Bu Toplantılarda Bulundurulacak Bakanlık Temsilcisinin Nitelik ve Görevleri Hakkında Yönetmelik",
+ "kisa": "Kooperatif Genel Kurulu ve Temsilci",
+ "belge": "7.5.39277",
+ "aciklama": "Bakanlık temsilcisinin istenmesi, nitelikleri ve genel kuruldaki görevleri.",
+ "konular": [
+  {
+   "id": "talep",
+   "ad": "Temsilci isteme ve görevlendirme",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "amac": "Kooperatifin genel kurul için Bakanlık temsilcisini nasıl isteyeceğini ve kimin temsilci olabileceğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden temsilci?",
+     "m": [
+      "1",
+      "5"
+     ],
+     "p": [
+      "Genel kurul, kooperatifin en önemli kararlarını alır. Bakanlık temsilcisi toplantının kanuna ve anasözleşmeye uygun yürümesini gözetir. Bu yüzden temsilci istemek zorunludur.",
+      "Başvuru toplantıdan en az on beş gün önce il müdürlüğüne yapılır. Forma çağrı kararının örneği, gündem ve ücretin yatırıldığını gösteren belge eklenir."
+     ],
+     "ornek": "Toplantı 30 Haziran’daysa belgeler en geç 15 Haziran’da teslim edilmelidir."
+    },
+    {
+     "b": "Başvurunun incelenmesi",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "İl müdürlüğü önce çağrıyı yapanların yetkili olup olmadığına bakar. Yetkisiz çağrıda, eksik belgede ya da süre geçmişse temsilci görevlendirilmez. Eksik belge için ilgiliye haber verilir.",
+      "Geçerli bir mazeretle geciken başvuru, kamu yararı gibi ilkeler değerlendirilerek kabul edilebilir. Üç yıl üst üste genel kurul yapmadığı için dağılmış sayılan kooperatifte, gündemde tasfiye maddesi ya da faaliyetin sürdüğüne ilişkin mahkeme kararı aranır."
+     ]
+    },
+    {
+     "b": "Kim temsilci olabilir?",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Temsilci genel müdürlükte ya da il müdürlüğünde asli memur veya sözleşmeli personeldir. En az lise mezunu olur, eğitime katılır ve sınavı geçer.",
+      "Kınama ya da daha ağır ceza alan kişi bir yıl görevlendirilmez. Yardımcı hizmetler sınıfındaki memura bu görev verilmez."
+     ],
+     "ornek": "Uyarma cezası almış bir şef, öbür şartları taşıyorsa görevlendirilebilir. Kınama almışsa bir yıl beklemesi gerekir."
+    },
+    {
+     "b": "İl müdürü ne zaman gider?",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "İl müdürü yalnız gündemi önemli olan ya da geçmişte anlaşmazlık yaşanan kooperatiflerin toplantısına temsilci olarak gönderilebilir. Görevlendirmeyi valilik onaylar.",
+      "Ticaret il müdürlerinin esnaf ve sanatkârlar kredi ve kefalet kooperatifleriyle bunların birliklerinde görevlendirilmesinde bu şartlar aranmaz."
+     ],
+     "dikkat": "İki kural ayrıdır: olağan sınır ve esnaf kefalet kooperatifleri istisnası."
+    }
+   ],
+   "temel": [
+    "Kooperatif, genel kurulu için Bakanlık temsilcisi istemek zorundadır.",
+    "Başvuru il müdürlüğüne yapılır.",
+    "Temsilci toplantının kurallara uygunluğunu izler."
+   ],
+   "sinav": [
+    "Başvuru toplantıdan en az on beş gün önce yapılır (m.5).",
+    "Yetkisiz kişinin yaptığı çağrıda temsilci görevlendirilmez (m.7).",
+    "Temsilci en az lise mezunu olmalı, eğitim alıp sınavı geçmelidir (m.9).",
+    "Daire başkanı ve üstü ile il müdürlerinde sınav aranmaz (m.9).",
+    "Kınama ya da daha ağır ceza alan bir yıl görevlendirilmez (m.10).",
+    "Yardımcı hizmetler sınıfındaki memur temsilci olamaz (m.10).",
+    "İl müdürleri valilik onayıyla görevlendirilir (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "7",
+     "p": "Bütün ortakların katıldığı çağrısız toplantı için de temsilci istenir, ama on beş günlük süre aranmaz. Bu toplantı Kanunun 47’nci maddesinde düzenlenir."
+    },
+    {
+     "m": "11",
+     "p": "İl müdürü her toplantıya gitmez. Önemli gündem ya da geçmiş anlaşmazlık aranır. Ticaret il müdürü için esnaf kredi ve kefalet kooperatiflerinde bu şart yoktur."
+    },
+    {
+     "m": "7",
+     "p": "Toplantı başka ilde yapılacaksa temsilciyi toplantının yapılacağı yerin il müdürlüğü görevlendirir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Başvuruya eklenenler",
+     "basliklar": [
+      "Belge",
+      "Ne gösterir?"
+     ],
+     "satirlar": [
+      [
+       "Başvuru formu",
+       "Temsilci isteğini"
+      ],
+      [
+       "Çağrı kararının örneği",
+       "Çağrıyı kimin yaptığını"
+      ],
+      [
+       "Gündem",
+       "Neyin görüşüleceğini"
+      ],
+      [
+       "Ücret belgesi",
+       "Temsilci ücretinin yatırıldığını"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim görevlendirir?",
+     "basliklar": [
+      "Toplantı",
+      "Görevlendiren"
+     ],
+     "satirlar": [
+      [
+       "Kooperatif",
+       "İl müdürlüğü"
+      ],
+      [
+       "Merkez birliği",
+       "İlgili genel müdürlük"
+      ],
+      [
+       "Türkiye Milli Kooperatifler Birliği",
+       "Esnaf, Sanatkârlar ve Kooperatifçilik Genel Müdürlüğü"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "temsilci görevlendirilmesi talebinde bulunulması zorunludur",
+     "anlam": "Zorunluluk."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "genel kurul toplantı tarihinden en az on beş gün önce İl Müdürlüğüne teslim edilir",
+     "anlam": "Süre."
+    },
+    {
+     "m": "10",
+     "f": "6",
+     "alinti": "bir yıl süre ile genel kurul toplantılarında temsilci olarak görevlendirilmez",
+     "anlam": "Disiplin."
+    },
+    {
+     "m": "11",
+     "f": "3",
+     "alinti": "Valilik makamının onayı ile temsilci olarak görevlendirilirler",
+     "anlam": "İl müdürü."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "koopgenelkurul-talep-k1",
+     "deste": "sure",
+     "on": "Temsilci en az kaç gün önce istenir?",
+     "arka": "On beş",
+     "m": "5"
+    },
+    {
+     "id": "koopgenelkurul-talep-k2",
+     "deste": "makam",
+     "on": "Başvuru nereye yapılır?",
+     "arka": "İl müdürlüğüne",
+     "m": "5"
+    },
+    {
+     "id": "koopgenelkurul-talep-k3",
+     "deste": "sure",
+     "on": "Kınama alan ne kadar görevlendirilmez?",
+     "arka": "Bir yıl",
+     "m": "10"
+    },
+    {
+     "id": "koopgenelkurul-talep-k4",
+     "deste": "makam",
+     "on": "İl müdürünü kim onaylar?",
+     "arka": "Valilik",
+     "m": "11"
+    },
+    {
+     "id": "koopgenelkurul-talep-k5",
+     "deste": "kavram",
+     "on": "Temsilcide en az hangi öğrenim aranır?",
+     "arka": "Lise",
+     "m": "9"
+    },
+    {
+     "id": "koopgenelkurul-talep-k6",
+     "deste": "kavram",
+     "on": "Ücret ne zaman yatırılır?",
+     "arka": "Genel kuruldan önce",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Temsilci nasıl görevlendirilir?",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "sure": "15 gün önce",
+      "ayrinti": "Belgeler il müdürlüğüne verilir."
+     },
+     {
+      "ad": "Yetki incelemesi",
+      "ayrinti": "Çağrıyı yapanlara bakılır."
+     },
+     {
+      "ad": "Eksik varsa",
+      "ayrinti": "Tamamlanması istenir."
+     },
+     {
+      "ad": "Görevlendirme",
+      "ayrinti": "Sınavı geçenlere öncelik verilir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 gün önce iste, ceza alan 1 yıl gitmez."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Temsilci hakemdir, oyuncu değil."
+    }
+   ],
+   "tuzak": [
+    "Temsilci istemek kooperatifin isteğine bırakılmamıştır.",
+    "Uyarma cezası, bir yıllık yasağa neden olarak sayılmamıştır."
+   ]
+  },
+  {
+   "id": "toplanti",
+   "ad": "Temsilcinin toplantıdaki görevleri",
+   "dk": 20,
+   "maddeler": [
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "20",
+    "21",
+    "22"
+   ],
+   "amac": "Temsilcinin toplantıdan önce, toplantı sırasında ve sonra ne yaptığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Toplantıdan önce",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Temsilci çağrının kurallara uygun yapılıp yapılmadığına bakar. Ortaklar listesinin KOOPBİS’ten alındığını, imzalandığını ve görünür biçimde asıldığını denetler. En az bir yönetim kurulu üyesi salonda olmalıdır.",
+      "Yeter sayı makul bir süre beklenmesine karşın sağlanamazsa erteleme tutanağı düzenlenir. Islak imzası olmayan temsil belgesi geçersizdir."
+     ]
+    },
+    {
+     "b": "Toplantı sırasında",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Temsilci kendisini tanıtır, soruları yanıtlar ve gerektiğinde mevzuat hükmünü yüksek sesle okur. Tartışmaya girmez ve toplantıyı terk etmez.",
+      "Tutanağı toplantı heyeti yazar. Heyet zorlanırsa temsilci yardımcı olur, ama tutanağı kendisi yazmaz. Tutanak toplantı yerinde yazılıp imzalanır."
+     ],
+     "dikkat": "Temsilci oylamaya katılmaz, toplantıyı yönetmez."
+    },
+    {
+     "b": "Gündeme madde ekleme",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Ortakların en az onda biri, toplantıdan en az yirmi gün önce yazıyla başvurursa istedikleri konu gündeme alınmak zorundadır. Başvuranların sayısı dörtten az olamaz.",
+      "Yönetim kurulu buna uymazsa konunun gündeme alınmasını toplantı başkanı sağlar. Bunun için ortaklar başvuruyu zamanında yaptıklarını kanıtlar."
+     ],
+     "ornek": "200 ortaklı kooperatifte 20 ortak gerekir. 25 ortaklı kooperatifte onda bir 2,5’tir, ama en az 4 ortak başvurmalıdır."
+    },
+    {
+     "b": "Toplantıdan sonra",
+     "m": [
+      "13",
+      "17",
+      "20",
+      "22"
+     ],
+     "p": [
+      "Temsilci tutanağın ve ortaklar listesinin birer nüshasını alır, raporuyla birlikte il müdürlüğüne verir. Karşı oy yazılarını ve önemli olayları raporunda belirtir.",
+      "Temsilci istemeden genel kurul yapan kooperatif ticaret sicili müdürlüğüne bildirilir. Olağan genel kurulu süresinde toplantıya çağırmayan yönetim kurulu hakkında ise suç duyurusunda bulunulur."
+     ]
+    }
+   ],
+   "temel": [
+    "Temsilci önce çağrı ve listeyi inceler.",
+    "Toplantı sırasında açıklama yapar, yönetmez.",
+    "Sonunda rapor yazar."
+   ],
+   "sinav": [
+    "Ortaklar listesinin KOOPBİS’ten alındığı denetlenir (m.14).",
+    "En az bir yönetim kurulu üyesinin hazır bulunduğuna bakılır (m.14).",
+    "Yeter sayı sağlanamazsa erteleme tutanağı düzenlenir (m.14).",
+    "Ortakların en az onda biri gündeme madde ekletebilir; sayı dörtten az olamaz (m.16).",
+    "Bu istek toplantıdan en az yirmi gün önce yazıyla yapılır (m.16).",
+    "Temsilci tutanağı kendisi yazmaz (m.16).",
+    "Toplantıyı terk edemez (m.16).",
+    "Tutanak ve listenin birer nüshası raporla il müdürlüğüne verilir (m.17)."
+   ],
+   "analiz": [
+    {
+     "m": "16",
+     "p": "Temsilci toplantıyı yönetmez, karar vermez. Kuralı açıklar ve başkanı uyarır."
+    },
+    {
+     "m": "21",
+     "p": "Mevzuata aykırı hazırlanan yıllık rapor genel kurulda görüşülemez. Bu durum yönetimin ibra edilmediği anlamına gelmez."
+    },
+    {
+     "m": "22",
+     "p": "Olağan genel kurulu hiç toplantıya çağırmayan yönetim kurulu hakkında suç duyurusu yapılır. Çağrıyı zamanında yapıp temsilciyi geç isteyenler için yapılmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Temsilcinin üç aşamalı işi",
+     "basliklar": [
+      "Aşama",
+      "İş"
+     ],
+     "satirlar": [
+      [
+       "Önce",
+       "Çağrı, liste, kimlik ve temsil belgeleri"
+      ],
+      [
+       "Sırasında",
+       "Soruları yanıtlar, mevzuatı açıklar"
+      ],
+      [
+       "Sonra",
+       "Tutanak, liste ve raporu teslim eder"
+      ]
+     ]
+    },
+    {
+     "ad": "Gündeme madde ekletme",
+     "basliklar": [
+      "Şart",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "Oran",
+       "Ortakların en az 1/10’u"
+      ],
+      [
+       "En az sayı",
+       "4 ortak"
+      ],
+      [
+       "Zaman",
+       "Toplantıdan en az 20 gün önce"
+      ],
+      [
+       "Biçim",
+       "Yazılı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "dörtten az olmamak üzere ortakların en az 1/10’u tarafından genel kurul toplantısından en az yirmi gün önce yazılı olarak",
+     "anlam": "Gündem."
+    },
+    {
+     "m": "16",
+     "f": "5",
+     "alinti": "toplantıyı terk etme gibi bir davranışa kesinlikle gidilmez",
+     "anlam": "Davranış."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "temsilci raporu ile İl Müdürlüğüne teslim edilir",
+     "anlam": "Rapor."
+    },
+    {
+     "m": "22",
+     "f": "2",
+     "alinti": "Cumhuriyet başsavcılığına suç duyurusunda bulunulur",
+     "anlam": "Çağrı yapmama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "koopgenelkurul-toplanti-k1",
+     "deste": "oran",
+     "on": "Gündeme madde ekletmek için ortakların ne kadarı gerekir?",
+     "arka": "En az onda biri",
+     "m": "16"
+    },
+    {
+     "id": "koopgenelkurul-toplanti-k2",
+     "deste": "sayi",
+     "on": "Bu istekte en az kaç ortak bulunmalıdır?",
+     "arka": "Dört",
+     "m": "16"
+    },
+    {
+     "id": "koopgenelkurul-toplanti-k3",
+     "deste": "sure",
+     "on": "İstek kaç gün önce yapılır?",
+     "arka": "En az yirmi",
+     "m": "16"
+    },
+    {
+     "id": "koopgenelkurul-toplanti-k4",
+     "deste": "kavram",
+     "on": "Yeter sayı yoksa ne düzenlenir?",
+     "arka": "Erteleme tutanağı",
+     "m": "14"
+    },
+    {
+     "id": "koopgenelkurul-toplanti-k5",
+     "deste": "kavram",
+     "on": "Temsilci tutanağı kendisi yazar mı?",
+     "arka": "Hayır, yazılmasını izler",
+     "m": "16"
+    },
+    {
+     "id": "koopgenelkurul-toplanti-k6",
+     "deste": "makam",
+     "on": "Rapor nereye verilir?",
+     "arka": "İl müdürlüğüne",
+     "m": "17"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Toplantı günü",
+    "adimlar": [
+     {
+      "ad": "İnceleme",
+      "ayrinti": "Çağrı ve ortaklar listesi."
+     },
+     {
+      "ad": "Yeter sayı",
+      "ayrinti": "Yoksa erteleme tutanağı."
+     },
+     {
+      "ad": "Toplantı",
+      "ayrinti": "Açıklama ve uyarı."
+     },
+     {
+      "ad": "Tutanak",
+      "ayrinti": "Toplantı yerinde yazılır."
+     },
+     {
+      "ad": "Rapor",
+      "ayrinti": "İl müdürlüğüne verilir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1/10 ortak, en az 4 kişi, 20 gün önce."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Temsilci düdüğünü çalar, topa vurmaz."
+    }
+   ],
+   "tuzak": [
+    "30 ortaklı kooperatifte üç ortak yetmez; en az dört kişi gerekir.",
+    "Temsilci, tartışma çıkınca toplantıyı bırakıp gidemez."
+   ]
+  }
+ ]
+}

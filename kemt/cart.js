@@ -1,9 +1,9 @@
 import { validDate } from '../hesaplama.js';
-import { arsivKulceEksik, BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows, importBackup, makeCartItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js?v=altin-yedek';
+import { arsivKulceEksik, BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows, importBackup, makeCartItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js?v=denetim-261223';
 import { xlsxOku, xlsxYaz } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, kemtTaxColumns, reportTotals, taxColumns, validate } from './model.js';
 
-import { arsivOnHesap } from './arsiv-onhesap.js';
+import { arsivOnHesap } from './arsiv-onhesap.js?v=denetim-261223';
 import { hazirAra, hazirBul, hazirGeriGetir, hazirGruplar, hazirHesap, hazirListe, hazirSatir, hazirSil, masaBaglantisi, silinenler } from '../modules/hazir-esya.js';
 import { HAZIR_KIYMET_NOTU } from '../data/hazir-esya.js';
 
@@ -61,12 +61,19 @@ export function mountCart(transfer) {
 
   function field(value,title,onChange,onStep,birimli=false,birim='adet'){
     const wrap=node('div');wrap.className='quantity-control';
-    const input=node('input');input.type='number';input.min=birimli?'0.000001':'1';input.max='99999999';input.step=birimli?'any':'1';input.inputMode=birimli?'decimal':'numeric';
+    const input=node('input');input.type='number';input.min=birimli?'0.000001':'1';input.max=birimli?'999999999999.999999':'99999999';input.step=birimli?'any':'1';input.inputMode=birimli?'decimal':'numeric';
     input.setAttribute('aria-label',title+' '+(birimli?'miktarı ('+birim+')':'adedi'));input.value=value;
     input.oninput=()=>onChange(input.value);
     function step(delta) {
       const v=quantity(input.value,birimli)?Number(String(input.value).replace(',','.')):1;
-      input.value=birimli?String(Math.max(1,Math.round(v+delta))):Math.max(1,Math.min(99_999_999,v+delta));
+      if(birimli){
+        const [whole,fraction='']=String(quantity(input.value,true)?input.value:'1').replace(',','.').split('.');
+        const scale=1_000_000n;
+        const amount=BigInt(whole)*scale+BigInt(fraction.padEnd(6,'0'))+BigInt(delta)*scale;
+        if(amount<=0n||amount>=1_000_000_000_000n*scale)return;
+        const rest=String(amount%scale).padStart(6,'0').replace(/0+$/,'');
+        input.value=String(amount/scale)+(rest?'.'+rest:'');
+      }else input.value=Math.max(1,Math.min(99_999_999,v+delta));
       onStep(input.value);
     }
     const less=button('−',()=>step(-1)), more=button('+',()=>step(1));
@@ -119,7 +126,7 @@ export function mountCart(transfer) {
           const next=birimli?String(Number((Number(prior)+Number(n)).toFixed(6))):String(Number(prior)+Number(n));
           const added=makeCartItem(item,next,date.value);
           if(!cart.has(item.id)&&sepetBoyutu()>=LIMIT)throw new Error('Sepette en fazla '+LIMIT+' kalem olabilir.');
-          cart.set(item.id,next);renderCart();renderProducts();status(item.name+' sepete eklendi.'+(!sameDate?' Belgeye aktarılınca seçilen tarih için yeniden hesaplanmalı.':added._bankReview?' Külçe düşümü kontrol edilecek.':''));
+          cart.set(item.id,next);renderCart();renderProducts();status(item.name+' sepete eklendi.'+(!sameDate?' Belgeye aktarılınca seçilen tarih için yeniden hesaplanmalı.':added._bankReview?.kulceBekliyor?' Külçe düşümü kontrol edilecek.':added._bankReview?.opsiyonelBekliyor?' TRT bandrolü ve kültür kesintisi kontrol edilecek.':''));
         } catch(e){status(e.message);}
       });
       add.className='primary';add.setAttribute('aria-label',item.name+' sepete ekle');

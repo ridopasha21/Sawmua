@@ -28,12 +28,14 @@ DURUM = {
     'kalkti': ['yok', 'Yürürlükten kaldırılmış', 'Resmî listedeki nottan ya da kaldıran belgenin metninden.'],
     'cikti': ['yok', 'Güncel listeden çıkmış', 'Belge resmî sitenin güncel listesinde artık yok. Kaldırılmış ya da yenilenmiş olabilir; burada son görülen hâli duruyor.'],
     'donem': ['yok', 'Dönemi geçmiş', 'Adında yazan yıl ya da dönem bitti.'],
+    'yenilendi': ['yok', 'Yenisi yayımlanmış', 'Her yıl baştan yayımlanan bu belgenin daha yenisi var; eski yılın işlemi için kullanılır.'],
     'listedeyok': ['yok', 'Yürürlükteki listede yok', 'Bakanlığın yürürlükteki önlemler listesinde bu belge yok. Önlem bitmiş, yenilenmiş ya da belge yalnız soruşturmayla ilgili olabilir.'],
     'ileri': ['ileri', 'Henüz yürürlükte değil', 'Metnine göre yürürlük tarihi gelmedi.'],
     'degisiklik': ['ara', 'Değişiklik metni', 'Başka bir belgeyi değiştirir ya da kaldırır. Güncel hüküm için değiştirdiği belgeye bak.'],
     'onay': ['ara', 'Onay belgesi', 'Anlaşmayı onaylar ya da uygun bulur. Anlaşmanın yürürlüğe girdiği tarih ayrıca ilan edilir; burada doğrulanmadı.'],
     'belirsiz': ['ara', 'Doğrulanmadı', 'Resmî kaynakta duruyor ama hâlâ uygulandığı doğrulanamadı; dönemi bitmiş olabilir.'],
 }
+CETVEL = re.compile(r'istatistik pozisyonlarına bölünmüş türk gümrük tarife cetveli$')
 STA_SAYFASI = {'sta-' + x[0]: x[5] for x in sozlesme.ULKE if x[5]}   # anlaşma → Bakanlığın sayfasındaki adı
 # Sitedeki hesapların ve listelerin güncel dayanağı olan kararlar
 TEMEL = {'20.5.3350', '20.5.3351', '20.5.200915481'}
@@ -106,6 +108,10 @@ def calistir(klasor=None, bugun=None):
         if t:
             b['vt'] = t
     k = '.'.join(reversed(d['kontrol'].split('-')))
+    # Türk Gümrük Tarife Cetveli her yıl bütünüyle yeniden yayımlanır; yürürlükte olan en yenisidir.
+    cetvel = sorted((b for b in d['belgeler'] if b['t'] == 'karar' and CETVEL.match(_f(b['a'])) and not b.get('z') and kod[b['v']] != 'ileri'), key=lambda b: b.get('g') or '')
+    for b in cetvel[:-1]:
+        b['v'] = kod.index('yenilendi')
     d['yururluk'] = [{'kod': c, 'grup': g, 'ad': a, 'dayanak': n.replace('{k}', k)} for c, (g, a, n) in DURUM.items()]
     with open(klasor + '/dizin.json', 'w') as f:
         json.dump(d, f, ensure_ascii=False, separators=(',', ':'))

@@ -1,0 +1,278 @@
+{
+ "id": "bilisimpers",
+ "ad": "Sözleşmeli Bilişim Personeli Yönetmeliği",
+ "kisa": "Bilişim Personeli",
+ "belge": "7.5.12701",
+ "aciklama": "Büyük ölçekli bilgi işlem birimlerinde sözleşmeli bilişim personelinin seçimi, çalışması ve sözleşmesinin sona ermesi.",
+ "konular": [
+  {
+   "id": "bilisim",
+   "ad": "Sözleşmeli bilişim personeli",
+   "dk": 20,
+   "maddeler": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "21"
+   ],
+   "amac": "Büyük bilgi işlem birimlerinde sözleşmeli bilişim personelinin nasıl alındığını ve çalıştığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Hangi birim, hangi kurum?",
+     "m": [
+      "5",
+      "7"
+     ],
+     "p": [
+      "Yönetmelik, çok kullanıcısı olan büyük bilgi işlem birimleri içindir. Birim kesintisiz hizmet vermeli, ayrı yerde yedek merkezi ve çağrı merkezi bulunmalıdır.",
+      "Kurum bu özellikleri belgeleyerek vize ister. Pozisyon sayısı, nitelik ve ücret de vizede belirlenir."
+     ],
+     "dikkat": "Ölçütlerden biri eksikse birim büyük ölçekli sayılmaz."
+    },
+    {
+     "b": "Seçim",
+     "m": [
+      "6",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Adaylar önce sıralanır: KPSS puanının yüzde yetmişi ile yabancı dil puanının yüzde otuzu toplanır. En yüksekten başlanarak kadronun on katına kadar aday çağrılır.",
+      "Sınavda en az yetmiş alanlar arasından puan sırasına göre asil adaylar belirlenir. Kurum aynı sayıda yedek de ilan edebilir."
+     ],
+     "ornek": "KPSS’si 80, dil puanı 60 olan adayın sıralama puanı 56 artı 18, yani 74’tür."
+    },
+    {
+     "b": "Çalışma, izin ve ücret",
+     "m": [
+      "10",
+      "12",
+      "13",
+      "14",
+      "15"
+     ],
+     "p": [
+      "Sözleşme mali yılla sınırlıdır. Tam zamanlı personel haftada kırk beş, kısmi zamanlı en çok otuz saat çalışır.",
+      "Personel bilgi işlem dışında başka birimde çalıştırılamaz. Beş yıla kadar hizmeti olan yirmi, daha fazla olan otuz gün izin kullanır."
+     ],
+     "dikkat": "Bir yılını doldurmayan personele yıllık izin süresi öngörülmemiştir."
+    },
+    {
+     "b": "Sona erme",
+     "m": [
+      "16",
+      "17",
+      "18",
+      "19"
+     ],
+     "p": [
+      "Personel üç gün üst üste ya da toplam on gün göreve gelmezse kurum sözleşmeyi fesheder. Personel de on beş gün önceden bildirerek ayrılabilir.",
+      "Tam zamanlı personel süresinden önce kendi isteğiyle ayrılırsa kalan süreye göre tazminat öder. Tazminat üç aylık ücretten az olamaz."
+     ]
+    }
+   ],
+   "temel": [
+    "Bu personel yalnız büyük ölçekli bilgi işlem birimlerinde çalışır.",
+    "Kurum önce Maliye Bakanlığından vize alır.",
+    "Personel sınavla seçilir, sözleşme mali yılla sınırlıdır."
+   ],
+   "sinav": [
+    "Sınav en az otuz gün önce ve kesintisiz on beş gün ilan edilir (m.8).",
+    "Sıralamada KPSS’nin yüzde yetmişi, yabancı dilin yüzde otuzu alınır (m.8).",
+    "Sınava en çok ilan edilen sayının on katı aday çağrılır (m.8).",
+    "Başarı için yüz üzerinden en az yetmiş puan gerekir (m.8).",
+    "Tam zamanlı personel haftada kırk beş saat çalışır (m.13).",
+    "Kısmi zamanlı personel haftada en çok otuz saat çalışır (m.13).",
+    "Personel ayrılmak isterse on beş gün önce bildirir (m.16)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Büyük ölçekli sayılmak için sayılan ölçütlerin tamamı aranır. Biri eksikse birim bu kapsama girmez."
+    },
+    {
+     "m": "6",
+     "p": "Ücret tavanı iki katı geçmeyecekler için en az üç, öbürleri için en az beş yıl mesleki tecrübe aranır."
+    },
+    {
+     "m": "19",
+     "p": "İş sonu tazminatı için aynı kurumda aralıksız en az iki yıl tam zamanlı çalışmak gerekir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tam ve kısmi zamanlı",
+     "basliklar": [
+      "Konu",
+      "Tam zamanlı",
+      "Kısmi zamanlı"
+     ],
+     "satirlar": [
+      [
+       "Haftalık süre",
+       "45 saat",
+       "En çok 30 saat"
+      ],
+      [
+       "Ücret",
+       "Aylık",
+       "Saatlik; aylık tavanın 1/180’i"
+      ],
+      [
+       "İş sonu tazminatı",
+       "Şartları varsa ödenir",
+       "Ödenmez"
+      ]
+     ]
+    },
+    {
+     "ad": "Yıllık izin",
+     "basliklar": [
+      "Hizmet süresi",
+      "İzin"
+     ],
+     "satirlar": [
+      [
+       "1 yıldan 5 yıla kadar (5 yıl dâhil)",
+       "20 gün"
+      ],
+      [
+       "5 yıldan fazla",
+       "30 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "Sözleşme süreleri mali yıl ile sınırlıdır",
+     "anlam": "Süre."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "Başka birim ve işlerde çalıştırılamaz",
+     "anlam": "Görev yeri."
+    },
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "haftalık çalışma süresi kırkbeş saattir",
+     "anlam": "Çalışma."
+    },
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "kesintisiz üç gün veya toplam on gün süreyle görevine gelmemesi",
+     "anlam": "Fesih."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "bilisimpers-bilisim-k1",
+     "deste": "oran",
+     "on": "Sıralamada KPSS’nin ağırlığı nedir?",
+     "arka": "Yüzde yetmiş",
+     "m": "8"
+    },
+    {
+     "id": "bilisimpers-bilisim-k2",
+     "deste": "sure",
+     "on": "Tam zamanlı haftada kaç saat çalışır?",
+     "arka": "Kırk beş",
+     "m": "13"
+    },
+    {
+     "id": "bilisimpers-bilisim-k3",
+     "deste": "sure",
+     "on": "Kısmi zamanlı haftada en çok kaç saat çalışır?",
+     "arka": "Otuz",
+     "m": "13"
+    },
+    {
+     "id": "bilisimpers-bilisim-k4",
+     "deste": "makam",
+     "on": "Vizeyi hangi bakanlık verir?",
+     "arka": "Maliye Bakanlığı",
+     "m": "7"
+    },
+    {
+     "id": "bilisimpers-bilisim-k5",
+     "deste": "sayi",
+     "on": "Sınavda en az kaç puan gerekir?",
+     "arka": "Yetmiş",
+     "m": "8"
+    },
+    {
+     "id": "bilisimpers-bilisim-k6",
+     "deste": "sure",
+     "on": "Personel ayrılmayı kaç gün önce bildirir?",
+     "arka": "On beş",
+     "m": "16"
+    },
+    {
+     "id": "bilisimpers-bilisim-k7",
+     "deste": "kavram",
+     "on": "Yeniden işe alınmak kazanılmış hak mıdır?",
+     "arka": "Hayır",
+     "m": "18"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "İlandan işe başlamaya",
+    "adimlar": [
+     {
+      "ad": "Vize",
+      "ayrinti": "Birimin büyük ölçekli olduğu gösterilir."
+     },
+     {
+      "ad": "İlan",
+      "sure": "30 gün önce",
+      "ayrinti": "15 gün kesintisiz yayımlanır."
+     },
+     {
+      "ad": "Sıralama",
+      "ayrinti": "KPSS yüzde 70, dil yüzde 30."
+     },
+     {
+      "ad": "Sınav",
+      "ayrinti": "En az 70 puan."
+     },
+     {
+      "ad": "Sözleşme",
+      "sure": "10 iş günü",
+      "ayrinti": "Tebliğden sonra başvurulur."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "70 KPSS, 30 dil, 70 başarı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Bilişimci yalnız bilgi işlemde çalışır."
+    }
+   ],
+   "tuzak": [
+    "Sözleşme çok yıllık yapılmaz; mali yılla biter.",
+    "KPSS puanı olmayan aday elenmez, puanı yetmiş sayılır."
+   ]
+  }
+ ]
+}

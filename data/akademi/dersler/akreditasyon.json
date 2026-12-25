@@ -1,0 +1,236 @@
+{
+ "id": "akreditasyon",
+ "ad": "Uygunluk Değerlendirme Kuruluşlarının Akreditasyonu Hakkında Yönetmelik",
+ "kisa": "Akreditasyon Yönetmeliği",
+ "belge": "7.5.24050",
+ "aciklama": "TÜRKAK, akredite kuruluşun yükümlülükleri, askıya alma, geri çekme ve şikâyet.",
+ "konular": [
+  {
+   "id": "akr",
+   "ad": "Akreditasyon süreci",
+   "dk": 15,
+   "maddeler": [
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "amac": "Akreditasyonun ne olduğunu, kimin verdiğini ve hangi hâllerde askıya alınıp geri çekildiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Akreditasyon nedir?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Bir laboratuvar ürünü test eder ve rapor verir. Peki laboratuvara neden güvenelim? Akreditasyon bu soruya cevap verir: laboratuvarın yeterli olduğunu bağımsız bir kurum inceler, onaylar ve düzenli olarak denetler.",
+      "Türkiye’de bu kurum Türk Akreditasyon Kurumudur."
+     ],
+     "ornek": "Gümrüğe sunulan test raporunu akredite laboratuvar düzenlemişse raporu verenin yeterliliği TÜRKAK’ça onaylanmış demektir.",
+     "dikkat": "Akreditasyon ürünün güvenli olduğunu tek başına kanıtlamaz."
+    },
+    {
+     "b": "Kimler akredite olur?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Deney, tıbbi ve kalibrasyon laboratuvarları; muayene kuruluşları; sistem, ürün ve personel belgelendiren kuruluşlar akredite edilebilir.",
+      "Kuruluş şartları karşıladığını denetimde gösterir, ücretini öder ve gerekli önlemleri alır."
+     ]
+    },
+    {
+     "b": "Akredite kuruluşun yükümlülüğü",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Kuruluş sözleşmesine ve standartlara uygun çalışır. Yalnız akreditasyon kapsamındaki konularda akredite olduğunu söyler.",
+      "Müşteri, hangi hizmetin kapsamda olup hangisinin olmadığını kolayca ayırt edebilmelidir. Akreditasyon markası da kurallara göre kullanılır."
+     ],
+     "ornek": "Yalnız gıda deneyinde akredite olan laboratuvar, oyuncak raporunda akreditasyonunu kullanamaz."
+    },
+    {
+     "b": "Askı, geri çekme, şikâyet",
+     "m": [
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Yeterliliğin kaybı ya da tarafsızlığın bozulması gibi hallerde akreditasyon askıya alınır. Kuruluş nedeni en çok altı ayda giderir. Gideremezse kapsam daraltılır ya da akreditasyon geri çekilir.",
+      "Gerçek dışı rapor düzenlemek ve TÜRKAK’ı kasten yanıltmak geri çekme nedenidir. Hizmet alan kişiler de TÜRKAK’a şikâyette bulunabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Akreditasyon, belge ya da rapor veren kuruluşun yeterliliğinin onaylanmasıdır.",
+    "Türkiye’de bu işi Türk Akreditasyon Kurumu (TÜRKAK) yapar.",
+    "Akredite kuruluş yalnız kapsamındaki konularda akredite olduğunu söyleyebilir."
+   ],
+   "sinav": [
+    "Laboratuvar, muayene ve belgelendirme kuruluşları akredite edilir (m.5).",
+    "Yeterlilik düzenli aralıklarla denetlenir (m.4).",
+    "Kuruluş kendisi de akreditasyonun askıya alınmasını isteyebilir (m.9).",
+    "Askı nedeni en çok altı ayda giderilir (m.10).",
+    "Giderilmezse kapsam daraltılır ya da akreditasyon geri çekilir (m.10).",
+    "Gerçek dışı rapor düzenlemek geri çekme nedenidir (m.11).",
+    "Kuruluşlar ve kişiler TÜRKAK’a şikâyette bulunabilir (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Akreditasyon ürünün değil, ürünü inceleyen kuruluşun yeterliliğini gösterir."
+    },
+    {
+     "m": "9",
+     "p": "Askıya alma geçicidir: eksik giderilirse akreditasyon sürer."
+    },
+    {
+     "m": "8",
+     "p": "Akreditasyon markası, sözleşmedeki şartlara ve marka rehberine göre kullanılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Askıya alma ve geri çekme",
+     "basliklar": [
+      "Konu",
+      "Askıya alma",
+      "Geri çekme"
+     ],
+     "satirlar": [
+      [
+       "Nitelik",
+       "Geçici",
+       "Akreditasyonu sona erdirir"
+      ],
+      [
+       "Örnek neden",
+       "Yeterliliğin kaybı, bildirilmeyen değişiklik",
+       "Gerçek dışı rapor, kasıtlı yanlış bilgi"
+      ],
+      [
+       "Sonraki adım",
+       "En çok 6 ayda düzeltme",
+       "Akredite olduğunu söyleyemez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "Sadece, akreditasyon kapsamında belirtilen konular için akredite olduğunu beyan eder",
+     "anlam": "Kapsam."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "azami altı ay içerisinde tamamlar",
+     "anlam": "Süre."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "gerçek dışı kayıt, rapor, sertifika",
+     "anlam": "Geri çekme."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "şikâyet ve itiraz hakkına sahiptir",
+     "anlam": "Şikâyet."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "akreditasyon-akr-k1",
+     "deste": "makam",
+     "on": "Akreditasyonu kim yapar?",
+     "arka": "Türk Akreditasyon Kurumu",
+     "m": "4"
+    },
+    {
+     "id": "akreditasyon-akr-k2",
+     "deste": "sure",
+     "on": "Askı nedeni en çok kaç ayda giderilir?",
+     "arka": "Altı",
+     "m": "10"
+    },
+    {
+     "id": "akreditasyon-akr-k3",
+     "deste": "kavram",
+     "on": "Akreditasyon neyi onaylar?",
+     "arka": "Kuruluşun yeterliliğini",
+     "m": "4"
+    },
+    {
+     "id": "akreditasyon-akr-k4",
+     "deste": "kavram",
+     "on": "Kapsam dışı konuda akredite olduğu söylenebilir mi?",
+     "arka": "Hayır",
+     "m": "7"
+    },
+    {
+     "id": "akreditasyon-akr-k5",
+     "deste": "kavram",
+     "on": "Gerçek dışı rapor düzenlemenin sonucu nedir?",
+     "arka": "Akreditasyonun geri çekilmesi",
+     "m": "11"
+    },
+    {
+     "id": "akreditasyon-akr-k6",
+     "deste": "kavram",
+     "on": "Kişiler TÜRKAK’a şikâyet edebilir mi?",
+     "arka": "Evet",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Askıdan sonra ne olur?",
+    "adimlar": [
+     {
+      "ad": "Uygunsuzluk",
+      "ayrinti": "Denetimde saptanır."
+     },
+     {
+      "ad": "Askıya alma",
+      "ayrinti": "Akreditasyon geçici olarak durur."
+     },
+     {
+      "ad": "Düzeltme",
+      "sure": "En çok 6 ay",
+      "ayrinti": "Kuruluş eksiği giderir ve bildirir."
+     },
+     {
+      "ad": "Karar",
+      "ayrinti": "Yeterliyse sürer; değilse daraltılır ya da geri çekilir."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Laboratuvar ürünü ölçer, TÜRKAK laboratuvarı ölçer."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Askı: en çok 6 ay."
+    }
+   ],
+   "tuzak": [
+    "Akreditasyon ürüne verilen kalite belgesi değildir.",
+    "Askıya alma ile geri çekme aynı sonuç değildir."
+   ]
+  }
+ ]
+}

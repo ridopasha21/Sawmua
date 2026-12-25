@@ -101,3 +101,24 @@ test('Taşıt: 2027 süre aşımı tutarı Seri 219’dan gelir, geçiş yılı 
   await expect(page.locator('#a-sonuc')).toContainText('farklı yıllarda');
   await expect(page.locator('#a-sonuc')).not.toContainText('Tutar:');
 });
+
+test('185 gün: çakışmada yalnız tekil günler sayılır, kayıt düzeltilmeden rehbere aktarılamaz', async ({ page }) => {
+  await page.goto('/tasit/');
+  await page.click('#t-rehber');
+  await page.locator('#hesap185 summary').click();
+  await page.fill('#h-giris', '2026-06-01');
+  const s = page.locator('.seyahat');
+  for (const [i, c, g] of [[0, '2026-01-01', '2026-05-01'], [1, '2026-03-01', '2026-06-01']]) {
+    await s.nth(i).locator('.s-cikis').fill(c);
+    await s.nth(i).locator('.s-giris').fill(g);
+  }
+  await page.click('#hesapla');
+  await expect(page.locator('#h-sonuc')).toContainText('151 gün (ön hesap)');
+  await expect(page.locator('#h-sonuc')).toContainText('Seyahatler çakışıyor');
+  await expect(page.locator('#rehbere-aktar')).toHaveCount(0);
+  await s.nth(1).locator('.s-cikis').fill('2026-05-02');
+  await page.click('#hesapla');
+  await expect(page.locator('#h-sonuc')).toContainText('150 gün yurt dışında');
+  await page.click('#rehbere-aktar');
+  await expect(page.locator('#rehber-form [name=yurtdisiGun]')).toHaveValue('150');
+});

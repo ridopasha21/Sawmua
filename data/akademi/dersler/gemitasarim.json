@@ -1,0 +1,281 @@
+{
+ "id": "gemitasarim",
+ "ad": "Gemi ve Yat Sektöründe Faaliyet Gösteren Şirketlere Tasarım Desteğine İlişkin Genelge (5973)",
+ "kisa": "Gemi ve Yat Tasarımı",
+ "belge": "gen-5973-gemi",
+ "aciklama": "Gemi ve yat tasarımı desteğinde başvuru, eksik tamamlama, ödeme ve mahsup. Bu kuralların çoğu öbür destek genelgelerinde de aynıdır. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "surec",
+   "ad": "Başvurudan ödemeye destek süreci",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Destek başvurusunun süresini, eksik tamamlamayı, ödeme ve mahsup kurallarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Destek kime, ne için?",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "Gemi ve yat sektöründeki şirketin satın aldığı tasarım hizmetinin gideri desteklenir. Başvuruyu, şirketin üyesi olduğu ihracatçı birliğinin genel sekreterliği inceler."
+     ]
+    },
+    {
+     "b": "Süre",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Başvuru ödeme belgesinden sonra altı ay içinde yapılır. Beş yıllık destek süresi ilk ödemeyle başlar; arada başvuru yapılmaması süreyi durdurmaz."
+     ],
+     "ornek": "Tasarım bedelini 1 Şubat’ta ödeyen şirket 1 Ağustos’a kadar başvurur."
+    },
+    {
+     "b": "Eksik belge",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Eksik bildiriminden sonra üç ay vardır. Süresinde tamamlanmayan harcama desteklenmez. Sonradan yeni bir eksik fark edilirse bir defa üç aya kadar ek süre verilebilir."
+     ]
+    },
+    {
+     "b": "Ödeme kuralları",
+     "m": [
+      "6",
+      "9"
+     ],
+     "p": [
+      "Ödeme banka yoluyla yapılmalıdır. Şirketin kartıyla ödeme olabilir; müşteri çeki ya da ciro edilmiş çek olmaz.",
+      "Faturayı düzenleyen, şirketle ilişkili kişi olmamalı ve tutar piyasaya uygun olmalıdır."
+     ],
+     "ornek": "Şirket tasarımcıya, müşterisinden aldığı çeki ciro ederek ödeme yapmışsa bu ödeme desteklenmez."
+    },
+    {
+     "b": "Mahsup",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Destek ödenmeden vergi ve sosyal güvenlik borcuna bakılır. Borç varsa önce o kapanır, kalan şirkete ödenir."
+     ],
+     "ornek": "Destek 100, vergi borcu 150, prim borcu 50 birim ise 75 birim vergiye, 25 birim prime dağıtılır.",
+     "dikkat": "Yapılandırılmış ve sözleşmesine uyulan borç ödemeye engel değildir."
+    },
+    {
+     "b": "Yurt dışı belgeler",
+     "m": [
+      "8",
+      "10"
+     ],
+     "p": [
+      "Yurt dışında düzenlenen belge, düzenlendiği ülkedeki Bakanlık temsilcisince onaylanır. İngilizce dışındaki belgeler yeminli tercümeyle sunulur.",
+      "Sistemden sunulamayan belge kayıtlı elektronik posta ile gönderilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Başvuru, ödeme belgesinden sonra en geç altı ay içinde yapılır.",
+    "Bütün işlemler Destek Yönetim Sistemi (DYS) üzerinden yürür.",
+    "Vergi ve sosyal güvenlik borcu varsa destek önce borca sayılır."
+   ],
+   "sinav": [
+    "5 yıllık destek süresi ilk ödemenin belge tarihiyle başlar (m.4).",
+    "Eksikler bildirimden sonra üç ay içinde tamamlanır (m.5).",
+    "Ödeme banka yoluyla yapılır; müşteri çeki ve ciro edilmiş çek kabul edilmez (m.6).",
+    "Destek borçların tamamına yetmezse iki kuruma oranlı dağıtılır (m.7).",
+    "Haciz varsa haczi koyan kurum önce alır (m.7).",
+    "Yurt dışında düzenlenen belgeyi Bakanlık yurt dışı temsilcisi onaylar (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Banka kaydı ödemenin gerçekten yapıldığını gösterir. Bankacılığın yerleşmediği ülkede başka belge kabul edilebilir ama o ülkede geçerli olduğu onaylanır."
+    },
+    {
+     "m": "7",
+     "p": "Devletin bir eliyle destek verip öbür eliyle borç beklemesi önlenir. Borcunu yapılandırmış ve ödeyen şirket borçsuz gibi değerlendirilir."
+    },
+    {
+     "m": "9",
+     "p": "İlişkili kişiden alınan hizmette fiyat gerçeği yansıtmayabilir. Bu yüzden faturayı düzenleyenin ilişkili kişi olmaması istenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Mahsup nasıl yapılır?",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Destek borçların tamamına yetiyor",
+       "Borçlar ödenir, kalan şirkete verilir"
+      ],
+      [
+       "Destek yetmiyor",
+       "İki kuruma oranlı dağıtılır"
+      ],
+      [
+       "Bir kurum haciz koymuş",
+       "Önce o kurum alır"
+      ],
+      [
+       "İki kurum da haciz koymuş",
+       "Önce ilk haczi koyan alır"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Destek başvurusu",
+       "6 ay"
+      ],
+      [
+       "Eksik tamamlama",
+       "3 ay"
+      ],
+      [
+       "Belge saklama",
+       "En az 10 yıl"
+      ],
+      [
+       "Destek süresi",
+       "5 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "ödeme belgesi tarihinden itibaren en geç altı ay içerisinde",
+     "anlam": "Başvuru."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "üç ay içerisinde tamamlanmaması halinde",
+     "anlam": "Eksik."
+    },
+    {
+     "m": "6",
+     "f": "4",
+     "alinti": "Müşteri çeki veya cirolu çek ile yapılan ödemeler destek kapsamında değerlendirilmez",
+     "anlam": "Çek."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "öncelikle ilk haczi koyan kuruma ödeme yapılır",
+     "anlam": "Haciz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gemitasarim-surec-k1",
+     "deste": "sure",
+     "on": "Destek başvurusu ne kadar sürede yapılır?",
+     "arka": "6 ay",
+     "m": "4"
+    },
+    {
+     "id": "gemitasarim-surec-k2",
+     "deste": "sure",
+     "on": "Eksik belge ne kadar sürede tamamlanır?",
+     "arka": "3 ay",
+     "m": "5"
+    },
+    {
+     "id": "gemitasarim-surec-k3",
+     "deste": "kavram",
+     "on": "DYS nedir?",
+     "arka": "Destek Yönetim Sistemi",
+     "m": "3"
+    },
+    {
+     "id": "gemitasarim-surec-k4",
+     "deste": "kavram",
+     "on": "Ciro edilmiş çekle ödeme desteklenir mi?",
+     "arka": "Hayır",
+     "m": "6"
+    },
+    {
+     "id": "gemitasarim-surec-k5",
+     "deste": "makam",
+     "on": "Yurt dışı belgeyi kim onaylar?",
+     "arka": "Bakanlık yurt dışı temsilcisi",
+     "m": "8"
+    },
+    {
+     "id": "gemitasarim-surec-k6",
+     "deste": "sure",
+     "on": "Belge asılları en az kaç yıl saklanır?",
+     "arka": "10 yıl",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Destek süreci",
+    "adimlar": [
+     {
+      "ad": "Harcama",
+      "ayrinti": "Banka yoluyla ödenir"
+     },
+     {
+      "ad": "Başvuru",
+      "ayrinti": "6 ay içinde sistemden"
+     },
+     {
+      "ad": "İnceleme",
+      "ayrinti": "İhracatçı birliği bakar"
+     },
+     {
+      "ad": "Eksik",
+      "ayrinti": "3 ayda tamamlanır"
+     },
+     {
+      "ad": "Mahsup ve ödeme",
+      "ayrinti": "Önce kamu borcu"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "6 ay başvur, 3 ay tamamla, 10 yıl sakla."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce vergi ve prim, sonra şirket."
+    }
+   ],
+   "tuzak": [
+    "Süre fatura gününden değil ödeme belgesinden başlar.",
+    "İngilizce belgenin tercümesi kural olarak gerekmez.",
+    "Türkiye’de düzenlenen belgeye yurt dışı temsilcisi onayı aranmaz."
+   ]
+  }
+ ]
+}

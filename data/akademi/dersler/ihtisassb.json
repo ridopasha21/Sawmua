@@ -1,0 +1,265 @@
+{
+ "id": "ihtisassb",
+ "ad": "İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar (2635)",
+ "kisa": "İhtisas Serbest Bölge",
+ "belge": "20.5.2635",
+ "aciklama": "İhtisas serbest bölgesi kullanıcılarına personel ve kira desteği, süreler ve yaptırım.",
+ "konular": [
+  {
+   "id": "ihtisas",
+   "ad": "İhtisas serbest bölgesi destekleri",
+   "dk": 15,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "amac": "İhtisas serbest bölgesindeki kullanıcıya verilen iki desteği ve kurallarını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Bölge ve kullanıcı",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "İhtisas serbest bölgesi 3218 sayılı Kanuna göre Cumhurbaşkanı Kararıyla kurulur. Amaç, seçilmiş sektörleri ihracata yöneltmektir.",
+      "Kullanıcı, faaliyet ruhsatı olan ve bölgede işyeri bulunan gerçek ya da tüzel kişidir."
+     ],
+     "dikkat": "Destek yalnız kullanıcıya verilir. Bölge işleticisi 2026 değişikliğiyle kapsam dışı kaldı."
+    },
+    {
+     "b": "Ücret desteği",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "En fazla 10 nitelikli personelin aylık brüt ücretinin yarısı, personel başına yıllık sınır içinde desteklenir."
+     ],
+     "ornek": "14 nitelikli personeli olan kullanıcı bunlardan en fazla 10'u için destek alır."
+    },
+    {
+     "b": "Kira desteği",
+     "m": [
+      "3",
+      "5"
+     ],
+     "p": [
+      "Bölgede kiralanan arazi ve binanın kirası %50 oranında desteklenir.",
+      "Ücret ve kira desteğinin her biri en fazla beş yıl sürer ve ayrı sayılır."
+     ],
+     "ornek": "Ücret desteği 2026'da, kira desteği 2028'de başlayan kullanıcının süreleri farklı yıllarda biter."
+    },
+    {
+     "b": "Başvuru ve ödeme",
+     "m": [
+      "4",
+      "6",
+      "7"
+     ],
+     "p": [
+      "Ölçütler, belgeler ve başvuru süreleri genelgeyle belirlenir. Ödeme Destekleme ve Fiyat İstikrar Fonundan yapılır.",
+      "Ödemeyi Bakanlığın bildirimi üzerine Merkez Bankası yapar."
+     ]
+    },
+    {
+     "b": "Yasaklar ve yaptırım",
+     "m": [
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Aynı faaliyet için başka destek alan kullanıcı bu desteği alamaz.",
+      "Haksız ödeme 6183 sayılı Kanuna göre geri alınır. Yanıltıcı belge verdiği kesinleşenin bütün devlet yardımı talepleri süresiz reddedilebilir."
+     ]
+    }
+   ],
+   "temel": [
+    "İhtisas serbest bölgesi, yüksek teknolojili ya da döviz kazandırıcı sektörler için kurulur.",
+    "Kuruluş Cumhurbaşkanı Kararıyla olur.",
+    "İki gider desteklenir: nitelikli personel ücreti ve kira."
+   ],
+   "sinav": [
+    "Yararlanan yalnız kullanıcıdır; bölge işleticisi 2026'da çıkarılmıştır (m.1, 2).",
+    "En fazla 10 nitelikli personelin brüt ücreti desteklenir (m.3).",
+    "Kira desteği de ücret desteği de %50 oranındadır (m.3).",
+    "Her destek en fazla 5'er yıldır (m.5).",
+    "Başka programdan aynı faaliyet için yararlanan bu desteği alamaz (m.8).",
+    "Haksız ödeme 6183'e göre geri alınır (m.7)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Beş yıl iki destek için ayrı ayrı sayılır. Ücret desteği bitse de kira desteği sürebilir."
+    },
+    {
+     "m": "4",
+     "p": "Yüksek teknoloji ölçütleri belirlenirken Sanayi ve Teknoloji Bakanlığının görüşü alınır."
+    },
+    {
+     "m": "7",
+     "p": "Ödeme Türk lirasıyla yapılır; üst sınırlar ABD dolarıyla yazılmıştır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki destek",
+     "basliklar": [
+      "Konu",
+      "Personel ücreti",
+      "Kira"
+     ],
+     "satirlar": [
+      [
+       "Oran",
+       "%50",
+       "%50"
+      ],
+      [
+       "Kapsam",
+       "En fazla 10 nitelikli personel",
+       "Kiralanan arazi ve bina"
+      ],
+      [
+       "Süre",
+       "En fazla 5 yıl",
+       "En fazla 5 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "en fazla 10 (on) nitelikli personelin aylık brüt ücretleri",
+     "anlam": "Personel."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "ayrı ayrı olmak üzere en fazla 5 (beş)’er yıl süresince",
+     "anlam": "Süre."
+    },
+    {
+     "m": "8",
+     "f": "1",
+     "alinti": "aynı faaliyet için diğer destek programlarından yararlanmaları halinde",
+     "anlam": "Tek destek."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihtisassb-ihtisas-k1",
+     "deste": "sayi",
+     "on": "En fazla kaç nitelikli personelin ücreti desteklenir?",
+     "arka": "10",
+     "m": "3"
+    },
+    {
+     "id": "ihtisassb-ihtisas-k2",
+     "deste": "oran",
+     "on": "Kira desteğinin oranı kaçtır?",
+     "arka": "%50",
+     "m": "3"
+    },
+    {
+     "id": "ihtisassb-ihtisas-k3",
+     "deste": "sure",
+     "on": "Her destek en çok kaç yıldır?",
+     "arka": "5 yıl",
+     "m": "5"
+    },
+    {
+     "id": "ihtisassb-ihtisas-k4",
+     "deste": "makam",
+     "on": "İhtisas serbest bölgesi hangi işlemle kurulur?",
+     "arka": "Cumhurbaşkanı Kararı",
+     "m": "2"
+    },
+    {
+     "id": "ihtisassb-ihtisas-k5",
+     "deste": "makam",
+     "on": "Teknoloji ölçütleri için hangi Bakanlığın görüşü alınır?",
+     "arka": "Sanayi ve Teknoloji Bakanlığı",
+     "m": "4"
+    },
+    {
+     "id": "ihtisassb-ihtisas-k6",
+     "deste": "kavram",
+     "on": "Bölge işleticisi desteklenir mi?",
+     "arka": "Hayır, yalnız kullanıcı",
+     "m": "1"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Kim, neyi alır?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İhtisas serbest bölgesinde faaliyet ruhsatlı kullanıcı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Aynı faaliyet için başka destek alıyor mu?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "c": {
+      "sonuc": "Bu Karara göre desteklenmez.",
+      "m": "3"
+     },
+     "d": {
+      "sonuc": "Bu Karardaki desteklerden yararlanamaz.",
+      "m": "8"
+     },
+     "e": {
+      "sonuc": "Ölçütleri karşılıyorsa ücret ve kira desteği alabilir.",
+      "m": "3"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10 kişi, %50, 5 yıl."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Kişi ve kira: iki K, iki destek."
+    }
+   ],
+   "tuzak": [
+    "Eski metinde bölge işleticisi de destekleniyordu; 2026 değişikliğiyle bu kalktı.",
+    "Beş yıl toplam değil, her destek için ayrı süredir."
+   ]
+  }
+ ]
+}

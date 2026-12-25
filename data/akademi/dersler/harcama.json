@@ -1,0 +1,637 @@
+{
+ "id": "harcama",
+ "ad": "Merkezî Yönetim Harcama Belgeleri Yönetmeliği",
+ "kisa": "Harcama Belgeleri",
+ "belge": "7.5.9815",
+ "aciklama": "Ödeme belgesi, taahhüt dosyası, aylık, yolluk ve alım belgeleri.",
+ "konular": [
+  {
+   "id": "temel",
+   "ad": "Ödeme belgesi, taahhüt dosyası ve alacaklı",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "63",
+    "64",
+    "65"
+   ],
+   "amac": "Bir ödemenin hangi belgeyle yapıldığını, belgenin aslının nerede durduğunu ve paranın kime ödeneceğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden bu kadar belge?",
+     "m": [
+      "2",
+      "5"
+     ],
+     "p": [
+      "Kamu parasının kime, neden ve hangi kurala göre ödendiği sonradan da görülebilmelidir. Kanıtlayıcı belge bu soruların cevabıdır.",
+      "Yönetmelik genel bütçeli ve özel bütçeli idareler ile düzenleyici ve denetleyici kurumları kapsar. Ticaret Bakanlığı da genel bütçeli olduğu için bu kurallara uyar."
+     ]
+    },
+    {
+     "b": "Ödeme belgesinin iki nüshası",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Birinci nüshaya bütün kanıtlayıcı belgeler bağlanır. İkinci nüsha muhasebe biriminde saklanır.",
+      "Fatura ve taşınır işlem fişinin aslı esastır. Aslı yanan ya da kaybolan belge için birim yetkilisinin adı, unvanı, imzası, mühür ve tarih taşıyan onaylı örnek kullanılabilir."
+     ],
+     "ornek": "Fatura kargoda kaybolduysa satıcıdan alınan örnek, yetkilisince onaylanarak bağlanabilir."
+    },
+    {
+     "b": "Talimat mı, onay belgesi mi?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "İkisi de harcama yetkilisinin ‘bu harcama yapılsın’ iznidir. İhale mevzuatına tabi olmayan giderde adı harcama talimatı, tabi olan alımda onay belgesidir.",
+      "Her ikisinde de işin konusu, ödeneği ve usulü yazılır."
+     ],
+     "ornek": "Kırtasiye alımı doğrudan teminle yapılıyorsa onay belgesi, geçici görev gideri için ise harcama talimatı düzenlenir."
+    },
+    {
+     "b": "Taahhüt dosyası ve hakediş",
+     "m": [
+      "6",
+      "7",
+      "64"
+     ],
+     "p": [
+      "Alımın onayını, kararını ve sözleşmesini bir araya getiren dosyadır. Kural olarak iki nüsha verilir; aslı ilk ödemeye bağlanır, sureti muhasebede sonraki ödemeler için durur.",
+      "Yapım işinde ve hizmet alımında yapılan iş hakediş raporuyla ölçülür. Süre uzatımı ya da sözleşme devri olursa belgesi ayrıca eklenir."
+     ],
+     "ornek": "On iki ay süren temizlik hizmetinde sözleşme her ay yeniden bağlanmaz; ilk ödemede verilir."
+    },
+    {
+     "b": "Para kime ödenir?",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Alacaklının kendisine ya da onu temsil edene ödenir. Temsil sıfatı belgeyle gösterilir: vekil için noter vekâletnamesi, varis için veraset ilamı gibi.",
+      "Personelin düzenli aylığını toplu alan mutemedi harcama yetkilisi yazıyla görevlendirir. Yolluk gibi tek seferlik alacakta ise kişi kendi dilekçesiyle mutemet belirler."
+     ],
+     "ornek": "Vefat eden memurun birikmiş yolluğu, eşine yalnız nüfus kaydıyla değil veraset ilamıyla ödenir."
+    },
+    {
+     "b": "Olumsuz görüş varsa",
+     "m": [
+      "65"
+     ],
+     "p": [
+      "Vize ya da uygun görüş aranan harcamada bu yazı ilk ödemeye bağlanır.",
+      "Ön mali kontrol uygun bulmadığı hâlde alım yapılmışsa olumsuz görüş saklanmaz; o da ödeme belgesine eklenir."
+     ],
+     "dikkat": "Böylece denetçi, uyarının yapıldığını belgede görür."
+    }
+   ],
+   "temel": [
+    "Kanıtlayıcı belge, harcamanın usulüne göre yapıldığını gösteren belgedir. Belgesiz ödeme yapılmaz.",
+    "Kesin ödemede ödeme emri belgesi, ön ödemede muhasebe işlem fişi kullanılır.",
+    "Belgenin aslı esastır; onaylı örnek ancak zorunlu hâlde kabul edilir."
+   ],
+   "sinav": [
+    "Ödeme belgesi iki nüsha düzenlenir (m.5).",
+    "Kanıtlayıcı belgeler birinci nüshaya bağlanır, ikinci nüsha muhasebe biriminde saklanır (m.5).",
+    "Harcama talimatı ihale mevzuatına tabi olmayan giderde, onay belgesi ihale ve doğrudan teminde kullanılır (m.4).",
+    "Her iki belgeyi de harcama yetkilisi imzalar (m.4).",
+    "Taahhüt dosyası kural olarak biri asıl, biri onaylı suret iki nüshadır (m.6).",
+    "Varise veraset ilamıyla, vasiye mahkeme ilamıyla, vekile noter vekâletnamesiyle ödenir (m.8).",
+    "Uygun görüş verilmeyen alımda bu görüş yazısı da belgeye eklenir (m.65)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Fatura kaybolduysa ödeme bütünüyle kapanmaz. Kaybolma, yırtılma, yanma gibi mücbir sebepte onaylı örnekle ödeme yapılabilir."
+    },
+    {
+     "m": "6",
+     "p": "İşin bedeli tek seferde ödeniyorsa taahhüt dosyası bir nüsha verilir. Birden çok ödemede suret muhasebede kalır ki sonraki hakediş denetlensin."
+    },
+    {
+     "m": "65",
+     "p": "Ön mali kontrol olumsuz görüş verse de harcama yetkilisi alımı gerçekleştirebilir. Sorumluluk görünür olsun diye görüş yazısı ödeme belgesine bağlanır."
+    },
+    {
+     "m": "8",
+     "p": "Aylık için mutemet görevlendirmesini harcama yetkilisi yapar; tek seferlik alacakta kişi kendi mutemedini dilekçeyle seçer."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Harcama talimatı ve onay belgesi",
+     "basliklar": [
+      "Konu",
+      "Harcama talimatı",
+      "Onay belgesi"
+     ],
+     "satirlar": [
+      [
+       "Hangi gider?",
+       "İhale mevzuatına tabi olmayan",
+       "İhale, doğrudan temin ve istisna alımlar"
+      ],
+      [
+       "Kim imzalar?",
+       "Harcama yetkilisi",
+       "Harcama yetkilisi"
+      ]
+     ]
+    },
+    {
+     "ad": "Ödeme kime, hangi belgeyle?",
+     "basliklar": [
+      "Alan kişi",
+      "Belge"
+     ],
+     "satirlar": [
+      [
+       "Vekil",
+       "Noterce düzenlenmiş vekâletname"
+      ],
+      [
+       "Vasi",
+       "Mahkeme ilamı"
+      ],
+      [
+       "Varis",
+       "Veraset ilamı"
+      ],
+      [
+       "Kayyım",
+       "Mahkeme ilamı"
+      ],
+      [
+       "Alacağı devralan",
+       "Noterce onaylanmış temlikname"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "Fatura ve taşınır işlem fişinin asıllarının bağlanması esastır",
+     "anlam": "Asıl belge."
+    },
+    {
+     "m": "8",
+     "f": "",
+     "alinti": "Varislere yapılacak ödemelerde, veraset ilamı",
+     "anlam": "Varis."
+    },
+    {
+     "m": "65",
+     "f": "",
+     "alinti": "uygun görülmediğine ilişkin görüş yazısının da ödeme belgesine bağlanması gerekir",
+     "anlam": "Olumsuz görüş."
+    },
+    {
+     "m": "64",
+     "f": "",
+     "alinti": "Sözleşmelerin devri halinde devir sözleşmesi",
+     "anlam": "Ek belge."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "harcama-temel-k1",
+     "deste": "sayi",
+     "on": "Ödeme belgesi kaç nüshadır?",
+     "arka": "İki",
+     "m": "5"
+    },
+    {
+     "id": "harcama-temel-k2",
+     "deste": "kavram",
+     "on": "Kanıtlayıcı belgeler hangi nüshaya bağlanır?",
+     "arka": "Birinci nüshaya",
+     "m": "5"
+    },
+    {
+     "id": "harcama-temel-k3",
+     "deste": "kavram",
+     "on": "Kesin ödemenin belgesi nedir?",
+     "arka": "Ödeme emri belgesi",
+     "m": "4"
+    },
+    {
+     "id": "harcama-temel-k4",
+     "deste": "kavram",
+     "on": "Ön ödemenin belgesi nedir?",
+     "arka": "Muhasebe işlem fişi",
+     "m": "4"
+    },
+    {
+     "id": "harcama-temel-k5",
+     "deste": "makam",
+     "on": "Harcama talimatını kim imzalar?",
+     "arka": "Harcama yetkilisi",
+     "m": "4"
+    },
+    {
+     "id": "harcama-temel-k6",
+     "deste": "kavram",
+     "on": "Varise hangi belgeyle ödenir?",
+     "arka": "Veraset ilamı",
+     "m": "8"
+    },
+    {
+     "id": "harcama-temel-k7",
+     "deste": "kavram",
+     "on": "Taahhüt dosyasının aslı nereye bağlanır?",
+     "arka": "Ödeme belgesinin birinci nüshasına",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi ödeme belgesi, hangi izin?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Ödeme avans ya da kredi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "o"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Alım ihale mevzuatına tabi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "h"
+       ]
+      ]
+     },
+     "o": {
+      "sonuc": "Ön ödemedir, muhasebe işlem fişi düzenlenir.",
+      "m": "5"
+     },
+     "i": {
+      "sonuc": "Ödeme emri belgesine onay belgesi ve öbür alım belgeleri bağlanır.",
+      "m": "4"
+     },
+     "h": {
+      "sonuc": "Ödeme emri belgesine, gerekiyorsa harcama talimatı bağlanır.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kesin ödeme emir ister, ön ödeme fiş ister."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "İki nüsha: biri belgelerle, biri muhasebede."
+    }
+   ],
+   "tuzak": [
+    "Harcama talimatı ile onay belgesi aynı şey değildir; ayıran, alımın ihale mevzuatına tabi olup olmadığıdır.",
+    "Onaylı örnek asıl gibi serbestçe kullanılamaz, geçerli bir sebep gerekir."
+   ]
+  },
+  {
+   "id": "turler",
+   "ad": "Aylık, yolluk ve alım belgeleri",
+   "dk": 30,
+   "maddeler": [
+    "9",
+    "12",
+    "13",
+    "15",
+    "21",
+    "22",
+    "23",
+    "25",
+    "27",
+    "29",
+    "34",
+    "40",
+    "63"
+   ],
+   "amac": "En sık karşılaşılan ödemelere hangi belgenin bağlandığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Aylık ödemesi",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Her ay bordro ve personel bildirimi düzenlenir. Kişinin durumu değiştiğinde, değişikliği gösteren belge o durumun ilk aylığına eklenir.",
+      "İlk atamada atama onayı ve işe başlama yazısı, naklen gelişte bunlara ek olarak nakil bildirimi aranır."
+     ],
+     "ornek": "Başka bakanlıktan nakille gelen memurun ilk aylığında üç belge bulunur.",
+     "dikkat": "Kendiliğinden yapılan kademe ilerlemesi için terfi onayı beklenmez."
+    },
+    {
+     "b": "Sosyal yardımlar",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Aile yardımı işe girişte verilen bildirime dayanır. Eş ya da çocuk durumu değişince ve yer değiştirme suretiyle atanınca bildirim yenilenir.",
+      "Doğum ve ölüm yardımında olayın yerini ve tarihini yazan dilekçe yeterlidir."
+     ],
+     "dikkat": "Evlenme yardımında da aile yardımı bildirimi kullanılır."
+    },
+    {
+     "b": "Geçici görev yolluğu",
+     "m": [
+      "22",
+      "25",
+      "27"
+     ],
+     "p": [
+      "Görevlendirme yazısı ya da harcama talimatı, yolluk bildirimi ve konaklama ücreti ödendiyse faturası bağlanır.",
+      "Yurt dışında alınan konaklama faturasına dairesince onaylanmış tercümesi eklenir. Uçakla gidildiyse yolcu bileti de aranır."
+     ],
+     "ornek": "Üç günlük görevde misafirhanede ücretsiz kalan memur konaklama faturası vermez, ama konaklama ücreti de alamaz."
+    },
+    {
+     "b": "Sürekli görev yolluğu",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Ataması yapılan memur yeni yerine taşınırken alır. Dayanağı atama onayıdır; atama dışındaki hâllerde harcama talimatı aranır.",
+      "Resmî haritada mesafesi bulunmayan yer için yetkili yerden onaylı mesafe cetveli alınır."
+     ]
+    },
+    {
+     "b": "Doğrudan temin dosyası",
+     "m": [
+      "63"
+     ],
+     "p": [
+      "4734’ün 22/d bendine göre alımda önce onay alınır, piyasadan fiyat araştırılır ve bu bir tutanağa yazılır. Mal gelince kabul edilir ve faturayla birlikte ödeme yapılır.",
+      "Alınan şey mal ya da malzemeyse taşınır işlem fişi de bağlanır. Sözleşme yalnız düzenlenmesi gerekli görülmüşse aranır."
+     ],
+     "ornek": "Yazıcı toneri alımında beş belge bulunur: onay, araştırma tutanağı, fatura, kabul belgesi, taşınır işlem fişi."
+    },
+    {
+     "b": "Dava ve avukatlık giderleri",
+     "m": [
+      "29",
+      "34",
+      "40"
+     ],
+     "p": [
+      "Mahkeme giderinde alındı bağlanır; alındı verilemiyorsa onaylı gider listesi düzenlenir. UYAP üzerinden yapılan ödemede sistemden alınan onaylı liste yeter.",
+      "Görevi nedeniyle yargılanıp beraat eden memurun avukat ücreti, kesinleşmiş beraat kararı ve fatura ile ödenir."
+     ],
+     "ornek": "Görevi yüzünden hakkında kamu davası açılan memur, karar kesinleşmeden bu maddeye dayanarak avukat ücretini isteyemez."
+    }
+   ],
+   "temel": [
+    "Her ödeme türünün kendine özgü belgesi vardır; ortak olan ödeme belgesidir.",
+    "Kişinin durumundaki değişiklik ilk ödemede belgelenir.",
+    "Geçici görevle sürekli görev yolluğunun belgeleri farklıdır."
+   ],
+   "sinav": [
+    "İlk atamada atama onayı ve işe başlama yazısı aranır (m.9).",
+    "Naklen atamada bunlara personel nakil bildirimi eklenir (m.9).",
+    "Otomatik kademe ilerlemesinde terfi onayı aranmaz (m.9).",
+    "Aile yardımı bildirimi eş ya da çocuk durumu değişince ve yer değiştirince yenilenir (m.12).",
+    "Geçici görev yolluğunda görevlendirme yazısı veya harcama talimatı, yolluk bildirimi ve konaklama faturası bulunur (m.22).",
+    "Atamada sürekli görev yolluğu atama onayıyla ödenir (m.23).",
+    "Doğrudan teminde piyasa fiyat araştırması tutanağı bulunur (m.63)."
+   ],
+   "analiz": [
+    {
+     "m": "22",
+     "p": "Konaklama ücreti istenmiyorsa fatura da gerekmez; fatura yatacak yer için ödenen ücretin belgesidir."
+    },
+    {
+     "m": "12",
+     "p": "Doğum yardımında dilekçe esastır; ölü doğan çocuk için ölüm yardımında ayrıca rapor istenir."
+    },
+    {
+     "m": "27",
+     "p": "Belediye sınırı içindeki taksi ücreti için fatura ya da fiş bağlanması kuralın dışındadır."
+    },
+    {
+     "m": "40",
+     "p": "Görevi nedeniyle dava açılan memurun avukat ücreti, beraat kararı kesinleşince ve faturayla ödenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Yolluk belgeleri",
+     "basliklar": [
+      "Belge",
+      "Geçici görev (yurt içi)",
+      "Sürekli görev (yurt içi)"
+     ],
+     "satirlar": [
+      [
+       "Dayanak",
+       "Görevlendirme yazısı veya harcama talimatı",
+       "Atamada atama onayı, öbür hâllerde harcama talimatı"
+      ],
+      [
+       "Bildirim",
+       "Geçici görev yolluğu bildirimi",
+       "Sürekli görev yolluğu bildirimi"
+      ],
+      [
+       "Fatura",
+       "Yatacak yer için ödenen ücrete",
+       "Maddede sayılmamış"
+      ],
+      [
+       "Mesafe cetveli",
+       "Maddede sayılmamış",
+       "Haritada gösterilmeyen yer için"
+      ]
+     ]
+    },
+    {
+     "ad": "İlk aylığa ne bağlanır?",
+     "basliklar": [
+      "Durum",
+      "Belge"
+     ],
+     "satirlar": [
+      [
+       "İlk atama",
+       "Atama onayı, işe başlama yazısı"
+      ],
+      [
+       "Naklen atama",
+       "Bunlara ek olarak personel nakil bildirimi"
+      ],
+      [
+       "Göreve iade",
+       "Yetkili makamın onayı, göreve başlama yazısı"
+      ],
+      [
+       "Aylıksız izin dönüşü",
+       "İşe başlama yazısı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "İlk atamalarda, atama onayı ve işe başlama yazısı",
+     "anlam": "İlk aylık."
+    },
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "Doğum olayının meydana geldiği yeri ve tarihi belirten ilgilinin dilekçesi",
+     "anlam": "Doğum yardımı."
+    },
+    {
+     "m": "25",
+     "f": "",
+     "alinti": "Yatacak yer temini için alınan faturanın dairesince onaylanmış tercümelerinin de ödeme belgesine bağlanması gerekir",
+     "anlam": "Yurt dışı faturası."
+    },
+    {
+     "m": "63",
+     "f": "",
+     "alinti": "Piyasa Fiyat Araştırması Tutanağı",
+     "anlam": "Doğrudan temin."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "harcama-turler-k1",
+     "deste": "kavram",
+     "on": "İlk atamada aylığa ne bağlanır?",
+     "arka": "Atama onayı ve işe başlama yazısı",
+     "m": "9"
+    },
+    {
+     "id": "harcama-turler-k2",
+     "deste": "kavram",
+     "on": "Otomatik kademe ilerlemesinde terfi onayı gerekir mi?",
+     "arka": "Hayır",
+     "m": "9"
+    },
+    {
+     "id": "harcama-turler-k3",
+     "deste": "kavram",
+     "on": "Yurt dışı otel faturasına ne eklenir?",
+     "arka": "Dairesince onaylanmış tercüme",
+     "m": "25"
+    },
+    {
+     "id": "harcama-turler-k4",
+     "deste": "kavram",
+     "on": "Geçici görev yolluğunun dayanağı nedir?",
+     "arka": "Görevlendirme yazısı veya harcama talimatı",
+     "m": "22"
+    },
+    {
+     "id": "harcama-turler-k5",
+     "deste": "kavram",
+     "on": "Atama nedeniyle sürekli görev yolluğunun dayanağı?",
+     "arka": "Atama onayı",
+     "m": "23"
+    },
+    {
+     "id": "harcama-turler-k6",
+     "deste": "kavram",
+     "on": "Doğum yardımı hangi belgeyle ödenir?",
+     "arka": "İlgilinin dilekçesiyle",
+     "m": "12"
+    },
+    {
+     "id": "harcama-turler-k7",
+     "deste": "kavram",
+     "on": "Fiyatın araştırıldığını hangi belge gösterir?",
+     "arka": "Piyasa fiyat araştırması tutanağı",
+     "m": "63"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Ödeme türüne göre belgeler",
+    "gruplar": [
+     {
+      "ad": "Aylık",
+      "ogeler": [
+       {
+        "ad": "Atama onayı",
+        "ayrinti": "İlk ve naklen atamada (m.9)."
+       },
+       {
+        "ad": "İşe başlama yazısı",
+        "ayrinti": "Göreve başlamayı gösterir (m.9)."
+       }
+      ]
+     },
+     {
+      "ad": "Yolluk",
+      "ogeler": [
+       {
+        "ad": "Görevlendirme yazısı",
+        "ayrinti": "Geçici görevde (m.22)."
+       },
+       {
+        "ad": "Atama onayı",
+        "ayrinti": "Sürekli görevde (m.23)."
+       }
+      ]
+     },
+     {
+      "ad": "Doğrudan temin",
+      "ogeler": [
+       {
+        "ad": "Onay belgesi",
+        "ayrinti": "Alımın iznidir (m.63)."
+       },
+       {
+        "ad": "Fiyat araştırması tutanağı",
+        "ayrinti": "Fiyatın dayanağıdır (m.63)."
+       },
+       {
+        "ad": "Taşınır işlem fişi",
+        "ayrinti": "Mal alımında (m.63)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Geçici göreve yazı, sürekliye onay."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Doğrudan temin: onay, araştırma, fatura, kabul, mal alımıysa fiş."
+    }
+   ],
+   "tuzak": [
+    "Naklen gelen memurda yalnız atama onayı yetmez; nakil bildirimi de aranır.",
+    "Hizmet alımında taşınır işlem fişi beklenmez, bu belge mal ve malzeme içindir."
+   ]
+  }
+ ]
+}

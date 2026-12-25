@@ -1,0 +1,837 @@
+{
+ "id": "karatasitlari",
+ "ad": "Geçici İthal Edilen Kara Taşıtları Tebliği (Seri No: 1)",
+ "kisa": "Yabancı Taşıtlar",
+ "belge": "9.5.14931",
+ "aciklama": "Yabancı plakalı kişisel ve ticari taşıtların girişi, süresi, uzatılması ve ihlalin sonuçları.",
+ "konular": [
+  {
+   "id": "turist",
+   "ad": "Yolcunun kendi taşıtı",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "22",
+    "23",
+    "24"
+   ],
+   "amac": "Yurt dışında yaşayan kişinin aracıyla ne kadar kalabileceğini ve girişte hangi belgelerin arandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kim yurt dışında yerleşik sayılır?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Pasaport değil, yaşanan yer önemlidir. Giriş gününden geriye doğru 365 güne bakılır. Bunun en az 185 günü hangi ülkede geçmişse kişi orada yerleşiktir.",
+      "Bu yüzden Almanya’da yaşayan Türk vatandaşı aracını getirebilir; Türkiye’de yaşayan biri ise yalnız yabancı pasaportu olduğu için bu haktan yararlanamaz."
+     ],
+     "ornek": "(A), giriş gününden önceki 365 günün 200 gününü Köln’de, 165 gününü Ankara’da geçirdi. 200, 185’ten çok olduğundan yurt dışında yerleşiktir."
+    },
+    {
+     "b": "730 gün nasıl okunur?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Taşıta 730 gün verilir. Ama iki sınır vardır: kişi Türkiye’de daha kısa kalabiliyorsa taşıt da o kadar kalır; kişinin ve taşıtın kullandığı süreler ayrı hesaplanır, kısa kalan verilir.",
+      "Neden? Taşıt kişiye tanınan bir kolaylıktır. Kişi gidince aracın burada kalması için neden yoktur."
+     ],
+     "ornek": "Yabancı yolcunun kalma hakkı 90 gün. Taşıta 730 değil 90 gün verilir."
+    },
+    {
+     "b": "Süre bitince ne olur?",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "730 gün tamamen kullanıldıysa hem kişi hem taşıt çıkıştan itibaren en az 185 gün yurt dışında kalır. Son 185 gününü kesintisiz dışarıda geçirmemiş kişiye ise yalnız arta kalan süre verilir.",
+      "Avrupa Birliği, EFTA ülkeleri ve Birleşik Krallık’ta yerleşik kişilere ek bir kolaylık vardır: 365 günde bir kez bir ay."
+     ],
+     "ornek": "(B) taşıtıyla 730 günün 500 gününü kullandı, 60 gün dışarıda kalıp döndü. 185 gün dolmadığı için yeni 730 gün başlamaz; hesap, kalan 230 gün üzerinden yapılır.",
+     "dikkat": "Arta kalan süre hesaplanırken kişinin Türkiye’de taşıtsız geçirdiği günler de dikkate alınır."
+    },
+    {
+     "b": "Emeklinin durumu",
+     "m": [
+      "6",
+      "17"
+     ],
+     "p": [
+      "Yurt dışından emekli olan, emeklilik belgesiyle 730 gün alır. Emeklilikten sonra taşıtını ilk kez getirirken son bir yılda 185 gün dışarıda bulunma koşulu aranmaz. Süresi bitmeden çıkıp aynı izin içinde dönerse de bu koşul aranmaz.",
+      "Emeklilere tanınan uzatma için başvuru, sürenin son üç ayında yapılır."
+     ]
+    },
+    {
+     "b": "Kapıda hangi belge?",
+     "m": [
+      "5",
+      "23",
+      "24"
+     ],
+     "p": [
+      "Araç kişinin kendi üzerine kayıtlı olabilir, vekâletle veya kiralanarak da getirilebilir. Vekâletname onaylı olmalıdır; kiralık araçta kira sözleşmesi yeterlidir.",
+      "Sigorta süresi dolmuşsa, Türkiye’nin tamamını kapsamıyorsa ya da yeşil kartta “TR” işareti çizilmişse araç girmez."
+     ]
+    }
+   ],
+   "temel": [
+    "Yurt dışında yaşayan kişi, yabancı plakalı aracıyla vergi ödemeden gelebilir.",
+    "Aracın ve kişinin süresi ayrı ayrı hesaplanır; kısa olan verilir.",
+    "Süre bitince hem kişi hem araç yarım yıl kadar dışarıda kalmalıdır."
+   ],
+   "sinav": [
+    "Yerleşim yeri, girişten geriye doğru 365 günün en az 185 gününün yaşandığı yerdir (m.4).",
+    "Taşıta 730 gün süre verilir, ama kişinin Türkiye’de kalabileceği süreyi aşamaz (m.6).",
+    "Sürenin tamamı kullanıldıysa kişi ve taşıt en az 185 gün yurt dışında kalmalıdır (m.6).",
+    "Kişi ile taşıtın süresi ayrı hesaplanır ve kısa olan verilir (m.6).",
+    "Geçerli mülkiyet belgesi veya vekâletname yoksa taşıt girmez (m.24)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Avrupa ülkelerinde yerleşik olup süresini bitirmiş ya da yerleşim şartını sağlamayan kişiye, 365 günde bir kez olmak üzere bir ay verilir."
+    },
+    {
+     "m": "6",
+     "p": "Emekliden, emeklilikten sonraki ilk taşıt girişinde 185 gün dışarıda bulunma koşulu aranmaz."
+    },
+    {
+     "m": "5",
+     "p": "Çekilen karavan ve römork için ayrı kayıt yapılır."
+    },
+    {
+     "m": "6",
+     "p": "Taşıtın sahibi değişmişse, taşıtın önceki sahibiyle Türkiye’de kaldığı süre hesaba katılmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "Durum",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Yurt dışında yerleşik kişi",
+       "730 gün"
+      ],
+      [
+       "Yurt dışından emekli",
+       "730 gün"
+      ],
+      [
+       "Avrupa’da yerleşik, süresi bitmiş",
+       "365 günde bir kez 1 ay"
+      ],
+      [
+       "Süresi kalmamış taşıtın sınıra sevki",
+       "En çok 7 gün"
+      ],
+      [
+       "Geçici (ZOLL) plakalı taşıt",
+       "En çok 15 gün"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "365 (üçyüzaltmışbeş) gün içerisinde en az 185 (yüzseksenbeş) gün yaşadığı yeri",
+     "anlam": "Yerleşim yeri."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "Verilecek olan izin süresi kişinin Türkiye’de kalabileceği süreden uzun olamaz",
+     "anlam": "Sürenin tavanı."
+    },
+    {
+     "m": "6",
+     "f": "6",
+     "alinti": "taşıt ve kişi için süreler ayrı ayrı hesaplanır ve kısa olan süre verilir",
+     "anlam": "Kısa olan süre."
+    },
+    {
+     "m": "24",
+     "f": "1",
+     "alinti": "Mülkiyete ilişkin geçerli bir belge veya vekâletname ibraz edilmemesi",
+     "anlam": "Giriş engeli."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "karatasitlari-turist-k1",
+     "deste": "sure",
+     "on": "Yerleşim yeri için kaç gün?",
+     "arka": "365 günde en az 185 gün",
+     "m": "4"
+    },
+    {
+     "id": "karatasitlari-turist-k2",
+     "deste": "sure",
+     "on": "Olağan taşıt süresi?",
+     "arka": "730 gün",
+     "m": "6"
+    },
+    {
+     "id": "karatasitlari-turist-k3",
+     "deste": "sure",
+     "on": "Süre bittikten sonra bekleme?",
+     "arka": "En az 185 gün",
+     "m": "6"
+    },
+    {
+     "id": "karatasitlari-turist-k4",
+     "deste": "kavram",
+     "on": "İki süre farklıysa?",
+     "arka": "Kısa olan verilir",
+     "m": "6"
+    },
+    {
+     "id": "karatasitlari-turist-k5",
+     "deste": "sure",
+     "on": "Avrupa’da yerleşik kişiye ek hak?",
+     "arka": "365 günde bir kez 1 ay",
+     "m": "6"
+    },
+    {
+     "id": "karatasitlari-turist-k6",
+     "deste": "sure",
+     "on": "ZOLL plakaya süre?",
+     "arka": "En çok 15 gün",
+     "m": "22"
+    },
+    {
+     "id": "karatasitlari-turist-k7",
+     "deste": "kavram",
+     "on": "Turistik giriş hangi programa yazılır?",
+     "arka": "1 No.lu Taşıt Takip Programı",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Taşıta süre verilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Mülkiyet belgesi ya da vekâletname ile geçerli sigorta var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "x"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Kişi son 365 günün en az 185 gününü yurt dışında mı yaşadı?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "d"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "730 günlük süreden kalan var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "Avrupa Birliği, EFTA ya da Birleşik Krallık’ta yerleşik ve bu bir aylık hakkı son 365 günde kullanmamış mı?",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "Hayır",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Taşıtın girişine izin verilmez.",
+      "m": "24"
+     },
+     "y": {
+      "sonuc": "Kalan süre, kişinin kalma süresini aşmamak üzere verilir.",
+      "m": "6"
+     },
+     "z": {
+      "sonuc": "Bir ay süre verilebilir.",
+      "m": "6"
+     },
+     "w": {
+      "sonuc": "Bu kurallara göre süre verilemez; emeklilik gibi özel durumlara ayrıca bakılır.",
+      "m": "6"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "730 kal, 185 bekle, 365’e bak."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Zincirin gücü en kısa halkası kadar: kısa süre geçerli."
+    }
+   ],
+   "tuzak": [
+    "730 gün otomatik değildir; kişinin kendi kalma süresi daha kısaysa o esas alınır.",
+    "Bekleme süresinde yalnız aracın dışarıda olması yetmez; kişinin de dışarıda olması gerekir."
+   ]
+  },
+  {
+   "id": "gorev",
+   "ad": "Görev ve öğrenim için gelenlerin taşıtı",
+   "dk": 20,
+   "maddeler": [
+    "4",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "17"
+   ],
+   "amac": "Geçici giriş belgesi, karne ve form arasındaki farkı ve MA-MZ plaka işlemini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Üç belgeyi ayıran soru: kim güvence veriyor?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Elçilikte çalışan personel için çalıştığı kurum taahhüt verir; belgenin adı geçici giriş belgesidir. Öğrenci, çalışan ya da emekli yabancı için güvenceyi kefil kuruluş verirse karne, gümrüğe teminat yatırılırsa form düzenlenir."
+     ],
+     "ornek": "Üniversite öğrencisi (C) otomobil kulübünden belge almak yerine gümrüğe teminat yatırdı. Düzenlenecek belge, yabancı taşıtlar geçici giriş formudur."
+    },
+    {
+     "b": "Otuz gün ve MA plaka",
+     "m": [
+      "8",
+      "11"
+     ],
+     "p": [
+      "Araç bir süre Türkiye’de kullanılacağından trafiğe kaydedilir. Kişi, ilk girişten itibaren otuz gün içinde gümrüğe başvurur. Gümrük belgeyi notere gönderir, noter plaka numarasını bildirir.",
+      "Otuz gün geçirilirse usulsüzlük cezası uygulanır."
+     ],
+     "ornek": "İlk giriş 5 Mart. Otuzuncu gün 4 Nisan’dır."
+    },
+    {
+     "b": "Yirmi dört ay",
+     "m": [
+      "9",
+      "12",
+      "17"
+     ],
+     "p": [
+      "Süre en çok 24 aydır, ama ikamet veya çalışma izni daha kısaysa ona göre belirlenir. Kişinin durumu devam ediyorsa süre uzatılır; bir seferde yine en çok 24 ay verilir.",
+      "Uzatma karne sahibinde kefil kuruluş aracılığıyla, form sahibinde doğrudan gümrüğe istenir."
+     ],
+     "ornek": "Çalışma izni 12 ay. Taşıta 24 değil, 12 ayı gözeten süre verilir."
+    },
+    {
+     "b": "Kesin çıkış",
+     "m": [
+      "10",
+      "13"
+     ],
+     "p": [
+      "Araç temelli gidiyorsa noterdeki kaydın kesilip kesilmediğine bakılır ve programda rejim sonlandırılır. Bu yapılmazsa araç gitmiş olsa da kayıt açık kalır."
+     ]
+    }
+   ],
+   "temel": [
+    "Türkiye’ye çalışmaya veya okumaya gelen kişi de aracını getirebilir.",
+    "Bu araçlara geçici Türk plakası verilir.",
+    "Belgenin adı, teminatı kimin verdiğine göre değişir."
+   ],
+   "sinav": [
+    "Süre, ikamet ve diğer belgelerdeki sürelere bakılarak en çok 24 aydır (m.9, 12).",
+    "Trafik belgesi için girişten itibaren 30 gün içinde gümrüğe başvurulur (m.8, 11).",
+    "Süre içinde birden çok giriş ve çıkış yapılabilir (m.8).",
+    "Uzatma da bir seferde en çok 24 aydır (m.17).",
+    "Karneyi kefil kuruluş, formu teminat karşılığı gümrük idaresi düzenler (m.4)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Otuz günlük süre kaçarsa araç geri çevrilmez; Kanunun 241 inci maddesinin birinci fıkrası uygulanır."
+    },
+    {
+     "m": "4",
+     "p": "Karne ve form, çift uyruklu Türk vatandaşlarına açık değildir."
+    },
+    {
+     "m": "11",
+     "p": "Firma ortağının şirketi temsil ve ilzama yetkili olması gerekir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç belge",
+     "basliklar": [
+      "Belge",
+      "Kim için?",
+      "Güvence"
+     ],
+     "satirlar": [
+      [
+       "Geçici giriş belgesi",
+       "Elçilik ve uluslararası kuruluş çalışanı, teknik iş birliği uzmanı",
+       "Kurumun taahhüdü"
+      ],
+      [
+       "Geçici giriş karnesi",
+       "Görevli, öğrenci, emekli yabancı",
+       "Kefil kuruluş"
+      ],
+      [
+       "Geçici giriş formu",
+       "Görevli, öğrenci, emekli yabancı",
+       "Gümrüğe verilen teminat"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "24 (yirmidört) ayı geçmemek üzere süre verilir",
+     "anlam": "Süre sınırı."
+    },
+    {
+     "m": "8",
+     "f": "4",
+     "alinti": "ilk giriş tarihinden itibaren 30 (otuz) gün içinde yapılması gerekir",
+     "anlam": "Trafik belgesi başvurusu."
+    },
+    {
+     "m": "17",
+     "f": "5",
+     "alinti": "bir seferde verilecek süre 24 (yirmidört) ayı geçemez",
+     "anlam": "Uzatma sınırı."
+    },
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "gümrük idarelerince teminat karşılığında düzenlenen",
+     "anlam": "Formun özelliği."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "karatasitlari-gorev-k1",
+     "deste": "sure",
+     "on": "Görevlinin taşıtına en çok süre?",
+     "arka": "24 ay",
+     "m": "9"
+    },
+    {
+     "id": "karatasitlari-gorev-k2",
+     "deste": "sure",
+     "on": "Trafik belgesi için başvuru?",
+     "arka": "30 gün",
+     "m": "8"
+    },
+    {
+     "id": "karatasitlari-gorev-k3",
+     "deste": "kavram",
+     "on": "Verilen plaka harfleri?",
+     "arka": "MA-MZ",
+     "m": "8"
+    },
+    {
+     "id": "karatasitlari-gorev-k4",
+     "deste": "makam",
+     "on": "Taşıt tescili nerede yapılır?",
+     "arka": "Noterde",
+     "m": "8"
+    },
+    {
+     "id": "karatasitlari-gorev-k5",
+     "deste": "makam",
+     "on": "Geçici giriş formunu kim düzenler?",
+     "arka": "Gümrük idaresi",
+     "m": "4"
+    },
+    {
+     "id": "karatasitlari-gorev-k6",
+     "deste": "makam",
+     "on": "Geçici giriş karnesini kim verir?",
+     "arka": "Kefil kuruluş",
+     "m": "4"
+    },
+    {
+     "id": "karatasitlari-gorev-k7",
+     "deste": "sure",
+     "on": "Bir seferde uzatma?",
+     "arka": "En çok 24 ay",
+     "m": "17"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Görevlinin aracı",
+    "adimlar": [
+     {
+      "ad": "Giriş",
+      "sure": "Taşıt ile birlikte",
+      "ayrinti": "Ayniyet için araç gümrüğe getirilir (m.8, 11)."
+     },
+     {
+      "ad": "Trafik belgesi",
+      "sure": "30 gün",
+      "ayrinti": "Gümrük geçici trafik tescil belgesini düzenler (m.8)."
+     },
+     {
+      "ad": "Noter",
+      "sure": "MA-MZ plaka",
+      "ayrinti": "Tescil yapılır, numara gümrüğe bildirilir (m.8)."
+     },
+     {
+      "ad": "Kullanım",
+      "sure": "En çok 24 ay",
+      "ayrinti": "Belge süreleri uzarsa uzatma istenebilir (m.9, 17)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 gün başvur, 24 ay kullan."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Karne kefilden, form gümrükten."
+    }
+   ],
+   "tuzak": [
+    "Geçici plaka almak, aracın ithal edildiği anlamına gelmez.",
+    "24 ay herkese verilmez; belge süresi daha kısaysa o esas alınır."
+   ]
+  },
+  {
+   "id": "ticari",
+   "ad": "Ticari taşıtlar ve ihlal",
+   "dk": 30,
+   "maddeler": [
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "amac": "Kamyon ve otobüse verilen süreleri, süre uzatmanın koşullarını ve ihlalin sonucunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İki program neden ayrı?",
+     "m": [
+      "4",
+      "14"
+     ],
+     "p": [
+      "1 No.lu program kişisel, 2 No.lu program ticari taşıtlar içindir. NCTS veya TIR ile yük taşıyan araç girişte kendi sisteminde izlenir; yükünü boşaltınca 2 No.lu programa geçer. Böylece boş kalan kamyon da takipsiz kalmaz."
+     ]
+    },
+    {
+     "b": "Hangi araca kaç gün?",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Kamyon gibi ticari taşıtlara 30 güne kadar, toplu gezi otobüslerine 90 güne kadar, sınır ticareti eşyası taşıyanlara 15 güne kadar süre verilir. Şirkete kayıtlı olup yük veya yolcu taşımayan otomobil 1 No.lu programa yazılır ve 90 güne kadar kalabilir."
+     ],
+     "ornek": "Yabancı turizm firmasının otobüsü gezi grubuyla geldi. 90 güne kadar süre verilebilir. Aynı firmanın yük kamyonuna ise en çok 30 gün verilir."
+    },
+    {
+     "b": "Süre yetmezse",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Kaza, yangın, hastalık, tutukluluk ya da yükün gecikmesi nedeniyle uzatma istenebilir. Olay süre içinde olmalı ve belgelenmelidir. Dilekçe herhangi bir gümrük idaresine verilebilir.",
+      "Sağlık raporunda istirahat süresi yazmalıdır. Özel hastane raporu sağlık müdürlüğünce onaylanmış olmalıdır."
+     ],
+     "dikkat": "Olayın süre bittikten sonra olması uzatma sağlamaz."
+    },
+    {
+     "b": "Kural bozulursa",
+     "m": [
+      "18",
+      "19",
+      "20"
+     ],
+     "p": [
+      "Araç satılamaz, kiralanamaz, ödünç verilemez, süresinde çıkarılır. Aykırılıkta Gümrük Kanunu m.238 uygulanır; kişisel taşıtta bu ceza gümrük vergilerinin dörtte biridir. Araç da gümrükçe teslim alınır.",
+      "Vergi için güvenceyi kim verdiyse ona gidilir. Ceza ise her durumda ilgili kişiye yazılır."
+     ],
+     "ornek": "Kişisel taşıtın gümrük vergileri 800.000 TL ise m.238/1-b’ye göre ceza 200.000 TL’dir. Kanundaki alt sınır ayrıca kontrol edilir."
+    },
+    {
+     "b": "Ödedim, araç kalsın mı?",
+     "m": [
+      "20",
+      "21"
+     ],
+     "p": [
+      "Hayır. Vergi ve cezanın ödenmesi aracı serbest dolaşıma sokmaz; araç yine çıkarılır. Çıktığı hâlde kaşe vurulmamışsa kişi herhangi bir gümrüğe başvurup kaydını kapattırabilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Yük ve yolcu taşıyan araçlar ayrı bir programa yazılır.",
+    "Kamyona, otobüse ve sınır ticareti aracına farklı süre verilir.",
+    "Süreyi aşan ya da başkasına verilen araç için ceza doğar."
+   ],
+   "sinav": [
+    "Ticari taşıta 30, toplu gezi otobüsüne 90, sınır ticareti aracına 15 güne kadar süre verilir (m.15).",
+    "Uzatma dilekçesi kalma süresi içinde verilir ve neden belgelendirilir (m.17).",
+    "Araç başkasına kiralanamaz, ödünç verilemez, izinsiz devredilemez (m.19).",
+    "Ceza kişiden istenir; vergide kefil kuruluş muhatap olabilir (m.20).",
+    "Vergi ve ceza ödense bile taşıt yurt dışı edilmelidir (m.20)."
+   ],
+   "analiz": [
+    {
+     "m": "17",
+     "p": "Dilekçe süre geçtikten sonra verilmiş ve talep uygun bulunmuşsa 241 inci maddenin birinci fıkrası uygulanır."
+    },
+    {
+     "m": "19",
+     "p": "Kişinin ölümü belgelenirse, üçüncü kişinin getirdiği taşıt cezasız teslim alınır."
+    },
+    {
+     "m": "20",
+     "p": "Araç gümrük gözetimindeyse tahakkuka ÖTV katılmaz; araç ortada yoksa katılır."
+    },
+    {
+     "m": "18",
+     "p": "Süresinde çıkmayan taşıt dört ay programdan izlenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Ticari taşıta süre",
+     "basliklar": [
+      "Taşıt",
+      "En çok"
+     ],
+     "satirlar": [
+      [
+       "Ticari kullanıma mahsus kara taşıtı",
+       "30 gün"
+      ],
+      [
+       "Toplu gezi otobüsü",
+       "90 gün"
+      ],
+      [
+       "Sınır ticareti eşyası taşıyan",
+       "15 gün"
+      ],
+      [
+       "Şirket adına kayıtlı otomobil (1 No.lu program)",
+       "90 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "İhlalde muhatap",
+     "basliklar": [
+      "Giriş biçimi",
+      "Vergi için",
+      "Ceza için"
+     ],
+     "satirlar": [
+      [
+       "Belgesiz, programa kayıtla",
+       "İlgili kişi",
+       "İlgili kişi"
+      ],
+      [
+       "Geçici giriş karnesi",
+       "Kefil kuruluş",
+       "İlgili kişi"
+      ],
+      [
+       "Geçici giriş belgesi",
+       "Taahhüdü veren kuruluş",
+       "İlgili kişi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "15",
+     "f": "1",
+     "alinti": "Ticari kullanıma mahsus kara taşıtlarına 30 (otuz) güne kadar",
+     "anlam": "Genel süre."
+    },
+    {
+     "m": "19",
+     "f": "1",
+     "alinti": "bir başkasına kiralanması, ödünç verilmesi, başka bir şahsa izinsiz devredilmesi",
+     "anlam": "İhlal örnekleri."
+    },
+    {
+     "m": "20",
+     "f": "7",
+     "alinti": "Vergi ve cezalar ödenmiş dahi olsa taşıtın yurtdışı edilmesi gerekir",
+     "anlam": "Ödeme ithalat sayılmaz."
+    },
+    {
+     "m": "17",
+     "f": "2",
+     "alinti": "dilekçelerin taşıtın yurtta kalma süresi içerisinde verilmesi esastır",
+     "anlam": "Uzatma zamanı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "karatasitlari-ticari-k1",
+     "deste": "sure",
+     "on": "Ticari taşıta süre?",
+     "arka": "30 güne kadar",
+     "m": "15"
+    },
+    {
+     "id": "karatasitlari-ticari-k2",
+     "deste": "sure",
+     "on": "Toplu gezi otobüsüne süre?",
+     "arka": "90 güne kadar",
+     "m": "15"
+    },
+    {
+     "id": "karatasitlari-ticari-k3",
+     "deste": "sure",
+     "on": "Sınır ticareti taşıtına süre?",
+     "arka": "15 güne kadar",
+     "m": "15"
+    },
+    {
+     "id": "karatasitlari-ticari-k4",
+     "deste": "kavram",
+     "on": "Ticari taşıt hangi programda?",
+     "arka": "2 No.lu Taşıt Takip Programı",
+     "m": "14"
+    },
+    {
+     "id": "karatasitlari-ticari-k5",
+     "deste": "sure",
+     "on": "Çıkmayan taşıtın izlenmesi?",
+     "arka": "4 ay",
+     "m": "18"
+    },
+    {
+     "id": "karatasitlari-ticari-k6",
+     "deste": "kavram",
+     "on": "Vergi ve ceza ödenirse araç kalabilir mi?",
+     "arka": "Hayır, çıkarılmalıdır",
+     "m": "20"
+    },
+    {
+     "id": "karatasitlari-ticari-k7",
+     "deste": "makam",
+     "on": "Süre uzatımı nereye istenir?",
+     "arka": "Herhangi bir gümrük idaresine",
+     "m": "17"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Taşıtta sorun çıkarsa",
+    "gruplar": [
+     {
+      "ad": "Süre uzatılabilir",
+      "ogeler": [
+       {
+        "ad": "Kaza, yangın",
+        "ayrinti": "Resmî belgeyle (m.17)."
+       },
+       {
+        "ad": "Hastalık, tutukluluk",
+        "ayrinti": "İstirahat süresi yazılı ve onaylı rapor (m.17)."
+       },
+       {
+        "ad": "Yükün gecikmesi",
+        "ayrinti": "İhracatçıdan alınan belge (m.17)."
+       }
+      ]
+     },
+     {
+      "ad": "İhlal sayılır",
+      "ogeler": [
+       {
+        "ad": "Başkasına verme",
+        "ayrinti": "Kiralama, ödünç, izinsiz devir (m.19)."
+       },
+       {
+        "ad": "Süresinde çıkmama",
+        "ayrinti": "238 inci madde uygulanır (m.19)."
+       }
+      ]
+     },
+     {
+      "ad": "Kayıt kapanır",
+      "ogeler": [
+       {
+        "ad": "Çıkış ispatı",
+        "ayrinti": "Yabancı resmî makam belgesi (m.21)."
+       },
+       {
+        "ad": "Gümrüğe teslim",
+        "ayrinti": "Teslim alma veya terk (m.21)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15 sınır, 30 kamyon, 90 otobüs."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Ödeyen kalmaz: ceza ödense de araç gider."
+    }
+   ],
+   "tuzak": [
+    "Kefil vergiden sorumlu olsa da para cezası ilgili kişiden istenir.",
+    "İstirahat süresi yazmayan rapor uzatma sağlamaz."
+   ]
+  }
+ ]
+}

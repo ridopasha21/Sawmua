@@ -1,0 +1,288 @@
+{
+ "id": "adlikolluk",
+ "ad": "Adli Kolluk Yönetmeliği",
+ "kisa": "Adli kolluk",
+ "belge": "7.5.8201",
+ "aciklama": "Adli kolluğun görevi, savcıyla ilişkisi, delil toplama ve denetim.",
+ "konular": [
+  {
+   "id": "esaslar",
+   "ad": "Adli kolluğun görevi, emir ve denetimi",
+   "dk": 30,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "amac": "Bir suç soruşturmasında kolluğun kimden emir alacağını ve kime haber vereceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Aynı memurun iki yüzü",
+     "m": [
+      "3",
+      "5"
+     ],
+     "p": [
+      "Gümrük muhafaza görevlisi sabah sahada düzeni sağlar, öğleden sonra bir suçun delilini toplar. İlk işte kendi üstünün, ikincisinde Cumhuriyet savcısının emri belirleyicidir. Kurumunu değiştirmez; yaptığı işin niteliği değişir.",
+      "Adli görevi bulunmayan üst, “şu tanığı dinleme” gibi soruşturmaya yön veren emir veremez. İzin, nöbet ve özlük işleri ise teşkilatın yetkisinde kalır."
+     ],
+     "ornek": "Müdür yardımcısı personelin nöbet listesini yapabilir. Savcının yürüttüğü dosyada delil toplanmamasını isteyemez.",
+     "dikkat": "Savcıya bağlı çalışmak özlük işlerinin savcılığa geçmesi değildir."
+    },
+    {
+     "b": "Suç haberi gelince ilk dakikalar",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "İhbar, şikâyet, yakalama ve el koyma gecikmeden Cumhuriyet başsavcılığına bildirilir. Yönetmelik’in 2013 yılında değişen bazı hükümleri (kolluk amirine bildirim gibi) dava konusu oldu; bu ders ve sorular savcılığa bildirim kuralına dayanır.",
+      "Bildirim yapıldı diye olay yeri kendi haline bırakılmaz. Delilin bozulmaması için gereken önlem alınır, soruşturma savcının talimatıyla sürdürülür."
+     ],
+     "ornek": "Gece 02.30'da konteynerde kaçak eşya bulundu. Sabah mesaisi beklenmez; savcılığa hemen haber verilir, konteynerin durumu korunur."
+    },
+    {
+     "b": "Sözlü emirle çalışmak",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Savcı kural olarak yazılı emir verir. Zaman kaybı delili yok edecekse sözlü emir yeterlidir ve gecikmeden uygulanır. Yazılı olarak bildirilmesi sonradan kayıt ve denetim içindir.",
+      "Suçüstünde ve gecikmesinde sakınca bulunan hâlde savcıya ulaşılamıyorsa ya da olay savcının iş gücünü aşacak kadar genişse, sulh ceza hâkimi de soruşturma işlemlerini yapabilir. Kolluk ise kendisini savcının yerine koymaz."
+     ],
+     "ornek": "Savcı telefonla aracın bekletilmesini istedi. Görevli “yazısı gelmeden yapmam” derse araç uzaklaşabilir; acele durumda sözlü emri yerine getirir ve tutanağa yazar.",
+     "dikkat": "Sözlü emir geçici bir öneri değil, bağlayıcı emirdir."
+    },
+    {
+     "b": "Lehe delil de aynı dosyada",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Kolluğun görevi şüpheliyi suçlu çıkarmak değil, gerçeği ortaya çıkarmaktır. Bu yüzden suç şüphesini güçlendiren belge kadar zayıflatan belge de korunur ve fezlekeyle savcılığa sunulur.",
+      "Bir belgeyi yararsız görüp dosyaya koymamak hem savunmayı hem doğru kararı etkiler. Delilin değerini son aşamada yargı makamı tartar."
+     ],
+     "ornek": "Sürücünün eşyadan habersiz olduğunu gösteren taşıma mesajı bulundu. Bu mesaj, eşyanın fotoğraflarıyla birlikte dosyaya girer."
+    },
+    {
+     "b": "Adli kolluğu kim denetler?",
+     "m": [
+      "7",
+      "10",
+      "11",
+      "12",
+      "13"
+     ],
+     "p": [
+      "Savcı adli işlemleri her zaman denetleyebilir, eksik gördüğü işlemin tamamlanmasını isteyebilir. Nezarethaneyi ve gözaltı kayıtlarını da inceler; çünkü burada kişi özgürlüğü söz konusudur.",
+      "Başsavcı yıl sonunda adli kolluk sorumluları hakkında değerlendirme raporu hazırlayıp mülki amire gönderir. Eğitimini tamamlayan personele sertifika verilir ve adli görevlerde öncelik sertifikalı personeldedir. Gerekince öbür kolluk birimleri de adli görev yapar."
+     ],
+     "ornek": "Savcı nezarethane defterinde giriş saatinin boş olduğunu gördü. Eksikliğin giderilmesini isteyebilir; bu, teşkilat içi özlük işine karışmak değildir.",
+     "dikkat": "Yıllık raporu kolluk müdürü değil başsavcı düzenler."
+    }
+   ],
+   "temel": [
+    "Bir suç işlenince onu araştıran görevlilere adli kolluk denir.",
+    "Soruşturmanın başında Cumhuriyet savcısı vardır; adli kolluk onun sözünü dinler.",
+    "Gümrük muhafazada da adli kolluk vardır."
+   ],
+   "sinav": [
+    "Adli kolluk, bağlı olduğu kolluk teşkilatının bir parçasıdır (m.5).",
+    "Adli görevi olmayan üst, soruşturmayla ilgili emir veremez (m.5).",
+    "Özlük işlerini kendi teşkilatı yürütür (m.5).",
+    "İhbar, şikâyet, el konulan olay ve yakalama derhâl Cumhuriyet başsavcılığına bildirilir (m.6).",
+    "Savcı emrini yazılı, acele hâlde sözlü verir; sözlü emir hemen yerine getirilir (m.6).",
+    "Şüphelinin lehine ve aleyhine olan bütün deliller toplanır, fezlekeyle sunulur (m.6).",
+    "Başsavcı her yıl sonunda adli kolluk sorumluları hakkında değerlendirme raporu düzenler (m.11)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Adli kolluk iki yönlüdür: adli işte savcının, öteki işlerde kendi üstlerinin emrindedir."
+    },
+    {
+     "m": "6",
+     "p": "Suçüstü veya gecikmesinde sakınca bulunan hâlde savcıya erişilemezse sulh ceza hâkimi soruşturma işlemlerini yapabilir."
+    },
+    {
+     "m": "7",
+     "p": "Gerektiğinde veya savcının isteğiyle öteki kolluk birimleri de adli kolluk görevi yapar."
+    },
+    {
+     "m": "13",
+     "p": "Denetim yalnız evrak üzerinde değildir; savcı nezarethaneyi ve gözaltı kayıtlarını da denetler."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Adli görev ve diğer görev",
+     "basliklar": [
+      "Ölçüt",
+      "Adli görev",
+      "Diğer hizmetler"
+     ],
+     "satirlar": [
+      [
+       "Emir veren",
+       "Cumhuriyet savcısı",
+       "Kendi üstleri"
+      ],
+      [
+       "Örnek",
+       "Delil toplama, fezleke",
+       "Suçu önleme, devriye"
+      ],
+      [
+       "Madde",
+       "6",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "adlî görevi bulunmayan üstleri tarafından, yürütülen soruşturma ile ilgili emir ve talimat verilemez",
+     "anlam": "Emir yasağı."
+    },
+    {
+     "m": "6",
+     "f": "2",
+     "alinti": "derhâl Cumhuriyet başsavcılığına",
+     "anlam": "Bildirim."
+    },
+    {
+     "m": "6",
+     "f": "6",
+     "alinti": "sözlü emrin gereğini yerine getirir",
+     "anlam": "Yazı beklenmez."
+    },
+    {
+     "m": "6",
+     "f": "8",
+     "alinti": "şüphelinin lehine veya aleyhine olan tüm delilleri",
+     "anlam": "Tarafsız delil toplama."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "adlikolluk-esaslar-k1",
+     "deste": "makam",
+     "on": "Adli görevlerde emri kim verir?",
+     "arka": "Cumhuriyet savcısı",
+     "m": "6"
+    },
+    {
+     "id": "adlikolluk-esaslar-k2",
+     "deste": "makam",
+     "on": "Adli kolluğun özlük işlerini kim yürütür?",
+     "arka": "Bağlı olduğu teşkilat",
+     "m": "5"
+    },
+    {
+     "id": "adlikolluk-esaslar-k3",
+     "deste": "makam",
+     "on": "Değerlendirme raporunu kim düzenler?",
+     "arka": "Cumhuriyet başsavcısı",
+     "m": "11"
+    },
+    {
+     "id": "adlikolluk-esaslar-k4",
+     "deste": "sure",
+     "on": "Değerlendirme raporu ne zaman?",
+     "arka": "Her yılın sonunda",
+     "m": "11"
+    },
+    {
+     "id": "adlikolluk-esaslar-k5",
+     "deste": "kavram",
+     "on": "Toplanan delil savcıya neyle sunulur?",
+     "arka": "Fezleke",
+     "m": "6"
+    },
+    {
+     "id": "adlikolluk-esaslar-k6",
+     "deste": "kavram",
+     "on": "Hangi deliller toplanır?",
+     "arka": "Lehe ve aleyhe olanların hepsi",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Emri kim verebilir?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İş bir soruşturmayla mı ilgili?",
+      "secenek": [
+       [
+        "Hayır, diğer hizmet",
+        "x"
+       ],
+       [
+        "Evet",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Emir kimden geldi?",
+      "secenek": [
+       [
+        "Cumhuriyet savcısından, sözlü",
+        "y"
+       ],
+       [
+        "Adli görevi olmayan üstten",
+        "z"
+       ],
+       [
+        "Savcıya ulaşılamadı, suçüstü var",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Kendi üstünün emrindedir.",
+      "m": "5"
+     },
+     "y": {
+      "sonuc": "Yazıya dökülmesi beklenmeden yerine getirilir.",
+      "m": "6"
+     },
+     "z": {
+      "sonuc": "Bu üst soruşturmayla ilgili emir veremez.",
+      "m": "5"
+     },
+     "w": {
+      "sonuc": "Sulh ceza hâkimi işlemleri yapabilir.",
+      "m": "6"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İki şapka: soruşturmada savcının şapkası, öteki işte müdürün şapkası."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Hakem gibi: iki takımın da golünü yazar, yalnız aleyhe delil toplamaz."
+    }
+   ],
+   "tuzak": [
+    "Sözlü emir de emirdir.",
+    "Özlük işleri savcılığa geçmez.",
+    "Yalnız aleyhe değil, lehe delil de toplanır."
+   ]
+  }
+ ]
+}

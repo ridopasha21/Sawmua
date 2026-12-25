@@ -1,0 +1,580 @@
+{
+ "id": "zarar",
+ "ad": "Kamu Zararlarının Tahsiline İlişkin Yönetmelik",
+ "kisa": "Kamu Zararı",
+ "belge": "21.5.200611058",
+ "aciklama": "Kamu zararının tespiti, sorumlular, tebliğ, tahsil ve zamanaşımı.",
+ "konular": [
+  {
+   "id": "tespit",
+   "ad": "Kamu zararı nedir, nasıl tespit edilir?",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "7/A",
+    "7/B",
+    "7/C",
+    "17"
+   ],
+   "amac": "Hangi zararın kamu zararı sayıldığını ve tespitin hangi yollarla yapıldığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Tanımı parçalara ayır",
+     "m": [
+      "4",
+      "6"
+     ],
+     "p": [
+      "Dört öğe birlikte aranır: kamu görevlisi, mevzuata aykırı davranış, kasıt ya da kusur ve kaynakta azalma. Biri eksikse kamu zararından söz edilmez.",
+      "Kaynağın artmasının engellenmesi de zarardır. Alınması gereken bir gelirin alınmaması buna örnektir."
+     ],
+     "ornek": "Sözleşmede 100.000 lira olan iş için 120.000 lira ödenmişse 20.000 lira fazla ödeme kamu zararının konusudur."
+    },
+    {
+     "b": "Sorumlu ve ilgili",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Sorumlu, aykırı işlemi yapan görevlidir. İlgili ise fazla ya da yersiz parayı alan kişidir; şirket de olabilir.",
+      "Paranın geri alınmasında ikisi birlikte sürece katılır. Yalnız memura yüklenmek zorunlu değildir."
+     ],
+     "ornek": "Fazla ödeme bir şirkete yapıldıysa hem ödemeyi yapan görevliye hem şirkete tebligat çıkarılabilir."
+    },
+    {
+     "b": "Üç tespit yolu",
+     "m": [
+      "7",
+      "7/A",
+      "7/B",
+      "7/C"
+     ],
+     "p": [
+      "Denetim ya da inceleme, Sayıştayın kesin hükmü ve mahkeme kararı. İlkinde idare ayrıca kendi değerlendirmesini yapar, ötekilerde karar zaten verilmiştir.",
+      "Değerlendirmeyi merkezde üst yönetici, taşrada oradaki en üst yönetici altmış günde yapar. Gerekirse hukuk biriminin görüşünü alır."
+     ],
+     "dikkat": "Taşrada en üst yönetici aynı zamanda harcama yetkilisiyse ve zarar onun onayıyla doğduysa değerlendirmeyi merkez yapar."
+    },
+    {
+     "b": "Zararın doğduğu tarih",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Tarih önemlidir, çünkü faiz ve zamanaşımı ona bağlanır. Fazla ödemede ödeme günü, kayıp taşınırda olay günü esastır.",
+      "Olay günü bilinmiyorsa tespit edildiği gün alınır."
+     ],
+     "ornek": "Sayımda eksik çıkan bilgisayarın ne zaman kaybolduğu bilinmiyorsa sayım günü esas alınır."
+    }
+   ],
+   "temel": [
+    "Kamu zararı, görevlinin kasıt, kusur veya ihmaliyle mevzuata aykırı davranması yüzünden kamu kaynağının azalması ya da artamamasıdır.",
+    "Zararın üç tespit yolu vardır: denetim, Sayıştay hükmü ve mahkeme kararı.",
+    "Sorumlu görevlidir; ilgili ise fazla ya da yersiz ödemeyi alan kişidir."
+   ],
+   "sinav": [
+    "Düzenleyici ve denetleyici kurumlar kapsam dışıdır (m.2).",
+    "Geri ödeme sürecine görevlilerle birlikte ilgililer de katılır (m.5).",
+    "Rayiçten yüksek fiyatla alım kamu zararıdır (m.6).",
+    "Denetim sonucundaki değerlendirme altmış günde bitirilir (m.7/A).",
+    "Değerlendirmede illiyet bağı aranır (m.7/A).",
+    "Zarar, fazla ödemede ödemenin yapıldığı tarihte oluşur (m.17).",
+    "Gelirin toplanmamasında zarar, işlemin zamanaşımına uğradığı tarihte oluşur (m.17)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Sorumlu ile ilgili aynı kişi olmayabilir. Fazla ödemeyi yapan görevli sorumlu, parayı alan firma ilgilidir; para ikisinden de istenebilir."
+    },
+    {
+     "m": "7/A",
+     "p": "Zarar kamu zararı niteliği taşımıyorsa dosya kapanmaz. Tahsili gereken bir alacaksa genel hükümlere göre istenir."
+    },
+    {
+     "m": "7/B",
+     "p": "Sayıştay sorgusu hüküm değildir, bilgi içindir. İdare isterse sorguyu ihbar sayıp kendi incelemesini başlatır."
+    },
+    {
+     "m": "2",
+     "p": "Memurun kullandığı taşınırı korumaması yüzünden doğan zarar başka bir yönetmeliğe bağlanmıştır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Sorumlu ve ilgili",
+     "basliklar": [
+      "Konu",
+      "Sorumlu",
+      "İlgili"
+     ],
+     "satirlar": [
+      [
+       "Kim?",
+       "Zarara sebep olan kamu görevlisi",
+       "Yersiz veya fazla ödemeyi alan kişi"
+      ],
+      [
+       "Tüzel kişi olabilir mi?",
+       "Hayır",
+       "Evet"
+      ]
+     ]
+    },
+    {
+     "ad": "Zarar hangi tarihte oluşur?",
+     "basliklar": [
+      "Durum",
+      "Tarih"
+     ],
+     "satirlar": [
+      [
+       "Fazla ya da yersiz ödeme",
+       "Ödemenin yapıldığı tarih"
+      ],
+      [
+       "Taşınırın kaybolması, çalınması",
+       "Olay tarihi; bilinmiyorsa tespit tarihi"
+      ],
+      [
+       "Vezne ve ambar açığı",
+       "Açığın meydana geldiği tarih; bilinmiyorsa tespit tarihi"
+      ],
+      [
+       "Gelirin toplanmaması",
+       "İşlemin zamanaşımına uğradığı tarih"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "1",
+     "alinti": "Kamu görevlilerinin kasıt, kusur veya ihmallerinden kaynaklanan mevzuata aykırı karar, işlem veya eylemleri",
+     "anlam": "Tanımın başı."
+    },
+    {
+     "m": "7/A",
+     "f": "1",
+     "alinti": "Değerlendirme altmış gün içerisinde sonuçlandırılır",
+     "anlam": "Süre."
+    },
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "kamu görevlileri ile birlikte ilgililer de dahil edilir",
+     "anlam": "İlgililer."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "rayiç bedelinden daha yüksek fiyatla iş yaptırılması, mal veya hizmet alınması",
+     "anlam": "Örnek."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "zarar-tespit-k1",
+     "deste": "kavram",
+     "on": "Sorumlu kimdir?",
+     "arka": "Zarara sebep olan kamu görevlisi",
+     "m": "4"
+    },
+    {
+     "id": "zarar-tespit-k2",
+     "deste": "kavram",
+     "on": "İlgili kimdir?",
+     "arka": "Yersiz veya fazla ödemeyi alan kişi",
+     "m": "4"
+    },
+    {
+     "id": "zarar-tespit-k3",
+     "deste": "sure",
+     "on": "Denetimle bulunan zararın değerlendirmesi?",
+     "arka": "Altmış gün",
+     "m": "7/A"
+    },
+    {
+     "id": "zarar-tespit-k4",
+     "deste": "sayi",
+     "on": "Kaç tespit yolu vardır?",
+     "arka": "Üç: denetim, Sayıştay, yargılama",
+     "m": "7"
+    },
+    {
+     "id": "zarar-tespit-k5",
+     "deste": "makam",
+     "on": "Merkezde değerlendirmeyi kim yapar?",
+     "arka": "Üst yönetici",
+     "m": "7/A"
+    },
+    {
+     "id": "zarar-tespit-k6",
+     "deste": "kavram",
+     "on": "Fazla ödemede zarar ne zaman oluşur?",
+     "arka": "Ödemenin yapıldığı tarihte",
+     "m": "17"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu zarar kamu zararı mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Görevlinin mevzuata aykırı bir işlemi ya da eylemi var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Kamu kaynağı azaldı mı ya da artışı engellendi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "c"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Zarar kasıt, kusur ya da ihmalden mi doğdu?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "Kamu zararıdır, takibe yetkili birime gönderilir.",
+      "m": "7/A"
+     },
+     "g": {
+      "sonuc": "Kamu zararı değildir; tahsili gereken bir alacak varsa genel hükümler uygulanır.",
+      "m": "7/A"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Yapan sorumlu, alan ilgili."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Üç yol, altmış gün."
+    }
+   ],
+   "tuzak": [
+    "Her zarar kamu zararı değildir; aykırı işlem, kusur ve bağlantı birlikte aranır.",
+    "Mahkeme hükmü tek yol değildir, denetimle de tespit yapılır."
+   ]
+  },
+  {
+   "id": "tahsil",
+   "ad": "Tebliğ, tahsil, taksit ve zamanaşımı",
+   "dk": 30,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "16",
+    "18",
+    "19",
+    "20"
+   ],
+   "amac": "Alacağın kişiye bildirilmesinden tahsiline kadar geçen süreleri ve yolları bilmek.",
+   "anlatim": [
+    {
+     "b": "Bildirim ve otuz gün",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Borcun miktarı, sebebi, doğuş tarihi, faiz başlangıcı ve ödeme yeri yazılır. Kişi otuz gün içinde öder, itiraz eder ya da sulh önerir.",
+      "İtirazı merkezde üst yönetici, taşrada en üst yönetici on beş günde karara bağlar. Bu sürede cevap verilmezse itiraz reddedilmiş sayılır."
+     ],
+     "ornek": "1 Mart’ta yapılan itiraza 16 Mart geçtiği hâlde karar çıkmadıysa itiraz reddedilmiş sayılır."
+    },
+    {
+     "b": "Rızayla ödeme ve aylıktan kesinti",
+     "m": [
+      "13"
+     ],
+     "p": [
+      "Kişi toplu ödeyebilir ya da sulh yoluyla anlaşabilir. Yazılı isteği ya da onayı varsa borç aylığından kesilir.",
+      "Kesinti, bir aylık net ödemenin en az dörtte biri, en çok üçte biridir. Aşağısı borcu uzatır, yukarısı geçimi zorlar."
+     ],
+     "ornek": "Net aylığı 60.000 lira olan memurdan ayda en az 15.000, en çok 20.000 lira kesilir."
+    },
+    {
+     "b": "Takas ve icra",
+     "m": [
+      "12",
+      "14",
+      "15"
+     ],
+     "p": [
+      "Kişinin idareden alacağı varsa iki borç karşılıklı düşülebilir. İkisinin de nakit ve vadesi gelmiş olması, takasın kişiye bildirilmesi gerekir.",
+      "Sayıştay ya da mahkeme ilamına rağmen ödenmeyen borç icra yoluyla alınır."
+     ],
+     "dikkat": "Mal kaçırma tehlikesi varsa mahkemeden ihtiyati haciz kararı istenebilir."
+    },
+    {
+     "b": "Taksitlendirme",
+     "m": [
+      "16",
+      "18"
+     ],
+     "p": [
+      "Kişi isterse idare en çok beş yıla yayabilir. Ödeme planı yapılır, borç senedi ve kefaletname alınır.",
+      "Taksit aksarsa borcun tamamı istenir ve daha ağır olan gecikme zammı oranı üzerinden faiz işler."
+     ],
+     "dikkat": "Faize faiz yürütülemez."
+    },
+    {
+     "b": "Zamanaşımı",
+     "m": [
+      "19",
+      "20"
+     ],
+     "p": [
+      "Süre on yıldır. Zararın oluştuğu yılın içinde değil, izleyen mali yılın başında işlemeye başlar.",
+      "Kesilirse yeni süre baştan, durursa kaldığı yerden işler."
+     ],
+     "ornek": "15 Mayıs 2024’te yapılan fazla ödemede süre 1 Ocak 2025’te başlar, 31 Aralık 2034’te biter."
+    }
+   ],
+   "temel": [
+    "Önce borç yazılır, sonra kişiye bildirilir ve otuz gün verilir.",
+    "Kişi bu sürede öder, itiraz eder ya da sulh önerir.",
+    "Rızayla ödenmezse takas ve icra yolları açılır."
+   ],
+   "sinav": [
+    "Alacak beş iş günü içinde muhasebe kayıtlarına aldırılır (m.9).",
+    "Tebliğde otuz gün süre verilir (m.10).",
+    "İtiraz on beş günde sonuçlanmazsa reddedilmiş sayılır (m.10).",
+    "Aylıktan kesinti, net ödemenin dörtte birinden az, üçte birinden çok olamaz (m.13).",
+    "Taksitlendirme en çok beş yıldır (m.16).",
+    "Faiz kural olarak zararın oluştuğu tarihten başlar (m.18).",
+    "Zamanaşımı on yıldır ve izleyen mali yılın başında işlemeye başlar (m.19)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Mahkeme kararına dayanan alacakta kesinleşme beklenmez; karar tebliğ edilince takibe başlanır."
+    },
+    {
+     "m": "13",
+     "p": "Aylıktan kesinti için kişinin yazılı rızası aranır; idare bu maddeye dayanarak kendiliğinden kesemez."
+    },
+    {
+     "m": "16",
+     "p": "Bir taksit aksarsa kalan borcun tamamı istenebilir hâle gelir."
+    },
+    {
+     "m": "18",
+     "p": "İlamda faiz tarihi yazıyorsa o tarih, yazmıyorsa karar tarihi esas alınır; zarar tarihi kuralı burada uygulanmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tahsil yolları",
+     "basliklar": [
+      "Yol",
+      "Nasıl?"
+     ],
+     "satirlar": [
+      [
+       "Rızaen ve sulh",
+       "Kişi öder ya da anlaşma yapılır"
+      ],
+      [
+       "Takas",
+       "İki tarafın vadesi gelmiş nakit borçları karşılaştırılır"
+      ],
+      [
+       "İcra",
+       "İcra ve İflas Kanununa göre"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Muhasebeye kayıt",
+       "5 iş günü"
+      ],
+      [
+       "Ödeme, itiraz veya sulh önerisi",
+       "30 gün"
+      ],
+      [
+       "İtirazın sonuçlanması",
+       "15 gün"
+      ],
+      [
+       "Taksitlendirme",
+       "En çok 5 yıl"
+      ],
+      [
+       "Zamanaşımı",
+       "10 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "sulh teklifinde bulunmak üzere otuz gün süre verilir",
+     "anlam": "Otuz gün."
+    },
+    {
+     "m": "13",
+     "f": "4",
+     "alinti": "bir aylık net ödemelerinin dörtte birinden az, üçte birinden çok olamaz",
+     "anlam": "Kesinti sınırı."
+    },
+    {
+     "m": "16",
+     "f": "2",
+     "alinti": "Taksitlendirme süresi azami beş yıl",
+     "anlam": "Taksit."
+    },
+    {
+     "m": "18",
+     "f": "4",
+     "alinti": "Borç aslına faiz dahil edilerek, tekrar faiz yürütülemez",
+     "anlam": "Bileşik faiz yasağı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "zarar-tahsil-k1",
+     "deste": "sure",
+     "on": "Kişiye ödeme ya da itiraz için ne kadar süre verilir?",
+     "arka": "Otuz gün",
+     "m": "10"
+    },
+    {
+     "id": "zarar-tahsil-k2",
+     "deste": "sure",
+     "on": "İtiraz ne zaman reddedilmiş sayılır?",
+     "arka": "On beş günde sonuçlanmazsa",
+     "m": "10"
+    },
+    {
+     "id": "zarar-tahsil-k3",
+     "deste": "oran",
+     "on": "Aylıktan kesintinin sınırları?",
+     "arka": "Net ödemenin dörtte biri ile üçte biri arası",
+     "m": "13"
+    },
+    {
+     "id": "zarar-tahsil-k4",
+     "deste": "sure",
+     "on": "En uzun taksit süresi?",
+     "arka": "Beş yıl",
+     "m": "16"
+    },
+    {
+     "id": "zarar-tahsil-k5",
+     "deste": "sure",
+     "on": "Zamanaşımı?",
+     "arka": "On yıl",
+     "m": "19"
+    },
+    {
+     "id": "zarar-tahsil-k6",
+     "deste": "kavram",
+     "on": "Zamanaşımı ne zaman işlemeye başlar?",
+     "arka": "Zararın oluştuğu tarihi izleyen mali yılın başında",
+     "m": "19"
+    },
+    {
+     "id": "zarar-tahsil-k7",
+     "deste": "kavram",
+     "on": "Faiz ne zaman başlar?",
+     "arka": "Kural olarak zararın oluştuğu tarihte",
+     "m": "18"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Denetimle bulunan kamu zararının tahsili",
+    "adimlar": [
+     {
+      "ad": "Değerlendirme",
+      "sure": "60 gün",
+      "ayrinti": "Üst yönetici yapar (m.7/A)."
+     },
+     {
+      "ad": "Kayıt ve tebliğe başlama",
+      "sure": "5 iş günü",
+      "ayrinti": "Form takibe yetkili birime ulaşınca (m.9, 10)."
+     },
+     {
+      "ad": "Ödeme, itiraz veya sulh",
+      "sure": "30 gün",
+      "ayrinti": "Kişinin süresi (m.10)."
+     },
+     {
+      "ad": "İtirazın sonucu",
+      "sure": "15 gün",
+      "ayrinti": "Cevap yoksa ret sayılır (m.10)."
+     },
+     {
+      "ad": "Hukuk birimine gönderme",
+      "sure": "5 iş günü",
+      "ayrinti": "Ödeme olmazsa (m.10)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 gün düşün, 15 günde cevap."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Dörtte bir taban, üçte bir tavan."
+    }
+   ],
+   "tuzak": [
+    "Zamanaşımına uğrayan borç rızayla ödenirse kabul edilir.",
+    "Takas için iki borcun da nakit ve vadesi gelmiş olması gerekir."
+   ]
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-# sawmua · Gümrük Muayene Asistanı
+# sawmua · Gümrük Asistanı
 
 Gümrük muayene memurları için bağımsız hesaplama, araştırma ve eğitim aracı.
 
@@ -16,6 +16,8 @@ Gümrük muayene memurları için bağımsız hesaplama, araştırma ve eğitim 
 | [Tarife Karşılaştırma](https://ridopasha21.github.io/Sawmua/avci/) | GTİP saptırması riski ve muayenede bakılacak özellikler |
 | [Yabancı plakalı taşıt](https://ridopasha21.github.io/Sawmua/tasit/) | Süre hesabı, yerleşiklik, işlem adımları ve Tebliğ metni |
 | [Yolcu muayenesi](https://ridopasha21.github.io/Sawmua/yolcu/) | Muafiyet, tek ve maktu vergi, 235/3 ve 5607 ayrımı |
+| [Hızlı kargo](https://ridopasha21.github.io/Sawmua/kargo/) | Kargo ve postayla ithalat, ihracat: beyan yolu, vergi, yasaklar, muayene ve cezalar |
+| [Gümrük kıymeti](https://ridopasha21.github.io/Sawmua/kiymet/) | Dersler, kıymet hesabı, yöntem seçimi, örnek olaylar |
 | [GTİP Sörfü](https://ridopasha21.github.io/Sawmua/sorf/) | Cetveli fasıl fasıl gezme, önleme göre süzme, Excel'e alma |
 | [Mevzuat](https://ridopasha21.github.io/Sawmua/mevzuat/) | Uluslararası anlaşmadan tasarruflu yazıya mevzuat; metin içinde arama ve belgeler arası dayanak haritası |
 | [Oyunlar](https://ridopasha21.github.io/Sawmua/oyunlar/) | GTİP, fasıl ve vergi bilgisini deneme; fasıl fasıl ustalık haritası |
@@ -38,14 +40,14 @@ KEMT çıktısına yazılan kişi bilgileri kaydedilmez. Diğer alanlara gerçek
 
 ## Hata bildirme
 
-Yanlış oran, bozuk bağlantı veya hesap hatası için [bildirim formunu açın](https://github.com/ridopasha21/Sawmua/issues/new?template=hata-bildir.yml). Bunun için GitHub hesabı gerekir. Şunları yazın:
+Yanlış oran, bozuk bağlantı veya hesap hatası için r.kardas@ticaret.gov.tr adresine e-posta yazın ya da [bildirim formunu açın](https://github.com/ridopasha21/Sawmua/issues/new?template=hata-bildir.yml). Form için GitHub hesabı gerekir. Şunları yazın:
 
 - Hangi sayfada oldu, telefonda mı bilgisayarda mı?
 - GTİP, vergiye esas tarih ve girilen kıymet (gerçek dosyadan değil, örnek değerle)
 - Sitenin gösterdiği sonuç ve beklediğiniz sonuç
 - Varsa resmî dayanak: karar veya tebliğ sayısı, Resmî Gazete tarihi, bağlantı
 
-**Kayıtlar herkese açıktır.** Kişi bilgisi, pasaport veya beyanname numarası, gerçek dosya görüntüsü ve kurum içi yazı eklemeyin.
+**Formla açılan kayıtlar herkese açıktır.** Kişi bilgisi, pasaport veya beyanname numarası, gerçek dosya görüntüsü ve kurum içi yazı eklemeyin.
 
 Oran düzeltmesi, resmî kaynaktan doğrulandıktan sonra yayımlanır.
 

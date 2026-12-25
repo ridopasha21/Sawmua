@@ -1,0 +1,263 @@
+{
+ "id": "gecicigorev",
+ "ad": "Kurumlar Arası Geçici Görevlendirme Yönetmeliği",
+ "kisa": "Geçici Görevlendirme",
+ "belge": "21.5.1025",
+ "aciklama": "Başka kuruma geçici görevlendirme: iki yol, muvafakat, süreler ve göreve başlama.",
+ "konular": [
+  {
+   "id": "gecici",
+   "ad": "Kurumlar arası geçici görevlendirme",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Personelin başka kuruma geçici olarak nasıl gönderildiğini, maaşını kimin ödediğini ve sürelerini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kapsam",
+     "m": [
+      "1",
+      "8"
+     ],
+     "p": [
+      "Yönetmelik, kadro ya da pozisyona bağlı çalışan kamu personeline uygulanır. Hâkimler, savcılar ve bu meslekten sayılanlar dışarıdadır.",
+      "Aday memur ile yetişme dönemindeki kariyer personeli geçici görevlendirilemez."
+     ],
+     "ornek": "Ticaret uzman yardımcısı, yardımcılığı sürerken başka kuruma geçici görevlendirilemez."
+    },
+    {
+     "b": "Kurum emrine",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Gidilen kurumda uygun boş kadro bulunması gerekmez.",
+      "Personel kendi kurumundan aylıklı izinli sayılır; maaşı ve sosyal hakları oradan sürer."
+     ]
+    },
+    {
+     "b": "Kadroya",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Personel, o kadroya asaleten atanacakmış gibi bütün şartları taşımalıdır. Sınav gerekiyorsa sınava girme hakkını kazanmış olmalıdır.",
+      "Kendi kurumundan aylıksız izinli sayılır, gittiği kadronun mali haklarını alır. Kural olarak iki statü aynı olmalıdır."
+     ],
+     "ornek": "Şube müdürü kadrosuna görevlendirilecek memur, görevde yükselme sınavına girebilecek durumda olmalıdır."
+    },
+    {
+     "b": "Usul ve süre",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "İsteyen kurum formu en az bir ay önce gönderir, personelin kurumu muvafakat verirse işlem tamamlanır. Bakanlıkta onayı Bakan ya da yetki devrettiği makam verir.",
+      "Görevlendirme bir yıla kadar yapılır, her seferinde bir yıl uzatılabilir. Toplam altı ay aşılacaksa personelin rızası alınır."
+     ],
+     "ornek": "Dört ay görevlendirilen, sonra üç ay daha istenen personelin toplamı yedi ay olur ve rızası gerekir."
+    },
+    {
+     "b": "Bitiş ve bildirim",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "Personel, bitiş tarihini izleyen ilk iş günü kendi kurumunda başlar. Görev erken bitirilmişse süre, tebliği izleyen ilk iş günüdür.",
+      "İşlem kamu personeli bilgi sistemine bir ay içinde bildirilir."
+     ],
+     "dikkat": "Ekim 2026’daki değişiklikle, sisteme bildirilmeyen görevlendirme iptal edilmiş sayılır."
+    }
+   ],
+   "temel": [
+    "Geçici görevlendirme iki yolla olur: kurum emrine ya da kadroya.",
+    "Personelin kendi kurumu izin vermelidir.",
+    "Süre en çok bir yıldır, her seferinde bir yıl uzatılabilir."
+   ],
+   "sinav": [
+    "Kurum emrine giden, aylığını kendi kurumundan alır (m.5).",
+    "Kadroya giden aylıksız izinli sayılır; parasını gittiği kadrodan alır (m.6).",
+    "Kadroya görevlendirmede asaleten atanma şartlarının tümü aranır (m.6).",
+    "Form en az bir ay önce personelin kurumuna gönderilir (m.7).",
+    "Personele en az beş gün önce tebliğ edilir (m.7).",
+    "Toplamı altı ayı geçen görevlendirmede personelin rızası şarttır (m.8).",
+    "Bilgi sistemine bildirilmeyen görevlendirme iptal edilmiş sayılır (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "8",
+     "p": "Aday memur geçici görevlendirilemez. Yetişme dönemindeki uzman yardımcısı gibi kariyer personeli de öyledir."
+    },
+    {
+     "m": "1",
+     "p": "Hâkim ve savcılara bu Yönetmelik uygulanmaz."
+    },
+    {
+     "m": "9",
+     "p": "Görev bitince personel, bitiş tarihini izleyen ilk iş günü kendi kurumunda başlar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki yol",
+     "basliklar": [
+      "Konu",
+      "Kurum emrine",
+      "Kadro veya pozisyona"
+     ],
+     "satirlar": [
+      [
+       "Boş kadro",
+       "Aranmaz",
+       "Gerekir"
+      ],
+      [
+       "İzin durumu",
+       "Aylıklı izinli",
+       "Aylıksız izinli"
+      ],
+      [
+       "Aylığı",
+       "Kendi kurumundan",
+       "Gittiği kadrodan"
+      ],
+      [
+       "Atanma şartları",
+       "Bu maddede aranmaz",
+       "Tümü aranır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "en fazla bir yıl olarak yapılabilir",
+     "anlam": "Süre."
+    },
+    {
+     "m": "8",
+     "f": "3",
+     "alinti": "toplamda altı ayı geçen geçici görevlendirmelerde personelin muvafakatinin alınması şarttır",
+     "anlam": "Rıza."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "en az 5 gün önce tebliğ edilir",
+     "anlam": "Tebliğ."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "bildirimi yapılmayan geçici görevlendirme işlemi iptal edilmiş sayılır",
+     "anlam": "Bildirim."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "gecicigorev-gecici-k1",
+     "deste": "sure",
+     "on": "Geçici görevlendirme en çok kaç yıl için yapılır?",
+     "arka": "Bir; uzatılabilir",
+     "m": "8"
+    },
+    {
+     "id": "gecicigorev-gecici-k2",
+     "deste": "sure",
+     "on": "Personelin rızası hangi süreden sonra şarttır?",
+     "arka": "Toplam altı ay",
+     "m": "8"
+    },
+    {
+     "id": "gecicigorev-gecici-k3",
+     "deste": "sure",
+     "on": "Form ne kadar önce gönderilir?",
+     "arka": "En az bir ay",
+     "m": "7"
+    },
+    {
+     "id": "gecicigorev-gecici-k4",
+     "deste": "sure",
+     "on": "Personele kaç gün önce tebliğ edilir?",
+     "arka": "En az beş",
+     "m": "7"
+    },
+    {
+     "id": "gecicigorev-gecici-k5",
+     "deste": "makam",
+     "on": "Bakanlıkta kim onaylar?",
+     "arka": "Bakan ya da yetki verdiği makam",
+     "m": "8"
+    },
+    {
+     "id": "gecicigorev-gecici-k6",
+     "deste": "kavram",
+     "on": "Aday memur görevlendirilebilir mi?",
+     "arka": "Hayır",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Görevlendirmenin adımları",
+    "adimlar": [
+     {
+      "ad": "Form",
+      "sure": "En az 1 ay önce",
+      "ayrinti": "İsteyen kurum gönderir."
+     },
+     {
+      "ad": "Muvafakat",
+      "ayrinti": "Personelin kendi kurumu verir."
+     },
+     {
+      "ad": "Tebliğ",
+      "sure": "En az 5 gün önce",
+      "ayrinti": "Personele bildirilir."
+     },
+     {
+      "ad": "Başlama",
+      "ayrinti": "Formdaki tarihte."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "1 ay içinde",
+      "ayrinti": "Kamu personeli bilgi sistemine."
+     },
+     {
+      "ad": "Dönüş",
+      "sure": "İzleyen ilk iş günü",
+      "ayrinti": "Kendi kurumunda başlar."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 ay form, 5 gün tebliğ, 6 ay rıza, 1 yıl süre."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Emre giden maaşını yanında götürür."
+    }
+   ],
+   "tuzak": [
+    "Altı ayı aşmada kesintili görevler de toplanır.",
+    "Kurumun muvafakati ile personelin muvafakati ayrı şeylerdir."
+   ]
+  }
+ ]
+}

@@ -5,12 +5,12 @@ import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { GECEN_YIL, gecenYilKaydi, gecenYilOku, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
-import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=altin-yedek';
-import { mountCart } from './cart.js?v=hazir-esya';
+import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=denetim-261223';
+import { mountCart } from './cart.js?v=denetim-261223';
 import { tuhafliklar, tuhaflikImzasi } from '../modules/ikinci-goz.js';
 import { kararlar } from '../modules/kararlar.js';
 import { hazirListe } from '../modules/hazir-esya.js';
-import { arsivOnHesap } from './arsiv-onhesap.js';
+import { arsivOnHesap, eskiArsivVergileriniKontrolEt } from './arsiv-onhesap.js?v=denetim-261223';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js?v=kdv-matrah-onayi';
 import { calculateItem } from './calculate.js?v=kdv-matrah-onayi';
@@ -226,9 +226,8 @@ function show({printing=false}={}) {
       meta.append(tag('dt',label),tag('dd',value));
     const head=$('lines').tHead,body=$('lines').tBodies[0], summary=$('summary');
     const taxSummary=$('tax-summary');
-    const kdvNotlari=items.filter(row=>row.kdvMatrahOnayi)
-      .map(row=>row.num+'. kalem: KDV tutarı kullanıcı seçimiyle esas alındı; külçe bedeli düşülmedi.');
-    $('notes-text').textContent=[$('notes').value.trim(),...kdvNotlari].filter(Boolean).join('\n');
+    // Çıktıya yalnız memurun yazdığı not girer; KDV seçimi kalem ekranında görünür.
+    $('notes-text').textContent=$('notes').value.trim();
     $('doc-notes').hidden=!$('notes-text').textContent;
     const colgroup=$('lines').querySelector('colgroup');
     const direct=items.some(row=>row.directValue!==null);
@@ -540,6 +539,7 @@ function openCalculator(row, number, dialogFields=null) {
   otomatikVergiTarihi(form);
   $('bank-review-note').hidden=!row._bankReview;
   $('bank-review-note').textContent=row._bankReview?'Arşiv hesap tarihi: '+row._bankReview.archivedDate.split('-').reverse().join('.')+'. Eski vergiler taşınmadı. Arşiv kıymetini yeni tarih için kontrol et, gerekirse değiştir ve geçerliyse CIF olarak doğrula.':'';
+  if(row._bankReview?.opsiyonelBekliyor)$('bank-review-note').textContent='Bu arşiv kaydında TRT bandrolü veya kültür kesintisi doğrulanmadı. Vergileri kontrol et; uygulanmayanı açıkça belirt.';
   if(row._bankReview?.freshValue)$('bank-review-note').textContent='Kalem değişti; eski toplam kıymet kaldırıldı. Yeni toplam kıymeti gir.';
   if(row._bankReview?.kulceBekliyor)$('bank-review-note').textContent='Arşiv kaydında seçili tarih için külçe düşümü doğrulanmadı. '+arsivKontrolNotu(row);
   for(const name of ['description','model','gtip','quantity','unit']){
@@ -946,7 +946,7 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   $('calc-bases').textContent=[
     ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
     ...(result.kulceKdvOnHesap?[kdvKaydinaUygun(result,pending)
-      ?'Görünen matrahı ayrıca doğruladıysan “Külçe düşümsüz KDV ile kaydet” düğmesini kullan. Çıktıda kullanıcı seçimi belirtilir.'
+      ?'Görünen matrahı ayrıca doğruladıysan “Külçe düşümsüz KDV ile kaydet” düğmesini kullan.'
       :'Özel KDV için külçe bilgilerini tamamla. Düşümsüz matrahı ayrıca doğruladıysan vergileri onayla; kaydetme seçeneği açılır.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
@@ -1283,7 +1283,7 @@ function restoreDraft(){
   try {
     const draft=readDraft();
     if(!draft)return;
-    rows=draft.rows;
+    rows=draft.rows.map(eskiArsivVergileriniKontrolEt);
     documentDirection=draft.direction==='İhracat'?'İhracat':'İthalat';
     for(const id of draftFields)if(typeof draft.fields[id]==='string')$(id).value=draft.fields[id];
     $('tax-bank').open=Boolean(draft.bankOpen);

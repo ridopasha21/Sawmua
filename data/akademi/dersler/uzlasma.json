@@ -1,0 +1,605 @@
+{
+ "id": "uzlasma",
+ "ad": "Gümrük Uzlaşma Yönetmeliği",
+ "kisa": "Uzlaşma",
+ "belge": "7.5.15261",
+ "aciklama": "Uzlaşmanın kapsamı, başvuru, komisyon, tutanak ve sonuçları.",
+ "konular": [
+  {
+   "id": "basvuru",
+   "ad": "Uzlaşmanın kapsamı ve başvurusu",
+   "dk": 35,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "25",
+    "26"
+   ],
+   "amac": "Hangi alacak için, kimin, ne zaman ve nasıl uzlaşma isteyebileceğini bilmek.",
+   "anlatim": [
+    {
+     "b": "Uzlaşma ne işe yarar?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Yükümlü ile idare vergi veya ceza konusunda ayrı düşünüyorsa mahkeme tek yol değildir. Komisyonda konuşup bir tutarda anlaşabilirler. İdare alacağını erken alır, yükümlü davadan kurtulur.",
+      "Yükümlü iki tür gerekçe sunabilir: hükmü yeterince kavrayamama veya yanlış yorumlama; yargı kararları ile idarenin görüşünün farklı olması. Vergi ve ceza ikisi de konu olabilir. Şartlı muafiyet ihlalinde ise uzlaşma para cezaları içindir."
+     ],
+     "ornek": "Eşyanın tarife pozisyonu yanlış yorumlanmış, ek vergi ve ceza tebliğ edilmiş. Yükümlü, yanlış yorumu ileri sürerek ikisi için de uzlaşma isteyebilir."
+    },
+    {
+     "b": "Masaya gelemeyen alacaklar",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Kaçakçılık suçuyla ilgili alacakta pazarlık yapılmaz. Bunun için kesinleşmiş mahkeme kararı beklenmez; fezleke düzenlenmesi ya da adli makama bildirim bile ilişkiyi kurar.",
+      "Tahsilat aşamasına gelmiş alacak için de geç kalınmıştır. Mülkiyetin kamuya geçirilmesi kararı uzlaşmaya konu olmaz; ama o eşyanın vergi ve para cezası olabilir."
+     ],
+     "ornek": "Eşya için hem mülkiyetin kamuya geçirilmesi kararı hem para cezası var. Kaçakçılık suçu ilişkisi de yoksa ceza masaya gelebilir, mülkiyet kararı gelemez."
+    },
+    {
+     "b": "Tür seçebilirsin, türü bölemezsin",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Tebliğde gümrük vergisi, KDV ve para cezası varsa yükümlü yalnız ceza için başvurabilir. Türler ayrılabilir. Fakat aynı KDV borcunun yarısı uzlaşmaya, yarısı itiraza götürülemez."
+     ],
+     "ornek": "40.000 TL KDV ve 80.000 TL ceza tebliğ edildi. Yalnız 80.000 TL ceza için uzlaşma istenebilir; KDV'nin 10.000 TL'lik bölümü için istenemez."
+    },
+    {
+     "b": "Komisyon",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Bölge müdürlüğünde ve merkezde komisyon vardır. İkisi de başkan dâhil üç üyelidir. Eksik üyeyle toplanamaz ama karar için oy birliği gerekmez: iki oy yeter.",
+      "Üye görevde değilse ona vekâlet eden katılır. Böylece “tamamının katılımı” şartı işi kilitlemez."
+     ],
+     "ornek": "Üç üyeden biri izinli, vekili toplantıya geldi. Oylama 2'ye 1 sonuçlandı. Toplantı ve karar geçerlidir.",
+     "dikkat": "Toplantıda tam katılım, kararda oy çokluğu. İki ölçüyü birbirine karıştırma."
+    },
+    {
+     "b": "On beş gün ve doğru başvuru sahibi",
+     "m": [
+      "10",
+      "11",
+      "12"
+     ],
+     "p": [
+      "Süre, alacağın tebliğinden itibaren on beş gündür ve itiraz süresiyle aynıdır. Başvuru kural olarak internetten yapılır; şifre temin edilemezse form kullanılır. Kâğıt formda evrak kaydı veya taahhütlü postaya verilme günü esas alınır.",
+      "Müşavir özel vekâletnameyle başvurur. Çünkü uzlaşma, dava hakkından vazgeçmeye varabilir; genel yetki yetmez. Vergiden müşterek ve müteselsil sorumluysa kendi adına da başvurabilir."
+     ],
+     "ornek": "Karar 1 Haziran'da tebliğ edildi. Son gün 16 Haziran'dır. 15 Haziran'da taahhütlü postaya verilen form, idareye 19 Haziran'da ulaşsa bile süresindedir."
+    },
+    {
+     "b": "Süre durur, sonra kaldığı yerden yürür",
+     "m": [
+      "14"
+     ],
+     "p": [
+      "Başvuru yapılınca itiraz ve dava süresi durur. Uzlaşma olmazsa süre yeniden başlamaz, kalan günler işler. Kalan gün beşten azsa yükümlü hazırlanabilsin diye beşe tamamlanır.",
+      "Yükümlü davetiye tebliğ edilmeden önce vazgeçebilir. Ama vazgeçtiği alacak için ikinci kez uzlaşma isteyemez."
+     ],
+     "ornek": "Tebliğ 1 Haziran, başvuru 12 Haziran. On bir gün kullanılmış, dört gün kalmıştır. Uzlaşma olmazsa kalan süre beş gün olarak uygulanır."
+    },
+    {
+     "b": "Eksik başvuru, itiraz ve teminat",
+     "m": [
+      "13",
+      "25",
+      "26"
+     ],
+     "p": [
+      "Eksiklik giderilebiliyorsa başvuru süresinin sonuna kadar tamamlanır. O süre dolmuşsa üç iş günü verilir. Tamamlanmazsa istek reddedilir; ret işlemine karşı itiraz ve yargı yolu vardır.",
+      "İtiraz ve uzlaşma aynı anda yürümez. Önce itiraz eden kişi, itiraz sonuçlanmamışsa ve on beş gün geçmemişse uzlaşma isteyebilir. Gümrüklü sahadaki eşya için ayrıca istenirse teminatla teslim mümkündür."
+     ],
+     "ornek": "İtiraz 4. günde yapıldı, 10. günde henüz cevap yok. Yükümlü uzlaşma isteyebilir. 18. günde istemesi ise süreyi aşar."
+    }
+   ],
+   "temel": [
+    "Gümrük ek vergi ya da ceza çıkarınca yükümlü mahkemeye gitmeden konuşup anlaşmak isteyebilir. Buna uzlaşma denir.",
+    "Bunun için on beş günü vardır.",
+    "Kaçakçılık suçu varsa masaya oturulmaz."
+   ],
+   "sinav": [
+    "Kapsam: ek tahakkukla tebliğ edilen gümrük vergileri ve öngörülen cezalar (m.4).",
+    "Gerekçeler: hükme yeterince nüfuz edememe veya yanlış yorum; yargı kararı ile idare arasında görüş farkı (m.4).",
+    "Konu olamaz: tahsilat aşamasındaki alacak, 5607 m.3 kapsamındaki suçla ilgili alacak, mülkiyetin kamuya geçirilmesi kararı (m.6).",
+    "Komisyon üç üyelidir, tamamı katılır, oy çokluğuyla karar verir (m.7).",
+    "Süre: tebliğden itibaren on beş gün (m.11).",
+    "Gümrük müşaviri özel vekâletnameyle başvurabilir (m.12).",
+    "Başvuru itiraz ve dava süresini durdurur; kalan süre beş günden azsa beş güne tamamlanır (m.14).",
+    "İtiraz ve uzlaşma hakkı aynı anda kullanılamaz (m.25)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Şartlı muafiyet ihlalinden doğan alacakta uzlaşma konusu para cezalarıdır."
+    },
+    {
+     "m": "6",
+     "p": "Aynı tür verginin bir kısmı için uzlaşma istenemez; ama tebliğ edilen alacaklardan türü farklı olanlar seçilebilir."
+    },
+    {
+     "m": "13",
+     "p": "Giderilebilir eksiklikte başvuru süresi bittiyse üç iş günü ek süre verilir. Ret işlemi itiraz ve yargı yoluna açıktır."
+    },
+    {
+     "m": "26",
+     "p": "Gümrüklü sahadaki eşya, ayrıca istenirse teminatla teslim edilebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İtiraz ve uzlaşma",
+     "basliklar": [
+      "Ölçüt",
+      "İtiraz",
+      "Uzlaşma"
+     ],
+     "satirlar": [
+      [
+       "Dayanak",
+       "4458 m.242",
+       "4458 m.244"
+      ],
+      [
+       "Süre",
+       "15 gün",
+       "15 gün"
+      ],
+      [
+       "Birlikte",
+       "Kullanılamaz",
+       "Kullanılamaz"
+      ],
+      [
+       "Madde",
+       "25",
+       "11, 25"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "3",
+     "alinti": "alacağın tahsilat aşamasına geldiği durumlarda",
+     "anlam": "Geç kalınan hâl."
+    },
+    {
+     "m": "7",
+     "f": "4",
+     "alinti": "üyelerinin tamamının katılımıyla toplanır ve oy çokluğuyla karar alır",
+     "anlam": "Toplantı ve karar."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "onbeş günlük itiraz süresi içinde yapılır",
+     "anlam": "Başvuru süresi."
+    },
+    {
+     "m": "14",
+     "f": "1",
+     "alinti": "itiraz veya dava açma süresi durur",
+     "anlam": "Başvurunun etkisi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "uzlasma-basvuru-k1",
+     "deste": "sure",
+     "on": "Uzlaşma başvuru süresi?",
+     "arka": "15 gün",
+     "m": "11"
+    },
+    {
+     "id": "uzlasma-basvuru-k2",
+     "deste": "sayi",
+     "on": "Uzlaşma komisyonu kaç üyeli?",
+     "arka": "3 (başkan dâhil)",
+     "m": "7"
+    },
+    {
+     "id": "uzlasma-basvuru-k3",
+     "deste": "sure",
+     "on": "Giderilebilir eksiklikte ek süre?",
+     "arka": "3 iş günü",
+     "m": "13"
+    },
+    {
+     "id": "uzlasma-basvuru-k4",
+     "deste": "sure",
+     "on": "Kalan dava süresi en az kaç güne tamamlanır?",
+     "arka": "5 gün",
+     "m": "14"
+    },
+    {
+     "id": "uzlasma-basvuru-k5",
+     "deste": "kavram",
+     "on": "Hangi suçla ilgili alacak uzlaşmaya konu olmaz?",
+     "arka": "5607 m.3’teki kaçakçılık suçları",
+     "m": "6"
+    },
+    {
+     "id": "uzlasma-basvuru-k6",
+     "deste": "kavram",
+     "on": "Gümrük müşaviri neyle başvurur?",
+     "arka": "Özel vekâletnameyle",
+     "m": "12"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Uzlaşma istenebilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Alacak 5607 m.3 suçlarıyla ilgili mi?",
+      "secenek": [
+       [
+        "Evet",
+        "x"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Alacak tahsilat aşamasına geldi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Tebliğden sonra 15 gün geçti mi?",
+      "secenek": [
+       [
+        "Geçmedi",
+        "z"
+       ],
+       [
+        "Geçti",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Uzlaşma istenemez.",
+      "m": "6"
+     },
+     "y": {
+      "sonuc": "Uzlaşmaya konu edilemez.",
+      "m": "6"
+     },
+     "z": {
+      "sonuc": "Başvurulabilir; itiraz ve dava süresi durur.",
+      "m": "14"
+     },
+     "w": {
+      "sonuc": "Başvuru süresi kaçmıştır.",
+      "m": "11"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "15-3-5: on beş gün başvuru, üç iş günü tamamlama, en az beş gün dava için."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Uzlaşma masası üç sandalyelidir ve hiçbiri boş kalamaz."
+    }
+   ],
+   "tuzak": [
+    "Süre durur, baştan başlamaz.",
+    "Komisyon eksik üyeyle toplanamaz.",
+    "Müşavirin genel vekâletnamesi yetmez, özel vekâletname gerekir."
+   ]
+  },
+  {
+   "id": "gorusme",
+   "ad": "Görüşme, tutanak ve sonuç",
+   "dk": 30,
+   "maddeler": [
+    "15",
+    "16",
+    "17",
+    "18",
+    "21",
+    "22",
+    "23",
+    "24"
+   ],
+   "amac": "Görüşmenin nasıl yapıldığını, tutanağın gücünü ve anlaşma olmazsa ne olacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "Davetiye ve masadaki kişiler",
+     "m": [
+      "15",
+      "16"
+     ],
+     "p": [
+      "Davetiye en az beş gün önceden tebliğ edilir; hazırlanma süresi verilir. Yükümlü isterse kendi yararına olan bu süreden vazgeçip daha erken bir gün seçebilir.",
+      "Yükümlü tarafından en çok üç kişi katılır; yükümlü de bu sayının içindedir. Yükümlü gelmezse temsilcisi ya da özel yetkili müşavir adına görüşüp imza atabilir."
+     ],
+     "ornek": "Yükümlü yanında avukatı, müşaviri ve muhasebecisiyle geldi. Dört kişi olur; birinin dışarıda kalması gerekir."
+    },
+    {
+     "b": "Erteleme kimden kaynaklanıyor?",
+     "m": [
+      "17",
+      "18"
+     ],
+     "p": [
+      "Komisyon toplanamıyorsa yeni gün belirleyip bildirir. Yükümlü gelemeyecekse makul gerekçeyi toplantı başlamadan bildirmelidir ve bunu bir kez yapabilir. İnceleme gerekiyorsa görüşme başka gün sürebilir.",
+      "İşin kural olarak kırk beş günde bitmesi beklenir. Süre, dilekçe komisyon kaydına girince başlar; daha ayrıntılı inceleme gerekiyorsa aşılabilir."
+     ],
+     "ornek": "Yükümlü toplantıdan iki gün sonra “hastaydım” dedi. Bildirim başlamadan önce yapılmadığı için bu, erteleme koşulunu karşılamaz."
+    },
+    {
+     "b": "Üç sonuç: vaki oldu, vaki olmadı, temin edilemedi",
+     "m": [
+      "16",
+      "22"
+     ],
+     "p": [
+      "Anlaşma sağlanırsa uzlaşma vaki olur. Görüşme yapıldı ama tutarda birleşilemediyse vaki olmamıştır. Yükümlü davete gelmedi ya da tutanağı imzalamadıysa uzlaşma temin edilememiştir.",
+      "Vaki olmayınca komisyonun son teklifi tutanağa yazılır. Yükümlü süresi içinde dilekçeyle bu teklifi kabul ederse o gün uzlaşma sağlanmış sayılır. Yani görüşmeden çıkmak her zaman kapının kapanması değildir."
+     ],
+     "ornek": "Komisyon 60.000 TL teklif etti, yükümlü kabul etmedi. İki gün sonra, itiraz süresi dolmadan, dilekçeyle kabul ettiğini bildirdi. Uzlaşma o tarihte gerçekleşmiş olur.",
+     "dikkat": "Son teklifi sonradan kabul etmek ikinci bir uzlaşma başvurusu değildir. Yeni başvuru ise yasaktır."
+    },
+    {
+     "b": "İmzadan sonra geri dönüş yok",
+     "m": [
+      "21"
+     ],
+     "p": [
+      "Tutanak iki tarafı da bağlar. Yükümlü dava açamaz, idare de “fazla indirim yaptık” diyerek mahkemeye gidemez. Şikâyet, itiraz ve geri verme talebi de kapanır. Vergi ve ceza anlaşılan tutara göre düzeltilir.",
+      "Komisyon çalışması gizlidir. Taraflar bu güvenle açık konuşabilir."
+     ],
+     "ornek": "100.000 TL ceza 40.000 TL'de uzlaştı. Bir ay sonra benzer davayı kazanan başka firmayı duyan yükümlü, bu ceza için artık dava açamaz."
+    },
+    {
+     "b": "İndirim üstüne indirim olmaz",
+     "m": [
+      "23"
+     ],
+     "p": [
+      "Kabahatler Kanunu idari para cezasını erken ödeyene peşin ödeme indirimi tanır. Uzlaşılan ceza zaten komisyonda belirlenmiştir. Bu nedenle ikinci indirim yapılmaz."
+     ],
+     "ornek": "40.000 TL'de uzlaşılan cezayı ertesi gün ödeyen yükümlü 30.000 TL yatırıp işi kapatamaz; 40.000 TL ödemelidir."
+    },
+    {
+     "b": "Ödeme ve gecikme faizi",
+     "m": [
+      "24"
+     ],
+     "p": [
+      "Ödeme süresi uzlaşma tutanağının tebliğinden itibaren bir aydır. Vergide ayrıca zamanın karşılığı vardır: yükümlülüğün başladığı günden tutanağın imzalandığı güne kadar gecikme faizi hesaplanır.",
+      "Faizin matrahı ilk istenen vergi değil, uzlaşılan vergidir. Oran olarak 6183 sayılı Kanun'daki gecikme zammı oranı kullanılır."
+     ],
+     "ornek": "İlk vergi 90.000 TL, uzlaşılan vergi 70.000 TL. Dönemin toplam faiz oranı yüzde 10 kabul edilirse faiz 7.000 TL'dir, 9.000 TL değil."
+    },
+    {
+     "b": "Anlaşma olmazsa hangi yol?",
+     "m": [
+      "22"
+     ],
+     "p": [
+      "Yükümlü duran süresinin kalan kısmında itiraz ve dava yoluna gider. Aynı alacak için yeniden uzlaşma isteyemez. Böylece uzlaşma, süre kazanma aracına dönüşmez."
+     ],
+     "ornek": "Tebliğden sonra beş gün kullanılmıştı. Uzlaşma olmadı. Yükümlünün kalan on günü işlemeye devam eder."
+    }
+   ],
+   "temel": [
+    "Komisyon yükümlüyü yazıyla çağırır. En az beş gün önceden haber verir.",
+    "Anlaşırlarsa tutanak tutulur ve iş biter. Artık dava açılamaz.",
+    "Anlaşamazlarsa yükümlü itiraz edebilir ya da dava yoluna gider ama ikinci kez uzlaşma isteyemez."
+   ],
+   "sinav": [
+    "Davetiye en az beş gün önceden tebliğ edilir; yükümlü isterse daha erken gün seçilir (m.16).",
+    "Görüşmeye yükümlü dâhil en çok üç kişi katılır (m.15).",
+    "Tutanak üç nüshadır (m.16).",
+    "Erteleme: makul gerekçeyle, toplantıdan önce bildirerek, bir defa (m.17).",
+    "Talep kural olarak azami 45 günde sonuçlandırılır (m.18).",
+    "Tutanak kesindir; dava, şikâyet, itiraz yoktur (m.21).",
+    "Uzlaşılan cezada peşin ödeme indirimi uygulanmaz (m.23).",
+    "Ödeme: tutanağın tebliğinden itibaren bir ay (m.24)."
+   ],
+   "analiz": [
+    {
+     "m": "16",
+     "p": "Davetiye e-postayla da gönderilebilir. Anlaşma sağlanamazsa da üç nüsha tutanak düzenlenir."
+    },
+    {
+     "m": "21",
+     "p": "Kesinlik idareyi de bağlar: idare de dava açamaz. Komisyon çalışmaları gizlidir."
+    },
+    {
+     "m": "22",
+     "p": "Uzlaşma olmazsa itiraz ve dava yolu açıktır; aynı alacak için yeniden uzlaşma istenemez."
+    },
+    {
+     "m": "24",
+     "p": "Uzlaşılan vergiye, yükümlülüğün başlangıcından tutanağın imzasına kadar gecikme faizi uygulanır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Uzlaşma oldu ve olmadı",
+     "basliklar": [
+      "Ölçüt",
+      "Uzlaşma oldu",
+      "Uzlaşma olmadı"
+     ],
+     "satirlar": [
+      [
+       "Dava",
+       "Açılamaz",
+       "Açılabilir"
+      ],
+      [
+       "Yeniden uzlaşma",
+       "Gerek kalmaz",
+       "İstenemez"
+      ],
+      [
+       "Ödeme",
+       "Bir ay içinde",
+       "Genel hükümlere göre"
+      ],
+      [
+       "Madde",
+       "21, 24",
+       "22"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "16",
+     "f": "1",
+     "alinti": "en az beş gün önceden",
+     "anlam": "Davetiyenin süresi."
+    },
+    {
+     "m": "15",
+     "f": "3",
+     "alinti": "yükümlü dâhil, katılacak kişi sayısı üçü geçemez",
+     "anlam": "Katılım sınırı."
+    },
+    {
+     "m": "21",
+     "f": "4",
+     "alinti": "Uzlaşma komisyonu çalışmaları gizlidir",
+     "anlam": "Gizlilik."
+    },
+    {
+     "m": "22",
+     "f": "3",
+     "alinti": "aynı alacaklar için yeniden uzlaşma talebinde bulunulamaz",
+     "anlam": "Tek hak."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "uzlasma-gorusme-k1",
+     "deste": "sure",
+     "on": "Davetiye en az kaç gün önce?",
+     "arka": "5 gün",
+     "m": "16"
+    },
+    {
+     "id": "uzlasma-gorusme-k2",
+     "deste": "sayi",
+     "on": "Görüşmeye en çok kaç kişi katılır?",
+     "arka": "3 (yükümlü dâhil)",
+     "m": "15"
+    },
+    {
+     "id": "uzlasma-gorusme-k3",
+     "deste": "sayi",
+     "on": "Uzlaşma tutanağı kaç nüsha?",
+     "arka": "3",
+     "m": "16"
+    },
+    {
+     "id": "uzlasma-gorusme-k4",
+     "deste": "sayi",
+     "on": "Yükümlünün isteğiyle kaç erteleme?",
+     "arka": "1",
+     "m": "17"
+    },
+    {
+     "id": "uzlasma-gorusme-k5",
+     "deste": "sure",
+     "on": "Talep azami kaç günde sonuçlanır?",
+     "arka": "45 gün",
+     "m": "18"
+    },
+    {
+     "id": "uzlasma-gorusme-k6",
+     "deste": "sure",
+     "on": "Uzlaşılan tutar ne zaman ödenir?",
+     "arka": "Tebliğden itibaren 1 ay",
+     "m": "24"
+    },
+    {
+     "id": "uzlasma-gorusme-k7",
+     "deste": "kavram",
+     "on": "Uzlaşılan cezada peşin ödeme indirimi var mı?",
+     "arka": "Yok",
+     "m": "23"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Davetiyeden ödemeye",
+    "adimlar": [
+     {
+      "ad": "Davetiye",
+      "sure": "5 gün önce",
+      "ayrinti": "Yazıyla veya elektronik yolla tebliğ edilir (m.16)."
+     },
+     {
+      "ad": "Görüşme",
+      "sure": "",
+      "ayrinti": "Yükümlü dâhil en çok üç kişi (m.15)."
+     },
+     {
+      "ad": "Tutanak",
+      "sure": "3 nüsha",
+      "ayrinti": "İmzalanır ve hemen tebliğ edilir (m.16)."
+     },
+     {
+      "ad": "Ödeme",
+      "sure": "1 ay",
+      "ayrinti": "Tutanağın tebliğinden itibaren (m.24)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "5-3-3-45: beş gün önce davet, üç kişi, üç nüsha, kırk beş günde sonuç."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "El sıkışıldıysa mahkeme kapısı kapanır."
+    }
+   ],
+   "tuzak": [
+    "Uzlaşan yükümlü ayrıca peşin ödeme indirimi alamaz.",
+    "Tutanak idareyi de bağlar.",
+    "Uzlaşma olmazsa ikinci başvuru yapılamaz ama itiraz yolu açıktır."
+   ]
+  }
+ ]
+}

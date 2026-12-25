@@ -1,0 +1,894 @@
+{
+ "id": "kambiyo",
+ "ad": "1567 sayılı Türk Parasının Kıymetini Koruma Hakkında Kanun ve 32 sayılı Karar",
+ "kisa": "Kambiyo Mevzuatı",
+ "belge": "1.3.1567",
+ "aciklama": "1567 sayılı Kanun, 32 sayılı Karar ve ihracat bedellerinin yurda getirilmesi.",
+ "konular": [
+  {
+   "id": "kanun",
+   "ad": "1567 sayılı Kanun: yetki, izin ve cezalar",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ],
+   "amac": "Kambiyo mevzuatının dayandığı kanunu, izne bağlı işleri ve idari para cezalarının nasıl hesaplandığını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Kısa kanun, geniş yetki",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Döviz piyasası hızlı değişir. Bu yüzden Kanun ayrıntı yazmaz; döviz, kıymetli maden ve değerli kâğıtların alım satımını ve sınırdan geçişini düzenleme yetkisini Cumhurbaşkanına verir.",
+      "Bu yetkinin en bilinen ürünü 32 sayılı Karar’dır. Karara uymamak, bu Kanuna uymamak sayılır."
+     ]
+    },
+    {
+     "b": "İzinle yapılan işler",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Dört iş Hazine ve Maliye Bakanlığının iznine bağlıdır: ticari amaçla döviz alıp satmak, Borsa İstanbul Kıymetli Madenler Piyasasında üye olmak, kıymetli maden rafinajı yapmak ve elmasla ilgili Kimberley Süreci kapsamında çalışmak.",
+      "İzin alan anonim şirketler özel kanuna tabi şirket sayılır ve yalnız izin verilen konularda çalışabilir."
+     ],
+     "ornek": "Bir kuyumcu izin almadan dükkânında müşterilere avro alıp satıyor. Bu, yetkisiz faaliyettir: para cezası uygulanır ve iş yerindeki bütün faaliyet bir ay durdurulur."
+    },
+    {
+     "b": "Sınırdan izinsiz geçirme",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Kanun kapsamındaki kıymet izinsiz geçirilmişse önce 5607 sayılı Kanuna bakılır. Fiil orada suç veya kabahat değilse 1567’nin cezası uygulanır: rayiç bedelin yarısından iki katına kadar.",
+      "Fiil teşebbüs aşamasında kalmışsa ceza yarı oranında indirilir."
+     ],
+     "ornek": "Rayiç bedel 200.000 TL ise ceza 100.000 TL ile 400.000 TL arasında belirlenir. Teşebbüste bulunan ceza yarıya iner."
+    },
+    {
+     "b": "Yurda gelmeyen alacak",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Mal, hizmet veya sermaye ihraç eden kişi alacağını belirlenen sürede getirmezse rayiç bedelin yüzde beşi kadar ceza alır.",
+      "Kanun sonradan getireni ödüllendirir: ceza kararı kesinleşene kadar para gelirse daha hafif olan birinci fıkra cezası verilir ve bu ceza paranın yüzde iki buçuğunu geçemez."
+     ],
+     "ornek": "Yurda getirilmesi gereken tutar 1.000.000 TL olsun. Hiç gelmezse ceza 50.000 TL’dir. Karar kesinleşmeden gelirse ceza en çok 25.000 TL olabilir."
+    },
+    {
+     "b": "Kim karar verir, nasıl hesaplanır?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Ceza kararı Cumhuriyet savcısınındır. Yabancı para söz konusuysa fiilin işlendiği gündeki Merkez Bankası döviz satış kuru kullanılır.",
+      "Aynı kabahat, kararın kesinleşmesini izleyen beş yıl içinde yinelenirse ceza iki kat uygulanır. Fiil bir tüzel kişinin yararına işlenmişse ona da aynı miktarda ceza verilir."
+     ],
+     "dikkat": "Yetkisiz faaliyette tekerrürün kuralı ayrıdır: ceza iki kat değil, üst sınırdan uygulanır."
+    }
+   ],
+   "temel": [
+    "Kambiyo, dövizle ve para hareketleriyle ilgili işlerin genel adıdır.",
+    "1567 sayılı Kanun kısa bir çerçeve kanundur; ayrıntıyı Cumhurbaşkanı kararıyla düzenletir.",
+    "Kurallara uymayana kural olarak idari para cezası verilir."
+   ],
+   "sinav": [
+    "Paranın kıymetini koruyacak kararları almaya Cumhurbaşkanı yetkilidir (m.1).",
+    "Ticari amaçla döviz alım satımı için Hazine ve Maliye Bakanlığından izin zorunludur (m.4).",
+    "İdari para cezasına Cumhuriyet savcısı karar verir (m.3).",
+    "İhracat gibi alacağını süresinde yurda getirmeyene, rayiç bedelin yüzde beşi kadar ceza verilir (m.3).",
+    "Tekerrür için bakılan süre, kararın kesinleşmesini izleyen beş yıldır (m.3)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "İzinsiz çıkarma veya sokmada bu Kanunun cezası, fiil 5607 sayılı Kanuna göre suç veya kabahat değilse uygulanır."
+    },
+    {
+     "m": "3",
+     "p": "Karar kesinleşmeden alacak yurda getirilirse ceza düşer; bu durumda verilecek ceza paranın yüzde iki buçuğunu geçemez."
+    },
+    {
+     "m": "3",
+     "p": "Teşebbüs hâlinde yarı indirim iki fiilde açıkça yazılıdır: izinsiz kıymet geçirme ve muvazaalı işlem."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Fiil ve ceza ölçüsü",
+     "basliklar": [
+      "Fiil",
+      "Ceza"
+     ],
+     "satirlar": [
+      [
+       "İzinsiz yurda sokma veya çıkarma",
+       "Rayiç bedelin yarısından iki katına kadar"
+      ],
+      [
+       "Alacağı süresinde getirmeme",
+       "Rayiç bedelin yüzde beşi"
+      ],
+      [
+       "Alacağı karar kesinleşmeden getirme",
+       "Yurda getirilecek paranın en çok yüzde iki buçuğu"
+      ],
+      [
+       "Döviz kaçırma kastıyla muvazaa",
+       "Rayiç bedel kadar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "kararlar ittihazına Cumhurbaşkanı salahiyetlidir",
+     "anlam": "Yetki kimde?"
+    },
+    {
+     "m": "3",
+     "f": "2",
+     "alinti": "eşya ve kıymetlerin rayiç bedelinin yarısından iki katına kadar idari para cezası",
+     "anlam": "İzinsiz geçirme."
+    },
+    {
+     "m": "3",
+     "f": "3",
+     "alinti": "rayiç bedelinin yüzde beşi kadar idarî para cezasıyla",
+     "anlam": "Getirilmeyen alacak."
+    },
+    {
+     "m": "3",
+     "f": "10",
+     "alinti": "idarî para cezasına karar vermeye Cumhuriyet savcısı yetkilidir",
+     "anlam": "Kararı kim verir?"
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kambiyo-kanun-k1",
+     "deste": "makam",
+     "on": "Kambiyo kararlarını kim alır?",
+     "arka": "Cumhurbaşkanı",
+     "m": "1"
+    },
+    {
+     "id": "kambiyo-kanun-k2",
+     "deste": "makam",
+     "on": "Döviz alım satım izni nereden?",
+     "arka": "Hazine ve Maliye Bakanlığı",
+     "m": "4"
+    },
+    {
+     "id": "kambiyo-kanun-k3",
+     "deste": "makam",
+     "on": "Para cezasına kim karar verir?",
+     "arka": "Cumhuriyet savcısı",
+     "m": "3"
+    },
+    {
+     "id": "kambiyo-kanun-k4",
+     "deste": "oran",
+     "on": "Süresinde getirilmeyen alacakta ceza?",
+     "arka": "Rayiç bedelin %5’i",
+     "m": "3"
+    },
+    {
+     "id": "kambiyo-kanun-k5",
+     "deste": "oran",
+     "on": "Karar kesinleşmeden getirene üst sınır?",
+     "arka": "%2,5",
+     "m": "3"
+    },
+    {
+     "id": "kambiyo-kanun-k6",
+     "deste": "sure",
+     "on": "Tekerrürde bakılan süre?",
+     "arka": "5 yıl",
+     "m": "3"
+    },
+    {
+     "id": "kambiyo-kanun-k7",
+     "deste": "kavram",
+     "on": "Hangi döviz kuru esas alınır?",
+     "arka": "Merkez Bankası döviz satış kuru",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi ceza ölçüsü?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Kıymet izinsiz olarak sınırdan mı geçirildi?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Fiil 5607 sayılı Kanuna göre suç veya kabahat mi?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Döviz kaçırmak için muvazaalı işlem mi yapıldı?",
+      "secenek": [
+       [
+        "Evet",
+        "m"
+       ],
+       [
+        "Hayır",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "İhracat veya hizmet alacağı süresinde gelmedi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "p"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "k": {
+      "sonuc": "5607 sayılı Kanun uygulanır.",
+      "m": "3"
+     },
+     "y": {
+      "sonuc": "Rayiç bedelin yarısından iki katına kadar ceza.",
+      "m": "3"
+     },
+     "m": {
+      "sonuc": "Rayiç bedel kadar ceza.",
+      "m": "3"
+     },
+     "p": {
+      "sonuc": "Rayiç bedelin yüzde beşi kadar ceza.",
+      "m": "3"
+     },
+     "g": {
+      "sonuc": "Fiile uyan öbür fıkralara bakılır.",
+      "m": "3"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "Getirmeyen 5, sonradan getiren en çok 2,5: yarısı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Muvazaa: kaçırdığın kadar ödersin."
+    }
+   ],
+   "tuzak": [
+    "Cezaya gümrük müdürü veya vergi dairesi değil, Cumhuriyet savcısı karar verir.",
+    "İzin, ihracatçının dövizini bankaya satması için değil, ticari amaçla döviz alıp satmak için gerekir."
+   ]
+  },
+  {
+   "id": "karar",
+   "ad": "32 sayılı Karar: para, döviz ve altın",
+   "dk": 30,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "13",
+    "20"
+   ],
+   "amac": "Türk parası, döviz ve kıymetli madenin sınırdan geçişinde neyin serbest, neyin sınırlı olduğunu öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Üç kavram",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Türk parası: Türkiye’de geçerli olan ya da değiştirme süresi dolmamış para. Efektif: banknot hâlindeki yabancı para. Döviz: efektif dâhil, yabancı parayla ödemeyi sağlayan her araç.",
+      "Kişiler de ikiye ayrılır: Türkiye’de yerleşik ve dışarıda yerleşik. Yurt dışında çalışan Türk vatandaşları, Türkiye’de kanuni yerleşim yeri varsa yerleşik sayılır."
+     ],
+     "ornek": "Bankadaki dolar hesabı dövizdir ama efektif değildir. Cüzdandaki 50 dolarlık banknot hem efektif hem dövizdir."
+    },
+    {
+     "b": "Para sınırdan geçerken",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "Kural serbestliktir. Türk parası da döviz de girer ve çıkar. Fazla nakdin çıkışı ise izlenir: 10.000 avro veya eşitini aşan efektif, Bakanlığın belirlediği esaslara göre çıkarılır. Türk parası için de Kararda ayrı bir tutar vardır.",
+      "Yolcu gümrüğün sorusuna doğru cevap vermek zorundadır. Bu yükümlülük 5549 sayılı Kanun m.16’dadır."
+     ],
+     "ornek": "Bir yolcu 8.000 avro banknotla çıkıyor: sınır aşılmamıştır. 12.000 avroyla çıkıyorsa Bakanlığın esasları uygulanır.",
+     "dikkat": "Sınırı aşmak paranın yasak olduğu anlamına gelmez."
+    },
+    {
+     "b": "Banka yoluyla transfer",
+     "m": [
+      "4",
+      "9",
+      "13"
+     ],
+     "p": [
+      "Yurt dışına döviz göndermek serbesttir ve bankalar aracılığıyla yapılır. İthalat, ihracat ve görünmeyen işlemler dışındaki büyük transferleri banka 30 gün içinde bildirir.",
+      "İthalat bedelini de bankalar transfer eder. Yurt dışında şirket kurmak için gönderilen nakdî sermaye bankadan, makine gibi ayni sermaye gümrük mevzuatına göre çıkar."
+     ]
+    },
+    {
+     "b": "Altın neden farklı?",
+     "m": [
+      "2",
+      "7"
+     ],
+     "p": [
+      "Kıymetli madenler altın, gümüş, platin ve paladyumdur. Bilezik gibi işlenmiş altının ithali Dış Ticaret Rejimi içinde serbesttir.",
+      "Külçe gibi işlenmemiş maden ise para gibidir. İthalini yalnız Merkez Bankası ve kıymetli madenler aracı kuruluşları yapar. Aracı kuruluş ithal ettiği madeni üç iş günü içinde Borsa İstanbul’a teslim eder."
+     ],
+     "ornek": "Bir firma dâhilde işleme izniyle hurda altın (standart dışı işlenmemiş) getirmek istiyor. Bu, istisnadır; ithali serbesttir."
+    },
+    {
+     "b": "Bakanlığın yetkisi",
+     "m": [
+      "1",
+      "8",
+      "20"
+     ],
+     "p": [
+      "Kararı Hazine ve Maliye Bakanlığı uygular. Tutarları değiştirebilir, süreleri uzatabilir, ihracat bedelinin yurda getirilmesi için düzenleme yapabilir.",
+      "Bu yüzden Karardaki bir tutarı kullanmadan önce güncel metne bakılmalıdır."
+     ]
+    }
+   ],
+   "temel": [
+    "Bugünkü düzende kural serbestliktir: para ve döviz girip çıkabilir.",
+    "Yurt dışına çıkışta belirli tutarın üzeri için özel usul vardır.",
+    "İşlenmemiş altının ithali ise herkese açık değildir."
+   ],
+   "sinav": [
+    "Türk parasının yurttan ihracı ve yurda ithali serbesttir (m.3).",
+    "Yurda döviz ithali ve yurttan döviz ihracı serbesttir (m.4).",
+    "10.000 avro veya eşitini aşan efektif, Bakanlığın belirlediği esaslarla yurt dışına çıkarılır (m.4).",
+    "Efektif, banknot hâlindeki yabancı paradır; döviz daha geniş bir kavramdır (m.2).",
+    "İşlenmemiş kıymetli madeni yalnız Merkez Bankası ve kıymetli madenler aracı kuruluşları ithal eder (m.7).",
+    "İthalat için döviz ve Türk lirası transferini bankalar yapar (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Her efektif dövizdir, ama her döviz efektif değildir. Çek, havale ve hesap da döviz sayılır."
+    },
+    {
+     "m": "4",
+     "p": "Sınır, efektifin çıkışındadır. Banka transferi serbesttir; belirli tutarın üstünü banka bildirir."
+    },
+    {
+     "m": "7",
+     "p": "Dâhilde işleme kapsamında standart dışı işlenmemiş madenin ithali serbesttir."
+    },
+    {
+     "m": "1",
+     "p": "Karara aykırılık, 1567 sayılı Kanuna aykırılık sayılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Efektif ve döviz",
+     "basliklar": [
+      "Konu",
+      "Efektif",
+      "Döviz"
+     ],
+     "satirlar": [
+      [
+       "Nedir?",
+       "Yabancı banknot",
+       "Yabancı parayla ödemeyi sağlayan her araç"
+      ],
+      [
+       "Örnek",
+       "Cüzdandaki 100 avro",
+       "Banknot, hesap, çek, havale"
+      ],
+      [
+       "Kapsam",
+       "Dar",
+       "Geniş; efektifi de içerir"
+      ]
+     ]
+    },
+    {
+     "ad": "Altın ve benzeri madenler",
+     "basliklar": [
+      "Durum",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "İşlenmiş altın ithali",
+       "Dış Ticaret Rejimi içinde serbest"
+      ],
+      [
+       "İşlenmemiş altın ithali",
+       "Merkez Bankası ve aracı kuruluşlar"
+      ],
+      [
+       "Borsaya teslim",
+       "3 iş günü içinde"
+      ],
+      [
+       "Standart işlenmemiş altın",
+       "En az 995/1000 saflık"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "a",
+     "alinti": "Yurda döviz ithali ve yurttan döviz ihracı serbesttir",
+     "anlam": "Genel kural."
+    },
+    {
+     "m": "4",
+     "f": "f",
+     "alinti": "10.000 Avro veya eşitini aşan efektifin yurt dışına çıkarılması Bakanlıkça belirlenecek esaslar dahilinde yapılır",
+     "anlam": "Çıkışta sınır."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "üç iş günü içinde Borsa İstanbul A.Ş.’ye teslim etmek zorundadır",
+     "anlam": "Altının teslimi."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "yurt dışına döviz ve Türk Lirası transferi bankalarca yapılır",
+     "anlam": "İthalat bedeli."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kambiyo-karar-k1",
+     "deste": "kavram",
+     "on": "Efektif nedir?",
+     "arka": "Banknot hâlindeki yabancı para",
+     "m": "2"
+    },
+    {
+     "id": "kambiyo-karar-k2",
+     "deste": "kavram",
+     "on": "Yurda döviz sokmak serbest mi?",
+     "arka": "Evet",
+     "m": "4"
+    },
+    {
+     "id": "kambiyo-karar-k3",
+     "deste": "sayi",
+     "on": "Çıkışta özel esasa bağlı efektif sınırı?",
+     "arka": "10.000 avro veya eşiti",
+     "m": "4"
+    },
+    {
+     "id": "kambiyo-karar-k4",
+     "deste": "oran",
+     "on": "Standart işlenmemiş altının en az saflığı?",
+     "arka": "995/1000",
+     "m": "2"
+    },
+    {
+     "id": "kambiyo-karar-k5",
+     "deste": "sure",
+     "on": "Aracı kuruluş altını Borsaya ne zaman verir?",
+     "arka": "3 iş günü içinde",
+     "m": "7"
+    },
+    {
+     "id": "kambiyo-karar-k6",
+     "deste": "makam",
+     "on": "İthalat bedelini kim transfer eder?",
+     "arka": "Bankalar",
+     "m": "9"
+    },
+    {
+     "id": "kambiyo-karar-k7",
+     "deste": "sure",
+     "on": "Bankanın büyük transferi bildirme süresi?",
+     "arka": "30 gün",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "32 sayılı Karar bir bakışta",
+    "gruplar": [
+     {
+      "ad": "Türk parası (m.3)",
+      "ogeler": [
+       {
+        "ad": "Giriş ve çıkış",
+        "ayrinti": "Serbest; çıkışta belirli tutarın üstü esasa bağlı."
+       }
+      ]
+     },
+     {
+      "ad": "Döviz (m.4)",
+      "ogeler": [
+       {
+        "ad": "Giriş ve çıkış",
+        "ayrinti": "Serbest."
+       },
+       {
+        "ad": "10.000 avroyu aşan efektif",
+        "ayrinti": "Çıkışta Bakanlığın esasları uygulanır."
+       }
+      ]
+     },
+     {
+      "ad": "Kıymetli maden (m.7)",
+      "ogeler": [
+       {
+        "ad": "İşlenmiş",
+        "ayrinti": "İthali serbest."
+       },
+       {
+        "ad": "İşlenmemiş",
+        "ayrinti": "Merkez Bankası ve aracı kuruluşlar."
+       }
+      ]
+     },
+     {
+      "ad": "Dış ticaret (m.8, 9)",
+      "ogeler": [
+       {
+        "ad": "İhracat bedeli",
+        "ayrinti": "Bakanlık yurda getirme düzeni koyabilir."
+       },
+       {
+        "ad": "İthalat bedeli",
+        "ayrinti": "Bankalarca transfer edilir."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Efektif elde tutulur; döviz hesapta da durur."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Bilezik serbest, külçe aracıyla."
+    }
+   ],
+   "tuzak": [
+    "10.000 avro sınırı girişte değil, yurt dışına çıkarmadadır.",
+    "Sınırı aşmak çıkışı yasaklamaz; belirli esaslara bağlar."
+   ],
+   "belge": "20.5.8914391"
+  },
+  {
+   "id": "bedel",
+   "ad": "İhracat bedelinin yurda getirilmesi",
+   "dk": 30,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "İhracat bedelinin kaç günde geleceğini, gelmezse bankanın ve vergi dairesinin ne yapacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "180 gün kuralı",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "İhracatçı malı gönderir, alıcı öder. Ödeme gelince doğrudan ve gecikmeden, ihracata aracılık eden bankaya aktarılır. En geç tarih fiili ihraçtan sonraki 180. gündür.",
+      "Bedelin beyan edilen para cinsinden gelmesi esastır; farklı bir döviz getirilmesi de mümkündür."
+     ],
+     "ornek": "Fiili ihraç 1 Mart 2026. 180 gün eklenince son gün 28 Ağustos 2026’dır."
+    },
+    {
+     "b": "Gümrük memurunun gördüğü yer",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "İhracatçı parayı yanında banknot olarak da getirebilir. O zaman girişte gümrük idaresine beyan zorunludur. Beyan, paranın o ihracata ait olduğunu göstermenin yoludur."
+     ],
+     "dikkat": "Beyan zorunluluğu burada ihracat bedeli olan efektif içindir."
+    },
+    {
+     "b": "Özel durumlar",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Bazı satışların parası geç gelir. Konsinye malda önce satış beklenir; kesin satıştan sonra 180 gün verilir. Müteahhidin yurt dışına ihracatında süre 365 gündür. Uzun vadeli sözleşmede vade bitince 90 gün vardır.",
+      "Para önceden geldiyse sıra maldadır: peşin döviz karşılığı ihracat 24 ay içinde yapılmalıdır. Yapılmazsa o para kredi (prefinansman) hükümlerine tabi olur."
+     ]
+    },
+    {
+     "b": "Hesap kapanmazsa",
+     "m": [
+      "6",
+      "8"
+     ],
+     "p": [
+      "Sorumlu ihracatçıdır; banka izleyicidir. Süre dolunca banka 5 iş günü içinde vergi dairesine yazar. Vergi dairesi 10 iş günü içinde 90 gün süreli ihtarname gönderir.",
+      "İhracatçı bu sürede hesabı kapatır ya da mücbir sebebini veya haklı durumunu belgeler. Yapmazsa 1567 sayılı Kanun m.3 gündeme gelir."
+     ]
+    },
+    {
+     "b": "Mazeret ve küçük eksikler",
+     "m": [
+      "8",
+      "9",
+      "10"
+     ],
+     "p": [
+      "İflas, grev, savaş, afet, malın kaybı ve dava mücbir sebeptir; ek süre altışar aylık dönemlerle verilir. Daha hafif ama belgelenebilen engeller haklı durumdur; ek süre üçer aylıktır.",
+      "Her küçük eksik için takip yapılmaz. Beyanname başına 30.000 ABD dolarına kadar eksikte banka hesabı doğrudan kapatır."
+     ],
+     "ornek": "Beyanname 80.000 dolar, gelen para 60.000 dolar. Eksik 20.000 dolardır ve 30.000’in altındadır; banka hesabı oranına bakmadan kapatabilir."
+    }
+   ],
+   "temel": [
+    "Mal satıldıysa parası yurda gelmelidir.",
+    "Süre malın fiilen ihraç edildiği günden sayılır.",
+    "Süreyi banka izler, gelmezse vergi dairesine haber verir."
+   ],
+   "sinav": [
+    "Bedelin yurda getirilme süresi fiili ihraçtan itibaren 180 günü geçemez (m.3).",
+    "Efektif olarak yolcuyla getirilen ihracat bedeli gümrüğe beyan edilir (m.3).",
+    "Peşin döviz karşılığı ihracat 24 ay içinde yapılır (m.4).",
+    "Bedelin gelmesinden ihracatçı sorumludur, banka izler (m.6).",
+    "Kapanmayan hesabı banka 5 iş günü içinde vergi dairesine ihbar eder (m.8).",
+    "Vergi dairesi 10 iş günü içinde 90 gün süreli ihtarname gönderir (m.8)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Para gelince bekletilmez; süre 180 gün olsa da ödeme alınınca doğrudan ve gecikmeksizin bankaya getirilir."
+    },
+    {
+     "m": "5",
+     "p": "Sözleşmede 180 günden uzun vade varsa bedel, vade bitiminden sonraki 90 günde gelmelidir."
+    },
+    {
+     "m": "8",
+     "p": "Mücbir sebepte ek süre altışar aylık, haklı durumda üçer aylık dönemlerle verilir."
+    },
+    {
+     "m": "10",
+     "p": "Beyanname başına 30.000 ABD dolarına kadar eksik hesabı banka doğrudan kapatır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İhracat türü",
+      "Bedel ne zaman gelir?"
+     ],
+     "satirlar": [
+      [
+       "Olağan ihracat",
+       "Fiili ihraçtan itibaren 180 gün"
+      ],
+      [
+       "180 günden uzun vadeli sözleşme",
+       "Vade bitiminden itibaren 90 gün"
+      ],
+      [
+       "Müteahhitlerin ihracatı",
+       "365 gün"
+      ],
+      [
+       "Konsinye satış",
+       "Kesin satıştan sonra 180 gün"
+      ],
+      [
+       "Geçici ihraç edilip satılan mal",
+       "Satıştan veya süre bitiminden 90 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Mücbir sebep ve haklı durum",
+     "basliklar": [
+      "Konu",
+      "Mücbir sebep",
+      "Haklı durum"
+     ],
+     "satirlar": [
+      [
+       "Ek süre",
+       "Altışar aylık dönemler",
+       "Üçer aylık devreler"
+      ],
+      [
+       "Vergi dairesinin sınırı",
+       "24 aya kadar",
+       "6 aya kadar"
+      ],
+      [
+       "Sonrası",
+       "Hazine ve Maliye Bakanlığı",
+       "Hazine ve Maliye Bakanlığı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "3",
+     "f": "1",
+     "alinti": "fiili ihraç tarihinden itibaren 180 günü geçemez",
+     "anlam": "Ana süre."
+    },
+    {
+     "m": "3",
+     "f": "4",
+     "alinti": "yolcu beraberinde efektif olarak yurda getirilmesi halinde gümrük idarelerine beyan edilmesi zorunludur",
+     "anlam": "Gümrüğün rolü."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "süresinde kapatılmasından ihracatçılar sorumludur",
+     "anlam": "Sorumlu."
+    },
+    {
+     "m": "8",
+     "f": "4",
+     "alinti": "90 gün süreli ihtarname gönderilir",
+     "anlam": "Son uyarı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kambiyo-bedel-k1",
+     "deste": "sure",
+     "on": "Olağan ihracatta süre?",
+     "arka": "180 gün",
+     "m": "3"
+    },
+    {
+     "id": "kambiyo-bedel-k2",
+     "deste": "sure",
+     "on": "Müteahhit firmanın ihracatında?",
+     "arka": "365 gün",
+     "m": "5"
+    },
+    {
+     "id": "kambiyo-bedel-k3",
+     "deste": "sure",
+     "on": "Peşin dövizle ihracat ne zamana kadar?",
+     "arka": "24 ay",
+     "m": "4"
+    },
+    {
+     "id": "kambiyo-bedel-k4",
+     "deste": "sure",
+     "on": "Bankanın ihbar süresi?",
+     "arka": "5 iş günü",
+     "m": "8"
+    },
+    {
+     "id": "kambiyo-bedel-k5",
+     "deste": "sure",
+     "on": "İhtarnamenin süresi?",
+     "arka": "90 gün",
+     "m": "8"
+    },
+    {
+     "id": "kambiyo-bedel-k6",
+     "deste": "makam",
+     "on": "Bedelin gelmesinden kim sorumlu?",
+     "arka": "İhracatçı",
+     "m": "6"
+    },
+    {
+     "id": "kambiyo-bedel-k7",
+     "deste": "sayi",
+     "on": "Bankanın her hâlde kapatabildiği eksik?",
+     "arka": "30.000 ABD dolarına kadar",
+     "m": "10"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Gelmeyen ihracat bedeli",
+    "olaylar": [
+     {
+      "sure": "0",
+      "ad": "Fiili ihraç",
+      "ayrinti": "Süre bu gün başlar (m.3)."
+     },
+     {
+      "sure": "180 gün",
+      "ad": "Süre dolar",
+      "ayrinti": "Hesap kapanmamışsa takip başlar (m.3)."
+     },
+     {
+      "sure": "+5 iş günü",
+      "ad": "Banka ihbar eder",
+      "ayrinti": "Vergi dairesine yazılı bildirim (m.8)."
+     },
+     {
+      "sure": "+10 iş günü",
+      "ad": "İhtarname",
+      "ayrinti": "Vergi dairesi ihracatçıya gönderir (m.8)."
+     },
+     {
+      "sure": "90 gün",
+      "ad": "Son süre",
+      "ayrinti": "Hesap kapatılır ya da mazeret belgelenir (m.8)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "180, 5, 10, 90: gelmedi, banka yazdı, vergi dairesi uyardı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Mücbir büyük, altı ay; haklı küçük, üç ay."
+    }
+   ],
+   "tuzak": [
+    "Süre faturadan veya beyannamenin tescilinden değil, fiili ihraçtan başlar.",
+    "İhtarnameyi banka değil, vergi dairesi gönderir."
+   ],
+   "belge": "9.5.24798"
+  }
+ ]
+}

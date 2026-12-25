@@ -1,0 +1,453 @@
+{
+ "id": "tbt",
+ "ad": "Ticarette Teknik Engeller Anlaşması",
+ "kisa": "Teknik Engeller",
+ "belge": "soz-tbt-1995",
+ "aciklama": "Dünya Ticaret Örgütünün teknik düzenleme, standart ve uygunluk değerlendirmesi kuralları.",
+ "konular": [
+  {
+   "id": "kural",
+   "ad": "Kapsam, tanımlar ve teknik düzenleme kuralları",
+   "dk": 20,
+   "maddeler": [
+    "1.3",
+    "1.4",
+    "1.5",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.7",
+    "2.8",
+    "2.11",
+    "Ek 1/1",
+    "Ek 1/2"
+   ],
+   "amac": "Bir teknik kuralın ne zaman meşru, ne zaman gereksiz engel sayıldığını ayırmak.",
+   "anlatim": [
+    {
+     "b": "Neden böyle bir anlaşma var?",
+     "m": [
+      "2.2"
+     ],
+     "p": [
+      "Gümrük vergisi düştükçe ülkeler yerli üreticiyi teknik kurallarla koruyabilir. Örneğin yalnız yerli makinelerin sağladığı bir ölçü istemek, vergi koymadan ithalatı durdurur.",
+      "Anlaşma kural koymayı yasaklamaz. Kuralın meşru bir amacı olmasını ve amacın gerektirdiğinden ağır olmamasını ister."
+     ],
+     "ornek": "Oyuncakta yutulma tehlikesine karşı parça boyu aranması sağlık amacına dayanır. Aynı oyuncağın belli bir fabrikanın kalıbıyla üretilmesini istemek bu amacı aşar."
+    },
+    {
+     "b": "Teknik düzenleme ile standart",
+     "m": [
+      "Ek 1/1",
+      "Ek 1/2"
+     ],
+     "p": [
+      "İkisi de ürünün özelliklerini, işleme ve üretim yöntemini anlatabilir; ambalaj ve etiket kuralı da içerebilir. Ayıran nokta uymanın zorunlu olup olmadığıdır.",
+      "Teknik düzenlemeye uymayan mal piyasaya giremez. Standart ise bu Anlaşmada ihtiyaridir."
+     ],
+     "dikkat": "Başka rehberlerde zorunlu standart da olabilir. Soru bu Anlaşmayı soruyorsa standart ihtiyaridir."
+    },
+    {
+     "b": "Neler kapsam dışında?",
+     "m": [
+      "1.3",
+      "1.4",
+      "1.5"
+     ],
+     "p": [
+      "Kural geniştir: sanayi ve tarım ürünleri dahil bütün ürünler kapsamdadır.",
+      "İki alan başka anlaşmalara bırakılmıştır. Devlet kurumunun kendi ihtiyacı için yazdığı satın alma şartı Devlet Alımları Anlaşmasına, sağlık ve bitki sağlığı tedbiri kendi anlaşmasına bakar."
+     ]
+    },
+    {
+     "b": "Eşit muamele ve eşdeğerlik",
+     "m": [
+      "2.1",
+      "2.7"
+     ],
+     "p": [
+      "İthal mal hem yerli malla hem başka ülkelerin malıyla karşılaştırılır. İkisinden de kötü muamele göremez.",
+      "Üye, başka bir üyenin farklı kuralını aynı amacı karşılıyorsa eşdeğer kabul etmeye olumlu bakar. Bunun için ikna olması gerekir."
+     ]
+    },
+    {
+     "b": "Performans, yayım ve kuralın ömrü",
+     "m": [
+      "2.3",
+      "2.8",
+      "2.11"
+     ],
+     "p": [
+      "Kural mümkün olduğunca ürünün nasıl göründüğünü değil, nasıl çalıştığını ölçmelidir. Kapı için “şu kadar kalınlıkta çelik” yerine “şu kadar süre yangına dayanır” demek yeni çözümlere yer açar.",
+      "Kabul edilen düzenleme derhal yayımlanır ya da ilgililerin ulaşabileceği hâle getirilir. Kuralı doğuran durum sona ererse kural da yerini ticareti daha az etkileyen bir düzenlemeye bırakır."
+     ]
+    }
+   ],
+   "temel": [
+    "Anlaşma teknik düzenlemelerin ticarete gereksiz engel olmasını önler.",
+    "Teknik düzenlemeye uymak zorunludur; standart ihtiyaridir.",
+    "İthal mal, yerli maldan ve başka ülke malından daha az tercihli muamele görmez."
+   ],
+   "sinav": [
+    "Sanayi ve tarım ürünleri dahil bütün ürünler kapsamdadır (1.3).",
+    "Devletin kendi alım spesifikasyonları kapsam dışıdır (1.4).",
+    "Sağlık ve bitki sağlığı tedbirlerine bu Anlaşma uygulanmaz (1.5).",
+    "Meşru amaçlar arasında milli güvenlik, yanıltıcı uygulamaların önlenmesi, sağlık ve çevre vardır (2.2).",
+    "Kurallar mümkün olduğunca tasarıma değil performansa dayanır (2.8)."
+   ],
+   "analiz": [
+    {
+     "m": "2.2",
+     "p": "Bir kuralın amacı meşru olsa bile ticareti gereğinden fazla kısıtlayamaz. Yani iki soru sorulur: amaç uygun mu, ölçü gerekli mi?"
+    },
+    {
+     "m": "2.7",
+     "p": "Eşdeğer kabul etme kendiliğinden olmaz. Üyenin, öteki kuralın aynı amacı karşıladığına ikna olması gerekir."
+    },
+    {
+     "m": "1.5",
+     "p": "Bitkide zararlı kontrolü gibi tedbirler ayrı bir anlaşmanın konusudur. Aynı üründe iki anlaşmanın kuralları farklı yönlere uygulanabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Teknik düzenleme ve standart",
+     "basliklar": [
+      "Ölçüt",
+      "Teknik düzenleme",
+      "Standart"
+     ],
+     "satirlar": [
+      [
+       "Uyma",
+       "Zorunlu",
+       "İhtiyari"
+      ],
+      [
+       "Konusu",
+       "Ürün özelliği, işleme ve üretim yöntemi",
+       "Ürün özelliği, işleme ve üretim yöntemi"
+      ],
+      [
+       "Etiket ve ambalaj kuralı",
+       "İçerebilir",
+       "İçerebilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2.2",
+     "f": "",
+     "alinti": "uluslararası ticarete konu ve etki olarak gereksiz bir engel yaratmayacak şekilde",
+     "anlam": "Ana kural."
+    },
+    {
+     "m": "Ek 1/2",
+     "f": "",
+     "alinti": "standartlar ihtiyari, teknik düzenlemeler ise zorunlu belgeler olarak tanımlanmıştır",
+     "anlam": "Zorunluluk farkı."
+    },
+    {
+     "m": "2.8",
+     "f": "",
+     "alinti": "performans açısından ürün/mamul gereklerini temel alan",
+     "anlam": "Performans."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tbt-kural-k1",
+     "deste": "kavram",
+     "on": "Teknik düzenlemeye uymak zorunlu mudur?",
+     "arka": "Evet",
+     "m": "Ek 1/1"
+    },
+    {
+     "id": "tbt-kural-k2",
+     "deste": "kavram",
+     "on": "Standart bu Anlaşmada zorunlu mudur?",
+     "arka": "Hayır, ihtiyaridir",
+     "m": "Ek 1/2"
+    },
+    {
+     "id": "tbt-kural-k3",
+     "deste": "kavram",
+     "on": "Tarım ürünleri kapsamda mıdır?",
+     "arka": "Evet, bütün ürünler kapsamdadır",
+     "m": "1.3"
+    },
+    {
+     "id": "tbt-kural-k4",
+     "deste": "kavram",
+     "on": "Devletin alım spesifikasyonu nereye girer?",
+     "arka": "Devlet Alımları Anlaşmasına",
+     "m": "1.4"
+    },
+    {
+     "id": "tbt-kural-k5",
+     "deste": "kavram",
+     "on": "Teknik kural tasarıma mı, performansa mı dayanmalı?",
+     "arka": "Uygun olan her durumda performansa",
+     "m": "2.8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Teknik kurala sorulacak sorular",
+    "adimlar": [
+     {
+      "ad": "Kapsama giriyor mu?",
+      "ayrinti": "Devlet alımı ve bitki sağlığı tedbiri dışarıda"
+     },
+     {
+      "ad": "Amacı meşru mu?",
+      "ayrinti": "Güvenlik, sağlık, çevre, yanıltmayı önleme"
+     },
+     {
+      "ad": "Gereğinden fazla kısıtlıyor mu?",
+      "ayrinti": "Hedefin dışına çıkamaz"
+     },
+     {
+      "ad": "İthal malı ayırıyor mu?",
+      "ayrinti": "Daha az tercihli muamele olmaz"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Düzenleme dayatır, standart önerir."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Nasıl yapıldığı değil, ne işe yaradığı."
+    }
+   ],
+   "tuzak": [
+    "Standart ile teknik düzenlemeyi aynı saymayın; ayıran zorunluluktur.",
+    "Amacın meşru olması tek başına yetmez, kısıtlama da ölçülü olmalıdır.",
+    "Bitki sağlığı tedbirini bu Anlaşmaya göre çözmeyin."
+   ]
+  },
+  {
+   "id": "isleyis",
+   "ad": "Bilgilendirme, Komite ve anlaşmazlık",
+   "dk": 15,
+   "maddeler": [
+    "10.1",
+    "10.9",
+    "12.1",
+    "13.1",
+    "14.2",
+    "15.1"
+   ],
+   "amac": "Anlaşmanın işleyişini ve kurumlarını tanımak.",
+   "anlatim": [
+    {
+     "b": "Bilgilendirme noktası",
+     "m": [
+      "10.1"
+     ],
+     "p": [
+      "Her ülke, başka üyelerin ve oradaki ilgili tarafların makul sorularını cevaplayan bir nokta bulundurur. Burası teknik düzenleme, standart ve uygunluk değerlendirmesi belgelerini de sağlar."
+     ],
+     "ornek": "Bir ihracatçı, mal göndereceği ülkedeki etiket kuralını o ülkenin bilgilendirme noktasından öğrenebilir."
+    },
+    {
+     "b": "Bildirimin dili",
+     "m": [
+      "10.9"
+     ],
+     "p": [
+      "Sekreteryaya bildirim üç dilden biriyle yapılır: İngilizce, Fransızca, İspanyolca. Böylece bütün üyeler taslağı aynı anda okuyabilir."
+     ],
+     "dikkat": "Türkçe bildirim yapılmaz."
+    },
+    {
+     "b": "Komite",
+     "m": [
+      "13.1"
+     ],
+     "p": [
+      "Komitede bütün üyelerin temsilcisi vardır. Başkanını kendisi seçer ve yılda en az bir kez toplanır. Üyeler sorunlarını davaya dönüşmeden burada konuşabilir."
+     ]
+    },
+    {
+     "b": "Anlaşmazlık, çekince ve kayırıcı muamele",
+     "m": [
+      "12.1",
+      "14.2",
+      "15.1"
+     ],
+     "p": [
+      "Anlaşmazlığa bakan panel, teknik konularda uzman grubu kurabilir. Bunu taraflardan biri isteyince ya da kendi kararıyla yapar.",
+      "Bir üye öteki üyelerin muvafakati olmadan hiçbir hükme çekince koyamaz. Gelişmekte olan üyelere ise özel ve daha kayırıcı muamele yapılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Her üye soruları cevaplayan bir bilgilendirme noktası bulundurur.",
+    "Komite bütün üyelerin temsilcilerinden oluşur.",
+    "Gelişmekte olan üyelere kayırıcı muamele yapılır."
+   ],
+   "sinav": [
+    "Sekreteryaya bildirim İngilizce, Fransızca veya İspanyolca yapılır (10.9).",
+    "Komite yılda en az bir kez toplanır ve başkanını kendisi seçer (13.1).",
+    "Teknik uzmanlar grubunu panel kurar (14.2).",
+    "Çekince için öteki üyelerin muvafakati gerekir (15.1)."
+   ],
+   "analiz": [
+    {
+     "m": "10.1",
+     "p": "Bilgilendirme noktası yalnız devletlere değil, öteki üyelerdeki ilgili taraflara da cevap verir. Bir ihracatçı gideceği ülkenin kuralını buradan sorabilir."
+    },
+    {
+     "m": "14.2",
+     "p": "Panel uzman grubunu taraf istemeden de kurabilir. Taraf talebi zorunlu koşul değildir."
+    },
+    {
+     "m": "12.1",
+     "p": "Gelişmekte olan ülkeye verilen ayrıcalık nezaket değil, üyelerin yükümlülüğüdür."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "Organ veya kurum",
+      "İşi"
+     ],
+     "satirlar": [
+      [
+       "Bilgilendirme noktası",
+       "Soruları cevaplar, belge sağlar"
+      ],
+      [
+       "Komite",
+       "Danışma fırsatı verir, verilen görevleri yürütür"
+      ],
+      [
+       "Panel",
+       "Anlaşmazlıkta teknik uzmanlar grubu kurabilir"
+      ],
+      [
+       "Sekreterya",
+       "Bildirimleri alır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "13.1",
+     "f": "",
+     "alinti": "yılda bir kereden az olmamak üzere",
+     "anlam": "Toplantı."
+    },
+    {
+     "m": "10.9",
+     "f": "",
+     "alinti": "İngilizce, Fransızca veya İspanyolca",
+     "anlam": "Dil."
+    },
+    {
+     "m": "15.1",
+     "f": "",
+     "alinti": "Diğer Üyelerin muvafakati olmaksızın",
+     "anlam": "Çekince."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tbt-isleyis-k1",
+     "deste": "sure",
+     "on": "Komite en az ne sıklıkta toplanır?",
+     "arka": "Yılda bir kez",
+     "m": "13.1"
+    },
+    {
+     "id": "tbt-isleyis-k2",
+     "deste": "makam",
+     "on": "Teknik uzmanlar grubunu kim kurar?",
+     "arka": "Panel",
+     "m": "14.2"
+    },
+    {
+     "id": "tbt-isleyis-k3",
+     "deste": "makam",
+     "on": "Komite başkanını kim seçer?",
+     "arka": "Komitenin kendisi",
+     "m": "13.1"
+    },
+    {
+     "id": "tbt-isleyis-k4",
+     "deste": "kavram",
+     "on": "Bildirim dilleri nelerdir?",
+     "arka": "İngilizce, Fransızca, İspanyolca",
+     "m": "10.9"
+    },
+    {
+     "id": "tbt-isleyis-k5",
+     "deste": "kavram",
+     "on": "Çekince neye bağlıdır?",
+     "arka": "Öteki üyelerin muvafakatine",
+     "m": "15.1"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Anlaşmanın işleyişi",
+    "gruplar": [
+     {
+      "ad": "Ülkede",
+      "ogeler": [
+       {
+        "ad": "Bilgilendirme noktası",
+        "ayrinti": "Soru ve belge"
+       }
+      ]
+     },
+     {
+      "ad": "Örgütte",
+      "ogeler": [
+       {
+        "ad": "Komite",
+        "ayrinti": "Yılda en az bir toplantı"
+       },
+       {
+        "ad": "Sekreterya",
+        "ayrinti": "Bildirimleri alır"
+       }
+      ]
+     },
+     {
+      "ad": "Anlaşmazlıkta",
+      "ogeler": [
+       {
+        "ad": "Panel",
+        "ayrinti": "Uzman grubu kurabilir"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Üç bildirim dili, yılda en az bir toplantı."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Soruyu nokta, uyuşmazlığı panel karşılar."
+    }
+   ],
+   "tuzak": [
+    "Bildirim ülkenin kendi dilinde yapılmaz; üç dilden biri kullanılır.",
+    "Uzman grubunu Komite değil panel kurar.",
+    "Çekince hakkı serbest değildir."
+   ]
+  }
+ ]
+}

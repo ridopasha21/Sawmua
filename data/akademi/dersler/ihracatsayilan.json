@@ -1,0 +1,294 @@
+{
+ "id": "ihracatsayilan",
+ "ad": "İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ (İhracat: 2005/2)",
+ "kisa": "İhracat Sayılan Satış",
+ "belge": "9.5.8791",
+ "aciklama": "Yurt içinde ihracat sayılan satışlar, belge, döviz kullanım oranı, muafiyet ve taahhüdün kapatılması.",
+ "konular": [
+  {
+   "id": "sayilan",
+   "ad": "Yurt içinde satılıp ihracat sayılan mallar",
+   "dk": 30,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Hangi yurt içi satışların ihracat sayıldığını, belgeyi, döviz kullanım oranını ve taahhüdün kapatılmasını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İhracat sayılan satış nedir?",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Mal Türkiye’de satılır ama satış ihracat gibi değerlendirilir. Uluslararası ihaleyle yapılan kamu yatırımına ya da savunma projesine üretilen mal en bilinen örnektir.",
+      "Teşvik belgeli yatırımcıya yatırım malı üretmek ve gümrük hattı dışı eşya satış mağazasına mal vermek de sayılır."
+     ],
+     "ornek": "Yerli kazan üreticisi, uluslararası ihaleyle yapılan devlet hastanesine kazan verirse satış ihracat sayılabilir.",
+     "dikkat": "Kural olarak malı satan, onu üreten imalatçı olmalıdır."
+    },
+    {
+     "b": "Belge zorunluluğu",
+     "m": [
+      "6",
+      "7",
+      "8"
+     ],
+     "p": [
+      "Muafiyet isteyen imalatçı Bakanlıktan dahilde işleme izin belgesi alır. Belge tarihinden önceki işleme muafiyet uygulanmaz.",
+      "Süre en çok on iki aydır; proje daha uzunsa proje süresi kadar verilir. Taahhüdün en az yüzde onu gerçekleştiyse ek süre istenebilir."
+     ],
+     "ornek": "On iki aylık belgede ek süre altı aydır; sekiz aylık belgede dört aydır."
+    },
+    {
+     "b": "Döviz kullanım oranı",
+     "m": [
+      "4",
+      "9"
+     ],
+     "p": [
+      "İthal edilen girdinin CIF değerinin, satışın FOB değerine oranıdır. Tebliğ her satış türüne bir üst sınır koyar.",
+      "Kamu yatırımı ve savunmada yüzde altmış, teşvik belgeli yatırım malında yüzde ellidir."
+     ],
+     "ornek": "Satış 100.000 dolar, oran yüzde 60 ise en çok 60.000 dolarlık girdi muafiyetli ithal edilebilir."
+    },
+    {
+     "b": "Muafiyet neyi kapsar?",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "İthalatta, doğan vergi kadar teminat alınır ve indirimli teminat uygulanabilir. Kısmi teminat iadesi ise yapılmaz.",
+      "Birçok satış türünde KDV ve varsa ÖTV ithalatta tahsil edilir."
+     ],
+     "dikkat": "Damping ve sübvansiyon vergisi bu ithalatta da alınır."
+    },
+    {
+     "b": "Taahhüdün kapatılması",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Belge süresinin sonundan itibaren üç ay içinde bölge müdürlüğüne başvurulur. Başvurmayana bir ay içinde başvurması bildirilir, yine gelmezse belge yaptırım uygulanarak resen kapatılır.",
+      "Girdinin üründe kullanılmış olması ve döviz kullanım oranının aşılmamış olması aranır."
+     ],
+     "dikkat": "Ambalaj malzemesinde bu üç aya altı ay daha eklenir."
+    }
+   ],
+   "temel": [
+    "Bazı satışlarda mal yurt dışına çıkmaz ama satış ihracat sayılır.",
+    "Amaç, yerli imalatçının girdisini gümrük muafiyetiyle ithal edebilmesidir.",
+    "Bunun için dahilde işleme izin belgesi almak zorunludur."
+   ],
+   "sinav": [
+    "Uluslararası ihaleye çıkarılan kamu yatırımları, savunma projeleri ve teşvik belgeli yatırım malları bu kapsamdadır (m.5).",
+    "Belge almadan önce yapılan işleme muafiyet uygulanmaz (m.6).",
+    "Belge süresi en çok on iki aydır; daha uzun projede proje süresi kadar olabilir (m.7).",
+    "Muafiyetli ithalatta vergi kadar teminat alınır (m.9).",
+    "Döviz kullanım oranının üst sınırı satışın türüne göre değişir (m.9).",
+    "Kısmi teminat iadesi yapılmaz (m.9).",
+    "Kapatma başvurusu belge süresi sonundan itibaren üç ay içindedir (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Başvuru tarihi ile belge tarihi arasında yapılan işlem de muafiyetten yararlanmaz. İmalatçı belgeyi beklemelidir."
+    },
+    {
+     "m": "9",
+     "p": "Döviz kullanım oranı, ithalatın CIF tutarının FOB ihraç tutarına oranıdır. Oran büyüdükçe yerli katkı azalır."
+    },
+    {
+     "m": "9",
+     "p": "Muafiyet bütün vergileri kapsamaz. Birçok satış türünde KDV ve varsa ÖTV ithalatta tahsil edilir; damping ve sübvansiyon vergisi de alınır."
+    },
+    {
+     "m": "10",
+     "p": "Ambalaj malzemesinde mal önce ihracatçıya, sonra altı ay içinde yurt dışına gider; bu yüzden kapatma süresi uzundur."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Döviz kullanım oranı üst sınırı",
+     "basliklar": [
+      "Satış",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "Uluslararası ihaleli kamu yatırımı ve savunma",
+       "Yüzde 60"
+      ],
+      [
+       "Teşvik belgeli yatırım malı, gümrük hattı dışı mağaza",
+       "Yüzde 50"
+      ],
+      [
+       "Ambalaj malzemesi, yabancı kuruluşlara teslim",
+       "Yüzde 25"
+      ],
+      [
+       "Listedeki, gümrük vergisinden muaf yatırım malı",
+       "Yüzde 80"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İşlem",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Belge",
+       "En çok 12 ay ya da proje süresi"
+      ],
+      [
+       "Ek süre",
+       "Özgün sürenin yarısı, toplam en çok 6 ay"
+      ],
+      [
+       "Kapatma başvurusu",
+       "Belge süresi sonundan 3 ay"
+      ],
+      [
+       "Uyarıdan sonra başvuru",
+       "1 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "dahilde işleme izin belgesi almaları zorunludur",
+     "anlam": "Zorunlu belge."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "azami 12 (oniki) aya kadar tespit edilebilir",
+     "anlam": "Süre."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "kısmi teminat iadesi yapılmaz",
+     "anlam": "Teminat."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "Yapılan kapatma müracaatı geri alınmaz",
+     "anlam": "Kapatma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihracatsayilan-sayilan-k1",
+     "deste": "sure",
+     "on": "Belge süresi en çok ne kadardır?",
+     "arka": "On iki ay; proje uzunsa proje süresi",
+     "m": "7"
+    },
+    {
+     "id": "ihracatsayilan-sayilan-k2",
+     "deste": "sure",
+     "on": "Kapatma başvurusu ne zaman yapılır?",
+     "arka": "Belge süresi sonundan itibaren üç ay içinde",
+     "m": "10"
+    },
+    {
+     "id": "ihracatsayilan-sayilan-k3",
+     "deste": "oran",
+     "on": "Kamu yatırımı ve savunmada döviz kullanım oranı?",
+     "arka": "En çok yüzde altmış",
+     "m": "9"
+    },
+    {
+     "id": "ihracatsayilan-sayilan-k4",
+     "deste": "oran",
+     "on": "Ek süre için gerçekleşme şartı?",
+     "arka": "Taahhüdün en az yüzde onu",
+     "m": "8"
+    },
+    {
+     "id": "ihracatsayilan-sayilan-k5",
+     "deste": "makam",
+     "on": "Taahhüt nereden kapatılır?",
+     "arka": "İlgili bölge müdürlüğünden",
+     "m": "10"
+    },
+    {
+     "id": "ihracatsayilan-sayilan-k6",
+     "deste": "kavram",
+     "on": "Döviz kullanım oranı nedir?",
+     "arka": "CIF ithalatın FOB ihracata oranı",
+     "m": "4"
+    },
+    {
+     "id": "ihracatsayilan-sayilan-k7",
+     "deste": "kavram",
+     "on": "Damping vergisi alınır mı?",
+     "arka": "Evet, tahsil edilir",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Belgeden kapatmaya",
+    "adimlar": [
+     {
+      "ad": "Belge",
+      "sure": "",
+      "ayrinti": "Bakanlıktan dahilde işleme izin belgesi alınır (m.6)."
+     },
+     {
+      "ad": "İthalat",
+      "sure": "",
+      "ayrinti": "Vergi kadar teminatla muafiyetli ithalat (m.9)."
+     },
+     {
+      "ad": "Üretim ve satış",
+      "sure": "12 ay",
+      "ayrinti": "Belge süresinde yapılır (m.7)."
+     },
+     {
+      "ad": "Kapatma başvurusu",
+      "sure": "3 ay",
+      "ayrinti": "Bölge müdürlüğüne yapılır (m.10)."
+     },
+     {
+      "ad": "Uyarı",
+      "sure": "1 ay",
+      "ayrinti": "Başvurmayana bildirilir, sonra resen kapatılır (m.10)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Mal içeride kalır, döviz içeride kazanılır."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "12 ay belge, 3 ay kapatma, 1 ay son uyarı."
+    }
+   ],
+   "tuzak": [
+    "İhracat sayılan satış, malın yurt dışına çıkması demek değildir.",
+    "Yüzde yetmiş beş gibi oranlar bu Tebliğde yoktur; üst sınırlar yüzde 60, 50, 80 ve 25’tir."
+   ]
+  }
+ ]
+}

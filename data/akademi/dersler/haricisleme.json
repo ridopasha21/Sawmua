@@ -1,0 +1,591 @@
+{
+ "id": "haricisleme",
+ "ad": "Hariçte İşleme Rejimi Tebliği (İhracat: 2007/5)",
+ "kisa": "Hariçte İşleme Tebliği",
+ "belge": "9.5.11304",
+ "aciklama": "Hariçte işleme izin belgesi ve izni, süreler, tam ve kısmi muafiyet, taahhüdün kapatılması.",
+ "konular": [
+  {
+   "id": "belge",
+   "ad": "Hariçte işleme: belge, izin ve süre",
+   "dk": 30,
+   "maddeler": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "11"
+   ],
+   "amac": "Eşyayı işletmek için yurt dışına gönderirken hangi merciden ne alınacağını ve sürelerin nasıl işlediğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Rejimi tek örnekte görmek",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Bir firma kumaşını Türkiye’de dokuyor, nakışını yurt dışında yaptırıp geri getiriyor. Kumaş geçici çıkar, nakışlı kumaş işlem görmüş ürün olarak döner.",
+      "Yalnız serbest dolaşımdaki eşya bu rejime girer; serbest bölgeye göndermek de yurt dışına göndermek gibi sayılır."
+     ]
+    },
+    {
+     "b": "Üç başvuru kapısı",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Hammadde, yarı mamul gibi eşya daha ileri işlenecekse Bakanlıktan izin belgesi alınır ve başvuru DYS adlı elektronik sistemden yapılır.",
+      "Maden cevherinin izabesi ya da kıymetli taşın işlenmesi için izni ihracatçı birlikleri genel sekreterliği verir. Tamir, garanti ve imalat hatasında adres doğrudan gümrük idaresidir."
+     ],
+     "ornek": "Bozulan bir makine garanti kapsamında Almanya’daki üreticiye gönderilecek. Bakanlığa değil, gümrük idaresine başvurulur."
+    },
+    {
+     "b": "Kabul ölçütleri ve uygulanmayan hâller",
+     "m": [
+      "5",
+      "7"
+     ],
+     "p": [
+      "Bakanlık iki şeye bakar: giden eşyanın dönen üründe kullanıldığı anlaşılabiliyor mu ve Türkiye’deki üreticiler zarar görür mü?",
+      "İhracı vergi iadesi doğuran eşya ile nihai kullanım nedeniyle vergisiz girmiş ve bu durumu süren eşya rejime alınmaz. Neden? Aynı eşya için iki kez avantaj sağlanmasın diye."
+     ]
+    },
+    {
+     "b": "Süre hesabı",
+     "m": [
+      "3",
+      "9"
+     ],
+     "p": [
+      "Belge en çok 12 ay için verilir. Süre sonu, bitiş gününün bulunduğu ayın son günüdür. Belgeye orijinal sürenin yarısı kadar, izne 12 aya kadar ek süre verilebilir.",
+      "Afet, savaş, grev gibi mücbir sebepte ayrıca ilave süre istenebilir. Kanundaki üç yıllık genel sınır da gözetilir."
+     ],
+     "ornek": "Belge 10 Mart 2026’da 12 ay için verildi. Süre 10 Mart 2027’de biter ama süre sonu 31 Mart 2027 sayılır. Gerekçe kabul edilirse en çok 6 ay ek süre alınır."
+    },
+    {
+     "b": "Ek süre başvurusu",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Başvuru, süre sonundan itibaren bir ay içinde yapılmalıdır. Geç başvuru incelenmez bile.",
+      "Süresi biten belgenin taahhüdünü kapatmayan firmanın yeni belge isteği de değerlendirmeye alınmayabilir."
+     ],
+     "ornek": "Süre sonu 31 Mart ise ek süre başvurusunun son günü 30 Nisan’dır."
+    }
+   ],
+   "temel": [
+    "Hariçte işleme, eşyayı yurt dışında işletip geri getirmektir.",
+    "Dâhilde işlemenin tersidir: orada eşya gelir işlenir gider, burada gider işlenir gelir.",
+    "Amaca göre üç ayrı kapı vardır: Bakanlık, ihracatçı birliği, gümrük idaresi."
+   ],
+   "sinav": [
+    "Rejim serbest dolaşımdaki eşyaya uygulanır (m.2, 4).",
+    "Hammadde ve yarı mamul için hariçte işleme izin belgesi Bakanlıktan, elektronik ortamda alınır (m.6).",
+    "Maden ve kıymetli taş işlemesinde izin, maden ihracatçı birliklerinin bağlı olduğu genel sekreterlikten alınır (m.6).",
+    "Tamir, garanti ve imalat hatası için gümrük idaresine başvurulur (m.6).",
+    "Belge veya izin süresi en çok 12 aydır (m.9).",
+    "Ek süre başvurusu, süre sonundan itibaren bir ay içinde yapılır (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "Belgeye orijinal sürenin yarısı, izne ise 12 aya kadar ek süre verilebilir. İkisi karıştırılmamalıdır."
+    },
+    {
+     "m": "3",
+     "p": "Süre sonu, bitiş gününün rastladığı ayın son günüdür."
+    },
+    {
+     "m": "5",
+     "p": "Nihai kullanım nedeniyle vergisiz girmiş ve bu şartı taşımayı sürdüren eşya bu rejime alınmaz."
+    },
+    {
+     "m": "7",
+     "p": "Başvuru, Türkiye’deki üreticilerin temel ekonomik çıkarı zarar görmeyecekse kabul edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Nereye başvurulur?",
+     "basliklar": [
+      "Amaç",
+      "Merci",
+      "Alınan"
+     ],
+     "satirlar": [
+      [
+       "Hammadde veya yarı mamulü ileri işletmek",
+       "Bakanlık (DYS üzerinden)",
+       "Hariçte işleme izin belgesi"
+      ],
+      [
+       "Maden izabesi, kıymetli taş işleme",
+       "İhracatçı birlikleri genel sekreterliği",
+       "Hariçte işleme izni"
+      ],
+      [
+       "Tamir, garanti, imalat hatası",
+       "Gümrük idaresi",
+       "Gümrükçe verilen izin"
+      ]
+     ]
+    },
+    {
+     "ad": "Belge ve izin süresi",
+     "basliklar": [
+      "Konu",
+      "İzin belgesi",
+      "İzin"
+     ],
+     "satirlar": [
+      [
+       "Azami süre",
+       "12 ay",
+       "12 ay"
+      ],
+      [
+       "Ek süre",
+       "Orijinal sürenin yarısı",
+       "12 aya kadar"
+      ],
+      [
+       "Ek süre başvurusu",
+       "Süre sonundan 1 ay",
+       "Süre sonundan 1 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "süresi azami 12 (oniki) aydır",
+     "anlam": "Azami süre."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "belge orijinal süresinin 1/2’si oranında",
+     "anlam": "Belgeye ek süre."
+    },
+    {
+     "m": "10",
+     "f": "2",
+     "alinti": "belirtilen sürede yapılmayan müracaat değerlendirmeye alınmaz",
+     "anlam": "Geç başvuru."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "üreticilerin temel ekonomik çıkarlarının olumsuz etkilenmemesi",
+     "anlam": "Ekonomik ölçüt."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "haricisleme-belge-k1",
+     "deste": "kavram",
+     "on": "Hariçte işleme nedir?",
+     "arka": "Eşyayı yurt dışında işletip geri getirmek",
+     "m": "4"
+    },
+    {
+     "id": "haricisleme-belge-k2",
+     "deste": "makam",
+     "on": "Hammadde için belgeyi kim verir?",
+     "arka": "Bakanlık",
+     "m": "6"
+    },
+    {
+     "id": "haricisleme-belge-k3",
+     "deste": "makam",
+     "on": "Tamir için nereye başvurulur?",
+     "arka": "Gümrük idaresine",
+     "m": "6"
+    },
+    {
+     "id": "haricisleme-belge-k4",
+     "deste": "sure",
+     "on": "Belgenin azami süresi?",
+     "arka": "12 ay",
+     "m": "9"
+    },
+    {
+     "id": "haricisleme-belge-k5",
+     "deste": "oran",
+     "on": "Belgeye ek süre?",
+     "arka": "Orijinal sürenin yarısı",
+     "m": "9"
+    },
+    {
+     "id": "haricisleme-belge-k6",
+     "deste": "sure",
+     "on": "Ek süre başvurusu ne zamana kadar?",
+     "arka": "Süre sonundan 1 ay",
+     "m": "10"
+    },
+    {
+     "id": "haricisleme-belge-k7",
+     "deste": "kavram",
+     "on": "Süre sonu hangi gündür?",
+     "arka": "Bitişin rastladığı ayın son günü",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Hangi kapı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Eşya tamir, garanti veya imalat hatası için mi gidiyor?",
+      "secenek": [
+       [
+        "Evet",
+        "g"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "İş, maden izabesi veya kıymetli maden ve taş işlemesi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Hammadde, yarı mamul veya mamul ileri mi işlenecek?",
+      "secenek": [
+       [
+        "Evet",
+        "k"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "g": {
+      "sonuc": "İlgili gümrük idaresine başvurulur.",
+      "m": "6"
+     },
+     "i": {
+      "sonuc": "İhracatçı birlikleri genel sekreterliğinden izin alınır.",
+      "m": "6"
+     },
+     "k": {
+      "sonuc": "Bakanlıktan izin belgesi alınır.",
+      "m": "6"
+     },
+     "n": {
+      "sonuc": "Rejimin kapsamı yeniden değerlendirilir.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Hariç: dışarı git, işlen, dön."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "12 ay süre, belgeye yarısı, başvuruya 1 ay."
+    }
+   ],
+   "tuzak": [
+    "İzin belgesi ile izin aynı şey değildir; veren mercileri de farklıdır.",
+    "Gümrük idaresi hammadde için izin belgesi vermez."
+   ]
+  },
+  {
+   "id": "sonuc",
+   "ad": "Vergi, taahhüt ve uymama",
+   "dk": 30,
+   "maddeler": [
+    "3",
+    "13",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "amac": "Dönen üründe verginin nasıl hesaplandığını, taahhüdün nasıl kapatıldığını ve kurala uyulmazsa ne olacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Neden vergi eksik alınır?",
+     "m": [
+      "3",
+      "13"
+     ],
+     "p": [
+      "Kumaş zaten Türkiye’nindi. Nakışlı kumaş dönerken bütün kıymetinden vergi alınsa kumaş için haksız vergi ödenmiş olur. Bu yüzden kumaşa düşen vergi hesaplanıp düşülür. Buna kısmi muafiyet denir."
+     ],
+     "ornek": "Dönen ürünün vergisi 12.000 TL. Giden kumaş aynı gün aynı ülkeden ithal edilseydi vergisi 7.000 TL olacaktı. Alınacak vergi 12.000 - 7.000 = 5.000 TL’dir."
+    },
+    {
+     "b": "Tam muafiyet",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Tamir garanti nedeniyle, kanuni yükümlülükle ya da imalat hatası yüzünden bedelsiz yapıldıysa dönen eşyadan vergi alınmaz. Şart, bedelsizliğin kanıtlanmasıdır."
+     ],
+     "dikkat": "“Tamir” kelimesini görünce hemen tam muafiyet deme; ücretli mi, bedelsiz mi diye bak."
+    },
+    {
+     "b": "Teminat ve başka firmayla ithalat",
+     "m": [
+      "13",
+      "16"
+     ],
+     "p": [
+      "İhracat sırasında vergi doğuyorsa o tutar kadar teminat alınır. Eşya usulünce dönmezse teminat gelir kaydedilir.",
+      "İthalatı belge sahibi dışında bir firma da yapabilir; bilgisi belgeye yazılmalıdır. İşçilik gibi bedeller, gönderilen eşyanın bir kısmıyla da ödenebilir."
+     ]
+    },
+    {
+     "b": "Taahhüdü kapatmak",
+     "m": [
+      "17"
+     ],
+     "p": [
+      "Firma “götürdüm, işlettim, getirdim” diyerek hesabını kapatır. Başvuru süre sonundan sonraki bir ay içinde yapılır. Belgeyi ilgili bölge müdürlüğü, izni ise veren genel sekreterlik kapatır.",
+      "Başvurmayana yazı yazılır ve bir ay daha verilir. Yine ses çıkmazsa usulsüzlük cezası uygulanarak dosya resen kapatılır."
+     ],
+     "ornek": "Süre sonu 31 Mayıs. Başvuru 30 Haziran’a kadar yapılır."
+    },
+    {
+     "b": "Ürün dönmezse, kural çiğnenirse",
+     "m": [
+      "15",
+      "18",
+      "19",
+      "20"
+     ],
+     "p": [
+      "Ürün getirilemiyorsa giden eşya aynen geri getirilmelidir. O da olmazsa kambiyo ve gümrük mevzuatı uygulanır.",
+      "Belge gerçek dışı bilgiyle alındıysa iptal edilir. Kapatmada sahte beyanname kullanan firma, vergi tahsilinin yanında bir yıl rejimden yararlanamaz."
+     ],
+     "dikkat": "Gümrük Birliği’nin öbür parçasına INF 2 formuyla gönderme bunun dışındadır; o durumda dönüş aranmaz."
+    }
+   ],
+   "temel": [
+    "Giden eşyanın vergisi daha önce Türkiye’de ödenmiş ya da hiç doğmamıştır.",
+    "Bu yüzden dönen üründen vergi alınırken giden parçanın payı düşülür.",
+    "Ürün hiç dönmezse alınan teminat gelir yazılır."
+   ],
+   "sinav": [
+    "Tam muafiyet, garanti veya imalat hatası nedeniyle bedelsiz yapılan tamirde uygulanır (m.3).",
+    "Kısmi muafiyette, giden eşyaya düşen vergi toplam vergiden düşülür (m.3).",
+    "İhracatta vergi doğuyorsa vergi tutarı kadar teminat alınır; eşya dönmezse irat kaydedilir (m.13).",
+    "Taahhüt kapatma başvurusu süre sonundan itibaren bir ay içinde yapılır (m.17).",
+    "Sahte beyannameyle kapatma yapan firma bir yıl rejimden yararlandırılmaz (m.20)."
+   ],
+   "analiz": [
+    {
+     "m": "16",
+     "p": "İthalatı belge sahibi yerine başka bir firma yapabilir; bu kişinin bilgisi belgenin özel şartlarına yazılır."
+    },
+    {
+     "m": "17",
+     "p": "Başvuru yapılmazsa firmaya bir ay daha verilir; yine yapılmazsa ceza uygulanarak resen kapatılır."
+    },
+    {
+     "m": "18",
+     "p": "Üçgen trafikte ürün, INF 2 formuyla Gümrük Birliği’nin öbür parçasına gidebilir; Türkiye’ye dönmesi gerekmez."
+    },
+    {
+     "m": "21",
+     "p": "Eşya süre bittikten sonra aynen geri gelirse usulsüzlük cezası vardır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Tam ve kısmi muafiyet",
+     "basliklar": [
+      "Konu",
+      "Tam muafiyet",
+      "Kısmi muafiyet"
+     ],
+     "satirlar": [
+      [
+       "Ne zaman?",
+       "Bedelsiz garanti veya hata tamiri",
+       "Ücretli işleme veya tamir"
+      ],
+      [
+       "Vergi",
+       "Alınmaz",
+       "Giden eşyanın payı düşülür, kalanı alınır"
+      ]
+     ]
+    },
+    {
+     "ad": "Vergi hangi tarihe göre?",
+     "basliklar": [
+      "Durum",
+      "Esas tarih"
+     ],
+     "satirlar": [
+      [
+       "Belgedekinden fazla ithalat",
+       "İthal tarihi"
+      ],
+      [
+       "Belge iptal, ithalat yapılmış",
+       "İthal tarihi"
+      ],
+      [
+       "İthalat hiç yapılmamış",
+       "İhraç tarihi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "13",
+     "f": "4",
+     "alinti": "vergi tutarı kadar teminat alınır",
+     "anlam": "Giderken güvence."
+    },
+    {
+     "m": "13",
+     "f": "4",
+     "alinti": "söz konusu teminat irat kaydedilir",
+     "anlam": "Dönmezse."
+    },
+    {
+     "m": "17",
+     "f": "2",
+     "alinti": "usulsüzlük cezası uygulanarak resen kapatılır",
+     "anlam": "Başvurmayanın belgesi."
+    },
+    {
+     "m": "20",
+     "f": "2",
+     "alinti": "1 (bir) yıl süreyle hariçte işleme rejiminden yararlandırılmaz",
+     "anlam": "Sahtecilik."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "haricisleme-sonuc-k1",
+     "deste": "kavram",
+     "on": "Tam muafiyet ne zaman?",
+     "arka": "Bedelsiz garanti veya hata tamirinde",
+     "m": "3"
+    },
+    {
+     "id": "haricisleme-sonuc-k2",
+     "deste": "sure",
+     "on": "Kapatma başvurusu?",
+     "arka": "Süre sonundan 1 ay",
+     "m": "17"
+    },
+    {
+     "id": "haricisleme-sonuc-k3",
+     "deste": "sure",
+     "on": "Başvurmayana verilen ikinci süre?",
+     "arka": "1 ay",
+     "m": "17"
+    },
+    {
+     "id": "haricisleme-sonuc-k4",
+     "deste": "kavram",
+     "on": "INF 2 ne işe yarar?",
+     "arka": "Üçgen trafikte muafiyeti belgeler",
+     "m": "3"
+    },
+    {
+     "id": "haricisleme-sonuc-k5",
+     "deste": "sure",
+     "on": "Sahtecilikte rejimden men?",
+     "arka": "1 yıl",
+     "m": "20"
+    },
+    {
+     "id": "haricisleme-sonuc-k6",
+     "deste": "kavram",
+     "on": "İthalat yapılmadıysa vergi hangi tarihten?",
+     "arka": "İhraç tarihinden",
+     "m": "20"
+    },
+    {
+     "id": "haricisleme-sonuc-k7",
+     "deste": "kavram",
+     "on": "Süre bittikten sonra aynen dönen eşya?",
+     "arka": "Usulsüzlük cezası",
+     "m": "21"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Gidiş ve dönüş",
+    "adimlar": [
+     {
+      "ad": "Belge",
+      "sure": "En çok 12 ay",
+      "ayrinti": "Bakanlıktan alınır (m.6, 9)."
+     },
+     {
+      "ad": "Geçici ihracat",
+      "sure": "Gerekirse teminat",
+      "ayrinti": "İhracatta vergi varsa tutarı kadar (m.13)."
+     },
+     {
+      "ad": "İşleme",
+      "sure": "Yurt dışında",
+      "ayrinti": "Üretim, montaj, tamir, yenileme (m.3)."
+     },
+     {
+      "ad": "İthalat",
+      "sure": "Süre içinde",
+      "ayrinti": "Kısmi veya tam muafiyetle (m.3, 16)."
+     },
+     {
+      "ad": "Kapatma",
+      "sure": "1 ay içinde başvuru",
+      "ayrinti": "Bölge müdürlüğü kapatır (m.17)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Giden senindi, vergisini bir daha ödemezsin; eklenen değeri ödersin."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 ay başvur, 1 ay uyarı, sonra resen."
+    }
+   ],
+   "tuzak": [
+    "Tamir ücretliyse tam muafiyet uygulanmaz.",
+    "Belgeyi Bakanlık verir ama taahhüdü ilgili bölge müdürlüğü kapatır."
+   ]
+  }
+ ]
+}

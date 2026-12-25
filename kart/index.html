@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=karar-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js"></script><script type="module" src="./app.js?v=mevzuat-1"></script></head>
+<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=menu-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=vergi-dayanagi-dogrudan"></script></head>
 <body><main id="workspace" class="workspace kart-sayfa">
 <header class="kart-ust no-print">
   <div class="kart-kimlik">
@@ -7,14 +7,20 @@
     <p class="kart-ust-baslik">Tarife Araştırma</p>
   </div>
   <nav class="kart-moduller" id="kart-moduller" aria-label="Diğer modüller">
-    <a href="../hesap/">Vergi Masası</a>
-    <a href="../kemt/">KEMT varakası</a>
-    <a href="../avci/">Tarife Karşılaştırma</a>
-    <a href="../tasit/">Yabancı plakalı taşıt</a>
-    <a href="../yolcu/">Yolcu muayenesi</a>
-    <a href="../sorf/">GTİP sörfü</a>
+    <a href="../mevzuat/">Mevzuat</a>
+    <a href="../akademi/">Akademi</a>
     <a href="../oyunlar/">Oyunlar</a>
-    <a href="../tanitim/">GTİP tanıtım</a>
+    <a href="../hesap/">Vergi Masası</a>
+    <details class="kart-muayene"><summary>Muayene</summary><div>
+      <a href="../kemt/">KEMT varakası</a>
+      <a href="../avci/">Tarife Karşılaştırma</a>
+      <a href="../sorf/">GTİP sörfü</a>
+      <a href="../yolcu/">Yolcu muayenesi</a>
+      <a href="../tasit/">Yabancı plakalı taşıt</a>
+      <a href="../kargo/">Hızlı kargo</a>
+      <a href="../mense/">Menşe</a>
+      <a href="../kiymet/">Gümrük kıymeti</a>
+    </div></details>
   </nav>
   <div class="kart-ust-eylemler">
     <button type="button" id="kart-menu" aria-expanded="false" aria-controls="kart-moduller" hidden>
@@ -51,13 +57,13 @@
 
 <div class="kart-yerlesim">
   <aside class="kart-agac" aria-label="Tarife ağacı">
-    <details id="agac-kap" open><summary id="agac-baslik">Tarife ağacı</summary><div id="agac"><p class="muted">Bir GTİP seç; fasılın pozisyonları burada listelenir.</p></div></details>
+    <details id="agac-kap" open><summary id="agac-baslik">Tarife ağacı</summary><div id="agac"><p class="muted">Bir GTİP seç; faslın pozisyonları burada listelenir.</p></div></details>
   </aside>
 
   <article class="kart" id="kart" aria-live="polite">
     <section class="kart-bos" id="bos">
       <h1>Araştırma</h1>
-      <p>Kod, eşya adı ya da mevzuat kelimesi yaz. Sonuçlar GTİP ve mevzuat diye ayrı gelir. Bir kod seçince o koda ait vergiler, önlemler, gözetim, okunuş ve notlar bu ekranda açılır.</p>
+      <p>Kod, eşya adı ya da mevzuat kelimesi yaz. GTİP ve mevzuat sonuçları ayrı ayrı gösterilir. Bir kod seçince o koda ait vergiler, önlemler, gözetim, okunuş ve notlar bu ekranda açılır.</p>
       <p class="muted">Örnekler: <a href="?gtip=851632000011">8516.32.00.00.11</a> · <a href="?gtip=330300100000">3303.00.10.00.00</a> · <a href="?gtip=640399930000">6403.99.93.00.00</a></p>
     </section>
     <div id="icerik" hidden>
@@ -89,6 +95,7 @@
         <p class="degisim" id="kapsam-uyari" role="status" hidden></p>
         <dl class="vergiler" id="vergiler"></dl>
         <div id="diger-vergiler" class="onlemler"></div>
+        <div id="vergi-dayanaklari" hidden></div>
         <details id="mense-kap" class="mense-kap"><summary><h3>Bütün menşeler</h3><span class="muted"> · ülkelere göre GV, İGV ve EMY</span></summary>
           <div id="mense-tablo"><p class="muted">Açınca hesaplanır.</p></div>
         </details>
@@ -147,7 +154,7 @@
 
     <section class="soru-bolum kart-panel bolum-karti bagimsiz-bolum ton-vergi" id="soru-bolum" tabindex="-1" aria-labelledby="soru-baslik">
       <h2 id="soru-baslik">Ne sormalı?</h2>
-      <p class="muted">Kod belli değilken eşyaya sorulacak soru. Yalnız vergiyi, belgeyi veya önlemi değiştiren ayrımlar sorulur; hepsi 2026 cetvelinden gelir.</p>
+      <p class="muted">GTİP’i belirlemek için eşya hakkında sorulacak sorular. Yalnız vergiyi, belgeyi veya önlemi değiştiren ayrımlar sorulur; hepsi 2026 cetvelinden gelir.</p>
       <div id="soru"><p>Yukarıdaki kutuya eşya adını (ör. klima, çikolata) veya dört haneli pozisyonu (ör. 8415) yaz, “Ne sormalı?” satırına dokun.</p></div>
     </section>
 

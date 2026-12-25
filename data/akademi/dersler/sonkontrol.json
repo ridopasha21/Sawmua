@@ -1,0 +1,330 @@
+{
+ "id": "sonkontrol",
+ "ad": "Sonradan Kontrol ve Riskli İşlemlerin Kontrolü Yönetmeliği",
+ "kisa": "Sonradan Kontrol Yön.",
+ "belge": "7.5.12555",
+ "aciklama": "Beyanın eşya teslim edildikten sonra ilgilinin yerinde kontrolü.",
+ "konular": [
+  {
+   "id": "kontrol",
+   "ad": "Sonradan kontrolün yetkisi, planı ve yürütülmesi",
+   "dk": 35,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16"
+   ],
+   "amac": "Sonradan kontrolü kimin, hangi plana göre ve hangi sürelerle yaptığını bilmek.",
+   "anlatim": [
+    {
+     "b": "Neden eşya gittikten sonra?",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Her eşyayı sınırda uzun uzun incelemek ticareti durdurur. Bu yüzden idare bir kısmını hızla bırakır, sonra firmanın defter ve belgelerine bakar. Hız ile denetim böyle dengelenir.",
+      "Kontrol yalnız beyan sahibini kapsamaz. İşlemle dolaylı ilgisi olan ya da ticari belgeleri elinde bulunduran kişiler de kapsama girer. Konu veya dönem daraltılabilir."
+     ],
+     "ornek": "Firma üç yıl aynı makine parçasını aynı pozisyondan beyan etti. Kontrol yalnız bu parçaya ve belirli bir yıla ayrılabilir."
+    },
+    {
+     "b": "Müfettiş ile muayene memurunun işi",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Sonradan kontrol, Ticaret Bakanlığı müfettişinin işidir. Gümrük idaresinde ikincil kontrol, belge kontrolü ve ertelenmiş kontrol ise muayene memurundadır.",
+      "Üç kontrolün adında “sonradan” duygusu vardır; bu yüzden karışır. Yeri ve görevliyi sor: firmada sistemli inceleme müfettişe, idaredeki beyanname kontrolü muayene memuruna aittir."
+     ],
+     "ornek": "Ertelenmiş kontrole ayrılan beyannameyi gümrükte muayene memuru inceler. Aynı firmanın üç yıllık defterlerini yerinde inceleyecek kişi müfettiştir."
+    },
+    {
+     "b": "Plan, program, onay",
+     "m": [
+      "4",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Rastgele firma seçmek hem adil değildir hem verimli değildir. Genel Müdürlük risk ve veri analizinden yararlanır, Teftiş Başkanlığının görüşünü alır ve yıllık planı belirler.",
+      "Program sonra sonradan kontrol komisyonuna gider. Olumlu görüş ve Bakan onayıyla yürürlüğe girer. Plan dışı kontrol mümkündür ama aynı usul izlenir; “plan dışı” onaysız demek değildir."
+     ],
+     "ornek": "Yıl ortasında yeni bir risk ortaya çıktı. Firma yıllık planda yok diye kontrol engellenmez; program hazırlanır, komisyon görüşü ve Bakan onayı alınır."
+    },
+    {
+     "b": "Haber verme ve erteleme",
+     "m": [
+      "10",
+      "11"
+     ],
+     "p": [
+      "Müfettiş, başlamadan en az on gün önce bildirim yapar. Kişi, tebliğden itibaren bir hafta içinde kabul edilebilir bir neden yazarak erteleme isteyebilir. Erteleme kendiliğinden doğmaz, istisnadır.",
+      "Bildirim belgelerin yok edilmesine yol açacaksa önceden haber verilmez; bilgi kontrol yerinde verilir. Müfettiş kimliğini gösterir, başlama günü ve saati tutanağa yazılır."
+     ],
+     "ornek": "Firmanın muhasebecisi ameliyat olacak. Firma tebliğden üç gün sonra belgesiyle başvurdu; tarih ertelenebilir. Yirmi gün sonra yapılan istek ise bir haftalık süreyi kaçırmıştır."
+    },
+    {
+     "b": "Firma ne yapmak zorunda, müfettiş ne yapabilir?",
+     "m": [
+      "12",
+      "14"
+     ],
+     "p": [
+      "Firma defter, kayıt ve veriye erişim sağlar, uygun çalışma yeri verir. Bunun için ücret isteyemez. Müfettiş iş yerinin her yerine girip inceleyebilir, ama kişi veya vekili orada bulunur.",
+      "Çalışma saati firmanın mesai saatidir. Mesai dışına geçmek firmanın kabulüne bağlıdır. Müfettiş yalnız eksik aramaz; firmanın yararına olan hususu da inceler."
+     ],
+     "ornek": "İncelemede bir işlemde az, başka işlemde fazla vergi ödendiği görüldü. Fazla ödeme de kişinin lehine bir husus olarak incelenir."
+    },
+    {
+     "b": "“Tespit sayılır” ne sonuç doğurur?",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "4458 sayılı Kanun, hatasını idareden önce kendisi bildiren yükümlüye daha düşük ceza uygular. Peki kontrol yazısını aldıktan sonra bildirirse ne olur? Genel Müdürlüğün riskli olarak saptadığı işlemlerde, yazılı bildirimden nihai bilgilendirmenin tebliğine kadar olay idarece tespit edilmiş sayılır.",
+      "Böylece kişi kontrolün geleceğini öğrenip son anda “kendim bildirdim” indirimine sığınamaz. Hükmün sınırı da önemlidir: belirtilen dönem ve saptanan riskli işlemler."
+     ],
+     "ornek": "Firma kontrol yazısını 2 Mayıs'ta aldı, riskli bulunan işlemdeki eksikliği 5 Mayıs'ta bildirdi. Bu bildirim, idare tespitinden önce yapılmış sayılmaz."
+    },
+    {
+     "b": "Görüş, rapor ve sonrası",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Müfettiş önemli tespitlerini rapora bağlamadan önce kişiye sorar. Kişi on günde cevap verir, yazılı isterse on güne kadar ek süre alabilir. Bu savunma imkânıdır.",
+      "Rapor Teftiş Başkanlığınca birimlere gider; birimler en geç bir ayda görüş bildirir. Görüş ayrılığı yoksa Genel Müdürlük işlemin yapılması için bölge müdürlüğüne yollar."
+     ],
+     "ornek": "Görüş yazısı 1 Haziran'da tebliğ edildi. Olağan süre 11 Haziran'a kadardır. Yazılı istekle en çok on gün eklenirse 21 Haziran'a uzar.",
+     "dikkat": "Alacağın zamanaşımına dört aydan az kaldıysa beklenmez; Yönetmelik acele yol öngörür."
+    }
+   ],
+   "temel": [
+    "Eşya gümrükten çıktıktan sonra da beyanın doğru olup olmadığı incelenebilir. Buna sonradan kontrol denir.",
+    "Bu inceleme firmanın kendi yerinde yapılır.",
+    "Kontrolü müfettiş yapar; muayene memuru ise gümrük idaresindeki ikincil kontrolü yapar."
+   ],
+   "sinav": [
+    "Sonradan kontrolü Ticaret Bakanlığı müfettişleri yapar (m.5).",
+    "Gümrük idarelerinde ikincil kontrol, belge kontrolü ve ertelenmiş kontrol muayene memurlarının işidir (m.5).",
+    "Program, komisyonun olumlu görüşü ve Bakan onayıyla yürürlüğe girer (m.9).",
+    "Kontrolden en az on gün önce bildirim yapılır (m.10). Kişi bir hafta içinde geçerli neden göstererek erteleme isteyebilir (m.10).",
+    "Kişi, tespitlere on günde görüş verir; yazılı isterse on güne kadar ek süre alır (m.16)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Komisyon, Bakan Yardımcısının başkanlığında yılda en az bir kez toplanır."
+    },
+    {
+     "m": "10",
+     "p": "Bildirim kontrolün amacını tehlikeye düşürecekse önceden yapılmaz; bilgi yerinde verilir."
+    },
+    {
+     "m": "15",
+     "p": "Kişiye bildirim tarihinden nihai bilgilendirmeye kadar, Genel Müdürlüğün saptadığı riskli işlemler idarece tespit sayılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim, neyi yapar?",
+     "basliklar": [
+      "İş",
+      "Yetkili"
+     ],
+     "satirlar": [
+      [
+       "Sonradan kontrol",
+       "Müfettiş"
+      ],
+      [
+       "İkincil kontrol, belge kontrolü, ertelenmiş kontrol",
+       "Gümrük muayene memuru"
+      ],
+      [
+       "Yıllık plan",
+       "Genel Müdürlük, Teftiş Başkanlığının görüşüyle"
+      ],
+      [
+       "Programın onayı",
+       "Bakan"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre",
+      "Madde"
+     ],
+     "satirlar": [
+      [
+       "Önceden bildirim",
+       "En az 10 gün",
+       "10"
+      ],
+      [
+       "Erteleme isteği",
+       "1 hafta",
+       "10"
+      ],
+      [
+       "Görüş bildirme",
+       "10 gün",
+       "16"
+      ],
+      [
+       "Görüş için ek süre",
+       "10 güne kadar",
+       "16"
+      ],
+      [
+       "Birimlerin rapor görüşü",
+       "En geç 1 ay",
+       "16"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "2",
+     "alinti": "belge kontrolü veya ertelenmiş kontrol kapsamında işlem gören gümrük beyannamelerinin kontrol işlemleri gümrük muayene memurları tarafından",
+     "anlam": "Muayene memurunun payı."
+    },
+    {
+     "m": "8",
+     "f": "2",
+     "alinti": "Sonradan kontrol planlı ve sistematiktir",
+     "anlam": "Temel ilke."
+    },
+    {
+     "m": "12",
+     "f": "1",
+     "alinti": "kişinin lehine ve aleyhine olan tüm hususları inceler",
+     "anlam": "Tarafsızlık."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "komisyonun olumlu görüşü ve Bakan onayı ile yürürlüğe girer",
+     "anlam": "Programın yürürlüğü."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sonkontrol-kontrol-k1",
+     "deste": "makam",
+     "on": "Sonradan kontrolü kim yapar?",
+     "arka": "Ticaret Bakanlığı müfettişleri",
+     "m": "5"
+    },
+    {
+     "id": "sonkontrol-kontrol-k2",
+     "deste": "makam",
+     "on": "İkincil kontrolü kim yapar?",
+     "arka": "Gümrük muayene memuru",
+     "m": "5"
+    },
+    {
+     "id": "sonkontrol-kontrol-k3",
+     "deste": "sure",
+     "on": "Kontrolden ne kadar önce bildirilir?",
+     "arka": "En az 10 gün",
+     "m": "10"
+    },
+    {
+     "id": "sonkontrol-kontrol-k4",
+     "deste": "sure",
+     "on": "Erteleme isteği süresi?",
+     "arka": "Tebliğden itibaren 1 hafta",
+     "m": "10"
+    },
+    {
+     "id": "sonkontrol-kontrol-k5",
+     "deste": "sure",
+     "on": "Tespitlere görüş süresi?",
+     "arka": "10 gün",
+     "m": "16"
+    },
+    {
+     "id": "sonkontrol-kontrol-k6",
+     "deste": "makam",
+     "on": "Program kimin onayıyla yürürlüğe girer?",
+     "arka": "Bakan",
+     "m": "9"
+    },
+    {
+     "id": "sonkontrol-kontrol-k7",
+     "deste": "kavram",
+     "on": "Kontrol nerede yapılır?",
+     "arka": "Esas olarak kişinin kendi yerinde",
+     "m": "6"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Sonradan kontrol nasıl ilerler?",
+    "adimlar": [
+     {
+      "ad": "Plan ve program",
+      "sure": "Yıllık",
+      "ayrinti": "Genel Müdürlük hazırlar, Bakan onaylar (m.8, 9)."
+     },
+     {
+      "ad": "Bildirim",
+      "sure": "En az 10 gün önce",
+      "ayrinti": "Amaç tehlikeye girecekse yapılmaz (m.10)."
+     },
+     {
+      "ad": "Başlama",
+      "sure": "Tutanakla",
+      "ayrinti": "Müfettiş kimliğini gösterir, tarih ve saat yazılır (m.11)."
+     },
+     {
+      "ad": "İnceleme",
+      "sure": "Mesai saatinde",
+      "ayrinti": "Lehte ve aleyhte bütün hususlara bakılır (m.12, 14)."
+     },
+     {
+      "ad": "Görüş isteme",
+      "sure": "10 gün",
+      "ayrinti": "Kişi tespitlere görüş bildirir (m.16)."
+     },
+     {
+      "ad": "Rapor",
+      "sure": "Sonunda",
+      "ayrinti": "Sonradan kontrol raporu düzenlenir (m.16)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10 gün önce haber, 10 gün görüş, 10 gün ek."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Müfettiş firmaya gider, muayene memuru masasında kalır."
+    }
+   ],
+   "tuzak": [
+    "Sonradan kontrolü muayene memuru yapmaz.",
+    "Plan dışında da kontrol yapılabilir.",
+    "Mesai dışında kontrol ancak kişi kabul ederse yapılır."
+   ]
+  }
+ ]
+}

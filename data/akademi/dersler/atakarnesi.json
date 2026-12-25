@@ -1,0 +1,710 @@
+{
+ "id": "atakarnesi",
+ "ad": "ATA Karnesi Tebliği (Geçici İthalat Seri No: 4)",
+ "kisa": "ATA Karnesi",
+ "belge": "9.5.8891",
+ "aciklama": "Fuar, mesleki malzeme ve numune gibi eşyanın ATA karnesiyle geçici girişi, süresi, çıkışı ve kefilin sorumluluğu.",
+ "konular": [
+  {
+   "id": "karne",
+   "ad": "ATA karnesi ve giriş işlemi",
+   "dk": 25,
+   "maddeler": [
+    "2",
+    "3",
+    "4"
+   ],
+   "amac": "ATA karnesinin ne olduğunu, hangi eşya için kullanıldığını ve girişte memurun ne yapacağını öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Karne ne işe yarar?",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "İtalyan firma makinesini İzmir’deki fuarda gösterecek, sonra geri götürecek. Satış olmadığı için vergi alınması anlamsızdır, ama makinenin burada kalma riski vardır. ATA karnesi bu riski uluslararası kefaletle çözer.",
+      "Karne aynı anda üç iş görür: eşyayı tanıtır, vergiyi teminata bağlar ve beyanname yerine geçer. ATA, Fransızca ve İngilizce “geçici kabul” sözlerinin ilk harflerinden gelir."
+     ]
+    },
+    {
+     "b": "Her eşya karneyle gelebilir mi?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Hayır. Türkiye Geçici İthalat Sözleşmesi’nin on ekindeki eşya için karneyi kabul eder: sergi ve fuar, mesleki malzeme, konteyner ve numune, eğitim ve bilim, spor, turizm tanıtımı, sınır ticareti, insani yardım, imalat ve hayvanlar.",
+      "Taşıma araçları karnenin dışındadır. Posta yoluyla gelen eşyada da karne kabul edilmez."
+     ],
+     "ornek": "Belgesel ekibi kamera, mikrofon ve tripodla geldi. Bunlar mesleki malzemedir ve karneye uygundur. Ekibin kiralık minibüsü ise karneye yazılamaz."
+    },
+    {
+     "b": "Girişte memurun yaptığı iş",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Önce karneye bakılır: geçerli mi, kutuları dolu mu, eşya listede mi? İbraz eden kişi temsilci ise adı karnede yazıyor mu? Yazmıyorsa vekâletname istenir.",
+      "Sonra karne tescil edilir ve ithal sayfasına eşyanın en geç hangi gün çıkacağı yazılır.",
+      "Muayenede eşya karnedeki listeyle karşılaştırılır; seri numarası ve ayırt edici işaretler tutanağa geçirilir. Tutanağın bir örneği karnenin çıkış parçasına eklenir. Neden? Çıkıştaki memur, giren eşyanın aynısı olup olmadığını buradan anlar."
+     ],
+     "dikkat": "Karne sahibinin pasaportuna ayrıca işaret konulmaz."
+    },
+    {
+     "b": "Süresi geçmiş karne ve önceden beyan",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Karne, geçerlilik süresi içinde tescil edilmelidir. Eşya yarın gelecekse bile karne bugün bitiyorsa giriş bu karneyle yapılamaz.",
+      "Zaman kazanmak isteyen, eşya giriş gümrüğüne varmadan bilgileri elektronik olarak beyan edebilir. Bu, kapıdaki bekleme süresini kısaltır ama karnenin ibrazını kaldırmaz."
+     ],
+     "ornek": "Karne 8 Nisan’a kadar geçerli, eşya 9 Nisan’da geldi. Bu karne tescil edilemez; yeni karne gerekir."
+    }
+   ],
+   "temel": [
+    "Fuar standı, kamera, numune gibi eşya kısa süre için gelir ve geri gider.",
+    "ATA karnesi hem beyanname hem teminat yerine geçer.",
+    "Karnedeki eşya ile gelen eşya karşılaştırılır, ayırt edici özellikleri tutanağa yazılır."
+   ],
+   "sinav": [
+    "ATA karnesi, taşıma araçları dışındaki eşyanın geçici ithalinde kullanılır (m.2).",
+    "Karne beyanname yerine geçtiği için ayrıca geçici ithalat beyannamesi düzenlenmez (m.4).",
+    "Posta trafiğinde ATA karnesi kabul edilmez (m.3).",
+    "Temsilcinin adı karnede açıkça yazmıyorsa vekâletname aranır (m.4).",
+    "Eşyanın yeniden ihraç edileceği son gün, karnenin geçerlilik tarihini aşamaz (m.4)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Karne, geçerlilik süresi içinde tescil edilir. Süresi geçmiş karneyle giriş yapılamaz."
+    },
+    {
+     "m": "4",
+     "p": "Kabul için eşya, Türkiye’nin taraf olduğu sözleşme eklerindeki listelerden birinde olmalıdır."
+    },
+    {
+     "m": "4",
+     "p": "Memur tahsis yerini ve amacını da yazar; sonraki denetim buna göre yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "ATA karnesi neyin yerine geçer?",
+     "basliklar": [
+      "Normal geçici ithalat",
+      "ATA karnesiyle"
+     ],
+     "satirlar": [
+      [
+       "Geçici ithalat beyannamesi",
+       "Karnenin kendisi"
+      ],
+      [
+       "Ayrı teminat",
+       "Kefil kuruluşun uluslararası kefaleti"
+      ],
+      [
+       "Vekâletname",
+       "Temsilci karnede açıkça yazılıysa gerekmez"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": null,
+     "alinti": "taşıma araçları hariç olmak üzere eşyanın geçici ithali için kullanılan",
+     "anlam": "Kapsam."
+    },
+    {
+     "m": "3",
+     "f": null,
+     "alinti": "posta trafiğinde ATA karneleri kabul edilmeyecektir",
+     "anlam": "Türkiye’nin çekincesi."
+    },
+    {
+     "m": "4",
+     "f": null,
+     "alinti": "ayrıca geçici ithalat beyannamesi düzenlenmesine gerek bulunmamaktadır",
+     "anlam": "Karne beyannamedir."
+    },
+    {
+     "m": "4",
+     "f": null,
+     "alinti": "giriş gümrük idaresine varışından önce elektronik olarak beyan edilebilir",
+     "anlam": "Önceden beyan."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "atakarnesi-karne-k1",
+     "deste": "kavram",
+     "on": "ATA ne demek?",
+     "arka": "Geçici kabul",
+     "m": "2"
+    },
+    {
+     "id": "atakarnesi-karne-k2",
+     "deste": "kavram",
+     "on": "ATA karnesi taşıt için kullanılır mı?",
+     "arka": "Hayır",
+     "m": "2"
+    },
+    {
+     "id": "atakarnesi-karne-k3",
+     "deste": "kavram",
+     "on": "Postayla gelen eşyada?",
+     "arka": "Kabul edilmez",
+     "m": "3"
+    },
+    {
+     "id": "atakarnesi-karne-k4",
+     "deste": "kavram",
+     "on": "Ayrı beyanname gerekir mi?",
+     "arka": "Hayır",
+     "m": "4"
+    },
+    {
+     "id": "atakarnesi-karne-k5",
+     "deste": "sayi",
+     "on": "ATA karnesinin kullanılabildiği sözleşme eki sayısı?",
+     "arka": "10",
+     "m": "3"
+    },
+    {
+     "id": "atakarnesi-karne-k6",
+     "deste": "kavram",
+     "on": "Temsilcinin adı yoksa?",
+     "arka": "Vekâletname ibraz edilir",
+     "m": "4"
+    },
+    {
+     "id": "atakarnesi-karne-k7",
+     "deste": "kavram",
+     "on": "Ayniyet neyle belirlenir?",
+     "arka": "Tutanak, seri numarası ve ayırt edici işaretler",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Girişte ATA karnesi",
+    "adimlar": [
+     {
+      "ad": "Kontrol",
+      "sure": "Karne geçerli mi?",
+      "ayrinti": "Karnenin süresi, eşyanın listede olması ve kutuların doluluğu (m.4)."
+     },
+     {
+      "ad": "Tescil",
+      "sure": "Süre yazılır",
+      "ayrinti": "Son çıkış günü ithal sayfasına işlenir (m.4)."
+     },
+     {
+      "ad": "Muayene",
+      "sure": "Ayniyet",
+      "ayrinti": "Karne ile eşya karşılaştırılır, tutanak düzenlenir (m.4)."
+     },
+     {
+      "ad": "Teslim",
+      "sure": "İthal sayfası koparılır",
+      "ayrinti": "Mühür ve imzadan sonra eşya çıkar (m.4)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "ATA: hem kimlik hem kefil hem beyanname."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Araç ve posta ATA’ya binmez."
+    }
+   ],
+   "tuzak": [
+    "Karne yalnız teminat belgesi değildir; beyanname olarak da kabul edilir.",
+    "ATA karnesi ile taşıt için kullanılan geçiş karnesi karıştırılmamalıdır."
+   ]
+  },
+  {
+   "id": "sure",
+   "ad": "Süre, uzatma ve çıkış",
+   "dk": 25,
+   "maddeler": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "12",
+    "13"
+   ],
+   "amac": "Eşyanın ne kadar kalabileceğini, sürenin nasıl uzatıldığını ve rejimin nasıl bittiğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "İki ayrı süre var",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Birincisi karnenin geçerlilik süresidir ve karneyi veren kuruluş belirler. İkincisi eşyanın Türkiye’de kalma süresidir ve gümrük verir. İkincisi birincisini asla geçemez.",
+      "Kalma süresi yetmezse, süre dolmadan dilekçeyle uzatma istenir. Eşya yerinde ve amacına uygun kullanılıyorsa karnenin son gününe kadar uzatılabilir."
+     ],
+     "ornek": "Karne 30 Kasım’a kadar geçerli. Fuar eşyasına 15 Eylül’e kadar süre verildi. Firma ağustosta uzatma isterse en çok 30 Kasım’a kadar alabilir."
+    },
+    {
+     "b": "Karnenin süresi bitiyorsa",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "Karnenin kendisi uzatılamaz. Eşya daha kalacaksa karneyi veren kuruluştan yeni karne alınır ve eski karnenin süresi dolmadan eşyanın bulunduğu yerdeki gümrüğe sunulur. Eski kayıt kapatılır, yeni karneyle yeniden giriş yapılmış gibi işlem görür."
+     ]
+    },
+    {
+     "b": "Rejim nasıl biter?",
+     "m": [
+      "5",
+      "12",
+      "13"
+     ],
+     "p": [
+      "Olağan yol eşyanın geri gitmesidir. Çıkışta karnenin çıkış sayfası koparılır, kayıt kapatılır.",
+      "Başka yollar da çıkış sayılır: eşya vergileri ödenerek serbest dolaşıma girebilir, antrepoya veya geçici depolama yerine konulabilir ya da Hazineye yük getirmeden gözetim altında imha edilebilir.",
+      "Yangın gibi bir olayda eşya tümüyle yok olmuşsa ve bu kanıtlanırsa ithalat vergisi istenmez."
+     ],
+     "dikkat": "Hasarlı eşya ile yok olmuş eşya farklıdır. Hasarlı eşyada vergilendirme, gümrüğe terk veya imha seçenekleri vardır."
+    },
+    {
+     "b": "Eşya amacına uygun kullanılmalı",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Fuarda gösterilmek için gelen makine atölyede üretimde çalıştırılamaz. Eşya, belirtilen yerde ve amaçla, karne sahibi tarafından kullanılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Eşya için bir kalma süresi verilir. Bu süre karnenin süresini geçemez.",
+    "Süre yetmezse uzatma istenir; karnenin süresi de yetmezse yeni karne alınır.",
+    "Eşya çıkınca karnenin çıkış sayfası koparılır."
+   ],
+   "sinav": [
+    "Sergi ve fuar eşyasına en az altı ay süre verilir (m.6).",
+    "Mesleki malzemeye, daha kısa süre istenmedikçe karnenin süresi kadar süre verilir (m.6).",
+    "Uzatma, karnenin geçerlilik süresini aşamaz (m.7).",
+    "Karnenin süresi uzatılamaz; eşya kalacaksa süresi içinde yeni karne sunulur (m.8).",
+    "Serbest dolaşıma giriş, antrepoya koyma ve gözetim altında imha da çıkış hükmündedir (m.12)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "Süreyi aşan eşyanın çıkışına, cezanın ödenmesi veya güvenceye bağlanması hâlinde izin verilir."
+    },
+    {
+     "m": "5",
+     "p": "Eşya mücbir sebeple tümüyle kullanılmaz hâle gelirse ve bu kanıtlanırsa ithalat vergisi alınmaz."
+    },
+    {
+     "m": "12",
+     "p": "Çıkış koçanı yoksa, başka ülke gümrüğünün belgesi veya eşyanın yurt dışında olduğunu gösteren geçerli belge kabul edilebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hangi eşyaya ne kadar süre?",
+     "basliklar": [
+      "Eşya",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Sergi ve fuar",
+       "En az 6 ay"
+      ],
+      [
+       "Fuar eşyası başka etkinlikte de kullanılacaksa",
+       "Karnenin süresi kadar"
+      ],
+      [
+       "Konteyner, palet, numune",
+       "En az 6 ay"
+      ],
+      [
+       "Mesleki malzeme",
+       "Karnenin süresi kadar"
+      ],
+      [
+       "Sınır ticaretinde arazi ekipmanı",
+       "Talep edilen süre kadar"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "6 aydan az olmayacak şekilde yurtta kalma süresi verilecektir",
+     "anlam": "Fuar eşyası."
+    },
+    {
+     "m": "8",
+     "f": null,
+     "alinti": "mevcut karnenin süresi uzatılamayacağından",
+     "anlam": "Neden yeni karne gerekir?"
+    },
+    {
+     "m": "12",
+     "f": null,
+     "alinti": "imha edilmesi çıkış hükmündedir",
+     "anlam": "Çıkış sayılan hâl."
+    },
+    {
+     "m": "7",
+     "f": null,
+     "alinti": "karne geçerlilik süresini aşmayacak şekilde süre uzatımı yapılır",
+     "anlam": "Uzatmanın sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "atakarnesi-sure-k1",
+     "deste": "sure",
+     "on": "Fuar eşyasına en az süre?",
+     "arka": "6 ay",
+     "m": "6"
+    },
+    {
+     "id": "atakarnesi-sure-k2",
+     "deste": "sure",
+     "on": "Mesleki malzemeye süre?",
+     "arka": "Karnenin süresi kadar",
+     "m": "6"
+    },
+    {
+     "id": "atakarnesi-sure-k3",
+     "deste": "kavram",
+     "on": "Karnenin süresi uzatılır mı?",
+     "arka": "Hayır, yeni karne alınır",
+     "m": "8"
+    },
+    {
+     "id": "atakarnesi-sure-k4",
+     "deste": "kavram",
+     "on": "Uzatma ne zaman istenir?",
+     "arka": "Kalma süresi dolmadan",
+     "m": "7"
+    },
+    {
+     "id": "atakarnesi-sure-k5",
+     "deste": "kavram",
+     "on": "Antrepoya koymak çıkış sayılır mı?",
+     "arka": "Evet",
+     "m": "12"
+    },
+    {
+     "id": "atakarnesi-sure-k6",
+     "deste": "kavram",
+     "on": "Serbest dolaşıma giriş?",
+     "arka": "Çıkış hükmündedir",
+     "m": "12"
+    },
+    {
+     "id": "atakarnesi-sure-k7",
+     "deste": "kavram",
+     "on": "Eşya hangi amaçla kullanılır?",
+     "arka": "Tahsis amacına uygun",
+     "m": "9"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Eşya daha uzun kalacak mı?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Kalma süresi içinde mi başvuruluyor?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "İstenen gün karnenin geçerlilik süresi içinde mi?",
+      "secenek": [
+       [
+        "Evet",
+        "u"
+       ],
+       [
+        "Hayır",
+        "y"
+       ]
+      ]
+     },
+     "u": {
+      "sonuc": "Eşya yerinde ve amacına uygun kullanılıyorsa süre uzatılır.",
+      "m": "7"
+     },
+     "y": {
+      "sonuc": "Yeni ATA karnesi gerekir; mevcut karnenin süresi dolmadan sunulur.",
+      "m": "8"
+     },
+     "c": {
+      "sonuc": "Süre aşılmıştır; ihlal hükümleri incelenir.",
+      "m": "10"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kalma süresi esner, karne süresi esnemez."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Fuar ve numune: altı ay taban."
+    }
+   ],
+   "tuzak": [
+    "Altı ay, fuar eşyasının en çok değil en az süresidir.",
+    "Süre uzatımı ile yeni karne aynı işlem değildir."
+   ]
+  },
+  {
+   "id": "ihlal",
+   "ad": "Süre aşılırsa: kefil ve karne sahibi",
+   "dk": 25,
+   "maddeler": [
+    "9",
+    "10",
+    "11",
+    "13"
+   ],
+   "amac": "Eşya geri çıkmazsa verginin kimden, cezanın kimden isteneceğini ve süre zincirini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Gümrük gecikmeyi nasıl fark eder?",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Giriş gümrüğü her ayın ilk iş günü kayıtlara bakar. Kalma süresi bittikten sonra yirmi gün geçmiş ve kayıt hâlâ açıksa işlem başlatılır."
+     ]
+    },
+    {
+     "b": "Kefile yazılan yazı",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Karne uluslararası kefalete dayandığı için muhatap önce kefildir: Türkiye Odalar ve Borsalar Birliği. Gümrük, karnenin süresinin bitiminden itibaren bir yıl içinde yazmalıdır.",
+      "Kefilin, eşyanın aslında çıktığını gösterecek delil bulması için altı ayı vardır. Bulamazsa yedi gün içinde öder ya da teminat yatırır. Ödedikten sonra da üç ay içinde delil getirirse parasını geri alır."
+     ],
+     "ornek": "Karnenin süresi 10 Kasım 2026’da bitti. Gümrük en geç 10 Kasım 2027’ye kadar kefile yazar. Yazı 1 Mart 2027’de tebliğ edildiyse kefil 1 Eylül 2027’ye kadar delil sunar, sunamazsa 8 Eylül 2027’ye kadar öder."
+    },
+    {
+     "b": "Kim ne öder?",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Kefil vergiler için sorumludur. Ondan istenecek tutar, vergi toplamının en çok yüzde on fazlası olabilir. Para cezası ve faiz ise karne sahibinden istenir; çünkü kuralı bozan odur."
+     ],
+     "ornek": "Vergi toplamı 200.000 TL ise kefilden en çok 220.000 TL istenebilir. Ceza bu tutara eklenmez, karne sahibine ayrıca yazılır."
+    },
+    {
+     "b": "Karne sahibi yurt dışındaysa",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Ceza kararı, muhatabın ülkesinin resmî diline uygun hazırlanır ve Dışişleri Bakanlığı aracılığıyla tebliğ edilir. Ödenmezse 6183 sayılı Kanun yollarına bakılır. O da mümkün değilse kimlik sınır kapılarına bildirilir ve kişi yeniden geldiğinde alacak tahsil edilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Eşya zamanında çıkmazsa gümrük önce kefile yazar.",
+    "Kefil Türkiye Odalar ve Borsalar Birliğidir.",
+    "Kefil vergiyi öder; ceza ve faiz karne sahibinden istenir."
+   ],
+   "sinav": [
+    "Kefile tebligat, karnenin süresinin bitiminden itibaren bir yıl içinde yapılır (m.10).",
+    "Kefile delil sunması için altı ay verilir (m.10).",
+    "Delil gelmezse kefil yedi gün içinde öder veya teminat yatırır (m.10).",
+    "Ödemeden sonra üç ay içinde delil getirilirse para iade edilir (m.10).",
+    "Kefilden istenecek tutar, vergi toplamının yüzde on fazlasını aşamaz (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "9",
+     "p": "Giriş gümrüğü kayıtları her ayın ilk iş günü kontrol eder. Süresi biteli yirmi gün geçmiş kayıtlar için işlem başlar."
+    },
+    {
+     "m": "10",
+     "p": "Cezanın dayanağı 238 inci maddedir; ceza ve faiz karne sahibine yöneltilir."
+    },
+    {
+     "m": "11",
+     "p": "Karne sahibi yurt dışındaysa tebligat Dışişleri Bakanlığı aracılığıyla yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kimden ne istenir?",
+     "basliklar": [
+      "Alacak",
+      "Muhatap"
+     ],
+     "satirlar": [
+      [
+       "Vergiler ve en çok yüzde on fazlası",
+       "Kefil kuruluş"
+      ],
+      [
+       "Para cezası",
+       "Karne sahibi"
+      ],
+      [
+       "Faiz",
+       "Karne sahibi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "a",
+     "alinti": "1 (bir) yıl içerisinde tebligat yapılması gerekir",
+     "anlam": "Kefile yazma süresi."
+    },
+    {
+     "m": "10",
+     "f": "b",
+     "alinti": "6 (altı) aylık süre tanınır",
+     "anlam": "Delil süresi."
+    },
+    {
+     "m": "10",
+     "f": "c",
+     "alinti": "en geç 7 (yedi) gün içinde",
+     "anlam": "Ödeme süresi."
+    },
+    {
+     "m": "10",
+     "f": "b",
+     "alinti": "toplamının %10 fazlasını aşamaz",
+     "anlam": "Kefilin üst sınırı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "atakarnesi-ihlal-k1",
+     "deste": "sure",
+     "on": "Kefile tebligat süresi?",
+     "arka": "Karnenin bitiminden itibaren 1 yıl",
+     "m": "10"
+    },
+    {
+     "id": "atakarnesi-ihlal-k2",
+     "deste": "sure",
+     "on": "Kefilin delil süresi?",
+     "arka": "6 ay",
+     "m": "10"
+    },
+    {
+     "id": "atakarnesi-ihlal-k3",
+     "deste": "sure",
+     "on": "Delil yoksa ödeme?",
+     "arka": "7 gün",
+     "m": "10"
+    },
+    {
+     "id": "atakarnesi-ihlal-k4",
+     "deste": "sure",
+     "on": "Ödemeden sonra delil süresi?",
+     "arka": "3 ay",
+     "m": "10"
+    },
+    {
+     "id": "atakarnesi-ihlal-k5",
+     "deste": "oran",
+     "on": "Kefilin üst sınırı?",
+     "arka": "Vergilerin en çok yüzde 10 fazlası",
+     "m": "10"
+    },
+    {
+     "id": "atakarnesi-ihlal-k6",
+     "deste": "makam",
+     "on": "Kefil kuruluş?",
+     "arka": "Türkiye Odalar ve Borsalar Birliği",
+     "m": "10"
+    },
+    {
+     "id": "atakarnesi-ihlal-k7",
+     "deste": "makam",
+     "on": "Yurt dışına tebligat hangi yolla?",
+     "arka": "Dışişleri Bakanlığı aracılığıyla",
+     "m": "11"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Kefille süren zincir",
+    "olaylar": [
+     {
+      "sure": "0",
+      "ad": "Karnenin süresi biter",
+      "ayrinti": "Eşya çıkmamıştır."
+     },
+     {
+      "sure": "1 yıl içinde",
+      "ad": "Kefile tebligat",
+      "ayrinti": "Eşyanın çıktığına dair delil istenir (m.10)."
+     },
+     {
+      "sure": "6 ay",
+      "ad": "Delil süresi",
+      "ayrinti": "Talep tarihinden itibaren işler (m.10)."
+     },
+     {
+      "sure": "7 gün",
+      "ad": "Ödeme veya teminat",
+      "ayrinti": "Altı ayın bitiminden itibaren (m.10)."
+     },
+     {
+      "sure": "3 ay",
+      "ad": "Son delil fırsatı",
+      "ayrinti": "Delil gelirse tutar iade edilir (m.10)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "1 yıl, 6 ay, 7 gün, 3 ay."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Vergi kefile, ceza sahibine."
+    }
+   ],
+   "tuzak": [
+    "Kefilden para cezası istenmez.",
+    "Bir yıl, eşyanın giriş gününden değil karnenin süresinin bitiminden sayılır."
+   ]
+  }
+ ]
+}

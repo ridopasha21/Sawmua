@@ -1,8 +1,13 @@
+import { readFile } from 'node:fs/promises';
+import { xlsxOku } from '../modules/xlsx-mini.js';
 import { test, expect, BUGUN } from './ortak.js';
 
 test('GTİP Sörfü: fasıl gezme, önlem süzgeci, ayrıntı ve Excel', async ({ page }) => {
   const hatalar = [];
   page.on('pageerror', e => hatalar.push(e.message));
+  await page.route('**/data/gumruk/gozetim.json', route => route.fulfill({
+    json: { meta: { kontrol: BUGUN }, tebligler: { 'Örnek': { kiymet: 'CIF' } }, kurallar: [['961380000011', 'Örnek', '1800', 'ton-brut', '', 0, 0]] },
+  }));
   await page.goto('/sorf/#96');
   await expect(page.locator('.sorf-satir').first()).toBeVisible({ timeout: 20000 });
   await expect(page.locator('#durum')).toContainText('Fasıl 96');
@@ -14,6 +19,12 @@ test('GTİP Sörfü: fasıl gezme, önlem süzgeci, ayrıntı ve Excel', async (
   await expect(satir.locator('.sorf-git')).toHaveAttribute('href', '../kart/?gtip=961380000011');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#excel')]);
   expect(dl.suggestedFilename()).toBe(`gtip-sorfu-fasil-96-${BUGUN}.xlsx`);
+  const [baslik, ...satirlar] = await xlsxOku(await readFile(await dl.path()));
+  expect(baslik.slice(0, 9)).toEqual(['GTİP', 'Üst tanımlar', 'Eşyanın tanımı', 'Ürün güvenliği ve denetimi', 'Gözetim', 'GV', 'İGV', 'ÖTV', 'KDV']);
+  const hedef = satirlar.find(r => r[0] === '9613.80.00.00.11');
+  expect(hedef[1]).not.toBe('');
+  expect(hedef[2]).not.toBe('');
+  expect(hedef[4]).toBe('Örnek · Birim CIF eşiği: 1.800 ABD $/ton (brüt ağırlık)');
   // Sonraki fasıl
   await page.locator('#onlem-secim label', { hasText: 'Damping' }).click();
   await page.click('#fasil-sonraki');
@@ -282,6 +293,68 @@ test('Sörf: EMY oranı ve maktu tutar görünür, menşeye bağlı dipnot kesin
   await expect(satır).toContainText('DTÖ üyesi olmayan ülkeler (Azerbaycan Cumhuriyeti hariç)');
   await page.getByRole('checkbox', { name: 'Ek mali yükümlülük (EMY)' }).check();
   await expect(satır).toBeVisible();
-  await page.getByRole('checkbox', { name: 'Olası eşleşmeleri de say' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Olası eşleşmeleri de göster' }).uncheck();
   await expect(page.locator('.sorf-satir')).toHaveCount(0);
+});
+
+test('Sörf Excel: fasıl yüklenirken ve hata sonrasında eski satırları indirmez; yeniden denenebilir', async ({ page }) => {
+  let istek = 0, birak;
+  const beklet = new Promise(resolve => { birak = resolve; });
+  await page.route('**/data/tarife/agac/05.json', async route => {
+    if (++istek === 1) { await beklet; await route.fulfill({ status: 503, body: '' }); }
+    else await route.continue();
+  });
+  await page.goto('/sorf/#01');
+  const excel = page.locator('#excel');
+  await expect(excel).toBeEnabled({ timeout: 20_000 });
+  await page.locator('#fasil').selectOption('05');
+  await expect(page.locator('#durum')).toHaveText(/Fasıl 05 yükleniyor/);
+  await expect(excel).toBeDisabled();
+  birak();
+  const tekrar = page.getByRole('button', { name: 'Yeniden dene' });
+  await expect(tekrar).toBeVisible();
+  await expect(excel).toBeDisabled();
+  await tekrar.click();
+  await expect(page.locator('.sorf-kod').first()).toHaveText('0501.00.00.00.00');
+  const indirme = page.waitForEvent('download');
+  await excel.click();
+  const dl = await indirme;
+  expect(dl.suggestedFilename()).toBe('gtip-sorfu-fasil-05-' + BUGUN + '.xlsx');
+  const rows = await xlsxOku(await readFile(await dl.path()));
+  expect(rows.length).toBeGreaterThan(1);
+  expect(rows.slice(1).every(row => String(row[0]).startsWith('05'))).toBe(true);
+  expect(istek).toBe(2);
+});
+
+test('Sörf Excel: yeni süzgeç uygulanmadan indirilemez; doğru satırlar indirilir', async ({ page }) => {
+  await page.goto('/sorf/#05');
+  const excel = page.locator('#excel');
+  await expect(excel).toBeEnabled({ timeout: 20_000 });
+  const yeniKod = '050290000000';
+  expect(await page.locator('#ara').evaluate((girdi, kod) => {
+    girdi.value = kod;
+    girdi.dispatchEvent(new Event('input', { bubbles: true }));
+    return document.getElementById('excel').disabled;
+  }, yeniKod)).toBe(true);
+  await expect(page.locator('.sorf-kod')).toHaveText(['0502.90.00.00.00']);
+  const indirme = page.waitForEvent('download');
+  await excel.click();
+  const dl = await indirme;
+  const rows = await xlsxOku(await readFile(await dl.path()));
+  expect(rows.map(row => row[0]).slice(1)).toEqual(['0502.90.00.00.00']);
+  await page.locator('#ara').fill('050999999999');
+  await expect(page.getByText('Süzgece uyan GTİP yok.')).toBeVisible();
+  await expect(excel).toBeDisabled();
+});
+
+test('Sörf: süzgeç uygulanırken açılan satır liste yenilenince açık kalır', async ({ page }) => {
+  await page.goto('/sorf/#030111000000');
+  const satır = page.locator('.sorf-satir').first();
+  await expect(satır).toBeVisible({ timeout: 30000 });
+  await satır.evaluate(e => { e.dataset.eski = '1'; });
+  // Süzgeç 250 ms sonra listeyi yeniden çizer; satır o süre dolmadan açılır.
+  await page.evaluate(() => { document.querySelector('#olasi').dispatchEvent(new Event('change')); document.querySelector('.sorf-satir summary').click(); });
+  await expect(page.locator('.sorf-satir[data-eski]')).toHaveCount(0);
+  await expect(satır).toHaveAttribute('open', '');
+  await expect(satır).toContainText('Veri doğrulama aralığı');
 });

@@ -1,0 +1,836 @@
+{
+ "id": "onaylanmis",
+ "ad": "Onaylanmış Kişi Statüsü Tebliği (Sıra No: 1)",
+ "kisa": "Onaylanmış Kişi Tebliği",
+ "belge": "9.5.15732",
+ "aciklama": "Statü belgesi, eksik beyan, teminat kolaylığı, mavi hat ve yaptırımlar.",
+ "konular": [
+  {
+   "id": "belge",
+   "ad": "Statü belgesi nasıl alınır?",
+   "dk": 25,
+   "maddeler": [
+    "4",
+    "5",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "amac": "Onaylanmış kişi statüsünün koşullarını, başvuru adımlarını ve belgenin süresini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Onaylanmış kişi neden var?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Gümrük her firmaya aynı süzgeçten bakarsa hem kendisi hem düzgün firma zaman kaybeder. Onaylanmış kişi statüsü, geçmişi temiz ve işi büyük firmaya hızlı yol açar.",
+      "Koşulları Gümrük Yönetmeliği m.22-24 sayar: en az iki yıldır faaliyet, temiz ceza geçmişi, kesinleşmiş borç bulunmaması, iki yılın her birinde en az iki milyon dolar fiili ihracat ya da en az bir milyonu ihracat olan yedi milyon dolarlık dış ticaret, ortalama en az otuz işçi. Dış ticaret sermaye şirketi gibi bazı firmalarda bu özel koşullar aranmaz."
+     ],
+     "ornek": "Firma bir yılda 1,5 milyon dolar ihracat ve 6 milyon dolar ithalat yaptı. İhracat iki milyona ulaşmıyor ama toplam 7,5 milyon ve ihracat bir milyonu geçiyor. Öbür yıl da böyleyse ikinci seçenekten koşulu sağlar."
+    },
+    {
+     "b": "Önce ön inceleme: OK1",
+     "m": [
+      "5",
+      "7"
+     ],
+     "p": [
+      "Firma doğrudan gümrüğe gitmez. Yetkilendirilmiş gümrük müşaviri dosyaya bakar ve otuz gün içinde olumlu ya da olumsuz rapor yazar. Süreyi aşan rapor geçersizdir.",
+      "Müşavir raporun doğruluğundan sorumludur. Verilen belgelerden biri sahteyse bunu bölge müdürlüğüne bildirir."
+     ]
+    },
+    {
+     "b": "Başvuru: kısa süreler",
+     "m": [
+      "8",
+      "9",
+      "10",
+      "12"
+     ],
+     "p": [
+      "Olumlu rapordan sonra beş iş günü içinde yetkili bölge müdürlüğüne başvurulur. Neden bu kadar kısa? Raporun gösterdiği temizlik güncel olsun diye.",
+      "Form eksik veya imzasızsa ya da rapor eklenmemişse üç iş günü verilir ve inceleme süresi durur. Başvuru zaten geç yapılmışsa ek süre verilmez, reddedilir."
+     ],
+     "ornek": "Rapor 4 Haziran Perşembe günü yazıldı. İzleyen beş iş günü 5, 8, 9, 10 ve 11 Haziran’dır (2026 takvimiyle). Son gün 11 Haziran’dır.",
+     "dikkat": "Geç başvuru ile eksik belge aynı şey değildir: biri reddedilir, öbürüne süre verilir."
+    },
+    {
+     "b": "Süre, yenileme ve değişiklik",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Belge iki yıl geçerlidir. Yenilemek isteyen, bitime dört ay kalınca başvurabilir; daha erken başvuru incelenmeden iade edilir.",
+      "Unvan veya adres değişirse belge yeni bilgilerle düzenlenir, ama sayısı ve bitiş tarihi aynı kalır. Kaybolan belgenin yerine en geç beş iş günü içinde aynı tarih ve sayıyla yenisi verilebilir."
+     ],
+     "ornek": "Belge 30 Kasım’da bitiyor. Temmuz ortasında yapılan başvuruda dört aydan fazla süre vardır ve iade edilir; ağustosta yapılabilir."
+    }
+   ],
+   "temel": [
+    "Gümrük, düzenli çalışan firmaya güvenir ve bazı kolaylıklar tanır. Bu firmaya onaylanmış kişi denir.",
+    "Önce yetkilendirilmiş gümrük müşaviri dosyayı inceler, sonra bölge müdürlüğü karar verir.",
+    "Belge iki yıl geçerlidir."
+   ],
+   "sinav": [
+    "Başvurudan önce OK1 tespiti için sözleşme yapılır (m.5).",
+    "Olumlu raporun düzenlenmesinden sonra beş iş günü içinde yetkili bölge müdürlüğüne başvurulur (m.9).",
+    "Götürü teminat istenmemişse başvuru en geç on iş günü içinde incelenir (m.10).",
+    "Belgenin süresi iki yıldır (m.13).",
+    "Bitimine dört aydan fazla süre varken yapılan yenileme başvurusu iade edilir (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Haklardan belge sahibi kendisi yararlanır, başkasına kullandıramaz."
+    },
+    {
+     "m": "12",
+     "p": "Form veya olumlu rapor eksikse üç iş günü verilir. Raporun geç düzenlenmesi veya başvurunun gecikmesi ise doğrudan ret nedenidir."
+    },
+    {
+     "m": "12",
+     "p": "Yetkilendirilmiş yükümlü sertifikası olan firmanın statü belgesi başvurusu reddedilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Başvuruda süreler",
+     "basliklar": [
+      "Adım",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "OK1 raporu",
+       "Sözleşmeyi izleyen 30 gün"
+      ],
+      [
+       "Başvuru",
+       "Raporu izleyen 5 iş günü"
+      ],
+      [
+       "Eksik tamamlama",
+       "3 iş günü"
+      ],
+      [
+       "İnceleme (götürü teminat yoksa)",
+       "En geç 10 iş günü"
+      ],
+      [
+       "Belgenin geçerliliği",
+       "2 yıl"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "13",
+     "f": "1",
+     "alinti": "Statü belgesinin geçerlilik süresi iki yıldır",
+     "anlam": "Belge süresi."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "düzenlenme tarihini izleyen beş iş günü içerisinde yapılır",
+     "anlam": "Başvuru süresi."
+    },
+    {
+     "m": "4",
+     "f": "6",
+     "alinti": "yararlanma yetkisi başkalarına kullandırılamaz",
+     "anlam": "Hak devredilemez."
+    },
+    {
+     "m": "13",
+     "f": "3",
+     "alinti": "dört aydan fazla süre kala yapılan başvurular",
+     "anlam": "Erken başvuru iade edilir."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "onaylanmis-belge-k1",
+     "deste": "sure",
+     "on": "Statü belgesi kaç yıl geçerli?",
+     "arka": "2 yıl",
+     "m": "13"
+    },
+    {
+     "id": "onaylanmis-belge-k2",
+     "deste": "sure",
+     "on": "Rapordan sonra başvuru süresi?",
+     "arka": "5 iş günü",
+     "m": "9"
+    },
+    {
+     "id": "onaylanmis-belge-k3",
+     "deste": "sure",
+     "on": "Eksik belge süresi?",
+     "arka": "3 iş günü",
+     "m": "12"
+    },
+    {
+     "id": "onaylanmis-belge-k4",
+     "deste": "sure",
+     "on": "Götürü teminatsız inceleme?",
+     "arka": "En geç 10 iş günü",
+     "m": "10"
+    },
+    {
+     "id": "onaylanmis-belge-k5",
+     "deste": "makam",
+     "on": "Belgeyi kim imzalar?",
+     "arka": "Gümrük ve dış ticaret bölge müdürü",
+     "m": "11"
+    },
+    {
+     "id": "onaylanmis-belge-k6",
+     "deste": "kavram",
+     "on": "Ön inceleme kodu?",
+     "arka": "OK1",
+     "m": "5"
+    },
+    {
+     "id": "onaylanmis-belge-k7",
+     "deste": "sure",
+     "on": "Yenilemeye en erken ne zaman başvurulur?",
+     "arka": "Bitime dört ay kala",
+     "m": "13"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Statü belgesine giden yol",
+    "adimlar": [
+     {
+      "ad": "Sözleşme",
+      "sure": "OK1",
+      "ayrinti": "Yetkilendirilmiş gümrük müşaviriyle yapılır (m.5)."
+     },
+     {
+      "ad": "Rapor",
+      "sure": "30 gün",
+      "ayrinti": "Olumlu veya olumsuz olur (m.7)."
+     },
+     {
+      "ad": "Başvuru",
+      "sure": "5 iş günü",
+      "ayrinti": "Yetkili bölge müdürlüğüne (m.9)."
+     },
+     {
+      "ad": "İnceleme",
+      "sure": "10 iş günü",
+      "ayrinti": "Götürü teminat istenmemişse (m.10)."
+     },
+     {
+      "ad": "Belge",
+      "sure": "2 yıl",
+      "ayrinti": "İki nüsha düzenlenir (m.11, 13)."
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "30 gün rapor, 5 iş günü başvuru, 3 iş günü eksik, 10 iş günü inceleme."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "İki statü birden olmaz: yetkilendirilmiş yükümlü, onaylanmış kişi belgesi alamaz."
+    }
+   ],
+   "tuzak": [
+    "Yenileme başvurusunun erken yapılması da kabul edilmez.",
+    "Üç iş günlük ek süre her eksiklik için değil, tebliğin saydığı eksikler içindir."
+   ]
+  },
+  {
+   "id": "kolaylik",
+   "ad": "Belgenin sağladığı kolaylıklar",
+   "dk": 30,
+   "maddeler": [
+    "17",
+    "18",
+    "20",
+    "21",
+    "26",
+    "27",
+    "31",
+    "34",
+    "37",
+    "38",
+    "42/A",
+    "43",
+    "44",
+    "54",
+    "56"
+   ],
+   "amac": "Eksik beyan, kısmi ve götürü teminat, mavi hat ve onaylanmış ihracatçı yetkisini ayırt etmek.",
+   "anlatim": [
+    {
+     "b": "Eksik beyan: belge sonra gelsin",
+     "m": [
+      "17",
+      "18",
+      "20",
+      "21"
+     ],
+     "p": [
+      "Eşya geldi ama A.TR yolda. Onaylanmış kişi beyannameyi BS-1 koduyla açar. Fatura, A.TR, menşe belgesi, navlun makbuzu ve sigorta poliçesi gibi belgeler sonradan verilebilir.",
+      "Süre tescilden itibaren bir aydır. Vergi indirimi sağlayan belge için gerekçe varsa üç ayı geçmeyen ek süre verilebilir. Kıymetle ilgili eksiklikte daha uzun süre de mümkündür. Götürü teminatı olmayan, belgenin fotokopisini sunarsa ayrıca teminat istenmez."
+     ],
+     "ornek": "Tescil 3 Mart, eksik belge A.TR. Belge en geç 3 Nisan’da verilir. Firma 3 Nisan’a kadar gerekçesiyle başvurursa ek süre alabilir."
+    },
+    {
+     "b": "Kısmi ve götürü teminat",
+     "m": [
+      "26",
+      "27",
+      "31",
+      "34",
+      "37",
+      "38"
+     ],
+     "p": [
+      "Kısmi teminat her işlem içindir: antrepo, gümrük kontrolü altında işleme ve geçici ithalatta ithalat vergilerinin yalnız yüzde onu teminata bağlanır.",
+      "Götürü teminat bir yıllık tek teminattır. Tutar, son bir yılda teminata konu olan vergilerin yüzde onudur; dahilde işlemeyi kapsıyorsa en az 250.000, kapsamıyorsa en az 75.000 avro olur. Hesap daha yüksek çıksa da en çok iki milyon avro istenebilir. İşlem yaptıkça teminattan düşülmez.",
+      "Yetki bir yıl sürer; yenilemek için son bir ay içinde başvurulur."
+     ],
+     "ornek": "Son bir yılda teminata konu vergiler 9 milyon avro. Yüzde onu 900.000 avro eder. Bu tutar 250.000’den çok, iki milyondan az olduğu için teminat 900.000 avrodur. Vergiler 30 milyon olsaydı üç milyon değil, iki milyon avro istenirdi.",
+     "dikkat": "İkisinde de yüzde on geçer. Fark, neyin yüzde onu olduğudur."
+    },
+    {
+     "b": "Mavi hat: önce çıkış, sonra kontrol",
+     "m": [
+      "42/A",
+      "43",
+      "44"
+     ],
+     "p": [
+      "Mavi hat yalnız ihracatta kullanılır. Eşya belge kontrolü ve muayene yapılmadan çıkar; beyan çıkıştan sonra incelenir. 1000 kodlu kesin ihracatta her onaylanmış kişiye açıktır, ama risk analizi izin verirse.",
+      "Öbür rejim kodları için ek koşullar vardır: imalatçı olmak, herhangi bir on iki aylık dönemde beş milyon dolar ihracat ya da yirmi milyon dolar toplam dış ticaret yapmak ve kural olarak ortalama en az yüz işçi çalıştırmak. Geri gelecek eşyada ayniyet tespiti gerekiyorsa mavi hat kullanılmaz; çünkü çıkarken bakılmayan eşya dönüşte tanınamaz."
+     ],
+     "ornek": "Tamire giden makinenin seri numarası çıkışta tespit edilmelidir. Bu beyanname mavi hatta işlem görmez.",
+     "dikkat": "“Mavi hat ithalatta da uygulanır” ifadesi yanlıştır."
+    },
+    {
+     "b": "Onaylanmış ihracatçı",
+     "m": [
+      "54",
+      "56"
+     ],
+     "p": [
+      "Normalde A.TR gümrükçe vize edilir. Onaylanmış ihracatçı, belgeyi kendi kaşesiyle vize eder; gümrüğe götürmez. Bu yüzden önce A.TR işini bildiğini göstermelidir: önceki takvim yılında ya da son bir yılda en az elli A.TR düzenleyip kullanmış olmak gerekir.",
+      "Yetkiyle birlikte sorumluluk da geçer. Belgedeki yanlıştan doğrudan firma sorumludur."
+     ],
+     "dikkat": "Bu tebliğdeki onaylanmış ihracatçı yetkisi yalnız A.TR içindir."
+    }
+   ],
+   "temel": [
+    "Belge tek bir hak değil, birkaç kolaylık getirir.",
+    "Bazıları belgeyle birlikte gelir, bazıları ayrıca istenir.",
+    "Mavi hatta eşya önce çıkar, beyan sonra kontrol edilir."
+   ],
+   "sinav": [
+    "Eksik beyan, kısmi teminat ve 1000 rejim kodunda mavi hat belgeyle birlikte gelir (m.4, 42/A).",
+    "Eksik belge bir ay içinde tamamlanır; vergi indirimi belgesinde üç aya kadar ek süre verilebilir (m.18).",
+    "Kısmi teminat yüzde ondur (m.26).",
+    "Götürü teminat, bir yıllık vergilerin yüzde onudur ve yetki bir yıl geçerlidir (m.34, 37).",
+    "Onaylanmış ihracatçı olmak için bir yılda en az elli A.TR kullanılmış olmalıdır (m.54)."
+   ],
+   "analiz": [
+    {
+     "m": "20",
+     "p": "Eksik beyan beyannamesinde BS-1 kodu yazılır."
+    },
+    {
+     "m": "27",
+     "p": "ÖTV’ye ekli (I) sayılı listedeki eşyanın ÖTV’sinde kısmi teminat uygulanmaz."
+    },
+    {
+     "m": "42/A",
+     "p": "1000 dışındaki kodlarda mavi hat için imalatçılık, beş milyon dolar ihracat veya yirmi milyon dolar dış ticaret ve kural olarak yüz işçi gibi ek koşullar aranır."
+    },
+    {
+     "m": "44",
+     "p": "Ayniyet tespiti gereken eşya, kap ve palet gibi eşya dışında mavi hatta işlem görmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kısmi ile götürü teminat",
+     "basliklar": [
+      "Konu",
+      "Kısmi",
+      "Götürü"
+     ],
+     "satirlar": [
+      [
+       "Nasıl gelir?",
+       "Belgeyle",
+       "Ayrıca istenir"
+      ],
+      [
+       "Ne kadar?",
+       "O işlemin ithalat vergilerinin yüzde onu",
+       "Son bir yılda teminata konu vergilerin yüzde onu"
+      ],
+      [
+       "Kaç işlem için?",
+       "Her işlemde ayrı",
+       "Bir yıl boyunca bütün işlemler"
+      ]
+     ]
+    },
+    {
+     "ad": "Götürü teminatın sınırları",
+     "basliklar": [
+      "Kapsam",
+      "En az"
+     ],
+     "satirlar": [
+      [
+       "Dahilde işleme dahil",
+       "250.000 avro"
+      ],
+      [
+       "Dahilde işleme hariç",
+       "75.000 avro"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "26",
+     "f": "1",
+     "alinti": "ithalat vergilerinin yüzde onu oranında teminat alınır",
+     "anlam": "Kısmi teminat."
+    },
+    {
+     "m": "18",
+     "f": "1",
+     "alinti": "gümrük beyannamesinin tescil tarihinden itibaren bir ay içinde",
+     "anlam": "Eksik belge süresi."
+    },
+    {
+     "m": "43",
+     "f": "1",
+     "alinti": "belge kontrolüne veya muayeneye tabi tutulmadığı hattır",
+     "anlam": "Mavi hat."
+    },
+    {
+     "m": "54",
+     "f": "2",
+     "alinti": "en az elli adet A.TR dolaşım belgesi",
+     "anlam": "Onaylanmış ihracatçı koşulu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "onaylanmis-kolaylik-k1",
+     "deste": "oran",
+     "on": "Kısmi teminat?",
+     "arka": "İthalat vergilerinin yüzde 10’u",
+     "m": "26"
+    },
+    {
+     "id": "onaylanmis-kolaylik-k2",
+     "deste": "sure",
+     "on": "Eksik belge tamamlama?",
+     "arka": "1 ay",
+     "m": "18"
+    },
+    {
+     "id": "onaylanmis-kolaylik-k3",
+     "deste": "kavram",
+     "on": "Eksik beyanın kodu?",
+     "arka": "BS-1",
+     "m": "20"
+    },
+    {
+     "id": "onaylanmis-kolaylik-k4",
+     "deste": "sayi",
+     "on": "Onaylanmış ihracatçı için A.TR sayısı?",
+     "arka": "En az 50",
+     "m": "54"
+    },
+    {
+     "id": "onaylanmis-kolaylik-k5",
+     "deste": "sure",
+     "on": "Götürü teminat yetkisi?",
+     "arka": "1 yıl",
+     "m": "37"
+    },
+    {
+     "id": "onaylanmis-kolaylik-k6",
+     "deste": "sayi",
+     "on": "Götürü teminatın üst sınırı?",
+     "arka": "2 milyon avro",
+     "m": "34"
+    },
+    {
+     "id": "onaylanmis-kolaylik-k7",
+     "deste": "kavram",
+     "on": "Mavi hatta kontrol ne zaman?",
+     "arka": "Çıkış işlemleri bittikten sonra",
+     "m": "43"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Belgenin getirdikleri",
+    "gruplar": [
+     {
+      "ad": "Belgeyle gelir",
+      "ogeler": [
+       {
+        "ad": "Eksik beyan",
+        "ayrinti": "BS-1; belge bir ay içinde tamamlanır (m.18, 20)."
+       },
+       {
+        "ad": "Kısmi teminat",
+        "ayrinti": "Yüzde on (m.26)."
+       },
+       {
+        "ad": "1000 kodlu ihracatta mavi hat",
+        "ayrinti": "Risk analizi sonucuna göre (m.42/A)."
+       }
+      ]
+     },
+     {
+      "ad": "Ayrıca istenir",
+      "ogeler": [
+       {
+        "ad": "Götürü teminat",
+        "ayrinti": "Tek teminat, bir yıl (m.31)."
+       },
+       {
+        "ad": "Onaylanmış ihracatçı",
+        "ayrinti": "A.TR’yi gümrüğe vize ettirmeden düzenler (m.54)."
+       },
+       {
+        "ad": "Daha az muayene ve öbür kodlarda mavi hat",
+        "ayrinti": "Ek koşullar aranır (m.42/A)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "10, 50, 1: yüzde on teminat, elli A.TR, bir yıl yetki."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Mavi hat: önce deniz, sonra denetim."
+    }
+   ],
+   "tuzak": [
+    "Mavi hat yalnız ihracatta vardır.",
+    "Beş milyon dolar ihracat, statü belgesinin değil daha az muayenenin koşuludur.",
+    "Götürü teminat tutarından işlem yapıldıkça düşüm yapılmaz."
+   ]
+  },
+  {
+   "id": "kayip",
+   "ad": "Askıya alma, geri alma, iptal",
+   "dk": 20,
+   "maddeler": [
+    "24",
+    "25",
+    "30",
+    "41",
+    "42",
+    "52",
+    "53",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64"
+   ],
+   "amac": "Hangi ihlalin yetkiyi, hangisinin belgenin kendisini etkilediğini öğrenmek.",
+   "anlatim": [
+    {
+     "b": "Yetki kademeli gider",
+     "m": [
+      "24",
+      "25",
+      "52",
+      "59"
+     ],
+     "p": [
+      "Eksik belge süresinde gelmezse firma uyarılır ve usulsüzlük cezası alır. Belge tamamlanana kadar yeni eksik beyan yapamaz. Üçüncü kez olursa yetki altı ay askıya alınır. Askı bittikten sonra ihlal sürerse yetki, belge süresinin sonuna kadar geri alınır.",
+      "Mavi hat ve onaylanmış ihracatçı yetkisinde de düzen benzerdir: uyarı, altı ay askı, sonra geri alma. Mavi hatta eşya beyana aykırı çıkarsa sabır daha kısadır; askı ikinci ihlalde gelir."
+     ],
+     "ornek": "Firma 2026 Mart, Haziran ve Eylül’de belgeleri geç verdi. Üçüncü gecikme eylüldedir; belgeler tamamlanınca eksik beyan yetkisi altı ay askıya alınır."
+    },
+    {
+     "b": "Neden “en az bir yıl”?",
+     "m": [
+      "25",
+      "30",
+      "42"
+     ],
+     "p": [
+      "Belgenin bitimine iki ay kalmışken yetki “süre sonuna kadar” geri alınırsa ceza iki ay sürerdi. Firma belgesini yenileyip devam ederdi. Bu yüzden bir yıldan az süre kalmışsa geri alma bir yıl sürer."
+     ],
+     "ornek": "Belgenin bitimine beş ay var, yetki geri alındı. Firma belgesini yenilese bile bu yetkiyi bir yıl kullanamaz."
+    },
+    {
+     "b": "Belgenin kendisi: askı, geri alma, iptal",
+     "m": [
+      "61",
+      "62",
+      "63"
+     ],
+     "p": [
+      "Borç: gümrük işleminden veya cezadan doğan alacak süresinde ödenmezse belge askıya alınır ve borç ödenince açılır.",
+      "Koşul kaybı: genel koşullardan biri ortadan kalkarsa belge geri alınır. Firma isterse belgesini kendisi de geri verebilir.",
+      "Sahtelik: belge yanlış bilgiyle alınmışsa aslında hiç hak edilmemiştir; iptal edilir."
+     ],
+     "dikkat": "Soruda önce nedeni bul: borç mu, koşul kaybı mı, sahtelik mi?"
+    },
+    {
+     "b": "Yetki giderken belge kalabilir",
+     "m": [
+      "60",
+      "64"
+     ],
+     "p": [
+      "Onaylanmış ihracatçı yetkisinin kuralı bozulduysa yalnız bu yetki gider; statü belgesi durur. Belgenin gitmesi için statünün kendi koşulları kaybedilmelidir. Bütün bu işlemlere belgeyi düzenleyen bölge müdürlüğü karar verir; gümrük müdürlüğü yalnız bildirir."
+     ],
+     "ornek": "Firma onaylanmış ihracatçı numarasını EUR.1 belgesinde kullandı. Uyarı beklenmez, bu yetki geri alınır; ama eksik beyan hakkı bundan dolayı sona ermez."
+    }
+   ],
+   "temel": [
+    "Güven bozulunca kolaylık geri çekilir.",
+    "Hafif ihlalde yalnız ilgili yetki etkilenir, ağır durumda belge gider.",
+    "Askıya alma geçici, geri alma daha uzun, iptal ise baştan geçersiz saymadır."
+   ],
+   "sinav": [
+    "Belgeler üçüncü kez süresinde verilmezse eksik beyan yetkisi altı ay askıya alınır (m.24).",
+    "Askıdan sonra ihlal tekrarlanırsa yetki, belge süresinin sonuna kadar geri alınır (m.25).",
+    "Gümrük borcu süresinde ödenmezse belge, borç ödenene kadar askıya alınır (m.61).",
+    "Koşullar kaybedilirse belge geri alınır (m.62).",
+    "Yanlış bilgi veya sahte belgeyle alınan belge iptal edilir (m.63)."
+   ],
+   "analiz": [
+    {
+     "m": "25",
+     "p": "Belgenin bitimine bir yıldan az kaldıysa geri alma süresi bir yıldır. Böylece ceza, belgenin birkaç ay sonra yenilenmesiyle silinmez."
+    },
+    {
+     "m": "30",
+     "p": "Götürü teminat yetkisi geri alınanın kısmi teminat hakkı da geri alınır."
+    },
+    {
+     "m": "60",
+     "p": "Yetki numarası A.TR dışındaki bir belgede kullanılırsa uyarı beklenmeden yetki geri alınır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç yaptırım",
+     "basliklar": [
+      "Yaptırım",
+      "Neden",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Askıya alma",
+       "Ödenmeyen borç veya tekrar eden ihlal",
+       "Geçici durur"
+      ],
+      [
+       "Geri alma",
+       "Koşulun kaybı veya askıdan sonra ihlal",
+       "Süre sonuna kadar gider"
+      ],
+      [
+       "İptal",
+       "Yanlış bilgi veya sahte belge",
+       "Belge geçersiz olur"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "24",
+     "f": "3",
+     "alinti": "altı ay süre ile askıya alınır",
+     "anlam": "Eksik beyan yetkisinde askı."
+    },
+    {
+     "m": "61",
+     "f": "1",
+     "alinti": "ödenene kadar askıya alınır",
+     "anlam": "Borç askısının süresi."
+    },
+    {
+     "m": "63",
+     "f": "1",
+     "alinti": "Yanlış veya eksik bilgilere veya sahte belgelere dayanılarak verildiği anlaşılan statü belgesi",
+     "anlam": "İptal nedeni."
+    },
+    {
+     "m": "25",
+     "f": "2",
+     "alinti": "geri alma süresi bir yıldır",
+     "anlam": "Alt sınır."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "onaylanmis-kayip-k1",
+     "deste": "sure",
+     "on": "Yetkinin askı süresi?",
+     "arka": "6 ay",
+     "m": "24"
+    },
+    {
+     "id": "onaylanmis-kayip-k2",
+     "deste": "kavram",
+     "on": "Kaçıncı gecikmede askı gelir?",
+     "arka": "Üçüncü",
+     "m": "24"
+    },
+    {
+     "id": "onaylanmis-kayip-k3",
+     "deste": "kavram",
+     "on": "Ödenmeyen gümrük borcunda belge?",
+     "arka": "Ödenene kadar askıda",
+     "m": "61"
+    },
+    {
+     "id": "onaylanmis-kayip-k4",
+     "deste": "kavram",
+     "on": "Sahte belgeyle alınmışsa?",
+     "arka": "İptal",
+     "m": "63"
+    },
+    {
+     "id": "onaylanmis-kayip-k5",
+     "deste": "makam",
+     "on": "Askıya ve geri almaya kim yetkili?",
+     "arka": "Belgeyi düzenleyen bölge müdürlüğü",
+     "m": "64"
+    },
+    {
+     "id": "onaylanmis-kayip-k6",
+     "deste": "sure",
+     "on": "Belge bitmek üzereyse geri alma süresi?",
+     "arka": "1 yıl",
+     "m": "25"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Belgeye ne olur?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Belge yanlış bilgi veya sahte belgeyle mi alınmış?",
+      "secenek": [
+       [
+        "Evet",
+        "i"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "Statü koşulları kaybedildi mi?",
+      "secenek": [
+       [
+        "Evet",
+        "g"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Süresinde ödenmemiş gümrük borcu var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "s"
+       ],
+       [
+        "Hayır",
+        "d"
+       ]
+      ]
+     },
+     "d": {
+      "soru": "Yalnız bir yetkinin kuralı mı bozuldu?",
+      "secenek": [
+       [
+        "Evet",
+        "y"
+       ],
+       [
+        "Hayır",
+        "n"
+       ]
+      ]
+     },
+     "i": {
+      "sonuc": "Belge iptal edilir.",
+      "m": "63"
+     },
+     "g": {
+      "sonuc": "Belge geri alınır.",
+      "m": "62"
+     },
+     "s": {
+      "sonuc": "Belge, borç ödenene kadar askıya alınır.",
+      "m": "61"
+     },
+     "y": {
+      "sonuc": "Belge kalır; ilgili yetki askıya veya geri alınır.",
+      "m": "64"
+     },
+     "n": {
+      "sonuc": "Bu bilgilere göre bir yaptırım nedeni görünmüyor.",
+      "m": "64"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Borç askıya, koşul geri almaya, sahtelik iptale."
+    },
+    {
+     "tip": "sayı zinciri",
+     "metin": "Üçüncü ihlal, altı ay askı, sonra süre sonuna kadar."
+    }
+   ],
+   "tuzak": [
+    "Bir yetkinin koşulunu kaybetmek belgeyi kaybetmek demek değildir.",
+    "Borç askısının sabit süresi yoktur; ödemeyle biter."
+   ]
+  }
+ ]
+}

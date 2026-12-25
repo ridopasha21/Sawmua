@@ -1,0 +1,256 @@
+{
+ "id": "khk640",
+ "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında KHK",
+ "kisa": "640 sayılı KHK",
+ "belge": "4.5.640",
+ "aciklama": "Yürürlükteki hükümler: silah yetkisi, elektronik tebligat ve ödül.",
+ "konular": [
+  {
+   "id": "silah",
+   "ad": "Silah yetkisi, ödül ve elektronik tebligat",
+   "dk": 20,
+   "maddeler": [
+    "39",
+    "40/A",
+    "Ek 2"
+   ],
+   "amac": "640 sayılı KHK’nin bugün yürürlükte kalan üç hükmünü bilmek.",
+   "anlatim": [
+    {
+     "b": "Bu KHK'dan bugün ne kaldı?",
+     "m": [
+      "39",
+      "40/A",
+      "Ek 2"
+     ],
+     "p": [
+      "640 sayılı KHK bir zamanlar bakanlığın kuruluş metniydi. Bakanlığın bugünkü teşkilatı ve görevleri 1 sayılı Cumhurbaşkanlığı Kararnamesi'nde olduğu için burada genel müdürlük görevi arama. Sınav için üç işe odaklan: silah, elektronik tebligat, ödül."
+     ],
+     "ornek": "Soru “Gümrükler Genel Müdürlüğünün görevleri nerede düzenlenir?” diyorsa cevap 640 sayılı KHK değil, 1 sayılı Kararname'dir."
+    },
+    {
+     "b": "Silah yetkisi unvana bağlıdır",
+     "m": [
+      "39"
+     ],
+     "p": [
+      "Yetki, kaçakçılıkla karşı karşıya gelebilecek görevlere verilmiştir. Bu yüzden listede muhafaza amir ve memurları ile gümrük müdürü, müdür yardımcısı ve bölge yöneticileri bulunur. Muayene memuru, şef ve veznedar sayılmamıştır.",
+      "Sayılan personelin yetkisi genel kolluk personeline tanınan yetkidir: taşıma, bulundurma ve kullanma. Kullanma da genel hükümlere bağlıdır; unvan sınırsız kullanım hakkı vermez."
+     ],
+     "ornek": "Aynı idarede gümrük muhafaza memuru ile muayene memuru birlikte çalışıyor. Birincisi m.39 listesindedir, ikincisi değildir. Aynı yerde çalışmak yetkiyi bulaştırmaz.",
+     "dikkat": "Silah ve mühimmatı personelin çalıştığı bölge değil, Gümrükler Muhafaza Genel Müdürlüğü temin eder."
+    },
+    {
+     "b": "Elektronik tebligatta beş gün",
+     "m": [
+      "40/A"
+     ],
+     "p": [
+      "Mesajın kutuya düştüğü gün ile tebliğ edilmiş sayıldığı gün farklıdır. Ulaştığı günü sayma; ertesi günden başla ve beşinci günün sonunu bul. Dava ve itiraz süresi tebliğ tarihine göre hesaplandığı için bu fark önemlidir.",
+      "Kişinin mesajı açıp açmaması sonucu değiştirmez. Bakanlık elektronik adres kullanma zorunluluğu getirebilir. Altyapı Vergi Usul Kanunu'nun 107/A maddesine göre kurulan sistemdir."
+     ],
+     "ornek": "Tebligat 3 Mart'ta adrese ulaştı. 4, 5, 6, 7 ve 8 Mart sayılır. Tebliğ 8 Mart'ın sonunda yapılmış sayılır.",
+     "dikkat": "Tebliğin yapılmış sayıldığı gün 3 Mart da değildir, mesajın okunduğu gün de değildir."
+    },
+    {
+     "b": "Ödülün iki basamağı",
+     "m": [
+      "Ek 2"
+     ],
+     "p": [
+      "Alt basamakta yüksek hizmet vardır: ekonomik menfaat, kültürel miras, çevre, sağlık ve güvenliğin korunması. Karşılığı aylığın iki katından beş katına kadardır.",
+      "Üst basamakta olağanüstü durumda hayatını ortaya koyma vardır. Karşılığı altı katından yirmi dört katına kadardır. Ölçü, fiilen alınan aylıktır; sözleşmelide aynı unvan ve hizmet yılındaki emsal personele bakılır."
+     ],
+     "ornek": "Aylığı 60.000 TL kabul edilen personel yüksek hizmetten ödüllendiriliyor. Alt sınır 120.000, üst sınır 300.000 TL olur. Hayatını ortaya koymuş olsaydı aralık 360.000 ile 1.440.000 TL arasında olurdu. (Aylık örnek için seçildi.)",
+     "dikkat": "Ödül otomatik değildir; “ödüllendirilebilir” denir ve yalnız m.39'da sayılan personel içindir."
+    }
+   ],
+   "temel": [
+    "Bu KHK eskiden bakanlığın bütün teşkilatını düzenlerdi. 2018’de çoğu maddesi kaldırıldı.",
+    "Geriye asıl üç konu kaldı: silah taşıma yetkisi, elektronik tebligat ve başarılı personele ödül.",
+    "Teşkilat ve görevler bugün 1 sayılı Cumhurbaşkanlığı Kararnamesi’ndedir."
+   ],
+   "sinav": [
+    "Sayılan personelin silah yetkisi, genel kolluk personelinin yetkisiyle aynıdır (m.39).",
+    "Silah ve mühimmatı Gümrükler Muhafaza Genel Müdürlüğü temin eder (m.39).",
+    "Elektronik tebligat, adrese ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır (m.40/A).",
+    "Ödül: yüksek hizmette aylığın iki katından beş katına, yaşamını ortaya koyanda altı katından yirmi dört katına kadar (Ek m.2)."
+   ],
+   "analiz": [
+    {
+     "m": "39",
+     "p": "Yetki taşıma, bulundurma ve kullanmayı kapsar. Ayrıntıları yönetmelik düzenler."
+    },
+    {
+     "m": "Ek 2",
+     "p": "Yalnız m.39’da sayılan personel ödüllendirilebilir. 2330 sayılı Kanun’un hükümleri saklıdır."
+    },
+    {
+     "m": "40/A",
+     "p": "Tebligat, Vergi Usul Kanunu’nun 107/A maddesine göre kurulan altyapıyla yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Ödül",
+     "basliklar": [
+      "Sebep",
+      "Tutar"
+     ],
+     "satirlar": [
+      [
+       "Yüksek hizmet",
+       "Aylığın 2 ila 5 katı"
+      ],
+      [
+       "Olağanüstü durumda yaşamını ortaya koyma",
+       "Aylığın 6 ila 24 katı"
+      ]
+     ]
+    },
+    {
+     "ad": "Silah yetkisi",
+     "basliklar": [
+      "Unvan",
+      "m.39 listesinde mi?"
+     ],
+     "satirlar": [
+      [
+       "Gümrük Müdürü ve yardımcısı",
+       "Evet"
+      ],
+      [
+       "Kaçakçılık ve İstihbarat Müdürü",
+       "Evet"
+      ],
+      [
+       "Bölge Amiri, Kısım Amiri",
+       "Evet"
+      ],
+      [
+       "Gümrük Muhafaza Memuru",
+       "Evet"
+      ],
+      [
+       "Gümrük Muayene Memuru",
+       "Hayır"
+      ],
+      [
+       "Şef, veznedar",
+       "Hayır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "39",
+     "f": "1",
+     "alinti": "silah taşıma, bulundurma ve kullanma yetkisine sahiptir",
+     "anlam": "Yetkinin kapsamı."
+    },
+    {
+     "m": "39",
+     "f": "1",
+     "alinti": "silah ve mühimmat Gümrükler Muhafaza Genel Müdürlüğü tarafından temin edilir",
+     "anlam": "Temin eden."
+    },
+    {
+     "m": "40/A",
+     "f": "2",
+     "alinti": "ulaştığı tarihi izleyen beşinci günün sonunda yapılmış sayılır",
+     "anlam": "Tebliğ tarihi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "khk640-silah-k1",
+     "deste": "makam",
+     "on": "Silahı kim temin eder?",
+     "arka": "Gümrükler Muhafaza Genel Müdürlüğü",
+     "m": "39"
+    },
+    {
+     "id": "khk640-silah-k2",
+     "deste": "sure",
+     "on": "Elektronik tebligat ne zaman yapılmış sayılır?",
+     "arka": "İzleyen 5. günün sonunda",
+     "m": "40/A"
+    },
+    {
+     "id": "khk640-silah-k3",
+     "deste": "sayi",
+     "on": "Yüksek hizmette ödül kaç kata kadar?",
+     "arka": "2 ila 5 kat",
+     "m": "Ek 2"
+    },
+    {
+     "id": "khk640-silah-k4",
+     "deste": "sayi",
+     "on": "Yaşamını ortaya koyana ödül?",
+     "arka": "6 ila 24 kat",
+     "m": "Ek 2"
+    },
+    {
+     "id": "khk640-silah-k5",
+     "deste": "kavram",
+     "on": "Silah kullanma ayrıntıları nerede düzenlenir?",
+     "arka": "Yönetmelikte",
+     "m": "39"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "640 sayılı KHK’den bugün kalanlar",
+    "gruplar": [
+     {
+      "ad": "Yetki",
+      "ogeler": [
+       {
+        "ad": "Silah",
+        "ayrinti": "Taşıma, bulundurma, kullanma (m.39)."
+       }
+      ]
+     },
+     {
+      "ad": "İşlem",
+      "ogeler": [
+       {
+        "ad": "Elektronik tebligat",
+        "ayrinti": "Beşinci günün sonunda yapılmış sayılır (m.40/A)."
+       }
+      ]
+     },
+     {
+      "ad": "Ödül",
+      "ogeler": [
+       {
+        "ad": "Yüksek hizmet",
+        "ayrinti": "Aylığın 2 ila 5 katı (Ek m.2)."
+       },
+       {
+        "ad": "Büyük yararlık",
+        "ayrinti": "Aylığın 6 ila 24 katı (Ek m.2)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı zinciri",
+     "metin": "2-5 başarı, 6-24 fedakârlık: ikincisi birincinin bittiği yerden başlar."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "SET: Silah, Elektronik tebligat, Taltif."
+    }
+   ],
+   "tuzak": [
+    "Muayene memuru m.39’da sayılmaz.",
+    "Beş gün, adrese ulaştığı günden değil, izleyen günden sayılır.",
+    "Teşkilat maddeleri mülgadır; güncel görevler 1 sayılı Kararname’dedir."
+   ]
+  }
+ ]
+}

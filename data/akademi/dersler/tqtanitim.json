@@ -1,0 +1,267 @@
+{
+ "id": "tqtanitim",
+ "ad": "TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge (5973)",
+ "kisa": "TURQUALITY® Tanıtım",
+ "belge": "gen-5973-tqtanitim",
+ "aciklama": "Sektörlerin yurt dışında tanıtımı için TİM ve ihracatçı birliklerinin projeleri. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "sektor",
+   "ad": "Sektör tanıtım projesi",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "11",
+    "14"
+   ],
+   "amac": "Projeyi kimin sunduğunu, neyin desteklenmediğini ve başvuru yollarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Projenin amacı",
+     "m": [
+      "1",
+      "3"
+     ],
+     "p": [
+      "İhracatçı birliğinin alanındaki ürün ve sektörün yurt dışında tanınması istenir. Projeyi TİM ya da birlik hazırlar."
+     ],
+     "ornek": "Fındık ihracatçılarının birliği, Uzak Doğu’da Türk fındığını tanıtan bir kampanya önerebilir."
+    },
+    {
+     "b": "Onay ve süre",
+     "m": [
+      "5",
+      "6"
+     ],
+     "p": [
+      "Bütçeli proje sistem üzerinden Bakanlığa sunulur; başvuruyu yetkilendirilmiş kullanıcı yapar. Destek süresi onayla başlar.",
+      "Birden çok birlik ortak proje yapabilir."
+     ]
+    },
+    {
+     "b": "Neler desteklenmez?",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Şirket adı ya da markası taşıyan tanıtım, Türkçe ve yurt içine yönelik tanıtım, malzeme nakliyesi ve kural olarak ulaşım ile konaklama desteklenmez."
+     ],
+     "ornek": "Tanıtım filminde bir üyenin logosu gösterilirse o harcama desteklenmez.",
+     "dikkat": "Yabancı basın heyeti gibi etkinliklerde Bakanlık uygun görürse bazı sınırlardan ayrılınabilir."
+    },
+    {
+     "b": "Malzemenin gönderilmesi",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Tanıtım malzemesi bedelsiz ihracatla ya da iz bedeliyle gönderilir. Destek, yurt dışına çıkan miktara göre ve KDV hariç hesaplanır."
+     ]
+    },
+    {
+     "b": "Başvurunun iki yolu",
+     "m": [
+      "7"
+     ],
+     "p": [
+      "Ödeme yapılmışsa ödeme belgesiyle, yapılmamışsa faturayla başvurulabilir. Fatura yolunda destek geldikten sonra 1 ay içinde ödeme yapılır.",
+      "Eksik belgeler ödeme belgesinden sonra en geç 1 yıl içinde verilir."
+     ],
+     "ornek": "Birlik faturayla başvurmuş, destek 10 Mayıs’ta ödenmiştir. Faturayı 10 Haziran’a kadar ödemelidir."
+    },
+    {
+     "b": "İzleme",
+     "m": [
+      "11",
+      "14"
+     ],
+     "p": [
+      "Her proje yılının sonunda yapılanlar Bakanlığa sunulur. Performansı yetersiz proje destekten çıkarılır. Yurt dışı harcamanın piyasaya uygunluğuna Bakanlık yurt dışı temsilcisi bakar."
+     ]
+    }
+   ],
+   "temel": [
+    "Proje sahibi TİM ya da ihracatçı birliğidir.",
+    "Sektör tanıtılır; tek bir şirket ya da marka tanıtılmaz.",
+    "Harcama ve faaliyet, projenin onayından sonra olmalıdır."
+   ],
+   "sinav": [
+    "Proje doğrudan Bakanlığa sunulur ve onaylanır (m.6).",
+    "Birden çok birlik ortak proje sunabilir; süreci koordinatör birlik yürütür (m.6).",
+    "Şirket adı ve markası geçen tanıtım harcaması desteklenmez (m.4).",
+    "Fatura ile de başvurulabilir; o zaman ödeme, destekten sonra 1 ay içinde yapılır (m.7).",
+    "Eksik kalan belgeler ödeme belgesinden sonra en geç 1 yıl içinde verilir (m.7).",
+    "Her proje yılının sonunda gerçekleşmeler Bakanlığa sunulur (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Bu destek “Türk fındığı” ya da “Türk mobilyası” gibi bütün sektörü tanıtır. Tek şirketin reklamı Tanıtım Desteği Genelgesinin konusudur."
+    },
+    {
+     "m": "6",
+     "p": "Ortak projede koordinatör birlik başvuruyu yürütür ve destek ödemesi ona yapılır; harcamayı öbür birlikler de yapabilir."
+    },
+    {
+     "m": "7",
+     "p": "Fatura ile başvuru, kuruluşun parayı önce bulmasını kolaylaştırır. Karşılığında ödemeyi bir ay içinde yapıp belgelemesi beklenir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kimin tanıtımı?",
+     "basliklar": [
+      "Konu",
+      "Bu Genelge",
+      "Tanıtım Desteği Genelgesi"
+     ],
+     "satirlar": [
+      [
+       "Yararlanan",
+       "TİM, ihracatçı birliği",
+       "Şirket"
+      ],
+      [
+       "Tanıtılan",
+       "Sektör ve ürün grubu",
+       "Şirketin ürünü ya da markası"
+      ]
+     ]
+    },
+    {
+     "ad": "İki başvuru yolu",
+     "basliklar": [
+      "Yol",
+      "Ödeme ne zaman?"
+     ],
+     "satirlar": [
+      [
+       "Ödeme belgesiyle",
+       "Ödeme önceden yapılmıştır"
+      ],
+      [
+       "Faturayla",
+       "Destekten sonra 1 ay içinde yapılır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "8",
+     "alinti": "Şirket veya şirkete ait marka adına düzenlenen faaliyetler destek kapsamında değerlendirilmez",
+     "anlam": "Sektör tanıtımı."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "projenin Bakanlıkça sistem üzerinden onaylanması gerekir",
+     "anlam": "Onay."
+    },
+    {
+     "m": "7",
+     "f": "6",
+     "alinti": "projenin onaylandığı tarihten sonra gerçekleşmesi gerekir",
+     "anlam": "Zaman."
+    },
+    {
+     "m": "7",
+     "f": "2",
+     "alinti": "destek ödemesinin gerçekleştirildiği tarihten itibaren 1 ay içerisinde",
+     "anlam": "Fatura yolu."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tqtanitim-sektor-k1",
+     "deste": "makam",
+     "on": "Projeyi kim sunar?",
+     "arka": "TİM ya da ihracatçı birliği",
+     "m": "6"
+    },
+    {
+     "id": "tqtanitim-sektor-k2",
+     "deste": "makam",
+     "on": "Projeyi kim onaylar?",
+     "arka": "Bakanlık",
+     "m": "6"
+    },
+    {
+     "id": "tqtanitim-sektor-k3",
+     "deste": "kavram",
+     "on": "Şirket markası geçen tanıtım desteklenir mi?",
+     "arka": "Hayır",
+     "m": "4"
+    },
+    {
+     "id": "tqtanitim-sektor-k4",
+     "deste": "makam",
+     "on": "Ortak projede süreci kim yürütür?",
+     "arka": "Koordinatör birlik",
+     "m": "6"
+    },
+    {
+     "id": "tqtanitim-sektor-k5",
+     "deste": "sure",
+     "on": "Faturayla başvuruda ödeme ne zaman yapılır?",
+     "arka": "Destekten sonra 1 ay içinde",
+     "m": "7"
+    },
+    {
+     "id": "tqtanitim-sektor-k6",
+     "deste": "sure",
+     "on": "Gerçekleşme bilgisi ne zaman sunulur?",
+     "arka": "Her proje yılının sonunda",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Projenin yolu",
+    "adimlar": [
+     {
+      "ad": "Proje",
+      "ayrinti": "Bütçesiyle Bakanlığa"
+     },
+     {
+      "ad": "Onay",
+      "ayrinti": "Süre başlar"
+     },
+     {
+      "ad": "Tanıtım",
+      "ayrinti": "Sektör adına, yurt dışında"
+     },
+     {
+      "ad": "Başvuru",
+      "ayrinti": "Ödeme belgesi ya da faturayla"
+     },
+     {
+      "ad": "Yıllık değerlendirme",
+      "ayrinti": "Yetersiz proje çıkarılır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Bayrak sektörün, logo şirketin değil."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Faturadan sonra 1 ay, eksik belge 1 yıl."
+    }
+   ],
+   "tuzak": [
+    "TURQUALITY marka destek programı şirket içindir; bu proje sektör içindir.",
+    "Onaydan önce yapılan harcama desteklenmez.",
+    "Türkçe tanıtım yurt dışında da olsa desteklenmez."
+   ]
+  }
+ ]
+}

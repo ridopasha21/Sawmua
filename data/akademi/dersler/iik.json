@@ -1,0 +1,611 @@
+{
+ "id": "iik",
+ "ad": "2004 sayılı İcra ve İflas Kanunu (seçilmiş maddeler)",
+ "kisa": "İcra ve İflas",
+ "belge": "1.3.2004",
+ "aciklama": "İlamsız ve ilamlı takip, itiraz, kambiyo takibi, haciz, satış, ihtiyati haciz ve iptal davası.",
+ "konular": [
+  {
+   "id": "takip",
+   "ad": "İlamsız takip, itiraz ve ilamlı takip",
+   "dk": 40,
+   "maddeler": [
+    "16",
+    "19",
+    "24",
+    "32",
+    "42",
+    "43",
+    "45",
+    "58",
+    "60",
+    "62",
+    "66",
+    "67",
+    "68",
+    "72",
+    "74",
+    "75",
+    "76",
+    "168",
+    "169",
+    "170"
+   ],
+   "amac": "Ödeme emrinden itirazın kaldırılmasına kadar süreci ve süreleri bilmek.",
+   "anlatim": [
+    {
+     "b": "Takibin türleri",
+     "m": [
+      "42",
+      "43",
+      "45"
+     ],
+     "p": [
+      "Para alacağı haciz, rehnin paraya çevrilmesi ya da iflas yoluyla takip edilir. İflas yolu ancak tacir gibi iflasa tabi kişiler için açıktır.",
+      "Alacak rehinliyse kural olarak yalnız rehnin paraya çevrilmesi istenir; rehin yetmezse kalan için haciz ya da iflas yoluna gidilir.",
+      "İdari yargının görevine giren konularda ilamsız takip yapılamaz."
+     ]
+    },
+    {
+     "b": "Ödeme emri ve itiraz",
+     "m": [
+      "58",
+      "60",
+      "62",
+      "66"
+     ],
+     "p": [
+      "Alacaklı takip talebinde bulunur, icra dairesi ödeme emri gönderir. Borçlu yedi gün içinde öder ya da yazılı veya sözlü itiraz eder.",
+      "Süresindeki itiraz takibi durdurur. Borcun bir kısmına itiraz edilirse kabul edilen kısım için takip sürer."
+     ],
+     "ornek": "100.000 liralık takipte borçlu 30.000 liraya itiraz ederse takip 70.000 lira için devam eder."
+    },
+    {
+     "b": "Alacaklının iki yolu",
+     "m": [
+      "67",
+      "68"
+     ],
+     "p": [
+      "Alacaklı genel mahkemede bir yıl içinde itirazın iptalini dava edebilir. Haksız çıkan taraf, istek üzerine en az yüzde yirmi tazminat öder; alacaklı için kötü niyet de aranır.",
+      "Elinde noterlikçe onaylı borç ikrarı ya da resmî belge gibi güçlü belge varsa altı ay içinde icra mahkemesinden itirazın kaldırılmasını isteyebilir."
+     ],
+     "dikkat": "İptal bir yıl ve genel mahkeme, kaldırma altı ay ve icra mahkemesi."
+    },
+    {
+     "b": "Kambiyo senedi",
+     "m": [
+      "168",
+      "169",
+      "170"
+     ],
+     "p": [
+      "Çek, bono ve poliçeye dayanan takipte ödeme süresi on gündür. Borca ya da imzaya itiraz beş gün içinde dilekçeyle icra mahkemesine yapılır.",
+      "İtiraz satıştan başka işlemi kendiliğinden durdurmaz; imza itirazı ciddi görülürse mahkeme geçici durdurma kararı verebilir."
+     ]
+    },
+    {
+     "b": "İlamlı takip ve mal beyanı",
+     "m": [
+      "24",
+      "32",
+      "74",
+      "76"
+     ],
+     "p": [
+      "Mahkeme ilamı icraya konulduğunda icra emri gönderilir ve yedi gün verilir. Borçlu ödemezse icranın geri bırakılması kararı getirmelidir.",
+      "Mal beyanında bulunmayan borçlu, alacaklının isteğiyle ve bir defaya özgü olarak en çok üç ay hapisle zorlanabilir."
+     ]
+    },
+    {
+     "b": "Şikâyet ve süreler",
+     "m": [
+      "16",
+      "19"
+     ],
+     "p": [
+      "Memurun kanuna ya da olaya uygun olmayan işlemi yedi gün içinde icra mahkemesine şikâyet edilir. İşin hiç yapılmaması ya da sürüncemede bırakılması her zaman şikâyet edilebilir.",
+      "Gün olarak verilen sürede ilk gün sayılmaz."
+     ],
+     "ornek": "Yanlış malın haczedildiğini salı günü öğrenen borçlu, izleyen haftanın salı günü sonuna kadar şikâyet edebilir."
+    }
+   ],
+   "temel": [
+    "İlamsız takipte mahkeme kararı aranmaz; ödeme emri gönderilir.",
+    "İtiraz süresi yedi gündür ve süresinde itiraz takibi durdurur.",
+    "İcra dairesinin işlemine karşı icra mahkemesine şikâyet edilir."
+   ],
+   "sinav": [
+    "Şikâyet, işlem öğrenilince yedi gün içinde yapılır; hakkın yerine getirilmemesinde süre yoktur (m.16).",
+    "İtiraz yazılı ya da sözlü olarak icra dairesine yapılır (m.62).",
+    "Alacaklı bir yıl içinde mahkemede itirazın iptalini (m.67), belgesi uygunsa altı ay içinde icra mahkemesinde itirazın kaldırılmasını ister (m.68).",
+    "Kambiyo senedinde ödeme on gün, itiraz beş gündür; itiraz icra mahkemesine yapılır (m.168).",
+    "İlamlı takipte icra emri gönderilir ve yedi gün verilir (m.32).",
+    "Rehinli alacakta kural olarak önce rehin paraya çevrilir (m.45).",
+    "Mal beyanında bulunmayan, en çok üç ay hapisle zorlanabilir (m.76)."
+   ],
+   "analiz": [
+    {
+     "m": "66",
+     "p": "Kısmi itirazda takip bütünüyle durmaz. Kabul edilen miktar için sürer."
+    },
+    {
+     "m": "169",
+     "p": "Kambiyo takibinde itiraz kural olarak yalnız satışı durdurur. Genel haciz yolundaki itirazdan farkı budur."
+    },
+    {
+     "m": "72",
+     "p": "Borçlu, borçlu olmadığını tespit ettirmek için takipten önce ya da sonra dava açabilir. Takipten sonra açılan davada tedbirle takip durdurulamaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Genel haciz yolu ve kambiyo",
+     "basliklar": [
+      "Ölçüt",
+      "Genel haciz yolu",
+      "Kambiyo senedi"
+     ],
+     "satirlar": [
+      [
+       "Ödeme süresi",
+       "7 gün",
+       "10 gün"
+      ],
+      [
+       "İtiraz süresi",
+       "7 gün",
+       "5 gün"
+      ],
+      [
+       "İtiraz yeri",
+       "İcra dairesi",
+       "İcra mahkemesi"
+      ],
+      [
+       "İtirazın etkisi",
+       "Takibi durdurur",
+       "Yalnız satışı durdurur"
+      ]
+     ]
+    },
+    {
+     "ad": "İtiraza karşı iki yol",
+     "basliklar": [
+      "Yol",
+      "Nerede?",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "İtirazın iptali",
+       "Mahkeme",
+       "1 yıl"
+      ],
+      [
+       "İtirazın kaldırılması",
+       "İcra mahkemesi",
+       "6 ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "62",
+     "f": "",
+     "alinti": "yedi gün içinde dilekçe ile veya sözlü olarak icra dairesine bildirmeye",
+     "anlam": "İtiraz."
+    },
+    {
+     "m": "66",
+     "f": "",
+     "alinti": "Müddeti içinde yapılan itiraz takibi durdurur",
+     "anlam": "İtirazın hükmü."
+    },
+    {
+     "m": "16",
+     "f": "",
+     "alinti": "öğrenildiği tarihten yedi gün içinde yapılır",
+     "anlam": "Şikâyet."
+    },
+    {
+     "m": "169",
+     "f": "",
+     "alinti": "satıştan başka icra takip muamelelerini durdurmaz",
+     "anlam": "Kambiyoda itiraz."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "iik-takip-k1",
+     "deste": "sure",
+     "on": "Ödeme emrine itiraz süresi nedir?",
+     "arka": "Yedi gün",
+     "m": "62"
+    },
+    {
+     "id": "iik-takip-k2",
+     "deste": "makam",
+     "on": "Genel haciz yolunda itiraz nereye yapılır?",
+     "arka": "İcra dairesine",
+     "m": "62"
+    },
+    {
+     "id": "iik-takip-k3",
+     "deste": "sure",
+     "on": "İtirazın iptali davası kaç yılda açılır?",
+     "arka": "Bir yıl",
+     "m": "67"
+    },
+    {
+     "id": "iik-takip-k4",
+     "deste": "sure",
+     "on": "İtirazın kaldırılması ne kadar sürede istenir?",
+     "arka": "Altı ay",
+     "m": "68"
+    },
+    {
+     "id": "iik-takip-k5",
+     "deste": "sure",
+     "on": "Kambiyo takibinde itiraz süresi nedir?",
+     "arka": "Beş gün",
+     "m": "168"
+    },
+    {
+     "id": "iik-takip-k6",
+     "deste": "makam",
+     "on": "İcra dairesi işlemine karşı nereye şikâyet edilir?",
+     "arka": "İcra mahkemesine",
+     "m": "16"
+    },
+    {
+     "id": "iik-takip-k7",
+     "deste": "sure",
+     "on": "Şikâyet süresi nedir?",
+     "arka": "Yedi gün",
+     "m": "16"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Genel haciz yoluyla takip",
+    "adimlar": [
+     {
+      "ad": "Takip talebi",
+      "ayrinti": "İcra dairesine"
+     },
+     {
+      "ad": "Ödeme emri",
+      "ayrinti": "Borçluya gönderilir"
+     },
+     {
+      "ad": "7 gün",
+      "ayrinti": "Öde ya da itiraz et"
+     },
+     {
+      "ad": "İtiraz varsa",
+      "ayrinti": "Takip durur, alacaklı iptal ya da kaldırma ister"
+     },
+     {
+      "ad": "İtiraz yoksa",
+      "ayrinti": "Haciz istenir"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "7 gün itiraz, 6 ay kaldırma, 1 yıl iptal."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Senette beşte itiraz, onda ödeme."
+    }
+   ],
+   "tuzak": [
+    "İtiraz ile şikâyet ayrıdır: itiraz borca, şikâyet memurun işlemine karşıdır.",
+    "İtirazın iptali icra mahkemesinde değil genel mahkemede açılır.",
+    "Ödeme emri ilamsız, icra emri ilamlı takipte gönderilir."
+   ]
+  },
+  {
+   "id": "haciz",
+   "ad": "Haciz, satış ve ihtiyati haciz",
+   "dk": 40,
+   "maddeler": [
+    "78",
+    "79",
+    "82",
+    "83",
+    "85",
+    "89",
+    "96",
+    "99",
+    "106",
+    "110",
+    "114",
+    "118",
+    "143",
+    "257",
+    "259",
+    "261",
+    "264",
+    "277",
+    "278",
+    "279"
+   ],
+   "amac": "Neyin haczedileceğini, üçüncü kişinin haklarını, satış sürelerini ve ihtiyati haczi bilmek.",
+   "anlatim": [
+    {
+     "b": "Haciz",
+     "m": [
+      "78",
+      "79",
+      "85"
+     ],
+     "p": [
+      "Ödeme emri kesinleşince alacaklı haciz ister; icra dairesi en geç üç gün içinde haczi yapar. UYAP üzerinden sorgulama ve elektronik haciz mümkündür.",
+      "Haciz ana para, faiz ve masrafa yetecek miktarı aşamaz."
+     ]
+    },
+    {
+     "b": "Haczedilemeyen mal ve gelirler",
+     "m": [
+      "82",
+      "83"
+     ],
+     "p": [
+      "Devlet malı, ailenin ortak ev eşyası, mesleğin gereği olan eşya, haline münasip ev ve öğrenci bursu haczedilmez.",
+      "Maaş ve ücret, geçim için gerekli kısım ayrıldıktan sonra haczedilir; kesinti dörtte birden az olmaz. Birden fazla haciz varsa sıraya konur, öndeki bitmeden sonrakine geçilmez."
+     ],
+     "ornek": "Aylığı 60.000 lira olan memurdan yapılacak kesinti en az 15.000 liradır."
+    },
+    {
+     "b": "Üçüncü kişideki mal ve alacak",
+     "m": [
+      "89",
+      "96",
+      "99"
+     ],
+     "p": [
+      "Borçlunun başkasındaki alacağı haciz ihbarnamesiyle haczedilir. Üçüncü kişi borcu olmadığını yedi gün içinde bildirmezse borç zimmetinde sayılır ve ikinci ihbarname gönderilir.",
+      "Haczedilen malın kendisine ait olduğunu söyleyen kişi istihkak iddiasında bulunur. Bunu haczi öğrenmesinden itibaren yedi gün içinde yapar."
+     ],
+     "ornek": "Gümrük müşavirliği şirketine, borçlu müşterisine borcu olup olmadığı sorulursa şirket yedi gün içinde yanıt vermelidir."
+    },
+    {
+     "b": "Satış",
+     "m": [
+      "106",
+      "110",
+      "114",
+      "118"
+     ],
+     "p": [
+      "Satış hacizden itibaren bir yıl içinde istenir ve giderler peşin yatırılır. İstenmezse haciz kalkar.",
+      "Satış açık artırmayla yapılır ve en az on beş gün önce ilan edilir. Alıcı bedeli, sonuç tutanağının ilanından itibaren yedi gün içinde öder."
+     ]
+    },
+    {
+     "b": "İhtiyati haciz",
+     "m": [
+      "257",
+      "259",
+      "261",
+      "264"
+     ],
+     "p": [
+      "Vadesi gelmiş ve rehinsiz para alacağı için istenir. Vade gelmemişse borçlunun belirli yerleşim yeri olmamalı ya da mal kaçırma hazırlığı bulunmalıdır.",
+      "Alacaklı kural olarak teminat gösterir; alacak ilama dayanıyorsa teminat aranmaz. Karar on gün içinde uygulatılır, takip ya da dava yedi gün içinde yapılır."
+     ],
+     "dikkat": "İhtiyati tedbir uyuşmazlık konusu şey, ihtiyati haciz para alacağı içindir."
+    },
+    {
+     "b": "Aciz belgesi ve iptal davası",
+     "m": [
+      "143",
+      "277",
+      "278",
+      "279"
+     ],
+     "p": [
+      "Alacağın tamamı alınamazsa kalan için aciz belgesi verilir. Bu belgeyle alacaklı, borçlunun mal kaçırma işlemlerine karşı iptal davası açabilir.",
+      "Aczin belgelenmesinden ya da iflastan önceki bir yıl içinde yapılan, alışılmış hediye dışındaki bağışlamalar iptale tabidir."
+     ]
+    }
+   ],
+   "temel": [
+    "Haciz alacağa yetecek miktarla sınırlıdır.",
+    "Bazı mallar hiç, bazı gelirler ancak kısmen haczedilir.",
+    "İhtiyati haciz para alacağını güvenceye alan geçici korumadır."
+   ],
+   "sinav": [
+    "Devlet malı, haline münasip ev, öğrenci bursu haczedilmez (m.82).",
+    "Maaştan kesilecek miktar dörtte birden az olamaz; birden fazla haciz sıraya girer (m.83).",
+    "Üçüncü kişi haciz ihbarnamesine yedi gün içinde itiraz eder (m.89).",
+    "İstihkak iddiası öğrenmeden başlayarak yedi gün içinde ileri sürülür (m.96).",
+    "Satış hacizden itibaren bir yıl içinde istenir; istenmezse haciz kalkar (m.106, m.110).",
+    "İhtiyati haczin icrası on gün içinde istenir (m.261); takip ya da dava yedi gün içinde yapılır (m.264).",
+    "Bağışlamalar, aczin belgelenmesi ya da iflastan önceki bir yıl için iptal edilebilir (m.278)."
+   ],
+   "analiz": [
+    {
+     "m": "82",
+     "p": "Korumanın amacı borçlunun ve ailesinin yaşamını, mesleğini sürdürebilmesidir. Bu yüzden değerli ev satılsa da haline uygun ev için pay bırakılır."
+    },
+    {
+     "m": "89",
+     "p": "Üçüncü kişi ilk ihbarnameye susarsa borç zimmetinde sayılır; ikinci ihbarname gönderilir ve yeni bir itiraz imkânı doğar."
+    },
+    {
+     "m": "257",
+     "p": "İhtiyati haciz için alacak rehinle güvenceye alınmamış ve kural olarak vadesi gelmiş olmalıdır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İhtiyati haciz süreleri",
+     "basliklar": [
+      "Adım",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Kararın uygulanmasını isteme",
+       "10 gün"
+      ],
+      [
+       "Takip ya da dava",
+       "7 gün"
+      ],
+      [
+       "İtirazda alacaklının başvurusu",
+       "7 gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Haczedilebilirlik",
+     "basliklar": [
+      "Mal ya da gelir",
+      "Durum"
+     ],
+     "satirlar": [
+      [
+       "Devlet malı",
+       "Haczedilmez"
+      ],
+      [
+       "Haline münasip ev",
+       "Haczedilmez"
+      ],
+      [
+       "Öğrenci bursu",
+       "Haczedilmez"
+      ],
+      [
+       "Maaş",
+       "Kısmen haczedilir"
+      ],
+      [
+       "Banka hesabı",
+       "Haczedilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "83",
+     "f": "",
+     "alinti": "haczolunacak miktar bunların dörtte birinden az olamaz",
+     "anlam": "Maaş."
+    },
+    {
+     "m": "85",
+     "f": "",
+     "alinti": "bu miktarı aşacak şekilde haciz yapılamaz",
+     "anlam": "Haczin sınırı."
+    },
+    {
+     "m": "106",
+     "f": "",
+     "alinti": "hacizden itibaren bir yıl içinde haczolunan malın satışını isteyebilir",
+     "anlam": "Satış."
+    },
+    {
+     "m": "261",
+     "f": "",
+     "alinti": "on gün içinde",
+     "anlam": "İhtiyati haczin icrası."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "iik-haciz-k1",
+     "deste": "sayi",
+     "on": "Maaştan en az ne kadar kesilir?",
+     "arka": "Dörtte bir",
+     "m": "83"
+    },
+    {
+     "id": "iik-haciz-k2",
+     "deste": "sure",
+     "on": "Satış hacizden itibaren ne kadar sürede istenir?",
+     "arka": "Bir yıl",
+     "m": "106"
+    },
+    {
+     "id": "iik-haciz-k3",
+     "deste": "sure",
+     "on": "Üçüncü kişi haciz ihbarnamesine kaç günde itiraz eder?",
+     "arka": "Yedi gün",
+     "m": "89"
+    },
+    {
+     "id": "iik-haciz-k4",
+     "deste": "sure",
+     "on": "İhtiyati haczin uygulanması kaç günde istenir?",
+     "arka": "On gün",
+     "m": "261"
+    },
+    {
+     "id": "iik-haciz-k5",
+     "deste": "kavram",
+     "on": "Öğrenci bursu haczedilir mi?",
+     "arka": "Haczedilmez",
+     "m": "82"
+    },
+    {
+     "id": "iik-haciz-k6",
+     "deste": "sure",
+     "on": "İstihkak iddiası kaç günde ileri sürülür?",
+     "arka": "Yedi gün",
+     "m": "96"
+    }
+   ],
+   "gorsel": {
+    "tip": "cizelge",
+    "ad": "Hacizden satışa",
+    "olaylar": [
+     {
+      "ad": "Haciz talebi",
+      "ayrinti": "Ödeme emri kesinleşince"
+     },
+     {
+      "ad": "3 gün",
+      "ayrinti": "İcra dairesi haczi yapar"
+     },
+     {
+      "ad": "1 yıl",
+      "ayrinti": "Satış istenir"
+     },
+     {
+      "ad": "15 gün önce",
+      "ayrinti": "Artırma ilanı"
+     },
+     {
+      "ad": "7 gün",
+      "ayrinti": "Alıcı bedeli öder"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Yılı geçen haciz düşer."
+    },
+    {
+     "tip": "sayı",
+     "metin": "İhtiyati hacizde 10 gün uygula, 7 gün tamamla."
+    }
+   ],
+   "tuzak": [
+    "Maaşta dörtte bir üst sınır değil, alt sınırdır.",
+    "İhtiyati tedbir ile ihtiyati haciz karıştırılır: ihtiyati haciz para alacağı içindir.",
+    "Hacizli malın satışı kendiliğinden yapılmaz, istenmesi gerekir."
+   ]
+  }
+ ]
+}
