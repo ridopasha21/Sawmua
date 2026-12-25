@@ -16,11 +16,21 @@ const RG_PIL = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-8.htm';
 const RG_AKARYAKIT = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf#page=1';
 const RG_SOGAN = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-3.htm';
 
+const RG_GSM_20261225 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-3.htm';
+const RG_12153 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-16.pdf';
+
 const RG_12139 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-11.pdf';
 
 const RG_SERI_219 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm';
 
 export const BELGELER = Object.freeze([
+  b({ id: 'gsm-2026-12-25', tur: 'Yönetmelik', ad: 'Gümrüksüz satış mağazalarında eşya sevki ve iadesi',
+      rg: { tarih: '2026-12-25', sayi: '33471', mukerrer: false }, yururluk: '2027-01-25', no: null,
+      url: RG_GSM_20261225, konu: ['gümrüksüz satış mağazaları', 'depo', 'sevkiyat', 'iade', 'elektronik bildirim'], kontrol: '2026-12-25' }),
+  b({ id: '12153', tur: 'Cumhurbaşkanı Kararı', ad: 'Tasfiye edilecek bazı eşyada ek mali yükümlülük', no: '12153', kabul: '2026-12-24',
+      rg: { tarih: '2026-12-25', sayi: '33471', mukerrer: false }, yururluk: '2026-12-25',
+      url: RG_12153, konu: ['tasfiye', 'ek mali yükümlülük', 'nispi EMY', '3350', 'II sayılı liste'], kontrol: '2026-12-25' }),
+
   b({ id: '12139', tur: 'Cumhurbaşkanı Kararı', ad: '12139 sayılı Karar: Kuzey Makedonya STA menşe protokolü', no: '12139', kabul: '2026-12-23',
       rg: { tarih: '2026-12-24', sayi: '33470', mukerrer: false },
       url: RG_12139, konu: ['Kuzey Makedonya', 'STA', 'menşe', 'PEM', 'kümülasyon', 'Protokol 2'], kontrol: '2026-12-24' }),
@@ -99,6 +109,13 @@ export const BELGELER = Object.freeze([
 
 // Resmî Gazete'de yayımlanan ve uygulamayı etkileyen değişiklikler. Yalnız resmî kaynağı görülen kayıtlar.
 export const DEGISIKLIKLER = Object.freeze([
+  { tarih: '2026-12-25', yururluk: '2027-01-25', belge: 'gsm-2026-12-25',
+    ozet: 'Yönetmeliğin m.15/4 ve m.17/2 hükümleri değişti, m.15/7 kaldırıldı. Aynı gümrük müdürlüğünün denetimindeki firma depo ve mağazaları arasındaki sevk veya iade ile mağazalar arası sevkte elektronik bildirim yapılır; gün içi sevkler en geç izleyen iş günü sonunda elektronik onayla tamamlanır.',
+    url: RG_GSM_20261225, durum: 'kapsam-disi', uygulamada: 'Depo giriş ve çıkışında yetkilendirilmiş gümrük müşaviri tespiti yapılır, işletmeci stok kayıtlarını düzeltir. Düzenleme 25.01.2027’de yürürlüğe girer. Yolcu muafiyetini veya genel ithalat vergisi hesabını değiştirmez.' },
+  { tarih: '2026-12-25', yururluk: '2026-12-25', belge: '12153',
+    ozet: '4458 sayılı Kanuna göre tasfiye edilecek 3350 sayılı Kararın eki II sayılı liste kapsamındaki eşyaya, aynı Kararda öngörülen nispi ek mali yükümlülük uygulanır. 25 Aralık itibarıyla işlemleri tamamlanmamış eşya da kapsamdadır (m.2 ve Geçici m.1).',
+    url: RG_12153, durum: 'kapsam-disi', uygulamada: 'Tasfiye dosyasında II sayılı liste kapsamını, nispi yükümlülüğü ve işlemin tamamlanma durumunu kontrol et. Usul ve esasları Ticaret Bakanlığı belirler (m.3). Bu kayıt genel ithalat vergisi hesabını değiştirmez.' },
+
   { tarih: '2026-12-24', belge: '12139',
     ozet: 'Türkiye–Kuzey Makedonya STA Ortak Komitesi’nin 22.12.2025 tarihli 1/2025 sayılı Kararı onaylandı (RG 33470). Yeni Protokol 2, PEM Konvansiyonu’nun güncel Lahika I ve ilgili Lahika II hükümlerine atıf yapıyor. Komite Kararı m.2, 01.01.2025’ten itibaren uygulanmasını öngörür; ayrı yürürlük tarihi STA m.34’e bağlıdır ve doğrulanmadı.',
     url: RG_12139, durum: 'elle-kontrol',

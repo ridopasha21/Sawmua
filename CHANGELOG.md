@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Mevzuat’a 12153 sayılı Karar ve gümrüksüz satış mağazaları değişikliği
+
+- 12153 sayılı Karar (RG 25.12.2026, sayı 33471): 4458 sayılı Kanuna göre tasfiye edilecek, 3350 sayılı Kararın eki II sayılı listedeki eşyaya nispi ek mali yükümlülük uygulanır; yayımı gününde yürürlüğe girdi.
+- Gümrüksüz Satış Mağazaları Yönetmeliği değişikliği (aynı gün): depo ve mağazalar arası sevkte elektronik bildirim; 25.01.2027’de yürürlüğe girer.
+- Oranlar, KEMT ve hesap değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
 ## 26.12.2026: Mevzuat’a 12139 sayılı Kuzey Makedonya menşe kararı
 
 - Türkiye–Kuzey Makedonya STA Ortak Komitesi’nin 1/2025 sayılı Kararını onaylayan 12139 sayılı Karar (RG 24.12.2026, sayı 33470) Mevzuat’a belge ve değişiklik kaydı olarak eklendi. Oranlar ve hesap değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
