@@ -1,0 +1,302 @@
+{
+ "id": "ihrrejim",
+ "ad": "İhracat Rejimi Kararı (95/7623)",
+ "kisa": "İhracat Rejimi Kararı",
+ "belge": "bkk-1995-7623",
+ "aciklama": "İhracat serbestisi, Bakanlığın yetkileri, yasak ve ön izne bağlı mallara eklenenler.",
+ "konular": [
+  {
+   "id": "rejim",
+   "ad": "İhracat serbestisi ve Bakanlığın yetkisi",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "Ek 1/A",
+    "Ek 1/B"
+   ],
+   "amac": "İhracatın kural olarak serbest olduğunu, kısıtlama nedenlerini ve yetkili makamı bilmek.",
+   "anlatim": [
+    {
+     "b": "Karar ne işe yarar?",
+     "m": [
+      "1",
+      "2"
+     ],
+     "p": [
+      "İhracatın genel çerçevesini kurar. İhracat Yönetmeliği ve ihracat tebliğleri bu Karara dayanır; uluslararası anlaşmalar da birlikte uygulanır."
+     ]
+    },
+    {
+     "b": "Kim yetkili?",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Yetki ihracattan sorumlu Bakanlıktadır. Bakanlık ihracatı izler, belge ister, gerekirse kısıtlar, müsaadeye ya da kayda bağlar.",
+      "Transit ticaret, bedelsiz ihracat, geçici ihracat ve takas gibi özel konuları da düzenler."
+     ],
+     "dikkat": "Metindeki “Dış Ticaret Müsteşarlığı” bugün yoktur. Yetkili Bakanlık Ticaret Bakanlığıdır."
+    },
+    {
+     "b": "Serbestlik kuralı",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Yasaklanmış mallar ve Bakanlığın kısıtladığı mallar dışında her malın ihracı serbesttir.",
+      "Mevzuatta yazmayan bir belge ihracatçıdan istenemez. Kurumlar işlemleri hızlandıracak düzenlemeyi yapar."
+     ],
+     "ornek": "Bir memur, hiçbir düzenlemede bulunmayan ek bir yazıyı ihracat şartı olarak isteyemez."
+    },
+    {
+     "b": "Kısıtlama nedenleri",
+     "m": [
+      "3"
+     ],
+     "p": [
+      "Bakanlık keyfî yasak koyamaz. Olağan dışı piyasa gelişmesi, malın yetersizliği, kamu güvenliği, sağlık, çevre ve kültür varlığının korunması gibi nedenler gerekir."
+     ],
+     "ornek": "İç piyasada bir gıda maddesi kıtlaşırsa ihracatı bir süre kısıtlanabilir."
+    },
+    {
+     "b": "Karara ekli listeler",
+     "m": [
+      "5",
+      "Ek 1/A",
+      "Ek 1/B"
+     ],
+     "p": [
+      "Karar, öbür mevzuatla yasaklanan mallara odun, sığla, yalankoz, Datça hurması ile ihracı yasak doğal çiçek soğanlarını ekler.",
+      "Kontenjana bağlı doğal çiçek soğanları ile damızlık büyük ve küçükbaş hayvan ön izne bağlanmıştır."
+     ],
+     "dikkat": "Listelerin bütünü için 96/31 sayılı Tebliğe bakılır."
+    }
+   ],
+   "temel": [
+    "İhracat kural olarak serbesttir.",
+    "Yetkili merci ihracattan sorumlu Bakanlıktır; bugün Ticaret Bakanlığıdır.",
+    "İhracatta mevzuatta yazılı olmayan belge istenmez."
+   ],
+   "sinav": [
+    "Bakanlık kısıtlama veya yasak getirebilir; nedenler Kararda sayılıdır (m.3/b).",
+    "Bakanlık ihracatı müsaadeye veya kayda bağlayabilir (m.3/c).",
+    "İhracatı kısıtlayan kanun hazırlığında Bakanlığın görüşü alınır (m.4).",
+    "Kanunla yasaklananlara odun, sığla, yalankoz ve Datça hurması eklenmiştir (Ek 1/A).",
+    "Damızlık büyük ve küçükbaş hayvan ön izne bağlıdır (Ek 1/B)."
+   ],
+   "analiz": [
+    {
+     "m": "3",
+     "p": "Metin 1995 tarihlidir ve “Dış Ticaret Müsteşarlığının bağlı olduğu Bakanlık” der. Müsteşarlık kaldırıldığı için bu yetki günümüzde Ticaret Bakanlığına aittir."
+    },
+    {
+     "m": "4",
+     "p": "Serbestlik kuraldır, yasak istisnadır. Bir malın ihracı yasaksa bunun bir dayanağı gösterilmelidir."
+    },
+    {
+     "m": "5",
+     "p": "Yasak ve ön izin listelerinin tamamı 96/31 sayılı Tebliğdedir; Karar bu listelere birkaç mal eklemiştir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç ayrı kısıtlama",
+     "basliklar": [
+      "Tür",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "Yasak",
+       "İhraç edilemez"
+      ],
+      [
+       "Ön izin",
+       "Önce ilgili kurumdan izin alınır"
+      ],
+      [
+       "Kayda bağlılık",
+       "Beyanname ihracatçı birliğince kayda alınır"
+      ]
+     ]
+    },
+    {
+     "ad": "Kısıtlama nedenleri (m.3/b)",
+     "basliklar": [
+      "Alan",
+      "Neden"
+     ],
+     "satirlar": [
+      [
+       "Piyasa",
+       "Olağan dışı gelişme, malda yetersizlik"
+      ],
+      [
+       "Kamu düzeni",
+       "Kamu güvenliği, kamu ahlakı"
+      ],
+      [
+       "Sağlık ve çevre",
+       "İnsan, hayvan, bitki sağlığı, çevre"
+      ],
+      [
+       "Kültür",
+       "Sanat, tarih ve arkeoloji değeri"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "bütün malların ihracı, 3 üncü maddenin (b) bendi müstesna olmak üzere, bu Karar çerçevesinde serbesttir",
+     "anlam": "Kural."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "ilgili mevzuatla belirlenmiş olanlar dışında hiçbir belge aranmaz",
+     "anlam": "Belge."
+    },
+    {
+     "m": "3",
+     "f": "",
+     "alinti": "ihracatı müsaadeye veya kayda bağlamaya",
+     "anlam": "Yetki."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "bu Karar'ın Ek'inde yer alan mallar ilave edilmiştir",
+     "anlam": "Ek liste."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihrrejim-rejim-k1",
+     "deste": "kavram",
+     "on": "İhracatta kural nedir?",
+     "arka": "Serbestlik",
+     "m": "4"
+    },
+    {
+     "id": "ihrrejim-rejim-k2",
+     "deste": "makam",
+     "on": "Bugün yetkili Bakanlık hangisidir?",
+     "arka": "Ticaret Bakanlığı",
+     "m": "3"
+    },
+    {
+     "id": "ihrrejim-rejim-k3",
+     "deste": "kavram",
+     "on": "İhracatta hangi belgeler istenir?",
+     "arka": "Yalnız mevzuatta belirlenenler",
+     "m": "4"
+    },
+    {
+     "id": "ihrrejim-rejim-k4",
+     "deste": "kavram",
+     "on": "Odun ihracı serbest mi?",
+     "arka": "Yasaklananlara eklenmiştir",
+     "m": "Ek 1/A"
+    },
+    {
+     "id": "ihrrejim-rejim-k5",
+     "deste": "kavram",
+     "on": "Damızlık sığır ihracı neye bağlıdır?",
+     "arka": "Ön izne",
+     "m": "Ek 1/B"
+    },
+    {
+     "id": "ihrrejim-rejim-k6",
+     "deste": "sayi",
+     "on": "İhracat Rejimi Kararının sayısı nedir?",
+     "arka": "95/7623",
+     "m": "1"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu mal ihraç edilebilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İhracı yasak mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "İhraç edilemez.",
+      "m": "5"
+     },
+     "c": {
+      "soru": "Ön izne bağlı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "d"
+       ],
+       [
+        "Hayır",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Önce ilgili kurumdan izin alınır.",
+      "m": "5"
+     },
+     "e": {
+      "soru": "Müsaadeye ya da kayda bağlı mı?",
+      "secenek": [
+       [
+        "Evet",
+        "f"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "f": {
+      "sonuc": "Müsaade alınır ya da beyanname kayda aldırılır.",
+      "m": "3"
+     },
+     "g": {
+      "sonuc": "İhracat serbesttir.",
+      "m": "4"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kural serbest, yasak istisna."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yasak, izin, kayıt: kapıdan önce üç levha."
+    }
+   ],
+   "tuzak": [
+    "Kayda bağlı mal yasak mal değildir.",
+    "Karar metnindeki eski kurum adları günümüzdeki teşkilatı göstermez.",
+    "Ek’teki birkaç mal, yasak listesinin tamamı değildir."
+   ]
+  }
+ ]
+}

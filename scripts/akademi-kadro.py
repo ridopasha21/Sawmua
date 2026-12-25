@@ -320,6 +320,12 @@ DERS = [
     (r'2017/9962 sayılı', 'ihrpasaport'),
     (r'ticaretin kolaylaştırılması koordinasyon komitesi', 'kolaykomite'),
     (r'yeşil mutabakat eylem planı', 'yesilmut'),
+    (r'99/13812 sayılı', 'vrhikarar'),
+    (r'ihracat rejimi kararı', 'ihrrejim'),
+    (r'i.{0,2}hracı yasak ve', 'ihryasak'),
+    (r'i.{0,2}hracı kayda', 'ihrkayit'),
+    (r'ce i.{0,2}şareti', 'ceisareti'),
+    (r'5434 sayılı', 'kademeyas'),
 ]
 
 

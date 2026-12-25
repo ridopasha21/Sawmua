@@ -1,0 +1,244 @@
+{
+ "id": "ihrkayit",
+ "ad": "İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7)",
+ "kisa": "Kayda Bağlı Mallar",
+ "belge": "ihr-2006-7",
+ "aciklama": "Kayda bağlı ihracatın anlamı, kayıt işlemi ve güncel mal listesi.",
+ "konular": [
+  {
+   "id": "kayit",
+   "ad": "Kayda bağlı ihracat ve liste",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "Ek 1"
+   ],
+   "amac": "Kayda bağlılığın ne demek olduğunu, kaydı kimin yaptığını ve listedeki belli başlı malları bilmek.",
+   "anlatim": [
+    {
+     "b": "Kayda bağlılık nedir?",
+     "m": [
+      "1"
+     ],
+     "p": [
+      "Bakanlık bazı malların ihracını izlemek için beyannamenin önceden kaydedilmesini ister. Mal yasaklanmış değildir ve ayrı bir izin belgesi de aranmaz."
+     ],
+     "dikkat": "Yasak, ön izin ve kayıt üç ayrı işlemdir."
+    },
+    {
+     "b": "Kayıt nasıl yapılır?",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Tebliğ işlemi İhracat Yönetmeliğinin 7 nci maddesine bırakır. Beyanname ihracattan önce İhracatçı Birlikleri Genel Sekreterliğince kayda alınır.",
+      "Yönetmeliğe göre kayda alınmış beyanname, kural olarak onaydan başlayarak otuz gün içinde gümrüğe sunulur ve bu süre uzatılmaz. Miktar kısıtlaması uygulayan ülkelere yapılan ihracatta Bakanlık farklı süre belirleyebilir."
+     ],
+     "ornek": "3 Mart’ta kayda alınan beyanname için otuz günlük süre 2 Nisan’da dolar."
+    },
+    {
+     "b": "Mal ölçütüyle girenler",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Dökme zeytinyağı, ham zeytin, buğday, arpa, mısır, pirinç, şeker, makarna, bulgur, gübre, çimento, pamuk, süt tozu grubu, tereyağı, kümes hayvanı eti ve 2025’te eklenen yumurta, limon ve elma örnektir."
+     ],
+     "ornek": "Kutulu, işlem görmüş zeytinyağı ile dökme zeytinyağı aynı değildir; listede dökme veya varilli olan sayılır."
+    },
+    {
+     "b": "Ülke ve ödeme ölçütüyle girenler",
+     "m": [
+      "Ek 1"
+     ],
+     "p": [
+      "Ekonomik yaptırım uygulanan ülkelere ihracat, miktar kısıtlaması uygulayan ülkelere yapılan ihracat ve Destekleme ve Fiyat İstikrar Fonu ile ilgili mallar da listededir."
+     ],
+     "dikkat": "Mal listede yoksa bile gidilen ülkeye ayrıca bakın."
+    }
+   ],
+   "temel": [
+    "Kayda bağlı mal yasak değildir; beyannamesi ihracattan önce kayda alınır.",
+    "Kaydı İhracatçı Birlikleri Genel Sekreterliği yapar.",
+    "Liste Tebliğin ekindedir ve sık değişir."
+   ],
+   "sinav": [
+    "Dayanak, İhracat Rejimi Kararının 3 üncü maddesinin (c) bendidir (m.1).",
+    "İşlem İhracat Yönetmeliğinin 7 nci maddesine göre yürür (m.2).",
+    "Kayda alınmış beyannamenin gümrüğe sunulma süresi kural olarak otuz gündür ve uzatılmaz (İhracat Yönetmeliği m.7).",
+    "Dökme zeytinyağı, çimento, buğday, pirinç, şeker, gübre ve makarna listededir (Ek 1).",
+    "2025’te yumurta, limon ve elma eklenmiştir (Ek 1)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Bakanlık bazı mallarda ihracatın miktarını ve yönünü yakından izlemek ister. Kayıt, malı durdurmadan izleme sağlar."
+    },
+    {
+     "m": "2",
+     "p": "Kayıt ihracattan önce yapılır. Beyanname kayda alınmadan gümrük işlemi tamamlanmaz."
+    },
+    {
+     "m": "Ek 1",
+     "p": "Listede yalnız mal adı değil, kimi satırlarda ülke ya da ödeme biçimi de ölçüttür. Birleşmiş Milletler yaptırımı uygulanan ülkeye ihracat buna örnektir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kayıt, ön izin, yasak",
+     "basliklar": [
+      "Tür",
+      "Kim?",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Kayda bağlı",
+       "İhracatçı Birlikleri Genel Sekreterliği",
+       "Kayıttan sonra ihraç edilir"
+      ],
+      [
+       "Ön izne bağlı",
+       "Konunun ilgili kurumu",
+       "İzinden sonra ihraç edilir"
+      ],
+      [
+       "Yasak",
+       "-",
+       "İhraç edilemez"
+      ]
+     ]
+    },
+    {
+     "ad": "Listeden örnekler",
+     "basliklar": [
+      "Grup",
+      "Mal"
+     ],
+     "satirlar": [
+      [
+       "Gıda",
+       "Buğday, pirinç, şeker, makarna, limon, elma"
+      ],
+      [
+       "Sanayi ve maden",
+       "Çimento, bakır ve çinko hurdası, ham mermer"
+      ],
+      [
+       "Ülke ya da ödeme",
+       "BM yaptırımı uygulanan ülkeye ihracat"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "1",
+     "alinti": "ihracı kayda bağlı mallar, bu Tebliğin ekinde yer alan listede sıralanmıştır",
+     "anlam": "Liste."
+    },
+    {
+     "m": "2",
+     "f": "1",
+     "alinti": "İhracat Yönetmeliğinin 7 nci maddesi hükümleri çerçevesinde gerçekleştirilir",
+     "anlam": "İşlem."
+    },
+    {
+     "m": "Ek 1",
+     "f": "",
+     "alinti": "Birleşmiş Milletler Kararları uyarınca ekonomik yaptırım uygulanan ülkelere ihracat",
+     "anlam": "Ülke ölçütü."
+    },
+    {
+     "m": "Ek 1",
+     "f": "",
+     "alinti": "73- Elma (GTP: 0808.10)",
+     "anlam": "Son eklenen mal."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihrkayit-kayit-k1",
+     "deste": "makam",
+     "on": "Kaydı kim yapar?",
+     "arka": "İhracatçı Birlikleri Genel Sekreterliği",
+     "m": "2"
+    },
+    {
+     "id": "ihrkayit-kayit-k2",
+     "deste": "kavram",
+     "on": "Kayda bağlı mal ihraç edilebilir mi?",
+     "arka": "Evet, kayıttan sonra",
+     "m": "2"
+    },
+    {
+     "id": "ihrkayit-kayit-k3",
+     "deste": "sure",
+     "on": "Kayda alınan beyanname kaç günde gümrüğe sunulur?",
+     "arka": "Otuz gün",
+     "m": "2"
+    },
+    {
+     "id": "ihrkayit-kayit-k4",
+     "deste": "kavram",
+     "on": "Elma ihracı neye bağlıdır?",
+     "arka": "Kayda",
+     "m": "Ek 1"
+    },
+    {
+     "id": "ihrkayit-kayit-k5",
+     "deste": "kavram",
+     "on": "Kaydın dayanağı hangi Karardır?",
+     "arka": "95/7623 sayılı İhracat Rejimi Kararı",
+     "m": "1"
+    },
+    {
+     "id": "ihrkayit-kayit-k6",
+     "deste": "kavram",
+     "on": "Kayıt ne zaman yapılır?",
+     "arka": "İhracattan önce",
+     "m": "2"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kayda bağlı ihracat",
+    "adimlar": [
+     {
+      "ad": "Liste",
+      "ayrinti": "Mal Ek’te var mı bakılır"
+     },
+     {
+      "ad": "Kayıt",
+      "ayrinti": "Beyanname birliğe kayda aldırılır"
+     },
+     {
+      "ad": "Gümrük",
+      "ayrinti": "Otuz gün içinde sunulur"
+     },
+     {
+      "ad": "İhracat",
+      "ayrinti": "Çıkış işlemi tamamlanır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kayıt dur demez, haber ver der."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Kayıttan sonra otuz gün."
+    }
+   ],
+   "tuzak": [
+    "Kaydı gümrük idaresi değil ihracatçı birliği yapar.",
+    "Çam fıstığında iç çam fıstığı listenin dışındadır.",
+    "Liste sık değişir; güncel ek olmadan karar verilmez."
+   ]
+  }
+ ]
+}

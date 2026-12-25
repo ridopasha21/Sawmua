@@ -1694,7 +1694,8 @@
        "ders": "7223"
       },
       {
-       "ad": "CE İşareti Yönetmeliği"
+       "ad": "CE İşareti Yönetmeliği",
+       "ders": "ceisareti"
       },
       {
        "ad": "Genel Ürün Güvenliği Yönetmeliği",
@@ -1750,17 +1751,20 @@
        "ders": "timyon"
       },
       {
-       "ad": "İhracat Rejimi Kararı"
+       "ad": "İhracat Rejimi Kararı",
+       "ders": "ihrrejim"
       },
       {
        "ad": "İhracat Yönetmeliği",
        "ders": "ihracatyon"
       },
       {
-       "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (96/31 Sayılı)"
+       "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (96/31 Sayılı)",
+       "ders": "ihryasak"
       },
       {
-       "ad": "İhracı Kayda Bağlı Mallara İlişkin Tebliğ (2006/7 Sayılı)"
+       "ad": "İhracı Kayda Bağlı Mallara İlişkin Tebliğ (2006/7 Sayılı)",
+       "ders": "ihrkayit"
       },
       {
        "ad": "Dahilde İşleme Rejimi Kararı (2005/8391 Sayılı)",
@@ -1775,7 +1779,8 @@
        "ders": "dahildeisleme"
       },
       {
-       "ad": "99/13812 Sayılı İhracat, İhracat Sayılan Satış Ve Teslimler İle Döviz Kazandırıcı Hizmet Ve Faaliyetlerde Vergi, Resim Ve Harç İstisnası Hakkında Karar"
+       "ad": "99/13812 Sayılı İhracat, İhracat Sayılan Satış Ve Teslimler İle Döviz Kazandırıcı Hizmet Ve Faaliyetlerde Vergi, Resim Ve Harç İstisnası Hakkında Karar",
+       "ders": "vrhikarar"
       },
       {
        "ad": "İhracat Transit Ticaret İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi Resim ve Harç İstisnası Hakkında Tebliğ (İhracat 2017/4)",
@@ -1921,7 +1926,8 @@
        "ders": "7223"
       },
       {
-       "ad": "CE İşareti Yönetmeliği"
+       "ad": "CE İşareti Yönetmeliği",
+       "ders": "ceisareti"
       },
       {
        "ad": "Genel Ürün Güvenliği Yönetmeliği",
@@ -1977,17 +1983,20 @@
        "ders": "timyon"
       },
       {
-       "ad": "İhracat Rejimi Kararı"
+       "ad": "İhracat Rejimi Kararı",
+       "ders": "ihrrejim"
       },
       {
        "ad": "İhracat Yönetmeliği",
        "ders": "ihracatyon"
       },
       {
-       "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (96/31 Sayılı)"
+       "ad": "İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (96/31 Sayılı)",
+       "ders": "ihryasak"
       },
       {
-       "ad": "İhracı Kayda Bağlı Mallara İlişkin Tebliğ (2006/7 Sayılı)"
+       "ad": "İhracı Kayda Bağlı Mallara İlişkin Tebliğ (2006/7 Sayılı)",
+       "ders": "ihrkayit"
       },
       {
        "ad": "Dahilde İşleme Rejimi Kararı (2005/8391 Sayılı)",
@@ -2002,7 +2011,8 @@
        "ders": "dahildeisleme"
       },
       {
-       "ad": "99/13812 Sayılı İhracat, İhracat Sayılan Satış Ve Teslimler İle Döviz Kazandırıcı Hizmet Ve Faaliyetlerde Vergi, Resim Ve Harç İstisnası Hakkında Karar"
+       "ad": "99/13812 Sayılı İhracat, İhracat Sayılan Satış Ve Teslimler İle Döviz Kazandırıcı Hizmet Ve Faaliyetlerde Vergi, Resim Ve Harç İstisnası Hakkında Karar",
+       "ders": "vrhikarar"
       },
       {
        "ad": "İhracat Transit Ticaret İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi Resim ve Harç İstisnası Hakkında Tebliğ (İhracat 2017/4)",
@@ -2156,7 +2166,8 @@
        "ders": "gecicigorev"
       },
       {
-       "ad": "5434 sayılı Kanun (Geçici Madde.205)"
+       "ad": "5434 sayılı Kanun (Geçici Madde.205)",
+       "ders": "kademeyas"
       },
       {
        "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik",
@@ -2289,7 +2300,8 @@
        "ders": "gecicigorev"
       },
       {
-       "ad": "5434 sayılı Kanun (Geçici Madde.205)"
+       "ad": "5434 sayılı Kanun (Geçici Madde.205)",
+       "ders": "kademeyas"
       },
       {
        "ad": "Yurtdışında Daimi Görevlere Atanacak Personel Hakkında Yönetmelik",
@@ -2418,7 +2430,8 @@
        "ders": "gecicigorev"
       },
       {
-       "ad": "5434 sayılı Kanun (Geçici Madde.205)"
+       "ad": "5434 sayılı Kanun (Geçici Madde.205)",
+       "ders": "kademeyas"
       },
       {
        "ad": "Yurtdışı Daimi Görevlere Atanacak Personel Hakkında Yönetmelik",

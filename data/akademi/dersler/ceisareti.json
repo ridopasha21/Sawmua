@@ -1,0 +1,535 @@
+{
+ "id": "ceisareti",
+ "ad": "“CE” İşareti Yönetmeliği",
+ "kisa": "CE İşareti",
+ "belge": "21.5.4021",
+ "aciklama": "İmalatçı, temsilci, ithalatçı ve dağıtıcının görevleri, işaretin konulması ve AB uygunluk beyanı.",
+ "konular": [
+  {
+   "id": "taraf",
+   "ad": "Kim neden sorumlu?",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "13"
+   ],
+   "amac": "İmalatçı, yetkili temsilci, ithalatçı ve dağıtıcının görevlerini ayırmak.",
+   "anlatim": [
+    {
+     "b": "CE işareti ne söyler?",
+     "m": [
+      "2",
+      "4"
+     ],
+     "p": [
+      "İşaret, ürünün CE işareti öngören mevzuatın bütün kurallarına uygun olduğunu gösterir. Yalnız bu işareti öngören teknik düzenlemenin kapsamındaki ürünlerde bulunur."
+     ],
+     "dikkat": "İşaret ürünün nerede üretildiğini göstermez."
+    },
+    {
+     "b": "İmalatçı",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Teknik dosyayı hazırlar, uygunluk değerlendirmesini yapar ya da yaptırır, AB uygunluk beyanını düzenler ve işareti koyar.",
+      "Dosyayı ve beyanı düzenlemedeki süre boyunca, süre yazmıyorsa on yıl saklar."
+     ]
+    },
+    {
+     "b": "Yetkili temsilci",
+     "m": [
+      "6",
+      "13"
+     ],
+     "p": [
+      "İmalatçının yazılı olarak görevlendirdiği kişidir. Değerlendirme, beyan ve işaret işlerini yapabilir ama teknik dosyayı hazırlayamaz.",
+      "AB’de yerleşik temsilciler, karşılıklılık gözetilerek Türkiye’dekilere denk sayılır."
+     ]
+    },
+    {
+     "b": "İthalatçı ve dağıtıcı",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "İthalatçı, imalatçının görevlerini yerine getirdiğini, işaretin ve belgelerin bulunduğunu teyit eder; beyanın bir örneğini tutar.",
+      "Dağıtıcı ürünü sunmadan önce işaretin ve uygunluk belgelerinin varlığını doğrular."
+     ],
+     "ornek": "Oyuncak ithal eden firma, kutuda CE işareti olmasıyla yetinmez; AB uygunluk beyanının örneğini de bulundurur."
+    },
+    {
+     "b": "İthalatçı ne zaman imalatçı sayılır?",
+     "m": [
+      "9"
+     ],
+     "p": [
+      "Ürünü kendi adı ya da markasıyla piyasaya arz ederse veya uygunluğunu etkileyecek biçimde değiştirirse imalatçı sayılır ve onun bütün yükümlülüklerini üstlenir."
+     ],
+     "ornek": "Çin’den aldığı şarj aletine kendi markasını basan Türk firması, imalatçı gibi teknik dosyadan da sorumludur."
+    }
+   ],
+   "temel": [
+    "CE işareti, ürünün bu işareti öngören mevzuata uygun olduğunu gösterir.",
+    "Asıl sorumlu imalatçıdır.",
+    "İthalatçı ve dağıtıcı, işaretin ve belgelerin varlığını kontrol eder."
+   ],
+   "sinav": [
+    "Teknik dosyayı imalatçı hazırlar; yetkili temsilci hazırlayamaz (m.5, m.6).",
+    "Teknik dosya ve AB uygunluk beyanı için genel saklama süresi on yıldır (m.5).",
+    "İthalatçı Türkiye’de yerleşiktir (m.4).",
+    "Ürünü kendi markasıyla piyasaya arz eden ithalatçı ya da dağıtıcı imalatçı sayılır (m.9).",
+    "AB’de yerleşik yetkili temsilci karşılıklılıkla denk kabul edilir (m.13)."
+   ],
+   "analiz": [
+    {
+     "m": "5",
+     "p": "İmalatçı ürünü tasarladığı ya da ürettirdiği için riskini en iyi bilen kişidir. Bu yüzden dosya, değerlendirme, beyan ve işaret ona bırakılmıştır."
+    },
+    {
+     "m": "7",
+     "p": "İthalatçı ürünü baştan test etmek zorunda değildir; ama imalatçının görevini yaptığını doğrulamadan ürünü piyasaya süremez."
+    },
+    {
+     "m": "9",
+     "p": "Etiketine kendi markasını basan firma, tüketicinin karşısına üretici olarak çıkar. Sorumluluğu da ona göre artar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Görev dağılımı",
+     "basliklar": [
+      "Kim?",
+      "Başlıca görevi"
+     ],
+     "satirlar": [
+      [
+       "İmalatçı",
+       "Teknik dosya, uygunluk değerlendirmesi, beyan, CE işareti"
+      ],
+      [
+       "Yetkili temsilci",
+       "Yazılı görevlendirmeyle değerlendirme, beyan ve işaret"
+      ],
+      [
+       "İthalatçı",
+       "İmalatçının görevini yaptığını teyit"
+      ],
+      [
+       "Dağıtıcı",
+       "CE işareti ve belgelerin varlığını doğrulama"
+      ]
+     ]
+    },
+    {
+     "ad": "Teknik dosyayı kim hazırlar?",
+     "basliklar": [
+      "Kim?",
+      "Cevap"
+     ],
+     "satirlar": [
+      [
+       "İmalatçı",
+       "Hazırlar"
+      ],
+      [
+       "Yetkili temsilci",
+       "Yazılı yetki olsa da hazırlayamaz"
+      ],
+      [
+       "Markasını basan ithalatçı",
+       "İmalatçı sayıldığı için sorumludur"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "imalatçı yazılı olarak belirtmiş olsa dahi teknik dosyayı tanzim edemez",
+     "anlam": "Temsilcinin sınırı."
+    },
+    {
+     "m": "5",
+     "f": "1",
+     "alinti": "piyasaya arz edildiği tarihten itibaren on yıl süreyle muhafaza etmek",
+     "anlam": "Saklama."
+    },
+    {
+     "m": "9",
+     "f": "1",
+     "alinti": "bu Yönetmelik kapsamında imalatçı sayılır",
+     "anlam": "Sorumluluğun geçmesi."
+    },
+    {
+     "m": "7",
+     "f": "1",
+     "alinti": "Ürünün “CE” işaretini taşıdığını ve ürüne gerekli belgelerin eşlik ettiğini teyit etmekle",
+     "anlam": "İthalatçı."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ceisareti-taraf-k1",
+     "deste": "makam",
+     "on": "Teknik dosyayı kim hazırlar?",
+     "arka": "İmalatçı",
+     "m": "5"
+    },
+    {
+     "id": "ceisareti-taraf-k2",
+     "deste": "sure",
+     "on": "Genel saklama süresi nedir?",
+     "arka": "On yıl",
+     "m": "5"
+    },
+    {
+     "id": "ceisareti-taraf-k3",
+     "deste": "kavram",
+     "on": "Yetkili temsilci nasıl görevlendirilir?",
+     "arka": "Yazılı olarak",
+     "m": "4"
+    },
+    {
+     "id": "ceisareti-taraf-k4",
+     "deste": "kavram",
+     "on": "İlk kez piyasada bulundurma ne demektir?",
+     "arka": "Piyasaya arz",
+     "m": "4"
+    },
+    {
+     "id": "ceisareti-taraf-k5",
+     "deste": "kavram",
+     "on": "Kendi markasını basan ithalatçı ne sayılır?",
+     "arka": "İmalatçı",
+     "m": "9"
+    },
+    {
+     "id": "ceisareti-taraf-k6",
+     "deste": "kavram",
+     "on": "Dağıtıcı neyi doğrular?",
+     "arka": "CE işareti ve uygunluk belgelerini",
+     "m": "8"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Ürünün yolu",
+    "adimlar": [
+     {
+      "ad": "İmalatçı",
+      "ayrinti": "Dosya, değerlendirme, beyan, işaret"
+     },
+     {
+      "ad": "İthalatçı",
+      "ayrinti": "Teyit eder, piyasaya arz eder"
+     },
+     {
+      "ad": "Dağıtıcı",
+      "ayrinti": "İşaret ve belgeyi doğrular"
+     },
+     {
+      "ad": "Kullanıcı",
+      "ayrinti": "Ürünü satın alır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Dosya imalatçının, teyit ithalatçının, özen dağıtıcının."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Dosya on yıl saklanır."
+    }
+   ],
+   "tuzak": [
+    "Yetkili temsilci teknik dosya hazırlayamaz.",
+    "CE işareti kalite ödülü ya da menşe işareti değildir.",
+    "Piyasaya arz ilk bulundurmadır; sonraki satışlar piyasada bulundurmadır."
+   ]
+  },
+  {
+   "id": "isaret",
+   "ad": "İşaretin konulması ve AB uygunluk beyanı",
+   "dk": 20,
+   "maddeler": [
+    "10",
+    "11",
+    "12",
+    "14",
+    "15"
+   ],
+   "amac": "CE işaretinin biçimini, zamanını, kimin koyacağını ve uygunluk beyanının kurallarını bilmek.",
+   "anlatim": [
+    {
+     "b": "Nasıl ve nereye konulur?",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "İşaret CE harflerinden oluşur; oranları korunarak büyütülüp küçültülebilir. Kural olarak ürüne ya da bilgi plakasına, görünür ve silinmez biçimde konulur.",
+      "Bu mümkün değilse ambalaj ve belgeler kullanılır."
+     ],
+     "ornek": "Küçük bir elektronik parçada 5 mm’lik işaret sığmıyorsa işaret ambalajında ve belgesinde yer alabilir."
+    },
+    {
+     "b": "Ne zaman, kim koyar?",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Ürün piyasaya arz edilmeden önce, imalatçı ya da yetkili temsilcisi koyar. Koyan kişi, ürünün gerekli değerlendirmeden geçtiğini beyan etmiş olur."
+     ],
+     "dikkat": "Gümrükte işaretsiz çıkan ürüne dağıtıcının işaret yapıştırması kuralı karşılamaz."
+    },
+    {
+     "b": "Yanında ne bulunabilir?",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "Üretim kontrolünde onaylanmış kuruluş görev aldıysa kimlik kayıt numarası yazılır. Belirli riski anlatan şekiller de yer alabilir.",
+      "CE işaretini taklit eden ya da anlamını bulandıran işaretler konulamaz."
+     ]
+    },
+    {
+     "b": "AB uygunluk beyanı",
+     "m": [
+      "11",
+      "12"
+     ],
+     "p": [
+      "Beyanı imalatçı ya da yetkili temsilcisi düzenler. Ürün birkaç düzenlemeye giriyorsa hepsi tek beyanda gösterilir ve gerektikçe güncellenir.",
+      "Yetkili kuruluş kabul ederse elektronik de sunulabilir."
+     ]
+    },
+    {
+     "b": "Aykırılık",
+     "m": [
+      "14",
+      "15"
+     ],
+     "p": [
+      "Yönetmelik, CE işareti öngören teknik düzenlemelerle birlikte uygulanır. Kurala uymayana 7223 sayılı Kanundaki yaptırım uygulanır."
+     ]
+    }
+   ],
+   "temel": [
+    "İşaret ürün piyasaya arz edilmeden önce konulur.",
+    "En küçük ölçü, aksi belirtilmedikçe 5 mm’dir.",
+    "İşareti yalnız imalatçı ya da yetkili temsilcisi koyar."
+   ],
+   "sinav": [
+    "İşaret oranı bozulmadan büyütülür ya da küçültülür (m.10).",
+    "Yalnız mevzuatın öngördüğü üründe kullanılır (m.10).",
+    "Onaylanmış kuruluşun kimlik numarası, üretim kontrolünde görev almışsa işaretin yanında yer alır (m.10).",
+    "Birden fazla düzenleme varsa tek AB uygunluk beyanı düzenlenir (m.11).",
+    "Başka dildeki beyana Türkçe çevirisi eklenir (m.11).",
+    "Aykırılıkta 7223 sayılı Kanun uygulanır (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "İşaret bir beyandır: imalatçı, ürünün gerekli değerlendirmeden geçtiğini ve sorumluluğu aldığını söylemiş olur. Bu yüzden kapsam dışı ürüne konulması yanıltıcıdır."
+    },
+    {
+     "m": "10",
+     "p": "Ürün çok küçükse ya da yüzeyi uygun değilse işaret ambalaja ve belgeye konulabilir."
+    },
+    {
+     "m": "11",
+     "p": "Beyan imzalanınca imalatçı uygunluk sorumluluğunu üstlenmiş kabul edilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "CE işareti kuralları",
+     "basliklar": [
+      "Konu",
+      "Kural"
+     ],
+     "satirlar": [
+      [
+       "Ne zaman?",
+       "Piyasaya arzdan önce"
+      ],
+      [
+       "Kim?",
+       "İmalatçı ya da yetkili temsilcisi"
+      ],
+      [
+       "Boyut",
+       "En az 5 mm, düzenleme farklı demiyorsa"
+      ],
+      [
+       "Görünüm",
+       "Görünür, okunabilir, silinmez"
+      ]
+     ]
+    },
+    {
+     "ad": "İşaret ve beyan",
+     "basliklar": [
+      "Ölçüt",
+      "CE işareti",
+      "AB uygunluk beyanı"
+     ],
+     "satirlar": [
+      [
+       "Nerede?",
+       "Üründe ya da bilgi plakasında",
+       "Belge olarak"
+      ],
+      [
+       "Birden fazla düzenleme",
+       "Tek işaret hepsini gösterir",
+       "Tek beyan düzenlenir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "asgarî 5 mm ebadında olur",
+     "anlam": "Boyut."
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "Sadece imalatçı veya onun yetkili temsilcisi tarafından konulur",
+     "anlam": "Kim koyar?"
+    },
+    {
+     "m": "10",
+     "f": "1",
+     "alinti": "Ürün piyasaya arz edilmeden önce konulur",
+     "anlam": "Zaman."
+    },
+    {
+     "m": "11",
+     "f": "3",
+     "alinti": "tek bir AB uygunluk beyanı düzenleyerek",
+     "anlam": "Tek beyan."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ceisareti-isaret-k1",
+     "deste": "sayi",
+     "on": "CE işareti en az kaç mm’dir?",
+     "arka": "5 mm",
+     "m": "10"
+    },
+    {
+     "id": "ceisareti-isaret-k2",
+     "deste": "makam",
+     "on": "İşareti kim koyar?",
+     "arka": "İmalatçı ya da yetkili temsilcisi",
+     "m": "10"
+    },
+    {
+     "id": "ceisareti-isaret-k3",
+     "deste": "kavram",
+     "on": "İşaret ne zaman konulur?",
+     "arka": "Piyasaya arzdan önce",
+     "m": "10"
+    },
+    {
+     "id": "ceisareti-isaret-k4",
+     "deste": "kavram",
+     "on": "İki düzenleme varsa kaç beyan düzenlenir?",
+     "arka": "Bir",
+     "m": "11"
+    },
+    {
+     "id": "ceisareti-isaret-k5",
+     "deste": "kavram",
+     "on": "Yabancı dildeki beyana ne eklenir?",
+     "arka": "Türkçe çevirisi",
+     "m": "11"
+    },
+    {
+     "id": "ceisareti-isaret-k6",
+     "deste": "kavram",
+     "on": "Aykırılıkta hangi Kanun uygulanır?",
+     "arka": "7223 sayılı Kanun",
+     "m": "15"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "CE işareti konulabilir mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "İlgili teknik düzenleme CE işareti öngörüyor mu?",
+      "secenek": [
+       [
+        "Hayır",
+        "b"
+       ],
+       [
+        "Evet",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "CE işareti kullanılamaz.",
+      "m": "10"
+     },
+     "c": {
+      "soru": "Uygunluk değerlendirmesi yapıldı mı?",
+      "secenek": [
+       [
+        "Hayır",
+        "d"
+       ],
+       [
+        "Evet",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Önce değerlendirme tamamlanır.",
+      "m": "10"
+     },
+     "e": {
+      "sonuc": "İşaret piyasaya arzdan önce konulur.",
+      "m": "10"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "CE en az 5 mm."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce test, sonra işaret, en son piyasa."
+    }
+   ],
+   "tuzak": [
+    "Her üründe CE işareti bulunması gerekmez.",
+    "İşareti dağıtıcı ekleyemez.",
+    "Onaylanmış kuruluş numarası her üründe değil, gerektiğinde bulunur."
+   ]
+  }
+ ]
+}
