@@ -268,3 +268,6 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `markaturq` Marka ve TURQUALITY® Desteğine İlişkin Genelge | – | |
 | `adaygenel` Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik | – | |
 | `tarimtahlil` Serbest Dolaşıma Giriş Rejimi Tebliği (Seri No: 2) | – | |
+| `offset` Offset Uygulamalarına İlişkin Tebliğ (İhracat: 2007/6) | – | |
+| `organizator` Yurt Dışı Etkinlik Organizatörleri ve Gözlemciler Genelgesi | – | |
+| `afadcbk` 4 sayılı CBK: AFAD bölümü | – | |

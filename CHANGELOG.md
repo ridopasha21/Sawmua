@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye offset, yurt dışı etkinlik organizatörleri ve AFAD dersleri
+
+- Üç yeni ders: Offset Uygulamalarına İlişkin Tebliğ (İhracat: 2007/6), yurt dışı etkinlik organizatörlerinin yetkilendirilmesi ve gözlemciler genelgesi, 4 sayılı Cumhurbaşkanlığı Kararnamesinin Afet ve Acil Durum Yönetimi Başkanlığı bölümü. Her birinde özet, öğretmen anlatımı, tablo, şema, kart ve soru var.
+- Organizatör genelgesi Bakanlığın ticaret.gov.tr’deki 2026 metninden, AFAD bölümü mevzuat.gov.tr’deki güncel PDF’ten alındı; yürürlükten kalkan ve iptal edilen hükümler derse konmadı. Bu iki metin değişirse elle yenilenir.
+- Akademi 237 derse, 3.036 soruya ve denetlenen 4.804 maddeye çıktı.
+
 ## 25.12.2026: Akademi’ye destek genelgeleri, aday memur eğitimi ve tarım ürünü tahlili dersleri
 
 - Yedi yeni ders: 5973 sayılı Karar’ın Marka ve TURQUALITY®, çok kanallı zincir mağaza, tasarımcı şirket ve tasarım ofisi, şirket ve marka alımı, Yeşil Mutabakata uyum projesi genelgeleri; Aday Memurların Yetiştirilmelerine İlişkin Genel Yönetmelik; işlenmiş tarım ürünlerinin tahlili (Serbest Dolaşıma Giriş Rejimi Tebliği, Seri No: 2).
