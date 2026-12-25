@@ -1,8 +1,10 @@
-.rehber-links,.rehber-sekmeler,.rehber-islemler,.seviye-sec,.rehber-kaynaklar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.rehber-links{margin:14px 0}.rehber-links a,.rehber-sekmeler a,.seviye-sec button{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;text-decoration:none;color:var(--fg);font-weight:650;background:var(--sub)}
-.rehber-sekmeler a[aria-current],.seviye-sec button[aria-pressed=true]{border-color:var(--gold);background:var(--gold-fill);color:var(--gold-ink)}
-.rehber-sekmeler{margin:18px 0}.rehber-uyari{border-inline-start:3px solid var(--gold);padding:8px 11px;background:var(--warning-bg);color:var(--warning);border-radius:4px;overflow-wrap:anywhere}
-#rehber-govde>section>h2{font-size:1.45rem;margin-bottom:14px}
+.rehber-links,.rehber-islemler,.seviye-sec,.rehber-kaynaklar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rehber-links{margin:14px 0}.rehber-links a,.seviye-sec button{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;text-decoration:none;color:var(--fg);font-weight:650;background:var(--sub)}
+.seviye-sec button[aria-pressed=true]{border-color:var(--gold);background:var(--gold-fill);color:var(--gold-ink)}
+.rehber-sekmeler a{display:inline-flex;align-items:center;flex:0 0 auto;min-height:40px;border:1px solid var(--line);border-bottom-width:3px;border-radius:9px 9px 0 0;padding:8px 12px;background:var(--sub);color:var(--fg);text-decoration:none;font-size:.88rem;font-weight:650}
+.rehber-sekmeler a[aria-current=location]{border-bottom-color:var(--gold-fill);background:var(--panel);color:var(--gold)}
+.rehber-sekmeler a:focus-visible{outline-offset:-3px}.rehber-uyari{border-inline-start:3px solid var(--gold);padding:8px 11px;background:var(--warning-bg);color:var(--warning);border-radius:4px;overflow-wrap:anywhere}
+#rehber-govde>section>h2{font-size:1.08rem;margin:0 0 8px}
 .rehber .panel{min-width:0;margin-block:12px;overflow-wrap:anywhere}
 .rehber .panel h2,.rehber .panel h3,.rehber .panel h4{margin-block:0 9px}
 .rehber .panel h4{font-size:.95rem}.rehber .panel ol,.rehber .panel ul{padding-inline-start:1.45rem}
@@ -11,6 +13,8 @@
 .rehber-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0}
 .rehber label.field{display:grid;gap:5px;align-content:start;min-width:0;font-weight:650}.rehber label.field select,.rehber label.field input{width:100%;min-width:0;font-weight:400}
 .rehber-islemler{margin:12px 0}
+.rehber-ders-araclari{display:grid;grid-template-columns:minmax(180px,340px) minmax(0,1fr);align-items:end;gap:12px}
+@media(max-width:700px){.rehber-ders-araclari{grid-template-columns:1fr}}
 .rehber details{margin-top:9px;border:1px solid var(--line);background:var(--sub);border-radius:10px;padding:9px 11px}
 .rehber details>summary{padding-block:4px}.rehber details>summary+*{margin-top:10px}
 .rehber-flow{padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;list-style:none;counter-reset:rehber-adim}
@@ -23,5 +27,5 @@
 .rehber-options{border:0;padding:0;margin:10px 0;min-width:0}.rehber-options label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:var(--sub)}.rehber-options input{width:17px;height:17px;min-height:0;flex:none}
 .rehber .kucuk{font-size:.86rem}.rehber *{scroll-margin-top:10px}
 #rehber-baski{display:none}
-@media(max-width:700px){.rehber-grid{grid-template-columns:1fr;gap:0}.rehber-sekmeler a,.rehber-links a{font-size:.87rem}.rehber .panel{padding:12px}.rehber-checks li{grid-template-columns:1fr}}
+@media(max-width:700px){.rehber-grid{grid-template-columns:1fr;gap:0}.rehber-links a{font-size:.87rem}.rehber .panel{padding:12px}.rehber-checks li{grid-template-columns:1fr}}
 @media print{.rehber>.hata-bildirme,.rehber>.no-print{display:none!important}#rehber-baski{display:block;color:#111;font:11pt/1.4 system-ui,sans-serif}#rehber-baski li{break-inside:avoid;margin-bottom:5px}#rehber-baski h2{margin-top:12px}#rehber-baski h1{font-size:20pt}}

@@ -133,7 +133,9 @@ for (const [index,t] of levels.entries()) {
   const b = button(t); b.addEventListener('click', () => { currentLevel = index; learn(); }); levelButtons.append(b);
 }
 activeLesson.addEventListener('change', learn);
-add($('dersler'), panel(field('Konu',activeLesson), add(element('div', '', { class:'rehber-islemler' }),levelButtons)), levelHost);
+const lessonToolbar = panel(field('Konu',activeLesson), levelButtons);
+lessonToolbar.classList.add('rehber-ders-araclari');
+add($('dersler'), lessonToolbar, levelHost);
 
 const operationLesson = makeLessonSelect('Konu seçin veya rejim koduyla başlayın', 'lesson');
 const commonFields = [
