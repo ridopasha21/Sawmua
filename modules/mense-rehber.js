@@ -108,7 +108,7 @@ function sahadet(s, g, a, ekle) {
     s.adimlar.push(atr ? 'A.TR ile AB’den gelen eşyada menşe şahadetnamesi aranmaz. Yine de menşe beyan edilir: AB veya Türk menşeli olmayan eşyada bazı ilave vergiler uygulanabilir.' : 'İndirimden yararlanmak için tercihli menşe belgesi ibraz edilirse ayrıca menşe şahadetnamesi aranmaz.');
     s.adimlar.push('Bu belge yoksa eşyanın önlem uygulanan ülke menşeli olmadığı ancak menşe şahadetnamesiyle gösterilir.');
   }
-  ekle(BELGE_ADI.sahadet + (a && g.onlem !== 'buulke' ? ' (yukarıdaki belge yoksa)' : ''), g.onlem === 'buulke' ? 'Birden fazla önlem veya ülkeye ya da firmaya göre farklı oran olduğu için menşein belgelenmesi gerekir; getirilmezse en yüksek tutar uygulanır.' : 'Eşyanın önlem uygulanan ülke menşeli olmadığını gösterir. İndirim sağlamaz.', 'yonetmelik:m.38', 'yonetmelik:m.40');
+  ekle(BELGE_ADI.sahadet + (a && g.onlem !== 'buulke' ? ' (yukarıdaki belge yoksa)' : ''), g.onlem === 'buulke' ? 'Birden fazla önlem veya ülkeye ya da firmaya göre farklı oran olduğu için menşenin belgelenmesi gerekir; getirilmezse en yüksek tutar uygulanır.' : 'Eşyanın önlem uygulanan ülke menşeli olmadığını gösterir. İndirim sağlamaz.', 'yonetmelik:m.38', 'yonetmelik:m.40');
   s.adimlar.push('Şahadetname sonradan gelecekse bu beyannamede yazılır, fark nakit teminata bağlanır ve tescil tarihinden itibaren altı ay süre verilir. Mücbir sebeple en çok otuz gün uzar. Süre boş geçerse teminat gelir yazılır.');
 }
 

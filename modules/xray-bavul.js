@@ -70,7 +70,10 @@ const isik = a => Math.exp(-1.15 * a);
 /** Kırpılmış haritanın kaba hücreleri: ortalama koyuluk ve doldurulmuş dış hat */
 function kaba(z) {
   const w = Math.ceil(z.w / H) + 1, h = Math.ceil(z.h / H) + 1, a = new Float32Array(w * h); for (let y = 0; y < z.h; y++) for (let x = 0; x < z.w; x++) { const i = y * z.w + x; if (z.H[i]) a[(y / H | 0) * w + (x / H | 0)] += KOYU(z.L[i], z.H[i]); }
-  let alan = 0; for (let i = 0; i < a.length; i++) { a[i] /= H * H; if (a[i] > .015) alan++; } return { a, w, h, alan };
+  let alan = 0; for (let i = 0; i < a.length; i++) { a[i] /= H * H; if (a[i] > .015) alan++; }
+  // Dolu hücreler ve seçilebildikleri en yüksek arka plan koyuluğu (sinir) bir kez hesaplanır; yerleştirme denemeleri bunları kullanır.
+  const dolu = new Int32Array(alan), sinir = new Float64Array(alan); for (let i = 0, n = 0; i < a.length; i++) if (a[i] > .015) { const f = 1 - isik(a[i]); dolu[n] = i; sinir[n++] = Math.log(f / Math.min(.05, f * .55)) / 1.15; }
+  return { a, w, h, alan, dolu, sinir };
 }
 function dolgu({ a, w, h }) { // dışarıdan ulaşılamayan hücreler eşyanın içidir (bilezik, gözlük, kablo halkası)
   const dis = new Uint8Array(w * h), y = [0]; dis[0] = 1; for (let i = 0; i < w * h; i++) { const x = i % w, s = i / w | 0; if ((x === 0 || s === 0 || x === w - 1 || s === h - 1) && a[i] <= .015 && !dis[i]) { dis[i] = 1; y.push(i); } }
@@ -79,7 +82,7 @@ function dolgu({ a, w, h }) { // dışarıdan ulaşılamayan hücreler eşyanın
 const KW = Math.ceil(GEN / H), KH = Math.ceil(DER / H);
 /** Eşyanın üstüne ve altına gelenlere rağmen ne kadarı seçiliyor (0–1) ve ne kadarı başka eşyayla örtüşüyor */
 function olc(k, ox, oy, toplam, sayi, kendisi) {
-  let gor = 0, ort = 0; for (let y = 0; y < k.h; y++) for (let x = 0, i = y * k.w; x < k.w; x++, i++) { const a = k.a[i]; if (a <= .015) continue; const X = ox + x, Y = oy + y; if (X < 0 || Y < 0 || X >= KW || Y >= KH) continue; const j = Y * KW + X, alt = kendisi ? toplam[j] - a : toplam[j]; if (isik(alt) - isik(alt + a) > Math.min(.05, (1 - isik(a)) * .55)) gor++; if (sayi[j] > (kendisi ? 1 : 0)) ort++; } return { gorunur: gor / k.alan, ortme: ort / k.alan };
+  let gor = 0, ort = 0; const { a, w, dolu, sinir } = k, pay = kendisi ? 1 : 0; for (let n = 0; n < dolu.length; n++) { const i = dolu[n], y = i / w | 0, X = ox + i - y * w, Y = oy + y; if (X < 0 || Y < 0 || X >= KW || Y >= KH) continue; const j = Y * KW + X; if ((kendisi ? toplam[j] - a[i] : toplam[j]) < sinir[n]) gor++; if (sayi[j] > pay) ort++; } return { gorunur: gor / k.alan, ortme: ort / k.alan };
 }
 const say = (k, ox, oy, toplam, sayi, s) => { for (let y = 0; y < k.h; y++) for (let x = 0, i = y * k.w; x < k.w; x++, i++) { const a = k.a[i]; if (!a) continue; const j = (oy + y) * KW + ox + x; if (ox + x < 0 || ox + x >= KW || j < 0 || j >= toplam.length) continue; toplam[j] += a * s; if (a > .015) sayi[j] += s; } };
 const kat = (z, L, Y, w, h, ox, oy) => { for (let y = Math.max(0, -oy); y < z.h && y + oy < h; y++) for (let x = Math.max(0, -ox), i = y * z.w + x, j = (y + oy) * w + x + ox; x < z.w && x + ox < w; x++, i++, j++) { L[j] += z.L[i]; Y[j] += z.H[i]; } };

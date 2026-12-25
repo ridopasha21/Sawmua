@@ -108,12 +108,12 @@ async function btbCiz(k, gtip) {
   try {
     const idx = await btbIndexYukle(), f = gtip.slice(0, 2), var_ = Object.keys(idx.kodlar).some(c => c.startsWith(f)), s = btbOrnekleri(var_ ? await btbFasilYukle(f) : [], gtip);
     if (!s.toplam) { k.replaceChildren(el('p', 'Sitedeki listede bu alt pozisyon için geçerli BTB yok.', 'muted')); return; }
-    k.replaceChildren(el('p', (s.duzey === 12 ? 'Aynı 12 haneli kodda ' : 'Aynı ' + s.duzey + ' haneli grupta ') + s.toplam + ' kayıt. BTB yalnız sahibi için bağlayıcıdır; burada örnek olarak gösterilir.', 'muted'),
+    k.replaceChildren(el('p', (s.duzey === 12 ? 'Aynı 12 haneli kodda ' : 'Aynı ' + s.duzey + ' haneli grupta ') + s.toplam + ' kayıt. Bu kayıtlar inceleme örneğidir. Geçerli Türk BTB’si, şartları karşılanırsa gümrük idaresini hak sahibine karşı tarife pozisyonu yönünden bağlar (GK m.9).', 'muted'),
       ...s.liste.map(([no, g, tarih, tanim, gerekce]) => kap('details', 'btb', el('summary', no + ' · ' + noktali(g)), el('p', tanim.length > 420 ? tanim.slice(0, 420) + '…' : tanim), el('p', 'Gerekçe: ' + gerekce, 'muted'), kap('p', '', tarih.split('-').reverse().join('.') + ' · ', bag('Bakanlıktaki görseli aç', resimUrl(idx, no), true)))));
   } catch { k.replaceChildren(el('p', 'BTB kayıtları yüklenemedi.')); }
 }
 async function notCiz(k, gtip) {
-  try { const f = await json('fasil/' + gtip.slice(0, 2) + '.json'), d = kap('details', 'btb', el('summary', gtip.slice(0, 2) + '. fasıl notlarını aç (' + f.notlar.length + ' satır)')); d.append(...f.notlar.map(n => el('p', n))); k.replaceChildren(f.notlar.length ? d : el('p', 'Bu fasılın notu yok.', 'muted')); }
+  try { const f = await json('fasil/' + gtip.slice(0, 2) + '.json'), d = kap('details', 'btb', el('summary', gtip.slice(0, 2) + '. fasıl notlarını aç (' + f.notlar.length + ' satır)')); d.append(...f.notlar.map(n => el('p', n))); k.replaceChildren(f.notlar.length ? d : el('p', 'Bu fasla ait not yok.', 'muted')); }
   catch { k.replaceChildren(el('p', 'Fasıl notları yüklenemedi.')); }
 }
 

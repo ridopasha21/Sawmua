@@ -1,5 +1,5 @@
 .kemt-page .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,280px);column-gap:16px;align-items:start}
-.kemt-page .topbar,.kemt-page .hero,.kemt-page #document{grid-column:1/-1}
+.kemt-page .topbar,.kemt-page .hero,.kemt-page .workspace > .arac-cevrimdisi,.kemt-page #document{grid-column:1/-1}
 .controls,.sheet-panel,#editor{min-width:0}
 .controls{display:grid;gap:13px}
 .fields,.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}

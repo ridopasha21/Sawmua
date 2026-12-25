@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import { Worker } from 'node:worker_threads';
 import { ESYA, KATEGORI, SENARYO } from '../data/xray/esyalar.js';
 import { MODEL } from '../data/xray/modeller.js';
 import { donusum, izdusur, Kurucu, MALZEME, renkTablosu, sinif } from '../modules/xray-motor.js';
@@ -10,7 +12,12 @@ import { EN_AZ, HEDIYE, MIKTAR, miktarKarari, muafiyetKur } from '../modules/xra
 import { EK9, GRUPLAR } from '../data/yolcu/esya.js';
 
 const poz = JSON.parse(readFileSync(new URL('../data/tarife/oyun-pozisyon.json', import.meta.url))), svg = readFileSync(new URL('../oyunlar/gorsel.svg', import.meta.url), 'utf8');
-const bavul = { kolay: [], orta: [], zor: [] }; for (const s of Object.keys(bavul)) for (let i = 1; i <= 8; i++) bavul[s].push(await bavulKur(s, { r: tohumla(i * 97) }));
+// Bavul kurmak testin en uzun işi: 24 bavul işlemci çekirdeklerine bölünür (tests/xray-isci.js).
+const bavul = { kolay: [], orta: [], zor: [] }, isler = Object.keys(bavul).flatMap(s => Array.from({ length: 8 }, (_, i) => [s, i])).reverse();
+await Promise.all(Array.from({ length: Math.min(8, availableParallelism()) }, () => new Promise((bitti, hata) => {
+  const w = new Worker(new URL('./xray-isci.js', import.meta.url)), sonraki = () => { const is = isler.pop(); if (is) w.postMessage(is); else { bitti(); w.terminate(); } };
+  w.on('message', ([s, i, b]) => { bavul[s][i] = b; sonraki(); }); w.on('error', hata); w.on('exit', k => hata(new Error('işçi kapandı: ' + k))); sonraki();
+})));
 const hepsi = Object.values(bavul).flat();
 
 test('X-ray motoru: kalınlık doğru, oyuk düşülür, koyuluk kalınlıkla artar', () => {
@@ -68,7 +75,7 @@ test('Puan ve rapor: yanlış, ipucu ve seçenek puanı düşürür; süre yaln�
 });
 test('Muafiyet: miktarlar motorla aynı sonucu verir; kıymetler sınırın doğru tarafında', () => {
   for (const [id, m] of Object.entries(MIKTAR)) { assert.ok(esya[id], id); for (const q of m.ic) assert.equal(miktarKarari(id, q, 30).disinda, false, id + q[1]); for (const q of m.dis) assert.equal(miktarKarari(id, q, 30).disinda, true, id + q[1]); }
-  for (const [id, [ic, dis]] of Object.entries(HEDIYE)) assert.ok(esya[id] && !esya[id].ek9 && ic <= 430 && dis > 430, id); assert.equal(miktarKarari('sigara', ['200', ''], 17).disinda, true); assert.match(miktarKarari('camsise', ['1', ''], 16).neden, /18 yaşından büyükler/);
+  for (const [id, [ic, dis]] of Object.entries(HEDIYE)) assert.ok(esya[id] && !esya[id].ek9 && ic <= 430 && dis > 430, id); assert.equal(miktarKarari('sigara', ['200', ''], 17).disinda, true); assert.equal(miktarKarari('sigara', ['200', ''], 18).disinda, false); assert.match(miktarKarari('camsise', ['1', ''], 16).neden, /18 yaşın altındaki yolculara uygulanmaz/);
 });
 test('Muafiyet: her bavul karışıktır; hem kapsamda hem kapsam dışı eşya sorulur ve karar tartışmasızdır', () => {
   const karisik = m => { const q = m.esya.filter(x => x.sorulur); return q.some(x => x.disinda) && q.some(x => !x.disinda); }; let kuruldu = 0, toplam = 0;

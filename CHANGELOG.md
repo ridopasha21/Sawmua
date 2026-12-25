@@ -1,5 +1,99 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Mevzuat’a 12153 sayılı Karar ve gümrüksüz satış mağazaları değişikliği
+
+- 12153 sayılı Karar (RG 25.12.2026, sayı 33471): 4458 sayılı Kanuna göre tasfiye edilecek, 3350 sayılı Kararın eki II sayılı listedeki eşyaya nispi ek mali yükümlülük uygulanır; yayımı gününde yürürlüğe girdi.
+- Gümrüksüz Satış Mağazaları Yönetmeliği değişikliği (aynı gün): depo ve mağazalar arası sevkte elektronik bildirim; 25.01.2027’de yürürlüğe girer.
+- Oranlar, KEMT ve hesap değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 26.12.2026: Mevzuat’a 12139 sayılı Kuzey Makedonya menşe kararı
+
+- Türkiye–Kuzey Makedonya STA Ortak Komitesi’nin 1/2025 sayılı Kararını onaylayan 12139 sayılı Karar (RG 24.12.2026, sayı 33470) Mevzuat’a belge ve değişiklik kaydı olarak eklendi. Oranlar ve hesap değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 25.12.2026 · BTB günlük güncellemesi
+
+- Bakanlığın geçerli BTB listesinden 1 yeni kayıt eklendi (TR160000260059, 8428.90.90.90.00, 24.12.2026, engelliler için tekerlekli sandalye lifti); çıkan kayıt yok. Toplam 2.473 → 2.474. Kaynak izleri kontrol tarihi 25.12.2026.
+
+## 26.12.2026: Mevzuat güncellemesi
+
+- Mevzuat’a iki belge eklendi: “4458 Sayılı Gümrük Kanununa Göre Tasfiye Edilecek Bazı Eşyaya Uygulanacak Ek Mali Yükümlülük Esaslarının Düzenlenmesi Hakkında Karar” (Karar Sayısı: 12153) ve 5015 sayılı Petrol Piyasası Kanunu’na göre 2027 yılında uygulanacak idari para cezaları hakkında Tebliğ. İkisi de 25.12.2026 tarihli ve 33471 sayılı Resmî Gazete’de yayımlandı.
+- Petrol Piyasası Kanunu’nun metni yenilendi: sonundaki ceza tablosu 2027 tutarlarını gösteriyor.
+
+## 26.12.2026: Testler ve bavul kurulumu hızlandı
+
+- Bavul Röntgeni’nde bavul yaklaşık üçte bir daha kısa sürede hazırlanıyor; görüntü ve eşya yerleşimi değişmedi.
+- Birim testleri yarı sürede bitiyor (34 saniyeden 16 saniyeye). Tarayıcı testleri GitHub’da dört parçaya bölünüp aynı anda çalışıyor; dördü de geçmeden değişiklik yayına alınmıyor. Hiçbir test kaldırılmadı.
+- Tarayıcı testleri sunucuda tek komutla başlıyor: `scripts/e2e.sh`.
+
+## 25.12.2026: Akademi’ye 25 yeni soru
+
+- Akademi’ye 25 yeni özgün soru eklendi: boru hattı ve elektrik teliyle gelen eşya, antrepoda akaryakıt karıştırma, tarife bilgisi, TAREKS, yurt dışı yüklenme senedi, kurumlar arası geçici görevlendirme, şirket ve marka alım desteği, yurt dışı tanıtım desteği. Toplam 3.669 soru, 258 ders.
+
+## 26.12.2026: Çalışma notları sadeleşti
+
+- Yardımcıların okuduğu talimat ve istek dosyaları kısaltıldı, çelişen kurallar netleşti; eski metinler `docs/arsiv/` içinde. Sitede değişiklik yok.
+
+## 26.12.2026: Ana sayfada bütün Muayene kartları aynı boyda
+
+- İhracat ve Özel Gümrük Rejimleri ile Transit Muayenesi ve NCTS kartları öteki Muayene kartlarıyla aynı genişliğe döndü. Uzun adlar üç satıra iniyor.
+
+## 25.12.2026: Oyun soruları daha anlaşılır
+
+- “Hangi madde, neden?” oyununun bütün soruları baştan yazıldı: olay tam cümlelerle anlatılıyor ve ne sorulduğu belli bir soruyla bitiyor. Seçeneklerde önce sonuç (“Eksik verginin üç katı ceza”), altında kanunun açık adı ve maddesi yazıyor. Cevap açıklamaları iki seçeneğin farkını anlatıyor.
+- “Madde Madde” oyununda kısa ya da kapalı kalan 113 soru açıldı; kısaltma ve terimler soruda açıklanıyor.
+- GTİP Arena, “Hangisi, neden?” ve Rejim Dedektifi’nde yarım kalan soru cümleleri tamamlandı. Doğru cevaplar ve dayanaklar değişmedi.
+
+## 25.12.2026: Akademi’nin kısa derslerine 23 soru
+
+- Akademi’de soru sayısı az olan dokuz kısa derse 23 yeni özgün soru eklendi: vekâlet ücreti dağıtımı, işlenmiş tarım ürünleri tahlili, ozon tabakasını incelten maddelerin ihracı, akreditasyon, ihtisas serbest bölgeleri, UR-GE, ticaret heyetleri, memur eğitimi planı ve tarife izahnamesi. Toplam 3.644 soru, 258 ders.
+
+## 25.12.2026: İhracat ve Özel Gümrük Rejimleri bölümü yeniden yazıldı
+
+- Bölümde artık 17 konu var: kesin ihracat, fiilî çıkış ve kapanış, düzeltme ve iptal, dahilde işlemenin dört aşaması (giriş, üretim, kapatma ve teminat, süre aşımı ve ihlal), hariçte işleme, tamir ve garanti, geçici ihracat, geri gelen eşya, zati eşya, bedelsiz ihracat, konsinye, ticari kiralama, ihracat sayılan satışlar ve yerinde gümrükleme.
+- “İşlem Rehberi” sırayla soru sorar, işlemi bulur ve o işlemin kontrol listesini, belgelerini ve dayanaklarını açar. Hiçbir satır kendiliğinden işaretlenmez.
+- 45 çözümlü olay, 30 soru-cevap ve 41 yeni test sorusu eklendi. İki işlem yan yana karşılaştırılabilir, 12 sürenin son günü hesaplanır, altı belge örneği üzerinden nereye bakılacağı gösterilir.
+- Metindeki her madde numarasına basınca resmî metni açılır. İşlem tarihinden sonra değişen maddeler ayrıca uyarılır.
+- Gümrük Kanunu’nda birinci fıkrası bitişik yazılan maddeler de artık fıkra fıkra açılıyor; anılan fıkra bütün bölümlerde tek başına gösterilir.
+
+## 25.12.2026: Transit Muayenesi ve NCTS bölümü yeniden yazıldı
+
+- Bölümde 18 ders var: transit türleri, beyan, teminat, mühür, süre, hareket, yol, varış, ibra, araştırma, eksik ve fazla eşya, farklı cins, TIR, basitleştirme ve NCTS Faz 5 mesajları. Her adımın altında hükmün anlamı ve tıklanınca açılan resmî madde metni bulunuyor.
+- “Transit Beyannamesinde Ne Yapmalıyım?” sekiz başlıkta yanıt veriyor: aşama, belgeler, hükümler, muayene kontrolü, yetkili birim, sistem kaydı, ihlal değerlendirmesi ve sonraki aşama. Ayrıca soru sorarak doğru yolu bulan bir ağaç var.
+- On iki usulsüzlük, olaydan mevzuat dayanağına aynı sırayla anlatılıyor. İdari yaptırım ile adli bildirim ayrı gösteriliyor.
+- 48 örnek olay ayrıntılı çözümüyle, 18 kısa test ve 27 sık sorulan soru yazıldı. İzinli alıcı bilgisi, Gümrük Yönetmeliğindeki basitleştirmeler arasında yer almadığı için kaldırıldı.
+- Yazılan her madde, fıkra ve bent resmî metinle otomatik testte karşılaştırılıyor.
+
+## 25.12.2026: KEMT çıktısındaki KDV notu kaldırıldı
+
+- Ziynet eşyasında külçe düşümsüz KDV seçildiğinde çıktının “Ek notlar” kutusuna kendiliğinden eklenen cümle kaldırıldı. Kutuda yalnız memurun yazdığı not yer alır; vergi tutarları değişmedi.
+
+## 25.12.2026: Akademi’ye 11 ihracat sorusu
+
+- Akademi’ye 11 yeni özgün soru eklendi: İhracı Yasak ve Ön İzne Bağlı Mallar (6), İhracı Kayda Bağlı Mallar (3) ve İhracat Rejimi Kararı (2). Toplam 3.621 soru, 258 ders.
+
+## 25.12.2026: Akademi’ye 26 yeni soru
+
+- Akademi’ye 26 yeni özgün soru eklendi: Harcırah Kanunu (11), Merkezi Yönetim Harcama Belgeleri Yönetmeliği (8) ve İhracat Yönetmeliği (7). Toplam 3.610 soru, 258 ders.
+- İlanlardaki “Dış Ticaret İstatistiklerinin Derlenmesi ve Analiz İşlemleri” konusu Dış Ticaret İstatistikleri dersine bağlandı.
+
+## 25.12.2026: Akademi’de iki yeni ders: sosyal medya etiği ve dış ticaret istatistikleri
+
+- Akademi’ye iki yeni ders eklendi: Sosyal Medya Etik İlkeleri (Kamu Görevlileri Etik Kurulunun 2021/81 sayılı ilke kararı, 14 soru) ve Dış Ticaret İstatistikleri Metaverisi (TÜİK, 18 soru). Toplam 258 ders, 3.584 soru var.
+- TÜİK yayını çoğaltmayı yasakladığı için metni kopyalanmadı; bilgiler kendi cümlelerimizle özetlendi ve “özet” diye gösteriliyor.
+
+## 25.12.2026: Akademi’de beş derse 39 yeni soru
+
+- Akademi’de beş derse 39 yeni soru eklendi: Görevde Yükselme (12), Döner Sermaye (8), Konteyner (7), Hariçte İşleme (7), Ön Ödeme (5). Toplam 3.552 soru var.
+
+## 25.12.2026: Akademi’de dokuz derse 53 yeni soru, Adli Kolluk dersi düzeltildi
+
+- Akademi’de dokuz derse 53 yeni soru eklendi: Mutemetler (12), Sınır Kapıları (10), Hastalık Raporu (9), Adli Kolluk (5), İlan (4), Dilekçe Hakkı (4), 474 sayılı Kanun (3), 2976 sayılı Kanun (3), 640 sayılı KHK (3). Toplam 3.513 soru var.
+- Adli Kolluk dersi düzeltildi: Yönetmelik’in 2013 değişikliğiyle gelen “en üst dereceli kolluk amiri” hükümleri dava konusu olduğu ve son durumu resmî metinden doğrulanamadığı için ders ve sorulardan çıkarıldı. İhbarın Cumhuriyet başsavcılığına derhâl bildirilmesi kuralı kaldı.
+
+## 25.12.2026: Akademi’de altı göreve özel derse 53 yeni soru
+
+- Akademi’de altı göreve özel derse 53 yeni soru eklendi: Dâhilde İşleme (12), Tasfiye (10), Sınır Ticareti (9), Hizmet İhracatı (9), Taşra Teşkilatı (7), Bakanlığın Görevleri (6). Toplam 3.460 soru var.
+
 ## 25.12.2026: Akademi’ye İnkılap Kanunları ve Stratejik Planlama Kılavuzu dersleri
 
 - Akademi’ye “Atatürk İlkeleri ve İnkılap Tarihi: İnkılap Kanunları” dersi eklendi (5 konu, 34 soru). Ders yalnız resmî kanun metinlerine dayanır: Anayasanın koruduğu inkılap kanunları, Hilafetin kaldırılması, öğretimin birleştirilmesi, Türk harfleri, takvim, soyadı, Lozan’ın onaylanması ve 5816 sayılı Kanun. Millî Mücadele’nin olay sırası, açık bir resmî metin bulunmadığı için derste yoktur.

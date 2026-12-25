@@ -104,7 +104,7 @@ export function gerekceKur_(kap, host, { agacYukle, fasilYukle, genelYukle, sati
       grup('Neden diğer kod değil?', '', alan('Karışabilecek GTİP', karsiKod), karsiBilgi, alan('Uygun olmamasının nedeni', karsiNeden)),
       grup('Bölüm ve fasıl notları', 'Eşya tanımıyla veya pozisyon numarasıyla örtüşenler. İlgili olanı işaretle.', notKap),
       grup('Genel yorum kuralları', 'Cetvelin resmî metni. 1 ve 6 önceden işaretli; uyguladığın kuralı seç.', kuralKap),
-      grup('Emsal kararlar', 'BTB yalnız sahibi için bağlayıcıdır; AB ve ABD kararları Türkiye’de bağlayıcı değildir. Eşyaya gerçekten benzeyeni işaretle.', emsalKap),
+      grup('Emsal kararlar', 'Geçerli Türk BTB’si, şartları karşılanırsa gümrük idaresini yalnız hak sahibine karşı tarife pozisyonu yönünden bağlar (GK m.9). AB ve ABD kararları Türkiye’de bağlayıcı değildir.', emsalKap),
       eksik, kagit, dug, durum);
     b.tazele = () => { onizle(); emsalleriCiz(); };
     emsalKap.append(el('p', 'Emsaller yükleniyor…', 'muted')); karsiOku();
