@@ -552,7 +552,8 @@
        "ders": "8197"
       },
       {
-       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik"
+       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik",
+       "ders": "konteslim"
       },
       {
        "ad": "Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik",
@@ -627,7 +628,8 @@
        "ders": "muafiyet"
       },
       {
-       "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki"
+       "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki",
+       "ders": "muhafazaihale"
       },
       {
        "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname",
@@ -873,7 +875,8 @@
        "ders": "8197"
       },
       {
-       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik"
+       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik",
+       "ders": "konteslim"
       },
       {
        "ad": "Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik",
@@ -1135,7 +1138,8 @@
        "ders": "8197"
       },
       {
-       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik"
+       "ad": "Kontrollü Teslimat Uygulaması Esas ve Usulleri Hakkında Yönetmelik",
+       "ders": "konteslim"
       },
       {
        "ad": "Dış Hatlara Sefer Yapan Gemilere Giriş ve Çıkışın Düzenlenmesi Hakkında Yönetmelik",
@@ -1214,7 +1218,8 @@
        "ders": "muafiyet"
       },
       {
-       "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki"
+       "ad": "2009/15581 sayılı Bakanlar Kurulu Kararı ve 21.10.2009 tarihli 2009/15581 sayılı Kararnamenin Eki",
+       "ders": "muhafazaihale"
       },
       {
        "ad": "640 sayılı Gümrük Personeli ile Bazı Düzenlemeler Hakkında Kanun Hükmünde Kararname",
@@ -1641,7 +1646,8 @@
        "ders": "igvkarar"
       },
       {
-       "ad": "Tarife Kontenjanları"
+       "ad": "Tarife Kontenjanları",
+       "ders": "kontenjan"
       },
       {
        "ad": "3577 Sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
@@ -1684,7 +1690,8 @@
        "ders": "serbestuyg"
       },
       {
-       "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi"
+       "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi",
+       "ders": "ihtisasgen"
       },
       {
        "ad": "Teknik Düzenlemeler Rejimi Kararı",
@@ -1888,7 +1895,8 @@
        "ders": "igvkarar"
       },
       {
-       "ad": "Tarife Kontenjanları"
+       "ad": "Tarife Kontenjanları",
+       "ders": "kontenjan"
       },
       {
        "ad": "3577 Sayılı İthalatta Haksız Rekabetin Önlenmesi Hakkında Kanun",
@@ -1931,7 +1939,8 @@
        "ders": "serbestuyg"
       },
       {
-       "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi"
+       "ad": "2020/4 sayılı İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar Uygulama Usul ve Esaslar Genelgesi",
+       "ders": "ihtisasgen"
       },
       {
        "ad": "Teknik Düzenlemeler Rejimi Kararı",
@@ -3803,7 +3812,8 @@
        "ad": "12.01.2024 tarihli Ticaret Bakanlığı Kimyasal, Biyolojik, Radyolojik ve Nükleer Tehdit ve Tehlikelere Dair Görev Yönergesi"
       },
       {
-       "ad": "Cumhurbaşkanlığının 15.09.2022 tarihli ve 6053 sayılı kararı ile yürürlüğe giren Türkiye Afet Müdahale Planı (TAMP)"
+       "ad": "Cumhurbaşkanlığının 15.09.2022 tarihli ve 6053 sayılı kararı ile yürürlüğe giren Türkiye Afet Müdahale Planı (TAMP)",
+       "ders": "tamp"
       }
      ]
     }

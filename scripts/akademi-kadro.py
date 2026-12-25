@@ -344,6 +344,11 @@ DERS = [
     (r'of+set uygulamaları', 'offset'),
     (r'yurt dışı etkinlik organizatör', 'organizator'),
     (r'4 sayılı cumhurbaşkanlığı kararnamesi', 'afadcbk'),
+    (r'2020/4 sayılı ihtisas', 'ihtisasgen'),
+    (r'kontrollü teslimat', 'konteslim'),
+    (r'tarife kontenjanları$', 'kontenjan'),
+    (r'2009/15581', 'muhafazaihale'),
+    (r'.*türkiye afet müdahale planı', 'tamp'),
 ]
 
 

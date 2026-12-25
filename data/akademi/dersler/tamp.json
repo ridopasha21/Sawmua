@@ -1,0 +1,529 @@
+{
+ "id": "tamp",
+ "ad": "Türkiye Afet Müdahale Planı (TAMP)",
+ "kisa": "Afet Müdahale Planı",
+ "belge": "cbk-2022-6053",
+ "aciklama": "Afette kimin ne yapacağını gösteren ulusal müdahale planı.",
+ "konular": [
+  {
+   "id": "plan",
+   "ad": "Planın amacı, sorumluları ve hazırlanması",
+   "dk": 18,
+   "maddeler": [
+    "1",
+    "1.1",
+    "1.3",
+    "1.5",
+    "1.6",
+    "1.7",
+    "4"
+   ],
+   "amac": "Planın ne işe yaradığını, kimin sorumlu olduğunu ve kimin onayladığını bilmek.",
+   "anlatim": [
+    {
+     "b": "TAMP nedir?",
+     "m": [
+      "1",
+      "1.1"
+     ],
+     "p": [
+      "Afet anında herkesin aynı işe koşması ya da bir işin sahipsiz kalması tehlikelidir. TAMP bu karışıklığı önlemek için rolleri önceden dağıtır.",
+      "Plan kamu kurumlarını, özel sektörü, sivil toplum kuruluşlarını ve gerçek kişileri kapsar. Her tür ve ölçekteki olaya göre büyütülüp küçültülebilir."
+     ],
+     "ornek": "Barınma işini hangi kurumun yöneteceği depremden sonra tartışılmaz; planda zaten yazılıdır."
+    },
+    {
+     "b": "Ana ve destek çözüm ortakları",
+     "m": [
+      "1.3"
+     ],
+     "p": [
+      "Her çalışma grubunun bir ana çözüm ortağı vardır; planı hazırlar ve asli sorumluluğu taşır. Destek çözüm ortakları ona yardım eder ve kendi görevlerinden ayrıca sorumludur.",
+      "Koordinasyon, eğitim politikası ve mevzuat düzenlemesi ise AFAD’ın sorumluluğundadır."
+     ]
+    },
+    {
+     "b": "Prensipler",
+     "m": [
+      "1.5"
+     ],
+     "p": [
+      "Temel prensipler planın kapsamlı olması, her tür olayı içermesi, bütün ortakların rolünü göstermesi ve kapasiteyi anında harekete geçirmesidir.",
+      "Esneklik, koordinasyon, bilgi yönetimi, geliştirme ve mevzuata uygunluk ise tamamlayıcı prensiplerdir."
+     ],
+     "dikkat": "Sınavda esnek ve ölçeklenebilir yapı temel prensip gibi sunulabilir; planda tamamlayıcı prensiptir."
+    },
+    {
+     "b": "Hazırlama süreci",
+     "m": [
+      "1.6",
+      "1.7"
+     ],
+     "p": [
+      "Önce grup kurulur ve iş bölümü yapılır. Sonra eldeki personel ve araç, bölgeye nasıl gidileceği ve haberleşme incelenir. Ardından senaryolarla eksikler bulunur ve kapasite artırılır. En son planlar birleştirilir, eğitim ve tatbikat yapılır.",
+      "Nüfusu 50.000’in üzerindeki ilçelerden valiliğin uygun gördüklerinde ayrıca İlçe AFAD Merkezi kurulabilir."
+     ],
+     "ornek": "Çadır sayısının yetmediği senaryo çalışmasında anlaşılırsa bu, kapasite geliştirme sürecinin konusudur."
+    },
+    {
+     "b": "Onay ve güncelleme",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "TAMP’ı Cumhurbaşkanı onaylar. Ulusal çalışma grubu planları ilgili Bakanın, il planları valinin onayıyla yürürlüğe girer.",
+      "Afet ve Acil Durum Kurulu belirli bir olay türü için ulusal plan hazırlanmasına karar verirse ilgili kurumlar kararın tebliğinden itibaren altı ay içinde planlarını hazırlar."
+     ]
+    }
+   ],
+   "temel": [
+    "TAMP, afete müdahalede kimin hangi rolü üstleneceğini gösteren üst plandır.",
+    "Her tür ve ölçekteki afet ve acil durum için geçerlidir.",
+    "Her hizmet alanında bir ana çözüm ortağı ve destek çözüm ortakları vardır."
+   ],
+   "sinav": [
+    "TAMP taktik yaklaşımla hazırlanmıştır (1).",
+    "Çalışma grubu planından ana çözüm ortağı asli sorumludur (1.3).",
+    "İl afet müdahale planından vali sorumludur (1.3).",
+    "Plan hazırlama dört süreçten oluşur (1.7).",
+    "TAMP’ı Cumhurbaşkanı, il planını vali onaylar (4).",
+    "İlçe AFAD Merkezi, nüfusu 50.000’in üzerindeki uygun ilçelerde kurulabilir (1.6)."
+   ],
+   "analiz": [
+    {
+     "m": "1",
+     "p": "Stratejik plan hedefi, taktik plan rolleri, operasyonel plan ise personel ve ekipman ayrıntısını gösterir. TAMP ortadakidir: kimin ne yapacağını söyler."
+    },
+    {
+     "m": "1.3",
+     "p": "Ana çözüm ortağının asli sorumlu olması destek ortaklarını sorumluluktan kurtarmaz; her biri kendi görevinden ayrıca sorumludur."
+    },
+    {
+     "m": "1.5",
+     "p": "Esnek ve ölçeklenebilir yapı sayesinde aynı plan küçük bir selde de büyük bir depremde de kullanılabilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Hangi planı kim onaylar?",
+     "basliklar": [
+      "Plan",
+      "Onaylayan"
+     ],
+     "satirlar": [
+      [
+       "TAMP",
+       "Cumhurbaşkanı"
+      ],
+      [
+       "Ulusal çalışma grubu planı",
+       "Ana çözüm ortağının bağlı olduğu Bakan"
+      ],
+      [
+       "İl afet müdahale planı",
+       "Vali"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim sorumlu?",
+     "basliklar": [
+      "Yer",
+      "Sorumlu"
+     ],
+     "satirlar": [
+      [
+       "Bakanlık ve kurumlar",
+       "En üst yönetici"
+      ],
+      [
+       "İl",
+       "Vali"
+      ],
+      [
+       "Özel kuruluş",
+       "İşveren veya yetkili temsil organı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1.1",
+     "f": "",
+     "alinti": "her tür ve ölçekte, afet ve acil durumlara müdahalede görev alacak",
+     "anlam": "Kapsam."
+    },
+    {
+     "m": "1.3",
+     "f": "",
+     "alinti": "çalışma grubundan sorumlu ana çözüm ortağı olan bakanlık, kurum ve kuruluşlar asli sorumlu",
+     "anlam": "Ana ortak."
+    },
+    {
+     "m": "1.7",
+     "f": "",
+     "alinti": "organizasyon, analiz, kapasite geliştirme ve entegrasyon süreci olmak üzere dört bölümden",
+     "anlam": "Süreç."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "TAMP, Cumhurbaşkanı tarafından onaylanır",
+     "anlam": "Onay."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tamp-plan-k1",
+     "deste": "makam",
+     "on": "TAMP’ı kim onaylar?",
+     "arka": "Cumhurbaşkanı",
+     "m": "4"
+    },
+    {
+     "id": "tamp-plan-k2",
+     "deste": "makam",
+     "on": "İl afet müdahale planını kim onaylar?",
+     "arka": "Vali",
+     "m": "4"
+    },
+    {
+     "id": "tamp-plan-k3",
+     "deste": "sayi",
+     "on": "Plan hazırlama kaç süreçten oluşur?",
+     "arka": "Dört",
+     "m": "1.7"
+    },
+    {
+     "id": "tamp-plan-k4",
+     "deste": "kavram",
+     "on": "Çalışma grubundan asli sorumlu olan kimdir?",
+     "arka": "Ana çözüm ortağı",
+     "m": "1.3"
+    },
+    {
+     "id": "tamp-plan-k5",
+     "deste": "sayi",
+     "on": "İlçe AFAD Merkezinde nüfus ölçütü?",
+     "arka": "50.000’in üzeri",
+     "m": "1.6"
+    },
+    {
+     "id": "tamp-plan-k6",
+     "deste": "sure",
+     "on": "Olay türü planı ne kadar sürede hazırlanır?",
+     "arka": "Altı ay",
+     "m": "1"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Plan hazırlama süreci",
+    "adimlar": [
+     {
+      "ad": "Organizasyon",
+      "ayrinti": "Grubu ve ekipleri kur, iş bölümü yap"
+     },
+     {
+      "ad": "Analiz",
+      "ayrinti": "Kaynak, intikal ve haberleşmeyi planla"
+     },
+     {
+      "ad": "Kapasite geliştirme",
+      "ayrinti": "Senaryo çalış, eksik için kaynak bul"
+     },
+     {
+      "ad": "Entegrasyon",
+      "ayrinti": "Planları birleştir, eğitim ve tatbikat yap"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kur, incele, güçlendir, birleştir."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Dört süreç, altı ay, 50.000 nüfus."
+    }
+   ],
+   "tuzak": [
+    "TAMP iyileştirmenin tamamını değil, müdahaleyi ve ön iyileştirmeyi düzenler.",
+    "İl planını AFAD Başkanı değil, vali onaylar.",
+    "Destek çözüm ortağı da kendi görevinden sorumludur."
+   ]
+  },
+  {
+   "id": "seviye",
+   "ad": "Müdahale seviyeleri ve servisler",
+   "dk": 20,
+   "maddeler": [
+    "2.1",
+    "2.2",
+    "2.4",
+    "2.5"
+   ],
+   "amac": "Dört seviyeyi destek durumuna göre ayırmak ve dört servisin işini bilmek.",
+   "anlatim": [
+    {
+     "b": "Müdahalenin aşamaları",
+     "m": [
+      "2.1"
+     ],
+     "p": [
+      "Müdahale yönetimi hazırlık, müdahale ve ön iyileştirme olmak üzere üç aşamadan oluşur.",
+      "İyileştirme ikiye ayrılır: ilk günlerde hayatı ayağa kaldıran ön iyileştirme ve daha uzun süren yeniden yapılanma. Plan bunlardan ilkini düzenler."
+     ],
+     "ornek": "Geçici barınma ve yemek dağıtımı ön iyileştirme, kalıcı konut yapımı uzun dönem iyileştirme örneğidir."
+    },
+    {
+     "b": "S1 ve S2",
+     "m": [
+      "2.2"
+     ],
+     "p": [
+      "S1’de ilin kendi imkânı yeterlidir. İl AFAD Merkezi çalışır, Başkanlık izler; seviye ilan edilmez.",
+      "S2’de çevre illerin desteği gerekir. Seviye yalnız ilgililere duyurulur ve 1. grup destek iller talimat beklemeden yola çıkar."
+     ],
+     "dikkat": "İki seviyede de kamuoyuna ilan yoktur, ama S2’de ilgililere duyuru vardır."
+    },
+    {
+     "b": "S3 ve S4",
+     "m": [
+      "2.2"
+     ],
+     "p": [
+      "S3’te ulusal destek gerekir. Seviye ilan edilir, Afet ve Acil Durum Kurulu toplanır, ana çözüm ortaklarının temsilcileri Başkanlık AFAD Merkezine çağrılır. İki gruptaki destek iller de hareket eder.",
+      "S4’te bütün ulusal kapasite katılır; gerekirse yurt dışından yardım istenir."
+     ],
+     "ornek": "Birden çok ili yıkan büyük bir depremde yabancı arama kurtarma ekiplerinin çağrılması S4’e uygundur."
+    },
+    {
+     "b": "İlde yönetim",
+     "m": [
+      "2.4"
+     ],
+     "p": [
+      "Yerel koordinasyonu vali sağlar. İl AFAD Merkezi vali veya görevlendireceği vali yardımcısının başkanlığında kesintisiz çalışır.",
+      "İl Afet ve Acil Durum Koordinasyon Kurulu yılda en az iki kez toplanır. Afet hâlinde ise çağrı beklemeden İl AFAD Merkezinde bir araya gelir."
+     ]
+    },
+    {
+     "b": "Dört servis",
+     "m": [
+      "2.5"
+     ],
+     "p": [
+      "Operasyon servisi planı uygular; arama kurtarma, sağlık, yangın, barınma ve beslenme gibi 17 çalışma grubu buradadır. Bilgi ve planlama servisi veriyi toplar ve kamuoyunu bilgilendirir.",
+      "Lojistik ve bakım servisi depo, ikmal ve uluslararası desteği; finans ve idari işler servisi para, nakdi bağış ve zarar tespitini yürütür."
+     ],
+     "dikkat": "Ayni bağış lojistikte, nakdi bağış finanstadır."
+    },
+    {
+     "b": "72 saat kuralı",
+     "m": [
+      "2.5"
+     ],
+     "p": [
+      "Seviye 2, 3 veya 4’te görevlendirilen ekip en az 72 saat kendi yiyeceğini, barınağını, aracını ve ofis ihtiyacını karşılayacak biçimde gider."
+     ],
+     "ornek": "Destek ilden gelen ekip çadırını, suyunu ve jeneratörünü yanında getirir; bunları afet bölgesinden istemez."
+    }
+   ],
+   "temel": [
+    "Olaylar etkisine göre S1’den S4’e kadar dört seviyeye ayrılır.",
+    "Seviyeyi Başkanlık AFAD Merkezi belirler.",
+    "Müdahale dört servisle yürütülür: operasyon, bilgi ve planlama, lojistik ve bakım, finans ve idari işler."
+   ],
+   "sinav": [
+    "S1’de seviye belirlenir ama ilan edilmez (2.2).",
+    "S2’de seviye yalnız ilgililerine duyurulur, 1. grup destek iller harekete geçer (2.2).",
+    "S3’te seviye ilan edilir ve Afet ve Acil Durum Kurulu toplanır (2.2).",
+    "S4’te gerektiğinde uluslararası yardım istenir (2.2).",
+    "Destek iller talimat beklemez (2.2).",
+    "Seviye 2, 3 veya 4’te ekipler en az 72 saat kendine yeter (2.5)."
+   ],
+   "analiz": [
+    {
+     "m": "2.2",
+     "p": "Ölçüt olayın adı değil, etkisidir. Aynı büyüklükte sel bir ilde S1, imkânı az başka bir ilde S2 olabilir."
+    },
+    {
+     "m": "2.2",
+     "p": "Talimat beklememe kuralı ilk saatlerin kaybolmaması içindir; haberleşme kesilse de destek yola çıkar."
+    },
+    {
+     "m": "2.5",
+     "p": "Kendi kendine yeten ekip, zaten sıkıntı çeken bölgenin suyunu, yemeğini ve barınağını tüketmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Müdahale seviyeleri",
+     "basliklar": [
+      "Seviye",
+      "İhtiyaç",
+      "Destek"
+     ],
+     "satirlar": [
+      [
+       "S1",
+       "Yerel imkân yeterli",
+       "İl AFAD Merkezi"
+      ],
+      [
+       "S2",
+       "Destek illere ihtiyaç var",
+       "1. grup destek iller"
+      ],
+      [
+       "S3",
+       "Ulusal destek gerekli",
+       "1. ve 2. grup iller, ulusal kapasite"
+      ],
+      [
+       "S4",
+       "Uluslararası destek gerekli",
+       "Ulusal kapasite ve uluslararası yardım"
+      ]
+     ]
+    },
+    {
+     "ad": "Dört servis",
+     "basliklar": [
+      "Servis",
+      "Çalışma grubu sayısı"
+     ],
+     "satirlar": [
+      [
+       "Operasyon",
+       "17"
+      ],
+      [
+       "Lojistik ve bakım",
+       "3"
+      ],
+      [
+       "Finans ve idari işler",
+       "3"
+      ],
+      [
+       "Bilgi ve planlama",
+       "2"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2.2",
+     "f": "",
+     "alinti": "Olay seviyesi belirlenir, ancak ilan edilmez",
+     "anlam": "S1."
+    },
+    {
+     "m": "2.2",
+     "f": "",
+     "alinti": "olay seviyesi ilan edilir ve AADK toplanır",
+     "anlam": "S3."
+    },
+    {
+     "m": "2.2",
+     "f": "",
+     "alinti": "gerektiğinde uluslararası yardım çağrısında bulunulur",
+     "anlam": "S4."
+    },
+    {
+     "m": "2.5",
+     "f": "",
+     "alinti": "“Minimum 72 saat” kendi kendine yetecek şekilde",
+     "anlam": "Ekipler."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tamp-seviye-k1",
+     "deste": "kavram",
+     "on": "Uluslararası yardım hangi seviyede istenir?",
+     "arka": "S4",
+     "m": "2.2"
+    },
+    {
+     "id": "tamp-seviye-k2",
+     "deste": "kavram",
+     "on": "Hangi seviye ilan edilmez?",
+     "arka": "S1",
+     "m": "2.2"
+    },
+    {
+     "id": "tamp-seviye-k3",
+     "deste": "sure",
+     "on": "Ekip en az ne kadar kendine yetmeli?",
+     "arka": "72 saat",
+     "m": "2.5"
+    },
+    {
+     "id": "tamp-seviye-k4",
+     "deste": "sayi",
+     "on": "Kaç servis kurulur?",
+     "arka": "Dört",
+     "m": "2.5"
+    },
+    {
+     "id": "tamp-seviye-k5",
+     "deste": "makam",
+     "on": "Olay seviyesini kim belirler?",
+     "arka": "Başkanlık AFAD Merkezi",
+     "m": "2.2"
+    },
+    {
+     "id": "tamp-seviye-k6",
+     "deste": "sure",
+     "on": "İl koordinasyon kurulu yılda en az kaç kez toplanır?",
+     "arka": "İki",
+     "m": "2.4"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Seviye yükseldikçe destek büyür",
+    "katlar": [
+     {
+      "ad": "S4",
+      "ayrinti": "Uluslararası destek"
+     },
+     {
+      "ad": "S3",
+      "ayrinti": "Ulusal kapasite, Kurul toplanır"
+     },
+     {
+      "ad": "S2",
+      "ayrinti": "1. grup destek iller"
+     },
+     {
+      "ad": "S1",
+      "ayrinti": "Yerel imkânlar yeterli"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "İl, komşu, ülke, dünya: S1, S2, S3, S4."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Dört seviye, dört servis, 72 saat."
+    }
+   ],
+   "tuzak": [
+    "2. grup destek iller S2’de değil, S3’te devreye girer.",
+    "S2 kamuoyuna ilan edilmez; ilgililerine duyurulur.",
+    "Operasyon servisi planı uygulayan temel birimdir."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,549 @@
+{
+ "id": "ihtisasgen",
+ "ad": "İhtisas Serbest Bölgelerinde Sağlanacak Destekler Hakkında Karar’ın Uygulama Usul ve Esaslarına İlişkin Genelge (2020/4)",
+ "kisa": "İhtisas Serbest Bölge Genelgesi",
+ "belge": "sbg-2020-4",
+ "aciklama": "İhtisas serbest bölgesinde ruhsat başvurusu ile ücret ve kira desteklerinin uygulanması.",
+ "konular": [
+  {
+   "id": "ruhsat",
+   "ad": "Ruhsat ve destek kapsamına girme",
+   "dk": 18,
+   "maddeler": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "amac": "Kimin hangi ruhsatı aldığını ve kimin desteğe başvurabildiğini ayırmak.",
+   "anlatim": [
+    {
+     "b": "Bölgede hangi işler yapılır?",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "İhtisas serbest bölgesi her tür ticaret için değil, seçilmiş alanlar içindir: yazılım ve bilişim ürünü üretimi, Bakanlıkça belirlenen döviz kazandırıcı hizmetler ve orta-yüksek veya yüksek teknolojili imalat.",
+      "Bu işleri tamamlayan başka faaliyetlere de izin verilebilir. Ancak o kullanıcılar destekten yararlanamaz ve ruhsatları başka genelgelere bağlıdır."
+     ],
+     "ornek": "Bölgedeki çalışanlara yemek veren işletmeye ihtiyaç görülürse izin verilebilir; ama ücret veya kira desteği alamaz."
+    },
+    {
+     "b": "Kimler ruhsat ister?",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Yurt içindeki ya da başka serbest bölgedeki şirket en az üç yıl önce kurulmuş ve belirli ihracat tecrübesine sahip olmalıdır. Merkezini taşıyabilir, şube açabilir ya da çoğunluğuna sahip olduğu yeni şirket kurabilir.",
+      "Yurt dışındaki şirket de en az üç yıllık olmalıdır; şube açar veya çoğunluk hisseli şirket kurar. Bölgenin mevcut kullanıcıları da yeni ruhsat isteyebilir."
+     ],
+     "dikkat": "Bu şartları taşımayanlar bütünüyle dışlanmaz; ayrılmış sınırlı alanda yer varsa başvurabilirler."
+    },
+    {
+     "b": "Başvurunun yolu",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "Dilekçe, form ve ekler Bölge Müdürlüğüne verilir. Bölge Müdürlüğü işleticinin görüşünü alır, kendi görüşünü ekler ve dosyayı Genel Müdürlüğe gönderir.",
+      "Değerlendirme Genel Müdürlükte yapılır. Bu şartlara uymayan ama Serbest Bölgeler Kanununa uygun başvuru öbür serbest bölgelere yönlendirilir."
+     ]
+    },
+    {
+     "b": "Sınırlı alan ruhsatı",
+     "m": [
+      "7",
+      "8"
+     ],
+     "p": [
+      "Üç yıl şartını taşımayan şirkete, ayrılan alanda yer varsa üç yıl süreli ruhsat verilebilir. Üç yıl mevzuata uygun çalışan şirket, başvurursa yeniden ruhsat alabilir.",
+      "Bu ruhsatla çalışan kullanıcı destek başvurusunda bulunamaz."
+     ],
+     "ornek": "Bir yıl önce kurulmuş yazılım şirketi sınırlı alanda ruhsat alabilir, fakat personel ücreti için destek isteyemez."
+    },
+    {
+     "b": "Destek kapsamına alınma",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "Kullanıcı yatırımını tamamlar, bunu kapasite raporuyla kanıtlar ve başvurur. Sanayi Sicil Belgesi ile Kapasite Raporu zorunludur.",
+      "Bölge Müdürlüğü iş yerini denetler ve tutanakla birlikte dosyayı gönderir. Genel Müdürlük uygun görürse hangi destekten, hangi tarihler arasında yararlanılacağını bildirir."
+     ],
+     "dikkat": "Bu bildirimdeki başlangıç tarihinden önceki giderler desteklenmez."
+    }
+   ],
+   "temel": [
+    "İhtisas serbest bölgesinde yazılım ve bilişim ile orta-yüksek veya yüksek teknolojili imalat yapılır.",
+    "Başvuru Bölge Müdürlüğüne yapılır, değerlendirmeyi Genel Müdürlük yapar.",
+    "Ruhsat almak desteğe girmek demek değildir; destek için ayrıca başvurulur."
+   ],
+   "sinav": [
+    "Bakanlık, bölgenin özelliğine göre başka döviz kazandırıcı hizmetleri de belirleyebilir (m.4).",
+    "Genel yolda şirketin en az üç yıl önce kurulmuş olması aranır (m.5).",
+    "Bu şartı taşımayana sınırlı alanda üç yıllık ruhsat verilebilir (m.7).",
+    "Üç yıllık ruhsatı alan kullanıcı desteğe başvuramaz (m.8).",
+    "Kullanıcı desteğe, yatırımını kapasite raporuyla kanıtlayınca başvurur (m.8).",
+    "Başvuruda Sanayi Sicil Belgesi ile Kapasite Raporu zorunludur (m.9)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Tamamlayıcı veya destekleyici faaliyete de izin verilebilir; ama bunu yapan kullanıcı destek alamaz. Destek yalnız bölgenin asıl amacına uygun üretime yöneliktir."
+    },
+    {
+     "m": "5",
+     "p": "Üç yıl şartı, belirli bir ihracat tecrübesi olan şirketleri bölgeye çekmek içindir. Yeni şirketlere kapı bütünüyle kapanmaz; onlar için sınırlı bir alan ayrılır."
+    },
+    {
+     "m": "9",
+     "p": "Bölge Müdürlüğü iş yerini denetler, işleticinin ve kendi görüşünü ekler. Kabul kararını Genel Müdürlük verir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki ruhsat yolu",
+     "basliklar": [
+      "Yol",
+      "Kim?",
+      "Desteğe başvurabilir mi?"
+     ],
+     "satirlar": [
+      [
+       "Genel yol",
+       "En az üç yıl önce kurulmuş şirket ya da mevcut kullanıcı",
+       "Evet"
+      ],
+      [
+       "Sınırlı alan yolu",
+       "Bu şartları taşımayan şirket",
+       "Hayır, ruhsat süresi üç yıldır"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim ne yapar?",
+     "basliklar": [
+      "İş",
+      "Yapan"
+     ],
+     "satirlar": [
+      [
+       "Başvuruyu almak ve denetim yapmak",
+       "Bölge Müdürlüğü"
+      ],
+      [
+       "Görüş vermek",
+       "Bölge işleticisi"
+      ],
+      [
+       "Değerlendirip sonuçlandırmak",
+       "Genel Müdürlük"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "orta-yüksek veya yüksek teknolojili imalat faaliyetlerinde bulunulur",
+     "anlam": "Faaliyet."
+    },
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "Asgari üç yıl önce kurulmuş",
+     "anlam": "Kıdem."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "ruhsatının süresi 3 (üç) yıldır",
+     "anlam": "Sınırlı alan."
+    },
+    {
+     "m": "9",
+     "f": "",
+     "alinti": "Sanayi Sicil Belgesi ile Kapasite Raporu’nun ibrazı zorunludur",
+     "anlam": "Belge."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihtisasgen-ruhsat-k1",
+     "deste": "sure",
+     "on": "Genel yolda şirket en az ne kadar önce kurulmuş olmalı?",
+     "arka": "Üç yıl",
+     "m": "5"
+    },
+    {
+     "id": "ihtisasgen-ruhsat-k2",
+     "deste": "sure",
+     "on": "Sınırlı alan ruhsatının süresi nedir?",
+     "arka": "Üç yıl",
+     "m": "7"
+    },
+    {
+     "id": "ihtisasgen-ruhsat-k3",
+     "deste": "makam",
+     "on": "Ruhsat başvurusu nereye yapılır?",
+     "arka": "Bölge Müdürlüğüne",
+     "m": "6"
+    },
+    {
+     "id": "ihtisasgen-ruhsat-k4",
+     "deste": "makam",
+     "on": "Destek kapsamına almayı kim uygun görür?",
+     "arka": "Genel Müdürlük",
+     "m": "9"
+    },
+    {
+     "id": "ihtisasgen-ruhsat-k5",
+     "deste": "kavram",
+     "on": "Yatırımın bittiği neyle kanıtlanır?",
+     "arka": "Kapasite raporu",
+     "m": "8"
+    },
+    {
+     "id": "ihtisasgen-ruhsat-k6",
+     "deste": "kavram",
+     "on": "Destekleyici faaliyet yapan kullanıcı destek alır mı?",
+     "arka": "Hayır",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Ruhsattan desteğe",
+    "adimlar": [
+     {
+      "ad": "Ruhsat başvurusu",
+      "ayrinti": "Bölge Müdürlüğüne"
+     },
+     {
+      "ad": "Değerlendirme",
+      "ayrinti": "Genel Müdürlük"
+     },
+     {
+      "ad": "Yatırım",
+      "ayrinti": "Kapasite raporuyla kanıtlanır"
+     },
+     {
+      "ad": "Destek başvurusu",
+      "ayrinti": "Sicil belgesi ve kapasite raporu"
+     },
+     {
+      "ad": "Kapsama alınma",
+      "ayrinti": "Başlangıç ve bitiş tarihi bildirilir"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Ruhsat kapıdan girmek, destek kapsamı kasaya ulaşmaktır."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Üç yıllık şirket genel yola, üç yıllık ruhsat sınırlı alana aittir."
+    }
+   ],
+   "tuzak": [
+    "İki ayrı “üç yıl” vardır: biri şirketin yaşı, öbürü sınırlı alan ruhsatının süresidir.",
+    "Yurt dışı şirket merkezini taşımaz; şube açar ya da çoğunluk hisseli şirket kurar.",
+    "Genelgenin işleticiye faiz desteğini anlatan bölümü artık uygulanmaz; Karar’daki dayanağı 2026’da kaldırıldı."
+   ]
+  },
+  {
+   "id": "destek",
+   "ad": "Ücret ve kira desteği, izleme ve ödeme",
+   "dk": 20,
+   "maddeler": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "19",
+    "20"
+   ],
+   "amac": "İki desteğin oranını, sınırını, süresini ve başvuru takvimini bilmek.",
+   "anlatim": [
+    {
+     "b": "Nitelikli personel ücret desteği",
+     "m": [
+      "10"
+     ],
+     "p": [
+      "En az dört yıllık lisans mezunu ve tam zamanlı çalışan personel için verilir. Yurt dışı diplomasında Yükseköğretim Kurulunun denklik kabulü aranır.",
+      "Aynı anda en çok on kişi desteklenir. Oran yüzde 50, personel başına sınır yıllık 15.000 ve aylık 1.250 ABD dolarıdır."
+     ],
+     "ornek": "Desteğe esas ücret aylık 3.000 ABD doları ise yarısı 1.500’dür; ama aylık sınır nedeniyle 1.250 ABD doları ödenir."
+    },
+    {
+     "b": "Kira desteği",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Kullanıcının işleticiden veya başka bir kullanıcıdan kiraladığı arazi ya da bina için verilir. Kiranın yarısı, yılda en çok 75.000 ABD doları karşılanır.",
+      "Ortak gider katılımları destek dışındadır. Kira sözleşmesi Bölge Müdürlüğüne onaylatılır; değişirse yenisi on beş gün içinde onaya sunulur."
+     ],
+     "ornek": "Yıllık kira 160.000 ABD doları ise yarısı 80.000’dir; sınır nedeniyle 75.000 ABD doları desteklenir."
+    },
+    {
+     "b": "Beş yıl nasıl sayılır?",
+     "m": [
+      "10",
+      "12"
+     ],
+     "p": [
+      "Süre Genel Müdürlüğün bildirdiği tarihte başlar ve kesintisiz işler. Kullanıcı az personelle başlasa da, destek bir süre durdurulsa da bitiş tarihi değişmez."
+     ],
+     "ornek": "Destek ikinci yıl boyunca durdurulmuşsa kullanıcı o yıl için ödeme almaz ve kaybettiği yıl sona eklenmez.",
+     "dikkat": "Personel işten ayrılırsa kalan süre için yerine yeni personel bildirilebilir."
+    },
+    {
+     "b": "Ödeme takvimi ve inceleme",
+     "m": [
+      "11",
+      "13",
+      "19"
+     ],
+     "p": [
+      "Başvuru Ocak, Nisan, Temmuz ve Ekim aylarında, önceki üç aylık dönem için yapılır. Zamanında yapılmayan başvuru işleme alınmaz.",
+      "Eksik belge için Bölge Müdürlüğü on beş gün, Genel Müdürlük de ayrıca on beş gün verir. Vergi veya prim borcu varsa ödeme bekletilir; altı ay içinde durum belgeyle düzeltilebilir."
+     ],
+     "ornek": "Ocak, şubat ve mart giderleri için başvuru nisan ayında yapılır."
+    },
+    {
+     "b": "İzleme ve satışların bildirilmesi",
+     "m": [
+      "14",
+      "15"
+     ],
+     "p": [
+      "Kullanıcı her faaliyet yılının sonunda izleme formunu ve yeminli mali müşavir raporunu verir. Genel Müdürlük uyarabilir, desteği durdurabilir veya sona erdirebilir.",
+      "Bütün satışlarda Serbest Bölge İşlem Formu düzenlenmesi esastır. Elektronik ortamda teslim edilen yazılım gibi ürünler için ayrıca gümrük beyannamesi gerekmez."
+     ],
+     "ornek": "Mobil uygulama satan kullanıcı, aylık raporundaki yurt içi ve yurt dışı satışlar için ayrı ayrı işlem formu düzenler."
+    },
+    {
+     "b": "Aynı gidere iki destek olmaz",
+     "m": [
+      "10",
+      "12",
+      "14"
+     ],
+     "p": [
+      "Vergi ve prim gibi yasal avantajlar dışında, aynı gider için iki ayrı kurumdan destek alınamaz. Alındığı saptanırsa destekler sonlandırılır."
+     ],
+     "dikkat": "Burada sonuç durdurma değil, sonlandırmadır."
+    }
+   ],
+   "temel": [
+    "İki destek vardır: nitelikli personel ücreti ve kira.",
+    "İkisinde de oran yüzde 50, süre beş yıldır.",
+    "Ödeme başvurusu üç ayda bir, Ocak, Nisan, Temmuz ve Ekim aylarında yapılır."
+   ],
+   "sinav": [
+    "Ücret desteği en çok on personel içindir (m.10).",
+    "Personel başına yıllık sınır 15.000, aylık sınır 1.250 ABD dolarıdır (m.10).",
+    "Kira desteğinin yıllık sınırı 75.000 ABD dolarıdır (m.12).",
+    "Durdurma beş yıllık süreyi durdurmaz (m.10, 12).",
+    "Kira sözleşmesi değişirse on beş gün içinde onaylatılır (m.12).",
+    "Yıllık faaliyet yeminli mali müşavir raporuyla bildirilir (m.14)."
+   ],
+   "analiz": [
+    {
+     "m": "10",
+     "p": "Şirket sahibi, ortakları ve bunların ana, baba, kardeş, eş ve çocukları ile yönetici kadrosu destek dışındadır. Destek, dışarıdan nitelikli istihdamı özendirir."
+    },
+    {
+     "m": "10",
+     "p": "Süre Genel Müdürlüğün bildirdiği tarihte başlar. Daha az personelle başlamak ya da desteğin durdurulması süreyi uzatmaz."
+    },
+    {
+     "m": "19",
+     "p": "Vergi veya prim borcu ödemeyi hemen düşürmez, bekletir. Altı ay içinde borcun ödendiği ya da yapılandırıldığı belgelenirse ödeme yapılır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İki desteğin karşılaştırması",
+     "basliklar": [
+      "Özellik",
+      "Ücret desteği",
+      "Kira desteği"
+     ],
+     "satirlar": [
+      [
+       "Oran",
+       "Yüzde 50",
+       "Yüzde 50"
+      ],
+      [
+       "Yıllık sınır",
+       "Personel başına 15.000 ABD doları",
+       "75.000 ABD doları"
+      ],
+      [
+       "Süre",
+       "Beş yıl",
+       "Beş yıl"
+      ],
+      [
+       "Dışarıda kalan",
+       "Şirket sahibinin yakınları, yöneticiler",
+       "Ortak gider katılımları"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "Ödeme başvurusu",
+       "Önceki üç aylık dönem için"
+      ],
+      [
+       "Eksik belge",
+       "On beş gün ek süre"
+      ],
+      [
+       "Yeni kira sözleşmesi",
+       "On beş gün"
+      ],
+      [
+       "Borcun kapatılması",
+       "Bildirimden sonra altı ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "tam zamanlı olarak istihdam ettikleri ya da edecekleri azami on personele",
+     "anlam": "Personel sayısı."
+    },
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "kira giderinin %50’sini ve yıllık 75.000 ABD dolarını aşamaz",
+     "anlam": "Kira sınırı."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "uyarılmasına, desteklerin durdurulmasına veya sonlandırılmasına karar verebilir",
+     "anlam": "İzleme."
+    },
+    {
+     "m": "19",
+     "f": "",
+     "alinti": "Destekleme ve Fiyat İstikrar Fonundan ödenir",
+     "anlam": "Kaynak."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "ihtisasgen-destek-k1",
+     "deste": "sayi",
+     "on": "En çok kaç personel desteklenir?",
+     "arka": "10",
+     "m": "10"
+    },
+    {
+     "id": "ihtisasgen-destek-k2",
+     "deste": "oran",
+     "on": "Ücret desteğinin oranı?",
+     "arka": "Yüzde 50",
+     "m": "10"
+    },
+    {
+     "id": "ihtisasgen-destek-k3",
+     "deste": "sayi",
+     "on": "Kira desteğinin yıllık sınırı?",
+     "arka": "75.000 ABD doları",
+     "m": "12"
+    },
+    {
+     "id": "ihtisasgen-destek-k4",
+     "deste": "sure",
+     "on": "Desteklerin süresi?",
+     "arka": "Beş yıl",
+     "m": "10"
+    },
+    {
+     "id": "ihtisasgen-destek-k5",
+     "deste": "sure",
+     "on": "Eksik belge için ek süre?",
+     "arka": "On beş gün",
+     "m": "11"
+    },
+    {
+     "id": "ihtisasgen-destek-k6",
+     "deste": "makam",
+     "on": "Faaliyetleri her yıl kim izler?",
+     "arka": "Genel Müdürlük",
+     "m": "14"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Destek ödemesinin yolu",
+    "adimlar": [
+     {
+      "ad": "Üç aylık başvuru",
+      "ayrinti": "Ocak, Nisan, Temmuz, Ekim"
+     },
+     {
+      "ad": "Bölge Müdürlüğü incelemesi",
+      "ayrinti": "Eksik varsa on beş gün"
+     },
+     {
+      "ad": "Genel Müdürlük incelemesi",
+      "ayrinti": "Eksik varsa ayrıca on beş gün"
+     },
+     {
+      "ad": "Borç sorgusu",
+      "ayrinti": "Vergi ve sosyal güvenlik primi"
+     },
+     {
+      "ad": "Ödeme",
+      "ayrinti": "Fondan Türk lirası olarak"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "On personel, 15.000; kira 75.000; süre beş yıl."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yarısı senden, yarısı destekten."
+    }
+   ],
+   "tuzak": [
+    "Yıllık 15.000 ABD doları şirket başına değil, personel başınadır.",
+    "Destek durdurulsa da beş yıllık süre işlemeye devam eder.",
+    "Ödeme döviz olarak değil, Türk lirası olarak yapılır."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,832 @@
+{
+ "id": "muhafazaihale",
+ "ad": "Gümrükler Muhafaza Genel Müdürlüğünün 4734 sayılı Kanun m.3/b Kapsamındaki Alımlarına İlişkin Esaslar (2009/15581)",
+ "kisa": "Muhafaza Alımları (3/b)",
+ "belge": "bkk-2009-15581",
+ "aciklama": "Güvenlik ve istihbaratla ilgili muhafaza alımlarında ihale usulleri, teminat ve sözleşme.",
+ "konular": [
+  {
+   "id": "usul",
+   "ad": "Kapsam ve alım usulleri",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "amac": "Hangi alımın bu Esaslara girdiğini ve üç alım yolunu ayırmak.",
+   "anlatim": [
+    {
+     "b": "Neden ayrı kurallar var?",
+     "m": [
+      "1",
+      "2",
+      "3"
+     ],
+     "p": [
+      "Kamu alımları kural olarak Kamu İhale Kanununun açık usulleriyle yapılır. Gümrük kapılarını koruyan ve kaçakçılıkla mücadele eden birimin bazı ihtiyaçları ise duyurulduğunda güvenliği zayıflatabilir.",
+      "Bu yüzden Kanunun 3 üncü maddesinin (b) bendindeki istisnaya dayanılarak bu Esaslar çıkarılmıştır. Savunma, güvenlik, istihbarat, gizlilik veya özel güvenlik tedbiri bağı bulunan mal ve hizmet alımları kapsama girer."
+     ],
+     "ornek": "Gizli izleme cihazı alımı kapsama girebilir; kırtasiye alımında ise böyle bir bağ yoksa genel ihale kuralları uygulanır."
+    },
+    {
+     "b": "Kavramlar",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Modernizasyon var olan malın veya yazılımın ömrünü ve performansını artırmaktır. Standardizasyon, kalite, marka, model veya üretici birliğini sağlayarak işletme maliyetini düşürmektir.",
+      "Alımlarda 4734 sayılı Kanunun temel ilkelerinin yanında ulusal menfaat, standardizasyonun korunması ve sürat de gözetilir."
+     ],
+     "dikkat": "Yaklaşık maliyet, katma değer vergisi hariç belirlenir."
+    },
+    {
+     "b": "Belli istekliler arasında ihale",
+     "m": [
+      "6",
+      "7"
+     ],
+     "p": [
+      "İdare önce yeterliği değerlendirir, sonra uygun gördüklerini davet eder. İlan yapılmaz. Teklifler alındıktan sonra ihale fiyat görüşmesiyle sonuçlanır.",
+      "Uzmanlık ve ileri teknoloji, ulusal menfaat ve güvenlik, araştırma-geliştirme veya standardizasyon gerektiğinde kullanılır."
+     ]
+    },
+    {
+     "b": "Pazarlık usulü",
+     "m": [
+      "8"
+     ],
+     "p": [
+      "İki aşamalıdır ve ilansızdır. Teknik ayrıntılar ve gerçekleştirme yöntemi, belli hâllerde de fiyat görüşülür.",
+      "Beklenmeyen olay, güvenlik ve istihbarata ilişkin özel durum, seri üretime konu olmayan araştırma işi veya özellikleri baştan netleştirilemeyen karmaşık alım bu usulün nedenleridir."
+     ],
+     "ornek": "Sel nedeniyle sınır kapısındaki güvenlik sistemi kullanılamaz hâle gelirse ivedi alım pazarlıkla yapılabilir."
+    },
+    {
+     "b": "Doğrudan temin ve olur",
+     "m": [
+      "9",
+      "10"
+     ],
+     "p": [
+      "İhtiyacı tek kişi karşılayabiliyorsa, tek kişinin özel hakkı varsa ya da mevcut sistemle uyum için zorunluysa doğrudan temin yapılabilir. Taşınmaz alımı ve kiralanması ile küçük tutarlı alımlar da bu yolla karşılanabilir.",
+      "Hangi yol seçilirse seçilsin alım, ihtiyaç ünitesinin Genel Müdürden aldığı olurla başlar."
+     ],
+     "ornek": "Kullanılan arama cihazının yedek parçasını yalnız üreticisi satıyorsa parça doğrudan temin edilebilir.",
+     "dikkat": "Doğrudan teminde komisyon kurmak zorunlu değildir; piyasada fiyat araştırması yapılır."
+    }
+   ],
+   "temel": [
+    "Esaslar, 4734 sayılı Kanunun 3 üncü maddesinin (b) bendindeki istisnaya dayanır.",
+    "Güvenlik, istihbarat veya gizlilik gerektiren muhafaza alımlarını düzenler.",
+    "İki ihale usulü vardır; bazı hâllerde doğrudan temin de yapılabilir."
+   ],
+   "sinav": [
+    "İhale yetkilisi Gümrükler Muhafaza Genel Müdürüdür (m.4).",
+    "4734’teki temel ilkelere ulusal menfaat, standardizasyon ve sürat eklenir (m.5).",
+    "Belli istekliler ve pazarlık usulünde ilan yapılmaz (m.7, 8).",
+    "Pazarlık usulü iki aşamalıdır (m.8).",
+    "Tek kaynaktan karşılanabilecek ihtiyaç doğrudan temin edilebilir (m.9).",
+    "Alımlar Genel Müdürün oluruyla yapılır (m.10)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Açık ihale usulü burada sayılmaz. Gizlilik gerektiren bir alımın herkese duyurulması amaçla bağdaşmaz."
+    },
+    {
+     "m": "4",
+     "p": "Makam aracı gibi idari görevde kullanılan taşıtlar “araç” tanımının dışındadır; tanım muhafaza görevinde kullanılan araçlar içindir."
+    },
+    {
+     "m": "8",
+     "p": "Doğal afet ve beklenmeyen olayların yanında güvenlik ve istihbaratla ilgili özel durum da ivedi alım için pazarlık nedenidir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üç alım yolu",
+     "basliklar": [
+      "Yol",
+      "Ayırt edici özellik"
+     ],
+     "satirlar": [
+      [
+       "Belli istekliler arasında ihale",
+       "Yeterlik değerlendirmesiyle davet, fiyat görüşmesiyle sonuç"
+      ],
+      [
+       "Pazarlık",
+       "İki aşama, teknik ayrıntılar ve gereğinde fiyat görüşülür"
+      ],
+      [
+       "Doğrudan temin",
+       "Davet edilenlerle şartlar ve fiyat görüşülür"
+      ]
+     ]
+    },
+    {
+     "ad": "Ne zaman hangisi?",
+     "basliklar": [
+      "Durum",
+      "Yol"
+     ],
+     "satirlar": [
+      [
+       "Uzmanlık ve ileri teknoloji gerektiren alım",
+       "Belli istekliler arasında ihale"
+      ],
+      [
+       "Beklenmeyen olay nedeniyle ivedilik",
+       "Pazarlık"
+      ],
+      [
+       "Tek kişinin karşılayabildiği ihtiyaç",
+       "Doğrudan temin"
+      ],
+      [
+       "Taşınmaz alımı veya kiralanması",
+       "Doğrudan temin"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "5",
+     "f": "",
+     "alinti": "ulusal menfaat, standardizasyonun korunması ve süratle hareket ilkelerini de dikkate alır",
+     "anlam": "İlkeler."
+    },
+    {
+     "m": "7",
+     "f": "",
+     "alinti": "ilan yapılmaksızın, idare tarafından yapılacak yeterlik değerlendirmesi sonucunda",
+     "anlam": "Belli istekliler."
+    },
+    {
+     "m": "8",
+     "f": "",
+     "alinti": "ihale sürecinin iki aşamalı olarak gerçekleştirildiği",
+     "anlam": "Pazarlık."
+    },
+    {
+     "m": "10",
+     "f": "",
+     "alinti": "ihtiyaç ünitesince Genel Müdürden alınacak olur ile yapılır",
+     "anlam": "Olur."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "muhafazaihale-usul-k1",
+     "deste": "makam",
+     "on": "İhale yetkilisi kimdir?",
+     "arka": "Gümrükler Muhafaza Genel Müdürü",
+     "m": "4"
+    },
+    {
+     "id": "muhafazaihale-usul-k2",
+     "deste": "sayi",
+     "on": "Kaç ihale usulü vardır?",
+     "arka": "İki",
+     "m": "6"
+    },
+    {
+     "id": "muhafazaihale-usul-k3",
+     "deste": "kavram",
+     "on": "Hangi usul iki aşamalıdır?",
+     "arka": "Pazarlık",
+     "m": "8"
+    },
+    {
+     "id": "muhafazaihale-usul-k4",
+     "deste": "kavram",
+     "on": "Taşınmaz kiralanması hangi yolla yapılabilir?",
+     "arka": "Doğrudan temin",
+     "m": "9"
+    },
+    {
+     "id": "muhafazaihale-usul-k5",
+     "deste": "kavram",
+     "on": "Eklenen üç ilke nedir?",
+     "arka": "Ulusal menfaat, standardizasyon, sürat",
+     "m": "5"
+    },
+    {
+     "id": "muhafazaihale-usul-k6",
+     "deste": "kavram",
+     "on": "Dayanak istisna hangi maddededir?",
+     "arka": "4734 sayılı Kanun m.3/b",
+     "m": "3"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Alım yolları",
+    "gruplar": [
+     {
+      "ad": "İhale usulleri",
+      "ogeler": [
+       {
+        "ad": "Belli istekliler arasında",
+        "ayrinti": "Davetle, tek süreçte"
+       },
+       {
+        "ad": "Pazarlık",
+        "ayrinti": "Davetle, iki aşamada"
+       }
+      ]
+     },
+     {
+      "ad": "İhale dışı yol",
+      "ogeler": [
+       {
+        "ad": "Doğrudan temin",
+        "ayrinti": "Tek kaynak, uyum, taşınmaz, küçük tutar"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Gizli iş ilanla duyurulmaz: üç yolda da davet vardır."
+    },
+    {
+     "tip": "sayı",
+     "metin": "İki ihale usulü, pazarlıkta iki aşama."
+    }
+   ],
+   "tuzak": [
+    "Doğrudan temin, Esaslarda ihale usulü olarak sayılmaz.",
+    "Her muhafaza alımı bu Esaslara girmez; güvenlik veya gizlilik bağı aranır.",
+    "İhale yetkilisi Bakan değil, Genel Müdürdür."
+   ]
+  },
+  {
+   "id": "surec",
+   "ad": "Komisyon, doküman ve tekliflerin değerlendirilmesi",
+   "dk": 22,
+   "maddeler": [
+    "11",
+    "12",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30"
+   ],
+   "amac": "Komisyonun oluşumunu ve teklifin hangi aşamada elendiğini bilmek.",
+   "anlatim": [
+    {
+     "b": "İhale komisyonu",
+     "m": [
+      "12"
+     ],
+     "p": [
+      "Komisyon en az beş ve tek sayıda kişiden oluşur. Başkanı, ikisi ihale konusu işin uzmanı olan üyeleri ve muhasebe ya da mali işlerden sorumlu bir personeli bulunur. Yedek üyeler de görevlendirilir.",
+      "İdarede yeterli personel yoksa 4734 sayılı Kanun kapsamındaki başka idareden üye alınabilir."
+     ],
+     "ornek": "Beş kişilik komisyondan biri gelmezse yerine yedek üye katılmadan toplantı yapılamaz; çünkü komisyon eksiksiz toplanır.",
+     "dikkat": "Karşı oy veren üye gerekçesini karara yazar ve imzalar."
+    },
+    {
+     "b": "Doküman ve değişiklik",
+     "m": [
+      "11",
+      "24"
+     ],
+     "p": [
+      "İhale dokümanında yeterlik ölçütleri yazılır. İlandan sonra dokümanın değiştirilmemesi esastır.",
+      "Teklifi etkileyecek maddi veya teknik hata varsa zeyilname düzenlenir. Bu belge, isteklilere son teklif gününden en az on gün önce ulaşmalıdır. Ek süre gerekirse ihale bir kez, en çok yirmi gün ertelenir."
+     ],
+     "ornek": "Son teklif günü 30 Haziran ise zeyilnameyi isteklilerin en geç 20 Haziranda öğrenmesi gerekir."
+    },
+    {
+     "b": "Teklifin verilmesi",
+     "m": [
+      "25",
+      "26"
+     ],
+     "p": [
+      "Belgeler tek zarfa konur; zarf imzalanır ve mühürlenir. Teklif ihale saatine kadar idareye ulaşmalıdır.",
+      "Verilen teklif geri alınamaz ve değiştirilemez. Tek istisna zeyilname düzenlenmesidir. Teklifin geçerlilik süresi, isteklinin kabulüyle ve en çok ilk süre kadar uzatılabilir."
+     ],
+     "ornek": "Postaya zamanında verilen ama ihale saatinden sonra ulaşan teklif işleme konulmaz."
+    },
+    {
+     "b": "Açılış oturumu",
+     "m": [
+      "27"
+     ],
+     "p": [
+      "Komisyon kaç teklif geldiğini tutanağa yazar, zarfları alınış sırasıyla herkesin önünde açar. İstekliler, fiyatlar ve yaklaşık maliyet açıklanır.",
+      "Bu oturumda kimse elenmez, kimse seçilmez, belge tamamlanmaz."
+     ],
+     "dikkat": "Usulüne uygun olmayan zarf ise değerlendirmeye alınmaz; bu, zarfın kendisiyle ilgili ayrı bir kuraldır."
+    },
+    {
+     "b": "Değerlendirme ve aşırı düşük teklif",
+     "m": [
+      "28",
+      "29"
+     ],
+     "p": [
+      "Önce belgesi eksik veya teminatı usulsüz teklifler elenir. Esası değiştirmeyen bilgi eksikliği için süre verilir. Sonra yeterlik, şartlara uygunluk ve aritmetik doğruluk incelenir.",
+      "Aşırı düşük teklif sahibinden yazılı açıklama istenir. Açıklama gelmezse ya da yeterli bulunmazsa teklif reddedilir."
+     ],
+     "ornek": "Firma aşırı düşük fiyatını elindeki hazır stokla açıklar ve belgelerse komisyon bunu avantajlı koşul olarak değerlendirir."
+    },
+    {
+     "b": "İhalenin iptali",
+     "m": [
+      "30"
+     ],
+     "p": [
+      "İdare, komisyon kararı üzerine bütün teklifleri reddedip ihaleyi iptal edebilir ve bundan dolayı yükümlülük altına girmez. İptal herkese hemen, gerekçesi ise isteyene bildirilir."
+     ]
+    }
+   ],
+   "temel": [
+    "Komisyon en az beş ve tek sayıda kişiden oluşur.",
+    "Teklifler belirtilen saatte açılır; açılışta kabul ya da ret kararı verilmez.",
+    "Aşırı düşük teklif, açıklama istenmeden reddedilmez."
+   ],
+   "sinav": [
+    "Komisyonda işin uzmanı iki kişi ve bir mali personel bulunur (m.12).",
+    "Komisyon eksiksiz toplanır, kararlar çoğunlukla alınır, çekimser kalınamaz (m.12).",
+    "Zeyilname son teklif gününden en az on gün önce ulaşacak biçimde gönderilir (m.24).",
+    "İhale bir kez, en çok yirmi gün ertelenebilir (m.24).",
+    "Geç gelen teklif açılmadan iade edilir (m.25).",
+    "Eksik bilgiyi süresinde tamamlamayanın geçici teminatı gelir kaydedilir (m.28)."
+   ],
+   "analiz": [
+    {
+     "m": "12",
+     "p": "Eksiksiz toplanma ve çekimser kalmama, her üyenin karardan sorumlu olmasını sağlar. Karşı oy veren gerekçesini yazmak zorundadır."
+    },
+    {
+     "m": "27",
+     "p": "Açılış oturumu yalnız durum saptamasıdır. Belge tamamlanmaz, teklif düzeltilmez; ret veya kabul değerlendirme aşamasına kalır."
+    },
+    {
+     "m": "29",
+     "p": "Düşük fiyat tek başına ret nedeni değildir. İstekli ekonomik üretimini ya da avantajlı koşullarını belgeleyebilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Süreler",
+     "basliklar": [
+      "İş",
+      "Süre"
+     ],
+     "satirlar": [
+      [
+       "İşlem dosyasının üyelere verilmesi",
+       "İlan veya davetten sonra üç gün"
+      ],
+      [
+       "Zeyilnamenin ulaşması",
+       "Son teklif gününden en az on gün önce"
+      ],
+      [
+       "Açıklama istenmesi",
+       "Son teklif gününden yirmi gün öncesine kadar"
+      ],
+      [
+       "Zeyilnameyle erteleme",
+       "Bir kez, en çok yirmi gün"
+      ]
+     ]
+    },
+    {
+     "ad": "Hangi eksiklik ne doğurur?",
+     "basliklar": [
+      "Durum",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "Saatinden sonra gelen teklif",
+       "Açılmadan iade"
+      ],
+      [
+       "Zarfı usulsüz teklif",
+       "Değerlendirmeye alınmaz"
+      ],
+      [
+       "Birim fiyat cetvelinde aritmetik hata",
+       "Değerlendirme dışı"
+      ],
+      [
+       "Yetersiz aşırı düşük açıklaması",
+       "Teklif reddedilir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "en az beş ve tek sayıda kişiden oluşan ihale komisyonunu",
+     "anlam": "Komisyon."
+    },
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "Kararlarda çekimser kalınamaz",
+     "anlam": "Oy."
+    },
+    {
+     "m": "24",
+     "f": "",
+     "alinti": "en fazla yirmi gün zeyilname ile ertelenebilir",
+     "anlam": "Erteleme."
+    },
+    {
+     "m": "27",
+     "f": "",
+     "alinti": "Bu aşamada hiçbir teklifin reddine veya kabulüne karar verilmez",
+     "anlam": "Açılış."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "muhafazaihale-surec-k1",
+     "deste": "sayi",
+     "on": "Komisyon en az kaç kişidir?",
+     "arka": "Beş, tek sayıda",
+     "m": "12"
+    },
+    {
+     "id": "muhafazaihale-surec-k2",
+     "deste": "sure",
+     "on": "İşlem dosyası üyelere ne zaman verilir?",
+     "arka": "Üç gün içinde",
+     "m": "12"
+    },
+    {
+     "id": "muhafazaihale-surec-k3",
+     "deste": "sure",
+     "on": "Zeyilname en geç ne zaman ulaşmalı?",
+     "arka": "Son teklif gününden en az on gün önce",
+     "m": "24"
+    },
+    {
+     "id": "muhafazaihale-surec-k4",
+     "deste": "sure",
+     "on": "İhale en çok kaç gün ertelenebilir?",
+     "arka": "Yirmi gün, bir kez",
+     "m": "24"
+    },
+    {
+     "id": "muhafazaihale-surec-k5",
+     "deste": "kavram",
+     "on": "Geç gelen teklife ne yapılır?",
+     "arka": "Açılmadan iade edilir",
+     "m": "25"
+    },
+    {
+     "id": "muhafazaihale-surec-k6",
+     "deste": "kavram",
+     "on": "İdare bütün teklifleri reddedebilir mi?",
+     "arka": "Evet, ihaleyi iptalde serbesttir",
+     "m": "30"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Tekliften karara",
+    "adimlar": [
+     {
+      "ad": "Teklif",
+      "ayrinti": "İhale saatine kadar"
+     },
+     {
+      "ad": "Açılış",
+      "ayrinti": "Belgeler kontrol edilir, fiyatlar açıklanır"
+     },
+     {
+      "ad": "İlk değerlendirme",
+      "ayrinti": "Belgesi eksik olan elenir"
+     },
+     {
+      "ad": "Ayrıntılı değerlendirme",
+      "ayrinti": "Yeterlik, şartlar, aritmetik"
+     },
+     {
+      "ad": "Aşırı düşük incelemesi",
+      "ayrinti": "Yazılı açıklama istenir"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Beş kişi, üç gün, on gün, yirmi gün."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Zarf açılırken karar verilmez; önce bak, sonra tart."
+    }
+   ],
+   "tuzak": [
+    "Karar için oy birliği değil, çoğunluk aranır.",
+    "Posta gecikmesi teklifi kurtarmaz.",
+    "Açıklama istenmesi fiyat değiştirme imkânı vermez."
+   ]
+  },
+  {
+   "id": "teminat",
+   "ad": "Teminat, sözleşme ve iş artışı",
+   "dk": 20,
+   "maddeler": [
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "31",
+    "32",
+    "33",
+    "34"
+   ],
+   "amac": "Yurt içi ve yurt dışı alımlardaki teminat oranlarını ayırmak.",
+   "anlatim": [
+    {
+     "b": "Geçici teminat",
+     "m": [
+      "17",
+      "20"
+     ],
+     "p": [
+      "Geçici teminat, teklif verenin sözünden dönmesine karşı güvencedir ve alındığında teklifin en az yüzde 3’ü kadardır. Yurt dışı alımda istenip istenmeyeceğine Genel Müdürlük karar verir.",
+      "Mektubun süresi, teklifin geçerlilik süresinden en az otuz gün uzun olmalıdır."
+     ],
+     "ornek": "2.000.000 TL teklif veren istekliden geçici teminat istenirse tutar en az 60.000 TL’dir."
+    },
+    {
+     "b": "Kesin teminat",
+     "m": [
+      "18",
+      "21"
+     ],
+     "p": [
+      "Kesin teminat işin yapılmasını güvenceye alır. Yurt içinde yüzde 6’dır ve sözleşmeden önce alınır.",
+      "Yurt dışında ödeme biçimi belirleyicidir: akreditifte en az yüzde 10, peşin ödemede yüzde 100. Mal mukabili ödemede zorunlu değildir."
+     ],
+     "ornek": "Yurt dışından 500.000 avroluk cihaz peşin ödenerek alınacaksa 500.000 avroluk kesin teminat mektubu istenir."
+    },
+    {
+     "b": "Teminatın geri verilmesi",
+     "m": [
+      "18",
+      "21",
+      "22"
+     ],
+     "p": [
+      "İş uygun biçimde biter ve yüklenicinin borcu kalmazsa teminat geri verilir. Garanti süresi varsa yarısı önce, yarısı garanti bitince iade edilir.",
+      "Yurt içinde Türk parası, banka teminat mektubu ve devlet iç borçlanma senedi teminat olarak kabul edilir."
+     ],
+     "dikkat": "Metindeki Sosyal Sigortalar Kurumunun görevlerini bugün Sosyal Güvenlik Kurumu yürütür."
+    },
+    {
+     "b": "Sözleşme ve iş artışı",
+     "m": [
+      "13",
+      "14"
+     ],
+     "p": [
+      "Sözleşmenin türünü ve içeriğini Genel Müdürlük belirler; noter tasdiki gerekmez.",
+      "Öngörülmeyen durumda, iş sözleşme konusu içindeyse ve asıl işten ayrılması idareye külfet getirecekse yüzde 20’ye kadar artış yapılabilir. Daha fazlası için Bakan onayı gerekir. Eksilişte de aynı oran geçerlidir."
+     ],
+     "ornek": "1.000.000 TL’lik sözleşmede olağan artış sınırı 200.000 TL’dir."
+    },
+    {
+     "b": "Ödeme, avans ve fiyat farkı",
+     "m": [
+      "15",
+      "16",
+      "19",
+      "23",
+      "31"
+     ],
+     "p": [
+      "Yurt dışı alımda akreditif, mal mukabili ve peşin ödeme kullanılabilir. Sözleşmede yazılmışsa teminat mektubu karşılığında avans verilebilir.",
+      "Yabancı para esas alınan ihalede fiyat farkı ödenmez. Türk lirası esas alınmışsa ve ihale onay belgesi ile idari şartnamede yazılıysa ödenir."
+     ]
+    },
+    {
+     "b": "4734’ün hangi hükümleri uygulanır?",
+     "m": [
+      "32",
+      "33",
+      "34"
+     ],
+     "p": [
+      "Yasak fiiller ve ihaleden yasaklama konusunda 4734 sayılı Kanun uygulanır. Buna karşılık 54, 55 ve 56 ncı maddeleri uygulanmaz ve Kamu İhale Kurumu payı alınmaz.",
+      "Şikâyetlerin incelenmesi, denetim ile muayene ve kabul esaslarını Genel Müdürlük belirler."
+     ]
+    }
+   ],
+   "temel": [
+    "Geçici teminat alınırsa teklifin en az yüzde 3’ü kadardır.",
+    "Kesin teminat yurt içinde yüzde 6’dır; yurt dışında ödeme biçimine göre değişir.",
+    "İş artışı ve eksilişi kural olarak yüzde 20 ile sınırlıdır."
+   ],
+   "sinav": [
+    "Akreditifli yurt dışı alımda kesin teminat en az yüzde 10’dur (m.18).",
+    "Peşin ödemeli yurt dışı alımda yüzde 100’dür (m.18).",
+    "Mal mukabili ödemede kesin teminat zorunlu değildir (m.18).",
+    "Geçici teminat mektubu, teklif süresinden en az otuz gün uzun olmalıdır (m.17, 20).",
+    "Sözleşmeler noter tasdikine tabi değildir (m.13).",
+    "Yabancı para esas alınan ihalede fiyat farkı verilmez (m.31)."
+   ],
+   "analiz": [
+    {
+     "m": "18",
+     "p": "Oran riske göre belirlenir: para baştan tümüyle ödeniyorsa güvence de tam olur, mal geldikten sonra ödeniyorsa güvenceye gerek kalmayabilir."
+    },
+    {
+     "m": "14",
+     "p": "Yüzde 20’nin üstüne ancak Bakan onayıyla çıkılabilir."
+    },
+    {
+     "m": "34",
+     "p": "Bu alımlarda 4734 sayılı Kanunun şikâyet ve itirazen şikâyetle ilgili 54, 55 ve 56 ncı maddeleri uygulanmaz."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kesin teminat",
+     "basliklar": [
+      "Alım",
+      "Oran"
+     ],
+     "satirlar": [
+      [
+       "Yurt içi",
+       "Yüzde 6"
+      ],
+      [
+       "Yurt dışı, akreditifli",
+       "En az yüzde 10"
+      ],
+      [
+       "Yurt dışı, peşin",
+       "Yüzde 100"
+      ],
+      [
+       "Yurt dışı, mal mukabili",
+       "Zorunlu değil"
+      ]
+     ]
+    },
+    {
+     "ad": "Yurt içinde kabul edilen teminatlar",
+     "basliklar": [
+      "Teminat"
+     ],
+     "satirlar": [
+      [
+       "Tedavüldeki Türk parası"
+      ],
+      [
+       "Banka teminat mektubu"
+      ],
+      [
+       "Devlet iç borçlanma senedi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "18",
+     "f": "",
+     "alinti": "sözleşme bedelinin % 100’ü oranında kesin teminat mektubu alınır",
+     "anlam": "Peşin ödeme."
+    },
+    {
+     "m": "21",
+     "f": "",
+     "alinti": "% 6 oranında kesin teminat alınır",
+     "anlam": "Yurt içi."
+    },
+    {
+     "m": "14",
+     "f": "",
+     "alinti": "sözleşme bedelinin % 20'sine kadar olan oran dahilinde",
+     "anlam": "İş artışı."
+    },
+    {
+     "m": "13",
+     "f": "",
+     "alinti": "Genel Müdürlükçe hazırlanan sözleşmeler noter tasdikine tabi değildir",
+     "anlam": "Noter."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "muhafazaihale-teminat-k1",
+     "deste": "oran",
+     "on": "Yurt içi kesin teminat oranı?",
+     "arka": "Yüzde 6",
+     "m": "21"
+    },
+    {
+     "id": "muhafazaihale-teminat-k2",
+     "deste": "oran",
+     "on": "Peşin ödemeli yurt dışı alımda kesin teminat?",
+     "arka": "Yüzde 100",
+     "m": "18"
+    },
+    {
+     "id": "muhafazaihale-teminat-k3",
+     "deste": "oran",
+     "on": "Akreditifli yurt dışı alımda en az kesin teminat?",
+     "arka": "Yüzde 10",
+     "m": "18"
+    },
+    {
+     "id": "muhafazaihale-teminat-k4",
+     "deste": "oran",
+     "on": "Geçici teminat en az ne kadardır?",
+     "arka": "Teklifin yüzde 3’ü",
+     "m": "17"
+    },
+    {
+     "id": "muhafazaihale-teminat-k5",
+     "deste": "oran",
+     "on": "İş artışının olağan sınırı?",
+     "arka": "Sözleşme bedelinin yüzde 20’si",
+     "m": "14"
+    },
+    {
+     "id": "muhafazaihale-teminat-k6",
+     "deste": "sure",
+     "on": "Geçici teminat mektubu teklif süresinden ne kadar uzun olmalı?",
+     "arka": "En az otuz gün",
+     "m": "20"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Kesin teminat oranları",
+    "katlar": [
+     {
+      "ad": "Yüzde 100",
+      "ayrinti": "Yurt dışı, peşin ödeme"
+     },
+     {
+      "ad": "En az yüzde 10",
+      "ayrinti": "Yurt dışı, akreditif"
+     },
+     {
+      "ad": "Yüzde 6",
+      "ayrinti": "Yurt içi"
+     },
+     {
+      "ad": "Zorunlu değil",
+      "ayrinti": "Yurt dışı, mal mukabili"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "Geçici 3, kesin 6, akreditif 10, peşin 100."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Para ne kadar erken çıkarsa güvence o kadar büyür."
+    }
+   ],
+   "tuzak": [
+    "Yüzde 6 oranı yurt içi alımlar içindir.",
+    "Yüzde 20 sınırı iş eksilişinde de geçerlidir.",
+    "Yabancı para esas alındığında fiyat farkı ödenmez."
+   ]
+  }
+ ]
+}
