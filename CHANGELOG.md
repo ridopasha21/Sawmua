@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 25.12.2026 · BTB günlük güncellemesi
+
+- Bakanlığın geçerli BTB listesinden 1 yeni kayıt eklendi (TR160000260059, 8428.90.90.90.00, 24.12.2026, engelliler için tekerlekli sandalye lifti); çıkan kayıt yok. Toplam 2.473 → 2.474. Kaynak izleri kontrol tarihi 25.12.2026.
+
 ## 25.12.2026: Akademi’de göreve özel beş derse 45 yeni soru
 
 - Akademi’de göreve özel beş derse 45 özgün soru eklendi: İkramiye Yönetmeliği 10, Elkonulan Eşya Yönetmeliği 9, Sonradan Kontrol Yönetmeliği 9, Serbest Bölgeler Kanunu 8, Bağlayıcı Tarife Bilgisi Tebliği 9. Toplam 254 ders, 3.342 soru.
