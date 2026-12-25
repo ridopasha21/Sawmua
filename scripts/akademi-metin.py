@@ -24,6 +24,7 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 # kimlik: (ad, en az madde sayısı); kimlik mevzuat.gov.tr'deki tür.tertip.no sırasıdır.
 # 9.5.11799 (Kamu İç Kontrol Standartları) bu listede yok: madde değil 18 standarttan oluşur; 25.12.2026'da resmî metin standart numarasına göre elle bölündü.
 # bkk-2006-10895 (Gümrük Birliği Kararı), bkk-2017-9962, cbg-2019-6 ve cbg-2021-15 de bu listede yok: metinler Resmî Gazete’den alındı, sonraki değişiklikler elle işlendi (25.12.2026). Yeni değişiklik çıkarsa elle yenilenir; genelgelerde madde sayısı paragraf sırasıdır.
+# bkk-1999-13812, bkk-1995-7623, ihr-1996-31, ihr-2006-7 (ekleriyle) Bakanlığın ticaret.gov.tr’deki birleşik metinlerinden, 1.3.5434 (yalnız geçici 205) mevzuat.gov.tr’den 25.12.2026’da alındı; bunlar da elle yenilenir. 96/31 ve 2006/7 listeleri sık değişir.
 # 20.5.9903 (yatırım teşvik kararı) bu listede yok: resmî sitede yalnız taranmış PDF var. Metni 24.12.2026'da o PDF'ten okundu,
 # oranlar sayfa görüntüsüyle tek tek karşılaştırıldı; Karar değişirse elle yenilenir.
 # 20.5.6038 (Teknik Düzenlemeler Rejimi Kararı) da böyledir (25.12.2026). soz-okk-1-95-ek7, data/mevzuat/metin/soz-okk-1-95.json'daki
@@ -146,6 +147,7 @@ BELGELER = {
     '1.5.6100': ('Hukuk Muhakemeleri Kanunu', 4),
     '1.3.2004': ('İcra ve İflas Kanunu', 4),
     '2.5.63150': ('Sivil Savunma ile İlgili Şahsi Mükellefiyet, Tahliye ve Seyrekleştirme, Planlama ve Diğer Hizmetler Tüzüğü', 4),
+    '21.5.4021': ('“CE” İşareti Yönetmeliği', 10),
     '21.5.4269': ('Ürünlerin Piyasa Gözetimi ve Denetimi Çerçeve Yönetmeliği', 15),
     '20.5.4874': ('Sınır Ticaretinin Düzenlenmesine İlişkin Karar', 18),
     '20.5.5973': ('İhracat Destekleri Hakkında Karar', 40),

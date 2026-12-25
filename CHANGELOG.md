@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye ihracat rejimi, yasak ve kayda bağlı mallar, vergi-resim-harç istisnası, CE işareti ve kademeli emeklilik
+
+- Altı yeni ders: Vergi, Resim ve Harç İstisnası Kararı (99/13812), İhracat Rejimi Kararı (95/7623), İhracı Yasak ve Ön İzne Bağlı Mallar Tebliği (96/31), İhracı Kayda Bağlı Mallar Tebliği (2006/7), “CE” İşareti Yönetmeliği, 5434 sayılı Kanunun geçici 205 inci maddesi.
+- 8 konu, 40 soru. Akademi’de artık 219 ders, 2904 soru var.
+- Kararların ve ihracat tebliğlerinin metni Ticaret Bakanlığının sitesindeki birleşik metinlerden alındı. 96/31 ve 2006/7’nin sonraki değişiklikleri Resmî Gazete’den ayrıca tarandı.
+- Kademeli emeklilik dersinde, yaş şartını kaldıran 5510 sayılı Kanunun geçici 95 inci maddesi de anlatıldı.
+
 ## 25.12.2026: Akademi’ye Gümrük Birliği Kararı, ihracatçı pasaportu, Kolaylaştırma Komitesi ve Yeşil Mutabakat dersleri eklendi
 
 - Yeni ders: Gümrük Birliği Kararı (2006/10895). A.TR belgesi, sonradan kontrol, üçgen trafik, geri gelen eşya ve tedarikçi beyanı anlatıldı.

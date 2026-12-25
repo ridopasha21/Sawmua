@@ -247,3 +247,9 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `ihrpasaport` İhracatçılara Hususi Damgalı Pasaport Verilmesi (2017/9962 sayılı Karar) | – | |
 | `kolaykomite` Ticaretin Kolaylaştırılması Koordinasyon Komitesi (2019/6 sayılı Cumhurbaşkanlığı Genelgesi) | – | |
 | `yesilmut` Yeşil Mutabakat Eylem Planı (2021/15 sayılı Cumhurbaşkanlığı Genelgesi) | – | |
+| `vrhikarar` İhracat, Transit Ticaret, İhracat Sayılan Satış ve Teslimler ile Döviz Kazandırıcı Hizmet ve Faaliyetlerde Vergi, Resim ve Harç İstisnası Hakkında Karar (99/13812) | – | |
+| `ihrrejim` İhracat Rejimi Kararı (95/7623) | – | |
+| `ihryasak` İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31) | – | |
+| `ihrkayit` İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) | – | |
+| `ceisareti` “CE” İşareti Yönetmeliği | – | |
+| `kademeyas` 5434 sayılı Kanun geçici 205 inci madde (kademeli emeklilik yaşı) | – | |
