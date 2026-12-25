@@ -311,6 +311,11 @@ DERS = [
     (r'afet ve acil durum müdahale hizmetleri', 'afadmudahale'),
     (r'karayolları trafik yönetmeliği', 'trafikyon'),
     (r'6098 sayılı', 'tbk'),
+    (r'6100 sayılı', 'hmk'),
+    (r'2004 sayılı', 'iik'),
+    (r'bazı tarım ürünlerinin ihracatında', 'ticarikalite'),
+    (r'sivil savunma ile ilgili şahsi', 'savunmayukum'),
+    (r'(kamu )?iç kontrol standart', 'ickontrol'),
 ]
 
 

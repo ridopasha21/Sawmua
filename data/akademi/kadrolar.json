@@ -2653,7 +2653,8 @@
        "ad": "İdare Hukuku"
       },
       {
-       "ad": "2004 sayılı İcra ve İflas Kanunu"
+       "ad": "2004 sayılı İcra ve İflas Kanunu",
+       "ders": "iik"
       },
       {
        "ad": "2577 sayılı İdari Yargılama Usulü Kanunu",
@@ -2692,7 +2693,8 @@
        "ders": "tbk"
       },
       {
-       "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu"
+       "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu",
+       "ders": "hmk"
       },
       {
        "ad": "6102 sayılı Türk Ticaret Kanunu",
@@ -3185,7 +3187,8 @@
        "ders": "zarar"
       },
       {
-       "ad": "Kamu İç Kontrol Standartları Tebliği"
+       "ad": "Kamu İç Kontrol Standartları Tebliği",
+       "ders": "ickontrol"
       },
       {
        "ad": "Harcama Yetkilileri Hakkında Genel Tebliğ",
@@ -3401,7 +3404,8 @@
        "ders": "tareks"
       },
       {
-       "ad": "Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2025/21)"
+       "ad": "Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2025/21)",
+       "ders": "ticarikalite"
       },
       {
        "ad": "Tarım Ürünleri İthalatı Gümrük Genel Tebliği (Serbest Dolaşıma Giriş Rejimi) Seri No 2"
@@ -3715,7 +3719,8 @@
        "ad": "5902 sayılı Afet ve Acil Durum Yönetimi Başkanlığının Teşkilat ve Görevleri Hakkında Kanun (İlgili Maddeleri)"
       },
       {
-       "ad": "Sivil Savunma ile İlgili Şahsi Mükellefiyet, Tahliye ve Seyrekleştirme, Planlama ve Diğer Hizmetler Tüzüğü"
+       "ad": "Sivil Savunma ile İlgili Şahsi Mükellefiyet, Tahliye ve Seyrekleştirme, Planlama ve Diğer Hizmetler Tüzüğü",
+       "ders": "savunmayukum"
       },
       {
        "ad": "Afet ve Acil Durum Müdahale Hizmetleri Yönetmeliği",
