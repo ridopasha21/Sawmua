@@ -247,7 +247,25 @@ operationForm.addEventListener('input', () => {
 operationForm.addEventListener('reset', () => { printView = null; resultHost.replaceChildren(); toast.textContent = ''; $('rehber-baski').replaceChildren(); });
 addEventListener('pagehide', () => operationForm.reset());
 
+const JARGON = [
+  ['Ardiye', 'Eşyanın depolama veya muhafazası için alınan hizmet bedeli. Geçici depolama yeri ve antrepo ise yer veya rejim kavramlarıdır. Ardiye gümrük vergisi değildir.'],
+  ['Ayniyet', 'Sunulan eşyanın önceki beyandaki eşya olduğunun seri numarası, işaret veya diğer tespitlerle doğrulanması.'],
+  ['Kap eksiği / kap fazlası', 'Fiilen sayılan kap adedinin beyan edilenden az veya çok çıkması. Kap farkı, ağırlık farkı veya fireyle aynı şey değildir.'],
+  ['Tescil', 'Beyannamenin gümrük sisteminde kayıt altına alınması. Tescil, muayenenin tamamlandığı veya sevke izin verildiği anlamına gelmez.'],
+  ['Muayene sonucu', 'Muayene görevlisinin yaptığı kontrolün fiilî bulguları ve işlem için kayda aldığı sonucu.'],
+  ...(transit ? [
+    ['Mühür fekki', 'Mührün açılması veya sökülmesi. Yetkili açma ve yeniden mühürleme kaydını, kayıtsız açılma ya da hasarla karıştırma. Bu terim tek başına suç tespiti değildir.'],
+    ['Transit işleminin sonlandırılması / ibra', 'Varışta sunum ve kontrol kaydı ile hareket idaresinin transit yükümlülüklerinin tamamlanmasını teyit etmesi ayrı aşamalardır.'],
+    ['Uyuşmazlık bildirimi', 'Beyanla fiilî tespit arasındaki farkın ilgili idareye işlem kaydı üzerinden bildirilmesi.'],
+  ] : [
+    ['Fiilî ihracat', 'Eşyanın fiilen gümrük bölgesinden çıkması. Beyannamenin tescili veya eşyanın çıkışa sevki tek başına bunu göstermez.'],
+    ['Taahhüt kapatma', 'DİİB veya izin kapsamındaki işlemlerin yetkili makamca taahhüt yönünden değerlendirilip sonuçlandırılması.'],
+    ['Teminat çözümü', 'İlgili koşullar doğrulandıktan sonra teminatın yetkili birimce serbest bırakılması. Taahhüt kapatma ile aynı işlem değildir.'],
+  ]),
+];
 const faq = $('sss-icerik');
+faq.append(details('Gümrük terimleri · sahada kullanılan dil',
+  ...JARGON.map(([term, meaning]) => details(term,p(meaning)))));
 for (const q of data.faq) faq.append(details(q.q,p(q.a),dayanaklar(q.refs)));
 const quizBody = (q, onAnswered, prefix) => {
   const wrap = element('div');
