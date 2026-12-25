@@ -1,0 +1,5 @@
+.vergi-dayanak-panel { margin-block: 1rem; padding: .9rem 1rem; border: 1px solid var(--line, #667); border-radius: .75rem; overflow-wrap: anywhere; }
+.vergi-dayanak-panel h3 { margin: 0 0 .35rem; }
+.vergi-dayanak-liste { margin: .6rem 0 0; padding-inline-start: 1.2rem; }
+.vergi-dayanak-liste li + li { margin-block-start: .8rem; }
+.vergi-dayanak-liste p { margin: .2rem 0; }

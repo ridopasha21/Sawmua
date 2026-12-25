@@ -1,3 +1,4 @@
+import { vergiDayanaklari, vergiDayanagiPanel } from '../modules/vergi-dayanagi.js';
 import { sorfCevrimdisi } from './cevrimdisi.js';
 import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
@@ -198,6 +199,7 @@ function satirCiz(r) {
     const c = el('span', 'ABD CROSS', 'sorf-rozet r-var sorf-cross-rozet');
     c.title = 'Ortak HS6: ' + r.ozet.cross + ' doğrulanmış ABD kararı'; rozet.append(c);
   }
+  if (vergiDayanaklari(r.gtip, tarih).length) rozet.append(el('span', 'Vergi dayanağı', 'sorf-rozet r-var'));
   ozet.append(bas, yol, vergi, rozet); d.append(ozet);
   d.addEventListener('toggle', () => { if (d.open && !d.dataset.dolu) { d.dataset.dolu = '1'; d.append(ayrinti(r)); } });
   return d;
@@ -234,6 +236,8 @@ function ayrinti(r) {
   }
   if (!ul.children.length) ul.append(el('li', 'Diğer vergi ve önlem listelerinde kayıt yok.'));
   k.append(ul, ebtiPanel(r.gtip, veri.ebti), crossPanel(r.gtip, veri.cross));
+  const dayanak = vergiDayanagiPanel(vergiDayanaklari(r.gtip, tarih));
+  if (dayanak) k.append(dayanak);
   return k;
 }
 
