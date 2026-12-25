@@ -334,6 +334,13 @@ DERS = [
     (r'tasarım organizasyonu desteğine', 'tasarimorg'),
     (r'turqual.{1,2}ty® tanıtım projesi', 'tqtanitim'),
     (r'gemi ve yat sektöründe', 'gemitasarim'),
+    (r'tasarımcı şirket ve tasarım ofisi', 'tasarimofis'),
+    (r'şirket ve marka alım', 'sirketalim'),
+    (r'çok kanallı zincir', 'zincirmagaza'),
+    (r'yeşil mutabakata uyum projesi', 'yesilproje'),
+    (r'marka ve turqual', 'markaturq'),
+    (r'aday memurların yetiştirilmelerine ilişkin genel yönetmelik', 'adaygenel'),
+    (r'tarım ürünleri i.{0,2}thalatı gümrük genel tebliği', 'tarimtahlil'),
 ]
 
 
