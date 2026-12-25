@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’de kamu ihale derslerine 21 yeni soru
+
+- Akademi’de 4734 sayılı Kamu İhale Kanunu dersine 12, 4735 sayılı Kamu İhale Sözleşmeleri Kanunu dersine 9 özgün soru eklendi. Toplam 254 ders, 3.258 soru.
+
 ## 25.12.2026: Akademi’de ortak derslere 54 yeni soru
 
 - Akademi’deki altı ortak derse 54 özgün soru eklendi: 5018 (13), 3628 (9), 4483 (10), 4982 (8), 6698 (8), 6331 (6). Toplam 254 ders, 3.237 soru.
