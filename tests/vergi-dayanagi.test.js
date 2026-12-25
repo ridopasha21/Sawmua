@@ -26,7 +26,11 @@ test('ilk katalogdaki kodlar TGTC 2026 tarife ağacına ve kamuya açık resmî 
       assert.equal(url.protocol, 'https:');
       assert.match(url.hostname, domain);
     }
-    assert.ok(x.kosul && x.sonuc && x.no);
+    assert.ok(x.no);
+    if (x.yalnizKunye) {
+      assert.equal(x.tur, 'Özelge');
+      for (const field of ['url', 'ilgili', 'sonuc', 'kosul']) assert.equal(x[field], undefined);
+    } else assert.ok(x.kosul && x.sonuc && x.url);
     for (const k of x.kodlar) {
       assert.match(k, /^(?:\d{4}|\d{6}|\d{8}|\d{10}|\d{12})$/);
       const agac = JSON.parse(readFileSync(new URL('../data/tarife/agac/' + k.slice(0, 2) + '.json', import.meta.url)));
@@ -46,4 +50,13 @@ test('6, 8 ve 10 haneli arama: üst kapsam ile alt koda ait belge ayrı kalır',
   assert.equal(vergiDayanaklari('9113.90.00', T, { altKodlar: true })[0].altKodListesi[0], '911390004000');
   assert.deepEqual(vergiDayanaklari('9113.90.00.10', T, { altKodlar: true }), []);
   assert.deepEqual(vergiDayanaklari('8525.8', T, { altKodlar: true }), []);
+});
+
+test('nüshası doğrulanmamış kamera özelgeleri yalnız künye olarak doğru GTİP ve tarihte çıkar', () => {
+  const ara = (q, t) => vergiDayanaklari(q, t, { altKodlar: true }).filter(x => x.yalnizKunye);
+  const list = ara('8525.89', T);
+  assert.deepEqual(list.map(x => x.no), ['E-39044742-135-92912', '39044742-ÖTV 01.MADDE GENEL-1493']);
+  assert.ok(list.every(x => x.eslesen === '852589000000' && x.altKodListesi.length === 1));
+  assert.equal(ara('852589000000', '2022-01-20').length, 1);
+  assert.equal(ara('852583000000', T).length, 0);
 });

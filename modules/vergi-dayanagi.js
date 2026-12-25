@@ -1,4 +1,4 @@
-import { VERGI_DAYANAKLARI } from '../data/vergi-dayanaklari.js';
+import { VERGI_DAYANAKLARI } from '../data/vergi-dayanaklari.js?v=ozelge-kunye';
 
 export function dayanakKodu(gtip) {
   const d = String(gtip ?? '').trim().replace(/[.\s]/g, '');
@@ -15,7 +15,7 @@ export function vergiDayanaklari(gtip, tarih, { altKodlar = false } = {}) {
     if (dogrudan) return [{ ...x, eslesen: dogrudan, altKodListesi: [] }];
     const altKodListesi = altKodlar ? x.kodlar.filter(k => k.startsWith(d)) : [];
     return altKodListesi.length ? [{ ...x, eslesen: altKodListesi[0], altKodListesi }] : [];
-  }).sort((a, b) => Number(!!a.altKodListesi.length) - Number(!!b.altKodListesi.length)
+  }).sort((a, b) => Number(!!a.yalnizKunye) - Number(!!b.yalnizKunye) || Number(!!a.altKodListesi.length) - Number(!!b.altKodListesi.length)
     || b.eslesen.length - a.eslesen.length || b.tarih.localeCompare(a.tarih));
 }
 
@@ -41,6 +41,12 @@ export function vergiDayanagiPanel(kayitlar, { baslik = 'Vergi dayanakları' } =
     s.append(el('strong', x.vergi + ' · ' + x.baslik));
     s.append(el('p', x.tur + ' · ' + x.no + ' · Belge tarihi: ' + x.tarih.split('-').reverse().join('.') + ' · ' +
       kapsamEtiketi(x), 'muted'));
+    if (x.yalnizKunye) {
+      s.append(el('p', 'Resmî nüsha doğrulanmadı · yalnızca künye.', 'muted'));
+      if (x.eskiGtip) s.append(el('p', 'Belgeyle ilişkilendirilen eski GTİP: ' + x.eskiGtip + '. Güncel kod araştırma bağlantısıdır.'));
+      liste.append(s);
+      continue;
+    }
     s.append(el('p', x.sonuc), el('p', 'Kapsam: ' + x.kosul));
     const kaynak = el('p');
     kaynak.append(link('Resmî kaynağı aç', x.url));
