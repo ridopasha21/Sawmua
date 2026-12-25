@@ -27,6 +27,7 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 # bkk-1999-13812, bkk-1995-7623, ihr-1996-31, ihr-2006-7 (ekleriyle) Bakanlığın ticaret.gov.tr’deki birleşik metinlerinden, 1.3.5434 (yalnız geçici 205) mevzuat.gov.tr’den 25.12.2026’da alındı; bunlar da elle yenilenir. 96/31 ve 2006/7 listeleri sık değişir.
 # gen-5973-* (5973 sayılı Karar’ın destek genelgeleri) Bakanlığın ticaret.gov.tr’deki güncel metinlerinden 25.12.2026’da alındı; değişiklik çıkarsa elle yenilenir.
 # 3.5.836061 (Aday Memur Genel Yönetmeliği) mevzuat.gov.tr’deki PDF metninden 25.12.2026’da alındı; değişirse elle yenilenir.
+# soz-hs-1983 (RG 1/12/1988, 20006), bkk-1983-egitimplani (RG 19/10/1983, 18196) ve cbk-2024-8971 (taranmış ekten seçilmiş görüşler) 25.12.2026’da resmî metinden okundu; elle yenilenir.
 # bkk-2007-12362 (esnaf-tacir ayrımı) ve kk-2019-3 (esnaf meslek kolları; taranmış metinden okundu, ekten yalnız sektör adları) Resmî Gazete’den 25.12.2026’da alındı; elle yenilenir.
 # bkk-2010-339, bkk-2009-15581 ve cbk-2022-6053 (TAMP; taranmış ekten seçilmiş bölümler) Resmî Gazete’den 25.12.2026’da alındı; o güne kadarki sayılarda değişiklik bulunmadı. Elle yenilenir.
 # gen-10962-organizator ve sbg-2020-4 (ticaret.gov.tr; 2020/4’ün işleticiye faiz desteği maddeleri 16-18, dayanağı 10819 sayılı Karar’la kalktığı için alınmadı) ile 19.5.4 (yalnız AFAD bölümü, m.30-54; mevzuat.gov.tr PDF) 25.12.2026’da alındı; değişirse elle yenilenir.

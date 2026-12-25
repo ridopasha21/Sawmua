@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’ye sınıflandırma görüşleri ve idare hukuku dersleri
+
+- Akademi’ye dört ders eklendi: Armonize Sistem Sözleşmesi, Armonize Sistem Sınıflandırma Görüşleri, Devlet Memurları Eğitimi Genel Planı, İdare Hukuku’nun Anayasa’daki temel ilkeleri. Toplam 251 ders, 3.154 soru.
+- Sınıflandırma görüşleri dersi 8971 sayılı Karar’ın ekindeki gerçek eşya örnekleriyle yazıldı; taranmış metin sayfa görüntüsüyle karşılaştırıldı.
+- Genel Plan’da adı geçip sonradan kapatılan kurumlar sorulmadı.
+
 ## 25.12.2026: Akademi’ye esnaf, afet harcaması ve parasal sınır dersleri
 
 - Akademi’ye beş ders eklendi: 5902 sayılı Kanun’un yürürlükteki afet harcaması hükümleri, Mutabakat Komiteleri Tebliği, Muhasebat Parasal Sınırlar Tebliği, esnaf ile tacir ayrımı, esnaf meslek kolları. Toplam 247 ders, 3.119 soru.
