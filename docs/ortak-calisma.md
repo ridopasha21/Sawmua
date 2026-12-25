@@ -282,3 +282,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Proje sahibinin onayıyla `CLAUDE.md`, `docs/kullanici-istekleri.md` ve bu not kısaltıldı. Eski metinler `docs/arsiv/` içinde olduğu gibi duruyor. Bölümlerin dosyaları `docs/bolumler.md`, veri betikleri `docs/veri-betikleri.md` içinde.
 - Netleşen kurallar: yayın onayı, Maviş’in PR’ları, yeni ana bölüm, KEMT’in sütunları ve hesap yapısı, proje sahibinin adı. Güncel metin `CLAUDE.md`’dedir; arşivdeki farklı ifadeler geçerli değildir.
+
+### 25.12.2026 · Maviş · Hukuki Güvence ve Yargı Denetimi
+
+- Bölüm `hukuki-guvence/`; profil ve kontroller `data/hukuki-guvence.js`; kaynak kodu `modules/hukuki-guvence.js`. Ceza ve vergi hesap motorları değişmez. #299 Kargo m.241/1 düzeltmesi ayrı işlemdir. #300 genel rehber taslağı bağımsızdır, bu ekranın yayımlanması onun yayımlanması demek değildir.
+- İçtihat kaydı ancak resmî tam metnin künye, kendi hukuki değerlendirmesi ve hükmü ayrı kontrol edilince `tam` olur. İlk derece ve karşıoy ayrıca belirtilir. Bozma sonrası safha görülmediyse doğrulanmadı kalır. BİM görüşü yalnız K.2025/16 Kurul kararında aktarıldığı kadarıyla gösterilir; bağımsız BİM hükmü olarak yeniden kullanılmaz.
+- Kaynak kontrolü: resmî Kimlik/Esas/Karar numarasıyla ara; bağlantıyı aç ve metin/hükmü teyit et; Anayasa Mahkemesi kararında RG, yürürlük ve kapsamı; Danıştay/BİM kararında fıkra sürümü, süreç ve hükmü kaydet. Ardından mevzuat değişiklik zinciri ve lehe hükümler kontrol edilir. Kayıt değişecekse yeni PR'da bağlantı ve doğrulama tarihi belirtilir. Resmî portal erişimi yoksa kaynak adayı `dogrulanmadi` kalır, değerlendirmede emsal sayılmaz.
+- Bu sürüm tam otomatik yürürlük veritabanı değildir. Olay tarihindeki metni ve lehe hükmü memur doğrular. Doğrudan emsali olmayan bir profil, tüm diğer alanlar işaretlense de yeşil gösterilmez. Ekrandaki işaretler karar veya ispat değildir.
+- Belge bölümüne yalnız anonim TXT veya anonim yapıştırılmış metin verilir. PDF/DOCX ayrıştırma, OCR ve yapay zekâ yoktur. Tespit edilen sözcük izleri belgeyi hukuken doğrulamaz ve kayda yeni olgu eklemez. Karar dosyası raporu mevcut kullanıcı teyitlerinden üretilir; dosyaya delil eklemez.
+- `kemt/index.html`: yalnız düğmelerin yanına Hukuki Güvence bağlantısı eklendi (`no-print`, çıktıda görünmez); hesaba, forma ve çıktıya dokunulmadı. Proje sahibinin onayıyla 26.12.2026’da birleştirildi (Claude).

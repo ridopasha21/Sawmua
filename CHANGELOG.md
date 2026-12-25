@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Hukuki Güvence ve Yargı Denetimi
+
+- Yeni ekran `hukuki-guvence/`: GK m.234–242 ve 5607 için 16 işlem profili; kanuni dayanak, delil, kıymet, yetki, tebliğ, süre ve içtihat kontrolü. Danıştay, VDDK ve Anayasa Mahkemesinden resmî bağlantılı karar arşivi ve iki kararı karşılaştırma.
+- Anonim metin yalnız cihazda taranır; belge veya kişi bilgisi gönderilmez. Ceza hesaplamaz, dava sonucu öngörmez.
+- Ana sayfanın “Ayrıca” satırından ve Kargo, Yolcu, Taşıt, KEMT, Vergi Masası, Muayene sayfalarından bağlantı verildi. KEMT’in hesabı ve çıktısı değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
 ## 26.12.2026: Ceza kararı öncesi rehber (Kargo, Yolcu, Taşıt, Muayene)
 
 - Kargo cezaları, Yolcu 235/3, Taşıt işlem rehberi ve Muayene kontrol ekranlarına katlanır “Ceza kararı öncesi · delil, gerekçe ve emsal” bölümü eklendi: fiil, kanuni dayanak, delil, hesap, karar ve tebliğ için yapılacak kontroller.

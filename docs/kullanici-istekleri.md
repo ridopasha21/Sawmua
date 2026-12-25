@@ -102,3 +102,9 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - [ ] Ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) ve diğer belge ve kısıtlar: eksik kalan var mı bakılacak.
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
 - [ ] Eğitim içeriğini onaylayacak kişi, ikinci bakımcı ve siteyi sınayacak memurlar belli değil.
+
+## Hukuki Güvence ve Yargı Denetimi (25.12.2026)
+
+“Ceza değerlendirmesinde kanuni unsurları, delilleri, uygulanacak mevzuatın tarihini ve yargısal riskleri birlikte kontrol edebileyim. Doğrulanmış kararların gerekçesiyle hükmünü ayrı görebileyim. Kanuni dayanak veya delil yoksa sistem cezayı sürdürmeyi önermesin.”
+
+Uygulama: karar destek ekranı, resmî emsal arşivi, karşılaştırma ve anonim metinde yerel kontrol. Bu bir ceza hesaplayıcı veya yargı öngörüsü değildir. Belge ve kişi bilgileri sunucuya aktarılmaz. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (`hukuki-guvence/`).

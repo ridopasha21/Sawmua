@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Hukuki Güvence ve Yargı Denetimi · SAWMUA</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#kontrol">İçeriğe geç</a>
+  <header class="hero">
+    <div class="wrap">
+      <a class="home" href="../">← SAWMUA ana sayfa</a>
+      <p class="eyebrow">İŞLEM ÖNCESİ HUKUKİ DENETİM</p>
+      <h1>Hukuki Güvence ve Yargı Denetimi</h1>
+      <p class="lead">Kanuni dayanak, somut delil ve karar gerekçesini aynı yerde kontrol edin. Amaç daha fazla ceza değil, hukuka aykırı işlemi baştan önlemektir.</p>
+      <p id="kontrol-tarihi" class="stamp"></p>
+      <nav aria-label="Sayfa bölümleri"><a href="#kontrol">Yargısal denetim</a><a href="#arsiv">Karar arşivi</a><a href="#belge">Belge denetimi</a><a href="#dosya">Dava dosyası</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Bu çalışma alanı kontrolleri cihazınızda yürütmek için JavaScript gerektirir.</noscript>
+    <section id="kontrol" aria-labelledby="kontrol-baslik">
+      <p class="eyebrow">01 · KARAR ÖNCESİ</p>
+      <h2 id="kontrol-baslik">Yargısal Denetim Kontrolü</h2>
+      <p>Sonuç, seçtiğiniz profil ve verdiğiniz yanıtlarla sınırlıdır. Bir eksikliği varsayımla geçmeyin. Sistem ceza önermez ve dava sonucu tahmin etmez.</p>
+      <div class="fields">
+        <label>İşlem profili<select id="profil"></select></label>
+        <label>Olay tarihi<input type="date" id="olay-tarihi"></label>
+        <label>Somut olaya ilişkin içtihat incelemesi
+          <select id="ictihat">
+            <option value="bilinmiyor">İncelenmedi / belirlenemedi</option>
+            <option value="uygun">İnceledim; engel veya risk tespit etmedim</option>
+            <option value="risk">Uygulama riski / uyuşmazlık var</option>
+          </select>
+        </label>
+      </div>
+      <p id="profil-kapsam" class="note"></p>
+      <ul id="dayanak" class="links" aria-label="Profilin resmî dayanakları"></ul>
+      <div class="workspace">
+        <div>
+          <p class="hint">“Karşılanıyor” yanıtını yalnızca dosyada doğrulanabilir bilgi veya delil varsa seçin.</p>
+          <ol id="kontrol-listesi" class="checks"></ol>
+          <button type="button" id="sifirla" class="secondary">Kontrol yanıtlarını sıfırla</button>
+        </div>
+        <div class="outcomes">
+          <article id="sonuc" class="status" data-durum="gri" aria-labelledby="sonuc-baslik">
+            <p id="sonuc-ozet" role="status" aria-live="polite"></p>
+            <h3 id="sonuc-baslik">Temel kontroller bekleniyor</h3>
+            <p id="sonuc-not"></p>
+            <div id="sonuc-detay"></div>
+          </article>
+          <details>
+            <summary>Sonuçlar ne anlama geliyor?</summary>
+            <dl class="legend">
+              <dt data-durum="yesil">Yeşil · Temel kontroller karşılanıyor</dt><dd>Verdiğiniz yanıtlara göre temel kontroller karşılanıyor. Hukuka uygunluk kararı değildir.</dd>
+              <dt data-durum="turuncu">Turuncu · İnceleme gerekli</dt><dd>Eksiklik veya içtihat kaynaklı risk bulunuyor.</dd>
+              <dt data-durum="kirmizi">Kırmızı · Önemli eksiklik</dt><dd>Kanuni şartlar bakımından önemli eksiklik var. Eksik unsur varsa işlemi tesis etmeyin.</dd>
+              <dt data-durum="gri">Gri · Sonuç verilemedi</dt><dd>Olay, bilgi veya doğrulanmış kaynak eksik.</dd>
+            </dl>
+          </details>
+        </div>
+      </div>
+      <div id="iptal">
+        <h3>Mahkeme Neden İptal Edebilir?</h3>
+        <ul id="iptal-listesi" class="notes"></ul>
+      </div>
+    </section>
+
+    <section id="arsiv" aria-labelledby="arsiv-baslik">
+      <p class="eyebrow">02 · YARGI KARARLARI</p>
+      <h2 id="arsiv-baslik">İdare Bu Davayı Neden Kaybetti?</h2>
+      <p>Her kayıtta mahkemenin kendi değerlendirmesi ve hüküm ayrı gösterilir. Sonraki yargılama, kesinleşme ve somut olaya benzerlik ayrıca doğrulanmalıdır. Tam metni doğrulanmamış kayıtların hükmü emsal olarak kullanılmaz.</p>
+      <div class="fields">
+        <label>Kararlarda ara<input type="search" id="karar-ara" placeholder="Esas no, mahkeme, konu veya etiket"></label>
+        <label>Doğrulama durumu
+          <select id="karar-filtre"><option value="">Tüm kayıtlar</option><option value="tam">Tam metni doğrulanan</option><option value="dogrulanmadi">Tam metni doğrulanmayan</option></select>
+        </label>
+        <label class="inline"><input type="checkbox" id="profil-filtre"> Yalnız seçili profille ilişkilendirilenler</label>
+      </div>
+      <p id="karar-sayisi" role="status" class="hint"></p>
+      <div id="kararlar" class="case-grid"></div>
+      <h3>İçtihatları karşılaştır</h3>
+      <p>Bu görünüm farklılıkları yan yana getirir; görüş ayrılığı veya içtihat değişikliği olduğuna karar vermez.</p>
+      <div class="fields">
+        <label>Birinci karar<select id="karar-a"></select></label>
+        <label>İkinci karar<select id="karar-b"></select></label>
+      </div>
+      <div id="karsilastirma" aria-live="polite"></div>
+    </section>
+
+    <section id="belge" aria-labelledby="belge-baslik">
+      <p class="eyebrow">03 · YEREL METİN TARAMASI</p>
+      <h2 id="belge-baslik">Tutanak veya Karar Denetimi</h2>
+      <p>Yalnız anonimleştirilmiş taslak kullanın. Kişi ve dosya bilgilerini metinden çıkarın. Yalnız UTF-8 .txt dosyası (en fazla 200 KB) okunur. Dosya ve metin bu cihazda işlenir; sunucuya gönderilmez, kaydedilmez.</p>
+      <label>Anonimleştirilmiş dosyayı seç<input type="file" id="belge-dosya" accept=".txt,text/plain"></label>
+      <label>Veya anonim metni yapıştırın<textarea id="belge-metin" rows="7" maxlength="200000" spellcheck="false" autocomplete="off"></textarea></label>
+      <div class="actions"><button type="button" id="belge-tara">Metni tara</button><button type="button" id="belge-temizle" class="secondary">Metni ve raporu temizle</button></div>
+      <p id="belge-durum" class="hint" role="status"></p>
+      <div id="belge-rapor" hidden>
+        <h3>Eksiklikler ve Hukuken Gerekli Düzeltmeler</h3>
+        <p>Bu bir anahtar ifade taramasıdır. “İz var” ifadesi, içeriğin doğruluğunu veya hukuken yeterli olduğunu göstermez. “İz bulunamadı” ifadesi, bilginin belgede kesinlikle bulunmadığı anlamına gelmez. Olgu veya delil eklenmez.</p>
+        <ul id="belge-bulgular" class="notes"></ul>
+      </div>
+    </section>
+
+    <section id="dosya" aria-labelledby="dosya-baslik">
+      <p class="eyebrow">04 · İDARİ YARGIYA HAZIRLIK</p>
+      <h2 id="dosya-baslik">Dava dosyasını gözden geçirin</h2>
+      <p>Yukarıdaki kontrol yanıtlarından gelen, doğrulanması gereken noktalar aşağıda listelenir. Bu görünüm dosyadaki delilleri otomatik okumaz veya savunma üretmez.</p>
+      <div id="dosya-rapor"></div>
+      <ul class="notes">
+        <li><strong>İşlemi destekleyen kayıtlar:</strong> Her unsurun karşısına mevcut delilin tarihini ve dosyadaki yerini yazın. İlk beyanı ve sonradan alınan kayıtları ayrı tutun.</li>
+        <li><strong>Makul itirazlar ve emsal:</strong> Karşı açıklamalara, lehe hükümlere ve çelişkili kayıtlara dosyada yer verin. Kararın yalnız benzer görünen bölümüne dayanmayın.</li>
+        <li><strong>Hukuken mümkün seçenekler:</strong> Mevcut gerekçe veya delil yetersizse sonradan olgu, gerekçe ya da delil oluşturmayın. Yetkili birimle düzeltme, geri alma, kaldırma veya başka usul seçeneklerini değerlendirin.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">Bağımsız karar destek aracı. Somut olay bakımından yürürlükteki resmî metin ve yetkili makamın değerlendirmesi esastır.</footer>
+</body>
+</html>

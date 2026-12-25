@@ -175,6 +175,16 @@ $('#ceza').innerHTML = `<div class="panel"><h2>Aykırılık ve sonucu</h2>${P('�
   + BOLUM('Ceza hesabına örnek', P('Beyana göre vergi 1.000 TL, doğru GTİP’e göre 1.400 TL. Fark 400 TL’dir ve %5’i aşar. 400 TL eksik vergi ile 1.200 TL ceza alınır (GK m.234). Ceza, Kanundaki alt sınırın altında kalıyorsa alt sınır uygulanır.'))
   + BOLUM('İtiraz', P('Karar tebliğ edildikten sonra 15 gün içinde bir üst makama itiraz edilir; itiraz 30 günde karara bağlanır (GK m.242).'));
 
+{
+  const rehber = document.createElement('p');
+  rehber.className = 'muted no-print';
+  const baglanti = document.createElement('a');
+  baglanti.href = '../hukuki-guvence/?profil=241';
+  baglanti.textContent = 'Hukuki Güvence ve Yargı Denetimi';
+  rehber.append(baglanti);
+  $('#ceza').querySelector('.panel')?.append(rehber);
+}
+
 // ---------- Vergi hesabı ----------
 const VF = $('#mv-form');
 VF.elements.navlunDurumu.addEventListener('change', e => { VF.querySelector('[data-navlun]').hidden = e.target.value !== 'ayri'; });
