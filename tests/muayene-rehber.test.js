@@ -88,9 +88,10 @@ test('Her ders adımı başlıklı; hızlı seçimler ve adım dayanakları ilgi
     for (const [id] of HIZLI_KONULAR[data.id]) assert.ok(data.lessons.some(l => l.id === id), id);
     for (const l of data.lessons) {
       assert.equal(ADIM_BASLIKLARI[l.id]?.length, l.steps.length, l.id);
-      for (const [i,[sourceId]] of Object.entries(ADIM_DAYANAKLARI[l.id] ?? {})) {
+      for (const [i,[sourceId, citation, explanation]] of Object.entries(ADIM_DAYANAKLARI[l.id] ?? {})) {
         assert.ok(l.steps[Number(i)], l.id);
         assert.ok(l.refs.includes(sourceId), sourceId);
+        assert.ok(citation.length && explanation.length > citation.length, l.id);
       }
     }
   }

@@ -65,6 +65,7 @@ test('Mobil transit: mühür riski, rol, delil ve kaynak gösterilir; örnek num
   await expect(out).toContainText('Mühür');
   await expect(out).toContainText('Kap eksiği ve fazlası');
   await expect(out).toContainText('m.240/1');
+  await expect(out.locator('.rehber-checks')).toContainText('Bu, ibra değildir.');
   await out.getByRole('button', {name:'İşlemin hukuki dayanağına git'}).click();
   const basis = out.getByRole('heading', {name:'İşlemin hukuki dayanağı'});
   await expect(basis).toBeFocused();
@@ -124,7 +125,7 @@ test('İhracat dersinde adımlar, roller ve hukuki dayanak aynı akışta görü
   await page.locator('[data-lesson=dir-kapatma]').click();
   await expect(page.getByRole('heading',{name:'Kısmi teminat iadesi'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Kim ne yapar?'})).toBeVisible();
-  await expect(page.getByRole('link',{name:'DİR Tebliği (2006/12) m.36'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'DİR Tebliği (2006/12) m.36',exact:true})).toBeVisible();
   await expect(page.locator('#dersler .rehber-adimlar > li')).toHaveCount(6);
   if (process.env.REHBER_SCREENSHOTS) await page.screenshot({path:'/tmp/rehber306-ihracat.png'});
 });
@@ -138,7 +139,9 @@ test('Transit kap farkında ulusal ve ortak transit mobilde ayrı adımlarda gö
   await expect(step.nth(4)).toContainText('Ulusal transitte kap eksiği');
   await expect(step.nth(5)).toContainText('Ortak transitte kap eksiği');
   await expect(step.nth(4).getByRole('link')).toHaveText('Gümrük Yönetmeliği m.239/1-a');
-  await expect(step.nth(5).getByRole('link')).toHaveText('Gümrük Yönetmeliği m.240/1');
+  await expect(step.nth(5).getByRole('link')).toHaveText('Gümrük Yönetmeliği m.240/1-a ve b');
+  await expect(step.nth(4)).toContainText('bildirimden itibaren 28 günde');
+  await expect(step.nth(5)).toContainText('Bu, ibra değildir.');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   if (process.env.REHBER_SCREENSHOTS) { await step.first().scrollIntoViewIfNeeded(); await page.screenshot({path:'/tmp/rehber306-transit.png'}); }
 });

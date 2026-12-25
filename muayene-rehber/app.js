@@ -53,14 +53,19 @@ const dayanaklar = (ids) => {
   return div;
 };
 const konuDayanagi = (title, ids) => add(element('div'), h(title, 4), dayanaklar(ids));
+const stepBasis = (lesson, index) => {
+  const [sourceId, citation, explanation] = ADIM_DAYANAKLARI[lesson?.id]?.[index] ?? [];
+  const url = allowedSource(sources.get(sourceId)?.url);
+  if (!url || !explanation) return null;
+  return add(element('div', '', {class:'rehber-adim-dayanak'}),
+    add(element('div'), element('strong','Hukuki dayanak: '),
+      element('a', citation, {href:url, target:'_blank', rel:'noopener noreferrer'})),
+    p(explanation));
+};
 const lessonSteps = lesson => add(element('ol', '', {class:'rehber-adimlar'}),
-  ...lesson.steps.map((step, index) => {
-    const [sourceId, citation] = ADIM_DAYANAKLARI[lesson.id]?.[index] ?? [];
-    const url = allowedSource(sources.get(sourceId)?.url);
-    const legal = url ? element('a', citation, {href:url, target:'_blank', rel:'noopener noreferrer'}) : null;
-    return add(element('li'), add(element('div'),
-      h(ADIM_BASLIKLARI[lesson.id]?.[index] ?? 'Kontrol adımı', 4), p(step), legal));
-  }));
+  ...lesson.steps.map((step, index) =>
+    add(element('li'), add(element('div'),
+      h(ADIM_BASLIKLARI[lesson.id]?.[index] ?? 'Kontrol adımı', 4), p(step), stepBasis(lesson, index)))));
 const duplicate = ids => [...new Set(ids)];
 const docs = items => {
   const host = element('div');
@@ -203,13 +208,13 @@ const legalLink = raw => {
   return a('Yaptırım dayanaklarını incele (Mevzuat)', href);
 };
 let printView = null;
-const checks = (entries) => {
+const checks = (entries, lesson) => {
   const host = element('ul','',{class:'rehber-checks'});
   const choices = entries.map((entry,index) => {
     const lbl = 'Kontrol durumu ' + (index + 1) + ': ' + entry;
     const control = select(checkStatuses);
     control.setAttribute('aria-label',lbl);
-    host.append(add(element('li'),p(entry),control));
+    host.append(add(element('li'),add(element('div'),p(entry),stepBasis(lesson, lesson?.steps.indexOf(entry))),control));
     return control;
   });
   return {host, choices};
@@ -233,7 +238,7 @@ addEventListener('afterprint', () => $('rehber-baski').replaceChildren());
 const renderResult = (r) => {
   const l = r.lesson;
   const entries = duplicate(r.checks || []);
-  const {host, choices} = checks(entries);
+  const {host, choices} = checks(entries, l);
   const refs = duplicate(r.refs ?? []);
   printView = entries.length ? {lesson:l,refs,entries,choices} : null;
   const pdf = printView ? button('Yazdır / PDF olarak kaydet') : null;

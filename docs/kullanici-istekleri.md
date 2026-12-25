@@ -282,3 +282,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Yalnız doğrulanmış resmî dayanaklar gösterilir. Gerçek MRN, kurum içi ekran, ibra, ceza ve muafiyet sonucu taklit edilmez. Tarihsel mevzuat ve hukuki görüş sınırı açık yazılır.
 - Ayrı Git dalı ve taslak PR. Açık onay olmadan main veya canlı yayın değişmez.
 - **İhracat ve Transit düzeni (25.12.2026):** “Bu iki modül, Yolcu ve Taşıt gibi derli toplu olsun. Muayene adımları, aranacak belgeler, görev ayrımı ve sonraki işlem tek tek anlatılsın. Hukuki dayanak da ilgili işlemin ve örnek olayın yanında gösterilsin.”
+- “Dayanak sadece madde numarası olmasın. İlgili adımın altında hükmün ne dediği ve muayenede nasıl uygulanacağı da yazılsın.”

@@ -39,3 +39,6 @@
 .rehber-adimlar li::before{content:counter(adim);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--gold-fill);color:var(--gold-ink);font-weight:750}
 .rehber .rehber-adimlar h4{margin:0 0 4px}.rehber-adimlar p{margin:0;line-height:1.5}.rehber-adimlar a{display:inline-block;margin-top:6px}
 @media(max-width:1000px){.rehber-grid{grid-template-columns:1fr;gap:0}}
+
+.rehber-adim-dayanak{border-inline-start:3px solid var(--line);padding-inline-start:10px;margin-block:8px 0;font-size:.92rem;line-height:1.5}
+.rehber-adim-dayanak p{margin:4px 0 0}.rehber-adim-dayanak a{margin:0}

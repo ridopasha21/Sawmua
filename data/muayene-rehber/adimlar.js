@@ -29,9 +29,38 @@ export const HIZLI_KONULAR = {
 
 // Bilginin verildiği adımda, daha önce rehberde doğrulanmış hükme kısa atıf.
 export const ADIM_DAYANAKLARI = {
-  kesin: { 4: ['ex-gy', 'Gümrük Yönetmeliği m.415–417'] },
-  'dir-kapatma': { 1: ['ex-dir', 'DİR Tebliği (2006/12) m.37'], 2: ['ex-dir', 'DİR Tebliği (2006/12) m.38'], 3: ['ex-dir', 'DİR Tebliği (2006/12) m.36'] },
-  hir: { 4: ['ex-hir', 'Gümrük Kanunu m.141–143'] },
-  geri: { 1: ['ex-return', 'Gümrük Kanunu m.168'] },
-  'kap-farki': { 4: ['gy-kap', 'Gümrük Yönetmeliği m.239/1-a'], 5: ['gy-kap', 'Gümrük Yönetmeliği m.240/1'] },
+  kesin: {
+    4: ['ex-gy', 'Gümrük Yönetmeliği m.416–417',
+      'M.416’ya göre kara ve demir yolunda fiilî çıkış veya serbest bölgeye giriş, deniz ve havada ise yüklü taşıtın hareketi esas alınır. Özel teslimler ayrıca düzenlenir. Tescili çıkış teyidi yerine kullanma. Beyanname açık kaldıysa m.417’deki süreyi ve uzatma kaydını ayrıca kontrol et.'],
+  },
+  'dir-kapatma': {
+    0: ['ex-dir', 'DİR Tebliği (2006/12) m.38/2',
+      'Süresinde tescil, beyannamenin belge veya izin kapsamında değerlendirilmesini sağlar. Taahhüdün kapatılması için ihracatın fiilen gerçekleştiği de tespit edilmelidir.'],
+    1: ['ex-dir', 'DİR Tebliği (2006/12) m.37/1',
+      'Genel başvuru süresi belge veya izin bitiminden itibaren üç aydır. DİİB için Ek-3 ile yetkili bölge müdürlüğüne, Dİİ için Ek-4 ile ilgili gümrük idaresine başvurulur. Bu süre, belge kapsamında yeni beyan verme süresi değildir.'],
+    2: ['ex-dir', 'DİR Tebliği (2006/12) m.38/1',
+      'Belgeler süresinde verilmemiş veya eksikse yetkili birim firmaya bir aylık tamamlama süresi bildirir. Eksik giderilmezse dosya, m.45 de dikkate alınarak mevcut belgelerle sonuçlandırılır.'],
+    3: ['ex-dir', 'DİR Tebliği (2006/12) m.36',
+      'Kısmi iade, şartlı muafiyette gerçekleşen ihracata karşılık gelen kısım için değerlendirilir. Toplam verginin %90’ı aşılmaz. M.9 kapsamındaki indirimli teminatla yapılan ithalatta kısmi iade yapılmaz.'],
+    4: ['ex-dir', 'DİR Tebliği (2006/12) m.36/4',
+      'Kısmi iadeden sonra kalan teminatın iadesi, ihracat taahhüdünün kapatılmasından sonra değerlendirilir. Kısmi iade kaydı, kapatma kararının yerine geçmez.'],
+  },
+  hir: {
+    4: ['ex-hir', 'Gümrük Kanunu m.141–143',
+      'M.141 genel fark yöntemini düzenler. M.142’de bedelsiz tam muafiyet için garanti, kanuni yükümlülük veya imalat hatası nedeniyle bedelsiz tamir ispatlanır. Kusur ilk ithalatta zaten dikkate alınmışsa bu muafiyet uygulanmaz. Bedelli tamirde m.143 ve tamir masrafına ilişkin şartlar ayrıca incelenir.'],
+  },
+  geri: {
+    1: ['ex-return', 'Gümrük Kanunu m.168/1',
+      'Serbest dolaşımda ihraç edilen eşya, kural olarak üç yıl içinde geri dönüp yeniden serbest dolaşıma girerse ve beyan sahibi talep ederse ithalat vergisi muafiyeti değerlendirilir. Süreyi, önceki ihracat kaydını ve varsa uzatma dayanağını kontrol et.'],
+    2: ['ex-return', 'Gümrük Kanunu m.169',
+      'Muafiyette ihracat sırasındaki ayniyetin değişmemesi esastır. İade yazısı tek başına yeterli değildir. Seri numarası veya diğer ayırt edici kayıtlarla önceki ihracat kaydını karşılaştır ve varsa özel hâlleri ayrıca incele.'],
+  },
+  'kap-farki': {
+    4: ['gy-kap', 'Gümrük Yönetmeliği m.239/1-a',
+      'Ulusal transitte, varışta aynı cinsten serbest dolaşımda olmayan eşya eksikse varış idaresi hareket idaresine uyuşmazlık bildirir. Rejim hak sahibi, eksik yüklemeyi veya yanlış beyanı bildirimden itibaren 28 günde ispatlar. Yazılı başvuruyla 28 gün daha verilebilir. Aynı fıkranın (b) bendindeki özel ödeme yolu ayrıdır.'],
+    5: ['gy-kap', 'Gümrük Yönetmeliği m.240/1-a ve b',
+      'Fıkranın şartları karşılanıyorsa ve orijinal mühür sağlamsa varış idaresi işlemi sonlandırır ve hareket idaresine uyuşmazlığı, çözümü beklemeden bildirir. Bu, ibra değildir. Mühür sağlam değilse veya boşaltma/değiştirme kanısı oluşmuşsa (b) bendinin ve atıf yaptığı kanun hükmünün şartlarını ayrı değerlendir.'],
+    6: ['gy-kap', 'Gümrük Yönetmeliği m.239/2 ve m.240/2',
+      'Ortak transitte aynı cinsten fazla eşya için m.240/2, m.239/2’ye gönderme yapar. Fiilî miktarı ve eşyanın cinsini tutanakta ayır. Eşyanın Türkiye’de kalacağı ya da yurt dışına çıkacağı duruma göre ilgili bendi kontrol et.'],
+  },
 };
