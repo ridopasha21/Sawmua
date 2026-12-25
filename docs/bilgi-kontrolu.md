@@ -234,3 +234,7 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `denetmenlik` Ticaret Denetmenliği Yönetmeliği | – | |
 | `uzmanlik` Ticaret Uzmanlığı Yönetmeliği | – | |
 | `raportor` Hakem Heyeti Raportörlüğü Yönetmeliği | – | |
+| `istatprogram` Resmî İstatistik Programı Yönetmeliği | – | |
+| `afadmudahale` Afet Müdahale Hizmetleri Yönetmeliği | – | |
+| `trafikyon` Karayolları Trafik Yönetmeliği (seçilmiş maddeler) | – | |
+| `tbk` 6098 sayılı Türk Borçlar Kanunu (seçilmiş maddeler) | – | |

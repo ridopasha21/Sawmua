@@ -587,7 +587,8 @@
      "not": "İlandaki karşılığı: 1-MERKEZ / ŞUBE MÜDÜRÜ; Gümrükler Genel Müdürlüğü; Gümrükler Muhafaza Genel Müdürlüğü; Ticaret Araştırmaları ve Risk Değerlendirme Genel Müdürlüğü; 2-GÜMRÜK VE DIŞ TİCARET BÖLGE MÜDÜRLÜKLERİ / ŞUBE MÜDÜRÜ",
      "konular": [
       {
-       "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)"
+       "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)",
+       "ders": "istatprogram"
       },
       {
        "ad": "5429 Sayılı Türkiye İstatistik Kanunu",
@@ -1171,7 +1172,8 @@
        "ders": "sonkontrol"
       },
       {
-       "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)"
+       "ad": "2022-2026 Resmi İstatistik Programı (Dış Ticaret İstatistikleri Bölümü)",
+       "ders": "istatprogram"
       },
       {
        "ad": "5429 Sayılı Türkiye İstatistik Kanunu",
@@ -2686,7 +2688,8 @@
        "ders": "5607"
       },
       {
-       "ad": "6098 sayılı Türk Borçlar Kanunu"
+       "ad": "6098 sayılı Türk Borçlar Kanunu",
+       "ders": "tbk"
       },
       {
        "ad": "6100 sayılı Hukuk Muhakemeleri Kanunu"
@@ -3657,7 +3660,8 @@
        "ders": "6331"
       },
       {
-       "ad": "Karayolları Trafik Yönetmeliği"
+       "ad": "Karayolları Trafik Yönetmeliği",
+       "ders": "trafikyon"
       },
       {
        "ad": "Trafik İşaretleri Hakkında Yönetmelik",
@@ -3714,7 +3718,8 @@
        "ad": "Sivil Savunma ile İlgili Şahsi Mükellefiyet, Tahliye ve Seyrekleştirme, Planlama ve Diğer Hizmetler Tüzüğü"
       },
       {
-       "ad": "Afet ve Acil Durum Müdahale Hizmetleri Yönetmeliği"
+       "ad": "Afet ve Acil Durum Müdahale Hizmetleri Yönetmeliği",
+       "ders": "afadmudahale"
       },
       {
        "ad": "Afet ve Acil Durum Yönetim Merkezleri Yönetmeliği",

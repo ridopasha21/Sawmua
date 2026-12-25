@@ -1,0 +1,944 @@
+{
+ "id": "tbk",
+ "ad": "6098 sayılı Türk Borçlar Kanunu (seçilmiş maddeler)",
+ "kisa": "Borçlar Kanunu",
+ "belge": "1.5.6098",
+ "aciklama": "Sözleşmenin kurulması ve geçerliliği, haksız fiil, sebepsiz zenginleşme, temerrüt, zamanaşımı ve kefalet.",
+ "konular": [
+  {
+   "id": "sozlesme",
+   "ad": "Sözleşmenin kurulması ve geçerliliği",
+   "dk": 40,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "11",
+    "12",
+    "19",
+    "20",
+    "21",
+    "26",
+    "27",
+    "28",
+    "30",
+    "36",
+    "37",
+    "39",
+    "40",
+    "46",
+    "47"
+   ],
+   "amac": "Sözleşmenin nasıl kurulduğunu, ne zaman hükümsüz olduğunu ve irade bozukluğunun sonucunu bilmek.",
+   "anlatim": [
+    {
+     "b": "Sözleşme nasıl kurulur?",
+     "m": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "p": [
+      "Bir taraf önerir, öbürü kabul eder; iki irade birbirine uyunca sözleşme kurulur. İrade açık ya da örtülü açıklanabilir. Esaslı noktalarda anlaşmak yeterlidir, kalan noktayı uyuşmazlıkta hâkim tamamlar.",
+      "Süreli öneride süre bitene kadar bağlılık sürer. Yüz yüze ya da telefonda süresiz yapılan öneri hemen kabul edilmezse bağlayıcılığı biter."
+     ],
+     "ornek": "Telefonda “Bu fiyata alır mısın?” diye soran satıcı, alıcı “düşüneyim” derse önerisiyle bağlı kalmaz."
+    },
+    {
+     "b": "Şekil ve yorum",
+     "m": [
+      "12",
+      "19"
+     ],
+     "p": [
+      "Sözleşme kural olarak her biçimde yapılabilir. Kanun şekil öngörmüşse ona uyulmadan yapılan sözleşme kural olarak hüküm doğurmaz.",
+      "Yorumda kâğıttaki ada değil, tarafların gerçek ve ortak iradesine bakılır. Gerçek amacı gizleyen işlem muvazaalıdır."
+     ],
+     "dikkat": "Şekil kural değil istisnadır; varsa geçerlilik şartıdır."
+    },
+    {
+     "b": "Sözleşme özgürlüğü ve sınırı",
+     "m": [
+      "26",
+      "27",
+      "28"
+     ],
+     "p": [
+      "Taraflar içeriği kanunun sınırları içinde serbestçe belirler. Emredici hükme, ahlaka, kamu düzenine, kişilik haklarına aykırı ya da konusu imkânsız sözleşme kesin hükümsüzdür.",
+      "Karşı tarafın zor durumundan yararlanılarak açık oransızlık yaratılmışsa zarar gören sözleşmeden dönebilir ya da oransızlığın giderilmesini isteyebilir."
+     ],
+     "ornek": "Kaçak eşyanın taşınması için yapılan ücret anlaşması kanuna aykırı olduğundan kesin hükümsüzdür."
+    },
+    {
+     "b": "Yanılma, aldatma, korkutma",
+     "m": [
+      "30",
+      "36",
+      "37",
+      "39"
+     ],
+     "p": [
+      "Yanılmanın sonuç doğurması için esaslı olması gerekir. Aldatmada bu aranmaz. Korkutma üçüncü kişiden de gelebilir.",
+      "Taraf bir yıl içinde sözleşmeyle bağlı olmadığını bildirmezse onamış sayılır. Aldatma ve korkutmada tazminat hakkı yine de sürer."
+     ],
+     "ornek": "Aldatıldığını 1 Mart 2026'da öğrenen kişi, bağlı olmadığını bir yıl içinde bildirmelidir."
+    },
+    {
+     "b": "Temsil",
+     "m": [
+      "40",
+      "46",
+      "47"
+     ],
+     "p": [
+      "Yetkili temsilcinin yaptığı işlemin sonucu doğrudan temsil olunana aittir. Yetki yoksa işlem askıdadır; temsil olunan onarsa bağlanır.",
+      "Onamazsa karşı tarafın zararı yetkisiz temsilciden istenebilir. Karşı taraf yetkisizliği biliyorsa isteyemez."
+     ]
+    },
+    {
+     "b": "Genel işlem koşulları",
+     "m": [
+      "20",
+      "21"
+     ],
+     "p": [
+      "Çok sayıda sözleşmede kullanılmak üzere tek tarafın önceden hazırladığı hükümlerdir. Karşı tarafın aleyhine olan koşul, açıkça bildirilmiş, öğrenme imkânı verilmiş ve kabul edilmişse sözleşmeye girer; değilse yazılmamış sayılır."
+     ]
+    }
+   ],
+   "temel": [
+    "Sözleşme, karşılıklı ve birbirine uygun irade açıklamasıyla kurulur.",
+    "Kural şekil serbestisidir; kanun şekil öngörmüşse o şekil geçerlilik şartıdır.",
+    "Yetkili temsilcinin işlemi doğrudan temsil olunanı bağlar."
+   ],
+   "sinav": [
+    "Esaslı noktalarda uyuşma yeterlidir (m.2).",
+    "Emredici hükme, ahlaka, kamu düzenine, kişilik haklarına aykırı ya da konusu imkânsız sözleşme kesin hükümsüzdür (m.27).",
+    "Yanılma ve aldatmada süre öğrenmeden, korkutmada etkinin kalkmasından başlayarak bir yıldır (m.39).",
+    "Aşırı yararlanmada bir yıl ve her hâlde beş yıl vardır (m.28).",
+    "Aldatmada yanılmanın esaslı olması aranmaz (m.36).",
+    "Yetkisiz temsilcinin işlemi, onanırsa temsil olunanı bağlar (m.46).",
+    "Açıkça bildirilmeyen aleyhe genel işlem koşulu yazılmamış sayılır (m.21)."
+   ],
+   "analiz": [
+    {
+     "m": "27",
+     "p": "Bir hükmün geçersizliği kural olarak sözleşmenin tamamını düşürmez. Tamamı ancak o hüküm olmadan sözleşmenin yapılmayacağı açıksa düşer."
+    },
+    {
+     "m": "39",
+     "p": "İrade bozukluğunda sözleşme bir yıl askıda gibidir: taraf susarsa sözleşmeyi onamış sayılır."
+    },
+    {
+     "m": "19",
+     "p": "Sözleşmenin adı değil, tarafların gerçek ve ortak iradesi esas alınır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "İrade bozukluğu",
+     "basliklar": [
+      "Hâl",
+      "Özelliği",
+      "Sürenin başlangıcı"
+     ],
+     "satirlar": [
+      [
+       "Yanılma",
+       "Esaslı olmalı",
+       "Öğrenme"
+      ],
+      [
+       "Aldatma",
+       "Yanılma esaslı olmasa da olur",
+       "Öğrenme"
+      ],
+      [
+       "Korkutma",
+       "Üçüncü kişi de korkutabilir",
+       "Etkinin kalkması"
+      ]
+     ]
+    },
+    {
+     "ad": "Kesin hükümsüzlük ile irade bozukluğu",
+     "basliklar": [
+      "Ölçüt",
+      "Kesin hükümsüzlük",
+      "İrade bozukluğu"
+     ],
+     "satirlar": [
+      [
+       "Neden",
+       "Hukuka, ahlaka aykırılık, imkânsızlık",
+       "Yanılma, aldatma, korkutma"
+      ],
+      [
+       "Süreyle düzelir mi?",
+       "Kanunda süre yoktur",
+       "Bir yıl susulursa onanmış sayılır"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "1",
+     "f": "",
+     "alinti": "karşılıklı ve birbirine uygun olarak açıklamalarıyla kurulur",
+     "anlam": "Kuruluş."
+    },
+    {
+     "m": "12",
+     "f": "",
+     "alinti": "hiçbir şekle bağlı değildir",
+     "anlam": "Şekil serbestisi."
+    },
+    {
+     "m": "27",
+     "f": "",
+     "alinti": "kesin olarak hükümsüzdür",
+     "anlam": "Kesin hükümsüzlük."
+    },
+    {
+     "m": "39",
+     "f": "",
+     "alinti": "sözleşmeyi onamış sayılır",
+     "anlam": "Bir yıl susma."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tbk-sozlesme-k1",
+     "deste": "kavram",
+     "on": "Sözleşme ne ile kurulur?",
+     "arka": "Karşılıklı ve uygun irade açıklamasıyla",
+     "m": "1"
+    },
+    {
+     "id": "tbk-sozlesme-k2",
+     "deste": "sure",
+     "on": "Yanılmada sözleşmeyle bağlı olmadığını bildirme süresi nedir?",
+     "arka": "Öğrenmeden başlayarak bir yıl",
+     "m": "39"
+    },
+    {
+     "id": "tbk-sozlesme-k3",
+     "deste": "sure",
+     "on": "Aşırı yararlanmada en uzun süre nedir?",
+     "arka": "Sözleşmeden başlayarak beş yıl",
+     "m": "28"
+    },
+    {
+     "id": "tbk-sozlesme-k4",
+     "deste": "kavram",
+     "on": "Konusu imkânsız sözleşmenin sonucu nedir?",
+     "arka": "Kesin hükümsüzlük",
+     "m": "27"
+    },
+    {
+     "id": "tbk-sozlesme-k5",
+     "deste": "kavram",
+     "on": "Yetkisiz temsilcinin işlemi ne zaman bağlar?",
+     "arka": "Temsil olunan onarsa",
+     "m": "46"
+    },
+    {
+     "id": "tbk-sozlesme-k6",
+     "deste": "kavram",
+     "on": "Sözleşme yorumunda ne esas alınır?",
+     "arka": "Gerçek ve ortak irade",
+     "m": "19"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Sözleşme geçerli mi?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Emredici kurala, ahlaka aykırı ya da konusu imkânsız mı?",
+      "secenek": [
+       [
+        "Evet",
+        "b"
+       ],
+       [
+        "Hayır",
+        "c"
+       ]
+      ]
+     },
+     "b": {
+      "sonuc": "Kesin hükümsüzdür.",
+      "m": "27"
+     },
+     "c": {
+      "soru": "Kanunun öngördüğü şekle uyuldu mu?",
+      "secenek": [
+       [
+        "Hayır",
+        "d"
+       ],
+       [
+        "Evet ya da şekil gerekmiyor",
+        "e"
+       ]
+      ]
+     },
+     "d": {
+      "sonuc": "Sözleşme hüküm doğurmaz.",
+      "m": "12"
+     },
+     "e": {
+      "soru": "Yanılma, aldatma ya da korkutma var mı?",
+      "secenek": [
+       [
+        "Evet",
+        "f"
+       ],
+       [
+        "Hayır",
+        "g"
+       ]
+      ]
+     },
+     "f": {
+      "sonuc": "Taraf bir yıl içinde bağlı olmadığını bildirebilir.",
+      "m": "39"
+     },
+     "g": {
+      "sonuc": "Sözleşme bağlayıcıdır.",
+      "m": "1"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Öğrendin mi, bir yılın var."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Yetkisiz işlem onay bekler."
+    }
+   ],
+   "tuzak": [
+    "Aldatmada esaslı yanılma aranır sanılır; aranmaz.",
+    "İkinci derecedeki noktada anlaşmamak sözleşmenin kurulmasını engellemez.",
+    "Şekil eksikliği yalnız ispat sorunu değildir; kural olarak geçersizlik doğurur."
+   ]
+  },
+  {
+   "id": "sorumluluk",
+   "ad": "Haksız fiil ve sebepsiz zenginleşme",
+   "dk": 35,
+   "maddeler": [
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "58",
+    "66",
+    "72",
+    "73",
+    "77",
+    "78",
+    "82"
+   ],
+   "amac": "Sözleşme dışı sorumluluğun şartlarını, indirim nedenlerini ve sürelerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Haksız fiil",
+     "m": [
+      "49",
+      "50"
+     ],
+     "p": [
+      "Kusurlu ve hukuka aykırı davranışıyla zarar veren, zararı giderir. Zararı ve kusuru zarar gören ispat eder. Zararın tutarı tam ispat edilemezse hâkim hakkaniyete göre belirler."
+     ],
+     "dikkat": "Haksız fiilde ispat yükü zarar görendedir."
+    },
+    {
+     "b": "Tazminatın belirlenmesi",
+     "m": [
+      "51",
+      "52",
+      "53",
+      "54",
+      "58"
+     ],
+     "p": [
+      "Hâkim durumun gereğine ve özellikle kusurun ağırlığına bakar. Zarar görenin rızası ya da zararı artırması indirim, hatta kaldırma nedeni olabilir.",
+      "Bedensel zararda tedavi gideri, kazanç kaybı ve ekonomik geleceğin sarsılması; ölümde cenaze gideri ve destekten yoksun kalma istenebilir. Kişilik hakkı zedelenen manevi tazminat isteyebilir."
+     ],
+     "ornek": "100.000 liralık zararda zarar görenin yüzde 30 kusuru varsa hâkim tazminatı indirebilir; oranında indirirse 70.000 lira kalır."
+    },
+    {
+     "b": "Adam çalıştıranın sorumluluğu",
+     "m": [
+      "66"
+     ],
+     "p": [
+      "Çalışan iş sırasında başkasına zarar verirse çalıştıran sorumludur. Seçme, talimat, gözetim ve denetimde gerekli özeni gösterdiğini ispat ederse kurtulur.",
+      "Ödediği tazminatı, çalışanın bizzat sorumlu olduğu ölçüde ondan isteyebilir."
+     ]
+    },
+    {
+     "b": "Süreler",
+     "m": [
+      "72",
+      "73"
+     ],
+     "p": [
+      "Tazminat istemi, zararı ve sorumluyu öğrenmeden başlayarak iki yılda, her hâlde fiilden başlayarak on yılda zamanaşımına uğrar. Fiil daha uzun ceza zamanaşımı olan bir suçsa o süre uygulanır.",
+      "Rücu isteminde de iki ve on yıl vardır; süre tazminatın tamamının ödenmesine bağlıdır."
+     ],
+     "ornek": "Zarar 2020'de olmuş, sorumlu 2025'te öğrenilmişse iki yıl 2027'de dolar. On yıllık sınır 2030'dur; önce dolan süre esas alınır."
+    },
+    {
+     "b": "Sebepsiz zenginleşme",
+     "m": [
+      "77",
+      "78",
+      "82"
+     ],
+     "p": [
+      "Haklı bir neden olmadan başkasının malvarlığından zenginleşen geri verir. Borçlu olmadığını bilmeden ödeyen, kendisini borçlu sandığını ispat ederek geri ister.",
+      "Zamanaşımına uğramış borcun ya da ahlaki ödevin yerine getirilmesi geri istenemez."
+     ],
+     "ornek": "Aynı faturayı yanlışlıkla iki kez ödeyen kişi ikinci ödemeyi geri isteyebilir."
+    }
+   ],
+   "temel": [
+    "Haksız fiilde kusur, hukuka aykırılık, zarar ve aradaki bağ aranır.",
+    "İspat yükü zarar görendedir.",
+    "Haklı neden olmadan zenginleşen, zenginleşmeyi geri verir."
+   ],
+   "sinav": [
+    "Zararı ve kusuru zarar gören ispat eder (m.50).",
+    "Zarar görenin rızası ya da kusuru tazminatı indirebilir, tamamen de kaldırabilir (m.52).",
+    "Adam çalıştıran, gerekli özeni gösterdiğini ispat ederse sorumlu olmaz (m.66).",
+    "Haksız fiilde ve sebepsiz zenginleşmede süre iki yıl, en çok on yıldır (m.72, m.82).",
+    "Fiil suçsa ve ceza kanunu daha uzun süre öngörmüşse o süre uygulanır (m.72).",
+    "Zamanaşımına uğramış borcu ödeyen, verdiğini geri isteyemez (m.78)."
+   ],
+   "analiz": [
+    {
+     "m": "66",
+     "p": "Adam çalıştıranın sorumluluğu kendi kusuruna değil, çalıştırma ilişkisine dayanır. Kurtuluş yolu özenini ispat etmektir."
+    },
+    {
+     "m": "78",
+     "p": "Zamanaşımı borcu yok etmez, yalnız istenmesini engeller. Bu yüzden yapılan ödeme sebepsiz değildir."
+    },
+    {
+     "m": "51",
+     "p": "Hâkim tazminatı belirlerken durumun gereğine ve özellikle kusurun ağırlığına bakar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Haksız fiil ve sebepsiz zenginleşme",
+     "basliklar": [
+      "Ölçüt",
+      "Haksız fiil",
+      "Sebepsiz zenginleşme"
+     ],
+     "satirlar": [
+      [
+       "Dayanak",
+       "Kusurlu, hukuka aykırı fiil",
+       "Haklı neden olmadan malvarlığı artışı"
+      ],
+      [
+       "Amaç",
+       "Zararı gidermek",
+       "Zenginleşmeyi geri vermek"
+      ],
+      [
+       "Kısa süre",
+       "İki yıl",
+       "İki yıl"
+      ],
+      [
+       "Uzun süre",
+       "Fiilden on yıl",
+       "Zenginleşmeden on yıl"
+      ]
+     ]
+    },
+    {
+     "ad": "Bedensel zarar kalemleri",
+     "basliklar": [
+      "Kalem",
+      "Örnek"
+     ],
+     "satirlar": [
+      [
+       "Tedavi gideri",
+       "Hastane ve ilaç"
+      ],
+      [
+       "Kazanç kaybı",
+       "Çalışılamayan günler"
+      ],
+      [
+       "Çalışma gücü kaybı",
+       "Kalıcı sakatlık"
+      ],
+      [
+       "Ekonomik geleceğin sarsılması",
+       "Meslekte ilerleyememe"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "49",
+     "f": "",
+     "alinti": "Kusurlu ve hukuka aykırı bir fiille başkasına zarar veren",
+     "anlam": "Temel kural."
+    },
+    {
+     "m": "50",
+     "f": "",
+     "alinti": "zararını ve zarar verenin kusurunu ispat yükü altındadır",
+     "anlam": "İspat."
+    },
+    {
+     "m": "72",
+     "f": "",
+     "alinti": "tarihten başlayarak iki yılın",
+     "anlam": "Kısa süre."
+    },
+    {
+     "m": "78",
+     "f": "",
+     "alinti": "Zamanaşımına uğramış bir borcun ifasından",
+     "anlam": "Geri istenemez."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tbk-sorumluluk-k1",
+     "deste": "sure",
+     "on": "Haksız fiilde tazminat istemi kaç yılda zamanaşımına uğrar?",
+     "arka": "Öğrenmeden iki, fiilden on yıl",
+     "m": "72"
+    },
+    {
+     "id": "tbk-sorumluluk-k2",
+     "deste": "kavram",
+     "on": "Kusuru kim ispat eder?",
+     "arka": "Zarar gören",
+     "m": "50"
+    },
+    {
+     "id": "tbk-sorumluluk-k3",
+     "deste": "kavram",
+     "on": "Zarar görenin rızası neye yol açabilir?",
+     "arka": "Tazminatın inmesine ya da kalkmasına",
+     "m": "52"
+    },
+    {
+     "id": "tbk-sorumluluk-k4",
+     "deste": "kavram",
+     "on": "Adam çalıştıran nasıl kurtulur?",
+     "arka": "Gerekli özeni gösterdiğini ispat ederek",
+     "m": "66"
+    },
+    {
+     "id": "tbk-sorumluluk-k5",
+     "deste": "sure",
+     "on": "Sebepsiz zenginleşmede süre nedir?",
+     "arka": "Öğrenmeden iki, zenginleşmeden on yıl",
+     "m": "82"
+    },
+    {
+     "id": "tbk-sorumluluk-k6",
+     "deste": "kavram",
+     "on": "Zamanaşımına uğramış borcu ödeyen geri isteyebilir mi?",
+     "arka": "İsteyemez",
+     "m": "78"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Tazminata giden yol",
+    "adimlar": [
+     {
+      "ad": "Fiil",
+      "ayrinti": "Hukuka aykırı davranış"
+     },
+     {
+      "ad": "Kusur",
+      "ayrinti": "Zarar gören ispat eder"
+     },
+     {
+      "ad": "Zarar",
+      "ayrinti": "Maddi ya da manevi"
+     },
+     {
+      "ad": "İndirim",
+      "ayrinti": "Rıza veya ortak kusur"
+     },
+     {
+      "ad": "Karar",
+      "ayrinti": "Hâkim kapsamı belirler"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "İki yıl öğrenince, on yıl her hâlde."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Zamanaşımı istemeyi keser, borcu silmez."
+    }
+   ],
+   "tuzak": [
+    "Kusursuzluğunu zarar verenin ispat ettiği hâl, borca aykırılıktır; haksız fiilde ispat zarar görendedir.",
+    "Zarar görenin kusuru yalnız indirim değil, bütünüyle kaldırma nedeni de olabilir.",
+    "Suç oluşturan fiilde yalnız iki yıla bakılmaz."
+   ]
+  },
+  {
+   "id": "borc",
+   "ad": "Borcun ifası, zamanaşımı ve kefalet",
+   "dk": 45,
+   "maddeler": [
+    "90",
+    "112",
+    "117",
+    "118",
+    "125",
+    "131",
+    "136",
+    "139",
+    "146",
+    "147",
+    "149",
+    "153",
+    "154",
+    "156",
+    "160",
+    "161",
+    "163",
+    "180",
+    "182",
+    "184",
+    "583",
+    "584",
+    "585",
+    "586",
+    "589",
+    "598"
+   ],
+   "amac": "Temerrüdü, zamanaşımının durması ile kesilmesini ve kefaletin şeklini bilmek.",
+   "anlatim": [
+    {
+     "b": "Muacceliyet ve temerrüt",
+     "m": [
+      "90",
+      "117",
+      "118"
+     ],
+     "p": [
+      "Zaman kararlaştırılmamışsa borç doğduğu anda istenebilir olur. Borçlu ihtarla temerrüde düşer; ödeme günü birlikte belirlenmişse ihtara gerek kalmaz.",
+      "Temerrütteki borçlu, kusursuzluğunu ispat etmedikçe gecikme zararını öder."
+     ],
+     "ornek": "“10 Ocak'ta ödenecek” yazan sözleşmede borçlu 10 Ocak geçince ihtarsız temerrüde düşer."
+    },
+    {
+     "b": "Borca aykırılık",
+     "m": [
+      "112",
+      "125",
+      "180",
+      "182"
+     ],
+     "p": [
+      "Borç gereği gibi yerine getirilmezse borçlu zararı öder; kurtulmak için kusursuzluğunu kendisi ispat eder. Karşılıklı borç yükleyen sözleşmede alacaklı ifa ve gecikme tazminatı isteyebilir, ya da ifadan vazgeçip zararını isteyebilir veya sözleşmeden dönebilir.",
+      "Ceza koşulu zarar olmasa da istenir. Aşırı cezayı hâkim kendiliğinden indirir."
+     ],
+     "dikkat": "İspat yükü haksız fiildekinin tersidir."
+    },
+    {
+     "b": "Borcun sona ermesi",
+     "m": [
+      "131",
+      "136",
+      "139"
+     ],
+     "p": [
+      "Asıl borç bitince rehin, kefalet, faiz ve ceza koşulu da kural olarak sona erer. İfa, borçlunun sorumlu olmadığı bir nedenle imkânsızlaşırsa borç biter.",
+      "İki tarafın birbirine muaccel para borcu varsa her biri takas edebilir."
+     ]
+    },
+    {
+     "b": "Zamanaşımı",
+     "m": [
+      "146",
+      "147",
+      "149",
+      "153",
+      "154",
+      "156",
+      "160",
+      "161"
+     ],
+     "p": [
+      "Genel süre on yıldır; kira, faiz ve ücret gibi dönemsel edimlerde beş yıldır. Süre alacağın muaccel olmasıyla başlar.",
+      "Evlilik ve velayet gibi hâllerde durur, sonra kaldığı yerden işler. İkrar, kısmi ödeme, dava ve takiple kesilir ve baştan başlar. Zamanaşımından önceden vazgeçilemez; ileri sürülmezse hâkim dikkate almaz."
+     ],
+     "ornek": "Beş yıllık kira alacağında üç yıl geçmişken borçlu kısmi ödeme yaparsa süre yeniden beş yıl olarak başlar."
+    },
+    {
+     "b": "Kefaletin şekli",
+     "m": [
+      "583",
+      "584"
+     ],
+     "p": [
+      "Kefalet yazılı yapılır. Kefil sorumlu olacağı azami miktarı, tarihi ve müteselsil kefilse bunu kendi el yazısıyla yazar.",
+      "Evli kişi kural olarak eşinin yazılı rızasıyla kefil olabilir. Ticaret siciline kayıtlı işletme sahibinin işletmesi için ve şirket ortağı ya da yöneticisinin şirketi için verdiği kefalette rıza aranmaz."
+     ]
+    },
+    {
+     "b": "Kefilin takibi",
+     "m": [
+      "585",
+      "586",
+      "589",
+      "598"
+     ],
+     "p": [
+      "Adi kefalette önce borçluya gidilir; aciz belgesi, iflas gibi hâllerde doğrudan kefile başvurulur. Müteselsil kefalette borçlu gecikmiş ve ihtar sonuçsuz kalmışsa ya da açıkça ödeme güçsüzlüğü içindeyse kefil doğrudan takip edilebilir.",
+      "Kefil yazılı azami miktarla sınırlı sorumludur. Asıl borç bitince kefalet de biter."
+     ]
+    }
+   ],
+   "temel": [
+    "Borçlu, muaccel borçta alacaklının ihtarıyla temerrüde düşer.",
+    "Genel zamanaşımı on yıldır.",
+    "Kefalet yazılı yapılır; miktar ve tarih kefilin el yazısıyla yazılır."
+   ],
+   "sinav": [
+    "Gün birlikte belirlenmişse ihtar gerekmez, günün geçmesi yeterlidir (m.117).",
+    "Kira, anapara faizi ve ücret gibi dönemsel edimlerde zamanaşımı beş yıldır (m.147).",
+    "Hâkim zamanaşımını kendiliğinden göz önüne alamaz (m.161).",
+    "Borcu ikrar, kısmi ödeme, dava ve icra takibi zamanaşımını keser (m.154).",
+    "Kesilince yeni süre işler; borç senetle ikrar edilmiş ya da karara bağlanmışsa yeni süre on yıldır (m.156).",
+    "Gerçek kişinin kefaleti on yılda kendiliğinden kalkar (m.598).",
+    "Hâkim aşırı ceza koşulunu kendiliğinden indirir (m.182).",
+    "Alacağın devri yazılı yapılmalıdır (m.184)."
+   ],
+   "analiz": [
+    {
+     "m": "112",
+     "p": "Borca aykırılıkta kusursuzluğunu borçlu ispat eder. Bu, haksız fiildeki ispat yükünün tersidir."
+    },
+    {
+     "m": "153",
+     "p": "Durmada geçmiş süre korunur ve kaldığı yerden işler. Kesilmede ise süre baştan başlar."
+    },
+    {
+     "m": "584",
+     "p": "Eşin rızası sözleşmeden sonra verilirse geçerlilik sağlamaz; önce ya da en geç kurulma anında verilir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Durma ve kesilme",
+     "basliklar": [
+      "Ölçüt",
+      "Durma",
+      "Kesilme"
+     ],
+     "satirlar": [
+      [
+       "Geçmiş süre",
+       "Korunur",
+       "Yanar"
+      ],
+      [
+       "Sonra",
+       "Kaldığı yerden işler",
+       "Yeni süre başlar"
+      ],
+      [
+       "Örnek",
+       "Eşler arasında evlilik süresi",
+       "İkrar, kısmi ödeme, dava, icra takibi"
+      ]
+     ]
+    },
+    {
+     "ad": "Adi ve müteselsil kefalet",
+     "basliklar": [
+      "Ölçüt",
+      "Adi kefalet",
+      "Müteselsil kefalet"
+     ],
+     "satirlar": [
+      [
+       "İlk başvuru",
+       "Borçluya",
+       "Şartları varsa doğrudan kefile"
+      ],
+      [
+       "Aranan",
+       "Aciz belgesi, iflas gibi hâller",
+       "Gecikme ve sonuçsuz ihtar ya da açık ödeme güçsüzlüğü"
+      ],
+      [
+       "El yazısı",
+       "Miktar ve tarih",
+       "Miktar, tarih ve müteselsil ibaresi"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "117",
+     "f": "",
+     "alinti": "alacaklının ihtarıyla temerrüde düşer",
+     "anlam": "Temerrüt."
+    },
+    {
+     "m": "146",
+     "f": "",
+     "alinti": "her alacak on yıllık zamanaşımına tabidir",
+     "anlam": "Genel süre."
+    },
+    {
+     "m": "161",
+     "f": "",
+     "alinti": "hâkim bunu kendiliğinden göz önüne alamaz",
+     "anlam": "İleri sürme."
+    },
+    {
+     "m": "583",
+     "f": "",
+     "alinti": "kendi el yazısıyla belirtmesi şarttır",
+     "anlam": "Kefalet şekli."
+    },
+    {
+     "m": "598",
+     "f": "",
+     "alinti": "on yılın geçmesiyle kendiliğinden ortadan kalkar",
+     "anlam": "Kefalet süresi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "tbk-borc-k1",
+     "deste": "sure",
+     "on": "Genel zamanaşımı kaç yıldır?",
+     "arka": "On yıl",
+     "m": "146"
+    },
+    {
+     "id": "tbk-borc-k2",
+     "deste": "sure",
+     "on": "Kira alacağı kaç yılda zamanaşımına uğrar?",
+     "arka": "Beş yıl",
+     "m": "147"
+    },
+    {
+     "id": "tbk-borc-k3",
+     "deste": "kavram",
+     "on": "Kısmi ödeme zamanaşımını ne yapar?",
+     "arka": "Keser",
+     "m": "154"
+    },
+    {
+     "id": "tbk-borc-k4",
+     "deste": "kavram",
+     "on": "Hâkim zamanaşımını kendiliğinden dikkate alır mı?",
+     "arka": "Almaz",
+     "m": "161"
+    },
+    {
+     "id": "tbk-borc-k5",
+     "deste": "kavram",
+     "on": "Kefil hangi bilgileri el yazısıyla yazar?",
+     "arka": "Azami miktar, tarih, varsa müteselsil kefil olduğu",
+     "m": "583"
+    },
+    {
+     "id": "tbk-borc-k6",
+     "deste": "sure",
+     "on": "Gerçek kişinin kefaleti kaç yılda kalkar?",
+     "arka": "On yıl",
+     "m": "598"
+    },
+    {
+     "id": "tbk-borc-k7",
+     "deste": "kavram",
+     "on": "Alacağın devri hangi şekilde yapılır?",
+     "arka": "Yazılı",
+     "m": "184"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Zamanaşımı",
+    "gruplar": [
+     {
+      "ad": "Durur",
+      "ogeler": [
+       {
+        "ad": "Evlilik",
+        "ayrinti": "Eşlerin birbirinden alacağı (m.153)."
+       },
+       {
+        "ad": "Velayet",
+        "ayrinti": "Çocuğun ana ve babadan alacağı (m.153)."
+       }
+      ]
+     },
+     {
+      "ad": "Kesilir",
+      "ogeler": [
+       {
+        "ad": "İkrar",
+        "ayrinti": "Faiz ya da kısmi ödeme, rehin, kefil (m.154)."
+       },
+       {
+        "ad": "Başvuru",
+        "ayrinti": "Dava, icra takibi, iflas masası (m.154)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Durursa kaldığı yerden, kesilirse baştan."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Genel on, dönemsel beş."
+    }
+   ],
+   "tuzak": [
+    "Kısmi ödeme süreyi durdurmaz, keser.",
+    "Kefalette yalnız imza yetmez; miktar ve tarih el yazısıyla yazılır.",
+    "Borçlu zarar olmadığını söyleyerek ceza koşulundan kurtulamaz."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,542 @@
+{
+ "id": "afadmudahale",
+ "ad": "Afet ve Acil Durum Müdahale Hizmetleri Yönetmeliği",
+ "kisa": "Afet Müdahale Hizmetleri",
+ "belge": "21.5.10809",
+ "aciklama": "Türkiye Afet Müdahale Planı, il ve ilçe planları, kurullar, afet hâli ve Ticaret Bakanlığının gümrükle ilgili görevi.",
+ "konular": [
+  {
+   "id": "plan",
+   "ad": "Müdahale planları ve kurullar",
+   "dk": 35,
+   "maddeler": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "11",
+    "13",
+    "14",
+    "18",
+    "20",
+    "22",
+    "23"
+   ],
+   "amac": "TAMP'tan ilçe planına kadar planları, onay makamlarını ve kurulları bilmek.",
+   "anlatim": [
+    {
+     "b": "Temel kavramlar",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Afet, toplumun baş etme kapasitesinin yetmediği doğa, teknoloji ya da insan kaynaklı olaydır. Acil durum ise hayatı durduran veya kesintiye uğratan ve acil müdahale isteyen olaydır.",
+      "Müdahale can ve mal kurtarma, sağlık, yiyecek, barınma ve güvenlik hizmetlerini anlatır. Ön iyileştirme olaydan sonraki kısa dönem çalışmalarıdır."
+     ],
+     "dikkat": "“Başkanlık” AFAD, “Bakanlık” İçişleri Bakanlığıdır."
+    },
+    {
+     "b": "TAMP ve afet grupları",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Türkiye Afet Müdahale Planı görev alacak grupları ve koordinasyon birimlerini belirler. Çalışma dört servise ayrılır; servislerin altında barınma, nakliye, yangın gibi afet grupları bulunur.",
+      "Grubun koordinasyonundan ana çözüm ortağı sorumludur. Destek çözüm ortakları onun koordinasyonunda çalışır."
+     ]
+    },
+    {
+     "b": "İl ve ilçe planları",
+     "m": [
+      "8",
+      "9"
+     ],
+     "p": [
+      "İl afet müdahale planı TAMP'a uygun hazırlanır ve valinin onayıyla yürürlüğe girer. İlçe planı il planıyla uyumlu olur; kaymakam bunu valinin onayına sunar.",
+      "Yerel düzey afet grubu planları, il afet ve acil durum koordinasyon kurulunun kararıyla yürürlüğe girer."
+     ],
+     "dikkat": "İlçe planında son imza kaymakamın değil, valinindir."
+    },
+    {
+     "b": "Planların güncellenmesi",
+     "m": [
+      "11"
+     ],
+     "p": [
+      "Değişiklik olduğunda plan aynı usulle güncellenir. Ulusal düzey afet grubu planları 30 Haziran'a, il, ilçe ve yerel düzey afet grubu planları 31 Aralık'a kadar her yıl onaylanır."
+     ],
+     "ornek": "Bir il afet müdahale planının yıllık onayı kasım ayında yapılmışsa süresindedir. Ulusal düzey afet grubu planı için aynı tarih geçtir."
+    },
+    {
+     "b": "Koordinasyon kurulları",
+     "m": [
+      "22",
+      "23"
+     ],
+     "p": [
+      "İl kuruluna vali, ilçe kuruluna kaymakam başkanlık eder. İl kurulu yılda en az iki kez, ilçe kurulu yılda iki kez toplanır.",
+      "Afet olduğunda il kurulu çağrı ve talimat beklemeden il yönetim merkezinde toplanır. İl kurulunun sekretaryasını il afet ve acil durum müdürlüğü yapar."
+     ]
+    }
+   ],
+   "temel": [
+    "TAMP en üst plandır; Cumhurbaşkanı Kararıyla yürürlüğe girer.",
+    "Her hizmeti bir afet grubu yürütür; grubun ana ve destek çözüm ortakları vardır.",
+    "İl planını vali onaylar, ilçe planı da valinin onayına sunulur."
+   ],
+   "sinav": [
+    "Yönetmelikte “Başkanlık” AFAD Başkanlığı, “Bakanlık” İçişleri Bakanlığıdır (m.4).",
+    "TAMP'ta dört servis vardır: operasyon, bilgi planlama, lojistik ve bakım, finans ve idari işler (m.6).",
+    "Ulusal düzey afet grubu planları 30 Haziran'a, il, ilçe ve yerel düzey planlar 31 Aralık'a kadar onaylanır (m.11).",
+    "İl kurulu vali başkanlığında yılda en az iki kez toplanır; afette çağrı beklemez (m.22).",
+    "İlçe kurulunun başkanı kaymakamdır; sekretaryasını ilçe yazı işleri müdürü yürütür (m.23).",
+    "Müdahale çalışmalarının ve kullanılan kaynakların kaydı tutulur (m.18)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Acil durum ile afet aynı şey değildir. Afette etkilenen toplumun baş etme kapasitesi yetmez; acil durumda ise hayat kesintiye uğrar ve acil müdahale gerekir."
+    },
+    {
+     "m": "5",
+     "p": "Plan en iyi ihtimale göre değil, yaşanabilecek en kötü şartlara göre yapılır."
+    },
+    {
+     "m": "22",
+     "p": "Kurulun afette talimat beklememesi, haberleşme kesildiğinde de yönetimin başlamasını sağlar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim onaylar?",
+     "basliklar": [
+      "Plan",
+      "Onay"
+     ],
+     "satirlar": [
+      [
+       "TAMP",
+       "Cumhurbaşkanı Kararı"
+      ],
+      [
+       "Ulusal düzey afet grubu planı",
+       "İlgili bakan ya da en üst yönetici"
+      ],
+      [
+       "İl afet müdahale planı",
+       "Vali"
+      ],
+      [
+       "İlçe afet müdahale planı",
+       "Vali"
+      ],
+      [
+       "Yerel düzey afet grubu planı",
+       "İl afet ve acil durum koordinasyon kurulu kararı"
+      ]
+     ]
+    },
+    {
+     "ad": "Afet ve acil durum",
+     "basliklar": [
+      "Ölçüt",
+      "Afet",
+      "Acil durum"
+     ],
+     "satirlar": [
+      [
+       "Etki",
+       "Fiziksel, ekonomik, sosyal kayıp",
+       "Hayatın durması veya kesilmesi"
+      ],
+      [
+       "Ayırıcı özellik",
+       "Baş etme kapasitesi yetmez",
+       "Acil müdahale gerekir"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "Cumhurbaşkanı Kararıyla yürürlüğe girer ve Resmî Gazete’de yayımlanır",
+     "anlam": "TAMP."
+    },
+    {
+     "m": "11",
+     "f": "1",
+     "alinti": "her yıl 30 Haziran tarihine kadar",
+     "anlam": "Ulusal düzey afet grubu planları."
+    },
+    {
+     "m": "22",
+     "f": "1",
+     "alinti": "yılda en az iki kez toplanır",
+     "anlam": "İl kurulu."
+    },
+    {
+     "m": "28",
+     "f": "1",
+     "alinti": "İl ve ilçe afet müdahale planını onaylamaktan",
+     "anlam": "Vali."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "afadmudahale-plan-k1",
+     "deste": "kavram",
+     "on": "TAMP ne demektir?",
+     "arka": "Türkiye Afet Müdahale Planı",
+     "m": "6"
+    },
+    {
+     "id": "afadmudahale-plan-k2",
+     "deste": "sayi",
+     "on": "TAMP'ta kaç servis vardır?",
+     "arka": "Dört",
+     "m": "6"
+    },
+    {
+     "id": "afadmudahale-plan-k3",
+     "deste": "makam",
+     "on": "İlçe afet müdahale planını kim onaylar?",
+     "arka": "Vali",
+     "m": "28"
+    },
+    {
+     "id": "afadmudahale-plan-k4",
+     "deste": "sure",
+     "on": "İl planı her yıl hangi tarihe kadar onaylanır?",
+     "arka": "31 Aralık",
+     "m": "11"
+    },
+    {
+     "id": "afadmudahale-plan-k5",
+     "deste": "sayi",
+     "on": "İl koordinasyon kurulu yılda en az kaç kez toplanır?",
+     "arka": "İki",
+     "m": "22"
+    },
+    {
+     "id": "afadmudahale-plan-k6",
+     "deste": "kavram",
+     "on": "Afet grubunun koordinasyonundan kim sorumludur?",
+     "arka": "Ana çözüm ortağı",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "piramit",
+    "ad": "Planların basamağı",
+    "katlar": [
+     {
+      "ad": "TAMP",
+      "ayrinti": "Cumhurbaşkanı Kararı"
+     },
+     {
+      "ad": "Ulusal afet grubu planı",
+      "ayrinti": "İlgili bakan ya da üst yönetici"
+     },
+     {
+      "ad": "İl planı",
+      "ayrinti": "Vali onayı"
+     },
+     {
+      "ad": "İlçe planı",
+      "ayrinti": "Vali onayı"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Ulusal haziranda, yerel aralıkta."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Ana ortak yönetir, destek ortak katılır."
+    }
+   ],
+   "tuzak": [
+    "İlçe planını kaymakam onaylar sanılır; kaymakam valinin onayına sunar.",
+    "Yönetmelikteki “Bakanlık” Ticaret Bakanlığı değil, İçişleri Bakanlığıdır.",
+    "Ana çözüm ortağı ile destek çözüm ortağı yer değiştirilerek sorulur."
+   ]
+  },
+  {
+   "id": "mudahale",
+   "ad": "Afet hâli ve Ticaret Bakanlığının görevi",
+   "dk": 35,
+   "maddeler": [
+    "16",
+    "17",
+    "19",
+    "24",
+    "26",
+    "28",
+    "29",
+    "30",
+    "32",
+    "34",
+    "35"
+   ],
+   "amac": "Afet hâlinde kimin ne yapacağını ve gümrüğe düşen görevi bilmek.",
+   "anlatim": [
+    {
+     "b": "Harekete geçme",
+     "m": [
+      "16"
+     ],
+     "p": [
+      "Kurullar afette talimat beklemeden toplanır. Olay ulusal kapasite istiyorsa seviye üç, ulusal kapasite de yetmiyor ve dışarıdan yardım isteniyorsa seviye dörttür.",
+      "Bölgeye giden ekip en az 72 saat yiyeceğini, barınmasını ve malzemesini kendisi karşılar; böylece afet bölgesine yük olmaz."
+     ]
+    },
+    {
+     "b": "Gümrüğe düşen görev",
+     "m": [
+      "26"
+     ],
+     "p": [
+      "Ticaret Bakanlığı destek çözüm ortağıdır. Uluslararası yardımların, yardım personelinin ve ekipmanın girişini ve çıkışını vergi muafiyeti ve başka kolaylıklarla hızlandırır.",
+      "Ayrıca ekonomik analiz yapar; barınma, ayni bağış, depo yönetimi, zarar ve hasar tespiti gibi hizmetlere destek verir."
+     ],
+     "ornek": "Yabancı arama kurtarma ekibi köpeği ve cihazlarıyla sınıra geldiğinde, giriş kadar görev sonrası çıkış işlemi de hızla tamamlanır.",
+     "dikkat": "Ticaret Bakanlığı Yönetmeliğe göre ana değil, destek çözüm ortağıdır."
+    },
+    {
+     "b": "Kaynak ve yükümlülük",
+     "m": [
+      "17",
+      "30"
+     ],
+     "p": [
+      "İhtiyaç önce yerel olanaklardan karşılanır; yetmezse AFAD valilik hesabına kaynak aktarır. Kişi ve kuruluşlar istenen taşıt, makine ve malzemeyi vermekle yükümlüdür. Bedel rayiçten sonradan ödenir.",
+      "18-65 yaş arasındaki erkek vatandaşlara vali ve kaymakam görev verebilir; asker ve hâkim sınıfı bunun dışındadır. Yükümlü bu sürede izinli sayılır."
+     ]
+    },
+    {
+     "b": "Vali ve kaymakam",
+     "m": [
+      "28",
+      "29"
+     ],
+     "p": [
+      "Vali planı onaylar, kurula başkanlık eder, tahliyeyi ve ekipleri sağlar. Planlama ve koordinasyon işini il afet ve acil durum müdürlüğü yürütür.",
+      "Afetten etkilenmeyen yerin vali ve kaymakamı, yardıma gideceklere görev veya izin belgesi düzenler."
+     ]
+    },
+    {
+     "b": "Sonlandırma, personel ve bağış",
+     "m": [
+      "19",
+      "32",
+      "34",
+      "35"
+     ],
+     "p": [
+      "Çalışmaları bitirme kararını, AFAD'ın uygun görüşünü alarak vali verir. Görevlendirilen personelin aylığı ve yevmiyesi kendi kurumunca ödenir.",
+      "Nakdi bağışlar AFAD adına açılan banka hesaplarında toplanır. Gönüllüler eğitim ve teçhizatla desteklenir."
+     ],
+     "ornek": "Hatay'da görevlendirilen gümrük muhafaza memurunun yevmiyesini Ticaret Bakanlığı öder."
+    }
+   ],
+   "temel": [
+    "Yerelde yönetim valide, ilçede kaymakamdadır.",
+    "Ticaret Bakanlığı destek çözüm ortağıdır.",
+    "Kaynak önce yerelden sağlanır."
+   ],
+   "sinav": [
+    "Ticaret Bakanlığı yardım, yardım personeli ve ekipmanın gümrük işlemlerini en kısa zamanda tamamlar (m.26).",
+    "Seviye üçte ulusal kapasite gerekir; seviye dörtte uluslararası yardım çağrısına çıkılır (m.16).",
+    "Görevlendirilen ekip en az 72 saat kendine yetecek biçimde gider (m.16).",
+    "18-65 yaş arası erkek vatandaşlar, asker ve hâkim sınıfı dışında, verilen görevi yapmakla yükümlüdür (m.30).",
+    "İstenen taşıt ve malzemenin bedeli rayiçten sonradan ödenir (m.17).",
+    "Çalışmaların bitirilmesine, AFAD'ın uygun görüşüyle vali karar verir (m.19)."
+   ],
+   "analiz": [
+    {
+     "m": "26",
+     "p": "Gelen yardımın sınırda beklemesi hayat kaybına yol açabilir. Kolaylık yalnız malzemeyi değil, yardım personelini ve ekipmanı, giriş kadar çıkışı da kapsar."
+    },
+    {
+     "m": "28",
+     "p": "Afet bölgesine gidecekler için görev ya da izin belgesini, gittikleri değil ayrıldıkları yerin vali ve kaymakamı düzenler."
+    },
+    {
+     "m": "32",
+     "p": "Görevlendirilen personelin aylığını ve yevmiyesini AFAD değil, kendi kurumu öder."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Üst seviyeler",
+     "basliklar": [
+      "Seviye",
+      "Anlamı"
+     ],
+     "satirlar": [
+      [
+       "Üç",
+       "Ulusal kapasiteye ihtiyaç vardır"
+      ],
+      [
+       "Dört",
+       "Ulusal kapasite yetmez, uluslararası yardım çağrısına çıkılır"
+      ]
+     ]
+    },
+    {
+     "ad": "Kim karar verir?",
+     "basliklar": [
+      "İş",
+      "Yetkili"
+     ],
+     "satirlar": [
+      [
+       "Çalışmaların sonlandırılması",
+       "AFAD'ın uygun görüşüyle vali"
+      ],
+      [
+       "Gidecek ekibe görev veya izin belgesi",
+       "Afetten etkilenmeyen yerin vali ve kaymakamı"
+      ],
+      [
+       "Yönetmelikte olmayan hâlde kurum görevlendirme",
+       "Cumhurbaşkanı"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "26",
+     "f": "9",
+     "alinti": "gümrük işlemlerinin en kısa zamanda tamamlanmasından",
+     "anlam": "Ticaret Bakanlığı."
+    },
+    {
+     "m": "16",
+     "f": "5",
+     "alinti": "en az yetmiş iki saat kendini idame edecek şekilde",
+     "anlam": "Ekipler."
+    },
+    {
+     "m": "30",
+     "f": "1",
+     "alinti": "18-65 yaş arasındaki bütün erkek vatandaşlar",
+     "anlam": "Yükümlülük."
+    },
+    {
+     "m": "17",
+     "f": "1",
+     "alinti": "öncelikle yerel olanaklar ile sağlanır",
+     "anlam": "Kaynak."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "afadmudahale-mudahale-k1",
+     "deste": "kavram",
+     "on": "Ticaret Bakanlığı hangi tür çözüm ortağıdır?",
+     "arka": "Destek çözüm ortağı",
+     "m": "26"
+    },
+    {
+     "id": "afadmudahale-mudahale-k2",
+     "deste": "sure",
+     "on": "Ekip en az kaç saat kendine yetmelidir?",
+     "arka": "72 saat",
+     "m": "16"
+    },
+    {
+     "id": "afadmudahale-mudahale-k3",
+     "deste": "sayi",
+     "on": "Uluslararası yardım çağrısı hangi seviyededir?",
+     "arka": "Seviye dört",
+     "m": "16"
+    },
+    {
+     "id": "afadmudahale-mudahale-k4",
+     "deste": "makam",
+     "on": "İlde afet yönetiminden kim sorumludur?",
+     "arka": "Vali",
+     "m": "28"
+    },
+    {
+     "id": "afadmudahale-mudahale-k5",
+     "deste": "sayi",
+     "on": "Bireysel yükümlülük hangi yaşlar arasındadır?",
+     "arka": "18-65",
+     "m": "30"
+    },
+    {
+     "id": "afadmudahale-mudahale-k6",
+     "deste": "makam",
+     "on": "Görevli personelin aylığını kim öder?",
+     "arka": "Kendi kurumu",
+     "m": "32"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Ticaret Bakanlığının destek görevi",
+    "gruplar": [
+     {
+      "ad": "Gümrük",
+      "ogeler": [
+       {
+        "ad": "Yardım eşyası",
+        "ayrinti": "Vergi muafiyeti ve kolaylık (m.26)."
+       },
+       {
+        "ad": "Yardım personeli",
+        "ayrinti": "Giriş ve çıkış işlemi (m.26)."
+       },
+       {
+        "ad": "Ekipman",
+        "ayrinti": "İşlem en kısa zamanda biter (m.26)."
+       }
+      ]
+     },
+     {
+      "ad": "Analiz ve destek",
+      "ogeler": [
+       {
+        "ad": "Ekonomik analiz",
+        "ayrinti": "Bakanlığın kendi işi (m.26)."
+       },
+       {
+        "ad": "Ayni bağış ve depo",
+        "ayrinti": "İlgili gruba destek (m.26)."
+       },
+       {
+        "ad": "Zarar tespiti",
+        "ayrinti": "İlgili gruba destek (m.26)."
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "72 saat kendine yet."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Üç ulusal, dört uluslararası."
+    }
+   ],
+   "tuzak": [
+    "Seviye üç ile seviye dört karıştırılır.",
+    "Kurul toplanmak için AFAD'dan talimat beklemez.",
+    "Sonlandırma kararını AFAD Başkanı değil vali verir; AFAD uygun görüş bildirir."
+   ]
+  }
+ ]
+}
