@@ -1,0 +1,288 @@
+{
+ "id": "urge",
+ "ad": "UR-GE Proje Desteğine İlişkin Genelge (5973)",
+ "kisa": "UR-GE Projesi",
+ "belge": "gen-5973-urge",
+ "aciklama": "Uluslararası rekabetçiliği geliştirme projeleri: başvuru, ihtiyaç analizi, faaliyetler, istihdam. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "proje",
+   "ad": "UR-GE projesinin kurulması ve yürütülmesi",
+   "dk": 25,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "10/A",
+    "11",
+    "15"
+   ],
+   "amac": "Projenin sırasını, katılımcı sayılarını ve süreleri bilmek.",
+   "anlatim": [
+    {
+     "b": "UR-GE nedir?",
+     "m": [
+      "1",
+      "3",
+      "4"
+     ],
+     "p": [
+      "Benzer alandaki şirketlerin birlikte ihracata hazırlanmasını sağlayan projedir. Projeyi oda, birlik, dernek gibi işbirliği kuruluşu yürütür.",
+      "Kural olarak kuruluşun üyesi en az 10 şirket gerekir; 4, 5 ve 6. bölge gibi özel hâllerde 5 şirket yeter."
+     ],
+     "ornek": "Bir ticaret odası, 12 üye gıda firmasıyla ihracat projesi kurabilir."
+    },
+    {
+     "b": "Başvuru ve onay",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Başvuru sistem üzerinden İhracat Genel Müdürlüğüne yapılır. Proje Değerlendirme Komisyonu onaylayabilir, değişiklik isteyebilir ya da reddedebilir."
+     ]
+    },
+    {
+     "b": "İhtiyaç analizi",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "İlk iş, şirketlerin durumunu ve hedef pazarı incelemektir. Rapor ve yol haritası 6 ay içinde verilir; verilmezse proje iptal edilir.",
+      "Sonraki faaliyetler bu yol haritasına dayanır."
+     ],
+     "ornek": "Projesi 1 Şubat’ta başlayan kuruluş raporu 1 Ağustos’a kadar vermelidir."
+    },
+    {
+     "b": "Eğitim, danışmanlık, tanıtım ve uzman",
+     "m": [
+      "7",
+      "8",
+      "9"
+     ],
+     "p": [
+      "Analiz sonucuna göre eğitim ve danışmanlık alınır. Proje grubunun internet sitesi, logosu ve filmi gibi tanıtımlar desteklenir.",
+      "Kuruluş, projeyi yürütmek için en çok 2 uzmanın istihdamında destek alabilir."
+     ]
+    },
+    {
+     "b": "Yurt dışı pazarlama ve alım heyeti",
+     "m": [
+      "10",
+      "10/A",
+      "11"
+     ],
+     "p": [
+      "Analiz ve eğitim ya da danışmanlık aşamalarına katılan şirketler için düzenlenir. En az 8 şirket aranır; özel hâllerde 5.",
+      "En çok 5 faaliyet stantlı fuar katılımı olabilir. Görüşmeler sanal ortamda da yapılabilir."
+     ]
+    },
+    {
+     "b": "Ödeme",
+     "m": [
+      "15"
+     ],
+     "p": [
+      "Ödeme faaliyet bazında istenebilir. Başvuru, faaliyetin bitmesinden sonra 3 ay içinde ihracatçı birliğine yapılır."
+     ],
+     "dikkat": "Projenin bitmesi beklenmez; süre her faaliyet için ayrı işler."
+    }
+   ],
+   "temel": [
+    "Projeyi işbirliği kuruluşu yürütür, şirketler katılır.",
+    "Kural olarak en az 10 üye şirket gerekir.",
+    "İlk aşama ihtiyaç analizidir; rapor 6 ay içinde verilir."
+   ],
+   "sinav": [
+    "Projenin başlangıcı, onayın kuruluşa bildirildiği tarihtir (m.5).",
+    "Rapor 6 ay içinde gelmezse proje iptal edilir (m.6).",
+    "En çok 2 uzman personelin istihdamı desteklenir (m.9).",
+    "Yurt dışı pazarlamada en az 8, özel hâllerde 5 şirket aranır (m.10).",
+    "En çok 5 pazarlama faaliyeti stantlı fuar katılımı olarak yapılabilir (m.10/A).",
+    "Ödeme başvurusu faaliyet bitiminden sonra 3 ay içinde yapılır (m.15)."
+   ],
+   "analiz": [
+    {
+     "m": "6",
+     "p": "Önce teşhis, sonra tedavi. İhtiyaç analizi yapılmadan eğitim ya da yurt dışı gezisi planlanırsa kaynak boşa gidebilir."
+    },
+    {
+     "m": "7",
+     "p": "Analizi yapan firma kural olarak eğitim ve danışmanlık veremez. Böylece kendi işini yaratan rapor yazması önlenir."
+    },
+    {
+     "m": "10",
+     "p": "Yurt dışı pazarlamaya, analiz ve eğitim ya da danışmanlık aşamasına katılmış şirketler gider; hazırlıksız şirket pazara götürülmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Katılımcı sayıları",
+     "basliklar": [
+      "Aşama",
+      "Kural",
+      "Özel hâl"
+     ],
+     "satirlar": [
+      [
+       "Proje başvurusu",
+       "10",
+       "5"
+      ],
+      [
+       "Yurt dışı pazarlama",
+       "8",
+       "5"
+      ],
+      [
+       "Sanal yurt dışı pazarlama",
+       "8",
+       "5"
+      ]
+     ]
+    },
+    {
+     "ad": "Süreler ve sınırlar",
+     "basliklar": [
+      "Konu",
+      "Ölçü"
+     ],
+     "satirlar": [
+      [
+       "İhtiyaç analizi raporu",
+       "6 ay"
+      ],
+      [
+       "Ödeme başvurusu",
+       "3 ay"
+      ],
+      [
+       "Desteklenen uzman",
+       "En çok 2"
+      ],
+      [
+       "Stantlı fuar",
+       "En çok 5"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "en az 10 şirketin yer aldığı proje başvuruları",
+     "anlam": "Katılımcı."
+    },
+    {
+     "m": "6",
+     "f": "5",
+     "alinti": "projenin başlangıç tarihinden itibaren en geç 6 ay içerisinde",
+     "anlam": "Rapor."
+    },
+    {
+     "m": "9",
+     "f": "2",
+     "alinti": "en fazla 2 uzman personel için",
+     "anlam": "İstihdam."
+    },
+    {
+     "m": "7",
+     "f": "3",
+     "alinti": "aynı projenin eğitim ve danışmanlık faaliyetleri kapsamında hizmet vermemesi esastır",
+     "anlam": "Tarafsızlık."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "urge-proje-k1",
+     "deste": "sayi",
+     "on": "Kural olarak projede en az kaç şirket olur?",
+     "arka": "10",
+     "m": "4"
+    },
+    {
+     "id": "urge-proje-k2",
+     "deste": "sure",
+     "on": "İhtiyaç analizi raporu ne zaman verilir?",
+     "arka": "6 ay içinde",
+     "m": "6"
+    },
+    {
+     "id": "urge-proje-k3",
+     "deste": "sayi",
+     "on": "En çok kaç uzman desteklenir?",
+     "arka": "2",
+     "m": "9"
+    },
+    {
+     "id": "urge-proje-k4",
+     "deste": "kavram",
+     "on": "Projenin ilk aşaması nedir?",
+     "arka": "İhtiyaç analizi",
+     "m": "6"
+    },
+    {
+     "id": "urge-proje-k5",
+     "deste": "sure",
+     "on": "Ödeme başvurusu ne zaman yapılır?",
+     "arka": "Faaliyet bitiminden sonra 3 ay içinde",
+     "m": "15"
+    },
+    {
+     "id": "urge-proje-k6",
+     "deste": "makam",
+     "on": "Projeyi kim değerlendirir?",
+     "arka": "Proje Değerlendirme Komisyonu",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "UR-GE’nin aşamaları",
+    "adimlar": [
+     {
+      "ad": "Başvuru",
+      "ayrinti": "En az 10 şirket"
+     },
+     {
+      "ad": "Onay",
+      "ayrinti": "Bildirim günü proje başlar"
+     },
+     {
+      "ad": "İhtiyaç analizi",
+      "ayrinti": "6 ayda rapor"
+     },
+     {
+      "ad": "Eğitim, danışmanlık",
+      "ayrinti": "Rapora göre"
+     },
+     {
+      "ad": "Pazarlama, alım heyeti",
+      "ayrinti": "En az 8 şirketle"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "10 ile başla, 8 ile gez, 6 ayda raporla."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Önce teşhis, sonra eğitim, sonra pazar."
+    }
+   ],
+   "tuzak": [
+    "Projenin 10, faaliyetin 8 şirket sınırı karıştırılır.",
+    "Yalnız Türkçe ya da yurt içine yönelik tanıtım desteklenmez.",
+    "Proje onaydan önce değil, onayın bildirilmesiyle başlar."
+   ]
+  }
+ ]
+}

@@ -253,3 +253,11 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `ihrkayit` İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7) | – | |
 | `ceisareti` “CE” İşareti Yönetmeliği | – | |
 | `kademeyas` 5434 sayılı Kanun geçici 205 inci madde (kademeli emeklilik yaşı) | – | |
+| `pazararast` Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelge | – | |
+| `birimkira` Birim Kira Desteğine İlişkin Genelge | – | |
+| `tanitimdestek` Tanıtım Desteğine İlişkin Genelge | – | |
+| `ticheyet` Sektörel Ticaret Heyeti ve Alım Heyeti Desteklerine İlişkin Genelge | – | |
+| `urge` UR-GE Proje Desteğine İlişkin Genelge | – | |
+| `tasarimorg` Tasarım Organizasyonu Desteğine İlişkin Genelge | – | |
+| `tqtanitim` TURQUALITY® Tanıtım Projesi Desteğine İlişkin Genelge | – | |
+| `gemitasarim` Gemi ve Yat Sektörü Tasarım Desteğine İlişkin Genelge | – | |

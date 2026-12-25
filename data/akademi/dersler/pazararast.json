@@ -1,0 +1,274 @@
+{
+ "id": "pazararast",
+ "ad": "Yurt Dışı Pazar Araştırması Desteğine İlişkin Genelge (5973)",
+ "kisa": "Pazar Araştırması Desteği",
+ "belge": "gen-5973-ydpa",
+ "aciklama": "Araştırma gezisinin süresi, kişi ve ülke sayısı, desteklenmeyen hâller, başvuru. Tutarların üst sınırı her yıl güncellenir; derste yalnız kalıcı ölçüler verilir.",
+ "konular": [
+  {
+   "id": "gezi",
+   "ad": "Pazar araştırması gezisi ve başvurusu",
+   "dk": 20,
+   "maddeler": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "11"
+   ],
+   "amac": "Desteklenen gezinin gün, kişi ve ülke sınırlarını; başvuru ve eksik tamamlama sürelerini bilmek.",
+   "anlatim": [
+    {
+     "b": "Ne desteklenir?",
+     "m": [
+      "1",
+      "3",
+      "4"
+     ],
+     "p": [
+      "Şirket yeni pazar bulmak için yurt dışına gider ve olası alıcılarla görüşür. En çok iki çalışanın ekonomi sınıfı ulaşımı ile oda ve kahvaltı konaklaması desteklenir."
+     ]
+    },
+    {
+     "b": "Süreyi hesaplamak",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Yol günleri sayılmaz; süre ülkeye varıştan sonraki gün başlar. En az 2 gün araştırma gerekir, en çok 10 gün desteklenir.",
+      "10 günü geçen ama 20 günü geçmeyen gezide ilk 10 gün ile gidiş dönüş ödenir."
+     ],
+     "ornek": "Şirket Fas’ta 14 gün kalmıştır. İlk 10 günün konaklaması ile gidiş dönüş bileti desteklenebilir. 21 gün kalsaydı başvuru değerlendirilmezdi."
+    },
+    {
+     "b": "Ülke ve görüşme kuralı",
+     "m": [
+      "4"
+     ],
+     "p": [
+      "Bir gezide en çok üç ülke desteklenir. Her gün, orada yerleşik farklı bir kurum ya da şirketle görüşülür.",
+      "Görüşme yapılmayan ülkeye geçişin ve orada kalışın gideri ödenmez."
+     ]
+    },
+    {
+     "b": "Desteklenmeyen hâller",
+     "m": [
+      "4",
+      "5"
+     ],
+     "p": [
+      "Araştırma amacı olmayan gezi, beş ve daha çok şirketin grup gezisi, aynı tarihte o ülkedeki fuara standla katılma ve yakınların eşlik ettiği gezi desteklenmez. O ülkede birimi olan şirket de yararlanamaz."
+     ],
+     "ornek": "Şirket ortağı eşiyle birlikte giderse, eşi de ortak olsa bile gezi desteklenmez."
+    },
+    {
+     "b": "Başvuru ve ödeme",
+     "m": [
+      "6",
+      "7",
+      "8",
+      "11"
+     ],
+     "p": [
+      "Başvuru, Türkiye’ye girişten sonra 3 ay içinde sistem üzerinden ihracatçı birliğine yapılır. Eksikler bildirimden sonra 3 ay içinde tamamlanır.",
+      "Ödemeler banka yoluyla yapılmalıdır; ciro edilmiş çek kabul edilmez."
+     ],
+     "dikkat": "Eksik tamamlanmazsa başvurunun tamamı değil, belgesi tam olan kalemler sonuçlandırılır."
+    }
+   ],
+   "temel": [
+    "Bir gezide en çok iki şirket çalışanının ulaşım ve konaklaması desteklenir.",
+    "Gezinin en az 2, en çok 10 günü desteklenir; yol günleri sayılmaz.",
+    "Başvuru, Türkiye’ye dönüşten sonra en geç 3 ay içinde yapılır."
+   ],
+   "sinav": [
+    "Her gün için ayrı bir kurum ya da şirketle görüşme yapılmalıdır (m.4).",
+    "20 günü aşan gezi hiç değerlendirilmez (m.4).",
+    "En çok üç ülke desteklenir (m.4).",
+    "Aynı ülkeye yönelik en çok bir gezi desteklenir (m.4).",
+    "O ülkede şirketin birimi varsa gider desteklenmez (m.4).",
+    "Beş ve daha çok şirketin birlikte yaptığı grup gezisi desteklenmez (m.5)."
+   ],
+   "analiz": [
+    {
+     "m": "4",
+     "p": "Destek turistik geziyi değil iş görüşmesini karşılar. Bu yüzden görüşme yapılmayan günün konaklaması ödenmez; yol ve resmî tatil günleri bunun istisnasıdır."
+    },
+    {
+     "m": "4",
+     "p": "Pazar Araştırması Formu, Kolay İhracat Platformu kullanılarak hazırlanır ve ihracatçı birliğince onaylanır. Böylece şirket yola çıkmadan hedefini belirler."
+    },
+    {
+     "m": "5",
+     "p": "O ülkede birimi ya da standı olan şirket pazarı zaten tanıyordur; destek pazara ilk adım içindir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Gün sınırları",
+     "basliklar": [
+      "Gezi süresi (yol hariç)",
+      "Sonuç"
+     ],
+     "satirlar": [
+      [
+       "2 günden az",
+       "Desteklenmez"
+      ],
+      [
+       "2 - 10 gün",
+       "Desteklenir"
+      ],
+      [
+       "11 - 20 gün",
+       "İlk 10 gün ve gidiş dönüş desteklenir"
+      ],
+      [
+       "20 günden çok",
+       "Değerlendirmeye alınmaz"
+      ]
+     ]
+    },
+    {
+     "ad": "Öteki sayılar",
+     "basliklar": [
+      "Konu",
+      "Sınır"
+     ],
+     "satirlar": [
+      [
+       "Kişi",
+       "En çok 2 çalışan"
+      ],
+      [
+       "Ülke",
+       "En çok 3"
+      ],
+      [
+       "Aynı ülkeye gezi",
+       "En çok 1"
+      ],
+      [
+       "Başvuru ve eksik tamamlama",
+       "3’er ay"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "4",
+     "f": "2",
+     "alinti": "en fazla iki şirket çalışanının",
+     "anlam": "Kişi."
+    },
+    {
+     "m": "4",
+     "f": "5",
+     "alinti": "20 günü aşan yurt dışı pazar araştırması faaliyeti değerlendirilmeye alınmaz",
+     "anlam": "Üst sınır."
+    },
+    {
+     "m": "4",
+     "f": "6",
+     "alinti": "birbirinden farklı en az 1 kurum/kuruluş veya şirket ile görüşme yapılmalıdır",
+     "anlam": "Görüşme."
+    },
+    {
+     "m": "6",
+     "f": "1",
+     "alinti": "Türkiye’ye giriş tarihinden itibaren en geç 3 ay içerisinde",
+     "anlam": "Başvuru."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "pazararast-gezi-k1",
+     "deste": "sayi",
+     "on": "Bir gezide kaç çalışan desteklenir?",
+     "arka": "En çok iki",
+     "m": "4"
+    },
+    {
+     "id": "pazararast-gezi-k2",
+     "deste": "sure",
+     "on": "Desteklenen gezi en çok kaç gündür?",
+     "arka": "10 gün, yol hariç",
+     "m": "4"
+    },
+    {
+     "id": "pazararast-gezi-k3",
+     "deste": "sayi",
+     "on": "En çok kaç ülke desteklenir?",
+     "arka": "Üç",
+     "m": "4"
+    },
+    {
+     "id": "pazararast-gezi-k4",
+     "deste": "sure",
+     "on": "Başvuru süresi nedir?",
+     "arka": "Dönüşten sonra 3 ay",
+     "m": "6"
+    },
+    {
+     "id": "pazararast-gezi-k5",
+     "deste": "makam",
+     "on": "Başvuru kime yapılır?",
+     "arka": "İncelemeci kuruluş olan ihracatçı birliğine",
+     "m": "6"
+    },
+    {
+     "id": "pazararast-gezi-k6",
+     "deste": "kavram",
+     "on": "Business sınıfı bilet desteklenir mi?",
+     "arka": "Genelge ekonomi sınıfını sayar",
+     "m": "4"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Araştırma gezisinin yolu",
+    "adimlar": [
+     {
+      "ad": "Form",
+      "ayrinti": "Hedef pazar belirlenir, onaylanır"
+     },
+     {
+      "ad": "Gezi",
+      "ayrinti": "Her gün bir görüşme"
+     },
+     {
+      "ad": "Dönüş",
+      "ayrinti": "Üç aylık süre başlar"
+     },
+     {
+      "ad": "Başvuru",
+      "ayrinti": "Sistem üzerinden ihracatçı birliğine"
+     },
+     {
+      "ad": "Ödeme",
+      "ayrinti": "İnceleme sonrası"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "sayı",
+     "metin": "2 kişi, 3 ülke, 10 gün."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Görüşme yoksa otel parası yok."
+    }
+   ],
+   "tuzak": [
+    "10 gün ile 20 gün karıştırılır: 10 desteklenen, 20 gezinin aşamayacağı süredir.",
+    "Süre harcama gününden değil Türkiye’ye girişten işler.",
+    "Aynı ülkeye ikinci gezi desteği 2026’dan beri yoktur."
+   ]
+  }
+ ]
+}
