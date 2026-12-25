@@ -61,3 +61,17 @@ test('kamera özelgelerinde numaralar var, nüsha ve vergi sonucu yok', async ({
     }
   }
 });
+
+test('diğer GTİP’te belge numarası kart açılmadan ve Araştırma sonuçlarında görünür', async ({ page }) => {
+  await page.goto('/sorf/#854939000000');
+  const row = page.locator('.sorf-satir[data-gtip="854939000000"]');
+  const no = 'Özelge E-84974990-130[KDV-3/İ/17-2026/10]-262001';
+  await expect(row.locator('summary .vergi-kunye-ozeti')).toContainText(no);
+  await expect(row).not.toHaveAttribute('open', '');
+  await page.goto('/kart/?gtip=854939');
+  const aramaKunye = page.locator('#oneriler button .vergi-kunye-ozeti').filter({ hasText: no });
+  await expect(aramaKunye).toBeVisible();
+  await page.locator('#tarih').fill('2026-04-29');
+  await page.locator('#tarih').dispatchEvent('change');
+  await expect(aramaKunye).toHaveCount(0);
+});

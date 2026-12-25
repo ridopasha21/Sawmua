@@ -1,4 +1,4 @@
-import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel } from '../modules/vergi-dayanagi.js?v=ozelge-kunye';
+import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
 import { sorfCevrimdisi } from './cevrimdisi.js';
 import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
@@ -206,7 +206,10 @@ function satirCiz(r) {
   }
   const vergiDayanakKayitlari = vergiDayanaklari(r.gtip, tarih);
   if (vergiDayanakKayitlari.length) rozet.append(el('span', 'Vergi dayanağı', 'sorf-rozet r-var'));
-  ozet.append(bas, yol, vergi, rozet); d.append(ozet);
+  ozet.append(bas, yol, vergi, rozet);
+  const kunyeler = vergiKunyeOzeti(vergiDayanakKayitlari);
+  if (kunyeler) ozet.append(kunyeler);
+  d.append(ozet);
   d.addEventListener('toggle', () => { if (d.open && !d.dataset.dolu) { d.dataset.dolu = '1'; d.append(ayrinti(r, vergiDayanakKayitlari)); } });
   return d;
 }

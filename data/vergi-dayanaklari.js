@@ -53,6 +53,20 @@ export const VERGI_DAYANAKLARI = Object.freeze([
     ilgili: { ad: 'KDV Kanunu madde 23/e', url: 'https://gib.gov.tr/mevzuat/kanun/436/madde/7919' },
   },
   {
+    id: 'gib-38965', vergi: 'KDV', tur: 'Özelge', no: 'E-84974990-130[KDV-3/İ/17-2026/10]-262001', tarih: '2026-04-30',
+    kodlar: ['854929000000', '854939000000', '854999000000'], baslik: 'Hurda baskı devre kartlarında KDV istisnası',
+    kosul: 'Görüş, başvurudaki değerli metal ve bakır içeren, bu maddeleri ayrıştırılamayan hurda baskı devre kartlarına ilişkin.',
+    sonuc: 'GİB, başvurudaki ürünleri 3065 sayılı Kanunun 17/4-g istisnası kapsamında değerlendirmemiş. Bu GTİP’lerdeki bütün hurdalar için genel sonuç değildir.',
+    url: 'https://gib.gov.tr/mevzuat/kanun/436/ozelge/38965',
+  },
+  {
+    id: 'otv-iv-optik-disk', vergi: 'ÖTV', tur: 'Kanun', no: '4760 · (IV) sayılı liste', tarih: '2025-10-24',
+    kodlar: ['852349100000', '852349200000'], baslik: 'DVD ve diğer optik disklerde ÖTV kapsamı',
+    kosul: 'GİB’in 24.10.2025 tarihli liste görünümündeki iki satır. Diskin yalnız ses, film, yazılım veya etkileşimli içerik taşıması gibi teknik farklar kontrol edilir.',
+    sonuc: 'Her iki liste satırında da parantez içi kapsam dışı haller var. Bilgisayarla işlenebilen veya kullanıcıyla etkileşen dijital içerik taşıyıcıları bunlar arasında. GTİP tek başına yeterli değil.',
+    url: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fozel-tuketim-vergisi-oranlari%2F24102025_IV_sayili_liste.pdf#page=4',
+  },
+  {
     id: 'otv-iv-kamera', vergi: 'ÖTV', tur: 'Tebliğ', no: 'ÖTV (IV) Sayılı Liste Uygulama Genel Tebliği · I/A/4',
     tarih: '2015-08-20', baslangic: '2022-01-01',
     kodlar: ['852589'], baslik: 'Kameralarda GTİP değişikliği ve ÖTV kapsamı',
