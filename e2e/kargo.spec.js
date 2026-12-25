@@ -71,3 +71,14 @@ test('Hızlı kargo: ithalat ve ihracat yolu, vergi, anlatım, olay, mevzuat; ha
   expect(istekler).toEqual([]);
   expect(hatalar).toEqual([]);
 });
+
+test('Hızlı kargo: AYM kararı ve kanunda doğrudan düzenlenen ihracat cezası ayrılır', async ({ page }) => {
+  await page.goto('/kargo/#ceza');
+  const ceza = page.locator('#ceza');
+  await expect(ceza.getByRole('link', { name: 'AYM E.2025/269, K.2026/72' })).toHaveAttribute('href', 'https://normkararlarbilgibankasi.anayasa.gov.tr/kbb/ND/2026/72');
+  await expect(ceza.getByRole('row').filter({ hasText: 'Operatörün yalnızca ikincil düzenlemeye aykırılığı' })).toContainText('Tek başına 241/1 cezası uygulanmaz');
+  await expect(ceza.getByRole('row').filter({ hasText: 'miktar veya cins farkı' }).getByRole('button', { name: 'GK m.241/3-j' })).toBeVisible();
+  await page.click('#t-olaylar');
+  await page.click('#olay-kat [data-yon=muayene]');
+  await expect(page.locator('#olay-m3')).toContainText('Beyanı düzelttir ve varsa kanuni yaptırım dayanağını incele');
+});
