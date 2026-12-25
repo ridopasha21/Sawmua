@@ -9,6 +9,10 @@
 
 - Akademi’ye 25 yeni özgün soru eklendi: boru hattı ve elektrik teliyle gelen eşya, antrepoda akaryakıt karıştırma, tarife bilgisi, TAREKS, yurt dışı yüklenme senedi, kurumlar arası geçici görevlendirme, şirket ve marka alım desteği, yurt dışı tanıtım desteği. Toplam 3.669 soru, 258 ders.
 
+## 26.12.2026: Çalışma notları sadeleşti
+
+- Yardımcıların okuduğu talimat ve istek dosyaları kısaltıldı, çelişen kurallar netleşti; eski metinler `docs/arsiv/` içinde. Sitede değişiklik yok.
+
 ## 26.12.2026: Ana sayfada İhracat ve Transit kartları yatay
 
 - Muayene grubundaki İhracat ve Özel Gümrük Rejimleri ile Transit Muayenesi ve NCTS kartları telefonda tam satır, bilgisayarda iki sütun genişliğinde duruyor. Uzun adlar alt alta bölünmüyor.
