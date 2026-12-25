@@ -354,6 +354,10 @@ DERS = [
     (r'muhasebat genel müdürlüğü genel tebliğ.{0,40}94', 'parasalsinir'),
     (r'esnaf ve sanatkar ile tacir ve sanayicinin ayrımına', 'esnaftacir'),
     (r'esnaf ve sanatkarlar ile tacir ve sanayiciyi belirleme koordinasyon kurulu kararı', 'esnafmeslek'),
+    (r'3501 sayılı', 'hssozlesme'),
+    (r'devlet memurları eğitimi genel planı', 'egitimplani'),
+    (r'idare hukuku', 'idarehukuku'),
+    (r's.n.fland.rma av.', 'sinifgorus'),
 ]
 
 

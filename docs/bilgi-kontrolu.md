@@ -281,3 +281,7 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `parasalsinir` Muhasebat Genel Tebliği (Sıra No: 99) (Parasal Sınırlar) | – | |
 | `esnaftacir` Esnaf–Tacir Ayrımı Kararı (2007/12362) | – | |
 | `esnafmeslek` Esnaf Meslek Kolları Kurul Kararı (No: 3) | – | |
+| `hssozlesme` Armonize Sistem Sözleşmesi (3501 sayılı Kanun) | – | |
+| `egitimplani` Devlet Memurları Eğitimi Genel Planı | – | |
+| `idarehukuku` İdare Hukuku (Anayasa’daki temel ilkeler) | – | |
+| `sinifgorus` Sınıflandırma Görüşleri (8971 sayılı Karar) | – | |

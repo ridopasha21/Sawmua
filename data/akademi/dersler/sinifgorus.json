@@ -1,0 +1,487 @@
+{
+ "id": "sinifgorus",
+ "ad": "Armonize Sistem Sınıflandırma Görüşleri (8971 sayılı Karar)",
+ "kisa": "Sınıflandırma Görüşleri",
+ "belge": "cbk-2024-8971",
+ "aciklama": "Dünya Gümrük Örgütünün örnek eşya görüşleriyle sınıflandırma pratiği.",
+ "konular": [
+  {
+   "id": "esas",
+   "ad": "Görüşler nasıl okunur? Madde ve bileşim örnekleri",
+   "dk": 20,
+   "maddeler": [
+    "Açıklama",
+    "2202.99/4",
+    "2505.10/2",
+    "2505.90/1",
+    "6404.19/1",
+    "7323.99/1"
+   ],
+   "amac": "Bir görüşün hangi ayrıntıya dayandığını bulmak ve benzer eşyada kullanmak.",
+   "anlatim": [
+    {
+     "b": "Sınıflandırma görüşü nedir?",
+     "m": [
+      "Açıklama"
+     ],
+     "p": [
+      "Aynı eşya ülkeden ülkeye farklı kodlanmasın diye Armonize Sistem Komitesi tartışmalı eşyalar için görüş verir. 8971 sayılı Karar bu görüşlerin uygulanması gerekenlerini ekinde yayımlar.",
+      "Her görüşte altılı kod, eşyanın tanımı ve çoğunda kullanılan kural bulunur."
+     ],
+     "dikkat": "Kod, görüşün verildiği tarihe aittir. Beyannamede kullanmadan önce güncel cetvele bakılır."
+    },
+    {
+     "b": "Bileşim kodu değiştirir",
+     "m": [
+      "2505.10/2",
+      "2505.90/1"
+     ],
+     "p": [
+      "Dışarıdan aynı görünen iki kum, içindeki silikon dioksit oranına göre farklı alt pozisyona girer. % 95 oranındaki kum 2505.10’da, % 90 oranındaki 2505.90’dadır.",
+      "Bu yüzden numune ve tahlil sonucu önemlidir."
+     ],
+     "ornek": "Beyannamede yalnız “kum” yazıyorsa memur oranı sorar; oran bilinmeden alt pozisyon seçilemez."
+    },
+    {
+     "b": "Not, görünüşten önce gelir",
+     "m": [
+      "6404.19/1"
+     ],
+     "p": [
+      "Ayakkabının tabanına süs ve marka için kıtık yapıştırılmıştır. Yere değen yüzün üçte ikisi kumaş gibi görünür. 64. Fasıl notu ise aksesuar ve destek parçalarının hesaba katılmamasını ister; geriye plastik taban kalır."
+     ],
+     "dikkat": "Yüzde 67,5 rakamına bakıp tabanı kumaş saymak tuzaktır."
+    },
+    {
+     "b": "Asıl maddeyi bulmak",
+     "m": [
+      "7323.99/1"
+     ],
+     "p": [
+      "Tekerlekli çöp kutusunun gövdesi galvanizli çeliktir. Kapağı plastik de olsa metal de olsa görüş aynıdır: 7323.99."
+     ],
+     "ornek": "Bütünüyle plastik bir kutu ise başka bir görüşün konusudur; madde değişince kod da değişir."
+    },
+    {
+     "b": "Kullanım amacı her şeyi belirlemez",
+     "m": [
+      "2202.99/4"
+     ],
+     "p": [
+      "Çocuklarda su kaybını gideren aromalı çözelti, ilaç gibi dozla kullanılır. Yine de doğrudan içilen sulu bir ürün olduğundan alkolsüz içeceklerin bulunduğu 2202.99’da sınıflandırılmıştır."
+     ]
+    }
+   ],
+   "temel": [
+    "8971 sayılı Karar’ın eki, uygulanması gereken sınıflandırma görüşlerini gösterir.",
+    "Her görüşte kod, eşyanın tanımı ve çoğunda uygulanan yorum kuralı yazılıdır.",
+    "Kod altılı düzeydedir; ulusal basamaklar ayrıca bulunur."
+   ],
+   "sinav": [
+    "Fotoğraflar yalnız yol göstericidir (Açıklama).",
+    "Kodlar kararın alındığı tarihteki nomanklatüre göredir; güncel cetvelden kontrol edilir (Açıklama).",
+    "% 95 silikon dioksitli doğal kum 2505.10, % 90 olanı 2505.90’dadır.",
+    "Ayakkabıda aksesuar sayılan kıtık, dış taban maddesi belirlenirken hesaba katılmaz (6404.19/1).",
+    "Galvanizli çelik gövdeli çöp kutusu plastik kapaklı olsa da 7323.99’dadır (7323.99/1)."
+   ],
+   "analiz": [
+    {
+     "m": "6404.19/1",
+     "p": "Tabanın yere değen yüzünün çoğu kumaş gibi görünse de kıtık yalnız süs ve destek sayılmıştır. Not, eşyanın görünüşünden önce gelir."
+    },
+    {
+     "m": "2202.99/4",
+     "p": "Ürün ishalde kaybedilen suyu geri kazandırır ama doğrudan içilen, aromalı ve sulu bir çözeltidir; görüş onu alkolsüz içecekler içinde sınıflandırmıştır."
+    },
+    {
+     "m": "7323.99/1",
+     "p": "İki kombinasyonda da gövde metaldir. Kapağın plastik olması eşyayı plastik eşyaya dönüştürmez."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Örnek görüşler",
+     "basliklar": [
+      "Eşya",
+      "Alt pozisyon"
+     ],
+     "satirlar": [
+      [
+       "Doğal kum, % 95 silikon dioksit",
+       "2505.10"
+      ],
+      [
+       "Doğal kum, % 90 silikon dioksit",
+       "2505.90"
+      ],
+      [
+       "Çocuklar için içilen elektrolitik çözelti",
+       "2202.99"
+      ],
+      [
+       "Galvanizli çelikten tekerlekli çöp kutusu",
+       "7323.99"
+      ],
+      [
+       "Yüzü dokuma, tabanı plastik kadın ayakkabısı",
+       "6404.19"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "Açıklama",
+     "f": "",
+     "alinti": "fotoğraflar yalnızca yol göstericidir",
+     "anlam": "Fotoğraf."
+    },
+    {
+     "m": "6404.19/1",
+     "f": "",
+     "alinti": "dokumaya elverişli madde, aksesuar veya destekleyici olarak kabul edildiğinden",
+     "anlam": "Taban."
+    },
+    {
+     "m": "Açıklama",
+     "f": "",
+     "alinti": "güncel tarife pozisyonları üzerinden uygulanması mümkündür",
+     "anlam": "Güncel kod."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sinifgorus-esas-k1",
+     "deste": "kavram",
+     "on": "% 95 silikon dioksitli doğal kum hangi alt pozisyondadır?",
+     "arka": "2505.10",
+     "m": "2505.10/2"
+    },
+    {
+     "id": "sinifgorus-esas-k2",
+     "deste": "kavram",
+     "on": "% 90 silikon dioksitli doğal kum hangi alt pozisyondadır?",
+     "arka": "2505.90",
+     "m": "2505.90/1"
+    },
+    {
+     "id": "sinifgorus-esas-k3",
+     "deste": "kavram",
+     "on": "Metal gövdeli, plastik kapaklı mobil çöp kutusu?",
+     "arka": "7323.99",
+     "m": "7323.99/1"
+    },
+    {
+     "id": "sinifgorus-esas-k4",
+     "deste": "kavram",
+     "on": "Süs için tabana yapıştırılan kıtık hesaba katılır mı?",
+     "arka": "Hayır",
+     "m": "6404.19/1"
+    },
+    {
+     "id": "sinifgorus-esas-k5",
+     "deste": "kavram",
+     "on": "Görüşteki fotoğraf bağlayıcı mıdır?",
+     "arka": "Hayır, yol göstericidir",
+     "m": "Açıklama"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Bir görüş nasıl kullanılır?",
+    "adimlar": [
+     {
+      "ad": "Eşyayı karşılaştır",
+      "ayrinti": "Bileşim, işlev ve sunuluş aynı mı?"
+     },
+     {
+      "ad": "Gerekçeye bak",
+      "ayrinti": "Hangi kural ve not uygulanmış?"
+     },
+     {
+      "ad": "Kodu kontrol et",
+      "ayrinti": "Güncel cetvelde değişmiş mi?"
+     },
+     {
+      "ad": "Ulusal basamakları bul",
+      "ayrinti": "Altılı koddan sonrası"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Fotoğrafa değil, tanıma ve nota bak."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Kumda 95 ile 90 arasında kod değişir."
+    }
+   ],
+   "tuzak": [
+    "Görüşteki kodu güncel cetvele bakmadan kullanmayın.",
+    "Yere değen yüzeyde en çok görünen madde her zaman taban maddesi değildir; aksesuar sayılan kısım çıkarılır.",
+    "Kapağın maddesi kutunun gövdesinin önüne geçmez."
+   ]
+  },
+  {
+   "id": "cihaz",
+   "ad": "Elektronik eşya ve cihaz örnekleri",
+   "dk": 20,
+   "maddeler": [
+    "8471.30/4",
+    "8512.90/1",
+    "8513.10/1",
+    "8516.10/2",
+    "8517.62/21",
+    "8518.30/1"
+   ],
+   "amac": "Birden çok işi olan cihazın hangi işleve göre sınıflandırıldığını görmek.",
+   "anlatim": [
+    {
+     "b": "Çok işlevli cihazlar",
+     "m": [
+      "8471.30/4",
+      "8517.62/21"
+     ],
+     "p": [
+      "Yeni cihazlar aynı anda telefon, saat, kamera ve bilgisayar gibi çalışabilir. Sınıflandırmada cihazın kendisine esas niteliğini veren işlev aranır.",
+      "XVI. Bölümün 3 no.lu Notu ve 3(b) kuralı bu aramada kullanılır."
+     ]
+    },
+    {
+     "b": "Tablet",
+     "m": [
+      "8471.30/4"
+     ],
+     "p": [
+      "Tablet verileri işler, program çalıştırır ve internete bağlanır. Hücresel ağa da bağlanabilmesi görüşün sonucunu değiştirmemiştir: 8471.30."
+     ],
+     "dikkat": "Hücresel bağlantı görünce hemen telefon pozisyonuna gitmeyin; önce esas işleve bakın."
+    },
+    {
+     "b": "Akıllı saat",
+     "m": [
+      "8517.62/21"
+     ],
+     "p": [
+      "Bileğe takılan cihaz telefonla kablosuz iletişim kurar, ileti alır, arama başlatır. Görüş bunu veri alıp veren cihazların bulunduğu 8517.62’de sınıflandırır."
+     ],
+     "ornek": "Yolcunun valizinden çıkan ve telefonla eşleşen akıllı saat, bu görüşteki eşyaya benzer."
+    },
+    {
+     "b": "Takım hâlinde kulaklık",
+     "m": [
+      "8518.30/1"
+     ],
+     "p": [
+      "Kulaklık, şarj kutusu, kablo ve kılavuz tek kutuda satılır. Ayrı ayrı sınıflandırılmaz; takıma esas niteliğini veren kulaklığa göre 8518.30 bulunur."
+     ]
+    },
+    {
+     "b": "Eksik gelen eşya",
+     "m": [
+      "8516.10/2"
+     ],
+     "p": [
+      "Su ısıtıcısı, elektrikli ısıtma için gereken bakır bobin olmadan sunulmuştur. Görüşte 2(a) kuralı uygulanmıştır: eksik eşya, tamamlanmış eşyanın esas niteliğini taşıyorsa onun gibi sınıflandırılır."
+     ],
+     "dikkat": "2(a) kuralı her eksik parçalı kutuya uygulanmaz; esas nitelik aranır."
+    },
+    {
+     "b": "Taşıt ve silahla kullanılan eşya",
+     "m": [
+      "8512.90/1",
+      "8513.10/1"
+     ],
+     "p": [
+      "Elektrikli ön cam sileceği otomobilde kullanılsa da görüş onu 8512.90’da gösterir. Av tüfeğine takılan akülü lamba da silah aksamı değil, 8513.10’daki taşınabilir lambadır."
+     ]
+    }
+   ],
+   "temel": [
+    "Bir cihaz çok iş yapabilir; sınıflandırma esas işlevine göre yapılır.",
+    "XVI. Bölümün 3 no.lu Notu çok işlevli makinelerde esas işleve bakar.",
+    "3(b) kuralı esas niteliği veren unsuru arar."
+   ],
+   "sinav": [
+    "Tablet bilgisayar 8471.30’dadır (8471.30/4).",
+    "Veri alışverişi yapan akıllı saat 8517.62’dedir (8517.62/21).",
+    "Bluetooth kulaklık şarj kutusuyla birlikte 8518.30’dadır (8518.30/1).",
+    "Elektrikli ön cam sileceği parçası 8512.90’dadır (8512.90/1).",
+    "Eksik parçalı su ısıtıcısında 2(a) kuralı uygulanır (8516.10/2)."
+   ],
+   "analiz": [
+    {
+     "m": "8517.62/21",
+     "p": "Cihaz saati de gösterir, ama görüş onu saat faslında değil, veri alıp veren cihazlarda sınıflandırmıştır. Ayırt edici olan telefonla kablosuz iletişimidir."
+    },
+    {
+     "m": "8518.30/1",
+     "p": "Kulaklık, şarj kutusu, kablo ve kılavuz birlikte perakende sunulur. Takıma esas niteliği veren kulaklıktır."
+    },
+    {
+     "m": "8516.10/2",
+     "p": "Isıtıcı, bakır bobin olmadan sunulsa da tamamlanmış eşyanın esas niteliğini taşır. 2(a) kuralının uygulanması bunu gösterir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Cihaz ve kod",
+     "basliklar": [
+      "Eşya",
+      "Alt pozisyon"
+     ],
+     "satirlar": [
+      [
+       "Tablet bilgisayar",
+       "8471.30"
+      ],
+      [
+       "Akıllı saat",
+       "8517.62"
+      ],
+      [
+       "Bluetooth kablosuz kulaklık",
+       "8518.30"
+      ],
+      [
+       "Elektrikli ön cam sileceği parçası",
+       "8512.90"
+      ],
+      [
+       "Av tüfeğine takılan akülü lamba",
+       "8513.10"
+      ],
+      [
+       "Güneş ve elektrikle çalışan su ısıtıcısı",
+       "8516.10"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "8517.62/21",
+     "f": "",
+     "alinti": "diğer cihazlarla kablosuz iletişim kurmasını sağlayan radyo alıcı-vericisi",
+     "anlam": "Akıllı saat."
+    },
+    {
+     "m": "8518.30/1",
+     "f": "",
+     "alinti": "1 (16. Bölümün 3 no.lu Notu), 3(b) ve 6 no.lu Genel Yorum Kuralları",
+     "anlam": "Kulaklık."
+    },
+    {
+     "m": "8516.10/2",
+     "f": "",
+     "alinti": "1, 2(a) ve 6 no.lu Genel Yorum Kuralları uygulanmaktadır",
+     "anlam": "Eksik eşya."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sinifgorus-cihaz-k1",
+     "deste": "kavram",
+     "on": "Bluetooth akıllı saat hangi alt pozisyondadır?",
+     "arka": "8517.62",
+     "m": "8517.62/21"
+    },
+    {
+     "id": "sinifgorus-cihaz-k2",
+     "deste": "kavram",
+     "on": "Tablet bilgisayar hangi alt pozisyondadır?",
+     "arka": "8471.30",
+     "m": "8471.30/4"
+    },
+    {
+     "id": "sinifgorus-cihaz-k3",
+     "deste": "kavram",
+     "on": "Şarj kutulu Bluetooth kulaklık?",
+     "arka": "8518.30",
+     "m": "8518.30/1"
+    },
+    {
+     "id": "sinifgorus-cihaz-k4",
+     "deste": "kavram",
+     "on": "Bobini eksik su ısıtıcısında hangi kural uygulanmıştır?",
+     "arka": "1, 2(a) ve 6",
+     "m": "8516.10/2"
+    },
+    {
+     "id": "sinifgorus-cihaz-k5",
+     "deste": "kavram",
+     "on": "Av tüfeğine takılan taşınabilir lamba?",
+     "arka": "8513.10",
+     "m": "8513.10/1"
+    }
+   ],
+   "gorsel": {
+    "tip": "harita",
+    "ad": "Esas işlev neyi gösterir?",
+    "gruplar": [
+     {
+      "ad": "Veri işleyen ve ileten",
+      "ogeler": [
+       {
+        "ad": "Tablet",
+        "ayrinti": "8471.30"
+       },
+       {
+        "ad": "Akıllı saat",
+        "ayrinti": "8517.62"
+       }
+      ]
+     },
+     {
+      "ad": "Ses veren",
+      "ogeler": [
+       {
+        "ad": "Kablosuz kulaklık",
+        "ayrinti": "8518.30"
+       }
+      ]
+     },
+     {
+      "ad": "Isıtan ve aydınlatan",
+      "ogeler": [
+       {
+        "ad": "Su ısıtıcısı",
+        "ayrinti": "8516.10"
+       },
+       {
+        "ad": "Tüfek lambası",
+        "ayrinti": "8513.10"
+       }
+      ]
+     },
+     {
+      "ad": "Taşıt donanımı",
+      "ogeler": [
+       {
+        "ad": "Ön cam sileceği",
+        "ayrinti": "8512.90"
+       }
+      ]
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Akıllı saat saat değil, konuşan cihazdır."
+    },
+    {
+     "tip": "sayı",
+     "metin": "84.71 bilgisayar, 85.17 iletişim, 85.18 ses."
+    }
+   ],
+   "tuzak": [
+    "Akıllı saati yalnız bileğe takıldığı için saat faslına koymayın.",
+    "Tablet hücresel ağa bağlanabilir; görüş yine 8471.30’dur.",
+    "Av tüfeğine takılması lambayı silah aksamı yapmaz."
+   ]
+  }
+ ]
+}

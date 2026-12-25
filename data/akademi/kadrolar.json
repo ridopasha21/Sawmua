@@ -2513,7 +2513,8 @@
        "ders": "raportor"
       },
       {
-       "ad": "Devlet Memurları Eğitimi Genel Planı"
+       "ad": "Devlet Memurları Eğitimi Genel Planı",
+       "ders": "egitimplani"
       },
       {
        "ad": "Eğitim Bilimleri -Eğitim Programı Geliştirme, -Eğitimde Ölçme ve Değerlendirme Yöntemleri, -Yetişkin Eğitimi, -Öğretim İlke ve Yöntemleri, -Öğretim Teknolojileri ve Materyal Tasarımı."
@@ -2719,7 +2720,8 @@
      "not": "İlandaki karşılığı: TAŞRA / HUKUK HİZMETLERİ MÜDÜRÜ",
      "konular": [
       {
-       "ad": "İdare Hukuku"
+       "ad": "İdare Hukuku",
+       "ders": "idarehukuku"
       },
       {
        "ad": "2004 sayılı İcra ve İflas Kanunu",
@@ -3439,13 +3441,15 @@
        "ders": "gumruklab"
       },
       {
-       "ad": "3501 Sayılı Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme Hakkında Kanun"
+       "ad": "3501 Sayılı Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme Hakkında Kanun",
+       "ders": "hssozlesme"
       },
       {
        "ad": "İstatistik Pozisyonlarına Bölünmüş Türk Gümrük Tarife Cetveli (2025 Yılı için CK 2024/9376)"
       },
       {
-       "ad": "Sınıflandırma AVİ`leri; Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme uyarınca uygulanması gereken ekli Sınıflandırma Görüşleri (8971 s.CK)"
+       "ad": "Sınıflandırma AVİ`leri; Uyumu Sağlanmış (Armonize) Mal Tanımı ve Kodlama Sistemi Hakkında Uluslararası Sözleşme uyarınca uygulanması gereken ekli Sınıflandırma Görüşleri (8971 s.CK)",
+       "ders": "sinifgorus"
       },
       {
        "ad": "G.G.T.(Tarife) Seri No 11; Tarife Bilgisi Başvurusu (BTB verilemeyen hallerde tarife bilgisinin verilmesi)",
