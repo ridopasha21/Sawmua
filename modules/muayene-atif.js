@@ -17,6 +17,9 @@ export const BELGELER = {
   KAY: { dosya: '9.5.10371', ad: 'İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7)', kisa: 'Kayda Bağlı Mallar Tebliği', url: MBS(10371, 9), kalip: 'Kayda Bağlı Mallar Tebliği' },
   ISS: { dosya: '9.5.8791', ad: 'İhracat Sayılan Satış ve Teslimler Hakkında Tebliğ (İhracat: 2005/2)', kisa: 'İhracat Sayılan Satışlar Tebliği', url: MBS(8791, 9), kalip: 'İhracat Sayılan Satışlar Tebliği' },
   K5607: { dosya: '1.5.5607', ad: '5607 sayılı Kaçakçılıkla Mücadele Kanunu', kisa: '5607', url: 'https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5607.htm', kalip: '5607(?: sayılı Kanun)?' },
+  T4: { dosya: '9.5.23812', ad: 'Gümrük Genel Tebliği (Transit Rejimi) (Seri No: 4)', kisa: 'Transit Tebliği', url: MBS(23812, 9), kalip: 'Transit Tebliği' },
+  TIRT: { dosya: '9.5.14635', ad: 'Gümrük Genel Tebliği (TIR İşlemleri) (Seri No: 1)', kisa: 'TIR Tebliği', url: MBS(14635, 9), kalip: 'TIR Tebliği' },
+  T14: { dosya: '9.5.39137', ad: 'Gümrük Genel Tebliği (Transit Rejimi) (Seri No: 14)', kisa: 'İzinli Gönderici Tebliği', url: MBS(39137, 9), kalip: 'İzinli Gönderici Tebliği' },
   OTS: { dosya: 'soz-ortak-transit', ad: 'Ortak Transit Rejimine İlişkin Sözleşme', kisa: 'Ortak Transit Sözleşmesi', url: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:21987A0813(01)', kalip: 'Ortak Transit Sözleşmesi' },
   TIR: { dosya: 'soz-tir', ad: 'TIR Sözleşmesi (1975)', kisa: 'TIR Sözleşmesi', url: 'https://unece.org/transport/documents/2023/01/standards/tir-handbook', kalip: 'TIR Sözleşmesi' },
 };

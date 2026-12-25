@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+
+
+## 26.12.2026: Mevzuat güncellemesi
+
+- Mevzuat’a iki belge eklendi: “4458 Sayılı Gümrük Kanununa Göre Tasfiye Edilecek Bazı Eşyaya Uygulanacak Ek Mali Yükümlülük Esaslarının Düzenlenmesi Hakkında Karar” (Karar Sayısı: 12153) ve 5015 sayılı Petrol Piyasası Kanunu’na göre 2027 yılında uygulanacak idari para cezaları hakkında Tebliğ. İkisi de 25.12.2026 tarihli ve 33471 sayılı Resmî Gazete’de yayımlandı.
+- Petrol Piyasası Kanunu’nun metni yenilendi: sonundaki ceza tablosu 2027 tutarlarını gösteriyor.
+
 ## 25.12.2026: Akademi’ye 25 yeni soru
 
 - Akademi’ye 25 yeni özgün soru eklendi: boru hattı ve elektrik teliyle gelen eşya, antrepoda akaryakıt karıştırma, tarife bilgisi, TAREKS, yurt dışı yüklenme senedi, kurumlar arası geçici görevlendirme, şirket ve marka alım desteği, yurt dışı tanıtım desteği. Toplam 3.669 soru, 258 ders.
@@ -21,6 +28,14 @@
 - 45 çözümlü olay, 30 soru-cevap ve 41 yeni test sorusu eklendi. İki işlem yan yana karşılaştırılabilir, 12 sürenin son günü hesaplanır, altı belge örneği üzerinden nereye bakılacağı gösterilir.
 - Metindeki her madde numarasına basınca resmî metni açılır. İşlem tarihinden sonra değişen maddeler ayrıca uyarılır.
 - Gümrük Kanunu’nda birinci fıkrası bitişik yazılan maddeler de artık fıkra fıkra açılıyor; anılan fıkra bütün bölümlerde tek başına gösterilir.
+
+## 25.12.2026: Transit Muayenesi ve NCTS bölümü yeniden yazıldı
+
+- Bölümde 18 ders var: transit türleri, beyan, teminat, mühür, süre, hareket, yol, varış, ibra, araştırma, eksik ve fazla eşya, farklı cins, TIR, basitleştirme ve NCTS Faz 5 mesajları. Her adımın altında hükmün anlamı ve tıklanınca açılan resmî madde metni bulunuyor.
+- “Transit Beyannamesinde Ne Yapmalıyım?” sekiz başlıkta yanıt veriyor: aşama, belgeler, hükümler, muayene kontrolü, yetkili birim, sistem kaydı, ihlal değerlendirmesi ve sonraki aşama. Ayrıca soru sorarak doğru yolu bulan bir ağaç var.
+- On iki usulsüzlük, olaydan mevzuat dayanağına aynı sırayla anlatılıyor. İdari yaptırım ile adli bildirim ayrı gösteriliyor.
+- 48 örnek olay ayrıntılı çözümüyle, 18 kısa test ve 27 sık sorulan soru yazıldı. İzinli alıcı bilgisi, Gümrük Yönetmeliğindeki basitleştirmeler arasında yer almadığı için kaldırıldı.
+- Yazılan her madde, fıkra ve bent resmî metinle otomatik testte karşılaştırılıyor.
 
 ## 25.12.2026: KEMT çıktısındaki KDV notu kaldırıldı
 

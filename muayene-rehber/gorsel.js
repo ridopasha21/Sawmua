@@ -37,18 +37,21 @@ export const guvence = g => details(g.ad, p(g.hukum),
 
 /** Örnek olayın ayrıntılı çözümü. */
 const ZINCIR = [['olay', 'Olay'], ['nitelik', 'Hukuki nitelendirme'], ['delil', 'Deliller'], ['makam', 'Yetkili makam'], ['islem', 'İşlem'], ['dayanak', 'Dayanak']];
+export const zincirListesi = z => add(element('dl', '', { class: 'rehber-zincir' }),
+  ...ZINCIR.filter(([a]) => z[a]).flatMap(([a, ad]) => [element('dt', ad), Array.isArray(z[a]) ? add(element('dd'), list(z[a], a === 'islem')) : zengin('dd', z[a])]));
 export const cozum = c => {
   const k = c.cozum ?? {}, dizi = x => Array.isArray(x) ? x : [x], n = element('div', '', { class: 'rehber-cozum' });
   const ek = (ad, icerik) => { if (icerik) add(n, h(ad, 4), icerik); };
   ek('Diğer seçenekler neden uymuyor?', k.diger ? (Array.isArray(k.diger) ? list(k.diger) : p(k.diger)) : null);
+  ek('Olay farklı olsaydı?', k.baska ? p(k.baska) : null);
   ek('İşlem sırası', k.sira ? list(k.sira, true) : null);
   ek('İstenecek belgeler', k.belge ? list(dizi(k.belge)) : null);
   ek('Kontrol edilecek bilgiler', k.kontrol ? list(dizi(k.kontrol)) : null);
   ek('Kim karar verir?', k.makam ? p(k.makam) : null);
   ek('Sık yapılan hata', k.hata ? list(dizi(k.hata)) : null);
   ek('Bu bilgiyle karar verilemeyen nokta', k.eksik ? p(k.eksik) : null);
-  if (c.zincir) add(n, h('Olaydan işleme', 4), add(element('dl', '', { class: 'rehber-zincir' }),
-    ...ZINCIR.filter(([a]) => c.zincir[a]).flatMap(([a, ad]) => [element('dt', ad), zengin('dd', c.zincir[a])])));
+  ek('Hangi hüküm, ne diyor?', k.dayanak ? list(k.dayanak) : null);
+  if (c.zincir) add(n, h('Olaydan işleme', 4), zincirListesi(c.zincir));
   return n.childElementCount ? n : null;
 };
 

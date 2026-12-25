@@ -60,8 +60,8 @@ test('Transit: mühür ve eksik kayıt tespit edilir; kayıt, suç ve ibra üret
   assert.equal(x.status, 'risk');
   assert.equal(x.risk, true);
   assert.equal(x.lesson.id, 'kap-farki');
-  assert.match(x.flags.join(' '), /m\.240\/1/);
-  assert.match(evalRehber(TRANSIT, { date, transitType:'ulusal', stage:'varis', issue:'eksik', description:'Eşya', amount:'2 kap' }).flags.join(' '), /28 gündür/);
+  assert.match(JSON.stringify(x.bolumler), /m\.240\/1/);
+  assert.match(JSON.stringify(evalRehber(TRANSIT, { date, transitType:'ulusal', stage:'varis', issue:'eksik', description:'Eşya', amount:'2 kap' }).bolumler), /28 gündür/);
   assert.match(x.flags.join(' '), /Mühür/);
   assert.match(x.flags.join(' '), /suç, ceza, ibra veya teslim sonucu vermez/);
   assert.equal(evalRehber(TRANSIT, { date, transitType:'ortak', stage:'hareket', issue:'none', amount:'2', description:'Makine' }).status,'eksik');

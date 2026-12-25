@@ -180,3 +180,21 @@ test('İhracat: bütün konular telefonda taşmadan ve hatasız açılır', asyn
   }
   expect(hata).toEqual([]);
 });
+
+test('Transit: karar ağacı ve sekiz başlıklı yanıt, usulsüzlük olayı ve açılan madde metni', async ({ page }) => {
+  await page.setViewportSize({width:390,height:800});
+  await page.goto('/muayene-rehber/?mod=transit#islem');
+  await page.getByText('Fark buldum: soruları yanıtla, yolu bul').click();
+  for (const ad of ['Varış idaresinde','Hayır, serbest dolaşımda değil','TIR karnesi','Kap eksik']) await page.getByRole('button',{name:ad,exact:true}).click();
+  const out = page.locator('#rehber-sonuc');
+  await expect(out.locator('.rehber-plan')).toHaveCount(8);
+  await expect(out.locator('.rehber-plan').nth(6)).toContainText('üç ay');
+  await expect(out).not.toContainText('Beyan edilen miktarı birimiyle');
+  await page.locator('#rehber-sekmeler a[href="#analiz"]').click();
+  const olay = page.locator('#analiz details').filter({has: page.locator('summary', {hasText:/^Transit süresi aşıldı$/})});
+  await olay.locator('summary').click();
+  await expect(olay).toContainText('Hukuki nitelendirme');
+  await olay.locator('[data-ref="T4:m.36/2"]').first().click();
+  await expect(page.locator('.atif-panel')).toContainText(/süre/i);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
