@@ -327,7 +327,7 @@ function tazelikCiz() {
   $('ebti-durum').textContent = veri.ebti ? 'Ortak HS6’ya göre · arşiv: ' + trTarih(veri.ebti.meta.tarih) : 'AB arşivi yüklenemedi; süzgeç kullanılamıyor.';
   tazelikCiz();
   const eksik = Object.entries(veri).filter(([, v]) => !v).map(([k]) => k);
-  if (eksik.length) $('durum').before(el('p', 'Şu listeler yüklenemedi, ilgili sütunlar “yüklenemedi” der: ' + eksik.join(', ') + '.', 'warning'));
+  if (eksik.length) $('durum').before(el('p', 'Şu listeler yüklenemedi. İlgili sütunlarda “Yüklenemedi” yazısı görünür: ' + eksik.join(', ') + '.', 'warning'));
   const h = decodeURIComponent(location.hash.slice(1)).replace(/[\s.]/g, '');
   if (/^\d{3,12}$/.test(h) && fasilAdi(h.slice(0, 2))) $('ara').value = h.length === 4 ? pozKod(h) : h;
   fasilAc(/^\d{2,12}$/.test(h) && fasilAdi(h.slice(0, 2)) ? h.slice(0, 2) : '01');

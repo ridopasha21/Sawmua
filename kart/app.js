@@ -280,7 +280,7 @@ async function ekBilgiler(d, tarih, ozet) {
     else {
       blok.append(el('p', 'Menşe ' + ulke.ad + ': İGV %' + iv.oran.replace('.', ',') + (iv.dipnotUygulandi ? ' (dipnot)' : ' · ' + iv.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ') + ' sütunu') +
         (iv.digerUlkeler !== null ? ' · Diğer Ülkeler %' + iv.digerUlkeler.replace('.', ',') : '')));
-      if (iv.tercihli) blok.append(el('p', 'İndirimli İGV yalnız tercihli menşeinin belgelendirilmesiyle uygulanır; A.TR ile gelen AB ve Türk menşeli olmayan eşyada Diğer Ülkeler oranı alınır (3351 m.2/2).', 'muted'));
+      if (iv.tercihli) blok.append(el('p', 'İndirimli İGV yalnız tercihli menşenin belgelenmesiyle uygulanır; A.TR ile gelen AB ve Türk menşeli olmayan eşyada Diğer Ülkeler oranı alınır (3351 m.2/2).', 'muted'));
       for (const n of iv.dipnotlar) if (n.metin) blok.append(el('p', 'Dipnot (' + n.no + '): ' + n.metin, 'muted'));
       const k = el('p', '', 'kaynak'); k.append(dis(igvVeri.meta.karar + ', ' + iv.ek.replace(/^\d+ sayılı Karar /, '') + ' · satır ' + iv.satir, igvVeri.meta.url)); blok.append(k);
     }
@@ -365,7 +365,7 @@ async function agacCiz(d, fasilNo = d.slice(0, 2)) {
   const [agac, fas] = await Promise.all([agacYukle(fasilNo), fasilYukle(fasilNo)]);
   const bolum = genel.bolumler.find(b => b.fasillar.some(f => f.no === fasilNo));
   $('agac-baslik').replaceChildren(el('span', 'Tarife ağacı · ' + (bolum ? 'Bölüm ' + bolum.bolum + ' › ' : '') + 'Fasıl ' + fasilNo), el('span', fas?.baslik ?? '', 'agac-metin agac-fasil'));
-  if (!agac) { host.replaceChildren(bolumGezgini(fasilNo), el('p', 'Bu fasılın ağacı yüklenemedi.', 'muted')); return; }
+  if (!agac) { host.replaceChildren(bolumGezgini(fasilNo), el('p', 'Bu faslın tarife ağacı yüklenemedi.', 'muted')); return; }
   const s = agac.satirlar, sec = s.findIndex(r => r[0] === d), yol = sec >= 0 ? agacYolu(s, sec) : new Set();
   const liste = el('ul', '', 'agac-pozlar');
   // Pozisyon grupları tire 0 satırlarından başlar; pozisyon satırı cetvelde yazılmamışsa ilk kodlu satır grubun başıdır.

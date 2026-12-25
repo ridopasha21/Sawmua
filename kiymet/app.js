@@ -66,7 +66,7 @@ ilerleme();
 const girdi = (id, ad, ip = '') => `<label data-alan="${id}">${esc(ad)}<input name="${id}" inputmode="decimal" placeholder="${esc(ip)}"></label>`;
 $('#kiymet-alanlar').innerHTML = `<label>Teslim şekli<select name="teslim">${TESLIM.map(t => `<option value="${t.id}"${t.id === 'FOB' ? ' selected' : ''}>${esc(t.ad)}</option>`).join('')}</select></label>`
   + girdi('fiyat', 'Fatura bedeli', 'Örn. 20.000') + girdi('kur', 'Kur (TL)', 'Tescil günü, döviz satış') + girdi('on', 'Teslim yerinden çıkış yerine kadar taşıma ve yükleme', 'Yoksa 0')
-  + girdi('navlun', 'Navlun (giriş yerine kadar)') + girdi('sigorta', 'Sigorta') + girdi('navlunKur', 'Navlunun kuru', 'Fatura parasıyla aynıysa boş') + girdi('sigortaKur', 'Sigortanın kuru', 'Fatura parasıyla aynıysa boş')
+  + girdi('navlun', 'Navlun (giriş yerine kadar)') + girdi('sigorta', 'Sigorta') + girdi('navlunKur', 'Navlunun kuru', 'Para birimi faturadakiyle aynıysa boş bırak') + girdi('sigortaKur', 'Sigortanın kuru', 'Para birimi faturadakiyle aynıysa boş bırak')
   + '<label data-alan="emsalsiz">Navlun ya da sigorta belgesi<select name="emsalsiz"><option value="">Var ya da emsal biliniyor</option><option value="1">Yok; %10 navlun ve %3 sigorta şartları tamam</option></select></label>' + girdi('fob', 'FOB kıymeti (sigortanın %3’ü için)');
 const satir = ([id, ad, ip]) => girdi(id, ad, ip);
 $('#ilave-alanlar').innerHTML = ILAVELER.map(satir).join(''); $('#indirim-alanlar').innerHTML = INDIRIMLER.map(satir).join('');

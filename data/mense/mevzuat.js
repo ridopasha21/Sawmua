@@ -5,7 +5,7 @@ export const KONTROL = '2026-12-24';
 const MG = (no, tertip = 5, tur = 7) => `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`;
 
 export const KATMANLAR = [
-  { id: 'kanun', ad: 'Gümrük Kanunu', bagli: true, not: '4458 sayılı Kanunun 17-22. maddeleri menşein iki türünü ayırır: tercihsiz menşe (17-21) ve tercihli menşe (22). Teminat, tahakkuk, geri verme ve ceza hükümleri de buradadır.' },
+  { id: 'kanun', ad: 'Gümrük Kanunu', bagli: true, not: '4458 sayılı Kanunun 17-22. maddeleri menşenin iki türünü ayırır: tercihsiz menşe (17-21) ve tercihli menşe (22). Teminat, tahakkuk, geri verme ve ceza hükümleri de buradadır.' },
   { id: 'duzenleyici', ad: 'Cumhurbaşkanı kararı ve yönetmelik', bagli: true, not: 'Gümrük Yönetmeliği şahadetnameyi, 2006/10895 sayılı Karar A.TR belgesini, her anlaşmanın kendi yönetmeliği tercihli menşe kurallarını düzenler. Belgenin süresi ve şekli için önce o ülkenin yönetmeliğine bakılır.' },
   { id: 'teblig', ad: 'Tebliğ ve genelge', bagli: 'idare', not: 'Gümrük Genel Tebliği (Gümrük İşlemleri) Seri No: 10 belgelerin kontrolünü, sonradan kontrolü ve sonucunu anlatır. Genelgeler idareye uygulama talimatıdır.' },
   { id: 'aciklayici', ad: 'Bakanlık tablosu ve açıklamaları', bagli: false, not: 'Türkiye PEM Matrisi, Yönetmeliğin gönderme yaptığı Bakanlık tablosudur; çapraz kümülasyonda esas alınır. Sıkça sorulan sorular ise bağlayıcı değildir, uygulamayı anlamaya yardım eder.' },
@@ -23,7 +23,7 @@ export const DUZENLEMELER = [
     M('m.20', 'Belirli ülkelerin eşyasına uygulanan hükümleri aşmak için yapıldığı anlaşılan işlem menşe kazandırmaz.', 'Önlem uygulanan ülkenin eşyası üçüncü ülkede kısa ve basit bir işlem görmüşse bu maddeyi düşün.'),
     M('m.21', 'Mevzuatta öngörülen hallerde menşe belgeyle ispat edilir; belge olsa bile ciddi şüphede idare ek kanıt isteyebilir.', 'Belge ibraz edilmiş olması incelemeyi kapatmaz.'),
     M('m.22', 'Tercihli menşe kuralları, anlaşmalardan ya da tek taraflı tercihlerden yararlanacak eşya için ayrıca belirlenir.', 'İndirimli vergi isteniyorsa ilgili anlaşmanın yönetmeliğini aç.'),
-    M('m.56', 'Üretildiği ülkeden başka bir ülkenin ürünüymüş gibi isim veya simge taşıyan eşya ithal edilemez; işaretin kaldırılması ya da gerçek menşein gösterilmesi için gümrük gözetiminde işlem yapılabilir.', 'Üzerinde “Made in …” yazan ülke ile belgedeki ülke tutmuyorsa hem menşei hem bu maddeyi incele.'),
+    M('m.56', 'Üretildiği ülkeden başka bir ülkenin ürünüymüş gibi isim veya simge taşıyan eşya ithal edilemez; işaretin kaldırılması ya da gerçek menşenin gösterilmesi için gümrük gözetiminde işlem yapılabilir.', 'Üzerinde “Made in …” yazan ülke ile belgedeki ülke tutmuyorsa hem menşei hem bu maddeyi incele.'),
     M('m.198', 'Ödenmesi gereken vergi, yetkili makamın yanlış onayından kaynaklanıyor ve yükümlü özenli davranmışsa bazı hallerde kaydedilmez.', 'Sonradan kontrolde ihracatçı ülke idaresi kendi hatasını bildirirse bu maddeye bak.'),
     M('m.211', 'Kanunen ödenmemesi gereken vergiler, tebliğden itibaren üç yıl içinde başvurulursa geri verilir.', 'Vergi en baştan hiç alınmamalıydı ise bu maddeye bakılır. Belgenin sonradan getirilmesi ayrı durumdur: m.214.'),
     M('m.214', 'Uluslararası anlaşmalar çerçevesinde belirlenen hallerde vergi geri verilir; başvuru, verginin tebliğinden itibaren bir yıl içinde yapılır.', 'A.TR veya menşe belgesi ithalattan sonra getirilirse farkın iadesi bu maddeyle istenir. Bir yıllık başvuru süresi ile belgenin kendi geçerlilik süresi ayrı ayrı aranır.', { alt: ['t10:m.6'] }),
@@ -36,7 +36,7 @@ export const DUZENLEMELER = [
     M('m.40', 'Şahadetnamede bulunacak bilgiler: gönderen, alıcı, kap bilgisi, cins ve ağırlık, yetkili makamın onayı, işçilikle kazanılan menşede açıklama.', 'Yazım eksikliğini hemen ret sebebi yapma: a, b, ç ve e bentlerindeki eksiklikte karar idare amirinindir.'),
     M('m.41', 'Şahadetnamenin incelenmesi ve ihracatçı ülkeye sonradan kontrol için gönderilmesi.', 'Şüphe varsa eşya teminatla teslim edilebilir; belge ihracatçı ülkenin yetkili makamına sorulur.'),
     M('m.42', 'Türkiye’den ihracatta şahadetnamenin yetkili makamca düzenlenmesi.'),
-    M('m.205', 'Önlem, ilave gümrük vergisi ve mali yükümlülüklerin serbest dolaşıma girişte uygulanması ve menşein şahadetnameyle ispatı.', 'Önce 4. fıkraya bak: tercihli belge, önlem ülkesi menşei beyanı ya da AB’den A.TR varsa şahadetname aranmaz. Birden fazla önlem veya ülkesine göre farklı oran varsa yine aranır; gelmezse en yüksek tutar alınır.', { ust: ['kanun:m.17'], alt: ['yonetmelik:m.38'] }),
+    M('m.205', 'Önlem, ilave gümrük vergisi ve mali yükümlülüklerin serbest dolaşıma girişte uygulanması ve menşenin şahadetnameyle ispatı.', 'Önce 4. fıkraya bak: tercihli belge, önlem ülkesi menşei beyanı ya da AB’den A.TR varsa şahadetname aranmaz. Birden fazla önlem veya ülkesine göre farklı oran varsa yine aranır; gelmezse en yüksek tutar alınır.', { ust: ['kanun:m.17'], alt: ['yonetmelik:m.38'] }),
   ], { tur: 'Yönetmelik', url: MG(13472) }),
   D('gbk', 'duzenleyici', 'Türkiye ile AB Arasında Oluşturulan Gümrük Birliğinin Uygulanmasına İlişkin Esaslar Hakkında Karar (2006/10895)', '2006/10895', null, [
     M('m.3', 'Serbest dolaşım: Türkiye’de veya Toplulukta elde edilen ya da üçüncü ülkeden gelip ithal işlemleri bitmiş, vergileri tahsil edilmiş ve iade edilmemiş eşya.'),

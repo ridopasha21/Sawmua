@@ -51,7 +51,7 @@
 <div class="fields"><label>Gümrük birimi (isteğe bağlı) <input id="office" maxlength="100"></label><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label></div>
 <div class="buttons"><button type="button" id="draft-clear">Belgeyi ve sepeti temizle</button><small id="draft-status" role="status">Belge bu sekmede otomatik saklanır.</small></div>
 <details id="case-people" open><summary>Hakkında işlem yapılan kişiler</summary>
-<p class="muted">Adı, soyadı ve pasaport no yalnız çıktıya yazılır. Hiçbir yere gönderilmez ve kaydedilmez; sayfa yenilenince silinir, bu yüzden yazdırmadan önce yenileme.</p>
+<p class="muted">Ad, soyad ve pasaport numarası yalnızca çıktıda görünür. Hiçbir yere gönderilmez ve kaydedilmez; sayfa yenilenince silinir, bu yüzden yazdırmadan önce yenileme.</p>
 <div id="case-person-entries"></div><button type="button" id="case-person-add">Kişi ekle</button></details>
 <details open><summary>Excel’den toplu giriş</summary>
 <p>İlk satır başlık olabilir. Yeni şablon 9 temel veya 15 ayrıntılı sütunlu. Eski 10, 19, 20 ve 21 sütunlu şablonlar da kabul edilir. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. Tarife numarasını Excel’de metin biçiminde tut.</p>
@@ -80,7 +80,7 @@
 <label>Birim<input name="unit" list="kemt-units" maxlength="40" required></label>
 <datalist id="kemt-units"><option value="adet"><option value="kg"><option value="gram"><option value="litre"><option value="set"><option value="paket"><option value="karton"></datalist>
 </div></fieldset>
-<details class="calc-direction"><summary>Hesap yönünü değiştir</summary><label>Belgenin hesap yönü <select id="direction"><option>İthalat</option><option>İhracat</option></select></label><small>Değişiklik bu kalem uygulandığında belgeye yansır. Önceki hesaplanan kalemler yeniden hesaplanmalıdır.</small></details>
+<details class="calc-direction"><summary>Hesap yönünü değiştir</summary><label>Belgenin hesap yönü <select id="direction"><option>İthalat</option><option>İhracat</option></select></label><small>Değişiklik bu kaleme uygulandığında belgeye yansır. Daha önce hesaplanan kalemleri yeniden hesapla.</small></details>
 <p class="warning">Uygulanacak oranları doğrula. Standart ithalatta matrahları buradan hesaplatabilir veya gerektiğinde elle girebilirsin. Doğrudan vergi tutarı girersen o satırda oran ve matrah girme. GTİP ve vergiye esas tarih eşleştiğinde doğrulanmış oranlar otomatik dolar. Ticari TRT bandrolü için matraha ÖTV ve TRT bandrolünü dahil etme. Yolcuya ilişkin maktu bandrolü bu yüzde akışıyla hesaplama. Kültür kesintisi için doğrulanmış tutarı veya oran ve matrahı gir. Kesinti varsa TRT bandrolü, ÖTV ve KDV için otomatik matrah kullanılmaz.</p>
 <div class="fields"><label>Birim kıymet (TL, 1 birim için)<input name="unitValue" aria-describedby="unit-value-note" inputmode="decimal" maxlength="24" placeholder="ör. 6.150,0000" autocomplete="off"></label><label>Kıymet (TL)<input name="directValue" type="number" min="0" step="0.01"></label></div>
 <p id="bank-review-note" class="warning" hidden></p>
@@ -157,7 +157,7 @@
 <label class="check-label"><input id="kulce-uygula" name="kulceUygula" type="checkbox" aria-controls="kulce-fields"> Özel KDV matrahı (külçe bedeli düşümü)</label>
 <p id="kulce-kapali" class="muted">Kapalıyken geçerli oranla KDV kendiliğinden hesaplanır. Külçe düşümü gereken kalemde bu sonuç ön hesaptır. <a href="https://gib.gov.tr/mevzuat/kanun/436/madde/7919" rel="noopener noreferrer" target="_blank">KDV Kanunu m.23/e</a></p>
 <fieldset id="kulce-fields" hidden disabled><legend>Külçe bedeli düşümü</legend>
-<p class="muted">KDV matrahından eşyanın içerdiği külçe altın (gümüşte külçe gümüş) bedeli düşülür: has hesabına giren gram × milyem / 1000 × Borsa İstanbul’da son işgünü oluşan külçe gram kapanış fiyatı. <a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener noreferrer" target="_blank">KDV Kanunu m.23/e</a> · <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fuser_upload%2FTebligler%2FKDV%2Fkdv_genteb.htm" rel="noopener noreferrer" target="_blank">KDV GUT III/A-4.2</a></p>
+<p class="muted">KDV matrahından eşyanın içerdiği külçe altın (gümüşte külçe gümüş) bedeli düşülür: has hesabına giren gram × milyem / 1000 × Borsa İstanbul’da son iş gününde oluşan külçenin gram kapanış fiyatı. <a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener noreferrer" target="_blank">KDV Kanunu m.23/e</a> · <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fuser_upload%2FTebligler%2FKDV%2Fkdv_genteb.htm" rel="noopener noreferrer" target="_blank">KDV GUT III/A-4.2</a></p>
 <div class="fields">
 <label>Ayar<select id="kulce-ayar"><option value="">Seç</option><option value="8">8 ayar</option><option value="14">14 ayar</option><option value="18">18 ayar</option><option value="21">21 ayar</option><option value="22">22 ayar</option><option value="24">24 ayar</option></select></label>
 <label>Milyem (binde)<input name="kulceMilyem" inputmode="decimal" maxlength="8" placeholder="ör. 916"></label>
