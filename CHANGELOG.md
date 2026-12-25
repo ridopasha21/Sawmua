@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 25.12.2026: Akademi’de Anayasa dersine 24 yeni soru
+
+- Akademi’de Anayasa dersine 24 özgün soru eklendi (temel haklar, seçimler, Meclisin denetim yolları, olağanüstü hâl, mahallî idareler, Anayasa Mahkemesi). Ders 62 soruya çıktı. Toplam 254 ders, 3.297 soru.
+
 ## 25.12.2026: Akademi’de günlük eşyalarla sınıflandırma
 
 - Akademi’deki Sınıflandırma Görüşleri dersine (8971 sayılı Karar) iki yeni konu eklendi: “Birlikte satılan ve eksik sunulan eşya” ile “Günlük hayattan eşyalar”. Kahveyle satılan fincan, sürprizli yumurta, demonte bisiklet, drone, bit şampuanı, termos bardak gibi 18 görüş ve 15 özgün soru var. Metinler Resmî Gazete ekinin sayfa görüntüleriyle karşılaştırıldı. Toplam 254 ders, 3.273 soru, 4.985 madde.
