@@ -273,4 +273,13 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Hata bildirme (24.12.2026):** Bütün sayfaların altında, hata görenlerin r.kardas@ticaret.gov.tr adresine yazabileceği güzel bir dille anlatılsın. (yapıldı)
 - **Menşe (24.12.2026):** Taşıt ve Yolcu gibi öğretici bir bölüm olsun; menşe belgeleri, çapraz kümülasyon ve serbest ticaret anlaşmaları ithalat ve ihracat için anlatılsın. (yapıldı: `mense/`)
 - **Gümrük kıymeti (24.12.2026):** Taşıt ve Yolcu gibi, kıymeti de baştan sona öğreten bir bölüm olsun. (yapıldı: `kiymet/`)
+- **Oyun soruları (25.12.2026):** “Hangi madde, neden?” oyununda ne sorulduğu anlaşılmıyor; bu sorular düzeltilsin, öteki oyunların soruları da gözden geçirilsin. (yapıldı)
 - **KEMT çıktısı (25.12.2026):** “Ek notlar” kutusunun altında KDV ile ilgili not olmasın. (yapıldı)
+
+### 25.12.2026 · Muayene Rehberi 2.0
+- Muayene’nin altında iki ayrı giriş: İhracat ve Özel Gümrük Rejimleri, Transit Muayenesi ve NCTS.
+- Öğrenme, işlem rehberi, olay analizi, SSS, örnek olay ve testler ayrıdır. Gerçek kontrol durumu kullanıcı tarafından işaretlenir, PDF çalışma notu resmî evrak değildir.
+- Yalnız doğrulanmış resmî dayanaklar gösterilir. Gerçek MRN, kurum içi ekran, ibra, ceza ve muafiyet sonucu taklit edilmez. Tarihsel mevzuat ve hukuki görüş sınırı açık yazılır.
+- Ayrı Git dalı ve taslak PR. Açık onay olmadan main veya canlı yayın değişmez.
+- **İhracat ve Transit düzeni (25.12.2026):** “Bu iki modül, Yolcu ve Taşıt gibi derli toplu olsun. Muayene adımları, aranacak belgeler, görev ayrımı ve sonraki işlem tek tek anlatılsın. Hukuki dayanak da ilgili işlemin ve örnek olayın yanında gösterilsin.”
+- “Dayanak sadece madde numarası olmasın. İlgili adımın altında hükmün ne dediği ve muayenede nasıl uygulanacağı da yazılsın.”

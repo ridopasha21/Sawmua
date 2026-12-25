@@ -1177,7 +1177,34 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - `scripts/import-btb.py --kontrol 2026-12-25 --yeni` 1 yeni kayıt getirdi (fasıl 84); `data/btb/84.json`, `data/btb/index.json` ve önbellek değişti. `kaynak-takip.py --izleri-yaz` ile kontrol tarihi 25.12.2026 yapıldı. PR birleştirilmedi.
 
+### 25.12.2026 · Claude · Oyun soruları daha anlaşılır
+
+- Proje sahibi “Hangi madde, neden?” sorularının anlaşılmadığını bildirdi; öteki oyunların soruları da gözden geçirildi.
+- Yeni oyun sorusu yazma kuralı: olay günlük dille ve tam cümlelerle anlatılır, açık bir soruyla biter; soruda ve seçenekte madde kısaltması (GK, KMK, m.) bulunmaz, zor terim soruda açıklanır. Seçenek, maddeyi ezbere bilmeyene de bir şey anlatır. `tests/oyunlar-mevzuat.test.js` bunun bir bölümünü denetler.
+- Metni değişen sorular “bildiğin” sayısından düşer ve oyuncuya yeniden gelir; “Madde Madde”de sayım maddeye bağlı olduğu için korunur.
+
 ### 25.12.2026 · Claude · KEMT çıktısında KDV notu kaldırıldı
 
 - Proje sahibinin isteğiyle ziynet eşyasında külçe düşümsüz KDV seçilince “Ek notlar” kutusuna kendiliğinden yazılan cümle kaldırıldı (`kemt/app.js`). Kutuda yalnız memurun yazdığı not çıkar; not yoksa kutu görünmez.
 - Hesap, kaydetme düğmesi ve kalem ekranındaki “kullanıcı seçimi” ibaresi değişmedi.
+
+### Maviş · Sörf çevrimdışı paketi
+- Sörf’te kullanıcı paket indirmeyi başlatır. Tarife fasıl ağaçları ve ad dizini, yerel vergi/önlem dosyaları, yerel emsal seçkisi ve ekran dosyaları indirilir. Dış siteler ve dış kaynak görselleri paketlenmez.
+- `sorf/sw.js` yalnız Sörf kapsamındadır. `modules/cevrimdisi-*.js` ortak altyapıdır. Paket tamamlanmadan seçilebilir olmaz; yenileme yarıda kalırsa önceki paket korunur. Çevrimdışı sekme aynı paketin dosyalarını kullanır, canlı verilerle karışmaz.
+- Ekranda indirme zamanı ve doğrulama uyarısı, Excel dosya adında çevrimdışı işareti ve hesapta paketin günü görünür. Bu indirme tarihi, verinin resmî güncelliğinin kanıtı değildir. Sörf’te internetsiz yeni sekme, filtre/arama, Excel ve başarısız yenileme Chromium regresyonları var.
+
+### Maviş · GTİP’e bağlı vergi dayanakları
+- Sörf rozeti ve Araştırma Vergiler paneli aynı `data/vergi-dayanaklari.js` kayıtlarını kullanır. Yalnız resmî genelge/tebliğ/karar ve kamuya açık GİB özelgeleri; belge tarihi, numara, vergi, eşya koşulu, sonuç ve URL tutulur.
+- Özelge için belgede yazan 12 haneyi aynen eşleştir; komşu GTİP’e veya bütün pozisyona yayma. Bir tebliğ ürün niteliğine bağlıysa pozisyon bağlantısının sadece konuyu işaretlediğini yaz. Vergiye esas tarihten sonraki belgeler gösterilmez.
+- İlk seçki: saat kayışı, meyve suyu, yem/premiks, altın ziynet/sikke ve televizyon. Bu arşiv kapsamlı değildir ve hesap motorunda muafiyet, oran veya tahakkuk değişikliği yapmaz. Çevrimdışı paket yenilendiğinde yerel kartlar da gelir; asıl kaynak internet ister.
+
+### Maviş · Diğer araçların çevrimdışı paketleri
+- Ana sayfa, KEMT, Araştırma, Vergi Masası, Mevzuat ve diğer yerel ekranlar kendi “Çevrimdışı kullanım” bölümünden ayrı hazırlanır. Hazırlanmış ekranı tarayıcıda doğrudan açmak da çalışır. Sörf ve Akademi kendi kapsamlarını korur.
+- Paket kapsamları `modules/cevrimdisi-araclar.js` içinde. HTML/JS/CSS bağımlılıkları izlenir. Tarife ağaçları, BTB fasıl dosyaları ve Mevzuat metin/arama parçaları mevcut dizinlerden türetilir. Mevzuat ve Araştırma paketleri büyük olduğundan Wi-Fi önerilir. Bir dış portal, resmî PDF bağlantısı ya da canlı kur paketlenmez.
+- Paket yalnız herkese açık statik varlıkları içerir; KEMT formu, kimlik bilgileri ve çıktıları bu paket tarafından kaydedilmez. Açık ekranda kaydedilen kopya tarihi ve mevzuat/kur uyarısı gösterilir. Çevrimdışı destek, resmî güncellik iddiası değildir.
+
+### 25.12.2026 · Maviş · Muayene Rehberi 2.0
+- Yeni statik sayfa `muayene-rehber/`; iki giriş aynı arayüzü, ayrı resmî kaynak/olay verileriyle kullanır. Motor `modules/muayene-rehber.js`, içerik `data/muayene-rehber/`. Muayene ve TEV sayfasına yalnız geçiş bağlantıları eklenir.
+- Kaynak doğrulama günü, işlemin yürürlük tarihi değildir. İşlem günündeki metin ve belge yetkili idare kaydıyla ayrıca denetlenir. Belirsizlik, muafiyet/ceza/ibra sonucu sayılmaz. TIR, ortak ve ulusal transit birbirinin yerine kullanılmaz.
+- Liste durumları yalnız kullanıcıca işaretlenir; PDF tarayıcıdan üretilen çalışma notudur. Kurum içi sistemlere, ödeme/teminat verisine ve gerçek beyannameye bağlanmaz.
+- Hukuki Güvence #301 canlı olmadığı sürece yayımlanmış Mevzuat ekranına yönlendir. Devreye girince gerçek profil bağlantısını ayrı, onaylı entegrasyonla aç. Oran ve hesap motorları değiştirilmez.

@@ -225,3 +225,14 @@ a[href$="/akademi/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .hata-bildirme h2{margin:0 0 6px;font-size:1.05rem}.hata-bildirme p{margin:0;max-width:85ch;line-height:1.55}.hata-bildirme a{color:var(--link);font-weight:650;overflow-wrap:anywhere}
 .hata-bildirme .hata-not{margin-top:6px;color:var(--muted);font-size:.86rem}.hata-dugmeler{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.hata-durum{color:var(--muted);font-size:.88rem}
 @media print{.hata-bildirme{display:none!important}}
+
+.arac-cevrimdisi { margin-block: 0 1rem; padding: .7rem 1rem; }
+.arac-cevrimdisi > summary { cursor: pointer; font-weight: 700; }
+.arac-cevrimdisi > p { margin: .6rem 0; }
+.arac-cevrimdisi-ac { display: inline-block; margin-inline-start: .6rem; }
+.arac-cevrimdisi [hidden] { display: none; }
+@media print { .arac-cevrimdisi { display: none !important; } }
+
+/* Muayene Rehberi: URL moduna göre ortak menü ve kart simgeleri. */
+a[href$="muayene-rehber/?mod=ihracat"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h8l4 4v5M5 3v18h12v-4M13 3v5h4M8 12h4M8 16h4M14 14h8m-3-3 3 3-3 3'/%3E%3C/svg%3E")}
+a[href$="muayene-rehber/?mod=transit"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h12v11H3zM15 10h4l3 4v3h-7M15 14h7'/%3E%3Ccircle cx='6.5' cy='18' r='2'/%3E%3Ccircle cx='18.5' cy='18' r='2'/%3E%3C/svg%3E")}

@@ -14,7 +14,7 @@ const trTarih = s => s ? s.split('-').reverse().join('.') : '';
 const kisalt = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n)) + '…';
 const tl = n => n.toLocaleString('tr-TR') + ' TL';
 
-$('#kontrol').textContent = 'Kaynaklar son kontrol: ' + trTarih(KONTROL) + ' · Tebliğin son değişikliği 14.8.2026, Kararın 7.1.2026 işlendi.';
+$('#kontrol').textContent = 'Kaynaklar son kontrol: ' + trTarih(KONTROL) + ' · Tebliğin 14.08.2026, Kararın ise 07.01.2026 tarihli değişikliği işlendi.';
 
 // ---------- Atıf bağlantıları ----------
 const refAd = ref => {
@@ -266,7 +266,7 @@ $('#hesapla').onclick = () => {
   $('#h-sonuc').innerHTML = `<div class="sonuc-kutu s-${r.yeterli ? 'uygun' : 'uygun-degil'}"><strong>${r.gun} gün yurt dışında</strong>
     <p>Pencere: ${trTarih(r.pencere[0])} – ${trTarih(r.pencere[1])}. ${r.yeterli ? '185 gün şartı sağlanıyor.' : '185 gün şartı sağlanmıyor (' + (185 - r.gun) + ' gün eksik).'}
     ${r.kesintisiz185 ? 'Son 185 gün kesintisiz yurt dışında.' : 'Son 185 gün kesintisiz değil: süre hesabında Türkiye’de geçen günler düşülür (Tebliğ m.6/5).'}</p>
-    <p class="muted">Gün sayısı dönüş ile çıkış tarihinin farkıdır (Bakanlık SSS örneğindeki yöntem). Resmî giriş-çıkış kaydı esastır.</p>
+    <p class="muted">Gün sayısı, dönüş tarihi ile çıkış tarihi arasındaki farktır (Bakanlık SSS örneğindeki yöntem). Resmî giriş-çıkış kaydı esastır.</p>
     <button type="button" id="rehbere-aktar">İşlem rehberine aktar</button></div>`;
   $('#rehbere-aktar').onclick = () => {
     const f = $('#rehber-form'); f.elements.yurtdisiGun.value = r.gun; f.elements.son185Kesintisiz.value = r.kesintisiz185 ? '1' : '0';

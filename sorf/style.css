@@ -78,3 +78,8 @@
 :root[data-theme=dark] .sorf-satir:nth-child(3n){--sira:#a5aaea;--sira-bg:#1e2030}
 @media print{.sorf-satir{background:#fff}}
 .sorf-ebti-rozet{border-style:dashed}
+
+.sorf-cevrimdisi { margin-block: 0 1rem; padding: .75rem 1rem; }
+.sorf-cevrimdisi p { margin: 0 0 .5rem; }
+.sorf-cevrimdisi-ac { display: inline-block; margin-inline-start: .5rem; }
+.sorf-cevrimdisi [hidden] { display: none; }

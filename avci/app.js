@@ -136,7 +136,7 @@ function alternatifKart(a, i, s) {
   ekle('Tanım yolu', a.yol);
   ekle('Neden aday', a.nedenler.join('; '));
   ekle('Ayırt edici tanım', a.ayirici.length ? a.ayirici.join(' › ') : 'Tanımlar arasında belirgin kelime farkı yok; teknik föyle karşılaştır.');
-  ekle('Teknik uyum', s.bilgiVar ? (a.teknik > 0 ? 'Eşya bilgisi bu kodun ayırıcı basamaklarıyla beyandan daha çok örtüşüyor.' : a.teknik < 0 ? 'Eşya bilgisi beyan edilen kodla daha çok örtüşüyor.' : 'Ayırıcı basamaklarda fark çıkmadı.') : 'Eşya bilgisi girilmedi.');
+  ekle('Teknik uyum', s.bilgiVar ? (a.teknik > 0 ? 'Eşyanın ayırt edici özellikleri, beyan edilen koda göre bu kodla daha iyi örtüşüyor.' : a.teknik < 0 ? 'Eşya bilgisi beyan edilen kodla daha çok örtüşüyor.' : 'Ayırıcı basamaklarda fark çıkmadı.') : 'Eşya bilgisi girilmedi.');
   ekle('Beyanın avantajı', a.avantaj.maddeler.length ? a.avantaj.maddeler.join('; ') : 'Yok');
   if (a.avantaj.ters.length) ekle('Alternatifin avantajı', a.avantaj.ters.join('; '));
   if (a.tlFark !== null && a.tlFark !== undefined) ekle('Vergi farkı', a.tlFark > 0 ? para(a.tlFark) + ' (beyan lehine)' : a.tlFark < 0 ? para(-a.tlFark) + ' (alternatif lehine)' : 'Yok');
@@ -277,10 +277,10 @@ async function btbAra(host, metin, beyan) {
   try { [idx, hepsi] = await Promise.all([btbIndexYukle(), btbHepsi()]); } catch { host.lastChild.textContent = 'BTB listesi yüklenemedi.'; return; }
   const r = btbBenzer(hepsi, metin, beyan, 8);
   host.lastChild.remove();
-  host.append(el('p', 'BTB yalnız sahibine bağlayıcıdır; başka eşya için emsal ve inceleme ipucudur. Eşleşme kelime köklerine göredir; eşyanın aynı olduğu muayeneyle belirlenir. Kaynak: Ticaret Bakanlığı geçerli BTB kayıtları (kontrol ' + trTarih(idx.meta.kontrol) + ').', 'muted'));
+  host.append(el('p', 'Geçerli Türk BTB’si, şartları karşılanırsa gümrük idaresini hak sahibine karşı tarife pozisyonu yönünden bağlar (GK m.9). Kelime eşleşmesi, eşyanın karardaki eşyaya her bakımdan uygun olduğunu kanıtlamaz. Kaynak: Ticaret Bakanlığı geçerli BTB kayıtları (kontrol ' + trTarih(idx.meta.kontrol) + ').', 'muted'));
   if (!r.length) { host.append(el('p', 'Eşya bilgisine benzeyen geçerli BTB bulunmadı.')); return; }
   const farkli = r.filter(x => x.farkli).length;
-  if (farkli) host.append(el('p', `${farkli} BTB, benzer eşyayı beyan edilen koddan başka bir koda sınıflandırmış. Tanımı ve gerekçeyi karşılaştır.`, 'avci-uyari'));
+  if (farkli) host.append(el('p', `${farkli} BTB kararında benzer eşya, beyan edilenden farklı bir kodda sınıflandırılmış. Tanımı ve gerekçeyi karşılaştır.`, 'avci-uyari'));
   const ul = el('ul', '', 'avci-btb-liste');
   for (const x of r) {
     const li = el('li', '', x.farkli ? 'farkli' : 'ayni');

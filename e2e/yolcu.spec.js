@@ -168,3 +168,17 @@ test('235/3 Rehberi: açıklama içindeki madde numarası, maddeyi sayfadan ayr�
   await expect(kutu.locator('.atif-panel')).toHaveCount(0);
   await expect(page).toHaveURL(/#g2353$/);
 });
+
+test('Yolcu Ek-9: yaş bilinmezken tütün muafiyeti kesinleşmez', async ({ page }) => {
+  await page.goto('/yolcu/');
+  await page.selectOption('[name=hat]', 'yesil');
+  await page.selectOption('.esya [name=tur]', 'ek9:sigara');
+  await page.fill('.esya [name=miktar]', '200');
+  const sonuc = page.locator('#islem-sonuc');
+  await page.click('#islem-form button[type=submit]');
+  await expect(sonuc).toContainText('yolcunun tamamladığı yaşı gir');
+  await expect(sonuc).not.toContainText('Sigara: Ek-9 sınırı içinde');
+  await page.fill('#islem-form [name=yas]', '18');
+  await page.click('#islem-form button[type=submit]');
+  await expect(sonuc).toContainText('Ek-9 sınırı içinde');
+});
