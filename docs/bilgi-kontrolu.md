@@ -271,3 +271,8 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `offset` Offset Uygulamalarına İlişkin Tebliğ (İhracat: 2007/6) | – | |
 | `organizator` Yurt Dışı Etkinlik Organizatörleri ve Gözlemciler Genelgesi | – | |
 | `afadcbk` 4 sayılı CBK: AFAD bölümü | – | |
+| `ihtisasgen` İhtisas Serbest Bölge Destekleri Genelgesi (2020/4) | – | |
+| `konteslim` Kontrollü Teslimat Yönetmeliği | – | |
+| `kontenjan` İthalatta Kota ve Tarife Kontenjanı İdaresi (2010/339) | – | |
+| `muhafazaihale` Gümrükler Muhafaza 3/b Alımları (2009/15581) | – | |
+| `tamp` Türkiye Afet Müdahale Planı | – | |

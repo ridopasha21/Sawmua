@@ -1,0 +1,265 @@
+{
+ "id": "kontenjan",
+ "ad": "İthalatta Kota ve Tarife Kontenjanı İdaresi Hakkında Karar (2010/339)",
+ "kisa": "Kota ve Tarife Kontenjanı",
+ "belge": "bkk-2010-339",
+ "aciklama": "Kota ile tarife kontenjanının farkı, dağıtımı ve kurala uymamanın sonucu.",
+ "konular": [
+  {
+   "id": "temel",
+   "ad": "Kota, tarife kontenjanı ve yaptırım",
+   "dk": 18,
+   "maddeler": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "amac": "Kota ile tarife kontenjanını ayırmak, yetkiyi ve yaptırımı bilmek.",
+   "anlatim": [
+    {
+     "b": "İki kavramı ayıralım",
+     "m": [
+      "2"
+     ],
+     "p": [
+      "Kota miktar kısıtlamasıdır: dönem için belirlenen miktar ya da değer kadar ithalata izin verilir. Tarife kontenjanı ise vergi kolaylığıdır: belirlenen miktar kadar eşya düşük vergiyle ya da vergisiz girer.",
+      "İkisi de belirli bir döneme bağlıdır ve miktar veya değer üzerinden ölçülür."
+     ],
+     "ornek": "Bir ürün için 1.000 ton muaf tarife kontenjanı açılmışsa ilk 1.000 ton muaf girer; sonraki ton da ithal edilebilir ama vergisi ödenir."
+    },
+    {
+     "b": "Neden açılır?",
+     "m": [
+      "1",
+      "4"
+     ],
+     "p": [
+      "Ülke yararı gözetilir. Kaynağı tek taraflı bir karar olabileceği gibi iki ya da çok taraflı bir anlaşma da olabilir.",
+      "Yöntem seçilirken sanayinin gelişmesi, ithalatın seyri ve yerli üreticinin durumu gibi ölçütlere bakılır."
+     ],
+     "ornek": "Serbest ticaret anlaşmasında karşı ülkeye belirli tonajda indirimli ithalat sözü verilmişse kontenjan bu anlaşmaya dayanır."
+    },
+    {
+     "b": "Yetki ve dağıtım",
+     "m": [
+      "3",
+      "4"
+     ],
+     "p": [
+      "Yönetim başvuru, dağıtım ve kullanım kurallarını tebliğle belirler. Gerekirse dağıtımı askıya alır, beyanın doğruluğunu inceler ve kurumlar arasında koordinasyonu sağlar.",
+      "Bu nedenle başvuru tarihi, belge ve dağıtım yöntemi için Karar’a değil, ilgili tebliğe bakılır."
+     ],
+     "dikkat": "Tebliğler yıldan yıla değişir. Karar ise genel çerçeveyi çizer."
+    },
+    {
+     "b": "Aykırılığın sonucu",
+     "m": [
+      "6"
+     ],
+     "p": [
+      "Belgede tahrifat, sahte belge, tahsisin başkasına devri veya tebliğe aykırılık denetim birimlerince saptanırsa tahsis iptal edilir.",
+      "Firmaya ayrıca o tebliğ çerçevesinde beş yıl yeni tahsis yapılmaz."
+     ],
+     "ornek": "Kendisine ayrılan 100 tonluk kontenjanı başka firmaya kullandıran ithalatçının tahsisi iptal edilir ve aynı tebliğden beş yıl kontenjan alamaz."
+    },
+    {
+     "b": "Boşluk olursa",
+     "m": [
+      "5"
+     ],
+     "p": [
+      "Karar kısa bir çerçeve metnidir. Düzenlemediği konularda İthalat Rejimi Kararı ve ilgili mevzuat uygulanır."
+     ]
+    }
+   ],
+   "temel": [
+    "Kota, belirli dönemde izin verilen ithalatın sınırıdır.",
+    "Tarife kontenjanı, belirli dönemde indirimli ya da muaf yapılabilen ithalatın sınırıdır.",
+    "Dağıtım yöntemi her kontenjan için tebliğle belirlenir."
+   ],
+   "sinav": [
+    "Sınır miktar veya değer olarak konabilir (m.2).",
+    "İndirim gümrük vergisinde ya da öbür mali yüklerde olabilir (m.2).",
+    "Uygulama tek taraflı veya anlaşmaya dayalı olabilir (m.1).",
+    "Dağıtım gerektiğinde askıya alınabilir (m.3).",
+    "Tahsis edilen kontenjan üçüncü kişiye devredilemez (m.6).",
+    "Aykırılıkta tahsis iptal edilir; aynı tebliğde 5 yıl yeni tahsis yapılmaz (m.6)."
+   ],
+   "analiz": [
+    {
+     "m": "2",
+     "p": "Kota dolunca o ithalata izin verilmez. Tarife kontenjanı dolunca ithalat yapılabilir, ama indirimden yararlanılamaz. Karar’daki iki tanım arasındaki fark budur."
+    },
+    {
+     "m": "4",
+     "p": "Ekonomik yapı, sanayinin gelişmesi, ithalatın seyri ve yerli üretici üzerindeki etki üründen ürüne değiştiği için tek bir dağıtım yöntemi yazılmamıştır."
+    },
+    {
+     "m": "6",
+     "p": "Beş yıllık yasak bütün ithalat için değil, işleme konu olan tebliğ çerçevesindeki kota ve tarife kontenjanları içindir."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kota ve tarife kontenjanı",
+     "basliklar": [
+      "Özellik",
+      "Kota",
+      "Tarife kontenjanı"
+     ],
+     "satirlar": [
+      [
+       "Neyi sınırlar?",
+       "İzin verilen ithalatı",
+       "İndirimli veya muaf ithalatı"
+      ],
+      [
+       "Ölçüsü",
+       "Miktar ve/veya değer",
+       "Miktar veya değer"
+      ],
+      [
+       "Sınır dolunca",
+       "O dönem için izin biter",
+       "İndirim biter, genel hükümler uygulanır"
+      ]
+     ]
+    },
+    {
+     "ad": "Yaptırım doğuran hâller",
+     "basliklar": [
+      "Fiil"
+     ],
+     "satirlar": [
+      [
+       "Belgelerde tahrifat yapmak"
+      ],
+      [
+       "Sahte belge kullanmak"
+      ],
+      [
+       "Tahsisi üçüncü kişiye devretmek"
+      ],
+      [
+       "Tebliğdeki öbür hususlara aykırı davranmak"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "2",
+     "f": "",
+     "alinti": "yapılmasına izin verilen ithalatın miktar ve/veya değerini",
+     "anlam": "Kota."
+    },
+    {
+     "m": "2",
+     "f": "",
+     "alinti": "indirim yapılan ya da muafiyet sağlanan ithalatın miktar veya değerini",
+     "anlam": "Tarife kontenjanı."
+    },
+    {
+     "m": "4",
+     "f": "",
+     "alinti": "çıkarılacak tebliğlerle belirlenir",
+     "anlam": "Dağıtım."
+    },
+    {
+     "m": "6",
+     "f": "",
+     "alinti": "kendilerine 5 yıl süreyle söz konusu tebliğ çerçevesinde kota ve tarife kontenjanı tahsis edilmez",
+     "anlam": "Yaptırım."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "kontenjan-temel-k1",
+     "deste": "kavram",
+     "on": "Kota neyi sınırlar?",
+     "arka": "İzin verilen ithalatın miktar veya değerini",
+     "m": "2"
+    },
+    {
+     "id": "kontenjan-temel-k2",
+     "deste": "kavram",
+     "on": "Tarife kontenjanı ne sağlar?",
+     "arka": "Vergi veya mali yükte indirim ya da muafiyet",
+     "m": "2"
+    },
+    {
+     "id": "kontenjan-temel-k3",
+     "deste": "sure",
+     "on": "Aykırılıkta kaç yıl tahsis yapılmaz?",
+     "arka": "5 yıl",
+     "m": "6"
+    },
+    {
+     "id": "kontenjan-temel-k4",
+     "deste": "kavram",
+     "on": "Dağıtım yöntemi neyle belirlenir?",
+     "arka": "Tebliğle",
+     "m": "4"
+    },
+    {
+     "id": "kontenjan-temel-k5",
+     "deste": "kavram",
+     "on": "Kontenjan üçüncü kişiye devredilebilir mi?",
+     "arka": "Hayır",
+     "m": "6"
+    },
+    {
+     "id": "kontenjan-temel-k6",
+     "deste": "kavram",
+     "on": "Karar’da hüküm yoksa ne uygulanır?",
+     "arka": "İthalat Rejimi Kararı ve ilgili mevzuat",
+     "m": "5"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Tarife kontenjanının işleyişi",
+    "adimlar": [
+     {
+      "ad": "Tebliğ",
+      "ayrinti": "Miktarı, başvuruyu ve dağıtımı belirler"
+     },
+     {
+      "ad": "Başvuru",
+      "ayrinti": "Tebliğdeki usule göre"
+     },
+     {
+      "ad": "Tahsis",
+      "ayrinti": "Belirli dönem için"
+     },
+     {
+      "ad": "İthalat",
+      "ayrinti": "İndirimli veya muaf"
+     },
+     {
+      "ad": "İnceleme",
+      "ayrinti": "Aykırılıkta iptal ve 5 yıl yasak"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kota kapıyı, tarife kontenjanı indirimi kapatır."
+    },
+    {
+     "tip": "sayı",
+     "metin": "Aykırılığa 5 yıl."
+    }
+   ],
+   "tuzak": [
+    "Tarife kontenjanı dolunca ithalat yasaklanmaz.",
+    "Beş yıllık yasak aynı tebliğ çerçevesindedir.",
+    "Karar’ın metnindeki Müsteşarlık kapatılmıştır; tebliğleri bugün Ticaret Bakanlığı çıkarır."
+   ]
+  }
+ ]
+}
