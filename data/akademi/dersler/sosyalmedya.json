@@ -1,0 +1,463 @@
+{
+ "id": "sosyalmedya",
+ "ad": "Sosyal Medya Etik İlkeleri (Etik Kurulu 2021/81)",
+ "kisa": "Sosyal medya etiği",
+ "belge": "etik-2021-81",
+ "aciklama": "Kamu görevlisinin kişisel ve kurumsal sosyal medya kullanımında uyacağı etik ilkeler.",
+ "konular": [
+  {
+   "id": "kisisel",
+   "ad": "Kişisel hesapta etik ilkeler",
+   "dk": 20,
+   "maddeler": [
+    "Giriş",
+    "Tarafsızlık",
+    "Kurum itibarı",
+    "Çıkar çatışması",
+    "Hizmet zamanı",
+    "Bilginin içeriği",
+    "İnsan hakları",
+    "Karar"
+   ],
+   "amac": "Kendi hesabından paylaşım yapan memurun hangi sınırlara uyacağını bilmek.",
+   "anlatim": [
+    {
+     "b": "İki şeyi dengelemek",
+     "m": [
+      "Giriş",
+      "Karar"
+     ],
+     "p": [
+      "Memurun da özel yaşamı ve ifade özgürlüğü vardır. Ama vatandaş onun paylaşımını okurken karşısında devleti temsil eden birini görür. Karar bu yüzden iki yan arasında makul ve orantılı bir denge ister.",
+      "İlkeler yalnız mesai saatlerini kapsamaz. Kararda görev sırasında ve diğer zamanlarda yapılan paylaşımların ikisi de sayılır."
+     ],
+     "ornek": "Akşam evinde, kendi telefonundan yazdığı bir yorum da memurun uyması gereken ilkelerin içindedir.",
+     "dikkat": "“Kişisel hesabım” demek ilkeleri kaldırmaz."
+    },
+    {
+     "b": "Tarafsız görünmek de gerekir",
+     "m": [
+      "Tarafsızlık",
+      "Çıkar çatışması"
+     ],
+     "p": [
+      "Memur kamu politikaları hakkında yorum yaparken görevindeki tarafsızlığı tehlikeye atmaz. Bir partinin ya da girişimin lehine veya aleyhine kampanya yapmaz.",
+      "Çıkar çatışmasında algı da önemlidir. Gerçekte çıkar sağlamasa bile, öyle anlaşılacak bir paylaşım güveni zedeler."
+     ],
+     "ornek": "Muayene memuru, işlemini yaptığı bir firmanın ürününü hesabında övüyor. Para almamış olsa da dışarıdan çıkar ilişkisi gibi görünür."
+    },
+    {
+     "b": "Uzman memur görüş açıklayabilir mi?",
+     "m": [
+      "Kurum itibarı"
+     ],
+     "p": [
+      "Açıklayabilir. Karar uzmanlık alanındaki görüşü yasaklamaz, koşula bağlar: kanıta dayanacak, kurumun itibarına etkisi düşünülecek ve kişisel görüş olduğu belirtilecek.",
+      "Kurumun işiyle ilgili bilgi paylaşılacaksa ilgili mevzuata uyulur. Kurumu karalayan ya da güvenilirliğini zedeleyen paylaşımdan kaçınılır."
+     ],
+     "ornek": "“Kişisel görüşümdür; yayımlanmış istatistiklere göre…” diye başlayan bir tarife yorumu koşullara uygundur.",
+     "dikkat": "Kişisel görüş kaydı düşmek, gizli bilgi paylaşma izni vermez."
+    },
+    {
+     "b": "Doğru bilgi, saygılı dil, başkasının verisi",
+     "m": [
+      "Bilginin içeriği",
+      "İnsan hakları",
+      "Hizmet zamanı"
+     ],
+     "p": [
+      "Paylaşmadan önce bilginin doğruluğu ve güncelliği kontrol edilir. Şiddet veya cinsel içerikli gönderilerden kaçınılır, toplum yararı gözetilir.",
+      "Kişilik haklarına zarar veren, nefreti besleyen ifadeler kullanılmaz. Başkasının kişisel verisi izinsiz paylaşılmaz. Bunların yanında, sosyal medya kamu hizmetini aksatmamalıdır."
+     ],
+     "ornek": "Kapıda yakalanan bir yolcunun pasaport görüntüsü, “ibret olsun” diye de paylaşılamaz."
+    }
+   ],
+   "temel": [
+    "Memur sosyal medya kullanabilir; ama kamu görevlisi olduğunu unutamaz.",
+    "Kararı Kamu Görevlileri Etik Kurulu vermiştir.",
+    "İlkeler mesai içinde de dışında da geçerlidir."
+   ],
+   "sinav": [
+    "Karar 20.09.2021 tarihinde oybirliğiyle alınmıştır ve 5176 sayılı Kanunun 3’üncü maddesine dayanır.",
+    "Uzmanlık alanındaki görüş, kanıta dayalı olarak ve kişisel görüş olduğu belirtilerek açıklanabilir.",
+    "Bir siyasi partinin ya da girişimin lehine veya aleyhine kampanya yapılamaz, paylaşımda bulunulamaz.",
+    "Başkasının kişisel verisi, sahibinin izni olmadan kullanılamaz.",
+    "Paylaşılan bilginin doğruluğu ve güncelliği kontrol edilir."
+   ],
+   "analiz": [
+    {
+     "m": "Giriş",
+     "p": "Karar iki şeyi dengeler: bir yanda özel yaşam ve ifade özgürlüğü, öbür yanda tarafsızlık ve güvenilirlik. Denge makul ve orantılı olmalıdır."
+    },
+    {
+     "m": "Kurum itibarı",
+     "p": "Memurun görüş açıklaması yasak değildir. Koşulları kanıta dayanmak, kurumun itibarını gözetmek ve görüşün kişisel olduğunu belirtmektir."
+    },
+    {
+     "m": "Çıkar çatışması",
+     "p": "Yalnız gerçek çıkar çatışması değil, dışarıdan öyle algılanabilecek durum da kaçınılması gerekenler arasındadır."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Paylaşımdan önce sorulacaklar",
+     "basliklar": [
+      "Soru",
+      "İlgili ilke"
+     ],
+     "satirlar": [
+      [
+       "Bir partinin lehine ya da aleyhine mi?",
+       "Tarafsızlık"
+      ],
+      [
+       "Kurumumu karalıyor mu?",
+       "Kurum itibarı"
+      ],
+      [
+       "Bilgi doğru ve güncel mi?",
+       "Bilginin içeriği"
+      ],
+      [
+       "Başkasının kişisel verisi var mı?",
+       "İnsan hakları"
+      ],
+      [
+       "Bana çıkar sağlar gibi görünür mü?",
+       "Çıkar çatışması"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "Tarafsızlık",
+     "f": "3",
+     "alinti": "herhangi bir siyasi parti veya girişimin lehine veya aleyhine kampanya yürütmemeli",
+     "anlam": "Siyasi tarafsızlık."
+    },
+    {
+     "m": "Kurum itibarı",
+     "f": "3",
+     "alinti": "kişisel görüşü olduğunu belirtmeli",
+     "anlam": "Kişisel görüş kaydı."
+    },
+    {
+     "m": "İnsan hakları",
+     "f": "3",
+     "alinti": "veri sahibinin izni olmaksızın, kullanmamalıdır",
+     "anlam": "Kişisel veri."
+    },
+    {
+     "m": "Karar",
+     "f": "",
+     "alinti": "görevleri sırasında veya diğer zamanlarda",
+     "anlam": "Mesai dışı da kapsamda."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sosyalmedya-kisisel-k1",
+     "deste": "makam",
+     "on": "2021/81 sayılı kararı hangi kurul aldı?",
+     "arka": "Kamu Görevlileri Etik Kurulu",
+     "m": "Karar"
+    },
+    {
+     "id": "sosyalmedya-kisisel-k2",
+     "deste": "kavram",
+     "on": "Karar hangi kanuna dayanır?",
+     "arka": "5176 sayılı Kanun, m.3",
+     "m": "Karar"
+    },
+    {
+     "id": "sosyalmedya-kisisel-k3",
+     "deste": "kavram",
+     "on": "Uzmanlık görüşü neye dayanmalıdır?",
+     "arka": "Kanıta",
+     "m": "Kurum itibarı"
+    },
+    {
+     "id": "sosyalmedya-kisisel-k4",
+     "deste": "kavram",
+     "on": "Kişisel veri ne zaman kullanılabilir?",
+     "arka": "Veri sahibinin izniyle",
+     "m": "İnsan hakları"
+    },
+    {
+     "id": "sosyalmedya-kisisel-k5",
+     "deste": "kavram",
+     "on": "İlkeler mesai dışında geçerli mi?",
+     "arka": "Evet",
+     "m": "Karar"
+    }
+   ],
+   "gorsel": {
+    "tip": "agac",
+    "ad": "Bu paylaşımı yapabilir miyim?",
+    "bas": "a",
+    "dugumler": {
+     "a": {
+      "soru": "Paylaşım bir siyasi partiyle mi ilgili?",
+      "secenek": [
+       [
+        "Evet, lehine ya da aleyhine",
+        "x"
+       ],
+       [
+        "Hayır",
+        "b"
+       ]
+      ]
+     },
+     "b": {
+      "soru": "İçinde başkasının kişisel verisi var mı?",
+      "secenek": [
+       [
+        "Var, izni yok",
+        "y"
+       ],
+       [
+        "Yok ya da izni var",
+        "c"
+       ]
+      ]
+     },
+     "c": {
+      "soru": "Uzmanlık alanındaki bir görüş mü?",
+      "secenek": [
+       [
+        "Evet",
+        "z"
+       ],
+       [
+        "Hayır",
+        "w"
+       ]
+      ]
+     },
+     "x": {
+      "sonuc": "Yapılmaz; siyasi tarafsızlık bozulur.",
+      "m": "Tarafsızlık"
+     },
+     "y": {
+      "sonuc": "İzin alınmadan kullanılmaz.",
+      "m": "İnsan hakları"
+     },
+     "z": {
+      "sonuc": "Kanıta dayandırılır ve kişisel görüş olduğu belirtilir.",
+      "m": "Kurum itibarı"
+     },
+     "w": {
+      "sonuc": "Doğruluğu kontrol edilir, toplum yararı gözetilir.",
+      "m": "Bilginin içeriği"
+     }
+    }
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Hesap kişisel, sıfat kamusal."
+    },
+    {
+     "tip": "hikâye",
+     "metin": "Paylaş düğmesine basmadan önce kendini vatandaşın yerine koy: Bu memur bana tarafsız davranır mı?"
+    }
+   ],
+   "tuzak": [
+    "Mesai bitince ilkeler bitmez.",
+    "Uzmanlık görüşü açıklamak bütünüyle yasak değildir.",
+    "Görüşün kişisel olduğunu yazmak, karalamayı serbest bırakmaz."
+   ]
+  },
+  {
+   "id": "kurumsal",
+   "ad": "Kurumsal hesap ve yönetici",
+   "dk": 10,
+   "maddeler": [
+    "Kurumsal hesap",
+    "Yönetici"
+   ],
+   "amac": "Kurum adına paylaşım yapanın ve yöneticinin sorumluluğunu ayırmak.",
+   "anlatim": [
+    {
+     "b": "Önce yetki",
+     "m": [
+      "Kurumsal hesap"
+     ],
+     "p": [
+      "Kurumsal hesaptan yapılan paylaşım kurumun sözü sayılır. Bu yüzden hesabı yalnız kurum adına yetkilendirilmiş kişi kullanır."
+     ],
+     "ornek": "Şifreyi bilen ama yetkilendirilmemiş memur, acil bir duyuruyu iyi niyetle de olsa kendisi paylaşmaz; yetkiliye iletir.",
+     "dikkat": "Şifreyi bilmek yetki değildir."
+    },
+    {
+     "b": "Eleştiren vatandaş engellenir mi?",
+     "m": [
+      "Kurumsal hesap"
+     ],
+     "p": [
+      "Dil, din, siyasi düşünce ve benzeri nedenlerle kullanıcı engellenemez, yorumu silinemez. Kurum hesabı herkese aynı mesafededir.",
+      "Yanıt verirken nezaket ve saygı kuralları geçerlidir."
+     ],
+     "ornek": "Bir kullanıcı siyasi görüşü nedeniyle engellenirse ayrımcılık yasağı çiğnenmiş olur."
+    },
+    {
+     "b": "Kurumsal hesapta neler olmaz?",
+     "m": [
+      "Kurumsal hesap"
+     ],
+     "p": [
+      "Şahsi menfaat, siyasi veya felsefi düşünce için hesap kullanılmaz. Kurumun saygınlığına zarar verecek ifade kullanılmaz.",
+      "Gizliliği ve güvenliği tehlikeye atacak bilgi ve belge paylaşılmaz."
+     ],
+     "ornek": "Devam eden bir operasyonun yerini gösteren fotoğraf, başarı haberi olarak bile konmaz."
+    },
+    {
+     "b": "Yöneticinin payı",
+     "m": [
+      "Yönetici"
+     ],
+     "p": [
+      "Yönetici tedbir alır, denetler ve gözetir. Hesap ilkelere aykırı kullanılırsa yalnız paylaşımı yapan değil, gözetim görevi de sorgulanır.",
+      "Yöneticinin bir görevi de açıklıktır: kurumsal iş ve süreçlere ait bilgilerin hesapta paylaşılmasını sağlar."
+     ],
+     "ornek": "Yeni açılan bir kapının çalışma saatlerinin hesapta duyurulması, yöneticinin sağlaması gereken bilgilendirmeye örnektir."
+    }
+   ],
+   "temel": [
+    "Kurumun hesabını ancak yetki verilen kişi kullanır.",
+    "Kurumsal hesapta kişisel çıkar ve siyasi düşünce yer almaz.",
+    "Yönetici hesabın ilkelere uygun yönetilmesini sağlar."
+   ],
+   "sinav": [
+    "Kurumsal hesabı kullanan, kurum adına yetkilendirilmiş olmalıdır.",
+    "Ayrımcılıkla kullanıcı engellenemez, yorum silinemez.",
+    "Gizliliği ve güvenliği tehlikeye atacak bilgi ve belge paylaşılamaz.",
+    "Yönetici tedbir alır, denetler, gözetir ve kurumsal bilgilerin paylaşılmasını sağlar."
+   ],
+   "analiz": [
+    {
+     "m": "Kurumsal hesap",
+     "p": "Yorum silmek her durumda yasaklanmış değildir. Yasaklanan, ayrımcı nedenlerle silmek ve engellemektir."
+    },
+    {
+     "m": "Yönetici",
+     "p": "Yöneticinin görevi yalnız denetim değildir. Halkın bilgilenmesi için kurumsal bilgilerin paylaşılmasını da sağlar."
+    }
+   ],
+   "uzman": [
+    {
+     "ad": "Kim neyden sorumlu?",
+     "basliklar": [
+      "Kişi",
+      "Sorumluluğu"
+     ],
+     "satirlar": [
+      [
+       "Hesabı kullanan",
+       "Yetkili olmak, nezaket, ayrımcılık yapmamak, gizliliği korumak"
+      ],
+      [
+       "Yönetici",
+       "Tedbir, denetim, gözetim, bilgilendirmeyi sağlamak"
+      ]
+     ]
+    }
+   ],
+   "kritik": [
+    {
+     "m": "Kurumsal hesap",
+     "f": "1",
+     "alinti": "Kurum adına yetkilendirilmiş olmalıdır",
+     "anlam": "Yetki şartı."
+    },
+    {
+     "m": "Kurumsal hesap",
+     "f": "5",
+     "alinti": "gizliliği ve güvenliği tehlikeye atacak bilgi ve belge paylaşmamalıdır",
+     "anlam": "Gizlilik."
+    },
+    {
+     "m": "Yönetici",
+     "f": "1",
+     "alinti": "gerekli tedbirleri alır, denetim ve gözetim görevini özenle yürütür",
+     "anlam": "Yönetici görevi."
+    }
+   ],
+   "kartlar": [
+    {
+     "id": "sosyalmedya-kurumsal-k1",
+     "deste": "kavram",
+     "on": "Kurumsal hesabı kim kullanabilir?",
+     "arka": "Kurum adına yetkilendirilen kişi",
+     "m": "Kurumsal hesap"
+    },
+    {
+     "id": "sosyalmedya-kurumsal-k2",
+     "deste": "kavram",
+     "on": "Hangi nedenle yorum silinemez?",
+     "arka": "Ayrımcılığa dayalı nedenle",
+     "m": "Kurumsal hesap"
+    },
+    {
+     "id": "sosyalmedya-kurumsal-k3",
+     "deste": "makam",
+     "on": "Hesabın ilkelere uygun yönetimini kim denetler?",
+     "arka": "Yönetici kamu görevlisi",
+     "m": "Yönetici"
+    },
+    {
+     "id": "sosyalmedya-kurumsal-k4",
+     "deste": "kavram",
+     "on": "Kurumsal bilgiler neden paylaşılır?",
+     "arka": "Halkın bilgilendirilmesi için",
+     "m": "Yönetici"
+    },
+    {
+     "id": "sosyalmedya-kurumsal-k5",
+     "deste": "kavram",
+     "on": "Kurumsal hesapta hangi amaçlar yasaktır?",
+     "arka": "Şahsi menfaat, siyasi veya felsefi düşünce",
+     "m": "Kurumsal hesap"
+    }
+   ],
+   "gorsel": {
+    "tip": "akis",
+    "ad": "Kurumsal paylaşımın yolu",
+    "adimlar": [
+     {
+      "ad": "Yetki",
+      "ayrinti": "Hesabı yetkilendirilen kişi kullanır"
+     },
+     {
+      "ad": "İçerik kontrolü",
+      "ayrinti": "Doğruluk, gizlilik, nezaket"
+     },
+     {
+      "ad": "Paylaşım",
+      "ayrinti": "Halkı bilgilendirmek için"
+     },
+     {
+      "ad": "Gözetim",
+      "ayrinti": "Yönetici denetler, tedbir alır"
+     }
+    ]
+   },
+   "hafiza": [
+    {
+     "tip": "çağrışım",
+     "metin": "Kurumun kalemi yetkiliye, gözü yöneticiye emanet."
+    },
+    {
+     "tip": "çağrışım",
+     "metin": "Beğenmediğin yorumu değil, kuralı düşün."
+    }
+   ],
+   "tuzak": [
+    "Yönetici olmak, hesabı ayrımcı biçimde kullanma hakkı vermez.",
+    "Yetkisiz iyi niyetli paylaşım da ilkeye aykırıdır."
+   ]
+  }
+ ]
+}
