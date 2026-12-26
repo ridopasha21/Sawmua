@@ -10,7 +10,7 @@ import { dampingBul, dampingSatiri, korunmaBul, korunmaDonemi, trTarih, ulkeUyar
 
 const SIFIR = { tutar: '0' };
 // Listedeki aralığın neye göre ayrıldığı yalnız tebliğden okunmuşsa yazılır; okunmamışsa neden tahmin edilmez.
-// 5407, Çin: Tebliğ 2026/15 (RG 06.05.2026) m.5/1.
+// 5407, Çin: Tebliğ 2026/14 (RG 06.05.2026) m.5/1.
 const ARALIK_SARTI = [{ onek: '5407', mense: 'Çin', oran: '21.13|42.44', metin: '110 g/m² ve altı %21,13; üstü %42,44' }];
 const kurus = k => k / 100n + '.' + (k % 100n).toString().padStart(2, '0');
 

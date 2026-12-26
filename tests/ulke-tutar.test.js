@@ -76,7 +76,7 @@ test('önlemin ürün şartı yazılır; bütün ülkelere korunma varsa tutar a
 });
 
 test('aralığın nedeni tahmin edilmez; liste doğrulanmadıysa her tutar ara toplamdır', () => {
-  const k = kur('540761301000'); // Çin: 2026/15 m.5/1, oran gramaja göre
+  const k = kur('540761301000'); // Çin: 2026/14 m.5/1, oran gramaja göre
   assert.equal(k.tutar('Çin').damping.sart, '110 g/m² ve altı %21,13; üstü %42,44');
   assert.doesNotMatch(k.bul('Çin').onlem.satirlar.join(), /firmaya/);
   assert.match(kur('550921000000').bul('Malezya').onlem.satirlar[0], /firmaya ya da ürün özelliğine göre değişir; ayrım Tebliğ 2026\/32/);
