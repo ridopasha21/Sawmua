@@ -46,6 +46,9 @@ export const HEDEFLER = Object.freeze([
   ['tarife-yil/', 'Yıllara göre tarife', 'Tarife', 'yıllara göre tarife, eski gtip, eski yıl tarifesi, 2018 tarife, 2019 tarife, 2020 tarife, 2021 tarife, 2022 tarife, 2023 tarife, 2024 tarife, 2025 tarife, eski cetvel, kodu değişen, korelasyon, gtip değişti'],
   ['karsilastir-tarih/', 'Bu GTİP’te ne değişti?', 'Tarife', 'ne değişti, iki tarih karşılaştır, oran değişikliği, vergi oranı ne zaman değişti'],
   ['tarife/', 'Tarife çalış', 'Tarife çalışma', 'tarife çalışma, tarife öğren, gtip okuma, bölüm notu, fasıl notu'],
+  // Rehberler
+  ['rehber/', 'Rehberler', 'Rehberler', 'rehber, rehberler, nereden başlamalı'],
+  ['rehber/?konu=ilk-ticaret', 'İlk ithalat ve ihracat rehberi', 'Rehberler', 'ilk ithalat, ilk ihracat, ilk kez ithalat, ilk kez ihracat, nasıl ithalat yapılır, ithalatçı olmak, ihracatçı olmak, ykts, yükümlü kayıt, bilge kodu, bilge şifresi, kullanıcı kodu, ihracatçı birliği, birlik üyeliği, tek pencere, müşavir şart mı, kim beyan verir'],
   // KEMT ve memur araçları
   ['kemt/', 'KEMT varakası hazırla', 'KEMT varakası', 'kemt, kemt varakası, kaçak eşya, kaçak eşya tespit varakası, varaka, ürün havuzu, tespit tutanağı'],
   ['muayene-kontrol/', 'Muayene kontrol listesi', 'Kontrol listesi', 'muayene kontrol listesi, kontrol listesi, neyi kontrol ederim'],
