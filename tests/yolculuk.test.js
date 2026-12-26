@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { TASITLAR, TANE, YER, YILDIZ, sekil, tohumlar, yerTanecikleri, kare, an, SAYFA, SON } from '../modules/yolculuk.js';
+import { KUTU_BOY, KUTU_YUK, TASITLAR, TANE, YER, YILDIZ, sekil, tohumlar, yerTanecikleri, kare, an, SAYFA, SON } from '../modules/yolculuk.js';
 import { gecisTuru } from '../modules/gecis.js';
 
 const SEKIL = TASITLAR.map((_, i) => sekil(i));
@@ -86,4 +86,19 @@ test('her sayfa geçişe izni sayfanın başında verir (yoksa tarayıcı yeni s
   const kok = new URL('../', import.meta.url), sayfalar = ['', ...readdirSync(kok, { withFileTypes: true }).filter(d => d.isDirectory() && d.name !== 'kemt').map(d => d.name + '/')].map(d => new URL(d + 'index.html', kok)).filter(u => existsSync(u));
   const panelli = sayfalar.map(u => [u.pathname, readFileSync(u, 'utf8')]).filter(([, h]) => h.includes('panel.css') && !h.includes('Content-Security-Policy'));
   assert.ok(panelli.length > 20); for (const [ad, h] of panelli) assert.match(h.slice(0, h.indexOf('panel.css')), /<style>@view-transition\{navigation:auto\}<\/style>/, ad);
+});
+
+const sure = ad => Number(readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(new RegExp(`SURE = \\{.*?${ad}: (\\d+)`))[1]) / 1000;
+test('bölüm geçişinde Türkiye’den çıkan ve Türkiye’ye gelen uçak var, hepsi geçiş içinde görünür', async () => {
+  const { UCUS, LIMAN } = await import('../modules/gecis-dunya.js'), s = sure('dunya');
+  assert.ok(UCUS.filter(u => u[2] > 0).length >= 2, 'giden'); assert.ok(UCUS.filter(u => u[2] < 0).length >= 2, 'gelen');
+  for (const [liman, ilk, hiz] of UCUS) { const son = ilk + hiz * s; assert.ok(LIMAN[liman] && son > 0 && son < .5 && ilk < .5, `${liman}: ${ilk} ${son}`); if (hiz < 0) assert.ok(son < .06, liman + ' Türkiye’ye iner'); }
+});
+
+test('röntgen geçişinde kapı çekicinin önünden arkasına bütünüyle geçer; yük konteynerin içinde', async () => {
+  const { aglar, an: rontgenAni, kapiYeri } = await import('../modules/gecis-rontgen.js'), T = TASITLAR[0], [cekici, yuk] = aglar();
+  assert.ok(kapiYeri(0) > T.cer[1] * T.olcek); assert.ok(kapiYeri(sure('rontgen')) < T.cer[0] * T.olcek - .5);
+  assert.equal(cekici.ag.byteLength, (cekici.govde + cekici.kutu) * 24);
+  const F = new Float32Array(yuk.ag); for (let i = 0; i < yuk.govde; i++) { const x = F[i * 6] / T.olcek - T.kutu[0], y = F[i * 6 + 1] / T.olcek - T.kutu[1]; assert.ok(Math.abs(x) < KUTU_BOY / 2 && y > 0 && y < KUTU_YUK); }
+  const { k, l } = rontgenAni(1, 390, 844); assert.ok(k.uG.every(Number.isFinite)); assert.deepEqual([...new Set(l.map(p => p[4]))].sort(), [0, 1, 2]);
 });
