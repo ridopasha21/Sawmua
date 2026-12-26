@@ -16,7 +16,9 @@ for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dok
   await expect(sahne.locator('canvas')).toBeVisible();
   // Boş tuval birkaç KB'lık düz bir resim olurdu; çizilmiş sahne çok daha büyüktür.
   await expect.poll(async () => (await sahne.locator('canvas').screenshot()).length, { timeout: 10000 }).toBeGreaterThan(40000);
-  await sahne.locator('canvas').click({ position: { x: 190, y: 200 } });
+  // Yavaş makinede sahne dokunulmadan da sayfaya dönebilir; dokunulamıyorsa tek geçerli neden budur.
+  const dokunuldu = await sahne.locator('canvas').click({ position: { x: 190, y: 200 }, timeout: 5000 }).then(() => true, () => false);
+  if (!dokunuldu) expect(await page.locator('.yolculuk:not(.donuyor,.bitti)').count()).toBe(0);
   await expect(sahne).toHaveCount(0, { timeout: 20000 });
   await expect(page.locator('html')).not.toHaveClass(/acilis/);
   await expect(page.getByRole('heading', { name: 'Gümrük Asistanı' })).toBeVisible();

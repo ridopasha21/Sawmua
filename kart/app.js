@@ -24,6 +24,8 @@ import { ara as mevzuatAra, parca } from '../modules/mevzuat-search.js';
 import { kullanilmisYukle } from '../modules/kullanilmis.js';
 import { kullanilmisSorgu, listeOzeti } from '../modules/kullanilmis-rehber.js';
 import { kullanilmisAc } from '../modules/kullanilmis-panel.js';
+import { PETROL_KODLARI, petrolSorgu } from '../modules/petrol.js';
+import { petrolAc, petrolPanel } from '../modules/petrol-panel.js';
 import { IZAHNAME, izahnameBul, izahnameGenelleri, izahnameSayfaUrl, parcala, sayfaAraligi } from '../modules/izahname.js';
 
 const $ = id => document.getElementById(id);
@@ -206,6 +208,9 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   // Sağ üst: vergiler; sağ alt: gerekli belgeler ve izinler, sonra gözetim ve diğer önlemler.
   const ortak = { atla: ['emy', 'askiya', 'nihai', 'btb'], mense: $('mense').value, gecerli: () => aktif === d };
   vergiOnlemCiz($('diger-vergiler'), d, tarih, { ...ortak, bolumler: [['vergi', 'Diğer vergi ve yükümlülükler']], dipnot: false });
+  // Petrol arama ve üretimi: yalnız ilgili kodda bir kapalı satır; diğer kodlarda hiçbir şey eklenmez.
+  document.querySelector('#diger-vergiler + .ptr-panel')?.remove();
+  const petrol = petrolPanel(d, tarih); if (petrol) $('diger-vergiler').after(petrol);
   const dayanak = vergiDayanagiPanel(vergiDayanaklari(d, tarih));
   const dayanakYeri = $('vergi-dayanaklari');
   dayanakYeri.replaceChildren(...(dayanak ? [dayanak] : []));
@@ -658,14 +663,28 @@ function kullanilmisOnerisi(kul) {
   }
   return li;
 }
+// “PETR1”, “petrol araması” gibi aramalar: konunun göründüğü kodlar. Yalnız “petrol” yazıldıysa eşya sonuçlarının üstünde tek düğme.
+function petrolOnerisi(tur) {
+  if (tur === 'ipucu') {
+    const li = el('li', '', 'oneri-kul-kutu'), b = el('button', 'Petrol arama ve üretiminde muafiyet (PETR1, PETR2)'); b.type = 'button';
+    b.addEventListener('click', () => { $('q').value = 'PETR1 PETR2'; $('q').focus(); ara(); }); li.append(b); return [li];
+  }
+  return Object.entries(PETROL_KODLARI).map(([onek, [ad]]) => {
+    const li = el('li'), b = el('button'), kodlari = satirlar.filter(r => r[0].startsWith(onek)); b.type = 'button';
+    b.append(el('span', agacKod(onek), 'num agac-kod'), ' ', ad, ...(kodlari.length > 1 ? [el('small', kodlari.length + ' kod')] : []));
+    b.addEventListener('click', () => { petrolAc(onek); if (kodlari.length === 1) { $('oneriler').hidden = true; $('q').value = noktali(kodlari[0][0]); kartGoster(kodlari[0][0]); } else { $('q').value = agacKod(onek); $('q').focus(); ara(); } });
+    li.append(b); return li;
+  });
+}
 async function ara() {
   const q = $('q').value.trim(), ol = $('oneriler'), no = ++aramaNo;
   if (q.length < 2) { ol.hidden = true; return; }
   const kodla = /^[\d.\s]+$/.test(q), kul = kodla ? null : kullanilmisSorgu(q); // “ikinci el torna tezgahı”: konu ile eşyanın adı ayrılır
+  const petrol = kodla || kul ? '' : petrolSorgu(q), konu = kul?.genel || petrol === 'konu';
   const kulVeri = kul && await kullanilmisYukle().catch(() => null);
   await Promise.all([cetvel(), kodla ? null : metinYukle()]); if (no !== aramaNo) return;
   // “ikinci el 6309”: konunun yanına kod da yazılabilir
-  const sonuc = kodla ? kodlaAra(satirlar, q, 12) : kul?.genel ? [] : /^[\d.\s]+$/.test(kul?.ad ?? '') ? kodlaAra(satirlar, kul.ad, 12) : adaGoreAra(idx, kul?.ad ?? q, kul ? 8 : 5);
+  const sonuc = kodla ? kodlaAra(satirlar, q, 12) : konu ? [] : /^[\d.\s]+$/.test(kul?.ad ?? '') ? kodlaAra(satirlar, kul.ad, 12) : adaGoreAra(idx, kul?.ad ?? q, kul ? 8 : 5);
   const gtipSatirlari = sonuc.map(s => {
     const li = el('li'), b = el('button'); b.type = 'button';
     b.append(el('span', noktali(s.gtip), 'num agac-kod'), ' ', s.tanim, el('small', s.ust));
@@ -696,8 +715,9 @@ async function ara() {
   }
   if (!kodla) parcalar.push(...karar.oneriler(q, kod => { ol.hidden = true; kartGoster(kod); }));
   if (kul) parcalar.push(grupBasligi('Kullanılmış eşya ithalatı'), kullanilmisOnerisi(kul));
-  if (!kodla && !kul?.genel) parcalar.push(grupBasligi('GTİP', gtipSatirlari.length));
-  if (!kul?.genel) parcalar.push(...(gtipSatirlari.length ? gtipSatirlari : [el('li', kodla ? 'Bu önekle kod yok. Daha kısa bir kod dene.' : 'Cetvel tanımlarında eşleşme yok.', 'muted')]));
+  if (petrol) parcalar.push(grupBasligi('Petrol muafiyeti'), ...petrolOnerisi(petrol));
+  if (!kodla && !konu) parcalar.push(grupBasligi('GTİP', gtipSatirlari.length));
+  if (!konu) parcalar.push(...(gtipSatirlari.length ? gtipSatirlari : [el('li', kodla ? 'Bu önekle kod yok. Daha kısa bir kod dene.' : 'Cetvel tanımlarında eşleşme yok.', 'muted')]));
   // Kod kesin değilse soru: sonuçların pozisyonları (en çok üç) “Ne sormalı?” bölümünde açılır.
   const pozlar = kodla ? (onek.length >= 4 && onek.length < 12 && sonuc.length ? [onek.slice(0, 4)] : []) : [...new Set(sonuc.map(s => s.gtip.slice(0, 4)))].slice(0, 3);
   if (pozlar.length) {
