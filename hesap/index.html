@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vergi Masası · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="../modules/gtip-picker.css"><link rel="stylesheet" href="./style.css">
-<script type="module" src="../panel.js"></script><script type="module" src="../modules/gtip-picker.js"></script><script type="module" src="../modules/ad-gtip-oneri.js"></script><script type="module" src="./app.js"></script></head>
+<script type="module" src="../panel.js"></script><script type="module" src="../modules/gtip-picker.js"></script><script type="module" src="../modules/ad-gtip-oneri.js"></script><script type="module" src="./app.js"></script><script type="module" src="./gecikme.js"></script></head>
 <body class="masa-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Gümrük çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../mevzuat/"><span class="nav-code">01</span> Mevzuat</a><a class="nav-link" href="../akademi/"><span class="nav-code">02</span> Akademi</a><a class="nav-link" href="../oyunlar/"><span class="nav-code">03</span> Oyunlar</a><a class="nav-link" href="../hesap/" aria-current="page"><span class="nav-code">04</span> Vergi Masası</a><a class="nav-link" href="../kart/"><span class="nav-code">05</span> Araştırma</a><details class="nav-grup"><summary class="nav-link"><span class="nav-code"></span> Muayene</summary><a class="nav-link" href="../kemt/"><span class="nav-code">06</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">07</span> Tarife Karşılaştırma</a><a class="nav-link" href="../sorf/"><span class="nav-code">08</span> GTİP sörfü</a><a class="nav-link" href="../yolcu/"><span class="nav-code">09</span> Yolcu muayenesi</a><a class="nav-link" href="../tasit/"><span class="nav-code">10</span> Yabancı plakalı taşıt</a><a class="nav-link" href="../kargo/"><span class="nav-code">11</span> Hızlı kargo</a><a class="nav-link" href="../muayene-rehber/?mod=ihracat"><span class="nav-code">12</span> İhracat ve Özel Gümrük Rejimleri</a><a class="nav-link" href="../muayene-rehber/?mod=transit"><span class="nav-code">13</span> Transit Muayenesi ve NCTS</a><a class="nav-link" href="../mense/"><span class="nav-code">14</span> Menşe</a><a class="nav-link" href="../kiymet/"><span class="nav-code">15</span> Gümrük kıymeti</a></details></nav>
@@ -73,6 +73,20 @@
 <p id="kalem-bos" class="muted no-print">Eklediğin her eşya, vergileri ve gümrüklenmiş değeriyle burada listelenir. Sayfa yenilense de bu sekmede korunur.</p>
 <table id="kalem-tablo" hidden><thead><tr><th scope="col">No</th><th scope="col">Eşya</th><th scope="col">Kıymet</th><th scope="col">GV</th><th scope="col">İGV</th><th scope="col">ÖTV</th><th scope="col">KDV</th><th scope="col">Diğer</th><th scope="col">Toplam vergi</th><th scope="col">Gümrüklenmiş değer</th><th scope="col" class="no-print"><span class="gizli-ad">İşlem</span></th></tr></thead><tbody></tbody><tfoot></tfoot></table>
 <p id="genel-not" class="muted"></p><div id="baski-ayrinti" class="yalniz-baski"></div></section>
+<details id="gecikme" class="panel gecikme no-print"><summary><h2>Gecikme faizi ve zammı</h2></summary>
+<p class="muted">Eksik ya da hiç alınmamış gümrük vergisi sonradan istendiğinde faiz, vadesinde ödenmediğinde gecikme zammı eklenir. İkisi de yalnız vergi tutarı üzerinden hesaplanır; faize ayrıca zam işlemez. Gümrüğün verdiği idari para cezasına uygulanmaz.</p>
+<form id="gecikme-form" class="masa-form" autocomplete="off" novalidate><div class="alanlar">
+<label>Vergi tutarı (TL)<input name="tutar" inputmode="decimal" maxlength="24" placeholder="0,00"></label>
+<label>Yükümlülüğün başladığı gün<input type="date" name="baslangic" aria-describedby="gecikme-yardim"></label>
+<label>Kesinleştiği gün<input type="date" name="kesinlesme" aria-describedby="gecikme-yardim"></label>
+<label>Vadenin son günü<input type="date" name="vade" aria-describedby="gecikme-yardim"></label>
+<label>Ödeme günü<input type="date" name="odeme"></label>
+</div>
+<ul id="gecikme-yardim" class="muted gecikme-yardim"><li>Yükümlülük, serbest dolaşıma girişte beyannamenin tescil günü başlar.</li><li>Vergi kesinleşmeden ödeniyorsa kesinleşme ve vade boş kalır; faiz ödeme gününe kadar işler.</li><li>Uzlaşmada kesinleşme yerine tutanağın imzalandığı günü yaz.</li><li>Vade, tebliğden sonraki 15 günlük ödeme süresinin son günüdür.</li></ul>
+<div id="gecikme-sonuc" class="gecikme-sonuc" aria-live="polite"></div>
+<div><button type="reset">Temizle</button></div></form>
+<details class="gecikme-oran"><summary>Oranlar ve dayanak</summary><ul id="gecikme-oranlar"></ul><p id="gecikme-dayanak" class="muted"></p></details>
+</details>
 <div id="bildirim" class="bildirim no-print" role="status" hidden></div>
 <div class="alt-cubuk no-print"><div><small id="cubuk-ad">Gümrüklenmiş değer</small><strong id="cubuk-deger">—</strong></div><button type="submit" form="kalem" class="tus-ana">Ekle</button></div>
 <dialog id="dagilim" aria-labelledby="dagilim-baslik"><div class="panel-header"><h2 id="dagilim-baslik">Vergi dağılımı</h2><button type="button" id="dagilim-kapat">Kapat</button></div><div id="dagilim-govde"></div></dialog>
