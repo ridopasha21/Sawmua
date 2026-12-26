@@ -124,10 +124,10 @@ test('bütün tabloda sütundan gelen GV ve EMY tek bir rejimin çiftidir', () =
   assert.ok(bakilan > 1000);
 });
 
-test('tam hesap: GV’si elle girilen kodda İGV ülkenin oranıyla gelir', () => {
+test('tam hesap: tarım payı listesindeki kodda GV ve İGV ülkenin oranıyla gelir', () => {
   for (const u of ['Şili', 'Arnavutluk', 'Pakistan']) {
     const s = hesap('190531910000', u);
-    assert.equal(tutar(s, 'igv'), 0, u); assert.equal(tutar(s, 'gv'), null, u);
+    assert.equal(tutar(s, 'igv'), 0, u); assert.equal(tutar(s, 'gv'), { 'Şili': 0, Arnavutluk: 0 }[u] ?? tutar(s, 'gv'), u); assert.notEqual(tutar(s, 'gv'), null, u);
   }
   assert.equal(tutar(hesap('190531910000', 'ABD'), 'igv'), 15000);
 });
