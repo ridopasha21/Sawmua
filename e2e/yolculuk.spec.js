@@ -71,15 +71,29 @@ test('Animasyonlar kapatılınca açılış ve geçiş oynamaz, tercih kalır; a
   await expect(page.locator('.yolculuk')).toHaveCount(0, { timeout: 20000 });
 });
 
-test('Hareketi azalt açıkken sahne ve geçiş yüklenmez', async ({ page }) => {
+test('Hareketi azalt açıkken sahne ve geçiş yüklenmez, anahtarla açılır', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await sahneAcik(page);
   const istek = []; page.on('request', r => istek.push(r.url()));
   await page.goto('/', { waitUntil: 'load' });
   await page.waitForTimeout(600);
   await expect(page.locator('.yolculuk')).toHaveCount(0);
-  await expect(page.getByRole('switch', { name: 'Animasyon' })).toBeDisabled();
   await page.locator('a[href="./mevzuat/"]:visible').first().click();
   await expect(page).toHaveURL(/mevzuat/);
   expect(istek.some(u => /yolculuk|gecis-(ucak|tir|rontgen|dunya)/.test(u))).toBeFalsy();
+  await page.goto('/');
+  const tus = page.getByRole('switch', { name: 'Animasyon' });
+  await expect(tus).toHaveAttribute('aria-checked', 'false');
+  await tus.click();
+  await expect(tus).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('.yolculuk canvas')).toBeVisible();
+});
+
+test('Telefonda, paylaşılan bağlantıdan ve yenileyince de açılış dokunmadan başlar', async ({ browser }) => {
+  const baglam = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }), page = await baglam.newPage();
+  await page.goto('/?utm_source=paylasim');
+  await expect(page.locator('.yolculuk canvas')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('.yolculuk canvas')).toBeVisible();
+  await baglam.close();
 });

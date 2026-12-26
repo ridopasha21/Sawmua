@@ -1,7 +1,7 @@
 /* Ana sayfa */
 .home-section{display:grid;gap:14px;margin-block:16px}.home-section .tool-card{min-height:0}
-/* Açılış sahnesi (anasayfa-yolculuk.js). html.acilis: sahne yüklenene dek gece zemini; betik gelmezse 4 saniyede kendiliğinden açılır. */
-html.acilis body::before{content:"";position:fixed;inset:0;z-index:30;background:#0c2226;animation:acilis-birak .4s 4s forwards}
+/* Açılış sahnesi (anasayfa-yolculuk.js). html.acilis: sahne yüklenene dek gece zemini; betik gelmezse 6 saniyede kendiliğinden açılır. */
+html.acilis body::before{content:"";position:fixed;inset:0;z-index:30;background:#0c2226;animation:acilis-birak .4s 6s forwards}
 @keyframes acilis-birak{to{opacity:0;visibility:hidden}}
 html.acilis-canli{overflow:hidden}
 .yolculuk{position:fixed;inset:0;z-index:31;transition:opacity .7s;-webkit-tap-highlight-color:transparent}.yolculuk:is(.donuyor,.bitti){pointer-events:none}.yolculuk.bitti{opacity:0}

@@ -151,8 +151,8 @@ export function oynat({ kapat: animasyonlariKapat } = {}) {
   function atla(e) { if (e?.type === 'keydown' && ['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; sayfayaDon(Y.DOKUN); }
   function dongu(simdi) {
     const gecen = once ? (simdi - once) / 1000 : 0, s = Math.min(.05, gecen); once = simdi;
-    // Cihaz yetişemiyorsa önce çözünürlük düşer, o da yetmezse sahne erkenden sayfaya döner.
-    yavas = gecen > (olcek > 1 ? .026 : .09) && gecen < 1 ? yavas + 1 : Math.max(0, yavas - 1);
+    // Düşük güç modunda telefon saniyede 30 kare verir; bu yavaşlık sayılmaz. Cihaz yetişemiyorsa önce çözünürlük düşer, o da yetmezse sahne erkenden sayfaya döner.
+    yavas = gecen > (olcek > 1 ? .042 : .09) && gecen < 1 ? yavas + 1 : Math.max(0, yavas - 1);
     if (yavas > 24) { yavas = 0; if (olcek > 1) olcek = Math.max(1, olcek - .5); else if (!sonHizi) sayfayaDon(Y.DOKUN); }
     t += s; const d = Y.an(t); kay += s * Y.hiz(d.a, d.b, d.m);
     if (!sonHizi && t >= Y.SAYFA) sayfayaDon(Y.SON);

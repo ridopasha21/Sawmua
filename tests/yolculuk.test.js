@@ -70,12 +70,14 @@ test('röntgenle açılan bölümler depoda var', () => {
 });
 
 test('animasyon tercihi kapatılınca yazılır, açılınca kaydı silinir', async () => {
-  const depo = new Map(), sinif = new Set();
-  Object.assign(globalThis, { localStorage: { getItem: k => depo.get(k) ?? null, setItem: (k, v) => depo.set(k, v), removeItem: k => depo.delete(k) }, matchMedia: () => ({ matches: false }), document: { documentElement: { classList: { toggle: (a, v) => v ? sinif.add(a) : sinif.delete(a) } } }, dispatchEvent: () => true });
+  const depo = new Map(), sinif = new Set(); let azalt = false;
+  Object.assign(globalThis, { localStorage: { getItem: k => depo.get(k) ?? null, setItem: (k, v) => depo.set(k, v), removeItem: k => depo.delete(k) }, matchMedia: () => ({ matches: azalt }), document: { documentElement: { classList: { toggle: (a, v) => v ? sinif.add(a) : sinif.delete(a) } } }, dispatchEvent: () => true });
   try {
     const A = await import('../modules/animasyon.js?tercih');
     assert.ok(A.animasyonAcik() && A.sahneOynar());
     A.animasyonYaz(false); assert.deepEqual([...depo], [['sawmua-animasyon', 'kapali']]); assert.ok(!A.animasyonAcik() && !A.sahneOynar() && sinif.has('animasyonsuz'));
     A.animasyonYaz(true); assert.equal(depo.size, 0); assert.ok(A.animasyonAcik() && !sinif.has('animasyonsuz'));
+    azalt = true; assert.ok(!A.sahneOynar(), 'hareketi azalt açıkken kapalı başlar');
+    A.animasyonYaz(true); assert.deepEqual([...depo], [['sawmua-animasyon', 'acik']]); assert.ok(A.sahneOynar(), 'ziyaretçi açarsa oynar');
   } finally { for (const k of ['localStorage', 'matchMedia', 'document', 'dispatchEvent']) delete globalThis[k]; }
 });

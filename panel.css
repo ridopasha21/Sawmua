@@ -18,7 +18,7 @@ body{margin:0;background:linear-gradient(var(--bg2),var(--bg) 420px) fixed var(-
 [hidden]{display:none!important}
 table,td,th,input[type=number],.num{font-variant-numeric:tabular-nums}
 
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){:not(.gecis,.gecis *,.yolculuk,.yolculuk *){transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 a{color:var(--link)}
 button,input,select,textarea{font:inherit}
 input,select,textarea{max-width:100%;color:var(--fg);background:var(--sub);border:1px solid var(--line);border-radius:9px;padding:9px 11px;min-height:40px}
@@ -220,7 +220,7 @@ a[href$="/akademi/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 @keyframes gecis-ort{from{-webkit-mask-position:100% 0;mask-position:100% 0}}@keyframes gecis-ac{to{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes gecis-sur{from{transform:translateX(calc(-60% - 50vw))}to{transform:translateX(17%)}}@keyframes gecis-sur2{from{transform:translateX(17%)}to{transform:translateX(38%)}}@keyframes gecis-tarama{to{transform:translateX(105vw)}}
 html.animasyonsuz :is(*,*::before,*::after){transition:none!important;animation:none!important;scroll-behavior:auto!important}html.animasyonsuz::view-transition-group(*),html.animasyonsuz::view-transition-old(*),html.animasyonsuz::view-transition-new(*){animation:none!important}
-@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
 @keyframes masa-git{to{opacity:0;transform:scale(.985)}}@keyframes masa-gel{from{opacity:0;transform:scale(1.012)}}
 @media print{body,button{background:none!important}}
 .masa-giris .tus-ana,.konsol .tus-ana,.alt-cubuk .tus-ana{min-height:52px;padding-inline:20px;font-size:1rem;background:linear-gradient(#ffdf9c,#dfa540);color:#211703;border-color:#8a6223;box-shadow:inset 0 1px 0 #fff9,0 3px 0 #80581c}
