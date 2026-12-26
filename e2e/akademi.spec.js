@@ -98,7 +98,7 @@ test('Akademi: çıkmış sorular yalnız resmî adrese gider, giriş isteyen ka
 
 test.describe('kaynak ve bağlantı', () => {
   test('Akademi: internet yokken açılmış ders okunur', async ({ page, context }) => {
-    await ac(page); await page.evaluate(() => navigator.serviceWorker.ready); 
+    await ac(page); await page.evaluate(() => navigator.serviceWorker.ready);
     // waitForFunction söz (promise) döndüren denetimi beklemez; dersin gerçekten indiği poll ile beklenir.
     await expect.poll(() => page.evaluate(async () => Boolean(await caches.match(new URL('../data/akademi/sorular/5607.json', location.href)))), { timeout: 20000 }).toBe(true);
     await context.setOffline(true); await page.goto('/akademi/#/ders/5607/suc'); await page.reload(); await expect(page.locator('#ekran h1')).toHaveText('Kaçakçılık suçları'); await context.setOffline(false);
