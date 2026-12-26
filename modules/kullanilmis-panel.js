@@ -1,7 +1,7 @@
 // Kullanılmış eşya satırının içindeki soru ve sonuç bölümü. Araştırma kartı ve GTİP Sörfü aynı bölümü kullanır.
 // Kurallar modules/kullanilmis-rehber.js’te. Cevaplar yalnız sayfa açıkken bellekte durur; kaydedilmez ve gönderilmez.
 import { kullanilmisBul } from './kullanilmis.js';
-import { degerlendir, sorular, miktarYaz, dolarYaz } from './kullanilmis-rehber.js';
+import { degerlendir, istisnalar, sorular, miktarYaz, dolarYaz } from './kullanilmis-rehber.js';
 
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 const CEVAP = new Map();   // gtip → cevaplar; tarih değişince ya da liste yeniden çizilince kaybolmasın
@@ -24,10 +24,6 @@ function katlanir(baslik, tur, satirlar, son) {
   const d = el('details', '', 'kul-kat'), l = el(tur); for (const x of satirlar) l.append(el('li', x));
   d.append(el('summary', baslik), l); if (son) d.append(el('p', son, 'muted')); return d;
 }
-const ISTISNA = ['Bu izin serbest dolaşıma giriş rejiminde aranır (m.4/1).',
-  'Geçici ithalatla yeni ve kullanılmamış gelip Türkiye’de kullanılan eşya kesin ithal edilirken ayrıca izin belgesi aranmaz (m.6/1-b). Geçici ithalata kullanılmış girdiyse izin yine gerekir (m.6/1-c).',
-  'İzin belgesi, gümrük kıymetinin ve GTİP’in ayrıca incelenmesini engellemez; listedeki tutar yalnız izin içindir (m.11/2).',
-  'Ürün güvenliği ve diğer mevzuatın istediği belgeler ayrıca aranır (m.11/4).'];
 
 function sonuc(host, veri, gtip, tarih, g) {
   const r = degerlendir(veri, gtip, tarih, g), k = el('div', '', 'kul-sonuc kul-' + DURUM[r.durum]);
@@ -49,7 +45,7 @@ function sonuc(host, veri, gtip, tarih, g) {
       'Sonuç e-postayla gelir. 23 haneli belge numarası ve tarihi beyannamenin 44 no.lu kutusuna yazılır (m.8).', 'Belge altı ay geçerlidir, uzatılmaz; ithalatı belge sahibi yapar (m.9).']),
     katlanir('Başvuruya eklenecek belgeler', 'ul', r.belgeler, 'Genel Müdürlük ek bilgi ve belge isteyebilir.'));
   }
-  if (r.durum !== 'donem') k.append(katlanir('İstisnalar ve ayrıca bakılacaklar', 'ul', ISTISNA));
+  if (r.durum !== 'donem') k.append(katlanir('İstisnalar ve ayrıca bakılacaklar', 'ul', istisnalar(veri)));
   host.replaceChildren(k);
 }
 
@@ -66,6 +62,8 @@ function doldur(kap, veri, gtip, tarih) {
     i.addEventListener('input', () => { g[ad] = i.value; ciz(); }); l.append(i); if (not) l.append(el('small', not)); return l;
   };
   alanlar.amac = x?.deniz ? secenek('amac', 'Eşya deniz taşıtı mı?') : secenek('amac', 'Sivil hava taşıtı mı, ya da yalnız onda kullanılacak eşya mı?', 'Liste bu kodu sivil havacılık eşyası olarak işaretlemiş.');
+  alanlar.tanim = secenek('tanim', 'İthalat Rejimi Kararı eki VI sayılı listedeki eşya tanımına uyuyor mu?', 'Bu kodda yalnız o tanıma giren eşya sivil havacılık eşyası sayılır (Ek-1 dipnotu a).');
+  alanlar.hafif = secenek('hafif', 'En fazla kalkış ağırlığı 500 gramın altında mı?', 'Listedeki satır 500 gramın altını kapsamaz (Ek-1 dipnotu ç).');
   alanlar.uretim = yazi('uretim', 'Üretim yılı', { inputMode: 'numeric', maxLength: 4, placeholder: 'Örn. 2018' });
   alanlar.tesvik = secenek('tesvik', 'Makine yatırım teşvik belgesi kapsamında mı?');
   alanlar.agirlik = yazi('agirlik', 'Bir makinenin ağırlığı (kg)', { inputMode: 'decimal', maxLength: 16, placeholder: 'Örn. 12.000' });

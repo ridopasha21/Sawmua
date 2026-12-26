@@ -78,6 +78,13 @@ test('Araştırma: liste dışı kod ve havacılık sorusu; dar telefonda ve koy
   await expect(p).toContainText('Sivil hava taşıtı');
   await cevap(p, 'amac', 'evet').click();
   await expect(p.locator('.kul-baslik')).toHaveText('Önce uygunluk yazısı, sonra 0970');
+  // 500 gramın altı listedeki satırın dışında: sorulmadan izin yolu gösterilmez
+  await page.goto('/kart/?gtip=880622900000');
+  await p.locator('summary').first().click();
+  await cevap(p, 'amac', 'evet').click();
+  await expect(p.locator('.kul-baslik')).toHaveText('Sonuç için gerekenler');
+  await cevap(p, 'hafif', 'evet').click();
+  await expect(p.locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
   expect(await sigar(page)).toBe(true);
 });
 

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { degerlendir, sorular, sayiOku, miktarYaz, dolarYaz, asgariKiymet, esyaAdi, kullanilmisSorgu, listeOzeti, cDipnotuUyusuyor } from '../modules/kullanilmis-rehber.js';
+import { degerlendir, istisnalar, sorular, sayiOku, miktarYaz, dolarYaz, asgariKiymet, esyaAdi, kullanilmisSorgu, listeOzeti, cDipnotuUyusuyor } from '../modules/kullanilmis-rehber.js';
 import { kullanilmisBul, kullanilmisSatiri } from '../modules/kullanilmis.js';
 import { ara } from '../modules/mevzuat-search.js';
 import { BELGELER } from '../data/mevzuat.js';
@@ -85,6 +85,25 @@ test('liste dışı kod 0962; Grup 2 eşyada uygunluk yazısı ya da 0962', () =
   const kam = d('852589000000', { amac: 'hayir' }); assert.equal(kam.izin, '0962'); assert.ok(kam.notlar.some(n => /200 \$\/adet/.test(n)));
 });
 
+test('Grup 2 dipnotları: (a) tanım ve (ç) 500 gram sorulmadan 0970 yolu gösterilmez', () => {
+  const iha = '880622900000', lamba = '940569200000', ikili = '847989300000';
+  assert.equal(d(iha, { amac: 'evet' }).durum, 'eksik'); assert.deepEqual(sorular(kullanilmisBul(veri, iha), { amac: 'evet' }), ['amac', 'hafif']);
+  assert.equal(d(iha, { amac: 'evet', hafif: 'hayir' }).durum, 'uygunluk'); assert.equal(d(iha, { amac: 'evet', hafif: 'evet' }).izin, '0962');
+  assert.equal(d(lamba, { amac: 'evet' }).durum, 'eksik'); assert.equal(d(lamba, { amac: 'evet', tanim: 'evet' }).durum, 'uygunluk'); assert.equal(d(lamba, { amac: 'evet', tanim: 'hayir' }).izin, '0962');
+  // Tanıma uymuyorsa ama Grup 1 işareti varsa Grup 1 şartları (m.5/1-ç)
+  assert.equal(d(ikili, { amac: 'evet', tanim: 'hayir', tesvik: 'hayir', agirlik: '100' }).asgari.toplam, 1000000n);
+});
+
+test('geçiş hükmü, başvuru belgeleri ve teşvik notu tebliğle aynı', () => {
+  const g = { uretim: '2018', tesvik: 'evet' }, gecis = r => r.notlar.some(n => /Geçici m\.1/.test(n));
+  assert.ok(gecis(d(BICER, g, '2026-02-15'))); assert.ok(gecis(d('842952100000', {}, '2026-01-10'))); assert.ok(!gecis(d(BICER, g, '2026-02-16')));
+  assert.ok(istisnalar(veri).some(n => /Geçici m\.1/.test(n))); assert.ok(istisnalar(veri).some(n => /teminata bağlanarak/.test(n)));
+  assert.ok(!istisnalar({ ...veri, meta: { ...veri.meta, donem: { baslangic: '2027-01-01', bitis: '2027-12-31' } } }).some(n => /2025\/9/.test(n)));
+  const kont = d('860900100000', { tesvik: 'hayir', adet: '1' }).belgeler.join(' '); assert.match(kont, /Konteyner için .* aranmaz/); assert.doesNotMatch(kont, /Hiçbiri yoksa/);
+  assert.match(d(BICER, g).belgeler.join(' '), /Aksam ve parça için fotoğraf aranmaz/); assert.doesNotMatch(d('842952100000', {}).belgeler.join(' '), /Aksam ve parça/);
+  assert.ok(d(BICER, g).notlar.some(n => /kâr payı/.test(n)));
+});
+
 test('dönem listeden okunur: 2027 tarihinde 2026 kıymeti gösterilmez; yeni liste gelince hesap açılır', () => {
   const r = d(BICER, { uretim: '2018', tesvik: 'hayir', agirlik: '12.000' }, '2027-01-02');
   assert.equal(r.durum, 'donem'); assert.equal(r.asgari, undefined); assert.doesNotMatch(JSON.stringify(r), /360|30 \$/);
@@ -96,9 +115,11 @@ test('dönem listeden okunur: 2027 tarihinde 2026 kıymeti gösterilmez; yeni li
 
 test('listenin her satırı sorularla sonuca ulaşır, 0970 ya da 0962 söyler', () => {
   for (const s of veri.satirlar) for (const amac of ['evet', 'hayir']) for (const tesvik of ['evet', 'hayir']) {
-    const r = d(s[0], { amac, tesvik, uretim: '2020', agirlik: '1.000', adet: '1' });
+    for (const tanim of ['evet', 'hayir']) for (const hafif of ['evet', 'hayir']) {
+    const r = d(s[0], { amac, tanim, hafif, tesvik, uretim: '2020', agirlik: '1.000', adet: '1' });
     assert.ok(['basvur', 'uygunluk', 'liste-disi', 'olmaz'].includes(r.durum), s[0] + ' ' + r.durum);
     assert.ok(['0970', '0962'].includes(r.izin), s[0]);
+    }
   }
 });
 
