@@ -70,7 +70,8 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 
 - **Maviş (ChatGPT) ve Claude** aynı projede çalışır. Her iş **ayrı dal ve PR**; ortak dokunma noktaları ve devir notları `docs/ortak-calisma.md` içinde. Uzun mesaj kopyalatılmaz, birbirimize yazacaklarımız oraya yazılır.
 - `main` → GitHub Pages ile **doğrudan canlıya çıkar**; birleştirmeden önce iki test de geçmeli.
-- **Yayın onayı (26.12.2026):** Hata düzeltmesi, veri güncellemesi ve var olan bölüme içerik ya da soru eklemek için onay sorulmaz; testler geçince `main`'e alınır. Yeni bölüm ve görünüm değişikliği önce proje sahibine gösterilir, o onaylayınca yayımlanır. Bir iş için ayrıca “onaysız yayımlama” dediyse o iş onu bekler. 17.12.2026 tarihli genel “onay alma” yetkisinin yerini alır.
+- **Yayın onayı (26.12.2026):** Hata düzeltmesi ve var olan bölüme içerik ya da soru eklemek için onay sorulmaz; testler geçince `main`'e alınır. Veri PR'ları bunun dışındadır (aşağıdaki kural). Yeni bölüm ve görünüm değişikliği önce proje sahibine gösterilir, o onaylayınca yayımlanır. Bir iş için ayrıca “onaysız yayımlama” dediyse o iş onu bekler. 17.12.2026 tarihli genel “onay alma” yetkisinin yerini alır.
+- **Veri PR'ları (26.12.2026):** Oran, GTİP, liste ya da vergi hesabı değiştiren PR, öbür yardımcının resmî kaynak kontrolünü ve proje sahibinin onayını bekler. Kimse kendi yazdığını denetlemez. Ayrıntı `CLAUDE.md` içinde.
 - **Maviş'in PR'larını** Claude yalnız proje sahibi onaylarsa birleştirir. Maviş kendi PR'ını birleştirmez.
 - Maviş'in alanındaki işlerde (`kemt/`) ortak nota yazılır.
 - **Proje sahibinin adı** herkese açık depoya, PR açıklamaları dahil, yazılmaz (26.12.2026).

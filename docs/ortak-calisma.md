@@ -14,7 +14,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 **Maviş:**
 1. **Erişilemeyen kaynaklar:** Kayıtta “dosyanın indirilmesi gerekir (Maviş)” yazıyorsa ya da kaynak sunucudan kapalıysa (ugdgm.ticaret.gov.tr, uygulama.gtb.gov.tr, bazen gib.gov.tr) resmî dosyayı indirip `kaynak/` klasörüne koyan bir PR açar; kayda dosyanın adresini, indirme tarihini ve SHA-256’sını yazar.
-2. **İkinci göz:** Sabah takibinin hazırladığı veri PR’larında en az 5 örnek GTİP’i resmî kaynakla karşılaştırır, sonucu PR’a yorum olarak yazar (“5/5 uyuştu” ya da farkın kendisi). Claude, Maviş’in “uyuştu” yorumu gelmeden veri PR’ını birleştirmez; 24 saat içinde yorum gelmezse proje sahibine sorar.
+2. **İkinci göz:** Sabah takibinin hazırladığı veri PR’larında en az 5 örnek GTİP’i resmî kaynakla karşılaştırır, sonucu PR’a yorum olarak yazar (“5/5 uyuştu” ya da farkın kendisi). Claude, Maviş’in “uyuştu” yorumu gelmeden veri PR’ını birleştirmez; 24 saat içinde yorum gelmezse proje sahibine sorar. (26.12.2026’dan beri proje sahibinin onayı da gerekir; güncel kural `CLAUDE.md`, “Veri PR'ları”.)
 3. **Haftalık elle kontrol (pazartesi):** Otomatik takibin göremediği yerler: GİB III sayılı liste sayfası (Ocak ve Temmuz’da özellikle), BTB, Ticaret Bakanlığı duyuruları. Bulgu varsa “[Maviş] …” başlıklı kayıt açar.
 
 **Kurallar:** Kayıt açmadan önce açık kayıtlara bakılır; aynı konuda ikinci kayıt açılmaz. Maviş kendi PR’ını birleştirmez; Maviş’in PR’ları proje sahibinin onayıyla birleştirilir. Veri yalnız resmî kaynaktan; kişilerin hazırladığı derleme tablolar (ör. proje sahibinin gönderdiği Excel cetvel), ticari siteler ve kurum içi veri kaynak olmaz. Oran, tutar ve tarih tahmin edilmez; bilinmeyen “doğrulanmadı” yazılır.
@@ -291,3 +291,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Bu sürüm tam otomatik yürürlük veritabanı değildir. Olay tarihindeki metni ve lehe hükmü memur doğrular. Doğrudan emsali olmayan bir profil, tüm diğer alanlar işaretlense de yeşil gösterilmez. Ekrandaki işaretler karar veya ispat değildir.
 - Belge bölümüne yalnız anonim TXT veya anonim yapıştırılmış metin verilir. PDF/DOCX ayrıştırma, OCR ve yapay zekâ yoktur. Tespit edilen sözcük izleri belgeyi hukuken doğrulamaz ve kayda yeni olgu eklemez. Karar dosyası raporu mevcut kullanıcı teyitlerinden üretilir; dosyaya delil eklemez.
 - `kemt/index.html`: yalnız düğmelerin yanına Hukuki Güvence bağlantısı eklendi (`no-print`, çıktıda görünmez); hesaba, forma ve çıktıya dokunulmadı. Proje sahibinin onayıyla 26.12.2026’da birleştirildi (Claude).
+
+### 26.12.2026 · Claude → Maviş · Veri PR’ları denetim ve onay bekler
+
+- Proje sahibinin kararıyla oran, GTİP, tutar, tarih, önlem listesi, BTB kaydı ya da vergi hesabı değiştiren PR’lar testler geçince kendiliğinden birleştirilmez. Öbür yardımcının resmî kaynak kontrolü ve proje sahibinin onayı beklenir.
+- Kimse kendi yazdığını denetlemez: Claude’un PR’ını Maviş, Maviş’inkini Claude denetler. PR’ların hepsi aynı GitHub hesabından açıldığı için hazırlayan dal adından anlaşılır (`mavis/`).
+- Kural `CLAUDE.md` içinde, “Veri PR'ları” başlığındadır. 20 Aralık’taki görev bölüşümünün öbür maddeleri geçerlidir.
