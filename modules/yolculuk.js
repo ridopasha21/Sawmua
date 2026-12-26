@@ -10,8 +10,8 @@ export const TASITLAR = [
   { ad: 'Uçak', olcek: .11, y: 2.05, hiz: 5, kutu: [13.6, -1.62, .9], cer: [-32, 32, -5, 10, -12, 19], bakis: [.62, .92], egim: .06 },
   { ad: 'Tren', olcek: .2, y: 0, hiz: 4.6, kutu: [-8.6, 1.2, 0], cer: [-15, 19.6, 0, 5.4, -1.5, 1.5], bakis: [.84, 1.08], egim: .05 },
 ];
-// Malzemeler; renkleri TASIT_VS içindeki listede aynı sırayla durur.
-const BEYAZ = 0, PETROL = 1, KOYU = 2, CAM = 3, METAL = 4, ALTIN = 5, PAS = 6, MAVI = 7, KUM = 8, GRI = 9, ISIK = 10, KIRMIZI = 11, OLUK = 16;   // + OLUK: oluklu sac
+/** Malzemeler; renkleri gölgelendiricideki listede aynı sırayla durur. */
+export const BEYAZ = 0, PETROL = 1, KOYU = 2, CAM = 3, METAL = 4, ALTIN = 5, PAS = 6, MAVI = 7, KUM = 8, GRI = 9, ISIK = 10, KIRMIZI = 11, OLUK = 16;   // + OLUK: oluklu sac
 
 const rastgele = t => () => { t = t + 0x6D2B79F5 | 0; let r = Math.imul(t ^ t >>> 15, 1 | t); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; };
 const eksi = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -42,7 +42,7 @@ function cizim(cizgiEni) {
       for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
         const a = i * (nv + 1) + j, b = a + nv + 1, k = [a, b, b + 1, a + 1], o = [0, 1, 2].map(e => (p[a][e] + p[b][e] + p[b + 1][e] + p[a + 1][e]) / 4), m = deger(mat, ...o);
         if (m === null) continue;
-        let g; if (duz) { g = birim(carp(eksi(p[b], p[a]), eksi(p[a + 1], p[a]))); if (!(g[0] || g[1] || g[2])) g = birim(carp(eksi(p[b + 1], p[b]), eksi(p[a + 1], p[a]))); }
+        let g; if (duz) { g = birim(carp(eksi(p[b], p[a]), eksi(p[a + 1], p[a]))); if (!(g[0] || g[1] || g[2])) g = birim(carp(eksi(p[b + 1], p[a]), eksi(p[b], p[a]))); }
         for (const e of [0, 1, 2, 0, 2, 3]) at(p[k[e]], duz ? g : n[k[e]], m);
       }
     },
@@ -325,6 +325,17 @@ function serp(k, adet, r) {
   return cikis;
 }
 let altin, altinToz;
+// Köşeleri çizim tamponuna dizer: [köşeler, kaydırma (metre)] listesi, taşıtın ölçüsüyle
+function paketle(l, { olcek: s, y: ty }) {
+  const say = l.map(([k]) => k.length / 9), ag = new ArrayBuffer(say.reduce((a, b) => a + b, 0) * 24), F = new Float32Array(ag), B = new Int8Array(ag); let bas = 0;
+  for (const [k, [x, y, z]] of l) for (let j = 0; j < k.length / 9; j++, bas++) { const o = j * 9, f = bas * 6, m = k[o + 7]; F[f] = (k[o] + x) * s; F[f + 1] = (k[o + 1] + y) * s + ty; F[f + 2] = (k[o + 2] + z) * s; F[f + 3] = m === YOK ? YOK : m * s; F[f + 4] = k[o + 8] * s + ty; for (let e = 0; e < 3; e++) B[f * 4 + 20 + e] = Math.round(k[o + 3 + e] * 127); B[f * 4 + 23] = k[o + 6]; }
+  return { ag, govde: say[0], kutu: say[1] ?? 0 };
+}
+/** Yalnız dolu gövde, tozsuz: i. taşıt ve kutusu ya da verilen çizim (aynı araçlarla, i. taşıtın ölçüsüyle, yer kadar kaydırılmış). */
+export function govde(i, ciz, yer = [0, 0, 0]) {
+  const c = cizim(ciz ? .03 : CIZGI[i]); if (ciz) { ciz(c); return paketle([[c.kose, yer]], TASITLAR[i]); }
+  const k = cizim(.03); altinKutu(k); CIZIMLER[i](c, rastgele(11 + i)); return paketle([[c.kose, [0, 0, 0]], [k.kose, TASITLAR[i].kutu]], TASITLAR[i]);
+}
 /**
  * i. taşıt. d: tozlar (Float32Array; x, y, z, tür + parlaklık, nx, ny, nz, malzeme); ag: dolu yüzeyin köşeleri (ArrayBuffer, köşe başına 24 bayt:
  * x, y, z, merkez x, merkez y Float32, sonra normal ve malzeme Int8); govde ve kutu: köşe sayıları.
@@ -340,10 +351,7 @@ export function sekil(i) {
     d[n + 4] = t ? p[9] * s : p[3]; d[n + 5] = t ? p[10] * s + T.y : p[4]; d[n + 6] = p[5]; d[n + 7] = p[6];
   };
   tane.forEach((p, j) => yaz(j, p, [0, 0, 0])); altinToz.forEach((p, j) => yaz(GOVDE + j, p, T.kutu));
-  const nk = c.kose.length / 9, na = altin.length / 9, ag = new ArrayBuffer((nk + na) * 24), F = new Float32Array(ag), B = new Int8Array(ag);
-  const koy = (k, n, bas, [x, y, z]) => { for (let j = 0; j < n; j++) { const o = j * 9, f = (bas + j) * 6, m = k[o + 7]; F[f] = (k[o] + x) * s; F[f + 1] = (k[o + 1] + y) * s + T.y; F[f + 2] = (k[o + 2] + z) * s; F[f + 3] = m === YOK ? YOK : m * s; F[f + 4] = k[o + 8] * s + T.y; for (let e = 0; e < 3; e++) B[f * 4 + 20 + e] = Math.round(k[o + 3 + e] * 127); B[f * 4 + 23] = k[o + 6]; } };
-  koy(c.kose, nk, 0, [0, 0, 0]); koy(altin, na, nk, T.kutu);
-  return { d, ag, govde: nk, kutu: na };
+  return { d, ...paketle([[c.kose, [0, 0, 0]], [altin, T.kutu]], T) };
 }
 /** Her taneciğin kendine özgü dört sayısı; sonuncusu taşıttaki sırası (0 ön, 1 arka), kutuda 2. */
 export function tohumlar() {
@@ -376,32 +384,34 @@ void main(){vec3 p=aK,n=aN.xyz/127.;
   p=(p-uTas0.xyz)/uTas0.w*uTas.w+uTas.xyz;p=sallan(p,uS,uCap);
   if(uAyna>0.){p.y=-p.y;n.y=-n.y;p.x+=sin(p.y*11.+uT*2.2)*.02;p.z+=sin(p.y*8.-uT*1.7)*.02;}
   vP=p;vN=n;gl_Position=uG*vec4(p,1.);}`;
-export const AG_FS = ORTAK + RENKLER + `in vec3 vP,vN,vO;flat in float vM;uniform float uAyna,uSon;uniform vec4 uTas0;uniform vec2 uGec,uUc;uniform float uUc3;uniform vec3 uAy,uLamba;out vec4 o;
+/** Gövdenin gölgelendiricisi. Ekler (GLSL): tanim yeni sayılar, bas ilk iş, renk malzeme seçilince, son renk bitince. */
+export const agFs = ({ tanim = '', bas = '', renk = '', son = '' } = {}) => ORTAK + RENKLER + tanim + `in vec3 vP,vN,vO;flat in float vM;uniform float uAyna,uSon;uniform vec4 uTas0;uniform vec2 uGec,uUc;uniform float uUc3;uniform vec3 uAy,uLamba;out vec4 o;
 vec3 gok(vec3 d){float y=d.y;vec3 r=y>0.?mix(vec3(.10,.27,.28),vec3(.02,.06,.075),pow(min(1.,y*1.6),.5)):mix(vec3(.05,.13,.14),vec3(.008,.022,.026),min(1.,-y*4.));
   float c=max(0.,dot(d,uAy));return r+vec3(1.,.96,.84)*(pow(c,420.)*3.+pow(c,14.)*.16)+vec3(.5,.62,.66)*pow(max(0.,dot(d,uLamba)),7.)*.5;}
-void main(){
+void main(){${bas}
   vec3 ol=vO*uTas0.w;float sira=clamp((uUc.x-vP.x)/(uUc.x-uUc.y),0.,1.),kum=ka(floor(ol.xy*70.)+floor(ol.z*70.)*7.3)*.5+gur(ol.xy*4.+ol.z*3.)*.5,esik=1.,kor=0.;
   if(uGec.x==1.)esik=sira*.34+kum*.16+.01-uGec.y;else if(uGec.x==2.)esik=uGec.y-(sira*.34+kum*.16+.44);
   else if(uGec.x==3.)esik=max(kum*.20+.12-uGec.y,uGec.y-kum*.20-.68);
   if(uSon>0.)esik=min(esik,.02+sira*.10+kum*.22-uSon);
   if(esik<0.)discard;kor=exp(-esik*46.);
-  vec3 b=normalize(uKam-vP),n=normalize(vN);if(dot(n,b)<0.)n=-n;
+  vec3 b=normalize(uKam-vP),n=dot(vN,vN)>.01?normalize(vN):normalize(cross(dFdx(vP),dFdy(vP)));if(dot(n,b)<0.)n=-n;   // yönü yazılmamış yüzey kendi eğiminden bulunur
   float m=floor(vM+.5),oluk=step(15.5,m);m-=oluk*16.;vec3 alb=RENK[int(m)];float golge=1.;
   if(oluk>0.&&abs(n.y)<.9){bool uc=abs(n.x)>.6;float q=(uc?vO.z:vO.x)/.28,w=fwidth(q),k=fract(q),e=smoothstep(.26,.32,k)-smoothstep(.46,.52,k)-smoothstep(.76,.82,k)+smoothstep(.96,1.,k),z=1.-smoothstep(.25,.8,w);
-    n=normalize(n+(uc?vec3(0,0,1):vec3(1,0,0))*e*.75*z);golge=1.-.22*z*step(.5,k)*step(k,.78);}
+    n=normalize(n+(uc?vec3(0,0,1):vec3(1,0,0))*e*.75*z);golge=1.-.22*z*step(.5,k)*step(k,.78);}${renk}
   float ince=gur(vO.xy*2.1+vO.z*1.7)*.6+gur(vO.xz*7.+vO.y*5.)*.4;alb*=m<1.5?.95+.08*ince:.84+.28*ince;
-  float ana=max(0.,dot(n,uLamba)),ust=.5+.5*n.y,arka=max(0.,dot(n,uAy)),yuz=max(0.,dot(n,b)),fr=pow(1.-yuz,5.);
+  float ana=max(0.,dot(n,uLamba)),ust=.5+.5*n.y,arka=max(0.,dot(n,uAy)),yuz=max(0.,dot(n,b)),fr=pow(max(0.,1.-yuz),5.);
   bool cam=m==3.,metal=m==4.,koyu=m==2.;
   vec3 r=alb*(ana*vec3(.98,1.,1.02)*.86+mix(vec3(.02,.05,.055),vec3(.17,.29,.30),ust)+arka*vec3(.55,.52,.44));
   vec3 y=gok(reflect(-b,n));float yans=cam?.35+.65*fr:metal?.42+.4*fr:koyu?.03+.12*fr:.05+.5*fr;
   r=mix(r,metal?r*.5+y*alb*2.2:r+y,yans);
   r+=vec3(.85,.97,1.)*pow(max(0.,dot(n,normalize(uLamba+b))),cam?160.:metal?46.:koyu?12.:70.)*(cam?.8:metal?.5:koyu?.05:.30);
   r+=arka*fr*vec3(1.,.95,.8)*.7;r*=golge*(.72+.28*smoothstep(-.1,1.5,vP.y-uUc3));
-  if(m>9.5)r=RENK[int(m)]*(m>10.5?1.:1.15);
+  if(m>9.5)r=RENK[int(m)]*(m>10.5?1.:1.15);${son}
   r*=exp(-max(0.,-vP.x-3.4)*.16);
   r+=mix(vec3(.45,1.,.95),vec3(1.,.8,.45),step(4.5,m)*step(m,5.5))*kor*step(.5,uGec.x+uSon*9.)*.75;
   if(uAyna>0.){o=vec4(r*uAyna*exp(vP.y*1.9)*(1.-smoothstep(0.,.3,uSon)),0.);return;}
   o=vec4(r,1.);}`;
+export const AG_FS = agFs();
 export const TASIT_VS = ORTAK + RENKLER + `layout(location=0)in vec4 aA;layout(location=1)in vec4 aAn;layout(location=2)in vec4 aB;layout(location=3)in vec4 aBn;layout(location=4)in vec4 aS;layout(location=5)in vec2 aP;layout(location=6)in vec3 aR;
 uniform float uM,uDon,uKa,uKb,uSon,uNokta;uniform vec4 uSa,uSb,uCap2;uniform vec3 uAy,uLamba;
 out vec3 vR;out float vK;
