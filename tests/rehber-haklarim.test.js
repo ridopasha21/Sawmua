@@ -14,7 +14,7 @@ test('Haklarım rehberindeki süreler yürürlükteki metinle aynıdır', () => 
   assert.match(madde('1.5.4458', '243'), /onbeş gün içinde/);
   assert.match(madde('1.5.4458', '244'), /onbeş gün içinde yapılır[\s\S]*beş güne tamamlanır[\s\S]*bir ay içinde ödenir/);
   assert.match(madde('1.5.2577', '7'), /idare mahkemelerinde altmış ve vergi mahkemelerinde otuz gün/);
-  assert.match(madde('1.5.2577', '10'), /Otuz gün içinde bir cevap verilmezse/);
+  assert.match(madde('1.5.2577', '10'), /Otuz gün içinde bir cevap verilmezse[\s\S]*dört ayı geçemez/);
   assert.match(madde('1.3.6183', '58'), /15 gün içinde/);
   assert.match(madde('1.5.5326', '17'), /oranında indirim yapılır[\s\S]*kanun yoluna başvurma hakkını etkilemez/);
   assert.match(madde('7.5.13472', '504'), /otuz gün içerisinde/);
