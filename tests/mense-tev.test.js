@@ -237,6 +237,22 @@ test('yasak maddesi olmayan anlaşma: Bakanlık açıklaması varsa YOK, açıkl
   assert.deepEqual(Object.entries(TEV_VARIS).filter(([id, l]) => anlasmaBul(id).tur === 'STA' && l.some(y => y.yasak === 'yok' && !y.teyit)).map(([id]) => id).sort(), ['bae', 'katar', 'morityus', 'venezuela']);
 });
 
+test('her yolun başlangıç günü var; anlaşma başlamadan önceki ihracatta sonuç verilmez', () => {
+  const AY = { Temmuz: 7 }, iso = t => { const [, g, a, y] = /(\d{1,2})[/ ](\d{1,2}|Temmuz)[/ ](\d{4})/.exec(t); return [y, String(AY[a] ?? a).padStart(2, '0'), g.padStart(2, '0')].join('-'); };
+  const once = t => new Date(Date.parse(t) - 864e5).toISOString().slice(0, 10);
+  for (const [id, yollar] of Object.entries(TEV_VARIS)) for (const y of yollar) {
+    assert.match(y.basla ?? '', /^\d{4}-\d{2}-\d{2}$/, id); if (!y.ilk) continue;
+    const yururluk = metin(anlasmaBul(id).duz).find(m => /^Yürürlük$/.test(m.b)).t;
+    if (id === 'singapur') { assert.match(yururluk, /yayımı tarihinde/); assert.equal(y.basla, '2017-10-01', 'RG 1.10.2017/30197'); } else assert.equal(y.basla, iso(yururluk), id);
+  }
+  for (const [varis, belge, gun, sonra] of [['Pakistan', 'turpak', '2023-05-01', 'yok'], ['Özbekistan', 'eur1', '2023-07-01', 'yok'], ['Güney Kore', 'beyan', '2013-05-01', 'yok'], ['Katar', 'eur1', '2025-08-01', 'belirsiz'], ['Pakistan', 'd8', '2016-07-01', 'yok'], ['Pakistan', 'tps', '2022-07-01', 'yok']]) {
+    const s = tarih => tevSonuc({ varis, belge, mense: 'Çin', girdiBelge: 'yok', tarih });
+    assert.equal(s(once(gun)).durum, 'belirsiz', varis + belge); assert.match(s(once(gun)).neden, /uygulanmaya başladı[^]*sonuç verilmez/); assert.equal(s(gun).durum, sonra, varis + belge); assert.doesNotMatch(s(gun).neden, /uygulanmaya başladı/);
+  }
+  assert.equal(d({ varis: 'Pakistan', belge: 'd8', mense: 'Çin', tarih: '2023-04-30' }), 'yok', 'ikili anlaşmanın günü D-8 yoluna taşınmaz');
+  for (const varis of ['Pakistan', 'Güney Kore', 'Katar']) assert.match(tevSonuc({ varis, belge: varisYollari(varis)[0].belge, mense: 'Çin' }).kosullar.join(' '), /indirim verdiği eşya ve geçerli menşe belgesi/);
+});
+
 test('belge yoksa, anlaşma yoksa, eski tarihte ve İsrail’de', () => {
   assert.equal(d({ varis: 'Almanya', belge: 'yok', mense: 'Çin' }), 'yok'); assert.equal(d({ varis: 'ABD', mense: 'Çin' }), 'yok');
   assert.equal(d({ varis: 'Sırbistan', belge: 'eur1', mense: 'Çin', tekstil: false, tarih: '2026-02-12' }), 'belirsiz'); assert.equal(d({ varis: 'Sırbistan', belge: 'eur1', mense: 'Çin', tekstil: false, tarih: '2026-02-13' }), 'yok');

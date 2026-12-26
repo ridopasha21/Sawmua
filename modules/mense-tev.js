@@ -81,7 +81,7 @@ export function tevSonuc(g) {
   if (g.tarih && g.tarih > GECERLI) s.uyarilar.push(`Kurallar ${gun(GECERLI)} tarihine kadar kontrol edildi. Seçtiğin tarih daha sonra: yeni yönetmelik, yazı ya da PEM Matrisi çıkıp çıkmadığına bak.`);
 
   // Tarih: ülke yeni kurallara geçmeden önceki ihracat
-  if (g.tarih && y.basla && g.tarih < y.basla) return bitir('belirsiz', 'Bu tarih için sonuç verilmiyor', y.geriye && g.tarih >= y.geriye[0] ? y.geriye[1] : `Buradaki kural ${gun(y.basla)} tarihinden beri geçerli. Daha önceki ihracatta o günkü menşe kuralına bak.`, 'Eski tarih');
+  if (g.tarih && y.basla && g.tarih < y.basla) return bitir('belirsiz', 'Bu tarih için sonuç verilmiyor', y.geriye && g.tarih >= y.geriye[0] ? y.geriye[1] : y.ilk ? `Bu yol ${gun(y.basla)} tarihinde uygulanmaya başladı. Daha önceki ihracatta bu anlaşmanın belgesiyle sonuç verilmez; o gün hangi belgenin düzenlendiğine bak.` : `Buradaki kural ${gun(y.basla)} tarihinden beri geçerli. Daha önceki ihracatta o günkü menşe kuralına bak.`, 'Eski tarih');
   if (y.yasak === 'yok') return yasaksiz(g, s, y, bitir);
   if (y.gecis && g.tarih && g.tarih <= y.gecis[1]) s.uyarilar.push(`${gun(y.gecis[0])} ile ${gun(y.gecis[1])} arasındaki ihracatta EUR.1’de “REVISED RULES” ibaresi yoksa eski kural uygulanır; o durumda bu sonucu kullanma.`);
   if (y.yasak === 'pem' && !y.fasilsiz && g.tekstil == null) return bitir('sart', 'Ürünün faslına bağlı', 'Yasak yalnız 50-63. fasıldaki ürünlerde var. İhraç edilen ürünün faslını seç.', 'Fasla bağlı');
@@ -160,17 +160,20 @@ function menseli(g, s, bitir, neden, kisa, capraz = false) {
  */
 function yasaksiz(g, s, y, bitir) {
   const madde = 'Bu anlaşmanın menşe yönetmeliğinde geri ödeme yasağı maddesi yok.';
+  const tur = anlasmaBul(y.anlasma).tur;
+  s.kosullar.push('Sonuç, anlaşmanın indirim verdiği eşya ve geçerli menşe belgesi içindir; ikisini de dosyada gör.' + (tur === 'Çok taraflı' ? ' Varış ülkesi işlem gününde anlaşmanın tarafı olmalı.' : ''));
   if (y.teyit) return bitir('yok', 'TEV doğmaz', madde + ' Girdinin menşei sonucu değiştirmez.', 'Yasak yok');
   s.dayanak.push('dir:m.33');
-  const kendiSta = anlasmaBul(y.anlasma).tur === 'STA', staUlke = kendiSta || ulkeAnlasmalari(g.varis).some(a => a.tur === 'STA');
+  const kendiSta = tur === 'STA', staUlke = kendiSta || ulkeAnlasmalari(g.varis).some(a => a.tur === 'STA');
   if (!staUlke) { s.uyarilar.push('Bakanlığın bu anlaşma için ayrı bir TEV açıklaması bulunamadı; sonuç Kanun ve yönetmelik metninden çıkarıldı. Verginin ödeneceğini yazan DİR Tebliği m.33/4 yalnız serbest ticaret anlaşmasını anar; bu anlaşma o türden değil.');
     return bitir('yok', 'TEV doğmaz', madde + ' Yükümlülük, karşı ülkedeki indirimin verginin ödenmesine bağlı olduğu anlaşmalarda doğar (GK m.194/1). Girdinin menşei sonucu değiştirmez.', 'Yasak yok'); }
+  s.uyarilar.push('DİR Tebliği m.33/4; şartlı muafiyetle üretilen, anlaşmanın menşe kuralını sağlayan ve menşe belgesi düzenlenen eşya içindir. Türkiye’de doğup büyütülmüş canlı hayvan ile avcılık ve balıkçılık ürünleri hariçtir. Yükümlülüğün kanuni şartı GK m.194/1’dedir; fıkra tek başına yeni bir vergi sebebi sayılmamalı.');
   const kendi = g.mense === g.varis;
   if (kendi && g.girdiBelge && g.girdiBelge !== 'yok') { s.kosullar.push('Girdi o ülkenin menşe belgesiyle ithal edilmiş olmalı.');
     return bitir('yok', 'TEV doğmaz', madde + ' DİR Tebliği m.33/4 de yalnız varış ülkesi menşeli olmayan girdinin vergisini arar.', 'Belgeli ise yok'); }
   if (kendi && !g.girdiBelge) s.istisnalar.push('Girdi varış ülkesinin menşe belgesiyle geldiyse TEV doğmaz: DİR Tebliği m.33/4 yalnız o ülke menşeli olmayan girdinin vergisini arar.');
   if (g.girdiBelge === 'sifir') s.kosullar.push('Girdinin ihracat günündeki vergisi ve fonu 0 ise iki okumada da ödenecek tutar çıkmaz (DİR Tebliği m.33/7).');
-  return bitir('belirsiz', 'TEV doğup doğmadığı teyit edilmedi', madde + ' Yükümlülük, indirimin verginin ödenmesine bağlı olduğu anlaşmalarda doğar (GK m.194/1); bu okumaya göre TEV doğmaz. DİR Tebliği m.33/4 ise serbest ticaret anlaşması ülkesine menşe belgesiyle ihracatta verginin ödeneceğini yazar, yalnız anlaşmanın lehte hükümlerini saklı tutar. ' + (kendiSta ? 'Bakanlığın bu ülke için bir açıklaması bulunamadı.' : 'Bu ülkeyle serbest ticaret anlaşması da var; fıkranın başka anlaşmanın belgesiyle ihracatı kapsayıp kapsamadığını yazan bir açıklama bulunamadı.') + ' İdareden doğrula.', 'Bakanlık açıklaması yok');
+  return bitir('belirsiz', 'TEV doğup doğmadığı teyit edilmedi', madde + ' Yükümlülük, indirimin verginin ödenmesine bağlı olduğu anlaşmalarda doğar (GK m.194/1); bu okumaya göre TEV doğmaz. DİR Tebliği m.33/4 ise serbest ticaret anlaşması ülkesine menşe belgesiyle ihracatta verginin ödeneceğini yazar, yalnız anlaşmanın lehte hükümlerini saklı tutar. ' + (kendiSta ? 'Bakanlığın bu ülke için bir açıklaması bulunamadı.' : 'Bu ülkeyle serbest ticaret anlaşması da var; fıkranın başka bir anlaşmanın belgesiyle ihracatı da kapsadığı doğrulanmadı.') + ' İdareden doğrula.', 'Bakanlık açıklaması yok');
 }
 /** Yükümlülük var; tutar girdinin ihracat tescil tarihindeki oranından çıkar (GK m.194/3, DİR Tebliği m.33/7). */
 function oran(g, s, tercihli, bitir, neden) {
