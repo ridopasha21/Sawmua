@@ -101,3 +101,45 @@ test('Rehber sesi: sekme değiştiğinde önceki rehber susar', async ({ page })
   await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toBeHidden();
   expect(await page.evaluate(() => speechSynthesis.speaking)).toBe(false);
 });
+
+test('Gümrük Kanunu: 8. maddedeki mülga notu ekranda görünür, seste atlanır', async ({ page }) => {
+  await taklit(page);
+  await page.goto('/mevzuat/#belge=1.5.4458&m=8');
+  const madde = page.locator('#m-8');
+  await expect(madde.getByText('(Mülga ikinci paragraf: 18/6/2009-5911/68 md.)', { exact: true })).toBeVisible();
+  await madde.getByRole('button', { name: 'm.8 metninden başlayarak dinle' }).click();
+  await page.evaluate(() => {
+    for (let i = 0; i < 10; i++) {
+      if (!speechSynthesis.speaking || window.soylenen.some(x => x.metin.includes('ücretsiz olarak verilir'))) break;
+      window.bitir();
+    }
+  });
+  const duyulan = (await page.evaluate(() => window.soylenen)).map(x => x.metin).join(' ');
+  expect(duyulan).toMatch(/bilgi talep edebilirler.*ücretsiz olarak verilir/);
+  expect(duyulan).not.toMatch(/mülga|5911/i);
+  await expect(madde.locator('.mvz-yazi p').nth(2)).toHaveClass(/sesli-okunan/);
+  await page.goto('/mevzuat/#belge=1.5.4458&m=43');
+  await expect(page.locator('#m-43').getByRole('link', { name: 'Madde 43', exact: true })).toBeVisible();
+  await expect(page.locator('#m-43').getByRole('button', { name: 'm.43 metninden başlayarak dinle' })).toHaveCount(0);
+});
+
+test('Supertonic Erkek 1: Mevzuat bağlantısı Akademi eğitim kaydını açar', async ({ page, request }) => {
+  await page.goto('/mevzuat/#belge=1.5.4458&m=8');
+  await page.locator('#m-8').getByRole('link', { name: 'Akademi’de Erkek 1 ile dinle' }).click();
+  await expect(page.getByRole('heading', { name: 'Supertonic Erkek 1' })).toBeVisible();
+  await expect(page.locator('audio[controls][preload="none"]')).toHaveCount(9);
+  for (const kayit of ['madde-8', 'madde-9', 'armonize-sistem', 'giris-muayene', 'giris-kiymet', 'giris-mense', 'giris-kargo', 'giris-yolcu', 'giris-tasit']) {
+    const resp = await request.get(`/akademi/sesli-egitim/${kayit}.mp3`);
+    expect(resp.ok()).toBe(true);
+    expect(resp.headers()['content-type']).toContain('audio/');
+    expect((await resp.body()).length).toBeGreaterThan(10000);
+  }
+});
+
+
+test('Seçili rehberlerde Erkek 1 eğitim kaydına doğrudan geçilir', async ({ page }) => {
+  await page.goto('/kargo/');
+  await page.getByRole('link', { name: 'Akademi’de Erkek 1 ile konuya giriş' }).click();
+  await expect(page).toHaveURL(/akademi\/sesli-egitim\/#giris-kargo$/);
+  await expect(page.locator('#giris-kargo audio')).toBeVisible();
+});

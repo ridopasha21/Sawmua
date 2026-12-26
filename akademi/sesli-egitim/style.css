@@ -1,0 +1,2 @@
+.wrap audio { display: block; width: min(100%, 38rem); }
+section[id] { scroll-margin-top: 1rem; }

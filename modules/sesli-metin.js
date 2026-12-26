@@ -74,3 +74,13 @@ export function olc(k, { hiz, metin, saniye, apple }) {
   const [a, b] = apple && hiz > 1 ? [1.01, 2] : [hiz * 0.6, hiz * 1.6];
   k.d[hiz] = +sinir((simdi + sinir(yeni, a, b)) / 2, a, b).toFixed(3); return k;
 }
+
+/** Mülga açıklamasını yalnızca ses için ayıklar; kalan hüküm ve ekrandaki metin korunur. */
+export function mevzuatSesSatiri(satir) {
+  const not = /\(\s*[Mm][Üü][Ll][Gg][Aa](?=\s|:|\))[^()\n]*\)(?:\s*\[\d+\])?(?:[ \t]*\(\s*(?:…|\.{2,})\s*\)(?:[ \t]*\[\d+\])?)?/gu;
+  const kaynak = satir.trim();
+  if (/^mülga[. …]*$/iu.test(kaynak)) return '';
+  const metin = kaynak.replace(not, '').replace(/\s{2,}/gu, ' ').trim();
+  if (metin !== kaynak && /^(?:(?:\d+|[a-zçğıöşü])\s*[.)-]\s*|\((?:\d+|[a-zçğıöşü])\)\s*)?(?:…|\.{2,})?$/iu.test(metin)) return '';
+  return metin;
+}

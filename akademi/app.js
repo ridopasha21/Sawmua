@@ -86,6 +86,7 @@ function anaEkran() {
     kutu('section', 'panel ak-bugun', kutu('div', '', el('h2', p.kalan > 0 ? `Sınava ${p.kalan} gün` : 'Bugün'), kutu('p', 'muted', kadro ? (ilan.tur ? '' : kadro.ad + ' · ') + ilan.ad + '. ' : 'Hangi sınava hazırlandığını seç; plan ve konu listesi ona göre çıkar. ', bag(kadro ? 'Değiştir' : 'Sınavını seç', '#/kadro'))),
       kutu('ol', 'ak-isler', ...p.bugun.map(isSatiri)), kutu('p', 'ak-seri', el('strong', A.seri(d, bugun()) + ' gün'), ' üst üste · bu hafta ', el('strong', A.haftalik(d, bugun()) + ' / ' + A.HAFTA_HEDEF), ' gün')),
     kutu('nav', 'ak-bolumler', ...BOLUM.map(([k, ad]) => { const a = bag('', '#/' + k, 'panel ak-bolum'); a.dataset.bolum = k; a.append(el('strong', ad), el('small', bilgi[k])); return a; })),
+    kutu('section', 'panel ak-parca', el('h2', 'Sesli eğitim kayıtları'), bag('Supertonic Erkek 1 ile dinle', './sesli-egitim/')),
     haritaCiz(), kutu('p', 'muted', `Şu an ${D.dersler.length} ders hazır. Sınavın bütün konuları daha tamamlanmadı; çalışma planını yalnız buraya göre kurma. `, bag('Hangi konu hazır, bak', '#/kadro')));
   ekran.querySelector('.ak-bolumler').setAttribute('aria-label', 'Akademi bölümleri'); return h;
 }

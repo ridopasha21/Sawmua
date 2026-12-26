@@ -1,0 +1,9 @@
+SAWMUA Akademi, yapay zekâyla üretilen eğitim sesleri.
+Ses: Supertone Supertonic 3, yerleşik M1 (Erkek 1). Kişiye ait bir ses klonlanmadı.
+Model sürümü: https://huggingface.co/supertone-oss-archive/supertonic-3/tree/aafc6e32416a594460b32413efc49d7fe4ce6d46
+OpenRAIL-M lisansı: https://huggingface.co/supertone-oss-archive/supertonic-3/blob/aafc6e32416a594460b32413efc49d7fe4ce6d46/LICENSE
+Yalnız üretilmiş ses dosyaları yayımlanır. Model, ses profili veya eğitim verisi dağıtılmaz.
+Bu kayıtlar resmî işlem, yaptırım, adalet veya kolluk süreçlerinde kullanılmak üzere hazırlanmadı.
+Madde 8 ve Madde 9: SAWMUA 4fd27b7, 4458 sayılı Gümrük Kanunu metni.
+Resmî kaynak: https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4458.pdf
+Armonize Sistem: SAWMUA Akademi, 3501 sayılı Kanun ve Armonize Sistem Sözleşmesi dersi.

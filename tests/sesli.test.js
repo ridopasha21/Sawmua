@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agirlik, deger, ilkDeger, okunus, olc, parcala } from '../modules/sesli-metin.js';
+import { agirlik, deger, ilkDeger, mevzuatSesSatiri, okunus, olc, parcala } from '../modules/sesli-metin.js';
 import { Okuyucu, turkceSes } from '../modules/sesli.js';
 
 test('Sesli anlatım: madde, tarih, sayı, oran ve GTİP kulağa göre okunur', () => {
@@ -54,4 +54,11 @@ test('Sesli anlatım: sessizce kopan ses sürer, hep koparsa durur ve söyler', 
 test('Sesli anlatım: yalnız Türkçe ses seçilir', () => {
   assert.equal(turkceSes([{ lang: 'en-US', name: 'A' }]), null);
   assert.equal(turkceSes([{ lang: 'en-US', name: 'A' }, { lang: 'tr_TR', name: 'Yelda' }, { lang: 'tr-TR', name: 'Emel Natural' }]).name, 'Emel Natural');
+});
+
+test('Mevzuat sesi: mülga satır atlanır, satırdaki yürürlük metni kalır', () => {
+  for (const s of ['(Mülga ikinci paragraf: 18/6/2009-5911/68 md.)', '2. (Mülga: 18/6/2009-5911/68 md.)', 'a) (MÜLGA: 18/6/2009-5911/68 md.)[131]', '(Mülga)[14] (…)']) assert.equal(mevzuatSesSatiri(s), '');
+  assert.equal(mevzuatSesSatiri('(Mülga birinci cümle: 1/1/2000.) (…)[130] Bu madde uygulanır.'), 'Bu madde uygulanır.');
+  assert.equal(mevzuatSesSatiri('Mülga kanunlara ilişkin başvurular incelenir.'), 'Mülga kanunlara ilişkin başvurular incelenir.');
+  assert.equal(mevzuatSesSatiri('(Değişik: 18/6/2009.) Yeni hüküm.'), '(Değişik: 18/6/2009.) Yeni hüküm.');
 });
