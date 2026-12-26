@@ -195,6 +195,11 @@ def diger_belgeler(k):
             pdf = [a for a, _ in bag if '.pdf' in a.lower()]
             if len(h) >= 3 and pdf:
                 out.append({'i': 'yazi-' + re.sub(r'\D', '', h[2]), 't': 'yazi', 'n': h[2], 'a': h[0], 'k': None, 'g': iso(h[1]), 's': '', 'm': 0, 'u': pdf[0], '_pdf': pdf[0]})
+    var = {b['i'] for b in out}
+    for y in json.load(open(indir.GGM_YAZI))['yazilar']:
+        n, u = y['sayi'].split('-')[-1], indir.adres(y['pdf'])
+        if 'yazi-' + n not in var:   # Bakanlığın kendi listesine girerse oradaki künye kullanılır
+            out.append({'i': 'yazi-' + n, 't': 'yazi', 'n': n, 'a': y['konu'], 'k': y.get('bolum'), 'g': y['tarih'], 's': '', 'm': 0, 'u': u, '_pdf': u})
     s = open(k + '/sayfa/serbest-bolge.html').read()
     for a, t in re.findall(r'<a\b[^>]*href="([^"]*/data/[^"]*\.pdf)"[^>]*>(.*?)</a>', s, re.S | re.I):
         ad = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', t))).strip()

@@ -27,7 +27,7 @@ DURUM = {
     'soz': ['var', 'Yürürlükte görünüyor', 'Resmî kaynaklarda sona erdiğine dair kayıt bulunmadı; güncel taraf durumu ayrıca kontrol edilmedi.'],
     'kalkti': ['yok', 'Yürürlükten kaldırılmış', 'Resmî listedeki nottan ya da kaldıran belgenin metninden.'],
     'cikti': ['yok', 'Güncel listeden çıkmış', 'Belge resmî sitenin güncel listesinde artık yok. Kaldırılmış ya da yenilenmiş olabilir; burada son görülen hâli duruyor.'],
-    'donem': ['yok', 'Dönemi geçmiş', 'Adında yazan yıl ya da dönem bitti.'],
+    'donem': ['yok', 'Dönemi geçmiş', 'Adında ya da metninde yazan yıl, dönem ya da son gün geçti.'],
     'yenilendi': ['yok', 'Yenisi yayımlanmış', 'Her yıl baştan yayımlanan bu belgenin daha yenisi var; eski yılın işlemi için kullanılır.'],
     'listedeyok': ['yok', 'Yürürlükteki listede yok', 'Bakanlığın yürürlükteki önlemler listesinde bu belge yok. Önlem bitmiş, yenilenmiş ya da belge yalnız soruşturmayla ilgili olabilir.'],
     'ileri': ['ileri', 'Henüz yürürlükte değil', 'Metnine göre yürürlük tarihi gelmedi.'],
@@ -35,6 +35,7 @@ DURUM = {
     'onay': ['ara', 'Onay belgesi', 'Anlaşmayı onaylar ya da uygun bulur. Anlaşmanın yürürlüğe girdiği tarih ayrıca ilan edilir; burada doğrulanmadı.'],
     'belirsiz': ['ara', 'Doğrulanmadı', 'Resmî kaynakta duruyor ama hâlâ uygulandığı doğrulanamadı; dönemi bitmiş olabilir.'],
 }
+YAZI = {'yazi-' + y['sayi'].split('-')[-1]: y for y in json.load(open(os.path.join(KLASOR, '../scripts/veri/mevzuat/ggm-yazilar.json')))['yazilar']}   # metninde son gün yazan ya da sürdüğü doğrulanamayan yazılar
 CETVEL = re.compile(r'istatistik pozisyonlarına bölünmüş türk gümrük tarife cetveli$')
 STA_SAYFASI = {'sta-' + x[0]: x[5] for x in sozlesme.ULKE if x[5]}   # anlaşma → Bakanlığın sayfasındaki adı
 # Sitedeki hesapların ve listelerin güncel dayanağı olan kararlar
@@ -64,6 +65,11 @@ def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun, s
             return 'onay', None
         if b['i'].startswith('sta-') or b['i'].startswith('soz-'):
             return ('sta' if STA_SAYFASI.get(b['i']) in sta else 'soz'), None
+    y = YAZI.get(b['i'], {})
+    if y.get('bitis', '9') < bugun:
+        return 'donem', None
+    if y.get('durum'):
+        return y['durum'], None
     if b['t'] in ('genelge', 'yazi'):
         return ('degisiklik' if re.search(r'yürürlükten kald|değişiklik|\btadil|ilave genelge', ad) else 'gnl'), None
     if not MBS.match(b['i']) and b['t'] != 'cbgenelge':
