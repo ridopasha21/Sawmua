@@ -105,6 +105,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - [ ] Petrol arama ve üretiminde muafiyet (PETR1, PETR2; 26.12.2026): Yalnız ilgili GTİP’lerde görünsün, sade olsun; diğer GTİP’lerde kalabalık oluşmasın. Taslak hazır, Maviş’in kontrolünü ve yayın onayını bekliyor.
 - [ ] Ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) ve diğer belge ve kısıtlar: eksik kalan var mı bakılacak.
 - [x] Kullanılmış makine ithalatı (26.12.2026): Bu konuda bilgi arayan biri işini bizde kolayca halledebilsin; ayrı sayfa olmasın, Araştırma ve GTİP Sörfü’nün içine yerleşsin. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#320).
+- [x] TEV tablosu (26.12.2026): Girdinin menşei, varış ülkesi ve belgeye göre TEV’in doğup doğmadığı sitede görünsün. Menşe’nin içinde “TEV Doğar mı?” sekmesi oldu; kaynak denetimi temiz çıkınca proje sahibinin onayıyla 26.12.2026’da yayımlandı (#330).
 - [x] Kullanılmış eşya satırı yalnız ilgili GTİP’lerde görünsün, öbürlerinde kalabalık oluşmasın. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#336).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
 - [ ] Eğitim içeriğini onaylayacak kişi, ikinci bakımcı ve siteyi sınayacak memurlar belli değil.
