@@ -5,6 +5,13 @@
 - Bölüm geçişi ve açılış sahnesinin tarayıcı testleri, test makinesi yavaşladığında ara sıra düşüyordu: site yavaş cihazda sahneyi atlıyor ya da erken bitiriyor. Testler artık sahne hazırlanırken sayfanın saatini durduruyor; açılış testi, sahnenin dokunulduğu için kapandığını da denetliyor.
 - Site değişmedi.
 
+## 26.12.2026: Bölüm geçişi kısaldı
+
+- Bölümler arası geçiş her seferinde yaklaşık 1,2 saniye; ilk geçişteki on saniyelik, sonrakilerdeki beş buçuk saniyelik hâl kalktı. Görünüş aynı: dünya dönüyor, altın Türkiye'den ticaret yolları yayılıyor, küçük uçaklar sırayla gidip geliyor. Dokunan beklemeden geçer.
+- Araştırma bölümlerindeki röntgenli çekici kalktı; bütün bölümlerde aynı geçiş oynuyor. Siteye ilk girişteki açılış aynı.
+- Sahne çok daha hafif çiziliyor, yavaş telefonda takılması azaldı. Hazırlığı açılan sayfayı kilitlemiyor.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: KEMT'te GTİP başlığına tıklanınca kodlar açılıyor
 
 - KEMT'te GTİP yazarken çıkan listede koyu başlığa (ör. 8517.13) tıklanınca liste kapanıyor, alana bir şey yazılmıyordu. Artık yalnız o başlığın altındaki 12 haneli kodlar listeleniyor; seçilen kod alana yazılıyor.
