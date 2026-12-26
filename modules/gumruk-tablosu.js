@@ -249,12 +249,12 @@ function sutunlariDegistir(veri, satirlar, date) {
 }
 
 /**
- * Oranı tabloda olmayan, ama o gün ayrıca bakılması gereken yükümlülükler (`sonraki.uyarilar`): { bas, bit, mense, kodlar, metin }.
- * `mense` yazılıysa yalnız o ülke için döner; menşe seçilmemişse `menseBos` true olur. `kodlar` önek listesidir, yoksa bütün kodlar.
+ * Oranı tabloda olmayan, ama o gün ayrıca bakılması gereken yükümlülükler (`uyarilar`): { bas, bit, mense, haric, kodlar, metin }.
+ * `mense` yazılıysa yalnız o ülke için döner; menşe seçilmemişse `menseBos` true olur. `haric` yazılıysa o ülkeler dışında döner. `kodlar` önek listesidir, yoksa bütün kodlar.
  */
 export function donemUyarilari(gtip, date, ulkeAd = '', donemler = DONEMLER) {
   const d = digits(gtip), donem = donemBul(donemler, 'GV', date);
-  return (donem?.sonraki?.uyarilar ?? []).filter(u => date >= u.bas && date <= u.bit && (!u.mense || !ulkeAd || u.mense === ulkeAd) && (!u.kodlar || u.kodlar.some(k => d.startsWith(k))))
+  return ((donem && yilIci(donem)?.uyarilar) ?? []).filter(u => date >= u.bas && date <= u.bit && (!u.mense || !ulkeAd || u.mense === ulkeAd) && !u.haric?.includes(ulkeAd) && (!u.kodlar || u.kodlar.some(k => d.startsWith(k))))
     .map(u => ({ ...u, menseBos: Boolean(u.mense && !ulkeAd) }));
 }
 /** Uyarının ekrandaki metni; menşe seçilmemişse hangi menşede geçerli olduğu yazılır. */

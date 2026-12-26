@@ -157,7 +157,10 @@ test('Ocak 2026: ek mali yükümlülüğün eski tutarı ve yeni açılan kodlar
   assert.deepEqual(['2026-01-31', '2026-02-01'].map(t => tabloOrani('GV', '321100000000', t).footnotes.length), [0, 1]);
   assert.deepEqual(['2026-01-31', '2026-02-01'].map(t => tabloOrani('İGV', '701020000000', t).footnotes.length), [0, 2]);
   assert.deepEqual(tabloOrani('İGV', '700711100011', '2026-01-31').footnotes.map(n => n.no), ['10']);
-  assert.match(tabloOrani('İGV', '481151009019', '2026-01-31').footnotes[0].metin, /İGV %0 olarak uygulanır/);
+  // Harfli dipnot (nihai kullanımda %0) iki ayda da durur
+  for (const d of ['481151009019', '481159009029']) for (const t of ['2026-01-31', '2026-02-01', '2026-12-26']) {
+    assert.deepEqual(tabloOrani('İGV', d, t).footnotes.map(n => n.no), ['ç'], d + t); assert.match(tabloOrani('İGV', d, t).footnotes[0].metin, /gıda ile temas edecek ürünler dışında/);
+  }
   // Tek eski kodu olan yeni kod onun oranını alır; birden çok eski kodun oranı farklıysa oran elle girilir
   assert.deepEqual([igv('730820100000', '2026-01-31'), igv('730820100000', '2026-02-01'), igv('870891990011', '2026-01-31')], ['20', '25', '0']);
   assert.deepEqual([igv('850440849000', '2026-01-31'), gv('901580400000', '2026-01-31')], [null, null]);

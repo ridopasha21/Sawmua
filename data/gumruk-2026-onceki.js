@@ -10,6 +10,8 @@
 //   null  = kod o gün tabloda yok (GV: cetvelde yok; İGV: uygulanmaz)
 //   'elle' = o gün için otomatik oran verilmez, oran elle girilir
 // Dipnot “6@10790” biçimindeyse metni aşağıdaki `dipnotlar` içindedir, değilse konsolide tablonun dipnotudur.
+import { EMY_7480 } from './emy-7480.js';
+
 export const ONCEKI_2026 = Object.freeze({
   ilkGun: '2026-01-01', kontrol: '2026-12-26',
   // 9391 ve 9392’nin satırları Bakanlığın resmî Excel’indendir; bağlantı o dosyaya gider
@@ -32,21 +34,17 @@ export const ONCEKI_2026 = Object.freeze({
     "7@9391-8": "Venezuela için 1 Ekim-31 Mart tarihleri arasında (bu tarihler dahil) DÜ sütununda yer alan gümrük vergisi oranı ile birlikte 626 $/ton ek mali yükümlülük uygulanır.",
     "8@9391-9": "Gümrük vergisi oranları ile birlikte 3.427 $/ton (İran için 2.913 $/ton) ek mali yükümlülük (Bosna-Hersek hariç) uygulanır.",
     "1@9391-28": "Gümrük vergisi %0 uygulanır.",
-    "m@9771": "Bu pozisyondaki eşyanın gıda ile temas edecek ürünler dışında bir ürün üretiminde kullanan firmalar tarafından yapılan ithalatında İGV %0 olarak uygulanır ve bu halde gümrük mevzuatının nihai kullanıma ilişkin hükümlerine tabi olur.",
-    "n@9771": "%20-%40 oranları arasında (bu değerler dahil) polivinil alkol (PVA) içeren iğne işi keçeyi üretiminde kullanan firmalar tarafından yapılan ithalatta İGV %0 olarak uygulanır ve bu halde gümrük mevzuatının nihai kullanıma ilişkin hükümlerine tabi olur.",
-    "ı@9771": "Kendi üretimlerinde girdi olarak kullanmak üzere, motor supabı imal eden tesislerin ithalatında ilave gümrük vergisi geçici bir süre %0 uygulanır ve bu halde gümrük mevzuatının nihai kullanıma ilişkin hükümlerine tabi olur.",
     "p@10791": "Bu pozisyondaki eşyanın evsel pişirici fırın ve ocaklardaki gaz musluklarında kullanılan magnet (emniyet ventili) üretiminde kullanılması halinde ithalatında İGV %0 olarak uygulanır ve bu halde gümrük mevzuatının nihai kullanıma ilişkin hükümlerine tabi olur.",
     "r@10791": "Bu pozisyonlardaki eşyanın otobüs, kamyon, hafif ticari araç ve askeri araçların elektrikli olanlarının üretiminde/dönüştürülmesinde kullanılması halinde ithalatında İGV %0 olarak uygulanır ve bu halde gümrük mevzuatının nihai kullanıma ilişkin hükümlerine tabi olur.",
-    "ü@11508": "Bu pozisyondaki eşyanın ithalatında 31/12/2026 tarihine kadar (bu tarih dahil) İGV %0 olarak uygulanır.",
     "4@10790": "Gümrük vergisi oranları ile birlikte 451 $/ton ek mali yükümlülük (Bosna-Hersek, Kosova ve Birleşik Arap Emirlikleri hariç) uygulanır.",
     "5@10790": "Gümrük vergisi oranları ile birlikte 1.158 $/ton ek mali yükümlülük (Bosna-Hersek ve Birleşik Arap Emirlikleri hariç) uygulanır.",
     "6@10790": "1 Ocak - 15 Haziran tarihleri arasında (bu tarihler dahil) ve 30 Kasım - 31 Aralık tarihleri arasında (bu tarihler dahil) gümrük vergisi %12 olarak uygulanır.",
     "6@11506": "31 Ağustos 2026 tarihine kadar (bu tarih dahil) gümrük vergisi %5 olarak (Bosna-Hersek, Singapur Cumhuriyeti ve Kosova hariç) uygulanır.",
     "19@11032": "31/7/2026 tarihine kadar (bu tarih dâhil) gümrük vergisi %10 olarak uygulanır (Bosna-Hersek ve Singapur hariç).",
   },
-  // Diğer Ülkeler tablosunun taşımadığı dipnotlar: oranı değiştiren tek harfli dipnot (11508 sayılı Karar) ile 1. sütundaki A.TR
-  // dipnotları (3351 Ek-1; resmî Excel’de hücre içinde “0 (22)” diye yazılı)
-  ekDipnot: { GV: {}, 'İGV': { 'ü@11508': ['850760000021'], 21: ['291531000000'], 22: [
+  // Diğer Ülkeler tablosunun taşımadığı dipnotlar: 1. sütundaki A.TR dipnotları
+  // (3351 Ek-1; resmî Excel’de hücre içinde “0 (22)” diye yazılı)
+  ekDipnot: { GV: {}, 'İGV': { 21: ['291531000000'], 22: [
     '700711100011', '700711100012', '700711100019', '700711100029', '700711900011', '700711900012', '700711900019', '700711900029',
     '700719100011', '700719100012', '700719200011', '700719200012', '700719800021', '700719800022', '700719800023', '700719800028',
     '700719800030', '700721200021', '700721200029', '700721200031', '700721200039', '700721800021', '700721800029', '700721800031',
@@ -60,6 +58,7 @@ export const ONCEKI_2026 = Object.freeze({
   },
   // Geçici m.2: menşe tevsiki aranmayan süre
   gecici: { bitis: '2026-03-31', metin: '31.03.2026’ya kadar (bu tarih dahil) A.TR eşliğinde gelen ve Pan-Avrupa-Akdeniz Bölgesel Konvansiyonuna taraf ülke menşeli beyan edilen eşyada, aksine bilgi ya da belge yoksa menşe tevsiki aranmadan İGV ve ek mali yükümlülük alınmaz (10790 ve 10791 sayılı kararlar, geçici m.2).' },
+  uyarilar: EMY_7480('2026-01-01', '2026-01-31'),
   GV: {
     // 10790 ve 10791 geçici m.1: 1 Ocak’ta artan vergide 31.12.2025’in oranı 31.01.2026 dahil uygulanır. 2026’da açılan kodlarda eşyanın
     // 2025’teki kodunun oranı; o kod tek değilse ve oranlar farklıysa elle girilir
@@ -333,14 +332,11 @@ export const ONCEKI_2026 = Object.freeze({
       "401519000011": null,
       "401519000019": null,
       "441875000000": null,
-      "481151009019": "0|s.2|0,0,0,25,25,25,25|m@9771|9771|2",
-      "481159009029": "0|s.2|0,0,0,25,25,25,25|m@9771|9771|2",
       "481320000000": null,
       "511211000000": null,
       "511219000000": null,
       "530890500000": null,
       "551513990000": null,
-      "560210190000": "0|s.2|0,8,0,8,8,8,8|n@9771|9771|2",
       "580632900011": "0|satır 1345|0,15,0,15,15,15,15||9392|2",
       "611012100000": null,
       "611012900000": null,
@@ -400,7 +396,6 @@ export const ONCEKI_2026 = Object.freeze({
       "711419000011": "0|satır 2466|0,28,28,28,28,28,28||9392|2",
       "711420000000": "0|satır 2468|0,28,28,28,28,28,28||9392|2",
       "711590000021": "0|satır 2470|0,27,27,27,27,27,27||9392|2",
-      "722850690019": "0|s.2|0,0,25,25,25,25,25|ı@9771|9771|2",
       "722920000011": "0|satır 2716|0,0,15,15,15,15,15||9392|2",
       "722920000012": "0|satır 2717|0,0,15,15,15,15,15||9392|2",
       "722990900012": "0|satır 2722|0,0,15,15,15,15,15||9392|2",

@@ -157,26 +157,26 @@ export const gtsDisiMetni = (ulke, gtsDisi) => gtsDisi?.length
   : '';
 
 // Yalnız bir ülke sütununda duran dipnotlar (ulkeler.json → sutunDipnot): sanayi listesinin 1. sütunundaki “Mısır için bu oran yerine,
-// Diğer Ülkeler sütununda belirtilen …”, “Venezuela … için % 3,5 uygulanır” gibi. Dönüş: { du } | { oran } | { emyElle } | { bilgi } ya da null (ilgisiz).
+// Diğer Ülkeler sütununda belirtilen …”, “Venezuela … için % 3,5 uygulanır” gibi. Dönüş: { du } | { oran } | { elle } | { bilgi } ya da null (ilgisiz).
 const S1_UYE = [[/AB Üyesi Ülkeler/, 'AB'], [/EFTA Üyesi Ülkeler/, 'EFTA'], [/Birleşik Krallığı/, 'BK']];
 const adiGecer = (metin, ulke, gruplar) => new RegExp(ulke.ad + '(?![a-zçğıöşü])').test(metin) || S1_UYE.some(([r, g]) => r.test(metin) && gruplar.includes(g));
 export function sutunDipnotu(metin, ulke, gruplar) {
   const DU = /Diğer Ülkeler sütununda belir(?:tilen|lenen) gümrük vergisi/;
   let m;
+  if (/7480 sayılı/.test(metin)) return null;      // 01.02.2026’da kalktı; önceki günleri data/emy-7480.js taşır
   if (/^A\.TR/.test(metin)) return (/DTÖ üyesi olmayan/.test(metin) ? DTO_BELIRSIZ.has(ulke.ad) : !gruplar.includes('AB')) ? { bilgi: true } : null;
   if ((m = /^Bu \(1 Nolu\) sütunda yer alan ülkelerden; (.*) dışında kalanlar için bu oran yerine/.exec(metin)) && DU.test(metin)) return adiGecer(m[1], ulke, gruplar) ? null : { du: true };
   if ((m = /^(.*?) (?:için|menşeli eşya için) /.exec(metin))) {
     if (!adiGecer(m[1], ulke, gruplar)) return null;
     const oran = /için % ?(\d+(?:,\d+)?) uygulanır\.$/.exec(metin);
-    return DU.test(metin) ? { du: true } : oran ? { oran: oran[1].replace(',', '.') } : /ek mali yükümlülük uygulanır\.$/.test(metin) ? { emyElle: true } : { elle: true };
+    return DU.test(metin) ? { du: true } : oran ? { oran: oran[1].replace(',', '.') } : { elle: true };
   }
   const oran = /^Gümrük Vergisi % ?(\d+(?:,\d+)?) uygulanır\.$/.exec(metin);
   return oran ? { oran: oran[1].replace(',', '.') } : { bilgi: true };
 }
 function sutunDipnotlariniUygula(veri, d, ulke, gruplar, sutunlar) {
   const notlar = [], kayit = veri.sutunDipnot?.kodlar[d];
-  if (!kayit) return { sutunlar, notlar, emyElle: false };
-  let emyElle = false;
+  if (!kayit) return { sutunlar, notlar };
   const yeni = sutunlar.map(s => ({ ...s }));
   for (const [grup, i] of kayit.split(';').map(x => x.split(':'))) {
     if (!gruplar.includes(grup)) continue;
@@ -185,11 +185,10 @@ function sutunDipnotlariniUygula(veri, d, ulke, gruplar, sutunlar) {
     notlar.push({ no: grup === 'S1' ? 'sütun 1' : grup, metin });
     if (x.du) s.kapali = true;
     else if (x.oran) s.oran = x.oran;
-    else if (x.emyElle) emyElle = true;
     else if (x.elle) s.elle = true;
   }
   // “Bu oran yerine Diğer Ülkeler” diyen dipnotta ülke o sütundan yararlanmaz.
-  return { sutunlar: yeni.map(s => s.kapali || s.elle ? { ...s, oran: null } : s), notlar, emyElle, elle: yeni.some(s => s.elle) };
+  return { sutunlar: yeni.map(s => s.kapali || s.elle ? { ...s, oran: null } : s), notlar, elle: yeni.some(s => s.elle) };
 }
 
 const duSutunu = sutunlar => sutunlar.find(s => s.gruplar.length === 1 && s.gruplar[0] === 'DÜ') ?? null;
@@ -237,7 +236,6 @@ export function menseOrani(veri, gtip, ulke) {
       if ('emy' in ozel || sonuc.EMY) sonuc.EMY = { ...e, oran: emy, tercihli: dusuk(emy, e.digerUlkeler), elle: 'emy' in ozel && emy === null, dipnot: true };
     }
   }
-  if (sd.emyElle) sonuc.EMY = { oran: null, gruplar: [], digerUlkeler: null, tercihli: false, elle: true };
   if (dto?.oran && sonuc.GV && !sonuc.GV.tercihli) sonuc.GV.oran = null;
   const gts = ['EAGÜ', 'ÖTDÜ', 'GYÜ'], ayni = p => p.gv === (sonuc.GV?.oran ?? null) && Number(p.emy ?? 0) === Number(sonuc.EMY?.oran ?? 0);
   return { ...sonuc, dto, tercihli: Boolean(sonuc.GV?.tercihli || sonuc.EMY?.tercihli),
