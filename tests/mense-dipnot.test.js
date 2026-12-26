@@ -58,18 +58,28 @@ test('bütün tabloda ülkeye özgü dipnotların hiçbiri okunamaz kalmaz', () 
   for (const [d, notes] of Object.entries(gv.gvDipnot)) for (const u of ULKELER) if (notes.length) assert.notEqual(ulkeDipnotu(notes, u, u.gruplar, { du: '10', duEmy: '10', ab: '0' })?.gv, null, d + ' ' + u.ad);
 });
 
-const hesap = (d, u) => kalemHesapla({ ...bosGirdi(T), gtip: d, esas: 'CIF', doviz: 'TL', kiymet: '100000', mense: u }, { mense: { gv, igv } });
+const hesap = (d, u, ek = {}) => kalemHesapla({ ...bosGirdi(T), ...ek, gtip: d, esas: 'CIF', doviz: 'TL', kiymet: '100000', mense: u }, { mense: { gv, igv } });
 const tutar = (s, key) => { const x = s.satirlar.find(y => y.key === key); return x?.tutar == null ? null : Number(x.tutar) / 100; };
 
-test('tam hesap: GV ve EMY aynı rejimin çiftidir, öbür rejimler koşuluyla yazılır', () => {
+test('tam hesap: ülke birden çok indirimli rejime giriyorsa seçim beklenir, seçilen rejimin GV ve EMY çifti uygulanır', () => {
   for (const d of ['030191900011', '030191900019']) {
-    const s = hesap(d, 'Birleşik Arap Emirlikleri');
-    assert.deepEqual([tutar(s, 'gv'), tutar(s, 'emy')], [15000, 3500], d);
-    assert.match(s.notlar.join(' '), /TPS-OIC[^:]*: GV %25 \+ EMY %0/);
+    const s = hesap(d, 'Birleşik Arap Emirlikleri'), gvSatir = s.satirlar.find(x => x.key === 'gv');
+    assert.deepEqual([s.tamam, s.deger, tutar(s, 'gv'), tutar(s, 'emy')], [false, null, null, null], d);
+    assert.deepEqual(gvSatir.secenekler.map(x => [x.percent, x.emy]), [['15', '3.5'], ['25', '0'], ['30', '7']]);
+    for (const [oran, g, e] of [['15', 15000, 3500], ['25', 25000, null], ['30', 30000, 7000]]) {
+      const x = hesap(d, 'Birleşik Arap Emirlikleri', { secim: { gv: oran } });
+      assert.deepEqual([tutar(x, 'gv'), tutar(x, 'emy')], [g, e], d + ' ' + oran);
+      assert.ok(x.tamam, d + ' ' + oran);
+    }
   }
-  const s = hesap('030353100000', 'Pakistan');
-  assert.equal(tutar(s, 'gv'), 25000);
-  assert.match(s.notlar.join(' '), /ülkeye özgü dipnot: GV %15 \+ EMY %11,5/);
+  const p = secim => hesap('030353100000', 'Pakistan', { secim });
+  assert.equal(p({}).tamam, false);
+  assert.deepEqual([tutar(p({ gv: '15' }), 'gv'), tutar(p({ gv: '15' }), 'emy')], [15000, 11500]);
+  assert.equal(tutar(p({ gv: '25' }), 'gv'), 25000);
+  // Rejimlerden birine uymayan elle oran: EMY tahmin edilmez.
+  const elle = hesap('030191900011', 'Birleşik Arap Emirlikleri', { elle: { gv: { oran: '12' } } });
+  assert.deepEqual([tutar(elle, 'gv'), tutar(elle, 'emy'), elle.tamam], [12000, null, false]);
+  assert.equal(tutar(hesap('030191900011', 'Birleşik Arap Emirlikleri', { elle: { gv: { oran: '15' } } }), 'emy'), 3500);
 });
 
 test('bütün tabloda sütundan gelen GV ve EMY tek bir rejimin çiftidir', () => {

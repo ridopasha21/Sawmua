@@ -11,3 +11,20 @@ test('Araştırma: 2025 tarihinde o yılın oranı, ülke sütunu ve ek mali yü
   await expect(page.locator('#vergiler')).not.toContainText('Menşe ABD ise');
   expect(hatalar).toEqual([]);
 });
+
+test('Vergi Masası: birden çok indirimli rejimde seçim istenir, ülke değişince seçim taşınmaz', async ({ page }) => {
+  await page.goto('/hesap/');
+  await page.locator('[name=gtip]').fill('0301.91.90.00.11');
+  await page.locator('[name=kiymet]').fill('100000');
+  await page.locator('[name=mense]').evaluate(e => { e.closest('details')?.setAttribute('open', ''); });
+  await page.locator('[name=mense]').selectOption('Birleşik Arap Emirlikleri');
+  const secenek = page.getByRole('button', { name: /TPS-OIC.*GV %25 \+ EMY %0/ });
+  await expect(secenek).toBeVisible();
+  await page.getByRole('button', { name: 'Birleşik Arap Emirlikleri: GV %15 + EMY %3,5' }).click();
+  await expect(page.locator('#vergiler')).toContainText('Oran: %3,5');
+  await expect(secenek).toHaveAttribute('aria-pressed', 'false');
+  await page.locator('[name=mense]').selectOption('Almanya');
+  await expect(secenek).toHaveCount(0);
+  await expect(page.locator('#vergiler')).not.toContainText('Oran: %3,5');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

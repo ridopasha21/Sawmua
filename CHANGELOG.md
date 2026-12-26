@@ -54,7 +54,7 @@
 - “DÜ sütunundaki gümrük vergileri uygulanır” dipnotu olan 30 kodda (tütün mamulleri gibi) EFTA ülkeleri ve Faroe Adaları için önceden %0 çıkıyordu; artık Diğer Ülkeler oranı gelir.
 - Yalnız bir ürüne verilen indirim oranı değiştirmez, metni gösterilir. Ton başına dolar olarak yazılan ülkeye özel EMY elle istenir.
 - GV ile ek mali yükümlülük (EMY) artık her zaman aynı rejimden alınır. Birleşik Arap Emirlikleri menşeli 265 balık ve su ürünü kodunda GV Emirlikler, EMY TPS-OIC sütunundan geliyor, vergi eksik çıkıyordu (0301.91.90.00.11: %15 + %0 yerine %15 + %3,5).
-- Ülke birden çok indirimli rejime giriyorsa toplamı en düşük olan gösterilir, öbürleri oranlarıyla yazılır; hangisinin uygulanacağı eldeki menşe belgesine bağlıdır. Belge uyarısı yalnız EMY düştüğünde de çıkar.
+- Ülke birden çok indirimli rejime giriyorsa (Birleşik Arap Emirlikleri, Malezya, Pakistan, İran gibi) Vergi Masası oranlarıyla birlikte rejimleri gösterir ve seçilmesini bekler; seçim yapılmadan hesap tamamlanmış sayılmaz. Araştırma kartında toplamı en düşük olan yazar, öbürleri yanında gösterilir. Belge uyarısı yalnız EMY düştüğünde de çıkar.
 - GV'si elle girilen kodda (1905.31.91 gibi) İGV artık seçilen ülkenin oranıyla gelir; Diğer Ülkeler oranına dönmez.
 - İGV'de “%0 olarak uygulanır” diye yazılan ülke dipnotları da okunur (19.05, 21.02 gibi).
 

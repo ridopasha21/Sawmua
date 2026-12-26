@@ -27,7 +27,8 @@ export function gecenYilOranlari(gtip, tarih, { mense = null } = {}) {
   const otv = al('ÖTV'); oran('otvTotal', 'ÖTV', otv?.method === 'nispi' ? otv : null);
   oran('kdv', 'KDV', al('KDV'));
   const emy = mense?.gv ? mense.emy : al('GV')?.emy ?? null;
-  if (emy && Number(emy) > 0) alanlar.emy = { oran: String(emy) };
+  if (mense?.rejimBekliyor) { if (mense.emyVar) eksik.push('EMY'); }
+  else if (emy && Number(emy) > 0) alanlar.emy = { oran: String(emy) };
   else if (emyDipnotlari(tabloOrani('GV', d, gun)?.footnotes).diger.length) eksik.push('EMY');
   const trt = [...new Set(trtBandrolSatirlari(d).map(x => String(x.oran).replace(',', '.')))];
   if (trt.length === 1) alanlar.trt = { oran: trt[0] };

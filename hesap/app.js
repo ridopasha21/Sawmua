@@ -1,5 +1,5 @@
 // Vergi Masası: tek ekranda girdi, canlı vergi dökümü ve kalem listesi. Hesap kuralları modules/hesap-motoru.js ve kemt/calculate.js içindedir.
-import { ANA_VERGILER, VERGI_ADI, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, menseKurali, ozelDurum } from '../modules/hesap-motoru.js';
+import { ANA_VERGILER, VERGI_ADI, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, menseKurali, ozelDurum, rejimUygula } from '../modules/hesap-motoru.js';
 import { asTl, cents, LIMIT } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { AYAR_MILYEM } from '../kemt/birim.js';
 import { readDraft, saveDraft } from '../kemt/draft.js';
@@ -76,7 +76,7 @@ function hesapla(g) {
   return { ...s, gecen, gecenAlanlar: alanlar };
 }
 function gecenYil(g, mense) {
-  const ulke = g.mense && mense ? menseKurali(mense, g.gtip, gecenYilOranlari(g.gtip, g.tarih)?.tarih ?? g.tarih, g.mense) : null;
+  const ulke = g.mense && mense ? rejimUygula(menseKurali(mense, g.gtip, gecenYilOranlari(g.gtip, g.tarih)?.tarih ?? g.tarih, g.mense), g) : null;
   return gecenYilOranlari(g.gtip, g.tarih, { mense: ulke });
 }
 
@@ -151,6 +151,7 @@ form.addEventListener('input', e => {
   const n = e.target.name;
   if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false, gecenYil: false }); // Başka kodun oranı yeni koda taşınmaz.
   if (n === 'tarih' && e.target.value !== girdi.tarih) { girdi.secim = {}; girdi.gecenYil = false; girdi.tarihElle = Boolean(e.target.value); }
+  if (n === 'mense' && e.target.value !== girdi.mense) delete girdi.secim.gv; // Rejim seçimi ülkeye bağlıdır.
   if (METIN.includes(n)) girdi[n] = e.target.value;
   else if (n === 'esas' || n === 'giris') girdi[n] = f[n].value;
   else if (n === 'masrafYok') girdi.masrafYok = e.target.checked;
@@ -225,7 +226,7 @@ function vergiCiz() {
       v.uyari.dataset.anahtar = anahtar; v.uyari.replaceChildren();
       if (eksikMi) v.uyari.append(el('p', x.neden));
       if (eksikMi || x.kaynak === 'secim') for (const c of x.secenekler) {
-        const b = dugme(c.label + ' · %' + String(c.percent).replace('.', ','), '', () => { girdi.secim[x.key] = c.percent; delete girdi.elle[x.key]; ciz(); });
+        const b = dugme(c.metin ?? c.label + ' · %' + String(c.percent).replace('.', ','), '', () => { girdi.secim[x.key] = c.percent; delete girdi.elle[x.key]; ciz(); });
         b.setAttribute('aria-pressed', String(girdi.secim[x.key] === c.percent)); v.uyari.append(b);
       }
       if (eksikMi && !/^Özel ÖTV için gir|için önce diğer/.test(x.neden)) v.uyari.append(dugme('Uygulanmıyor: 0 TL', '', () => { girdi.elle[x.key] = { tutar: '0' }; ciz(); }, x.ad + ' uygulanmıyor, 0 TL yaz'));

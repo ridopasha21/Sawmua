@@ -46,10 +46,12 @@ export const ULKELER = Object.freeze([...new Map(LISTE.map(([ad, gruplar, haric]
 export const DTO_BELIRSIZ = new Set(['Belarus', 'Bosna-Hersek', 'Butan', 'Cezayir', 'Cook Adaları', 'Ekvatoryal Gine', 'Eritre', 'Etiyopya', 'Filistin',
   'Güney Sudan', 'Irak', 'İran', 'Kiribati', 'Kosova', 'Libya', 'Lübnan', 'Mikronezya', 'Niue', 'Özbekistan', 'Sao Tome ve Principe', 'Sırbistan', 'Somali', 'Sudan', 'Suriye',
   'Tuvalu', 'Türkmenistan']);
-// Aynı ülkenin öbür tercihli rejimleri: “TPS-OIC …: GV %25 + EMY %0”.
+// Bir rejimin adı ve oranları: “TPS-OIC …: GV %25 + EMY %0”.
+export const rejimAdi = p => p.dipnot ? 'Ülkeye özgü dipnot' : p.gvGruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ');
+export const rejimMetni = p => rejimAdi(p) + ': GV %' + p.gv.replace('.', ',') + (p.emy === null ? '' : ' + EMY %' + p.emy.replace('.', ','));
+// Kartta aynı ülkenin öbür indirimli rejimleri; hesapta rejim seçtirilir (hesap-motoru.js, rejimUygula).
 export const secenekMetni = (ulke, secenekler) => secenekler?.length
-  ? ulke.ad + ' için başka rejim de var: ' + [...new Set(secenekler.map(p => (p.dipnot ? 'ülkeye özgü dipnot' : p.gvGruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ')) +
-    ': GV %' + p.gv.replace('.', ',') + (p.emy === null ? '' : ' + EMY %' + p.emy.replace('.', ','))))].join('; ') +
+  ? ulke.ad + ' için başka rejim de var: ' + [...new Set(secenekler.map(rejimMetni))].join('; ') +
     '. Burada toplamı en düşük olan gösterilir; hangisinin uygulanacağı eldeki menşe belgesine bağlıdır. İki rejimin oranları birleştirilemez.'
   : '';
 export const dtoMetni = (ulke, metin) => ulke.ad + ' DTÖ üyesi değilse tablo dipnotu uygulanır: “' + metin + '” Üyeliği kontrol edip elle gir.';

@@ -352,7 +352,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `donemUyarilari` (`modules/gumruk-tablosu.js`) tabloda oranı olmayan ek mali yükümlülükleri döner; Vergi Masası EMY'yi eksik sayar, Araştırma ve KEMT açıklamayı gösterir.
 - `guncelListe` (`modules/liste-donemi.js`): yalnız güncel hâli tutulan listeler eski yılda “var” ya da “yok” demez.
 - `ulkeDipnotu` (`modules/mense.js`): ülkeye özgü GV, EMY ve İGV dipnotları iki yılda da uygulanır. Dipnottaki GV ve EMY toplamı ülkenin sütunuyla karşılaştırılır, düşük olan seçilir; “DÜ sütunundaki vergiler” diyen dipnot sütunun yerine geçer. Tanınmayan kalıpta oran elle istenir.
-- `menseOrani` GV ve EMY'yi rejim çifti olarak seçer (`rejimPaketleri`); iki rejimin oranı karışmaz. Seçilmeyen indirimli rejimler `secenekler` içinde döner ve hesap notuyla kartta gösterilir. `menseKurali` İGV'yi GV'den bağımsız belirler.
+- `menseOrani` GV ve EMY'yi rejim çifti olarak seçer (`rejimPaketleri`); iki rejimin oranı karışmaz. Seçilmeyen indirimli rejimler `secenekler` içinde döner. Vergi Masası'nda `rejimUygula` seçimi (`secim.gv`) ya da uyan elle oranı bekler; ülke değişince seçim silinir. `menseKurali` İGV'yi GV'den bağımsız belirler.
 - `kemt/app.js`: 2025 tarihinde EMY uyarısı hesap notuna eklenir. Hesap, form ve çıktı değişmedi.
 
 ### 26.12.2026 · Claude · KEMT GTİP listesinde başlığa tıklama
