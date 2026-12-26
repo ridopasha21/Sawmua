@@ -1,3 +1,4 @@
+const ilkYer = location.hash;   // sayfaların sekme kodu tanımadığı adresi silmeden önce okunur
 // Only the non-sensitive theme setting is persisted. No case data leaves the page.
 const themeButton = document.querySelector('[data-theme-toggle]');
 const savedKey = 'saw-gumruk-theme';
@@ -81,3 +82,35 @@ if (!['akademi', 'sorf'].includes(yolOffline)) {
 
 // Bölümler arası geçiş ve animasyon tercihi (modules/animasyon.js).
 import('./modules/gecis.js').catch(() => {});
+
+// Adresle gelinen yer kapalı bir sekmede ya da bölümdeyse açılır (modules/yer-ac.js).
+const yereGit = (hash, zorla) => { if (hash.length > 1) import('./modules/yer-ac.js').then(m => m.yerAc(hash, zorla)).catch(() => {}); };
+yereGit(ilkYer, true);
+addEventListener('hashchange', e => yereGit(new URL(e.newURL).hash));
+addEventListener('yer-ac', e => yereGit(e.detail, true));
+
+// Site araması: ana sayfada en üstteki alan, diğer sayfalarda üst satırdaki “Ara” düğmesi. Arama kodu ve listeleri ancak kullanılınca iner.
+const aramaFormu = document.querySelector('form.site-arama');
+const aramaYukle = () => {
+  if (!document.querySelector('link[href$="modules/site-arama.css"]')) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('./modules/site-arama.css', import.meta.url).href }));
+  return import('./modules/site-arama-ekran.js');
+};
+let aramaAc;
+if (aramaFormu) {
+  const alan = aramaFormu.querySelector('input'); let kuruldu;
+  const kur = () => { kuruldu ??= aramaYukle().then(m => m.aramaKur(aramaFormu)).catch(() => { kuruldu = null; }); };
+  alan.addEventListener('focus', kur); alan.addEventListener('input', kur); if (alan.value || document.activeElement === alan) kur();
+  aramaAc = () => { alan.scrollIntoView({ block: 'center' }); alan.focus(); alan.select(); };
+} else if (themeButton) {
+  const dugme = Object.assign(document.createElement('button'), { type: 'button', className: 'ara-ac', title: 'Sitede ara (Ctrl K)' });
+  dugme.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Ara</span>';
+  dugme.setAttribute('aria-label', 'Sitede ara'); dugme.setAttribute('aria-haspopup', 'dialog');
+  aramaAc = () => aramaYukle().then(m => m.pencereAc()).catch(() => { location.href = new URL('./', import.meta.url); });
+  dugme.addEventListener('click', aramaAc);
+  themeButton.before(dugme);
+}
+if (aramaAc) document.addEventListener('keydown', e => {
+  const yaziyor = e.target.closest?.('input,select,textarea,[contenteditable]'), k = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k';
+  if (!(k || (e.key === '/' && !yaziyor && !e.ctrlKey && !e.metaKey && !e.altKey)) || document.querySelector('dialog[open]')) return;
+  e.preventDefault(); aramaAc();
+});
