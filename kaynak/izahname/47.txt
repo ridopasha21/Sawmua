@@ -1,0 +1,64 @@
+@1129
+# genel
+Bu Fasıldaki odun hamuru, esas itibariyle çeşitli bitkisel maddelerden veya bitkisel menşeli dokuma artıklarından elde edilen selülozik liflerden teşekkül eder. Uluslararası ticarette, hazırlama metotlarına göre, en önemli hamur, "mekanik odun hamuru", "kimyasal odun hamuru", "yarı kimyasal odun hamuru" veya “kimyasal-mekanik odun hamuru” olarak adlandırılır. Büyük bir çoğunlukla çam ağacı, ladin ağacı, kavak ağacı ve titrek kavak ağacı odunları kullanıldığı gibi, daha sert yapıya sahip ak gürgen ağacı, kestane ağacı, sıtma ağacı (okaliptus) odunları ile bazı tropik ağaçların odunları da kullanılabilir.
+Kağıt hamuru imalinde kullanılan diğer maddeler arasında şunlar belirtilebilir;
+(1) Pamuk linterleri.
+(2) Geri dönüşümlü kağıt ve karton (döküntü ve hurdaları).
+(3) Paçavralar (bilhassa pamuk, keten ve kenevir) ve eskimiş ipler gibi dokumaya elverişli maddelerin diğer döküntüleri.
+(4) Tahılların kuru sapları veya samanı, halfa veya alfa otu, keten, rami, hint keneviri (jüt), kendir, sisal, şeker kamışı posası, hint kamışı veya bambu ve diğer çeşitli otlar ve kamışlar.
+Odun hamuru, kahverengi veya beyaz olabilir. Odun hamuru, kimyasal maddelerle beyazlatılmış veya yarı beyazlatılmış olabileceği gibi beyazlatılmamış da olabilir. İmalattan sonra beyazlık (parlaklık) derecesini artırmak için herhangi bir işleme tabi tutulması halinde hamur yarı beyazlatılmış veya beyazlatılmış olarak mütalaa edilir.
+Kağıt sanayiinde kullanılmasından öte bazı hamurlar (bilhassa beyazlatılmış hamurlar), suni dokuma maddeleri, plastikler, vernikler ve patlayıcılar gibi çeşitli ürünlerin imalatında bir selüloz kaynağı olarak kullanılırlar. Odun hamurları, ayrıca, sığır cinsi hayvanların yemi olarak da kullanılabilir.
+@1130
+Odun hamuru, ıslak veya kuru olmak üzere, balya edilmiş levhalar halinde (delikli olsun olmasın) bulunur. Fakat bazen kalın dilimler, rulolar, toz veya pul halinde de olabilirler.
+Bu Fasıl aşağıda yazılı olanları **kapsamaz:**
+(a) Pamuk linterleri (**14.04 pozisyonu**).
+(b) Yapışık olmayan (non- coherent) polietilen veya polipropilen liflerin tabakalarından müteşekkil sentetik kağıt hamurları (**39.20 pozisyonu**).
+(c) Liflevha (**44.11 pozisyonu**).
+(d) Kağıt hamurundan filtre edici bloklar, dilimler veya levhalar (**48.12 Pozisyonu**).
+(e) Kağıt hamurundan diğer maddeler (Fasıl 48).
+# 4701
+**Mekanik odun hamuru,** sadece, kabukları ayrılmış, bazen budakları temizlenmiş odunun ezilerek veya parçalara ayırarak, bir su akışı altında mekaniksel olarak değirmenden geçirilerek liflerine ayrıştırılması gibi mekaniksel işlemlerle elde edilen hamurdur -
+Bir buhar işlemine tabi tutulmadan önce, lifleri parçalayan ve zayıflatılan değirmenden geçirme işlemi ile "beyaz" mekaniksel odun hamuru olarak bilinen odun hamuru elde edilir. Kahverengi renkteki daha sağlam lifler (kahverengi mekanik odun hamuru)elde etmek için ezme işleminden önce, odun buhar işlemine tabi tutulmuş olabilir.
+Rafine edilmiş mekanik odun hamurunun elde edilmesinde kullanılan metot, geleneksel ezme ve öğütme metotlarından daha gelişmiştir. Odun yongalarının, birbirine yakın durumda olan ve bir veya ikisinin kendi ekseni etrafında döndüğü iki sert levhanın arasından geçirilerek bir diskte temizleme işlemine tabi tutularak elde edilen hamur rafine (temizlenmiş) odun hamurudur. Bu tip hamurun en yüksek kaliteli olanlarından biri liflerin daha az hasar görüp kolayca ayrışmasını sağlamak ve bunları yumuşatmak için ön ısıl işlemden sonra odun yongalarının rafine edilmesi suretiyle elde edilir. Bu işlemler, sonucunda elde edilen hamur, geleneksel mekanik odun hamuruna göre daha üstün kaliteye sahip olur.
+Bu şekillerde elde edilen mekanik odun hamurunun başlıca tipleri şunlardır:
+**Taşla Ezilen Odun (SGW-Stone groundwood).** Yuvarlak veya kütük odunların atmosfer basıncı altında taşla ezilmesi suretiyle elde edilir.
+**Taş Basıncıyla Ezilen Odun (PGW-Pressurised Stone groundwood).** Yuvarlak veya kütük odunların basınçlı taş öğütücülerde ezilmesi suretiyle elde edilir.
+**Rafine Edilmiş Mekanik Odun Hamuru (RMP- Refiner mechanical pulp).** Yonga veya ince dilimler halindeki odunun atmosfer basıncı altında rafine edilmesi suretiyle elde edilir.
+**Termo Mekanik Odun Hamuru (TMP-Thermo-mechanical pulp).** Yonga veya ince dilimler halindeki odunun yüksek basınçlı buhara tabi tutulmasından sonra rafine edilmesi (temizlenmesi) suretiyle elde edilir.
+Rafine edilmek suretiyle elde edilen bazı odun hamurları kimyasal işleme tabi tutulabilirler. Bu tip odun hamurları **47.05 pozisyonunda** yer alırlar.
+@1131
+Mekanik odun hamurunun lifleri oldukça kısa olduğundan ve daha dayanıksız ürünler elde edileceğinden dolayı çoğunlukla yalnız başına kullanılmazlar. Kağıt yapımında çoğunlukla kimyasal odun hamuruyla karıştırılır. Gazete kağıtları, genellikle bu tip karışımdan yapılırlar (48. Fasılın 4 nolu notuna bakınız.).
+# 4702
+Bu pozisyon, **sadece** bu Faslın 1 nolu not hükmünde tanımlanan, çözünürlük derecelerindeki kimyasal odun hamurunu kapsar. Bu odun hamuru, özellikle kullanım yerinin gereklerini karşılayacak şekilde rafine edilmiş ve saf hale getirilmiştir. Bu malzeme, şunları imal etmekte kullanılır: Rejenere edilmiş selüloz, selüloz eter ve esterleri ve bu maddelerden mamuller. Örneğin levhalar; tabakalar, film, folyo ve şerit, dokumaya elverişli lifler ve bazı kağıtlar (ısıya duyarlı kağıt, filtre kağıdı ve bitkisel parşomen kağıdı için temel olacak kağıtlar gibi). Nihai kullanıma göre veya nihai ürüne göre, viskoz kağıt hamuru, asetat kağıt hamuru, v.b. olarak isimlendirilir.
+Kimyasal odun hamuru, odunun önce yongalar veya parçacıklar haline getirilmesinden sonra kimyasal işleme tabi tutulmak suretiyle elde edilir. Bu işlemin bir sonucu olarak, lignin ve selülozik olmayan maddelerin büyük bir kısmı ayrıştırılır.
+Genel olarak kullanılan kimyasal maddeler, sodyum hidroksit ("soda" işlemi), sodyum hidroksit ve sodyum sülfatın bir karışımı olup, bunlar kısmen sodyum sülfite (’sülfat" işlemi), kalsiyum bisülfit veya magnezyum bisülfite dönüşürler, bunlar sırasıyla kalsiyum hidrojen sülfit veya magnezyum hidrojen sülfit ("sülfit" işlemi)olarak da bilinirler.
+Elde edilen ürün, aynı ham maddeden imal edilmiş mekaniksel odun hamurundan, lif uzunluğu bakımından daha üstün ve selüloz bakımından daha zengindir.
+Çözünür kimyasal odun hamuru imali, tamamen kimyasal ve fiziko kimyasal reaksiyonlarla gerçekleştirilir. Beyazlatmaya ek olarak bunun imali için ayrıca, çoğunluğu arıtma ve beyazlatma işlemleriyle birlikte yürütülen, kimyasal arıtma, reçineden arıtma, depolimerizasyon, kül azaltılması veya reaksiyona girme faaliyetlerinin düzenlenmesi gerekebilir.
+@1132
+# 4703
+Sodalı ya da sülfatlı odun hamuru, genellikle yonga halindeki odunun kuvvetli alkalin solüsyonlarında kaynatılması ile elde edilir. Sodalı hamur için kullanılan kaynatma solüsyonu sodyum hidroksit solüsyonudur. Sülfatlı hamur için, modifiye edilmiş sodyum hidroksit solüsyonları kullanılır. Sülfat terimi, kaynatma solüsyonun hazırlığı aşamasında kullanılan, bir kısmı sodyum sülfite dönüşen sodyum sülfat için kullanılır. Sülfatlı hamur büyük farkla daha önemlidir.
+Bu kimyasal usullerle elde edilen kimyasal odun hamurları, yırtılmaya ve gerilmeye karşı yüksek dirençli kağıt ve kartonların yanı sıra emici özelliğe haiz (bebeklerde kullanılan çocuk bezi gibi) ürünlerin üretiminde de kullanılır.
+# 4704
+Sülfitli işlemlerde genellikle asit solüsyonu kullanılmakta olup, kaynatma solüsyonunun hazırlanması esnasında (47.02 pozisyonunun Açıklama Notuna bakınız) kullanılabilen, amonyum bisülfit (amonyum hidrojen sülfit), sodyum bisülfit (sodyum hidrojen sülfit), magnezyum bisülfit (magnezyum hidrojen sülfit), kalsiyum bisülfit (kalsiyum hidrojen sülfit) gibi çeşitli “sülfitli” kimyasal maddelerden dolayı bu işleme sülfitli işlem denilir. Bu solüsyonda serbest halde kükürt dioksit bulunur. Bu usul ladin liflerin işlem görmesinde geniş çapta kullanılır.
+Sülfitli kimyasal odun hamuru, tek başına veya diğer kağıt hamurlarıyla karışım halinde çeşitli yazma ve baskı kağıtları vb. için kullanılır. Ayrıca, sülfitli kimyasal odun hamuru, diğerleri meyanında, yağ geçirmez veya perdahlanmış şeffaf kağıtlar için kullanılır.
+# 4705
+Mekanik ve kimyasal yollarla odun hamuru elde etme işlemlerinin birlikte kullanılması sonucu elde edilen odun hamuru bu pozisyonda yer alır. Bu nevi odun hamuru, yarı-kimyasal odun hamuru, kimyasal-mekanik odun hamuru v.b. gibi tanımlanır.
+Yarı kimyasal odun hamuru, genellikle yonga halindeki odunun sıkı kapanan kimya kazanlarında kimyasal yollarla yumuşatılması ve sonra mekanik olarak rafine edilmesi gibi iki kısım işlemden geçirilerek üretilen odun hamurudur. Yarı kimyasal odun hamuru çok miktarda odunsu maddeler ve safsızlık maddeleri içerip esas olarak orta kaliteli kağıtlar için kullanılır. Yarı kimyasal odun hamuru genellikle nötr sülfitli yarı kimyasal (NSSC), bisülfitli yarı kimyasal veya kraft yarı kimyasal olarak bilinir.
+@1133
+Kimyasal-mekanik odun hamuru rafinerilerde talaş, testere tozu ya da yonga veya benzeri haldeki odunun işlenmesiyle elde edilir. Birbirine yakın durumda olan, biri veya her ikisi dönen iki sert disk veya iki levha vasıtasıyla aşındırıcı işleme tabi tutularak odunlar lif haline getirilir. Ön işlem olarak veya temizleme işlemi sırasında lif ayırımını kolaylaştırmak amacıyla küçük miktarlarda kimyasal maddeler ilave edilir. Odun farklı basınç ve ısıda değişik zaman sürelerinde buharlama işlemine tabi tutulabilir. İmalinde kullanılan işlem birleştirilmelerine bağlı olarak ve uygulanan işlemlerin sırasına göre kimyasal-mekanik odun hamuru, kimyasal-termomekanik odun hamuru (CTMP), kimyasal-rafine mekanik odun hamuru (CRMP) veya termo kimyasal- mekanik odun hamuru (TCMP) olarak da bilinirler.
+Kimyasal mekanik odun hamuru, diğerleri meyanında, gazete kağıdı üretiminde kullanılır (48. Fasıl, 4 nolu notuna bakınız). Bunlar, yumuşak kağıt ve grafik kağıdı yapımında da kullanılır.
+Eleme (screenig) hamuru olarak bilinen odun hamuru da bu pozisyonda yer alır.
+# 4706
+Hamur yapımında kullanılan, odun haricindeki diğer lifli selülozik maddelerin önemli çeşitleri Genel Açıklamalarda belirtilmiştir.
+Geri kazanılmış kağıt veya karton (döküntü,kırpıntı ve hurdalar) dan elde edilen liflerin hamurları, genellikle kuru ve balyalanmış tabakalar şeklindedir ve selülozik liflerin heterojen karışımlarını içerirler. Bunlar, beyazlatılmış veya beyazlatılmamış olabilir. Bu odun hamurları mekanik veya kimyasal temizleme, eleme ve mürekkebini giderme gibi bir seri işlemlerden geçirilerek elde edilir. Girdi maddelerine ve işlemin boyutuna bağlı olarak bunlar mürekkep, kil, nişasta, polimer kaplama veya zamk gibi küçük miktarda kalıntılar içerebilir.
+@1134
+Geri kazanılmış kağıt veya kartondan (artık, hurda ve kırpıntılar) elde edilenler **hariç,** bu pozisyonda yer alan hamurlar, mekanik işlemler, kimyasal işlemler veya kimyasal ve mekanik işlemlerin birlikte kullanılmasıyla elde edilebilir.
+# 4707
+Bu pozisyonda yer alan kağıt veya karton döküntülerine, kağıt veya karton döküntüleri ve kırpıntıları ve artıkları, eski gazete ve dergiler, matbaa provalarına ait kağıtlar, matbaa makinelerinden çıkan ıskartalar ve benzerleri dahildir.
+Bu pozisyon, aynı zamanda kağıt ve karton eşyaların hurdalarını da içine alır.
+Bu gibi döküntüler ve hurdalar normal olarak kağıt hamuru imalinde kullanılmakta ve genellikle sıkıştırılmış balyalar halinde bulunmaktadır. Bununla beraber, bu döküntü ve kırpıntıların başka amaçlarla (örn; paketleme) kullanılma olasılığı, bunların bu pozisyon haricinde sınıflandırılmasını gerektirmez.
+Ancak, kağıt yünü, kağıt döküntülerinden imal edilmiş olsa dahi, bu pozisyon **haricinde kalır (48.23 pozisyonu).**
+Bu pozisyon, gümüş veya bunların alaşımlarını içeren fotoğrafik kağıt veya karton kırpıntı, döküntü ve hurdaları gibi, esas olarak kıymetli metalin geri kazanılması için kullanılan kıymetli metal ve kıymetli metal alaşımları içeren kağıt veya kartonun kırpıntı, döküntü ve hurdalarını içermez (**71.12 pozisyonu**).
+## Altpozisyon Açıklama Notu.
+## 4707.10, 4707.20 ve 4707.30 Altpozisyonları.
+Prensip olarak, 4707.10, 4707.20 ve 4707.30 altpozisyonları, cinslerine göre ayrılmış döküntü ve kırpıntıları kapsamasına rağmen, bu alt pozisyonların herhangi birinde yapılacak sınıflandırmayı, 47.07 pozisyonunun diğer herhangi bir altpozisyonunda yer alan kağıt ve kartonların küçük miktarlardaki varlığı etkilemez

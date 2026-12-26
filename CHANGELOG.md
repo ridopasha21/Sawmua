@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Tarife izahnamesi Fasıl 1–27 ve 41–63’te
+
+- GTİP kartındaki izahname açıklamaları elli fasılda daha görünür: tarım ve gıda ürünleri, mineraller, yakıtlar (1–27); deri, ağaç, kağıt, tekstil ve giyim (41–63). Kaynak aynı tebliğin eki, yöntem aynı. Geriye yalnız 28–40 (kimya, plastik, kauçuk) kaldı.
+- Asıl metindeki resimlerin ve Fasıl 44’ün sonundaki tropik ağaç adları cetvelinin yerinde not vardır.
+- Yayındaki 71, 72, 73, 84, 85, 90 ve 95. fasıllarda okunurken düşmüş tek “1”, “I” ve “III” işaretleri (sekiz yer) asıl sayfaya bakılarak yerine kondu; yayımlanan bütün sayfalar bu yönden ve atlanmış paragraf için yeniden tarandı.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Tarife izahnamesi Fasıl 84–97’de
 
 - GTİP kartındaki izahname açıklamaları 84–97 arası on dört fasılda da görünür: makinalar, elektrikli cihazlar, taşıtlar, optik ve ölçü aletleri, saat, müzik aletleri, silah, mobilya, oyuncak, çeşitli eşya, sanat eserleri. Kaynak aynı tebliğin eki (s. 1764–2465). Böylece 64–97 tamam; 1–63 sırada.
