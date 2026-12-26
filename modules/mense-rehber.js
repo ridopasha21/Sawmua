@@ -1,7 +1,7 @@
 // Menşe rehberi: hangi belge gerekir, belge süresi, çapraz kümülasyon denetimi ve menşe oranı hesabı.
 // Ülkeye göre vergi sütunları modules/mense.js’tedir; burada yalnız belge ve menşe kuralı vardır. Bilinmeyen bilgi “bilinmiyor” kalır.
 import { ULKELER, ulkeBul } from './mense.js';
-import { ANLASMALAR, KURALLAR, MATRIS_ULKE, anlasmaBul, matrisHarf, matrisKural } from '../data/mense/anlasmalar.js';
+import { ANLASMALAR, KURALLAR, MATRIS_ULKE, anlasmaBul, digerKural, matrisBelirsiz, matrisHarf, matrisKural } from '../data/mense/anlasmalar.js';
 import { BELGE_ADI } from '../data/mense/belgeler.js';
 import { DUZENLEMELER, KATMANLAR } from '../data/mense/mevzuat.js';
 
@@ -119,19 +119,22 @@ export const matrisUlkeAdi = ulkeAdi;
  * Girdi ülkeleri, üretim ülkesi ve varış ülkesi arasında aynı kural takımının bütün ikililerde uygulanıp uygulanmadığı.
  * Dönen: { eksik } ya da { kurallar:['2023'], ciftler:[{a,b,harf,kurallar}], kopuk:[...], gecirgenlik }
  */
-export function caprazKontrol({ girdiler = [], uretici, varis, fasil = null }) {
+export function caprazKontrol({ girdiler = [], uretici, varis, fasil = null, tarih = null }) {
   const g = [...new Set(girdiler.filter(Boolean))];
   if (!g.length || !uretici || !varis) return { eksik: 'Girdinin menşeini, üretim ülkesini ve varış ülkesini seç.' };
   if (uretici === varis) return { eksik: 'Üretim ve varış ülkesi aynı olamaz.' };
   const zincir = [...new Set([...g, uretici, varis])], ciftler = [];
-  zincir.forEach((a, i) => zincir.slice(i + 1).forEach(b => ciftler.push({ a, b, harf: matrisHarf(a, b), kurallar: matrisKural(a, b) })));
+  zincir.forEach((a, i) => zincir.slice(i + 1).forEach(b => ciftler.push({ a, b, harf: matrisHarf(a, b, tarih), kurallar: matrisKural(a, b, tarih) })));
   const kurallar = ['2023', '2012'].filter(k => ciftler.every(c => c.kurallar.includes(k)));
   const kopuk = ciftler.filter(c => !c.kurallar.length);
   // Geçirgenlik (PEM m.58): girdi üretim ülkesine 2012 belgesiyle gelmiş, ürün 2023 kurallarıyla gidiyor; yalnız 1, 3, 16 (balık) ve 25-97. fasıllar.
   const f = fasil == null || fasil === '' ? null : Number(fasil);
   const gelis = c => (c.a === uretici && g.includes(c.b)) || (c.b === uretici && g.includes(c.a));   // girdi → üretim ayağı
   const gecirgenlik = !kurallar.length && ciftler.every(c => c.kurallar.includes('2023') || (gelis(c) && c.b !== varis && c.a !== varis && c.kurallar.includes('2012'))) ? (f == null ? 'fasil' : [1, 3, 16].includes(f) || (f >= 25 && f <= 97) ? 'olabilir' : 'yok') : null;
-  return { kurallar, ciftler, kopuk, gecirgenlik, yalnizIkili: zincir.length === 2, kural: KURALLAR[kurallar[0] === '2023' ? 'pem' : 'pem2012'] };
+  // Bakanlık tablosunun teyit edilemeyen hücresi, öbür resmî tablodaki harfle okununca zincirin kuralını değiştiriyor mu?
+  const supheli = ciftler.map(c => matrisBelirsiz(c.a, c.b, tarih)).filter(Boolean), diger = supheli.length ? ['2023', '2012'].filter(k => ciftler.every(c => digerKural(c.a, c.b, tarih).includes(k))) : kurallar;
+  const belirsiz = diger.join() === kurallar.join() ? [] : supheli;
+  return { kurallar, ciftler, kopuk, belirsiz, gecirgenlik, yalnizIkili: zincir.length === 2, kural: KURALLAR[kurallar[0] === '2023' ? 'pem' : 'pem2012'] };
 }
 
 // ---------- 5. Menşe oranı ----------
@@ -184,7 +187,7 @@ export function maddeBul(ref) {
   return { duzenleme: d, madde: d.maddeler.find(m => m.no === no) ?? d.maddeler.find(m => m.no === (ana ?? 'Genel')) ?? null, katman: KATMANLAR.find(k => k.id === d.katman) };
 }
 const NO = '\\d{1,3}(?:\\/\\d{1,2}(?:-[a-zçğıöşü])?|\\/[a-zçğıöşü])?(?![\\d/\\p{L}])';
-const BELGE = [['kanun', '(?:GK|Gümrük Kanunu) m\\.'], ['yonetmelik', '(?:GY|Gümrük Yönetmeliği) m\\.'], ['gbk', '2006\\/10895 m\\.'], ['pem2012', 'PEM 2012 m\\.'], ['pem', 'PEM m\\.'], ['t10', 'Seri 10 m\\.'], ['gts', 'GTS m\\.'], [null, '(?<![\\p{L}\\d])m\\.']];
+const BELGE = [['kanun', '(?:GK|Gümrük Kanunu) m\\.'], ['yonetmelik', '(?:GY|Gümrük Yönetmeliği) m\\.'], ['gbk', '2006\\/10895 m\\.'], ['pem2012', 'PEM 2012 m\\.'], ['pem', 'PEM m\\.'], ['t10', 'Seri 10 m\\.'], ['dir', 'DİR Tebliği m\\.'], ['irk', '3350 sayılı Karar m\\.'], ['igvk', '3351 sayılı Karar m\\.'], ['gts', 'GTS m\\.'], [null, '(?<![\\p{L}\\d])m\\.']];
 const DESEN = new RegExp('(?:' + BELGE.map(([, k]) => '(' + k + ')').join('|') + ')(' + NO + ')((?:(?:, |[–-])(?:m\\.)?' + NO + ')*)', 'gu');
 /** Metindeki “PEM m.32”, “GY m.205/4”, “2006/10895 m.14” atıflarını ayırır: [{ metin }, { metin, ref }]. Belgesi yazılmayan “m.8” önce anılan belgeye bağlanır. */
 export function atifParcala(metin, belge = null) {
