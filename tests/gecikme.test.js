@@ -33,9 +33,9 @@ test('Oran değişince: başlamış ay eski oranla, ay kesri gün gün yeni oran
 });
 
 test('Faizde her güne kendi oranı uygulanır ve bu ekranda söylenir', () => {
-  const s = hesap('100000', '2026-11-20', '', '', '2026-12-02');
+  const s = gecikmeHesapla({ tutar: '100000', baslangic: '2026-11-20', odeme: '2026-12-02', erken: true });
   assert.equal(s.faiz.gun, 12); assert.equal(s.faiz.toplam, 138000n); assert.equal(s.zam, null);
-  assert.match(s.notlar.join(' '), /oran değişti/);
+  assert.match(s.notlar.join(' '), /oran değişti/); assert.equal(s.onHesap, true);
   assert.equal(hesap('100000', '2026-12-01', '2026-12-31', '', '2026-12-11').faiz.gun, 10, 'kesinleşmeden önce ödeme');
 });
 
@@ -50,7 +50,17 @@ test('Eksik ya da tutarsız bilgide toplam verilmez, sıfır yazılmaz', () => {
     { tutar: '100', baslangic: '2026-12-02', odeme: '2026-12-01' }, { tutar: '100', vade: '2026-02-30', odeme: '2026-12-01' }]) {
     const s = gecikmeHesapla(g); assert.equal(s.tamam, false); assert.equal(s.toplam, null); assert.ok(s.eksik.length);
   }
-  assert.match(hesap('100', '', '', '2026-12-01', '2027-02-01').notlar.join(' '), /yeni karar çıkmadıysa/);
+  assert.match(hesap('100', '', '', '2026-12-01', '2027-02-01').notlar.join(' '), /yeni karar çıkmadığı varsayıldı/);
+  assert.equal(hesap('100', '', '', '2026-12-01', '2027-02-01').onHesap, true); assert.equal(hesap('100', '', '', '2026-12-01', '2026-12-20').onHesap, false);
+});
+
+test('Çakışan günlerde ve doğrulanmamış erken ödemede toplam verilmez', () => {
+  const c = hesap('100000', '2026-12-01', '2026-12-10', '2026-12-05', '2026-12-15');
+  assert.equal(c.toplam, null); assert.match(c.eksik.join(' '), /hem faize hem zamma/);
+  const e = { tutar: '100000', baslangic: '2026-12-01', odeme: '2026-12-15' };
+  assert.equal(gecikmeHesapla(e).toplam, null); assert.equal(gecikmeHesapla({ ...e, erken: true }).tamam, true);
+  assert.equal(gecikmeHesapla({ ...e, erken: true, kesinlesme: '2026-12-10' }).toplam, null); assert.equal(gecikmeHesapla({ ...e, erken: true, vade: '2026-12-10' }).toplam, null);
+  assert.equal(hesap('100000', '2026-12-01', '2026-12-10', '2026-12-20', '2026-12-15').zam.toplam, 0n);
 });
 
 test('Oran listesi sıralı, kaynaklı ve mevzuat kitaplığındaki karar adlarıyla aynı', () => {

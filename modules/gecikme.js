@@ -62,12 +62,13 @@ export function zamHesapla(tutar, vade, odeme) {
 }
 
 /**
- * g: { tutar, baslangic, kesinlesme, vade, odeme }. tutar ondalık metin, günler YYYY-AA-GG; tutar ve ödeme zorunlu.
- * Kesinleşme boşsa ya da ödemeden sonraysa faiz ödeme gününe kadar işler (GK m.193/3).
- * Sonuç: { tamam, eksik, faiz, zam, vergi, toplam, notlar }. Eksik bilgi varken toplam null kalır; sıfır yazılmaz.
+ * g: { tutar, baslangic, kesinlesme, vade, odeme, erken }. tutar ondalık metin, günler YYYY-AA-GG; tutar ve ödeme zorunlu.
+ * erken: vergi kesinleşmeden ödeniyor (GK m.193/3); faiz ödeme gününe kadar işler. İşaretlenmeden kesinleşme günü boş bırakılamaz.
+ * Sonuç: { tamam, eksik, faiz, zam, vergi, toplam, onHesap, notlar }. Eksik ya da çakışan bilgi varken toplam null kalır.
+ * onHesap: sonuç bir varsayıma dayanıyor (faiz sürerken oran değişti ya da tarih oran kontrol gününden sonra).
  */
-export function gecikmeHesapla({ tutar = '', baslangic = '', kesinlesme = '', vade = '', odeme = '' } = {}) {
-  const eksik = [], notlar = [], bos = { tamam: false, eksik, faiz: null, zam: null, vergi: null, toplam: null, notlar };
+export function gecikmeHesapla({ tutar = '', baslangic = '', kesinlesme = '', vade = '', odeme = '', erken = false } = {}) {
+  const eksik = [], notlar = [], bos = { tamam: false, eksik, faiz: null, zam: null, vergi: null, toplam: null, onHesap: false, notlar };
   if (!String(tutar).trim()) eksik.push('Vergi tutarı');
   if (!odeme) eksik.push('Ödeme günü');
   if (!baslangic && !vade) eksik.push('Yükümlülüğün başladığı gün ya da vadenin son günü');
@@ -83,14 +84,18 @@ export function gecikmeHesapla({ tutar = '', baslangic = '', kesinlesme = '', va
   if (iso(gunNo(ilk) + 1) < ilkOran) return hata(tr(ilkOran) + ' öncesinin oranı işlenmedi; bu tarihler için hesap yapılmaz.');
 
   const faizSon = kesinlesme && kesinlesme < odeme ? kesinlesme : odeme;
-  if (baslangic && vade && vade < odeme && !kesinlesme) return hata('Vade geçmiş: faizin bittiği günü bulmak için kesinleşme gününü yaz.');
+  if (baslangic && erken && kesinlesme && kesinlesme < odeme) return hata('Kesinleşme günü ödemeden önce: “kesinleşmeden ödeniyor” işaretini kaldır ya da tarihi düzelt.');
+  if (baslangic && erken && vade && vade < odeme) return hata('Vade geçmişken vergi kesinleşmeden ödeniyor görünüyor; tarihleri ve işareti kontrol et.');
+  if (baslangic && !kesinlesme && !erken) return hata('Kesinleşme gününü yaz; vergi kesinleşmeden ödeniyorsa kutuyu işaretle.');
+  // Aynı gün hem faize hem zamma girmez: çakışmada toplam verilmez.
+  if (baslangic && vade && vade < odeme && faizSon > vade) return hata('Kesinleşme günü vadeden sonra: aradaki günler hem faize hem zamma girer. Tarihleri ve işlemin türünü doğrula.');
   if (baslangic && kesinlesme && kesinlesme < odeme && !vade) return hata('Vergi ödemeden önce kesinleşmiş: gecikme zammı için vadenin son gününü yaz.');
   const faiz = baslangic ? faizHesapla(t, baslangic, faizSon) : null, zam = vade ? zamHesapla(t, vade, odeme) : null;
 
   if (!baslangic) notlar.push('Yükümlülüğün başladığı gün yazılmadı; faiz hesaplanmadı, toplamda yok.');
-  if (faiz && zam?.satirlar.length && kesinlesme > vade) notlar.push('Kesinleşme günü vadeden sonra: aradaki günler hem faizde hem zamda sayıldı. Tarihleri kontrol et.');
-  if (faiz && faiz.satirlar.length > 1) notlar.push('Bu sürede oran değişti. Gümrük tebliği faizde bunun nasıl hesaplanacağını ayrıca yazmıyor; her güne o gün geçerli oran uygulandı.');
+  const oranDegisti = faiz?.satirlar.length > 1, kontrolSonrasi = odeme > GECIKME_KONTROL;
+  if (oranDegisti) notlar.push('Bu sürede oran değişti. Gümrük tebliği faizde bunun nasıl hesaplanacağını ayrıca yazmıyor; her güne o gün geçerli oran uygulandı. Sonuç ön hesaptır.');
   if (zam?.asgari) notlar.push('Gecikme zammı 1 TL’den az olamaz (6183 m.51); 1 TL yazıldı.');
-  if (odeme > GECIKME_KONTROL) notlar.push('Oranlar ' + tr(GECIKME_KONTROL) + ' gününe kadar kontrol edildi. Sonrası, yeni karar çıkmadıysa geçerlidir.');
-  return { tamam: true, eksik, faiz, zam, vergi, toplam: vergi + (faiz?.toplam ?? 0n) + (zam?.toplam ?? 0n), notlar };
+  if (kontrolSonrasi) notlar.push('Oranlar ' + tr(GECIKME_KONTROL) + ' gününe kadar kontrol edildi. Sonrası için yeni karar çıkmadığı varsayıldı; sonuç ön hesaptır.');
+  return { tamam: true, eksik, faiz, zam, vergi, toplam: vergi + (faiz?.toplam ?? 0n) + (zam?.toplam ?? 0n), onHesap: Boolean(oranDegisti || kontrolSonrasi), notlar };
 }

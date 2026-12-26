@@ -5,7 +5,7 @@
 - Vergi Masası’nın altında “Gecikme faizi ve zammı” bölümü var. Vergi tutarı ve tarihler yazılınca faiz, zam ve ödenecek toplam, hangi günlere hangi oranın uygulandığıyla birlikte çıkar.
 - Yöntem Gümrük Genel Tebliği (Tahsilat İşlemleri) Seri No: 2 m.15’ten; tebliğin Ek-10 örneği birebir tutuyor (12.050 TL). Faiz gün hesabıyla, zam tam ay ve kalan günle hesaplanır.
 - 21.04.2006’dan bugüne on iki oran, Resmî Gazete bağlantılarıyla `data/gecikme-zammi.js` içinde. Son oran aylık %3,2 (12028 sayılı Karar, 27.11.2026). Daha eski tarihte hesap yapılmaz.
-- Eksik tarih varken toplam yazılmaz. Vergi oranları ve öteki hesaplar değişmedi. Resmî Gazete takibi artık yeni gecikme zammı kararını da haber verir.
+- Eksik tarih varken ya da aynı günler hem faize hem zamma girerken toplam yazılmaz. Faiz sürerken oran değiştiyse veya ödeme günü oranların kontrol gününden sonraysa sonuç “ön hesap” diye yazılır. Vergi oranları ve öteki hesaplar değişmedi. Resmî Gazete takibi artık yeni gecikme zammı kararını da haber verir.
 
 ## 26.12.2026: Takip listem önlem değişikliğini de haber veriyor
 

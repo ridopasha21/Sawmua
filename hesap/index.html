@@ -74,15 +74,16 @@
 <table id="kalem-tablo" hidden><thead><tr><th scope="col">No</th><th scope="col">Eşya</th><th scope="col">Kıymet</th><th scope="col">GV</th><th scope="col">İGV</th><th scope="col">ÖTV</th><th scope="col">KDV</th><th scope="col">Diğer</th><th scope="col">Toplam vergi</th><th scope="col">Gümrüklenmiş değer</th><th scope="col" class="no-print"><span class="gizli-ad">İşlem</span></th></tr></thead><tbody></tbody><tfoot></tfoot></table>
 <p id="genel-not" class="muted"></p><div id="baski-ayrinti" class="yalniz-baski"></div></section>
 <details id="gecikme" class="panel gecikme no-print"><summary><h2>Gecikme faizi ve zammı</h2></summary>
-<p class="muted">Eksik ya da hiç alınmamış gümrük vergisi sonradan istendiğinde faiz, vadesinde ödenmediğinde gecikme zammı eklenir. İkisi de yalnız vergi tutarı üzerinden hesaplanır; faize ayrıca zam işlemez. Gümrüğün verdiği idari para cezasına uygulanmaz.</p>
+<p class="muted">Beyan sahibinin hatalı beyanı yüzünden eksik ya da hiç alınmamış gümrük vergisine faiz (GK m.193/3), vadesinde ödenmeyen vergiye gecikme zammı eklenir. İkisi de yalnız vergi tutarı üzerinden hesaplanır; faize ayrıca zam işlemez. Gümrüğün verdiği idari para cezasına uygulanmaz.</p>
 <form id="gecikme-form" class="masa-form" autocomplete="off" novalidate><div class="alanlar">
 <label>Vergi tutarı (TL)<input name="tutar" inputmode="decimal" maxlength="24" placeholder="0,00"></label>
 <label>Yükümlülüğün başladığı gün<input type="date" name="baslangic" aria-describedby="gecikme-yardim"></label>
 <label>Kesinleştiği gün<input type="date" name="kesinlesme" aria-describedby="gecikme-yardim"></label>
 <label>Vadenin son günü<input type="date" name="vade" aria-describedby="gecikme-yardim"></label>
 <label>Ödeme günü<input type="date" name="odeme"></label>
+<label class="tik gecikme-tik"><input type="checkbox" name="erken"> Vergi kesinleşmeden ödeniyor</label>
 </div>
-<ul id="gecikme-yardim" class="muted gecikme-yardim"><li>Yükümlülük, serbest dolaşıma girişte beyannamenin tescil günü başlar.</li><li>Vergi kesinleşmeden ödeniyorsa kesinleşme ve vade boş kalır; faiz ödeme gününe kadar işler.</li><li>Uzlaşmada kesinleşme yerine tutanağın imzalandığı günü yaz.</li><li>Vade, tebliğden sonraki 15 günlük ödeme süresinin son günüdür.</li></ul>
+<ul id="gecikme-yardim" class="muted gecikme-yardim"><li>Yükümlülük, serbest dolaşıma girişte beyannamenin tescil günü başlar.</li><li>Vergi kesinleşmeden ödeniyorsa kutuyu işaretle, kesinleşme ve vadeyi boş bırak; faiz ödeme gününe kadar işler.</li><li>Uzlaşmada kesinleşme yerine tutanağın imzalandığı günü yaz.</li><li>Vade, tebliğden sonraki 15 günlük ödeme süresinin son günüdür.</li></ul>
 <div id="gecikme-sonuc" class="gecikme-sonuc" aria-live="polite"></div>
 <div><button type="reset">Temizle</button></div></form>
 <details class="gecikme-oran"><summary>Oranlar ve dayanak</summary><ul id="gecikme-oranlar"></ul><p id="gecikme-dayanak" class="muted"></p></details>

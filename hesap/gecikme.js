@@ -23,7 +23,7 @@ function dokum(satirlar) {
 }
 function ciz() {
   const g = Object.fromEntries(['baslangic', 'kesinlesme', 'vade', 'odeme'].map(k => [k, f[k].value]));
-  const s = gecikmeHesapla({ ...g, tutar: ondalik(f.tutar.value) });
+  const s = gecikmeHesapla({ ...g, tutar: ondalik(f.tutar.value), erken: f.erken.checked });
   if (!s.tamam) {
     const basla = !f.tutar.value.trim() && !g.baslangic && !g.vade;
     sonuc.replaceChildren(el('p', basla ? 'Vergi tutarını ve tarihleri yaz; sonuç burada çıkar.' : 'Eksik: ' + s.eksik.join(' · '), basla ? 'muted' : 'gecikme-eksik')); return;
@@ -34,7 +34,7 @@ function ciz() {
     const sure = [s.zam.ay && s.zam.ay + ' ay', s.zam.gun && s.zam.gun + ' gün'].filter(Boolean).join(' ') || 'vadesinde ödendi';
     parca.push(satir('Gecikme zammı (' + sure + ')', s.zam.toplam), dokum(s.zam.satirlar));
   }
-  parca.push(satir('Ödenecek toplam', s.toplam, 'gecikme-toplam'));
+  parca.push(satir(s.onHesap ? 'Ön hesap toplamı (kesin değil)' : s.faiz ? 'Ödenecek toplam' : 'Vergi ve gecikme zammı', s.toplam, 'gecikme-toplam'));
   if (s.notlar.length) { const ul = el('ul', '', 'notlar'); for (const n of s.notlar) ul.append(el('li', n)); parca.push(ul); }
   sonuc.replaceChildren(...parca);
 }
