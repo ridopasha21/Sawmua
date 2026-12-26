@@ -84,6 +84,7 @@ test('8703 (10436): İGV satırı 22 Eylül’de kalkar, EMY dipnotu 60 günlük
   assert.deepEqual(['2025-09-21', '2025-09-22', '2025-11-21', '2025-11-22'].map(t => donemUyarilari(d, t, 'Almanya').length), [0, 1, 1, 0]);
   assert.deepEqual(['ABD', 'Çin', 'Japonya', ''].map(u => donemUyarilari(d, '2025-06-01', u).length), [1, 1, 1, 3]);   // Japonya: 9079, A.TR’li otomobil
   assert.deepEqual(['2025-01-31', '2025-02-01'].map(t => /minimum 7\.000/.test(donemUyarilari(d, t, 'Çin')[0].metin)), [true, false]);
+  for (const [k, t] of [[d, '2025-01-15'], [d, '2025-06-01'], ['870360100000', '2025-06-01']]) assert.match(donemUyarilari(k, t, 'Çin')[0].metin, /Yatırım teşvik belgesiyle/);
   assert.deepEqual(['Almanya', 'Çin', 'Japonya', ''].map(u => donemUyarilari(d, '2026-03-01', u).length), [0, 0, 1, 1]);
 });
 

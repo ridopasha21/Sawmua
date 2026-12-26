@@ -41,6 +41,12 @@ test('Azerbaycan indirimi (8688, 8689) 1 Temmuz’da, DTÖ dışı ek mali yük�
   assert.deepEqual(['2024-11-28', '2024-11-29'].map(emy), [false, true]);
 });
 
+test('3903.19 (9070): GYÜ sütununun DİR ve TEV dipnotu 29 Kasım’dan sonra da görünür, oran %3 kalır', () => {
+  const m = ulkeGv('390319000000', '2024-12-01', 'Filipinler');
+  assert.equal(m.GV.oran, '3');
+  assert.match(m.ozelNotlar.map(n => n.metin).join(' '), /telafi edici verginin hesaplanmasında % 0/);
+});
+
 test('otomobil: Çin menşelide ek mali yükümlülük (8639) 8 Temmuz’da başlar, sıfır sayılmaz', () => {
   const say = (t, u) => donemUyarilari('870321101000', t, u).length;
   assert.deepEqual([say('2024-07-07', 'Çin'), say('2024-07-08', 'Çin'), say('2024-07-08', 'Almanya')], [0, 1, 0]);
