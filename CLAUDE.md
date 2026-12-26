@@ -23,7 +23,12 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 - **Kurum içi veri kullanılmaz.**
 - **Bilinmeyen oran sıfır sayılmaz, manuel giriş korunur.** Kayıt yoksa “yok/işlenmedi” yazılır; tahmin edilmez, önceki yıldan taşınmaz. Tek istisna (22.12.2026, proje sahibinin kararı): yeni yılın oranları işlenene kadar KEMT ve Vergi Masası’nda “2026 oranlarıyla doldur” düğmesi; yalnız basınca, uyarıyla (`modules/gecen-yil.js`).
 - **Proje sahibinin sözleri** belgelere ve PR'lara olduğu gibi yapıştırılmaz; Türkçe editörü gibi düzeltilerek yazılır.
-- **Yayın onayı (26.12.2026):** Hata düzeltmesi, veri güncellemesi ve var olan bölüme içerik ya da soru eklemek için onay sorulmaz; testler geçince `main`'e alınır. Yeni bölüm ve görünüm değişikliği önce proje sahibine gösterilir, o onaylayınca yayımlanır. Bir iş için ayrıca “onaysız yayımlama” dediyse o iş onu bekler.
+- **Yayın onayı (26.12.2026):** Hata düzeltmesi ve var olan bölüme içerik ya da soru eklemek için onay sorulmaz; testler geçince `main`'e alınır. Veri PR'ları bunun dışındadır (aşağıdaki kural). Yeni bölüm ve görünüm değişikliği önce proje sahibine gösterilir, o onaylayınca yayımlanır. Bir iş için ayrıca “onaysız yayımlama” dediyse o iş onu bekler.
+- **Veri PR'ları (26.12.2026):** Oran, GTİP, tutar, tarih, önlem listesi, BTB kaydı ya da vergi hesabı değiştiren PR, testler geçse de iki şeyi bekler: hazırlayanın dışındaki yardımcının resmî kaynak kontrolü ve proje sahibinin onayı.
+  - Claude'un PR'ını Maviş, Maviş'inkini Claude denetler; kimse kendi yazdığını denetlemez. Sonuç PR'a yorum olarak yazılır (“5/5 uyuştu”, uyuşmayan ya da kontrol edilemeyen kayıt ayrıca).
+  - “Uyuştu” yorumu yayın onayı değildir. Denetimden sonra veri değişirse denetim yenilenir.
+  - Denetim 24 saatte gelmezse ya da bir kayıt kontrol edilemezse proje sahibine sorulur; kendiliğinden birleştirilmez.
+  - Mevzuat kitaplığının akşam güncellemesi (`scripts/mevzuat-guncelle.py`) bu kurala girmez.
 - Her değişiklik dal ve PR ile girer, `CHANGELOG.md`'ye ve gerekirse `docs/`'a yazılır; `kemt/` dosyalarına dokunulursa `docs/ortak-calisma.md`'ye not düşülür.
 - **Maviş'in PR'larını** Claude yalnız proje sahibi onaylarsa birleştirir.
 - **Proje sahibinin adı** herkese açık depoya, PR açıklamaları dahil, yazılmaz (26.12.2026).
@@ -31,7 +36,7 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 - **KEMT çıktısı imzalanacak belgedir (19.12.2026):** çıktıda taslak, “resmî değildir” gibi ifadeler olmaz; uyarılar yalnız ekranda. Kişi bilgileri (ad, soyad, pasaport no) yalnız çıktıya yazılır, kaydedilmez ve gönderilmez.
 - **Vergiye esas tarih** kendiliğinden dolar: KEMT'te olay tarihi, yoksa bugün; diğer sayfalarda bugün (Europe/Istanbul). Elle yazılan tarih ezilmez.
 - **Daha iyi yol (26.12.2026):** Proje sahibinin söylediğinden daha iyi bir yöntem varsa başlamadan önce söylenir.
-- **Önce sorulacaklar (26.12.2026):** yeni bölüm, görünüm değişikliği, vergi hesabını değiştirmek, silmek, para harcamak, dışarıya mesaj göndermek. Kalanında sormadan devam edilir.
+- **Önce sorulacaklar (26.12.2026):** yeni bölüm, görünüm değişikliği, veri PR'ını birleştirmek, vergi hesabını değiştirmek, silmek, para harcamak, dışarıya mesaj göndermek. Kalanında sormadan devam edilir.
 - **Düzeltme (26.12.2026):** Proje sahibinin bir düzeltmesi yalnız o işe uygulanır; aynı şeyi ikinci kez söylerse kural yapmak önerilir.
 - Dosya indirmek, form göndermek, ücret ödemek gibi işlerde güvenlik kuralları geçerli; tarayıcıya uzak kütüphane enjekte edilmez.
 

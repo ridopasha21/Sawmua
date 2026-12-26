@@ -5,7 +5,7 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 | Bölüm | Sayfa | Motor | Veri | Not |
 |---|---|---|---|---|
 | Vergi Masası | `hesap/` | `modules/hesap-motoru.js` | | Hesabı `kemt/calculate.js` yapar; damping ve korunma yalnız uyarı olarak görünür, tutara eklenmez |
-| Araştırma | `kart/` | | | GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı. Ne sormalı (`kart/soru.js`, `modules/ayirt-edici.js`), Gerekçe sayfası (`kart/gerekce.js`), Kararlarım (`modules/kararlar.js`, yalnız tarayıcıda) |
+| Araştırma | `kart/` | `modules/izahname.js` | `data/tarife/izahname/` | İzahname metni `kaynak/izahname/NN.txt`’den `scripts/izahname.py` ile üretilir. GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı. Ne sormalı (`kart/soru.js`, `modules/ayirt-edici.js`), Gerekçe sayfası (`kart/gerekce.js`), Kararlarım (`modules/kararlar.js`, yalnız tarayıcıda) |
 | Yıllara göre tarife | `tarife-yil/` | `modules/korelasyon.js`, `modules/tarife-agaci.js` | `data/tarife/yillar.json`, `data/tarife/korelasyon/` | 26.12.2026, proje sahibinin isteği. Yıl seçilir, o yılın ağacı gelir; yıllar arası kod değişikliği ağaçta ve Araştırma kartında işaretlenir. Karşılık tahmin edilmez: resmî tablo yoksa hangi ölçüyle bulunduğu yazılır. Yeni yıl `scripts/tarife-yili.mjs` ile eklenir. Menüde değil; Araştırma ve Tarife çalışma’dan açılır |
 | KEMT varakası | `kemt/` | `kemt/calculate.js` | | Yazdırma öncesi kontrol `modules/ikinci-goz.js` |
 | GTİP Saptırması Avcısı | `avci/` | `modules/avci.js` | | Proje sahibinin açık onayıyla birleştirildi |

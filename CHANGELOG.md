@@ -6,6 +6,15 @@
 - Kart kapalıyken tarih değişince istenen kod yeniden aranıyor.
 - Test: `e2e/kart-eski-donem.spec.js`.
 
+## 26.12.2026: GTİP kartında tarife izahnamesi (deneme: Fasıl 64)
+
+- Araştırma’da bir ayakkabı kodu açılınca “Tarife izahnamesi” başlığı altında o pozisyonun açıklaması ve faslın genel açıklamaları görünür. Metin, Seri No: 4 Gümrük Genel Tebliği’nin ekinden (RG 29.03.2022/31793 mükerrer, s. 1413–1422) yazıya çevrildi ve asıl sayfalarla karşılaştırıldı.
+- Öbür fasıllarda “henüz işlenmedi” yazar ve Resmî Gazete’deki aslına bağlantı verilir. Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Veri PR’ları denetim ve onay bekler
+
+- Oran, GTİP, liste ya da vergi hesabı değiştiren PR’lar artık öbür yardımcının resmî kaynak kontrolünü ve proje sahibinin onayını bekler; testlerin geçmesi yetmez. Yalnız çalışma kuralları değişti, sitede değişiklik yok.
+
 ## 26.12.2026: Akademi’nin bölüm testi on bire ayrıldı
 
 - Akademi’nin on bir bölümünü tek testte gezen tarayıcı testi, sunucu yavaşlayınca 30 saniyelik süreyi aşıp ilgisiz değişikliklerde de düşüyordu (olağan süresi 20 saniye). Artık her bölümün kendi testi var; en uzunu 6 saniye sürdü. Kontroller aynı, sitede değişiklik yok.
