@@ -4,6 +4,7 @@
 
 - Bölüm geçişi ve açılış sahnesinin tarayıcı testleri, test makinesi yavaşladığında ara sıra düşüyordu: site yavaş cihazda sahneyi atlıyor ya da erken bitiriyor. Testler artık sahne hazırlanırken sayfanın saatini durduruyor; açılış testi, sahnenin dokunulduğu için kapandığını da denetliyor.
 - Site değişmedi.
+
 ## 26.12.2026: KEMT'te GTİP başlığına tıklanınca kodlar açılıyor
 
 - KEMT'te GTİP yazarken çıkan listede koyu başlığa (ör. 8517.13) tıklanınca liste kapanıyor, alana bir şey yazılmıyordu. Artık yalnız o başlığın altındaki 12 haneli kodlar listeleniyor; seçilen kod alana yazılıyor.
