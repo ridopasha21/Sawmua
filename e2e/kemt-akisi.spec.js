@@ -140,3 +140,16 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
 
   expect(pageErrors).toEqual([]);
 });
+
+test('KEMT: DTÖ üyeliğine bağlı GV kendiliğinden dolmaz, elle yazılınca hesap tamamlanır', async ({ page }) => {
+  await page.goto('/kemt/');
+  await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
+  const form = page.locator('#row-calc'), field = n => form.locator(`[name="${n}"]`);
+  await field('taxDate').fill('2026-12-17');
+  await field('gtip').fill('5503.20.00.00.11');
+  await expect(page.locator('#calc-tariff-note')).toContainText('GV oranı menşeye bağlı, elle yaz. Menşe ülke DTÖ üyesiyse %4');
+  await expect(field('gv-rate')).toHaveValue('');
+  await expect(field('gv-rate')).toBeEditable();
+  await field('gv-rate').fill('20');
+  await expect(field('gv-rate')).toHaveValue('20');
+});
