@@ -108,3 +108,11 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);c
 .onlem{display:grid;gap:7px;margin-top:12px;padding:10px 12px;border-radius:9px;background:var(--warning-bg);color:var(--warning);font-size:.86rem}.onlem[hidden]{display:none}.onlem p{margin:5px 0 0;overflow-wrap:anywhere}.onlem summary{cursor:pointer;font-weight:680}.onlem a{color:inherit}
 
 .gecen-yil{display:grid;gap:7px;margin-top:12px}.gecen-yil[hidden]{display:none}.gecen-yil p{margin:0;padding:9px 11px;border-radius:9px;background:var(--warning-bg);color:var(--warning);font-size:.86rem}.gecen-yil p:empty{display:none}
+
+/* Gecikme faizi ve zammı */
+.gecikme{margin-top:20px}.gecikme>summary{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.gecikme>summary h2{margin:0}.gecikme>summary:before{content:"▸";transition:transform .15s}.gecikme[open]>summary:before{transform:rotate(90deg)}
+.gecikme .masa-form{display:grid;gap:13px;padding:0;margin-top:14px}.gecikme .alanlar{align-items:end}.gecikme-yardim{margin:0;padding-left:18px;font-size:.86rem}
+.gecikme-sonuc{display:grid;gap:8px;max-width:620px}.gecikme-sonuc>p{margin:0}.gecikme-eksik{color:var(--warning);font-weight:620}
+.gecikme-satir,.gecikme-dokum li{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}.gecikme-satir strong,.gecikme-dokum li>span:last-child{white-space:nowrap}
+.gecikme-dokum{list-style:none;margin:0;padding:0 0 0 12px;display:grid;gap:4px;font-size:.86rem;color:var(--muted)}.gecikme-toplam{padding-top:9px;border-top:2px solid var(--line);font-size:1.12rem}.gecikme-toplam strong{color:var(--gold)}
+.gecikme-oran{margin-top:14px}.gecikme-oran>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}.gecikme-oran>summary:before{content:"▸";transition:transform .15s}.gecikme-oran[open]>summary:before{transform:rotate(90deg)}.gecikme-oran ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.9rem;overflow-wrap:anywhere}
