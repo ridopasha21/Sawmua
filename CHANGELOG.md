@@ -33,6 +33,13 @@
 
 - Oran, GTİP, liste ya da vergi hesabı değiştiren PR’lar artık öbür yardımcının resmî kaynak kontrolünü ve proje sahibinin onayını bekler; testlerin geçmesi yetmez. Yalnız çalışma kuralları değişti, sitede değişiklik yok.
 
+## 26.12.2026: Yıllara göre tarife ve kod değişiklikleri
+
+- Yeni sayfa `tarife-yil/`: yıl seçilir, o yılın tarife ağacı gelir. Kodu değişen satırlar işaretlidir; koda dokununca hangi yıl var olduğu, ne zaman açıldığı ya da kaldırıldığı ve olası karşılığı görünür. Araştırma’daki tarife ağacından ve Tarife çalışma’dan açılır.
+- Araştırma kartı, kodu değişmişse bunu ve önceki kodu yazar. Kaldırılan kod aranınca olası yeni kodlar gösterilir.
+- Şimdilik 2026 cetveli ve 11507 sayılı Kararın değişikliği (11.07.2026: 44 kaldırılan, 94 açılan kod) var. Resmî eşleştirme tablosu bulunamadığı için karşılıklar “resmî eşleştirme değildir” notuyla durur.
+- Düzeltme: 8481.90.00.00.21–29, 8708.93.90.00.31–39 ve 8536.50.80.00.10 tarife ağacında yanlış başlığın altındaydı; “Bor nitrür” yazımı Karardaki gibi oldu. Kodlar ve oranlar değişmedi.
+
 ## 26.12.2026: Akademi’nin bölüm testi on bire ayrıldı
 
 - Akademi’nin on bir bölümünü tek testte gezen tarayıcı testi, sunucu yavaşlayınca 30 saniyelik süreyi aşıp ilgisiz değişikliklerde de düşüyordu (olağan süresi 20 saniye). Artık her bölümün kendi testi var; en uzunu 6 saniye sürdü. Kontroller aynı, sitede değişiklik yok.
