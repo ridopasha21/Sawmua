@@ -82,11 +82,12 @@ function hedefler() {
     for (let i = 3; i < p.length; i += 4) if (p[i] > 100) yer.push(i - 3);
     return { p, yer };
   };
+  const kapali = e => e.closest('details:not([open])>:not(summary)');   // kapalı bölümün içi yer kaplar ama görünmez
   const gorunen = r => r.width > 0 && r.bottom > 0 && r.top < boy && r.right > 0 && r.left < en;
   const yazi = kokler => katman(c => {
     const oku = document.createRange();
     for (const k of kokler) for (let gez = document.createTreeWalker(k, NodeFilter.SHOW_TEXT), n; (n = gez.nextNode());) {
-      if (!n.data.trim() || !n.parentElement.getClientRects().length || !gorunen(n.parentElement.getBoundingClientRect())) continue;
+      if (!n.data.trim() || kapali(n.parentElement) || !n.parentElement.getClientRects().length || !gorunen(n.parentElement.getBoundingClientRect())) continue;
       const s = getComputedStyle(n.parentElement); if (s.visibility === 'hidden' || s.opacity === '0') continue;
       c.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; c.fillStyle = s.color;
       for (const w of n.data.matchAll(/\S+/g)) {
@@ -101,7 +102,7 @@ function hedefler() {
   const metin = yazi(document.querySelectorAll('.sidebar,.topbar,.home-section,.masa-giris,.mobile-nav,.arac-cevrimdisi'));
   const kutu = katman(c => {
     for (const e of document.querySelectorAll('.sidebar,.mobile-nav,.panel,.masa-giris,.mark,.theme-control,.masa-giris input,.masa-giris button,.ikon')) {
-      const r = e.getBoundingClientRect(); if (!e.getClientRects().length || !gorunen(r)) continue;
+      const r = e.getBoundingClientRect(); if (kapali(e) || !e.getClientRects().length || !gorunen(r)) continue;
       const s = getComputedStyle(e), ikon = e.matches('.ikon');
       c.strokeStyle = ikon ? s.color : parseFloat(s.borderTopWidth) ? s.borderTopColor : s.backgroundColor; c.lineWidth = ikon ? 2 : 1.5;
       c.beginPath(); c.roundRect(r.left + .5, r.top + .5, r.width - 1, r.height - 1, ikon ? r.width / 2 : parseFloat(s.borderTopLeftRadius) || 0); c.stroke();
@@ -150,10 +151,10 @@ export function oynat() {
     const gecen = once ? (simdi - once) / 1000 : 0, s = Math.min(.05, gecen); once = simdi;
     // Cihaz yetişemiyorsa önce çözünürlük düşer, o da yetmezse sahne erkenden sayfaya döner.
     yavas = gecen > (olcek > 1 ? .026 : .09) && gecen < 1 ? yavas + 1 : Math.max(0, yavas - 1);
-    if (yavas > 24) { yavas = 0; if (olcek > 1) olcek = Math.max(1, olcek - .5); else if (sonHizi) return kapat(); else sayfayaDon(Y.DOKUN); }
+    if (yavas > 24) { yavas = 0; if (olcek > 1) olcek = Math.max(1, olcek - .5); else if (!sonHizi) sayfayaDon(Y.DOKUN); }
     t += s; const d = Y.an(t); kay += s * Y.hiz(d.a, d.b, d.m);
     if (!sonHizi && t >= Y.SAYFA) sayfayaDon(Y.SON);
-    son = Math.min(1, son + s * sonHizi);
+    son = Math.min(1, son + Math.min(.15, gecen) * sonHizi);
     if (yeniDuzen && !sonHizi && d.a === d.b && !d.m) olc();   // taşıt dururken; dönüşüm takılmaz
     sahne.ciz({ ...d, t, kay, son, zemin }, olcek);
     if (son >= 1) return kapat();
