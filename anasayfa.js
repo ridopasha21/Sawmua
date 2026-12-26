@@ -55,6 +55,6 @@ new IntersectionObserver(([g]) => { if (g.isIntersecting && !gorunur && oynuyor)
 const kapak = document.documentElement.classList;
 const sahneAc = () => import('./anasayfa-yolculuk.js').then(m => m.oynat()).catch(() => kapak.remove('acilis'));
 // Sayfa geç yüklendiyse sahne araya girmez.
-if (kapak.contains('acilis')) performance.now() < 3500 ? sahneAc() : kapak.remove('acilis');
+if (kapak.contains('acilis')) performance.now() - globalThis.sahneBasi < 3500 ? sahneAc() : kapak.remove('acilis');
 // Tarayıcının geri düğmesi sayfayı bellekten getirir; o zaman da oynar.
 addEventListener('pageshow', e => { if (e.persisted && globalThis.sahneOynar?.()) { kapak.add('acilis'); sahneAc(); } });
