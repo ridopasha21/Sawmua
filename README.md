@@ -34,7 +34,7 @@ Ana sayfadan ayrıca [temel eğitime](https://ridopasha21.github.io/Sawmua/egiti
 
 ## Gizlilik
 
-Site durağandır; hesap tarayıcıda yapılır, sunucuya form verisi gönderilmez. KEMT taslağı ve Vergi Masası kalemleri yalnız açık sekmede; ürün havuzu, takip listesi, Kararlarım, tema ve oyun sonuçları ise tarayıcıda saklanır. Tarayıcı verisi silinirse bunlar da silinir. Ürün havuzunu yedekleme düğmesiyle dışa aktarabilirsiniz.
+Site durağandır; hesap tarayıcıda yapılır, sunucuya form verisi gönderilmez. KEMT taslağı ve Vergi Masası kalemleri yalnız açık sekmede; ürün havuzu, takip listesi, Kararlarım, tema, animasyon tercihi ve oyun sonuçları ise tarayıcıda saklanır. Tarayıcı verisi silinirse bunlar da silinir. Ürün havuzunu yedekleme düğmesiyle dışa aktarabilirsiniz.
 
 KEMT çıktısına yazılan kişi bilgileri kaydedilmez. Diğer alanlara gerçek yolcu, kimlik, dosya veya kurum içi bilgi girmeyin.
 
