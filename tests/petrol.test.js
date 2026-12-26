@@ -38,11 +38,14 @@ test('Kanunun yayımından önceki tarihte bölüm çıkmaz', () => {
 test('Sonuçlar: KDV ve ÖTV yalnız aramada istisna, çelişen ve sessiz kalan yükümlülük muaf yazılmaz', () => {
   const s = Object.fromEntries(SATIRLAR.map(x => [x.id, x]));
   for (const id of ['gv', 'igv', 'damga']) assert.deepEqual([s[id].arama, s[id].uretim], ['alinmaz', 'alinmaz'], id);
-  assert.deepEqual([s.kdv.arama, s.kdv.uretim, s.otv.arama, s.otv.uretim], ['alinmaz', 'odenir', 'alinmaz', 'istisnayok']);
+  assert.deepEqual([s.kdv.arama, s.kdv.uretim, s.otv.arama, s.otv.uretim], ['alinmaz', 'istisnayok', 'alinmaz', 'istisnayok']);
   for (const id of ['damping', 'emy', 'kkdf']) assert.deepEqual([s[id].arama, s[id].uretim], ['belirsiz', 'belirsiz'], id);
   for (const id of ['damping', 'emy']) assert.deepEqual(s[id].gorusler.map(g => g[0]), ['Gümrük idaresi', 'Danıştay'], id);
   assert.deepEqual(s.otv.yalniz, ['870520']);
-  assert.match(s.kkdf.gorusler[0][1], /kapsamaz/); assert.match(s.damping.gorusler[1][1], /araması ithalatında/); assert.match(s.emy.gorusler[1][1], /kaldırılan/);
+  assert.match(s.kkdf.gorusler[0][1], /kapsamaz/); assert.match(s.emy.metin, /2018\/11973.*10435 sayılı Kararla kaldırıldı/);
+  // Dava görüşü genel kural gibi yazılmaz: idarenin sözü savunma, sonuç yalnız o davanın
+  for (const id of ['damping', 'emy']) { assert.match(s[id].metin, /petrol araması ithalatı davasındandır.*taşınamaz/); assert.match(s[id].gorusler[0][1], /^Bu davada.*savundu\.$/); }
+  assert.doesNotMatch(JSON.stringify(SATIRLAR), /Ödenir|ABD menşeli eşya/);
 });
 
 test('İlave gümrük vergisinin muafiyet hükmü 11.07.2026’dan önceki işleme yürütülmez', () => {
@@ -62,6 +65,7 @@ test('Her dayanak resmî kaynağa bağlı', () => {
   for (const [id, k] of Object.entries(KAYNAKLAR)) {
     assert.match(new URL(k.url).hostname, /(^|\.)(mevzuat\.gov\.tr|gib\.gov\.tr|resmigazete\.gov\.tr|ticaret\.gov\.tr|danistay\.gov\.tr)$/, id);
   }
+  for (const id of ['damping', 'emy']) assert.match(KAYNAKLAR[id].url, /\/karar\/\d+\?aranacakKelimeler=/, id); // ana sayfa değil, kararın kendisi
   for (const s of SATIRLAR) assert.ok(s.dayanak.length, s.id);
 });
 

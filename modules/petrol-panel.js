@@ -2,7 +2,7 @@
 import { petrolBul } from './petrol.js';
 
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
-const ETIKET = { alinmaz: 'Şartla alınmaz', odenir: 'Ödenir', istisnayok: 'İstisna yok', belirsiz: 'Doğrulanmadı' };
+const ETIKET = { alinmaz: 'Şartla alınmaz', istisnayok: 'İstisna yok', belirsiz: 'Doğrulanmadı' };
 let acilacak = '';
 /** Aramada konudan gelindiyse bu kodun (ya da altı hanenin) bölümü açık çizilir ve ekrana getirilir. */
 export const petrolAc = kod => { acilacak = kod; };
@@ -43,7 +43,7 @@ function doldur(kap, x, tarih, { SATIRLAR, SARTLAR, KAYNAKLAR, satirGunde }) {
 export function petrolPanel(gtip, tarih, { acik = false } = {}) {
   const x = petrolBul(gtip, tarih); if (!x) return null;
   const d = el('details', '', 'kul-panel ptr-panel'), ozet = el('summary');
-  const yazi = el('span', 'Petrol araması veya üretimi için mi? '); yazi.append(el('small', 'PETR1, PETR2')); ozet.append(yazi); d.append(ozet);
+  const yazi = el('span', 'Petrol araması veya üretimi için mi? '); yazi.append(el('small', 'PETR kodları')); ozet.append(yazi); d.append(ozet);
   const ac = async () => {
     if (!d.open || d.dataset.dolu) return; d.dataset.dolu = '1';
     const k = el('div', '', 'kul-ic'); d.append(k);

@@ -1,4 +1,4 @@
-// Petrol muafiyeti (PETR1 arama, PETR2 üretim) bölümü hangi GTİP’te görünür ve nasıl aranır.
+// Petrol muafiyeti bölümü hangi GTİP’te görünür ve nasıl aranır.
 // Resmî bir GTİP listesi yok: Kanun ve Yönetmelik kod saymıyor, muafiyet MAPEG’in o eşya için verdiği izne bağlı.
 // Buraya yalnız cetvel metni, cetvelin İzahnamesi ya da vergi kanunu petrol arama, sondaj veya üretimini açıkça anan kodlar girer.
 // Bu bir keşif listesidir, muafiyet listesi değildir: tam olduğu söylenemez ve buradaki kodların çoğu petrol dışı işte de kullanılır.

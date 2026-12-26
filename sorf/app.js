@@ -164,7 +164,7 @@ function ciz() {
   if (durum.sayfa * SAYFA >= s.length) durum.sayfa = 0;
   const yer = durum.kapsam === 'fasil' ? 'Fasıl ' + durum.fasil + ' (' + (fasilAdi(durum.fasil) ?? '') + ')' : 'Tüm cetvel';
   $('durum').textContent = yer + ': ' + toplam.toLocaleString('tr-TR') + ' GTİP' + (s.length !== toplam ? ', süzgece uyan ' + s.length.toLocaleString('tr-TR') : '') + '.' + (secim().kul && s.length ? ' Satırı aç: izin, asgari kıymet ve başvuru yolu “Kullanılmış eşya” altında.' : '') +
-    ({ konu: s.length ? ' Satırı aç: petrol muafiyeti PETR1 ve PETR2 için ayrı yazıyor.' : '', ipucu: ' Petrol arama ve üretimindeki muafiyet için PETR1 yaz.' }[secim().petrol] ?? '');
+    ({ konu: s.length ? ' Satırı aç: petrol muafiyeti arama ve üretim için ayrı yazıyor.' : '', ipucu: ' Petrol arama ve üretimindeki muafiyet için PETR1 yaz.' }[secim().petrol] ?? '');
   sayfala($('sayfa-ust'), s.length); sayfala($('sayfa-alt'), s.length);
   // Süzgeç gecikmeyle yeniden çizer; bu arada açılan satır kapanmasın.
   const liste = $('liste'), acik = new Set([...liste.querySelectorAll('.sorf-satir[open]')].map(d => d.dataset.gtip)); liste.replaceChildren();

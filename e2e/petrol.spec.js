@@ -11,14 +11,14 @@ for (const tema of ['light', 'dark']) test('Araştırma: ilgili kodda kapalı sa
   await page.goto('/kart/?gtip=843049000000');
   const p = page.locator('.ptr-panel');
   await expect(p).toHaveCount(1); await expect(p).not.toHaveAttribute('open');
-  await expect(p.locator('summary')).toHaveText('Petrol araması veya üretimi için mi? PETR1, PETR2');
+  await expect(p.locator('summary')).toHaveText('Petrol araması veya üretimi için mi? PETR kodları');
   expect((await p.boundingBox()).height).toBeLessThan(90);
   await p.locator('summary').click();
   const s = id => p.locator(`[data-vergi=${id}] .ptr-bas`);
   await expect(s('gv')).toHaveText('Gümrük vergisiArama ve üretim Şartla alınmaz');
-  await expect(s('kdv')).toHaveText('KDVArama Şartla alınmazÜretim Ödenir');
+  await expect(s('kdv')).toHaveText('KDVArama Şartla alınmazÜretim İstisna yok');
   for (const id of ['damping', 'emy', 'kkdf']) await expect(s(id)).toContainText('Doğrulanmadı');
-  await expect(p.locator('[data-vergi=damping]')).toContainText('Gümrük idaresi: Ödenir');
+  await expect(p.locator('[data-vergi=damping]')).toContainText('Gümrük idaresi: Bu davada');
   await expect(p.locator('[data-vergi=otv]')).toHaveCount(0);
   await expect(p).toContainText('Muafiyet koda değil, MAPEG’in o eşya için verdiği izne ve şartlara bağlıdır.');
   for (const ad of ['Şartlar ve belge', 'Neden bu kodda görünüyor?']) await p.locator('summary', { hasText: ad }).click();
@@ -69,6 +69,6 @@ test('GTİP Sörfü: PETR2 yalnız ilgili 26 kodu getirir, satır ilgisiz kodda 
   await expect(page.locator('#durum')).toContainText('Tüm cetvel: 26 GTİP', { timeout: 30000 });
   const satir = page.locator('.sorf-satir[data-gtip="730520000000"]'); await satir.locator('> summary').click();
   await expect(satir.locator('.ptr-panel')).toHaveAttribute('open', '');
-  await expect(satir.locator('[data-vergi=kdv]')).toContainText('Üretim Ödenir');
+  await expect(satir.locator('[data-vergi=kdv]')).toContainText('Üretim İstisna yok');
   expect(await sigar(page)).toBe(true); expect(hatalar).toEqual([]);
 });
