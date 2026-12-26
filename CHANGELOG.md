@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Geçiş ve açılış sahnesinin testleri kararlı
+
+- Bölüm geçişi ve açılış sahnesinin tarayıcı testleri, test makinesi yavaşladığında ara sıra düşüyordu: site yavaş cihazda sahneyi atlıyor ya da erken bitiriyor. Testler artık sahne hazırlanırken sayfanın saatini durduruyor; açılış testi, sahnenin dokunulduğu için kapandığını da denetliyor.
+- Site değişmedi.
+
 ## 26.12.2026: Akademi hızlı açılıyor
 
 - Akademi açılırken 258 dersin tamamı değil, küçük bir ders listesi iniyor; ders, soru ya da kart, açıldığında geliyor. Yavaş bağlantıda sayfa artık bütün dersleri beklemiyor. Ana ekranın ve kart listesinin çizimi de hızlandı.
