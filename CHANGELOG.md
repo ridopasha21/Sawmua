@@ -7,6 +7,11 @@
 - Sahne çok daha hafif çiziliyor, yavaş telefonda takılması azaldı. Hazırlığı açılan sayfayı kilitlemiyor.
 - Vergi, önlem ve hesap değişmedi.
 
+## 26.12.2026: KEMT'te GTİP başlığına tıklanınca kodlar açılıyor
+
+- KEMT'te GTİP yazarken çıkan listede koyu başlığa (ör. 8517.13) tıklanınca liste kapanıyor, alana bir şey yazılmıyordu. Artık yalnız o başlığın altındaki 12 haneli kodlar listeleniyor; seçilen kod alana yazılıyor.
+- Başlığın altında birden çok kod olduğu için kod kendiliğinden seçilmez. Tarife verisi, vergi ve hesap değişmedi.
+
 ## 26.12.2026: Petrol arama ve üretiminde muafiyet
 
 - Araştırma ve GTİP Sörfü'nde, petrol sondajı ve üretimiyle ilgili 26 GTİP'te kapalı bir satır var: “Petrol araması veya üretimi için mi?”. Açılınca başta arama ile üretimin vergi farkı, altında her verginin sonucu, şartı ve dayanağı yazar. Diğer kodlarda hiçbir şey eklenmez.
