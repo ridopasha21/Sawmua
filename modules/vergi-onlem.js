@@ -3,7 +3,7 @@
 // KEMT bu modülü kullanmaz; KEMT'in vergi düzeni ayrıdır.
 import { SON_DONEM } from './donem.js';
 import { gtipTaxes } from './gtip-tax.js';
-import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
+import { donemUyarilari, emyDipnotlari, tabloOrani, uyariMetni } from './gumruk-tablosu.js';
 import { atifliMetin } from './madde-metni.js';
 import { kosulluUyarilar, ulkeBul } from './mense.js';
 import { tpsaYukle, dampingSatiri, korunmaSatiri } from './tpsa.js';
@@ -13,7 +13,7 @@ import { ugdYukle, ugdSatiri } from './urun-guvenligi.js';
 import { kullanilmisYukle, kullanilmisSatiri } from './kullanilmis.js';
 import { kullanilmisArandi, kullanilmisPanel } from './kullanilmis-panel.js';
 import { izinYukle, izinSatiri } from './ithalat-izin.js';
-import { donemeGore } from './liste-donemi.js';
+import { donemeGore, guncelListe } from './liste-donemi.js';
 import { btbIndexYukle, btbKod, btbSatiri } from './btb.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
 import { gozetimSatirlari } from './gozetim-gorunum.js';
@@ -77,9 +77,13 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
   const dipKaydi = gv?.footnotes ? gv : tabloOrani('GV', d, tarih);
   const dip = emyDipnotlari(dipKaydi?.footnotes);
   const dipListe = [...dip.diger.map(n => 'Dipnot ' + n.no + ': ' + n.metin), ...dip.ulkeye.map(n => 'Yalnız belirli ülkeler, dipnot ' + n.no + ': ' + n.metin)];
+  // Geçmiş yılda tabloda oranı olmayan ya da menşeye bağlı yükümlülükler (gumruk-tablosu.js donemUyarilari)
+  const uyarilar = donemUyarilari(d, tarih, ulke?.ad), kesinUyari = uyarilar.filter(u => !u.menseBos);
+  dipListe.push(...uyarilar.map(uyariMetni));
   const satirlar = [
     { bolum: 'vergi', id: 'emy', ad: 'Ek Mali Yükümlülük',
-      ...(emy ? { durum: 'var', metin: '%' + emy.replace('.', ',') + ' (Diğer Ülkeler), gümrük vergisine ek olarak alınır.' }
+      ...(kesinUyari.length && !emy ? { durum: 'bilgi', metin: 'Bu tarihte ek mali yükümlülük ayrıca kontrol edilir; açıklama aşağıda.' }
+        : emy ? { durum: 'var', metin: '%' + emy.replace('.', ',') + ' (Diğer Ülkeler), gümrük vergisine ek olarak alınır.' }
         : d.startsWith('0902') && dip.diger.length ? { durum: 'var', metin: 'Çayda ton başına ABD doları olarak alınır (tutar dipnotta); hesap için Özel vergi hesabı sayfasını kullan.' }
         : dip.diger.length ? { durum: 'var', metin: 'Tablonun dipnotuna göre gümrük vergisine ek olarak alınır (tutar dipnotta; parantezdeki ülkeler hariç).' }
           : dip.ulkeye.length ? { durum: 'yok', metin: 'Diğer Ülkeler için yok; yalnız dipnottaki ülkelerden ithalatta alınır.' }
@@ -110,12 +114,12 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
     { bolum: 'onlem', id: 'nihai', ad: 'Nihai kullanım (VI ve VII sayılı listeler)',
       ...donemeGore(kos === null ? { durum: 'bilgi', metin: 'Liste yüklenemedi.' } : nihai.length ? { durum: 'var', metin: kosMetin(nihai) + ' · Nihai kullanım koşuluna bağlıdır.' } : { durum: 'yok', metin: 'Bu GTİP için nihai kullanım satırı yok.' }, kosullu, tarih) },
     { bolum: 'onlem', id: 'damping', ad: 'Damping ve telafi edici vergi',
-      ...(tpsa ? dampingSatiri(tpsa, d, tarih, ulke) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.damping }) },
+      ...(tpsa ? guncelListe(dampingSatiri(tpsa, d, tarih, ulke), tarih) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.damping }) },
     { bolum: 'onlem', id: 'korunma', ad: 'Korunma önlemi (ek gümrük vergisi)',
-      ...(tpsa ? korunmaSatiri(tpsa, d, tarih, ulke) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.korunma }) },
-    { bolum: 'onlem', id: 'ihtisas', ad: 'İhtisas gümrüğü', ...ihtisasSatiri(d, ihtisas) },
+      ...(tpsa ? guncelListe(korunmaSatiri(tpsa, d, tarih, ulke), tarih) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.korunma }) },
+    { bolum: 'onlem', id: 'ihtisas', ad: 'İhtisas gümrüğü', ...guncelListe(ihtisasSatiri(d, ihtisas), tarih) },
     { bolum: 'onlem', id: 'denetim', ad: 'Ürün güvenliği ve denetimi', ...(ugd === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.denetim } : donemeGore(ugdSatiri(ugd, d, tarih), ugd, tarih)) },
-    { bolum: 'onlem', id: 'kota', ad: 'Tarife kontenjanı ve kota', ...(kontenjan === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kota } : kontenjanSatiri(kontenjan, d, ulke, tarih)) },
+    { bolum: 'onlem', id: 'kota', ad: 'Tarife kontenjanı ve kota', ...(kontenjan === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kota } : guncelListe(kontenjanSatiri(kontenjan, d, ulke, tarih), tarih)) },
     { bolum: 'onlem', id: 'izin', ad: 'İthalatı izne tabi eşya', ...(izin === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.izin } : donemeGore(izinSatiri(izin, d), izin, tarih)) },
     { bolum: 'onlem', id: 'kullanilmis', ad: 'Kullanılmış veya yenileştirilmiş eşya', ...(kullanilmis === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kullanilmis } : donemeGore(kullanilmisSatiri(kullanilmis, d), kullanilmis, tarih)) },
     ...(btb === undefined ? [] : [{ bolum: 'onlem', id: 'btb', ad: 'Bağlayıcı Tarife Bilgisi', ...btbSatiri(btb, d, tarih, btbKayitlari) }]),

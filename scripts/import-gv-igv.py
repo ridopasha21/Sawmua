@@ -139,6 +139,19 @@ def pack(rows):
     return ';'.join(f'{g}|{v}|{s}|{i}|{".".join(f)}' + (f'|{e}' if e else '') for g, (v, s, i, f, *rest) in sorted(rows.items()) for e in [rest[0] if rest else ''])
 
 
+def siki_pack(rows):
+    """Eski yıllar için sıkı biçim (modules/gumruk-tablosu.js, parse): değişmeyen baş haneler, kaynak ve ardışık satır yazılmaz."""
+    out, kod, src, sat = [], '', None, None
+    for g, (v, s, i, f, *rest) in sorted(rows.items()):
+        n = 0
+        while n < 10 and kod[:n + 2] == g[:n + 2]:
+            n += 2
+        e = rest[0] if rest else ''
+        out.append(f"{g[n:]}|{v}|{'' if s == src else s}|{'' if sat is not None and i == sat + 1 else i}|{'.'.join(f)}" + (f'|{e}' if e else ''))
+        kod, src, sat = g, s, i
+    return ';'.join(out)
+
+
 def donemleri_yaz():
     yillar = sorted(m[1] for p in DATA.glob('gumruk-*.js') if (m := re.fullmatch(r'gumruk-(20\d{2})\.js', p.name)))
     (DATA / 'gumruk-donemleri.js').write_text(
@@ -156,7 +169,10 @@ def main():
     # Karar sayısı ve adres her yıl değişir; öntanımlı değer yok, yanlış yıla eski dayanak yazılmasın.
     ap.add_argument('--karar-gv', required=True, type=int); ap.add_argument('--karar-igv', required=True, type=int)
     ap.add_argument('--url-gv', required=True); ap.add_argument('--url-igv', required=True)
+    ap.add_argument('--siki', action='store_true', help='eski yıl: dosyayı sıkı biçimde yaz')
+    ap.add_argument('--resmi-zip', nargs=2, metavar=('REJIM', 'IGV'), help='düzleştirilmiş ZIP kullanılıyorsa adı ve özeti yazılacak resmî dosyalar')
     a = ap.parse_args()
+    resmi_gv, resmi_igv = a.resmi_zip or (a.zip3350, a.zip3351)
     yil = a.bitis[:4]
     if any(t[:4] != yil for t in (a.baslangic_gv, a.baslangic_igv)):
         ap.error('Başlangıç ve bitiş aynı yılda olmalı.')
@@ -169,18 +185,20 @@ def main():
     igv, igv_notes, igv_src = collect(a.zip3351, igv_lists, 'İGV', log)
     meta = {
         'uretildi': a.kontrol, 'kontrol': a.kontrol,
-        'gv': {'karar': f'{a.karar_gv} sayılı Karar', 'dosya': Path(a.zip3350).name, 'sha256': sha256(a.zip3350),
+        'gv': {'karar': f'{a.karar_gv} sayılı Karar', 'dosya': Path(resmi_gv).name, 'sha256': sha256(resmi_gv),
                'url': a.url_gv,
                'baslangic': a.baslangic_gv, 'bitis': a.bitis, 'kaynaklar': gv_src, 'dipnotlar': gv_notes},
-        'igv': {'karar': f'{a.karar_igv} sayılı Karar', 'dosya': Path(a.zip3351).name, 'sha256': sha256(a.zip3351),
+        'igv': {'karar': f'{a.karar_igv} sayılı Karar', 'dosya': Path(resmi_igv).name, 'sha256': sha256(resmi_igv),
                 'url': a.url_igv,
                 'baslangic': a.baslangic_igv, 'bitis': a.bitis, 'kaynaklar': igv_src, 'dipnotlar': igv_notes},
     }
+    paketle = siki_pack if a.siki else pack
     body = ('// ÜRETİLMİŞ DOSYA — elle düzenlemeyin. Kaynak: scripts/import-gv-igv.py\n'
             f'// Resmî {a.karar_gv}/{a.karar_igv} konsolide tabloları, “Diğer Ülkeler” sütunu. Otomatik kullanım penceresi hukuki tarih değildir.\n'
             f'export const META = Object.freeze({json.dumps(meta, ensure_ascii=False)});\n'
-            f'export const GV = {json.dumps(pack(gv))};\n'
-            f'export const IGV = {json.dumps(pack(igv))};\n')
+            + ('export const SIKI = true;\n' if a.siki else '') +
+            f'export const GV = {json.dumps(paketle(gv))};\n'
+            f'export const IGV = {json.dumps(paketle(igv))};\n')
     OUT.write_text(body, encoding='utf-8')
     donemleri_yaz()
     print(f'GV {len(gv)} GTİP · İGV {len(igv)} GTİP → {OUT.name} ({OUT.stat().st_size // 1024} KB)')

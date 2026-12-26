@@ -48,6 +48,24 @@
 - Sonuçlar anlaşmaların menşe yönetmeliklerinden, GK m.194'ten, DİR Tebliği m.33'ten ve Ticaret Bakanlığının 27.3.2026 tarihli yazısından çıkarıldı. Resmî dayanağı yetmeyen ülke, belge ve tarihte kesin sonuç yerine “Doğrulanmadı” yazar; tarih girilmeden sonuç verilmez. Yükümlülüğün hiç doğmaması ile ödenecek tutarın 0 çıkması ayrı sonuçtur; kümülasyon işlem tarihine göre değerlendirilir.
 - Muayene Kontrol'deki TEV hesabı ile bu sekme birbirine bağlandı. Tutar hesabı değişmedi.
 
+## 26.12.2026: Ülkeye özel vergi dipnotları (2025 ve 2026)
+
+- Menşe seçilince, kararda yalnız o ülke ya da ülke grubu için yazılmış GV ve EMY dipnotu da uygulanır (Mısır, Şili, İran, Pakistan, Kuzey Makedonya, En Az Gelişmiş Ülkeler gibi). Önceden dipnot dikkate alınmıyor, çoğu kodda vergi yüksek çıkıyordu.
+- “DÜ sütunundaki gümrük vergileri uygulanır” dipnotu olan 30 kodda (tütün mamulleri gibi) EFTA ülkeleri ve Faroe Adaları için önceden %0 çıkıyordu; artık Diğer Ülkeler oranı gelir.
+- Yalnız bir ürüne verilen indirim oranı değiştirmez, metni gösterilir. Ton başına dolar olarak yazılan ülkeye özel EMY elle istenir.
+- GV ile ek mali yükümlülük (EMY) artık her zaman aynı rejimden alınır. Birleşik Arap Emirlikleri menşeli 265 balık ve su ürünü kodunda GV Emirlikler, EMY TPS-OIC sütunundan geliyor, vergi eksik çıkıyordu (0301.91.90.00.11: %15 + %0 yerine %15 + %3,5).
+- Ülke birden çok indirimli rejime giriyorsa (Birleşik Arap Emirlikleri, Malezya, Pakistan, İran gibi) Vergi Masası oranlarıyla birlikte rejimleri gösterir ve seçilmesini bekler; seçim yapılmadan hesap tamamlanmış sayılmaz. Araştırma kartında toplamı en düşük olan yazar, öbürleri yanında gösterilir. Belge uyarısı yalnız EMY düştüğünde de çıkar.
+- GV'si elle girilen kodda (1905.31.91 gibi) İGV artık seçilen ülkenin oranıyla gelir; Diğer Ülkeler oranına dönmez.
+- İGV'de “%0 olarak uygulanır” diye yazılan ülke dipnotları da okunur (19.05, 21.02 gibi).
+
+## 26.12.2026: 2025'in vergi oranları
+
+- 1 Şubat – 31 Aralık 2025 tarihli işlemlerde GV, İGV, EMY, ÖTV ve KDV kendiliğinden dolar; ülke sütunları da o günün oranlarıyla gelir. Kaynak: Ticaret Bakanlığının 2025 Excel'leri (9391 ve 9392 sayılı kararlar), yıl içindeki sekiz karar ve GİB'in 2025 listeleri.
+- Ocak 2025 elle kalır: iki kararın geçici m.1'i o ay artan vergilerde 2024'ün oranını uygular; 2024 işlenmedi.
+- 2018/11973 sayılı Karar'daki ABD menşeli eşya listesi ile otomobillerdeki menşeye ya da tarihe bağlı ek mali yükümlülükler hesapta sıfır sayılmaz; açıklaması gösterilir, tutar elle girilir.
+- Damping, korunma, kontenjan, ihtisas ve gözetim listelerinin yalnız güncel hâli var; 2025 tarihinde bu satırlar “var” ya da “yok” demez, kontrol ister.
+- Ülkeye göre İGV'de yıl içinde değişen satırların dipnot metni artık görünür. Kültür kesintisi, 3 Ocak 2026'dan önce de listede hiç geçmeyen pozisyonlarda 0 yazar.
+
 ## 26.12.2026: Kullanılmış eşya satırı yalnız ilgili kodlarda
 
 - Araştırma ve GTİP Sörfü’nde Ek-1 listesi dışındaki kodlarda tek cümle kaldı; canlı hayvan ve bitki, gıda, içki, yem ve tütün fasıllarında satır görünmüyor. Bu bir gösterim tercihidir; kullanılmış eşya her fasılda izne tabidir.
