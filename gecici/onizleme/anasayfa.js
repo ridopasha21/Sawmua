@@ -58,7 +58,7 @@ new IntersectionObserver(([g]) => { if (g.isIntersecting && !gorunur && oynuyor)
 // “Muayene yapıyorum” satırı aşağıdaki Muayene başlığını açar ve ona götürür. Betik çalışmazsa bağlantı yine başlığa iner.
 const muayene = document.getElementById('muayene');
 const muayeneAc = () => { muayene.parentElement.open = true; muayene.scrollIntoView({ block: 'start', behavior: animasyonAcik() ? 'smooth' : 'auto' }); muayene.focus({ preventScroll: true }); };
-document.querySelector('.basla-liste a[href="#muayene"]')?.addEventListener('click', e => { e.preventDefault(); muayeneAc(); });
+document.querySelector('.basla-liste a[href="#muayene"]').addEventListener('click', e => { e.preventDefault(); muayeneAc(); });
 if (location.hash === '#muayene') muayeneAc();
 
 // Açılış sahnesi: siteye ilk girişte oynar (karar: index.html başındaki betik), dokununca sayfaya dönüşür.

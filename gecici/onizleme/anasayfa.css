@@ -1,7 +1,7 @@
 /* Ana sayfa */
 .home-section{display:grid;gap:14px;margin-block:16px}.home-section .tool-card{min-height:0}
 /* Ne yapmak istiyorsun? Kutu değil satır: kartların önüne geçmez. */
-.hero:has(.animasyon-tusu)>.muted{flex-basis:100%}
+.hero:has(.animasyon-tusu)>.muted{flex-basis:100%;max-width:none}
 .basla{margin-top:0}
 .basla-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 22px}
 .basla-liste a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;height:100%;padding:6px 2px;border-bottom:1px solid var(--line);color:var(--fg);font-weight:600;line-height:1.3;text-decoration:none}
