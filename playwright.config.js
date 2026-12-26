@@ -4,7 +4,7 @@ const baseURL = 'http://127.0.0.1:4173';
 const executablePath = process.env.CHROMIUM_EXECUTABLE;
 
 export default defineConfig({
-  testDir: './e2e', testMatch: /olcum/, // GEÇİCİ
+  testDir: './e2e',
   use: {
     baseURL,
     browserName: 'chromium',
