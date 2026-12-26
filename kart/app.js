@@ -571,7 +571,11 @@ const grupBasligi = (ad, sayi) => el('li', ad + (sayi ? ' · ' + sayi : ''), 'on
 const butunMevzuat = q => { const li = el('li', '', 'oneri-mevzuat'); li.append(Object.assign(el('a', `Bütün mevzuatta ara: “${q.trim()}”`), { href: '../mevzuat/?q=' + encodeURIComponent(q.trim().slice(0, 100)) })); return li; };
 function mevzuatSatiri(h, q) {
   const li = el('li', '', 'oneri-mevzuat'), tur = { belge: 'Belge', madde: 'Madde', metin: 'Metin', rehber: 'Rehber', adim: 'Rehber adımı' }[h.tur];
-  if (h.tur === 'rehber' || h.tur === 'adim') {
+  if ((h.tur === 'rehber' || h.tur === 'adim') && h.rehber.sayfa) {
+    // Kendi sayfası olan rehber doğrudan o sayfada açılır.
+    const a = Object.assign(el('a'), { href: h.rehber.sayfa });
+    a.append(el('span', tur, 'oneri-tur'), ' ', h.rehber.baslik, el('small', h.tur === 'adim' ? h.adim.metin : h.rehber.ozet)); li.append(a);
+  } else if (h.tur === 'rehber' || h.tur === 'adim') {
     const b = el('button'); b.type = 'button';
     b.append(el('span', tur, 'oneri-tur'), ' ', h.rehber.baslik, el('small', h.tur === 'adim' ? h.adim.metin : h.rehber.ozet));
     b.addEventListener('click', () => { $('oneriler').hidden = true; const d = $('rehber-' + h.rehber.id); d.open = true; d.scrollIntoView({ block: 'start' }); });
@@ -665,6 +669,7 @@ $('rehberler').replaceChildren(...REHBERLER.map(r => {
     }
     li.append(refs); ol.append(li);
   }
+  if (r.sayfa) { const p = el('p'); p.append(Object.assign(el('a', 'Adım adım ekranı aç →'), { href: r.sayfa })); box.append(p); }
   box.append(ol, el('small', 'Son kontrol: ' + trT(r.kontrol), 'muted'));
   return box;
 }));

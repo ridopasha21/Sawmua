@@ -7,7 +7,9 @@ export const kullanilmisYukle = (url = new URL('../data/gumruk/kullanilmis.json'
   soz ??= fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { soz = null; throw e; });
 
 const rakam = g => String(g ?? '').replace(/\D/g, '');
-const KAYNAK = { ad: 'İthalat: 2026/9 · Kullanılmış veya yenileştirilmiş eşya (Ek-1)', url: 'https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M3-14.pdf' };
+// Tebliğin sayısı ve adresi listenin kendi künyesinden okunur; yeni yılın listesi gelince kendiliğinden değişir.
+const kaynakYaz = m => ({ ad: (/\((İthalat: [^)]+)\)/.exec(m?.teblig ?? '')?.[1] ?? 'İthalat tebliği') + ' · Kullanılmış veya yenileştirilmiş eşya (Ek-1)', url: m?.url ?? 'https://ticaret.gov.tr/ithalat/kullanilmis-veya-yenilestirilmis-esya-ithalati' });
+const SAYFA = new URL('../kullanilmis/', import.meta.url).href;
 
 export function kullanilmisBul(veri, gtip) {
   const d = rakam(gtip);
@@ -24,10 +26,10 @@ export function kullanilmisBul(veri, gtip) {
 }
 
 export function kullanilmisSatiri(veri, gtip) {
-  const kaynak = KAYNAK;
+  const kaynak = kaynakYaz(veri?.meta), sayfa = { ad: 'İzni, asgari kıymeti ve başvuruyu adım adım gör', url: SAYFA + '?gtip=' + rakam(gtip) };
   if (!veri) return { durum: 'bilgi', kaynak, metin: 'Kullanılmış eşya listesi yüklenemedi. Kullanılmış veya yenileştirilmiş eşyanın ithalatı her durumda izne tabidir; listeyi tebliğden kontrol et.' };
   const x = kullanilmisBul(veri, gtip);
-  if (!x) return { durum: 'bilgi', kaynak,
+  if (!x) return { durum: 'bilgi', kaynak, sayfa,
     metin: 'Bu GTİP Ek-1 listesinde (' + veri.satirlar.length + ' satır) yok. Eşya kullanılmış veya yenileştirilmiş ise ithalatı yine izne tabidir: beyannamede “0962-TPS-İzin Belgesi (Kullanılmış Eşya-Liste Dışı)” aranır.' };
   const liste = [];
   if (x.grup1) liste.push('Grup 1 (belirli eşya): ' + (x.yas ? 'eşya yaşı en çok ' + x.yas + ' yıl; ' : '') +
@@ -39,7 +41,7 @@ export function kullanilmisSatiri(veri, gtip) {
     (x.grup1 ? ' Değilse Grup 1 şartları uygulanır.' : ' Değilse 0970 düzenlenmez; liste dışı (0962) işlem görür.'));
   for (const d of x.dipnot) if (veri.dipnotlar[d]) liste.push('Dipnot (' + d + '): ' + veri.dipnotlar[d]);
   liste.push('Kaynak: Ek-1, Resmî Gazete PDF sayfa ' + x.sayfa + '.');
-  return { durum: 'var', kaynak, liste,
+  return { durum: 'var', kaynak, sayfa, liste,
     metin: 'Kullanılmış veya yenileştirilmiş ise ithalatı izne tabidir. ' + (x.eski
       ? 'Ek-1 listesinde bu kodun bölündüğü eski kod (' + x.eski.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5') + ', 11507 sayılı Kararla 11.07.2026’da bölündü) var; liste eski kodla yazılmış. '
       : 'Bu GTİP Ek-1 listesinde. ') + 'Beyannamede “0970-TPS-İzin Belgesi (Kullanılmış Eşya-Liste)” aranır. İzin belgesi 6 ay geçerlidir.' };

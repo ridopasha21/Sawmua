@@ -161,6 +161,7 @@ function satirCiz(s) {
   bas.append(el('strong', s.ad), el('span', s.donemDisi ? 'Kontrol et' : s.oran ? '%' + s.oran.replace('.', ',') + ' · vadeli ithalatta' : DURUMLAR[s.durum], 'onlem-durum'));
   const m = el('p', '', 'onlem-metin'); m.append(atifliMetin(s.metin)); li.append(bas, m);
   if (s.liste?.length) { const ul = el('ul', '', 'onlem-alt'); for (const x of s.liste) ul.append(el('li', x)); li.append(ul); }
+  if (s.sayfa) { const p = el('p', '', 'onlem-metin'); p.append(Object.assign(el('a', s.sayfa.ad + ' →'), { href: s.sayfa.url })); li.append(p); }
   if (s.kaynak?.url) {
     const a = Object.assign(el('a', s.kaynak.ad), { href: s.kaynak.url, target: '_blank', rel: 'noopener noreferrer' });
     const k = el('p', '', 'kaynak'); k.append(a); li.append(k);
