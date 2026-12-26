@@ -3,7 +3,8 @@ import * as A from '../modules/akademi.js';
 import { bag, cozum, cubuk, disBag, dugme, el, etiketCipi, getir, gorselCiz, kaynakBaglari, kutu, liste, maddeKutusu, siklar, soruBasi, tablo, tarihTr } from './bilesen.js';
 
 const ekran = document.getElementById('ekran'), uyari = document.getElementById('kayit-uyari');
-const bugun = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+// Biçimlendirici bir kez kurulur: her kart için yeniden kurmak ana ekranı yarım saniye bekletiyordu.
+const gunBicimi = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }), bugun = () => gunBicimi.format(new Date());
 const tohum = () => Date.now() % 2147483647;
 let D, d = A.durumOku(), kapat = null, kayitVar = true;
 const kaydet = () => { const s = A.seri(d, bugun()); if (s > (d.enSeri ?? 0)) d.enSeri = s; kayitVar = A.durumYaz(d); uyari.hidden = kayitVar; };
@@ -38,8 +39,8 @@ const sorulabilir = () => { const g = new Set(d.gizli); return D.sorular.filter(
 const konuSorulari = k => sorulabilir().filter(s => A.konuAnahtari(s) === k);
 const konuAdi = k => { const x = D.konu.get(k); return x ? x.ders.kisa + ' · ' + x.ad : k; };
 const dersAdi = i => D.dersler.find(x => x.id === i)?.ad ?? i;
-const vadeliKart = () => D.kartlar.filter(k => d.kart[k.id]?.g <= bugun());
-const vadeliSoru = () => sorulabilir().filter(s => d.soru[s.id]?.g <= bugun());
+const vadeliKart = () => { const g = bugun(); return D.kartlar.filter(k => d.kart[k.id]?.g <= g); };
+const vadeliSoru = () => { const g = bugun(); return sorulabilir().filter(s => d.soru[s.id]?.g <= g); };
 const ilanSec = () => { const [i, k] = d.kadro.split('/'), ilan = D.kadrolar.ilanlar.find(x => x.id === i); return ilan ? { ilan, kadro: ilan.kadrolar.find(x => x.id === k) } : { ilan: D.kadrolar.ilanlar[0], kadro: null }; };
 /** Seçilen kadronun hazır dersleri ve payları: ortak konular ilandaki ortak oranı, göreve özel dersler kalanı (varsa ağırlığına göre) bölüşür. */
 function sinavDersleri() {
@@ -303,7 +304,7 @@ async function yanlisEkrani(mod) {
 // ---- Hafıza kartları
 function kartEkrani(deste) {
   if (!deste) {
-    const satir = (ad, k, l) => { const v = l.filter(c => d.kart[c.id]?.g <= bugun()).length, y = l.filter(c => !d.kart[c.id]).length, a = bag('', '#/kart/' + k, 'panel ak-bolum'); a.append(el('strong', ad), el('small', l.length + ' kart' + (v ? ` · ${v} tekrar` : '') + (y && y < l.length ? ` · ${y} yeni` : ''))); return a; };
+    const g = bugun(), satir = (ad, k, l) => { const v = l.filter(c => d.kart[c.id]?.g <= g).length, y = l.filter(c => !d.kart[c.id]).length, a = bag('', '#/kart/' + k, 'panel ak-bolum'); a.append(el('strong', ad), el('small', l.length + ' kart' + (v ? ` · ${v} tekrar` : '') + (y && y < l.length ? ` · ${y} yeni` : ''))); return a; };
     return sayfa('Hafıza Kartları', 'Önce cevabı kendin söyle, sonra çevir. Kart; aynı gün, sonra 1, 3, 7, 14 ve 30 gün arayla döner. Zorlandığın kart daha erken gelir.',
       kutu('nav', 'ak-bolumler', satir('Bugünün tekrarı', 'tekrar', D.kartlar), ...Object.entries(A.DESTELER).map(([k, ad]) => satir(ad, k, D.kartlar.filter(c => c.deste === k))), ...D.dersler.map(r => satir(r.kisa + ' kartları', 'ders-' + r.id, D.kartlar.filter(c => c.konu.startsWith(r.id + '-'))))));
   }
