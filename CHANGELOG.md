@@ -6,6 +6,11 @@
 - Asıl metindeki resimlerin ve Fasıl 44’ün sonundaki tropik ağaç adları cetvelinin yerinde not vardır.
 - Yayındaki 71, 72, 73, 84, 85, 90 ve 95. fasıllarda okunurken düşmüş tek “1”, “I” ve “III” işaretleri (sekiz yer) asıl sayfaya bakılarak yerine kondu; yayımlanan bütün sayfalar bu yönden ve atlanmış paragraf için yeniden tarandı.
 - Vergi, önlem ve hesap değişmedi.
+## 26.12.2026: Araştırma kartı eski yılın kodunu tarihine göre açar
+
+- Güncel cetvelde olmayan bir kod, vergiye esas tarihin döneminde varsa kart artık kapanmıyor: tanım o yılın tarife ağacından, vergi ve önlemler o tarihten geliyor. Kartın üstünde kodun hangi yılın cetvelinden gösterildiği yazıyor. Ağaçta tanım yoksa uydurulmuyor, “tanımı arşivde bulunamadı” yazıyor.
+- Kart kapalıyken tarih değişince istenen kod yeniden aranıyor.
+- Test: `e2e/kart-eski-donem.spec.js`.
 
 ## 26.12.2026: Tarife izahnamesi Fasıl 84–97’de
 
