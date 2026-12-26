@@ -1,10 +1,12 @@
 import { test, expect } from './ortak.js';
 
+// Sayfa geçişini tarayıcı kendisi iptal edebilir (yeni sayfanın stili geç geldiyse); geçiş oynamadan sayfa açılır, sitenin hatası değildir.
+const hataTopla = page => { const l = []; page.on('pageerror', e => { if (!/^(Transition was|ViewTransition)/.test(e.message)) l.push(e.message); }); return l; };
 const sahneAcik = page => page.addInitScript(() => { delete window.sahneKapali; });
 
 for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dokununca normal sayfaya döner: ' + tema, async ({ page }) => {
   test.setTimeout(90_000);
-  const hata = []; page.on('pageerror', e => hata.push(e.message)); page.on('console', m => { if (m.type() === 'warning' && /Sahne/.test(m.text())) hata.push(m.text()); });
+  const hata = hataTopla(page); page.on('console', m => { if (m.type() === 'warning' && /Sahne/.test(m.text())) hata.push(m.text()); });
   await page.emulateMedia({ colorScheme: tema });
   await page.setViewportSize({ width: 390, height: 664 });
   await sahneAcik(page);
@@ -29,7 +31,7 @@ for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dok
 });
 
 for (const [bolum, parca] of [['akademi', '.gecis-dunya'], ['kart', '.gecis-tarama']]) test('Bölüme geçerken ' + parca + ' oynar, geri dönünce örtü kalmaz', async ({ page }) => {
-  const hata = []; page.on('pageerror', e => hata.push(e.message));
+  const hata = hataTopla(page);
   await sahneAcik(page);
   await page.goto('/mevzuat/');
   await page.waitForLoadState('networkidle');
