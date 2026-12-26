@@ -8,6 +8,7 @@
 - Bir ülke birden çok menşe rejimine giriyorsa (ör. TPS-OIC ve Malezya anlaşması) biri seçilmiyor; her rejimin tutarı adıyla yazıyor.
 - Tablo artık EMY dahil en düşük toplamdan başlıyor.
 
+
 ## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
 
 - 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
