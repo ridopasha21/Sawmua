@@ -17,6 +17,11 @@
 - Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.
 - Siteye AB oranı alınmadı; vergi, önlem ve hesap değişmedi.
 
+## 26.12.2026: Mevzuat’a üç tasarruflu yazı daha
+
+- Bakanlığın duyurularında yayımlanan, 6736 sayılı Kanun kapsamında gümrük alacaklarının yapılandırılmasına ilişkin üç eski yazı eklendi (27.10.2016, 19.12.2016, 16.02.2017). Biri “Dönemi geçmiş”, ikisi “Doğrulanmadı” görünüyor.
+- Öteki genel müdürlük ve bölge müdürlüğü sitelerinde gümrükle ilgili başka tasarruflu yazı bulunmadı.
+
 ## 26.12.2026: Mevzuat’a dokuz tasarruflu yazı
 
 - Gümrükler Genel Müdürlüğünün kendi sitesindeki duyurularda yayımladığı dokuz yazı eklendi: NCTS Faz 5’e geçiş (altı yazı), Ukrayna plakalı taşıtlara süre uzatımı (23.05.2025 ve 24.12.2026) ve yetkilendirilmiş yükümlülerde karşılıklı tanıma için veri paylaşım onayı. Kitaplıkta 20 tasarruflu yazı oldu.
