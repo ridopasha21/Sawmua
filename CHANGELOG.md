@@ -1,10 +1,11 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Ülke karşılaştırmasında damping ve ödenecek tutar
+## 26.12.2026: Ülke karşılaştırmasında damping ve vergi tutarı
 
 - Araştırma kartındaki “Bütün menşeler” tablosunda damping, telafi edici vergi ve ülkeye özgü korunma önlemi ülkenin satırında görünüyor.
-- CIF kıymet yazılınca her ülke için ödenecek GV, İGV, EMY, ÖTV ve KDV toplamı çıkıyor. Damping CIF yüzdesiyse tutara ve KDV matrahına giriyor, önlemsiz tutar da yanında duruyor; firmaya göre değişiyorsa en az ve en çok yazılıyor.
+- CIF kıymet yazılınca her ülke için GV, İGV, EMY, ÖTV ve KDV toplamı çıkıyor. Damping CIF yüzdesiyse tutara ve KDV matrahına giriyor, “uygulanırsa” ve “uygulanmazsa” diye iki tutar yazıyor; firmaya göre değişiyorsa en az ve en çok yazılıyor.
 - Kilo, ton ya da adet başına olan, kısmen askıdaki veya geçici önlem tutara eklenmiyor, satırda yazıyor. Oranı belli olmayan vergi sıfır sayılmıyor: “Eksik” yazıyor ya da oranı soruluyor.
+- Bir ülke birden çok menşe rejimine giriyorsa (ör. TPS-OIC ve Malezya anlaşması) biri seçilmiyor; her rejimin tutarı adıyla yazıyor.
 - Tablo artık EMY dahil en düşük toplamdan başlıyor.
 
 ## 26.12.2026: ABD menşeli PVC’de damping düzeltildi

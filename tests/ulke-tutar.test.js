@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ortakOnlemNotlari, satirTutari, tutarHazirla, ulkeSatirlari, yuzdeAraligi } from '../modules/ulke-tutar.js';
+import { ortakKorunma, ortakOnlemNotlari, satirTutarlari, tutarHazirla, ulkeSatirlari, yuzdeAraligi } from '../modules/ulke-tutar.js';
 import { ULKELER } from '../modules/mense.js';
 
 const oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url)));
 const gv = oku('ulkeler.json'), igv = oku('igv-ulkeler.json'), tpsa = oku('tpsa.json'), tarih = '2026-12-19';
 function kur(gtip, kiymet = '100000', oranlar = {}, gun = tarih) {
   const v = { gtip, tarih: gun, kiymet, gv, igv, tpsa }, hazir = tutarHazirla(v), satirlar = ulkeSatirlari(v), bul = ad => satirlar.find(s => s.ulkeler.includes(ad));
-  return { hazir, satirlar, bul, tutar: ad => satirTutari(bul(ad), { ...v, oranlar, hazir }) };
+  return { hazir, satirlar, bul, tutarlar: ad => satirTutarlari(bul(ad), { ...v, oranlar, hazir }), tutar: ad => satirTutarlari(bul(ad), { ...v, oranlar, hazir })[0] };
 }
 
 test('damping oranı: yalnız CIF yüzdesi hesaba girer', () => {
@@ -30,7 +30,7 @@ test('tutar elle yapılan hesapla aynı: GV, İGV ve KDV zinciri', () => {
 test('damping KDV matrahına girer; önlemli ülke Diğer Ülkeler’den ayrılır', () => {
   const k = kur('390410000019');
   // ABD: CIF 100.000, GV %6,5, damping %7,93, KDV %20
-  assert.deepEqual(k.tutar('ABD'), { toplam: 2780000n, eksik: [], damping: { enAz: 3731600n, enCok: 3731600n } });
+  assert.deepEqual(k.tutar('ABD'), { rejim: '', toplam: 2780000n, eksik: [], damping: { enAz: 3731600n, enCok: 3731600n } });
   assert.deepEqual(k.bul('ABD').ulkeler, ['ABD']);
   assert.equal(k.bul('ABD').digerUlkeler, false);
   assert.equal(k.bul('Arjantin').digerUlkeler, true);
@@ -60,4 +60,17 @@ test('eksik vergi sıfır sayılmaz', () => {
 test('eski tarihte ya da liste yokken “önlem yok” denmez', () => {
   assert.match(ortakOnlemNotlari(null, '390410000019', tarih)[0], /yüklenemedi/);
   assert.match(ortakOnlemNotlari(tpsa, '390410000019', '2025-06-01')[0], /işlenmedi/);
+});
+
+test('birden çok menşe rejimi: biri seçilmez, her rejimin tutarı adıyla döner', () => {
+  const k = kur('030191900011', '100000', {}, '2026-12-22'); // Malezya, KDV %1
+  assert.deepEqual(k.tutarlar('Malezya').map(t => [t.rejim.split(':')[0].split(' (')[0], t.toplam]), [['TPS-OIC', 2625000n], ['Malezya', 3534000n], ['Diğer Ülkeler', 3837000n]]);
+  assert.deepEqual(k.bul('Malezya').ulkeler, ['Malezya']);
+});
+
+test('önlemin ürün şartı yazılır; bütün ülkelere korunma varsa tutar ara toplamdır', () => {
+  assert.match(kur('390410000019').bul('ABD').onlem.satirlar[0], /yalnız tebliğdeki ürün: PVC-S/);
+  assert.equal(ortakKorunma(tpsa, '550320000011', tarih), true);
+  assert.equal(ortakKorunma(tpsa, '390410000019', tarih), false);
+  assert.match(ortakOnlemNotlari(tpsa, '550320000011', tarih).join(' '), /askıya alınmış olabilir/);
 });

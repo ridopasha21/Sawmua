@@ -10,9 +10,9 @@ for (const [ad, genislik, tema] of [['telefon', 390, 'light'], ['telefon', 390, 
   await page.setViewportSize({ width: genislik, height: 844 });
   await page.goto('/kart/?gtip=390410000019'); await ac(page);
   await expect(satir(page, /^%6,5%0ABD/)).toContainText('Damping %7,93');
-  await expect(page.locator('#mense-tablo')).not.toContainText('Ödenecek (TL)');
+  await expect(page.locator('#mense-tablo')).not.toContainText('Vergi tutarı (TL)');
   await page.fill('[name=mense-kiymet]', '100.000');
-  await expect(satir(page, 'ABD').first()).toContainText('37.316,00damping dahilönlemsiz 27.800,00');
+  await expect(satir(page, 'ABD').first()).toContainText('damping uygulanırsa37.316,00uygulanmazsa27.800,00');
   await expect(satir(page, 'Diğer Ülkeler ve').first()).toContainText('27.800,00');
   await expect(page.locator('#mense-tablo')).toContainText('Tutara girmeyenler: KKDF');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -33,4 +33,14 @@ test('koşula bağlı KDV sorulur; özel ÖTV’de Vergi Masası’na gider', as
   await page.fill('[name=mense-kiymet]', '100000');
   await page.getByRole('link', { name: 'Vergi Masası’nı aç' }).click();
   await expect(page.locator('[name=gtip]').first()).toHaveValue('2208.30.30.00.00');
+});
+
+test('birden çok menşe rejiminde her tutar adıyla; korunma varsa ara toplam', async ({ page }) => {
+  await page.goto('/kart/?gtip=030191900011'); await ac(page);
+  await page.fill('[name=mense-kiymet]', '100000');
+  const m = satir(page, /Malezya$/).last();
+  for (const x of ['26.250,00', '35.340,00', '38.370,00', 'Eldeki menşe belgesine uyanı geçerlidir.']) await expect(m).toContainText(x);
+  await page.goto('/kart/?gtip=550320000011'); await ac(page);
+  await page.fill('[name=mense-kiymet]', '100000');
+  await expect(satir(page, 'Diğer Ülkeler ve')).toContainText('ara toplam, önlem hariç');
 });

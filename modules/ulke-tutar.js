@@ -33,7 +33,7 @@ export function ulkeOnlemi(tpsa, gtip, tarih, ulke) {
     if (sonraki) notlar.push(trTarih(r.rgTarih) + ' tarihli tebliğ; öncesi için önceki tebliğe bak');
     if (indirimli) notlar.push('kısmen askıda ya da indirimli; tebliğe bak');
     if (!tek) notlar.push('birden çok önlem var; eşyaya uyan uygulanır');
-    satirlar.push(ad + ' ' + (r.oran || 'oranı listede yok') + (notlar.length ? ' (' + notlar.join('; ') + ')' : ''));
+    satirlar.push(ad + ' ' + (r.oran || 'oranı listede yok') + (notlar.length ? ' (' + notlar.join('; ') + ')' : '') + ' · yalnız tebliğdeki ürün: ' + r.madde);
     if (tek && y && !r.firma && !r.gecici && !sonraki && !indirimli) aralik = y;
   }
   for (const r of korunmaBul(tpsa, gtip).kesin.filter(r => !r.tumUlkeler && ulkeUyar(r, ulke))) satirlar.push(korunmaMetni(r, tarih));
@@ -49,6 +49,8 @@ export function ortakOnlemNotlari(tpsa, gtip, tarih) {
   if (!tpsa) return ['Damping ve korunma listesi yüklenemedi; önlem yok sayma, listeden kontrol et.'];
   const eski = guncelListeUyarisi(tarih); if (eski) return ['Damping ve korunma: ' + eski];
   const notlar = korunmaBul(tpsa, gtip).kesin.filter(r => r.tumUlkeler).map(r => korunmaMetni(r, tarih) + ' · bütün ülkeler; muaf ülkeler ve kontenjan Kararda yazar.');
+  // 2021/44 m.5: korunma önlemi sürerken damping kısmen ya da tamamen askıya alınabilir.
+  if (notlar.length && dampingBul(tpsa, gtip).kesin.length) notlar.push('Korunma önlemi de uygulanıyorsa damping azaltılmış ya da askıya alınmış olabilir; tebliğe bak.');
   const d = dampingSatiri(tpsa, gtip, tarih); if (d.durum === 'bilgi') notlar.push('Damping: ' + d.metin);
   return notlar;
 }
@@ -59,7 +61,8 @@ export function ulkeSatirlari({ gtip, tarih, gv, igv, tpsa }) {
   const satirlar = menseTablosu(gv, igv, gtip, u => {
     const m = menseKurali({ gv, igv }, gtip, tarih, u.ad), onlem = onlemli ? ulkeOnlemi(tpsa, gtip, tarih, u) : null;
     // Oranı aynı olsa da birinde elle girilecek vergi olan ülkeler aynı tutarı paylaşmaz.
-    const durum = [m?.belirsiz, m?.igvBelirsiz, Boolean(m?.emyElle), Boolean(m?.emyDto), donemUyarilari(gtip, tarih, u.ad).some(x => !x.menseBos)].map(Number).join('');
+    const durum = [m?.belirsiz, m?.igvBelirsiz, Boolean(m?.emyElle), Boolean(m?.emyDto), donemUyarilari(gtip, tarih, u.ad).some(x => !x.menseBos)].map(Number).join('') +
+      (m?.rejimler?.length > 1 ? m.rejimler.map(r => r.metin).join() : '');
     bilgi.set(u.ad, { onlem, durum });
     return durum + '|' + (onlem?.satirlar.join('|') ?? '');
   });
@@ -86,12 +89,21 @@ export function tutarHazirla({ gtip, tarih, kiymet }) {
   };
 }
 
-/** Bir satırın tutarı (kuruş): { toplam, damping: { enAz, enCok } | null, eksik: [ad] }. Eksik vergi varsa toplam null. */
-export function satirTutari(satir, { gtip, tarih, kiymet, gv, igv, oranlar = {}, hazir }) {
-  const mense = satir.ulkeler[0], rejim = menseKurali({ gv, igv }, gtip, tarih, mense)?.rejimler?.[0];
+/** Bütün ülkelere uygulanan, tutara girmeyen korunma önlemi var mı? Varsa her tutar ara toplamdır. */
+export const ortakKorunma = (tpsa, gtip, tarih) => Boolean(tpsa) && !guncelListeUyarisi(tarih) && korunmaBul(tpsa, gtip).kesin.some(r => r.tumUlkeler);
+
+/**
+ * Bir satırın tutarları (kuruş): [{ rejim, toplam, damping: { enAz, enCok } | null, eksik: [ad] }]. Eksik vergi varsa toplam null.
+ * Ülke birden çok menşe rejimine giriyorsa hangisinin uygulanacağını belge belirler; biri seçilmez, her rejim adıyla ayrı döner.
+ */
+export function satirTutarlari(satir, veri) {
+  const rejimler = menseKurali({ gv: veri.gv, igv: veri.igv }, veri.gtip, veri.tarih, satir.ulkeler[0])?.rejimler ?? [];
+  return rejimler.length > 1 ? rejimler.map(r => ({ rejim: r.metin, ...rejimTutari(satir, veri, r) })) : [{ rejim: '', ...rejimTutari(satir, veri, rejimler[0]) }];
+}
+function rejimTutari(satir, { gtip, tarih, kiymet, gv, igv, oranlar = {}, hazir }, rejim) {
+  const mense = satir.ulkeler[0];
   const elle = Object.fromEntries(hazir.disarida.map(x => [x.key, SIFIR]));
   for (const { key } of hazir.sorulacak) if (String(oranlar[key] ?? '').trim()) elle[key] = { oran: String(oranlar[key]).trim() };
-  // Ülke birden çok rejime giriyorsa tablodaki (en düşük) rejim hesaplanır.
   const girdi = { ...bosGirdi(tarih), gtip, kiymet, mense, secim: rejim ? { gv: rejim.percent, rejim: rejim.id } : {} };
   const hesapla = diger => {
     const calistir = e => kalemHesapla({ ...girdi, diger, elle: e }, { mense: { gv, igv } });

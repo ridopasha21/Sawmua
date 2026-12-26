@@ -1,5 +1,5 @@
 // “Bütün menşeler” tablosu: ülkelere göre oranlar, damping ve CIF kıymet yazılınca ödenecek tutar. Hesap modules/ulke-tutar.js’te.
-import { ortakOnlemNotlari, satirTutari, tutarHazirla, ulkeSatirlari } from '../modules/ulke-tutar.js';
+import { ortakKorunma, ortakOnlemNotlari, satirTutarlari, tutarHazirla, ulkeSatirlari } from '../modules/ulke-tutar.js';
 
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 const yuzde = v => v === null ? '—' : '%' + v.replace('.', ',');
@@ -28,13 +28,18 @@ function ulkeHucresi(s, secili) {
   return td;
 }
 
-function tutarHucresi(s, t) {
+function tutarHucresi(s, tutarlar, araToplam) {
   const td = el('td', '', 'num mense-tutar');
-  if (t.toplam === null) { td.append(el('span', 'Eksik', 'mense-onlem'), el('small', t.eksik.join(', '))); return td; }
-  if (t.damping) {
-    const { enAz, enCok } = t.damping;
-    td.append(el('strong', enAz === enCok ? tl(enAz) : tl(enAz) + ' – ' + tl(enCok)), el('small', 'damping dahil'), el('small', 'önlemsiz ' + tl(t.toplam)));
-  } else td.append(el('strong', tl(t.toplam)), ...(s.onlem ? [el('small', 'önlem hariç')] : []));
+  for (const t of tutarlar) {
+    if (t.rejim) td.append(el('small', t.rejim, 'mense-rejim'));
+    if (t.toplam === null) td.append(el('span', 'Eksik', 'mense-onlem'), el('small', t.eksik.join(', ')));
+    else if (t.damping) {
+      const { enAz, enCok } = t.damping;
+      td.append(el('small', 'damping uygulanırsa'), el('strong', enAz === enCok ? tl(enAz) : tl(enAz) + ' – ' + tl(enCok)), el('small', 'uygulanmazsa'), el('strong', tl(t.toplam)));
+      if (araToplam) td.append(el('small', 'ara toplam, korunma önlemi hariç'));
+    } else td.append(el('strong', tl(t.toplam)), ...(s.onlem || araToplam ? [el('small', 'ara toplam, önlem hariç')] : []));
+  }
+  if (tutarlar.length > 1) td.append(el('small', 'Eldeki menşe belgesine uyanı geçerlidir.'));
   return td;
 }
 
@@ -45,6 +50,7 @@ export function ulkeKarsilastirma({ gtip, tarih, gv, igv, tpsa, secili }) {
   const giris = el('div', '', 'mense-giris'), elle = el('div', '', 'mense-elle'), durum = el('p', '', 'mense-durum'), tablo = el('div'), kapsam = el('div');
   durum.setAttribute('role', 'status');
   const emyVar = satirlar.some(s => Number(s.emy ?? 0) > 0);
+  const araToplam = ortakKorunma(tpsa, gtip, tarih);
   let sorulan = '', zaman;
   const gecikmeli = () => { clearTimeout(zaman); zaman = setTimeout(ciz, 150); };
 
@@ -62,12 +68,12 @@ export function ulkeKarsilastirma({ gtip, tarih, gv, igv, tpsa, secili }) {
       }));
     }
     const t = el('table', '', 'mense-tablo' + (hesap ? ' tutarli' : '')), bas = el('tr'), tb = el('tbody');
-    for (const [h, c] of [['GV', 'num'], ['İGV', 'num'], ...(emyVar ? [['EMY', 'num']] : []), ...(hesap ? [['Ödenecek (TL)', 'num']] : []), ['Menşe ülkeler', '']]) bas.append(Object.assign(el('th', h, c), { scope: 'col' }));
+    for (const [h, c] of [['GV', 'num'], ['İGV', 'num'], ...(emyVar ? [['EMY', 'num']] : []), ...(hesap ? [['Vergi tutarı (TL)', 'num']] : []), ['Menşe ülkeler', '']]) bas.append(Object.assign(el('th', h, c), { scope: 'col' }));
     t.append(el('thead')); t.tHead.append(bas);
     for (const s of satirlar) {
       const tr = el('tr', '', s.ulkeler.includes(secili) ? 'secili' : '');
       tr.append(el('td', yuzde(s.gv), 'num'), el('td', yuzde(s.igv), 'num'), ...(emyVar ? [el('td', yuzde(s.emy), 'num')] : []),
-        ...(hesap ? [tutarHucresi(s, satirTutari(s, { ...veri, kiymet, oranlar, hazir }))] : []), ulkeHucresi(s, secili));
+        ...(hesap ? [tutarHucresi(s, satirTutarlari(s, { ...veri, kiymet, oranlar, hazir }), araToplam)] : []), ulkeHucresi(s, secili));
       tb.append(tr);
     }
     t.append(tb);
@@ -75,11 +81,11 @@ export function ulkeKarsilastirma({ gtip, tarih, gv, igv, tpsa, secili }) {
     if (hesap) { t.setAttribute('role', 'table'); for (const n of t.querySelectorAll('tr, th, td')) n.setAttribute('role', n.tagName === 'TR' ? 'row' : n.tagName === 'TD' ? 'cell' : 'columnheader'); }
     tablo.replaceChildren(t);
     kapsam.replaceChildren(...(!hesap ? [] : [
-      muted('Ödenecek tutar GV, İGV, EMY, ÖTV ve KDV toplamıdır' + (hazir.trt ? '; TRT bandrolü de dahildir (yalnız yayın alabilen cihazda alınır)' : '') + '. Eşya bedeli dahil değildir.' +
+      muted('Tutar GV, İGV, EMY, ÖTV ve KDV toplamıdır' + (hazir.trt ? '; TRT bandrolü de dahildir (yalnız yayın alabilen cihazda alınır)' : '') + '. Eşya bedeli dahil değildir.' +
         (hazir.sorulacak.some(x => String(oranlar[x.key] ?? '').trim()) ? ' Elle yazdığın oran bütün satırlarda kullanıldı.' : '')),
       muted('Tutara girmeyenler: ' + [...hazir.disarida.map(x => x.ad + ' (eşyaya bağlı)'), 'KKDF', 'damga vergisi', 'navlun sonrası giderler', 'miktara bağlı önlemler'].join(', ') + '. Alınırsa KDV’yi de artırabilir.')]));
   };
-  giris.append(alan('Ödenecek tutar için CIF kıymet (TL)', 'mense-kiymet', kiymet, v => { kiymet = v; gecikmeli(); }), elle, durum);
+  giris.append(alan('Vergi tutarı için CIF kıymet (TL)', 'mense-kiymet', kiymet, v => { kiymet = v; gecikmeli(); }), elle, durum);
   giris.querySelector('input').placeholder = '0,00';
   ciz();
 
