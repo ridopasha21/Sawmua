@@ -27,7 +27,8 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 |---|---|
 | `index.html`, `panel.css`, `panel.js` | Ana sayfa, ortak tema ve menü |
 | `anasayfa-yolculuk.js`, `modules/yolculuk.js`, `modules/yolculuk-isci.js`, `ay.webp` | Ana sayfanın açılış animasyonu |
-| `modules/gecis.js`, `modules/gecis-ucagi.webp` | Bölümler arası uçaklı geçiş |
+| `modules/gecis.js`, `modules/gecis-*` | Bölümler arası kısa geçiş (dünya ve röntgen) |
+| `modules/animasyon.js` | Animasyonları aç kapa tercihi |
 | `hesap/`, `kart/`, `kemt/`, `avci/`, `tasit/`, `yolcu/`, `kargo/`, `kiymet/`, `sorf/`, `oyunlar/` | Menüdeki sayfalar |
 | `mevzuat/` | Mevzuat kütüphanesi (menüde). Rejim ve yürürlük durumu `scripts/mevzuat_rejim.py` ve `scripts/mevzuat_yururluk.py`. Veri `data/mevzuat/`, günlük güncelleme `scripts/mevzuat-guncelle.py` (açıklaması dosyanın başında); baştan kurmak için `scripts/mevzuat-indir.py` ve `scripts/mevzuat-kur.py` |
 | `akademi/` | Görevde yükselme sınavına hazırlık (menüde). Motor `modules/akademi.js`, veri `data/akademi/`; soru ve ders denetimi `node scripts/akademi-denetle.mjs`, kadro ve konu listesi `scripts/akademi-kadro.py`, 657 metni `scripts/akademi-metin.py` |

@@ -121,14 +121,16 @@ function hedefler() {
   return d;
 }
 
-export function oynat() {
+/** kapat: ziyaretçi animasyonları buradan kapatırsa çağrılır. */
+export function oynat({ kapat: animasyonlariKapat } = {}) {
   if (acik) return false;
   const tuval = og('canvas', { ariaHidden: 'true' }), gl = tuval.getContext('webgl2', { alpha: false, antialias: true, depth: true });
   if (!gl) { kok.classList.remove('acilis'); return false; }
   acik = true;
   const kutu = og('div', { className: 'yolculuk' }), gec = og('button', { type: 'button', textContent: 'Geç' });
   gec.setAttribute('aria-label', 'Açılış animasyonunu geç');
-  kutu.append(tuval, gec);
+  const sus = og('button', { type: 'button', textContent: 'Animasyonları kapat' }), tuslar = og('div', { className: 'yolculuk-tuslar' }); tuslar.append(sus, gec); if (!animasyonlariKapat) sus.remove();
+  kutu.append(tuval, tuslar);
   let sahne, isci, t = 0, kay = 0, son = 0, sonHizi = 0, once = 0, olcek = Math.min(devicePixelRatio || 1, 2), yavas = 0, zemin = [0, 0, 0], cerceve = 0, bitti = false, yeniDuzen = false, olcu = '';
   // Sayfanın yerleşimi önceden ölçülür; dokunulduğu anda hesap beklenmez.
   const ekran = () => innerWidth + 'x' + innerHeight + ' ' + document.body.offsetWidth + 'x' + document.body.offsetHeight + ' ' + scrollY;
@@ -142,7 +144,7 @@ export function oynat() {
   };
   function sayfayaDon(sure) {
     if (sonHizi) { sonHizi = Math.max(sonHizi, 1 / sure); return; }
-    sonHizi = 1 / sure; gec.hidden = true;
+    sonHizi = 1 / sure; tuslar.inert = true;
     kok.classList.remove('acilis-canli'); kutu.classList.add('donuyor');   // sayfa bu andan sonra dokunulabilir
     if (ekran() !== olcu) olc();
   }
@@ -167,7 +169,7 @@ export function oynat() {
   izle.observe(document.body);
   kok.classList.add('acilis-canli'); kok.classList.remove('acilis');
   tuval.addEventListener('webglcontextlost', kapat, { once: true });
-  tuval.addEventListener('click', atla); gec.addEventListener('click', atla); addEventListener('keydown', atla); addEventListener('wheel', atla, { passive: true });
+  tuval.addEventListener('click', atla); gec.addEventListener('click', atla); sus.addEventListener('click', () => { animasyonlariKapat(); kapat(); }); addEventListener('keydown', atla); addEventListener('wheel', atla, { passive: true });
   const ay = new Image(); ay.src = new URL('./ay.webp', import.meta.url).href;
   Promise.race([ay.decode().then(() => sahne.ay(ay)).catch(() => {}), new Promise(r => setTimeout(r, 500))]).then(() => { cerceve = requestAnimationFrame(dongu); });
   return true;

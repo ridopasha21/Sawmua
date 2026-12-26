@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { TASITLAR, TANE, YER, YILDIZ, sekil, tohumlar, yerTanecikleri, kare, an, SAYFA, SON } from '../modules/yolculuk.js';
-import { bolumMu } from '../modules/gecis.js';
+import { gecisTuru } from '../modules/gecis.js';
 
 const SEKIL = TASITLAR.map((_, i) => sekil(i));
 
@@ -55,10 +55,27 @@ test('sahne dışarıdan kütüphane, yazı tipi ya da veri istemez', () => {
   for (const ad of ['../modules/yolculuk.js', '../modules/yolculuk-isci.js', '../anasayfa-yolculuk.js']) assert.doesNotMatch(readFileSync(new URL(ad, import.meta.url), 'utf8'), /https?:|fetch\(/);
 });
 
-test('uçaklı geçiş yalnız sitenin başka bir bölümüne giderken oynar', () => {
-  const site = 'https://ornek.test/site/', ev = (h, burasi = site) => bolumMu(h, burasi, site);
-  for (const h of ['./akademi/', './kart/?gtip=8517', './kemt/index.html', site + 'mevzuat/#m-1']) assert.ok(ev(h), h);
-  for (const h of ['./', './index.html', '#nasil', '?x=1', './data/a.pdf', 'https://baska.test/akademi/', 'mailto:a@ornek.test']) assert.ok(!ev(h), h);
-  assert.ok(!ev('../', site + 'akademi/'), 'ana sayfanın kendi açılışı var');
-  assert.ok(!ev('./?sekme=2', site + 'akademi/'));
+test('bölüm geçişi: araştırma bölümlerinde röntgen, ötekilerde dünya; sayfa içi ve dış bağlantıda yok', () => {
+  const site = 'https://ornek.test/site/', tur = (h, burasi = site) => gecisTuru(h, burasi, site);
+  for (const h of ['./akademi/', './kemt/index.html', site + 'mevzuat/#m-1', './muayene-rehber/?mod=transit']) assert.equal(tur(h), 'dunya', h);
+  for (const h of ['./kart/?gtip=8517', './sorf/', './avci/', './tarife-yil/']) assert.equal(tur(h), 'rontgen', h);
+  for (const h of ['./', './index.html', '#nasil', '?x=1', './data/a.pdf', 'https://baska.test/akademi/', 'mailto:a@ornek.test']) assert.equal(tur(h), null, h);
+  assert.equal(tur('../', site + 'akademi/'), 'dunya');
+  assert.equal(tur('./?sekme=2', site + 'akademi/'), null);
+});
+
+test('röntgenle açılan bölümler depoda var', () => {
+  const ad = readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(/ARASTIRMA = new Set\(\[(.*?)\]/)[1].match(/[a-z-]+/g);
+  for (const a of ad) assert.ok(existsSync(new URL(`../${a}/index.html`, import.meta.url)), a);
+});
+
+test('animasyon tercihi kapatılınca yazılır, açılınca kaydı silinir', async () => {
+  const depo = new Map(), sinif = new Set();
+  Object.assign(globalThis, { localStorage: { getItem: k => depo.get(k) ?? null, setItem: (k, v) => depo.set(k, v), removeItem: k => depo.delete(k) }, matchMedia: () => ({ matches: false }), document: { documentElement: { classList: { toggle: (a, v) => v ? sinif.add(a) : sinif.delete(a) } } }, dispatchEvent: () => true });
+  try {
+    const A = await import('../modules/animasyon.js?tercih');
+    assert.ok(A.animasyonAcik() && A.sahneOynar());
+    A.animasyonYaz(false); assert.deepEqual([...depo], [['sawmua-animasyon', 'kapali']]); assert.ok(!A.animasyonAcik() && !A.sahneOynar() && sinif.has('animasyonsuz'));
+    A.animasyonYaz(true); assert.equal(depo.size, 0); assert.ok(A.animasyonAcik() && !sinif.has('animasyonsuz'));
+  } finally { for (const k of ['localStorage', 'matchMedia', 'document', 'dispatchEvent']) delete globalThis[k]; }
 });
