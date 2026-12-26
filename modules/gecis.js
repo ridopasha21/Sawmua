@@ -6,8 +6,8 @@ const kok = new URL('../', import.meta.url), YER = { ay: '../ay.webp' }, RESIM =
 const cozul = ad => { const r = resim(ad); return r.decode().then(() => r); }, resim = ad => RESIM[ad] ??= og('img', { src: new URL(YER[ad], import.meta.url).href, alt: '' });
 const ARASTIRMA = new Set(['kart', 'sorf', 'avci', 'tarife-yil', 'tarife', 'gtip', 'karsilastir-tarih']);
 // Sahne görünmeye başladıktan bu kadar sonra yola çıkılır; yeni sayfa bu sırada iner. Süre sahneye göredir: uçaklar iner kalkar, çekici kapıdan bütünüyle geçer.
-const SURE = { dunya: 7400, rontgen: 4900 }, CIKIS = 500, GORULDU = 'sawmua-gecis', BEKLE = 2500, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
-// Aynı ziyarette ikinci uçaklı geçişten sonra sahnenin başlayacağı an (sn): 0 her seferinde baştan, 3 dünya Türkiye'ye dönmüşken.
+const SURE = { dunya: 8800, rontgen: 4900 }, CIKIS = 500, GORULDU = 'sawmua-gecis', BEKLE = 2500, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
+// Aynı ziyarette ikinci uçaklı geçişten sonra sahnenin başlayacağı an (sn): 0 her seferinde baştan, 4 dünya Türkiye'ye dönmüşken.
 export const TEKRAR_BAS = 0;
 let ortu = null, zaman = 0, kare = 0, birak;
 

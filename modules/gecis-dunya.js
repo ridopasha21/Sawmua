@@ -1,22 +1,28 @@
-// Bölüm geçişindeki dünya: dönerek gelir, dönerken altın Türkiye belirir; Türkiye'den dünyaya altın ticaret yolları yayılır, bazılarında altın tanecikten küçük uçaklar gider ve gelir.
+// Bölüm geçişindeki dünya: hep aynı uzaklıktan bakılır, dünya döner; altın Türkiye baştan görünür, döndükçe ortaya gelir.
+// Türkiye'den dünyaya altın ticaret yolları yayılır, bazılarında altın tanecikten küçük uçaklar sırayla gider ve gelir.
 // Göz yormasın diye karalar soluk ve eşit aralıklı, kıpırtı az, parlak beyaz yok. Ay görünmez: gece yarısına bakıyoruz, ay bizim tarafımızda.
 // Düz tuvale çizilir (sahnenin motorunu beklemez); değişmeyen gök ve küre zemini bir kez, noktalar her karede çizilir.
 import { KARA, TURKIYE } from './gecis-dunya-noktalari.js';
 
 const RAD = Math.PI / 180, R = 2, EV = [35, 39], KAFES = 92000, YURT = .155, TANE = 950, UCAK_TANE = 420;
-/** Sahnenin tamamlandığı an (sn): dünya dönüp durulmuş, uçaklar inmiş ya da uzaklaşmış, altın Türkiye ortada. Sayfa bu durgunlukta değişir. */
-export const SON = 7.4;
+/** Sahnenin tamamlandığı an (sn): dünya durulmuş, son uçak da varmış, altın Türkiye ortada. Sayfa bu durgunlukta değişir. */
+export const SON = 8.8;
 /** Uçağın boyunun yarısı (telefonda, ekran noktası). */
 export const UCAK_BOY = 4.6;
-/** Ticaret yollarının uzak uçları (boylam, enlem). Türkiye'den bakınca yönleri en az 18 derece ayrıdır; yollar üst üste binmez. */
-export const LIMAN = { moskova: [37.6, 55.7], oslo: [10.7, 59.9], newyork: [-74, 40.7], lizbon: [-9, 38.7], dakar: [-17.4, 14.7], lagos: [3.4, 6.4], kap: [18.4, -33.9], antananarivo: [47, -19], dubai: [55.3, 25.2], singapur: [103.8, 1.3], hongkong: [114.2, 22.3], tokyo: [139.8, 35.6] };
-// Yolun neresinden neresine (0 Türkiye, 1 uzak uç), kalkış ve varış anı (sn)
-export const UCUS = { newyork: [.68, 0, 3.0, 6.7], kap: [0, .58, 3.5, SON], singapur: [.7, 0, 3.2, 7], tokyo: [0, .32, 3.9, SON], lagos: [.97, 0, 3.1, 6.8], lizbon: [0, .60, 3.7, SON] };
+/** Ticaret yollarının uzak uçları (boylam, enlem). Türkiye'den bakınca yönleri en az 18 derece ayrıdır, yollar üst üste binmez; hiçbiri dünyanın kenarına varmaz, yoksa çizgi kenarda kıvrılır. */
+export const LIMAN = { moskova: [37.6, 55.7], novosibirsk: [82.9, 55], almati: [77, 43], delhi: [77.2, 28.6], dubai: [55.3, 25.2], mombasa: [39.7, -4], luanda: [13.2, -8.8], lagos: [3.4, 6.4], dakar: [-17.4, 14.7], lizbon: [-9, 38.7], londra: [-.1, 51.5], reykjavik: [-20, 64.5] };
+/** Uçaklar: yön (1 Türkiye'den gider, -1 Türkiye'ye gelir) ve kalkış anı (sn). Sırayla kalkarlar, hepsi aynı hızla uçar; bu yüzden aynı anda inmezler. */
+export const UCUS = { lagos: [-1, 1.8], delhi: [1, 2.9], reykjavik: [-1, 3.7], mombasa: [1, 4.6], dakar: [1, 5.2], novosibirsk: [-1, 5.6] };
+/** Uçakların yer üstündeki hızı (derece / sn). */
+export const HIZ = 15;
+/** Yolun Türkiye'den uzunluğu (derece). */
+export const uzunluk = p => Math.acos(ic(kure(...EV), kure(...p))) / RAD;
 
 const ara = (a, b, k) => a + (b - a) * k, sik = k => Math.min(1, Math.max(0, k)), yumusak = (a, b, x) => { const k = sik((x - a) / (b - a)); return k * k * (3 - 2 * k); }, agir = (a, b, x) => { const k = sik((x - a) / (b - a)); return k * k * k * (k * (k * 6 - 15) + 10); };
 const ic = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], carp = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], birim = a => { const u = Math.hypot(...a) || 1; return a.map(v => v / u); };
 const kure = (boylam, enlem) => { const a = boylam * RAD, b = enlem * RAD; return [Math.cos(b) * Math.sin(a), Math.sin(b), Math.cos(b) * Math.cos(a)]; };
 const rastgele = t => () => { t = t + 0x6D2B79F5 | 0; let r = Math.imul(t ^ t >>> 15, 1 | t); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; };
+const sabitHiz = (x, a = .16) => x < a ? x * x / (2 * a * (1 - a)) : x > 1 - a ? 1 - (1 - x) ** 2 / (2 * a * (1 - a)) : (x - a / 2) / (1 - a);   // kalkışta ve inişte yumuşak, arada aynı hız
 const renk = (r, g, b, k = 1) => `rgb(${[r, g, b].map(v => Math.round(255 * sik(v * k))).join()})`;
 // Uçağın üstten görünüşü (burnu +x): gövde, geriye kırık kanatlar, kuyruk
 const kalin = (x, y, x0, y0, x1, y1, a, b) => { const k = sik(((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2)); return Math.hypot(x - ara(x0, x1, k), y - ara(y0, y1, k)) < ara(a, b, k); };
@@ -39,7 +45,7 @@ export function hazirla() {
   yollar = Object.entries(LIMAN).map(([ad, p]) => {
     const b = kure(...p), w = Math.acos(ic(ev, b)), yan = birim(carp(ev, b)), nokta = u => { const h = R * (1.004 + .012 * Math.sin(u * Math.PI)) / Math.sin(w), m = Math.sin((1 - u) * w) * h, n = Math.sin(u * w) * h; return ev.map((v, i) => v * m + b[i] * n); };
     const tane = []; for (let i = 0, n = TANE * w | 0; i < n; i++) { const u = (i + r()) / n, q = nokta(u), en = Math.asin(q[1] / Math.hypot(...q)) / RAD, bo = Math.atan2(q[0], q[2]) / RAD, kay = (r() + r() + r() - 1.5) * .0045; if (!turk(bo, en)) tane.push([u, q.map((v, e) => v + yan[e] * kay), .35 + .65 * r(), .55 + .6 * r() ** 2]); }
-    return { nokta, tane, iz: Array.from({ length: 41 }, (_, i) => nokta(i / 40)), ucus: UCUS[ad] };
+    return { nokta, tane, iz: Array.from({ length: 41 }, (_, i) => nokta(i / 40)), ucus: UCUS[ad] && [...UCUS[ad], uzunluk(p) / HIZ] };
   });
   N = l.length; yer = new Float32Array(N * 3); sans = new Float32Array(N * 2); tur = new Uint8Array(N);
   l.forEach(([p, c, a, b], i) => { yer.set(p, i * 3); tur[i] = c; sans[i * 2] = a; sans[i * 2 + 1] = b; });
@@ -74,7 +80,7 @@ export function dunya(tuval, en, boy, kat = 1, { bas: ilkAn = 0 } = {}) {
   const ex = new Float32Array(N), ey = new Float32Array(N), eb = new Float32Array(N), sonraki = new Int32Array(N), bas = new Int32Array(RENK.length * SEVIYE);
   let yavasAn = Infinity, yavas = 0;   // zayıf cihazda karaların yarısı sönerek çekilir; birden eksilmez, sıçrama görünmez
   return gecen => {
-    const t0 = performance.now(), s = ilkAn + gecen, gel = yumusak(0, .9, gecen), boylam = ara(-64, 35, 1 - (1 - sik(s / 6)) ** 2.2), yak = agir(.6, SON, s), enlem = ara(18, 38.6, agir(0, SON * .85, s)), uzak = ara(ara(7.6, 10.8, dik), ara(4.2, 5, dik), yak);   // dünya dönerek gelir, yavaşlarken Türkiye'ye yaklaşılır
+    const t0 = performance.now(), s = ilkAn + gecen, gel = yumusak(0, .9, gecen), boylam = ara(-24, 35, 1 - (1 - sik(s / SON)) ** 2), enlem = ara(24, 38.6, 1 - (1 - sik(s / SON)) ** 2), uzak = ara(6.6, 9.2, dik);   // uzaklık hiç değişmez, dünya yavaşlayarak döner
     const geri = kure(boylam, enlem), sag = birim(carp([0, 1, 0], geri)), yuk = carp(geri, sag), lamba = birim(geri.map((v, i) => v - sag[i] * .12 + yuk[i] * .3)), [gx, gy, gz] = geri, [sx, sy, sz] = sag, [ux, uy, uz] = yuk, [lx, ly, lz] = lamba, ufuk = R * R / uzak;
     // Ekrandaki yer; öbür yüzde kalan nokta null
     const izdus = (p, ek = 0) => { const d = ic(p, geri), z = uzak - d, a = ic(p, sag), b = ic(p, yuk); if (!ek && d < ufuk && Math.hypot(a, b) / z < R / Math.sqrt(uzak * uzak - R * R)) return null; return [X + a / z * F, Y - b / z * F, z]; };
@@ -83,12 +89,12 @@ export function dunya(tuval, en, boy, kat = 1, { bas: ilkAn = 0 } = {}) {
     c.globalCompositeOperation = 'lighter'; c.strokeStyle = renk(.3, .9, .85, .02 * gel); c.lineWidth = kat * .8; c.beginPath();
     for (let i = -5; i < 18; i++) { let kalem = false; for (let j = 0; j <= 48; j++) { const p = (i < 6 ? kure(j * 7.5, i * 15) : kure((i - 6) * 30 + (j > 24 ? 15 : 0), (j > 24 ? 36 - j : j - 12) * 7.5)).map(v => v * R), q = ic(p, geri) > ufuk && izdus(p); if (q) kalem ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); kalem = !!q; } }
     c.stroke(); bas.fill(-1);
-    const seyrek = yumusak(0, 1, s - yavasAn), yurt = .92 + .12 * yumusak(3, SON, s);   // uçaklar geldikçe Türkiye hafifçe parlar
+    const seyrek = yumusak(0, 1, s - yavasAn), yurt = .95;
     for (let i = 0; i < N; i++) {
       const T = tur[i], tek = T < 2 && i & 1; if (tek && seyrek === 1) continue;
       const a = sans[i * 2], b = sans[i * 2 + 1], x = yer[i * 3], y = yer[i * 3 + 1], z = yer[i * 3 + 2], d = x * gx + y * gy + z * gz, yuz = (d * uzak / R - R) / Math.sqrt(uzak * uzak - 2 * uzak * d + R * R); if (yuz < 0) continue;
       const w = uzak - d, u = x * sx + y * sy + z * sz, v = x * ux + y * uy + z * uz;
-      let g = [1.2, 1.15, yurt][T] * (.55 + .45 * (Math.max(0, (x * lx + y * ly + z * lz) / R) + .12)) * (.96 + .04 * Math.sin(s * (.6 + a * .8) + b * 50)) * Math.min(1, yuz * 7.2 + .05) * gel * (T === 2 ? .15 + .85 * yumusak(0, 1, s - .8 - b * 1.4) : 1), boyu = (T === 2 ? .0066 : .0082) * .7 * F / w * (T < 2 && !tek ? 1 + .4 * seyrek : 1); if (tek) g *= 1 - seyrek;
+      let g = [1.2, 1.15, yurt][T] * (.55 + .45 * (Math.max(0, (x * lx + y * ly + z * lz) / R) + .12)) * (.96 + .04 * Math.sin(s * (.6 + a * .8) + b * 50)) * Math.min(1, yuz * 7.2 + .05) * gel, boyu = (T === 2 ? .0074 : .0100) * .7 * F / w * (T < 2 && !tek ? 1 + .4 * seyrek : 1); if (tek) g *= 1 - seyrek;
       if (boyu < .9) { g *= boyu * boyu / .81; boyu = .9; }
       eb[i] = boyu; ex[i] = X + u / w * F - boyu / 2; ey[i] = Y - v / w * F - boyu / 2;
       const k = T * SEVIYE + Math.min(SEVIYE - 1, g * SEVIYE | 0); sonraki[i] = bas[k]; bas[k] = i;
@@ -97,22 +103,22 @@ export function dunya(tuval, en, boy, kat = 1, { bas: ilkAn = 0 } = {}) {
     // Boş yollar Türkiye'den dışarı uzar. Uçaklı yolda çizgi yalnız uçağın ardındadır: uçuşun başladığı yerden uçağa kadar, uçak gittikçe uzar; önünde çizgi yoktur.
     const e0 = Math.max(1, Math.min(en, boy) / 390 * .85) * kat, uclar = [], kenarda = d => yumusak(.40, .66, d / R);
     for (const [n, { nokta, tane, iz, ucus }] of yollar.entries()) {
-      let alt = tane[0][0], ust = 1.12 * yumusak(0, 2.1, s - 2 - n * 5 % 12 * .05), q = -9, isik = 0;
+      let alt = tane[0][0], ust = 1.12 * yumusak(0, 2.1, s - 1.8 - n * 5 % 12 * .17), q = -9, isik = 0;
       if (ucus) {
-        const [ilk, son, ta, tv] = ucus, x = sik((s - ta) / (tv - ta)), giden = son > ilk; if (!x) continue;
-        q = ara(ilk, son, x * x * (3 - 2 * x)); const y = nokta(q), O = izdus(y), G = izdus(nokta(q + (giden ? .015 : -.015)));
-        isik = yumusak(0, .12, x) * (giden ? 1 : yumusak(1, .93, x)); if (giden) ust = q; else { alt = Math.max(alt, q); ust = ilk; }
-        const gor = isik * yumusak(tane[0][0] * .8, tane[0][0] + .04, q) * kenarda(ic(y, geri)); if (O && G && gor > .01) uclar.push([O, G, gor]);
+        const [yon, ta, sure] = ucus, giden = yon > 0, x = sik((s - ta) / sure); if (!x) continue;
+        q = giden ? sabitHiz(x) : 1 - sabitHiz(x); const y = nokta(q), O = izdus(y), G = izdus(nokta(q + yon * .015));
+        isik = yumusak(0, .12, x) * yumusak(1, .9, x); if (giden) ust = q; else alt = Math.max(alt, q), ust = 1;
+        const gor = isik * yumusak(tane[0][0] * .8, tane[0][0] + .06, q) * kenarda(ic(y, geri)); if (O && G && gor > .01) uclar.push([O, G, gor]);
       }
       if (ust <= alt) continue;
       // Boş yolun ilerleyen ucu yumuşaktır; uçaklı yolun uzak ucu yumuşak, uçağa değen ucu keskindir
       const ucu = u => ucus ? (q === ust ? yumusak(alt, alt + .1, u) : yumusak(ust, ust - .1, u)) * .75 + .25 : yumusak(ust, ust - .12, u);
       // Taneciklerin altında onları bir arada tutan ince, soluk çizgi; dünyanın kenarına kıvrılmadan söner
       const ara0 = [alt, ...Array.from({ length: 41 }, (_, i) => i / 40).filter(u => u > alt && u < ust), Math.min(1, ust)];
-      let once = null; c.lineWidth = .8 * e0; for (const u of ara0) { const y = Number.isInteger(u * 40) ? iz[u * 40] : nokta(u), g = (.24 + .1 * yak) * ucu(u) * kenarda(ic(y, geri)), O = g > .01 && izdus(y); if (O && once) { c.strokeStyle = `rgba(255,190,88,${g})`; c.beginPath(); c.moveTo(once[0], once[1]); c.lineTo(O[0], O[1]); c.stroke(); } once = O || null; }
+      let once = null; c.lineWidth = .8 * e0; for (const u of ara0) { const y = Number.isInteger(u * 40) ? iz[u * 40] : nokta(u), g = .26 * ucu(u) * kenarda(ic(y, geri)), O = g > .01 && izdus(y); if (O && once) { c.strokeStyle = `rgba(255,190,88,${g})`; c.beginPath(); c.moveTo(once[0], once[1]); c.lineTo(O[0], O[1]); c.stroke(); } once = O || null; }
       for (const [u, p, g, b] of tane) {
         if (u < alt) continue; if (u > ust) break; const d = ic(p, geri); if (d < .4 * R) continue;
-        const z = uzak - d, par = g * (.42 + .16 * yak + .8 * isik * Math.exp(-Math.abs(u - q) * 9)) * ucu(u) * yumusak(1, .94, u) * kenarda(d); if (par < .03) continue;
+        const z = uzak - d, par = g * (.46 + .8 * isik * Math.exp(-Math.abs(u - q) * 9)) * ucu(u) * yumusak(1, .94, u) * kenarda(d); if (par < .03) continue;
         const k = Math.max(1, .8 * e0 * b); c.fillStyle = ALTIN[Math.min(15, par * 16 | 0)]; c.fillRect(X + ic(p, sag) / z * F - k / 2, Y - ic(p, yuk) / z * F - k / 2, k, k);
       }
     }
