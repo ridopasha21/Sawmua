@@ -91,7 +91,7 @@ test('her sayfa geçişe izni sayfanın başında verir (yoksa tarayıcı yeni s
 const sure = ad => Number(readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(new RegExp(`SURE = \\{.*?${ad}: (\\d+)`))[1]) / 1000;
 test('bölüm geçişinde ticaret yolları Türkiye’den yayılır; bazılarında uçak gider, bazılarında gelir', async () => {
   const { UCUS, LIMAN, SON, HIZ, uzunluk } = await import('../modules/gecis-dunya.js'), { TEKRAR_BAS } = await import('../modules/gecis.js'), u = Object.entries(UCUS);
-  assert.equal(sure('dunya'), Math.round(SON * 1000) / 1000); assert.ok(TEKRAR_BAS >= 0 && TEKRAR_BAS < SON - 3);
+  assert.equal(sure('dunya'), Math.round(SON * 1000) / 1000); assert.ok(TEKRAR_BAS > 0 && TEKRAR_BAS < SON - 3);
   assert.ok(Object.keys(LIMAN).length > u.length, 'bazı yollar boş'); assert.ok(u.filter(([, [y]]) => y === 1).length >= 2, 'giden'); assert.ok(u.filter(([, [y]]) => y === -1).length >= 2, 'gelen');
   assert.ok(Object.values(LIMAN).filter(p => uzunluk(p) > 90).length >= 5, 'uzun yollar dünyanın arkasına dolanır');
   const kalkis = u.map(([, [, t]]) => t).sort((a, b) => a - b), varis = u.map(([ad, [, t]]) => t + uzunluk(LIMAN[ad]) / HIZ).sort((a, b) => a - b);

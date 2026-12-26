@@ -7,8 +7,8 @@ const cozul = ad => { const r = resim(ad); return r.decode().then(() => r); }, r
 const ARASTIRMA = new Set(['kart', 'sorf', 'avci', 'tarife-yil', 'tarife', 'gtip', 'karsilastir-tarih']);
 // Sahne görünmeye başladıktan bu kadar sonra yola çıkılır; yeni sayfa bu sırada iner. Süre sahneye göredir: uçaklar iner kalkar, çekici kapıdan bütünüyle geçer.
 const SURE = { dunya: 9200, rontgen: 4900 }, CIKIS = 500, GORULDU = 'sawmua-gecis', BEKLE = 2500, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
-// Aynı ziyarette ikinci uçaklı geçişten sonra sahnenin başlayacağı an (sn): 0 her seferinde baştan, 4.5 dünya Türkiye'ye dönmüşken.
-export const TEKRAR_BAS = 0;
+// Bir ziyarette ilk geçiş baştan oynar; sonrakiler sahnenin bu anından (sn) başlar, yani kısadır: dünya Türkiye'ye dönmüş, yollar yayılmıştır.
+export const TEKRAR_BAS = 4.5;
 let ortu = null, zaman = 0, kare = 0, birak;
 
 const bolumAdi = (u, site = kok.href) => new URL(u).pathname.slice(new URL(site).pathname.length).replace(/index\.html$/, '').replace(/\/$/, '');
