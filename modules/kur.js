@@ -50,7 +50,7 @@ export function kurAlani({ alan, not, birim, tarih, degisti = () => {} }) {
     not.replaceChildren(); not.hidden = !durum && !bulunan;
     if (!bulunan) { not.textContent = durum; return; }
     const elle = alan.value.trim() !== otomatik;
-    not.append((elle ? 'TCMB döviz satış kuru: ' + otomatik : 'TCMB döviz satış kuru') + ' · ' + trTarih(bulunan.gun) + ' bülteni (' + bulunan.no + '), ' + trTarih(tarih()) + ' tarihli işlem için.');
+    not.append((elle ? 'TCMB döviz satış kuru: ' + otomatik : 'TCMB döviz satış kuru') + ' · ' + trTarih(bulunan.gun) + ' bülteni (' + bulunan.no + '), ' + trTarih(tarih()) + ' tarihli işlem için öneri.');
     if (elle) {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Bu kuru kullan';
       b.addEventListener('click', () => { yaz(otomatik); notYaz(); alan.focus(); }); not.append(' ', b);
