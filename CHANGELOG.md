@@ -1,5 +1,24 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Tarife izahnamesi Fasıl 1–27 ve 41–63’te
+
+- GTİP kartındaki izahname açıklamaları elli fasılda daha görünür: tarım ve gıda ürünleri, mineraller, yakıtlar (1–27); deri, ağaç, kağıt, tekstil ve giyim (41–63). Kaynak aynı tebliğin eki, yöntem aynı. Geriye yalnız 28–40 (kimya, plastik, kauçuk) kaldı.
+- Asıl metindeki resimlerin ve Fasıl 44’ün sonundaki tropik ağaç adları cetvelinin yerinde not vardır.
+- Yayındaki 71, 72, 73, 84, 85, 90 ve 95. fasıllarda okunurken düşmüş tek “1”, “I” ve “III” işaretleri (sekiz yer) asıl sayfaya bakılarak yerine kondu; yayımlanan bütün sayfalar bu yönden ve atlanmış paragraf için yeniden tarandı.
+- Vergi, önlem ve hesap değişmedi.
+## 26.12.2026: Araştırma kartı eski yılın kodunu tarihine göre açar
+
+- Güncel cetvelde olmayan bir kod, vergiye esas tarihin döneminde varsa kart artık kapanmıyor: tanım o yılın tarife ağacından, vergi ve önlemler o tarihten geliyor. Kartın üstünde kodun hangi yılın cetvelinden gösterildiği yazıyor. Ağaçta tanım yoksa uydurulmuyor, “tanımı arşivde bulunamadı” yazıyor.
+- Kart kapalıyken tarih değişince istenen kod yeniden aranıyor.
+- Test: `e2e/kart-eski-donem.spec.js`.
+
+## 26.12.2026: Tarife izahnamesi Fasıl 84–97’de
+
+- GTİP kartındaki izahname açıklamaları 84–97 arası on dört fasılda da görünür: makinalar, elektrikli cihazlar, taşıtlar, optik ve ölçü aletleri, saat, müzik aletleri, silah, mobilya, oyuncak, çeşitli eşya, sanat eserleri. Kaynak aynı tebliğin eki (s. 1764–2465). Böylece 64–97 tamam; 1–63 sırada.
+- Yöntem öncekiyle aynı: iki ayrı okuma, ayrıldıkları yerde asıl sayfanın resmi. Bent işaretlerinin sırası ayrıca denetlendi.
+- Uzun kelimeli kodlarda (ör. 8542.31) “GTİP’in okunuşu” tablosunun telefonda ekrandan 7 piksel taşması düzeltildi.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Tarife Karşılaştırma motoru BTB kararlarından yararlanıyor
 
 - Yalnız GTİP yazılınca o kodla karışabilecek başka pozisyonlar nedenleriyle çıkar: aynı BTB gerekçesinde birlikte incelenen pozisyonlar, benzer eşyanın başka pozisyona alındığı BTB’ler, bölüm ve fasıl notlarındaki atıflar, birbirine çok benzeyen pozisyon başlıkları. Her pozisyon için kaç kodda daha yüksek vergi, gözetim, damping, izin gibi yükümlülük bulunduğu yazılır.

@@ -1,0 +1,73 @@
+@28
+# genel
+Bu Fasıl, insan tüketimine uygun olan karkas etleri (yani başlı veya başsız hayvan vücudu), yarı karkaslara (karkasın uzunluğuna kesilmesiyle elde edilen), çeyrek veya daha küçük parçalarına vb., sakatata ve et veya sakatat un ve kaba unlarına, diğer hayvan un ve kaba unlarına (balık ve kabuklu deniz hayvanları, yumuşakçalar ve diğer su omurgasızları **hariç - Fasıl** 3) ayrılmıştır.
+İnsan tüketimi için kullanılmaya uygun olmayan et ve sakatat bu Fasıl **haricindedir (05.11 pozisyonu). Et** veya sakatattan elde edilen insan gıdası olarak kullanılmaya elverişli olmayan unlar, kaba unlar ve pelletler de bu Fasıl **haricinde kalır (23.01 pozisyonu).**
+Sakatat genel olarak 4 kategori halinde gruplanabilir:
+(1) Esas itibariyle insan gıdası olarak kullanılanlar (örneğin; başlar ve bunların kesilmiş parçaları (kulaklar dahil), ayaklar, kuyruklar, kalpler, diller, etin parçalara ayrılmasında ortaya çıkan kalın veya ince artıklar (kırpıntılar) amnion zarı, gırtlak, timus bezleri).
+(2) Sadece eczacılık mamullerinin hazırlanmasında kullanılanlar (Örneğin; safra kesesi, böbreküstü bezleri, plasenta).
+(3) İnsan tüketimi için kullanılan veya eczacılık mamullerinin hazırlanmasında kullanılanlar (örneğin; karaciğer, böbrek, akciğer, beyin, pankreas, dalak, omurilik, yumurtalık, rahim, testis, meme, tiroid bezleri, hipofiz bezleri).
+(4) **Deri** gibi insan tüketimi için veya diğer amaçlarla (örneğin; deri imalatı) kullanılanlar.
+Madde (1)’de yer alan, taze, soğutulmuş, dondurulmuş, tuzlanmış, salamura edilmiş, kurutulmuş veya tütsülenmiş sakatat insan tüketimi için kullanılmaya uygun olduğu takdirde bu Fasılda yer alır, **aksi halde 05.11 pozisyonunda** yer alır.
+Madde (2)’de yer alan taze, soğutulmuş, dondurulmuş veya diğer bir şekilde geçici olarak muhafazaya alınmış sakatat **05.10 pozisyonunda,** kurutuldukları zaman ise **30.01 pozisyonunda** yer alır.
+@29
+Madde (3)’de yer alan sakatat aşağıdaki gibi sınıflandırılır:
+(a) Eczacılık mamullerinin (örneğin; gliserol, aseton, alkol, formaldehit, sodyum borat) hazırlanmasında kullanılmak üzere geçici olarak muhafazaya alındıkları zaman **05.10 pozisyonunda** yer alırlar.
+(b) Kurutuldukları zaman **30.01 pozisyonunda** yer alırlar.
+(c) İnsan tüketimi için kullanılmaya uygun olanlar Fasıl 2’de, olmayanlar **05.11 pozisyonunda** yer alırlar.
+Madde (4)’de yer alan sakatat, insan gıdası olarak kullanılmaya elverişli oldukları zaman Fasıl 2’de, olmadıkları takdirde genellikle **05.11 pozisyonunda** veya **Fasıl 41** de sınıflandırmaya tabi tutulurlar.
+Hayvan bağırsakları mesaneleri ve işkembeleri (balıklarınki hariç), yenilebilir olsun veya olmasın **05.04 pozisyonunda** sınıflandırılır.
+Ayrı olarak sunulan hayvansal yağlar bu Fasıl **haricindedir (Fasıl 15).** (Ancak sanayide kullanılmaya elverişli olsalar dahi 02.09 pozisyonunda yer alan eritilmemiş veya başka surette çıkarılmamış kümes hayvanları yağı ve yağsız et kısmını içermeyen domuz yağı hariçtir). Ancak karkas halindeki etlerin yağları ile et parçalarına yapışık haldeki yağlar et rejimine tabidir.
+**Bu Fasıl ile 16 ncı Fasıldaki et ve sakatat arasındaki farklar.**
+Bu Fasıl, pişirilmiş olmamak şartı ile, önceden haşlanmış veya benzeri bir işleme tabi tutulmuş olsun veya olmasın sadece aşağıda belirtilen hallerde bulunan etleri ve sakatatı kapsar:
+(1) Taze olanlar (nakliye sırasında geçici muhafazayı sağlamak amacıyla tuzlanarak paketlenmiş et ve sakatat dahil).
+(2) Dondurulmadan, yani genel olarak sıcaklığı 0°C civarına düşürmek suretiyle soğutulmuş olanlar.
+(3) Dondurulmuş olanlar, yani, tamamen donuncaya kadar ürünün donma noktasının altında soğutulanlar.
+(4) Tuzlanmış, salamura edilmiş, kurutulmuş veya tütsülenmiş olanlar.
+Hafifçe şeker veya şekerli su solüsyonu serpilmiş et ve sakatat da bu Fasılda sınıflandırılır.
+Yukarıda (1) ila (4). maddelerde yer alan durumlara uyan et ve sakatat, proteolitik enzimlerle (örneğin; papain) yumuşatılma işlemlerine tabi tutulsunlar ya da tutulmasınlar veya kesilmiş, küçük parçalara ayrılmış veya kıyma haline getirilmiş olsalar da bu Fasılda yer alırlar. Ayrıca, Fasılın farklı pozisyonlarındaki ürünlerin karışımı veya kombinasyonları (örneğin; 02.09 pozisyonunda yer alan domuz yağı ile kaplanmış 02.07 pozisyonunda yer alan kümes hayvanlarının etleri) bu Fasılda yer alır.
+Bu Fasılın herhangi bir pozisyonunda yer almayan et ve sakatat, **Fasıl 16** da yer alır, örneğin;
+@30
+(a) Sucuk, sosis ve benzeri ürünler, pişirilmiş olsun veya olmasın (**16.01 pozisyonu**).
+(b) Herhangi bir şekilde pişirilmiş et ve sakatat (kaynatılmış, buhara tabi tutulmuş, ızgara yapılmış, yağda kızartılmış veya fırınlanmış) veya bu Fasılda yer almayan bir şekilde hazırlanmış veya muhafaza edilmiş et ve sakatat (sadece hamur, ekmek kırıntısı ile kaplanmış, mantarla veya biber ve tuz gibi baharatlarla işlem görmüş olanlar dahil) ile karaciğer ezmesi ve pate’leri (**16.02 pozisyonu**)
+Bu Fasıl insan tüketimi için kullanılmaya uygun un veya kaba un halindeki et ve sakatatı da kapsar (pişirilmiş olsun olmasın).
+Bu Fasıldaki et ve sakatatın hava geçirmez şekilde paketlenmesi (örneğin; teneke kutulardaki kurutulmuş etler) halinde de burada yer aldığını belirtmek gerekir. Bununla birlikte, bu paketlere konulan ürünler çoğu kez bu Fasılın pozisyonlarda yer alanlardan daha farklı şekilde hazırlanmakta veya muhafazaya alınmakta olup buna bağlı olarak da **Fasıl 16’da** sınıflandırmaya tabi tutulmaktadırlar.
+Benzer şekilde, bu faslın et ve sakatatları Modifiye Atmosferde Paketleme (MAP) işlemiyle paketlendiğinde bu fasılda yer alır (örn. sığırların taze veya soğutulmuş etleri). MAP işleminde ürünü çevreleyen atmosfer değiştirilir veya kontrol edilir (örn. oksijen içeriğini çıkararak veya azaltarak ve nitrojen veya karbon dioksit içeriğiyle yer değiştirerek veya nitrojen veya karbondioksit içeriğini artırarak).
+## Alt Pozisyon Açıklama Notu.
+**Kemikli**
+Kemikli” ibaresinden, tüm kemikleri bütün olan et ile bazı kısımlarından kemiklerin çıkarıldığı et anlaşılır (örn: baldırsız/inciksiz ve yarı kemiksiz jambonlar). Bu ibare, kemiklerin et dokularına bitişmemesi için yerlerinden çıkarılıp tekrar eklendiği ürünleri kapsamaz.
+# 0201
+Bu pozisyon, 01.02 pozisyonuna giren evcil veya yabani sığırların taze veya soğutulmuş etlerini kapsar.
+@31
+# 0202
+Bu pozisyon, 01.02 pozisyonuna giren evcil veya yabani sığırların dondurulmuş etlerini kapsar.
+# 0203
+Bu pozisyon, ister evcil ister yabani olsun, domuzların (örneğin; yabani erkek domuzlar) taze, soğutulmuş veya dondurulmuş etlerini kapsar. Lifli domuz eti ve yüksek oranda domuz yağı karıştırılmış benzer etler ile et tabakasıyla yapışık yağlar bu pozisyona dahildir.
+@32
+# 0204
+Bu pozisyon, evcil veya yabani koyun (koç, koyun ve kuzular), keçi veya oğlakların taze, soğutulmuş veya dondurulmuş etlerini kapsar.
+## Altpozisyon Açıklama Notu.
+## 0204.10 ve 0204.30 Altpozisyonlar
+0204.10 ve 0204.30 altpozisyonlarında yer alan kuzu eti, 12 aydan daha küçük yaştaki koyun türüne giren bir hayvandan elde edilen ettir. Bu etler, ince doku ve yapıda, pembe kırmızı renkli ve yumuşak görünüşlüdür. Karkas ağırlığı 26 kg.’ı geçmez.
+# 0205
+Bu pozisyon, 01.01 pozisyonunda yer alan canlı hayvanların, taze, soğutulmuş veya dondurulmuş etlerini kapsar.
+@33
+# 0206
+Bu pozisyonda yer alan yenilebilen sakatatlar aşağıdakileri kapsar: başlar ve parçaları (kulaklar dahil), ayaklar, kuyruklar, kalpler, memeler, karaciğerler, böbrekler, dana veya kuzu uykulukları (timus bezleri ve pankreaslar), beyinler, akciğerler, gırtlaklar, etin parçalara ayrılması ile ortaya çıkan kalın veya ince artıklar (kırpıntılar), dalaklar, diller, amnion zarları, omurilikler, yenilebilen deriler, üreme organları (örneğin; döl yatağı, yumurtalıklar, testisler), tiroid bezleri, hipofiz bezleri. Sakatatın sınıflandırılmasında uygulanacak prensipler için, bu Fasılın Genel Açıklama Notlarına bakınız.
+@34
+# 0207
+Bu pozisyon, 01.05 pozisyonunda yer alan canlı evcil kümes hayvanlarının sadece taze, soğutulmuş veya dondurulmuş et ve yenilen sakatatını kapsar.
+Uluslararası ticarette büyük bir öneme sahip kümes hayvanları sakatatı, tavuk, kaz veya ördek karaciğerleridir. Bunlara, kaz veya ördeklerin "yağlı karaciğerleri" girer ve bunlar diğer karaciğerlerden çok daha büyük ve ağır olmaları, daha sert ve yağca zengin olmalarıyla ayrılırlar; bunların renkleri açık bejden, açık kahverengiye kadar değişirken, diğer karaciğerler genel olarak koyu veya açık kızıl renklere sahiptir.
+@35
+# 0208
+Bu pozisyon, insan tüketimi için kullanılmaya uygun olmak kaydıyla 01.06 pozisyonunda yer alan hayvanların (örneğin; tavşan, yabani tavşan, kurbağa, ren geyiği, kunduz, balina, kaplumbağa) et ve sakatatını kapsar.
+# 0209
+Bu pozisyondaki domuz yağı, yağsız et kısımlarını içermeyen domuz yağları ile sınırlandırılmıştır; sadece sanayide kullanılmaya uygun olsalar bile bu tür yağlar bu pozisyona girmektedir. Genel olarak yenilen türdeki etler bu pozisyon **haricindedir** (duruma göre **02.03** veya **02.10 pozisyonu** örneğin; lifli domuz eti ve yüksek oranda domuz yağı karıştırılmış benzer etler ve et tabakasıyla yapışık yağlar).
+Bu pozisyon, özellikle domuz iç yağlarını kapsar. Bunlar eritildiğinde veya başka şekilde çıkarıldığında **15.01 pozisyonunda** yer alırlar.
+Evcil veya yabani kümes hayvan yağlarının (örneğin; kazlarınki) eritilmemiş veya başka surette çıkarılmamış olanları da bu pozisyonda yer alır, eritildiğinde veya başka surette çıkarıldığında ise bu pozisyon **haricindedir (15.01 pozisyonu).**
+Deniz memelilerinin katı yağları bu pozisyon **haricindedir (Fasıl 15).**
+@36
+# 0210
+Bu pozisyon, pozisyonda açıklandığı üzere hazırlanmış her çeşit et ve yenilebilen sakatatı kapsar (yağsız et kısımlarını içermeyen domuz yağı ve kümes hayvanlarının yağlarının eritilmemiş veya başka surette çıkarılmamış olanları **hariç (02.09 pozisyonu).** Bu pozisyon metinlerinde belirlenmiş usullerde hazırlanmış olmak şartıyla, lifli domuz eti ve içine yüksek oranda domuz yağı karıştırılmış benzer etler ile et yapışık yağlar burada yer alır.
+Tuzlanmış, kurutulmuş (suyu alınarak veya dondurularak kurutulanlar dahil) veya tütsülenmiş etler (Örneğin; domuzun sırt, but, kol etleri) eğer bağırsak, mide, mesane torbası, deri veya benzeri kılıflar (tabii veya suni) içine alınmışlarsa bu pozisyonda sınıflandırmaya tabi tutulurlar (önceden küçük parçalara ayrılmamış veya kıyma haline getirilmemiş ve diğer maddelerle kombine edilmemiş olmak **şartıyla) (16.01 pozisyonu).**
+Et ve sakatatın yenilebilen un ve kaba unları da bu pozisyona girer; insan tüketimi için kullanılmaya uygun olmayan (örneğin; hayvan beslemede kullanılan) et veya sakatatın un ve kaba unları bu pozisyon **haricindedir (23.01 pozisyonu).**
+02.06 pozisyonunun Açıklama Not hükümleri, gerekli değişiklikler yapılmak şartıyla, bu pozisyonun yenilebilir sakatatı için de uygulanır.

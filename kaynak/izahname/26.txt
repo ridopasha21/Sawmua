@@ -1,0 +1,228 @@
+@306
+# genel
+26.01 ilâ 26.17 pozisyonları **yalnızca** aşağıdaki şekillerde olan metal cevherleri ile zenginleştirilmiş metal cevherlerini içine almaktadır:
+(A) Metalurji maksadı ile kullanılmasalar dahi, XIV. veya XV. Bölümlerdeki metaller, 28.44 pozisyonundaki metaller veya civanın çıkartılması için metalurji sanayiinde fiilen kullanılan mineralojik türdeki mineraller ve
+(B) Metalurji sanayiinde mutad olmayan işlemlere tabi tutulmamış olan mineraller. **"Metal cevheri"** tabirinden, oluştukları maddeler ile birlikte ve madenden çıkarıldıkları maddelerle birlikte bulunan madenli mineraller anlaşılır. Bu terim, aynı zamanda tabii metal ganglarını da ifade eder (Örneğin; madenli kumlar).
+- Metal cevherleri nadiren daha sonraki metalurjik işlemler için hazırlanmadan önce pazara sunulur. Bu hazırlık işlemlerinin en önemlileri metal cevherlerinin zenginleştirilmesine yönelik olanlardır.
+26.01 ilâ 26.17 pozisyonlarının tatbikinde **"zenginleştirilmiş metal cevheri"** tabirinden, yabancı maddeleri tamamen veya kısmen özel işlemlerle giderilmiş bulunan cevherler anlaşılır.
+Bu yabancı maddeler, taşımanın ekonomik olması açısından veya daha sonra yapılacak metalurjik işlemler için zararlı olmaları nedeniyle giderilmişlerdir.
+26.01 ilâ 26.17 Pozisyonlarındaki ürünlere yapılan işlemler, metalin çıkartılması için metal cevherlerinin hazırlanmasında kullanılan normal işlemler olmak şartıyla, fiziksel, fiziko-kimyasal ve kimyasal işlemler olabilir. Kalsinasyondan, kavrulmadan veya yanmadan (aglomerasyonlu veya aglomerasyonsuz) oluşan değişimler hariç olmak üzere, bu çeşit işlemlerde istenilen metali sağlayan temel unsurların kimyasal bileşimlerinin değiştirilmesi kesin olarak istenilmemektedir.
+Fiziksel ve fiziko-kimyasal işlemler ezme, öğütme, manyetik ayırma, gravimetrik ayırma, eleme, flotasyon, derecelere ayırma, tozların bir araya toplanması (aglomerasyon) (Örneğin; sinterleme veya peletleme ile) suretiyle bunların taneler, bilye şekline veya briketler haline getirilmesi (küçük miktarlarda bağlayıcı madde ilave edilsin edilmesin) kurutma, kalsine etme, oksitleştirme, indirgeme ve magnetik yapıca kavurmalar vb. (fakat sülfatlandırma ve klorid yapma vb. amaçları için yapılan kavurmalarhariç) işlemler de dahildir.
+Kimyasal işlemler, istenmeyen maddenin ayrılmasını esas almaktadır (örneğin; çözme suretiyle ayırma gibi).
+Esas maden cevherinin kimyasal yapısını veya kristal yapısını değiştiren kalsinasyon veya kavurmadan başka işlemler yolu ile elde edilen zenginleştirilmiş maden cevherleri bu Fasıla **dahil değildir** (genellikle **Fasıl 28).** Esas metal cevherinin kimyasal bileşiminde hiçbir değişiklik yapılmamış olsa bile, tekrarlanan fiziksel değişmeler ile (fraksiyonel kristalizasyon veya süblimasyon vb.) elde edilen az veya çok saf ürünler de bu Fasıl **haricindedir.**
+26.01 ilâ 26.17 pozisyonlarındaki metal cevherleri, ticari olarak aşağıda belirtilen maddelerin elde edilmesinde kullanılırlar:
+(1) Fasıl 71’de tarif edilmiş olan kıymetli metaller (gümüş, altın, platin, iridyum, osmiyum, palladyum, rodyum ve rutenyum gibi).
+(2) Bölüm XV’de belirtilen metalurjik adi metaller (demir, bakır, nikel, alüminyum, kurşun, çinko, kalay, tungsten (volfram), molibden, tantal, kobalt, bizmut, kadmiyum, titanyum, zirkonyum, antimon, manganez, krom, germanyum, vanadyum, berilyum, galyum, hafniyum, indiyum, niobyum (Kolombium), renyum, talyum gibi).
+@307
+(3) 28.05’pozisyonundaki civa.
+(4) 28.44 pozisyonundaki metaller.
+Belli durumlarda cevherler ferromangan veya ferrokrom gibi alaşımların elde edilmesinde kullanılır.
+Metinde aksine bir hüküm belirtilmedikçe, birden fazla minerolojik çeşidi ihtiva eden metal cevherleri ve zenginleştirilmiş metal cevherleri Genel Yorum Kuralları 3(b)ye uygun olarak veya 3(c) kuralının uygulanamadığı hallerde, 26.01 ilâ 26.17 pozisyonlarında sınıflandırılır.
+26.01 ilâ 26.17 pozisyonları aşağıdakileri **kapsamazlar:**
+(a) Yukarıda belirtilen metalleri içeren mineraller, şayet:
+>(1) Başka bir pozisyonda belirtilmiş iseler, örneğin kavrulmamış demir piritleri (**25.02 pozisyonu**), tabii kriolit ve tabii şiolit (**25.30 pozisyonu**). (ii) Ticari olarak çıkartılmayan minerallerse, örneğin; toprak boyalar, alunit ve Şaptaşı (**25.30 pozisyonu**), kıymetli ve yarı kıymetli taşlar (**Fasıl 71**) gibi
+(b) Dolomit (**25.18 pozisyonu**), magnezit veya giobertit (**25.19 pozisyonu**) ve karnalit (**31.04 pozisyonu**) gibi magnezyum elde edilmesi için hâlihazırda kullanılan mineraller.
+(c) 28.05 pozisyonundaki alkali metallerle, alkali-toprak. metaller (Örneğin; lityum, sodyum, potasyum, rubidyum, sezyum, kalsiyum, stronsiyum ve baryum); Bu minerallere tuz (**25.01 pozisyonu**), barit ve vinterit (**25.11 pozisyonu**), stronsiyanit, selestit, İzlanda spatı ve aragonit **(25.30 pozisyonu) dahildir.**
+(d) Yataklarından veya ganglarından ayrıştırılmış tabii metaller (külçeler veya daneler gibi) ve tabii alaşımlar **XIV.** veya **XV. bölümlerde** sınıflandırılmışlardır.
+(e) **25.30 pozisyonundaki** nadir toprak metal cevherleri.
+# 2601
+Bu pozisyonda genellikle sınıflandırılan başlıca metal cevherleri şunlardır:
+(a) Speküler demir cevheri ve martit-demir oksitler dahil kırmızı hematit-ve kahverengi hematit (minet)-demir ve kalsiyum karbonat içeren hidratlı demir oksit,
+(b) Limonit, hidratlı demir oksit.
+(c) Magnetit, magnetik demir oksit.
+(d) Siderit veya kalibit demir karbonat.
+@308
+(e) Kavrulmuş demir piritleri veya pirit külleri (aglomere edilmiş olsun olmasın).
+Bu pozisyon aynı zamanda kuru ağırlık üzerinden hesaplandığında %20’den daha az manganezli demir cevherlerini ve zenginleştirilmiş demir cevherlerini de içine alır; (cevherler ve zenginleştirilmiş cevherler 105 ilâ 110 °C de ısıtılmıştır) (26.02 pozisyonu Açıklama Notuna bakınız). Manganez içeriğine bağlı olarak bu cevherler manganezli demir cevherleri ya da demirli manganez cevherleri olarak bilinir.
+Bu pozisyon, boyayıcı madde olarak kullanılan ince bir şekilde öğütülmüş magnetit ve ince bir şekilde öğütülmüş diğer demir cevherlerini **kapsamaz (Fasıl 32).**
+# 2602
+Bu pozisyonda yer alan başlıca metal cevherleri şunlardır:
+(a) Bronit, manganez oksit.
+(b) Rodokrozit (veya dialogite), manganez karbonat.
+(c) Hosmanit, tuzlu manganez oksit.
+(d) Manganit; hidratlı manganez oksit.
+(e) Psilomelan, hidratlı manganez dioksit.
+(f) Pirolüsit (veya polianit), manganez dioksit.
+>Bu pozisyon, aynı zamanda, kuru ağırlık üzerinden hesaplandığında %20 veya daha fazla manganez içermek şartı ile (cevher ve konsantreler 105 ilâ 110 °C’ye ısıtılmışlardır) manganezli demir cevherlerini ve zenginleştirilmiş cevherlerini de içine alır; kuru ağırlık üzerinden hesaplandığında %20’den az manganez içerenler bu pozisyon **haricindedir (26.01 pozisyonu).**
+>Kuru bataryada (pil’de) kullanılmak için hazırlanan pirolusit de bu pozisyon **haricinde kalır (25.30 pozisyonu).**
+# 2603
+Bu pozisyonda genel olarak sınıflandırılan başlıca cevherler şunlardır:
+(a) Atakamit, tabii bakır hidroksi klorür.
+(b) Azurit, bazik bakır karbonat.
+(c) Bornit (veya erubeskit), bakır ve demir sülfürü.
+(d) Burnonit, bakır, kurşun ve antimon sülfürü.
+(e) Brokantit, bazik bakır sülfatı.
+(f) Kalkozit, bakır sülfür.
+(g) Kalkoprit (bakır piritler), bakır ve demir sülfürü.
+(h) Krizokol, hidratlı bakır silikat.
+(ij) Kovellit, bakır sülfür.
+@309
+(k) Kuprit, kuproz oksit.
+(l) Dioptaz, bakır silikat.
+(m) Gri bakır cevheri (genellikle içlerinde gümüş taşıyan), bir bakır ve antimon sülfürü (tetrahedrite veya fahlerz) veya bir bakır ve arsenik sülfürü (tennantit, enargit).
+(n) Malakit, bazik bakır karbonat.
+(o) Tenorit, bakır oksit.
+# 2604
+Bu pozisyonda yer alan başlıca cevherler şunlardır:
+(a) Garnierit, nikel ve magnezyumun çift silikatı.
+(b) Nikolit (nikelin), nikel arsenit.
+(c) Pentlandit, nikel ve demir sülfürü.
+(d) Nikelli pirotit, nikelli demir sülfürü.
+# 2605
+Bu pozisyonda yer alan başlıca cevherler şunlardır:
+(a) Kobaltit, kobalt arsenürü ve sülfürü.
+(b) Heterojenit, hidratlı kobalt oksit.
+(c) Linnait, kobalt ve nikel sülfürü.
+(d) Smaltit, kobalt arsenit.
+# 2606
+Bu pozisyon boksiti içerir (boksit; değişik oranlarda demir oksit, silisyum vb.lerini içeren hidratlı aluminyum oksittir.
+Bu pozisyon, aynı zamanda aluminyum imâlatı için (elektrik fırınlarında kömür-ısı azaltımı, Gross, vb. işlemlerde) metalurjide kullanılmaya uygun veya diğer amaçlar için kullanılan (özellikle aşındırıcıların imalatı için) ısıl işleme tabi tutulmuş (12009C ila 1400°C) boksit’i de kapsar.
+# 2607
+Bu pozisyonda yer alan başlıca cevherler şunlardır:
+(a) Anglezit, kurşun sülfat.
+(b) Seruzit, kurşun karbonat.
+(c) Galena, çoğunlukla içinde gümüş bulunan kurşun sülfür.
+(d) Piromorfit, kurşun fosfat ve kurşun klorid.
+@310
+# 2608
+Bu pozisyonda yer alan başlıca cevherler şunlardır:
+(a) Blend (Sfalerit), çinko sülfür.
+(b) Hamimorfit (yahut kalamin), çinko hidrosilikat.
+(c) Smitzonit, çinko karbonat.
+(d) Zinsit, çinko oksit.
+# 2609
+Bu pozisyonda yer alan başlıca cevherler şunlardır.
+(a) Kasiterit (veya kalay-taşı) kalay oksit.
+(b) Stannit (veya kalay piritleri), kalay, bakır ve demir sülfürü.
+# 2610
+Bu pozisyon, krom ve demir oksit gibi kromitleri (veya krom demir cevherlerini) içerir.
+# 2611
+Bu pozisyonda yer alan başlıca cevherler şunlardır:
+(a) Ferberit, demir tungstat.
+(b) Hubnerit, manganez tungstat
+(c) Scheelite, kalsiyum tungstat.
+(d) Volframit, demir ve manganez tungstat.
+# 2612
+Bu pozisyonda yer alan başlıca uranyum cevherleri şunlardır:
+(a) Autunit, hidratlı uranyum ve kalsiyum fosfat.
+(b) Brannerit, uranyum titanat.
+(c) Karnotit, hidratlı uranyum ve potasyum vanadat.
+(d) Koffinit, uranyum silikat.
+(e) Davidit, uranyum demir titanat.
+(f) Parsonsit, hidratlı uranyum ve kurşun fosfat.
+(g) Pitcblend ve uraninit, uranyum oksit tuzu.
+@311
+(h) Torbernit (veya kalkolit), hidratlı uranyum ve bakır fosfat.
+(ij) Tyuyamunit, hidratlı uranyum ve kalsiyum vanadat.
+(k) Uranofan, kalsiyum-uranyum silikat.
+(1) Uranotorianit, uranyum ve toryum oksit.
+Bu pozisyonda yer alan başlıca toryum cevherleri şunlardır:
+(a) Monazit, toryum ve nadir toprak fosfatı.
+(b) Torit, hidratlı toryum silikat.
+Bu pozisyona metalurji sanayiinde normal olmayan işlemler ile elde edilen ticarette uranyum "konsantresi" olarak bilinen ürünleri dahil değildir **(28.44 pozisyonu).**
+# 2613
+Bu pozisyonda yer alan başlıca molibden cevherleri şunlardır:
+(a) Molibdenit, molibden sülfür.
+(b) Vulfenit, kurşun molibdat.
+>Bu pozisyon, kavrulmuş, zenginleştirilmiş molibden cevherlerini de kapsar (sadece zenginleştirilmiş molibdenin kavrulması suretiyle elde edilmiş "teknik molibtik oksit").
+>Yağlayıcı olarak kullanılmak için hazırlanan molibden bu pozisyon **haricindedir (25.30 pozisyonu).**
+# 2614
+Bu pozisyonda yer alan başlıca cevherler şunlardır:
+(a) İlmenit (veya titanlı demir cevheri) demir titanatı.
+(b) Rutil, anataz ve brukit, titan oksitleri.
+Boyayıcı olarak kullanılmaya mahsus ince bir şekilde öğütülmüş titan cevherleri bu pozisyon **haricindedir(Fasıl 32).**
+@312
+# 2615
+Bu pozisyonda yer alan başlıca zirkonyum cevherleri şunlardır:
+(a) Baddeleyit, zirkonyum oksit.
+(b) Zirkon ve zirkon kumları, zirkonyum silikatlar (kıymetli taş şeklinde olduğu zaman, zirkon **71.03 pozisyonuna** dahildir).
+Bu pozisyonda yer alan başlıca tantal ve niobyum (columbiyum) cevherleri, tantalit ve niobittir (columbit) (Örneğin; demir ve manganezin tantalo-niobatı).
+Bu pozisyonda yer alan başlıca vanadyum cevherleri şunlardır:
+(a) Deskleizit, kurşun ve çinko bazik vanadat.
+(b) Patronit, vanadyum sülfür.
+(c) Rozkoelit (vanadyum mikası), aluminyum ve magnezyumun kompleks vanado- silikatı.
+(d) Vanadinit, kurşun klor vanadat.
+Kalsine etme veya kavurma işlemleri dışında, esas cevherin kimyasal bileşimi veya kristalografik yapısını değiştiren işlemler ile elde edilmiş eritilmiş vanadyum oksitler bu pozisyon **haricindedir** (genellikle **Fasıl 28).**
+Mine imalatında matlaştırıcı olarak kullanılmaya mahsus çok ince öğütülmüş (mikron parçalara ayrılmış) zirkon kumları da bu pozisyon **haricindedir (25.30 pozisyonu).**
+# 2616
+Bu pozisyonda yer alan başlıca cevherler şunlardır:
+(a) Arjantit, gümüş sülfür.
+(b) Kalaverit, altın ve gümüş tellür.
+(c) Serarjirit (veya gümüş boynuzu), gümüş klorürleri ve iyodürleri.
+(d) Polibasit, gümüş ve antimon sülfür.
+(e) Prustit, gümüş ve arsenik sülfür.
+(f) Pirargirit, gümüş ve antimon sülfür.
+(g) Stefanit, gümüş ve antimon sülfür.
+(h) Altın ve platin içeren kumlar; platin içeren kumlar genellikle platin grubunun diğer metallerini (Örneğin; iridyum, osmiyum, palladyum, rodyum ve rutenyum) içerirler.
+@313
+# 2617
+Bu pozisyonda yer alan başlıca cevherler şunlardır:
+(1) **Antimon cevherleri.**
+>(a) Servantit, antimon oksit.
+>(b) Kermesit, antimon oksisülfür.
+>(c) Senarmontit, antimon oksit.
+>(d) Stibnit (veya antimonit), antimon sülfür.
+>(e) Valentinit veya beyaz antimon, antimon oksit.
+(2) **Berilyum cevherleri.**
+>(a) Beril, berilyum ve alüminyumun çift silikatı (kıymetli taş halinde oldukları zaman beril veya adi zümrüt **71.03 pozisyonunda** yer alır).
+>(b) Bertrandit.
+(3) **Bizmut cevherleri.**
+>(a) Bizmutinit (veya kükürtlü bizmut filizi), bizmut sülfür.
+>(b) Bizmutit, hidratlı bizmut karbonat.
+>(c) Bizmut ochre (kırmızı, sarı demir cevheri) (veya bizmit) hidratlı bizmut oksit.
+(4) **Germanyum cevheri.**
+>Germanit, bakır-germono sülfür
+>Metalurji sanayiinde mutat olmayan işlemler ile elde edilmiş, ticarette "zenginleştirilmiş" germanyum olarak bilinen ürünler bu pozisyon **haricindedir** (genellikle **28.25 pozisyonu).**
+(5) **Civa cevherleri.**
+>Sinnabar, civa sülfür.
+>İndiyum, galyum, reniyum, hafniyum, talyum ve kadmiyum, tek özel bir cevherden doğrudan doğruya çıkartılmamaktadırlar. Fakat diğer metallerin (Örneğin; çinko, kurşun, bakır, aluminyum, zinkonyum, molibden) metalürjilerinde yan ürün olarak elde edilmektedirler.
+# 2618
+Bu pozisyon, örneğin; yüksek fırından çıkartılan cürufun suya dökülmesi suretiyle elde edilen granül haldeki cürufu (cüruf kumunu) kapsamaktadır.
+Diğer taraftan, bu pozisyon eritilmiş cürufa tazyikli hava veya buhar verilmesi suretiyle elde edilen cüruf yününü ve Eritilmiş cürufa küçük miktarlarda su ilavesi ile köpüklü hale gelmiş cürufu **kapsamaz (68.06 pozisyonu).** Cüruf çimentoları (**25.23 pozisyonu**) bu pozisyon **haricindedir.**
+@314
+# 2619
+Bu pozisyonda yer alan cüruflar, alüminyum, kalsiyum veya demir silikatlarıdır. Bunlar, demir cevherinin ergitilmesi süresinde (yüksek fırın cürufu), pik demirin rafine edilmesinde veya çeliğin imalâtında (dönüştürülmüş cüruf) elde edilirler. Bu cüruflar, içinde tekrar metal elde etmeye yetecek oranda demir içermesine bakılmaksızın bu pozisyonda yer alırlar. Fosfatik cüruflar (“bazik cüruf” veya “Thomas cürufu") bu pozisyon **haricindedir.** Bunlar önemli gübreler olup, **Fasıl 31’de** sınıflandırılırlar.
+Cüruf ve moloz çimento imalâtında, demir yolunda travers altına konulan dolgu maddesi yapılmasında ve yol inşaatında kullanılırlar. Makadam olarak yol yapımında kullanılmak üzere ezilen kabaca ayıklanan ve derecelenen cüruf **25.17 pozisyonunda** yer alır. Granüle edilmiş cüruf (kum cürufu) bu pozisyon **haricindedir (26.18 pozisyonu).**
+**Dövme demir kırıntıları** demir ve çeliğin dövme, sıcak haddeleme vb. işlemleri sırasında oluşan demir oksit kırıntılarıdır.
+Bu pozisyona ayrıca yüksek fırından çıkan tozlar ve demir veya çelik imalatında ortaya çıkan diğer atıklar da dâhildir. Fakat, kesme, şekil verme veya diğer metal işleme faaliyetlerinde ortaya çıkan metal parça ve kırpıntılar bu pozisyon **haricinde** kalır. Bu kırpıntı maddeler **72.04 pozisyonunda** yer alırlar.
+@315
+# 2620
+Bu pozisyon, arsenik (metal içersin içermesin), metaller veya bunların bileşiklerini içeren ve arsenik veya metallerin çıkartılması için sanayide kullanılan türde olan veya bunların kimyasal bileşiklerin imalinde baz olarak kullanılan türden cüruf, kül ve kalıntıları **(26.18, 26.19 veya 71.12** pozisyonlarında yer alanlar **hariç)** içerir. Bunlar, metal cevherlerinin veya metalürjü ara ürünlerinin (matlar gibi)işlenmesinden ya da, metale mekanik bir işlemin uygulanmadığı elektrolitik, kimyasal veya diğer işlemlerin muameleleri sonucunda elde edilirler. Yıpranmış, aşınmış veya kırılmış metal eşyayı içeren döküntülerin veya metallerin mekanik işlemleri sonucu ortaya çıkmış olan kalıntılar bu pozisyon **haricinde kalmaktadır (Bölüm XIV, XV veya XVI).** Diğer taraftan, demirli olmayan. metalin mekanik işlemleri sonucu ortaya çıkmasına rağmen esas itibariyle oksitler olan kırıntılar da bu pozisyon dâhilinde kalır.
+Bu pozisyona aşağıda yazılı olanlar dâhildir:
+(1) Matlar (bakır, nikel veya kobalt matlar **hariç "Bölüm XV")** ve cüruf veya maden cürufu, örneğin; bakır, çinko, kalay, kurşun vb. yönünden zengin olan cüruflar.
+(2) Galvanizli matlar, erimiş çinko içine daldırılma ile galvanizlemeden kalan artık.
+(3) Metalin rafine edilmesinden veya hazırlanmasından sonra elektrolitik banyodan çıkartılan sulu çamur ve elektro galvanize sulu çamurlar.
+(4) Akümülatör çamuru.
+(5) Metalin elektrolitik rafine edilmesinden kalan artıklar, kurutulmuş veya zenginleştirilmiş blok kalıplar şeklinde olanlar.
+(6) Bakır sülfat imalâtından kalan artıklar.
+(7) Gümüş içeren cevherlerin işlenmesi sonucu meydana gelen saf olmayan kobalt oksitleri,
+(8) Sadece metal çıkartımı (kazanımı) veya kimyasal madde imalatı için kullanılabilen kullanılmış katalizörler.
+(9) Esas itibariyle magnezyum klorür elde edilmesinde kullanılan karnalit kül suyu kalıntısı.
+(10) Kurşunlu benzin ve kurşunlu vuruntuyu önleyici bileşiklerin depolandığı tanklardan elde edilen, esas itibariyle kurşun, kurşun bileşikleri (tetraetilkurşun ve tetrametilkurşun dâhil) ve demir oksitten (depolama tanklarının paslanmasından kaynaklanan) oluşan, kurşunlu benzin tortuları ve kurşunlu vuruntuyu önleyici bileşiklerin çamurları. Bu çamurlar, genellikle, kurşun veya kurşun bileşiklerinin kazanımı için kullanılır ve petrol yağları içermez.
+@316
+(11) Çinko, kurşun veya bakırın eritilmesi sonucu oluşan baca kurumu. Genellikle, bakır ve kurşun eritilmesi sonucu oluşan baca kurumunda arsenik, çinko ve kurşun eritilmesi sonucu oluşan baca kurumunda ise talyum bulunur.
+(12) Çinko, kurşun veya bakırın eritilmesi sonucu oluşan ve oksit, sülfür veya diğer metallerle amalgam halinde bulunan, civa açısından zengin olan cüruf, kül ve kalıntılar.
+(13) Antimon, berilyum, kadmiyum, krom veya bunların karışımlarını içeren cüruf, kül ve kalıntılar. Cüruf, küller ve kalıntılar genellikle bu metalleri içeren ürünlerin işlem (örn. ısıl işlem) görmesinden meydana gelen atıklar halinde bulunur.
+(14) Metallerin veya bunların bileşimlerini yenilemek için kullanılan mürekkep, boyar madde, boyayıcı, boya, parlak boya ve vernik üretimi, formulasyonu ve kullanımı sonucu oluşan atıklardan oluşan cüruf, kül ve kalıntılar.
+Aşağıda yazılı olanlar bu pozisyon haricindedir:
+(a) Şehir atıklarının yakılmasından elde edilen küller ve kalıntılar (**26.21 pozisyonu**).
+(b) Petrol yağlarının depolandığı tanklardan elde edilen esas olarak bu yağları içeren çamurlar (**27.10 pozisyonu**).
+(c) **Fasıl 28’de** kimyasal olarak tanımlanmış bileşikler.
+(d) Kıymetli metaller veya kıymetli metal kaplı metallerin döküntü ve kırpıntıları (ince platin alaşımı şeklindeki kullanılmış veya yıpranmış katalizörler dâhil) ve esas olarak kıymetli metal kazanımı için kullanılan türdeki kıymetli metal veya kıymetli metal bileşiklerinin döküntü ve kırpıntıları (**71.12 veya 85.49 pozisyonu**).
+(e) **Bölüm** XV’deki metallerin işlenmesinde mekanik olarak ortaya çıkan metal kırpıntıları.
+(f) Çinko tozu (**79.03 pozisyonu**).
+# 2621
+Bu pozisyon **26.18, 26:19** veya **26.20** pozisyonlarında **yer almayan** metal cevherlerinin işlenmelerinden veya metalurjik işlemlerden ortaya çıkan kül ve cürufları kapsadığı gibi diğer başka madde ve işlemlerden türeyen kül ve cürufları da kapsar. Her ne kadar bu ürünlerin birçoğu gübre olarak kullanılmakta iseler de bunlar bu pozisyonda sınıflandırılırlar ancak, **Fasıl 31’de yer almazlar** (bazik cüruf hariç).
+Bu pozisyonda yer alan ürünler şunlardır:
+(1) Esas olarak kömür, linyit, turba ve petrolün kazanlarda(utility boiler) yakılmasıyla üretilen mineral kaynaklı kül ve klinger. Bunlar başlıca, çimento imalatında hammadde, asfalt beton yapımında çimentoya takviye olarak, maden ocağı dolgularında, plastik ve boyalarda mineral astar olarak, yapı blokları imalatında hafif agrega ve inşaat sektöründe toprak set, otoyol yokuşu ve köprü ayaklarında toprak set olarak kullanılmaktadır. Bunlar aşağıdakileri kapsamaktadır:
+@317
+>(a) Uçucu kül- Fırın bacası gazları ile sürüklenen ve torba tipi ya da elektrostatik filtre ile gaz akışından alınan çok ince bölünmüş parçacıklar.
+>(b) Taban külü- Fırından çıktıktan hemen sonra gaz akışının karalı hale getirilerek ayrılan daha kaba küller.
+>(c) Kazan cürufu- fırın tabanında ayrıştırılan kaba artıklar.
+>(d) FBC külü(Fluidised bed combustor ash) kömür veya petrolün akıcı hale gelmiş olan kireç taşı ya da dolomit yatağında yakılması sonucu oluşan inorganik kalıntılar.
+(2) Deniz yosunu ve diğer bitkisel küller. Bu pozisyonda yer alan deniz yosunu külü, bazı deniz yosunu tiplerinin yanıp kül olmalarından elde edilmektedir. Ham şekilde olduğu zaman, ağır, kaba, siyahımsı bir maddedir, fakat rafine edildiği zaman donuk beyaz bir tozdur. Bu madde esas itibariyle iyot çıkartılmasında veya cam sanayiinde kullanılır.
+>Bu grup, aynı zamanda tamamıyla silisyum dioksitten oluşan ve esas olarak ses yalıtıcı tuğlalar veya diğer ses yalıtıcı maddelerin imalatında kullanılan pirinç kavuzu külünü de içerir.
+(3) Kemiklerin açık havada kalsine edilmesinden elde edilen kemik külü. Toprağın ıslah edilmesinde kullanılmasından ayrı olarak, bu ürün bakır eritme sanayiinde külçe kalıplarının kaplanmasında kullanılır. Kemiklerin kapalı kaplarda kalsine edilmek suretiyle elde edilen hayvan karası bu pozisyon **haricinde kalır (38.02 pozisyonu).**
+(4) Şeker sanayiinde şeker pancarı melasının yıkanması, yakılıp kül edilmesi vb. işlemler sonucunda arta kalan artıklardan elde edilen ham potasyum tuzları.
+(5) Şehir atıklarının yakılmasından elde edilen küller ve kalıntılar (38)inci Fasıl 4 nolu notuna bakınız). Bu küller ve kalıntılar çoğunlukla klinger ve bazı toksik metal (örn. kurşun) karışımından oluşur ve genellikle doldurulmuş topraklar üzerinde geçici yol yapımında agregatlar yerine kullanılır. Bu tür kül ve kalıntıların metal içeriği metallerin veya metal bileşiklerinin kazanımına imkan vermez.
+>Silisyum, ferrosilisyum ve zirkonya üretiminden yan ürün olarak toplanan, genellikle betonda, lifli çimentoda veya ateşe dayanıklı dökülebilir malzemelerde puzolanik katkı maddesi olarak ve polimerlerde katkı maddesi olarak kullanılan, kimyasal olarak ayrı tanımlanmış silis dumanı bu pozisyon haricindedir (28.11 pozisyonu).

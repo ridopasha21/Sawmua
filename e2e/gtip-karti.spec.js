@@ -24,6 +24,6 @@ test('GTİP kartı: tarife izahnamesi kodla değişir, işlenmeyen fasılda bunu
   await expect(izahname).toContainText('deriden yapılmış ve dış tabanı');
   await izahname.getByText('Fasıl 64 genel açıklamaları').click();
   await expect(izahname.getByText('Astar oluşturan maddelerin sınıflandırmada herhangi bir etkisi yoktur.')).toBeVisible();
-  await page.goto('/kart/?gtip=851632000011');
-  await expect(izahname).toContainText('Fasıl 85 izahnamesi henüz işlenmedi');
+  await page.goto('/kart/?gtip=392690600000');
+  await expect(izahname).toContainText('Fasıl 39 izahnamesi henüz işlenmedi');
 });
