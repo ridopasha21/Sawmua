@@ -1,7 +1,7 @@
 // Türk Petrol Kanunu (6491) kapsamındaki ithalatta istisnalar: PETR1 (arama), PETR2 (üretim). Kontrol: 26.12.2026.
 // Sonuç: 'alinmaz' şartları varsa alınmaz · 'odenir' · 'istisnayok' bu eşya için istisna yok · 'belirsiz' kaynaklar çelişiyor ya da susuyor;
 // belirsiz satır hiçbir zaman muaf sayılmaz. once: o günden önceki işlemde satırın yerine geçen kayıt (yeni hüküm geriye yürütülmez).
-// GİB özelgesini Maviş resmî nüshadan okudu (PR #339 denetimi, 26.12.2026); adresi olmadığı için yalnız tarih ve sayısıyla anılır.
+// GİB görüşü, GİB sitesindeki resmî nüshadan okundu (26.12.2026).
 const mevzuat = (no, tur) => 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=' + no + '&MevzuatTur=' + tur + '&MevzuatTertip=5';
 const KARAR = 'https://karararama.danistay.gov.tr/';
 
@@ -17,7 +17,7 @@ export const KAYNAKLAR = Object.freeze({
   emy: { ad: 'Danıştay 7. Daire, 11.12.2025, E.2025/2511, K.2025/4324', url: KARAR },
   genelge: { ad: 'Genelge 2016/24', url: 'https://ticaret.gov.tr/data/5d483fb113b8762b40ceaef3/4cadfbd47a62afc2b247b7e2da272fd6.pdf' },
   igv: { ad: '3351 sayılı Karar m.4/6 (11508 sayılı Karar, RG 11.07.2026/33307)', url: 'https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-9.pdf' },
-  gib: { ad: 'GİB özelgesi, 26.03.2015, 70903105-165.01.03[232]-E.29920' },
+  gib: { ad: 'GİB özelgesi, 26.03.2015, 70903105-165.01.03[232]-E.29920', url: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT%2FUNIVERSAL%2F2025%2F26032015_29920.pdf' },
   kodlar: { ad: 'Ticaret Bakanlığı muafiyet kodları', url: 'https://ticaret.gov.tr/gumruk-islemleri/dijital-gumruk-uygulamalari/edi-xml-referans-mesajlari/muafiyet-kodlari' },
 });
 

@@ -56,12 +56,11 @@ test('PETR kodunun belge seçeneğiyle eşleşmesi kesin talimat olarak verilmez
   assert.match(kod, /doğrulanamadı/); assert.doesNotMatch(kod, /yalnız “/);
 });
 
-test('Her dayanak resmî kaynağa bağlı; adresi olmayan tek dayanak tarih ve sayısıyla anılan GİB özelgesidir', () => {
+test('Her dayanak resmî kaynağa bağlı', () => {
   const kullanilan = [...SATIRLAR.flatMap(s => [...s.dayanak, ...(s.once?.dayanak ?? [])]), ...SARTLAR.flatMap(s => s[2])].map(d => d[0]);
   assert.deepEqual([...new Set(kullanilan)].sort(), Object.keys(KAYNAKLAR).sort());
   for (const [id, k] of Object.entries(KAYNAKLAR)) {
-    if (id === 'gib') { assert.equal(k.url, undefined); assert.match(k.ad, /26\.03\.2015.*29920/); }
-    else assert.match(new URL(k.url).hostname, /(^|\.)(mevzuat\.gov\.tr|resmigazete\.gov\.tr|ticaret\.gov\.tr|danistay\.gov\.tr)$/, id);
+    assert.match(new URL(k.url).hostname, /(^|\.)(mevzuat\.gov\.tr|gib\.gov\.tr|resmigazete\.gov\.tr|ticaret\.gov\.tr|danistay\.gov\.tr)$/, id);
   }
   for (const s of SATIRLAR) assert.ok(s.dayanak.length, s.id);
 });
