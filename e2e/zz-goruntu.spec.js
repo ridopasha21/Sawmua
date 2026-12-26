@@ -14,7 +14,7 @@ for (const tema of ['light', 'dark']) test('goruntu ' + tema, async ({ page }) =
   if (tema === 'light') {
     await alan.fill('zxqwv'); await page.waitForTimeout(1500); await cek('6-yok');
     await page.setViewportSize({ width: 320, height: 640 }); await page.goto('/kiymet/'); await page.waitForTimeout(700); await cek('7-dar');
-    await page.goto('/hesap/#kkdf'); await page.waitForTimeout(1200); await cek('8-kkdf');
+    await page.goto('/hesap/#kkdf'); await page.waitForTimeout(1200); await cek('8-kkdf'); await page.goto('/kart/'); await page.waitForTimeout(900); await cek('11-kartdar'); await page.goto('/gecici/onizleme/'); await page.waitForTimeout(900); await cek('12-onizleme'); await page.locator('#site-ara').fill('8517.13'); await page.waitForTimeout(1500); await cek('13-onizleme-ara');
     await page.setViewportSize({ width: 1280, height: 800 }); await page.goto('/'); await alan.fill('gözetim'); await page.waitForTimeout(900); await cek('9-genis');
     await page.goto('/muayene-rehber/?mod=ihracat'); await page.waitForTimeout(700); await cek('10-rehber');
   }
