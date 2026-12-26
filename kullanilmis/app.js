@@ -1,10 +1,9 @@
 // Kullanılmış makine ithalatı: arayüz. Kurallar modules/kullanilmis-rehber.js’te, liste data/gumruk/kullanilmis.json’da.
 // Yazılanlar saklanmaz ve gönderilmez; adres çubuğuna yalnız GTİP yazılır (bağlantı paylaşılabilsin diye).
 import { kullanilmisYukle, kullanilmisBul } from '../modules/kullanilmis.js';
-import { degerlendir, sorular, esyaAdi, listeOzeti, tanimYaz, miktarYaz, dolarYaz } from '../modules/kullanilmis-rehber.js';
+import { degerlendir, sorular, esyaAdi, listeOzeti, noktali, tanimYaz, miktarYaz, dolarYaz } from '../modules/kullanilmis-rehber.js';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodlaAra } from '../modules/tarife-calisma.js';
-import { noktali } from '../modules/gtip-karti.js';
 import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
 
 const $ = id => document.getElementById(id);

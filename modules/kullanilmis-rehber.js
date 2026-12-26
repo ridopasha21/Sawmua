@@ -5,6 +5,7 @@ import { kullanilmisBul } from './kullanilmis.js';
 import { donemDisi, donemUyarisi, listeDonemi } from './liste-donemi.js';
 
 const tr = iso => iso.split('-').reverse().join('.');
+export const noktali = d => d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5');
 
 /** Türkçe sayı → tam binde birim (BigInt): “12.500” on iki bin beş yüz, “12.500,5” ve “12500.5” ondalıklıdır. Okunamazsa null. */
 export function sayiOku(yazi) {
@@ -80,7 +81,7 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
   if (!donem || donemDisi(veri, tarih)) return { durum: 'donem', baslik: 'Bu tarih için liste henüz işlenmedi',
     aciklama: (donemUyarisi(veri, tarih) || 'Listenin hangi döneme ait olduğu okunamadı.') + ' Eski listenin kıymeti ve yaş sınırı bu tarih için gösterilmez.', kontroller: [], notlar: [] };
   const x = kullanilmisBul(veri, gtip), notlar = [];
-  if (x?.eski) notlar.push('Liste bu kodun bölünmeden önceki hâliyle (' + x.eski.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5') + ') yazılmış.');
+  if (x?.eski) notlar.push('Liste bu kodun bölünmeden önceki hâliyle (' + noktali(x.eski) + ') yazılmış.');
   if (!x) return { durum: 'liste-disi', izin: '0962', belge: BELGE_0962, satir: null, baslik: 'İzin gerekir: 0962 (liste dışı)',
     aciklama: 'Bu kod Ek-1 listesinde yok. Yaş sınırı ve asgari kıymet yazılı değil, ama kullanılmış eşya yine izinsiz giremez (m.4/3).', kontroller: [],
     notlar: ['Başvuruda ithalatçının niteliğine, eşyanın miktarına, iç piyasadan tedarikine, ekonomik ömrüne ve verimliliğine bakılır (m.7/7).'], belgeler: basvuruBelgeleri('0962') };
