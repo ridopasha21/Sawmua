@@ -5,6 +5,7 @@ const SSS = { ad: 'Ticaret Bakanlığı · Tarife soruları', url: 'https://tica
 const SISTEM = { ad: 'BTB E-Başvuru Sistemi', url: 'https://uygulama.gtb.gov.tr/BTBBasvuru/AnaSayfa' };
 const KILAVUZ = { ad: 'BTB E-Başvuru Kılavuzu (PDF)', url: 'https://uygulama.gtb.gov.tr/BTBBasvuru/docs/klvzyy.pdf' };
 const NOTLAR = { ad: 'Başvuru yapmadan önce okuyunuz (PDF)', url: 'https://uygulama.gtb.gov.tr/BTBBasvuru/docs/btb_not.pdf' };
+const AYM = { ad: 'Anayasa Mahkemesi kararı, E.2025/269, K.2026/72 (PDF)', url: 'https://www.resmigazete.gov.tr/eskiler/2026/06/20260602-6.pdf' };
 const FORM = { ad: 'BTB Başvuru Formu (PDF)', url: 'https://ticaret.gov.tr/data/5d48373913b8762b40ceae6d/BTBbasform.pdf' };
 
 export const REHBER = {
@@ -29,8 +30,8 @@ export const REHBER = {
     { id: 'btb-hazirlik', ad: 'Başvurmadan önce', giris: 'Kararın hızı ve doğruluğu, ürünü ne kadar iyi anlattığına bağlıdır.', adimlar: [
       { b: 'Her ürün için ayrı başvur',
         m: ['Bir başvuruda yalnız bir kalem eşya olur.', 'Aynı ürün için yalnız bir kez başvurabilirsin. Geçerli BTB’n varken aynı ürüne ikinci BTB düzenlenirse hepsi, verildikleri tarihten başlayarak hükümsüz olur.'],
-        d: [[TEBLIG, '7'], [TEBLIG, '9']],
-        dogrulanmadi: 'Tebliğ, ikinci BTB için Gümrük Kanunu m.241/1’deki usulsüzlük cezasını da öngörür. Anayasa Mahkemesi bu fıkradaki, ikincil düzenlemelere aykırılığa ilişkin ibareyi iptal etti. Cezanın bugün uygulanıp uygulanmadığı kesinleşmedi.' },
+        d: [[TEBLIG, '7'], [TEBLIG, '9'], [KANUN, '241'], AYM],
+        uyari: 'Tebliğ, ikinci BTB için Gümrük Kanunu m.241/1’deki cezayı da yazar. Anayasa Mahkemesi bu fıkranın ikincil düzenlemelere ilişkin kısmını iptal etti; iptal 2 Haziran 2026’da yayımlandı. Bugünkü işlemde yalnız Tebliğ’deki bu atfa dayanarak ceza verilemez. Daha eski işlem kendi tarihine göre ayrıca incelenir.' },
       { b: 'Ürünü ayrıntılı anlat',
         m: ['Ne olduğunu, neyden yapıldığını, nasıl üretildiğini, kıymetini ve nerede kullanıldığını yaz. Marka ve model bilgisini ekle.', 'Tahmin ettiğin kodu yazmak isteğe bağlıdır.'],
         d: [[TEBLIG, '11'], [TEBLIG, '12']],
@@ -83,12 +84,13 @@ export const REHBER = {
         m: ['Gelen eşya, BTB’de anlatılan eşyayla her bakımdan aynı olmalı. Gümrük, eşya çekilirken BTB’ni bildirmeni isteyebilir.'],
         d: [[TEBLIG, '16'], [YONETMELIK, '28']] },
       { b: '6 yıl geçerlidir, erken de bitebilir',
-        m: ['Süre, veriliş tarihinden başlar.', 'Tarife cetveli ya da uyulması gereken Dünya Gümrük Örgütü kararı değişir ve BTB buna uymazsa, değişikliğin Resmî Gazete’de yayımlandığı gün biter. İdare BTB’yi iptal eder ya da değiştirirse sana tebliğ edildiği gün biter.'],
+        m: ['Süre, veriliş tarihinden başlar.', 'Tarife cetveli ya da uyulması gereken Dünya Gümrük Örgütü kararı değişir ve BTB buna uymazsa, değişikliğin Resmî Gazete’de yayımlandığı gün biter. İdare BTB’yi yeniden inceleyip iptal eder ya da değiştirirse, bu karar sana tebliğ edildiği gün biter.', 'Verdiğin bilgi yanlış ya da eksik olduğu için iptal edilirse tebliğ beklenmez; iptal, kararın verildiği tarihten itibaren geçerlidir.'],
         d: [[TEBLIG, '17'], [TEBLIG, '19'], [TEBLIG, '20'], [KANUN, '9']] },
-      { b: 'Sözleşmen varsa 6 ay daha',
-        m: ['BTB erken biterse ve bitmeden önce ona dayanarak bağlayıcı alım ya da satım sözleşmesi yaptıysan, onu 6 ay daha kullanabilirsin. İthalat, ihracat ya da ön izin belgesi verirsen o belgenin süresi esas alınır.'],
+      { b: 'Sözleşmen varsa bazı hallerde 6 ay daha',
+        m: ['Üç halde geçerlidir: tarife cetveli değişti, Dünya Gümrük Örgütü kararı değişti ya da idarenin iptal veya değişiklik kararı sana tebliğ edildi. BTB bitmeden önce ona dayanarak bağlayıcı alım ya da satım sözleşmesi yaptıysan, Resmî Gazete yayımından ya da tebliğden itibaren 6 ay daha kullanabilirsin.',
+          'Bu kullanım kanunda sayılan amaçlarla sınırlıdır; ithalat ya da ihracat vergisinin belirlenmesi bunlardan biridir. İthalat, ihracat ya da ön izin belgesi verirsen o belgenin süresi esas alınır.'],
         d: [[KANUN, '9'], [TEBLIG, '15']],
-        uyari: 'Bu hak, yanlış ya da eksik bilgi yüzünden iptal edilen BTB’de yoktur.' },
+        uyari: 'Altı yıllık süre dolduysa, BTB yanlış ya da eksik bilgi yüzünden iptal edildiyse ya da ikinci BTB yüzünden hükümsüzse bu hak yoktur.' },
     ] },
   ],
 };

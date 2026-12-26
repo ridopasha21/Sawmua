@@ -15,7 +15,7 @@ test('BTB başvurusu rehberi açılır, sitedeki BTB aramasına bağlanır', asy
   await page.goto('/rehber/?konu=btb-basvuru');
   await expect(page.locator('.rehber-bolum')).toHaveCount(5);
   await expect(page.locator('#btb-basvur')).toContainText('Doğu Marmara');
-  await expect(page.locator('.dogrulanmadi')).toHaveCount(2);
+  await expect(page.locator('.dogrulanmadi')).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.getByRole('link', { name: 'Sitede BTB ara' })).toHaveAttribute('href', '../gtip/#btb');
 });
