@@ -22,7 +22,7 @@ export const HEDEFLER = Object.freeze([
   ['kiymet/#gun-form', 'Sonradan çıkan kıymette son günü bul', 'Gümrük kıymeti › Hesaplar', 'istisnai kıymet, sonradan çıkan kıymet, istisnai kıymet son gün'],
   ['kiymet/#emsal-form', 'Kıymeti emsalle karşılaştır', 'Gümrük kıymeti › Şüphe Adımları', 'emsal kıymet, emsal karşılaştır'],
   // Araştırma ve tarife
-  ['kart/', 'GTİP araştır', 'Araştırma', 'gtip, gtip bul, gtip sorgula, gümrük tarife, tarife cetveli, hs kodu, ithal etmek, ithalat yapmak, ithalat, hangi belgeler gerekli, ithalat belgeleri, ithalat izni, bir ürünün vergisi, bir kodun önlemleri'],
+  ['kart/', 'GTİP araştır', 'Araştırma', 'gtip, gtip bul, gtip sorgula, gümrük tarife, tarife cetveli, hs kodu, ithal etmek, eşya ithal edeceğim, ithalat yapmak, ithalat, hangi belgeler gerekli, ithalat belgeleri, ithalat izni, bir ürünün vergisi, bir kodun önlemleri'],
   ['kart/#soru-bolum', 'Ne sormalı?', 'Araştırma', 'ne sormalı, eşyayı tanımak için soru'],
   ['kart/#karar-bolum', 'Kararlarım', 'Araştırma', 'kararlarım, verdiğim kodlar'],
   ['kart/#takip-bolum', 'Takip listem', 'Araştırma', 'takip listem, takip listesi, izlediğim gtip'],
@@ -50,6 +50,7 @@ export const HEDEFLER = Object.freeze([
   ['rehber/', 'Rehberler', 'Rehberler', 'rehber, rehberler, nereden başlamalı'],
   ['rehber/?konu=ilk-ticaret', 'İlk ithalat ve ihracat rehberi', 'Rehberler', 'ilk ithalat, ilk ihracat, ilk kez ithalat, ilk kez ihracat, nasıl ithalat yapılır, ithalatçı olmak, ihracatçı olmak, ykts, yükümlü kayıt, bilge kodu, bilge şifresi, kullanıcı kodu, ihracatçı birliği, birlik üyeliği, tek pencere, müşavir şart mı, kim beyan verir'],
   // KEMT ve memur araçları
+  ['./#muayene', 'Muayene bölümleri', 'Ana sayfa', 'muayene, muayene yapmak, muayene yapıyorum, muayene işleri, muayene memuru'],
   ['kemt/', 'KEMT varakası hazırla', 'KEMT varakası', 'kemt, kemt varakası, kaçak eşya, kaçak eşya tespit varakası, varaka, ürün havuzu, tespit tutanağı'],
   ['muayene-kontrol/', 'Muayene kontrol listesi', 'Kontrol listesi', 'muayene kontrol listesi, kontrol listesi, neyi kontrol ederim'],
   ['muayene-kontrol/#tev-form', 'TEV tutarını hesapla', 'Muayene kontrol listesi › TEV hesabı', 'tev, telafi edici vergi, tev hesapla, tev hesabı, tev tablosu'],
@@ -73,7 +74,7 @@ export const HEDEFLER = Object.freeze([
   ['yolcu/#sss-h9', 'Nakit için yolcu vergisi uygulanır mı?', 'Yolcu muayenesi › Bilgi Bankası', 'nakit para, döviz getirmek, para sınırı, yanımda para'],
   // Taşıt
   ['tasit/', 'Yabancı plakalı taşıt rehberi', 'Yabancı plakalı taşıt', 'yabancı plakalı taşıt, yabancı plaka, yabancı plakalı araç, turistik taşıt, arabayla gelmek, araba, araç, taşıt'],
-  ['tasit/#kim', 'Aracı kim getirebilir?', 'Yabancı plakalı taşıt', 'araba getirmek, araç getirmek, yurt dışından araba, kim getirebilir, almanyadan araba getirmek, yabancı plakalı araçla gelmek'],
+  ['tasit/#kim', 'Aracı kim getirebilir?', 'Yabancı plakalı taşıt', 'araba getirmek, araç getirmek, yurt dışından araba, kim getirebilir, almanyadan araba getirmek, yabancı plakalı araçla gelmek, yabancı plakalı araçla geliyorum'],
   ['tasit/#piramit', 'Taşıt mevzuat piramidi', 'Yabancı plakalı taşıt', 'mevzuat piramidi, taşıt mevzuatı'],
   ['tasit/#rehber', 'Taşıt işlem rehberi ve süre', 'Yabancı plakalı taşıt', 'taşıt süresi, 730 gün, araç kalış süresi, araç süre hesabı, taşıt işlem rehberi'],
   ['tasit/#neyap', 'Taşıtta ne yapmalıyım?', 'Yabancı plakalı taşıt', 'taşıt ne yapmalıyım, taşıt süre uzatımı, araç süresi doldu, süresi geçmiş araç, taşıtsız çıkış, araç kaza yaptı'],
@@ -83,7 +84,7 @@ export const HEDEFLER = Object.freeze([
   ['tasit/#arama', 'Taşıt mevzuatında ara', 'Yabancı plakalı taşıt', 'taşıt mevzuat arama'],
   ['tasit/#metin', 'Taşıt Tebliği ve yazılar', 'Yabancı plakalı taşıt', 'taşıt tebliği, taşıt genelgesi'],
   // Kargo
-  ['kargo/', 'Gönderim hangi yoldan gelir?', 'Hızlı kargo', 'kargo, hızlı kargo, kargom gümrükte, gümrüğe takıldı, yurt dışından sipariş, sipariş verdim, internetten alışveriş, temu, aliexpress, amazon, posta, ptt, koli'],
+  ['kargo/', 'Gönderim hangi yoldan gelir?', 'Hızlı kargo', 'kargo, hızlı kargo, kargom gümrükte, gümrüğe takıldı, yurt dışından sipariş, sipariş verdim, yurt dışından sipariş verdim, internetten alışveriş, temu, aliexpress, amazon, posta, ptt, koli'],
   ['kargo/#ithalat', 'Kargoyla gelen eşya', 'Hızlı kargo › İthalat', 'kargo ithalat, kargoyla gelen eşya, posta ile gelen eşya'],
   ['kargo/#ihracat', 'Kargoyla ihracat', 'Hızlı kargo › İhracat', 'mikro ihracat, kargoyla ihracat, etgb, e-ihracat, yurt dışına kargo, yurt dışına satış'],
   ['kargo/#esya', 'Kargoda yasak ve şartlı eşya', 'Hızlı kargo', 'kargoda yasak eşya, kargoyla gelmez, yasak ürünler, şartlı eşya'],
@@ -96,7 +97,7 @@ export const HEDEFLER = Object.freeze([
   ['kargo/#olaylar', 'Kargo örnek olayları', 'Hızlı kargo', 'kargo örnek olay'],
   ['kargo/#mevzuat', 'Kargo mevzuatı', 'Hızlı kargo', 'kargo mevzuatı'],
   // İhracat, özel rejimler ve transit
-  ['muayene-rehber/?mod=ihracat', 'İhracat ve özel rejimler', 'İhracat ve Özel Gümrük Rejimleri', 'ihracat, ihracat yapmak, ihraç etmek, dahilde işleme, dir, diib, hariçte işleme, hir, geçici ihracat, geri gelen eşya, ata karnesi, konsinye ihracat, bedelsiz ihracat, ev eşyası, antrepo, geçici ithalat, fuar eşyası, yerinde gümrükleme'],
+  ['muayene-rehber/?mod=ihracat', 'İhracat ve özel rejimler', 'İhracat ve Özel Gümrük Rejimleri', 'ihracat, ihracat yapmak, ihraç etmek, eşya ihraç edeceğim, dahilde işleme, dir, diib, hariçte işleme, hir, geçici ihracat, geri gelen eşya, ata karnesi, konsinye ihracat, bedelsiz ihracat, ev eşyası, antrepo, geçici ithalat, fuar eşyası, yerinde gümrükleme'],
   ['muayene-rehber/?mod=ihracat#islem', 'İhracat işlem rehberi', 'İhracat ve Özel Gümrük Rejimleri', 'ihracat adımları, ihracat işlem rehberi, ihracat belgeleri, ihracat nasıl yapılır'],
   ['muayene-rehber/?mod=ihracat#sss', 'İhracat soruları', 'İhracat ve Özel Gümrük Rejimleri › SSS', 'ihracat soruları'],
   ['muayene-rehber/?mod=ihracat#analiz', 'İhracat olay analizi', 'İhracat ve Özel Gümrük Rejimleri', 'ihracat olay analizi'],

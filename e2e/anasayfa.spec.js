@@ -61,22 +61,3 @@ test('Her işin maskotu ayrı, duruşu adıma uyar; ekran okuyucuya okunmaz', as
   await git('kemt', 4);
   await expect(maskot('kemt').locator('.m-iz')).toHaveCSS('opacity', '1');
 });
-
-test('“Ne yapmak istiyorsun?” işe götürür; Muayene satırı kapalı başlığı açar', async ({ page }) => {
-  for (const [genislik, yukseklik] of [[320, 640], [390, 844], [1280, 800]]) {
-    await page.setViewportSize({ width: genislik, height: yukseklik });
-    await page.goto('/');
-    const satirlar = page.getByRole('region', { name: 'Ne yapmak istiyorsun?' }).getByRole('link');
-    await expect(satirlar).toHaveCount(8);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(genislik)).toBeTruthy();
-    for (const kutu of await satirlar.evaluateAll(l => l.map(a => a.getBoundingClientRect().height))) expect(kutu).toBeGreaterThanOrEqual(44);
-  }
-  await expect(page.locator('.mua-grup')).not.toHaveAttribute('open', '');
-  await page.getByRole('link', { name: 'Muayene yapıyorum' }).click();
-  await expect(page.locator('.mua-grup')).toHaveAttribute('open', '');
-  await expect(page.locator('.mua-grup a[href="./kemt/"]')).toBeVisible();
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Yabancı plakalı araçla geliyorum' }).click();
-  await expect(page).toHaveURL(/\/tasit\/#kim$/);
-  await expect(page.getByRole('tab', { name: 'Kim Getirebilir / Getiremez' })).toHaveAttribute('aria-selected', 'true');
-});
