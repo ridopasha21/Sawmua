@@ -6,14 +6,14 @@ import { asTl, cents } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { birimCarpimi, kulceKodu } from '../kemt/birim.js';
 import { validDate } from '../hesaplama.js';
 import { gtipTaxes, taxGuidance, taxPeriodText, taxRateText } from './gtip-tax.js';
-import { kulceDusumluKdv, otvKarari, requiresSpecialExcise } from './ithalat-otv-kdv.js?v=kulce-kdv';
+import { kulceDusumluKdv, requiresSpecialExcise } from './ithalat-otv-kdv.js?v=kulce-kdv';
 import { kulturUygulanmaz, kulturKesintisi, KULTUR_KAYNAK } from './kultur-kesintisi.js?v=kemt-kultur';
 import { trtBandrolSatirlari, trtOlasi, RESMI } from './vergi-onlem.js';
 import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
 import { maktuTabani, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
 import { GRUP_ADLARI, gtsDisiMetni, menseIgv, menseOrani, ulkeBul } from './mense.js';
 import { kapsamUyarisi } from './veri-kapsami.js';
-import { donemBul } from './donem.js';
+import { donemBul, donemKodlari, kodGecerli } from './donem.js';
 import { decimal, divideBy, fixed, mul } from './decimal.js';
 import { ikiKat } from './yolcu.js';
 
@@ -50,15 +50,16 @@ export function menseKurali(veri, gtip, tarih, ad) {
   if (m.gtsDisi) notlar.push(gtsDisiMetni(ulke, m.gtsDisi));
   if (m.tarimdaSutunYok) notlar.push('Tarım ürünlerinde bu ülke için tabloda ayrı sütun yok; anlaşmadaki kota ve tavizleri ayrıca kontrol et.');
   const gv = { kind: 'GV', gtip: noktali(d), percent: m.GV.oran, source: m.kaynak, column: ulke.ad, mense: ulke.ad,
-    authority: m.karar + ', ' + m.liste + ' · ' + m.sayfa + ' · satır ' + m.satir + ' · ' + ulke.ad + ': ' + grup + ' sütunu',
+    authority: m.karar + ', ' + m.liste + ' · ' + m.sayfa + ' · ' + m.yer + ' · ' + ulke.ad + ': ' + grup + ' sütunu',
     start: meta.baslangic, checkedThrough: meta.bitis, verifiedOn: meta.kontrol, verificationOnly: true, table: true, footnotes: [] };
   const iv = veri.igv ? menseIgv(veri.igv, veri.gv, d, ulke) : null;
   let igv = null;
   if (iv && iv.oran !== null) {
-    igv = { percent: iv.oran, source: veri.igv.meta.url, authority: veri.igv.meta.karar + ', ' + iv.ek.replace(/^\d+ sayılı Karar /, '') + ' · satır ' + iv.satir + ' · ' + ulke.ad +
+    igv = { percent: iv.oran, source: iv.kaynak, authority: veri.igv.meta.karar + ', ' + iv.ek.replace(/^\d+ sayılı Karar /, '') + ' · ' + iv.yer + ' · ' + ulke.ad +
       (iv.digerUlkeler !== null ? ' (Diğer Ülkeler ' + yuzde(iv.digerUlkeler) + ')' : '') };
     for (const n of iv.dipnotlar) if (n.metin) notlar.push('İGV dipnot (' + n.no + '): ' + n.metin);
   }
+  if (iv?.elle) notlar.push('Bu tarih için İGV otomatik verilmiyor: 11508 sayılı Kararın geçiş maddesi (geçici m.1) yoruma açık. İGV’yi elle doğrula.');
   if (m.GV.tercihli || iv?.tercihli) notlar.push('İndirimli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS). Belge yoksa menşeyi “Diğer Ülkeler” bırak. A.TR ile gelen ama AB veya Türk menşeli olmayan eşyada İGV Diğer Ülkeler oranıyla alınır (3351 m.2/2).');
   return { ulke, gv, igv, emy: m.EMY?.oran ?? null, notlar };
 }
@@ -129,9 +130,9 @@ export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
   const d = rakam(g.gtip), tamKod = d.length === 12, tarih = g.tarih;
   const kapsam = validDate(tarih) ? kapsamUyarisi(tarih) : 'Vergiye esas tarihi gir.';
   if (kapsam) notlar.push(kapsam);
-  const kodYok = tamKod && !otvKarari(d, tarih);
+  const kodYok = tamKod && !kodGecerli(d, tarih);
   const oto = tamKod && !kapsam && !kodYok;
-  if (kodYok) notlar.push('Bu kod ' + donemBul(tarih).yil + ' tarife cetvelinde yok; güncel 12 haneli GTİP’i seç.');
+  if (kodYok) notlar.push('Bu kod ' + (donemKodlari(donemBul(tarih)).has(d) ? tarih.split('-').reverse().join('.') + ' tarihinde ' : '') + donemBul(tarih).yil + ' tarife cetvelinde yok; güncel 12 haneli GTİP’i seç.');
   if (dolu(g.gtip) && !tamKod) notlar.push('Otomatik oranlar için 12 haneli GTİP seç.');
 
   let kiymet = { tl: null, aciklama: '' };

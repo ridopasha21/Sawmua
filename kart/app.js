@@ -363,7 +363,7 @@ async function ekBilgiler(d, tarih, ozet) {
       if (m.gtsHaric) blok.append(el('p', 'GTS hariç sektörleri: ' + m.gtsHaric + '. Eşya bu sektördeyse tercih uygulanmaz.', 'degisim'));
       if (m.gtsDisi) blok.append(el('p', gtsDisiMetni(ulke, m.gtsDisi), 'degisim'));
       if (m.tarimdaSutunYok) blok.append(el('p', 'Tarım ürünlerinde bu ülke için tabloda ayrı sütun yok; anlaşmadaki kota ve tavizleri ayrıca kontrol et.', 'muted'));
-      const k = el('p', '', 'kaynak'); k.append(dis(m.karar + ', ' + m.liste + ' · ' + m.sayfa + ' · satır ' + m.satir, m.kaynak)); blok.append(k);
+      const k = el('p', '', 'kaynak'); k.append(dis(m.karar + ', ' + m.liste + ' · ' + m.sayfa + ' · ' + m.yer, m.kaynak)); blok.append(k);
     }
     gvDd.append(blok);
   }
@@ -377,12 +377,13 @@ async function ekBilgiler(d, tarih, ozet) {
     const blok = el('div', '', 'mense-blok');
     if (!igvGecerli) blok.append(el('p', 'Menşe ' + ulke.ad + ': ' + aralikDisiMetni(igvVeri)));
     else if (!iv) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu GTİP İGV eklerinde yok; İGV uygulanmaz.'));
+    else if (iv.elle) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu tarih için İGV otomatik verilmiyor. 11508 sayılı Kararın geçiş maddesi (geçici m.1) yoruma açık; oranı elle doğrula.'));
     else {
       blok.append(el('p', 'Menşe ' + ulke.ad + ': İGV %' + iv.oran.replace('.', ',') + (iv.dipnotUygulandi ? ' (dipnot)' : ' · ' + iv.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ') + ' sütunu') +
         (iv.digerUlkeler !== null ? ' · Diğer Ülkeler %' + iv.digerUlkeler.replace('.', ',') : '')));
       if (iv.tercihli) blok.append(el('p', 'İndirimli İGV yalnız tercihli menşenin belgelenmesiyle uygulanır; A.TR ile gelen AB ve Türk menşeli olmayan eşyada Diğer Ülkeler oranı alınır (3351 m.2/2).', 'muted'));
       for (const n of iv.dipnotlar) if (n.metin) blok.append(el('p', 'Dipnot (' + n.no + '): ' + n.metin, 'muted'));
-      const k = el('p', '', 'kaynak'); k.append(dis(igvVeri.meta.karar + ', ' + iv.ek.replace(/^\d+ sayılı Karar /, '') + ' · satır ' + iv.satir, igvVeri.meta.url)); blok.append(k);
+      const k = el('p', '', 'kaynak'); k.append(dis(igvVeri.meta.karar + ', ' + iv.ek.replace(/^\d+ sayılı Karar /, '') + ' · ' + iv.yer, iv.kaynak)); blok.append(k);
     }
     igvDd.append(blok);
   }
@@ -406,6 +407,7 @@ async function ekBilgiler(d, tarih, ozet) {
   if (!kosulluVeri) { try { kosulluVeri = await yukle('kosullu.json'); } catch { return; } }
   if (aktif !== d) return;
   const uy = tablodaGecerli(kosulluVeri, tarih) ? kosulluUyarilar(kosulluVeri, d) : [];
+  if (gvDd && tarih < kosulluVeri.meta.baslangic && !kapsamUyarisi(tarih)) gvDd.append(el('p', 'Eşya tanımına veya kullanıma bağlı indirim listeleri (V, VI, VII) ' + tr(kosulluVeri.meta.baslangic) + ' öncesi için işlenmedi; o tarihteki karardan kontrol et.', 'muted'));
   if (uy.length && gvDd) {
     const det = el('details', '', 'kosullu'), ul = el('ul');
     det.append(el('summary', 'Eşya tanımına veya kullanıma bağlı indirim olabilir (' + uy.length + ')'));
