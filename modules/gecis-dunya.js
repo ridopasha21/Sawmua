@@ -72,7 +72,7 @@ export function dunya(tuval, en, boy, kat = 1, { bas: ilkAn = 0 } = {}) {
   const c = tuval.getContext('2d'), gok = document.createElement('canvas'), dik = yumusak(1.25, .6, en / boy), tan = ara(.36, .5, dik), Y = tuval.height / 2, X = tuval.width / 2, F = Y / tan;
   gok.width = tuval.width; gok.height = tuval.height; gokCiz(gok.getContext('2d'), gok.width, gok.height);
   const ex = new Float32Array(N), ey = new Float32Array(N), eb = new Float32Array(N), sonraki = new Int32Array(N), bas = new Int32Array(RENK.length * SEVIYE);
-  let adim = 1, yavas = 0;   // zayıf cihazda karaların yarısı çizilir
+  let yavasAn = Infinity, yavas = 0;   // zayıf cihazda karaların yarısı sönerek çekilir; birden eksilmez, sıçrama görünmez
   return gecen => {
     const t0 = performance.now(), s = ilkAn + gecen, gel = yumusak(0, .9, gecen), boylam = ara(-64, 35, 1 - (1 - sik(s / 6)) ** 2.2), yak = agir(.6, SON, s), enlem = ara(18, 38.6, agir(0, SON * .85, s)), uzak = ara(ara(7.6, 10.8, dik), ara(4.2, 5, dik), yak);   // dünya dönerek gelir, yavaşlarken Türkiye'ye yaklaşılır
     const geri = kure(boylam, enlem), sag = birim(carp([0, 1, 0], geri)), yuk = carp(geri, sag), lamba = birim(geri.map((v, i) => v - sag[i] * .12 + yuk[i] * .3)), [gx, gy, gz] = geri, [sx, sy, sz] = sag, [ux, uy, uz] = yuk, [lx, ly, lz] = lamba, ufuk = R * R / uzak;
@@ -83,12 +83,12 @@ export function dunya(tuval, en, boy, kat = 1, { bas: ilkAn = 0 } = {}) {
     c.globalCompositeOperation = 'lighter'; c.strokeStyle = renk(.3, .9, .85, .02 * gel); c.lineWidth = kat * .8; c.beginPath();
     for (let i = -5; i < 18; i++) { let kalem = false; for (let j = 0; j <= 48; j++) { const p = (i < 6 ? kure(j * 7.5, i * 15) : kure((i - 6) * 30 + (j > 24 ? 15 : 0), (j > 24 ? 36 - j : j - 12) * 7.5)).map(v => v * R), q = ic(p, geri) > ufuk && izdus(p); if (q) kalem ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); kalem = !!q; } }
     c.stroke(); bas.fill(-1);
-    const yurt = .92 + .12 * yumusak(3, SON, s);   // uçaklar geldikçe Türkiye hafifçe parlar
+    const seyrek = yumusak(0, 1, s - yavasAn), yurt = .92 + .12 * yumusak(3, SON, s);   // uçaklar geldikçe Türkiye hafifçe parlar
     for (let i = 0; i < N; i++) {
-      const T = tur[i]; if (T < 2 && adim > 1 && i & 1) continue;
+      const T = tur[i], tek = T < 2 && i & 1; if (tek && seyrek === 1) continue;
       const a = sans[i * 2], b = sans[i * 2 + 1], x = yer[i * 3], y = yer[i * 3 + 1], z = yer[i * 3 + 2], d = x * gx + y * gy + z * gz, yuz = (d * uzak / R - R) / Math.sqrt(uzak * uzak - 2 * uzak * d + R * R); if (yuz < 0) continue;
       const w = uzak - d, u = x * sx + y * sy + z * sz, v = x * ux + y * uy + z * uz;
-      let g = [1.2, 1.15, yurt][T] * (.55 + .45 * (Math.max(0, (x * lx + y * ly + z * lz) / R) + .12)) * (.96 + .04 * Math.sin(s * (.6 + a * .8) + b * 50)) * Math.min(1, yuz * 7.2 + .05) * gel * (T === 2 ? .15 + .85 * yumusak(0, 1, s - .8 - b * 1.4) : 1), boyu = (T === 2 ? .0066 : .0082) * .7 * F / w * (T < 2 ? adim ** .5 : 1);
+      let g = [1.2, 1.15, yurt][T] * (.55 + .45 * (Math.max(0, (x * lx + y * ly + z * lz) / R) + .12)) * (.96 + .04 * Math.sin(s * (.6 + a * .8) + b * 50)) * Math.min(1, yuz * 7.2 + .05) * gel * (T === 2 ? .15 + .85 * yumusak(0, 1, s - .8 - b * 1.4) : 1), boyu = (T === 2 ? .0066 : .0082) * .7 * F / w * (T < 2 && !tek ? 1 + .4 * seyrek : 1); if (tek) g *= 1 - seyrek;
       if (boyu < .9) { g *= boyu * boyu / .81; boyu = .9; }
       eb[i] = boyu; ex[i] = X + u / w * F - boyu / 2; ey[i] = Y - v / w * F - boyu / 2;
       const k = T * SEVIYE + Math.min(SEVIYE - 1, g * SEVIYE | 0); sonraki[i] = bas[k]; bas[k] = i;
@@ -119,6 +119,6 @@ export function dunya(tuval, en, boy, kat = 1, { bas: ilkAn = 0 } = {}) {
     c.globalCompositeOperation = 'source-over'; c.imageSmoothingQuality = 'high';
     for (const [O, G, gor] of uclar) { const dx = G[0] - O[0], dy = G[1] - O[1], b = UCAK_BOY * e0 * 64 / 60 / (Math.hypot(dx, dy) || 1); c.globalAlpha = gor; c.setTransform(dx * b, dy * b, -dy * b, dx * b, O[0], O[1]); c.drawImage(ucakResmi, -1, -1, 2, 2); }
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
-    if (performance.now() - t0 > 14 && ++yavas > 3) adim = 2;
+    if (performance.now() - t0 > 14 && ++yavas === 4) yavasAn = s;
   };
 }
