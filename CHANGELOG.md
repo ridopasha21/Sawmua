@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Mevzuat yapılan işe göre başlıklarla açılıyor
+
+- Mevzuat sayfası on başlıkla açılıyor: ithalat, ihracat, transit ve antrepo, eşyanın kodu, kıymeti ve menşei, vergi, ek önlemler, izinler, yolcu ve taşıt, ceza ve itiraz, müşavir ve gümrük idaresi. Dokununca alt başlıklar geliyor, yürürlükteki belgeler üstte duruyor. Arama ve süzgeçler duruyor; süzgeçler artık bilgisayarda da kapalı başlıyor.
+- Bir belge birden çok başlıkta olabilir. Konusu adından, Kanun ve Yönetmelik maddelerine atfından, değiştirdiği belgeden ya da metninden kesin çıkmayan belge başlığa konmadı, “sınıflanmadı” diye ayrı listeleniyor.
+- Günlük güncelleme yeni belgeleri de aynı kurallarla ayırıyor (`scripts/mevzuat_is.py`).
+
 ## 26.12.2026: Gıdalarda gümrük vergisi ve tarım payı
 
 - Çikolata, şekerleme, bisküvi, makarna, dondurma gibi 198 kodda gümrük vergisi artık kendiliğinden geliyor. Bu kodlar 3350 sayılı Karar'ın (III) sayılı listesinde (işlenmiş tarım ürünleri) ve siteye daha önce alınmamıştı.
