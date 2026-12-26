@@ -106,6 +106,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - [ ] Sitenin herkese açılması (26.12.2026): ilk adım ana sayfa ve ortak metinler; taslak hazır, yayın onayı bekliyor. Mükellef ve firma için eksik konular ile rehberlerin yalnız memura yazılmış yerleri proje sahibinin seçimine göre sonra ele alınır.
 - [ ] Ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) ve diğer belge ve kısıtlar: eksik kalan var mı bakılacak.
 - [x] Kullanılmış makine ithalatı (26.12.2026): Bu konuda bilgi arayan biri işini bizde kolayca halledebilsin; ayrı sayfa olmasın, Araştırma ve GTİP Sörfü’nün içine yerleşsin. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#320).
+- [x] Kullanılmış eşya satırı yalnız ilgili GTİP’lerde görünsün, öbürlerinde kalabalık oluşmasın. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#336).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
 - [ ] Eğitim içeriğini onaylayacak kişi, ikinci bakımcı ve siteyi sınayacak memurlar belli değil.
 
