@@ -1,13 +1,14 @@
 // Otomatik oranların doğrulandığı tarih aralığı ve aralık dışı uyarısı.
 // Her dönemin kendi aralığı vardır (data/donemler.js); yeni yılın dönemi eklenince bu modül kendiliğinden uyar.
 import { donemBul, SON_DONEM } from './donem.js';
+import { ilkGun } from './gumruk-tablosu.js';
 
 const tr = iso => iso.split('-').reverse().join('.');
 const kapsam = d => Object.freeze({
   // GV, İGV, ÖTV ve KDV'nin hepsi bu güne kadar doğrulandı
   bitis: [d.gumruk.META.gv.bitis, d.gumruk.META.igv.bitis, d.otvKdv.KONTROL.checkedThrough].sort()[0],
-  gvBaslangic: d.gumruk.META.gv.baslangic,
-  igvBaslangic: d.gumruk.META.igv.baslangic,
+  gvBaslangic: ilkGun(d.gumruk, 'GV'),
+  igvBaslangic: ilkGun(d.gumruk, 'İGV'),
 });
 
 // En yeni dönemin aralığı

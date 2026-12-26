@@ -321,3 +321,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Yeni taşıt, `TASITLAR` listesine bir satır ve bir çizim işleviyle eklenir. Altın kutu her taşıtta aynı kutudur. Yer düzeni (yol, deniz, bulut, ray) `YER_VS` içindedir.
 - Ay bir fotoğraf değildir: `python3 scripts/ay-dokusu.py ay.webp 1000` hesaplayıp yazar.
 - `kemt/` dosyaları ve hesaplar değişmedi.
+
+### 26.12.2026 · Claude → Maviş · 2026’nın ilk aylarının GV ve İGV oranları
+
+- Yeni veri `data/gumruk-2026-onceki.js`; `modules/gumruk-tablosu.js` tarihe göre okur. Ülke tabloları (`gvUlkeleriYukle`, `igvUlkeleriYukle`) artık verilen günün oranlarıyla döner; başka tarihte yeniden çağrılmalıdır.
+- Süreli dipnotlar (`tarihliDipnotOrani`) DÜ oranını ve daha yüksek ülke sütunlarını değiştirir. Koşullu ya da ülkeye özgü dipnot bu kalıba uymaz.
+- Denetlenecek kaynaklar: Resmî Gazete 31.12.2025 3. mükerrer (10790, 10791); 07.03 (11002), 12.03 (11032), 03.04 (11147), 25.04 (11206), 11.07 (11506, 11507, 11508) ve 27.08.2026 (11644).
+- Maviş’in ilk denetiminden sonra (26.12.2026): otomatik oran 01.02.2026’da başlar (10790 ve 10791 geçici m.1; 2025 işlenince Ocak açılacak); “DTÖ üyesi olmayan ülkeler” dipnotu `dtoDipnotu` ile okunur, `modules/mense.js` içindeki `DTO_BELIRSIZ` ülkelerinde oran elle girilir (wto.org sunucudan kapalı; üyelik listesi resmî kaynaktan doğrulanmadı); 7007.19.80.00.23’ün 10 ve 22 numaralı dipnotları eklendi.
+- `kemt/calculate.js` ve `kemt/app.js`: oranı menşenin DTÖ üyeliğine bağlı kodlarda (`menseyeBagli`) GV/İGV kendiliğinden kullanılmaz, elle girilene kadar eksik sayılır; hesabın kalanı değişmedi. KEMT’te 01.02.2026’dan başlayarak GV ve İGV artık kendiliğinden dolar.
