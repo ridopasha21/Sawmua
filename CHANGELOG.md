@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Rehberlere “BTB başvurusu”
+
+- Ürünün gümrük kodunu resmen sormanın yolu: hazırlık, yetkili altı bölge müdürlüğü, internetten ve kâğıt formla başvuru, 3 aylık sonuç süresi, itiraz, 6 yıllık geçerlilik. Site aramasından “btb başvurusu” ile açılır.
+- İkinci BTB’ye ceza ve e-imzanın güncel tarayıcıda çalışması “Doğrulanmadı” olarak yazıldı. BTB kayıtları, vergi ve hesap değişmedi.
+
 ## 26.12.2026: Rehberler ve “İlk ithalat ve ihracat”
 
 - Yeni sayfa `rehber/`: ilk kez işi olan vatandaş ve firma için sade anlatım. İlk rehber, kimin beyan vereceğini, BİLGE kodu, YKTS, ihracatçı birliği ve TAREKS kayıtlarını, ithalat ve ihracatın adımlarını sırayla anlatır.

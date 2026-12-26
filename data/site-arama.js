@@ -49,6 +49,7 @@ export const HEDEFLER = Object.freeze([
   // Rehberler
   ['rehber/', 'Rehberler', 'Rehberler', 'rehber, rehberler, nereden başlamalı'],
   ['rehber/?konu=ilk-ticaret', 'İlk ithalat ve ihracat rehberi', 'Rehberler', 'ilk ithalat, ilk ihracat, ilk kez ithalat, ilk kez ihracat, nasıl ithalat yapılır, ithalatçı olmak, ihracatçı olmak, ykts, yükümlü kayıt, bilge kodu, bilge şifresi, kullanıcı kodu, ihracatçı birliği, birlik üyeliği, tek pencere, müşavir şart mı, kim beyan verir'],
+  ['rehber/?konu=btb-basvuru', 'BTB başvurusu rehberi', 'Rehberler', 'btb başvurusu, btb nasıl alınır, btb başvuru formu, btb almak, bağlayıcı tarife bilgisi başvurusu, ürünün kodunu sormak, kodu resmen sormak'],
   // KEMT ve memur araçları
   ['./#muayene', 'Muayene bölümleri', 'Ana sayfa', 'muayene, muayene yapmak, muayene yapıyorum, muayene işleri, muayene memuru'],
   ['kemt/', 'KEMT varakası hazırla', 'KEMT varakası', 'kemt, kemt varakası, kaçak eşya, kaçak eşya tespit varakası, varaka, ürün havuzu, tespit tutanağı'],

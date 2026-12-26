@@ -12,6 +12,7 @@ export const REHBER = {
   baslik: 'BTB başvurusu: ürünün kodunu resmen sor',
   ozet: 'Ürününün gümrük kodundan (GTİP) emin değilsen, mal gelmeden yazılı ve bağlayıcı bir karar isteyebilirsin. Karar ücretsizdir ve 6 yıl geçerlidir.',
   kontrol: '2026-12-26',
+  kisaAd: { [TEBLIG]: 'BTB Tebliği', [KANUN]: 'Gümrük Kanunu', [YONETMELIK]: 'Gümrük Yönetmeliği', [TARIFE_BILGISI]: 'Tarife Bilgisi Tebliği (Seri No: 11)' },
   bolumler: [
     { id: 'btb-nedir', ad: 'BTB ne işe yarar?', giris: 'BTB, bağlayıcı tarife bilgisinin kısaltmasıdır.', adimlar: [
       { b: 'Kodu gümrük belirler, karar gümrüğü bağlar',
@@ -19,12 +20,12 @@ export const REHBER = {
           'Yalnız kodu bağlar; kıymeti ve menşei bağlamaz. Karardan önce tamamlanmış işlemlerde kullanılamaz.'],
         d: [[TEBLIG, '4'], [TEBLIG, '15'], [TEBLIG, '16'], [KANUN, '9']] },
       { b: 'Yalnız hak sahibi yararlanır',
-        m: ['Kanun, kararın gümrüğü hak sahibine karşı bağladığını söyler. Hak sahibi, BTB’nin adına düzenlendiği kişidir. Başkasının BTB’si sana fikir verir ama senin yerine geçmez.'],
+        m: ['Kanun, kararın gümrüğü hak sahibine karşı bağladığını söyler. Hak sahibi, BTB’nin adına düzenlendiği kişidir. Başkasının BTB’si sana fikir verir ama kendi BTB’nin yerine geçmez.'],
         d: [[KANUN, '9'], [TEBLIG, '3']] },
       { b: 'Önce verilmiş kararlara bak',
         m: ['Geçerli BTB’ler herkese açıktır; aramak için giriş gerekmez. Benzer ürüne verilmiş karar, başvurunu hazırlarken yol gösterir.'],
         d: [SISTEM, KILAVUZ] },
-    ] },
+    ], git: [{ ad: 'Sitede BTB ara', url: '../gtip/#btb' }] },
     { id: 'btb-hazirlik', ad: 'Başvurmadan önce', giris: 'Kararın hızı ve doğruluğu, ürünü ne kadar iyi anlattığına bağlıdır.', adimlar: [
       { b: 'Her ürün için ayrı başvur',
         m: ['Bir başvuruda yalnız bir kalem eşya olur.', 'Aynı ürün için yalnız bir kez başvurabilirsin. Geçerli BTB’n varken aynı ürüne ikinci BTB düzenlenirse hepsi, verildikleri tarihten başlayarak hükümsüz olur.'],
