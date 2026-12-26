@@ -53,9 +53,13 @@ function gokCiz(c, en, boy, dik, tan, ay) {
   for (let i = 0; i <= 24; i++) { const s = (i / 24) ** 2, a = s * 1.1, q = Math.exp(-Math.max(0, a - ra) * 17) * .34, w = (Math.exp(-a * 3.2) - Math.exp(-3.52)) * .35; p.addColorStop(s, renk(.40 * q + .12 * w, .45 * q + .3 * w, .38 * q + .28 * w)); }
   c.fillStyle = p; c.fillRect(0, 0, en, boy); c.globalCompositeOperation = 'source-over';
   if (!ay?.naturalWidth && !ay?.width) return;
-  const E = 300, t = document.createElement('canvas'); t.width = t.height = E; const q = t.getContext('2d', { willReadFrequently: true }); q.drawImage(ay, 0, 0, E, E); const v = q.getImageData(0, 0, E, E), D = v.data;
-  for (let i = 0; i < E * E; i++) { const m = Math.hypot((i % E + .5) / E * 2 - 1, ((i / E | 0) + .5) / E * 2 - 1); for (let e = 0; e < 3; e++) { const s = D[i * 4 + e] / 255; D[i * 4 + e] = 255 * sik([.06, .11, .11][e] + s * s * [1.33, 1.3, 1.23][e]); } D[i * 4 + 3] = 255 * sik((1 - m) * E / 3); }
-  q.putImageData(v, 0, 0); c.imageSmoothingQuality = 'high'; c.drawImage(t, mx - mr, my - mr, mr * 2, mr * 2);
+  const E = 300, t = document.createElement('canvas'); t.width = t.height = E; const q = t.getContext('2d', { willReadFrequently: true }); q.drawImage(ay, 0, 0, E, E);
+  try {   // resmin noktaları okunamazsa ay olduğu gibi çizilir
+    const v = q.getImageData(0, 0, E, E), D = v.data;
+    for (let i = 0; i < E * E; i++) { const m = Math.hypot((i % E + .5) / E * 2 - 1, ((i / E | 0) + .5) / E * 2 - 1); for (let e = 0; e < 3; e++) { const s = D[i * 4 + e] / 255; D[i * 4 + e] = 255 * sik([.06, .11, .11][e] + s * s * [1.33, 1.3, 1.23][e]); } D[i * 4 + 3] = 255 * sik((1 - m) * E / 3); }
+    q.putImageData(v, 0, 0);
+  } catch {}
+  c.imageSmoothingQuality = 'high'; c.drawImage(t, mx - mr, my - mr, mr * 2, mr * 2);
 }
 /** Tuvali hazırlar; dönen işlev geçişin başından s saniye sonrasını çizer. ay ve ucak: yüklenmiş resimler. */
 export function dunya(tuval, en, boy, kat = 1, { ay, ucak } = {}) {
