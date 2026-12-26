@@ -42,7 +42,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e -- --fully-parallel --shard=${{ matrix.parca }}/4 --reporter=github,html
+      - run: npm run test:e2e -- --fully-parallel --shard=${{ matrix.parca }}/4 --reporter=list,github,html
       - name: Hata raporunu sakla
         if: failure()
         uses: actions/upload-artifact@v7
