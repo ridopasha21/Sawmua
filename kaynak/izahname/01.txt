@@ -1,0 +1,64 @@
+@21
+# genel
+Bu Fasıl, aşağıda belirtilmiş olanlar **dışındaki** bütün canlı hayvanları (gıda veya diğer amaçlar için) kapsar:
+(1) Balıklar ve kabuklu hayvanlar, yumuşakçalar ve diğer su omurgasızları.
+(2) Mikroorganizma kültürleri ve diğer ürünler (**30.02 pozisyonu**).
+(3) Sirk, hayvan sergileri veya benzeri gezici hayvan gösterilerinde yer alan hayvanlar (**95.08 pozisyonu**).
+Nakliye sırasında ölen böcekler dahil hayvanlar (eğer bunlar insan tüketimine uygun eti yenilebilen hayvanlarsa) **02.01** ila **02.05, 02.07, 02.08 veya 04.10 pozisyonlarında** sınıflandırılır. Diğer durumlarda ise **05.11 pozisyonunda** sınıflandırılırlar.
+@22
+# 0101
+Bu pozisyon, evcil veya yabani atları (kısraklar, aygırlar, beygirler, taylar, midilliler), eşekleri, katırları ve bardoları kapsar.
+Katırlar, erkek eşek ve kısrakların melez dölleridir. Bardolar ise, aygır ve dişi eşeğin melezleridir.
+## Altpozisyon Açıklama Notu.
+## 0101.21 Altpozisyonu
+0101.21 altpozisyonundaki "damızlıklar" tanımı sadece yetkili ulusal makamlar tarafından "safkan" olarak kabul edilen damızlık hayvanları kapsar.
+@23
+# 0102
+(1) ** Sığırlar:**
+>Bu kategori; Bos, Bibos, Novibos ve Poephagus olmak üzere 4 alt gruba ayrılan Bos cinsine giren büyükbaş hayvanları kapsar. Bunlar, diğerleri meyanında aşağıdakileri kapsar:
+>(A) Adi öküzler (Bos taurus), Zebu veya hörgüçlü öküzler (Bos indicus) ve Watussi öküzleri.
+>(B) Gavur (Bos gaurus), gayal (Bos firontalis) ve banteng (Bos sondaicus) gibi Bibos cinsi Asya öküzleri.
+>(C) Tibet sığırları (Bos grunniens) gibi Poephagus cinsi hayvanlar.
+(2) **Bufalo:**
+>Bu kategori; Bubalus (Manda), Syncerus ve Bizon cinsi hayvanları kapsar. Bunlar, diğerleri meyanında, aşağıdakileri kapsar:
+>(A) Manda veya Hint mandası (Bubalus bubalus), Asya mandası veya öküz (Bubalus arni) ve Celebese anoa veya cüce, bodur mandaları (Bubalus depressicornis veya Anoa depressicornis) dahil Bubalus cinsi hayvanlar.
+>(B) Cüce manda (Syncerus nanus) ve büyük Caffrarian mandaları (Syncerus caffer) gibi Syncerus cinsi Afrika mandaları.
+>(C) Bizon cinsi hayvanlar, örneğin, Amerikan bizonu (Bison bison) veya "Buffalo" su ve
+>Avrupa bizonu (Bison bonasus).
+>(D) Beeffalo (bizon ile evcil sığırların melezi).
+(3) **Diğerleri;** 4 boynuzlu antilop (Tetracerus guadricornis) ve Taurotragus ve Tragelaphus cinsi sarmal boynuzlu antilopları kapsar.
+## Altpozisyon Açıklama Notu.
+## 0102.21 ve 0102.31 Altpozisyonları
+0102.21 ve 0102.31 altpozisyonlarındaki "damızlıklar" tanımı, sadece yetkili ulusal makamlar tarafından "safkan" olarak kabul edilen damızlık hayvanları kapsar.
+@24
+# 0103
+Bu pozisyon hem evcil, hem de yabani domuzları kapsar (örneğin; yabani erkek domuzlar).
+## Altpozisyon Açıklama Notu.
+## 0103.10 Altpozisyonu
+0103.10 altpozisyonundaki "damızlıklar" tanımı sadece yetkili ulusal makamlar tarafından "safkan" olarak kabul edilen damızlık hayvanları kapsar.
+## 0103.91 ve 0103.92 Altpozisyonları
+0103.91 ve 0103.92 altpozisyonları için, verilen ağırlık limitleri, her bir hayvanın ağırlığı ile ilgilidir.
+# 0104
+Bu pozisyon, evcil veya yabani koyunları (koçlar, koyunlar ve kuzular) ve evcil veya yabani keçi ve oğlakları kapsar.
+@25
+# 0105
+Bu pozisyon sadece bu pozisyonda belirtilen canlı evcil kanatlı türlerini kapsar. Gallus domesticus türü horozlar ve tavuklara, tavuk ve kısırlaştırılmış besili horozlar da dahildir. Diğer canlı kuşlar (örneğin, keklikler, sülünler, güvercinler yabani ördekler, yabani kazlar) bu pozisyon **haricindedir (01.06 pozisyonu).**
+## Altpozisyon Açıklama Notu
+## 0105.11, 0105.12, 0102.13, 0102.14 ve 0102.15 Altpozisyonları
+0105.11, 0105.12, 0102.13, 0102.14 ve 0102.15 altpozisyonları için verilen ağırlık limitleri, her bir kuşun ağırlığı ile ilgilidir.
+@26
+# 0106
+Bu pozisyon diğerleri meyanında, aşağıda belirtilen evcil veya yabani canlı hayvanları kapsar:
+(A) **Memeliler:**
+>(1) Maymunlar (primatlar)
+>(2) Balinalar, yunuslar ve domuz balığı (Catecea takımından memeliler); manati-deniz güzeli ve deniz inekleri (Sirenia takımından memeliler); fok, deniz aslanı ve deniz aygırları (Pinnipedia alt takımından memeliler)
+>(3) Diğerleri (örn. ren geyikleri, kediler, köpekler, aslanlar, kaplanlar, ayılar, filler, develer (tek hörgüçlü develer dahil), zebralar, tavşanlar, yabani tavşanlar, geyikler, antiloplar (Bovinae  altfamilyasından olanlar hariç), dağ keçileri, tilkiler, gelincikler ve kürk elde etmek için yetiştirilen diğer çiftlik hayvanları)
+(B) **Sürüngenler (yılanlar ve kaplumbağalar dahil)**
+(C) **Kuşlar:**
+(1) Yırtıcı kuşlar
+(2) Papağanımsılar (papağanlar, muhabbet kuşları, makaolar ve kakadular dahil)
+@27
+(3) Diğerleri (örn. keklikler, sülünler, bıldırcın, çulluklar, su çulluğu bekasil), güvercinler, orman tavukları, kiraz kuşu (otrolan), yabani ördekler, yabani kazlar, ardıç kuşları, kara tavuklar, sakalar, ispinozlar, baştan karalar, sinek kuşları, tavus kuşları, kuğular ve 01.05 Pozisyonunda ismen geçmeyen diğer kuşlar.
+(D) **Böcekler,** örn. arılar (seyyar kutular, kafesler veya kovanlarda olsun olmasın).
+(E) **Diğerleri,** örn. kurbağalar.
+Sirklerin, vahşi hayvan koleksiyonlarının veya diğer benzeri seyyar hayvan gösterilerinin parçalarını oluşturan hayvanlar bu pozisyon haricindedir (**95.08 pozisyonu).**

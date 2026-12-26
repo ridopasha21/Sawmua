@@ -1287,7 +1287,7 @@ Monte edilmemiş piezo-elektrik kristaller bu pozisyon **haricindedir** (genelli
 Aksam ve parçaların sınıflandırılmasına dair genel hükümler **saklı kalmak kaydıyla** (XVI, Bölümün Genel Açıklama Notuna bakınız), bu pozisyonda yer alan eşyanın aksam ve parçaları da burada yer alır.
 ## Altpozisyon Açıklama Notu.
 ## 8541.21 Altpozisyonu
-Bir transistörün kayıp oranının ölçümü, cihaza belirli bir işlem voltajı uygulanması ve devamlı güç tutma kapasitesinin 25°C limitindeki ısı kullanılarak ölçülmesi yoluyla yapılır. Örneğin, bir transistör, 5 voltluk özel bir işlem voltajında ve 25°C sıcaklıkta 0,2 amper gücü sürekli olarak tutabiliyorsa, bunun kayıp oranı watt’dır (amper x voltaj watt).
+Bir transistörün kayıp oranının ölçümü, cihaza belirli bir işlem voltajı uygulanması ve devamlı güç tutma kapasitesinin 25°C limitindeki ısı kullanılarak ölçülmesi yoluyla yapılır. Örneğin, bir transistör, 5 voltluk özel bir işlem voltajında ve 25°C sıcaklıkta 0,2 amper gücü sürekli olarak tutabiliyorsa, bunun kayıp oranı 1 watt’dır (amper x voltaj watt).
 Isı kaybı olan transistörler için (örneğin, bir metal mahfaza, bir şerit) altta veya mahfazada 25°C sıcaklık olması gerekirken, diğer transistörler için (örneğin, plastikten basit mahfazası bulunan) oda sıcaklığı gerekmektedir.
 # 8542
 Bu pozisyonda yer alan eşya, bu Fasılın 12 (b) Notunda tanımlanmıştır.

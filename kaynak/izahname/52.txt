@@ -1,0 +1,83 @@
+@1231
+# genel
+**Bu Fasıla ait Açıklama Notlarının incelenmesinde, XI inci Bölüme ait Genel Açıklama Notlarında yer alan hususların da dikkate alınması gerekir.**
+Genel olarak bu Fasıl, pamuk liflerinin ham madde halinden dokunmuş mensucat haline gelinceye kadar geçirdiği çeşitli safhalardaki ürünleri, pamuk gibi sınıflandırılması gereken karışım halindeki dokumaya elverişli maddeleri içerir.
+# 5201
+Pamuk bitkisinin (Gossypium), kozası (kabuk, meyve) içinde bulunan çekirdekler pamuk lifleriyle kaplıdır. Bu liflerin esas unsuru selülozdur ve üzerleri mumlu bir madde ile kaplıdır. Bunların dış yüzeyleri düzgün ve doğal; renkleri beyaz, sarımtırak veya hatta kahverengimsi veya kırmızımsıdır. Kozalar olgunlaşıp az veya çok genişçe açıldığında hasat edilirler; kozalar toplanmaz, fakat normalde pamuk lifleri bitki üzerindeyken, daha sonra yapılan çırçırlamaya müteakip uzaklaştırılması gereken pamuk çekirdeklerini beraberlerinde getirecek şekilde kozalardan çekilirler.
+Bu pozisyon karde edilmemiş ve penyelenmemiş, olgunlaşmış (kütlü pamuk) pamuk liflerini içine alır veya sadece çekirdekleri çıkarılmış (ve fakat koza döküntüleri, yaprak kırıntıları ve topraklı maddeler gibi yabancı unsurlardan henüz temizlenmemiş) pamuk liflerini kapsar; ayrıca, temizlenmiş, ağartılmış (kasarlanmış), boyanmış veya hidrofil hale getirilmiş pamuk liflerini de (linter pamuğu ve döküntüleri **hariç)** içine alır.
+Uluslararası ticarete konu olan ham pamuğun hemen hemen tamamı çırçırlanmış (çekirdeksiz) pamuk olup genellikle kuvvetli bir şekilde prese edilmiş balyalar halindedir. Açma ve kabartma makinelerinde temizlenmiş pamuklar ise gevşek yapılı geniş ve devamlı tabakalar halinde olur.
+Linter pamuğu **14.04 pozisyonunda** yer alır. Bu pozisyona dahil pamuk Lifleri genellikle 1 ilâ 5 cm uzunluğunda olup 5 mm’den aşağı uzunluktaki linter pamuğu liflerinden kolaylıkla ayırt edilebilir.
+@1232
+Aşağıdakiler bu pozisyon **haricindedir:**
+(a) Vatkalar (**30.05 veya 56.01 pozisyonları**).
+(b) Pamuk döküntüleri (**52.02 pozisyonu**).
+(c) Karde edilmiş veya penyelenmiş pamuk (**52.03 pozisyonu**).
+# 5202
+Genel olarak bu pozisyon, pamuğun iplik hale getirilmesi sırasında veya büküm, dokuma, örme, vb. gibi işlemler esnasında meydana gelen veya pamuktan mamul eşyanın didilmesinden elde edilen döküntüleri içine alır.
+Bu döküntüler şunlardır:
+Genellikle penye bureti olarak anılan penyeleme döküntüleri; kard veya tarak makinelerine ait silindirlerin üzerlerinden toplanan şerit parçaları, çekme işlemi sırasında meydan gelen kopuk lifler, şerit veya fitil parçaları; karde işlemi sırasında kard makinelerinin altında toplanan uçuntular; dolaşık iplikler ve diğer iplik döküntüleri; dolaşık iplik ve diğer iplik döküntüleri; paçavraların didilmesinden elde edilen iplik ve lifler.
+Bu pozisyonda yer alan pamuk döküntüleri, yağlı maddeleri, toz veya diğer yabancı maddeleri içerebileceği gibi temizlenmiş, ağartılmış veya boyanmış da olabilir. Pamuk döküntüleri iplik imalinde kullanılmakta veya diğer amaçlar için de hizmet vermektedir.
+Aşağıda yazılı olanlar bu pozisyon **haricindedir:**
+(a) Linter pamuğu (**14.04 pozisyonu**).
+(b) Vatkalar **(30.05** veya **56.01 pozisyonları).**
+(c) Karde edilmiş veya penyelenmiş haldeki pamuk döküntüleri (**52.03 pozisyonu**).
+(d) Dokumaya elverişli maddelerin kırpıntı, toz ve tarazları (**56.01 pozisyonu**).
+(e) Kullanılmış veya yeni paçavralar ve dokumaya elverişli maddelerden mamul eşya döküntüleri (**63.10 pozisyonu**).
+# 5203
+Bu pozisyon, iplik imali için daha ileri safhada işlem görmüş olsun olmasın karde edilmiş veya penyelenmiş pamuğu (ditme suretiyle elde edilenler veya diğer döküntüler dahil) kapsar.
+@1233
+Kardeleme işleminin başlıca amacı, dolaşık durumdaki pamuk liflerini açarak birbirine az çok paralel hale getirmek ve bu arada liflerin aralarında kalmış bulunan yabancı maddelerin tamamı veya büyük bir kısmını temizlemektir. Bundan sonra, lifler çoğunlukla şeritler biçiminde komprime edilmiş (sıkıştırılmış) geniş tabakalar halini alır. Bu şeritler, fitil (iplik taslağı) haline getirilmeden önce tarama işlemine tabi tutulabilir veya tutulmayabilir.
+Esas itibariyle uzun lifli pamuk ipliği imali için tatbik olunan tarama işlemi, pamuk liflerine ilişerek katılmış bulunan yabancı maddelerden arındırır ve kısa lifleri tarak altı döküntüsü olarak ayırır ve de bu suretle yalnız bir birine paralel hale gelmiş uzun lifler kalır.
+Tarama işlemine tabi tutulmuş olsun olmasın bu şeritler, boyama makinelerinde ve fitil makinelerinde bir dizi katlama ve çekme işlemi görerek fitil gergeflerinden fitil (iplik taslağı) olarak çıkarlar. İplik taslağı halini alan fitillerin çapları 52.05 ya da 52.06 pozisyonlarına dahil tek kat ipliklerin çaplarıyla aşağı yukarı aynı olur ve aynı zamanda hafif bir büküm arz eder. Bununla beraber, bunlar henüz büküm işlemine tabi tutulmamış olduğundan iplik halini almamış bulunmakta ve dolayısıyla bu pozisyonda yer almaktadır.
+Fitiller daha çok geniş bobinlere sarılırken, şeritler genellikle kovalara doldurulur. Vatkalar ise normalde ahşap silindirler üzerine sarılır.
+Bu pozisyonda yer alan ürünler ağartılmış veya boyanmış olabilir.
+Berberler tarafından kullanılacak şekilde şeritler halinde kesilerek kardelenmiş pamuk (bazen “berber vatkası” olarak isimlendirilir) bu pozisyonda yer alır, fakat pamuk vatkalar **56.01 pozisyonunda** yer alır. Cerrahi veya tıbbi amaçla, perakende satışa uygun paketler haline getirilmiş veya tıbbi madde ihtiva ediyor iseler **30.05 pozisyonunda** yer alırlar.
+# 5204
+Bu pozisyon XI. Bölüme Genel Açıklama Notlarının (1) (B) (4) kısmındaki şekil ve şartlara uygun olarak hazırlanmış olan pamuktan dikiş ipliğini kapsar.
+Bununla beraber bu iplikler sicim vb. tanımlaması içinde olursa (XI. Bölümün Genel Açıklama Notlarının (1) (B) (2) kısmına bakınız) bu pozisyon **haricinde kalır (56.07 pozisyonu).**
+Dikiş iplikleri, XI. Bölümün Genel Açıklama Notları (1) (B) (1) kısmında belirtilen şekilde işlem görmüşse (perakende olarak satılacak hale getirilmiş olsun olmasın) bu pozisyonda yer alır.
+@1235
+# 5205
+Bu pozisyonda, tek katlı veya çok katlı bükülü (rötor) olsun olmasın ağırlık itibariyle % 85 veya daha fazla pamuk içermesi şartıyla 52.03 pozisyonunda yer alan fitil haline getirilmiş iplik taslaklarının bükülmesiyle elde edilen pamuk iplikleri (dikiş ipliği hariç) yer alır.
+Bununla birlikte, bu iplikler, sicim, kordon, ip ve halat tanımlarına uyuyorsa (**56.07 pozisyonu**) veya perakende satışa uygun hale getirilmiş olduklarında (XI. Bölümünün Genel Açıklama Notunun (1) (B) (2) ve (3) kısmına bakınız) bu pozisyon **haricinde kalır.**
+@1236
+Bu iplikler, XI inci Bölümün Genel Açıklamalarının (I) (B) (1) kısmında belirtildiği şekilde işlem görmüş olsun olmasın bu pozisyonda yer alırlar.
+@1237
+# 5206
+52.05 pozisyonunun açıklama notunda belirtilen hükümler gerekli değişiklikler yapılmak şartıyla bu pozisyonda yer alan eşya için uygulanır.
+# 5207
+Bu pozisyon, perakende olarak satılacak hale getirilmiş yani XI inci Bölüme ait Genel Açıklama Notlarının (Iİ) (B) (3) kısmında belirtilen şekil ve şartları taşıyan pamuk ipliğini (dikiş ipliği hariç) kapsar.
+@1239
+# 5208
+Bu pozisyon % 85 veya daha fazla pamuk içeren, m² ağırlığı 200 gr.’ı geçmeyen (XI. Bölümünün Genel Açıklama Notları (1) (C) kısmında tarif edildiği gibi) dokunmuş mensucatı kapsar.
+Çok çeşitli olarak üretilen bu mensucat özelliklerine göre giyim eşyası, ev işlerinde kullanılan bezler, perdeler, döşemelikler, yatak örtüsü ve diğer benzeri eşya imalinde kullanılır.
+Aşağıda yazılı olanlar bu pozisyona **dahil değildir:**
+(a) Perakende olarak satılacak hale getirilmiş veya tıbbi madde ihtiva eden bandajlar (**30.05 pozisyonu**).
+(b) **58.01 pozisyonunda** yer alan mensucat,
+(c) Havlu kumaşı ve benzeri havlu cinsi mensucat (**58.02 pozisyonu**).
+(d) Gaz mensucat (**58.03 pozisyonu**).
+(e) **59.11 pozisyonunda** yer alan teknik işlerde kullanılmaya mahsus dokunmuş mensucat,
+@1240
+# 5209
+52.08 pozisyonunun açıklama notunda belirtilen hükümler gerekli değişiklikler yapılmak şartıyla bu pozisyonda yer alan eşya için de uygulanır.
+@1241
+# 5210
+Bu pozisyon, XI. Bölümün Genel Açıklama Notları (1) (C) kısmında tarif edilen dokunmuş mensucatı kapsar.
+Bu pozisyondaki mensucat, XI. Bölümün 2 numaralı Not hükmünün uygulanmasıyla pamuklu mensucat olarak sınıflandırılan (ayrıca XI. Bölümün Genel Açıklama Notunun (1) (A) kısmına bakınız) ve aşağıda belirtilen özellikleri olan pamuklu mensucatı kapsar:
+(a) Ağırlık itibariyle % 85’den az pamuk içermek;
+(b) Esas olarak veya yalnızca sentetik veya suni liflerle karıştırılmış olmak;
+(c) m² ağırlığı 200 gr.’ı geçmemek,
+Oranlar hesaplanırken devamsız lifler ile filamentler arasında bir ayırım yapmadan sentetik veya suni liflerin toplam ağırlığı dikkate alınmalıdır.
+Aşağıda yazılı olanlar bu pozisyona **dahil değildir:**
+(a) Perakende olarak satılacak hale getirilmiş veya tıbbi madde ihtiva eden bandajlar (**30.05 pozisyonu**).
+(b) **58.01 pozisyonunda** yer alan mensucat.
+(c) Havlu cinsi bukleli mensucat ve benzeri mensucat (**58.02 pozisyonu**).
+(d) **Gaz** mensucat (**58.03 pozisyonu**).
+(e) **59.11 pozisyonunda** yer alan teknik işlerde kullanılmaya mahsus dokunmuş -mensucat.
+@1242
+# 5211
+52.10 pozisyonu Açıklama Notunda belirtilen hükümler gerekli değişiklikler yapılmak şartıyla bu pozisyonda yer alan eşya için de uygulanır.
+@1243
+# 5212
+Bu pozisyon, pamuk ipliğinden (XI inci Bölümün Genel Açıklama Notları (1) (C) kısmında tanımlandığı gibi) dokunmuş mensucatı kapsar. Bununla birlikte, şurası kayda değer ki, bu pozisyon sadece bu Bölümün ikinci kısmında yer alan veya belirtilen veya bu Fasılın daha önceki pozisyonlarında yer alanların **haricindeki** karışık dokuma mensucat kapsar. (genellikle **58.** veya **59. Fasıl)**
+Perakende olarak satılacak hale getirilmiş veya tıbbi madde ihtiva eden bandajlar bu pozisyon **haricinde kalır (30.05 pozisyonu).**

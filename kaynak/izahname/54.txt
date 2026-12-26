@@ -1,0 +1,118 @@
+@1255
+# genel
+**Bu Fasıla ait Açıklama Notu incelenirken XI. Bölüme ait Genel Açıklama Notlarında yer alan hususların dikkate alınması gerekir.**
+Gerek 54 ve 55. Fasıllarda veya gerek tarifenin diğer yerlerinde belirtilen "sentetik ve suni lifler" ifadesi bu Fasılın 1 nolu Not hükmü gereğince aşağıda yazılı usullerden birindeki imalat işlemi sonucunda üretilmiş organik polimerlerden oluşan filamentler veya devamsız lifler anlamındadır:
+(1) Organik monomerlerin polimerizasyonu veya ortaya çıkan polimerlerin kimyasal değişimi (39. Fasıl Genel Açıklama Notları’na bakınız) (sentetik lifler), veya
+(2) Tabii organik polimerlerin çözünmesi veya kimyasal olarak işlenmesi veya tabii organik polimerlerin kimyasal transformasyonu ile üretilir (suni lifler).
+@1256
+## (I) SENTETİKLİFLER
+Sentetik liflerin imali için esas maddeler, genellikle kömürden veya petrol damıtma ürünlerinden veya doğal gazdan elde edilir. Polimerizasyon yoluyla elde edilmiş bu maddeler, ya uygun bir çözücü içinde çözünürler veya eritilirler ve daha sonra tazyik altında üretme memelerinden (Düze) geçirilerek havaya veya pıhtılaştırıcı bir banyo (Koagülasyon banyosu) içine fışkırtılır ve burada soğutma veya çözücüyü buharlaştırma suretiyle veya filamentlerin içinde bulunduğu çözücüden çökeltilme yoluyla filamentler halinde katılaştırılır.
+Bu aşamada bunların özellikleri, takip eden dokuma işlemleri için doğrudan kullanılmaları bakımından yetersiz olduğundan moleküllerinin filamentler yönünde uyumlaştırıldığı çekim işlemine tabi tutularak boyları uzatılır. Bu suretle (mukavemet gibi) teknik karakteristiği artırılmış olur.
+**Temel sentetik lifler** şunlardır:
+(1) **Akrilik:** Lifler, akrilonitrik birimin ağırlık itibariyle en az "4 85 makromoleküler bileşim içerdiği doğrusal makromoleküllerden oluşur.
+(2) **Modakrilik:** Lifler, akrilonitrik birimin ağırlık itibariyle en az % 35 fakat en fazla % 85 makromoleküler bileşim içerdiği doğrusal makromoleküllerden oluşur.
+(3) **Polipropilen:** Lifler izotaktik pozisyonda ve başka ikame madde kullanmaksızın bir metil yan grubu taşıyan her karbon atomu ile birimlerin ağırlık itibariyle en az % 85 makromoleküler bileşim içerdiği asiklik hidrokarbonlarla doyurulmuş doğrusal makromoleküllerden oluşur.
+(4) **Naylon veya diğer poliamidler:** Lifler, ya en az %85 oranında yinelenen amid bağları ile asiklik veya siklik gruplarına bağlanan makromoleküler bileşime sahip sentetik doğrusal makromoleküllerden oluşur ya da en az %85 oranında aromatik grupların amid bağları ile doğrudan doğruya %50’ye kadar amid gruplarıyla yer değiştirebilen imid gruplarının bulunduğu iki aromatik halkaya bağlanır.
+>"Naylon veya diğer poliamidler" terimi **aramidleri** de (bu bölümün 12. Not hükmüne bakınız) içerir.
+(5) **Polyester:** Lifler, ağırlık itibariyle en az %85 oranında diolesteri ve tereftalik asit içeren makromoleküllere sahip doğrusal makromoleküllerden oluşur.
+(6) **Polietilen:** Lifler, ağırlık itibariyle en az % 85 oranında etilen birimi içeren makromoleküllere sahip doğrusal mokromoleküllerden oluşur.
+(7) **Poliüretan:** Lifler, birden çok fonksiyonu olan polifonksiyonel izosiyonatların polihidroksi bileşiklerle (kastor yağı, bütan-1,4-diol, polieter poliollları, polyester poliolları gibi) polimerizasyonundan elde edilir.
+>Diğer sentetik lifler şunları içerir: Klorolif, florolif, polikarbomid, trivinil ve vinilal.
+>Lifleri oluşturan madde, 39. Fasılda belirtildiği gibi örneğin; etilen ve propilenin bir kopolimeri gibi kopolimer veya homopolimerlerin bir karışımı olması halinde liflerin sınıflandırılmasında bileşiklerin her birinin ayrı ayrı yüzdeleri dikkate alınmak zorundadır. Poliamidler hariç olmak üzere bu yüzdeler ağırlığı ifade ederler. (II) **SUNİLİFLER**
+@1257
+Bu liflerin imalatındaki temel maddeler çözünme, kimyasal işlem veya kimyasal değişikliği içerebilen işlemler vasıtasıyla tabii ham maddelerden çıkarılan organik polimerlerdir.
+Temel **suni lifler** şunlardır:
+(A) **Selülozik lifler,** örneğin:
+>(1) **Viskoz ipek (rayon).** Bu, sodyum hidroksitli selüloz (genellikle sülfürlü odun hamuru biçiminde) işlemi ile üretilir; sonuçta meydana gelen alkali selüloz daha sonra karbon disülfür ile işlenir ve sodyum selüloz ksantat (xanthate)’ye dönüştürülür. Bunun sonucu ksantat bir sodyum hidroksitle seyreltilerek viskoz olarak da bilinen koyu bir çözelti haline getirilir ve arıtılıp kıvamını aldıktan sonra üretme memelerinden (düzelerden) geçirilerek gönderildiği bir asit banyosunda pıhtılaştırılır. Bu suretle rejenere selülozdan mamul filament halini alır. **Viskoz ipeği** (rayon), viskoz işlemleriyle değiştirilen rejenere selülozdan üretilen modifiye lifleri de içerir.
+>(2) **Kuproamonyum (kupro) ipeği** Bu çeşit ipek, selülozun (genellikle linter veya kimyevi odun hamuru halinde) kupramonyum -solüsyonunda çözünmesi ve meydana gelen viskoz solüsyonunun  çökertilmiş selülozlardan filamentlerin oluştuğu bir banyodan geçirilmesiyle elde edilir.
+>(3) **Selüloz asetat (tri-asetat** dahil): Lifler, hidroksil grubunun en az %74 ünün asetile edildiği selüloz asetattan elde edilir. Bunlar, linter veya kimyevi odun hamuru halindeki selülozun asetik asit, asetik anhidrit ve sülfürik asitten oluşan bir karışımla işlem görmesi suretiyle elde edilir. Bu işlem sonucunda oluşan primer selüloz asetat çözünebilir bir hale gelir ve aseton gibi uçucu bir solüsyonda çözündükten sonra üretme memelerinden (düze) geçirilerek genellikle sıcak bir hava içine gönderilir.
+>>Bundan sonra uçucu sıvı buharlaşır ve geriye filament halinde selüloz asetat kalır.
+(B) **Protein lifleri.** Hayvansal veya bitkisel menşeli olan bu çeşit lifler arasında aşağıdakiler belirtilebilir:
+>(1) Sütün kazeininden elde edilen liflerdir. Bunlar, süt kazeininin bir alkali (genellikle sodyum hidroksit) içinde çözünmesi ve kıvamını bulunca üretme memelerinden (düze) geçirilerek bir asit banyosunda filamentler halinde pıhtılaştırılması ve meydana gelen filamentlerin formaldehitle, tanenle, krom tuzlarıyla veya diğer kimyasal bileşiklerle işlem görerek sertleştirilmesi suretiyle elde edilir.
+>(2) Diğer lifler, yer fıstığında ve soyada bulunan proteinli maddelerden veya mısır proteininden (zein) ve benzerlerinden tarzda elde edilir.
+(C) **Deniz yosunu (Aljinat) lifleri.** Çeşitli deniz yosunları kimyasal işlemlerle genellikle sodyum aljinattan viskoz bir çözelti oluşur. Bu solüsyon üretme memelerinden geçirilerek bir banyoya gönderilir ve metalik aljinatlara dönüştürülür. Bunlar arasında aşağıdakiler belirtilebilir:
+>(1) Kalsiyum krom aljinat lifleri; bunlar yanıcı değildirler.
+@1258
+>(2) Kalsiyum aljinat lifleri. Bunlar zayıf alkali bir sabunlu çözelti içinde hemen çözünebilirler. Bunlar, alelade bir dokumada kullanıma elverişli olmayıp genellikle bazı imalat işlemlerinde geçici iplikler olarak kullanılırlar.
+Bu Fasıl, XI. Bölümün 2 no.lu Not hükmünün uygulanması sonucunda suni ve sentetik filamentlerden iplikler ve dokunmuş mensucat olarak sınıflandırılan karışım halindeki dokumaya elverişli liflerin iplikleri ve dokunmuş kumaşları da dahil olmak üzere sentetik ve suni filamentleri ve bu filamentlerin iplikleri ve bunlardan dokunmuş mensucatı kapsar. Ayrıca, 54.04 veya 54.05  pozisyonlarındaki monofilament ve diğer ürünleri ve bunlardan dokunmuş mensucatı içine almaktadır.
+Filament demetleri, (55. Fasılın 1 no.lu Not hükmünde belirtilenler **dışındaki)** bu Fasıla dahildir. Bunlar genellikle sigara filtrelerinin imalatında kullanılır. Buna karşılık 55. Fasıldaki filament demetleri devamsız liflerin imalatında kullanılır.
+Aşağıdakiler bu Fasıl **haricindedir:**
+(a) **33.06 pozisyonunda** yer alan, özel perakende paketlerde, diş aralarını temizlemekte kullanılan iplikler (diş iplikleri).
+(b) **40. Fasıldaki** ürünler, özellikle **40.07 pozisyonuna** dahil iplik ve şeritler.
+(c) **55. Fasıldaki** ürünler, özellikle suni ve sentetik filamentlerin (tarak döküntüleri, iplik döküntüleri ve ditme suretiyle elde edilen döküntüler dahil) döküntüleri ve devamsız liflerden dokunmuş mensucat ve iplikler, devamsız lifler.
+(d) **68.15 pozisyonundaki** karbon liflerinden eşya ve karbon lifleri.
+(e) **70.19 pozisyonundaki** cam liflerinden eşya ve cam lifleri.
+# 5401
+Bu pozisyon, XI. Bölüme ait Genel Açıklama Notlarının (1) (B) (4) kısmındaki şartlara ve şekillere uygun olan suni ve sentetik filamentlerden dikiş ipliklerini kapsar.
+Bununla beraber, bu iplikler, sicim vb. tanımına giren ipliklerden olması halinde (XI) Bölümün Genel Açıklama Notları (1) (B) (2) kısmına bakınız) bu pozisyon - **haricindedir (56.07 pozisyonu).**
+XI. Bölümün Genel Açıklama Notları (1) (B) (1) kısmında belirtilen şekilde işlem görmüş veya perakende satılacak halde hazırlanmış olsun olmasın dikiş iplikleri, bu pozisyonda kalır.
+@1259
+Ayrıca, dikiş iplikleri olarak kullanılsa dahi tek kat iplik ve monofilamentleri bu **pozisyon haricindedir** (duruma **göre 54.02, 54.03, 54.04** veya **54.05 pozisyonlarında** olabilir).
+@1260
+# 5402
+Bu pozisyonda yer alan sentetik filament ipliklerine (dikiş ipliği **hariç)** aşağıdakiler dahildir:
+(1) **Monofilament (monofil),** 67 desiteksten daha az olanlar.
+(2) **Multifilament,** genellikle üretme memelerinden (düze) çıkan (iki ila yüzlerce filamente kadar değişen) monofilamentlerin grup halinde bir araya getirilmesi ile elde edilir. Bu iplikler, bükülmüş veya bükülmemiş olabilirler (tek kat halde, çok katlı bükülü veya katlı bükülü). Aşağıdakiler bunlara dahildir:
+>(i) Filamentlerin tek kat iplikleri, bükülmeksizin birbirine paralel şekilde çekilmesinden meydana gelir. 55. Fasıl koşullarına uygun olmayan filament demetleri de ayrıca buraya dahil olur.
+>(ii) Üretme memelerinden (düze) geçirildikleri veya daha sonraki bir büküm işlemine tabi tutuldukları haldeki bu tür filamentlerin tek kat iplikleri.
+>(iii) Tek katlı ipliklerin birleştirilmesi ile meydana gelen çok katlı bükülü veya katlı bükülü iplikler (54.04 pozisyonunda monofilamentlerden elde edilenler dahil) (XI. Bölümün Genel Açıklama Notlarının (1) (B) (1) kısmına bakınız).
+Bununla beraber, yukarıda belirtilen iplikler, eğer **56.07 pozisyonundaki** sicim veya **54.06 pozisyonundaki** perakende satış için hazırlanmış iplik yapısında ise bu pozisyon **haricindedir** (XI. Bölümün Genel Açıklama Notlarının (1) (B) (2) ve (3) kısımlarına bakınız).
+Perakende satışa hazır olmayan normal halde dokumaya elverişli ipliklere ilaveten, bu pozisyonda yer alan bazı iplikler, mesnet (kalıplar vb.)üzerine takılı olmayan şekilde olabilirler.
+Yukarıda değinilen istisnalar dışında, bu pozisyona aşağıdakiler **dahil değildir:**
+(a) **54.04 pozisyonundaki** sentetik monofilamentler ve şeritler ve dokumaya elverişli sentetik maddelerden benzerleri.
+@1261
+(b) **55.01 pozisyonundaki,** uzunluğu 2 metreyi geçen sentetik filament demetleri.
+(c) **55.03 pozisyonundaki,** uzunluğu 2 metreyi geçmeyen sentetik filament demetleri.
+(d) Tops (kesilmiş demetler) (**55.06 pozisyonu**)
+(e) Metalle kaplanmış veya herhangi bir oranda metal ipliklerle birleştirilmiş bu pozisyondaki iplikleri içeren metalize iplikler (**56.05 pozisyonu**)
+## Altpozisyon açıklama notu.
+## 5402.31 ila 5402.39 alt pozisyonları.
+Tekstürize iplikler, mekanik veya fiziksel işlemler sonucu değiştirilmiş ipliklerdir (örneğin; bükülme, döndürülme, yalancı büküm, basınçla sıkıştırma, kıvrımlandırma, ısıyla muamele etme veya bu işlemlerin bir kaçının kombinasyonuyla işlem görülmüş olabilir). Bütün bunların sonucunda lifler halkalı bukleli, kıvrımlı görünümü alır. Bu şekil bozulmaları kısmen ya da tamamen kuvvetle uzatarak düzeltilmiş olabilir. Fakat serbest bırakıldıkları takdirde eski şekillerini yeniden kazanırlar.
+Tekstürize ipliklerin, ya yüksek derecede uzatılma kabiliyeti veya büyük hacimli oluşları karakteristik özelliğidir. Her iki tip ipliğin yüksek derecede elastiki oluşu bunların streç giysilerin (taytlar, çoraplar, iç çamaşırlar gibi) imalatında kullanılmasını sağlar. Yüksek hacimli yapıya sahip iplikler, kumaşa yumuşaklık ve sıcak tutum özelliği kazandırır.
+Tekstürize iplikler, tekstürize edilmemiş (düz) filament ipliklerinden özel bükülme karakteri nedeniyle, küçük kıvrımlı (halkalı) veya filamentlerin iplik içinde paralel olarak az oluşu ile kolaylıkla ayırt edilebilirler.
+## 5402.46 Altpozisyonu.
+Bu altpozisyon, liflerin moleküllerinin kısmen yönlendirilmiş olduğu iplikleri kapsar. Genellikle düz biçimde olan bu iplikler, mensucat üretiminde doğrudan kullanılmazlar ve önce çekme veya çekme-tekstürize işlemine tabi tutulmak zorundadırlar. Bunlar, ayrıca, "POY (Partially Oriented Yarn - Kısmi oryantasyonlu iplik)" ismiyle de bilinirler.
+@1262
+# 5403
+54.02 pozisyonunun Açıklama Notunda belirtilen hükümler "gerekli değişiklikler yapılmak şartıyla" bu pozisyonda yer alan eşya içinde uygulanır.
+# 5404
+Bu pozisyon aşağıdakileri kapsar:
+(1) **Sentetik monofilamentler.** Bunlar, tek kat filamentler olarak ekstruderde imal edilmiş filamentlerdir. Bunların ölçümü 67 desiteks veya daha fazla ve enine kesitinin en geniş yeri 1 mm.’yi geçmez. Bu pozisyondaki monofilamentler enine kesiti herhangi bir şekilde olabileceği gibi **yalnızca** kalıptan geçirme yoluyla değil, lamine etme ya da ergime yoluyla da elde edilebilirler.
+(2) **Sentetik dokuma maddelerinden şeritler ve benzerleri.** Bu pozisyondaki şeritler düz olup genişliği 5 mm.’yi geçmeyen, ya kalıptan geçirme yöntemi ile veya daha geniş şeritler veya tabakaların kesilmesi sureti ile üretilir.
+>Görünürdeki genişlikleri (yani; katlı, düzleştirilmiş, sıkıştırılmış veya bükülmüş olmaları durumunda)5 mm.’yi geçmemek şartıyla, bu pozisyon aşağıdakileri de içine alır:
+>(1) Uzunlamasına katlanmış şeritler.
+>(i) Düzleştirilmiş tüpler (uzunluğuna katlanmış olsun olmasın).
+@1263
+>(ii) Yukarıda (i) ve (ii) de belirtilen eşya ve şeritler (sıkıştırılmış ya da bükülmüş).
+>Şayet bunların genişlikleri (veya görünür genişlikleri) düzgün (yeknesak) değilse sınıflandırmada ortalama genişliğe göre karar verilir.
+>Bu pozisyona çok katlı (tötor) veya kablo şeritler ve benzerleri de dahildir.
+Yukarıda belirtilen ürünlerin boyları genellikle çok uzun olur, fakat bunlar, daha kısa uzunluklarda kesilmiş olsa da (perakende suretiyle satılacak hale getirilmiş olsun olmasın) bu pozisyonda yer alırlar. Bu değişik karakterlerine göre muhtelif eşya imalinde kullanılır (örneğin; fırçalarda, raketlerde, oltalarda, cerrahi dikiş ipliklerinde, döşemelik mensucatta, şeritçi ve kaytancı eşyalarında vb. imalinde).
+Bu pozisyona aşağıdakiler **dahil değildir:**
+(a) Steril sentetik monofilament (**30.06 pozisyonu**)
+(b) Enine kesiti 1 mm.’yi geçen sentetik monofilamentler veya şerit ve düzleştirilmiş tüpler (uzunluğu boyunca katlı, düzleştirilmiş tüpler ve şeritler dahil) (sıkıştırılmış veya bükülmüş olsun olmasın) (örneğin; suni saman), görünüş genişliği (örneğin; katlı, düzleştirilmiş, sıkıştırılmış veya bükülmüş halde) 5 mm.’yi geçmek **şartıyla 39. Fasıla** dahil olurlar.
+(c) 67 desiteksten az olan sentetik monofilamentler (**54.02 pozisyonu**)
+(d) **56. Fasıla** dahil şerit ve benzerleri.
+(e) Çengel tutturulmuş sentetik monofilamentler veya başka şekilde yapılan oltalar (**95.07 pozisyonu**).
+(f) Hazırlanmış fırça başları (**96.03 pozisyonu**).
+# 5405
+54.04 pozisyonunun Açıklama Notunda belirtilen hükümler "gerekli değişiklikler yapılmak şartıyla" bu pozisyonda yer alan eşya için de uygulanır.
+# 5406
+Bu pozisyon, XI. Bölüme ait Genel Açıklama Notlarının (D) (B) (3) kısmında belirtilen şartlara uygun, perakende olarak satılacak hale getirilmiş olan sentetik ve suni filament ipliklerini (dikiş iplikleri hariç) kapsar.
+@1265
+# 5407
+Bu pozisyon, sentetik filament iplikler ile 54.04 pozisyonunda yer alan monofilamentler veya şeritlerden mamul dokunmuş mensucatı (XI. Bölüme ait Genel Açıklama Notlarının (1) (C) kısmında tanımlandığı gibi) kapsar; çeşitli elbiselik kumaşlar, astarlar, perdelik mensucat, döşemelik kumaşlar, çadır bezleri, paraşütlük kumaşlar ve benzerleri bu pozisyona dahildir.
+Aşağıdakiler bu pozisyona **dahil değildir:**
+(a) Perakende satış için hazırlanmış veya tıbbi madde ihtiva eden bandajlar (**30.05 pozisyonu**).
+(b) Herhangi bir yerinde enine kesiti 1 mm.’yi geçen sentetik monofilamentlerden veya şeritlerden dokunmuş mensucat ya da görünür genişliği 5 mm.’yi geçen benzeri sentetik dokumaya elverişli maddelerden dokunmuş mensucat (**46.01 pozisyonu**).
+(c) Sentetik devamsız liflerden dokunmuş mensucat (**55.12 ila 55.15 pozisyonları**)
+(d) **59.02 pozisyonunda** yer alan nakil vasıtası iç ve dış lastiği için mensucat.
+(e) **59.11 pozisyonunda** yer alan teknik kullanıma mahsus dokunmuş mensucat.
+@1266
+# 5408
+Bu pozisyon, suni filament iplikler ile 54.05 pozisyonunda yer alan monofilamentler veya şeritlerden mamul (XI. Bölüme ait Genel Açıklama Notunun (1D) (C) kısmında tanımlandığı gibi) dokunmuş mensucatı kapsar; çeşitli elbiselik kumaşlar, astarlar, perdelik mensucat, döşemelik kumaşlar, çadır bezleri, paraşütlük kumaşlar bu pozisyona dahil mensucattır.
+Aşağıdakiler bu pozisyona **dahil değildir:**
+(a) Perakende satış için hazırlanmış veya tıbbi madde ihtiva eden bandajlar (**30.05 pozisyonu**).
+(b) Herhangi bir yerinde enine kesiti, 1 mm.’yi geçen suni monofilamentlerden veya şeritlerden ya da görünür genişliği 5 mm.’yi geçen benzeri suni dokumaya elverişli maddelerden dokunmuş mensucat (**46.01 pozisyonu**).
+(c) Suni devamsız liflerden dokunmuş mensucat (**55.16 pozisyonu**).
+(d) **59.02 pozisyonuna** ait nakil vasıtası iç ve dış lastiği için mensucat.
+(e) **59.11 pozisyonunda** yer alan teknik kullanıma mahsus dokunmuş mensucat.

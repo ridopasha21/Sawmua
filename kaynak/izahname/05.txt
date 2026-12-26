@@ -1,0 +1,141 @@
+@72
+# genel
+Bu Fasıl, normalde gıda olarak kullanılmayan (bazı hayvan kanları, bağırsakları, mesaneleri ve mideleri hariç) ve Tarifenin diğer Fasıllarında bahsedilmeyen işlenmemiş veya basit bir hazırlama işlemine tabi tutulmuş hayvansal menşeli çeşitli maddeleri kapsar.
+Aşağıda yazılı olanlar bu Fasıl **haricindedir:**
+(a) Hayvansal yağlar **(Fasıl** 2 veya **15).**
+(b) Hayvanların **(Fasıl** 2) veya balıkların **(Fasıl** 3) pişirilmemiş yenilebilen derileri (bu deriler pişirilmişse **16.Fasılda** yer alırlar).
+(c) Yenilebilir balık yüzgeçleri, başları, kuyrukları, yüzme keseleri ve diğer yenilebilir balık sakatatları (**Fasıl 3**).
+(d) Tedavi edici organik guddeler veya diğer organlar (kurutulmuş, toz haline getirilmiş olsun olmasın) (**Fasıl 30**).
+(e) Hayvansal menşeli gübreler (**Fasıl 31**).
+(f) **Ham** deri ve postlar (işlenmemiş, temizlenmiş, dayanıklılığını artırmak üzere dezenfekte edilmiş veya işleme tabi tutulmuş fakat başkaca bir işleme tabi tutulmamış olan ince ve kalın tüyleri ile birlikte kuş derileri ve deri parçaları **hariç) (Fasıl 41).**
+(g) Post veya kürk (**Fasıl 43**).
+@73
+(h) İpek, yün ve hayvansal menşeli dokumaya elverişli diğer hammaddeler (at kılı ve döküntüleri **hariç) (Bölüm XI).**
+>Tabii veya kültür inciler (**Fasıl 71**).
+# 0501
+Bu pozisyon, paralel hale getirilmiş fakat kök ve uç kısımları bir araya gelecek şekilde düzenlenmemiş olanlar da dahil olmak üzere, işlenmemiş haldeki her tür insan saçını (yıkanmış veya yağı alınmış olsun olmasın) ve insan saçı döküntülerini kapsamaktadır.
+Basit yıkama ve temizleme dışında işleme tabi tutulmuş insan saçı (döküntüler hariç), örneğin; inceltilmiş, boyanmış, ağartılmış, kırılmış veya postiş, peruk vs. yapımı için hazırlanmış olanlar ve sırasıyla kökleri ve uçları bir araya gelecek şekilde düzenlenmiş olan insan saçları **dahil değildir (67.03 pozisyonu,** ilgili Açıklama Notuna bakınız). Bu istisna, insan saçı döküntüleri için geçerli olmayıp bunlar (örneğin; ağartılmış veya boyanmış saç döküntüleri) bu pozisyonda yer almaktadır.
+Aşağıda yazılı olanlar bu pozisyon **haricindedir:**
+(a) İnsan saçından yapılmış tasir torbaları (**59.11 pozisyonu**).
+(b) İnsan saçından yapılmış saç fileleri (**65.05 pozisyonu**).
+(c) İnsan saçından yapılmış diğer eşya (**67.04 pozisyonu**).
+# 0502
+Bunlar, yığın halinde, gevşekçe sarılmış veya kılların kök uçları az çok hizalanmış ve birbirine paralel olarak bağlanmış demetler halinde olabilirler. Bunlar, ham halde veya temizlenmiş, ağartılmış, boyanmış veya sterilize edilmiş halde olabilirler.
+Fırça yapımında kullanılan diğer kıllar, kokarca, sincap ve zerdevanın kıllarını kapsamaktadır.
+Ancak, bu pozisyon, hazırlanmış fırça başları şeklindeki sert veya normal kılları **kapsamaz** (yani birleştirme için hazır vaziyetteki demetler veya küçük işlemlerle birleştirilebilecek halde bulunanlar); bunlar, **96.03 pozisyonunda** yer alırlar (96. Fasılın 3 nolu Not hükmüne bakınız).
+@74
+(**05.03**)
+# 0504
+Bu pozisyon, yenilmeye elverişli olsun olmasın ve tam veya parça halinde olsun olmasın hayvan bağırsaklarını, mesanelerini ve midelerini (taze, soğutulmuş, dondurulmuş, tuzlanmış, salamura edilmiş, kurutulmuş veya tütsülenmiş) kapsar. Balıklara ait olanlar bu pozisyonda **yer almayıp 05.11 pozisyonunda yer alır.** Başka şekilde hazırlanmış veya dayanıklı hale getirilmiş ürünler bu Fasılda yer almaz (genellikle **Fasıl 16).**
+Bu pozisyona aşağıdakiler dahildir:
+(1) Renin bezleri (şirden) (buzağı, oğlak vb.) (kesilmiş veya kurutulmuş olsun olmasın); bunlar, peynir mayası ekstraksiyonu için kullanılırlar.
+(2) Börkenek ve işkembeler (pişirilmiş olanlar **16. Fasılda** sınıflandırılırlar).
+(3) İşlenmemiş gold beater derisi (öküz veya koyun kör bağırsağının dış zarı).
+Bu pozisyon, aynı zamanda, kazımak suretiyle iç kılıfı çıkarılsın veya çıkarılmasın, şeritler halinde uzunlamasına kesilmiş bağırsak ve gold beater derilerini (özellikle öküzün) de kapsar.
+Bağırsaklar, esas itibariyle sosis, salam ve sucuk kılıfı olarak kullanılırlar. Bunlar, keza, steril cerrahi katgütlerin (**30.06 pozisyonu**), tenis raketi tellerinin (**42.06 pozisyonu**) veya müzik **enstrümanları** tellerinin (**92.09 pozisyonu**) üretiminde de kullanılırlar.
+Bu pozisyona, sonradan bir formaldehit ve fenol solüsyonu ile sertleştirilmiş olan deri veya postların lifli yumuşak kısımlarının çıkarılması suretiyle yapılan "suni bağırsaklar" (**39.17 pozisyonu**) ile, yarılmış (kesilmiş) tabii bağırsakların yapıştırılması suretiyle yapılan "suni" bağırsaklar **dahil değildir (42.06 pozisyonu).**
+@75
+# 0505
+İşlenmemiş ya da sadece temizlenmiş, dezenfekte edilmiş veya koruma amacıyla işleme tabi tutulmuş, ancak, diğer şekillerde işlenmemiş veya birleştirilmemiş olmak **koşuluyla** bu pozisyona aşağıdakiler dahildir:
+(1) Kuşların deri ve diğer kısımları (örneğin; başları, kanatları) (normal ve ince tüyleri ile birlikte), ve
+(2) Tüyler ve tüy kısımları (kenarları kırpılmış olsun veya olmasın) ve ince tüyleri.
+Bu pozisyon, aynı zamanda, tüylerin ve tüy parçalarının toz, kaba un ve döküntülerini de kapsar.
+Bu pozisyona dahil kuş tüylerinin, şilte ve yorgan gibi eşyanın doldurulmasında, süs ve ziynet eşyası olarak (genellikle müteakip bir işleme tabi tutulduktan sonra) veya diğer amaçlar için kullanılan türden olması, Tarifedeki yerini değiştirmemektedir.
+Bu pozisyondaki tüy kısımları, uzunluğuna tüy parçalarını, tüy sapından kesilmiş tüyleri veya tüy sapından soyulmuş ince zara yapışık tüyleri (kenarları kırpılmış olsun olmasın), tüy saplarını ve içi boş sapları kapsar.
+**Bez** torbalar içinde perakende satış için paketlenmiş tüyler ve ince tüyler ve yastık veya minder yapımında kullanılmayan cinsten olanlar bu pozisyonda sınıflandırılır. Nakliyatta kolaylık olsun diye bir arada bağlanmış tüyler de bu pozisyonda yer alır.
+Bu pozisyona, kuşların deri ve diğer kısımları, bu pozisyonda müsaade edilenden başka şekilde işlenmiş tüy ve tüy kısımları (örneğin; ağartılmış, boyanmış, kıvrılmış veya dalga verilmiş olanları) veya birleştirilmiş olanları ve tüyden yapılmış eşya, vb. **dahil değildir;** bunlar, genellikle **67.01 pozisyonunda** yer alırlar (ilaveten Açıklama Notuna bakınız). İçi boş tüy sapları ve bunlardan mamul eşya, özelliklerine göre sınıflandırılır (örneğin; olta şamandıraları **95.07 pozisyonu;** kürdanlar **96.01 pozisyonu).**
+## Altpozisyon Açıklama Notu
+## 0505.10 Altpozisyonu
+"Doldurmada kullanılan cinsten tüyler" tabiri, kümes hayvanlarının (özellikle kaz ve ördek), güvercinlerin, kekliklerin veya benzerlerinin tüyleri anlamındadır (geniş kanat veya kuyruk tüyleri ve damardan ayrılmış geniş tüyler hariç). Tüyün diğer kısımları, kaz veya ördek tüyünün en iyi ve en yumuşak parçasıdır ve sert tüy saplarına sahip olmayan tüylerden farklıdırlar. Bu gibi tüy ve diğer kısımlar, esas itibariyle, yatak veya koruyucu giysi (örneğin; anorak) ve yastıklar gibi diğer eşyaların doldurulmasında kullanılır.
+@76
+# 0506
+Bu pozisyondaki ürünler, esas itibariyle, yontulmaya elverişli malzeme ve gübre olarak veya zamk, jelatin imali için kullanılırlar.
+Bu pozisyona aşağıdakiler dahildir:
+(1) **Kemikler ve boynuz içi kemikleri** (işlenmemiş veya yağı alınmış), çeşitli işlemlerle yağı alınmış kemikler.
+(2) **Basit bir şekilde hazırlanmış kemikler (şekil verilerek kesilmemiş olan),** bu kemikler, gereksiz kısımlarını atmak için basitçe biçmeden ileri gitmeyen bir işlem görmüş, kesilmiş (enine veya boyuna), bazen ardından pürüzleri kabaca giderilmiş veya giderilmemiş yahut renk ağartma işlemine veya kabaca rendelemeye tabi tutulmuş veya tutulmamış olan kemiklerdir. Bu nedenle, pozisyon; dikdörtgen (kare dahil) plakalar veya diğer şekilleri, parlatılmış veya parlatılmamış veya diğer bir şekilde işlenmiş olanları ve kemik tozlarının kalıplanması yoluyla elde edilen ürünleri kapsamaz. Bunlar, 96.01 pozisyonunda veya daha özel bir şekilde belirtilen pozisyonlarda yer alırlar.
+(3) **Asitle işlem görmüş kemikler,** bunlar, kireçli kısımları hidroklorik asitle eritilmiş ve orjinal şeklini kaybetmeksizin kolayca jelatine dönüştürülebilen hücre dokusu ve kıkırdaklı kısımları kalmış olan kemiklerdir.
+(4) **Jelatini alınmış kemikler,** bunlar, buhara tabi tutularak jelatini alınmış olan kemikler olup, genellikle toz halindedir (buhar kemik unu).
+(5) **Kemik tozu ve döküntüleri** (ezilmiş kemikler dahil), örneğin; kemiklerin işlenmesi sırasında oluşan toz ve döküntüler.
+@77
+# 0507
+Bu pozisyon, işlenmemiş veya basit şekilde hazırlanmış, fakat, kesilerek şekil verilmemiş yani, törpüleme, kazıma, temizleme, gereksiz kısımların çıkarılması, düzeltme, yarma, şekil vermeden kesme, kabaca rendeleme, doğrultma veya düzleştirme işlemlerinin ötesinde bir işleme tabi tutulmamış olan aşağıdaki ürünleri kapsar.
+(A) **Fildişi**
+>Tarifenin neresinde geçerse geçsin "fildişi" tabirinin aşağıdakileri oluşturan kemikli maddeyi kapsadığı kabul edilir:
+>(1) Fil, su aygırı, mors, deniz gergedanı veya yaban domuzu dişleri.
+>(2) Gergedan boynuzları.
+>(3) Kara ve deniz hayvanlarının dişleri.
+(B) **Kaplumbağa kabuğu**
+>Ticari kaplumbağa kabukları, normal olarak, kaplumbağaların kabuklarıdır (genel olarak Kemp, Lobgerhead ve Hawksbill kaplumbağaları olarak bilinen türlerden elde edilirler).
+>Kaplumbağa kabuğu, çeşitli ebat ve kalınlıkta plaka biçiminde (pul şeklinde) bir maddedir. Bu kabuk, hayvanın bütün vücudunu saran koruyucu, boynuzsu bir kafestir.
+>Bu pozisyonda geçen "kaplumbağa kabuğu" tabirinden şunlar anlaşılır:
+>(1) **Kabuklar** (bütün veya parça halinde).
+>(2) Bu kabukların **pulları,** genellikle yakalandıkları yerlerde çıkartılırlar ve bunlar aynı kalınlıkta olmayan plakalar halinde olup yüzeyleri düz değildir. Bu pullar elde edildikleri vücut kısmına göre sırt (**dorsal**) veya karın (ventral) pulları olarak tanımlanırlar; mide ve göğüs tarafını kaplayanlara da **plastron** denilir.
+(C) **Balina dişi ve balina dişinin kılları**
+>Tabii haliyle **balina dişi** (balinaların ve diğer deniz memelilerinin), yüzeyine yapışık grimsi deri ile iç kenarında balina dişi ile aynı maddeden bir tür saçak (**balina dişinin kılı**) bulunan yapraklar halindedir.
+(D) **Boynuzlar, geyik boynuzları, toynaklar, tırnaklar, pençeler ve gagalar**
+>Bu gruptaki **boynuzlar,** boynuz içi kemikleri ve alın kemikleri ile birlikte ve ayrı olarak bulunabilirler. **Geyik boynuzları,** geyik, Kanada geyiği vb.nin çatallı boynuzlarıdır.
+>Bu pozisyon, bu ürünlerin toz ve döküntülerini (kabukları dahil) de kapsar.
+Dikdörtgen (kare dahil) şeklinde veya çubuk, boru veya diğer yarı mamul şekillerdeki ürünler ile kalıplamayla elde edilmiş ürünler bu pozisyona **dahil değildir (96.01 pozisyonu** veya daha özel şekilde tanımlandığı pozisyonlar).
+@78
+# 0508
+Mercan, deniz poliplerinin kalkerli iskeleti olup genellikle mücevherat yapımında kullanılır.
+Endüstriyel amaçlarda en önemli kabuk; inciyi meydana getirmede kullanılan kabuklarıdır.
+Bu pozisyona aşağıdakiler dahildir:
+(1) **Mercan** (işlenmemiş ya da sadece dış kabuğu çıkarılmış).
+(2) **Mercan, basit şekilde hazırlanmış** fakat diğer bir şekilde işlenmemiş, yani basit kesme ötesinde başka bir işleme tabi tutulmamış.
+(3) **Kabuklar, işlenmemiş veya basit şekilde hazırlanmış** fakat şekil verecek tarzda kesilmemiş, yani temizleme veya basit kesme ötesinde bir işleme tabi tutulmamış.
+Bu pozisyon, mürekkep balığı kemiği, hayvan yemi yapımında kullanılan ezilmiş veya toz haline getirilmiş kabukları ve kabuk döküntülerini kapsar.
+Parlatılmış veya diğer şekilde işlenmiş olsun ya da olmasın çubuklar, dikdörtgen (kare dahil), plaka veya diğer şekillerde olanlar bu pozisyon **haricindedir;** bunlar, **96.01 pozisyonu** veya daha özel şekilde belirtilen pozisyonlarda yer alırlar.
+# 0510
+**Ak (gri) amber,** ispermeçet balinası tarafından salgılanan bir madde olup, merkezleri bir tabakadan yapılmış 100 kg.lık yuvarlak kütleler halinde bulunurlar. Bal mumu kıvamında olup, ovalandıkları zaman tatlı bir koku verirler. Renkleri kül grisinden siyaha kadar değişir ve yoğunluğu suyunkinden daha azdır. Ak amber, sarı amberle (succinite) karıştırılmamalıdır. Çünkü sarı amber madeni bir reçine olup (**25.30 pozisyonunda**) yer alır.
+**Kunduz hayası (kastereum)** reçineli bir madde olup, kahverengi, kızıl veya sarımsı renkli tadı acı ve keskin kokuludur. Kunduzlar tarafından salgılanır ve genellikle şeklini aldığı torbalarda (genellikle uçları birleştirilmiş) bulunurlar. Torba ağızları 5 ila 10 cm genişliğinde olup kat kat edilerek dikilmektedir.
+@79
+**Kedi miski,** misk kedisi tarafından üretilir ve tabii miski andıran çok kuvvetli kokusu bulunan, altın kahverengimsi veya kahverengi sakızımsı yağlı ve hamurumsu bir kıvamdadır.
+**Misk,** bir geyik tarafından salgılanır, normal olarak torbalarda (poşetlerde) bulunur (bir tarafı düz ve tüysüz, öbür tarafı dışbükey ve beyazımsı tüylerle kaplı olan) ve bu torbaların şeklini alır. Salgı, koyu kahverengi olup, kuvvetli bir kokuya sahiptir. Söz konusu misk, **Fasıl 29”** da yer alan suni miskle (ksilen miski, amberette miski vb.) karıştırılmamalıdır.
+**Kantarit,** esas itibariyle, deriyi kabartan veya yatıştırıcı özellikleri nedeniyle kullanılan böceklerdir. Bunlar, genellikle, kurutulmuş veya toz haline getirilmiş şekliyle bulunurlar.
+Bu pozisyona aşağıdakiler de dahildir:
+(1) **Hayvan guddeleri ve diğer hayvan uzuvları,** organik tedavi ürünlerinin hazırlanmasında kullanılan, özellikleri veya oluşturulma tarzları nedeniyle insan gıdası olarak kullanılmaya elverişli olmayan (pankreas, testis, yumurtalık, safra torbası, tiroid bezi, hipofiz bezi vb.) taze, soğutulmuş veya dondurulmuş ya da nakliye veya depolama amacıyla geçici olarak diğer bir şekilde muhafazaya alınmış olanlar (örneğin; gliserol, aseton veya alkol içinde). Ancak, kurutulmuş veya öz halinde olurlarsa bu ürünler bu Fasıla **dahil edilmezler (30.01 pozisyonu).** (Yenilebilir ürünlerle ilgili olarak bu Fasıldaki 1 (a) Not Hükmüne bakınız).
+(2) **Safra,** kurutulmuş olsun olmasın (safra özü bu pozisyon **haricindedir - 30.01 pozisyonu).**
+Bu pozisyona kapalı ampuller içinde kuru pul halinde yılan ve arı zehirleri **dahil değildir (30.01 pozisyonu).**
+# 0511
+Bu pozisyona aşağıdakiler dahildir:
+@80
+(1) **Hayvan spermleri.**
+(2) **Hayvan embriyonları,** dişi hayvana transplante edilmek amacıyla dondurulmuş olarak bulunurlar.
+(3) **Hayvan kanı** (sıvı veya kurutulmuş) (yenilsin veya yenilmesin).
+>Bu pozisyon, tedavi, koruyucu veya teşhis amacıyla hazırlanmış olan hayvan kanlarını **kapsamaz (30.02 pozisyonu)**
+(4) İnsan tüketimine uygun olmayan **Kırmız böceği (koşnil) ve benzeri böcekler.** Kırmız böceği, (koşnil) bazı kaktüs bitkilerinde yaşayan bir böcektir. Piyasada 3 çeşit kırmız böceği bulunmaktadır - siyah, gri veya gümüşi ve kızıl renkli. Kırmız böceğinden kırmızı boya (koşnil ekstraktı) elde edilir (**32.03 pozisyonu**). Bu boyadan da karmen lâkı üretilmektedir (**32.05 pozisyonu**).
+>Kırmız böceğine benzer böcekler arasında en önemlisi kermes hayvanıdır ve bunlar, bir çeşit cüce meşe ağaçlarında yaşarlar. Kermes denilen böcekler, **32.03 pozisyonunda** yer alan canlı ve dayanıklı kırmızı renkli boyaların hazırlanmasında kullanılır.
+>Kermes hayvanı, **38.24 pozisyonundaki** "kırmız minerali" ile karıştırılmamalıdır.
+>Kırmız böceği ve kermesler, kurutulmuş ve bütün veya toz halinde olabilirler.
+(5) **Yenilmeyen balık yumurtaları, nefisleri ve spermleri**
+>Bunlar:
+>(i) Kuluçkada kullanılan döllenmiş yumurtalar (embriyonik gözleri olan ve yumurta üzerinde oluşan siyah lekelerin mevcudiyeti ile tanınırlar).
+>(ii) Balık avcılığında yem olarak kullanılan tuzlanmış nefisler (örneğin; morina veya uskumruya ait olanlar). Bunlar, havyar yerine kullanılan ürünlerden (**16.04 pozisyonu**) kuvvetli hoş olmayan kokuları ve genellikle büyük hacimde paketlenmeleriyle ayrılırlar.
+>Bu pozisyon, yenilen balık yumurtaları, nefisleri ve spermlerini **kapsamaz (Fasıl 3).**
+(6) **Balık veya kabuklu hayvan, yumuşakça veya diğer su omurgasızlarının döküntüleri,**
+>Bu kategoride, diğerleri meyanında, aşağıdakiler yer alır:
+>(i) Taze veya muhafazaya alınmış (bir solüsyon içinde değil) Ringa balıkları veya benzeri balıkların pulları. Bunlar taklit incilerin kaplanması için inci özünün hazırlanmasında kullanılırlar.
+>(ii) Balık yüzme keseleri (ham, kurutulmuş veya tuzlanmış); balık mikası ve balık zamkı imalinde kullanılmaya elverişli ürünlerin hazırlanmasında kullanılanlar.
+>(iii) Zamk imalinde vb. işlerde kullanılan balık bağırsakları ve deri döküntüleri.
+>(iv) Balık döküntüleri.
+>Aşağıda yazılı olanlar bu pozisyon **haricindedir:**
+@81
+>(a) Yenilebilir balık karaciğeri, balık yüzgeçleri, başları, kuyrukları, yüzme keseleri ve diğer yenilebilir balık sakatatları (**Fasıl 3**).
+>(b) Yumuşakçalar, kabuklu hayvanlar veya derisi dikenlilerin kabukları (**05.08 pozisyonu**).
+>(c) Eczacılık ürünlerinin hazırlanmasında kullanılan ve yenilemeyen balık karaciğerleri (**05.10 pozisyonu**).
+(7) **İpekböceği yumurtaları** Bunlar açık sarıdan tedricen kül grisi veya toprak sarısına dönen renklerdeki küçük tohum görünümüne sahiptirler. Bunlar, genellikle, kutularda (veya petek gözlerinde) veya kumaş torbalarda bulunurlar.
+(8) **Karınca yumurtaları**
+(9) **Kas kirişleri ve tendonlar,** aşağıda (10) ve (11). maddelerde belirtilen döküntüler gibi esas itibariyle zamk üretiminde hammadde olarak kullanılırlar.
+(10) **Ham deri veya postların soyulmuş kısımları ve döküntüleri.**
+(11) Kürkçüler tarafından kullanılmaya uygun olmayan **ham post veya kürklerin döküntüleri.**
+(12) Fasıl 1 veya 3 de yer alan **cansız hayvanlar** ve bunların insan gıdası olarak kullanılmaya elverişli olmayan etleri veya sakatatları **(02.09 pozisyonundaki** ürünler veya bu Fasılın önceki pozisyonlarında yer alanlar **hariç).**
+(13) **At kılı ve at kılı döküntüleri,** mesnetli veya mesnetsiz olarak tek tabaka haline getirilsin veya getirilmesin. Bu kategori, atların veya sığırların yele veya kuyruk kıllarını kapsar. Sadece işlenmemiş at kıllarını değil, aynı zamanda, yıkanmış, temizlenmiş, kıvrılmış, ağartılmış, boyanmış veya diğer bir şekilde hazırlanmış at kıllarını da kapsar. Bunlar, yığın, demet veya çile vb. hallerde olabilirler.
+>Bu pozisyon, aynı zamanda mensucat, kağıt vb. üzerine mesnetlenmiş veya zımbalanmak veya basitçe dikilmek suretiyle mensucat, kağıt vb. tabakaları arasına konulmuş olan at kılı tabakasını da kapsar.
+>Eğirme işlemine tabi tutulmuş at kılları ile uç kısımları düğümlenmiş at kılları bu pozisyon **haricindedir (Fasıl 51).**
+(14) **Hayvansal menşeli tabii süngerler.** Bunlar hem ham süngerlere (sadece yıkanmış olanlar dahil) hem de hazırlanmış süngerlere uygulanır (örneğin; kalkerli kısımları çıkarılmak veya ağartılmak suretiyle hazırlanmış). Ayrıca, sünger döküntüleri de bu kategoride yer alır.
+>Bitkisel sünger olarak da bilinen su kabağı lifi (loofa) **14.04 pozisyonunda** sınıflandırılır.
+Ayrıca, aşağıdakiler de bu pozisyon **haricindedir:**
+(a) Kabuk laklar (şellak), tohum laklar, çubuk laklar ve diğer laklar (**13.01 pozisyonu**).
+(b) Hayvansal katı yağlar (**Fasıl 15**).
+(c) Zooloji ilgi alanına giren koleksiyonlar ve koleksiyon parçaları, doldurulmuş veya diğer bir şekilde muhafazaya alınmış hayvanlar, kelebekler ve diğer böcekler, yumurtalar vb. (**97.05 pozisyonu**).

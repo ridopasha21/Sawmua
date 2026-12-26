@@ -1,0 +1,108 @@
+@37
+# genel
+Bu Fasıl, doğrudan tüketilmek veya sanayide kullanılmak (konserve vb.), yumurta elde etmek veya akvaryumlar vb. amaçlar için canlı veya ölü bütün balıkları ve kabuklu hayvanları, yumuşakçaları ve diğer su omurgasızlarını kapsar. Bunlardan, türleri veya sahip oldukları şartlar nedeniyle insan gıdası olarak kullanılmaya elverişli olmayan ölü balıklar (karaciğerleri ve nefisleri dahil), kabuklu hayvanlar, yumuşakçalar ve diğer su omurgasızları bu **Fasıl haricindedir (Fasıl 5).**
+"Soğutulmuş" tabiri, bir ürünü dondurmaksızın sıcaklığının genellikle 0°C civarına düşürülmesi anlamına gelir. "Dondurulmuş" tabiri ise, ürünün donma derecesi altında tamamen donuncaya kadar soğutulması anlamına gelir.
+Bu Fasıl, hazırlanmamış veya konserve edilmemiş ya da sadece bu Fasıl için belirtilen işlemlerden geçirilerek hazırlanmış veya konserve edilmiş yenebilen balık nefislerini (yumurtalarını) ve spermlerini kapsar. Diğer şekillerde hazırlanmış veya konserve edilmiş yenilebilen nefisler ve spermler veya anında tüketime hazır havyar veya havyar ikameleri **16.04 pozisyonunda** yer alırlar.
+**Bu Fasıldaki ürünler ile 16. Fasılda yer alan müstahzarlar arasındaki farklar.**
+Bu Fasıl, pozisyonlarda açıklanan durumlardaki balıklar (karaciğerleri ve nefisleri dahil) ile kabuklu hayvanlar, yumuşakçalar ve diğer su omurgasızları ile sınırlı bulunmaktadır. Bu şarta bağlı olarak bunlar kesilmiş, kıyılmış, öğütülmüş, vb. hallerde olsunlar veya olmasınlar, bu Fasılda yer almaktadırlar. Ayrıca, Fasılın çeşitli pozisyonlarındaki ürünlerin karışım veya kombinasyonları (örneğin; **03.02** ila **03.04 pozisyonlarındaki** balıklar ile **03.06 pozisyonundaki** kabuklu hayvanların kombinasyonu) bu Fasılda sınıflandırılmış olarak yer alırlar.
+@38
+Diğer taraftan, pişirilmiş veya diğer bir şekilde hazırlanmış veya bu Fasılda yer almayan işlemlerle hazırlanmış veya konserve edilmiş balıklar ve kabuklu hayvanlar, yumuşakçalar ve diğer su omurgasızları **16 ncı Fasılda yer** alırlar (örneğin; sadece hamur veya ekmek kırıntısı ile kaplanmış balık filetoları, pişirilmiş balıklar). Bununla beraber, tütsülenme işleminden önce veya tütsülenme işlemi süresince pişirilen tütsülenmiş balıklar, tütsülenmiş kabuklu hayvanlar, yumuşakçalar veya diğer su omurgasızları ve kabuğu içinde buhara tutulmuş veya suda kaynatılmış kabuklu hayvanlar sırasıyla **03.05, 03.06, 03.07 ve 03.08 pozisyonlarında** yer alır. Taşıma veya dondurmadan önce kabuğunu açmak veya yumuşakçayı dengede tutmak için gerekli olan haşlanma veya diğer tür ısı şokuna (bu şekilde pişirme gerektirmeyen) maruz kalan yumuşakçalar da bu Fasılda yer alır. Pişirilmiş balık, kabuklu hayvanlar, yumuşakçalar veya diğer su omurgasızlarından elde edilen unlar, kaba unlar ve pelletler **03.09 pozisyonunda** kalırlar.
+Şu da ayrıca belirtilmelidir ki, bu Fasıldaki balık, kabuklu hayvanlar, yumuşakçalar ve diğer su omurgasızları hava geçirmez kaplara konulmuş olsalar da (örneğin; konserve kutularında tütsülenmiş somon balığı (salmon)) burada sınıflandırılırlar. Bununla beraber, çoğu kez bu kaplara konulmuş ürünler, bu Fasıl pozisyonları için belirtilenlerin dışındaki usullerle hazırlanmakta veya konserve edilmekte ve bundan dolayı da **16 ncı Fasılda** yer almaktadırlar.
+Benzer şekilde, bu faslın balıkları, kabuklu hayvanları, yumuşakçaları ve suda yaşayan diğer omurgasız hayvanları Modifiye Atmosferde Paketleme (MAP) işlemiyle paketlendiğinde bu fasılda yer alır (örn. taze veya soğutulmuş balık). MAP işleminde ürünü çevreleyen atmosfer değiştirilir veya kontrol edilir (örn. oksijen içeriğini çıkararak veya azaltarak ve nitrojen veya karbon dioksit içeriğiyle yer değiştirerek veya nitrojen veya karbondioksit içeriğini artırarak).
+Yukarıda belirtilenlere ilaveten aşağıda yazılı olanlar da bu Fasıl **haricindedir:**
+(a) **01.06 pozisyonunda yer alan** memeliler
+(b) 01.06 pozisyonunda yer alan memelilerin etleri **(02.08** veya **02.10 pozisyonları).**
+(c) Balık döküntüleri ve yenilmeyen nefisler (örneğin; balık tutmada yem olarak. kullanılan tuzlanmış morina yumurta ve nefisleri) (**05.11 pozisyonu**).
+(d) Pişirilmiş balık ve pişirilmiş kabuklu hayvan, yumuşakça veya diğer su omurgasızlarından elde edilen unlar, kaba unlar ve pelletler **03.09 pozisyonundadır.**
+## Alt pozisyon Açıklama Notu.
+**0302.3 Alt pozisyonu**
+Ton balıkları (Thunnus cinsi), skipjack (yazılı orkinos) Katsuwonus Pelamis (0302.91 ila 0302.99 alt pozisyonlarındaki yenilebilir balık sakatatları hariç)
+@39
+# 0301
+Bu pozisyon, kullanılma amaçları ne olursa olsun, bütün canlı balıkları kapsar (örneğin; süs balıkları).
+Bu pozisyondaki balıklar, normal olarak, kendi tabii yaşam şartlarına benzer koşullarda canlı olarak korunabilecekleri uygun kaplar (balık tankları, akvaryumlar, vb.) içinde bir yerden diğerine nakledilebilirler.
+## Alt pozisyon Açıklama Notu.
+## 0301.11 ve 0301.19 Alt pozisyonları
+Süs balıkları” tabiri, renkleri veya şekilleri nedeniyle normal olarak özellikle akvaryumlarda süs amacıyla kullanılan canlı balıkları ifade eder.
+@43
+# 0302
+Bu pozisyon, bütün halde, başsız, bağırsakları çıkarılmış veya kılçıklı parçalar halinde olsun olmasın taze veya soğutulmuş balıkları kapsar. Ancak pozisyon, **03.04 pozisyonunda** yer alan balık filetoları ve diğer balık etlerini **kapsamaz.** Balıklar nakledilmeleri sırasında geçici olarak muhafaza edilmek üzere tuz veya buz ile paketlenmiş veya tuzlu su püskürtülmüş olabilirler.
+Şekerle hafifçe işlem görmüş veya bir kaç defne yaprağı ile paketlenmiş balıklar da bu pozisyonda yer alır.
+Taze veya soğutulmuş, gövdenin geri kalanından ayrılmış yenilebilir balık sakatatları (örneğin, deriler, kuyruklar, yüzme keseleri, başlar, yarım başlar (beyin, yanak, dil, göz, çene veya dudaklı olsun olmasın), mideler, yüzgeçler, diller) ve aynı zamanda karaciğerleri, yumurtaları, nefisleri ve spermleri de keza bu pozisyonda sınıflandırılır.
+## Alt pozisyon Açıklama Notu.
+## 0302.92 Alt pozisyonu
+Bu alt pozisyon anlamında “köpekbalığı yüzgeci” ifadesi köpekbalıklarının sırt, göğüs, ventral, anal yüzgeçlerini ve kuyruğun alt lobunu kapsar. Fakat kuyruğun üst kısımları köpekbalığı yüzgeci olarak değerlendirilmez.
+@47
+# 0303
+Gerekli değişiklikler yapılmak şartıyla, 03.02 pozisyonuna ilişkin Açıklama Notu hükümleri, bu pozisyondaki ürünlere uygulanır.
+## Alt pozisyon Açıklama Notu.
+## 0303.92 Alt pozisyonu.
+Gerekli değişiklikler yapılmak şartıyla, 0302.92 alt pozisyonuna ilişkin Açıklama Notu hükümleri, bu alt pozisyondaki ürünlere uygulanır.
+@50
+# 0304
+Bu pozisyon aşağıdakileri kapsar:
+(1) **Balık filetoları.**
+>Bu pozisyondaki **balık filetoları** tabirinden; balığın sağ veya sol yanlarını oluşturan ve omurga kemiğine paralel kesilmiş et şeritleri anlaşılır. Bu etin içinden; kafa, sindirim sistemi, yüzgeçler (dorsal, anal, kaudal, ventral, pektoral) ve kemikler (spinal omurga veya ana omurga kemiği, ventral veya kostal kemikler, bronsial kemik veya üzengi kemiği, vb.) çıkarılmış, ancak iki yan parça birleştirilmemiştir (Örneğin; sırt veya karınla).
+@51
+>Bazen filetoyu tutmak için veya daha sonra dilimlemeyi kolaylaştırmak için derinin ayrılmamış olması bu ürünlerin sınıflandırılmasını etkilemez. Tamamen çıkarılmamış küçük kemiklerin veya yüzgeç kemiklerinin mevcudiyeti de aynı şekilde sınıflandırmayı etkilemez.
+>Parçalar halinde kesilmiş filetolar da bu pozisyonda fileto olarak sınıflandırılırlar.
+>Pişirilmiş filetolar ve sadece hamur veya ufalanmış ekmekle kaplanmış filetolar (dondurulmuş olsun olmasın) **16.04 pozisyonunda** sınıflandırılırlar.
+(2) **Diğer balık etleri** (kıyılmış olsun olmasın), yani kılçıkları çıkarılmış balık etleri. Balık filetolarında olduğu gibi, balık etlerinin sınıflandırılması da, tamamen çıkarılamamış küçük kemiklerin varlığından etkilenmez.
+Bu pozisyon, sadece aşağıda belirtilen hallerde balık filetoları ve diğer balık etlerini (kıyılmış olsun olmasın) kapsar:
+(i) Nakliye sırasında geçici olarak muhafazayı sağlamak üzere üzerine tuzlu su püskürtülmüş veya tuz veya buz ile paketlenmiş olsun olmasın taze veya soğutulmuş olanlar.
+(ii) Dondurulmuş olanlar (özellikle blok şeklinde dondurulmuş).
+Hafifçe şekerle işlem görmüş veya birkaç defne yaprağı ile paketlenmiş balık filetoları ve diğer balık etleri (kıyılmış olsun olmasın) bu pozisyonda yer alırlar.
+@54
+# 0305
+Bu pozisyon (bütün halde, başsız, parça halinde, fileto halinde veya kıyılmış) aşağıda belirtilen balıkları ve yenilebilir balık sakatatlarını kapsar:
+(1) Kurutulmuş;
+(2) Tuzlanmış veya salamura edilmiş; veya
+(3) Tütsülenmiş.
+Tuzlanmış veya salamura edilmiş balıkların hazırlanmasında kullanılan tuzlar, ilave sodyum nitrit veya sodyum nitrat içerebilirler. Bu pozisyondaki balıkların sınıflandırılmasını etkilememek kaydıyla, tuzlanmış balıkların hazırlanmasında az miktarda şeker kullanılabilir.
+Bu işlemlerden iki veya daha fazlasına tabi tutulmuş insan tüketimine uygun balıklar bu pozisyonda sınıflandırılır.
+Tütsülenmiş balıklar bazen tütsülemeden önce veya tütsüleme (sıcak tütsüleme) sırasında ısıl işleme tabi tutulurlar ve bu işlem ile et, kısmen veya tamamen pişebilir; tütsülenmiş balık karakterini ortadan kaldıracak diğer işlemlere tabi tutulmamak **şartıyla,** bu durum, bunların bu pozisyonda sınıflandırılmalarını etkilemez.
+Bu pozisyonda yer aldığı şekliyle hazırlanmış başlıca balık çeşitleri; sardalyalar, hamsi balıkları, gaga balıkları, ton balıkları, uskumru balıkları, somon (salmon) balıkları, ringa balıkları, morina balıkları, mezgit balıkları ve halibut balıklarıdır.
+Balığın gövdesinden ayrılmış yenilebilir balık sakatatları (örneğin; deriler, kuyruklar, yüzme keseleri, başlar ve yarım başlar (beyinler, yanaklar, diller, gözler, çene ve dudaklarla birlikte ya da değil), mideler, yüzgeçler, diller) ve bunların yanı sıra karaciğerler, yumurtalar, nefisler ve spermler (kurutulmuş, tuzlanmış, salamura edilmiş veya tütsülenmiş) de bu pozisyonda sınıflandırılır.
+Bu pozisyona aşağıda yazılı olanlar **dahil değildir:**
+(a) Yenilemeyen balık sakatatları (örneğin; endüstriyel uygulamada kullanılan türde olanlar) ve balık döküntüleri (**05.11 pozisyonu**).
+(b) Pişmiş balıklar (tütsülenmiş balıklara ilişkin hükümlere tabidir) ve diğer bir şekilde hazırlanmış balıklar (örneğin; yağ veya sirke ya da zeytinyağlı salamura da muhafaza edilenler, havyar ve havyar yerine geçenler) **(16.04 pozisyonu).**
+(c) Balık çorbaları (**21.04 pozisyonu**).
+## Alt pozisyon Açıklama Notu.
+## 0305.71 Alt pozisyonu
+0302.92 alt pozisyonuna ait açıklama notları gerekli değişiklikler yapılarak bu alt pozisyondaki ürünlere de uygulanır.
+Bu alt pozisyon, diğerleri meyanında, basitçe kurutulmuş, derisi yüzülmemiş köpekbalığı yüzgeçlerini ve köpek balığı yüzgeci parçalarının kurutulmadan önce sıcak suya daldırılmış, derisi yüzülmüş veya dilimlenmiş olanlarını da kapsar.
+@56
+# 0306
+Bu pozisyona aşağıda yazılı olanlar dahildir:
+(1) Kabuklu hayvanlar (kabukları ile birlikte olsun olmasın) (canlı, taze, soğutulmuş, dondurulmuş, kurutulmuş, tuzlanmış veya salamura edilmiş).
+(2) Tütsülenmiş kabuklu hayvanlar (kabukları ile birlikte olsun olmasın) (Tütsülenme sırasında veya öncesinde pişirilmiş olsun olmasın).
+(3) Kabuklu hayvanlar (kabukları ile birlikte buharda veya suda pişirilmiş) (geçici olarak az miktarda kimyasal koruyucu maddeler ilave edilmiş olsun olmasın); bunlar, soğutulmuş, dondurulmuş, kurutulmuş, tuzlanmış veya salamura edilmiş de olabilirler.
+Başlıca kabuklu hayvan çeşitleri; kaya ıstakozları, deniz ıstakozları, kerevit, yengeç ve karideslerdir.
+Bu pozisyon yukarıda (1). maddede belirtilenlerden başka bir işleme tabi tutulmamak ve kabuğunda olmamak **koşuluyla,** kabuklu hayvanların parçalarını da (Örneğin; ıstakoz ve kerevitlerin “kuyruklarını” yengeç kıskaçlarını) kapsar.
+Aşağıda yazılı olanlar bu pozisyona **dahil değildir:**
+(a) **03.08 pozisyonundaki** deniz kestanesi ve diğer su omurgasızları
+(b) **Bu** pozisyonda belirtilmeyen işlemlerle hazırlanmış veya muhafazaya alınmış kabuklu hayvanlar (parçaları dahil) (Örneğin; suda kaynatılmış, kabuğu çıkarılmış kabuklu hayvanlar) (**16.05 pozisyonu**)
+@58
+# 0307
+Bu pozisyona aşağıda yazılı olanlar dahildir:
+(1) Yumuşakçalar (kabuklu olsun olmasın) (canlı, taze, soğutulmuş, dondurulmuş, kurutulmuş, tuzlanmış veya salamura edilmiş).
+(2) Tütsülenmiş yumuşakçalar (kabuklu olsun olmasın) (tütsülenme sırasında veya öncesinde pişirilmiş olsun olmasın).
+Başlıca yumuşakçalar: istiridyeler, taraklar, midyeler, mürekkep balığı, supya (kalamar), ahtapotlar, salyangozlar, Arcidae, Arcticidae, Cardiidae, Donacidae, Hiatellidae, Mactridae, Mesodesmatidae, Myidae, Semelidae,  Solecurtidae, Solenidae, Tridacnidae ve Veneridae familyasına ait yumuşakçalar, deniz tarağı, deniz kulağı ve stromboid kabuklulardır.
+Bu pozisyon ayrıca, taşıma veya dondurmadan önce kabuğunu açmak veya yumuşakçayı dengede tutmak için gerekli olan haşlanma veya diğer tür ısı şokuna (bu şekilde pişirme gerektirmeyen) maruz kalan yumuşakçaları da kapsar.
+Bu pozisyon, yukarıda (1) veya (2) de belirtilenlerden başka bir işleme tabi olmamak **koşuluyla** yumuşakçaların parçalarını da kapsar.
+Bu pozisyon, insan gıdası olarak kullanılmaya elverişli olan istiridye yumurtasını (yetiştiricilik amacına yönelik küçük istiridyeler) da kapsar.
+Bu pozisyon, bu pozisyonda yer almayan işlemlere göre hazırlanmış veya muhafaza edilmiş yumuşakçaları **kapsamaz** (örneğin; kaynayan suda pişirilmiş veya sirkede muhafaza edilen yumuşakçalar) (**16.05 pozisyonu**).
+@59
+# 0308
+Bu pozisyona aşağıda yazılı olanlar dahildir:
+(1) Kabuklu hayvanlar ve yumuşakçaların dışında kalan su omurgasızları
+>(canlı, taze, soğutulmuş, dondurulmuş, kurutulmuş, tuzlanmış veya salamura edilmiş)
+(2) Kabuklu hayvanlar ve yumuşakçaların dışında kalan su omurgasızlarının tütsülenmiş olanları (tütsülenme sırasında veya öncesinde pişirilmiş olsun olmasın)
+Su omurgasızlarının başlıcaları: deniz kestanesi, deniz hıyarı (beches-de-mer) ve deniz anasıdır.
+Bu pozisyon, yukarıda (1) veya (2) de belirtilenlerden başka bir işleme tabi olmamak **koşuluyla** su omurgasızlarının parçalarını (örneğin; deniz kestanelerinin yumurtalıkları) da kapsar.
+Bu pozisyon, bu pozisyonda yer almayan işlemlere göre hazırlanmış veya muhafaza edilmiş su omurgasızlarını **kapsamaz** (örneğin; suda kaynatılmış veya sirkede muhafaza edilen yumuşakçalar) (**16.05 pozisyonu**).
+@60
+# 0309
+Bu pozisyon, balıklardan, kabuklu hayvanlardan, yumuşakçalardan ve diğer suda yaşayan omurgasızlardan (pişirilmiş olsun veya olmasın) elde edilen unları, kaba unları ve peletleri kapsar.
+İnsan tüketimine uygun, yağı alınmış (örneğin solvent özütleme yöntemiyle) veya ısıl işleme tabi tutulmuş balık unu ve balık unu burada sınıflandırılır.
+Bu pozisyon, insan tüketimine uygun olmayan balık, kabuklular, yumuşakçalar ve diğer suda yaşayan omurgasızların unları, kaba unları ve peletlerini **kapsamaz (23.01 pozisyonu).**
