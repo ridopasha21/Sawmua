@@ -1,12 +1,17 @@
 name: Döviz kuru
 
 # TCMB kurlarını ayrı “kur-verisi” dalına yazar; main’e dokunmaz. Sayfalar kuru o daldan okur (modules/kur.js).
-# Saatler UTC: 15.45, 17.15 ve ertesi sabah 06.15 (Türkiye). Tatil günü ancak ertesi sabah kesinleşir.
+# TCMB’ye bazı GitHub sunucularından ulaşılamıyor; her deneme başka sunucuda çalıştığı için görev gün içinde yedi kez dener.
+# Kayıt güncelse iş yapmadan biter. Saatler UTC (Türkiye +3); tatil günü ancak ertesi sabah kesinleşir.
 on:
   schedule:
-    - cron: '45 12 * * *'
-    - cron: '15 14 * * *'
     - cron: '15 3 * * *'
+    - cron: '15 5 * * *'
+    - cron: '45 12 * * *'
+    - cron: '30 13 * * *'
+    - cron: '15 14 * * *'
+    - cron: '15 16 * * *'
+    - cron: '15 18 * * *'
   workflow_dispatch:
   # Yayımlanınca ilk veriyi yazar; PR'da yalnız TCMB'den okumayı dener, dala yazmaz.
   push:

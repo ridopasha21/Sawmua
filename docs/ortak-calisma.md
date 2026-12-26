@@ -372,7 +372,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 26.12.2026 · Claude · Döviz kuru
 
 - Seçim ve alan `modules/kur.js` (`kurSec`, `kurGetir`, `kurAlani`); `hesap/`, `kiymet/`, `yolcu/`, `muayene-kontrol/tev.js` kullanır. Hesap motorları değişmedi.
-- TCMB adresi tarayıcıdan okumaya izin vermiyor (CORS başlığı yok). `.github/workflows/kur.yml` günde üç kez `scripts/kur-guncelle.mjs` ile `kur-verisi` dalındaki yıl dosyalarını yeniler; sayfalar oradan okur. `main`'e yazılmaz.
+- TCMB adresi tarayıcıdan okumaya izin vermiyor (CORS başlığı yok). `.github/workflows/kur.yml` günde yedi kez `scripts/kur-guncelle.mjs` ile `kur-verisi` dalındaki yıl dosyalarını yeniler; sayfalar oradan okur. `main`'e yazılmaz.
 - `kontrol`: bülteni ya da tatil olduğu kesinleşen son gün. İşlem gününe kadar kontrol edilmemiş hafta içi gün varsa kur verilmez. Hafta içi 404 tek başına tatil sayılmaz: sonraki bültenin numarası ya da `today.xml` doğrulamazsa görev durur, gün kesinleşmez.
 - İşlem gününden önceki son bülten kuralı TCMB'nin 15.30 ilanına ve Resmî Gazete'nin ertesi gün yayımına dayanır; “yürürlükte olan kur” için günü açıkça yazan bir Bakanlık metni bulunamadı, BİLGE'nin gün seçimi doğrulanmadı. Bu yüzden ekranda “öneri” yazar.
+- TCMB'ye bazı GitHub sunucularından bağlanılamıyor (zaman aşımı); görev düşerse sonraki deneme başka sunucuda çalışır. Kayıt eksikken sayfa kur önermez.
 - Tarayıcı testlerinde kur `e2e/ortak.js` içindeki deneme kurlarından gelir.

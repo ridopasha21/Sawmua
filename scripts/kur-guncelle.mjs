@@ -75,7 +75,7 @@ export async function guncelle(klasor, bugun, getir, sonBulten) {
 async function indir(adres) {
   await new Promise(r => setTimeout(r, 150));
   let r;
-  for (let i = 1; !r; i++) try { r = await fetch(adres, { signal: AbortSignal.timeout(20000) }); } catch (e) { if (i === 3) throw e; await new Promise(b => setTimeout(b, 3000 * i)); }
+  for (let i = 1; !r; i++) try { r = await fetch(adres, { signal: AbortSignal.timeout(20000) }); } catch (e) { if (i === 5) throw e; await new Promise(b => setTimeout(b, 5000 * i)); }
   if (r.status === 404) return null;
   if (!r.ok) throw new Error(adres + ': ' + r.status);
   return r.text();
