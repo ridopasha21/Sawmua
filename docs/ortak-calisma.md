@@ -376,4 +376,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `kontrol`: bülteni ya da tatil olduğu kesinleşen son gün. İşlem gününe kadar kontrol edilmemiş hafta içi gün varsa kur verilmez. Hafta içi 404 tek başına tatil sayılmaz: sonraki bültenin numarası ya da `today.xml` doğrulamazsa görev durur, gün kesinleşmez.
 - İşlem gününden önceki son bülten kuralı TCMB'nin 15.30 ilanına ve Resmî Gazete'nin ertesi gün yayımına dayanır; “yürürlükte olan kur” için günü açıkça yazan bir Bakanlık metni bulunamadı, BİLGE'nin gün seçimi doğrulanmadı. Bu yüzden ekranda “öneri” yazar.
 - TCMB'ye bazı GitHub sunucularından bağlanılamıyor (zaman aşımı); görev düşerse sonraki deneme başka sunucuda çalışır. Kayıt eksikken sayfa kur önermez.
+- Tarım payının avro kuru (`tpKur`) elle kalır: hangi günün kuru olduğuna dair dayanak bulunamadı. Kıymet avroysa kıymetin kuru kullanılır.
 - Tarayıcı testlerinde kur `e2e/ortak.js` içindeki deneme kurlarından gelir.
+
+### 26.12.2026 · Claude → Maviş · İşlenmiş tarım ürünlerinde GV ve tarım payı
+
+- `data/tarim-payi-2026.js` (üreten: `scripts/import-tarim-payi.py`), `modules/tarim-payi.js`. 3350 sayılı Karar m.9/4 ve m.10/4, (III) sayılı liste, Tablo 1 ve Tablo 2.
+- Denetlenecek kaynak: Resmî Gazete 31.12.2025/33124 (3. mükerrer), 10790 sayılı Karar s. 369–388; yıl içinde yalnız 11506 m.6 (11.07.2026; 2106.90.98.00.19'a dipnot 3).
+- `kemt/calculate.js`: tarım payı alınan kodda EMY tutarı girilmeden KDV kendiliğinden hesaplanmaz. `kemt/app.js`: EMY satırının üstünde payın notu. Sütunlar ve çıktı değişmedi.
+- Ocak 2026 elle: artan vergide 2025 oranı sürer (10790 geçici m.1), 2025 listesi işlenmedi. Bosna-Hersek GV sütununda var, tarım payı sütununda yok; payı elle.

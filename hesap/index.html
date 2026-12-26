@@ -14,8 +14,8 @@
 <form id="kalem" class="panel masa-form" autocomplete="off" novalidate>
 <div id="hizli" class="hizli" hidden></div>
 <div class="alanlar esya">
-<label class="genis">Eşya adı<input name="ad" spellcheck="false" maxlength="300" data-gtip-oneri="[name=gtip]" placeholder="ör. saç kurutma makinesi"></label>
-<label class="genis">GTİP<input name="gtip" data-gtip-picker inputmode="decimal" maxlength="20" placeholder="ör. 8516.32.00.00.11" aria-describedby="gtip-tanim"></label>
+<label>Eşya adı<input name="ad" spellcheck="false" maxlength="300" data-gtip-oneri="[name=gtip]" placeholder="ör. saç kurutma makinesi"></label>
+<label>GTİP<input name="gtip" data-gtip-picker inputmode="decimal" maxlength="20" placeholder="ör. 8516.32.00.00.11" aria-describedby="gtip-tanim"></label>
 </div>
 <div id="haneler" class="haneler" aria-hidden="true"></div>
 <p id="gtip-tanim" class="gtip-tanim" aria-live="polite"></p>
@@ -41,6 +41,17 @@
 <label data-ozel="miktar"><span id="vergi-miktar-ad">Net gram</span><input name="vergiMiktar" inputmode="decimal" maxlength="16"></label>
 <label data-ozel="psf">Perakende satış fiyatı (TL)<span class="ekli"><input name="psf" inputmode="decimal" maxlength="20"><select name="psfTuru" aria-label="Fiyatın kapsamı"><option value="toplam">toplam</option><option value="paket">1 paket</option></select></span></label>
 </div><p id="ozel-not" class="muted"></p></fieldset>
+<fieldset id="tarim-alan" class="ozel-alan" hidden><legend>Tarım payı</legend>
+<div class="alanlar">
+<label id="tarim-sart">Muafiyet şartı<select name="tpSart"></select></label>
+<label>Net ağırlık (kg)<input name="tpKg" inputmode="decimal" maxlength="16"></label>
+<label>Avro kuru (TL)<input name="tpKur" inputmode="decimal" maxlength="16"></label>
+<label data-tarim="bilesim">Süt yağı (%)<input name="tpYag" inputmode="decimal" maxlength="8"></label>
+<label data-tarim="bilesim">Süt proteini (%)<input name="tpProtein" inputmode="decimal" maxlength="8"></label>
+<label data-tarim="bilesim">Nişasta / glikoz (%)<input name="tpNisasta" inputmode="decimal" maxlength="8"></label>
+<label data-tarim="bilesim">Şeker (%)<input name="tpSeker" inputmode="decimal" maxlength="8" title="Sakkaroz, invert şeker, izoglikoz"></label>
+<label data-tarim="bilesim">Bileşim kodu<input name="tpKod" inputmode="numeric" maxlength="4" placeholder="oranlardan"></label>
+</div><p id="tarim-not" class="muted"></p></fieldset>
 <fieldset id="altin-alan" class="ozel-alan" hidden><legend>KDV matrahı</legend>
 <div class="secimler" role="group" aria-label="KDV matrahı yöntemi"><button type="button" data-kulce="dusumlu" aria-pressed="true">Külçe bedeli düşülür</button><button type="button" data-kulce="dusumsuz" aria-pressed="false">Düşümsüz, matrahı doğruladım</button></div>
 <div class="alanlar" id="kulce-alan">

@@ -39,7 +39,7 @@ test('artan vergide geçiş süresi: 11 Temmuz elle, 10 Ağustos dahil eski oran
   assert.deepEqual(seri(gv, '090421100000', g), ['19.5', null, '19.5', '19.5', '41']);
   assert.deepEqual(seri(igv, '401140000000', g), ['10', null, '10', '10', '15']);
   assert.deepEqual(seri(igv, '292419000021', g), ['0', null, '0', '0', '5']);
-  assert.deepEqual(seri(igv, '190211000011', g), [null, null, null, null, '10']);     // GV’si bileşik: kayıt yok, sıfır sayılmaz
+  assert.deepEqual(seri(igv, '190211000011', g), ['0', null, '0', '0', '10']);       // tarım payı listesindeki kod; İGV’ye 11508 ile girdi
   assert.deepEqual(seri(igv, '870880910011', g), [null, null, '0', '0', '10']);       // yeni kod; eski kodunda İGV yoktu
   assert.deepEqual(seri(igv, '392690979023', g), [null, null, null, null, '10']);     // eski kodu belirsiz: elle
   assert.match(tabloOrani('İGV', '401140000000', '2026-08-01').authority, /11508 sayılı Karar geçici m\.1: eski oran uygulanır/);
