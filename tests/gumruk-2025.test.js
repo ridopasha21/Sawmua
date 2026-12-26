@@ -1,7 +1,7 @@
 // 2025 yılı (data/gumruk-2025.js, data/gumruk-2025-sonraki.js, data/arsiv/2025/): beklenen değerler Resmî Gazete'deki karar metinlerinden elle yazıldı.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { SONRAKI_2025 as S } from '../data/gumruk-2025-sonraki.js';
 import { donemUyarilari, emyDipnotlari, gunlukUlkeVerisi, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { menseIgv, menseOrani, ulkeBul } from '../modules/mense.js';
@@ -71,6 +71,10 @@ test('işlenmemiş ek mali yükümlülük sıfır sayılmaz: menşe seçilince E
 test('2025 cetveli: yıl kodları, 99. fasıl ve 2026’da gelen ya da kalkan kodlar', () => {
   const k = donemKodlari(donemBul('2025-06-01'));
   assert.equal(k.size, 15727);
+  // Kod listesi, Bakanlığın 2025 TGTC paketinden ayrıca üretilen tarife ağacıyla birebir aynıdır.
+  const kok = new URL('../data/arsiv/2025/tarife/agac/', import.meta.url);
+  const agac = readdirSync(kok).flatMap(f => JSON.parse(readFileSync(new URL(f, kok))).satirlar.map(r => r[0]).filter(d => /^\d{12}$/.test(d)));
+  assert.deepEqual([...new Set(agac)].sort(), [...k].sort());
   assert.ok(kodGecerli('990500000000', '2025-06-01') && kodGecerli('993199000000', '2025-06-01'));
   const yeni = donemKodlari(donemBul('2026-06-01'));
   assert.ok([...yeni].some(d => !k.has(d)) && [...k].some(d => !yeni.has(d)));

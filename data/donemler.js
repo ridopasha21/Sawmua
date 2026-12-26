@@ -14,7 +14,7 @@ import * as otvKdv2026 from './ithalat-otv-kdv.js?v=kulce-kdv';
 const gumruk = yil => GUMRUK.find(x => x.META.gv.bitis.startsWith(yil + '-'));
 
 // ulkeler ve igvUlkeler: data/ klasörüne göre dosya yolu (tarayıcı ilk ihtiyaçta yükler).
-// 2025 cetveli Resmî Gazete’de tarama; kodlar GV tablosundan ve tabloda oranı olmayan kodlardan (ekKodlar) oluşur, yıl içinde değişmedi.
+// 2025’in kodları GV tablosundan ve tabloda oranı olmayan kodlardan (ekKodlar) oluşur, yıl içinde değişmedi.
 export const DONEMLER = Object.freeze([
   { yil: 2025, baslangic: '2025-01-01', bitis: '2025-12-31', gumruk: { ...gumruk(2025), sonraki: sonraki2025 }, ekKodlar: ekKodlar2025,
     degisiklik: { karar: '', rg: '', yururluk: '', url: '', kaldirilan: {}, eklenen: [] }, otvKdv: otvKdv2025,

@@ -34,7 +34,8 @@ export function aracPaketi(ad) {
     // Yıllar arası kod değişikliği; yıl sayfasında ayrıca her yılın ağacı.
     if (['kart', 'tarife-yil'].includes(ad)) {
       const y = await oku('data/tarife/yillar.json');
-      dosya.push(...y.gecisler.map(g => 'data/' + g.dosya));
+      if (ad === 'tarife-yil') dosya.push(...y.gecisler.map(g => 'data/' + g.dosya));
+      else dosya.push(...y.fasillar.map(f => 'data/tarife/korelasyon/fasil/' + f + '.json'));
       if (ad === 'tarife-yil') for (const x of y.yillar) {
         const g = await oku('data/' + x.genel);
         dosya.push('data/' + x.genel, ...g.bolumler.flatMap(b => b.fasillar).filter(f => f.dosya && !/saklı tutulmuştur/.test(f.baslik)).map(f => 'data/' + x.agac + f.no + '.json'));

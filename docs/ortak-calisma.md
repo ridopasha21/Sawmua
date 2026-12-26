@@ -118,12 +118,18 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Sayfa `akademi/` (`app.js` ekranlar, `bilesen.js` şema ve soru kutusu, `sw.js` internetsiz okuma; yalnız bu klasörün sayfasını yönetir, önce ağdan okur). Motor `modules/akademi.js`; DOM kullanmaz, tarih ve depo dışarıdan verilir. Hesap motoruyla bağı yoktur.
 - Veri `data/akademi/`: `dersler/<ders>.json`, `sorular/<ders>.json`, `sozlu.json`, `kadrolar.json`, `cikmis.json`, `metin/1.5.657.json` (657’nin maddeleri; Mevzuat kitaplığında bulunmadığı için ayrı), `parmak.json` (dayanılan maddelerin izi), `askida.json`.
 - Yeni soru `sorular/<ders>.json` içine tek satır: beş seçenek, `dogru` sırası, `neden`, `yanlis` (doğru olanın yeri boş), `ipucu`, `hafiza`, `dayanak` (belge, madde, fıkra, maddeden birebir `alinti`). Etiket: `ai`, `tarz` ya da `resmi`; `resmi` için `sinav` (yıl, kurum, no, kaynak) zorunludur.
-- Sonra `node scripts/akademi-denetle.mjs`. Madde metni değişince günlük Mevzuat güncellemesi `--askiya` ile ilgili kayıtları yayından çeker. İçerik yeni metne göre elden geçirilince `--onayla` izi yeniler ve askıyı kaldırır; içeriği okumadan `--onayla` çalıştırılmaz.
-- Yeni ders eklemek: `modules/akademi.js` (`DERSLER`, `BELGELER`), `akademi/sw.js` (`DERS` listesi ve `KASA` adı), `scripts/akademi-kadro.py` (`DERS` eşlemesi; ardından Ek-2 tablosuyla çalıştırılır), `data/akademi/dersler/` ve `sorular/`. Mevzuat kitaplığında bulunmayan kanun `scripts/akademi-metin.py` listesine yazılır. Dersin ilandaki bir konuya bağlı olduğunu ve internetsiz listede bulunduğunu birim testi denetler.
+- Sonra `node scripts/akademi-dizin.mjs`, ardından `node scripts/akademi-denetle.mjs`. Madde metni değişince günlük Mevzuat güncellemesi `--askiya` ile ilgili kayıtları yayından çeker. İçerik yeni metne göre elden geçirilince `--onayla` izi yeniler ve askıyı kaldırır; içeriği okumadan `--onayla` çalıştırılmaz.
+- Yeni ders eklemek: `modules/akademi.js` (`DERSLER`, `BELGELER`), `scripts/akademi-kadro.py` (`DERS` eşlemesi; ardından Ek-2 tablosuyla çalıştırılır), `data/akademi/dersler/` ve `sorular/`. Mevzuat kitaplığında bulunmayan kanun `scripts/akademi-metin.py` listesine yazılır. Dersin ilandaki bir konuya bağlı olduğunu ve internetsiz listede bulunduğunu birim testi denetler.
 - Yeni ilan yayımlanınca `scripts/akademi-kadro.py` içindeki künye ilandan okunup yazılır ve Ek-2 tablosuyla çalıştırılır.
 - `kemt/index.html`’de yalnız menü değişti.
 - `cikmis.json` içinde görevde yükselme dışındaki sınavlar `sinav: "baska"` alır ve ekranda ayrı başlıkta görünür. Kitapçık metni kopyalanmaz, yalnız resmî bağlantı verilir (MEB kitapçıklarının üstünde çoğaltma yasağı yazılıdır). Bakanlığın sitesi olmayan dosyaya da “200” döner; bağlantı eklemeden önce gelenin gerçekten PDF olduğuna bakılır.
 - Yeni soru eklerken aynı bilgiyi ikinci kez soran kök yazılmaz; doğru şıkkın öbürlerinden belirgin uzun olmamasına ve A–E dağılımına bakılır.
+
+### 26.12.2026 · Claude · Akademi dersleri açıldıkça iner
+
+- Sayfa açılırken yalnız `data/akademi/dizin.json` iner: ders ve konu adları, soru ve kart künyeleri. Dersin metni ve soruları, onu gösteren ekran açılınca `hazirla()` ile gelir (`akademi/app.js`). Yeni bir ekran ders metni ya da soru gösterecekse önce `hazirla()` çağrılır; sayım, süzme ve soru seçimi için dizin yeter.
+- `dizin.json` elle düzenlenmez. `dersler/` ya da `sorular/` içinde bir şey değişince `node scripts/akademi-dizin.mjs` çalıştırılır; unutulursa birim testi söyler. Dizinde yeni bir alan gerekirse `modules/akademi.js` içindeki `dizinKur` ve `dizinAc` birlikte değişir.
+- İnternetsiz okuma sürüyor: `sw.js` ilk ekran açıldıktan sonra bütün dersleri arka planda sırayla indirir, sonra yalnız içeriği değişeni (`iz`) yeniler. Yeni ders için `sw.js` değişmez; `KASA` adı yalnız `ILK` listesi değişince artırılır.
 
 ### 24.12.2026 · Claude · Ana sayfa düzeni ve gizlenen GTİP tanıtım
 
@@ -338,3 +344,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `donemUyarilari` (`modules/gumruk-tablosu.js`) tabloda oranı olmayan ek mali yükümlülükleri döner; Vergi Masası EMY'yi eksik sayar, Araştırma ve KEMT açıklamayı gösterir.
 - `guncelListe` (`modules/liste-donemi.js`): yalnız güncel hâli tutulan listeler eski yılda “var” ya da “yok” demez.
 - `kemt/app.js`: 2025 tarihinde EMY uyarısı hesap notuna eklenir. Hesap, form ve çıktı değişmedi.
+
+### 26.12.2026 · Claude · KEMT GTİP listesinde başlığa tıklama
+
+- `modules/gtip-picker.js`: başlığa (`.gtip-option-heading`) tıklanınca `headingSuggestions` o başlığın altındaki bütün 12 haneli kodları listeler. Alana yalnız 12 haneli satır yazılır; başlıktan kod tahmin edilmez.
+- `kemt/` dosyaları, tarife verisi ve hesap değişmedi.
