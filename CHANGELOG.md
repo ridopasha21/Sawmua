@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Akademi’nin bölüm testi on bire ayrıldı
+
+- Akademi’nin on bir bölümünü tek testte gezen tarayıcı testi, sunucu yavaşlayınca 30 saniyelik süreyi aşıp ilgisiz değişikliklerde de düşüyordu (olağan süresi 20 saniye). Artık her bölümün kendi testi var; en uzunu 6 saniye sürdü. Kontroller aynı, sitede değişiklik yok.
+
 ## 26.12.2026: Hukuki Güvence ve Yargı Denetimi
 
 - Yeni ekran `hukuki-guvence/`: GK m.234–242 ve 5607 için 16 işlem profili; kanuni dayanak, delil, kıymet, yetki, tebliğ, süre ve içtihat kontrolü. Danıştay, VDDK ve Anayasa Mahkemesinden resmî bağlantılı karar arşivi ve iki kararı karşılaştırma.
