@@ -18,6 +18,7 @@ export function aracPaketi(ad) {
   if (kod.includes(ad)) ekle(indeks, ...Array.from({ length: 10 }, (_, n) => 'data/tgtc/' + n + '.json'));
   if (ulkeler.includes(ad)) ekle(...DONEMLER.flatMap(d => [d.ulkeler, d.igvUlkeler]).filter(Boolean).map(p => 'data/' + p));
   if (['avci', 'gtip', 'kart', 'karsilastir-tarih', 'muayene-kontrol'].includes(ad)) ekle(btbIndeks);
+  if (ad === 'avci') ekle('data/tarife/karistirma.json', 'data/ebti/index.json', 'data/cross/kararlar.json');
   if (emsal.includes(ad)) ekle('data/ebti/index.json', 'data/ebti/fotograf.json', 'data/cross/kararlar.json');
   if (kitaplik.includes(ad)) ekle(mvz + 'dizin.json');
   if (ad === 'mevzuat') ekle(mvz + 'iliski.json', mvz + 'madde.json');
@@ -35,11 +36,11 @@ export function aracPaketi(ad) {
       dosya.push(...f.map(x => 'data/tarife/agac/' + x.no + '.json'));
       if (tarife.includes(ad)) dosya.push(...f.map(x => 'data/tarife/fasil/' + x.no + '.json'));
     }
-    if (emsal.includes(ad)) {
+    if (emsal.includes(ad) || ad === 'avci') {
       const b = await oku(btbIndeks);
       const f = [...new Set(Object.keys(b.kodlar).filter(x => /^\d{12}$/.test(x)).map(x => x.slice(0, 2)))];
       dosya.push(...f.map(x => 'data/btb/' + x + '.json'));
-      dosya.push(...Array.from({ length: 20 }, (_, i) => 'data/ebti/kart-' + String(i * 5).padStart(2, '0') + '.json'));
+      if (ad !== 'avci') dosya.push(...Array.from({ length: 20 }, (_, i) => 'data/ebti/kart-' + String(i * 5).padStart(2, '0') + '.json'));
     }
     if (kitaplik.includes(ad)) {
       const d = await oku(mvz + 'dizin.json');

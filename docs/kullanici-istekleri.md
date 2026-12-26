@@ -42,7 +42,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - Hazır havuzdaki kıymetler “tahmini” diye etiketlenir.
 
 **Araştırma, Sörf, Avcı**
-- Avcı yalnız daha yüksek vergili kod bulundu diye saptırma demez; önce doğru sınıflandırmayı araştırır, muayenede neye bakılacağını söyler. Olmayan GTİP ya da emsal üretilmez.
+- Avcı yalnız daha yüksek vergili kod bulundu diye saptırma demez; önce doğru sınıflandırmayı araştırır, muayenede neye bakılacağını söyler. Olmayan GTİP ya da emsal üretilmez. Yalnız GTİP yazan kişi de olası tehlikeleri görür; cetvelde adı geçmeyen eşya için de sonuç aranır, dayanak yoksa ilgisiz kod yerine soru gösterilir (26.12.2026).
 - AB ve ABD kararları karşılaştırma içindir; Türkiye BTB'si gibi sunulmaz. Listede olmamak “önlem yok” ya da muafiyet diye yorumlanmaz.
 - Sörf'te satırlar sırayla üç renktedir, istenen sayfa seçilebilir.
 
