@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunlukUlkeVerisi } from '../modules/gumruk-tablosu.js';
 import { ULKELER, menseIgv, menseOrani, satirCoz, ulkeBul, ulkeDipnotu, ulkeGruplari } from '../modules/mense.js';
-import { bosGirdi, kalemHesapla } from '../modules/hesap-motoru.js';
+import { bosGirdi, kalemHesapla, menseKurali, rejimUygula } from '../modules/hesap-motoru.js';
 
 const T = '2026-12-01', oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url)));
 const gv = gunlukUlkeVerisi(oku('ulkeler.json'), 'GV', T), igv = gunlukUlkeVerisi(oku('igv-ulkeler.json'), 'İGV', T);
@@ -80,6 +80,34 @@ test('tam hesap: ülke birden çok indirimli rejime giriyorsa seçim beklenir, s
   const elle = hesap('030191900011', 'Birleşik Arap Emirlikleri', { elle: { gv: { oran: '12' } } });
   assert.deepEqual([tutar(elle, 'gv'), tutar(elle, 'emy'), elle.tamam], [12000, null, false]);
   assert.equal(tutar(hesap('030191900011', 'Birleşik Arap Emirlikleri', { elle: { gv: { oran: '15' } } }), 'emy'), 3500);
+});
+
+test('GV’si aynı, EMY’si farklı rejimler ayrı seçenektir (Malezya: %30+4, TPS-OIC %25+0, DÜ %30+7)', () => {
+  for (const d of ['030191900011', '030191900019']) {
+    const rejimler = hesap(d, 'Malezya').satirlar.find(x => x.key === 'gv').secenekler;
+    const sonuc = rejimler.map(r => { const s = hesap(d, 'Malezya', { secim: { gv: r.percent, rejim: r.id } }); assert.ok(s.tamam); return [r.label.split(' ')[0], tutar(s, 'gv'), tutar(s, 'emy') ?? 0]; });
+    assert.deepEqual(sonuc.sort(), [['Diğer', 30000, 7000], ['Malezya', 30000, 4000], ['TPS-OIC', 25000, 0]]);
+    for (const ek of [{ elle: { gv: { oran: '30' } } }, { secim: { gv: '30' } }]) {   // yalnız %30: iki olası EMY
+      const s = hesap(d, 'Malezya', ek);
+      assert.equal(s.tamam, false); assert.equal(tutar(s, 'emy'), null);
+      assert.match(s.eksik.find(x => x.key === 'emy').neden, /EMY %4.*EMY %7/);
+    }
+  }
+});
+
+test('bütün tabloda her rejim kendi kimliğiyle seçilir, kendi GV ve EMY’sini verir; Diğer Ülkeler hep seçenektir', () => {
+  let bakilan = 0;
+  for (const d in gv.satirlar) for (const u of ULKELER) {
+    if (!menseOrani(gv, d, u)?.secenekler.length) continue;
+    const mk = menseKurali({ gv, igv }, d, T, u.ad), du = menseOrani(gv, d, u);
+    assert.equal(new Set(mk.rejimler.map(r => r.id)).size, mk.rejimler.length);
+    assert.ok(mk.rejimler.some(r => r.percent === du.GV.digerUlkeler && Number(r.emy ?? 0) === Number(du.EMY?.digerUlkeler ?? 0)), d + ' ' + u.ad);
+    for (const r of mk.rejimler) {
+      const x = rejimUygula(mk, { secim: { gv: r.percent, rejim: r.id } });
+      assert.deepEqual([x.gv.percent, x.emy], [r.percent, r.emy], d + ' ' + u.ad); bakilan++;
+    }
+  }
+  assert.ok(bakilan > 1500);
 });
 
 test('bütün tabloda sütundan gelen GV ve EMY tek bir rejimin çiftidir', () => {

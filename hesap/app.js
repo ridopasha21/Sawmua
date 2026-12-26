@@ -221,13 +221,13 @@ function vergiCiz() {
     if (x.dayanak) { const a = el(x.url ? 'a' : 'span', x.dayanak); if (x.url) { a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } v.metin.append(a); }
     if (x.kaynak === 'elle') v.metin.append(el('span', 'Kullanıcı girişi; dayanağı site doğrulamaz.'));
     v.geri.hidden = !girdi.elle[x.key] && !girdi.secim[x.key];
-    const anahtar = JSON.stringify([eksikMi && x.neden, x.secenekler, girdi.secim[x.key]]);
+    const anahtar = JSON.stringify([eksikMi && x.neden, x.secenekler, girdi.secim[x.key], x.key === 'gv' && girdi.secim.rejim]);
     if (v.uyari.dataset.anahtar !== anahtar) {
       v.uyari.dataset.anahtar = anahtar; v.uyari.replaceChildren();
       if (eksikMi) v.uyari.append(el('p', x.neden));
       if (eksikMi || x.kaynak === 'secim') for (const c of x.secenekler) {
-        const b = dugme(c.metin ?? c.label + ' · %' + String(c.percent).replace('.', ','), '', () => { girdi.secim[x.key] = c.percent; delete girdi.elle[x.key]; ciz(); });
-        b.setAttribute('aria-pressed', String(girdi.secim[x.key] === c.percent)); v.uyari.append(b);
+        const b = dugme(c.metin ?? c.label + ' · %' + String(c.percent).replace('.', ','), '', () => { girdi.secim[x.key] = c.percent; if (x.key === 'gv') girdi.secim.rejim = c.id ?? ''; delete girdi.elle[x.key]; ciz(); });
+        b.setAttribute('aria-pressed', String(girdi.secim[x.key] === c.percent && (!c.id || !girdi.secim.rejim || girdi.secim.rejim === c.id))); v.uyari.append(b);
       }
       if (eksikMi && !/^Özel ÖTV için gir|için önce diğer/.test(x.neden)) v.uyari.append(dugme('Uygulanmıyor: 0 TL', '', () => { girdi.elle[x.key] = { tutar: '0' }; ciz(); }, x.ad + ' uygulanmıyor, 0 TL yaz'));
     }

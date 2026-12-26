@@ -78,19 +78,31 @@ export function menseKurali(veri, gtip, tarih, ad) {
   if (iv?.elle) notlar.push(IGV_ELLE);
   // Ülke birden çok indirimli rejime giriyorsa (BAE ve TPS-OIC gibi) hangisinin geçerli olduğunu belge belirler; hesap seçim bekler.
   const adaylar = !m.secenekler.length ? [] : [{ gv: m.GV.oran, gvGruplar: m.GV.gruplar, dipnot: m.GV.dipnot, emy: m.EMY?.oran ?? null }, ...m.secenekler];
-  if (adaylar.length && m.GV.digerUlkeler !== null && !adaylar.some(p => p.gv === m.GV.digerUlkeler)) adaylar.push({ gv: m.GV.digerUlkeler, gvGruplar: ['DÜ'], emy: m.EMY?.digerUlkeler ?? null });
-  const rejimler = adaylar.map((p, i) => ({ percent: p.gv, emy: p.emy, emyElle: !i && Boolean(m.EMY?.elle), label: rejimAdi(p), metin: rejimMetni(p), authority: dayanak(rejimAdi(p) + (p.dipnot ? '' : ' sütunu')) }));
+  if (adaylar.length && m.GV.digerUlkeler !== null) adaylar.push({ gv: m.GV.digerUlkeler, gvGruplar: ['DÜ'], emy: m.EMY?.digerUlkeler ?? null });
+  // Rejimin kimliği GV ve EMY çiftidir: GV'si aynı, EMY'si farklı rejimler ayrı seçenektir; oranları tümüyle aynı olanlar birleşir.
+  const rejimler = [];
+  adaylar.forEach((p, i) => {
+    const emyElle = !i && Boolean(m.EMY?.elle), id = Number(p.gv) + '|' + (emyElle ? 'elle' : Number(p.emy ?? 0)), ayni = rejimler.find(x => x.id === id);
+    const ad = rejimAdi(p), yer = ad + (p.dipnot ? '' : ' sütunu');
+    if (ayni) Object.assign(ayni, { label: ayni.label + ' / ' + ad, metin: ayni.metin.replace(ayni.label, ayni.label + ' / ' + ad), authority: ayni.authority + '; ' + yer });
+    else rejimler.push({ id, percent: p.gv, emy: p.emy, emyElle, label: ad, metin: rejimMetni(p), authority: dayanak(yer) });
+  });
   if (m.tercihli || iv?.tercihli) notlar.push(BELGE);
   return { ulke, gv, igv, emy: m.EMY?.oran ?? null, emyElle: m.EMY?.elle ? m.ozelNotlar.map(n => n.metin).join(' ') : '', notlar, dtoNotu, belirsiz: gvDto, igvBelirsiz, igvDtoNotu, rejimler,
     emyDto: dto.filter(x => /ek mali yükümlülük/i.test(x.metin)).map(x => x.metin).join(' ') };
 }
 
-/** Birden çok indirimli rejim varsa seçilen (ya da elle yazılan) GV oranına göre o rejimin çiftini kurar; seçim yoksa GV ve EMY'yi bekletir. */
+/**
+ * Birden çok indirimli rejim varsa seçilenin GV ve EMY çiftini kurar; seçim yoksa ikisini de bekletir.
+ * Seçim `secim.rejim` kimliğiyle gelir. Yalnız GV oranı biliniyorsa (elle giriş, eski kayıt) o orana tek rejim uyuyorsa kullanılır.
+ */
 export function rejimUygula(mk, g) {
   if (!mk?.rejimler?.length) return mk;
-  const oran = dolu(g.elle?.gv?.oran) ? olcu(g.elle.gv.oran) : g.secim?.gv, x = dolu(oran) ? mk.rejimler.find(r => Number(r.percent) === Number(oran)) : null;
+  const elle = g.elle?.gv ?? {}, elleVar = dolu(elle.oran) || dolu(elle.tutar) || dolu(elle.matrah), oran = dolu(elle.oran) ? olcu(elle.oran) : g.secim?.gv;
+  const uyan = !dolu(oran) ? [] : !elleVar && g.secim?.rejim ? mk.rejimler.filter(r => r.id === g.secim.rejim) : mk.rejimler.filter(r => Number(r.percent) === Number(oran));
+  const x = uyan.length === 1 ? uyan[0] : null;
   if (x) return { ...mk, gv: { ...mk.gv, percent: x.percent, authority: x.authority }, emy: x.emy, emyElle: x.emyElle ? mk.emyElle : '' };
-  return { ...mk, gv: null, belirsiz: true, rejimBekliyor: true, emyVar: mk.rejimler.some(r => r.emyElle || Number(r.emy ?? 0) > 0), emyElle: '',
+  return { ...mk, gv: null, belirsiz: true, rejimBekliyor: true, rejimSayisi: uyan.length, emyVar: mk.rejimler.some(r => r.emyElle || Number(r.emy ?? 0) > 0), emyElle: '',
     dtoNotu: mk.ulke.ad + ' bu kodda birden çok indirimli rejime giriyor ve oranları farklı. Eldeki menşe belgesine uyanı seç; belge yoksa Diğer Ülkeler oranı alınır.' };
 }
 
@@ -206,7 +218,9 @@ export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
   notlar.push(...uyarilar.filter(u => u.menseBos).map(uyariMetni));
   if (oto && !elleMi('emy')) {
     const gv = kayit.find(r => r.kind === 'GV'), emy = mk?.gv ? mk.emy : gtipTaxes(d, tarih).find(r => r.kind === 'GV')?.emy ?? null;
-    if (mk?.rejimBekliyor) { if (mk.emyVar) bekleyen.emy = 'EMY seçilen rejime bağlı. Önce GV satırında rejimi seç ya da EMY’yi yaz.'; }
+    if (mk?.rejimBekliyor) { if (mk.emyVar) bekleyen.emy = mk.rejimSayisi > 1
+      ? 'Yazılan GV oranı birden çok rejimde var, EMY’leri farklı: ' + mk.rejimler.filter(r => Number(r.percent) === Number(olcu(g.elle?.gv?.oran || g.secim?.gv))).map(r => r.metin).join('; ') + '. GV’yi otomatik değere döndürüp rejimi seç ya da EMY’yi yaz.'
+      : 'EMY seçilen rejime bağlı. GV satırında rejimi seç ya da EMY’yi yaz.'; }
     else if (mk?.emyElle) bekleyen.emy = ulkeBul(g.mense).ad + ' için EMY dipnotla geliyor: ' + mk.emyElle + ' Tutarı hesaplayıp yaz; uygulanmıyorsa 0 gir.';
     else if (kesinUyari) bekleyen.emy = 'EMY’yi elle yaz; uygulanmıyorsa 0 gir. ' + kesinUyari;
     else if (emy && Number(emy) > 0) { vergiler.emy = { rate: emy }; bilgi.emy = { kaynak: mk?.gv ? 'mense' : 'oto', metin: yuzde(emy), dayanak: (gv?.authority ?? mk?.gv?.authority ?? 'İthalat Rejimi Kararı').split(',')[0] + ', IV sayılı Liste', url: gv?.source }; }

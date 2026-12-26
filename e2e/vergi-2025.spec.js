@@ -23,6 +23,15 @@ test('Vergi Masası: birden çok indirimli rejimde seçim istenir, ülke değiş
   await page.getByRole('button', { name: 'Birleşik Arap Emirlikleri: GV %15 + EMY %3,5' }).click();
   await expect(page.locator('#vergiler')).toContainText('Oran: %3,5');
   await expect(secenek).toHaveAttribute('aria-pressed', 'false');
+  // Malezya'da iki rejimin GV'si aynı, EMY'si farklıdır: yalnız basılan seçili görünür.
+  await page.locator('[name=mense]').selectOption('Malezya');
+  const du = page.getByRole('button', { name: 'Diğer Ülkeler: GV %30 + EMY %7' }), mlz = page.getByRole('button', { name: 'Malezya: GV %30 + EMY %4' });
+  await du.click();
+  await expect(page.locator('#vergiler')).toContainText('Oran: %7');
+  await expect(du).toHaveAttribute('aria-pressed', 'true'); await expect(mlz).toHaveAttribute('aria-pressed', 'false');
+  await mlz.click();
+  await expect(page.locator('#vergiler')).toContainText('Oran: %4');
+  await expect(du).toHaveAttribute('aria-pressed', 'false');
   await page.locator('[name=mense]').selectOption('Almanya');
   await expect(secenek).toHaveCount(0);
   await expect(page.locator('#vergiler')).not.toContainText('Oran: %3,5');
