@@ -11,6 +11,9 @@ import { gtipTaxes } from './gtip-tax.js';
 import { ihtisasBul } from './ihtisas.js';
 import { ugdOzeti } from './urun-guvenligi.js';
 import { donemDisi } from './liste-donemi.js';
+import { izinBul } from './ithalat-izin.js';
+import { kontenjanBul, sanayiBul } from './kontenjan.js';
+import { kullanilmisBul } from './kullanilmis.js';
 import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
 export { ihtisasBul, ihtisasYukle } from './ihtisas.js';
 
@@ -19,7 +22,8 @@ const yuzde = v => '%' + String(Math.round(v * 100) / 100).replace('.', ',');
 const nokta = d => d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5');
 
 /**
- * Bir kodun yükümlülük profili. veri: { gozetim, tpsa, ihtisas } (her biri yüklenemediyse null), ulke: mense.js kaydı ya da null.
+ * Bir kodun yükümlülük profili. veri: { gozetim, tpsa, ihtisas, ugd, izin, kontenjan, kullanilmis } (her biri yüklenemediyse null), ulke: mense.js kaydı ya da null.
+ * izin, kontenjan ve kullanilmis yalnız verildiyse profile girer; verilmeyen ya da dönemi geçmiş liste null kalır (“yok” sayılmaz).
  * vergi: { GV, İGV, ÖTV, KDV } → sayı (yüzde) ya da null (kayıt yok / seçim / özel hesap: karşılaştırılmaz).
  * yuk: 100 birim kıymete düşen GV + İGV + ÖTV + KDV (zincir); dördü de biliniyorsa.
  */
@@ -47,7 +51,23 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
     korunma: krn && krn.map(r => r.madde + ': ' + korunmaDonemi(r, tarih).miktar),
     ihtisas: veri.ihtisas ? ihtisasBul(veri.ihtisas, d).map(k => k.ad + (k.kosul ? ' (' + k.kosul + ')' : '')) : null,
     ugd: veri.ugd && !donemDisi(veri.ugd, tarih) ? ugdOzeti(veri.ugd, d, tarih) : null,
+    izin: veri.izin && !donemDisi(veri.izin, tarih) ? [...new Set(izinBul(veri.izin, d).map(k => k.teblig.ad + ' (İthalat: ' + k.teblig.no + ')'))] : null,
+    kontenjan: veri.kontenjan ? kontenjanOzeti(veri.kontenjan, d, tarih, ulke) : null,
+    kullanilmis: veri.kullanilmis && !donemDisi(veri.kullanilmis, tarih) ? kullanilmisOzeti(kullanilmisBul(veri.kullanilmis, d)) : null,
   };
+}
+
+// Kontenjan bir yükümlülük değil, belgeyle kullanılan vergi indirimidir; miktarı ve şartları Araştırma'daki kontenjan satırındadır.
+function kontenjanOzeti(veri, d, tarih, ulke) {
+  const tarim = [...new Set(kontenjanBul(veri, d, ulke).map(r => r.karar.ulkeler.map(u => u === '@AB' ? 'Avrupa Birliği' : u).join(' / ')))];
+  const sanayi = [...new Set(sanayiBul(d, tarih).map(r => r.karar.ad))];
+  return [...tarim.map(u => 'Tarım: ' + u), ...sanayi.map(k => 'Sanayi: ' + k)];
+}
+// Kullanılmış eşya her kodda izne tabidir; fark, kodun Ek-1 listesinde olup olmadığı ve kıymet ile yaş şartıdır.
+function kullanilmisOzeti(x) {
+  if (!x) return { listede: false, metin: 'Ek-1 dışında: 0962 izin belgesi' };
+  const sart = [x.kiymet ? 'en az ' + x.kiymet + ' ABD doları/' + String(x.birim).toLocaleLowerCase('tr-TR') : '', x.yas ? 'en çok ' + x.yas + ' yaş' : ''].filter(Boolean);
+  return { listede: true, metin: 'Ek-1 listesinde: 0970 izin belgesi' + (sart.length ? ' (' + sart.join(', ') + ')' : '') };
 }
 
 /**
@@ -75,8 +95,10 @@ export function avantaj(dogru, saptirilan) {
   kacis('İhtisas gümrüğünden kaçar', dogru.ihtisas, saptirilan.ihtisas, 10);
   kacis('Uygunluk denetiminden kaçar', dogru.ugd?.denetim, saptirilan.ugd?.denetim, 15);
   kacis('İthal yasağından kaçar', dogru.ugd?.yasak, saptirilan.ugd?.yasak, 40);
+  kacis('İthalat izninden kaçar', dogru.izin, saptirilan.izin, 30);
   if (dogru.trt && !saptirilan.trt) { puan += 5; maddeler.push('TRT bandrolü listesinden çıkar'); }
   if (dogru.ozelOtv && !saptirilan.ozelOtv) { puan += 30; maddeler.push('Özel ÖTV’den (III sayılı liste: alkol, tütün) çıkar'); }
+  if (saptirilan.kontenjan?.length && dogru.kontenjan && !dogru.kontenjan.length) maddeler.push('Tarife kontenjanı olanağı yalnız beyan edilen kodda: ' + saptirilan.kontenjan.join('; '));
   return { puan, maddeler, vergiFarki };
 }
 

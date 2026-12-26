@@ -7,12 +7,13 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 | Vergi Masası | `hesap/` | `modules/hesap-motoru.js` | | Hesabı `kemt/calculate.js` yapar; damping ve korunma yalnız uyarı olarak görünür, tutara eklenmez |
 | Araştırma | `kart/` | `modules/izahname.js` | `data/tarife/izahname/` | İzahname metni `kaynak/izahname/NN.txt`’den `scripts/izahname.py` ile üretilir. GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı. Ne sormalı (`kart/soru.js`, `modules/ayirt-edici.js`), Gerekçe sayfası (`kart/gerekce.js`), Kararlarım (`modules/kararlar.js`, yalnız tarayıcıda) |
 | KEMT varakası | `kemt/` | `kemt/calculate.js` | | Yazdırma öncesi kontrol `modules/ikinci-goz.js` |
-| GTİP Saptırması Avcısı | `avci/` | `modules/avci.js` | | Proje sahibinin açık onayıyla birleştirildi |
+| GTİP Saptırması Avcısı (Tarife Karşılaştırma) | `avci/` | `modules/avci.js`, aday pozisyonlar `modules/emsal-motoru.js` | `data/btb/`, `data/tarife/karistirma.json` (türetilmiş) | Ölçüm `scripts/avci-olcum.mjs`; motor değişince önce/sonra aynı kümede ölçülür. Alt sınırlar `tests/avci-isabet.test.js` |
 | Yabancı Plakalı Taşıtlar | `tasit/` | `modules/tasit.js` | `data/tasit/` | Proje sahibinin açık onayıyla birleştirildi |
 | Yolcu Muayenesi | `yolcu/` | `modules/yolcu.js` | `data/yolcu/` | Arayüz `tasit/style.css` bileşenlerini kullanır; proje sahibi “onayımı beklemeden yap” dedi |
 | Hızlı Kargo | `kargo/` | `modules/kargo.js` | `data/kargo/` | 24.12.2026, proje sahibinin isteği; Yolcu’nun arayüz bileşenlerini kullanır |
 | GTİP Sörfü | `sorf/` | `modules/sorf.js` | Araştırma ile aynı modüller | 20.12.2026, proje sahibinin isteği; cetveli fasıl fasıl gezme, önleme göre süzme, Excel indirme |
 | Gümrük Kıymeti | `kiymet/` | `modules/kiymet.js` | `data/kiymet/` | 24.12.2026, proje sahibinin isteği |
+| Kullanılmış eşya soruları | `kart/`, `sorf/` (ayrı sayfası yok) | `modules/kullanilmis-panel.js`, `modules/kullanilmis-rehber.js`, `modules/kullanilmis.js` | `data/gumruk/kullanilmis.json` | 26.12.2026, proje sahibinin isteği; kullanılmış eşya satırının içinde yaş, teşvik belgesi ve ağırlığa göre 0970/0962 izni, asgari kıymet ve başvuru yolu. “İkinci el …” aramasıyla açık gelir |
 | Menşe | `mense/` | `modules/mense-rehber.js` | `data/mense/` | 24.12.2026, proje sahibinin isteği; anlaşma kayıtları ve PEM Matrisi elle yenilenir |
 | Muayene Rehberi (İhracat ve Özel Rejimler; Transit ve NCTS) | `muayene-rehber/` | `modules/muayene-rehber.js`, `modules/muayene-rehber-transit.js` | `data/muayene-rehber/` | 25.12.2026, proje sahibinin isteği; dosya düzeni `docs/muayene-rehber-2.md` |
 | Mevzuat | `mevzuat/` | `modules/mevzuat-kutuphane.js` | `data/mevzuat/` | 23.12.2026, proje sahibinin isteği; belgeler arası dayanak, değişiklik, kaldırma ve atıf bağları |
