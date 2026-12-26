@@ -29,6 +29,6 @@ if (globalThis.document) {
     if (!oynar() || !bolumMu(a.href, location.href)) return;
     e.preventDefault(); gec(a.href);
   });
-  addEventListener('pageshow', kaldir);   // geri dönüldüğünde örtü kalmasın
+  addEventListener('pageshow', e => { if (e.persisted) kaldir(); });   // geri dönüldüğünde örtü kalmasın
   if (oynar()) (globalThis.requestIdleCallback ?? setTimeout)(() => { new Image().src = resim; });
 }
