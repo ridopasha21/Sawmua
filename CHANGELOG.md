@@ -6,6 +6,12 @@
 - KDV istisnası yalnız aramada var; 8705.20'de ÖTV de ayrılıyor. Kaynakların çeliştiği ya da sustuğu damping, ek mali yükümlülük ve KKDF “Doğrulanmadı” yazar. İlave gümrük vergisindeki açık hüküm 11.07.2026'dan önceki işleme uygulanmaz.
 - “PETR1”, “PETR2” ve “petrol muafiyeti” diye aranabilir. Vergi, önlem ve hesap değişmedi.
 
+## 26.12.2026: Akademi hızlı açılıyor
+
+- Akademi açılırken 258 dersin tamamı değil, küçük bir ders listesi iniyor; ders, soru ya da kart, açıldığında geliyor. Yavaş bağlantıda sayfa artık bütün dersleri beklemiyor. Ana ekranın ve kart listesinin çizimi de hızlandı.
+- İnternetsiz okuma sürüyor: kalan dersler sayfa açıldıktan sonra arka planda iniyor. Deneme sınavında süre, sorular inince başlıyor.
+- Ders, soru, kayıtlı ilerleme ve vergi hesabı değişmedi.
+
 ## 26.12.2026: Bölüm geçişinde Türkiye'den yayılan altın ticaret yolları
 
 - Geçişte dünya yıldızlı uzay boşluğunda, hep aynı uzaklıkta dönüyor; altın Türkiye baştan görünüyor, döndükçe ortaya geliyor. Türkiye'den çıkan ince altın ticaret yolları bütün dünyayı sarıyor; bazılarında altın tanecikten küçük uçaklar sırayla gidiyor ve geliyor; altın iz yalnız arkalarında.

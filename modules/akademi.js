@@ -283,6 +283,32 @@ export const DESTELER = Object.freeze({ sayi: 'Sayılar', sure: 'Süreler', oran
 /** Dosyadaki soruyu ortak alanlarıyla tamamlar (etiket, geçerlilik tarihi, durum, kaynak). */
 export const sorulariAc = dosya => dosya.sorular.map(s => ({ ...dosya.varsayilan, ders: dosya.ders, kaynak: resmiAdres(s.dayanak.belge), ...s }));
 
+// ---- Ders dizini: sayfa açılırken yalnız bu küçük özet iner, dersin kendisi gerekince eklenir.
+/** Bütün derslerin özeti (`data/akademi/dizin.json`). `scripts/akademi-dizin.mjs` yazar; `izle`, dosyaların içerik izini verir. */
+export const dizinKur = (dersler, sorular, izle = () => '') => ({
+  dersler: dersler.map((r, i) => ({
+    id: r.id, ad: r.ad, kisa: r.kisa, belge: r.belge, aciklama: r.aciklama, iz: izle(r.id),
+    konular: r.konular.map(k => ({ id: k.id, ad: k.ad, dk: k.dk, ...k.belge ? { belge: k.belge } : {}, gorsel: k.gorsel.ad, kartlar: k.kartlar.map(c => [c.id, c.deste, c.m ?? '']) })),
+    sorular: sorulariAc(sorular[i]).map(s => [s.id, s.konu, s.zorluk, s.tur, s.etiket, s.dayanak.belge, s.dayanak.madde, ...s.durum === 'yayinda' ? [] : [s.durum]]),
+  })),
+});
+/** Dizinden ders, konu, kart ve soru kayıtları kurar. Metinleri taşımaz; sayım, süzme ve seçim için yeter. */
+export function dizinAc({ dersler: ham }) {
+  const dersler = ham.map(({ sorular, konular, ...r }) => ({ ...r, konular: konular.map(k => ({ ...k, gorsel: { ad: k.gorsel }, kartlar: k.kartlar.map(([id, deste, m]) => ({ id, deste, ...m ? { m } : {} })) })) }));
+  const konular = dersler.flatMap(r => r.konular.map(k => ({ ...k, ders: r, anahtar: r.id + '-' + k.id })));
+  const kartlar = konular.flatMap(k => k.kartlar.map(c => ({ ...c, belge: k.belge ?? k.ders.belge, konu: k.anahtar })));
+  const sorular = ham.flatMap(r => r.sorular.map(([id, konu, zorluk, tur, etiket, belge, madde, durum = 'yayinda']) => ({ id, ders: r.id, konu, zorluk, tur, etiket, durum, dayanak: { belge, madde } })));
+  return { dersler, konular, kartlar, sorular, soru: new Map(sorular.map(s => [s.id, s])), konu: new Map(konular.map(k => [k.anahtar, k])), kart: new Map(kartlar.map(c => [c.id, c])) };
+}
+/** İnen dersin metinlerini dizinden kurulan kayıtlara yazar; kayıtlar aynı nesne kaldığı için listeler de dolar. */
+export function dersEkle(D, ders, dosya) {
+  for (const k of ders.konular) {
+    const x = D.konu.get(ders.id + '-' + k.id); if (x) Object.assign(x, k);
+    for (const c of k.kartlar) if (D.kart.has(c.id)) Object.assign(D.kart.get(c.id), c);
+  }
+  for (const s of sorulariAc(dosya)) if (D.soru.has(s.id)) Object.assign(D.soru.get(s.id), s);
+}
+
 const duzelt = s => String(s ?? '').replace(/\[\d+\]/g, '').replace(/[’‘´]/g, "'").replace(/\s+/g, ' ').trim();
 export const duzMetin = duzelt;
 /** Yayın denetimi. Boş liste: soru yayımlanabilir. `madde`, dayanak maddenin güncel metnidir. */
