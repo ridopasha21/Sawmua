@@ -9,10 +9,10 @@ for (const [tema, en] of [['light', 390], ['dark', 390], ['light', 1280]]) test(
   await page.goto('/kart/?gtip=440795990000');
   const p = page.locator('#belge-bolum .ihr-panel');
   await expect(p).toHaveCount(1); await expect(p).not.toHaveAttribute('open');
-  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse kayıt · yasak olabilir');
+  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse şartlı kayıt · yasak olabilir');
   await p.locator('summary').first().click();
   await expect(p.locator('[data-no=Y5] .ptr-sonuc')).toHaveText('Doğrulanmadı');
-  await expect(p.locator('[data-no=K48] .ptr-sonuc')).toHaveText('Kod listede');
+  await expect(p.locator('[data-no=K48] .ptr-sonuc')).toHaveText('Kod listede, şarta bağlı');
   await expect(p.locator('[data-tur=yasak]')).toContainText('dışbudak');
   expect(await sigar(page)).toBe(true); expect(hatalar).toEqual([]);
   await p.scrollIntoViewIfNeeded(); await p.screenshot({ path: bilgi.outputPath('ihracat.png') });
@@ -23,9 +23,19 @@ test('İhracat kontrolü: kod değişince yenilenir, ilgisiz kodda satır yok; k
   const p = page.locator('.ihr-panel');
   await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse kayıt olabilir');
   await page.fill('#q', '842410000011'); await page.press('#q', 'Enter');
-  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse şartlı yasak, izin');
+  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse şartlı yasak, şartlı izin');
   await expect(p).toHaveCount(1);
   await page.fill('#q', '610910000000'); await page.press('#q', 'Enter');
   await expect(page.locator('#belgeler .onlem-satir').first()).toBeVisible();
   await expect(p).toHaveCount(0);
+});
+
+test('İhracat kontrolü: koda bağlanamayan maddeler GTİP seçmeden de açılır', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kart/#ihracat-genel');
+  const g = page.locator('#ihracat-genel');
+  await expect(g).toHaveAttribute('open', '');
+  await expect(g.locator('li')).toHaveCount(10);
+  await expect(g).toContainText('Datça hurması'); await expect(g).toContainText('ihracatın serbest olduğu anlamına gelmez');
+  expect(await sigar(page)).toBe(true);
 });

@@ -3,7 +3,8 @@
 //   kod  : tebliğin (ya da kodVeren metnin) yazdığı ve bugünkü cetvelde bulunan kod → “Listede”
 //   eski : tebliğin yazdığı ama bugünkü cetvelde olmayan kod, [bugünkü kod, eşya, tebliğdeki kod] → “Doğrulanmadı”
 //   aday : tebliğ kod yazmıyor; cetvel metnindeki eşya adına bakılarak bulundu, resmî eşleştirme değildir → “Doğrulanmadı”
-//   sartli: yasak yalnız eşyanın bileşimine ya da varış ülkesine bağlıysa; başlıkta “şartlı yasak” yazılır
+//   sartli: koddaki eşyanın hepsi değil, yalnız anlatılan bölümü kapsamdaysa; satırda ve başlıkta “şartlı” yazılır
+//   metin: maddenin bugünkü metninin geldiği gün; öncesindeki tarihte sonuç “Doğrulanmadı” olur
 //   bas  : maddenin listeye eklendiği gün; öncesindeki tarihte satır görünmez
 // Her maddenin numarası ya KAYITLAR’da ya KODSUZ’dadır (tests/ihracat-kontrol.test.js). Kurum adları tebliğdeki hâliyledir.
 const TB = 'https://ticaret.gov.tr/ihracat/mevzuat/ihracat-rejimi/ihracat-tebligleri';
@@ -13,8 +14,11 @@ export const TEBLIGLER = Object.freeze({
   '2006/7': { ad: 'İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7)', url: TB, son: '2025-09-11' },
   '2023/4': { ad: 'Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat: 2023/4)', url: TB, son: '2023-04-28' },
 });
-const SOGAN = 'Kodu Doğal Çiçek Soğanlarının 2027 Yılı İhracat Listesi Hakkında Tebliğ (2026/32, RG 17.12.2026/33463) m.5 veriyor. Türe göre yasak, kota ya da izin o tebliğin tablosunda.';
-const SALEP = 'Kodları Doğal Çiçek Soğanlarının 2027 Yılı İhracat Listesi Hakkında Tebliğ (2026/32, RG 17.12.2026/33463) m.4 veriyor.';
+// Kodu 96/31 değil, her yıl yenilenen liste tebliği verir: [yürürlük günü, metin]. İlk günden önceki tarihte kod doğrulanmadı sayılır.
+const YIL = { '2026-01-01': '2026 Yılı İhracat Listesi Hakkında Tebliğ (2025/32, RG 12.12.2025/33105)', '2027-01-01': '2027 Yılı İhracat Listesi Hakkında Tebliğ (2026/32, RG 17.12.2026/33463)' };
+const yillik = (on, son = '') => Object.entries(YIL).map(([gun, ad]) => [gun, on + ' Doğal Çiçek Soğanlarının ' + ad + son]);
+const SOGAN = yillik('Kod 96/31’de değil, yıllık tebliğde (m.5):', '.'), SALEP = yillik('Kodlar 96/31’de değil, yıllık tebliğde (m.4):', '.');
+const SOGAN_SART = 'Sonuç türe, doğadan toplanmış ya da üretilmiş olmasına ve kotaya bağlıdır; yıllık tebliğin tablosuna bakılır. Islah edilmiş çeşitler bu listenin dışındadır.';
 const TARIM = 'Tarım ve Köyişleri Bakanlığı', CEVRE = 'Çevre ve Orman Bakanlığı', MSB = 'Milli Savunma Bakanlığı', SAGLIK = 'Sağlık Bakanlığı';
 const REJIM = '95/7623 sayılı İhracat Rejimi Kararı', K5201 = '5201 sayılı Kanun m.4', K2313 = '2313 sayılı Uyuşturucu Maddelerin Murakabesi Hakkında Kanun';
 const y = (no, ad, dayanak, ek) => ({ tur: 'yasak', teblig: '96/31', yer: 'yasak listesi, ' + no + '. madde', no: 'Y' + no, ad, dayanak, ...ek });
@@ -177,7 +181,7 @@ export const KAYITLAR = Object.freeze([
     { aday: ['010619009000', '010631', '010639109000', '010639809000', '010649000019', '010690009019', '020810900000', '020890300000', '430180', '430190'] }),
   y(5, 'Ceviz, dut, kiraz, armut, erik, porsuk, dışbudak, karaağaç ve ıhlamur adlı ağaç türlerinin kütük, tomruk, kereste, kalas ve taslak olarak ihracı', '7/8186 sayılı Bakanlar Kurulu Kararı',
     { aday: ['440312001000', '440312009019', '440399003019', '440399005000', '440399009000', '440794', '440795', '440799'] , haric: ['440799909021', '440799909024', '440799909026'] }),
-  y(6, 'Doğadan toplanan doğal çiçek soğanları', REJIM, { kod: [['060110901000']], kodNotu: SOGAN }),
+  y(6, 'Doğadan toplanan doğal çiçek soğanları', REJIM, { sartli: true, kod: [['060110901000']], kodNotu: SOGAN, not: SOGAN_SART }),
   y(7, 'Odun', REJIM, { aday: ['440111', '440112'] }),
   y(8, 'Sığla (liquidambar orientalis)', REJIM, { aday: ['440399003019', '440399009000', '440799909029'] }),
   y(9, 'Yalankoz (pterocarya carpinifolia)', REJIM, { aday: ['440399003019', '440399009000', '440799909029'] }),
@@ -197,7 +201,7 @@ export const KAYITLAR = Object.freeze([
   i(10, 'Yarış atları', TARIM, 'Hayvan Islahı Kanunu', { aday: ['010121', '010129900000'] }),
   i(11, 'Yem Kanunu kapsamına giren yemler', TARIM, '1734 sayılı Yem Kanunu', { aday: ['2309'] }),
   i(12, 'Veteriner ilaçları', TARIM, '1262 sayılı Kanuna hüküm ekleyen 3490 sayılı Kanun', { aday: ['300242', '3003', '3004'] }),
-  i(13, 'İhracatı kotayla veya başka herhangi bir kayıtla sınırlandırılan doğal çiçek soğanları', TARIM, REJIM, { kod: [['060110901000']], kodNotu: SOGAN }),
+  i(13, 'İhracatı kotayla veya başka herhangi bir kayıtla sınırlandırılan doğal çiçek soğanları', TARIM, REJIM, { sartli: true, kod: [['060110901000']], kodNotu: SOGAN, not: SOGAN_SART }),
   i(14, 'Damızlık büyük ve küçük baş hayvan', TARIM, '4631 sayılı Hayvan Islahı Kanunu', { aday: ['010221', '010231', '010290200000', '010410100000', '010420100000'] }),
   i(15, 'Doğa mantarı (sadece AB üyesi ülkelere yönelik ihracat için)', TARIM, REJIM, { aday: ['070952', '070953', '070954', '070955', '070956', '070959', '071232', '071233', '071234', '071239', '200390'] }),
   i(16, 'Mavi yüzgeçli orkinos (thynus thunnus) (canlı, taze soğutulmuş, dondurulmuş veya işlenmiş)', TARIM, REJIM, { aday: ['030194100000', '030235', '030345', '030487', '1604144'] }),
@@ -219,25 +223,25 @@ export const KAYITLAR = Object.freeze([
   k(14, 'Canlı koyun, kıl keçisi, büyükbaş hayvan', { aday: ['0102', '0104'] }),
   k(15, 'Dökme hâlde kapya cinsi kırmızı biber (konik biber)', { aday: ['070960100014', '070960100019'] }),
   k(16, 'Ham zeytin (fermantasyonu tamamlanmamış)', { aday: ['070992', '071120'] }),
-  k(17, 'Bakır ve çinko hurda ve döküntüleri', { aday: ['7404', '7902'] }),
-  k(18, 'Ham ve kabaca yontulmuş beyaz, renkli ve damarlı mermer, oniks, traverten ve diğerleri', { eski: ['11', '12', '13', '14', '19'].map(s => ['251511000000', '', '2515110000' + s]) }),
-  k(19, 'Çimento ve klinker', { kod: [['252321'], ['252329'], ['252330'], ['252390'], ['252310000000']] }),
-  k(20, 'Kornişonlar', { kod: [['070700900000']] }),
-  k(21, 'Çam fıstığı (iç çam fıstığı hariç)', { aday: ['080291'] }),
-  k(22, 'Buğday ve mahlut (10.01), kara buğday (1008.10), buğday ve çavdar melezi (1008.90.10)', { kod: [['1001'], ['100810']], eski: [['100860', 'Buğday ve çavdar melezi', '10089010']] }),
-  k(23, 'Mercimekler', { kod: [['071340']] }),
-  k(24, 'Arpa, mısır', { kod: [['1003', 'Arpa'], ['1005', 'Mısır']] }),
-  k(26, 'Kromlu deriler', { kod: [['410411'], ['410419'], ['410510'], ['410621']], bas: '2013-08-01' }),
+  k(17, 'Bakır ve çinko hurda ve döküntüleri', { metin: '2019-04-18', aday: ['7404', '7902'] }),
+  k(18, 'Ham ve kabaca yontulmuş beyaz, renkli ve damarlı mermer, oniks, traverten ve diğerleri', { eski: ['11', '12', '13', '14', '19'].map(s => ['251511000000', '', '2515110000' + s]), not: 'Bakanlık metni bu beş eşyayı kodlarıyla sayıyor; Mevzuat Bilgi Sistemi metninde yalnız “blok mermer” yazıyor.' }),
+  k(19, 'Çimento ve klinker', { bas: '2006-07-13', metin: '2021-09-04', kod: [['252321'], ['252329'], ['252330'], ['252390'], ['252310000000']] }),
+  k(20, 'Kornişonlar', { bas: '2006-07-13', kod: [['070700900000']] }),
+  k(21, 'Çam fıstığı (iç çam fıstığı hariç)', { bas: '2007-11-28', aday: ['080291'] }),
+  k(22, 'Buğday ve mahlut (10.01), kara buğday (1008.10), buğday ve çavdar melezi (1008.90.10)', { bas: '2007-12-26', kod: [['1001'], ['100810']], eski: [['100860', 'Buğday ve çavdar melezi', '10089010']] }),
+  k(23, 'Mercimekler', { bas: '2008-06-27', kod: [['071340']] }),
+  k(24, 'Arpa, mısır', { metin: '2010-09-30', kod: [['1003', 'Arpa'], ['1005', 'Mısır']] }),
+  k(26, 'Kromlu deriler', { sartli: true, kod: [['410411'], ['410419'], ['410510'], ['410621']], bas: '2013-08-01' }),
   k(27, 'Haşhaş tohumu (tohumluk olmayanlar)', { kod: [['120791900000']], bas: '2016-03-11' }),
-  k(28, 'Orman ağacı tomrukları (İhracat 96/31 ile ihracı yasaklanan ağaçların tomrukları hariç)', { kod: [['4403']], bas: '2018-03-22' }),
-  k(29, 'Atık, döküntü ve hurda şeklinde basılı elektronik devre kartları ve levhaları', { kod: [['711291000000'], ['711292000000'], ['711299009000'], ['847180000000'], ['854239900000']], bas: '2018-03-22' }),
+  k(28, 'Orman ağacı tomrukları (İhracat 96/31 ile ihracı yasaklanan ağaçların tomrukları hariç)', { sartli: true, kod: [['4403']], bas: '2018-03-22' }),
+  k(29, 'Atık, döküntü ve hurda şeklinde basılı elektronik devre kartları ve levhaları', { sartli: true, kod: [['711291000000'], ['711292000000'], ['711299009000'], ['847180000000'], ['854239900000']], bas: '2018-03-22' }),
   k(30, 'Mısır kırıkları', { kod: [['110423400000', 'Yuvarlatılmış'], ['110423980000', 'Diğerleri']], bas: '2018-09-01' }),
   k(31, 'Arpa kırıkları', { kod: [['110429040000', 'Kabuğu veya kavuzu çıkarılmış, dilimlenmiş veya iri parçalar hâlinde'], ['110429050000', 'Yuvarlatılmış'], ['110429080000', 'Diğerleri']], bas: '2018-09-01' }),
   k(32, 'Buğday kırıkları', { kod: [['110320600000', 'Buğdaydan peletler'], ['110419100011', 'Buğday yassılaştırılmış taneler'], ['110419100012', 'Flokon hâlindeki taneler'], ['110429170000', 'Kabuğu veya kavuzu çıkarılmış, dilimlenmiş, iri parçalar hâlinde'], ['110429300000', 'Yuvarlatılmış'], ['110429510000', 'Sadece iri parçalar hâlinde ufalanmış'], ['110429810000', 'Diğerleri']], bas: '2018-09-01' }),
   k(33, 'Pirinç', { kod: [['1006']], bas: '2018-09-28' }),
   k(34, 'Çavdar, diğerleri', { kod: [['100290000000']], bas: '2018-09-28' }),
-  k(39, 'Yalnız meltblown kumaş', { kod: [['5603']], bas: '2020-03-18', not: 'Bu eşyada kayıttan önce Ticaret Bakanlığının (İhracat Genel Müdürlüğü) ön onayı alınır (2006/7 geçici m.1).' }),
-  k(40, 'Pamuk (karde edilmemiş veya penyelenmemiş) (hidrofil veya ağartılmış pamuklar hariç)', { kod: [['5201']], bas: '2021-05-25' }),
+  k(39, 'Yalnız meltblown kumaş', { sartli: true, kod: [['5603']], bas: '2020-03-18', not: 'Bu eşyada kayıttan önce Ticaret Bakanlığının (İhracat Genel Müdürlüğü) ön onayı alınır (2006/7 geçici m.1).' }),
+  k(40, 'Pamuk (karde edilmemiş veya penyelenmemiş) (hidrofil veya ağartılmış pamuklar hariç)', { sartli: true, kod: [['5201']], bas: '2021-05-25' }),
   k(41, 'Pamuk döküntüleri (iplik döküntüleri ve ditme suretiyle elde edilen döküntüler dahil)', { kod: [['5202']], bas: '2021-05-25' }),
   k(42, 'Pamuk (karde edilmiş veya penyelenmiş)', { kod: [['5203']], bas: '2021-05-25' }),
   k(43, 'Makarna (şehriye, kuskus, mantı, erişte ve hazır/anında noodle gibi alt açılımlardaki tüm ürünler dahil)', { kod: [['1902']], bas: '2021-06-01' }),
@@ -245,7 +249,7 @@ export const KAYITLAR = Object.freeze([
   k(45, 'Buğday irmiği (küçük parçalar ve buğday kaba unları)', { kod: [['110311']], bas: '2021-06-01' }),
   k(46, 'Ağaçtan veya diğer odunsu maddelerden yonga levha, OSB ve benzeri levhalar', { kod: [['4410']], bas: '2021-06-04' }),
   k(47, 'Ağaçtan veya diğer odunsu maddelerden lif levhalar', { kod: [['4411']], bas: '2021-06-04' }),
-  k(48, 'Uzunlamasına biçilmiş, yontulmuş, dilimlenmiş veya yaprak hâlinde açılmış, kalınlığı 6 mm’yi geçen ağaçlar (İhracat 96/31 ile ihracı tamamen yasaklanan keresteler hariç)', { kod: [['4407']], bas: '2021-06-04' }),
+  k(48, 'Uzunlamasına biçilmiş, yontulmuş, dilimlenmiş veya yaprak hâlinde açılmış, kalınlığı 6 mm’yi geçen ağaçlar (İhracat 96/31 ile ihracı tamamen yasaklanan keresteler hariç)', { sartli: true, kod: [['4407']], bas: '2021-06-04' }),
   k(52, 'Gübreler', { kod: [['3101'], ['3102'], ['3103'], ['3104'], ['3105']], bas: '2021-10-12' }),
   k(53, 'Nohut (garbanzos)', { kod: [['071320']], bas: '2021-10-16' }),
   k(54, 'Sülfürik asit; oleum', { kod: [['280700']], bas: '2021-10-16' }),
@@ -254,7 +258,7 @@ export const KAYITLAR = Object.freeze([
   k(57, 'Kaplama, kontrplak ve benzeri için, kalınlığı 6 mm’yi geçmeyen ağaç yapraklar', { kod: [['4408']], bas: '2022-03-11' }),
   k(58, 'Kaolin ve diğer kaolinli killer', { kod: [['250700']], bas: '2022-04-19' }),
   k(59, 'Diğer killer', { kod: [['250840']], bas: '2022-04-19' }),
-  k(60, 'Domatesler (sirke veya asetik asitten başka usullerle hazırlanmış veya konserve edilmiş), diğerleri (salça)', { kod: [['200290']], bas: '2022-09-07' }),
+  k(60, 'Domatesler (sirke veya asetik asitten başka usullerle hazırlanmış veya konserve edilmiş), diğerleri (salça)', { sartli: true, kod: [['200290']], bas: '2022-09-07' }),
   k(61, 'Feldispat', { kod: [['252910']], bas: '2022-11-13' }),
   k(62, 'Dondurulmuş soğan', { kod: [['071080950011']], bas: '2022-12-28' }),
   k(63, 'Dondurulmuş patatesler (sirke veya asetik asitten başka usullerle hazırlanmış veya konserve edilmiş) (20.06 pozisyonundaki ürünler hariç)', { kod: [['200410']], bas: '2022-12-28' }),
@@ -273,10 +277,11 @@ export const KAYITLAR = Object.freeze([
   { tur: 'yasak', teblig: '2023/4', yer: 'm.5/1, Ek-3', no: 'O5c', sartli: true, ad: 'Ozon tabakasını incelten maddeleri içeren ya da onlarla çalışan mallar', bas: '2023-04-28',
     not: 'Yasak eşyanın tamamına değil, yalnız m.5/1 tablosundaki maddeleri (karbon tetraklorür, CFC, halon gibi) içeren ya da onlarla çalışan mala uygulanır.',
     kod: [['330530000000', 'Saç spreyleri'], ['330710009011', 'Yalnız tıraş jelleri'], ['330710009019', 'Yalnız tıraş köpükleri'], ['330720000000', 'Vücut deodorantları ve ter kokusunu önleyici deodorantlar'], ['330749000000', 'Yalnız sprey şeklinde olanlar'],
-      ['3405', 'Yalnız sprey boya ve cilalar'], ['3808', 'Yalnız aerosoller (sprey şeklinde olanlar)'], ['3910', 'Yalnız silikon aerosoller (sprey şeklinde olanlar)'], ['842410', 'Yangın söndürme cihazları (doldurulmuş olsun olmasın)'],
+      ['3405', 'Yalnız sprey boya ve cilalar'], ['3808', 'Yalnız aerosoller (sprey şeklinde olanlar)'], ['391000', 'Yalnız silikon aerosoller (sprey şeklinde olanlar)'], ['842410', 'Yangın söndürme cihazları (doldurulmuş olsun olmasın); halon 1211 veya halon 1301 içerenler bu yasağın dışındadır, izne tabidir (m.5/2)'],
       ['8415', 'Klima cihazları (8415.90 hariç)'], ['8418', 'Buzdolapları, dondurucular ve diğer soğutucu ve dondurucu cihazlar; ısı pompaları (8418.91 ve 8418.99 hariç)']],
     haric: ['841590', '841891', '841899'] },
-  { tur: 'izin', teblig: '2023/4', yer: 'm.5/2', no: 'O5b', ad: '2903.76.10 (halon 1211) veya 2903.76.20 (halon 1301) maddesini içeren yangın söndürme cihazları', kurum: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', bas: '2023-04-28', kod: [['842410']] },
+  { tur: 'izin', teblig: '2023/4', yer: 'm.5/2', no: 'O5b', sartli: true, ad: '2903.76.10 (halon 1211) veya 2903.76.20 (halon 1301) maddesini içeren yangın söndürme cihazları', kurum: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', bas: '2023-04-28', kod: [['842410']],
+    not: 'Bu cihazlara m.5/1 yasağı değil, bu izin uygulanır. Diğer cihazlarda içindeki maddeye ve çalışma biçimine bakılır.' },
   { tur: 'yasak', teblig: '2023/4', yer: 'm.4/1, Ek-1 ve Ek-2', no: 'O4', sartli: true, ad: 'Ozon tabakasını incelten maddeler, Pekin değişikliklerine taraf olmayan ülkelere', bas: '2023-04-28',
     not: 'Yasak yalnız tebliğin Ek-A listesinde yer almayan ülkelere ihracatta uygulanır.', ...OZON_TARAF },
   { tur: 'izin', teblig: '2023/4', yer: 'm.4/2–10, Ek-4', no: 'O4h', ad: 'Hidroflorokarbonlar ve hidroflorokarbon içeren karışımlar', kurum: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', bas: '2023-05-10',
@@ -294,4 +299,5 @@ export const KODSUZ = Object.freeze([
   ['K5', 'kayit', 'Miktar kısıtlaması uygulayan ülkelere kısıtlama kapsamındaki maddeler'],
   ['K6', 'kayit', 'Birleşmiş Milletler kararıyla ekonomik yaptırım uygulanan ülkelere ihracat'],
   ['K7', 'kayit', 'Organik tarım sertifikalı mallar'],
+  ['O4k', 'yasak', 'Tebliğdeki eski 3824.79.00.00.00 kodlu karışımlar, Pekin değişikliklerine taraf olmayan ülkelere (İhracat 2023/4 Ek-2). Bugünkü kodu doğrulanmadı.'],
 ]);

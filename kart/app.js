@@ -824,6 +824,11 @@ $('tarih').value = /^\d{4}-\d{2}-\d{2}$/.test(params.get('tarih') ?? '') ? param
 $('mense').value = ulkeBul(params.get('mense') ?? '')?.ad ?? '';
 genelYukle().then(g => $('guncellik').replaceChildren(...guncellik(g.kaynak).map(s => { const li = el('li'); li.append(el('strong', s.ad + ': ')); li.append(s.url ? dis(s.metin, s.url) : s.metin); return li; })));
 takipCiz();
+$('ihracat-genel').addEventListener('toggle', () => {
+  if (!$('ihracat-genel').open || $('ihracat-genel-liste').children.length) return;
+  import('../modules/ihracat-kontrol.js').then(m => $('ihracat-genel-liste').replaceChildren(...m.kodsuzSatirlar()), () => $('ihracat-genel-liste').replaceChildren(el('li', 'Liste yüklenemedi. Bağlantını kontrol edip yeniden aç.')));
+});
+if (location.hash === '#ihracat-genel') $('ihracat-genel').open = true;
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
 if (!ilk && params.get('q')) { $('q').value = params.get('q').slice(0, 100); ara(); }
 if (ilk.length === 12 || (ilk && !dayanakKodu(ilk))) kartGoster(ilk, { gecmis: false }).then(() => bolumeGit(location.hash));
