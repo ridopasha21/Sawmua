@@ -54,3 +54,13 @@ test('önlem listesi yüklenmezse tutarın yanında yazar; gramaj şartı tutard
   await page.fill('[name=mense-kiymet]', '100000');
   await expect(satir(page, 'Diğer Ülkeler ve').locator('.mense-tutar')).toContainText('ara toplam, önlem doğrulanmadı');
 });
+
+test('tarım payı olan kodda pay sütunu durur, tutar eksik sayılır', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kart/?gtip=190531300000'); await ac(page);
+  await page.fill('[name=mense-kiymet]', '100000');
+  await expect(satir(page, 'Diğer Ülkeler ve').locator('.mense-pay')).toContainText('bileşime göre');
+  await expect(satir(page, 'Diğer Ülkeler ve').locator('.mense-tutar')).toHaveText('EksikTarım payı');
+  await expect(page.locator('.mense-durum').getByRole('link', { name: 'Vergi Masası’nı aç' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

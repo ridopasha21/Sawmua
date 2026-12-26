@@ -2,11 +2,13 @@
 // Ülke grupları resmî “İçindekiler ve Kısaltmalar” belgesinden ve EK-1'den (GTS ülkeleri) alınmıştır.
 // Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır; belge yoksa Diğer Ülkeler oranı geçerlidir.
 
+import { payMetni, tarimPayi } from './tarim-payi.js';
+
 export const GRUP_ADLARI = Object.freeze({
   S1: 'AB, EFTA ve serbest ticaret anlaşması ülkeleri (sanayi listesi 1. sütun)', KATAR: 'Katar (sanayi listesi 2. sütun)', BAE: 'Birleşik Arap Emirlikleri',
   EAGÜ: 'En Az Gelişmiş Ülkeler (GTS)', ÖTDÜ: 'Özel Teşvik Düzenlemesi Ülkeleri (GTS)', GYÜ: 'Gelişme Yolundaki Ülkeler (GTS)', DÜ: 'Diğer Ülkeler',
   AB: 'Avrupa Birliği', BK: 'Birleşik Krallık', EFTA: 'EFTA', 'B-HER': 'Bosna-Hersek', 'F.ADA': 'Faroe Adaları', 'G.KORE': 'Güney Kore', MLZ: 'Malezya',
-  KOS: 'Kosova', İRAN: 'İran (yalnız İGV Ek-3)', SNG: 'Singapur', VNZ: 'Venezuela', GÜR: 'Gürcistan', 'TPS-OIC': 'TPS-OIC (İİT tercihli ticaret sistemi)', 'D-8': 'D-8 (Gelişen Sekiz Ülke)',
+  KOS: 'Kosova', İRAN: 'İran', SNG: 'Singapur', VNZ: 'Venezuela', GÜR: 'Gürcistan', 'TPS-OIC': 'TPS-OIC (İİT tercihli ticaret sistemi)', 'D-8': 'D-8 (Gelişen Sekiz Ülke)',
 });
 
 const AB = ['Almanya', 'Avusturya', 'Belçika', 'Bulgaristan', 'Çekya', 'Danimarka', 'Estonya', 'Finlandiya', 'Fransa', 'Güney Kıbrıs Rum Yönetimi', 'Hırvatistan',
@@ -204,8 +206,17 @@ function rejimPaketleri(sutunlar, gruplar) {
   }));
 }
 
+// İşlenmiş tarım ürünü (III sayılı liste): GV oranı ve tarım payı modules/tarim-payi.js’ten; pay orana çevrilmez, `tarimPayi` içinde döner.
+const islenmisTarim = (p, ulke) => ({
+  GV: { oran: p.gv, gruplar: p.dipnotla ? [] : [p.gvGrup], digerUlkeler: p.digerGv, tercihli: dusuk(p.gv, p.digerGv), dipnot: p.dipnotla },
+  dto: null, tercihli: dusuk(p.gv, p.digerGv) || payMetni(p.pay) !== payMetni(p.digerPay), secenekler: [], ozelNotlar: p.notlar, liste: p.liste, sayfa: p.sayfa,
+  yer: 'satır ' + p.satir, kaynak: p.url, karar: p.karar, gtsHaric: null, gtsDisi: null, tarimdaSutunYok: p.sutunYok, tarimPayi: p,
+});
+
 // Seçilen ülke için GV ve EMY: rejimlerden toplamı en düşük olan; Diğer Ülkeler ve öbür rejimler (`secenekler`) ayrıca verilir.
 export function menseOrani(veri, gtip, ulke) {
+  const islenmis = ulke && veri?.tarih ? tarimPayi(gtip, veri.tarih, ulke) : null;
+  if (islenmis) return islenmisTarim(islenmis, ulke);
   const c = satirCoz(veri, gtip);
   if (!c || !ulke) return null;
   const sonuc = {}, dto = DTO_BELIRSIZ.has(ulke.ad) ? veri.dto?.[String(gtip).replace(/\D/g, '')] ?? null : null;
@@ -283,16 +294,16 @@ export function menseTablosu(gvVeri, igvVeri, gtip, ek = () => '') {
   const satirlar = new Map();
   for (const u of ULKELER) {
     const m = menseOrani(gvVeri, gtip, u), i = menseIgv(igvVeri, gvVeri, gtip, u);
-    const gv = m?.GV?.oran ?? null, emy = m?.EMY?.oran ?? null, igv = i ? i.oran : (igvVeri ? '0' : null);
-    const anahtar = [gv, igv, emy, ek(u)].join('|');
-    if (!satirlar.has(anahtar)) satirlar.set(anahtar, { gv, igv, emy, ulkeler: [], tercihli: false, gtsDisi: [], dto: false });
+    const gv = m?.GV?.oran ?? null, emy = m?.EMY?.oran ?? null, igv = i ? i.oran : (igvVeri ? '0' : null), pay = m?.tarimPayi ? payMetni(m.tarimPayi.pay) : null;
+    const anahtar = [gv, igv, emy, pay, ek(u)].join('|');
+    if (!satirlar.has(anahtar)) satirlar.set(anahtar, { gv, igv, emy, ...(pay === null ? {} : { pay }), ulkeler: [], tercihli: false, gtsDisi: [], dto: false });
     const s = satirlar.get(anahtar);
     s.ulkeler.push(u.ad);
     s.tercihli ||= Boolean(m?.tercihli || i?.tercihli);
     s.dto ||= Boolean(m?.dto || i?.dto);
     if (m?.gtsDisi?.length) s.gtsDisi.push(u.ad);
   }
-  const top = s => (s.gv === null ? 999 : Number(s.gv)) + Number(s.igv ?? 0) + Number(s.emy ?? 0);
+  const top = s => (s.gv === null ? 999 : Number(s.gv)) + Number(s.igv ?? 0) + Number(s.emy ?? 0) + (s.pay && s.pay !== 'yok' ? 0.001 : 0);
   return [...satirlar.values()].sort((a, b) => top(a) - top(b));
 }
 

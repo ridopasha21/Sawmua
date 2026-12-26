@@ -386,8 +386,15 @@ async function ekBilgiler(d, tarih, ozet) {
     igvDd.append(blok);
   }
   // Ek Mali Yükümlülük satırı: ülke seçiliyse o ülkenin, değilse Diğer Ülkeler EMY'si
-  const emy = m?.EMY ? m.EMY.oran : await duEmy(d);
-  if (emy && Number(emy) > 0 && aktif === d) {
+  const { payMetni, tarimPayi } = await import('../modules/tarim-payi.js');
+  if (aktif !== d) return;
+  const tp = ulke && !gvGecerli ? null : m ? m.tarimPayi : tarimPayi(d, tarih), emy = m?.EMY ? m.EMY.oran : await duEmy(d);
+  if (tp && aktif === d) {
+    const [dt, dd] = vergiSatiri('Tarım payı', { durum: 'ozel', metin: payMetni(tp.pay), aciklama: 'Tarım payı: ' + payMetni(tp.pay) + (ulke ? ' (' + ulke.ad + ')' : ' (Diğer Ülkeler)') + '. ' +
+      (!tp.pay ? 'Tabloda bu ülkenin payı ayrı yazmıyor; anlaşmadan kontrol et.' : tp.pay.sifir ? '' : 'Ek mali yükümlülük olarak alınır; tutarı Vergi Masası hesaplar.') + (ulke ? '' : tp.notlar.map(n => ' Dipnot (' + n.no + '): ' + n.metin).join('')),
+      dayanak: tp.karar + ', ' + tp.liste + ' · satır ' + tp.satir, kaynak: tp.url });
+    $('vergiler').insertBefore(dd, $('vergiler').children[2] ?? null); $('vergiler').insertBefore(dt, dd);
+  } else if (emy && Number(emy) > 0 && aktif === d) {
     const [dt, dd] = vergiSatiri('EMY', { durum: 'oran', metin: '%' + emy.replace('.', ','), aciklama: 'Ek Mali Yükümlülük gümrük vergisine ek olarak alınır' + (ulke ? ' (' + ulke.ad + ')' : ' (Diğer Ülkeler)') + '.',
       dayanak: (menseVeri?.meta.karar ?? 'İthalat Rejimi Kararı') + ', IV sayılı Liste', kaynak: menseVeri?.meta.url ?? null });
     $('vergiler').insertBefore(dd, $('vergiler').children[2] ?? null); $('vergiler').insertBefore(dt, dd);

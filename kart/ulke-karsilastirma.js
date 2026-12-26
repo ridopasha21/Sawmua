@@ -50,14 +50,16 @@ export function ulkeKarsilastirma({ gtip, tarih, gv, igv, tpsa, secili }) {
   const giris = el('div', '', 'mense-giris'), elle = el('div', '', 'mense-elle'), durum = el('p', '', 'mense-durum'), tablo = el('div'), kapsam = el('div');
   durum.setAttribute('role', 'status');
   const emyVar = satirlar.some(s => Number(s.emy ?? 0) > 0);
+  const payVar = satirlar.some(s => s.pay && s.pay !== 'yok');
   const araToplam = araToplamNedeni(tpsa, gtip, tarih);
   let sorulan = '', zaman;
   const gecikmeli = () => { clearTimeout(zaman); zaman = setTimeout(ciz, 150); };
 
   const ciz = () => {
     const hazir = kiymet.trim() ? tutarHazirla({ gtip, tarih, kiymet }) : null, hesap = hazir && !hazir.hata;
-    durum.replaceChildren(hazir?.hata ?? '');
-    if (hazir?.masa) durum.append(' ', Object.assign(el('a', 'Vergi Masası’nı aç'), { href: '../hesap/?' + new URLSearchParams({ gtip, date: tarih, kiymet }) }));
+    const tarim = hesap && payVar;
+    durum.replaceChildren(hazir?.hata ?? (tarim ? 'Tarım payı net kiloya, avro kuruna ve bazı kodlarda bileşime bağlı. Payı olan ülkenin tutarını Vergi Masası’nda hesapla.' : ''));
+    if (hazir?.masa || tarim) durum.append(' ', Object.assign(el('a', 'Vergi Masası’nı aç'), { href: '../hesap/?' + new URLSearchParams({ gtip, date: tarih, kiymet }) }));
     const anahtar = hesap ? hazir.sorulacak.map(x => x.key).join() : '';
     if (anahtar !== sorulan) {
       sorulan = anahtar;
@@ -68,11 +70,11 @@ export function ulkeKarsilastirma({ gtip, tarih, gv, igv, tpsa, secili }) {
       }));
     }
     const t = el('table', '', 'mense-tablo' + (hesap ? ' tutarli' : '')), bas = el('tr'), tb = el('tbody');
-    for (const [h, c] of [['GV', 'num'], ['İGV', 'num'], ...(emyVar ? [['EMY', 'num']] : []), ...(hesap ? [['Vergi tutarı (TL)', 'num']] : []), ['Menşe ülkeler', '']]) bas.append(Object.assign(el('th', h, c), { scope: 'col' }));
+    for (const [h, c] of [['GV', 'num'], ['İGV', 'num'], ...(emyVar ? [['EMY', 'num']] : []), ...(payVar ? [['Tarım payı', 'mense-pay']] : []), ...(hesap ? [['Vergi tutarı (TL)', 'num']] : []), ['Menşe ülkeler', '']]) bas.append(Object.assign(el('th', h, c), { scope: 'col' }));
     t.append(el('thead')); t.tHead.append(bas);
     for (const s of satirlar) {
       const tr = el('tr', '', s.ulkeler.includes(secili) ? 'secili' : '');
-      tr.append(el('td', yuzde(s.gv), 'num'), el('td', yuzde(s.igv), 'num'), ...(emyVar ? [el('td', yuzde(s.emy), 'num')] : []),
+      tr.append(el('td', yuzde(s.gv), 'num'), el('td', yuzde(s.igv), 'num'), ...(emyVar ? [el('td', yuzde(s.emy), 'num')] : []), ...(payVar ? [el('td', s.pay ?? '—', 'mense-pay')] : []),
         ...(hesap ? [tutarHucresi(s, satirTutarlari(s, { ...veri, kiymet, oranlar, hazir }), araToplam)] : []), ulkeHucresi(s, secili));
       tb.append(tr);
     }

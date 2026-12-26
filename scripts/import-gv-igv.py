@@ -11,7 +11,8 @@ Yeni yıl kendi dosyasına yazılır; önceki yılın dosyası korunur.
 Kurallar (proje sahibinin ve ortak notun kuralları):
 - Yalnız resmî konsolide tablolar; ticari program veya üçüncü taraf kopyası kullanılmaz.
 - GV: I, II ve IV sayılı listeler. IV sayılı listede (balıkçılık) Diğer Ülkeler EMY oranı ayrıca saklanır ve GV
-  kaydının dayanağında gösterilir. III sayılı liste (tarım payı içeren bileşik yapı) otomatik alınmaz.
+  kaydının dayanağında gösterilir. III sayılı liste (işlenmiş tarım ürünleri) burada alınmaz;
+  oranı tarım payıyla birlikte scripts/import-tarim-payi.py alır.
 - Hücre sayı değilse (ör. özgül vergi) satır otomatik alınmaz. Aynı GTİP iki listede farklı oranla geçerse
   otomatik alınmaz. Bilinmeyen oran sıfır yazılmaz.
 - Dipnot numaraları ve dipnot metinleri saklanır; arayüz oranla birlikte gösterir.

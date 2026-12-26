@@ -7,7 +7,7 @@ import { ULKELER } from '../modules/mense.js';
 const oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url)));
 const gv = oku('ulkeler.json'), igv = oku('igv-ulkeler.json'), tpsa = oku('tpsa.json'), tarih = '2026-12-19';
 function kur(gtip, kiymet = '100000', oranlar = {}, gun = tarih) {
-  const v = { gtip, tarih: gun, kiymet, gv, igv, tpsa }, hazir = tutarHazirla(v), satirlar = ulkeSatirlari(v), bul = ad => satirlar.find(s => s.ulkeler.includes(ad));
+  const v = { gtip, tarih: gun, kiymet, gv: { ...gv, tarih: gun }, igv, tpsa }, hazir = tutarHazirla(v), satirlar = ulkeSatirlari(v), bul = ad => satirlar.find(s => s.ulkeler.includes(ad));
   return { hazir, satirlar, bul, tutarlar: ad => satirTutarlari(bul(ad), { ...v, oranlar, hazir }), tutar: ad => satirTutarlari(bul(ad), { ...v, oranlar, hazir })[0] };
 }
 
@@ -46,9 +46,11 @@ test('miktara bağlı ya da indirimli damping tutara eklenmez, metni kalır', ()
 });
 
 test('eksik vergi sıfır sayılmaz', () => {
-  const tarim = kur('190531300000'); // GV bileşime bağlı
-  assert.equal(tarim.tutar('ABD').toplam, null);
-  assert.ok(tarim.tutar('ABD').eksik.includes('GV'));
+  const tarim = kur('190531300000'); // bisküvi: tarım payı net kiloya ve bileşime bağlı
+  assert.deepEqual([tarim.tutar('ABD').toplam, tarim.tutar('ABD').eksik], [null, ['Tarım payı']]);
+  assert.notEqual(tarim.bul('ABD').pay, 'yok');
+  const paysiz = tarim.satirlar.find(s => s.pay === 'yok'), pay = tarim.tutar(paysiz.ulkeler[0]).toplam;
+  assert.ok(pay > 0n); // payı olmayan ülkede tutar verilir
   const kosullu = kur('300610902019'); // KDV %10 ya da %20
   assert.deepEqual(kosullu.hazir.sorulacak.map(x => x.key), ['kdv']);
   assert.deepEqual(kosullu.tutar('Almanya').eksik, ['KDV']);

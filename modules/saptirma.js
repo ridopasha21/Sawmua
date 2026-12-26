@@ -2,6 +2,7 @@
 // “Bu eşya şu kodda olmalıyken şu koda saptırılabilir” (aşağı) ve “Bu kod beyan edildiyse eşya aslında şu olabilir” (yukarı).
 // Yalnız sitedeki resmî kaynaklı veriler kullanılır: GV, İGV, ÖTV, KDV, EMY, TRT bandrolü, gözetim, damping, korunma,
 // ihtisas gümrüğü ve özel ÖTV (III sayılı liste). Kaydı olmayan vergi karşılaştırılmaz (sıfır sayılmaz).
+import { payMetni, tarimPayi, tarimPayiVar } from './tarim-payi.js';
 import { vergiOzeti } from './gtip-karti.js';
 import { gozetimBul, esikMetni } from './gozetim.js';
 import { dampingBul, korunmaBul, korunmaDonemi, ulkeUyar } from './tpsa.js';
@@ -45,7 +46,7 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
   return {
     kod: d, vergi, yuk,
     emy: gv?.emy && Number(gv.emy) > 0 ? Number(gv.emy) : 0,
-    emyDipnot: emyDipnotlari(gv?.footnotes ?? tabloOrani('GV', d, tarih)?.footnotes).diger.map(n => n.metin),
+    emyDipnot: emyDipnotlari(gv?.footnotes ?? tabloOrani('GV', d, tarih)?.footnotes).diger.map(n => n.metin).concat(tarimPayiVar(d, tarih) ? ['Tarım payı ' + payMetni(tarimPayi(d, tarih).pay)] : []),
     trt: trtBandrolSatirlari(d).length > 0,
     ozelOtv: requiresSpecialExcise(d, tarih),
     gozetim: gz && gz.map(k => esikMetni(k) || 'gözetim belgesi / kayıt'),

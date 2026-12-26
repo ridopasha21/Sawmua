@@ -35,6 +35,7 @@
 .hizli button,.secimler button{min-height:42px;font-size:.88rem}
 .ozel-alan{border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;margin:0;min-width:0;background:var(--sub);display:grid;gap:11px}.ozel-alan legend{padding:0 6px;color:var(--gold);font-weight:700}
 .ozel-alan input,.ozel-alan select{background:var(--panel)}
+#tarim-sart{grid-column:1/-1}
 .ozel-alan .muted,.kiymet-not{font-size:.86rem}.kiymet-not.hata{color:var(--error);font-weight:620}
 #ek-alan summary{min-height:40px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.9rem}#ek-alan summary:before{content:"▸";transition:transform .15s}#ek-alan[open] summary:before{transform:rotate(90deg)}#ek-ozet{font-weight:450}#ek-alan .alanlar{padding-top:8px}
 .notlar{margin:0;padding:0;list-style:none;display:grid;gap:7px}.notlar:empty{display:none}.notlar li{padding:9px 12px;border-radius:9px;background:var(--warning-bg);color:var(--warning);font-size:.86rem}
