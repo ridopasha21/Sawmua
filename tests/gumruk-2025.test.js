@@ -6,7 +6,7 @@ import { SONRAKI_2025 as S } from '../data/gumruk-2025-sonraki.js';
 import { donemUyarilari, emyDipnotlari, gunlukUlkeVerisi, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { menseIgv, menseOrani, ulkeBul } from '../modules/mense.js';
 import { donemBul, donemKodlari, kodGecerli } from '../modules/donem.js';
-import { gtipTaxes } from '../modules/gtip-tax.js';
+import { gtipTaxes, taxGuidance } from '../modules/gtip-tax.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { bosGirdi, kalemHesapla } from '../modules/hesap-motoru.js';
 import { digerSatirlar } from '../modules/vergi-onlem.js';
@@ -102,4 +102,16 @@ test('yıl içi satırlar: sütun sayısı tabloyla aynı, kararı ve dipnot met
     assert.equal(v.split(',').length, sema.sutunlar.length, d); assert.deepEqual(sema.sutunlar.at(-1).gruplar, ['DÜ']); assert.ok(S.kararlar[karar], d);
     for (const n of tabloOrani(kind, d, t).footnotes) assert.ok(n.metin.length > 5, d + ' ' + n.no);
   }
+});
+
+test('ülkeye özgü GV dipnotu uygulanır (EAGÜ kahve, 9794) ve hesaba geçer', () => {
+  assert.deepEqual(['2025-05-05', '2025-05-06'].map(t => ulkeGv('090111000000', t, 'Etiyopya').GV.oran), ['6', '0']);
+  assert.equal(ulkeGv('090111000000', '2025-05-06', 'ABD').GV.oran, '8');
+  const t = '2025-05-06', s = kalemHesapla({ ...bosGirdi(t), gtip: '090111000000', kiymet: '1000', mense: 'Etiyopya' }, { mense: { gv: gun(t), igv: igvGun(t) } });
+  assert.equal(s.satirlar.find(x => x.key === 'gv').tutar, 0n); assert.match(s.notlar.join(' '), /EAGÜ'ler için gümrük vergisi %0/);
+});
+
+test('telefon ÖTV’sinin kaynağı 24.10.2025’te yeni listeye geçer', () => {
+  const k = t => taxGuidance('851713000011', t).find(x => x.kind === 'ÖTV').source;
+  assert.match(k('2025-10-23'), /19042022_IV/); assert.match(k('2025-10-24'), /24102025_IV/);
 });

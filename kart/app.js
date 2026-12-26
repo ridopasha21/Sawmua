@@ -364,11 +364,12 @@ async function ekBilgiler(d, tarih, ozet) {
     const blok = el('div', '', 'mense-blok');
     if (menseVeri && !gvGecerli) blok.append(el('p', 'Menşe ' + ulke.ad + ': ' + aralikDisiMetni(menseVeri)));
     else if (m?.GV && m.GV.oran === null && m.dto) blok.append(el('p', dtoMetni(ulke, m.dto.metin)));
-    else if (!m?.GV || m.GV.oran === null) blok.append(el('p', ulke.ad + ': bu GTİP için tabloda sayısal oran yok; Diğer Ülkeler oranını ve anlaşmayı kontrol et.'));
+    else if (!m?.GV || m.GV.oran === null) blok.append(el('p', ulke.ad + ': bu GTİP için tabloda sayısal oran yok; Diğer Ülkeler oranını ve anlaşmayı kontrol et.'), ...(m?.ozelNotlar ?? []).map(n => el('p', 'Dipnot (' + n.no + '): ' + n.metin, 'muted')));
     else {
-      const grup = m.GV.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ');
-      blok.append(el('p', 'Menşe ' + ulke.ad + ': GV %' + m.GV.oran.replace('.', ',') + ' · ' + grup + ' sütunu' + (m.GV.digerUlkeler !== null ? ' · Diğer Ülkeler %' + m.GV.digerUlkeler.replace('.', ',') : '')));
+      const grup = m.GV.dipnot ? 'dipnot ' + m.ozelNotlar.map(n => n.no).join(', ') : m.GV.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ') + ' sütunu';
+      blok.append(el('p', 'Menşe ' + ulke.ad + ': GV %' + m.GV.oran.replace('.', ',') + ' · ' + grup + (m.GV.digerUlkeler !== null ? ' · Diğer Ülkeler %' + m.GV.digerUlkeler.replace('.', ',') : '')));
       blok.append(el('p', m.GV.tercihli ? 'Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi).' : 'Bu GTİP’te bu ülke için GV indirimi yok.', 'muted'));
+      for (const n of m.ozelNotlar) blok.append(el('p', 'Dipnot (' + n.no + '): ' + n.metin, 'muted'));
       if (m.dto) blok.append(el('p', dtoMetni(ulke, m.dto.metin), 'degisim'));
       if (menseVeri.gecici && ulke.gruplar.includes('S1')) blok.append(el('p', menseVeri.gecici, 'muted'));
       if (m.gtsHaric) blok.append(el('p', 'GTS hariç sektörleri: ' + m.gtsHaric + '. Eşya bu sektördeyse tercih uygulanmaz.', 'degisim'));
@@ -401,7 +402,7 @@ async function ekBilgiler(d, tarih, ozet) {
     igvDd.append(blok);
   }
   // Ek Mali Yükümlülük satırı: ülke seçiliyse o ülkenin, değilse Diğer Ülkeler EMY'si
-  const emy = m?.EMY?.oran ?? (await duEmy(d));
+  const emy = m?.EMY ? m.EMY.oran : await duEmy(d);
   if (emy && Number(emy) > 0 && aktif === d) {
     const [dt, dd] = vergiSatiri('EMY', { durum: 'oran', metin: '%' + emy.replace('.', ','), aciklama: 'Ek Mali Yükümlülük gümrük vergisine ek olarak alınır' + (ulke ? ' (' + ulke.ad + ')' : ' (Diğer Ülkeler)') + '.',
       dayanak: (menseVeri?.meta.karar ?? 'İthalat Rejimi Kararı') + ', IV sayılı Liste', kaynak: menseVeri?.meta.url ?? null });

@@ -15,12 +15,12 @@ export const KAYNAKLAR = Object.freeze({
   otv3: { ad: '4760 sayılı Kanun (III) sayılı liste (GİB, yürürlük 03.01.2025)', url: GIB + '03012025_3sayili.pdf',
     boyut: 243086, sha256: 'b06f2ccb5a261ad6016390c5655de1ceefe5239989b31cdf087bc9f0ddc1565c', baslangic: '2025-01-03' },
   otv4: { ad: '4760 sayılı Kanun (IV) sayılı liste (GİB, 5431 sayılı CK, yürürlük 19.04.2022)', url: GIB + '19042022_IV_sayili_liste.pdf',
-    boyut: 307310, sha256: 'b915c445e01a01bad10faa4ae70dbcb559006ddeffae33ef012fc19cf88caa50', baslangic: '2022-04-19' },
+    boyut: 307310, sha256: 'b915c445e01a01bad10faa4ae70dbcb559006ddeffae33ef012fc19cf88caa50', baslangic: '2022-04-19', sonraki: SIMDI.otv4 },
 });
 export const KONTROL = Object.freeze({ checkedThrough: '2025-12-31', verifiedOn: '2026-12-26' });
 
 const TELEFON = '851713 851714000019';
 export const OTV_SATIRLARI = OTV.map(([kod, sonuc, dayanak, liste]) => kod !== TELEFON ? [kod, sonuc, dayanak, liste]
-  : [kod, Object.freeze({ ozel: 'Cep telefonunda ÖTV oranı ÖTV matrahına göre değişir. 24.10.2025’ten önce: 1.500 TL’ye kadar %25, 1.500–3.000 TL %40, üzeri %50. ' +
-    '24.10.2025’ten itibaren: 4.500 TL’ye kadar %25, 4.500–9.000 TL %40, üzeri %50. Listedeki eski kod (8517.12.00.00.11) ile eşleşmeyi ve cihaz türünü (akıllı saat dahil) kontrol et.' }),
+  : [kod, Object.freeze({ ozel: 'Cep telefonunda ÖTV oranı ÖTV matrahına göre değişir. 24.10.2025’ten önce: 1.500 TL’ye kadar (dahil) %25, 1.500 TL’yi aşıp 3.000 TL’yi aşmayan %40, üzeri %50. ' +
+    '24.10.2025’ten itibaren: 4.500 TL’ye kadar (dahil) %25, 4.500 TL’yi aşıp 9.000 TL’yi aşmayan %40, üzeri %50. Listedeki eski kod (8517.12.00.00.11) ile eşleşmeyi ve cihaz türünü (akıllı saat dahil) kontrol et.' }),
   'IV · 85.17 · 5431 ve 10521 sayılı CK', liste]);

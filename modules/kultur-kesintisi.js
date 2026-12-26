@@ -17,6 +17,9 @@ const KURALLAR = [
   { ek: 8, kodlar: ['852872200000', '852871190011'], oran: '2', teknik: true },
 ];
 
+/** 10701 sayılı Karar 03.01.2026’da yürürlüğe girdi; daha eski işlemin dayanağı yalnız 2187’dir. */
+export const kulturDayanagi = tarih => tarih < '2026-01-03' ? '2187 sayılı Kararın' : '2187 ve 10701 sayılı kararların';
+
 const kapsananTarih=tarih=>validDate(tarih)&&tarih>='2026-01-03'&&tarih<='2026-12-31';
 // 10701 yürürlüğe girmeden önce (03.01.2026) listenin satır ayrıntısı işlenmedi; yalnız listede hiç adı geçmeyen pozisyonda kesinti yoktur.
 // Pozisyonlar 2187 sayılı Kararın ilk ekindendir (RG 04.03.2020/31058); 10701’den önce değişiklik yapılmadı.

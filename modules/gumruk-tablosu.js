@@ -173,17 +173,19 @@ export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
  * Ülke tablosunun (data/gumruk/ulkeler.json, igv-ulkeler.json) istenen gündeki hâli. Tablo değişmez; o gün farklı olan satırlar
  * üstüne yazılır. Diğer Ülkeler oranını dipnot değiştiriyorsa, dipnottan yüksek olan sütunlar da o orana iner
  * (dipnotta “hariç” sayılan ülkelerin sütunu bu satırlarda zaten 0'dır; testle korunur). `dto`: kodun o gün geçerli “DTÖ üyesi olmayan
- * ülkeler” dipnotu; `gunDipnot`: yıl içinde değişen satırın dipnot metinleri; `gecici`: o gün süren geçici madde açıklaması (ikisini de modules/mense.js ve hesap motoru kullanır).
+ * ülkeler” dipnotu; `gunDipnot`: yıl içinde değişen satırın dipnot metinleri; `gvDipnot`: GV satırının dipnotları (ülkeye özgü olanları modules/mense.js okur); `inen`: Diğer Ülkeler
+ * oranının yerine geçen süreli ya da koşulsuz dipnot oranı; `gecici`: o gün süren geçici madde açıklaması (ikisini de modules/mense.js ve hesap motoru kullanır).
  */
 export function gunlukUlkeVerisi(veri, kind, date, donemler = DONEMLER) {
   const donem = donemler.find(x => metaOf(x, kind).sha256 === veri.meta.sha256);
   if (!donem) return veri;
   const meta = { ...veri.meta, baslangic: ilkGun(donem, kind) };
   if (!(date >= meta.baslangic && date <= meta.bitis)) return { ...veri, meta };
-  const o = yilIci(donem), dto = {}, inecek = {}, gunDipnot = {}, satirlar = Object.create(veri.satirlar);
+  const o = yilIci(donem), dto = {}, inecek = {}, gunDipnot = {}, gvDipnot = {}, satirlar = Object.create(veri.satirlar);
   for (const [d, row] of tables(donem)[kind]) {
     if (!row.dipnot.length || !veri.satirlar[d]) continue;
     const notes = notlari(donem, kind, row);
+    if (kind === 'GV') gvDipnot[d] = notes;
     dto[d] = dtoDipnotu(notes, date);
     inecek[d] = dipnotOrani(kind, notes, date);
     // Ülke tablosu, oranın yanına yazılan A.TR dipnotlarını (21, 22) taşımaz; satırın dipnotlarına eklenir.
@@ -195,11 +197,12 @@ export function gunlukUlkeVerisi(veri, kind, date, donemler = DONEMLER) {
   for (const gun of gunleri) for (const [d, eski] of Object.entries(o[kind][gun])) {
     if (gecti.has(d)) continue;
     gecti.add(d);
-    dto[d] = null; inecek[d] = null;
+    dto[d] = null; inecek[d] = null; delete gvDipnot[d];
     if (!eski || eski === 'elle') { satirlar[d] = eski === 'elle' && kind === 'İGV' ? 'elle' : undefined; continue; }
     const row = eskiSatir(eski), notes = notlari(donem, kind, row);
     dto[d] = dtoDipnotu(notes, date);
     inecek[d] = dipnotOrani(kind, notes, date);
+    if (kind === 'GV') gvDipnot[d] = notes;
     gunDipnot[d] = Object.fromEntries(notes.map(n => [n.no, n.metin]));
     satirlar[d] = [row.ulkeSayfa, 's.' + row.sayfa, row.oranlar, row.dipnot.map(n => n.split('@')[0]).join(','), row.karar].join('|');
   }
@@ -208,7 +211,7 @@ export function gunlukUlkeVerisi(veri, kind, date, donemler = DONEMLER) {
     const [s, yer, degerler, ...kalan] = satirlar[d].split('|'), sutun = sayfalar[+s].sutunlar;
     satirlar[d] = [s, yer, degerler.split(',').map((v, i) => sutun[i].tur !== 'EMY' && v !== '' && Number(v) > Number(oran) ? oran : v).join(','), ...kalan].join('|');
   }
-  return { ...veri, sayfalar, satirlar, sutunKarar, gunDipnot, dto, gecici: o?.gecici && date <= o.gecici.bitis ? o.gecici.metin : null, kararlar: o?.kararlar, meta };
+  return { ...veri, sayfalar, satirlar, sutunKarar, gunDipnot, gvDipnot, inen: inecek, dto, gecici: o?.gecici && date <= o.gecici.bitis ? o.gecici.metin : null, kararlar: o?.kararlar, meta };
 }
 
 /**

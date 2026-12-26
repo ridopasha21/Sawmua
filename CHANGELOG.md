@@ -29,6 +29,13 @@
 - Sonuçlar anlaşmaların menşe yönetmeliklerinden, GK m.194'ten, DİR Tebliği m.33'ten ve Ticaret Bakanlığının 27.3.2026 tarihli yazısından çıkarıldı. Resmî dayanağı yetmeyen ülke, belge ve tarihte kesin sonuç yerine “Doğrulanmadı” yazar; tarih girilmeden sonuç verilmez. Yükümlülüğün hiç doğmaması ile ödenecek tutarın 0 çıkması ayrı sonuçtur; kümülasyon işlem tarihine göre değerlendirilir.
 - Muayene Kontrol'deki TEV hesabı ile bu sekme birbirine bağlandı. Tutar hesabı değişmedi.
 
+## 26.12.2026: Ülkeye özel vergi dipnotları (2025 ve 2026)
+
+- Menşe seçilince, kararda yalnız o ülke ya da ülke grubu için yazılmış GV ve EMY dipnotu da uygulanır (Mısır, Şili, İran, Pakistan, Kuzey Makedonya, En Az Gelişmiş Ülkeler gibi). Önceden dipnot dikkate alınmıyor, çoğu kodda vergi yüksek çıkıyordu.
+- “DÜ sütunundaki gümrük vergileri uygulanır” dipnotu olan 30 kodda (tütün mamulleri gibi) EFTA ülkeleri ve Faroe Adaları için önceden %0 çıkıyordu; artık Diğer Ülkeler oranı gelir.
+- Yalnız bir ürüne verilen indirim oranı değiştirmez, metni gösterilir. Ton başına dolar olarak yazılan ülkeye özel EMY elle istenir.
+- İGV'de “%0 olarak uygulanır” diye yazılan ülke dipnotları da okunur (19.05, 21.02 gibi).
+
 ## 26.12.2026: 2025'in vergi oranları
 
 - 1 Şubat – 31 Aralık 2025 tarihli işlemlerde GV, İGV, EMY, ÖTV ve KDV kendiliğinden dolar; ülke sütunları da o günün oranlarıyla gelir. Kaynak: Ticaret Bakanlığının 2025 Excel'leri (9391 ve 9392 sayılı kararlar), yıl içindeki sekiz karar ve GİB'in 2025 listeleri.

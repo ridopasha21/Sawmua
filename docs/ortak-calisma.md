@@ -343,6 +343,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Denetlenecek kararlar: 9391 ve 9392 (31.12.2024/32769 3. mükerrer), 9771 (01.05), 9794 (06.05), 10021 (yalnız V sayılı liste), 10130 ve 10131 (30.07), 10260 (27.08), 10435 ve 10436 (22.09), 10660 (29.11.2025).
 - `donemUyarilari` (`modules/gumruk-tablosu.js`) tabloda oranı olmayan ek mali yükümlülükleri döner; Vergi Masası EMY'yi eksik sayar, Araştırma ve KEMT açıklamayı gösterir.
 - `guncelListe` (`modules/liste-donemi.js`): yalnız güncel hâli tutulan listeler eski yılda “var” ya da “yok” demez.
+- `ulkeDipnotu` (`modules/mense.js`): ülkeye özgü GV, EMY ve İGV dipnotları iki yılda da uygulanır. Dipnottaki GV ve EMY toplamı ülkenin sütunuyla karşılaştırılır, düşük olan seçilir; “DÜ sütunundaki vergiler” diyen dipnot sütunun yerine geçer. Tanınmayan kalıpta oran elle istenir.
 - `kemt/app.js`: 2025 tarihinde EMY uyarısı hesap notuna eklenir. Hesap, form ve çıktı değişmedi.
 
 ### 26.12.2026 · Claude · KEMT GTİP listesinde başlığa tıklama

@@ -1,6 +1,6 @@
 import { renderExciseGuide, renderGeneralVatChoice } from '../modules/otv-guide-controls.js';
 import { validDate } from '../hesaplama.js';
-import { kulturUygulanmaz } from '../modules/kultur-kesintisi.js?v=kemt-kultur';
+import { kulturDayanagi, kulturUygulanmaz } from '../modules/kultur-kesintisi.js?v=kemt-kultur';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { GECEN_YIL, gecenYilKaydi, gecenYilOku, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
@@ -806,7 +806,7 @@ function otomatikAlanlar(code,date,matches,importing){
   const yaz=(n,v,baslik)=>{const f=form.elements[n];f.value=v;f.dataset.otomatik='true';f.title=baslik;};
   const not=[];
   if(bos('culture')&&kulturUygulanmaz(d,date)){
-    yaz('culture-amount','0','2187 ve 10701 sayılı kararlar · Bu GTİP ek listenin kapsamında değil');
+    yaz('culture-amount','0',kulturDayanagi(date)+' ek listesi · Bu GTİP kapsamda değil');
     not.push('Kültür kesintisi: bu GTİP ek liste kapsamında değil, 0 yazıldı.');
   }
   const gv=matches.find(r=>r.kind==='GV');

@@ -57,6 +57,9 @@ const ici = (date, start, { KONTROL }) => typeof date === 'string' && date >= st
 const otvBaslangic = (d, ad, { KAYNAKLAR, GEC }) => ad ? KAYNAKLAR[ad].baslangic
   : GEC.includes(d.slice(0, 2)) ? KAYNAKLAR.otv1.baslangic : KAYNAKLAR.otv4.baslangic;
 
+// Liste yıl içinde yenilendiyse (`sonraki`) o tarihteki belge gösterilir.
+const listeKaynagi = (k, date) => k.sonraki && date >= k.sonraki.baslangic ? k.sonraki : k;
+
 // Otomatik doldurulabilen kayıt (yalnız 'oran' ve ÖTV 'yok' durumları). Diğer durumlar için null.
 export function reviewedImportRate(kind, code, date) {
   const d = digitsOf(code), L = liste(date), { KAYNAKLAR } = L;
@@ -71,7 +74,7 @@ export function reviewedImportRate(kind, code, date) {
   if (!o || !['oran', 'yok'].includes(o.durum)) return null;
   const start = otvBaslangic(d, o.durum === 'yok' && !o.liste ? null : o.liste, L);
   if (!ici(date, start, L)) return null;
-  const kaynak = o.liste ? KAYNAKLAR[o.liste] : KAYNAKLAR.otv4;
+  const kaynak = listeKaynagi(KAYNAKLAR[o.liste || 'otv4'], date);
   if (o.durum === 'yok') return { kind, gtip: code, method: 'nispi', percent: '0', notApplicable: true, source: o.liste ? kaynak.url : OTV_LISTELERI,
     authority: '4760 sayılı Kanun · ' + o.dayanak, ...pencere(start, L) };
   return { kind, gtip: code, method: 'nispi', percent: o.oran, source: kaynak.url, authority: '4760 sayılı Kanun · ' + o.dayanak, ...pencere(start, L) };
@@ -81,8 +84,8 @@ export function reviewedImportRate(kind, code, date) {
 export function exciseGuidance(code, date) {
   const d = digitsOf(code), o = otvKarari(d, date), L = liste(date), { KAYNAKLAR } = L;
   if (!o || !['secim', 'ozel'].includes(o.durum)) return null;
-  const kaynak = KAYNAKLAR[o.liste] ?? KAYNAKLAR.otv4;
-  if (!ici(date, kaynak.baslangic, L)) return null;
+  const ilk = KAYNAKLAR[o.liste] ?? KAYNAKLAR.otv4, kaynak = listeKaynagi(ilk, date);
+  if (!ici(date, ilk.baslangic, L)) return null;
   const base = { source: kaynak.url, authority: 'GİB · ÖTV ' + o.dayanak };
   if (o.durum === 'ozel') return { ...base, message: o.not };
   return { ...base, message: o.not + ' GTİP tek başına yeterli değil; eşyanın niteliğine göre seç.',
