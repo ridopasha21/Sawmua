@@ -1,10 +1,10 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Ana sayfa herkese sesleniyor
+## 26.12.2026: Menşe Rehberi'nde “TEV Doğar mı?”
 
-- Ana sayfanın başında “Ne yapmak istiyorsun?” var: siparişi gelen, yolculuktan dönen, ithalat ya da ihracat yapacak, kodundan emin olmayan ve muayene yapan kişi tek dokunuşla kendi bölümüne gider. Bölümlerin yeri ve memur araçları değişmedi.
-- Ortak alt yazı “Gümrük çalışma paneli” oldu; ana sayfanın altında sitenin bir kurum sitesi olmadığı ve sonuçların genel bilgi olduğu açıkça yazıyor.
-- Vergi, önlem ve hesap değişmedi.
+- Dahilde işlemede vergisi ödenmeden gelen girdiyle üretilen eşya ihraç edilirken telafi edici vergi (TEV) doğar mı; varış ülkesi, belge, ürünün faslı ve girdinin menşei seçilince dayanağıyla görünür. Bütün anlaşma ülkeleri tek tabloda.
+- Sonuçlar anlaşmaların menşe yönetmeliklerinden, GK m.194'ten, DİR Tebliği m.33'ten ve Ticaret Bakanlığının 27.3.2026 tarihli yazısından çıkarıldı. Resmî dayanağı yetmeyen ülke, belge ve tarihte kesin sonuç yerine “Doğrulanmadı” yazar; tarih girilmeden sonuç verilmez. Yükümlülüğün hiç doğmaması ile ödenecek tutarın 0 çıkması ayrı sonuçtur; kümülasyon işlem tarihine göre değerlendirilir.
+- Muayene Kontrol'deki TEV hesabı ile bu sekme birbirine bağlandı. Tutar hesabı değişmedi.
 
 ## 26.12.2026: Kullanılmış eşya satırı yalnız ilgili kodlarda
 

@@ -1,6 +1,6 @@
 // Menşe: anlaşma ortakları, belgeleri, süreleri ve Türkiye PEM Matrisi.
 // Kaynaklar: her anlaşmanın menşe yönetmeliği (sitenin Mevzuat kitaplığındaki resmî metin), ticaret.gov.tr serbest ticaret anlaşmaları
-// sayfası ve 20.5.2026 tarihli Türkiye PEM Matrisi. Kontrol günü KONTROL. Matris yenilenince yalnız SATIRLAR ile MATRIS_TARIHI değişir.
+// sayfası ve 20.5.2026 tarihli Türkiye PEM Matrisi. Kontrol günü KONTROL. Matris yenilenince SATIRLAR ile MATRIS_TARIHI değişir; eski harf MATRIS_DEGISIM'e değişim günüyle yazılır.
 
 export const KONTROL = '2026-12-24';
 export const MATRIS_TARIHI = '2026-05-20';
@@ -49,7 +49,7 @@ export const ANLASMALAR = [
   { id: 'iran', ad: 'İran', ulkeler: ['İran'], tur: 'TTA', duz: 'iran', belgeler: ['iran'], ay: 6, gecerlilik: 'iran:m.26', kumul: 'İkili', kumulRef: 'iran:m.6', azami: 60, azamiRef: 'iran:m.8', tasima: 'Doğrudan nakliyat', tasimaRef: 'iran:m.14', not: 'Yalnız anlaşma listesindeki eşya için indirim vardır.' },
   { id: 'pakistan', ad: 'Pakistan', ulkeler: ['Pakistan'], tur: 'TTA', duz: 'pakistan', belgeler: ['turpak'], ay: 12, gecerlilik: 'pakistan:m.23', kumul: 'İkili', kumulRef: 'pakistan:m.6', tolerans: 10, toleransRef: 'pakistan:m.8', tasima: 'Doğrudan nakliyat', tasimaRef: 'pakistan:m.15', sonradanRef: 'pakistan:m.37', cevapAy: 12, not: 'Yalnız anlaşma listesindeki eşya için indirim vardır.' },
   { id: 'ozbekistan', ad: 'Özbekistan', ulkeler: ['Özbekistan'], tur: 'TTA', duz: 'ozbekistan', belgeler: ['eur1'], ay: 12, gecerlilik: 'ozbekistan:m.22', kumul: 'İkili', kumulRef: 'ozbekistan:m.6', azami: 40, azamiRef: 'ozbekistan:m.8', azamiNot: '8413.70, 8502.13 ve 9406.90 alt pozisyonlarında sınır %20’dir.', tasima: 'Doğrudan nakliyat', tasimaRef: 'ozbekistan:m.14', sonradanRef: 'ozbekistan:m.34', cevapAy: 9, not: 'Yalnız anlaşma listesindeki eşya için indirim vardır.' },
-  { id: 'maldivler', ad: 'Maldivler', ulkeler: ['Maldivler'], tur: 'TTA', duz: 'maldivler', belgeler: ['eur1'], ay: 12, gecerlilik: 'maldivler:m.23', kumul: 'İkili', kumulRef: 'maldivler:m.10', tolerans: 15, toleransTarim: 'agirlik', toleransRef: 'maldivler:m.8', tasima: 'Değişmezlik ilkesi', tasimaRef: 'maldivler:m.15', sonradanRef: 'maldivler:m.35', cevapAy: 12, not: 'Menşe Yönetmeliği 24.8.2026’da yayımlandı. Bakanlığın anlaşma sayfasında 24.12.2026’da hâlâ “onay sürecinde” yazıyordu; indirimin uygulanıp uygulanmadığını tarife satırından doğrula.' },
+  { id: 'maldivler', ad: 'Maldivler', ulkeler: ['Maldivler'], tur: 'TTA', duz: 'maldivler', belgeler: ['eur1'], ay: 12, gecerlilik: 'maldivler:m.23', kumul: 'İkili', kumulRef: 'maldivler:m.10', tolerans: 15, toleransTarim: 'agirlik', toleransRef: 'maldivler:m.8', tasima: 'Değişmezlik ilkesi', tasimaRef: 'maldivler:m.15', sonradanRef: 'maldivler:m.35', cevapAy: 12, not: 'Menşe Yönetmeliği 24.8.2026’da yayımlandı, 1.8.2026’dan geçerli. Türkiye’ye tercihli ithalat 11563 ve 11564 sayılı kararlarla (Resmî Gazete 31.7.2026 / 33326) 1.8.2026’da başladı; ürünün indirimini tarife satırından doğrula.' },
   { id: 'd8', ad: 'D-8', ulkeler: ['D-8 üyesi ülkeler'], tur: 'Çok taraflı', duz: 'd8', belgeler: ['d8'], ay: 6, gecerlilik: 'd8:m.26', kumul: 'Üyeler arasında; taraf ülke içeriği en az %40', kumulRef: 'd8:m.8', azami: 60, azamiRef: 'd8:m.7', tasima: 'Doğrudan sevkiyat', tasimaRef: 'd8:m.14', not: 'Kendi içeriği fabrika çıkış fiyatının en az %40’ı olmalıdır; bu, yabancı girdi en çok %60 demektir.' },
   { id: 'tps', ad: 'TPS-OIC (İİT)', ulkeler: ['TPS-OIC tarafı ülkeler'], tur: 'Çok taraflı', duz: 'tps', belgeler: ['tps'], ay: 6, gecerlilik: 'tps:m.25', kumul: 'Taraf ülkeler arasında; koşullar m.8’de', kumulRef: 'tps:m.8', azami: 60, azamiRef: 'tps:m.7', azamiNot: 'En az gelişmiş ülkelere, Yönetmelik uygulanmaya başladıktan sonraki beş yıl için %70 tanınır.', tasima: 'Doğrudan nakliyat', tasimaRef: 'tps:m.14' },
   { id: 'gts', ad: 'GTS ülkesi (tek taraflı)', ulkeler: ['Genelleştirilmiş Tercihler Sistemi ülkeleri'], tur: 'Tek taraflı', duz: 'gts', belgeler: ['gtsbeyan'], ay: 12, gecerlilik: 'gts:m.4', beyanRef: 'gts:m.5', esik: '6.000 Avro', kumul: 'İkili, bölgesel; AB, İsviçre ve Norveç’le', kumulRef: 'gts:m.4', sonradanRef: 'gts:m.13', cevapAy: 6, yalnizIthalat: true,
@@ -68,6 +68,33 @@ const SATIRLAR = {
   MA: 'TCCC.C-.CT........', PS: 'TCCC...-.R........', TN: 'RRRR.CC.-C........', TR: 'RRRRRBTRC-RRRRRRRR', AL: 'RRRR.....R-RRRRRR.', BA: 'RRRR.....RR-RRRRR.',
   KO: 'R........RRR-RRRR.', ME: 'RRRR.....RRRR-RRR.', MK: 'RRRR.....RRRRR-RR.', RS: 'RRRR.C...RRRRRR-R.', MD: 'RRRR.....RRRRRRR-.', GE: 'RRRR.....R.......-',
 };
-export const matrisHarf = (a, b) => { const j = MATRIS_ULKE.findIndex(([k]) => k === b); const h = SATIRLAR[a]?.[j]; return !h || h === '.' ? null : h; };
+/**
+ * İşlem tarihine göre matris. Bakanlığın 1.1.2026 (31.12.2025), 24.2.2026, 6.3.2026 ve 20.5.2026 tabloları karşılaştırıldı; aralarında değişen ikililer bunlardır:
+ * [ülke, ülke, yeni kuralın uygulanmaya başladığı gün, o günden önceki harf]. Gün, Tablo II’den; Arnavutluk’ta Bakanlığın 20.5.2026 duyurusundan
+ * (Tablo II oraya geriye dönük geçerlilik günü olan 1.1.2025’i yazar, uygulama 5.5.2026’da başladı).
+ * MATRIS_ILK’ten önceki işlem için tablo kaydı yoktur; sonuç “doğrulanmadı” olur.
+ */
+export const MATRIS_ILK = '2026-01-01';
+export const MATRIS_DEGISIM = [['TR', 'RS', '2026-02-13', 'C'], ['TR', 'MD', '2026-02-20', 'C'], ['TR', 'EG', '2026-02-26', 'C'], ['TN', 'CH', '2026-03-01', 'C'], ['TN', 'IS', '2026-03-01', 'C'], ['TN', 'NO', '2026-03-01', 'C'], ['TR', 'AL', '2026-05-05', 'C']];
+/**
+ * Bakanlık tablosunun tek başına kesin sonuç vermediği hücreler. diger: öbür resmî tablodaki harf; sonuç iki harfte farklı çıkıyorsa “doğrulanmadı” yazılır.
+ * Türkiye için Bakanlığın duyurduğu tablo esastır (PEM m.10/13); AB ve EFTA tablosu bir hücrenin eskidiğini gösterir, Türkiye için sonucu tek başına belirlemez.
+ * bas dahil, bit hariç. Bakanlık yeni tablo yayımlayınca SATIRLAR ile birlikte bu liste de yenilenir.
+ */
+const YENI = (ad, gun, eski) => `${ad} arasında Bakanlığın 20.5.2026 tarihli tablosu ${eski}; Avrupa Komisyonunun 2026 duyuruları ve EFTA’nın 1.10.2026 tablosu ise ${gun} gününden beri yeni kuralı gösteriyor. Bakanlık tablosu yenilenmediği için Türkiye’deki uygulama teyit edilemedi.`;
+export const MATRIS_BELIRSIZ = [
+  { cift: ['EG', 'RS'], bit: '2026-02-24', diger: null, not: 'O gün geçerli matrisin iki tablosu Mısır ile Sırbistan için farklı: ilk tablo boş, ikinci tablo eski kuralın 1.9.2025’te başladığını yazıyor. AB Resmî Gazetesi’ndeki tablo da (C/2025/6212) aynı günü gösterir, ama Türkiye için tek başına yeterli sayılmadı.' },
+  { cift: ['FO', 'CH'], bas: '2026-06-01', diger: 'R', not: YENI('Faroe Adaları ile İsviçre ve Lihtenştayn', '1.6.2026', 'eski kuralı yazıyor') },
+  { cift: ['KO', 'NO'], bas: '2026-09-01', diger: 'R', not: YENI('Kosova ile Norveç', '1.9.2026', 'kural göstermiyor') },
+  { cift: ['KO', 'IS'], bas: '2026-09-01', diger: 'R', not: YENI('Kosova ile İzlanda', '1.9.2026', 'kural göstermiyor') },
+  { cift: ['KO', 'CH'], bas: '2026-10-01', diger: 'R', not: YENI('Kosova ile İsviçre ve Lihtenştayn', '1.10.2026', 'kural göstermiyor') },
+];
+/** Hücrenin belirsizlik kaydı; tarih verilmezse bugünkü durum (bit’i olmayan kayıtlar). */
+export const matrisBelirsiz = (a, b, tarih = null) => MATRIS_BELIRSIZ.find(({ cift, bas, bit }) => cift.includes(a) && cift.includes(b) && a !== b && (tarih ? (!bas || tarih >= bas) && (!bit || tarih < bit) : !bit)) ?? null;
+/** tarih verilmezse son matris okunur. */
+export const matrisHarf = (a, b, tarih = null) => { const e = tarih && MATRIS_DEGISIM.find(([x, y, gun]) => ((x === a && y === b) || (x === b && y === a)) && tarih < gun); if (e) return e[3]; const j = MATRIS_ULKE.findIndex(([k]) => k === b); const h = SATIRLAR[a]?.[j]; return !h || h === '.' ? null : h; };
 /** İki ülke arasında uygulanan kural takımları: ['2012'], ['2023'], ikisi ya da []. */
-export const matrisKural = (a, b) => ({ C: ['2012'], R: ['2023'], T: ['2023'], B: ['2012', '2023'] })[matrisHarf(a, b)] ?? [];
+const TAKIM = { C: ['2012'], R: ['2023'], T: ['2023'], B: ['2012', '2023'] };
+export const matrisKural = (a, b, tarih = null) => TAKIM[matrisHarf(a, b, tarih)] ?? [];
+/** Belirsiz hücrede öbür resmî tablonun kuralı; hücre belirsiz değilse matrisin kendisi. */
+export const digerKural = (a, b, tarih = null) => { const x = matrisBelirsiz(a, b, tarih); return x ? TAKIM[x.diger] ?? [] : matrisKural(a, b, tarih); };
