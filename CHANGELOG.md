@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Tarife izahnamesi tamamlandı (Fasıl 28–40)
+
+- Son on üç fasıl eklendi: kimya, ilaç, gübre, boya, kozmetik, sabun, plastik ve kauçuk (28–40). GTİP kartı artık izahnamedeki bütün fasılların (1–97) açıklamasını gösteriyor. Kaynak aynı tebliğin eki, yöntem aynı.
+- Kimyasal formüller alt simgeyle yazıldı (H₂SO₄ gibi). Formül çizimlerinin, Fasıl 29’daki steroid tablosunun ve faslın sonundaki madde listelerinin yerinde not vardır; bunlar için asıl sayfaya bakılır.
+- 98 ve 99. fasıllar izahnamede bulunmaz; kart bunu açıkça yazar.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Tarife izahnamesi Fasıl 1–27 ve 41–63’te
 
 - GTİP kartındaki izahname açıklamaları elli fasılda daha görünür: tarım ve gıda ürünleri, mineraller, yakıtlar (1–27); deri, ağaç, kağıt, tekstil ve giyim (41–63). Kaynak aynı tebliğin eki, yöntem aynı. Geriye yalnız 28–40 (kimya, plastik, kauçuk) kaldı.
