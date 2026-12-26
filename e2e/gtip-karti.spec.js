@@ -17,6 +17,32 @@ test('GTİP kartı: vergiler, komşu kod, takip listesi ve arama', async ({ page
   await expect(page.locator('#vergiler')).toContainText('Seçim gerekir');
 });
 
+test('Takip listem: önlem ve vergi değişikliği, cetvelden çıkan kod, “Gördüm”', async ({ page }) => {
+  await page.goto('/kart/?gtip=700529250000');
+  await page.getByRole('button', { name: 'Takibe al' }).click();
+  const liste = page.locator('#takip-liste');
+  await expect(liste).toContainText('Önlemler: Gözetim, Damping');
+  await expect(page.locator('#takip-sayi')).toBeHidden();
+  // Kayıt eski bir güne çevrilir: damping yoktu, KDV başkaydı; ayrıca bölünmüş bir kod izleniyor.
+  await page.evaluate(() => {
+    const t = JSON.parse(localStorage.getItem('sawmua-takip-v1'));
+    t['700529250000'].onlem.damping = []; t['700529250000'].son.KDV = '%18';
+    t['285000200000'] = { eklendi: '2026-01-05', son: {} };
+    localStorage.setItem('sawmua-takip-v1', JSON.stringify(t));
+  });
+  await page.goto('/kart/');
+  await expect(page.locator('#takip-sayi')).toHaveText('2');
+  await expect(liste).toContainText('KDV: %18 → %20');
+  await expect(liste).toContainText('Damping ve telafi edici vergi: eklendi: Cam- Renksiz Düzcam');
+  await expect(liste).toContainText('2850.00.20.00.11');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await liste.getByRole('button', { name: 'Gördüm' }).click();
+  await expect(page.locator('#takip-sayi')).toHaveText('1');
+  await liste.getByRole('button', { name: 'Takipten çıkar' }).click();
+  await expect(page.locator('#takip-sayi')).toBeHidden();
+  await expect(liste.locator('li')).toHaveCount(1);
+});
+
 test('GTİP kartı: tarife izahnamesi kodla değişir, izahnamede olmayan fasılda bunu yazar', async ({ page }) => {
   await page.goto('/kart/?gtip=640399930000');
   const izahname = page.locator('#izahname');
