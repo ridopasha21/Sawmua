@@ -110,6 +110,7 @@
 #izahname .kaynak{font-size:.86rem;color:var(--muted);max-width:72ch}
 .izahname-metin .girinti-1{margin-left:1.4rem}
 .izahname-metin .girinti-2{margin-left:2.8rem}
+.izahname-metin :is(.girinti-3,.girinti-4,.girinti-5,.girinti-6){margin-left:3.9rem}
 .baglantilar{margin:0;padding-left:1.1rem;line-height:1.9}
 .takip{margin-top:30px;padding-top:4px;border-top:1px solid var(--line)}
 .takip-liste{list-style:none;margin:0;padding:0}

@@ -1,10 +1,10 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Araştırma kartı eski yılın kodunu tarihine göre açar
+## 26.12.2026: Tarife izahnamesi Fasıl 65–83’te
 
-- Güncel cetvelde olmayan bir kod, vergiye esas tarihin döneminde varsa kart artık kapanmıyor: tanım o yılın tarife ağacından, vergi ve önlemler o tarihten geliyor. Kartın üstünde kodun hangi yılın cetvelinden gösterildiği yazıyor. Ağaçta tanım yoksa uydurulmuyor, “tanımı arşivde bulunamadı” yazıyor.
-- Kart kapalıyken tarih değişince istenen kod yeniden aranıyor.
-- Test: `e2e/kart-eski-donem.spec.js`.
+- GTİP kartındaki izahname açıklamaları 64’ten sonra 65–83 arası on sekiz fasılda da görünür (77 saklı): şapka, şemsiye, taş, seramik, cam, kıymetli taş ve metaller, demir-çelik, öbür adi metaller, el aletleri. Kaynak aynı tebliğin eki (s. 1423–1754).
+- Sayfalar iki ayrı okumayla yazıya çevrildi, ayrıldıkları kelimelere asıl sayfanın resminden bakıldı. Asıl metindeki resimlerin yerinde not vardır; 71.03’teki taş listesi iki sütun yerine satır satır yazıldı. Tali fasıl açıklamaları faslın genel açıklamalarında durur.
+- Vergi, önlem ve hesap değişmedi.
 
 ## 26.12.2026: GTİP kartında tarife izahnamesi (deneme: Fasıl 64)
 

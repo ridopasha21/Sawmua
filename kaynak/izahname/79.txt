@@ -1,0 +1,68 @@
+@1691
+# genel
+Bu Fasıl çinko ve çinko alaşımlarını ve bunlardan mamul bazı eşyayı kapsar.
+Çinko esas itibariyle sülfürlü maden cevherlerinden (çinko blend veya tabii çinko sülfür) elde edilir. Bununla beraber, karbonatlı ve silikatlı maden cevherlerinden (hemimorfit, simitsonit, vb.) de elde olunabilmektedir (26.08 pozisyonunun Açıklama Notuna bakınız).
+**Her** iki halde de cevherler önce konsantre edilir (zenginleştirilir) ve sonra fırınlanarak veya kalsine edilerek çinko oksit (sülfürlü ve karbonatlı maden cevherleri kullanıldığında) veya susuz çinko silikat (silikatlı maden cevherleri kullanıldığında) haline getirilir. Daha sonra bu oksit ve silikatlardan termik indirgeme yöntemiyle (silikatlı cevherlerin kullanıldığı durumlar hariç) veya elektrolizle çinko elde edilir.
+(I) **Termik indirgeme.** Bu işlem, çinko oksit veya silikatın kok ile birlikte imbikli potalarda (kapalı damıtma kabında) ısıtılması suretiyle yapılır. Isı derecesi çinkoyu buhar haline getirmeyi sağlayacak derecede olur ve meydana gelen çinko buharı kondansöre geçerek önemli bir kısmı ham çinko metali "spelter" olarak toplanır. Saf olmayan bu çinko ya doğrudan galvanizleme işlerinde kullanılır veya çeşitli yöntemlerle arıtma işlemine tabi tutulabilir.
+>Saf halde olmayan çinkonun bir kısmı damıtma kabı içindeki çıkıntılarda ince toz (mavi toz veya çinko tozu olarak bilinir) halinde birikmektedir.
+>Bu işlemin daha modernize edilmiş şekli, çinko oksitin sürekli bir şekilde indirgenmesi ve damıtma kabında damıtılması esasına dayanmakta ve bu şekilde basınçlı döküm işine elverişli alaşımlar imalinde kullanılan çok saf çinko elde edilmektedir.
+(II) **Elektroliz.** Bu yöntemde, çinko oksit seyreltilmiş sülfürük asit içinde çözdürülür. Bu şekilde elde edilen çinko sülfat çözeltisi, içinde bulunan saflığı bozan maddeleri (kadmiyum, demir, bakır, vb.) giderildikten sonra elektroliz işlemine tabi tutulur ve böylece çok saf bir çinko elde edilir.
+@1692
+Çinko, çinko döküntü ve hurdalarının tekrar eritilmesi yoluyla da elde edilmektedir.
+Çinko, mavimtrak beyaz renkte bir metal olup, uygun ısıda haddelenmeye, çekilmeye, döküm veya diğer şekilde işlenmeye elverişlidir. Hava etkisinden ileri gelen korozyona karşı dayanıklı olduğundan inşaatta (örneğin; çatı kaplamalarında, vb.) ve diğer metallerin özellikle demir ve çeliğin üzerinde koruyucu bir tabaka kaplamada (daldırma suretiyle sıcak galvanizleme, elektrolitik galvanizleme, şerardizasyon, püskürtme veya boyama yöntemlerinden biriyle) kullanılmaktadır.
+Çinko, alaşımların imalinde de kullanılır. Bu alaşımların çoğunun ve örneğin pirinç alaşımının yapısında üstün madde olarak diğer metaller bulunmaktadır, fakat aşağıdakiler XV. Bölümün 5 nolu Not hükümleri gereğince bu Fasılda yer alan **başlıca çinko alaşımlarıdır:**
+(1) Çinko-alüminyum alaşımları. Bu alaşımlar genellikle bakır veya magnezyumu içermekte olup, basınçlı döküm işlerinde ve özellikle otomobil aksamı (karbüratör gövdeleri, radyatör kafesleri, kumanda kabloları vb.), bisiklet aksamı (pedallar, dinamo iskeleti, vb.), radyo ve buzdolabı aksamı, vb. imalinde kullanılır. Aynı metallerin alaşımları, alelâde çinko levhalardan daha dayanıklı levhalar, pres aletleri imalinde ve aynı zamanda boru ve kazanların korozyondan korunması için katodik koruma anotları (galvanik anot) olarak kullanılırlar.
+(2) Çinko-bakır alaşımları (metal düğme alaşımları). Bu tür alaşımlar, döküm ve pres işi, düğmeler, vb. imalinde kullanılır. Çinko ile çinko alaşımları arasındaki farklara ilişkin olarak altpozisyon Notları 1(a) ve 1(b)’ye bakınız.
+Bu Fasıl aşağıda yazılı olanları kapsamaktadır:
+(A) Ham ve işlenmemiş çinko ile çinko döküntü ve hurdaları (79.01 ve 79.02 pozisyonları).
+(B) Çinko tozu ve çinkodan ince pullar (79.03 pozisyonu).
+(C) 79.01 Pozisyonunda yer alan işlenmemiş çinkodan haddeleme, çekme veya kalıptan çekme işlemleriyle elde edilen ürünler (79.04 ve 79.05 pozisyonları).
+(D) Çinkodan ince ve kalın borular ve bağlantı parçaları (79.07 pozisyonu) ve 79.07 pozisyonunda yer alan çinkodan diğer eşya (79.07 pozisyonu, **82** veya **83.Fasıllara** dahil olan ve tarifenin diğer Fasıllarında daha belirli bir şekilde yer almış bulunanlar ile XV. Bölümün 1 nolu Notu kapsamına girenler haricinde kalan çinkodan mamul tüm diğer eşyayı içine alan bir pozisyondur). Çinkodan mamul eşya ile ürünler, metal niteliklerinin veya görünüşlerinin iyileştirilmesi bakımından çeşitli işlemlere tabi tutulabilmektedir. Bu işlemler, genellikle 72, Fasılın Genel Açıklama Notunun sonunda belirtilen işlemler olup, eşyanın tarifedeki yerinin tayinine etki etmemektedir.
+@1693
+**Karma eşyanın** tarifedeki yerinin belirlenmesine ilişkin esaslar, XV. Bölümün Genel Açıklama Notlarında belirtilmiştir.
+# 7901
+Bu pozisyon, spelter denilen saf olmayan çinkodan (yukarıda bahsedilen Genel Açıklama Notlarına bakınız.) saf çinkoya çeşitli saflık derecelerindeki ve blok, levha, külçe, çubuk, kalın dilim veya benzeri şekillerde ya da pellet şeklinde bulunan **ham çinkoyu** içine alır. Bu pozisyonda yer alan ürünler normal olarak galvanizleme işlemlerinde (sıcak daldırma veya elektrodepozisyon yöntemleriyle) alaşımlar imalinde; haddeleme, çekme ekstrüzyon veya döküm suretiyle mamul eşya elde edilmesinde kullanılmaya mahsus ürünlerdir.
+Çinkodan ince tozlar, tozlar ve pullar bu pozisyon haricindedir (79.03 pozisyonu).
+# 7902
+Döküntü ve hurdalar hakkındaki 72.04 Pozisyonunun Açıklama Notu hükümleri, gerekli değişiklikler yapılarak, bu pozisyon için de uygulanır.
+Aşağıdakiler bu pozisyon **haricindedir:**
+(a) Çinko imalinden veya galvanizleme işleminden vb. meydana gelen küller ve diğer artıklar (elektrolitik galvanizasyon sonucunda meydana gelen çamurlar ile sıcak daldırma teknelerinin dibinde meydana gelen metalik artıklar gibi) (**26.20 pozisyonu**).
+(b) Çinko döküntü ve hurdalarının yeniden eritilmesiyle elde edilen külçeler ile benzeri işlenmemiş döküm formları (**79.01 pozisyonu**).
+@1694
+# 7903
+Bu pozisyon aşağıda yazılı olanları kapsamaktadır:
+(1) **Çinkodan ince tozlar. Bu** Faslın 1 (c) nolu altpozisyon notunda tarif edilen çinkodan İnce tozlar, çinko buharının yoğunlaştırılması suretiyle elde edilmektedir. Çinko buharı ise çinko esaslı maddelerin kaynatılmasıyla veya çinko cevherinin indirgenmesi işlemi sırasında elde edilmektedir. Bu ürünler "çinko kurumu", "çinko oksit kurumu" veya "filtre artığı çinko kurumu" diye bilinen ve **26.20 pozisyonunda** yer alan çinko tozları ile karıştırılmamalıdır.
+(2) XV. Bölümün 8 (b) notunda tarif edilen **çinko tozları** ve **çinko pulları.** 74.06 pozisyonunun Açıklama Notu hükümleri, gerekli değişiklikler yapılarak, bu pozisyon için de geçerlidir.
+Çinkodan ince tozlar, tozlar ve pullar özellikle semantasyon (şerardizasyon), yöntemiyle diğer metallerin üzerine kaplama yapılmasında, metalik boyaların imalinde, kimyasal indirgeyici olarak, vb. kullanılır.
+Aşağıda yazılı olanlar da bu pozisyon **haricindedir:**
+(a) Müstahzar boyayıcı maddeler, boyalar ve benzerleri şeklinde hazırlanmış (örneğin; diğer boyayıcı maddelerle birlikte hazırlanmış veya birleştirici bir madde ya da çözelti içinde süspansiyon, dispersiyon veya pat haline getirilmiş) çinko tozu ve çinkodan ince tozlar ile pullar (Fasıl 32).
+(b) Çinkodan pelletler (**79.01 pozisyonu**).
+# 7904
+XV. Bölüm, 9(a), 9(b) ve 9(c) notlarında tanımlanan bu ürünler, bakırdan yapılmış benzeri ürünlere karşılık gelmektedir. 74.07 ve 74.08 pozisyonlarının Açıklama Notlarındaki hükümler, gerekli değişiklikler yapılarak, bu pozisyon için de uygulanır.
+Çinkodan çubuk ve profiller, çoğunlukla 79.07 pozisyonunda yer alan şekil verilmiş inşaat aksamı imalinde ve çinkodan teller ise, özellikle asetilen şalümosu ile püskürtmek suretiyle çinko kaplamada ilk madde olarak kullanılır.
+Çinko esaslı alaşımlardan genellikle çekme yöntemiyle elde edilen kaynak çubukları (çeşitli boylarda kesilmiş olsun olmasın) da, üzerleri eritici bir madde ile kaplanmış olmamak **şartıyla,** bu pozisyonda yer alır. Bunların üzerleri eritici bir madde ile kaplanmış bulunanları bu pozisyon **haricindedir (83.11 pozisyonu).**
+@1695
+Haddeleme, çekme veya biçim verilmiş eşya halinde tekrar döküm işine mahsus döküm çubukları da bu pozisyon **haricindedir (79.01 pozisyonu).**
+# 7905
+Bu pozisyon, XV. Bölüm 9 (d) Notunda tanımlanmış bulunan **saclar, levhalar, yapraklar ve şeritleri** içine alır. Bu ürünler, 74.09 ve 74.10 pozisyonlarının Açıklama Notlarında tarif edilen bakırdan ürünlere karşılık gelmektedir.
+Çinko sac ve levhalar çatıların kaplanmasında, kuru pillere ait zarfların imalinde, fotogravür ve litoğrafya levhaları ile diğer baskı levhaları olarak, vb. kullanılmaktadır.
+Aşağıda yazılı olanlar bu pozisyona **dahil değildir:**
+(a) Metal depluvayye (**79.07 pozisyonu**).
+(b) **84.42 pozisyonunda** yer alan hazırlanmış klişe levhaları, vb.
+(**79.06**)
+# 7907
+Bu pozisyon, bu Faslın daha önceki pozisyonları veya XV. Bölümün 1 nolu Notu kapsamına giren ya da **82inci** veya **83üncü Fasıla** dahil olan veya tarifenin başka bir yerinde daha belirli bir şekilde yer almış bulunanlar **hariç,** çinkodan mamul bilumum eşyayı içine alır.
+Bu pozisyon, diğerleri meyanında, aşağıdakileri içine alır:
+(1) Mekanik veya termik tertibatla donatılmış **olmayan** depolar, küvler, bidonlar ve benzeri kaplar.
+(2) Eczacılık ürünleri vb. nin ambalajında kullanılan tüp şeklinde kaplar.
+(3) Çinko telden mensucat, örgüler ve kafeslikler ve metal depluvayye.
+(4) Çinkodan çiviler, somunlar, cıvatalar, vidalar ile 73.17 ve 73.18 pozisyonlarının Açıklama Notlarında tarif edilen türden diğer eşya.
+(5) Ev işlerinde ve dahili sıhhi tesisat malzemesi olarak kullanılan türden eşya, yani asma yemek dolapları, kovalar, gerderler, eviyeler, banyo küvetleri, süzgeçli kovalar, duşlar, leğenler ve güğümler (bununla beraber, bu tür eşyanın çoğu galvanizli demir veya çelikten imal olunmakta ve dolayısıyla bu pozisyon **haricinde kalmaktadır (73.23 ve 73.24 pozisyonları)).**
+(6) Ağaçlar, bitkiler, vb. için çinko "etiketler". Bunların üzerinde harf, rakam, vb. **bulunmamakta** veya yalnızca daha sonra eklenecek esas bilgi için arızi olan özellikler taşımaktadır. Esaslı bütün bilgi ile donatılmış olan "etiketler" **83.10 pozisyonunda** yer alır.
+(7) Ambalaj vs.nin işaretlenmesinde kullanılan delikli markalar.
+(8) Kiremitleri tutturmaya mahsus çengeller ve 73.25 ve 73.26 pozisyonlarının Açıklama Notlarında belirtilen demir veya çelikten mamul eşyaya karşı gelen çeşitli diğer ürünler.
+@1696
+(9) Elektro kaplama anotları (75.08 pozisyonu Açıklama Notunun (A) bendine bakınız).
+(10) Boruları, gemi sarnıçlarını, vb. korozyona karşı korumak için kullanılan katodik koruma anotları (kurban anotlar).
+(11) Oluklar, çatı mahyaları, aydınlatma pencereleri için çerçeveler, yağmur suyu başlıkları, kapı veya pencere çerçeveleri, merdiven korkulukları, parmaklıklar, serler için çatılar ile 73.08 pozisyonu Açıklama Notunda belirtilen demir ve çelik eşyaya karşılık gelen inşaatta kullanılan şekil verilmiş diğer mamuller.
+(12) **79.04 pozisyonundaki** içi boş profiller **dışında kalan** ve XV. Bölüm 9(e) notunda tanımlanan çinkodan mamul ince ve kalın borular ve ince veya kalın boru bağlantı parçaları (rakorlar, dirsekler, manşonlar gibi), musluklar, valfler (vanalar)ın bağlantı parçaları (**84.81 pozisyonu**) ve makine aksamları (**Bölüm XVI**) gibi belirli bir şekilde saptanabilen eşyadan oluşturulan ince ve kalın borular. Bunlar 73.04 ila 73.07 pozisyonlarının açıklama notlarında belirtilen demir veya çelikten mamul eşyaya karşılık gelir.
