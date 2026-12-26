@@ -297,3 +297,4 @@
 }
 .kart-oneriler .oneri-soru{position:sticky;bottom:-6px;z-index:1;background:var(--panel);border-top:1px solid var(--line)}
 #soru .buttons,#gerekce .buttons,.karar-uyari .buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.okunus td{overflow-wrap:anywhere}

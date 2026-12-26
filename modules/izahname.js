@@ -5,7 +5,8 @@ export const IZAHNAME = {
   pdf: 'https://www.resmigazete.gov.tr/eskiler/2022/03/20220329M1-1-1.pdf',
   boyut: '107 MB',
   kontrol: '26.12.2026',
-  fasillar: ['64', '65', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75', '76', '78', '79', '80', '81', '82', '83'],
+  fasillar: ['64', '65', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75', '76', '78', '79', '80', '81', '82', '83',
+    '84', '85', '86', '87', '88', '89', '90', '91', '92', '93', '94', '95', '96', '97'],
 };
 // PDF, gazetenin 3. sayfasından başlar.
 export const izahnameSayfaUrl = sayfa => IZAHNAME.pdf + '#page=' + (sayfa - 2);

@@ -1,0 +1,110 @@
+@2456
+# genel
+Aşağıdakiler bu Fasıla dahildir:
+(A) Bazı sanat eserleri: Tamamen elle yapılmış yağlıboya, karakalem ve pastel resimler ve kolajlar, mozaikler ve benzeri dekoratif tabakları (97.01 pozisyonu); gravürlerin, estampların ve litografyaların orijinalleri (97.02 pozisyonu); heykel ve yontu sanatının orijinal eserleri (97.03 pozisyonu).
+@2457
+(B) Posta veya damga pulları ve benzeri pullar, pul mühürleri ilk gün satışa çıkarılan yeni pulla pullanmış zarflar, pullu mektup kağıtları (zarf-kağıt şeklinde) ve benzerleri, kullanılmamış pullar (**49.07 pozisyonunda yer almayan**).
+(C) Koleksiyonlar ve koleksiyon eşyası (zooloji, botanik, mineraloji ve anatomiye ait koleksiyon eşyası ile tarihi, arkeolojik, paleontolojik, etnografik veya nümizmatik değeri olan koleksiyon eşyası) (97.05 pozisyonu).
+(D) Eskiliği 100 yılı aşan antika eşya (97.06 pozisyonu).
+>Bu faslın eşyası, ihracat veya ithalat kısıtlamalarına tabi olan kültürel öneme sahip maddeleri içerebilir.
+Bununla beraber, bu tür eşya bu Faslın pozisyonlarında veya Not hükümlerindeki koşulları taşımadığı takdirde Tarifenin **diğer Fasıllarında** sınıflandırılır.
+97.01 ila 97.05 pozisyonlarında yer alan eşya 100 yıldan daha eski olsa bile bu pozisyonlarda yer alır.
+@2458
+# 9701
+## (A) TAMAMEN ELLE YAPILMIŞ YAĞLIBOYA, KARAKALEM VE PASTEL RESİMLER, (49.06 POZİSYONUNDAKİ ÇİZİMLER VE ELLE BOYANMIŞ VEYA ELLE DEKORE EDİLMİŞ FABRİKASYON ÜRÜNLER HARİÇ)
+Bu grup, **tamamen elle yapılmış olan** (eski veya modern) yağlıboya, karakalem ve pastel resimleri içine almaktadır. Bunlar yağlı boya, mumlu boya, sulu boya, guaş, pastel, minyatür, ışıklı boya, karakalem (Conte çizimleri dahil), kömür veya mürekkepli kalem vb. ile herhangi bir madde üzerine yapılmış olabilir.
+Bu pozisyonda yer alan resimlerin **tamamen** elle yapılmış olmaları gerekmektedir. Bu nedenle **kısmen veya tamamen** başka usullerle yapılmış olan resimler bu pozisyon **haricindedir,** örneğin; bir tuval üzerine yapılmış olsun veya olmasın, fotomekanik usullerle yapılmış olan yağlıboya resimler; alelade gravür veya baskı usulleriyle elde edilen çizgi veya desenler üzerinde elle yapılmak suretiyle meydana getirilen resimler; “hakiki kopyalar” olarak anılan ve resim kopya etmeye mahsus delikli birtakım kalıplar yardımıyla elde edilen resimler (bu kopyaların asıllarına uygunluğu orijinallerini yapan sanatkarlar tarafından tasdik edilmiş olsun olmasın).
+Buna karşılık, orijinal resimlerin tamamen elle yapılmış olan kopyaları sanatsal değeri ne olursa olsun bu pozisyonda kalır.
+Aşağıdakiler bu pozisyon **haricindedir:**
+(a) Endüstriyel, mimari veya mühendislik amaçları için elle çizilmiş orijinal planlar ve çizimler (**49.06 pozisyonu**).
+(b) Modeller, mücevherci eşyası, duvar kağıdı, mensucat, mobilya, vb. için elle çizilmiş orijinal desenler veya çizimler (resimler) (**49.06 pozisyonu**).
+(c) Tiyatro dekorları, atölye fonları veya buna benzer şeyler için boyanmış bezler “tuvaller” **(59.07** veya **97.06 pozisyonları).**
+(d) Elle dekore edilmiş fabrikasyon ürünler, örneğin, elle boyanmış dokunmuş mensucattan oluşan duvar örtüleri, turistik hatıra eşyası, kutu ve çekmeceler, seramik eşya (plakalar, tabaklar, vazolar, vb.), bunlar kendilerine uygun olan pozisyonlarda yer alır.
+## (B) KOLAJLAR, MOZAİKLER VE BENZERİ DEKORATİF PANOLAR, TABLOLAR
+Bu grup bir resim veya dekoratif tasarım veya motif oluşturmak üzere yapıştırılmış veya ağaç, kağıt veya tekstil maddesi üzerine yapıştırılmış çeşitli hayvan, bitki veya diğer maddelerden oluşan kolaj ve benzeri dekoratif pano ve tabloları kapsar. Fon sade olabilir veya elle boyanmış veya bütün tasarımın bir parçasını teşkil etmek üzere dekoratif ya da resim elemanlarıyla baskılanmış olabilir. Kolajlar, turistik hatıra eşyası olarak satılmak için bol miktarda ucuz olarak üretilen eşyadan, yüksek düzeyde ustalık (sanatkarlık) gerektiren ve hakiki sanat eseri olabilecek ürünlere kadar değişiklik gösterir.
+Bu gruptaki "benzer dekoratif panolar ve tablolar" terimine esas maddesi plastik, ağaç, adi metal, vb.den müteşekkil “süs eşyası” gibi Tarifenin diğer pozisyonlarında daha özel olarak yer almayan (hatta bir fon üzerine tutturulmuş veya zamkla yapıştırılmış olsa bile) **maddelerin tek bir parçasını** meydana getiren eşyalar **dahil değildir. Bu** gibi eşyalar kendi uygun pozisyonlarında sınıflandırılır **(44.20, 83.06** vb. **pozisyonları).**
+@2459
+Bu grubun mozaikleri elle yapılır ve onlara benzersiz ve tekrarlanamayan bir karakter verir. Birlikte figürler, motifler veya geometrik desenler içeren bir kompozisyon oluşturan çeşitli malzemelerin (“tessera” olarak bilinir) küçük parçalarının yan yana getirilmesiyle yapılırlar. Mozaikler, farklı renklerde sert taş, pişmiş toprak, seramik, mermer, emaye, renkli cam veya ahşap parçalarından oluşur.
+Mozaikler, ticari bir karaktere sahip olmamaları kaydıyla, ne zaman yapıldıklarına bakılmaksızın 97.01 pozisyonunda sınıflandırılır, örn. Bu Faslın 2 no’lu Notunda açıklandığı gibi, geleneksel zanaatkarlığın seri üretim reprodüksiyonları, kalıpları veya eserleri.
+Yağlıboya, karakalem ve pastel resimlerin, kolajların veya benzeri dekoratif pano ve tabloların çerçeveleri, **ancak** çeşit ve kıymet olarak bu eşyaların değerine uygun olursa bu eşyalar ile beraber bu pozisyonda sınıflandırılmalıdır; diğer durumlarda bu çerçeveler ağaçtan, metalden, vb.den eşya olarak kendi uygun pozisyonlarında ayrı olarak sınıflandırılmalıdır (bu Faslın 6 no.lu Not hükmüne bakınız).
+# 9702
+Bu pozisyon, gravürlerin, estampların ve litografyaların **orijinallerini** (eski veya modern) yani kullanılan usuller veya sarf edilen malzeme ne olursa olsun (ancak, mekanik veya fotomekanik usuller **hariç)** sanatkar tarafından tamamen elle yapılmış bir veya birkaç levhadan oluşan klişeden elde edilen siyah-beyaz veya renkli nüshaları kapsamaktadır (bu Faslın 3 Numaralı Notuna bakınız).
+Transfer tekniği ile yani litografya sanatkarının evvela hususi bir kağıt üzerine resimlerini (çizimlerini) yapıp, sonra litografya taşına resimlerini (çizimlerini) geçirmesi suretiyle elde edilen litografyalar da yukarıdaki paragrafta yer alan diğer hükümlere uygun olmak **şartıyla,** orijinal eserler olarak bu pozisyona dahildir.
+Sanatkarlar tarafından yukarıda belirtilen bir veya birkaç levhadan oluşan klişeler üzerine tamamen elle yapılan resim ve desenler çeşitli usullerle, örneğin çizgi halindeki oyma usulüyle, kuru noktalama usulüyle, asit usulüyle veya benzeri usullerle yapılmaktadır.
+Gravürlerin, estampların ve litografyaların rötuşlu olan orijinalleri de bu pozisyona dahildir.
+Bu pozisyonda yer alan orijinalleri kopyalarından, taklitlerinden veya üretilmişlerinden ayırt etmek ekseriya güçtür. Bununla beraber, orijinallerin nispeten az miktarda basılmış olması ve üzerine basıldıkları kağıdın vasfı bu hususta faydalı bir ölçü olabilir. Buna karşılık, üzerinde "half-tone screens" denilen ufacık noktaların mevcudiyeti (foto gravür ve helyogravür usulleriyle elde edilen kopyalarda olduğu gibi), ve çok sıklıkla elle yapılan klişelerin baskı sırasında kağıt üzerinde bıraktığı izlerin bulunmayışı bunların bir kopya veya üretim olduğuna delil olabilir.
+@2460
+Gravürlerin, estampların veya litografyaların çerçeveleri, **ancak** çeşit ve kıymet olarak bu eşyalara uygun olursa bu eşyalar ile beraber bu pozisyonda sınıflandırılmalıdır; diğer durumlarda bu çerçeveler ağaçtan, metalden, vb.den eşya olarak kendi uygun pozisyonlarında ayrı olarak sınıflandırılmalıdır (bu Faslın 6 No.lu Not hükmüne bakınız).
+Bu pozisyona dahil orijinallerin elde edilmesinde kullanılan klişeler (bakır, çinko, taş, ağaç, veya diğer herhangi bir madde üzerinde) bu pozisyon **haricindedir (84.42 pozisyonu).**
+# 9703
+Bu pozisyon, yontu ve heykeltiraşlık sanatının orijinal eserlerini (eski veya modern) içine almaktadır. Bunlar, herhangi bir maddeden (taştan, terkip yoluyla elde edilen taştan, pişmiş topraktan, ağaçtan, fildişinden, metalden, mum vb.den), yekpare ve ayrı, kabartma veya oyma eserler (heykeller, büstler, küçük heykeller, kompozisyonlar, hayvan timsalleri, vb., mimari amaçlara mahsus kabartma eserler dahil) olabilir.
+Bu eserler birçok yolla elde edilebilir. Bunlardan birinde sanatçı eserini sert maddeleri doğrudan doğruya yontarak elde etmektedir. Diğer usulde ise, sanatçı yumuşak maddeleri şekillendirerek figürler elde eder. Bunlar, sonra alçıdan veya bronzdan döküm suretiyle (kalıba döküm) veya pişirilmek suretiyle veya sair suretle sertleştirilir yahut bunlar sanatçı tarafından mermerden veya diğer sert maddelerden kopyaları çıkarılabilir.
+Bu ikinci usulde sanatçı genellikle şu safhaları takip eder:
+Evvela sanatkar düşüncesinin kilden veya plastik hal alabilen diğer maddelerden taslağını (maket olarak da bilinen) bir model olarak (ekseriya küçültülmüş ölçekte) yaparak başlar. Bunu esas tutarak yine kilden bir “asıl model” meydana getirir. Bu model nadiren satılmaktadır ve ekseriya sanatkar tarafından önceden karar verilerek (kalıba) döküm suretiyle pek sınırlı miktarda kopyalar elde edildikten sonra imha edilmektedir veya araştırma amacıyla bir müzeye yerleştirilmektedir. Bu üretimler öncelikle kil modelden doğrudan doğruya elde edilen “alçıdan modeli” kapsar ve bu model ya taştan veya ağaçtan yapılacak esere bir model vazifesi görmekte yahut metalden veya mumdan yapılacak eserlerin dökümüne mahsus kalıpların hazırlanmasında kullanılmaktadır.
+Bu itibarla, bir heykeltıraş eseri mermerden, ağaçtan, mumdan, bronz vb. den mamul iki veya üç kalıp (kopya) ile pişmiş toprak veya alçıdan birkaç kalıp olabilir. Heykeltiraşlık sanatının orijinal eserlerini sadece ön model değil, aynı zamanda kil formu ve alçıdan model oluşturur. Reprodüksiyonlar (üretim kalıpları) hiç bir zaman birbirinin aynı olamaz. Çünkü her birinin elde edilmesi sırasında yukarıda bahsedilen çeşitli safhalarda heykeltıraş tarafından müdahale edilerek gerekli düzeltmeler yapılmakta ve bronzdan olanların paslandırılması işi de aynı tonda olamamaktadır. Nadir haller müstesna bir heykeltıraşlık sanatının orijinal eseri sayılan nüshalar bir düzineyi geçmez.
+@2461
+Böylece, bu pozisyon sadece heykeltıraş tarafından yapılan orijinal modelleri değil, yukarıda belirtilen ikinci usulle heykeltıraşın kendisi tarafından veya diğer bir sanatkar tarafından yapılan üretimleri de içine almaktadır.
+Sanatçılar tarafından üretilmiş veya tasarlanmış olsalar dahi, aşağıdakiler bu pozisyon **haricindedir:**
+(a) Ticari karaktere haiz süs heykelleri.
+(b) Zanaat erbabının eserleri (süs eşyası, dini eşya, şahsi kullanıma mahsus süs eşyası, vb.).
+(c) Seri halinde üretilen ve ticari karakteri haiz heykeller (madenden, alçıdan, stafftan ve çimentodan, kartonpiyerden, vb.den).
+**71.16** veya **71.17 pozisyonlarında** sınıflandırılan süs eşyaları **hariç,** bütün bu eşya yapıldıkları maddeye göre sınıflandırılır (tahtadan olanlar için **44.20 pozisyonu,** taştan olanlar için **68.02** veya **68.15 pozisyonları** seramikten olanlar için **69.13 pozisyonu** metalden olanlar için **83.06 pozisyonu,** vb.).
+# 9704
+Bu pozisyon, **49.07 pozisyonundakiler** hariç olmak üzere kullanılmış olsun olmasın aşağıdaki eşyayı kapsar:
+(A) **Her türlü posta pulları,** örneğin, postalama, koli göndermede kullanılan normal pullar, faks pulları.
+(B) **Her türlü damga pulları,** örneğin, makbuz pulları, tescil pulları, tedavüldeki pullar, konsolosluk pulları, bandroller, vb.
+(C) **Matbu posta pulu,** örneğin, üzerinde posta damgası taşıyan mektuplar (fakat pul değil) (posta pulları çıkmadan önce kullanılan bir tür).
+(D) **Posta damgalı zarflar ve kartlar,** bunlara “ilk-gün zarfları” (genellikle “ilk-gün” damgalı, üzerlerinde tedavül tarihi ile damgalanmış bir posta pulu veya posta pulları seti olan zarflardır) ve “maksimum kartlar” dahildir. Maksimum kartlar pul şeklinde düzenlenip bir posta pulu taşıyan kartlardır. Posta pulu tedavül tarihi ve desen ile birleştirilir, bir yeri gösteren özel ya da mutat bir tarih damgası ile iptal edilirler.
+(E) **Damgalı kağıtlar,** posta ücretsiz gitmesi için üzeri imzalanan zarflar, mektup kartları, kartpostalları, gazete, paket kağıtları, vb.
+Bu pozisyona dahil pullar döküm halinde (müstakil pullar, kenarları tarih damgalı pullar, tam tabaka teşkil eden pullar) veya koleksiyonlar halinde gelirler. Pul koleksiyonlarına ait albümler, pul koleksiyonları için mutat değerde olmak **şartıyla,** koleksiyon aksamından sayılır ve dolayısıyla birlikte tarifelendirilir.
+Aşağıda yazılı olanlar bu pozisyon **haricindedir:**
+(a) Posta pulu taşımayan (resimli olsun olmasın) ilk gün kartları ve maksimum kartlar **(48.17 pozisyonu** veya **49. Fasıl).**
+@2462
+(b) İtibari kıymeti tanınmış olan ve tanınabilecek olan ülkede tedavülde bulunan veya tedavüle çıkacak olan, kullanılmamış posta pulları, damga ve benzeri pullar; damgalı kağıt gibi kırtasiye eşyası ve benzerleri (**49.07 pozisyonu**).
+(c) Özel veya ticari teşekküller tarafından müşteriler için çıkarılan “tasarruf pulları” şeklindeki makbuzlar ile bazı perakendeciler tarafından müşterilerine verilmek üzere pul şeklinde çıkarılan tenzilat kuponları (**49.11 pozisyonu**).
+# 9705
+Bu pozisyona dahil eşyanın zati değerleri çoğunlukla pek az olmakla beraber, itibarlarını nadir oluşlarından, gruplandırma tarzlarından veya takdim şekillerinden almaktadır. Aşağıdakiler bu pozisyonda yer alır:
+(A) **Koleksiyonların ve koleksiyoncuların tarihi, etnoğrafik veya arkeolojik eserleri.** Aşağıdakiler dahildir:
+>(1) Arkeolojik değere sahip örnekler, geçmişteki insan davranışlarının bilimsel veya hümanist bir şekilde anlaşılmasını, kültürel adaptasyonun ve sanatsal ifadenin kanıtını sağlar; bunlar normalde kazı (örn. bilimsel, gizli veya tesadüfi) veya keşifle (örn. Karada veya Su altında) ortaya çıkar.
+>>Bu tür örnekler, mağara resimleri, freskler, yuvarlak ve kabartmalardaki antik heykeller, petroglifler ve sütun başlıkları, kapı lentoları vb. gibi oyma mimari öğeleri içerir, ancak bunlarla sınırlı değildir; kolyeler, bilezikler, yüzükler, kulak ve burun süsleri, broşlar, taçlar, iğneler, göğüsler, kemerler ve dudak tıkaçları; yazılı kil tabletler, yazılı kabuk veya kemik, kazınmış veya kabartma işaretler, semboller ve kelimeler içeren taşlar ve papirüs, ahşap, ipek, parşömen, kağıt veya parşömen üzerine el yazısı veya resimli metinler.
+@2463
+>(2) Etnografik değere sahip örnekler genellikle otokton, kabilesel veya endüstriyel olmayan bir toplumun ürünüdür ve geleneksel dinlerin uygulanması için gereklidir veya ayırt edici özelliklere sahip oldukları, nispeten nadir oldukları veya katkıda bulundukları için bir halkın kültürel mirası, kökenleri, gelişimi veya tarihi hakkında bilgi sahibi olmak için önemlidir.
+>>Bu tür örnekler arasında, bunlarla sınırlı olmamak üzere, dini ve törensel giysiler, atalardan kalma ve dini figürler ve heykeller; insan kemiğinden yapılmış kutsal emanetler, küçültülmüş kafalar, kafa derisi, süslü kafatasları, aletler ve müzik aletleri; ve ahşap, ipek, parşömen, kağıt veya deri üzerine bazen resimli el yazısı belgeler veya metinlerdir. Belgeler ayrı sayfalar, tomarlar veya ciltli olarak bulunabilir. Örnekler arasında elle yazılmış İnciller, Tevratlar, Kuranlar ve diğer dini metinler, mektuplar, incelemeler, doktrinler ve denemeler sayılabilir.
+>(3) Tarihi değere sahip örneker insan yapımıdır, siyasi, bilimsel, teknolojik, askeri veya sosyal öneme sahip önemli ulusal veya küresel tarihsel olaylarla veya ulusal veya küresel üne sahip liderlerin, düşünürlerin, bilim adamlarının ve sanatçıların yaşamları veya başarılarıyla ilgilidir.
+>>Bu tür eşyalar, bunlarla sınırlı olmamak üzere, Orta Çağ’da bir askerin üniformasını veya silahını, bir hükümdarın taç giyme töreninde kullanılan kraliyet amblemini ve eski uygarlıklarda bir simya laboratuvarında kullanılan bir gemiyi içerir.
+(B) **Zoolojiye, botaniğe, mineralojiye, anatomiye veya paleontolojiye ait koleksiyonlar. Aşağıdakiler dahildir:**
+>(1) Kurutulan veya sıvı içinde muhafaza edilen her türlü hayvanlar; koleksiyon için içleri doldurulmuş hayvanlar.
+>(2) İçleri boşaltılmış yumurtalar; kutu, cam çerçeveler, vb. içindeki böcekler (taklit mücevherci eşyasını veya ufak süs eşyasını teşkil etmek maksadıyla monte edilmiş olanlar **hariç);** boş hayvan kabukları (sanayide kullanılmaya elverişli olanlar **hariç).**
+>(3) Kuru olarak veya sıvı içinde muhafaza edilen tohum ve nebatlar, kurutulmuş ot koleksiyonları.
+>(4) Mineral numuneleri **(71.Fasılda** yer alan kıymetli veya yarı kıymetli taşlar **hariç);** fosil numuneleri.
+>(5) Osteolojik (kemik bilimi) eserler (iskeletler, kafatasları, kemikler).
+>(6) Anatomiye ve patolojiye mahsus numuneler.
+>(7) Paleontolojik değere sahip örnekler, bunlarla sınırlı olmamak üzere, yerkabuğunda veya üzerinde korunmuş, hayvan veya bitkisel organizmaların fosilleşmiş kalıntılarını, izlerini veya izlerini içerir ve yeryüzündeki insan dışı yaşamın tarihi hakkında bilgi sağlar.
+>>Bu tür örnekler, bunlarla sınırlı olmamak üzere dinozor fosillerini, soyu tükenmiş bitki ve hayvanları içerir.
+@2464
+(C) **Koleksiyonların ve koleksiyoncuların nümizmatik değeri olan eserleri (parçaları).**
+>Bunlar 49.07 pozisyonunda yer alanlar hariç, tedavülde olmayan metal paralar, banknotlar ve koleksiyon halinde veya bağımsız parçalar olarak ithal olunan madalyalardır. Bağımsız parçalar olarak ithal edilen metal para ve madalyaların her neviden bir kaç adedi geçmemesi ve koleksiyon maksadıyla getirildiğinin açıkça belli olması **şartıyla** burada sınıflandırılır.
+>Nümizmatik değeri olan koleksiyonlardan veya bunlara dahil numunelerden sayılmayan metal paralar ve madalyalar (örneğin, aynı cinsten büyük miktarlarda ithal edilen metal para veya madalyalar) bu pozisyon **haricindedir.** Bunlar, genellikle **71.Fasılda** yer alır. Bununla beraber, bunların ancak tekrar maden elde edilmesinde kullanılabilecek şekilde eğilmiş veya zedelenmiş halde olanları, ait oldukları **metallerin hurda ve döküntülerinin bulunduğu pozisyonlarda** yer alır.
+>Çıkarıldığı ülkede yasal para birimi olan metal paralar, hediyelik kutularda genel satışa sunulsalar bile **71.18 pozisyonunda** yer alır.
+>Mücevherci eşyası olarak monte edilmiş halde bulunan metal paralar veya madalyalar da bu pozisyon **haricindedir (Fasıl 71** veya **97.06 pozisyonu).**
+>Tedavülden kalkmış olan ve koleksiyoncu eşyası olarak kabul edilmeyen ve bir koleksiyonun parçasını oluşturmayan kağıt paralar **49.07 pozisyonunda** sınıflandırılır.
+Anma, kutlama, bir olayı veya herhangi bir maddeyi resimlerle ve benzeri şekilde göstermek, tanıtmak için ticari bir girişim sıfatıyla üretilmiş olan eşya (üretim, miktar veya dolaşım açısından sınırlı. olsun olmasın), koleksiyonların veya koleksiyoncuların tarihi veya nümizmatik değeri olan eserleri (parçaları) nadir bulunma veya yaşları nedeniyle sonradan bir değer kazanmadıkça bu pozisyon **haricindedir.**
+# 9706
+Bu pozisyon eskiliği 100 yılı aşan ve yukarıda **97.01 ila 97.05 pozisyonlarında yer almayan** türden olan bütün antika eşyayı içine almaktadır. Bu gibi eşya, değerlerini, eskiliklerinden ve dolayısıyla nadir oluşlarından almaktadır.
+@2465
+Bu pozisyonda yer alabilen ve özel bir ticaret konusunu teşkil eden eşya meyanında şunlar örnek verilebilir:
+(1) Antika mobilyalar, çerçeveler ve ağaçtan oymacı eşyası.
+(2) Matbaa sanayiine mahsus eserler: Eski devirlere mahsus matbaacılık eserleri (incunabula), kitaplar, musiki notaları, coğrafya haritaları, gravürler (**97.02 pozisyonundakiler hariç**).
+(3) Vazolar ve diğer seramik eşya.
+(4) Dokumaya elverişli maddeler mamulatı: Halıcılık eşyası, işlemeler, dantelalar ve diğer mensucat.
+(5) Mücevherci eşyası.
+(6) Kuyumcu eşyası (ibrikler, kupalar, şamdanlar, sofra takımları vb.).
+(7) Kurşunla tutturulmuş veya pencere için vitraylı camlar.
+(8) Şamdanlar, avizeler ve lambalar.
+(9) Demir eşya ve çilingir eşyası.
+(10) Salon vitrinlerine konulan neviden eşya (kutular, şekerlikler, enfiye kutuları, tütün kıyacakları, mücevherat kutuları, yelpazeler, vb.).
+(11) Musiki aletleri.
+(12) Masa, duvar saatleri ve kol saatleri.
+(13) Taş oymacılığına "glyptographie" ait eşya (kabartmalar "cameos" vb.) ile mühürcülük sanatına ait eşya (mühürler, damgalar, vb.).
+Tamir veya restore edilmiş antika eşya, orijinal vasfını muhafaza etmek **şartıyla** bu pozisyonda yer alır. Örneğin, modern imalatla elde edilen aksamı (örn., tamir ve takviye parçaları) içine alan antika mobilyalarla, yeni ağaç üzerine monte edilmiş antika halı ve kilimler (duvar örtüsü olarak), deri veya mensucat bu pozisyonda yer alır.
+**71.01 ila 71.03 pozisyonlarında** yer almakta olan inciler (doğal veya kültür) ve kıymetli veya yarı kıymetli taşlar, eskilikleri nazara alınmaksızın bu pozisyon **haricinde kalmaktadır.**
