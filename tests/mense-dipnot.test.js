@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunlukUlkeVerisi } from '../modules/gumruk-tablosu.js';
-import { ULKELER, menseIgv, menseOrani, ulkeBul, ulkeDipnotu } from '../modules/mense.js';
+import { ULKELER, menseIgv, menseOrani, satirCoz, ulkeBul, ulkeDipnotu, ulkeGruplari } from '../modules/mense.js';
 import { bosGirdi, kalemHesapla } from '../modules/hesap-motoru.js';
 
 const T = '2026-12-01', oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url)));
@@ -56,4 +56,43 @@ test('İGV dipnotu “%0 olarak uygulanır” kalıbıyla da okunur', () => {
 
 test('bütün tabloda ülkeye özgü dipnotların hiçbiri okunamaz kalmaz', () => {
   for (const [d, notes] of Object.entries(gv.gvDipnot)) for (const u of ULKELER) if (notes.length) assert.notEqual(ulkeDipnotu(notes, u, u.gruplar, { du: '10', duEmy: '10', ab: '0' })?.gv, null, d + ' ' + u.ad);
+});
+
+const hesap = (d, u) => kalemHesapla({ ...bosGirdi(T), gtip: d, esas: 'CIF', doviz: 'TL', kiymet: '100000', mense: u }, { mense: { gv, igv } });
+const tutar = (s, key) => { const x = s.satirlar.find(y => y.key === key); return x?.tutar == null ? null : Number(x.tutar) / 100; };
+
+test('tam hesap: GV ve EMY aynı rejimin çiftidir, öbür rejimler koşuluyla yazılır', () => {
+  for (const d of ['030191900011', '030191900019']) {
+    const s = hesap(d, 'Birleşik Arap Emirlikleri');
+    assert.deepEqual([tutar(s, 'gv'), tutar(s, 'emy')], [15000, 3500], d);
+    assert.match(s.notlar.join(' '), /TPS-OIC[^:]*: GV %25 \+ EMY %0/);
+  }
+  const s = hesap('030353100000', 'Pakistan');
+  assert.equal(tutar(s, 'gv'), 25000);
+  assert.match(s.notlar.join(' '), /ülkeye özgü dipnot: GV %15 \+ EMY %11,5/);
+});
+
+test('bütün tabloda sütundan gelen GV ve EMY tek bir rejimin çiftidir', () => {
+  let bakilan = 0;
+  for (const d in gv.satirlar) for (const u of ULKELER) {
+    const m = menseOrani(gv, d, u);
+    if (!m?.EMY || m.GV?.oran == null || m.GV.dipnot || m.EMY.dipnot) continue;
+    bakilan++;
+    const c = satirCoz(gv, d).sutunlar, emy = g => c.find(s => s.tur === 'EMY' && s.gruplar.includes(g)) ?? c.find(s => s.tur === 'EMY' && s.gruplar[0] === 'DÜ');
+    assert.ok(m.GV.gruplar.some(g => ulkeGruplari(gv, u).includes(g) && emy(g).oran === m.EMY.oran), d + ' ' + u.ad);
+  }
+  assert.ok(bakilan > 1000);
+});
+
+test('tam hesap: GV’si elle girilen kodda İGV ülkenin oranıyla gelir', () => {
+  for (const u of ['Şili', 'Arnavutluk', 'Pakistan']) {
+    const s = hesap('190531910000', u);
+    assert.equal(tutar(s, 'igv'), 0, u); assert.equal(tutar(s, 'gv'), null, u);
+  }
+  assert.equal(tutar(hesap('190531910000', 'ABD'), 'igv'), 15000);
+});
+
+test('yalnız EMY düştüğünde de menşe belgesi uyarısı verilir', () => {
+  assert.match(hesap('030314100000', 'İran').notlar.join(' '), /menşe belgesiyle uygulanır/);
+  assert.doesNotMatch(hesap('030314100000', 'ABD').notlar.join(' '), /menşe belgesiyle uygulanır/);
 });

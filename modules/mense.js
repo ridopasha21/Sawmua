@@ -46,6 +46,12 @@ export const ULKELER = Object.freeze([...new Map(LISTE.map(([ad, gruplar, haric]
 export const DTO_BELIRSIZ = new Set(['Belarus', 'Bosna-Hersek', 'Butan', 'Cezayir', 'Cook Adaları', 'Ekvatoryal Gine', 'Eritre', 'Etiyopya', 'Filistin',
   'Güney Sudan', 'Irak', 'İran', 'Kiribati', 'Kosova', 'Libya', 'Lübnan', 'Mikronezya', 'Niue', 'Özbekistan', 'Sao Tome ve Principe', 'Sırbistan', 'Somali', 'Sudan', 'Suriye',
   'Tuvalu', 'Türkmenistan']);
+// Aynı ülkenin öbür tercihli rejimleri: “TPS-OIC …: GV %25 + EMY %0”.
+export const secenekMetni = (ulke, secenekler) => secenekler?.length
+  ? ulke.ad + ' için başka rejim de var: ' + [...new Set(secenekler.map(p => (p.dipnot ? 'ülkeye özgü dipnot' : p.gvGruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ')) +
+    ': GV %' + p.gv.replace('.', ',') + (p.emy === null ? '' : ' + EMY %' + p.emy.replace('.', ','))))].join('; ') +
+    '. Burada toplamı en düşük olan gösterilir; hangisinin uygulanacağı eldeki menşe belgesine bağlıdır. İki rejimin oranları birleştirilemez.'
+  : '';
 export const dtoMetni = (ulke, metin) => ulke.ad + ' DTÖ üyesi değilse tablo dipnotu uygulanır: “' + metin + '” Üyeliği kontrol edip elle gir.';
 export const ulkeBul = ad => ULKELER.find(u => u.ad === ad) ?? null;
 
@@ -144,11 +150,24 @@ export function ulkeDipnotu(notes, ulke, gruplar, { du = null, duEmy = null, ab 
 
 const kucuk = (a, b) => a === null ? b : b === null ? a : (Number(b.oran) < Number(a.oran) ? b : a);
 
-// Seçilen ülke için GV ve EMY: uyan sütunlardan en düşük oran; Diğer Ülkeler karşılaştırma için ayrıca verilir.
 export const gtsDisiMetni = (ulke, gtsDisi) => gtsDisi?.length
   ? 'Bu GTİP ' + ulke.ad + ' için GTS hariç sektöründe (' + gtsDisi.map(h => h.sektorler.join(', ') + ' · ' + h.grup).join('; ') + '): bu grubun indirimi uygulanmadı.'
   : '';
 
+const duSutunu = sutunlar => sutunlar.find(s => s.gruplar.length === 1 && s.gruplar[0] === 'DÜ') ?? null;
+const dusuk = (oran, du) => oran !== null && du !== null && Number(oran) < Number(du);
+const toplam = p => Number(p.gv) + Number(p.emy ?? 0);
+// Ülkenin girdiği her rejim için o rejimin GV ve EMY çifti. İki rejimin oranı aynı beyanda birleştirilmez; EMY sütunu
+// olmayan rejimde Diğer Ülkeler EMY’si geçerlidir.
+function rejimPaketleri(sutunlar, gruplar) {
+  const gv = sutunlar.filter(s => s.tur === 'GV' && s.oran !== null), emy = sutunlar.filter(s => s.tur === 'EMY');
+  return gv.flatMap(s => s.gruplar.filter(g => gruplar.includes(g)).map(g => {
+    const e = emy.find(x => x.oran !== null && x.gruplar.includes(g)) ?? duSutunu(emy);
+    return { gv: s.oran, gvGruplar: s.gruplar, emy: e?.oran ?? null, emyGruplar: e?.gruplar ?? [] };
+  }));
+}
+
+// Seçilen ülke için GV ve EMY: rejimlerden toplamı en düşük olan; Diğer Ülkeler ve öbür rejimler (`secenekler`) ayrıca verilir.
 export function menseOrani(veri, gtip, ulke) {
   const c = satirCoz(veri, gtip);
   if (!c || !ulke) return null;
@@ -157,14 +176,12 @@ export function menseOrani(veri, gtip, ulke) {
   const haric = gtsHaricGruplar(veri, gtip, ulke);
   const disla = new Set((haric ?? []).map(h => h.grup));
   const gruplar = ulkeGruplari(veri, ulke).filter(g => !disla.has(g));
-  for (const tur of ['GV', 'EMY']) {
+  const paketler = rejimPaketleri(c.sutunlar, gruplar), secilen = paketler.reduce((a, p) => a && toplam(a) <= toplam(p) ? a : p, null);
+  for (const [tur, alan] of [['GV', 'gv'], ['EMY', 'emy']]) {
     const sutun = c.sutunlar.filter(s => s.tur === tur);
     if (!sutun.length) continue;
-    const du = sutun.find(s => s.gruplar.length === 1 && s.gruplar[0] === 'DÜ') ?? null;
-    const uyan = sutun.filter(s => s.oran !== null && s.gruplar.some(g => gruplar.includes(g)));
-    const en = uyan.reduce((a, s) => kucuk(a, s), null);
-    sonuc[tur] = { oran: en?.oran ?? null, gruplar: en?.gruplar ?? [], digerUlkeler: du?.oran ?? null, uyanlar: uyan.map(s => ({ gruplar: s.gruplar, oran: s.oran })),
-      tercihli: Boolean(en && du && en !== du && Number(en.oran) < Number(du.oran)) };
+    const du = duSutunu(sutun)?.oran ?? null, oran = secilen?.[alan] ?? null;
+    sonuc[tur] = { oran, gruplar: secilen?.[alan + 'Gruplar'] ?? [], digerUlkeler: du, tercihli: dusuk(oran, du) };
   }
   const kod = String(gtip).replace(/\D/g, ''), duGv = sonuc.GV?.digerUlkeler ?? null;
   const ozel = ulkeDipnotu(veri.gvDipnot?.[kod], ulke, gruplar, { du: duGv, duEmy: sonuc.EMY?.digerUlkeler ?? null, duIndi: veri.inen?.[kod] != null,
@@ -172,16 +189,20 @@ export function menseOrani(veri, gtip, ulke) {
   if (ozel && sonuc.GV) {
     // Dipnottaki GV ve EMY birlikte, ülkenin sütunundaki GV ve EMY ile karşılaştırılır; toplamı düşük olan uygulanır.
     // “DÜ sütunundaki vergiler uygulanır” diyen dipnot (`tam`) sütunun yerine geçer. Oranı okunamayan dipnotta oran elle girilir.
-    const g = sonuc.GV, e = sonuc.EMY ?? { oran: null, gruplar: [], digerUlkeler: null, uyanlar: [], tercihli: false }, say = x => Number(x ?? 0);
+    const g = sonuc.GV, e = sonuc.EMY ?? { oran: null, gruplar: [], digerUlkeler: null, tercihli: false }, say = x => Number(x ?? 0);
     const gv = 'gv' in ozel ? ozel.gv : ozel.emy === null ? g.oran : duGv, emy = 'emy' in ozel ? ozel.emy : e.digerUlkeler;
+    if (ozel.tam) paketler.length = 0;
+    if (gv !== null && (emy !== null || !('emy' in ozel))) paketler.push({ dipnot: true, gv, emy });
     if (gv === null || emy === null && 'emy' in ozel || ozel.tam || say(gv) + say(emy) < say(g.oran) + say(e.oran)) {
-      if ('gv' in ozel || ozel.emy !== null) Object.assign(g, { oran: gv, gruplar: [], dipnot: true, tercihli: gv !== null && duGv !== null && Number(gv) < Number(duGv) });
-      if ('emy' in ozel || sonuc.EMY) sonuc.EMY = { ...e, oran: emy, elle: 'emy' in ozel && emy === null, dipnot: true };
+      if ('gv' in ozel || ozel.emy !== null) Object.assign(g, { oran: gv, gruplar: [], dipnot: true, tercihli: dusuk(gv, duGv) });
+      if ('emy' in ozel || sonuc.EMY) sonuc.EMY = { ...e, oran: emy, tercihli: dusuk(emy, e.digerUlkeler), elle: 'emy' in ozel && emy === null, dipnot: true };
     }
   }
   if (dto?.oran && sonuc.GV && !sonuc.GV.tercihli) sonuc.GV.oran = null;
-  const gts = ['EAGÜ', 'ÖTDÜ', 'GYÜ'];
-  return { ...sonuc, dto, ozelNotlar: ozel?.notlar ?? [], liste: c.sayfa.liste, sayfa: c.sayfa.sayfa, ...c.yerBul(sonuc.GV?.gruplar), karar: veri.meta.karar,
+  const gts = ['EAGÜ', 'ÖTDÜ', 'GYÜ'], ayni = p => p.gv === (sonuc.GV?.oran ?? null) && Number(p.emy ?? 0) === Number(sonuc.EMY?.oran ?? 0);
+  return { ...sonuc, dto, tercihli: Boolean(sonuc.GV?.tercihli || sonuc.EMY?.tercihli),
+    // Seçilenden başka, Diğer Ülkeler’den düşük rejimler: hangisinin uygulanacağı eldeki menşe belgesine bağlıdır.
+    secenekler: sonuc.GV?.oran == null ? [] : paketler.filter(p => !ayni(p) && (duGv === null || toplam(p) < toplam({ gv: duGv, emy: sonuc.EMY?.digerUlkeler }))), ozelNotlar: ozel?.notlar ?? [], liste: c.sayfa.liste, sayfa: c.sayfa.sayfa, ...c.yerBul(sonuc.GV?.gruplar), karar: veri.meta.karar,
     // Sektör listesi yoksa (eski veri) eski davranış: uyarı ver, GV'yi otomatik doldurma
     gtsHaric: haric === null && ulke.haric && sonuc.GV?.gruplar.some(g => gts.includes(g)) ? ulke.haric : null,
     gtsDisi: haric?.length ? haric : null,
@@ -228,7 +249,7 @@ export function menseTablosu(gvVeri, igvVeri, gtip) {
     if (!satirlar.has(anahtar)) satirlar.set(anahtar, { gv, igv, emy, ulkeler: [], tercihli: false, gtsDisi: [], dto: false });
     const s = satirlar.get(anahtar);
     s.ulkeler.push(u.ad);
-    s.tercihli ||= Boolean(m?.GV?.tercihli || i?.tercihli);
+    s.tercihli ||= Boolean(m?.tercihli || i?.tercihli);
     s.dto ||= Boolean(m?.dto || i?.dto);
     if (m?.gtsDisi?.length) s.gtsDisi.push(u.ad);
   }
