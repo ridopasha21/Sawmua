@@ -2,6 +2,7 @@ import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-k
 import { validDate } from '../hesaplama.js';
 import { gtipTaxes,taxRateText } from '../modules/gtip-tax.js';
 import { menseyeBagli } from '../modules/gumruk-tablosu.js';
+import { tarimPayiVar } from '../modules/tarim-payi.js';
 import { exciseAmounts,amountNotes } from '../modules/excise.js';
 import { decimal, divideBy, fixed, mul } from '../modules/decimal.js';
 import { cents, taxColumns } from './model.js';
@@ -76,6 +77,9 @@ export function calculateItem(row, input, direction) {
   const special=automaticRates.get('otvTotal');
   const specialMode=special&&!['nispi'].includes(special.method);
 
+  // İşlenmiş tarım ürününde tarım payı (EMY satırı) girilmeden otomatik KDV ve toplam verilmez; pay alınmıyorsa 0 yazılır.
+  const tarimPayiBekler=Boolean(input.useTariff&&direction==='İthalat'&&tarimPayiVar(row.gtip,input.taxDate)&&
+    ![taxInputs.emy?.rate,taxInputs.emy?.amount].some(entered));
   const audit=[];
   const standard=input.standardImport===true;
   if(standard&&direction!=='İthalat')throw new Error('Standart matrah zinciri yalnız ithalat için kullanılabilir.');
@@ -218,6 +222,7 @@ export function calculateItem(row, input, direction) {
     if(automatic){
       const waiting=[['gv','GV'],['igv','İGV'],...(key!=='trt'?[['trt','TRT bandrolü']]:[])]
         .filter(([k])=>taxAmounts[k]===null).map(([,name])=>name);
+      if(tarimPayiBekler&&key!=='trt')waiting.push('tarım payı (EMY satırı)');
       if(input.useTariff&&waiting.length)
         throw new Error(label+': Otomatik matrah için eksik: '+waiting.join(', ')+'. Uygulanmayan vergi için 0 yazın.');
       if((taxAmounts.culture??0n)>0n) throw new Error(label+': Kültür kesintisi girildiğinde doğrulanmış matrahı veya tutarı elle girin.');
@@ -240,7 +245,7 @@ export function calculateItem(row, input, direction) {
   }
   const known=Object.values(taxAmounts).filter(amount=>amount!==null);
   const sum=known.length ? known.reduce((a,b)=>a+b,0n) : null;
-  const missingTariff=input.useTariff&&direction==='İthalat'?['gv','igv','otvTotal','kdv','trt','culture'].filter(k=>taxAmounts[k]===null):[];
+  const missingTariff=input.useTariff&&direction==='İthalat'?['gv','igv','otvTotal','kdv','trt','culture'].filter(k=>taxAmounts[k]===null).concat(tarimPayiBekler?['emy']:[]):[];
   const complete=input.complete===true&&!provisionalBasis&&!kulceKdvOnHesap&&missingTariff.length===0;
   if(input.complete===true&&sum===null)throw new Error('Vergilerin tamamı girildiyse en az bir vergi tutarı belirtin. Vergi yoksa ilgili kaleme açıkça 0 yazın.');
   const value=complete&&primaryBase!==null ? primaryBase+sum : null;

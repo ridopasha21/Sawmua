@@ -1,0 +1,76 @@
+{
+ "aciklama": "Gümrükler Genel Müdürlüğünün kendi sitesindeki duyurularda yayımladığı tasarruflu yazılar. Sayı ve konu yazının metninden, tarih üst köşedeki kayıt damgasından. bitis: metinde yazan son gün. durum: belirsiz ise sitede “Doğrulanmadı” yazar. bolum: konu grubu metinden yanlış çıkıyorsa elle yazılır.",
+ "kontrol": "2026-12-26",
+ "yazilar": [
+  {
+   "sayi": "E-96603261-102.03-00101879907",
+   "tarih": "2024-10-15",
+   "konu": "NCTS Faz-5'e Geçiş Süreci",
+   "pdf": "https://ggm.ticaret.gov.tr/data/672e1d7c13b8766d50ed5455/NCTS Faz-5'E Geçiş Süreci_Ustyazi.pdf",
+   "duyuru": "https://ggm.ticaret.gov.tr/duyurular/ncts-faz-5-uygulamasina-iliskin-gerekli-dokumanlara-bu-linkten-ulasilabilir",
+   "bitis": "2024-11-17"
+  },
+  {
+   "sayi": "E-96603261-120.99-00102019249",
+   "tarih": "2024-10-18",
+   "konu": "EORI Numarası Zorunluluğu",
+   "pdf": "https://ggm.ticaret.gov.tr/data/672e1d7c13b8766d50ed5455/EORI Numarası Zorunluluğu_Ustyazi.pdf",
+   "duyuru": "https://ggm.ticaret.gov.tr/duyurular/ncts-faz-5-uygulamasina-iliskin-gerekli-dokumanlara-bu-linkten-ulasilabilir"
+  },
+  {
+   "sayi": "E-96603261-102.03-00102834803",
+   "tarih": "2024-11-12",
+   "konu": "NCTS Faz-5 Geçiş Süreci (Yardım Hattı)",
+   "pdf": "https://ggm.ticaret.gov.tr/data/67378a2513b87632e0f367d8/NCTS Faz-5 Geçiş Süreci_Yardım Hattı.pdf",
+   "duyuru": "https://ggm.ticaret.gov.tr/duyurular/ncts-faz-5-uygulamasina-iliskin-gerekli-dokumanlara-bu-linkten-ulasilabilir",
+   "durum": "belirsiz"
+  },
+  {
+   "sayi": "E-96603261-102.03-00102966284",
+   "tarih": "2024-11-15",
+   "konu": "NCTS Faz 5 Çıkış Bildirimi Düzenlemesi",
+   "pdf": "https://ggm.ticaret.gov.tr/data/6737871e13b87632e0f367ca/NCTS Faz 5 Çıkış Bildirimi Düzenlemesi.pdf",
+   "duyuru": "https://ggm.ticaret.gov.tr/duyurular/ncts-faz-5-uygulamasina-iliskin-gerekli-dokumanlara-bu-linkten-ulasilabilir"
+  },
+  {
+   "sayi": "E-96603261-120-00102967612",
+   "tarih": "2024-11-15",
+   "konu": "NCTS Faz 5 E-İmza Uygulamaları",
+   "pdf": "https://ggm.ticaret.gov.tr/data/673780cd13b87632e0f367ba/NCTS Faz 5 E-İmza Uygulamaları_Ustyazi.pdf",
+   "duyuru": "https://ggm.ticaret.gov.tr/duyurular/ncts-faz-5-uygulamasina-iliskin-gerekli-dokumanlara-bu-linkten-ulasilabilir",
+   "durum": "belirsiz"
+  },
+  {
+   "sayi": "E-96603261-102.03-00102967861",
+   "tarih": "2024-11-15",
+   "konu": "NCTS Faz 5 Geçiş Süreci (Erişime Kapatılan Uygulamalar)",
+   "pdf": "https://ggm.ticaret.gov.tr/data/6737865b13b87632e0f367c5/NCTS Faz 5 Geçiş Süreci_Ustyazi.pdf",
+   "duyuru": "https://ggm.ticaret.gov.tr/duyurular/ncts-faz-5-uygulamasina-iliskin-gerekli-dokumanlara-bu-linkten-ulasilabilir",
+   "bitis": "2024-11-17",
+   "bolum": "Transit ve taşımacılık"
+  },
+  {
+   "sayi": "E-72093537-225.99-00109587906",
+   "tarih": "2025-05-23",
+   "konu": "Ukrayna Plakalı Taşıtlar-Süre Uzatımı",
+   "pdf": "https://ggm.ticaret.gov.tr/data/6834089613b8762dd8da9194/.Ukrayna Plakalı Taşıtlar-Süre Uzatımı.pdf",
+   "duyuru": "https://ggm.ticaret.gov.tr/duyurular/ukrayna-plakali-kisisel-kullanima-mahsus-tasitlara-sure-uzatimi-yapilmasi-hakkinda",
+   "bitis": "2025-12-31"
+  },
+  {
+   "sayi": "E-52856264-106.03-00127334641",
+   "tarih": "2026-10-09",
+   "konu": "Yetkilendirilmiş Yükümlülerin Karşılıklı Tanınması Anlaşmalarında Veri Paylaşım Onayı",
+   "pdf": "https://ggm.ticaret.gov.tr/data/6ad5f41b269de14a286a7eef/Yetkilendirilmiş Yükümlülerin Karşılıklı Tanınması Anlaşmalarında Veri Paylaşım Onayı_Ustyazi.pdf",
+   "duyuru": "https://ggm.ticaret.gov.tr/duyurular/yyslerimiz-icin-gumruklerde-ab-ile-karsilikli-tanima-devri-basliyor"
+  },
+  {
+   "sayi": "E-72093537-225.99-00130060058",
+   "tarih": "2026-12-24",
+   "konu": "Ukrayna Plakalı Kişisel Kullanıma Mahsus Kara Taşıtları-Süre Uzatımı",
+   "pdf": "https://ggm.ticaret.gov.tr/data/6b2e1a91269de152f0d0635e/Ukrayna Plakalı Kişisel Kullanıma Mahsus Kara Taşıtları-Süre Uzatımı_Ustyazi.pdf",
+   "duyuru": "https://ggm.ticaret.gov.tr/duyurular/ukrayna-plakali-kisisel-kullanima-mahsus-tasitlara-sure-uzatimi-yapilmasi-hakkinda-duyuru",
+   "bitis": "2027-06-30"
+  }
+ ]
+}

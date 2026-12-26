@@ -368,3 +368,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `kemt/` dosyaları değişmedi; KEMT Ocak 2026 tarihinde oranı kendiliğinden getirir.
 - Maviş'in ilk denetiminden sonra: 7480 sayılı Karar'ın ek mali yükümlülüğü `data/emy-7480.js` içinde, 31.01.2026'ya kadar uyarı ve elle giriş olarak durur (10804 kaldırdı). `import-gv-igv.py` artık İGV'nin harfli dipnotlarını da okur; 2025 ve 2026 dosyalarına eklendi, oranlar değişmedi. `uyarilar` 2026 verisinde de çalışır, `haric` alanı eklendi.
 - İkinci denetimden sonra: 2026'da açılan ve vergisi artmış görünen kodlar Ocak'ta elle; 7007 ve 7020'nin A.TR dipnotu (22) Ocak'ta teyit uyarısıyla gösterilir.
+
+### 26.12.2026 · Claude → Maviş · İşlenmiş tarım ürünlerinde GV ve tarım payı
+
+- `data/tarim-payi-2026.js` (üreten: `scripts/import-tarim-payi.py`), `modules/tarim-payi.js`. 3350 sayılı Karar m.9/4 ve m.10/4, (III) sayılı liste, Tablo 1 ve Tablo 2.
+- Denetlenecek kaynak: Resmî Gazete 31.12.2025/33124 (3. mükerrer), 10790 sayılı Karar s. 369–388; yıl içinde yalnız 11506 m.6 (11.07.2026; 2106.90.98.00.19'a dipnot 3).
+- `kemt/calculate.js`: tarım payı alınan kodda EMY tutarı girilmeden KDV kendiliğinden hesaplanmaz. `kemt/app.js`: EMY satırının üstünde payın notu. Sütunlar ve çıktı değişmedi.
+- Ocak 2026 elle: artan vergide 2025 oranı sürer (10790 geçici m.1), 2025 listesi işlenmedi. Bosna-Hersek GV sütununda var, tarım payı sütununda yok; payı elle.

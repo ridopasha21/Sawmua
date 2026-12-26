@@ -1,11 +1,12 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Gecikme faizi ve zammı hesabı
+## 26.12.2026: Gıdalarda gümrük vergisi ve tarım payı
 
-- Vergi Masası’nın altında “Gecikme faizi ve zammı” bölümü var. Vergi tutarı ve tarihler yazılınca faiz, zam ve ödenecek toplam, hangi günlere hangi oranın uygulandığıyla birlikte çıkar.
-- Yöntem Gümrük Genel Tebliği (Tahsilat İşlemleri) Seri No: 2 m.15’ten; tebliğin Ek-10 örneği birebir tutuyor (12.050 TL). Faiz gün hesabıyla, zam tam ay ve kalan günle hesaplanır.
-- 21.04.2006’dan bugüne on iki oran, Resmî Gazete bağlantılarıyla `data/gecikme-zammi.js` içinde. Son oran aylık %3,2 (12028 sayılı Karar, 27.11.2026). Daha eski tarihte hesap yapılmaz.
-- Eksik tarih varken ya da aynı günler hem faize hem zamma girerken toplam yazılmaz. Faiz sürerken oran değiştiyse veya ödeme günü oranların kontrol gününden sonraysa sonuç “ön hesap” diye yazılır. Vergi oranları ve öteki hesaplar değişmedi. Resmî Gazete takibi artık yeni gecikme zammı kararını da haber verir.
+- Çikolata, şekerleme, bisküvi, makarna, dondurma gibi 198 kodda gümrük vergisi artık kendiliğinden geliyor. Bu kodlar 3350 sayılı Karar'ın (III) sayılı listesinde (işlenmiş tarım ürünleri) ve siteye daha önce alınmamıştı.
+- Vergi Masası bu kodlarda tarım payını da hesaplıyor: 100 kg net ağırlık başına avro. Pay bileşime bağlıysa süt yağı, süt proteini, nişasta ve şeker oranı ya da bileşim kodu yazılıyor; kod Tablo 1'den, tutar Tablo 2'den geliyor. Menşe ülkenin payı ve dipnotlar da uygulanıyor; tıbbi mama, nihai kullanım ve Güney Kore nudılı gibi şarta bağlı muafiyetler soruluyor.
+- Tarım payı ek mali yükümlülük olarak KDV matrahına giriyor. Net kilo, kur ya da bileşim yazılmadıkça sıfır sayılmıyor, KDV ve toplam da verilmiyor.
+- KEMT'te tutar EMY satırına elle yazılıyor; sütunlar değişmedi. Araştırma kartı ve Sörf payı metin olarak gösteriyor.
+- Kapsam 01.02.2026 – 31.12.2026. Daha eski tarihte ve Bosna-Hersek'in tarım payında (tabloda yazmıyor) giriş elle.
 
 ## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
 
@@ -23,6 +24,19 @@
 
 - Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.
 - Siteye AB oranı alınmadı; vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Mevzuat’a dokuz tasarruflu yazı
+
+- Gümrükler Genel Müdürlüğünün kendi sitesindeki duyurularda yayımladığı dokuz yazı eklendi: NCTS Faz 5’e geçiş (altı yazı), Ukrayna plakalı taşıtlara süre uzatımı (23.05.2025 ve 24.12.2026) ve yetkilendirilmiş yükümlülerde karşılıklı tanıma için veri paylaşım onayı. Kitaplıkta 20 tasarruflu yazı oldu.
+- Metninde son günü yazan yazı, o gün geçince “Dönemi geçmiş” görünüyor. Hâlâ uygulandığı doğrulanamayan iki yazı “Doğrulanmadı” yazıyor.
+- Bakanlığın Tasarruflu Yazılar sayfasındaki 11 yazının metni resmî PDF’lerle yeniden karşılaştırıldı; fark yok.
+
+## 26.12.2026: Gecikme faizi ve zammı hesabı
+
+- Vergi Masası’nın altında “Gecikme faizi ve zammı” bölümü var. Vergi tutarı ve tarihler yazılınca faiz, zam ve ödenecek toplam, hangi günlere hangi oranın uygulandığıyla birlikte çıkar.
+- Yöntem Gümrük Genel Tebliği (Tahsilat İşlemleri) Seri No: 2 m.15’ten; tebliğin Ek-10 örneği birebir tutuyor (12.050 TL). Faiz gün hesabıyla, zam tam ay ve kalan günle hesaplanır.
+- 21.04.2006’dan bugüne on iki oran, Resmî Gazete bağlantılarıyla `data/gecikme-zammi.js` içinde. Son oran aylık %3,2 (12028 sayılı Karar, 27.11.2026). Daha eski tarihte hesap yapılmaz.
+- Eksik tarih varken ya da aynı günler hem faize hem zamma girerken toplam yazılmaz. Faiz sürerken oran değiştiyse veya ödeme günü oranların kontrol gününden sonraysa sonuç “ön hesap” diye yazılır. Vergi oranları ve öteki hesaplar değişmedi. Resmî Gazete takibi artık yeni gecikme zammı kararını da haber verir.
 
 ## 26.12.2026: Ana sayfada yalnız arama
 
