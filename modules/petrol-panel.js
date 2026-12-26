@@ -45,28 +45,38 @@ function tutarHesabi(gtip, tarih, satirlar) {
     const anahtar = r.sorulacak.map(x => x.key).join();
     if (anahtar !== sorulan) {
       sorulan = anahtar;
-      elle.replaceChildren(...r.sorulacak.map(x => { const [l, i] = alan(x.ad + ' oranı (%)', 'petrol-' + x.key); i.value = oranlar[x.key] ?? ''; i.addEventListener('input', () => { oranlar[x.key] = i.value; ciz(); }); l.append(el('small', x.neden)); return l; }));
+      elle.replaceChildren(...r.sorulacak.flatMap(x => {
+        const [l, i] = alan(x.ad + ' oranı (%)', 'petrol-' + x.key), yaz = v => { oranlar[x.key] = v; ciz(); };
+        i.value = oranlar[x.key] ?? ''; i.addEventListener('input', () => yaz(i.value)); l.append(el('small', x.tescil ? 'Listeden gelmeyen oranla sonuç varsayımdır.' : x.neden));
+        if (!x.tescil) return [l];
+        const s = el('label', 'Taşıt kayıt ve tescile tabi mi?'), sec = el('select'); sec.name = 'petrol-tescil';
+        for (const [v, ad] of [['', 'Seç'], [x.tescil, 'Evet: ÖTV %' + x.tescil], ['0', 'Hayır: ÖTV’ye girmez'], ['elle', 'Başka oran yaz']]) sec.append(Object.assign(el('option', ad), { value: v }));
+        const eski = oranlar[x.key] ?? ''; sec.value = ['', '0', x.tescil].includes(eski) ? eski : 'elle'; l.hidden = sec.value !== 'elle';
+        sec.addEventListener('change', () => { l.hidden = sec.value !== 'elle'; if (!l.hidden) i.value = ''; yaz(l.hidden ? sec.value : ''); });
+        s.append(sec); return [s, l];
+      }));
     }
     const t = el('table', '', 'ptr-fark ptr-tutarlar'), YOL = [['arama', 'Arama'], ['uretim', 'Üretim'], ['muafiyetsiz', 'Muafiyetsiz']];
     const satir = (ad, hucreler, cls = '') => { const tr = el('tr', '', cls), h = el('th', ad); h.scope = 'row'; tr.append(h, ...hucreler); t.append(tr); return h; };
-    const bas = el('tr'); bas.append(el('td'), ...YOL.map(([, ad]) => Object.assign(el('th', ad), { scope: 'col' }))); t.append(el('caption', 'Vergi tutarı (TL)'), bas);
+    const bas = el('tr'); bas.append(el('td'), ...YOL.map(([, ad]) => Object.assign(el('th', ad), { scope: 'col' }))); t.append(el('caption', 'Hesaplanan vergiler (TL)'), bas);
     for (const s of r.satirlar) {
       const h = satir(s.ad, YOL.map(([y]) => s[y].durum ? el('td', s[y].durum === 'alinmaz' ? 'Alınmaz' : ETIKET.belirsiz, 'ptr-' + s[y].durum) : el('td', s[y].tutar === null ? 'Eksik' : tl(s[y].tutar), s[y].tutar === null ? 'ptr-belirsiz' : '')));
-      if (s.oran) h.append(' ', el('small', s.oran));
+      if (s.oran) h.append(' ', el('small', s.oran + (r.varsayim.includes(s.ad) ? ' varsayım' : '')));
     }
     const tutarYaz = (k, on) => el('td', k === null ? 'Eksik' : (on ? on + ' ' : '') + tl(k), k === null ? 'ptr-belirsiz' : '');
-    satir('Toplam', YOL.map(([y]) => tutarYaz(r.toplam[y], r.enAz[y] ? 'en az' : '')), 'ptr-ayrilan');
-    satir('Fark', [...['arama', 'uretim'].map(y => tutarYaz(r.fark[y], r.enAz[y] ? 'en çok' : '')), el('td')], 'ptr-ayrilan');
+    satir('Ara toplam', YOL.map(([y]) => tutarYaz(r.toplam[y], r.enAz[y] ? 'en az' : '')), 'ptr-ayrilan');
+    satir('Bu kalemlerdeki fark', [...['arama', 'uretim'].map(y => tutarYaz(r.fark[y], r.enAz[y] ? r.belirsiz.map(x => x.ad).join(' ve ') + ' alınmazsa' : '')), el('td')], 'ptr-ayrilan');
     const haric = el('ul', '', 'ptr-sart'), madde = (ad, ne) => { const li = el('li'); li.append(el('b', ad + ': '), ne); haric.append(li); };
     for (const x of r.belirsiz) madde(x.ad, 'Doğrulanmadı. ' + (x.tutar === null ? 'Tutarı da belirlenemedi.' : 'Muafiyet uygulanmazsa ' + tl(x.tutar) + ' TL alınır.') + ' KDV alınan ithalatta KDV’yi de artırır.');
     const kalan = satirlar.filter(s => s.arama === 'belirsiz' && s.uretim === 'belirsiz' && !r.belirsiz.some(x => x.key === s.id) && s.id !== 'igv').map(s => s.ad);
     if (kalan.length) madde(kalan.join(', '), 'Petrol ithalatında doğrulanmadı. Menşeye veya ödeme şekline bağlı olduğu için muafiyetsiz sütunda da yok. Alınırsa KDV alınan ithalatta KDV’yi de artırır.');
     for (const ad of r.disarida) madde(ad, 'Eşyaya bağlı ve petrol için kayıt yok; hiçbir sütunda yok. Alınırsa KDV alınan ithalatta KDV’yi de artırır.');
-    madde('Damga vergisi ve harç', 'Muafiyette şartla alınmaz; muafiyetsiz ithalattaki tutarı burada hesaplanmıyor.');
+    madde('Damga vergisi ve harç', 'Muafiyette şartla alınmaz; muafiyetsiz ithalattaki tutarı ve KDV’ye etkisi burada yok.');
+    madde('Diğer giderler', 'Beyannamenin tesciline kadar yapılan ve KDV matrahına giren gider ve ödemeler (3065 m.21/c) burada yok.');
     // Telefonda satırlar ızgara olur; ekran okuyucu tabloyu yine tablo olarak okusun.
     t.setAttribute('role', 'table');
     for (const n of t.querySelectorAll('tr, th, td')) n.setAttribute('role', n.tagName === 'TR' ? 'row' : n.tagName === 'TD' ? 'cell' : n.scope === 'row' ? 'rowheader' : 'columnheader');
-    cikti.replaceChildren(t, el('p', 'Muafiyet şartları sağlanmışsa geçerlidir. Oranlar Diğer Ülkeler sütunundan; menşe indirimi yok.', 'ptr-not'), el('p', 'Toplama katılmayanlar', 'ptr-haric'), haric);
+    cikti.replaceChildren(t, el('p', 'Muafiyet şartları sağlanmışsa geçerlidir. Oranlar Diğer Ülkeler sütunundan; menşe indirimi yok. Ara toplam ve fark yalnız tablodaki vergiler içindir.' + (r.varsayim.length ? ' ' + r.varsayim.join(' ve ') + ' oranı elle yazıldı; sonuç varsayımdır.' : ''), 'ptr-not'), el('p', 'Hesapta olmayanlar', 'ptr-haric'), haric);
   };
   kiymet.addEventListener('input', ciz);
   return kap;

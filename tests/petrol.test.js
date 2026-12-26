@@ -92,8 +92,16 @@ test('Vergi tutarı: eksik oran sıfır sayılmaz, elle yazılınca hesap tamaml
   assert.deepEqual(eksik.sorulacak.map(x => x.key), ['otvTotal']);
   assert.deepEqual([eksik.toplam, eksik.fark], [{ arama: 0n, uretim: null, muafiyetsiz: null }, { arama: null, uretim: null }]);
   assert.deepEqual(eksik.disarida, ['TRT bandrolü']);
-  // ÖTV %10: üretim (100.000) 10.000 + KDV 22.000; muafiyetsiz (103.700) 3.700 + 10.370 + KDV 22.814
-  assert.deepEqual(tutarlar('870520000000', '2026-12-26', { otvTotal: '10' }).toplam, { arama: 0n, uretim: tl(32000), muafiyetsiz: tl(36884) });
+  // (II) sayılı liste, 87.05: kayıt ve tescile tabi taşıtta %4. Üretim 4.000 + KDV 20.800; muafiyetsiz 3.700 + 4.148 + KDV 21.569,60
+  assert.equal(eksik.sorulacak[0].tescil, '4');
+  const tescilli = tutarlar('870520000000', '2026-12-26', { otvTotal: '4' }), tescilsiz = tutarlar('870520000000', '2026-12-26', { otvTotal: '0' });
+  assert.deepEqual([tescilli.toplam, tescilli.varsayim], [{ arama: 0n, uretim: tl(24800), muafiyetsiz: tl(29417.6) }, []]);
+  assert.deepEqual([tescilsiz.toplam, tescilsiz.varsayim], [{ arama: 0n, uretim: tl(20000), muafiyetsiz: tl(24440) }, []]);
+  // Listeden gelmeyen oran varsayım diye işaretlenir; kapsam dışı tarihte liste oranı önerilmez
+  const elle = tutarlar('870520000000', '2026-12-26', { otvTotal: '10' });
+  assert.deepEqual([elle.toplam, elle.varsayim], [{ arama: 0n, uretim: tl(32000), muafiyetsiz: tl(36884) }, ['ÖTV']]);
+  assert.equal(tutarlar('870520000000', '2027-01-05').sorulacak.find(x => x.key === 'otvTotal').tescil, undefined);
+  assert.deepEqual(tutarlar('890520000000', '2026-12-26', { kdv: '20' }).varsayim, ['KDV']);
   assert.deepEqual(tutarlar('890520000000').sorulacak.map(x => x.key), ['kdv']);
   const kapsamDisi = tutarlar('843049000000', '2027-01-05');
   assert.deepEqual(kapsamDisi.toplam, { arama: null, uretim: null, muafiyetsiz: null });

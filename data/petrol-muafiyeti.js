@@ -32,8 +32,10 @@ export const SATIRLAR = Object.freeze([
       gorusler: [['Gümrük idaresi', 'Bir davada, ilave gümrük vergisini de petrol istisnasının içinde saydı. Mahkeme bu konuda hüküm kurmadı.']], dayanak: [['damping']] } },
   { id: 'kdv', ad: 'KDV', arama: 'alinmaz', uretim: 'istisnayok',
     metin: 'İstisna yalnız petrol araması için yapılan ithalatadır; ithalattan önce “ARAMA” ibareli ithal izni (EK: 7C) ve onaylı fatura gerekir. Üretim için yapılan ithalat bu istisnaya girmez; boru hattıyla taşımacılığın istisnası ayrıdır.', dayanak: [['kdv', 'm.13/c, m.16/1-a'], ['kdvTeblig', 'II/B-3.1.1, 3.1.2']] },
-  { id: 'otv', ad: 'ÖTV', yalniz: ['870520'], arama: 'alinmaz', uretim: 'istisnayok',
-    metin: 'Yalnız petrol aramasında kullanılacak 87.05 taşıtının ilk iktisabı, MAPEG’in ön izni ve istisna belgesiyle ÖTV’den istisnadır. (II) sayılı listede 87.05’in yalnız kayıt ve tescile tabi taşıtları var; bu taşıt listede değilse zaten bu vergiye girmez.', dayanak: [['otv', 'm.7/3-c'], ['otvTeblig', 'II/B-4']] },
+  { id: 'otv', ad: 'ÖTV', yalniz: ['870520'],
+    // (II) sayılı liste, 87.05 satırı; 27.03.2018 tarihli 2018/11542 sayılı Kararla metne işlenen oran. Yalnız kayıt ve tescile tabi taşıt için.
+    tescil: { oran: '4', baslangic: '2018-03-27' }, arama: 'alinmaz', uretim: 'istisnayok',
+    metin: 'Yalnız petrol aramasında kullanılacak 87.05 taşıtının ilk iktisabı, MAPEG’in ön izni ve istisna belgesiyle ÖTV’den istisnadır. (II) sayılı listede 87.05’in yalnız kayıt ve tescile tabi taşıtları var ve oranı %4; bu taşıt listede değilse zaten bu vergiye girmez.', dayanak: [['otv', 'm.7/3-c, (II) sayılı liste'], ['otvTeblig', 'II/B-4']] },
   { id: 'damping', ad: 'Dampinge karşı vergi', arama: 'belirsiz', uretim: 'belirsiz',
     metin: 'Kanun bu vergiyi açıkça saymıyor. Aşağıdaki görüşler bir petrol araması ithalatı davasındandır; üretime veya başka önlemlere taşınamaz.',
     gorusler: [['Gümrük idaresi', 'Bu davada, istisnanın yalnız gümrük vergisi ve ilave gümrük vergisi için olduğunu, dampinge karşı verginin ödeneceğini savundu.'], ['Danıştay', 'İstisnanın bu vergiyi de kapsadığını kabul etti; tahakkuk ve cezanın iptalini oyçokluğuyla onadı. Eşyanın Kanun kapsamında ithal edildiği tartışmasızdı ve eşya, Cumhurbaşkanının vergiye tabi tuttukları arasında değildi.']], dayanak: [['damping']] },

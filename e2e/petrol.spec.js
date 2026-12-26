@@ -86,7 +86,7 @@ for (const tema of ['light', 'dark']) test('Araştırma: kıymet girilince üç 
   await p.locator('summary').first().click();
   await expect(p.locator('.ptr-tutarlar')).toHaveCount(0);
   await p.locator('[name=petrol-kiymet]').fill('100000');
-  await expect(satir).toHaveText(['AramaÜretimMuafiyetsiz', 'GV %2,7AlınmazAlınmaz2.700,00', 'İGV %25AlınmazAlınmaz25.000,00', 'KDV %20Alınmaz20.000,0025.540,00', 'Toplam0,0020.000,0053.240,00', 'Fark53.240,0033.240,00']);
+  await expect(satir).toHaveText(['AramaÜretimMuafiyetsiz', 'GV %2,7AlınmazAlınmaz2.700,00', 'İGV %25AlınmazAlınmaz25.000,00', 'KDV %20Alınmaz20.000,0025.540,00', 'Ara toplam0,0020.000,0053.240,00', 'Bu kalemlerdeki fark53.240,0033.240,00']);
   await expect(p.locator('.ptr-tutar')).toContainText('Dampinge karşı vergi, Ek mali yükümlülük, KKDF: Petrol ithalatında doğrulanmadı');
   await p.locator('[name=petrol-kiymet]').fill('123456789,50');
   await expect(satir.last()).toContainText('65.728');
@@ -97,14 +97,20 @@ for (const tema of ['light', 'dark']) test('Araştırma: kıymet girilince üç 
   await page.goto('/kart/?gtip=820713000000&tarih=2026-06-01');
   await p.locator('summary').first().click(); await p.locator('[name=petrol-kiymet]').fill('100000');
   await expect(satir.nth(2)).toHaveText('İGV %25DoğrulanmadıDoğrulanmadı25.000,00');
-  await expect(satir.nth(4)).toHaveText('Toplamen az 0,00en az 20.000,0053.240,00');
+  await expect(satir.nth(4)).toHaveText('Ara toplamen az 0,00en az 20.000,0053.240,00');
+  await expect(satir.nth(5)).toHaveText('Bu kalemlerdeki farkİGV alınmazsa 53.240,00İGV alınmazsa 33.240,00');
   await expect(p.locator('.ptr-tutar')).toContainText('Muafiyet uygulanmazsa 25.000,00 TL alınır');
   // Kaydı olmayan oran sorulur, sıfır sayılmaz
   await page.goto('/kart/?gtip=870520000000');
   await p.locator('summary').first().click(); await p.locator('[name=petrol-kiymet]').fill('100000');
-  await expect(satir.nth(5)).toHaveText('Toplam0,00EksikEksik');
-  await p.locator('[name=petrol-otvTotal]').fill('10');
-  await expect(satir.nth(5)).toHaveText('Toplam0,0032.000,0036.884,00');
-  await expect(p.locator('[name=petrol-otvTotal]')).toBeFocused();
+  await expect(satir.nth(5)).toHaveText('Ara toplam0,00EksikEksik');
+  const tescil = p.locator('[name=petrol-tescil]'), elle = p.locator('[name=petrol-otvTotal]');
+  await expect(elle).toBeHidden();
+  await tescil.selectOption('4'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0024.800,0029.417,60');
+  await expect(p.locator('.ptr-tutar')).not.toContainText('varsayım');
+  await tescil.selectOption('0'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0020.000,0024.440,00');
+  await tescil.selectOption('elle'); await expect(satir.nth(5)).toHaveText('Ara toplam0,00EksikEksik');
+  await elle.fill('10'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0032.000,0036.884,00');
+  await expect(p.locator('.ptr-tutar')).toContainText('ÖTV oranı elle yazıldı; sonuç varsayımdır'); await expect(elle).toBeFocused();
   expect(await sigar(page)).toBe(true); expect(hatalar).toEqual([]);
 });

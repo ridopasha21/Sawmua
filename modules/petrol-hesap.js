@@ -3,6 +3,7 @@
 // “Doğrulanmadı” olan vergi toplama katılmaz, tutarıyla ayrıca bildirilir. Eksik oran sıfır sayılmaz: o sütunun toplamı verilmez.
 // KDV matrahına yalnız ithalatta ödenen vergiler girer (3065 m.21/b); alınmayan GV ve İGV matrahı artırmaz.
 import { bosGirdi, kalemHesapla } from './hesap-motoru.js';
+import { kapsamUyarisi } from './veri-kapsami.js';
 
 const KALEMLER = [['gv', 'gv', 'GV'], ['igv', 'igv', 'İGV'], ['emy', 'emy', 'EMY'], ['otvTotal', 'otv', 'ÖTV'], ['kdv', 'kdv', 'KDV']];
 // Eşyanın cihazına ya da türüne bağlı kesintiler: petrol kaydı yok, üç sütunda da dışarıda tutulup ayrıca yazılır.
@@ -12,7 +13,7 @@ const kurus = k => k / 100n + ',' + (k % 100n).toString().padStart(2, '0');
 
 /**
  * satirlar: petrolSatirlari(onek, tarih) · oranlar: kaydı olmayan vergi için elle yazılan oran { otvTotal: '…' }
- * Dönüş: { hata } ya da { satirlar, toplam, fark, enAz, sorulacak, belirsiz, disarida }; tutarlar kuruş (BigInt), bilinmeyen null.
+ * Dönüş: { hata } ya da { satirlar, toplam, fark, enAz, sorulacak, belirsiz, varsayim, disarida }; tutarlar kuruş (BigInt), bilinmeyen null.
  */
 export function petrolTutarlari({ gtip, tarih, kiymet, satirlar, oranlar = {} }) {
   const calistir = elle => kalemHesapla({ ...bosGirdi(tarih), gtip, kiymet, elle });
@@ -20,7 +21,10 @@ export function petrolTutarlari({ gtip, tarih, kiymet, satirlar, oranlar = {} })
   if (kiymetHatasi) return { hata: kiymetHatasi.metin };
   if (!kayit.kiymet.tl) return { hata: 'CIF kıymeti yaz.' };
   const kayitta = key => kayit.satirlar.find(s => s.key === key);
-  const sorulacak = KALEMLER.filter(([key]) => { const s = kayitta(key); return s && s.tutar === null && !s.oranMetni; }).map(([key, , ad]) => ({ key, ad, neden: key === 'otvTotal' && satirlar.some(s => s.id === 'otv') ? 'Oran taşıta göre değişir; doğruladığın oranı yaz. Taşıt ÖTV listesinde değilse 0 yaz. Asgari maktu tutar burada hesaba girmez.' : key === 'kdv' && !/^Oran kaydı/.test(kayitta(key).neden) ? 'Oran koşula bağlı; doğruladığın oranı yaz.' : 'Bu tarih için oran kaydı yok; doğruladığın oranı yaz.' }));
+  const kayitliTescil = satirlar.find(s => s.id === 'otv')?.tescil, tescil = kayitliTescil && tarih >= kayitliTescil.baslangic && !kapsamUyarisi(tarih) ? kayitliTescil : null;
+  const sorulacak = KALEMLER.filter(([key]) => { const s = kayitta(key); return s && s.tutar === null && !s.oranMetni; }).map(([key, , ad]) => ({ key, ad, neden: key === 'kdv' && !/^Oran kaydı/.test(kayitta(key).neden) ? 'Oran koşula bağlı; doğruladığın oranı yaz.' : 'Bu tarih için oran kaydı yok; doğruladığın oranı yaz.',
+    // Taşıtta ÖTV kayıt ve tescil şartına bağlı: şart sorulur, oran listeden gelir.
+    ...(key === 'otvTotal' && tescil ? { tescil: tescil.oran } : {}) }));
 
   const ortak = Object.fromEntries(DISARIDA.map(([key]) => [key, SIFIR]));
   for (const { key } of sorulacak) if (String(oranlar[key] ?? '').trim()) ortak[key] = { oran: String(oranlar[key]).trim() };
@@ -40,6 +44,8 @@ export function petrolTutarlari({ gtip, tarih, kiymet, satirlar, oranlar = {} })
   const tutar = (yol, key) => { const s = sonuc[yol].satirlar.find(x => x.key === key); return s ? s.tutar : 0n; };
 
   const cikti = { satirlar: [], toplam: {}, fark: {}, enAz: {}, sorulacak, belirsiz: [],
+    // Kayıttan gelmeyen, elle yazılan oran: sonuç varsayımdır
+    varsayim: sorulacak.filter(x => ortak[x.key] && !(x.tescil && ['0', x.tescil].includes(ortak[x.key].oran))).map(x => x.ad),
     disarida: DISARIDA.filter(([key]) => kayitta(key)?.tutar !== 0n).map(([, ad]) => ad) };
   for (const [key, id, ad] of KALEMLER) {
     const normal = tutar('muafiyetsiz', key);
