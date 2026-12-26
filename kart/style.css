@@ -183,6 +183,11 @@
 .mense-tablo tr.secili td{background:var(--sub);font-weight:600}
 .mense-ulkeler{overflow-wrap:anywhere}
 .mense-ulkeler details summary{cursor:pointer;color:var(--link)}
+.mense-giris label{display:grid;gap:4px;max-width:22rem;margin-top:10px;font-weight:600}.mense-giris small{color:var(--muted);font-weight:500}
+.mense-durum:empty{display:none}.mense-durum{margin:8px 0}
+.mense-tablo p{margin:3px 0 0}#mense-tablo .mense-onlem{color:var(--warning);font-weight:600}
+.mense-tutar{font-variant-numeric:tabular-nums}.mense-tutar small{display:block;color:var(--muted);font-weight:500}
+@media (max-width:640px){.mense-tablo.tutarli,.mense-tablo.tutarli :is(thead,tbody){display:block}.mense-tablo.tutarli tr{display:flex;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)}.mense-tablo.tutarli tr>*{flex:0 0 3.6rem;border:0;padding:2px 6px}.mense-tablo.tutarli tr>:nth-last-child(2){flex:1 1 0;white-space:normal}.mense-tablo.tutarli tr>:last-child{flex:1 1 100%}.mense-tablo.tutarli tr.secili{background:var(--sub)}}
 
 /* Solda tarife ağacı, sağda araştırma bölümleri. */
 .kart-paneller{display:grid;gap:16px;margin-top:18px}
