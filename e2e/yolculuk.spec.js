@@ -65,7 +65,7 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
       const d = document.querySelector('.gecis canvas');
       if (d) {
         bas ||= t; sessionStorage.sure = t - bas; if (document.querySelector('.gecis-cikis')) sessionStorage.cikis = 1;
-        if (t - son > 250 && !sessionStorage.cikis) {
+        if (t - son > 200 && !sessionStorage.cikis) {
           son = t; const k = Object.assign(document.createElement('canvas'), { width: 390, height: 844 }), c = k.getContext('2d'); c.drawImage(d, 0, 0, 390, 844); const v = c.getImageData(0, 0, 390, 844).data, n = { parlak: 0, altin: 0, mavi: 0 };
           for (let i = 0; i < v.length; i += 4) { if (v[i + 1] > 110) n.parlak++; if (v[i] > 110 && v[i + 2] < v[i] * .55) n.altin++; if (v[i + 2] > 70 && v[i] < v[i + 2] * .45) n.mavi++; }
           for (const ad in n) sessionStorage[ad] = Math.max(sessionStorage[ad] || 0, n[ad]);
@@ -80,7 +80,7 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   await expect(page).toHaveURL(/\/akademi\/$/);
   await expect(page.locator('.gecis')).toHaveCount(0);
   const dunya = await oku();
-  expect(dunya.sure).toBeGreaterThan(1500); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(300); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
+  expect(dunya.sure).toBeGreaterThan(1100); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(300); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
   await page.waitForLoadState('networkidle');
   await olc();
   await page.evaluate(() => document.querySelector('a[href="../kart/"]').click());
@@ -88,7 +88,7 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   await expect(page.locator('.gecis')).toHaveCount(0);
   const kart = await oku();
   if (!tekSayfa) expect(yarilar).toEqual(['gecis-dunya,gecis-uzay,gecis-uzay', 'gecis-ac,gecis-ac']);
-  expect(kart.sure).toBeGreaterThan(1500); expect(kart.altin).toBeGreaterThan(1500); expect(kart.mavi).toBeGreaterThan(3000); expect(kart.cikis).toBe(tekSayfa ? 1 : undefined);
+  expect(kart.sure).toBeGreaterThan(1100); expect(kart.altin).toBeGreaterThan(1500); expect(kart.mavi).toBeGreaterThan(3000); expect(kart.cikis).toBe(tekSayfa ? 1 : undefined);
   expect(hata).toEqual([]);
 });
 

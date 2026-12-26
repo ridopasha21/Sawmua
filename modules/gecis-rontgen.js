@@ -3,7 +3,7 @@
 import { AG_VS, BEYAZ, GOK_FS, GOK_VS, GRI, ISIK, KIRMIZI, KOYU, KUM, MAVI, METAL, PETROL, TANE_FS, TASITLAR, YER, YER_VS, YILDIZ, agFs, govde, kare, yerTanecikleri } from './yolculuk.js';
 import { glAraci } from './gl-araci.js';
 
-const DAIRE = Math.PI * 2, BAS = 2.5, HIZ = 3, CEKICI = TASITLAR[0];
+const DAIRE = Math.PI * 2, BAS = 2.5, HIZ = 3.9, CEKICI = TASITLAR[0];
 /** Kapının s saniye sonraki yeri (çekici duruyor gibi görünür, kapı ve yol geriye kayar); 3,4 burnun önü, 2,1 konteynerin önü, -3,1 arkası. Sahne açıldığında kapı kabini geçmiştir. */
 export const kapiYeri = s => 2.4 - s * HIZ;
 // Konteynerin içi: koliler, variller, beyaz eşya, lastikler, bisiklet ve gizlenmiş bir paket (metre; kutunun ortasına göre)

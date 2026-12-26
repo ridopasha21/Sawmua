@@ -5,8 +5,8 @@ import { sahneOynar } from './animasyon.js';
 const kok = new URL('../', import.meta.url), YER = { ay: '../ay.webp' }, RESIM = {};
 const cozul = ad => { const r = resim(ad); return r.decode().then(() => r); }, resim = ad => RESIM[ad] ??= og('img', { src: new URL(YER[ad], import.meta.url).href, alt: '' });
 const ARASTIRMA = new Set(['kart', 'sorf', 'avci', 'tarife-yil', 'tarife', 'gtip', 'karsilastir-tarih']);
-// Sahne görünmeye başladıktan bu kadar sonra yola çıkılır; yeni sayfa bu sırada iner. Dokunuştan açılan sayfaya bütünü yaklaşık iki buçuk saniyedir. Sahne BEKLE içinde hazır olmazsa (ağır cihaz, yavaş ağ) beklenmez, sayfaya gidilir.
-const SURE = { dunya: 1900, rontgen: 1900 }, CIKIS = 400, BEKLE = 900, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
+// Sahne görünmeye başladıktan bu kadar sonra yola çıkılır; yeni sayfa bu sırada iner. Dokunuştan açılan sayfaya bütünü yaklaşık iki saniyedir. Sahne BEKLE içinde hazır olmazsa (ağır cihaz, yavaş ağ) beklenmez, sayfaya gidilir.
+const SURE = { dunya: 1350, rontgen: 1450 }, CIKIS = 350, BEKLE = 900, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
 let ortu = null, zaman = 0, kare = 0, birak;
 
 const bolumAdi = (u, site = kok.href) => new URL(u).pathname.slice(new URL(site).pathname.length).replace(/index\.html$/, '').replace(/\/$/, '');

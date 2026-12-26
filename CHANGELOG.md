@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Bölüm geçişi hızlandı
+
+- Bölümler arası geçiş artık yaklaşık iki saniye; ilk geçişteki on saniyelik uzun hâl kalktı. Dünya hızla dönüp altın Türkiye'de duruyor, ticaret yolları bir anda yayılıyor, yeni sayfa hemen açılıyor. Röntgenli çekici de aynı sürede geçiyor. Dokunan yine beklemeden geçer.
+- Sahne çok daha hafif çiziliyor, yavaş telefonda takılması azaldı. Hazırlığı açılan sayfayı kilitlemiyor.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Bölüm geçişinde Türkiye'den yayılan altın ticaret yolları
 
 - Geçişte dünya yıldızlı uzay boşluğunda, hep aynı uzaklıkta dönüyor; altın Türkiye baştan görünüyor, döndükçe ortaya geliyor. Türkiye'den çıkan ince altın ticaret yolları bütün dünyayı sarıyor; bazılarında altın tanecikten küçük uçaklar sırayla gidiyor ve geliyor; altın iz yalnız arkalarında.

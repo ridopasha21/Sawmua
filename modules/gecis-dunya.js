@@ -4,17 +4,17 @@
 // Düz tuvale çizilir (sahnenin motorunu beklemez); değişmeyen gök ve küre zemini bir kez çizilir. Noktalar her karede doğrudan resmin sayılarına yazılır: on binlerce küçük kare çizmekten çok daha hafiftir.
 import { KARA, TURKIYE } from './gecis-dunya-noktalari.js';
 
-const RAD = Math.PI / 180, R = 2, EV = [35, 39], KAFES = 92000, YURT = .155, TANE = 430, UCAK_TANE = 420, DURUL = .45;
+const RAD = Math.PI / 180, R = 2, EV = [35, 39], KAFES = 92000, YURT = .155, TANE = 430, UCAK_TANE = 420;
 /** Sahnenin tamamlandığı an (sn): her şey birlikte yavaşlayıp durmuş, altın Türkiye ortada. Sayfa bu durgunlukta değişir. */
-export const SON = 1.9;
+export const SON = 1.35;
 /** Uçağın boyunun yarısı (telefonda, ekran noktası). */
 export const UCAK_BOY = 4.6;
 /** Ticaret yollarının uzak uçları (boylam, enlem). Türkiye'den bakınca yönleri birbirinden ayrıdır, yan yana iki yol çift çizgi gibi görünmez; uzun yollar kenardan aşıp dünyanın arkasına dolanır. */
 export const LIMAN = { anchorage: [-150, 61], honolulu: [-157.8, 21.3], yakutsk: [129.7, 62], novosibirsk: [82.9, 55], seul: [127, 37.5], sanghay: [121.5, 31.2], hongkong: [114.2, 22.3], delhi: [77.2, 28.6], sidney: [151.2, -33.9], perth: [115.9, -32], seyseller: [55.5, -4.6], antananarivo: [47, -19], kap: [18.4, -33.9], luanda: [13.2, -8.8], lagos: [3.4, 6.4], saopaulo: [-46.3, -24], dakar: [-17.4, 14.7], lima: [-77, -12], bogota: [-74, 4.6], havana: [-82.4, 23.1], newyork: [-74, 40.7], reykjavik: [-20, 64.5], losangeles: [-118, 34], vancouver: [-123, 49.3] };
 /** Uçaklar: yön (1 Türkiye'den gider, -1 Türkiye'ye gelir) ve kalkış anı (sn; eksiyse sahne açıldığında yoldadır). Hepsi aynı hızla uçar, sırayla kalkar ve inerler. */
-export const UCUS = { lagos: [-1, -1.35], delhi: [1, .1], newyork: [-1, -2.45], antananarivo: [1, .7] };
+export const UCUS = { lagos: [-1, -.8], delhi: [1, .05], newyork: [-1, -1.32], antananarivo: [1, .45] };
 /** Uçakların yer üstündeki hızı (derece / sn). */
-export const HIZ = 20;
+export const HIZ = 38;
 /** Yolun Türkiye'den uzunluğu (derece). */
 export const uzunluk = p => Math.acos(ic(kure(...EV), kure(...p))) / RAD;
 
@@ -93,8 +93,8 @@ export function dunya(tuval, en, boy, kat = 1) {
   };
   let yavasAn = Infinity, yavas = 0;   // zayıf cihazda karaların yarısı sönerek çekilir; birden eksilmez, sıçrama görünmez
   return gecen => {
-    // Uzaklık değişmez; dönüş, yollar ve uçaklar sahne boyunca sürer, son yarım saniyede birlikte durulur (s: sahnenin kendi saati)
-    const t0 = performance.now(), gel = yumusak(0, .3, gecen), s = gecen < SON - DURUL ? gecen : SON - DURUL / 2 - (1 - sik((gecen - SON) / DURUL + 1)) ** 2 * DURUL / 2, x = s / (SON - DURUL / 2), boylam = ara(4, 28, x), enlem = ara(27, 33, x);
+    // Hız duygusu: dünya, yollar ve uçaklar hızlı girer, gittikçe yavaşlayıp birlikte durur (x: 0..1; s: sahnenin kendi saati, baştaki hızı sondakinden çok)
+    const t0 = performance.now(), gel = yumusak(0, .2, gecen), x = 1 - (1 - sik(gecen / SON)) ** 2, s = x * SON * .8, boylam = ara(-22, 28, x), enlem = ara(27, 33, x);
     const geri = kure(boylam, enlem), sag = birim(carp([0, 1, 0], geri)), yuk = carp(geri, sag), lamba = birim(geri.map((v, i) => v - sag[i] * .12 + yuk[i] * .3)), [gx, gy, gz] = geri, [sx, sy, sz] = sag, [ux, uy, uz] = yuk, [lx, ly, lz] = lamba;
     // Ekrandaki yer; öbür yüzde kalan nokta null
     const izdus = (p, ek = 0) => { const d = ic(p, geri), z = uzak - d, a = ic(p, sag), b = ic(p, yuk); if (!ek && d < ufuk && Math.hypot(a, b) / z < R / Math.sqrt(uzak * uzak - R * R)) return null; return [X + a / z * F, Y - b / z * F, z]; };
@@ -115,7 +115,7 @@ export function dunya(tuval, en, boy, kat = 1) {
     // Boş yollar Türkiye'den dışarı uzar. Uçaklı yolda çizgi yalnız uçağın ardındadır: uçuşun başladığı yerden uçağa kadar, uçak gittikçe uzar; önünde çizgi yoktur.
     const e0 = Math.max(1, Math.min(en, boy) / 390 * .85) * kat, uclar = [], cizgi = Array.from({ length: 12 }, () => []), kenarda = d => d < ufuk * 1.01 ? 0 : gel * (.5 + .5 * yumusak(ufuk, ufuk + .3 * R, d));
     for (const [n, { nokta, tane, w, iz, ucus }] of yollar.entries()) {
-      let alt = tane[0], ust = 1.12 * (1 - (1 - sik((s + .55 - n * 7 % 24 * .018) / (1.15 + w * .3))) ** 2), q = -9, isik = 0;
+      let alt = tane[0], ust = 1.12 * (1 - (1 - sik((s + .22 - n * 7 % 24 * .009) / (.7 + w * .16))) ** 2), q = -9, isik = 0;
       if (ucus) {
         const [yon, ta, sure] = ucus, giden = yon > 0, x = sik((s - ta) / sure); if (!x) continue;
         q = giden ? sabitHiz(x) : 1 - sabitHiz(x); const y = nokta(q), O = izdus(y), G = izdus(nokta(q + yon * .015));

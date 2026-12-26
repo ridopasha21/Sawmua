@@ -91,11 +91,11 @@ test('her sayfa geçişe izni sayfanın başında verir (yoksa tarayıcı yeni s
 const sure = ad => Number(readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(new RegExp(`SURE = \\{.*?${ad}: (\\d+)`))[1]) / 1000;
 test('bölüm geçişinde ticaret yolları Türkiye’den yayılır; bazılarında uçak gider, bazılarında gelir', async () => {
   const { UCUS, LIMAN, SON, HIZ, uzunluk } = await import('../modules/gecis-dunya.js'), u = Object.entries(UCUS);
-  assert.equal(sure('dunya'), Math.round(SON * 1000) / 1000); assert.ok(sure('dunya') <= 2 && sure('rontgen') <= 2, 'geçiş uygun sürede: açılışla birlikte yaklaşık iki buçuk saniye');
+  assert.equal(sure('dunya'), Math.round(SON * 1000) / 1000); assert.ok(sure('dunya') <= 1.6 && sure('rontgen') <= 1.6, 'geçiş hızlı: açılışla birlikte yaklaşık iki saniye');
   assert.ok(Object.keys(LIMAN).length > u.length, 'bazı yollar boş'); assert.ok(u.filter(([, [y]]) => y === 1).length >= 2, 'giden'); assert.ok(u.filter(([, [y]]) => y === -1).length >= 2, 'gelen'); assert.ok(u.some(([, [, t]]) => t < 0), 'sahne açıldığında yolda uçak var');
   assert.ok(Object.values(LIMAN).filter(p => uzunluk(p) > 90).length >= 5, 'uzun yollar dünyanın arkasına dolanır');
   const kalkis = u.map(([, [, t]]) => t).sort((a, b) => a - b), varis = u.map(([ad, [, t]]) => t + uzunluk(LIMAN[ad]) / HIZ).sort((a, b) => a - b);
-  for (const l of [kalkis, varis]) l.forEach((t, i) => { if (i) assert.ok(t - l[i - 1] >= .35, 'uçaklar aynı anda kalkmaz, inmez: ' + l); });
+  for (const l of [kalkis, varis]) l.forEach((t, i) => { if (i) assert.ok(t - l[i - 1] >= .2, 'uçaklar aynı anda kalkmaz, inmez: ' + l); });
   // Yolların Türkiye'den çıkış yönleri birbirinden ayrık: yan yana iki yol çift çizgi gibi görünmez
   const D = Math.PI / 180, yon = Object.values(LIMAN).map(([bo, en]) => { const d = (bo - 35) * D; return (Math.atan2(Math.sin(d) * Math.cos(en * D), Math.cos(39 * D) * Math.sin(en * D) - Math.sin(39 * D) * Math.cos(en * D) * Math.cos(d)) / D + 360) % 360; }).sort((a, b) => a - b);
   yon.forEach((y, i) => assert.ok((yon[(i + 1) % yon.length] - y + 360) % 360 > 7, String(y)));

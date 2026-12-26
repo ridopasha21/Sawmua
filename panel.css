@@ -201,15 +201,15 @@ a[href$="/akademi/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 /* Bölüm geçişi (modules/gecis.js): ilk yarı eski sayfada, ::view-transition-old ile biten yarı yeni sayfada oynar. */
 .gecis{position:fixed;inset:0;z-index:40;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .gecis-uzay,.gecis-gok{position:absolute;inset:0}
-.gecis-uzay{background:radial-gradient(circle 80vh at 50% 50%,#081a1d,#040c0e);view-transition-name:gecis-uzay;animation:gecis-belir .22s ease-out both}
-.gecis-dunya{position:absolute;inset:0;width:100%;height:100%;view-transition-name:gecis-dunya;animation:gecis-belir .25s ease-out both}
+.gecis-uzay{background:radial-gradient(circle 80vh at 50% 50%,#081a1d,#040c0e);view-transition-name:gecis-uzay;animation:gecis-belir .18s ease-out both}
+.gecis-dunya{position:absolute;inset:0;width:100%;height:100%;view-transition-name:gecis-dunya;animation:gecis-belir .18s ease-out both}
 @property --gecis-r{syntax:"<percentage>";inherits:false;initial-value:0%}
-::view-transition-old(gecis-uzay),::view-transition-old(gecis-dunya){-webkit-mask:radial-gradient(circle at 50% 50%,#0000 var(--gecis-r),#000 calc(var(--gecis-r) + 40%));mask:radial-gradient(circle at 50% 50%,#0000 var(--gecis-r),#000 calc(var(--gecis-r) + 40%));animation:gecis-uzay .62s cubic-bezier(.5,0,.4,1) both}
-::view-transition-old(gecis-dunya){animation:gecis-uzay .62s cubic-bezier(.5,0,.4,1) both,gecis-dunya .62s cubic-bezier(.5,0,.4,1) both}.gecis-cikis .gecis-dunya{animation:gecis-dunya .4s cubic-bezier(.6,0,.8,.6) both}.gecis-cikis .gecis-tarama{animation:gecis-belir .4s ease-in reverse both}
+::view-transition-old(gecis-uzay),::view-transition-old(gecis-dunya){-webkit-mask:radial-gradient(circle at 50% 50%,#0000 var(--gecis-r),#000 calc(var(--gecis-r) + 40%));mask:radial-gradient(circle at 50% 50%,#0000 var(--gecis-r),#000 calc(var(--gecis-r) + 40%));animation:gecis-uzay .5s cubic-bezier(.45,0,.3,1) both}
+::view-transition-old(gecis-dunya){animation:gecis-uzay .5s cubic-bezier(.45,0,.3,1) both,gecis-dunya .5s cubic-bezier(.45,0,.3,1) both}.gecis-cikis .gecis-dunya{animation:gecis-dunya .35s cubic-bezier(.6,0,.8,.6) both}.gecis-cikis .gecis-tarama{animation:gecis-belir .35s ease-in reverse both}
 @keyframes gecis-belir{from{opacity:0}}@keyframes gecis-uzay{from{--gecis-r:-40%}to{--gecis-r:100%}}@keyframes gecis-dunya{55%{opacity:.9}to{transform:scale(1.9);opacity:0}}
-.gecis-gok{background:radial-gradient(120% 90% at 50% 42%,#12363c,#0c2226 58%,#071518);view-transition-name:gecis-gok;--ortu:linear-gradient(100deg,#000 42%,#0000 58%) 0 0/300% 100%;-webkit-mask:var(--ortu);mask:var(--ortu);animation:gecis-ort .28s cubic-bezier(.45,.1,.5,1) both}
-.gecis-tarama{position:absolute;inset:0;width:100%;height:100%;view-transition-name:gecis-tarama;animation:gecis-belir .28s ease-out both}
-::view-transition-old(gecis-gok),::view-transition-old(gecis-tarama){--ortu:linear-gradient(100deg,#0000 42%,#000 58%) 100% 0/300% 100%;-webkit-mask:var(--ortu);mask:var(--ortu);animation:gecis-ac .6s cubic-bezier(.5,0,.4,1) both}
+.gecis-gok{background:radial-gradient(120% 90% at 50% 42%,#12363c,#0c2226 58%,#071518);view-transition-name:gecis-gok;--ortu:linear-gradient(100deg,#000 42%,#0000 58%) 0 0/300% 100%;-webkit-mask:var(--ortu);mask:var(--ortu);animation:gecis-ort .22s cubic-bezier(.45,.1,.5,1) both}
+.gecis-tarama{position:absolute;inset:0;width:100%;height:100%;view-transition-name:gecis-tarama;animation:gecis-belir .2s ease-out both}
+::view-transition-old(gecis-gok),::view-transition-old(gecis-tarama){--ortu:linear-gradient(100deg,#0000 42%,#000 58%) 100% 0/300% 100%;-webkit-mask:var(--ortu);mask:var(--ortu);animation:gecis-ac .48s cubic-bezier(.5,0,.4,1) both}
 @keyframes gecis-ort{from{-webkit-mask-position:100% 0;mask-position:100% 0}}@keyframes gecis-ac{to{-webkit-mask-position:0 0;mask-position:0 0}}
 html.animasyonsuz :is(*,*::before,*::after){transition:none!important;animation:none!important;scroll-behavior:auto!important}html.animasyonsuz::view-transition-group(*),html.animasyonsuz::view-transition-old(*),html.animasyonsuz::view-transition-new(*){animation:none!important}
 @media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
