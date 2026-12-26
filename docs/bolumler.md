@@ -5,7 +5,7 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 | Bölüm | Sayfa | Motor | Veri | Not |
 |---|---|---|---|---|
 | Vergi Masası | `hesap/` | `modules/hesap-motoru.js` | | Hesabı `kemt/calculate.js` yapar; damping ve korunma yalnız uyarı olarak görünür, tutara eklenmez |
-| Araştırma | `kart/` | | | GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı. Ne sormalı (`kart/soru.js`, `modules/ayirt-edici.js`), Gerekçe sayfası (`kart/gerekce.js`), Kararlarım (`modules/kararlar.js`, yalnız tarayıcıda) |
+| Araştırma | `kart/` | `modules/izahname.js` | `data/tarife/izahname/` | İzahname metni `kaynak/izahname/NN.txt`’den `scripts/izahname.py` ile üretilir. GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı. Ne sormalı (`kart/soru.js`, `modules/ayirt-edici.js`), Gerekçe sayfası (`kart/gerekce.js`), Kararlarım (`modules/kararlar.js`, yalnız tarayıcıda) |
 | KEMT varakası | `kemt/` | `kemt/calculate.js` | | Yazdırma öncesi kontrol `modules/ikinci-goz.js` |
 | GTİP Saptırması Avcısı (Tarife Karşılaştırma) | `avci/` | `modules/avci.js`, aday pozisyonlar `modules/emsal-motoru.js` | `data/btb/`, `data/tarife/karistirma.json` (türetilmiş) | Ölçüm `scripts/avci-olcum.mjs`; motor değişince önce/sonra aynı kümede ölçülür. Alt sınırlar `tests/avci-isabet.test.js` |
 | Yabancı Plakalı Taşıtlar | `tasit/` | `modules/tasit.js` | `data/tasit/` | Proje sahibinin açık onayıyla birleştirildi |

@@ -1,0 +1,93 @@
+@1665
+# genel
+Bu Fasıl nikel, nikel alaşımlarını ve nikelden eşyayı kapsar.
+Nikel nispeten sert, 1453 “C’de eriyen, grimsi beyaz renkte, dövülebilir, işlenebilir, mukavemeti yüksek, oksidasyona ve aşınmaya karşı dirençli olan ve ferro-manyetik bir metaldir.
+@1666
+Nikel esas olarak birçok alaşımın, özellikle çelik alaşımlarının üretiminde, bir çok kimyasal reaksiyonlarda katalizör olarak ve diğer metallerin kaplanmasında (genellikle elektrodepozisyonla kaplanmasında) kullanılır. Ayrıca, saf dövme nikel kimyasal imalat yapan fabrikalarda yaygın olarak kullanılır. Buna ek olarak nikel ve nikel alaşımları madeni para yapımında da kullanılırlar.
+XV. Bölümün 5 nolu Not hükmüne göre bu Fasılda yer alabilen başlıca nikel alaşımlar aşağıdakileri kapsar.
+(1) **Demir-nikel alaşımları.** Bunlar düşük histerize ve yüksek manyetik geçirgenlik özelliklerinden dolayı denizaltı kablolarında, indüksiyon bobin gövdelerinde, manyetik korumalarda vs. kullanılan materyallerdir.
+(2) **Nikel-krom veya nikel-krom-demir alaşımları.** Bu alaşımlar birçok aşınma etkisine olduğu kadar, kabuklanmaya ve yüksek ısıda oksitlenmeye karşı da çok iyi dirençli ve iyi gerilim gücüne sahip olma gibi özellikleri olan çeşitli ticari maddeleri içerir. Bu materyaller elektirik dirençli ısıtma cihazlarının ısıtıcı elemanı olarak, ayrıca çeliklerin ve diğer maddelerin ısıl işlemlerinde kullanılan karniler ve muffle’larda bileşen olarak veya yüksek ısılı kimyasal veya petrokimyasal işlemler için ince ve kalın boruların yapımında kullanılırlar. Ayrıca bu grupta, özellikle yüksek ısıya karşı yüksek dirençlerinden dolayı uçak türbinlerinin türbin ve pervane kanatları, yanma odası astarları, bağlantı bölümleri vb. bölümlerinde kullanılmak üzere geliştirilen ve “süper alaşımlar” olarak bilinen alaşımlar vardır. Bu alaşımlar genellikle, nikel esaslı alaşımların direncini önemli ölçüde geliştiren molibden, tungsten, niyobyum, alüminyum, titanyum vb. elementleri içerirler.
+(3) **Nikel-bakır alaşımları.** Bu alaşımlar, korozyona karşı direncinin yanında iyi gerilim özelliğine sahiptirler. Bunlar pervane şaftlarında ve bağlayıcılarında, pompaların, valflerin, boruların imalinde ve ayrıca tuz, alkali, organik asitler veya bazı minerallerin etkisine maruz olan donanımların yapımında kullanılırlar.
+Bu Fasıla aşağıdakiler dahildir:
+(A) Nikel matları, nikel oksit sinterleri ve nikel metalürjisinin diğer ara ürünleri, işlenmemiş nikel ve nikelin döküntü ve hurdaları (75.01 ila 75.03 pozisyonları).
+(B) Nikel tozları ve ince pulları (75.04 pozisyonu).
+(C) 75.02 Pozisyonunda yer alan genellikle işlenmemiş nikelden, haddeleme, çekme, dövme veya ekstrüzyon suretiyle elde edilen ürünler (75.05 ve 75.06 pozisyonları).
+(D) XV. Bölümün 1 Nolu notu kapsamında olanlar veya **82** ya da **83. Fasılda** yer alanlar veya Tarifenin herhangi bir yerinde özel olarak yer alanlar **haricindeki** ince ve kalın borular ve boru bağlantı parçaları (75.07 pozisyonu) ve elektrokaplama anotlar ve diğer nikelden mamul eşya (75.08 pozisyonu).
+@1667
+Nikelden eşya ve ürünler metalin görünüşü veya özelliklerini v.s. geliştirmek için çeşitli işlemlere tabi tutulabilirler. Bu işlemler genellikle 72. Faslın Genel Açıklama Notunun sonunda belirtilmiştir ve eşyanın sınıflandırılmasını etkilemezler (Bununla birlikte elektrokaplama anotların özel durumu için 75.08 pozisyonuna bakınız).
+**Karma eşyaların** sınıflandırılması XV. Bölümün Genel Açıklama Notunda açıklanmıştır.
+# 7501
+(1) **Nikel matları.**
+>Bu matlar; nikel cevherinin eritme, kavurma gibi işlemlerle işlenmesiyle elde edilir ve cevherin durumuna ve uygulanan işleme göre nikel-demir sülfürler, nikel-demir-bakır sülfürler, nikel sülfürler veya nikel-bakır sülfürleri kapsarlar.
+>Matlar genellikle döküm blokları veya kalın dilimler (paketleme veya taşımacılığı kolaylaştırmak için çoğunlukla kırılmış parçalar halinde), granüle veya toz (özellikle belli nikel sülfit matları olduğu durumda) halindedir.
+>Bu matlar işlenmemiş nikel üretiminde kullanılırlar.
+(2) **Nikel metalürjisinin diğer ara ürünleri.**
+>Bunlar aşağıdakileri kapsar:
+>(1) **Saf olmayan nikel oksitler.** Örneğin; oksitli cevherlerden veya nikel ihtiva eden sülfürün işlenmesiyle elde edilen, nikel oksit sinterleri, toz halindeki nikel oksit (yeşil nikel oksit). Saf olmayan bu oksitler esas olarak alaşımlı çelik imalatında kullanılır.
+>>Nikel oksit sinterleri genellikle toz halinde veya 50 mm.ye kadar kütleler biçimindedirler.
+>(ii) **Saf olmayan ferro-nikel,** yüksek oranda sülfür (% 0,5 veya daha fazla), fosfor ve diğer saflığı bozucu maddeler içermesi nedeniyle, bir ön arıtma olmaksızın çelik sanayisinde alaşımlama ürünü olarak kullanılamazlar. Rafine edilmiş ferro-nikel belli özel çeliklerin üretiminde gerekli nikeli sağlamak için çelik sanayisinde başlı başına kullanılır. Bu yüzden 72. Faslın 1 (c) Not hükmüne göre ferro-alyaj olarak **72.02 pozisyonunda** sınıflandırılır.
+@1668
+>(iii) **Nikel speissleri,** yani, top top karışım halinde arseniyürler olup, ticari bakımdan günümüzde büyük bir önemi yoktur.
+# 7502
+**İşlenmemiş nikel** genellikle, külçe, pik, pellet, tabla, küp, rondela, briket, yuvarlak tane, katod veya diğer elektro-tortulanma şekillerindedir. Bu ilk formlar esas olarak bazı kimyasalların üretiminde, demirli olmayan alaşımlarda ve çelik alaşımlarının imalinde katkı maddesi olarak kullanılırlar. Bazı biçimleri, nikel tozlarının üretimi veya titanyum sepetlerinde nikel kaplama için kullanılırlar.
+Rafine edilmemiş nikel normal olarak elektroliz yoluyla arıtma için anotlar biçiminde dökülür. Bu pozisyonda yer alan anotlar genellikle elektrolitik arıtma tankında asılmak için iki çengelli döküm kalıpları biçimindedir. Bunlar **75.08 pozisyonun** Açıklama Notunda tarif edilen elektro kaplama anotları ile karıştırılmamalıdır.
+Katotlar rafine edilmiş nikelden “başlama levhaları” üzerine elektrolitik depozisyon yöntemiyle elde edilen plakalardır. Bu başlama levhalarına elektrolitik rafinasyon tanklarına asılabilmeleri amacıyla iki nikel çengel takılmıştır. Rafine edilmiş nikelin toplanması bittiğinde başlama levhası katotların parçalarıyla integral ve ayrılmaz hale gelir.
+Çoğunlukla kaynak yerinde depozite olmuş nikel birikintisinin bir kaynağını taşıyan düzeltilmemiş katotlar genellikle çengelleri ayrılmadan nakledilirler ve bazı elektro kaplama anotlarına takılan askı  kancalarıyla  karıştırılmamalıdır. Düzeltilmemiş katotlar genellikle genişlikleri nadiren 30,5 cm.yi aşan levha biçimindeki elektrokaplama anotlarından daha geniş ebatlara (yaklaşık olarak 96x71x1,25 cm) sahiptirler.
+Küçük dikdörtgen parçalar halinde veya şerit olarak kesilmiş ya da sadece düzeltilmiş katotlar, kullanılabileceği amaçlar veya ebatlarına bakılmaksızın bu pozisyonda sınıflandırılır. Bunlar, 75.08 pozisyonunda yer alan elektro kaplama anotlarından askı kancaları takılmamış olması veya kanca için hazırlanmamış (örn; delik açma veya kol yapma) olmasıyla ayrılabilirler.
+Nikel toz ve ince pullar bu pozisyon haricindedir (**75.04 pozisyonu**).
+# 7503
+72.04 pozisyonunun Açıklama Notundaki döküntü ve hurdalara ait özellikler, gerekli değişiklikler yapılarak bu pozisyon için de uygulanır.
+Aşağıdakiler bu pozisyon **haricindedir:**
+(a) Cüruf, kül ve nikel artıkları (**26.20 pozisyonu**).
+(b) Külçeler ve nikelin döküntü ve hurdalarının yeniden eritilmesiyle elde edilen benzeri işlenmemiş döküm formları (**75.02 pozisyonu**).
+@1669
+# 7504
+Bu pozisyon, kullanımlarına bakılmaksızın her türlü **nikel tozlarını ve ince pullarını** kapsar. Tozlar XV. Bölümün 8 (b) Notunda tanımlanmıştır.
+Fiziksel karakterlerine bağlı olarak, tozlar ve ince pullar nikel-kadmiyum bataryaları için alaşımsız haldeki levhalarda, nikel sulfat, nikel klorür ve diğer nikel tuzlarının üretiminde, metal karpitler için bağlayıcı ajan olarak, nikel alaşımlarının üretiminde (örn; alaşım çelikleri) veya katalizör olarak kullanılırlar.
+Tozlar ve ince pullar, ayrıca, mıknatıslar gibi teknik eşyalarda sıkma ve sinterize işlemleri için ve doğrudan doğruya yaprak, şeritler ve levhalar halinde haddeleme için ya saf halde ya alaşım halinde ya da diğer metalik tozlarla (örn; demir tozları ile) karışık halde kullanılırlar.
+Nikel oksit sinterleri bu pozisyon **haricinde kalır (75.01 pozisyonu).**
+# 7505
+XV. Bölümün 9 (a), 9 (b) ve 9 (c) notlarında tarif edilen bu ürünler bakırdan benzeri eşyaya karşılık gelir (elektro kaplama anotlar için özel hükümler **hariç)** (75.08 Açıklama Notuna bakınız). **İstisnalar saklı kalmak kaydıyla,** 74.07 ve 74.08 pozisyonlarının Açıklama Notu hükümleri, gerekli değişiklikler yapılarak bu pozisyon için uygulanır.
+Bu pozisyon aşağıdakileri **kapsamaz:**
+(a) Metalize iplikler (**56.05 pozisyonu**).
+(b) İnşaatta kullanılmak için hazırlanmış çubuklar ve profiller (**75.08 pozisyonu**).
+(c) Elektrik işlerinde kullanılmak üzere izole edilmiş çubuklar (genellikle "busbars" olarak bilinir) ve teller (emayelenmiş teller dahil) (**85.44 pozisyonu**).
+@1670
+# 7506
+Bu pozisyon, XV. Bölümün 9 (d) notunda tanımlanan **sac, levha, şerit ve yaprakları** kapsar. Bu ürünler 74.09 ve 74.10 pozisyonlarının Açıklama Notlarında tarif edilen bakır ürünlere karşılık gelir.
+Saclar ve levhalar kaynaklama, haddeleme vb. işlemlerle demir veya çeliği kaplamada ve özellikle kimya sanayisinde cihaz yapımında kullanılırlar.
+Genleştirilmiş metal bu pozisyon **haricindedir (75.08 pozisyonu).**
+# 7507
+**İnce ve kalın borular** XV. Bölümün 9 (e) nolu notunda tarif edilmiştir.
+73.04 ila 73.07 pozisyonlarının Açıklama Not hükümleri, gerekli değişiklikler yapılarak, bu pozisyon için de uygulanır.
+Nikel veya nikel alaşımlarından ince ve kalın borular ve boru bağlantı parçaları aşınmaya karşı (asit, su buharı vb. tarafından) yüksek dirençli olmaları nedeniyle kimya, gıda, kağıt vb. sanayisine mahsus cihazlarda, buhar kondansörlerinde, enjektör iğnelerinde vb. de kullanılırlar.
+Aşağıdakiler bu pozisyon **haricinde kalırlar:**
+(a) İçi boş profiller (**75.05 pozisyonu**).
+(b) Boruları vb. tutturmada veya bağlamada kullanılan nikelden civata ve Somunlar (**75.08 pozisyonu**).
+(c) Musluk, valf vb. ile donatılmış teferruatlar (**84.81 pozisyonu**).
+(d) Özel bir eşyanın aksamı haline gelmiş olduğu açıkça anlaşılan ince ve kalın borular veya boru bağlantı parçaları örneğin; makina aksamı olanlar **(Bölüm**
+@1671
+# 7508
+## (A) ELEKTROKAPLAMA ANOTLARI (ELEKTROLİZ YOLUYLA ELDE EDİLENLER DAHİL)
+Bu grup elektrolitik depolama yoluyla elektrokaplama için rafine edilmiş nikel anotları kapsar. Bunlar döküm yapılmış, haddelenmiş, çekilmiş, ekstrüzyon işlemine tabi tutulmuş veya 75.02 pozisyonundaki diğer elektro-depolama şekillerden veya katotlardan yapılmış olabilirler. Bu anotlar ya;
+(1) Eşyaların kaplanmasında uygun maksimum anot yüzeyini veren özel şekillerde (yıldız, halka, özel profil) ve anotlar olarak kullanım için uygun uzunlukta anot çubukları halinde (genellikle oval, elips, paralelkenarlı veya baklava şeklinde kesiti olanlar ya da;
+(2) Plaka (düz veya kavisli) şerit, levha diskler (yassı veya ondüleli), yarımküre veya toplar biçimindedirler. Bu ürünler, bu pozisyonlarda sınıflandırılması için elektrokaplama anotları olarak tanımlanan karakteristik özellikte olmalıdır, yani anotlar, elektrokaplama tanklarındaki uygun yerlere asılmak için kancalarla donatılmış veya kancalar için hazırlanmış olmalıdır (örn; delme, vidalama veya set ve yiv açma işlemleri ile).
+Bu anotlar genellikle yüksek saflık derecesindedirler. Bununla birlikte belli elementlerin küçük miktarları, örneğin üretim işleminden sonra kalmış veya hamur kıvamına dönüştürülen nikel kaybını önlemek ve bütün yüzey üstünde anotların depolarizesini sağlamak için bilerek ilave edilebilir. Bu özellikler, yukarda belirtilen özelliklere sahip elektrokaplama anotlarını, 75.02 pozisyonun Açıklama Notunun ikinci paragrafında belirtilen ve bu pozisyonun **dışında kalan** elektrolitik arıtma için kalıp anotlardan ayırırlar.
+Nikel kaplama için bu klasik anotlar, ayrıca, gittikçe fazlalaşan sıklıkla sepet anotlarının yani titanyum sepetlerinde nikel rondelalar gibi işlenmemiş şekillerin yerini almaktadır.(75.02 pozisyonun Açıklama Notuna bakınız).
+Elektrokaplama anotlarına dönüşüm veya nikel kaplama kullanım amacında olsun olmasın aşağıdakiler bu pozisyon **haricinde kalırlar:**
+(a) Basit elektroliz ile elde edilen, düzeltilmiş veya düzeltilmemiş veya şeritler halinde kesilmiş veya ufak dikdörtgen parçalar halinde kesilmiş fakat daha fazla işlem görmemiş plakalar (katotlar) (**75.02 pozisyonu**).
+(b) Nikel pelletler (işlenmemiş) (**75.02 pozisyonu**).
+(c) Basit bir şekilde döküm yapılmış, haddelenmiş, ektrüzyon işlemine tabi tutulmuş fakat yukarda belirtildiği biçimde şekil, uzunluk veya diğer çalışmalar açısından yukarıda belirtilen şartlara uymayan çubuklar **(75.02** veya **75.05 pozisyonu).**
+(d) Basitçe haddelenmiş plakalar (**75.06 pozisyonu**).
+@1672
+## (B) DİĞERLERİ
+Bu pozisyon, tarifenin herhangi bir yerinde özellikle yer alan, 82 veya 83. Fasıllarda yer alan veya sınıflandırılan eşyalar veya XV Bölümün 1 nolu Notunda veya bu Faslın daha önceki pozisyonları ve önceki grupları kapsamının **dışındaki** bütün nikelden eşyaları kapsar.
+Bu pozisyon, diğerleri meyanında şunları kapsar:
+(1) Pencere çerçeveleri ve hazır eşya halinde inşaat aksamları.
+(2) Isı ve mekanik ekipmanlar takılmamış, herhangi bir kullanım kapasitesi olan depolar, fıçılar ve buna benzer kaplar.
+(3) Nikelden genleştirilmiş metal, nikel telden mensucat, örgü ve kafeslikler.
+(4) Nikel çiviler, küçük çiviler, kenet çivileri, civata ve somunlar ile 73.18 ve 73.17 pozisyonlarının Açıklama Notlarında belirtilen türden olan diğer eşya.
+(5) **91.14 pozisyonunda** yer alan duvar veya kol saati yaylarının **haricindeki** yaylar.
+(6) Ev işlerinde kullanılan eşya ve sıhhi tesisat eşyası ve bunların aksamı.
+(7) Yükseltilmiş kenarlı nikel disk biçiminde metal para için taslaklar.
+(8) 73.25 ve 72.26 pozisyonlarının Açıklama Notlarında belirtilen demir veya çelikten eşyalara uygun nikel eşyalar.
