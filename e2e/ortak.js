@@ -12,9 +12,16 @@ export const test = temel.extend({
     await page.clock.setFixedTime(new Date(BUGUN + 'T12:00:00+03:00'));
     // Açılış sahnesi ve bölüm geçişi yalnız kendi testlerinde oynar.
     await page.addInitScript(() => { window.sahneKapali = true; });
-    // Kur verisi dışarıdan gelir; testlerde deneme kurlarıyla karşılanır. Kur olmadan çalışmayı isteyen test yolu yeniden tanımlar.
-    await page.route('https://raw.githubusercontent.com/**', r => r.request().url().endsWith('/kur-verisi/2026.json')
-      ? r.fulfill({ json: DENEME_KUR, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' } }));
+    // Kur verisi dışarıdan gelir; testlerde deneme kurlarıyla karşılanır, window.kurYok ise bağlantı yokmuş gibi davranır.
+    // page.route kullanılmaz: tarayıcının önbelleğini kapatıp ilgisiz testlerin zamanlamasını değiştiriyor.
+    await page.addInitScript(veri => {
+      const asil = window.fetch;
+      window.fetch = (...a) => {
+        const y = String(a[0]?.url ?? a[0]); if (!y.includes('/kur-verisi/')) return asil.apply(window, a);
+        if (window.kurYok) return Promise.reject(new TypeError('Failed to fetch'));
+        return Promise.resolve(y.endsWith('/2026.json') ? Response.json(veri) : new Response('', { status: 404 }));
+      };
+    }, DENEME_KUR);
     await use(page);
   },
 });

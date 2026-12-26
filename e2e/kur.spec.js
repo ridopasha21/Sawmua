@@ -15,7 +15,7 @@ test('Vergi Masası: kur tarihle gelir, elle yazılan ezilmez', async ({ page })
   await page.selectOption('[name=doviz]', 'TL'); await expect(not).toBeHidden();
 });
 test('Kur alınamazsa alan boş kalır ve elle yazılır', async ({ page }) => {
-  await page.route('https://raw.githubusercontent.com/**', r => r.abort());
+  await page.addInitScript(() => { window.kurYok = true; });
   await page.goto('/hesap/'); await page.selectOption('[name=doviz]', 'EUR');
   await expect(page.locator('#kur-not')).toHaveText('Kur alınamadı. Kuru elle yaz.'); await expect(page.locator('[name=kur]')).toHaveValue('');
 });

@@ -103,7 +103,7 @@ test('Atıfa tıklanınca maddenin resmî metni yerinde açılır; atıf yapıla
 });
 
 test('Yolcu: Ek-9 dışı eşya Avro kıymetle girilir; karar ağacında 5607 adımı var', async ({ page }) => {
-  await page.route('https://raw.githubusercontent.com/**', r => r.abort()); // Kur gelmezse hesap Avro üzerinden yapılır.
+  await page.addInitScript(() => { window.kurYok = true; }); // Kur gelmezse hesap Avro üzerinden yapılır.
   await page.goto('/yolcu/');
   await page.selectOption('select[name=hat]', 'yesil');
   await page.selectOption('#esyalar select[name=tur]', 'grup:elektronik');
