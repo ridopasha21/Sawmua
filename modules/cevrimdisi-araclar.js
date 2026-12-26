@@ -15,6 +15,7 @@ const gecerliKimlik = id => /^[\p{L}\d._-]+$/u.test(id) && !/^\.\.?$/.test(id);
 export function aracPaketi(ad) {
   const ilk = [url(ad ? ad + '/' : '')];
   const ekle = (...dizi) => ilk.push(...dizi.map(url));
+  ekle('modules/gecis-ucagi.webp');
   if (kod.includes(ad)) ekle(indeks, ...Array.from({ length: 10 }, (_, n) => 'data/tgtc/' + n + '.json'));
   if (ulkeler.includes(ad)) ekle(...DONEMLER.flatMap(d => [d.ulkeler, d.igvUlkeler]).filter(Boolean).map(p => 'data/' + p));
   if (['avci', 'gtip', 'kart', 'karsilastir-tarih', 'muayene-kontrol'].includes(ad)) ekle(btbIndeks);
@@ -24,7 +25,7 @@ export function aracPaketi(ad) {
   if (ad === 'oyunlar') ekle('data/tarife/oyun-pozisyon.json', 'data/mevzuat-soru/rejim.json', 'data/mevzuat-soru/genelge.json', 'oyunlar/gorsel.svg');
   if (ad === 'kart') ekle(...IZAHNAME.fasillar.map(f => 'data/tarife/izahname/' + f + '.json'));
   if (ad === 'tanitim' || ad === 'kart') ekle('oyunlar/gorsel.svg');
-  if (!ad) ekle('dayanisma.jpg', 'dayanisma-zemin.jpg', 'ay.webp', 'anasayfa-yolculuk.js', 'modules/yolculuk.js');
+  if (!ad) ekle('dayanisma.jpg', 'dayanisma-zemin.jpg', 'ay.webp', 'anasayfa-yolculuk.js', 'modules/yolculuk.js', 'modules/yolculuk-isci.js');
   const ekler = async json => {
     const dosya = [];
     const oku = p => json(url(p));

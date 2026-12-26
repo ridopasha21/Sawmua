@@ -1,5 +1,5 @@
 // Açılış sahnesinin ekranı: tam ekran çizer, sonunda tanecikleri sayfadaki yazı ve kartların yerine götürüp kendini kaldırır.
-// WebGL2 yoksa hiçbir şey yapmaz; dokunma, tuş ve kaydırma sahneyi geçer.
+// WebGL2 yoksa hiçbir şey yapmaz. Dokununca, tuşa basınca ya da kaydırınca sahne olduğu yerden sayfaya dönüşür.
 import * as Y from './modules/yolculuk.js';
 
 const kok = document.documentElement;
@@ -22,30 +22,51 @@ function cizici(tuval, gl) {
   };
   const tampon = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; };
   const bagla = (sira, b, boy = 4, adim = 16, bas = 0) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(sira); gl.vertexAttribPointer(sira, boy, gl.FLOAT, false, adim, bas); };
-  const gok = program(Y.GOK_VS, Y.GOK_FS), yer = program(Y.YER_VS, Y.TANE_FS), tasit = program(Y.TASIT_VS, Y.TANE_FS);
+  const gok = program(Y.GOK_VS, Y.GOK_FS), yer = program(Y.YER_VS, Y.TANE_FS), tasit = program(Y.TASIT_VS, Y.TANE_FS), govde = program(Y.AG_VS, Y.AG_FS);
   const tohum = tampon(Y.tohumlar()), zemin = tampon(Y.yerTanecikleri()), sekiller = [];
+  let yerler = null;
   const bos = gl.createVertexArray(), yerDizi = gl.createVertexArray(), tasitDizi = gl.createVertexArray();
   gl.bindVertexArray(yerDizi); bagla(0, zemin);
+  // Gövde tamponu: yer (3 sayı), teker merkezi (2 sayı), yön ve malzeme (4 küçük tam sayı)
+  const yukle = ({ d, ag, govde, kutu }) => {
+    const dizi = gl.createVertexArray(), toz = tampon(d); gl.bindVertexArray(dizi);
+    const b = tampon(ag); bagla(0, b, 3, 24); bagla(1, b, 2, 24, 12);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.BYTE, false, 24, 20);
+    return { dizi, toz, govde, kutu };
+  };
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   for (const [ad, d] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, ad, d);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([150, 148, 136, 255])); gl.generateMipmap(gl.TEXTURE_2D);
   return {
-    sekil: i => sekiller[i] ??= tampon(Y.sekil(i)),
+    sekil: (i, hazir) => sekiller[i] ??= yukle(hazir ?? Y.sekil(i)),
     ay(resim) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, resim); gl.generateMipmap(gl.TEXTURE_2D); },
-    hedef(d) { gl.bindVertexArray(tasitDizi); const b = tampon(d); bagla(5, b, 2, 20); bagla(6, b, 3, 20, 8); },
+    hedef(d) { gl.bindVertexArray(tasitDizi); gl.deleteBuffer(yerler); yerler = tampon(d); bagla(5, yerler, 2, 20); bagla(6, yerler, 3, 20, 8); },
     ciz(durum, olcek) {
       const en = Math.max(1, Math.round(tuval.clientWidth * olcek)), boy = Math.max(1, Math.round(tuval.clientHeight * olcek));
       if (tuval.width !== en || tuval.height !== boy) { tuval.width = en; tuval.height = boy; }
-      const k = Y.kare({ ...durum, en, boy, nokta: 1.55 * olcek }), { a, b, son } = durum;
+      const k = Y.kare({ ...durum, en, boy, nokta: 1.55 * olcek }), { a, b, m, son } = durum, A = this.sekil(a), B = this.sekil(b);
+      const parca = (s, bas, adet, ek, uAyna) => { gl.bindVertexArray(s.dizi); ver(govde, { ...k, ...ek, uAyna }); gl.drawArrays(gl.TRIANGLES, bas, adet); };
+      const govdeler = ayna => {
+        if (a !== b || !m) parca(A, 0, A.govde, k.agA, ayna);
+        if (m) parca(B, 0, B.govde, k.agB, ayna);
+        parca(A, A.govde, A.kutu, k.agK, ayna);
+      };
       gl.viewport(0, 0, en, boy);
-      gl.disable(gl.BLEND); gl.bindVertexArray(bos); ver(gok, k); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      if (son < .4) { gl.bindVertexArray(yerDizi); ver(yer, k); gl.drawArrays(gl.POINTS, 0, Y.YER + Y.YILDIZ); }
+      gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
+      gl.bindVertexArray(bos); ver(gok, k); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      if (son < .85) {
+        if (k.yansima > .02 && son < .3) {   // yansıma: önce derinlik, sonra renk; arka yüzler üst üste binmesin
+          gl.colorMask(false, false, false, false); govdeler(k.yansima); gl.colorMask(true, true, true, true);
+          gl.depthFunc(gl.LEQUAL); govdeler(k.yansima); gl.depthFunc(gl.LESS);
+        }
+        govdeler(0);
+      }
+      gl.depthMask(false);
+      if (son < .5) { gl.bindVertexArray(yerDizi); ver(yer, k); gl.drawArrays(gl.POINTS, 0, Y.YER + Y.YILDIZ); }
       gl.bindVertexArray(tasitDizi);
-      bagla(0, this.sekil(a), 4, 32); bagla(1, this.sekil(a), 4, 32, 16); bagla(2, this.sekil(b), 4, 32); bagla(3, this.sekil(b), 4, 32, 16); bagla(4, tohum);
-      const kat = (uAyna, uDolgu) => { ver(tasit, { ...k, uAyna, uDolgu }); gl.drawArrays(gl.POINTS, 0, Y.TANE); };
-      if (!son) { if (k.yansima > .02) kat(k.yansima, 0); kat(0, 1); }
-      kat(0, 0);
+      bagla(0, A.toz, 4, 32); bagla(1, A.toz, 4, 32, 16); bagla(2, B.toz, 4, 32); bagla(3, B.toz, 4, 32, 16); bagla(4, tohum);
+      ver(tasit, k); gl.drawArrays(gl.POINTS, 0, Y.TANE);
     },
     birak() { gl.getExtension('WEBGL_lose_context')?.loseContext(); },
   };
@@ -101,43 +122,48 @@ function hedefler() {
 
 export function oynat() {
   if (acik) return false;
-  const tuval = og('canvas', { ariaHidden: 'true' }), gl = tuval.getContext('webgl2', { alpha: false, antialias: false, depth: false });
+  const tuval = og('canvas', { ariaHidden: 'true' }), gl = tuval.getContext('webgl2', { alpha: false, antialias: true, depth: true });
   if (!gl) { kok.classList.remove('acilis'); return false; }
   acik = true;
   const kutu = og('div', { className: 'yolculuk' }), gec = og('button', { type: 'button', textContent: 'Geç' });
   gec.setAttribute('aria-label', 'Açılış animasyonunu geç');
   kutu.append(tuval, gec);
-  let sahne, t = 0, kay = 0, son = 0, sonHizi = 0, once = 0, olcek = Math.min(devicePixelRatio || 1, 2), yavas = 0, zemin = [0, 0, 0], cerceve = 0, bitti = false;
+  let sahne, isci, t = 0, kay = 0, son = 0, sonHizi = 0, once = 0, olcek = Math.min(devicePixelRatio || 1, 2), yavas = 0, zemin = [0, 0, 0], cerceve = 0, bitti = false, yeniDuzen = false, olcu = '';
+  // Sayfanın yerleşimi önceden ölçülür; dokunulduğu anda hesap beklenmez.
+  const ekran = () => innerWidth + 'x' + innerHeight + ' ' + document.body.offsetWidth + 'x' + document.body.offsetHeight + ' ' + scrollY;
+  const olc = () => { yeniDuzen = false; olcu = ekran(); zemin = sayilar(getComputedStyle(document.body).backgroundColor).slice(0, 3).map(v => v / 255); sahne.hedef(hedefler()); };
+  const izle = new ResizeObserver(() => { yeniDuzen = ekran() !== olcu; });
   const kapat = () => {
     if (bitti) return; bitti = true;
-    cancelAnimationFrame(cerceve); removeEventListener('keydown', atla); removeEventListener('wheel', atla);
+    cancelAnimationFrame(cerceve); izle.disconnect(); isci?.terminate(); removeEventListener('keydown', atla); removeEventListener('wheel', atla);
     kok.classList.remove('acilis', 'acilis-canli'); kutu.classList.add('bitti');
-    setTimeout(() => { kutu.remove(); sahne?.birak(); acik = false; }, 500);
+    setTimeout(() => { kutu.remove(); sahne?.birak(); acik = false; }, 750);
   };
   function sayfayaDon(sure) {
     if (sonHizi) { sonHizi = Math.max(sonHizi, 1 / sure); return; }
     sonHizi = 1 / sure; gec.hidden = true;
     kok.classList.remove('acilis-canli'); kutu.classList.add('donuyor');   // sayfa bu andan sonra dokunulabilir
-    zemin = sayilar(getComputedStyle(document.body).backgroundColor).slice(0, 3).map(v => v / 255);
-    sahne.hedef(hedefler());
+    if (ekran() !== olcu) olc();
   }
-  function atla(e) { if (e?.type === 'keydown' && ['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; sayfayaDon(1.1); }
+  function atla(e) { if (e?.type === 'keydown' && ['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; sayfayaDon(Y.DOKUN); }
   function dongu(simdi) {
     const gecen = once ? (simdi - once) / 1000 : 0, s = Math.min(.05, gecen); once = simdi;
-    // Cihaz yetişemiyorsa önce çözünürlük düşer, o da yetmezse sahne doğrudan sayfaya bırakır.
+    // Cihaz yetişemiyorsa önce çözünürlük düşer, o da yetmezse sahne erkenden sayfaya döner.
     yavas = gecen > (olcek > 1 ? .026 : .09) && gecen < 1 ? yavas + 1 : Math.max(0, yavas - 1);
-    if (yavas > 24) { yavas = 0; if (olcek > 1) olcek = Math.max(1, olcek - .5); else return kapat(); }
+    if (yavas > 24) { yavas = 0; if (olcek > 1) olcek = Math.max(1, olcek - .5); else if (sonHizi) return kapat(); else sayfayaDon(Y.DOKUN); }
     t += s; const d = Y.an(t); kay += s * Y.hiz(d.a, d.b, d.m);
     if (!sonHizi && t >= Y.SAYFA) sayfayaDon(Y.SON);
     son = Math.min(1, son + s * sonHizi);
-    if (d.a === d.b && d.a < 3) sahne.sekil(d.a + 1);   // sıradaki taşıt beklerken hazırlanır
+    if (yeniDuzen && !sonHizi && d.a === d.b && !d.m) olc();   // taşıt dururken; dönüşüm takılmaz
     sahne.ciz({ ...d, t, kay, son, zemin }, olcek);
     if (son >= 1) return kapat();
     cerceve = requestAnimationFrame(dongu);
   }
   document.body.append(kutu);
-  try { sahne = cizici(tuval, gl); sahne.sekil(0); sahne.hedef(new Float32Array(Y.TANE * 5)); sahne.ciz({ ...Y.an(0), t: 0, kay: 0, son: 0, zemin }, olcek); } catch (e) { console.warn(e.message); kapat(); return false; }
-  scrollTo(0, 0);
+  try { sahne = cizici(tuval, gl); sahne.sekil(0); olc(); sahne.ciz({ ...Y.an(0), t: 0, kay: 0, son: 0, zemin }, olcek); } catch (e) { console.warn(e.message); kapat(); return false; }
+  // Sıradaki taşıtlar arka planda hazırlanır; gelmezse çizim sırasında burada yapılır.
+  try { isci = new Worker(new URL('./modules/yolculuk-isci.js', import.meta.url), { type: 'module' }); isci.onerror = () => {}; isci.onmessage = ({ data: [i, s] }) => { if (!bitti) sahne.sekil(i, s); }; isci.postMessage([1, 2, 3]); } catch {}
+  izle.observe(document.body);
   kok.classList.add('acilis-canli'); kok.classList.remove('acilis');
   tuval.addEventListener('webglcontextlost', kapat, { once: true });
   tuval.addEventListener('click', atla); gec.addEventListener('click', atla); addEventListener('keydown', atla); addEventListener('wheel', atla, { passive: true });

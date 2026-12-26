@@ -51,10 +51,10 @@ durdur.hidden = false;
 if (oynuyor) goster(1);
 new IntersectionObserver(([g]) => { if (g.isIntersecting && !gorunur && oynuyor) bastan(); gorunur = g.isIntersecting; kur(); }, { threshold: .3 }).observe(kok);
 
-// Açılış sahnesi: günün ilk girişinde (html.acilis, index.html başındaki betik) ve başlıktaki düğmeyle oynar.
-const sahneAc = () => import('./anasayfa-yolculuk.js').then(m => m.oynat()).catch(() => document.documentElement.classList.remove('acilis'));
+// Açılış sahnesi: ana sayfaya her gelişte oynar (karar: index.html başındaki betik), dokununca sayfaya dönüşür.
+const kapak = document.documentElement.classList;
+const sahneAc = () => import('./anasayfa-yolculuk.js').then(m => m.oynat()).catch(() => kapak.remove('acilis'));
 // Sayfa geç yüklendiyse sahne araya girmez.
-if (document.documentElement.classList.contains('acilis')) performance.now() < 3500 ? sahneAc() : document.documentElement.classList.remove('acilis');
-const oynatTusu = document.querySelector('.acilis-oynat');
-oynatTusu.hidden = azHareket.matches || !globalThis.WebGL2RenderingContext;
-oynatTusu.addEventListener('click', sahneAc);
+if (kapak.contains('acilis')) performance.now() < 3500 ? sahneAc() : kapak.remove('acilis');
+// Tarayıcının geri düğmesi sayfayı bellekten getirir; o zaman da oynar.
+addEventListener('pageshow', e => { if (e.persisted && globalThis.sahneOynar?.()) { kapak.add('acilis'); sahneAc(); } });

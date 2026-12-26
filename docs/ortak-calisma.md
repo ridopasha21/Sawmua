@@ -300,8 +300,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 ### 26.12.2026 · Claude · Ana sayfanın açılış sahnesi
 
-- Günün ilk girişinde tam ekran oynar, sonunda tanecikler o an ekranda duran yazı ve kartların yerine gidip normal sayfaya döner. Dokunma, tuş ve kaydırma geçer. Başlıktaki düğme yeniden oynatır. Hareketi azalt, veri tasarrufu ve adreste `#` ya da `?` varsa oynamaz.
-- Kararı `index.html` başındaki kısa betik verir (`localStorage` `sawmua-acilis`: gün; `hic` yazılırsa hiç oynamaz, tarayıcı testleri bunu kullanır). Şekiller, gölgelendiriciler ve akış `modules/yolculuk.js`; ekran `anasayfa-yolculuk.js`; stil `anasayfa.css`. Çizimler sıfırdan yazıldı, başka bir eserden kod ya da çizim alınmadı.
-- Yeni taşıt, `TASITLAR` listesine bir satır ve bir çizim işleviyle eklenir. Altın kutu her taşıtta aynı taneciklerdir. Yer düzeni (yol, deniz, bulut, ray) `YER_VS` içindedir.
+- Ana sayfaya her gelişte tam ekran oynar (yaklaşık 14 saniye), sonunda tanecikler o an ekranda duran yazı ve kartların yerine gidip normal sayfaya döner. Dokununca, tuşa basınca ya da kaydırınca sahne nerede olursa olsun iki saniyeye yakın sürede sayfaya dönüşür. Hareketi azalt, veri tasarrufu ve adreste `#` ya da `?` varsa oynamaz.
+- Taşıtlar metreyle çizilmiş dolu gövdelerdir; tanecikler gövdenin yüzeyinden seçilir. Dönüşümde gövde burundan arkaya doğru taneciklere çözülür, altın kutu bütün olarak taşınır.
+- Kararı `index.html` başındaki kısa betik verir (`sahneOynar`). `window.sahneKapali` sahneyi de bölüm geçişini de kapatır; tarayıcı testleri bunu kullanır. Şekiller, gölgelendiriciler ve akış `modules/yolculuk.js`; ekran `anasayfa-yolculuk.js`; taşıtları arka planda hazırlayan `modules/yolculuk-isci.js`; stil `anasayfa.css`. Çizimler sıfırdan yazıldı, başka bir eserden kod ya da çizim alınmadı.
+- **Bölüm geçişi:** Başka bir bölüme giden bağlantıda aynı uçak ekranı yarım saniyede geçer (`modules/gecis.js`, stil `panel.css` içinde `.gecis`). Yeni sayfadaki yarısı tarayıcının sayfa geçişiyle yapılır; desteklemeyen tarayıcıda yalnız ilk yarı görünür. Ana sayfaya dönerken oynamaz, çünkü onun kendi açılışı vardır. Uçak resmi sahneden üretilir: `python3 scripts/gecis-ucagi.py`. Uçağın çizimi değişirse yeniden çalıştırılır.
+- Yeni taşıt, `TASITLAR` listesine bir satır ve bir çizim işleviyle eklenir. Altın kutu her taşıtta aynı kutudur. Yer düzeni (yol, deniz, bulut, ray) `YER_VS` içindedir.
 - Ay bir fotoğraf değildir: `python3 scripts/ay-dokusu.py ay.webp 1000` hesaplayıp yazar.
 - `kemt/` dosyaları ve hesaplar değişmedi.

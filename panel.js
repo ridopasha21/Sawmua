@@ -78,3 +78,6 @@ const yolOffline = location.pathname.replace(/index\.html$/, '').split('/').filt
 if (!['akademi', 'sorf'].includes(yolOffline)) {
   import('./modules/cevrimdisi-ekran.js').then(m => m.offlineKontrol()).catch(() => {});
 }
+
+// Başka bir bölüme geçerken açılış sahnesindeki uçak geçer.
+import('./modules/gecis.js').catch(() => {});
