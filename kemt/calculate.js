@@ -1,6 +1,7 @@
 import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
 import { validDate } from '../hesaplama.js';
 import { gtipTaxes,taxRateText } from '../modules/gtip-tax.js';
+import { menseyeBagli } from '../modules/gumruk-tablosu.js';
 import { exciseAmounts,amountNotes } from '../modules/excise.js';
 import { decimal, divideBy, fixed, mul } from '../modules/decimal.js';
 import { cents, taxColumns } from './model.js';
@@ -67,6 +68,8 @@ export function calculateItem(row, input, direction) {
     const manual=taxInputs[key];
     if(!rule||(key==='otvTotal'&&(input.pureSpecific||input.ozelOtv))||[manual?.rate,manual?.amount,manual?.base].some(entered))continue;
     if(['otvTotal','kdv'].includes(key)&&rule.method==='nispi'&&!input.standardImport)continue;
+    // Menşe ülkenin DTÖ üyeliğine bağlı oran kendiliğinden kullanılmaz; oran girilene kadar vergi eksik sayılır.
+    if(menseyeBagli(rule,input.taxDate))continue;
     automaticRates.set(key,rule);
     if(key!=='otvTotal'||rule.method==='nispi')taxInputs[key]={rate:rule.percent};
   }

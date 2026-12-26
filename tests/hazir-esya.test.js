@@ -22,7 +22,7 @@ test('Her eşya ya tam hesaplanır ya da eksik vergisini söyler; onaylanan list
     if (s.tamam) tamam++;
     else { assert.ok(s.eksik.length, x.ad); assert.equal(s.deger, null); assert.throws(() => hazirSatir(x, T, '1', x.kiymet), /eksik vergi/); }
   }
-  assert.equal(tamam, 322);
+  assert.equal(tamam, 320);   // iki cam bardakta GV menşenin DTÖ üyeliğine bağlı (7013), elle girilir
   const p = hazirHesap(bul('Parfüm (EDP) 50 ml'), T);
   assert.equal(p.toplam, 308000n); assert.equal(p.deger, 693000n);
   assert.equal(hazirHesap(bul('Malt viski 700 ml, %40'), T).deger, 372458n);

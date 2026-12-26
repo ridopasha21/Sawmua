@@ -34,6 +34,8 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 - III sayılı liste (alkol, tütün): `data/ucuncu-liste.js`; Ocak ve Temmuz'da GİB'in güncellenen listesiyle.
 - Sanayi kontenjanları: `data/sanayi-kontenjan.js`; yılbaşı ve Temmuz kararlarıyla.
 
+- 2026'nın ilk aylarının GV ve İGV satırları: `data/gumruk-2026-onceki.js`. Konsolide tablodan önceki günlerde farklı olan satırlar, geçerliliğin değiştiği güne göre durur; biçim dosyanın başında. Yöntem: yılbaşı karar ekleri Resmî Gazete'den okunup bugünkü tabloyla karşılaştırılır, yıl içi değişiklikler günlük fihristlerin tamamı taranarak bulunur. Bakanlığın 2026 değişiklik listesi eksiktir (11002, 11485, 11506 ve 11563 sayılı kararlar orada yok).
+
 ## Takip ve yedek
 
 - `rg-takip.py`: Resmî Gazete günlük fihristi (asıl ve mükerrer); ilgili başlıkları ve etkilenen dosyaları listeler. Çıkış kodu 2 ise siteye ulaşılamamıştır; “kayıt yok” sayılmaz.
