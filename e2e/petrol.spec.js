@@ -20,6 +20,8 @@ for (const tema of ['light', 'dark']) test('Araştırma: ilgili kodda kapalı sa
   for (const id of ['damping', 'emy', 'kkdf']) await expect(s(id)).toContainText('Doğrulanmadı');
   await expect(p.locator('[data-vergi=damping]')).toContainText('Gümrük idaresi: Bu davada');
   await expect(p.locator('[data-vergi=otv]')).toHaveCount(0);
+  // Arama ile üretim yan yana: ayrılan vergi önde, aynı olanlar toplu
+  await expect(p.locator('.ptr-fark tr')).toHaveText(['AramaÜretim', 'KDVŞartla alınmazİstisna yok', 'Gümrük vergisi, İlave gümrük vergisi, Damga vergisi ve harçİkisinde de aynı: şartla alınmaz', 'Dampinge karşı vergi, Ek mali yükümlülük, KKDFİkisinde de aynı: doğrulanmadı']);
   await expect(p).toContainText('Muafiyet koda değil, MAPEG’in o eşya için verdiği izne ve şartlara bağlıdır.');
   for (const ad of ['Şartlar ve belge', 'Neden bu kodda görünüyor?']) await p.locator('summary', { hasText: ad }).click();
   await expect(p).toContainText('0867'); await expect(p).toContainText('Resmî bir GTİP listesi yok');
@@ -28,12 +30,14 @@ for (const tema of ['light', 'dark']) test('Araştırma: ilgili kodda kapalı sa
   await page.goto('/kart/?gtip=843049000000&tarih=2026-06-01');
   await page.locator('.ptr-panel summary').first().click();
   await expect(page.locator('.ptr-panel [data-vergi=igv] .ptr-bas')).toContainText('Doğrulanmadı');
+  await expect(page.locator('.ptr-fark .ptr-ayni').last()).toContainText('İlave gümrük vergisi');
 });
 
 test('Araştırma: başka koda geçince satır kalkar, ilgisiz kodda hiç oluşmaz', async ({ page }) => {
   await page.goto('/kart/?gtip=870520000000');
   await page.locator('.ptr-panel summary').first().click();
   await expect(page.locator('.ptr-panel [data-vergi=otv]')).toContainText('Üretim İstisna yok');
+  await expect(page.locator('.ptr-fark .ptr-ayrilan')).toHaveText(['KDVŞartla alınmazİstisna yok', 'ÖTVŞartla alınmazİstisna yok']);
   await page.fill('#q', '730411000000'); await page.press('#q', 'Enter');
   await expect(page.locator('#diger-vergiler .onlem-satir').first()).toBeVisible();
   await expect(page.locator('.ptr-panel')).toHaveCount(0);

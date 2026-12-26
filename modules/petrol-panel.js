@@ -17,12 +17,21 @@ function dayanakYaz(liste, KAYNAKLAR) {
 }
 const sonuc = (kim, s) => { const x = el('span', '', 'ptr-sonuc ptr-' + s); x.append(el('b', kim), ' ' + ETIKET[s]); return x; };
 
-function doldur(kap, x, tarih, { SATIRLAR, SARTLAR, KAYNAKLAR, satirGunde }) {
-  kap.append(el('p', 'Muafiyet koda değil, MAPEG’in o eşya için verdiği izne ve şartlara bağlıdır.', 'ptr-not'));
+/** Arama ile üretimi yan yana koyar: ayrılan vergiler önde, aynı olanlar tek satırda toplu. */
+function farkTablosu({ farkli, ayni }) {
+  const t = el('table', '', 'ptr-fark'), bas = el('tr'), satir = (ad, cls) => { const r = el('tr', '', cls), h = el('th', ad); h.scope = 'row'; r.append(h); t.append(r); return r; };
+  t.append(el('caption', 'Arama ile üretimin vergi farkı'));
+  bas.append(el('td'), ...['Arama', 'Üretim'].map(y => Object.assign(el('th', y), { scope: 'col' }))); t.append(bas);
+  for (const s of farkli) satir(s.ad, 'ptr-ayrilan').append(...[s.arama, s.uretim].map(y => el('td', ETIKET[y], 'ptr-' + y)));
+  for (const [durum, adlar] of ayni) satir(adlar.join(', '), 'ptr-ayni').append(Object.assign(el('td', 'İkisinde de aynı: ' + ETIKET[durum].toLocaleLowerCase('tr')), { colSpan: 2 }));
+  return t;
+}
+
+function doldur(kap, x, tarih, { SARTLAR, KAYNAKLAR, petrolSatirlari, petrolFarki }) {
+  const satirlar = petrolSatirlari(x.onek, tarih);
+  kap.append(el('p', 'Muafiyet koda değil, MAPEG’in o eşya için verdiği izne ve şartlara bağlıdır.', 'ptr-not'), farkTablosu(petrolFarki(satirlar)));
   const ul = el('ul', '', 'ptr-liste');
-  for (const kayit of SATIRLAR) {
-    const s = satirGunde(kayit, tarih);
-    if (s.yalniz && !s.yalniz.some(o => x.onek.startsWith(o))) continue;
+  for (const s of satirlar) {
     const li = el('li'), bas = el('div', '', 'ptr-bas'); li.dataset.vergi = s.id;
     bas.append(el('strong', s.ad), ...(s.arama === s.uretim ? [sonuc('Arama ve üretim', s.arama)] : [sonuc('Arama', s.arama), sonuc('Üretim', s.uretim)]));
     li.append(bas);

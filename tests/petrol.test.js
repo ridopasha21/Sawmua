@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { PETROL_KODLARI, petrolBul, petrolSorgu } from '../modules/petrol.js';
 import { petrolPanel } from '../modules/petrol-panel.js';
-import { KAYNAKLAR, SARTLAR, SATIRLAR, satirGunde } from '../data/petrol-muafiyeti.js';
+import { KAYNAKLAR, SARTLAR, SATIRLAR, petrolFarki, petrolSatirlari, satirGunde } from '../data/petrol-muafiyeti.js';
 
 const agacYeri = new URL('../data/tarife/agac/', import.meta.url);
 const satirlar = readdirSync(agacYeri).flatMap(f => JSON.parse(readFileSync(new URL(f, agacYeri))).satirlar);
@@ -52,6 +52,15 @@ test('İlave gümrük vergisinin muafiyet hükmü 11.07.2026’dan önceki işle
   const igv = SATIRLAR.find(x => x.id === 'igv'), eski = satirGunde(igv, '2026-07-10'), yeni = satirGunde(igv, '2026-07-11');
   assert.deepEqual([eski.arama, eski.uretim, yeni.arama, yeni.uretim], ['belirsiz', 'belirsiz', 'alinmaz', 'alinmaz']);
   assert.deepEqual([eski.dayanak[0][0], yeni.dayanak[0][0], eski.ad]  , ['damping', 'igv', 'İlave gümrük vergisi']);
+});
+
+test('Arama ile üretim farkı satırlardan türer: ayrılanlar KDV ve ÖTV, hiçbir vergi atlanmaz, tarihe uyar', () => {
+  const fark = (onek, gun) => petrolFarki(petrolSatirlari(onek, gun)), adlar = f => [...f.farkli.map(s => s.ad), ...f.ayni.flatMap(a => a[1])];
+  const tasit = fark('870520', '2026-12-26'), makine = fark('843049', '2026-12-26'), eski = fark('843049', '2026-07-10');
+  assert.deepEqual(tasit.farkli.map(s => s.id), ['kdv', 'otv']); assert.deepEqual(makine.farkli.map(s => s.id), ['kdv']);
+  assert.deepEqual(makine.ayni, [['alinmaz', ['Gümrük vergisi', 'İlave gümrük vergisi', 'Damga vergisi ve harç']], ['belirsiz', ['Dampinge karşı vergi', 'Ek mali yükümlülük', 'KKDF']]]);
+  assert.ok(Object.fromEntries(eski.ayni).belirsiz.includes('İlave gümrük vergisi'));
+  assert.deepEqual(adlar(tasit).sort(), SATIRLAR.map(s => s.ad).sort()); assert.equal(adlar(makine).length, SATIRLAR.length - 1);
 });
 
 test('PETR kodunun belge seçeneğiyle eşleşmesi kesin talimat olarak verilmez', () => {

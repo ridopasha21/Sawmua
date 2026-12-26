@@ -266,6 +266,9 @@ html.animasyonsuz :is(*,*::before,*::after){transition:none!important;animation:
 .ptr-panel{margin:12px 0}.ptr-panel summary small{margin-left:4px;color:var(--muted);font-weight:500;white-space:nowrap}
 .ptr-panel .kul-ic{overflow-wrap:anywhere}.ptr-panel p{margin:4px 0 0}.ptr-not{color:var(--muted)}
 .ptr-liste,.ptr-sart{list-style:none;margin:0;padding:0}.ptr-liste>li{padding:10px 0;border-top:1px solid var(--line)}
+.ptr-fark{width:100%;margin:10px 0 14px;border-collapse:collapse;text-align:left}.ptr-fark caption{padding-bottom:4px;text-align:left;font-weight:700}
+.ptr-fark :is(th,td){padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:500}.ptr-fark tr:first-of-type>*{border:0;padding-block:0;color:var(--muted)}
+.ptr-ayrilan :is(th,td){font-weight:700}.ptr-ayni :is(th,td){color:var(--muted);font-size:.9rem}
 .ptr-bas{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.ptr-bas strong{flex:1 1 100%;font-size:1rem}
 .ptr-sonuc{font-weight:700}.ptr-sonuc b{font-weight:500;color:var(--muted)}
 .ptr-alinmaz{color:var(--ok)}.ptr-istisnayok{color:var(--error)}.ptr-belirsiz{color:var(--warning)}

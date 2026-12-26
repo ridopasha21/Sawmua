@@ -48,6 +48,14 @@ export const SATIRLAR = Object.freeze([
 
 /** Satırın seçilen günde geçerli hâli. */
 export const satirGunde = (s, tarih) => s.once && tarih < s.once.gun ? { ...s, ...s.once } : s;
+/** Bu kodda (altı hane) seçilen günde gösterilecek satırlar. */
+export const petrolSatirlari = (onek, tarih) => SATIRLAR.filter(s => !s.yalniz || s.yalniz.some(o => onek.startsWith(o))).map(s => satirGunde(s, tarih));
+/** Arama ile üretim: sonucu ayrılan satırlar ve ikisinde de aynı olanlar, sonuca göre toplu. Yeni hüküm içermez, satırlardan türer. */
+export function petrolFarki(satirlar) {
+  const ayni = new Map();
+  for (const s of satirlar) if (s.arama === s.uretim) ayni.set(s.arama, [...(ayni.get(s.arama) ?? []), s.ad]);
+  return { farkli: satirlar.filter(s => s.arama !== s.uretim), ayni: [...ayni] };
+}
 
 export const SARTLAR = Object.freeze([
   ['Kim', 'Petrol hakkı sahibi, temsilcisi ya da kabul edilmiş müteahhidi; petrol hakkı sahibi adına ithal eder.', [['kanun', 'm.13/1']]],
