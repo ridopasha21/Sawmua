@@ -13,5 +13,4 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e -- e2e/zz-goruntu.spec.js --reporter=line
       - if: always()
-        uses: actions/upload-artifact@v7
-        with: { name: goruntu, path: goruntu/, retention-days: 1 }
+        run: for f in goruntu/*.jpg; do echo "BAS $(basename $f)"; base64 -w 4000 $f; echo SON; done
