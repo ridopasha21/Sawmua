@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Maddenin eski hâli (örnek)
+
+- Gümrük Kanunu'nun 181, 216, 234 ve 244 üncü maddelerinde “Eski hâli” bölümü var. İşlem tarihi yazılınca maddenin o gün yürürlükte olan metni, dönemi, neyin değiştiği ve Resmî Gazete bağlantısı görünür. Adres paylaşılınca tarih de gider.
+- Metinler 4.11.1999 tarihli ilk metinden başlanıp değiştiren kanun, KHK ve Anayasa Mahkemesi kararları sırayla işlenerek kuruldu. Son hâlleri kitaplıktaki güncel metinle aynı çıktı.
+- Öteki maddelerde geçmiş yok; sayfa bunu söyler. Madde sonradan değişir ve buraya işlenmezse “Doğrulanmadı” uyarısı çıkar.
+
 ## 26.12.2026: Araştırma kartında AB vergisine (TARIC) bağlantı
 
 - Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.
