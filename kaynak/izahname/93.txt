@@ -11,7 +11,7 @@ Teleskopik dürbünler ve silahlarda kullanılmaya elverişli diğer optik terti
 Nakil vasıtaları sadece askeri maksatlarda kullanılmak üzere imal edilmiş ve silahla donanmış bulunsalar dahi, bu Fasıl haricindedir. Bundan dolayı, zırhlı demiryolu taşıtları (**86. Fasıl**), tanklar ve zırhlı otomobiller (**87.10 pozisyonu**), askeri uçaklar ve hava taşıtları (**88.01, 88.02 veya 88.06 pozisyonu**) ve harp gemileri (**89.06 pozisyonu**) bu Fasıl haricindedir. Bununla beraber, bu kabil nakil vasıtalarına mahsus olan ve fakat ayrı olarak gelen silahlar (toplar, makineli tüfekler, vs.) bu Fasıla dahildir (demiryolu nakil vasıtaları ile diğer kara nakil vasıtalarına monte edilmiş olan bazı silahlar için 93.01 pozisyonun Açıklama Notuna bakınız).
 Aşağıdakiler bu Fasıl **haricindedir:**
 (a) Çelik miğferler ve diğer askeri başlıklar (**Fasıl 65**).
-(b) İnsan vücudunu korumaya mahsus zırhlar (göğüs zırhları, zırhlar, çelik yelekler, (vb) (mamul olduğu maddenin rejimine tabidir).
+(b) İnsan vücudunu korumaya mahsus zırhlar (göğüs zırhları, zırhlar, çelik yelekler, vb.) (mamul olduğu maddenin rejimine tabidir).
 (c) Okçuluğa mahsus ok ve yaylar ile zemberekli yaylar ve oyuncak mahiyetinde silahlar (**Fasıl 95**).
 (d) Kolleksiyon eşyası veya antika eşya (**97.05 veya 97.06 pozisyonu**).
 Bu fasıldaki silahlar ile aksam ve parçaları, kıymetli metal, kıymetli metalden kaplamalar, tabii veya kültür incileri, kıymetli veya yarı kıymetli taşlar (tabii, sentetik veya terkip yoluyla) bağa, sedef, fildişi veya benzer maddelerle donatılmış olabilir.

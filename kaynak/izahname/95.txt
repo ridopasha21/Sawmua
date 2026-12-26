@@ -92,7 +92,7 @@ Aşağıda yazılı olanlar da bu pozisyon **haricindedir:**
 @2421
 # 9504
 Aşağıda yazılı olanlar bu pozisyona dahildir:
-(1) Çeşitli tiplerde bilardo masaları (ayaklı veya ayaksız) ile bunların aksesuarları (örn) istekalar, isteka dayayacakları, bilardo topları, bilardo tebeşirleri, toplu veya sürgülü puan sayaçları). Ancak, mekanik sayaçlar (rulolu tipte olanlar ve benzerleri) (**90.29 pozisyonu**), ve oyun süresini veya zaman esasına göre ödenecek parayı gösteren saat makinalı sayaçlar (**91.06 pozisyonu**) ve bilardo sopalarının konulduğu raflar (askılar) **(94.03 pozisyonunda** veya yapıldıkları maddelere göre sınıflandırılır) bu pozisyon **haricinde kalır.**
+(1) Çeşitli tiplerde bilardo masaları (ayaklı veya ayaksız) ile bunların aksesuarları (Örn., istekalar, isteka dayayacakları, bilardo topları, bilardo tebeşirleri, toplu veya sürgülü puan sayaçları). Ancak, mekanik sayaçlar (rulolu tipte olanlar ve benzerleri) (**90.29 pozisyonu**), ve oyun süresini veya zaman esasına göre ödenecek parayı gösteren saat makinalı sayaçlar (**91.06 pozisyonu**) ve bilardo sopalarının konulduğu raflar (askılar) **(94.03 pozisyonunda** veya yapıldıkları maddelere göre sınıflandırılır) bu pozisyon **haricinde kalır.**
 (2) Bu faslın Altpozisyon Notu 1’de tanımlandığı şekliyle video oyun konsolları ve makinaları.
 >Eğlence amacıyla (oyun oynama) kullanılmak gibi bir esas işlevi ve hedef özelliği olan video oyun konsolları ve makinaları, 84. Faslın otomatik bilgi işlem makinalarıyla alakalı 5 (A) notundaki şartları sağlıyor olsun olmasın, bu pozisyonda sınıflandırılır.
 >Bu pozisyon, bu Faslın 3 no.lu not hükmünü sağlamak şartıyla, video oyun konsolları ve makinalarının aksam, parça ve aksesuarlarını da (örneğin; kasalar, oyun kasetleri, oyun kumandaları, direksiyonlar) içerir.
@@ -156,7 +156,7 @@ Bu pozisyon, aşağıda yazılı olanları kapsar:
 >(9) Çeşitli oyunlar için ağlar (file) (tenis, badminton, voleybol, futbol, basketbol, vb.).
 >(10) Eskrim malzemeleri: eskrim kılıçları (foils, sabres) ve meçler (dar ve uzun kılıçlar) ve bunların aksamı (ağızları, siperlikleri, kabzaları, düğmeleri, vb.).
 >(11) Okçuluk malzemeleri, yaylar, oklar ve hedef tahtaları gibi.
->(12) Çocukların oyun alanlarında (çocuk bahçesinde) kullanılan türden aletler (örn) salıncaklar, kaydıraklar, tahterevalli, giant strides).
+>(12) Çocukların oyun alanlarında (çocuk bahçesinde) kullanılan türden aletler (Örn., salıncaklar, kaydıraklar, tahterevalli, giant strides).
 >(13) Spor dalları veya oyunlar için koruyucu malzemeler. Örn.; eskrim maskeleri ve göğüs zırhı, dirseklere ve dizlere bağlanan dizlik ve dirseklikler, kriket pedleri (pads), tekmelikler (sporcuların alt bacak kısımlarını korumak için yapılmış sert koruyucu), dahili koruyuculu ve pedli buz hokeyi pantolonları.
 >(14) Diğer araç gereç ve malzemeler; deck tenisi, halka oyunu veya tahta toplarla oynanan bir oyun (bowls) için malzemeler; paten tahtaları (boards); raket presleri; polo veya kriket sopaları; bumeranglar; dağcıların kullandığı buz baltaları; traplar ve bunların fırlatıcıları; kızaklar ve benzeri motorsuz taşıtlar (buzda veya karda kayan).
 (C) **Yüzme havuzları ve sığ havuzlar (küçük oyun havuzları).**

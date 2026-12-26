@@ -10,10 +10,10 @@ Bu grup, havacılıkta ya da meteorolojide kullanılan aşağıda belirtilen tip
 (2) **Pilot balonları:** Bunlar, rüzgarın yön ve hızını tayin için kullanılır. Normal ağırlıkları 50 ila 100 gram arasında değişir.
 (3) **İrtifa balonları:** Bunlar, yukarıdaki (1) ve (2) numaralı balonlardan daha küçüktür ve normal ağırlıkları 4 ila 30 gram arasında değişir. Bulut yüksekliğini anlamak için kullanılır.
 >Meteorolojide kullanılan balonlar ekseriya çok ince şişirmeye son derece elverişli vasıftaki kauçuktan yapılmaktadır. Çocuklar için oyuncak balonlar, bu pozisyon **haricindedir (95.03 pozisyonu).** Bunlar, aşağı kalitede kauçuktan yapılmaları, şişirme emziklerinin daha kısa boyda olmaları ve üzerinde reklam, veya dekoratif baskılar bulunması nedeniyle ayırt edilebilirler.
-## (I) PLANÖRLER VE DELTA KANATLI PLANÖRLER
+## (II) PLANÖRLER VE DELTA KANATLI PLANÖRLER
 **Planörler,** atmosfer akımı kullanarak havada kalan, havadan daha ağır hava aracıdır. Bununla beraber, motorla donatılmış veya motorla donatılmak için dizayn edilmiş olan planörler (**88.02 pozisyonunda**) yer alır.
 Tek kişiyle yönetilen **kanatlı planörler** manevralar yapmak için üçgen kanatlardan oluşan, koşum takımına bağlanan bir yada iki kişiyle yönetilirler. Bu kanatlar genellikle boru şeklinde metalden oluşan bir yapı üzerine gerilen (genellikle kumaş) maddeden ve yatay kumanda çubuğundan oluşurlar Kanatlı planörlerin diğer çeşitleri başka şekillerde olabilir, fakat yapıları ve aerodinamik hareketleri içerisinde delta kanatlara benzer.
-## (II) DİĞER MOTORSUZ HAVA TAŞITLARI
+## (III) DİĞER MOTORSUZ HAVA TAŞITLARI
 Bu grup mekanik itici kuvveti olmayan, havadan daha ağır hava aracı olan **uçurtmaları** içine alır. Bağımlı balonlar gibi aynı yolla bir iple yere bağlanır ve örneğin meteorolojik cihazları taşımak için kullanılabilir.
 Çocuk oyuncağı olarak düzenlenen uçurtmalar burada yer **almaz. (95.03 pozisyonu)**
 4k
@@ -62,8 +62,8 @@ Bu pozisyon, tamamen farklı üç çeşit cihaz ve tertibatını kapsar. Yani;
 ## AKSAM VE PARÇALAR
 Yukarıda belirtilen maddelerin aksam ve parçalarını da içine alan bu pozisyon aşağıdaki **iki şartı** da **gerektirmektedir:**
 (1) Yalnız ve özellikle bu gibi eşyalar ile kullanılmasının uygun olduğu açıkca belli olmalıdır ve ve (9) XVII. Bölümün Açıklama Not hükümleri ile hariç tutulmamalıdırlar (ilgili Genel Açıklama Notuna bakınız).
-Başlıca rolü, insanın zor uçuş şartları altında (yüksek sürat, oksijen yetmezliği (vb) gösterdiği reaksiyonların kaydından ibaret bulunan türden olan bu cihazlar bu pozisyon **haricindedir.** Bu gibi cihazlar (örn; ses duvarını aşan süratte uçuş şartlarını taklit maksadıyla rotatif bir kol üzerinde tespit edilmiş hücreler gibi) psikoteknik grubuna dahil refleks testi cihazlarından olmakta ve **90.19 pozisyonunda** yer almaktadır.
-Diğer yandan pilotların uçuş eğitimine mahsus olmayıp da havacıların genel eğitimine mahsus çeşitten olan teçhizat (örn; jireskopların büyük boydaki modelleri (gibi) da bu pozisyon **haricinde kalır (90.23 pozisyonu).**
+Başlıca rolü, insanın zor uçuş şartları altında (yüksek sürat, oksijen yetmezliği vb.) gösterdiği reaksiyonların kaydından ibaret bulunan türden olan bu cihazlar bu pozisyon **haricindedir.** Bu gibi cihazlar (örn; ses duvarını aşan süratte uçuş şartlarını taklit maksadıyla rotatif bir kol üzerinde tespit edilmiş hücreler gibi) psikoteknik grubuna dahil refleks testi cihazlarından olmakta ve **90.19 pozisyonunda** yer almaktadır.
+Diğer yandan pilotların uçuş eğitimine mahsus olmayıp da havacıların genel eğitimine mahsus çeşitten olan teçhizat (örn; jireskopların büyük boydaki modelleri gibi) da bu pozisyon **haricinde kalır (90.23 pozisyonu).**
 @2233
 # 8806
 uçulmak üzere tasarlanmış insansız hava araçlarını kapsar. İnsansız hava aracı, yalnızca uçuş operasyonu sırasında her zaman başka bir yerden (örneğin, yer, gemi, başka bir uçak veya uzay) bir operatör tarafından gerçekleştirilen uzaktan kumandalı uçuş yeteneğine sahip olabilir veya Operatör müdahalesi olmadan uçuş için programlanmış uçuş yeteneğine sahip olabilir.

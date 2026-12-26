@@ -29,7 +29,7 @@ Bu fasıldaki aletler elektrikli (elektronikler dahil) olabilir, örneğin:
 (A) **Kuru pilli saatler.** Bunların rezervleri düşüktür (bir kaç dakikalık). Bunlar sıradan pandül ve zemberek birleşimi veya sarkaç ile donanmış olup, yayları elektrikli bir mıknatıs vasıtası ile periyodik olarak kurulmaktadır.
 (B) **Bir elektrik şebekesine bağlanarak çalışan saatler.** Bunların rezervleri yüksektir (bir kaç saatlik). Bunlar da keza normal pandül ve zemberek birleşimi veya sarkaçla donanmış olup, yayları veya ağırlıkları periyodik olarak bir elektrik motoru ile (senkronlu, endüksiyonlu, vb.) kurulmaktadır.
 (C) **Kuru pil veya akümülatörle veya bir elektrik şebekesine bağlanmak suretiyle çalışan sarkaçlı saatler.** Bunların sarkaçlarının git gel hareketi elektromanyetik bir tertibatla temin olunmaktadır.
-(D) **Kuru pille ya da akümülatörle çalışan saatler.** Elektronik devre tarafından salınması sağlanan düzenleyici aletle (diyapozon, piezo-elektrik kuartz kristali (vb) donatılmıştır.
+(D) **Kuru pille ya da akümülatörle çalışan saatler.** Elektronik devre tarafından salınması sağlanan düzenleyici aletle (diyapozon, piezo-elektrik kuartz kristali vb.) donatılmıştır.
 (E) **Senkron motorlu saatler.** Bunlar, frekansı kontrol edilebilen olan bir elektrik devresine bağlanarak çalışan ve dolayısı ile kontrol cihazı bulunmayıp, sadece motor ve çark takımlarından teşekkül eden saatlerdir.
 91.05 pozisyonu açıklayıcı notlarında elektrikli saat sistemleri hakkında daha fazla ayrıntılı bilgi verilmiş bulunmaktadır.
 Bazı elektrikli saatler uzaktan kontrol ile doğru zamana kurulmak için cihazlarla donatılmıştır.
@@ -146,7 +146,7 @@ Faslın 3 no.lu not hükmü altında, bu pozisyondaki saat makinası deyiminden,
 @2367
 Yukarıdaki şartlara uymayan makinalar (**91.09 veya 91.10 pozisyonları**) ve **84.12 pozisyonundaki** yayla çalışan motorlar bu pozisyon **haricindedir.**
 Bu pozisyon makinaları parlatılmamış, parlatılmış, nikel kaplanmış, radyum kaplanmış, gümüşlenmiş, yaldızlanmış, cilalanmış olabilirler.
-Pil veya akümülatör ile çalışan saat makinaları bu pozisyonda sınıflandırılmıştır. (ki) bunlar akümülatör veya pil ile gelmiş olsun olmasın).
+Pil veya akümülatör ile çalışan saat makinaları bu pozisyonda sınıflandırılmıştır. (ki bunlar akümülatör veya pil ile gelmiş olsun olmasın).
 # 9109
 Bu pozisyon bütün birleştirilmiş, yani komple ve kullanım için hazır olan saat makinalarını ihtiva eder. Bunlar analog zaman göstergelerini haizdir (kadran ve ibreli olsun olmasın).
 Bu pozisyonda yer alan saat makinaları başlıca 91.04 ila 91.07 pozisyonlarına dahil cihazlara mahsustur. Bununla beraber, bunlar diğer Fasıllardaki alet ve cihazlara (ölçü ve ayar aletleri, sayaçlar, infilak ettirici tertibat, vb.) mahsus olsalar dahi bu pozisyonda kalır.
@@ -206,7 +206,7 @@ Bu pozisyon **aşağıdakiler dışında** tüm saat aksam ve parçalarını iç
 >>Yukarıda yazılı istisnalar kendi rejimlerine tabidir. Bununla beraber saat yayları (ana yaylar, zemberekler vb.) bu pozisyonda kalmaktadır.
 (b) Özellikle bu Faslın diğer pozisyonlarında belirtilen aksam ve parçalar (örneğin; **91.08** veya **91.09 pozisyonlarının** tamamlanmış ve birleştirilmiş makinalar, **91.10 pozisyonun** makina setleri, tamamlanmamış saat makinaları, birleştirilmiş veya taslak saat makinaları, **91.11** veya **91.12 pozisyonlarının** zarfları ve **91.13 pozisyonunun** saat kayışları, saat bağları ve saat bilezikleri.)
 @2372
-Yukarıda (a) ve (b) paragrafında bahsedilen istisnalar **hariç** olmak üzere, hem saatlerde hem de diğer eşyada, örneğin oyuncaklarda, sayaçlarda, ölçü ve ayar alet ve cihazlarında kullanılmaya elverişli aksam ve parçalar (yaylar, çarklar, taşlar, ibreler, (vb) bu pozisyonda yer alır (bu Faslın 4 no.lu Notuna bakınız). Bununla beraber, saat aksam ve parçası olduğu açık olmayan aksam ve parçalar (örneğin, devamı kaydeden saatlerin tabedici ve toplayıcı tertibatı ile 91.06 veya 91.07 pozisyonlarındaki cihazlarda kullanılan bazı aksam) bu pozisyona **dahil değildir.**
+Yukarıda (a) ve (b) paragrafında bahsedilen istisnalar **hariç** olmak üzere, hem saatlerde hem de diğer eşyada, örneğin oyuncaklarda, sayaçlarda, ölçü ve ayar alet ve cihazlarında kullanılmaya elverişli aksam ve parçalar (yaylar, çarklar, taşlar, ibreler, vb.) bu pozisyonda yer alır (bu Faslın 4 no.lu Notuna bakınız). Bununla beraber, saat aksam ve parçası olduğu açık olmayan aksam ve parçalar (örneğin, devamı kaydeden saatlerin tabedici ve toplayıcı tertibatı ile 91.06 veya 91.07 pozisyonlarındaki cihazlarda kullanılan bazı aksam) bu pozisyona **dahil değildir.**
 Bu pozisyon saat aksam ve parçalarının tanımlanabilen taslaklarını içerir, fakat saat aksam ve parçası olarak tanımlanamayan metal parçaları (tornadan çıktığı gibi olan veya kabaca şekil verilmiş bulunan ve üzerinde henüz delikleri açılmamış, oyulmamış, vb. suretle bir işçiliğe tabi tutulmamış bulunan saat makinası tabla ve köprüleri gibi) bu pozisyon haricinde kalır. Bunlar mamul bulunduğu maddeye göre sınıflandırılmaktadır.
 Bu pozisyonda yer alan saat aksam ve parçaları parlatılmış veya parlatılmamış, nikel veya radyum kaplı, gümüşlenmiş, yaldızlı, vernikli, vb. olabileceği gibi, - üzerleri taşlarla süslenmiş halde de olabilir.
 Yukarıda yazılı şartlara bağlı kalmak **kaydıyla,** bu pozisyonda yer alan saat aksam ve parçaları meyanında aşağıdakiler sayılabilir:
