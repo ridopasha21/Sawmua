@@ -106,10 +106,11 @@ for (const tema of ['light', 'dark']) test('Araştırma: kıymet girilince üç 
   await expect(satir.nth(5)).toHaveText('Ara toplam0,00EksikEksik');
   const tescil = p.locator('[name=petrol-tescil]'), elle = p.locator('[name=petrol-otvTotal]');
   await expect(elle).toBeHidden();
-  await tescil.selectOption('4'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0024.800,0029.417,60');
+  await tescil.selectOption('evet'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0024.800,0029.417,60');
   await expect(p.locator('.ptr-tutar .ptr-not')).not.toContainText('varsayım');
-  await tescil.selectOption('0'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0020.000,0024.440,00');
+  await tescil.selectOption('hayir'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0020.000,0024.440,00');
   await tescil.selectOption('elle'); await expect(satir.nth(5)).toHaveText('Ara toplam0,00EksikEksik');
+  for (const v of ['0', '4']) { await elle.fill(v); await expect(p.locator('.ptr-tutar .ptr-not')).toContainText('ÖTV oranı elle yazıldı'); }
   await elle.fill('10'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0032.000,0036.884,00');
   await expect(p.locator('.ptr-tutar .ptr-not')).toContainText('ÖTV oranı elle yazıldı; sonuç varsayımdır'); await expect(elle).toBeFocused();
   expect(await sigar(page)).toBe(true); expect(hatalar).toEqual([]);

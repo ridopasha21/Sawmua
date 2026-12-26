@@ -65,7 +65,7 @@ test('Arama ile üretim farkı satırlardan türer: ayrılanlar KDV ve ÖTV, hi�
 });
 
 // Beklenen tutarlar elle kuruldu: CIF 100.000 TL.
-const tutarlar = (gtip, tarih = '2026-12-26', oranlar = {}, kiymet = '100.000,00') => petrolTutarlari({ gtip, tarih, kiymet, oranlar, satirlar: petrolSatirlari(gtip.slice(0, 6), tarih) });
+const tutarlar = (gtip, tarih = '2026-12-26', oranlar = {}, kiymet = '100.000,00', tescilli = null) => petrolTutarlari({ gtip, tarih, kiymet, oranlar, tescilli, satirlar: petrolSatirlari(gtip.slice(0, 6), tarih) });
 const tl = n => BigInt(Math.round(n * 100));
 
 test('Vergi tutarı: arama, üretim ve muafiyetsiz ithalat; alınmayan vergi KDV matrahına girmez', () => {
@@ -94,12 +94,16 @@ test('Vergi tutarı: eksik oran sıfır sayılmaz, elle yazılınca hesap tamaml
   assert.deepEqual(eksik.disarida, ['TRT bandrolü']);
   // (II) sayılı liste, 87.05: kayıt ve tescile tabi taşıtta %4. Üretim 4.000 + KDV 20.800; muafiyetsiz 3.700 + 4.148 + KDV 21.569,60
   assert.equal(eksik.sorulacak[0].tescil, '4');
-  const tescilli = tutarlar('870520000000', '2026-12-26', { otvTotal: '4' }), tescilsiz = tutarlar('870520000000', '2026-12-26', { otvTotal: '0' });
+  const tasit = (oranlar, yanit) => tutarlar('870520000000', '2026-12-26', oranlar, '100.000,00', yanit), tescilli = tasit({}, true), tescilsiz = tasit({}, false);
   assert.deepEqual([tescilli.toplam, tescilli.varsayim], [{ arama: 0n, uretim: tl(24800), muafiyetsiz: tl(29417.6) }, []]);
   assert.deepEqual([tescilsiz.toplam, tescilsiz.varsayim], [{ arama: 0n, uretim: tl(20000), muafiyetsiz: tl(24440) }, []]);
   // Listeden gelmeyen oran varsayım diye işaretlenir; kapsam dışı tarihte liste oranı önerilmez
   const elle = tutarlar('870520000000', '2026-12-26', { otvTotal: '10' });
   assert.deepEqual([elle.toplam, elle.varsayim], [{ arama: 0n, uretim: tl(32000), muafiyetsiz: tl(36884) }, ['ÖTV']]);
+  // Tescil sorusu yanıtlanmadan elle yazılan 0 ve 4 de varsayımdır
+  for (const v of ['0', '4', '4,0']) assert.deepEqual(tasit({ otvTotal: v }, null).varsayim, ['ÖTV'], v);
+  const kapsamDisi27 = tutarlar('870520000000', '2027-01-05', {}, '100.000,00', false);
+  assert.deepEqual([kapsamDisi27.toplam.uretim, kapsamDisi27.varsayim], [null, []]);
   assert.equal(tutarlar('870520000000', '2027-01-05').sorulacak.find(x => x.key === 'otvTotal').tescil, undefined);
   assert.deepEqual(tutarlar('890520000000', '2026-12-26', { kdv: '20' }).varsayim, ['KDV']);
   assert.deepEqual(tutarlar('890520000000').sorulacak.map(x => x.key), ['kdv']);

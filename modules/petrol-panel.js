@@ -34,12 +34,12 @@ function tutarHesabi(gtip, tarih, satirlar) {
   const elle = el('div', '', 'ptr-elle'), cikti = el('div'), oranlar = {}; cikti.setAttribute('aria-live', 'polite');
   kap.append(etiket, elle, cikti);
   const tl = k => (k / 100n).toLocaleString('tr-TR') + ',' + (k % 100n).toString().padStart(2, '0');
-  let sira = 0, sorulan = '';
+  let sira = 0, sorulan = '', tescil = '';
   const ciz = async () => {
     const no = ++sira;
     if (!kiymet.value.trim()) { cikti.replaceChildren(); elle.replaceChildren(); sorulan = ''; return; }
     let r;
-    try { const { petrolTutarlari } = await import('./petrol-hesap.js'); if (no !== sira) return; r = petrolTutarlari({ gtip, tarih, kiymet: kiymet.value, satirlar, oranlar }); }
+    try { const { petrolTutarlari } = await import('./petrol-hesap.js'); if (no !== sira) return; r = petrolTutarlari({ gtip, tarih, kiymet: kiymet.value, satirlar, oranlar, tescilli: { evet: true, hayir: false }[tescil] ?? null }); }
     catch { if (no === sira) cikti.replaceChildren(el('p', 'Hesap yapılamadı. Bağlantını ve kıymeti kontrol edip yeniden dene.', 'ptr-istisnayok')); return; }
     if (r.hata) { cikti.replaceChildren(el('p', r.hata, 'ptr-istisnayok')); return; }
     const anahtar = r.sorulacak.map(x => x.key).join();
@@ -50,9 +50,9 @@ function tutarHesabi(gtip, tarih, satirlar) {
         i.value = oranlar[x.key] ?? ''; i.addEventListener('input', () => yaz(i.value)); l.append(el('small', x.tescil ? 'Listeden gelmeyen oranla sonuç varsayımdır.' : x.neden));
         if (!x.tescil) return [l];
         const s = el('label', 'Taşıt kayıt ve tescile tabi mi?'), sec = el('select'); sec.name = 'petrol-tescil';
-        for (const [v, ad] of [['', 'Seç'], [x.tescil, 'Evet: ÖTV %' + x.tescil], ['0', 'Hayır: ÖTV’ye girmez'], ['elle', 'Başka oran yaz']]) sec.append(Object.assign(el('option', ad), { value: v }));
-        const eski = oranlar[x.key] ?? ''; sec.value = ['', '0', x.tescil].includes(eski) ? eski : 'elle'; l.hidden = sec.value !== 'elle';
-        sec.addEventListener('change', () => { l.hidden = sec.value !== 'elle'; if (!l.hidden) i.value = ''; yaz(l.hidden ? sec.value : ''); });
+        for (const [v, ad] of [['', 'Seç'], ['evet', 'Evet: ÖTV %' + x.tescil], ['hayir', 'Hayır: ÖTV’ye girmez'], ['elle', 'Başka oran yaz']]) sec.append(Object.assign(el('option', ad), { value: v }));
+        sec.value = tescil; l.hidden = tescil !== 'elle';
+        sec.addEventListener('change', () => { tescil = sec.value; l.hidden = tescil !== 'elle'; i.value = ''; yaz(''); });
         s.append(sec); return [s, l];
       }));
     }

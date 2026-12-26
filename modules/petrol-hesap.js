@@ -13,9 +13,10 @@ const kurus = k => k / 100n + ',' + (k % 100n).toString().padStart(2, '0');
 
 /**
  * satirlar: petrolSatirlari(onek, tarih) · oranlar: kaydı olmayan vergi için elle yazılan oran { otvTotal: '…' }
+ * tescilli: taşıt kayıt ve tescile tabi mi (true, false, yanıt yoksa null). Yalnız bu yanıtla gelen ÖTV oranı doğrulanmış sayılır; elle yazılan aynı sayı varsayımdır.
  * Dönüş: { hata } ya da { satirlar, toplam, fark, enAz, sorulacak, belirsiz, varsayim, disarida }; tutarlar kuruş (BigInt), bilinmeyen null.
  */
-export function petrolTutarlari({ gtip, tarih, kiymet, satirlar, oranlar = {} }) {
+export function petrolTutarlari({ gtip, tarih, kiymet, satirlar, oranlar = {}, tescilli = null }) {
   const calistir = elle => kalemHesapla({ ...bosGirdi(tarih), gtip, kiymet, elle });
   const kayit = calistir({}), kiymetHatasi = kayit.hatalar.find(h => h.alan === 'kiymet');
   if (kiymetHatasi) return { hata: kiymetHatasi.metin };
@@ -27,7 +28,9 @@ export function petrolTutarlari({ gtip, tarih, kiymet, satirlar, oranlar = {} })
     ...(key === 'otvTotal' && tescil ? { tescil: tescil.oran } : {}) }));
 
   const ortak = Object.fromEntries(DISARIDA.map(([key]) => [key, SIFIR]));
-  for (const { key } of sorulacak) if (String(oranlar[key] ?? '').trim()) ortak[key] = { oran: String(oranlar[key]).trim() };
+  const yanit = tescil && typeof tescilli === 'boolean' && sorulacak.some(x => x.key === 'otvTotal');
+  if (yanit) ortak.otvTotal = { oran: tescilli ? tescil.oran : '0' };
+  for (const { key } of sorulacak) if (!(yanit && key === 'otvTotal') && String(oranlar[key] ?? '').trim()) ortak[key] = { oran: String(oranlar[key]).trim() };
   const durum = (id, yol) => satirlar.find(s => s.id === id)?.[yol] ?? 'istisnayok';
   const sutun = yol => {
     const elle = { ...ortak };
@@ -45,7 +48,7 @@ export function petrolTutarlari({ gtip, tarih, kiymet, satirlar, oranlar = {} })
 
   const cikti = { satirlar: [], toplam: {}, fark: {}, enAz: {}, sorulacak, belirsiz: [],
     // Kayıttan gelmeyen, elle yazılan oran: sonuç varsayımdır
-    varsayim: sorulacak.filter(x => ortak[x.key] && !(x.tescil && ['0', x.tescil].includes(ortak[x.key].oran))).map(x => x.ad),
+    varsayim: sorulacak.filter(x => ortak[x.key] && !(yanit && x.key === 'otvTotal')).map(x => x.ad),
     disarida: DISARIDA.filter(([key]) => kayitta(key)?.tutar !== 0n).map(([, ad]) => ad) };
   for (const [key, id, ad] of KALEMLER) {
     const normal = tutar('muafiyetsiz', key);
