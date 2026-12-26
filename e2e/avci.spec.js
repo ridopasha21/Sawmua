@@ -96,8 +96,8 @@ test.describe('Tarife Karşılaştırma', () => {
       await expect(page.locator('.avci-ozet')).toBeVisible({ timeout: 30000 });
       for (const d of await page.locator('#sonuc details').all()) await d.evaluate(n => { n.open = true; });
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), metin).toBeLessThanOrEqual(0);
-      const kucuk = await page.locator('#sonuc summary, #sonuc button').evaluateAll(l => l.filter(n => n.getBoundingClientRect().height < 24).length);
-      expect(kucuk).toBe(0);
+      const kucuk = await page.locator('#sonuc summary, #sonuc button').evaluateAll(l => l.filter(n => n.getBoundingClientRect().height < 24).map(n => n.textContent.slice(0, 60)));
+      expect(kucuk).toEqual([]);
     }
   });
 });
