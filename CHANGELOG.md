@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
+
+- 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
+- Liste resmî dosyadan yeniden üretildi; başka kayıt değişmedi.
+
 ## 26.12.2026: Araştırma kartında AB vergisine (TARIC) bağlantı
 
 - Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.

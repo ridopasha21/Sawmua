@@ -47,6 +47,14 @@ test('menşe seçilince yalnız o ülke; AB satırı üye ülkelere uyar', () =>
   if (ab.abHaric.length) assert.equal(ulkeUyar(ab, ulkeBul(ab.abHaric[0])), false);
 });
 
+test('ABD menşeli önlem AB üyelerine değil ABD’ye uyar (PVC, 2021/29)', () => {
+  const pvc = '390410000019';
+  assert.match(dampingSatiri(veri, pvc, tarih, ulkeBul('ABD')).liste.join(' '), /ABD: %7,93/);
+  assert.match(dampingSatiri(veri, pvc, tarih, ulkeBul('Almanya')).liste.join(' '), /Almanya: %7,93/); // listede ayrı satır
+  assert.equal(dampingSatiri(veri, pvc, tarih, ulkeBul('İtalya')).durum, 'yok');
+  for (const r of veri.damping) assert.equal(Boolean(r.ab), /^(AB\b|Avrupa Birliği)/.test(r.ulke), r.dosya + ' ' + r.ulke);
+});
+
 test('firma bazlı oran açıkça yazılır, tahmin edilmez', () => {
   const s = dampingSatiri(veri, '9021.29.00.00.00', tarih, ulkeBul('Güney Kore'));
   assert.equal(s.durum, 'var');
