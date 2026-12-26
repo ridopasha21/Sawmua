@@ -17,10 +17,12 @@
 
 ## 26.12.2026: 2026’nın ilk aylarının gümrük vergisi ve İGV oranları
 
-- Gümrük vergisi ve İGV artık 01.01.2026’dan itibaren her gün için geliyor (önceden 27.08 ve 11.07’den başlıyordu); menşe ülke oranları da öyle. Yılbaşı tabloları (10790 ve 10791 sayılı Karar) ile bugünkü tablo satır satır karşılaştırıldı, yıl içindeki değişiklikler Resmî Gazete gün gün taranarak bulundu: 11002, 11032, 11147, 11206, 11506, 11508, 11644.
+- Gümrük vergisi ve İGV artık 01.02.2026’dan itibaren her gün için geliyor (önceden 27.08 ve 11.07’den başlıyordu); menşe ülke oranları da öyle. Yılbaşı tabloları (10790 ve 10791 sayılı Karar) ile bugünkü tablo satır satır karşılaştırıldı, yıl içindeki değişiklikler Resmî Gazete gün gün taranarak bulundu: 11002, 11032, 11147, 11206, 11506, 11508, 11644.
 - 11506 ve 11508 sayılı kararların geçiş maddesi işlendi: 11 Temmuz’da artan vergilerde 10.08.2026 dahil eski oran gelir. Maddenin 11 Temmuz günü için ne dediği yoruma açık olduğundan o gün bu kodlarda oran elle girilir; eski kodu belirsiz beş yeni kodda (3926.90.97.90.23, 8301.10.00.00.12, 8708.93.90.00.21, .22, .29) İGV 10 Ağustos’a kadar elledir.
 - Süreli dipnotlar artık hesaba katılıyor. Bugünkü oranı değişenler: kuru soğan 0703.10.19.00.11 (%49,5 yerine %5, 31.01.2027’ye kadar), 1206.00.91.00.19 ve 1206.00.99.00.19 (mevsiminde %20 yerine %12), 8507.60.00.00.21 İGV (%30 yerine %0, 31.12.2026’ya kadar).
 - Menşe seçilince dipnottaki koşulsuz oran (ör. gübrede %0) unutuluyor, tablodaki yüksek oran yazılıyordu; düzeltildi.
+- Ocak 2026 otomatik değildir: 10790 ve 10791 sayılı kararların geçici m.1’i, yılbaşında artan vergilerde 31.01.2026 dahil 2025’in oranını uygular; 2025 oranları işlenmeden hangi kodun arttığı bilinmez. 31.03.2026’ya kadar süren menşe tevsiki istisnası (geçici m.2) not olarak gösterilir.
+- “DTÖ üyesi olmayan ülkeler” dipnotu olan kodlarda (ör. 5503.20.00.00.11, 7004–7007 cam) üyeliği doğrulanmamış bir ülke seçilince Diğer Ülkeler oranı artık yazılmaz; dipnot gösterilir, oran elle girilir. Menşe seçilmediyse ve KEMT’te uyarı çıkar.
 - Yıl içinde kaldırılan ve eklenen kodlar yalnız geçerli oldukları günlerde kabul edilir. ÖTV’nin eski listeleri henüz yok; o tarihlerde ÖTV sıfır sayılmaz, elle girilir.
 
 ## 26.12.2026: Tarife izahnamesi tamamlandı (Fasıl 28–40)

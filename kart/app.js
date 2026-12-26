@@ -4,7 +4,7 @@ import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
 import { SON_DONEM, donemBul, donemKodlari, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
-import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, menseIgv, menseTablosu, kosulluUyarilar, gtsDisiMetni, tablodaGecerli, aralikDisiMetni } from '../modules/mense.js';
+import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, menseIgv, menseTablosu, kosulluUyarilar, dtoMetni, gtsDisiMetni, tablodaGecerli, aralikDisiMetni } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { vergiOnlemCiz } from '../modules/vergi-onlem.js';
@@ -339,7 +339,8 @@ async function menseTabloCiz() {
   }
   t.append(tb);
   const notlar = [el('p', 'Listede adı geçmeyen ülkeler Diğer Ülkeler satırındadır. İndirimli oranlar yalnız geçerli dolaşım veya menşe belgesiyle (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi) uygulanır; belge yoksa Diğer Ülkeler oranı alınır.', 'muted')];
-  if (satirlar.some(s => s.gv === null)) notlar.push(el('p', '“—”: bu GTİP için tabloda sayısal oran yok (ör. bileşime göre hesaplanan tarım ürünü); sıfır sayılmaz.', 'muted'));
+  if (satirlar.some(s => s.dto)) notlar.push(el('p', 'Bu kodun dipnotunda DTÖ üyesi olmayan ülkeler için ayrı yükümlülük var. Üyeliği doğrulanmamış ülkelerde oran “—” olabilir; dipnotu görmek için ülkeyi seç.', 'muted'));
+  if (satirlar.some(s => s.gv === null && !s.dto)) notlar.push(el('p', '“—”: bu GTİP için tabloda sayısal oran yok (ör. bileşime göre hesaplanan tarım ürünü); sıfır sayılmaz.', 'muted'));
   const k = el('p', '', 'kaynak'); k.append(dis(menseVeri.meta.karar + ' (GV, EMY)', menseVeri.meta.url), ' · ', dis(igvVeri.meta.karar + ' (İGV)', igvVeri.meta.url));
   host.replaceChildren(t, ...notlar, k);
 }
@@ -355,11 +356,14 @@ async function ekBilgiler(d, tarih, ozet) {
   if (ulke && gvDd) {
     const blok = el('div', '', 'mense-blok');
     if (menseVeri && !gvGecerli) blok.append(el('p', 'Menşe ' + ulke.ad + ': ' + aralikDisiMetni(menseVeri)));
+    else if (m?.GV && m.GV.oran === null && m.dto) blok.append(el('p', dtoMetni(ulke, m.dto.metin)));
     else if (!m?.GV || m.GV.oran === null) blok.append(el('p', ulke.ad + ': bu GTİP için tabloda sayısal oran yok; Diğer Ülkeler oranını ve anlaşmayı kontrol et.'));
     else {
       const grup = m.GV.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ');
       blok.append(el('p', 'Menşe ' + ulke.ad + ': GV %' + m.GV.oran.replace('.', ',') + ' · ' + grup + ' sütunu' + (m.GV.digerUlkeler !== null ? ' · Diğer Ülkeler %' + m.GV.digerUlkeler.replace('.', ',') : '')));
       blok.append(el('p', m.GV.tercihli ? 'Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi).' : 'Bu GTİP’te bu ülke için GV indirimi yok.', 'muted'));
+      if (m.dto) blok.append(el('p', dtoMetni(ulke, m.dto.metin), 'degisim'));
+      if (menseVeri.gecici && ulke.gruplar.includes('S1')) blok.append(el('p', menseVeri.gecici, 'muted'));
       if (m.gtsHaric) blok.append(el('p', 'GTS hariç sektörleri: ' + m.gtsHaric + '. Eşya bu sektördeyse tercih uygulanmaz.', 'degisim'));
       if (m.gtsDisi) blok.append(el('p', gtsDisiMetni(ulke, m.gtsDisi), 'degisim'));
       if (m.tarimdaSutunYok) blok.append(el('p', 'Tarım ürünlerinde bu ülke için tabloda ayrı sütun yok; anlaşmadaki kota ve tavizleri ayrıca kontrol et.', 'muted'));
@@ -378,7 +382,9 @@ async function ekBilgiler(d, tarih, ozet) {
     if (!igvGecerli) blok.append(el('p', 'Menşe ' + ulke.ad + ': ' + aralikDisiMetni(igvVeri)));
     else if (!iv) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu GTİP İGV eklerinde yok; İGV uygulanmaz.'));
     else if (iv.elle) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu tarih için İGV otomatik verilmiyor. 11508 sayılı Kararın geçiş maddesi (geçici m.1) yoruma açık; oranı elle doğrula.'));
+    else if (iv.oran === null && iv.dto) blok.append(el('p', dtoMetni(ulke, iv.dto.metin)));
     else {
+      if (iv.dto) blok.append(el('p', dtoMetni(ulke, iv.dto.metin), 'degisim'));
       blok.append(el('p', 'Menşe ' + ulke.ad + ': İGV %' + iv.oran.replace('.', ',') + (iv.dipnotUygulandi ? ' (dipnot)' : ' · ' + iv.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ') + ' sütunu') +
         (iv.digerUlkeler !== null ? ' · Diğer Ülkeler %' + iv.digerUlkeler.replace('.', ',') : '')));
       if (iv.tercihli) blok.append(el('p', 'İndirimli İGV yalnız tercihli menşenin belgelenmesiyle uygulanır; A.TR ile gelen AB ve Türk menşeli olmayan eşyada Diğer Ülkeler oranı alınır (3351 m.2/2).', 'muted'));

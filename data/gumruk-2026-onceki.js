@@ -1,6 +1,8 @@
 // 2026 yılının ilk ayları: konsolide tablolardan (GV 27.08.2026, İGV 11.07.2026) önceki günlerde farklı olan satırlar.
 // Taban: 01.01.2026’da yürürlüğe giren 10790 (3350, GV) ve 10791 (3351, İGV) sayılı Karar ekleri. Burada olmayan kodun satırı
-// 1 Ocak’tan beri konsolide tablodakiyle aynıdır. Değişiklikler Resmî Gazete gün gün taranarak bulundu (docs/veri-betikleri.md).
+// 1 Ocak’tan beri konsolide tablodakiyle aynıdır. Otomatik oran 1 Şubat’ta başlar: iki kararın geçici m.1’i, 1 Ocak’ta artan vergilerde
+// 31.01.2026 dahil 2025’in oranını uygular ve 2025 oranları henüz işlenmedi.
+// Değişiklikler Resmî Gazete gün gün taranarak bulundu (docs/veri-betikleri.md).
 //
 // GV ve İGV: { gün: { kod: satır } }. Satır, o günden ÖNCE geçerli olan durumdur; bir tarihe, tarihten sonraki ilk gün uygulanır.
 //   satır = 'ülke tablosundaki sayfa sırası|RG sayfası|sütun oranları (son sütun Diğer Ülkeler)|dipnotlar|karar|DÜ tablosundaki kaynak sırası'
@@ -8,7 +10,7 @@
 //   'elle' = o gün için otomatik oran verilmez, oran elle girilir
 // Dipnot “6@10790” biçimindeyse metni aşağıdaki `dipnotlar` içindedir, değilse konsolide tablonun dipnotudur.
 export const ONCEKI_2026 = Object.freeze({
-  ilkGun: '2026-01-01', kontrol: '2026-12-26',
+  ilkGun: '2026-02-01', kontrol: '2026-12-26',
   kararlar: {
     10790: { ad: "10790 sayılı Karar", rg: "31.12.2025/33124 (3. Mükerrer)", url: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M3-1.pdf" },
     10791: { ad: "10791 sayılı Karar", rg: "31.12.2025/33124 (3. Mükerrer)", url: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M3-2.pdf" },
@@ -29,6 +31,8 @@ export const ONCEKI_2026 = Object.freeze({
   ekDipnot: { GV: {}, 'İGV': { '850760000021': 'ü@11508' } },
   // Artan vergide geçiş süresinin bittiği günün ertesi ve dayanağı
   gecis: { gun: '2026-08-11', GV: '11506 sayılı Karar geçici m.1', 'İGV': '11508 sayılı Karar geçici m.1' },
+  // Geçici m.2: menşe tevsiki aranmayan süre
+  gecici: { bitis: '2026-03-31', metin: '31.03.2026’ya kadar (bu tarih dahil) A.TR eşliğinde gelen ve Pan-Avrupa-Akdeniz Bölgesel Konvansiyonuna taraf ülke menşeli beyan edilen eşyada, aksine bilgi ya da belge yoksa menşe tevsiki aranmadan İGV ve ek mali yükümlülük alınmaz (10790 ve 10791 sayılı kararlar, geçici m.2).' },
   GV: {
     // 11002 sayılı Karar: üre (3102.10) için gümrük vergisi %0 uygulanır
     '2026-03-07': {
@@ -280,7 +284,7 @@ export const ONCEKI_2026 = Object.freeze({
       "700529250000": "0|s.53|0,10,0,10,10,10,10||10791|2",
       "700529350000": "0|s.53|0,10,0,10,10,10,10||10791|2",
       "700529800000": "0|s.53|0,10,0,10,10,10,10||10791|2",
-      "700719800023": "0|s.53|0,0,0,0,0,0,0||10791|2",
+      "700719800023": "0|s.53|0,0,0,0,0,0,0|10.22|10791|2",
       "700910009000": "0|s.53|0,7,0,7,7,7,7||10791|2",
       "722490900000": null,
       "730840000000": "0|s.62|0,0,10,10,10,10,10||10791|2",
@@ -463,7 +467,7 @@ export const ONCEKI_2026 = Object.freeze({
       "680422900000": null,
       "680430000011": null,
       "680430000019": null,
-      "700719800023": "0|s.53|0,0,0,0,0,0,0||10791|2",
+      "700719800023": "0|s.53|0,0,0,0,0,0,0|10.22|10791|2",
       "722490900000": null,
       "730840000000": "0|s.62|0,0,10,10,10,10,10||10791|2",
       "741110100000": null,

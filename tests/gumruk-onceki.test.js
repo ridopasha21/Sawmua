@@ -18,7 +18,7 @@ const ulkeIgv = (d, t, u) => menseIgv(gunlukUlkeVerisi(igvVeri, 'İGV', t), gunl
 const seri = (f, d, gunler) => gunler.map(t => f(d, t));
 
 test('gübre: %0 dipnotu her kodda kendi kararının gününde başlar (11002, 11147, 11206)', () => {
-  assert.deepEqual(seri(gv, '310210120000', ['2025-12-31', '2026-01-01', '2026-03-06', '2026-03-07']), [null, '6.5', '6.5', '0']);
+  assert.deepEqual(seri(gv, '310210120000', ['2026-01-31', '2026-02-01', '2026-03-06', '2026-03-07']), [null, '6.5', '6.5', '0']);
   assert.deepEqual(seri(gv, '310530000000', ['2026-04-02', '2026-04-03']), ['6.5', '0']);
   assert.deepEqual(seri(gv, '310540000011', ['2026-04-24', '2026-04-25']), ['6.5', '0']);
   assert.deepEqual([ulkeGv('310210120000', '2026-03-06', 'ABD'), ulkeGv('310210120000', '2026-03-07', 'ABD'), ulkeGv('310210120000', '2026-12-26', 'Kenya')], ['6.5', '0', '0']);
@@ -95,4 +95,29 @@ test('hesap: eski tarihte bilinmeyen ÖTV sıfır sayılmaz; eski kod o gün ge�
   assert.equal(k('9503.00.35.00.00', '2026-05-01').notlar.some(n => n.includes('cetvelinde yok')), false);
   assert.ok(k('4011.40.00.00.00', '2026-07-11', 'ABD').notlar.some(n => n.includes('geçici m.1')));
   assert.equal(k('4011.40.00.00.00', '2026-07-11', 'ABD').tamam, false);
+});
+
+test('DTÖ üyesi olmayan ülkeler dipnotu: üyeliği doğrulanmamış ülkeye Diğer Ülkeler oranı yazılmaz (11506 m.5)', () => {
+  const k = (gtip, tarih, mense = '') => kalemHesapla({ ...bosGirdi(tarih), ad: 'x', gtip, kiymet: '1000', mense }, { mense: { gv: gunlukUlkeVerisi(gvVeri, 'GV', tarih), igv: gunlukUlkeVerisi(igvVeri, 'İGV', tarih) } });
+  const kaynak = (x, key) => x.satirlar.find(s => s.key === key)?.kaynak;
+  assert.deepEqual(['2026-09-20', '2026-09-21'].map(t => ulkeGv('550320000011', t, 'Irak')), ['4', null]);
+  assert.deepEqual(['ABD', 'Azerbaycan', 'Çin'].map(u => ulkeGv('550320000011', '2026-09-21', u)), ['4', '4', '4']);
+  assert.equal(ulkeGv('550320000011', '2026-09-21', 'Bosna-Hersek'), '0');            // anlaşma sütunu dipnottan etkilenmez
+  assert.equal(ulkeGv('700420100000', '2026-12-26', 'Irak'), null);
+  const irak = k('5503.20.00.00.11', '2026-09-21', 'Irak');
+  assert.equal(irak.tamam, false); assert.equal(kaynak(irak, 'gv'), 'eksik'); assert.ok(irak.notlar.some(n => n.includes('%20 uygulanır')));
+  assert.equal(kaynak(k('5503.20.00.00.11', '2026-09-20', 'Irak'), 'gv'), 'mense');
+  assert.ok(k('5503.20.00.00.11', '2026-09-21').notlar.some(n => n.includes('DTÖ üyesi değilse')));
+  assert.equal(ulkeIgv('732591000000', '2026-12-26', 'Irak').oran, null);
+  assert.equal(kaynak(k('7325.91.00.00.00', '2026-12-26', 'Irak'), 'igv'), 'eksik');
+  const cam = k('7007.11.10.00.11', '2026-12-26', 'Irak');                              // İGV dipnotu 10: ton başına EMY
+  assert.equal(kaynak(cam, 'igv'), 'mense'); assert.ok(cam.notlar.some(n => n.includes('250 ABD Doları/Ton')));
+  assert.equal(cam.tamam, false); assert.equal(k('7325.91.00.00.00', '2026-12-26', 'Irak').tamam, false);
+});
+
+test('7007.19.80.00.23: 10791’deki 10 ve 22 numaralı dipnotlar korunur; yılbaşı geçici maddeleri', () => {
+  for (const t of ['2026-02-02', '2026-07-10', '2026-08-10']) assert.deepEqual(tabloOrani('İGV', '700719800023', t).footnotes.map(n => n.no), ['10', '22'], t);
+  assert.deepEqual([gv('401140000000', '2026-01-31'), igv('401140000000', '2026-01-31')], [null, null]);
+  assert.match(gunlukUlkeVerisi(gvVeri, 'GV', '2026-03-31').gecici, /menşe tevsiki aranmadan/);
+  assert.equal(gunlukUlkeVerisi(gvVeri, 'GV', '2026-04-01').gecici, null);
 });

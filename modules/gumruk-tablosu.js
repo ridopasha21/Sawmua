@@ -91,6 +91,14 @@ export function tarihliDipnotOrani(notes, date) {
 // Dipnotun tablodaki oranın yerine geçirdiği oran; yoksa null.
 const dipnotOrani = (kind, notes, date) => (kind === 'GV' ? kosulsuzDipnotOrani(notes) : null) ?? tarihliDipnotOrani(notes, date);
 
+// “DTÖ üyesi olmayan ülkeler (Azerbaycan Cumhuriyeti hariç) için %20 uygulanır.” gibi dipnotlar; “… tarihinden itibaren” diyen yalnız
+// o günden sonra sayılır. `oran` true ise dipnot oranı değiştirir, değilse yalnız ek mali yükümlülük getirir. Oran kendiliğinden yazılmaz.
+const DTO = /^[:\s]*(?:(\d{2})\/(\d{2})\/(\d{4}) tarihinden \(bu tarih dahil\) itibaren,\s*)?DTÖ üyesi olmayan ülkeler/;
+export function dtoDipnotu(notes, date) {
+  const uyan = (notes ?? []).filter(n => { const m = DTO.exec(n.metin); return m && !(m[1] && date < m[3] + '-' + m[2] + '-' + m[1]); });
+  return uyan.length ? { oran: uyan.some(n => !EMY_DIPNOT.test(n.metin)), metin: uyan.map(n => /^.*?uygulanır\./.exec(n.metin)?.[0] ?? n.metin).join(' ') } : null;
+}
+
 // Ek mali yükümlülük dipnotları. Diğer Ülkeler için geçerli olanlar “Gümrük vergisi oranları ile birlikte …” ya da
 // “Bu gümrük vergisine ilave olarak …” diye başlar (parantezdeki “hariç” ülkeler dışında herkese); “X için …” ve
 // “DTÖ üyesi olmayan ülkeler …” dipnotları yalnız o ülkelere uygulanır. Tutar hesaplanmaz, metin olduğu gibi gösterilir.
@@ -150,32 +158,36 @@ export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
 /**
  * Ülke tablosunun (data/gumruk/ulkeler.json, igv-ulkeler.json) istenen gündeki hâli. Tablo değişmez; o gün farklı olan satırlar
  * üstüne yazılır. Diğer Ülkeler oranını dipnot değiştiriyorsa, dipnottan yüksek olan sütunlar da o orana iner
- * (dipnotta “hariç” sayılan ülkelerin sütunu bu satırlarda zaten 0'dır; testle korunur).
+ * (dipnotta “hariç” sayılan ülkelerin sütunu bu satırlarda zaten 0'dır; testle korunur). `dto`: kodun o gün geçerli “DTÖ üyesi olmayan
+ * ülkeler” dipnotu; `gecici`: o gün süren geçici madde açıklaması (ikisini de modules/mense.js ve hesap motoru kullanır).
  */
 export function gunlukUlkeVerisi(veri, kind, date, donemler = DONEMLER) {
   const donem = donemler.find(x => metaOf(x, kind).sha256 === veri.meta.sha256);
   if (!donem) return veri;
   const meta = { ...veri.meta, baslangic: ilkGun(donem, kind) };
   if (!(date >= meta.baslangic && date <= meta.bitis)) return { ...veri, meta };
-  const o = donem.onceki, satirlar = Object.create(veri.satirlar), dusur = (satir, oran) => {
+  const o = donem.onceki, dto = {}, satirlar = Object.create(veri.satirlar), dusur = (satir, oran) => {
     const [s, yer, degerler, ...kalan] = satir.split('|'), sutun = veri.sayfalar[+s].sutunlar;
     return [s, yer, degerler.split(',').map((v, i) => sutun[i].tur !== 'EMY' && v !== '' && Number(v) > Number(oran) ? oran : v).join(','), ...kalan].join('|');
   };
   for (const [d, row] of tables(donem)[kind]) {
     if (!row.dipnot.length || !veri.satirlar[d]) continue;
-    const oran = dipnotOrani(kind, notlari(donem, kind, row), date);
+    const notes = notlari(donem, kind, row), oran = dipnotOrani(kind, notes, date);
+    dto[d] = dtoDipnotu(notes, date);
     if (oran != null) satirlar[d] = dusur(veri.satirlar[d], oran);
   }
   const gecti = new Set();
   for (const gun of o ? degisimGunleri(o, kind).filter(g => g > date) : []) for (const [d, eski] of Object.entries(o[kind][gun])) {
     if (gecti.has(d)) continue;
     gecti.add(d);
+    dto[d] = null;
     if (!eski || eski === 'elle') { satirlar[d] = eski === 'elle' && kind === 'İGV' ? 'elle' : undefined; continue; }
-    const row = eskiSatir(eski), oran = dipnotOrani(kind, notlari(donem, kind, row), date);
+    const row = eskiSatir(eski), notes = notlari(donem, kind, row), oran = dipnotOrani(kind, notes, date);
+    dto[d] = dtoDipnotu(notes, date);
     const satir = [row.ulkeSayfa, 's.' + row.sayfa, row.oranlar, row.dipnot.map(n => n.split('@')[0]).join(','), row.karar].join('|');
     satirlar[d] = oran != null ? dusur(satir, oran) : satir;
   }
-  return { ...veri, satirlar, kararlar: o?.kararlar, meta };
+  return { ...veri, satirlar, dto, gecici: o && date <= o.gecici.bitis ? o.gecici.metin : null, kararlar: o?.kararlar, meta };
 }
 
 // En yeni dönemin kapsamı

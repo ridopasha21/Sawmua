@@ -314,4 +314,5 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Yeni veri `data/gumruk-2026-onceki.js`; `modules/gumruk-tablosu.js` tarihe göre okur. Ülke tabloları (`gvUlkeleriYukle`, `igvUlkeleriYukle`) artık verilen günün oranlarıyla döner; başka tarihte yeniden çağrılmalıdır.
 - Süreli dipnotlar (`tarihliDipnotOrani`) DÜ oranını ve daha yüksek ülke sütunlarını değiştirir. Koşullu ya da ülkeye özgü dipnot bu kalıba uymaz.
 - Denetlenecek kaynaklar: Resmî Gazete 31.12.2025 3. mükerrer (10790, 10791); 07.03 (11002), 12.03 (11032), 03.04 (11147), 25.04 (11206), 11.07 (11506, 11507, 11508) ve 27.08.2026 (11644).
-- `kemt/` dosyaları değişmedi; KEMT’te 2026’nın ilk aylarında GV ve İGV artık kendiliğinden dolar.
+- Maviş’in ilk denetiminden sonra (26.12.2026): otomatik oran 01.02.2026’da başlar (10790 ve 10791 geçici m.1; 2025 işlenince Ocak açılacak); “DTÖ üyesi olmayan ülkeler” dipnotu `dtoDipnotu` ile okunur, `modules/mense.js` içindeki `DTO_BELIRSIZ` ülkelerinde oran elle girilir (wto.org sunucudan kapalı; üyelik listesi resmî kaynaktan doğrulanmadı); 7007.19.80.00.23’ün 10 ve 22 numaralı dipnotları eklendi.
+- `kemt/app.js`: yalnız DTÖ dipnotu uyarısı eklendi, hesap değişmedi. KEMT’te 01.02.2026’dan başlayarak GV ve İGV artık kendiliğinden dolar.

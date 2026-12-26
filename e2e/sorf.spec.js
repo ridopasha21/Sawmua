@@ -279,7 +279,7 @@ test('Sörf: EMY oranı ve maktu tutar görünür, menşeye bağlı dipnot kesin
   await expect(satır.locator('.sorf-rozet', { hasText: 'EMY %35' })).toBeVisible();
   await satır.locator('summary').click();
   await expect(satır.getByRole('link', { name: /3350 sayılı Karar, IV sayılı Liste/ })).toHaveAttribute('href', /^https:\/\/ticaret\.gov\.tr\//);
-  await expect(satır).toContainText('Veri doğrulama aralığı: 01.01.2026 – 31.12.2026');
+  await expect(satır).toContainText('Veri doğrulama aralığı: 01.02.2026 – 31.12.2026');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Excel olarak indir' }).click()]);
   expect(await download.failure()).toBeNull();
 
