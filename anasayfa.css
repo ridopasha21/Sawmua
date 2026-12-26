@@ -10,8 +10,8 @@ html.acilis-canli{overflow:hidden}
 .yolculuk button{min-width:76px;min-height:44px;padding-inline:16px;border-radius:22px;color:#eaf3f1;background:#0a1a1eb0;border-color:#ffffff40}
 /* Animasyon anahtarı */
 .hero:has(.animasyon-tusu){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
-.animasyon-tusu{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 4px;background:none;border-color:transparent;box-shadow:none;color:inherit;font-weight:600;font-size:.82rem;white-space:nowrap}
-.animasyon-tusu::after{content:"";flex:none;width:38px;height:22px;border-radius:11px;background:radial-gradient(circle,#fff 0 7.5px,#0000 8.3px) 0/22px 100% no-repeat,color-mix(in srgb,currentColor 45%,transparent);transition:background-position .18s,background-color .18s}
+.animasyon-tusu{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-left:auto;padding:0;background:none;border-color:transparent;box-shadow:none;color:inherit;font-weight:600;font-size:.78rem;white-space:nowrap}
+.animasyon-tusu::after{content:"";flex:none;width:36px;height:20px;border-radius:10px;background:radial-gradient(circle,#fff 0 6.8px,#0000 7.6px) 0/20px 100% no-repeat,color-mix(in srgb,currentColor 45%,transparent);transition:background-position .18s,background-color .18s}
 .animasyon-tusu[aria-checked=true]::after{background-position:16px 0,0 0;background-color:#1b8a80}.animasyon-tusu:disabled{opacity:.6}.animasyon-tusu[hidden]{display:none}
 
 /* Ana sayfa girişi: hesap konsolu */

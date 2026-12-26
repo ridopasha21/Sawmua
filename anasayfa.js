@@ -61,7 +61,7 @@ const sahneAc = () => import('./anasayfa-yolculuk.js').then(m => m.oynat({ kapat
 // Sayfa geç yüklendiyse sahne araya girmez.
 if (kapak.contains('acilis')) performance.now() - globalThis.sahneBasi < 3500 ? sahneAc() : kapak.remove('acilis');
 
-// Animasyonlar düğmesi: açılışı, bölüm geçişlerini ve öbür hareketleri birlikte kapatır. Açınca açılış sahnesi bir kez oynar.
+// Animasyon anahtarı: açılışı, bölüm geçişlerini ve öbür hareketleri birlikte kapatır. Açınca açılış sahnesi bir kez oynar.
 const tus = document.querySelector('.animasyon-tusu');
 function tusuCiz() { tus.setAttribute('aria-checked', String(animasyonAcik())); tus.disabled = cihazAzaltti(); tus.title = tus.disabled ? 'Cihazında hareketi azalt açık olduğu için kapalı' : animasyonAcik() ? 'Animasyonları kapat' : 'Animasyonları aç'; }
 function tercih(acik) { animasyonYaz(acik); tusuCiz(); }

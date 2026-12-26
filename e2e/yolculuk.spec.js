@@ -53,7 +53,7 @@ test('Animasyonlar kapatılınca açılış ve geçiş oynamaz, tercih kalır; a
   await page.goto('/');
   await page.getByRole('button', { name: 'Animasyonları kapat', exact: true }).click();
   await expect(page.locator('.yolculuk')).toHaveCount(0, { timeout: 10000 });
-  const tus = page.getByRole('switch', { name: 'Animasyonlar' });
+  const tus = page.getByRole('switch', { name: 'Animasyon' });
   await expect(tus).toHaveAttribute('aria-checked', 'false');
   await page.reload();
   await page.waitForTimeout(600);
@@ -78,7 +78,7 @@ test('Hareketi azalt açıkken sahne ve geçiş yüklenmez', async ({ page }) =>
   await page.goto('/', { waitUntil: 'load' });
   await page.waitForTimeout(600);
   await expect(page.locator('.yolculuk')).toHaveCount(0);
-  await expect(page.getByRole('switch', { name: 'Animasyonlar' })).toBeDisabled();
+  await expect(page.getByRole('switch', { name: 'Animasyon' })).toBeDisabled();
   await page.locator('a[href="./mevzuat/"]:visible').first().click();
   await expect(page).toHaveURL(/mevzuat/);
   expect(istek.some(u => /yolculuk|gecis-(ucak|tir|rontgen|dunya)/.test(u))).toBeFalsy();
