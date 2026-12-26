@@ -14,6 +14,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `karistirma-dizini.mjs` | Pozisyon başlıkları ve notlardaki pozisyon atıfları (`data/tarife/karistirma.json`); ağaç ya da fasıl notları değişince yeniden çalıştırılır, yeni bilgi üretmez |
 | `avci-olcum.mjs` | Tarife Karşılaştırma motorunun isabeti; veri yazmaz. `node scripts/avci-olcum.mjs [başka depo kopyası] [--dokum]` |
 | `import-gv-igv.py` | GV ve İGV |
+| `import-tarim-payi.py` | (III) sayılı liste: işlenmiş tarım ürünlerinde GV ve tarım payı, Tablo 1 ve Tablo 2. `import-gv-igv.py` bu listeyi almaz. 2025 listesi işlenmedi |
 | `import-gv-ulkeler.py` | Ülkelere göre GV (EK-2/EK-4 GTS sektörleri dahil) |
 | `import-igv-ulkeler.py` | İGV ülke sütunları |
 | `import-gozetim.py` (+ `gozetim-tarayici.js`) | Gözetim |

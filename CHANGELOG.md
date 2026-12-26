@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Gıdalarda gümrük vergisi ve tarım payı
+
+- Çikolata, şekerleme, bisküvi, makarna, dondurma gibi 198 kodda gümrük vergisi artık kendiliğinden geliyor. Bu kodlar 3350 sayılı Karar'ın (III) sayılı listesinde (işlenmiş tarım ürünleri) ve siteye daha önce alınmamıştı.
+- Vergi Masası bu kodlarda tarım payını da hesaplıyor: 100 kg net ağırlık başına avro. Pay bileşime bağlıysa süt yağı, süt proteini, nişasta ve şeker oranı ya da bileşim kodu yazılıyor; kod Tablo 1'den, tutar Tablo 2'den geliyor. Menşe ülkenin payı ve dipnotlar da uygulanıyor; tıbbi mama, nihai kullanım ve Güney Kore nudılı gibi şarta bağlı muafiyetler soruluyor.
+- Tarım payı ek mali yükümlülük olarak KDV matrahına giriyor. Net kilo, kur ya da bileşim yazılmadıkça sıfır sayılmıyor, KDV ve toplam da verilmiyor.
+- KEMT'te tutar EMY satırına elle yazılıyor; sütunlar değişmedi. Araştırma kartı ve Sörf payı metin olarak gösteriyor.
+- Kapsam 01.02.2026 – 31.12.2026. Daha eski tarihte ve Bosna-Hersek'in tarım payında (tabloda yazmıyor) giriş elle.
+
 ## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
 
 - 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
