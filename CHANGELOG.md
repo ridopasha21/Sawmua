@@ -2,7 +2,7 @@
 
 ## 26.12.2026: Bölüm geçişinde Türkiye'den yayılan altın ticaret yolları
 
-- Geçişte dünyaya hep aynı uzaklıktan bakılıyor; altın Türkiye baştan görünüyor, dünya döndükçe ortaya geliyor. Türkiye'den dünyaya ince altın ticaret yolları yayılıyor; bazılarında altın tanecikten küçük uçaklar sırayla gidiyor ve geliyor; altın iz yalnız arkalarında.
+- Geçişte dünya yıldızlı uzay boşluğunda, hep aynı uzaklıkta dönüyor; altın Türkiye baştan görünüyor, döndükçe ortaya geliyor. Türkiye'den çıkan ince altın ticaret yolları bütün dünyayı sarıyor; bazılarında altın tanecikten küçük uçaklar sırayla gidiyor ve geliyor; altın iz yalnız arkalarında.
 - Göz yormaması için karalar soldu, kıpırtı ve parlak beyaz azaldı, ay kalktı. Yeni sayfa Türkiye'nin üstünden yumuşakça açılıyor. Sahne yaklaşık on saniye, dokununca hemen geçilir.
 - Vergi, önlem ve hesap değişmedi.
 

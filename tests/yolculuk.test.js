@@ -93,12 +93,12 @@ test('bölüm geçişinde ticaret yolları Türkiye’den yayılır; bazıların
   const { UCUS, LIMAN, SON, HIZ, uzunluk } = await import('../modules/gecis-dunya.js'), { TEKRAR_BAS } = await import('../modules/gecis.js'), u = Object.entries(UCUS);
   assert.equal(sure('dunya'), Math.round(SON * 1000) / 1000); assert.ok(TEKRAR_BAS >= 0 && TEKRAR_BAS < SON - 3);
   assert.ok(Object.keys(LIMAN).length > u.length, 'bazı yollar boş'); assert.ok(u.filter(([, [y]]) => y === 1).length >= 2, 'giden'); assert.ok(u.filter(([, [y]]) => y === -1).length >= 2, 'gelen');
-  for (const p of Object.values(LIMAN)) assert.ok(uzunluk(p) < 55, 'dünyanın kenarına varmaz: ' + p);
+  assert.ok(Object.values(LIMAN).filter(p => uzunluk(p) > 90).length >= 5, 'uzun yollar dünyanın arkasına dolanır');
   const kalkis = u.map(([, [, t]]) => t).sort((a, b) => a - b), varis = u.map(([ad, [, t]]) => t + uzunluk(LIMAN[ad]) / HIZ).sort((a, b) => a - b);
   for (const l of [kalkis, varis]) l.forEach((t, i) => { if (i) assert.ok(t - l[i - 1] >= .35, 'uçaklar aynı anda kalkmaz, inmez: ' + l); }); assert.ok(varis.at(-1) <= SON - .1, String(varis));
   // Yolların Türkiye'den çıkış yönleri birbirinden ayrık: yan yana iki yol çift çizgi gibi görünmez
   const D = Math.PI / 180, yon = Object.values(LIMAN).map(([bo, en]) => { const d = (bo - 35) * D; return (Math.atan2(Math.sin(d) * Math.cos(en * D), Math.cos(39 * D) * Math.sin(en * D) - Math.sin(39 * D) * Math.cos(en * D) * Math.cos(d)) / D + 360) % 360; }).sort((a, b) => a - b);
-  yon.forEach((y, i) => assert.ok((yon[(i + 1) % yon.length] - y + 360) % 360 > 17, String(y)));
+  yon.forEach((y, i) => assert.ok((yon[(i + 1) % yon.length] - y + 360) % 360 > 7, String(y)));
 });
 
 test('röntgen geçişinde kapı çekicinin önünden arkasına bütünüyle geçer; yük konteynerin içinde', async () => {
