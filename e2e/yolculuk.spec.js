@@ -82,7 +82,7 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   await expect(page).toHaveURL(/\/akademi\/$/);
   await expect(page.locator('.gecis')).toHaveCount(0);
   const dunya = await oku();
-  expect(dunya.sure).toBeGreaterThan(700); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(300); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
+  expect(dunya.sure).toBeGreaterThan(600); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(300); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
   await page.waitForLoadState('networkidle');
   await olc();
   await page.evaluate(() => document.querySelector('a[href="../kart/"]').click());
@@ -90,7 +90,7 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   await expect(page.locator('.gecis')).toHaveCount(0);
   const kart = await oku();
   if (!tekSayfa) expect(yarilar).toEqual(['gecis-belir,gecis-belir', 'gecis-belir,gecis-belir']);
-  expect(kart.sure).toBeGreaterThan(700); expect(kart.sure).toBeLessThan(3500); expect(kart.altin).toBeGreaterThan(300); expect(kart.cikis).toBe(tekSayfa ? 1 : undefined);
+  expect(kart.sure).toBeGreaterThan(600); expect(kart.sure).toBeLessThan(3500); expect(kart.altin).toBeGreaterThan(300); expect(kart.cikis).toBe(tekSayfa ? 1 : undefined);
   expect(hata).toEqual([]);
 });
 

@@ -4,7 +4,7 @@ import { sahneOynar } from './animasyon.js';
 
 const kok = new URL('../', import.meta.url);
 /** Dokunuştan açılan sayfaya bütün geçiş (ms). Süre yalnız buradan değişir. */
-export const TOPLAM = 1500;
+export const TOPLAM = 1200;
 // Sahnenin payı: yola çıkış, sayfanın değişmesi ve belirmesi (panel.css, .25 sn) düşülür; yeni sayfa bu sırada iner. Sahne BEKLE içinde hazır olmazsa (ağır cihaz, yavaş ağ) beklenmez, sayfaya gidilir.
 const sahneSuresi = toplam => toplam - 420, CIKIS = 250, BEKLE = 900, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
 let ortu = null, zaman = 0, kare = 0;
