@@ -293,7 +293,9 @@ const renderResult = (r) => {
       l?.roles ? details('Kim ne yapar?',p(l.roles)) : null,
       l?.sonuc ? details('İşlemin sonucu',list(l.sonuc)) : null,
       r.next ? details('Sonraki aşama',p(r.next)) : null,
-      r.risk || denetim.length ? details('Yargısal risk',p('İdari yaptırım ile adli değerlendirme ayrı yapılır. Bu sonuç yaptırım önerisi değildir.'),...denetim,legalLink(r.legal),jurisprudence()) : null,
+      r.risk || denetim.length ? details('Yargısal risk',p('İdari yaptırım ile adli değerlendirme ayrı yapılır. Bu sonuç yaptırım önerisi değildir.'),...denetim,
+        add(element('p'), element('a', 'Hukuki Güvence ve Yargı Denetimi’ni aç', {href:'../hukuki-guvence/', referrerpolicy:'no-referrer'})),
+        add(element('p'), legalLink(r.legal)),jurisprudence()) : null,
       l?.hesap ? details('Vergi hesabı', p(l.hesap), a('Vergi Masası’nda hesapla', '../hesap/')) : null,
       links()),
     panel(sourceTitle, dayanaklar(refs)));

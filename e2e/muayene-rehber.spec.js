@@ -44,6 +44,17 @@ test('İhracat: kod yönlendirir, eksik HİR izni kesin sonuç vermez, PDF işar
   await expect(print).not.toContainText('2100:');
   await f.locator('[name="permit"]').selectOption('yes');
   await expect(page.locator('#rehber-sonuc')).toBeEmpty();
+  await f.locator('[name="permit"]').selectOption('no');
+  await f.getByRole('button', {name:'Beyannamemi İncele'}).click();
+  await expect(page.locator('.rehber-status')).toHaveAttribute('data-status','risk');
+  const out = page.locator('#rehber-sonuc');
+  await out.getByText('Yargısal risk', {exact:true}).click();
+  const link = out.getByRole('link', {name:/Hukuki Güvence ve Yargı Denetimi/});
+  await expect(link).toHaveAttribute('href','../hukuki-guvence/');
+  await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  await link.click();
+  await expect(page).toHaveURL(/\/hukuki-guvence\/$/);
+  await expect(page.getByRole('heading', {level:1})).toHaveText('Hukuki Güvence ve Yargı Denetimi');
 });
 
 test('Mobil transit: mühür riski, rol, delil ve kaynak gösterilir; örnek numara dışarı çıkmaz', async ({ page }) => {
@@ -79,6 +90,13 @@ test('Mobil transit: mühür riski, rol, delil ve kaynak gösterilir; örnek num
   await expect(out.getByRole('link', {name:/Yaptırım dayanakları/})).toHaveAttribute('href',/^\.\.\/mevzuat\//);
   await expect(page.locator('#rehber-sonuc').locator('details').first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  expect(outbound).toEqual([]);
+  const link = out.getByRole('link', {name:/Hukuki Güvence ve Yargı Denetimi/});
+  await expect(link).toHaveAttribute('href','../hukuki-guvence/');
+  await expect(link).toHaveAttribute('referrerpolicy','no-referrer');
+  await link.click();
+  await expect(page).toHaveURL(/\/hukuki-guvence\/$/);
+  await expect(page.getByRole('heading', {level:1})).toHaveText('Hukuki Güvence ve Yargı Denetimi');
   expect(outbound).toEqual([]);
 });
 test('Eğitim: vaka yanıtı kullanıcı seçmeden açılmaz ve testten ayrı kalır', async ({ page }) => {
