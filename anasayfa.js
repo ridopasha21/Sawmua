@@ -50,3 +50,9 @@ azHareket.addEventListener('change', () => { oynuyor = !azHareket.matches; if (!
 durdur.hidden = false;
 if (oynuyor) goster(1);
 new IntersectionObserver(([g]) => { if (g.isIntersecting && !gorunur && oynuyor) bastan(); gorunur = g.isIntersecting; kur(); }, { threshold: .3 }).observe(kok);
+
+// Başlıktaki yolculuk sahnesi: sayfa açılıp boş kalınca yüklenir. Hareketi azalt açıksa ya da veri tasarrufu varsa durağan resim kalır.
+if (!azHareket.matches && !navigator.connection?.saveData) {
+  const yukle = () => setTimeout(() => import('./anasayfa-yolculuk.js').catch(() => {}), 150);
+  document.readyState === 'complete' ? yukle() : addEventListener('load', yukle, { once: true });
+}

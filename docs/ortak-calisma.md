@@ -297,3 +297,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibinin kararıyla oran, GTİP, tutar, tarih, önlem listesi, BTB kaydı ya da vergi hesabı değiştiren PR’lar testler geçince kendiliğinden birleştirilmez. Öbür yardımcının resmî kaynak kontrolü ve proje sahibinin onayı beklenir.
 - Kimse kendi yazdığını denetlemez: Claude’un PR’ını Maviş, Maviş’inkini Claude denetler. PR’ların hepsi aynı GitHub hesabından açıldığı için hazırlayan dal adından anlaşılır (`mavis/`).
 - Kural `CLAUDE.md` içinde, “Veri PR'ları” başlığındadır. 20 Aralık’taki görev bölüşümünün öbür maddeleri geçerlidir.
+
+### 26.12.2026 · Claude · Ana sayfadaki yolculuk sahnesi
+
+- Şekiller, gölgelendiriciler ve kamera `modules/yolculuk.js`; ekran, dokunma ve tam ekran `anasayfa-yolculuk.js`; stil `anasayfa.css`. `anasayfa.js` bunu sayfa yüklendikten sonra çağırır. Çizimler sıfırdan yazıldı, başka bir eserden kod ya da çizim alınmadı.
+- Yeni taşıt, `TASITLAR` listesine bir satır ve bir çizim işleviyle eklenir. Altın kutu her taşıtta aynı taneciklerdir; yalnız yeri ve ölçüsü (`kutu`) yazılır. Yer düzeni (yol, deniz, bulut, ray) `YER_VS` içindedir.
+- `yolculuk.webp`, sahnenin ilk karesidir; çekicinin çizimi değişirse yenilenir.
+- `kemt/` dosyaları ve hesaplar değişmedi.

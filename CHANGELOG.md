@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Ana sayfa başlığında yolculuk sahnesi
+
+- Başlıkta ışık taneciklerinden bir çekici, gemi, uçak ve tren sırayla birbirine dönüşür; altın renkli yük kutusu dördünde de aynı kutudur. Dokununca sıradaki taşıta geçer, sürükleyince döner, köşedeki düğmeyle tam ekran olur ya da durur.
+- Dışarıdan kütüphane, yazı tipi ya da veri istemez; sayfa açıldıktan sonra yüklenir, ekranda değilken çizmez. Hareketi azalt açıksa, veri tasarrufu varsa ya da cihaz desteklemiyorsa durağan resim kalır. Telefonda altı çalışma kartı ilk ekranda kalmayı sürdürür.
+
 ## 26.12.2026: Veri PR’ları denetim ve onay bekler
 
 - Oran, GTİP, liste ya da vergi hesabı değiştiren PR’lar artık öbür yardımcının resmî kaynak kontrolünü ve proje sahibinin onayını bekler; testlerin geçmesi yetmez. Yalnız çalışma kuralları değişti, sitede değişiklik yok.
