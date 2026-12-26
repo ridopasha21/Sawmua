@@ -27,6 +27,8 @@ test('Menşe: belge, süre, kümülasyon, hesap, anlaşma, olay ve mevzuat; veri
   await expect(page.locator('#capraz-sonuc .sonuc-baslik')).toHaveText('Çapraz kümülasyon kurulmaz');
   await page.selectOption('#c-g1', 'NO'); await page.click('#capraz-form button[type=submit]');
   await expect(page.locator('#capraz-sonuc .sonuc-baslik')).toHaveText('Çapraz kümülasyon kurulur');
+  await page.selectOption('#c-g1', 'KO'); await page.click('#capraz-form button[type=submit]');
+  await expect(page.locator('#capraz-sonuc .sonuc-baslik')).toHaveText('Bu zincir Türkiye için teyit edilmedi');
 
   await page.click('#t-hesap');
   await page.selectOption('#h-anlasma', 'karadag'); await page.fill('#h-fabrika', '1.000'); await page.fill('#h-yabanci', '320'); await page.fill('#h-disi', '90'); await page.selectOption('#h-basit', '0');
@@ -87,6 +89,10 @@ test('Menşe: TEV doğar mı? Ülke, belge ve girdiye göre sonuç gelir, TEV he
   await f.locator('[name=varis]').selectOption('Sırbistan'); await f.locator('[name=mense]').selectOption('Arnavutluk'); await f.locator('[name=girdiBelge]').selectOption('sifir');
   await f.locator('[name=tarih]').fill('2026-02-14'); await expect(baslik).toHaveText('ŞARTA BAĞLI Geçirgenlik şartlarına bağlı');
   await f.locator('[name=tarih]').fill('2026-12-26'); await expect(baslik).toHaveText('YOK TEV doğmaz');
+  // Mayıs matrisinden sonra AB ve EFTA tablosunda değişen bağ: kesin sonuç yazılmaz
+  await f.locator('[name=varis]').selectOption('Norveç'); await f.locator('[name=mense]').selectOption('Çin'); await f.locator('[name=beyanUlke]').selectOption('Kosova'); await expect(baslik).toHaveText('DOĞRULANMADI Tam kümülasyon bağı Türkiye için teyit edilmedi');
+  await f.locator('[name=tarih]').fill('2026-08-31'); await expect(baslik).toHaveText('VAR TEV doğar'); await f.locator('[name=tarih]').fill('2026-12-26');
+  await f.locator('[name=mense]').selectOption('Arnavutluk'); await f.locator('[name=girdiBelge]').selectOption('sifir');
   await f.locator('[name=varis]').selectOption('Almanya'); await expect(baslik).toHaveText('TUTAR 0 Yükümlülük var, ödenecek tutar 0');
   await f.locator('[name=varis]').selectOption('Şili'); await f.locator('[name=girdiBelge]').selectOption(''); await expect(f.locator('[data-tev=kapsam]')).toContainText('anlaşmanın uygulandığı türden');
   await page.getByText('Bütün anlaşma ülkeleri tek bakışta').click();

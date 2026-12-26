@@ -77,12 +77,24 @@ const SATIRLAR = {
 export const MATRIS_ILK = '2026-01-01';
 export const MATRIS_DEGISIM = [['TR', 'RS', '2026-02-13', 'C'], ['TR', 'MD', '2026-02-20', 'C'], ['TR', 'EG', '2026-02-26', 'C'], ['TN', 'CH', '2026-03-01', 'C'], ['TN', 'IS', '2026-03-01', 'C'], ['TN', 'NO', '2026-03-01', 'C'], ['TR', 'AL', '2026-05-05', 'C']];
 /**
- * Bakanlığın iki tablosunun çeliştiği hücreler: [ülke, ülke, çelişkinin kalktığı gün]. Mısır-Sırbistan 31.12.2025 tarihli belgenin Tablo I’inde iki yönde de boş,
- * Tablo II’sinde C 1.9.2025’te başlamış; 24.2.2026 tablosunda C. O günden önce bu hücreye dayanan sonuç kesin yazılmaz (PEM m.10/13).
+ * Bakanlık tablosunun tek başına kesin sonuç vermediği hücreler. diger: öbür resmî tablodaki harf; sonuç iki harfte farklı çıkıyorsa “doğrulanmadı” yazılır.
+ * Türkiye için Bakanlığın duyurduğu tablo esastır (PEM m.10/13); AB ve EFTA tablosu bir hücrenin eskidiğini gösterir, Türkiye için sonucu tek başına belirlemez.
+ * bas dahil, bit hariç. Bakanlık yeni tablo yayımlayınca SATIRLAR ile birlikte bu liste de yenilenir.
  */
-export const MATRIS_BELIRSIZ = [['EG', 'RS', '2026-02-24']];
-export const matrisBelirsiz = (a, b, tarih = null) => Boolean(tarih) && MATRIS_BELIRSIZ.some(([x, y, gun]) => ((x === a && y === b) || (x === b && y === a)) && tarih < gun);
+const YENI = (ad, gun, eski) => `${ad} arasında Bakanlığın 20.5.2026 tarihli tablosu ${eski}; Avrupa Komisyonunun 2026 duyuruları ve EFTA’nın 1.10.2026 tablosu ise ${gun} gününden beri yeni kuralı gösteriyor. Bakanlık tablosu yenilenmediği için Türkiye’deki uygulama teyit edilemedi.`;
+export const MATRIS_BELIRSIZ = [
+  { cift: ['EG', 'RS'], bit: '2026-02-24', diger: null, not: 'O gün geçerli matrisin iki tablosu Mısır ile Sırbistan için farklı: ilk tablo boş, ikinci tablo eski kuralın 1.9.2025’te başladığını yazıyor. AB Resmî Gazetesi’ndeki tablo da (C/2025/6212) aynı günü gösterir, ama Türkiye için tek başına yeterli sayılmadı.' },
+  { cift: ['FO', 'CH'], bas: '2026-06-01', diger: 'R', not: YENI('Faroe Adaları ile İsviçre ve Lihtenştayn', '1.6.2026', 'eski kuralı yazıyor') },
+  { cift: ['KO', 'NO'], bas: '2026-09-01', diger: 'R', not: YENI('Kosova ile Norveç', '1.9.2026', 'kural göstermiyor') },
+  { cift: ['KO', 'IS'], bas: '2026-09-01', diger: 'R', not: YENI('Kosova ile İzlanda', '1.9.2026', 'kural göstermiyor') },
+  { cift: ['KO', 'CH'], bas: '2026-10-01', diger: 'R', not: YENI('Kosova ile İsviçre ve Lihtenştayn', '1.10.2026', 'kural göstermiyor') },
+];
+/** Hücrenin belirsizlik kaydı; tarih verilmezse bugünkü durum (bit’i olmayan kayıtlar). */
+export const matrisBelirsiz = (a, b, tarih = null) => MATRIS_BELIRSIZ.find(({ cift, bas, bit }) => cift.includes(a) && cift.includes(b) && a !== b && (tarih ? (!bas || tarih >= bas) && (!bit || tarih < bit) : !bit)) ?? null;
 /** tarih verilmezse son matris okunur. */
 export const matrisHarf = (a, b, tarih = null) => { const e = tarih && MATRIS_DEGISIM.find(([x, y, gun]) => ((x === a && y === b) || (x === b && y === a)) && tarih < gun); if (e) return e[3]; const j = MATRIS_ULKE.findIndex(([k]) => k === b); const h = SATIRLAR[a]?.[j]; return !h || h === '.' ? null : h; };
 /** İki ülke arasında uygulanan kural takımları: ['2012'], ['2023'], ikisi ya da []. */
-export const matrisKural = (a, b, tarih = null) => ({ C: ['2012'], R: ['2023'], T: ['2023'], B: ['2012', '2023'] })[matrisHarf(a, b, tarih)] ?? [];
+const TAKIM = { C: ['2012'], R: ['2023'], T: ['2023'], B: ['2012', '2023'] };
+export const matrisKural = (a, b, tarih = null) => TAKIM[matrisHarf(a, b, tarih)] ?? [];
+/** Belirsiz hücrede öbür resmî tablonun kuralı; hücre belirsiz değilse matrisin kendisi. */
+export const digerKural = (a, b, tarih = null) => { const x = matrisBelirsiz(a, b, tarih); return x ? TAKIM[x.diger] ?? [] : matrisKural(a, b, tarih); };

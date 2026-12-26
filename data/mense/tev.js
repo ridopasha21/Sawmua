@@ -17,6 +17,8 @@ export const YASAK = { atr: 'Üçüncü ülke girdisi', pem: 'Yalnız 50-63. fas
 
 const PEM = (basla, ek = {}) => ({ belge: 'eur1', belgeAd: 'EUR.1 veya menşe beyanı', yasak: 'pem', basla, dayanak: ['pem:m.18', 'tevyazi:Genel'], ...ek });
 const YOK = (id, belge, belgeAd, ek = {}) => ({ belge, belgeAd, yasak: 'yok', dayanak: ['kanun:m.194'], yonetmelik: id, ...ek });
+// Bakanlığın menşe sunumları (22.3.2022 ve Mayıs 2022, ihracatçılara): açıklamadır, dayanak yönetmeliktir. https://oaib.org.tr/Uploads/haberler_view/90d1146941706904b4b3bad14c4189b0.pdf
+const SUNUM = { teyit: true, bilgi: 'Bakanlığın 2022 tarihli menşe sunumu da bu anlaşmada geri ödeme yasağı bulunmadığını yazar.' };
 const BARSELONA = { ikiliIstisna: true };   // PEM m.18/5: Mısır, Fas, Filistin
 /** Kapsam sorusu. girdi: yasak yalnız anlaşmanın uygulandığı türden girdiyi kapsar (Şili ve Maldivler m.17/5, PEM 2012 m.17/6). urun: AB’ye EUR.1 yalnız 1/98 sayılı Karar tavizindeki tarım ürününe düzenlenir. */
 export const KAPSAM_SORU = { girdi: 'Girdi, bu anlaşmanın uygulandığı türden mi?', urun: 'Ürün, AB ile 1/98 sayılı Karar’daki tarım tavizinin kapsamında mı?' };
@@ -26,7 +28,7 @@ export const TEV_VARIS = {
   ab: [
     { belge: 'atr', belgeAd: 'A.TR (sanayi ve işlenmiş tarım ürünü)', yasak: 'atr', dayanak: ['dir:m.33', 'irk:m.9', 'tevyazi:Genel'] },
     PEM('2026-01-01', { belgeAd: 'EUR.1 veya menşe beyanı (tarım ürünü)', kapsam: 'urun', dayanak: ['pem:m.18', 'pem:m.2', 'kanun:m.194', 'dir:m.33', 'tevyazi:Genel'],
-      teblig: 'DİR Tebliği m.33/3’ün metni değişmedi: AB’ye menşe belgesiyle giden tarım ürününde üçüncü ülke girdisinin vergisi hâlâ tahsil edilir yazıyor (canlı hayvan ve balıkçılık istisnasıyla). Bakanlığın 27.3.2026 tarihli yazısı ise PEM’de yasak kalktığı için tahsilat yapılmayacağını bildiriyor. Yazı Tebliği değiştirmez; dosyada ikisini birlikte göster.' }),
+      teblig: 'DİR Tebliği m.33/3’ün metni değişmedi: AB’ye menşe belgesiyle giden tarım ürününde üçüncü ülke girdisinin vergisi hâlâ tahsil edilir yazıyor (canlı hayvan ve balıkçılık istisnasıyla). Bakanlığın 27.3.2026 tarihli yazısı ise PEM’de yasak kalktığı için tahsilat yapılmayacağını bildiriyor. Yazı Tebliği değiştirmez, Tebliğ’in 17.4.2026 tarihli son değişikliği de bu maddeye dokunmadı; dosyada ikisini birlikte göster.' }),
     PEM('2026-01-01', { belge: 'akct', belgeAd: 'EUR.1 veya menşe beyanı (AKÇT, kömür ve çelik ürünü)', fasilsiz: true, dayanak: ['pem:m.18', 'pem:m.2', 'tevyazi:Genel'] }),
   ],
   efta: [PEM('2025-01-01', { gecis: ['2025-01-01', '2025-12-31'] })],
@@ -45,10 +47,10 @@ export const TEV_VARIS = {
     bilgi: 'Bakanlığın anlaşma sayfasında 24.12.2026’da hâlâ “onay sürecinde” yazıyordu; anlaşmanın uygulandığını ayrıca doğrula.' }],
   bk: [YOK('bk', 'beyan', 'Menşe beyanı', { basla: '2021-04-14', bilgi: 'Bakanlık, menşe protokolü değiştiği için 14.4.2021’den beri hiçbir üründe yasak olmadığını duyurdu.', teyit: true })],
   malezya: [YOK('malezya', 'malezya', 'Menşe belgesi veya fatura beyanı', { bilgi: 'Bakanlığın anlaşma notu da geri ödeme yasağı uygulanmayacağını yazıyor.', teyit: true })],
-  kore: [YOK('kore', 'beyan', 'Menşe beyanı')], singapur: [YOK('singapur', 'beyan', 'Menşe beyanı')],
+  kore: [YOK('kore', 'beyan', 'Menşe beyanı', SUNUM)], singapur: [YOK('singapur', 'beyan', 'Menşe beyanı', SUNUM)],
   morityus: [YOK('morityus', 'eur1', 'EUR.1 veya fatura beyanı')], venezuela: [YOK('venezuela', 'eur1', 'EUR.1')],
   bae: [YOK('bae', 'truae', 'TR-UAE Menşe İspat Belgesi veya menşe beyanı')], katar: [YOK('katar', 'eur1', 'EUR.1 veya fatura beyanı')],
-  azerbaycan: [YOK('azerbaycan', 'traz', 'TR-AZ Menşe İspat Belgesi')], iran: [YOK('iran', 'iran', 'İran Menşe İspat Belgesi')],
+  azerbaycan: [YOK('azerbaycan', 'traz', 'TR-AZ Menşe İspat Belgesi', SUNUM)], iran: [YOK('iran', 'iran', 'İran Menşe İspat Belgesi', SUNUM)],
   pakistan: [YOK('pakistan', 'turpak', 'TUR-PAK Menşe İspat Belgesi')], ozbekistan: [YOK('ozbekistan', 'eur1', 'EUR.1')],
   d8: [YOK('d8', 'd8', 'D-8 Menşe İspat Belgesi')], tps: [YOK('tps', 'tps', 'TPS-OIC Menşe İspat Belgesi')],
 };
