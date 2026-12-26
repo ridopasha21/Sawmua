@@ -17,13 +17,11 @@
 - Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.
 - Siteye AB oranı alınmadı; vergi, önlem ve hesap değişmedi.
 
-## 26.12.2026: GTİP kartında ihracat yasağı, izni ve kaydı
+## 26.12.2026: Mevzuat’a dokuz tasarruflu yazı
 
-- Araştırma'da GTİP seçilince, o kod ihracat tebliğlerinden birini ilgilendiriyorsa “Belgeler ve izinler” bölümünde “İhraç edilecekse” satırı çıkıyor. İlgisiz kodda hiçbir şey görünmüyor.
-- Kaynak Ticaret Bakanlığının üç ihracat tebliği: 96/31 (yasak ve ön izne bağlı mallar), 2006/7 (kayda bağlı mallar), 2023/4 (ozon tabakasını incelten maddeler ve florlu sera gazları).
-- Tebliğin yazdığı kod “Kod listede”; tebliğ yalnız mal adı yazıyorsa ya da kodu bugünkü cetvelde yoksa “Doğrulanmadı” yazıyor. Kodun yalnız bir bölümü kapsamdaysa “şarta bağlı” deniyor.
-- Koda bağlanamayan maddeler satırın altında ve Araştırma'nın “Veri güncelliği” bölümünde duruyor.
-- Vergi, ithalat önlemi ve hesap değişmedi.
+- Gümrükler Genel Müdürlüğünün kendi sitesindeki duyurularda yayımladığı dokuz yazı eklendi: NCTS Faz 5’e geçiş (altı yazı), Ukrayna plakalı taşıtlara süre uzatımı (23.05.2025 ve 24.12.2026) ve yetkilendirilmiş yükümlülerde karşılıklı tanıma için veri paylaşım onayı. Kitaplıkta 20 tasarruflu yazı oldu.
+- Metninde son günü yazan yazı, o gün geçince “Dönemi geçmiş” görünüyor. Hâlâ uygulandığı doğrulanamayan iki yazı “Doğrulanmadı” yazıyor.
+- Bakanlığın Tasarruflu Yazılar sayfasındaki 11 yazının metni resmî PDF’lerle yeniden karşılaştırıldı; fark yok.
 
 ## 26.12.2026: Ana sayfada yalnız arama
 
@@ -35,6 +33,14 @@
 - Ana sayfanın başında “Ne yapmak istiyorsun?” var: siparişi gelen, yolculuktan dönen, ithalat ya da ihracat yapacak, kodundan emin olmayan ve muayene yapan kişi tek dokunuşla kendi bölümüne gider. Bölümlerin yeri ve memur araçları değişmedi.
 - Ortak alt yazı “Gümrük çalışma paneli” oldu; ana sayfanın altında sitenin bir kurum sitesi olmadığı ve sonuçların genel bilgi olduğu açıkça yazıyor.
 - Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: GTİP kartında ihracat yasağı, izni ve kaydı
+
+- Araştırma'da GTİP seçilince, o kod ihracat tebliğlerinden birini ilgilendiriyorsa “Belgeler ve izinler” bölümünde “İhraç edilecekse” satırı çıkıyor. İlgisiz kodda hiçbir şey görünmüyor.
+- Kaynak Ticaret Bakanlığının üç ihracat tebliği: 96/31 (yasak ve ön izne bağlı mallar), 2006/7 (kayda bağlı mallar), 2023/4 (ozon tabakasını incelten maddeler ve florlu sera gazları).
+- Tebliğin yazdığı kod “Kod listede”; tebliğ yalnız mal adı yazıyorsa ya da kodu bugünkü cetvelde yoksa “Doğrulanmadı” yazıyor. Kodun yalnız bir bölümü kapsamdaysa “şarta bağlı” deniyor.
+- Koda bağlanamayan maddeler satırın altında ve Araştırma'nın “Veri güncelliği” bölümünde duruyor.
+- Vergi, ithalat önlemi ve hesap değişmedi.
 
 ## 26.12.2026: Geçiş ve açılış sahnesinin testleri kararlı
 
