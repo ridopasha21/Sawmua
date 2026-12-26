@@ -344,6 +344,17 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Maviş’in ilk denetiminden sonra (26.12.2026): otomatik oran 01.02.2026’da başlar (10790 ve 10791 geçici m.1; 2025 işlenince Ocak açılacak); “DTÖ üyesi olmayan ülkeler” dipnotu `dtoDipnotu` ile okunur, `modules/mense.js` içindeki `DTO_BELIRSIZ` ülkelerinde oran elle girilir (wto.org sunucudan kapalı; üyelik listesi resmî kaynaktan doğrulanmadı); 7007.19.80.00.23’ün 10 ve 22 numaralı dipnotları eklendi.
 - `kemt/calculate.js` ve `kemt/app.js`: oranı menşenin DTÖ üyeliğine bağlı kodlarda (`menseyeBagli`) GV/İGV kendiliğinden kullanılmaz, elle girilene kadar eksik sayılır; hesabın kalanı değişmedi. KEMT’te 01.02.2026’dan başlayarak GV ve İGV artık kendiliğinden dolar.
 
+### 26.12.2026 · Claude → Maviş · 2025 yılının GV, İGV, ÖTV ve KDV oranları
+
+- Yeni dönem `data/donemler.js` içinde. Taban `data/gumruk-2025.js`, yıl içi değişiklikler `data/gumruk-2025-sonraki.js`, ülke sütunları `data/arsiv/2025/`. `sonraki` satırı yazılı günden itibaren geçerlidir; 2026'daki `onceki` satırının tersidir.
+- Otomatik oran 01.02.2025'te başlar (9391 ve 9392 geçici m.1).
+- Denetlenecek kararlar: 9391 ve 9392 (31.12.2024/32769 3. mükerrer), 9771 (01.05), 9794 (06.05), 10021 (yalnız V sayılı liste), 10130 ve 10131 (30.07), 10260 (27.08), 10435 ve 10436 (22.09), 10660 (29.11.2025).
+- `donemUyarilari` (`modules/gumruk-tablosu.js`) tabloda oranı olmayan ek mali yükümlülükleri döner; Vergi Masası EMY'yi eksik sayar, Araştırma ve KEMT açıklamayı gösterir.
+- `guncelListe` (`modules/liste-donemi.js`): yalnız güncel hâli tutulan listeler eski yılda “var” ya da “yok” demez.
+- `ulkeDipnotu` (`modules/mense.js`): ülkeye özgü GV, EMY ve İGV dipnotları iki yılda da uygulanır. Dipnottaki GV ve EMY toplamı ülkenin sütunuyla karşılaştırılır, düşük olan seçilir; “DÜ sütunundaki vergiler” diyen dipnot sütunun yerine geçer. Tanınmayan kalıpta oran elle istenir.
+- `menseOrani` GV ve EMY'yi rejim çifti olarak seçer (`rejimPaketleri`); iki rejimin oranı karışmaz. Seçilmeyen indirimli rejimler `secenekler` içinde döner. Vergi Masası'nda `rejimUygula` seçimi (`secim.gv`) ya da uyan elle oranı bekler; seçimin kimliği GV ve EMY çiftidir (`secim.rejim`), GV'si aynı rejimler karışmaz. Ülke değişince seçim silinir. `menseKurali` İGV'yi GV'den bağımsız belirler.
+- `kemt/app.js`: 2025 tarihinde EMY uyarısı hesap notuna eklenir. Hesap, form ve çıktı değişmedi.
+
 ### 26.12.2026 · Claude · KEMT GTİP listesinde başlığa tıklama
 
 - `modules/gtip-picker.js`: başlığa (`.gtip-option-heading`) tıklanınca `headingSuggestions` o başlığın altındaki bütün 12 haneli kodları listeler. Alana yalnız 12 haneli satır yazılır; başlıktan kod tahmin edilmez.

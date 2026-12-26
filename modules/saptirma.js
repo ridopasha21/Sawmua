@@ -10,7 +10,7 @@ import { requiresSpecialExcise } from './ithalat-otv-kdv.js';
 import { gtipTaxes } from './gtip-tax.js';
 import { ihtisasBul } from './ihtisas.js';
 import { ugdOzeti } from './urun-guvenligi.js';
-import { donemDisi } from './liste-donemi.js';
+import { donemDisi, guncelListeUyarisi } from './liste-donemi.js';
 import { izinBul } from './ithalat-izin.js';
 import { kontenjanBul, sanayiBul } from './kontenjan.js';
 import { kullanilmisBul } from './kullanilmis.js';
@@ -34,6 +34,8 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
     const v = ozet[t];
     return [t, v?.durum === 'uygulanmaz' ? 0 : v?.durum === 'oran' && /^\d+(\.\d+)?$/.test(String(v.oran)) ? Number(v.oran) : null];
   }));
+  // Yalnız güncel hâli tutulan listeler geçmiş yılda karşılaştırılmaz (null: “yok” sayılmaz).
+  if (guncelListeUyarisi(tarih)) veri = { ...veri, gozetim: null, tpsa: null, ihtisas: null, kontenjan: null };
   const { GV: g, 'İGV': i, 'ÖTV': o, KDV: k } = vergi;
   const yuk = [g, i, o, k].every(x => x !== null) ? g + i + o * (100 + g + i) / 100 + k * (100 + g + i + o * (100 + g + i) / 100) / 100 : null;
   const gv = gtipTaxes(nokta(d), tarih).find(r => r.kind === 'GV');

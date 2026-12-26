@@ -41,7 +41,10 @@ def main():
     ap.add_argument('zip3351')
     ap.add_argument('--baslangic', required=True); ap.add_argument('--bitis', required=True); ap.add_argument('--kontrol', required=True)
     ap.add_argument('--karar', required=True, type=int); ap.add_argument('--url', required=True)   # her yıl değişir, öntanımlı yok
+    # Eski yıl (docs/veri-betikleri.md): çıktı klasörü, resmî ZIP, sanayi listesinin o yılki 2. sütunu ve grubu farklı ülkeler.
+    ap.add_argument('--cikti'); ap.add_argument('--resmi-zip'); ap.add_argument('--sutun2', default='KATAR'); ap.add_argument('--ulke-gruplari', type=json.loads)
     a = ap.parse_args()
+    gvu.SANAYI['2'] = a.sutun2
     z = zipfile.ZipFile(a.zip3351)
     sayfalar, satirlar, dipnotlar, log = [], {}, {}, []
     for name in sorted(z.namelist()):
@@ -74,9 +77,11 @@ def main():
                     log.append(f'{g}: {ek} içinde ikinci kez; ilk kayıt korunur'); continue
                 satirlar[g] = (idx, i, vals, dn)
     paket = {g: f'{s}|{i}|' + ','.join('' if v is None else v for v in vals) + '|' + dn for g, (s, i, vals, dn) in sorted(satirlar.items())}
-    meta = {'karar': f'{a.karar} sayılı Karar', 'dosya': Path(a.zip3351).name, 'sha256': hashlib.sha256(Path(a.zip3351).read_bytes()).hexdigest(),
+    meta = {'karar': f'{a.karar} sayılı Karar', 'dosya': Path(a.resmi_zip or a.zip3351).name, 'sha256': hashlib.sha256(Path(a.resmi_zip or a.zip3351).read_bytes()).hexdigest(),
             'url': a.url, 'baslangic': a.baslangic, 'bitis': a.bitis, 'kontrol': a.kontrol}
-    out = KOK / 'data' / 'gumruk' / 'igv-ulkeler.json'
+    if a.ulke_gruplari:
+        meta['ulkeGruplari'] = a.ulke_gruplari
+    out = (Path(a.cikti).resolve() if a.cikti else KOK / 'data' / 'gumruk') / 'igv-ulkeler.json'
     out.write_text(json.dumps({'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket, 'dipnotlar': dipnotlar}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(len(paket), 'GTİP,', len(sayfalar), 'sayfa →', out.relative_to(KOK), out.stat().st_size // 1024, 'KB')
     for s in sayfalar: print('  ', s['liste'], [('+'.join(c['gruplar'])) for c in s['sutunlar']])

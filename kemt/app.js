@@ -1,6 +1,6 @@
 import { renderExciseGuide, renderGeneralVatChoice } from '../modules/otv-guide-controls.js';
 import { validDate } from '../hesaplama.js';
-import { kulturUygulanmaz } from '../modules/kultur-kesintisi.js?v=kemt-kultur';
+import { kulturDayanagi, kulturUygulanmaz } from '../modules/kultur-kesintisi.js?v=kemt-kultur';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { GECEN_YIL, gecenYilKaydi, gecenYilOku, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
@@ -17,7 +17,7 @@ import { calculateItem } from './calculate.js?v=kdv-matrah-onayi';
 import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
-import { dtoDipnotu, emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
+import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from '../modules/gumruk-tablosu.js';
 import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
 import { birimCarpimi, birimBolumu, birimToplami, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=toplam-birim';
@@ -806,7 +806,7 @@ function otomatikAlanlar(code,date,matches,importing){
   const yaz=(n,v,baslik)=>{const f=form.elements[n];f.value=v;f.dataset.otomatik='true';f.title=baslik;};
   const not=[];
   if(bos('culture')&&kulturUygulanmaz(d,date)){
-    yaz('culture-amount','0','2187 ve 10701 sayılı kararlar · Bu GTİP ek listenin kapsamında değil');
+    yaz('culture-amount','0',kulturDayanagi(date)+' ek listesi · Bu GTİP kapsamda değil');
     not.push('Kültür kesintisi: bu GTİP ek liste kapsamında değil, 0 yazıldı.');
   }
   const gv=matches.find(r=>r.kind==='GV');
@@ -815,6 +815,7 @@ function otomatikAlanlar(code,date,matches,importing){
   // Dipnotla gelen EMY (ton veya adet başına ya da “%25 veya en az … $”) kendiliğinden doldurulmaz; tutar elle girilir.
   else if(!emy){const dip=emyDipnotlari(gv?.footnotes??tabloOrani('GV',d,date)?.footnotes).diger;
     if(dip.length)not.push('Dikkat, EMY dipnotta: '+dip.map(n=>n.metin).join(' ')+' Tutarı hesaplayıp EMY satırına gir.');}
+  not.push(...donemUyarilari(d,date).map(u=>'Dikkat, EMY: '+uyariMetni(u)));
   for(const t of ['GV','İGV']){const dto=dtoDipnotu(matches.find(r=>r.kind===t)?.footnotes,date);
     const r=matches.find(x=>x.kind===t);
     if(dto)not.push(dto.oran?t+' oranı menşeye bağlı, elle yaz. Menşe ülke DTÖ üyesiyse '+taxRateText(r)+'; değilse dipnot uygulanır: '+dto.metin:'Dikkat, menşe ülke DTÖ üyesi değilse '+t+' dipnotu uygulanır: '+dto.metin);}

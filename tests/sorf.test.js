@@ -167,9 +167,11 @@ test('Kültür kesintisi için otomatik sıfır: tam GTİP, yürürlük ve kesin
   assert.equal(kulturUygulanmaz('851632000019',T),true);
   assert.equal(kulturUygulanmaz('844332102000',T),true);
   for(const kod of ['851632','851632000099','851713000019','844332109012'])assert.equal(kulturUygulanmaz(kod,T),false);
-  for(const tarih of ['2027-01-01','2026-01-02','2026-02-30'])assert.equal(kulturUygulanmaz('851632000019',tarih),false);
+  for(const tarih of ['2027-01-01','2024-12-31','2026-02-30'])assert.equal(kulturUygulanmaz('851632000019',tarih),false);
   assert.equal(kulturUygulanmaz('285000200011','2026-07-10'),false);
   assert.equal(kulturUygulanmaz('285000200011','2026-07-11'),true);
+  // 10701 öncesi: listede hiç adı geçmeyen pozisyonda kesinti yok; listedeki pozisyonda satır işlenmedi, elle bakılır.
+  for(const tarih of ['2025-06-01','2026-01-02'])assert.deepEqual(['851632000019','851713000019','847150009000'].map(k=>kulturUygulanmaz(k,tarih)),[true,false,false]);
 });
 
 test('EMY: Sörf oranı, maktu tutarı, menşe dipnotunu ve belirsizliği ayrı gösterir', () => {
