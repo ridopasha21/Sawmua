@@ -1,7 +1,7 @@
 import { paketOku, paketAdresi } from './cevrimdisi-depo.js';
 import { paketIndir } from './cevrimdisi-indir.js';
 export const cevrimdisiAraclar = new Set(['alkol-tutun', 'avci', 'egitim', 'gtip', 'hesap', 'kargo', 'karsilastir-tarih', 'kart', 'kemt', 'kiymet',
-  'mense', 'mevzuat', 'muayene-kontrol', 'oyunlar', 'tanitim', 'tarife', 'tasit', 'vergi', 'yolcu', '']);
+  'mense', 'mevzuat', 'muayene-kontrol', 'oyunlar', 'tanitim', 'tarife', 'tarife-yil', 'tasit', 'vergi', 'yolcu', '']);
 
 const root = new URL('../', import.meta.url);
 const ad = (globalThis.location?.pathname ?? '').slice(root.pathname.length).replace(/(?:^|\/)index\.html$/, '').replace(/\/$/, '');

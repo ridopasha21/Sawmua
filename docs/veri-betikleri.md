@@ -8,6 +8,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 |---|---|
 | `import-tgtc.py`, `export-tgtc-kodlari.mjs` | Tarife cetveli ve kod listesi |
 | `apply-tgtc-11507.py` | Yıl içi TGTC değişikliği |
+| `tarife-yili.mjs` | Tarife ağacını yıla göre arşivler, yeni yılı ekler, iki cetvelin kod farkını üretir |
 | `import-tarife-ogretim.py`, `import-tarife-agac.py` | Tarife çalışma verisi, tarife ağacı |
 | `import-gv-igv.py` | GV ve İGV |
 | `import-gv-ulkeler.py` | Ülkelere göre GV (EK-2/EK-4 GTS sektörleri dahil) |

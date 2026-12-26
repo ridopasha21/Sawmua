@@ -9,12 +9,14 @@ Beklenen yayın: 2027 TGTC, İthalat Rejimi Kararı ve İGV Kararı (3350 ve 335
 Her adımda resmî dosya indirilir, SHA-256 kaydedilir, çıktı PR'da önce/sonra sayılarıyla gösterilir. Eşleştirme ve oran tahmin edilmez.
 
 0. **2026'yı arşive al** (yeni veri yazılmadan ÖNCE, bir kez): `node scripts/donem-arsivle.mjs 2026`. 2026'nın kodları, ÖTV/KDV ve ülke tabloları `data/arsiv/2026/` altına kopyalanır, `data/donemler.js` oraya bakar. Böylece Aralık tarihli işlemler Ocak'ta da kendi oranlarıyla hesaplanır. Atlanırsa 2026 verisinin üzerine yazılır.
+0b. **2026 tarife ağacını arşive al** (yeni cetvel yazılmadan ÖNCE, bir kez): `node scripts/tarife-yili.mjs arsivle 2026`. Ağaç ve bölüm başlıkları `data/arsiv/2026/tarife/` altına kopyalanır; `tarife-yil/` sayfası 2026’yı oradan açar. 0. adımdaki betik ağacı kapsamaz. Atlanırsa `tests/korelasyon.test.js` durur.
 1. **TGTC 2027** (Ticaret Bakanlığı, “Cumhurbaşkanı Kararı (BKK)” sayfası, ZIP):
    - `python3 scripts/import-tgtc.py <2027-TGTC.zip>` → `data/tgtc/` (paketin yılı ve klasör adı fark etmez; 97 fasılın tamamı bulunmazsa ya da koda benzeyen bir hücre okunamazsa betik durur)
    - `node scripts/export-tgtc-kodlari.mjs` → `data/tgtc-kodlari.js`
    - `python3 scripts/import-tarife-ogretim.py <2027-TGTC.zip> --karar <sayı> --rg "<tarih / sayı>" --yururluk 2027-01-01 --url <adres>` → `data/tarife/`
    - `python3 scripts/import-tarife-agac.py <2027-TGTC.zip>` → `data/tarife/agac/` (tarife ağacı)
-   - Eski → yeni kod farkı (kaldırılan, eklenen) PR'da tablo olarak verilir. Resmî korelasyon tablosu yoksa eski kod “karşılığı doğrulanmadı” kalır.
+   - `node scripts/tarife-yili.mjs ekle 2027 [resmi-tablo.json]` → 2027 yıl seçimine girer, 2026 → 2027 farkı `data/tarife/korelasyon/2026-2027.json` olarak üretilir. Betiğin yazdığı sayılar PR’a konur ve en az 10 kod resmî metinle elle karşılaştırılır. Bakanlık korelasyon tablosu yayımlarsa ikinci girdi olarak verilir; yalnız o satırlar “resmî eşleştirme” diye görünür. Tablo yoksa karşılıklar “bölündü”, “tanımı aynı”, “aday” ya da “karşılığı doğrulanmadı” diye ayrılır.
+   - Yıl içinde cetvel değişirse: eski ağacın kopyası alınır, `node scripts/tarife-yili.mjs karsilastir <eski> data/tarife/agac data/tarife/korelasyon/<yıl>-ici.json` çalıştırılır ve `data/tarife/yillar.json` içindeki `gecisler` listesine karar bilgisiyle eklenir (örnek: 11507).
 2. **GV ve İGV** (Ticaret Bakanlığı, İthalat Rejimi Kararı ve İGV Kararı konsolide ZIP'leri):
    - `python3 scripts/import-gv-igv.py <rejim.zip> <igv.zip> --baslangic-gv 2027-01-01 --baslangic-igv 2027-01-01 --bitis 2027-12-31 --kontrol <gün> --karar-gv <sayı> --karar-igv <sayı> --url-gv <adres> --url-igv <adres>`
      → yeni `data/gumruk-2027.js` ve `data/gumruk-donemleri.js`. **`data/gumruk-2026.js` silinmez:** 2026 tarihli işlemler oranını oradan almaya devam eder.

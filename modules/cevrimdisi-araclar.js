@@ -22,10 +22,20 @@ export function aracPaketi(ad) {
   if (ad === 'mevzuat') ekle(mvz + 'iliski.json', mvz + 'madde.json');
   if (ad === 'oyunlar') ekle('data/tarife/oyun-pozisyon.json', 'data/mevzuat-soru/rejim.json', 'data/mevzuat-soru/genelge.json', 'oyunlar/gorsel.svg');
   if (ad === 'tanitim' || ad === 'kart') ekle('oyunlar/gorsel.svg');
+  if (['kart', 'tarife-yil'].includes(ad)) ekle('data/tarife/yillar.json');
   if (!ad) ekle('dayanisma.jpg', 'dayanisma-zemin.jpg');
   const ekler = async json => {
     const dosya = [];
     const oku = p => json(url(p));
+    // Yıllar arası kod değişikliği; yıl sayfasında ayrıca her yılın ağacı.
+    if (['kart', 'tarife-yil'].includes(ad)) {
+      const y = await oku('data/tarife/yillar.json');
+      dosya.push(...y.gecisler.map(g => 'data/' + g.dosya));
+      if (ad === 'tarife-yil') for (const x of y.yillar) {
+        const g = await oku('data/' + x.genel);
+        dosya.push('data/' + x.genel, ...g.bolumler.flatMap(b => b.fasillar).filter(f => f.dosya && !/saklı tutulmuştur/.test(f.baslik)).map(f => 'data/' + x.agac + f.no + '.json'));
+      }
+    }
     if (kod.includes(ad)) {
       const g = await oku(indeks);
       const f = g.bolumler.flatMap(b => b.fasillar).filter(f => f.dosya && !/saklı tutulmuştur/.test(f.baslik) && /^\d{2}$/.test(f.no));

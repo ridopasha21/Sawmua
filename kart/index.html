@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=menu-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=vergi-dayanagi-dogrudan"></script></head>
+<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=yil-1"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=yil-1"></script></head>
 <body><main id="workspace" class="workspace kart-sayfa">
 <header class="kart-ust no-print">
   <div class="kart-kimlik">
@@ -57,13 +57,14 @@
 
 <div class="kart-yerlesim">
   <aside class="kart-agac" aria-label="Tarife ağacı">
-    <details id="agac-kap" open><summary id="agac-baslik">Tarife ağacı</summary><div id="agac"><p class="muted">Bir GTİP seç; faslın pozisyonları burada listelenir.</p></div></details>
+    <details id="agac-kap" open><summary id="agac-baslik">Tarife ağacı</summary><p class="agac-yil-bag"><a id="agac-yil" href="../tarife-yil/">Yıllara göre ağaç ve kod değişiklikleri →</a></p><div id="agac"><p class="muted">Bir GTİP seç; faslın pozisyonları burada listelenir.</p></div></details>
   </aside>
 
   <article class="kart" id="kart" aria-live="polite">
     <section class="kart-bos" id="bos">
       <h1>Araştırma</h1>
       <p>Kod, eşya adı ya da mevzuat kelimesi yaz. GTİP ve mevzuat sonuçları ayrı ayrı gösterilir. Bir kod seçince o koda ait vergiler, önlemler, gözetim, okunuş ve notlar bu ekranda açılır.</p>
+      <p id="bos-degisim" hidden></p>
       <p class="muted">Örnekler: <a href="?gtip=851632000011">8516.32.00.00.11</a> · <a href="?gtip=330300100000">3303.00.10.00.00</a> · <a href="?gtip=640399930000">6403.99.93.00.00</a></p>
     </section>
     <div id="icerik" hidden>
@@ -78,6 +79,7 @@
           <a class="action" href="../kemt/">KEMT varakasına geç</a>
           <nav class="komsu" aria-label="Komşu kodlar"><a class="action" id="onceki" rel="prev"></a><a class="action" id="sonraki" rel="next"></a></nav>
         </div>
+        <div id="kod-degisim" class="kod-degisim" role="status" hidden></div>
         <div id="karar-not" class="karar-not" role="status" hidden></div>
         <nav class="kart-inceleme" aria-label="Seçili GTİP için muayene araçları">
           <a id="gtip-tarih-karsilastir" href="../karsilastir-tarih/"><strong>Bu GTİP’te ne değişti?</strong><span>Vergi, belge ve önlemleri iki tarihte karşılaştır.</span></a>
