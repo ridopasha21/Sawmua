@@ -1,6 +1,6 @@
 import { test, expect } from './ortak.js';
 
-const SEKMELER = ['belge', 'temel', 'belgeler', 'kumulasyon', 'hesap', 'anlasmalar', 'ithalat', 'ihracat', 'sss', 'olaylar', 'mevzuat'];
+const SEKMELER = ['belge', 'temel', 'belgeler', 'kumulasyon', 'hesap', 'anlasmalar', 'ithalat', 'ihracat', 'tev', 'sss', 'olaylar', 'mevzuat'];
 
 test('Menşe: belge, süre, kümülasyon, hesap, anlaşma, olay ve mevzuat; veri dışarı gitmez, hata yok', async ({ page }) => {
   const hatalar = [], istekler = [];
@@ -58,4 +58,30 @@ test('Menşe: telefonda ve bilgisayarda hiçbir bölüm yana taşmaz', async ({ 
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${s} ${w}`).toBeLessThanOrEqual(0);
     }
   }
+});
+
+test('Menşe: TEV doğar mı? Ülke, belge ve girdiye göre sonuç gelir, TEV hesabına bağlanır', async ({ page }) => {
+  const hatalar = []; page.on('pageerror', e => hatalar.push(e.message));
+  await page.goto('/mense/#tev');
+  const f = page.locator('#tev-form'), baslik = page.locator('#tev-sonuc .sonuc-baslik');
+  await expect(f.locator('[data-tev=tekstil]')).toBeHidden();
+  await f.locator('[name=varis]').selectOption('Almanya'); await f.locator('[name=mense]').selectOption('Çin');
+  await expect(baslik).toHaveText('VAR TEV doğar');
+  await expect(page.locator('#tev-girdiler li')).toHaveCount(3);
+  await f.locator('[name=varis]').selectOption('Bosna-Hersek');
+  await expect(baslik).toHaveText('ŞARTA BAĞLI Ürünün faslına bağlı');
+  await f.locator('[name=tekstil]').selectOption('0'); await expect(baslik).toHaveText('YOK TEV doğmaz');
+  await f.locator('[name=tekstil]').selectOption('1'); await expect(baslik).toHaveText('VAR TEV doğar');
+  await page.locator('#tev-sonuc [data-ref="pem:m.18"]').first().click();
+  await expect(page.locator('#tev-sonuc .atif-panel')).toContainText('50 ila 63');
+  await f.locator('[name=varis]').selectOption('Mısır'); await f.locator('[name=kumul]').selectOption('0');
+  await expect(baslik).toHaveText('KAYNAKLAR FARKLI Kaynaklar farklı: idareye sor');
+  await page.getByText('Bütün anlaşma ülkeleri tek bakışta').click();
+  await page.locator('[data-tev-git="Tunus|eur1"]').click();
+  await expect(f.locator('[name=varis]')).toHaveValue('Tunus');
+  await page.locator('#tev-sonuc a.action').click();
+  await expect(page).toHaveURL(/muayene-kontrol\/#tev$/);
+  await page.getByRole('link', { name: 'Önce bak: TEV doğar mı?' }).click();
+  await expect(page.locator('#tev-form')).toBeVisible();
+  expect(hatalar).toEqual([]);
 });

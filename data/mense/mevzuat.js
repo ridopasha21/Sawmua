@@ -24,6 +24,7 @@ export const DUZENLEMELER = [
     M('m.21', 'Mevzuatta öngörülen hallerde menşe belgeyle ispat edilir; belge olsa bile ciddi şüphede idare ek kanıt isteyebilir.', 'Belge ibraz edilmiş olması incelemeyi kapatmaz.'),
     M('m.22', 'Tercihli menşe kuralları, anlaşmalardan ya da tek taraflı tercihlerden yararlanacak eşya için ayrıca belirlenir.', 'İndirimli vergi isteniyorsa ilgili anlaşmanın yönetmeliğini aç.'),
     M('m.56', 'Üretildiği ülkeden başka bir ülkenin ürünüymüş gibi isim veya simge taşıyan eşya ithal edilemez; işaretin kaldırılması ya da gerçek menşenin gösterilmesi için gümrük gözetiminde işlem yapılabilir.', 'Üzerinde “Made in …” yazan ülke ile belgedeki ülke tutmuyorsa hem menşei hem bu maddeyi incele.'),
+    M('m.194', 'Dahilde işlemeyle üretilen Türk menşeli eşyanın karşı ülkede indirimden yararlanması, içindeki serbest dolaşımda olmayan girdinin vergisinin ödenmesine bağlıysa ihracatta gümrük yükümlülüğü doğar: telafi edici vergi (TEV).', 'Önce anlaşmada geri ödeme yasağı olup olmadığına bak. Yasak yoksa bu şart oluşmaz. Vergi, ihracat beyannamesinin tescil tarihindeki orana göre hesaplanır ve eşya çıkana kadar ödenir.', { alt: ['dir:m.33'] }),
     M('m.198', 'Ödenmesi gereken vergi, yetkili makamın yanlış onayından kaynaklanıyor ve yükümlü özenli davranmışsa bazı hallerde kaydedilmez.', 'Sonradan kontrolde ihracatçı ülke idaresi kendi hatasını bildirirse bu maddeye bak.'),
     M('m.211', 'Kanunen ödenmemesi gereken vergiler, tebliğden itibaren üç yıl içinde başvurulursa geri verilir.', 'Vergi en baştan hiç alınmamalıydı ise bu maddeye bakılır. Belgenin sonradan getirilmesi ayrı durumdur: m.214.'),
     M('m.214', 'Uluslararası anlaşmalar çerçevesinde belirlenen hallerde vergi geri verilir; başvuru, verginin tebliğinden itibaren bir yıl içinde yapılır.', 'A.TR veya menşe belgesi ithalattan sonra getirilirse farkın iadesi bu maddeyle istenir. Bir yıllık başvuru süresi ile belgenin kendi geçerlilik süresi ayrı ayrı aranır.', { alt: ['t10:m.6'] }),
@@ -61,6 +62,12 @@ export const DUZENLEMELER = [
     M('m.69', 'Bu eşyanın tercihli menşei tedarikçi beyanıyla kanıtlanır.'), M('m.70', 'Tedarikçi beyanının kime, ne zaman verileceği.'),
     M('m.71', 'Uzun dönem tedarikçi beyanı en çok bir yıl geçerlidir.'), M('m.74', 'Tedarikçi beyanının INF 4 bilgi formuyla kontrolü.'),
   ], { tur: 'Bakanlar Kurulu Kararı', rg: '28.9.2006 · 26303 (son değişiklik: 8.1.2026 · 33131)', url: 'https://www.resmigazete.gov.tr/eskiler/2006/09/20060928-2.htm' }),
+  D('irk', 'duzenleyici', 'İthalat Rejimi Kararı (3350)', '3350 sayılı Karar', '20.5.3350', [
+    M('m.9', 'Dahilde işlemeyle üretilen eşya AB’ye gidince TEV, Türkiye’nin o ülke ve eşyaya uyguladığı oran ile AB’nin en düşük oranı karşılaştırılıp düşük olandan hesaplanır (5. fıkra).', 'Yalnız AB’ye ihracatta uygulanır. İlave gümrük vergisi bu hesaba girmez (3351 sayılı Karar m.4).'),
+  ], { tur: 'Cumhurbaşkanı Kararı', url: MG(3350, 5, 20) }),
+  D('igvk', 'duzenleyici', 'İthalatta İlave Gümrük Vergisi Uygulanmasına İlişkin Karar (3351)', '3351 sayılı Karar', '20.5.3351', [
+    M('m.4', 'Kararın uygulanmadığı haller. Dahilde işlemeyle üretilen eşyanın ihracatında TEV hesaplanırken ilave gümrük vergisi katılmaz (1. fıkra).'),
+  ], { tur: 'Cumhurbaşkanı Kararı', url: MG(3351, 5, 20) }),
   ANL('pem', 'PEM Tercihli Menşe Kuralları Yönetmeliği (1/2023 sayılı Ortak Komite Kararı, 2023 kuralları)', 'PEM', 42786, [
     M('m.2', 'Hangi anlaşmalarda uygulandığı.'), M('m.6', 'Tamamen elde edilmiş ürünler.'),
     M('m.7', 'Yeterli işçilik: Ek II’deki liste koşulu; ortalama fiyatla hesap izni.', 'Eşyanın 4’lü pozisyonunun Ek II karşısındaki koşulunu bul; “pozisyon değişikliği” ya da “azami yabancı girdi oranı” yazar.'),
@@ -70,7 +77,7 @@ export const DUZENLEMELER = [
     M('m.11', 'Birbirinin yerine geçebilen girdide muhasebesel ayrım.'), M('m.13', 'Setler: menşeli olmayan parçalar fabrika çıkış fiyatının %15’ini geçmezse set menşelidir.'),
     M('m.15', 'Ülkesellik ilkesi ve ülke dışında yapılan işlemin sınırı.'),
     M('m.16', 'Değişmezlik: eşya yolda değişmemeli; üçüncü ülkede gümrük gözetiminde depolama ve bölme mümkündür.', 'Doğrudan taşınmadı diye reddetme; konşimento veya transit ülke gümrüğünün belgesini iste.'),
-    M('m.18', 'Vergi iadesi yasağı yalnız 50-63. fasıl ürünlerinde.'),
+    M('m.18', 'Vergi iadesi yasağı yalnız 50-63. fasıl ürünlerinde. Tam kümülasyonla kazanılan menşede (4. fıkra) ve başka ülke girdisiyle kümülasyon yapılmadan Mısır, Fas, Filistin gibi Barselona Süreci ülkeleriyle ikili ticarette (5. fıkra) uygulanmaz.'),
     M('m.19', 'Menşe ispat belgeleri: menşe beyanı veya EUR.1.'), M('m.20', 'Menşe beyanı: 6.000 Avro’ya kadar her ihracatçı, üstünde onaylanmış ihracatçı.', 'Kıymeti faturadaki menşeli ürünlerin toplamından hesapla; onaylanmış ihracatçı numarasını beyan metninde ara.'),
     M('m.21', 'Tam kümülasyonda kullanılan tedarikçi beyanı.'), M('m.22', 'EUR.1 hangi koşulda düzenlenir.'),
     M('m.28', 'EUR.1’in ihracattan sonra verilmesi.'), M('m.29', '“ISSUED RETROSPECTIVELY” kaydı ve usul.'),
@@ -83,7 +90,7 @@ export const DUZENLEMELER = [
     M('m.48', 'Kontrol süresince teminatla teslim; on ay cevap yoksa tercih reddedilir, ceza uygulanmaz.'), M('m.58', 'Geçirgenlik: 2012 kurallarıyla kazanılan menşe, belirli fasıllarda 2023 zincirinde kullanılabilir.'),
   ]),
   ANL('pem2012', 'Pan-Avrupa-Akdeniz Menşe Kümülasyon Sistemi Yönetmeliği (2012 kuralları)', 'PEM 2012', 13574, [
-    M('m.2', 'Bugün Tunus ve Mısır anlaşmaları için.'), M('m.6', 'Kümülasyon.'), M('m.8', 'Yeterli işlem ve %10 tolerans.'), M('m.15', 'Doğrudan nakliyat.'), M('m.17', 'Vergi iadesi yasağı bütün ürünlerde.'),
+    M('m.2', 'Bugün Tunus ve Mısır anlaşmaları için.'), M('m.6', 'Kümülasyon.'), M('m.8', 'Yeterli işlem ve %10 tolerans.'), M('m.15', 'Doğrudan nakliyat.'), M('m.17', 'Vergi iadesi yasağı bütün ürünlerde. Ürün, başka ülke girdisiyle kümülasyon yapılmadan menşe kazandıysa uygulanmaz (7. fıkra).'),
     M('m.18', 'EUR.1, EUR-MED ve fatura beyanları.'), M('m.19', 'Fatura beyanı.'), M('m.30', 'Belge dört ay geçerlidir.'),
   ]),
   D('gts', 'duzenleyici', 'GTS’den Yararlanan Ülkelerde Kayıtlı İhracatçı Sistemi ve Eşyanın Tercihli Menşei Kararı', 'GTS', '20.5.501', [
@@ -108,7 +115,11 @@ export const DUZENLEMELER = [
     M('m.16', 'Türkiye’de düzenlenen belge için yabancı ülkeden gelen kontrol talebinin sonuçlandırılması; fatura bedeli 10.000 ABD Doları’nı aşan ihracatta yetkilendirilmiş gümrük müşaviri raporu.'), M('m.17', 'INF 4 bilgi formu.'),
     M('m.18', 'Belge süresinde ibraz edilmişse eşyanın antrepo veya serbest bölgede kaldığı sürece geçerlilik süresi durur.', 'Bu durdurma için belgenin önce süresi içinde müdürlüğe verilmiş olması gerekir.'), M('m.19', 'Dahilde işlemede kullanılmayan eşyanın serbest dolaşıma girişinde ilk belgenin onaylı fotokopisi.'),
   ], { tur: 'Tebliğ', url: MG(40143, 5, 9) }),
+  D('dir', 'teblig', 'Dahilde İşleme Rejimi Tebliği (İhracat: 2006/12)', 'DİR Tebliği', '9.5.10868', [
+    M('m.33', 'Telafi edici vergi: A.TR ile AB’ye, menşe belgesiyle anlaşma ülkelerine giden işlem görmüş üründe hangi girdinin vergisi ödenir, hangi tarihin kur ve oranı kullanılır.', 'Girdi menşeini, varış ülkesini ve düzenlenen belgeyi birlikte oku. Belge düzenlenmediyse bu madde vergi istemez. 3. fıkradaki AB tarım kuralı, Bakanlığın 27.3.2026 tarihli yazısıyla birlikte okunur.', { ust: ['kanun:m.194'], alt: ['tevyazi:Genel'] }),
+  ], { tur: 'Tebliğ', url: MG(10868, 5, 9) }),
   D('genelge', 'teblig', 'Menşe belgeleri genelgesi (2016/17)', 'Genelge 2016/17', null, [M('Genel', 'Tercihli menşe belgesi menşe şahadetnamesi yerine geçmez; istisna GY m.205/4’tür. GTS dışında bırakılan sektör ve listelerde tercihli belge değil şahadetname aranır.')], { tur: 'Genelge', kitap: 'gnl-2016-17', url: 'https://ticaret.gov.tr/gumruk-islemleri/mevzuat' }),
   D('matris', 'aciklayici', 'Türkiye PEM Matrisi (20.5.2026)', 'PEM Matrisi', null, [M('Genel', 'PEM ülkeleri arasında hangi kural takımının uygulandığını gösteren Bakanlık tablosu. PEM Yönetmeliği m.10/13 bu tabloya gönderme yapar.')], { tur: 'Bakanlık tablosu', url: 'https://ticaret.gov.tr/duyurular/turkiye-pem-matrisi-guncellemesi-20-mayis-2026' }),
+  D('tevyazi', 'aciklayici', 'Bakanlık yazısı: Revize PEM Menşe Kuralları Kapsamında TEV Uygulaması (27.3.2026, E-88364507-451.01-00120421282)', 'TEV yazısı (27.3.2026)', null, [M('Genel', 'İhracat Genel Müdürlüğü ülke ülke yazar: AB’ye A.TR’de uygulama aynı; AB’ye EUR.1 ile tarım ve AKÇT ürününde, EFTA, Faroe, Filistin, Fas, Bosna-Hersek, Kosova, Kuzey Makedonya, Karadağ, Gürcistan, Sırbistan, Moldova ve Mısır’da 50-63. fasıl dışında TEV yok; 50-63. fasılda genel kural TEV’dir. Mısır’a EUR-MED’de ve Tunus’ta önceki uygulama sürer.')], { tur: 'Bakanlık yazısı', url: 'https://dkib.org.tr/files/downloads/Revize%20PEM%20Mense%20Kurallari%20Kapsaminda%20TEV%20Uygulamasi.pdf' }),
   D('sss', 'aciklayici', 'Bakanlık sıkça sorulan sorular: Menşe', 'Bakanlık SSS', null, [M('Genel', 'Menşe, A.TR ve şahadetname hakkında açıklamalar. Bağlayıcı değildir.')], { tur: 'Açıklama', url: 'https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/ticari/mense' }),
 ];

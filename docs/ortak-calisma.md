@@ -190,6 +190,13 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `panel.css` içindeki `body` yazısı `"Times New Roman",Times,Tinos,serif`; Tinos dosyaları `yazi/` altında (SIL OFL). Harfler küçük göründüğü için `font-size-adjust:.5` verildi. Yeni sayfada ayrı yazı tipi yazılmaz; tuvale (canvas) yazı çizen kod aynı listeyi kullanır.
 - KEMT ekranı da `panel.css` üzerinden bu yazıyı alır; hesap, form ve çıktı düzenine dokunulmadı.
 
+### 26.12.2026 · Claude · Menşe: TEV doğar mı?
+
+- Proje sahibi, dahilde işleme girdisinde TEV’in hangi ülke ve belgede doğduğunu gösteren bir tablo sordu; Menşe’nin içine “TEV Doğar mı?” sekmesi olarak eklendi, ayrı sayfa açılmadı. Motor `modules/mense-tev.js`, kayıtlar `data/mense/tev.js`, testler `tests/mense-tev.test.js` ve `e2e/mense-rehber.spec.js`.
+- Proje sahibinin gösterdiği tablo özel bir danışmanlık şirketinindir; içeriği alınmadı, yalnız sonuç karşılaştırıldı. Her kayıt menşe yönetmeliğinin yasak maddesinden ve İhracat Genel Müdürlüğünün 27.3.2026 tarihli TEV yazısından (E-88364507-451.01-00120421282) çıkar.
+- Kaynakların ayrıldığı yerler ekranda yazar: DİR Tebliği m.33/3 (AB tarım) ile Bakanlık yazısı; PEM m.18/5 (Mısır, Fas, Filistin 50-63. fasıl) ve PEM 2012 m.17/7 (Mısır, EUR-MED) ile Bakanlık yazısı.
+- Yeni matris, yeni TEV yazısı, Tunus’un ya da Mısır’ın kural değişikliği gelince `TEV_VARIS`, `KONTROL` ve `GECERLI` yenilenir. Test, yasak maddesinin yönetmelik metninde gerçekten bulunup bulunmadığını denetler.
+
 ### 24.12.2026 · Claude · Menşe bölümü
 
 - Sayfa `mense/`, motor `modules/mense-rehber.js`, veri `data/mense/`. `modules/mense.js` başka iştir: ülkeye göre vergi sütunlarını okur.

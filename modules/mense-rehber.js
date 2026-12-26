@@ -184,7 +184,7 @@ export function maddeBul(ref) {
   return { duzenleme: d, madde: d.maddeler.find(m => m.no === no) ?? d.maddeler.find(m => m.no === (ana ?? 'Genel')) ?? null, katman: KATMANLAR.find(k => k.id === d.katman) };
 }
 const NO = '\\d{1,3}(?:\\/\\d{1,2}(?:-[a-zçğıöşü])?|\\/[a-zçğıöşü])?(?![\\d/\\p{L}])';
-const BELGE = [['kanun', '(?:GK|Gümrük Kanunu) m\\.'], ['yonetmelik', '(?:GY|Gümrük Yönetmeliği) m\\.'], ['gbk', '2006\\/10895 m\\.'], ['pem2012', 'PEM 2012 m\\.'], ['pem', 'PEM m\\.'], ['t10', 'Seri 10 m\\.'], ['gts', 'GTS m\\.'], [null, '(?<![\\p{L}\\d])m\\.']];
+const BELGE = [['kanun', '(?:GK|Gümrük Kanunu) m\\.'], ['yonetmelik', '(?:GY|Gümrük Yönetmeliği) m\\.'], ['gbk', '2006\\/10895 m\\.'], ['pem2012', 'PEM 2012 m\\.'], ['pem', 'PEM m\\.'], ['t10', 'Seri 10 m\\.'], ['dir', 'DİR Tebliği m\\.'], ['irk', '3350 sayılı Karar m\\.'], ['igvk', '3351 sayılı Karar m\\.'], ['gts', 'GTS m\\.'], [null, '(?<![\\p{L}\\d])m\\.']];
 const DESEN = new RegExp('(?:' + BELGE.map(([, k]) => '(' + k + ')').join('|') + ')(' + NO + ')((?:(?:, |[–-])(?:m\\.)?' + NO + ')*)', 'gu');
 /** Metindeki “PEM m.32”, “GY m.205/4”, “2006/10895 m.14” atıflarını ayırır: [{ metin }, { metin, ref }]. Belgesi yazılmayan “m.8” önce anılan belgeye bağlanır. */
 export function atifParcala(metin, belge = null) {

@@ -1,0 +1,55 @@
+// Menşe: dahilde işlemeyle (şartlı muafiyet) üretilen eşyanın ihracatında TEV doğar mı? Varış ülkesi ve belgeye göre geri ödeme yasağı.
+// Kaynak: her anlaşmanın menşe yönetmeliği (Mevzuat kitaplığındaki resmî metin), DİR Tebliği m.33, GK m.194, 3350 sayılı Karar m.9 ve
+// Ticaret Bakanlığı İhracat Genel Müdürlüğünün 27.3.2026 tarihli, E-88364507-451.01-00120421282 sayılı “Revize PEM Menşe Kuralları Kapsamında TEV Uygulaması” yazısı.
+// Özel danışmanlık tabloları kaynak değildir. Yeni bir yazı, yönetmelik değişikliği ya da PEM Matrisi çıkınca bu dosya yeniden okunur.
+
+export const KONTROL = '2026-12-26';
+/** Kurallar bu güne kadar kontrol edildi; sonrası için sonuç uyarıyla gösterilir. */
+export const GECERLI = '2026-12-31';
+export const YAZI_URL = 'https://dkib.org.tr/files/downloads/Revize%20PEM%20Mense%20Kurallari%20Kapsaminda%20TEV%20Uygulamasi.pdf';
+
+/**
+ * Yasağın kapsamı.
+ * atr: gümrük birliği; üçüncü ülke girdisi · pem: yalnız 50-63. fasıl (PEM m.18) · pem2012: bütün ürünler, kümülasyonsuz ürün dışında (PEM 2012 m.17)
+ * genel: bütün ürünler · yok: yönetmelikte yasak maddesi yok
+ */
+export const YASAK = { atr: 'Üçüncü ülke girdisi', pem: 'Yalnız 50-63. fasıl', pem2012: 'Bütün ürünler; kümülasyonsuz ürün hariç', genel: 'Bütün ürünler', yok: 'Yasak yok' };
+
+const PEM = (basla, ek = {}) => ({ belge: 'eur1', belgeAd: 'EUR.1 veya menşe beyanı', yasak: 'pem', basla, dayanak: ['pem:m.18', 'tevyazi:Genel'], ...ek });
+const YOK = (id, belge, belgeAd, ek = {}) => ({ belge, belgeAd, yasak: 'yok', dayanak: ['kanun:m.194'], yonetmelik: id, ...ek });
+const BARSELONA = { ikiliIstisna: true };   // PEM m.18/5: Mısır, Fas, Filistin
+
+/** Anlaşma kimliği (data/mense/anlasmalar.js) → o ülkeye ihracatta kullanılabilecek tercihli belgeler. basla: yeni kuralın bu ülkede uygulanmaya başladığı gün. */
+export const TEV_VARIS = {
+  ab: [
+    { belge: 'atr', belgeAd: 'A.TR (sanayi ve işlenmiş tarım ürünü)', yasak: 'atr', dayanak: ['dir:m.33', 'irk:m.9', 'tevyazi:Genel'] },
+    PEM('2026-01-01', { belgeAd: 'EUR.1 veya menşe beyanı (tarım ve AKÇT ürünü)', celiski: 'DİR Tebliği m.33/3, AB’ye tarım ürününde üçüncü ülke girdisinin vergisi alınır diyor ve bu cümle değiştirilmedi. Bakanlığın 27.3.2026 tarihli yazısı ise yasak kalktığı için TEV doğmayacağını açıkça yazıyor. Sayfa Bakanlık yazısını esas alır.', celiskiYalniz: 'tekstildisi' }),
+  ],
+  efta: [PEM('2025-01-01', { gecis: ['2025-01-01', '2025-12-31'] })],
+  faroe: [PEM('2025-01-01', { gecis: ['2025-01-01', '2025-12-31'] })],
+  bosna: [PEM('2026-01-01')], kosova: [PEM('2026-01-01')], kmakedonya: [PEM('2026-01-01')], karadag: [PEM('2026-01-01')], gurcistan: [PEM('2026-01-01')],
+  sirbistan: [PEM('2026-02-13')], moldova: [PEM('2026-02-20')],
+  arnavutluk: [PEM('2026-05-05', { dayanak: ['pem:m.18', 'pem:m.2'], bilgi: 'Bakanlığın 27.3.2026 tarihli yazısı Arnavutluk’u eski uygulamada gösterir; ülke yeni kurallara o yazıdan sonra, 5.5.2026’da geçti.' })],
+  ukrayna: [PEM('2027-01-01', { dayanak: ['pem:m.18', 'pem:m.2'], bilgi: 'Anlaşmadaki vergi indirimi 1.1.2027’de başlar. Bakanlığın TEV yazısında Ukrayna yoktur; sonuç yönetmeliğin metninden çıkarıldı.' })],
+  fas: [PEM('2026-01-01', BARSELONA)], filistin: [PEM('2026-01-01', BARSELONA)],
+  misir: [PEM('2026-02-26', { ...BARSELONA, belgeAd: 'EUR.1 veya menşe beyanı (yeni kurallar)' }),
+    { belge: 'eurmed', belgeAd: 'EUR-MED (eski kurallar)', yasak: 'pem2012', dayanak: ['pem2012:m.17', 'tevyazi:Genel'], tahsilat: true }],
+  tunus: [{ belge: 'eur1', belgeAd: 'EUR.1, EUR-MED veya fatura beyanı', yasak: 'pem2012', dayanak: ['pem2012:m.17', 'tevyazi:Genel'] }],
+  sili: [{ belge: 'eur1', belgeAd: 'EUR.1 veya fatura beyanı', yasak: 'genel', dayanak: ['sili:m.17', 'sili:m.6'], abKumul: true, kapsam: true }],
+  maldivler: [{ belge: 'eur1', belgeAd: 'EUR.1', yasak: 'genel', dayanak: ['maldivler:m.17', 'maldivler:m.10'], kapsam: true,
+    bilgi: 'Bakanlığın anlaşma sayfasında 24.12.2026’da hâlâ “onay sürecinde” yazıyordu; anlaşmanın uygulandığını ayrıca doğrula.' }],
+  bk: [YOK('bk', 'beyan', 'Menşe beyanı', { basla: '2021-04-14', bilgi: 'Bakanlık, menşe protokolü değiştiği için 14.4.2021’den beri hiçbir üründe yasak olmadığını duyurdu.', teyit: true })],
+  malezya: [YOK('malezya', 'malezya', 'Menşe belgesi veya fatura beyanı', { bilgi: 'Bakanlığın anlaşma notu da geri ödeme yasağı uygulanmayacağını yazıyor.', teyit: true })],
+  kore: [YOK('kore', 'beyan', 'Menşe beyanı')], singapur: [YOK('singapur', 'beyan', 'Menşe beyanı')],
+  morityus: [YOK('morityus', 'eur1', 'EUR.1 veya fatura beyanı')], venezuela: [YOK('venezuela', 'eur1', 'EUR.1')],
+  bae: [YOK('bae', 'truae', 'TR-UAE Menşe İspat Belgesi veya menşe beyanı')], katar: [YOK('katar', 'eur1', 'EUR.1 veya fatura beyanı')],
+  azerbaycan: [YOK('azerbaycan', 'traz', 'TR-AZ Menşe İspat Belgesi')], iran: [YOK('iran', 'iran', 'İran Menşe İspat Belgesi')],
+  pakistan: [YOK('pakistan', 'turpak', 'TUR-PAK Menşe İspat Belgesi')], ozbekistan: [YOK('ozbekistan', 'eur1', 'EUR.1')],
+  d8: [YOK('d8', 'd8', 'D-8 Menşe İspat Belgesi')], tps: [YOK('tps', 'tps', 'TPS-OIC Menşe İspat Belgesi')],
+};
+
+/** Matristeki ülke kodları: ülke adı (modules/mense.js) → kod. Ukrayna 20.5.2026 matrisinde yoktur. */
+export const MATRIS_KODU = { İsviçre: 'CH', Lihtenştayn: 'CH', İzlanda: 'IS', Norveç: 'NO', 'Faroe Adaları': 'FO', Mısır: 'EG', Fas: 'MA', Filistin: 'PS', Tunus: 'TN', Arnavutluk: 'AL', 'Bosna-Hersek': 'BA',
+  Kosova: 'KO', Karadağ: 'ME', 'Kuzey Makedonya': 'MK', Sırbistan: 'RS', Moldova: 'MD', Gürcistan: 'GE' };
+/** PEM m.10/4: bu ülkeler ikili tam kümülasyonda tek ülke sayılır (Bakanlık yazısı 6/e). */
+export const TEK_ULKE = ['Bosna-Hersek', 'Kuzey Makedonya', 'Karadağ', 'Sırbistan', 'Kosova', 'Moldova'];
