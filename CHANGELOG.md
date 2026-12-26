@@ -1,10 +1,17 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Bölüm geçişi hızlandı
+## 26.12.2026: Bölüm geçişi kısaldı
 
-- Bölümler arası geçiş artık yaklaşık iki saniye; ilk geçişteki on saniyelik uzun hâl kalktı. Dünya hızla dönüp altın Türkiye'de duruyor, ticaret yolları bir anda yayılıyor, yeni sayfa hemen açılıyor. Röntgenli çekici de aynı sürede geçiyor. Dokunan yine beklemeden geçer.
+- Bölümler arası geçiş her seferinde yaklaşık 2,4 saniye; ilk geçişteki on saniyelik, sonrakilerdeki beş buçuk saniyelik hâl kalktı. Görünüş aynı: dünya sakin dönüyor, altın Türkiye'den ticaret yolları yayılıyor, küçük uçaklar sırayla gidip geliyor. Dokunan beklemeden geçer.
+- Araştırma bölümlerindeki röntgenli çekici kalktı; bütün bölümlerde aynı geçiş oynuyor. Siteye ilk girişteki açılış aynı.
 - Sahne çok daha hafif çiziliyor, yavaş telefonda takılması azaldı. Hazırlığı açılan sayfayı kilitlemiyor.
 - Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Akademi hızlı açılıyor
+
+- Akademi açılırken 258 dersin tamamı değil, küçük bir ders listesi iniyor; ders, soru ya da kart, açıldığında geliyor. Yavaş bağlantıda sayfa artık bütün dersleri beklemiyor. Ana ekranın ve kart listesinin çizimi de hızlandı.
+- İnternetsiz okuma sürüyor: kalan dersler sayfa açıldıktan sonra arka planda iniyor. Deneme sınavında süre, sorular inince başlıyor.
+- Ders, soru, kayıtlı ilerleme ve vergi hesabı değişmedi.
 
 ## 26.12.2026: Bölüm geçişinde Türkiye'den yayılan altın ticaret yolları
 

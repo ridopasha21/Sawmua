@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { dizinMetni } from './akademi-dizin.mjs';
 import { BELGELER, cikmisSorunlari, DERSLER, DESTELER, duzMetin, soruSorunlari, sorulariAc } from '../modules/akademi.js';
 
 const yol = y => new URL('../data/' + y, import.meta.url);
@@ -75,11 +76,11 @@ export function denetle(icerik, metin) {
   return h;
 }
 
-const ASKI = 'akademi/askida.json', PARMAK = 'akademi/parmak.json';
+const ASKI = 'akademi/askida.json', PARMAK = 'akademi/parmak.json', DIZIN = 'akademi/dizin.json';
 const yaz = (y, x) => writeFileSync(yol(y), JSON.stringify(x, null, 1) + '\n');
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const icerik = icerikOku(), metin = maddeleriOku(), simdi = parmaklar(icerik, metin), kayitli = existsSync(yol(PARMAK)) ? oku(PARMAK) : {}, askida = existsSync(yol(ASKI)) ? oku(ASKI) : { maddeler: [], kayitlar: [] };
-  const sorunlar = denetle(icerik, metin), degisen = degisenler(kayitli, simdi);
+  const sorunlar = [...denetle(icerik, metin), ...existsSync(yol(DIZIN)) && readFileSync(yol(DIZIN), 'utf8') === dizinMetni() ? [] : ['ders dizini güncel değil: node scripts/akademi-dizin.mjs']], degisen = degisenler(kayitli, simdi);
   if (process.argv.includes('--onayla')) {
     if (sorunlar.length) { console.log(sorunlar.join('\n')); console.log('Sorunlar giderilmeden onaylanamaz.'); process.exit(1); }
     yaz(PARMAK, simdi); yaz(ASKI, { maddeler: [], kayitlar: askida.kayitlar }); console.log(Object.keys(simdi).length + ' maddenin izi yazıldı.'); process.exit(0);

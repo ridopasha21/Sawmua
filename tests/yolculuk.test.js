@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { KUTU_BOY, KUTU_YUK, TASITLAR, TANE, YER, YILDIZ, sekil, tohumlar, yerTanecikleri, kare, an, SAYFA, SON } from '../modules/yolculuk.js';
-import { gecisTuru } from '../modules/gecis.js';
+import { TASITLAR, TANE, YER, YILDIZ, sekil, tohumlar, yerTanecikleri, kare, an, SAYFA, SON } from '../modules/yolculuk.js';
+import { baskaBolum } from '../modules/gecis.js';
 
 const SEKIL = TASITLAR.map((_, i) => sekil(i));
 
@@ -55,18 +55,11 @@ test('sahne dışarıdan kütüphane, yazı tipi ya da veri istemez', () => {
   for (const ad of ['../modules/yolculuk.js', '../modules/yolculuk-isci.js', '../anasayfa-yolculuk.js']) assert.doesNotMatch(readFileSync(new URL(ad, import.meta.url), 'utf8'), /https?:|fetch\(/);
 });
 
-test('bölüm geçişi: araştırma bölümlerinde röntgen, ötekilerde dünya; sayfa içi ve dış bağlantıda yok', () => {
-  const site = 'https://ornek.test/site/', tur = (h, burasi = site) => gecisTuru(h, burasi, site);
-  for (const h of ['./akademi/', './kemt/index.html', site + 'mevzuat/#m-1', './muayene-rehber/?mod=transit']) assert.equal(tur(h), 'dunya', h);
-  for (const h of ['./kart/?gtip=8517', './sorf/', './avci/', './tarife-yil/']) assert.equal(tur(h), 'rontgen', h);
-  for (const h of ['./', './index.html', '#nasil', '?x=1', './data/a.pdf', 'https://baska.test/akademi/', 'mailto:a@ornek.test']) assert.equal(tur(h), null, h);
-  assert.equal(tur('../', site + 'akademi/'), 'dunya');
-  assert.equal(tur('./?sekme=2', site + 'akademi/'), null);
-});
-
-test('röntgenle açılan bölümler depoda var', () => {
-  const ad = readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(/ARASTIRMA = new Set\(\[(.*?)\]/)[1].match(/[a-z-]+/g);
-  for (const a of ad) assert.ok(existsSync(new URL(`../${a}/index.html`, import.meta.url)), a);
+test('bölüm geçişi başka bir bölüme giderken oynar; sayfa içi ve dış bağlantıda oynamaz', () => {
+  const site = 'https://ornek.test/site/', gecer = (h, burasi = site) => baskaBolum(h, burasi, site);
+  for (const h of ['./akademi/', './kemt/index.html', site + 'mevzuat/#m-1', './muayene-rehber/?mod=transit', './kart/?gtip=8517', './sorf/']) assert.ok(gecer(h), h);
+  for (const h of ['./', './index.html', '#nasil', '?x=1', './data/a.pdf', 'https://baska.test/akademi/', 'mailto:a@ornek.test']) assert.ok(!gecer(h), h);
+  assert.ok(gecer('../', site + 'akademi/')); assert.ok(!gecer('./?sekme=2', site + 'akademi/'));
 });
 
 test('animasyon tercihi kapatılınca yazılır, açılınca kaydı silinir', async () => {
@@ -88,23 +81,15 @@ test('her sayfa geçişe izni sayfanın başında verir (yoksa tarayıcı yeni s
   assert.ok(panelli.length > 20); for (const [ad, h] of panelli) assert.match(h.slice(0, h.indexOf('panel.css')), /<style>@view-transition\{navigation:auto\}<\/style>/, ad);
 });
 
-const sure = ad => Number(readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(new RegExp(`SURE = \\{.*?${ad}: (\\d+)`))[1]) / 1000;
+const SURE = Number(readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(/SURE = (\d+)/)[1]) / 1000;
 test('bölüm geçişinde ticaret yolları Türkiye’den yayılır; bazılarında uçak gider, bazılarında gelir', async () => {
   const { UCUS, LIMAN, SON, HIZ, uzunluk } = await import('../modules/gecis-dunya.js'), u = Object.entries(UCUS);
-  assert.equal(sure('dunya'), Math.round(SON * 1000) / 1000); assert.ok(sure('dunya') <= 1.6 && sure('rontgen') <= 1.6, 'geçiş hızlı: açılışla birlikte yaklaşık iki saniye');
-  assert.ok(Object.keys(LIMAN).length > u.length, 'bazı yollar boş'); assert.ok(u.filter(([, [y]]) => y === 1).length >= 2, 'giden'); assert.ok(u.filter(([, [y]]) => y === -1).length >= 2, 'gelen'); assert.ok(u.some(([, [, t]]) => t < 0), 'sahne açıldığında yolda uçak var');
+  assert.ok(SURE <= SON && SON - SURE < .15, 'sayfa, dünya dururken değişir'); assert.ok(SURE + .35 < 2.5, 'açılışla birlikte yaklaşık 2,4 saniye');
+  assert.ok(Object.keys(LIMAN).length > u.length, 'bazı yollar boş'); assert.ok(u.filter(([, [y]]) => y === 1).length >= 2, 'giden'); assert.ok(u.filter(([, [y]]) => y === -1).length >= 2, 'gelen'); assert.ok(u.some(([, [, t]]) => t < 1), 'sahne açıldığında yolda uçak var');
   assert.ok(Object.values(LIMAN).filter(p => uzunluk(p) > 90).length >= 5, 'uzun yollar dünyanın arkasına dolanır');
   const kalkis = u.map(([, [, t]]) => t).sort((a, b) => a - b), varis = u.map(([ad, [, t]]) => t + uzunluk(LIMAN[ad]) / HIZ).sort((a, b) => a - b);
-  for (const l of [kalkis, varis]) l.forEach((t, i) => { if (i) assert.ok(t - l[i - 1] >= .2, 'uçaklar aynı anda kalkmaz, inmez: ' + l); });
+  for (const l of [kalkis, varis]) l.forEach((t, i) => { if (i) assert.ok(t - l[i - 1] >= .35, 'uçaklar aynı anda kalkmaz, inmez: ' + l); });
   // Yolların Türkiye'den çıkış yönleri birbirinden ayrık: yan yana iki yol çift çizgi gibi görünmez
   const D = Math.PI / 180, yon = Object.values(LIMAN).map(([bo, en]) => { const d = (bo - 35) * D; return (Math.atan2(Math.sin(d) * Math.cos(en * D), Math.cos(39 * D) * Math.sin(en * D) - Math.sin(39 * D) * Math.cos(en * D) * Math.cos(d)) / D + 360) % 360; }).sort((a, b) => a - b);
   yon.forEach((y, i) => assert.ok((yon[(i + 1) % yon.length] - y + 360) % 360 > 7, String(y)));
-});
-
-test('röntgen geçişinde kapı konteynerin önünden çekicinin arkasına geçer; yük konteynerin içinde', async () => {
-  const { aglar, an: rontgenAni, kapiYeri } = await import('../modules/gecis-rontgen.js'), T = TASITLAR[0], [cekici, yuk] = aglar();
-  const [ox, , ] = T.kutu, on = (ox + KUTU_BOY / 2) * T.olcek; assert.ok(kapiYeri(0) > on && kapiYeri(0) < T.cer[1] * T.olcek, 'kapı kabini geçmiş, konteynere girmemiş'); assert.ok(kapiYeri(sure('rontgen')) < T.cer[0] * T.olcek);
-  assert.equal(cekici.ag.byteLength, (cekici.govde + cekici.kutu) * 24);
-  const F = new Float32Array(yuk.ag); for (let i = 0; i < yuk.govde; i++) { const x = F[i * 6] / T.olcek - T.kutu[0], y = F[i * 6 + 1] / T.olcek - T.kutu[1]; assert.ok(Math.abs(x) < KUTU_BOY / 2 && y > 0 && y < KUTU_YUK); }
-  const { k, l } = rontgenAni(1, 390, 844); assert.ok(k.uG.every(Number.isFinite)); assert.deepEqual([...new Set(l.map(p => p[4]))].sort(), [0, 1, 2]);
 });

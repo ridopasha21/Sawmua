@@ -6,15 +6,17 @@ import { KARA, TURKIYE } from './gecis-dunya-noktalari.js';
 
 const RAD = Math.PI / 180, R = 2, EV = [35, 39], KAFES = 92000, YURT = .155, TANE = 430, UCAK_TANE = 420;
 /** Sahnenin tamamlandığı an (sn): her şey birlikte yavaşlayıp durmuş, altın Türkiye ortada. Sayfa bu durgunlukta değişir. */
-export const SON = 1.35;
+export const SON = 2.05;
 /** Uçağın boyunun yarısı (telefonda, ekran noktası). */
 export const UCAK_BOY = 4.6;
 /** Ticaret yollarının uzak uçları (boylam, enlem). Türkiye'den bakınca yönleri birbirinden ayrıdır, yan yana iki yol çift çizgi gibi görünmez; uzun yollar kenardan aşıp dünyanın arkasına dolanır. */
 export const LIMAN = { anchorage: [-150, 61], honolulu: [-157.8, 21.3], yakutsk: [129.7, 62], novosibirsk: [82.9, 55], seul: [127, 37.5], sanghay: [121.5, 31.2], hongkong: [114.2, 22.3], delhi: [77.2, 28.6], sidney: [151.2, -33.9], perth: [115.9, -32], seyseller: [55.5, -4.6], antananarivo: [47, -19], kap: [18.4, -33.9], luanda: [13.2, -8.8], lagos: [3.4, 6.4], saopaulo: [-46.3, -24], dakar: [-17.4, 14.7], lima: [-77, -12], bogota: [-74, 4.6], havana: [-82.4, 23.1], newyork: [-74, 40.7], reykjavik: [-20, 64.5], losangeles: [-118, 34], vancouver: [-123, 49.3] };
-/** Uçaklar: yön (1 Türkiye'den gider, -1 Türkiye'ye gelir) ve kalkış anı (sn; eksiyse sahne açıldığında yoldadır). Hepsi aynı hızla uçar, sırayla kalkar ve inerler. */
-export const UCUS = { lagos: [-1, -.8], delhi: [1, .05], newyork: [-1, -1.32], antananarivo: [1, .45] };
-/** Uçakların yer üstündeki hızı (derece / sn). */
-export const HIZ = 38;
+/** Sahnenin kendi saati bu iki an arasında akar: hızlı başlar, gittikçe yavaşlayıp durur. Yollar ve uçaklar bu saate göredir. */
+const SAAT = [1, 8.4];
+/** Uçaklar: yön (1 Türkiye'den gider, -1 Türkiye'ye gelir) ve sahnenin saatiyle kalkış anı (SAAT'in başından küçükse sahne açıldığında yoldadır). Hepsi aynı hızla uçar, sırayla kalkar ve inerler. */
+export const UCUS = { lagos: [-1, -.5], newyork: [-1, 0], seul: [-1, 1.4], delhi: [1, 1.8], reykjavik: [-1, 2.8], antananarivo: [1, 4.2] };
+/** Uçakların yer üstündeki hızı (derece / sahne saati). */
+export const HIZ = 10;
 /** Yolun Türkiye'den uzunluğu (derece). */
 export const uzunluk = p => Math.acos(ic(kure(...EV), kure(...p))) / RAD;
 
@@ -93,14 +95,14 @@ export function dunya(tuval, en, boy, kat = 1) {
   };
   let yavasAn = Infinity, yavas = 0;   // zayıf cihazda karaların yarısı sönerek çekilir; birden eksilmez, sıçrama görünmez
   return gecen => {
-    // Hız duygusu: dünya, yollar ve uçaklar hızlı girer, gittikçe yavaşlayıp birlikte durur (x: 0..1; s: sahnenin kendi saati, baştaki hızı sondakinden çok)
-    const t0 = performance.now(), gel = yumusak(0, .2, gecen), x = 1 - (1 - sik(gecen / SON)) ** 2, s = x * SON * .8, boylam = ara(-22, 28, x), enlem = ara(27, 33, x);
+    // Uzaklık değişmez. Dünya sakin döner, her şey birlikte yavaşlayıp durur (x: 0..1; s: sahnenin saati)
+    const t0 = performance.now(), x = 1 - (1 - sik(gecen / SON)) ** 1.5, s = ara(...SAAT, x), boylam = ara(-18, 27, x), enlem = ara(23, 33, x);
     const geri = kure(boylam, enlem), sag = birim(carp([0, 1, 0], geri)), yuk = carp(geri, sag), lamba = birim(geri.map((v, i) => v - sag[i] * .12 + yuk[i] * .3)), [gx, gy, gz] = geri, [sx, sy, sz] = sag, [ux, uy, uz] = yuk, [lx, ly, lz] = lamba;
     // Ekrandaki yer; öbür yüzde kalan nokta null
     const izdus = (p, ek = 0) => { const d = ic(p, geri), z = uzak - d, a = ic(p, sag), b = ic(p, yuk); if (!ek && d < ufuk && Math.hypot(a, b) / z < R / Math.sqrt(uzak * uzak - R * R)) return null; return [X + a / z * F, Y - b / z * F, z]; };
-    c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.drawImage(gok, 0, 0); c.drawImage(yildiz, -Math.min(pay, s * 6 * kat), 0);
-    c.globalAlpha = gel; c.drawImage(kure0, Math.round(X) - z2, Math.round(Y) - z2); c.globalAlpha = 1;
-    c.globalCompositeOperation = 'lighter'; c.strokeStyle = renk(.3, .9, .85, .02 * gel); c.lineWidth = kat * .8; c.beginPath();
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.drawImage(gok, 0, 0); c.drawImage(yildiz, -Math.min(pay, s * 1.6 * kat), 0);
+    c.drawImage(kure0, Math.round(X) - z2, Math.round(Y) - z2); c.globalAlpha = 1;
+    c.globalCompositeOperation = 'lighter'; c.strokeStyle = renk(.3, .9, .85, .02); c.lineWidth = kat * .8; c.beginPath();
     for (let i = -5; i < 18; i++) { let kalem = false; for (let j = 0; j <= 48; j++) { const p = (i < 6 ? kure(j * 7.5, i * 15) : kure((i - 6) * 30 + (j > 24 ? 15 : 0), (j > 24 ? 36 - j : j - 12) * 7.5)).map(v => v * R), q = ic(p, geri) > ufuk && izdus(p); if (q) kalem ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); kalem = !!q; } }
     c.stroke(); D32.fill(0);
     const seyrek = yumusak(0, 1, s - yavasAn), yurt = .95;
@@ -108,14 +110,14 @@ export function dunya(tuval, en, boy, kat = 1) {
       const T = tur[i], tek = T < 2 && i & 1; if (tek && seyrek === 1) continue;
       const a = sans[i * 2], b = sans[i * 2 + 1], x = yer[i * 3], y = yer[i * 3 + 1], z = yer[i * 3 + 2], d = x * gx + y * gy + z * gz; if (d < ufuk) continue;
       const yuz = (d * uzak / R - R) / Math.sqrt(uzak * uzak - 2 * uzak * d + R * R), w = uzak - d, u = x * sx + y * sy + z * sz, v = x * ux + y * uy + z * uz;
-      let g = [1.2, 1.15, yurt * (.45 + .55 * yuz)][T] * (.55 + .45 * (Math.max(0, (x * lx + y * ly + z * lz) / R) + .12)) * (.96 + .04 * Math.sin(s * (.6 + a * .8) + b * 50)) * Math.min(1, yuz * 7.2 + .05) * gel, boyu = (T === 2 ? .0074 : .0100) * .7 * F / w * (T < 2 && !tek ? 1 + .4 * seyrek : 1); if (tek) g *= 1 - seyrek;
+      let g = [1.2, 1.15, yurt * (.45 + .55 * yuz)][T] * (.55 + .45 * (Math.max(0, (x * lx + y * ly + z * lz) / R) + .12)) * (.96 + .04 * Math.sin(s * (.6 + a * .8) + b * 50)) * Math.min(1, yuz * 7.2 + .05), boyu = (T === 2 ? .0074 : .0100) * .7 * F / w * (T < 2 && !tek ? 1 + .4 * seyrek : 1); if (tek) g *= 1 - seyrek;
       if (boyu < .9) { g *= boyu * boyu / .81; boyu = .9; }
       const l = RENK[T]; g = Math.min(1, g); yaz(X + u / w * F, Y - v / w * F, boyu, l[0] * g, l[1] * g, l[2] * g);
     }
     // Boş yollar Türkiye'den dışarı uzar. Uçaklı yolda çizgi yalnız uçağın ardındadır: uçuşun başladığı yerden uçağa kadar, uçak gittikçe uzar; önünde çizgi yoktur.
-    const e0 = Math.max(1, Math.min(en, boy) / 390 * .85) * kat, uclar = [], cizgi = Array.from({ length: 12 }, () => []), kenarda = d => d < ufuk * 1.01 ? 0 : gel * (.5 + .5 * yumusak(ufuk, ufuk + .3 * R, d));
+    const e0 = Math.max(1, Math.min(en, boy) / 390 * .85) * kat, uclar = [], cizgi = Array.from({ length: 12 }, () => []), kenarda = d => d < ufuk * 1.01 ? 0 : (.5 + .5 * yumusak(ufuk, ufuk + .3 * R, d));
     for (const [n, { nokta, tane, w, iz, ucus }] of yollar.entries()) {
-      let alt = tane[0], ust = 1.12 * (1 - (1 - sik((s + .22 - n * 7 % 24 * .009) / (.7 + w * .16))) ** 2), q = -9, isik = 0;
+      let alt = tane[0], ust = 1.12 * yumusak(0, 1.5 + w * 1.2, s - .3 - n * 7 % 24 * .1), q = -9, isik = 0;
       if (ucus) {
         const [yon, ta, sure] = ucus, giden = yon > 0, x = sik((s - ta) / sure); if (!x) continue;
         q = giden ? sabitHiz(x) : 1 - sabitHiz(x); const y = nokta(q), O = izdus(y), G = izdus(nokta(q + yon * .015));
