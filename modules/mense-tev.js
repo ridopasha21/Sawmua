@@ -2,7 +2,7 @@
 // Tutar muayene-kontrol/#tev’dedir. Bilinmeyen cevap sonucu olumluya çevirmez: “bağlı” ya da “doğrulanmadı” kalır.
 import { ulkeBul } from './mense.js';
 import { caprazKontrol, ulkeAnlasmalari } from './mense-rehber.js';
-import { MATRIS_TARIHI } from '../data/mense/anlasmalar.js';
+import { MATRIS_ILK } from '../data/mense/anlasmalar.js';
 import { TEV_VARIS, MATRIS_KODU, TEK_ULKE, GECERLI } from '../data/mense/tev.js';
 
 export const GIRDI_BELGE = { sifir: 'Tercihli belgeyle, vergi ve fon %0', oranli: 'Tercihli belgeyle, vergi ya da fon var', yok: 'Tercihli belge yok' };
@@ -30,15 +30,15 @@ export const kapsamSorulur = (yol, tekstil) => yol?.kapsam === 'urun' ? (tekstil
 export const tamKumulSorulur = (yol, tekstil) => fasilSorulur(yol) && tekstil === true;
 
 /**
- * Girdi ülkesi, Türkiye ve varış ülkesi arasında yolun kural takımıyla çapraz kümülasyon kurulur mu?
- * true | false | 'matriste-yok' (Ukrayna) | 'eski-matris' (işlem, eldeki matristen önce; o günkü tablo bu sitede yok) | 'gecirgen' (yalnız PEM m.58 şartlarıyla)
+ * Girdi ülkesi, Türkiye ve varış ülkesi arasında yolun kural takımıyla çapraz kümülasyon kurulur mu? İşlem gününde geçerli matris okunur.
+ * true | false | 'matriste-yok' (Ukrayna) | 'eski-matris' (işlem 1.1.2026’dan önce; o günkü tablo bu sitede yok) | 'gecirgen' (yalnız PEM m.58 şartlarıyla)
  */
 export function kumulKurulur(mense, varis, yasak, tarih = null) {
   const a = kod(mense), v = kod(varis);
   if (!a || !v) return (a || mense === 'Ukrayna') && (v || varis === 'Ukrayna') ? 'matriste-yok' : false;
   if (a === v) return true;
-  if (tarih && tarih < MATRIS_TARIHI) return 'eski-matris';
-  const r = caprazKontrol({ girdiler: [a], uretici: 'TR', varis: v });
+  if (tarih && tarih < MATRIS_ILK) return 'eski-matris';
+  const r = caprazKontrol({ girdiler: [a], uretici: 'TR', varis: v, tarih });
   return (r.kurallar ?? []).includes(yasak === 'pem2012' ? '2012' : '2023') || (yasak === 'pem' && r.gecirgenlik ? 'gecirgen' : false);
 }
 
@@ -97,9 +97,10 @@ function temel(g, s, y, kendi, bitir) {
   if (kumul === true || kumul === 'gecirgen' || kumul === 'eski-matris') s.dayanak.push('pem:m.10', 'matris:Genel');
   if (kumul === true) return menseli(g, s, bitir, 'Girdinin ülkesi, Türkiye ve varış ülkesi arasında aynı kural takımı uygulanıyor. Çapraz kümülasyonla girdi menşeli sayılır; yasak yalnız menşeli olmayan girdiyi kapsar.', 'Kümülasyon varsa yok', true);
   if (kumul === 'eski-matris' && g.girdiBelge !== 'yok') { s.kosullar.push('Girdinin menşe belgesi yoksa kümülasyon da kurulmaz, TEV doğar.');
-    return bitir('belirsiz', 'O günkü PEM Matrisi doğrulanmadı', `Girdinin menşeli sayılması üç ülke arasında o gün aynı kuralların uygulanmasına bağlı. Bu sitedeki matris ${gun(MATRIS_TARIHI)} tarihli; daha önceki ihracat için o gün geçerli tabloya bak.`, 'O günkü matrise bağlı'); }
+    return bitir('belirsiz', 'O günkü PEM Matrisi doğrulanmadı', `Girdinin menşeli sayılması üç ülke arasında o gün aynı kuralların uygulanmasına bağlı. Bu sitedeki matris kayıtları ${gun(MATRIS_ILK)} gününde başlar; daha önceki ihracat için o gün geçerli tabloya bak.`, 'O günkü matrise bağlı'); }
   if (kumul === 'gecirgen' && g.girdiBelge !== 'yok') { s.dayanak.push('pem:m.58'); s.kosullar.push('Girdi, 2012 kurallarına göre düzenlenmiş menşe belgesiyle ithal edilmiş olmalı (PEM m.58).', 'Girdi 1, 3, 16 (balık) ya da 25-97. fasılda olmalı ve ihracat gününde belge saklama süresi dolmamış olmalı.');
-    return bitir('sart', 'Geçirgenlik şartlarına bağlı', 'Girdinin ülkesi eski (2012), varış ülkesi yeni kuralları uyguluyor. PEM m.58’deki geçirgenlik şartları sağlanırsa girdi menşeli sayılır ve TEV doğmaz; sağlanmazsa girdinin vergisi sorulur.', 'Geçirgenlik varsa yok'); }
+    if (g.mense === 'Arnavutluk') s.kosullar.push('Arnavutluk’ta yeni kurallar 5.5.2026’da başladı ama 1.1.2025’ten geçerli sayıldı. 5.5.2026’dan sonra yeni kurala göre sonradan düzenlenmiş menşe belgesi varsa ayrıca değerlendir.');
+    return bitir('sart', 'Geçirgenlik şartlarına bağlı', 'İşlem gününde Türkiye ile girdinin ülkesi arasında eski (2012), varış ülkesiyle yeni kurallar uygulanıyor. PEM m.58’deki geçirgenlik şartları sağlanırsa girdi menşeli sayılır ve TEV doğmaz; sağlanmazsa girdinin vergisi sorulur.', 'Geçirgenlik varsa yok'); }
   if (y.abKumul && abMi(g.mense)) { s.kosullar.push('AB menşeli girdi, yönetmelikteki şartlar sağlanırsa Şili ile ticarette menşeli sayılabilir (6. maddenin 4-6. fıkraları).'); s.uyarilar.push('AB ile bu kümülasyonun fiilen işlediğini gösteren bir duyuru bulunamadı; idareden doğrula.'); }
   if (kumul === 'matriste-yok') s.kosullar.push('Ukrayna 20.5.2026 tarihli PEM Matrisinde yok: çapraz kümülasyon kurulmuş sayma.');
   return oran(g, s, tercihliMi(g.mense), bitir, 'Girdi menşeli sayılmıyor ve bu ihracatta geri ödeme yasağı var.');

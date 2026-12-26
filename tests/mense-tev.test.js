@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GIRDI_BELGE, DURUM_ADI, VARISLAR, fasilSorulur, girdiTablosu, kapsamSorulur, kumulKurulur, kumulSorulur, tamKumulSorulur, tevSonuc, varisTablosu, varisYollari } from '../modules/mense-tev.js';
 import { ULKE_ADLARI, atifParcala, maddeBul } from '../modules/mense-rehber.js';
-import { ANLASMALAR, MATRIS_TARIHI, anlasmaBul } from '../data/mense/anlasmalar.js';
+import { ANLASMALAR, MATRIS_DEGISIM, MATRIS_ILK, MATRIS_TARIHI, anlasmaBul, matrisHarf } from '../data/mense/anlasmalar.js';
 import { MATRIS_KODU, TEV_VARIS, YASAK } from '../data/mense/tev.js';
 import { DUZENLEMELER } from '../data/mense/mevzuat.js';
 
@@ -66,17 +66,30 @@ test('kümülasyon matristen gelir: Gürcistan-Karadağ ve Kosova-EFTA kurulmaz,
   assert.match(tevSonuc({ varis: 'Norveç', belge: 'eur1', mense: 'Ukrayna', tekstil: true }).kosullar.join(' '), /Matrisinde yok/);
 });
 
-test('kümülasyon işlem tarihine bakar: eldeki matristen önceki ihracatta “TEV doğmaz” denmez', () => {
-  // Denetimde bulunan karşı örnek: Mayıs 2026 matrisi Şubat 2026 işlemine uygulanıyordu
-  const g = { varis: 'Sırbistan', belge: 'eur1', tekstil: true, mense: 'Arnavutluk', girdiBelge: 'sifir' };
-  assert.equal(d({ ...g, tarih: '2026-02-14' }), 'belirsiz'); assert.match(tevSonuc({ ...g, tarih: '2026-02-14' }).baslik, /Matrisi doğrulanmadı/);
-  assert.equal(d({ ...g, tarih: '2026-05-19' }), 'belirsiz'); assert.equal(d({ ...g, tarih: MATRIS_TARIHI }), 'yok'); assert.equal(d({ ...g, tarih: '2026-02-14', girdiBelge: 'yok' }), 'var');
-  assert.equal(kumulKurulur('Arnavutluk', 'Sırbistan', 'pem', '2026-02-14'), 'eski-matris'); assert.equal(kumulKurulur('Fransa', 'Almanya', 'pem', '2026-02-14'), true);
-  // Hiçbir varış ve girdide eski tarihte çapraz kümülasyonla kesin YOK çıkmaz; ikili kümülasyon matrise bağlı değildir
-  for (const varis of VARISLAR) for (const y of varisYollari(varis).filter(k => ['pem', 'pem2012'].includes(k.yasak) && !k.fasilsiz)) for (const mense of VARISLAR) for (const girdiBelge of ['sifir', 'oranli', null]) {
-    const s = tevSonuc({ varis, belge: y.belge, tekstil: true, mense, girdiBelge, tarih: '2026-05-10' });
-    if (s.durum === 'yok') assert.ok(!s.kosullar.some(k => /kümülasyon kaydı ve ülke adı/.test(k)), varis + mense);
+test('kümülasyon işlem gününün matrisine bakar: 14.2.2026 Sırbistan ihracatında Arnavutluk girdisine Mayıs matrisi uygulanmaz', () => {
+  // Denetimde bulunan karşı örnek. O gün TR-AL eski (C), TR-RS yeni (R): çapraz kümülasyon kurulmaz, yalnız geçirgenlik (PEM m.58) sorulur.
+  const g = { varis: 'Sırbistan', belge: 'eur1', tekstil: true, mense: 'Arnavutluk', girdiBelge: 'sifir' }, s = tevSonuc({ ...g, tarih: '2026-02-14' });
+  assert.equal(s.durum, 'sart'); assert.match(s.baslik, /Geçirgenlik/); assert.match(s.kosullar.join(' '), /2012 kurallarına göre[^]*sonradan düzenlenmiş/);
+  assert.equal(d({ ...g, tarih: '2026-02-14', girdiBelge: 'yok' }), 'var');
+  assert.equal(d({ ...g, tarih: '2026-05-04' }), 'sart'); assert.equal(d({ ...g, tarih: '2026-05-05' }), 'yok'); assert.equal(d({ ...g, tarih: '2026-12-26' }), 'yok');
+  assert.equal(kumulKurulur('Arnavutluk', 'Sırbistan', 'pem', '2026-02-14'), 'gecirgen');
+  // Bosna-Hersek ile Türkiye arasında yeni kural 1.1.2026’dan beri: aynı gün kümülasyon kurulur
+  assert.equal(kumulKurulur('Bosna-Hersek', 'Sırbistan', 'pem', '2026-02-14'), true);
+});
+
+test('matris değişim günleri: değişimden bir gün önce eski, o gün yeni harf; 1.1.2026 öncesi doğrulanmadı', () => {
+  const once = iso => new Date(Date.parse(iso) - 864e5).toISOString().slice(0, 10);
+  for (const [a, b, gun, eski] of MATRIS_DEGISIM) for (const [x, y] of [[a, b], [b, a]]) {
+    assert.equal(matrisHarf(x, y, once(gun)), eski); assert.equal(matrisHarf(x, y, gun), matrisHarf(x, y)); assert.notEqual(matrisHarf(x, y), eski);
+    assert.ok(gun > MATRIS_ILK && gun <= MATRIS_TARIHI);
   }
+  // Varışın başlangıç günü ile matristeki TR ikilisi aynı gün
+  for (const [id, k] of [['sirbistan', 'RS'], ['moldova', 'MD'], ['misir', 'EG'], ['arnavutluk', 'AL']]) assert.equal(TEV_VARIS[id][0].basla, MATRIS_DEGISIM.find(x => x[1] === k)[2], id);
+  // Eski kurallı zincir: Sırbistan girdisi, Mısır’a EUR-MED; Türkiye-Sırbistan 13.2.2026’da yeni kurala geçince kopar
+  assert.equal(kumulKurulur('Sırbistan', 'Mısır', 'pem2012', '2026-01-20'), true); assert.equal(kumulKurulur('Sırbistan', 'Mısır', 'pem2012', '2026-02-13'), false);
+  assert.equal(d({ varis: 'Norveç', belge: 'eur1', tekstil: true, mense: 'İzlanda', girdiBelge: 'sifir', tarih: '2025-12-31' }), 'belirsiz');
+  assert.equal(d({ varis: 'Norveç', belge: 'eur1', tekstil: true, mense: 'İzlanda', girdiBelge: 'sifir', tarih: MATRIS_ILK }), 'yok');
+  assert.equal(kumulKurulur('Fransa', 'Almanya', 'pem', '2025-06-01'), true, 'ikili kümülasyon matrise bağlı değil');
 });
 
 test('0 tutar ile yükümlülüğün doğmaması ayrı sonuç', () => {
@@ -145,7 +158,7 @@ test('belge yoksa, anlaşma yoksa, eski tarihte ve İsrail’de', () => {
 
 test('bütün bileşimler: sonuç, dayanak ve metin atıfları eksiksiz; girdinin belgesi bilinmiyorken kesin sonuç ancak her cevapta aynıysa yazılır', () => {
   const eksik = new Set(), atiflar = bir(t => atifParcala(t).map(p => p.ref).filter(Boolean)), ulkeler = ['Avrupa Birliği', ...ULKE_ADLARI];
-  for (const varis of ulkeler) for (const y of varisYollari(varis)) for (const mense of [...VARISLAR, 'Çin', 'Pakistan', 'Bangladeş']) for (const tekstil of fasilSorulur(y) ? [true, false, null] : [null]) for (const kumul of kumulSorulur(y, tekstil) ? [true, false, null] : [null]) for (const tamKumul of tamKumulSorulur(y, tekstil) ? [true, null] : [null]) for (const kapsam of kapsamSorulur(y, tekstil) ? [true, false, null] : [null]) for (const tarih of [null, '2026-05-10', '2026-12-26']) {
+  for (const varis of ulkeler) for (const y of varisYollari(varis)) for (const mense of [...VARISLAR, 'Çin', 'Pakistan', 'Bangladeş']) for (const tekstil of fasilSorulur(y) ? [true, false, null] : [null]) for (const kumul of kumulSorulur(y, tekstil) ? [true, false, null] : [null]) for (const tamKumul of tamKumulSorulur(y, tekstil) ? [true, null] : [null]) for (const kapsam of kapsamSorulur(y, tekstil) ? [true, false, null] : [null]) for (const tarih of [null, '2025-06-01', '2026-02-14', '2026-12-26']) {
     const g = { varis, belge: y.belge, mense, tekstil, kumul, tamKumul, kapsam, tarih }, bilinmeyen = tevSonuc(g), hepsi = Object.keys(GIRDI_BELGE).map(girdiBelge => tevSonuc({ ...g, girdiBelge }));
     for (const s of [bilinmeyen, ...hepsi]) {
       assert.ok(DURUM_ADI[s.durum] && s.baslik && s.neden && s.kisa && s.dayanak.length, JSON.stringify(g));

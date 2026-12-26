@@ -119,12 +119,12 @@ export const matrisUlkeAdi = ulkeAdi;
  * Girdi ülkeleri, üretim ülkesi ve varış ülkesi arasında aynı kural takımının bütün ikililerde uygulanıp uygulanmadığı.
  * Dönen: { eksik } ya da { kurallar:['2023'], ciftler:[{a,b,harf,kurallar}], kopuk:[...], gecirgenlik }
  */
-export function caprazKontrol({ girdiler = [], uretici, varis, fasil = null }) {
+export function caprazKontrol({ girdiler = [], uretici, varis, fasil = null, tarih = null }) {
   const g = [...new Set(girdiler.filter(Boolean))];
   if (!g.length || !uretici || !varis) return { eksik: 'Girdinin menşeini, üretim ülkesini ve varış ülkesini seç.' };
   if (uretici === varis) return { eksik: 'Üretim ve varış ülkesi aynı olamaz.' };
   const zincir = [...new Set([...g, uretici, varis])], ciftler = [];
-  zincir.forEach((a, i) => zincir.slice(i + 1).forEach(b => ciftler.push({ a, b, harf: matrisHarf(a, b), kurallar: matrisKural(a, b) })));
+  zincir.forEach((a, i) => zincir.slice(i + 1).forEach(b => ciftler.push({ a, b, harf: matrisHarf(a, b, tarih), kurallar: matrisKural(a, b, tarih) })));
   const kurallar = ['2023', '2012'].filter(k => ciftler.every(c => c.kurallar.includes(k)));
   const kopuk = ciftler.filter(c => !c.kurallar.length);
   // Geçirgenlik (PEM m.58): girdi üretim ülkesine 2012 belgesiyle gelmiş, ürün 2023 kurallarıyla gidiyor; yalnız 1, 3, 16 (balık) ve 25-97. fasıllar.

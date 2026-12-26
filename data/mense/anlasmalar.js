@@ -1,6 +1,6 @@
 // Menşe: anlaşma ortakları, belgeleri, süreleri ve Türkiye PEM Matrisi.
 // Kaynaklar: her anlaşmanın menşe yönetmeliği (sitenin Mevzuat kitaplığındaki resmî metin), ticaret.gov.tr serbest ticaret anlaşmaları
-// sayfası ve 20.5.2026 tarihli Türkiye PEM Matrisi. Kontrol günü KONTROL. Matris yenilenince yalnız SATIRLAR ile MATRIS_TARIHI değişir.
+// sayfası ve 20.5.2026 tarihli Türkiye PEM Matrisi. Kontrol günü KONTROL. Matris yenilenince SATIRLAR ile MATRIS_TARIHI değişir; eski harf MATRIS_DEGISIM'e değişim günüyle yazılır.
 
 export const KONTROL = '2026-12-24';
 export const MATRIS_TARIHI = '2026-05-20';
@@ -68,6 +68,15 @@ const SATIRLAR = {
   MA: 'TCCC.C-.CT........', PS: 'TCCC...-.R........', TN: 'RRRR.CC.-C........', TR: 'RRRRRBTRC-RRRRRRRR', AL: 'RRRR.....R-RRRRRR.', BA: 'RRRR.....RR-RRRRR.',
   KO: 'R........RRR-RRRR.', ME: 'RRRR.....RRRR-RRR.', MK: 'RRRR.....RRRRR-RR.', RS: 'RRRR.C...RRRRRR-R.', MD: 'RRRR.....RRRRRRR-.', GE: 'RRRR.....R.......-',
 };
-export const matrisHarf = (a, b) => { const j = MATRIS_ULKE.findIndex(([k]) => k === b); const h = SATIRLAR[a]?.[j]; return !h || h === '.' ? null : h; };
+/**
+ * İşlem tarihine göre matris. Bakanlığın 1.1.2026 (31.12.2025), 24.2.2026, 6.3.2026 ve 20.5.2026 tabloları karşılaştırıldı; aralarında değişen ikililer bunlardır:
+ * [ülke, ülke, yeni kuralın uygulanmaya başladığı gün, o günden önceki harf]. Gün, Tablo II’den; Arnavutluk’ta Bakanlığın 20.5.2026 duyurusundan
+ * (Tablo II oraya geriye dönük geçerlilik günü olan 1.1.2025’i yazar, uygulama 5.5.2026’da başladı).
+ * MATRIS_ILK’ten önceki işlem için tablo kaydı yoktur; sonuç “doğrulanmadı” olur.
+ */
+export const MATRIS_ILK = '2026-01-01';
+export const MATRIS_DEGISIM = [['TR', 'RS', '2026-02-13', 'C'], ['TR', 'MD', '2026-02-20', 'C'], ['TR', 'EG', '2026-02-26', 'C'], ['TN', 'CH', '2026-03-01', 'C'], ['TN', 'IS', '2026-03-01', 'C'], ['TN', 'NO', '2026-03-01', 'C'], ['TR', 'AL', '2026-05-05', 'C']];
+/** tarih verilmezse son matris okunur. */
+export const matrisHarf = (a, b, tarih = null) => { const e = tarih && MATRIS_DEGISIM.find(([x, y, gun]) => ((x === a && y === b) || (x === b && y === a)) && tarih < gun); if (e) return e[3]; const j = MATRIS_ULKE.findIndex(([k]) => k === b); const h = SATIRLAR[a]?.[j]; return !h || h === '.' ? null : h; };
 /** İki ülke arasında uygulanan kural takımları: ['2012'], ['2023'], ikisi ya da []. */
-export const matrisKural = (a, b) => ({ C: ['2012'], R: ['2023'], T: ['2023'], B: ['2012', '2023'] })[matrisHarf(a, b)] ?? [];
+export const matrisKural = (a, b, tarih = null) => ({ C: ['2012'], R: ['2023'], T: ['2023'], B: ['2012', '2023'] })[matrisHarf(a, b, tarih)] ?? [];
