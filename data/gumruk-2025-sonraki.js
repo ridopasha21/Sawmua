@@ -8,6 +8,8 @@
 //   satır = 'ülke tablosundaki sayfa sırası|RG belgesinin sayfası|sütun oranları (son sütun Diğer Ülkeler)|dipnotlar|karar|DÜ tablosundaki kaynak sırası'
 //   null  = kod o günden sonra tabloda yok (İGV: uygulanmaz)
 // uyarilar: oranı işlenmemiş ya da menşeye bağlı ek mali yükümlülükler; hesapta EMY sıfır sayılmaz, elle girilir.
+import { EMY_7480 } from './emy-7480.js';
+
 export const SONRAKI_2025 = Object.freeze({
   ilkGun: '2025-02-01',
   kararlar: {
@@ -32,6 +34,7 @@ export const SONRAKI_2025 = Object.freeze({
     "3@10436": "Bu gümrük vergisine ilave olarak %30 veya minimum 8.500 ABD Doları/adedin yüksek olanı ek mali yükümlülük olarak uygulanır. Yatırım teşvik belgesi kapsamında gümrük vergisi muafiyetinden yararlanılarak gerçekleştirilen ithalatta bu dipnot kapsamı ek mali yükümlülük uygulanmaz.",
   },
   uyarilar: [
+    ...EMY_7480('2025-02-01', '2025-12-31'),
     { bas: "2025-02-01", bit: "2025-09-21", mense: "ABD", metin: "2018/11973 sayılı Karar bazı ABD menşeli eşyada ek mali yükümlülük getirmişti; 10435 sayılı Karar bunu 22.09.2025’te kaldırdı. Bu listenin 2025’teki hâli sitede işlenmedi; eşya listede mi, karardan kontrol et." },
     { bas: "2025-02-01", bit: "2025-09-21", mense: "Çin", kodlar: ["870321101000", "870321901000", "870322101000", "870322901000", "870323191100", "870323191200", "870323191300", "870323901100", "870323901200", "870323901300", "870324101000", "870324901000", "870331101000", "870331901000", "870332191100", "870332191200", "870332191300", "870332901100", "870332901200", "870332901300", "870333191011", "870333191012", "870333901011", "870333901012", "870340100000", "870340900000", "870350000000"], metin: "3351 sayılı Karar Ek-1 dipnot 16: “Çin Halk Cumhuriyeti menşeli olanlar için %50 veya minimum 9.500 ABD Doları/adedin yüksek olanı ek mali yükümlülük olarak uygulanır.”" },
     { bas: "2025-02-01", bit: "2025-09-21", mense: "Çin", kodlar: ["870360100000", "870360900000", "870370000000"], metin: "3351 sayılı Karar Ek-1 dipnot 17: “Çin Halk Cumhuriyeti menşeli olanlar için %40 veya minimum 7.000 ABD Doları/adedin yüksek olanı ek mali yükümlülük olarak uygulanır.”" },

@@ -22,7 +22,7 @@ test('GTİP kartı: menşe ve Ek Mali Yükümlülük', async ({ page }) => {
 test('GTİP kartı: tablo aralığı dışındaki tarihte 2026 ülke oranı gösterilmez', async ({ page }) => {
   await page.goto('/kart/?gtip=851632000011&mense=Almanya&tarih=2027-01-02');
   const v = page.locator('#vergiler');
-  await expect(v).toContainText('Menşe Almanya: Ülke tablosu 01.02.2026 – 31.12.2026 için doğrulandı');
+  await expect(v).toContainText('Menşe Almanya: Ülke tablosu 01.01.2026 – 31.12.2026 için doğrulandı');
   await expect(v).not.toContainText('Menşe Almanya: GV %');
   await expect(v).not.toContainText('İGV uygulanmaz');
   if (!await page.locator('#mense-kap').evaluate(x => x.open)) await page.locator('#mense-kap summary').first().click();

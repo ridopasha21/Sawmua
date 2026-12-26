@@ -37,7 +37,7 @@ export const bosGirdi = tarih => ({ ad: '', gtip: '', tarih, mense: '', miktar: 
   navlun: '', sigorta: '', masrafYok: false, ek: '', diger: '', elle: {}, secim: {}, ozelSecim: '', paketAdet: '20', kartonPaket: '10', psf: '', psfTuru: 'toplam',
   hacim: '', derece: '', vergiMiktar: '', kulce: { gram: '', milyem: '', fiyat: '' }, kdvDusumsuz: false, ikiKat: false });
 
-const IGV_ELLE = 'Bu tarih için İGV otomatik verilmiyor: 11508 sayılı Kararın geçiş maddesi (geçici m.1) yoruma açık. İGV’yi elle doğrula.';
+const IGV_ELLE = 'Bu tarih için İGV otomatik verilmiyor: kararın geçiş maddesine (geçici m.1) göre hangi oranın uygulanacağı kesin değil. İGV’yi elle doğrula.';
 const BELGE = 'İndirimli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (rejimine göre A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi ya da o anlaşmanın kendi menşe belgesi). Belge yoksa menşeyi “Diğer Ülkeler” bırak. A.TR ile gelen ama AB veya Türk menşeli olmayan eşyada İGV Diğer Ülkeler oranıyla alınır (3351 m.2/2).';
 /** Menşe ülkeye göre GV, İGV ve EMY. Veri dosyaları yüklenmediyse null döner. */
 export function menseKurali(veri, gtip, tarih, ad) {

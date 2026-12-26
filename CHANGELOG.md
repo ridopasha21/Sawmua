@@ -22,6 +22,14 @@
 - “Doğrulanmadı” olan vergi toplama katılmıyor, ayrıca yazılıyor. Kaydı olmayan oran sıfır sayılmıyor; yazılana kadar ara toplam “Eksik”. 8705.20'de taşıtın kayıt ve tescile tabi olup olmadığı soruluyor: tabiyse ÖTV %4 ((II) sayılı liste, 87.05), değilse ÖTV yok. Elle yazılan oranla çıkan sonuç “varsayım” diye işaretli.
 - Alınmayan GV ve İGV, KDV matrahına girmiyor (3065 sayılı Kanun m.21/b). Öteki bölümlerin oranı ve hesabı değişmedi.
 
+## 26.12.2026: Ocak 2026 oranları ve birinci sütunun dipnotları
+
+- Ocak 2026 tarihli işlemde GV ve İGV artık kendiliğinden gelir; 2026'nın tamamı tarihe göre doğru oranı gösterir. 1 Ocak'ta artan ya da yeni konan vergide 31.01.2026 dahil 31 Aralık 2025'in oranı uygulanır (10790 ve 10791 sayılı kararlar, geçici m.1); düşen vergide yeni oran 1 Ocak'tan geçerlidir. Ek mali yükümlülüğün eski tutarı da aynı kuralla gösterilir.
+- 2026'da açılan ve vergisi artmış görünen 15 kodda (ör. 7308.20.10.00.00, 8708.91.99.00.11) eşyanın 2025'teki kodu resmî korelasyonla doğrulanamadı; Ocak ayında oran elle girilir.
+- Düzeltme: resmî tabloda oranın yanında iki dipnot numarası olan hücreler boş okunuyordu. AB menşeli bazı otomobiller gibi 67 kodda birinci sütun ülkelerine sıfır yerine Diğer Ülkeler oranı çıkıyordu. Yalnız bir ülke sütununda duran dipnotlar da (Venezuela, Mısır, Şili gibi) artık uygulanıyor. 2025 oranlarında da aynı düzeltme yapıldı.
+- 2025'te ve Ocak 2026'da altın, pırlanta ve kaplama takıda (altı kod) %20 ek mali yükümlülük vardı (7480 sayılı Karar; 01.02.2026'da kalktı). O tarihlerde kapsamdaki ülkeler için artık elle istenir; Katar, Ukrayna ve Venezuela için “doğrulanmadı” uyarısı çıkar.
+- İlave gümrük vergisinin harfli dipnotları (ör. nihai kullanımda %0) menşe seçilmeden de görünür.
+
 ## 26.12.2026: Bölüm geçişi kısaldı
 
 - Bölümler arası geçiş her seferinde yaklaşık 1,2 saniye; ilk geçişteki on saniyelik, sonrakilerdeki beş buçuk saniyelik hâl kalktı. Görünüş aynı: dünya dönüyor, altın Türkiye'den ticaret yolları yayılıyor, küçük uçaklar sırayla gidip geliyor. Dokunan beklemeden geçer.

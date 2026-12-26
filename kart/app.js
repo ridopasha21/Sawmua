@@ -390,7 +390,7 @@ async function ekBilgiler(d, tarih, ozet) {
     const blok = el('div', '', 'mense-blok');
     if (!igvGecerli) blok.append(el('p', 'Menşe ' + ulke.ad + ': ' + aralikDisiMetni(igvVeri)));
     else if (!iv) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu GTİP İGV eklerinde yok; İGV uygulanmaz.'));
-    else if (iv.elle) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu tarih için İGV otomatik verilmiyor. 11508 sayılı Kararın geçiş maddesi (geçici m.1) yoruma açık; oranı elle doğrula.'));
+    else if (iv.elle) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu tarih için İGV otomatik verilmiyor. Kararın geçiş maddesine (geçici m.1) göre hangi oranın uygulanacağı kesin değil; oranı elle doğrula.'));
     else if (iv.oran === null && iv.dto) blok.append(el('p', dtoMetni(ulke, iv.dto.metin)));
     else {
       if (iv.dto) blok.append(el('p', dtoMetni(ulke, iv.dto.metin), 'degisim'));
