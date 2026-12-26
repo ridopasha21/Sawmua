@@ -3,6 +3,7 @@
 
 Kaynak metin  kaynak/izahname/NN.txt        elle denetlenir; sitedeki dosya hep bundan üretilir
 Site verisi   data/tarife/izahname/NN.json
+Genel Yorum Kuralları ve bölüm genel açıklamaları: kaynak/izahname/genel/ → data/tarife/izahname-genel/
 
   python3 scripts/izahname.py kur                        bütün fasılların JSON'unu yeniden üretir
   python3 scripts/izahname.py oku <izahname.pdf> <ilk> <son> <klasör>
@@ -17,6 +18,7 @@ import difflib, json, pathlib, re, subprocess, sys
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 KAYNAK, HEDEF = KOK / 'kaynak/izahname', KOK / 'data/tarife/izahname'
+GENEL_HEDEF = KOK / 'data/tarife/izahname-genel'
 
 
 def coz(metin):
@@ -44,6 +46,12 @@ def kur():
         veri = {'fasil': f.stem, 'genel': b.pop('genel', []), 'pozisyonlar': b}
         (HEDEF / (f.stem + '.json')).write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
         print(f.stem, len(veri['genel']), {k: len(v) for k, v in b.items()})
+    # Genel Yorum Kuralları (gyk) ve bölümlerin genel açıklamaları (bölüm numarasıyla: 06, 07, 11…)
+    GENEL_HEDEF.mkdir(parents=True, exist_ok=True)
+    for f in sorted((KAYNAK / 'genel').glob('*.txt')):
+        satirlar = coz(f.read_text(encoding='utf-8'))['genel']
+        (GENEL_HEDEF / (f.stem + '.json')).write_text(json.dumps(satirlar, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+        print('genel', f.stem, len(satirlar))
 
 
 def oku(pdf, ilk, son, klasor):
