@@ -298,9 +298,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kimse kendi yazdığını denetlemez: Claude’un PR’ını Maviş, Maviş’inkini Claude denetler. PR’ların hepsi aynı GitHub hesabından açıldığı için hazırlayan dal adından anlaşılır (`mavis/`).
 - Kural `CLAUDE.md` içinde, “Veri PR'ları” başlığındadır. 20 Aralık’taki görev bölüşümünün öbür maddeleri geçerlidir.
 
-### 26.12.2026 · Claude · Ana sayfadaki yolculuk sahnesi
+### 26.12.2026 · Claude · Ana sayfanın açılış sahnesi
 
-- Şekiller, gölgelendiriciler ve kamera `modules/yolculuk.js`; ekran, dokunma ve tam ekran `anasayfa-yolculuk.js`; stil `anasayfa.css`. `anasayfa.js` bunu sayfa yüklendikten sonra çağırır. Çizimler sıfırdan yazıldı, başka bir eserden kod ya da çizim alınmadı.
-- Yeni taşıt, `TASITLAR` listesine bir satır ve bir çizim işleviyle eklenir. Altın kutu her taşıtta aynı taneciklerdir; yalnız yeri ve ölçüsü (`kutu`) yazılır. Yer düzeni (yol, deniz, bulut, ray) `YER_VS` içindedir.
-- `yolculuk.webp`, sahnenin ilk karesidir; çekicinin çizimi değişirse yenilenir.
+- Günün ilk girişinde tam ekran oynar, sonunda tanecikler o an ekranda duran yazı ve kartların yerine gidip normal sayfaya döner. Dokunma, tuş ve kaydırma geçer. Başlıktaki düğme yeniden oynatır. Hareketi azalt, veri tasarrufu ve adreste `#` ya da `?` varsa oynamaz.
+- Kararı `index.html` başındaki kısa betik verir (`localStorage` `sawmua-acilis`: gün; `hic` yazılırsa hiç oynamaz, tarayıcı testleri bunu kullanır). Şekiller, gölgelendiriciler ve akış `modules/yolculuk.js`; ekran `anasayfa-yolculuk.js`; stil `anasayfa.css`. Çizimler sıfırdan yazıldı, başka bir eserden kod ya da çizim alınmadı.
+- Yeni taşıt, `TASITLAR` listesine bir satır ve bir çizim işleviyle eklenir. Altın kutu her taşıtta aynı taneciklerdir. Yer düzeni (yol, deniz, bulut, ray) `YER_VS` içindedir.
+- Ay bir fotoğraf değildir: `python3 scripts/ay-dokusu.py ay.webp 1000` hesaplayıp yazar.
 - `kemt/` dosyaları ve hesaplar değişmedi.

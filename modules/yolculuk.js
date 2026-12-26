@@ -1,4 +1,4 @@
-// Ana sayfadaki yolculuk sahnesi: çekici, gemi, uçak ve tren ışık taneciklerinden kurulur.
+// Ana sayfanın açılış sahnesi: çekici, gemi, uçak ve tren ışık taneciklerinden kurulur; sonunda tanecikler sayfanın kendisine dönüşür.
 // Altın kutu dört taşıtta da aynı kutudur; taşıtlar dağılıp yeniden kurulurken o taşınır.
 // Burada yalnız şekiller, gölgelendiriciler ve kamera hesabı durur; sayfaya dokunmaz (ekran: anasayfa-yolculuk.js).
 
@@ -234,9 +234,9 @@ uniform mat4 uG;uniform vec3 uKam;uniform float uT,uOl,uPar;
 float ka(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
 float gur(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ka(i),ka(i+vec2(1,0)),f.x),mix(ka(i+vec2(0,1)),ka(i+1.),f.x),f.y);}
 `;
-export const TASIT_VS = ORTAK + `layout(location=0)in vec4 aA;layout(location=1)in vec4 aAn;layout(location=2)in vec4 aB;layout(location=3)in vec4 aBn;layout(location=4)in vec4 aS;
-uniform float uM,uDon,uAyna,uDolgu;uniform vec4 uSa,uSb;uniform vec3 uAy;uniform float uKa,uKb;
-out vec3 vR;out float vD;
+export const TASIT_VS = ORTAK + `layout(location=0)in vec4 aA;layout(location=1)in vec4 aAn;layout(location=2)in vec4 aB;layout(location=3)in vec4 aBn;layout(location=4)in vec4 aS;layout(location=5)in vec2 aP;layout(location=6)in vec3 aR;
+uniform float uM,uDon,uAyna,uDolgu;uniform vec4 uSa,uSb;uniform vec3 uAy;uniform float uKa,uKb,uSon,uNokta;
+out vec3 vR;out float vD,vK;
 vec3 sallan(vec3 p,vec4 s){p.y+=s.x+p.x*s.y-p.z*s.z;p.z+=p.y*s.z;return p;}
 void coz(vec4 a,vec4 an,out vec3 p,out vec3 n,out float t,out float b){
   t=floor(a.w);b=fract(a.w)/.8;p=a.xyz;n=an.xyz;
@@ -271,16 +271,21 @@ void main(){
   float boy=(.022+.02*aS.z*aS.z)*(t==2.?1.15:1.)*(kutu?mix(.62,1.,say):1.)*(1.+e*.35);
   vR=r*par*uPar*(uAyna>0.?uAyna*exp(p.y*.55):1.);
   gl_Position=uG*vec4(p,1.);float px=min(uOl*boy/gl_Position.w,uOl*.0052);
-  vD=0.;
+  vD=0.;vK=0.;
   if(uDolgu>0.){vD=on*(1.-e)*(t==2.?0.:t==1.?.3:.5);if(t==1.)vR*=2.4*(1.-.75*e);px=uOl*.13*(kutu?say:1.)/gl_Position.w;}
   float az=max(1.3,px);if(uDolgu<.5)vR*=min(1.,px*px/(az*az)*1.6);gl_PointSize=az;
-  if(on<.02)gl_Position=vec4(2,2,2,1);
+  if(uSon>0.){   // her tanecik sayfadaki yerine (aP) ve rengine (aR) gider
+    float g=(.5-aP.y*.5)*.24+aS.x*.2,f=smoothstep(g,g+.5,uSon),y=sin(3.14159*f),w=aS.y*6.28318+f*3.;
+    vec2 q=mix(gl_Position.xy/gl_Position.w,aP,f)+y*vec2(cos(w),sin(w))*(.05+.26*aS.z*aS.z);
+    float son=smoothstep(.55,1.,f);
+    vR=mix(mix(vR,r*.85,min(1.,y*1.6)),aR,son);vK=son;az=mix(az,uNokta,f);gl_PointSize=az;gl_Position=vec4(q,0.,1.);
+  }else if(on<.02)gl_Position=vec4(2,2,2,1);
 }`;
-export const YER_VS = ORTAK + `layout(location=0)in vec4 aY;uniform vec4 uW;uniform float uKay;uniform vec3 uAy;out vec3 vR;out float vD;
-void main(){vD=0.;
+export const YER_VS = ORTAK + `layout(location=0)in vec4 aY;uniform vec4 uW;uniform float uKay;uniform vec3 uAy;uniform float uSon;out vec3 vR;out float vD,vK;
+void main(){vD=0.;vK=0.;
   if(aY.w<0.){float a=aY.x*6.28318,y=aY.y*aY.y*.75+.015;vec3 d=vec3(cos(a)*sqrt(1.-y*y),y,sin(a)*sqrt(1.-y*y));
     gl_Position=uG*vec4(uKam+d*60.,1.);float q=-1.-aY.w;gl_PointSize=max(1.4,uOl*(.09+.16*q*q*q)/gl_Position.w);
-    vR=mix(vec3(.6,.85,.9),vec3(1.,.93,.8),aY.z)*(.45+.9*q*q)*(.7+.3*sin(uT*(1.+aY.z*2.)+aY.x*90.))*smoothstep(.0,.12,y)*(1.-smoothstep(.975,.99,dot(d,uAy)));return;}
+    vR=mix(vec3(.6,.85,.9),vec3(1.,.93,.8),aY.z)*(.45+.9*q*q)*(.7+.3*sin(uT*(1.+aY.z*2.)+aY.x*90.))*smoothstep(.0,.12,y)*(1.-smoothstep(.975,.99,dot(d,uAy)))*(1.-smoothstep(0.,.4,uSon));return;}
   float x0=aY.x,s=aY.z,q=aY.w,x=mod(x0-uKay+16.,32.)-16.,z=aY.y,x8=floor(x0/8.+.5)*8.;
   float xk=mod(x8-uKay+16.,32.)-16.;
   float uz=smoothstep(-3.6,-11.,z),tepe=uz*(gur(vec2(x0*.19,z*.35))*2.1+gur(vec2(x0*.7,z))*.35);
@@ -317,44 +322,46 @@ void main(){vD=0.;
   vec3 r=mix(vec3(.22,.62,.62),vec3(.78,.98,.95),clamp(b*.8,0.,1.));
   r=mix(r,vec3(1.,.84,.56),clamp(uW.x*step(.17,s)*step(s,.185)*step(1.,b0),0.,1.));
   r=mix(r,vec3(1.,.93,.78),clamp(uW.y*pir*2.,0.,.8));
-  vR=r*b*1.7*kose*uPar*min(1.,px*px/(az*az)*1.6)*smoothstep(7.,4.5,z)*mix(1.,.55,smoothstep(-4.,-16.,z));
+  vR=r*b*1.7*(1.-smoothstep(0.,.4,uSon))*kose*uPar*min(1.,px*px/(az*az)*1.6)*smoothstep(7.,4.5,z)*mix(1.,.55,smoothstep(-4.,-16.,z));
 }`;
 export const TANE_FS = `#version 300 es
-precision highp float;in vec3 vR;in float vD;out vec4 o;
-void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);if(d>1.)discard;float a=1.-d;o=vD>0.?vec4(vec3(.012,.05,.058)*vD+vR*.055,vD)*a:vec4(vR*a*a*1.5,0.);}`;
+precision highp float;in vec3 vR;in float vD,vK;out vec4 o;
+void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);if(d>1.)discard;float a=1.-d;float n=mix(a*a*1.5,smoothstep(1.,.45,d),vK);o=vD>0.?vec4(vec3(.012,.05,.058)*vD+vR*.055,vD)*a:vec4(vR*n,vK*n);}`;
 export const GOK_VS = `#version 300 es
 void main(){gl_Position=vec4(vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.),0.,1.);}`;
-export const GOK_FS = ORTAK + `uniform vec2 uE;uniform vec3 uSag,uYuk,uIle,uAy;uniform vec4 uW;uniform float uR;out vec4 o;
+export const GOK_FS = ORTAK + `uniform vec2 uE;uniform vec3 uSag,uYuk,uIle,uAy;uniform float uR,uSon;uniform vec3 uZemin;uniform sampler2D uDoku;out vec4 o;
 void main(){vec2 q=gl_FragCoord.xy/uE*2.-1.;vec3 d=normalize(uIle+uSag*q.x+uYuk*q.y);
   float y=d.y;vec3 ust=vec3(.018,.052,.066),ufuk=vec3(.05,.155,.165),alt=vec3(.014,.047,.055);
   vec3 r=y>0.?mix(ufuk,ust,pow(min(1.,y*2.6),.55)):mix(ufuk*.95,alt,smoothstep(0.,.22,-y));
   float c=dot(d,uAy),a=acos(clamp(c,-1.,1.));
-  r+=vec3(.36,.42,.34)*exp(-max(0.,a-uR)*13.)*.42*mix(.4,1.,smoothstep(-.05,.02,y))+vec3(.12,.3,.28)*exp(-a*3.2)*.35;
-  if(a<uR&&y>-.002){vec3 s=normalize(cross(uAy,vec3(0,1,0))),u=cross(s,uAy);vec2 m=vec2(dot(d,s),dot(d,u))/uR;float z=sqrt(max(0.,1.-dot(m,m)));
-    vec2 k=m*mat2(.8,.6,-.6,.8);float l=gur(k*2.6+4.)*.5+gur(k*6.3+9.)*.28+gur(k*15.+2.)*.14+gur(k*34.)*.08;vec3 ayr=mix(vec3(.60,.62,.52),vec3(1.,.97,.86),smoothstep(.28,.62,l))*(.62+.38*z);
-    r=mix(r,ayr,smoothstep(uR,uR-.002,a));}
+  vec3 sade=r;
+  r+=vec3(.40,.45,.38)*exp(-max(0.,a-uR)*17.)*.34*mix(.4,1.,smoothstep(-.05,.02,y))+vec3(.12,.3,.28)*exp(-a*3.2)*.35;
+  vec3 s=normalize(cross(uAy,vec3(0,1,0))),u=cross(s,uAy);vec2 m=vec2(dot(d,s),dot(d,u))/uR;
+  if(c>0.&&dot(m,m)<1.){vec3 ay=texture(uDoku,vec2(m.x*.5+.5,.5-m.y*.5)).rgb;float k=smoothstep(1.,.985,length(m));r=mix(r,sade*.9+ay*ay*vec3(1.02,1.,.95)*1.3,k);}
+  r=mix(r,uZemin,smoothstep(.12,.7,uSon));
   r+=(ka(gl_FragCoord.xy+fract(uT))-.5)/255.;o=vec4(r,1.);}`;
 
 const bas4 = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[j * 4 + i] += a[k * 4 + i] * b[j * 4 + k]; return o; };
 export const olcu = k => k * k * k * (k * (k * 6 - 15) + 10);
 
 /** Bir karenin bütün sayıları. a, b: taşıt sırası; m: dönüşüm 0..1; en, boy: tuvalin piksel ölçüsü. */
-export function kare({ t = 0, a = 0, b = 0, m = 0, kay = 0, en, boy, donus = 0, egim = 0, sag = 0, asagi = 0, yakin = 1 }) {
+export function kare({ t = 0, a = 0, b = 0, m = 0, kay = 0, en, boy, donus = 0, egim = 0, sag = 0, asagi = 0, yakin = 1, son = 0, zemin = [0, 0, 0], nokta = 2 }) {
   const oran = en / boy, dik = yumusak(1.25, .6, oran); asagi += dik * .2;
   const e = olcu(yumusak(.05, .95, m)), A = TASITLAR[a], B = TASITLAR[b];
   const yaw = ara(.62, .86, dik) + Math.sin(t * .13) * .16 + donus, pit = Math.min(1.2, Math.max(.035, ara(.13, .115, dik) + Math.sin(t * .17) * .025 + egim));
   const gen = ara(A.gen, B.gen, e) * ara(1.08, .88, dik), tan = .3, uzak = Math.max(gen / (tan * oran), ara(2.05, 2.1, dik) / tan) * yakin + Math.sin(m * Math.PI) * .9;
   const orta = [0, ara(A.orta, B.orta, e), 0];
   const geri = [Math.sin(yaw) * Math.cos(pit), Math.sin(pit), Math.cos(yaw) * Math.cos(pit)], kam = geri.map((v, i) => orta[i] + v * uzak);
-  const sagY = birim(carp([0, 1, 0], geri)), yuk = carp(geri, sagY), yak = .5, son = 90, f = 1 / tan;
+  const sagY = birim(carp([0, 1, 0], geri)), yuk = carp(geri, sagY), yak = .5, uc = 90, f = 1 / tan;
   // sag, asagi: taşıt kadrajda sağa ve aşağı kayar (soldaki başlığa yer açılır)
-  const P = [f / oran, 0, 0, 0, 0, f, 0, 0, -sag, asagi, -(son + yak) / (son - yak), -1, 0, 0, -2 * son * yak / (son - yak), 0];
+  const P = [f / oran, 0, 0, 0, 0, f, 0, 0, -sag, asagi, -(uc + yak) / (uc - yak), -1, 0, 0, -2 * uc * yak / (uc - yak), 0];
   const V = [sagY[0], yuk[0], geri[0], 0, sagY[1], yuk[1], geri[1], 0, sagY[2], yuk[2], geri[2], 0, ...[sagY, yuk, geri].map(v => -(v[0] * kam[0] + v[1] * kam[1] + v[2] * kam[2])), 1];
   const ayA = -ara(.62, .86, dik) + ara(-.27, 0, dik), ayY = ara(.088, .13, dik);
   const salla = i => [[Math.sin(t * 11) * .004, Math.sin(t * 2.1) * .0015, 0, 0], [Math.sin(t * .9) * .035, Math.sin(t * .7) * .012, Math.sin(t * .55) * .03, 0], [Math.sin(t * .8) * .07, .05 + Math.sin(t * .5) * .012, Math.sin(t * .43) * .07, 0], [Math.sin(t * 9) * .003, 0, Math.sin(t * 3.1) * .004, 0]][i];
   const w = [0, 0, 0, 0]; w[a] += 1 - e; w[b] += e;
   return {
     uG: bas4(P, V), uKam: kam, uT: t, uM: m, uKay: kay, uDon: kay / .24, uW: w, uSa: salla(a), uSb: salla(b), uKa: A.kutu[2], uKb: B.kutu[2],
+    uSon: son, uZemin: zemin, uNokta: nokta,
     uAy: birim([-Math.sin(-ayA) * Math.cos(ayY), Math.sin(ayY), -Math.cos(-ayA) * Math.cos(ayY)]),
     uOl: boy * f / 2, uE: [en, boy], uR: ara(.075, .06, dik), uPar: ara(1, 1.5, dik), uSag: sagY.map(v => v * tan * oran), uYuk: yuk.map(v => v * tan),
     uIle: geri.map((v, i) => -v - sagY[i] * sag * tan * oran + yuk[i] * asagi * tan),
@@ -362,3 +369,15 @@ export function kare({ t = 0, a = 0, b = 0, m = 0, kay = 0, en, boy, donus = 0, 
   };
 }
 export const hiz = (a, b, m) => ara(TASITLAR[a].hiz, TASITLAR[b].hiz, olcu(m));
+
+// Açılışın akışı (saniye): taneciklerden doğuş, taşıttan taşıta üç dönüşüm, sayfaya dönüş.
+const DOGUM = 1.1, ILK = .6, DONUSUM = 1.7, BEKLE = .35;
+export const SON = 1.9, SAYFA = DOGUM + ILK + 3 * DONUSUM + 3 * BEKLE;   // SAYFA: taneciklerin sayfaya döneceği an
+/** t anında hangi taşıttan (a) hangisine (b), dönüşümün neresinde (m). */
+export function an(t) {
+  if (t < DOGUM) return { a: 0, b: 0, m: .5 + t / DOGUM / 2 };   // aynı taşıta dönüşüm: dağınıktan bütüne
+  t -= DOGUM + ILK;
+  if (t < 0) return { a: 0, b: 0, m: 0 };
+  const i = Math.min(2, Math.floor(t / (DONUSUM + BEKLE))), m = (t - i * (DONUSUM + BEKLE)) / DONUSUM;
+  return m >= 1 ? { a: i + 1, b: i + 1, m: 0 } : { a: i, b: i + 1, m };
+}

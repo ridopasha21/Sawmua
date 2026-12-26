@@ -1,41 +1,44 @@
 import { test, expect } from './ortak.js';
 
-test('Yolculuk sahnesi çizilir, tam ekranda taşıt seçilir, Escape ile kapanır', async ({ page }) => {
-  const hata = []; page.on('pageerror', e => hata.push(e.message));
+const ilkGiris = page => page.addInitScript(() => { if (!sessionStorage.getItem('acildi')) { localStorage.removeItem('sawmua-acilis'); sessionStorage.setItem('acildi', '1'); } else localStorage.setItem('sawmua-acilis', '2026-12-22'); });
+
+for (const tema of ['light', 'dark']) test('Günün ilk girişinde sahne oynar, geçilince normal ana sayfaya döner: ' + tema, async ({ page }) => {
+  const hata = []; page.on('pageerror', e => hata.push(e.message)); page.on('console', m => { if (m.type() === 'warning' && /Sahne/.test(m.text())) hata.push(m.text()); });
+  await page.emulateMedia({ colorScheme: tema });
+  await page.setViewportSize({ width: 390, height: 664 });
+  await ilkGiris(page);
   await page.goto('/');
-  const sahne = page.locator('#yolculuk');
-  await expect(sahne).toHaveClass(/canli/, { timeout: 15000 });
+  const sahne = page.locator('.yolculuk');
+  await expect(sahne.locator('canvas')).toBeVisible();
   // Boş tuval birkaç KB'lık düz bir resim olurdu; çizilmiş sahne çok daha büyüktür.
   await expect.poll(async () => (await sahne.locator('canvas').screenshot()).length, { timeout: 10000 }).toBeGreaterThan(40000);
-  await expect(sahne.getByRole('group', { name: 'Taşıt seç' })).toBeHidden();
-  await sahne.getByRole('button', { name: 'Tam ekran aç' }).click();
-  await expect(sahne).toHaveClass(/tam/);
-  await expect(page.locator('#uygulama-araclari')).toHaveJSProperty('inert', true);
-  await sahne.getByRole('button', { name: 'Gemi' }).click();
-  await expect(sahne.getByRole('button', { name: 'Gemi' })).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
-  await expect(sahne).not.toHaveClass(/tam/);
-  await expect(sahne.getByRole('button', { name: 'Tam ekran aç' })).toBeFocused();
-  await expect(page.locator('#uygulama-araclari')).toHaveJSProperty('inert', false);
+  await expect(sahne).toHaveCount(0, { timeout: 20000 });
+  await expect(page.locator('html')).not.toHaveClass(/acilis/);
+  await expect(page.getByRole('heading', { name: 'Gümrük Asistanı' })).toBeVisible();
+  expect(await page.evaluate(() => [scrollY, document.documentElement.scrollWidth <= innerWidth])).toEqual([0, true]);
+  await page.reload();   // aynı gün ikinci giriş
+  await page.waitForTimeout(600);
+  await expect(sahne).toHaveCount(0);
+  await page.getByRole('link', { name: 'Mevzuat', exact: false }).first().click();
+  await expect(page).toHaveURL(/mevzuat/);
   expect(hata).toEqual([]);
 });
 
-test('Hareketi azalt açıkken yolculuk sahnesi yüklenmez, durağan resim kalır', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  const istek = []; page.on('request', r => istek.push(r.url()));
-  await page.goto('/', { waitUntil: 'load' });
-  await page.waitForTimeout(800);
-  await expect(page.locator('#yolculuk canvas')).toHaveCount(0);
-  await expect(page.locator('#yolculuk > img')).toBeVisible();
-  await expect(page.locator('#yolculuk .yol-tus')).toBeHidden();
-  expect(istek.some(u => u.includes('yolculuk.js'))).toBeFalsy();
+test('Başlıktaki düğme sahneyi yeniden oynatır, Geç düğmesi kapatır', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Açılış animasyonunu oynat' }).click();
+  await page.getByRole('button', { name: 'Açılış animasyonunu geç' }).click();
+  await expect(page.locator('.yolculuk')).toHaveCount(0, { timeout: 20000 });
 });
 
-test('Telefonda çalışma yerlerinin altı kartı da ilk ekranda kalır', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 664 });
-  await page.goto('/');
-  await expect(page.locator('.hero + .arac-cevrimdisi')).toBeVisible();   // sonradan eklenen kutu da yer kaplar
-  const son = await page.locator('.mua-grup > summary').boundingBox(), alt = await page.locator('.mobile-nav').boundingBox();
-  expect(son.y + son.height).toBeLessThanOrEqual(alt.y);
-  expect(await page.locator('#workspace').evaluate(el => el.scrollWidth <= el.clientWidth)).toBeTruthy();
+test('Hareketi azalt açıkken açılış sahnesi yüklenmez', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await ilkGiris(page);
+  const istek = []; page.on('request', r => istek.push(r.url()));
+  await page.goto('/', { waitUntil: 'load' });
+  await page.waitForTimeout(600);
+  await expect(page.locator('.yolculuk')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Açılış animasyonunu oynat' })).toBeHidden();
+  expect(istek.some(u => u.includes('yolculuk.js'))).toBeFalsy();
 });

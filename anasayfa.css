@@ -1,21 +1,14 @@
 /* Ana sayfa */
 .home-section{display:grid;gap:14px;margin-block:16px}.home-section .tool-card{min-height:0}
-/* Başlıktaki yolculuk sahnesi (anasayfa-yolculuk.js). Betik çalışmazsa durağan resim kalır. */
-.yolculuk{position:relative;overflow:hidden;height:clamp(168px,22vw,260px);margin-bottom:20px;border-radius:20px;background:#0b1c20;color:var(--konsol-fg);box-shadow:0 3px 0 #061012,0 26px 40px -30px #0a1c20cc}
-.yolculuk>:is(img,canvas){position:absolute;inset:0;width:100%;height:100%;display:block}
-.yolculuk>img{object-fit:cover;object-position:right}
-.yolculuk>canvas{opacity:0;transition:opacity .8s;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.yolculuk.canli>canvas{opacity:1}
-.yolculuk h1{position:absolute;left:18px;bottom:16px;max-width:calc(100% - 136px);text-shadow:0 1px 2px #04090b,0 0 14px #04090b,0 0 26px #04090b;pointer-events:none}
-.yol-tus{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
-.yolculuk button{min-height:44px;color:var(--konsol-fg);background:#0a1a1eb0;border-color:#ffffff33;box-shadow:none}
-.yol-tus button{width:44px;padding:0;border-radius:50%}.yol-tus svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.yolculuk:not(.durgun) .y-oyna,.yolculuk.durgun .y-dur,.yolculuk:not(.tam) .y-kapat,.yolculuk.tam .y-ac{display:none}
-.yolculuk.tam{position:fixed;inset:0;z-index:20;height:auto;margin:0;border-radius:0}.yolculuk.tam>canvas{touch-action:none}.yolculuk.tam>img{display:none}
-.yolculuk.tam h1{top:calc(20px + env(safe-area-inset-top));bottom:auto}
-.yolculuk.tam .yol-tus{top:calc(12px + env(safe-area-inset-top));right:12px;bottom:auto}
-.yol-secim{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(430px,calc(100% - 28px))}
-.yol-secim [aria-pressed=true]{background:var(--pirinc);border-color:var(--pirinc);color:#1b2422}
-.yol-acik{overflow:hidden}
+/* Açılış sahnesi (anasayfa-yolculuk.js). html.acilis: sahne yüklenene dek gece zemini; betik gelmezse 4 saniyede kendiliğinden açılır. */
+html.acilis body::before{content:"";position:fixed;inset:0;z-index:30;background:#0c2226;animation:acilis-birak .4s 4s forwards}
+@keyframes acilis-birak{to{opacity:0;visibility:hidden}}
+html.acilis-canli{overflow:hidden}
+.yolculuk{position:fixed;inset:0;z-index:31;transition:opacity .45s;-webkit-tap-highlight-color:transparent}.yolculuk:is(.donuyor,.bitti){pointer-events:none}.yolculuk.bitti{opacity:0}
+.yolculuk canvas{display:block;width:100%;height:100%;touch-action:none}
+.yolculuk button{position:absolute;right:16px;bottom:calc(22px + env(safe-area-inset-bottom));min-width:76px;min-height:44px;border-radius:22px;color:#eaf3f1;background:#0a1a1eb0;border-color:#ffffff40}
+.hero:has(.acilis-oynat){grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.acilis-oynat{width:44px;min-height:44px;padding:0;background:none;border-color:transparent;color:var(--gold)}.acilis-oynat svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 
 /* Ana sayfa girişi: hesap konsolu */
 .masa-giris{position:relative;overflow:hidden;display:grid;gap:18px;padding:clamp(20px,3vw,34px);margin-bottom:22px;border-radius:20px;background:var(--konsol);color:var(--konsol-fg);box-shadow:inset 0 1px 0 #ffffff38,0 3px 0 #061012,0 34px 50px -30px #0a1c20cc}

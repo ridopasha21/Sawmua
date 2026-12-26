@@ -51,8 +51,10 @@ durdur.hidden = false;
 if (oynuyor) goster(1);
 new IntersectionObserver(([g]) => { if (g.isIntersecting && !gorunur && oynuyor) bastan(); gorunur = g.isIntersecting; kur(); }, { threshold: .3 }).observe(kok);
 
-// Başlıktaki yolculuk sahnesi: sayfa açılıp boş kalınca yüklenir. Hareketi azalt açıksa ya da veri tasarrufu varsa durağan resim kalır.
-if (!azHareket.matches && !navigator.connection?.saveData) {
-  const yukle = () => setTimeout(() => import('./anasayfa-yolculuk.js').catch(() => {}), 150);
-  document.readyState === 'complete' ? yukle() : addEventListener('load', yukle, { once: true });
-}
+// Açılış sahnesi: günün ilk girişinde (html.acilis, index.html başındaki betik) ve başlıktaki düğmeyle oynar.
+const sahneAc = () => import('./anasayfa-yolculuk.js').then(m => m.oynat()).catch(() => document.documentElement.classList.remove('acilis'));
+// Sayfa geç yüklendiyse sahne araya girmez.
+if (document.documentElement.classList.contains('acilis')) performance.now() < 3500 ? sahneAc() : document.documentElement.classList.remove('acilis');
+const oynatTusu = document.querySelector('.acilis-oynat');
+oynatTusu.hidden = azHareket.matches || !globalThis.WebGL2RenderingContext;
+oynatTusu.addEventListener('click', sahneAc);
