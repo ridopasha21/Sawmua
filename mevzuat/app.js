@@ -2,7 +2,7 @@ import { BELGELER, DEGISIKLIKLER } from '../data/mevzuat.js';
 import { REHBERLER } from '../data/rehberler.js';
 import { ara, eskimis } from '../modules/mevzuat-search.js';
 import { TUR_SIRASI, bolumler, enIyiMadde, kutuphane, resmiAdres, sade, turAdi, vurgula } from '../modules/mevzuat-kutuphane.js';
-import { GECMISI_OLAN, guncelMi, metinBul, oncekiGun } from '../modules/mevzuat-gecmis.js';
+import { GECMISI_OLAN, guncelMi, oncekiGun, tarihSonucu } from '../modules/mevzuat-gecmis.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -314,28 +314,29 @@ async function belgeAc(id, madde, gun) {
 
 /** Maddenin eski hâli: işlem tarihi yazılınca o gün yürürlükte olan metin, dönemi ve Resmî Gazete kaynağıyla. */
 function eskiHali(b, x, G, gun) {
-  const L = G.maddeler[x.n], d = el('details', '', 'mvz-bag mvz-eski'), id = 'eski-' + x.n;
+  const L = G.maddeler[x.n], d = el('details', '', 'mvz-bag mvz-eski'), id = 'eski-' + x.n, guncel = guncelMi(L, x.t);
   d.append(el('summary', `Eski hâli · ${L.length - 1} kez değişti`));
   const kur = () => {
     const satir = el('div', '', 'mvz-eski-tarih'), et = el('label', 'İşlem tarihi'), g = Object.assign(el('input'), { type: 'date', id, min: L[0].bas, max: today });
     et.htmlFor = id; satir.append(et, g);
     const donem = el('div', '', 'mvz-cipler'), sonuc = el('div', '', 'mvz-eski-metin'); donem.setAttribute('role', 'group'); donem.setAttribute('aria-label', 'Yürürlük dönemleri'); sonuc.setAttribute('aria-live', 'polite');
-    L.forEach((s, i) => { const c = el('button', tr(s.bas) + (L[i + 1] ? ' – ' + tr(oncekiGun(L[i + 1].bas)) : ' – bugün'), 'mvz-cip'); c.type = 'button'; c.onclick = () => { g.value = s.bas; goster(true); }; donem.append(c); });
+    L.forEach((s, i) => { const c = el('button', tr(s.bas) + (L[i + 1] ? ' – ' + tr(oncekiGun(L[i + 1].bas)) : guncel ? ' – bugün' : ' sonrası: doğrulanmadı'), 'mvz-cip'); c.type = 'button'; c.onclick = () => { g.value = s.bas; goster(true); }; donem.append(c); });
     const goster = yaz => {
-      const s = metinBul(L, g.value); sonuc.replaceChildren();
-      [...donem.children].forEach((c, i) => c.setAttribute('aria-pressed', String(i === s?.sira)));
-      if (yaz) history.replaceState(history.state, '', adres(b, x.n) + (s ? '&t=' + g.value : ''));
-      if (!g.value) { sonuc.append(el('p', 'İşlem tarihini yaz ya da bir dönem seç.', 'muted')); return; }
-      if (!s) { sonuc.append(el('p', `Bu Kanun ${tr(L[0].bas)} tarihinde yürürlüğe girdi. Daha eski tarihin metni burada yok.`, 'warning')); return; }
-      sonuc.append(el('p', s.t === null ? 'Bu dönemde madde yürürlükte değildi.' : s.son ? 'Bu tarihte bugünkü metin yürürlükteydi.' : `${tr(s.bas)} ile ${tr(s.bit)} arasında yürürlükte olan metin:`, 'mvz-eski-donem'));
-      if (s.t !== null && !s.son) { const k = el('blockquote'); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
+      const s = tarihSonucu(L, g.value, { bugun: today, guncel }); sonuc.replaceChildren();
+      [...donem.children].forEach((c, i) => c.setAttribute('aria-pressed', String(i === s.sira)));
+      if (yaz) history.replaceState(history.state, '', adres(b, x.n) + (s.sira >= 0 ? '&t=' + g.value : ''));
+      if (s.kod === 'bos') { sonuc.append(el('p', 'İşlem tarihini yaz ya da bir dönem seç.', 'muted')); return; }
+      if (s.kod === 'gelecek') { sonuc.append(el('p', 'Bu tarih henüz gelmedi. Bugün ya da daha eski bir tarih yaz.', 'warning')); return; }
+      if (s.kod === 'once') { sonuc.append(el('p', `Bu Kanun ${tr(L[0].bas)} tarihinde yürürlüğe girdi. Daha eski tarihin metni burada yok.`, 'warning')); return; }
+      if (s.kod === 'dogrulanmadi') { sonuc.append(el('p', `Doğrulanmadı: Madde ${tr(s.bas)} gününden sonra yeniden değişti, bu değişiklik buraya henüz işlenmedi. Bu tarihte hangi metnin yürürlükte olduğu için resmî metne bak.`, 'warning')); return; }
+      sonuc.append(el('p', s.kod === 'yok' ? 'Bu dönemde madde yürürlükte değildi.' : s.kod === 'bugunku' ? 'Bu tarihte bugünkü metin yürürlükteydi.' : `${tr(s.bas)} ile ${tr(s.bit)} arasında yürürlükte olan metin:`, 'mvz-eski-donem'));
+      if (s.kod === 'eski') { const k = el('blockquote'); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
       const k = el('p', s.ozet + ' Kaynak: ', 'muted');
       s.kaynak.forEach(([ad, md], i) => { const r = G.kaynaklar[ad]; k.append(i ? ', ' : '', link(r.ad + (md && ad !== '4458' ? ' m.' + md : ''), r.url), ` (RG ${tr(r.rg)}/${r.sayi})`); });
       sonuc.append(k);
     };
     g.oninput = () => goster(true);
     d.append(satir, donem, sonuc);
-    if (!guncelMi(L, x.t)) d.append(el('p', 'Doğrulanmadı: Bu madde yakında değişti, son değişiklik buraya henüz işlenmedi. Son dönem için resmî metne bak.', 'warning'));
     d.append(el('p', 'Yalnız o gün yürürlükte olan metin gösterilir. Geçiş hükümleri ve lehe uygulama ayrıca değerlendirilir.', 'muted'));
     if (gun) g.value = gun;
     goster(false);

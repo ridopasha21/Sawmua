@@ -16,6 +16,17 @@ export function metinBul(surumler, gun) {
   return { ...surumler[n], sira: n, son: n === surumler.length - 1, bit: surumler[n + 1] ? oncekiGun(surumler[n + 1].bas) : null };
 }
 
+/**
+ * Ekranda söylenecek sonuç. kod: bos | gelecek | once | dogrulanmadi | yok | bugunku | eski.
+ * Son kayıt güncel metinle ayrışıyorsa (guncel: false) son dönem için kesin yürürlük söylenmez.
+ */
+export function tarihSonucu(surumler, gun, { bugun, guncel }) {
+  if (!gunGecerli(gun)) return { kod: 'bos' };
+  if (gun > bugun) return { kod: 'gelecek' };
+  const s = metinBul(surumler, gun); if (!s) return { kod: 'once' };
+  return { ...s, kod: s.son && !guncel ? 'dogrulanmadi' : s.t === null ? 'yok' : s.son ? 'bugunku' : 'eski' };
+}
+
 const yalin = t => (t ?? '').replace(/\((?:Değişik|Ek|Mülga|İptal|Yeniden|Bu fıkra)[^)]*\)|\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
 /** Son kayıt kitaplıktaki güncel metinle aynı mı? Değilse madde sonradan değişmiştir, geçmişi eksiktir. */
 export const guncelMi = (surumler, metin) => yalin(surumler.at(-1).t) === yalin(metin);

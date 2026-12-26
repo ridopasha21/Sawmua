@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { GECMISI_OLAN, guncelMi, gunGecerli, metinBul } from '../modules/mevzuat-gecmis.js';
+import { GECMISI_OLAN, guncelMi, gunGecerli, metinBul, tarihSonucu } from '../modules/mevzuat-gecmis.js';
 
 const kok = new URL('../data/mevzuat-gecmis/', import.meta.url);
 const oku = b => JSON.parse(readFileSync(new URL(b + '.json', kok), 'utf8'));
@@ -42,4 +42,13 @@ test('kitaplıktaki metin sonradan değişirse geçmişin eksik kaldığı anla�
   const L = [{ t: 'eski' }, { t: '1. Süre on gündür.' }];
   assert.equal(guncelMi(L, '(Değişik: 1/1/2020-1/1 md.)\n1. Süre on gündür.[12]'), true);
   assert.equal(guncelMi(L, '1. Süre onbeş gündür.'), false);
+});
+
+test('gelecek tarih bugünkü metne bağlanmaz; doğrulanmamış son döneme kesin yürürlük yazılmaz', () => {
+  const kod = (gun, guncel = true) => tarihSonucu(GK['234'], gun, { bugun: '2026-12-26', guncel }).kod;
+  assert.equal(kod('2026-12-26'), 'bugunku'); assert.equal(kod('2026-12-27'), 'gelecek');
+  assert.equal(kod('2026-12-26', false), 'dogrulanmadi'); assert.equal(kod('2019-11-07', false), 'dogrulanmadi');
+  assert.equal(kod('2019-11-06', false), 'eski');   // işlenmiş dönemler etkilenmez
+  assert.equal(kod('2000-02-04'), 'once'); assert.equal(kod(''), 'bos');
+  assert.equal(tarihSonucu(GK['244'], '2010-06-01', { bugun: '2026-12-26', guncel: true }).kod, 'yok');
 });

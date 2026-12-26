@@ -22,3 +22,21 @@ test('Maddenin eski hâli: işlem tarihine göre metin, kaynağı ve paylaşıla
   await expect(page.locator('[id="m-235"] .mvz-eski')).toHaveCount(0);
   expect(hatalar).toEqual([]);
 });
+
+test('Eski hâli: adresteki gelecek tarih reddedilir; işlenmemiş değişiklikte son dönem “Doğrulanmadı” kalır', async ({ page }) => {
+  await page.goto('/mevzuat/#belge=1.5.4458&m=234&t=2099-01-01');
+  const kutu = page.locator('[id="m-234"] .mvz-eski');
+  await expect(kutu).toContainText('Bu tarih henüz gelmedi.');
+  await expect(kutu).not.toContainText('bugünkü metin yürürlükteydi');
+
+  await page.route('**/data/mevzuat/metin/1.5.4458.json', async r => {
+    const y = await r.fetch(), m = await y.json(); m.find(x => x.n === '234').t += '\n7. Yeni fıkra.';
+    await r.fulfill({ response: y, json: m });
+  });
+  await page.goto('/mevzuat/?yeni#belge=1.5.4458&m=234&t=2020-01-01');
+  await expect(kutu.locator('.mvz-eski-metin')).toContainText('Doğrulanmadı');
+  await expect(kutu).not.toContainText('bugünkü metin yürürlükteydi');
+  await expect(kutu).not.toContainText('– bugün');
+  await kutu.getByLabel('İşlem tarihi').fill('2012-05-10');
+  await expect(kutu.locator('blockquote')).toContainText('yüzde onbeş nisbetinde');
+});
