@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Ana sayfada yalnız arama
+
+- “Ne yapmak istiyorsun?” bölümü kalktı; başlangıç yeri en üstteki arama alanı. O bölümdeki sekiz iş (“yurt dışından sipariş verdim”, “muayene yapıyorum” gibi) aramada bulunur. Bütün bölümler yerinde.
+
 ## 26.12.2026: Ana sayfa herkese sesleniyor, site geneline arama
 
 - Ana sayfanın en üstünde “Ne arıyorsun?” alanı, diğer sayfaların üstünde “Ara” düğmesi var. “tev” TEV hesabının kendisini, “telefon getirmek” ilgili soruyu, GTİP numarası Araştırma’yı, kanun numarası mevzuatı açar. Bulunamayan sözde sonuç uydurulmaz.
@@ -11,6 +15,12 @@
 
 - Bölüm geçişi ve açılış sahnesinin tarayıcı testleri, test makinesi yavaşladığında ara sıra düşüyordu: site yavaş cihazda sahneyi atlıyor ya da erken bitiriyor. Testler artık sahne hazırlanırken sayfanın saatini durduruyor; açılış testi, sahnenin dokunulduğu için kapandığını da denetliyor.
 - Site değişmedi.
+
+## 26.12.2026: Petrol muafiyetinde vergi farkı tutarı
+
+- Petrol muafiyeti bölümüne CIF kıymet yazılınca petrol araması, petrol üretimi ve muafiyetsiz ithalatın GV, İGV, ÖTV ve KDV'si, ara toplamı ve bu kalemlerdeki farkı yan yana çıkıyor. Yalnız aynı 26 GTİP'te görünüyor.
+- “Doğrulanmadı” olan vergi toplama katılmıyor, ayrıca yazılıyor. Kaydı olmayan oran sıfır sayılmıyor; yazılana kadar ara toplam “Eksik”. 8705.20'de taşıtın kayıt ve tescile tabi olup olmadığı soruluyor: tabiyse ÖTV %4 ((II) sayılı liste, 87.05), değilse ÖTV yok. Elle yazılan oranla çıkan sonuç “varsayım” diye işaretli.
+- Alınmayan GV ve İGV, KDV matrahına girmiyor (3065 sayılı Kanun m.21/b). Öteki bölümlerin oranı ve hesabı değişmedi.
 
 ## 26.12.2026: Ocak 2026 oranları ve birinci sütunun dipnotları
 
