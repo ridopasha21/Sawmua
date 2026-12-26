@@ -17,6 +17,7 @@ for (const [ad, viewport, colorScheme] of [['telefon', { width: 390, height: 844
     await expect(page.getByLabel('GV tutarı (TL)', { exact: true })).toHaveValue('8.300,00');
     await expect(page.getByLabel('Tarım payı tutarı (TL)')).toHaveValue('');
     if (CEKIM) await page.screenshot({ path: `${CEKIM}/${ad}-eksik.png`, fullPage: true });
+    await alan(page, 'tpSart').selectOption({ label: 'Şartı karşılamıyor' });
     for (const [n, v] of Object.entries({ tpKg: '1000', tpKur: '50', tpYag: '0', tpProtein: '0', tpNisasta: '0', tpSeker: '10' })) await alan(page, n).fill(v);
     await expect(page.getByLabel('Tarım payı tutarı (TL)')).toHaveValue('5.150,00');   // 10,3 € × 10 × 50
     await expect(page.locator('#tarim-not')).toContainText('bileşim kodu 7001');
@@ -25,7 +26,7 @@ for (const [ad, viewport, colorScheme] of [['telefon', { width: 390, height: 844
     expect(await tasma(page)).toBeLessThanOrEqual(0); expect(hatalar).toEqual([]);
     // Kod değişince ağırlık ve bileşim silinir, kur kalır. Makarnada pay sabit: bileşim sorulmaz. Tarım ürünü olmayan kodda alan görünmez.
     await alan(page, 'gtip').fill('1902.19.10.00.19'); await alan(page, 'tpKg').fill('1000');
-    await expect(alan(page, 'tpYag')).toBeHidden(); await expect(page.getByLabel('Tarım payı tutarı (TL)')).toHaveValue('5.335,00');
+    await expect(alan(page, 'tpYag')).toBeHidden(); await expect(alan(page, 'tpSart')).toBeHidden(); await expect(page.getByLabel('Tarım payı tutarı (TL)')).toHaveValue('5.335,00');
     await alan(page, 'gtip').fill('8516.32.00.00.11'); await expect(page.locator('#tarim-alan')).toBeHidden();
   });
 

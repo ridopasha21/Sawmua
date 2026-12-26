@@ -11,7 +11,7 @@ import { ucuncuListeMetni } from '../modules/ucuncu-liste.js';
 import { validDate } from '../hesaplama.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { TARIM_EKSIK, GECEN_YIL, gecenYilKaydi, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
-import { payMetni } from '../modules/tarim-payi.js';
+import { payMetni, tarimPayiSarti } from '../modules/tarim-payi.js';
 import { katmanlar, kuleCiz, pay, RENK } from './kule.js';
 
 const $ = id => document.getElementById(id);
@@ -139,8 +139,8 @@ async function altKodlar(ham, zorla = false) {
 }
 
 // ---------- Form ↔ girdi ----------
-const TARIM_BILESIM = ['tpYag', 'tpProtein', 'tpNisasta', 'tpSeker', 'tpKod'], TARIM_ALANLARI = ['tpKg', 'tpKur', ...TARIM_BILESIM];
-const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger', ...TARIM_ALANLARI];
+const TARIM_BILESIM = ['tpSart', 'tpYag', 'tpProtein', 'tpNisasta', 'tpSeker', 'tpKod'], TARIM_ALANLARI = ['tpKg', 'tpKur', ...TARIM_BILESIM];
+const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger', ...TARIM_ALANLARI.filter(x => x !== 'tpSart')];
 function formaYaz() {
   for (const n of METIN) if (f[n].value !== girdi[n]) f[n].value = girdi[n];
   for (const n of ['esas', 'giris']) f[n].value = girdi[n];
@@ -154,7 +154,7 @@ form.addEventListener('input', e => {
   if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false, gecenYil: false, tpKg: '', ...Object.fromEntries(TARIM_BILESIM.map(k => [k, ''])) }); // Başka kodun oranı yeni koda taşınmaz.
   if (n === 'tarih' && e.target.value !== girdi.tarih) { girdi.secim = {}; girdi.gecenYil = false; girdi.tarihElle = Boolean(e.target.value); }
   if (n === 'mense' && e.target.value !== girdi.mense) delete girdi.secim.gv; // Rejim seçimi ülkeye bağlıdır.
-  if (METIN.includes(n)) girdi[n] = e.target.value;
+  if (METIN.includes(n) || n === 'tpSart') girdi[n] = e.target.value;
   else if (n === 'esas' || n === 'giris') girdi[n] = f[n].value;
   else if (n === 'masrafYok') girdi.masrafYok = e.target.checked;
   else if (n === 'ayar') { girdi.kulce.milyem = AYAR_MILYEM[e.target.value] ?? girdi.kulce.milyem; f.kulceMilyem.value = girdi.kulce.milyem; }
@@ -284,8 +284,15 @@ function ciz() {
   const tp = s.tarim, pay = tp?.pay, tpAcik = Boolean(pay && !pay.sifir && !['elle', 'secim'].includes(s.satirlar.find(x => x.key === 'emy')?.kaynak));
   $('tarim-alan').hidden = !tpAcik;
   if (tpAcik) {
-    const kiloVar = ['kg', 'gram'].includes(girdi.birim), eurKur = girdi.doviz === 'EUR' && girdi.kur;
-    f.tpKg.placeholder = kiloVar ? 'miktardan' : ''; f.tpKur.placeholder = eurKur ? 'kıymetin kuru' : '';
+    const eurKur = girdi.doviz === 'EUR' && girdi.kur;
+    f.tpKur.placeholder = eurKur ? 'kıymetin kuru' : '';
+    const sart = tarimPayiSarti(tp), anahtar = JSON.stringify(sart);
+    $('tarim-sart').hidden = !sart;
+    if (f.tpSart.dataset.anahtar !== anahtar) {
+      f.tpSart.dataset.anahtar = anahtar;
+      f.tpSart.replaceChildren(new Option('Seç', ''), ...(sart?.secenekler ?? []).map(x => new Option(x.ad, x.deger)));
+    }
+    f.tpSart.value = sart?.secenekler.some(x => x.deger === girdi.tpSart) ? girdi.tpSart : '';
     for (const x of document.querySelectorAll('[data-tarim="bilesim"]')) x.hidden = !pay.tablo;
     $('tarim-not').textContent = 'Tarım payı ' + payMetni(pay) + (tp.kod ? ' · bileşim kodu ' + tp.kod : '') + '.' + (pay.tablo ? ' Oranlar ağırlıkça %; tahlil raporundan. Kod biliniyorsa oran gerekmez.' : '');
   }

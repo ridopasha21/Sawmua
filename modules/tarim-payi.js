@@ -30,6 +30,18 @@ const DIPNOT = {
   28: [{ ulkeler: ['Katar'], gv: '0', pay: '0' }],
 };
 const KOSULLU = { 3: null, 4: null, 5: null, 6: 'Güney Kore' };
+// Şarta bağlı muafiyet (dipnot 3–6): şart karşılanırsa tarım payı alınmaz. Şart eşyadan ya da belgeden anlaşılır, sorulmadan sonuç verilmez.
+const SART = {
+  3: 'tıbbi mama ya da enteral beslenme ürünü; Sağlık Bakanlığı kontrol belgesi var',
+  4: '19.05 ürünlerinin imalinde kullanılacak (nihai kullanım)',
+  5: '1901.10 bebek maması imalinde kullanılacak (nihai kullanım)',
+  6: 'Güney Kore menşeli nudıl',
+};
+/** Kodda sorulacak muafiyet şartları: { soru, secenekler: [{ deger, ad }] }; şart yoksa ya da pay zaten alınmıyorsa null. */
+export function tarimPayiSarti(tp) {
+  const nolar = tp && !tp.pay?.sifir ? tp.notlar.filter(n => n.kosullu).map(n => n.no) : [];
+  return nolar.length ? { nolar, secenekler: [{ deger: 'yok:' + nolar.join('.'), ad: 'Şartı karşılamıyor' }, ...nolar.map(n => ({ deger: n, ad: 'Dipnot (' + n + '): ' + SART[n] }))] } : null;
+}
 const ISARET = { i: ['DÜ', '0.5'], ii: ['AB', '0.8'], iii: ['DÜ', '0.8'] };
 
 /** Payın metni: “10,67 €/100 kg net”, “bileşime göre (T1)”, “bileşime göre (T1 × 0,5)”. */

@@ -12,7 +12,7 @@ import { trtBandrolSatirlari, trtOlasi, RESMI } from './vergi-onlem.js';
 import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from './gumruk-tablosu.js';
 import { maktuTabani, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
 import { GRUP_ADLARI, dtoMetni, gtsDisiMetni, menseIgv, menseOrani, rejimAdi, rejimMetni, ulkeBul } from './mense.js';
-import { bilesimKodu, payMetni, tarimPayi, tarimPayiTutari } from './tarim-payi.js';
+import { bilesimKodu, payMetni, tarimPayi, tarimPayiSarti, tarimPayiTutari } from './tarim-payi.js';
 import { kapsamUyarisi } from './veri-kapsami.js';
 import { donemBul, donemKodlari, kodGecerli } from './donem.js';
 import { decimal, divideBy, fixed, mul } from './decimal.js';
@@ -37,7 +37,7 @@ export const para = (v, ad) => { try { return cents(String(v ?? '').replace(/\s/
 export const bosGirdi = tarih => ({ ad: '', gtip: '', tarih, mense: '', miktar: '1', birim: 'adet', esas: 'CIF', giris: 'toplam', kiymet: '', doviz: 'TL', kur: '',
   navlun: '', sigorta: '', masrafYok: false, ek: '', diger: '', elle: {}, secim: {}, ozelSecim: '', paketAdet: '20', kartonPaket: '10', psf: '', psfTuru: 'toplam',
   hacim: '', derece: '', vergiMiktar: '', kulce: { gram: '', milyem: '', fiyat: '' }, kdvDusumsuz: false, ikiKat: false,
-  tpKg: '', tpKur: '', tpKod: '', tpYag: '', tpProtein: '', tpNisasta: '', tpSeker: '' });
+  tpKg: '', tpKur: '', tpSart: '', tpKod: '', tpYag: '', tpProtein: '', tpNisasta: '', tpSeker: '' });
 
 const IGV_ELLE = 'Bu tarih için İGV otomatik verilmiyor: kararın geçiş maddesine (geçici m.1) göre hangi oranın uygulanacağı kesin değil. İGV’yi elle doğrula.';
 const BELGE = 'İndirimli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (rejimine göre A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi ya da o anlaşmanın kendi menşe belgesi). Belge yoksa menşeyi “Diğer Ülkeler” bırak. A.TR ile gelen ama AB veya Türk menşeli olmayan eşyada İGV Diğer Ülkeler oranıyla alınır (3351 m.2/2).';
@@ -164,14 +164,16 @@ function vergiMiktari(g, birim) {
   return dolu(g.vergiMiktar) ? decimal(olcu(g.vergiMiktar), 'Vergiye esas ' + birim, { positive: true }) : null;
 }
 
-const KG = { kg: [1n, 1n], gram: [1n, 1000n] };
 /** Tarım payını hesaplar: net kilo, avro kuru ve gerekiyorsa bileşim kodu yoksa neyin eksik olduğunu yazar. */
 function tarimPayiYaz(g, tarih, tarim, vergiler, bilgi, bekleyen) {
   const { pay } = tarim, dayanak = tarim.karar + ', ' + tarim.liste + ' · satır ' + tarim.satir + (pay?.tablo ? ' · Tablo 1 ve Tablo 2' : '');
   bilgi.emy = { kaynak: g.mense ? 'mense' : 'oto', metin: payMetni(pay), dayanak, url: tarim.url };
+  const sart = tarimPayiSarti(tarim), secilen = sart?.secenekler.find(x => x.deger === g.tpSart);
+  if (secilen && sart.nolar.includes(secilen.deger)) { vergiler.emy = { amount: '0' }; bilgi.emy.metin = secilen.ad + ': tarım payı alınmaz'; return; }
   if (!pay) { bekleyen.emy = g.mense + ' tabloda gümrük vergisi sütununda var, tarım payı sütununda yok. Payı anlaşmadan doğrulayıp tutarını yaz; alınmıyorsa 0 gir.'; return; }
   if (pay.sifir) { vergiler.emy = { amount: '0' }; bilgi.emy.kaynak = g.mense ? 'mense' : 'yok'; return; }
-  const kg = dolu(g.tpKg) ? olcu(g.tpKg) : KG[g.birim] && dolu(g.miktar) ? sade(fixed(mul(decimal(olcu(g.miktar), 'Miktar'), KG[g.birim]), 6)) : '';
+  // Listedeki tutar net ağırlık içindir; genel miktar brüt olabilir, net sayılmaz.
+  const kg = dolu(g.tpKg) ? olcu(g.tpKg) : '';
   const kur = dolu(g.tpKur) ? olcu(g.tpKur) : g.doviz === 'EUR' && dolu(g.kur) ? olcu(g.kur) : '';
   if (pay.tablo) {
     const oranlar = { sutYagi: g.tpYag, sutProteini: g.tpProtein, nisasta: g.tpNisasta, seker: g.tpSeker }, yazilan = Object.values(oranlar).filter(dolu).length;
@@ -181,6 +183,7 @@ function tarimPayiYaz(g, tarih, tarim, vergiler, bilgi, bekleyen) {
       if (!tarim.kod) throw new Error('Bu bileşimin Tablo 1’de kod numarası yok; oranları kontrol et.');
     } else tarim.eksik.push('bileşim (dört oranın hepsi; olmayan için 0) ya da kod numarası');
   }
+  if (sart && !secilen) tarim.eksik.push('muafiyet şartı (dipnot ' + sart.nolar.join(', ') + ')');
   if (!kg) tarim.eksik.push('net ağırlık (kg)');
   if (!kur) tarim.eksik.push('avro kuru');
   if (tarim.eksik.length) { bekleyen.emy = 'Tarım payı ' + payMetni(pay) + '. Hesap için gir: ' + tarim.eksik.join(', ') + '.'; return; }

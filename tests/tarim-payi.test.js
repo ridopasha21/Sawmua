@@ -14,7 +14,7 @@ const T = '2026-12-01', oku = ad => JSON.parse(readFileSync(new URL('../data/gum
 const gv = gunlukUlkeVerisi(oku('ulkeler.json'), 'GV', T), igv = gunlukUlkeVerisi(oku('igv-ulkeler.json'), 'İGV', T);
 const CIKOLATA = '180632100000', MAKARNA = '190219100019', BISKUVI = '190531910000', SEKERLI = '170490300000', PASTIL = '170490550000';
 const oku2 = (d, u) => { const p = tarimPayi(d, T, u ? ulkeBul(u) : null); return [p.gv, payMetni(p.pay)]; };
-const hesap = g => kalemHesapla({ ...bosGirdi(T), kiymet: '100000', miktar: '1000', birim: 'kg', tpKur: '50', ...g }, { mense: { gv, igv } });
+const hesap = g => kalemHesapla({ ...bosGirdi(T), kiymet: '100000', miktar: '1200', birim: 'kg', tpKg: '1000', tpSart: 'yok:3', tpKur: '50', ...g }, { mense: { gv, igv } });
 const tutar = (s, key) => { const t = s.satirlar.find(x => x.key === key).tutar; return t === null ? null : Number(t) / 100; };
 
 test('dipnot metinleri değişmedi (ülke kuralları modules/tarim-payi.js içinde bu metinlere göre yazıldı)', () =>
@@ -89,7 +89,7 @@ test('Vergi Masası: tarım payı KDV matrahına girer', () => {
 });
 
 test('Vergi Masası: bilgi eksikken pay sıfır sayılmaz, toplam verilmez; elle yazılan ezilmez', () => {
-  for (const g of [{ gtip: MAKARNA, tpKur: '' }, { gtip: MAKARNA, birim: 'adet' }, { gtip: CIKOLATA }, { gtip: CIKOLATA, tpSeker: '10' }, { gtip: CIKOLATA, tpKod: '1' }, { gtip: BISKUVI, mense: 'Bosna-Hersek', tpKod: '7001' }]) {
+  for (const g of [{ gtip: MAKARNA, tpKur: '' }, { gtip: MAKARNA, tpKg: '' }, { gtip: CIKOLATA, tpKod: '7001', tpSart: '' }, { gtip: CIKOLATA }, { gtip: CIKOLATA, tpSeker: '10' }, { gtip: CIKOLATA, tpKod: '1' }, { gtip: BISKUVI, mense: 'Bosna-Hersek', tpKod: '7001' }]) {
     const s = hesap(g), ad = JSON.stringify(g);
     assert.deepEqual([tutar(s, 'emy'), tutar(s, 'kdv'), s.toplam, s.tamam], [null, null, null, false], ad);
     assert.notEqual(tutar(s, 'gv'), null, ad);
@@ -97,8 +97,21 @@ test('Vergi Masası: bilgi eksikken pay sıfır sayılmaz, toplam verilmez; elle
   assert.match(hesap({ gtip: CIKOLATA, tpKur: '' }).satirlar.find(x => x.key === 'emy').neden, /bileşim.*avro kuru/);
   const elle = hesap({ gtip: CIKOLATA, elle: { emy: { tutar: '0' } } });
   assert.equal(tutar(elle, 'emy'), 0); assert.equal(elle.tamam, true);
-  // Avroyla faturada kur kıymetten, gram miktardan gelir.
-  assert.equal(tutar(hesap({ gtip: MAKARNA, tpKur: '', doviz: 'EUR', kur: '50', birim: 'gram', miktar: '1000000' }), 'emy'), 5335);
+  // Avroyla faturada kur kıymetten gelir. Genel miktar brüt olabilir: net ağırlık yerine geçmez (yukarıdaki tpKg: '').
+  assert.equal(tutar(hesap({ gtip: MAKARNA, tpKur: '', doviz: 'EUR', kur: '50' }), 'emy'), 5335);
+});
+
+test('şarta bağlı muafiyet (dipnot 3–6) sorulmadan sonuç kesinleşmez', () => {
+  const kore = { gtip: '190230100000', mense: 'Güney Kore' };
+  assert.equal(hesap({ ...kore, tpSart: '' }).tamam, false);
+  assert.equal(hesap({ ...kore, tpSart: 'yok:3' }).tamam, false);                       // başka kodun cevabı sayılmaz
+  assert.match(hesap({ ...kore, tpSart: '' }).satirlar.find(x => x.key === 'emy').neden, /muafiyet şartı \(dipnot 6\)/);
+  const nudil = hesap({ ...kore, tpSart: '6', tpKg: '', tpKur: '' }); assert.equal(tutar(nudil, 'emy'), 0); assert.equal(nudil.tamam, true);
+  const degil = hesap({ ...kore, tpSart: 'yok:6' }); assert.equal(tutar(degil, 'emy'), 5335); assert.equal(degil.tamam, true);
+  assert.equal(tutar(hesap({ gtip: '190230100000', tpSart: '' }), 'emy'), 20135);         // 40,27 €; Kore dışında dipnot 6 sorulmaz
+  assert.equal(tutar(hesap({ gtip: CIKOLATA, tpSart: '3' }), 'emy'), 0);
+  for (const d of Object.keys(V.satirlar).filter(k => /\b[345]\b/.test(V.satirlar[k].split('|')[3].replaceAll('.', ' '))))
+    if (!tarimPayi(d, T).pay.sifir) assert.equal(hesap({ gtip: d, tpKod: '7001', tpSart: '' }).tamam, false, d);
 });
 
 test('menşe tablosunda payı farklı ülkeler ayrı satırdadır', () => {
