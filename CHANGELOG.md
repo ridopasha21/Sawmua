@@ -1,5 +1,15 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Kullanılmış makine soruları Araştırma ve GTİP Sörfü'nde
+
+- Kullanılmış eşya satırında kısa sorular açılır: üretim yılı, yatırım teşvik belgesi, ağırlık ve adet. Aranacak izin (0970 ya da 0962), asgari kıymet, uymayan şart, başvuru yolu ve belgeler aynı yerde yazar. Sorular makineye göre değişir; cevaplar kaydedilmez ve gönderilmez. Kaynak: İthalat 2026/9.
+- “İkinci el torna tezgahı” gibi aramalarda konu sözü ayrılır, eşyanın adı aranır. Sörf’teki rozet kıymet ve yaş sınırını da yazar (ör. Kullanılmış 15 $/kg).
+- 2026 dışındaki tarihte eski kıymetle hesap yapılmaz. Proje sahibinin isteği ve onayıyla; ayrı sayfa açılmadı.
+
+## 26.12.2026: Kullanılmış eşya listesinde 14 kod düzeltildi
+
+- Kullanılmış eşya listesinin (İthalat: 2026/9, Ek-1) 1.314 satırı Resmî Gazete ile hücre hücre karşılaştırıldı; farklı okunan 14 kod düzeltildi. Beş kod listede yok görünüyordu, dört kodda 20 $/kg şartı yanlıştı, beş kodda dipnot yanlıştı. Öbür yardımcının resmî kaynak kontrolünde 14 kodun hepsi uyuştu; proje sahibinin onayıyla alındı.
+
 ## 26.12.2026: Tarife izahnamesi Fasıl 65–83’te
 
 - GTİP kartındaki izahname açıklamaları 64’ten sonra 65–83 arası on sekiz fasılda da görünür (77 saklı): şapka, şemsiye, taş, seramik, cam, kıymetli taş ve metaller, demir-çelik, öbür adi metaller, el aletleri. Kaynak aynı tebliğin eki (s. 1423–1754).
