@@ -16,7 +16,7 @@ from zipfile import ZipFile
 
 import xlrd
 
-from tgtc_kod import kod_oku
+from tgtc_kod import DIPNOT, kod_oku
 
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'tarife' / 'agac'
 FILENAME = re.compile(r'^(?:.*/)?(\d{2}) fas\Sl \d{4}\.xls$')
@@ -68,6 +68,14 @@ def satirlar(sheet, fasil):
     return out
 
 
+def dipnot_ayir(rows):
+    m = DIPNOT.match(rows[-1][2])
+    if not m:
+        return []
+    rows[-1][2] = m[1]
+    return [d.replace('15 0C', '15 °C') for d in re.split(r' (?=\(\d\) )', m[2])]
+
+
 def dosyalar(path):
     if Path(path).is_dir():
         for p in sorted(Path(path).glob('*.xls')):
@@ -92,7 +100,8 @@ def main(path, out=OUT):
         rows = satirlar(xlrd.open_workbook(file_contents=veri).sheet_by_index(0), fasil)
         if not rows or not any(len(r[0]) == 12 for r in rows):
             raise ValueError(f'Boş fasıl: {name}')
-        (out / f'{fasil}.json').write_text(json.dumps({'fasil': fasil, 'satirlar': rows}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+        dipnot = dipnot_ayir(rows)
+        (out / f'{fasil}.json').write_text(json.dumps({'fasil': fasil, 'satirlar': rows, **({'dipnot': dipnot} if dipnot else {})}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
         toplam += len(rows)
         fasillar.add(int(fasil))
     if fasillar != set(range(1, 98)) - {77} | {99}:

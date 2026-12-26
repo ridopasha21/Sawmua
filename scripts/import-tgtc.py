@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 import xlrd
 
-from tgtc_kod import kod_oku
+from tgtc_kod import DIPNOT, kod_oku
 
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'tgtc'
 FILENAME = re.compile(r'^(?:.*/)?(\d{2}) fasıl \d{4}\.xls$')
@@ -46,6 +46,8 @@ def extract(sheet, chapter):
         row = [digits, label[dashes.end():] if dashes else label]
         entries.append((row, [parent for _, parent in stack]))
         stack.append((depth, row))
+    if entries:
+        entries[-1][0][1] = DIPNOT.sub(r'\1', entries[-1][0][1])
     return {row[0]: [row[0], row[1].rstrip(' :'), ' › '.join(p[1].rstrip(' :') for p in parents[-2:])]
             for row, parents in entries if len(row[0]) == 12}
 

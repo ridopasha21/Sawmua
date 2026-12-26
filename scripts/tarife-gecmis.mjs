@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { dur, fasilDizini, json, karsilastir, liste, veri, yaz } from './tarife-karsilastir.mjs';
+import { dipnotAyir, dur, fasilDizini, json, karsilastir, liste, veri, yaz } from './tarife-karsilastir.mjs';
 
 const [girdi] = process.argv.slice(2);
 if (!girdi) dur('Ağaç klasörlerinin bulunduğu yolu yaz: node scripts/tarife-gecmis.mjs <girdi>');
@@ -18,7 +18,9 @@ const klasor = fileURLToPath(new URL('./veri/tgtc-gecmis/', import.meta.url)), k
 const { yillar, eksik } = kaynak('yillar.json'), araKararlar = kaynak('ara-kararlar.json'), guncel = json(join(veri, 'tarife/genel.json'));
 
 const oku = dizin => new Map(readdirSync(dizin).filter(f => /^\d\d\.json$/.test(f)).sort().map(f => [f.slice(0, 2), json(join(dizin, f)).satirlar]));
-const yilBasi = y => existsSync(join(klasor, y + '.json.gz')) ? new Map(Object.entries(JSON.parse(gunzipSync(readFileSync(join(klasor, y + '.json.gz'))))).sort()) : oku(join(girdi, String(y)));
+const paket = y => existsSync(join(klasor, y + '.json.gz')) ? new Map(Object.entries(JSON.parse(gunzipSync(readFileSync(join(klasor, y + '.json.gz'))))).sort()) : oku(join(girdi, String(y)));
+// Son satıra yapışan dipnot tanımdan ayrılır; ağaçla birlikte gösterilir.
+const yilBasi = y => { const agac = new Map(), dipnot = new Map(); for (const [f, s] of paket(y)) { const a = dipnotAyir(s); agac.set(f, a.satirlar); if (a.dipnot) dipnot.set(f, a.dipnot); } return { agac, dipnot }; };
 const gecici = mkdtempSync(join(tmpdir(), 'tarife-gecmis-'));
 const birak = (ad, agac) => { const d = join(gecici, ad); for (const [f, satirlar] of agac) yaz(join(d, f + '.json'), { fasil: f, satirlar }); return d; };
 
@@ -41,7 +43,7 @@ const baslikDosyasi = y => ({ bolumler: guncel.bolumler.map(b => ({ bolum: b.bol
 
 try {
   for (const y of yillar) {
-    let agac = yilBasi(y.yil), dizin = birak(y.yil + '-basi', agac);
+    let { agac, dipnot } = yilBasi(y.yil), dizin = birak(y.yil + '-basi', agac);
     if (onceki) gecis(`${onceki.yil}-${y.yil}`, `${onceki.yil} → ${y.yil}`, onceki.yil, y.yil, y, onceki.dizin, dizin);
     for (const k of araKararlar.filter(k => k.yil === y.yil)) {
       for (const d of k.degisiklik) agac = isle(agac, d);
@@ -50,13 +52,13 @@ try {
       dizin = sonra;
     }
     const hedef = `arsiv/${y.yil}/tarife/`;
-    for (const [f, satirlar] of agac) yaz(join(veri, hedef, 'agac', f + '.json'), { fasil: f, satirlar });
+    for (const [f, satirlar] of agac) yaz(join(veri, hedef, 'agac', f + '.json'), { fasil: f, satirlar, ...(dipnot.has(f) ? { dipnot: dipnot.get(f) } : {}) });
     yaz(join(veri, hedef, 'genel.json'), { kaynak: { karar: y.karar, rg: y.rg, yururluk: y.yururluk, url: y.url, ...(y.rgUrl ? { rgUrl: y.rgUrl } : {}), sha256: y.sha256 }, ...baslikDosyasi(y) });
     kayit.push({ yil: y.yil, agac: hedef + 'agac/', genel: hedef + 'genel.json', ...(y.not ? { not: y.not } : {}) });
     onceki = { yil: y.yil, dizin };
   }
   const l = json(liste), ilk = l.yillar.find(y => y.yil > onceki.yil), k = json(join(veri, ilk.genel)).kaynak;
-  gecis(`${onceki.yil}-${ilk.yil}`, `${onceki.yil} → ${ilk.yil}`, onceki.yil, ilk.yil, k, onceki.dizin, join(girdi, String(ilk.yil)));
+  gecis(`${onceki.yil}-${ilk.yil}`, `${onceki.yil} → ${ilk.yil}`, onceki.yil, ilk.yil, k, onceki.dizin, birak(ilk.yil + '-basi', yilBasi(ilk.yil).agac));
   l.yillar = [...kayit, ...l.yillar.filter(y => y.yil >= ilk.yil)];
   l.eksik = eksik;
   l.gecisler = [...gecisler, ...l.gecisler.filter(g => g.eski >= ilk.yil)];

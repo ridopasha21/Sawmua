@@ -10,7 +10,8 @@ const ROZET = { resmi: 'resmî eşleştirme', bolunen: 'bölündü', ayni: 'tan�
 
 let yillar = [], eksikler = [], gecisler = [], yil = null, genel = null, kod = '', istek = 0;
 const fasilAcilari = new Map();   // fasıl no → o faslı açan işlev (seçili yılın ağacında)
-const agacOku = (y, fasil) => veriOku(y.agac + fasil + '.json').then(a => a.satirlar);
+const fasilOku = (y, fasil) => veriOku(y.agac + fasil + '.json'), agacOku = (y, fasil) => fasilOku(y, fasil).then(a => a.satirlar);
+const dipnotlar = (d, sec = () => true) => (d ?? []).filter(sec).map(x => el('p', x, 'muted'));
 // 77. fasıl gibi saklı tutulan fasılların ağacı yoktur.
 const agaciVar = f => f.dosya && !/saklı tutulmuştur/.test(f.baslik);
 const fasilVar = (g, no) => g.bolumler.some(b => b.fasillar.some(f => f.no === no && agaciVar(f)));
@@ -55,8 +56,8 @@ function agacCiz() {
       const doldur = async (secili = '', onek = '') => {
         ic.replaceChildren(el('p', 'Yükleniyor…', 'muted'));
         try {
-          const s = await agacOku(y, f.no);
-          ic.replaceChildren(agacListesi(s, { secili, onek, adres: k => '?yil=' + y.yil + '&gtip=' + k, tikla: k => kodAc(k), isaret }));
+          const { satirlar: s, dipnot } = await fasilOku(y, f.no);
+          ic.replaceChildren(agacListesi(s, { secili, onek, adres: k => '?yil=' + y.yil + '&gtip=' + k, tikla: k => kodAc(k), isaret }), ...dipnotlar(dipnot));
           ic.dataset.dolu = '1';
         } catch { ic.replaceChildren(el('p', 'Bu faslın ağacı yüklenemedi. Bağlantını kontrol edip yeniden aç.', 'muted')); delete ic.dataset.dolu; }
       };
@@ -106,7 +107,8 @@ function bugunCiz(k, durumlar) {
 async function kodKarti(k, no) {
   const kap = $('kod-kart');
   // Öteki yılların ağacı indirilmez; kodun yılları geçişlerden çıkarılır.
-  const yol = fasilVar(genel, k.slice(0, 2)) ? await agacOku(yil, k.slice(0, 2)).then(s => kodYollari(s).get(k) ?? null, () => undefined) : null;
+  const fasil = fasilVar(genel, k.slice(0, 2)) ? await fasilOku(yil, k.slice(0, 2)).catch(() => undefined) : null;
+  const yol = fasil ? kodYollari(fasil.satirlar).get(k) ?? null : fasil;
   if (no !== istek) return false;
   const varlik = yol === undefined ? null : kodunYillari(k, yil.yil, !!yol, yillar, gecisler);
   const durumlar = gecisler.map(g => ({ g, r: kodDurumu(g, k) })).filter(x => x.r);
@@ -114,6 +116,8 @@ async function kodKarti(k, no) {
   kap.hidden = false;
   $('kod-baslik').textContent = agacKod(k);
   $('kod-tanim').textContent = yol?.join(' › ') ?? baska ?? (varlik ? 'Bu kod kayıtlı yılların cetvellerinde yok.' : 'Tanım yüklenemedi. Bağlantını kontrol et.');
+  // Dipnot yalnız tanımında göndermesi olan kodda yazılır.
+  $('kod-dipnot').replaceChildren(...dipnotlar(fasil?.dipnot, d => yol?.some(m => m.includes(d.slice(0, 3)))));
   const satirlar = [...yillar.map(y => {
     const li = el('li'), v = varlik?.get(y.yil); li.append(y.yil + ': ', el('span', varlik ? (v ? 'var' : 'yok') : 'yüklenemedi', varlik ? (v ? 'var' : 'yok') : 'muted'));
     const not = varlik && yilIciNotu(k, y.yil, gecisler);

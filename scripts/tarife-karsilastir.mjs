@@ -9,6 +9,12 @@ export const json = yol => JSON.parse(readFileSync(yol, 'utf8'));
 export const yaz = (yol, v, bosluk) => { mkdirSync(dirname(yol), { recursive: true }); writeFileSync(yol, JSON.stringify(v, null, bosluk) + '\n'); };
 export const dur = m => { throw new Error(m); };
 
+/** Faslın son satırına yapışmış dipnotları ayırır (import-tarife-agac.py ile aynı kural). Dönüş: { satirlar, dipnot? } */
+export function dipnotAyir(satirlar) {
+  const [kod, tire, metin] = satirlar.at(-1), m = metin.match(/^(.+?) (\(1\) [A-ZÇĞİÖŞÜ0-9].*)$/);
+  return m ? { satirlar: [...satirlar.slice(0, -1), [kod, tire, m[1]]], dipnot: m[2].split(/ (?=\(\d\) )/).map(d => d.replace('15 0C', '15 °C')) } : { satirlar };
+}
+
 export function karsilastir(eskiDizin, yeniDizin, cikti, resmiYol) {
   const resmi = resmiYol ? json(resmiYol) : null;
   if (resmi && !(resmi.kaynak?.ad && /^https:\/\//.test(resmi.kaynak.url ?? ''))) dur('Resmî tablonun kaynağı (ad, https adresi) yazılmalı.');

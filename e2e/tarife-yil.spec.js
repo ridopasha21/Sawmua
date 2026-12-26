@@ -136,3 +136,14 @@ test('Yıllara göre tarife: yıl içinde değişen kod yıl sonu hâliyle karı
   await expect(page.locator('#kaynak').getByRole('link', { name: /Resmî Gazete 30\.12\.2021/ })).toHaveAttribute('href', /resmigazete\.gov\.tr/);
   expect(await tasmaYok(page)).toBe(true);
 });
+
+test('Yıllara göre tarife: dipnot faslın altında ve yalnız göndermesi olan kodun kartında', async ({ page }) => {
+  await page.setViewportSize(TELEFON);
+  await page.goto('/tarife-yil/?yil=2019&gtip=392520000000');
+  await expect(page.locator('#kod-dipnot')).toHaveText('(1) Çerçeve ve eşiği olsun olmasın, kapı veya pencere tek bir parça olarak kabul edilir.');
+  await page.goto('/tarife-yil/?yil=2019&gtip=271600000000');
+  await expect(page.locator('#kod-tanim')).toHaveText('Elektrik enerjisi');
+  await expect(page.locator('#kod-dipnot')).toBeEmpty();
+  await expect(page.locator('#agac .yil-fasil-ic p', { hasText: "15 °C'lik ısıda ölçülmüş" })).toBeVisible();
+  expect(await tasmaYok(page)).toBe(true);
+});

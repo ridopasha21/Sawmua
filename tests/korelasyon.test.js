@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { bugunkuKodlar, dayanakMetni, fasilKarsilastir, kodDurumu, kodYollari, kodunYillari, yilIciNotu } from '../modules/korelasyon.js';
@@ -159,4 +159,16 @@ test('yıl içinde açılan ve kaldırılan kodun tarihi yazılır', () => {
   assert.equal(yilIciNotu('300220001000', 2021, gecisVerisi), '20.03.2021 tarihinde kaldırıldı, öncesinde vardı');
   assert.equal(yilIciNotu('300220100000', 2021, gecisVerisi), '20.03.2021 tarihinde açıldı, öncesinde yoktu');
   assert.equal(yilIciNotu('300220001000', 2020, gecisVerisi), '');
+});
+
+test('fasıl dipnotu son kodun tanımına yapışmaz, ağaçla birlikte ayrı durur', () => {
+  const dipnotlu = ['16', '27', '39', '44', '73', '76'];
+  for (const y of yillar) for (const f of readdirSync(join(veri, y.agac)).filter(f => /^\d\d\.json$/.test(f))) {
+    const a = json(join(veri, y.agac, f)), ad = y.yil + ' / ' + f;
+    assert.ok(!a.satirlar.some(r => / \(\d\) \S/.test(r[2])), ad);
+    assert.equal(!!a.dipnot, dipnotlu.includes(a.fasil), ad);
+    for (const d of a.dipnot ?? []) assert.match(d, /^\(\d\) \S/, ad);
+  }
+  for (const y of yillar) assert.equal(json(join(veri, y.agac, '27.json')).satirlar.at(-1)[2], 'Elektrik enerjisi', y.yil);
+  for (const n of '0123456789') assert.ok(!json(join(veri, 'tgtc', n + '.json')).some(r => / \(1\) \S/.test(r[1])), n);
 });
