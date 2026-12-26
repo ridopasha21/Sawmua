@@ -79,6 +79,7 @@ test('Menşe: TEV doğar mı? Ülke, belge ve girdiye göre sonuç gelir, TEV he
   await page.getByText('Bütün anlaşma ülkeleri tek bakışta').click();
   await page.locator('[data-tev-git="Tunus|eur1"]').click();
   await expect(f.locator('[name=varis]')).toHaveValue('Tunus');
+  await expect(baslik).toHaveText('ŞARTA BAĞLI Kümülasyon yapılıp yapılmadığına bağlı'); // önceki ülkenin cevabı taşınmaz
   await page.locator('#tev-sonuc a.action').click();
   await expect(page).toHaveURL(/muayene-kontrol\/#tev$/);
   await page.getByRole('link', { name: 'Önce bak: TEV doğar mı?' }).click();
