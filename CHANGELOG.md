@@ -4,6 +4,16 @@
 
 - Bölüm geçişi ve açılış sahnesinin tarayıcı testleri, test makinesi yavaşladığında ara sıra düşüyordu: site yavaş cihazda sahneyi atlıyor ya da erken bitiriyor. Testler artık sahne hazırlanırken sayfanın saatini durduruyor; açılış testi, sahnenin dokunulduğu için kapandığını da denetliyor.
 - Site değişmedi.
+## 26.12.2026: KEMT'te GTİP başlığına tıklanınca kodlar açılıyor
+
+- KEMT'te GTİP yazarken çıkan listede koyu başlığa (ör. 8517.13) tıklanınca liste kapanıyor, alana bir şey yazılmıyordu. Artık yalnız o başlığın altındaki 12 haneli kodlar listeleniyor; seçilen kod alana yazılıyor.
+- Başlığın altında birden çok kod olduğu için kod kendiliğinden seçilmez. Tarife verisi, vergi ve hesap değişmedi.
+
+## 26.12.2026: Petrol arama ve üretiminde muafiyet
+
+- Araştırma ve GTİP Sörfü'nde, petrol sondajı ve üretimiyle ilgili 26 GTİP'te kapalı bir satır var: “Petrol araması veya üretimi için mi?”. Açılınca başta arama ile üretimin vergi farkı, altında her verginin sonucu, şartı ve dayanağı yazar. Diğer kodlarda hiçbir şey eklenmez.
+- KDV istisnası yalnız aramada var; 8705.20'de ÖTV de ayrılıyor. Kaynakların çeliştiği ya da sustuğu damping, ek mali yükümlülük ve KKDF “Doğrulanmadı” yazar. İlave gümrük vergisindeki açık hüküm 11.07.2026'dan önceki işleme uygulanmaz.
+- “PETR1”, “PETR2” ve “petrol muafiyeti” diye aranabilir. Vergi, önlem ve hesap değişmedi.
 
 ## 26.12.2026: Akademi hızlı açılıyor
 
@@ -49,6 +59,14 @@
 - Bölümler arasında kısa geçiş: araştırma bölümlerinde röntgen, ötekilerde dünya.
 - Ana sayfadaki Animasyon anahtarı hepsini kapatır; tercih yalnız o tarayıcıda durur.
 - Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Yıllara göre tarife 2018’e kadar uzandı
+
+- “Yıllara göre tarife” sayfasında 2018’den 2025’e sekiz cetvel daha seçilebiliyor. Kaynak arşivindeki yıl içi kararlar (2533, 2584, 3685 ve 9010 sayılı) o yılın ağacına işlendi; ötekiler yılbaşındaki hâliyle durur, sayfa bunu yazar. Ağaç yıl sonu hâlidir; yıl içinde açılan ya da kaldırılan kodun tarihi kartta yazar.
+- Yıldan yıla korelasyon eklendi: 2018’den 2026’ya her geçişte kaldırılan, açılan ve metni değişen kodlar. Kaldırılmış bir kod sırayla izlenip bugünkü cetveldeki olası karşılıkları gösteriliyor. Resmî eşleştirme tablosu olmadığından hiçbir karşılık “resmî” diye yazılmıyor; hangi ölçüyle bulunduğu yanında.
+- Kaynak: 2020 ve 2022–2025 Bakanlığın Excel paketleri; 2018, 2019 ve 2021 yalnız Resmî Gazete’nin taranmış sayfalarında bulunduğundan ayrı ayrı okumalarla alındı, ayrışan satırlara sayfa resminden bakıldı. Sayfa bunu o yıllarda ayrıca yazar.
+- GTİP kartı, kaldırılmış kod için değişiklikleri bugünkü cetvele kadar izler ve yalnız kendi faslının korelasyonunu indirir.
+- Bugünkü ağaçta 26 satırın tanımına yapışmış alt bölüm başlığı (ör. “II. TAKIMLAR”) temizlendi. Altı fasılda (16, 27, 39, 44, 73, 76) son kodun tanımına yapışan dipnot bütün yıllarda ve GTİP aramasında tanımdan ayrıldı; yıl sayfasında faslın altında ve dipnota göndermesi olan kodun kartında yazıyor. Vergi, önlem ve hesap değişmedi.
 
 ## 26.12.2026: İzahnameye Genel Yorum Kuralları ve bölüm açıklamaları
 
