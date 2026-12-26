@@ -63,7 +63,8 @@ test('Menşe: telefonda ve bilgisayarda hiçbir bölüm yana taşmaz', async ({ 
 });
 
 test('Menşe: TEV doğar mı? Ülke, belge ve girdiye göre sonuç gelir, TEV hesabına bağlanır', async ({ page }) => {
-  const hatalar = []; page.on('pageerror', e => hatalar.push(e.message));
+  // Sayfadan hemen çıkınca tarayıcı yarım kalan sayfa geçişini bildirir; site hatası değildir (yolculuk.spec.js ile aynı)
+  const hatalar = []; page.on('pageerror', e => { if (!/^(Transition was|ViewTransition)/.test(e.message)) hatalar.push(e.message); });
   await page.goto('/mense/#tev');
   const f = page.locator('#tev-form'), baslik = page.locator('#tev-sonuc .sonuc-baslik');
   await expect(f.locator('[data-tev=tekstil]')).toBeHidden();
