@@ -15,6 +15,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `avci-olcum.mjs` | Tarife Karşılaştırma motorunun isabeti; veri yazmaz. `node scripts/avci-olcum.mjs [başka depo kopyası] [--dokum]` |
 | `import-gv-igv.py` | GV ve İGV |
 | `import-tarim-payi.py` | (III) sayılı liste: işlenmiş tarım ürünlerinde GV ve tarım payı, Tablo 1 ve Tablo 2. `import-gv-igv.py` bu listeyi almaz. 2025 listesi işlenmedi |
+| `import-ozgul-gv.py` | (II) sayılı listede gümrük vergisi yüzde olmayan (maktu, bileşik, en az / en çok) satırlar, bütün ülke sütunlarıyla. `import-gv-igv.py` bu satırları almaz. Yalnız 2026 işlendi |
 | `import-gv-ulkeler.py` | Ülkelere göre GV (EK-2/EK-4 GTS sektörleri dahil) |
 | `import-igv-ulkeler.py` | İGV ülke sütunları |
 | `import-gozetim.py` (+ `gozetim-tarayici.js`) | Gözetim |

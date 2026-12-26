@@ -375,3 +375,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Denetlenecek kaynak: Resmî Gazete 31.12.2025/33124 (3. mükerrer), 10790 sayılı Karar s. 369–388; yıl içinde yalnız 11506 m.6 (11.07.2026; 2106.90.98.00.19'a dipnot 3).
 - `kemt/calculate.js`: tarım payı alınan kodda EMY tutarı girilmeden KDV kendiliğinden hesaplanmaz. `kemt/app.js`: EMY satırının üstünde payın notu. Sütunlar ve çıktı değişmedi.
 - Ocak 2026 elle: artan vergide 2025 oranı sürer (10790 geçici m.1), 2025 listesi işlenmedi. Bosna-Hersek GV sütununda var, tarım payı sütununda yok; payı elle.
+
+### 27.12.2026 · Claude → Maviş · Maktu ve bileşik gümrük vergisi (76 kod)
+
+- `data/ozgul-gv-2026.js` (üreten: `scripts/import-ozgul-gv.py`), `modules/ozgul-gv.js`. 3350 sayılı Karar, (II) sayılı liste, bütün ülke sütunları.
+- Denetlenecek kaynak: Resmî Gazete 31.12.2025/33124 (3. mükerrer), 10790 sayılı Karar: 21–22. fasıl s. 58–60, 25. fasıl s. 61, 57. fasıl s. 200, 70. fasıl s. 232–236, 91. fasıl s. 353–357; 33 ve 37. fasıllar kendi tablolarında.
+- Ocak 2026: Katar sütununda vergi arttığı için eski oran sürer (10790 geçici m.1): 5701.10.90 kodlarında %1,1 (en çok 0,4 €/m²), diğerlerinde %0. Dayanak 2025 rejim dosyası.
+- “100 Kg/br” brüt ağırlık olarak okundu; Karar'ın kısaltmalarında tanımı yok, teyit edilmeli.
+- `kemt/app.js`: yalnız açıklama notu; `kemt/calculate.js`, sütunlar ve çıktı değişmedi.
+- 3917.32.00.20/30/40 ve 3917.39.00.30/40: 11507 sayılı Karar (11.07.2026) pozisyonu bu kodlar olmadan yeniden yazdı, 11506 GV satırlarını çıkardı. Sitenin cetvelinde duruyorlar; cetvel bu işte değiştirilmedi.

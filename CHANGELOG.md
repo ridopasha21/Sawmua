@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 27.12.2026: Maktu ve bileşik gümrük vergisi (76 kod)
+
+- Saat, vermut, etil alkol, rom, tuz, el halısı, düz cam, sinema filmi gibi 76 kodda gümrük vergisi yalnız yüzdeyle alınmıyor (ör. 10,9 €/hl; %4,5, en az 0,3 ve en çok 0,8 €/adet). Bu kodlarda oran artık 3350 sayılı Karar'ın (II) sayılı listesinden geliyor.
+- Vergi Masası tutarı miktar, avro kuru ve gerekiyorsa alkol derecesiyle hesaplıyor; menşe ülkenin sütunu ve dipnotlar uygulanıyor. Ölçü ya da kur eksikse vergi sıfır sayılmıyor, KDV ve toplam verilmiyor. Araştırma kartı, menşe tablosu ve KEMT vergiyi metin olarak gösteriyor; KEMT'te tutar elle yazılıyor.
+- Düzeltme: 2207.10.90 kodlarında Norveç, İzlanda ve Faroe Adaları için %0 görünüyordu. Dipnot 9 gereği Diğer Ülkeler vergisi (19,2 €/hl) uygulanıyor. Aynı biçimde 2205, 2207 ve 2208'de Şili, Gürcistan, Arnavutluk, Kuzey Makedonya ve İran dipnotları da artık okunuyor.
+- Bu kodlarda İGV eklerinde yer almayan eşya için “İGV uygulanmaz” yazıyor; önceden kayıt yoktu.
+- Kapsam 2026. 9905, 9919, 9930 ve 9931'deki 14 kodun rejim listelerinde gümrük vergisi satırı yok; oran yazılmadı.
+
 ## 26.12.2026: Gıdalarda gümrük vergisi ve tarım payı
 
 - Çikolata, şekerleme, bisküvi, makarna, dondurma gibi 198 kodda gümrük vergisi artık kendiliğinden geliyor. Bu kodlar 3350 sayılı Karar'ın (III) sayılı listesinde (işlenmiş tarım ürünleri) ve siteye daha önce alınmamıştı.

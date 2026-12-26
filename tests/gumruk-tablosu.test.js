@@ -40,7 +40,8 @@ test('İGV eklerinde olmayan eşya: “uygulanmaz” (%0) olarak açıkça işar
   assert.equal(r.percent,'0'); assert.equal(r.notApplicable,true);
   assert.match(r.authority,/yer almıyor; İGV uygulanmaz/);
   assert.equal(taxRateText(r),'uygulanmaz (eklerde yok)');
-  assert.equal(getCustomsRate('İGV','2106.90.20.00.00',d),null);       // GV bileşik, İGV eklerinde değil → bilinmiyor
+  assert.equal(getCustomsRate('GV','2106.90.20.00.00',d),null); assert.equal(getCustomsRate('İGV','2106.90.20.00.00',d).notApplicable,true);   // GV bileşik (data/ozgul-gv-2026.js), İGV eklerinde değil
+  assert.equal(getCustomsRate('İGV','9905.00.00.00.00',d),null);       // rejim listelerinde satırı yok → bilinmiyor
 });
 
 test('dipnot numarası ve metni oranla birlikte taşınır',()=>{
