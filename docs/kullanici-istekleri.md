@@ -111,8 +111,8 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - [x] Kullanılmış eşya satırı yalnız ilgili GTİP’lerde görünsün, öbürlerinde kalabalık oluşmasın. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#336).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
 - [ ] Eğitim içeriğini onaylayacak kişi, ikinci bakımcı ve siteyi sınayacak memurlar belli değil.
-- [ ] Sitenin herkese açılması (26.12.2026): ilk adım ana sayfa ve ortak metinler; taslak hazır, yayın onayı bekliyor. Mükellef ve firma için eksik konular ile rehberlerin yalnız memura yazılmış yerleri proje sahibinin seçimine göre sonra ele alınır.
-- [ ] Site geneline arama (26.12.2026): aranan iş hızla bulunsun ve ilgili sekmeye götürsün. “tev” yazan TEV hesabının kendisine, kkdf, ötv, ncts gibi bütün kısaltmalar da kendi yerine gitsin. Hazır; ana sayfayla birlikte yayın onayı bekliyor.
+- [ ] Sitenin herkese açılması (26.12.2026): ilk adım olan ana sayfa ve ortak metinler onayıyla yayımlandı (işe göre başlama düzeni seçildi). Mükellef ve firma için eksik konular ile rehberlerin yalnız memura yazılmış yerleri proje sahibinin seçimine göre sonra ele alınır.
+- [x] Site geneline arama (26.12.2026): aranan iş hızla bulunsun ve ilgili sekmeye götürsün. “tev” yazan TEV hesabının kendisine, kkdf, ötv, ncts gibi bütün kısaltmalar da kendi yerine gitsin. Ana sayfayla birlikte onayıyla yayımlandı.
 
 ## Hukuki Güvence ve Yargı Denetimi (25.12.2026)
 
