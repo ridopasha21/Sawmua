@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Bölüm geçişinde uçaklar ağır ve bütün görünür
+
+- Bölümler arasındaki dünya yeniden çizildi: ay, ışıklı kıtalar, Türkiye'den çıkan altın yollar ve yolların üstünde ağır ağır giden uçaklar. Önceki hâlinde uçak ekrandan hızla geçip gidiyordu.
+- Geçiş yaklaşık iki buçuk saniye; dokununca hemen geçilir, yeni sayfa bu sırada iner. Ana sayfadaki Animasyon anahtarı bunu da kapatır.
+- Röntgenli çekici telefonda ekrana sığmıyordu; artık önü ve arkasıyla görünüyor, geçiş yaklaşık iki saniye.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Açılış sahnesi, bölüm geçişleri ve animasyon anahtarı
 
 - Siteye ilk girişte açılış sahnesi: gece yolunda çekici, gemi, uçak ve tren ışık taneciklerine çözülüp birbirine, sonra ana sayfaya dönüşür; dokununca geçilir.

@@ -46,6 +46,42 @@ for (const [bolum, parca] of [['akademi', '.gecis-dunya'], ['kart', '.gecis-tara
   expect(hata).toEqual([]);
 });
 
+for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmeden görünür' + (tekSayfa ? ' (sayfa geçişi olmayan tarayıcı)' : ''), async ({ page }) => {
+  test.setTimeout(60_000);
+  const hata = hataTopla(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await sahneAcik(page);
+  if (tekSayfa) await page.addInitScript(() => { delete window.CSSViewTransitionRule; });
+  await page.goto('/mevzuat/');
+  await page.waitForLoadState('networkidle');
+  // Eski sayfada geçişin süresi, çekicinin önü ve arkasıyla ekranda kaldığı süre (ms), dünyada parlak nokta sayısı
+  const olc = () => page.evaluate(() => {
+    let bas = 0, ilk = 0, sayildi = false; sessionStorage.clear();
+    const bak = t => {
+      const d = document.querySelector('.gecis-dunya,.gecis-tarama'), r = document.querySelector('.gecis-yari-tir img')?.getBoundingClientRect();
+      if (d) { bas ||= t; sessionStorage.sure = t - bas; if (document.querySelector('.gecis-cikis')) sessionStorage.cikis = 1; }
+      if (r?.width && r.left >= 0 && r.right <= innerWidth) { ilk ||= t; sessionStorage.cekici = t - ilk; }
+      if (d?.matches('canvas') && t - bas > 900 && !sayildi) { sayildi = true; const v = d.getContext('2d').getImageData(0, 0, d.width, d.height).data; let n = 0, altin = 0; for (let i = 0; i < v.length; i += 4) { if (v[i + 1] > 150) n++; if (v[i] > 180 && v[i + 2] < 140) altin++; } sessionStorage.parlak = n; sessionStorage.altin = altin; }
+      requestAnimationFrame(bak);
+    };
+    requestAnimationFrame(bak);
+  }), oku = () => page.evaluate(() => Object.fromEntries(Object.entries(sessionStorage).map(([k, v]) => [k, Number(v)])));
+  await olc();
+  await page.evaluate(() => document.querySelector('a[href="../akademi/"]').click());
+  await expect(page).toHaveURL(/\/akademi\/$/);
+  await expect(page.locator('.gecis')).toHaveCount(0);
+  const dunya = await oku();
+  expect(dunya.sure).toBeGreaterThan(1500); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(200); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
+  await page.waitForLoadState('networkidle');
+  await olc();
+  await page.evaluate(() => document.querySelector('a[href="../kart/"]').click());
+  await expect(page).toHaveURL(/\/kart\/$/);
+  await expect(page.locator('.gecis')).toHaveCount(0);
+  const kart = await oku();
+  expect(kart.cekici).toBeGreaterThan(500); expect(kart.cikis).toBe(tekSayfa ? 1 : undefined);
+  expect(hata).toEqual([]);
+});
+
 test('Animasyonlar kapatılınca açılış ve geçiş oynamaz, tercih kalır; açılınca sahne oynar', async ({ page }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 360, height: 740 });
