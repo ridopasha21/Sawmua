@@ -21,6 +21,7 @@ import { soruKur } from './soru.js';
 import { kararKur } from './kararlar.js';
 import { gerekceKur_ } from './gerekce.js';
 import { ara as mevzuatAra, parca } from '../modules/mevzuat-search.js';
+import { IZAHNAME, izahnameBul, izahnameSayfaUrl, parcala, sayfaAraligi } from '../modules/izahname.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -64,6 +65,35 @@ function fasilNotGruplari(fasil) {
     else gruplar.at(-1).satirlar.push(metin);
   }
   return gruplar.filter(g => g.satirlar.length);
+}
+
+// Tarife izahnamesi: pozisyonun açıklaması açık, faslın genel açıklamaları katlı gelir.
+const izahnameler = new Map();
+const izahnameYukle = no => izahnameler.get(no) ?? izahnameler.set(no, fetch(new URL('izahname/' + no + '.json', tarifeVeri)).then(r => { if (!r.ok) throw new Error(no); return r.json(); }).catch(() => { izahnameler.delete(no); return null; })).get(no);
+async function izahnameCiz(d) {
+  const kap = $('izahname'), no = d.slice(0, 2);
+  if (!IZAHNAME.fasillar.includes(no)) {
+    const p = el('p', 'Fasıl ' + no + ' izahnamesi henüz işlenmedi. ', 'muted');
+    p.append(dis('Resmî Gazete’deki aslı (PDF, ' + IZAHNAME.boyut + ')', IZAHNAME.pdf));
+    kap.replaceChildren(p); return;
+  }
+  kap.replaceChildren(el('p', 'İzahname yükleniyor…', 'muted'));
+  const veri = await izahnameYukle(no);
+  if (aktif !== d) return;
+  if (!veri) { kap.replaceChildren(el('p', 'İzahname yüklenemedi. Sayfayı yenileyip yeniden dene.', 'muted')); return; }
+  const kutular = izahnameBul(veri, d).map(b => {
+    const det = el('details'), box = el('div', '', 'notlar izahname-metin'), s = sayfaAraligi(b.satirlar), kaynak = el('p', '', 'kaynak');
+    det.open = b.tur === 'pozisyon';
+    for (const [, duzey, metin] of b.satirlar) {
+      const p = el('p', '', duzey === 'b' ? 'ara-baslik' : duzey ? 'girinti-' + duzey : '');
+      p.append(...parcala(metin).map(x => x.koyu ? el('strong', x.yazi) : x.yazi));
+      box.append(p);
+    }
+    kaynak.append(dis('Resmî Gazete’deki aslı, ' + s.metin + ' (PDF, ' + IZAHNAME.boyut + ')', izahnameSayfaUrl(s.ilk)));
+    det.append(el('summary', b.baslik), box, kaynak);
+    return det;
+  });
+  kap.replaceChildren(...kutular, el('p', IZAHNAME.ad + ', ' + IZAHNAME.rg + '. Metin asıl sayfalarla karşılaştırıldı (' + IZAHNAME.kontrol + '); asıldaki yazım yanlışları düzeltilmedi.', 'kaynak'));
 }
 
 function vergiSatiri(tur, v) {
@@ -167,6 +197,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   if (fas?.notlar?.length) notlar.push(...fasilNotGruplari(fas).map(g => notKutusu(g.baslik, g.satirlar)));
   $('notlar').replaceChildren(...(notlar.length ? notlar : [el('p', 'Bu bölüm ve fasıl için not yok.', 'muted')]));
   $('notlar-bolum').hidden = false;
+  izahnameCiz(d);
 
   const li = (...c) => { const l = el('li'); l.append(...c); return l; };
   $('baglantilar').replaceChildren(

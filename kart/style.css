@@ -105,8 +105,11 @@
 .okunus td:first-child{white-space:nowrap;font-weight:600;width:1%}
 .notlar p{margin:6px 0;max-width:72ch;line-height:1.6}
 .notlar .ara-baslik{font-weight:650;margin-top:12px}
-#notlar details{border-top:1px solid var(--line);padding:6px 0}
-#notlar summary{cursor:pointer;font-weight:600}
+#notlar details,#izahname details{border-top:1px solid var(--line);padding:6px 0}
+#notlar summary,#izahname summary{cursor:pointer;font-weight:600}
+#izahname .kaynak{font-size:.86rem;color:var(--muted);max-width:72ch}
+.izahname-metin .girinti-1{margin-left:1.4rem}
+.izahname-metin .girinti-2{margin-left:2.8rem}
 .baglantilar{margin:0;padding-left:1.1rem;line-height:1.9}
 .takip{margin-top:30px;padding-top:4px;border-top:1px solid var(--line)}
 .takip-liste{list-style:none;margin:0;padding:0}
