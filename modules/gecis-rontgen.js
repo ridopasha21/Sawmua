@@ -3,9 +3,9 @@
 import { AG_VS, BEYAZ, GOK_FS, GOK_VS, GRI, ISIK, KIRMIZI, KOYU, KUM, MAVI, METAL, PETROL, TANE_FS, TASITLAR, YER, YER_VS, YILDIZ, agFs, govde, kare, yerTanecikleri } from './yolculuk.js';
 import { glAraci } from './gl-araci.js';
 
-const DAIRE = Math.PI * 2, BAS = 2.5, HIZ = 1.75, CEKICI = TASITLAR[0];
-/** Kapının s saniye sonraki yeri (çekici duruyor gibi görünür, kapı ve yol geriye kayar); 3,4 burnun önü, -3,1 arkası. */
-export const kapiYeri = s => 4.2 - s * HIZ;
+const DAIRE = Math.PI * 2, BAS = 2.5, HIZ = 3, CEKICI = TASITLAR[0];
+/** Kapının s saniye sonraki yeri (çekici duruyor gibi görünür, kapı ve yol geriye kayar); 3,4 burnun önü, 2,1 konteynerin önü, -3,1 arkası. Sahne açıldığında kapı kabini geçmiştir. */
+export const kapiYeri = s => 2.4 - s * HIZ;
 // Konteynerin içi: koliler, variller, beyaz eşya, lastikler, bisiklet ve gizlenmiş bir paket (metre; kutunun ortasına göre)
 function icerik(c) {
   const kut = c.kutu; c.kutu = (x0, x1, y0, y1, z0, z1, m, ...e) => { kut(x0, x1, y0, y1, z0, z1, m, ...e); if (m === KIRMIZI || x1 - x0 < .3) return; for (const z of [z0, z1]) c.yol([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [x0, y0, z]], undefined, m, .9); };
@@ -38,9 +38,11 @@ export const RONTGEN_FS = agFs({
     o=vec4(c*kenar*kat*(.9+.1*sin(gl_FragCoord.y*1.6))*(1.+yeni*.8)+vec3(.35,1.,.95)*exp(-(vP.x-uTara)*22.)*.5,0.);return;}`,
   son: 'if(uKip<.5)r+=vec3(.3,1.,.95)*exp(-(uTara-vP.x)*7.)*.55;',
 });
-let agi;
+const PARCA = [() => govde(0), () => govde(0, icerik, CEKICI.kutu), () => govde(0, kapi)], agi = [];
+/** Sayfa boştayken çağrılır: her seferinde bir gövde kurar, hepsi kurulunca true döner. */
+export const adim = () => { if (agi.length < PARCA.length) agi.push(PARCA[agi.length]()); return agi.length === PARCA.length; };
 /** Çekici, yük ve kapının köşeleri; bir kez kurulur. */
-export const aglar = () => agi ??= [govde(0), govde(0, icerik, CEKICI.kutu), govde(0, kapi)];
+export const aglar = () => { while (!adim()); return agi; };
 /** s. saniyenin sayıları ve çizilecek parçalar: [ağ, ilk köşe, köşe sayısı, ek sayılar, kip]. */
 export function an(s, en, boy) {
   const t = BAS + s, x = kapiYeri(s), k = { ...kare({ t, kay: t * HIZ, en, boy, nokta: 2 }), uTara: x }, [c, y, p] = aglar();
