@@ -1,8 +1,8 @@
 @1440
 # genel
 Bu Fasıl aşağıdakileri kapsar:
-(A) 25. Fasılın 1 no.lu Notunda Fasıl **haricinde** kalmasını gerektirecek derecede bir işçilik görmüş bulunan çeşitli ürünler.
-(B) 25. Fasılın (2) no.lu Notunun (e) bendi gereğince Fasılın **haricinde** kalan ürünler.
+(A) 25. Fasılın 1 no.lu Notunda o Fasıl **haricinde** kalmasını gerektirecek derecede bir işçilik görmüş bulunan çeşitli ürünler.
+(B) 25. Fasılın (2) no.lu Notunun (e) bendi gereğince o Fasılın **haricinde** kalan ürünler.
 (C) V. Bölüme dahil mineral maddelerden elde edilen bazı eşya.
 (D) 28. Fasıla dahil bazı maddelerden (örn; suni aşındırıcı maddelerden) yapılan eşya.
 (C) veya (D) kategorisinde yer alan bazı eşya, bağlayıcılarla aglomere edilebilir, dolgu maddesi içerebilir, kuvvetlendirilebilir veya bu eşyanın aşındırıcı veya mika gibi ürünler olması durumunda, arkası, bir arkalık veya dokumaya elverişli mensucat, karton veya diğer maddelerden bir destek ile desteklenebilir.

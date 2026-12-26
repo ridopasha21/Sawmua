@@ -263,7 +263,7 @@ V- kolanları ya da kayışlarındaki oluklar (kalıplanmış ya da kesilmiş ol
 Senkronize kolanlar (resme bakınız), makara dilleri arasında sabit bir devresel ilişki sürdüğü durumda güç iletmek için tasarlanmışlardır. Tamamlanmış bir ürün genellikle sadece bir zamanlama kolanına atıfta bulunur. Çentikler, genellikle kolanın iç: yüzeyinde bulunurlar, kesilmiş dillerle birlikte düzgün bir çalışma sağlarlar. Senkronize kolanlar veya kayışlar trapez kesime sahip değillerdir.
 Bu pozisyondaki kolanlar, bitirilmiş eşyaların kesilebildiği bir kol (boru) şeklinde sunulabilir; bu durum sınıflandırmayı etkilemez.
 @944
-Tasarlanmış oldukları makineler veya cihazlarla birlikte sunulan taşıyıcı ve transmisyon kolanları, fiilen monte edilmiş olsun olmasın, makine veya cihazla birlikte sınıflandırılır (örn; **Bölüm XV).**
+Tasarlanmış oldukları makineler veya cihazlarla birlikte sunulan taşıyıcı ve transmisyon kolanları, fiilen monte edilmiş olsun olmasın, o makine veya cihazla birlikte sınıflandırılır (örn; **Bölüm XV).**
 # 4011
 Bu lastikler, her taşıt tipinde veya uçaklarda, tekerlekli oyuncaklarda, makinelerde, topçulukta ve ağır silahlarda, vb. kullanılabilir. Bunlar, bazen bir iç lastiğe ihtiyaç duyabilir veya duymayabilir.
 ## Alt Pozisyon Açıklama Notları.

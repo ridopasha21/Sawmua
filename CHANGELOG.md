@@ -1,10 +1,12 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Menşe Rehberi'nde “TEV Doğar mı?”
+## 26.12.2026: İzahnameye Genel Yorum Kuralları ve bölüm açıklamaları
 
-- Dahilde işlemede vergisi ödenmeden gelen girdiyle üretilen eşya ihraç edilirken telafi edici vergi (TEV) doğar mı; varış ülkesi, belge, ürünün faslı ve girdinin menşei seçilince dayanağıyla görünür. Bütün anlaşma ülkeleri tek tabloda.
-- Sonuçlar anlaşmaların menşe yönetmeliklerinden, GK m.194'ten, DİR Tebliği m.33'ten ve Ticaret Bakanlığının 27.3.2026 tarihli yazısından çıkarıldı. Doğrulanamayan yerler sayfada belirtilir. Yükümlülüğün hiç doğmaması ile ödenecek tutarın 0 çıkması ayrı sonuçtur; kümülasyon işlem tarihine göre değerlendirilir.
-- Muayene Kontrol'deki TEV hesabı ile bu sekme birbirine bağlandı. Tutar hesabı değişmedi.
+- GTİP kartındaki izahname bölümünün sonuna Genel Yorum Kuralları ve açıklama notları eklendi; her kodda görünür, açılınca yüklenir.
+- Genel açıklaması olan altı bölüm (VI, VII, XI, XV, XVI, XVII) kendi fasıllarındaki kodlarda görünür. Öbür bölümlerin izahnamede genel açıklaması yoktur. Kaynak aynı tebliğin eki.
+- Bölüm XI’deki iki tablo satır satır yazıldı; büküm ve dokuma çizimlerinin yerinde not vardır.
+- Yayındaki fasıl metinlerinde okuma sırasında düşmüş “o” kelimeleri yerine kondu.
+- Vergi, önlem ve hesap değişmedi.
 
 ## 26.12.2026: Tarife izahnamesi tamamlandı (Fasıl 28–40)
 
