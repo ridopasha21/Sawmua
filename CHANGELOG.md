@@ -7,6 +7,10 @@
 - Şimdilik 2026 cetveli ve 11507 sayılı Kararın değişikliği (11.07.2026: 44 kaldırılan, 94 açılan kod) var. Resmî eşleştirme tablosu bulunamadığı için karşılıklar “resmî eşleştirme değildir” notuyla durur.
 - Düzeltme: 8481.90.00.00.21–29, 8708.93.90.00.31–39 ve 8536.50.80.00.10 tarife ağacında yanlış başlığın altındaydı; “Bor nitrür” yazımı Karardaki gibi oldu. Kodlar ve oranlar değişmedi.
 
+## 26.12.2026: Kullanılmış eşya listesinde 14 kod düzeltildi
+
+- Kullanılmış eşya listesinin (İthalat: 2026/9, Ek-1) 1.314 satırı Resmî Gazete ile hücre hücre karşılaştırıldı; farklı okunan 14 kod düzeltildi. Beş kod listede yok görünüyordu, dört kodda 20 $/kg şartı yanlıştı, beş kodda dipnot yanlıştı. Öbür yardımcının resmî kaynak kontrolünde 14 kodun hepsi uyuştu; proje sahibinin onayıyla alındı.
+
 ## 26.12.2026: Tarife izahnamesi Fasıl 65–83’te
 
 - GTİP kartındaki izahname açıklamaları 64’ten sonra 65–83 arası on sekiz fasılda da görünür (77 saklı): şapka, şemsiye, taş, seramik, cam, kıymetli taş ve metaller, demir-çelik, öbür adi metaller, el aletleri. Kaynak aynı tebliğin eki (s. 1423–1754).
