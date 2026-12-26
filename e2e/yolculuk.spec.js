@@ -93,6 +93,10 @@ test('Telefonda, paylaşılan bağlantıdan ve yenileyince de açılış dokunma
   const baglam = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }), page = await baglam.newPage();
   await page.goto('/?utm_source=paylasim');
   await expect(page.locator('.yolculuk canvas')).toBeVisible();
+  // İki küçük düğme ortada; dokunma alanı görünen boydan geniş.
+  const [a, b] = await page.locator('.yolculuk-tuslar button').evaluateAll(l => l.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.height]; }));
+  expect(Math.abs((a[0] + b[1]) / 2 - 195)).toBeLessThan(1.5); expect(Math.max(a[2], b[2])).toBeLessThan(25);
+  expect(await page.evaluate(([x]) => document.elementFromPoint(x, document.querySelector('.yolculuk-tuslar button').getBoundingClientRect().top - 9)?.textContent, [(a[0] + a[1]) / 2])).toBe('Animasyonları kapat');
   await page.reload();
   await expect(page.locator('.yolculuk canvas')).toBeVisible();
   await baglam.close();

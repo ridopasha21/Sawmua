@@ -367,7 +367,7 @@ float gur(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ka(i
 const RENKLER = `const vec3 RENK[12]=vec3[12](vec3(.76,.81,.81),vec3(.05,.27,.29),vec3(.030,.036,.040),vec3(.012,.03,.038),vec3(.42,.46,.48),vec3(.90,.52,.12),vec3(.46,.12,.07),vec3(.07,.19,.40),vec3(.56,.45,.27),vec3(.17,.215,.225),vec3(1.,.86,.62),vec3(1.,.16,.09));
 vec3 sallan(vec3 p,vec4 s,float o){p.y-=o;p.y+=s.x+p.x*s.y-p.z*s.z;p.z+=p.y*s.z;p.y+=o;return p;}
 `;
-// Dolu gövde. uGec: x çözülme (0 yok, 1 dağılıyor, 2 kuruluyor), y dönüşümün yeri; uUc: taşıtın ön ve arka ucu; uTas: kutunun yeri ve ölçüsü.
+// Dolu gövde. uGec: x çözülme (0 yok, 1 dağılıyor, 2 kuruluyor, 3 yük kutusu: önce dağılır, sonra kurulur), y dönüşümün yeri; uUc: taşıtın ön ve arka ucu; uTas: kutunun yeri ve ölçüsü.
 export const AG_VS = ORTAK + RENKLER + `layout(location=0)in vec3 aK;layout(location=1)in vec2 aM;layout(location=2)in vec4 aN;
 uniform float uDon,uAyna;uniform vec4 uS,uTas0,uTas;uniform float uCap;out vec3 vP,vN,vO;flat out float vM;
 void main(){vec3 p=aK,n=aN.xyz/127.;
@@ -382,6 +382,7 @@ vec3 gok(vec3 d){float y=d.y;vec3 r=y>0.?mix(vec3(.10,.27,.28),vec3(.02,.06,.075
 void main(){
   vec3 ol=vO*uTas0.w;float sira=clamp((uUc.x-vP.x)/(uUc.x-uUc.y),0.,1.),kum=ka(floor(ol.xy*70.)+floor(ol.z*70.)*7.3)*.5+gur(ol.xy*4.+ol.z*3.)*.5,esik=1.,kor=0.;
   if(uGec.x==1.)esik=sira*.34+kum*.16+.01-uGec.y;else if(uGec.x==2.)esik=uGec.y-(sira*.34+kum*.16+.44);
+  else if(uGec.x==3.)esik=max(kum*.20+.12-uGec.y,uGec.y-kum*.20-.68);
   if(uSon>0.)esik=min(esik,.02+sira*.10+kum*.22-uSon);
   if(esik<0.)discard;kor=exp(-esik*46.);
   vec3 b=normalize(uKam-vP),n=normalize(vN);if(dot(n,b)<0.)n=-n;
@@ -412,7 +413,11 @@ void main(){
   vec3 pa,na,pb,nb;float ta,ba,tb,bb;coz(aA,aAn,pa,na,ta,ba);coz(aB,aBn,pb,nb,tb,bb);
   pa=sallan(pa,uSa,uCap2.x);pb=sallan(pb,uSb,uCap2.y);
   bool kutu=aS.w>1.5;float k,e;vec3 p;
-  if(kutu){k=uCap2.z;e=0.;p=mix(pa,pb,k);p.y+=uCap2.w;}   // yük kutusu bütün taşınır
+  if(kutu){   // yük kutusu altın bir küme olarak taşınır: gövdeyle birlikte çözülür, birlikte toplanır
+    float g=aS.x*.10;k=uCap2.z;e=smoothstep(.10+g,.30+g,uM)*(1.-smoothstep(.60+g,.80+g,uM));p=mix(pa,pb,k);p.y+=uCap2.w;
+    vec2 q=p.xz*.9+vec2(uT*.25,aS.y*1.7);float yel=gur(q),dal=gur(q*2.1+5.);
+    p+=e*vec3(-.12-.7*aS.z*aS.z-yel*.35,(yel-.35)*.8+aS.y*.12,(dal-.5)*.9);
+  }
   else{      // gövde burundan arkaya doğru çözülür, rüzgârla sürüklenir, yeni yerine oturur
     float g=aS.w*.34+aS.x*.14;k=clamp((uM-g)/.52,0.,1.);k=k*k*k*(k*(k*6.-15.)+10.);e=sin(3.14159*k);e*=e*(2.-e);
     p=mix(pa,pb,k);
@@ -492,15 +497,15 @@ precision highp float;in vec3 vR;in float vK;out vec4 o;
 void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);if(d>1.)discard;float a=1.-d,n=mix(a*a*1.5,smoothstep(1.,.45,d),vK);o=vec4(vR*n,vK*n);}`;
 export const GOK_VS = `#version 300 es
 void main(){gl_Position=vec4(vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.),0.,1.);}`;
-export const GOK_FS = ORTAK + `uniform vec2 uE;uniform vec3 uSag,uYuk,uIle,uAy;uniform float uR,uSon;uniform vec3 uZemin;uniform sampler2D uDoku;out vec4 o;
+export const GOK_FS = ORTAK + `uniform vec2 uE;uniform vec3 uSag,uYuk,uIle,uAyE;uniform float uR,uSon;uniform vec3 uZemin;uniform sampler2D uDoku;out vec4 o;
 void main(){vec2 q=gl_FragCoord.xy/uE*2.-1.;vec3 d=normalize(uIle+uSag*q.x+uYuk*q.y);
   float y=d.y;vec3 ust=vec3(.018,.052,.066),ufuk=vec3(.05,.155,.165),alt=vec3(.014,.047,.055);
   vec3 r=y>0.?mix(ufuk,ust,pow(min(1.,y*2.6),.55)):mix(ufuk*.95,alt,smoothstep(0.,.22,-y));
-  float c=dot(d,uAy),a=acos(clamp(c,-1.,1.));
-  vec3 sade=r;
-  r+=vec3(.40,.45,.38)*exp(-max(0.,a-uR)*17.)*.34*mix(.4,1.,smoothstep(-.05,.02,y))+vec3(.12,.3,.28)*exp(-a*3.2)*.35;
-  vec3 s=normalize(cross(uAy,vec3(0,1,0))),u=cross(s,uAy);vec2 m=vec2(dot(d,s),dot(d,u))/uR;
-  if(c>0.&&dot(m,m)<1.){vec3 ay=texture(uDoku,vec2(m.x*.5+.5,.5-m.y*.5)).rgb;float k=smoothstep(1.,.985,length(m));r=mix(r,sade*.9+ay*ay*vec3(1.02,1.,.95)*1.3,k);}
+  // Ay ekranda ölçülür: perspektif kenardaki küreyi uzatır, göz ise ayı hep yuvarlak görür
+  vec2 m=(q-uAyE.xy)*vec2(uE.x/uE.y,1.)/uAyE.z;float l=length(m),a=l*uR;
+  vec3 isi=vec3(.40,.45,.38)*exp(-max(0.,a-uR)*17.)*.34*mix(.4,1.,smoothstep(-.05,.02,y))+vec3(.12,.3,.28)*exp(-a*3.2)*.35;
+  float k=1.-smoothstep(1.-2.5/(uAyE.z*uE.y*.5),1.,l);
+  if(k>0.){vec3 ay=texture(uDoku,vec2(m.x*.5+.5,.5-m.y*.5)*.994+.003).rgb;r=mix(r+isi,r+isi*mix(.12,.62,smoothstep(.5,1.,l))+ay*ay*vec3(1.02,1.,.95)*1.3,k);}else r+=isi;
   r=mix(r,uZemin,smoothstep(.12,.7,uSon));
   r+=(ka(gl_FragCoord.xy+fract(uT))-.5)/255.;o=vec4(r,1.);}`;
 
@@ -537,16 +542,17 @@ export function kare({ t = 0, a = 0, b = 0, m = 0, kay = 0, en, boy, donus = 0, 
   const kk = olcu(yumusak(.16, .84, m)), yer = T => [T.kutu[0] * T.olcek, T.kutu[1] * T.olcek + T.y, T.kutu[2] * T.olcek, T.olcek], ta = yer(A), tb = yer(B), kalk = a === b ? 0 : Math.sin(kk * Math.PI) * .9;
   const uclar = T => [T.cer[1] * T.olcek, T.cer[0] * T.olcek], sa = salla(a), sb = salla(b);
   const w = [0, 0, 0, 0]; w[a] += 1 - e; w[b] += e;
+  const G = bas4(P, V), ay = [-Math.sin(ayA) * Math.cos(ayY), Math.sin(ayY), -Math.cos(ayA) * Math.cos(ayY)], ayR = ara(.075, .078, dik), iz = r => G[r] * ay[0] + G[4 + r] * ay[1] + G[8 + r] * ay[2];
   return {
-    uG: bas4(P, V), uKam: kam, uT: t, uM: m, uKay: kay, uDon: kay, uW: w, uSa: sa, uSb: sb, uCap2: [A.y, B.y, kk, kalk], uKa: A.olcek, uKb: B.olcek,
+    uG: G, uKam: kam, uT: t, uM: m, uKay: kay, uDon: kay, uW: w, uSa: sa, uSb: sb, uCap2: [A.y, B.y, kk, kalk], uKa: A.olcek, uKb: B.olcek,
     uSon: son, uZemin: zemin, uNokta: nokta, uLamba: birim(geri.map((v, i) => v * .55 - sagY[i] * .55 + (i === 1 ? .75 : 0))),
-    uAy: birim([-Math.sin(ayA) * Math.cos(ayY), Math.sin(ayY), -Math.cos(ayA) * Math.cos(ayY)]),
-    uOl: boy * f / 2, uE: [en, boy], uR: ara(.075, .078, dik), uPar: ara(1, 1.2, dik), uSag: sagY.map(v => v * tan * oran), uYuk: yuk.map(v => v * tan),
+    uAy: ay, uAyE: [iz(0) / iz(3), iz(1) / iz(3), ayR / tan],
+    uOl: boy * f / 2, uE: [en, boy], uR: ayR, uPar: ara(1, 1.2, dik), uSag: sagY.map(v => v * tan * oran), uYuk: yuk.map(v => v * tan),
     uIle: geri.map((v, i) => -v - sagY[i] * sag * tan * oran - yuk[i] * asagi * tan),
     // dolu gövdeler: A, B ve kutu için ayrı sayılar
     agA: { uS: sa, uCap: A.y, uTas0: [0, A.y, 0, A.olcek], uTas: [0, A.y, 0, A.olcek], uUc: uclar(A), uGec: a === b ? [0, 0] : [1, m] },
     agB: { uS: sb, uCap: B.y, uTas0: [0, B.y, 0, B.olcek], uTas: [0, B.y, 0, B.olcek], uUc: uclar(B), uGec: m ? [2, m] : [0, 0] },
-    agK: { uS: sa.map((v, i) => ara(v, sb[i], kk)), uCap: ara(A.y, B.y, kk), uTas0: ta, uTas: [0, 1, 2, 3].map(i => ara(ta[i], tb[i], kk) + (i === 1 ? kalk : 0)), uUc: [9, -9], uGec: a === b && m ? [2, m * 1.25 - .1] : [0, 0] },
+    agK: { uS: sa.map((v, i) => ara(v, sb[i], kk)), uCap: ara(A.y, B.y, kk), uTas0: ta, uTas: [0, 1, 2, 3].map(i => ara(ta[i], tb[i], kk) + (i === 1 ? kalk : 0)), uUc: [9, -9], uGec: m ? [3, m] : [0, 0] },
     uUc3: ara(A.y + A.cer[2] * A.olcek, B.y + B.cer[2] * B.olcek, m),
     yansima: w[1] * .5 + w[0] * .22 + w[3] * .06,
   };
