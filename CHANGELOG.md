@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Veri PR’ları denetim ve onay bekler
+
+- Oran, GTİP, liste ya da vergi hesabı değiştiren PR’lar artık öbür yardımcının resmî kaynak kontrolünü ve proje sahibinin onayını bekler; testlerin geçmesi yetmez. Yalnız çalışma kuralları değişti, sitede değişiklik yok.
+
 ## 26.12.2026: Akademi’nin bölüm testi on bire ayrıldı
 
 - Akademi’nin on bir bölümünü tek testte gezen tarayıcı testi, sunucu yavaşlayınca 30 saniyelik süreyi aşıp ilgisiz değişikliklerde de düşüyordu (olağan süresi 20 saniye). Artık her bölümün kendi testi var; en uzunu 6 saniye sürdü. Kontroller aynı, sitede değişiklik yok.
