@@ -7,7 +7,7 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 | Vergi Masası | `hesap/` | `modules/hesap-motoru.js` | | Hesabı `kemt/calculate.js` yapar; damping ve korunma yalnız uyarı olarak görünür, tutara eklenmez |
 | Araştırma | `kart/` | | | GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı. Ne sormalı (`kart/soru.js`, `modules/ayirt-edici.js`), Gerekçe sayfası (`kart/gerekce.js`), Kararlarım (`modules/kararlar.js`, yalnız tarayıcıda) |
 | KEMT varakası | `kemt/` | `kemt/calculate.js` | | Yazdırma öncesi kontrol `modules/ikinci-goz.js` |
-| GTİP Saptırması Avcısı | `avci/` | `modules/avci.js` | | Proje sahibinin açık onayıyla birleştirildi |
+| GTİP Saptırması Avcısı (Tarife Karşılaştırma) | `avci/` | `modules/avci.js`, aday pozisyonlar `modules/emsal-motoru.js` | `data/btb/`, `data/tarife/karistirma.json` (türetilmiş) | Ölçüm `scripts/avci-olcum.mjs`; motor değişince önce/sonra aynı kümede ölçülür. Alt sınırlar `tests/avci-isabet.test.js` |
 | Yabancı Plakalı Taşıtlar | `tasit/` | `modules/tasit.js` | `data/tasit/` | Proje sahibinin açık onayıyla birleştirildi |
 | Yolcu Muayenesi | `yolcu/` | `modules/yolcu.js` | `data/yolcu/` | Arayüz `tasit/style.css` bileşenlerini kullanır; proje sahibi “onayımı beklemeden yap” dedi |
 | Hızlı Kargo | `kargo/` | `modules/kargo.js` | `data/kargo/` | 24.12.2026, proje sahibinin isteği; Yolcu’nun arayüz bileşenlerini kullanır |
