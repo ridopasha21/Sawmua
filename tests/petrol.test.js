@@ -44,7 +44,7 @@ test('Sonuçlar: KDV ve ÖTV yalnız aramada istisna, çelişen ve sessiz kalan 
   assert.deepEqual(s.otv.yalniz, ['870520']);
   assert.match(s.kkdf.gorusler[0][1], /kapsamaz/); assert.match(s.emy.metin, /2018\/11973.*10435 sayılı Kararla kaldırıldı/);
   // Dava görüşü genel kural gibi yazılmaz: idarenin sözü savunma, sonuç yalnız o davanın
-  for (const id of ['damping', 'emy']) { assert.match(s[id].metin, /petrol araması ithalatı davasındandır.*taşınamaz/); assert.match(s[id].gorusler[0][1], /^Bu davada.*savundu\.$/); }
+  for (const id of ['damping', 'emy']) { assert.match(s[id].metin, /petrol araması ithalatı davasındandır.*taşınamaz/); assert.match(s[id].gorusler[0][1], /^Bu davada.*savundu\.$/); assert.match(s[id].gorusler[1][1], /iptalini.*oyçokluğuyla onadı/); }
   assert.doesNotMatch(JSON.stringify(SATIRLAR), /Ödenir|ABD menşeli eşya/);
 });
 
