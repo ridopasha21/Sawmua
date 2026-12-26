@@ -74,3 +74,12 @@ test('320 piksel telefonda arama alanı, düğmesi ve sonuçları taşmaz', asyn
     await alan(page).fill('gümrük yönetmeliği'); await expect(sonuclar(page).first()).toBeVisible(); await tasmaz();
   }
 });
+
+test('Araştırma’nın üst düğmeleri telefonda başlığın üstüne binmez', async ({ page }) => {
+  for (const width of [390, 360, 320]) {
+    await page.setViewportSize({ width, height: 700 }); await page.goto('/kart/');
+    await expect(page.getByRole('button', { name: 'Menü' })).toBeVisible(); await expect(page.getByRole('button', { name: 'Sitede ara' })).toBeVisible();
+    const pay = await page.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.kart-ust-baslik')); return document.querySelector('.kart-ust-eylemler').getBoundingClientRect().left - r.getBoundingClientRect().right; });
+    expect(pay, String(width)).toBeGreaterThanOrEqual(0);
+  }
+});
