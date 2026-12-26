@@ -2,6 +2,7 @@ import { BELGELER, DEGISIKLIKLER } from '../data/mevzuat.js';
 import { REHBERLER } from '../data/rehberler.js';
 import { ara, eskimis } from '../modules/mevzuat-search.js';
 import { TUR_SIRASI, bolumler, enIyiMadde, kutuphane, resmiAdres, sade, turAdi, vurgula } from '../modules/mevzuat-kutuphane.js';
+import { GECMISI_OLAN, guncelMi, metinBul, oncekiGun } from '../modules/mevzuat-gecmis.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -278,7 +279,7 @@ function harita(b) {
   return box;
 }
 
-async function belgeAc(id, madde) {
+async function belgeAc(id, madde, gun) {
   const b = K.belge(id), host = $('belge-gorunum');
   if (!$('liste-gorunum').hidden) listeYeri = scrollY;
   $('liste-gorunum').hidden = true; host.hidden = false; host.replaceChildren();
@@ -305,13 +306,46 @@ async function belgeAc(id, madde) {
   if (!madde) scrollTo(0, 0);
   if (!b.x) { metin.append(el('h2', 'Metin'), el('p', b.o ? 'Bu genelgenin üzerinde “Hizmete özel” yazıyor. Bakanlık belgeyi kendi sitesinde yayımlıyor; metni burada tutulmuyor, yukarıdaki düğmeyle resmî kaynağından aç.' : 'Bu belgenin metni sitede yok; resmî kaynaktan aç.', 'muted')); return; }
   metin.append(el('p', 'Metin yükleniyor…', 'muted'));
-  let m; const belirtec = location.hash;
-  try { m = await bir(`metin/${b.i}.json`); } catch { metin.replaceChildren(el('p', 'Metin yüklenemedi. Bağlantını kontrol edip yeniden dene ya da resmî metni aç.')); return; }
+  let m, G = null; const belirtec = location.hash;
+  try { [m, G] = await Promise.all([bir(`metin/${b.i}.json`), GECMISI_OLAN.includes(b.i) ? bir(`../mevzuat-gecmis/${b.i}.json`).catch(() => null) : null]); } catch { metin.replaceChildren(el('p', 'Metin yüklenemedi. Bağlantını kontrol edip yeniden dene ya da resmî metni aç.')); return; }
   if (belirtec !== location.hash) return;
-  metinCiz(metin, b, m, madde);
+  metinCiz(metin, b, m, madde, G, gun);
 }
 
-function metinCiz(host, b, m, madde) {
+/** Maddenin eski hâli: işlem tarihi yazılınca o gün yürürlükte olan metin, dönemi ve Resmî Gazete kaynağıyla. */
+function eskiHali(b, x, G, gun) {
+  const L = G.maddeler[x.n], d = el('details', '', 'mvz-bag mvz-eski'), id = 'eski-' + x.n;
+  d.append(el('summary', `Eski hâli · ${L.length - 1} kez değişti`));
+  const kur = () => {
+    const satir = el('div', '', 'mvz-eski-tarih'), et = el('label', 'İşlem tarihi'), g = Object.assign(el('input'), { type: 'date', id, min: L[0].bas, max: today });
+    et.htmlFor = id; satir.append(et, g);
+    const donem = el('div', '', 'mvz-cipler'), sonuc = el('div', '', 'mvz-eski-metin'); donem.setAttribute('role', 'group'); donem.setAttribute('aria-label', 'Yürürlük dönemleri'); sonuc.setAttribute('aria-live', 'polite');
+    L.forEach((s, i) => { const c = el('button', tr(s.bas) + (L[i + 1] ? ' – ' + tr(oncekiGun(L[i + 1].bas)) : ' – bugün'), 'mvz-cip'); c.type = 'button'; c.onclick = () => { g.value = s.bas; goster(true); }; donem.append(c); });
+    const goster = yaz => {
+      const s = metinBul(L, g.value); sonuc.replaceChildren();
+      [...donem.children].forEach((c, i) => c.setAttribute('aria-pressed', String(i === s?.sira)));
+      if (yaz) history.replaceState(history.state, '', adres(b, x.n) + (s ? '&t=' + g.value : ''));
+      if (!g.value) { sonuc.append(el('p', 'İşlem tarihini yaz ya da bir dönem seç.', 'muted')); return; }
+      if (!s) { sonuc.append(el('p', `Bu Kanun ${tr(L[0].bas)} tarihinde yürürlüğe girdi. Daha eski tarihin metni burada yok.`, 'warning')); return; }
+      sonuc.append(el('p', s.t === null ? 'Bu dönemde madde yürürlükte değildi.' : s.son ? 'Bu tarihte bugünkü metin yürürlükteydi.' : `${tr(s.bas)} ile ${tr(s.bit)} arasında yürürlükte olan metin:`, 'mvz-eski-donem'));
+      if (s.t !== null && !s.son) { const k = el('blockquote'); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
+      const k = el('p', s.ozet + ' Kaynak: ', 'muted');
+      s.kaynak.forEach(([ad, md], i) => { const r = G.kaynaklar[ad]; k.append(i ? ', ' : '', link(r.ad + (md && ad !== '4458' ? ' m.' + md : ''), r.url), ` (RG ${tr(r.rg)}/${r.sayi})`); });
+      sonuc.append(k);
+    };
+    g.oninput = () => goster(true);
+    d.append(satir, donem, sonuc);
+    if (!guncelMi(L, x.t)) d.append(el('p', 'Doğrulanmadı: Bu madde yakında değişti, son değişiklik buraya henüz işlenmedi. Son dönem için resmî metne bak.', 'warning'));
+    d.append(el('p', 'Yalnız o gün yürürlükte olan metin gösterilir. Geçiş hükümleri ve lehe uygulama ayrıca değerlendirilir.', 'muted'));
+    if (gun) g.value = gun;
+    goster(false);
+  };
+  d.addEventListener('toggle', () => { if (d.children.length < 2) kur(); });
+  if (gun) d.open = true;
+  return d;
+}
+
+function metinCiz(host, b, m, madde, G, gun) {
   host.replaceChildren(el('h2', 'Metin'));
   if (b.x === 2) host.append(el('p', 'Bu metin taranmış belgeden okundu; harf hataları olabilir. Resmî belgeyle karşılaştır.', 'warning'));
   const sayi = K.maddeSayilari(b.i), numarali = m.filter(x => x.n);
@@ -319,6 +353,11 @@ function metinCiz(host, b, m, madde) {
     const ara = el('div', '', 'mvz-ic-ara'), l = el('label', numarali.length > 6 ? 'Belge içinde ara ya da madde numarası yaz' : 'Belge içinde ara'), i = el('input'); i.type = 'search'; i.id = 'ic-ara'; l.htmlFor = 'ic-ara';
     const s = el('p', '', 'muted'); s.setAttribute('role', 'status');
     i.oninput = () => suz(i.value.trim(), s); ara.append(l, i, s); host.append(ara);
+  }
+  if (G) {
+    const p = el('p', 'Eski hâli hazır maddeler: ', 'muted');
+    Object.keys(G.maddeler).forEach((n, i) => p.append(i ? ', ' : '', Object.assign(el('a', maddeYaz(n)), { href: adres(b, n) })));
+    p.append('. Öteki maddelerde yalnız bugünkü metin var.'); host.append(p);
   }
   const kutular = [], B = bolumler(m), once = new Map(B.baslik.map(b => [b.sira, b.satirlar])), devreden = new Set(B.baslik.filter(b => b.devir).map(b => b.sira));
   if (numarali.length > 20) host.append(icindekiler(b, m, B.baslik));
@@ -343,6 +382,7 @@ function metinCiz(host, b, m, madde) {
         k.append(d);
       }
     }
+    if (x.n && G?.maddeler[x.n]) k.append(eskiHali(b, asil, G, x.n === madde ? gun : null));
     k.append(g); host.append(k);
   }
   // Uzun belgede yazı, görünür olmaya yaklaşınca basılır.
@@ -402,7 +442,7 @@ function sadeMetin(e) { if (!sadeBellek.has(e.x)) sadeBellek.set(e.x, sade((e.x.
 
 function yon() {
   const h = new URLSearchParams(location.hash.slice(1)), id = h.get('belge');
-  if (id && K) { belgeAc(id, h.get('m')); return; }
+  if (id && K) { belgeAc(id, h.get('m'), h.get('t')); return; }
   if (id) return;
   const donus = !$('belge-gorunum').hidden;
   $('belge-gorunum').hidden = true; $('liste-gorunum').hidden = false; document.title = 'Mevzuat · sawmua';
