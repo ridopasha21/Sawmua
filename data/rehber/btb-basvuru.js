@@ -1,0 +1,96 @@
+// Bağlayıcı tarife bilgisi (BTB) başvuru yolu. Kendi anlatımımızdır; her adım resmî metne bağlıdır.
+// Tarife sınıflandırmasına girmez. Kaynaklar 26.12.2026'da okundu.
+const TEBLIG = '9.5.21559', KANUN = '1.5.4458', YONETMELIK = '7.5.13472', TARIFE_BILGISI = '9.5.12579';
+const SSS = { ad: 'Ticaret Bakanlığı · Tarife soruları', url: 'https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/ticari/tarife' };
+const SISTEM = { ad: 'BTB E-Başvuru Sistemi', url: 'https://uygulama.gtb.gov.tr/BTBBasvuru/AnaSayfa' };
+const KILAVUZ = { ad: 'BTB E-Başvuru Kılavuzu (PDF)', url: 'https://uygulama.gtb.gov.tr/BTBBasvuru/docs/klvzyy.pdf' };
+const NOTLAR = { ad: 'Başvuru yapmadan önce okuyunuz (PDF)', url: 'https://uygulama.gtb.gov.tr/BTBBasvuru/docs/btb_not.pdf' };
+const AYM = { ad: 'Anayasa Mahkemesi kararı, E.2025/269, K.2026/72 (PDF)', url: 'https://www.resmigazete.gov.tr/eskiler/2026/06/20260602-6.pdf' };
+const FORM = { ad: 'BTB Başvuru Formu (PDF)', url: 'https://ticaret.gov.tr/data/5d48373913b8762b40ceae6d/BTBbasform.pdf' };
+
+export const REHBER = {
+  id: 'btb-basvuru',
+  baslik: 'BTB başvurusu: ürünün kodunu resmen sor',
+  ozet: 'Ürününün gümrük kodundan (GTİP) emin değilsen, mal gelmeden yazılı ve bağlayıcı bir karar isteyebilirsin. Karar ücretsizdir ve 6 yıl geçerlidir.',
+  kontrol: '2026-12-26',
+  kisaAd: { [TEBLIG]: 'BTB Tebliği', [KANUN]: 'Gümrük Kanunu', [YONETMELIK]: 'Gümrük Yönetmeliği', [TARIFE_BILGISI]: 'Tarife Bilgisi Tebliği (Seri No: 11)' },
+  bolumler: [
+    { id: 'btb-nedir', ad: 'BTB ne işe yarar?', giris: 'BTB, bağlayıcı tarife bilgisinin kısaltmasıdır.', adimlar: [
+      { b: 'Kodu gümrük belirler, karar gümrüğü bağlar',
+        m: ['BTB, ürünün hangi koda girdiğini gösteren idari karardır. Aynı ürün geldiğinde gümrük bu kodu uygular.',
+          'Yalnız kodu bağlar; kıymeti ve menşei bağlamaz. Karardan önce tamamlanmış işlemlerde kullanılamaz.'],
+        d: [[TEBLIG, '4'], [TEBLIG, '15'], [TEBLIG, '16'], [KANUN, '9']] },
+      { b: 'Yalnız hak sahibi yararlanır',
+        m: ['Kanun, kararın gümrüğü hak sahibine karşı bağladığını söyler. Hak sahibi, BTB’nin adına düzenlendiği kişidir. Başkasının BTB’si sana fikir verir ama kendi BTB’nin yerine geçmez.'],
+        d: [[KANUN, '9'], [TEBLIG, '3']] },
+      { b: 'Önce verilmiş kararlara bak',
+        m: ['Geçerli BTB’ler herkese açıktır; aramak için giriş gerekmez. Benzer ürüne verilmiş karar, başvurunu hazırlarken yol gösterir.'],
+        d: [SISTEM, KILAVUZ] },
+    ], git: [{ ad: 'Sitede BTB ara', url: '../gtip/#btb' }] },
+    { id: 'btb-hazirlik', ad: 'Başvurmadan önce', giris: 'Kararın hızı ve doğruluğu, ürünü ne kadar iyi anlattığına bağlıdır.', adimlar: [
+      { b: 'Her ürün için ayrı başvur',
+        m: ['Bir başvuruda yalnız bir kalem eşya olur.', 'Aynı ürün için yalnız bir kez başvurabilirsin. Geçerli BTB’n varken aynı ürüne ikinci BTB düzenlenirse hepsi, verildikleri tarihten başlayarak hükümsüz olur.'],
+        d: [[TEBLIG, '7'], [TEBLIG, '9'], [KANUN, '241'], AYM],
+        uyari: 'Tebliğ, ikinci BTB için Gümrük Kanunu m.241/1’deki cezayı da yazar. Anayasa Mahkemesi bu fıkranın ikincil düzenlemelere ilişkin kısmını iptal etti; iptal 2 Haziran 2026’da yayımlandı. Bugünkü işlemde yalnız Tebliğ’deki bu atfa dayanarak ceza verilemez. Daha eski işlem kendi tarihine göre ayrıca incelenir.' },
+      { b: 'Ürünü ayrıntılı anlat',
+        m: ['Ne olduğunu, neyden yapıldığını, nasıl üretildiğini, kıymetini ve nerede kullanıldığını yaz. Marka ve model bilgisini ekle.', 'Tahmin ettiğin kodu yazmak isteğe bağlıdır.'],
+        d: [[TEBLIG, '11'], [TEBLIG, '12']],
+        uyari: 'Yanlış ya da eksik bilgiye dayanan BTB iptal edilir.' },
+      { b: 'Ekleri topla',
+        m: ['Ürünü tanıtan numune, fotoğraf, plan, kroki ya da başka belge ekle. Yabancı dilde basılmış belgenin yeminli tercümesi gerekir.', 'Ürünü daha önce ithal ya da ihraç ettiysen beyannamenin ve eklerinin fotokopisini koy. Gizli kalmasını istediğin bilgiyi ayrıca belirt.'],
+        d: [[TEBLIG, '11'], [YONETMELIK, '28']] },
+      { b: 'BTB verilmeyen eşyaya dikkat et',
+        m: ['Gümrük Yönetmeliği m.196/1-a’da sayılan eşya (27, 28 ve 29 uncu fasılların büyük bölümü ile bazı kimyasal ve plastik pozisyonları) perakende ambalajda değilse BTB başvurusu yapılamaz.',
+          'Bu durumda bölge müdürlüğünden “tarife bilgisi” istenebilir. O bir görüştür; bağlayıcı değildir.'],
+        d: [[TEBLIG, '8'], [YONETMELIK, '196'], [TARIFE_BILGISI, '12']] },
+    ] },
+    { id: 'btb-basvur', ad: 'Nereye, nasıl başvurulur?', giris: 'İki yol var: internetten ya da kâğıt formla.', adimlar: [
+      { b: 'Altı bölge müdürlüğünden biri',
+        m: ['BTB’yi İstanbul, Ege, Orta Anadolu, Orta Akdeniz, Doğu Marmara ve Uludağ Gümrük ve Dış Ticaret Bölge Müdürlükleri verir. Başka bölge müdürlüğüne başvurulmaz.'],
+        d: [[TEBLIG, '4'], SSS] },
+      { b: 'İnternetten: önce yetki al',
+        m: ['Firma yetkilisi önce bir gümrük müdürlüğünden BİLGE kullanıcı adı ve şifresi alır.', 'Sonra başvuracağı bölge müdürlüğüne dilekçe verip “BTB Başvuru Firma Yetkisi” ister.'],
+        d: [NOTLAR, KILAVUZ] },
+      { b: 'İnternetten: başvuruyu doldur ve imzala',
+        m: ['BTB E-Başvuru Sistemi’nde “Yeni BTB Başvurusu”nu aç, bölge müdürlüğünü seç, bilgileri ve eşyanın fotoğrafını ekle.', 'Önce tarih yazmadan kaydet: başvuru numarası alırsın ve kayıt “Eksik Başvurularım”da durur. Tarih yazılınca kayıt değiştirilemez; ek belgeleri ondan önce yükle.',
+          'E-imza ile bitir ya da ıslak imzayı seç. Islak imzada formu yazdırıp imzalar, bölge müdürlüğüne elden verirsin.'],
+        d: [SISTEM, KILAVUZ, NOTLAR],
+        dogrulanmadi: 'Bakanlığın notu e-imza için Internet Explorer ve Java ister. Güncel tarayıcılarda çalışıp çalışmadığı denenmedi; sorun olursa ıslak imza yolu var.' },
+      { b: 'Kâğıt formla',
+        m: ['BTB Başvuru Formu’nu doldurup imzala ve yetkili bölge müdürlüğüne ver. Belgeleri ve değişik açılardan çekilmiş fotoğrafları hem kâğıt hem dijital olarak sun.'],
+        d: [[TEBLIG, '7'], FORM] },
+      { b: 'Masraf',
+        m: ['BTB ücretsizdir. Tahlil, ekspertiz ya da numunenin geri gönderilmesi gerekirse masrafı sen ödersin.'],
+        d: [[TEBLIG, '5'], [KANUN, '8']],
+        uyari: 'Tahlil ücreti yatırılmazsa başvuru reddedilir.' },
+    ] },
+    { id: 'btb-sonuc', ad: 'Başvurudan sonra', giris: 'Başvuruyu bölge müdürlüğündeki bir heyet inceler.', adimlar: [
+      { b: 'Durumu takip et',
+        m: ['Başvurunun durumunu sistemden görebilirsin. Bölge müdürlüğü ek bilgi ya da belge isteyebilir.'],
+        d: [[TEBLIG, '10']],
+        uyari: 'İnternetten yaptığın başvuru reddedilirse ayrıca tebligat gelmez; sistemi kendin kontrol et.' },
+      { b: 'Süre: olağan olarak 3 ay',
+        m: ['3 ayda sonuçlanamayacaksa gümrük, süre bitmeden gecikmenin nedenini ve gereken ek süreyi bildirir.'],
+        d: [[TEBLIG, '14'], [YONETMELIK, '28']] },
+      { b: 'Numuneni geri al',
+        m: ['Numuneyi, BTB sana tebliğ edildikten sonra bir ay içinde al. Alınmayan numuneyi idare değerlendirir.'],
+        d: [[YONETMELIK, '28']] },
+      { b: 'Karara katılmıyorsan itiraz et',
+        m: ['Tebliğden itibaren 15 gün içinde bir üst makama, üst makam yoksa aynı makama dilekçe ver. İtiraz 30 gün içinde karara bağlanır. Reddedilirse idari yargıya gidebilirsin.'],
+        d: [[KANUN, '242'], [TEBLIG, '21']] },
+    ] },
+    { id: 'btb-kullan', ad: 'BTB’yi kullanmak', giris: 'Karar elindeyken bile iki şeyi izle: ürünün aynı kalması ve kararın hâlâ geçerli olması.', adimlar: [
+      { b: 'Ürünün aynı olduğunu sen kanıtlarsın',
+        m: ['Gelen eşya, BTB’de anlatılan eşyayla her bakımdan aynı olmalı. Gümrük, eşya çekilirken BTB’ni bildirmeni isteyebilir.'],
+        d: [[TEBLIG, '16'], [YONETMELIK, '28']] },
+      { b: '6 yıl geçerlidir, erken de bitebilir',
+        m: ['Süre, veriliş tarihinden başlar.', 'Tarife cetveli ya da uyulması gereken Dünya Gümrük Örgütü kararı değişir ve BTB buna uymazsa, değişikliğin Resmî Gazete’de yayımlandığı gün biter. İdare BTB’yi yeniden inceleyip iptal eder ya da değiştirirse, bu karar sana tebliğ edildiği gün biter.', 'Verdiğin bilgi yanlış ya da eksik olduğu için iptal edilirse tebliğ beklenmez; iptal, kararın verildiği tarihten itibaren geçerlidir.'],
+        d: [[TEBLIG, '17'], [TEBLIG, '19'], [TEBLIG, '20'], [KANUN, '9']] },
+      { b: 'Sözleşmen varsa bazı hallerde 6 ay daha',
+        m: ['Üç halde geçerlidir: tarife cetveli değişti, Dünya Gümrük Örgütü kararı değişti ya da idarenin iptal veya değişiklik kararı sana tebliğ edildi. BTB bitmeden önce ona dayanarak bağlayıcı alım ya da satım sözleşmesi yaptıysan, Resmî Gazete yayımından ya da tebliğden itibaren 6 ay daha kullanabilirsin.',
+          'Bu kullanım kanunda sayılan amaçlarla sınırlıdır; ithalat ya da ihracat vergisinin belirlenmesi bunlardan biridir. İthalat, ihracat ya da ön izin belgesi verirsen o belgenin süresi esas alınır.'],
+        d: [[KANUN, '9'], [TEBLIG, '15']],
+        uyari: 'Altı yıllık süre dolduysa, BTB yanlış ya da eksik bilgi yüzünden iptal edildiyse ya da ikinci BTB yüzünden hükümsüzse bu hak yoktur.' },
+    ] },
+  ],
+};
