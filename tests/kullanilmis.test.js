@@ -8,8 +8,9 @@ import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
 const veri = JSON.parse(readFileSync(new URL('../data/gumruk/kullanilmis.json', import.meta.url)));
 const cetvel = new Set(TGTC_KODLARI.split('|').flatMap(g => { const [b, s] = g.split(':'); return s.split(',').map(x => b + x); }));
 
-test('Ek-1: 1310 satır; 11507 ile bölünen iki kod ve bir kod dışında hepsi 2026 cetvelinde, her satırda en az bir grup', () => {
-  assert.equal(veri.satirlar.length, 1310);
+test('Ek-1: 1314 satır, kod tekrarı yok; 11507 ile bölünen iki kod ve bir kod dışında hepsi 2026 cetvelinde, her satırda en az bir grup', () => {
+  assert.equal(veri.satirlar.length, 1314);
+  assert.equal(new Set(veri.satirlar.map(s => s[0])).size, 1314);
   assert.deepEqual(veri.satirlar.filter(s => !cetvel.has(s[0])).map(s => s[0]).sort(), ['820719100000', '842430900000', '851762009000']);
   for (const s of veri.satirlar) assert.ok(s[2] || s[3] || s[4], s[0]);
 });
@@ -35,4 +36,19 @@ test('11507 ile bölünen kod: yeni kodda eski liste satırı notla gösterilir'
   const s = kullanilmisSatiri(veri, '851762009011');
   assert.equal(s.durum, 'var');
   assert.match(s.metin, /8517\.62\.00\.90\.00/);
+});
+
+// 26.12.2026: 1.314 satırın tamamı Resmî Gazete görüntüsüyle hücre hücre karşılaştırıldı; farklı çıkan 14 kod.
+test('Resmî Gazete’den farklı okunmuş 14 satır düzeltildi', () => {
+  const s = k => veri.satirlar.find(x => x[0] === k)?.slice(1);
+  const bekle = {
+    '847170301000': ['', 0, 1, 0, '', '', '', 18],
+    '880622900000': ['ç', 0, 1, 0, '', '', '', 27], '880692000000': ['ç', 0, 1, 0, '', '', '', 27],
+    '910990000000': ['a', 0, 1, 0, '', '', '', 31], '940110001000': ['', 0, 1, 0, '', '', '', 31], '940320200011': ['', 0, 1, 0, '', '', '', 31],
+    '940320809000': ['', 1, 1, 0, '20', 'Kilogram', '', 31], '940360909000': ['', 1, 0, 0, '20', 'Kilogram', '', 31],
+    '940370000011': ['', 0, 1, 0, '', '', '', 31], '940370000019': ['', 0, 1, 0, '', '', '', 31],
+    '940569200000': ['a', 0, 1, 0, '', '', '', 31], '940569800000': ['a', 0, 1, 0, '', '', '', 31],
+    '940592000000': ['a', 0, 1, 0, '', '', '', 31], '940599000000': ['a', 0, 1, 0, '', '', '', 31],
+  };
+  for (const [k, v] of Object.entries(bekle)) assert.deepEqual(s(k), v, k);
 });

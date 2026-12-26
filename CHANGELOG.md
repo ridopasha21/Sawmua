@@ -1,5 +1,23 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Tarife Karşılaştırma motoru BTB kararlarından yararlanıyor
+
+- Yalnız GTİP yazılınca o kodla karışabilecek başka pozisyonlar nedenleriyle çıkar: aynı BTB gerekçesinde birlikte incelenen pozisyonlar, benzer eşyanın başka pozisyona alındığı BTB’ler, bölüm ve fasıl notlarındaki atıflar, birbirine çok benzeyen pozisyon başlıkları. Her pozisyon için kaç kodda daha yüksek vergi, gözetim, damping, izin gibi yükümlülük bulunduğu yazılır.
+- Cetvelde adı geçmeyen eşya (airfryer, puset, drone) BTB’ler, hazır eşya listesi ve kısa bir günlük ad sözlüğüyle pozisyona bağlanır. Kelimeler bütün olarak karşılaştırılır. Dayanak yoksa kod yerine eşyayı tanımaya yarayan sorular çıkar.
+- Risk derecesi somut göstergeye bağlandı: daha ağır yükümlülüklü bir kodun bulunması tek başına risk sayılmaz. Eşya bilgisi yoksa derece verilmez. Yalnız hazır eşya önerisine dayanan aday “yüksek” üretmez.
+- Karşılaştırmaya ithalat izni, tarife kontenjanı ve kullanılmış eşya şartı eklendi. AB karar sayısı ve ABD seçkisi yalnız karşılaştırma içindir.
+- Ölçüm (motorun ayarında kullanılmayan 200 BTB; sınanan karar ve benzerleri çıkarılarak): doğru pozisyon ilk beşte %28 → %80; doğru koda orta ya da yüksek uyarı %80 → %14. Yanlış kodların %17,5’inde uyarı çıkmıyor. Motorun görmediği 125 günlük adda doğru pozisyon %33 → %84. Oranlar ve listeler değişmedi.
+
+## 26.12.2026: Kullanılmış makine soruları Araştırma ve GTİP Sörfü'nde
+
+- Kullanılmış eşya satırında kısa sorular açılır: üretim yılı, yatırım teşvik belgesi, ağırlık ve adet. Aranacak izin (0970 ya da 0962), asgari kıymet, uymayan şart, başvuru yolu ve belgeler aynı yerde yazar. Sorular makineye göre değişir; cevaplar kaydedilmez ve gönderilmez. Kaynak: İthalat 2026/9.
+- “İkinci el torna tezgahı” gibi aramalarda konu sözü ayrılır, eşyanın adı aranır. Sörf’teki rozet kıymet ve yaş sınırını da yazar (ör. Kullanılmış 15 $/kg).
+- 2026 dışındaki tarihte eski kıymetle hesap yapılmaz. Proje sahibinin isteği ve onayıyla; ayrı sayfa açılmadı.
+
+## 26.12.2026: Kullanılmış eşya listesinde 14 kod düzeltildi
+
+- Kullanılmış eşya listesinin (İthalat: 2026/9, Ek-1) 1.314 satırı Resmî Gazete ile hücre hücre karşılaştırıldı; farklı okunan 14 kod düzeltildi. Beş kod listede yok görünüyordu, dört kodda 20 $/kg şartı yanlıştı, beş kodda dipnot yanlıştı. Öbür yardımcının resmî kaynak kontrolünde 14 kodun hepsi uyuştu; proje sahibinin onayıyla alındı.
+
 ## 26.12.2026: Tarife izahnamesi Fasıl 65–83’te
 
 - GTİP kartındaki izahname açıklamaları 64’ten sonra 65–83 arası on sekiz fasılda da görünür (77 saklı): şapka, şemsiye, taş, seramik, cam, kıymetli taş ve metaller, demir-çelik, öbür adi metaller, el aletleri. Kaynak aynı tebliğin eki (s. 1423–1754).

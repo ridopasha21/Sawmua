@@ -7,7 +7,8 @@ export const kullanilmisYukle = (url = new URL('../data/gumruk/kullanilmis.json'
   soz ??= fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { soz = null; throw e; });
 
 const rakam = g => String(g ?? '').replace(/\D/g, '');
-const KAYNAK = { ad: 'İthalat: 2026/9 · Kullanılmış veya yenileştirilmiş eşya (Ek-1)', url: 'https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M3-14.pdf' };
+// Tebliğin sayısı ve adresi listenin kendi künyesinden okunur; yeni yılın listesi gelince kendiliğinden değişir.
+const kaynakYaz = m => ({ ad: (/\((İthalat: [^)]+)\)/.exec(m?.teblig ?? '')?.[1] ?? 'İthalat tebliği') + ' · Kullanılmış veya yenileştirilmiş eşya (Ek-1)', url: m?.url ?? 'https://ticaret.gov.tr/ithalat/kullanilmis-veya-yenilestirilmis-esya-ithalati' });
 
 export function kullanilmisBul(veri, gtip) {
   const d = rakam(gtip);
@@ -24,7 +25,7 @@ export function kullanilmisBul(veri, gtip) {
 }
 
 export function kullanilmisSatiri(veri, gtip) {
-  const kaynak = KAYNAK;
+  const kaynak = kaynakYaz(veri?.meta);
   if (!veri) return { durum: 'bilgi', kaynak, metin: 'Kullanılmış eşya listesi yüklenemedi. Kullanılmış veya yenileştirilmiş eşyanın ithalatı her durumda izne tabidir; listeyi tebliğden kontrol et.' };
   const x = kullanilmisBul(veri, gtip);
   if (!x) return { durum: 'bilgi', kaynak,

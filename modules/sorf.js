@@ -10,6 +10,7 @@ import { ihtisasYukle } from './ihtisas.js';
 import { kontenjanYukle } from './kontenjan.js';
 import { ugdYukle, ugdBul } from './urun-guvenligi.js';
 import { kullanilmisYukle } from './kullanilmis.js';
+import { listeOzeti } from './kullanilmis-rehber.js';
 import { izinYukle } from './ithalat-izin.js';
 import { ebtiEsle, ebtiYukle } from './ebti.js';
 import { crossEsle, crossYukle } from './cross.js';
@@ -118,6 +119,9 @@ export function satirOzeti(gtip, tarih, v) {
   if (v.ugd && onlem.denetim && !donemDisi(v.ugd, tarih)) {
     const { kesin } = ugdBul(v.ugd, gtip, tarih);
     if (kesin.length) onlem.denetim.etiket = [...new Set(kesin.map(x => x.teblig.no))].join(', ');
+  }
+  if (v.kullanilmis && onlem.kullanilmis?.durum === 'var') {
+    const sart = listeOzeti(v.kullanilmis, gtip, true); if (sart) onlem.kullanilmis.etiket = sart;
   }
   if (v.gozetim) {
     const g = gozetimBul(v.gozetim, gtip);
