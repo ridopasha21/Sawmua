@@ -98,16 +98,28 @@ test('Akademi: çıkmış sorular yalnız resmî adrese gider, giriş isteyen ka
 
 test.describe('kaynak ve bağlantı', () => {
   test('Akademi: internet yokken açılmış ders okunur', async ({ page, context }) => {
-    await ac(page); await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForFunction(async () => (await caches.match(new URL('../data/akademi/sorular/5607.json', location.href))) !== undefined);
+    await ac(page); await page.evaluate(() => navigator.serviceWorker.ready);
+    // waitForFunction söz (promise) döndüren denetimi beklemez; dersin gerçekten indiği poll ile beklenir.
+    await expect.poll(() => page.evaluate(async () => Boolean(await caches.match(new URL('../data/akademi/sorular/5607.json', location.href)))), { timeout: 20000 }).toBe(true);
     await context.setOffline(true); await page.goto('/akademi/#/ders/5607/suc'); await page.reload(); await expect(page.locator('#ekran h1')).toHaveText('Kaçakçılık suçları'); await context.setOffline(false);
   });
 });
 test.describe('veri gelmezse', () => {
   test.use({ serviceWorkers: 'block' });
   test('Akademi: dersler ya da madde metni gelmezse uyarır, yeniden denenir', async ({ page }) => {
-    await page.route('**/data/akademi/sorular/gy.json', r => r.abort()); await page.goto('/akademi/'); await expect(page.getByText('Dersler yüklenemedi')).toBeVisible();
-    await page.unroute('**/data/akademi/sorular/gy.json'); await page.getByRole('button', { name: 'Yeniden dene' }).click(); await expect(page.locator('.ak-bolum')).toHaveCount(11);
+    await page.route('**/data/akademi/dizin.json', r => r.abort()); await page.goto('/akademi/'); await expect(page.getByText('Dersler yüklenemedi')).toBeVisible();
+    await page.unroute('**/data/akademi/dizin.json'); await page.getByRole('button', { name: 'Yeniden dene' }).click(); await expect(page.locator('.ak-bolum')).toHaveCount(11);
+    await page.route('**/data/akademi/sorular/gy.json', r => r.abort()); await page.goto('/akademi/#/kart/ders-gy'); await expect(page.getByText('Dersler yüklenemedi')).toBeVisible();
+    await page.unroute('**/data/akademi/sorular/gy.json'); await page.getByRole('button', { name: 'Yeniden dene' }).click(); await expect(page.getByRole('button', { name: 'Cevabı göster' })).toBeVisible();
     await page.route('**/data/akademi/metin/**', r => r.abort()); await page.goto('/akademi/#/ders/657/odev'); const m = page.locator('#b11 .ak-madde').first(); await m.locator('summary').click(); await expect(m).toContainText('Resmî kaynaktan okuyabilirsin'); await expect(m.locator('a').first()).toHaveAttribute('href', /mevzuat\.gov\.tr/);
+  });
+  test('Akademi: açılışta ders inmez; ders, özet ve soru açılınca yalnız gereken iner', async ({ page }) => {
+    const inen = []; page.on('request', r => { const m = /\/data\/akademi\/(?:dersler|sorular)\/(.+)\.json/.exec(r.url()); if (m) inen.push(m[1]); });
+    await ac(page); await expect(page.locator('.ak-bolum')).toHaveCount(BOLUMLER.length); expect(inen).toEqual([]);
+    await page.goto('/akademi/#/ders/657/odev'); await expect(page.locator('#b4')).toBeVisible(); expect(inen).toEqual(['657', '657']);
+    await page.goto('/akademi/#/ozet'); const o = page.locator('.panel', { has: page.getByRole('heading', { name: '5607', exact: true }) }).locator('.ak-ozet').first();
+    await o.locator('summary').click(); await expect(o.getByRole('heading', { name: 'Tuzaklar' })).toBeVisible(); expect(inen).toEqual(['657', '657', '5607', '5607']);
+    await page.goto('/akademi/#/soru/konu/657-disiplin'); await expect(page.locator('button.ak-sik')).toHaveCount(5); expect(inen).toHaveLength(4);
   });
   test('Akademi: maddesi değişen soru sorulmaz, derste uyarı çıkar', async ({ page }) => {
     // Soru sayısı değişebilir; ölçüt, 125'e dayanan sorunun kalkması ve öbür maddelerin sorularının durmasıdır.
