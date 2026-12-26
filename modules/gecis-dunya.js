@@ -6,7 +6,7 @@ import { KARA, TURKIYE } from './gecis-dunya-noktalari.js';
 
 const RAD = Math.PI / 180, R = 2, EV = [35, 39], KAFES = 92000, YURT = .155, TANE = 430, UCAK_TANE = 420;
 /** Sahnenin tamamlandığı an (sn): her şey birlikte yavaşlayıp durmuş, altın Türkiye ortada. Sayfa bu durgunlukta değişir. */
-export const SON = 1.9;
+export const SON = 1.45;
 /** Uçağın boyunun yarısı (telefonda, ekran noktası). */
 export const UCAK_BOY = 4.6;
 /** Ticaret yollarının uzak uçları (boylam, enlem). Türkiye'den bakınca yönleri birbirinden ayrıdır, yan yana iki yol çift çizgi gibi görünmez; uzun yollar kenardan aşıp dünyanın arkasına dolanır. */
@@ -16,7 +16,7 @@ const SAAT = [1, 8.4];
 /** Uçaklar: yön (1 Türkiye'den gider, -1 Türkiye'ye gelir) ve sahnenin saatiyle kalkış anı (SAAT'in başından küçükse sahne açıldığında yoldadır). Hepsi aynı hızla uçar, sırayla kalkar ve inerler. */
 export const UCUS = { lagos: [-1, -.5], newyork: [-1, 0], seul: [-1, 1.4], delhi: [1, 1.8], reykjavik: [-1, 2.8], antananarivo: [1, 4.2] };
 /** Uçakların yer üstündeki hızı (derece / sahne saati). */
-export const HIZ = 10;
+export const HIZ = 8.5;
 /** Yolun Türkiye'den uzunluğu (derece). */
 export const uzunluk = p => Math.acos(ic(kure(...EV), kure(...p))) / RAD;
 
@@ -96,7 +96,7 @@ export function dunya(tuval, en, boy, kat = 1) {
   let yavasAn = Infinity, yavas = 0;   // zayıf cihazda karaların yarısı sönerek çekilir; birden eksilmez, sıçrama görünmez
   return gecen => {
     // Uzaklık değişmez. Dünya sakin döner, her şey birlikte yavaşlayıp durur (x: 0..1; s: sahnenin saati)
-    const t0 = performance.now(), x = 1 - (1 - sik(gecen / SON)) ** 1.5, s = ara(...SAAT, x), boylam = ara(-18, 27, x), enlem = ara(23, 33, x);
+    const t0 = performance.now(), x = 1 - (1 - sik(gecen / SON)) ** 1.5, s = ara(...SAAT, x), boylam = ara(-6, 27, x), enlem = ara(26, 33, x);
     const geri = kure(boylam, enlem), sag = birim(carp([0, 1, 0], geri)), yuk = carp(geri, sag), lamba = birim(geri.map((v, i) => v - sag[i] * .12 + yuk[i] * .3)), [gx, gy, gz] = geri, [sx, sy, sz] = sag, [ux, uy, uz] = yuk, [lx, ly, lz] = lamba;
     // Ekrandaki yer; öbür yüzde kalan nokta null
     const izdus = (p, ek = 0) => { const d = ic(p, geri), z = uzak - d, a = ic(p, sag), b = ic(p, yuk); if (!ek && d < ufuk && Math.hypot(a, b) / z < R / Math.sqrt(uzak * uzak - R * R)) return null; return [X + a / z * F, Y - b / z * F, z]; };

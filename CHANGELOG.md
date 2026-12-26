@@ -2,7 +2,7 @@
 
 ## 26.12.2026: Bölüm geçişi kısaldı
 
-- Bölümler arası geçiş her seferinde yaklaşık 2,4 saniye; ilk geçişteki on saniyelik, sonrakilerdeki beş buçuk saniyelik hâl kalktı. Görünüş aynı: dünya sakin dönüyor, altın Türkiye'den ticaret yolları yayılıyor, küçük uçaklar sırayla gidip geliyor. Dokunan beklemeden geçer.
+- Bölümler arası geçiş her seferinde yaklaşık 1,8 saniye; ilk geçişteki on saniyelik, sonrakilerdeki beş buçuk saniyelik hâl kalktı. Görünüş aynı: dünya sakin dönüyor, altın Türkiye'den ticaret yolları yayılıyor, küçük uçaklar sırayla gidip geliyor. Dokunan beklemeden geçer.
 - Araştırma bölümlerindeki röntgenli çekici kalktı; bütün bölümlerde aynı geçiş oynuyor. Siteye ilk girişteki açılış aynı.
 - Sahne çok daha hafif çiziliyor, yavaş telefonda takılması azaldı. Hazırlığı açılan sayfayı kilitlemiyor.
 - Vergi, önlem ve hesap değişmedi.
