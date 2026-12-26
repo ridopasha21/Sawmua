@@ -348,3 +348,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - `modules/gtip-picker.js`: başlığa (`.gtip-option-heading`) tıklanınca `headingSuggestions` o başlığın altındaki bütün 12 haneli kodları listeler. Alana yalnız 12 haneli satır yazılır; başlıktan kod tahmin edilmez.
 - `kemt/` dosyaları, tarife verisi ve hesap değişmedi.
+
+### 26.12.2026 · Maviş · BTB tarihi ve kullanılmış eşya kontrolleri
+
+- Tarife Karşılaştırma: #324 denetimindeki gelecek tarihli BTB örneği düzeltildi. Başlangıcı işlem tarihinden sonra olan kayıt, benzerlik ağırlıklarına veya aday gerekçelerine katılmaz. Yüklenen geçerli karar taraması tarihsel arşiv değildir.
+- Kullanılmış eşya: #320 denetimindeki farklı birim kıymetleri birbirini karşılayamaz. 2026/9 Geçici m.1/1 kapsamındaki eski izin ve başvuru, m.1/2–3 sevkiyat süresinden ayrı ele alınır. Oranlar, BTB kayıtları ve Ek-1 verisi değişmedi.

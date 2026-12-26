@@ -9,7 +9,7 @@ import { SON_DONEM } from './donem.js';
 import { fold, kok } from './gtip-ad-arama.js';
 import { kodProfili, avantaj } from './saptirma.js';
 import { agacYolu } from './gtip-karti.js';
-import { dizinKur, pozisyonSirala, karisanPozisyonlar, abKararSayisi, kokler as emsalKokleri } from './emsal-motoru.js';
+import { dizinKur, btbTarihDizini, pozisyonSirala, karisanPozisyonlar, abKararSayisi, kokler as emsalKokleri } from './emsal-motoru.js';
 
 const rakam = g => String(g ?? '').replace(/\D/g, '');
 export const noktali = d => d.length === 12 ? d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5') : d.length === 4 ? d.slice(0, 2) + '.' + d.slice(2) : d;
@@ -95,12 +95,13 @@ export function analiz(girdi, kaynak) {
   const d = rakam(girdi.gtip), tarih = girdi.tarih;
   const sonuc = { gtip: d, tarih, eksikler: [], kaynaklar: [], alternatifler: [], sinyaller: [], kontroller: [], sorular: [], btb: [], risk: null };
   if (d.length !== 12) return { ...sonuc, risk: { duzey: 'yetersiz', gerekce: ['12 haneli GTİP girilmedi.'] } };
-  const dizin = hazirla(kaynak), emsal = dizin.emsal, haric = kaynak.haric ?? null;
+  const dizin = hazirla(kaynak), haric = kaynak.haric ?? null;
   const beyanSatir = dizin.satir.get(d)?.r;
   if (!beyanSatir) {
     const yeni = kaynak.degisiklik?.kaldirilan?.[d];
     return { ...sonuc, risk: { duzey: 'yetersiz', gerekce: [noktali(d) + (yeni ? ' ' + kaynak.degisiklik.rg.split('/')[0] + ' tarihli kararla cetvelden kaldırıldı; yeni kodlar: ' + yeni.map(noktali).join(', ') + '.' : ' ' + SON_DONEM.yil + ' cetvelinde yok.')] } };
   }
+  const emsal = btbTarihDizini(dizin.emsal, tarih);
   const fasil = d.slice(0, 2), beyanPoz = d.slice(0, 4);
   const yolAl = kod => kodYolu(kaynak.agaclar[kod.slice(0, 2)], kod) ?? { satirlar: [], metin: dizin.satir.get(kod).r[2] + ' › ' + dizin.satir.get(kod).r[1] };
   const beyanYol = yolAl(d);
@@ -126,7 +127,7 @@ export function analiz(girdi, kaynak) {
   if (bilgiVar && !taninan.length) sonuc.desteksiz = true;
   // Eşya bilgisine benzeyen BTB'ler (sayfadaki liste)
   sonuc.btb = sirali.flatMap(e => e.btb).filter(x => x.skor >= 0.15).sort((x, y) => y.skor - x.skor).slice(0, 8)
-    .map(({ belge: { kaynak: { no, gtip, tanim, gerekce } }, skor }) => ({ no, gtip, tanim, gerekce, skor, farkli: gtip !== d }));
+    .map(({ belge: { kaynak: { no, gtip, tarih: baslangic, tanim, gerekce } }, skor }) => ({ no, gtip, baslangic, tanim, gerekce, skor, farkli: gtip !== d }));
   const karisan = karisanPozisyonlar(emsal, d, { yol: beyanSatir[1], haric, yalnizBaglar: bilgiVar }), karisanBul = new Map(karisan.map(e => [e.poz, e]));
   const somut = e => e.ciftler.length || e.benzerler.length || e.notlar.length || e.baslikSkor;
   const adaylar = [];
@@ -302,13 +303,13 @@ const kelimeAl = (metin, kokler) => [...new Set(String(metin).split(/[^\p{L}\p{N
 /** Adayın nedenleri, dayanakları ve gösterilecek kararlar. */
 function kanitYaz(a, beyan, beyanPoz, emsal, metin) {
   const nedenler = [], dayanaklar = [], kararlar = [], poz = a.kod.slice(0, 4), e = a.kanit, s = a.karisma;
-  const karar = (x, neden) => { if (!kararlar.some(y => y.no === x.no)) kararlar.push({ no: x.no, gtip: x.gtip, tanim: x.tanim, gerekce: x.gerekce, neden }); };
+  const karar = (x, neden) => { if (!kararlar.some(y => y.no === x.no)) kararlar.push({ no: x.no, gtip: x.gtip, baslangic: x.tarih, tanim: x.tanim, gerekce: x.gerekce, neden }); };
   let ozelUyum = false;
   if (e) {
     // Aynı pozisyondaki adayda yalnız o alt pozisyondaki karar neden sayılır
     const kendi6 = x => a.tur !== 'ayni' || x.belge.kaynak.gtip.slice(0, 6) === a.kod.slice(0, 6);
     const b = e.btb.filter(x => kendi6(x) && (x.ortak.length >= 2 || x.skor >= 0.3))[0];
-    if (b) { nedenler.push(b.belge.kaynak.no + ' numaralı BTB’de benzer tanımlı eşya ' + noktali(b.belge.kaynak.gtip) + ' koduna alınmış (“' + kisalt(b.belge.kaynak.tanim, 90) + '”).'); dayanaklar.push('Geçerli BTB kaydı ' + b.belge.kaynak.no); for (const x of e.btb.filter(kendi6).slice(0, 2)) if (x.skor >= 0.15) karar(x.belge.kaynak, 'Benzer tanım'); }
+    if (b) { nedenler.push(b.belge.kaynak.no + ' numaralı BTB’de benzer tanımlı eşya ' + noktali(b.belge.kaynak.gtip) + ' koduna alınmış (“' + kisalt(b.belge.kaynak.tanim, 90) + '”).'); dayanaklar.push('BTB taramasındaki kayıt ' + b.belge.kaynak.no); for (const x of e.btb.filter(kendi6).slice(0, 2)) if (x.skor >= 0.15) karar(x.belge.kaynak, 'Benzer tanım'); }
     if (e.hazir[0]?.skor >= 0.4) nedenler.push('Hazır eşya listesindeki “' + e.hazir[0].belge.kaynak.ad + '” için önerilen kod bu pozisyonda' + (e.hazir[0].belge.kaynak.kontrol ? ' (listede kontrol işareti var)' : '') + '.');
     if (e.pTanim >= 0.15 || e.pBaslik >= 0.15) { const o = new Set(e.tanim?.ortak ?? []), w = kelimeAl(metin, o); nedenler.push('Eşya bilgisindeki kelimeler ' + noktali(poz) + ' pozisyonunun cetvel tanımında geçiyor' + (w.length ? ': ' + w.join(', ') : '') + '.'); dayanaklar.push('TGTC tanımı (GYK 1: pozisyon metni)'); }
     if (e.cross[0]?.skor >= 0.4) nedenler.push('ABD CROSS ' + e.cross[0].belge.kaynak.no + ' benzer eşyayı bu pozisyonda sınıflandırmış (karşılaştırma içindir, Türkiye’de bağlayıcı değildir).');
@@ -316,7 +317,7 @@ function kanitYaz(a, beyan, beyanPoz, emsal, metin) {
   }
   if (s) {
     if (s.ciftler.length) { nedenler.push(noktali(beyanPoz) + ' ve ' + noktali(poz) + ' pozisyonları ' + (s.ciftler.length > 1 ? s.ciftler.length + ' BTB kararının' : s.ciftler[0].no + ' numaralı BTB’nin') + ' gerekçesinde birlikte incelenmiş.'); for (const x of s.ciftler.slice(0, 2)) karar(x, 'Gerekçesinde iki pozisyon birlikte'); dayanaklar.push('BTB gerekçesi ' + s.ciftler.slice(0, 3).map(x => x.no).join(', ')); }
-    if (!e && s.benzerler.length) { const b = s.benzerler[0]; nedenler.push('Benzer tanımlı eşya bir BTB’de ' + noktali(b.kendi.gtip) + ', başka bir BTB’de ' + noktali(b.oteki.gtip) + ' koduna alınmış (' + b.kendi.no + ', ' + b.oteki.no + ').'); dayanaklar.push('Geçerli BTB kayıtları'); karar(b.oteki, 'Benzer tanım'); karar(b.kendi, 'Beyan edilen pozisyondaki benzeri'); }
+    if (!e && s.benzerler.length) { const b = s.benzerler[0]; nedenler.push('Benzer tanımlı eşya bir BTB’de ' + noktali(b.kendi.gtip) + ', başka bir BTB’de ' + noktali(b.oteki.gtip) + ' koduna alınmış (' + b.kendi.no + ', ' + b.oteki.no + ').'); dayanaklar.push('BTB taramasındaki kayıtlar'); karar(b.oteki, 'Benzer tanım'); karar(b.kendi, 'Beyan edilen pozisyondaki benzeri'); }
     if (!e && s.baslikSkor) { nedenler.push('İki pozisyonun cetvel başlığı büyük ölçüde aynı kelimelerle yazılmış. ' + noktali(poz) + ': “' + kisalt(emsal.basliklar[poz], 160) + '”'); dayanaklar.push('TGTC pozisyon başlıkları'); }
     if (s.notlar.length) { const n = s.notlar[0]; nedenler.push(n.kaynak + ' ' + noktali(poz) + ' pozisyonunu ayırıyor: “' + kisalt(n.metin, 140) + '”'); dayanaklar.push(n.kaynak + ', satır ' + n.satir + ': “' + kisalt(n.metin, 220) + '”'); }
   }

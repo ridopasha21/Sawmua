@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: BTB tarihi ve kullanılmış eşya kontrolleri
+
+- Tarife Karşılaştırma’da işlem tarihinden sonra başlayan BTB kararları önerilere ve gerekçelere girmez. Sonuç bulunamazsa bunun yalnız taranan kayıtlar için geçerli olduğu belirtilir.
+- Kullanılmış eşya rehberi asgari kıymeti eşya başına denetler. Önceki izin ve başvuru ile süreli sevkiyat geçişini ayrı değerlendirir.
+
 ## 26.12.2026: Ana sayfa herkese sesleniyor, site geneline arama
 
 - Ana sayfanın en üstünde “Ne arıyorsun?” alanı, diğer sayfaların üstünde “Ara” düğmesi var. “tev” TEV hesabının kendisini, “telefon getirmek” ilgili soruyu, GTİP numarası Araştırma’yı, kanun numarası mevzuatı açar. Bulunamayan sözde sonuç uydurulmaz.

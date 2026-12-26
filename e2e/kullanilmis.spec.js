@@ -21,6 +21,7 @@ test('Araştırma: ikinci el makine adla aranır, kartta sorular ve asgari kıym
   const p = page.locator('#belgeler .kul-panel');
   await expect(p).toHaveAttribute('open', '', { timeout: 15000 });
   await expect(p.locator('summary').first()).toBeInViewport();
+  await cevap(p, 'gecisVar', 'hayir').click();
   // Teşvik cevabı gelmeden ağırlık sorulmaz, tutar gösterilmez
   // Listede bu kod için yaş sınırı yok: üretim yılı sorulmaz
   await expect(cevap(p, 'tesvik', 'hayir')).toBeVisible();
@@ -30,7 +31,7 @@ test('Araştırma: ikinci el makine adla aranır, kartta sorular ve asgari kıym
   await cevap(p, 'tesvik', 'hayir').click();
   await expect(p.locator('.kul-sonuc')).toContainText('Bir makinenin ağırlığı (kg)');
   await p.locator('[name=kul-agirlik]').fill('12.000');
-  await expect(p.locator('.kul-tutar')).toHaveText('En az 180.000 $');
+  await expect(p.locator('.kul-tutar')).toHaveText('Bir eşya için en az 180.000 $');
   await expect(p.locator('.kul-baslik')).toHaveText('0970 izni için başvurabilirsin');
   await p.locator('summary', { hasText: 'Nereye, nasıl başvurulur?' }).click();
   await expect(p).toContainText('İthalat Belge İşlemleri');
@@ -53,10 +54,11 @@ test('Araştırma: 2027 tarihinde 2026 kıymeti hesaplanmaz; cevaplar tarih değ
   const p = page.locator('#belgeler .kul-panel');
   await expect(p).not.toHaveAttribute('open', '');
   await p.locator('summary').first().click();
+  await cevap(p, 'gecisVar', 'hayir').click();
   await p.locator('[name=kul-uretim]').fill('2018');
   await cevap(p, 'tesvik', 'hayir').click();
   await p.locator('[name=kul-agirlik]').fill('12.000');
-  await expect(p.locator('.kul-tutar')).toHaveText('En az 360.000 $');
+  await expect(p.locator('.kul-tutar')).toHaveText('Bir eşya için en az 360.000 $');
   await page.goto('/kart/?gtip=843351000029&tarih=2027-01-05');
   await p.locator('summary').first().click();
   await expect(p.locator('.kul-baslik')).toHaveText('Bu tarih için liste henüz işlenmedi');
@@ -73,17 +75,20 @@ test('Araştırma: liste dışı kod ve havacılık sorusu; dar telefonda ve koy
   await page.locator('#oneriler button', { hasText: '8429.52.10.00.00' }).click();
   const p = page.locator('#belgeler .kul-panel');
   await expect(p.locator('summary', { hasText: 'Kullanılmışsa nasıl başvurulur?' })).toBeVisible({ timeout: 15000 });
+  await cevap(p, 'gecisVar', 'hayir').click();
   await expect(p.locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
   for (const s of await p.locator('.kul-kat > summary').all()) await s.click();
   expect(await sigar(page)).toBe(true);
   await page.goto('/kart/?gtip=841869009919');
   await p.locator('summary').first().click();
+  await cevap(p, 'gecisVar', 'hayir').click();
   await expect(p).toContainText('Sivil hava taşıtı');
   await cevap(p, 'amac', 'evet').click();
   await expect(p.locator('.kul-baslik')).toHaveText('Önce uygunluk yazısı, sonra 0970');
   // 500 gramın altı listedeki satırın dışında: sorulmadan izin yolu gösterilmez
   await page.goto('/kart/?gtip=880622900000');
   await p.locator('summary').first().click();
+  await cevap(p, 'gecisVar', 'hayir').click();
   await cevap(p, 'amac', 'evet').click();
   await expect(p.locator('.kul-baslik')).toHaveText('Sonuç için gerekenler');
   await cevap(p, 'hafif', 'evet').click();
@@ -104,9 +109,10 @@ test('Sörf: ikinci el makine aranır; rozet kıymeti ve yaşı, satırın içi 
   await satir.locator('summary').first().click();
   const p = satir.locator('.kul-panel');
   await expect(p).toHaveAttribute('open', '');
+  await cevap(p, 'gecisVar', 'hayir').click();
   await cevap(p, 'tesvik', 'hayir').click();
   await p.locator('[name=kul-agirlik]').fill('12.000');
-  await expect(p.locator('.kul-tutar')).toHaveText('En az 180.000 $');
+  await expect(p.locator('.kul-tutar')).toHaveText('Bir eşya için en az 180.000 $');
   expect(await sigar(page)).toBe(true);
   // Eşya adı yazılmadan yalnız listedeki satırlar kalır
   await page.fill('#ara', 'kullanılmış makine');
@@ -130,6 +136,7 @@ test('Araştırma: liste dışında yalnız tek cümle, gıdada satır yok; “i
     await page.fill('#q', aranan);
     await page.locator('#oneriler button', { hasText: kod }).click();
     await expect(satir.locator('.kul-panel')).toHaveAttribute('open', '', { timeout: 15000 });
+    await cevap(satir, 'gecisVar', 'hayir').click();
     await expect(satir.locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
     expect(await sigar(page)).toBe(true);
   }
@@ -164,5 +171,28 @@ test('Sörf: listede sorular, liste dışında tek cümle, gıdada satır yok; k
   await expect(giysi).toContainText('Kullanılmış veya yenileştirilmiş ise ithalatı izne tabidir');
   await expect(giysi.locator('.kul-panel')).toHaveCount(0);
   await expect(await ac('040610300000')).not.toContainText('yenileştirilmiş');
-  await expect((await ac('040610300000', 'ikinci el 0406.10.30')).locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
+  const listeDisi = await ac('040610300000', 'ikinci el 0406.10.30');
+  await cevap(listeDisi, 'gecisVar', 'hayir').click();
+  await expect(listeDisi.locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
+});
+
+test('Araştırma: adet toplamı birim eşiğinin yerine geçmez; eski izin ayrı gösterilir', async ({ page }) => {
+  await page.goto('/kart/?gtip=860900100000&tarih=2026-03-01');
+  const p = page.locator('#belgeler .kul-panel');
+  await p.locator('summary').first().click();
+  await expect(p.locator('.kul-baslik')).toHaveText('Sonuç için gerekenler');
+  await cevap(p, 'gecisVar', 'hayir').click();
+  await cevap(p, 'tesvik', 'hayir').click();
+  await p.locator('[name=kul-adet]').fill('2');
+  await p.locator('[name=kul-beyan]').fill('900');
+  await expect(p.locator('.kul-tutar')).toHaveText('Bir eşya için en az 1.000 $');
+  await expect(p).toContainText('hesaplanan toplam: 2.000 $');
+  await expect(p.locator('.kul-baslik')).toHaveText('Bu hâliyle 0970 izni düzenlenemez');
+  await p.locator('[name=kul-beyan]').fill('1.000');
+  await expect(p.locator('.kul-baslik')).toHaveText('0970 izni için başvurabilirsin');
+  await cevap(p, 'gecisVar', 'evet').click();
+  await cevap(p, 'eskiIzin', 'evet').click();
+  await expect(p.locator('.kul-baslik')).toHaveText('Önceki izin belgesini kontrol et (Geçici m.1/1)');
+  await expect(p.locator('.kul-tutar')).toHaveCount(0);
+  await expect(p.locator('summary', { hasText: 'Nereye, nasıl başvurulur?' })).toHaveCount(0);
 });

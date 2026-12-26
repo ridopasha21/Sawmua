@@ -78,6 +78,24 @@ test.describe('Tarife Karşılaştırma', () => {
     await expect(page.locator('#aciklama')).toBeFocused();
   });
 
+  test('işlem tarihinden sonra başlayan Türk BTB’si görünmez, tarama kapsamı açıklanır', async ({ page }) => {
+    await page.goto('/avci/?gtip=950300210000');
+    await page.locator('.avci-ek summary').click();
+    await page.fill('#tarih', '2026-01-01');
+    await page.fill('#aciklama', 'Ayak ve gövde iskeleti ahşaptan, gövde ve başlık kısmının içi elyaf dolgulu mensucattan, insan şeklinde English Home 10048776001');
+    await page.click('#analiz-dugme');
+    await expect(page.locator('#sonuc')).toContainText('Tarama, o gün geçerli olan tüm kararların arşivi değildir.', { timeout: 30000 });
+    await expect(page.locator('#sonuc')).not.toContainText('TR340000260055');
+    await page.fill('#tarih', '2026-03-30');
+    await page.click('#analiz-dugme');
+    await expect(page.locator('.avci-btb-liste')).toContainText('TR340000260055', { timeout: 30000 });
+    await expect(page.locator('.avci-btb-liste li').filter({ hasText: 'TR340000260055' })).toContainText('Başlangıç tarihi: 30.03.2026');
+    await page.fill('#aciklama', 'zırtapoz fışkıran');
+    await page.click('#analiz-dugme');
+    await expect(page.locator('.avci-btb')).toContainText('Taranan kayıtlarda');
+    await expect(page.locator('.avci-btb')).toContainText('Bu, Bakanlık kayıtlarında hiç karar olmadığı anlamına gelmez.');
+  });
+
   test('BTB kararları yüklenemezse eksik kaynak yazılır, analiz sürer', async ({ page }) => {
     await page.route('**/data/btb/*.json', r => r.abort());
     await page.goto('/avci/?gtip=441892000000');

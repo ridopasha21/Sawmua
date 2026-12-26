@@ -97,3 +97,19 @@ test('AB karar sayısı yalnız bilgidir; arşiv yoksa null', () => {
   assert.ok(abKararSayisi(kaynak.emsal, '851632000011') >= 0); assert.equal(abKararSayisi({ ebti: null }, '851632000011'), null);
   assert.ok(karisanPozisyonlar(kaynak.emsal, '441892000000')[0].skor > 0);
 });
+
+test('BTB başlangıcından önce ne sonuçta ne de aday dayanağında gösterilir', () => {
+  const kod = '950300210000', no = 'TR340000260055';
+  const kayit = kaynak.emsal.belgeler.find(b => b.tur === 'btb' && b.kaynak.no === no).kaynak;
+  assert.equal(kayit.tarih, '2026-03-30');
+  for (const tarih of ['2026-01-01', '2026-03-29']) {
+    const s = analiz({ gtip: kod, tarih, aciklama: kayit.tanim }, kaynak);
+    assert.ok(!s.btb.some(b => b.no === no));
+    const yalnizGtip = analiz({ gtip: kod, tarih }, kaynak);
+    for (const sonuc of [s, yalnizGtip]) {
+      assert.ok(!sonuc.alternatifler.some(a => a.kararlar.some(b => b.no === no) || a.dayanaklar.some(m => m.includes(no)) || a.nedenler.some(m => m.includes(no))));
+    }
+  }
+  const s = analiz({ gtip: kod, tarih: kayit.tarih, aciklama: kayit.tanim }, kaynak);
+  assert.ok(s.btb.some(b => b.no === no && b.baslangic === kayit.tarih));
+});
