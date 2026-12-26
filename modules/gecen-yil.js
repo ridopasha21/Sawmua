@@ -4,7 +4,7 @@ import { validDate } from '../hesaplama.js';
 import { SON_DONEM, donemKodlari } from './donem.js';
 import { KAPSAM } from './veri-kapsami.js';
 import { gtipTaxes } from './gtip-tax.js';
-import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
+import { emyDipnotlari, menseyeBagli, tabloOrani } from './gumruk-tablosu.js';
 import { trtBandrolSatirlari, trtOlasi } from './vergi-onlem.js';
 import { kulturUygulanmaz } from './kultur-kesintisi.js?v=kemt-kultur';
 
@@ -20,7 +20,7 @@ export function gecenYilOranlari(gtip, tarih, { mense = null } = {}) {
   const d = rakam(gtip), gun = KAPSAM.bitis;
   if (d.length !== 12 || !validDate(tarih) || tarih <= gun || Number(tarih.slice(0, 4)) !== GECEN_YIL + 1 || !donemKodlari(SON_DONEM).has(d)) return null;
   const kayit = gtipTaxes(d, gun), al = kind => kayit.find(r => r.kind === kind), alanlar = {}, eksik = [];
-  const oran = (key, ad, r) => { if (r && r.percent !== undefined && r.percent !== null) alanlar[key] = { oran: String(r.percent) }; else eksik.push(ad); };
+  const oran = (key, ad, r) => { if (r && r.percent !== undefined && r.percent !== null && !menseyeBagli(r, gun)) alanlar[key] = { oran: String(r.percent) }; else eksik.push(ad); };
   oran('gv', 'GV', mense ? mense.gv : al('GV'));
   oran('igv', 'İGV', mense ? mense.igv ?? al('İGV') : al('İGV'));
   // Maktu veya bileşik ÖTV (alkol, tütün) yılbaşında değişir ve tek oranla yazılamaz.
