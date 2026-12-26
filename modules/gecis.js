@@ -6,7 +6,7 @@ const kok = new URL('../', import.meta.url), YER = { ucak: './gecis-ucak-ust.web
 const resim = ad => RESIM[ad] ??= og('img', { src: new URL(YER[ad], import.meta.url).href, alt: '' }), cozul = ad => { const r = resim(ad); return r.decode().then(() => r); };
 const ARASTIRMA = new Set(['kart', 'sorf', 'avci', 'tarife-yil', 'tarife', 'gtip', 'karsilastir-tarih']);
 // Geçiş görünmeye başladıktan bu kadar sonra yola çıkılır; yeni sayfa bu sırada iner. Çekicinin gelişi (panel.css: gecis-sur) bundan kısa olmalı ki ortada bütünüyle görünsün.
-const SURE = { dunya: 1900, rontgen: 1500 }, CIKIS = 500, BEKLE = 1200, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
+const SURE = { dunya: 2200, rontgen: 1500 }, CIKIS = 500, BEKLE = 1200, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
 let ortu = null, zaman = 0, kare = 0;
 
 const bolumAdi = (u, site = kok.href) => new URL(u).pathname.slice(new URL(site).pathname.length).replace(/index\.html$/, '').replace(/\/$/, '');

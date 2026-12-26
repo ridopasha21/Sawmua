@@ -3,10 +3,11 @@
 import { KARA, TURKIYE } from './gecis-dunya-noktalari.js';
 
 const RAD = Math.PI / 180, R = 2, EV = [32, 39], NOKTA = 30000, YURT = 3400, YOLDA = 460;
-const LIMAN = [[4.5, 51.9], [121.5, 31.2], [-74, 40.7], [103.8, 1.3], [55.3, 25.2], [-46.3, -24], [18.4, -33.9], [37.6, 55.7], [39.7, -4], [139.8, 35.6], [-0.1, 51.5], [72.8, 19], [-3.7, 40.4], [77, 43], [3.4, 6.4]];
-const UCUS = [[1, .115, .30, 1], [2, .10, .05, -1], [0, .13, .55, 1], [5, .085, .62, -1], [4, .14, .15, -1]];   // liman, hız, yola çıkış anı, yön (1 gidiş)
-/** Görüntünün başladığı an (sn): dünya buraya kadar dönmüş, uçaklar yolda. */
-export const BAS = 5.4;
+export const LIMAN = [[4.5, 51.9], [121.5, 31.2], [-74, 40.7], [103.8, 1.3], [55.3, 25.2], [-46.3, -24], [18.4, -33.9], [37.6, 55.7], [39.7, -4], [139.8, 35.6], [-0.1, 51.5], [72.8, 19], [-3.7, 40.4], [77, 43], [3.4, 6.4]];
+// liman, geçiş başındaki yeri (0 Türkiye, 1 liman), hız (saniyede; artı: Türkiye'den gidiş, eksi: Türkiye'ye geliş)
+export const UCUS = [[1, .045, .115], [6, .05, .11], [2, .27, -.10], [3, .29, -.115], [5, .25, -.09]];
+/** Kameranın başladığı an (sn; bütün yolculuk 0-9,6): dünya dönmüş, altın Türkiye'ye yaklaşılıyor. */
+export const BAS = 7.7;
 /** gecis-ucak-ust.webp'in yarım kenarı, uçağın kendi metresiyle. */
 export const UCAK_YARI = 34;
 
@@ -96,8 +97,8 @@ export function dunya(tuval, en, boy, kat = 1, { ay, ucak } = {}) {
     }
     for (let k = 0; k < bas.length; k++) { if (bas[k] < 0) continue; c.fillStyle = renk(...RENK[k / SEVIYE | 0], (k % SEVIYE + .5) / SEVIYE * 1.25); for (let i = bas[k]; i >= 0; i = sonraki[i]) c.fillRect(ex[i], ey[i], eb[i], eb[i]); }
     c.globalCompositeOperation = 'source-over';
-    if (ucak?.naturalWidth || ucak?.width) for (const [l, hiz, f, yon] of UCUS) {
-      let q = (f + t * hiz) % 1; if (yon < 0) q = 1 - q; const m = .0062 * Math.min(1, Math.min(q, 1 - q) * 9) * gel * UCAK_YARI; if (m < .01) continue;
+    if (ucak?.naturalWidth || ucak?.width) for (const [l, ilk, hiz] of UCUS) {
+      const q = sik(ilk + s * hiz), yon = Math.sign(hiz), m = .0062 * Math.min(1, Math.min(q, 1 - q) * 9) * gel * UCAK_YARI; if (m < .01) continue;
       const p = yol(l, q), ust = birim(p), ileri0 = birim(yol(l, sik(q + yon * .01)).map((v, e) => v - p[e])), yan = birim(carp(ileri0, ust)), ileri = carp(ust, yan), o = p.map((v, e) => v + ust[e] * .03), O = izdus(o); if (!O) continue;
       const A = izdus(o.map((v, e) => v + ileri[e] * m), 1), B = izdus(o.map((v, e) => v + yan[e] * m), 1);
       c.setTransform(A[0] - O[0], A[1] - O[1], B[0] - O[0], B[1] - O[1], O[0], O[1]); c.imageSmoothingQuality = 'high'; c.drawImage(ucak, -1, -1, 2, 2);

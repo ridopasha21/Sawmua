@@ -87,3 +87,9 @@ test('her sayfa geçişe izni sayfanın başında verir (yoksa tarayıcı yeni s
   const panelli = sayfalar.map(u => [u.pathname, readFileSync(u, 'utf8')]).filter(([, h]) => h.includes('panel.css') && !h.includes('Content-Security-Policy'));
   assert.ok(panelli.length > 20); for (const [ad, h] of panelli) assert.match(h.slice(0, h.indexOf('panel.css')), /<style>@view-transition\{navigation:auto\}<\/style>/, ad);
 });
+
+test('bölüm geçişinde Türkiye’den çıkan ve Türkiye’ye gelen uçak var, hepsi geçiş boyunca yolda', async () => {
+  const { UCUS, LIMAN } = await import('../modules/gecis-dunya.js'), sure = Number(readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(/SURE = \{ dunya: (\d+)/)[1]) / 1000;
+  assert.ok(UCUS.filter(u => u[2] > 0).length >= 2, 'giden'); assert.ok(UCUS.filter(u => u[2] < 0).length >= 2, 'gelen');
+  for (const [liman, ilk, hiz] of UCUS) { assert.ok(LIMAN[liman]); for (const q of [ilk, ilk + hiz * sure]) assert.ok(q > 0 && q < .5, `${liman}: ${q}`); }
+});

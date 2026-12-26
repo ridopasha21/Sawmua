@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Bölüm geçişinde altın Türkiye, giden ve gelen uçaklar
+
+- Geçiş artık dünyaya uzaktan değil, altın renkli Türkiye'ye yaklaşarak bakıyor. İki uçak Türkiye'den çıkıyor, üçü Türkiye'ye geliyor; hepsi telefonda bütünüyle seçiliyor.
+- Geçiş yaklaşık üç saniye; dokununca hemen geçilir, yeni sayfa bu sırada iner.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Bölüm geçişinde uçaklar ağır ve bütün görünür
 
 - Bölümler arasındaki dünya yeniden çizildi: ay, ışıklı kıtalar, Türkiye'den çıkan altın yollar ve yolların üstünde ağır ağır giden uçaklar. Önceki hâlinde uçak ekrandan hızla geçip gidiyordu.
