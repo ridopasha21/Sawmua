@@ -52,6 +52,8 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   await page.setViewportSize({ width: 390, height: 844 });
   await sahneAcik(page);
   if (tekSayfa) await page.addInitScript(() => { delete window.CSSViewTransitionRule; });
+  const yarilar = []; page.on('console', m => { if (m.text().startsWith('GECIS ')) yarilar.push(m.text().slice(6)); });   // yeni sayfada oynayan yarı
+  await page.addInitScript(() => addEventListener('pagereveal', e => e.viewTransition?.ready.then(() => console.log('GECIS ' + document.getAnimations().map(a => a.animationName).filter(a => /^gecis/.test(a)).sort().join()), () => {})));
   await page.goto('/mevzuat/');
   await page.waitForLoadState('networkidle');
   // Eski sayfada geçişin süresi, çekicinin önü ve arkasıyla ekranda kaldığı süre (ms), dünyada parlak nokta sayısı
@@ -78,6 +80,7 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   await expect(page).toHaveURL(/\/kart\/$/);
   await expect(page.locator('.gecis')).toHaveCount(0);
   const kart = await oku();
+  if (!tekSayfa) expect(yarilar).toEqual(['gecis-dunya,gecis-uzay,gecis-uzay', 'gecis-ac,gecis-tarama']);
   expect(kart.cekici).toBeGreaterThan(500); expect(kart.cikis).toBe(tekSayfa ? 1 : undefined);
   expect(hata).toEqual([]);
 });
