@@ -1,12 +1,14 @@
 # sawmua · Gümrük Asistanı
 
-Gümrük muayene memurları için bağımsız hesaplama, araştırma ve eğitim aracı.
+Gümrükte işi olan herkes için bağımsız hesaplama, araştırma ve eğitim aracı: muayene memuru, mükellef, gümrük müşaviri, firma ve yolcu.
 
 **Canlı site:** https://ridopasha21.github.io/Sawmua/
 
 > Resmî bir kurum uygulaması değildir. Sonuçlar ön hesaptır; resmî tahakkuk, sınıflandırma kararı veya idari karar yerine geçmez. Tereddütte resmî metin, TARA ve Bağlayıcı Tarife Bilgisi esas alınır.
 
 ## Neler var?
+
+Ana sayfanın en üstündeki arama alanı (diğer sayfalarda “Ara” düğmesi) yazılan işi doğrudan açar: “tev” hesap formuna, “telefon getirmek” ilgili soruya, `8517.13` Araştırma’daki koda, “5607” kanuna gider.
 
 | Bölüm | Ne işe yarar? |
 |---|---|
