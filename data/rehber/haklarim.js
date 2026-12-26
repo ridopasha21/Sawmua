@@ -40,7 +40,7 @@ export const REHBER = {
         { b: 'Ne zaman istenir?', m: ['Tebliğden itibaren 15 gün içinde. Henüz itiraz etmediysen ya da itirazın sonuçlanmadıysa isteyebilirsin.', 'Başvuru itiraz ve dava süresini durdurur. Anlaşma olmazsa süre kaldığı yerden devam eder; 5 günden az kaldıysa 5 güne tamamlanır.'], d: [[GK, '244'], [UZLASMA, '11'], [UZLASMA, '14']] },
         { b: 'Nasıl başvurulur?', m: ['BİLGE şifresiyle Bakanlığın internet sayfasından. Şifre alınamıyorsa yönetmeliğin Ek-3 formuyla.', 'Başvuruyu kendin, temsilcin ya da özel vekâlet verdiğin gümrük müşaviri yapabilir.'], d: [[UZLASMA, '10'], [UZLASMA, '12']] },
         { b: 'Anlaşırsan', m: ['Uzlaşma tutanağı kesindir: anlaştığın konuda artık dava açamazsın.', 'Tutar, tutanağın tebliğinden itibaren 1 ay içinde ödenir. Vergi için ayrıca gecikme faizi hesaplanır.'], d: [[GK, '244']], uyari: 'Anlaşma olmazsa aynı alacak için ikinci kez uzlaşma istenemez.' },
-        { b: 'Ne zaman kullanılamaz?', m: ['Fiil kaçakçılık suçuyla ilgiliyse uzlaşma istenemez. Eşyanın kamuya geçirilmesi kararı da uzlaşmaya konu olmaz.', 'Yönetmelikteki alt sınırdan düşük talepler için komisyon toplanmaz. Birden fazla kişinin talebi birlikte bu sınırı aşarsa toplanabilir.'], d: [[GK, '244'], [UZLASMA, '6'], [UZLASMA, '7']] },
+        { b: 'Uzlaşmanın sınırları', m: ['Fiil kaçakçılık suçuyla ilgiliyse uzlaşma istenemez. Eşyanın kamuya geçirilmesi kararı da uzlaşmaya konu olmaz.', 'Yönetmelikteki alt sınırdan düşük talepler için komisyon toplanmaz. Birden fazla kişinin talebi birlikte bu sınırı aşarsa toplanabilir. Bu sınırın istisnaları vardır ve başvuru yapmayı yasaklamaz.'], d: [[GK, '244'], [UZLASMA, '6'], [UZLASMA, '7']] },
       ],
     },
     {
