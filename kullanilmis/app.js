@@ -1,7 +1,7 @@
 // Kullanılmış makine ithalatı: arayüz. Kurallar modules/kullanilmis-rehber.js’te, liste data/gumruk/kullanilmis.json’da.
 // Yazılanlar saklanmaz ve gönderilmez; adres çubuğuna yalnız GTİP yazılır (bağlantı paylaşılabilsin diye).
 import { kullanilmisYukle, kullanilmisBul } from '../modules/kullanilmis.js';
-import { degerlendir, sorular, esyaAdi, listeOzeti, miktarYaz, dolarYaz } from '../modules/kullanilmis-rehber.js';
+import { degerlendir, sorular, esyaAdi, listeOzeti, tanimYaz, miktarYaz, dolarYaz } from '../modules/kullanilmis-rehber.js';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodlaAra } from '../modules/tarife-calisma.js';
 import { noktali } from '../modules/gtip-karti.js';
@@ -42,7 +42,7 @@ async function ara() {
   const r = kodla ? kodlaAra(satirlar, q, 12) : ad ? adaGoreAra(idx, ad, 8) : [];
   ul.replaceChildren(...r.map(s => {
     const li = el('li'), b = el('button'); b.type = 'button';
-    b.append(el('strong', noktali(s.gtip), 'num'), el('span', s.tanim), ...(s.ust ? [el('small', s.ust)] : []), el('span', listeOzeti(veri, s.gtip), 'kul-ozet'));
+    b.append(el('strong', noktali(s.gtip), 'num'), el('span', tanimYaz(s.tanim, s.ust)), ...(s.ust ? [el('small', s.ust)] : []), el('span', listeOzeti(veri, s.gtip), 'kul-ozet'));
     b.addEventListener('click', () => sec(s.gtip, true)); li.append(b); return li;
   }));
   const eski = kodla && TGTC_DEGISIKLIK.kaldirilan[q.replace(/\D/g, '')];
@@ -57,7 +57,7 @@ function sec(gtip, odak) {
   secili = gtip; delete g.amac; delete g.tesvik;
   const degistir = el('button', 'Makineyi değiştir'); degistir.type = 'button'; degistir.addEventListener('click', () => { birak(); $('kod').focus(); });
   const kod = el('p'); kod.append(el('strong', noktali(gtip), 'num'), ' ', bag('Vergi ve diğer önlemler', '../kart/?gtip=' + gtip));
-  $('secili').replaceChildren(kod, el('p', r[1]), ...(r[2] ? [el('p', r[2], 'muted kul-not')] : []), degistir);
+  $('secili').replaceChildren(kod, el('p', tanimYaz(r[1], r[2])), ...(r[2] ? [el('p', r[2], 'muted kul-not')] : []), degistir);
   $('secili').hidden = false; $('kod-sec').hidden = true;
   const x = kullanilmisBul(veri, gtip);
   if (x?.sivil) { $('amac-soru').textContent = 'Sivil hava taşıtı mı, ya da yalnız onda kullanılacak eşya mı?'; $('amac-not').textContent = 'Liste bu kodu sivil havacılık eşyası için ayrıca işaretlemiş.'; }
@@ -77,7 +77,7 @@ function cevaplar() {
   return c;
 }
 const SONUC = { basvur: 's-uygun', olmaz: 's-uygun-degil', eksik: 's-eksik', donem: 's-istisna', uygunluk: 's-istisna', 'liste-disi': 's-istisna' };
-const ETIKET = { tamam: 'Uygun', olmaz: 'Uygun değil', bekler: 'Bekliyor', bilgi: 'Tutar' };
+const ETIKET = { tamam: 'Uygun', olmaz: 'Uygun değil', bekler: 'Bekliyor', bilgi: 'Şart' };
 
 function hesapTablosu(a) {
   const t = el('table', '', 'kul-hesap'), b = el('tbody');

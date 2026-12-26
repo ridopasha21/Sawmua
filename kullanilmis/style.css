@@ -1,18 +1,20 @@
 /* Kullanılmış makine: Taşıt modülünün bileşenlerini (tasit/style.css) kullanır; burada yalnız ekler var. */
 .kul-izgara{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start;margin-bottom:14px}
 .kul-izgara>*{min-width:0}
+#form{grid-template-columns:minmax(0,1fr)}#form>*{min-width:0}
 .kul-alan{display:grid;gap:4px;font-weight:600;color:var(--muted);font-size:.9rem}
 .kul-alan input{width:100%;min-width:0;font-weight:400}
 .kul-not{font-size:.84rem;margin-top:4px}
-#soru-kap{display:grid;gap:14px}
+#soru-kap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .kul-evet{border:0;margin:0;padding:0;min-width:0}
 .kul-evet legend{padding:0;margin-bottom:6px;font-weight:600;color:var(--muted);font-size:.9rem}
 .kul-evet .muted{margin:0 0 6px;font-size:.84rem}
 .kul-evet .tasit-dugmeler button{flex:1 1 120px;min-height:44px}
-.kul-oneriler{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.kul-oneriler{list-style:none;margin:8px 0 0;padding:0}.kul-oneriler li+li{margin-top:8px}
 .kul-oneriler:empty{display:none}
 #oneri-durum:empty{display:none}
-.kul-oneriler button{display:grid;justify-items:start;gap:2px;width:100%;text-align:left;font-weight:400;line-height:1.35}
+.kul-oneriler button{display:block;padding:10px 12px;width:100%;text-align:left;font-weight:400;line-height:1.35}
+.kul-oneriler button>*{display:block}
 .kul-oneriler small{color:var(--muted);overflow-wrap:anywhere}
 .kul-ozet{font-size:.84rem;font-weight:650;color:var(--gold)}
 .kul-secili{display:grid;gap:4px}
@@ -21,10 +23,10 @@
 .kul-sonuc .sonuc-kutu{margin-top:0}
 .kul-tutar{font-size:1.7rem;font-weight:780;line-height:1.15;margin:2px 0;font-variant-numeric:tabular-nums}
 .kul-sonuc h3{margin:16px 0 6px}
-.kul-kontrol{list-style:none;margin:10px 0 0;padding:0!important;display:grid;gap:8px}
-.kul-kontrol li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 10px;margin:0!important;padding-top:8px;border-top:1px solid var(--line)}
-.kul-kontrol p{grid-column:1/-1;margin:0}
-.kul-kontrol .durum{justify-self:start;align-self:center}
+.kul-kontrol{list-style:none;margin:10px 0 0;padding:0!important}
+.kul-kontrol li{margin:0!important;padding:8px 0;border-top:1px solid var(--line)}
+.kul-kontrol p{margin:3px 0 0}
+.kul-kontrol .durum{margin-left:8px;vertical-align:1px}
 .k-tamam .durum{color:var(--s-uygun)}.k-olmaz .durum{color:var(--s-hayir)}.k-bekler .durum,.k-bilgi .durum{color:var(--s-eksik)}
 .kul-hesap{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}
 .kul-hesap td{padding:5px 0;border-bottom:1px solid var(--line)}

@@ -134,7 +134,7 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
       const beyanYazi = String(g.beyan ?? '').trim(), beyan = beyanYazi ? sayiOku(beyanYazi) : null;
       if (beyanYazi && beyan === null) eksik.push('Kıymet (dolar, yalnız sayı)');
       const yazi = 'En az ' + dolarYaz(asgari.toplam) + '.';
-      if (beyan === null) kontroller.push({ ad: 'Asgari kıymet', sonuc: 'bilgi', metin: yazi + ' Makinenin kıymeti bundan düşükse 0970 düzenlenmez.' });
+      if (beyan === null) kontroller.push({ ad: 'Asgari kıymet', sonuc: 'bilgi', metin: 'Kıymet bu tutarın altındaysa 0970 düzenlenmez.' });
       else kontroller.push({ ad: 'Asgari kıymet', sonuc: beyan >= asgari.toplam ? 'tamam' : 'olmaz', metin: yazi + ' ' + (beyan >= asgari.toplam ? 'Yazdığın kıymet yeterli.' : 'Yazdığın kıymet ' + dolarYaz(asgari.toplam - beyan) + ' düşük.') });
     }
   }
@@ -148,11 +148,14 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
   notlar.unshift(ORTAK_NOT);
   const bitis = donem.bitis;
   if (belgeYili === Number(bitis.slice(0, 4)) && tarih >= bitis.slice(0, 4) + '-11-01') notlar.push('Bu liste ' + tr(bitis) + ' tarihinde bitiyor. Başvuru yeni yıla kalırsa yeni tebliğin listesine bak.');
-  return { ...temel, durum: 'basvur', notlar, baslik: '0970 izni için başvurabilirsin', aciklama: 'Tebliğin aradığı yazılı şartlar tutuyor' + (asgari && !String(g.beyan ?? '').trim() ? ', kıymet aşağıdaki tutardan az olmamak kaydıyla' : '') + ' (m.5/1-a).' };
+  return { ...temel, durum: 'basvur', notlar, baslik: '0970 izni için başvurabilirsin', aciklama: 'Tebliğin aradığı yazılı şartlar tutuyor' + (asgari && !String(g.beyan ?? '').trim() ? ', kıymet bu tutardan az olmamak kaydıyla' : '') + ' (m.5/1-a).' };
 }
 
 /** Arama kutusundaki “kullanılmış”, “ikinci el” gibi kelimeler cetvelde yoktur; eşyanın adı kalır. */
 export const esyaAdi = q => String(q ?? '').toLocaleLowerCase('tr-TR').replace(/(^|\s)(kullanılmış|yenileştirilmiş|ikinci\s+el|2\.?\s*el)(?=\s|$)/giu, ' ').replace(/\s+/g, ' ').trim();
+
+/** Cetvelde tanımı yalnız “Diğerleri” olan kod, üst satırıyla birlikte okunur. */
+export const tanimYaz = (tanim, ust) => { const son = String(ust ?? '').split('›').at(-1).trim(); return /^Diğer(leri)?$/.test(tanim.trim()) && son ? son + ' (diğerleri)' : tanim; };
 
 /** Öneri satırının yanında listenin kısa hâli. */
 export function listeOzeti(veri, gtip) {
