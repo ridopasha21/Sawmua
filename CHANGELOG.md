@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: KEMT'te GTİP başlığına tıklanınca kodlar açılıyor
+
+- KEMT'te GTİP yazarken çıkan listede koyu başlığa (ör. 8517.13) tıklanınca liste kapanıyor, alana bir şey yazılmıyordu. Artık yalnız o başlığın altındaki 12 haneli kodlar listeleniyor; seçilen kod alana yazılıyor.
+- Başlığın altında birden çok kod olduğu için kod kendiliğinden seçilmez. Tarife verisi, vergi ve hesap değişmedi.
+
 ## 26.12.2026: Akademi hızlı açılıyor
 
 - Akademi açılırken 258 dersin tamamı değil, küçük bir ders listesi iniyor; ders, soru ya da kart, açıldığında geliyor. Yavaş bağlantıda sayfa artık bütün dersleri beklemiyor. Ana ekranın ve kart listesinin çizimi de hızlandı.

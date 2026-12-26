@@ -37,6 +37,13 @@ export function treeSuggestions(rows, prefix, filter = () => true) {
   }
   return found;
 }
+// Tıklanan başlığın altındaki 12 haneli satırlar; üstteki başlıklar yinelenmez.
+export function headingSuggestions(rows, id, filter = () => true) {
+  return treeSuggestions(rows,'',filter).flatMap(([code,description,note,parents])=>{
+    const at=parents.findIndex(h=>h.id===id);
+    return at<0 ? [] : [[code,description,note,parents.slice(at)]];
+  });
+}
 async function loadTree(chapter){
   if(!trees.has(chapter)){
     trees.set(chapter,fetch(new URL('../data/tarife/agac/'+chapter+'.json',import.meta.url))
@@ -63,6 +70,8 @@ function mountPicker() {
   const footer = node('div'); footer.className='gtip-footer';
   footer.append(summary, link('10781 sayılı cetvel', TGTC_SOURCE), link('Güncel TARA', TARA), link('BTB', BTB));
   popup.append(list, footer);
+  // Listeye basınca odak GTİP alanında kalır; yoksa liste seçim yapılmadan kapanır.
+  for (const type of ['pointerdown','mousedown']) list.addEventListener(type,e=>e.preventDefault());
   for (const a of footer.querySelectorAll('a')) a.tabIndex=-1;
 
   function prepare(field) {
@@ -104,6 +113,16 @@ function mountPicker() {
     field.dispatchEvent(new Event('change',{bubbles:true}));
     close();
   }
+  // Başlık 12 haneli kod değildir: tıklanınca yalnız altındaki 12 haneli kodlar listelenir.
+  async function openHeading(heading, chapter) {
+    const field=input, request=++token, scope=field.dataset.gtipPicker;
+    let found;
+    try { found=headingSuggestions(await loadTree(chapter),heading.id,code=>!scope || code.startsWith(scope)); }
+    catch { return; }
+    if(token!==request || input!==field || !found.length) return;
+    render(found, 'Bu başlıkta '+found.length+' GTİP var. Birini seçince 12 haneli kod yazılır.');
+    popup.scrollTop=0;
+  }
   function render(rows, message) {
     active=-1;options=rows;
     input.removeAttribute('aria-activedescendant');
@@ -116,14 +135,15 @@ function mountPicker() {
         const group=node('div');group.className='gtip-option-heading';group.setAttribute('role','presentation');
         group.style.setProperty('--gtip-depth',Math.min(h.depth,4));
         if(h.code)group.append(node('strong',gtipDisplay(h.code)));
-        group.append(node('span',h.description));return group;
+        group.append(node('span',h.description));
+        group.addEventListener('click',()=>void openHeading(h,row[0].slice(0,2)));
+        return group;
       });
       prior=headings;
       const item=node('div');item.className='gtip-option';
       item.id='gtip-option-'+i;item.setAttribute('role','option');item.setAttribute('aria-selected','false');
       item.append(node('strong',gtipDisplay(row[0])),node('span',row[1]));
       if(row[2]) item.append(node('small',row[2]));
-      item.addEventListener('pointerdown', e=>e.preventDefault());
       item.addEventListener('click',()=>select(row));
       return [...headers,item];
     }));
