@@ -1,6 +1,6 @@
 # sawmua · Gümrük Asistanı
 
-Gümrük muayene memurları için bağımsız hesaplama, araştırma ve eğitim aracı.
+Gümrükte işi olan herkes için bağımsız hesaplama, araştırma ve eğitim aracı: muayene memuru, mükellef, gümrük müşaviri, firma ve yolcu.
 
 **Canlı site:** https://ridopasha21.github.io/Sawmua/
 

@@ -298,6 +298,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kimse kendi yazdığını denetlemez: Claude’un PR’ını Maviş, Maviş’inkini Claude denetler. PR’ların hepsi aynı GitHub hesabından açıldığı için hazırlayan dal adından anlaşılır (`mavis/`).
 - Kural `CLAUDE.md` içinde, “Veri PR'ları” başlığındadır. 20 Aralık’taki görev bölüşümünün öbür maddeleri geçerlidir.
 
+### 26.12.2026 · Claude · Site herkese sesleniyor
+
+- Proje sahibinin kararıyla site yalnız muayene memuru için değil. Yeni metin yazarken okuyanın memur, mükellef, müşavir, firma ya da yolcu olabileceği düşünülür; memura özgü iş (KEMT, kontrol listesi) öyle olduğu belli edilerek kalır.
+- Ana sayfadaki “Ne yapmak istiyorsun?” satırları var olan bölümlere götürür. Yeni satır, ancak işi bitiren bir bölüm varsa eklenir.
+- `kemt/index.html`: yalnız yan menüdeki marka alt yazısı değişti (“Gümrük çalışma paneli”). Hesap, form ve çıktı aynı.
+
 ### 26.12.2026 · Claude · Ana sayfanın açılış sahnesi
 
 - Siteye ana sayfadan ilk girişte tam ekran oynar (yaklaşık 14 saniye), sonunda tanecikler o an ekranda duran yazı ve kartların yerine gidip normal sayfaya döner. Dokununca, tuşa basınca ya da kaydırınca sahne nerede olursa olsun iki saniyeye yakın sürede sayfaya dönüşür. Telefonda da kendiliğinden başlar. Site içinden ana sayfaya gelince, geri düğmesiyle dönünce, adreste `#` varken ve çevrimdışı kopyada oynamaz.

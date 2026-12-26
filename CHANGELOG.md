@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Ana sayfa herkese sesleniyor
+
+- Ana sayfanın başında “Ne yapmak istiyorsun?” var: siparişi gelen, yolculuktan dönen, ithalat ya da ihracat yapacak, kodundan emin olmayan ve muayene yapan kişi tek dokunuşla kendi bölümüne gider. Bölümlerin yeri ve memur araçları değişmedi.
+- Ortak alt yazı “Gümrük çalışma paneli” oldu; ana sayfanın altında sitenin bir kurum sitesi olmadığı ve sonuçların genel bilgi olduğu açıkça yazıyor.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Bölüm geçişinde altın Türkiye, giden ve gelen uçaklar
 
 - Geçiş artık dünyaya uzaktan değil, altın renkli Türkiye'ye yaklaşarak bakıyor. Uçaklar Türkiye'den kalkıyor ve Türkiye'ye iniyor; hepsi telefonda bütünüyle seçiliyor.

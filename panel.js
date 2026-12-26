@@ -64,7 +64,7 @@ if (anaAlan) {
   });
   const bolum = yap('section', { className: 'hata-bildirme no-print' },
     yap('h2', { id: 'hata-bildirme-baslik', textContent: 'Gözüne bir hata mı takıldı?' }),
-    yap('p', {}, 'Bu site, onu kullanan meslektaşların dikkatiyle daha doğru hâle geliyor. Yanlış bir oran, açılmayan bir bağlantı ya da eksik bir bilgi gördüysen ',
+    yap('p', {}, 'Bu site, onu kullananların dikkatiyle daha doğru hâle geliyor. Yanlış bir oran, açılmayan bir bağlantı ya da eksik bir bilgi gördüysen ',
       yap('a', { href: posta, textContent: HATA_ADRESI }), ' adresine yazman yeterli. Hangi sayfada ne gördüğünü kısaca anlat; gerisini birlikte düzeltelim.'),
     yap('p', { className: 'hata-not', textContent: 'Lütfen kişi bilgisi, beyanname numarası veya kurum içi belge ekleme.' }),
     yap('div', { className: 'hata-dugmeler' }, kopya, durum));

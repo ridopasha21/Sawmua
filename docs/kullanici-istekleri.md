@@ -12,7 +12,8 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 
 ## 1. Projenin amacı
 
-1. **Muayene memurları için bağımsız çalışma ve test aracı.** Kıymet, vergi ve KEMT varakası hesabını hızlandırmak. Resmî tahakkuk veya belge değildir.
+1. **Gümrükte işi olan herkes için bağımsız çalışma aracı** (26.12.2026): “Site artık yalnız muayeneye özel olmasın; memur, mükellef ve firma, herkes kullanabilsin.” Önceki amaç yalnız muayene memurlarıydı. Resmî tahakkuk veya belge değildir.
+   - Yorum: Memur araçları (KEMT varakası, kontrol listeleri) yerinde kalır. Ana sayfa ve ortak metinler herkese seslenir; kişi kim olduğunu değil, ne yapmak istediğini seçer. Mükellefe ve firmaya yazılan metin ön hesap ve genel bilgidir; resmî kaynağı gösterir, kişinin kendi dosyası için görüş vermez.
 2. **Yeni bir muayene memuruna temel eğitim** (17.12.2026): “Bu projenin bir amacı da yeni bir muayene memuruna temel eğitim vermektir.”
    - İlk konular: kıymet ve vergi zinciri, KEMT varakası, yolcu muafiyetleri, GTİP ve sınıflandırma.
    - Eğitim içeriği şimdilik **taslak**; onaylayan kişi henüz yok.
@@ -26,7 +27,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 ## 2. Kalıcı tercihleri
 
 **Genel**
-- Memur başka siteye ihtiyaç duymasın; bir koda ait her şey tek ekranda, ama iç içe girip karmaşıklaşmadan.
+- Kullanan kişi başka siteye ihtiyaç duymasın; bir koda ait her şey tek ekranda, ama iç içe girip karmaşıklaşmadan.
 - Göz yormayan sakin renkler; ana sayfa kalabalık olmasın. Ana sayfada gündem ve değişiklik listesi değil, kullanım anlatımı dursun. Muayene kartlarının hepsi aynı boydadır (26.12.2026).
 - Madde numarası tek başına yazılmaz; hükmün ne dediği görünür ya da dokununca açılır. Öğretici bölümlerde dayanak, ilgili işlemin yanında ve muayenede nasıl uygulandığıyla durur.
 - Çalışmayan özellik çalışıyor gibi, serbest metin analizi yapay zekâ gibi gösterilmez.
@@ -102,6 +103,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - [x] İhracat ve Özel Gümrük Rejimleri’nin yeni içeriği 26.12.2026’da proje sahibinin onayıyla yayımlandı (#309).
 - [ ] Akademi: eksik dersler ve ders başına 1000 soru hedefi; sayıyı tutturmak için gereksiz soru eklenmez. 2018 ve 2020 sınavlarının soruları kopyalanmaz.
 - [ ] Ana sayfaya, taşıtların (çekici, gemi, uçak, tren) ışık taneciklerinden birbirine dönüştüğü, sonunda normal siteye dönen bir açılış animasyonu; arkadaki ay ve taşıtlar gerçekçi, geçişler yumuşak olsun; dokununca siteye dönüşsün; siteye ilk girişte oynasın; bölüm geçişlerinde dünya, araştırma bölümlerinde röntgen olsun; ana sayfadan kapatılıp açılabilsin (26.12.2026). Taslak hazır, yayın onayı bekliyor.
+- [ ] Sitenin herkese açılması (26.12.2026): ilk adım ana sayfa ve ortak metinler; taslak hazır, yayın onayı bekliyor. Mükellef ve firma için eksik konular ile rehberlerin yalnız memura yazılmış yerleri proje sahibinin seçimine göre sonra ele alınır.
 - [ ] Ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) ve diğer belge ve kısıtlar: eksik kalan var mı bakılacak.
 - [x] Kullanılmış makine ithalatı (26.12.2026): Bu konuda bilgi arayan biri işini bizde kolayca halledebilsin; ayrı sayfa olmasın, Araştırma ve GTİP Sörfü’nün içine yerleşsin. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#320).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
