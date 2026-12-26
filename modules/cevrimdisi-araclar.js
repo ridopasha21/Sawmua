@@ -22,7 +22,7 @@ export function aracPaketi(ad) {
   if (ad === 'mevzuat') ekle(mvz + 'iliski.json', mvz + 'madde.json');
   if (ad === 'oyunlar') ekle('data/tarife/oyun-pozisyon.json', 'data/mevzuat-soru/rejim.json', 'data/mevzuat-soru/genelge.json', 'oyunlar/gorsel.svg');
   if (ad === 'tanitim' || ad === 'kart') ekle('oyunlar/gorsel.svg');
-  if (!ad) ekle('dayanisma.jpg', 'dayanisma-zemin.jpg');
+  if (!ad) ekle('dayanisma.jpg', 'dayanisma-zemin.jpg', 'yolculuk.webp', 'anasayfa-yolculuk.js', 'modules/yolculuk.js');
   const ekler = async json => {
     const dosya = [];
     const oku = p => json(url(p));

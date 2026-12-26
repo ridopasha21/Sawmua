@@ -34,6 +34,7 @@ test('Hareketi azalt açıkken yolculuk sahnesi yüklenmez, durağan resim kalı
 test('Telefonda çalışma yerlerinin altı kartı da ilk ekranda kalır', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 });
   await page.goto('/');
+  await expect(page.locator('.hero + .arac-cevrimdisi')).toBeVisible();   // sonradan eklenen kutu da yer kaplar
   const son = await page.locator('.mua-grup > summary').boundingBox(), alt = await page.locator('.mobile-nav').boundingBox();
   expect(son.y + son.height).toBeLessThanOrEqual(alt.y);
   expect(await page.locator('#workspace').evaluate(el => el.scrollWidth <= el.clientWidth)).toBeTruthy();
