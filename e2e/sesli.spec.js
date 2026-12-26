@@ -101,3 +101,24 @@ test('Rehber sesi: sekme değiştiğinde önceki rehber susar', async ({ page })
   await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toBeHidden();
   expect(await page.evaluate(() => speechSynthesis.speaking)).toBe(false);
 });
+
+test('Gümrük Kanunu: 8. maddedeki mülga notu ekranda görünür, seste atlanır', async ({ page }) => {
+  await taklit(page);
+  await page.goto('/mevzuat/#belge=1.5.4458&m=8');
+  const madde = page.locator('#m-8');
+  await expect(madde.getByText('(Mülga ikinci paragraf: 18/6/2009-5911/68 md.)', { exact: true })).toBeVisible();
+  await madde.getByRole('button', { name: 'm.8 metninden başlayarak dinle' }).click();
+  await page.evaluate(() => {
+    for (let i = 0; i < 10; i++) {
+      if (!speechSynthesis.speaking || window.soylenen.some(x => x.metin.includes('ücretsiz olarak verilir'))) break;
+      window.bitir();
+    }
+  });
+  const duyulan = (await page.evaluate(() => window.soylenen)).map(x => x.metin).join(' ');
+  expect(duyulan).toMatch(/bilgi talep edebilirler.*ücretsiz olarak verilir/);
+  expect(duyulan).not.toMatch(/mülga|5911/i);
+  await expect(madde.locator('.mvz-yazi p').nth(2)).toHaveClass(/sesli-okunan/);
+  await page.goto('/mevzuat/#belge=1.5.4458&m=43');
+  await expect(page.locator('#m-43').getByRole('link', { name: 'Madde 43', exact: true })).toBeVisible();
+  await expect(page.locator('#m-43').getByRole('button', { name: 'm.43 metninden başlayarak dinle' })).toHaveCount(0);
+});
