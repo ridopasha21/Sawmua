@@ -36,3 +36,68 @@ test('Türkçe ses yoksa metin yabancı sesle okunmaz, ne yapılacağı yazar', 
   await taklit(page, ['en-US']); await page.goto('/akademi/#/ders/657/odev'); await page.getByRole('button', { name: 'Dersi dinle' }).click();
   await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toContainText('Türkçe ses yüklü değil'); expect(await page.evaluate(() => window.soylenen.length)).toBe(0);
 });
+
+const rehberler = [
+  '/muayene-kontrol/',
+  '/muayene-rehber/?mod=ihracat',
+  '/muayene-rehber/?mod=transit',
+  '/kiymet/',
+  '/mense/#temel',
+  '/kargo/#muayene',
+  '/yolcu/#sss',
+  '/tasit/',
+];
+for (const yol of rehberler) {
+  test(`Rehber sesi: ${yol}`, async ({ page }) => {
+    await taklit(page);
+    await page.goto(yol);
+    const dinle = page.getByRole('button', { name: 'Rehber metnini dinle' });
+    await dinle.first().click();
+    await expect.poll(async () => (await son(page))?.metin?.length ?? 0).toBeGreaterThan(2);
+    await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toBeVisible();
+    await page.getByRole('button', { name: 'Sesli anlatımı kapat' }).click();
+    expect(await page.evaluate(() => speechSynthesis.speaking)).toBe(false);
+  });
+}
+
+test('Rehber sesi: form değeri, sonuç bölümü, gizli kutu ve düğme okunmaz', async ({ page }) => {
+  await taklit(page); await page.goto('/kiymet/');
+  await page.locator('#dersler').evaluate(el => {
+    const f = document.createElement('form'), p = document.createElement('p'), i = document.createElement('input'), b = document.createElement('button');
+    p.textContent = 'GİZLİ_FORM_NOTU'; i.value = 'GİZLİ_MİKTAR'; b.textContent = 'GİZLİ_BUTON';
+    f.append(p, i, b); el.append(f);
+    for (const attr of ['aria-live', 'hidden']) {
+      const d = document.createElement('div'), p = document.createElement('p');
+      d.setAttribute(attr, attr === 'aria-live' ? 'polite' : '');
+      p.textContent = 'GİZLİ_SONUÇ'; d.append(p); el.append(d);
+    }
+  });
+  await page.getByRole('button', { name: 'Rehber metnini dinle' }).first().click();
+  await page.evaluate(() => { for (let i = 0; i < 700 && speechSynthesis.speaking; i++) window.bitir(); });
+  const okunan = await page.evaluate(() => window.soylenen.map(x => x.metin).join(' '));
+  expect(okunan.length).toBeGreaterThan(30);
+  expect(okunan).not.toContain('GİZLİ');
+});
+
+test('Hukuki Güvence: iki ses kaydı ve metinleri yerel ve erişilebilir', async ({ page, request }) => {
+  await page.goto('/hukuki-guvence/#dinle');
+  const s = page.getByRole('region', { name: 'Ceza ve denetim: dinle' });
+  await expect(s).toBeVisible();
+  await expect(s.locator('audio[controls][preload="none"]')).toHaveCount(2);
+  await expect(s.getByRole('link', { name: 'Kayıt metni' })).toHaveCount(2);
+  for (const ses of await s.locator('audio').all()) {
+    const r = await request.get('/hukuki-guvence/' + (await ses.getAttribute('src')).replace('./', ''));
+    expect(r.ok()).toBe(true);
+    expect(r.headers()['content-type']).toContain('audio/');
+    expect((await r.body()).length).toBeGreaterThan(50000);
+  }
+});
+
+test('Rehber sesi: sekme değiştiğinde önceki rehber susar', async ({ page }) => {
+  await taklit(page); await page.goto('/kiymet/');
+  await page.getByRole('button', { name: 'Rehber metnini dinle' }).first().click();
+  await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toBeVisible();
+  await page.locator('#t-hesapla').click();
+  await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toBeHidden();
+  expect(await page.evaluate(() => speechSynthesis.speaking)).toBe(false);
+});

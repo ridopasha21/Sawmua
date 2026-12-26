@@ -34,3 +34,5 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 - “Madde Madde”, “Rejim Dedektifi” ve “Genelge Ne Diyor?” soruları: `data/mevzuat-soru/`. Kanun ya da Yönetmelik metni yenilenince `node scripts/mevzuat-soru-denetle.mjs --askiya`.
 
 Menüde olmayan sayfalar silinmedi.
+
+Sesli rehber: Akademi ve Mevzuat'a ek olarak Muayene, Gümrük Kıymeti, Menşe, Hızlı Kargo, Yolcu ve Taşıt'ın seçili rehber sekmelerinde “Rehber metnini dinle” bulunur. Bunlar cihazın Türkçe konuşma sesini kullanır. Formlar ve kullanıcıya özel sonuçlar okunmaz. Hukuki Güvence'deki sesler önceden üretilmiş kayıt olarak çalınır. Kaynak metin ve atıf kaydın yanında yer alır.

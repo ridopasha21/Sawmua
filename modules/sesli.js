@@ -139,3 +139,6 @@ export function dinle(L, sira = 0) {
 export function dinleDugmesi(metin, is, etiket = '') {
   const b = yap('button', 'sesli-dinle no-print', ikon('ses'), metin); b.type = 'button'; if (etiket) b.setAttribute('aria-label', etiket); b.onclick = is; return b;
 }
+
+/** Sekme görünmez olduğunda önceki rehberin sesini durdur. */
+export function sesliKapat() { O?.kapat(); }

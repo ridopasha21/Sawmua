@@ -1,0 +1,4 @@
+Sawmua. Denetim: tespit tutanağından yaptırım kararına. Yapay zekâ ile seslendirilmiş eğitim notu.
+Tutanağa yer ve tarihi, neyi doğrudan gördüğünü ve hangi belgenin hangi bulguyu desteklediğini yaz. Örneğin, beyanda on kap varsa ve sayımda dokuz kap bulduysan, önce iki sayıyı ve bunların kaynağını ayrı kaydet. Eksikliğin nedenini bilmiyorsan tahmin yürütme.
+Kabahatler Kanunu’nun yirmi beşinci maddesine göre, yaptırım kararına ilişkin tutanakta fiil, deliller, karar tarihi ve kararı veren görevlilerin kimliği açıkça belirtilir. Fiilin işlendiği yer ve zaman da açıklanır.
+Son olarak yetkili makamı, gerekçeyi ve özel kanundaki başvuru yolunu kontrol et. Dosyada olmayan bir olguyu veya delili sonradan ekleme. Eksik bilgi varsa, kesin sonuç yerine neyin doğrulanması gerektiğini belirt.
