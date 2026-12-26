@@ -27,9 +27,54 @@ function farkTablosu({ farkli, ayni }) {
   return t;
 }
 
-function doldur(kap, x, tarih, { SARTLAR, KAYNAKLAR, petrolSatirlari, petrolFarki }) {
+/** Kıymet girilince arama, üretim ve muafiyetsiz ithalatın vergisi yan yana. Hesap motoru ilk kıymette yüklenir. */
+function tutarHesabi(gtip, tarih, satirlar) {
+  const kap = el('div', '', 'ptr-tutar'), alan = (yazi, ad) => { const l = el('label', yazi), i = el('input'); i.name = ad; i.inputMode = 'decimal'; i.maxLength = 24; i.autocomplete = 'off'; l.append(i); return [l, i]; };
+  const [etiket, kiymet] = alan('Vergi farkını hesapla: CIF kıymet (TL)', 'petrol-kiymet'); kiymet.placeholder = '0,00';
+  const elle = el('div', '', 'ptr-elle'), cikti = el('div'), oranlar = {}; cikti.setAttribute('aria-live', 'polite');
+  kap.append(etiket, elle, cikti);
+  const tl = k => (k / 100n).toLocaleString('tr-TR') + ',' + (k % 100n).toString().padStart(2, '0');
+  let sira = 0, sorulan = '';
+  const ciz = async () => {
+    const no = ++sira;
+    if (!kiymet.value.trim()) { cikti.replaceChildren(); elle.replaceChildren(); sorulan = ''; return; }
+    let r;
+    try { const { petrolTutarlari } = await import('./petrol-hesap.js'); if (no !== sira) return; r = petrolTutarlari({ gtip, tarih, kiymet: kiymet.value, satirlar, oranlar }); }
+    catch { if (no === sira) cikti.replaceChildren(el('p', 'Hesap yapılamadı. Bağlantını ve kıymeti kontrol edip yeniden dene.', 'ptr-istisnayok')); return; }
+    if (r.hata) { cikti.replaceChildren(el('p', r.hata, 'ptr-istisnayok')); return; }
+    const anahtar = r.sorulacak.map(x => x.key).join();
+    if (anahtar !== sorulan) {
+      sorulan = anahtar;
+      elle.replaceChildren(...r.sorulacak.map(x => { const [l, i] = alan(x.ad + ' oranı (%)', 'petrol-' + x.key); i.value = oranlar[x.key] ?? ''; i.addEventListener('input', () => { oranlar[x.key] = i.value; ciz(); }); l.append(el('small', x.neden)); return l; }));
+    }
+    const t = el('table', '', 'ptr-fark ptr-tutarlar'), YOL = [['arama', 'Arama'], ['uretim', 'Üretim'], ['muafiyetsiz', 'Muafiyetsiz']];
+    const satir = (ad, hucreler, cls = '') => { const tr = el('tr', '', cls), h = el('th', ad); h.scope = 'row'; tr.append(h, ...hucreler); t.append(tr); return h; };
+    const bas = el('tr'); bas.append(el('td'), ...YOL.map(([, ad]) => Object.assign(el('th', ad), { scope: 'col' }))); t.append(el('caption', 'Vergi tutarı (TL)'), bas);
+    for (const s of r.satirlar) {
+      const h = satir(s.ad, YOL.map(([y]) => s[y].durum ? el('td', s[y].durum === 'alinmaz' ? 'Alınmaz' : ETIKET.belirsiz, 'ptr-' + s[y].durum) : el('td', s[y].tutar === null ? 'Eksik' : tl(s[y].tutar), s[y].tutar === null ? 'ptr-belirsiz' : '')));
+      if (s.oran) h.append(' ', el('small', s.oran));
+    }
+    const tutarYaz = (k, on) => el('td', k === null ? 'Eksik' : (on ? on + ' ' : '') + tl(k), k === null ? 'ptr-belirsiz' : '');
+    satir('Toplam', YOL.map(([y]) => tutarYaz(r.toplam[y], r.enAz[y] ? 'en az' : '')), 'ptr-ayrilan');
+    satir('Fark', [...['arama', 'uretim'].map(y => tutarYaz(r.fark[y], r.enAz[y] ? 'en çok' : '')), el('td')], 'ptr-ayrilan');
+    const haric = el('ul', '', 'ptr-sart'), madde = (ad, ne) => { const li = el('li'); li.append(el('b', ad + ': '), ne); haric.append(li); };
+    for (const x of r.belirsiz) madde(x.ad, 'Doğrulanmadı. ' + (x.tutar === null ? 'Tutarı da belirlenemedi.' : 'Muafiyet uygulanmazsa ' + tl(x.tutar) + ' TL alınır.') + ' KDV alınan ithalatta KDV’yi de artırır.');
+    const kalan = satirlar.filter(s => s.arama === 'belirsiz' && s.uretim === 'belirsiz' && !r.belirsiz.some(x => x.key === s.id) && s.id !== 'igv').map(s => s.ad);
+    if (kalan.length) madde(kalan.join(', '), 'Petrol ithalatında doğrulanmadı. Menşeye veya ödeme şekline bağlı olduğu için muafiyetsiz sütunda da yok. Alınırsa KDV alınan ithalatta KDV’yi de artırır.');
+    for (const ad of r.disarida) madde(ad, 'Eşyaya bağlı ve petrol için kayıt yok; hiçbir sütunda yok. Alınırsa KDV alınan ithalatta KDV’yi de artırır.');
+    madde('Damga vergisi ve harç', 'Muafiyette şartla alınmaz; muafiyetsiz ithalattaki tutarı burada hesaplanmıyor.');
+    // Telefonda satırlar ızgara olur; ekran okuyucu tabloyu yine tablo olarak okusun.
+    t.setAttribute('role', 'table');
+    for (const n of t.querySelectorAll('tr, th, td')) n.setAttribute('role', n.tagName === 'TR' ? 'row' : n.tagName === 'TD' ? 'cell' : n.scope === 'row' ? 'rowheader' : 'columnheader');
+    cikti.replaceChildren(t, el('p', 'Muafiyet şartları sağlanmışsa geçerlidir. Oranlar Diğer Ülkeler sütunundan; menşe indirimi yok.', 'ptr-not'), el('p', 'Toplama katılmayanlar', 'ptr-haric'), haric);
+  };
+  kiymet.addEventListener('input', ciz);
+  return kap;
+}
+
+function doldur(kap, x, gtip, tarih, { SARTLAR, KAYNAKLAR, petrolSatirlari, petrolFarki }) {
   const satirlar = petrolSatirlari(x.onek, tarih);
-  kap.append(el('p', 'Muafiyet koda değil, MAPEG’in o eşya için verdiği izne ve şartlara bağlıdır.', 'ptr-not'), farkTablosu(petrolFarki(satirlar)));
+  kap.append(el('p', 'Muafiyet koda değil, MAPEG’in o eşya için verdiği izne ve şartlara bağlıdır.', 'ptr-not'), farkTablosu(petrolFarki(satirlar)), tutarHesabi(gtip, tarih, satirlar));
   const ul = el('ul', '', 'ptr-liste');
   for (const s of satirlar) {
     const li = el('li'), bas = el('div', '', 'ptr-bas'); li.dataset.vergi = s.id;
@@ -56,7 +101,7 @@ export function petrolPanel(gtip, tarih, { acik = false } = {}) {
   const ac = async () => {
     if (!d.open || d.dataset.dolu) return; d.dataset.dolu = '1';
     const k = el('div', '', 'kul-ic'); d.append(k);
-    try { doldur(k, x, tarih, await import('../data/petrol-muafiyeti.js')); }
+    try { doldur(k, x, gtip, tarih, await import('../data/petrol-muafiyeti.js')); }
     catch { k.append(el('p', 'Bilgi yüklenemedi. Bağlantını kontrol edip satırı yeniden aç.')); d.addEventListener('toggle', () => { if (!d.open) { k.remove(); delete d.dataset.dolu; } }, { once: true }); }
   };
   d.addEventListener('toggle', ac);

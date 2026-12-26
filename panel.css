@@ -266,6 +266,9 @@ html.animasyonsuz :is(*,*::before,*::after){transition:none!important;animation:
 .ptr-bas{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.ptr-bas strong{flex:1 1 100%;font-size:1rem}
 .ptr-sonuc{font-weight:700}.ptr-sonuc b{font-weight:500;color:var(--muted)}
 .ptr-alinmaz{color:var(--ok)}.ptr-istisnayok{color:var(--error)}.ptr-belirsiz{color:var(--warning)}
+.ptr-tutar{margin:0 0 16px;padding:12px 0;border-block:1px solid var(--line)}.ptr-tutar label{display:grid;gap:4px;max-width:22rem;font-weight:700}.ptr-tutar label small{color:var(--muted);font-weight:500}.ptr-elle label{margin-top:10px}
+.ptr-tutarlar{font-size:.86rem;font-variant-numeric:tabular-nums}.ptr-tutarlar :is(td,th[scope=col]){text-align:right}.ptr-tutarlar :is(th,td):last-child{padding-right:0}.ptr-tutarlar small{color:var(--muted)}.ptr-tutarlar :is(th,td){overflow-wrap:normal}.ptr-panel .ptr-haric{margin-top:10px;font-weight:700}
+@media(max-width:640px){.ptr-tutarlar,.ptr-tutarlar caption{display:block}.ptr-tutarlar tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px;padding:6px 0;border-top:1px solid var(--line)}.ptr-tutarlar tr:first-of-type{border:0;padding:0}.ptr-tutarlar tr>*{padding:0;border:0;font-size:.8rem}.ptr-tutarlar th[scope=row]{grid-column:1/-1;font-size:.86rem}.ptr-tutarlar tr>td:empty{display:none}}
 .ptr-panel .ptr-dayanak{font-size:.82rem;color:var(--muted)}.ptr-sart li{padding:7px 0}
 @media print{.kul-panel:not([open]){display:none}}
 

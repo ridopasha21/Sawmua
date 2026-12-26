@@ -5,6 +5,12 @@
 - Bölüm geçişi ve açılış sahnesinin tarayıcı testleri, test makinesi yavaşladığında ara sıra düşüyordu: site yavaş cihazda sahneyi atlıyor ya da erken bitiriyor. Testler artık sahne hazırlanırken sayfanın saatini durduruyor; açılış testi, sahnenin dokunulduğu için kapandığını da denetliyor.
 - Site değişmedi.
 
+## 26.12.2026: Petrol muafiyetinde vergi farkı tutarı
+
+- Petrol muafiyeti bölümüne CIF kıymet yazılınca petrol araması, petrol üretimi ve muafiyetsiz ithalatın GV, İGV, ÖTV ve KDV'si, toplamı ve farkı yan yana çıkıyor. Yalnız aynı 26 GTİP'te görünüyor.
+- “Doğrulanmadı” olan vergi toplama katılmıyor, ayrıca yazılıyor. Kaydı olmayan oran (8705.20'de ÖTV, 8905.20'de KDV) sıfır sayılmıyor; elle yazılana kadar toplam “Eksik”.
+- Alınmayan GV ve İGV, KDV matrahına girmiyor (3065 sayılı Kanun m.21/b). Oranlar ve öteki bölümlerin hesabı değişmedi.
+
 ## 26.12.2026: Bölüm geçişi kısaldı
 
 - Bölümler arası geçiş her seferinde yaklaşık 1,2 saniye; ilk geçişteki on saniyelik, sonrakilerdeki beş buçuk saniyelik hâl kalktı. Görünüş aynı: dünya dönüyor, altın Türkiye'den ticaret yolları yayılıyor, küçük uçaklar sırayla gidip geliyor. Dokunan beklemeden geçer.
