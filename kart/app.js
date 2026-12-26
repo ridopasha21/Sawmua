@@ -24,7 +24,7 @@ import { ara as mevzuatAra, parca } from '../modules/mevzuat-search.js';
 import { kullanilmisYukle } from '../modules/kullanilmis.js';
 import { kullanilmisSorgu, listeOzeti } from '../modules/kullanilmis-rehber.js';
 import { kullanilmisAc } from '../modules/kullanilmis-panel.js';
-import { IZAHNAME, izahnameBul, izahnameSayfaUrl, parcala, sayfaAraligi } from '../modules/izahname.js';
+import { IZAHNAME, izahnameBul, izahnameGenelleri, izahnameSayfaUrl, parcala, sayfaAraligi } from '../modules/izahname.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -72,7 +72,17 @@ function fasilNotGruplari(fasil) {
 
 // Tarife izahnamesi: pozisyonun açıklaması açık, faslın genel açıklamaları katlı gelir.
 const izahnameler = new Map();
-const izahnameYukle = no => izahnameler.get(no) ?? izahnameler.set(no, fetch(new URL('izahname/' + no + '.json', tarifeVeri)).then(r => { if (!r.ok) throw new Error(no); return r.json(); }).catch(() => { izahnameler.delete(no); return null; })).get(no);
+const izahnameYukle = no => izahnameler.get(no) ?? izahnameler.set(no, fetch(new URL('izahname' + no + '.json', tarifeVeri)).then(r => { if (!r.ok) throw new Error(no); return r.json(); }).catch(() => { izahnameler.delete(no); return null; })).get(no);
+function izahnameMetni(satirlar) {
+  const box = el('div', '', 'notlar izahname-metin'), s = sayfaAraligi(satirlar), kaynak = el('p', '', 'kaynak');
+  for (const [, duzey, metin] of satirlar) {
+    const p = el('p', '', duzey === 'b' ? 'ara-baslik' : duzey ? 'girinti-' + duzey : '');
+    p.append(...parcala(metin).map(x => x.koyu ? el('strong', x.yazi) : x.yazi));
+    box.append(p);
+  }
+  kaynak.append(dis('Resmî Gazete’deki aslı, ' + s.metin + ' (PDF, ' + IZAHNAME.boyut + ')', izahnameSayfaUrl(s.ilk)));
+  return [box, kaynak];
+}
 async function izahnameCiz(d) {
   const kap = $('izahname'), no = d.slice(0, 2);
   if (!IZAHNAME.fasillar.includes(no)) {
@@ -81,21 +91,26 @@ async function izahnameCiz(d) {
     kap.replaceChildren(p); return;
   }
   kap.replaceChildren(el('p', 'İzahname yükleniyor…', 'muted'));
-  const veri = await izahnameYukle(no);
+  const veri = await izahnameYukle('/' + no);
   if (aktif !== d) return;
   if (!veri) { kap.replaceChildren(el('p', 'İzahname yüklenemedi. Sayfayı yenileyip yeniden dene.', 'muted')); return; }
   const kutular = izahnameBul(veri, d).map(b => {
-    const det = el('details'), box = el('div', '', 'notlar izahname-metin'), s = sayfaAraligi(b.satirlar), kaynak = el('p', '', 'kaynak');
+    const det = el('details');
     det.open = b.tur === 'pozisyon';
-    for (const [, duzey, metin] of b.satirlar) {
-      const p = el('p', '', duzey === 'b' ? 'ara-baslik' : duzey ? 'girinti-' + duzey : '');
-      p.append(...parcala(metin).map(x => x.koyu ? el('strong', x.yazi) : x.yazi));
-      box.append(p);
-    }
-    kaynak.append(dis('Resmî Gazete’deki aslı, ' + s.metin + ' (PDF, ' + IZAHNAME.boyut + ')', izahnameSayfaUrl(s.ilk)));
-    det.append(el('summary', b.baslik), box, kaynak);
+    det.append(el('summary', b.baslik), ...izahnameMetni(b.satirlar));
     return det;
   });
+  for (const g of izahnameGenelleri(d)) {
+    const det = el('details'), bekle = el('p', 'Yükleniyor…', 'muted');
+    det.append(el('summary', g.baslik), bekle);
+    det.addEventListener('toggle', async () => {
+      if (!det.open || !bekle.isConnected) return;
+      const satirlar = await izahnameYukle('-genel/' + g.dosya);
+      if (!satirlar) bekle.textContent = 'Yüklenemedi. Kapatıp yeniden aç.';
+      else if (bekle.isConnected) bekle.replaceWith(...izahnameMetni(satirlar));
+    });
+    kutular.push(det);
+  }
   kap.replaceChildren(...kutular, el('p', IZAHNAME.ad + ', ' + IZAHNAME.rg + '. Metin asıl sayfalarla karşılaştırıldı (' + IZAHNAME.kontrol + '); asıldaki yazım yanlışları düzeltilmedi.', 'kaynak'));
 }
 
