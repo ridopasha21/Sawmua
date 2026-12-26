@@ -59,7 +59,7 @@ export function aracPaketi(ad) {
       dosya.push(...d.belgeler.filter(b => b.x && gecerliKimlik(b.i)).map(b => mvz + 'metin/' + b.i + '.json'));
       if (ad === 'mevzuat') {
         dosya.push(...d.ara.filter(gecerliKimlik).map(p => mvz + 'ara/' + p + '.json'));
-        const m = await oku(mvz + 'madde.json', ...GECMISI_OLAN.map(b => 'data/mevzuat-gecmis/' + b + '.json'));
+        const m = await oku(mvz + 'madde.json');
         dosya.push(...m.ara.filter(gecerliKimlik).map(p => mvz + 'ara-madde/' + p + '.json'));
       }
     }
