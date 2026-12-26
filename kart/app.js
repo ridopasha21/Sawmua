@@ -218,6 +218,10 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   dayanakYeri.hidden = !dayanak;
   vergiOnlemCiz($('belgeler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'damping', 'korunma', 'kota'], bolumler: [['onlem', '']], sira: ['denetim', 'izin', 'ihtisas', 'kullanilmis'], dipnot: false, kullanilmisSor: true });
   vergiOnlemCiz($('onlemler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'denetim', 'izin', 'ihtisas', 'kullanilmis'], bolumler: [['onlem', 'Ticaret politikası önlemleri']], sira: ['damping', 'korunma', 'kota'] });
+  // İhracat yasağı, izni ve kaydı: yalnız ilgili kodda bir kapalı satır. Yüklenemezse satırın yerinde bunu söyler.
+  document.querySelectorAll('#belgeler ~ .ihr-panel, #belgeler ~ .ihr-hata').forEach(n => n.remove());
+  import('../modules/ihracat-kontrol.js').then(m => m.ihracatPanel(d, tarih), () => el('p', 'İhracat kontrolü yüklenemedi; ihracat tebliğlerinden kontrol et.', 'muted ihr-hata'))
+    .then(n => { if (n && aktif === d && !document.querySelector('#belgeler ~ .ihr-panel, #belgeler ~ .ihr-hata')) $('belgeler').after(n); });
   saptirmaHazirla(d, tarih);
   btbHazirla(d, tarih);
   soru.kod(d); karar.kod(d); gerekce.kod(d, tarih);

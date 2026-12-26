@@ -36,6 +36,7 @@ KONULAR = {
     'TRT bandrolü': (['Bandrol'], 'modules/special.js (TRT bandrol)'),
     'Serbest ticaret ve menşe': (['Serbest Ticaret Anlaşması', 'Tercihler Sistemi', 'Menşe Kuralları', 'Tercihli Ticaret'], 'data/gumruk/ulkeler.json, modules/mense.js'),
     'Ek mali yükümlülük': (['Ek Mali Yükümlülük'], 'data/gumruk-YYYY.js (EMY)'),
+    'İhracat yasağı, izni ve kaydı': (['İhracı Yasak', 'İhracı Kayda', 'Kayda Bağlı Mallar', 'İhracına İlişkin Tebliğ', 'Çiçek Soğan'], 'data/ihracat-kontrol.js'),
     # En sonda: yukarıdaki konulara girmeyen yıllık ithalat tebliğleri de kaçmasın.
     'Diğer ithalat tebliği': (['(İthalat:', 'Askıya Alma Sistemi'], 'başlığa göre: data/gumruk/ithalat-izin.json, data/gumruk/kosullu.json'),
 }

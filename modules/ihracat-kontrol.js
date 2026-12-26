@@ -1,0 +1,79 @@
+// İhracat yasağı, izni ve kaydı: yalnız ilgili GTİP’te görünen kapalı satır. Veri: data/ihracat-kontrol.js.
+import { KAYITLAR, KODSUZ, KONTROL, TEBLIGLER } from '../data/ihracat-kontrol.js';
+
+const TURLER = { yasak: 'İhracatı yasak', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı' };
+const NE_DEMEK = {
+  yasak: 'Tanıma uyan eşya ihraç edilemez.',
+  izin: 'İhracattan önce yazılı kurumdan izin alınır (İhracat Yönetmeliği m.6).',
+  kayit: 'Gümrük beyannamesi ihracattan önce İhracatçı Birlikleri Genel Sekreterliğince kayda alınır; kayda alınan beyanname 30 gün içinde gümrüğe sunulur (İhracat Yönetmeliği m.7).',
+};
+const noktali = k => k.length === 12 ? k.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/, '$1.$2.$3.$4.$5') : k.length === 4 ? k.slice(0, 2) + '.' + k.slice(2) : k.replace(/^(\d{4})(\d\d)(\d*)$/, (_, a, b, c) => [a, b, ...(c.match(/\d{1,2}/g) ?? [])].join('.'));
+const gun = t => t.split('-').reverse().join('.');
+
+/** Bu GTİP’i ilgilendiren maddeler: [{ …kayıt, durum: 'listede' | 'dogrulanmadi', neden, esya }]; ilgisiz kodda boş dizi. */
+export function ihracatBul(gtip, tarih = '9999-12-31') {
+  const d = String(gtip ?? '').replace(/\D/g, '');
+  if (d.length !== 12) return [];
+  const uyar = p => d.startsWith(p);
+  return KAYITLAR.flatMap(r => {
+    if ((r.bas && tarih < r.bas) || r.haric?.some(uyar)) return [];
+    const kod = r.kod?.filter(([p]) => uyar(p)) ?? [];
+    if (kod.length) return [{ ...r, durum: 'listede', esya: kod.map(x => x[1]).filter(Boolean), neden: r.kodNotu ?? 'Tebliğ bu kodu yazıyor: ' + kod.map(x => noktali(x[0])).join(', ') + '.' }];
+    const eski = r.eski?.filter(([p]) => uyar(p)) ?? [];
+    if (eski.length) return [{ ...r, durum: 'dogrulanmadi', esya: [...new Set(eski.map(x => x[1]).filter(Boolean))], neden: 'Tebliğdeki kod (' + eski.map(x => noktali(x[2])).join(', ') + ') bugünkü cetvelde yok; karşılığı eşya adından bulundu.' }];
+    return r.aday?.some(uyar) ? [{ ...r, durum: 'dogrulanmadi', esya: [], neden: 'Tebliğ kod yazmıyor; bu GTİP eşya adından bulundu.' }] : [];
+  });
+}
+
+const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+
+function doldur(kap, kayitlar, tarih) {
+  kap.append(el('p', 'Yalnız ihracatta aranır. Koda değil, eşyanın tanıma uyup uymadığına bakılır.', 'ptr-not'));
+  for (const tur of Object.keys(TURLER)) {
+    const grup = kayitlar.filter(r => r.tur === tur);
+    if (!grup.length) continue;
+    const bolum = el('div', '', 'ihr-grup'), ul = el('ul', '', 'ptr-liste'); bolum.dataset.tur = tur;
+    bolum.append(el('strong', TURLER[tur]), el('p', NE_DEMEK[tur], 'ptr-not'), ul);
+    for (const r of grup) {
+      const li = el('li'), bas = el('div', '', 'ptr-bas'), kaynak = el('p', '', 'ptr-dayanak'), t = TEBLIGLER[r.teblig]; li.dataset.no = r.no;
+      bas.append(el('strong', r.ad), el('span', r.durum === 'listede' ? 'Kod listede' : 'Doğrulanmadı', 'ptr-sonuc ' + (r.durum === 'listede' ? 'ihr-listede' : 'ptr-belirsiz')));
+      li.append(bas);
+      if (r.esya.length) li.append(el('p', 'Tebliğdeki eşya: ' + r.esya.join('; ')));
+      if (r.kurum) li.append(el('p', 'İzni veren kurum: ' + r.kurum + (r.teblig === '96/31' ? ' (tebliğdeki adıyla)' : '')));
+      if (r.not) li.append(el('p', r.not));
+      li.append(el('p', r.neden, 'ptr-not'));
+      kaynak.append(Object.assign(el('a', 'İhracat ' + r.teblig), { href: t.url, title: t.ad, target: '_blank', rel: 'noopener noreferrer' }), ' ' + r.yer + (r.dayanak ? ' · Dayanak: ' + r.dayanak : ''));
+      li.append(kaynak); ul.append(li);
+    }
+    kap.append(bolum);
+  }
+  const genel = el('details', '', 'kul-kat'), liste = el('ul', '', 'ptr-sart');
+  genel.append(el('summary', 'Koda bağlanamayan maddeler'), liste);
+  for (const [, tur, ad] of KODSUZ) { const li = el('li'); li.append(el('b', TURLER[tur] + ': '), ad); liste.append(li); }
+  const son = Object.values(TEBLIGLER).map(t => t.son).sort().at(-1);
+  if (tarih < son) kap.append(el('p', 'Liste bugünkü hâliyledir; ' + gun(tarih) + ' tarihindeki liste farklı olabilir.', 'ptr-belirsiz'));
+  kap.append(genel, el('p', '“Doğrulanmadı” yazan satırda kodu değil tebliğdeki eşya adını esas al. Kurumların başka ihracat koşulları burada yoktur.', 'ptr-not'), el('p', 'Son kontrol: ' + gun(KONTROL), 'muted'));
+}
+
+/** Kapalı satırın başlığı: tebliğin yazdığı kod düz, şartlı yasak “şartlı”, addan bulunan “olabilir” diye yazılır. */
+export function ihracatOzeti(kayitlar) {
+  const ad = { yasak: 'yasak', izin: 'izin', kayit: 'kayıt' }, kesin = [], olasi = [];
+  for (const tur of Object.keys(TURLER)) {
+    const grup = kayitlar.filter(r => r.tur === tur), listede = grup.filter(r => r.durum === 'listede');
+    if (listede.length) kesin.push((listede.every(r => r.sartli) ? 'şartlı ' : '') + ad[tur]); else if (grup.length) olasi.push(ad[tur]);
+  }
+  return [kesin.join(', '), olasi.length ? olasi.join(', ') + ' olabilir' : ''].filter(Boolean).join(' · ');
+}
+
+/** Kapalı satır ya da null. Null dönen kodda sayfaya hiçbir şey eklenmez. */
+export function ihracatPanel(gtip, tarih) {
+  const kayitlar = ihracatBul(gtip, tarih); if (!kayitlar.length) return null;
+  const d = el('details', '', 'kul-panel ptr-panel ihr-panel'), ozet = el('summary'), yazi = el('span', 'İhraç edilecekse ');
+  yazi.append(el('small', ihracatOzeti(kayitlar)));
+  ozet.append(yazi); d.append(ozet);
+  d.addEventListener('toggle', () => {
+    if (!d.open || d.dataset.dolu) return; d.dataset.dolu = '1';
+    const k = el('div', '', 'kul-ic'); d.append(k); doldur(k, kayitlar, tarih);
+  });
+  return d;
+}

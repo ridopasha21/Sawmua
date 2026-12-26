@@ -29,6 +29,7 @@ export const HEDEFLER = Object.freeze([
   ['kart/#guncel-bolum', 'Veri güncelliği', 'Araştırma', 'veri güncelliği, son güncelleme, oranlar güncel mi'],
   ['kart/?q=ikinci%20el%20makine', 'Kullanılmış makine ithalatı', 'Araştırma', 'kullanılmış makine, ikinci el makine, ikinci el torna, kullanılmış tezgah, kullanılmış eşya, ikinci el eşya, kullanılmış iş makinesi, 0970, 0962, asgari kıymet, kullanılmış makine izni'],
   ['kart/?q=PETR1%20PETR2', 'Petrol arama ve üretiminde muafiyet', 'Araştırma', 'petrol muafiyeti, petr1, petr2, petrol arama, petrol üretimi, petrol istisnası, sondaj malzemesi, 0867'],
+  ['kart/#q', 'İhracat yasağı, izni ve kaydı', 'Araştırma › GTİP yaz, Belgeler ve izinler', 'ihracat yasağı, ihracatı yasak, ihracat izni, ön izne bağlı, kayda bağlı ihracat, ihracat kaydı, ihraç kaydı, 96/31, 2006/7'],
   ['gtip/', 'GTİP seç ve hesaba aktar', 'GTİP ve BTB araştırması', 'gtip seç, koddan ara'],
   ['gtip/#btb', 'BTB ara', 'GTİP ve BTB araştırması', 'btb, bağlayıcı tarife bilgisi, btb ara, btb sorgula, emsal karar, sınıflandırma kararı'],
   ['avci/', 'Kodu karşılaştır', 'Tarife Karşılaştırma', 'tarife karşılaştırma, doğru gtip, doğru kodu mu seçtim, yanlış gtip, gtip saptırması, gtip emin değilim, karışan kodlar, avcı'],
