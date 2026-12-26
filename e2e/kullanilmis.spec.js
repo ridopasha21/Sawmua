@@ -22,10 +22,11 @@ test('Araştırma: ikinci el makine adla aranır, kartta sorular ve asgari kıym
   await expect(p).toHaveAttribute('open', '', { timeout: 15000 });
   await expect(p.locator('summary').first()).toBeInViewport();
   // Teşvik cevabı gelmeden ağırlık sorulmaz, tutar gösterilmez
-  await expect(p.locator('[name=kul-uretim]')).toBeVisible();
+  // Listede bu kod için yaş sınırı yok: üretim yılı sorulmaz
+  await expect(cevap(p, 'tesvik', 'hayir')).toBeVisible();
+  await expect(p.locator('[name=kul-uretim]')).toBeHidden();
   await expect(p.locator('[name=kul-agirlik]')).toBeHidden();
   await expect(p.locator('.kul-tutar')).toHaveCount(0);
-  await p.locator('[name=kul-uretim]').fill('2018');
   await cevap(p, 'tesvik', 'hayir').click();
   await expect(p.locator('.kul-sonuc')).toContainText('Bir makinenin ağırlığı (kg)');
   await p.locator('[name=kul-agirlik]').fill('12.000');
@@ -93,14 +94,13 @@ test('Sörf: ikinci el makine aranır; rozet kıymeti ve yaşı, satırın içi 
   await satir.locator('summary').first().click();
   const p = satir.locator('.kul-panel');
   await expect(p).toHaveAttribute('open', '');
-  await p.locator('[name=kul-uretim]').fill('2018');
   await cevap(p, 'tesvik', 'hayir').click();
   await p.locator('[name=kul-agirlik]').fill('12.000');
   await expect(p.locator('.kul-tutar')).toHaveText('En az 180.000 $');
   expect(await sigar(page)).toBe(true);
   // Eşya adı yazılmadan yalnız listedeki satırlar kalır
   await page.fill('#ara', 'kullanılmış makine');
-  await expect(page.locator('#durum')).toContainText('süzgece uyan');
-  await expect(page.locator('.sorf-satir .sorf-rozet', { hasText: 'Kullanılmış' }).first()).toBeVisible();
+  await expect(page.locator('#durum')).toContainText(/Tüm cetvel: [\d.]+ GTİP/, { timeout: 20000 });
+  await expect(page.locator('.sorf-satir').first().locator('.sorf-rozet', { hasText: 'Kullanılmış' })).toBeVisible();
   expect(hatalar).toEqual([]);
 });

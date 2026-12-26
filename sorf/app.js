@@ -5,6 +5,7 @@ import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js
 import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=excel-sutun';
 import { ebtiEsle, ebtiPanel } from '../modules/ebti.js';
 import { crossEsle, crossPanel } from '../modules/cross.js';
+import { kullanilmisBul } from '../modules/kullanilmis.js';
 import { kullanilmisPanel } from '../modules/kullanilmis-panel.js';
 import { kullanilmisSorgu } from '../modules/kullanilmis-rehber.js';
 import { xlsxYaz } from '../modules/xlsx-mini.js';
@@ -128,6 +129,8 @@ async function hepsiAc() {
   if (!s.metin.trim() && !s.secili.length && !s.vergi) {
     durum.satirlar = []; $('durum').textContent = 'Tüm cetvelde ' + durum.tumu.length.toLocaleString('tr-TR') + ' GTİP var. Bir kod öneki, eşya adı ya da önlem seç.'; $('sayfa-ust').replaceChildren(); $('sayfa-alt').replaceChildren(); return;
   }
+  // Yalnız konu yazıldıysa listedeki kodlar yeter; cetvelin tamamı hesaplanmaz.
+  if (s.kul?.genel) adaylar = adaylar.filter(r => kullanilmisBul(veri.kullanilmis, r.gtip));
   if (s.secili.includes('cross')) adaylar = adaylar.filter(r => crossEsle(veri.cross, r.gtip).length > 0);
   if (s.secili.includes('ebti')) adaylar = adaylar.filter(r => ebtiEsle(veri.ebti, r.gtip)?.adet > 0);
   const tamam = await ozetle(adaylar, is, n => { $('durum').textContent = 'Tüm cetvel: ' + n.toLocaleString('tr-TR') + ' / ' + adaylar.length.toLocaleString('tr-TR') + ' satır hesaplandı…'; });
