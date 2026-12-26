@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: İzahnameye Genel Yorum Kuralları ve bölüm açıklamaları
+
+- GTİP kartındaki izahname bölümünün sonuna Genel Yorum Kuralları ve açıklama notları eklendi; her kodda görünür, açılınca yüklenir.
+- Genel açıklaması olan altı bölüm (VI, VII, XI, XV, XVI, XVII) kendi fasıllarındaki kodlarda görünür. Öbür bölümlerin izahnamede genel açıklaması yoktur. Kaynak aynı tebliğin eki.
+- Bölüm XI’deki iki tablo satır satır yazıldı; büküm ve dokuma çizimlerinin yerinde not vardır.
+- Yayındaki fasıl metinlerinde okuma sırasında düşmüş “o” kelimeleri yerine kondu.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Tarife izahnamesi tamamlandı (Fasıl 28–40)
 
 - Son on üç fasıl eklendi: kimya, ilaç, gübre, boya, kozmetik, sabun, plastik ve kauçuk (28–40). GTİP kartı artık izahnamedeki bütün fasılların (1–97) açıklamasını gösteriyor. Kaynak aynı tebliğin eki, yöntem aynı.

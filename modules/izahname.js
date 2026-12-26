@@ -11,6 +11,15 @@ export const IZAHNAME = {
     '61', '62', '63', '64', '65', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75', '76', '78', '79', '80', '81',
     '82', '83', '84', '85', '86', '87', '88', '89', '90', '91', '92', '93', '94', '95', '96', '97'],
 };
+// Genel açıklaması olan bölümler: [bölüm, veri dosyası, ilk fasıl, son fasıl]. Öbür bölümlerin izahnamede genel açıklaması yoktur.
+export const IZAHNAME_BOLUMLERI = [
+  ['VI', '06', 28, 38], ['VII', '07', 39, 40], ['XI', '11', 50, 63], ['XV', '15', 72, 83], ['XVI', '16', 84, 85], ['XVII', '17', 86, 89],
+];
+// Fasıl açıklamalarından sonra gelen genel metinler; açılınca yüklenir.
+export function izahnameGenelleri(gtip) {
+  const fasil = Number(String(gtip).replace(/\D/g, '').slice(0, 2)), b = IZAHNAME_BOLUMLERI.find(x => fasil >= x[2] && fasil <= x[3]);
+  return [...(b ? [{ dosya: b[1], baslik: 'Bölüm ' + b[0] + ' genel açıklamaları' }] : []), { dosya: 'gyk', baslik: 'Genel Yorum Kuralları ve açıklamaları' }];
+}
 // PDF, gazetenin 3. sayfasından başlar.
 export const izahnameSayfaUrl = sayfa => IZAHNAME.pdf + '#page=' + (sayfa - 2);
 
