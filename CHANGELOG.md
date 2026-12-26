@@ -7,6 +7,11 @@
 - 21.04.2006’dan bugüne on iki oran, Resmî Gazete bağlantılarıyla `data/gecikme-zammi.js` içinde. Son oran aylık %3,2 (12028 sayılı Karar, 27.11.2026). Daha eski tarihte hesap yapılmaz.
 - Eksik tarih varken ya da aynı günler hem faize hem zamma girerken toplam yazılmaz. Faiz sürerken oran değiştiyse veya ödeme günü oranların kontrol gününden sonraysa sonuç “ön hesap” diye yazılır. Vergi oranları ve öteki hesaplar değişmedi. Resmî Gazete takibi artık yeni gecikme zammı kararını da haber verir.
 
+## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
+
+- 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
+- Liste resmî dosyadan yeniden üretildi; başka kayıt değişmedi.
+
 ## 26.12.2026: Takip listem önlem değişikliğini de haber veriyor
 
 - Takibe alınan GTİP'te artık dört verginin yanında gözetim, damping, korunma, ürün güvenliği denetimi, ithal izni, ihtisas gümrüğü, tarife kontenjanı, kullanılmış eşya, askıya alma ve nihai kullanım kayıtları da izleniyor. Eklenen, listeden çıkan ve ayrıntısı değişen kayıt ayrı ayrı yazılıyor; Araştırma'nın bölüm bağlantısında değişen kod sayısı görünüyor.
