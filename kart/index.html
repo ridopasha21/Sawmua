@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=yil-2"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=yil-2"></script></head>
+<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=takip-1"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=takip-1"></script></head>
 <body><main id="workspace" class="workspace kart-sayfa">
 <header class="kart-ust no-print">
   <div class="kart-kimlik">
@@ -50,7 +50,7 @@
         <a class="ton-vergi" href="#soru-bolum"><span aria-hidden="true">08</span> Ne sormalı?</a>
         <a class="ton-kod" href="#karar-bolum"><span aria-hidden="true">09</span> Kararlarım</a>
         <a class="ton-kod" href="#mevzuat"><span aria-hidden="true">10</span> Mevzuat ve rehberler</a>
-        <a class="ton-kod" href="#takip-bolum"><span aria-hidden="true">11</span> Takip listem</a>
+        <a class="ton-kod" href="#takip-bolum"><span aria-hidden="true">11</span> Takip listem <b class="takip-sayi" id="takip-sayi" role="img" hidden></b></a>
         <a class="ton-kod" href="#guncel-bolum"><span aria-hidden="true">12</span> Veri güncelliği</a>
       </div>
     </nav>
@@ -188,7 +188,7 @@
 
     <section class="takip kart-panel bolum-karti bagimsiz-bolum ton-kod" id="takip-bolum" tabindex="-1" aria-labelledby="takip-baslik">
       <h2 id="takip-baslik">Takip listem</h2>
-      <p class="muted">Takibe aldığın kodlar bu cihazda saklanır. Oranı değişen kod işaretlenir.</p>
+      <p class="muted">Takibe aldığın kodlar bu cihazda saklanır. Vergi oranı, gözetim, damping, izin, denetim gibi bir kaydı değişen kod işaretlenir. Değişiklik, resmî liste siteye işlenince görünür; işlem öncesi Resmî Gazete’yi de kontrol et.</p>
       <ul id="takip-liste" class="takip-liste"></ul>
     </section>
 

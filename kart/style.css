@@ -120,6 +120,9 @@
 .takip-liste a{color:var(--fg);text-decoration:none;font-weight:600}
 .takip-liste a:hover{text-decoration:underline}
 .takip-liste .degisti{background:var(--warning-bg);box-shadow:inset 3px 0 var(--warning)}
+.takip-onlem{margin:3px 0 0;font-size:.88rem}
+.degisim-liste{margin:4px 0 8px;padding-left:1.1rem;overflow-wrap:anywhere}
+.takip-sayi{margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--warning-bg);color:var(--warning);font-size:.78rem;white-space:nowrap}
 .degisim{margin:4px 0;color:var(--warning);font-weight:600}
 .guncellik{margin-top:26px;font-size:.86rem;color:var(--muted)}
 .guncellik ul{padding-left:1.1rem;margin:4px 0;line-height:1.7}
