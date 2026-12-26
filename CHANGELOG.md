@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Takip listem önlem değişikliğini de haber veriyor
+
+- Takibe alınan GTİP'te artık dört verginin yanında gözetim, damping, korunma, ürün güvenliği denetimi, ithal izni, ihtisas gümrüğü, tarife kontenjanı, kullanılmış eşya, askıya alma ve nihai kullanım kayıtları da izleniyor. Eklenen, listeden çıkan ve ayrıntısı değişen kayıt ayrı ayrı yazılıyor; Araştırma'nın bölüm bağlantısında değişen kod sayısı görünüyor.
+- Cetvelden çıkan kod işaretleniyor; yerine gelen kodlar yalnız resmî değişiklik tablosundan gösteriliyor.
+- Yüklenemeyen ya da dönemi dolan liste ve kaydı olmayan oran değişiklik sayılmıyor: yılbaşında yeni liste işlenene kadar “kalktı” denmiyor, işlenince eski hâliyle karşılaştırılıyor.
+- Önceden takibe alınan kodlarda önlem izleme, sayfanın ilk açıldığı günden başlıyor. Kayıt yine yalnız bu cihazda. Oran ve önlem verisi değişmedi.
+
 ## 26.12.2026: Araştırma kartında AB vergisine (TARIC) bağlantı
 
 - Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.
