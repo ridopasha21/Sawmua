@@ -130,8 +130,12 @@ def main():
     ap.add_argument('zip3350')
     ap.add_argument('--baslangic', required=True); ap.add_argument('--bitis', required=True); ap.add_argument('--kontrol', required=True)
     ap.add_argument('--karar', required=True, type=int); ap.add_argument('--url', required=True)   # her yıl değişir, öntanımlı yok
+    # Eski yıl (docs/veri-betikleri.md): çıktı klasörü, resmî ZIP, sanayi listesinin o yılki 2. sütunu ve grubu farklı ülkeler.
+    ap.add_argument('--cikti'); ap.add_argument('--resmi-zip'); ap.add_argument('--sutun2', default='KATAR'); ap.add_argument('--ulke-gruplari', type=json.loads)
     a = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
+    SANAYI['2'] = a.sutun2
+    cikti = Path(a.cikti) if a.cikti else OUT
+    cikti.mkdir(parents=True, exist_ok=True)
     z = zipfile.ZipFile(a.zip3350)
     sayfalar, satirlar, log = [], {}, []
     for name in sorted(z.namelist()):
@@ -168,11 +172,17 @@ def main():
                 satirlar.setdefault(g, [idx, vals, i])
     # Paketle: her satır “sayfa|satır|v1,v2,…” (boş = sayı değil)
     paket = {g: f'{s}|{i}|' + ','.join('' if v is None else v for v in vals) for g, (s, vals, i) in sorted(satirlar.items())}
-    meta = {'karar': f'{a.karar} sayılı Karar', 'dosya': Path(a.zip3350).name, 'sha256': sha256(a.zip3350),
+    meta = {'karar': f'{a.karar} sayılı Karar', 'dosya': Path(a.resmi_zip or a.zip3350).name, 'sha256': sha256(a.resmi_zip or a.zip3350),
             'url': a.url,
             'baslangic': a.baslangic, 'bitis': a.bitis, 'kontrol': a.kontrol}
+    if a.ulke_gruplari:
+        meta['ulkeGruplari'] = a.ulke_gruplari
     gts = gts_sektor(z)
-    (OUT / 'ulkeler.json').write_text(json.dumps({'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket, 'gtsSektor': gts}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (cikti / 'ulkeler.json').write_text(json.dumps({'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket, 'gtsSektor': gts}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+    if a.cikti:      # V–VII sayılı listeler yalnız yürürlükteki yıl için tutulur
+        print(f'{len(sayfalar)} sayfa · {len(satirlar)} GTİP · uyarı {len(log)}', *log, sep='\n   ')
+        return
 
     # V, VI, VII: koşullu (eşya tanımı / nihai kullanım) uyarıları
     kosullu = {}

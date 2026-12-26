@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { PETROL_KODLARI, petrolBul, petrolSorgu } from '../modules/petrol.js';
+import { petrolPanel } from '../modules/petrol-panel.js';
+import { KAYNAKLAR, SARTLAR, SATIRLAR, petrolFarki, petrolSatirlari, satirGunde } from '../data/petrol-muafiyeti.js';
+
+const agacYeri = new URL('../data/tarife/agac/', import.meta.url);
+const satirlar = readdirSync(agacYeri).flatMap(f => JSON.parse(readFileSync(new URL(f, agacYeri))).satirlar);
+const kodlar = satirlar.map(r => r[0]).filter(k => k.length === 12);
+
+test('Petrol bölümü yalnız ilgili GTİP’lerde: cetvelin geri kalanında hiçbir şey eklenmez', () => {
+  const ilgili = kodlar.filter(k => petrolBul(k)), diger = kodlar.filter(k => !petrolBul(k));
+  assert.equal(ilgili.length, 26);
+  assert.ok(diger.length > 15000);
+  // Belge nesnesi yokken çalışır: ilgisiz kodda panel hiçbir öğe oluşturmadan null döner
+  assert.equal(typeof globalThis.document, 'undefined');
+  for (const k of diger) assert.equal(petrolPanel(k, '2026-12-26'), null, k);
+  for (const k of ['730411000000', '730611000000', '841370000000', '848180000000', '271019000000', '720000000000', '', '7304', null]) assert.equal(petrolPanel(k, '2026-12-26'), null, String(k));
+});
+
+test('Her petrol kodu cetvelde var ve cetvel ya da İzahnamesi petrol, gaz veya sondajı anıyor', () => {
+  for (const onek of Object.keys(PETROL_KODLARI)) {
+    const kodlari = kodlar.filter(k => k.startsWith(onek)); assert.ok(kodlari.length, onek);
+    const izahname = JSON.parse(readFileSync(new URL('../data/tarife/izahname/' + onek.slice(0, 2) + '.json', import.meta.url))).pozisyonlar[onek.slice(0, 4)];
+    let ust = [], metin = '';
+    for (const [k, d, t] of satirlar) { ust = [...ust.slice(0, d), t]; if (k && (k === onek || k === kodlari[0])) metin = ust.join(' › '); }
+    assert.match(metin + JSON.stringify(izahname), /petrol|sondaj/i, onek);
+    assert.match(metin, /sondaj|delme/i, onek);
+  }
+});
+
+test('Kanunun yayımından önceki tarihte bölüm çıkmaz', () => {
+  assert.equal(petrolBul('843041000000', '2013-06-10'), null);
+  assert.equal(petrolBul('8430.41.00.00.00', '2013-06-11').onek, '843041');
+});
+
+test('Sonuçlar: KDV ve ÖTV yalnız aramada istisna, çelişen ve sessiz kalan yükümlülük muaf yazılmaz', () => {
+  const s = Object.fromEntries(SATIRLAR.map(x => [x.id, x]));
+  for (const id of ['gv', 'igv', 'damga']) assert.deepEqual([s[id].arama, s[id].uretim], ['alinmaz', 'alinmaz'], id);
+  assert.deepEqual([s.kdv.arama, s.kdv.uretim, s.otv.arama, s.otv.uretim], ['alinmaz', 'istisnayok', 'alinmaz', 'istisnayok']);
+  for (const id of ['damping', 'emy', 'kkdf']) assert.deepEqual([s[id].arama, s[id].uretim], ['belirsiz', 'belirsiz'], id);
+  for (const id of ['damping', 'emy']) assert.deepEqual(s[id].gorusler.map(g => g[0]), ['Gümrük idaresi', 'Danıştay'], id);
+  assert.deepEqual(s.otv.yalniz, ['870520']);
+  assert.match(s.kkdf.gorusler[0][1], /kapsamaz/); assert.match(s.emy.metin, /2018\/11973.*10435 sayılı Kararla kaldırıldı/);
+  // Dava görüşü genel kural gibi yazılmaz: idarenin sözü savunma, sonuç yalnız o davanın
+  for (const id of ['damping', 'emy']) { assert.match(s[id].metin, /petrol araması ithalatı davasındandır.*taşınamaz/); assert.match(s[id].gorusler[0][1], /^Bu davada.*savundu\.$/); assert.match(s[id].gorusler[1][1], /iptalini.*oyçokluğuyla onadı/); }
+  assert.doesNotMatch(JSON.stringify(SATIRLAR), /Ödenir|ABD menşeli eşya/);
+});
+
+test('İlave gümrük vergisinin muafiyet hükmü 11.07.2026’dan önceki işleme yürütülmez', () => {
+  const igv = SATIRLAR.find(x => x.id === 'igv'), eski = satirGunde(igv, '2026-07-10'), yeni = satirGunde(igv, '2026-07-11');
+  assert.deepEqual([eski.arama, eski.uretim, yeni.arama, yeni.uretim], ['belirsiz', 'belirsiz', 'alinmaz', 'alinmaz']);
+  assert.deepEqual([eski.dayanak[0][0], yeni.dayanak[0][0], eski.ad]  , ['damping', 'igv', 'İlave gümrük vergisi']);
+});
+
+test('Arama ile üretim farkı satırlardan türer: ayrılanlar KDV ve ÖTV, hiçbir vergi atlanmaz, tarihe uyar', () => {
+  const fark = (onek, gun) => petrolFarki(petrolSatirlari(onek, gun)), adlar = f => [...f.farkli.map(s => s.ad), ...f.ayni.flatMap(a => a[1])];
+  const tasit = fark('870520', '2026-12-26'), makine = fark('843049', '2026-12-26'), eski = fark('843049', '2026-07-10');
+  assert.deepEqual(tasit.farkli.map(s => s.id), ['kdv', 'otv']); assert.deepEqual(makine.farkli.map(s => s.id), ['kdv']);
+  assert.deepEqual(makine.ayni, [['alinmaz', ['Gümrük vergisi', 'İlave gümrük vergisi', 'Damga vergisi ve harç']], ['belirsiz', ['Dampinge karşı vergi', 'Ek mali yükümlülük', 'KKDF']]]);
+  assert.ok(Object.fromEntries(eski.ayni).belirsiz.includes('İlave gümrük vergisi'));
+  assert.deepEqual(adlar(tasit).sort(), SATIRLAR.map(s => s.ad).sort()); assert.equal(adlar(makine).length, SATIRLAR.length - 1);
+});
+
+test('PETR kodunun belge seçeneğiyle eşleşmesi kesin talimat olarak verilmez', () => {
+  const kod = SARTLAR.find(x => x[0] === 'Muafiyet kodu')[1];
+  assert.match(kod, /doğrulanamadı/); assert.doesNotMatch(kod, /yalnız “/);
+});
+
+test('Her dayanak resmî kaynağa bağlı', () => {
+  const kullanilan = [...SATIRLAR.flatMap(s => [...s.dayanak, ...(s.once?.dayanak ?? [])]), ...SARTLAR.flatMap(s => s[2])].map(d => d[0]);
+  assert.deepEqual([...new Set(kullanilan)].sort(), Object.keys(KAYNAKLAR).sort());
+  for (const [id, k] of Object.entries(KAYNAKLAR)) {
+    assert.match(new URL(k.url).hostname, /(^|\.)(mevzuat\.gov\.tr|gib\.gov\.tr|resmigazete\.gov\.tr|ticaret\.gov\.tr|danistay\.gov\.tr)$/, id);
+  }
+  for (const id of ['damping', 'emy']) assert.match(KAYNAKLAR[id].url, /\/karar\/\d+\?aranacakKelimeler=/, id); // ana sayfa değil, kararın kendisi
+  for (const s of SATIRLAR) assert.ok(s.dayanak.length, s.id);
+});
+
+test('Arama: PETR kodu ve petrol muafiyeti konudur, petrol ürünü araması bozulmaz', () => {
+  for (const q of ['PETR1', 'petr2', 'PETR 1', 'PETR1 PETR2', 'petrol muafiyeti', 'Petrol arama', 'petrol üretimi', 'doğal gaz sondajı', 'Türk Petrol Kanunu', '6491 sayılı kanun', 'MAPEG izni']) assert.equal(petrolSorgu(q), 'konu', q);
+  for (const q of ['petrol', 'PETROL ', 'petrol ve doğal gaz', 'doğalgaz']) assert.equal(petrolSorgu(q), 'ipucu', q);
+  for (const q of ['', 'petr', 'petrol yağları', 'petrol reçinesi', 'sondaj borusu', '6491', '8430', 'pet şişe', 'doğalgaz sobası', null]) assert.equal(petrolSorgu(q), '', String(q));
+});

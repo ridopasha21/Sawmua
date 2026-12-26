@@ -5,23 +5,30 @@
 // İGV: 3351 eklerinde yer almayan eşyaya İGV uygulanmaz; bu durum ayrı bir “uygulanmaz” kaydıyla gösterilir
 // (yalnız GTİP'in GV kaydı varsa, yani o tarihin rejiminde geçerli bir kod olduğu bilindiğinde).
 import { DONEMLER as KAYITLAR } from '../data/donemler.js';
+import { kodlariCoz } from './kod-paketi.js';
 
 const DONEMLER = KAYITLAR.map(d => d.gumruk);
 
 export const DIGER_ULKELER = 'Diğer Ülkeler';
 const parsed = new Map();
-function parse(packed) {
+// Sıkı biçim (dosyada SIKI = true, eski yıllar): kodun önceki kodla aynı olan baş haneleri yazılmaz; boş kaynak ya da satır,
+// “önceki satırın kaynağı” ve “önceki satırın bir altı” demektir.
+function parse(packed, siki) {
   const map = new Map();
+  let kod = '', kaynak = 0, satir = 0;
   for (const line of packed.split(';')) {
     if (!line) continue;
-    const [gtip, oran, kaynak, satir, dipnot, emy] = line.split('|');
-    map.set(gtip, { oran, kaynak: +kaynak, satir: +satir, dipnot: dipnot ? dipnot.split('.') : [], emy: emy || null });
+    const [g, oran, k, s, dipnot, emy] = line.split('|');
+    kod = siki ? kod.slice(0, 12 - g.length) + g : g;
+    kaynak = siki && !k ? kaynak : +k;
+    satir = siki && !s ? satir + 1 : +s;
+    map.set(kod, { oran, kaynak, satir, dipnot: dipnot ? dipnot.split('.') : [], emy: emy || null });
   }
   return map;
 }
 function tables(donem) {
   if (!parsed.has(donem)) {
-    const t = { GV: parse(donem.GV), 'İGV': parse(donem.IGV) };
+    const t = { GV: parse(donem.GV, donem.SIKI), 'İGV': parse(donem.IGV, donem.SIKI) };
     for (const [kind, ek] of Object.entries(donem.onceki?.ekDipnot ?? {})) for (const [n, kodlar] of Object.entries(ek)) for (const d of kodlar) t[kind].get(d)?.dipnot.push(n);
     parsed.set(donem, t);
   }
@@ -32,7 +39,11 @@ const metaOf = (donem, kind) => kind === 'GV' ? donem.META.gv : donem.META.igv;
 const digits = gtip => String(gtip ?? '').replace(/\D/g, '');
 const dotted = d => d.slice(0, 4) + '.' + d.slice(4).match(/../g).join('.');
 // Konsolide tablonun tarihinden önceki günler `onceki` verisiyle (ör. data/gumruk-2026-onceki.js) kapsanır.
-export const ilkGun = (donem, kind) => donem.onceki?.ilkGun ?? metaOf(donem, kind).baslangic;
+// Yılbaşı tablosundan sonraki değişiklikler ise `sonraki` verisindedir (ör. data/gumruk-2025-sonraki.js): satır, yazılı günden itibaren geçerlidir.
+const yilIci = donem => donem.sonraki ?? donem.onceki;
+export const ilkGun = (donem, kind) => yilIci(donem)?.ilkGun ?? metaOf(donem, kind).baslangic;
+/** Dönemin Diğer Ülkeler GV tablosundaki kodlar. */
+export const gvKodlari = donem => [...tables(donem).GV.keys()];
 // Tarihi kapsayan dönem; pencereler çakışırsa yeni karar geçerlidir. Kapsayan dönem yoksa undefined.
 const donemBul = (donemler, kind, date) => donemler.findLast(x => date >= ilkGun(x, kind) && date <= metaOf(x, kind).bitis);
 
@@ -44,17 +55,18 @@ const degisimGunleri = (o, kind) => {
 };
 /** Kodun o günkü satırı. `eski` tanımsızsa konsolide tablodaki satır geçerlidir; null, 'elle' ya da satır metni olabilir. */
 function gunlukDurum(donem, kind, d, date) {
-  const o = donem.onceki, meta = metaOf(donem, kind);
+  const o = yilIci(donem), meta = metaOf(donem, kind);
   if (!o) return { bas: meta.baslangic, bit: meta.bitis };
   const g = degisimGunleri(o, kind).filter(gun => d in o[kind][gun]);
   const bas = g.findLast(x => x <= date) ?? o.ilkGun, sonraki = g.find(x => x > date);
+  if (donem.sonraki) return { bas, bit: sonraki ? oncekiGun(sonraki) : meta.bitis, ...(g.includes(bas) ? { eski: o[kind][bas][d] } : {}) };
   return { bas, bit: sonraki ? oncekiGun(sonraki) : meta.bitis, ...(sonraki ? { eski: o[kind][sonraki][d], gecis: sonraki === o.gecis.gun && date >= bas && bas !== o.ilkGun } : {}) };
 }
 function eskiSatir(eski) {
   const [ulkeSayfa, sayfa, oranlar, dipnot, karar, kaynak] = eski.split('|');
   return { ulkeSayfa, sayfa: sayfa.slice(2), oranlar, oran: oranlar.split(',').at(-1), dipnot: dipnot ? dipnot.split('.') : [], karar, kaynak: +kaynak, emy: null };
 }
-const dipnotMetni = (donem, kind, kaynak, n) => (n.includes('@') ? donem.onceki.dipnotlar[n] : metaOf(donem, kind).dipnotlar[kaynak]?.[n] ?? '').replace(/^[:\s]+/, '');
+const dipnotMetni = (donem, kind, kaynak, n) => (n.includes('@') ? yilIci(donem).dipnotlar[n] : metaOf(donem, kind).dipnotlar[kaynak]?.[n] ?? '').replace(/^[:\s]+/, '');
 const notlari = (donem, kind, row) => row.dipnot.map(n => ({ no: n.split('@')[0], metin: dipnotMetni(donem, kind, row.kaynak, n) }));
 
 // Koşulsuz oran dipnotu: “Gümrük vergisi % 0 uygulanır.”, “Geçici bir süre için %0 uygulanır.” gibi.
@@ -71,7 +83,7 @@ const AYLAR = ['ocak', 'şubat', 'mart', 'nisan', 'mayıs', 'haziran', 'temmuz',
 const iki = n => String(n).padStart(2, '0');
 const ayNo = ad => { const i = AYLAR.indexOf(ad.toLocaleLowerCase('tr')); return i < 0 ? null : iki(i + 1); };
 const KADAR = /^[:\s]*(?:bu pozisyondaki eşyanın ithalatında\s*)?(\d{1,2})[\s/.]([^\s/.\d]+|\d{1,2})[\s/.](\d{4}) tarihine kadar \(bu tarih d[aâ]hil\)\s*(?:gümrük vergisi|İGV)\s*%\s*(\d+(?:,\d+)?) olarak\s*(?:\(([^)]*) hariç\)\s*)?uygulanır\s*(?:\([^)]* hariç\))?\.?\s*$/i;
-const ARALIK = /(\d{1,2}) ([^\s\d]+)\s*-\s*(\d{1,2}) ([^\s\d]+) tarihleri arasında \(bu tarihler dahil\)/gi;
+const ARALIK = /(\d{1,2}) ([^\s\d]+)\s*-\s*(\d{1,2}) ([^\s\d]+) tarihleri arasında \(bu tarihler d[aâ]hil\)/gi;
 const MEVSIM = /^[:\s]*(?:ve\s*)*gümrük vergisi\s*%\s*(\d+(?:,\d+)?) olarak uygulanır\.?\s*$/i;
 export function tarihliDipnotOrani(notes, date) {
   const oranlar = new Set();
@@ -112,7 +124,7 @@ export function emyDipnotlari(notes) {
 }
 
 function record(donem, kind, d, row, date, durum) {
-  const m = metaOf(donem, kind), o = donem.onceki, src = m.kaynaklar[row.kaynak], karar = row.karar ? o.kararlar[row.karar] : null;
+  const m = metaOf(donem, kind), o = yilIci(donem), src = m.kaynaklar[row.kaynak], karar = row.karar ? o.kararlar[row.karar] : null;
   const notes = notlari(donem, kind, row), nolar = notes.map(n => n.no).join(', ');
   const dip = dipnotOrani(kind, notes, date), uygulanan = dip != null && dip !== row.oran ? dip : null;
   const yer = karar ? karar.ad + ', RG ' + karar.rg + ' s. ' + row.sayfa : 'satır ' + row.satir;
@@ -124,7 +136,7 @@ function record(donem, kind, d, row, date, durum) {
       (row.emy ? ' · ayrıca Ek Mali Yükümlülük %' + row.emy.replace('.', ',') + ' (Diğer Ülkeler)' : '') +
       (durum.gecis ? ' · ' + o.gecis[kind] + ': eski oran uygulanır' : ''),
     ...(row.emy ? { emy: row.emy } : {}),
-    start: durum.bas, checkedThrough: durum.bit, verifiedOn: o && date < m.baslangic ? o.kontrol : donem.META.kontrol, verificationOnly: true,
+    start: durum.bas, checkedThrough: durum.bit, verifiedOn: donem.onceki && date < m.baslangic ? o.kontrol : donem.META.kontrol, verificationOnly: true,
     table: true, sha256: m.sha256, footnotes: Object.freeze(notes),
   });
 }
@@ -161,39 +173,87 @@ export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
  * Ülke tablosunun (data/gumruk/ulkeler.json, igv-ulkeler.json) istenen gündeki hâli. Tablo değişmez; o gün farklı olan satırlar
  * üstüne yazılır. Diğer Ülkeler oranını dipnot değiştiriyorsa, dipnottan yüksek olan sütunlar da o orana iner
  * (dipnotta “hariç” sayılan ülkelerin sütunu bu satırlarda zaten 0'dır; testle korunur). `dto`: kodun o gün geçerli “DTÖ üyesi olmayan
- * ülkeler” dipnotu; `gecici`: o gün süren geçici madde açıklaması (ikisini de modules/mense.js ve hesap motoru kullanır).
+ * ülkeler” dipnotu; `gunDipnot`: yıl içinde değişen satırın dipnot metinleri; `gvDipnot`: GV satırının dipnotları (ülkeye özgü olanları modules/mense.js okur); `inen`: Diğer Ülkeler
+ * oranının yerine geçen süreli ya da koşulsuz dipnot oranı; `gecici`: o gün süren geçici madde açıklaması (ikisini de modules/mense.js ve hesap motoru kullanır).
  */
 export function gunlukUlkeVerisi(veri, kind, date, donemler = DONEMLER) {
   const donem = donemler.find(x => metaOf(x, kind).sha256 === veri.meta.sha256);
   if (!donem) return veri;
   const meta = { ...veri.meta, baslangic: ilkGun(donem, kind) };
   if (!(date >= meta.baslangic && date <= meta.bitis)) return { ...veri, meta };
-  const o = donem.onceki, dto = {}, satirlar = Object.create(veri.satirlar), dusur = (satir, oran) => {
-    const [s, yer, degerler, ...kalan] = satir.split('|'), sutun = veri.sayfalar[+s].sutunlar;
-    return [s, yer, degerler.split(',').map((v, i) => sutun[i].tur !== 'EMY' && v !== '' && Number(v) > Number(oran) ? oran : v).join(','), ...kalan].join('|');
-  };
+  const o = yilIci(donem), dto = {}, inecek = {}, gunDipnot = {}, gvDipnot = {}, satirlar = Object.create(veri.satirlar);
   for (const [d, row] of tables(donem)[kind]) {
     if (!row.dipnot.length || !veri.satirlar[d]) continue;
-    const notes = notlari(donem, kind, row), oran = dipnotOrani(kind, notes, date);
+    const notes = notlari(donem, kind, row);
+    if (kind === 'GV') gvDipnot[d] = notes;
     dto[d] = dtoDipnotu(notes, date);
-    if (oran != null) satirlar[d] = dusur(veri.satirlar[d], oran);
+    inecek[d] = dipnotOrani(kind, notes, date);
     // Ülke tablosu, oranın yanına yazılan A.TR dipnotlarını (21, 22) taşımaz; satırın dipnotlarına eklenir.
-    const atr = kind === 'İGV' ? row.dipnot.filter(n => o?.atrDipnot.includes(n)) : [];
-    if (atr.length) { const p = satirlar[d].split('|'); p[3] = [p[3], ...atr].filter(Boolean).join(','); satirlar[d] = p.join('|'); }
+    const atr = kind === 'İGV' ? row.dipnot.filter(n => o?.atrDipnot?.includes(n)) : [];
+    if (atr.length) { const p = veri.satirlar[d].split('|'); p[3] = [p[3], ...atr].filter(Boolean).join(','); satirlar[d] = p.join('|'); }
   }
-  const gecti = new Set();
-  for (const gun of o ? degisimGunleri(o, kind).filter(g => g > date) : []) for (const [d, eski] of Object.entries(o[kind][gun])) {
+  // O gün geçerli olan yıl içi satır: `onceki` için sonraki ilk değişiklik, `sonraki` için son değişiklik.
+  const gecti = new Set(), gunleri = !o ? [] : donem.sonraki ? degisimGunleri(o, kind).filter(g => g <= date).reverse() : degisimGunleri(o, kind).filter(g => g > date);
+  for (const gun of gunleri) for (const [d, eski] of Object.entries(o[kind][gun])) {
     if (gecti.has(d)) continue;
     gecti.add(d);
-    dto[d] = null;
+    dto[d] = null; inecek[d] = null; delete gvDipnot[d];
     if (!eski || eski === 'elle') { satirlar[d] = eski === 'elle' && kind === 'İGV' ? 'elle' : undefined; continue; }
-    const row = eskiSatir(eski), notes = notlari(donem, kind, row), oran = dipnotOrani(kind, notes, date);
+    const row = eskiSatir(eski), notes = notlari(donem, kind, row);
     dto[d] = dtoDipnotu(notes, date);
-    const satir = [row.ulkeSayfa, 's.' + row.sayfa, row.oranlar, row.dipnot.map(n => n.split('@')[0]).join(','), row.karar].join('|');
-    satirlar[d] = oran != null ? dusur(satir, oran) : satir;
+    inecek[d] = dipnotOrani(kind, notes, date);
+    if (kind === 'GV') gvDipnot[d] = notes;
+    gunDipnot[d] = Object.fromEntries(notes.map(n => [n.no, n.metin]));
+    satirlar[d] = [row.ulkeSayfa, 's.' + row.sayfa, row.oranlar, row.dipnot.map(n => n.split('@')[0]).join(','), row.karar].join('|');
   }
-  return { ...veri, satirlar, dto, gecici: o && date <= o.gecici.bitis ? o.gecici.metin : null, kararlar: o?.kararlar, meta };
+  const { sayfalar, sutunKarar } = sutunlariDegistir(veri, satirlar, date);
+  for (const [d, oran] of Object.entries(inecek)) if (oran != null) {
+    const [s, yer, degerler, ...kalan] = satirlar[d].split('|'), sutun = sayfalar[+s].sutunlar;
+    satirlar[d] = [s, yer, degerler.split(',').map((v, i) => sutun[i].tur !== 'EMY' && v !== '' && Number(v) > Number(oran) ? oran : v).join(','), ...kalan].join('|');
+  }
+  return { ...veri, sayfalar, satirlar, sutunKarar, gunDipnot, gvDipnot, inen: inecek, dto, gecici: o?.gecici && date <= o.gecici.bitis ? o.gecici.metin : null, kararlar: o?.kararlar, meta };
 }
+
+/**
+ * Yıl içinde bir ülke sütununun tamamını değiştiren ya da yeni ülke getiren kararlar (ulkeler.json → sutunDegisim):
+ *   { gun, karar, grup, turler: ['GV', 'EMY'], oranlar: { '25|0': kod listesi } } · oran sırası `turler` ile aynıdır; boş oran değişmez.
+ * Grubun sayfada sütunu yoksa sayfaya eklenir; kararda sayılmayan kodun o sütunu boş kalır, ülke Diğer Ülkeler oranını alır.
+ */
+function sutunlariDegistir(veri, satirlar, date) {
+  const degisim = (veri.sutunDegisim ?? []).filter(x => x.gun <= date);
+  if (!degisim.length) return { sayfalar: veri.sayfalar, sutunKarar: null };
+  const sayfalar = veri.sayfalar.map(s => ({ ...s, sutunlar: [...s.sutunlar] })), sutunKarar = {};
+  for (const x of degisim) {
+    const kodlar = new Set();
+    for (const [oranlar, paket] of Object.entries(x.oranlar)) for (const d of kodlariCoz(paket)) {
+      if (!satirlar[d] || satirlar[d] === 'elle') continue;
+      const p = satirlar[d].split('|'), v = p[2].split(','), sutunlar = sayfalar[+p[0]].sutunlar;
+      oranlar.split('|').forEach((oran, i) => {
+        if (oran === '') return;
+        const tur = x.turler[i];
+        let yer = sutunlar.findIndex(s => s.tur === tur && s.gruplar.includes(x.grup));
+        if (yer < 0) yer = sutunlar.push({ gruplar: [x.grup], tur }) - 1;
+        while (v.length < yer) v.push('');
+        v[yer] = oran;
+      });
+      p[2] = v.join(','); satirlar[d] = p.join('|'); kodlar.add(d);
+    }
+    sutunKarar[x.grup] = { karar: x.karar, kodlar };
+  }
+  return { sayfalar, sutunKarar };
+}
+
+/**
+ * Oranı tabloda olmayan, ama o gün ayrıca bakılması gereken yükümlülükler (`sonraki.uyarilar`): { bas, bit, mense, kodlar, metin }.
+ * `mense` yazılıysa yalnız o ülke için döner; menşe seçilmemişse `menseBos` true olur. `kodlar` önek listesidir, yoksa bütün kodlar.
+ */
+export function donemUyarilari(gtip, date, ulkeAd = '', donemler = DONEMLER) {
+  const d = digits(gtip), donem = donemBul(donemler, 'GV', date);
+  return (donem?.sonraki?.uyarilar ?? []).filter(u => date >= u.bas && date <= u.bit && (!u.mense || !ulkeAd || u.mense === ulkeAd) && (!u.kodlar || u.kodlar.some(k => d.startsWith(k))))
+    .map(u => ({ ...u, menseBos: Boolean(u.mense && !ulkeAd) }));
+}
+/** Uyarının ekrandaki metni; menşe seçilmemişse hangi menşede geçerli olduğu yazılır. */
+export const uyariMetni = u => (u.menseBos ? 'Menşe ' + u.mense + ' ise: ' : '') + u.metin;
 
 // En yeni dönemin kapsamı
 export const tabloKapsami = () => { const son = DONEMLER.at(-1), t = tables(son); return { GV: t.GV.size, 'İGV': t['İGV'].size, meta: son.META }; };

@@ -1,5 +1,41 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Ana sayfa herkese sesleniyor, site geneline arama
+
+- Ana sayfanın en üstünde “Ne arıyorsun?” alanı, diğer sayfaların üstünde “Ara” düğmesi var. “tev” TEV hesabının kendisini, “telefon getirmek” ilgili soruyu, GTİP numarası Araştırma’yı, kanun numarası mevzuatı açar. Bulunamayan sözde sonuç uydurulmaz.
+- Ana sayfanın başında “Ne yapmak istiyorsun?” var: siparişi gelen, yolculuktan dönen, ithalat ya da ihracat yapacak, kodundan emin olmayan ve muayene yapan kişi tek dokunuşla kendi bölümüne gider. Bölümlerin yeri ve memur araçları değişmedi.
+- Ortak alt yazı “Gümrük çalışma paneli” oldu; ana sayfanın altında sitenin bir kurum sitesi olmadığı ve sonuçların genel bilgi olduğu açıkça yazıyor.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Geçiş ve açılış sahnesinin testleri kararlı
+
+- Bölüm geçişi ve açılış sahnesinin tarayıcı testleri, test makinesi yavaşladığında ara sıra düşüyordu: site yavaş cihazda sahneyi atlıyor ya da erken bitiriyor. Testler artık sahne hazırlanırken sayfanın saatini durduruyor; açılış testi, sahnenin dokunulduğu için kapandığını da denetliyor.
+- Site değişmedi.
+
+## 26.12.2026: Bölüm geçişi kısaldı
+
+- Bölümler arası geçiş her seferinde yaklaşık 1,2 saniye; ilk geçişteki on saniyelik, sonrakilerdeki beş buçuk saniyelik hâl kalktı. Görünüş aynı: dünya dönüyor, altın Türkiye'den ticaret yolları yayılıyor, küçük uçaklar sırayla gidip geliyor. Dokunan beklemeden geçer.
+- Araştırma bölümlerindeki röntgenli çekici kalktı; bütün bölümlerde aynı geçiş oynuyor. Siteye ilk girişteki açılış aynı.
+- Sahne çok daha hafif çiziliyor, yavaş telefonda takılması azaldı. Hazırlığı açılan sayfayı kilitlemiyor.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: KEMT'te GTİP başlığına tıklanınca kodlar açılıyor
+
+- KEMT'te GTİP yazarken çıkan listede koyu başlığa (ör. 8517.13) tıklanınca liste kapanıyor, alana bir şey yazılmıyordu. Artık yalnız o başlığın altındaki 12 haneli kodlar listeleniyor; seçilen kod alana yazılıyor.
+- Başlığın altında birden çok kod olduğu için kod kendiliğinden seçilmez. Tarife verisi, vergi ve hesap değişmedi.
+
+## 26.12.2026: Petrol arama ve üretiminde muafiyet
+
+- Araştırma ve GTİP Sörfü'nde, petrol sondajı ve üretimiyle ilgili 26 GTİP'te kapalı bir satır var: “Petrol araması veya üretimi için mi?”. Açılınca başta arama ile üretimin vergi farkı, altında her verginin sonucu, şartı ve dayanağı yazar. Diğer kodlarda hiçbir şey eklenmez.
+- KDV istisnası yalnız aramada var; 8705.20'de ÖTV de ayrılıyor. Kaynakların çeliştiği ya da sustuğu damping, ek mali yükümlülük ve KKDF “Doğrulanmadı” yazar. İlave gümrük vergisindeki açık hüküm 11.07.2026'dan önceki işleme uygulanmaz.
+- “PETR1”, “PETR2” ve “petrol muafiyeti” diye aranabilir. Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Akademi hızlı açılıyor
+
+- Akademi açılırken 258 dersin tamamı değil, küçük bir ders listesi iniyor; ders, soru ya da kart, açıldığında geliyor. Yavaş bağlantıda sayfa artık bütün dersleri beklemiyor. Ana ekranın ve kart listesinin çizimi de hızlandı.
+- İnternetsiz okuma sürüyor: kalan dersler sayfa açıldıktan sonra arka planda iniyor. Deneme sınavında süre, sorular inince başlıyor.
+- Ders, soru, kayıtlı ilerleme ve vergi hesabı değişmedi.
+
 ## 26.12.2026: Bölüm geçişinde Türkiye'den yayılan altın ticaret yolları
 
 - Geçişte dünya yıldızlı uzay boşluğunda, hep aynı uzaklıkta dönüyor; altın Türkiye baştan görünüyor, döndükçe ortaya geliyor. Türkiye'den çıkan ince altın ticaret yolları bütün dünyayı sarıyor; bazılarında altın tanecikten küçük uçaklar sırayla gidiyor ve geliyor; altın iz yalnız arkalarında.
@@ -11,6 +47,24 @@
 - Dahilde işlemede vergisi ödenmeden gelen girdiyle üretilen eşya ihraç edilirken telafi edici vergi (TEV) doğar mı; varış ülkesi, belge, ürünün faslı ve girdinin menşei seçilince dayanağıyla görünür. Bütün anlaşma ülkeleri tek tabloda.
 - Sonuçlar anlaşmaların menşe yönetmeliklerinden, GK m.194'ten, DİR Tebliği m.33'ten ve Ticaret Bakanlığının 27.3.2026 tarihli yazısından çıkarıldı. Resmî dayanağı yetmeyen ülke, belge ve tarihte kesin sonuç yerine “Doğrulanmadı” yazar; tarih girilmeden sonuç verilmez. Yükümlülüğün hiç doğmaması ile ödenecek tutarın 0 çıkması ayrı sonuçtur; kümülasyon işlem tarihine göre değerlendirilir.
 - Muayene Kontrol'deki TEV hesabı ile bu sekme birbirine bağlandı. Tutar hesabı değişmedi.
+
+## 26.12.2026: Ülkeye özel vergi dipnotları (2025 ve 2026)
+
+- Menşe seçilince, kararda yalnız o ülke ya da ülke grubu için yazılmış GV ve EMY dipnotu da uygulanır (Mısır, Şili, İran, Pakistan, Kuzey Makedonya, En Az Gelişmiş Ülkeler gibi). Önceden dipnot dikkate alınmıyor, çoğu kodda vergi yüksek çıkıyordu.
+- “DÜ sütunundaki gümrük vergileri uygulanır” dipnotu olan 30 kodda (tütün mamulleri gibi) EFTA ülkeleri ve Faroe Adaları için önceden %0 çıkıyordu; artık Diğer Ülkeler oranı gelir.
+- Yalnız bir ürüne verilen indirim oranı değiştirmez, metni gösterilir. Ton başına dolar olarak yazılan ülkeye özel EMY elle istenir.
+- GV ile ek mali yükümlülük (EMY) artık her zaman aynı rejimden alınır. Birleşik Arap Emirlikleri menşeli 265 balık ve su ürünü kodunda GV Emirlikler, EMY TPS-OIC sütunundan geliyor, vergi eksik çıkıyordu (0301.91.90.00.11: %15 + %0 yerine %15 + %3,5).
+- Ülke birden çok indirimli rejime giriyorsa (Birleşik Arap Emirlikleri, Malezya, Pakistan, İran gibi) Vergi Masası oranlarıyla birlikte rejimleri gösterir ve seçilmesini bekler; seçim yapılmadan hesap tamamlanmış sayılmaz. Araştırma kartında toplamı en düşük olan yazar, öbürleri yanında gösterilir. Belge uyarısı yalnız EMY düştüğünde de çıkar.
+- GV'si elle girilen kodda (1905.31.91 gibi) İGV artık seçilen ülkenin oranıyla gelir; Diğer Ülkeler oranına dönmez.
+- İGV'de “%0 olarak uygulanır” diye yazılan ülke dipnotları da okunur (19.05, 21.02 gibi).
+
+## 26.12.2026: 2025'in vergi oranları
+
+- 1 Şubat – 31 Aralık 2025 tarihli işlemlerde GV, İGV, EMY, ÖTV ve KDV kendiliğinden dolar; ülke sütunları da o günün oranlarıyla gelir. Kaynak: Ticaret Bakanlığının 2025 Excel'leri (9391 ve 9392 sayılı kararlar), yıl içindeki sekiz karar ve GİB'in 2025 listeleri.
+- Ocak 2025 elle kalır: iki kararın geçici m.1'i o ay artan vergilerde 2024'ün oranını uygular; 2024 işlenmedi.
+- 2018/11973 sayılı Karar'daki ABD menşeli eşya listesi ile otomobillerdeki menşeye ya da tarihe bağlı ek mali yükümlülükler hesapta sıfır sayılmaz; açıklaması gösterilir, tutar elle girilir.
+- Damping, korunma, kontenjan, ihtisas ve gözetim listelerinin yalnız güncel hâli var; 2025 tarihinde bu satırlar “var” ya da “yok” demez, kontrol ister.
+- Ülkeye göre İGV'de yıl içinde değişen satırların dipnot metni artık görünür. Kültür kesintisi, 3 Ocak 2026'dan önce de listede hiç geçmeyen pozisyonlarda 0 yazar.
 
 ## 26.12.2026: Kullanılmış eşya satırı yalnız ilgili kodlarda
 
@@ -38,6 +92,14 @@
 - Bölümler arasında kısa geçiş: araştırma bölümlerinde röntgen, ötekilerde dünya.
 - Ana sayfadaki Animasyon anahtarı hepsini kapatır; tercih yalnız o tarayıcıda durur.
 - Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Yıllara göre tarife 2018’e kadar uzandı
+
+- “Yıllara göre tarife” sayfasında 2018’den 2025’e sekiz cetvel daha seçilebiliyor. Kaynak arşivindeki yıl içi kararlar (2533, 2584, 3685 ve 9010 sayılı) o yılın ağacına işlendi; ötekiler yılbaşındaki hâliyle durur, sayfa bunu yazar. Ağaç yıl sonu hâlidir; yıl içinde açılan ya da kaldırılan kodun tarihi kartta yazar.
+- Yıldan yıla korelasyon eklendi: 2018’den 2026’ya her geçişte kaldırılan, açılan ve metni değişen kodlar. Kaldırılmış bir kod sırayla izlenip bugünkü cetveldeki olası karşılıkları gösteriliyor. Resmî eşleştirme tablosu olmadığından hiçbir karşılık “resmî” diye yazılmıyor; hangi ölçüyle bulunduğu yanında.
+- Kaynak: 2020 ve 2022–2025 Bakanlığın Excel paketleri; 2018, 2019 ve 2021 yalnız Resmî Gazete’nin taranmış sayfalarında bulunduğundan ayrı ayrı okumalarla alındı, ayrışan satırlara sayfa resminden bakıldı. Sayfa bunu o yıllarda ayrıca yazar.
+- GTİP kartı, kaldırılmış kod için değişiklikleri bugünkü cetvele kadar izler ve yalnız kendi faslının korelasyonunu indirir.
+- Bugünkü ağaçta 26 satırın tanımına yapışmış alt bölüm başlığı (ör. “II. TAKIMLAR”) temizlendi. Altı fasılda (16, 27, 39, 44, 73, 76) son kodun tanımına yapışan dipnot bütün yıllarda ve GTİP aramasında tanımdan ayrıldı; yıl sayfasında faslın altında ve dipnota göndermesi olan kodun kartında yazıyor. Vergi, önlem ve hesap değişmedi.
 
 ## 26.12.2026: İzahnameye Genel Yorum Kuralları ve bölüm açıklamaları
 

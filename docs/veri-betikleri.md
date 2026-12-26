@@ -9,6 +9,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `import-tgtc.py`, `export-tgtc-kodlari.mjs` | Tarife cetveli ve kod listesi |
 | `apply-tgtc-11507.py` | Yıl içi TGTC değişikliği |
 | `tarife-yili.mjs` | Tarife ağacını yıla göre arşivler, yeni yılı ekler, iki cetvelin kod farkını üretir |
+| `tarife-gecmis.mjs` | Geçmiş yılların ağaçlarını ve yıldan yıla kod farklarını üretir; kaynak bilgisi ve yıl içi kararlar `scripts/veri/tgtc-gecmis/` içinde. `tarife-karsilastir.mjs` ortak parçadır |
 | `import-tarife-ogretim.py`, `import-tarife-agac.py` | Tarife çalışma verisi, tarife ağacı |
 | `karistirma-dizini.mjs` | Pozisyon başlıkları ve notlardaki pozisyon atıfları (`data/tarife/karistirma.json`); ağaç ya da fasıl notları değişince yeniden çalıştırılır, yeni bilgi üretmez |
 | `avci-olcum.mjs` | Tarife Karşılaştırma motorunun isabeti; veri yazmaz. `node scripts/avci-olcum.mjs [başka depo kopyası] [--dokum]` |
@@ -36,6 +37,12 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 
 - 2026'nın ilk aylarının GV ve İGV satırları: `data/gumruk-2026-onceki.js`. Konsolide tablodan önceki günlerde farklı olan satırlar, geçerliliğin değiştiği güne göre durur; biçim dosyanın başında. Yöntem: yılbaşı karar ekleri Resmî Gazete'den okunup bugünkü tabloyla karşılaştırılır, yıl içi değişiklikler günlük fihristlerin tamamı taranarak bulunur. Bakanlığın 2026 değişiklik listesi eksiktir (11002, 11485, 11506 ve 11563 sayılı kararlar orada yok).
 
+- 2025: `data/gumruk-2025.js` ve `data/arsiv/2025/` yılbaşı Excel'lerinden (9391, 9392) üretilir; yıl içindeki değişiklikler `data/gumruk-2025-sonraki.js` içindedir ve satır, yazılı günden **itibaren** geçerlidir. Bir ülke sütununun tamamını değiştiren kararlar (9794 TPS-OIC; 10130 ve 10131 Katar) ülke tablolarının `sutunDegisim` alanındadır.
+  - Sıra: `rejim-zip-duzle.py` (zip klasörlerini düzleştirir, .xls dosyalarını .xlsx yapar) → `import-gv-igv.py --siki --resmi-zip REJİM.zip İGV.zip` → `import-gv-ulkeler.py` ve `import-igv-ulkeler.py` (`--cikti`, `--sutun2`, `--ulke-gruplari`). Ülke betikleri dosyayı baştan yazar; `sutunDegisim` yeniden eklenmelidir.
+  - 2025'te sanayi listesinin 2. sütunu Venezuela'dır ve Venezuela 1. sütuna girmez (`meta.ulkeGruplari`).
+  - Excel'deki kodlarla 2025 cetveli (9376, RG 30.12.2024/32768 mükerrer, 631 taranmış sayfa) karşılaştırıldı; GV tablosunda oranı olmayan 288 kod `data/arsiv/2025/ek-kodlar.js` içindedir.
+  - İşlenmeyenler (`uyarilar`): 2018/11973 ABD listesi, 10436'nın 60 günlük geçişi, V, VI ve VII sayılı listeler, 10130'un III sayılı listedeki 3824.60 satırları.
+
 ## Takip ve yedek
 
 - `rg-takip.py`: Resmî Gazete günlük fihristi (asıl ve mükerrer); ilgili başlıkları ve etkilenen dosyaları listeler. Çıkış kodu 2 ise siteye ulaşılamamıştır; “kayıt yok” sayılmaz.
@@ -48,3 +55,9 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 
 - Damping (14) ve gözetim (25) listelerinde 2026 cetvelinde olmayan eski kodlar kartta “olası” uyarısıyla gösteriliyor; Bakanlık resmî korelasyon tablosu yayımlarsa kesinleştirilir.
 - 2004/8 sayılı gözetim tebliğinin metni Resmî Gazete arşivinde ve mevzuat.gov.tr'de yok.
+
+## Geçmiş yılların tarife ağaçları
+
+`node scripts/tarife-gecmis.mjs <girdi>`: `<girdi>/<yıl>/` altında o yılın 1 Ocak ağacı (`import-tarife-agac.py` çıktısı) ve `<girdi>/2026/` durur. Yıl içi kararlar `scripts/veri/tgtc-gecmis/ara-kararlar.json`, kaynak künyeleri `yillar.json` içindedir.
+
+2018, 2019 ve 2021’in Excel paketi bulunamadı; tek resmî kaynak Resmî Gazete’nin taranmış sayfalarıdır: 31.12.2017 / 30287 (3. Mükerrer), 29.12.2018 / 30640 (Mükerrer), 30.12.2020 / 31350 (1. Mükerrer). Okumalar `scripts/veri/tgtc-gecmis/<yıl>.json.gz` içindedir (fasıl → `[[kod, tire, tanım], …]`). Nasıl okundu: her sayfa iki ayrı çözünürlük ve kesimle metne çevrildi, ayrışan kodlar üçüncü kez tek tek okundu; kod sırası, tekrar ve tire düzeni denetlendi; sonuç komşu yılların ağaçlarıyla karşılaştırıldı. Uyuşmayan satıra sayfa resminden bakıldı. Metin komşu yılla aynı okunuyorsa yazım oradan alındı (tarama harf hatası taşımasın diye). Sonra alınan her metin sayfadan okunan sözcüklerle tek tek karşılaştırıldı: cetvel o yıl başka sözcük kullanmışsa (ör. 2018’de “rulmanlar”, 2020’de “yataklar”) kaynağın kendi sözcüğü yazıldı. Faslın dipnotu cetvelde son satırdan sonra gelir; son kodun tanımına yapışmasın diye betikler ayırır (`DIPNOT`, `dipnotAyir`), ağaç dosyasında `dipnot` alanında durur. Bir satırda şüphe doğarsa Resmî Gazete’deki sayfa esastır; düzeltme bu dosyada yapılıp betik yeniden çalıştırılır.

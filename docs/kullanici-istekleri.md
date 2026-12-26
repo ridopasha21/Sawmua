@@ -12,7 +12,8 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 
 ## 1. Projenin amacı
 
-1. **Muayene memurları için bağımsız çalışma ve test aracı.** Kıymet, vergi ve KEMT varakası hesabını hızlandırmak. Resmî tahakkuk veya belge değildir.
+1. **Gümrükte işi olan herkes için bağımsız çalışma aracı** (26.12.2026): “Site artık yalnız muayeneye özel olmasın; memur, mükellef ve firma, herkes kullanabilsin.” Önceki amaç yalnız muayene memurlarıydı. Resmî tahakkuk veya belge değildir.
+   - Yorum: Memur araçları (KEMT varakası, kontrol listeleri) yerinde kalır. Ana sayfa ve ortak metinler herkese seslenir; kişi kim olduğunu değil, ne yapmak istediğini seçer. Mükellefe ve firmaya yazılan metin ön hesap ve genel bilgidir; resmî kaynağı gösterir, kişinin kendi dosyası için görüş vermez.
 2. **Yeni bir muayene memuruna temel eğitim** (17.12.2026): “Bu projenin bir amacı da yeni bir muayene memuruna temel eğitim vermektir.”
    - İlk konular: kıymet ve vergi zinciri, KEMT varakası, yolcu muafiyetleri, GTİP ve sınıflandırma.
    - Eğitim içeriği şimdilik **taslak**; onaylayan kişi henüz yok.
@@ -26,7 +27,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 ## 2. Kalıcı tercihleri
 
 **Genel**
-- Memur başka siteye ihtiyaç duymasın; bir koda ait her şey tek ekranda, ama iç içe girip karmaşıklaşmadan.
+- Kullanan kişi başka siteye ihtiyaç duymasın; bir koda ait her şey tek ekranda, ama iç içe girip karmaşıklaşmadan.
 - Göz yormayan sakin renkler; ana sayfa kalabalık olmasın. Ana sayfada gündem ve değişiklik listesi değil, kullanım anlatımı dursun. Muayene kartlarının hepsi aynı boydadır (26.12.2026).
 - Madde numarası tek başına yazılmaz; hükmün ne dediği görünür ya da dokununca açılır. Öğretici bölümlerde dayanak, ilgili işlemin yanında ve muayenede nasıl uygulandığıyla durur.
 - Çalışmayan özellik çalışıyor gibi, serbest metin analizi yapay zekâ gibi gösterilmez.
@@ -98,16 +99,20 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 ## 7. Süren ve bekleyen işler
 
 - [x] Yıllara göre tarife ve korelasyon (`tarife-yil/`) 26.12.2026’da proje sahibinin onayıyla yayımlandı. 2026 ağacı 2027 cetvelinden önce arşive alınacak (`docs/yillik-guncelleme.md`, 0b).
+- [ ] Aynı sayfada zamanaşımı süresi kadar geriye gidilmesi (2018’den bugüne) ve yıldan yıla korelasyon istendi, 26.12.2026. 2018–2025 taslakta; kaynak kontrolü ve yayın onayı bekliyor.
 - [ ] 2027 oranları: resmî kararlar 29–31.12.2026'da bekleniyor ([#112](https://github.com/ridopasha21/Sawmua/issues/112), sıra `docs/yillik-guncelleme.md`).
 - [x] İhracat ve Özel Gümrük Rejimleri’nin yeni içeriği 26.12.2026’da proje sahibinin onayıyla yayımlandı (#309).
 - [ ] Akademi: eksik dersler ve ders başına 1000 soru hedefi; sayıyı tutturmak için gereksiz soru eklenmez. 2018 ve 2020 sınavlarının soruları kopyalanmaz.
 - [ ] Ana sayfaya, taşıtların (çekici, gemi, uçak, tren) ışık taneciklerinden birbirine dönüştüğü, sonunda normal siteye dönen bir açılış animasyonu; arkadaki ay ve taşıtlar gerçekçi, geçişler yumuşak olsun; dokununca siteye dönüşsün; siteye ilk girişte oynasın; bölüm geçişlerinde dünya, araştırma bölümlerinde röntgen olsun; ana sayfadan kapatılıp açılabilsin (26.12.2026). Taslak hazır, yayın onayı bekliyor.
+- [x] Petrol arama ve üretiminde muafiyet (PETR1, PETR2; 26.12.2026): Yalnız ilgili GTİP’lerde görünsün, sade olsun; diğer GTİP’lerde kalabalık oluşmasın. 26.12.2026’da Maviş’in kontrolü ve proje sahibinin onayıyla yayımlandı (#339).
 - [ ] Ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) ve diğer belge ve kısıtlar: eksik kalan var mı bakılacak.
 - [x] Kullanılmış makine ithalatı (26.12.2026): Bu konuda bilgi arayan biri işini bizde kolayca halledebilsin; ayrı sayfa olmasın, Araştırma ve GTİP Sörfü’nün içine yerleşsin. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#320).
 - [x] TEV tablosu (26.12.2026): Girdinin menşei, varış ülkesi ve belgeye göre TEV’in doğup doğmadığı sitede görünsün. Menşe’nin içinde “TEV Doğar mı?” sekmesi oldu; kaynak denetimi temiz çıkınca proje sahibinin onayıyla 26.12.2026’da yayımlandı (#330).
 - [x] Kullanılmış eşya satırı yalnız ilgili GTİP’lerde görünsün, öbürlerinde kalabalık oluşmasın. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#336).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
 - [ ] Eğitim içeriğini onaylayacak kişi, ikinci bakımcı ve siteyi sınayacak memurlar belli değil.
+- [ ] Sitenin herkese açılması (26.12.2026): ilk adım olan ana sayfa ve ortak metinler onayıyla yayımlandı (işe göre başlama düzeni seçildi). Mükellef ve firma için eksik konular ile rehberlerin yalnız memura yazılmış yerleri proje sahibinin seçimine göre sonra ele alınır.
+- [x] Site geneline arama (26.12.2026): aranan iş hızla bulunsun ve ilgili sekmeye götürsün. “tev” yazan TEV hesabının kendisine, kkdf, ötv, ncts gibi bütün kısaltmalar da kendi yerine gitsin. Ana sayfayla birlikte onayıyla yayımlandı.
 
 ## Hukuki Güvence ve Yargı Denetimi (25.12.2026)
 

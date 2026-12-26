@@ -2,6 +2,9 @@
 // Yeni yılın verisi yazılmadan önce eski yıl `node scripts/donem-arsivle.mjs <yıl>` ile data/arsiv/<yıl>/ altına alınır; sonra
 // en alta yeni dönem eklenir (docs/yillik-guncelleme.md). Bir dönemin oranı başka döneme taşınmaz.
 import { DONEMLER as GUMRUK } from './gumruk-donemleri.js';
+import { EK_KODLAR as ekKodlar2025 } from './arsiv/2025/ek-kodlar.js';
+import { SONRAKI_2025 as sonraki2025 } from './gumruk-2025-sonraki.js';
+import * as otvKdv2025 from './ithalat-otv-kdv-2025.js';
 import { TGTC_KODLARI as kodlar2026 } from './arsiv/2026/tgtc-kodlari.js';
 import { TGTC_DEGISIKLIK as degisiklik2026 } from './arsiv/2026/tgtc-degisiklik.js';
 import { ONCEKI_2026 as onceki2026 } from './gumruk-2026-onceki.js';
@@ -11,7 +14,11 @@ import * as otvKdv2026 from './arsiv/2026/ithalat-otv-kdv.js';
 const gumruk = yil => GUMRUK.find(x => x.META.gv.bitis.startsWith(yil + '-'));
 
 // ulkeler ve igvUlkeler: data/ klasörüne göre dosya yolu (tarayıcı ilk ihtiyaçta yükler).
+// 2025’in kodları GV tablosundan ve tabloda oranı olmayan kodlardan (ekKodlar) oluşur, yıl içinde değişmedi.
 export const DONEMLER = Object.freeze([
+  { yil: 2025, baslangic: '2025-01-01', bitis: '2025-12-31', gumruk: { ...gumruk(2025), sonraki: sonraki2025 }, ekKodlar: ekKodlar2025,
+    degisiklik: { karar: '', rg: '', yururluk: '', url: '', kaldirilan: {}, eklenen: [] }, otvKdv: otvKdv2025,
+    ulkeler: 'arsiv/2025/ulkeler.json', igvUlkeler: 'arsiv/2025/igv-ulkeler.json' },
   { yil: 2026, baslangic: '2026-01-01', bitis: '2026-12-31', gumruk: { ...gumruk(2026), onceki: onceki2026 }, kodlar: kodlar2026, degisiklik: degisiklik2026, otvKdv: otvKdv2026,
     ulkeler: 'arsiv/2026/ulkeler.json', igvUlkeler: 'arsiv/2026/igv-ulkeler.json' },
 ]);

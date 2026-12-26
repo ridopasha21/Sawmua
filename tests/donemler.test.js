@@ -22,7 +22,7 @@ test('dönemler sıralı ve bitişik; her tabloda kendi yılının aralığı va
   });
 });
 
-test('GV/İGV dosyası olan her yılın dönem kaydı da açılmıştır', () => assert.deepEqual(DONEMLER.map(d => { const { onceki, ...g } = d.gumruk; return g; }), GUMRUK.map(g => ({ ...g }))));
+test('GV/İGV dosyası olan her yılın dönem kaydı da açılmıştır', () => assert.deepEqual(DONEMLER.map(d => { const { onceki, sonraki, ...g } = d.gumruk; return g; }), GUMRUK.map(g => ({ ...g }))));
 
 test('dönem seçimi: tarih yoksa en yeni, ilk dönemden önceyse ilk dönem', () => {
   assert.equal(donemBul(), DONEMLER.at(-1));

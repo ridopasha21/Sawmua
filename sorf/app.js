@@ -8,6 +8,8 @@ import { crossEsle, crossPanel } from '../modules/cross.js';
 import { kullanilmisBul } from '../modules/kullanilmis.js';
 import { kullanilmisPanel } from '../modules/kullanilmis-panel.js';
 import { kullanilmisSorgu } from '../modules/kullanilmis-rehber.js';
+import { petrolBul, petrolSorgu } from '../modules/petrol.js';
+import { petrolPanel } from '../modules/petrol-panel.js';
 import { xlsxYaz } from '../modules/xlsx-mini.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
@@ -69,7 +71,8 @@ const secim = () => {
   // “ikinci el torna”: konu sözcükleri cetvelde geçmez, eşyanın adı aranır. Yalnız “kullanılmış makine” yazılırsa kullanılmış eşya listesi gösterilir.
   const kul = kullanilmisSorgu($('ara').value);
   if (kul?.genel && !secili.includes('kullanilmis')) secili.push('kullanilmis');
-  return { secili, kul, metin: !kul ? $('ara').value : kul.genel ? '' : kul.ad, olasiDahil: $('olasi').checked,
+  const petrol = kul ? '' : petrolSorgu($('ara').value); // “PETR1”: cetvelde geçmez, bölümün göründüğü kodlar listelenir
+  return { secili, kul, petrol, metin: petrol === 'konu' ? '' : !kul ? $('ara').value : kul.genel ? '' : kul.ad, olasiDahil: $('olasi').checked,
     vergi: $('vergi-suz').value ? { tur: $('vergi-suz').value.split(':')[0], durum: $('vergi-suz').value.split(':')[1] } : null };
 };
 
@@ -126,10 +129,11 @@ async function hepsiAc() {
     } catch { /* ad indeksi yüklenemezse yalnız sözcük eşleşmesi */ }
   }
   if (is !== durum.is) return;
-  if (!s.metin.trim() && !s.secili.length && !s.vergi) {
+  if (!s.metin.trim() && !s.secili.length && !s.vergi && !s.petrol) {
     durum.satirlar = []; $('durum').textContent = 'Tüm cetvelde ' + durum.tumu.length.toLocaleString('tr-TR') + ' GTİP var. Bir kod öneki, eşya adı ya da önlem seç.'; $('sayfa-ust').replaceChildren(); $('sayfa-alt').replaceChildren(); return;
   }
   // Yalnız konu yazıldıysa listedeki kodlar yeter; cetvelin tamamı hesaplanmaz.
+  if (s.petrol === 'konu') adaylar = adaylar.filter(r => petrolBul(r.gtip, tarih));
   if (s.kul?.genel) adaylar = adaylar.filter(r => kullanilmisBul(veri.kullanilmis, r.gtip));
   if (s.secili.includes('cross')) adaylar = adaylar.filter(r => crossEsle(veri.cross, r.gtip).length > 0);
   if (s.secili.includes('ebti')) adaylar = adaylar.filter(r => ebtiEsle(veri.ebti, r.gtip)?.adet > 0);
@@ -159,7 +163,8 @@ function ciz() {
   excelHazir(s);
   if (durum.sayfa * SAYFA >= s.length) durum.sayfa = 0;
   const yer = durum.kapsam === 'fasil' ? 'Fasıl ' + durum.fasil + ' (' + (fasilAdi(durum.fasil) ?? '') + ')' : 'Tüm cetvel';
-  $('durum').textContent = yer + ': ' + toplam.toLocaleString('tr-TR') + ' GTİP' + (s.length !== toplam ? ', süzgece uyan ' + s.length.toLocaleString('tr-TR') : '') + '.' + (secim().kul && s.length ? ' Satırı aç: izin, asgari kıymet ve başvuru yolu “Kullanılmış eşya” altında.' : '');
+  $('durum').textContent = yer + ': ' + toplam.toLocaleString('tr-TR') + ' GTİP' + (s.length !== toplam ? ', süzgece uyan ' + s.length.toLocaleString('tr-TR') : '') + '.' + (secim().kul && s.length ? ' Satırı aç: izin, asgari kıymet ve başvuru yolu “Kullanılmış eşya” altında.' : '') +
+    ({ konu: s.length ? ' Satırı aç: petrol muafiyeti arama ve üretim için ayrı yazıyor.' : '', ipucu: ' Petrol arama ve üretimindeki muafiyet için PETR1 yaz.' }[secim().petrol] ?? '');
   sayfala($('sayfa-ust'), s.length); sayfala($('sayfa-alt'), s.length);
   // Süzgeç gecikmeyle yeniden çizer; bu arada açılan satır kapanmasın.
   const liste = $('liste'), acik = new Set([...liste.querySelectorAll('.sorf-satir[open]')].map(d => d.dataset.gtip)); liste.replaceChildren();
@@ -253,7 +258,8 @@ function ayrinti(r, vergiDayanakKayitlari) {
     ul.append(li);
   }
   if (!ul.children.length) ul.append(el('li', 'Diğer vergi ve önlem listelerinde kayıt yok.'));
-  k.append(ul, ebtiPanel(r.gtip, veri.ebti), crossPanel(r.gtip, veri.cross));
+  const petrol = petrolPanel(r.gtip, tarih, { acik: secim().petrol === 'konu' });
+  k.append(ul, ...(petrol ? [petrol] : []), ebtiPanel(r.gtip, veri.ebti), crossPanel(r.gtip, veri.cross));
   const dayanak = vergiDayanagiPanel(vergiDayanakKayitlari);
   if (dayanak) k.append(dayanak);
   return k;
@@ -292,7 +298,7 @@ $('ara').addEventListener('input', () => {
   const r = $('ara').value.replace(/[\s.]/g, '');
   if (durum.kapsam === 'fasil' && /^\d{2,}/.test(r) && r.slice(0, 2) !== durum.fasil && fasilAdi(r.slice(0, 2))) { clearTimeout(zaman); fasilAc(r.slice(0, 2)); return; }
   // Konuyla arayan hangi fasla bakacağını bilmez: tüm cetvele geçilir.
-  if (durum.kapsam === 'fasil' && kullanilmisSorgu($('ara').value)) { $('kapsam').value = 'hepsi'; clearTimeout(zaman); zaman = setTimeout(hepsiAc, 250); return; }
+  if (durum.kapsam === 'fasil' && (kullanilmisSorgu($('ara').value) || petrolSorgu($('ara').value) === 'konu')) { $('kapsam').value = 'hepsi'; clearTimeout(zaman); zaman = setTimeout(hepsiAc, 250); return; }
   pozisyonEsle(); yenile();
 });
 $('pozisyon').addEventListener('change', () => { $('ara').value = $('pozisyon').value ? pozKod($('pozisyon').value) : ''; durum.sayfa = 0; ciz(); adresYaz(); });
@@ -339,6 +345,9 @@ function tazelikCiz() {
   tazelikCiz();
   const eksik = Object.entries(veri).filter(([, v]) => !v).map(([k]) => k);
   if (eksik.length) $('durum').before(el('p', 'Şu listeler yüklenemedi. İlgili sütunlarda “Yüklenemedi” yazısı görünür: ' + eksik.join(', ') + '.', 'warning'));
+  // ?onlem=damping: süzgeç açık ve bütün cetvelde gelir (site araması).
+  const onlem = [...document.querySelectorAll('#onlem-secim input')].find(x => x.value === new URLSearchParams(location.search).get('onlem'));
+  if (onlem) { onlem.checked = true; $('kapsam').value = 'hepsi'; $('kapsam').dispatchEvent(new Event('change', { bubbles: true })); return; }
   const h = decodeURIComponent(location.hash.slice(1)).replace(/[\s.]/g, '');
   if (/^\d{3,12}$/.test(h) && fasilAdi(h.slice(0, 2))) $('ara').value = h.length === 4 ? pozKod(h) : h;
   fasilAc(/^\d{2,12}$/.test(h) && fasilAdi(h.slice(0, 2)) ? h.slice(0, 2) : '01');
