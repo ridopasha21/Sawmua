@@ -104,7 +104,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - [ ] Ana sayfaya, taşıtların (çekici, gemi, uçak, tren) ışık taneciklerinden birbirine dönüştüğü, sonunda normal siteye dönen bir açılış animasyonu; arkadaki ay ve taşıtlar gerçekçi, geçişler yumuşak olsun; dokununca siteye dönüşsün; siteye ilk girişte oynasın; bölüm geçişlerinde dünya, araştırma bölümlerinde röntgen olsun; ana sayfadan kapatılıp açılabilsin (26.12.2026). Taslak hazır, yayın onayı bekliyor.
 - [ ] Ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) ve diğer belge ve kısıtlar: eksik kalan var mı bakılacak.
 - [x] Kullanılmış makine ithalatı (26.12.2026): Bu konuda bilgi arayan biri işini bizde kolayca halledebilsin; ayrı sayfa olmasın, Araştırma ve GTİP Sörfü’nün içine yerleşsin. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#320).
-- [ ] Kullanılmış eşya satırı yalnız ilgili GTİP’lerde görünsün, öbürlerinde kalabalık oluşmasın (26.12.2026). Taslak hazır, yayın onayı bekliyor.
+- [x] Kullanılmış eşya satırı yalnız ilgili GTİP’lerde görünsün, öbürlerinde kalabalık oluşmasın. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#336).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
 - [ ] Eğitim içeriğini onaylayacak kişi, ikinci bakımcı ve siteyi sınayacak memurlar belli değil.
 
