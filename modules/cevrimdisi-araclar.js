@@ -15,7 +15,6 @@ const gecerliKimlik = id => /^[\p{L}\d._-]+$/u.test(id) && !/^\.\.?$/.test(id);
 export function aracPaketi(ad) {
   const ilk = [url(ad ? ad + '/' : '')];
   const ekle = (...dizi) => ilk.push(...dizi.map(url));
-  ekle('ay.webp');
   if (kod.includes(ad)) ekle(indeks, ...Array.from({ length: 10 }, (_, n) => 'data/tgtc/' + n + '.json'));
   if (ulkeler.includes(ad)) ekle(...DONEMLER.flatMap(d => [d.ulkeler, d.igvUlkeler]).filter(Boolean).map(p => 'data/' + p));
   if (['avci', 'gtip', 'kart', 'karsilastir-tarih', 'muayene-kontrol'].includes(ad)) ekle(btbIndeks);
@@ -27,14 +26,15 @@ export function aracPaketi(ad) {
   if (ad === 'kart') ekle(...IZAHNAME.fasillar.map(f => 'data/tarife/izahname/' + f + '.json'), ...['gyk', ...IZAHNAME_BOLUMLERI.map(b => b[1])].map(f => 'data/tarife/izahname-genel/' + f + '.json'));
   if (ad === 'tanitim' || ad === 'kart') ekle('oyunlar/gorsel.svg');
   if (['kart', 'tarife-yil'].includes(ad)) ekle('data/tarife/yillar.json');
-  if (!ad) ekle('dayanisma.jpg', 'dayanisma-zemin.jpg', 'anasayfa-yolculuk.js', 'modules/yolculuk.js', 'modules/yolculuk-isci.js');
+  if (!ad) ekle('ay.webp', 'dayanisma.jpg', 'dayanisma-zemin.jpg', 'anasayfa-yolculuk.js', 'modules/yolculuk.js', 'modules/yolculuk-isci.js');
   const ekler = async json => {
     const dosya = [];
     const oku = p => json(url(p));
     // Yıllar arası kod değişikliği; yıl sayfasında ayrıca her yılın ağacı.
     if (['kart', 'tarife-yil'].includes(ad)) {
       const y = await oku('data/tarife/yillar.json');
-      dosya.push(...y.gecisler.map(g => 'data/' + g.dosya));
+      if (ad === 'tarife-yil') dosya.push(...y.gecisler.map(g => 'data/' + g.dosya));
+      else dosya.push(...y.fasillar.map(f => 'data/tarife/korelasyon/fasil/' + f + '.json'));
       if (ad === 'tarife-yil') for (const x of y.yillar) {
         const g = await oku('data/' + x.genel);
         dosya.push('data/' + x.genel, ...g.bolumler.flatMap(b => b.fasillar).filter(f => f.dosya && !/saklı tutulmuştur/.test(f.baslik)).map(f => 'data/' + x.agac + f.no + '.json'));

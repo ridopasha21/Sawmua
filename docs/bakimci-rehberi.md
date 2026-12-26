@@ -27,7 +27,7 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 |---|---|
 | `index.html`, `panel.css`, `panel.js` | Ana sayfa, ortak tema ve menü |
 | `anasayfa-yolculuk.js`, `modules/yolculuk.js`, `modules/yolculuk-isci.js`, `ay.webp` | Ana sayfanın açılış animasyonu |
-| `modules/gecis.js`, `modules/gecis-*` | Bölümler arası kısa geçiş (dünya ve röntgen) |
+| `modules/gecis.js`, `modules/gecis-*` | Bölümler arası kısa geçiş (altın yollu dünya) |
 | `modules/gl-araci.js` | Açılış sahnesi ve röntgen geçişinin ortak çizim araçları |
 | `modules/animasyon.js` | Animasyonları aç kapa tercihi |
 | `hesap/`, `kart/`, `kemt/`, `avci/`, `tasit/`, `yolcu/`, `kargo/`, `kiymet/`, `sorf/`, `oyunlar/` | Menüdeki sayfalar |
