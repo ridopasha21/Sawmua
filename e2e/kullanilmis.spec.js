@@ -142,7 +142,7 @@ test('İki ekranda “ikinci el torna” araması: tornanın soruları açık ge
   await expect(page.locator('#belgeler .kul-panel')).toHaveAttribute('open', '', { timeout: 15000 });
   await page.goto('/sorf/#84');
   await expect(page.locator('.sorf-satir').first()).toBeVisible({ timeout: 20000 });
-  await page.fill('#ara', 'ikinci el torna');
+  await page.fill('#ara', 'ikinci el torna tezgahı');
   const satir = page.locator('.sorf-satir[data-gtip^="8458"]').first();
   await expect(satir).toBeVisible({ timeout: 60000 });
   await satir.locator('summary').first().click();
