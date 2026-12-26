@@ -76,7 +76,7 @@ const izahnameYukle = no => izahnameler.get(no) ?? izahnameler.set(no, fetch(new
 async function izahnameCiz(d) {
   const kap = $('izahname'), no = d.slice(0, 2);
   if (!IZAHNAME.fasillar.includes(no)) {
-    const p = el('p', 'Fasıl ' + no + ' izahnamesi henüz işlenmedi. ', 'muted');
+    const p = el('p', 'Fasıl ' + no + ' tarife izahnamesinde yok; izahname 97. fasılda biter. ', 'muted');
     p.append(dis('Resmî Gazete’deki aslı (PDF, ' + IZAHNAME.boyut + ')', IZAHNAME.pdf));
     kap.replaceChildren(p); return;
   }
