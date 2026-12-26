@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Ana sayfada yalnız arama
+
+- “Ne yapmak istiyorsun?” bölümü kalktı; başlangıç yeri en üstteki arama alanı. O bölümdeki sekiz iş (“yurt dışından sipariş verdim”, “muayene yapıyorum” gibi) aramada bulunur. Bütün bölümler yerinde.
+
 ## 26.12.2026: Ana sayfa herkese sesleniyor, site geneline arama
 
 - Ana sayfanın en üstünde “Ne arıyorsun?” alanı, diğer sayfaların üstünde “Ara” düğmesi var. “tev” TEV hesabının kendisini, “telefon getirmek” ilgili soruyu, GTİP numarası Araştırma’yı, kanun numarası mevzuatı açar. Bulunamayan sözde sonuç uydurulmaz.

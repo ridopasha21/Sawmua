@@ -320,7 +320,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 26.12.2026 · Claude · Site herkese sesleniyor
 
 - Proje sahibinin kararıyla site yalnız muayene memuru için değil. Yeni metin yazarken okuyanın memur, mükellef, müşavir, firma ya da yolcu olabileceği düşünülür; memura özgü iş (KEMT, kontrol listesi) öyle olduğu belli edilerek kalır.
-- Ana sayfadaki “Ne yapmak istiyorsun?” satırları var olan bölümlere götürür. Yeni satır, ancak işi bitiren bir bölüm varsa eklenir.
+- Ana sayfada başlangıç yeri yalnız arama alanıdır. İşe göre sekiz bağlantılık bölüm aynı gün proje sahibinin isteğiyle kalktı; o işlerin sözleri aramada bulunur, geri eklenmez.
 - `kemt/index.html`: yalnız yan menüdeki marka alt yazısı değişti (“Gümrük çalışma paneli”). Hesap, form ve çıktı aynı.
 - Site araması: ana sayfanın en üstünde alan, diğer sayfalarda `panel.js`’in eklediği “Ara” düğmesi (KEMT dahil; hesaba ve çıktıya dokunmaz). Yeni sayfa, sekme ya da hesap formu ekleyen `data/site-arama.js` dosyasına bir satır yazar. Satırın adı gidilen yerin gerçekte ne yaptığını söyler; aynı iş için iki yer varsa hesap yapan önce gelir.
 - `modules/yer-ac.js`: `sayfa/#kimlik` adresi, kimlik kapalı sekmede, açılır bölümde ya da sonradan çizilen soruda olsa da orayı açar. Yeni sekmeye `t-<ad>`, soruya `sss-<no>` kimliği verilirse ek kod gerekmez.
