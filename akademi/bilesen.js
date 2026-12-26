@@ -8,7 +8,7 @@ export const bag = (metin, href, sinif = '') => Object.assign(el('a', metin, sin
 export const disBag = (metin, href) => Object.assign(bag(metin, href), { target: '_blank', rel: 'noopener' });
 export const liste = (ogeler, tag = 'ul', sinif = '') => kutu(tag, sinif, ...ogeler.map(x => x instanceof Node ? kutu('li', '', x) : el('li', x)));
 export const tarihTr = g => g ? g.split('-').reverse().join('.') : '';
-export const getir = yol => fetch(new URL('../data/' + yol, import.meta.url)).then(r => { if (!r.ok) throw new Error(yol); return r.json(); });
+export const getir = (yol, secenek) => fetch(new URL('../data/' + yol, import.meta.url), secenek).then(r => { if (!r.ok) throw new Error(yol); return r.json(); });
 
 const metinler = new Map();
 const metinAl = belge => { if (!metinler.has(belge)) metinler.set(belge, getir(BELGELER[belge].metin).then(x => x.maddeler ?? x).catch(e => { metinler.delete(belge); throw e; })); return metinler.get(belge); };
