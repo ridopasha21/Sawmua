@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Tarife izahnamesi Fasıl 65–83’te
+
+- GTİP kartındaki izahname açıklamaları 64’ten sonra 65–83 arası on sekiz fasılda da görünür (77 saklı): şapka, şemsiye, taş, seramik, cam, kıymetli taş ve metaller, demir-çelik, öbür adi metaller, el aletleri. Kaynak aynı tebliğin eki (s. 1423–1754).
+- Sayfalar iki ayrı okumayla yazıya çevrildi, ayrıldıkları kelimelere asıl sayfanın resminden bakıldı. Asıl metindeki resimlerin yerinde not vardır; 71.03’teki taş listesi iki sütun yerine satır satır yazıldı. Tali fasıl açıklamaları faslın genel açıklamalarında durur.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: GTİP kartında tarife izahnamesi (deneme: Fasıl 64)
 
 - Araştırma’da bir ayakkabı kodu açılınca “Tarife izahnamesi” başlığı altında o pozisyonun açıklaması ve faslın genel açıklamaları görünür. Metin, Seri No: 4 Gümrük Genel Tebliği’nin ekinden (RG 29.03.2022/31793 mükerrer, s. 1413–1422) yazıya çevrildi ve asıl sayfalarla karşılaştırıldı.
