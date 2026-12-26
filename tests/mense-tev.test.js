@@ -1,17 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GIRDI_BELGE, DURUM_ADI, VARISLAR, fasilSorulur, girdiTablosu, kumulKurulur, kumulSorulur, tevSonuc, varisTablosu, varisYollari } from '../modules/mense-tev.js';
+import { GIRDI_BELGE, DURUM_ADI, VARISLAR, fasilSorulur, girdiTablosu, kapsamSorulur, kumulKurulur, kumulSorulur, tamKumulSorulur, tevSonuc, varisTablosu, varisYollari } from '../modules/mense-tev.js';
 import { ULKE_ADLARI, atifParcala, maddeBul } from '../modules/mense-rehber.js';
-import { ANLASMALAR, anlasmaBul } from '../data/mense/anlasmalar.js';
+import { ANLASMALAR, MATRIS_TARIHI, anlasmaBul } from '../data/mense/anlasmalar.js';
 import { MATRIS_KODU, TEV_VARIS, YASAK } from '../data/mense/tev.js';
 import { DUZENLEMELER } from '../data/mense/mevzuat.js';
 
-const oku = k => JSON.parse(readFileSync(new URL(`../data/mevzuat/metin/${k}.json`, import.meta.url), 'utf8'));
+const bir = f => { const m = new Map(); return k => { if (!m.has(k)) m.set(k, f(k)); return m.get(k); }; };
+const oku = bir(k => JSON.parse(readFileSync(new URL(`../data/mevzuat/metin/${k}.json`, import.meta.url), 'utf8')));
 const metin = id => oku(DUZENLEMELER.find(d => d.id === id).metin);
 const madde = (id, n) => metin(id).find(m => m.n === String(n));
 const YASAK_BASLIK = /geri ödemenin veya muafiyetin yasaklanması/i;
-const refVar = ref => { const b = maddeBul(ref); if (!b) return false; const no = ref.split(':')[1]; return no === 'Genel' ? Boolean(b.madde) : metin(b.duzenleme.id).some(x => x.n === /^m\.(\d+)/.exec(no)[1]); };
+const refVar = bir(ref => { const b = maddeBul(ref); if (!b) return false; const no = ref.split(':')[1]; return no === 'Genel' ? Boolean(b.madde) : metin(b.duzenleme.id).some(x => x.n === /^m\.(\d+)/.exec(no)[1]); });
 const d = g => tevSonuc(g).durum;
 
 test('yasak kaydı yönetmelik metniyle aynı: yasak yazılan her anlaşmada madde var, “yok” yazılanda bütün metinde yok', () => {
@@ -44,7 +45,7 @@ test('A.TR: üçüncü ülke girdisi VAR, AB girdisi belgeli ise yok, anlaşma �
   assert.equal(tevSonuc({ ...g, mense: 'Çin' }).abOran, true);
   assert.equal(d({ ...g, mense: 'Fransa' }), 'sart'); assert.equal(d({ ...g, mense: 'Fransa', girdiBelge: 'sifir' }), 'yok'); assert.notEqual(d({ ...g, mense: 'Fransa', girdiBelge: 'yok' }), 'yok');
   for (const mense of ['Norveç', 'Malezya', 'Katar']) {
-    assert.equal(d({ ...g, mense }), 'sart', mense); assert.equal(d({ ...g, mense, girdiBelge: 'sifir' }), 'yok'); assert.equal(d({ ...g, mense, girdiBelge: 'oranli' }), 'var'); assert.equal(d({ ...g, mense, girdiBelge: 'yok' }), 'var');
+    assert.equal(d({ ...g, mense }), 'sart', mense); assert.equal(d({ ...g, mense, girdiBelge: 'sifir' }), 'sifir'); assert.equal(d({ ...g, mense, girdiBelge: 'oranli' }), 'var'); assert.equal(d({ ...g, mense, girdiBelge: 'yok' }), 'var');
   }
 });
 
@@ -57,29 +58,77 @@ test('PEM: 50-63 dışında YOK, 50-63’te üçüncü ülke girdisi VAR; fasıl
   // Bakanlık yazısı 6/b örneği: Bosna-Hersek menşeli kumaş, Karadağ’a gömlek
   assert.equal(d({ varis: 'Karadağ', belge: 'eur1', mense: 'Bosna-Hersek', tekstil: true, girdiBelge: 'sifir' }), 'yok');
   assert.equal(d({ varis: 'Karadağ', belge: 'eur1', mense: 'Bosna-Hersek', tekstil: true, girdiBelge: 'yok' }), 'var');
-  assert.equal(d({ varis: 'İtalya', belge: 'eur1', mense: 'Çin', tekstil: false }), 'yok');
-  assert.match(tevSonuc({ varis: 'İtalya', belge: 'eur1', mense: 'Çin', tekstil: false }).uyarilar.join(' '), /m\.33\/3/);
 });
 
 test('kümülasyon matristen gelir: Gürcistan-Karadağ ve Kosova-EFTA kurulmaz, Ukrayna bilinmez', () => {
   assert.equal(kumulKurulur('Norveç', 'İsviçre', 'pem'), true); assert.equal(kumulKurulur('Kosova', 'Norveç', 'pem'), false); assert.equal(kumulKurulur('Gürcistan', 'Karadağ', 'pem'), false);
-  assert.equal(kumulKurulur('Ukrayna', 'Norveç', 'pem'), null); assert.equal(kumulKurulur('Mısır', 'Tunus', 'pem2012'), true); assert.equal(kumulKurulur('Almanya', 'Tunus', 'pem2012'), false);
+  assert.equal(kumulKurulur('Ukrayna', 'Norveç', 'pem'), 'matriste-yok'); assert.equal(kumulKurulur('Mısır', 'Tunus', 'pem2012'), true); assert.equal(kumulKurulur('Almanya', 'Tunus', 'pem2012'), false); assert.equal(kumulKurulur('Çin', 'Norveç', 'pem'), false);
   assert.match(tevSonuc({ varis: 'Norveç', belge: 'eur1', mense: 'Ukrayna', tekstil: true }).kosullar.join(' '), /Matrisinde yok/);
 });
 
-test('Mısır, Fas, Filistin tekstili: yönetmelik ile yazı ayrılınca sonuç kesin gösterilmez', () => {
-  for (const varis of ['Mısır', 'Fas', 'Filistin']) {
-    const g = { varis, belge: 'eur1', mense: 'Çin', tekstil: true };
-    assert.deepEqual([null, false, true].map(kumul => d({ ...g, kumul })), ['sart', 'celiski', 'var'], varis);
-    assert.equal(d({ ...g, tekstil: false }), 'yok');
+test('kümülasyon işlem tarihine bakar: eldeki matristen önceki ihracatta “TEV doğmaz” denmez', () => {
+  // Denetimde bulunan karşı örnek: Mayıs 2026 matrisi Şubat 2026 işlemine uygulanıyordu
+  const g = { varis: 'Sırbistan', belge: 'eur1', tekstil: true, mense: 'Arnavutluk', girdiBelge: 'sifir' };
+  assert.equal(d({ ...g, tarih: '2026-02-14' }), 'belirsiz'); assert.match(tevSonuc({ ...g, tarih: '2026-02-14' }).baslik, /Matrisi doğrulanmadı/);
+  assert.equal(d({ ...g, tarih: '2026-05-19' }), 'belirsiz'); assert.equal(d({ ...g, tarih: MATRIS_TARIHI }), 'yok'); assert.equal(d({ ...g, tarih: '2026-02-14', girdiBelge: 'yok' }), 'var');
+  assert.equal(kumulKurulur('Arnavutluk', 'Sırbistan', 'pem', '2026-02-14'), 'eski-matris'); assert.equal(kumulKurulur('Fransa', 'Almanya', 'pem', '2026-02-14'), true);
+  // Hiçbir varış ve girdide eski tarihte çapraz kümülasyonla kesin YOK çıkmaz; ikili kümülasyon matrise bağlı değildir
+  for (const varis of VARISLAR) for (const y of varisYollari(varis).filter(k => ['pem', 'pem2012'].includes(k.yasak) && !k.fasilsiz)) for (const mense of VARISLAR) for (const girdiBelge of ['sifir', 'oranli', null]) {
+    const s = tevSonuc({ varis, belge: y.belge, tekstil: true, mense, girdiBelge, tarih: '2026-05-10' });
+    if (s.durum === 'yok') assert.ok(!s.kosullar.some(k => /kümülasyon kaydı ve ülke adı/.test(k)), varis + mense);
   }
-  assert.deepEqual([null, false, true].map(kumul => d({ varis: 'Mısır', belge: 'eurmed', mense: 'Çin', kumul })), ['sart', 'celiski', 'var']);
-  assert.deepEqual([null, false, true].map(kumul => d({ varis: 'Tunus', belge: 'eur1', mense: 'Çin', kumul })), ['sart', 'yok', 'var']);
 });
 
-test('Şili ve Maldivler genel yasak; yasak maddesi olmayan ülkeler YOK', () => {
-  for (const [varis, tekstil] of [['Şili', false], ['Şili', true], ['Maldivler', false]]) assert.equal(d({ varis, mense: 'Çin', tekstil }), 'var', varis);
+test('0 tutar ile yükümlülüğün doğmaması ayrı sonuç', () => {
+  for (const g of [{ varis: 'Almanya', belge: 'atr', mense: 'Malezya' }, { varis: 'Şili', belge: 'eur1', mense: 'Norveç', kapsam: true }, { varis: 'Tunus', belge: 'eur1', mense: 'Katar', kumul: true, kapsam: true }, { varis: 'Norveç', belge: 'eur1', mense: 'Katar', tekstil: true, tamKumul: false }]) {
+    const s = tevSonuc({ ...g, girdiBelge: 'sifir' });
+    assert.equal(s.durum, 'sifir', g.varis); assert.match(s.baslik, /Yükümlülük var/); assert.match(s.kosullar.join(' '), /toplu konut fonu/); assert.match(s.kosullar.join(' '), /tescil gününe/);
+    assert.equal(/3350/.test(s.neden), g.varis === 'Almanya', '3350 m.9/5 yalnız AB’ye ihracatta');
+  }
+  assert.notEqual(DURUM_ADI.sifir, DURUM_ADI.yok);
+});
+
+test('Mısır, Fas, Filistin tekstili ve Mısır EUR-MED: kümülasyonsuz menşede yönetmelik yasağı kaldırır', () => {
+  for (const varis of ['Mısır', 'Fas', 'Filistin']) {
+    const g = { varis, belge: 'eur1', mense: 'Çin', tekstil: true };
+    assert.deepEqual([null, false, true].map(kumul => d({ ...g, kumul })), ['sart', 'yok', 'var'], varis);
+    assert.match(tevSonuc({ ...g, kumul: false }).uyarilar.join(' '), /yönetmeliktir/);
+    assert.equal(d({ ...g, tekstil: false }), 'yok');
+  }
+  for (const g of [{ varis: 'Mısır', belge: 'eurmed' }, { varis: 'Tunus', belge: 'eur1' }]) assert.deepEqual([null, false, true].map(kumul => d({ ...g, mense: 'Çin', kapsam: true, kumul })), ['sart', 'yok', 'var'], g.varis);
+  assert.match(madde('pem2012', 17).t, /\(9\)[^\n]*Yedinci fıkra hükümleri, EFTA Devletleri, İsrail ve Topluluk ile/);
+});
+
+test('yasağın kapsamı: Şili, Maldivler, Tunus ve Mısır EUR-MED’de girdi anlaşma kapsamında değilse yasak yok, bilinmiyorsa koşullu', () => {
+  for (const id of ['sili', 'maldivler']) assert.match(madde(id, 17).t, /\(5\)[^\n]*yalnızca Anlaşmanın uygulandığı türden/, id);
+  assert.match(madde('pem2012', 17).t, /\(6\)[^\n]*uygulandığı türden maddeler/);
+  for (const g of [{ varis: 'Şili' }, { varis: 'Maldivler' }, { varis: 'Tunus', kumul: true }, { varis: 'Mısır', belge: 'eurmed', kumul: true }]) assert.deepEqual([null, false, true].map(kapsam => d({ ...g, mense: 'Çin', kapsam })), ['sart', 'yok', 'var'], g.varis);
   assert.equal(d({ varis: 'Şili', mense: 'Şili' }), 'sart'); assert.equal(d({ varis: 'Şili', mense: 'Almanya' }), 'sart');
+});
+
+test('AB’ye EUR.1: tarımda 1/98 kapsamı bilinmeden kesin YOK yok, Tebliğ ile Bakanlık uygulaması ayrı; AKÇT ayrı yol', () => {
+  const g = { varis: 'İtalya', belge: 'eur1', mense: 'Çin', tekstil: false };
+  assert.deepEqual([null, true, false].map(kapsam => d({ ...g, kapsam })), ['sart', 'yok', 'belirsiz']);
+  const s = tevSonuc({ ...g, kapsam: true });
+  assert.match(s.baslik, /Bakanlık uygulamasına göre/); assert.match(s.uyarilar.join(' '), /m\.33\/3[^]*Yazı Tebliği değiştirmez/);
+  for (const r of ['pem:m.18', 'pem:m.2', 'kanun:m.194', 'dir:m.33', 'tevyazi:Genel']) assert.ok(s.dayanak.includes(r), r);
+  assert.equal(d({ ...g, tekstil: true }), 'var'); assert.equal(d({ varis: 'İtalya', belge: 'akct', mense: 'Çin' }), 'yok');
+  assert.equal(kapsamSorulur(varisYollari('İtalya')[1], true), null);
+});
+
+test('tam kümülasyon: şartlar sağlandıysa VAR sabit kalmaz', () => {
+  const g = { varis: 'Sırbistan', belge: 'eur1', mense: 'Çin', tekstil: true };
+  assert.deepEqual([null, false, true].map(tamKumul => d({ ...g, tamKumul })), ['var', 'var', 'yok']);
+  assert.match(tevSonuc(g).baslik, /Genel kurala göre/); assert.match(tevSonuc({ ...g, tamKumul: true }).neden, /m\.18\/4/);
+  assert.equal(tamKumulSorulur(varisYollari('Tunus')[0], true), false); assert.equal(tamKumulSorulur(varisYollari('Sırbistan')[0], false), false);
+});
+
+test('geçirgenlik: Tunus’tan 2012 belgesiyle gelen girdi PEM m.58 şartlarına bağlı', () => {
+  const g = { varis: 'Norveç', belge: 'eur1', mense: 'Tunus', tekstil: true };
+  assert.deepEqual([null, 'sifir', 'yok'].map(girdiBelge => d({ ...g, girdiBelge })), ['sart', 'sart', 'var']); assert.match(madde('pem', 58).t, /2012 kurallarına ilişkin mevzuat/);
+});
+
+test('yasak maddesi olmayan ülkeler YOK', () => {
   for (const varis of ['Birleşik Krallık', 'Güney Kore', 'Singapur', 'Malezya', 'Morityus', 'Venezuela', 'Birleşik Arap Emirlikleri', 'Katar'])
     assert.equal(d({ varis, belge: varisYollari(varis)[0].belge, mense: 'Çin', tekstil: true }), 'yok', varis);
 });
@@ -88,19 +137,20 @@ test('belge yoksa, anlaşma yoksa, eski tarihte ve İsrail’de', () => {
   assert.equal(d({ varis: 'Almanya', belge: 'yok', mense: 'Çin' }), 'yok'); assert.equal(d({ varis: 'ABD', mense: 'Çin' }), 'yok');
   assert.equal(d({ varis: 'Sırbistan', belge: 'eur1', mense: 'Çin', tekstil: false, tarih: '2026-02-12' }), 'belirsiz'); assert.equal(d({ varis: 'Sırbistan', belge: 'eur1', mense: 'Çin', tekstil: false, tarih: '2026-02-13' }), 'yok');
   assert.equal(d({ varis: 'Ukrayna', belge: 'eur1', mense: 'Çin', tekstil: false, tarih: '2026-12-26' }), 'belirsiz');
+  const al = tevSonuc({ varis: 'Arnavutluk', belge: 'eur1', mense: 'Çin', tekstil: true, tarih: '2026-03-01' }); assert.equal(al.durum, 'belirsiz'); assert.match(al.neden, /sonradan belge/);
   assert.match(tevSonuc({ varis: 'Norveç', belge: 'eur1', mense: 'Çin', tekstil: false, tarih: '2025-06-01' }).uyarilar.join(' '), /REVISED RULES/);
   assert.match(tevSonuc({ varis: 'Norveç', belge: 'eur1', mense: 'Çin', tekstil: false, tarih: '2027-01-02' }).uyarilar.join(' '), /kontrol edildi/);
   assert.equal(d({ varis: 'İsrail', mense: 'Çin' }), 'belirsiz'); assert.ok(tevSonuc({ varis: '', mense: 'Çin' }).eksik);
 });
 
 test('bütün bileşimler: sonuç, dayanak ve metin atıfları eksiksiz; girdinin belgesi bilinmiyorken kesin sonuç ancak her cevapta aynıysa yazılır', () => {
-  const eksik = new Set(), ulkeler = ['Avrupa Birliği', ...ULKE_ADLARI];
-  for (const varis of ulkeler) for (const y of varisYollari(varis)) for (const mense of [...VARISLAR, 'Çin', 'Pakistan', 'Bangladeş']) for (const tekstil of fasilSorulur(y) ? [true, false, null] : [null]) for (const kumul of kumulSorulur(y, tekstil) ? [true, false, null] : [null]) {
-    const g = { varis, belge: y.belge, mense, tekstil, kumul }, bilinmeyen = tevSonuc(g), hepsi = Object.keys(GIRDI_BELGE).map(girdiBelge => tevSonuc({ ...g, girdiBelge }));
+  const eksik = new Set(), atiflar = bir(t => atifParcala(t).map(p => p.ref).filter(Boolean)), ulkeler = ['Avrupa Birliği', ...ULKE_ADLARI];
+  for (const varis of ulkeler) for (const y of varisYollari(varis)) for (const mense of [...VARISLAR, 'Çin', 'Pakistan', 'Bangladeş']) for (const tekstil of fasilSorulur(y) ? [true, false, null] : [null]) for (const kumul of kumulSorulur(y, tekstil) ? [true, false, null] : [null]) for (const tamKumul of tamKumulSorulur(y, tekstil) ? [true, null] : [null]) for (const kapsam of kapsamSorulur(y, tekstil) ? [true, false, null] : [null]) for (const tarih of [null, '2026-05-10', '2026-12-26']) {
+    const g = { varis, belge: y.belge, mense, tekstil, kumul, tamKumul, kapsam, tarih }, bilinmeyen = tevSonuc(g), hepsi = Object.keys(GIRDI_BELGE).map(girdiBelge => tevSonuc({ ...g, girdiBelge }));
     for (const s of [bilinmeyen, ...hepsi]) {
       assert.ok(DURUM_ADI[s.durum] && s.baslik && s.neden && s.kisa && s.dayanak.length, JSON.stringify(g));
       for (const r of s.dayanak) if (!refVar(r)) eksik.add(r);
-      for (const t of [s.neden, ...s.kosullar, ...s.istisnalar, ...s.uyarilar]) for (const p of atifParcala(t)) if (p.ref && !refVar(p.ref)) eksik.add(p.ref);
+      for (const t of [s.neden, ...s.kosullar, ...s.istisnalar, ...s.uyarilar]) for (const ref of atiflar(t)) if (!refVar(ref)) eksik.add(ref);
     }
     if (bilinmeyen.durum === 'yok') assert.ok(hepsi.every(s => s.durum === 'yok'), JSON.stringify(g));
     if (bilinmeyen.durum === 'var') assert.ok(hepsi.every(s => s.durum === 'var'), JSON.stringify(g));

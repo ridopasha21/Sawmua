@@ -71,11 +71,18 @@ test('Menşe: TEV doğar mı? Ülke, belge ve girdiye göre sonuç gelir, TEV he
   await f.locator('[name=varis]').selectOption('Bosna-Hersek');
   await expect(baslik).toHaveText('ŞARTA BAĞLI Ürünün faslına bağlı');
   await f.locator('[name=tekstil]').selectOption('0'); await expect(baslik).toHaveText('YOK TEV doğmaz');
-  await f.locator('[name=tekstil]').selectOption('1'); await expect(baslik).toHaveText('VAR TEV doğar');
+  await f.locator('[name=tekstil]').selectOption('1'); await expect(baslik).toHaveText('VAR Genel kurala göre TEV doğar');
+  await f.locator('[name=tamKumul]').selectOption('1'); await expect(baslik).toHaveText('YOK TEV doğmaz'); await f.locator('[name=tamKumul]').selectOption('');
   await page.locator('#tev-sonuc [data-ref="pem:m.18"]').first().click();
   await expect(page.locator('#tev-sonuc .atif-panel')).toContainText('50 ila 63');
   await f.locator('[name=varis]').selectOption('Mısır'); await f.locator('[name=kumul]').selectOption('0');
-  await expect(baslik).toHaveText('KAYNAKLAR FARKLI Kaynaklar farklı: idareye sor');
+  await expect(baslik).toHaveText('YOK TEV doğmaz');
+  // Eldeki matristen önceki işlemde kümülasyon sonucu verilmez; 0 tutar ayrı yazılır
+  await f.locator('[name=varis]').selectOption('Sırbistan'); await f.locator('[name=mense]').selectOption('Arnavutluk'); await f.locator('[name=girdiBelge]').selectOption('sifir');
+  await f.locator('[name=tarih]').fill('2026-02-14'); await expect(baslik).toHaveText('DOĞRULANMADI O günkü PEM Matrisi doğrulanmadı');
+  await f.locator('[name=tarih]').fill('2026-12-26'); await expect(baslik).toHaveText('YOK TEV doğmaz');
+  await f.locator('[name=varis]').selectOption('Almanya'); await expect(baslik).toHaveText('TUTAR 0 Yükümlülük var, ödenecek tutar 0');
+  await f.locator('[name=varis]').selectOption('Şili'); await f.locator('[name=girdiBelge]').selectOption(''); await expect(f.locator('[data-tev=kapsam]')).toContainText('anlaşmanın uygulandığı türden');
   await page.getByText('Bütün anlaşma ülkeleri tek bakışta').click();
   await page.locator('[data-tev-git="Tunus|eur1"]').click();
   await expect(f.locator('[name=varis]')).toHaveValue('Tunus');

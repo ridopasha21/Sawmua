@@ -18,25 +18,30 @@ export const YASAK = { atr: 'Üçüncü ülke girdisi', pem: 'Yalnız 50-63. fas
 const PEM = (basla, ek = {}) => ({ belge: 'eur1', belgeAd: 'EUR.1 veya menşe beyanı', yasak: 'pem', basla, dayanak: ['pem:m.18', 'tevyazi:Genel'], ...ek });
 const YOK = (id, belge, belgeAd, ek = {}) => ({ belge, belgeAd, yasak: 'yok', dayanak: ['kanun:m.194'], yonetmelik: id, ...ek });
 const BARSELONA = { ikiliIstisna: true };   // PEM m.18/5: Mısır, Fas, Filistin
+/** Kapsam sorusu. girdi: yasak yalnız anlaşmanın uygulandığı türden girdiyi kapsar (Şili ve Maldivler m.17/5, PEM 2012 m.17/6). urun: AB’ye EUR.1 yalnız 1/98 sayılı Karar tavizindeki tarım ürününe düzenlenir. */
+export const KAPSAM_SORU = { girdi: 'Girdi, bu anlaşmanın uygulandığı türden mi?', urun: 'Ürün, AB ile 1/98 sayılı Karar’daki tarım tavizinin kapsamında mı?' };
 
 /** Anlaşma kimliği (data/mense/anlasmalar.js) → o ülkeye ihracatta kullanılabilecek tercihli belgeler. basla: yeni kuralın bu ülkede uygulanmaya başladığı gün. */
 export const TEV_VARIS = {
   ab: [
     { belge: 'atr', belgeAd: 'A.TR (sanayi ve işlenmiş tarım ürünü)', yasak: 'atr', dayanak: ['dir:m.33', 'irk:m.9', 'tevyazi:Genel'] },
-    PEM('2026-01-01', { belgeAd: 'EUR.1 veya menşe beyanı (tarım ve AKÇT ürünü)', celiski: 'DİR Tebliği m.33/3, AB’ye tarım ürününde üçüncü ülke girdisinin vergisi alınır diyor ve bu cümle değiştirilmedi. Bakanlığın 27.3.2026 tarihli yazısı ise yasak kalktığı için TEV doğmayacağını açıkça yazıyor. Sayfa Bakanlık yazısını esas alır.', celiskiYalniz: 'tekstildisi' }),
+    PEM('2026-01-01', { belgeAd: 'EUR.1 veya menşe beyanı (tarım ürünü)', kapsam: 'urun', dayanak: ['pem:m.18', 'pem:m.2', 'kanun:m.194', 'dir:m.33', 'tevyazi:Genel'],
+      teblig: 'DİR Tebliği m.33/3’ün metni değişmedi: AB’ye menşe belgesiyle giden tarım ürününde üçüncü ülke girdisinin vergisi hâlâ tahsil edilir yazıyor (canlı hayvan ve balıkçılık istisnasıyla). Bakanlığın 27.3.2026 tarihli yazısı ise PEM’de yasak kalktığı için tahsilat yapılmayacağını bildiriyor. Yazı Tebliği değiştirmez; dosyada ikisini birlikte göster.' }),
+    PEM('2026-01-01', { belge: 'akct', belgeAd: 'EUR.1 veya menşe beyanı (AKÇT, kömür ve çelik ürünü)', fasilsiz: true, dayanak: ['pem:m.18', 'pem:m.2', 'tevyazi:Genel'] }),
   ],
   efta: [PEM('2025-01-01', { gecis: ['2025-01-01', '2025-12-31'] })],
   faroe: [PEM('2025-01-01', { gecis: ['2025-01-01', '2025-12-31'] })],
   bosna: [PEM('2026-01-01')], kosova: [PEM('2026-01-01')], kmakedonya: [PEM('2026-01-01')], karadag: [PEM('2026-01-01')], gurcistan: [PEM('2026-01-01')],
   sirbistan: [PEM('2026-02-13')], moldova: [PEM('2026-02-20')],
-  arnavutluk: [PEM('2026-05-05', { dayanak: ['pem:m.18', 'pem:m.2'], bilgi: 'Bakanlığın 27.3.2026 tarihli yazısı Arnavutluk’u eski uygulamada gösterir; ülke yeni kurallara o yazıdan sonra, 5.5.2026’da geçti.' })],
-  ukrayna: [PEM('2027-01-01', { dayanak: ['pem:m.18', 'pem:m.2'], bilgi: 'Anlaşmadaki vergi indirimi 1.1.2027’de başlar. Bakanlığın TEV yazısında Ukrayna yoktur; sonuç yönetmeliğin metninden çıkarıldı.' })],
+  arnavutluk: [PEM('2026-05-05', { dayanak: ['pem:m.18', 'pem:m.2', 'matris:Genel'], bilgi: 'Başlangıç günü Bakanlığın 20.5.2026 tarihli duyurusundandır. 27.3.2026 tarihli TEV yazısı daha eski olduğu için Arnavutluk’u eski uygulamada gösterir.',
+    geriye: ['2025-01-01', 'Bakanlığın 20.5.2026 tarihli duyurusuna göre yeni kurallar 1.1.2025’ten itibaren geçerli sayıldı. O sırada menşe belgesi düzenlenemeyen ihracat için 5.5.2026’dan sonra sonradan belge verilebilir; TEV o belgeyle birlikte ayrıca değerlendirilir.'] })],
+  ukrayna: [PEM('2027-01-01', { dayanak: ['pem:m.18', 'pem:m.2'], bilgi: 'Anlaşma 1.10.2026’da yürürlüğe girdi, vergi indirimi 1.1.2027’de başlar (Bakanlığın anlaşma sayfası). Bakanlığın TEV yazısında Ukrayna yoktur; sonuç yönetmeliğin metninden çıkarıldı.' })],
   fas: [PEM('2026-01-01', BARSELONA)], filistin: [PEM('2026-01-01', BARSELONA)],
   misir: [PEM('2026-02-26', { ...BARSELONA, belgeAd: 'EUR.1 veya menşe beyanı (yeni kurallar)' }),
-    { belge: 'eurmed', belgeAd: 'EUR-MED (eski kurallar)', yasak: 'pem2012', dayanak: ['pem2012:m.17', 'tevyazi:Genel'], tahsilat: true }],
-  tunus: [{ belge: 'eur1', belgeAd: 'EUR.1, EUR-MED veya fatura beyanı', yasak: 'pem2012', dayanak: ['pem2012:m.17', 'tevyazi:Genel'] }],
-  sili: [{ belge: 'eur1', belgeAd: 'EUR.1 veya fatura beyanı', yasak: 'genel', dayanak: ['sili:m.17', 'sili:m.6'], abKumul: true, kapsam: true }],
-  maldivler: [{ belge: 'eur1', belgeAd: 'EUR.1', yasak: 'genel', dayanak: ['maldivler:m.17', 'maldivler:m.10'], kapsam: true,
+    { belge: 'eurmed', belgeAd: 'EUR-MED (eski kurallar)', yasak: 'pem2012', kapsam: 'girdi', dayanak: ['pem2012:m.17', 'tevyazi:Genel'] }],
+  tunus: [{ belge: 'eur1', belgeAd: 'EUR.1, EUR-MED veya fatura beyanı', yasak: 'pem2012', kapsam: 'girdi', dayanak: ['pem2012:m.17', 'tevyazi:Genel'] }],
+  sili: [{ belge: 'eur1', belgeAd: 'EUR.1 veya fatura beyanı', yasak: 'genel', dayanak: ['sili:m.17', 'sili:m.6'], abKumul: true, kapsam: 'girdi' }],
+  maldivler: [{ belge: 'eur1', belgeAd: 'EUR.1', yasak: 'genel', dayanak: ['maldivler:m.17', 'maldivler:m.10'], kapsam: 'girdi',
     bilgi: 'Bakanlığın anlaşma sayfasında 24.12.2026’da hâlâ “onay sürecinde” yazıyordu; anlaşmanın uygulandığını ayrıca doğrula.' }],
   bk: [YOK('bk', 'beyan', 'Menşe beyanı', { basla: '2021-04-14', bilgi: 'Bakanlık, menşe protokolü değiştiği için 14.4.2021’den beri hiçbir üründe yasak olmadığını duyurdu.', teyit: true })],
   malezya: [YOK('malezya', 'malezya', 'Menşe belgesi veya fatura beyanı', { bilgi: 'Bakanlığın anlaşma notu da geri ödeme yasağı uygulanmayacağını yazıyor.', teyit: true })],

@@ -194,7 +194,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - Proje sahibi, dahilde işleme girdisinde TEV’in hangi ülke ve belgede doğduğunu gösteren bir tablo sordu; Menşe’nin içine “TEV Doğar mı?” sekmesi olarak eklendi, ayrı sayfa açılmadı. Motor `modules/mense-tev.js`, kayıtlar `data/mense/tev.js`, testler `tests/mense-tev.test.js` ve `e2e/mense-rehber.spec.js`.
 - Proje sahibinin gösterdiği tablo özel bir danışmanlık şirketinindir; içeriği alınmadı, yalnız sonuç karşılaştırıldı. Her kayıt menşe yönetmeliğinin yasak maddesinden ve İhracat Genel Müdürlüğünün 27.3.2026 tarihli TEV yazısından (E-88364507-451.01-00120421282) çıkar.
-- Kaynakların ayrıldığı yerler ekranda yazar: DİR Tebliği m.33/3 (AB tarım) ile Bakanlık yazısı; PEM m.18/5 (Mısır, Fas, Filistin 50-63. fasıl) ve PEM 2012 m.17/7 (Mısır, EUR-MED) ile Bakanlık yazısı.
+- DİR Tebliği m.33/3 (AB tarım) ile Bakanlık yazısı ekranda ayrı yazılır; 1/98 kapsamı bilinmeden kesin sonuç verilmez. Kümülasyonsuz menşe istisnasının (PEM m.18/5, PEM 2012 m.17/7) dayanağı yönetmeliktir; yazının anmaması çelişki sayılmaz.
+- Çapraz kümülasyon işlem tarihine bakar: eldeki matristen (`MATRIS_TARIHI`) önceki ihracatta sonuç “Doğrulanmadı”dır. Yeni matris gelince eskisi silinmeden önce bu kural düşünülür.
+- “TUTAR 0” (yükümlülük var, oran ve fon 0) ile “YOK” (yükümlülük doğmaz) ayrı sonuçtur; birleştirilmez.
 - Yeni matris, yeni TEV yazısı, Tunus’un ya da Mısır’ın kural değişikliği gelince `TEV_VARIS`, `KONTROL` ve `GECERLI` yenilenir. Test, yasak maddesinin yönetmelik metninde gerçekten bulunup bulunmadığını denetler.
 
 ### 24.12.2026 · Claude · Menşe bölümü

@@ -2,10 +2,12 @@
 // Tutar muayene-kontrol/#tev’dedir. Bilinmeyen cevap sonucu olumluya çevirmez: “bağlı” ya da “doğrulanmadı” kalır.
 import { ulkeBul } from './mense.js';
 import { caprazKontrol, ulkeAnlasmalari } from './mense-rehber.js';
+import { MATRIS_TARIHI } from '../data/mense/anlasmalar.js';
 import { TEV_VARIS, MATRIS_KODU, TEK_ULKE, GECERLI } from '../data/mense/tev.js';
 
-export const GIRDI_BELGE = { sifir: 'Tercihli belgeyle, vergisi %0', oranli: 'Tercihli belgeyle, vergisi %0’dan yüksek', yok: 'Tercihli belge yok' };
-export const DURUM_ADI = { var: 'VAR', yok: 'YOK', sart: 'ŞARTA BAĞLI', celiski: 'KAYNAKLAR FARKLI', belirsiz: 'DOĞRULANMADI' };
+export const GIRDI_BELGE = { sifir: 'Tercihli belgeyle, vergi ve fon %0', oranli: 'Tercihli belgeyle, vergi ya da fon var', yok: 'Tercihli belge yok' };
+/** yok: yükümlülük doğmaz · sifir: yükümlülük vardır ama ödenecek tutar 0 çıkar. İkisi aynı sonuç değildir. */
+export const DURUM_ADI = { var: 'VAR', sifir: 'TUTAR 0', yok: 'YOK', sart: 'ŞARTA BAĞLI', belirsiz: 'DOĞRULANMADI' };
 const EFTA = ['İsviçre', 'Lihtenştayn', 'İzlanda', 'Norveç'];
 const gun = iso => iso.split('-').reverse().map(Number).join('.');
 const abMi = ad => ad === 'Avrupa Birliği' || Boolean(ulkeBul(ad)?.gruplar.includes('AB'));
@@ -19,21 +21,29 @@ export function varisYollari(ad) {
   return (abMi(ad) ? ['ab'] : ulkeAnlasmalari(ad).filter(a => !a.yalnizIthalat).map(a => a.id)).flatMap(id => (TEV_VARIS[id] ?? []).map(k => ({ ...k, anlasma: id })));
 }
 /** Tekstil sorusu yalnız yasağı 50-63. fasılla sınırlı yollarda sonucu değiştirir. */
-export const fasilSorulur = yol => yol?.yasak === 'pem';
+export const fasilSorulur = yol => yol?.yasak === 'pem' && !yol.fasilsiz;
 /** Kümülasyon sorusu: PEM 2012 (her üründe) ve Barselona ülkelerinde 50-63. fasıl. */
 export const kumulSorulur = (yol, tekstil) => yol?.yasak === 'pem2012' || Boolean(yol?.ikiliIstisna && tekstil);
+/** Kapsam sorusu (KAPSAM_SORU anahtarı ya da null). */
+export const kapsamSorulur = (yol, tekstil) => yol?.kapsam === 'urun' ? (tekstil === false ? 'urun' : null) : yol?.kapsam ?? null;
+/** İki ülkede yapılan işlem birlikte mi sayıldı (PEM m.10/4-5, m.18/4)? Yalnız PEM 2023’te ve 50-63. fasılda. */
+export const tamKumulSorulur = (yol, tekstil) => fasilSorulur(yol) && tekstil === true;
 
-/** Girdi ülkesi, Türkiye ve varış ülkesi arasında yolun kural takımıyla kümülasyon kurulur mu? true | false | null (matriste yok) */
-export function kumulKurulur(mense, varis, yasak) {
+/**
+ * Girdi ülkesi, Türkiye ve varış ülkesi arasında yolun kural takımıyla çapraz kümülasyon kurulur mu?
+ * true | false | 'matriste-yok' (Ukrayna) | 'eski-matris' (işlem, eldeki matristen önce; o günkü tablo bu sitede yok) | 'gecirgen' (yalnız PEM m.58 şartlarıyla)
+ */
+export function kumulKurulur(mense, varis, yasak, tarih = null) {
   const a = kod(mense), v = kod(varis);
-  if (!a || !v) return mense === 'Ukrayna' || varis === 'Ukrayna' ? null : false;
+  if (!a || !v) return (a || mense === 'Ukrayna') && (v || varis === 'Ukrayna') ? 'matriste-yok' : false;
   if (a === v) return true;
+  if (tarih && tarih < MATRIS_TARIHI) return 'eski-matris';
   const r = caprazKontrol({ girdiler: [a], uretici: 'TR', varis: v });
-  return (r.kurallar ?? []).includes(yasak === 'pem2012' ? '2012' : '2023');
+  return (r.kurallar ?? []).includes(yasak === 'pem2012' ? '2012' : '2023') || (yasak === 'pem' && r.gecirgenlik ? 'gecirgen' : false);
 }
 
 /**
- * g: { mense, varis, belge (yol.belge ya da 'yok'), tekstil: true|false|null, girdiBelge: 'sifir'|'oranli'|'yok'|null, kumul: true|false|null, tarih:'YYYY-MM-DD' }
+ * g: { mense, varis, belge (yol.belge ya da 'yok'), tekstil: true|false|null, girdiBelge: 'sifir'|'oranli'|'yok'|null, kumul, tamKumul, kapsam: true|false|null, tarih:'YYYY-MM-DD' }
  * Dönen: { eksik } ya da { durum, baslik, kisa, neden, kosullar:[], istisnalar:[], uyarilar:[], dayanak:[], yonetmelik, yol, abOran }
  */
 export function tevSonuc(g) {
@@ -54,48 +64,65 @@ export function tevSonuc(g) {
   if (g.tarih && g.tarih > GECERLI) s.uyarilar.push(`Kurallar ${gun(GECERLI)} tarihine kadar kontrol edildi. Seçtiğin tarih daha sonra: yeni yönetmelik, yazı ya da PEM Matrisi çıkıp çıkmadığına bak.`);
 
   // Tarih: ülke yeni kurallara geçmeden önceki ihracat
-  if (g.tarih && y.basla && g.tarih < y.basla) return bitir('belirsiz', 'Bu tarih için sonuç verilmiyor', `Buradaki kural ${gun(y.basla)} tarihinden beri geçerli. Daha önceki ihracatta o günkü menşe kuralına bak.`, 'Eski tarih');
+  if (g.tarih && y.basla && g.tarih < y.basla) return bitir('belirsiz', 'Bu tarih için sonuç verilmiyor', y.geriye && g.tarih >= y.geriye[0] ? y.geriye[1] : `Buradaki kural ${gun(y.basla)} tarihinden beri geçerli. Daha önceki ihracatta o günkü menşe kuralına bak.`, 'Eski tarih');
   if (y.yasak === 'yok') return bitir('yok', 'TEV doğmaz', 'Bu anlaşmanın menşe yönetmeliğinde geri ödeme yasağı maddesi yok. Girdinin menşei sonucu değiştirmez.' + (y.teyit ? '' : ' Bakanlığın bu ülke için ayrı bir TEV açıklaması bulunamadı; sonuç yönetmeliğin metninden çıkarıldı.'), 'Yasak yok');
   if (y.gecis && g.tarih && g.tarih <= y.gecis[1]) s.uyarilar.push(`${gun(y.gecis[0])} ile ${gun(y.gecis[1])} arasındaki ihracatta EUR.1’de “REVISED RULES” ibaresi yoksa eski kural uygulanır; o durumda bu sonucu kullanma.`);
-  if (y.celiski && !(y.celiskiYalniz === 'tekstildisi' && g.tekstil)) s.uyarilar.push(y.celiski);
-  if (y.yasak === 'pem') {
-    if (g.tekstil == null) return bitir('sart', 'Ürünün faslına bağlı', 'Yasak yalnız 50-63. fasıldaki ürünlerde var. İhraç edilen ürünün faslını seç.', 'Fasla bağlı');
-    if (!g.tekstil) return bitir('yok', 'TEV doğmaz', 'Geri ödeme yasağı yalnız 50-63. fasıldaki ürünlerde kaldı; bu ürün o fasıllarda değil. Girdinin menşei sonucu değiştirmez.', '50-63 dışı');
-  }
+  if (y.yasak === 'pem' && !y.fasilsiz && g.tekstil == null) return bitir('sart', 'Ürünün faslına bağlı', 'Yasak yalnız 50-63. fasıldaki ürünlerde var. İhraç edilen ürünün faslını seç.', 'Fasla bağlı');
+  if (y.yasak === 'pem' && !(g.tekstil && !y.fasilsiz)) return y.kapsam === 'urun' ? abTarim(g, s, y, bitir)
+    : bitir('yok', 'TEV doğmaz', y.fasilsiz ? 'Geri ödeme yasağı yalnız 50-63. fasıldaki ürünlerde kaldı; AKÇT ürünleri o fasıllarda değildir. Girdinin menşei sonucu değiştirmez.' : 'Geri ödeme yasağı yalnız 50-63. fasıldaki ürünlerde kaldı; bu ürün o fasıllarda değil. Girdinin menşei sonucu değiştirmez.', '50-63 dışı');
 
   // Bu noktadan sonra yasak uygulanabilir: girdi “menşeli” sayılıyor mu, sayılmıyorsa ödenecek oranı var mı?
   const kendi = abMi(g.varis) ? abMi(g.mense) : g.mense === g.varis || (EFTA.includes(g.varis) && EFTA.includes(g.mense) && kod(g.mense) === kod(g.varis));
   if (y.yasak === 'atr') return atr(g, s, kendi, bitir);
 
   temel(g, s, y, kendi, bitir);
-  return kumulSorulur(y, g.tekstil) ? kumulsuz(g, s, y, bitir) : s;
+  if (kumulSorulur(y, g.tekstil)) kumulsuz(g, s, y, bitir);
+  if (tamKumulSorulur(y, g.tekstil)) tamKumul(g, s, bitir);
+  if (y.kapsam === 'girdi') kapsam(g, s, y, bitir);
+  return s;
+}
+
+/** AB’ye EUR.1 ile 50-63 dışı tarım ürünü: 1/98 kapsamı bilinmeden kesin sonuç yok; Tebliğ metni ile Bakanlık uygulaması ayrı yazılır. */
+function abTarim(g, s, y, bitir) {
+  if (g.kapsam === false) return bitir('belirsiz', 'Belgeyi kontrol et', 'AB’ye tarım ürününde EUR.1 yalnız 1/98 sayılı Karar’daki tavizden yararlanan ürüne düzenlenir. Taviz dışındaki ürün için bu belgenin neden düzenlendiğine bak.', 'Taviz dışı');
+  s.uyarilar.push(y.teblig);
+  const neden = 'PEM’de geri ödeme yasağı yalnız 50-63. fasılda kaldı (PEM m.18/1). Bakanlığın 27.3.2026 tarihli yazısı da 1/98 sayılı Karar’daki tavize giren tarım ürününde TEV tahsil edilmeyeceğini bildiriyor.';
+  if (g.kapsam == null) { s.kosullar.push('Ürün 1/98 sayılı Karar’daki tavizin kapsamındaysa Bakanlık uygulamasına göre TEV doğmaz. Kapsamı belirleyip soruyu cevapla.'); return bitir('sart', 'Ürünün taviz kapsamına bağlı', neden, 'Taviz kapsamındaysa yok'); }
+  return bitir('yok', 'Bakanlık uygulamasına göre TEV doğmaz', neden, 'Bakanlık uygulaması');
 }
 
 function temel(g, s, y, kendi, bitir) {
   if (kendi) return menseli(g, s, bitir, 'Girdi, ürünün gideceği ülkenin kendi menşeli. İkili kümülasyonla menşeli sayılır; yasak yalnız menşeli olmayan girdiyi kapsar.', 'Belgeli ise yok');
-  const kumul = y.yasak === 'genel' ? false : kumulKurulur(g.mense, g.varis, y.yasak);
-  if (kumul) return menseli(g, s, bitir, 'Girdinin ülkesi, Türkiye ve varış ülkesi arasında aynı kural takımı uygulanıyor. Çapraz kümülasyonla girdi menşeli sayılır; yasak yalnız menşeli olmayan girdiyi kapsar.', 'Kümülasyon varsa yok', true);
+  const kumul = y.yasak === 'genel' ? false : kumulKurulur(g.mense, g.varis, y.yasak, g.tarih);
+  if (kumul === true || kumul === 'gecirgen' || kumul === 'eski-matris') s.dayanak.push('pem:m.10', 'matris:Genel');
+  if (kumul === true) return menseli(g, s, bitir, 'Girdinin ülkesi, Türkiye ve varış ülkesi arasında aynı kural takımı uygulanıyor. Çapraz kümülasyonla girdi menşeli sayılır; yasak yalnız menşeli olmayan girdiyi kapsar.', 'Kümülasyon varsa yok', true);
+  if (kumul === 'eski-matris' && g.girdiBelge !== 'yok') { s.kosullar.push('Girdinin menşe belgesi yoksa kümülasyon da kurulmaz, TEV doğar.');
+    return bitir('belirsiz', 'O günkü PEM Matrisi doğrulanmadı', `Girdinin menşeli sayılması üç ülke arasında o gün aynı kuralların uygulanmasına bağlı. Bu sitedeki matris ${gun(MATRIS_TARIHI)} tarihli; daha önceki ihracat için o gün geçerli tabloya bak.`, 'O günkü matrise bağlı'); }
+  if (kumul === 'gecirgen' && g.girdiBelge !== 'yok') { s.dayanak.push('pem:m.58'); s.kosullar.push('Girdi, 2012 kurallarına göre düzenlenmiş menşe belgesiyle ithal edilmiş olmalı (PEM m.58).', 'Girdi 1, 3, 16 (balık) ya da 25-97. fasılda olmalı ve ihracat gününde belge saklama süresi dolmamış olmalı.');
+    return bitir('sart', 'Geçirgenlik şartlarına bağlı', 'Girdinin ülkesi eski (2012), varış ülkesi yeni kuralları uyguluyor. PEM m.58’deki geçirgenlik şartları sağlanırsa girdi menşeli sayılır ve TEV doğmaz; sağlanmazsa girdinin vergisi sorulur.', 'Geçirgenlik varsa yok'); }
   if (y.abKumul && abMi(g.mense)) { s.kosullar.push('AB menşeli girdi, yönetmelikteki şartlar sağlanırsa Şili ile ticarette menşeli sayılabilir (6. maddenin 4-6. fıkraları).'); s.uyarilar.push('AB ile bu kümülasyonun fiilen işlediğini gösteren bir duyuru bulunamadı; idareden doğrula.'); }
-  if (kumul === null) s.kosullar.push('Ukrayna 20.5.2026 tarihli PEM Matrisinde yok: çapraz kümülasyon kurulmuş sayma.');
-  if (y.yasak === 'pem') tamKumul(g, s);
-  if (y.kapsam) s.uyarilar.push('Yasak yalnız anlaşmanın uygulandığı türden girdiler için geçerlidir (aynı maddenin 5. fıkrası).');
+  if (kumul === 'matriste-yok') s.kosullar.push('Ukrayna 20.5.2026 tarihli PEM Matrisinde yok: çapraz kümülasyon kurulmuş sayma.');
   return oran(g, s, tercihliMi(g.mense), bitir, 'Girdi menşeli sayılmıyor ve bu ihracatta geri ödeme yasağı var.');
 }
 /** Ürün başka ülke girdisiyle kümülasyon yapılmadan menşe kazandıysa: PEM 2012 m.17/7, PEM m.18/5. */
 function kumulsuz(g, s, y, bitir) {
-  if (s.durum === 'yok') return s;
+  if (s.durum === 'yok' || g.kumul) return s;
   const eski = y.yasak === 'pem2012', madde = eski ? 'PEM 2012 m.17/7' : 'PEM m.18/5';
   if (g.kumul == null) {
-    s.kosullar.push(`Ürün başka ülke girdisiyle kümülasyon yapılmadan Türk menşei kazandıysa ayrı kural var (${madde}). Belgedeki kümülasyon kaydına bak ve soruyu cevapla.`);
+    s.kosullar.push(`Ürün başka ülke girdisiyle kümülasyon yapılmadan Türk menşei kazandıysa yasak uygulanmaz (${madde}). Belgedeki kümülasyon kaydına bak ve soruyu cevapla.`);
     return s.durum === 'var' ? bitir('sart', 'Kümülasyon yapılıp yapılmadığına bağlı', s.neden, 'Kümülasyona bağlı') : s;
   }
-  if (g.kumul) return s;
-  if (eski && !y.tahsilat) { s.kosullar = []; return bitir('yok', 'TEV doğmaz', `Ürün başka ülke girdisiyle kümülasyon yapılmadan Türk menşei kazandığı için yasak uygulanmaz (${madde}).`, 'Kümülasyonsuz'); }
-  const fark = eski ? `Yönetmelik, kümülasyonsuz menşe kazanan üründe yasağı uygulamıyor (${madde}). Bakanlığın 27.3.2026 tarihli yazısı ise Mısır’a EUR-MED ile ihracatta TEV tahsilatının süreceğini yazıyor, bu istisnayı anmıyor.`
-    : `Yönetmelik, kümülasyonsuz menşe kazanan üründe bu ülkeyle ikili ticarette yasağı uygulamıyor (${madde}). Bakanlığın 27.3.2026 tarihli yazısı ise 50-63. fasılda genel kuralın TEV olduğunu yazıyor, bu istisnayı anmıyor.`;
-  if (s.durum !== 'var') { s.uyarilar.push(fark); return s; }
-  s.kosullar = [];
-  return bitir('celiski', 'Kaynaklar farklı: idareye sor', fark, 'Yönetmelik ile yazı farklı');
+  s.kosullar = ['Ürün, menşe kuralını üçüncü ülke girdisine rağmen Türkiye’deki işlemle karşılamış olmalı.'];
+  s.uyarilar.push(`İstisnanın dayanağı yönetmeliktir; Bakanlığın 27.3.2026 tarihli yazısı bu fıkrayı ayrıca anmaz.`);
+  return bitir('yok', 'TEV doğmaz', `Ürün başka ülke girdisiyle kümülasyon yapılmadan Türk menşei kazandığı için yasak uygulanmaz (${madde}).`, 'Kümülasyonsuz');
+}
+/** Yasak yalnız anlaşmanın uygulandığı türden girdiyi kapsar: Şili ve Maldivler m.17/5, PEM 2012 m.17/6. */
+function kapsam(g, s, y, bitir) {
+  if (s.durum === 'yok' || g.kapsam) return s;
+  const fikra = y.yasak === 'pem2012' ? 'PEM 2012 m.17/6' : 'aynı maddenin 5. fıkrası';
+  if (g.kapsam === false) { s.kosullar = []; return bitir('yok', 'TEV doğmaz', `Yasak yalnız anlaşmanın uygulandığı türden girdiler için geçerli (${fikra}); bu girdi kapsam dışında.`, 'Kapsam dışı girdi'); }
+  s.kosullar.push(`Yasak yalnız anlaşmanın uygulandığı türden girdiler için geçerli (${fikra}). Girdinin GTİP’ini anlaşmanın kapsamıyla karşılaştır ve soruyu cevapla.`);
+  return s.durum === 'var' ? bitir('sart', 'Girdinin anlaşma kapsamına bağlı', s.neden, 'Girdi kapsamdaysa var') : s;
 }
 
 function menseli(g, s, bitir, neden, kisa, capraz = false) {
@@ -107,13 +134,14 @@ function menseli(g, s, bitir, neden, kisa, capraz = false) {
 }
 /** Yükümlülük var; tutar girdinin ihracat tescil tarihindeki oranından çıkar (GK m.194/3, DİR Tebliği m.33/7). */
 function oran(g, s, tercihli, bitir, neden) {
-  if (!tercihli) { if (!s.abOran) s.kosullar.push('Tutar, girdinin ihracat beyannamesi tescil tarihindeki gümrük vergisi oranından hesaplanır (DİR Tebliği m.33/7). Oran %0 ise ödenecek vergi çıkmaz.'); return bitir('var', 'TEV doğar', neden + ' Girdinin ülkesiyle indirim sağlayan bir anlaşma kaydı da yok.', 'Üçüncü ülke girdisi'); }
+  if (!tercihli) { if (!s.abOran) s.kosullar.push('Tutar, girdinin ihracat beyannamesi tescil tarihindeki gümrük vergisi oranından ve varsa toplu konut fonundan hesaplanır (DİR Tebliği m.33/7). İkisi de 0 ise ödenecek tutar 0 çıkar.'); return bitir('var', 'TEV doğar', neden + ' Girdinin ülkesiyle indirim sağlayan bir anlaşma kaydı da yok.', 'Üçüncü ülke girdisi'); }
   s.dayanak.push('kanun:m.194', 'dir:m.33');
-  if (g.girdiBelge !== 'yok') s.uyarilar.push('Oranı %0 olan girdinin sonucu hesap kuralından çıkarıldı; Bakanlığın bunu ülke ülke yazan bir açıklaması bulunamadı.');
-  if (g.girdiBelge === 'sifir') return bitir('yok', 'Ödenecek TEV çıkmaz', 'Girdi menşeli sayılmasa da vergisi, ülkesine uygulanan orandan hesaplanır; tercihli belgesiyle bu oran %0’dır ' + (s.abOran ? '(3350 sayılı Karar m.9/5).' : '(GK m.194/3, DİR Tebliği m.33/7).'), 'Belgeli ve %0');
+  if (g.girdiBelge !== 'yok') s.uyarilar.push('Tutarın 0 çıkması yükümlülüğün doğmadığı anlamına gelmez. Sonuç hesap kuralından çıkarıldı; Bakanlığın bunu ülke ülke yazan bir açıklaması bulunamadı.');
+  if (g.girdiBelge === 'sifir') { s.kosullar.push('Oranın ve toplu konut fonunun 0 olduğunu girdinin ithalat gününe göre değil, ihracat beyannamesinin tescil gününe göre doğrula. Önceden ihracatta da o ihracatın tescil günü esas alınır (DİR Tebliği m.33/7).');
+    return bitir('sifir', 'Yükümlülük var, ödenecek tutar 0', neden + ' Vergi, girdinin ülkesine o gün uygulanan orandan hesaplanır; tercihli belgeyle bu oran %0 ve fon yoksa ödenecek tutar çıkmaz ' + (s.abOran ? '(DİR Tebliği m.33/7, 3350 sayılı Karar m.9/5).' : '(GK m.194/3, DİR Tebliği m.33/7).'), 'Belgeli ve %0'); }
   if (g.girdiBelge) return bitir('var', 'TEV doğar', neden + (g.girdiBelge === 'yok' ? ' Tercihli belge olmadığı için indirimli oran da kullanılamaz.' : ' Vergi, tercihli orandan hesaplanır.'), g.girdiBelge === 'yok' ? 'Belgesiz girdi' : 'Oranı %0’dan yüksek');
-  s.kosullar.push('Girdi tercihli belgeyle geldiyse ve tarifedeki oranı %0 ise ödenecek vergi çıkmaz.', 'Belgesi yoksa ya da oranı %0’dan yüksekse TEV doğar.');
-  return bitir('sart', 'Girdinin belgesine ve oranına bağlı', neden + ' Yine de girdinin ülkesiyle bir anlaşma ya da tek taraflı indirim var.', 'Belgeli ve %0 ise yok');
+  s.kosullar.push('Girdi tercihli belgeyle geldiyse ve ihracat gününde oranı ile toplu konut fonu 0 ise yükümlülük vardır ama ödenecek tutar 0 çıkar.', 'Belgesi yoksa ya da oranı %0’dan yüksekse TEV doğar.');
+  return bitir('sart', 'Girdinin belgesine ve oranına bağlı', neden + ' Yine de girdinin ülkesiyle bir anlaşma ya da tek taraflı indirim var.', 'Belgeli ve %0 ise tutar 0');
 }
 function atr(g, s, kendi, bitir) {
   s.uyarilar.push('İşlenmiş tarım ürününde tarım girdisi için ayrı kural var (DİR Tebliği m.33/2). Harp araç ve gereçlerinde TEV aranmaz (m.33/9).');
@@ -123,15 +151,20 @@ function atr(g, s, kendi, bitir) {
     return bitir('sart', 'Girdinin belgesine bağlı', 'AB menşeli girdi üçüncü ülke girdisi değildir. Menşei ya da serbest dolaşımda olduğu gösterilemiyorsa vergisi sorulur.', 'A.TR’li ise yok');
   }
   s.abOran = true;
-  s.kosullar.push('TEV’in oranı, Türkiye’nin bu ülke ve eşyaya uyguladığı oran ile AB’nin en düşük oranından düşük olanıdır (3350 sayılı Karar m.9/5). İkisinden biri %0 ise ödenecek vergi çıkmaz.', 'İlave gümrük vergisi hesaba katılmaz (3351 sayılı Karar m.4).');
+  s.kosullar.push('TEV’in oranı, Türkiye’nin bu ülke ve eşyaya uyguladığı oran ile AB’nin en düşük oranından düşük olanıdır (3350 sayılı Karar m.9/5). İkisinden biri %0 ise ve fon yoksa ödenecek tutar 0 çıkar.', 'İlave gümrük vergisi hesaba katılmaz (3351 sayılı Karar m.4).');
   return oran(g, s, tercihliMi(g.mense), bitir, 'A.TR serbest dolaşımı gösterir; AB dışındaki ülke menşeli girdinin vergisi ihracatta ödenir.');
 }
-function tamKumul(g, s) {
-  s.istisnalar.push(EFTA.includes(g.varis)
+/** Tam kümülasyon: yasak uygulanmaz (PEM m.10/4-6, m.18/4). Bilinmiyorsa istisna yazılır, sonuç genel kuraldır. */
+function tamKumul(g, s, bitir) {
+  if (s.durum === 'yok' || g.tamKumul === false) return s;
+  const metin = EFTA.includes(g.varis)
     ? 'Girdi bir PEM ülkesinde de işlem gördüyse, Türkiye’ye tedarikçi beyanıyla geldiyse ve ürün bu iki işlemin toplamıyla menşe kazandıysa EFTA’ya ihracatta TEV doğmaz.'
     : TEK_ULKE.includes(g.varis) ? `Girdi ${g.varis} içinde ya da ${TEK_ULKE.filter(u => u !== g.varis).join(', ')} ülkelerinde işlem gördüyse, tedarikçi beyanıyla geldiyse ve ürün o beyanı veren ülkeye gidiyorsa TEV doğmaz.`
-      : 'Girdi varış ülkesinde ön işlem gördüyse, oradan tedarikçi beyanıyla geldiyse ve ürün iki ülkedeki işlemin toplamıyla menşe kazandıysa TEV doğmaz.');
+      : 'Girdi varış ülkesinde ön işlem gördüyse, oradan tedarikçi beyanıyla geldiyse ve ürün iki ülkedeki işlemin toplamıyla menşe kazandıysa TEV doğmaz.';
   s.dayanak.push('pem:m.10', 'pem:m.21');
+  if (!g.tamKumul) { s.istisnalar.push(metin); if (s.durum === 'var') s.baslik = 'Genel kurala göre TEV doğar'; return s; }
+  s.kosullar = ['Dosyada tedarikçi beyanı bulunmalı ve son işlem Türkiye’de yetersiz işlemin ötesinde olmalı (PEM m.10/6).'];
+  return bitir('yok', 'TEV doğmaz', 'Ürün tam kümülasyonla menşe kazandıysa yasak uygulanmaz (PEM m.10/4 ve m.18/4). ' + metin, 'Tam kümülasyon');
 }
 
 // ---------- Tablolar ----------
