@@ -80,7 +80,7 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   await expect(page).toHaveURL(/\/akademi\/$/);
   await expect(page.locator('.gecis')).toHaveCount(0);
   const dunya = await oku();
-  expect(dunya.sure).toBeGreaterThan(3000); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(300); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
+  expect(dunya.sure).toBeGreaterThan(5500); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(300); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
   await page.waitForLoadState('networkidle');
   await olc();
   await page.evaluate(() => document.querySelector('a[href="../kart/"]').click());

@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Bölüm geçişinde dönerek gelen dünya ve altın tozlu yollar
+
+- Geçişte dünya yeniden dönerek geliyor, dönerken altın Türkiye beliriyor. Uçaklar önceki sürümün yarısı kadar; geçtikleri yolda altın tozu parlayıp dağılıyor.
+- Kamera tek, yavaşlayan bir hareketle Türkiye'ye geliyor; yeni sayfa Türkiye'nin üstünden yumuşakça açılıyor. Sahne yaklaşık yedi saniye, dokununca hemen geçilir.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Bölüm geçişinde altın Türkiye, giden ve gelen uçaklar
 
 - Geçiş artık dünyaya uzaktan değil, altın renkli Türkiye'ye yaklaşarak bakıyor. Uçaklar Türkiye'den kalkıyor ve Türkiye'ye iniyor; hepsi telefonda bütünüyle seçiliyor.

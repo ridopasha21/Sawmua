@@ -89,10 +89,11 @@ test('her sayfa geçişe izni sayfanın başında verir (yoksa tarayıcı yeni s
 });
 
 const sure = ad => Number(readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(new RegExp(`SURE = \\{.*?${ad}: (\\d+)`))[1]) / 1000;
-test('bölüm geçişinde Türkiye’den çıkan ve Türkiye’ye gelen uçak var, hepsi geçiş içinde görünür', async () => {
-  const { UCUS, LIMAN } = await import('../modules/gecis-dunya.js'), s = sure('dunya');
-  assert.ok(UCUS.filter(u => u[2] > 0).length >= 2, 'giden'); assert.ok(UCUS.filter(u => u[2] < 0).length >= 2, 'gelen');
-  for (const [liman, ilk, hiz] of UCUS) { const son = ilk + hiz * s; assert.ok(LIMAN[liman] && son > 0 && son < .5 && ilk < .5, `${liman}: ${ilk} ${son}`); if (hiz < 0) assert.ok(son < .06, liman + ' Türkiye’ye iner'); }
+test('bölüm geçişinde uçaklar Türkiye’den kalkar, Türkiye’ye iner ve sayfa değişmeden yolunu bitirir', async () => {
+  const { UCUS, LIMAN, SON } = await import('../modules/gecis-dunya.js'), { TEKRAR_BAS } = await import('../modules/gecis.js');
+  assert.equal(sure('dunya'), SON); assert.ok(TEKRAR_BAS >= 0 && TEKRAR_BAS < SON - 3);
+  assert.ok(UCUS.filter(([, a, b]) => b > a).length >= 2, 'giden'); assert.ok(UCUS.filter(([, a, b]) => b < a).length >= 2, 'gelen');
+  for (const [liman, a, b, kalkis, varis] of UCUS) assert.ok(LIMAN[liman] && Math.min(a, b) <= .05 && Math.max(a, b) <= 1 && kalkis > 0 && varis - kalkis > 2.5 && varis <= SON, String(liman));
 });
 
 test('röntgen geçişinde kapı çekicinin önünden arkasına bütünüyle geçer; yük konteynerin içinde', async () => {
