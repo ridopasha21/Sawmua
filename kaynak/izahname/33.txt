@@ -1,0 +1,307 @@
+@758
+# genel
+33.01 pozisyonundaki **uçucu yağlar** ve **ekstraksiyonla edilmiş yağ reçinelerinin** hepsi bitkisel maddelerden elde edilir. Uygulanan extraksiyon metodu, elde edilen ürünün türünü belirler. Örneğin, buhar distilasyonu veya organik çözücü işlemi uygulanmasına bağlı olarak, bazı bitkiler (örn; tarçın) uçucu yağ veya ekstraksiyonla elde edilmiş yağ reçinesi verebilir.
+33.03 ila 33.07 Pozisyonlarına, karıştırılmış olsun olmasın (uçucu yağların sulu çözeltileri ve sulu damıtıklar hariç) bu pozisyonlardaki eşya olarak kullanılmaya uygun ve bu tür kullanım için perakende satılmak üzere ambalajlanmış olan ürünler dahildir (bu Faslın 3 nolu Notuna bakınız).
+33.03 ila 33.07 Pozisyonlarında yer alan ürünler, ilave eczacılık maddeleri veya dezenfektan maddeleri içersin içermesinler veya ilave tedavi edici ya da koruyucu özellikleri olsalar bile, bu pozisyonda yer alırlar (30. Faslın 1(e) no.lu Notuna bakınız). Ancak, müstahzar oda deodorantları, tali bir özellikten daha fazla olacak şekilde dezenfektan özelliklerine sahip olsalar bile 33.07 pozisyonunda sınıflandırılır.
+@759
+Yukarıda tanımlananlara ilave olarak başka kullanımlar için uygun olan **müstahzarlar** (vernikler gibi) ve **karışım halinde olmayan ürünler** (örneğin, parfümlenmemiş talk pudrası, çamaşırcı toprağı (kil), aseton, şap), **sadece** aşağıdaki şartlara haiz iseler bu pozisyonlarda sınıflandırılırlar:
+(a) Tüketiciye satılacak şekilde ambalajlanmış ve parfümeri, kozmetik veya tuvalet müstahzarları veya oda deodorantları olarak kullanılacağı etiket, broşür (yafta) veya diğer göstergeler ile belirtilmiş olanlar; veya
+(b) Bu tür kullanım için açıkça belirlenmiş şekillerde olanlar (örn; cilayı tatbik etmek için gerekli olan fırçasıyla beraber küçük şişelere konulmuş tırnak cilası).
+Aşağıda yazılı olanlar bu Fasıla **dahil değildir:**
+(a) Vazelin (**27.12 pozisyonu**) (perakende olarak satışa sunulmuş ve cilt bakımı için uygun hale getirilmiş olanlar hariç).
+(b) Parfümeri, kozmetik veya tuvalet müstahzarları olarak tali kullanımlara sahip, tıbbi müstahzarlar **(30.03** veya **30.04 pozisyonları).**
+(c) Tıpta veya veterinerlikte, cerrahi operasyonlar veya fiziksel muayeneler için bedenin bölümlerini yağlayıcı olarak veya beden ve tıbbi aletler arasında birleştirme vasıtası olarak kullanılmak üzere tasarlanan jel müstahzarları ( **30.06 pozisyonu).**
+(d) Sabun veya deterjan emdirilmiş, kaplanmış veya sıvanmış kağıt, vatka, keçe ve dokunmamış mensucat (**34.01 pozisyonu**).
+@760
+# 3301
+(A) **Uçucu yağlar, (konkret veya sıvı halde olanlar dahil); rezinoitler, ekstre edilmiş yağ reçineleri.**
+>**Uçucu yağlar,** parfümeride, gıda ve diğer sanayiilerde ham madde olarak kullanılan bitkisel menşeli maddelerdir. Bunlar genellikle kompleks yapıda olurlar ve değişik oranlarda alkoller, aldehitler, ketonlar, fenollar, esterler, eterler ve terpenler içerirler. İçerdikleri terpenlerinin alınmasıyla kokuları değişikliğe uğratılmış olsun olmasın uçucu yağlar bu pozisyonda yer alırlar. Bu-yağların çoğunluğu uçucudur ve kağıt üzerinde geçici bir leke birakırlar.
+>Bunlar, aşağıda belirtilen muhtelif yöntemlerle elde edilirler:
+>(1) Sıkma (limon kabuğundan limon yağı çıkartmak gibi).
+>(2) Buhar distilasyonu.
+>(3) Taze haldeki bitkisel ürünlerden organik çözücüler (örn; petrol eteri, benzen, aseton, toluen) vasıtasıyla yapılan çıkarma (ekstraksiyon) yöntemi ya da süper-kritik akışkanlar (basınç altındaki karbondioksit gibi)yöntemi,
+>(4) Emdirme (enfleurage) veya batırma (maceration) yöntemiyle **elde** edilen konsantrelerden çıkarma (ekstraksyon) işlemi (aşağıda belirtilen (B) kısmına bakınız).
+>Bu pozisyon, ayrıca, yukarıda (3) numaralı alt paragrafta belirtilen işlemlerle elde edilen katılaşmış (**konkret**) haldeki uçucu yağları da kapsar. Konkretler, içerdikleri bitkisel mumların miktarına göre katı veya yarı katı olabilirler. Bunların içindeki mumlu maddelerin çıkarılması suretiyle **halis uçucu yağlar** elde edilmekte ve bunlar da bu pozisyonda yer almaktadır.
+>**Rezinoidler,** esas itibariyle, parfüm, kozmetik, sabun veya surfaktan (bir sıvının yüzey gerilmesini azaltan madde) sanayiinde sabitleştirici olarak kullanılan ürünlerdir. Bunlar esas olarak uçucu olmayan maddelerden teşekkül etmiş olup, organik çözücüler veya süper kritik akışkanlar vasıtasıyla elde edilirler. Bu ürünler şunlardır;
+>(i) Kurutulmuş hücresel olmayan tabii bitkisel reçineli maddeler (örn; tabii oleoreçineler veya oleosakız-reçineler);
+>(ii) Kurutulmuş tabii hayvansal reçineli maddeler (örn; kunduz hayası (cestoreun), civet veya mask);
+>**Ekstraksiyonla elde edilmiş yağ reçineleri,** Organik çözücüler vasıtasıyla veya süper kritik akışkanlar vasıtasıyla tabii hücresel ham bitkisel maddelerden(çoğunlukla baharatlar ve aromatik bitkiler) elde edilir, ve ticarette "müstahzar yağ reçineleri" veya “çeşni verici yağ reçineleri” olarak bilinirler. Bu hülasalar, baharatın veya aromatik bitkinin koku veya tat özelliklerini belirleyen, uçucu koku özelliği(örn. uçucu yağlar) ve uçucu olmayan tat özelliği(reçineler, organik yağ, keskin koku verici maddeler) ihtiva ederler. Ekstraksiyonla elde edilmiş edilmiş yağ reçinelerinin uçucu yağ muhtevası, baharata veya aromatik bitkiye bağlı olarak önemli derecede değişir. Bu ürünler daha çok gıda sanayiinde aroma verici maddeler olarak kullanılmaktadır.
+@761
+>Aşağıda yazılı olanlar bu pozisyon **haricindedir:**
+>(a) Tabii yağ reçineleri (**13.01 pozisyonu**).
+>(b) Tarifenin başka yerinde belirtilmeyen veya yer almayan, diğer bitkisel maddelere göre daha yüksek oranda uçucu maddeler içeren (koku veren maddeler hariç) bitki hülasaları (örn. Su ile çıkartılmış yağ reçineleri) (**13.02 pozisyonu**)
+>(c) Bitkisel ve hayvansal menşeli boyayıcı maddeler (**32.03 pozisyonu**).
+>Uçucu yağlarda, rezinoitlerde ve yağ reçinelerinde bazen çıkartılmaları sırasında kullanılan çözücünün (etil alkol gibi) az bir miktarı kalabilir; fakat bu durum bunların bu pozisyon dışında kalmasını gerektirmez.
+>Bünyesindeki temel maddelerin bir kısmının (bölümünün) bertaraf edilmesiyle veya eklenmesiyle basit olarak standarize edilen uçucu yağlar, ekstraksiyonla elde edilmiş yağ reçineleri ve rezinoitlerin bu pozisyonda sınıflandırabilmesi için **gereken şart,** standardize edilmiş olan ürünün bileşiminin, bunun tabii durumundaki normal yapı sınırları içerisinde kalmasıdır. Bununla beraber, fraksiyonlarına ayrılan veya başka şekilde tadil edilen (terpenik hidrokarbonların alınması hariç), böylece ortaya çıkan ürünün bileşiminin, orjinal ürünün bileşiminden önemli derecede farklı olduğu uçucu yağ, ekstraksiyonla elde edilmiş yağ reçineleri ve rezinoitler bu pozisyon **kapsamına girmez** (genellikle **33.02 pozisyonu).** Ayrıca bitkisel yağ, dekstroz ve nişasta gibi taşıyıcı maddeler veya seyreltici maddeler eklenen ürünler de bu pozisyon dışında kalır. (genellikle **33.02 pozisyonu)**
+>Başlıca uçucu yağlar, rezinoitler ve ekstraksiyonla elde edilmiş yağ reçineleri, bu Fasılın Açıklama Notları ekinde liste halinde verilmiştir.
+(B) **Uçucu yağların katı yağlarda, sabit yağlarda, mumlarda veya benzerlerindeki konsantreleri.**
+>Uçucu yağ konsantreleri, çiçeklerden ve diğer bitkisel maddelerden katı yağlarla, sabit yağlarla, vazelin, parafin mumu, vb. ile çıkartılması suretiyle elde edilir. Çıkarma işlemi soğuk olarak veya ısı uygulanarak tatbik edilir (emdirme "enfleurage", batırma "maceration" veya sindirme “digestion" işlemleri). Bu nedenle, bunlar, katı yağdaki, sıvı yağdaki, vb. uçucu yağ konsantreleri şeklini alırlar. Katı yağlardaki konsantreler ticari hayatta "çiçek pomatları" olarak bilinmektedir. Yine "pomat" olarak bilinen saç için kullanılan müstahzarlar bu pozisyon **haricinde kalır. (33.05 pozisyonu).**
+(C) **Terpenli yan ürünler.**
+>Bu pozisyon, uçucu yağlardan fraksiyonlu distilasyon veya başka yöntemlerle ayrıştırılan terpenli yan ürünlere uygulanmaktadır. Bu yan ürünler daha çok, bazı tuvalet sabunlarının kokulandırılmasında veya bazı gıda maddelerine aroma verilmesinde kullanılır.
+(D) **Uçucu yağların damıtılmış suları ve sulu çözeltileri.**
+>Damıtılmış sular, uçucu yağların bitkilerden buharla damıtılması işlemi ile çıkartılması sırasında ortaya çıkan damıtım ürününün sulu kısmı olarak **elde** edilir. Uçucu yağların aktarma suretiyle (dekantasyon) ayrılmasını müteakip, sulu damıtıklar içinde az bir miktarda uçucu yağ kalmış bulunması nedeniyle hoş kokularını muhafaza ederler. Alkol içinde muhafaza edilen bitkisel ürünlerin damıtılmasından elde edilen bazı damıtıklar, az miktarlarda alkol içerebilirler; diğerleri ise muhafazalarını sağlayacak  gereklilikte alkol içerirebilirler (güvercin ağacı damıtığı gibi).
+@762
+>Uçucu yağların sudaki çözeltileri de bu pozisyonda yer alır.
+>Başka madde katılmaksızın, birbirleriyle olan karışımları veya çoğu kez olduğu gibi, parfüm veya ilaç haline getirilmiş olduğunda da bu ürünler bu pozisyonda yer alırlar.
+>En çok bilinen damıtılmış sular veya çözeltiler, portakal çiçeği, gül, melisa, nane, rezene, taflan (karayemiş), ıhlamur çiçek salkımı, güvercin ağacı vb. gibi bitkilerden elde edilenlerdir.
+>Yukarıda söz konusu edilen istisnalara ek olarak aşağıdakiler de bu pozisyona **dahil değildir:**
+>(a) Vanilya yağ reçinesi (bazen yanlışlıkla vanilya hülasası ya da vanilya rezinoiti olarak bilinir) (**13.02 pozisyonu**)
+>(b) Uçucu yağlardan (izole edilmiş terpenler gibi) veya rezinoitlerden (tabii izoleler) izole edilen, kimyaca belirli bir yapıda olan bileşikler veya sentetik olarak hazırlanmış bileşikler (**Fasıl 29**).
+>(c) Uçucu yağların karışımları, rezinoitlerin karışımları, ekstraksiyonla elde edilmiş yağ reçineleri karışımları, uçucu yağların rezinoitlerle veya ekstraksiyonla elde edilmiş yağ reçineleri ile olan karışımları veya bunların herhangi bir kombinasyonu ve esasını uçucu yağlar, rezinoitler veya ekstraksiyonla elde edilmiş yağ reçineleri oluşturan karışımlar **(33.02 pozisyonu** Açıklama Notuna bakınız).
+>(d) Çam ağacı esansı, odun veya sülfat terepentini veya iğne yapraklı ağaçların damıtılmasından veya başka şekilde işlenmesinden elde edilen diğer terpenik yağlar (**38.05 pozisyonu**).
+## Altpozisyon Açıklama Notu.
+## 3301.12 altpozisyonu
+Bu altpozisyon anlamında “portakal” terimi, tanjerin ve satsuma türleri de dahil mandalinaları, ayrıca klementinleri, vilkinksleri veya benzeri turunçgil melezlerini içermez.
+@763
+# 3302
+Bu pozisyon, parfümeride, yiyecek ve içecek sanayiinde (örn; şekercilik ürünlerinde, gıda veya içecek aromalandırma) veya diğer sanayiilerde (sabun yapımı gibi) hammadde olarak kullanılan türde **olmak şartıyla,** aşağıdaki karışımları kapsar:
+(1) Uçucu yağların karışımları.
+(2) Rezinoitlerin karışımları.
+(3) Ekstraksiyonla elde edilmiş yağ reçineleri karışımları.
+(4) Sentetik aromatik maddelerin karışımları.
+(5) İki veya daha fazla kokulu madde içeren karışımlar (uçucu yağlar, rezinoitler, ekstraksiyonla elde edilmiş yağ reçineleri veya sentetik aromatik maddeler).
+(6) **Bir** veya daha fazla kokulu maddeye (uçucu yağlar, rezinoitler, ekstraksiyonla elde edilmiş yağ reçineleri veya sentetik aromatik maddeler), bitkisel yağ, dekstroz, nişasta gibi taşıyıcı veya seyrelticinin ilave edilmesi ile oluşan karışımlar.
+(7) Karışımın esasını teşkil etmek **şartıyla,** şeyreltici veya taşıyıcıyla birleşmiş olsun olmasın, alkol içersin içermesin, diğer Fasıllarda (Örn. Baharatlar) yer alan maddelerin bir veya daha fazla kokulu madde (uçucu yağlar, reçineler, ekstraksiyonla elde edilmiş yağ reçineleri veya sentetik aromatik maddeler) ile karışımları.
+Bir uçucu yağdaki, rezinoitlerin veya ekstraksiyonla elde edilmiş yağ reçinelerinin bir veya daha fazla unsurunun çıkartılması ile elde edilen, böylece, orjinal ürünün yapısından önemli şekilde farklı olarak ortaya çıkan ürünler, bu pozisyonda yer alan karışımlardandır. Bu tür ürünlere örnek olarak şunlar verilebilir: menton yağı(nane yağının dondurularak müteakiben mentolun büyük bir kısmının giderilmesi için borik asitle işleme tabi tutulması suretiyle elde edilen, diğerleri meyanında, %63 menton ve %16 mentol içeren), beyaz kafur yağı (kafur yağının dondurulması ve kafur ve safrolun giderilmesi için damıtılma işlemine tabi tutularak elde edilen ve %30 ila %40 cineole ek olarak dipenten, pinen, kamfen, vb. içeren) ve jereniol (citronella yağının fraksiyonel damıtılmasıyla elde edilen ve %50 ila %77 jeraniol ile beraber değişen miktarlarda citronellol ve nerol içeren).
+Bu pozisyon, özellikle, alkol ilave edilinceye kadar kullanıma hazır halde olmayan, uçucu yağlar ve sabitleştiricilerin karışımından oluşan parfüm esaslarını kapsar. Bu pozisyon, ayrıca, parfümeri, gıda, içecek veya diğer sanayiilerde ham madde olarak kullanılacak türde olmaları **şartıyla** bir ve daha fazla kokulu maddenin alkol içindeki (etil alkol, izopropil alkol gibi) solüsyonlarını da kapsar.
+Bu pozisyon, içeceklerin imalinde kullanılan türden kokulu madde esaslı diğer müstahzarları da içine alır. Bu karışımlar alkollü veya alkolsüz olabilir ve alkollü veya alkolsüz içecek üretiminde kullanılabilir. Bu müstahzarların, içeceklere, birincil olarak koku ve ikincil olarak da tat vermek amacıyla kullanılan ve bu Faslın 2 nolu notunda tanımlanan bir veya daha fazla kokulu madde esaslı olması gerekmektedir. Bu müstahzarlar, genellikle, özel bir içeceği karakterize eden kokulu maddeyi çok küçük oranlarda içerir. Ayrıca, kokulu maddenin esas karakterini muhafaza etmek şartıyla meyve suyu, boya maddesi, asidik tat vericiler yada tatlandırıcılar içerebilir. Sunuldukları durumda, bu müstahzarlar, içecek olarak tüketilmek üzere hazırlanmamışlardır ve bundan dolayı 22. Fasıldaki içeceklerden ayırt edilebilirler.
+@764
+Bu Fasılın 2 no.lu Notunda belirtilen kokulu maddeler hariç, içecek imalinde kullanılan türdeki alkollü veya alkolsüz bileşik müstahzarlar bu pozisyon **haricindedir** (Bu tipteki müstahzarlar tarifede daha özel bir şekilde belirtilmemeleri koşuluyla **21.06 pozisyonunda** sınıflandırılır).
+# 3303
+Bu pozisyon, esas olarak insan vücuduna hoş koku vermek üzere tertiplenmiş sıvı, krem veya katı (çubuk dahil) haldeki parfümleri ve tuvalet sularını kapsar.
+**Parfümler ve güzel kokular,** genellikle yüksek konsantrasyonlu alkol içinde çözünmüş haldeki uçucu yağları ve çiçek konkretleri, hakiki veya sentetik koku maddelerin karışımlarından oluşmaktadır. Genellikle hafifçe koku verilmiş adjuvanlar, bir fiksatör veya stabilazatör ile birlikte bulunurlar.
+**Tuvalet suları,** örneğin lavanta suyu, kolonya (33.01 pozisyonundaki damıtılmış sularla ve uçucu yağların solüsyonları ile karıştırılmamalıdır). Bunlar, yukarıda tarif edilen parfümlere nazaran daha az konsantre edilmiş alkol içinde ve daha az oranda uçucu yağ oranı vb. içerirler.
+Aşağıda yazılı olanlar bu pozisyona **dahil değildir:**
+(1) Tuvalet sirkeleri (**33.04 pozisyonu**).
+(2) Traş sonrası losyonları ve vücut deodorantları (**33.07 pozisyonu**).
+@765
+# 3304
+(A) **GÜZELLİK VEYA MAKYAJ MÜSTAHZARLARI VE CİLT BAKIMI**
+## İÇİN MÜSTAHZARLAR (İLAÇLAR HARİÇ) (GÜNEŞ KREMLERİ VEYA GÜNEŞLENME MÜSTAHZARLARI DAHİL)
+Bu kısım aşağıdakileri kapsar:
+(1) Dudak rujları ve diğer dudak makyajı müstahzarları.
+(2) Göz farı, maskara, kaş kalemleri ve diğer göz makyaj müstahzarları.
+(3) Diğer güzellik veya makyaj müstahzarları ve cilt bakımı için müstahzarlar (ilaçlar hariç), örneğin; yüz pudraları (sıkıştırılmış olsun olmasın), bebek pudraları (karıştırılmamış, parfümlenmemiş, perakende satışa sunulmuş talk pudrası dahil), diğer pudralar ve sahne makyajı boyaları; güzellik kremleri, soğuklar için kremler, makyaj kremleri, temizleme kremleri, cilt besleyiciler (arı sütü içerenler dahil) ve cilt tonikleri veya vücut losyonları, cilt bakımı için perakende satışa sunulmak üzere ambalajlanmış vazelin; cilt tahrişine (irritasyon) karşı koruyucu kremler; kırışıklıkları gidermek -ve--dudakları dolgunlaştırmak için deri altına enjekte edilebilen jeller (hyaluronic asit ihtiva edenler dahil); esas olarak cildi temizlemek üzere tertiplenmiş ve sivilceyi tedavi edici ve koruyucu etkisi olan aktif maddeleri yeterli derecede yüksek miktarda içermeyen, sivilceye karşı müstahzarlar **(34.01 pozisyonundaki** sabunlar **hariç);** sirkelerin veya asetik asit ile parfümlü alkolün karışımı olan tuvalet sirkeleri.
+>Güneş kremleri veya güneşlenme müstahzarları da bu pozisyona dahildir.
+## (B) MANİKÜR VEYA PEDİKÜR MÜSTAHZARLARI
+Bu kısım, tırnak cilaları, tırnak boyaları, oje ve tırnak cilası gidericiler, tırnak çevresindeki ölü derileri gidericiler ve diğer manikür veya pedikür müstahzarlarını kapsamaktadır.
+Bu pozisyon aşağıda yazılı olanları **kapsamaz:**
+(a) Bazı cilt rahatsızlıklarını tedavi için kullanılan tıbbi müstahzarlar, (örn; ekzemayı tedavi edici kremler gibi (**30.03 veya 30.04 pozisyonu**).
+(b) Ayak deodorantları ve insan veya hayvan tırnaklarını tedaviye mahsus müstahzarlar (**33.07 pozisyonu**).
+(c) Yapay tırnaklar (plastikten ise **39.26 pozisyonu;** diğer maddelerden ise mamul olduğu maddeye göre sınıflandırma).
+# 3305
+Bu pozisyon aşağıdakileri kapsar:
+@766
+(1) Sabun veya diğer organik yüzey aktif maddeleri (34. Faslın 1 (c) nolu Notuna bakınız.) içeren şampuanlar ve diğer şampuanlar. Tüm bu şampuanlar, tedavi edici ve koruyucu özellikleri olsa bile tali olarak eczacılık ve dezenfektan unsurlar içerebilir (30 uncu Faslın (e) Nolu Notu)
+(2) **Perma veya defrize (düzleştirici) müstahzarlar.**
+(3) **"Hair lacquer" denilen saç spreyleri.**
+(4) **Diğer saç müstahzarları** (saç biryantinleri gibi); saç yağları, kremler ("pomatlar") ve saç düzenleyiciler; saç boyaları ve ağartıcıları; yıkama kremleri.
+Saç için uygulanmayıp vücut üzerindeki tüylere uygulanan müstahzarlar bu pozisyon **haricindedir (33.07 pozisyonu).**
+# 3306
+Bu pozisyon, aşağıda belirtilen, ağız veya diş sağlığına mahsus müstahzarları kapsar:
+(I) Her tipte **diş temizleyiciler.**
+>(1) Diş macunları ve diş için diğer müstahzarlar. Bunlar, dişlerin erişilebilen yüzeylerini temizleme veya parlatma amacıyla veya diğer amaçlarla (örneğin; diş çürümesine karşı koruyucu olarak) diş fırçası ile birlikte kullanılan maddeler veya müstahzarlardır.
+>>Aşındırıcı özellikteki maddeleri içersin içermesin, diş hekimleri tarafından kullanılsın kullanılmasın bütün diş macunları ve diş için diğer müstahzarlar bu pozisyondadır.
+>(2) Diş temizleyiciler. Örneğin; dişleri temizleme veya parlatmaya mahsus müstahzarlar (aşındırıcı özellikteki maddeleri içersin, içermesin).
+(II) Ağız suları ve ağız parfümleri.
+(III) Takma dişleri ağızda sabit tutmaya mahsus patlar, tozlar ve tabletler.
+Bireysel kullanıma mahsus ambalajlarda perakende satılacak hale getirilmiş diş aralarını temizlemekte kullanılan diş iplikleri de bu pozisyondadır.
+@767
+# 3307
+Bu pozisyon aşağıdakileri kapsar:
+(i) **Traş öncesinde, traş sırasında veya traştan sonra kullanılan müstahzarlar,** örneğin, sabunlar veya diğer organik yüzey aktif maddeler içeren traş kremleri veya köpükleri (34. Faslın 1 (c) no.lu Notuna bakınız); "traş sonrası" (after-shave) losyonları, şap blokları ve kan durdurucu kalemler.
+>Blok halindeki traş sabunları bu pozisyon **haricindedir (34.01 pozisyonu).**
+(ii) **Vücut deodorantları ve terlemeyi önleyiciler.**
+(iii) - Banyo müstahzarları, örneğin; **parfümlü banyo tuzları ve banyo köpükleri müstahzarları** (sabun veya diğer organik yüzey aktif maddeleri içersin içermesin) (34. Faslın 1 (c) no.lu Notuna bakınız),
+Aktif bileşenleri tamamen veya kısmen sentetik organik yüzey aktif maddelerden (herhangi bir oranda sabun içerebilir) oluşan, sıvı veya krem halinde ve perakende satışa sunulacak hale getirilmiş cildi yıkamak için kullanılan müstahzarlar **34.01 pozisyonunda** sınıflandırılırlar. Bu tür müstahzarların perakende satışa sunulacak hale getirilmemiş olanları **34.02 pozisyonunda** sınıflandırılırlar.
+(iv) Kapalı yerlerin güzel kokmasında veya kokusunun giderilmesinde kullanılan müstahzarlar (dini törenlerde kullanılan hoş kokulu müstahzarlar dahil).
+@768
+>(1) **Kapalı yerlerin güzel kokmasında kullanılan müstahzarlar ve dini törenlerde kullanılan hoş kokulu müstahzarlar.** Bunlar, çoğunlukla buharlaşarak veya yanarak kullanılırlar, (örn; "Agarbatti") ve sıvı, toz, koni, emdirilmiş kağıtlar, vb. şekline konulmuş olabilirler. Bu müstahzarlardan bazıları koku giderici olarak kullanılabilirler.
+>>Parfümlü mumlar bu pozisyon haricindedir (**34.06 pozisyonu**).
+>(2) **Kapalı yerlerin kokusunun giderilmesinde kullanılan hazırlanmış müstahzarlar (parfümlendirilmiş veya dezenfektan özelliğe sahip olsun olmasın).**
+>>**Kapalı yerlerin kokusunun giderilmesinde kullanılan hazırlanmış müstahzarlar,** giderilecek olan koku üzerinde kimyasal olarak etki **eden** maddelerden (loril metakrilat gibi) veya kokuları fiziksel olarak absorbe eden maddelerden (örn; Van der Wall bağları) oluşmaktadır. Bunlar perakende satış için aerosol kutulara konur.
+>>Aktif hale getirilmiş karbon gibi buzdolaplarında, arabalarda, vb. koku giderici olarak bulundurulmak üzere perakende satışa sunulan ürünler de bu pozisyonda sınıflandırılır.
+(v) **Diğer ürünler,** örneğin:
+>(1) **Tüy dökücüler.**
+>(2) Çamaşır dolaplarını vb.ni kokulandırmak için kullanılan aromatik bitki parçalarını içeren **kokulu torbacıklar.**
+>(3) **Kokulandırılmış kağıtlar ile kozmetikler emdirilmiş veya kaplanmış kağıtlar.**
+>(4) **Kontak lensler veya suni göz solüsyonları.** Bunlar, temizlik için, dezenfekte için, ıslatmak veya kullanım esnasında rahatlık sağlamak için kullanılırlar.
+>(5) Parfüm veya kozmetiklerle emdirilmiş, kaplanmış veya sıvanmış **vatka, keçe ve dokunmamış mensucat.**
+>(6) **Hayvanlara mahsus tuvalet müstahzarları,** köpek şampuanları ve kuşlarda tüyleri güzelleştirici yıkayıcılar gibi.
+>(7) Perakende satışa uygun ambalajlarda hijyen amacıyla kullanılmak üzere sunulan (steril olsun olmasın); tıbbi ürün veya eczacılık ürünü olmayan **sodyum klorür solüsyonları (çözeltileri).**
+@769
+## Ek
+## 33.01 Pozisyonundaki uçucu yağların, oleoresinlerin ve rezinoitlerin başlıcalarını gösteren liste
+## UÇUCU YAĞLAR
+>Angelice: Melek kökü (melek otu)
+>Anise seed: Anason tohumu
+>Badian: Baldıran (Çin anosonu)
+>Basil: Fesleğen
+>Bay: Defne
+>Benzoin: Aselbent
+>Bergamot: Bergamot
+>Birch: Huş
+>Bitter almonda: Acı badem
+>Bitter orange: Turunç
+>Bois de rose (Rosewood): Gülağacı
+>Broom: Keçi üçgülü,katır tırnağı
+>Cajuput: Kayaput ağacı
+>Calamus: Baharat Akorus
+>Camphor: Kafuru
+>Cananga: Kananga
+>Canella: Kanelle-Tarçın
+>Caraway: Kimyon-Karaman kimyonu
+>Cassia: Hıyari Şember
+>Cassie: Sinemaki
+>Cedar: Sedir
+>Cedrat: Ağaç kavunu
+>Celery: Kereviz
+>Chamomile: Papatya
+>Chenopodium (Wormseed): Kazayağı
+>Cinnamon: Tarçın
+>Citronella: Oğul otu
+>Clove: Karanfil
+>Copaiba: Pelesenk yağı
+>Coriander: Koriander (kişniş otu)
+>Cumin: Çemen kimyonu
+>Cypress: Servi
+>Dill: Dere
+>Eucalyptus: Mavi okaliptus-sıtma ağacı
+>Fennel: Raziyane (rezane)
+>Galangal: Havlican
+>Gardenia: Gardenya
+>Garlic: Sarmaşık
+>Geranium: Jeranyum-İtır çiçeği
+>Ginger: Zencefil
+>Grapefruit: Altıntop-Greyfut
+>Gueiacwood: Gayakağacı
+>Ho (Shiu): Ho (Şiu)
+@770
+>Hop: Şerbetçi otu
+>Hyacinth: Sünbül
+>Hyssop: Çördük otu
+>Jasmine: Yasemin
+>Jonguil: Fulya (Zerrin)
+>Juniper: Ardıç
+>Kuromoji: Kuromoji
+>Laurel: Defne
+>Lavandin: Lavanta bitkisi
+>Lavender: Lavanta otu
+>Lemon: Limon
+>Lemonngrass: Liman otu
+>Lime (limette): Tatlı limon ağacı
+>Linaloe: Linaloe
+>Mace: Küçük Hindistan cevizi kabuğu
+>Mandarin (Tangerine): Mandarin
+>Marjoram: Kekik otu
+>Mawah (Kenya Geranium): Kenya ıtırı
+>Melissa: Melisa
+>Mimosa: Mimoza
+>Mint: Nane
+>Mustard: Hardal
+>Myrrh: Mürrisafi
+>Myrtle: Mersin
+>Narcissus: Nergiz
+>Neroli (Orange flower): Portakal çiçeği
+>Niaouli: Niyauli
+>Nutmeg: Küçük Hindistan cevizi ağacı
+>Oak Moss: (Mazı mantarı)
+>Onion: Soğan
+>Origanum: Yabani mercanköşk-Fare kulağı
+>Orris: Süsen
+>Palmarosa: Palmaroza
+>Parsley: Persil (maydanoz)
+>Patchouli: Paçuli bitkisi
+>Pennyroyal: Yarpuz, Yaban fesleğeni
+>Pepper, black: Biber
+>Peppermint: Nane ruhu
+>Petitgrain: Turunç esansı
+>Pimento (all spice): Biber karanfil
+>Pine needle: Çam iğnesi fakat 38.05 Pozisyonundaki çam iğnesi veya çam odunu değil
+>Rose: Gül
+>Rosemary: Biberiye
+>Rue: Sedef otu
+>Sage: Ada çayı
+>Sandalwood: Sandal ağacı
+>Sassafras: Sassafras
+>Savin: Sabina ardıcı-Kara ardıç
+>Spearmint: Bahçe nanesi
+@771
+>Spike lavender: Başak lavanta otu
+>Sweet Orange
+>Tansy: Solucan otu
+>Tarragon: Estragen
+>Thuja: Ömür ağacı
+>Thyme: Kekik
+>Tolu: Tolu pelesenki
+>Valerian: Kedi otu
+>Verbena: Nime çiçeği
+>Vetivert: Kabe samanı
+>Violet: Mor menekşe
+>Wintergreen: Keklik üzümü
+>Wormwood: Pelin
+>Ylang-ylang: İlang-ilang
+## REZİNOİTLER
+>Asafoetida: Çadıruşağı Otu
+>Benzoin: Aselbent
+>Castoreum:
+>Civet: Misk
+>Copaiba: pelesenk Yağı
+>Elemi: Elemi zamkulamı
+>Galbanum: Kasnı Otu Sakızı
+>Labdanum: Laden Reçinesi
+>Mastic: Macun
+>Mecca Balsam (Balm of Gilhead): Mekke Balzamı
+>Musk: Misk
+>Myrrh: Mürrisafi
+>Olibanum: Günlük
+>Opaponax: Çeveşir otu
+>Peru Balsam: Peru kına çiçeği
+>Sfyrax: Kara günlük
+>Talu: Talu Pelesenki (kına çiçeği)
+## YAĞ REÇİNELERİ (OLEOREZİNLER)
+>Anise seed: Anason tohumu
+>Badian: Baldıran (Çin anasonu)
+>Basil: Fesleğen
+>Bay: Defne
+>Canella: Kanella-Tarçın
+>Capsicum: Kırmızı Biber
+>Caraway: Kimyon, Karaman kimyonu
+>Cardamon: Kaküle
+>Carrot: Havuç
+>Cassia: Hıyari şember
+>Celery: Kereviz
+>Cinnamon: Tarçın
+>Clove: Karanfil
+>Copaiba: Pelesenk Yağı
+@772
+>Coriander: Kişniş Otu
+>Cubeb: Kübabe
+>Cumin: Çemen Kimyonu
+>Deertongue:
+>Dill: Dereotu
+>Fennel: Raziyone (Rezone)
+>Foenugreek:
+>Galangal: Havlican
+>Ginger: Zencefil
+>Hop: Şerbetçi otu
+>Horseradish: Beygir Turpu
+>Juniper: Ardıç
+>Laurel: Defne
+>Lovage: Yaban Kerevizi
+>Mace: Küçük hindistan cevizi kabuğu
+>Marjoram: Kekik otu
+>Mustard: Hardal
+>Nutmeg: Küçük hindistan cevizi ağacı
+>Oregano: Kekik Otu (Güvey Otu)
+>Origanum: Kekik Otu (Güvey Otu)
+>Paprika: Kırmızı biber
+>Paradise seed: Cennet tohumu
+>Pepper, black: Biber
+>Pimento (Allspice): Biber-karanfil
+>Rosemary: Biberiye
+>Sage: Adaçayı
+>Savory: Kekik otu
+>Tarragon: Esfragen
+>Thyme: Kekik
+>Turmeric: Zerdaçal
