@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { degerlendir, sorular, sayiOku, miktarYaz, dolarYaz, asgariKiymet, esyaAdi, listeOzeti, cDipnotuUyusuyor } from '../modules/kullanilmis-rehber.js';
+import { degerlendir, sorular, sayiOku, miktarYaz, dolarYaz, asgariKiymet, esyaAdi, kullanilmisSorgu, listeOzeti, cDipnotuUyusuyor } from '../modules/kullanilmis-rehber.js';
 import { kullanilmisBul, kullanilmisSatiri } from '../modules/kullanilmis.js';
 import { ara } from '../modules/mevzuat-search.js';
 import { BELGELER } from '../data/mevzuat.js';
@@ -102,10 +102,14 @@ test('listenin her satırı sorularla sonuca ulaşır, 0970 ya da 0962 söyler',
   }
 });
 
-test('konuyla bulunur: arama, eşya adı ve Araştırma satırındaki bağlantı', () => {
+test('konuyla bulunur: arama sözü, eşya adı ve kaynak künyesi', () => {
   assert.equal(esyaAdi('İkinci el torna tezgahı'), 'torna tezgahı'); assert.equal(esyaAdi('Kullanılmış makine'), 'makine'); assert.equal(esyaAdi('kullanılmış'), '');
+  assert.equal(kullanilmisSorgu('torna tezgahı'), null); assert.equal(kullanilmisSorgu('makine'), null);
+  assert.deepEqual(kullanilmisSorgu('İkinci el torna tezgahı'), { ad: 'torna tezgahı', genel: false });
+  assert.deepEqual(kullanilmisSorgu('2. el forklift ithalatı'), { ad: 'forklift', genel: false });
+  for (const q of ['kullanılmış', 'Kullanılmış makine', 'ikinci el makina ithalatı', 'kullanılmış makine ithalat izni']) assert.equal(kullanilmisSorgu(q).genel, true, q);
   for (const q of ['kullanılmış makine', 'ikinci el makine', 'yatırım teşvik belgesi']) assert.ok(ara(q, { belgeler: BELGELER, rehberler: REHBERLER }).some(h => h.rehber?.id === 'kullanilmis'), q);
   assert.equal(listeOzeti(veri, BICER), '30 $/kg · en çok 10 yaş'); assert.equal(listeOzeti(veri, '842952100000'), 'Liste dışı');
-  assert.match(kullanilmisSatiri(veri, BICER).sayfa.url, /\/kullanilmis\/\?gtip=843351000029$/);
+  assert.equal(listeOzeti(veri, BICER, true), '30 $/kg · en çok 10 yaş'); assert.equal(listeOzeti(veri, '842952100000', true), '');
   assert.match(kullanilmisSatiri(veri, BICER).kaynak.ad, /^İthalat: 2026\/9 · /);
 });

@@ -280,6 +280,9 @@
   .kisayol-liste a{min-height:44px;line-height:1.25;overflow-wrap:anywhere}
 }
 /* Ne sormalı?, Kararlarım, Gerekçe sayfası */
+.oneri-kul-kutu{display:flex;flex-wrap:wrap;gap:6px;padding:4px 10px 8px;line-height:1.4}.oneri-kul-kutu span{flex:1 1 100%}
+.kart-oneriler .oneri-kul-kutu button{width:auto;min-height:44px;display:inline-flex;align-items:center;padding:4px 14px;border:1px solid var(--line);background:var(--sub);font-weight:650}
+.kart-oneriler .oneri-kul{color:var(--gold);font-weight:650}
 .oneri-soru{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px}
 .kart-oneriler .oneri-soru button{width:auto;min-height:40px;display:inline-flex;align-items:center;padding:4px 14px;border:1px solid var(--line);background:var(--sub);font-weight:650}
 .soru-poz{line-height:1.45;overflow-wrap:anywhere}.soru-aday button{min-height:44px}.soru-aday button[aria-pressed=true]{border-color:var(--gold-fill);box-shadow:inset 0 0 0 1px var(--gold-fill)}

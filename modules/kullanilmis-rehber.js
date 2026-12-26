@@ -83,7 +83,7 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
   const x = kullanilmisBul(veri, gtip), notlar = [];
   if (x?.eski) notlar.push('Liste bu kodun bölünmeden önceki hâliyle (' + noktali(x.eski) + ') yazılmış.');
   if (!x) return { durum: 'liste-disi', izin: '0962', belge: BELGE_0962, satir: null, baslik: 'İzin gerekir: 0962 (liste dışı)',
-    aciklama: 'Bu kod Ek-1 listesinde yok. Yaş sınırı ve asgari kıymet yazılı değil, ama kullanılmış eşya yine izinsiz giremez (m.4/3).', kontroller: [],
+    aciklama: 'Yazılı bir yaş sınırı ya da asgari kıymet yok, ama kullanılmış eşya yine izinsiz giremez (m.4/3).', kontroller: [],
     notlar: ['Başvuruda ithalatçının niteliğine, eşyanın miktarına, iç piyasadan tedarikine, ekonomik ömrüne ve verimliliğine bakılır (m.7/7).'], belgeler: basvuruBelgeleri('0962') };
 
   const kontroller = [], eksik = [], sor = sorular(x, g);
@@ -152,6 +152,17 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
   return { ...temel, durum: 'basvur', notlar, baslik: '0970 izni için başvurabilirsin', aciklama: 'Tebliğin aradığı yazılı şartlar tutuyor' + (asgari && !String(g.beyan ?? '').trim() ? ', kıymet bu tutardan az olmamak kaydıyla' : '') + ' (m.5/1-a).' };
 }
 
+/**
+ * Arama sözünde “kullanılmış”, “ikinci el” geçiyorsa { ad, genel }; geçmiyorsa null.
+ * ad: cetvelde aranacak eşya adı. genel: yalnız konu yazılmış (“kullanılmış makine ithalatı”), aranacak eşya yok.
+ */
+export function kullanilmisSorgu(q) {
+  const tam = String(q ?? '').toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim(), eslesen = esyaAdi(tam);
+  if (eslesen === tam) return null;
+  const ad = eslesen.split(' ').filter(w => !/^(ithalat(ı|i)?|ithal(i)?|izin|izni|belge(si)?|getirme(k)?|almak|şart(lar)?ı?|nasıl|için)$/.test(w)).join(' ');
+  return { ad, genel: /^(makin[ea](lar|ler)?(sı|si)?|eşya(sı)?|ürün|cihaz)?$/.test(ad) };
+}
+
 /** Arama kutusundaki “kullanılmış”, “ikinci el” gibi kelimeler cetvelde yoktur; eşyanın adı kalır. */
 export const esyaAdi = q => String(q ?? '').toLocaleLowerCase('tr-TR').replace(/(^|\s)(kullanılmış|yenileştirilmiş|ikinci\s+el|2\.?\s*el)(?=\s|$)/giu, ' ').replace(/\s+/g, ' ').trim();
 
@@ -159,11 +170,12 @@ export const esyaAdi = q => String(q ?? '').toLocaleLowerCase('tr-TR').replace(/
 export const tanimYaz = (tanim, ust) => { const son = String(ust ?? '').split('›').at(-1).trim(); return /^Diğer(leri)?$/.test(tanim.trim()) && son ? son + ' (diğerleri)' : tanim; };
 
 /** Öneri satırının yanında listenin kısa hâli. */
-export function listeOzeti(veri, gtip) {
+export function listeOzeti(veri, gtip, kisa = false) {
   const x = kullanilmisBul(veri, gtip);
-  if (!x) return 'Liste dışı';
+  if (!x) return kisa ? '' : 'Liste dışı';
   const p = [];
   if (x.grup1) { if (x.kiymet) p.push(x.kiymet + ' $/' + (x.birim === 'Adet' ? 'adet' : 'kg')); if (x.yas) p.push('en çok ' + x.yas + ' yaş'); if (!p.length) p.push('Listede, kıymet ve yaş şartı yok'); }
+  if (kisa) return x.grup1 && (x.kiymet || x.yas) ? p.join(' · ') : '';
   if (x.sivil) p.push('sivil havacılıkta uygunluk yazısı');
   if (x.deniz) p.push('deniz taşıtında uygunluk yazısı');
   return p.join(' · ');

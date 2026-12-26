@@ -1,88 +1,106 @@
 import { test, expect } from './ortak.js';
 
+// Kullanılmış makine soruları ayrı sayfada değil, Araştırma kartının ve Sörf satırının içindedir.
 const sigar = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+const cevap = (p, soru, deger) => p.locator(`[data-soru=${soru}][data-deger=${deger}]`);
 
-test('Kullanılmış makine: adla bulunur, yalnız gereken sorular sorulur, asgari kıymet ve başvuru yolu görünür', async ({ page }) => {
+test('Araştırma: ikinci el makine adla aranır, kartta sorular ve asgari kıymet çıkar', async ({ page }) => {
   const hatalar = [], istekler = [];
   page.on('pageerror', e => hatalar.push(e.message));
   page.on('console', m => { if (m.type() === 'error') hatalar.push(m.text()); });
   page.on('request', r => { if (r.method() !== 'GET') istekler.push(r.url()); });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/kullanilmis/');
-  await expect(page.locator('#kaynak-satiri')).toContainText('İthalat: 2026/9');
-  await expect(page.locator('#sonuc')).toContainText('Önce makineyi seç');
-  await expect(page.locator('#soru-kap')).toBeHidden();
-
-  await page.fill('#kod', 'ikinci el biçerdöver');
-  await expect(page.locator('#oneriler button').first()).toBeVisible();
-  await page.fill('#kod', '8433.51.00.00.29');
-  await expect(page.locator('#oneriler button')).toHaveCount(1);
-  await expect(page.locator('#oneriler .kul-ozet')).toHaveText('30 $/kg · en çok 10 yaş');
+  await page.goto('/kart/');
+  await page.fill('#q', 'kullanılmış makine');
+  await expect(page.locator('#oneriler .oneri-kul-kutu')).toContainText('Makinenin adını da yaz');
+  await page.locator('#oneriler .oneri-kul-kutu button', { hasText: 'enjeksiyon makinesi' }).click();
+  await expect(page.locator('#oneriler .oneri-kul').first()).toContainText('Kullanılmışsa:');
   expect(await sigar(page)).toBe(true);
-  await page.locator('#oneriler button').click();
-  await expect(page.locator('#kod-sec')).toBeHidden();
-  await expect(page).toHaveURL(/\?gtip=843351000029$/);
+  await page.locator('#oneriler button', { hasText: '8477.10.00.00.00' }).click();
 
+  const p = page.locator('#belgeler .kul-panel');
+  await expect(p).toHaveAttribute('open', '', { timeout: 15000 });
+  await expect(p.locator('summary').first()).toBeInViewport();
   // Teşvik cevabı gelmeden ağırlık sorulmaz, tutar gösterilmez
-  await expect(page.locator('[data-soru=uretim]')).toBeVisible();
-  await expect(page.locator('[data-soru=agirlik]')).toBeHidden();
-  await expect(page.locator('.kul-tutar')).toHaveCount(0);
-  await page.fill('[name=uretim]', '2018');
-  await page.locator('[data-ad=tesvik][data-deger=hayir]').click();
-  await expect(page.locator('#sonuc')).toContainText('Bir makinenin ağırlığı (kg)');
-  await page.fill('[name=agirlik]', '12.000');
-  await expect(page.locator('.kul-tutar')).toHaveText('En az 360.000 $');
-  await expect(page.locator('#sonuc .sonuc-baslik')).toHaveText('0970 izni için başvurabilirsin');
-  await expect(page.locator('#sonuc')).toContainText('İthalat Belge İşlemleri');
-  await expect(page.locator('#sonuc')).toContainText('İthalat: 2026/9 seç');
+  await expect(p.locator('[name=kul-uretim]')).toBeVisible();
+  await expect(p.locator('[name=kul-agirlik]')).toBeHidden();
+  await expect(p.locator('.kul-tutar')).toHaveCount(0);
+  await p.locator('[name=kul-uretim]').fill('2018');
+  await cevap(p, 'tesvik', 'hayir').click();
+  await expect(p.locator('.kul-sonuc')).toContainText('Bir makinenin ağırlığı (kg)');
+  await p.locator('[name=kul-agirlik]').fill('12.000');
+  await expect(p.locator('.kul-tutar')).toHaveText('En az 180.000 $');
+  await expect(p.locator('.kul-baslik')).toHaveText('0970 izni için başvurabilirsin');
+  await p.locator('summary', { hasText: 'Nereye, nasıl başvurulur?' }).click();
+  await expect(p).toContainText('İthalat Belge İşlemleri');
+  await expect(p).toContainText('İthalat: 2026/9 seç');
   expect(await sigar(page)).toBe(true);
+  expect((await cevap(p, 'tesvik', 'hayir').boundingBox()).height).toBeGreaterThanOrEqual(43);
 
-  await page.fill('[name=beyan]', '300.000');
-  await expect(page.locator('#sonuc .sonuc-baslik')).toHaveText('Bu hâliyle 0970 izni düzenlenemez');
-  await expect(page.locator('#sonuc')).toContainText('60.000 $ düşük');
-
+  await p.locator('[name=kul-beyan]').fill('150.000');
+  await expect(p.locator('.kul-baslik')).toHaveText('Bu hâliyle 0970 izni düzenlenemez');
   // Teşvik belgesi kıymet şartını kaldırır, yaş sınırını kaldırmaz
-  await page.locator('[data-ad=tesvik][data-deger=evet]').click();
-  await expect(page.locator('[data-soru=beyan]')).toBeHidden();
-  await expect(page.locator('#sonuc .sonuc-baslik')).toHaveText('0970 izni için başvurabilirsin');
-  await expect(page.locator('.kul-tutar')).toHaveCount(0);
-  await page.fill('[name=uretim]', '2014');
-  await expect(page.locator('#sonuc')).toContainText('teşvik belgesi yaş sınırını kaldırmaz');
-
-  // 2027 tarihinde 2026 listesi kullanılmaz
-  await page.fill('#tarih', '2027-01-05');
-  await expect(page.locator('#sonuc .sonuc-baslik')).toHaveText('Bu tarih için liste henüz işlenmedi');
-  await expect(page.locator('#soru-kap')).toBeHidden();
-  await expect(page.locator('#sonuc')).not.toContainText('$');
-
-  await page.locator('button[type=reset]').click();
-  await expect(page.locator('#kod')).toBeFocused();
-  await expect(page.locator('#tarih')).toHaveValue('2026-12-22');
+  await cevap(p, 'tesvik', 'evet').click();
+  await expect(p.locator('[name=kul-beyan]')).toBeHidden();
+  await expect(p.locator('.kul-tutar')).toHaveCount(0);
+  await expect(p.locator('.kul-baslik')).toHaveText('0970 izni için başvurabilirsin');
   expect(hatalar).toEqual([]); expect(istekler).toEqual([]);
 });
 
-test('Kullanılmış makine: liste dışı kod 0962, havacılık sorusu; dar telefonda ve koyu temada taşma yok', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 720 });
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/kullanilmis/?gtip=842952100000');
-  await expect(page.locator('#sonuc .sonuc-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
-  expect(await sigar(page)).toBe(true);
-  await page.goto('/kullanilmis/?gtip=841869009919');
-  await expect(page.locator('#amac-soru')).toContainText('Sivil hava taşıtı');
-  await page.locator('[data-ad=amac][data-deger=evet]').click();
-  await expect(page.locator('#sonuc .sonuc-baslik')).toHaveText('Önce uygunluk yazısı, sonra 0970');
-  await page.locator('#sonuc details summary').click();
-  expect(await sigar(page)).toBe(true);
-  const dugme = await page.locator('[data-ad=amac][data-deger=evet]').boundingBox();
-  expect(dugme.height).toBeGreaterThanOrEqual(43);
+test('Araştırma: 2027 tarihinde 2026 kıymeti hesaplanmaz; cevaplar tarih değişince kaybolmaz', async ({ page }) => {
+  await page.goto('/kart/?gtip=843351000029');
+  const p = page.locator('#belgeler .kul-panel');
+  await expect(p).not.toHaveAttribute('open', '');
+  await p.locator('summary').first().click();
+  await p.locator('[name=kul-uretim]').fill('2018');
+  await cevap(p, 'tesvik', 'hayir').click();
+  await p.locator('[name=kul-agirlik]').fill('12.000');
+  await expect(p.locator('.kul-tutar')).toHaveText('En az 360.000 $');
+  await page.goto('/kart/?gtip=843351000029&tarih=2027-01-05');
+  await p.locator('summary').first().click();
+  await expect(p.locator('.kul-baslik')).toHaveText('Bu tarih için liste henüz işlenmedi');
+  await expect(p.locator('.kul-sorular')).toBeHidden();
+  await expect(p.locator('.kul-sonuc')).not.toContainText('$');
 });
 
-test('Kullanılmış makine: Araştırma’dan konuyla ve GTİP kartından ulaşılır', async ({ page }) => {
-  await page.goto('/kart/');
-  await page.fill('#q', 'kullanılmış makine');
-  await page.locator('#oneriler a[href="../kullanilmis/"]').first().click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kullanılmış Makine İthalatı');
-  await page.goto('/kart/?gtip=843351000029');
-  await page.locator('#belgeler a[href*="kullanilmis/?gtip=843351000029"]').click();
-  await expect(page.locator('#secili')).toContainText('8433.51.00.00.29');
+test('Araştırma: liste dışı kod ve havacılık sorusu; dar telefonda ve koyu temada taşma yok', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/kart/?gtip=842952100000');
+  const p = page.locator('#belgeler .kul-panel');
+  await p.locator('summary', { hasText: 'Kullanılmışsa nasıl başvurulur?' }).click();
+  await expect(p.locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
+  for (const s of await p.locator('.kul-kat > summary').all()) await s.click();
+  expect(await sigar(page)).toBe(true);
+  await page.goto('/kart/?gtip=841869009919');
+  await p.locator('summary').first().click();
+  await expect(p).toContainText('Sivil hava taşıtı');
+  await cevap(p, 'amac', 'evet').click();
+  await expect(p.locator('.kul-baslik')).toHaveText('Önce uygunluk yazısı, sonra 0970');
+  expect(await sigar(page)).toBe(true);
+});
+
+test('Sörf: ikinci el makine aranır; rozet kıymeti ve yaşı, satırın içi soruları gösterir', async ({ page }) => {
+  const hatalar = [];
+  page.on('pageerror', e => hatalar.push(e.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/sorf/#84');
+  await expect(page.locator('.sorf-satir').first()).toBeVisible({ timeout: 20000 });
+  await page.fill('#ara', 'ikinci el 8477.10');
+  const satir = page.locator('.sorf-satir', { hasText: '8477.10.00.00.00' });
+  await expect(satir.locator('.sorf-rozet', { hasText: 'Kullanılmış' })).toContainText('15 $/kg', { timeout: 60000 });
+  await expect(page.locator('#durum')).toContainText('Kullanılmış eşya');
+  await satir.locator('summary').first().click();
+  const p = satir.locator('.kul-panel');
+  await expect(p).toHaveAttribute('open', '');
+  await p.locator('[name=kul-uretim]').fill('2018');
+  await cevap(p, 'tesvik', 'hayir').click();
+  await p.locator('[name=kul-agirlik]').fill('12.000');
+  await expect(p.locator('.kul-tutar')).toHaveText('En az 180.000 $');
+  expect(await sigar(page)).toBe(true);
+  // Eşya adı yazılmadan yalnız listedeki satırlar kalır
+  await page.fill('#ara', 'kullanılmış makine');
+  await expect(page.locator('#durum')).toContainText('süzgece uyan');
+  await expect(page.locator('.sorf-satir .sorf-rozet', { hasText: 'Kullanılmış' }).first()).toBeVisible();
+  expect(hatalar).toEqual([]);
 });

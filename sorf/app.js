@@ -5,6 +5,8 @@ import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js
 import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=excel-sutun';
 import { ebtiEsle, ebtiPanel } from '../modules/ebti.js';
 import { crossEsle, crossPanel } from '../modules/cross.js';
+import { kullanilmisPanel } from '../modules/kullanilmis-panel.js';
+import { kullanilmisSorgu } from '../modules/kullanilmis-rehber.js';
 import { xlsxYaz } from '../modules/xlsx-mini.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
@@ -61,12 +63,14 @@ for (const o of SUZGEC_ONLEMLERI) {
   const l = el('label', '', 'sorf-cip'); const c = Object.assign(el('input'), { type: 'checkbox', value: o.id });
   l.append(c, ' ' + (o.id === 'emy' ? 'Ek mali yükümlülük (EMY)' : o.kisa)); l.title = o.ad; $('onlem-secim').append(l);
 }
-const secim = () => ({
-  secili: [...document.querySelectorAll('#onlem-secim input:checked, #ebti-suz:checked:not(:disabled), #cross-suz:checked:not(:disabled)')].map(x => x.value),
-  metin: $('ara').value,
-  olasiDahil: $('olasi').checked,
-  vergi: $('vergi-suz').value ? { tur: $('vergi-suz').value.split(':')[0], durum: $('vergi-suz').value.split(':')[1] } : null,
-});
+const secim = () => {
+  const secili = [...document.querySelectorAll('#onlem-secim input:checked, #ebti-suz:checked:not(:disabled), #cross-suz:checked:not(:disabled)')].map(x => x.value);
+  // “ikinci el torna”: konu sözcükleri cetvelde geçmez, eşyanın adı aranır. Yalnız “kullanılmış makine” yazılırsa kullanılmış eşya listesi gösterilir.
+  const kul = kullanilmisSorgu($('ara').value);
+  if (kul?.genel && !secili.includes('kullanilmis')) secili.push('kullanilmis');
+  return { secili, kul, metin: !kul ? $('ara').value : kul.genel ? '' : kul.ad, olasiDahil: $('olasi').checked,
+    vergi: $('vergi-suz').value ? { tur: $('vergi-suz').value.split(':')[0], durum: $('vergi-suz').value.split(':')[1] } : null };
+};
 
 // ---- Satır özetlerini parça parça hesapla (telefon donmasın)
 const bekle = () => new Promise(r => setTimeout(r, 0));
@@ -152,7 +156,7 @@ function ciz() {
   excelHazir(s);
   if (durum.sayfa * SAYFA >= s.length) durum.sayfa = 0;
   const yer = durum.kapsam === 'fasil' ? 'Fasıl ' + durum.fasil + ' (' + (fasilAdi(durum.fasil) ?? '') + ')' : 'Tüm cetvel';
-  $('durum').textContent = yer + ': ' + toplam.toLocaleString('tr-TR') + ' GTİP' + (s.length !== toplam ? ', süzgece uyan ' + s.length.toLocaleString('tr-TR') : '') + '.';
+  $('durum').textContent = yer + ': ' + toplam.toLocaleString('tr-TR') + ' GTİP' + (s.length !== toplam ? ', süzgece uyan ' + s.length.toLocaleString('tr-TR') : '') + '.' + (secim().kul && s.length ? ' Satırı aç: izin, asgari kıymet ve başvuru yolu “Kullanılmış eşya” altında.' : '');
   sayfala($('sayfa-ust'), s.length); sayfala($('sayfa-alt'), s.length);
   // Süzgeç gecikmeyle yeniden çizer; bu arada açılan satır kapanmasın.
   const liste = $('liste'), acik = new Set([...liste.querySelectorAll('.sorf-satir[open]')].map(d => d.dataset.gtip)); liste.replaceChildren();
@@ -232,6 +236,7 @@ function ayrinti(r, vergiDayanakKayitlari) {
           ' · Veri doğrulama aralığı: ' + trTarih(kaynak.start) + ' – ' + trTarih(kaynak.checkedThrough) + '.');
       }
     }
+    if (s.id === 'kullanilmis' && veri.kullanilmis) li.append(kullanilmisPanel(veri.kullanilmis, r.gtip, tarih, { acik: Boolean(secim().kul) }));
     ul.append(li);
   }
   const kultur = r.ozet.onlem.kultur;
@@ -282,6 +287,8 @@ $('ara').addEventListener('input', () => {
   // Fasıl kapsamında başka fasıldan bir kod yazılırsa o fasla geç.
   const r = $('ara').value.replace(/[\s.]/g, '');
   if (durum.kapsam === 'fasil' && /^\d{2,}/.test(r) && r.slice(0, 2) !== durum.fasil && fasilAdi(r.slice(0, 2))) { clearTimeout(zaman); fasilAc(r.slice(0, 2)); return; }
+  // Konuyla arayan hangi fasla bakacağını bilmez: tüm cetvele geçilir.
+  if (durum.kapsam === 'fasil' && kullanilmisSorgu($('ara').value)) { $('kapsam').value = 'hepsi'; clearTimeout(zaman); zaman = setTimeout(hepsiAc, 250); return; }
   pozisyonEsle(); yenile();
 });
 $('pozisyon').addEventListener('change', () => { $('ara').value = $('pozisyon').value ? pozKod($('pozisyon').value) : ''; durum.sayfa = 0; ciz(); adresYaz(); });
