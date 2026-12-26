@@ -72,7 +72,13 @@ test('Menşe: TEV doğar mı? Ülke, belge ve girdiye göre sonuç gelir, TEV he
   await expect(baslik).toHaveText('ŞARTA BAĞLI Ürünün faslına bağlı');
   await f.locator('[name=tekstil]').selectOption('0'); await expect(baslik).toHaveText('YOK TEV doğmaz');
   await f.locator('[name=tekstil]').selectOption('1'); await expect(baslik).toHaveText('VAR Genel kurala göre TEV doğar');
-  await f.locator('[name=tamKumul]').selectOption('1'); await expect(baslik).toHaveText('YOK TEV doğmaz'); await f.locator('[name=tamKumul]').selectOption('');
+  // Tam kümülasyon: beyan ülkesi ve menşe şartı sorulur; varış değişince eski cevap silinir
+  await expect(f.locator('[data-tev=tamSart]')).toBeHidden();
+  await f.locator('[name=beyanUlke]').selectOption('Bosna-Hersek'); await expect(baslik).toHaveText('ŞARTA BAĞLI Tam kümülasyon şartlarına bağlı');
+  await f.locator('[name=tamSart]').selectOption('1'); await expect(baslik).toHaveText('YOK TEV doğmaz');
+  await f.locator('[name=varis]').selectOption('Gürcistan'); await expect(baslik).toHaveText('VAR Genel kurala göre TEV doğar'); await expect(f.locator('[name=beyanUlke]')).toHaveValue(''); await expect(f.locator('[name=tamSart]')).toHaveValue('');
+  await f.locator('[name=beyanUlke]').selectOption('Bosna-Hersek'); await expect(baslik).toHaveText('VAR TEV doğar'); await expect(f.locator('[data-tev=tamSart]')).toBeHidden();
+  await f.locator('[name=varis]').selectOption('Bosna-Hersek');
   await page.locator('#tev-sonuc [data-ref="pem:m.18"]').first().click();
   await expect(page.locator('#tev-sonuc .atif-panel')).toContainText('50 ila 63');
   await f.locator('[name=varis]').selectOption('Mısır'); await f.locator('[name=kumul]').selectOption('0');

@@ -56,5 +56,8 @@ export const TEV_VARIS = {
 /** Matristeki ülke kodları: ülke adı (modules/mense.js) → kod. Ukrayna 20.5.2026 matrisinde yoktur. */
 export const MATRIS_KODU = { İsviçre: 'CH', Lihtenştayn: 'CH', İzlanda: 'IS', Norveç: 'NO', 'Faroe Adaları': 'FO', Mısır: 'EG', Fas: 'MA', Filistin: 'PS', Tunus: 'TN', Arnavutluk: 'AL', 'Bosna-Hersek': 'BA',
   Kosova: 'KO', Karadağ: 'ME', 'Kuzey Makedonya': 'MK', Sırbistan: 'RS', Moldova: 'MD', Gürcistan: 'GE' };
-/** PEM m.10/4: bu ülkeler ikili tam kümülasyonda tek ülke sayılır (Bakanlık yazısı 6/e). */
-export const TEK_ULKE = ['Bosna-Hersek', 'Kuzey Makedonya', 'Karadağ', 'Sırbistan', 'Kosova', 'Moldova'];
+/** PEM m.10/4: AB’nin İstikrar ve Ortaklık Sürecindeki ülkeler ile Moldova ikili tam kümülasyonda tek ülke sayılır. Bakanlığın Mart yazısı (6/e) Arnavutluk’u saymaz,
+ *  çünkü o gün eski kuraldaydı; ülke bu süreçtedir. Ülkeler arasındaki bağ ayrıca işlem gününün matrisinden sınanır. */
+export const TEK_ULKE = ['Arnavutluk', 'Bosna-Hersek', 'Kuzey Makedonya', 'Karadağ', 'Sırbistan', 'Kosova', 'Moldova'];
+/** PEM m.10/5: tam kümülasyonu 50-63. fasıldaki ithalatına genişleten ülkeler. Bakanlığın 9.1.2026 tarihli duyurusu; başka duyuru 26.12.2026’da yoktu. */
+export const TAM_GENIS = { tarih: '2026-01-09', ulkeler: ['Norveç', 'İzlanda', 'İsviçre', 'Lihtenştayn'], url: 'https://ticaret.gov.tr/duyurular/revize-pem-tam-kumulasyon-uygulamasini-genisletmeye-karar-veren-ulkeler' };

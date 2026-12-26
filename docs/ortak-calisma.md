@@ -196,6 +196,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibinin gösterdiği tablo özel bir danışmanlık şirketinindir; içeriği alınmadı, yalnız sonuç karşılaştırıldı. Her kayıt menşe yönetmeliğinin yasak maddesinden ve İhracat Genel Müdürlüğünün 27.3.2026 tarihli TEV yazısından (E-88364507-451.01-00120421282) çıkar.
 - DİR Tebliği m.33/3 (AB tarım) ile Bakanlık yazısı ekranda ayrı yazılır; 1/98 kapsamı bilinmeden kesin sonuç verilmez. Kümülasyonsuz menşe istisnasının (PEM m.18/5, PEM 2012 m.17/7) dayanağı yönetmeliktir; yazının anmaması çelişki sayılmaz.
 - Çapraz kümülasyon işlem gününün matrisine bakar. Bakanlığın 1.1.2026, 24.2.2026, 6.3.2026 ve 20.5.2026 tabloları arasında değişen ikililer `MATRIS_DEGISIM`’dedir; yeni matriste harfi değişen ikili oraya eski harfi ve günüyle eklenir. 1.1.2026’dan önceki işlemde sonuç “Doğrulanmadı”dır.
+- Bakanlığın iki tablosu çelişen hücre `MATRIS_BELIRSIZ`’dedir (Mısır-Sırbistan, 24.2.2026’dan önce); o hücreye dayanan sonuç kesin yazılmaz.
+- Tam kümülasyonda (50-63. fasıl) tek bir “evet” yetmez: tedarikçi beyanının ülkesi, işlem günündeki bağ (`tamKumulBag`) ve menşe şartı ayrı sorulur. EFTA’nın genişletme kararı `TAM_GENIS`, tek taraf sayılan ülkeler `TEK_ULKE` (Arnavutluk dahil). Formda bir seçim değişince ona bağlı eski cevaplar silinir (`TEV_BAGLI`).
 - “TUTAR 0” (yükümlülük var, oran ve fon 0) ile “YOK” (yükümlülük doğmaz) ayrı sonuçtur; birleştirilmez.
 - Yeni matris, yeni TEV yazısı, Tunus’un ya da Mısır’ın kural değişikliği gelince `TEV_VARIS`, `KONTROL` ve `GECERLI` yenilenir. Test, yasak maddesinin yönetmelik metninde gerçekten bulunup bulunmadığını denetler.
 

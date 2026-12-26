@@ -1,7 +1,7 @@
 // Menşe rehberi: hangi belge gerekir, belge süresi, çapraz kümülasyon denetimi ve menşe oranı hesabı.
 // Ülkeye göre vergi sütunları modules/mense.js’tedir; burada yalnız belge ve menşe kuralı vardır. Bilinmeyen bilgi “bilinmiyor” kalır.
 import { ULKELER, ulkeBul } from './mense.js';
-import { ANLASMALAR, KURALLAR, MATRIS_ULKE, anlasmaBul, matrisHarf, matrisKural } from '../data/mense/anlasmalar.js';
+import { ANLASMALAR, KURALLAR, MATRIS_ULKE, anlasmaBul, matrisBelirsiz, matrisHarf, matrisKural } from '../data/mense/anlasmalar.js';
 import { BELGE_ADI } from '../data/mense/belgeler.js';
 import { DUZENLEMELER, KATMANLAR } from '../data/mense/mevzuat.js';
 
@@ -131,7 +131,7 @@ export function caprazKontrol({ girdiler = [], uretici, varis, fasil = null, tar
   const f = fasil == null || fasil === '' ? null : Number(fasil);
   const gelis = c => (c.a === uretici && g.includes(c.b)) || (c.b === uretici && g.includes(c.a));   // girdi → üretim ayağı
   const gecirgenlik = !kurallar.length && ciftler.every(c => c.kurallar.includes('2023') || (gelis(c) && c.b !== varis && c.a !== varis && c.kurallar.includes('2012'))) ? (f == null ? 'fasil' : [1, 3, 16].includes(f) || (f >= 25 && f <= 97) ? 'olabilir' : 'yok') : null;
-  return { kurallar, ciftler, kopuk, gecirgenlik, yalnizIkili: zincir.length === 2, kural: KURALLAR[kurallar[0] === '2023' ? 'pem' : 'pem2012'] };
+  return { kurallar, ciftler, kopuk, belirsiz: ciftler.filter(c => matrisBelirsiz(c.a, c.b, tarih)), gecirgenlik, yalnizIkili: zincir.length === 2, kural: KURALLAR[kurallar[0] === '2023' ? 'pem' : 'pem2012'] };
 }
 
 // ---------- 5. Menşe oranı ----------

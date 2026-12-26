@@ -5,8 +5,8 @@ import { BELGELER, BELGE_ADI, GRUP_ADI } from '../data/mense/belgeler.js';
 import { KATEGORILER, SORULAR } from '../data/mense/sss.js';
 import { OLAYLAR, TEST } from '../data/mense/olaylar.js';
 import { ULKE_ADLARI, ESYA, belgeRehberi, belgeSuresi, caprazKontrol, matrisUlkeAdi, menseHesabi, katmaDeger, maddeBul, atifParcala, ara, katla } from '../modules/mense-rehber.js';
-import { DURUM_ADI, GIRDI_BELGE, VARISLAR, fasilSorulur, girdiTablosu, kapsamSorulur, kumulSorulur, tamKumulSorulur, tevSonuc, varisTablosu, varisYollari } from '../modules/mense-tev.js';
-import { KAPSAM_SORU, TEV_VARIS, YASAK, YAZI_URL, KONTROL as TEV_KONTROL } from '../data/mense/tev.js';
+import { BEYAN_ULKELERI, DURUM_ADI, GIRDI_BELGE, VARISLAR, fasilSorulur, girdiTablosu, kapsamSorulur, kumulSorulur, tamKumulSorulur, tamSartSorulur, tevSonuc, varisTablosu, varisYollari } from '../modules/mense-tev.js';
+import { KAPSAM_SORU, TAM_GENIS, TEV_VARIS, YASAK, YAZI_URL, KONTROL as TEV_KONTROL } from '../data/mense/tev.js';
 import { atifAcici, kitaplikKaydet, resmiMetinKutusu } from '../modules/madde-metni.js';
 
 const $ = s => document.querySelector(s);
@@ -240,6 +240,7 @@ const tf = $('#tev-form'), TEV_SINIF = { var: 's-uygun-degil', sifir: 's-istisna
 const tevRozet = d => `<span class="${TEV_ISARET[d]}"><span class="durum">${esc(DURUM_ADI[d])}</span></span>`;
 const TEV_ULKE = ['Avrupa Birliği', ...ULKE_ADLARI];
 tf.varis.innerHTML = tf.mense.innerHTML = secenek([['', 'Seç'], ...TEV_ULKE.map(u => [u, u])]);
+tf.beyanUlke.innerHTML = secenek([['', 'Bilinmiyor'], ['yok', 'Böyle bir beyan yok'], ...BEYAN_ULKELERI.map(u => [u, u])]);
 tf.girdiBelge.innerHTML = secenek([['', 'Bilinmiyor'], ...Object.entries(GIRDI_BELGE)]);
 let tevVaris = null;
 function tevAlanlar() {
@@ -249,13 +250,13 @@ function tevAlanlar() {
   }
   const yol = varisYollari(tevVaris).find(k => k.belge === tf.belge.value);
   $('[data-tev=belge]').hidden = !tevVaris; $('[data-tev=tekstil]').hidden = !fasilSorulur(yol); $('[data-tev=kumul]').hidden = !kumulSorulur(yol, tf.tekstil.value === '1');
-  $('[data-tev=tamKumul]').hidden = !tamKumulSorulur(yol, tf.tekstil.value === '1');
+  const tam = tamKumulSorulur(yol, tf.tekstil.value === '1'); $('[data-tev=beyanUlke]').hidden = !tam; $('[data-tev=tamSart]').hidden = !tam || !tamSartSorulur(tf.beyanUlke.value, tevVaris, tf.tarih.value || null);
   const ks = kapsamSorulur(yol, { 1: true, 0: false }[tf.tekstil.value] ?? null); $('[data-tev=kapsam]').hidden = !ks; $('#tev-kapsam-soru').textContent = KAPSAM_SORU[ks] ?? '';
   return yol;
 }
 function tevCiz() {
   const yol = tevAlanlar(), evet = v => ({ 1: true, 0: false })[v] ?? null;
-  const g = { varis: tf.varis.value, belge: tf.belge.value, tekstil: fasilSorulur(yol) ? evet(tf.tekstil.value) : null, mense: tf.mense.value, girdiBelge: tf.girdiBelge.value || null, kumul: kumulSorulur(yol, tf.tekstil.value === '1') ? evet(tf.kumul.value) : null, tamKumul: tamKumulSorulur(yol, tf.tekstil.value === '1') ? evet(tf.tamKumul.value) : null, kapsam: kapsamSorulur(yol, evet(tf.tekstil.value)) ? evet(tf.kapsam.value) : null, tarih: tf.tarih.value || null };
+  const g = { varis: tf.varis.value, belge: tf.belge.value, tekstil: fasilSorulur(yol) ? evet(tf.tekstil.value) : null, mense: tf.mense.value, girdiBelge: tf.girdiBelge.value || null, kumul: kumulSorulur(yol, tf.tekstil.value === '1') ? evet(tf.kumul.value) : null, beyanUlke: tamKumulSorulur(yol, tf.tekstil.value === '1') ? tf.beyanUlke.value || null : null, tamSart: $('[data-tev=tamSart]').hidden ? null : evet(tf.tamSart.value), kapsam: kapsamSorulur(yol, evet(tf.tekstil.value)) ? evet(tf.kapsam.value) : null, tarih: tf.tarih.value || null };
   $('#tev-sonuc').innerHTML = $('#tev-girdiler').innerHTML = '';
   if (!g.varis) return;
   const t = girdiTablosu(g);
@@ -267,7 +268,9 @@ function tevCiz() {
     ${s.kosullar.length ? L(...s.kosullar) : ''}${s.istisnalar.length && s.durum !== 'yok' ? `<h3>İstisna</h3>${L(...s.istisnalar)}` : ''}${s.uyarilar.map(U).join('')}${dayanak(s.dayanak)}
     ${kitap ? `<p><a href="${esc(kitapAdresi(kitap))}">${esc(kitap.ad)}</a></p>` : ''}${['var', 'sifir', 'sart'].includes(s.durum) ? '<p><a class="action" href="../muayene-kontrol/#tev">TEV tutarını hesapla</a></p>' : ''}</div>`;
 }
-tf.addEventListener('change', tevCiz); tf.addEventListener('submit', e => e.preventDefault());
+// Bir seçim değişince ona bağlı eski cevaplar silinir: başka ülke, belge ya da girdi için verilmiş “evet” yeni sonuca taşınmaz.
+const TEV_BAGLI = { varis: ['kumul', 'beyanUlke', 'tamSart', 'kapsam'], belge: ['kumul', 'beyanUlke', 'tamSart', 'kapsam'], tekstil: ['kumul', 'beyanUlke', 'tamSart', 'kapsam'], mense: ['girdiBelge', 'kumul', 'beyanUlke', 'tamSart', 'kapsam'], beyanUlke: ['tamSart'], tarih: ['tamSart'] };
+tf.addEventListener('change', e => { for (const ad of TEV_BAGLI[e.target.name] ?? []) tf[ad].value = ''; tevCiz(); }); tf.addEventListener('submit', e => e.preventDefault());
 tf.addEventListener('reset', () => setTimeout(() => { tf.tarih.value = bugun; tevCiz(); })); tf.tarih.value = bugun; tevCiz();
 // Aynı anlaşmanın ülkeleri (EFTA) tek satırda
 const tevOzet = varisTablosu(VARISLAR).reduce((l, x) => { const ayni = l.find(y => y.yol.anlasma === x.yol.anlasma && y.yol.belge === x.yol.belge); if (ayni) ayni.ulkeler.push(x.varis); else l.push({ ...x, ulkeler: [x.varis] }); return l; }, []);
@@ -276,8 +279,8 @@ $('#tev-anlatim').innerHTML = BOLUM('Bütün anlaşma ülkeleri tek bakışta', 
   + BOLUM('Sonuç nasıl okunur?', L('VAR: girdinin vergisi ihracatta ödenir. Tutar girdinin kıymetinden ve oranından çıkar.', 'TUTAR 0: yükümlülük vardır, ama ihracat günündeki oran ve toplu konut fonu 0 olduğu için ödenecek tutar çıkmaz.', 'YOK: yükümlülük doğmaz; yasak bu ürüne ya da girdiye uygulanmaz veya tercihli belge yoktur.', 'ŞARTA BAĞLI: girdinin belgesine, oranına ya da kümülasyon kaydına bakmadan karar verilemez.', 'DOĞRULANMADI: seçilen tarih ya da ülke için dayanak bulunamadı; örneğin 1.1.2026’dan önceki PEM Matrisi bu sitede yok.'))
   + BOLUM('TEV’i ne doğurur?', P('Türkiye, anlaşmada geri ödeme yasağı varsa menşe belgesi verdiği üründeki yabancı girdinin vergisini almak zorundadır (GK m.194). Yasak PEM’in 2023 kurallarında yalnız 50-63. fasılda kaldı (PEM m.18). Tunus, Şili ve Maldivler’de ve Mısır’a EUR-MED ile ihracatta bütün ürünlerdedir.'), P('AB’ye A.TR’de sebep yasak değil gümrük birliğidir: ürün Türk menşeli olmasa da üçüncü ülke girdisinin vergisi ödenir (DİR Tebliği m.33/1).'), U('Geri ödeme sisteminde girdinin vergisi ithalatta ödenmiştir. Bu ihracatta TEV doğmaz, ama ödenen vergi de geri verilmez (GK m.194/1).'))
   + BOLUM('Muayenede neye bakılır?', N('Beyannamede dahilde işleme belgesi ve A.TR ya da menşe belgesi var mı?', 'Belgenin eklerinden girdinin menşeini ve geldiği belgeyi bul; A.TR menşei göstermez.', 'Belgede kümülasyon kaydı varsa ülke adını PEM Matrisi ile karşılaştır.', 'TEV çıkıyorsa ödeme makbuzunu eşya çıkmadan gör (GK m.194/4).'))
-  + `<p class="muted">Kurallar son kontrol: ${trTarih(TEV_KONTROL)}. <a href="${esc(YAZI_URL)}" target="_blank" rel="noopener">Bakanlığın 27.3.2026 tarihli TEV yazısı</a></p>`;
-$('#tev-anlatim').addEventListener('click', e => { const b = e.target.closest('[data-tev-git]'); if (!b) return; const [v, d] = b.dataset.tevGit.split('|'); tf.varis.value = v; tevAlanlar(); tf.belge.value = d; tf.kumul.value = tf.tamKumul.value = tf.kapsam.value = tf.girdiBelge.value = ''; tf.mense.value = 'Çin'; tevCiz(); tf.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  + `<p class="muted">Kurallar son kontrol: ${trTarih(TEV_KONTROL)}. <a href="${esc(YAZI_URL)}" target="_blank" rel="noopener">Bakanlığın 27.3.2026 tarihli TEV yazısı</a> · <a href="${esc(TAM_GENIS.url)}" target="_blank" rel="noopener">EFTA’nın tam kümülasyon duyurusu</a></p>`;
+$('#tev-anlatim').addEventListener('click', e => { const b = e.target.closest('[data-tev-git]'); if (!b) return; const [v, d] = b.dataset.tevGit.split('|'); tf.varis.value = v; tevAlanlar(); tf.belge.value = d; tf.mense.value = 'Çin'; for (const ad of TEV_BAGLI.mense) tf[ad].value = ''; tevCiz(); tf.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 
 // ---------- Bilgi bankası ----------
 let sssKat = '';
