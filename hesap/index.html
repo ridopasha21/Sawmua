@@ -40,6 +40,16 @@
 <label data-ozel="miktar"><span id="vergi-miktar-ad">Net gram</span><input name="vergiMiktar" inputmode="decimal" maxlength="16"></label>
 <label data-ozel="psf">Perakende satış fiyatı (TL)<span class="ekli"><input name="psf" inputmode="decimal" maxlength="20"><select name="psfTuru" aria-label="Fiyatın kapsamı"><option value="toplam">toplam</option><option value="paket">1 paket</option></select></span></label>
 </div><p id="ozel-not" class="muted"></p></fieldset>
+<fieldset id="tarim-alan" class="ozel-alan" hidden><legend>Tarım payı</legend>
+<div class="alanlar">
+<label>Net ağırlık (kg)<input name="tpKg" inputmode="decimal" maxlength="16"></label>
+<label>Avro kuru (TL)<input name="tpKur" inputmode="decimal" maxlength="16"></label>
+<label data-tarim="bilesim">Süt yağı (%)<input name="tpYag" inputmode="decimal" maxlength="8"></label>
+<label data-tarim="bilesim">Süt proteini (%)<input name="tpProtein" inputmode="decimal" maxlength="8"></label>
+<label data-tarim="bilesim">Nişasta / glikoz (%)<input name="tpNisasta" inputmode="decimal" maxlength="8"></label>
+<label data-tarim="bilesim">Şeker (%)<input name="tpSeker" inputmode="decimal" maxlength="8" title="Sakkaroz, invert şeker, izoglikoz"></label>
+<label data-tarim="bilesim">Bileşim kodu<input name="tpKod" inputmode="numeric" maxlength="4" placeholder="oranlardan"></label>
+</div><p id="tarim-not" class="muted"></p></fieldset>
 <fieldset id="altin-alan" class="ozel-alan" hidden><legend>KDV matrahı</legend>
 <div class="secimler" role="group" aria-label="KDV matrahı yöntemi"><button type="button" data-kulce="dusumlu" aria-pressed="true">Külçe bedeli düşülür</button><button type="button" data-kulce="dusumsuz" aria-pressed="false">Düşümsüz, matrahı doğruladım</button></div>
 <div class="alanlar" id="kulce-alan">
