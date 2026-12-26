@@ -89,11 +89,14 @@ test('her sayfa geçişe izni sayfanın başında verir (yoksa tarayıcı yeni s
 });
 
 const sure = ad => Number(readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(new RegExp(`SURE = \\{.*?${ad}: (\\d+)`))[1]) / 1000;
-test('bölüm geçişinde uçaklar Türkiye’den kalkar, Türkiye’ye iner ve sayfa değişmeden yolunu bitirir', async () => {
-  const { UCUS, LIMAN, SON } = await import('../modules/gecis-dunya.js'), { TEKRAR_BAS } = await import('../modules/gecis.js');
+test('bölüm geçişinde ticaret yolları Türkiye’den yayılır; bazılarında uçak gider, bazılarında gelir', async () => {
+  const { UCUS, LIMAN, SON } = await import('../modules/gecis-dunya.js'), { TEKRAR_BAS } = await import('../modules/gecis.js'), u = Object.entries(UCUS);
   assert.equal(sure('dunya'), SON); assert.ok(TEKRAR_BAS >= 0 && TEKRAR_BAS < SON - 3);
-  assert.ok(UCUS.filter(([, a, b]) => b > a).length >= 2, 'giden'); assert.ok(UCUS.filter(([, a, b]) => b < a).length >= 2, 'gelen');
-  for (const [liman, a, b, kalkis, varis] of UCUS) assert.ok(LIMAN[liman] && Math.min(a, b) <= .05 && Math.max(a, b) <= 1 && kalkis > 0 && varis - kalkis > 2.5 && varis <= SON, String(liman));
+  assert.ok(Object.keys(LIMAN).length > u.length, 'bazı yollar boş'); assert.ok(u.filter(([, [a, b]]) => b > a).length >= 2, 'giden'); assert.ok(u.filter(([, [a, b]]) => b < a).length >= 2, 'gelen');
+  for (const [ad, [a, b, kalkis, varis]] of u) assert.ok(LIMAN[ad] && Math.min(a, b) === 0 && Math.max(a, b) < 1 && kalkis > 0 && varis - kalkis > 2.5 && varis <= SON, ad);
+  // Yolların Türkiye'den çıkış yönleri birbirinden ayrık: yan yana iki yol çift çizgi gibi görünmez
+  const D = Math.PI / 180, yon = Object.values(LIMAN).map(([bo, en]) => { const d = (bo - 35) * D; return (Math.atan2(Math.sin(d) * Math.cos(en * D), Math.cos(39 * D) * Math.sin(en * D) - Math.sin(39 * D) * Math.cos(en * D) * Math.cos(d)) / D + 360) % 360; }).sort((a, b) => a - b);
+  yon.forEach((y, i) => assert.ok((yon[(i + 1) % yon.length] - y + 360) % 360 > 17, String(y)));
 });
 
 test('röntgen geçişinde kapı çekicinin önünden arkasına bütünüyle geçer; yük konteynerin içinde', async () => {

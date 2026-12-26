@@ -1,13 +1,13 @@
-// Bölümler arası geçiş: dönerek gelen dünya, altın Türkiye, altın tozlu yollarda giden ve gelen uçaklar; araştırma bölümlerinde tarama kapısından geçen çekici. Yarısı eski sayfada, yarısı yeni sayfada oynar:
+// Bölümler arası geçiş: dönerek gelen dünya, altın Türkiye, Türkiye'den yayılan ticaret yollarında giden ve gelen küçük uçaklar; araştırma bölümlerinde tarama kapısından geçen çekici. Yarısı eski sayfada, yarısı yeni sayfada oynar:
 // yeni sayfadaki yarısını panel.css yapar (::view-transition-old). Tarayıcı bunu bilmiyorsa çıkış da eski sayfada oynar, sonra yola çıkılır.
 import { sahneOynar } from './animasyon.js';
 
-const kok = new URL('../', import.meta.url), YER = { ucak: './gecis-ucak-ust.webp', ay: '../ay.webp' }, RESIM = {};
+const kok = new URL('../', import.meta.url), YER = { ay: '../ay.webp' }, RESIM = {};
 const cozul = ad => { const r = resim(ad); return r.decode().then(() => r); }, resim = ad => RESIM[ad] ??= og('img', { src: new URL(YER[ad], import.meta.url).href, alt: '' });
 const ARASTIRMA = new Set(['kart', 'sorf', 'avci', 'tarife-yil', 'tarife', 'gtip', 'karsilastir-tarih']);
 // Sahne görünmeye başladıktan bu kadar sonra yola çıkılır; yeni sayfa bu sırada iner. Süre sahneye göredir: uçaklar iner kalkar, çekici kapıdan bütünüyle geçer.
-const SURE = { dunya: 6400, rontgen: 4900 }, CIKIS = 500, GORULDU = 'sawmua-gecis', BEKLE = 2500, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
-// Aynı ziyarette ikinci uçaklı geçişten sonra sahnenin başlayacağı an (sn): 0 her seferinde baştan, 2.6 dünya Türkiye'ye dönmüşken.
+const SURE = { dunya: 7400, rontgen: 4900 }, CIKIS = 500, GORULDU = 'sawmua-gecis', BEKLE = 2500, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
+// Aynı ziyarette ikinci uçaklı geçişten sonra sahnenin başlayacağı an (sn): 0 her seferinde baştan, 3 dünya Türkiye'ye dönmüşken.
 export const TEKRAR_BAS = 0;
 let ortu = null, zaman = 0, kare = 0, birak;
 
@@ -22,7 +22,7 @@ const og = (ad, at = {}, ...c) => { const e = Object.assign(document.createEleme
 function kaldir() { clearTimeout(zaman); cancelAnimationFrame(kare); birak?.(); birak = null; ortu?.remove(); ortu = null; }
 // Önce zemin gelir; sahne hazır olunca tuvali eklenir, süre o an başlar.
 const CIZ = {
-  async dunya(bas, tuval, ...olcu) { const [m, ucak, ay] = await Promise.all([import('./gecis-dunya.js'), cozul('ucak'), cozul('ay')]); return m.dunya(tuval, ...olcu, { ucak, ay, bas }); },
+  async dunya(bas, tuval, ...olcu) { return (await import('./gecis-dunya.js')).dunya(tuval, ...olcu, { bas }); },
   async rontgen(bas, tuval, ...olcu) { const [m, ay] = await Promise.all([import('./gecis-rontgen.js'), cozul('ay')]); return m.rontgen(tuval, ...olcu, { ay }); },
 };
 const SINIF = { dunya: ['gecis-uzay', 'gecis-dunya'], rontgen: ['gecis-gok', 'gecis-tarama'] };
