@@ -1,5 +1,5 @@
 // “Bütün menşeler” tablosu: ülkelere göre oranlar, damping ve CIF kıymet yazılınca ödenecek tutar. Hesap modules/ulke-tutar.js’te.
-import { ortakKorunma, ortakOnlemNotlari, satirTutarlari, tutarHazirla, ulkeSatirlari } from '../modules/ulke-tutar.js';
+import { araToplamNedeni, ortakOnlemNotlari, satirTutarlari, tutarHazirla, ulkeSatirlari } from '../modules/ulke-tutar.js';
 
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 const yuzde = v => v === null ? '—' : '%' + v.replace('.', ',');
@@ -34,10 +34,10 @@ function tutarHucresi(s, tutarlar, araToplam) {
     if (t.rejim) td.append(el('small', t.rejim, 'mense-rejim'));
     if (t.toplam === null) td.append(el('span', 'Eksik', 'mense-onlem'), el('small', t.eksik.join(', ')));
     else if (t.damping) {
-      const { enAz, enCok } = t.damping;
-      td.append(el('small', 'damping uygulanırsa'), el('strong', enAz === enCok ? tl(enAz) : tl(enAz) + ' – ' + tl(enCok)), el('small', 'uygulanmazsa'), el('strong', tl(t.toplam)));
-      if (araToplam) td.append(el('small', 'ara toplam, korunma önlemi hariç'));
-    } else td.append(el('strong', tl(t.toplam)), ...(s.onlem || araToplam ? [el('small', 'ara toplam, önlem hariç')] : []));
+      const { enAz, enCok, sart } = t.damping;
+      td.append(el('small', 'damping uygulanırsa'), el('strong', enAz === enCok ? tl(enAz) : tl(enAz) + ' – ' + tl(enCok)), ...(sart ? [el('small', sart)] : []), el('small', 'uygulanmazsa'), el('strong', tl(t.toplam)));
+      if (araToplam) td.append(el('small', 'ara toplam, ' + araToplam));
+    } else td.append(el('strong', tl(t.toplam)), ...(s.onlem || araToplam ? [el('small', 'ara toplam, ' + (araToplam || 'önlem hariç'))] : []));
   }
   if (tutarlar.length > 1) td.append(el('small', 'Eldeki menşe belgesine uyanı geçerlidir.'));
   return td;
@@ -50,7 +50,7 @@ export function ulkeKarsilastirma({ gtip, tarih, gv, igv, tpsa, secili }) {
   const giris = el('div', '', 'mense-giris'), elle = el('div', '', 'mense-elle'), durum = el('p', '', 'mense-durum'), tablo = el('div'), kapsam = el('div');
   durum.setAttribute('role', 'status');
   const emyVar = satirlar.some(s => Number(s.emy ?? 0) > 0);
-  const araToplam = ortakKorunma(tpsa, gtip, tarih);
+  const araToplam = araToplamNedeni(tpsa, gtip, tarih);
   let sorulan = '', zaman;
   const gecikmeli = () => { clearTimeout(zaman); zaman = setTimeout(ciz, 150); };
 
@@ -90,7 +90,7 @@ export function ulkeKarsilastirma({ gtip, tarih, gv, igv, tpsa, secili }) {
   ciz();
 
   const notlar = ortakOnlemNotlari(tpsa, gtip, tarih).map(m => el('p', m, 'mense-onlem'));
-  if (satirlar.some(s => s.onlem)) notlar.push(muted('Damping yalnız tebliğdeki ürün tanımına uyan eşyada alınır; oran üretici firmaya göre değişebilir.'));
+  if (satirlar.some(s => s.onlem)) notlar.push(muted('Damping yalnız tebliğdeki ürün tanımına uyan eşyada alınır; oran üretici firmaya ya da ürünün özelliğine göre değişebilir.'));
   notlar.push(muted('Listede adı geçmeyen ülkeler Diğer Ülkeler satırındadır. İndirimli oranlar yalnız geçerli dolaşım veya menşe belgesiyle (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi) uygulanır; belge yoksa Diğer Ülkeler oranı alınır.'));
   if (satirlar.some(s => s.dto)) notlar.push(muted('Bu kodun dipnotunda DTÖ üyesi olmayan ülkeler için ayrı yükümlülük var. Üyeliği doğrulanmamış ülkelerde oran “—” olabilir; dipnotu görmek için ülkeyi seç.'));
   if (satirlar.some(s => s.gv === null && !s.dto)) notlar.push(muted('“—”: bu GTİP için tabloda sayısal oran yok (ör. bileşime göre hesaplanan tarım ürünü); sıfır sayılmaz.'));

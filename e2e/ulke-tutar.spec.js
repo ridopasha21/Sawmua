@@ -44,3 +44,13 @@ test('birden çok menşe rejiminde her tutar adıyla; korunma varsa ara toplam',
   await page.fill('[name=mense-kiymet]', '100000');
   await expect(satir(page, 'Diğer Ülkeler ve')).toContainText('ara toplam, önlem hariç');
 });
+
+test('önlem listesi yüklenmezse tutarın yanında yazar; gramaj şartı tutarda görünür', async ({ page }) => {
+  await page.goto('/kart/?gtip=540761301000'); await ac(page);
+  await page.fill('[name=mense-kiymet]', '100000');
+  await expect(satir(page, /Çin/).locator('.mense-tutar').filter({ hasText: '110 g/m² ve altı %21,13; üstü %42,44' })).toHaveCount(1);
+  await page.route('**/tpsa.json', r => r.abort());
+  await page.goto('/kart/?gtip=390410000019'); await ac(page);
+  await page.fill('[name=mense-kiymet]', '100000');
+  await expect(satir(page, 'Diğer Ülkeler ve').locator('.mense-tutar')).toContainText('ara toplam, önlem doğrulanmadı');
+});

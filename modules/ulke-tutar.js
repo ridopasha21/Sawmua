@@ -9,6 +9,9 @@ import { menseTablosu } from './mense.js';
 import { dampingBul, dampingSatiri, korunmaBul, korunmaDonemi, trTarih, ulkeUyar } from './tpsa.js';
 
 const SIFIR = { tutar: '0' };
+// Listedeki aralığın neye göre ayrıldığı yalnız tebliğden okunmuşsa yazılır; okunmamışsa neden tahmin edilmez.
+// 5407, Çin: Tebliğ 2026/15 (RG 06.05.2026) m.5/1.
+const ARALIK_SARTI = [{ onek: '5407', mense: 'Çin', oran: '21.13|42.44', metin: '110 g/m² ve altı %21,13; üstü %42,44' }];
 const kurus = k => k / 100n + '.' + (k % 100n).toString().padStart(2, '0');
 
 /** “%10,48-%27,00”, “%12, %16, %24” → { enAz: '10.48', enCok: '27' }. Birim başına tutar, üst sınır ya da çözülemeyen metin → null. */
@@ -27,14 +30,16 @@ export function ulkeOnlemi(tpsa, gtip, tarih, ulke) {
   for (const r of kayitlar) {
     const notlar = [], y = yuzdeAraligi(r.oran), ad = r.tur.startsWith('SK') ? 'Telafi edici vergi' : 'Damping';
     const sonraki = Boolean(r.rgTarih && tarih < r.rgTarih), indirimli = (r.aciklama ?? []).some(n => /düşürülerek|askıya/i.test(n));
-    if (y && y.enAz !== y.enCok || r.firma) notlar.push('firmaya göre');
+    const degisken = y && y.enAz !== y.enCok, sart = !degisken ? '' : ARALIK_SARTI.find(x => gtip.startsWith(x.onek) && r.menseAdi === x.mense && x.oran === y.enAz + '|' + y.enCok)?.metin
+      ?? 'firmaya ya da ürün özelliğine göre değişir; ayrım Tebliğ ' + r.teblig;
+    if (r.firma) notlar.push('firmaya göre'); else if (sart) notlar.push(sart);
     if (!y) notlar.push('tutara eklenmedi');
     if (r.gecici) notlar.push('geçici önlem, teminat');
     if (sonraki) notlar.push(trTarih(r.rgTarih) + ' tarihli tebliğ; öncesi için önceki tebliğe bak');
     if (indirimli) notlar.push('kısmen askıda ya da indirimli; tebliğe bak');
     if (!tek) notlar.push('birden çok önlem var; eşyaya uyan uygulanır');
     satirlar.push(ad + ' ' + (r.oran || 'oranı listede yok') + (notlar.length ? ' (' + notlar.join('; ') + ')' : '') + ' · yalnız tebliğdeki ürün: ' + r.madde);
-    if (tek && y && !r.firma && !r.gecici && !sonraki && !indirimli) aralik = y;
+    if (tek && y && !r.firma && !r.gecici && !sonraki && !indirimli) aralik = { ...y, sart };
   }
   for (const r of korunmaBul(tpsa, gtip).kesin.filter(r => !r.tumUlkeler && ulkeUyar(r, ulke))) satirlar.push(korunmaMetni(r, tarih));
   return satirlar.length ? { satirlar, aralik } : null;
@@ -89,11 +94,15 @@ export function tutarHazirla({ gtip, tarih, kiymet }) {
   };
 }
 
-/** Bütün ülkelere uygulanan, tutara girmeyen korunma önlemi var mı? Varsa her tutar ara toplamdır. */
-export const ortakKorunma = (tpsa, gtip, tarih) => Boolean(tpsa) && !guncelListeUyarisi(tarih) && korunmaBul(tpsa, gtip).kesin.some(r => r.tumUlkeler);
+/** Bütün satırları ara toplam yapan durum: bütün ülkelere korunma önlemi ya da doğrulanamayan önlem listesi. Yoksa ''. */
+export function araToplamNedeni(tpsa, gtip, tarih) {
+  if (!tpsa || guncelListeUyarisi(tarih)) return 'önlem doğrulanmadı';
+  if (korunmaBul(tpsa, gtip).kesin.some(r => r.tumUlkeler)) return 'önlem hariç';
+  return [dampingBul, korunmaBul].some(f => f(tpsa, gtip).olasi.length) ? 'önlem doğrulanmadı' : '';
+}
 
 /**
- * Bir satırın tutarları (kuruş): [{ rejim, toplam, damping: { enAz, enCok } | null, eksik: [ad] }]. Eksik vergi varsa toplam null.
+ * Bir satırın tutarları (kuruş): [{ rejim, toplam, damping: { enAz, enCok, sart } | null, eksik: [ad] }]. Eksik vergi varsa toplam null.
  * Ülke birden çok menşe rejimine giriyorsa hangisinin uygulanacağını belge belirler; biri seçilmez, her rejim adıyla ayrı döner.
  */
 export function satirTutarlari(satir, veri) {
@@ -124,5 +133,5 @@ function rejimTutari(satir, { gtip, tarih, kiymet, gv, igv, oranlar = {}, hazir 
   const temel = topla(hesapla('')), a = satir.onlem?.aralik;
   if (temel.toplam === null || !a) return { toplam: temel.toplam, eksik: temel.eksik, damping: null };
   const ile = oran => topla(hesapla(fixed(mul(decimal(kurus(temel.cif), 'CIF'), mul(decimal(oran, 'Damping oranı'), [1n, 100n]))))).toplam;
-  return { toplam: temel.toplam, eksik: [], damping: { enAz: ile(a.enAz), enCok: ile(a.enCok) } };
+  return { toplam: temel.toplam, eksik: [], damping: { enAz: ile(a.enAz), enCok: ile(a.enCok), sart: a.sart } };
 }

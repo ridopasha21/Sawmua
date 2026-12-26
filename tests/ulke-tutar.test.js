@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ortakKorunma, ortakOnlemNotlari, satirTutarlari, tutarHazirla, ulkeSatirlari, yuzdeAraligi } from '../modules/ulke-tutar.js';
+import { araToplamNedeni, ortakOnlemNotlari, satirTutarlari, tutarHazirla, ulkeSatirlari, yuzdeAraligi } from '../modules/ulke-tutar.js';
 import { ULKELER } from '../modules/mense.js';
 
 const oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url)));
@@ -30,7 +30,7 @@ test('tutar elle yapılan hesapla aynı: GV, İGV ve KDV zinciri', () => {
 test('damping KDV matrahına girer; önlemli ülke Diğer Ülkeler’den ayrılır', () => {
   const k = kur('390410000019');
   // ABD: CIF 100.000, GV %6,5, damping %7,93, KDV %20
-  assert.deepEqual(k.tutar('ABD'), { rejim: '', toplam: 2780000n, eksik: [], damping: { enAz: 3731600n, enCok: 3731600n } });
+  assert.deepEqual(k.tutar('ABD'), { rejim: '', toplam: 2780000n, eksik: [], damping: { enAz: 3731600n, enCok: 3731600n, sart: '' } });
   assert.deepEqual(k.bul('ABD').ulkeler, ['ABD']);
   assert.equal(k.bul('ABD').digerUlkeler, false);
   assert.equal(k.bul('Arjantin').digerUlkeler, true);
@@ -70,7 +70,16 @@ test('birden çok menşe rejimi: biri seçilmez, her rejimin tutarı adıyla dö
 
 test('önlemin ürün şartı yazılır; bütün ülkelere korunma varsa tutar ara toplamdır', () => {
   assert.match(kur('390410000019').bul('ABD').onlem.satirlar[0], /yalnız tebliğdeki ürün: PVC-S/);
-  assert.equal(ortakKorunma(tpsa, '550320000011', tarih), true);
-  assert.equal(ortakKorunma(tpsa, '390410000019', tarih), false);
+  assert.equal(araToplamNedeni(tpsa, '550320000011', tarih), 'önlem hariç');
+  assert.equal(araToplamNedeni(tpsa, '390410000019', tarih), '');
   assert.match(ortakOnlemNotlari(tpsa, '550320000011', tarih).join(' '), /askıya alınmış olabilir/);
+});
+
+test('aralığın nedeni tahmin edilmez; liste doğrulanmadıysa her tutar ara toplamdır', () => {
+  const k = kur('540761301000'); // Çin: 2026/15 m.5/1, oran gramaja göre
+  assert.equal(k.tutar('Çin').damping.sart, '110 g/m² ve altı %21,13; üstü %42,44');
+  assert.doesNotMatch(k.bul('Çin').onlem.satirlar.join(), /firmaya/);
+  assert.match(kur('550921000000').bul('Malezya').onlem.satirlar[0], /firmaya ya da ürün özelliğine göre değişir; ayrım Tebliğ 2026\/32/);
+  assert.equal(araToplamNedeni(null, '390410000019', tarih), 'önlem doğrulanmadı');
+  assert.equal(araToplamNedeni(tpsa, '390410000019', '2025-06-01'), 'önlem doğrulanmadı');
 });
