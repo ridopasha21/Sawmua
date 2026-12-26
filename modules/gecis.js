@@ -4,7 +4,7 @@ import { sahneOynar } from './animasyon.js';
 
 const kok = new URL('../', import.meta.url);
 // Sahne göründükten SURE kadar sonra yola çıkılır; yeni sayfa bu sırada iner. Dokunuştan açılan sayfaya bütünü yaklaşık 2,4 saniyedir. Sahne BEKLE içinde hazır olmazsa (ağır cihaz, yavaş ağ) beklenmez, sayfaya gidilir.
-const SURE = 1980, CIKIS = 350, BEKLE = 900, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
+const SURE = 1780, CIKIS = 350, BEKLE = 900, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
 let ortu = null, zaman = 0, kare = 0;
 
 const bolumAdi = (u, site = kok.href) => new URL(u).pathname.slice(new URL(site).pathname.length).replace(/index\.html$/, '').replace(/\/$/, '');

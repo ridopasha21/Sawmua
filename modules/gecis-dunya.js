@@ -6,7 +6,7 @@ import { KARA, TURKIYE } from './gecis-dunya-noktalari.js';
 
 const RAD = Math.PI / 180, R = 2, EV = [35, 39], KAFES = 92000, YURT = .155, TANE = 430, UCAK_TANE = 420;
 /** Sahnenin tamamlandığı an (sn): her şey birlikte yavaşlayıp durmuş, altın Türkiye ortada. Sayfa bu durgunlukta değişir. */
-export const SON = 2.05;
+export const SON = 1.9;
 /** Uçağın boyunun yarısı (telefonda, ekran noktası). */
 export const UCAK_BOY = 4.6;
 /** Ticaret yollarının uzak uçları (boylam, enlem). Türkiye'den bakınca yönleri birbirinden ayrıdır, yan yana iki yol çift çizgi gibi görünmez; uzun yollar kenardan aşıp dünyanın arkasına dolanır. */
