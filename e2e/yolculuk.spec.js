@@ -1,9 +1,18 @@
-import { test, expect as temel } from './ortak.js';
+import { BUGUN, test, expect as temel } from './ortak.js';
 const expect = temel.configure({ timeout: 25_000 });   // geçiş birkaç saniye sürer
 
 // Sayfa geçişini tarayıcı kendisi iptal edebilir (yeni sayfanın stili geç geldiyse); geçiş oynamadan sayfa açılır, sitenin hatası değildir.
 const hataTopla = page => { const l = []; page.on('pageerror', e => { if (!/^(Transition was|ViewTransition)/.test(e.message)) l.push(e.message); }); return l; };
 const sahneAcik = page => page.addInitScript(() => { delete window.sahneKapali; });
+// Site yavaş cihazda sahneyi bilerek atlar ya da erken bitirir (gecis.js: BEKLE, anasayfa-yolculuk.js: yavas). Test makinesi yavaşken sınanan bu olmasın diye sayfanın saati durdurulur: sahne hazırlanırken süre işlemez.
+async function saatiDurdur(page) { const an = new Date(BUGUN + 'T12:00:00+03:00'); await page.clock.setFixedTime(an); await page.clock.pauseAt(an); }
+/** Bölüm bağlantısına dokunur; sahne ekrana gelince saat yeniden işler. */
+async function gecir(page, dokun, parca = '.gecis canvas') {
+  await saatiDurdur(page);
+  await dokun();
+  await expect(page.locator(parca)).toBeAttached();
+  await page.clock.resume();
+}
 
 for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dokununca normal sayfaya döner: ' + tema, async ({ page }) => {
   test.setTimeout(90_000);
@@ -11,14 +20,16 @@ for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dok
   await page.emulateMedia({ colorScheme: tema });
   await page.setViewportSize({ width: 390, height: 664 });
   await sahneAcik(page);
+  await saatiDurdur(page);
   await page.goto('/');
   const sahne = page.locator('.yolculuk');
   await expect(sahne.locator('canvas')).toBeVisible();
   // Boş tuval birkaç KB'lık düz bir resim olurdu; çizilmiş sahne çok daha büyüktür.
-  await expect.poll(async () => (await sahne.locator('canvas').screenshot()).length, { timeout: 10000 }).toBeGreaterThan(40000);
-  // Yavaş makinede sahne dokunulmadan da sayfaya dönebilir; dokunulamıyorsa tek geçerli neden budur.
-  const dokunuldu = await sahne.locator('canvas').click({ position: { x: 190, y: 200 }, timeout: 5000 }).then(() => true, () => false);
-  if (!dokunuldu) expect(await page.locator('.yolculuk:not(.donuyor,.bitti)').count()).toBe(0);
+  await expect.poll(async () => { await page.clock.runFor(200); return (await sahne.locator('canvas').screenshot()).length; }).toBeGreaterThan(40000);
+  await expect(sahne).not.toHaveClass(/donuyor/);
+  await sahne.locator('canvas').click({ position: { x: 190, y: 200 } });
+  await expect(sahne).toHaveClass(/donuyor/);   // sayfaya kendiliğinden değil, dokunulduğu için döner
+  await page.clock.resume();
   await expect(sahne).toHaveCount(0, { timeout: 20000 });
   await expect(page.locator('html')).not.toHaveClass(/acilis/);
   await expect(page.getByRole('heading', { name: 'Gümrük Asistanı' })).toBeVisible();
@@ -39,8 +50,7 @@ for (const bolum of ['akademi', 'kart']) test('Bölüme geçerken dünya oynar, 
   await sahneAcik(page);
   await page.goto('/mevzuat/');
   await page.waitForLoadState('networkidle');
-  await page.locator(`a[href="../${bolum}/"]:visible`).first().click({ noWaitAfter: true });
-  await expect(page.locator('.gecis-dunya')).toBeAttached({ timeout: 2000 });
+  await gecir(page, () => page.locator(`a[href="../${bolum}/"]:visible`).first().click({ noWaitAfter: true }), '.gecis-dunya');
   await expect(page).toHaveURL(new RegExp(`/${bolum}/$`));
   await expect(page.locator('.gecis')).toHaveCount(0);
   await expect(page.locator('main')).toBeVisible();
@@ -78,14 +88,14 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
     requestAnimationFrame(bak);
   }), oku = () => page.evaluate(() => Object.fromEntries(Object.entries(sessionStorage).map(([k, v]) => [k, Number(v)])));
   await olc();
-  await page.evaluate(() => document.querySelector('a[href="../akademi/"]').click());
+  await gecir(page, () => page.evaluate(() => document.querySelector('a[href="../akademi/"]').click()));
   await expect(page).toHaveURL(/\/akademi\/$/);
   await expect(page.locator('.gecis')).toHaveCount(0);
   const dunya = await oku();
   expect(dunya.sure).toBeGreaterThan(600); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(300); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
   await page.waitForLoadState('networkidle');
   await olc();
-  await page.evaluate(() => document.querySelector('a[href="../kart/"]').click());
+  await gecir(page, () => page.evaluate(() => document.querySelector('a[href="../kart/"]').click()));
   await expect(page).toHaveURL(/\/kart\/$/);
   await expect(page.locator('.gecis')).toHaveCount(0);
   const kart = await oku();
