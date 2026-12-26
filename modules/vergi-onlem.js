@@ -3,6 +3,7 @@
 // KEMT bu modülü kullanmaz; KEMT'in vergi düzeni ayrıdır.
 import { SON_DONEM } from './donem.js';
 import { gtipTaxes } from './gtip-tax.js';
+import { payMetni, tarimPayi } from './tarim-payi.js';
 import { donemUyarilari, emyDipnotlari, tabloOrani, uyariMetni } from './gumruk-tablosu.js';
 import { atifliMetin } from './madde-metni.js';
 import { kosulluUyarilar, ulkeBul } from './mense.js';
@@ -80,9 +81,13 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
   // Geçmiş yılda tabloda oranı olmayan ya da menşeye bağlı yükümlülükler (gumruk-tablosu.js donemUyarilari)
   const uyarilar = donemUyarilari(d, tarih, ulke?.ad), kesinUyari = uyarilar.filter(u => !u.menseBos);
   dipListe.push(...uyarilar.map(uyariMetni));
+  // İşlenmiş tarım ürünü: tarım payı, ek mali yükümlülük olarak alınır (III sayılı liste).
+  const pay = tarimPayi(d, tarih), payVar = Boolean(pay && !pay.pay.sifir);
   const satirlar = [
     { bolum: 'vergi', id: 'emy', ad: 'Ek Mali Yükümlülük',
-      ...(kesinUyari.length && !emy ? { durum: 'bilgi', metin: 'Bu tarihte ek mali yükümlülük ayrıca kontrol edilir; açıklama aşağıda.' }
+      ...(payVar ? { durum: 'var', metin: 'Tarım payı: ' + payMetni(pay.pay) + ' (Diğer Ülkeler), gümrük vergisine ek olarak alınır. Tutarı Vergi Masası hesaplar.' }
+        : pay ? { durum: 'yok', metin: 'Diğer Ülkeler sütununda tarım payı 0.' }
+        : kesinUyari.length && !emy ? { durum: 'bilgi', metin: 'Bu tarihte ek mali yükümlülük ayrıca kontrol edilir; açıklama aşağıda.' }
         : emy ? { durum: 'var', metin: '%' + emy.replace('.', ',') + ' (Diğer Ülkeler), gümrük vergisine ek olarak alınır.' }
         : d.startsWith('0902') && dip.diger.length ? { durum: 'var', metin: 'Çayda ton başına ABD doları olarak alınır (tutar dipnotta); hesap için Özel vergi hesabı sayfasını kullan.' }
         : dip.diger.length ? { durum: 'var', metin: 'Tablonun dipnotuna göre gümrük vergisine ek olarak alınır (tutar dipnotta; parantezdeki ülkeler hariç).' }
@@ -91,8 +96,9 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
       ...(dipListe.length ? { liste: dipListe } : {}),
       emyBilgisi: {
         oran: emy,
+        ...(payVar ? { pay: payMetni(pay.pay) } : {}),
         dip,
-        kaynaklar: [...new Set([emy ? gv : null, dipListe.length ? dipKaydi : null].filter(Boolean))],
+        kaynaklar: [...new Set([emy || payVar ? gv : null, dipListe.length ? dipKaydi : null].filter(Boolean))],
       },
       kaynak: gv ? { ad: gv.authority, url: gv.source } : null },
     trtSatiri(d),

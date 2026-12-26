@@ -13,7 +13,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 ## 1. Projenin amacı
 
 1. **Gümrükte işi olan herkes için bağımsız çalışma aracı** (26.12.2026): “Site artık yalnız muayeneye özel olmasın; memur, mükellef ve firma, herkes kullanabilsin.” Önceki amaç yalnız muayene memurlarıydı. Resmî tahakkuk veya belge değildir.
-   - Yorum: Memur araçları (KEMT varakası, kontrol listeleri) yerinde kalır. Ana sayfa ve ortak metinler herkese seslenir; kişi kim olduğunu değil, ne yapmak istediğini seçer. Mükellefe ve firmaya yazılan metin ön hesap ve genel bilgidir; resmî kaynağı gösterir, kişinin kendi dosyası için görüş vermez.
+   - Yorum: Memur araçları (KEMT varakası, kontrol listeleri) yerinde kalır. Ana sayfa ve ortak metinler herkese seslenir; kişi aradığı işi yazar. Mükellefe ve firmaya yazılan metin ön hesap ve genel bilgidir; resmî kaynağı gösterir, kişinin kendi dosyası için görüş vermez.
 2. **Yeni bir muayene memuruna temel eğitim** (17.12.2026): “Bu projenin bir amacı da yeni bir muayene memuruna temel eğitim vermektir.”
    - İlk konular: kıymet ve vergi zinciri, KEMT varakası, yolcu muafiyetleri, GTİP ve sınıflandırma.
    - Eğitim içeriği şimdilik **taslak**; onaylayan kişi henüz yok.
@@ -111,8 +111,8 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - [x] Kullanılmış eşya satırı yalnız ilgili GTİP’lerde görünsün, öbürlerinde kalabalık oluşmasın. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#336).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
 - [ ] Eğitim içeriğini onaylayacak kişi, ikinci bakımcı ve siteyi sınayacak memurlar belli değil.
-- [ ] Sitenin herkese açılması (26.12.2026): ilk adım olan ana sayfa ve ortak metinler onayıyla yayımlandı (işe göre başlama düzeni seçildi). Mükellef ve firma için eksik konular ile rehberlerin yalnız memura yazılmış yerleri proje sahibinin seçimine göre sonra ele alınır.
-- [x] Site geneline arama (26.12.2026): aranan iş hızla bulunsun ve ilgili sekmeye götürsün. “tev” yazan TEV hesabının kendisine, kkdf, ötv, ncts gibi bütün kısaltmalar da kendi yerine gitsin. Ana sayfayla birlikte onayıyla yayımlandı.
+- [ ] Sitenin herkese açılması (26.12.2026): ilk adım olan ana sayfa ve ortak metinler onayıyla yayımlandı. Mükellef ve firma için eksik konular ile rehberlerin yalnız memura yazılmış yerleri proje sahibinin seçimine göre sonra ele alınır.
+- [x] Site geneline arama (26.12.2026): aranan iş hızla bulunsun ve ilgili sekmeye götürsün. “tev” yazan TEV hesabının kendisine, kkdf, ötv, ncts gibi bütün kısaltmalar da kendi yerine gitsin. Ana sayfayla birlikte onayıyla yayımlandı. Ardından işe ve kişiye göre başlama bölümlerine gerek olmadığını, yalnız aramanın yettiğini söyledi; bölüm kalktı.
 
 ## Hukuki Güvence ve Yargı Denetimi (25.12.2026)
 

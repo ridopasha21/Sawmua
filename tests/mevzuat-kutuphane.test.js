@@ -17,7 +17,7 @@ test('dizin: kimlikler tek, tür ve konu tanımlı, tarihler geçerli, adresler 
     assert.ok(TURLER[b.t], b.i); assert.ok(dizin.konular[b.k], b.i); assert.ok(b.a.length > 1, b.i);
     if (b.g) assert.ok(new Date(b.g + 'T00:00:00Z').toISOString().startsWith(b.g), b.i);
     const u = new URL(resmiAdres(b));
-    assert.ok(u.protocol === 'https:' && [...RESMI_ALANLAR, 'risk.ticaret.gov.tr'].includes(u.hostname), b.i + ' ' + u.hostname);
+    assert.ok(u.protocol === 'https:' && [...RESMI_ALANLAR, 'risk.ticaret.gov.tr', 'ggm.ticaret.gov.tr'].includes(u.hostname), b.i + ' ' + u.hostname);
   }
   for (const t of TUR_SIRASI) assert.ok(dizin.belgeler.some(b => TURLER[b.t].ad === t), t + ' boş');
 });
@@ -184,5 +184,17 @@ test('bölüm başlıkları önceki maddenin metninden ayrılır, hiçbir satır
       assert.deepEqual([...B.metin[n].split('\n'), ...ek].filter(Boolean), (x.t ?? '').split('\n').filter(Boolean), `${i} ${x.n}`);
     });
     assert.ok(B.baslik.length > 10, i);
+  }
+});
+
+test('tasarruflu yazılar: duyurularda yayımlananlar listede, son günü geçen “Dönemi geçmiş”', () => {
+  const { yazilar } = JSON.parse(readFileSync(new URL('../scripts/veri/mevzuat/ggm-yazilar.json', import.meta.url), 'utf8'));
+  for (const y of yazilar) {
+    const no = y.sayi.split('-').at(-1), b = dizin.belgeler.find(x => x.i === 'yazi-' + no);
+    assert.ok(b?.x, no); assert.equal(b.g, y.tarih);
+    assert.ok(oku(`metin/${b.i}.json`)[0].t.includes(y.sayi), no);
+    const kod = dizin.yururluk[b.v].kod;
+    assert.equal(kod === 'donem', Boolean(y.bitis) && y.bitis < dizin.kontrol, no);
+    if (y.durum) assert.equal(kod, y.durum, no);
   }
 });

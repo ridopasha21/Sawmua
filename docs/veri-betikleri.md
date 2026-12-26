@@ -14,6 +14,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `karistirma-dizini.mjs` | Pozisyon başlıkları ve notlardaki pozisyon atıfları (`data/tarife/karistirma.json`); ağaç ya da fasıl notları değişince yeniden çalıştırılır, yeni bilgi üretmez |
 | `avci-olcum.mjs` | Tarife Karşılaştırma motorunun isabeti; veri yazmaz. `node scripts/avci-olcum.mjs [başka depo kopyası] [--dokum]` |
 | `import-gv-igv.py` | GV ve İGV |
+| `import-tarim-payi.py` | (III) sayılı liste: işlenmiş tarım ürünlerinde GV ve tarım payı, Tablo 1 ve Tablo 2. `import-gv-igv.py` bu listeyi almaz. 2025 listesi işlenmedi |
 | `import-gv-ulkeler.py` | Ülkelere göre GV (EK-2/EK-4 GTS sektörleri dahil) |
 | `import-igv-ulkeler.py` | İGV ülke sütunları |
 | `import-gozetim.py` (+ `gozetim-tarayici.js`) | Gözetim |
@@ -28,6 +29,8 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `tasit-yazilar.py` | Bakanlığın yayımladığı taşıt tasarruflu yazıları |
 | `import-mevzuat.py`, `mevzuat-indir.py`, `mevzuat-kur.py` | Mevzuat sayfasının künye, metin, bağ ve arama verisi |
 
+`scripts/veri/mevzuat/ggm-yazilar.json`: Gümrükler Genel Müdürlüğünün duyurularında yayımlanan tasarruflu yazıların listesi (Bakanlığın toplu listesinde yoklar). Yeni yazı buraya sayı, tarih, konu ve PDF adresiyle elle eklenir; metni ve bağları betik üretir.
+
 `mevzuat-kur.py` sonunda `mevzuat_rejim.py` rejimleri, `mevzuat_yururluk.py` yürürlük durumunu yazar, `mevzuat_madde.py` madde arama dizinini kurar. Damping, gözetim veya kontenjan verisi yenilenince `mevzuat_yururluk.py` yeniden çalıştırılır. `mevzuat-guncelle.py` Mevzuat’ın günlük güncellemesidir; akşamki zamanlanmış görev çalıştırır, testler geçince birleştirir.
 
 ## Elle yenilenenler
@@ -36,6 +39,9 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 - Sanayi kontenjanları: `data/sanayi-kontenjan.js`; yılbaşı ve Temmuz kararlarıyla.
 
 - 2026'nın ilk aylarının GV ve İGV satırları: `data/gumruk-2026-onceki.js`. Konsolide tablodan önceki günlerde farklı olan satırlar, geçerliliğin değiştiği güne göre durur; biçim dosyanın başında. Yöntem: yılbaşı karar ekleri Resmî Gazete'den okunup bugünkü tabloyla karşılaştırılır, yıl içi değişiklikler günlük fihristlerin tamamı taranarak bulunur. Bakanlığın 2026 değişiklik listesi eksiktir (11002, 11485, 11506 ve 11563 sayılı kararlar orada yok).
+
+  - Ocak 2026: `'2026-02-01'` günündeki satırlar 31.12.2025 durumudur (`data/arsiv/2025/` ve `gumruk-2025-sonraki.js`'ten), yalnız vergisi 1 Ocak'ta artan sütunlarda; düşen sütunda 2026 oranı yazılıdır. 2026'da açılan kodlar, 2025'teki olası kodlarıyla (`data/tarife/korelasyon/2025-2026.json`) karşılaştırılır; vergisi artmış görünen 15 kod `'elle'` bırakıldı, resmî korelasyon tablosu yok.
+  - `import-gv-ulkeler.py`: oranın yanında birden çok dipnot olabilir (“0(1) (2)”). Yalnız bir ülke sütununda duran dipnotlar `sutunDipnot` alanına yazılır, `modules/mense.js` (`sutunDipnotu`) uygular. Konsolide tablodan önce kalkan kodların dipnotları için `--yilbasi-zip` ile yılbaşı Excel'i verilir.
 
 - 2025: `data/gumruk-2025.js` ve `data/arsiv/2025/` yılbaşı Excel'lerinden (9391, 9392) üretilir; yıl içindeki değişiklikler `data/gumruk-2025-sonraki.js` içindedir ve satır, yazılı günden **itibaren** geçerlidir. Bir ülke sütununun tamamını değiştiren kararlar (9794 TPS-OIC; 10130 ve 10131 Katar) ülke tablolarının `sutunDegisim` alanındadır.
   - Sıra: `rejim-zip-duzle.py` (zip klasörlerini düzleştirir, .xls dosyalarını .xlsx yapar) → `import-gv-igv.py --siki --resmi-zip REJİM.zip İGV.zip` → `import-gv-ulkeler.py` ve `import-igv-ulkeler.py` (`--cikti`, `--sutun2`, `--ulke-gruplari`). Ülke betikleri dosyayı baştan yazar; `sutunDegisim` yeniden eklenmelidir.

@@ -45,8 +45,9 @@ export function vergiOzeti(gtip, tarih) {
 // Takip listesi için karşılaştırılabilir kısa oran imzası.
 export const oranImzasi = ozet => Object.fromEntries(TURLER.map(t => [t, ozet?.[t]?.durum === 'oran' || ozet?.[t]?.durum === 'uygulanmaz' ? ozet[t].metin : ozet?.[t]?.durum ?? 'yok']));
 
+// Şu an kaydı olmayan oran (yeni yılın verisi işlenmemiş olabilir) değişiklik sayılmaz.
 export function takipFarki(onceki, simdi) {
-  return TURLER.filter(t => (onceki?.[t] ?? null) !== (simdi?.[t] ?? null)).map(t => ({ tur: t, eski: onceki?.[t] ?? '—', yeni: simdi?.[t] ?? '—' }));
+  return TURLER.filter(t => (simdi?.[t] ?? 'yok') !== 'yok' && (onceki?.[t] ?? null) !== simdi[t]).map(t => ({ tur: t, eski: onceki?.[t] ?? '—', yeni: simdi?.[t] ?? '—' }));
 }
 
 // Kartın altındaki “veriler güncel” satırı.

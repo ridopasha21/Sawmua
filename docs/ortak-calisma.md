@@ -320,7 +320,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 26.12.2026 · Claude · Site herkese sesleniyor
 
 - Proje sahibinin kararıyla site yalnız muayene memuru için değil. Yeni metin yazarken okuyanın memur, mükellef, müşavir, firma ya da yolcu olabileceği düşünülür; memura özgü iş (KEMT, kontrol listesi) öyle olduğu belli edilerek kalır.
-- Ana sayfadaki “Ne yapmak istiyorsun?” satırları var olan bölümlere götürür. Yeni satır, ancak işi bitiren bir bölüm varsa eklenir.
+- Ana sayfada başlangıç yeri yalnız arama alanıdır. İşe göre sekiz bağlantılık bölüm aynı gün proje sahibinin isteğiyle kalktı; o işlerin sözleri aramada bulunur, geri eklenmez.
 - `kemt/index.html`: yalnız yan menüdeki marka alt yazısı değişti (“Gümrük çalışma paneli”). Hesap, form ve çıktı aynı.
 - Site araması: ana sayfanın en üstünde alan, diğer sayfalarda `panel.js`’in eklediği “Ara” düğmesi (KEMT dahil; hesaba ve çıktıya dokunmaz). Yeni sayfa, sekme ya da hesap formu ekleyen `data/site-arama.js` dosyasına bir satır yazar. Satırın adı gidilen yerin gerçekte ne yaptığını söyler; aynı iş için iki yer varsa hesap yapan önce gelir.
 - `modules/yer-ac.js`: `sayfa/#kimlik` adresi, kimlik kapalı sekmede, açılır bölümde ya da sonradan çizilen soruda olsa da orayı açar. Yeni sekmeye `t-<ad>`, soruya `sss-<no>` kimliği verilirse ek kod gerekmez.
@@ -341,7 +341,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Yeni veri `data/gumruk-2026-onceki.js`; `modules/gumruk-tablosu.js` tarihe göre okur. Ülke tabloları (`gvUlkeleriYukle`, `igvUlkeleriYukle`) artık verilen günün oranlarıyla döner; başka tarihte yeniden çağrılmalıdır.
 - Süreli dipnotlar (`tarihliDipnotOrani`) DÜ oranını ve daha yüksek ülke sütunlarını değiştirir. Koşullu ya da ülkeye özgü dipnot bu kalıba uymaz.
 - Denetlenecek kaynaklar: Resmî Gazete 31.12.2025 3. mükerrer (10790, 10791); 07.03 (11002), 12.03 (11032), 03.04 (11147), 25.04 (11206), 11.07 (11506, 11507, 11508) ve 27.08.2026 (11644).
-- Maviş’in ilk denetiminden sonra (26.12.2026): otomatik oran 01.02.2026’da başlar (10790 ve 10791 geçici m.1; 2025 işlenince Ocak açılacak); “DTÖ üyesi olmayan ülkeler” dipnotu `dtoDipnotu` ile okunur, `modules/mense.js` içindeki `DTO_BELIRSIZ` ülkelerinde oran elle girilir (wto.org sunucudan kapalı; üyelik listesi resmî kaynaktan doğrulanmadı); 7007.19.80.00.23’ün 10 ve 22 numaralı dipnotları eklendi.
+- Maviş’in ilk denetiminden sonra (26.12.2026): otomatik oran 01.02.2026’da başlardı, Ocak aynı gün ayrı işle açıldı (aşağıdaki “Ocak 2026” kaydı); “DTÖ üyesi olmayan ülkeler” dipnotu `dtoDipnotu` ile okunur, `modules/mense.js` içindeki `DTO_BELIRSIZ` ülkelerinde oran elle girilir (wto.org sunucudan kapalı; üyelik listesi resmî kaynaktan doğrulanmadı); 7007.19.80.00.23’ün 10 ve 22 numaralı dipnotları eklendi.
 - `kemt/calculate.js` ve `kemt/app.js`: oranı menşenin DTÖ üyeliğine bağlı kodlarda (`menseyeBagli`) GV/İGV kendiliğinden kullanılmaz, elle girilene kadar eksik sayılır; hesabın kalanı değişmedi. KEMT’te 01.02.2026’dan başlayarak GV ve İGV artık kendiliğinden dolar.
 
 ### 26.12.2026 · Claude → Maviş · 2025 yılının GV, İGV, ÖTV ve KDV oranları
@@ -359,3 +359,19 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - `modules/gtip-picker.js`: başlığa (`.gtip-option-heading`) tıklanınca `headingSuggestions` o başlığın altındaki bütün 12 haneli kodları listeler. Alana yalnız 12 haneli satır yazılır; başlıktan kod tahmin edilmez.
 - `kemt/` dosyaları, tarife verisi ve hesap değişmedi.
+
+### 26.12.2026 · Claude · Ocak 2026 oranları ve sütun dipnotları
+
+- `data/gumruk-2026-onceki.js`: `ilkGun` 01.01.2026; `'2026-02-01'` satırları 10790 ve 10791 geçici m.1 gereği Ocak'ta süren eski oranlardır. `gecis` artık güne göre kayıt tutar.
+- Okuma: madde vergisi artan eşyayı korur. Aynı kodda bazı ülkelerin vergisi artıp bazılarınınki düştüyse (ör. 3926.20.00.00.19) her sütun ayrı değerlendirildi.
+- `data/gumruk/ulkeler.json` ve `data/arsiv/2025/ulkeler.json`: `sutunDipnot` alanı eklendi, boş okunan birinci sütun hücreleri düzeltildi (2026'da 67, 2025'te 33 kod).
+- `kemt/` dosyaları değişmedi; KEMT Ocak 2026 tarihinde oranı kendiliğinden getirir.
+- Maviş'in ilk denetiminden sonra: 7480 sayılı Karar'ın ek mali yükümlülüğü `data/emy-7480.js` içinde, 31.01.2026'ya kadar uyarı ve elle giriş olarak durur (10804 kaldırdı). `import-gv-igv.py` artık İGV'nin harfli dipnotlarını da okur; 2025 ve 2026 dosyalarına eklendi, oranlar değişmedi. `uyarilar` 2026 verisinde de çalışır, `haric` alanı eklendi.
+- İkinci denetimden sonra: 2026'da açılan ve vergisi artmış görünen kodlar Ocak'ta elle; 7007 ve 7020'nin A.TR dipnotu (22) Ocak'ta teyit uyarısıyla gösterilir.
+
+### 26.12.2026 · Claude → Maviş · İşlenmiş tarım ürünlerinde GV ve tarım payı
+
+- `data/tarim-payi-2026.js` (üreten: `scripts/import-tarim-payi.py`), `modules/tarim-payi.js`. 3350 sayılı Karar m.9/4 ve m.10/4, (III) sayılı liste, Tablo 1 ve Tablo 2.
+- Denetlenecek kaynak: Resmî Gazete 31.12.2025/33124 (3. mükerrer), 10790 sayılı Karar s. 369–388; yıl içinde yalnız 11506 m.6 (11.07.2026; 2106.90.98.00.19'a dipnot 3).
+- `kemt/calculate.js`: tarım payı alınan kodda EMY tutarı girilmeden KDV kendiliğinden hesaplanmaz. `kemt/app.js`: EMY satırının üstünde payın notu. Sütunlar ve çıktı değişmedi.
+- Ocak 2026 elle: artan vergide 2025 oranı sürer (10790 geçici m.1), 2025 listesi işlenmedi. Bosna-Hersek GV sütununda var, tarım payı sütununda yok; payı elle.

@@ -7,7 +7,7 @@ import { adaGoreAra, indeks } from '../modules/gtip-ad-arama.js';
 const kok = new URL('../', import.meta.url), oku = yol => readFileSync(new URL(yol, kok), 'utf8'), json = yol => JSON.parse(oku(yol));
 const sayfalar = readdirSync(kok, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(new URL(d.name + '/index.html', kok))).map(d => d.name + '/');
 const yollar = HEDEFLER.map(h => h.yol), sayfasi = yol => yol.split(/[?#]/)[0], yeri = yol => yol.split('#')[1];
-const htmller = new Map(sayfalar.map(s => [s, oku(s + 'index.html')]));
+const htmller = new Map(['./', ...sayfalar].map(s => [s, oku(s + 'index.html')]));
 const sorular = await sorulariTopla(s => import(`../data/${s}/sss.js`));
 const cetvel = Array.from({ length: 10 }, (_, d) => json(`data/tgtc/${d}.json`)), adlar = indeks(cetvel.flat()), dizin = json('data/mevzuat/dizin.json');
 const kaynak = { sorular: async () => sorular, mevzuat: async () => dizin, cetvel: async d => cetvel[d], esya: async q => adaGoreAra(adlar, q, 1) };
@@ -61,6 +61,8 @@ const DENEMELER = [
   ['almanyadan araba getirmek', 'tasit/#kim'], ['araç süresi doldu', 'tasit/#neyap'], ['ihracat nasıl yapılır', 'muayene-rehber/?mod=ihracat'], ['dahilde işleme', 'muayene-rehber/?mod=ihracat'], ['ata karnesi', 'muayene-rehber/?mod=ihracat'],
   ['menşe şahadetnamesi', 'mense/#belge-sahadet'], ['serbest ticaret anlaşması', 'mense/#anlasmalar'], ['noksan kıymet cezası', 'kiymet/#ceza-form'], ['müşavirlik sınavı', 'akademi/'],
   ['2019 tarife', 'tarife-yil/'], ['yıllara göre tarife', 'tarife-yil/'], ['petrol muafiyeti', 'kart/?q=PETR1%20PETR2'], ['ikinci el makine', 'kart/?q=ikinci%20el%20makine'], ['itiraz', 'hukuki-guvence/'],
+  // Ana sayfadan kalkan “Ne yapmak istiyorsun?” satırları
+  ['Yurt dışından sipariş verdim', 'kargo/'], ['Yolculuktan eşya getiriyorum', 'yolcu/'], ['Yabancı plakalı araçla geliyorum', 'tasit/#kim'], ['Eşya ithal edeceğim', 'kart/'], ['Eşya ihraç edeceğim', 'muayene-rehber/?mod=ihracat'], ['Vergi hesaplayacağım', 'hesap/'], ['GTİP’imden emin değilim', 'avci/'], ['Muayene yapıyorum', './#muayene'], ['muayene', './#muayene'],
   // Yazım yanlışı ve Türkçe harfsiz yazım
   ['telefn getirmek', 'yolcu/#sss-b1'], ['sigra vergisi', 'hesap/#tutun'], ['trnasit', 'muayene-rehber/?mod=transit'], ['gozetim', 'sorf/?onlem=gozetim'], ['mense sahadetnamesi', 'mense/#belge-sahadet'], ['GÜMRÜK TARİFE CETVELİ', 'kart/'],
   // Kod, eşya adı, mevzuat

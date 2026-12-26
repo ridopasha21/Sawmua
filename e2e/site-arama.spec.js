@@ -59,6 +59,16 @@ for (const [yol, secici] of [['/mense/#tev', '#t-tev[aria-selected=true]'], ['/m
     await expect(page.locator(secici)).toBeInViewport();
   });
 
+test('“muayene” kapalı Muayene başlığını açar', async ({ page }) => {
+  await page.goto('/');
+  await alan(page).fill('muayene yapıyorum'); await alan(page).press('Enter');
+  await expect(page.locator('.mua-grup')).toHaveAttribute('open', '');
+  await expect(page.locator('#muayene')).toBeInViewport();
+  await page.goto('/hesap/'); await page.keyboard.press('Control+k');
+  await alan(page).fill('muayene'); await alan(page).press('Enter');
+  await expect(page).toHaveURL(/\/#muayene$/); await expect(page.locator('.mua-grup')).toHaveAttribute('open', '');
+});
+
 test('Önlem aramasından GTİP sörfü o önlemin süzgeciyle açılır', async ({ page }) => {
   await page.goto('/sorf/?onlem=damping');
   await expect(page.locator('#kapsam')).toHaveValue('hepsi');

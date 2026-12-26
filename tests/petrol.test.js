@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { PETROL_KODLARI, petrolBul, petrolSorgu } from '../modules/petrol.js';
 import { petrolPanel } from '../modules/petrol-panel.js';
+import { petrolTutarlari } from '../modules/petrol-hesap.js';
 import { KAYNAKLAR, SARTLAR, SATIRLAR, petrolFarki, petrolSatirlari, satirGunde } from '../data/petrol-muafiyeti.js';
 
 const agacYeri = new URL('../data/tarife/agac/', import.meta.url);
@@ -61,6 +62,61 @@ test('Arama ile üretim farkı satırlardan türer: ayrılanlar KDV ve ÖTV, hi�
   assert.deepEqual(makine.ayni, [['alinmaz', ['Gümrük vergisi', 'İlave gümrük vergisi', 'Damga vergisi ve harç']], ['belirsiz', ['Dampinge karşı vergi', 'Ek mali yükümlülük', 'KKDF']]]);
   assert.ok(Object.fromEntries(eski.ayni).belirsiz.includes('İlave gümrük vergisi'));
   assert.deepEqual(adlar(tasit).sort(), SATIRLAR.map(s => s.ad).sort()); assert.equal(adlar(makine).length, SATIRLAR.length - 1);
+});
+
+// Beklenen tutarlar elle kuruldu: CIF 100.000 TL.
+const tutarlar = (gtip, tarih = '2026-12-26', oranlar = {}, kiymet = '100.000,00', tescilli = null) => petrolTutarlari({ gtip, tarih, kiymet, oranlar, tescilli, satirlar: petrolSatirlari(gtip.slice(0, 6), tarih) });
+const tl = n => BigInt(Math.round(n * 100));
+
+test('Vergi tutarı: arama, üretim ve muafiyetsiz ithalat; alınmayan vergi KDV matrahına girmez', () => {
+  const r = tutarlar('820713000000'), s = Object.fromEntries(r.satirlar.map(x => [x.key, x]));
+  assert.deepEqual([s.gv.muafiyetsiz.tutar, s.igv.muafiyetsiz.tutar, s.kdv.muafiyetsiz.tutar], [tl(2700), tl(25000), tl(25540)]);
+  assert.deepEqual([s.gv.arama.durum, s.igv.uretim.durum, s.kdv.arama.durum, s.kdv.uretim.durum], ['alinmaz', 'alinmaz', 'alinmaz', undefined]);
+  assert.equal(s.kdv.uretim.tutar, tl(20000)); // 127.700 değil, 100.000 üzerinden
+  assert.deepEqual(r.toplam, { arama: 0n, uretim: tl(20000), muafiyetsiz: tl(53240) });
+  assert.deepEqual(r.fark, { arama: tl(53240), uretim: tl(33240) });
+  assert.deepEqual([r.belirsiz, r.sorulacak, r.enAz.uretim], [[], [], false]);
+});
+
+test('Vergi tutarı: “Doğrulanmadı” olan vergi toplama katılmaz, tutarıyla ayrıca yazılır', () => {
+  const r = tutarlar('820713000000', '2026-07-10'), igv = r.satirlar.find(x => x.key === 'igv');
+  assert.deepEqual([igv.arama, igv.uretim], [{ durum: 'belirsiz' }, { durum: 'belirsiz' }]);
+  assert.deepEqual(r.belirsiz, [{ key: 'igv', ad: 'İGV', tutar: tl(25000) }]);
+  assert.deepEqual([r.toplam.arama, r.toplam.uretim, r.enAz], [0n, tl(20000), { arama: true, uretim: true, muafiyetsiz: false }]);
+  // Bu kodda İGV zaten yoksa doğrulanacak bir şey de yok
+  assert.deepEqual(tutarlar('730422001000', '2026-07-10').belirsiz, []);
+});
+
+test('Vergi tutarı: eksik oran sıfır sayılmaz, elle yazılınca hesap tamamlanır', () => {
+  const eksik = tutarlar('870520000000');
+  assert.deepEqual(eksik.sorulacak.map(x => x.key), ['otvTotal']);
+  assert.deepEqual([eksik.toplam, eksik.fark], [{ arama: 0n, uretim: null, muafiyetsiz: null }, { arama: null, uretim: null }]);
+  assert.deepEqual(eksik.disarida, ['TRT bandrolü']);
+  // (II) sayılı liste, 87.05: kayıt ve tescile tabi taşıtta %4. Üretim 4.000 + KDV 20.800; muafiyetsiz 3.700 + 4.148 + KDV 21.569,60
+  assert.equal(eksik.sorulacak[0].tescil, '4');
+  const tasit = (oranlar, yanit) => tutarlar('870520000000', '2026-12-26', oranlar, '100.000,00', yanit), tescilli = tasit({}, true), tescilsiz = tasit({}, false);
+  assert.deepEqual([tescilli.toplam, tescilli.varsayim], [{ arama: 0n, uretim: tl(24800), muafiyetsiz: tl(29417.6) }, []]);
+  assert.deepEqual([tescilsiz.toplam, tescilsiz.varsayim], [{ arama: 0n, uretim: tl(20000), muafiyetsiz: tl(24440) }, []]);
+  // Listeden gelmeyen oran varsayım diye işaretlenir; kapsam dışı tarihte liste oranı önerilmez
+  const elle = tutarlar('870520000000', '2026-12-26', { otvTotal: '10' });
+  assert.deepEqual([elle.toplam, elle.varsayim], [{ arama: 0n, uretim: tl(32000), muafiyetsiz: tl(36884) }, ['ÖTV']]);
+  // Tescil sorusu yanıtlanmadan elle yazılan 0 ve 4 de varsayımdır
+  for (const v of ['0', '4', '4,0']) assert.deepEqual(tasit({ otvTotal: v }, null).varsayim, ['ÖTV'], v);
+  const kapsamDisi27 = tutarlar('870520000000', '2027-01-05', {}, '100.000,00', false);
+  assert.deepEqual([kapsamDisi27.toplam.uretim, kapsamDisi27.varsayim], [null, []]);
+  assert.equal(tutarlar('870520000000', '2027-01-05').sorulacak.find(x => x.key === 'otvTotal').tescil, undefined);
+  assert.deepEqual(tutarlar('890520000000', '2026-12-26', { kdv: '20' }).varsayim, ['KDV']);
+  assert.deepEqual(tutarlar('890520000000').sorulacak.map(x => x.key), ['kdv']);
+  const kapsamDisi = tutarlar('843049000000', '2027-01-05');
+  assert.deepEqual(kapsamDisi.toplam, { arama: null, uretim: null, muafiyetsiz: null });
+});
+
+test('Vergi tutarı: 26 kodun hepsinde sonuç var ya da eksik oran soruluyor; bozuk kıymet hata verir', () => {
+  for (const k of kodlar.filter(k => petrolBul(k))) {
+    const r = tutarlar(k); assert.ok(!r.hata, k); assert.equal(r.toplam.arama, 0n, k);
+    if (r.sorulacak.length) assert.equal(r.toplam.muafiyetsiz, null, k); else assert.ok(r.toplam.muafiyetsiz >= r.toplam.uretim && r.toplam.uretim > 0n, k);
+  }
+  for (const v of ['abc', '0', '']) assert.ok(tutarlar('820713000000', '2026-12-26', {}, v).hata, v);
 });
 
 test('PETR kodunun belge seçeneğiyle eşleşmesi kesin talimat olarak verilmez', () => {
