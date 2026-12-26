@@ -42,8 +42,8 @@ test('yalnız sonucu değiştiren ayrım sorulur; soru bitince kalan kodların s
   assert.ok(soru > 20);
 });
 test('vergi kaydı olmayan kodlar birbirinin aynısı sayılmaz; soru tek koda kadar sürer', () => {
-  const S = k => kodSonucu(k, TARIH, veri), ciklet = pozisyonAgaci(oku('tarife/agac/17.json').satirlar, '1704').cocuk[0], s = sonrakiSoru(ciklet, S);
-  assert.ok(S('170410100011').bilinmeyen.includes('GV')); assert.equal(s.bitti, false); assert.equal(s.bilinmeyen, s.kodlar.length);
+  const S = k => kodSonucu(k, TARIH, veri), vermut = pozisyonAgaci(oku('tarife/agac/22.json').satirlar, '2205').cocuk[0], s = sonrakiSoru(vermut, S);
+  assert.ok(S('220510100000').bilinmeyen.includes('GV')); assert.equal(s.bitti, false); assert.equal(s.bilinmeyen, s.kodlar.length);
   for (const o of s.secenekler) for (const y of o.dugum.cocuk) assert.equal(sonrakiSoru(y, S).kodlar.length, 1);
 });
 test('bilinmeyen oran sıfır sayılmaz; belge metinleri okunur', () => {
