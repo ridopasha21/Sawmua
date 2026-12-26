@@ -2,6 +2,7 @@
 // Kaynak: https://www.tcmb.gov.tr/kurlar/YYYYAA/GGAAYYYY.xml. Bülten olmayan gün (tatil) 404 verir.
 // Başka bir hata olursa durur ve “kontrol” gününü ilerletmez; eksik gün tatil sayılmaz.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -49,13 +50,15 @@ async function tcmb(gun) {
   const [y, a, g] = gun.split('-'), adres = `https://www.tcmb.gov.tr/kurlar/${y}${a}/${g}${a}${y}.xml`;
   if ([0, 6].includes(new Date(gun + 'T00:00:00Z').getUTCDay())) return null;
   await new Promise(r => setTimeout(r, 150));
-  const r = await fetch(adres, { signal: AbortSignal.timeout(20000) });
+  let r;
+  for (let i = 1; !r; i++) try { r = await fetch(adres, { signal: AbortSignal.timeout(20000) }); } catch (e) { if (i === 3) throw e; await new Promise(b => setTimeout(b, 3000 * i)); }
   if (r.status === 404) return null;
   if (!r.ok) throw new Error(adres + ': ' + r.status);
   return r.text();
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  setDefaultAutoSelectFamilyAttemptTimeout(10000); // Varsayılan 250 ms, GitHub sunucusundan TCMB’ye yetmiyor.
   const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
   console.log(await guncelle(process.argv[2] ?? 'kur-verisi', bugun, tcmb) + ' bülten eklendi.');
 }
