@@ -2,7 +2,7 @@
 import { petrolBul } from './petrol.js';
 
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
-const ETIKET = { alinmaz: 'İzinle alınmaz', odenir: 'Ödenir', belirsiz: 'Doğrulanmadı' };
+const ETIKET = { alinmaz: 'Şartla alınmaz', odenir: 'Ödenir', istisnayok: 'İstisna yok', belirsiz: 'Doğrulanmadı' };
 let acilacak = '';
 /** Aramada konudan gelindiyse bu kodun (ya da altı hanenin) bölümü açık çizilir ve ekrana getirilir. */
 export const petrolAc = kod => { acilacak = kod; };
@@ -11,16 +11,17 @@ function dayanakYaz(liste, KAYNAKLAR) {
   const p = el('p', '', 'ptr-dayanak');
   liste.forEach(([id, yer], i) => {
     const k = KAYNAKLAR[id], ad = k.ad + (yer ? ' ' + yer : '');
-    p.append(i ? ' · ' : '', k.url ? Object.assign(el('a', ad), { href: k.url, target: '_blank', rel: 'noopener noreferrer' }) : ad + (k.kopya ? ' (Bakanlık sitesindeki aslı bulunamadı)' : ''));
+    p.append(i ? ' · ' : '', k.url ? Object.assign(el('a', ad), { href: k.url, target: '_blank', rel: 'noopener noreferrer' }) : ad);
   });
   return p;
 }
 const sonuc = (kim, s) => { const x = el('span', '', 'ptr-sonuc ptr-' + s); x.append(el('b', kim), ' ' + ETIKET[s]); return x; };
 
-function doldur(kap, x, { SATIRLAR, SARTLAR, KAYNAKLAR }) {
-  kap.append(el('p', 'Muafiyet koda değil, MAPEG’in o eşya için verdiği izne bağlıdır.', 'ptr-not'));
+function doldur(kap, x, tarih, { SATIRLAR, SARTLAR, KAYNAKLAR, satirGunde }) {
+  kap.append(el('p', 'Muafiyet koda değil, MAPEG’in o eşya için verdiği izne ve şartlara bağlıdır.', 'ptr-not'));
   const ul = el('ul', '', 'ptr-liste');
-  for (const s of SATIRLAR) {
+  for (const kayit of SATIRLAR) {
+    const s = satirGunde(kayit, tarih);
     if (s.yalniz && !s.yalniz.some(o => x.onek.startsWith(o))) continue;
     const li = el('li'), bas = el('div', '', 'ptr-bas'); li.dataset.vergi = s.id;
     bas.append(el('strong', s.ad), ...(s.arama === s.uretim ? [sonuc('Arama ve üretim', s.arama)] : [sonuc('Arama', s.arama), sonuc('Üretim', s.uretim)]));
@@ -46,7 +47,7 @@ export function petrolPanel(gtip, tarih, { acik = false } = {}) {
   const ac = async () => {
     if (!d.open || d.dataset.dolu) return; d.dataset.dolu = '1';
     const k = el('div', '', 'kul-ic'); d.append(k);
-    try { doldur(k, x, await import('../data/petrol-muafiyeti.js')); }
+    try { doldur(k, x, tarih, await import('../data/petrol-muafiyeti.js')); }
     catch { k.append(el('p', 'Bilgi yüklenemedi. Bağlantını kontrol edip satırı yeniden aç.')); d.addEventListener('toggle', () => { if (!d.open) { k.remove(); delete d.dataset.dolu; } }, { once: true }); }
   };
   d.addEventListener('toggle', ac);

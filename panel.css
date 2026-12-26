@@ -268,7 +268,7 @@ html.animasyonsuz :is(*,*::before,*::after){transition:none!important;animation:
 .ptr-liste,.ptr-sart{list-style:none;margin:0;padding:0}.ptr-liste>li{padding:10px 0;border-top:1px solid var(--line)}
 .ptr-bas{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.ptr-bas strong{flex:1 1 100%;font-size:1rem}
 .ptr-sonuc{font-weight:700}.ptr-sonuc b{font-weight:500;color:var(--muted)}
-.ptr-alinmaz{color:var(--ok)}.ptr-odenir{color:var(--error)}.ptr-belirsiz{color:var(--warning)}
+.ptr-alinmaz{color:var(--ok)}:is(.ptr-odenir,.ptr-istisnayok){color:var(--error)}.ptr-belirsiz{color:var(--warning)}
 .ptr-panel .ptr-dayanak{font-size:.82rem;color:var(--muted)}.ptr-sart li{padding:7px 0}
 @media print{.kul-panel:not([open]){display:none}}
 
