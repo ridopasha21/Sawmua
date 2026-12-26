@@ -1,0 +1,27 @@
+// Tarife izahnamesi: Resmî Gazete'deki taranmış metinden yazıya çevrilen fasıllar (kaynak/izahname, scripts/izahname.py).
+export const IZAHNAME = {
+  ad: 'Gümrük Genel Tebliği (Gümrük Tarife Cetveli İzahnamesi) (Seri No: 4)',
+  rg: '29.03.2022 tarihli ve 31793 mükerrer sayılı Resmî Gazete',
+  pdf: 'https://www.resmigazete.gov.tr/eskiler/2022/03/20220329M1-1-1.pdf',
+  boyut: '107 MB',
+  kontrol: '26.12.2026',
+  fasillar: ['64'],
+};
+// PDF, gazetenin 3. sayfasından başlar.
+export const izahnameSayfaUrl = sayfa => IZAHNAME.pdf + '#page=' + (sayfa - 2);
+
+// [sayfa, girinti ya da 'b' (ara başlık), metin] satırları; ** ** arası asıl metinde koyu yazılmıştır.
+export const parcala = metin => metin.split('**').map((yazi, i) => ({ yazi, koyu: i % 2 === 1 })).filter(p => p.yazi);
+export function sayfaAraligi(satirlar) {
+  const s = satirlar.map(x => x[0]), ilk = Math.min(...s), son = Math.max(...s);
+  return { ilk, metin: ilk === son ? 's. ' + ilk : 's. ' + ilk + '–' + son };
+}
+// Koda ait açıklamalar: önce pozisyon, sonra faslın genel açıklamaları.
+export function izahnameBul(veri, gtip) {
+  const d = String(gtip).replace(/\D/g, ''), poz = d.slice(0, 4);
+  if (!veri || veri.fasil !== d.slice(0, 2)) return [];
+  return [
+    { tur: 'pozisyon', baslik: poz.slice(0, 2) + '.' + poz.slice(2) + ' pozisyonunun açıklaması', satirlar: veri.pozisyonlar[poz] ?? [] },
+    { tur: 'genel', baslik: 'Fasıl ' + veri.fasil + ' genel açıklamaları', satirlar: veri.genel },
+  ].filter(x => x.satirlar.length);
+}

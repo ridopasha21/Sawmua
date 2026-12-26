@@ -16,3 +16,14 @@ test('GTİP kartı: vergiler, komşu kod, takip listesi ve arama', async ({ page
   await page.locator('#oneriler button').first().click();
   await expect(page.locator('#vergiler')).toContainText('Seçim gerekir');
 });
+
+test('GTİP kartı: tarife izahnamesi kodla değişir, işlenmeyen fasılda bunu yazar', async ({ page }) => {
+  await page.goto('/kart/?gtip=640399930000');
+  const izahname = page.locator('#izahname');
+  await expect(izahname.locator('details[open] summary')).toHaveText('64.03 pozisyonunun açıklaması');
+  await expect(izahname).toContainText('deriden yapılmış ve dış tabanı');
+  await izahname.getByText('Fasıl 64 genel açıklamaları').click();
+  await expect(izahname.getByText('Astar oluşturan maddelerin sınıflandırmada herhangi bir etkisi yoktur.')).toBeVisible();
+  await page.goto('/kart/?gtip=851632000011');
+  await expect(izahname).toContainText('Fasıl 85 izahnamesi henüz işlenmedi');
+});

@@ -1,4 +1,5 @@
 import { DONEMLER } from '../data/donemler.js';
+import { IZAHNAME } from './izahname.js';
 
 const tarife = ['avci', 'gtip', 'hesap', 'karsilastir-tarih', 'kart', 'muayene-kontrol', 'tarife', 'tanitim'];
 const kod = [...tarife, '', 'alkol-tutun', 'kemt', 'oyunlar', 'vergi'];
@@ -21,6 +22,7 @@ export function aracPaketi(ad) {
   if (kitaplik.includes(ad)) ekle(mvz + 'dizin.json');
   if (ad === 'mevzuat') ekle(mvz + 'iliski.json', mvz + 'madde.json');
   if (ad === 'oyunlar') ekle('data/tarife/oyun-pozisyon.json', 'data/mevzuat-soru/rejim.json', 'data/mevzuat-soru/genelge.json', 'oyunlar/gorsel.svg');
+  if (ad === 'kart') ekle(...IZAHNAME.fasillar.map(f => 'data/tarife/izahname/' + f + '.json'));
   if (ad === 'tanitim' || ad === 'kart') ekle('oyunlar/gorsel.svg');
   if (!ad) ekle('dayanisma.jpg', 'dayanisma-zemin.jpg', 'yolculuk.webp', 'anasayfa-yolculuk.js', 'modules/yolculuk.js');
   const ekler = async json => {

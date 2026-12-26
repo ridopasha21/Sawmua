@@ -1,9 +1,9 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Ana sayfa başlığında yolculuk sahnesi
+## 26.12.2026: GTİP kartında tarife izahnamesi (deneme: Fasıl 64)
 
-- Başlıkta ışık taneciklerinden bir çekici, gemi, uçak ve tren sırayla birbirine dönüşür; altın renkli yük kutusu dördünde de aynı kutudur. Dokununca sıradaki taşıta geçer, sürükleyince döner, köşedeki düğmeyle tam ekran olur ya da durur.
-- Dışarıdan kütüphane, yazı tipi ya da veri istemez; sayfa açıldıktan sonra yüklenir, ekranda değilken çizmez. Hareketi azalt açıksa, veri tasarrufu varsa ya da cihaz desteklemiyorsa durağan resim kalır. Telefonda altı çalışma kartı ilk ekranda kalmayı sürdürür.
+- Araştırma’da bir ayakkabı kodu açılınca “Tarife izahnamesi” başlığı altında o pozisyonun açıklaması ve faslın genel açıklamaları görünür. Metin, Seri No: 4 Gümrük Genel Tebliği’nin ekinden (RG 29.03.2022/31793 mükerrer, s. 1413–1422) yazıya çevrildi ve asıl sayfalarla karşılaştırıldı.
+- Öbür fasıllarda “henüz işlenmedi” yazar ve Resmî Gazete’deki aslına bağlantı verilir. Vergi, önlem ve hesap değişmedi.
 
 ## 26.12.2026: Veri PR’ları denetim ve onay bekler
 
