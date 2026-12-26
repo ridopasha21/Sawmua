@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Tarife izahnamesi Fasıl 84–97’de
+
+- GTİP kartındaki izahname açıklamaları 84–97 arası on dört fasılda da görünür: makinalar, elektrikli cihazlar, taşıtlar, optik ve ölçü aletleri, saat, müzik aletleri, silah, mobilya, oyuncak, çeşitli eşya, sanat eserleri. Kaynak aynı tebliğin eki (s. 1764–2465). Böylece 64–97 tamam; 1–63 sırada.
+- Yöntem öncekiyle aynı: iki ayrı okuma, ayrıldıkları yerde asıl sayfanın resmi. Bent işaretlerinin sırası ayrıca denetlendi.
+- Uzun kelimeli kodlarda (ör. 8542.31) “GTİP’in okunuşu” tablosunun telefonda ekrandan 7 piksel taşması düzeltildi.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Kullanılmış eşya listesinde 14 kod düzeltildi
 
 - Kullanılmış eşya listesinin (İthalat: 2026/9, Ek-1) 1.314 satırı Resmî Gazete ile hücre hücre karşılaştırıldı; farklı okunan 14 kod düzeltildi. Beş kod listede yok görünüyordu, dört kodda 20 $/kg şartı yanlıştı, beş kodda dipnot yanlıştı. Öbür yardımcının resmî kaynak kontrolünde 14 kodun hepsi uyuştu; proje sahibinin onayıyla alındı.

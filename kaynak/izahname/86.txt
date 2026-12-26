@@ -1,0 +1,179 @@
+@2184
+# genel
+Bu bölüm lokomotifler, vagonlar ve bunun parçaları ile demiryolları ya da her çeşit tramvay (dar ebatlı demiryolları, tek raylı demiryolları vb.) için başlıca ray teçhizat ve takımlarını kapsamaktadır. Her çeşit nakliyat için tekne ve konteynerler de bu Fasılda yer alır. Mekanik (elektro-mekanikler dahil) işaretler, emniyet ya da trafiğin her çeşidi için (park faaliyetleri dahil) trafik kontrol donanımı da bu Fasıl kapsamındadır.
+Tüm bu bölümde geçen "demiryolu" ve "tramvay" terimleri yalnız çelik raylar kullanılan geleneksel demiryolları ve tramvayları değil magnetik yükselmeyi ya da beton hatların kullanımını sağlayan kılavuz sistemlerini de kapsar.
+@2185
+Bu çeşit eşya aşağıdaki gibi sınıflandırılmıştır.
+(A) Tüm kendi kendine hareket edebilen demiryolu araçları, örneğin; lokomotifler, motorlu demiryolu ya da tramvay çekicileri ve demiryolu arabaları (86.01 ila 86.03 pozisyonları). 86.02 pozisyonu aynı zamanda tenderleri içine almaktadır. İki tip güç ile çalışan lokomotifler, kullanılan esas güç tipine uygun pozisyonda sınıflandırılır.
+(B) Kendi kendine hareket edebilen veya etmeyen demiryolu ya da tramvay bakım ve servis araçları (86.04 pozisyonu),
+(C) Çeşitli taşıma araçları (demiryolu ya da tramvay yolcu vagonları ve bagaj arabaları, demiryolu ya da tramvay hattı vagonları, turgonları ve ağır yük vagonları vb.) (86.05 ve 86.06 pozisyonları).
+(D) Demiryolu ya da tramvayların aksam ve parçaları (86.07 pozisyonu), demiryolu veya tramvay hatlarında kullanılan sabit malzeme, demiryolları, tramvaylar, karayolları, dahili su yolları, park yerleri, liman tesisleri veya hava limanları için, mekanik (elektro mekanik dahil) işaret, emniyet veya trafik kontrol kumanda cihazları, bunların aksam ve parçaları (86.08 pozisyonu).
+(E) Bir veya daha fazla taşıma şekillerine göre özel olarak yapılmış veya donatılmış konteynerler (86.09 pozisyonu).
+>Bu bölüm kılavuz hat üzerinde, seyahat için düzenlenmiş hava yastıklı araçları, bu araçların parçalarını, hava treni ray teçhizat ve takımları ile hava treni ulaşım sistemleri için mekanik (elektro-mekanik) işaret, emniyet ve kontrol donanımını da içine alır (XVII. Bölümün 5 no.lu Not hükmüne bakınız).
+>**Aksamı tamamlanmamış veya imali bitirilmemiş araçlar** imali bitirilmiş veya aksamı tamamlanmış araçların asli özelliklerine sahip olmak **şartıyla** aksamı tamamlanmış veya imali bitirilmiş olanlara ait pozisyonlarda sınıflandırılır. Örnekler;
+(1) Güç tertibatı, ölçü aletleri, emniyet cihazları veya servis teçhizatı henüz monte edilmemiş bulunan lokomotifler ve motorlu vagonlar.
+(2) Koltukları henüz monte edilmemiş yolcu vagonları.
+(3) Süspansiyon ve tekerleklerle tamamlanan vagon alt gövdeleri.
+>Diğer taraftan, motorlu vagonların, tramvay arabalarının, yolcu ve yük taşımaya mahsus vagon ve vagonetlerin ve tenderlerin **şasileri üzerine monte edilmemiş** halde olan karasörleri demiryolu nakil vasıtalarının aksamı olarak sınıflandırılır (86.07 pozisyonu).
+>Aşağıdakiler bu pozisyona **dahil değildir:**
+(a) Demiryolu nakil vasıtalarının teşhiri amacıyla kullanılan küçültülmüş modelleri (**90.23 pozisyonu**).
+(b) Demiryolu vasıtaları üzerine monte edilmiş ağır topçu silahları (**93.01 pozisyonu**).
+(c) Oyuncak trenler (**95.03 pozisyonu**).
+(d) Eğlence parkı gezinti eşyası, su parkı eğlence eşyası, fuar ve panayır eğlencelerinde kullanılmak üzere özel olarak imal olunan asıl anlamı demiryolu nakil vasıtalarından olmayan malzemeler (**95.08 pozisyonu**).
+@2186
+# 8601
+Bu pozisyon elektriksel bir enerjiyle çalışan ve enerjisini ya araç üzerinde taşınan güçlü bir akümülatör ya da üst üste yerleştirilmiş kablolar gibi harici bir iletkenden çıkaran elektrik lokomotiflerinin tüm çeşitlerini kapsar.
+# 8602
+## (A) LOKOMOTİFLER
+Bu pozisyon gücünü harici bir elektrik kaynağından ya da elektrik akümülatörlerinden alan lokomotiflerin **(86.01 pozisyonu) dışındaki,** güç tertibatı ne olursa olsun (buharlı motor, dizel motor, gaz türbin, benzinli motor, pnömatik güç motoru vb.) tüm demiryolu lokomotiflerini kapsar.
+Aşağıdakiler bu pozisyona dahildir:
+(1) Üç çeşit **dizel lokomotif** vardır;
+>(a) **Dizel elektrikli lokomotifler,** elektrik üretmek için dizel motor jeneratörü harekete geçirir, elde edilen elektrik gücüyle tekerlekler döndürülür.
+>(b) **Dizel hidrolik lokomotifler,** dizel motordan alınan güç hidrolik sistemle tekerleklere aktarılır.
+>(c) **Dizel mekanik lokomotifler,** dizel motordan alınan güç debriyaj ya da volan ve şanzıman vasıtasıyla tekerleklere aktarılır.
+(2) Her tipteki **buhar lokomotifleri** (döndürme mekanizması kullanılan türbin lokomotifleri, tank lokomotifleri, ateşsiz lokomotifler dahil) bunlar sınai bir tesiste yüklenen buhar kazanı yerine bir buhar haznesi ile donatılmışlardır.
+Bu pozisyon, bojilerle donatılmamış ve genellikle sadece iki döndürme dingilli yavaşlatılmış güçteki lokomotifleri içerir. Bunlar özellikle hareket eden vagonlar için istasyonlarda ve demiryollarıyla bağlantılı sanayii dallarında kullanılır.
+@2187
+## (B) LOKOMOTİF TENDERLERİ
+Bunlar buhar kazanı için gereken su ve yakıt taşıyan araçlardır. Genellikle iki ya da daha fazla dingille hareket eden metal tabaka ile kaplanmış kapalı su ve kömür deposu ya da fuel-oil tankından oluşur.
+Hem yol hem de ray üzerinden gitmesi için yapılan traktörler **hariçtir (87.01 pozisyonu).**
+# 8603
+Kendinden hareketli demiryolu ya da tramvay vagonları, lokomotiflerden farklıdır. Çünkü ek bir güç ünitesiyle donatılmış olup, ayrıca bunlar yük ya da yolcu taşımak için de düzenlenmiş olabilirler. Bu araçlar, yalnızca yolculuk için de kullanılabilir veya bir ya da birden fazla aynı tipte araç veya römorklar eklenebilir.
+Bu araçların başlıca özelliği her iki uçta ya da ortada yüksek bir yerde kontrol kabini bulunmasıdır.
+Bu pozisyonda yer alan kendinden hareketli demiryolu ve tramvay vagonlarının çeşitli tipleri aşağıda belirtilmiştir;
+(A) **Elektrik motorlu vagonlar,** bu tip vagonların motorları elektrik enerjisini havada döşenmiş elektrik kablo hatlarında kabloya temas eden bir pantograf veya bir troley vasıtasıyla, demiryolu hattına dengeli şekilde ve elektrik nakili olarak dönüşen üçüncü bir hattan ise vagonun bojisine monte edilmiş bulunan ve kolektör pabucu denilen hususi bir tertibat vasıtasıyla almaktadır.
+>**Tramvay vagonları.** Bunlar elektrik cereyanını bazen ortalarında boy istikametinde iki yarık bulunan bir rayın altına tespit olunan iki nakil raydan, sapan denilen özel bir tertibat vasıtasıyla almaktadır.
+(B) **Otomotris (rail-car),** örneğin; kendi gücüyle çalışan ve dizel ya da öteki iç ateşleme motorlarıyla vb. donatılmış kendinden depolu araçlar. Bazı otomotrisler katı ya da pnömatik tekerleklerle teçhizatlanmış bulunmakta, diğer bazılarının tekerlekleri ise dişli tertibatını içine almaktadır.
+(C) **Akümülatörler vasıtasıyla çalışan kendinden hareketli araçlar.**
+Bu pozisyon **elektro-jiro sistemli demiryolu araçlarını** da içerir. Bu sistemin temeli hızlı devir yapan bir volanın sağladığı enerjiye dayanmaktadır. Bu enerji bir elektrik jeneratörü vasıtasıyla elektrik akımı olarak motora gönderilir. Bu sistemin kullanma sahası dar olup, hafif sikletli oto raylarda veya tramvay arabalarında kullanılmaktadır.
+@2188
+Şurası kayda değer ki; motoruna dokunulmayarak sadece tekerlekleri değiştirmek ve direksiyon tertibatını bloke etmek suretiyle otoray haline çevrilebilen motorlu kara nakil vasıtaları bu pozisyon **haricindedir (87.02 pozisyonu).**
+# 8604
+Bu pozisyona, kendi kendine çalışan ya da çalışmayan, özellikle hat kenarındaki yapılarda, hatların onarımında ve bakımında, tesisatta vb. kullanılmak üzere düzenlenmiş araçlar dahildir.
+Bu pozisyona aşağıdakiler dahildir:
+(1) Atölye vagonları: bunlar çeşitli aletler, makinalı aletler, elektrik jeneratörleri, kaldırma cihazları (krikolar, palangalar vb.) kaynak postaları, zincirler, kablolar vb. ile teçhiz edilmiş bulunmaktadır.
+(2) Demiryolu hatlarını bozmada ve sairede kullanılan vinçli vagonlar, demiryolu hatlarını döşemeye mahsus vinçli vagonlar, lokomotifleri ve vagonları kaldırmaya mahsus vinçli vagonlar, istasyon rampalarında vagonlara eşya yüklemeye ve boşaltmaya mahsus vinçli vagonlar.
+(3) Vinçli vagonlar.
+(4) Balast temizleme, döşeme ve sıkıştırma makineleriyle donatılmış vagonlar.
+(5) Betonyerli vagonlar; bunlar demiryollarında ve örneğin elektrikli trenlere mahsus havai hatların mesnetini teşkil eden pilonların temeline dökülecek olan betonu hazırlamak maksadıyla kullanılmaktadır.
+(6) Vagon tartmaya mahsus sabit baskülleri kontrole mahsus ayar vagonları.
+(7) Elektrikli trenlere mahsus hava kablolarının tesisine ve bakımına mahsus iskeleli vagonlar.
+(8) Hat boyunca türeyen yabani otları yok etmeye mahsus püskürtmeli vagonlar.
+(9) (Özellikle demiryolu vagon hatlarında) kendi kendine çalışan bir ya da daha fazla motorla donatılmış, üzerine monte edilmiş (balast sıkıcı aletleri, bakım vagonları vb.) tek bir makina gücüyle çalışmayan fakat hızlı seyahat imkanı sağlayan raylar için bakım araçları.
+(10) Fren, motor vb. çalışmasını kontrol için otomatik aletler gibi özel donatılmış demiryolu kontrol vagonları (örn; yükleri ölçmek, bozuk rayları, köprülerdeki ve raylardaki hataları ortaya çıkarmak vb.) seyahat esnasında herhangi bir ray düzensizliğini kontrol eden lokomotifler.
+(11) Ray bakımı yapan demiryolu personeli tarafından kullanılan motorlu demiryolu motosikletlerini de içeren mekanik ray muayene arabaları. Bunlar genellikle iç ateşleme motorlarıyla donatılmışlardır ve kendi kendilerine çalışarak taşınacak personel ve kullanılacak malzemeler için hızlı bir ulaşım imkanı sağlarlar.
+@2189
+(12) Demiryolu kontrolü için mekanik olarak çalışmayan demiryolu bisikletlerini içine alan ray muayene araçları (Örn; el ya da ayakla çalışan).
+Basit tekerlekli platformlar üzerine ya da uygun olmayan demiryolu ve yabancı gövdeler üzerine monte edilmiş makinalar, aletler ve diğer teçhizatlar bu Bölüm **haricinde** bırakılmış ve daha özel pozisyonlarda yer almaktadır **(84.25, 84.26, 84.28, 84.29 ve 84.30 pozisyonları** vb.).
+# 8605
+Bu pozisyonda kendi kendine çalışmayan demiryolu ya da tramvay lokomotif vagon grupları (kablo ile işleyen vagonları ve tramvayları çekici vagonları içine alır) ile yolcu trenlerine ilave edilmiş vagon tipleri yer almaktadır.
+Aşağıdakiler bu Fasıla dahildir:
+(1) Yataklı vagonlar, lokanta vagonları, salon vagonları, eğlence vagonları (özellikle dans etmek gibi hoşça vakit geçirmek amacıyla yapılmış) her çeşit yolcu vagonları.
+(2) Kablolar vasıtasıyla işleyen demiryolu vagonları.
+(3) Tramvay çekici vagonlar.
+(4) Maden işçilerinin yer altı ulaşımı için özel vagonlar.
+(5) Demiryolu personelinin ikametine mahsus vagonlar.
+(6) Yük vagonları ve yolcu bagaj vagonları.
+(7) Gezici posta vagonları.
+(8) Ambulans, hastane, röntgenle tedavi vb. vagonları.
+(9) Hapishane vagonları.
+(10) Zırhlı vagonlar.
+(11) Radyo ve telgraf gereçleri ile donatılmış özel vagonlar.
+(12) Çeşitli makina ve gereçlerle donatılmış eğitim amaçlı vagonlar (personel eğitimi gibi).
+(13) Gösteri vagonları.
+@2190
+# 8606
+Bu pozisyon, demiryolu ağları üzerindeki malzeme ulaşım taşıtlarını (her tür demiryolu ağlarında) kapsar. Malzeme ulaşımı için ray vasıtasıyla madenlerde, sitelerde, fabrikalarda, ambarlarda vb. kullanılan küçük araçlar ya da vagonlar da bu pozisyonda yer alır. Bunlar, genellikle, gerçek vagonlardan, yolcu vagonlarından oldukça farklı olup; farkı yaysız teçhizatlı olmasıdır.
+Bazı üstü açık vagonlarla (sabit platformlu vagonlar, meyil vererek eşya boşaltan hareketli platformlu vagonlar vb.) kapalı yük vagonlarından başka özellik arz eden aşağıdaki vagonlar bu pozisyona dahildir;
+(1) Sarnıçlı vagonlar ve benzerleri (su depolama ve fıçı vagonları gibi).
+(2) İzoterm ve frigorifik vagonlar.
+(3) Kendinden boşaltma tertibatlı vagonlar (yükleme ve boşaltma vagonları gibi).
+(4) Ağır eşya nakline mahsus alçak platformlu vagonlar.
+(5) Kereste taşıma vagonları.
+(6) Kimyevi malzemelerin taşınması için özel donatılmış depo vagonlar.
+(7) Hayvan taşıyan demiryolu vagonları.
+(8) Çift katlı vagonlar (araba taşınması vb. için),
+(9) Canlı balık ve kümes hayvanlarının taşınması için özel donatılmış vagonlar.
+(10) Diğer vagonların taşınması için platform vagonları.
+(11) **Her** çeşit dar hatlı demiryolu vagonları.
+(12) Maden vagonları.
+(13) Ray, direk vb. taşımak için kullanılan tramvaylar.
+(14) Demiryolu römorklarını taşımak için ray döşenmiş vagonlar.
+(15) Yüksek radyoaktif ürünlerin taşınması için özel düzenlenmiş vagonlar.
+Yol gösterici raylar ile teçhizatlanmış özel vagonlar tarafından taşınması için tasarlanmış demiryolu römorkları bu pozisyon **haricinde kalır (87.16 pozisyonu).**
+@2191
+# 8607
+Bu pozisyon, aşağıda belirtilen **her iki** özelliğe sahip olmak **şartıyla** demiryolu nakil vasıtalarının (tramvay için olanlar dahil) aksam ve parçalarını içine almaktadır;
+(i) Yalnız ve esas itibariyle bu Fasıla dahil nakil araçlarına ait olduğunun açıkça anlaşılması;
+(ii) XVII. Bölümün Not hükümleri gereğince bu bölüm ve dolayısıyla bu Fasıl dışında bırakılmamış olması gerekmektedir.
+Bu pozisyonda yer alan aksam ve parçalar şunlardır;
+(1) İki ya da daha fazla dingilli bogiler ve yalnız bir dingilin taşıdığı şasiden oluşan bogiler.
+(2) Düz ya da dirsekli dingiller (birleştirilmiş ya da birleştirilmemiş).
+(3) Tekerlekler ve tekerlek aksamı (tekerlek göbekleri, bondajlar, çemberler vb.).
+(4) Dingil yatakları (bunlara aynı zamanda yağlama veya gres yatakları da denilir) ve aksamı (örn; yatak gövdesi gibi).
+(5) **Her** türlü fren tertibatı; şunlar dahildir:
+>(a) El frenleri (bunlar her vagona ait müstakil frenler olup manivelalı veya dişli tertibatlı olur).
+>(b) Devamlılık sağlayan frenler (bunlar katarın makinisti tarafından kullanılan tek kumandalı frenler olup, bir manevra hareketiyle bütün vagonlardaki frenlerin idaresi sağlanmaktadır). Bunların hava tazyiki ile veya vakumla çalışan türleri bulunmaktadır.
+@2192
+>(c) Fren tertibatı aksamı (pabuçlar, silindirler, el freninin manivelaları vb.).
+(6) Müsademe tamponları.
+(7) Cer kancaları ve dişli veya zincirli diğer koşum takımları (bunların bazıları otomatik olarak çalışmaktadır).
+(8) Şasiler ve şasi aksamı (oklar, çapraz kuşaklar, longrinler, dingil yatağı mahfazaları vb.) döküm işi tek parça şasiler.
+(9) Vagonları birbirine birleştiren körükler ve geçiş köprüleri.
+(10) Şasi üzerine monte **edilmemiş** halde karoserler (motorlu vagonlar, vagonlar, vagonetler veya tenderler için) ve karoseri aksamı (kapılar, bölmeler, menteşeli karoseri yanları, basamaklar, merdivenler, tenderlere mahsus su depoları vb.).
+(11) Isıtma veya fren tertibatı için bağlantı başlarıyla donatılmış borular.
+(12) Bojilere monte edilmeye mahsus hidrolik şok tertibatı.
+Bununla beraber, şurası kayda değer ki, adi madenlerden profiller, saclar, levhalar ve diğer şasi veya karoseri aksamı ile borular vb. demiryolu nakil vasıtalarına ait aksam olduğu açıkça anlaşılacak derecede işçilik görmemiş bulundukları takdirde **XV. Bölümde** yer alır.
+# 8608
+## (A) DEMİRYOLLARINDA KULLANILAN SABİT MALZEMELER
+Aşağıdakiler bu gruba dahildir:
+(1) **Birleştirilmiş hatlar;** bunlar traverslerle veya başka desteklerle hazırlanmış hatlar olup, özellikler kruvazmanlar, kavşaklar, makaslar, kavisli veya düz hatlar şeklinde veya başka şekillerde olabilir.
+(2) **Elektrikle çalışan ya da çalışmayan döner platformlar,** bunlar kendi merkezi etrafında dönen ve demiryolu ya da tramvay hattı döşenmiş platformlardır. Yerlerine monte edilmeleri üzerindeki hattın esas demiryolu veya tramvay hattının seviyesinde olur ve çevreleri aynı zamanda mesnet görevi görmek amacıyla rulolarla donatılmıştır.
+>Platformlar lokomotiflerin ve vagonların bir hattan diğerine geçirilmesini sağlamaktadır. Bunların bazıları ve özellikle dekovil hatlarında kullanılanlar el ile çalıştırılmakta olup, bazen derayyör adıyla anılmaktadır.
+>Bununla beraber, bu pozisyona, demiryolu taşıtlarını bir raydan diğerine geçiren lokomotif ya da tramvay çaprazları **dahil değildir, 84.28 pozisyonunda** belirtilen lokomotif ve vagon kullanımı için olan diğer makinalar da (vagon baskülör, vagon iticiler gibi) dahil değildir.
+(3) **Durdurma tamponları,** bunlar, demiryolu hatlarının sonlarına konulan hidrolik veya yaylı durdurma cihazları olup, katarların hattın sonuna yaklaştığı anda tamamıyla duramaması halinde sarsıntıyı önlemek amacıyla kullanılmaktadır. Bunlar ya duvar içine gömülecek şekilde (terminal istasyonlarındaki gibi) ya da sağlam bir çatkıya tespit edilecek (katar teşkiline ait manevra istasyonlarındaki (gibi) olur.
+@2193
+(4) **Yükleme ayarlayıcıları,** bunlar kemer şeklinde madeni konstrüksiyonlar olup, yüklü vagonların gideceği hat üzerinde önceden ayarlanmış azami yükseklik ve genişliği aşıp aşmadığını kontrole yaramaktadır.
+Ağaçtan traversler (**44.06 pozisyonu**), betondan traversler (**68.10 pozisyonu**), demir veya çelikten traversler, rayla birleştirilmemiş halde diğer demiryolu ve tramvay hattı malzemesi (**73.02 pozisyonu**) (adı geçen pozisyonun Açıklama Notuna bakınız) buraya dahil değildir.
+Havai elektrik kablolarına dayanak görevi gören pilonlar ve portikler, demir yolu için sabit malzemeden sayılmaz ve mamul oldukları maddelere göre **68.10, 73.08 vb. pozisyonlarında** sınıflandırılmışlardır.
+## (B) DEMİRYOLU, TRAMVAY, KARAYOLLARI, İÇ SU YOLLARI, PARKLAR, SAHALAR, LİMANLAR VE HAVAALANLARI İÇİN MEKANİK (ELEKTRO-MEKANİK DAHİL) İŞARET, EMNİYET YA DA TRAFİK KONTROL TEÇHİZATI
+Bu grup belli bir uzaklıktaki bir kontrol noktasından işaret aleti kaldırıcı kuvvetiyle, manivela kollarıyla, kranklarla, çubuklarla, zincirlerle vb. ya da hidrolik basınçlı aletlerle veya elektrik motorlarıyla işleyen işaretleri kapsar. Elektro hava basıncı ile işleyen araçlar (Demiryolları için vb.) da bu pozisyon altında sınıflandırılırlar. Bu tip emniyet ve işaret cihazlarında işaret kolları ve makas tertibatı tazyikli hava basınçlı motor ile çalışmakta ve havanın motor silindirine alınıp salıverilmesi elektromanyetik bir subapla sağlanmakta ve bu subapla kontrol odasındaki elektrikli kumanda tablosu vasıtasıyla kumanda edilmektedir. Bunların işaret kolları ve bunları harekete getiren pnömotik tertibat bu pozisyonda yer alan mekanik teçhizattan sayılmakta, elektrikli kontrol ve kumanda tabloları **85. Fasılda** yer almaktadır.
+Bu pozisyonda yer alan işaret cihazları, mekanik olanlar, yani işaret kolları iki yada daha fazla hareket yapan ve her hareketi kara, deniz ve hava nakil vasıtalarına ayrı bir talimat manasına gelen cinsten olanlardır. Bunun yanı sıra mekanik unsuru bulunmayan işaret levhaları (azami surati bildiren levhalar, istikamet gösteren levhalar, yol meyli vb. gösteren levhalar gibi) bu pozisyon **haricinde kalmakta** ve mamul bulunduğu madde rejimine tabi tutulmaktadır. **(44.21** veya **83.10 pozisyonu** gibi)
+Yukarıda açıklandığı gibi mekanik ya da elektro-mekanik olarak çalışan olmak **şartıyla** aşağıda belirtilen tipteki cihazlar bu gruba dahil bulunmaktadır;
+(1) **Kumanda mevkii:** Bunlar birbirine bağlı kumanda manivelaları ile transmisyon makaraları, çubukları, kabloları vb. yi kapsayıp bir iskelet veya sistem üzerine monte edilmiştir. Bu ünite genellikle işaret kolunu kapalı gösterdiği bir yolun açık kalmasını veya açık gösterdiği bir yolun kapalı kalmasını önleyici bir tertibatla donatılmıştır.
+(2) **İşaret kolları, işaret diskleri, işaret takımları ya da sinyal iskeletleri.**
+@2194
+(3) **İşaretlere monte edilmiş kumanda manivelaları:** Bunlar birbirleriyle ilgili iki işaretin bir diğerine irtibatını ve dolayısıyla hareketlerindeki koordinasyonu sağlamaktadır.
+(4) **Hat kenarına yerleştirilen mekanizmalar:** Bunlar, makasları, işaretleri vb. yi çalıştırmaya mahsus mekanizmalar olup, demiryolu makaslarının işaret vb. nin bulunduğu noktadaki hattın kenarına yerleştirilmekte ve manivelalı, pedallı, kranklı veya sair tiplerde olmaktadır.
+(5) **Makas müşirleri:** Bunlar, bizzat makasın hareketi ile çalışmaktadır, makasın hareketi kumanda mevkiine intikal etmekte dolayısıyla buradaki şahsın, makasın istediği vaziyete gelip gelmediğini kontrol etmesine imkan vermektedir.
+(6) **Makas emniyet cihazları:** Bunlar, bizzat makas hattına monte edilen cihazlar olup, trenin üzerinden geçmesi anında makası otomatik olarak kilitlemekte ve böylece trenin geçişi sona erinceye kadar kumanda odasından makasın manevrasına mani olmaktadır.
+(7) **Ray frenleri:** Bunlar, özellikle katar teşkiline mahsus manevra sahalarında vagonların hareketini yavaşlatmaya veya durdurmaya yarar. Genellikle hatların her iki rayının yanlarına yerleştirilen ve fren ray denilen tertibat olup, hidrolik veya hava basınçlı olarak çalışmakta ve dolayısıyla üzerinden geçen vagonların tekerleklerine fren tesiri yapmaktadır.
+(8) **Raydan çıkmayı önleyen ve durduran tertibat:** Bunlar, raydan açık tutulduğu zaman vagonların serbestçe geçmesine izin veren ve ray üzerinde bulunduğu zamanda vagonların durmasını veya raydan çıkmasını sağlayan cihazlardır.
+(9) **Trenleri durdurmaya mahsus cihazlar:** Bunlar, genellikle hat boyunca yerleştirilmiş "T" şeklinde tertibat olup hava basıncı ile çalışmaktadır. Bu tertibat hat boyundaki işaret cihazları ile irtibatlandırılmış bulunmakta ve işaret cihazının tehlike işaretini göstermesi halinde bu tertibat yukarı doğru kalkmakta ve bu suretle üzerinden geçen trenin fren kumanda koluna temas etmektedir.
+(10) **Otomatik sis işaret cihazları:** Genellikle hava basınçlı olabilen bu aletler işaret cihazlarının tehlike işareti gösterdiğinde hat boyunca otomatik olarak işaret fişekleri döşemektedir.
+(11) **Demiryolu geçitlerindeki engelleri kaldırıp indirmeye veya açıp kapamaya mahsus tertibat:** Bunlar, genellikle, el ile çalıştırılan bir krank kasnağı ile dişli tertibatından ya da işaret cihazları ve makaslarda olduğu gibi kumanda yerinden idare edilen bir manivela tertibatından ibarettir.
+>Demiryolu geçitlerindeki engeller mamul bulundukları maddelerin rejimine tabi olur (Demir veya çelikten yapılmışsa **73.08 pozisyonu,** ağaçtan yapılmışsa **44.21 pozisyonu).** Buna karşılık demiryolu geçitlerindeki engellerin açık veya kapalı olduğunu göstermeye yarar mekanik veya elektro-mekanik olarak çalıştırılan işaretler bu pozisyonda yer alır.
+(12) **Elle veya elektro mekanik olarak işleyen işaretler:** Bunların üzerlerinde örneğin "Geç" ve "Dur" gibi tertibatlı işaretler olup kara ve deniz yolu trafiğinde kullanılır.
+## AKSAM VE PARÇALAR
+Yukarıda gösterilen cihaz ve tertibatın aksam ve parçalar bu pozisyonda yer alır. (Döner platformlar ve köprülerin platformları ve köprüler, işaret kolları ve diskler, kumanda kolları, makas kilitleme tertibatı kutuları).
+@2195
+Aşağıda yazılı olanlar bu pozisyon **haricindedir:**
+(a) XV. Bölümün 2. no.lu Notunda belirtildiği gibi adi metallerden zincirler, genel kullanıma ait diğer aksam (**Bölüm XV**) ile plastik maddelerden benzeri eşya (39. **Fasıl); XV. Bölümde** yer alan genel kullanıma mahsus malzeme (örn; kablolar ve çubuklar) ile madeni inşaat ve inşaat aksamı. Bununla beraber şurası kayda değer ki rayların altından geçerek makas dillerini hat kenarındaki makas kumanda mekanizmasına bağlayan çubukları, demir veya çelikten mamul diğer demiryolu veya tramvay hattı malzemesi ile birlikte **73.02 pozisyonunda** yer alır.
+(b) İşaret lambaları (**85.30 veya 94.05 pozisyonu**).
+(c) Sirenler, sis düdükleri ve diğer sesli işaret vermeye mahsus tertibat (kendi uygun pozisyonlarında yer alır).
+(d) Nakil vasıtalarında kullanılan işaret cihazları; özellikle trenlere ve gemilere mahsus alarm tertibatı vb. (Bunlar kendi uygun pozisyonlarında yer alır).
+# 8609
+Bir ya da daha fazla ulaşım şekillerine göre (karayolu, deniz yolu, hava yolu) özellikle yük taşımak için donatılmış ve düzenlenmiş bu konteynerler eşyanın bir nevi ambalajıdır. Bunlar kara, hava, deniz ulaştırması esnasında işleri kolaylaştırmak ve emniyet sağlamak için çeşitli teçhizatlarla donatılmışlardır. (Kancalar, halkalar, küçük tekerlekler, destekler vb.). Bunlar adresten, adrese malzeme ulaşımında çok amaçlı sağlam yapıda genellikle ikinci ambalajlamaya gerek  görülmeksizin taşınmaya müsaittirler.
+Metal ya da ahşap olabilen genel konteyner tipi kapılar ya da kalkabilen kenarlarla hazırlanmış geniş bir kutudan oluşur.
+Başlıca konteyner tipleri şunlardır:
+(1) Mobilya nakliyat konteynerleri.
+(2) Bozulması kolay gıdalar ve malzemeler için izole edilmiş konteynerler,
+(3) Sıvı ya da gaz taşınan konteyner (Genellikle silindir şeklinde) ulaşım aracının tipine uygun olup, bir destekle ulaşım aracına irtibatlandırılmışsa bu pozisyona dahildir. **Aksi takdirde** mamul olduğu maddenin rejimine tabi tutulmaktadır.
+(4) Ambalajlanamayan kömür, maden, yol döşeme malzemeleri, kiremitler, tuğlalar vb. için açık konteynerler. Bunlar, genellikle yük boşaltımı için aşağı ve yanlara açılabilen tertibatla donatılmıştır.
+(5) Seramik, züccaciye malzemeleri gibi kolay kırılabilecek eşya ve canlı hayvan taşıyan konteynerler.
+@2196
+Mavnaların genellikle kapasitesi 4 ila 145 m” arasında değişir. Bununla birlikte bazı tipleri daha küçüktür, fakat normalde bunların kapasiteleri de 1 m? den aşağı değildir.
+Aşağıdakiler bu pozisyon **haricindedir:**
+(a) Yalnız yukarıda belirtildiği gibi olmayan, adresten adrese malzeme taşıması için düzenlenmiş sandıklar, kutular vb. ait olduğu madde rejimine girer.
+(b) Kara-demiryolu römorkları (aslında karayolu römorkları olarak kullanılan fakat kılavuz raylarla (sevk yatağı ile donatılmış) demiryolunda kullanılabilen özel demiryolu vagonları) (**87.16 pozisyonu**).
+(c) Modüler yapı üniteleri (**94.06 pozisyonu**).
