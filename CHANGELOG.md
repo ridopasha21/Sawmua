@@ -1,13 +1,5 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Tarife Karşılaştırma motoru BTB kararlarından yararlanıyor
-
-- Yalnız GTİP yazılınca o kodla karışabilecek başka pozisyonlar nedenleriyle çıkar: aynı BTB gerekçesinde birlikte incelenen pozisyonlar, benzer eşyanın başka pozisyona alındığı BTB’ler, bölüm ve fasıl notlarındaki atıflar, birbirine çok benzeyen pozisyon başlıkları. Her pozisyon için kaç kodda daha yüksek vergi, gözetim, damping, izin gibi yükümlülük bulunduğu yazılır.
-- Cetvelde adı geçmeyen eşya (airfryer, puset, drone) BTB’ler, hazır eşya listesi ve kısa bir günlük ad sözlüğüyle pozisyona bağlanır. Kelimeler bütün olarak karşılaştırılır. Dayanak yoksa kod yerine eşyayı tanımaya yarayan sorular çıkar.
-- Risk derecesi somut göstergeye bağlandı: daha ağır yükümlülüklü bir kodun bulunması tek başına risk sayılmaz. Eşya bilgisi yoksa derece verilmez. Yalnız hazır eşya önerisine dayanan aday “yüksek” üretmez.
-- Karşılaştırmaya ithalat izni, tarife kontenjanı ve kullanılmış eşya şartı eklendi. AB karar sayısı ve ABD seçkisi yalnız karşılaştırma içindir.
-- Ölçüm (motorun ayarında kullanılmayan 200 BTB; sınanan karar ve benzerleri çıkarılarak): doğru pozisyon ilk beşte %28 → %80; doğru koda orta ya da yüksek uyarı %80 → %14. Yanlış kodların %17,5’inde uyarı çıkmıyor. Motorun görmediği 125 günlük adda doğru pozisyon %33 → %84. Oranlar ve listeler değişmedi.
-
 ## 26.12.2026: Veri PR’ları denetim ve onay bekler
 
 - Oran, GTİP, liste ya da vergi hesabı değiştiren PR’lar artık öbür yardımcının resmî kaynak kontrolünü ve proje sahibinin onayını bekler; testlerin geçmesi yetmez. Yalnız çalışma kuralları değişti, sitede değişiklik yok.
