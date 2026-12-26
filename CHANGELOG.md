@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
+
+- 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
+- Liste resmî dosyadan yeniden üretildi; başka kayıt değişmedi.
+
 ## 26.12.2026: Ana sayfada yalnız arama
 
 - “Ne yapmak istiyorsun?” bölümü kalktı; başlangıç yeri en üstteki arama alanı. O bölümdeki sekiz iş (“yurt dışından sipariş verdim”, “muayene yapıyorum” gibi) aramada bulunur. Bütün bölümler yerinde.
