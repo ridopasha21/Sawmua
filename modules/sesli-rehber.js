@@ -29,6 +29,18 @@ export function rehberMetni(kok) {
 
 if (typeof document !== 'undefined') {
   const sayfa = document.documentElement.dataset.sesliRehber;
+  const egitim = { 'muayene-kontrol': 'muayene', 'muayene-rehber': 'muayene', kiymet: 'kiymet', mense: 'mense', kargo: 'kargo', yolcu: 'yolcu', tasit: 'tasit' }[sayfa];
+  const baslik = document.querySelector('main h1');
+  if (egitim && baslik) {
+    const p = document.createElement('p');
+    p.className = 'no-print';
+    p.dataset.sessiz = '';
+    const a = document.createElement('a');
+    a.href = '../akademi/sesli-egitim/#giris-' + egitim;
+    a.textContent = 'Akademi’de Erkek 1 ile konuya giriş';
+    p.append(a);
+    baslik.after(p);
+  }
   let okunanBolum;
   const gozlem = new MutationObserver(() => {
     if (okunanBolum?.hidden || okunanBolum?.getAttribute('aria-hidden') === 'true') {

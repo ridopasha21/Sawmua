@@ -361,6 +361,11 @@ function metinCiz(host, b, m, madde) {
         k.append(d);
       }
     }
+    if (b.i === '1.5.4458' && ['8', '9'].includes(x.n)) {
+      const p = el('p', '', 'muted');
+      p.append(Object.assign(el('a', 'Akademi’de Erkek 1 ile dinle'), { href: '../akademi/sesli-egitim/#madde-' + x.n }));
+      k.append(p);
+    }
     k.append(g); host.append(k);
   }
   // Uzun belgede yazı, görünür olmaya yaklaşınca basılır.

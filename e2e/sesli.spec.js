@@ -122,3 +122,24 @@ test('Gümrük Kanunu: 8. maddedeki mülga notu ekranda görünür, seste atlan�
   await expect(page.locator('#m-43').getByRole('link', { name: 'Madde 43', exact: true })).toBeVisible();
   await expect(page.locator('#m-43').getByRole('button', { name: 'm.43 metninden başlayarak dinle' })).toHaveCount(0);
 });
+
+test('Supertonic Erkek 1: Mevzuat bağlantısı Akademi eğitim kaydını açar', async ({ page, request }) => {
+  await page.goto('/mevzuat/#belge=1.5.4458&m=8');
+  await page.locator('#m-8').getByRole('link', { name: 'Akademi’de Erkek 1 ile dinle' }).click();
+  await expect(page.getByRole('heading', { name: 'Supertonic Erkek 1' })).toBeVisible();
+  await expect(page.locator('audio[controls][preload="none"]')).toHaveCount(9);
+  for (const kayit of ['madde-8', 'madde-9', 'armonize-sistem', 'giris-muayene', 'giris-kiymet', 'giris-mense', 'giris-kargo', 'giris-yolcu', 'giris-tasit']) {
+    const resp = await request.get(`/akademi/sesli-egitim/${kayit}.mp3`);
+    expect(resp.ok()).toBe(true);
+    expect(resp.headers()['content-type']).toContain('audio/');
+    expect((await resp.body()).length).toBeGreaterThan(10000);
+  }
+});
+
+
+test('Seçili rehberlerde Erkek 1 eğitim kaydına doğrudan geçilir', async ({ page }) => {
+  await page.goto('/kargo/');
+  await page.getByRole('link', { name: 'Akademi’de Erkek 1 ile konuya giriş' }).click();
+  await expect(page).toHaveURL(/akademi\/sesli-egitim\/#giris-kargo$/);
+  await expect(page.locator('#giris-kargo audio')).toBeVisible();
+});
