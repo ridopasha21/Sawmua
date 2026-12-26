@@ -288,7 +288,7 @@ let sssKat = '';
 $('#sss-kat').innerHTML = '<button type="button" aria-pressed="true" data-kat="">Tümü</button>' + Object.entries(KATEGORILER).map(([k, a]) => `<button type="button" aria-pressed="false" data-kat="${k}">${esc(a)}</button>`).join('');
 $('#sss-kat').addEventListener('click', e => { const b = e.target.closest('[data-kat]'); if (!b) return; sssKat = b.dataset.kat; $('#sss-kat').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); sssCiz(); });
 $('#sss-q').addEventListener('input', () => sssCiz());
-const soruHtml = s => `<details class="sss-madde"><summary>${esc(s.s)}</summary>${P(s.c)}${s.i ? `<p><strong>Ayrıntı:</strong> ${A(s.i)}</p>` : ''}<div class="muayene"><strong>Muayenede</strong><p>${A(s.m)}</p></div>${dayanak(s.d)}</details>`;
+const soruHtml = s => `<details class="sss-madde" id="sss-${s.id}"><summary>${esc(s.s)}</summary>${P(s.c)}${s.i ? `<p><strong>Ayrıntı:</strong> ${A(s.i)}</p>` : ''}<div class="muayene"><strong>Muayenede</strong><p>${A(s.m)}</p></div>${dayanak(s.d)}</details>`;
 function sssCiz() {
   const q = katla($('#sss-q').value), l = SORULAR.filter(s => (!sssKat || s.kat === sssKat) && (!q || katla(`${s.s} ${s.c} ${s.i ?? ''} ${s.m}`).includes(q)));
   $('#sss-sayi').textContent = l.length + ' soru';

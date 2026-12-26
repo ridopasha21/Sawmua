@@ -282,3 +282,6 @@ html.animasyonsuz :is(*,*::before,*::after){transition:none!important;animation:
 /* Muayene Rehberi: URL moduna göre ortak menü ve kart simgeleri. */
 a[href$="muayene-rehber/?mod=ihracat"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h8l4 4v5M5 3v18h12v-4M13 3v5h4M8 12h4M8 16h4M14 14h8m-3-3 3 3-3 3'/%3E%3C/svg%3E")}
 a[href$="muayene-rehber/?mod=transit"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h12v11H3zM15 10h4l3 4v3h-7M15 14h7'/%3E%3Ccircle cx='6.5' cy='18' r='2'/%3E%3Ccircle cx='18.5' cy='18' r='2'/%3E%3C/svg%3E")}
+/* Üst satırdaki “Ara” düğmesi (panel.js); pencerenin biçimi modules/site-arama.css. */
+.ara-ac{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-left:auto;font-size:.86rem;font-weight:700;white-space:nowrap}
+@media(max-width:360px){.ara-ac span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ara-ac{padding-inline:12px}}

@@ -11,9 +11,9 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 
 ## Proje
 
-- **sawmua**: gümrük muayene memurları için bağımsız test, hesaplama ve eğitim aracı. Proje sahibi bir muayene memuru; Türkçe yazar, çoğu zaman telefondan.
+- **sawmua**: gümrükte işi olan herkes (memur, mükellef, müşavir, firma, yolcu) için bağımsız test, hesaplama ve eğitim aracı; 26.12.2026’ya kadar yalnız muayene memurları içindi. Proje sahibi bir muayene memuru; Türkçe yazar, çoğu zaman telefondan.
 - Canlı site: https://ridopasha21.github.io/Sawmua/ (GitHub Pages, **main = canlı**). Durağan site, ES modülleri, derleme yok.
-- Hedef (18.12.2026): Memur işini yaparken başka siteye ihtiyaç duymasın. GTİP kartı tek masa: bir kod girilince o koda ait her şey aynı ekranda.
+- Hedef (18.12.2026): Kullanan kişi işini yaparken başka siteye ihtiyaç duymasın. GTİP kartı tek masa: bir kod girilince o koda ait her şey aynı ekranda.
 - Çalışma yerleri `docs/bolumler.md` içinde. Yeni bir ana bölüm açık istekle eklenir. İstek yoksa yeni özellik var olan yerlerden birine girer. Yeni bilgi Araştırma'da iç içe değil, ayrı ve gerekirse katlanmış bölüm olarak durur.
 - İki yardımcı var: Claude ve Maviş (ChatGPT). Ortak not defteri `docs/ortak-calisma.md`.
 

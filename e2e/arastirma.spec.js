@@ -26,10 +26,10 @@ test('Araştırma: rehber sonucu sayfadaki rehberi açar; KEMT bağlantısı ve 
   await expect(page.locator('#rehberler details[open]')).toHaveCount(1);
 });
 
-test('Ana sayfa: çalışma yerleri, hızlı hesap ve kullanım anlatımı', async ({ page }) => {
+test('Ana sayfa: işe göre giriş, bölümler, hızlı hesap ve kullanım anlatımı', async ({ page }) => {
   await page.goto('/');
   const content = page.locator('#workspace');
-  await expect(content.getByRole('heading', { level: 2 })).toHaveText(['Çalışma yerleri', 'Vergi hesapla', 'Nasıl kullanılır?', 'Gümrükte kimse yalnız değil.', 'Gözüne bir hata mı takıldı?']);
+  await expect(content.getByRole('heading', { level: 2 })).toHaveText(['Ne yapmak istiyorsun?', 'Bütün bölümler', 'Vergi hesapla', 'Nasıl kullanılır?', 'Gümrükte kimse yalnız değil.', 'Gözüne bir hata mı takıldı?']);
   const foto = content.locator('.dayanisma img'); await foto.scrollIntoViewIfNeeded(); await expect.poll(() => foto.evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
   await expect(content.locator('.tool-card:visible')).toHaveCount(6);
   await content.locator('.mua-grup > summary').click();
