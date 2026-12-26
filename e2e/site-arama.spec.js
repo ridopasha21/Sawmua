@@ -15,6 +15,8 @@ test('Ana sayfada “tev” yazıp Enter’a basınca TEV hesap formu açılır;
   await alan(page).press('Enter');
   await expect(page).toHaveURL(/\/muayene-kontrol\/.*#tev-form$/);
   await expect(page.locator('#tev-form')).toBeInViewport();
+  // Formun başı görünür: sayfa sonradan dolsa da ekran sonuna kaymaz.
+  await expect.poll(() => page.locator('#tev-form').evaluate(f => { const t = f.getBoundingClientRect().top; return t > -5 && t < innerHeight * .8; })).toBe(true);
 });
 
 test('Hızlı yazılıp hemen Enter’a basılınca da son yazılan aranır; GTİP Araştırma’da açılır', async ({ page }) => {

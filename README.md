@@ -8,6 +8,8 @@ Gümrükte işi olan herkes için bağımsız hesaplama, araştırma ve eğitim 
 
 ## Neler var?
 
+Ana sayfanın en üstündeki arama alanı (diğer sayfalarda “Ara” düğmesi) yazılan işi doğrudan açar: “tev” hesap formuna, “telefon getirmek” ilgili soruya, `8517.13` Araştırma’daki koda, “5607” kanuna gider.
+
 | Bölüm | Ne işe yarar? |
 |---|---|
 | [Vergi Masası](https://ridopasha21.github.io/Sawmua/hesap/) | GTİP ve kıymetten vergiler ve gümrüklenmiş değer: genel vergi, alkol, sigara ve tütün, altın ve ziynet, GK 235/3 |
