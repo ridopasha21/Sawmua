@@ -123,3 +123,16 @@ test('Araştırma: yeni kodda değişiklik notu ve yıl sayfasına geçiş; veri
   await expect(page.locator('#agac a[aria-current="true"]')).toBeAttached();
   await expect(page.locator('#kod-degisim')).toBeHidden();
 });
+
+// Gerçek veri: 3002.20.00.10.00, 20.03.2021 tarihinde kaldırıldı; yıl sonu ağacında yok ama yılın başında vardı.
+test('Yıllara göre tarife: yıl içinde değişen kod yıl sonu hâliyle karıştırılmaz', async ({ page }) => {
+  await page.setViewportSize(TELEFON);
+  await page.goto('/tarife-yil/?yil=2021&gtip=300220001000');
+  await expect(page.locator('#agac-ozet')).toContainText('31.12.2021 tarihindeki hâli; 20.03.2021 tarihinde değişti');
+  await expect(page.locator('#kod-yillar li', { hasText: '2021:' })).toHaveText('2021: yok (20.03.2021 tarihinde kaldırıldı, öncesinde vardı)');
+  await page.locator('#yil').selectOption('2018');
+  await expect(page.locator('#kaynak')).toContainText('ağaç yılbaşındaki hâlidir');
+  await page.locator('#yil').selectOption('2022');
+  await expect(page.locator('#kaynak').getByRole('link', { name: /Resmî Gazete 30\.12\.2021/ })).toHaveAttribute('href', /resmigazete\.gov\.tr/);
+  expect(await tasmaYok(page)).toBe(true);
+});

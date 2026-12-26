@@ -1,12 +1,26 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Yıllara göre tarife 2020’ye kadar uzandı
+## 26.12.2026: Yıllara göre tarife 2018’e kadar uzandı
 
-- “Yıllara göre tarife” sayfasında 2020, 2021, 2022, 2023, 2024 ve 2025 cetvelleri de seçilebiliyor. Her yılın ağacı o yılın sonundaki hâlidir; yıl içi kararlar (2533, 2584, 3685 ve 9010 sayılı) işlendi.
-- Yıldan yıla korelasyon eklendi: 2020’den 2026’ya her geçişte kaldırılan, açılan ve metni değişen kodlar. Kaldırılmış bir kod sırayla izlenip bugünkü cetveldeki olası karşılıkları gösteriliyor. Resmî eşleştirme tablosu olmadığından hiçbir karşılık “resmî” diye yazılmıyor; hangi ölçüyle bulunduğu yanında.
-- Kaynak: 2020 ve 2022–2025 Bakanlığın Excel paketleri; 2021 yalnız Resmî Gazete’nin taranmış sayfalarında bulunduğundan iki ayrı okumayla alındı, ayrışan satırlara sayfa resminden bakıldı. Sayfa bunu 2021’de ayrıca yazar. 2018 ve 2019 listede “eksik” görünür.
+- “Yıllara göre tarife” sayfasında 2018’den 2025’e sekiz cetvel daha seçilebiliyor. Kaynak arşivindeki yıl içi kararlar (2533, 2584, 3685 ve 9010 sayılı) o yılın ağacına işlendi; ötekiler yılbaşındaki hâliyle durur, sayfa bunu yazar. Ağaç yıl sonu hâlidir; yıl içinde açılan ya da kaldırılan kodun tarihi kartta yazar.
+- Yıldan yıla korelasyon eklendi: 2018’den 2026’ya her geçişte kaldırılan, açılan ve metni değişen kodlar. Kaldırılmış bir kod sırayla izlenip bugünkü cetveldeki olası karşılıkları gösteriliyor. Resmî eşleştirme tablosu olmadığından hiçbir karşılık “resmî” diye yazılmıyor; hangi ölçüyle bulunduğu yanında.
+- Kaynak: 2020 ve 2022–2025 Bakanlığın Excel paketleri; 2018, 2019 ve 2021 yalnız Resmî Gazete’nin taranmış sayfalarında bulunduğundan ayrı ayrı okumalarla alındı, ayrışan satırlara sayfa resminden bakıldı. Sayfa bunu o yıllarda ayrıca yazar.
 - GTİP kartı, kaldırılmış kod için değişiklikleri bugünkü cetvele kadar izler ve yalnız kendi faslının korelasyonunu indirir.
 - Bugünkü ağaçta 26 satırın tanımına yapışmış alt bölüm başlığı (ör. “II. TAKIMLAR”) temizlendi. Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Bölüm geçişinde uçaklar ağır ve bütün görünür
+
+- Bölümler arasındaki dünya yeniden çizildi: ay, ışıklı kıtalar, Türkiye'den çıkan altın yollar ve yolların üstünde ağır ağır giden uçaklar. Önceki hâlinde uçak ekrandan hızla geçip gidiyordu.
+- Geçiş yaklaşık iki buçuk saniye; dokununca hemen geçilir, yeni sayfa bu sırada iner. Ana sayfadaki Animasyon anahtarı bunu da kapatır.
+- Röntgenli çekici telefonda ekrana sığmıyordu; artık önü ve arkasıyla görünüyor, geçiş yaklaşık iki saniye.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Açılış sahnesi, bölüm geçişleri ve animasyon anahtarı
+
+- Siteye ilk girişte açılış sahnesi: gece yolunda çekici, gemi, uçak ve tren ışık taneciklerine çözülüp birbirine, sonra ana sayfaya dönüşür; dokununca geçilir.
+- Bölümler arasında kısa geçiş: araştırma bölümlerinde röntgen, ötekilerde dünya.
+- Ana sayfadaki Animasyon anahtarı hepsini kapatır; tercih yalnız o tarayıcıda durur.
+- Vergi, önlem ve hesap değişmedi.
 
 ## 26.12.2026: İzahnameye Genel Yorum Kuralları ve bölüm açıklamaları
 

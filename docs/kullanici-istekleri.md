@@ -98,10 +98,11 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 ## 7. Süren ve bekleyen işler
 
 - [x] Yıllara göre tarife ve korelasyon (`tarife-yil/`) 26.12.2026’da proje sahibinin onayıyla yayımlandı. 2026 ağacı 2027 cetvelinden önce arşive alınacak (`docs/yillik-guncelleme.md`, 0b).
-- [ ] Aynı sayfada zamanaşımı süresi kadar geriye gidilmesi (2018’den bugüne) ve yıldan yıla korelasyon istendi, 26.12.2026. 2020–2025 eklendi; 2018 taranmış sayfalardan okunuyor, 2019’un resmî dosyası bekleniyor.
+- [ ] Aynı sayfada zamanaşımı süresi kadar geriye gidilmesi (2018’den bugüne) ve yıldan yıla korelasyon istendi, 26.12.2026. 2018–2025 taslakta; kaynak kontrolü ve yayın onayı bekliyor.
 - [ ] 2027 oranları: resmî kararlar 29–31.12.2026'da bekleniyor ([#112](https://github.com/ridopasha21/Sawmua/issues/112), sıra `docs/yillik-guncelleme.md`).
 - [x] İhracat ve Özel Gümrük Rejimleri’nin yeni içeriği 26.12.2026’da proje sahibinin onayıyla yayımlandı (#309).
 - [ ] Akademi: eksik dersler ve ders başına 1000 soru hedefi; sayıyı tutturmak için gereksiz soru eklenmez. 2018 ve 2020 sınavlarının soruları kopyalanmaz.
+- [ ] Ana sayfaya, taşıtların (çekici, gemi, uçak, tren) ışık taneciklerinden birbirine dönüştüğü, sonunda normal siteye dönen bir açılış animasyonu; arkadaki ay ve taşıtlar gerçekçi, geçişler yumuşak olsun; dokununca siteye dönüşsün; siteye ilk girişte oynasın; bölüm geçişlerinde dünya, araştırma bölümlerinde röntgen olsun; ana sayfadan kapatılıp açılabilsin (26.12.2026). Taslak hazır, yayın onayı bekliyor.
 - [ ] Ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) ve diğer belge ve kısıtlar: eksik kalan var mı bakılacak.
 - [x] Kullanılmış makine ithalatı (26.12.2026): Bu konuda bilgi arayan biri işini bizde kolayca halledebilsin; ayrı sayfa olmasın, Araştırma ve GTİP Sörfü’nün içine yerleşsin. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#320).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.

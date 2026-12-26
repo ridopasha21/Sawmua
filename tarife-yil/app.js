@@ -1,5 +1,5 @@
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
-import { bugunkuKodlar, dayanakMetni, gecislerYukle, kodDurumu, kodYollari, kodunYillari, veriOku, yillarYukle } from '../modules/korelasyon.js';
+import { bugunkuKodlar, dayanakMetni, gecislerYukle, kodDurumu, kodYollari, kodunYillari, veriOku, yilIciNotu, yillarYukle } from '../modules/korelasyon.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -36,11 +36,15 @@ const degisenSayisi = onek => {
 };
 const rozet = n => n ? [el('span', n + ' değişiklik', 'agac-isaret')] : [];
 
+const yilIci = () => gecisler.filter(g => g.eski === yil.yil && g.yeni === yil.yil);
+
 function agacCiz() {
   fasilAcilari.clear();
   $('agac-baslik').textContent = yil.yil + ' tarife ağacı';
   const toplam = degisenSayisi('');
-  $('agac-ozet').textContent = toplam ? toplam + ' kodda değişiklik işareti var.' : '';
+  const ici = yilIci(), guncel = yil === yillar.at(-1);
+  $('agac-ozet').textContent = [...(ici.length ? [(guncel ? 'Bugünkü hâli; ' : '31.12.' + yil.yil + ' tarihindeki hâli; ') + ici.map(g => tr(g.yururluk)).join(' ve ') + ' tarihinde değişti. İşlem tarihin daha önceyse kodun kartındaki tarihlere bak.'] : []),
+    ...(toplam ? [toplam + ' kodda değişiklik işareti var.'] : [])].join(' ');
   $('agac').replaceChildren(...genel.bolumler.map(b => {
     const li = el('li'), bd = el('details'), bs = el('summary'), fl = el('ul', '', 'yil-fasillar');
     const fasillar = b.fasillar.filter(agaciVar);
@@ -67,9 +71,10 @@ function agacCiz() {
 }
 
 function kaynakCiz() {
-  const k = genel.kaynak, ici = gecisler.filter(g => g.eski === yil.yil && g.yeni === yil.yil);
-  $('kaynak').replaceChildren('Kaynak: ', dis(k.karar, k.url), ', Resmî Gazete ' + k.rg + ', yürürlük ' + tr(k.yururluk) + '.', ...(yil.not ? [' ' + yil.not] : []),
-    ...ici.flatMap(g => [' Ağaca işlenen yıl içi değişiklik: ', dis(g.karar, g.url), ', ' + tr(g.yururluk) + '.']));
+  const k = genel.kaynak, ici = yilIci();
+  $('kaynak').replaceChildren('Kaynak: ', dis(k.karar, k.url), ', ', k.rgUrl ? dis('Resmî Gazete ' + k.rg, k.rgUrl) : 'Resmî Gazete ' + k.rg, ', yürürlük ' + tr(k.yururluk) + '.', ...(yil.not ? [' ' + yil.not] : []),
+    ...ici.flatMap(g => [' Ağaca işlenen yıl içi değişiklik: ', dis(g.karar, g.url), ', ' + tr(g.yururluk) + '.']),
+    ...(ici.length || yil === yillar.at(-1) ? [] : [' Kaynak arşivinde bu yılın cetvelini değiştiren ara karar yok; ağaç yılbaşındaki hâlidir.']));
 }
 
 const kodDugmesi = k => { const b = el('button', agacKod(k), 'kod-dugme num'); b.type = 'button'; b.addEventListener('click', () => kodAc(k)); return b; };
@@ -111,6 +116,8 @@ async function kodKarti(k, no) {
   $('kod-tanim').textContent = yol?.join(' › ') ?? baska ?? (varlik ? 'Bu kod kayıtlı yılların cetvellerinde yok.' : 'Tanım yüklenemedi. Bağlantını kontrol et.');
   const satirlar = [...yillar.map(y => {
     const li = el('li'), v = varlik?.get(y.yil); li.append(y.yil + ': ', el('span', varlik ? (v ? 'var' : 'yok') : 'yüklenemedi', varlik ? (v ? 'var' : 'yok') : 'muted'));
+    const not = varlik && yilIciNotu(k, y.yil, gecisler);
+    if (not) li.append(' (' + not + ')');
     if (v && y !== yil) { const b = el('button', 'ağaçta aç', 'kod-dugme'); b.type = 'button'; b.addEventListener('click', () => yilSec(y.yil, k)); li.append(' · ', b); }
     return { yil: y.yil, li };
   }), ...eksikler.map(e => { const li = el('li'); li.append(e.yil + ': ', el('span', 'cetvel eksik', 'muted')); return { yil: e.yil, li }; })];

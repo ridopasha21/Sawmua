@@ -1,6 +1,18 @@
 {
  "yillar": [
   {
+   "yil": 2018,
+   "agac": "arsiv/2018/tarife/agac/",
+   "genel": "arsiv/2018/tarife/genel.json",
+   "not": "Resmî Gazete’nin taranmış sayfalarından okundu; tereddütte Resmî Gazete’deki sayfaya bak."
+  },
+  {
+   "yil": 2019,
+   "agac": "arsiv/2019/tarife/agac/",
+   "genel": "arsiv/2019/tarife/genel.json",
+   "not": "Resmî Gazete’nin taranmış sayfalarından okundu; tereddütte Resmî Gazete’deki sayfaya bak."
+  },
+  {
    "yil": 2020,
    "agac": "arsiv/2020/tarife/agac/",
    "genel": "arsiv/2020/tarife/genel.json"
@@ -40,6 +52,28 @@
   }
  ],
  "gecisler": [
+  {
+   "id": "2018-2019",
+   "ad": "2018 → 2019",
+   "eski": 2018,
+   "yeni": 2019,
+   "yururluk": "2019-01-01",
+   "karar": "516 sayılı Cumhurbaşkanı Kararı",
+   "rg": "29.12.2018 / 30640 (Mükerrer)",
+   "url": "https://resmigazete.gov.tr/eskiler/2018/12/20181229M1-1.pdf",
+   "dosya": "tarife/korelasyon/2018-2019.json"
+  },
+  {
+   "id": "2019-2020",
+   "ad": "2019 → 2020",
+   "eski": 2019,
+   "yeni": 2020,
+   "yururluk": "2020-01-01",
+   "karar": "1951 sayılı Cumhurbaşkanı Kararı",
+   "rg": "30.12.2019 / 30994 (1. Mükerrer)",
+   "url": "https://ticaret.gov.tr/data/5dee4b8813b876e93804be6f/2020%20TGTC%20CUMHURBA%C5%9EKANLI%C4%9EI.zip",
+   "dosya": "tarife/korelasyon/2019-2020.json"
+  },
   {
    "id": "2020-ici-1",
    "ad": "2020 içinde, 13.05.2020",
@@ -162,16 +196,7 @@
    "dosya": "tarife/korelasyon/2026-ici.json"
   }
  ],
- "eksik": [
-  {
-   "yil": 2018,
-   "not": "2018: Resmî Gazete’nin taranmış sayfaları okunuyor."
-  },
-  {
-   "yil": 2019,
-   "not": "2019: resmî dosyası bekleniyor."
-  }
- ],
+ "eksik": [],
  "fasillar": [
   "01",
   "02",

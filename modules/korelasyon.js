@@ -6,8 +6,12 @@ const sade = s => s.replace(/\s+/g, ' ').replace(/[\s:;.,]+$/, '').trim().toLoca
 export const kalintiMi = metin => /^diğer/.test(sade(metin));
 
 // Yalnız yazım farkı metin değişikliği sayılmaz: kelime içine giren boşluk (“edil memiş”), kesme, tire ve noktalama,
-// cetveldeki “I/l” karışıklığı (“DiğerIeri”). Sayıların içindeki virgül ve nokta korunur.
-const bosluksuz = s => sade(s).replace(/ı/g, 'l').replace(/(?<!\d)[.,]|[.,](?!\d)|[\s'’"“”:;-]/g, '');
+// cetveldeki “I/l” karışıklığı (“DiğerIeri”), eksik işaretli harf (“capı”) ve satıra yapışan dipnot (“Diğerleri (1) …”).
+// Sayıların içindeki virgül ve nokta korunur.
+// “87.01.10” ile “8701.10” aynı alt pozisyondur.
+const bosluksuz = s => sade(s.replace(/^(Diğerleri) \(\d\) .+$/, '$1').replace(/\s\(\d\)\s*$/, '')
+  .replace(/(\d\d)\.\s+(?=\d\d)/g, '$1.').replace(/(\d\d)\.(\d\d)\.(?=\d\d)/g, '$1$2.'))
+  .normalize('NFD').replace(/\p{M}/gu, '').replace(/[ıl]+/g, 'l').replace(/(?<!\d)[.,]|[.,](?!\d)|[\s'’"“”:;-]/g, '');
 const imza = yol => yol.map(bosluksuz).join('›');
 
 /** Ağaç satırlarından 12 haneli kodlar: kod → [pozisyon metni, …, kendi metni]. satirlar: [[kod, tire, tanım], …] */
@@ -109,6 +113,13 @@ export function kodunYillari(kod, yil, varMi, yillar, gecisler) {
     out.set(sira[j - 1], v);
   }
   return out;
+}
+
+/** Yıl içinde açılan ya da kaldırılan kodun notu. Var/yok bilgisi yıl sonunundur; işlem tarihi yıl içindeyse bu not belirler. */
+export function yilIciNotu(kod, yil, gecisler) {
+  const gun = g => g.yururluk.split('-').reverse().join('.');
+  return gecisler.filter(g => g.eski === yil && g.yeni === yil).flatMap(g => Object.hasOwn(g.kalkan, kod) ? [gun(g) + ' tarihinde kaldırıldı, öncesinde vardı']
+    : Object.hasOwn(g.eklenen, kod) ? [gun(g) + ' tarihinde açıldı, öncesinde yoktu'] : []).join('; ');
 }
 
 /**

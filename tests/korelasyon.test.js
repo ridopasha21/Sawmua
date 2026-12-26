@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { bugunkuKodlar, dayanakMetni, fasilKarsilastir, kodDurumu, kodYollari, kodunYillari } from '../modules/korelasyon.js';
+import { bugunkuKodlar, dayanakMetni, fasilKarsilastir, kodDurumu, kodYollari, kodunYillari, yilIciNotu } from '../modules/korelasyon.js';
 import { DONEMLER } from '../data/donemler.js';
 
 const kok = new URL('..', import.meta.url).pathname, veri = join(kok, 'data');
@@ -145,4 +145,18 @@ test('yıl geçişi: eski ağaç arşivde aynen kalır, yeni yıl eklenir, fark 
   assert.equal(readFileSync(d(`arsiv/${son}/tarife/agac/85.json`), 'utf8'), readFileSync(join(veri, 'tarife/agac/85.json'), 'utf8'));
   assert.deepEqual(Object.entries(g.kalkan).map(([k, v]) => [k, v.d, v.y]), [['851629990012', 'bolunen', ['851629990021', '851629990029']]]);
   assert.equal(l.gecisler.at(-1).ad, son + ' → ' + yeniYil);
+});
+
+test('yalnız yazım farkı tanım değişikliği sayılmaz; sayı ve kelime değişikliği sayılır', () => {
+  const agacYap = m => [['8482', 0, 'Rulmanlar'], ['848299000019', 1, m]];
+  const degisen = (a, b) => fasilKarsilastir(agacYap(a), agacYap(b)).degisen.length;
+  for (const [a, b] of [['Damızlık olanlar', 'Damızlk olanlar'], ['Dış çapı 168,3 mm.yi geçmeyenler', 'Dış capı 168,3 mm. yi geçmeyenler'],
+    ['87.01.10 Alt pozisyonundakiler', '8701.10 Alt pozisyonundakiler'], ['Diğerleri', 'Diğerleri (1) Kapı veya pencere tek parça sayılır'], ['Diğer ağaçlardan olanlar', 'Diğer ağaçlardan olanlar (2)']]) assert.equal(degisen(a, b), 0, a + ' / ' + b);
+  for (const [a, b] of [['Çapı 25 mm.yi geçmeyenler', 'Çapı 2,5 mm.yi geçmeyenler'], ['Geniş yapraklı ağaçlar', 'İğne yapraklı olmayan ağaçlar'], ['Diğerleri', 'Diğer kapılar']]) assert.equal(degisen(a, b), 1, a + ' / ' + b);
+});
+
+test('yıl içinde açılan ve kaldırılan kodun tarihi yazılır', () => {
+  assert.equal(yilIciNotu('300220001000', 2021, gecisVerisi), '20.03.2021 tarihinde kaldırıldı, öncesinde vardı');
+  assert.equal(yilIciNotu('300220100000', 2021, gecisVerisi), '20.03.2021 tarihinde açıldı, öncesinde yoktu');
+  assert.equal(yilIciNotu('300220001000', 2020, gecisVerisi), '');
 });

@@ -51,7 +51,7 @@ try {
     }
     const hedef = `arsiv/${y.yil}/tarife/`;
     for (const [f, satirlar] of agac) yaz(join(veri, hedef, 'agac', f + '.json'), { fasil: f, satirlar });
-    yaz(join(veri, hedef, 'genel.json'), { kaynak: { karar: y.karar, rg: y.rg, yururluk: y.yururluk, url: y.url, sha256: y.sha256 }, ...baslikDosyasi(y) });
+    yaz(join(veri, hedef, 'genel.json'), { kaynak: { karar: y.karar, rg: y.rg, yururluk: y.yururluk, url: y.url, ...(y.rgUrl ? { rgUrl: y.rgUrl } : {}), sha256: y.sha256 }, ...baslikDosyasi(y) });
     kayit.push({ yil: y.yil, agac: hedef + 'agac/', genel: hedef + 'genel.json', ...(y.not ? { not: y.not } : {}) });
     onceki = { yil: y.yil, dizin };
   }

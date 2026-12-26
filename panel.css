@@ -18,7 +18,7 @@ body{margin:0;background:linear-gradient(var(--bg2),var(--bg) 420px) fixed var(-
 [hidden]{display:none!important}
 table,td,th,input[type=number],.num{font-variant-numeric:tabular-nums}
 
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){:not(.gecis,.gecis *,.yolculuk,.yolculuk *){transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 a{color:var(--link)}
 button,input,select,textarea{font:inherit}
 input,select,textarea{max-width:100%;color:var(--fg);background:var(--sub);border:1px solid var(--line);border-radius:9px;padding:9px 11px;min-height:40px}
@@ -198,7 +198,26 @@ a[href$="/akademi/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 @media(hover:hover) and (prefers-reduced-motion:no-preference){a.panel{transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .18s}a.panel:hover{transform:translateY(-3px);box-shadow:var(--shadow-ust)}}
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:no-preference){::view-transition-old(root){animation:.14s ease-in both masa-git}::view-transition-new(root){animation:.22s cubic-bezier(.2,.8,.3,1) both masa-gel}}
-@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* Bölüm geçişi (modules/gecis.js): ilk yarı eski sayfada, ::view-transition-old ile biten yarı yeni sayfada oynar. */
+.gecis{position:fixed;inset:0;z-index:40;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.gecis-uzay,.gecis-gok{position:absolute;inset:0}
+.gecis-uzay{background:radial-gradient(circle 80vh at 50% 50%,#081a1d,#040c0e);view-transition-name:gecis-uzay;animation:gecis-belir .26s ease-out both}
+.gecis-dunya{position:absolute;inset:0;width:100%;height:100%;view-transition-name:gecis-dunya;animation:gecis-belir .3s ease-out both}
+@property --gecis-r{syntax:"<percentage>";inherits:false;initial-value:0%}
+::view-transition-old(gecis-uzay),::view-transition-old(gecis-dunya){-webkit-mask:radial-gradient(circle at 50% 50%,#0000 var(--gecis-r),#000 calc(var(--gecis-r) + 14%));mask:radial-gradient(circle at 50% 50%,#0000 var(--gecis-r),#000 calc(var(--gecis-r) + 14%));animation:gecis-uzay .5s .1s cubic-bezier(.5,0,.6,1) both}
+::view-transition-old(gecis-dunya){animation:gecis-uzay .5s .1s cubic-bezier(.5,0,.6,1) both,gecis-dunya .6s cubic-bezier(.5,0,.8,.6) both}.gecis-cikis .gecis-dunya{animation:gecis-dunya .5s cubic-bezier(.5,0,.8,.6) both}.gecis-cikis .gecis-tarama{animation:gecis-tarama .48s cubic-bezier(.6,0,.85,.5) both}
+@keyframes gecis-belir{from{opacity:0}}@keyframes gecis-uzay{from{--gecis-r:-14%}to{--gecis-r:100%}}@keyframes gecis-dunya{60%{opacity:.8}to{transform:scale(3);opacity:0}}
+.gecis-gok{background:radial-gradient(120% 90% at 50% 42%,#12363c,#0c2226 58%,#071518);view-transition-name:gecis-gok;--ortu:linear-gradient(100deg,#000 42%,#0000 58%) 0 0/300% 100%;-webkit-mask:var(--ortu);mask:var(--ortu);animation:gecis-ort .34s cubic-bezier(.45,.1,.5,1) both}
+.gecis-tarama{--en:clamp(300px,86vw,980px);position:absolute;view-transition-name:gecis-tarama;width:var(--en);aspect-ratio:900/316;left:50%;top:50%;translate:-50% -56%}
+.gecis-yari{position:absolute;inset:0}.gecis-yari-tir{clip-path:inset(-60% 50% -60% -120vw)}.gecis-yari-rontgen{clip-path:inset(-60% -120vw -60% 50%)}
+.gecis-yari img{display:block;width:100%;height:auto;animation:gecis-sur 1.1s cubic-bezier(.2,.6,.35,1) both,gecis-sur2 5s 1.1s linear forwards}
+.gecis-isin{position:absolute;left:50%;top:-34%;bottom:-24%;width:3px;translate:-50% 0;border-radius:2px;background:#d6fffb;box-shadow:0 0 12px 3px #5ff0e4,0 0 60px 16px #2fb8b080;animation:gecis-belir .2s .16s both}
+::view-transition-old(gecis-gok){--ortu:linear-gradient(100deg,#0000 42%,#000 58%) 100% 0/300% 100%;-webkit-mask:var(--ortu);mask:var(--ortu);animation:gecis-ac .55s .1s cubic-bezier(.5,0,.4,1) both}
+::view-transition-old(gecis-tarama){animation:gecis-tarama .6s cubic-bezier(.6,0,.85,.5) both}
+@keyframes gecis-ort{from{-webkit-mask-position:100% 0;mask-position:100% 0}}@keyframes gecis-ac{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes gecis-sur{from{transform:translateX(calc(-60% - 50vw))}to{transform:translateX(5%)}}@keyframes gecis-sur2{from{transform:translateX(5%)}to{transform:translateX(14%)}}@keyframes gecis-tarama{to{transform:translateX(105vw)}}
+html.animasyonsuz :is(*,*::before,*::after){transition:none!important;animation:none!important;scroll-behavior:auto!important}html.animasyonsuz::view-transition-group(*),html.animasyonsuz::view-transition-old(*),html.animasyonsuz::view-transition-new(*){animation:none!important}
+@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
 @keyframes masa-git{to{opacity:0;transform:scale(.985)}}@keyframes masa-gel{from{opacity:0;transform:scale(1.012)}}
 @media print{body,button{background:none!important}}
 .masa-giris .tus-ana,.konsol .tus-ana,.alt-cubuk .tus-ana{min-height:52px;padding-inline:20px;font-size:1rem;background:linear-gradient(#ffdf9c,#dfa540);color:#211703;border-color:#8a6223;box-shadow:inset 0 1px 0 #fff9,0 3px 0 #80581c}
