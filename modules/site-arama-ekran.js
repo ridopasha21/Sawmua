@@ -9,7 +9,7 @@ export function aramaKur(form, { secildi } = {}) {
   const alan = form.querySelector('input[type=search]'), liste = yap('ul', { className: 'ara-liste', hidden: true }), durum = yap('p', { className: 'ara-durum', hidden: true });
   liste.id = alan.id + '-liste'; liste.setAttribute('aria-label', 'Arama sonuçları'); durum.setAttribute('role', 'status');
   form.append(durum, liste);
-  let sira = 0, bekleyen = null, son = '';
+  let sira = 0, bekleyen = null, son = '', kapandi = false;
   const baglar = () => [...liste.querySelectorAll('a')];
 
   function goster({ q, sonuc, bulundu }, bitti) {
@@ -31,10 +31,10 @@ export function aramaKur(form, { secildi } = {}) {
     // Kesin karşılık yokken tarife ve mevzuat dizini inebilir; yazma durana dek beklenir.
     return bekleyen = new Promise(r => setTimeout(r, ilk.kesin || hemen ? 0 : 250)).then(async () => { if (no !== sira) return; const r = await siteAra(q, kaynak); if (no === sira) goster(r, true); });
   }
-  function kapat() { liste.hidden = true; durum.hidden = true; son = ''; }
+  function kapat() { sira++; liste.hidden = true; durum.hidden = true; son = ''; }
 
   alan.addEventListener('input', () => ara());
-  alan.addEventListener('focus', () => { if (liste.hidden && alan.value.trim()) ara(); });
+  alan.addEventListener('focus', () => { if (!kapandi && liste.hidden && alan.value.trim()) ara(); });
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const q = alan.value.trim(); if (q.length < 2) return alan.focus();
@@ -42,7 +42,7 @@ export function aramaKur(form, { secildi } = {}) {
     if (alan.value.trim() === q) baglar()[0]?.click();
   });
   form.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !liste.hidden && !form.closest('dialog')) { e.preventDefault(); kapat(); alan.focus(); return; }
+    if (e.key === 'Escape' && !liste.hidden && !form.closest('dialog')) { e.preventDefault(); kapat(); kapandi = true; alan.focus(); kapandi = false; return; }
     const yon = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!yon || liste.hidden) return;
     const l = baglar(), i = l.indexOf(document.activeElement); e.preventDefault();
     if (i < 0) { if (yon > 0) l[0]?.focus(); } else (l[i + yon] ?? (yon < 0 ? alan : l[i])).focus();
