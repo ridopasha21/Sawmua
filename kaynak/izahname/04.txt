@@ -1,0 +1,108 @@
+@62
+# genel
+Bu Fasıla aşağıdakiler dahildir:
+(I) **Süt ürünleri:**
+>(A) **Süt** (tam yağlı ve kısmen veya tamamen yağsız süt).
+>(B) **Krema.**
+>(C) ** Yayıkaltı, pıhtılaşmış süt ve krema, yoğurt, kefir ve diğer fermente edilmiş veya asitliği artırılmış süt ve krema,**
+>(D) **Peynir altı suyu,**
+>(E) **Tarifenin başka yerinde belirtilmeyen veya yer almayan doğal süt bileşenlerinden oluşan ürünler.**
+>(F) **Sütten elde edilen tereyağı ve diğer katı ve sıvı yağlar; sürülerek yenilen süt ürünleri.**
+>(G) **Peynir velor.**
+@63
+Yukarıda (A) ila (E) maddelerinde belirtilen ürünler; tabii süt meydana getiren bileşenlerine ilaveten (örneğin; vitaminler veya mineral tuzlarıyla zenginleştirilmiş süt), sıvı şekilde nakledilmesi sırasında ürünün doğal yapısının korunmasını sağlayan az miktarda stabilize edici maddelerin yanısıra (örneğin; disodyum fosfat, trisodyum sitrat ve kalsiyum klorür), normal olarak ürünün içinde bulunmayan çok az miktarda anti-oksidanlar veya vitaminler içerebilir. Bu ürünlerin bazıları, bunların işlenmesinde gerekli olan az miktarda kimyasal maddeleri (örneğin; sodyum bikarbonat), toz veya granül şeklindeki ürünler ise kalıplaşmayı önleyen maddeleri (örneğin; fosfolipidler, amorf silikon dioksit) içerebilir.
+Öte yandan, bu Fasıl kuru madde üzerinden hesaplandığında ağırlık itibariyle %95 den fazla laktoz (susuz laktoz) içeren peyniraltı suyundan elde edilen ürünleri kapsamaz (**17.02 pozisyonu**). Ürün içindeki laktozun ağırlıkça yüzdesi hesaplanırken, serbest su ve kristalizasyon suyunu hariç tutmak için "kuru madde” ifadesi kullanılmaktadır.
+Bu faslın 4(b) nolu notunda geçen “bütirik yağlar” ifadesinden süt yağları ve “oleik yağlar” ifadesinden süt yağları dışında kalan yağlar (özellikle bitkisel yağlar, zeytinyağı gibi) anlaşılmalıdır.
+Aşağıda yazılı olanlar, diğerleri meyanında, bu Fasıla **dahil değildir:**
+(a) Süt Ürünlerinden hazırlanmış gıda müstahzarları (özellikle, **19.01 pozisyonu).**
+(b) Bir veya daha fazla tabii bileşenin (örneğin; bütirik yağlar) diğer maddelerle (örneğin; oleik yağlar) yer değiştirilmesi suretiyle sütten elde edilen ürünler **(19.01** veya **21.06 pozisyonları).**
+(c) Dondurma ve diğer yenilebilir buzlar (**21.05 pozisyonu**).
+(d) **Fasıl 30** daki ilaçlar.
+(e) **Kazein (35.01 pozisyonu),** süt albümini (**35.02 pozisyonu**) ve sertleştirilmiş kazein (**39.13 pozisyonu**).
+(II) **Kuş veya kümes hayvanlarının yumurta ve yumurta sarıları.**
+(III) **Tabii bal.**
+(IV) **Böcekler ve tarifenin başka yerinde belirtilmeyen veya yer almayan hayvansal kökenli yenilebilir ürünler.**
+@64
+# 0401
+Bu pozisyon, süt (bu Fasılın 1 no.lu Notunda de tanımlandığı gibi) ve kremayı kapsar (pastörize, sterilize veya başka surette dayanıklılığı artırılmış, homojenize veya peptonize edilmiş olsun olmasın). Fakat, konsantre edilmiş veya şeker ya da diğer tatlandırıcı maddeler ilave edilmiş süt ve krema **(04.02 pozisyonu) ile** pıhtılaştırılmış, fermente edilmiş veya asidi yükseltilmiş süt ve kremayı **(04.03 pozisyonu) kapsamaz.**
+Bu pozisyondaki ürünler dondurulmuş olabilirler ve Fasıla ilişkin Genel Açıklama Notunda belirtilen katkı maddelerini içerebilirler. Bu pozisyon, keza, tabii ürünlerdeki nitel ve nicel kompozisyona sahip rekonstitüe (yeniden teşkil edilmiş) süt ve kremayı da kapsar.
+# 0402
+Bu pozisyon, ister sıvı, hamur (paste) veya katı (blok, toz veya granüle) olsun ve isterse dayanıklılığı artırılmış veya rekonstitüe edilmiş olsun olmasın, konsantre edilmiş (örneğin; suyu buharlaştırılmış) veya ilave şeker ya da diğer tatlandırıcı maddeler içeren süt (bu Fasıla ait Not 1’de tanımlandığı gibi) ve kremayı kapsar.
+Süt tozu, özellikle kendi normal fiziki halini muhafaza edebilmek için ilave edilen az miktarda nişasta (ağırlık itibariyle %5’i aşmayacak kadar) içerebilir.
+Aşağıda yazılı olanlar bu pozisyona **dahil değildir:**
+(a) Pıhtılaşmış, fermente edilmiş veya asitliği yükseltilmiş süt veya krema (**04.03 pozisyonu**).
+@65
+(b) Kakao veya diğer maddelerle aromalandırılmış, sütten mamul meşrubat (**22.02 pozisyonu**).
+**Al tpozisyon Açıklama Notu.**
+## 0402.10, 0402.21 ve 0402.29 Alt pozisyonları
+Bu alt pozisyonlar, hamur şeklindeki konsantre süt veya kremayı kapsamaz **(0402.91** ve **0402.99 alt pozisyonları).**
+# 0403
+Bu pozisyon, yayık altı süt ve fermente edilmiş veya asitliği artırılmış bütün süt ve kremayı kapsar ve pıhtılaştırılmış süt ve kremayı, yoğurdu ve kefiri içine alır. Bu pozisyondaki ürünler, sıvı, hamur veya katı (dondurulmuş hali dahil) ve konsantre (örneğin; suyu uçurulmuş veya blok halde, toz veya granüle halde) veya dayanıklı hale getirilmiş olabilirler.
+Bu pozisyondaki fermente süt, 04.02 pozisyonundaki süt tozundan yapılabilir (et ürünlerinin hazırlanmasında kullanılmak veya hayvan yemine katılmak üzere az miktarda ilave laktik mayalar içerebilir).
+Bu pozisyondaki asitliği artırılmış süt, 04.02 pozisyonundaki süt tozundan yapılmış olabilir (su karıştırılarak pıhtı süt elde etmek amacıyla kristal halde az miktarda ilave asit (limon suyu dahil) ihtiva eden).
+Bu Fasıla ait Genel Açıklama Notunda sözü edilen katkı maddelerinden ayrı olarak, bu pozisyondaki ürünler, keza, ilave şeker veya diğer tatlandırma maddelerini, aromatik maddeleri, sert kabuklu meyveleri, diğer meyveleri (marmelat ve pulp (etli kısım) dahil) veya kakaoyu da içerebilir.
+İlave olarak, yoğurt, çikolata, baharatlar, kahve veya kahve hülasası, bitkiler, bitki parçaları, tahıllar veya emekçilik ürünleri içerebilir, ancak bu maddelerden herhangi birinin, herhangi bir süt bileşenini kısmen veya tamamen değiştirmek amacıyla kullanılmaması ve ürünün yoğurdun esas karakterini muhafaza etmesi gerekir.
+@66
+# 0404
+Bu pozisyon, peyniraltı suyunu (yani yağ ve kazeini alındıktan sonra kalan tabii süt bileşenleri) ve tadil edilmiş peyniraltı suyunu kapsar. (Bu Fasılın 1 no’lu altpozisyon notuna bakınız.) Peynir altı suyu, sıvı, hamur veya katı (dondurulmuş olanı dahil) halde ve konsantre (örneğin; toz halinde) veya dayanıklı hale getirilmiş de olabilir.
+Bu pozisyon, Tarifenin başka bir yerinde daha özel olarak yer almamak koşuluyla, tabii ürünle aynı yapıya sahip olmayan süt bileşenlerinden yapılan taze veya dayanıklı hale getirilmiş ürünleri de kapsar. Böylece, bu pozisyon, tabii süt bileşenlerinden bir veya daha fazlasını içermeyen ürünleri ve tabii süt bileşenleri ilave edilmiş sütü (örneğin; proteince zengin bir ürün elde etmek amacıyla) içine alır.
+Bu Fasılın Genel Açıklama Notunda sözü edilen tabii süt bileşenleri ve katkı maddelerinden ayrı olarak bu pozisyondaki ürünler, ilave şeker veya tatlandırıcı maddeleri de içerebilir.
+Bu pozisyondaki toz haline getirilmiş ürünler, özellikle peynir altı suyu, hazır et ürünlerinde kullanılmak veya hayvan yemleri için katkı maddesi olarak kullanılmak üzere, az miktarda ilave laktik mayaları da kapsayabilir.
+Aşağıdakileri bu pozisyon **haricindedir:**
+(a) Tabii sütle aynı nitel ve nicel kompozisyona sahip yağsız süt ve rekonstitiye süt **(04.01** veya **04.02** pozisyonları)
+(b) Peynir altı suyundan yapılmış peynirler (**04.06 pozisyonu**)
+(c) Peynir altı suyundan elde edilen ve laktoz (susuz laktoz olarak ifade edilen) içeriği kuru madde üzerinden ağırlıkça % 95” ten fazla olan ürünler (**17.02 pozisyonu**)
+(d) **Bu** Fasıl ürünleri içinde bulunmayan diğer maddeleri içeren tabii süt bileşenlerine dayanılarak hazırlanan gıda müstahzarları (özellikle, **19.01 pozisyonu).**
+(e) Albüminler (iki veya daha fazla peynir altı suyu proteinleri konsantrelerini içeren ve peyniraltı suyu proteini miktarı kuru madde üzerinden ağırlıkça % 80’den fazla olan) (**35.02 pozisyonu**) veya globulinler (**35.04 pozisyonu**)
+@67
+# 0405
+Bu pozisyon şu ürünleri kapsar:
+(A) **Tereyağı**
+Bu grup, doğal tereyağı, peynir altı suyu tereyağı ve rekombine tereyağını kapsar (taze, tuzlanmış veya acılaştırılmış, kutulanmış tereyağı dahil). Tereyağı sadece sütten yapılmış olmalı ve süt yağı miktarı ağırlık itibariyle %80 veya daha fazla fakat %95’ten az olmalıdır. Yağ dışında katı süt bileşenleri miktarı, ağırlık itibariyle maksimum %2 ve maksimum su içeriği ağırlık itibariyle %16 olmalıdır. Tereyağı, ilave emülsifiye edici maddeler içermez ancak, sodyum klorür, gıda boyaları, nötralize edici tuzlar ve laktik asit üreten zararsız bakteri kültürleri ihtiva edebilir (bu Fasılın 3(a) nolu Not hükmüne bakınız).
+Keçi veya koyun sütünden elde edilen tereyağı da bu gruba dahildir.
+(B) **Sürülerek yenilen süt ürünleri**
+>Bu grup, sürülebilen süt ürünlerini yani içinde katı yağ olarak sadece süt yağı bulunan ve süt yağı içeriği, ağırlık itibariyle %39 veya daha fazla ancak %80’ den az olan yağda su tipi (water in oil type) sürülebilen karışımları içerir (bu Fasılın 3 (b) nolu Notuna bakınız). Sürülebilen süt ürünleri isteğe bağlı olarak kullanılan bazı bileşenleri içerebilirler (laktik asit üreten zararsız bakteri kültürleri, vitaminler, sodyum klorür, şeker, jelatin, nişasta, gıda boyası, aroma maddeleri, emülsifiye ediciler, koyulaştırıcı ajanlar ve koruyucular).
+(C) **Sütten elde edilen diğer katı ve sıvı yağlar.**
+>Bu grup, sütten elde edilen sıvı ve katı yağları içerir örneğin; süt yağı, süt kaymağı(butterfat), susuz süt yağı (butteroil)). Butteroil, tereyağı veya kremadan, su ve yağ dışı maddelerin ayrılmasıyla elde edilir.
+>Bu grup, tereyağı ile az miktarda şifalı bitki, baharat, aroma verici madde, sarımsak vb. nin (bu pozisyondaki ürünlerin karakterini değiştirmemek koşuluyla) karışımdan oluşan ürünleri içerdiği gibi, suyu alınmış tereyağı ve ghee’yi (daha çok inek ve manda sütünden yapılan bir çeşit tereyağı - Hint tereyağı) de içerir.
+Süt yağı dışında yağlar içeren veya ağırlıkça %39’ dan az süt yağı içeren, sürülerek yenilen yağlar bu pozisyona **dahil değildir** (genellikle **15.17** veya **21.06 pozisyonu).**
+@68
+# 0406
+Bu pozisyon her cins peyniri kapsar, yani;
+(1) Taze peynir (peynir altı suyu veya yayıkaltından yapılmış peynirler dahil) ve **pıhtılaştırılmış ürünler.** Taze peynir, üretimden kısa bir süre sonra tüketime hazır olan olgunlaştırılmamış veya preslenmemiş peynirdir (örneğin; Ricotto, Broccio, Cottage cheese, krem peynir, Mozzarella).
+(2) Rendelenmiş veya toz haline getirilmiş peynirler.
+(3) İşlenmiş peynirler. Bunlar, bir veya daha çok sayıdaki peynir çeşidinin su, krema veya diğer süt ürünleri, tuz, baharat, aroma maddeleri, renk maddelerinden bir veya daha fazlası ile, ısı veya emülsifiye edici veya asitliği artırıcı maddelerin (eritme tuzları dahil) yardımıyla ezilmesi, karıştırılması, eritilmesi veya emülsiyon haline getirilmesi suretiyle üretilmektedir.
+(4) **Mavi küflü peynirler ve Penicillium rogueforti ile elde edilen küf içeren diğer peynirler**
+(5) Yumuşak peynirler (örneğin; Camembert, Brie).
+(6) Orta sertlikte peynirler ve sert peynirler, (örneğin; Cheddar, Gouda, Gravyer, Parmesan).
+Peyniraltı suyundan yapılmış peynirler, peyniraltı suyunun konsantre edilmesi ve süt veya süt yağı ilavesi suretiyle elde edilirler. Bunlar, aşağıda belirtilen özellikleri taşıyorlarsa bu pozisyonda sınıflandırılırlar:
+(a) Süt yağı muhtevası, ağırlık itibariyle kuru maddenin %5 veya daha fazlası ise;
+(b) Ağırlık itibariyle kuru madde ihtivası en az %70, en fazla %85 ise;
+(c) Kalıp halinde veya kalıp haline getirilmeye uygun ise.
+Peynir özelliğini taşımak **koşuluyla** et, balık, kabuklu hayvanlar, ot, baharat, sebze, meyve, sert kabuklu meyveler, vitaminler, yağsız süt tozu vb. nin mevcudiyeti sınıflandırmayı etkilemez.
+Sulu hamur veya ekmek kırıntılarıyla kaplanmış peynirler, önceden pişirilmiş olsun olmasın, peynir karakterini taşımak koşuluyla, bu Fasılda sınıflandırılırlar.
+@69
+## Altpozisyon Açıklama Notu:
+## 0406.40 Alt pozisyonu
+Bu altpozisyon, yukarıda belirtilen kriterleri sağlaması kaydı ile, tescilli veya ticari isime sahip peynirlerin yanı sıra Bleu d.Auvergne, Bleu de Causses, Bleu de Quercy, Blue Cheshire, Blue Dorset, Blue Wensleydale, Cabrales, Danish Blue (Danablu), Gorgonzola, Mycella, Roguefort, Saingorlon ve Stilton türü peynirlerdeki gibi bünyesinde mavi, yeşil, yeşilimsi mavi veya beyazımsı gri renkte görünür damarlara (küf)sahip peynirleri kapsar.
+# 0407
+Bu pozisyon, tüm kuşların ve kümes hayvanlarının döllenmiş kuluçkalık yumurtalarını ve diğer taze (soğutulmuşlar dahil) yumurtalarını kapsar. Ayrıca, bu pozisyon dayanıklılığı artırılmış veya pişirilmiş kabuklu yumurtaları da kapsar.
+@70
+# 0408
+Bu pozisyon, her türlü kanatlıların kabuksuz bütün haldeki yumurtalarını ve yumurta sarılarını kapsar. Bu pozisyondaki ürünler, taze, kurutulmuş, buharla veya kaynar suyla pişirilmiş, kalıp haline getirilmiş (örneğin; silindir şeklindeki "uzun yumurtalar"), dondurulmuş veya diğer bir şekilde dayanıklı hale getirilmiş olabilirler. Bütün bunlar, ilave şeker veya diğer tatlandırıcı maddeler içersin içermesin ve ister gıda maddesi olarak isterse sanayide kullanılsınlar (örneğin; debagatta) bu pozisyona girerler.
+Bu pozisyon aşağıdakileri **kapsamaz:**
+(a) Yumurta sarısı yağı (**15.06 pozisyonu**).
+(b) Baharat, çeşni vericiler veya diğer katkı maddelerini içeren yumurta ürünleri (**21.06 pozisyonu**).
+(c) Lesitin (**29.23 pozisyonu**).
+(d) Yumurta beyazı (yumurta albumini) (**35.02 pozisyonu**).
+# 0409
+Bu pozisyon, ne şeker ne de herhangi diğer bir madde ilave edilmemiş olmak şartıyla, arılar (Apis mellifera) veya diğer böcekler tarafından üretilen santrifüj edilmiş veya petekte olan ya da petek parçaları içeren balları kapsar. Bu ballar, çiçek kaynakları, menşei veya rengi itibariyle tanımlanabilirler.
+Suni bal ve tabii balla suni bal karışımları bu pozisyona **dahil değildir (17.02 pozisyonu).**
+@71
+# 0410
+Bu pozisyon, böcekleri (Bu Fasılın 6 nolu Notunda tanımlanmış) ve tarifenin herhangi bir yerinde belirtilmeyen veya yer almayan insan tüketimine uygun hayvansal menşeli ürünleri kapsar. Ancak, insan tüketimine uygun olmayan cansız böcekler (unlar ve kaba unlar dahil) **05.11 pozisyonunda** sınıflandırılır.
+Bu pozisyona aşağıda yazılı olanlar dahildir:
+(1) **Kaplumbağa yumurtaları.** Bunlar, nehir veya deniz kaplumbağalarının yumurtalarıdır; taze, kurutulmuş veya diğer şekilde dayanıklılıkları artırılmış olabilirler.
+>Kaplumbağa yumurtası yağı bu pozisyona **dahil değildir. (15.06 pozisyonu).**
+(2) **Salanganes yuvaları** ("kuş yuvası"). Bunlar, hava ile temas edince süratle sertleşen, kuşlar tarafından salgılanan bir maddeden oluşmaktadır. Yuvalar, bir işleme tabi tutulmamış olabilirler veya tüketime uygun hale getirmek üzere tüylerden, havdan, toz ve diğer kirlerden temizlenmiş olabilirler. Bunlar, genel olarak, beyazımsı şerit veya ip şeklindedirler. Salanganes yuvaları, proteince zengin olur, özellikle çorba veya diğer gıda müstahzarlarının yapımında kullanılırlar.
+Bu pozisyona, yenilen veya yenilmeyen sıvı veya kurutulmuş hayvan kanı **dahil değildir (05.11** veya **30.02 pozisyonları).**
