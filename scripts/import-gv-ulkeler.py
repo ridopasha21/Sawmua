@@ -21,7 +21,8 @@ import xlrd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'gumruk'
-NUM = re.compile(r'^\s*(\d+(?:[.,]\d+)?)\s*(?:\((\d+)\))?\s*$')
+NUM = re.compile(r'^\s*(\d+(?:[.,]\d+)?)\s*((?:\(\d+\)\s*)*)$')          # “0(1) (2)” gibi birden çok dipnot olabilir
+NOTE = re.compile(r'^\s*\((\d+)\)[\s:]*(.+)$', re.S)
 SANAYI = {'1': 'S1', '2': 'KATAR', '3': 'BAE', '4': 'EAGÜ', '5': 'ÖTDÜ', '6': 'GYÜ', '7': 'DÜ'}
 ADLAR = {'AB': 'AB', 'BK': 'BK', 'EFTA': 'EFTA', 'B-HER': 'B-HER', 'B-HER.': 'B-HER', 'F.ADA': 'F.ADA', 'G.KORE': 'G.KORE',
          'MLZ': 'MLZ', 'KOS': 'KOS', 'SNG': 'SNG', 'VNZ': 'VNZ', 'BAE': 'BAE', 'GÜR': 'GÜR', 'TPS-OIC': 'TPS-OIC', 'D-8': 'D-8',
@@ -72,6 +73,34 @@ def rate(value):
     text = repr(float(value)) if isinstance(value, (int, float)) else str(value).strip()
     m = NUM.match(text)
     return ('%.4f' % float(m.group(1).replace(',', '.'))).rstrip('0').rstrip('.') if m else None
+
+
+def dipnot_nolari(value):
+    m = NUM.match(value) if isinstance(value, str) else None
+    return re.findall(r'\d+', m.group(2)) if m else []
+
+
+def sutun_dipnotlari(rows, veri, cols):
+    """Yalnız bir ülke sütununda duran dipnotlar: {kod: [(grup, metin)]}. Diğer Ülkeler sütununda da olan dipnotu import-gv-igv.py okur."""
+    metin = {}
+    for r in rows:
+        if code12(r[0] if r else None):
+            continue
+        for c in r:
+            m = NOTE.match(str(c)) if c is not None else None
+            if m:
+                metin.setdefault(m.group(1), cell(m.group(2)))
+    du = next((j for j, g, t in cols if g == ['DÜ'] and t == 'GV'), None)
+    out = {}
+    for r in rows[veri:]:
+        d = code12(r[0] if r else None)
+        if not d:
+            continue
+        al = lambda j: dipnot_nolari(r[j]) if j is not None and j < len(r) else []
+        for j, g, t in cols:
+            if t == 'GV' and j != du:
+                out.setdefault(d, []).extend((g[0], metin[n]) for n in al(j) if n not in al(du) and n in metin)
+    return {d: v for d, v in out.items() if v}
 
 
 def cell(v):
@@ -125,6 +154,24 @@ def sema(rows):
     return cols, veri
 
 
+def yilbasi_dipnotlari(z):
+    out, onceki = {}, None
+    for name in sorted(z.namelist()):
+        if not (name.lower().endswith('.xlsx') and re.match(r'(I|II|IV) [Ss]', name)):
+            continue
+        for ws in openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True, data_only=True).worksheets:
+            rows = [tuple(r) for r in ws.iter_rows(values_only=True)]
+            cols, veri = sema(rows)
+            if not cols or not any(g == ['DÜ'] for _, g, _ in cols):
+                if not onceki or onceki[0] != name:
+                    continue
+                cols, veri = onceki[1], 0
+            onceki = (name, cols)
+            for d, v in sutun_dipnotlari(rows, veri, cols).items():
+                out.setdefault(d, v)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('zip3350')
@@ -132,12 +179,13 @@ def main():
     ap.add_argument('--karar', required=True, type=int); ap.add_argument('--url', required=True)   # her yıl değişir, öntanımlı yok
     # Eski yıl (docs/veri-betikleri.md): çıktı klasörü, resmî ZIP, sanayi listesinin o yılki 2. sütunu ve grubu farklı ülkeler.
     ap.add_argument('--cikti'); ap.add_argument('--resmi-zip'); ap.add_argument('--sutun2', default='KATAR'); ap.add_argument('--ulke-gruplari', type=json.loads)
+    ap.add_argument('--yilbasi-zip')      # konsolide tablodan önce kalkan kodların sütun dipnotları için yılbaşı Excel'i
     a = ap.parse_args()
     SANAYI['2'] = a.sutun2
     cikti = Path(a.cikti) if a.cikti else OUT
     cikti.mkdir(parents=True, exist_ok=True)
     z = zipfile.ZipFile(a.zip3350)
-    sayfalar, satirlar, log = [], {}, []
+    sayfalar, satirlar, log, sutun_dip = [], {}, [], {}
     for name in sorted(z.namelist()):
         if not name.lower().endswith('.xlsx'):
             continue
@@ -162,6 +210,8 @@ def main():
             idx = len(sayfalar)
             sayfalar.append({'liste': liste, 'dosya': name, 'sayfa': t,
                              'sutunlar': [{'sutun': j + 1, 'gruplar': g, 'tur': tur} for j, g, tur in cols]})
+            for d, v in sutun_dipnotlari(rows, veri, cols).items():
+                sutun_dip.setdefault(d, v)
             for i, r in enumerate(rows[veri:], veri + 1):
                 g = code12(r[0] if r else None)
                 if not g:
@@ -178,7 +228,13 @@ def main():
     if a.ulke_gruplari:
         meta['ulkeGruplari'] = a.ulke_gruplari
     gts = gts_sektor(z)
-    (cikti / 'ulkeler.json').write_text(json.dumps({'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket, 'gtsSektor': gts}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    if a.yilbasi_zip:
+        for d, v in yilbasi_dipnotlari(zipfile.ZipFile(a.yilbasi_zip)).items():
+            if d not in satirlar:
+                sutun_dip.setdefault(d, v)
+    metinler = sorted({m for v in sutun_dip.values() for _, m in v})
+    sutun_dipnot = {'metinler': metinler, 'kodlar': {d: ';'.join(f'{g}:{metinler.index(m)}' for g, m in v) for d, v in sorted(sutun_dip.items())}}
+    (cikti / 'ulkeler.json').write_text(json.dumps({'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket, 'gtsSektor': gts, 'sutunDipnot': sutun_dipnot}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
     if a.cikti:      # V–VII sayılı listeler yalnız yürürlükteki yıl için tutulur
         print(f'{len(sayfalar)} sayfa · {len(satirlar)} GTİP · uyarı {len(log)}', *log, sep='\n   ')
