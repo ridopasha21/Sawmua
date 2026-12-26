@@ -37,6 +37,8 @@ Her adımda resmî dosya indirilir, SHA-256 kaydedilir, çıktı PR'da önce/son
 5. **Testler:** Sabit 2026 tarihli testler kendi verileriyle kalır. Yeni yıl için en az bir GV, İGV, ÖTV, KDV ve gözetim örneği eklenir; `tests/veri-kapsami.test.js` yeni bitişe göre güncellenir. Tarayıcı testleri `e2e/ortak.js` içindeki sabit günde (`BUGUN`) çalışır; yeni yılın verisi işlenince bu gün de yeni yıla alınır.
 6. **Belgeler:** `CHANGELOG.md`, `docs/ortak-calisma.md`; mevzuat dizininde yeni kararların kaydı.
 
+Araştırma kartı: yeni cetvelden kalkan bir kod, eski tarih seçiliyken o yılın ağacından açılır (`kart/app.js` → `eskiDonemKaydi`). Bunun için eski yılın ağacı arşivde olmalı (`scripts/tarife-yili.mjs arsivle <yıl>`); yoksa kart tanımı “arşivde bulunamadı” diye gösterir.
+
 ## Yapılmayacaklar
 
 - 2026 oranları 2027 tarihine kopyalanmaz. Yeni karar işlenene kadar uyarı görünür; alan elle ya da kullanıcının bastığı “2026 oranlarıyla doldur” düğmesiyle dolar. Yeni dönem eklenince düğme kapanır; `tests/gecen-yil.test.js` ve `e2e/gecen-yil.spec.js` tarihleri bir yıl ileri alınır.

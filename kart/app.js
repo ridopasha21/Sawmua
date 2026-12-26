@@ -1,9 +1,9 @@
 import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
-import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali } from '../modules/gtip-karti.js';
+import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
-import { SON_DONEM, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
+import { SON_DONEM, donemBul, donemKodlari, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, menseIgv, menseTablosu, kosulluUyarilar, gtsDisiMetni, tablodaGecerli, aralikDisiMetni } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
@@ -125,7 +125,14 @@ let istenen = '';
 async function kartGoster(gtip, { gecmis = true } = {}) {
   const d = String(gtip).replace(/\D/g, ''); istenen = d;
   await cetvel(); await genelYukle();
-  const satir = satirlar.find(r => r[0] === d);
+  let satir = satirlar.find(r => r[0] === d), eski = null;
+  // Güncel cetvelde olmayan kod, vergiye esas tarihin döneminde varsa kart o yılın kaydıyla açılır.
+  if (!satir && d.length === 12) {
+    eski = await eskiDonemKaydi(d, $('tarih').value || bugun).catch(() => null);
+    if (istenen !== d) return;
+    satir = eski?.satir;
+  }
+  $('eski-donem').hidden = !eski;
   if (!satir || d.length !== 12) {
     aktif = '';
     $('bos').hidden = false; $('icerik').hidden = true; kodKisayollari(false);
@@ -138,7 +145,9 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   aktif = d;
   const fas = await fasilYukle(d.slice(0, 2));
   if (aktif !== d) return;
-  const k = kodOku(d, { genel, fasil: fas, satir }), tarih = $('tarih').value || bugun;
+  const fasil = eski && fas ? { ...fas, tanimlar: { ...fas.tanimlar, ...eski.tanimlar } } : fas;
+  const k = kodOku(d, { genel, fasil, satir }), tarih = $('tarih').value || bugun;
+  if (eski) $('eski-donem').textContent = noktali(d) + ' ' + SON_DONEM.yil + ' cetvelinde yok. ' + tr(tarih) + ' tarihli işlem için ' + eski.yil + ' cetvelindeki kaydıyla gösteriliyor; vergi ve önlemler bu tarihe göre.';
   $('bos').hidden = true; $('icerik').hidden = false; kodKisayollari(true);
 
   // Kod şeridi: her hane grubunun cetveldeki düzeyi ve metni.
@@ -213,6 +222,18 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   takipDugmesi(); await agacCiz(d);
   if (aktif !== d) return;
   document.title = noktali(d) + ' · GTİP kartı · sawmua';
+}
+
+// Tarihin dönemindeki kod: tanım o yılın ağacından (data/tarife/yillar.json). Ağaçta yoksa tanım uydurulmaz.
+async function eskiDonemKaydi(d, tarih) {
+  const donem = donemBul(tarih);
+  if (!donemKodlari(donem).has(d)) return null;
+  const { yillarYukle, veriOku } = await import('../modules/korelasyon.js');
+  const y = (await yillarYukle().catch(() => ({ yillar: [] }))).yillar.find(x => x.yil === donem.yil);
+  const s = (y && await veriOku(y.agac + d.slice(0, 2) + '.json').catch(() => null))?.satirlar ?? [], i = s.findIndex(r => r[0] === d);
+  const tanimlar = Object.fromEntries(s.filter(r => /^\d{4,10}$/.test(r[0])).map(r => [r[0], r[2]]));
+  const ust = i < 0 ? '' : [...agacYolu(s, i)].filter(j => j !== i && s[j][1] > 0).sort((a, b) => a - b).map(j => s[j][2]).join(' › ');
+  return { yil: donem.yil, tanimlar, satir: [d, i < 0 ? donem.yil + ' tanımı arşivde bulunamadı' : s[i][2], ust] };
 }
 
 // Yıllar arası kod değişikliği (modules/korelasyon.js). Veri yüklenemezse kart etkilenmez.
@@ -671,7 +692,7 @@ $('arama').addEventListener('submit', e => {
   const d = $('q').value.replace(/\D/g, '');
   if (d.length === 12) { $('oneriler').hidden = true; kartGoster(d); } else ara();
 });
-$('tarih').addEventListener('change', () => { if (aktif) kartGoster(aktif); if (!$('oneriler').hidden) ara(); soru.yenile(); });
+$('tarih').addEventListener('change', () => { if (aktif || istenen.length === 12) kartGoster(aktif || istenen); if (!$('oneriler').hidden) ara(); soru.yenile(); });
 $('kopyala').addEventListener('click', async () => {
   const b = $('kopyala');
   try { await navigator.clipboard.writeText(noktali(aktif)); b.textContent = 'Kopyalandı'; } catch { b.textContent = 'Kopyalanamadı; kodu elle seç'; }

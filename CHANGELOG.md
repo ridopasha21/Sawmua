@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Araştırma kartı eski yılın kodunu tarihine göre açar
+
+- Güncel cetvelde olmayan bir kod, vergiye esas tarihin döneminde varsa kart artık kapanmıyor: tanım o yılın tarife ağacından, vergi ve önlemler o tarihten geliyor. Kartın üstünde kodun hangi yılın cetvelinden gösterildiği yazıyor. Ağaçta tanım yoksa uydurulmuyor, “tanımı arşivde bulunamadı” yazıyor.
+- Kart kapalıyken tarih değişince istenen kod yeniden aranıyor.
+- Test: `e2e/kart-eski-donem.spec.js`.
+
 ## 26.12.2026: Tarife izahnamesi Fasıl 84–97’de
 
 - GTİP kartındaki izahname açıklamaları 84–97 arası on dört fasılda da görünür: makinalar, elektrikli cihazlar, taşıtlar, optik ve ölçü aletleri, saat, müzik aletleri, silah, mobilya, oyuncak, çeşitli eşya, sanat eserleri. Kaynak aynı tebliğin eki (s. 1764–2465). Böylece 64–97 tamam; 1–63 sırada.
