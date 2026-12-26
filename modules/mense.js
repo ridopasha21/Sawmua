@@ -278,12 +278,13 @@ export function menseIgv(igvVeri, gvVeri, gtip, ulke) {
 }
 
 // Bütün ülkeler için GV, İGV ve EMY; aynı oranları alan ülkeler bir satırda toplanır (en düşük toplam önce).
-export function menseTablosu(gvVeri, igvVeri, gtip) {
+/** ek(ulke): oranı aynı olsa da ayrı satırda durması gereken ülkeler için ayırıcı metin (modules/ulke-tutar.js). */
+export function menseTablosu(gvVeri, igvVeri, gtip, ek = () => '') {
   const satirlar = new Map();
   for (const u of ULKELER) {
     const m = menseOrani(gvVeri, gtip, u), i = menseIgv(igvVeri, gvVeri, gtip, u);
     const gv = m?.GV?.oran ?? null, emy = m?.EMY?.oran ?? null, igv = i ? i.oran : (igvVeri ? '0' : null);
-    const anahtar = [gv, igv, emy].join('|');
+    const anahtar = [gv, igv, emy, ek(u)].join('|');
     if (!satirlar.has(anahtar)) satirlar.set(anahtar, { gv, igv, emy, ulkeler: [], tercihli: false, gtsDisi: [], dto: false });
     const s = satirlar.get(anahtar);
     s.ulkeler.push(u.ad);
@@ -291,7 +292,7 @@ export function menseTablosu(gvVeri, igvVeri, gtip) {
     s.dto ||= Boolean(m?.dto || i?.dto);
     if (m?.gtsDisi?.length) s.gtsDisi.push(u.ad);
   }
-  const top = s => (s.gv === null ? 999 : Number(s.gv)) + (s.igv === null ? 0 : Number(s.igv));
+  const top = s => (s.gv === null ? 999 : Number(s.gv)) + Number(s.igv ?? 0) + Number(s.emy ?? 0);
   return [...satirlar.values()].sort((a, b) => top(a) - top(b));
 }
 

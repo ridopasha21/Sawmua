@@ -126,7 +126,7 @@ def damping(yol):
             if not kap:
                 raise SystemExit(f'GTİP ayıklanamadı: {dosya} {gtip!r}')
             ulke = temiz(r[5])
-            ab = ulke.startswith('AB') or ulke == 'Avrupa Birliği'
+            ab = bool(re.match(r'AB\b', ulke)) or ulke == 'Avrupa Birliği'  # “ABD” AB değildir
             aciklama = [temiz(c) for c in (r[33:37] if not gecici else []) if temiz(c)]
             satirlar.append({
                 'dosya': dosya, 'madde': temiz(r[2]), 'gtipMetni': d['metin'] if d else temiz(gtip), 'kodlar': kap, 'haric': har,
