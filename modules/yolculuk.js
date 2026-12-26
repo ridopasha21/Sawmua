@@ -42,7 +42,7 @@ function cizim(cizgiEni) {
       for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
         const a = i * (nv + 1) + j, b = a + nv + 1, k = [a, b, b + 1, a + 1], o = [0, 1, 2].map(e => (p[a][e] + p[b][e] + p[b + 1][e] + p[a + 1][e]) / 4), m = deger(mat, ...o);
         if (m === null) continue;
-        let g; if (duz) { g = birim(carp(eksi(p[b], p[a]), eksi(p[a + 1], p[a]))); if (!(g[0] || g[1] || g[2])) g = birim(carp(eksi(p[b + 1], p[b]), eksi(p[a + 1], p[a]))); }
+        let g; if (duz) { g = birim(carp(eksi(p[b], p[a]), eksi(p[a + 1], p[a]))); if (!(g[0] || g[1] || g[2])) g = birim(carp(eksi(p[b + 1], p[a]), eksi(p[b], p[a]))); }
         for (const e of [0, 1, 2, 0, 2, 3]) at(p[k[e]], duz ? g : n[k[e]], m);
       }
     },
@@ -394,12 +394,12 @@ void main(){${bas}
   else if(uGec.x==3.)esik=max(kum*.20+.12-uGec.y,uGec.y-kum*.20-.68);
   if(uSon>0.)esik=min(esik,.02+sira*.10+kum*.22-uSon);
   if(esik<0.)discard;kor=exp(-esik*46.);
-  vec3 b=normalize(uKam-vP),n=normalize(vN);if(dot(n,b)<0.)n=-n;
+  vec3 b=normalize(uKam-vP),n=dot(vN,vN)>.01?normalize(vN):normalize(cross(dFdx(vP),dFdy(vP)));if(dot(n,b)<0.)n=-n;   // yönü yazılmamış yüzey kendi eğiminden bulunur
   float m=floor(vM+.5),oluk=step(15.5,m);m-=oluk*16.;vec3 alb=RENK[int(m)];float golge=1.;
   if(oluk>0.&&abs(n.y)<.9){bool uc=abs(n.x)>.6;float q=(uc?vO.z:vO.x)/.28,w=fwidth(q),k=fract(q),e=smoothstep(.26,.32,k)-smoothstep(.46,.52,k)-smoothstep(.76,.82,k)+smoothstep(.96,1.,k),z=1.-smoothstep(.25,.8,w);
     n=normalize(n+(uc?vec3(0,0,1):vec3(1,0,0))*e*.75*z);golge=1.-.22*z*step(.5,k)*step(k,.78);}${renk}
   float ince=gur(vO.xy*2.1+vO.z*1.7)*.6+gur(vO.xz*7.+vO.y*5.)*.4;alb*=m<1.5?.95+.08*ince:.84+.28*ince;
-  float ana=max(0.,dot(n,uLamba)),ust=.5+.5*n.y,arka=max(0.,dot(n,uAy)),yuz=max(0.,dot(n,b)),fr=pow(1.-yuz,5.);
+  float ana=max(0.,dot(n,uLamba)),ust=.5+.5*n.y,arka=max(0.,dot(n,uAy)),yuz=max(0.,dot(n,b)),fr=pow(max(0.,1.-yuz),5.);
   bool cam=m==3.,metal=m==4.,koyu=m==2.;
   vec3 r=alb*(ana*vec3(.98,1.,1.02)*.86+mix(vec3(.02,.05,.055),vec3(.17,.29,.30),ust)+arka*vec3(.55,.52,.44));
   vec3 y=gok(reflect(-b,n));float yans=cam?.35+.65*fr:metal?.42+.4*fr:koyu?.03+.12*fr:.05+.5*fr;

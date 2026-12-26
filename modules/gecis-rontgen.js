@@ -32,7 +32,7 @@ export const RONTGEN_FS = agFs({
   bas: `if(uKip<.5&&vP.x>uTara||uKip>.5&&uKip<1.5&&vP.x<uTara)discard;`,
   renk: `
   if(uKip>.5&&uKip<1.5){   // yoğunluk kenarda artar, renk malzemeyi söyler
-    float kenar=.10+pow(1.-abs(dot(n,b)),1.7)*.95,yeni=exp(-(vP.x-uTara)*1.6);
+    float kenar=.10+pow(max(0.,1.-abs(dot(n,b))),1.7)*.95,yeni=exp(-(vP.x-uTara)*1.6);
     vec3 c=m<1.5?vec3(.10,.42,.62):m<2.5?vec3(.10,.34,.70):m<3.5?vec3(.05,.16,.22):m<4.5?vec3(.22,.55,.95):m<5.5?vec3(.16,.62,.66):m<6.5?vec3(1.,.52,.16):m<7.5?vec3(.30,.62,1.):m<8.5?vec3(1.,.62,.20):m<9.5?vec3(.30,.95,.50):m<10.5?vec3(1.,.9,.7):vec3(1.,.14,.10)*(1.1+.8*sin(uT*7.));
     float kat=m<3.5?.42:m<4.5?.55:m<5.5?.36:m>10.5?2.2:m<6.5?.4:.30;
     o=vec4(c*kenar*kat*(.9+.1*sin(gl_FragCoord.y*1.6))*(1.+yeni*.8)+vec3(.35,1.,.95)*exp(-(vP.x-uTara)*22.)*.5,0.);return;}`,
@@ -54,11 +54,10 @@ export function rontgen(tuval, en, boy, kat, { ay } = {}) {
   const sahne = document.createElement('canvas'), gl = sahne.getContext('webgl2', { alpha: false, antialias: true, depth: true }); if (!gl) return null;
   const G = glAraci(gl), gok = G.program(GOK_VS, GOK_FS), yer = G.program(YER_VS, TANE_FS), dolu = G.program(AG_VS, RONTGEN_FS), bos = gl.createVertexArray(), yerDizi = gl.createVertexArray(), dizi = aglar().map(a => G.govde(a.ag));
   gl.bindVertexArray(yerDizi); G.bagla(0, G.tampon(yerTanecikleri())); const doku = G.doku(); if (ay) doku(ay);
-  const c = tuval.getContext('2d', { alpha: false }); let olcek = kat, once = 0, yavas = 0;
+  const c = tuval.getContext('2d', { alpha: false }); let olcek = kat, yavas = 0;
   const boyutla = () => { sahne.width = Math.round(en * olcek); sahne.height = Math.round(boy * olcek); }; tuval.width = en * kat; tuval.height = boy * kat; boyutla();
   const ciz = s => {
-    if (once && s - once > .042 && olcek > 1 && ++yavas > 8) { olcek = Math.max(1, olcek - .5); yavas = 0; boyutla(); } once = s;   // yetişemeyen cihazda çözünürlük düşer
-    const { k, l } = an(s, sahne.width, sahne.height), parca = (uAyna, ...kipler) => { for (const [i, bas, adet, ek, uKip] of l) if (kipler.includes(uKip)) { gl.bindVertexArray(dizi[i]); G.ver(dolu, { ...k, ...ek, uAyna, uKip }); gl.drawArrays(gl.TRIANGLES, bas, adet); } };
+    const t0 = performance.now(), { k, l } = an(s, sahne.width, sahne.height), parca = (uAyna, ...kipler) => { for (const [i, bas, adet, ek, uKip] of l) if (kipler.includes(uKip)) { gl.bindVertexArray(dizi[i]); G.ver(dolu, { ...k, ...ek, uAyna, uKip }); gl.drawArrays(gl.TRIANGLES, bas, adet); } };
     gl.viewport(0, 0, sahne.width, sahne.height); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
     gl.bindVertexArray(bos); G.ver(gok, k); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -66,6 +65,7 @@ export function rontgen(tuval, en, boy, kat, { ay } = {}) {
     parca(0, 0, 2); gl.depthMask(false); parca(0, 1);
     gl.bindVertexArray(yerDizi); G.ver(yer, k); gl.drawArrays(gl.POINTS, 0, YER + YILDIZ);
     c.drawImage(sahne, 0, 0, tuval.width, tuval.height);
+    const gecen = performance.now() - t0; if (gecen > 24 && s > 0 && olcek > .5 && (yavas += gecen) > 200) { olcek = Math.max(.5, olcek / 1.5); yavas = 0; boyutla(); }   // yetişemeyen cihazda çözünürlük düşer
   };
   ciz.birak = () => gl.getExtension('WEBGL_lose_context')?.loseContext();
   return ciz;
