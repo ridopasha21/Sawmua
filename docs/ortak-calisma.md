@@ -368,3 +368,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `kemt/` dosyaları değişmedi; KEMT Ocak 2026 tarihinde oranı kendiliğinden getirir.
 - Maviş'in ilk denetiminden sonra: 7480 sayılı Karar'ın ek mali yükümlülüğü `data/emy-7480.js` içinde, 31.01.2026'ya kadar uyarı ve elle giriş olarak durur (10804 kaldırdı). `import-gv-igv.py` artık İGV'nin harfli dipnotlarını da okur; 2025 ve 2026 dosyalarına eklendi, oranlar değişmedi. `uyarilar` 2026 verisinde de çalışır, `haric` alanı eklendi.
 - İkinci denetimden sonra: 2026'da açılan ve vergisi artmış görünen kodlar Ocak'ta elle; 7007 ve 7020'nin A.TR dipnotu (22) Ocak'ta teyit uyarısıyla gösterilir.
+
+### 26.12.2026 · Claude · 2024 ve Ocak 2025 oranları
+
+- Yeni dönem `data/gumruk-2024.js`, `data/gumruk-2024-sonraki.js`, `data/arsiv/2024/`; Ocak 2025 `data/gumruk-2025-sonraki.js` içindeki `yilbasi`. Yöntem ve işlenmeyenler `docs/veri-betikleri.md`'de.
+- Canlıdaki hesabı da değiştirenler: 2025'te 32 kodun eksik dipnot metni tamamlandı (13’ünde oran düştü); 7216'daki TPS-OIC dipnotu (%15) `modules/mense.js` → `ulkeDipnotu` ile uygulanır; `data/emy-9079.js` 2024-2026'da A.TR'li otomobil için EMY'yi elle ister. `uyarilar` kaydında `mense` artık birden çok ülke taşıyabilir.
+- `kemt/` dosyaları değişmedi; KEMT 2024 ve Ocak 2025 tarihlerinde oranı kendiliğinden getirir.

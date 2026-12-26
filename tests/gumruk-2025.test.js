@@ -20,10 +20,38 @@ const ulkeGv = (d, t, u) => menseOrani(gun(t), d, ulkeBul(u));
 const ulkeIgv = (d, t, u) => menseIgv(igvGun(t), gun(t), d, ulkeBul(u));
 const seri = (f, d, gunler) => gunler.map(t => f(d, t));
 
-test('Ocak 2025 elle kalır (geçici m.1, 2024 oranı işlenmedi); 1 Şubat’ta otomatik oran başlar', () => {
-  assert.deepEqual(seri(gv, '330300100000', ['2025-01-31', '2025-02-01', '2025-12-31']), [null, '0', '0']);
-  assert.equal(igv('330300100000', '2025-01-31'), null);
-  assert.match(kapsamUyarisi('2025-01-31'), /01\.02\.2025/); assert.equal(kapsamUyarisi('2025-02-01'), ''); assert.ok(kapsamUyarisi('2024-12-31'));
+test('Ocak 2025 (9391 ve 9392 geçici m.1): artan vergide 31 Ocak dahil 2024’ün oranı, inende yeni oran', () => {
+  const g = ['2025-01-01', '2025-01-31', '2025-02-01'];
+  assert.deepEqual(seri(gv, '722830610000', g), ['10', '10', '20']);
+  assert.deepEqual(seri(igv, '640110000000', g), ['30', '30', '40']);
+  assert.deepEqual(seri(igv, '291816000013', g), ['0', '0', '5']);   // 2024’te İGV yoktu
+  assert.deepEqual(seri(gv, '330300100000', g), ['0', '0', '0']);
+  assert.match(tabloOrani('GV', '722830610000', '2025-01-31').authority, /8043 sayılı Karar, RG 31\.12\.2023.*9391 sayılı Karar geçici m\.1: eski oran uygulanır/);
+  assert.match(tabloOrani('İGV', '291816000013', '2025-01-31').authority, /artıştan önce İGV yoktu; 31\.01\.2025 dahil/);
+  assert.deepEqual([tabloOrani('GV', '722830610000', '2025-01-31').checkedThrough, tabloOrani('GV', '722830610000', '2025-02-01').start], ['2025-01-31', '2025-02-01']);
+  // inen oranlar 1 Ocak’tan geçerli: Venezuela ve Birleşik Arap Emirlikleri sütunları, Pakistan dipnotu
+  assert.deepEqual(['2025-01-01', '2025-02-01'].map(t => ulkeGv('610130100000', t, 'Venezuela').GV.oran), ['1.7', '1.7']);
+  assert.deepEqual(['2025-01-01', '2025-02-01'].map(t => ulkeIgv('420211100011', t, 'Pakistan').oran), ['21.82', '21.82']);
+  // Fas, Tunus ve Filistin 3809’da Diğer Ülkeler oranına 1 Şubat’ta geçer
+  assert.deepEqual(['2025-01-31', '2025-02-01'].map(t => ulkeGv('380991001011', t, 'Fas').GV.oran), ['0', '6.3']);
+  assert.deepEqual(['2025-01-31', '2025-02-01'].map(t => ulkeGv('380991001011', t, 'Almanya').GV.oran), ['0', '0']);
+  // DTÖ dışına konan ek mali yükümlülük (3907.50) ve %15 İGV (7325.91) Ocak’ta yoktur
+  const dto = (kind, d, t) => tabloOrani(kind, d, t).footnotes.some(n => /^DTÖ üyesi olmayan/.test(n.metin));
+  assert.deepEqual(['2025-01-31', '2025-02-01'].map(t => dto('GV', '390750000000', t)), [false, true]);
+  assert.deepEqual(['2025-01-31', '2025-02-01'].map(t => dto('İGV', '732591000000', t)), [false, true]);
+  // 2025’te açılan, eski kodu tek olmayan kod Ocak’ta elle girilir
+  assert.deepEqual(seri(gv, '852110000000', g), [null, null, '14']);
+  assert.equal(kapsamUyarisi('2025-01-01'), '');
+});
+
+test('84, 85, 90 ve 96. fasılın dipnotları birleşik sayfada yazmaz; fasıl sayfasından okunur', () => {
+  assert.deepEqual(seri(gv, '961900719000', ['2025-01-15', '2025-06-01']), ['0', '0']);
+  assert.deepEqual(['961900301000', '961900401000', '961900501000', '844319400000', '852852910000', '853890110000'].map(d => gv(d, '2025-06-01')), ['3.8', '6.3', '10.5', '0', '0', '0']);
+  assert.match(tabloOrani('GV', '840710009011', '2025-06-01').footnotes[0].metin, /hava taşıtlarının üretiminde/);
+});
+
+test('7216’da TPS-OIC oranı dipnottadır (%15)', () => {
+  assert.deepEqual(['Ürdün', 'Almanya', 'ABD'].map(u => ulkeGv('721610001011', '2025-06-01', u).GV.oran), ['15', '0', '17']);
 });
 
 test('yıl içi kararlar yayımlandıkları ya da yazdıkları günde başlar (9771, 10260, 10660)', () => {
@@ -54,8 +82,9 @@ test('8703 (10436): İGV satırı 22 Eylül’de kalkar, EMY dipnotu 60 günlük
   assert.deepEqual(['2025-09-21', '2025-09-22'].map(t => Boolean(tabloOrani('İGV', d, t).notApplicable)), [false, true]);
   assert.deepEqual(['2025-11-21', '2025-11-22'].map(emy), [0, 1]);
   assert.deepEqual(['2025-09-21', '2025-09-22', '2025-11-21', '2025-11-22'].map(t => donemUyarilari(d, t, 'Almanya').length), [0, 1, 1, 0]);
-  assert.deepEqual(['ABD', 'Çin', 'Japonya', ''].map(u => donemUyarilari(d, '2025-06-01', u).length), [1, 1, 0, 2]);
-  assert.equal(donemUyarilari(d, '2026-03-01').length, 0);
+  assert.deepEqual(['ABD', 'Çin', 'Japonya', ''].map(u => donemUyarilari(d, '2025-06-01', u).length), [1, 1, 1, 3]);   // Japonya: 9079, A.TR’li otomobil
+  assert.deepEqual(['2025-01-31', '2025-02-01'].map(t => /minimum 7\.000/.test(donemUyarilari(d, t, 'Çin')[0].metin)), [true, false]);
+  assert.deepEqual(['Almanya', 'Çin', 'Japonya', ''].map(u => donemUyarilari(d, '2026-03-01', u).length), [0, 0, 1, 1]);
 });
 
 test('işlenmemiş ek mali yükümlülük sıfır sayılmaz: menşe seçilince EMY elle istenir', () => {

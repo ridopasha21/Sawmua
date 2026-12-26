@@ -119,6 +119,8 @@ const kalip = metin => new RegExp('^' + metin + SON);
 const ORAN = kalip('(?:gümrük vergisi\\s*)?' + N), PAY = kalip(DU_GV + '\\s*' + N + EK), IKI_PAY = kalip(DU_GV + ' ve ' + DU_EMY + '\\s*' + N + EK),
   AYRI_PAY = kalip(DU_GV + '\\s*' + N + EK + ' ve DÜ sütununda yer alan ' + DU_EMY + '\\s*' + N + EK), EMY_PAY = kalip('DÜ sütununda yer alan ' + DU_EMY + '\\s*' + N + EK),
   EMY_ORAN = kalip('ek mali yükümlülük\\s*' + N), DU_KENDI = kalip('DÜ sütunundaki gümrük vergileri'), AB_KENDI = kalip("(?:AB['’]ye uygulanan gümrük vergisi|AB sütunundaki oran)");
+// 7216’daki 31 kodda TPS-OIC oranı sütunda değil dipnottadır: “TPS-OIC … (PRETAS) kapsamında, gümrük vergisi %15 uygulanır.”
+const TPS_DIPNOT = /^[:\s]*TPS-OIC .* kapsamında,\s*gümrük vergisi\s*%\s*(\d+(?:,\d+)?) uygulanır\.?\s*$/s;
 const carp = (oran, pay) => oran === null ? null : String(Math.round(Number(oran) * Number(pay.replace(',', '.')) * 1e4) / 1e6);
 
 /**
@@ -130,6 +132,8 @@ const carp = (oran, pay) => oran === null ? null : String(Math.round(Number(oran
 export function ulkeDipnotu(notes, ulke, gruplar, { du = null, duEmy = null, ab = null, duIndi = false } = {}) {
   const out = { notlar: [] }, koy = (k, v) => { out[k] = k in out && out[k] !== v ? null : v; };
   for (const n of notes ?? []) {
+    const tps = TPS_DIPNOT.exec(n.metin);
+    if (tps && gruplar.includes('TPS-OIC')) { out.notlar.push(n); koy('gv', tps[1].replace(',', '.')); continue; }
     const m = OZNE.exec(n.metin);
     if (!m || /^(?:gümrük vergisi oranları ile birlikte|bu gümrük vergisine)/i.test(m[1]) || !ozneUyar(m[1], ulke, gruplar)) continue;
     const s = m[2].trim(), oku = r => r.exec(s);

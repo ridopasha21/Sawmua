@@ -45,6 +45,13 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
   - 2025'te sanayi listesinin 2. sütunu Venezuela'dır ve Venezuela 1. sütuna girmez (`meta.ulkeGruplari`).
   - Excel'deki kodlarla 2025 cetveli (9376, RG 30.12.2024/32768 mükerrer, 631 taranmış sayfa) karşılaştırıldı; GV tablosunda oranı olmayan 288 kod `data/arsiv/2025/ek-kodlar.js` içindedir.
   - İşlenmeyenler (`uyarilar`): 2018/11973 ABD listesi, 10436'nın 60 günlük geçişi, V, VI ve VII sayılı listeler, 10130'un III sayılı listedeki 3824.60 satırları.
+  - Ocak 2025: `yilbasi` alanındaki satırlar `gun`den (01.02.2025) **önce** geçerlidir. Her sütunda 31.12.2024 ile 01.02.2025 oranının düşüğü yazılıdır; yeni konan ek mali yükümlülük ve DTÖ dipnotu alınmaz, 2025'te kalkan indirim dipnotu korunur. `yilbasi.sutunDipnot` 1. sütunun 2024'teki dipnotudur (3809, sekiz kod). 2025'te açılan kod, bölünen kodun ya da oranları aynı olan eski kodların satırını taşır; eski kodları farklı oranlı ya da belirsiz olan 18 kod `'elle'`.
+  - 2025'in 84-97. fasıl dosyasındaki birleşik sayfada dipnot metni yoktur; `import-gv-igv.py` metni bulunan fasıl sayfasındaki kaydı alır, metni bulunamayan dipnotu raporlar.
+
+- 2024: aynı sıra; kaynak 8043 ve 8044'ün yılbaşı Excel'leri. Sanayi listesi sekiz sütunludur (TPS-OIC ayrı sütun): ülke betiklerine `--sanayi 'S1,VNZ,TPS-OIC,BAE,EAGÜ,ÖTDÜ,GYÜ,DÜ'` verilir. Yıl içi kararlar 2024'ün bütün Resmî Gazete fihristleri taranarak bulundu (`data/gumruk-2024-sonraki.js`). KDV ve ÖTV: `data/ithalat-otv-kdv-2024.js`.
+  - Otomatik oran 31.01.2024'te başlar: 8043 ve 8044'ün geçici m.1'i artan vergide 30.01.2024'e kadar 2023 oranını uygular, 2023 işlenmedi.
+  - 60. fasılın kodları 10.10.2024'te değişti (9010); m.2 gereği eski kodun vergisi yeni kodda sürer.
+  - İşlenmeyenler: V, VI ve VII sayılı listeler, 2018/11973 ABD listesi, 2011/1436'nın A.TR'li otomobil kapsamı, Vanuatu (2024'te EAGÜ, sitenin ülke listesinde yok), (II) sayılı KDV listesinin 18. sırasındaki ilaçlar (elle).
 
 ## Takip ve yedek
 
