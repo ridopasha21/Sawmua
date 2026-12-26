@@ -5,6 +5,8 @@ import { BELGELER, BELGE_ADI, GRUP_ADI } from '../data/mense/belgeler.js';
 import { KATEGORILER, SORULAR } from '../data/mense/sss.js';
 import { OLAYLAR, TEST } from '../data/mense/olaylar.js';
 import { ULKE_ADLARI, ESYA, belgeRehberi, belgeSuresi, caprazKontrol, matrisUlkeAdi, menseHesabi, katmaDeger, maddeBul, atifParcala, ara, katla } from '../modules/mense-rehber.js';
+import { BEYAN_ULKELERI, DURUM_ADI, GIRDI_BELGE, VARISLAR, fasilSorulur, girdiTablosu, kapsamSorulur, kumulSorulur, tamKumulSorulur, tamSartSorulur, tevSonuc, varisTablosu, varisYollari } from '../modules/mense-tev.js';
+import { KAPSAM_SORU, TAM_GENIS, TEV_VARIS, YASAK, YAZI_URL, KONTROL as TEV_KONTROL } from '../data/mense/tev.js';
 import { atifAcici, kitaplikKaydet, resmiMetinKutusu } from '../modules/madde-metni.js';
 
 const $ = s => document.querySelector(s);
@@ -44,7 +46,7 @@ const BOLUM = (baslik, ...p) => `<details class="sss-madde"><summary>${esc(basli
 const tablo = (bas, satirlar) => `<div class="mense-tablo"><table><thead><tr>${bas.map(b => `<th scope="col">${esc(b)}</th>`).join('')}</tr></thead><tbody>${satirlar.map(s => `<tr>${s.map((h, i) => i ? `<td>${A(h)}</td>` : `<th scope="row">${esc(h)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 // ---------- Sekmeler ----------
-const SEKMELER = ['belge', 'temel', 'belgeler', 'kumulasyon', 'hesap', 'anlasmalar', 'ithalat', 'ihracat', 'sss', 'olaylar', 'mevzuat'];
+const SEKMELER = ['belge', 'temel', 'belgeler', 'kumulasyon', 'hesap', 'anlasmalar', 'ithalat', 'ihracat', 'tev', 'sss', 'olaylar', 'mevzuat'];
 function sekme(id) {
   if (!SEKMELER.includes(id)) id = 'belge';
   for (const s of SEKMELER) { $('#' + s).hidden = s !== id; const t = $('#t-' + s); t.setAttribute('aria-selected', String(s === id)); t.tabIndex = s === id ? 0 : -1; }
@@ -88,7 +90,7 @@ bf.addEventListener('submit', e => {
   kutu.innerHTML = `<div class="panel sonuc-kutu s-${s.durum}"><p class="sonuc-baslik">${esc(s.baslik)}</p>
     ${s.belgeler.map(b => `<div class="belge-satir"><h3>${esc(b.ad)}</h3><p>${A(b.not)}</p>${dayanak(b.dayanak)}</div>`).join('')}
     ${s.adimlar.length ? `<h3>Bilmen gerekenler</h3><ul>${s.adimlar.map(a => `<li>${A(a)}</li>`).join('')}</ul>` : ''}
-    ${s.uyarilar.map(U).join('')}${s.dayanak.length ? dayanak(s.dayanak) : ''}</div>`;
+    ${s.uyarilar.map(U).join('')}${s.dayanak.length ? dayanak(s.dayanak) : ''}${ith || !s.anlasmalar.length ? '' : `<p>${git('tev', 'Dahilde işleme girdisi varsa: TEV doğar mı?')}</p>`}</div>`;
   kutu.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 });
 
@@ -149,11 +151,12 @@ $('#capraz-form').addEventListener('submit', e => {
   e.preventDefault();
   const g = { girdiler: [$('#c-g1').value, $('#c-g2').value], uretici: $('#c-u').value, varis: $('#c-v').value, fasil: $('#c-f').value.trim() }, r = caprazKontrol(g), k = $('#capraz-sonuc');
   if (r.eksik) { k.innerHTML = `<div class="sonuc-kutu s-eksik"><p class="sonuc-baslik">${esc(r.eksik)}</p></div>`; return; }
+  const supheli = r.belirsiz.map(x => U(x.not + ' İdareden doğrula.')).join('');
   const olur = r.kurallar.length > 0, ab = [...g.girdiler, g.uretici, g.varis].includes('EU') && [...g.girdiler, g.uretici, g.varis].includes('TR');
   const neden = olur ? `Zincirdeki bütün ülkeler arasında ${r.kurallar.map(x => x + ' kuralları').join(' ve ')} uygulanıyor.` : r.kopuk.length ? 'Bazı ülkeler arasında kural uygulanmıyor; zincir kopuyor.' : 'Ülkeler arasında farklı kural takımları uygulanıyor; zincir kopuyor.';
-  k.innerHTML = `<div class="sonuc-kutu ${olur ? 's-uygun' : r.gecirgenlik === 'olabilir' || r.gecirgenlik === 'fasil' ? 's-istisna' : 's-uygun-degil'}"><p class="sonuc-baslik">${olur ? (r.yalnizIkili ? 'İkili kümülasyon kurulur' : 'Çapraz kümülasyon kurulur') : 'Çapraz kümülasyon kurulmaz'}</p><p>${esc(neden)}</p>
+  k.innerHTML = `<div class="sonuc-kutu ${r.belirsiz.length ? 's-eksik' : olur ? 's-uygun' : r.gecirgenlik === 'olabilir' || r.gecirgenlik === 'fasil' ? 's-istisna' : 's-uygun-degil'}"><p class="sonuc-baslik">${r.belirsiz.length ? 'Bu zincir Türkiye için teyit edilmedi' : olur ? (r.yalnizIkili ? 'İkili kümülasyon kurulur' : 'Çapraz kümülasyon kurulur') : 'Çapraz kümülasyon kurulmaz'}</p><p>${esc(r.belirsiz.length ? 'Bakanlığın son tablosuna göre: ' + neden : neden)}</p>${supheli}
     <ul class="cift">${r.ciftler.map(c => `<li class="${olur || c.kurallar.includes('2023') ? '' : 'kopuk'}"><b>${esc(matrisUlkeAdi(c.a).replace(' (tarım ve AKÇT)', ''))} – ${esc(matrisUlkeAdi(c.b).replace(' (tarım ve AKÇT)', ''))}</b> <span class="harf h-${c.harf ?? 'yok'}">${c.harf ?? '—'}</span> ${esc(c.harf ? HARF[c.harf] : 'kural yok')}</li>`).join('')}</ul>
-    ${olur ? P('Üretim ülkesindeki iş yetersiz işlemlerin ötesinde olmalı ve girdinin menşei belgeyle gösterilmeli (PEM m.9, 10).') : P('Bu durumda söz konusu girdi, menşeli olmayan girdi olarak değerlendirilir. Ürün liste koşulunu bu hâliyle karşılıyorsa yine menşe kazanabilir (PEM m.7).')}
+    ${olur ? P('Üretim ülkesindeki iş yetersiz işlemlerin ötesinde olmalı ve girdinin menşei belgeyle gösterilmeli (PEM m.9, 10).') : r.belirsiz.length ? '' : P('Bu durumda söz konusu girdi, menşeli olmayan girdi olarak değerlendirilir. Ürün liste koşulunu bu hâliyle karşılıyorsa yine menşe kazanabilir (PEM m.7).')}
     ${r.gecirgenlik === 'olabilir' ? U('Geçirgenlik uygulanabilir: girdi üretim ülkesine 2012 kurallarına göre düzenlenmiş belgeyle geldiyse 2023 zincirinde kullanılabilir (PEM m.58).') : r.gecirgenlik === 'fasil' ? U('Girdi 1, 3, 25-97. fasıllardan ya da 16. fasıldaki işlenmiş balıktansa ve 2012 kuralı belgesiyle geldiyse geçirgenlik uygulanabilir (PEM m.58). Faslı yazıp yeniden dene.') : ''}
     ${ab ? P('AB ile Türkiye arasında sanayi ürünü A.TR ile dolaşır; menşe belgesi tarım ve AKÇT ürünlerinde kullanılır. A.TR ile gelen girdinin menşei tedarikçi beyanıyla gösterilir (2006/10895 m.68, 69).') : ''}
     <p class="muted">${trTarih(MATRIS_TARIHI)} tarihli tabloya göre. <a href="${esc(MATRIS_URL)}" target="_blank" rel="noopener">Bakanlığın tablosunu aç</a></p></div>`;
@@ -204,7 +207,7 @@ function anlCiz() {
     <dl class="kunye"><dt>Belge</dt><dd>${esc(a.belgeler.map(b => BELGE_ADI[b]).join(', '))}</dd><dt>Geçerlilik</dt><dd>${a.ay} ay</dd>
     ${a.belgeler.some(b => ['beyan', 'fatura', 'gtsbeyan'].includes(b)) ? `<dt>Beyanı yazan</dt><dd>${esc(a.herIhracatci ? 'Kıymet sınırı olmadan her ihracatçı' : a.yalnizOnayli ? a.esik : `${a.esik} sınırına kadar her ihracatçı, üstünde ${a.id === 'gts' ? 'kayıtlı' : 'onaylanmış'} ihracatçı`)}</dd>` : ''}
     <dt>Kümülasyon</dt><dd>${esc(a.kumul)}</dd>${a.tolerans != null ? `<dt>Tolerans</dt><dd>%${a.tolerans}${a.toleransTarim ? ` (2 ve 4-24. fasıllarda ağırlıktan %${{ agirlik: 15, agirlik15: 15, agirlik10: 10 }[a.toleransTarim]})` : ''}</dd>` : ''}
-    ${a.azami != null ? `<dt>Yabancı girdi</dt><dd>En çok %${a.azami}. ${esc(a.azamiNot ?? '')}</dd>` : ''}${a.tasima ? `<dt>Taşıma</dt><dd>${esc(a.tasima)}</dd>` : ''}${a.cevapAy ? `<dt>Kontrol cevabı</dt><dd>${a.cevapAy} ay</dd>` : ''}</dl>
+    ${a.azami != null ? `<dt>Yabancı girdi</dt><dd>En çok %${a.azami}. ${esc(a.azamiNot ?? '')}</dd>` : ''}${TEV_VARIS[a.id] ? `<dt>Geri ödeme yasağı</dt><dd>${esc([...new Set(TEV_VARIS[a.id].map(k => YASAK[k.yasak]))].join(' / '))}</dd>` : ''}${a.tasima ? `<dt>Taşıma</dt><dd>${esc(a.tasima)}</dd>` : ''}${a.cevapAy ? `<dt>Kontrol cevabı</dt><dd>${a.cevapAy} ay</dd>` : ''}</dl>
     ${a.not ? `<p class="anl-not">${A(a.not, a.duz)}</p>` : ''}${dayanak([a.gecerlilik, a.beyanRef, a.kumulRef, a.toleransRef ?? a.azamiRef, a.tasimaRef, a.sonradanRef].filter(Boolean))}</details>`).join('') || '<p class="muted">Bu aramayla kayıt bulunamadı.</p>';
 }
 $('#anl-q').addEventListener('input', anlCiz); anlCiz();
@@ -226,12 +229,59 @@ $('#ithalat').innerHTML = `<div class="panel"><h2>Muayenede menşe kontrolü</h2
 $('#ihracat').innerHTML = `<div class="panel"><h2>İhracatta doğru belge</h2>${tablo(['Nereye?', 'Belge', 'Ana şart'], [
     ['AB, sanayi ve işlenmiş tarım', 'A.TR', 'Eşya Türkiye’de serbest dolaşımda (2006/10895 m.5)'], ['AB, tarım ve AKÇT', 'EUR.1 veya menşe beyanı', 'Eşya Türk ya da AB menşeli (PEM m.19)'],
     ['PEM ülkeleri', 'EUR.1 veya menşe beyanı', 'Liste koşulu ya da kümülasyon (PEM m.7, 10)'], ['Birleşik Krallık, Kore, Singapur', 'Menşe beyanı', 'Beyanı ihracatçı yazar, kanıtları saklar'],
-    ['Diğer anlaşma ülkeleri', 'Anlaşmanın kendi belgesi', '“Anlaşmalar” sekmesine bak'], ['Anlaşması olmayan ülke', 'Alıcı isterse menşe şahadetnamesi', 'İndirim sağlamaz (GY m.42)']])}<p>${git('hesap', 'Türk menşeli mi, hesapla')} · ${git('kumulasyon', 'Kümülasyonu dene')}</p></div>`
+    ['Diğer anlaşma ülkeleri', 'Anlaşmanın kendi belgesi', '“Anlaşmalar” sekmesine bak'], ['Anlaşması olmayan ülke', 'Alıcı isterse menşe şahadetnamesi', 'İndirim sağlamaz (GY m.42)']])}<p>${git('hesap', 'Türk menşeli mi, hesapla')} · ${git('kumulasyon', 'Kümülasyonu dene')} · ${git('tev', 'TEV doğar mı?')}</p></div>`
   + BOLUM('EUR.1 ve A.TR nasıl alınır?', N('İhracatçı ürünün GTİP’ini ve anlaşmadaki liste koşulunu belirler.', 'Girdi faturaları, üretim kaydı, tedarikçi beyanı ve maliyet hesabıyla menşei gösterir.', 'MEDOS üzerinden başvurur; yetkili kuruluş inceleyip onaylar (PEM m.24, 26).', 'Gümrük idaresi belgeyi ihracat beyannamesiyle karşılaştırıp vize eder (PEM m.27, Seri 10 m.9).', 'A.TR dökümünün 13. kutusunu ihracatçı imzalar; belgenin kopyasını beş yıl saklar (2006/10895 m.7).'), P('Belgelerden üçüncü ülkeye gideceği anlaşılan eşya için A.TR ya da EUR.1 vize edilmez (2006/10895 m.10, PEM m.26).'))
   + BOLUM('Menşe beyanı ve onaylanmış ihracatçı', P('PEM’de menşeli ürünlerin toplamı 6.000 Avro’yu geçmiyorsa ihracatçı faturaya beyan metnini kendisi yazar. Sık ihracat yapan ve şartları taşıyan firma Bakanlıktan onaylanmış ihracatçı yetkisi alırsa kıymet sınırı kalkar (PEM m.20, 40).'), P('Beyan ihracattan sonra da yazılabilir; ithalatçı ülkeye, eşyanın ithalinden itibaren en geç iki yıl içinde verilmelidir (PEM m.20).'))
   + BOLUM('Tedarikçi beyanı ne zaman gerekir?', P('A.TR ile gelen AB girdisi ya da yurt içinden alınan menşeli girdi, EUR.1 hesabında ancak menşei kanıtlanırsa sayılır. Satıcı bunu faturaya yazdığı tedarikçi beyanıyla yapar (2006/10895 m.69, 70). Uzun dönem beyanı en çok bir yıl geçerlidir (2006/10895 m.71).'), P('Şüphede gümrük idaresi INF 4 bilgi formu ister (2006/10895 m.74).'))
-  + BOLUM('Dahilde işleme ve vergi iadesi yasağı', P('2023 kurallarında, vergisi ödenmemiş yabancı girdiyle üretilen eşyaya menşe belgesi verilmesi yasağı yalnız 50-63. fasıllardadır (PEM m.18). 2012 kurallarında yasak bütün ürünlerdedir (PEM 2012 m.17).'), U('Yasak olmasa bile liste koşulu aranır; vergisiz gelen girdi menşeli hale gelmez.'))
+  + BOLUM('Dahilde işleme ve vergi iadesi yasağı', P('2023 kurallarında, vergisi ödenmemiş yabancı girdiyle üretilen eşyaya menşe belgesi verilmesi yasağı yalnız 50-63. fasıllardadır (PEM m.18). 2012 kurallarında yasak bütün ürünlerdedir; ürün başka ülke girdisiyle kümülasyon yapılmadan menşe kazandıysa uygulanmaz (PEM 2012 m.17).'), `<p>${git('tev', 'Ülke ve belgeye göre TEV doğar mı, bak')}</p>`, U('Yasak olmasa bile liste koşulu aranır; vergisiz gelen girdi menşeli hale gelmez.'))
   + BOLUM('Karşı ülke belgemizi sorarsa', P('Gümrük müdürlüğü önce mührün kendisine ait olup olmadığına ve ihracat kaydına bakar. Sonra firmadan menşei gösteren belgeleri ister. Fatura bedeli 10.000 ABD Doları’nı aşıyorsa yetkilendirilmiş gümrük müşaviri tespit raporu hazırlar (Seri 10 m.16).'), P('Bu yüzden ihracatçı, belgeye dayanak olan kayıtları PEM’de en az üç yıl saklar (PEM m.36).'));
+
+// ---------- TEV doğar mı? ----------
+const tf = $('#tev-form'), TEV_SINIF = { var: 's-uygun-degil', sifir: 's-istisna', yok: 's-uygun', sart: 's-istisna', belirsiz: 's-eksik' }, TEV_ISARET = { var: 'd-uygun-degil', sifir: 'd-istisna', yok: 'd-ok', sart: 'd-istisna', belirsiz: 'd-eksik' };
+const tevRozet = d => `<span class="${TEV_ISARET[d]}"><span class="durum">${esc(DURUM_ADI[d])}</span></span>`;
+const TEV_ULKE = ['Avrupa Birliği', ...ULKE_ADLARI];
+tf.varis.innerHTML = tf.mense.innerHTML = secenek([['', 'Seç'], ...TEV_ULKE.map(u => [u, u])]);
+tf.beyanUlke.innerHTML = secenek([['', 'Bilinmiyor'], ['yok', 'Böyle bir beyan yok'], ...BEYAN_ULKELERI.map(u => [u, u])]);
+tf.girdiBelge.innerHTML = secenek([['', 'Bilinmiyor'], ...Object.entries(GIRDI_BELGE)]);
+let tevVaris = null;
+function tevAlanlar() {
+  if (tevVaris !== tf.varis.value) {
+    tevVaris = tf.varis.value; const y = varisYollari(tevVaris);
+    tf.belge.innerHTML = secenek([...y.map(k => [k.belge, k.belgeAd]), ['yok', y.length ? 'Tercihli belge yok' : 'Tercihli belge düzenlenmez']]);
+  }
+  const yol = varisYollari(tevVaris).find(k => k.belge === tf.belge.value);
+  $('[data-tev=belge]').hidden = !tevVaris; $('[data-tev=tekstil]').hidden = !fasilSorulur(yol); $('[data-tev=kumul]').hidden = !kumulSorulur(yol, tf.tekstil.value === '1');
+  const tam = tamKumulSorulur(yol, tf.tekstil.value === '1'); $('[data-tev=beyanUlke]').hidden = !tam; $('[data-tev=tamSart]').hidden = !tam || !tamSartSorulur(tf.beyanUlke.value, tevVaris, tf.tarih.value || null);
+  const ks = kapsamSorulur(yol, { 1: true, 0: false }[tf.tekstil.value] ?? null); $('[data-tev=kapsam]').hidden = !ks; $('#tev-kapsam-soru').textContent = KAPSAM_SORU[ks] ?? '';
+  return yol;
+}
+function tevCiz() {
+  const yol = tevAlanlar(), evet = v => ({ 1: true, 0: false })[v] ?? null;
+  const g = { varis: tf.varis.value, belge: tf.belge.value, tekstil: fasilSorulur(yol) ? evet(tf.tekstil.value) : null, mense: tf.mense.value, girdiBelge: tf.girdiBelge.value || null, kumul: kumulSorulur(yol, tf.tekstil.value === '1') ? evet(tf.kumul.value) : null, beyanUlke: tamKumulSorulur(yol, tf.tekstil.value === '1') ? tf.beyanUlke.value || null : null, tamSart: $('[data-tev=tamSart]').hidden ? null : evet(tf.tamSart.value), kapsam: kapsamSorulur(yol, evet(tf.tekstil.value)) ? evet(tf.kapsam.value) : null, tarih: tf.tarih.value || null };
+  $('#tev-sonuc').innerHTML = $('#tev-girdiler').innerHTML = '';
+  if (!g.varis) return;
+  const t = girdiTablosu(g);
+  if (t.length > 1) $('#tev-girdiler').innerHTML = `<div class="panel"><h2>${esc(g.varis)}: girdinin menşeine göre</h2><p class="muted">${esc(yol.belgeAd)}${fasilSorulur(yol) ? `, ${g.tekstil ? '50-63. fasıl' : '50-63 dışı'}` : ''}. Girdinin belgesi bilinmiyor sayıldı.</p><ul class="tev-liste">${t.map(x => `<li>${tevRozet(x.durum)} <strong>${esc(x.kisa)}</strong><br>${esc(x.ulkeler.join(', '))}</li>`).join('')}</ul></div>`;
+  const s = tevSonuc(g); if (s.eksik && !g.mense && t.length === 1 && t[0].durum === 'yok') Object.assign(s, tevSonuc({ ...g, mense: 'Çin' }), { eksik: null });
+  if (s.eksik) { $('#tev-sonuc').innerHTML = eksikKutu(s.eksik); return; }
+  const kitap = s.yonetmelik && DUZENLEMELER.find(d => d.id === s.yonetmelik);
+  $('#tev-sonuc').innerHTML = `<div class="panel sonuc-kutu ${TEV_SINIF[s.durum]}"><p class="sonuc-baslik">${tevRozet(s.durum)} ${esc(s.baslik)}</p>${P(s.neden)}
+    ${s.kosullar.length ? L(...s.kosullar) : ''}${s.istisnalar.length && s.durum !== 'yok' ? `<h3>İstisna</h3>${L(...s.istisnalar)}` : ''}${s.uyarilar.map(U).join('')}${dayanak(s.dayanak)}
+    ${kitap ? `<p><a href="${esc(kitapAdresi(kitap))}">${esc(kitap.ad)}</a></p>` : ''}${['var', 'sifir', 'sart'].includes(s.durum) ? '<p><a class="action" href="../muayene-kontrol/#tev">TEV tutarını hesapla</a></p>' : ''}</div>`;
+}
+// Bir seçim değişince ona bağlı eski cevaplar silinir: başka ülke, belge ya da girdi için verilmiş “evet” yeni sonuca taşınmaz.
+const TEV_BAGLI = { varis: ['kumul', 'beyanUlke', 'tamSart', 'kapsam'], belge: ['kumul', 'beyanUlke', 'tamSart', 'kapsam'], tekstil: ['kumul', 'beyanUlke', 'tamSart', 'kapsam'], mense: ['girdiBelge', 'kumul', 'beyanUlke', 'tamSart', 'kapsam'], beyanUlke: ['tamSart'], tarih: ['tamSart'] };
+tf.addEventListener('change', e => { for (const ad of TEV_BAGLI[e.target.name] ?? []) tf[ad].value = ''; tevCiz(); }); tf.addEventListener('submit', e => e.preventDefault());
+tf.addEventListener('reset', () => setTimeout(() => { tf.tarih.value = bugun; tevCiz(); })); tf.tarih.value = bugun; tevCiz();
+// Aynı anlaşmanın ülkeleri (EFTA) tek satırda
+const tevOzet = varisTablosu(VARISLAR).reduce((l, x) => { const ayni = l.find(y => y.yol.anlasma === x.yol.anlasma && y.yol.belge === x.yol.belge); if (ayni) ayni.ulkeler.push(x.varis); else l.push({ ...x, ulkeler: [x.varis] }); return l; }, []);
+$('#tev-anlatim').innerHTML = BOLUM('Bütün anlaşma ülkeleri tek bakışta', `<p class="muted">${trTarih(TEV_KONTROL)} itibarıyla, girdi anlaşması olmayan bir ülkeden (ör. Çin) geldiyse. Başka tarihte sonuç değişebilir. Ülkeye dokununca yukarıya taşınır.</p>`,
+    `<div class="mense-tablo tev-ozet"><table><thead><tr><th scope="col">Varış ve belge</th><th scope="col">50-63 dışı</th><th scope="col">50-63</th></tr></thead><tbody>${tevOzet.map(x => `<tr><th scope="row">${x.ulkeler.map(u => `<button type="button" class="link-button" data-tev-git="${esc(u)}|${esc(x.yol.belge)}">${esc(u)}</button>`).join(', ')}<small>${esc(x.yol.belgeAd)}${x.yol.basla ? ` · ${x.yol.basla.split('-').reverse().map(Number).join('.')} ${x.yol.basla > bugun ? 'gününde başlayacak' : 've sonrası'}` : ''}</small></th><td data-ad="50-63 dışı">${tevRozet(x.diger.durum)}</td><td data-ad="50-63">${tevRozet(x.tekstil.durum)}</td></tr>`).join('')}</tbody></table></div>`)
+  + BOLUM('Sonuç nasıl okunur?', L('VAR: girdinin vergisi ihracatta ödenir. Tutar girdinin kıymetinden ve oranından çıkar.', 'TUTAR 0: yükümlülük vardır, ama ihracat günündeki oran ve toplu konut fonu 0 olduğu için ödenecek tutar çıkmaz.', 'YOK: yükümlülük doğmaz; yasak bu ürüne ya da girdiye uygulanmaz veya tercihli belge yoktur.', 'ŞARTA BAĞLI: girdinin belgesine, oranına ya da kümülasyon kaydına bakmadan karar verilemez.', 'DOĞRULANMADI: seçilen tarih ya da ülke için yeterli resmî dayanak bulunamadı ya da metinler farklı sonuca götürüyor. Kesin sonuç yazmadan idareden doğrula.'))
+  + BOLUM('TEV’i ne doğurur?', P('Türkiye, anlaşmada geri ödeme yasağı varsa menşe belgesi verdiği üründeki yabancı girdinin vergisini almak zorundadır (GK m.194). Yasak PEM’in 2023 kurallarında yalnız 50-63. fasılda kaldı (PEM m.18). Tunus, Şili ve Maldivler’de ve Mısır’a EUR-MED ile ihracatta bütün ürünlerdedir.'), P('AB’ye A.TR’de sebep yasak değil gümrük birliğidir: ürün Türk menşeli olmasa da üçüncü ülke girdisinin vergisi ödenir (DİR Tebliği m.33/1).'), U('Geri ödeme sisteminde girdinin vergisi ithalatta ödenmiştir. Bu ihracatta TEV doğmaz, ama ödenen vergi de geri verilmez (GK m.194/1).'))
+  + BOLUM('Muayenede neye bakılır?', N('Beyannamede dahilde işleme belgesi ve A.TR ya da menşe belgesi var mı?', 'Belgenin eklerinden girdinin menşeini ve geldiği belgeyi bul; A.TR menşei göstermez.', 'Belgede kümülasyon kaydı varsa ülke adını PEM Matrisi ile karşılaştır.', 'TEV çıkıyorsa ödeme makbuzunu eşya çıkmadan gör (GK m.194/4).'))
+  + `<p class="muted">Kurallar son kontrol: ${trTarih(TEV_KONTROL)}. <a href="${esc(YAZI_URL)}" target="_blank" rel="noopener">Bakanlığın 27.3.2026 tarihli TEV yazısı</a> · <a href="${esc(TAM_GENIS.url)}" target="_blank" rel="noopener">EFTA’nın tam kümülasyon duyurusu</a></p>`;
+$('#tev-anlatim').addEventListener('click', e => { const b = e.target.closest('[data-tev-git]'); if (!b) return; const [v, d] = b.dataset.tevGit.split('|'); tf.varis.value = v; tevAlanlar(); tf.belge.value = d; tf.mense.value = 'Çin'; for (const ad of TEV_BAGLI.mense) tf[ad].value = ''; tevCiz(); tf.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 
 // ---------- Bilgi bankası ----------
 let sssKat = '';

@@ -6,7 +6,7 @@
 <p class="sidebar-note">Hesap bu cihazda yapılır; girilen bilgiler kaydedilmez ve gönderilmez.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a class="ust-ev" href="../" title="Ana sayfa"><span class="mark" aria-hidden="true">SM</span><span class="ust-marka">sawmua</span></a><span class="ust-sayfa">Menşe</span></p>
 <button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
 <header class="hero no-print"><h1>Menşe Rehberi</h1>
-<p class="muted">Eşya hangi ülkenin sayılır, hangi belge gerekir, belge geçerli mi, çapraz kümülasyon kurulur mu? İthalat ve ihracat için menşe belgeleri, serbest ticaret anlaşmaları ve örnek olaylar.</p>
+<p class="muted">Eşya hangi ülkenin sayılır, hangi belge gerekir, belge geçerli mi, çapraz kümülasyon kurulur mu, ihracatta TEV doğar mı? İthalat ve ihracat için menşe belgeleri, serbest ticaret anlaşmaları ve örnek olaylar.</p>
 <p class="tasit-kontrol" id="kontrol"></p></header>
 
 <div class="tasit-sekmeler no-print" role="tablist" aria-label="Bölümler">
@@ -18,6 +18,7 @@
   <button role="tab" id="t-anlasmalar" aria-controls="anlasmalar" aria-selected="false">Anlaşmalar</button>
   <button role="tab" id="t-ithalat" aria-controls="ithalat" aria-selected="false">İthalatta Kontrol</button>
   <button role="tab" id="t-ihracat" aria-controls="ihracat" aria-selected="false">İhracat</button>
+  <button role="tab" id="t-tev" aria-controls="tev" aria-selected="false">TEV Doğar mı?</button>
   <button role="tab" id="t-sss" aria-controls="sss" aria-selected="false">Bilgi Bankası</button>
   <button role="tab" id="t-olaylar" aria-controls="olaylar" aria-selected="false">Örnek Olaylar</button>
   <button role="tab" id="t-mevzuat" aria-controls="mevzuat" aria-selected="false">Mevzuat</button>
@@ -96,6 +97,28 @@
 </section>
 <section id="ithalat" role="tabpanel" aria-labelledby="t-ithalat" class="tasit-bolum" hidden></section>
 <section id="ihracat" role="tabpanel" aria-labelledby="t-ihracat" class="tasit-bolum" hidden></section>
+<section id="tev" role="tabpanel" aria-labelledby="t-tev" class="tasit-bolum" hidden>
+  <form id="tev-form" class="panel tasit-form" autocomplete="off">
+    <h2>TEV doğar mı?</h2>
+    <p class="muted">Dahilde işlemede vergisi ödenmeden (şartlı muafiyetle) gelen girdi için. Ülkeyi ve belgeyi seç; sonuç kendiliğinden gelir.</p>
+    <div class="tasit-alanlar">
+      <label>Eşyanın gideceği ülke<select name="varis"></select></label>
+      <label data-tev="belge">İhracatta düzenlenen belge<select name="belge"></select></label>
+      <label data-tev="tekstil">İhraç edilen ürünün faslı<select name="tekstil"><option value="">Seç</option><option value="0">50-63 dışında</option><option value="1">50-63 (tekstil, giyim)</option></select></label>
+      <label>Girdinin menşei<select name="mense"></select></label>
+      <label>Girdi Türkiye’ye nasıl geldi?<select name="girdiBelge"></select></label>
+      <label data-tev="kumul">Ürün başka ülke girdisiyle kümülasyon yapılarak mı menşe kazandı?<select name="kumul"><option value="">Bilinmiyor</option><option value="0">Hayır</option><option value="1">Evet</option></select></label>
+      <label data-tev="beyanUlke">Girdi bir PEM ülkesinde işlem görüp tedarikçi beyanıyla geldiyse, beyan hangi ülkeden?<select name="beyanUlke"></select></label>
+      <label data-tev="tamSart">Ürün, iki ülkedeki işlem toplanınca menşe kazandı ve Türkiye’deki işlem yetersiz işlemin ötesinde mi?<select name="tamSart"><option value="">Bilinmiyor</option><option value="1">Evet</option><option value="0">Hayır</option></select></label>
+      <label data-tev="kapsam"><span id="tev-kapsam-soru"></span><select name="kapsam"><option value="">Bilinmiyor</option><option value="1">Evet</option><option value="0">Hayır</option></select></label>
+      <label>İhracat beyannamesinin tarihi<input type="date" name="tarih"></label>
+    </div>
+    <div class="tasit-dugmeler"><button type="reset">Temizle</button></div>
+  </form>
+  <section id="tev-sonuc" aria-live="polite"></section>
+  <div id="tev-girdiler"></div>
+  <div id="tev-anlatim"></div>
+</section>
 <section id="sss" role="tabpanel" aria-labelledby="t-sss" class="tasit-bolum" hidden>
   <div class="sss-ust"><label class="sss-ara">Sorularda ara<input type="search" id="sss-q" placeholder="Örn. A.TR, süre, şahadetname, tolerans"></label><div class="sss-kat" id="sss-kat" role="group" aria-label="Kategori"></div></div>
   <p class="muted" id="sss-sayi"></p><div id="sss-liste"></div>
