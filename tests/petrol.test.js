@@ -16,7 +16,7 @@ test('Petrol bölümü yalnız ilgili GTİP’lerde: cetvelin geri kalanında hi
   // Belge nesnesi yokken çalışır: ilgisiz kodda panel hiçbir öğe oluşturmadan null döner
   assert.equal(typeof globalThis.document, 'undefined');
   for (const k of diger) assert.equal(petrolPanel(k, '2026-12-26'), null, k);
-  for (const k of ['730411000011', '730611000000', '841370000000', '848180000000', '271019000000', '720000000000', '', '7304', null]) assert.equal(petrolPanel(k, '2026-12-26'), null, String(k));
+  for (const k of ['730411000000', '730611000000', '841370000000', '848180000000', '271019000000', '720000000000', '', '7304', null]) assert.equal(petrolPanel(k, '2026-12-26'), null, String(k));
 });
 
 test('Her petrol kodu cetvelde var ve cetvel ya da İzahnamesi petrol, gaz veya sondajı anıyor', () => {

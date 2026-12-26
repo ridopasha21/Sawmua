@@ -39,7 +39,7 @@ export const SATIRLAR = Object.freeze([
 
 export const SARTLAR = Object.freeze([
   ['Kim', 'Petrol hakkı sahibi, temsilcisi ya da kabul edilmiş müteahhidi; kendi adına ithal eder.', [['kanun', 'm.13/1']]],
-  ['Belge', '0867 TPS-MAPEG İthal İzin Belgesi. 23 haneli numarası beyannamenin 44 no.lu kutusuna yazılır.', [['genelge']]],
+  ['Belge', '0867 TPS-MAPEG İthal İzin Belgesi. 23 haneli numarası beyannamenin 44 no.lu kutusuna yazılır.', [['genelge'], ['yazi']]],
   ['Kod', 'PETR1 yalnız “Arama Faaliyeti”, PETR2 yalnız “Üretim Faaliyeti” işaretli belgeyle kullanılır.', [['yazi']]],
   ['Süre', 'İzin, verildiği yılın sonuna kadar geçerlidir.', [['yonetmelik', 'm.35/7']]],
   ['Kapsam dışı', 'İdari işlerin ve bina tesislerinin malzemesi gümrük vergisi istisnasına girmez.', [['kanun', 'm.13/1']]],

@@ -30,7 +30,7 @@ test('Araştırma: başka koda geçince satır kalkar, ilgisiz kodda hiç oluşm
   await page.goto('/kart/?gtip=870520000000');
   await page.locator('.ptr-panel summary').first().click();
   await expect(page.locator('.ptr-panel [data-vergi=otv]')).toContainText('kayıt ve tescile tabi');
-  await page.fill('#q', '730411000011'); await page.press('#q', 'Enter');
+  await page.fill('#q', '730411000000'); await page.press('#q', 'Enter');
   await expect(page.locator('#diger-vergiler .onlem-satir').first()).toBeVisible();
   await expect(page.locator('.ptr-panel')).toHaveCount(0);
   await page.goto('/kart/?gtip=851632000011');
