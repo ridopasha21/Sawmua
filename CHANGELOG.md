@@ -3,6 +3,7 @@
 ## 26.12.2026: Rehberler ve “İlk ithalat ve ihracat”
 
 - Yeni sayfa `rehber/`: ilk kez işi olan vatandaş ve firma için sade anlatım. İlk rehber, kimin beyan vereceğini, BİLGE kodu, YKTS, ihracatçı birliği ve TAREKS kayıtlarını, ithalat ve ihracatın adımlarını sırayla anlatır.
+- Rehberler’e “Haklarım: vergiye itiraz ve iade” eklendi: itiraz, uzlaşma, dava, geri verme ve internet alışverişinde iade; süre ve makamlarıyla. Süreler kitaplıktaki metne testle bağlıdır (`tests/rehber-haklarim.test.js`).
 - Her adımın altında dayanağı var: kitaplıktaki madde ya da resmî sayfa. Güncel resmî karşılığı bulunamayan bilgi “Doğrulanmadı” kutusunda yazıyor. Oran ve ceza tutarı yazılmadı.
 - Sayfa menüde yok, site aramasından açılıyor. Vergi, önlem ve hesap değişmedi.
 
