@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { TASITLAR, TANE, YER, YILDIZ, sekil, tohumlar, yerTanecikleri, kare, an, SAYFA, SON } from '../modules/yolculuk.js';
-import { baskaBolum } from '../modules/gecis.js';
+import { TOPLAM, baskaBolum } from '../modules/gecis.js';
 
 const SEKIL = TASITLAR.map((_, i) => sekil(i));
 
@@ -81,10 +81,9 @@ test('her sayfa geçişe izni sayfanın başında verir (yoksa tarayıcı yeni s
   assert.ok(panelli.length > 20); for (const [ad, h] of panelli) assert.match(h.slice(0, h.indexOf('panel.css')), /<style>@view-transition\{navigation:auto\}<\/style>/, ad);
 });
 
-const SURE = Number(readFileSync(new URL('../modules/gecis.js', import.meta.url), 'utf8').match(/SURE = (\d+)/)[1]) / 1000;
 test('bölüm geçişinde ticaret yolları Türkiye’den yayılır; bazılarında uçak gider, bazılarında gelir', async () => {
-  const { UCUS, LIMAN, SON, HIZ, uzunluk } = await import('../modules/gecis-dunya.js'), u = Object.entries(UCUS);
-  assert.ok(SURE <= SON && SON - SURE < .15, 'sayfa, dünya dururken değişir'); assert.ok(SURE + .28 < 1.75, 'açılışla birlikte yaklaşık 1,8 saniye');
+  const { UCUS, LIMAN, HIZ, uzunluk } = await import('../modules/gecis-dunya.js'), u = Object.entries(UCUS);
+  assert.ok(TOPLAM >= 1000 && TOPLAM <= 2000, 'geçiş kısa, ama sahne seçilir');
   assert.ok(Object.keys(LIMAN).length > u.length, 'bazı yollar boş'); assert.ok(u.filter(([, [y]]) => y === 1).length >= 2, 'giden'); assert.ok(u.filter(([, [y]]) => y === -1).length >= 2, 'gelen'); assert.ok(u.some(([, [, t]]) => t < 1), 'sahne açıldığında yolda uçak var');
   assert.ok(Object.values(LIMAN).filter(p => uzunluk(p) > 90).length >= 5, 'uzun yollar dünyanın arkasına dolanır');
   const kalkis = u.map(([, [, t]]) => t).sort((a, b) => a - b), varis = u.map(([ad, [, t]]) => t + uzunluk(LIMAN[ad]) / HIZ).sort((a, b) => a - b);

@@ -5,8 +5,6 @@
 import { KARA, TURKIYE } from './gecis-dunya-noktalari.js';
 
 const RAD = Math.PI / 180, R = 2, EV = [35, 39], KAFES = 92000, YURT = .155, TANE = 430, UCAK_TANE = 420;
-/** Sahnenin tamamlandığı an (sn): her şey birlikte yavaşlayıp durmuş, altın Türkiye ortada. Sayfa bu durgunlukta değişir. */
-export const SON = 1.45;
 /** Uçağın boyunun yarısı (telefonda, ekran noktası). */
 export const UCAK_BOY = 4.6;
 /** Ticaret yollarının uzak uçları (boylam, enlem). Türkiye'den bakınca yönleri birbirinden ayrıdır, yan yana iki yol çift çizgi gibi görünmez; uzun yollar kenardan aşıp dünyanın arkasına dolanır. */
@@ -79,8 +77,8 @@ function yildizCiz(c, en, boy, kat) {
   const r = rastgele(21), n = Math.round(en * boy / kat / kat / 420);
   for (let i = 0; i < n; i++) { const x = r() * en, y = r() * boy, a = r(); c.fillStyle = `rgba(${a < .12 ? '255,232,196' : '206,236,240'},${.16 + .70 * r() ** 3})`; c.beginPath(); c.arc(x, y, (.42 + .8 * r() ** 4) * kat, 0, 7); c.fill(); }
 }
-/** Tuvali hazırlar; dönen işlev geçişin başından o kadar saniye sonrasını çizer. */
-export function dunya(tuval, en, boy, kat = 1) {
+/** Tuvali hazırlar; dönen işlev geçişin başından o kadar saniye sonrasını çizer. son: her şeyin birlikte yavaşlayıp durduğu an (sn); sayfa bu durgunlukta değişir. */
+export function dunya(tuval, en, boy, kat = 1, son = 1.2) {
   hazirla(); tuval.width = en * kat; tuval.height = boy * kat;
   const c = tuval.getContext('2d'), gok = document.createElement('canvas'), dik = yumusak(1.25, .6, en / boy), tan = ara(.36, .5, dik), Y = tuval.height / 2, X = tuval.width / 2, F = Y / tan;
   gok.width = tuval.width; gok.height = tuval.height; gokCiz(gok.getContext('2d'), gok.width, gok.height);
@@ -95,8 +93,8 @@ export function dunya(tuval, en, boy, kat = 1) {
   };
   let yavasAn = Infinity, yavas = 0;   // zayıf cihazda karaların yarısı sönerek çekilir; birden eksilmez, sıçrama görünmez
   return gecen => {
-    // Uzaklık değişmez. Dünya sakin döner, her şey birlikte yavaşlayıp durur (x: 0..1; s: sahnenin saati)
-    const t0 = performance.now(), x = 1 - (1 - sik(gecen / SON)) ** 1.5, s = ara(...SAAT, x), boylam = ara(-6, 27, x), enlem = ara(26, 33, x);
+    // Uzaklık değişmez. Dönüş açısı süreyle orantılıdır: süre kısalınca dünya savrulmaz, daha az döner; her şey birlikte yavaşlayıp durur (x: 0..1; s: sahnenin saati)
+    const t0 = performance.now(), x = 1 - (1 - sik(gecen / son)) ** 1.5, s = ara(...SAAT, x), boylam = 27 - 22.8 * son * (1 - x), enlem = 33 - 4.8 * son * (1 - x);
     const geri = kure(boylam, enlem), sag = birim(carp([0, 1, 0], geri)), yuk = carp(geri, sag), lamba = birim(geri.map((v, i) => v - sag[i] * .12 + yuk[i] * .3)), [gx, gy, gz] = geri, [sx, sy, sz] = sag, [ux, uy, uz] = yuk, [lx, ly, lz] = lamba;
     // Ekrandaki yer; öbür yüzde kalan nokta null
     const izdus = (p, ek = 0) => { const d = ic(p, geri), z = uzak - d, a = ic(p, sag), b = ic(p, yuk); if (!ek && d < ufuk && Math.hypot(a, b) / z < R / Math.sqrt(uzak * uzak - R * R)) return null; return [X + a / z * F, Y - b / z * F, z]; };

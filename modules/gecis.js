@@ -3,8 +3,10 @@
 import { sahneOynar } from './animasyon.js';
 
 const kok = new URL('../', import.meta.url);
-// Sahne göründükten SURE kadar sonra yola çıkılır; yeni sayfa bu sırada iner. Dokunuştan açılan sayfaya bütünü yaklaşık 1,8 saniyedir. Sahne BEKLE içinde hazır olmazsa (ağır cihaz, yavaş ağ) beklenmez, sayfaya gidilir.
-const SURE = 1340, CIKIS = 280, BEKLE = 900, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
+/** Dokunuştan açılan sayfaya bütün geçiş (ms). Süre yalnız buradan değişir. */
+export const TOPLAM = 1500;
+// Sahnenin payı: yola çıkış, sayfanın değişmesi ve belirmesi (panel.css, .25 sn) düşülür; yeni sayfa bu sırada iner. Sahne BEKLE içinde hazır olmazsa (ağır cihaz, yavaş ağ) beklenmez, sayfaya gidilir.
+const sahneSuresi = toplam => toplam - 420, CIKIS = 250, BEKLE = 900, IKI_SAYFA = 'CSSViewTransitionRule' in globalThis;
 let ortu = null, zaman = 0, kare = 0;
 
 const bolumAdi = (u, site = kok.href) => new URL(u).pathname.slice(new URL(site).pathname.length).replace(/index\.html$/, '').replace(/\/$/, '');
@@ -16,18 +18,18 @@ export function baskaBolum(hedef, burasi, site = kok.href) {
 const og = (ad, at = {}, ...c) => { const e = Object.assign(document.createElement(ad), at); e.append(...c); return e; };
 function kaldir() { clearTimeout(zaman); cancelAnimationFrame(kare); ortu?.remove(); ortu = null; }
 // Önce zemin gelir; sahne hazır olunca tuvali eklenir, süre o an başlar.
-async function sahne(o) {
-  const tuval = og('canvas', { className: 'gecis-dunya' }), ciz = (await import('./gecis-dunya.js')).dunya(tuval, innerWidth, innerHeight, Math.min(2, devicePixelRatio || 1)); if (ortu !== o) return;
+async function sahne(o, sure) {
+  const tuval = og('canvas', { className: 'gecis-dunya' }), ciz = (await import('./gecis-dunya.js')).dunya(tuval, innerWidth, innerHeight, Math.min(2, devicePixelRatio || 1), (sure + 110) / 1000); if (ortu !== o) return;
   let bas = 0; const f = t => { bas ||= t; ciz((t - bas) / 1000); kare = requestAnimationFrame(f); }; ciz(0); kare = requestAnimationFrame(f);
   return tuval;
 }
 function gec(adres) {
   const o = ortu = og('div', { className: 'gecis no-print', ariaHidden: 'true' }, og('div', { className: 'gecis-uzay' })); document.body.append(o);
-  let gitti = false; const git = () => { if (gitti) return; gitti = true; clearTimeout(zaman); location.assign(adres); zaman = setTimeout(kaldir, 6000); };
+  const sure = sahneSuresi(TOPLAM); let gitti = false; const git = () => { if (gitti) return; gitti = true; clearTimeout(zaman); location.assign(adres); zaman = setTimeout(kaldir, 6000); };
   o.addEventListener('click', git);   // beklemek istemeyen dokunup geçer
   fetch(adres).catch(() => {});
   zaman = setTimeout(git, BEKLE);
-  sahne(o).then(tuval => { if (gitti || ortu !== o) return; o.append(tuval); clearTimeout(zaman); zaman = setTimeout(IKI_SAYFA ? git : () => { o.classList.add('gecis-cikis'); zaman = setTimeout(git, CIKIS); }, SURE); }).catch(git);
+  sahne(o, sure).then(tuval => { if (gitti || ortu !== o) return; o.append(tuval); clearTimeout(zaman); zaman = setTimeout(IKI_SAYFA ? git : () => { o.classList.add('gecis-cikis'); zaman = setTimeout(git, CIKIS); }, sure); }).catch(git);
 }
 if (globalThis.document) {
   document.addEventListener('click', e => {

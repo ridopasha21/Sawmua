@@ -200,10 +200,10 @@ a[href$="/akademi/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 @media(prefers-reduced-motion:no-preference){::view-transition-old(root){animation:.14s ease-in both masa-git}::view-transition-new(root){animation:.22s cubic-bezier(.2,.8,.3,1) both masa-gel}}
 /* Bölüm geçişi (modules/gecis.js): sahne eski sayfada oynar; yeni sayfa, ::view-transition-old sönerken altından belirir. */
 .gecis{position:fixed;inset:0;z-index:40;overflow:hidden;-webkit-tap-highlight-color:transparent}
-.gecis-uzay{position:absolute;inset:0;background:radial-gradient(circle 80vh at 50% 50%,#081a1d,#040c0e);view-transition-name:gecis-uzay;animation:gecis-belir .2s ease-in-out both}
-.gecis-dunya{position:absolute;inset:0;width:100%;height:100%;view-transition-name:gecis-dunya;animation:gecis-belir .2s ease-in-out both}
-::view-transition-old(gecis-uzay),::view-transition-old(gecis-dunya){animation:gecis-belir .28s ease-in-out reverse both}
-.gecis-cikis .gecis-dunya{animation:gecis-son .28s ease-in-out both}
+.gecis-uzay{position:absolute;inset:0;background:radial-gradient(circle 80vh at 50% 50%,#081a1d,#040c0e);view-transition-name:gecis-uzay;animation:gecis-belir .18s ease-in-out both}
+.gecis-dunya{position:absolute;inset:0;width:100%;height:100%;view-transition-name:gecis-dunya;animation:gecis-belir .18s ease-in-out both}
+::view-transition-old(gecis-uzay),::view-transition-old(gecis-dunya){animation:gecis-belir .25s ease-in-out reverse both}
+.gecis-cikis .gecis-dunya{animation:gecis-son .25s ease-in-out both}
 @keyframes gecis-belir{from{opacity:0}}@keyframes gecis-son{to{opacity:0}}
 html.animasyonsuz :is(*,*::before,*::after){transition:none!important;animation:none!important;scroll-behavior:auto!important}html.animasyonsuz::view-transition-group(*),html.animasyonsuz::view-transition-old(*),html.animasyonsuz::view-transition-new(*){animation:none!important}
 @media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
