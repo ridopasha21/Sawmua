@@ -345,6 +345,9 @@ function tazelikCiz() {
   tazelikCiz();
   const eksik = Object.entries(veri).filter(([, v]) => !v).map(([k]) => k);
   if (eksik.length) $('durum').before(el('p', 'Şu listeler yüklenemedi. İlgili sütunlarda “Yüklenemedi” yazısı görünür: ' + eksik.join(', ') + '.', 'warning'));
+  // ?onlem=damping: süzgeç açık ve bütün cetvelde gelir (site araması).
+  const onlem = [...document.querySelectorAll('#onlem-secim input')].find(x => x.value === new URLSearchParams(location.search).get('onlem'));
+  if (onlem) { onlem.checked = true; $('kapsam').value = 'hepsi'; $('kapsam').dispatchEvent(new Event('change', { bubbles: true })); return; }
   const h = decodeURIComponent(location.hash.slice(1)).replace(/[\s.]/g, '');
   if (/^\d{3,12}$/.test(h) && fasilAdi(h.slice(0, 2))) $('ara').value = h.length === 4 ? pozKod(h) : h;
   fasilAc(/^\d{2,12}$/.test(h) && fasilAdi(h.slice(0, 2)) ? h.slice(0, 2) : '01');
