@@ -17,7 +17,7 @@
 .avci-rapor-bas{display:none}
 .avci-hata{border-color:var(--warning);background:var(--warning-bg);margin:0}
 .avci-ozet{--rc:var(--r-v);border-top:4px solid var(--rc)}
-.avci-yuksek{--rc:var(--r-y)}.avci-orta{--rc:var(--r-o)}.avci-dusuk{--rc:var(--r-d)}.avci-yetersiz{--rc:var(--r-v)}
+.avci-yuksek{--rc:var(--r-y)}.avci-orta{--rc:var(--r-o)}.avci-dusuk{--rc:var(--r-d)}.avci-yetersiz,.avci-tarama{--rc:var(--r-v)}
 .avci-ozet-ust{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .avci-ozet h2,.avci-kontrol h2{margin:0;font-size:1.08rem}
 .avci-rozet{padding:3px 10px;border-radius:999px;font-weight:700;font-size:.85rem;color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,transparent);border:1px solid color-mix(in srgb,var(--rc) 40%,transparent)}
@@ -81,3 +81,13 @@
 .avci-btb-liste li.farkli{border-left:4px solid var(--gold-fill)}
 .avci-btb-liste p{margin:.3em 0}
 .avci-btb .avci-uyari{color:var(--gold);font-weight:600}
+
+/* Aday nedenleri, dayanılan kararlar ve tanıma soruları */
+.avci-dl dd ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.avci-karar{border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:8px 0;font-size:.9rem;overflow-wrap:anywhere}
+.avci-karar>summary{cursor:pointer;font-weight:650;padding:4px 0}
+.avci-karar article{border-top:1px solid var(--line);padding:8px 0}
+.avci-karar p{margin:.3em 0}
+.avci-btb-liste summary{cursor:pointer;padding:6px 0;min-height:24px;box-sizing:border-box}
+.avci-sorular h2{margin:0;font-size:1.08rem}
+.avci-sorular ul{margin:8px 0;padding-left:18px;display:grid;gap:6px}
