@@ -42,7 +42,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - Hazır havuzdaki kıymetler “tahmini” diye etiketlenir.
 
 **Araştırma, Sörf, Avcı**
-- Avcı yalnız daha yüksek vergili kod bulundu diye saptırma demez; önce doğru sınıflandırmayı araştırır, muayenede neye bakılacağını söyler. Olmayan GTİP ya da emsal üretilmez.
+- Avcı yalnız daha yüksek vergili kod bulundu diye saptırma demez; önce doğru sınıflandırmayı araştırır, muayenede neye bakılacağını söyler. Olmayan GTİP ya da emsal üretilmez. Yalnız GTİP yazan kişi de olası tehlikeleri görür; cetvelde adı geçmeyen eşya için de sonuç aranır, dayanak yoksa ilgisiz kod yerine soru gösterilir (26.12.2026).
 - AB ve ABD kararları karşılaştırma içindir; Türkiye BTB'si gibi sunulmaz. Listede olmamak “önlem yok” ya da muafiyet diye yorumlanmaz.
 - Sörf'te satırlar sırayla üç renktedir, istenen sayfa seçilebilir.
 
@@ -97,11 +97,13 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 
 ## 7. Süren ve bekleyen işler
 
+- [x] Yıllara göre tarife ve korelasyon (`tarife-yil/`) 26.12.2026’da proje sahibinin onayıyla yayımlandı. 2026 ağacı 2027 cetvelinden önce arşive alınacak (`docs/yillik-guncelleme.md`, 0b).
 - [ ] 2027 oranları: resmî kararlar 29–31.12.2026'da bekleniyor ([#112](https://github.com/ridopasha21/Sawmua/issues/112), sıra `docs/yillik-guncelleme.md`).
 - [x] İhracat ve Özel Gümrük Rejimleri’nin yeni içeriği 26.12.2026’da proje sahibinin onayıyla yayımlandı (#309).
 - [ ] Akademi: eksik dersler ve ders başına 1000 soru hedefi; sayıyı tutturmak için gereksiz soru eklenmez. 2018 ve 2020 sınavlarının soruları kopyalanmaz.
 - [ ] Ana sayfaya, taşıtların (çekici, gemi, uçak, tren) ışık taneciklerinden birbirine dönüştüğü, sonunda normal siteye dönen bir açılış animasyonu; arkadaki ay ve taşıtlar gerçekçi, geçişler yumuşak olsun; dokununca siteye dönüşsün; ana sayfaya her gelişte oynasın; bölümler arasında aynı uçak geçsin (26.12.2026). Taslak hazır, yayın onayı bekliyor.
 - [ ] Ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) ve diğer belge ve kısıtlar: eksik kalan var mı bakılacak.
+- [x] Kullanılmış makine ithalatı (26.12.2026): Bu konuda bilgi arayan biri işini bizde kolayca halledebilsin; ayrı sayfa olmasın, Araştırma ve GTİP Sörfü’nün içine yerleşsin. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#320).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
 - [ ] Eğitim içeriğini onaylayacak kişi, ikinci bakımcı ve siteyi sınayacak memurlar belli değil.
 

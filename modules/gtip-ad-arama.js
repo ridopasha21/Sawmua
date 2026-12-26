@@ -20,6 +20,7 @@ export const ESANLAM = Object.freeze([
   { anahtar: ['kot pantolon'], terim: 'denimden' },
   { anahtar: ['makyaj', 'kozmetik'], terim: 'makyaj müstahzarları' },
   { anahtar: ['traş makina'], terim: 'traş makinaları' },
+  { anahtar: ['biçerdöver'], terim: 'biçer döverler' },
 ].map(e => Object.freeze({ anahtar: e.anahtar.map(a => fold(a)), terim: e.terim })));
 
 const SUFFIXES = ['lari', 'leri', 'lar', 'ler', 'si', 'su', 'sü', 'i', 'u', 'ü', 'a', 'e'];

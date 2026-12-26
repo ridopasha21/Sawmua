@@ -235,6 +235,31 @@ a[href$="/akademi/"]{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .hata-bildirme .hata-not{margin-top:6px;color:var(--muted);font-size:.86rem}.hata-dugmeler{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.hata-durum{color:var(--muted);font-size:.88rem}
 @media print{.hata-bildirme{display:none!important}}
 
+/* Kullanılmış eşya satırındaki soru ve sonuç bölümü: Araştırma kartı ve GTİP Sörfü (modules/kullanilmis-panel.js). */
+.kul-panel{margin:10px 0 4px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--fg);font-size:.92rem;line-height:1.5;scroll-margin-top:80px}
+.kul-panel>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 12px;cursor:pointer;font-weight:650;color:var(--link);list-style:none}
+.kul-panel>summary::-webkit-details-marker{display:none}.kul-panel>summary::after{content:"+";flex:none;font-size:1.2rem}.kul-panel[open]>summary::after{content:"\2212"}
+.kul-ic{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:4px 12px 12px}
+.kul-sorular{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;align-items:start}
+.kul-sorular[hidden],.kul-sorular [hidden]{display:none!important}
+.kul-sorular fieldset{border:0;margin:0;padding:0;min-width:0}.kul-sorular legend{padding:0;margin-bottom:6px}
+.kul-sorular legend,.kul-sorular label{font-weight:600;color:var(--muted);font-size:.88rem}
+.kul-sorular label{display:grid;gap:4px;min-width:0;margin:0}.kul-sorular input{width:100%;min-width:0;min-height:44px;box-sizing:border-box;font-weight:400}
+.kul-sorular small,.kul-sorular .muted{margin:0 0 6px;font-size:.82rem;font-weight:400}
+.kul-dugmeler{display:flex;gap:8px}.kul-dugmeler button{flex:1 1 0;min-height:44px}
+.kul-dugmeler button[aria-pressed=true]{background:var(--gold-fill);border-color:var(--gold-fill);color:var(--gold-ink)}
+.kul-sonuc{padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--warning);border-radius:10px;background:var(--sub);overflow-wrap:anywhere}
+.kul-uygun{border-left-color:var(--ok)}.kul-olmaz{border-left-color:var(--error)}.kul-eksik{border-left-color:var(--muted)}
+.kul-sonuc p{margin:4px 0 0}.kul-sonuc :is(ul,ol){margin:6px 0 0;padding-left:20px}.kul-sonuc li{margin:4px 0}
+.kul-sonuc .kul-baslik{margin:0;font-weight:750;font-size:1rem}.kul-sonuc .kul-tutar{font-size:1.45rem;font-weight:780;line-height:1.2;font-variant-numeric:tabular-nums}
+.kul-hesap{width:100%;border-collapse:collapse;margin-top:6px;font-size:.88rem}.kul-hesap td{padding:4px 0;border:0;border-bottom:1px solid var(--line)}
+.kul-hesap td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}.kul-hesap .toplam td{font-weight:750;border-bottom:0}
+.kul-sonuc .kul-kontrol{list-style:none;padding:0}.kul-kontrol li{margin:0;padding:7px 0;border-top:1px solid var(--line)}
+.kul-durum{margin-left:6px;font-size:.82rem;font-weight:650;color:var(--warning)}.k-tamam .kul-durum{color:var(--ok)}.k-olmaz .kul-durum{color:var(--error)}
+.kul-kat{border-top:1px solid var(--line);margin-top:8px}.kul-kat+.kul-kat{margin-top:0}.kul-kat summary{min-height:44px;box-sizing:border-box;padding:6px 0;line-height:1.35;display:flex;align-items:center;cursor:pointer;font-weight:650}
+.kul-kat summary::before{content:"\203A";margin-right:8px;font-size:1.15rem}.kul-kat[open] summary::before{transform:rotate(90deg)}
+@media print{.kul-panel:not([open]){display:none}}
+
 .arac-cevrimdisi { margin-block: 0 1rem; padding: .7rem 1rem; }
 .arac-cevrimdisi > summary { cursor: pointer; font-weight: 700; }
 .arac-cevrimdisi > p { margin: .6rem 0; }

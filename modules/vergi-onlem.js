@@ -11,6 +11,7 @@ import { ihtisasYukle, ihtisasBul } from './ihtisas.js';
 import { kontenjanYukle, kontenjanSatiri } from './kontenjan.js';
 import { ugdYukle, ugdSatiri } from './urun-guvenligi.js';
 import { kullanilmisYukle, kullanilmisSatiri } from './kullanilmis.js';
+import { kullanilmisPanel } from './kullanilmis-panel.js';
 import { izinYukle, izinSatiri } from './ithalat-izin.js';
 import { donemeGore } from './liste-donemi.js';
 import { btbIndexYukle, btbKod, btbSatiri } from './btb.js';
@@ -174,7 +175,7 @@ function satirCiz(s) {
  */
 // bolumler: hangi bölümler çizilsin ([bolum, başlık] çiftleri); sira: satır kimliklerinin gösterim sırası (listede olmayanlar sonda).
 export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = false, mense = '', gecerli = () => true,
-  bolumler = [['vergi', 'Diğer vergi ve yükümlülükler'], ['onlem', 'Ticaret politikası önlemleri']], sira = [], dipnot = true } = {}) {
+  bolumler = [['vergi', 'Diğer vergi ve yükümlülükler'], ['onlem', 'Ticaret politikası önlemleri']], sira = [], dipnot = true, kullanilmisSor = false } = {}) {
   let kosullu = null, gzVeri = null, tpsa = null, ihtisas = null;
   try { kosullu = await kosulluYukle(); } catch {}
   try { tpsa = await tpsaYukle(); } catch {}
@@ -203,7 +204,10 @@ export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = fal
       li.append(bas, ...(gzVeri ? gozetimSatirlari(gzVeri, gtip, { tarih }) : [el('p', 'Gözetim verisi yüklenemedi.', 'onlem-metin')]));
       ul.append(li);
     }
-    for (const s of satirlar.filter(x => x.bolum === bolum).sort((a, b) => yer(a.id) - yer(b.id))) ul.append(satirCiz(s));
+    for (const s of satirlar.filter(x => x.bolum === bolum).sort((a, b) => yer(a.id) - yer(b.id))) {
+      const li = satirCiz(s); ul.append(li);
+      if (kullanilmisSor && s.id === 'kullanilmis' && kullanilmis) li.append(kullanilmisPanel(kullanilmis, String(gtip).replace(/\D/g, ''), tarih));
+    }
     if (baslik) kap.append(el('h3', baslik, 'onlem-baslik'));
     kap.append(ul);
   }
