@@ -12,6 +12,12 @@
 - Bölüm geçişi ve açılış sahnesinin tarayıcı testleri, test makinesi yavaşladığında ara sıra düşüyordu: site yavaş cihazda sahneyi atlıyor ya da erken bitiriyor. Testler artık sahne hazırlanırken sayfanın saatini durduruyor; açılış testi, sahnenin dokunulduğu için kapandığını da denetliyor.
 - Site değişmedi.
 
+## 26.12.2026: Ocak 2026 oranları ve birinci sütunun dipnotları
+
+- Ocak 2026 tarihli işlemde GV ve İGV artık kendiliğinden gelir; 2026'nın tamamı tarihe göre doğru oranı gösterir. 1 Ocak'ta artan ya da yeni konan vergide 31.01.2026 dahil 31 Aralık 2025'in oranı uygulanır (10790 ve 10791 sayılı kararlar, geçici m.1); düşen vergide yeni oran 1 Ocak'tan geçerlidir. Ek mali yükümlülüğün eski tutarı da aynı kuralla gösterilir.
+- 2026'da açılan üç kodda (8504.40.84.90.00 İGV, 9015.80.40.00.00 ve 9015.80.80.00.00 GV) eşyanın 2025'teki kodu tek değildir ve oranlar farklıdır; Ocak ayında oran elle girilir.
+- Düzeltme: resmî tabloda oranın yanında iki dipnot numarası olan hücreler boş okunuyordu. AB menşeli bazı otomobiller gibi 67 kodda birinci sütun ülkelerine sıfır yerine Diğer Ülkeler oranı çıkıyordu. Yalnız bir ülke sütununda duran dipnotlar da (Venezuela, Mısır, Şili gibi) artık uygulanıyor. 2025 oranlarında da aynı düzeltme yapıldı.
+
 ## 26.12.2026: Bölüm geçişi kısaldı
 
 - Bölümler arası geçiş her seferinde yaklaşık 1,2 saniye; ilk geçişteki on saniyelik, sonrakilerdeki beş buçuk saniyelik hâl kalktı. Görünüş aynı: dünya dönüyor, altın Türkiye'den ticaret yolları yayılıyor, küçük uçaklar sırayla gidip geliyor. Dokunan beklemeden geçer.

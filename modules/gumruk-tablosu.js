@@ -53,6 +53,8 @@ const degisimGunleri = (o, kind) => {
   if (!gunler.has(o)) gunler.set(o, { GV: Object.keys(o.GV).sort(), 'İGV': Object.keys(o['İGV']).sort() });
   return gunler.get(o)[kind];
 };
+// Artan vergide eski oranın sürdüğü geçiş süresinin dayanağı. Yılbaşında süre dönemin ilk günüyle, yıl içinde kararın yayımıyla başlar.
+const gecisMaddesi = (o, kind, bas, sonraki) => (bas === o.ilkGun) === (sonraki === Object.keys(o.gecis)[0]) ? o.gecis[sonraki]?.[kind] : undefined;
 /** Kodun o günkü satırı. `eski` tanımsızsa konsolide tablodaki satır geçerlidir; null, 'elle' ya da satır metni olabilir. */
 function gunlukDurum(donem, kind, d, date) {
   const o = yilIci(donem), meta = metaOf(donem, kind);
@@ -60,11 +62,13 @@ function gunlukDurum(donem, kind, d, date) {
   const g = degisimGunleri(o, kind).filter(gun => d in o[kind][gun]);
   const bas = g.findLast(x => x <= date) ?? o.ilkGun, sonraki = g.find(x => x > date);
   if (donem.sonraki) return { bas, bit: sonraki ? oncekiGun(sonraki) : meta.bitis, ...(g.includes(bas) ? { eski: o[kind][bas][d] } : {}) };
-  return { bas, bit: sonraki ? oncekiGun(sonraki) : meta.bitis, ...(sonraki ? { eski: o[kind][sonraki][d], gecis: sonraki === o.gecis.gun && date >= bas && bas !== o.ilkGun } : {}) };
+  return { bas, bit: sonraki ? oncekiGun(sonraki) : meta.bitis, ...(sonraki ? { eski: o[kind][sonraki][d], gecis: gecisMaddesi(o, kind, bas, sonraki) } : {}) };
 }
+/** “s.126” → “s. 126”; resmî Excel’deki satır (“satır 45”) olduğu gibi kalır. */
+const sayfaYaz = sayfa => sayfa.replace(/^s\./, 's. ');
 function eskiSatir(eski) {
   const [ulkeSayfa, sayfa, oranlar, dipnot, karar, kaynak] = eski.split('|');
-  return { ulkeSayfa, sayfa: sayfa.slice(2), oranlar, oran: oranlar.split(',').at(-1), dipnot: dipnot ? dipnot.split('.') : [], karar, kaynak: +kaynak, emy: null };
+  return { ulkeSayfa, sayfa, oranlar, oran: oranlar.split(',').at(-1), dipnot: dipnot ? dipnot.split('.') : [], karar, kaynak: +kaynak, emy: null };
 }
 const dipnotMetni = (donem, kind, kaynak, n) => (n.includes('@') ? yilIci(donem).dipnotlar[n] : metaOf(donem, kind).dipnotlar[kaynak]?.[n] ?? '').replace(/^[:\s]+/, '');
 const notlari = (donem, kind, row) => row.dipnot.map(n => ({ no: n.split('@')[0], metin: dipnotMetni(donem, kind, row.kaynak, n) }));
@@ -127,14 +131,14 @@ function record(donem, kind, d, row, date, durum) {
   const m = metaOf(donem, kind), o = yilIci(donem), src = m.kaynaklar[row.kaynak], karar = row.karar ? o.kararlar[row.karar] : null;
   const notes = notlari(donem, kind, row), nolar = notes.map(n => n.no).join(', ');
   const dip = dipnotOrani(kind, notes, date), uygulanan = dip != null && dip !== row.oran ? dip : null;
-  const yer = karar ? karar.ad + ', RG ' + karar.rg + ' s. ' + row.sayfa : 'satır ' + row.satir;
+  const yer = karar ? karar.ad + ', RG ' + karar.rg + ' ' + sayfaYaz(row.sayfa) : 'satır ' + row.satir;
   return Object.freeze({
     kind, gtip: dotted(d), percent: uygulanan ?? row.oran, source: karar?.url ?? m.url, column: DIGER_ULKELER,
     ...(uygulanan ? { tabloOrani: row.oran } : {}),
     authority: m.karar + ', ' + src.liste + ' · ' + src.sayfa + ' · ' + yer + (notes.length ? ' · dipnot ' + nolar : '') +
       (uygulanan ? ' · tablodaki %' + row.oran.replace('.', ',') + ' yerine dipnot gereği %' + uygulanan.replace('.', ',') : '') +
       (row.emy ? ' · ayrıca Ek Mali Yükümlülük %' + row.emy.replace('.', ',') + ' (Diğer Ülkeler)' : '') +
-      (durum.gecis ? ' · ' + o.gecis[kind] + ': eski oran uygulanır' : ''),
+      (durum.gecis ? ' · ' + durum.gecis + ': eski oran uygulanır' : ''),
     ...(row.emy ? { emy: row.emy } : {}),
     start: durum.bas, checkedThrough: durum.bit, verifiedOn: donem.onceki && date < m.baslangic ? o.kontrol : donem.META.kontrol, verificationOnly: true,
     table: true, sha256: m.sha256, footnotes: Object.freeze(notes),
@@ -161,7 +165,8 @@ export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
   if (gvDonem && gunlukSatir(gvDonem, 'GV', d, date).row !== null) {
     return Object.freeze({
       kind, gtip: dotted(d), percent: '0', source: meta.url, column: DIGER_ULKELER, notApplicable: true,
-      authority: meta.karar + ' eklerinde (Ek-1, Ek-2, Ek-3) yer almıyor; İGV uygulanmaz' + (durum.gecis ? ' (' + donem.onceki.gecis[kind] + ')' : ''),
+      authority: durum.gecis ? durum.gecis + ': artıştan önce İGV yoktu; ' + durum.bit.split('-').reverse().join('.') + ' dahil İGV uygulanmaz'
+        : meta.karar + ' eklerinde (Ek-1, Ek-2, Ek-3) yer almıyor; İGV uygulanmaz',
       start: durum.bas, checkedThrough: durum.bit, verifiedOn: donem.onceki && date < meta.baslangic ? donem.onceki.kontrol : donem.META.kontrol, verificationOnly: true,
       table: true, sha256: meta.sha256, footnotes: Object.freeze([]),
     });
@@ -204,7 +209,7 @@ export function gunlukUlkeVerisi(veri, kind, date, donemler = DONEMLER) {
     inecek[d] = dipnotOrani(kind, notes, date);
     if (kind === 'GV') gvDipnot[d] = notes;
     gunDipnot[d] = Object.fromEntries(notes.map(n => [n.no, n.metin]));
-    satirlar[d] = [row.ulkeSayfa, 's.' + row.sayfa, row.oranlar, row.dipnot.map(n => n.split('@')[0]).join(','), row.karar].join('|');
+    satirlar[d] = [row.ulkeSayfa, row.sayfa, row.oranlar, row.dipnot.map(n => n.split('@')[0]).join(','), row.karar].join('|');
   }
   const { sayfalar, sutunKarar } = sutunlariDegistir(veri, satirlar, date);
   for (const [d, oran] of Object.entries(inecek)) if (oran != null) {

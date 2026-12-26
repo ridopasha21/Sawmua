@@ -114,7 +114,7 @@ test('bütün tabloda sütundan gelen GV ve EMY tek bir rejimin çiftidir', () =
   let bakilan = 0;
   for (const d in gv.satirlar) for (const u of ULKELER) {
     const m = menseOrani(gv, d, u);
-    if (!m?.EMY || m.GV?.oran == null || m.GV.dipnot || m.EMY.dipnot) continue;
+    if (!m?.EMY || m.EMY.elle || m.GV?.oran == null || m.GV.dipnot || m.EMY.dipnot) continue;
     bakilan++;
     const c = satirCoz(gv, d).sutunlar, emy = g => c.find(s => s.tur === 'EMY' && s.gruplar.includes(g)) ?? c.find(s => s.tur === 'EMY' && s.gruplar[0] === 'DÜ');
     assert.ok(m.GV.gruplar.some(g => ulkeGruplari(gv, u).includes(g) && emy(g).oran === m.EMY.oran), d + ' ' + u.ad);
@@ -133,4 +133,13 @@ test('tam hesap: GV’si elle girilen kodda İGV ülkenin oranıyla gelir', () =
 test('yalnız EMY düştüğünde de menşe belgesi uyarısı verilir', () => {
   assert.match(hesap('030314100000', 'İran').notlar.join(' '), /menşe belgesiyle uygulanır/);
   assert.doesNotMatch(hesap('030314100000', 'ABD').notlar.join(' '), /menşe belgesiyle uygulanır/);
+});
+
+test('sütunun hücresindeki dipnotlar: “0(1) (2)” boş kalmaz, ülkeye özgü olan uygulanır', () => {
+  const gvO = (d, u) => menseOrani(gv, d, ulkeBul(u))?.GV?.oran;
+  assert.deepEqual(['Almanya', 'Birleşik Krallık', 'Çin'].map(u => gvO('870321101000', u)), ['0', '0', '10']);
+  assert.equal(gvO('870321101000', 'Venezuela'), '10');       // 1. sütundadır ama dipnot Diğer Ülkeler oranını verir
+  assert.equal(gvO('330112100000', 'Almanya'), '0');
+  const bae = menseOrani(gv, '711419000011', ulkeBul('Birleşik Arap Emirlikleri'));
+  assert.equal(bae.EMY.elle, true);                           // 7480 sayılı Karar’daki yükümlülük işlenmedi, sıfır sayılmaz
 });

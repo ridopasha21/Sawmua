@@ -18,7 +18,7 @@ const ulkeIgv = (d, t, u) => menseIgv(gunlukUlkeVerisi(igvVeri, 'İGV', t), gunl
 const seri = (f, d, gunler) => gunler.map(t => f(d, t));
 
 test('gübre: %0 dipnotu her kodda kendi kararının gününde başlar (11002, 11147, 11206)', () => {
-  assert.deepEqual(seri(gv, '310210120000', ['2026-01-31', '2026-02-01', '2026-03-06', '2026-03-07']), [null, '6.5', '6.5', '0']);
+  assert.deepEqual(seri(gv, '310210120000', ['2026-01-31', '2026-02-01', '2026-03-06', '2026-03-07']), ['6.5', '6.5', '6.5', '0']);
   assert.deepEqual(seri(gv, '310530000000', ['2026-04-02', '2026-04-03']), ['6.5', '0']);
   assert.deepEqual(seri(gv, '310540000011', ['2026-04-24', '2026-04-25']), ['6.5', '0']);
   assert.deepEqual([ulkeGv('310210120000', '2026-03-06', 'ABD'), ulkeGv('310210120000', '2026-03-07', 'ABD'), ulkeGv('310210120000', '2026-12-26', 'Kenya')], ['6.5', '0', '0']);
@@ -128,7 +128,56 @@ test('7007.19.80.00.23: 10791’deki 10 ve 22 numaralı dipnotlar korunur; yılb
   for (const t of ['2026-02-02', '2026-07-10', '2026-08-10', '2026-08-11']) assert.deepEqual(tabloOrani('İGV', '700719800023', t).footnotes.map(n => n.no), ['10', '22'], t);
   assert.deepEqual(ulkeIgv('700719800023', '2026-08-11', 'Almanya').dipnotlar.map(n => n.no), ['22']);
   assert.match(ulkeIgv('291531000000', '2026-12-26', 'Almanya').dipnotlar.find(n => n.no === '21').metin, /A\.TR/);
-  assert.deepEqual([gv('401140000000', '2026-01-31'), igv('401140000000', '2026-01-31')], [null, null]);
+  assert.deepEqual([gv('401140000000', '2026-01-31'), igv('401140000000', '2026-01-31')], ['4.5', '10']);
   assert.match(gunlukUlkeVerisi(gvVeri, 'GV', '2026-03-31').gecici, /menşe tevsiki aranmadan/);
   assert.equal(gunlukUlkeVerisi(gvVeri, 'GV', '2026-04-01').gecici, null);
+});
+
+test('Ocak 2026: artan vergide 31 Aralık’ın oranı, 31.01.2026 dahil (10790 ve 10791 geçici m.1)', () => {
+  const g = ['2026-01-01', '2026-01-31', '2026-02-01'];
+  assert.deepEqual(seri(gv, '721631109011', g), ['17', '17', '25']);
+  assert.deepEqual(seri(igv, '848110050000', g), ['20', '20', '25']);
+  assert.deepEqual(seri(igv, '841340000000', g), ['5', '5', '14.9']);
+  assert.deepEqual(seri(igv, '300610901011', g), ['0', '0', '8']);                     // İGV 1 Ocak’ta kondu
+  assert.deepEqual(seri(gv, '280920000017', g), ['0', '0', '5.5']);                    // 2025’te koşulsuz %0 dipnotu
+  assert.match(tabloOrani('GV', '721631109011', '2026-01-15').authority, /9391 sayılı Karar, RG 31\.12\.2024\/32769 \(3\. Mükerrer\) satır 489 · 10790 sayılı Karar geçici m\.1: eski oran uygulanır/);
+  assert.match(tabloOrani('İGV', '300610901011', '2026-01-15').authority, /10791 sayılı Karar geçici m\.1: artıştan önce İGV yoktu; 31\.01\.2026 dahil/);
+  // 1 Ocak’ta düşen vergi bekletilmez: Birleşik Arap Emirlikleri’nin İGV’si %18,2’den %15,9’a indi, öbürleri %25’ten %40’a çıktı
+  assert.deepEqual(['Birleşik Arap Emirlikleri', 'Çin', 'Almanya'].map(u => ulkeIgv('392620000019', '2026-01-15', u).oran), ['15.9', '25', '0']);
+  assert.deepEqual(['Birleşik Arap Emirlikleri', 'Çin'].map(u => ulkeIgv('392620000019', '2026-02-01', u).oran), ['15.9', '40']);
+  assert.deepEqual(['Çin', 'Venezuela'].map(u => ulkeGv('722830690000', '2026-01-15', u)), ['20', '0']);
+});
+
+test('Ocak 2026: ek mali yükümlülüğün eski tutarı ve yeni açılan kodlar', () => {
+  const emy = (d, t) => emyDipnotlari(tabloOrani('GV', d, t).footnotes).diger.map(n => n.metin.match(/([\d.]+) \$\/ton/)[1]);
+  for (const [d, eski, yeni] of [['070320000011', '764', '1.192'], ['080212100000', '942', '1.110'], ['080231000000', '416', '451'],
+    ['080232000000', '1.099', '1.158'], ['080390110000', '626', '780'], ['090240000000', '3.427', '3.620']]) {
+    assert.deepEqual([emy(d, '2026-01-31'), emy(d, '2026-02-01')], [[eski], [yeni]], d);
+  }
+  assert.deepEqual(['2026-01-31', '2026-02-01'].map(t => tabloOrani('GV', '321100000000', t).footnotes.length), [0, 1]);
+  assert.deepEqual(['2026-01-31', '2026-02-01'].map(t => tabloOrani('İGV', '701020000000', t).footnotes.length), [0, 2]);
+  assert.deepEqual(tabloOrani('İGV', '700711100011', '2026-01-31').footnotes.map(n => n.no), ['10']);
+  assert.match(tabloOrani('İGV', '481151009019', '2026-01-31').footnotes[0].metin, /İGV %0 olarak uygulanır/);
+  // Tek eski kodu olan yeni kod onun oranını alır; birden çok eski kodun oranı farklıysa oran elle girilir
+  assert.deepEqual([igv('730820100000', '2026-01-31'), igv('730820100000', '2026-02-01'), igv('870891990011', '2026-01-31')], ['20', '25', '0']);
+  assert.deepEqual([igv('850440849000', '2026-01-31'), gv('901580400000', '2026-01-31')], [null, null]);
+  assert.equal(ulkeIgv('850440849000', '2026-01-31', 'Çin').elle, true);
+});
+
+test('Ocak 2026: hiçbir kodda, hiçbir ülkede 31 Aralık 2025’ten yüksek ve 1 Şubat’tan farklı oran yok', () => {
+  const eskiOku = ad => JSON.parse(readFileSync(new URL('../data/arsiv/2025/' + ad, import.meta.url)));
+  const g25 = gunlukUlkeVerisi(eskiOku('ulkeler.json'), 'GV', '2025-12-31'), i25 = gunlukUlkeVerisi(eskiOku('igv-ulkeler.json'), 'İGV', '2025-12-31');
+  const [g1, g2] = ['2026-01-15', '2026-02-01'].map(t => gunlukUlkeVerisi(gvVeri, 'GV', t)), [i1, i2] = ['2026-01-15', '2026-02-01'].map(t => gunlukUlkeVerisi(igvVeri, 'İGV', t));
+  // Her vergi sütununda farklı oran alabilen ülkelerden birer örnek
+  const ulkeler = ['Almanya', 'Bosna-Hersek', 'Güney Kore', 'Venezuela', 'Katar', 'Birleşik Arap Emirlikleri', 'Kenya', 'Pakistan', 'Hindistan', 'İran', 'Çin'].map(ulkeBul);
+  let ayni = 0;
+  for (const kind of ['GV', 'İGV']) for (const d of Object.keys(O[kind]['2026-02-01'])) {
+    if (!g25.satirlar[d]) continue;
+    for (const u of ulkeler) {
+      const [a, b, c] = (kind === 'GV' ? [g25, g1, g2].map(v => menseOrani(v, d, u)?.GV) : [[i25, g25], [i1, g1], [i2, g2]].map(([i, g]) => menseIgv(i, g, d, u))).map(x => Number(x?.oran ?? 0));
+      assert.equal(b, Math.min(a, c), [kind, d, u.ad].join(' '));
+      ayni++;
+    }
+  }
+  assert.ok(ayni > 1000);
 });
