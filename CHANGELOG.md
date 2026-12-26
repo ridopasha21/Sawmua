@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Araştırma kartı eski yılın kodunu tarihine göre açar
+
+- Güncel cetvelde olmayan bir kod, vergiye esas tarihin döneminde varsa kart artık kapanmıyor: tanım o yılın tarife ağacından, vergi ve önlemler o tarihten geliyor. Kartın üstünde kodun hangi yılın cetvelinden gösterildiği yazıyor. Ağaçta tanım yoksa uydurulmuyor, “tanımı arşivde bulunamadı” yazıyor.
+- Kart kapalıyken tarih değişince istenen kod yeniden aranıyor.
+- Test: `e2e/kart-eski-donem.spec.js`.
+
 ## 26.12.2026: Akademi’nin bölüm testi on bire ayrıldı
 
 - Akademi’nin on bir bölümünü tek testte gezen tarayıcı testi, sunucu yavaşlayınca 30 saniyelik süreyi aşıp ilgisiz değişikliklerde de düşüyordu (olağan süresi 20 saniye). Artık her bölümün kendi testi var; en uzunu 6 saniye sürdü. Kontroller aynı, sitede değişiklik yok.
