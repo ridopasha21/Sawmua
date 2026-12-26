@@ -24,12 +24,17 @@ export function kullanilmisBul(veri, gtip) {
   return { kod, eski, dipnot: dipnot ? dipnot.split('+') : [], grup1: !!grup1, sivil: !!sivil, deniz: !!deniz, kiymet, birim, yas, sayfa };
 }
 
+// Bu fasılların eşyası (canlı hayvan ve bitki, gıda, içki, yem, tütün) bir kez kullanılınca tükenir; kullanılmışı ticarete konu olmaz.
+// Bu bir gösterim tercihidir, tebliğin istisnası değildir: m.4 fasıl ayırmaz. Kuşkulu fasıl buraya yazılmaz (05 kuş tüyü ve kıl, 14 kamış, 15 kızartma yağı).
+export const KULLANILMAZ_FASILLAR = Object.freeze(['01', '02', '03', '04', '06', '07', '08', '09', '10', '11', '12', '13', '16', '17', '18', '19', '20', '21', '22', '23', '24']);
+
+/** gizli: satır kendiliğinden gösterilmez; yalnız “ikinci el …” diye arayana çıkar. Listedeki kod ve yüklenemeyen liste hiç gizlenmez. */
 export function kullanilmisSatiri(veri, gtip) {
   const kaynak = kaynakYaz(veri?.meta);
   if (!veri) return { durum: 'bilgi', kaynak, metin: 'Kullanılmış eşya listesi yüklenemedi. Kullanılmış veya yenileştirilmiş eşyanın ithalatı her durumda izne tabidir; listeyi tebliğden kontrol et.' };
   const x = kullanilmisBul(veri, gtip);
-  if (!x) return { durum: 'bilgi', kaynak,
-    metin: 'Bu GTİP Ek-1 listesinde (' + veri.satirlar.length + ' satır) yok. Eşya kullanılmış veya yenileştirilmiş ise ithalatı yine izne tabidir: beyannamede “0962-TPS-İzin Belgesi (Kullanılmış Eşya-Liste Dışı)” aranır.' };
+  if (!x) return { durum: 'bilgi', kaynak, ...(KULLANILMAZ_FASILLAR.includes(rakam(gtip).slice(0, 2)) ? { gizli: true } : {}),
+    metin: 'Kullanılmış veya yenileştirilmiş ise ithalatı izne tabidir: beyannamede “0962-TPS-İzin Belgesi (Kullanılmış Eşya-Liste Dışı)” aranır.' };
   const liste = [];
   if (x.grup1) liste.push('Grup 1 (belirli eşya): ' + (x.yas ? 'eşya yaşı en çok ' + x.yas + ' yıl; ' : '') +
     (x.kiymet ? 'yatırım teşvik belgesi yoksa birim gümrük kıymeti en az ' + x.kiymet + ' ABD doları/' + x.birim.toLocaleLowerCase('tr-TR') + ' (diğer yurt dışı giderler dâhil)' : 'birim kıymet şartı yok') +

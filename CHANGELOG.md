@@ -6,6 +6,12 @@
 - Sonuçlar anlaşmaların menşe yönetmeliklerinden, GK m.194'ten, DİR Tebliği m.33'ten ve Ticaret Bakanlığının 27.3.2026 tarihli yazısından çıkarıldı. Resmî dayanağı yetmeyen ülke, belge ve tarihte kesin sonuç yerine “Doğrulanmadı” yazar; tarih girilmeden sonuç verilmez. Yükümlülüğün hiç doğmaması ile ödenecek tutarın 0 çıkması ayrı sonuçtur; kümülasyon işlem tarihine göre değerlendirilir.
 - Muayene Kontrol'deki TEV hesabı ile bu sekme birbirine bağlandı. Tutar hesabı değişmedi.
 
+## 26.12.2026: Kullanılmış eşya satırı yalnız ilgili kodlarda
+
+- Araştırma ve GTİP Sörfü’nde Ek-1 listesi dışındaki kodlarda tek cümle kaldı; canlı hayvan ve bitki, gıda, içki, yem ve tütün fasıllarında satır görünmüyor. Bu bir gösterim tercihidir; kullanılmış eşya her fasılda izne tabidir.
+- “İkinci el …” diye arayınca başvuru yolu her kodda açılır; Araştırma’da kodla da aranabilir (ikinci el 6309).
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Bölüm geçişinde altın Türkiye, giden ve gelen uçaklar
 
 - Geçiş artık dünyaya uzaktan değil, altın renkli Türkiye'ye yaklaşarak bakıyor. Uçaklar Türkiye'den kalkıyor ve Türkiye'ye iniyor; hepsi telefonda bütünüyle seçiliyor.

@@ -5,9 +5,11 @@ import { degerlendir, istisnalar, sorular, miktarYaz, dolarYaz } from './kullani
 
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 const CEVAP = new Map();   // gtip → cevaplar; tarih değişince ya da liste yeniden çizilince kaybolmasın
+const ARANAN = new Set();  // konuyla aranıp seçilen kodlar
 let acilacak = '';
 /** Konuyla (ör. “ikinci el torna”) gelen ziyaretçi için: bu kodun bölümü açık çizilir ve ekrana getirilir. */
-export const kullanilmisAc = gtip => { acilacak = gtip; };
+export const kullanilmisAc = gtip => { acilacak = gtip; ARANAN.add(gtip); };
+export const kullanilmisArandi = gtip => ARANAN.has(gtip);
 
 const DURUM = { basvur: 'uygun', olmaz: 'olmaz', eksik: 'eksik', donem: 'dikkat', uygunluk: 'dikkat', 'liste-disi': 'dikkat' };
 const ETIKET = { tamam: 'Uygun', olmaz: 'Uygun değil', bekler: 'Bekliyor', bilgi: 'Şart' };
@@ -79,9 +81,14 @@ function doldur(kap, veri, gtip, tarih) {
   form.append(...Object.values(alanlar)); kap.append(form, cikti); ciz();
 }
 
-/** Satırın altına eklenecek katlanır bölüm. İçerik ilk açılışta çizilir. acik: konuyla arandıysa açık gelsin. */
+/**
+ * Satırın altına eklenecek katlanır bölüm. İçerik ilk açılışta çizilir. acik: konuyla arandıysa açık gelsin.
+ * Liste dışı kodda yalnız konuyla arayana çıkar; öbür ziyaretçiye satırdaki tek cümle yeter ve null döner.
+ */
 export function kullanilmisPanel(veri, gtip, tarih, { acik = false } = {}) {
-  const x = kullanilmisBul(veri, gtip), d = el('details', '', 'kul-panel');
+  const x = kullanilmisBul(veri, gtip);
+  if (!x && !acik && !ARANAN.has(gtip)) return null;
+  const d = el('details', '', 'kul-panel');
   d.append(el('summary', x ? 'Kullanılmışsa izni ve asgari kıymeti hesapla' : 'Kullanılmışsa nasıl başvurulur?'));
   const ac = () => { if (d.open && !d.dataset.dolu) { d.dataset.dolu = '1'; const k = el('div', '', 'kul-ic'); doldur(k, veri, gtip, tarih); d.append(k); } const g = CEVAP.get(gtip); if (g) g.acik = d.open; };
   d.addEventListener('toggle', ac);

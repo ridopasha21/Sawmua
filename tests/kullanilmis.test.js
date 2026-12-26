@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { kullanilmisBul, kullanilmisSatiri } from '../modules/kullanilmis.js';
+import { KULLANILMAZ_FASILLAR, kullanilmisBul, kullanilmisSatiri } from '../modules/kullanilmis.js';
 import { digerSatirlar } from '../modules/vergi-onlem.js';
 import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
 
@@ -30,6 +30,18 @@ test('satır: listede 0970, listede değilse 0962; önlem listesinde yer alır',
   assert.equal(yok.durum, 'bilgi'); // listede değil ama izin yine gerekir
   assert.match(yok.metin, /0962/);
   assert.equal(digerSatirlar('843352000012', '2026-12-19', { kullanilmis: veri }).find(x => x.id === 'kullanilmis').durum, 'var');
+});
+
+test('gösterim: kullanılmışı olmayan fasıllarda satır gizli; listedeki kod, kuşkulu fasıl ve yüklenemeyen liste gizlenmez', () => {
+  for (const s of veri.satirlar) assert.ok(!KULLANILMAZ_FASILLAR.includes(s[0].slice(0, 2)), s[0]); // yeni yılın listesi bu fasıllara kod koyarsa burada görülür
+  for (const g of cetvel) assert.equal(Boolean(kullanilmisSatiri(veri, g).gizli), KULLANILMAZ_FASILLAR.includes(g.slice(0, 2)) && !kullanilmisBul(veri, g), g);
+  assert.equal(kullanilmisSatiri(veri, '040610300000').gizli, true);
+  // Kullanılmış giysi, kuş tüyü, kızartma yağı, atık yağ: izin cümlesi durur
+  for (const g of ['630900000000', '050510100000', '151800959000', '271099000000']) { const s = kullanilmisSatiri(veri, g); assert.ok(!s.gizli, g); assert.match(s.metin, /izne tabidir: beyannamede “0962/); }
+  assert.ok(!kullanilmisSatiri(null, '040610300000').gizli);
+  const satir = (g, t) => digerSatirlar(g, t, { kullanilmis: veri }).find(x => x.id === 'kullanilmis');
+  assert.equal(satir('040610300000', '2027-01-05').gizli, true);
+  assert.ok(!satir('630900000000', '2027-01-05').gizli); assert.equal(satir('630900000000', '2027-01-05').donemDisi, 'kontrol');
 });
 
 test('11507 ile bölünen kod: yeni kodda eski liste satırı notla gösterilir', () => {
