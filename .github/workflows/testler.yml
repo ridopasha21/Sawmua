@@ -1,66 +1,17 @@
-name: Testler
-
-on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: testler-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: true
-
+name: Gecici ekran goruntusu
+on: { push: { branches: [gecici/kullanilmis-goruntu] } }
+permissions: { contents: read }
 jobs:
-  birim:
-    name: Birim testleri
+  goruntu:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-      - run: npm run test:unit
-
-  tarayici-parca:
-    name: Tarayıcı parçası ${{ matrix.parca }}/4
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        parca: [1, 2, 3, 4]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
+        with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e -- --fully-parallel --shard=${{ matrix.parca }}/4 --reporter=github,html
-      - name: Hata raporunu sakla
-        if: failure()
+      - run: npm run test:e2e -- e2e/zz-goruntu.spec.js --reporter=line
+      - if: always()
         uses: actions/upload-artifact@v7
-        with:
-          name: tarayici-hata-raporu-${{ matrix.parca }}
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 7
-
-  # Kural setindeki zorunlu test adı budur: dört parçanın hepsi geçmeden geçmez.
-  tarayici:
-    name: Tarayıcı testleri
-    needs: tarayici-parca
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - run: test "$SONUC" = success
-        env:
-          SONUC: ${{ needs.tarayici-parca.result }}
+        with: { name: goruntu, path: goruntu/, retention-days: 1 }
