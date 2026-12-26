@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as A from '../modules/akademi.js';
 import { degisenler, denetle, gorselSorunlari, icerikOku, maddeleriOku, oku, parmaklar } from '../scripts/akademi-denetle.mjs';
+import { dizinMetni } from '../scripts/akademi-dizin.mjs';
 
 const icerik = icerikOku(), metin = maddeleriOku(), G = '2026-12-22';
 const S = (id, x = {}) => ({ id, ders: '657', konu: 'odev', tur: 'kural', zorluk: 1, dogru: 0, yanlis: ['', 'a', 'b', 'c', 'd'], ...x });
@@ -56,10 +57,37 @@ test('Akademi: müşavirlik sınavları Yönetmelikteki oran, puan ve konularla 
   for (const i of [y, m]) { assert.ok(icerik.cikmis.kayitlar.some(k => k.ilan === i.id)); for (const k of i.kaynaklar) assert.match(new URL(k.url).hostname, /\.(gov|edu)\.tr$/); }
 });
 
-test('Akademi: her hazır ders ilandaki bir konuya bağlı ve internetsiz listede var', () => {
+test('Akademi: her hazır ders ilandaki bir konuya bağlı ve dizinde var', () => {
   const bagli = new Set(icerik.kadrolar.ilanlar.flatMap(i => [...i.ortakKonular, ...i.kadrolar.flatMap(k => k.konular)]).map(k => k.ders).filter(Boolean));
   assert.deepEqual([...bagli].sort(), [...A.DERSLER].sort());
-  const sw = readFileSync(new URL('../akademi/sw.js', import.meta.url), 'utf8'); assert.deepEqual(JSON.parse(/DERS = (\[[^\]]+\])/.exec(sw)[1].replaceAll("'", '"')), [...A.DERSLER]);
+  // İnternetsiz okuma da bu dizindeki dersleri indirir (akademi/sw.js).
+  assert.deepEqual(oku('akademi/dizin.json').dersler.map(r => r.id), [...A.DERSLER]);
+});
+
+test('Akademi: ders dizini günceldir', () => {
+  assert.ok(readFileSync(new URL('../data/akademi/dizin.json', import.meta.url), 'utf8') === dizinMetni(), 'Ders ya da soru dosyası değişmiş: node scripts/akademi-dizin.mjs çalıştırılmalı');
+});
+
+test('Akademi: dizinden yapılan sayım ve seçim, bütün dersler inmiş gibi sonuç verir', () => {
+  const D = A.dizinAc(oku('akademi/dizin.json')), askida = { maddeler: [{ belge: '1.5.657', madde: '125' }], kayitlar: [icerik.sorular[0].id] }, kimlik = l => l.map(x => x.id);
+  const kartlar = icerik.dersler.flatMap(r => r.konular.flatMap(k => k.kartlar.map(c => ({ ...c, belge: k.belge ?? r.belge, konu: r.id + '-' + k.id }))));
+  assert.deepEqual(kimlik(A.yayinda(D.sorular, askida)), kimlik(A.yayinda(icerik.sorular, askida))); assert.deepEqual(kimlik(A.yayinda(D.kartlar, askida)), kimlik(A.yayinda(kartlar, askida)));
+  const x = { adet: 40, bugun: G, tohum: 7 }, y = { adet: 80, dakika: 120, simdi: 0, tohum: 7 };
+  assert.deepEqual(kimlik(A.calismaSec(D.sorular, A.bosDurum(), x)), kimlik(A.calismaSec(icerik.sorular, A.bosDurum(), x)));
+  assert.deepEqual(A.denemeKur(D.sorular, y), A.denemeKur(icerik.sorular, y));
+});
+
+test('Akademi: inen ders, dizindeki kayıtları tam metinle doldurur; öbür dersler künye olarak kalır', () => {
+  const D = A.dizinAc(oku('akademi/dizin.json')), liste = A.yayinda(D.sorular, null);
+  assert.equal(liste[0].kok, undefined);
+  for (const id of A.DERSLER.slice(0, -1)) A.dersEkle(D, oku(`akademi/dersler/${id}.json`), oku(`akademi/sorular/${id}.json`));
+  const son = A.DERSLER.at(-1), dolu = l => l.filter(x => x.ders !== son);
+  assert.deepEqual(dolu(liste), dolu(icerik.sorular));
+  for (const r of icerik.dersler) for (const k of r.konular) {
+    const x = D.konu.get(r.id + '-' + k.id); if (r.id === son) { assert.equal(x.amac, undefined); continue; }
+    const { ders, anahtar, ...metin } = x; assert.deepEqual(metin, k); assert.equal(ders.id, r.id);
+    for (const c of k.kartlar) assert.deepEqual(D.kart.get(c.id), { ...c, belge: k.belge ?? r.belge, konu: anahtar });
+  }
 });
 
 test('Akademi: maddesi değişen kayıt yayından çekilir', () => {

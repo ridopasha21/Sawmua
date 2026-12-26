@@ -103,13 +103,14 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - [x] İhracat ve Özel Gümrük Rejimleri’nin yeni içeriği 26.12.2026’da proje sahibinin onayıyla yayımlandı (#309).
 - [ ] Akademi: eksik dersler ve ders başına 1000 soru hedefi; sayıyı tutturmak için gereksiz soru eklenmez. 2018 ve 2020 sınavlarının soruları kopyalanmaz.
 - [ ] Ana sayfaya, taşıtların (çekici, gemi, uçak, tren) ışık taneciklerinden birbirine dönüştüğü, sonunda normal siteye dönen bir açılış animasyonu; arkadaki ay ve taşıtlar gerçekçi, geçişler yumuşak olsun; dokununca siteye dönüşsün; siteye ilk girişte oynasın; bölüm geçişlerinde dünya, araştırma bölümlerinde röntgen olsun; ana sayfadan kapatılıp açılabilsin (26.12.2026). Taslak hazır, yayın onayı bekliyor.
-- [ ] Sitenin herkese açılması (26.12.2026): ilk adım ana sayfa ve ortak metinler; taslak hazır, yayın onayı bekliyor. Mükellef ve firma için eksik konular ile rehberlerin yalnız memura yazılmış yerleri proje sahibinin seçimine göre sonra ele alınır.
+- [x] Petrol arama ve üretiminde muafiyet (PETR1, PETR2; 26.12.2026): Yalnız ilgili GTİP’lerde görünsün, sade olsun; diğer GTİP’lerde kalabalık oluşmasın. 26.12.2026’da Maviş’in kontrolü ve proje sahibinin onayıyla yayımlandı (#339).
 - [ ] Ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) ve diğer belge ve kısıtlar: eksik kalan var mı bakılacak.
 - [x] Kullanılmış makine ithalatı (26.12.2026): Bu konuda bilgi arayan biri işini bizde kolayca halledebilsin; ayrı sayfa olmasın, Araştırma ve GTİP Sörfü’nün içine yerleşsin. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#320).
 - [x] TEV tablosu (26.12.2026): Girdinin menşei, varış ülkesi ve belgeye göre TEV’in doğup doğmadığı sitede görünsün. Menşe’nin içinde “TEV Doğar mı?” sekmesi oldu; kaynak denetimi temiz çıkınca proje sahibinin onayıyla 26.12.2026’da yayımlandı (#330).
 - [x] Kullanılmış eşya satırı yalnız ilgili GTİP’lerde görünsün, öbürlerinde kalabalık oluşmasın. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#336).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
 - [ ] Eğitim içeriğini onaylayacak kişi, ikinci bakımcı ve siteyi sınayacak memurlar belli değil.
+- [ ] Sitenin herkese açılması (26.12.2026): ilk adım ana sayfa ve ortak metinler; taslak hazır, yayın onayı bekliyor. Mükellef ve firma için eksik konular ile rehberlerin yalnız memura yazılmış yerleri proje sahibinin seçimine göre sonra ele alınır.
 
 ## Hukuki Güvence ve Yargı Denetimi (25.12.2026)
 

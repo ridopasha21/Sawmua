@@ -16,7 +16,9 @@ for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dok
   await expect(sahne.locator('canvas')).toBeVisible();
   // Boş tuval birkaç KB'lık düz bir resim olurdu; çizilmiş sahne çok daha büyüktür.
   await expect.poll(async () => (await sahne.locator('canvas').screenshot()).length, { timeout: 10000 }).toBeGreaterThan(40000);
-  await sahne.locator('canvas').click({ position: { x: 190, y: 200 } });
+  // Yavaş makinede sahne dokunulmadan da sayfaya dönebilir; dokunulamıyorsa tek geçerli neden budur.
+  const dokunuldu = await sahne.locator('canvas').click({ position: { x: 190, y: 200 }, timeout: 5000 }).then(() => true, () => false);
+  if (!dokunuldu) expect(await page.locator('.yolculuk:not(.donuyor,.bitti)').count()).toBe(0);
   await expect(sahne).toHaveCount(0, { timeout: 20000 });
   await expect(page.locator('html')).not.toHaveClass(/acilis/);
   await expect(page.getByRole('heading', { name: 'Gümrük Asistanı' })).toBeVisible();
@@ -80,7 +82,7 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   await expect(page).toHaveURL(/\/akademi\/$/);
   await expect(page.locator('.gecis')).toHaveCount(0);
   const dunya = await oku();
-  expect(dunya.sure).toBeGreaterThan(3000); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(300); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
+  expect(dunya.sure).toBeGreaterThan(8500); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(300); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
   await page.waitForLoadState('networkidle');
   await olc();
   await page.evaluate(() => document.querySelector('a[href="../kart/"]').click());
@@ -90,6 +92,20 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   if (!tekSayfa) expect(yarilar).toEqual(['gecis-dunya,gecis-uzay,gecis-uzay', 'gecis-ac,gecis-ac']);
   expect(kart.sure).toBeGreaterThan(4000); expect(kart.altin).toBeGreaterThan(1500); expect(kart.mavi).toBeGreaterThan(3000); expect(kart.cikis).toBe(tekSayfa ? 1 : undefined);
   expect(hata).toEqual([]);
+});
+
+test('Bir ziyarette tam sahne ilk geçişte, kısası sonrakilerde oynar', async ({ page }) => {
+  test.setTimeout(90_000);
+  await sahneAcik(page);
+  const gec = async bolum => {
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(b => { const bak = t => { if (document.querySelector('.gecis canvas')) { const bas = Number(sessionStorage.bas ||= t); sessionStorage.gecen = t - bas; } requestAnimationFrame(bak); }; delete sessionStorage.bas; requestAnimationFrame(bak); document.querySelector(`a[href="../${b}/"]`).click(); }, bolum);
+    await expect(page).toHaveURL(new RegExp(`/${bolum}/$`));
+    return page.evaluate(() => Number(sessionStorage.gecen));
+  };
+  await page.goto('/mevzuat/');
+  const ilk = await gec('akademi'), sonraki = await gec('mevzuat');
+  expect(ilk).toBeGreaterThan(8500); expect(sonraki).toBeGreaterThan(3500); expect(sonraki).toBeLessThan(ilk - 2500);
 });
 
 test('Animasyonlar kapatılınca açılış ve geçiş oynamaz, tercih kalır; açılınca sahne oynar', async ({ page }) => {

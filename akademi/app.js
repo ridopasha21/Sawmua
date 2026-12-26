@@ -3,26 +3,44 @@ import * as A from '../modules/akademi.js';
 import { bag, cozum, cubuk, disBag, dugme, el, etiketCipi, getir, gorselCiz, kaynakBaglari, kutu, liste, maddeKutusu, siklar, soruBasi, tablo, tarihTr } from './bilesen.js';
 
 const ekran = document.getElementById('ekran'), uyari = document.getElementById('kayit-uyari');
-const bugun = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+// Biçimlendirici bir kez kurulur: her kart için yeniden kurmak ana ekranı yarım saniye bekletiyordu.
+const gunBicimi = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }), bugun = () => gunBicimi.format(new Date());
 const tohum = () => Date.now() % 2147483647;
 let D, d = A.durumOku(), kapat = null, kayitVar = true;
 const kaydet = () => { const s = A.seri(d, bugun()); if (s > (d.enSeri ?? 0)) d.enSeri = s; kayitVar = A.durumYaz(d); uyari.hidden = kayitVar; };
 
+// Açılışta yalnız dizin iner (ders ve konu adları, soru ve kart künyeleri). Dersin metni, onu gösteren ekran açılınca hazirla() ile gelir.
+const inen = new Map();
+let gezinti = 0, ilk = true;
+class YuklenemediHatasi extends Error {}
+class VazgecildiHatasi extends Error {}
 async function yukle() {
-  const [kadrolar, cikmis, sozlu, askida, ...x] = await Promise.all([...['kadrolar', 'cikmis', 'sozlu', 'askida'].map(a => getir(`akademi/${a}.json`)), ...A.DERSLER.flatMap(i => [getir(`akademi/dersler/${i}.json`), getir(`akademi/sorular/${i}.json`)])]);
-  const dersler = x.filter((_, i) => !(i % 2)), hepsi = x.filter((_, i) => i % 2).flatMap(A.sorulariAc), sorular = A.yayinda(hepsi, askida);
-  const konular = dersler.flatMap(r => r.konular.map(k => ({ ...k, ders: r, anahtar: r.id + '-' + k.id })));
-  const kartlar = A.yayinda(konular.flatMap(k => k.kartlar.map(c => ({ ...c, belge: (k.belge ?? k.ders.belge), konu: k.anahtar }))), askida);
-  D = { kadrolar, cikmis, sozlu: A.yayinda(sozlu, askida), askida, dersler, konular, kartlar, sorular, soru: new Map(hepsi.map(s => [s.id, s])), konu: new Map(konular.map(k => [k.anahtar, k])) };
+  const [dizin, kadrolar, cikmis, sozlu, askida] = await Promise.all(['dizin', 'kadrolar', 'cikmis', 'sozlu', 'askida'].map(a => getir(`akademi/${a}.json`, { cache: 'no-cache' })));
+  const x = A.dizinAc(dizin); inen.clear();
+  D = { ...x, kadrolar, cikmis, sozlu: A.yayinda(sozlu, askida), askida, kartlar: A.yayinda(x.kartlar, askida), sorular: A.yayinda(x.sorular, askida) };
 }
+function dersAl(id) {
+  const v = D;
+  if (!inen.has(id)) inen.set(id, Promise.all(['dersler', 'sorular'].map(tur => getir(`akademi/${tur}/${id}.json`, { cache: 'no-cache' }))).then(([ders, dosya]) => { A.dersEkle(v, ders, dosya); v.sorular = v.sorular.filter(s => s.ders !== id || s.kok); }, () => { if (v === D) inen.delete(id); throw new YuklenemediHatasi(id); }));
+  return inen.get(id);
+}
+/** Ekranın göstereceği dersleri indirir. Beklerken başka ekrana geçildiyse eski ekran çizilmez. */
+async function hazirla(dersler) {
+  const n = gezinti, bekle = ilk ? 0 : setTimeout(() => { if (n === gezinti) ekran.replaceChildren(kutu('header', 'hero', el('h1', 'Yükleniyor…'))); }, 400);
+  try { await Promise.all([...new Set(dersler)].map(dersAl)); } finally { clearTimeout(bekle); }
+  if (n !== gezinti) throw new VazgecildiHatasi();
+}
+/** Konuyu metniyle verir. İnternetsiz kopya dizinden eskiyse yeni konunun metni bulunmaz; o zaman yüklenemedi sayılır. */
+async function konuAl(k) { await hazirla([k.ders.id]); if (!k.amac) throw new YuklenemediHatasi(k.anahtar); }
+const soruDersleri = kimlikler => kimlikler.map(i => D.soru.get(i)?.ders).filter(Boolean);
 /** Hedef sınavın ekranda görünen adları; görevde yükselme varsayılandır. */
 const bolumAdi = ilan => ({ ortak: 'Ortak konular', ozel: 'Göreve özel konular', ...ilan.adlar });
 const sorulabilir = () => { const g = new Set(d.gizli); return D.sorular.filter(s => !g.has(s.id)); };
 const konuSorulari = k => sorulabilir().filter(s => A.konuAnahtari(s) === k);
 const konuAdi = k => { const x = D.konu.get(k); return x ? x.ders.kisa + ' · ' + x.ad : k; };
 const dersAdi = i => D.dersler.find(x => x.id === i)?.ad ?? i;
-const vadeliKart = () => D.kartlar.filter(k => d.kart[k.id]?.g <= bugun());
-const vadeliSoru = () => sorulabilir().filter(s => d.soru[s.id]?.g <= bugun());
+const vadeliKart = () => { const g = bugun(); return D.kartlar.filter(k => d.kart[k.id]?.g <= g); };
+const vadeliSoru = () => { const g = bugun(); return sorulabilir().filter(s => d.soru[s.id]?.g <= g); };
 const ilanSec = () => { const [i, k] = d.kadro.split('/'), ilan = D.kadrolar.ilanlar.find(x => x.id === i); return ilan ? { ilan, kadro: ilan.kadrolar.find(x => x.id === k) } : { ilan: D.kadrolar.ilanlar[0], kadro: null }; };
 /** Seçilen kadronun hazır dersleri ve payları: ortak konular ilandaki ortak oranı, göreve özel dersler kalanı (varsa ağırlığına göre) bölüşür. */
 function sinavDersleri() {
@@ -100,8 +118,9 @@ function duzey(k, s) {
   if (s === 'analiz') return k.analiz.map(x => kutu('div', 'ak-analiz', el('h4', 'Madde ' + x.m), el('p', x.p), maddeKutusu((k.belge ?? k.ders.belge), x.m)));
   return k.uzman.map(tablo);
 }
-function dersAc(r, i) {
+async function dersAc(r, i) {
   const k = D.konu.get(r + '-' + i); if (!k) return dersler();
+  await konuAl(k);
   const s = konuSorulari(k.anahtar), ask = D.askida.maddeler.filter(x => x.belge === (k.belge ?? k.ders.belge) && (k.maddeler.includes(x.madde) || k.anlatim?.some(y => y.m.includes(x.madde)))), ornek = [...s].sort((a, b) => a.zorluk - b.zorluk).slice(0, 2);
   const bol = (n, ad, ...x) => { const e = kutu('section', 'panel ak-ders-bolum', el('h2', n + '. ' + ad), ...x); e.id = 'b' + n; return e; };
   const icerik = el('div'), sekme = kutu('div', 'ak-duzeyler'); sekme.setAttribute('role', 'group'); sekme.setAttribute('aria-label', 'Anlatım düzeyi');
@@ -120,9 +139,21 @@ function dersAc(r, i) {
     kutu('div', 'ak-dugmeler ak-son', okundu, sonraki ? bag('Sonraki konu: ' + sonraki.ad, `#/ders/${sonraki.ders.id}/${sonraki.id}`, 'action') : null));
   sec(k[seviye] ? seviye : 'temel'); return h;
 }
-const ozetler = () => sayfa('Konu Özetleri', 'Sınavdan önce hızlı tekrar: özet, sayılar ve tuzaklar.', ...D.dersler.map(r => kutu('section', 'panel', el('h2', r.kisa), ...r.konular.map(k => kutu('details', 'ak-ozet', el('summary', k.ad), liste(k.sinav), el('h3', 'Sayılar ve makamlar'), kutu('dl', 'ak-ezber', ...k.kartlar.filter(c => c.deste !== 'kavram').map(c => kutu('div', '', el('dt', c.on), el('dd', c.arka)))), el('h3', 'Tuzaklar'), liste(k.tuzak), bag('Konunun tamamı', `#/ders/${r.id}/${k.id}`))))));
-function gorseller(a) {
-  const ac = D.konu.get(a) ?? D.konular[0], sec = secim('Şema', D.konular.map(k => [k.anahtar, k.ders.kisa + ' · ' + k.gorsel.ad]), ac.anahtar, v => { location.hash = '#/gorsel/' + v; });
+function ozet(r, i) {
+  const k = D.konu.get(r.id + '-' + i), ic = el('div'), e = kutu('details', 'ak-ozet', el('summary', k.ad), ic); let acildi = false;
+  e.addEventListener('toggle', async () => {
+    if (!e.open || acildi) return; acildi = true; ic.replaceChildren(el('p', 'Yükleniyor…', 'muted'));
+    try {
+      await dersAl(r.id); if (!k.amac) throw new YuklenemediHatasi(k.anahtar);
+      ic.replaceChildren(liste(k.sinav), el('h3', 'Sayılar ve makamlar'), kutu('dl', 'ak-ezber', ...k.kartlar.filter(c => c.deste !== 'kavram').map(c => kutu('div', '', el('dt', c.on), el('dd', c.arka)))), el('h3', 'Tuzaklar'), liste(k.tuzak), bag('Konunun tamamı', `#/ders/${r.id}/${k.id}`));
+    } catch (h) { acildi = false; ic.replaceChildren(el('p', 'Özet şu an açılamadı. Bağlantını kontrol et, kapatıp yeniden aç.', 'warning')); if (!(h instanceof YuklenemediHatasi)) throw h; }
+  });
+  return e;
+}
+const ozetler = () => sayfa('Konu Özetleri', 'Sınavdan önce hızlı tekrar: özet, sayılar ve tuzaklar.', ...D.dersler.map(r => kutu('section', 'panel', el('h2', r.kisa), ...r.konular.map(k => ozet(r, k.id)))));
+async function gorseller(a) {
+  const ac = D.konu.get(a) ?? D.konular[0]; await konuAl(ac);
+  const sec = secim('Şema', D.konular.map(k => [k.anahtar, k.ders.kisa + ' · ' + k.gorsel.ad]), ac.anahtar, v => { location.hash = '#/gorsel/' + v; });
   return sayfa('Görsel Öğren', 'Şemaya dokun: katlar açılır, akış adım adım ilerler, karar ağacı seni sonuca götürür.', sec, kutu('section', 'panel', gorselCiz(ac.gorsel)),
     kutu('section', 'panel', el('h2', 'Karıştırılan kavramlar'), ...ac.uzman.map(tablo)), kutu('p', '', bag('Bu konunun dersi: ' + konuAdi(ac.anahtar), `#/ders/${ac.ders.id}/${ac.id}`)));
 }
@@ -140,7 +171,8 @@ function bildir(s) {
   };
 }
 /** Sırayla soru sorar. Cevap verilince çözüm açılır. `bitti(sonuc)` son ekranı kurar. */
-function oturum(baslik, sorular, { bitti = null, geri = '#/soru' } = {}) {
+async function oturum(baslik, sorular, { bitti = null, geri = '#/soru' } = {}) {
+  await hazirla(sorular.map(s => s.ders)); sorular = sorular.filter(s => s.kok);
   if (!sorular.length) return sayfa(baslik, '', bos('Burada sorulacak soru yok.', bag('Soru Bankası', '#/soru', 'action')));
   const kap = el('section', '', 'panel ak-soru'), h = sayfa(baslik, sorular.length + ' soru', kap); let i = 0, dogru = 0;
   const son = () => {
@@ -177,8 +209,9 @@ function soruBankasi(mod, a) {
 
 // ---- Çıkmış sorular
 const ERISIM = { acik: 'Herkese açık', giris: 'Giriş gerektirir', belirsiz: 'Erişimi doğrulanmadı' };
-function cikmisEkrani() {
+async function cikmisEkrani() {
   const { ilan } = ilanSec(), kendi = x => ilan.tur ? x.ilan === ilan.id : x.sinav !== 'baska', asil = D.cikmis.kayitlar.filter(kendi), baska = D.cikmis.kayitlar.filter(x => !kendi(x)), yillar = [...new Set(asil.map(x => x.yil))].sort((a, b) => b - a), resmi = D.sorular.filter(s => s.etiket === 'resmi');
+  await hazirla(resmi.map(s => s.ders));
   const arsiv = kayitlar => kutu('ul', 'ak-arsiv', ...kayitlar.map(x => kutu('li', '', disBag(x.ad, x.kaynak), el('small', [x.kurum, x.kadro, ERISIM[x.erisim], 'son kontrol ' + tarihTr(x.kontrol)].filter(Boolean).join(' · ')), x.not ? el('p', x.not) : null)));
   return sayfa('Çıkmış Sorular', D.cikmis.aciklama, el('p', D.cikmis.telif, 'ak-not'),
     resmi.length ? kutu('section', 'panel', el('h2', 'Çözümlü resmî sorular'), ...resmi.map(s => kutu('details', 'ak-ornek', el('summary', `${s.sinav.yil} · ${s.sinav.kadro} · ${s.sinav.no}. soru`), ...soruBasi(s), siklar(s, { sonuc: true }), cozum(s)))) : null,
@@ -194,9 +227,13 @@ function denemeBitir(sureDoldu = false) {
   d.denemeler = [...d.denemeler.slice(-49).map((x, i, l) => i < l.length - 9 ? { ...x, satir: undefined } : x), { ...r, t: g, dakika: a.dakika, kadro: kadro?.ad ?? '', sureDoldu }];
   d.acik = null; kaydet(); const hedef = '#/deneme/' + (d.denemeler.length - 1); if (location.hash === hedef) yonlen(); else location.replace(hedef);
 }
-function denemeEkrani(x) {
-  if (d.acik) { if (!A.kalanSure(d.acik, Date.now())) return denemeBitir(true); return denemeCoz(); }
-  if (x !== undefined && d.denemeler[+x]) return raporEkrani(d.denemeler[+x]);
+async function denemeEkrani(x) {
+  if (d.acik) {
+    const a = d.acik; await hazirla(soruDersleri(a.sorular));
+    if (a.hazirlaniyor) { delete a.hazirlaniyor; a.sorular = a.sorular.filter(i => D.soru.get(i).kok); a.basla = Date.now(); a.bitis = a.basla + a.dakika * 60000; kaydet(); } // Süre, sorular inince başlar.
+    return A.kalanSure(a, Date.now()) ? denemeCoz() : denemeBitir(true);
+  }
+  const r = x !== undefined && d.denemeler[+x]; if (r) { await hazirla(soruDersleri((r.satir ?? []).map(s => s.id))); return raporEkrani(r); }
   const { ilan, kadro } = ilanSec();
   // 2025 görevde yükselme ilanı: müşavirlik ve serbest çalışma denemeleri bu kurala tabi değil.
   const bolum = ilan.id === '2025' && kadro ? { ortakDersler: ilan.ortakKonular.map(k => k.ders).filter(Boolean), ortakYuzde: ilan.ortak } : null;
@@ -206,7 +243,7 @@ function denemeEkrani(x) {
     const kismi = toplam < adet, dk_ = dk(toplam);
     if (!toplam) return null;
     const tus = dugme(`${toplam} soru, ${dk_} dakika${kismi ? ' · Kısmi' : ''}`, () => {
-      d.acik = A.denemeKur(havuz, { pay, bolum, adet, dakika: dk_, simdi: Date.now(), tohum: tohum() }); kaydet(); yonlen();
+      d.acik = { ...A.denemeKur(havuz, { pay, bolum, adet, dakika: dk_, simdi: Date.now(), tohum: tohum() }), hazirlaniyor: true }; kaydet(); yonlen();
     }, adet === ilan.soru && !kismi ? 'primary' : '');
     if (!dagilim) return tus;
     const [o, z] = dagilim;
@@ -253,9 +290,10 @@ const raporCozumu = (s, x) => cozum(s, { secili: x.secilen, kayit: d.soru[s.id],
 
 // ---- Yanlış defteri
 const yf = { konu: '', gun: '' };
-function yanlisEkrani(mod) {
+async function yanlisEkrani(mod) {
   const ara = () => A.yanlislar(sorulabilir(), d, { konu: yf.konu, gun: yf.gun && A.gunEkle(bugun(), -yf.gun) });
   if (mod === 'coz') return oturum('Yanlışlarım', ara().slice(0, 20), { geri: '#/yanlis' });
+  await hazirla(A.yanlislar(sorulabilir(), d).map(s => s.ders));
   const kap = el('div'), ciz = () => {
     const l = ara(), hepsi = A.yanlislar(sorulabilir(), d, { ogrenilen: true }), ogr = hepsi.length - A.yanlislar(sorulabilir(), d).length;
     kap.replaceChildren(...l.length ? [kutu('div', 'ak-dugmeler', bag('Yalnızca yanlışlarımı çöz', '#/yanlis/coz', 'action')), kutu('ul', 'ak-defter', ...l.map(s => { const x = d.soru[s.id], e = kutu('details', '', kutu('summary', '', el('strong', s.kok), el('small', `${tarihTr(x.h.t)} · ${konuAdi(A.konuAnahtari(s))} · ${A.YANLIS_DURUM[x.u ?? 0]} · olası sebep: ${A.SEBEP[x.h.z]}`)), siklar(s, { secili: x.h.s, sonuc: true }), cozum(s, { secili: x.h.s, kayit: x })); return kutu('li', '', e); }))] : [el('p', hepsi.length ? 'Bu süzgeçte bekleyen yanlış yok.' : 'Henüz yanlışın yok. Soru çözdükçe defter kendiliğinden dolar.')], ...ogr ? [el('p', ogr + ' yanlışı üst üste iki kez doğru yaparak öğrendin.', 'muted')] : []);
@@ -266,14 +304,15 @@ function yanlisEkrani(mod) {
 // ---- Hafıza kartları
 function kartEkrani(deste) {
   if (!deste) {
-    const satir = (ad, k, l) => { const v = l.filter(c => d.kart[c.id]?.g <= bugun()).length, y = l.filter(c => !d.kart[c.id]).length, a = bag('', '#/kart/' + k, 'panel ak-bolum'); a.append(el('strong', ad), el('small', l.length + ' kart' + (v ? ` · ${v} tekrar` : '') + (y && y < l.length ? ` · ${y} yeni` : ''))); return a; };
+    const g = bugun(), satir = (ad, k, l) => { const v = l.filter(c => d.kart[c.id]?.g <= g).length, y = l.filter(c => !d.kart[c.id]).length, a = bag('', '#/kart/' + k, 'panel ak-bolum'); a.append(el('strong', ad), el('small', l.length + ' kart' + (v ? ` · ${v} tekrar` : '') + (y && y < l.length ? ` · ${y} yeni` : ''))); return a; };
     return sayfa('Hafıza Kartları', 'Önce cevabı kendin söyle, sonra çevir. Kart; aynı gün, sonra 1, 3, 7, 14 ve 30 gün arayla döner. Zorlandığın kart daha erken gelir.',
       kutu('nav', 'ak-bolumler', satir('Bugünün tekrarı', 'tekrar', D.kartlar), ...Object.entries(A.DESTELER).map(([k, ad]) => satir(ad, k, D.kartlar.filter(c => c.deste === k))), ...D.dersler.map(r => satir(r.kisa + ' kartları', 'ders-' + r.id, D.kartlar.filter(c => c.konu.startsWith(r.id + '-'))))));
   }
   const l = deste.startsWith('ders-') ? D.kartlar.filter(c => c.konu.startsWith(deste.slice(5) + '-')) : deste === 'tekrar' ? D.kartlar : D.kartlar.filter(c => c.deste === deste);
   return kartOturumu('Hafıza Kartları', A.kartSirasi(l, d, bugun(), { yeni: deste === 'tekrar' ? 10 : 20 }));
 }
-function kartOturumu(baslik, sira, bitti = null) {
+async function kartOturumu(baslik, sira, bitti = null) {
+  await hazirla(sira.map(c => D.konu.get(c.konu).ders.id)); sira = sira.filter(c => c.on);
   const kap = el('section', '', 'panel ak-kart-alan'), h = sayfa(baslik, '', kap), ilk = sira.length; sira = [...sira]; let n = 0;
   const ciz = () => {
     const c = sira[0];
@@ -289,19 +328,20 @@ function kartOturumu(baslik, sira, bitti = null) {
 }
 
 // ---- Akıllı Eksik Tamamlama Sistemi
-function eksikEkrani(a) {
+async function eksikEkrani(a) {
   const k = D.konu.get(a);
   if (!k) {
     const l = A.eksikKonular(d).filter(x => D.konu.has(x));
     return sayfa('Akıllı Eksik Tamamlama Sistemi', 'Aynı konuda tekrar tekrar yanlış yapınca konu burada açılır; toparlayınca kapanır.', l.length ? kutu('section', 'panel', liste(l.map(x => kutu('span', '', bag(konuAdi(x), '#/eksik/' + x), ` · son cevaplarda başarı ${yuzde(A.basari(d.konu[x]))}`)))) : bos('Şu an eksik görünen konu yok.', bag('Karma tekrar yap', '#/soru/karma', 'action')));
   }
+  await konuAl(k);
   const adim = Math.min(d.eksik[a] ?? 0, A.EKSIK_ADIM.length - 1), ad = A.EKSIK_ADIM[adim], s = A.eksikSorulari(konuSorulari(a)), AD = { ozet: 'Özet', sema: 'Şema', kart: 'Kart', kolay: 'İki kolay soru', orta: 'Orta soru', zor: 'Zor soru', tekrar: 'Tekrar günü' };
   const ilerle = () => { d.eksik[a] = adim + 1; kaydet(); yonlen(); }, serit = () => kutu('ol', 'ak-serit', ...A.EKSIK_ADIM.map((x, i) => { const li = el('li', AD[x], i < adim ? 'gecti' : i === adim ? 'simdi' : ''); if (i === adim) li.setAttribute('aria-current', 'step'); return li; }));
   const baslik = 'Akıllı Eksik Tamamlama Sistemi', koy = h => { ekran.querySelector('.hero').append(el('p', konuAdi(a)), serit()); return h; }, devam = kap => { kap.replaceChildren(el('h2', AD[ad] + ' tamam'), kutu('div', 'ak-dugmeler', dugme('Sonraki adım', ilerle, 'primary'))); kap.querySelector('button').focus(); };
   if (ad === 'ozet') return koy(sayfa(baslik, '', kutu('section', 'panel', el('h2', k.ad), liste(k.sinav), el('h3', 'Buraya dikkat'), liste(k.tuzak), kutu('div', 'ak-dugmeler', dugme('Okudum, şemaya geç', ilerle, 'primary')))));
   if (ad === 'sema') return koy(sayfa(baslik, '', kutu('section', 'panel', gorselCiz(k.gorsel), kutu('div', 'ak-dugmeler', dugme('Kartlara geç', ilerle, 'primary')))));
-  if (ad === 'kart') return koy(kartOturumu(baslik, D.kartlar.filter(c => c.konu === a).sort((x, y) => (d.kart[x.id]?.k ?? 0) - (d.kart[y.id]?.k ?? 0)).slice(0, 5), devam));
-  if (s[ad]) return s[ad].length ? koy(oturum(baslik, s[ad], { bitti: (_, kap) => devam(kap) })) : ilerle();
+  if (ad === 'kart') return koy(await kartOturumu(baslik, D.kartlar.filter(c => c.konu === a).sort((x, y) => (d.kart[x.id]?.k ?? 0) - (d.kart[y.id]?.k ?? 0)).slice(0, 5), devam));
+  if (s[ad]) return s[ad].length ? koy(await oturum(baslik, s[ad], { bitti: (_, kap) => devam(kap) })) : ilerle();
   const g = konuSorulari(a).map(x => d.soru[x.id]?.g).filter(x => x > bugun()).sort()[0] ?? A.gunEkle(bugun(), 1);
   return koy(sayfa(baslik, '', kutu('section', 'panel', el('h2', A.eksikMi(d.konu[a]) ? 'Bir tur daha iyi olur' : 'Konu toparlandı'), el('p', `Bu konu ${tarihTr(g)} tarihinde tekrar sorulmak üzere sıraya alındı.`), kutu('div', 'ak-dugmeler', dugme('Baştan bir tur', () => { d.eksik[a] = 0; kaydet(); yonlen(); }), dugme('Tamam', () => { delete d.eksik[a]; kaydet(); location.hash = '#/'; }, 'primary')))));
 }
@@ -358,17 +398,19 @@ function kadroEkrani() {
 
 // ---- Yönlendirme
 const EKRAN = { '': anaEkran, ders: (r, k) => k ? dersAc(r, k) : dersler(r), ozet: ozetler, gorsel: gorseller, soru: soruBankasi, cikmis: cikmisEkrani, deneme: denemeEkrani, yanlis: yanlisEkrani, kart: kartEkrani, eksik: eksikEkrani, plan: planEkrani, analiz: analizEkrani, sozlu: sozluEkrani, kadro: kadroEkrani };
-let ilk = true;
-function yonlen() {
-  kapat?.(); kapat = null; if (!D) return;
-  const [ad, ...x] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent), h = (EKRAN[ad] ?? anaEkran)(...x);
+async function yonlen() {
+  const n = ++gezinti; kapat?.(); kapat = null; if (!D) return;
+  const [ad, ...x] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  let h; try { h = await (EKRAN[ad] ?? anaEkran)(...x); } catch (e) { if (e instanceof VazgecildiHatasi || n !== gezinti) return; if (!(e instanceof YuklenemediHatasi)) throw e; h = yuklenemedi(yonlen); }
+  if (n !== gezinti) return;
   document.body.dataset.ekran = ad; if (!ilk) { scrollTo(0, 0); h?.focus?.({ preventScroll: true }); } ilk = false;
 }
-async function basla() {
-  try { await yukle(); yonlen(); }
-  catch { ekran.replaceChildren(kutu('section', 'panel ak-bos', el('h1', 'Sınava Hazırlık'), el('p', 'Dersler yüklenemedi. İlerlemen duruyor; bağlantını kontrol edip yeniden dene.', 'warning'), dugme('Yeniden dene', basla, 'primary'))); }
+function yuklenemedi(yeniden) {
+  const h = el('h1', 'Sınava Hazırlık'); h.tabIndex = -1;
+  ekran.replaceChildren(kutu('section', 'panel ak-bos', h, el('p', 'Dersler yüklenemedi. İlerlemen duruyor; bağlantını kontrol edip yeniden dene.', 'warning'), dugme('Yeniden dene', yeniden, 'primary'), D ? bag('Akademi ana ekranı', '#/', 'action') : null)); return h;
 }
+async function basla() { try { await yukle(); await yonlen(); } catch (e) { yuklenemedi(basla); if (D) throw e; } }
 addEventListener('hashchange', yonlen); addEventListener('storage', e => { if (e.key === A.ANAHTAR && !d.acik) d = A.durumOku(); });
-basla();
-// Bir kez açılan dersler internet yokken de okunur. Bağlantı varken her zaman güncel dosya kullanılır.
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+await basla();
+// Dersler internet yokken de okunur: ilk ekran açıldıktan sonra kalan dersler arka planda, sırayla iner. Bağlantı varken her zaman güncel dosya kullanılır.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(k => setTimeout(() => k.active.postMessage('dersleri-indir'), 4000)).catch(() => {});

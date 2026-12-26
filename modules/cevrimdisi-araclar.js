@@ -15,7 +15,7 @@ const gecerliKimlik = id => /^[\p{L}\d._-]+$/u.test(id) && !/^\.\.?$/.test(id);
 export function aracPaketi(ad) {
   const ilk = [url(ad ? ad + '/' : '')];
   const ekle = (...dizi) => ilk.push(...dizi.map(url));
-  ekle('ay.webp', 'modules/gecis-ucak-ust.webp');
+  ekle('ay.webp');
   if (kod.includes(ad)) ekle(indeks, ...Array.from({ length: 10 }, (_, n) => 'data/tgtc/' + n + '.json'));
   if (ulkeler.includes(ad)) ekle(...DONEMLER.flatMap(d => [d.ulkeler, d.igvUlkeler]).filter(Boolean).map(p => 'data/' + p));
   if (['avci', 'gtip', 'kart', 'karsilastir-tarih', 'muayene-kontrol'].includes(ad)) ekle(btbIndeks);

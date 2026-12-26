@@ -124,7 +124,7 @@ test('resmî D.Ü. kaydı (doğrulanmış pencere) exact GTİP ve tarih ile, man
   assert.deepEqual(v.rows.map(r=>r.amount),['27.00','300.00']);
   assert.equal(v.rows[1].verificationOnly,true);
   assert.match(v.rows[1].notes,/tavanı/);
-  assert.deepEqual(calculateCustomsOnly({...i,date:'2026-07-10'}).rows.map(r=>r.amount),['10.00','0.00']); // iki pencerenin de dışı: manuel
+  assert.deepEqual(calculateCustomsOnly({...i,date:'2025-12-31'}).rows.map(r=>r.amount),['10.00','0.00']); // iki pencerenin de dışı: manuel
   assert.equal(calculateCustomsOnly({...i,gtip:'851632',manualGv:'',manualIgv:''}).rows.length,0);
   assert.equal(getCustomsRate('İGV','2203.00','2026-12-15').percent,'20');
 });
@@ -173,7 +173,7 @@ test('GV/İGV kapsamı bittiğinde sigara ve bira ÖTV’si durmaz; doğrulanmam
   assert.equal(getCustomsRate('İGV','8516.32.00.00.19','2026-12-16').percent,'30');
   assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-18').percent,'2.7');
   assert.equal(getCustomsRate('GV','8516.32.00.00.19','2027-01-01'),null);
-  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-08-26'),null);
+  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2025-12-31'),null);
   assert.equal(getCustomsRate('İGV','8516.32.00.00.19','2026-07-11').percent,'30');
   // Kapsamı bitmiş GV/İGV kayıtlarıyla (17.12.2026'da biten eski pencere) bira ÖTV'si yine hesaplanır.
   const expired=CUSTOMS_RATES.map(r=>({...r,checkedThrough:'2026-12-17'}));
