@@ -1,4 +1,5 @@
-import { test, expect } from './ortak.js';
+import { test, expect as temel } from './ortak.js';
+const expect = temel.configure({ timeout: 25_000 });   // geçiş birkaç saniye sürer
 
 // Sayfa geçişini tarayıcı kendisi iptal edebilir (yeni sayfanın stili geç geldiyse); geçiş oynamadan sayfa açılır, sitenin hatası değildir.
 const hataTopla = page => { const l = []; page.on('pageerror', e => { if (!/^(Transition was|ViewTransition)/.test(e.message)) l.push(e.message); }); return l; };
@@ -31,6 +32,7 @@ for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dok
 });
 
 for (const [bolum, parca] of [['akademi', '.gecis-dunya'], ['kart', '.gecis-tarama']]) test('Bölüme geçerken ' + parca + ' oynar, geri dönünce örtü kalmaz', async ({ page }) => {
+  test.setTimeout(60_000);
   const hata = hataTopla(page);
   await sahneAcik(page);
   await page.goto('/mevzuat/');
@@ -47,8 +49,8 @@ for (const [bolum, parca] of [['akademi', '.gecis-dunya'], ['kart', '.gecis-tara
 });
 
 for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmeden görünür' + (tekSayfa ? ' (sayfa geçişi olmayan tarayıcı)' : ''), async ({ page }) => {
-  test.setTimeout(60_000);
-  const hata = hataTopla(page);
+  test.setTimeout(90_000);
+  const hata = hataTopla(page); page.on('console', m => { if (m.type() === 'error' && /Sahne|WebGL/.test(m.text())) hata.push(m.text()); });
   await page.setViewportSize({ width: 390, height: 844 });
   await sahneAcik(page);
   if (tekSayfa) await page.addInitScript(() => { delete window.CSSViewTransitionRule; });
@@ -56,14 +58,19 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   await page.addInitScript(() => addEventListener('pagereveal', e => e.viewTransition?.ready.then(() => console.log('GECIS ' + document.getAnimations().map(a => a.animationName).filter(a => /^gecis/.test(a)).sort().join()), () => {})));
   await page.goto('/mevzuat/');
   await page.waitForLoadState('networkidle');
-  // Eski sayfada geçişin süresi, çekicinin önü ve arkasıyla ekranda kaldığı süre (ms), dünyada parlak nokta sayısı
+  // Eski sayfada sahnenin süresi (ms) ve ilerledikçe renkleri: kara ışığı, altın, röntgenin mavisi (nokta sayısı)
   const olc = () => page.evaluate(() => {
-    let bas = 0, ilk = 0, sayildi = false; sessionStorage.clear();
+    let bas = 0, son = 0; sessionStorage.clear();
     const bak = t => {
-      const d = document.querySelector('.gecis-dunya,.gecis-tarama'), r = document.querySelector('.gecis-yari-tir img')?.getBoundingClientRect();
-      if (d) { bas ||= t; sessionStorage.sure = t - bas; if (document.querySelector('.gecis-cikis')) sessionStorage.cikis = 1; }
-      if (r?.width && r.left >= 0 && r.right <= innerWidth) { ilk ||= t; sessionStorage.cekici = t - ilk; }
-      if (d?.matches('canvas') && t - bas > 900 && !sayildi) { sayildi = true; const v = d.getContext('2d').getImageData(0, 0, d.width, d.height).data; let n = 0, altin = 0; for (let i = 0; i < v.length; i += 4) { if (v[i + 1] > 150) n++; if (v[i] > 180 && v[i + 2] < 140) altin++; } sessionStorage.parlak = n; sessionStorage.altin = altin; }
+      const d = document.querySelector('.gecis canvas');
+      if (d) {
+        bas ||= t; sessionStorage.sure = t - bas; if (document.querySelector('.gecis-cikis')) sessionStorage.cikis = 1;
+        if (t - son > 700 && !sessionStorage.cikis) {
+          son = t; const k = Object.assign(document.createElement('canvas'), { width: 390, height: 844 }), c = k.getContext('2d'); c.drawImage(d, 0, 0, 390, 844); const v = c.getImageData(0, 0, 390, 844).data, n = { parlak: 0, altin: 0, mavi: 0 };
+          for (let i = 0; i < v.length; i += 4) { if (v[i + 1] > 110) n.parlak++; if (v[i] > 110 && v[i + 2] < v[i] * .55) n.altin++; if (v[i + 2] > 70 && v[i] < v[i + 2] * .45) n.mavi++; }
+          for (const ad in n) sessionStorage[ad] = Math.max(sessionStorage[ad] || 0, n[ad]);
+        }
+      }
       requestAnimationFrame(bak);
     };
     requestAnimationFrame(bak);
@@ -73,15 +80,15 @@ for (const tekSayfa of [false, true]) test('Telefonda bölüm geçişi kesilmede
   await expect(page).toHaveURL(/\/akademi\/$/);
   await expect(page.locator('.gecis')).toHaveCount(0);
   const dunya = await oku();
-  expect(dunya.sure).toBeGreaterThan(1800); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(600); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
+  expect(dunya.sure).toBeGreaterThan(3000); expect(dunya.parlak).toBeGreaterThan(2000); expect(dunya.altin).toBeGreaterThan(300); expect(dunya.cikis).toBe(tekSayfa ? 1 : undefined);
   await page.waitForLoadState('networkidle');
   await olc();
   await page.evaluate(() => document.querySelector('a[href="../kart/"]').click());
   await expect(page).toHaveURL(/\/kart\/$/);
   await expect(page.locator('.gecis')).toHaveCount(0);
   const kart = await oku();
-  if (!tekSayfa) expect(yarilar).toEqual(['gecis-dunya,gecis-uzay,gecis-uzay', 'gecis-ac,gecis-tarama']);
-  expect(kart.cekici).toBeGreaterThan(500); expect(kart.cikis).toBe(tekSayfa ? 1 : undefined);
+  if (!tekSayfa) expect(yarilar).toEqual(['gecis-dunya,gecis-uzay,gecis-uzay', 'gecis-ac,gecis-ac']);
+  expect(kart.sure).toBeGreaterThan(4000); expect(kart.altin).toBeGreaterThan(1500); expect(kart.mavi).toBeGreaterThan(3000); expect(kart.cikis).toBe(tekSayfa ? 1 : undefined);
   expect(hata).toEqual([]);
 });
 
@@ -119,7 +126,7 @@ test('Hareketi azalt açıkken sahne ve geçiş yüklenmez, anahtarla açılır'
   await expect(page.locator('.yolculuk')).toHaveCount(0);
   await page.locator('a[href="./mevzuat/"]:visible').first().click();
   await expect(page).toHaveURL(/mevzuat/);
-  expect(istek.some(u => /yolculuk|gecis-(ucak|tir|rontgen|dunya)/.test(u))).toBeFalsy();
+  expect(istek.some(u => /yolculuk|gecis-(ucak|rontgen|dunya)/.test(u))).toBeFalsy();
   await page.goto('/');
   const tus = page.getByRole('switch', { name: 'Animasyon' });
   await expect(tus).toHaveAttribute('aria-checked', 'false');

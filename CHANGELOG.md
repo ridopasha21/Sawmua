@@ -2,8 +2,9 @@
 
 ## 26.12.2026: Bölüm geçişinde altın Türkiye, giden ve gelen uçaklar
 
-- Geçiş artık dünyaya uzaktan değil, altın renkli Türkiye'ye yaklaşarak bakıyor. İki uçak Türkiye'den çıkıyor, üçü Türkiye'ye geliyor; hepsi telefonda bütünüyle seçiliyor.
-- Geçiş yaklaşık üç saniye; dokununca hemen geçilir, yeni sayfa bu sırada iner.
+- Geçiş artık dünyaya uzaktan değil, altın renkli Türkiye'ye yaklaşarak bakıyor. Uçaklar Türkiye'den kalkıyor ve Türkiye'ye iniyor; hepsi telefonda bütünüyle seçiliyor.
+- Araştırma bölümlerinde çekici artık gerçek bir tarama kapısından geçiyor: kapının geçtiği yerde gövde saydamlaşıyor, konteynerin içindeki yük görünüyor.
+- Geçişler sahnenin görülmesine yetecek kadar sürüyor (dünya dört, çekici beş buçuk saniye); dokununca hemen geçilir, yeni sayfa bu sırada iner.
 - Vergi, önlem ve hesap değişmedi.
 
 ## 26.12.2026: Bölüm geçişinde uçaklar ağır ve bütün görünür

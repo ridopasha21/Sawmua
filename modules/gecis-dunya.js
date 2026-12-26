@@ -4,10 +4,10 @@ import { KARA, TURKIYE } from './gecis-dunya-noktalari.js';
 
 const RAD = Math.PI / 180, R = 2, EV = [32, 39], NOKTA = 30000, YURT = 3400, YOLDA = 460;
 export const LIMAN = [[4.5, 51.9], [121.5, 31.2], [-74, 40.7], [103.8, 1.3], [55.3, 25.2], [-46.3, -24], [18.4, -33.9], [37.6, 55.7], [39.7, -4], [139.8, 35.6], [-0.1, 51.5], [72.8, 19], [-3.7, 40.4], [77, 43], [3.4, 6.4]];
-// liman, geçiş başındaki yeri (0 Türkiye, 1 liman), hız (saniyede; artı: Türkiye'den gidiş, eksi: Türkiye'ye geliş)
-export const UCUS = [[1, .045, .115], [6, .05, .11], [2, .27, -.10], [3, .29, -.115], [5, .25, -.09]];
+// liman, geçiş başındaki yeri (0 Türkiye, 1 liman; eksiyse sırası gelince kalkar), hız (saniyede; artı: Türkiye'den gidiş, eksi: Türkiye'ye geliş)
+export const UCUS = [[1, .04, .115], [6, .045, .11], [2, .40, -.10], [3, .43, -.115], [5, .36, -.09], [13, -.25, .16], [8, -.27, .16]];
 /** Kameranın başladığı an (sn; bütün yolculuk 0-9,6): dünya dönmüş, altın Türkiye'ye yaklaşılıyor. */
-export const BAS = 7.7;
+export const BAS = 6.9;
 /** gecis-ucak-ust.webp'in yarım kenarı, uçağın kendi metresiyle. */
 export const UCAK_YARI = 34;
 
