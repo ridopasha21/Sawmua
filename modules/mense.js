@@ -41,8 +41,9 @@ const LISTE = [
 export const ULKELER = Object.freeze([...new Map(LISTE.map(([ad, gruplar, haric]) => [ad, { ad, gruplar: ['DÜ', ...gruplar], haric: haric ?? null }])).values()]
   .sort((a, b) => a.ad.localeCompare(b.ad, 'tr')));
 // DTÖ üyeliği doğrulanmamış ülkeler (gözlemciler ve üye olmayanlar). “DTÖ üyesi olmayan ülkeler … için %20” gibi dipnotu olan kodda bu
-// ülkelere Diğer Ülkeler oranı yazılmaz, oran elle girilir. Azerbaycan dipnotlarda ayrıca hariç tutulduğu için burada yoktur.
-export const DTO_BELIRSIZ = new Set(['Belarus', 'Bosna-Hersek', 'Butan', 'Cezayir', 'Cook Adaları', 'Ekvatoryal Gine', 'Eritre', 'Etiyopya', 'Faroe Adaları', 'Filistin',
+// ülkelere Diğer Ülkeler oranı yazılmaz, oran elle girilir. Azerbaycan dipnotlarda ayrıca hariç tutulduğu için, Faroe Adaları
+// Danimarka’nın DTÖ üyeliği kapsamında sayıldığı için burada yoktur.
+export const DTO_BELIRSIZ = new Set(['Belarus', 'Bosna-Hersek', 'Butan', 'Cezayir', 'Cook Adaları', 'Ekvatoryal Gine', 'Eritre', 'Etiyopya', 'Filistin',
   'Güney Sudan', 'Irak', 'İran', 'Kiribati', 'Kosova', 'Libya', 'Lübnan', 'Mikronezya', 'Niue', 'Özbekistan', 'Sao Tome ve Principe', 'Sırbistan', 'Somali', 'Sudan', 'Suriye',
   'Tuvalu', 'Türkmenistan']);
 export const dtoMetni = (ulke, metin) => ulke.ad + ' DTÖ üyesi değilse tablo dipnotu uygulanır: “' + metin + '” Üyeliği kontrol edip elle gir.';

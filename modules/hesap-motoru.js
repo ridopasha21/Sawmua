@@ -152,6 +152,7 @@ export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
   if (mk?.belirsiz) kayit = kayit.filter(r => r.kind !== 'GV');
   if (mk?.igvBelirsiz) kayit = kayit.filter(r => r.kind !== 'İGV');
   const duDto = oto && !g.mense ? ['GV', 'İGV'].map(t => [t, dtoDipnotu(kayit.find(r => r.kind === t)?.footnotes, tarih)]).filter(([, x]) => x) : [];
+  const duEmy = duDto.filter(([, x]) => /ek mali yükümlülük/i.test(x.metin)).map(([t, x]) => t + ': ' + x.metin).join(' ');
   if (duDto.length) notlar.push('Menşe ülke DTÖ üyesi değilse dipnot uygulanır: “' + duDto.map(([t, x]) => t + ': ' + x.metin).join(' ') + '”');
   if (mk?.gv) kayit = [...kayit.filter(r => r.kind !== 'GV'), mk.gv];
   const rehber = oto ? taxGuidance(d, tarih) : [];
@@ -180,6 +181,7 @@ export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
   if (oto && !elleMi('emy')) {
     const gv = kayit.find(r => r.kind === 'GV'), emy = mk?.gv ? mk.emy : gtipTaxes(d, tarih).find(r => r.kind === 'GV')?.emy ?? null;
     if (emy && Number(emy) > 0) { vergiler.emy = { rate: emy }; bilgi.emy = { kaynak: mk?.gv ? 'mense' : 'oto', metin: yuzde(emy), dayanak: (gv?.authority ?? mk?.gv?.authority ?? 'İthalat Rejimi Kararı').split(',')[0] + ', IV sayılı Liste', url: gv?.source }; }
+    else if (duEmy) bekleyen.emy = 'Menşe ülkeyi seç ya da EMY’yi yaz (DTÖ üyesi ülkede 0). Dipnot: ' + duEmy;
     else if (mk?.emyDto) bekleyen.emy = 'DTÖ üyesi olmayan ülke için EMY dipnotla geliyor: ' + mk.emyDto + ' Tutarı hesaplayıp yaz; ülke DTÖ üyesiyse 0 gir.';
     else {
       const dip = emyDipnotlari(tabloOrani('GV', d, tarih)?.footnotes).diger;
@@ -261,6 +263,10 @@ export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
     const x = para(g.ek, 'Matraha eklenecek gider'); if (x !== null) istek.vatExtras = kurusYaz(x);
   } catch (e) { hatalar.push({ alan: 'masraf', metin: e.message }); }
 
+  for (const [t, x] of duDto) {
+    const key = t === 'GV' ? 'gv' : 'igv', r = kayit.find(k => k.kind === t);
+    if (x.oran && !elleMi(key)) bekleyen[key] = t + ' oranı menşeye bağlı. Menşe ülkeyi seç ya da oranı yaz: DTÖ üyesi ülkede ' + taxRateText(r) + ', değilse dipnottaki oran.';
+  }
   if (mk?.belirsiz && !elleMi('gv')) bekleyen.gv = mk.dtoNotu || mk.notlar[0];
   if (mk?.igvBelirsiz && !elleMi('igv')) bekleyen.igv = mk.dtoNotu;
   const sonuc = { kiymet, notlar, hatalar, eksik, satirlar: [], toplam: null, bilinen: null, deger: null, cif: null, tamam: false, ozel, trtSecenek, satir, istek, ikiKat: null, alanlar: null };

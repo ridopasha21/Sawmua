@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { ONCEKI_2026 as O } from '../data/gumruk-2026-onceki.js';
 import { TGTC_DEGISIKLIK as T } from '../data/tgtc-degisiklik.js';
 import { tabloOrani, gunlukUlkeVerisi, tarihliDipnotOrani, emyDipnotlari } from '../modules/gumruk-tablosu.js';
-import { menseOrani, menseIgv, ulkeBul } from '../modules/mense.js';
+import { DTO_BELIRSIZ, menseOrani, menseIgv, ulkeBul } from '../modules/mense.js';
 import { kodGecerli } from '../modules/donem.js';
 import { gtipTaxes } from '../modules/gtip-tax.js';
 import { bosGirdi, kalemHesapla } from '../modules/hesap-motoru.js';
@@ -107,7 +107,16 @@ test('DTÖ üyesi olmayan ülkeler dipnotu: üyeliği doğrulanmamış ülkeye D
   const irak = k('5503.20.00.00.11', '2026-09-21', 'Irak');
   assert.equal(irak.tamam, false); assert.equal(kaynak(irak, 'gv'), 'eksik'); assert.ok(irak.notlar.some(n => n.includes('%20 uygulanır')));
   assert.equal(kaynak(k('5503.20.00.00.11', '2026-09-20', 'Irak'), 'gv'), 'mense');
-  assert.ok(k('5503.20.00.00.11', '2026-09-21').notlar.some(n => n.includes('DTÖ üyesi değilse')));
+  // Menşe seçilmeden hesap kesinleşmez; ülke seçilince ya da oran elle yazılınca tamamlanır
+  for (const d of ['5503.20.00.00.11', '5503.20.00.00.19']) {
+    const bos = k(d, '2026-09-21');
+    assert.equal(bos.tamam, false); assert.match(bos.eksik.find(x => x.key === 'gv').neden, /DTÖ üyesi ülkede %4/);
+    assert.equal(k(d, '2026-09-20').tamam, true); assert.equal(k(d, '2026-09-21', 'ABD').tamam, true); assert.equal(k(d, '2026-09-21', 'Azerbaycan').tamam, true);
+    const elle = kalemHesapla({ ...bosGirdi('2026-09-21'), ad: 'x', gtip: d, kiymet: '10000', elle: { gv: { oran: '20' } } }, {});
+    assert.equal(elle.tamam, true); assert.equal(elle.satirlar.find(s => s.key === 'gv').tutar, 200000n);
+  }
+  assert.equal(k('3901.90.90.00.13', '2026-12-26').tamam, false);                     // yalnız EMY getiren dipnot
+  assert.equal(DTO_BELIRSIZ.has('Faroe Adaları'), false);
   assert.equal(ulkeIgv('732591000000', '2026-12-26', 'Irak').oran, null);
   assert.equal(kaynak(k('7325.91.00.00.00', '2026-12-26', 'Irak'), 'igv'), 'eksik');
   const cam = k('7007.11.10.00.11', '2026-12-26', 'Irak');                              // İGV dipnotu 10: ton başına EMY
@@ -116,7 +125,9 @@ test('DTÖ üyesi olmayan ülkeler dipnotu: üyeliği doğrulanmamış ülkeye D
 });
 
 test('7007.19.80.00.23: 10791’deki 10 ve 22 numaralı dipnotlar korunur; yılbaşı geçici maddeleri', () => {
-  for (const t of ['2026-02-02', '2026-07-10', '2026-08-10']) assert.deepEqual(tabloOrani('İGV', '700719800023', t).footnotes.map(n => n.no), ['10', '22'], t);
+  for (const t of ['2026-02-02', '2026-07-10', '2026-08-10', '2026-08-11']) assert.deepEqual(tabloOrani('İGV', '700719800023', t).footnotes.map(n => n.no), ['10', '22'], t);
+  assert.deepEqual(ulkeIgv('700719800023', '2026-08-11', 'Almanya').dipnotlar.map(n => n.no), ['22']);
+  assert.match(ulkeIgv('291531000000', '2026-12-26', 'Almanya').dipnotlar.find(n => n.no === '21').metin, /A\.TR/);
   assert.deepEqual([gv('401140000000', '2026-01-31'), igv('401140000000', '2026-01-31')], [null, null]);
   assert.match(gunlukUlkeVerisi(gvVeri, 'GV', '2026-03-31').gecici, /menşe tevsiki aranmadan/);
   assert.equal(gunlukUlkeVerisi(gvVeri, 'GV', '2026-04-01').gecici, null);

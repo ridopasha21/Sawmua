@@ -27,8 +27,15 @@ export const ONCEKI_2026 = Object.freeze({
     "6@11506": "31 Ağustos 2026 tarihine kadar (bu tarih dahil) gümrük vergisi %5 olarak (Bosna-Hersek, Singapur Cumhuriyeti ve Kosova hariç) uygulanır.",
     "19@11032": "31/7/2026 tarihine kadar (bu tarih dâhil) gümrük vergisi %10 olarak uygulanır (Bosna-Hersek ve Singapur hariç).",
   },
-  // Diğer Ülkeler tablosu harfli dipnotları taşımaz; oranı değiştiren tek harfli dipnot burada eklenir (11508 sayılı Karar)
-  ekDipnot: { GV: {}, 'İGV': { '850760000021': 'ü@11508' } },
+  // Diğer Ülkeler tablosunun taşımadığı dipnotlar: oranı değiştiren tek harfli dipnot (11508 sayılı Karar) ile 1. sütundaki A.TR
+  // dipnotları (3351 Ek-1; resmî Excel’de hücre içinde “0 (22)” diye yazılı)
+  ekDipnot: { GV: {}, 'İGV': { 'ü@11508': ['850760000021'], 21: ['291531000000'], 22: [
+    '700711100011', '700711100012', '700711100019', '700711100029', '700711900011', '700711900012', '700711900019', '700711900029',
+    '700719100011', '700719100012', '700719200011', '700719200012', '700719800021', '700719800022', '700719800023', '700719800028',
+    '700719800030', '700721200021', '700721200029', '700721200031', '700721200039', '700721800021', '700721800029', '700721800031',
+    '700721800039', '700729000011', '700729000012', '700729000013', '700729000014', '700729000019', '700729000029', '701020000000',
+    '702000800000',] } },
+  atrDipnot: ['21', '22'],
   // Artan vergide geçiş süresinin bittiği günün ertesi ve dayanağı
   gecis: { gun: '2026-08-11', GV: '11506 sayılı Karar geçici m.1', 'İGV': '11508 sayılı Karar geçici m.1' },
   // Geçici m.2: menşe tevsiki aranmayan süre

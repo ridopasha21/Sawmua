@@ -22,7 +22,7 @@ function parse(packed) {
 function tables(donem) {
   if (!parsed.has(donem)) {
     const t = { GV: parse(donem.GV), 'İGV': parse(donem.IGV) };
-    for (const [kind, ek] of Object.entries(donem.onceki?.ekDipnot ?? {})) for (const [d, n] of Object.entries(ek)) t[kind].get(d)?.dipnot.push(n);
+    for (const [kind, ek] of Object.entries(donem.onceki?.ekDipnot ?? {})) for (const [n, kodlar] of Object.entries(ek)) for (const d of kodlar) t[kind].get(d)?.dipnot.push(n);
     parsed.set(donem, t);
   }
   return parsed.get(donem);
@@ -98,6 +98,8 @@ export function dtoDipnotu(notes, date) {
   const uyan = (notes ?? []).filter(n => { const m = DTO.exec(n.metin); return m && !(m[1] && date < m[3] + '-' + m[2] + '-' + m[1]); });
   return uyan.length ? { oran: uyan.some(n => !EMY_DIPNOT.test(n.metin)), metin: uyan.map(n => /^.*?uygulanır\./.exec(n.metin)?.[0] ?? n.metin).join(' ') } : null;
 }
+/** Oran menşenin DTÖ üyeliğine bağlıysa true: menşe ya da elle girilen oran olmadan işlem hesabında kullanılmaz (listeleme ve bilgi ekranında gösterilir). */
+export const menseyeBagli = (rule, date) => Boolean(rule?.table && dtoDipnotu(rule.footnotes, date)?.oran);
 
 // Ek mali yükümlülük dipnotları. Diğer Ülkeler için geçerli olanlar “Gümrük vergisi oranları ile birlikte …” ya da
 // “Bu gümrük vergisine ilave olarak …” diye başlar (parantezdeki “hariç” ülkeler dışında herkese); “X için …” ve
@@ -175,6 +177,9 @@ export function gunlukUlkeVerisi(veri, kind, date, donemler = DONEMLER) {
     const notes = notlari(donem, kind, row), oran = dipnotOrani(kind, notes, date);
     dto[d] = dtoDipnotu(notes, date);
     if (oran != null) satirlar[d] = dusur(veri.satirlar[d], oran);
+    // Ülke tablosu, oranın yanına yazılan A.TR dipnotlarını (21, 22) taşımaz; satırın dipnotlarına eklenir.
+    const atr = kind === 'İGV' ? row.dipnot.filter(n => o?.atrDipnot.includes(n)) : [];
+    if (atr.length) { const p = satirlar[d].split('|'); p[3] = [p[3], ...atr].filter(Boolean).join(','); satirlar[d] = p.join('|'); }
   }
   const gecti = new Set();
   for (const gun of o ? degisimGunleri(o, kind).filter(g => g > date) : []) for (const [d, eski] of Object.entries(o[kind][gun])) {

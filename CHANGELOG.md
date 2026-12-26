@@ -22,7 +22,8 @@
 - Süreli dipnotlar artık hesaba katılıyor. Bugünkü oranı değişenler: kuru soğan 0703.10.19.00.11 (%49,5 yerine %5, 31.01.2027’ye kadar), 1206.00.91.00.19 ve 1206.00.99.00.19 (mevsiminde %20 yerine %12), 8507.60.00.00.21 İGV (%30 yerine %0, 31.12.2026’ya kadar).
 - Menşe seçilince dipnottaki koşulsuz oran (ör. gübrede %0) unutuluyor, tablodaki yüksek oran yazılıyordu; düzeltildi.
 - Ocak 2026 otomatik değildir: 10790 ve 10791 sayılı kararların geçici m.1’i, yılbaşında artan vergilerde 31.01.2026 dahil 2025’in oranını uygular; 2025 oranları işlenmeden hangi kodun arttığı bilinmez. 31.03.2026’ya kadar süren menşe tevsiki istisnası (geçici m.2) not olarak gösterilir.
-- “DTÖ üyesi olmayan ülkeler” dipnotu olan kodlarda (ör. 5503.20.00.00.11, 7004–7007 cam) üyeliği doğrulanmamış bir ülke seçilince Diğer Ülkeler oranı artık yazılmaz; dipnot gösterilir, oran elle girilir. Menşe seçilmediyse ve KEMT’te uyarı çıkar.
+- “DTÖ üyesi olmayan ülkeler” dipnotu olan kodlarda (ör. 5503.20.00.00.11, 7004–7007 cam) üyeliği doğrulanmamış bir ülke seçilince Diğer Ülkeler oranı artık yazılmaz; dipnot gösterilir, oran elle girilir. Menşe seçilmediyse Vergi Masası bu kodlarda sonucu kesinleştirmez; KEMT’te GV (İGV) kendiliğinden dolmaz, elle yazılır. Hazır eşya listesinde cam bardak ile kristal bardak bu yüzden GV bekler.
+- İGV’nin A.TR ile ilgili 21 ve 22 numaralı dipnotları (2915.31 ve 33 cam kodu) bugünkü tabloya da eklendi.
 - Yıl içinde kaldırılan ve eklenen kodlar yalnız geçerli oldukları günlerde kabul edilir. ÖTV’nin eski listeleri henüz yok; o tarihlerde ÖTV sıfır sayılmaz, elle girilir.
 
 ## 26.12.2026: Tarife izahnamesi tamamlandı (Fasıl 28–40)
