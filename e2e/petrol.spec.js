@@ -21,7 +21,7 @@ for (const tema of ['light', 'dark']) test('Araştırma: ilgili kodda kapalı sa
   await expect(p.locator('[data-vergi=damping]')).toContainText('Gümrük idaresi: Bu davada');
   await expect(p.locator('[data-vergi=otv]')).toHaveCount(0);
   // Arama ile üretim yan yana: ayrılan vergi önde, aynı olanlar toplu
-  await expect(p.locator('.ptr-fark tr')).toHaveText(['AramaÜretim', 'KDVŞartla alınmazİstisna yok', 'Gümrük vergisi, İlave gümrük vergisi, Damga vergisi ve harçİkisinde de aynı: şartla alınmaz', 'Dampinge karşı vergi, Ek mali yükümlülük, KKDFİkisinde de aynı: doğrulanmadı']);
+  await expect(p.locator('.ptr-fark:not(.ptr-tutarlar) tr')).toHaveText(['AramaÜretim', 'KDVŞartla alınmazİstisna yok', 'Gümrük vergisi, İlave gümrük vergisi, Damga vergisi ve harçİkisinde de aynı: şartla alınmaz', 'Dampinge karşı vergi, Ek mali yükümlülük, KKDFİkisinde de aynı: doğrulanmadı']);
   await expect(p).toContainText('Muafiyet koda değil, MAPEG’in o eşya için verdiği izne ve şartlara bağlıdır.');
   for (const ad of ['Şartlar ve belge', 'Neden bu kodda görünüyor?']) await p.locator('summary', { hasText: ad }).click();
   await expect(p).toContainText('0867'); await expect(p).toContainText('Resmî bir GTİP listesi yok');
@@ -74,5 +74,44 @@ test('GTİP Sörfü: PETR2 yalnız ilgili 26 kodu getirir, satır ilgisiz kodda 
   const satir = page.locator('.sorf-satir[data-gtip="730520000000"]'); await satir.locator('> summary').click();
   await expect(satir.locator('.ptr-panel')).toHaveAttribute('open', '');
   await expect(satir.locator('[data-vergi=kdv]')).toContainText('Üretim İstisna yok');
+  expect(await sigar(page)).toBe(true); expect(hatalar).toEqual([]);
+});
+
+for (const tema of ['light', 'dark']) test('Araştırma: kıymet girilince üç ithalatın vergisi yan yana (' + tema + ')', async ({ page }) => {
+  const hatalar = dinle(page);
+  await page.emulateMedia({ colorScheme: tema });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kart/?gtip=820713000000');
+  const p = page.locator('.ptr-panel'), satir = p.locator('.ptr-tutarlar tr');
+  await p.locator('summary').first().click();
+  await expect(p.locator('.ptr-tutarlar')).toHaveCount(0);
+  await p.locator('[name=petrol-kiymet]').fill('100000');
+  await expect(satir).toHaveText(['AramaÜretimMuafiyetsiz', 'GV %2,7AlınmazAlınmaz2.700,00', 'İGV %25AlınmazAlınmaz25.000,00', 'KDV %20Alınmaz20.000,0025.540,00', 'Ara toplam0,0020.000,0053.240,00', 'Bu kalemlerdeki fark53.240,0033.240,00']);
+  await expect(p.locator('.ptr-tutar')).toContainText('Dampinge karşı vergi, Ek mali yükümlülük, KKDF: Petrol ithalatında doğrulanmadı');
+  await p.locator('[name=petrol-kiymet]').fill('123456789,50');
+  await expect(satir.last()).toContainText('65.728');
+  // Büyük tutar ortadan bölünmez, komşu sütuna taşmaz
+  expect(await p.locator('.ptr-tutarlar td').evaluateAll(l => l.filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.textContent))).toEqual([]);
+  expect(await sigar(page)).toBe(true);
+  // Eski tarih: İGV doğrulanmadı, toplama girmez
+  await page.goto('/kart/?gtip=820713000000&tarih=2026-06-01');
+  await p.locator('summary').first().click(); await p.locator('[name=petrol-kiymet]').fill('100000');
+  await expect(satir.nth(2)).toHaveText('İGV %25DoğrulanmadıDoğrulanmadı25.000,00');
+  await expect(satir.nth(4)).toHaveText('Ara toplamen az 0,00en az 20.000,0053.240,00');
+  await expect(satir.nth(5)).toHaveText('Bu kalemlerdeki farkİGV alınmazsa 53.240,00İGV alınmazsa 33.240,00');
+  await expect(p.locator('.ptr-tutar')).toContainText('Muafiyet uygulanmazsa 25.000,00 TL alınır');
+  // Kaydı olmayan oran sorulur, sıfır sayılmaz
+  await page.goto('/kart/?gtip=870520000000');
+  await p.locator('summary').first().click(); await p.locator('[name=petrol-kiymet]').fill('100000');
+  await expect(satir.nth(5)).toHaveText('Ara toplam0,00EksikEksik');
+  const tescil = p.locator('[name=petrol-tescil]'), elle = p.locator('[name=petrol-otvTotal]');
+  await expect(elle).toBeHidden();
+  await tescil.selectOption('evet'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0024.800,0029.417,60');
+  await expect(p.locator('.ptr-tutar .ptr-not')).not.toContainText('varsayım');
+  await tescil.selectOption('hayir'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0020.000,0024.440,00');
+  await tescil.selectOption('elle'); await expect(satir.nth(5)).toHaveText('Ara toplam0,00EksikEksik');
+  for (const v of ['0', '4']) { await elle.fill(v); await expect(p.locator('.ptr-tutar .ptr-not')).toContainText('ÖTV oranı elle yazıldı'); }
+  await elle.fill('10'); await expect(satir.nth(5)).toHaveText('Ara toplam0,0032.000,0036.884,00');
+  await expect(p.locator('.ptr-tutar .ptr-not')).toContainText('ÖTV oranı elle yazıldı; sonuç varsayımdır'); await expect(elle).toBeFocused();
   expect(await sigar(page)).toBe(true); expect(hatalar).toEqual([]);
 });
