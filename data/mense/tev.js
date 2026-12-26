@@ -20,6 +20,8 @@ const YOK = (id, basla, belge, belgeAd, ek = {}) => ({ belge, belgeAd, yasak: 'y
 // Bakanlığın menşe sunumları (22.3.2022 ve Mayıs 2022, ihracatçılara): açıklamadır, dayanak yönetmeliktir. https://oaib.org.tr/Uploads/haberler_view/90d1146941706904b4b3bad14c4189b0.pdf
 const SUNUM = { teyit: true, bilgi: 'Bakanlığın 22.3.2022 tarihli menşe sunumu da bu anlaşmada geri ödeme yasağı ve TEV yükümlülüğü bulunmadığını yazar.' };
 const SUNUM_TTA = { teyit: true, bilgi: 'Bakanlığın Mayıs 2022 tarihli anlaşma sunumu da bu anlaşmada geri ödeme yasağı bulunmadığını yazar.' };
+// Türkiye-Katar Ticaret ve Ekonomik Ortaklık Anlaşması bilgi notu: https://ticaret.gov.tr/data/688a1b4313b876cb2c1efab6/Katar%20Bilgi%20Notu.pdf (yalnız ikili anlaşma ve EUR.1; TPS-OIC yoluna taşınmaz)
+const KATAR_NOT = { teyit: true, bilgi: 'Bakanlığın anlaşma bilgi notu, dahilde işlemeyle üretilip menşe kurallarını karşılayan ve EUR.1 ile ihraç edilen üründe ithal girdi için TEV doğmayacağını yazar. Not fatura beyanını ayrıca anmaz.' };
 const BARSELONA = { ikiliIstisna: true };   // PEM m.18/5: Mısır, Fas, Filistin
 /** Kapsam sorusu. girdi: yasak yalnız anlaşmanın uygulandığı türden girdiyi kapsar (Şili ve Maldivler m.17/5, PEM 2012 m.17/6). urun: AB’ye EUR.1 yalnız 1/98 sayılı Karar tavizindeki tarım ürününe düzenlenir. */
 export const KAPSAM_SORU = { girdi: 'Girdi, bu anlaşmanın uygulandığı türden mi?', urun: 'Ürün, AB ile 1/98 sayılı Karar’daki tarım tavizinin kapsamında mı?' };
@@ -45,15 +47,18 @@ export const TEV_VARIS = {
   tunus: [{ belge: 'eur1', belgeAd: 'EUR.1, EUR-MED veya fatura beyanı', yasak: 'pem2012', basla: '2009-03-01', kapsam: 'girdi', dayanak: ['pem2012:m.17', 'tevyazi:Genel'] }],
   sili: [{ belge: 'eur1', belgeAd: 'EUR.1 veya fatura beyanı', yasak: 'genel', basla: '2011-03-01', ilk: true, dayanak: ['sili:m.17', 'sili:m.6'], abKumul: true, kapsam: 'girdi' }],
   maldivler: [{ belge: 'eur1', belgeAd: 'EUR.1', yasak: 'genel', basla: '2026-08-01', ilk: true, dayanak: ['maldivler:m.17', 'maldivler:m.10'], kapsam: 'girdi',
-    bilgi: 'Bakanlığın anlaşma sayfasında 24.12.2026’da hâlâ “onay sürecinde” yazıyordu; anlaşmanın uygulandığını ayrıca doğrula.' }],
+    bilgi: 'Menşe Yönetmeliği 1.8.2026’dan geçerli; Türkiye’nin tercihli ithalatı da 11563 ve 11564 sayılı kararlarla o gün başladı. Bu kararlar Maldivler’in ihraç ürününe verdiği indirimi göstermez; ürünün taviz listesinde olduğunu ayrıca doğrula.' }],
   bk: [YOK('bk', '2021-04-14', 'beyan', 'Menşe beyanı', { ilk: false, bilgi: 'Bakanlık, menşe protokolü değiştiği için 14.4.2021’den beri hiçbir üründe yasak olmadığını duyurdu.', teyit: true })],
   malezya: [YOK('malezya', '2015-08-01', 'malezya', 'Menşe belgesi veya fatura beyanı', { bilgi: 'Bakanlığın anlaşma notu da geri ödeme yasağı uygulanmayacağını yazıyor.', teyit: true })],
   kore: [YOK('kore', '2013-05-01', 'beyan', 'Menşe beyanı', SUNUM)], singapur: [YOK('singapur', '2017-10-01', 'beyan', 'Menşe beyanı', SUNUM)],
   morityus: [YOK('morityus', '2013-06-01', 'eur1', 'EUR.1 veya fatura beyanı')], venezuela: [YOK('venezuela', '2020-08-21', 'eur1', 'EUR.1')],
-  bae: [YOK('bae', '2023-09-01', 'truae', 'TR-UAE Menşe İspat Belgesi veya menşe beyanı')], katar: [YOK('katar', '2025-08-01', 'eur1', 'EUR.1 veya fatura beyanı')],
+  bae: [YOK('bae', '2023-09-01', 'truae', 'TR-UAE Menşe İspat Belgesi veya menşe beyanı')], katar: [YOK('katar', '2025-08-01', 'eur1', 'EUR.1 veya fatura beyanı', KATAR_NOT)],
   azerbaycan: [YOK('azerbaycan', '2021-03-01', 'traz', 'TR-AZ Menşe İspat Belgesi', SUNUM_TTA)], iran: [YOK('iran', '2015-01-01', 'iran', 'İran Menşe İspat Belgesi', SUNUM_TTA)],
   pakistan: [YOK('pakistan', '2023-05-01', 'turpak', 'TUR-PAK Menşe İspat Belgesi')], ozbekistan: [YOK('ozbekistan', '2023-07-01', 'eur1', 'EUR.1')],
-  d8: [YOK('d8', '2016-07-01', 'd8', 'D-8 Menşe İspat Belgesi')], tps: [YOK('tps', '2022-07-01', 'tps', 'TPS-OIC Menşe İspat Belgesi')],
+  // D-8 tarafları Menşe Yönetmeliği m.4/1-k’dedir; Bangladeş 20.12.2022 / 32049 değişikliğiyle 1.11.2022’den geçerli eklendi
+  d8: [YOK('d8', '2016-07-01', 'd8', 'D-8 Menşe İspat Belgesi', { ulkeBasla: { Bangladeş: '2022-11-01', Endonezya: '2016-07-01', İran: '2016-07-01', Malezya: '2016-07-01', Nijerya: '2016-07-01', Pakistan: '2016-07-01' } })],
+  // TPS-OIC: uygulamanın başlaması her ülkenin belgeyi kabul ettiğini göstermez (Gümrükler Genel Müdürlüğü yazısı, 11.1.2024, 92900848)
+  tps: [YOK('tps', '2022-07-01', 'tps', 'TPS-OIC Menşe İspat Belgesi', { kabulsuz: 'Gümrükler Genel Müdürlüğünün 11.1.2024 tarihli yazısına göre o dönemde Pakistan ile Malezya belgeyi kabul etmiyordu; Bahreyn, BAE, Katar, Kuveyt, Suudi Arabistan ve Umman da anlaşmanın gereklerini tamamlamamıştı. Yazı bugünkü durumu göstermez.' })],
 };
 
 /** Matristeki ülke kodları: ülke adı (modules/mense.js) → kod. Ukrayna 20.5.2026 matrisinde yoktur. */

@@ -3,7 +3,7 @@
 import { ulkeBul } from './mense.js';
 import { caprazKontrol, ulkeAnlasmalari } from './mense-rehber.js';
 import { MATRIS_ILK, anlasmaBul } from '../data/mense/anlasmalar.js';
-import { TEV_VARIS, MATRIS_KODU, TEK_ULKE, TAM_GENIS, GECERLI } from '../data/mense/tev.js';
+import { TEV_VARIS, MATRIS_KODU, TEK_ULKE, TAM_GENIS, GECERLI, KONTROL } from '../data/mense/tev.js';
 
 export const GIRDI_BELGE = { sifir: 'Tercihli belgeyle, vergi ve fon %0', oranli: 'Tercihli belgeyle, vergi ya da fon var', yok: 'Tercihli belge yok' };
 /** yok: yükümlülük doğmaz · sifir: yükümlülük vardır ama ödenecek tutar 0 çıkar. İkisi aynı sonuç değildir. */
@@ -20,7 +20,7 @@ const kod = ad => abMi(ad) ? 'EU' : MATRIS_KODU[ad] ?? null;
 /** Varış ülkesine tercihli belgeyle ihracatın yolları. Ülkede birden çok anlaşma varsa (ör. İran: TTA ve D-8) hepsi döner. */
 export function varisYollari(ad) {
   if (!ad) return [];
-  return (abMi(ad) ? ['ab'] : ulkeAnlasmalari(ad).filter(a => !a.yalnizIthalat).map(a => a.id)).flatMap(id => (TEV_VARIS[id] ?? []).map(k => ({ ...k, anlasma: id })));
+  return (abMi(ad) ? ['ab'] : ulkeAnlasmalari(ad).filter(a => !a.yalnizIthalat).map(a => a.id)).flatMap(id => (TEV_VARIS[id] ?? []).filter(k => !k.ulkeBasla || k.ulkeBasla[ad]).map(k => ({ ...k, anlasma: id, basla: k.ulkeBasla?.[ad] ?? k.basla })));
 }
 /** Tekstil sorusu yalnız yasağı 50-63. fasılla sınırlı yollarda sonucu değiştirir. */
 export const fasilSorulur = yol => yol?.yasak === 'pem' && !yol.fasilsiz;
@@ -65,6 +65,7 @@ export const BEYAN_ULKELERI = ['Avrupa Birliği', ...Object.keys(MATRIS_KODU)];
  */
 export function tevSonuc(g) {
   if (!g.varis) return { eksik: 'Eşyanın gideceği ülkeyi seç.' };
+  if (!g.tarih) return { eksik: 'İhracat beyannamesinin tarihini gir. Kurallar ülkeye göre farklı günlerde başladığı için tarihsiz sonuç verilmez.' };
   if (!g.mense) return { eksik: 'Girdinin menşe ülkesini seç.' };
   const s = { durum: 'yok', baslik: '', kisa: '', neden: '', kosullar: [], istisnalar: [], uyarilar: [], dayanak: [], yonetmelik: null, yol: null, abOran: false };
   const bitir = (durum, baslik, neden, kisa = '') => Object.assign(s, { durum, baslik, neden, kisa });
@@ -81,7 +82,7 @@ export function tevSonuc(g) {
   if (g.tarih && g.tarih > GECERLI) s.uyarilar.push(`Kurallar ${gun(GECERLI)} tarihine kadar kontrol edildi. Seçtiğin tarih daha sonra: yeni yönetmelik, yazı ya da PEM Matrisi çıkıp çıkmadığına bak.`);
 
   // Tarih: ülke yeni kurallara geçmeden önceki ihracat
-  if (g.tarih && y.basla && g.tarih < y.basla) return bitir('belirsiz', 'Bu tarih için sonuç verilmiyor', y.geriye && g.tarih >= y.geriye[0] ? y.geriye[1] : y.ilk ? `Bu yol ${gun(y.basla)} tarihinde uygulanmaya başladı. Daha önceki ihracatta bu anlaşmanın belgesiyle sonuç verilmez; o gün hangi belgenin düzenlendiğine bak.` : `Buradaki kural ${gun(y.basla)} tarihinden beri geçerli. Daha önceki ihracatta o günkü menşe kuralına bak.`, 'Eski tarih');
+  if (g.tarih && y.basla && g.tarih < y.basla) return bitir('belirsiz', 'Bu tarih için sonuç verilmiyor', y.geriye && g.tarih >= y.geriye[0] ? y.geriye[1] : y.ilk ? `Bu yol, bu ülke için ${gun(y.basla)} tarihinde uygulanmaya başladı. Daha önceki ihracatta bu anlaşmanın belgesiyle sonuç verilmez; o gün hangi belgenin düzenlendiğine bak.` : `Buradaki kural ${gun(y.basla)} tarihinden beri geçerli. Daha önceki ihracatta o günkü menşe kuralına bak.`, 'Eski tarih');
   if (y.yasak === 'yok') return yasaksiz(g, s, y, bitir);
   if (y.gecis && g.tarih && g.tarih <= y.gecis[1]) s.uyarilar.push(`${gun(y.gecis[0])} ile ${gun(y.gecis[1])} arasındaki ihracatta EUR.1’de “REVISED RULES” ibaresi yoksa eski kural uygulanır; o durumda bu sonucu kullanma.`);
   if (y.yasak === 'pem' && !y.fasilsiz && g.tekstil == null) return bitir('sart', 'Ürünün faslına bağlı', 'Yasak yalnız 50-63. fasıldaki ürünlerde var. İhraç edilen ürünün faslını seç.', 'Fasla bağlı');
@@ -156,12 +157,14 @@ function menseli(g, s, bitir, neden, kisa, capraz = false) {
 }
 /**
  * Yönetmelikte yasak maddesi yok. GK m.194/1 yükümlülüğü anlaşmadaki şarta bağlar; DİR Tebliği m.33/4 ise serbest ticaret anlaşması (STA) ülkesine ihracatta verginin ödeneceğini yazar, “lehte hükümler” saklıdır.
- * STA’da kesin “YOK” için Bakanlığın o anlaşmaya ilişkin açıklaması aranır (teyit). m.33/4 tercihli ticaret anlaşmasını (TTA), D-8’i ve TPS-OIC’yi anmaz; orada Kanun ve yönetmelik metni esas alınır. Fıkra anlaşmayı değil ülkeyi andığından, STA ülkesine D-8 ya da TPS-OIC belgesiyle ihracat da teyitsizdir.
+ * STA’da kesin “YOK” için Bakanlığın o anlaşmaya ilişkin açıklaması aranır (teyit). m.33/4 tercihli ticaret anlaşmasını (TTA), D-8’i ve TPS-OIC’yi anmaz; orada Kanun ve yönetmelik metni esas alınır. Fıkra anlaşmayı değil ülkeyi andığından, STA ülkesine D-8 belgesiyle ihracat da teyitsizdir. TPS-OIC belgesinde ayrıca varış ülkesinin kabulü teyitsizdir (kabulsuz).
  */
 function yasaksiz(g, s, y, bitir) {
   const madde = 'Bu anlaşmanın menşe yönetmeliğinde geri ödeme yasağı maddesi yok.';
   const tur = anlasmaBul(y.anlasma).tur;
   s.kosullar.push('Sonuç, anlaşmanın indirim verdiği eşya ve geçerli menşe belgesi içindir; ikisini de dosyada gör.' + (tur === 'Çok taraflı' ? ' Varış ülkesi işlem gününde anlaşmanın tarafı olmalı.' : ''));
+  if (y.kabulsuz) { s.uyarilar.push(y.kabulsuz); if (ulkeAnlasmalari(g.varis).some(a => a.tur === 'STA')) { s.dayanak.push('dir:m.33'); s.uyarilar.push('Bu ülkeyle serbest ticaret anlaşması da var. DİR Tebliği m.33/4’ün başka bir anlaşmanın belgesiyle ihracatı da kapsadığı doğrulanmadı.'); }
+    return bitir('belirsiz', 'Belgenin kabul edildiği teyit edilmedi', madde + ` ${g.varis} için bu belgenin işlem gününde kabul edildiği doğrulanmadı. Kabulü ve TEV uygulamasını idareden doğrula.`, 'Belgenin kabulü teyitsiz'); }
   if (y.teyit) return bitir('yok', 'TEV doğmaz', madde + ' Girdinin menşei sonucu değiştirmez.', 'Yasak yok');
   s.dayanak.push('dir:m.33');
   const kendiSta = tur === 'STA', staUlke = kendiSta || ulkeAnlasmalari(g.varis).some(a => a.tur === 'STA');
@@ -236,9 +239,9 @@ export function girdiTablosu(g) {
   }
   return [...satir.values()];
 }
-/** Bütün varışlar, girdi anlaşması olmayan bir ülkeden: 50-63 dışı ve 50-63. fasıl sonucu. Ülkenin kendi anlaşması esas alınır (D-8 ve TPS-OIC ayrıca yazılmaz). */
-export function varisTablosu(liste) {
+/** Bütün varışlar, girdi anlaşması olmayan bir ülkeden: 50-63 dışı ve 50-63. fasıl sonucu, kuralların kontrol edildiği gün itibarıyla. Ülkenin kendi anlaşması esas alınır (D-8 ve TPS-OIC ayrıca yazılmaz). */
+export function varisTablosu(liste, tarih = KONTROL) {
   return liste.flatMap(varis => { const y = varisYollari(varis), ilk = y[0]?.anlasma;
-    return y.filter(k => k.anlasma === ilk).map(yol => { const d = tekstil => { const { durum, kisa } = tevSonuc({ varis, belge: yol.belge, mense: 'Çin', tekstil }); return { durum, kisa }; }; return { varis, yol, diger: d(false), tekstil: d(true) }; }); });
+    return y.filter(k => k.anlasma === ilk).map(yol => { const d = tekstil => { const { durum, kisa } = tevSonuc({ varis, belge: yol.belge, mense: 'Çin', tekstil, tarih }); return { durum, kisa }; }; return { varis, yol, diger: d(false), tekstil: d(true) }; }); });
 }
 export const VARISLAR = GRUPLAR;
