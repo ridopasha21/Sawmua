@@ -257,6 +257,16 @@ html.animasyonsuz :is(*,*::before,*::after){transition:none!important;animation:
 .kul-durum{margin-left:6px;font-size:.82rem;font-weight:650;color:var(--warning)}.k-tamam .kul-durum{color:var(--ok)}.k-olmaz .kul-durum{color:var(--error)}
 .kul-kat{border-top:1px solid var(--line);margin-top:8px}.kul-kat+.kul-kat{margin-top:0}.kul-kat summary{min-height:44px;box-sizing:border-box;padding:6px 0;line-height:1.35;display:flex;align-items:center;cursor:pointer;font-weight:650}
 .kul-kat summary::before{content:"\203A";margin-right:8px;font-size:1.15rem}.kul-kat[open] summary::before{transform:rotate(90deg)}
+.ptr-panel{margin:12px 0}.ptr-panel summary small{margin-left:4px;color:var(--muted);font-weight:500;white-space:nowrap}
+.ptr-panel .kul-ic{overflow-wrap:anywhere}.ptr-panel p{margin:4px 0 0}.ptr-not{color:var(--muted)}
+.ptr-liste,.ptr-sart{list-style:none;margin:0;padding:0}.ptr-liste>li{padding:10px 0;border-top:1px solid var(--line)}
+.ptr-fark{width:100%;margin:10px 0 14px;border-collapse:collapse;text-align:left}.ptr-fark caption{padding-bottom:4px;text-align:left;font-weight:700}
+.ptr-fark :is(th,td){padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:500}.ptr-fark tr:first-of-type>*{border:0;padding-block:0;color:var(--muted)}
+.ptr-ayrilan :is(th,td){font-weight:700}.ptr-ayni :is(th,td){color:var(--muted);font-size:.9rem}
+.ptr-bas{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.ptr-bas strong{flex:1 1 100%;font-size:1rem}
+.ptr-sonuc{font-weight:700}.ptr-sonuc b{font-weight:500;color:var(--muted)}
+.ptr-alinmaz{color:var(--ok)}.ptr-istisnayok{color:var(--error)}.ptr-belirsiz{color:var(--warning)}
+.ptr-panel .ptr-dayanak{font-size:.82rem;color:var(--muted)}.ptr-sart li{padding:7px 0}
 @media print{.kul-panel:not([open]){display:none}}
 
 .arac-cevrimdisi { margin-block: 0 1rem; padding: .7rem 1rem; }
