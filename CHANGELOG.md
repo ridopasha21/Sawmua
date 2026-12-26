@@ -58,6 +58,14 @@
 - Ana sayfadaki Animasyon anahtarı hepsini kapatır; tercih yalnız o tarayıcıda durur.
 - Vergi, önlem ve hesap değişmedi.
 
+## 26.12.2026: Yıllara göre tarife 2018’e kadar uzandı
+
+- “Yıllara göre tarife” sayfasında 2018’den 2025’e sekiz cetvel daha seçilebiliyor. Kaynak arşivindeki yıl içi kararlar (2533, 2584, 3685 ve 9010 sayılı) o yılın ağacına işlendi; ötekiler yılbaşındaki hâliyle durur, sayfa bunu yazar. Ağaç yıl sonu hâlidir; yıl içinde açılan ya da kaldırılan kodun tarihi kartta yazar.
+- Yıldan yıla korelasyon eklendi: 2018’den 2026’ya her geçişte kaldırılan, açılan ve metni değişen kodlar. Kaldırılmış bir kod sırayla izlenip bugünkü cetveldeki olası karşılıkları gösteriliyor. Resmî eşleştirme tablosu olmadığından hiçbir karşılık “resmî” diye yazılmıyor; hangi ölçüyle bulunduğu yanında.
+- Kaynak: 2020 ve 2022–2025 Bakanlığın Excel paketleri; 2018, 2019 ve 2021 yalnız Resmî Gazete’nin taranmış sayfalarında bulunduğundan ayrı ayrı okumalarla alındı, ayrışan satırlara sayfa resminden bakıldı. Sayfa bunu o yıllarda ayrıca yazar.
+- GTİP kartı, kaldırılmış kod için değişiklikleri bugünkü cetvele kadar izler ve yalnız kendi faslının korelasyonunu indirir.
+- Bugünkü ağaçta 26 satırın tanımına yapışmış alt bölüm başlığı (ör. “II. TAKIMLAR”) temizlendi. Altı fasılda (16, 27, 39, 44, 73, 76) son kodun tanımına yapışan dipnot bütün yıllarda ve GTİP aramasında tanımdan ayrıldı; yıl sayfasında faslın altında ve dipnota göndermesi olan kodun kartında yazıyor. Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: İzahnameye Genel Yorum Kuralları ve bölüm açıklamaları
 
 - GTİP kartındaki izahname bölümünün sonuna Genel Yorum Kuralları ve açıklama notları eklendi; her kodda görünür, açılınca yüklenir.
