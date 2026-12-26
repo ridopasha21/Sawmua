@@ -36,6 +36,12 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 
 - 2026'nın ilk aylarının GV ve İGV satırları: `data/gumruk-2026-onceki.js`. Konsolide tablodan önceki günlerde farklı olan satırlar, geçerliliğin değiştiği güne göre durur; biçim dosyanın başında. Yöntem: yılbaşı karar ekleri Resmî Gazete'den okunup bugünkü tabloyla karşılaştırılır, yıl içi değişiklikler günlük fihristlerin tamamı taranarak bulunur. Bakanlığın 2026 değişiklik listesi eksiktir (11002, 11485, 11506 ve 11563 sayılı kararlar orada yok).
 
+- 2025: `data/gumruk-2025.js` ve `data/arsiv/2025/` yılbaşı Excel'lerinden (9391, 9392) üretilir; yıl içindeki değişiklikler `data/gumruk-2025-sonraki.js` içindedir ve satır, yazılı günden **itibaren** geçerlidir. Bir ülke sütununun tamamını değiştiren kararlar (9794 TPS-OIC; 10130 ve 10131 Katar) ülke tablolarının `sutunDegisim` alanındadır.
+  - Sıra: `rejim-zip-duzle.py` (zip klasörlerini düzleştirir, .xls dosyalarını .xlsx yapar) → `import-gv-igv.py --siki --resmi-zip REJİM.zip İGV.zip` → `import-gv-ulkeler.py` ve `import-igv-ulkeler.py` (`--cikti`, `--sutun2`, `--ulke-gruplari`). Ülke betikleri dosyayı baştan yazar; `sutunDegisim` yeniden eklenmelidir.
+  - 2025'te sanayi listesinin 2. sütunu Venezuela'dır ve Venezuela 1. sütuna girmez (`meta.ulkeGruplari`).
+  - Excel'deki kodlarla 2025 cetveli (9376, RG 30.12.2024/32768 mükerrer, 631 taranmış sayfa) karşılaştırıldı; GV tablosunda oranı olmayan 288 kod `data/arsiv/2025/ek-kodlar.js` içindedir.
+  - İşlenmeyenler (`uyarilar`): 2018/11973 ABD listesi, 10436'nın 60 günlük geçişi, V, VI ve VII sayılı listeler, 10130'un III sayılı listedeki 3824.60 satırları.
+
 ## Takip ve yedek
 
 - `rg-takip.py`: Resmî Gazete günlük fihristi (asıl ve mükerrer); ilgili başlıkları ve etkilenen dosyaları listeler. Çıkış kodu 2 ise siteye ulaşılamamıştır; “kayıt yok” sayılmaz.

@@ -12,6 +12,14 @@
 - Sonuçlar anlaşmaların menşe yönetmeliklerinden, GK m.194'ten, DİR Tebliği m.33'ten ve Ticaret Bakanlığının 27.3.2026 tarihli yazısından çıkarıldı. Resmî dayanağı yetmeyen ülke, belge ve tarihte kesin sonuç yerine “Doğrulanmadı” yazar; tarih girilmeden sonuç verilmez. Yükümlülüğün hiç doğmaması ile ödenecek tutarın 0 çıkması ayrı sonuçtur; kümülasyon işlem tarihine göre değerlendirilir.
 - Muayene Kontrol'deki TEV hesabı ile bu sekme birbirine bağlandı. Tutar hesabı değişmedi.
 
+## 26.12.2026: 2025'in vergi oranları
+
+- 1 Şubat – 31 Aralık 2025 tarihli işlemlerde GV, İGV, EMY, ÖTV ve KDV kendiliğinden dolar; ülke sütunları da o günün oranlarıyla gelir. Kaynak: Ticaret Bakanlığının 2025 Excel'leri (9391 ve 9392 sayılı kararlar), yıl içindeki sekiz karar ve GİB'in 2025 listeleri.
+- Ocak 2025 elle kalır: iki kararın geçici m.1'i o ay artan vergilerde 2024'ün oranını uygular; 2024 işlenmedi.
+- 2018/11973 sayılı Karar'daki ABD menşeli eşya listesi ile otomobillerdeki menşeye ya da tarihe bağlı ek mali yükümlülükler hesapta sıfır sayılmaz; açıklaması gösterilir, tutar elle girilir.
+- Damping, korunma, kontenjan, ihtisas ve gözetim listelerinin yalnız güncel hâli var; 2025 tarihinde bu satırlar “var” ya da “yok” demez, kontrol ister.
+- Ülkeye göre İGV'de yıl içinde değişen satırların dipnot metni artık görünür. Kültür kesintisi, 3 Ocak 2026'dan önce de listede hiç geçmeyen pozisyonlarda 0 yazar.
+
 ## 26.12.2026: Kullanılmış eşya satırı yalnız ilgili kodlarda
 
 - Araştırma ve GTİP Sörfü’nde Ek-1 listesi dışındaki kodlarda tek cümle kaldı; canlı hayvan ve bitki, gıda, içki, yem ve tütün fasıllarında satır görünmüyor. Bu bir gösterim tercihidir; kullanılmış eşya her fasılda izne tabidir.

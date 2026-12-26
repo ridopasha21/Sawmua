@@ -50,16 +50,21 @@ export const dtoMetni = (ulke, metin) => ulke.ad + ' DTÖ üyesi değilse tablo 
 export const ulkeBul = ad => ULKELER.find(u => u.ad === ad) ?? null;
 
 // Satırın yeri ve kaynağı. Yıl içinde değişmiş eski satır (modules/gumruk-tablosu.js, gunlukUlkeVerisi) o günkü karara bağlanır.
-const satirYeri = (veri, satir, karar) => {
+// `sutun`: oranın alındığı ülke grubu; sütunu yıl içinde bir karar değiştirdiyse o karar gösterilir.
+const satirYeri = (veri, satir, karar, d, sutun = []) => {
+  const s = sutun.map(g => veri.sutunKarar?.[g]).find(x => x?.kodlar.has(d)), sk = s && veri.kararlar?.[s.karar];
+  if (sk) return { yer: sk.ad + ', RG ' + sk.rg, kaynak: sk.url };
   const k = karar ? veri.kararlar?.[karar] : null;
   return { yer: k ? k.ad + ', RG ' + k.rg + ' s. ' + satir.slice(2) : 'satır ' + satir, kaynak: k?.url ?? veri.meta?.url };
 };
+// Ülkenin o yılki grupları: yıllık tablo farklı gruplama kullanıyorsa (meta.ulkeGruplari) o geçerlidir.
+export const ulkeGruplari = (veri, ulke) => veri?.meta?.ulkeGruplari?.[ulke.ad] ?? ulke.gruplar;
 // ulkeler.json satırını çöz: [{gruplar, tur, oran}]
 export function satirCoz(veri, gtip) {
   const d = String(gtip).replace(/\D/g, ''), s = veri?.satirlar?.[d];
   if (!s) return null;
   const [sayfa, satir, degerler, , karar] = s.split('|'), sema = veri.sayfalar[+sayfa], v = degerler.split(',');
-  return { sayfa: sema, ...satirYeri(veri, satir, karar), sutunlar: sema.sutunlar.map((c, i) => ({ ...c, oran: v[i] === '' ? null : v[i] })) };
+  return { sayfa: sema, yerBul: sutun => satirYeri(veri, satir, karar, d, sutun), ...satirYeri(veri, satir, karar), sutunlar: sema.sutunlar.map((c, i) => ({ ...c, oran: v[i] || null })) };
 }
 
 // EK-1 hariç sektör metni → kurallar. "S-8b (yalnız 42. fasıl), S-11b" → [{sektor:'S-8b', yalniz:['42']}, {sektor:'S-11b', yalniz:null}]
@@ -107,7 +112,7 @@ export function menseOrani(veri, gtip, ulke) {
   // GTS hariç sektörü: sektör listeleri varsa çözülür, o grup bu GTİP için hesaba katılmaz
   const haric = gtsHaricGruplar(veri, gtip, ulke);
   const disla = new Set((haric ?? []).map(h => h.grup));
-  const gruplar = ulke.gruplar.filter(g => !disla.has(g));
+  const gruplar = ulkeGruplari(veri, ulke).filter(g => !disla.has(g));
   for (const tur of ['GV', 'EMY']) {
     const sutun = c.sutunlar.filter(s => s.tur === tur);
     if (!sutun.length) continue;
@@ -119,12 +124,12 @@ export function menseOrani(veri, gtip, ulke) {
   }
   if (dto?.oran && sonuc.GV && !sonuc.GV.tercihli) sonuc.GV.oran = null;
   const gts = ['EAGÜ', 'ÖTDÜ', 'GYÜ'];
-  return { ...sonuc, dto, liste: c.sayfa.liste, sayfa: c.sayfa.sayfa, yer: c.yer, kaynak: c.kaynak, karar: veri.meta.karar,
+  return { ...sonuc, dto, liste: c.sayfa.liste, sayfa: c.sayfa.sayfa, ...c.yerBul(sonuc.GV?.gruplar), karar: veri.meta.karar,
     // Sektör listesi yoksa (eski veri) eski davranış: uyarı ver, GV'yi otomatik doldurma
     gtsHaric: haric === null && ulke.haric && sonuc.GV?.gruplar.some(g => gts.includes(g)) ? ulke.haric : null,
     gtsDisi: haric?.length ? haric : null,
     tarimdaSutunYok: c.sayfa.liste !== 'II sayılı Liste' || !c.sayfa.sutunlar.some(s => s.gruplar.includes('S1')) ?
-      ulke.gruplar.length > 1 && !c.sutunlar.some(s => s.gruplar.some(g => g !== 'DÜ' && ulke.gruplar.includes(g))) : false };
+      ulke.gruplar.length > 1 && !c.sutunlar.some(s => s.gruplar.some(g => g !== 'DÜ' && gruplar.includes(g))) : false };
 }
 
 // Ülke tabloları tek dönemliktir: vergiye esas tarih tablonun doğrulama aralığı dışındaysa oran gösterilmez, başka yıla taşınmaz.
@@ -141,19 +146,19 @@ export function menseIgv(igvVeri, gvVeri, gtip, ulke) {
   // Oranın otomatik verilmediği gün (geçiş maddesinin yoruma açık günü ya da eski kodu tek olmayan yeni kod)
   if (s === 'elle') return { oran: null, elle: true, gruplar: [], digerUlkeler: null, dipnotlar: [], tercihli: false };
   const [sayfa, satir, degerler, dipnot, karar] = s.split('|'), sema = igvVeri.sayfalar[+sayfa], v = degerler.split(',');
-  const sutun = sema.sutunlar.map((c, i) => ({ ...c, oran: v[i] === '' ? null : v[i] }));
+  const sutun = sema.sutunlar.map((c, i) => ({ ...c, oran: v[i] || null }));
   const disla = new Set((gtsHaricGruplar(gvVeri, gtip, ulke) ?? []).map(h => h.grup));
-  const gruplar = ulke.gruplar.filter(g => !disla.has(g));
+  const gruplar = ulkeGruplari(igvVeri, ulke).filter(g => !disla.has(g));
   const du = sutun.find(c => c.gruplar.length === 1 && c.gruplar[0] === 'DÜ') ?? null;
   const en = sutun.filter(c => c.oran !== null && c.gruplar.some(g => gruplar.includes(g))).reduce((a, c) => kucuk(a, c), null);
   const dipnotlar = (dipnot || '').split(/[,;.]/).map(x => x.replace(/[()]/g, '').trim()).filter(Boolean)
-    .map(n => ({ no: n, metin: igvVeri.dipnotlar?.[sayfa]?.[n] ?? null }));
+    .map(n => ({ no: n, metin: igvVeri.gunDipnot?.[d]?.[n] ?? igvVeri.dipnotlar?.[sayfa]?.[n] ?? null }));
   // Dipnot ülkeyi adıyla anıyorsa (“Pakistan İslam Cumhuriyeti menşeli olanlar için %19,09 uygulanır”) o oran uygulanır.
   const ozel = dipnotlar.map(x => x.metin?.match(/^(.+?) menşeli olanlar için %\s*([\d,]+) uygulanır\.?$/)).find(m => m && m[1].startsWith(ulke.ad));
   if (ozel) return { oran: ozel[2].replace(',', '.'), gruplar: [], dipnotUygulandi: true, digerUlkeler: du?.oran ?? null, ek: sema.liste, ...satirYeri(igvVeri, satir, karar), dipnotlar,
     tercihli: Boolean(du && Number(ozel[2].replace(',', '.')) < Number(du.oran)) };
   const tercihli = Boolean(en && du && en !== du && Number(en.oran) < Number(du.oran)), dto = DTO_BELIRSIZ.has(ulke.ad) ? igvVeri.dto?.[d] ?? null : null;
-  return { oran: dto?.oran && !tercihli ? null : en?.oran ?? null, gruplar: en?.gruplar ?? [], digerUlkeler: du?.oran ?? null, ek: sema.liste, ...satirYeri(igvVeri, satir, karar), dipnotlar, dto, tercihli };
+  return { oran: dto?.oran && !tercihli ? null : en?.oran ?? null, gruplar: en?.gruplar ?? [], digerUlkeler: du?.oran ?? null, ek: sema.liste, ...satirYeri(igvVeri, satir, karar, d, en?.gruplar), dipnotlar, dto, tercihli };
 }
 
 // Bütün ülkeler için GV, İGV ve EMY; aynı oranları alan ülkeler bir satırda toplanır (en düşük toplam önce).

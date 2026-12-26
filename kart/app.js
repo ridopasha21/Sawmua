@@ -409,6 +409,10 @@ async function ekBilgiler(d, tarih, ozet) {
       $('vergiler').insertBefore(dd, $('vergiler').children[2] ?? null); $('vergiler').insertBefore(dt, dd);
     }
   }
+  // Geçmiş yılda tabloda oranı olmayan ya da menşeye bağlı ek mali yükümlülük
+  const { donemUyarilari, uyariMetni } = await import('../modules/gumruk-tablosu.js');
+  if (aktif !== d) return;
+  for (const u of donemUyarilari(d, tarih, ulke?.ad)) gvDd?.append(el('p', 'Ek Mali Yükümlülük: ' + uyariMetni(u), u.menseBos ? 'muted' : 'degisim'));
   // V, VI, VII sayılı listeler
   if (!kosulluVeri) { try { kosulluVeri = await yukle('kosullu.json'); } catch { return; } }
   if (aktif !== d) return;

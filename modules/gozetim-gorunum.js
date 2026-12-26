@@ -1,5 +1,6 @@
 // Gözetim sonuçlarını çizer: GTİP kartında ayrıntılı, GTİP araştırmasında kısa.
 import { SON_DONEM } from './donem.js';
+import { guncelListeUyarisi } from './liste-donemi.js';
 import { gozetimBul, esikMetni, kuralCumlesi, esikKarsilastir, kiymetOku, yururlukDurumu, eskiMi, kaynakSatiri, tebligAdi, sayiTr, TURLER, BIRIMLER, trTarih } from './gozetim.js';
 
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -108,6 +109,8 @@ function olasiListe(olasi, acik) {
 export function gozetimCiz(kap, veri, gtip, { tarih = '', karsilastir = true } = {}) {
   const sonuc = gozetimBul(veri, gtip);
   kap.replaceChildren();
+  const gecmis = guncelListeUyarisi(tarih);
+  if (gecmis) kap.append(el('p', gecmis, 'gozetim-yok'));
   if (!sonuc.kesin.length) kap.append(el('p', sonuc.olasi.length
     ? 'Bu GTİP için doğrudan kayıt yok; ancak aynı alt pozisyonda kodu ' + SON_DONEM.yil + ' cetvelinde bulunmayan gözetim satırları var.'
     : 'Yürürlükteki gözetim tebliğlerinde bu GTİP için kayıt yok.', 'gozetim-yok'));
@@ -132,5 +135,6 @@ export function gozetimSatirlari(veri, gtip, { tarih = '' } = {}) {
     return p;
   });
   if (!kesin.length) satirlar.push(el('p', 'Gözetim · yürürlükteki gözetim tebliğlerinde kayıt yok (Mevzuat Bilgi Sistemi, kontrol ' + trTarih(veri.meta.kontrol) + ').' + (olasi.length ? ' Aynı alt pozisyonda kodu değişmiş ' + olasi.length + ' gözetim satırı var; GTİP kartında bak.' : ''), 'gozetim-satir muted'));
-  return satirlar;
+  const gecmis = guncelListeUyarisi(tarih);
+  return gecmis ? [el('p', 'Gözetim · ' + gecmis, 'gozetim-satir'), ...satirlar] : satirlar;
 }

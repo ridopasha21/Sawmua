@@ -9,7 +9,7 @@ import { gtipTaxes, taxGuidance, taxPeriodText, taxRateText } from './gtip-tax.j
 import { kulceDusumluKdv, requiresSpecialExcise } from './ithalat-otv-kdv.js?v=kulce-kdv';
 import { kulturUygulanmaz, kulturKesintisi, KULTUR_KAYNAK } from './kultur-kesintisi.js?v=kemt-kultur';
 import { trtBandrolSatirlari, trtOlasi, RESMI } from './vergi-onlem.js';
-import { dtoDipnotu, emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
+import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from './gumruk-tablosu.js';
 import { maktuTabani, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
 import { GRUP_ADLARI, dtoMetni, gtsDisiMetni, menseIgv, menseOrani, ulkeBul } from './mense.js';
 import { kapsamUyarisi } from './veri-kapsami.js';
@@ -178,9 +178,12 @@ export function kalemHesapla(g, { mense: menseVeri = null } = {}) {
 
   // 2) İGV ve EMY: menşe ülke sütunu
   if (mk?.igv && !elleMi('igv')) { vergiler.igv = { rate: mk.igv.percent }; bilgi.igv = { kaynak: 'mense', metin: yuzde(mk.igv.percent), dayanak: mk.igv.authority, url: mk.igv.source }; }
+  const uyarilar = oto ? donemUyarilari(d, tarih, g.mense) : [], kesinUyari = uyarilar.filter(u => !u.menseBos).map(uyariMetni).join(' ');
+  notlar.push(...uyarilar.filter(u => u.menseBos).map(uyariMetni));
   if (oto && !elleMi('emy')) {
     const gv = kayit.find(r => r.kind === 'GV'), emy = mk?.gv ? mk.emy : gtipTaxes(d, tarih).find(r => r.kind === 'GV')?.emy ?? null;
-    if (emy && Number(emy) > 0) { vergiler.emy = { rate: emy }; bilgi.emy = { kaynak: mk?.gv ? 'mense' : 'oto', metin: yuzde(emy), dayanak: (gv?.authority ?? mk?.gv?.authority ?? 'İthalat Rejimi Kararı').split(',')[0] + ', IV sayılı Liste', url: gv?.source }; }
+    if (kesinUyari) bekleyen.emy = 'EMY’yi elle yaz; uygulanmıyorsa 0 gir. ' + kesinUyari;
+    else if (emy && Number(emy) > 0) { vergiler.emy = { rate: emy }; bilgi.emy = { kaynak: mk?.gv ? 'mense' : 'oto', metin: yuzde(emy), dayanak: (gv?.authority ?? mk?.gv?.authority ?? 'İthalat Rejimi Kararı').split(',')[0] + ', IV sayılı Liste', url: gv?.source }; }
     else if (duEmy) bekleyen.emy = 'Menşe ülkeyi seç ya da EMY’yi yaz (DTÖ üyesi ülkede 0). Dipnot: ' + duEmy;
     else if (mk?.emyDto) bekleyen.emy = 'DTÖ üyesi olmayan ülke için EMY dipnotla geliyor: ' + mk.emyDto + ' Tutarı hesaplayıp yaz; ülke DTÖ üyesiyse 0 gir.';
     else {

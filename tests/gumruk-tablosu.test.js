@@ -31,7 +31,7 @@ test('her GTİP için otomatik GV/İGV; bileşik oran ve pencere dışı tarih o
   assert.deepEqual([getCustomsRate('GV','6403.99.98.00.00',d).percent,getCustomsRate('İGV','6403.99.98.00.00',d).percent],['7','40']);
   assert.equal(getCustomsRate('GV','9101.11.00.00.00',d),null);          // %4,5 MIN 0,3 EUR MAX 0,8 EUR: bileşik
   assert.equal(getCustomsRate('GV','3303.00.10.00.00','2027-01-01'),null);
-  assert.equal(getCustomsRate('GV','3303.00.10.00.00','2025-12-31'),null);
+  assert.equal(getCustomsRate('GV','3303.00.10.00.00','2025-01-31'),null);
   assert.equal(getCustomsRate('GV','3303.00',d),null);                   // 12 hane değil
 });
 
