@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Menşe Rehberi'nde “TEV Doğar mı?”
+
+- Dahilde işlemede vergisi ödenmeden gelen girdiyle üretilen eşya ihraç edilirken telafi edici vergi (TEV) doğar mı; varış ülkesi, belge, ürünün faslı ve girdinin menşei seçilince dayanağıyla görünür. Bütün anlaşma ülkeleri tek tabloda.
+- Sonuçlar anlaşmaların menşe yönetmeliklerinden, GK m.194'ten, DİR Tebliği m.33'ten ve Ticaret Bakanlığının 27.3.2026 tarihli yazısından çıkarıldı. Kaynakların ayrıldığı ve doğrulanamayan yerler sayfada belirtilir; hiçbiri sıfır sayılmaz.
+- Muayene Kontrol'deki TEV hesabı ile bu sekme birbirine bağlandı. Tutar hesabı değişmedi.
+
 ## 26.12.2026: Tarife izahnamesi tamamlandı (Fasıl 28–40)
 
 - Son on üç fasıl eklendi: kimya, ilaç, gübre, boya, kozmetik, sabun, plastik ve kauçuk (28–40). GTİP kartı artık izahnamedeki bütün fasılların (1–97) açıklamasını gösteriyor. Kaynak aynı tebliğin eki, yöntem aynı.
