@@ -55,12 +55,6 @@ durdur.hidden = false;
 if (oynuyor) goster(1);
 new IntersectionObserver(([g]) => { if (g.isIntersecting && !gorunur && oynuyor) bastan(); gorunur = g.isIntersecting; kur(); }, { threshold: .3 }).observe(kok);
 
-// “Muayene yapıyorum” satırı aşağıdaki Muayene başlığını açar ve ona götürür. Betik çalışmazsa bağlantı yine başlığa iner.
-const muayene = document.getElementById('muayene');
-const muayeneAc = () => { muayene.parentElement.open = true; muayene.scrollIntoView({ block: 'start', behavior: animasyonAcik() ? 'smooth' : 'auto' }); muayene.focus({ preventScroll: true }); };
-document.querySelector('.basla-liste a[href="#muayene"]').addEventListener('click', e => { e.preventDefault(); muayeneAc(); });
-if (location.hash === '#muayene') muayeneAc();
-
 // Açılış sahnesi: siteye ilk girişte oynar (karar: index.html başındaki betik), dokununca sayfaya dönüşür.
 const kapak = document.documentElement.classList;
 const sahneAc = () => import('./anasayfa-yolculuk.js').then(m => m.oynat({ kapat: () => tercih(false) })).catch(() => kapak.remove('acilis'));
