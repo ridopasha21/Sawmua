@@ -259,24 +259,26 @@ async function eskiDonemKaydi(d, tarih) {
 // Yıllar arası kod değişikliği (modules/korelasyon.js). Veri yüklenemezse kart etkilenmez.
 const yilSayfasi = d => '../tarife-yil/?gtip=' + d;
 const gecisBul = async d => {
-  const { gecislerYukle, kodDurumu, dayanakMetni } = await import('../modules/korelasyon.js');
-  const sonuc = (await gecislerYukle()).map(g => ({ g, r: kodDurumu(g, d) })).filter(x => x.r).at(-1);
-  return sonuc && { ...sonuc, dayanakMetni };
+  const { gecislerYukle, kodDurumu, dayanakMetni, bugunkuKodlar } = await import('../modules/korelasyon.js');
+  const gecisler = await gecislerYukle(d.slice(0, 2)), sonuc = gecisler.map(g => ({ g, r: kodDurumu(g, d) })).filter(x => x.r).at(-1);
+  return sonuc && { ...sonuc, dayanakMetni, bugun: bugunkuKodlar(d, gecisler) };
 };
+const kodListesi = (k, n = 8) => k.slice(0, n).join(', ') + (k.length > n ? ' ve ' + (k.length - n) + ' kod daha' : '');
 async function kaldirilanKod(d, metin) {
   const x = await gecisBul(d).catch(() => null);
   if (istenen !== d) return;
   const p = $('bos-degisim');
   p.replaceChildren(Object.assign(el('a', x ? 'Kodun yıllara göre durumunu gör →' : 'Önceki yılların ağacında ara →'), { href: yilSayfasi(d) })); p.hidden = false;
   if (x?.r.tur === 'kalkan') metin.textContent = noktaliGuvenli(d) + ' ' + tr(x.g.yururluk) + ' tarihinde cetvelden kaldırıldı (' + x.g.karar + '). ' +
-    (x.r.y.length ? 'Olası yeni kodlar: ' + x.r.y.map(noktaliGuvenli).join(', ') + '. ' : '') + x.dayanakMetni(x.r);
+    (x.bugun.kodlar.length ? 'Bugünkü cetveldeki olası kodlar: ' + kodListesi(x.bugun.kodlar.map(noktaliGuvenli)) + '. ' : '') +
+    (x.bugun.kodlar.join() === x.r.y.join() ? x.dayanakMetni(x.r) : x.bugun.kodlar.length ? 'Kod sonra yine değişmiş; değişiklikler sırayla izlendi.' + (x.bugun.resmi ? '' : ' Resmî eşleştirme değildir; eşyaya uyanı seç.') : 'Karşılığı doğrulanmadı. Pozisyonun yeni hâline bak.');
 }
 async function kodDegisimi(d) {
   const kap = $('kod-degisim'); kap.hidden = true; $('agac-yil').href = yilSayfasi(d);
   const x = await gecisBul(d).catch(() => null);
   if (aktif !== d || !x) return;
   const { g, r } = x, eski = r.eskiler?.map(e => noktali(e.kod)) ?? [];
-  const metin = r.tur === 'eklenen' ? 'Bu kod ' + tr(g.yururluk) + ' tarihinde açıldı (' + g.karar + ').' + (eski.length ? ' Önceki kod olabilir: ' + eski.join(', ') + ' (' + (r.eskiler.every(e => e.d === 'resmi') ? 'resmî eşleştirme' : 'resmî eşleştirme değil') + ').' : '')
+  const metin = r.tur === 'eklenen' ? 'Bu kod ' + tr(g.yururluk) + ' tarihinde açıldı (' + g.karar + ').' + (eski.length ? ' Önceki kod olabilir: ' + kodListesi(eski, 4) + ' (' + (r.eskiler.every(e => e.d === 'resmi') ? 'resmî eşleştirme' : 'resmî eşleştirme değil') + ').' : '')
     : r.tur === 'degisen' ? 'Bu kodun cetveldeki tanımı ' + tr(g.yururluk) + ' tarihinde değişti (' + g.karar + ').'
     : 'Bu kod ' + tr(g.yururluk) + ' tarihinde kaldırılmıştı (' + g.karar + ').';
   kap.replaceChildren(el('strong', 'Kod değişikliği: '), metin, ' ', Object.assign(el('a', 'Yıllara göre gör →'), { href: yilSayfasi(d) }));
