@@ -24,7 +24,7 @@ from pathlib import Path
 import openpyxl
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
-NOTE = re.compile(r'^\s*\((\d+)\)\s*(.+)$', re.S)
+NOTE = re.compile(r'^\s*\((\d+|[^\W\d_])\)\s*(.+)$', re.S)      # İGV’de harfli dipnotlar da var: (a), (ç)
 NUM = re.compile(r'^\s*(\d+(?:[.,]\d+)?)\s*(?:\((\d+)\))?\s*$')
 
 
@@ -104,7 +104,7 @@ def collect(zip_path, wanted, kind, log):
         for i, r in enumerate(rows, 1):
             cells = list(r) + [None] * 20
             first = '' if cells[0] is None else str(cells[0]).strip()
-            if re.fullmatch(r'\(\d+\)', first):  # numara ve metin ayrı hücrelerde
+            if re.fullmatch(r'\((?:\d+|[^\W\d_])\)', first):  # numara ve metin ayrı hücrelerde
                 first = first + ' ' + ' '.join(str(c).strip() for c in cells[1:] if c is not None and str(c).strip())
             m = NOTE.match(first)
             if m and not code12(first):
@@ -114,7 +114,7 @@ def collect(zip_path, wanted, kind, log):
             if not gtip:
                 continue
             value, cell_note = rate(cells[du])
-            foot = re.findall(r'\d+', str(cells[1] or ''))
+            foot = re.findall(r'\d+' if kind == 'GV' else r'\d+|(?<=\()[^\W\d_](?=\))', str(cells[1] or ''))
             if cell_note:
                 foot.append(cell_note)
             if value is None:
@@ -122,7 +122,7 @@ def collect(zip_path, wanted, kind, log):
                 out.setdefault(gtip, []).append(None)
                 continue
             emy = rate(cells[emy_du])[0] if emy_du is not None else None
-            out.setdefault(gtip, []).append((value, src, i, sorted(set(foot), key=int), emy if emy not in (None, '0') else ''))
+            out.setdefault(gtip, []).append((value, src, i, sorted(set(foot), key=lambda n: (not n.isdigit(), int(n) if n.isdigit() else 0, n)), emy if emy not in (None, '0') else ''))
         notes[src] = sheet_notes
     final = {}
     for gtip, entries in out.items():

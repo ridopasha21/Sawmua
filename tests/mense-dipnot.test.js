@@ -8,6 +8,8 @@ import { bosGirdi, kalemHesapla, menseKurali, rejimUygula } from '../modules/hes
 
 const T = '2026-12-01', oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url)));
 const gv = gunlukUlkeVerisi(oku('ulkeler.json'), 'GV', T), igv = gunlukUlkeVerisi(oku('igv-ulkeler.json'), 'İGV', T);
+const oku25 = ad => JSON.parse(readFileSync(new URL('../data/arsiv/2025/' + ad, import.meta.url)));
+const gv25 = oku25('ulkeler.json'), igv25 = oku25('igv-ulkeler.json');
 const oran = (d, u) => { const m = menseOrani(gv, d, ulkeBul(u)); return [m.GV.oran, m.EMY?.oran ?? null]; };
 
 test('dipnottaki oran, DÜ payı ve EMY payı ülkeye uygulanır', () => {
@@ -133,4 +135,24 @@ test('tam hesap: GV’si elle girilen kodda İGV ülkenin oranıyla gelir', () =
 test('yalnız EMY düştüğünde de menşe belgesi uyarısı verilir', () => {
   assert.match(hesap('030314100000', 'İran').notlar.join(' '), /menşe belgesiyle uygulanır/);
   assert.doesNotMatch(hesap('030314100000', 'ABD').notlar.join(' '), /menşe belgesiyle uygulanır/);
+});
+
+test('sütunun hücresindeki dipnotlar: “0(1) (2)” boş kalmaz, ülkeye özgü olan uygulanır', () => {
+  const gvO = (d, u) => menseOrani(gv, d, ulkeBul(u))?.GV?.oran;
+  assert.deepEqual(['Almanya', 'Birleşik Krallık', 'Çin'].map(u => gvO('870321101000', u)), ['0', '0', '10']);
+  assert.equal(gvO('870321101000', 'Venezuela'), '10');       // 1. sütundadır ama dipnot Diğer Ülkeler oranını verir
+  assert.equal(gvO('330112100000', 'Almanya'), '0');
+});
+
+test('7480 sayılı Karar: altı kodda ek mali yükümlülük 31.01.2026’ya kadar istenir, 01.02.2026’da kalkar (10804)', () => {
+  const emy = (d, tarih, mense) => kalemHesapla({ ...bosGirdi(tarih), ad: 'x', gtip: d, kiymet: '100000', mense }, tarih < '2026' ? { gv: gv25, igv: igv25 } : { gv: oku('ulkeler.json'), igv: oku('igv-ulkeler.json') }).eksik.find(x => x.key === 'emy')?.neden ?? '';
+  for (const t of ['2025-06-01', '2026-01-31']) {
+    assert.match(emy('711419000011', t, 'Birleşik Arap Emirlikleri'), /7480 sayılı Karar/, t);
+    assert.match(emy('711319000011', t, 'Hindistan'), /%20/, t);
+    assert.match(emy('711319000011', t, ''), /7480/, t);
+    for (const u of ['Katar', 'Ukrayna', 'Venezuela']) { assert.match(emy('711419000011', t, u), /doğrulanmadı/); assert.doesNotMatch(emy('711419000011', t, u), /%20/); }
+    for (const [d, u] of [['711319000011', 'Almanya'], ['711319000011', 'Birleşik Arap Emirlikleri'], ['711420000000', 'Güney Kore']]) assert.equal(emy(d, t, u), '', [t, d, u].join(' '));
+  }
+  for (const d of ['711319000011', '711319000012', '711320000000', '711419000011', '711420000000', '711590000021']) for (const u of ['Birleşik Arap Emirlikleri', 'Hindistan', '']) assert.equal(emy(d, '2026-02-01', u), '', d + u);
+  assert.deepEqual(['2026-01-31', '2026-02-01'].map(t => menseIgv(gunlukUlkeVerisi(oku('igv-ulkeler.json'), 'İGV', t), gunlukUlkeVerisi(oku('ulkeler.json'), 'GV', t), '711419000011', ulkeBul('Birleşik Arap Emirlikleri')).oran), ['28', '48']);
 });

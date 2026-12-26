@@ -13,6 +13,7 @@ import { tpsaYukle } from '../modules/tpsa.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
 import { btbIndexYukle, btbKod, btbTaramaNotu, resimUrl, noktali as btbNoktali } from '../modules/btb.js';
 import { btbYurtdisiKur } from '../modules/btb-yurtdisi.js?v=cross';
+import { taricUrl } from '../modules/taric.js';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 import { BELGELER } from '../data/mevzuat.js';
 import { atifAcici, atifliMetin, atifVarMi, metinAnahtari } from '../modules/madde-metni.js';
@@ -232,9 +233,11 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   izahnameCiz(d);
 
   const li = (...c) => { const l = el('li'); l.append(...c); return l; };
+  const taric = taricUrl(d);
   $('baglantilar').replaceChildren(
     li(dis('TARA’da güncel tarife ve önlemler', 'https://uygulama.gtb.gov.tr/Tara/TarifeBasitArama')),
     li(dis('Bağlayıcı Tarife Bilgisi araması', 'https://uygulama.gtb.gov.tr/BTBBasvuru/BtbWebArama')),
+    ...(taric ? [li(dis('AB’de uygulanan vergi (TARIC, Türkiye çıkışlı)', taric), el('span', ' · İhracat için. İlk 8 haneyle açılır; eşya tanımını karşılaştır, AB’nin 10 haneli kodunu orada seç.', 'muted'))] : []),
     li(Object.assign(el('a', 'Tarife çalışmada aç'), { href: '../tarife/?gtip=' + d })),
     li(Object.assign(el('a', 'Mevzuat ve rehberler'), { href: '../mevzuat/' })),
   );
@@ -390,7 +393,7 @@ async function ekBilgiler(d, tarih, ozet) {
     const blok = el('div', '', 'mense-blok');
     if (!igvGecerli) blok.append(el('p', 'Menşe ' + ulke.ad + ': ' + aralikDisiMetni(igvVeri)));
     else if (!iv) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu GTİP İGV eklerinde yok; İGV uygulanmaz.'));
-    else if (iv.elle) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu tarih için İGV otomatik verilmiyor. 11508 sayılı Kararın geçiş maddesi (geçici m.1) yoruma açık; oranı elle doğrula.'));
+    else if (iv.elle) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu tarih için İGV otomatik verilmiyor. Kararın geçiş maddesine (geçici m.1) göre hangi oranın uygulanacağı kesin değil; oranı elle doğrula.'));
     else if (iv.oran === null && iv.dto) blok.append(el('p', dtoMetni(ulke, iv.dto.metin)));
     else {
       if (iv.dto) blok.append(el('p', dtoMetni(ulke, iv.dto.metin), 'degisim'));
