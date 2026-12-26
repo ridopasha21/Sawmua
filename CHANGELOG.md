@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Araştırma kartında AB vergisine (TARIC) bağlantı
+
+- Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.
+- Siteye AB oranı alınmadı; vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Ana sayfada yalnız arama
 
 - “Ne yapmak istiyorsun?” bölümü kalktı; başlangıç yeri en üstteki arama alanı. O bölümdeki sekiz iş (“yurt dışından sipariş verdim”, “muayene yapıyorum” gibi) aramada bulunur. Bütün bölümler yerinde.
