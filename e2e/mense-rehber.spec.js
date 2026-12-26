@@ -93,6 +93,8 @@ test('Menşe: TEV doğar mı? Ülke, belge ve girdiye göre sonuç gelir, TEV he
   await f.locator('[name=varis]').selectOption('Norveç'); await f.locator('[name=mense]').selectOption('Çin'); await f.locator('[name=beyanUlke]').selectOption('Kosova'); await expect(baslik).toHaveText('DOĞRULANMADI Tam kümülasyon bağı Türkiye için teyit edilmedi');
   await f.locator('[name=tarih]').fill('2026-08-31'); await expect(baslik).toHaveText('VAR TEV doğar'); await f.locator('[name=tarih]').fill('2026-12-26');
   await f.locator('[name=mense]').selectOption('Arnavutluk'); await f.locator('[name=girdiBelge]').selectOption('sifir');
+  await f.locator('[name=varis]').selectOption('Katar'); await expect(baslik).toHaveText('DOĞRULANMADI TEV doğup doğmadığı teyit edilmedi');
+  await f.locator('[name=varis]').selectOption('Güney Kore'); await expect(baslik).toHaveText('YOK TEV doğmaz');
   await f.locator('[name=varis]').selectOption('Almanya'); await expect(baslik).toHaveText('TUTAR 0 Yükümlülük var, ödenecek tutar 0');
   await f.locator('[name=varis]').selectOption('Şili'); await f.locator('[name=girdiBelge]').selectOption(''); await expect(f.locator('[data-tev=kapsam]')).toContainText('anlaşmanın uygulandığı türden');
   await page.getByText('Bütün anlaşma ülkeleri tek bakışta').click();

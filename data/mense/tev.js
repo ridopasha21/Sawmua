@@ -13,12 +13,13 @@ export const YAZI_URL = 'https://dkib.org.tr/files/downloads/Revize%20PEM%20Mens
  * atr: gümrük birliği; üçüncü ülke girdisi · pem: yalnız 50-63. fasıl (PEM m.18) · pem2012: bütün ürünler, kümülasyonsuz ürün dışında (PEM 2012 m.17)
  * genel: bütün ürünler · yok: yönetmelikte yasak maddesi yok
  */
-export const YASAK = { atr: 'Üçüncü ülke girdisi', pem: 'Yalnız 50-63. fasıl', pem2012: 'Bütün ürünler; kümülasyonsuz ürün hariç', genel: 'Bütün ürünler', yok: 'Yasak yok' };
+export const YASAK = { atr: 'Üçüncü ülke girdisi', pem: 'Yalnız 50-63. fasıl', pem2012: 'Bütün ürünler; kümülasyonsuz ürün hariç', genel: 'Bütün ürünler', yok: 'Yönetmelikte yasak maddesi yok' };
 
 const PEM = (basla, ek = {}) => ({ belge: 'eur1', belgeAd: 'EUR.1 veya menşe beyanı', yasak: 'pem', basla, dayanak: ['pem:m.18', 'tevyazi:Genel'], ...ek });
 const YOK = (id, belge, belgeAd, ek = {}) => ({ belge, belgeAd, yasak: 'yok', dayanak: ['kanun:m.194'], yonetmelik: id, ...ek });
 // Bakanlığın menşe sunumları (22.3.2022 ve Mayıs 2022, ihracatçılara): açıklamadır, dayanak yönetmeliktir. https://oaib.org.tr/Uploads/haberler_view/90d1146941706904b4b3bad14c4189b0.pdf
-const SUNUM = { teyit: true, bilgi: 'Bakanlığın 2022 tarihli menşe sunumu da bu anlaşmada geri ödeme yasağı bulunmadığını yazar.' };
+const SUNUM = { teyit: true, bilgi: 'Bakanlığın 22.3.2022 tarihli menşe sunumu da bu anlaşmada geri ödeme yasağı ve TEV yükümlülüğü bulunmadığını yazar.' };
+const SUNUM_TTA = { teyit: true, bilgi: 'Bakanlığın Mayıs 2022 tarihli anlaşma sunumu da bu anlaşmada geri ödeme yasağı bulunmadığını yazar.' };
 const BARSELONA = { ikiliIstisna: true };   // PEM m.18/5: Mısır, Fas, Filistin
 /** Kapsam sorusu. girdi: yasak yalnız anlaşmanın uygulandığı türden girdiyi kapsar (Şili ve Maldivler m.17/5, PEM 2012 m.17/6). urun: AB’ye EUR.1 yalnız 1/98 sayılı Karar tavizindeki tarım ürününe düzenlenir. */
 export const KAPSAM_SORU = { girdi: 'Girdi, bu anlaşmanın uygulandığı türden mi?', urun: 'Ürün, AB ile 1/98 sayılı Karar’daki tarım tavizinin kapsamında mı?' };
@@ -50,7 +51,7 @@ export const TEV_VARIS = {
   kore: [YOK('kore', 'beyan', 'Menşe beyanı', SUNUM)], singapur: [YOK('singapur', 'beyan', 'Menşe beyanı', SUNUM)],
   morityus: [YOK('morityus', 'eur1', 'EUR.1 veya fatura beyanı')], venezuela: [YOK('venezuela', 'eur1', 'EUR.1')],
   bae: [YOK('bae', 'truae', 'TR-UAE Menşe İspat Belgesi veya menşe beyanı')], katar: [YOK('katar', 'eur1', 'EUR.1 veya fatura beyanı')],
-  azerbaycan: [YOK('azerbaycan', 'traz', 'TR-AZ Menşe İspat Belgesi', SUNUM)], iran: [YOK('iran', 'iran', 'İran Menşe İspat Belgesi', SUNUM)],
+  azerbaycan: [YOK('azerbaycan', 'traz', 'TR-AZ Menşe İspat Belgesi', SUNUM_TTA)], iran: [YOK('iran', 'iran', 'İran Menşe İspat Belgesi', SUNUM_TTA)],
   pakistan: [YOK('pakistan', 'turpak', 'TUR-PAK Menşe İspat Belgesi')], ozbekistan: [YOK('ozbekistan', 'eur1', 'EUR.1')],
   d8: [YOK('d8', 'd8', 'D-8 Menşe İspat Belgesi')], tps: [YOK('tps', 'tps', 'TPS-OIC Menşe İspat Belgesi')],
 };

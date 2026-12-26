@@ -218,16 +218,23 @@ test('geçirgenlik: Tunus’tan 2012 belgesiyle gelen girdi PEM m.58 şartların
   assert.deepEqual([null, 'sifir', 'yok'].map(girdiBelge => d({ ...g, girdiBelge })), ['sart', 'sart', 'var']); assert.match(madde('pem', 58).t, /2012 kurallarına ilişkin mevzuat/);
 });
 
-test('yasak maddesi olmayan ülkeler YOK', () => {
-  for (const varis of ['Birleşik Krallık', 'Güney Kore', 'Singapur', 'Malezya', 'Morityus', 'Venezuela', 'Birleşik Arap Emirlikleri', 'Katar'])
-    assert.equal(d({ varis, belge: varisYollari(varis)[0].belge, mense: 'Çin', tekstil: true }), 'yok', varis);
-});
-
-test('yasak maddesi olmayan anlaşmada Bakanlık açıklaması yoksa Tebliğ m.33/4 ile Kanun yan yana yazılır', () => {
-  assert.match(madde('dir', 33).t, /\(4\)[^\n]*ilgili anlaşmanın lehte hükümleri saklı kalmak kaydıyla ödenir/); assert.match(madde('kanun', 194).t, /koşuluna bağlı olması halinde/);
-  const u = varis => tevSonuc({ varis, belge: varisYollari(varis)[0].belge, mense: 'Çin' }).uyarilar.join(' ');
-  for (const varis of ['Katar', 'Birleşik Arap Emirlikleri', 'Morityus', 'Venezuela']) assert.match(u(varis), /m\.33\/4[^]*GK m\.194\/1/, varis);
-  for (const varis of ['Güney Kore', 'Singapur', 'Azerbaycan', 'Malezya', 'Birleşik Krallık']) assert.doesNotMatch(u(varis), /m\.33\/4/, varis);
+test('yasak maddesi olmayan anlaşma: Bakanlık açıklaması varsa YOK, açıklaması olmayan STA DOĞRULANMADI, TTA ve çok taraflı YOK', () => {
+  assert.match(madde('dir', 33).t, /\(4\)[^\n]*Serbest Ticaret Anlaşması imzalanmış bir ülkeye[^\n]*bu ülke menşeli olmayan[^\n]*ilgili anlaşmanın lehte hükümleri saklı kalmak kaydıyla ödenir/); assert.match(madde('kanun', 194).t, /koşuluna bağlı olması halinde/);
+  const u = (varis, belge = varisYollari(varis)[0].belge, ek = {}) => tevSonuc({ varis, belge, mense: 'Çin', ...ek });
+  for (const varis of ['Birleşik Krallık', 'Güney Kore', 'Singapur', 'Malezya']) { const s = u(varis); assert.equal(s.durum, 'yok', varis); assert.match(s.uyarilar.join(' '), /Bakanlı/, varis); assert.doesNotMatch(s.uyarilar.join(' '), /m\.33\/4/); }
+  for (const varis of ['Güney Kore', 'Singapur']) assert.match(u(varis).uyarilar.join(' '), /22\.3\.2022/);
+  for (const varis of ['Katar', 'Birleşik Arap Emirlikleri', 'Morityus', 'Venezuela']) {
+    for (const girdiBelge of [null, 'sifir', 'oranli', 'yok']) { const s = u(varis, undefined, { girdiBelge }); assert.equal(s.durum, 'belirsiz', varis); assert.match(s.neden, /GK m\.194\/1[^]*m\.33\/4[^]*İdareden doğrula/); assert.ok(s.dayanak.includes('dir:m.33') && s.dayanak.includes('kanun:m.194')); }
+    // Varış ülkesinin kendi menşeli, belgeli girdisi: iki metin de vergi aramaz
+    assert.deepEqual([null, 'sifir', 'oranli', 'yok'].map(girdiBelge => u(varis, undefined, { mense: varis, girdiBelge }).durum), ['belirsiz', 'yok', 'yok', 'belirsiz'], varis);
+    assert.equal(u(varis, 'yok').durum, 'yok', 'menşe belgesi düzenlenmediyse m.33/4 de uygulanmaz');
+  }
+  for (const [varis, belge] of [['Azerbaycan', 'traz'], ['İran', 'iran'], ['Pakistan', 'turpak'], ['Özbekistan', 'eur1'], ['Pakistan', 'd8'], ['Pakistan', 'tps']]) assert.equal(u(varis, belge).durum, 'yok', varis + belge);
+  for (const [varis, belge] of [['Pakistan', 'turpak'], ['Özbekistan', 'eur1']]) assert.match(u(varis, belge).uyarilar.join(' '), /m\.33\/4 yalnız serbest ticaret anlaşmasını anar/);
+  // m.33/4 ülkeyi anar: STA ülkesine D-8 ya da TPS-OIC belgesiyle ihracat da kesin değildir
+  for (const [varis, belge] of [['Katar', 'tps'], ['Malezya', 'd8']]) { const s = u(varis, belge); assert.equal(s.durum, 'belirsiz', varis + belge); assert.match(s.neden, /serbest ticaret anlaşması da var/); }
+  // Yeni bir STA açıklama kaydı olmadan “yok” yazılırsa sonuç kesin çıkmaz
+  assert.deepEqual(Object.entries(TEV_VARIS).filter(([id, l]) => anlasmaBul(id).tur === 'STA' && l.some(y => y.yasak === 'yok' && !y.teyit)).map(([id]) => id).sort(), ['bae', 'katar', 'morityus', 'venezuela']);
 });
 
 test('belge yoksa, anlaşma yoksa, eski tarihte ve İsrail’de', () => {
