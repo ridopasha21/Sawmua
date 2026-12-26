@@ -102,6 +102,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - [x] İhracat ve Özel Gümrük Rejimleri’nin yeni içeriği 26.12.2026’da proje sahibinin onayıyla yayımlandı (#309).
 - [ ] Akademi: eksik dersler ve ders başına 1000 soru hedefi; sayıyı tutturmak için gereksiz soru eklenmez. 2018 ve 2020 sınavlarının soruları kopyalanmaz.
 - [ ] Ek mali yükler (Kültür Fonu, TEV, çevre katkı payı vb.) ve diğer belge ve kısıtlar: eksik kalan var mı bakılacak.
+- [x] Kullanılmış makine ithalatı (26.12.2026): Bu konuda bilgi arayan biri işini bizde kolayca halledebilsin; ayrı sayfa olmasın, Araştırma ve GTİP Sörfü’nün içine yerleşsin. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (#320).
 - [ ] ABD CROSS için otomatik arşiv ve kamuya açık görseller doğrulanmadı.
 - [ ] Eğitim içeriğini onaylayacak kişi, ikinci bakımcı ve siteyi sınayacak memurlar belli değil.
 

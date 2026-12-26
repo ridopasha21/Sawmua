@@ -1,11 +1,10 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Yıllara göre tarife ve kod değişiklikleri
+## 26.12.2026: Kullanılmış makine soruları Araştırma ve GTİP Sörfü'nde
 
-- Yeni sayfa `tarife-yil/`: yıl seçilir, o yılın tarife ağacı gelir. Kodu değişen satırlar işaretlidir; koda dokununca hangi yıl var olduğu, ne zaman açıldığı ya da kaldırıldığı ve olası karşılığı görünür. Araştırma’daki tarife ağacından ve Tarife çalışma’dan açılır.
-- Araştırma kartı, kodu değişmişse bunu ve önceki kodu yazar. Kaldırılan kod aranınca olası yeni kodlar gösterilir.
-- Şimdilik 2026 cetveli ve 11507 sayılı Kararın değişikliği (11.07.2026: 44 kaldırılan, 94 açılan kod) var. Resmî eşleştirme tablosu bulunamadığı için karşılıklar “resmî eşleştirme değildir” notuyla durur.
-- Düzeltme: 8481.90.00.00.21–29, 8708.93.90.00.31–39 ve 8536.50.80.00.10 tarife ağacında yanlış başlığın altındaydı; “Bor nitrür” yazımı Karardaki gibi oldu. Kodlar ve oranlar değişmedi.
+- Kullanılmış eşya satırında kısa sorular açılır: üretim yılı, yatırım teşvik belgesi, ağırlık ve adet. Aranacak izin (0970 ya da 0962), asgari kıymet, uymayan şart, başvuru yolu ve belgeler aynı yerde yazar. Sorular makineye göre değişir; cevaplar kaydedilmez ve gönderilmez. Kaynak: İthalat 2026/9.
+- “İkinci el torna tezgahı” gibi aramalarda konu sözü ayrılır, eşyanın adı aranır. Sörf’teki rozet kıymet ve yaş sınırını da yazar (ör. Kullanılmış 15 $/kg).
+- 2026 dışındaki tarihte eski kıymetle hesap yapılmaz. Proje sahibinin isteği ve onayıyla; ayrı sayfa açılmadı.
 
 ## 26.12.2026: Kullanılmış eşya listesinde 14 kod düzeltildi
 
@@ -25,6 +24,13 @@
 ## 26.12.2026: Veri PR’ları denetim ve onay bekler
 
 - Oran, GTİP, liste ya da vergi hesabı değiştiren PR’lar artık öbür yardımcının resmî kaynak kontrolünü ve proje sahibinin onayını bekler; testlerin geçmesi yetmez. Yalnız çalışma kuralları değişti, sitede değişiklik yok.
+
+## 26.12.2026: Yıllara göre tarife ve kod değişiklikleri
+
+- Yeni sayfa `tarife-yil/`: yıl seçilir, o yılın tarife ağacı gelir. Kodu değişen satırlar işaretlidir; koda dokununca hangi yıl var olduğu, ne zaman açıldığı ya da kaldırıldığı ve olası karşılığı görünür. Araştırma’daki tarife ağacından ve Tarife çalışma’dan açılır.
+- Araştırma kartı, kodu değişmişse bunu ve önceki kodu yazar. Kaldırılan kod aranınca olası yeni kodlar gösterilir.
+- Şimdilik 2026 cetveli ve 11507 sayılı Kararın değişikliği (11.07.2026: 44 kaldırılan, 94 açılan kod) var. Resmî eşleştirme tablosu bulunamadığı için karşılıklar “resmî eşleştirme değildir” notuyla durur.
+- Düzeltme: 8481.90.00.00.21–29, 8708.93.90.00.31–39 ve 8536.50.80.00.10 tarife ağacında yanlış başlığın altındaydı; “Bor nitrür” yazımı Karardaki gibi oldu. Kodlar ve oranlar değişmedi.
 
 ## 26.12.2026: Akademi’nin bölüm testi on bire ayrıldı
 
