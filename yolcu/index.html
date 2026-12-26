@@ -48,7 +48,7 @@
 <section id="vergi" role="tabpanel" aria-labelledby="t-vergi" class="tasit-bolum no-print" hidden>
   <div class="panel tasit-form">
     <h2>Tek ve maktu vergi (Karar m.62–63)</h2>
-    <p class="muted">Bu hesap, Ek-9 dışında kalan ve tek başına 1500 Avro’yu geçmeyen ticari olmayan eşya içindir. Avro kurunu elle gir.</p>
+    <p class="muted">Bu hesap, Ek-9 dışında kalan ve tek başına 1500 Avro’yu geçmeyen ticari olmayan eşya içindir. Avro kuru bugün için TCMB’den gelir; başka günün işlemi için elle yaz.</p>
     <div class="tasit-alanlar">
       <label>Toplam kıymet (TL)<input id="tm-kiymet" inputmode="decimal" placeholder="Örn. 45000"></label>
       <label>1 Avro (TL)<input id="tm-kur" inputmode="decimal" placeholder="Örn. 45,20"></label>
@@ -56,6 +56,7 @@
       <label>Eşya nereden geldi?<select id="tm-ab"><option value="0">AB dışı ülke</option><option value="1">AB ülkesinden doğrudan</option></select></label>
       <label>ÖTV (IV) sayılı listede mi?<select id="tm-otv4"><option value="0">Hayır</option><option value="1">Evet</option></select></label>
     </div>
+    <p class="muted" id="tm-kur-not" aria-live="polite" hidden></p>
     <div class="tasit-dugmeler"><button type="button" class="primary" id="tm-hesapla">Hesapla</button></div><div id="tm-sonuc" aria-live="polite"></div>
   </div>
   <div class="panel tasit-form">

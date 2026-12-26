@@ -368,3 +368,11 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `kemt/` dosyaları değişmedi; KEMT Ocak 2026 tarihinde oranı kendiliğinden getirir.
 - Maviş'in ilk denetiminden sonra: 7480 sayılı Karar'ın ek mali yükümlülüğü `data/emy-7480.js` içinde, 31.01.2026'ya kadar uyarı ve elle giriş olarak durur (10804 kaldırdı). `import-gv-igv.py` artık İGV'nin harfli dipnotlarını da okur; 2025 ve 2026 dosyalarına eklendi, oranlar değişmedi. `uyarilar` 2026 verisinde de çalışır, `haric` alanı eklendi.
 - İkinci denetimden sonra: 2026'da açılan ve vergisi artmış görünen kodlar Ocak'ta elle; 7007 ve 7020'nin A.TR dipnotu (22) Ocak'ta teyit uyarısıyla gösterilir.
+
+### 26.12.2026 · Claude · Döviz kuru
+
+- Seçim ve alan `modules/kur.js` (`kurSec`, `kurGetir`, `kurAlani`); `hesap/`, `kiymet/`, `yolcu/`, `muayene-kontrol/tev.js` kullanır. Hesap motorları değişmedi.
+- TCMB adresi tarayıcıdan okumaya izin vermiyor (CORS başlığı yok). `.github/workflows/kur.yml` günde üç kez `scripts/kur-guncelle.mjs` ile `kur-verisi` dalındaki yıl dosyalarını yeniler; sayfalar oradan okur. `main`'e yazılmaz.
+- `kontrol`: bülteni ya da tatil olduğu kesinleşen son gün. İşlem gününe kadar kontrol edilmemiş hafta içi gün varsa kur verilmez. TCMB'de 404 tatil demektir; başka hata tatil sayılmaz.
+- İşlem gününden önceki son bülten kuralı TCMB'nin 15.30 ilanına ve Resmî Gazete'nin ertesi gün yayımına dayanır; “yürürlükte olan kur” için günü açıkça yazan bir Bakanlık metni bulunamadı.
+- Tarayıcı testlerinde kur `e2e/ortak.js` içindeki deneme kurlarından gelir.

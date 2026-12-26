@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Döviz kuru hesaplara kendiliğinden geliyor
+
+- Vergi Masası, Gümrük Kıymeti, Yolcu Muayenesi ve TEV hesabında kur, işlem tarihine göre TCMB döviz satış kurundan dolar. Altında bültenin tarihi ve numarası yazar. Elle yazılan kur ezilmez; TCMB kuru yanında düğmeyle sunulur.
+- İşlem gününden önceki son bülten alınır: TCMB kuru 15.30’da belirler, ertesi günkü Resmî Gazete yayımlar (GK m.30, GY m.57). Pazartesi için cuma bülteni gelir.
+- Gümrük Kıymeti’ne para birimi ve tescil tarihi alanları eklendi. Yolcu Muayenesi bugünün kurunu getirir; başka gün için elle yazılır.
+- Kayıt 1.1.2025’ten başlar. Günün bülteni eksikse ya da bağlantı yoksa eski kur verilmez, alan boş kalır.
+- Kurları günlük bir GitHub görevi ayrı `kur-verisi` dalına yazar; `main` değişmez.
+
 ## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
 
 - 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.

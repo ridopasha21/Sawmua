@@ -1,0 +1,50 @@
+name: Döviz kuru
+
+# TCMB kurlarını ayrı “kur-verisi” dalına yazar; main’e dokunmaz. Sayfalar kuru o daldan okur (modules/kur.js).
+# Saatler UTC: 15.45, 17.15 ve ertesi sabah 06.15 (Türkiye). Tatil günü ancak ertesi sabah kesinleşir.
+on:
+  schedule:
+    - cron: '45 12 * * *'
+    - cron: '15 14 * * *'
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+  # Yayımlanınca ilk veriyi yazar; PR'da yalnız TCMB'den okumayı dener, dala yazmaz.
+  push:
+    branches: [main]
+    paths: [.github/workflows/kur.yml, scripts/kur-guncelle.mjs]
+  pull_request:
+    paths: [.github/workflows/kur.yml, scripts/kur-guncelle.mjs]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kur-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+
+jobs:
+  kur:
+    name: Döviz kuru
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Kur dalını hazırla
+        run: |
+          if git ls-remote --exit-code origin refs/heads/kur-verisi >/dev/null; then
+            git fetch --depth 1 origin kur-verisi
+            git worktree add -B kur-verisi /tmp/kur FETCH_HEAD
+          else
+            git worktree add --orphan -b kur-verisi /tmp/kur
+          fi
+      - run: node scripts/kur-guncelle.mjs /tmp/kur
+      - name: Değiştiyse yaz
+        if: always() && github.event_name != 'pull_request'
+        working-directory: /tmp/kur
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "TCMB döviz satış kurları"
+          git push origin kur-verisi

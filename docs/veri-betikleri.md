@@ -26,6 +26,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `import-btb.py` | Bağlayıcı Tarife Bilgisi geçerli kayıtları → `data/btb/`; görseller kopyalanmaz, Bakanlığın adresinden açılır (kopyalamak için proje sahibine ayrıca sorulur) |
 | `tasit-teblig-metin.py` | Taşıt Tebliği Seri No: 1 tam metni |
 | `tasit-yazilar.py` | Bakanlığın yayımladığı taşıt tasarruflu yazıları |
+| `kur-guncelle.mjs` | TCMB döviz satış kurları → `kur-verisi` dalı; `.github/workflows/kur.yml` günlük çalıştırır |
 | `import-mevzuat.py`, `mevzuat-indir.py`, `mevzuat-kur.py` | Mevzuat sayfasının künye, metin, bağ ve arama verisi |
 
 `mevzuat-kur.py` sonunda `mevzuat_rejim.py` rejimleri, `mevzuat_yururluk.py` yürürlük durumunu yazar, `mevzuat_madde.py` madde arama dizinini kurar. Damping, gözetim veya kontenjan verisi yenilenince `mevzuat_yururluk.py` yeniden çalıştırılır. `mevzuat-guncelle.py` Mevzuat’ın günlük güncellemesidir; akşamki zamanlanmış görev çalıştırır, testler geçince birleştirir.

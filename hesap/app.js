@@ -11,6 +11,7 @@ import { ucuncuListeMetni } from '../modules/ucuncu-liste.js';
 import { validDate } from '../hesaplama.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { GECEN_YIL, gecenYilKaydi, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
+import { kurAlani } from '../modules/kur.js';
 import { katmanlar, kuleCiz, pay, RENK } from './kule.js';
 
 const $ = id => document.getElementById(id);
@@ -138,6 +139,8 @@ async function altKodlar(ham, zorla = false) {
 }
 
 // ---------- Form ↔ girdi ----------
+// Döviz seçilince vergiye esas tarihte geçerli TCMB satış kuru gelir; elle yazılan kur ezilmez.
+const kur = kurAlani({ alan: f.kur, not: $('kur-not'), birim: () => girdi.doviz, tarih: () => girdi.tarih, degisti: () => { girdi.kur = f.kur.value; ciz(); } });
 const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger'];
 function formaYaz() {
   for (const n of METIN) if (f[n].value !== girdi[n]) f[n].value = girdi[n];
@@ -146,6 +149,7 @@ function formaYaz() {
   f.kulceMilyem.value = girdi.kulce.milyem; f.kulceFiyat.value = girdi.kulce.fiyat; f.kulceGram.value = girdi.kulce.gram;
   f.ayar.value = Object.entries(AYAR_MILYEM).find(([, m]) => m === girdi.kulce.milyem)?.[0] ?? '';
   $('iki-kat').checked = girdi.ikiKat;
+  kur.guncelle();
 }
 form.addEventListener('input', e => {
   const n = e.target.name;
@@ -157,6 +161,7 @@ form.addEventListener('input', e => {
   else if (n === 'masrafYok') girdi.masrafYok = e.target.checked;
   else if (n === 'ayar') { girdi.kulce.milyem = AYAR_MILYEM[e.target.value] ?? girdi.kulce.milyem; f.kulceMilyem.value = girdi.kulce.milyem; }
   else if (n === 'kulceMilyem' || n === 'kulceFiyat' || n === 'kulceGram') girdi.kulce[{ kulceMilyem: 'milyem', kulceFiyat: 'fiyat', kulceGram: 'gram' }[n]] = e.target.value;
+  if (n === 'doviz' || n === 'tarih') kur.guncelle(n === 'doviz');
   if (n === 'gtip') altKodlar(girdi.gtip, rakam(girdi.gtip).length >= 6 && !e.isTrusted);
   ciz();
 });
