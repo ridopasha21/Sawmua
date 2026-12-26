@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Petrol arama ve üretiminde muafiyet
+
+- Araştırma ve GTİP Sörfü'nde, petrol sondajı ve üretimiyle ilgili 26 GTİP'te kapalı bir satır var: “Petrol araması veya üretimi için mi?”. Açılınca başta arama ile üretimin vergi farkı, altında her verginin sonucu, şartı ve dayanağı yazar. Diğer kodlarda hiçbir şey eklenmez.
+- KDV istisnası yalnız aramada var; 8705.20'de ÖTV de ayrılıyor. Kaynakların çeliştiği ya da sustuğu damping, ek mali yükümlülük ve KKDF “Doğrulanmadı” yazar. İlave gümrük vergisindeki açık hüküm 11.07.2026'dan önceki işleme uygulanmaz.
+- “PETR1”, “PETR2” ve “petrol muafiyeti” diye aranabilir. Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Akademi hızlı açılıyor
 
 - Akademi açılırken 258 dersin tamamı değil, küçük bir ders listesi iniyor; ders, soru ya da kart, açıldığında geliyor. Yavaş bağlantıda sayfa artık bütün dersleri beklemiyor. Ana ekranın ve kart listesinin çizimi de hızlandı.
