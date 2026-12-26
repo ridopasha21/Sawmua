@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Mevzuat’a dokuz tasarruflu yazı
+
+- Gümrükler Genel Müdürlüğünün kendi sitesindeki duyurularda yayımladığı dokuz yazı eklendi: NCTS Faz 5’e geçiş (altı yazı), Ukrayna plakalı taşıtlara süre uzatımı (23.05.2025 ve 24.12.2026) ve yetkilendirilmiş yükümlülerde karşılıklı tanıma için veri paylaşım onayı. Kitaplıkta 20 tasarruflu yazı oldu.
+- Metninde son günü yazan yazı, o gün geçince “Dönemi geçmiş” görünüyor. Hâlâ uygulandığı doğrulanamayan iki yazı “Doğrulanmadı” yazıyor.
+- Bakanlığın Tasarruflu Yazılar sayfasındaki 11 yazının metni resmî PDF’lerle yeniden karşılaştırıldı; fark yok.
+
 ## 26.12.2026: Araştırma kartında AB vergisine (TARIC) bağlantı
 
 - Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.

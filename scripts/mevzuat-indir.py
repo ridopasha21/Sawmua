@@ -36,6 +36,7 @@ TB = 'https://ticaret.gov.tr/'
 RG = 'https://www.resmigazete.gov.tr/'
 GENELGE = TB + 'gumruk-islemleri/mevzuat/genelge/'
 YAZI = TB + 'gumruk-islemleri/mevzuat/tasarruflu-yazilar/'
+GGM_YAZI = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'veri/mevzuat/ggm-yazilar.json')   # listesi olmayan, duyurularda yayımlanan yazılar
 SB = TB + 'serbest-bolgeler/serbest-bolgeler-mevzuati/serbest-bolgeler-genel-mudurlugu-genelgeleri'
 STA = TB + 'dis-iliskiler/serbest-ticaret-anlasmalari/yururlukte-bulunan-stalar'
 ARAMALAR = ('gümrük|ithalat|ihracat|dış ticaret|serbest bölge|kaçakçılık|menşe|kambiyo|parasının kıymeti|dahilde işleme|hariçte '
@@ -198,6 +199,8 @@ def genelge(k, atla=()):
             continue
         open(f'{k}/sayfa/{ad}.html', 'wb').write(b)
         pdf |= {a for a in re.findall(r'href="([^"]+\.pdf)', b.decode('utf-8', 'replace'), re.I) if '/data/' in a}
+
+    pdf |= {y['pdf'] for y in json.load(open(GGM_YAZI))['yazilar']}
 
     def g(u):
         yol = f'{k}/pdf/{dosya_adi(u)}'
