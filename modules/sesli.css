@@ -1,0 +1,12 @@
+/* Sesli anlatım: Dinle düğmesi, okunan paragraf ve alttaki oynatma çubuğu. */
+.sesli-dinle{gap:6px}.sesli-dinle svg,.sesli-tus svg{width:20px;height:20px;fill:currentColor;flex:none}
+.sesli-okunan{background:var(--warning-bg);box-shadow:0 0 0 5px var(--warning-bg);border-radius:3px}
+.sesli-cubuk{position:fixed;z-index:3;left:0;right:0;bottom:var(--alt,0);margin:0 auto;max-width:560px;padding:8px 10px;background:var(--panel);color:var(--fg);border:1px solid var(--kenar);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -10px 24px -12px #0009}
+.sesli-cubuk[hidden]{display:none}
+.sesli-sira{display:flex;align-items:center;gap:6px}
+.sesli-tus{width:44px;height:44px;padding:0;flex:none}
+.sesli-ad{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--muted);text-align:center}
+.sesli-hiz{width:auto;min-height:44px;margin:0;padding:0 6px;font-size:16px;font-weight:650;flex:none}
+.sesli-uyari{margin:0 0 8px;font-size:.84rem;line-height:1.45;color:var(--warning)}
+.sesli-acik .workspace{padding-bottom:170px}
+@media print{.sesli-okunan{background:none;box-shadow:none}}

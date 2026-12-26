@@ -18,7 +18,7 @@
       <h1>Hukuki Güvence ve Yargı Denetimi</h1>
       <p class="lead">Kanuni dayanak, somut delil ve karar gerekçesini aynı yerde kontrol edin. Amaç daha fazla ceza değil, hukuka aykırı işlemi baştan önlemektir.</p>
       <p id="kontrol-tarihi" class="stamp"></p>
-      <nav aria-label="Sayfa bölümleri"><a href="#kontrol">Yargısal denetim</a><a href="#arsiv">Karar arşivi</a><a href="#belge">Belge denetimi</a><a href="#dosya">Dava dosyası</a></nav>
+      <nav aria-label="Sayfa bölümleri"><a href="#kontrol">Yargısal denetim</a><a href="#arsiv">Karar arşivi</a><a href="#belge">Belge denetimi</a><a href="#dinle">Sesli rehber</a><a href="#dosya">Dava dosyası</a></nav>
     </div>
   </header>
   <main class="wrap">
@@ -105,6 +105,25 @@
         <p>Bu bir anahtar ifade taramasıdır. “İz var” ifadesi, içeriğin doğruluğunu veya hukuken yeterli olduğunu göstermez. “İz bulunamadı” ifadesi, bilginin belgede kesinlikle bulunmadığı anlamına gelmez. Olgu veya delil eklenmez.</p>
         <ul id="belge-bulgular" class="notes"></ul>
       </div>
+    </section>
+
+    <section id="dinle" aria-labelledby="dinle-baslik">
+      <p class="eyebrow">SESLİ REHBER</p>
+      <h2 id="dinle-baslik">Ceza ve denetim: dinle</h2>
+      <p>Bu eğitim kayıtları yapay zekâyla seslendirilmiştir. Dosya ve form girişleri seslendirilmez. Somut olayda resmî metni kontrol edin.</p>
+      <div class="ses-kayitlari">
+        <article>
+          <h3 id="ceza-ses-baslik">Ceza değerlendirmesi: kanuni dayanak</h3>
+          <audio controls preload="none" src="./ses/ceza-kanuni-dayanak.mp3" aria-labelledby="ceza-ses-baslik"></audio>
+          <p><a href="./ses/ceza-kanuni-dayanak.txt">Kayıt metni</a> · <a href="https://normkararlarbilgibankasi.anayasa.gov.tr/kbb/ND/2026/72">AYM, E.2025/269, K.2026/72</a></p>
+        </article>
+        <article>
+          <h3 id="denetim-ses-baslik">Denetim: tutanak ve delil</h3>
+          <audio controls preload="none" src="./ses/denetim-tutanak-delil.mp3" aria-labelledby="denetim-ses-baslik"></audio>
+          <p><a href="./ses/denetim-tutanak-delil.txt">Kayıt metni</a> · <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5326.pdf">5326 sayılı Kanun, m.25</a></p>
+        </article>
+      </div>
+      <p>Ses: <a href="https://huggingface.co/erkamk/yazgi-tts-1">Yazgı TTS, Erkek 1</a> (Apache 2.0). <a href="./ses/KAYNAK.txt">Kaynak ve atıf</a></p>
     </section>
 
     <section id="dosya" aria-labelledby="dosya-baslik">
