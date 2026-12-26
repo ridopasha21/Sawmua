@@ -297,3 +297,14 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Proje sahibinin kararıyla oran, GTİP, tutar, tarih, önlem listesi, BTB kaydı ya da vergi hesabı değiştiren PR’lar testler geçince kendiliğinden birleştirilmez. Öbür yardımcının resmî kaynak kontrolü ve proje sahibinin onayı beklenir.
 - Kimse kendi yazdığını denetlemez: Claude’un PR’ını Maviş, Maviş’inkini Claude denetler. PR’ların hepsi aynı GitHub hesabından açıldığı için hazırlayan dal adından anlaşılır (`mavis/`).
 - Kural `CLAUDE.md` içinde, “Veri PR'ları” başlığındadır. 20 Aralık’taki görev bölüşümünün öbür maddeleri geçerlidir.
+
+### 26.12.2026 · Claude · Ana sayfanın açılış sahnesi
+
+- Siteye ana sayfadan ilk girişte tam ekran oynar (yaklaşık 14 saniye), sonunda tanecikler o an ekranda duran yazı ve kartların yerine gidip normal sayfaya döner. Dokununca, tuşa basınca ya da kaydırınca sahne nerede olursa olsun iki saniyeye yakın sürede sayfaya dönüşür. Telefonda da kendiliğinden başlar. Site içinden ana sayfaya gelince, geri düğmesiyle dönünce, adreste `#` varken ve çevrimdışı kopyada oynamaz.
+- **Aç kapa:** Ana sayfadaki “Animasyon” anahtarı ve sahnedeki “Animasyonları kapat” düğmesi açılışı, bölüm geçişlerini ve öbür hareketleri birlikte kapatır (`modules/animasyon.js`; tarayıcıda `sawmua-animasyon`). Cihazda hareketi azalt açıksa kapalı başlar; ziyaretçi anahtarla açarsa oynar.
+- Taşıtlar metreyle çizilmiş dolu gövdelerdir; tanecikler gövdenin yüzeyinden seçilir. Dönüşümde gövde burundan arkaya doğru taneciklere çözülür, altın kutu bütün olarak taşınır.
+- Açılış kararını `index.html` başındaki kısa betik verir (`sahneOynar`). `window.sahneKapali` sahneyi de bölüm geçişini de kapatır; tarayıcı testleri bunu kullanır. Şekiller, gölgelendiriciler ve akış `modules/yolculuk.js`; ekran `anasayfa-yolculuk.js`; taşıtları arka planda hazırlayan `modules/yolculuk-isci.js`; stil `anasayfa.css`. Çizimler sıfırdan yazıldı, başka bir eserden kod ya da çizim alınmadı.
+- **Bölüm geçişi:** Başka bir bölüme giden bağlantıda yarım saniyeyi biraz geçen kısa bir sahne oynar (`modules/gecis.js`, stil `panel.css` içinde `.gecis`): araştırma bölümlerinde (`ARASTIRMA` listesi) çekicinin röntgeni, ötekilerde ticaret yollarıyla dünya. Yeni sayfadaki yarısı tarayıcının sayfa geçişiyle yapılır; desteklemeyen tarayıcıda yalnız ilk yarı görünür. Resimler sahnenin kendi taşıtlarından üretilir (`scripts/gecis-resimleri.py`), dünyanın noktaları Natural Earth'ten (`scripts/gecis-dunyasi.py`, kamu malı). Çekicinin ya da uçağın çizimi değişirse ilki yeniden çalıştırılır.
+- Yeni taşıt, `TASITLAR` listesine bir satır ve bir çizim işleviyle eklenir. Altın kutu her taşıtta aynı kutudur. Yer düzeni (yol, deniz, bulut, ray) `YER_VS` içindedir.
+- Ay bir fotoğraf değildir: `python3 scripts/ay-dokusu.py ay.webp 1000` hesaplayıp yazar.
+- `kemt/` dosyaları ve hesaplar değişmedi.

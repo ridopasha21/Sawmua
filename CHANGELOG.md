@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Açılış sahnesi, bölüm geçişleri ve animasyon anahtarı
+
+- Siteye ilk girişte açılış sahnesi: gece yolunda çekici, gemi, uçak ve tren ışık taneciklerine çözülüp birbirine, sonra ana sayfaya dönüşür; dokununca geçilir.
+- Bölümler arasında kısa geçiş: araştırma bölümlerinde röntgen, ötekilerde dünya.
+- Ana sayfadaki Animasyon anahtarı hepsini kapatır; tercih yalnız o tarayıcıda durur.
+- Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: İzahnameye Genel Yorum Kuralları ve bölüm açıklamaları
 
 - GTİP kartındaki izahname bölümünün sonuna Genel Yorum Kuralları ve açıklama notları eklendi; her kodda görünür, açılınca yüklenir.
