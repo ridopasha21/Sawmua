@@ -22,6 +22,7 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 | Site araması | her sayfa (`index.html` en üst, diğerlerinde “Ara” düğmesi) | `modules/site-arama.js`, ekran `modules/site-arama-ekran.js`, adresten yer açma `modules/yer-ac.js` | `data/site-arama.js` | 26.12.2026, proje sahibinin isteği. Yeni sayfa, sekme ya da hesap formu bu listeye bir satırla eklenir; unutulursa `tests/site-arama.test.js` durur. Eşya adını `modules/gtip-ad-arama.js`, belgeyi `modules/mevzuat-kutuphane.js` arar |
 | Mevzuat | `mevzuat/` | `modules/mevzuat-kutuphane.js` | `data/mevzuat/` | 23.12.2026, proje sahibinin isteği; belgeler arası dayanak, değişiklik, kaldırma ve atıf bağları |
 | Akademi | `akademi/` | `modules/akademi.js` | `data/akademi/` | 24.12.2026, proje sahibinin isteği: görevde yükselme, gümrük müşavirliği ve müşavir yardımcılığı sınavları. Denetim `node scripts/akademi-denetle.mjs`; soru eklemeden önce `docs/ortak-calisma.md`’deki Akademi kaydı okunur |
+| Sesli anlatım | `akademi/` (ders, özet) ve `mevzuat/` (belge, madde) | `modules/sesli.js` (oynatıcı ve çubuk), `modules/sesli-metin.js` (okunuş, parçalama, hız ölçümü) | yok | 27.12.2026, proje sahibinin isteği. Tarayıcının kendi sesi (Web Speech API). Yeni kısaltmanın okunuşu `KISALTMA` listesine yazılır. Safari 2 değerini en yüksek hıza çevirir; bu yüzden orada hız, cümle süresi ölçülerek ayarlanır. iPhone’da ekran kilitlenince ses kesilebilir |
 | Oyunlar | `oyunlar/` | aşağıda | aşağıda | |
 
 ## Oyunlar
