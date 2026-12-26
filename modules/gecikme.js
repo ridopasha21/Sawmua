@@ -84,6 +84,7 @@ export function gecikmeHesapla({ tutar = '', baslangic = '', kesinlesme = '', va
   if (iso(gunNo(ilk) + 1) < ilkOran) return hata(tr(ilkOran) + ' öncesinin oranı işlenmedi; bu tarihler için hesap yapılmaz.');
 
   const faizSon = kesinlesme && kesinlesme < odeme ? kesinlesme : odeme;
+  if (erken && !baslangic) return hata('Vergi kesinleşmeden ödeniyorsa faiz için yükümlülüğün başladığı günü yaz; değilse işareti kaldır.');
   if (baslangic && erken && kesinlesme && kesinlesme < odeme) return hata('Kesinleşme günü ödemeden önce: “kesinleşmeden ödeniyor” işaretini kaldır ya da tarihi düzelt.');
   if (baslangic && erken && vade && vade < odeme) return hata('Vade geçmişken vergi kesinleşmeden ödeniyor görünüyor; tarihleri ve işareti kontrol et.');
   if (baslangic && !kesinlesme && !erken) return hata('Kesinleşme gününü yaz; vergi kesinleşmeden ödeniyorsa kutuyu işaretle.');

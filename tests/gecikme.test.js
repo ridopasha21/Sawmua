@@ -61,6 +61,16 @@ test('Çakışan günlerde ve doğrulanmamış erken ödemede toplam verilmez', 
   assert.equal(gecikmeHesapla(e).toplam, null); assert.equal(gecikmeHesapla({ ...e, erken: true }).tamam, true);
   assert.equal(gecikmeHesapla({ ...e, erken: true, kesinlesme: '2026-12-10' }).toplam, null); assert.equal(gecikmeHesapla({ ...e, erken: true, vade: '2026-12-10' }).toplam, null);
   assert.equal(hesap('100000', '2026-12-01', '2026-12-10', '2026-12-20', '2026-12-15').zam.toplam, 0n);
+  assert.equal(gecikmeHesapla({ tutar: '100', vade: '2026-12-01', odeme: '2026-12-20', erken: true }).toplam, null);
+  // Bütün tarih birleşimleri: erken ödemede sonuç yalnız faizle verilir; hiçbir gün iki kez sayılmaz.
+  const gunler = ['', '2026-12-01', '2026-12-05', '2026-12-10', '2026-12-15', '2026-12-20'];
+  for (const erken of [false, true]) for (const baslangic of gunler) for (const kesinlesme of gunler) for (const vade of gunler) for (const odeme of gunler.slice(1)) {
+    const g = { tutar: '100', baslangic, kesinlesme, vade, odeme, erken }, s = gecikmeHesapla(g), ad = JSON.stringify(g);
+    if (!s.tamam) { assert.equal(s.toplam, null, ad); continue; }
+    if (erken) assert.ok(s.faiz && !s.zam?.satirlar.length, ad);
+    if (s.faiz && s.zam?.satirlar.length) assert.ok(s.faiz.satirlar.every(x => x.son < s.zam.satirlar[0].bas), ad);
+    if (!s.faiz) assert.match(s.notlar.join(' '), /faiz hesaplanmadı/, ad);
+  }
 });
 
 test('Oran listesi sıralı, kaynaklı ve mevzuat kitaplığındaki karar adlarıyla aynı', () => {
