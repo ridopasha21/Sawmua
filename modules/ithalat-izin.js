@@ -7,7 +7,7 @@ export const izinYukle = (url = new URL('../data/gumruk/ithalat-izin.json', impo
   soz ??= fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { soz = null; throw e; });
 
 const rakam = g => String(g ?? '').replace(/\D/g, '');
-export const KAYNAK = Object.freeze({ ad: 'Ticaret Bakanlığı · 2026 ithalat tebliğleri', url: 'https://ticaret.gov.tr/ithalat/ithalat-mevzuati/ithalat-rejimi-karari-igv-karari-ve-ithalat-tebligleri/3-ithalat-tebligleri-2026-yili' });
+export const KAYNAK = Object.freeze({ ad: 'Ticaret Bakanlığı · 2026 ithalat tebliğleri', url: 'https://ticaret.gov.tr/ithalat/ithalat-mevzuati/ithalat-rejimi-karari-igv-karari-ve-ithalat-tebligleri/4-ithalat-tebligleri-2026-yili' });
 const noktali = k => k.length === 12 ? k.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5') : k.length === 4 ? k.slice(0, 2) + '.' + k.slice(2) : k.replace(/^(\d{4})(\d{2})(\d*)$/, (_, a, b, c) => a + '.' + b + (c ? '.' + c.match(/\d{1,2}/g).join('.') : ''));
 
 /** Bu GTİP'i kapsayan tebliğ satırları: [{ teblig, ek, ekAd, kod, tanim, dipnot, cas, eski }] */
@@ -32,7 +32,7 @@ export function izinSatiri(veri, gtip) {
   if (!x.length) {
     return { durum: genel.length ? 'bilgi' : 'yok', kaynak, liste: genelSatir.length ? genelSatir : undefined,
       metin: 'Bu GTİP, GTİP listesi olan ' + veri.tebligler.length + ' ithalat tebliğinin (izin, uygunluk yazısı, kontrol belgesi) hiçbirinde yok.' +
-        ' Harita bilgisi içeren her eşya (2026/5) ve ithalatçı kamu kurumuysa (2026/15) GTİP’ten bağımsız olarak izin aranır.' };
+        ' Bu, izin veya belge aranmadığı anlamına gelmez. Harita bilgisi içeren eşya serbest dolaşıma giriyorsa İthalat: 2026/5 kapsamındaki uygunluk belgesini kontrol et. İthalatçı 4734 sayılı Kanun m.2 kapsamındaki bir kamu kurumuysa serbest dolaşıma girişte İthalat: 2026/15 kapsamını ve m.5’teki istisnaları ayrıca incele.' };
   }
   // Aynı tebliğden gelen satırlar birlikte yazılır.
   const gruplar = new Map();

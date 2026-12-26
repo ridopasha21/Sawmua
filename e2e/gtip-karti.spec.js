@@ -16,3 +16,20 @@ test('GTİP kartı: vergiler, komşu kod, takip listesi ve arama', async ({ page
   await page.locator('#oneriler button').first().click();
   await expect(page.locator('#vergiler')).toContainText('Seçim gerekir');
 });
+
+test('GTİP kartı: tarife izahnamesi kodla değişir, izahnamede olmayan fasılda bunu yazar', async ({ page }) => {
+  await page.goto('/kart/?gtip=640399930000');
+  const izahname = page.locator('#izahname');
+  await expect(izahname.locator('details[open] summary')).toHaveText('64.03 pozisyonunun açıklaması');
+  await expect(izahname).toContainText('deriden yapılmış ve dış tabanı');
+  await izahname.getByText('Fasıl 64 genel açıklamaları').click();
+  await expect(izahname.getByText('Astar oluşturan maddelerin sınıflandırmada herhangi bir etkisi yoktur.')).toBeVisible();
+  await expect(izahname.locator('summary')).toHaveText(['64.03 pozisyonunun açıklaması', 'Fasıl 64 genel açıklamaları', 'Genel Yorum Kuralları ve açıklamaları']);
+  await page.goto('/kart/?gtip=851632000011');
+  await izahname.getByText('Bölüm XVI genel açıklamaları').click();
+  await expect(izahname.getByText('(II) AKSAM VE PARÇALAR')).toBeVisible();
+  await izahname.getByText('Genel Yorum Kuralları ve açıklamaları').click();
+  await expect(izahname.getByText('KURAL 3(b)', { exact: true })).toBeVisible();
+  await page.goto('/kart/?gtip=990500000000');
+  await expect(izahname).toContainText('Fasıl 99 tarife izahnamesinde yok');
+});

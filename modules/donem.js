@@ -1,5 +1,6 @@
 // Vergiye esas tarihe göre veri dönemi (data/donemler.js).
 import { DONEMLER } from '../data/donemler.js';
+import { gunlukUlkeVerisi } from './gumruk-tablosu.js';
 
 export const SON_DONEM = DONEMLER.at(-1);
 
@@ -16,12 +17,18 @@ export function donemKodlari(donem) {
   return kumeler.get(donem);
 }
 
+/** Kod o tarihte cetvelde var mıydı? Yıl içinde eklenen kod önceki günde, kaldırılan kod sonraki günde geçersizdir. */
+export function kodGecerli(d, tarih) {
+  const donem = donemBul(tarih), g = donem.degisiklik, once = Boolean(g?.yururluk) && tarih < g.yururluk;
+  return donemKodlari(donem).has(d) ? !(once && g.eklenen.includes(d)) : once && Object.hasOwn(g.kaldirilan, d);
+}
+
 const tablolar = new Map();
 const oku = yol => fetch(new URL('../data/' + yol, import.meta.url)).then(r => { if (!r.ok) throw new Error(yol + ' ' + r.status); return r.json(); });
 const birKez = yol => {
   if (!tablolar.has(yol)) tablolar.set(yol, oku(yol).catch(e => { tablolar.delete(yol); throw e; }));
   return tablolar.get(yol);
 };
-/** Ülke sütunları (GV ve EMY; İGV), tarihin döneminden. */
-export const gvUlkeleriYukle = tarih => birKez(donemBul(tarih).ulkeler);
-export const igvUlkeleriYukle = tarih => birKez(donemBul(tarih).igvUlkeler);
+/** Ülke sütunları (GV ve EMY; İGV), tarihin döneminden ve o günkü oranlarla. Dönen tablo yalnız o gün için kullanılır. */
+export const gvUlkeleriYukle = tarih => birKez(donemBul(tarih).ulkeler).then(v => gunlukUlkeVerisi(v, 'GV', tarih));
+export const igvUlkeleriYukle = tarih => birKez(donemBul(tarih).igvUlkeler).then(v => gunlukUlkeVerisi(v, 'İGV', tarih));

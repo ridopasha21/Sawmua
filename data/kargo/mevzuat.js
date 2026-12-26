@@ -50,7 +50,8 @@ export const DUZENLEMELER = [
     m('m.235/1', 'İthalatta: genel düzenleyici işlemle yasak eşyada gümrüklenmiş değerin dört katı (a); belgeye tabi eşyanın belgesiz ya da belge varmış gibi beyanında iki katı (c) idari para cezası.', 'Belge verilen sürede olumlu gelirse 241/1 uygulanır (e bendi). Kargoda muafiyetli eşyada Karar m.112 nedeniyle belge aranmıyorsa (c) bendi gündeme gelmez.'),
     m('m.235/2', 'İhracatta: yasak eşyada gümrüklenmiş değerin iki katı (a); belgeye tabi eşyanın belgesiz beyanında onda biri (b) idari para cezası; belge sürede gelirse 241/1 (c).'),
     m('m.237/5', 'Eşya miktarı tespit edilmeden belgelere göre beyan yapılmışsa bulunan miktar farkı özet beyan eksikliği ya da fazlalığı sayılır; cezası 237’ye göre verilir, 234 ayrıca uygulanmaz.', 'Boşaltma listesiyle beyanname karşılaştırılınca kayıp ya da fazla paket bu yolla takip edilir (Tebliğ m.9/2).'),
-    m('m.241', 'Ayrı ceza öngörülmeyen aykırılıklarda usulsüzlük cezası. Tutar her yıl yeniden değerlenir. İhraç eşyasında miktar ya da cins farkı %10’u aşarsa iki katı (3-j).'),
+    m('m.241', '2 Haziran 2026’dan itibaren yalnız ikincil düzenlemeye aykırılık, birinci fıkradaki usulsüzlük cezasına dayanak olmaz (AYM E.2025/269, K.2026/72). Kanunda doğrudan düzenlenen yaptırımlar ve kanuni atıflar ayrı değerlendirilir.'),
+    m('m.241/3-j', 'İhraç eşyasının beyanı ve eklerine göre miktarında veya cinsinde %10’dan fazla farklılık çıkarsa birinci fıkradaki tutarın iki katı uygulanır. 5607 sayılı Kanun hükümleri saklıdır.'),
     m('m.242', 'Vergi, ceza ve idari karara tebliğden itibaren 15 gün içinde bir üst makama itiraz edilir; itiraz 30 günde karara bağlanır.'),
   ] },
   { id: 'k5607', katman: 'kanun', ad: '5607 sayılı Kaçakçılıkla Mücadele Kanunu', tur: 'Kanun', rg: '31/3/2007 · 26479', url: URL.k5607, maddeler: [
@@ -73,7 +74,7 @@ export const DUZENLEMELER = [
     m('m.12', 'Giriş yerine kadar nakliye kıymete eklenir. Kıymet fatura, satış fişi ya da ödeme belgesinden alınır; belge yoksa ya da kıymet düşükse idare belirler. Operatör tahsil ettiği vergiyi, eşyanın kendisine tesliminden sonraki yedi gün içinde öder.', 'Postada yedi gün, eşyanın alıcıya tesliminden başlar.'),
     m('m.13', 'Geri gelen, yanlış gelen ve mahrecine iade edilen eşya. İhracatta yararlanılan hak ve menfaat iade edilir; KDV ve ÖTV iadesi ya da istisnası varsa bu vergiler tahsil edilir.', 'Tek ve maktu vergisi alınmış eşya iade edilecekse muayene edilir ve beyannamedeki taşıma senedi iptal edilir.'),
     m('m.15', 'Operatör ticari belgeleri beş yıl saklar.'),
-    m('m.17', 'Şart kaybında yetki durur; Tebliğe aykırılıkta, daha ağır ceza yoksa GK m.241/1 taşıma senedi başına uygulanır. Aynı veri alanındaki aynı hatada beyanname başına bir ceza verilir.'),
+    m('m.17', 'Şart kaybında yetkiden yararlanma durur. Tebliğdeki 241/1 atfı, 2 Haziran 2026’dan itibaren yalnızca Tebliğ ihlaline ceza verilmesine dayanak olmaz (AYM E.2025/269, K.2026/72).'),
     m('m.18', 'Basitleştirilmiş beyanla gelen eşyada Karar m.112 uygulanır; ihracatta birlik onayı aranmaz; detaylı beyan hizmetinin ücreti müşavirlik asgari ücret tarifesine göre belirlenir.'),
   ] },
   { id: 'karar', katman: 'duzenleyici', ad: '2009/15481 sayılı Karar', tur: 'Cumhurbaşkanı kararı (Bakanlar Kurulu Kararı)', rg: '7/10/2009 · 27369 mükerrer', url: URL.karar, maddeler: [
@@ -142,7 +143,7 @@ export const DUZENLEMELER = [
     m('IV/14', 'Kolide yasak ya da sınırlı eşya ile serbest eşya birlikteyse, sınırlı eşya terk ya da iade edilir; ötekine genel hükümlere göre işlem yapılır.'),
     m('IV/15', 'Yolcunun 430 Avro’luk hediyelik eşya muafiyeti kargoda uygulanmaz.'),
     m('V/1', 'Fikri mülkiyet ihlali görülürse işlem durdurulur ve GK m.57 uygulanır.', null, { ust: ['kanun:m.57'] }),
-    m('V/2', 'Operatörün usulsüzlüğünde GK m.241/1 taşıma senedi başına; aynı veri alanındaki aynı hatada beyanname başına bir kez uygulanır.', null, { ust: ['kargo:m.17'] }),
+    m('V/2', 'Genelgedeki taşıma senedi ve beyanname ayrımı, tek başına ceza dayanağı değildir. 2 Haziran 2026’dan itibaren yalnızca ikincil düzenleme ihlali için 241/1 uygulanmaz (AYM E.2025/269, K.2026/72).', null, { ust: ['kargo:m.17'] }),
     m('VI', 'Eşya basitleştirilmiş beyana giremiyorsa ya da belge gerekiyorsa operatör alıcıya Genelge ekindeki mesaj kodu ve metniyle haber verir.', 'Ayda beş taşıma senedi aşımının mesaj kodu T1010’dur.'),
   ] },
   { id: 'g23', katman: 'genelge', ad: '2023/4 sayılı Genelge (test eşyası)', tur: 'Genelge', rg: '2/2/2023', url: URL.g23, maddeler: [

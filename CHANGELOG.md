@@ -1,5 +1,216 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Bölüm geçişinde Türkiye'den yayılan altın ticaret yolları
+
+- Geçişte dünya yıldızlı uzay boşluğunda, hep aynı uzaklıkta dönüyor; altın Türkiye baştan görünüyor, döndükçe ortaya geliyor. Türkiye'den çıkan ince altın ticaret yolları bütün dünyayı sarıyor; bazılarında altın tanecikten küçük uçaklar sırayla gidiyor ve geliyor; altın iz yalnız arkalarında.
+- Göz yormaması için karalar soldu, kıpırtı ve parlak beyaz azaldı, ay kalktı. Yeni sayfa Türkiye'nin üstünden yumuşakça açılıyor. Ziyaretteki ilk geçiş yaklaşık on saniye, sonrakiler beş buçuk; dokununca hemen geçilir.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Menşe Rehberi'nde “TEV Doğar mı?”
+
+- Dahilde işlemede vergisi ödenmeden gelen girdiyle üretilen eşya ihraç edilirken telafi edici vergi (TEV) doğar mı; varış ülkesi, belge, ürünün faslı ve girdinin menşei seçilince dayanağıyla görünür. Bütün anlaşma ülkeleri tek tabloda.
+- Sonuçlar anlaşmaların menşe yönetmeliklerinden, GK m.194'ten, DİR Tebliği m.33'ten ve Ticaret Bakanlığının 27.3.2026 tarihli yazısından çıkarıldı. Resmî dayanağı yetmeyen ülke, belge ve tarihte kesin sonuç yerine “Doğrulanmadı” yazar; tarih girilmeden sonuç verilmez. Yükümlülüğün hiç doğmaması ile ödenecek tutarın 0 çıkması ayrı sonuçtur; kümülasyon işlem tarihine göre değerlendirilir.
+- Muayene Kontrol'deki TEV hesabı ile bu sekme birbirine bağlandı. Tutar hesabı değişmedi.
+
+## 26.12.2026: Kullanılmış eşya satırı yalnız ilgili kodlarda
+
+- Araştırma ve GTİP Sörfü’nde Ek-1 listesi dışındaki kodlarda tek cümle kaldı; canlı hayvan ve bitki, gıda, içki, yem ve tütün fasıllarında satır görünmüyor. Bu bir gösterim tercihidir; kullanılmış eşya her fasılda izne tabidir.
+- “İkinci el …” diye arayınca başvuru yolu her kodda açılır; Araştırma’da kodla da aranabilir (ikinci el 6309).
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Bölüm geçişinde altın Türkiye, giden ve gelen uçaklar
+
+- Geçiş artık dünyaya uzaktan değil, altın renkli Türkiye'ye yaklaşarak bakıyor. Uçaklar Türkiye'den kalkıyor ve Türkiye'ye iniyor; hepsi telefonda bütünüyle seçiliyor.
+- Araştırma bölümlerinde çekici artık gerçek bir tarama kapısından geçiyor: kapının geçtiği yerde gövde saydamlaşıyor, konteynerin içindeki yük görünüyor.
+- Geçişler sahnenin görülmesine yetecek kadar sürüyor (dünya dört, çekici beş buçuk saniye); dokununca hemen geçilir, yeni sayfa bu sırada iner.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Bölüm geçişinde uçaklar ağır ve bütün görünür
+
+- Bölümler arasındaki dünya yeniden çizildi: ay, ışıklı kıtalar, Türkiye'den çıkan altın yollar ve yolların üstünde ağır ağır giden uçaklar. Önceki hâlinde uçak ekrandan hızla geçip gidiyordu.
+- Geçiş yaklaşık iki buçuk saniye; dokununca hemen geçilir, yeni sayfa bu sırada iner. Ana sayfadaki Animasyon anahtarı bunu da kapatır.
+- Röntgenli çekici telefonda ekrana sığmıyordu; artık önü ve arkasıyla görünüyor, geçiş yaklaşık iki saniye.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Açılış sahnesi, bölüm geçişleri ve animasyon anahtarı
+
+- Siteye ilk girişte açılış sahnesi: gece yolunda çekici, gemi, uçak ve tren ışık taneciklerine çözülüp birbirine, sonra ana sayfaya dönüşür; dokununca geçilir.
+- Bölümler arasında kısa geçiş: araştırma bölümlerinde röntgen, ötekilerde dünya.
+- Ana sayfadaki Animasyon anahtarı hepsini kapatır; tercih yalnız o tarayıcıda durur.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: İzahnameye Genel Yorum Kuralları ve bölüm açıklamaları
+
+- GTİP kartındaki izahname bölümünün sonuna Genel Yorum Kuralları ve açıklama notları eklendi; her kodda görünür, açılınca yüklenir.
+- Genel açıklaması olan altı bölüm (VI, VII, XI, XV, XVI, XVII) kendi fasıllarındaki kodlarda görünür. Öbür bölümlerin izahnamede genel açıklaması yoktur. Kaynak aynı tebliğin eki.
+- Bölüm XI’deki iki tablo satır satır yazıldı; büküm ve dokuma çizimlerinin yerinde not vardır.
+- Yayındaki fasıl metinlerinde okuma sırasında düşmüş “o” kelimeleri yerine kondu.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: 2026’nın ilk aylarının gümrük vergisi ve İGV oranları
+
+- Gümrük vergisi ve İGV artık 01.02.2026’dan itibaren her gün için geliyor (önceden 27.08 ve 11.07’den başlıyordu); menşe ülke oranları da öyle. Yılbaşı tabloları (10790 ve 10791 sayılı Karar) ile bugünkü tablo satır satır karşılaştırıldı, yıl içindeki değişiklikler Resmî Gazete gün gün taranarak bulundu: 11002, 11032, 11147, 11206, 11506, 11508, 11644.
+- 11506 ve 11508 sayılı kararların geçiş maddesi işlendi: 11 Temmuz’da artan vergilerde 10.08.2026 dahil eski oran gelir. Maddenin 11 Temmuz günü için ne dediği yoruma açık olduğundan o gün bu kodlarda oran elle girilir; eski kodu belirsiz beş yeni kodda (3926.90.97.90.23, 8301.10.00.00.12, 8708.93.90.00.21, .22, .29) İGV 10 Ağustos’a kadar elledir.
+- Süreli dipnotlar artık hesaba katılıyor. Bugünkü oranı değişenler: kuru soğan 0703.10.19.00.11 (%49,5 yerine %5, 31.01.2027’ye kadar), 1206.00.91.00.19 ve 1206.00.99.00.19 (mevsiminde %20 yerine %12), 8507.60.00.00.21 İGV (%30 yerine %0, 31.12.2026’ya kadar).
+- Menşe seçilince dipnottaki koşulsuz oran (ör. gübrede %0) unutuluyor, tablodaki yüksek oran yazılıyordu; düzeltildi.
+- Ocak 2026 otomatik değildir: 10790 ve 10791 sayılı kararların geçici m.1’i, yılbaşında artan vergilerde 31.01.2026 dahil 2025’in oranını uygular; 2025 oranları işlenmeden hangi kodun arttığı bilinmez. 31.03.2026’ya kadar süren menşe tevsiki istisnası (geçici m.2) not olarak gösterilir.
+- “DTÖ üyesi olmayan ülkeler” dipnotu olan kodlarda (ör. 5503.20.00.00.11, 7004–7007 cam) üyeliği doğrulanmamış bir ülke seçilince Diğer Ülkeler oranı artık yazılmaz; dipnot gösterilir, oran elle girilir. Menşe seçilmediyse Vergi Masası bu kodlarda sonucu kesinleştirmez; KEMT’te GV (İGV) kendiliğinden dolmaz, elle yazılır. Hazır eşya listesinde cam bardak ile kristal bardak bu yüzden GV bekler.
+- İGV’nin A.TR ile ilgili 21 ve 22 numaralı dipnotları (2915.31 ve 33 cam kodu) bugünkü tabloya da eklendi.
+- Yıl içinde kaldırılan ve eklenen kodlar yalnız geçerli oldukları günlerde kabul edilir. ÖTV’nin eski listeleri henüz yok; o tarihlerde ÖTV sıfır sayılmaz, elle girilir.
+
+## 26.12.2026: Tarife izahnamesi tamamlandı (Fasıl 28–40)
+
+- Son on üç fasıl eklendi: kimya, ilaç, gübre, boya, kozmetik, sabun, plastik ve kauçuk (28–40). GTİP kartı artık izahnamedeki bütün fasılların (1–97) açıklamasını gösteriyor. Kaynak aynı tebliğin eki, yöntem aynı.
+- Kimyasal formüller alt simgeyle yazıldı (H₂SO₄ gibi). Formül çizimlerinin, Fasıl 29’daki steroid tablosunun ve faslın sonundaki madde listelerinin yerinde not vardır; bunlar için asıl sayfaya bakılır.
+- 98 ve 99. fasıllar izahnamede bulunmaz; kart bunu açıkça yazar.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Tarife izahnamesi Fasıl 1–27 ve 41–63’te
+
+- GTİP kartındaki izahname açıklamaları elli fasılda daha görünür: tarım ve gıda ürünleri, mineraller, yakıtlar (1–27); deri, ağaç, kağıt, tekstil ve giyim (41–63). Kaynak aynı tebliğin eki, yöntem aynı. Geriye yalnız 28–40 (kimya, plastik, kauçuk) kaldı.
+- Asıl metindeki resimlerin ve Fasıl 44’ün sonundaki tropik ağaç adları cetvelinin yerinde not vardır.
+- Yayındaki 71, 72, 73, 84, 85, 90 ve 95. fasıllarda okunurken düşmüş tek “1”, “I” ve “III” işaretleri (sekiz yer) asıl sayfaya bakılarak yerine kondu; yayımlanan bütün sayfalar bu yönden ve atlanmış paragraf için yeniden tarandı.
+- Vergi, önlem ve hesap değişmedi.
+## 26.12.2026: Araştırma kartı eski yılın kodunu tarihine göre açar
+
+- Güncel cetvelde olmayan bir kod, vergiye esas tarihin döneminde varsa kart artık kapanmıyor: tanım o yılın tarife ağacından, vergi ve önlemler o tarihten geliyor. Kartın üstünde kodun hangi yılın cetvelinden gösterildiği yazıyor. Ağaçta tanım yoksa uydurulmuyor, “tanımı arşivde bulunamadı” yazıyor.
+- Kart kapalıyken tarih değişince istenen kod yeniden aranıyor.
+- Test: `e2e/kart-eski-donem.spec.js`.
+
+## 26.12.2026: Tarife izahnamesi Fasıl 84–97’de
+
+- GTİP kartındaki izahname açıklamaları 84–97 arası on dört fasılda da görünür: makinalar, elektrikli cihazlar, taşıtlar, optik ve ölçü aletleri, saat, müzik aletleri, silah, mobilya, oyuncak, çeşitli eşya, sanat eserleri. Kaynak aynı tebliğin eki (s. 1764–2465). Böylece 64–97 tamam; 1–63 sırada.
+- Yöntem öncekiyle aynı: iki ayrı okuma, ayrıldıkları yerde asıl sayfanın resmi. Bent işaretlerinin sırası ayrıca denetlendi.
+- Uzun kelimeli kodlarda (ör. 8542.31) “GTİP’in okunuşu” tablosunun telefonda ekrandan 7 piksel taşması düzeltildi.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Tarife Karşılaştırma motoru BTB kararlarından yararlanıyor
+
+- Yalnız GTİP yazılınca o kodla karışabilecek başka pozisyonlar nedenleriyle çıkar: aynı BTB gerekçesinde birlikte incelenen pozisyonlar, benzer eşyanın başka pozisyona alındığı BTB’ler, bölüm ve fasıl notlarındaki atıflar, birbirine çok benzeyen pozisyon başlıkları. Her pozisyon için kaç kodda daha yüksek vergi, gözetim, damping, izin gibi yükümlülük bulunduğu yazılır.
+- Cetvelde adı geçmeyen eşya (airfryer, puset, drone) BTB’ler, hazır eşya listesi ve kısa bir günlük ad sözlüğüyle pozisyona bağlanır. Kelimeler bütün olarak karşılaştırılır. Dayanak yoksa kod yerine eşyayı tanımaya yarayan sorular çıkar.
+- Risk derecesi somut göstergeye bağlandı: daha ağır yükümlülüklü bir kodun bulunması tek başına risk sayılmaz. Eşya bilgisi yoksa derece verilmez. Yalnız hazır eşya önerisine dayanan aday “yüksek” üretmez.
+- Karşılaştırmaya ithalat izni, tarife kontenjanı ve kullanılmış eşya şartı eklendi. AB karar sayısı ve ABD seçkisi yalnız karşılaştırma içindir.
+- Ölçüm (motorun ayarında kullanılmayan 200 BTB; sınanan karar ve benzerleri çıkarılarak): doğru pozisyon ilk beşte %28 → %80; doğru koda orta ya da yüksek uyarı %80 → %14. Yanlış kodların %17,5’inde uyarı çıkmıyor. Motorun görmediği 125 günlük adda doğru pozisyon %33 → %84. Oranlar ve listeler değişmedi.
+
+## 26.12.2026: Kullanılmış makine soruları Araştırma ve GTİP Sörfü'nde
+
+- Kullanılmış eşya satırında kısa sorular açılır: üretim yılı, yatırım teşvik belgesi, ağırlık ve adet. Aranacak izin (0970 ya da 0962), asgari kıymet, uymayan şart, başvuru yolu ve belgeler aynı yerde yazar. Sorular makineye göre değişir; cevaplar kaydedilmez ve gönderilmez. Kaynak: İthalat 2026/9.
+- “İkinci el torna tezgahı” gibi aramalarda konu sözü ayrılır, eşyanın adı aranır. Sörf’teki rozet kıymet ve yaş sınırını da yazar (ör. Kullanılmış 15 $/kg).
+- 2026 dışındaki tarihte eski kıymetle hesap yapılmaz. Proje sahibinin isteği ve onayıyla; ayrı sayfa açılmadı.
+
+## 26.12.2026: Kullanılmış eşya listesinde 14 kod düzeltildi
+
+- Kullanılmış eşya listesinin (İthalat: 2026/9, Ek-1) 1.314 satırı Resmî Gazete ile hücre hücre karşılaştırıldı; farklı okunan 14 kod düzeltildi. Beş kod listede yok görünüyordu, dört kodda 20 $/kg şartı yanlıştı, beş kodda dipnot yanlıştı. Öbür yardımcının resmî kaynak kontrolünde 14 kodun hepsi uyuştu; proje sahibinin onayıyla alındı.
+
+## 26.12.2026: Tarife izahnamesi Fasıl 65–83’te
+
+- GTİP kartındaki izahname açıklamaları 64’ten sonra 65–83 arası on sekiz fasılda da görünür (77 saklı): şapka, şemsiye, taş, seramik, cam, kıymetli taş ve metaller, demir-çelik, öbür adi metaller, el aletleri. Kaynak aynı tebliğin eki (s. 1423–1754).
+- Sayfalar iki ayrı okumayla yazıya çevrildi, ayrıldıkları kelimelere asıl sayfanın resminden bakıldı. Asıl metindeki resimlerin yerinde not vardır; 71.03’teki taş listesi iki sütun yerine satır satır yazıldı. Tali fasıl açıklamaları faslın genel açıklamalarında durur.
+- Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: GTİP kartında tarife izahnamesi (deneme: Fasıl 64)
+
+- Araştırma’da bir ayakkabı kodu açılınca “Tarife izahnamesi” başlığı altında o pozisyonun açıklaması ve faslın genel açıklamaları görünür. Metin, Seri No: 4 Gümrük Genel Tebliği’nin ekinden (RG 29.03.2022/31793 mükerrer, s. 1413–1422) yazıya çevrildi ve asıl sayfalarla karşılaştırıldı.
+- Öbür fasıllarda “henüz işlenmedi” yazar ve Resmî Gazete’deki aslına bağlantı verilir. Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Veri PR’ları denetim ve onay bekler
+
+- Oran, GTİP, liste ya da vergi hesabı değiştiren PR’lar artık öbür yardımcının resmî kaynak kontrolünü ve proje sahibinin onayını bekler; testlerin geçmesi yetmez. Yalnız çalışma kuralları değişti, sitede değişiklik yok.
+
+## 26.12.2026: Yıllara göre tarife ve kod değişiklikleri
+
+- Yeni sayfa `tarife-yil/`: yıl seçilir, o yılın tarife ağacı gelir. Kodu değişen satırlar işaretlidir; koda dokununca hangi yıl var olduğu, ne zaman açıldığı ya da kaldırıldığı ve olası karşılığı görünür. Araştırma’daki tarife ağacından ve Tarife çalışma’dan açılır.
+- Araştırma kartı, kodu değişmişse bunu ve önceki kodu yazar. Kaldırılan kod aranınca olası yeni kodlar gösterilir.
+- Şimdilik 2026 cetveli ve 11507 sayılı Kararın değişikliği (11.07.2026: 44 kaldırılan, 94 açılan kod) var. Resmî eşleştirme tablosu bulunamadığı için karşılıklar “resmî eşleştirme değildir” notuyla durur.
+- Düzeltme: 8481.90.00.00.21–29, 8708.93.90.00.31–39 ve 8536.50.80.00.10 tarife ağacında yanlış başlığın altındaydı; “Bor nitrür” yazımı Karardaki gibi oldu. Kodlar ve oranlar değişmedi.
+
+## 26.12.2026: Akademi’nin bölüm testi on bire ayrıldı
+
+- Akademi’nin on bir bölümünü tek testte gezen tarayıcı testi, sunucu yavaşlayınca 30 saniyelik süreyi aşıp ilgisiz değişikliklerde de düşüyordu (olağan süresi 20 saniye). Artık her bölümün kendi testi var; en uzunu 6 saniye sürdü. Kontroller aynı, sitede değişiklik yok.
+
+## 26.12.2026: Hukuki Güvence ve Yargı Denetimi
+
+- Yeni ekran `hukuki-guvence/`: GK m.234–242 ve 5607 için 16 işlem profili; kanuni dayanak, delil, kıymet, yetki, tebliğ, süre ve içtihat kontrolü. Danıştay, VDDK ve Anayasa Mahkemesinden resmî bağlantılı karar arşivi ve iki kararı karşılaştırma.
+- Anonim metin yalnız cihazda taranır; belge veya kişi bilgisi gönderilmez. Ceza hesaplamaz, dava sonucu öngörmez.
+- Ana sayfanın “Ayrıca” satırından ve Kargo, Yolcu, Taşıt, KEMT, Vergi Masası, Muayene sayfalarından bağlantı verildi. KEMT’in hesabı ve çıktısı değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 26.12.2026: Ceza kararı öncesi rehber (Kargo, Yolcu, Taşıt, Muayene)
+
+- Kargo cezaları, Yolcu 235/3, Taşıt işlem rehberi ve Muayene kontrol ekranlarına katlanır “Ceza kararı öncesi · delil, gerekçe ve emsal” bölümü eklendi: fiil, kanuni dayanak, delil, hesap, karar ve tebliğ için yapılacak kontroller.
+- Emsal olarak üç Anayasa Mahkemesi kararı resmî bağlantısıyla verildi: E.2025/269 K.2026/72 (GK m.241/1’deki “ikincil düzenlemelerle getirilen hükümlere” ibaresinin iptali, RG 02.06.2026), Al Nour (B. No 2022/47497) ve Mohammad Atamleh (B. No 2020/9691).
+- Otomatik ceza, hesap değişikliği veya kişi bilgisi girişi yok. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 26.12.2026: Akademi denemelerinde ortak ve göreve özel soru kotası
+
+- 2025 görevde yükselme ilanına göre denemelerde soruların %40’ı ortak, %60’ı göreve özel derslerden gelir (80 soruda 32/48). Havuz yetersizse öbür bölümden soru alınmaz; deneme “Kısmi” olarak gösterilir. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 26.12.2026: Mevzuat’a 12153 sayılı Karar ve gümrüksüz satış mağazaları değişikliği
+
+- 12153 sayılı Karar (RG 25.12.2026, sayı 33471): 4458 sayılı Kanuna göre tasfiye edilecek, 3350 sayılı Kararın eki II sayılı listedeki eşyaya nispi ek mali yükümlülük uygulanır; yayımı gününde yürürlüğe girdi.
+- Gümrüksüz Satış Mağazaları Yönetmeliği değişikliği (aynı gün): depo ve mağazalar arası sevkte elektronik bildirim; 25.01.2027’de yürürlüğe girer.
+- Oranlar, KEMT ve hesap değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 26.12.2026: Mevzuat’a 12139 sayılı Kuzey Makedonya menşe kararı
+
+- Türkiye–Kuzey Makedonya STA Ortak Komitesi’nin 1/2025 sayılı Kararını onaylayan 12139 sayılı Karar (RG 24.12.2026, sayı 33470) Mevzuat’a belge ve değişiklik kaydı olarak eklendi. Oranlar ve hesap değişmedi. (Maviş’in PR’ı, proje sahibinin onayıyla.)
+
+## 25.12.2026 · BTB günlük güncellemesi
+
+- Bakanlığın geçerli BTB listesinden 1 yeni kayıt eklendi (TR160000260059, 8428.90.90.90.00, 24.12.2026, engelliler için tekerlekli sandalye lifti); çıkan kayıt yok. Toplam 2.473 → 2.474. Kaynak izleri kontrol tarihi 25.12.2026.
+
+## 26.12.2026: Mevzuat güncellemesi
+
+- Mevzuat’a iki belge eklendi: “4458 Sayılı Gümrük Kanununa Göre Tasfiye Edilecek Bazı Eşyaya Uygulanacak Ek Mali Yükümlülük Esaslarının Düzenlenmesi Hakkında Karar” (Karar Sayısı: 12153) ve 5015 sayılı Petrol Piyasası Kanunu’na göre 2027 yılında uygulanacak idari para cezaları hakkında Tebliğ. İkisi de 25.12.2026 tarihli ve 33471 sayılı Resmî Gazete’de yayımlandı.
+- Petrol Piyasası Kanunu’nun metni yenilendi: sonundaki ceza tablosu 2027 tutarlarını gösteriyor.
+
+## 26.12.2026: Testler ve bavul kurulumu hızlandı
+
+- Bavul Röntgeni’nde bavul yaklaşık üçte bir daha kısa sürede hazırlanıyor; görüntü ve eşya yerleşimi değişmedi.
+- Birim testleri yarı sürede bitiyor (34 saniyeden 16 saniyeye). Tarayıcı testleri GitHub’da dört parçaya bölünüp aynı anda çalışıyor; dördü de geçmeden değişiklik yayına alınmıyor. Hiçbir test kaldırılmadı.
+- Tarayıcı testleri sunucuda tek komutla başlıyor: `scripts/e2e.sh`.
+
+## 25.12.2026: Akademi’ye 25 yeni soru
+
+- Akademi’ye 25 yeni özgün soru eklendi: boru hattı ve elektrik teliyle gelen eşya, antrepoda akaryakıt karıştırma, tarife bilgisi, TAREKS, yurt dışı yüklenme senedi, kurumlar arası geçici görevlendirme, şirket ve marka alım desteği, yurt dışı tanıtım desteği. Toplam 3.669 soru, 258 ders.
+
+## 26.12.2026: Çalışma notları sadeleşti
+
+- Yardımcıların okuduğu talimat ve istek dosyaları kısaltıldı, çelişen kurallar netleşti; eski metinler `docs/arsiv/` içinde. Sitede değişiklik yok.
+
+## 26.12.2026: Ana sayfada bütün Muayene kartları aynı boyda
+
+- İhracat ve Özel Gümrük Rejimleri ile Transit Muayenesi ve NCTS kartları öteki Muayene kartlarıyla aynı genişliğe döndü. Uzun adlar üç satıra iniyor.
+
+## 25.12.2026: Oyun soruları daha anlaşılır
+
+- “Hangi madde, neden?” oyununun bütün soruları baştan yazıldı: olay tam cümlelerle anlatılıyor ve ne sorulduğu belli bir soruyla bitiyor. Seçeneklerde önce sonuç (“Eksik verginin üç katı ceza”), altında kanunun açık adı ve maddesi yazıyor. Cevap açıklamaları iki seçeneğin farkını anlatıyor.
+- “Madde Madde” oyununda kısa ya da kapalı kalan 113 soru açıldı; kısaltma ve terimler soruda açıklanıyor.
+- GTİP Arena, “Hangisi, neden?” ve Rejim Dedektifi’nde yarım kalan soru cümleleri tamamlandı. Doğru cevaplar ve dayanaklar değişmedi.
+
+## 25.12.2026: Akademi’nin kısa derslerine 23 soru
+
+- Akademi’de soru sayısı az olan dokuz kısa derse 23 yeni özgün soru eklendi: vekâlet ücreti dağıtımı, işlenmiş tarım ürünleri tahlili, ozon tabakasını incelten maddelerin ihracı, akreditasyon, ihtisas serbest bölgeleri, UR-GE, ticaret heyetleri, memur eğitimi planı ve tarife izahnamesi. Toplam 3.644 soru, 258 ders.
+
+## 25.12.2026: İhracat ve Özel Gümrük Rejimleri bölümü yeniden yazıldı
+
+- Bölümde artık 17 konu var: kesin ihracat, fiilî çıkış ve kapanış, düzeltme ve iptal, dahilde işlemenin dört aşaması (giriş, üretim, kapatma ve teminat, süre aşımı ve ihlal), hariçte işleme, tamir ve garanti, geçici ihracat, geri gelen eşya, zati eşya, bedelsiz ihracat, konsinye, ticari kiralama, ihracat sayılan satışlar ve yerinde gümrükleme.
+- “İşlem Rehberi” sırayla soru sorar, işlemi bulur ve o işlemin kontrol listesini, belgelerini ve dayanaklarını açar. Hiçbir satır kendiliğinden işaretlenmez.
+- 45 çözümlü olay, 30 soru-cevap ve 41 yeni test sorusu eklendi. İki işlem yan yana karşılaştırılabilir, 12 sürenin son günü hesaplanır, altı belge örneği üzerinden nereye bakılacağı gösterilir.
+- Metindeki her madde numarasına basınca resmî metni açılır. İşlem tarihinden sonra değişen maddeler ayrıca uyarılır.
+- Gümrük Kanunu’nda birinci fıkrası bitişik yazılan maddeler de artık fıkra fıkra açılıyor; anılan fıkra bütün bölümlerde tek başına gösterilir.
+
+## 25.12.2026: Transit Muayenesi ve NCTS bölümü yeniden yazıldı
+
+- Bölümde 18 ders var: transit türleri, beyan, teminat, mühür, süre, hareket, yol, varış, ibra, araştırma, eksik ve fazla eşya, farklı cins, TIR, basitleştirme ve NCTS Faz 5 mesajları. Her adımın altında hükmün anlamı ve tıklanınca açılan resmî madde metni bulunuyor.
+- “Transit Beyannamesinde Ne Yapmalıyım?” sekiz başlıkta yanıt veriyor: aşama, belgeler, hükümler, muayene kontrolü, yetkili birim, sistem kaydı, ihlal değerlendirmesi ve sonraki aşama. Ayrıca soru sorarak doğru yolu bulan bir ağaç var.
+- On iki usulsüzlük, olaydan mevzuat dayanağına aynı sırayla anlatılıyor. İdari yaptırım ile adli bildirim ayrı gösteriliyor.
+- 48 örnek olay ayrıntılı çözümüyle, 18 kısa test ve 27 sık sorulan soru yazıldı. İzinli alıcı bilgisi, Gümrük Yönetmeliğindeki basitleştirmeler arasında yer almadığı için kaldırıldı.
+- Yazılan her madde, fıkra ve bent resmî metinle otomatik testte karşılaştırılıyor.
+
+## 25.12.2026: KEMT çıktısındaki KDV notu kaldırıldı
+
+- Ziynet eşyasında külçe düşümsüz KDV seçildiğinde çıktının “Ek notlar” kutusuna kendiliğinden eklenen cümle kaldırıldı. Kutuda yalnız memurun yazdığı not yer alır; vergi tutarları değişmedi.
+
 ## 25.12.2026: Akademi’ye 11 ihracat sorusu
 
 - Akademi’ye 11 yeni özgün soru eklendi: İhracı Yasak ve Ön İzne Bağlı Mallar (6), İhracı Kayda Bağlı Mallar (3) ve İhracat Rejimi Kararı (2). Toplam 3.621 soru, 258 ders.

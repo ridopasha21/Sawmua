@@ -3,13 +3,14 @@ import { test, expect, BUGUN } from './ortak.js';
 const oku = p => p.evaluate(() => JSON.parse(localStorage.getItem('sawmua-akademi-v1')));
 const ac = async (page, yol = '') => { await page.goto('/akademi/#/' + yol); await expect(page.locator('#ekran h1')).toBeVisible(); await expect(page.locator('#ekran')).not.toContainText('Dersler yükleniyor'); };
 
-test('Akademi: ana ekrandaki bölümlerin hepsi dolu açılır', async ({ page }) => {
+// Her bölüm ayrı testtir: ders sayısı büyüdükçe on bir bölümü tek testte gezmek 30 saniyelik süreye sığmamaya başladı.
+const BOLUMLER = [['ders', 'Derslerim'], ['ozet', 'Konu Özetleri'], ['gorsel', 'Görsel Öğren'], ['soru', 'Soru Bankası'], ['cikmis', 'Çıkmış Sorular'], ['deneme', 'Deneme Sınavı'], ['yanlis', 'Yanlışlarım'], ['kart', 'Hafıza Kartları'], ['plan', 'Çalışma Planım'], ['analiz', 'Başarı Analizim'], ['sozlu', 'Sözlü Sınav']];
+for (const [k, ad] of BOLUMLER) test(`Akademi: ana ekrandan “${ad}” dolu açılır, ana ekrana dönülür`, async ({ page }) => {
   const hata = []; page.on('pageerror', e => hata.push(e.message)); await ac(page);
-  await expect(page.locator('.ak-bolum')).toHaveCount(11);
-  for (const [k, ad] of [['ders', 'Derslerim'], ['ozet', 'Konu Özetleri'], ['gorsel', 'Görsel Öğren'], ['soru', 'Soru Bankası'], ['cikmis', 'Çıkmış Sorular'], ['deneme', 'Deneme Sınavı'], ['yanlis', 'Yanlışlarım'], ['kart', 'Hafıza Kartları'], ['plan', 'Çalışma Planım'], ['analiz', 'Başarı Analizim'], ['sozlu', 'Sözlü Sınav']]) {
-    await page.goto('/akademi/#/'); await page.locator(`[data-bolum=${k}]`).click(); await expect(page.locator('#ekran h1')).toHaveText(ad); await expect(page.locator('#ekran .panel').first()).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  }
+  await expect(page.locator('.ak-bolum')).toHaveCount(BOLUMLER.length);
+  await page.locator(`[data-bolum=${k}]`).click(); await expect(page.locator('#ekran h1')).toHaveText(ad); await expect(page.locator('#ekran .panel').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto('/akademi/#/'); await expect(page.locator('[data-bolum]')).toHaveCount(BOLUMLER.length);
   expect(hata).toEqual([]);
 });
 

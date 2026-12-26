@@ -17,7 +17,7 @@ import { calculateItem } from './calculate.js?v=kdv-matrah-onayi';
 import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
-import { emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
+import { dtoDipnotu, emyDipnotlari, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
 import { birimCarpimi, birimBolumu, birimToplami, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=toplam-birim';
@@ -226,9 +226,8 @@ function show({printing=false}={}) {
       meta.append(tag('dt',label),tag('dd',value));
     const head=$('lines').tHead,body=$('lines').tBodies[0], summary=$('summary');
     const taxSummary=$('tax-summary');
-    const kdvNotlari=items.filter(row=>row.kdvMatrahOnayi)
-      .map(row=>row.num+'. kalem: KDV tutarı kullanıcı seçimiyle esas alındı; külçe bedeli düşülmedi.');
-    $('notes-text').textContent=[$('notes').value.trim(),...kdvNotlari].filter(Boolean).join('\n');
+    // Çıktıya yalnız memurun yazdığı not girer; KDV seçimi kalem ekranında görünür.
+    $('notes-text').textContent=$('notes').value.trim();
     $('doc-notes').hidden=!$('notes-text').textContent;
     const colgroup=$('lines').querySelector('colgroup');
     const direct=items.some(row=>row.directValue!==null);
@@ -816,6 +815,9 @@ function otomatikAlanlar(code,date,matches,importing){
   // Dipnotla gelen EMY (ton veya adet başına ya da “%25 veya en az … $”) kendiliğinden doldurulmaz; tutar elle girilir.
   else if(!emy){const dip=emyDipnotlari(gv?.footnotes??tabloOrani('GV',d,date)?.footnotes).diger;
     if(dip.length)not.push('Dikkat, EMY dipnotta: '+dip.map(n=>n.metin).join(' ')+' Tutarı hesaplayıp EMY satırına gir.');}
+  for(const t of ['GV','İGV']){const dto=dtoDipnotu(matches.find(r=>r.kind===t)?.footnotes,date);
+    const r=matches.find(x=>x.kind===t);
+    if(dto)not.push(dto.oran?t+' oranı menşeye bağlı, elle yaz. Menşe ülke DTÖ üyesiyse '+taxRateText(r)+'; değilse dipnot uygulanır: '+dto.metin:'Dikkat, menşe ülke DTÖ üyesi değilse '+t+' dipnotu uygulanır: '+dto.metin);}
   if(bos('trt')){
     const s=trtBandrolSatirlari(d), oranlar=[...new Set(s.map(x=>x.oran))];
     if(oranlar.length===1){yaz('trt-rate',oranlar[0],'2022/5610 sayılı Karar · '+s[0].cihaz);not.push('TRT bandrolü %'+oranlar[0].replace('.',',')+' ('+s[0].cihaz+') listeden dolduruldu; yalnız ticari ithalatta ve yayın alabilen cihazda alınır, değilse 0 yaz.');}
@@ -947,7 +949,7 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   $('calc-bases').textContent=[
     ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
     ...(result.kulceKdvOnHesap?[kdvKaydinaUygun(result,pending)
-      ?'Görünen matrahı ayrıca doğruladıysan “Külçe düşümsüz KDV ile kaydet” düğmesini kullan. Çıktıda kullanıcı seçimi belirtilir.'
+      ?'Görünen matrahı ayrıca doğruladıysan “Külçe düşümsüz KDV ile kaydet” düğmesini kullan.'
       :'Özel KDV için külçe bilgilerini tamamla. Düşümsüz matrahı ayrıca doğruladıysan vergileri onayla; kaydetme seçeneği açılır.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),

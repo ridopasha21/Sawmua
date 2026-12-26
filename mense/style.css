@@ -22,3 +22,7 @@
 .cift{list-style:none;padding:0!important}.cift .kopuk b{color:var(--s-hayir)}
 @media(max-width:520px){.mense-tablo:not(.matris) table,.mense-tablo:not(.matris) tbody,.mense-tablo:not(.matris) tr,.mense-tablo:not(.matris) th,.mense-tablo:not(.matris) td{display:block;border:0}
 .mense-tablo:not(.matris) thead{display:none}.mense-tablo:not(.matris) tr{border-bottom:1px solid var(--line);padding:8px 0}.mense-tablo:not(.matris) td,.mense-tablo:not(.matris) tbody th{padding:2px 0}.mense-page .kunye{grid-template-columns:minmax(0,1fr)}.mense-page .kunye dd{margin-bottom:5px}}
+/* TEV doğar mı? */
+.tev-liste{list-style:none;padding:0!important}.tev-liste li{padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.tev-liste li:last-child{border-bottom:0}
+.tev-ozet th small{display:block;color:var(--muted);font-weight:400}.sonuc-baslik .durum{margin-right:4px;vertical-align:2px}
+@media(max-width:520px){.tev-ozet td{display:inline-block!important;margin-right:14px}.tev-ozet td::before{content:attr(data-ad) ": ";color:var(--muted);font-size:.84rem}}

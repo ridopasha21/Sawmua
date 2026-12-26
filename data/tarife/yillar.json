@@ -1,0 +1,8 @@
+{
+ "yillar": [
+  { "yil": 2026, "agac": "tarife/agac/", "genel": "tarife/genel.json" }
+ ],
+ "gecisler": [
+  { "id": "2026-ici", "ad": "2026 içinde, 11.07.2026", "eski": 2026, "yeni": 2026, "yururluk": "2026-07-11", "karar": "11507 sayılı Cumhurbaşkanı Kararı", "rg": "11.07.2026 / 33307", "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-8.pdf", "dosya": "tarife/korelasyon/2026-ici.json" }
+ ]
+}

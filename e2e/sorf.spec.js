@@ -5,6 +5,9 @@ import { test, expect, BUGUN } from './ortak.js';
 test('GTİP Sörfü: fasıl gezme, önlem süzgeci, ayrıntı ve Excel', async ({ page }) => {
   const hatalar = [];
   page.on('pageerror', e => hatalar.push(e.message));
+  await page.route('**/data/gumruk/gozetim.json', route => route.fulfill({
+    json: { meta: { kontrol: BUGUN }, tebligler: { 'Örnek': { kiymet: 'CIF' } }, kurallar: [['961380000011', 'Örnek', '1800', 'ton-brut', '', 0, 0]] },
+  }));
   await page.goto('/sorf/#96');
   await expect(page.locator('.sorf-satir').first()).toBeVisible({ timeout: 20000 });
   await expect(page.locator('#durum')).toContainText('Fasıl 96');
@@ -16,6 +19,12 @@ test('GTİP Sörfü: fasıl gezme, önlem süzgeci, ayrıntı ve Excel', async (
   await expect(satir.locator('.sorf-git')).toHaveAttribute('href', '../kart/?gtip=961380000011');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#excel')]);
   expect(dl.suggestedFilename()).toBe(`gtip-sorfu-fasil-96-${BUGUN}.xlsx`);
+  const [baslik, ...satirlar] = await xlsxOku(await readFile(await dl.path()));
+  expect(baslik.slice(0, 9)).toEqual(['GTİP', 'Üst tanımlar', 'Eşyanın tanımı', 'Ürün güvenliği ve denetimi', 'Gözetim', 'GV', 'İGV', 'ÖTV', 'KDV']);
+  const hedef = satirlar.find(r => r[0] === '9613.80.00.00.11');
+  expect(hedef[1]).not.toBe('');
+  expect(hedef[2]).not.toBe('');
+  expect(hedef[4]).toBe('Örnek · Birim CIF eşiği: 1.800 ABD $/ton (brüt ağırlık)');
   // Sonraki fasıl
   await page.locator('#onlem-secim label', { hasText: 'Damping' }).click();
   await page.click('#fasil-sonraki');
@@ -270,7 +279,7 @@ test('Sörf: EMY oranı ve maktu tutar görünür, menşeye bağlı dipnot kesin
   await expect(satır.locator('.sorf-rozet', { hasText: 'EMY %35' })).toBeVisible();
   await satır.locator('summary').click();
   await expect(satır.getByRole('link', { name: /3350 sayılı Karar, IV sayılı Liste/ })).toHaveAttribute('href', /^https:\/\/ticaret\.gov\.tr\//);
-  await expect(satır).toContainText('Veri doğrulama aralığı: 27.08.2026 – 31.12.2026');
+  await expect(satır).toContainText('Veri doğrulama aralığı: 01.02.2026 – 31.12.2026');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Excel olarak indir' }).click()]);
   expect(await download.failure()).toBeNull();
 
@@ -284,7 +293,7 @@ test('Sörf: EMY oranı ve maktu tutar görünür, menşeye bağlı dipnot kesin
   await expect(satır).toContainText('DTÖ üyesi olmayan ülkeler (Azerbaycan Cumhuriyeti hariç)');
   await page.getByRole('checkbox', { name: 'Ek mali yükümlülük (EMY)' }).check();
   await expect(satır).toBeVisible();
-  await page.getByRole('checkbox', { name: 'Olası eşleşmeleri de say' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Olası eşleşmeleri de göster' }).uncheck();
   await expect(page.locator('.sorf-satir')).toHaveCount(0);
 });
 

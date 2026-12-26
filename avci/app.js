@@ -11,7 +11,12 @@ import { ugdYukle } from '../modules/urun-guvenligi.js';
 import { ihtisasYukle } from '../modules/saptirma.js';
 import { gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
-import { btbHepsi, btbBenzer, btbIndexYukle, resimUrl } from '../modules/btb.js';
+import { btbHepsi, btbIndexYukle, resimUrl } from '../modules/btb.js';
+import { dizinKur } from '../modules/emsal-motoru.js';
+import { hazirListe } from '../modules/hazir-esya.js';
+import { izinYukle } from '../modules/ithalat-izin.js';
+import { kontenjanYukle } from '../modules/kontenjan.js';
+import { kullanilmisYukle } from '../modules/kullanilmis.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -24,8 +29,8 @@ const kartLinki = kod => Object.assign(el('a', noktali(kod), 'num'), { href: '..
 
 const veriUrl = ad => new URL('../data/' + ad, import.meta.url);
 const json = ad => fetch(veriUrl(ad)).then(r => { if (!r.ok) throw new Error(ad); return r.json(); });
-const agaclar = {}, fasillar = {};
-let genel = null, idx = null, kodlar = null, menseVeri = null, igvVeri = null;
+const agaclar = {};
+let idx = null, kodlar = null, menseVeri = null, igvVeri = null, emsal = null, btbIdx = null, emsalEksik = [];
 
 // Tarihi kendiliğinden doldur (elle yazılan ezilmez); menşe listesi
 $('tarih').value = bugun;
@@ -35,37 +40,43 @@ const ilk = new URLSearchParams(location.search).get('gtip');
 if (ilk && /^[\d.\s]{4,}$/.test(ilk)) $('gtip').value = noktali(ilk.replace(/\D/g, ''));
 
 async function veriler() {
-  const [i, g, gz, tp, ih, ug] = await Promise.all([
-    cetvelIndeksi(), genel ?? json('tarife/genel.json').catch(() => null),
-    gozetimYukle().catch(() => null), tpsaYukle().catch(() => null), ihtisasYukle().catch(() => null), ugdYukle().catch(() => null)]);
-  idx = i; genel = g; kodlar ??= idx.map(x => x.r[0]).filter(c => /^\d{12}$/.test(c)).sort();
-  return { gozetim: gz, tpsa: tp, ihtisas: ih, ugd: ug };
+  const [i, gz, tp, ih, ug, iz, kt, ku] = await Promise.all([cetvelIndeksi(), ...[gozetimYukle, tpsaYukle, ihtisasYukle, ugdYukle, izinYukle, kontenjanYukle, kullanilmisYukle].map(f => f().catch(() => null))]);
+  idx = i; kodlar ??= idx.map(x => x.r[0]).filter(c => /^\d{12}$/.test(c)).sort();
+  await emsalKur();
+  return { gozetim: gz, tpsa: tp, ihtisas: ih, ugd: ug, izin: iz, kontenjan: kt, kullanilmis: ku };
 }
 
-// Motor ağaç ve notlara eşzamanlı erişir: eksik fasıllar kaydedilir, yüklenir, analiz yeniden çalışır.
+// Emsal dizini bir kez kurulur. Kaynaklardan biri yüklenemezse öbürleriyle çalışır, eksik ekranda yazılır ve sonraki analizde yeniden denenir.
+async function emsalKur() {
+  if (emsal && !emsalEksik.length) return;
+  const eksik = [], al = (ad, soz) => soz.catch(() => { eksik.push(ad); return null; });
+  const [karistirma, btb, bi, cross, ebti] = await Promise.all([al('bölüm ve fasıl notları', json('tarife/karistirma.json')), al('BTB kararları', btbHepsi()), btbIndexYukle().catch(() => null),
+    al('ABD CROSS seçkisi', json('cross/kararlar.json')), al('AB EBTI karar sayıları', json('ebti/index.json'))]);
+  btbIdx = bi; emsalEksik = eksik;
+  emsal = dizinKur({ satirlar: idx.map(x => x.r), karistirma, btb: btb ?? [], hazir: hazirListe, cross: cross?.kararlar ?? [], ebti });
+}
+
+// Motor ağaca eşzamanlı erişir: eksik fasıllar kaydedilir, yüklenir, analiz yeniden çalışır.
 async function calistir(girdi, veri) {
   const eksik = new Set(), menseVergi = girdi.ulke && tablodaGecerli(menseVeri, girdi.tarih) ? kod => {
     const m = menseOrani(menseVeri, kod, girdi.ulke), i = tablodaGecerli(igvVeri, girdi.tarih) ? menseIgv(igvVeri, menseVeri, kod, girdi.ulke) : null;
     return { GV: m && !m.gtsHaric ? m.GV?.oran ?? null : null, 'İGV': i?.oran ?? null };
   } : null;
-  const vekil = (depo, klasor) => new Proxy({}, { get: (_, n) => { if (typeof n !== 'string') return undefined; if (!(n in depo)) eksik.add(klasor + '/' + n); return depo[n] ?? null; } });
-  const kaynak = { idx, kodlar, genel, veri, degisiklik: TGTC_DEGISIKLIK, menseVergi, agaclar: vekil(agaclar, 'agac'), fasillar: vekil(fasillar, 'fasil') };
+  const vekil = new Proxy({}, { get: (_, n) => { if (typeof n !== 'string') return undefined; if (!(n in agaclar)) eksik.add(n); return agaclar[n] ?? null; } });
+  const kaynak = { idx, kodlar, emsal, veri, degisiklik: TGTC_DEGISIKLIK, menseVergi, agaclar: vekil };
   for (let tur = 0; tur < 4; tur++) {
     eksik.clear();
     const s = analiz(girdi, kaynak);
     if (!eksik.size) return s;
-    await Promise.all([...eksik].map(async yol => {
-      const [klasor, no] = yol.split('/'), depo = klasor === 'agac' ? agaclar : fasillar;
-      depo[no] = await json('tarife/' + yol + '.json').catch(() => null);
-    }));
+    await Promise.all([...eksik].map(async no => { agaclar[no] = await json('tarife/agac/' + no + '.json').catch(() => null); }));
   }
   return analiz(girdi, kaynak);
 }
 
-const DUZEY = { yuksek: ['Yüksek risk', 'İnceleme gerekli'], orta: ['Orta risk', 'Kontrol önerilir'], dusuk: ['Düşük risk', 'Belirgin gösterge yok'], yetersiz: ['Yetersiz veri', 'Değerlendirilemedi'] };
+const DUZEY = { yuksek: ['Yüksek risk', 'İnceleme gerekli'], orta: ['Orta risk', 'Kontrol önerilir'], dusuk: ['Düşük risk', 'Belirgin gösterge yok'], tarama: ['Risk derecesi verilmedi', 'Ön tarama'], yetersiz: ['Yetersiz veri', 'Değerlendirilemedi'] };
 
 function belgeFarki(a) {
-  return (a?.avantaj.maddeler ?? []).filter(m => /Gözetim|Uygunluk|İhtisas|yasağ|TRT|Damping|Korunma/i.test(m));
+  return (a?.avantaj.maddeler ?? []).filter(m => /Gözetim|Uygunluk|İhtisas|yasağ|izninden|TRT|Damping|Korunma|kontenjan/i.test(m));
 }
 
 function vergiKarti(a, kiymet) {
@@ -89,7 +100,7 @@ function belgeKarti(a) {
   k.append(el('p', 'Belge ve önlem farkı', 'eyebrow'));
   const b = belgeFarki(a);
   if (!a) k.append(el('strong', '—'));
-  else if (!b.length) k.append(el('strong', 'Fark yok'), el('p', a.avantaj.ters.length ? 'Alternatif kodun yükümlülüğü daha hafif: ' + a.avantaj.ters.join('; ') : 'Gözetim, TAREKS, ihtisas ve önlemler aynı.', 'muted'));
+  else if (!b.length) k.append(el('strong', 'Fark yok'), el('p', a.avantaj.ters.length ? 'Alternatif kodun yükümlülüğü daha hafif: ' + a.avantaj.ters.join('; ') : 'Gözetim, TAREKS, izin, ihtisas ve önlemler aynı.', 'muted'));
   else { k.append(el('strong', 'Kontrol')); const ul = el('ul'); for (const m of b) ul.append(el('li', m)); k.append(ul); }
   return k;
 }
@@ -104,6 +115,9 @@ const satirlar = [
   ['TAREKS / ÜG', p => p?.ugd == null ? 'Veri yok' : p.ugd.denetim.length ? p.ugd.denetim.join('; ') : 'Yok'],
   ['İthal yasağı', p => p?.ugd == null ? 'Veri yok' : p.ugd.yasak.length ? p.ugd.yasak.join('; ') : 'Yok'],
   ['İhtisas gümrüğü', p => p?.ihtisas == null ? 'Veri yok' : p.ihtisas.length ? p.ihtisas.join('; ') : 'Yok'],
+  ['İthalat izni', p => p?.izin == null ? 'Veri yok' : p.izin.length ? p.izin.join('; ') : 'Listede yok'],
+  ['Tarife kontenjanı', p => p?.kontenjan == null ? 'Veri yok' : p.kontenjan.length ? p.kontenjan.join('; ') : 'Listede yok'],
+  ['Eşya kullanılmışsa', p => p?.kullanilmis == null ? 'Veri yok' : p.kullanilmis.metin],
   ['TRT bandrolü', p => p ? (p.trt ? 'Var' : 'Yok') : '—'],
   ['Özel ÖTV (III sayılı liste)', p => p ? (p.ozelOtv ? 'Var' : 'Yok') : '—'],
 ];
@@ -125,6 +139,27 @@ function tablo(s) {
   return kap;
 }
 
+const liste_ = l => { if (l.length < 2) return l[0] ?? ''; const u = el('ul'); for (const x of l) u.append(el('li', x)); return u; };
+/** Pozisyonun bütün kodlarında beyana göre ağır olan yükümlülüklerin özeti. */
+function pozisyonMetni(a) {
+  const o = a.pozisyonOzeti; if (!o) return '';
+  const l = [];
+  if (o.vergi.n) l.push(o.vergi.n + ' kodda vergi daha yüksek (100 TL kıymette en çok ' + String(Math.round(o.vergi.enCok * 100) / 100).replace('.', ',') + ' TL)');
+  for (const m of o.maddeler) l.push(m.n + ' kodda ' + m.ad);
+  if (o.vergi.bilinmeyen) l.push(o.vergi.bilinmeyen + ' kodun toplam vergisi hesaplanamadı, sıfır sayılmadı');
+  return noktali(a.kod.slice(0, 4)) + ' pozisyonundaki ' + o.kod + ' koddan ' + (l.length ? l.join('; ') + '. Beyan edilen kodda bunlar yok ya da daha hafif.' : 'hiçbirinde beyana göre ek yükümlülük kaydı bulunmadı.');
+}
+function kararlar(a) {
+  const d = el('details', '', 'avci-karar'); d.append(el('summary', 'Dayanılan BTB kararları (' + a.kararlar.length + ')'));
+  for (const x of a.kararlar) {
+    const m = el('article'); m.append(el('strong', x.no + ' · ' + noktali(x.gtip)), el('span', ' ' + x.neden, 'muted'), el('p', x.tanim.length > 420 ? x.tanim.slice(0, x.tanim.lastIndexOf(' ', 420)) + '…' : x.tanim));
+    if (x.gerekce) m.append(el('p', 'Gerekçe: ' + (x.gerekce.length > 420 ? x.gerekce.slice(0, x.gerekce.lastIndexOf(' ', 420)) + '…' : x.gerekce), 'muted'));
+    m.append(Object.assign(el('a', 'Görseli Bakanlıkta aç', 'no-print'), { href: resimUrl(btbIdx, x.no), target: '_blank', rel: 'noopener' }));
+    d.append(m);
+  }
+  return d;
+}
+
 function alternatifKart(a, i, s) {
   const d = el('details', '', 'panel avci-alt');
   if (i === 0) d.open = true;
@@ -134,14 +169,18 @@ function alternatifKart(a, i, s) {
   const dl = el('dl', '', 'avci-dl');
   const ekle = (dt, dd) => { if (!dd) return; const x = el('dd'); typeof dd === 'string' ? x.textContent = dd : x.append(dd); dl.append(el('dt', dt), x); };
   ekle('Tanım yolu', a.yol);
-  ekle('Neden aday', a.nedenler.join('; '));
+  if (a.ornek) ekle('Örnek kod', 'Aday olan ' + noktali(a.kod.slice(0, 4)) + ' pozisyonudur; bu kod pozisyondan bir örnektir. Alt kodu eşyanın özelliği belirler.');
+  ekle('Neden aday', liste_(a.nedenler));
+  ekle('Pozisyonda dikkat', pozisyonMetni(a));
   ekle('Ayırt edici tanım', a.ayirici.length ? a.ayirici.join(' › ') : 'Tanımlar arasında belirgin kelime farkı yok; teknik föyle karşılaştır.');
-  ekle('Teknik uyum', s.bilgiVar ? (a.teknik > 0 ? 'Eşya bilgisi bu kodun ayırıcı basamaklarıyla beyandan daha çok örtüşüyor.' : a.teknik < 0 ? 'Eşya bilgisi beyan edilen kodla daha çok örtüşüyor.' : 'Ayırıcı basamaklarda fark çıkmadı.') : 'Eşya bilgisi girilmedi.');
+  ekle('Teknik uyum', !s.bilgiVar ? 'Eşya bilgisi girilmedi.' : a.tur === 'ayni' ? 'Beyan edilen kodla aynı pozisyonda; ayrım alt kodda.' : a.teknik > 0 ? 'Eşya bilgisi beyan edilen pozisyondan çok bu pozisyonla örtüşüyor.' : 'Eşya bilgisi beyan edilen pozisyonla daha çok örtüşüyor.');
   ekle('Beyanın avantajı', a.avantaj.maddeler.length ? a.avantaj.maddeler.join('; ') : 'Yok');
   if (a.avantaj.ters.length) ekle('Alternatifin avantajı', a.avantaj.ters.join('; '));
   if (a.tlFark !== null && a.tlFark !== undefined) ekle('Vergi farkı', a.tlFark > 0 ? para(a.tlFark) + ' (beyan lehine)' : a.tlFark < 0 ? para(-a.tlFark) + ' (alternatif lehine)' : 'Yok');
   ekle('Dayanak', a.dayanaklar.join(' · ') || 'Aynı pozisyondaki cetvel satırı');
   d.append(dl);
+  if (a.kararlar.length) d.append(kararlar(a));
+  if (a.abKarar) d.append(el('p', 'AB EBTI arşivinde bu altı haneli alt pozisyonda ' + a.abKarar.toLocaleString('tr-TR') + ' karar var. Karşılaştırma içindir; Türkiye BTB’si değildir ve sıralamayı etkilemez.', 'muted'));
   const git = Object.assign(el('a', 'Araştırmada aç →', 'action'), { href: '../kart/?gtip=' + a.kod });
   d.append(git);
   return d;
@@ -181,13 +220,23 @@ function ciz(s, girdi) {
   kar.append(kutu('Beyan edilen', s.beyan.kod, s.beyan.tanim), el('span', '→', 'avci-ok'), kutu('Alternatif A', a0?.kod, a0 ? a0.tanim : 'Makul bir alternatif bulunamadı.'));
   ozet.append(kar);
   const risk = el('div', '', 'avci-risk');
-  risk.append(el('h3', baslik + (s.sinyaller.length ? ' · Muhtemel tarife uyuşmazlığı' : '')));
+  risk.append(el('h3', baslik + (s.sinyaller.some(x => x.agirlik >= 1) && s.risk.duzey !== 'tarama' ? ' · Muhtemel tarife uyuşmazlığı' : '')));
   const ul = el('ul'); for (const g of s.risk.gerekce) ul.append(el('li', g)); risk.append(ul);
   ozet.append(risk);
   const kartlar = el('div', '', 'avci-farklar');
   kartlar.append(vergiKarti(a0, girdi.kiymet), belgeKarti(a0));
-  ozet.append(kartlar);
+  if (a0) ozet.append(kartlar);
   host.append(ozet);
+  if (emsalEksik.length) host.append(el('p', 'Yüklenemeyen kaynak: ' + emsalEksik.join(', ') + '. Adaylar bu kaynak olmadan bulundu; bağlantını kontrol edip yeniden dene.', 'panel avci-hata'));
+
+  // Hiçbir kaynak adı tanımıyorsa ilgisiz kod yerine soru
+  if (s.sorular.length) {
+    const q = el('section', '', 'panel avci-sorular');
+    q.append(el('h2', 'Eşyayı tanımak için'), el('p', 'Bu soruların cevabını “Eşya açıklaması”na ekle ve analizi yeniden çalıştır.', 'muted'));
+    const u = el('ul'); for (const x of s.sorular) u.append(el('li', x)); q.append(u);
+    const b = Object.assign(el('button', 'Açıklamaya dön', 'no-print'), { type: 'button' }); b.addEventListener('click', () => $('aciklama').focus()); q.append(b);
+    host.append(q);
+  }
 
   // Muayene memuruna önerilen kontrol
   const kontrol = el('section', '', 'panel avci-kontrol');
@@ -197,8 +246,8 @@ function ciz(s, girdi) {
 
   // Alternatifler
   const alt = el('section', '', 'avci-bolum');
-  alt.append(el('h2', 'Alternatif GTİP’ler'));
-  if (!s.alternatifler.length) alt.append(el('p', s.bilgiVar ? 'Eşya bilgisiyle örtüşen başka bir cetvel kodu bulunamadı.' : 'Aynı pozisyonda beyana göre ek yükümlülüğü olan kod yok.', 'muted'));
+  alt.append(el('h2', s.bilgiVar ? 'Alternatif GTİP’ler' : 'Bu kodla karışabilecek GTİP’ler'));
+  if (!s.alternatifler.length) alt.append(el('p', s.desteksiz ? 'Yazılan adı destekleyen kayıt olmadığı için kod gösterilmedi.' : s.bilgiVar ? 'Eşya bilgisiyle örtüşen başka bir cetvel kodu bulunamadı.' : 'Kararlarda, notlarda ve aynı pozisyonda beyana göre öne çıkan bir kod bulunamadı.', 'muted'));
   s.alternatifler.forEach((a, i) => alt.append(alternatifKart(a, i, s)));
   host.append(alt);
 
@@ -207,7 +256,7 @@ function ciz(s, girdi) {
   kt.append(el('h2', 'Karşılaştırma'));
   kt.append(el('p', (girdi.ulke ? 'GV ve İGV ' + girdi.ulke.ad + ' menşei için; ' : 'GV ve İGV Diğer Ülkeler için; ') + 'beyandan farklı değerler vurgulu. “Veri yok” sıfır demek değildir.', 'muted'));
   kt.append(tablo(s));
-  host.append(kt);
+  if (s.alternatifler.length) host.append(kt);
 
   // Beyan
   const by = el('section', '', 'avci-bolum');
@@ -228,12 +277,10 @@ function ciz(s, girdi) {
     host.append(e);
   }
   // Benzer eşyaya verilmiş BTB'ler (yalnız eşya bilgisi yazıldıysa); başka koda verilmiş olanlar öne çıkar.
-  const metin = [girdi.ad, girdi.aciklama, girdi.islev, girdi.malzeme].filter(Boolean).join(' ');
   const btbBolum = el('section', '', 'avci-bolum avci-btb');
   btbBolum.append(el('h2', 'Benzer eşyaya verilmiş Bağlayıcı Tarife Bilgileri'));
-  btbBolum.append(el('p', metin ? 'Aranıyor…' : 'Eşya bilgisi yazılmadığı için aranmadı.', 'muted'));
+  if (s.bilgiVar) btbYaz(btbBolum, s.btb); else btbBolum.append(el('p', 'Eşya bilgisi yazılmadığı için aranmadı.', 'muted'));
   host.append(btbBolum);
-  if (metin) btbAra(btbBolum, metin, girdi.gtip);
   const ky = el('section', '', 'avci-bolum avci-kaynak');
   ky.append(el('h2', 'Kaynaklar'));
   const ku = el('ul'); for (const x of s.kaynaklar) ku.append(el('li', x)); ky.append(ku);
@@ -255,7 +302,7 @@ $('avci-form').addEventListener('submit', async e => {
   if (d.length !== 12) { host.replaceChildren(el('p', '12 haneli GTİP gir (örn. 8516.32.00.00.11).', 'panel avci-hata')); $('gtip').focus(); return; }
   const dugme = $('analiz-dugme');
   dugme.disabled = true; dugme.textContent = 'İnceleniyor…';
-  host.replaceChildren(el('p', 'Cetvel, notlar ve önlem verileri yükleniyor…', 'muted'));
+  host.replaceChildren(el('p', 'Cetvel, BTB kararları, notlar ve önlem verileri yükleniyor…', 'muted'));
   try {
     const veri = await veriler();
     const ulke = ulkeBul($('mense').value);
@@ -272,23 +319,19 @@ $('avci-form').addEventListener('submit', async e => {
   } finally { dugme.disabled = false; dugme.textContent = 'Saptırma Analizi Yap'; }
 });
 
-async function btbAra(host, metin, beyan) {
-  let idx, hepsi;
-  try { [idx, hepsi] = await Promise.all([btbIndexYukle(), btbHepsi()]); } catch { host.lastChild.textContent = 'BTB listesi yüklenemedi.'; return; }
-  const r = btbBenzer(hepsi, metin, beyan, 8);
-  host.lastChild.remove();
-  host.append(el('p', 'BTB yalnız sahibine bağlayıcıdır; başka eşya için emsal ve inceleme ipucudur. Eşleşme kelime köklerine göredir; eşyanın aynı olduğu muayeneyle belirlenir. Kaynak: Ticaret Bakanlığı geçerli BTB kayıtları (kontrol ' + trTarih(idx.meta.kontrol) + ').', 'muted'));
-  if (!r.length) { host.append(el('p', 'Eşya bilgisine benzeyen geçerli BTB bulunmadı.')); return; }
+function btbYaz(host, r) {
+  host.append(el('p', 'Geçerli Türk BTB’si, şartları karşılanırsa gümrük idaresini hak sahibine karşı tarife pozisyonu yönünden bağlar (GK m.9). Kelime eşleşmesi, eşyanın karardaki eşyaya her bakımdan uygun olduğunu kanıtlamaz. Kaynak: Ticaret Bakanlığı geçerli BTB kayıtları' + (btbIdx?.meta?.kontrol ? ' (kontrol ' + trTarih(btbIdx.meta.kontrol) + ')' : '') + '.', 'muted'));
+  if (!r.length) { host.append(el('p', emsalEksik.includes('BTB kararları') ? 'BTB listesi yüklenemedi.' : 'Eşya bilgisine benzeyen geçerli BTB bulunmadı.')); return; }
   const farkli = r.filter(x => x.farkli).length;
-  if (farkli) host.append(el('p', `${farkli} BTB, benzer eşyayı beyan edilen koddan başka bir koda sınıflandırmış. Tanımı ve gerekçeyi karşılaştır.`, 'avci-uyari'));
+  if (farkli) host.append(el('p', `${farkli} BTB kararında benzer eşya, beyan edilenden farklı bir kodda sınıflandırılmış. Tanımı ve gerekçeyi karşılaştır.`, 'avci-uyari'));
   const ul = el('ul', '', 'avci-btb-liste');
   for (const x of r) {
     const li = el('li', '', x.farkli ? 'farkli' : 'ayni');
     li.append(el('strong', x.no + ' · ' + noktali(x.gtip) + (x.farkli ? ' (beyandan farklı)' : ' (beyanla aynı)')));
     if (x.tanim.length > 260) { const t = el('details'); t.append(el('summary', x.tanim.slice(0, x.tanim.lastIndexOf(' ', 240)) + '…'), el('p', x.tanim)); li.append(t); } else li.append(el('p', x.tanim));
-    li.append(el('p', 'Eşleşen kelimeler: ' + x.uyum.eslesen.join(', '), 'muted'));
+    li.append(el('p', 'Benzerlik: ' + (x.skor >= 0.45 ? 'yüksek' : x.skor >= 0.25 ? 'orta' : 'düşük'), 'muted'));
     if (x.gerekce) { const g = el('details'); g.append(el('summary', 'Sınıflandırmanın gerekçesi'), el('p', x.gerekce)); li.append(g); }
-    const a = Object.assign(el('a', 'Görseli Bakanlıkta aç', 'no-print'), { href: resimUrl(idx, x.no), target: '_blank', rel: 'noopener' });
+    const a = Object.assign(el('a', 'Görseli Bakanlıkta aç', 'no-print'), { href: resimUrl(btbIdx, x.no), target: '_blank', rel: 'noopener' });
     li.append(a); ul.append(li);
   }
   host.append(ul);

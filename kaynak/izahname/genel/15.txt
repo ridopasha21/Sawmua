@@ -1,0 +1,42 @@
+@1560
+# genel
+Bu Bölüm, adi metalleri (kimyasal olarak saf durumda olanlar da dahil) ve adi metallerden mamul eşyayı kapsar. Bu bölüme dahil olmayan adi metalden eşya listesi Açıklama Notunun sonunda yer almaktadır. Bu bölüm ayrıca ekonomik olarak değerli minerallerden ayrılmış tabii metalleri ve bakır, nikel veya kobalt matlarını da kapsar. Metalik cevherler ve içinde hala ekonomik olarak değerli mineraller bulunan tabii metaller bu bölümün **haricindedir. (26.01 ila 26.17 pozisyonları).**
+Bu bölümün 3. Notuna göre, tarifenin neresinde geçerse geçsin “adi metaller” tabirinden: demir ve çelik, bakır, nikel, alüminyum, kurşun, çinko, kalay, tungsten (wolfram), molibden, tantal, magnezyum, kobalt, bizmut, kadmiyum, titanyum, zirkonyum, antimon, manganez, berilyum, krom, germanyum, vanadyum, galyum, hafniyum, indiyum, niobyum (columbium), renyum ve talyum metalleri anlaşılır.
+72 ila 76. Fasıllar ve 78 ila 81. Fasıllar, mamul bulunduğu metale bakılmaksızın **82. veya 83. Fasılda** (bu fasıllar özellik arz eden eşyalarla **sınırlıdır)** yer alan bazı özellik arz eden adi metalden eşyalar **hariç,** belli işlenmemiş adi metalleri ve bunlardan mamul eşyaların yanı sıra bu metallerin çubuk, tel veya levha gibi ürünlerini kapsar.
+## (A) ADİ METALLERİN ALAŞIMLARI
+Bu Bölümün 6 Nolu notuna göre, metinde aksi belirtilmedikçe (çelik alaşımlarında olduğu gibi) 72 ila 76. Fasıllar ve 78 ila 81. Fasıllarda veya Tarifenin herhangi bir yerinde yer alan bir adi metale yapılan herhangi bir atıf, o metalin alaşımlarına da kapsar. Aynı şekilde, 82 veya 83. Fasılda veya herhangi bir yerde “adi metal” tabirine yapılan herhangi bir atıf, adi metallerin alaşımları olarak sınıflandırılan alaşımları da kapsar.
+71.fasılın 5 numaralı notu ve bu Bölümün 5 numaralı not hükmüne göre adi metal alaşımları aşağıda yazılı şekilde sınıflandırılır:
+@1561
+(1) **Adi metallerin kıymetli metallerle alaşımları.**
+>Alaşım ağırlığına göre %2’den az kıymetli metal (altın, gümüş ve platin) bulunan alaşımlar adi metal alaşımı olarak sınıflandırılırlar. Adi metallerin kıymetli metallerle olan diğer alaşımları **71.Fasılda** yer alır.
+(2) **Adi metallerin alaşımları.**
+>Bu alaşımlar adi metallerden ağırlık itibariyle hangisi fazla ise onun rejimine tabi tutulurlar. Ancak ferro alyajlar (72.02 pozisyonunun Açıklama Notuna bakınız) ve bakırın ön alaşımları (kupro alyajlar) (74.05 pozisyonunun Açıklama Notuna bakınız) bu hükmün dışındadır.
+(3) **Bu bölümde yer alan adi metallerin metal olmayan unsurlarla** veya **28.05 pozisyonunda yer alan metallerle olan alaşımları.**
+>Bu bölümdeki adi metallerin toplam ağırlığı diğer elementlerin toplam ağırlığına eşit veya fazlaysa bunlar bu bölümün adi metal alaşımları olarak sınıflandırılır. Aksi takdirde, bu alaşımlar **genellikle 38.24 pozisyonunda** yer alırlar.
+(4) **Sinterlenmiş karışımlar, eritme işlemiyle elde edilen heterojen nitelikli karışımlar (sermetler hariç) ve intermetalik bileşimler.**
+>Sinterlenmiş metal tozlarının karışımları ve eritme suretiyle elde edilmiş heterojen nitelikli karışımlar da alaşım olarak işlem görürler (sermetler hariç). Metal hurdalarının eritilmesi suretiyle elde edilen çeşitli kompozisyonlardaki külçeler de eritme suretiyle elde edilen heterojen karışımlara dahildir.
+>Sinterlenmemiş metal tozların karışımlarının Tarifedeki yerleri bu Bölümün 7 numaralı Not hükmüne göre tayin edilir (karma eşyalar için aşağıdaki (B) kısmına bakınız).
+>İki veya daha fazla adi metalden oluşan intermetalik bileşimler de alaşım olarak işlem görürler. İntermetalik bileşimler ile alaşımlar arasındaki esas farklılık, farklı atomların kristal kafes içinde yerleşimlerinin intermetalik bileşimlerde düzgün, alaşımlarda ise düzgün olmayan bir şekilde olmasıdır.
+## (B) ADİ METALDEN MAMUL EŞYALAR
+Bu Bölümün 7 nolu Not hükmüne göre iki veya daha fazla adi metalden mamul eşya, **ağırlık itibariyle** diğer metallerin her birinden **üstün olan** metalden mamul eşya sayılır, ancak bu hükmün tatbikinde pozisyon metinlerinde aksine bir hüküm bulunmamalıdır (örn; bakır başlıklı gövdeleri demir veya çelik olan çivilerin bakır kısmı ağırlık itibariyle fazla olmasa dahi 74.15 pozisyonunda yer alır). Aynı kural, kısmen metal olmayan maddelerden yapılan eşyalara da uygulanır, **ancak** Genel Yorum Kurallarına göre eşyaya asıl niteliğini adi metal vermelidir.
+Metallerin oranlarını bu kurala göre hesaplarken şunlar dikkate alınmalıdır:
+(1) Demir ve çeliğin tüm çeşitleri aynı metal olarak kabul edilir.
+(2) Alaşımın sınıflandırıldığı metalin alaşımı tamamıyle o metalden oluşuyor kabul edilir. (örn; bu itibarla pirinçten yapılan bir parça tamamiyle bakırdanmış gibi kabul edilir.)
+(3) 81.13 pozisyonunda yer alan sermet tek bir adi metal olarak kabul edilir.
+@1562
+## (C) AKSAM VE PARÇALAR
+Genelde, mamul eşyanın aksam ve parçaları olduğu açıkça anlaşılanlar, bu aksam ve parçalara uygun pozisyonlarda sınıflandırılır.
+Bununla beraber, müstakil olarak sunulan genel kullanıma (bu bölümün 2 nolu notunda tanımlandığı üzere) mahsus aksam ve parçalar, ait oldukları eşyanın aksam ve parçaları sayılmayıp, bu Bölümde kendilerine uygun pozisyonlara tabi tutulurlar. Bu kural örneğin, merkezi ısıtma radyatörleri için özel civatalar veya motorlu taşıtlar için yaylara uygulanır. Bu civatalar 73.22 pozisyonunda merkezi ısıtma radyatörleri için parça olarak değil, 73.18 pozisyonunda civata olarak sınıflandırılırlar. Bu yaylar ise, 87.08 pozisyonunda motorlu taşıt aksam ve parçası olarak değil, 73.20 pozisyonunda yay olarak sınıflandırılırlar.
+Kol ve duvar saati yayları, bu Bölümün 2 (b) Not hükmüne göre bu Bölümden **hariç tutulmuştur** ve **91.14 pozisyonunda** yer alır.
+Bu Bölümün 1 numaralı Not hükmünde belirtilenlerden başka, aşağıda yazılı olanlar da bu Bölümün **haricindedir:**
+(a) Adi metallerin amalgamlar (**28.53 pozisyonu**)
+(b) Adi metallerin kolloidal haldeki süspansiyonları (genellikle **30.03 veya 30.04 pozisyonu).**
+(c) Dişçi çimentoları ve diş doldurmaya mahsus diğer dolgular (**30.06 pozisyonu**)
+(d) Örneğin fotogravürde kullanılan hassas hale getirilmiş fotoğrafik metal levhalar (**37.01 pozisyonu**).
+(e) **37.07 pozisyonunda** yer alan fotoğrafçılıkta kullanılan flaş ışığı için maddeler).
+(f) Metalize iplikler (**56.05 pozisyonu**); bu tür ipliklerden veya metal tellerden dokunmuş, giyim, döşemecilik ve benzeri işlerde kullanılan mensucat (**58.09 pozisyonu**).
+(g) Metal tellerden işlemeler ve **XI. Bölümde** belirtilen diğer eşya.
+(h) Ayakkabı aksamı, 64. Faslın 2 nolu Not hükmünde belirtilenler **hariç** (özellikle ayakkabı koruyucuları, bağ deliği kapsülleri, ayakkabı tokaları ve kopçaları) (**64.06 pozisyonu**).
+(ij) Metal paralar (**71.18 pozisyonu**).
+(k) Primer pilleri, primer bataryaları ve elektrik akümülatörlerinin döküntü ve hurdaları; kullanılmış primer pilleri, bataryaları ve elektrik akümülatörleri (**85.48 pozisyonu**).
+(l) Metal telden fırçalar (**96.03 pozisyonu**).

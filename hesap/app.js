@@ -4,7 +4,7 @@ import { asTl, cents, LIMIT } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { AYAR_MILYEM } from '../kemt/birim.js';
 import { readDraft, saveDraft } from '../kemt/draft.js';
 import { ULKELER, ulkeBul } from '../modules/mense.js';
-import { donemBul, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
+import { gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { dampingSatiri, korunmaSatiri, tpsaYukle } from '../modules/tpsa.js';
 import { treeSuggestions, gtipDisplay } from '../modules/gtip-picker.js';
 import { ucuncuListeMetni } from '../modules/ucuncu-liste.js';
@@ -25,14 +25,13 @@ const rakam = v => String(v ?? '').replace(/\D/g, '');
 let girdi = bosGirdi(bugun()), mod = 'genel', kalemler = [], duzenlenen = -1, sonuc = null, menseVeri = new Map(), menseIstek = new Set();
 
 // ---------- Menşe verisi (yalnız ülke seçilince yüklenir) ----------
-// Kalemlerin vergi tarihleri farklı yıllarda olabilir: ülke tablosu her dönem için ayrı tutulur.
+// Kalemlerin vergi tarihleri farklı olabilir: ülke tablosu yıl içinde de değiştiğinden her tarih için ayrı tutulur.
 function menseYukle(tarih) {
-  const donem = donemBul(tarih);
-  if (menseIstek.has(donem)) return;
-  menseIstek.add(donem);
+  if (menseIstek.has(tarih)) return;
+  menseIstek.add(tarih);
   Promise.all([gvUlkeleriYukle(tarih), igvUlkeleriYukle(tarih)])
-    .then(([gv, igv]) => { menseVeri.set(donem, { gv, igv }); ciz(); kalemCiz(); })
-    .catch(() => { menseIstek.delete(donem); bildir('Ülke oranları yüklenemedi. Bağlantını kontrol edip menşeyi yeniden seç.'); });
+    .then(([gv, igv]) => { menseVeri.set(tarih, { gv, igv }); ciz(); kalemCiz(); })
+    .catch(() => { menseIstek.delete(tarih); bildir('Ülke oranları yüklenemedi. Bağlantını kontrol edip menşeyi yeniden seç.'); });
 }
 // ---------- Damping ve korunma: tutar hesaba katılmaz, yalnız haber verilir ----------
 let tpsa = null, tpsaHata = false;
@@ -60,7 +59,7 @@ function onlemCiz(o) {
 }
 
 function hesapla(g) {
-  const mense = g.mense ? menseVeri.get(donemBul(g.tarih)) : null;
+  const mense = g.mense ? menseVeri.get(g.tarih) : null;
   if (g.mense && !mense) {
     menseYukle(g.tarih);
     const s = kalemHesapla({ ...g, mense: '' });

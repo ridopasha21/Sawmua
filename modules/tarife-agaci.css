@@ -1,0 +1,24 @@
+/* Tarife ağacı: Araştırma ve Yıllara göre tarife ortak kullanır (modules/tarife-agaci.js). */
+.agac-pozlar,.agac-kodlar{list-style:none;margin:0;padding:0}
+.agac-pozlar>li{border-top:1px solid var(--line)}
+.agac-pozlar summary{cursor:pointer;padding:7px 2px;font-size:.88rem;line-height:1.35;list-style:none;display:flex;gap:6px;align-items:baseline}
+.agac-pozlar summary::-webkit-details-marker{display:none}
+.agac-pozlar summary::before{content:'▸';color:var(--muted);flex:none}
+.agac-pozlar details[open]>summary::before{content:'▾'}
+.agac-metin{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400}
+.agac-kodlar{padding:0 0 8px 2px}
+/* Tire düzeyleri: 1 petrol, 2 hardal, 3 mor, 4 mavi, 5+ kiremit. Grup = kenar çizgisi + hafif zemin. */
+.kart-agac,.yil-agac{--d1:#2b6f69;--d2:#93670f;--d3:#7a4f8a;--d4:#2f5f8f;--d5:#9c4b34}
+:root[data-theme=dark] .kart-agac,.yil-agac{--d1:#7cc4b9;--d2:#e0b65a;--d3:#c9a3d6;--d4:#8db8e6;--d5:#e59a85}
+.agac-d1{--dc:var(--d1)}.agac-d2{--dc:var(--d2)}.agac-d3{--dc:var(--d3)}.agac-d4{--dc:var(--d4)}.agac-d5{--dc:var(--d5)}
+.agac-grup{margin:2px 0 4px 6px;padding:2px 0 2px 4px;border-left:3px solid var(--dc);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--dc) 7%,transparent)}
+.agac-kodlar a,.agac-ara{display:block;padding:4px 8px;border-radius:7px;color:var(--fg);text-decoration:none;font-size:.85rem;line-height:1.35}
+.agac-ara{color:var(--fg);font-weight:600}
+.agac-ara .agac-yazi{color:var(--dc)}
+.agac-yol>a,.agac-yol>.agac-ara{font-weight:700}
+.agac-kodlar a:hover{background:color-mix(in srgb,var(--dc,var(--line)) 16%,transparent)}
+.agac-kodlar a[aria-current=true]{background:color-mix(in srgb,var(--dc,var(--gold-fill)) 20%,transparent);box-shadow:inset 3px 0 var(--gold-fill);font-weight:700}
+.agac-kodlar li>a .agac-kod,.agac-kodlar li>.agac-ara .agac-kod{color:var(--dc,var(--muted))}
+.agac-kod{color:var(--muted);font-weight:600;white-space:nowrap}
+/* Yıllar arası kod değişikliği işareti */
+.agac-isaret{display:inline-block;flex:none;padding:0 7px;border:1px solid var(--warning);border-radius:999px;background:var(--warning-bg);color:var(--warning);font-size:.74rem;font-weight:650;line-height:1.5;white-space:nowrap}

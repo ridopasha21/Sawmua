@@ -1,10 +1,13 @@
+import { animasyonAcik, animasyonYaz, cihazAzaltti } from './modules/animasyon.js';
+
 // “Nasıl kullanılır?” anlatımı: seçili işin dört adımı sırayla oynar.
 // Hareketi azalt ayarı açıksa kendiliğinden oynamaz; bütün adımlar açık durur, adıma dokununca o an gösterilir.
 const kok = document.getElementById('nasil');
 const sekmeler = [...kok.querySelectorAll('[role=tab]')], durdur = document.getElementById('anlatim-durdur');
 const azHareket = matchMedia('(prefers-reduced-motion:reduce)');
+const hareketli = animasyonAcik;
 const SURE = 2600, SON = 4200;
-let oynuyor = !azHareket.matches, gorunur = false, zaman = 0;
+let oynuyor = hareketli(), gorunur = false, zaman = 0;
 
 const sahne = () => kok.querySelector('.anlatim-sahne:not([hidden])');
 function goster(adim) {
@@ -30,7 +33,7 @@ function sec(sekme, odak = false) {
   }
   kok.dataset.is = sekme.id.replace('sekme-', '');   // her işin maskotu ayrı
   if (odak) sekme.focus();
-  if (azHareket.matches) goster(4); else bastan();
+  if (!hareketli()) goster(4); else bastan();
   kur();
 }
 sekmeler.forEach((t, i) => {
@@ -46,7 +49,21 @@ kok.addEventListener('click', e => {
 });
 durdur.addEventListener('click', () => { oynuyor = !oynuyor; if (oynuyor && sahne().dataset.adim === '4') bastan(); kur(); });
 document.addEventListener('visibilitychange', kur);
-azHareket.addEventListener('change', () => { oynuyor = !azHareket.matches; if (!oynuyor) goster(4); kur(); });
+const hareketDegisti = () => { oynuyor = hareketli(); if (!oynuyor) goster(4); kur(); };
+azHareket.addEventListener('change', hareketDegisti); addEventListener('animasyon-tercihi', hareketDegisti);
 durdur.hidden = false;
 if (oynuyor) goster(1);
 new IntersectionObserver(([g]) => { if (g.isIntersecting && !gorunur && oynuyor) bastan(); gorunur = g.isIntersecting; kur(); }, { threshold: .3 }).observe(kok);
+
+// Açılış sahnesi: siteye ilk girişte oynar (karar: index.html başındaki betik), dokununca sayfaya dönüşür.
+const kapak = document.documentElement.classList;
+const sahneAc = () => import('./anasayfa-yolculuk.js').then(m => m.oynat({ kapat: () => tercih(false) })).catch(() => kapak.remove('acilis'));
+// Sayfa geç yüklendiyse sahne araya girmez.
+if (kapak.contains('acilis')) performance.now() - globalThis.sahneBasi < 5500 ? sahneAc() : kapak.remove('acilis');
+
+// Animasyon anahtarı: açılışı, bölüm geçişlerini ve öbür hareketleri birlikte kapatır. Açınca açılış sahnesi bir kez oynar.
+const tus = document.querySelector('.animasyon-tusu');
+function tusuCiz() { tus.setAttribute('aria-checked', String(animasyonAcik())); tus.title = animasyonAcik() ? 'Animasyonları kapat' : cihazAzaltti() ? 'Cihazında hareketi azalt açık olduğu için kapalı başladı; açmak için dokun' : 'Animasyonları aç'; }
+function tercih(acik) { animasyonYaz(acik); tusuCiz(); }
+tus.addEventListener('click', () => { const acik = !animasyonAcik(); tercih(acik); if (acik && !globalThis.sahneKapali) { scrollTo(0, 0); kapak.add('acilis'); sahneAc(); } });
+azHareket.addEventListener('change', tusuCiz); tusuCiz(); tus.hidden = false;

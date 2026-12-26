@@ -15,7 +15,10 @@ const DOGRUDAN = new Set(['ANAYASA', 'GK', '5607', 'KARAR', 'GY', 'K32', 'TEBLIG
 // Mevzuat kitaplığından (data/mevzuat/metin) okunan belgeler: sayfa kendi kimliklerini kaydeder (Menşe: pem, t10 …). Dosya ilk tıklamada bir kez yüklenir.
 const KITAPLIK = {}, kitaplikVeri = {};
 export const kitaplikKaydet = belgeler => Object.assign(KITAPLIK, belgeler);
-const kitaplikYukle = dosya => (kitaplikVeri[dosya] ??= fetch(new URL(`../data/mevzuat/metin/${dosya}.json`, import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete kitaplikVeri[dosya]; throw e; }));
+const kitaplikYukle = dosya => (kitaplikVeri[dosya] ??= fetch(new URL(`../data/mevzuat/metin/${dosya}.json`, import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => Array.isArray(j) ? j : j.maddeler).catch(e => { delete kitaplikVeri[dosya]; throw e; }));
+
+/** Maddenin metni; sayfa sonunda bölünmüş madde (sözleşmeler) ardışık parçalarıyla birleşir. */
+export const kitapMaddesi = (liste, no) => { const i = liste.findIndex(x => x.n === no); if (i < 0) return undefined; let k = i, t = ''; while (liste[k]?.n === no) t += (t ? '\n' : '') + liste[k++].t; return t.replace(/\[\d+\]/g, ''); };
 
 /** “kanun:m.235/3” → { anahtar: 'GK:235', fikra: 3 }; metni olmayan belgeler (SSS, sözleşme, Ek-9) için null. */
 export function metinAnahtari(ref) {
@@ -24,9 +27,9 @@ export function metinAnahtari(ref) {
   return k && m ? { anahtar: `${k}:${m[1]}`, fikra: m[2] ? Number(m[2]) : null } : null;
 }
 
-/** Madde metnini fıkralara böler: “(1) … (2) …” ya da Gümrük Kanunundaki “1. … 2. …” düzeni. Numaralar sırayla gelmezse bölmez. */
+/** Madde metnini fıkralara böler: “(1) … (2) …” ya da Gümrük Kanunundaki “1. … 2. …” düzeni. Numaradan sonra boşluk bırakılmamış olabilir (“1.Gümrük”). Numaralar sırayla gelmezse bölmez. */
 export function fikralar(metin) {
-  const aday = [...metin.matchAll(/(?:^|\s)(\((\d{1,2})\)|(\d{1,2})\s?\.)\s/g)];
+  const aday = [...metin.matchAll(/(?:^|\s)(\((\d{1,2})\)|(\d{1,2})\s?\.)(?=\s|[A-ZÇĞİÖŞÜ(])/g)];
   const parca = []; let beklenen = 1, tur = null;
   for (const m of aday) {
     const n = Number(m[2] ?? m[3]); const t = m[2] ? 'parantez' : 'nokta';
@@ -44,7 +47,7 @@ export async function maddeMetni(ref) {
   const a = metinAnahtari(ref); if (!a) return null;
   const [did, no] = a.anahtar.split(':'), kitap = KITAPLIK[did];
   const { METIN, KAYNAKLAR, INDIRME, EK_INDIRME } = kitap ? {} : await metinleriYukle();
-  const metin = kitap ? (await kitaplikYukle(kitap.dosya)).find(x => x.n === no)?.t.replace(/\[\d+\]/g, '') : METIN[a.anahtar]; if (!metin) return null;
+  const metin = kitap ? kitapMaddesi(await kitaplikYukle(kitap.dosya), no) : METIN[a.anahtar]; if (!metin) return null;
   const parca = fikralar(metin), f = a.fikra ? parca.find(p => p.no === a.fikra)?.metin ?? (a.fikra === 1 && parca.length === 1 ? metin : undefined) : metin;   // “m.3/d”: fıkrasız maddenin bendi
   const harf = /(?:\/\d+-|\/)([a-zçğıöşü])$/.exec(ref)?.[1];
   return { metin, fikralar: parca, fikra: a.fikra, bent: f && harf ? bentMetni(f, harf) : null, kaynak: kitap ? { ad: kitap.ad, url: kitap.url } : KAYNAKLAR[did], indirme: kitap ? null : EK_INDIRME?.[a.anahtar] ?? INDIRME };

@@ -10,12 +10,13 @@ import { ihtisasYukle } from './ihtisas.js';
 import { kontenjanYukle } from './kontenjan.js';
 import { ugdYukle, ugdBul } from './urun-guvenligi.js';
 import { kullanilmisYukle } from './kullanilmis.js';
+import { listeOzeti } from './kullanilmis-rehber.js';
 import { izinYukle } from './ithalat-izin.js';
 import { ebtiEsle, ebtiYukle } from './ebti.js';
 import { crossEsle, crossYukle } from './cross.js';
 import { btbIndexYukle } from './btb.js';
 import { donemDisi } from './liste-donemi.js';
-import { gozetimYukle, gozetimBul } from './gozetim.js';
+import { gozetimYukle, gozetimBul, esikMetni, yururlukDurumu } from './gozetim.js';
 
 export const VERGILER = ['GV', 'İGV', 'ÖTV', 'KDV'];
 
@@ -50,6 +51,17 @@ export async function veriYukle() {
   const [kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti, cross] = await Promise.all(
     [kosulluYukle(), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle(), izinYukle(), btbIndexYukle(), ebtiYukle(), crossYukle()].map(al));
   return { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti, cross };
+}
+
+// Yalnız Excel sütun düzeni; ekrandaki önlem kartlarının ve filtrelerin sırası değişmez.
+const EXCEL_ONLEMLERI = ONLEMLER.filter(o => o.id !== 'denetim' && o.id !== 'gozetim');
+const EXCEL_ILK_ONLEMLER = ['denetim', 'gozetim'].map(id => ONLEMLER.find(o => o.id === id));
+
+function gozetimExcel(k, tarih) {
+  const esik = esikMetni(k);
+  return [k.teblig, esik ? (k.kiymet === 'CIF' ? 'Birim CIF eşiği: ' : 'Birim kıymet eşiği: ') + esik
+    : k.tur === 'kayit' ? 'Kayda alma' : k.tur === 'belge' ? 'Gözetim belgesi (kıymet eşiği yok)' : 'Kıymet eşiği doğrulanmadı',
+  k.kosul, k.merkez, yururlukDurumu(k, tarih)].filter(Boolean).join(' · ');
 }
 
 const OLASI_BILGI = new Set(['damping', 'korunma', 'trt', 'denetim']);
@@ -108,9 +120,12 @@ export function satirOzeti(gtip, tarih, v) {
     const { kesin } = ugdBul(v.ugd, gtip, tarih);
     if (kesin.length) onlem.denetim.etiket = [...new Set(kesin.map(x => x.teblig.no))].join(', ');
   }
+  if (v.kullanilmis && onlem.kullanilmis?.durum === 'var') {
+    const sart = listeOzeti(v.kullanilmis, gtip, true); if (sart) onlem.kullanilmis.etiket = sart;
+  }
   if (v.gozetim) {
     const g = gozetimBul(v.gozetim, gtip);
-    onlem.gozetim = g.kesin.length ? { durum: 'var', etiket: [...new Set(g.kesin.map(k => k.teblig).filter(Boolean))].join(', ') } : g.olasi.length ? { durum: 'olasi' } : { durum: 'yok' };
+    onlem.gozetim = g.kesin.length ? { durum: 'var', etiket: [...new Set(g.kesin.map(k => k.teblig).filter(Boolean))].join(', '), excel: [...new Set(g.kesin.map(k => gozetimExcel(k, tarih)))].join(' | ') } : g.olasi.length ? { durum: 'olasi' } : { durum: 'yok' };
   } else onlem.gozetim = { durum: 'yuklenemedi' };
   const kultur = kulturKesintisi(gtip, tarih);
   onlem.kultur = kultur ?? { durum: 'yok' };
@@ -174,13 +189,23 @@ export function suz(satirlar, { secili = [], metin = '', olasiDahil = true, verg
 export const noktali = d => d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5');
 export const DURUM_YAZI = { var: 'var', olasi: 'olası', yok: '', kontrol: 'kontrol et', islenmedi: 'işlenmedi', yuklenemedi: 'yüklenemedi' };
 
+function excelOnlem(o, x) {
+  if (o.id === 'gozetim' && x.excel) return x.excel;
+  if (o.id === 'emy') {
+    if (x.durum === 'kontrol') return 'Doğrulanmadı; ' + x.metin;
+    if (x.durum === 'yok') return '';
+    return [x.etiket, x.metin, ...x.liste, ...x.kaynaklar.map(k => k.authority + ' (' + k.source + '); doğrulama: ' + k.start + ' – ' + k.checkedThrough)].filter(Boolean).join(' | ');
+  }
+  return DURUM_YAZI[x.durum] + (x.etiket ? ' (' + x.etiket + ')' : '');
+}
+
 /** Excel tablosu: başlık + satırlar (dizi dizisi). */
 export function tablo(satirlar) {
-  const bas = ['GTİP', 'Eşyanın tanımı', 'Üst tanımlar', ...VERGILER, ...ONLEMLER.map(o => o.ad)];
-  return [bas, ...satirlar.map(r => [noktali(r.gtip), r.tanim, r.yol.join(' › '), ...VERGILER.map(t => r.ozet.vergi[t].durum === 'uygulanmaz' ? 'uygulanmaz' : r.ozet.vergi[t].metin),
-    ...ONLEMLER.map(o => { const x = r.ozet.onlem[o.id]; if(o.id === 'emy') {
-      if(x.durum === 'kontrol') return 'Doğrulanmadı; ' + x.metin;
-      if(x.durum === 'yok') return '';
-      return [x.etiket, x.metin, ...x.liste, ...x.kaynaklar.map(k => k.authority + ' (' + k.source + '); doğrulama: ' + k.start + ' – ' + k.checkedThrough)].filter(Boolean).join(' | ');
-    } return DURUM_YAZI[x.durum] + (x.etiket ? ' (' + x.etiket + ')' : ''); })])];
+  const bas = ['GTİP', 'Üst tanımlar', 'Eşyanın tanımı', ...EXCEL_ILK_ONLEMLER.map(o => o.ad),
+    ...VERGILER, ...EXCEL_ONLEMLERI.map(o => o.ad)];
+  return [bas, ...satirlar.map(r => [
+    noktali(r.gtip), r.yol.join(' › '), r.tanim, ...EXCEL_ILK_ONLEMLER.map(o => excelOnlem(o, r.ozet.onlem[o.id])),
+    ...VERGILER.map(t => r.ozet.vergi[t].durum === 'uygulanmaz' ? 'uygulanmaz' : r.ozet.vergi[t].metin),
+    ...EXCEL_ONLEMLERI.map(o => excelOnlem(o, r.ozet.onlem[o.id])),
+  ])];
 }

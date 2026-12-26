@@ -6,17 +6,17 @@ Bu belge, sawmua'nın bakımına katılan veya projeyi devralan ikinci bir kişi
 
 1. [README](../README.md)'yi oku ve siteyi yerelde aç.
 2. `npm ci` ve `npm run test:unit` çalıştır; bütün testler geçmeli.
-3. [`kullanici-istekleri.md`](kullanici-istekleri.md) (ne isteniyor, neden), [`CHANGELOG.md`](../CHANGELOG.md) (son değişiklikler) ve [`ortak-calisma.md`](ortak-calisma.md)'nin en alttaki kayıtlarını oku.
+3. [`kullanici-istekleri.md`](kullanici-istekleri.md) (ne isteniyor), [`bolumler.md`](bolumler.md) (hangi bölüm hangi dosyada) ve [`ortak-calisma.md`](ortak-calisma.md)'nin en alttaki kayıtlarını oku. [`CHANGELOG.md`](../CHANGELOG.md) ve `arsiv/` geçmiş içindir; gerekince içinde ara.
 4. [Açık kayıtlara](https://github.com/ridopasha21/Sawmua/issues) ve [açık PR'lara](https://github.com/ridopasha21/Sawmua/pulls) bak.
 
-`CLAUDE.md` yapay zekâ yardımcısı için yazılmıştır, ama kuralların ve betiklerin en ayrıntılı listesi oradadır.
+`CLAUDE.md` yapay zekâ yardımcısı için yazılmıştır, ama kuralların özeti oradadır; betiklerin listesi [`veri-betikleri.md`](veri-betikleri.md) içindedir.
 
 ## 2. Değişmeyen kurallar
 
 - **Oran tahmin edilmez.** Resmî kaynakta görülmeyen oran, tutar veya tarih yazılmaz. Bilinmeyen değer sıfır sayılmaz, önceki yıldan taşınmaz; elle giriş yolu açık kalır.
 - **Yalnız resmî kaynak.** Ticari mevzuat programlarının ve sitelerinin içeriği, açıklaması veya düzeni alınmaz. BTB görselleri kopyalanmaz; Bakanlığın adresinden açılır.
 - **Kurum içi veri ve kişi bilgisi yok.** Bu kural kod, test, kayıt, PR ve ekran görüntüleri için de geçerlidir. Depo herkese açıktır.
-- **KEMT çıktısı imzalanacak belgedir.** Çıktıya “taslak” veya “resmî değildir” yazılmaz; uyarılar ekranda kalır. KEMT'in vergi düzeni proje sahibine sorulmadan değiştirilmez.
+- **KEMT çıktısı imzalanacak belgedir.** Çıktıya “taslak” veya “resmî değildir” yazılmaz; uyarılar ekranda kalır. KEMT'in sütunları ve hesap yapısı proje sahibine sorulmadan değiştirilmez.
 - **Yeni ana bölüm** yalnız proje sahibinin açık isteğiyle eklenir.
 
 ## 3. Depo nasıl düzenlenmiş?
@@ -26,6 +26,10 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 | Yer | İçerik |
 |---|---|
 | `index.html`, `panel.css`, `panel.js` | Ana sayfa, ortak tema ve menü |
+| `anasayfa-yolculuk.js`, `modules/yolculuk.js`, `modules/yolculuk-isci.js`, `ay.webp` | Ana sayfanın açılış animasyonu |
+| `modules/gecis.js`, `modules/gecis-*` | Bölümler arası kısa geçiş (dünya ve röntgen) |
+| `modules/gl-araci.js` | Açılış sahnesi ve röntgen geçişinin ortak çizim araçları |
+| `modules/animasyon.js` | Animasyonları aç kapa tercihi |
 | `hesap/`, `kart/`, `kemt/`, `avci/`, `tasit/`, `yolcu/`, `kargo/`, `kiymet/`, `sorf/`, `oyunlar/` | Menüdeki sayfalar |
 | `mevzuat/` | Mevzuat kütüphanesi (menüde). Rejim ve yürürlük durumu `scripts/mevzuat_rejim.py` ve `scripts/mevzuat_yururluk.py`. Veri `data/mevzuat/`, günlük güncelleme `scripts/mevzuat-guncelle.py` (açıklaması dosyanın başında); baştan kurmak için `scripts/mevzuat-indir.py` ve `scripts/mevzuat-kur.py` |
 | `akademi/` | Görevde yükselme sınavına hazırlık (menüde). Motor `modules/akademi.js`, veri `data/akademi/`; soru ve ders denetimi `node scripts/akademi-denetle.mjs`, kadro ve konu listesi `scripts/akademi-kadro.py`, 657 metni `scripts/akademi-metin.py` |

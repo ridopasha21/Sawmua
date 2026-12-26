@@ -1,3 +1,4 @@
+import { cezaKararRehberi } from '../modules/ceza-karar-rehberi.js';
 import { kontrolGirdisi, muayeneKontrolListesi, USULLER, DURUM } from '../modules/muayene-kontrol.js';
 import { izinYukle } from '../modules/ithalat-izin.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
@@ -58,7 +59,7 @@ async function hesapla() {
   if (s !== surum) return;
   const satirlar = muayeneKontrolListesi(g, { izin: veri[0], ugd: veri[1], kosullu: veri[2] });
   const p = new URLSearchParams({ gtip: g.gtip, tarih: g.tarih, usul: g.usul });
-  if (location.search.slice(1) !== p.toString()) history.replaceState(null, '', '?' + p);
+  if (location.search.slice(1) !== p.toString()) history.replaceState(null, '', '?' + p + location.hash);
   $('kart-baglantisi').href = '../kart/?' + new URLSearchParams({ gtip: g.gtip, tarih: g.tarih });
   $('kontrol-baslik').textContent = noktali(g.gtip) + ' · ' + g.tarih.split('-').reverse().join('.') + ' · ' + USULLER[g.usul];
   $('yolcu-baglantisi').hidden = g.usul !== 'yolcu';
@@ -79,3 +80,5 @@ gtip.value = p.get('gtip') || '';
 tarih.value = p.get('tarih') || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
 if (Object.hasOwn(USULLER, p.get('usul'))) usul.value = p.get('usul');
 if (gtip.value) hesapla();
+
+cezaKararRehberi(document.querySelector('.kontrol-sayfa'), 'muayene');

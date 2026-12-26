@@ -1,4 +1,5 @@
 // Yolcu muayenesi: arayüz. Kurallar modules/yolcu.js’te, veri data/yolcu/’da. Girilen bilgiler saklanmaz ve gönderilmez.
+import { cezaKararRehberi } from '../modules/ceza-karar-rehberi.js';
 import { SON_DONEM } from '../modules/donem.js';
 import { KATMANLAR, DUZENLEMELER, KONTROL, TARIHLER, CELISKILER, TERK, URL } from '../data/yolcu/mevzuat.js';
 import { EK9, GRUPLAR, SINIRLAR, TEK_MAKTU, AB } from '../data/yolcu/esya.js';
@@ -258,7 +259,7 @@ $('#g2353').innerHTML = `<div class="panel"><h2>Gümrük Kanunu 235/3</h2><block
     P('Kontrolde muafiyet dışı eşya çıkarsa beyana aykırılık doğar ve cezai işlem yapılır (GY m.178/3): eşya ticari miktar ve mahiyetteyse veya ithali yasaksa 5607 m.6/4, ticari değilse GK m.235/3 uygulanır.'))
   + BOLUM('Kişisel ve hediyelik eşya kapsamı dışında kalma nasıl belirlenir?',
     P('Eşyaya şu sırayla bakılır:'),
-    L('Ek-9 listesinde mi? Listedeki eşya, yazılı miktara kadar muaftır (Karar m.58/1, m.60/1); kıymetine bakılmaz (Genelge m.1). Miktarı aşan kısım kapsam dışıdır. Tütün ve alkol muafiyeti 18 yaşından büyükler içindir (Karar m.60/2).',
+    L('Ek-9 listesinde mi? Listedeki eşya, yazılı miktara kadar muaftır (Karar m.58/1, m.60/1); kıymetine bakılmaz (Genelge m.1). Miktarı aşan kısım kapsam dışıdır. Tütün ve alkol muafiyeti 18 yaşın altındaki yolculara uygulanmaz (Karar m.60/2).',
       'Listede yoksa ticari mi? Ticari miktar ve mahiyetteki eşya muafiyete girmez (Karar m.59/1).',
       'Ticari değilse kıymeti ne kadar? Yolcu başına toplam 430 Avro’ya, 15 yaşından küçüklerde 150 Avro’ya kadar muaftır (Karar m.61/1); aşan kısım kapsam dışıdır (Karar m.63/1).'),
     P('Transit yolcu bu hediyelik eşya muafiyetinden yararlanamaz (Karar m.59/1). Kara kapısından girenler muafiyeti ayda en fazla 10 kez kullanabilir (Karar m.59/2). Cep telefonu Ek-9 (B) listesindedir; Bakanlık açıklamasına göre hediyelik eşya olarak getirilemez.'))
@@ -309,6 +310,26 @@ $('#senaryo-sec').addEventListener('click', e => {
     <h3>Muhafaza veya el koyma usulü</h3><p>${A(a.usul)}</p><h3>İlgili tutanaklar</h3>${L(a.tutanaklar)}<h3>Yetkili makam ve usul şartları</h3><p>${A(a.makam)}</p>
     <h3>Birbirinden ayrı işlemler</h3>${L(a.ayrimlar)}</article>`;
 });
+
+{
+  const rehber = document.createElement('p');
+  rehber.className = 'muted no-print';
+  const baglanti = document.createElement('a');
+  baglanti.href = '../hukuki-guvence/?profil=235-3';
+  baglanti.textContent = 'Hukuki Güvence ve Yargı Denetimi';
+  rehber.append(baglanti);
+  $('#g2353').querySelector('.panel')?.append(rehber);
+}
+
+{
+  const rehber = document.createElement('p');
+  rehber.className = 'muted no-print';
+  const baglanti = document.createElement('a');
+  baglanti.href = '../hukuki-guvence/?profil=5607';
+  baglanti.textContent = 'Hukuki Güvence ve Yargı Denetimi';
+  rehber.append(baglanti);
+  $('#k5607').querySelector('.panel')?.append(rehber);
+}
 
 // ---------- Terk ve ambar ----------
 $('#terk').innerHTML = `<div class="panel"><h2>${esc(TERK.baslik)}</h2>${P('Dört işlem birbirinden ayrıdır ve her birinin dayanağı farklıdır:')}${L('Gönüllü terk: Yolcu eşyayı kendi isteğiyle bırakır (GK m.164/1).', 'Terk edilmiş sayılma: 235/3’teki iki kat vergi ödenmeyince kanun gereği doğar (GK m.235/3).', 'Ambara alma: Yolcu eşyayı sonra almak üzere bırakır (GK m.48/2).', 'El koyma: Kaçak eşya tespit edilince yapılır (5607 m.9/2).')}</div>`
@@ -443,3 +464,5 @@ $('#ara-form').addEventListener('submit', e => {
 });
 
 sekme(location.hash.slice(1));
+
+cezaKararRehberi(document.querySelector('#g2353'), 'yolcu');
