@@ -3,6 +3,7 @@
 // ABD CROSS seçkisi (karşılaştırma). AB EBTI arşivindeki karar sayısı yalnız bilgi olarak verilir: ölçümde sıralamayı iyileştirmedi. Kelimeler bütün olarak karşılaştırılır: “drone”, “rhododendron”un
 // parçası diye eşleşmez. Hiçbir kaynak desteklemiyorsa aday üretilmez. Sonuç sınıflandırma kararı değildir.
 import { ESANLAM } from './gtip-ad-arama.js';
+import { validDate } from '../hesaplama.js';
 
 const rakam = g => String(g ?? '').replace(/\D/g, '');
 const ASCII = { ç: 'c', ş: 's', ğ: 'g', ı: 'i', ö: 'o', ü: 'u', â: 'a', î: 'i', û: 'u' };
@@ -49,15 +50,14 @@ export function gerekcePozisyonlari(gerekce, kendi, varMi) {
  * Belge türleri: poz (pozisyonun bütün tanımları), btb, hazir, cross.
  */
 export function dizinKur({ satirlar, karistirma, btb = [], hazir = [], cross = [], ebti = null }) {
-  const basliklar = karistirma?.basliklar ?? {}, belgeler = [], gecis = new Map();
+  const basliklar = karistirma?.basliklar ?? {}, belgeler = [];
   const pozMetin = new Map(Object.entries(basliklar).map(([p, t]) => [p, [t, t]]));
   for (const r of satirlar) if (/^\d{12}$/.test(r[0])) { const p = r[0].slice(0, 4); if (!pozMetin.has(p)) pozMetin.set(p, []); const l = pozMetin.get(p); l.push(r[1]); }
   const ustler = new Map();
   for (const r of satirlar) { const p = r[0].slice(0, 4); if (!ustler.has(p)) ustler.set(p, new Set()); for (const u of String(r[2] ?? '').split(' › ')) ustler.get(p).add(u); }
   const ekle = (tur, poz, metin, kaynak) => {
     const tf = new Map(); for (const k of kokler(metin)) tf.set(k, (tf.get(k) ?? 0) + 1);
-    if (!tf.size) return; const no = belgeler.length; belgeler.push({ tur, poz, kaynak, tf, uz: [...tf.values()].reduce((a, b) => a + b, 0) });
-    for (const [k, n] of tf) { if (!gecis.has(k)) gecis.set(k, []); gecis.get(k).push([no, n]); }
+    if (!tf.size) return; belgeler.push({ tur, poz, kaynak, tf, uz: [...tf.values()].reduce((a, b) => a + b, 0) });
   };
   for (const [p, l] of pozMetin) ekle('poz', p, l.concat([...(ustler.get(p) ?? [])]).join(' '), { poz: p });
   for (const [p, t] of Object.entries(basliklar)) ekle('baslik', p, t, { poz: p });
@@ -68,11 +68,36 @@ export function dizinKur({ satirlar, karistirma, btb = [], hazir = [], cross = [
   }
   for (const h of hazir) ekle('hazir', rakam(h.gtip).slice(0, 4), h.ad, h);
   for (const c of cross) ekle('cross', rakam(c.htsus).slice(0, 4), c.tanim, c);
-  const N = belgeler.length, idf = new Map([...gecis].map(([k, l]) => [k, Math.log(1 + N / l.length)]));
-  for (const b of belgeler) b.boy = Math.sqrt([...b.tf].reduce((t, [k, n]) => t + (agirlik(n) * idf.get(k)) ** 2, 0));
   const ort = belgeler.filter(b => b.tur === 'poz').reduce((t, b, _, l) => t + b.uz / l.length, 0);
-  return { belgeler, gecis, idf, ort, basliklar, bolum: karistirma?.bolum ?? {}, notlar: karistirma?.notlar ?? [], ciftler, ebti: ebti?.hs6 ?? null, varMi };
+  return { ...dizinAgirliklari(belgeler), ort, basliklar, bolum: karistirma?.bolum ?? {}, notlar: karistirma?.notlar ?? [], ciftler, ebti: ebti?.hs6 ?? null, varMi };
 }
+
+function dizinAgirliklari(belgeler) {
+  const gecis = new Map();
+  belgeler.forEach((belge, no) => {
+    for (const [k, n] of belge.tf) { if (!gecis.has(k)) gecis.set(k, []); gecis.get(k).push([no, n]); }
+  });
+  const N = belgeler.length, idf = new Map([...gecis].map(([k, l]) => [k, Math.log(1 + N / l.length)]));
+  return {
+    belgeler: belgeler.map(b => ({ ...b, boy: Math.sqrt([...b.tf].reduce((t, [k, n]) => t + (agirlik(n) * idf.get(k)) ** 2, 0)) })),
+    gecis, idf,
+  };
+}
+
+const tarihliDizinler = new WeakMap();
+/** Anlık taramadan yalnız işlem tarihinde başlamış, tarihi bilinen BTB’leri al; geçmişte geçerlilik tespiti yapmaz. */
+export function btbTarihDizini(dizin, tarih) {
+  const onceki = tarihliDizinler.get(dizin);
+  if (onceki && onceki.tarih === tarih) return onceki.sonuc;
+  const tarihVar = validDate(tarih), kullan = b => tarihVar && validDate(b.tarih) && b.tarih <= tarih;
+  const belgeler = dizin.belgeler.filter(b => b.tur !== 'btb' || kullan(b.kaynak)), ciftler = dizin.ciftler.filter(kullan);
+  // Gelecekteki kararlar ortak kelimelerin ağırlığını ve aday sırasını da etkilemesin.
+  const sonuc = belgeler.length === dizin.belgeler.length && ciftler.length === dizin.ciftler.length
+    ? dizin : { ...dizin, ...dizinAgirliklari(belgeler), ciftler };
+  tarihliDizinler.set(dizin, { tarih, sonuc });
+  return sonuc;
+}
+
 const agirlik = n => 1 + Math.log(n);
 /** AB EBTI arşivinde bu kodun HS6 alt pozisyonundaki karar sayısı; arşiv yüklenmediyse null. */
 export const abKararSayisi = (dizin, gtip) => dizin.ebti ? (Object.hasOwn(dizin.ebti, rakam(gtip).slice(0, 6)) ? dizin.ebti[rakam(gtip).slice(0, 6)] : 0) : null;

@@ -9,7 +9,7 @@ import { REHBERLER } from '../data/rehberler.js';
 
 const veri = JSON.parse(readFileSync(new URL('../data/gumruk/kullanilmis.json', import.meta.url)));
 const GUN = '2026-12-22', BICER = '843351000029', ENJ = '847710000000';
-const d = (gtip, g, tarih = GUN) => degerlendir(veri, gtip, tarih, g);
+const d = (gtip, g, tarih = GUN) => degerlendir(veri, gtip, tarih, { gecisVar: 'hayir', ...g });
 const kontrol = (r, ad) => r.kontroller.find(k => k.ad === ad);
 
 test('Türkçe sayı: binlik nokta ve ondalık virgül; okunamayan sayı null', () => {
@@ -68,7 +68,7 @@ test('(c) dipnotu: 50 tonu aşan bir adet eşyada dilimli kıymet; adet dilimden
   assert.equal(asgariKiymet(kullanilmisBul(veri, ENJ), { agirlik: 60000000n, adet: 1n }).toplam, 900000000n);
   // Yeni yılda dipnot değişirse eski dilimle hesap yapılmaz
   const yeni = { ...veri, dipnotlar: { ...veri.dipnotlar, c: 'Bir adet eşyanın 40 tondan fazla olması durumunda …' } };
-  const r = degerlendir(yeni, '842911000011', GUN, { tesvik: 'hayir', agirlik: '60.000' });
+  const r = degerlendir(yeni, '842911000011', GUN, { gecisVar: 'hayir', tesvik: 'hayir', agirlik: '60.000' });
   assert.equal(r.durum, 'donem'); assert.equal(r.asgari, undefined);
 });
 
@@ -95,8 +95,7 @@ test('Grup 2 dipnotları: (a) tanım ve (ç) 500 gram sorulmadan 0970 yolu göst
 });
 
 test('geçiş hükmü, başvuru belgeleri ve teşvik notu tebliğle aynı', () => {
-  const g = { uretim: '2018', tesvik: 'evet' }, gecis = r => r.notlar.some(n => /Geçici m\.1/.test(n));
-  assert.ok(gecis(d(BICER, g, '2026-02-15'))); assert.ok(gecis(d('842952100000', {}, '2026-01-10'))); assert.ok(!gecis(d(BICER, g, '2026-02-16')));
+  const g = { uretim: '2018', tesvik: 'evet' };
   assert.ok(istisnalar(veri).some(n => /Geçici m\.1/.test(n))); assert.ok(istisnalar(veri).some(n => /teminata bağlanarak/.test(n)));
   assert.ok(!istisnalar({ ...veri, meta: { ...veri.meta, donem: { baslangic: '2027-01-01', bitis: '2027-12-31' } } }).some(n => /2025\/9/.test(n)));
   const kont = d('860900100000', { tesvik: 'hayir', adet: '1' }).belgeler.join(' '); assert.match(kont, /Konteyner için .* aranmaz/); assert.doesNotMatch(kont, /Hiçbiri yoksa/);
@@ -133,4 +132,40 @@ test('konuyla bulunur: arama sözü, eşya adı ve kaynak künyesi', () => {
   assert.equal(listeOzeti(veri, BICER), '30 $/kg · en çok 10 yaş'); assert.equal(listeOzeti(veri, '842952100000'), 'Liste dışı');
   assert.equal(listeOzeti(veri, BICER, true), '30 $/kg · en çok 10 yaş'); assert.equal(listeOzeti(veri, '842952100000', true), '');
   assert.match(kullanilmisSatiri(veri, BICER).kaynak.ad, /^İthalat: 2026\/9 · /);
+});
+
+test('toplam tutar farklı birim kıymetleri birbirine mahsup etmez', () => {
+  const g = { tesvik: 'hayir', adet: '2' }, konteyner = '860900100000';
+  // 900 + 1.100 toplamda 2.000 $ eder ama ilk konteyner kendi eşiğini karşılamaz.
+  const dusuk = d(konteyner, { ...g, beyan: '900' });
+  assert.equal(dusuk.durum, 'olmaz');
+  assert.equal(dusuk.asgari.toplam, 2000000n);
+  assert.equal(dusuk.asgari.birTane, 1000000n);
+  assert.match(kontrol(dusuk, 'Asgari kıymet').metin, /100 \$ düşük/);
+  assert.equal(d(konteyner, { ...g, beyan: '1.000' }).durum, 'basvur');
+  assert.match(kontrol(d(konteyner, g), 'Asgari kıymet').metin, /ayrı ayrı/);
+
+  const dilimli = d('842911000011', { ...g, agirlik: '60.000', beyan: '550.000' });
+  assert.equal(dilimli.asgari.toplam, 1100000000n);
+  assert.equal(dilimli.asgari.birTane, 550000000n);
+  assert.equal(dilimli.durum, 'basvur');
+});
+
+test('Geçici m.1: önceki izin, önceki başvuru ve yükleme geçişi ayrı değerlendirilir', () => {
+  const g = { uretim: '2018', tesvik: 'evet' };
+  assert.equal(d(BICER, { ...g, gecisVar: undefined }, '2026-02-15').durum, 'eksik');
+  assert.equal(d(BICER, { ...g, gecisVar: undefined }, '2026-03-01').durum, 'eksik');
+  assert.equal(d('842952100000', { gecisVar: undefined }, '2026-01-10').izin, undefined);
+  const izin = d(BICER, { ...g, gecisVar: 'evet', eskiIzin: 'evet' }, '2026-03-01');
+  assert.equal(izin.durum, 'gecis'); assert.equal(izin.izin, undefined); assert.match(izin.baslik, /izin belgesi.*1\/1/);
+  const basvuru = d(BICER, { ...g, gecisVar: 'evet', eskiIzin: 'hayir', eskiBasvuru: 'evet' }, '2026-03-01');
+  assert.equal(basvuru.durum, 'gecis'); assert.equal(basvuru.izin, undefined); assert.match(basvuru.baslik, /başvuruyu.*1\/1/);
+  const sevk = { ...g, gecisVar: 'evet', eskiIzin: 'hayir', eskiBasvuru: 'hayir', eskiSevk: 'evet' };
+  const sonGun = d(BICER, { ...sevk, basvuruTarihi: '2026-02-15' }, '2026-03-01');
+  assert.equal(sonGun.durum, 'gecis'); assert.match(sonGun.baslik, /1\/2–3/); assert.match(sonGun.aciklama, /lehe/);
+  assert.equal(d(BICER, { ...sevk, basvuruTarihi: '2026-02-16' }, '2026-03-01').durum, 'basvur');
+  assert.equal(d(BICER, { ...sevk, basvuruTarihi: '2026-02-30' }, '2026-03-01').durum, 'eksik');
+  assert.equal(d(BICER, { ...sevk, basvuruTarihi: '2025-12-31' }, '2026-03-01').durum, 'eksik');
+  assert.equal(d(BICER, { ...sevk, basvuruTarihi: '2026-02-16' }, '2026-02-15').durum, 'eksik');
+  assert.equal(d(BICER, { ...sevk, eskiSevk: 'hayir' }, '2026-02-15').durum, 'basvur');
 });

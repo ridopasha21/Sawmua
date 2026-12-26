@@ -86,8 +86,48 @@ export function sorular(satir, g = {}) {
 }
 
 // Geçici m.1: önceki yılın tebliğiyle sonuçlanan başvurular. Yalnız 2026 listesi için yazılıdır; yeni yılda yeni tebliğin geçici maddesi okunur.
-const GECIS_2026 = '2025’te yapılan başvurular ve verilen izinler 2025/9 sayılı Tebliğe göre sonuçlanır. 01.01.2026’dan önce taşıma belgesi düzenlenip Türkiye’ye yüklenmiş eşya için 15.02.2026’ya kadar (o gün dahil) başvurulduysa yine öyledir. İkisinde de 2026/9’un lehe hükümleri uygulanır (Geçici m.1).';
-const gecisDonemi = (donem, tarih) => donem.baslangic === '2026-01-01' && tarih <= '2026-02-15';
+const GECIS_2026 = '2025’te yapılan başvurular ve verilen izinler 2025/9 sayılı Tebliğe göre sonuçlanır. 01.01.2026’dan önce taşıma belgesi düzenlenip Türkiye’ye yüklenmiş eşya için 15.02.2026’ya kadar (o gün dahil) başvurulduysa yine öyledir. Bu kapsamdaki başvurularda 2026/9’un lehe hükümleri uygulanır (Geçici m.1).';
+const SON_GECIS_BASVURUSU = '2026-02-15';
+const secildi = deger => deger === 'evet' || deger === 'hayir';
+const tarihGecerli = tarih => {
+  if (typeof tarih !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(tarih)) return false;
+  const gun = new Date(tarih + 'T00:00:00Z');
+  return Number.isFinite(gun.getTime()) && gun.toISOString().slice(0, 10) === tarih;
+};
+export function gecisSorular(veri, tarih, g = {}) {
+  if (listeDonemi(veri)?.baslangic !== '2026-01-01' || donemDisi(veri, tarih)) return [];
+  const alanlar = ['gecisVar'];
+  if (g.gecisVar !== 'evet') return alanlar;
+  alanlar.push('eskiIzin');
+  if (g.eskiIzin === 'evet') return alanlar;
+  alanlar.push('eskiBasvuru');
+  if (g.eskiBasvuru === 'evet') return alanlar;
+  alanlar.push('eskiSevk');
+  if (g.eskiSevk === 'evet') alanlar.push('basvuruTarihi');
+  return alanlar;
+}
+const gecisSonucu = (veri, tarih, g) => {
+  if (!gecisSorular(veri, tarih, g).length || g.gecisVar === 'hayir') return null;
+  const notlar = [GECIS_2026], kontroller = [];
+  const incele = (baslik, aciklama) => ({ durum: 'gecis', baslik, aciklama, notlar, kontroller });
+  const eksik = (...eksik) => ({ durum: 'eksik', eksik, notlar, kontroller });
+  if (g.gecisVar !== 'evet') return eksik('2025’e ait izin, başvuru ya da sevk olup olmadığını belirt');
+  if (g.eskiIzin === 'evet') return incele('Önceki izin belgesini kontrol et (Geçici m.1/1)',
+    '31.12.2025’e kadar verilen izin 2025/9 kapsamında ele alınır. Mevcut belgenin geçerliliğini ve eşya kapsamını kontrol et. Bu ekran yeni 0970/0962 başvurusu önermez ve eski belgenin geçerliliğini doğrulamaz.');
+  if (g.eskiBasvuru === 'evet') return incele('Önceki başvuruyu kontrol et (Geçici m.1/1)',
+    '31.12.2025’e kadar yapılan başvuru 2025/9’a göre sonuçlandırılır; 2026/9’un lehe hükümleri karşılaştırılır. 15.02.2026 sınırı bu başvuruya uygulanmaz.');
+  if (g.eskiSevk === 'evet') {
+    const b = g.basvuruTarihi;
+    if (!tarihGecerli(b) || b > tarih) return eksik('Gerçek başvuru tarihi (seçili değerlendirme tarihini geçmemeli)');
+    if (b < '2026-01-01') return eksik('Başvuru 2025’teyse yukarıdaki önceki başvuru sorusunu düzelt');
+    if (b <= SON_GECIS_BASVURUSU) return incele('Yükleme ve başvuru tarihlerini karşılaştır (Geçici m.1/2–3)',
+      '01.01.2026’dan önce düzenlenmiş taşıma belgesi ve yapılmış yükleme ile süresinde başvuru varsa 2025/9 esas alınır; 2026/9’un lehe hükümleri karşılaştırılır. Bu ekran iki dönemi otomatik karşılaştırmaz.');
+    return null;
+  }
+  if (![g.eskiIzin, g.eskiBasvuru, g.eskiSevk].every(secildi))
+    return eksik('Geçici m.1 için önceki izin, başvuru ve sevk durumunu belirt');
+  return null;
+};
 /** Panelin altındaki sabit bilgiler. */
 export const istisnalar = veri => ['Bu izin serbest dolaşıma giriş rejiminde aranır (m.4/1).',
   'Mali yükümlülükleri teminata bağlanarak geçici ithal edilen eşya yurda yeni ve kullanılmamış girdiyse, Türkiye’de kullanıldıktan sonra kesin ithalinde ayrıca izin belgesi aranmaz (m.6/1-b). Yurda kullanılmış girdiyse izin yine gerekir (m.6/1-c).',
@@ -105,8 +145,9 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
   const donem = listeDonemi(veri), belgeYili = Number(tarih.slice(0, 4));
   if (!donem || donemDisi(veri, tarih)) return { durum: 'donem', baslik: 'Bu tarih için liste henüz işlenmedi',
     aciklama: (donemUyarisi(veri, tarih) || 'Listenin hangi döneme ait olduğu okunamadı.') + ' Eski listenin kıymeti ve yaş sınırı bu tarih için gösterilmez.', kontroller: [], notlar: [] };
+  const gecis = gecisSonucu(veri, tarih, g);
+  if (gecis) return gecis;
   const x = kullanilmisBul(veri, gtip), notlar = [];
-  if (gecisDonemi(donem, tarih)) notlar.push(GECIS_2026 + ' Bu sonuç onlar için geçerli değildir.');
   if (x?.eski) notlar.push('Liste bu kodun bölünmeden önceki hâliyle (' + noktali(x.eski) + ') yazılmış.');
   if (!x) return { durum: 'liste-disi', izin: '0962', belge: BELGE_0962, satir: null, baslik: 'İzin gerekir: 0962 (liste dışı)',
     aciklama: 'Yazılı bir yaş sınırı ya da asgari kıymet yok, ama kullanılmış eşya yine izinsiz giremez (m.4/3).', kontroller: [],
@@ -160,10 +201,10 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
       if (asgari.satirlar.length > 1) notlar.push('Bir adet eşya 50 tonu aştığı için ağırlık dilimleri uygulandı: Ek-1 dipnotu (c).');
       if (kgGerek) notlar.push('Tebliğ yalnız “kilogram” der; net ya da brüt diye ayırmaz. Başvuru formuna yazacağın ağırlığı kullan.');
       const beyanYazi = String(g.beyan ?? '').trim(), beyan = beyanYazi ? sayiOku(beyanYazi) : null;
-      if (beyanYazi && beyan === null) eksik.push('Kıymet (dolar, yalnız sayı)');
-      const yazi = 'En az ' + dolarYaz(asgari.toplam) + '.';
-      if (beyan === null) kontroller.push({ ad: 'Asgari kıymet', sonuc: 'bilgi', metin: 'Kıymet bu tutarın altındaysa 0970 düzenlenmez.' });
-      else kontroller.push({ ad: 'Asgari kıymet', sonuc: beyan >= asgari.toplam ? 'tamam' : 'olmaz', metin: yazi + ' ' + (beyan >= asgari.toplam ? 'Yazdığın kıymet yeterli.' : 'Yazdığın kıymet ' + dolarYaz(asgari.toplam - beyan) + ' düşük.') });
+      if (beyanYazi && beyan === null) eksik.push('Bir eşyanın kıymeti (ABD doları, yalnız sayı)');
+      const yazi = 'Bir eşya için en az ' + dolarYaz(asgari.birTane) + '.';
+      if (beyan === null) kontroller.push({ ad: 'Asgari kıymet', sonuc: 'bilgi', metin: 'Her eşyanın kıymeti ayrı ayrı eşiği karşılamalı. Toplamı karşılamak tek başına yeterli değil.' });
+      else kontroller.push({ ad: 'Asgari kıymet', sonuc: beyan >= asgari.birTane ? 'tamam' : 'olmaz', metin: yazi + ' ' + (beyan >= asgari.birTane ? 'Yazdığın birim kıymet yeterli.' : 'Yazdığın kıymet ' + dolarYaz(asgari.birTane - beyan) + ' düşük.') });
     }
   }
   if (tesvikli) notlar.push('Teşvik belgesinin kendi kuralı da var. 9903 sayılı Karar m.23’e göre kullanılmış makine orta-yüksek ve yüksek teknolojili yatırımların belgesinde temin edilebilir; Karar’ın ek-4’ündeki makineler kullanılmış olarak belgeye giremez. Belge başka bir karara göre düzenlendiyse o karara bak.',
@@ -176,7 +217,7 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
   notlar.unshift(ORTAK_NOT);
   const bitis = donem.bitis;
   if (belgeYili === Number(bitis.slice(0, 4)) && tarih >= bitis.slice(0, 4) + '-11-01') notlar.push('Bu liste ' + tr(bitis) + ' tarihinde bitiyor. Başvuru yeni yıla kalırsa yeni tebliğin listesine bak.');
-  return { ...temel, durum: 'basvur', notlar, baslik: '0970 izni için başvurabilirsin', aciklama: 'Tebliğin aradığı yazılı şartlar tutuyor' + (asgari && !String(g.beyan ?? '').trim() ? ', kıymet bu tutardan az olmamak kaydıyla' : '') + ' (m.5/1-a).' };
+  return { ...temel, durum: 'basvur', notlar, baslik: '0970 izni için başvurabilirsin', aciklama: 'Tebliğin aradığı yazılı şartlar tutuyor' + (asgari && !String(g.beyan ?? '').trim() ? ', her eşyanın kıymeti kendi eşiğini karşılamak kaydıyla' : '') + ' (m.5/1-a).' };
 }
 
 /**

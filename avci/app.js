@@ -153,6 +153,7 @@ function kararlar(a) {
   const d = el('details', '', 'avci-karar'); d.append(el('summary', 'Dayanılan BTB kararları (' + a.kararlar.length + ')'));
   for (const x of a.kararlar) {
     const m = el('article'); m.append(el('strong', x.no + ' · ' + noktali(x.gtip)), el('span', ' ' + x.neden, 'muted'), el('p', x.tanim.length > 420 ? x.tanim.slice(0, x.tanim.lastIndexOf(' ', 420)) + '…' : x.tanim));
+    if (x.baslangic) m.append(el('p', 'Başlangıç tarihi: ' + trTarih(x.baslangic), 'muted'));
     if (x.gerekce) m.append(el('p', 'Gerekçe: ' + (x.gerekce.length > 420 ? x.gerekce.slice(0, x.gerekce.lastIndexOf(' ', 420)) + '…' : x.gerekce), 'muted'));
     m.append(Object.assign(el('a', 'Görseli Bakanlıkta aç', 'no-print'), { href: resimUrl(btbIdx, x.no), target: '_blank', rel: 'noopener' }));
     d.append(m);
@@ -200,6 +201,11 @@ function ciz(s, girdi) {
   host.append(bas);
   const kapsam = kapsamUyarisi(girdi.tarih);
   if (kapsam) host.append(el('p', kapsam, 'panel avci-hata'));
+
+  if (s.beyan && btbIdx && !emsalEksik.includes('BTB kararları')) {
+    const kontrol = btbIdx.meta?.kontrol;
+    host.append(el('p', 'BTB kaynağı: Bakanlığın geçerli kayıt taraması' + (kontrol ? ' (' + trTarih(kontrol) + ')' : '') + '. Yalnız seçilen tarihe kadar başlamış kayıtlar değerlendirilir. Tarama, o gün geçerli olan tüm kararların arşivi değildir.', 'panel'));
+  }
 
   if (!s.beyan) {
     const p = el('section', '', 'panel avci-risk avci-yetersiz');
@@ -321,7 +327,7 @@ $('avci-form').addEventListener('submit', async e => {
 
 function btbYaz(host, r) {
   host.append(el('p', 'Geçerli Türk BTB’si, şartları karşılanırsa gümrük idaresini hak sahibine karşı tarife pozisyonu yönünden bağlar (GK m.9). Kelime eşleşmesi, eşyanın karardaki eşyaya her bakımdan uygun olduğunu kanıtlamaz. Kaynak: Ticaret Bakanlığı geçerli BTB kayıtları' + (btbIdx?.meta?.kontrol ? ' (kontrol ' + trTarih(btbIdx.meta.kontrol) + ')' : '') + '.', 'muted'));
-  if (!r.length) { host.append(el('p', emsalEksik.includes('BTB kararları') ? 'BTB listesi yüklenemedi.' : 'Eşya bilgisine benzeyen geçerli BTB bulunmadı.')); return; }
+  if (!r.length) { host.append(el('p', emsalEksik.includes('BTB kararları') ? 'BTB listesi yüklenemedi.' : 'Taranan kayıtlarda seçilen tarihe kadar başlamış benzer bir BTB bulunmadı. Bu, Bakanlık kayıtlarında hiç karar olmadığı anlamına gelmez.')); return; }
   const farkli = r.filter(x => x.farkli).length;
   if (farkli) host.append(el('p', `${farkli} BTB kararında benzer eşya, beyan edilenden farklı bir kodda sınıflandırılmış. Tanımı ve gerekçeyi karşılaştır.`, 'avci-uyari'));
   const ul = el('ul', '', 'avci-btb-liste');
@@ -329,6 +335,7 @@ function btbYaz(host, r) {
     const li = el('li', '', x.farkli ? 'farkli' : 'ayni');
     li.append(el('strong', x.no + ' · ' + noktali(x.gtip) + (x.farkli ? ' (beyandan farklı)' : ' (beyanla aynı)')));
     if (x.tanim.length > 260) { const t = el('details'); t.append(el('summary', x.tanim.slice(0, x.tanim.lastIndexOf(' ', 240)) + '…'), el('p', x.tanim)); li.append(t); } else li.append(el('p', x.tanim));
+    if (x.baslangic) li.append(el('p', 'Başlangıç tarihi: ' + trTarih(x.baslangic), 'muted'));
     li.append(el('p', 'Benzerlik: ' + (x.skor >= 0.45 ? 'yüksek' : x.skor >= 0.25 ? 'orta' : 'düşük'), 'muted'));
     if (x.gerekce) { const g = el('details'); g.append(el('summary', 'Sınıflandırmanın gerekçesi'), el('p', x.gerekce)); li.append(g); }
     const a = Object.assign(el('a', 'Görseli Bakanlıkta aç', 'no-print'), { href: resimUrl(btbIdx, x.no), target: '_blank', rel: 'noopener' });
