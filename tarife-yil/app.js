@@ -1,5 +1,5 @@
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
-import { dayanakMetni, gecislerYukle, kodDurumu, kodYollari, veriOku, yillarYukle } from '../modules/korelasyon.js';
+import { bugunkuKodlar, dayanakMetni, gecislerYukle, kodDurumu, kodYollari, kodunYillari, veriOku, yillarYukle } from '../modules/korelasyon.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -8,7 +8,7 @@ const tr = s => s.split('-').reverse().join('.');
 const kuyruk = (yol, n = 2) => yol.split(' › ').slice(-n).join(' › ');
 const ROZET = { resmi: 'resmî eşleştirme', bolunen: 'bölündü', ayni: 'tanımı aynı', aday: 'aday', yok: 'karşılığı doğrulanmadı' };
 
-let yillar = [], gecisler = [], yil = null, genel = null, kod = '', istek = 0;
+let yillar = [], eksikler = [], gecisler = [], yil = null, genel = null, kod = '', istek = 0;
 const fasilAcilari = new Map();   // fasıl no → o faslı açan işlev (seçili yılın ağacında)
 const agacOku = (y, fasil) => veriOku(y.agac + fasil + '.json').then(a => a.satirlar);
 // 77. fasıl gibi saklı tutulan fasılların ağacı yoktur.
@@ -68,7 +68,7 @@ function agacCiz() {
 
 function kaynakCiz() {
   const k = genel.kaynak, ici = gecisler.filter(g => g.eski === yil.yil && g.yeni === yil.yil);
-  $('kaynak').replaceChildren('Kaynak: ', dis(k.karar, k.url), ', Resmî Gazete ' + k.rg + ', yürürlük ' + tr(k.yururluk) + '.',
+  $('kaynak').replaceChildren('Kaynak: ', dis(k.karar, k.url), ', Resmî Gazete ' + k.rg + ', yürürlük ' + tr(k.yururluk) + '.', ...(yil.not ? [' ' + yil.not] : []),
     ...ici.flatMap(g => [' Ağaca işlenen yıl içi değişiklik: ', dis(g.karar, g.url), ', ' + tr(g.yururluk) + '.']));
 }
 
@@ -84,23 +84,38 @@ const dayanak = (g, r) => {
   return p;
 };
 
+/** Kaldırılan kodun geçişler boyunca izlenen, bugünkü cetvelde duran olası karşılıkları. */
+function bugunCiz(k, durumlar) {
+  const kap = $('kod-bugun'), z = durumlar.some(x => x.r.tur === 'kalkan') ? bugunkuKodlar(k, gecisler) : null;
+  // Tek geçişte biten iz zaten aşağıdaki kutuda yazılıdır.
+  kap.hidden = !z || durumlar.at(-1).r.tur !== 'kalkan' || (z.kodlar.length > 0 && z.kodlar.join() === durumlar.at(-1).r.y.join());
+  if (kap.hidden) return;
+  const son = yillar.at(-1).yil, cok = z.kodlar.length > 12, ul = el('ul', '', 'yeni-kodlar');
+  for (const n of z.kodlar.slice(0, 12)) { const li = el('li'); li.append('→ ', kodDugmesi(n)); ul.append(li); }
+  kap.replaceChildren(el('h3', son + ' cetvelindeki olası karşılıkları'),
+    ...(z.kodlar.length ? [ul] : []), ...(cok ? [el('p', 've ' + (z.kodlar.length - 12) + ' kod daha. Pozisyonun bugünkü hâline bak.', 'muted')] : []),
+    el('p', z.kodlar.length ? 'Kod birden çok kez değişmiş; değişiklikler sırayla izlendi.' + (z.resmi ? '' : ' Resmî eşleştirme değildir; eşyaya uyanı seç.') + (z.kopan.length ? ' ' + z.kopan.map(agacKod).join(', ') + ' için karşılık doğrulanmadı.' : '')
+      : 'Karşılığı doğrulanmadı. Pozisyonun bugünkü hâline bak.', 'muted'));
+}
+
 async function kodKarti(k, no) {
   const kap = $('kod-kart');
-  const varlik = await Promise.all(yillar.map(async y => {
-    try { const g = await veriOku(y.genel); return { y, yol: fasilVar(g, k.slice(0, 2)) ? kodYollari(await agacOku(y, k.slice(0, 2))).get(k) ?? null : null }; }
-    catch { return { y, hata: true }; }
-  }));
+  // Öteki yılların ağacı indirilmez; kodun yılları geçişlerden çıkarılır.
+  const yol = fasilVar(genel, k.slice(0, 2)) ? await agacOku(yil, k.slice(0, 2)).then(s => kodYollari(s).get(k) ?? null, () => undefined) : null;
   if (no !== istek) return false;
+  const varlik = yol === undefined ? null : kodunYillari(k, yil.yil, !!yol, yillar, gecisler);
   const durumlar = gecisler.map(g => ({ g, r: kodDurumu(g, k) })).filter(x => x.r);
-  const son = varlik.findLast(v => v.yol), burada = varlik.find(v => v.y === yil);
+  const baska = durumlar.findLast(x => x.r.t)?.r.t;
   kap.hidden = false;
   $('kod-baslik').textContent = agacKod(k);
-  $('kod-tanim').textContent = (burada?.yol ?? son?.yol)?.join(' › ') ?? durumlar.find(x => x.r.tur === 'kalkan')?.r.t ?? 'Bu kod kayıtlı yılların cetvellerinde yok.';
-  $('kod-yillar').replaceChildren(...varlik.map(v => {
-    const li = el('li'); li.append(v.y.yil + ': ', el('span', v.hata ? 'yüklenemedi' : v.yol ? 'var' : 'yok', v.hata ? 'muted' : v.yol ? 'var' : 'yok'));
-    if (v.yol && v.y !== yil) { const b = el('button', 'ağaçta aç', 'kod-dugme'); b.type = 'button'; b.addEventListener('click', () => yilSec(v.y.yil, k)); li.append(' · ', b); }
-    return li;
-  }));
+  $('kod-tanim').textContent = yol?.join(' › ') ?? baska ?? (varlik ? 'Bu kod kayıtlı yılların cetvellerinde yok.' : 'Tanım yüklenemedi. Bağlantını kontrol et.');
+  const satirlar = [...yillar.map(y => {
+    const li = el('li'), v = varlik?.get(y.yil); li.append(y.yil + ': ', el('span', varlik ? (v ? 'var' : 'yok') : 'yüklenemedi', varlik ? (v ? 'var' : 'yok') : 'muted'));
+    if (v && y !== yil) { const b = el('button', 'ağaçta aç', 'kod-dugme'); b.type = 'button'; b.addEventListener('click', () => yilSec(y.yil, k)); li.append(' · ', b); }
+    return { yil: y.yil, li };
+  }), ...eksikler.map(e => { const li = el('li'); li.append(e.yil + ': ', el('span', 'cetvel eksik', 'muted')); return { yil: e.yil, li }; })];
+  $('kod-yillar').replaceChildren(...satirlar.sort((a, b) => a.yil - b.yil).map(x => x.li));
+  bugunCiz(k, durumlar);
   const kutular = durumlar.map(({ g, r }) => {
     const box = el('div', '', 'gecis-kutu');
     if (r.tur === 'kalkan') {
@@ -120,7 +135,7 @@ async function kodKarti(k, no) {
     return box;
   });
   $('kod-gecisler').replaceChildren(...(kutular.length ? kutular : [el('p', 'Kayıtlı değişikliklerde bu kod geçmiyor.', 'muted')]));
-  if (varlik.at(-1).yol) $('kod-gecisler').append(Object.assign(el('a', 'Araştırma’da vergileriyle aç →'), { href: '../kart/?gtip=' + k }));
+  if (varlik?.get(yillar.at(-1).yil)) $('kod-gecisler').append(Object.assign(el('a', 'Araştırma’da vergileriyle aç →'), { href: '../kart/?gtip=' + k }));
   return true;
 }
 
@@ -196,8 +211,11 @@ $('gecis').addEventListener('change', gecisCiz);
 
 try {
   const [l, g] = await Promise.all([yillarYukle(), gecislerYukle()]);
-  yillar = l.yillar; gecisler = g.map(x => ({ ...x, yeniler: new Set(Object.keys(x.eklenen)), metni: new Set(x.degisen.flatMap(d => d.k)) }));
-  $('yil').replaceChildren(...[...yillar].reverse().map(y => new Option(y.yil, y.yil)));
+  yillar = l.yillar; eksikler = l.eksik ?? []; gecisler = g.map(x => ({ ...x, yeniler: new Set(Object.keys(x.eklenen)), metni: new Set(x.degisen.flatMap(d => d.k)) }));
+  $('yil').replaceChildren(...[...yillar, ...eksikler.map(e => ({ ...e, eksik: true }))].sort((a, b) => b.yil - a.yil)
+    .map(y => Object.assign(new Option(y.yil + (y.eksik ? ' (eksik)' : ''), y.yil), { disabled: !!y.eksik })));
+  $('eksik').textContent = eksikler.length ? eksikler.map(e => e.yil).sort().join(' ve ') + (eksikler.length > 1 ? ' cetvelleri' : ' cetveli') + ' henüz eklenmedi. ' + eksikler.map(e => e.not).join(' ') : '';
+  $('eksik').hidden = !eksikler.length;
   $('gecis').replaceChildren(...[...gecisler].reverse().map(x => new Option(x.ad, x.id)));
   $('gecis-alan').hidden = gecisler.length < 2;
   const p = new URLSearchParams(location.search), k = (p.get('gtip') ?? '').replace(/\D/g, '');

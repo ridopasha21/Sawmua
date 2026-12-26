@@ -9,6 +9,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `import-tgtc.py`, `export-tgtc-kodlari.mjs` | Tarife cetveli ve kod listesi |
 | `apply-tgtc-11507.py` | Yıl içi TGTC değişikliği |
 | `tarife-yili.mjs` | Tarife ağacını yıla göre arşivler, yeni yılı ekler, iki cetvelin kod farkını üretir |
+| `tarife-gecmis.mjs` | Geçmiş yılların ağaçlarını ve yıldan yıla kod farklarını üretir; kaynak bilgisi ve yıl içi kararlar `scripts/veri/tgtc-gecmis/` içinde. `tarife-karsilastir.mjs` ortak parçadır |
 | `import-tarife-ogretim.py`, `import-tarife-agac.py` | Tarife çalışma verisi, tarife ağacı |
 | `karistirma-dizini.mjs` | Pozisyon başlıkları ve notlardaki pozisyon atıfları (`data/tarife/karistirma.json`); ağaç ya da fasıl notları değişince yeniden çalıştırılır, yeni bilgi üretmez |
 | `avci-olcum.mjs` | Tarife Karşılaştırma motorunun isabeti; veri yazmaz. `node scripts/avci-olcum.mjs [başka depo kopyası] [--dokum]` |
@@ -46,3 +47,9 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 
 - Damping (14) ve gözetim (25) listelerinde 2026 cetvelinde olmayan eski kodlar kartta “olası” uyarısıyla gösteriliyor; Bakanlık resmî korelasyon tablosu yayımlarsa kesinleştirilir.
 - 2004/8 sayılı gözetim tebliğinin metni Resmî Gazete arşivinde ve mevzuat.gov.tr'de yok.
+
+## Geçmiş yılların tarife ağaçları
+
+`node scripts/tarife-gecmis.mjs <girdi>`: `<girdi>/<yıl>/` altında o yılın 1 Ocak ağacı (`import-tarife-agac.py` çıktısı) ve `<girdi>/2026/` durur. Yıl içi kararlar `scripts/veri/tgtc-gecmis/ara-kararlar.json`, kaynak künyeleri `yillar.json` içindedir.
+
+2021’in Excel paketi bulunamadı; tek resmî kaynak 30.12.2020 / 31350 (1. Mükerrer) sayılı Resmî Gazete’nin taranmış sayfalarıdır. Okuma `scripts/veri/tgtc-gecmis/2021.json.gz` içindedir (fasıl → `[[kod, tire, tanım], …]`). Nasıl okundu: cetvelin 481 sayfası iki ayrı çözünürlük ve kesimle metne çevrildi; kod sırası ve tire düzeni denetlendi; iki okuma ile 2020 ve 2022’nin Excel ağaçları karşılaştırıldı. Uyuşmayan her satıra sayfa resminden bakıldı. Metin komşu yılın Excel’iyle aynı okunuyorsa yazım oradan alındı (tarama harf hatası taşımasın diye). Bir satırda şüphe doğarsa Resmî Gazete’deki sayfa esastır; düzeltme bu dosyada yapılıp betik yeniden çalıştırılır.

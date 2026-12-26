@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Yıllara göre tarife 2020’ye kadar uzandı
+
+- “Yıllara göre tarife” sayfasında 2020, 2021, 2022, 2023, 2024 ve 2025 cetvelleri de seçilebiliyor. Her yılın ağacı o yılın sonundaki hâlidir; yıl içi kararlar (2533, 2584, 3685 ve 9010 sayılı) işlendi.
+- Yıldan yıla korelasyon eklendi: 2020’den 2026’ya her geçişte kaldırılan, açılan ve metni değişen kodlar. Kaldırılmış bir kod sırayla izlenip bugünkü cetveldeki olası karşılıkları gösteriliyor. Resmî eşleştirme tablosu olmadığından hiçbir karşılık “resmî” diye yazılmıyor; hangi ölçüyle bulunduğu yanında.
+- Kaynak: 2020 ve 2022–2025 Bakanlığın Excel paketleri; 2021 yalnız Resmî Gazete’nin taranmış sayfalarında bulunduğundan iki ayrı okumayla alındı, ayrışan satırlara sayfa resminden bakıldı. Sayfa bunu 2021’de ayrıca yazar. 2018 ve 2019 listede “eksik” görünür.
+- GTİP kartı, kaldırılmış kod için değişiklikleri bugünkü cetvele kadar izler ve yalnız kendi faslının korelasyonunu indirir.
+- Bugünkü ağaçta 26 satırın tanımına yapışmış alt bölüm başlığı (ör. “II. TAKIMLAR”) temizlendi. Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Tarife izahnamesi tamamlandı (Fasıl 28–40)
 
 - Son on üç fasıl eklendi: kimya, ilaç, gübre, boya, kozmetik, sabun, plastik ve kauçuk (28–40). GTİP kartı artık izahnamedeki bütün fasılların (1–97) açıklamasını gösteriyor. Kaynak aynı tebliğin eki, yöntem aynı.

@@ -5,7 +5,10 @@
 const sade = s => s.replace(/\s+/g, ' ').replace(/[\s:;.,]+$/, '').trim().toLocaleLowerCase('tr');
 export const kalintiMi = metin => /^diğer/.test(sade(metin));
 
-const imza = yol => yol.map(sade).join(' › ');
+// Yalnız yazım farkı metin değişikliği sayılmaz: kelime içine giren boşluk (“edil memiş”), kesme, tire ve noktalama,
+// cetveldeki “I/l” karışıklığı (“DiğerIeri”). Sayıların içindeki virgül ve nokta korunur.
+const bosluksuz = s => sade(s).replace(/ı/g, 'l').replace(/(?<!\d)[.,]|[.,](?!\d)|[\s'’"“”:;-]/g, '');
+const imza = yol => yol.map(bosluksuz).join('›');
 
 /** Ağaç satırlarından 12 haneli kodlar: kod → [pozisyon metni, …, kendi metni]. satirlar: [[kod, tire, tanım], …] */
 export function kodYollari(satirlar) {
@@ -51,8 +54,8 @@ export function fasilKarsilastir(eskiSatirlar, yeniSatirlar, resmi = {}) {
   for (const k of farkli) {
     const a = eski.get(k), b = yeni.get(k);
     // Yolun farklı kalan parçası: baştan ve sondan aynı olan başlıklar atılır.
-    let i = 0; while (i < a.length && i < b.length && sade(a[i]) === sade(b[i])) i++;
-    let j = 0; while (j < a.length - i && j < b.length - i && sade(a.at(-1 - j)) === sade(b.at(-1 - j))) j++;
+    let i = 0; while (i < a.length && i < b.length && bosluksuz(a[i]) === bosluksuz(b[i])) i++;
+    let j = 0; while (j < a.length - i && j < b.length - i && bosluksuz(a.at(-1 - j)) === bosluksuz(b.at(-1 - j))) j++;
     const e = a.slice(i, a.length - j).join(' › '), y = b.slice(i, b.length - j).join(' › '), anahtar = k.slice(0, 4) + '|' + e + '|' + y;
     if (!gruplar.has(anahtar)) gruplar.set(anahtar, { e, y, k: [] });
     gruplar.get(anahtar).k.push(k);
@@ -88,6 +91,46 @@ export function kodDurumu(gecis, kod) {
   return g ? { tur: 'degisen', e: g.e, y: g.y, eskiler } : null;
 }
 
+/**
+ * Kod hangi yılın cetvelinde var: seçili yılın ağacından yola çıkılır, geçişler ileri ve geri izlenir.
+ * yillar ve gecisler eskiden yeniye sıralıdır; yıl içi değişiklik o yılın ağacına işlenmiştir. Dönüş: Map(yıl → var mı).
+ */
+export function kodunYillari(kod, yil, varMi, yillar, gecisler) {
+  const out = new Map([[yil, varMi]]), sira = yillar.map(y => y.yil), i = sira.indexOf(yil);
+  const olay = g => Object.hasOwn(g.kalkan, kod) ? 'kalkan' : Object.hasOwn(g.eklenen, kod) ? 'eklenen' : null;
+  let v = varMi;
+  for (const y of sira.slice(i + 1)) {
+    for (const g of gecisler) if (g.yeni === y && olay(g)) v = olay(g) === 'eklenen';
+    out.set(y, v);
+  }
+  v = varMi;
+  for (let j = i; j > 0; j--) {
+    for (const g of [...gecisler].reverse()) if (g.yeni === sira[j] && olay(g)) v = olay(g) === 'kalkan';
+    out.set(sira[j - 1], v);
+  }
+  return out;
+}
+
+/**
+ * Kaldırılan kodun bugünkü cetveldeki olası karşılıkları: her geçişte kaldırılan kod yeni kodlarıyla değiştirilir.
+ * Dönüş: { kodlar, kopan (karşılığı bulunamadığı için izi kaybolan ara kodlar), resmi (her adım resmî tablodan mı) }; kod hiç kalkmadıysa null.
+ */
+export function bugunkuKodlar(kod, gecisler) {
+  let kodlar = [kod], resmi = true, adim = 0;
+  const kopan = [];
+  for (const g of gecisler) {
+    const yeni = new Set();
+    for (const k of kodlar) {
+      const r = Object.hasOwn(g.kalkan, k) ? g.kalkan[k] : null;
+      if (!r) { yeni.add(k); continue; }
+      adim++; resmi &&= r.d === 'resmi';
+      if (r.y.length) r.y.forEach(n => yeni.add(n)); else kopan.push(k);
+    }
+    kodlar = [...yeni];
+  }
+  return adim ? { kodlar: kodlar.sort(), kopan, resmi } : null;
+}
+
 /** Karşılığın neye dayandığı, ekranda gösterilen sözle. */
 export function dayanakMetni(kayit) {
   if (kayit.d === 'resmi') return 'Resmî eşleştirme tablosundan.';
@@ -106,7 +149,12 @@ export const veriOku = yol => {
   return bellek.get(yol);
 };
 export const yillarYukle = () => veriOku('tarife/yillar.json');
-export async function gecislerYukle() {
-  const { gecisler } = await yillarYukle();
+/** Bütün geçişler; fasıl verilirse yalnız o faslın kodları (küçük dosya, GTİP kartı için). */
+export async function gecislerYukle(fasil) {
+  const { gecisler, fasillar } = await yillarYukle();
+  if (fasil) {
+    const f = fasillar.includes(fasil) ? await veriOku('tarife/korelasyon/fasil/' + fasil + '.json') : {};
+    return gecisler.map(g => ({ ...g, ...(f[g.id] ?? { resmi: null, kalkan: {}, eklenen: {}, degisen: [] }) }));
+  }
   return Promise.all(gecisler.map(async g => ({ ...g, ...await veriOku(g.dosya) })));
 }
