@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './ortak.js';
 
 test('Yargı kontrolü: yönlendirme, dört durum, resmî emsal ve kıyas',async ({page})=>{
   await page.setViewportSize({width:390,height:844});
