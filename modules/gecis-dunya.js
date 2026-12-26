@@ -11,7 +11,7 @@ export const UCAK_BOY = 4.6;
 /** Ticaret yollarının uzak uçları (boylam, enlem). Türkiye'den bakınca yönleri en az 18 derece ayrıdır; yollar üst üste binmez. */
 export const LIMAN = { moskova: [37.6, 55.7], oslo: [10.7, 59.9], newyork: [-74, 40.7], lizbon: [-9, 38.7], dakar: [-17.4, 14.7], lagos: [3.4, 6.4], kap: [18.4, -33.9], antananarivo: [47, -19], dubai: [55.3, 25.2], singapur: [103.8, 1.3], hongkong: [114.2, 22.3], tokyo: [139.8, 35.6] };
 // Yolun neresinden neresine (0 Türkiye, 1 uzak uç), kalkış ve varış anı (sn)
-export const UCUS = { newyork: [.52, 0, 3.5, 6.7], kap: [0, .58, 3.7, SON], singapur: [.44, 0, 3.8, 7], tokyo: [0, .32, 4.1, SON], lagos: [.9, 0, 3.6, 6.8], lizbon: [0, .60, 3.9, SON] };
+export const UCUS = { newyork: [.68, 0, 3.0, 6.7], kap: [0, .58, 3.5, SON], singapur: [.7, 0, 3.2, 7], tokyo: [0, .32, 3.9, SON], lagos: [.97, 0, 3.1, 6.8], lizbon: [0, .60, 3.7, SON] };
 
 const ara = (a, b, k) => a + (b - a) * k, sik = k => Math.min(1, Math.max(0, k)), yumusak = (a, b, x) => { const k = sik((x - a) / (b - a)); return k * k * (3 - 2 * k); }, agir = (a, b, x) => { const k = sik((x - a) / (b - a)); return k * k * k * (k * (k * 6 - 15) + 10); };
 const ic = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], carp = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], birim = a => { const u = Math.hypot(...a) || 1; return a.map(v => v / u); };
@@ -94,21 +94,25 @@ export function dunya(tuval, en, boy, kat = 1, { bas: ilkAn = 0 } = {}) {
       const k = T * SEVIYE + Math.min(SEVIYE - 1, g * SEVIYE | 0); sonraki[i] = bas[k]; bas[k] = i;
     }
     for (let k = 0; k < bas.length; k++) { if (bas[k] < 0) continue; c.fillStyle = renk(...RENK[k / SEVIYE | 0], (k % SEVIYE + .5) / SEVIYE * 1.25); for (let i = bas[k]; i >= 0; i = sonraki[i]) c.fillRect(ex[i], ey[i], eb[i], eb[i]); }
-    // Ticaret yolları Türkiye'den dışarı uzar; uçağın çevresinde yol hafifçe aydınlanır
-    const e0 = Math.max(1, Math.min(en, boy) / 390 * .85) * kat, uclar = [];
+    // Boş yollar Türkiye'den dışarı uzar. Uçaklı yolda çizgi yalnız uçağın ardındadır: uçuşun başladığı yerden uçağa kadar, uçak gittikçe uzar; önünde çizgi yoktur.
+    const e0 = Math.max(1, Math.min(en, boy) / 390 * .85) * kat, uclar = [], kenarda = d => yumusak(.40, .66, d / R);
     for (const [n, { nokta, tane, iz, ucus }] of yollar.entries()) {
-      const uc = 1.12 * yumusak(0, 2.1, s - 2 - n * 5 % 12 * .05); if (!uc) continue;
-      let q = -9, isik = 0;
+      let alt = tane[0][0], ust = 1.12 * yumusak(0, 2.1, s - 2 - n * 5 % 12 * .05), q = -9, isik = 0;
       if (ucus) {
-        const [ilk, son, ta, tv] = ucus, x = sik((s - ta) / (tv - ta)), O = (q = ara(ilk, son, x * x * (3 - 2 * x)), izdus(nokta(q))), G = izdus(nokta(q + Math.sign(son - ilk) * .015)) ?? O;
-        isik = yumusak(0, .15, x) * (son ? 1 : yumusak(1, .93, x)); const gor = isik * (son ? 1 : yumusak(0, .06, q)) * (son ? yumusak(0, .05, q) : 1);
-        if (O && G !== O && gor > .01) uclar.push([O, G, gor]);
+        const [ilk, son, ta, tv] = ucus, x = sik((s - ta) / (tv - ta)), giden = son > ilk; if (!x) continue;
+        q = ara(ilk, son, x * x * (3 - 2 * x)); const y = nokta(q), O = izdus(y), G = izdus(nokta(q + (giden ? .015 : -.015)));
+        isik = yumusak(0, .12, x) * (giden ? 1 : yumusak(1, .93, x)); if (giden) ust = q; else { alt = Math.max(alt, q); ust = ilk; }
+        const gor = isik * yumusak(tane[0][0] * .8, tane[0][0] + .04, q) * kenarda(ic(y, geri)); if (O && G && gor > .01) uclar.push([O, G, gor]);
       }
+      if (ust <= alt) continue;
+      // Boş yolun ilerleyen ucu yumuşaktır; uçaklı yolun uzak ucu yumuşak, uçağa değen ucu keskindir
+      const ucu = u => ucus ? (q === ust ? yumusak(alt, alt + .1, u) : yumusak(ust, ust - .1, u)) * .75 + .25 : yumusak(ust, ust - .12, u);
       // Taneciklerin altında onları bir arada tutan ince, soluk çizgi; dünyanın kenarına kıvrılmadan söner
-      let once = null; c.lineWidth = .8 * e0; for (let i = Math.ceil(tane[0][0] * 40); i <= 40 && i / 40 <= uc; i++) { const d = ic(iz[i], geri), g = (.24 + .1 * yak) * yumusak(uc, uc - .12, i / 40) * yumusak(.40, .66, d / R), O = g > .01 && izdus(iz[i]); if (O && once) { c.strokeStyle = `rgba(255,190,88,${g})`; c.beginPath(); c.moveTo(once[0], once[1]); c.lineTo(O[0], O[1]); c.stroke(); } once = O || null; }
+      const ara0 = [alt, ...Array.from({ length: 41 }, (_, i) => i / 40).filter(u => u > alt && u < ust), Math.min(1, ust)];
+      let once = null; c.lineWidth = .8 * e0; for (const u of ara0) { const y = Number.isInteger(u * 40) ? iz[u * 40] : nokta(u), g = (.24 + .1 * yak) * ucu(u) * kenarda(ic(y, geri)), O = g > .01 && izdus(y); if (O && once) { c.strokeStyle = `rgba(255,190,88,${g})`; c.beginPath(); c.moveTo(once[0], once[1]); c.lineTo(O[0], O[1]); c.stroke(); } once = O || null; }
       for (const [u, p, g, b] of tane) {
-        if (u > uc) break; const d = ic(p, geri); if (d < .4 * R) break;
-        const z = uzak - d, par = g * (.42 + .16 * yak + .8 * isik * Math.exp(-Math.abs(u - q) * 9)) * yumusak(uc, uc - .12, u) * yumusak(1, .94, u) * yumusak(.40, .66, d / R); if (par < .03) continue;
+        if (u < alt) continue; if (u > ust) break; const d = ic(p, geri); if (d < .4 * R) continue;
+        const z = uzak - d, par = g * (.42 + .16 * yak + .8 * isik * Math.exp(-Math.abs(u - q) * 9)) * ucu(u) * yumusak(1, .94, u) * kenarda(d); if (par < .03) continue;
         const k = Math.max(1, .8 * e0 * b); c.fillStyle = ALTIN[Math.min(15, par * 16 | 0)]; c.fillRect(X + ic(p, sag) / z * F - k / 2, Y - ic(p, yuk) / z * F - k / 2, k, k);
       }
     }
