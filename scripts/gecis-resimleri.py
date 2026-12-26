@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bölüm geçişlerinin resimlerini açılış sahnesinin kendi taşıtlarından üretir; şekil ve ışık modules/yolculuk.js'ten gelir.
-  modules/gecis-ucak.webp       uçak ve arkasındaki tanecik izi
+  modules/gecis-ucak-ust.webp   uçağın üstten görünüşü
   modules/gecis-tir.webp        çekici
   modules/gecis-rontgen.webp    aynı çekicinin röntgeni: gövde mavi, kutu camgöbeği, organik yük turuncu, dolu yük yeşil, saklı paket kırmızı
 Kullanım: python3 scripts/gecis-resimleri.py    Gerekenler: node, pip install moderngl pillow numpy, EGL (Linux: libegl1 libgles2)"""
@@ -69,17 +69,8 @@ par = lambda ad: [(ad, J['k'][ad]['u'], *p) for p in J['k'][ad]['parca']]
 q = ciz(J['fs'], par('tir')); x0, x1, y0, y1 = sinir(q); kes = np.s_[max(0, y0 - 20):y1 + 20, max(0, x0 - 20):x1 + 20]
 yaz(q[kes], 'gecis-tir.webp', 900, 78)
 yaz(ciz(RONTGEN, par('tir') + [('yuk', J['k']['tir']['u'], J['k']['tir']['parca'][0][0], 0, J['yuk'])], True)[kes], 'gecis-rontgen.webp', 900, 72)
-# uçak ve izi
-q = ciz(J['fs'], par('ucak')); x0, x1, y0, y1 = sinir(q)
-g = x1 - x0; pay, iz, ust = int(g * .02), int(g * .62), int(g * .03); W, H = g + iz + 2 * pay, y1 - y0 + 2 * ust   # iz: arkadaki tanecikler
-o = np.zeros((H, W, 4), 'f4'); k = q[y0 - ust:y0 - ust + H, x0 - pay:x1 + pay]; o[:k.shape[0], iz:iz + k.shape[1]] = k
-r = np.random.default_rng(7); n = 5200; u = r.random(n) ** 1.5; say = r.normal(0, 1, n)
-X, Y = (1 - u) * (iz + g * .42), H * (.60 + .06 * np.sin(u * 5)) + say * H * (.035 + .13 * u)
-P, B = (1 - u) ** 1.2 * (.35 + .65 * r.random(n)), .8 + 1.9 * r.random(n) ** 3
-R = np.where(r.random((n, 1)) < .26, [[1., .78, .40]], [[.55, .95, .92]])
-toz = np.zeros((H, W, 3), 'f4'); yy, xx = np.mgrid[-5:6, -5:6]
-for x, y, s, b, renk in zip(X, Y, P, B, R):
-    i, j = int(x), int(y)
-    if 5 <= i < W - 6 and 5 <= j < H - 6: toz[j - 5:j + 6, i - 5:i + 6] += (np.exp(-((xx - x + i) ** 2 + (yy - y + j) ** 2) / (b * b)) * s)[..., None] * renk
-o[..., :3] += toz * (1 - o[..., 3:])
-yaz(o, 'gecis-ucak.webp', 760, 80)
+# uçak, üstten: burnu sağda, kenarı 2 x UCAK_YARI metre (modules/gecis-dunya.js)
+k = 34 * J['k']['ucak']['parca'][0][0]['uTas'][3]
+ust = {'uG': [BOY / EN / k, 0, 0, 0, 0, 0, -.1, 0, 0, -1 / k, 0, 0, 0, 0, 0, 1], 'uKam': [0, 60, 0], 'uLamba': [-.30, .88, -.36], 'uAy': [0, -1, 0], 'uUc3': -9, 'uS': [0, 0, 0, 0]}
+q = ciz(J['fs'], [(ad, u, {**ek, **ust}, *n) for ad, u, ek, *n in par('ucak')])
+g = (EN - BOY) // 2; yaz(q[:, g:g + BOY], 'gecis-ucak-ust.webp', 300, 84)

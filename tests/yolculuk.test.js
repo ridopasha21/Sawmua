@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { TASITLAR, TANE, YER, YILDIZ, sekil, tohumlar, yerTanecikleri, kare, an, SAYFA, SON } from '../modules/yolculuk.js';
 import { gecisTuru } from '../modules/gecis.js';
 
@@ -80,4 +80,10 @@ test('animasyon tercihi kapatılınca yazılır, açılınca kaydı silinir', as
     azalt = true; assert.ok(!A.sahneOynar(), 'hareketi azalt açıkken kapalı başlar');
     A.animasyonYaz(true); assert.deepEqual([...depo], [['sawmua-animasyon', 'acik']]); assert.ok(A.sahneOynar(), 'ziyaretçi açarsa oynar');
   } finally { for (const k of ['localStorage', 'matchMedia', 'document', 'dispatchEvent']) delete globalThis[k]; }
+});
+
+test('her sayfa geçişe izni sayfanın başında verir (yoksa tarayıcı yeni sayfadaki yarısını atlayabilir)', () => {
+  const kok = new URL('../', import.meta.url), sayfalar = ['', ...readdirSync(kok, { withFileTypes: true }).filter(d => d.isDirectory() && d.name !== 'kemt').map(d => d.name + '/')].map(d => new URL(d + 'index.html', kok)).filter(u => existsSync(u));
+  const panelli = sayfalar.map(u => [u.pathname, readFileSync(u, 'utf8')]).filter(([, h]) => h.includes('panel.css') && !h.includes('Content-Security-Policy'));
+  assert.ok(panelli.length > 20); for (const [ad, h] of panelli) assert.match(h.slice(0, h.indexOf('panel.css')), /<style>@view-transition\{navigation:auto\}<\/style>/, ad);
 });
