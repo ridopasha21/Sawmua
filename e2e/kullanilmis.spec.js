@@ -67,9 +67,12 @@ test('Araştırma: 2027 tarihinde 2026 kıymeti hesaplanmaz; cevaplar tarih değ
 test('Araştırma: liste dışı kod ve havacılık sorusu; dar telefonda ve koyu temada taşma yok', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/kart/?gtip=842952100000');
+  // Liste dışı kodda başvuru bölümü konuyla arayana açık gelir
+  await page.goto('/kart/');
+  await page.fill('#q', 'ikinci el 8429.52.10');
+  await page.locator('#oneriler button', { hasText: '8429.52.10.00.00' }).click();
   const p = page.locator('#belgeler .kul-panel');
-  await p.locator('summary', { hasText: 'Kullanılmışsa nasıl başvurulur?' }).click();
+  await expect(p.locator('summary', { hasText: 'Kullanılmışsa nasıl başvurulur?' })).toBeVisible({ timeout: 15000 });
   await expect(p.locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
   for (const s of await p.locator('.kul-kat > summary').all()) await s.click();
   expect(await sigar(page)).toBe(true);
@@ -110,4 +113,56 @@ test('Sörf: ikinci el makine aranır; rozet kıymeti ve yaşı, satırın içi 
   await expect(page.locator('#durum')).toContainText(/Tüm cetvel: [\d.]+ GTİP/, { timeout: 20000 });
   await expect(page.locator('.sorf-satir').first().locator('.sorf-rozet', { hasText: 'Kullanılmış' })).toBeVisible();
   expect(hatalar).toEqual([]);
+});
+
+test('Araştırma: liste dışında yalnız tek cümle, gıdada satır yok; “ikinci el” diye arayan ikisinde de başvuru yolunu bulur', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const satir = page.locator('#belgeler .onlem-satir', { hasText: 'Kullanılmış veya yenileştirilmiş eşya' });
+  await page.goto('/kart/?gtip=847710000000');
+  await expect(satir.locator('.kul-panel > summary')).toHaveText('Kullanılmışsa izni ve asgari kıymeti hesapla', { timeout: 15000 });
+  await page.goto('/kart/?gtip=630900000000');
+  await expect(satir.locator('.onlem-metin')).toHaveText(/^Kullanılmış veya yenileştirilmiş ise ithalatı izne tabidir: beyannamede “0962-[^.]*” aranır\.$/, { timeout: 15000 });
+  await expect(page.locator('.kul-panel')).toHaveCount(0);
+  await page.goto('/kart/?gtip=040610300000');
+  await expect(page.locator('#belgeler .onlem-satir').first()).toBeVisible({ timeout: 15000 });
+  await expect(satir).toHaveCount(0);
+  for (const [aranan, kod] of [['ikinci el 6309', '6309.00.00.00.00'], ['ikinci el 0406.10.30', '0406.10.30.00.00']]) {
+    await page.fill('#q', aranan);
+    await page.locator('#oneriler button', { hasText: kod }).click();
+    await expect(satir.locator('.kul-panel')).toHaveAttribute('open', '', { timeout: 15000 });
+    await expect(satir.locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
+    expect(await sigar(page)).toBe(true);
+  }
+});
+
+test('İki ekranda “ikinci el torna” araması: tornanın soruları açık gelir', async ({ page }) => {
+  await page.goto('/kart/');
+  await page.fill('#q', 'ikinci el torna');
+  await page.locator('#oneriler button', { hasText: /^8458\./ }).first().click();
+  await expect(page.locator('#belgeler .kul-panel')).toHaveAttribute('open', '', { timeout: 15000 });
+  await page.goto('/sorf/#84');
+  await expect(page.locator('.sorf-satir').first()).toBeVisible({ timeout: 20000 });
+  await page.fill('#ara', 'ikinci el torna');
+  const satir = page.locator('.sorf-satir[data-gtip^="8458"]').first();
+  await expect(satir).toBeVisible({ timeout: 60000 });
+  await satir.locator('summary').first().click();
+  await expect(satir.locator('.kul-panel')).toHaveAttribute('open', '');
+});
+
+test('Sörf: listede sorular, liste dışında tek cümle, gıdada satır yok; konuyla aranınca başvuru yolu açılır', async ({ page }) => {
+  const ac = async (kod, ara) => {
+    await page.goto('about:blank'); await page.goto('/sorf/#' + kod.slice(0, 4));
+    const satir = page.locator(`.sorf-satir[data-gtip="${kod}"]`);
+    await expect(satir).toBeVisible({ timeout: 20000 });
+    if (ara) { await page.fill('#ara', ara); await expect(page.locator('#durum')).toContainText('Kullanılmış eşya', { timeout: 60000 }); }
+    await satir.locator('summary').first().click();
+    await expect(satir.locator('.sorf-ayrinti')).toBeVisible();
+    return satir;
+  };
+  await expect((await ac('847710000000')).locator('.kul-panel > summary')).toHaveText('Kullanılmışsa izni ve asgari kıymeti hesapla');
+  const giysi = await ac('630900000000');
+  await expect(giysi).toContainText('Kullanılmış veya yenileştirilmiş ise ithalatı izne tabidir');
+  await expect(giysi.locator('.kul-panel')).toHaveCount(0);
+  await expect(await ac('040610300000')).not.toContainText('yenileştirilmiş');
+  await expect((await ac('040610300000', 'ikinci el 0406.10.30')).locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
 });

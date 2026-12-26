@@ -230,7 +230,7 @@ function ayrinti(r, vergiDayanakKayitlari) {
   import('../tanitim/kart.js').then(m => { const t = m.tanitimKarti(r.gtip); if (t) tanit.replaceWith(t); else tanit.remove(); }).catch(() => tanit.remove());
   const ul = el('ul');
   for (const s of r.ozet.ayrinti) {
-    if (s.durum === 'yok') continue;
+    if (s.durum === 'yok' || (s.gizli && !secim().kul)) continue;
     const li = el('li'); li.append(el('strong', s.ad + ': '), s.metin);
     if (s.liste?.length) { const alt = el('ul'); for (const x of s.liste.slice(0, 6)) alt.append(el('li', x)); if (s.liste.length > 6) alt.append(el('li', '… ' + (s.liste.length - 6) + ' satır daha (Araştırma’da)')); li.append(alt); }
     if(s.id === 'emy') {
@@ -239,7 +239,8 @@ function ayrinti(r, vergiDayanakKayitlari) {
           ' · Veri doğrulama aralığı: ' + trTarih(kaynak.start) + ' – ' + trTarih(kaynak.checkedThrough) + '.');
       }
     }
-    if (s.id === 'kullanilmis' && veri.kullanilmis) li.append(kullanilmisPanel(veri.kullanilmis, r.gtip, tarih, { acik: Boolean(secim().kul) }));
+    const panel = s.id === 'kullanilmis' && veri.kullanilmis ? kullanilmisPanel(veri.kullanilmis, r.gtip, tarih, { acik: Boolean(secim().kul) }) : null;
+    if (panel) li.append(panel);
     ul.append(li);
   }
   const kultur = r.ozet.onlem.kultur;

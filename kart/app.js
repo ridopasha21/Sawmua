@@ -656,7 +656,8 @@ async function ara() {
   const kodla = /^[\d.\s]+$/.test(q), kul = kodla ? null : kullanilmisSorgu(q); // “ikinci el torna tezgahı”: konu ile eşyanın adı ayrılır
   const kulVeri = kul && await kullanilmisYukle().catch(() => null);
   await Promise.all([cetvel(), kodla ? null : metinYukle()]); if (no !== aramaNo) return;
-  const sonuc = kodla ? kodlaAra(satirlar, q, 12) : kul?.genel ? [] : adaGoreAra(idx, kul?.ad ?? q, kul ? 8 : 5);
+  // “ikinci el 6309”: konunun yanına kod da yazılabilir
+  const sonuc = kodla ? kodlaAra(satirlar, q, 12) : kul?.genel ? [] : /^[\d.\s]+$/.test(kul?.ad ?? '') ? kodlaAra(satirlar, kul.ad, 12) : adaGoreAra(idx, kul?.ad ?? q, kul ? 8 : 5);
   const gtipSatirlari = sonuc.map(s => {
     const li = el('li'), b = el('button'); b.type = 'button';
     b.append(el('span', noktali(s.gtip), 'num agac-kod'), ' ', s.tanim, el('small', s.ust));
@@ -705,7 +706,7 @@ $('q').addEventListener('keydown', e => { if (e.key === 'Escape') $('oneriler').
 $('arama').addEventListener('submit', e => {
   e.preventDefault();
   const d = $('q').value.replace(/\D/g, '');
-  if (d.length === 12) { $('oneriler').hidden = true; kartGoster(d); } else ara();
+  if (d.length === 12) { $('oneriler').hidden = true; if (kullanilmisSorgu($('q').value)) kullanilmisAc(d); kartGoster(d); } else ara();
 });
 $('tarih').addEventListener('change', () => { if (aktif || istenen.length === 12) kartGoster(aktif || istenen); if (!$('oneriler').hidden) ara(); soru.yenile(); });
 $('kopyala').addEventListener('click', async () => {
