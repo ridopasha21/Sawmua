@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 27.12.2026: Rehberlere “BTB başvurusu”
+
+- Ürünün gümrük kodunu resmen sormanın yolu: hazırlık, yetkili altı bölge müdürlüğü, internetten ve kâğıt formla başvuru, 3 aylık sonuç süresi, itiraz, 6 yıllık geçerlilik. Site aramasından “btb başvurusu” ile açılır.
+- İkinci BTB’de Anayasa Mahkemesi iptalinin sonucu yazıldı; e-imzanın güncel tarayıcıda çalışması “Doğrulanmadı” olarak duruyor. BTB kayıtları, vergi ve hesap değişmedi.
+
 ## 27.12.2026: Haklarım rehberi
 
 - Rehberler’e “Haklarım: vergiye itiraz ve iade” eklendi: itiraz, uzlaşma, dava, geri verme ve internet alışverişinde iade; süre ve makamlarıyla. Süreler kitaplıktaki metne testle bağlıdır (`tests/rehber-haklarim.test.js`).
