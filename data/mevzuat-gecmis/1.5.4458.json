@@ -1,0 +1,267 @@
+{
+ "belge": "1.5.4458",
+ "kontrol": "2026-12-26",
+ "kaynaklar": {
+  "4458": {
+   "ad": "4458 sayılı Kanun",
+   "rg": "1999-11-04",
+   "sayi": "23866",
+   "url": "https://www.resmigazete.gov.tr/arsiv/23866.pdf"
+  },
+  "5911": {
+   "ad": "5911 sayılı Kanun",
+   "rg": "2009-07-07",
+   "sayi": "27281",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2009/07/20090707-1.htm"
+  },
+  "6111": {
+   "ad": "6111 sayılı Kanun",
+   "rg": "2011-02-25",
+   "sayi": "27857 (1. mükerrer)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2011/02/20110225M1-1.htm"
+  },
+  "649": {
+   "ad": "649 sayılı KHK",
+   "rg": "2011-08-17",
+   "sayi": "28028",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2011/08/20110817-1.htm"
+  },
+  "6455": {
+   "ad": "6455 sayılı Kanun",
+   "rg": "2013-04-11",
+   "sayi": "28615",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2013/04/20130411-1.htm"
+  },
+  "aym2014": {
+   "ad": "Anayasa Mahkemesi kararı (E.: 2013/104, K.: 2014/96)",
+   "rg": "2014-12-12",
+   "sayi": "29203",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2014/12/20141212-17.pdf"
+  },
+  "700": {
+   "ad": "700 sayılı KHK",
+   "rg": "2018-07-07",
+   "sayi": "30471 (2. mükerrer)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2018/07/20180707M2.pdf"
+  },
+  "7190": {
+   "ad": "7190 sayılı Kanun",
+   "rg": "2019-11-07",
+   "sayi": "30941",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2019/11/20191107-24.htm"
+  },
+  "7451": {
+   "ad": "7451 sayılı Kanun",
+   "rg": "2023-04-10",
+   "sayi": "32159",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2023/04/20230410-1.htm"
+  },
+  "aym2025": {
+   "ad": "Anayasa Mahkemesi kararı (E.: 2023/165, K.: 2025/165)",
+   "rg": "2025-12-31",
+   "sayi": "33124",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231-14.pdf"
+  }
+ },
+ "maddeler": {
+  "181": [
+   {
+    "bas": "2000-02-05",
+    "kaynak": [
+     [
+      "4458",
+      "181"
+     ]
+    ],
+    "ozet": "Kanunun ilk metni.",
+    "t": "1. İthalatta gümrük yükümlülüğü;\na) İthalat vergilerine tabi eşyanın serbest dolaşıma girmesi,\nb) İthalat vergilerine tabi eşyanın ithalat vergilerinden kısmi muafiyet suretiyle geçici ithali halinde,\nDoğar.\n2. Gümrük yükümlülüğü, sözkonusu gümrük beyannamesinin tescil tarihinde başlar.\n3. İthalatta gümrük yükümlülüğünde yükümlü, beyan sahibidir. Dolaylı temsil durumunda, hesabına gümrük beyanında bulunulan kişi de yükümlüdür.\n1 inci fıkrada belirtilen rejimlerden biri için bulunulan beyanda kullanılan veriler, kanunen alınması gereken vergilerin tamamen veya kısmen tahsil edilememesine sebep olduğu takdirde, beyanın yapılabilmesi için bu verileri veren ve bu verilerin yanlış olduğunu bilen veya normal olarak bilmesi gereken kişiler de gümrük vergilerinden sorumludur."
+   },
+   {
+    "bas": "2009-10-07",
+    "kaynak": [
+     [
+      "5911",
+      "42"
+     ]
+    ],
+    "ozet": "Madde yeniden yazıldı; dolaylı temsilcinin sorumluluğuna sınır getirildi.",
+    "t": "1. İthalatta gümrük yükümlülüğü;\na) İthalat vergilerine tabi eşyanın serbest dolaşıma girişi,\nb) İthalat vergilerine tabi eşyanın ithalat vergilerinden kısmi muafiyet suretiyle geçici ithali,\niçin verilecek gümrük beyannamesinin tescil tarihinde başlar.\n2. İthalatta gümrük yükümlülüğünde yükümlü, beyan sahibidir. Dolaylı temsil durumunda, hesabına gümrük beyanında bulunulan kişi de yükümlüdür. Dolaylı temsilde, temsilcinin yükümlülüğü, beyanda kullanılan verilerin yanlış olduğunu bildiği veya mesleği icabı ve mutat olarak bilmesi gerektiği durumlarla sınırlıdır. 188 inci, 190 ıncı ve 194 üncü maddeler uyarınca doğan gümrük yükümlülüğü için de bu hüküm uygulanır.\n3. Birinci fıkrada belirtilen rejimlerden biri için bulunulan beyanda kullanılan veriler, kanunen alınması gereken vergilerin tamamen veya kısmen tahsil edilememesine sebep olduğu takdirde, beyanın yapılabilmesi için bu verileri veren ve bu verilerin yanlış olduğunu bilen veya bilmesi gereken kişiler de gümrük vergilerinden sorumludur."
+   }
+  ],
+  "216": [
+   {
+    "bas": "2000-02-05",
+    "kaynak": [
+     [
+      "4458",
+      "216"
+     ]
+    ],
+    "ozet": "Kanunun ilk metni: geri vermede kural olarak faiz ödenmez.",
+    "t": "Yetkili idareler tarafından, gümrük vergileri ile bunların ödenmelerine bağlı olarak tahsil edilmiş gecikme faizinin veya gecikme zammının geri verilmesinde idarece faiz ödenmez. Ancak, geri verme kararının alındığı tarihten itibaren üç ay içerisinde idarece sözkonusu kararın uygulanmaması halinde, ilgilinin talebi üzerine, üç aylık sürenin bitiminden itibaren faiz ödenir. Bu faiz, 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanunun tecil faizine ilişkin hükümlerine göre hesaplanır."
+   },
+   {
+    "bas": "2014-12-12",
+    "kaynak": [
+     [
+      "aym2014",
+      ""
+     ]
+    ],
+    "ozet": "“İdarece faiz ödenmez” diyen birinci cümle iptal edildi; kalan metin yürürlükte kaldı.",
+    "t": "Ancak, geri verme kararının alındığı tarihten itibaren üç ay içerisinde idarece sözkonusu kararın uygulanmaması halinde, ilgilinin talebi üzerine, üç aylık sürenin bitiminden itibaren faiz ödenir. Bu faiz, 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanunun tecil faizine ilişkin hükümlerine göre hesaplanır."
+   },
+   {
+    "bas": "2019-11-07",
+    "kaynak": [
+     [
+      "7190",
+      "8"
+     ]
+    ],
+    "ozet": "Madde yeniden yazıldı; geri vermede tecil faizi oranında faiz getirildi.",
+    "t": "1. Gümrük vergileri ile bunların ödenmelerine bağlı olarak tahsil edilmiş gecikme faizinin veya gecikme zammının geri verilmesinde, geri vermeye konu fazla tahsilatın yükümlüden kaynaklanması durumunda geri verme başvurusunun yapıldığı tarihten, diğer durumlarda ise tahsilat tarihinden geri verme kararının tebliğ edildiği tarihe kadar geçen süre için geri verilecek tutar üzerinden, aynı dönemde 6183 sayılı Kanuna göre belirlenen tecil faizi oranında hesaplanan faiz ödenir.\n2. Geri verme kararının tebliğ edildiği tarihten itibaren üç ay içerisinde idarece söz konusu kararın uygulanmaması hâlinde, ilgilinin talebi üzerine, tebliğ tarihinden ödemenin yapıldığı tarihe kadar geçen süre için geri verilecek tutar üzerinden, aynı dönemde 6183 sayılı Kanuna göre belirlenen tecil faizi oranında hesaplanan faiz ödenir."
+   },
+   {
+    "bas": "2023-04-10",
+    "kaynak": [
+     [
+      "7451",
+      "3"
+     ]
+    ],
+    "ozet": "Tecil faizi yerine kanuni faiz; ikinci fıkrada üç ay yerine dört ay.",
+    "t": "1. Gümrük vergileri ile bunların ödenmelerine bağlı olarak tahsil edilmiş gecikme faizinin veya gecikme zammının geri verilmesinde, geri vermeye konu fazla tahsilatın yükümlüden kaynaklanması durumunda geri verme başvurusunun yapıldığı tarihten, diğer durumlarda ise tahsilat tarihinden geri verme kararının tebliğ edildiği tarihe kadar geçen süre için geri verilecek tutar üzerinden, aynı dönemde kanuni faiz oranında hesaplanan faiz ödenir.\n2. Geri verme kararının tebliğ edildiği tarihten itibaren dört ay içerisinde idarece söz konusu kararın uygulanmaması hâlinde, ilgilinin talebi üzerine, tebliğ tarihinden ödemenin yapıldığı tarihe kadar geçen süre için geri verilecek tutar üzerinden, aynı dönemde kanuni faiz oranında hesaplanan faiz ödenir."
+   },
+   {
+    "bas": "2026-09-30",
+    "kaynak": [
+     [
+      "aym2025",
+      ""
+     ]
+    ],
+    "ozet": "Birinci fıkra iptal edildi; iptal, kararın yayımından dokuz ay sonra yürürlüğe girdi.",
+    "t": "1. (Bu fıkra Anayasa Mahkemesinin 22/7/2025 tarihli ve E.: 2023/165, K.: 2025/165 sayılı kararıyla iptal edildi.)\n2. Geri verme kararının tebliğ edildiği tarihten itibaren dört ay içerisinde idarece söz konusu kararın uygulanmaması hâlinde, ilgilinin talebi üzerine, tebliğ tarihinden ödemenin yapıldığı tarihe kadar geçen süre için geri verilecek tutar üzerinden, aynı dönemde kanuni faiz oranında hesaplanan faiz ödenir."
+   }
+  ],
+  "234": [
+   {
+    "bas": "2000-02-05",
+    "kaynak": [
+     [
+      "4458",
+      "234"
+     ]
+    ],
+    "ozet": "Kanunun ilk metni.",
+    "t": "1. Serbest dolaşıma giriş rejimine veya bir geçici muafiyet düzenlemesine tabi tutulan eşyaya ilişkin olarak, yapılan beyan ile muayene ve denetleme veya teslimden sonra kontrol sonucunda;\na) Eşyanın tarife uygulamasını etkileyen cins, tür ve niteliklerinde veya vergilendirmeye esas olan sayı, baş, ağırlık gibi ölçülerinde aykırılık görüldüğü ve beyana göre hesaplanan gümrük vergisi ile muayene sonuçlarına göre alınması gereken gümrük vergisi arasındaki fark %5’i aştığı takdirde, gümrük vergisinden ayrı olarak bu farkın üç katı para cezası alınır.\nb) Kıymeti üzerinden gümrük vergisine tabi eşyanın beyan edilen kıymeti, muayene ve denetleme sonucunda bu Kanunun 23 ila 31 inci maddelerinde yeralan hükümler çerçevesinde belirlenen kıymete göre noksan bulunduğu takdirde, bu noksanlığa ait gümrük vergisinden başka bu vergi farkının üç katı para cezası alınır.\n2. Ancak, satış birimine göre miktar itibariyle %5’i geçmeyen bir fark ile maddi hesap hatasından doğan noksan kıymet beyanlarında, bu farklara ait gümrük vergisinden başka bu verginin bir katı da para cezası alınır.\n3. Genel ve katma bütçeye dahil kamu kuruluşları ile özel idareler ve belediyeler için 1 inci ve 2 nci fıkra hükümleri uygulanmaz. Bu gibi hallerde, 241 inci maddenin 1 inci fıkra hükmüne göre işlem yapılır.\n4. Bu maddeye göre verilen ceza hiçbir şekilde 241 inci maddenin 1 inci fıkrasında belirtilen miktardan az olamaz."
+   },
+   {
+    "bas": "2009-10-07",
+    "kaynak": [
+     [
+      "5911",
+      "60"
+     ]
+    ],
+    "ozet": "Madde yeniden yazıldı; idare bulmadan bildirene cezanın %15’i, dahilde işleme gibi rejimlere cezanın yarısı.",
+    "t": "1. Serbest dolaşıma giriş rejimi veya kısmi muafiyet suretiyle geçici ithalat rejimine tabi tutulan eşyaya ilişkin olarak, yapılan beyan ile muayene ve denetleme veya teslimden sonra kontrol sonucunda;\na) 15 inci maddede belirtilen Gümrük Tarifesini oluşturan unsurlarda veya vergilendirmeye esas olan sayı, baş, ağırlık gibi ölçülerinde aykırılık görüldüğü ve beyana göre hesaplanan gümrük vergisi ile muayene sonuçlarına göre alınması gereken gümrük vergisi arasındaki fark %5’i aştığı takdirde, gümrük vergisinden ayrı olarak bu farkın üç katı para cezası alınır.\nb) Kıymeti üzerinden gümrük vergisine tabi eşyanın beyan edilen kıymeti, 23 ila 31 inci maddelerde yer alan hükümler çerçevesinde belirlenen kıymete göre noksan bulunduğu takdirde, bu noksanlığa ait gümrük vergisinden başka vergi farkının üç katı para cezası alınır.\nc) Satış birimine göre miktar itibarıyla %5’i geçmeyen bir fark ile maddi hesap hatasından doğan noksan kıymet beyanlarında, bu farklara ait gümrük vergisinden başka vergi farkının yarısı tutarında para cezası alınır.\n2. Dâhilde işleme rejimi, gümrük kontrolü altında işleme rejimi ve tam muafiyetli geçici ithalat rejimi hükümlerine tabi eşyaya ilişkin olarak yapılan beyan ile muayene ve denetleme veya teslimden sonra kontrol sonucunda; birinci fıkrada belirtilen farklılıkların tespiti durumunda aynı fıkrada öngörülen cezaların yarısı kadar para cezası alınır.\n3. Yukarıda belirtilen aykırılıkların gümrük idaresince tespit edilmesinden önce beyan sahibince bildirilmesi durumunda söz konusu cezalar yüzde onbeş nisbetinde uygulanır.\n4. Genel yönetim kapsamındaki kamu idareleri için yukarıda belirtilen cezalara ilişkin hükümler uygulanmaz. Bu gibi hallerde, 241 inci maddenin birinci fıkra hükmüne göre işlem yapılır.\n5. 194 üncü maddenin birinci fıkrası uyarınca doğan gümrük yükümlülüğü kapsamında ödenmesi gereken ithalat vergilerinin anılan maddenin dördüncü fıkrasında öngörülen tarihe kadar hiç ödenmemiş veya eksik ödenmiş olduğunun gümrük idarelerince yapılan kontrol sonucunda tespit edildiği durumda, ödenmesi gereken ithalat vergilerinin söz konusu dördüncü fıkrada belirtilen faizi ile birlikte tahsilinin yanı sıra, yükümlüsü hakkında bu vergilerin dörtte biri tutarında para cezasına hükmedilir. Bu fıkrada belirtilen hiç ödenmeyen veya eksik ödenen ithalat vergilerinin yükümlüsünce gümrük idaresinin tespitinden önce bildirilmesi durumunda bu cezaya hükmedilmez. 194 üncü maddenin dördüncü fıkrası uyarınca işlem yapmakla yetinilir.\n6. Bir ila üçüncü fıkralara göre verilen cezalar 241 inci maddenin birinci fıkrasında belirtilen miktardan az olamaz."
+   },
+   {
+    "bas": "2013-04-11",
+    "kaynak": [
+     [
+      "6455",
+      "11"
+     ]
+    ],
+    "ozet": "Birinci fıkrada “gümrük vergisi” yerine “ithalat vergileri”.",
+    "t": "1. Serbest dolaşıma giriş rejimi veya kısmi muafiyet suretiyle geçici ithalat rejimine tabi tutulan eşyaya ilişkin olarak, yapılan beyan ile muayene ve denetleme veya teslimden sonra kontrol sonucunda;\na) 15 inci maddede belirtilen Gümrük Tarifesini oluşturan unsurlarda veya vergilendirmeye esas olan sayı, baş, ağırlık gibi ölçülerinde aykırılık görüldüğü ve beyana göre hesaplanan ithalat vergileri ile muayene sonuçlarına göre alınması gereken ithalat vergileri arasındaki fark %5’i aştığı takdirde, ithalat vergilerinden ayrı olarak bu farkın üç katı para cezası alınır.\nb) Kıymeti üzerinden ithalat vergilerine tabi eşyanın beyan edilen kıymeti, 23 ila 31 inci maddelerde yer alan hükümler çerçevesinde belirlenen kıymete göre noksan bulunduğu takdirde, bu noksanlığa ait ithalat vergilerinden başka vergi farkının üç katı para cezası alınır.\nc) Satış birimine göre miktar itibarıyla %5’i geçmeyen bir fark ile maddi hesap hatasından doğan noksan kıymet beyanlarında, bu farklara ait ithalat vergilerinden başka vergi farkının yarısı tutarında para cezası alınır.\n2. Dâhilde işleme rejimi, gümrük kontrolü altında işleme rejimi ve tam muafiyetli geçici ithalat rejimi hükümlerine tabi eşyaya ilişkin olarak yapılan beyan ile muayene ve denetleme veya teslimden sonra kontrol sonucunda; birinci fıkrada belirtilen farklılıkların tespiti durumunda aynı fıkrada öngörülen cezaların yarısı kadar para cezası alınır.\n3. Yukarıda belirtilen aykırılıkların gümrük idaresince tespit edilmesinden önce beyan sahibince bildirilmesi durumunda söz konusu cezalar yüzde onbeş nisbetinde uygulanır.\n4. Genel yönetim kapsamındaki kamu idareleri için yukarıda belirtilen cezalara ilişkin hükümler uygulanmaz. Bu gibi hallerde, 241 inci maddenin birinci fıkra hükmüne göre işlem yapılır.\n5. 194 üncü maddenin birinci fıkrası uyarınca doğan gümrük yükümlülüğü kapsamında ödenmesi gereken ithalat vergilerinin anılan maddenin dördüncü fıkrasında öngörülen tarihe kadar hiç ödenmemiş veya eksik ödenmiş olduğunun gümrük idarelerince yapılan kontrol sonucunda tespit edildiği durumda, ödenmesi gereken ithalat vergilerinin söz konusu dördüncü fıkrada belirtilen faizi ile birlikte tahsilinin yanı sıra, yükümlüsü hakkında bu vergilerin dörtte biri tutarında para cezasına hükmedilir. Bu fıkrada belirtilen hiç ödenmeyen veya eksik ödenen ithalat vergilerinin yükümlüsünce gümrük idaresinin tespitinden önce bildirilmesi durumunda bu cezaya hükmedilmez. 194 üncü maddenin dördüncü fıkrası uyarınca işlem yapmakla yetinilir.\n6. Bir ila üçüncü fıkralara göre verilen cezalar 241 inci maddenin birinci fıkrasında belirtilen miktardan az olamaz."
+   },
+   {
+    "bas": "2019-11-07",
+    "kaynak": [
+     [
+      "7190",
+      "11"
+     ]
+    ],
+    "ozet": "İkinci fıkra değişti (vergi farkının yarısı); idare bulmadan bildirene %15 yerine %10.",
+    "t": "1. Serbest dolaşıma giriş rejimi veya kısmi muafiyet suretiyle geçici ithalat rejimine tabi tutulan eşyaya ilişkin olarak, yapılan beyan ile muayene ve denetleme veya teslimden sonra kontrol sonucunda;\na) 15 inci maddede belirtilen Gümrük Tarifesini oluşturan unsurlarda veya vergilendirmeye esas olan sayı, baş, ağırlık gibi ölçülerinde aykırılık görüldüğü ve beyana göre hesaplanan ithalat vergileri ile muayene sonuçlarına göre alınması gereken ithalat vergileri arasındaki fark %5’i aştığı takdirde, ithalat vergilerinden ayrı olarak bu farkın üç katı para cezası alınır.\nb) Kıymeti üzerinden ithalat vergilerine tabi eşyanın beyan edilen kıymeti, 23 ila 31 inci maddelerde yer alan hükümler çerçevesinde belirlenen kıymete göre noksan bulunduğu takdirde, bu noksanlığa ait ithalat vergilerinden başka vergi farkının üç katı para cezası alınır.\nc) Satış birimine göre miktar itibarıyla %5’i geçmeyen bir fark ile maddi hesap hatasından doğan noksan kıymet beyanlarında, bu farklara ait ithalat vergilerinden başka vergi farkının yarısı tutarında para cezası alınır.\n2. Dahilde işleme rejimi, gümrük kontrolü altında işleme rejimi ve tam muafiyet suretiyle geçici ithalat rejimi hükümlerine tabi eşyaya ilişkin olarak yapılan beyan ile muayene ve denetleme veya teslimden sonra kontrol sonucunda; birinci fıkrada belirtilen farklılıkların tespiti durumunda vergi farkının yarısı tutarında idari para cezası verilir.\n3. Yukarıda belirtilen aykırılıkların gümrük idaresince tespit edilmesinden önce beyan sahibince bildirilmesi durumunda söz konusu cezalar yüzde on nisbetinde uygulanır.\n4. Genel yönetim kapsamındaki kamu idareleri için yukarıda belirtilen cezalara ilişkin hükümler uygulanmaz. Bu gibi hallerde, 241 inci maddenin birinci fıkra hükmüne göre işlem yapılır.\n5. 194 üncü maddenin birinci fıkrası uyarınca doğan gümrük yükümlülüğü kapsamında ödenmesi gereken ithalat vergilerinin anılan maddenin dördüncü fıkrasında öngörülen tarihe kadar hiç ödenmemiş veya eksik ödenmiş olduğunun gümrük idarelerince yapılan kontrol sonucunda tespit edildiği durumda, ödenmesi gereken ithalat vergilerinin söz konusu dördüncü fıkrada belirtilen faizi ile birlikte tahsilinin yanı sıra, yükümlüsü hakkında bu vergilerin dörtte biri tutarında para cezasına hükmedilir. Bu fıkrada belirtilen hiç ödenmeyen veya eksik ödenen ithalat vergilerinin yükümlüsünce gümrük idaresinin tespitinden önce bildirilmesi durumunda bu cezaya hükmedilmez. 194 üncü maddenin dördüncü fıkrası uyarınca işlem yapmakla yetinilir.\n6. Bir ila üçüncü fıkralara göre verilen cezalar 241 inci maddenin birinci fıkrasında belirtilen miktardan az olamaz."
+   }
+  ],
+  "244": [
+   {
+    "bas": "2000-02-05",
+    "kaynak": [
+     [
+      "4458",
+      "244"
+     ]
+    ],
+    "ozet": "Kanunun ilk metni: süresinde ödenen cezada üçte bir indirim.",
+    "t": "Bu Kanuna göre verilen para cezalarına karşı idari yargı mercilerine itiraz yoluna gidilmeden ve ceza kararlarının tebliğ tarihinden itibaren onbeş gün içerisinde sözkonusu cezanın ilgili kişi tarafından ödendiği veya ödeneceği yazılı olarak gümrük idaresine bildirildiği ve bu miktarın ceza kararlarının tebliği tarihinden itibaren iki ay içinde ödendiği hallerde, ilgili kişilerin itirazı düşer. Bu durumda, kesilen para cezası üçte bir noksanı ile tahsil edilir."
+   },
+   {
+    "bas": "2009-10-07",
+    "kaynak": [
+     [
+      "5911",
+      "68"
+     ]
+    ],
+    "ozet": "Madde yürürlükten kaldırıldı.",
+    "t": null
+   },
+   {
+    "bas": "2011-08-31",
+    "kaynak": [
+     [
+      "6111",
+      "137"
+     ],
+     [
+      "649",
+      "59"
+     ]
+    ],
+    "ozet": "Madde uzlaşma hükmü olarak yeniden düzenlendi; yedinci fıkra aynı gün yürürlüğe girdi.",
+    "t": "1. Beyan ile gümrük idaresince yapılan tespit sonucunda belirlenen farklılıklara ilişkin tebliğ edilen gümrük vergileri alacakları ile bu Kanunda ve ilgili diğer kanunlarda öngörülen cezalar hakkında; yükümlü veya ceza muhatabı tarafından, söz konusu eksiklik veya aykırılıkların kanun hükümlerine yeterince nüfuz edememekten veya kanun hükümlerini yanlış yorumlamaktan kaynaklandığının veya yargı kararları ile idarenin ihtilaf konusu olayda görüş farklılığının olduğunun ileri sürülmesi durumunda, idare bu maddede yer alan hükümler çerçevesinde yükümlüler veya cezanın muhatabı ile uzlaşabilir. Uzlaşma talebi, tebliğ tarihinden itibaren onbeş gün içinde, henüz itiraz başvurusu yapılmamış gümrük vergileri ve cezalar için yapılır. Uzlaşma talebinde bulunulması halinde, itiraz veya dava açma süresi durur, uzlaşmanın vaki olmaması veya temin edilememesi halinde süre kaldığı yerden işlemeye başlar, ancak sürenin bitimine üç günden az kalmış olması halinde süre üç gün uzar. Uzlaşmanın vaki olmaması veya temin edilememesi halinde yeniden uzlaşma talebinde bulunulamaz.\n2. Gümrük vergileri alacakları ile cezaların, 5607 sayılı Kanunun 3 üncü maddesinde yer alan kaçakçılık suçlarına ve kabahatlerine ilişkin olması halinde bu madde hükmü uygulanmaz.\n3. Bu madde kapsamında yapılan uzlaşma talepleri, gümrük uzlaşma komisyonları tarafından değerlendirilir. Gümrük uzlaşma komisyonlarının kurulması, çalışması ile bu madde kapsamında yapılacak başvurulara ilişkin usul ve esaslar yönetmelikle düzenlenir.\n4. Gümrük uzlaşma komisyonlarının tutacakları uzlaşma tutanakları kesin olup gereği idarece derhal yerine getirilir. Yükümlü veya ceza muhatabı; üzerinde uzlaşılan ve tutanakla tespit olunan hususlar hakkında dava açamaz ve hiçbir mercie şikâyette bulunamaz.\n5. Uzlaşma konusu yapılan gümrük vergileri ve cezalar, uzlaşma gerçekleştiği takdirde, uzlaşma tutanağının tebliğinden itibaren bir ay içinde ödenir. Uzlaşılan vergilerin alınması gerektiği tarihten itibaren uzlaşma tutanağının imzalandığı tarihe kadar geçen süre için 6183 sayılı Kanun hükümlerine göre belirlenen gecikme zammı oranında gecikme faizi uygulanır. Uzlaşmanın vaki olmaması veya temin edilememesi halinde, genel hükümlere göre işlem yapılır.\n6. Bu madde uyarınca üzerinde uzlaşılan cezalar hakkında 30/3/2005 tarihli ve 5326 sayılı Kabahatler Kanununun 17 nci maddesi uyarınca ayrıca peşin ödeme indiriminden yararlanılamaz.\n7. Uzlaşma komisyonlarının başkan ve üyelerine, bu komisyonlardaki çalışmaları dolayısıyla verilecek ücret Gümrük ve Ticaret Bakanlığının teklifi üzerine Bakanlar Kurulu kararıyla belirlenir."
+   },
+   {
+    "bas": "2013-04-11",
+    "kaynak": [
+     [
+      "6455",
+      "18"
+     ]
+    ],
+    "ozet": "İkinci fıkra değişti: yalnız kaçakçılık suçlarıyla ilişkili fiiller kapsam dışında.",
+    "t": "1. Beyan ile gümrük idaresince yapılan tespit sonucunda belirlenen farklılıklara ilişkin tebliğ edilen gümrük vergileri alacakları ile bu Kanunda ve ilgili diğer kanunlarda öngörülen cezalar hakkında; yükümlü veya ceza muhatabı tarafından, söz konusu eksiklik veya aykırılıkların kanun hükümlerine yeterince nüfuz edememekten veya kanun hükümlerini yanlış yorumlamaktan kaynaklandığının veya yargı kararları ile idarenin ihtilaf konusu olayda görüş farklılığının olduğunun ileri sürülmesi durumunda, idare bu maddede yer alan hükümler çerçevesinde yükümlüler veya cezanın muhatabı ile uzlaşabilir. Uzlaşma talebi, tebliğ tarihinden itibaren onbeş gün içinde, henüz itiraz başvurusu yapılmamış gümrük vergileri ve cezalar için yapılır. Uzlaşma talebinde bulunulması halinde, itiraz veya dava açma süresi durur, uzlaşmanın vaki olmaması veya temin edilememesi halinde süre kaldığı yerden işlemeye başlar, ancak sürenin bitimine üç günden az kalmış olması halinde süre üç gün uzar. Uzlaşmanın vaki olmaması veya temin edilememesi halinde yeniden uzlaşma talebinde bulunulamaz.\n2. Gümrük vergileri ve cezalarına ilişkin fiilin, 5607 sayılı Kanunun 3 üncü maddesinde yer alan kaçakçılık suçları ile ilişkili olması halinde bu madde hükmü uygulanmaz.\n3. Bu madde kapsamında yapılan uzlaşma talepleri, gümrük uzlaşma komisyonları tarafından değerlendirilir. Gümrük uzlaşma komisyonlarının kurulması, çalışması ile bu madde kapsamında yapılacak başvurulara ilişkin usul ve esaslar yönetmelikle düzenlenir.\n4. Gümrük uzlaşma komisyonlarının tutacakları uzlaşma tutanakları kesin olup gereği idarece derhal yerine getirilir. Yükümlü veya ceza muhatabı; üzerinde uzlaşılan ve tutanakla tespit olunan hususlar hakkında dava açamaz ve hiçbir mercie şikâyette bulunamaz.\n5. Uzlaşma konusu yapılan gümrük vergileri ve cezalar, uzlaşma gerçekleştiği takdirde, uzlaşma tutanağının tebliğinden itibaren bir ay içinde ödenir. Uzlaşılan vergilerin alınması gerektiği tarihten itibaren uzlaşma tutanağının imzalandığı tarihe kadar geçen süre için 6183 sayılı Kanun hükümlerine göre belirlenen gecikme zammı oranında gecikme faizi uygulanır. Uzlaşmanın vaki olmaması veya temin edilememesi halinde, genel hükümlere göre işlem yapılır.\n6. Bu madde uyarınca üzerinde uzlaşılan cezalar hakkında 30/3/2005 tarihli ve 5326 sayılı Kabahatler Kanununun 17 nci maddesi uyarınca ayrıca peşin ödeme indiriminden yararlanılamaz.\n7. Uzlaşma komisyonlarının başkan ve üyelerine, bu komisyonlardaki çalışmaları dolayısıyla verilecek ücret Gümrük ve Ticaret Bakanlığının teklifi üzerine Bakanlar Kurulu kararıyla belirlenir."
+   },
+   {
+    "bas": "2018-07-09",
+    "kaynak": [
+     [
+      "700",
+      "126"
+     ]
+    ],
+    "ozet": "Yedinci fıkrada yetki Cumhurbaşkanına geçti.",
+    "t": "1. Beyan ile gümrük idaresince yapılan tespit sonucunda belirlenen farklılıklara ilişkin tebliğ edilen gümrük vergileri alacakları ile bu Kanunda ve ilgili diğer kanunlarda öngörülen cezalar hakkında; yükümlü veya ceza muhatabı tarafından, söz konusu eksiklik veya aykırılıkların kanun hükümlerine yeterince nüfuz edememekten veya kanun hükümlerini yanlış yorumlamaktan kaynaklandığının veya yargı kararları ile idarenin ihtilaf konusu olayda görüş farklılığının olduğunun ileri sürülmesi durumunda, idare bu maddede yer alan hükümler çerçevesinde yükümlüler veya cezanın muhatabı ile uzlaşabilir. Uzlaşma talebi, tebliğ tarihinden itibaren onbeş gün içinde, henüz itiraz başvurusu yapılmamış gümrük vergileri ve cezalar için yapılır. Uzlaşma talebinde bulunulması halinde, itiraz veya dava açma süresi durur, uzlaşmanın vaki olmaması veya temin edilememesi halinde süre kaldığı yerden işlemeye başlar, ancak sürenin bitimine üç günden az kalmış olması halinde süre üç gün uzar. Uzlaşmanın vaki olmaması veya temin edilememesi halinde yeniden uzlaşma talebinde bulunulamaz.\n2. Gümrük vergileri ve cezalarına ilişkin fiilin, 5607 sayılı Kanunun 3 üncü maddesinde yer alan kaçakçılık suçları ile ilişkili olması halinde bu madde hükmü uygulanmaz.\n3. Bu madde kapsamında yapılan uzlaşma talepleri, gümrük uzlaşma komisyonları tarafından değerlendirilir. Gümrük uzlaşma komisyonlarının kurulması, çalışması ile bu madde kapsamında yapılacak başvurulara ilişkin usul ve esaslar yönetmelikle düzenlenir.\n4. Gümrük uzlaşma komisyonlarının tutacakları uzlaşma tutanakları kesin olup gereği idarece derhal yerine getirilir. Yükümlü veya ceza muhatabı; üzerinde uzlaşılan ve tutanakla tespit olunan hususlar hakkında dava açamaz ve hiçbir mercie şikâyette bulunamaz.\n5. Uzlaşma konusu yapılan gümrük vergileri ve cezalar, uzlaşma gerçekleştiği takdirde, uzlaşma tutanağının tebliğinden itibaren bir ay içinde ödenir. Uzlaşılan vergilerin alınması gerektiği tarihten itibaren uzlaşma tutanağının imzalandığı tarihe kadar geçen süre için 6183 sayılı Kanun hükümlerine göre belirlenen gecikme zammı oranında gecikme faizi uygulanır. Uzlaşmanın vaki olmaması veya temin edilememesi halinde, genel hükümlere göre işlem yapılır.\n6. Bu madde uyarınca üzerinde uzlaşılan cezalar hakkında 30/3/2005 tarihli ve 5326 sayılı Kabahatler Kanununun 17 nci maddesi uyarınca ayrıca peşin ödeme indiriminden yararlanılamaz.\n7. Uzlaşma komisyonlarının başkan ve üyelerine, bu komisyonlardaki çalışmaları dolayısıyla verilecek ücret Cumhurbaşkanı kararıyla belirlenir."
+   },
+   {
+    "bas": "2019-11-07",
+    "kaynak": [
+     [
+      "7190",
+      "16"
+     ]
+    ],
+    "ozet": "İlk beş fıkra değişti; itiraz edilmiş ama sonuçlanmamış alacaklar da kapsama alındı.",
+    "t": "1. Gümrük idarelerince düzenlenen ek tahakkuk ve ceza kararı muhteviyatı alacaklar için yükümlü veya ceza muhatabı tarafından uzlaşma başvurusu yapılabilir. Uzlaşmanın kapsamına;\na) Beyan ile gümrük idaresi tarafından yapılan tespit sonucunda belirlenen farklılıklara ilişkin tebliğ edilen gümrük vergileri alacakları,\nb) Gümrük idaresi tarafından tespit edilmesinden önce beyan sahibi tarafından bildirilen farklılıklara ilişkin tebliğ edilen gümrük vergileri alacakları,\nc) Bu Kanun ve ilgili diğer kanunlar uyarınca gümrük idaresi tarafından düzenlenen idari para cezaları,\ngirer. Uzlaşma talebi, henüz itiraz başvurusu yapılmamış veya itiraz edilmiş olmakla birlikte itirazı henüz sonuçlandırılmamış gümrük vergileri ve idari para cezaları için, tebliğ tarihinden itibaren onbeş gün içinde yapılır. Uzlaşma talebinde bulunulması hâlinde, itiraz veya dava açma süresi durur, uzlaşmanın vaki olmaması veya temin edilememesi hâlinde süre kaldığı yerden işlemeye başlar, ancak sürenin bitimine beş günden az kalmış olması hâlinde süre beş güne tamamlanır. Uzlaşmanın vaki olmaması veya temin edilememesi hâlinde yeniden uzlaşma talebinde bulunulamaz.\n2. Gümrük vergileri ve cezalarına ilişkin fiilin, 5607 sayılı Kanunda yer alan kaçakçılık suçları ile ilişkili olması hâlinde bu madde hükmü uygulanmaz.\n3. Bu madde kapsamında yapılan uzlaşma talepleri, gümrük uzlaşma komisyonları tarafından değerlendirilir. Gümrük uzlaşma komisyonlarının kurulması, çalışması ile bu madde kapsamında yapılacak işlemlere ilişkin usul ve esaslar yönetmelikle düzenlenir.\n4. Gümrük uzlaşma komisyonlarının çalışmaları gizlidir. Uzlaşma tutanakları kesin olup gereği idarece derhal yerine getirilir. Vergi yükümlüsü veya ceza muhatabı, üzerinde uzlaşılan ve tutanakla tespit olunan hususlar hakkında dava açamaz ve hiçbir mercie şikâyette bulunamaz.\n5. Uzlaşılan gümrük vergileri ve cezalar, uzlaşma tutanağının tebliğinden itibaren bir ay içinde ödenir. Uzlaşılan vergilere ilişkin gümrük yükümlülüğünün başladığı tarihten uzlaşma tutanağının imzalandığı tarihe kadar geçen süre için 6183 sayılı Kanun hükümlerine göre belirlenen gecikme zammı oranında gecikme faizi uygulanır. Uzlaşmanın vaki olmaması veya temin edilememesi hâlinde, genel hükümlere göre işlem yapılır.\n6. Bu madde uyarınca üzerinde uzlaşılan cezalar hakkında 30/3/2005 tarihli ve 5326 sayılı Kabahatler Kanununun 17 nci maddesi uyarınca ayrıca peşin ödeme indiriminden yararlanılamaz.\n7. Uzlaşma komisyonlarının başkan ve üyelerine, bu komisyonlardaki çalışmaları dolayısıyla verilecek ücret Cumhurbaşkanı kararıyla belirlenir."
+   }
+  ]
+ }
+}
