@@ -1,12 +1,15 @@
 # Değişiklik geçmişi
 
-## 27.12.2026: Döviz kuru hesaplara kendiliğinden geliyor
+## 26.12.2026: Ülke karşılaştırmasında damping ve vergi tutarı
 
-- Vergi Masası, Gümrük Kıymeti ve TEV hesabında kur, işlem tarihine göre TCMB döviz satış kurundan öneri olarak dolar. Yolcu Muayenesi yalnız bugünün kurunu getirir; başka gün için elle yazılır. Altında bültenin tarihi ve numarası yazar. Elle yazılan kur ezilmez; TCMB kuru yanında düğmeyle sunulur.
-- İşlem gününden önceki son bülten alınır: TCMB kuru 15.30’da belirler, ertesi günkü Resmî Gazete yayımlar (GK m.30, GY m.57). Pazartesi için cuma bülteni gelir.
-- Gümrük Kıymeti’ne para birimi ve tescil tarihi alanları eklendi.
-- Kayıt 1.1.2024’ten başlar. Günün bülteni eksikse ya da bağlantı yoksa eski kur verilmez, alan boş kalır.
-- Kurları günlük bir GitHub görevi ayrı `kur-verisi` dalına yazar; `main` değişmez.
+- Araştırma kartındaki “Bütün menşeler” tablosunda damping, telafi edici vergi ve ülkeye özgü korunma önlemi ülkenin satırında görünüyor.
+- CIF kıymet yazılınca her ülke için GV, İGV, EMY, ÖTV ve KDV toplamı çıkıyor. Damping CIF yüzdesiyse tutara ve KDV matrahına giriyor, “uygulanırsa” ve “uygulanmazsa” diye iki tutar yazıyor; oran değişiyorsa en az ve en çok, biliniyorsa şartıyla yazılıyor.
+- Kilo, ton ya da adet başına olan, kısmen askıdaki veya geçici önlem tutara eklenmiyor, satırda yazıyor. Oranı belli olmayan vergi sıfır sayılmıyor: “Eksik” yazıyor ya da oranı soruluyor.
+- Bir ülke birden çok menşe rejimine giriyorsa (ör. TPS-OIC ve Malezya anlaşması) biri seçilmiyor; her rejimin tutarı adıyla yazıyor.
+- Damping satırında oran aralığı için artık yalnız “firmaya göre” denmiyor; ayrım ürünün özelliğine göre de olabilir (ör. 54.07’de gramaj).
+- Önlem listesi yüklenemezse ya da o tarih için işlenmemişse tutar “ara toplam, önlem doğrulanmadı” diye işaretleniyor.
+- Tarım payı olan kodlarda pay sütunu duruyor; payı olan ülkenin tutarı “Eksik” yazıyor ve Vergi Masası’na bağlantı veriyor.
+- Tablo artık EMY dahil en düşük toplamdan başlıyor.
 
 ## 26.12.2026: Mevzuat yapılan işe göre başlıklarla açılıyor
 
@@ -19,6 +22,14 @@
 - Akademi'de ders ve konu özetleri, Mevzuat'ta belge ve maddeler “Dinle” düğmesiyle sesli okunuyor. Okunan paragraf işaretleniyor; alttaki çubukta duraklatma, önceki ve sonraki paragraf ve hız (0,5x–2x) var. Hız değişince okuma kaldığı yerden sürüyor, seçim bu cihazda saklanıyor.
 - Ses cihazın kendi Türkçe sesidir; sitede ses dosyası yok. Türkçe ses yoksa metin yabancı sesle okunmuyor, ne yapılacağı yazıyor.
 - “m.235”, tarih, yüzde, GTİP ve KDV gibi yazılışlar kulağa göre okunuyor; ekrandaki metin değişmiyor.
+
+## 27.12.2026: Döviz kuru hesaplara kendiliğinden geliyor
+
+- Vergi Masası, Gümrük Kıymeti ve TEV hesabında kur, işlem tarihine göre TCMB döviz satış kurundan öneri olarak dolar. Yolcu Muayenesi yalnız bugünün kurunu getirir; başka gün için elle yazılır. Altında bültenin tarihi ve numarası yazar. Elle yazılan kur ezilmez; TCMB kuru yanında düğmeyle sunulur.
+- İşlem gününden önceki son bülten alınır: TCMB kuru 15.30’da belirler, ertesi günkü Resmî Gazete yayımlar (GK m.30, GY m.57). Pazartesi için cuma bülteni gelir.
+- Gümrük Kıymeti’ne para birimi ve tescil tarihi alanları eklendi.
+- Kayıt 1.1.2024’ten başlar. Günün bülteni eksikse ya da bağlantı yoksa eski kur verilmez, alan boş kalır.
+- Kurları günlük bir GitHub görevi ayrı `kur-verisi` dalına yazar; `main` değişmez.
 
 ## 26.12.2026: Gıdalarda gümrük vergisi ve tarım payı
 
