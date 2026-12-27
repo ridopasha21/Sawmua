@@ -29,6 +29,14 @@
 - Tarım payı olan kodlarda pay sütunu duruyor; payı olan ülkenin tutarı “Eksik” yazıyor ve Vergi Masası’na bağlantı veriyor.
 - Tablo artık EMY dahil en düşük toplamdan başlıyor.
 
+## 27.12.2026: Gümrük Kanunu maddelerinin eski hâlleri
+
+- Mevzuat'ta Gümrük Kanunu'nun değişen bütün maddelerinin (170 madde, 246 değişiklik) eski hâli eklendi. Maddenin başlığındaki “* Değişik” izi, kanun metninin en altındaki kaydına götürür. İşlem tarihi yazılınca maddenin o gün yürürlükte olan metni, dönemi, neyin değiştiği ve Resmî Gazete bağlantısı görünür. Adres paylaşılınca tarih de gider.
+- Kanuna sonradan eklenen madde (ör. 5/A) eklendiği günden önce “yürürlükte değildi” görünür. Listede olmayan maddelerin metni 05.02.2000'den beri değişmedi.
+- Metinler 4.11.1999 tarihli ilk metinden başlanıp 29 değiştiren kanun, KHK ve Anayasa Mahkemesi kararı sırayla işlenerek kuruldu. Son hâlleri kitaplıktaki güncel metinle karşılaştırıldı.
+- Madde sonradan değişir ve buraya işlenmezse “Doğrulanmadı” uyarısı çıkar. Oranlar bu işin dışında.
+- Düzeltme: dipnotla biten son cümle sonraki maddenin başlığı sanılıyordu. Gümrük Kanunu m.168 ve 178 ile üç başka kanunda cümle kendi maddesine döndü.
+
 ## 26.12.2026: Mevzuat yapılan işe göre başlıklarla açılıyor
 
 - Mevzuat sayfası on başlıkla açılıyor: ithalat, ihracat, transit ve antrepo, eşyanın kodu, kıymeti ve menşei, vergi, ek önlemler, izinler, yolcu ve taşıt, ceza ve itiraz, müşavir ve gümrük idaresi. Dokununca alt başlıklar geliyor, yürürlükteki belgeler üstte duruyor. Arama ve süzgeçler duruyor; süzgeçler artık bilgisayarda da kapalı başlıyor.

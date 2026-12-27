@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { bolumler } from '../modules/mevzuat-kutuphane.js';
 import { GECMISI_OLAN, guncelMi, gunGecerli, metinBul, tarihSonucu } from '../modules/mevzuat-gecmis.js';
 
 const kok = new URL('../data/mevzuat-gecmis/', import.meta.url);
@@ -41,7 +42,31 @@ test('kaldırılmış dönemde metin yok; ilk kayıttan önce ve bozuk tarihte s
 test('kitaplıktaki metin sonradan değişirse geçmişin eksik kaldığı anlaşılır', () => {
   const L = [{ t: 'eski' }, { t: '1. Süre on gündür.' }];
   assert.equal(guncelMi(L, '(Değişik: 1/1/2020-1/1 md.)\n1. Süre on gündür.[12]'), true);
+  assert.equal(guncelMi(L, '1.Süre on gündür.12\n(…)\na)'), true);
+  assert.equal(guncelMi([{ t: 'eski' }, { t: null }], '(Mülga: 18/6/2009-5911/68 md.)'), true);
   assert.equal(guncelMi(L, '1. Süre onbeş gündür.'), false);
+});
+
+test('sonradan eklenen madde eklenmeden önce yok görünür; değişikliğin kendisi ve numarası doğru güne bağlanır', () => {
+  assert.equal(metinBul(GK['5/A'], '2009-10-06').t, null);
+  assert.match(metinBul(GK['5/A'], '2009-10-07').t, /[Yy]etkilendirilmiş yükümlü/);
+  assert.match(metinBul(GK['237'], '2019-02-27').t, /% 4’ü/); assert.match(metinBul(GK['237'], '2019-02-28').t, /%6[’']yı/);
+  assert.match(metinBul(GK['198'], '2009-10-06').t, /on gün/); assert.match(metinBul(GK['198'], '2009-10-07').t, /onbeş gün/);
+  assert.match(metinBul(GK['55'], '2018-07-08').t, /Bakanlar Kurulu/); assert.doesNotMatch(metinBul(GK['55'], '2018-07-09').t, /Bakanlar Kurulu/);
+  assert.match(metinBul(GK['235'], '2016-05-01').t, /gümrüklenmiş değerinin/);
+});
+
+test('metni değiştirmeyen iptal kararı ayrı olaydır: günü, kaynağı ve maddesi kayıtlı', () => {
+  const v = oku('1.5.4458');
+  assert.deepEqual(Object.entries(v.olaylar).map(([m, L]) => [m, L.map(o => o.gun)]), [['221', ['2014-07-10']], ['222', ['2013-10-10']]]);
+  for (const [m, L] of Object.entries(v.olaylar)) for (const o of L) { assert.ok(GK[m] && gunGecerli(o.gun) && o.ozet); for (const [k] of o.kaynak) assert.ok(v.kaynaklar[k]?.rg <= o.gun, m); }
+});
+
+test('bölüm başlığı ve dipnot son dönemi “Doğrulanmadı” yapmaz; mülga madde “yürürlükte değildi” kalır', () => {
+  // Sayfa, maddenin sonunda kalan kısım ve bölüm başlığını `bolumler` ile ayırıp karşılaştırır.
+  const m = JSON.parse(readFileSync(new URL('../data/mevzuat/metin/1.5.4458.json', import.meta.url))), B = bolumler(m);
+  const kod = (n, gun) => tarihSonucu(GK[n], gun, { bugun: '2026-12-27', guncel: guncelMi(GK[n], B.metin[m.findIndex(x => x.n === n)]) }).kod;
+  assert.deepEqual([kod('238', '2025-01-15'), kod('241', '2026-06-03'), kod('222', '2020-01-01'), kod('245', '2010-01-01')], ['bugunku', 'bugunku', 'yok', 'yok']);
 });
 
 test('gelecek tarih bugünkü metne bağlanmaz; doğrulanmamış son döneme kesin yürürlük yazılmaz', () => {

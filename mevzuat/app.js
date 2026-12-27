@@ -345,7 +345,9 @@ async function belgeAc(id, madde, gun) {
 /** Maddenin eski hâli: işlem tarihi yazılınca o gün yürürlükte olan metin, dönemi ve Resmî Gazete kaynağıyla. */
 function eskiHali(b, x, G, gun, maddeye) {
   const L = G.maddeler[x.n], d = el('details', '', 'mvz-bag mvz-eski'), id = 'eski-' + x.n, guncel = guncelMi(L, x.t);
-  d.id = 'eski-m-' + x.n; d.append(el('summary', `* Madde ${x.n} · ${L.length - 1} kez değişti`));
+  // İlk kaydı boş olan madde Kanuna sonradan eklenmiştir.
+  const ek = L[0].t === null, kez = L.length - 1 - ek;
+  d.id = 'eski-m-' + x.n; d.append(el('summary', [/^\d/.test(x.n) ? '* Madde ' + x.n : '* ' + x.n.replace(' ', ' Madde '), ek && `${tr(L[1].bas)} günü eklendi`, kez && `${kez} kez değişti`].filter(Boolean).join(' · ')));
   const kur = () => {
     const satir = el('div', '', 'mvz-eski-tarih'), et = el('label', 'İşlem tarihi'), g = Object.assign(el('input'), { type: 'date', id, min: L[0].bas, max: today });
     et.htmlFor = id; satir.append(et, g);
@@ -361,9 +363,13 @@ function eskiHali(b, x, G, gun, maddeye) {
       if (s.kod === 'dogrulanmadi') { sonuc.append(el('p', `Doğrulanmadı: Madde ${tr(s.bas)} gününden sonra yeniden değişti, bu değişiklik buraya henüz işlenmedi. Bu tarihte hangi metnin yürürlükte olduğu için resmî metne bak.`, 'warning')); return; }
       sonuc.append(el('p', s.kod === 'yok' ? 'Bu dönemde madde yürürlükte değildi.' : s.kod === 'bugunku' ? 'Bu tarihte bugünkü metin yürürlükteydi.' : `${tr(s.bas)} ile ${tr(s.bit)} arasında yürürlükte olan metin:`, 'mvz-eski-donem'));
       if (s.kod === 'eski') { const k = el('blockquote'); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
-      const k = el('p', s.ozet + ' Kaynak: ', 'muted');
-      s.kaynak.forEach(([ad, md], i) => { const r = G.kaynaklar[ad]; k.append(i ? ', ' : '', link(r.ad + (md && ad !== '4458' ? ' m.' + md : ''), r.url), ` (RG ${tr(r.rg)}/${r.sayi})`); });
-      sonuc.append(k);
+      const kayit = (yazi, kaynak) => {
+        const k = el('p', yazi + ' Kaynak: ', 'muted');
+        kaynak.forEach(([ad, md], i) => { const r = G.kaynaklar[ad]; k.append(i ? ', ' : '', link(r.ad + (md && ad !== '4458' ? ' m.' + md : ''), r.url), ` (RG ${tr(r.rg)}/${r.sayi})`); });
+        sonuc.append(k);
+      };
+      kayit(s.ozet, s.kaynak);
+      for (const o of G.olaylar?.[x.n] ?? []) if (o.gun <= g.value) kayit(`${tr(o.gun)}: ${o.ozet}`, o.kaynak);
     };
     g.oninput = () => goster(true);
     const don = el('button', 'Bugünkü metne git'); don.type = 'button'; don.onclick = maddeye;
@@ -424,14 +430,14 @@ function metinCiz(host, b, m, madde, G, gun) {
     }
     k.append(g); host.append(k);
     if (x.n && G?.maddeler[x.n]) {
-      const d = eskiHali(b, asil, G, x.n === madde ? gun : null, () => maddeyeKay(k)), git = el('button', '* Değişik', 'mvz-eski-git'); git.type = 'button'; git.setAttribute('aria-label', `Madde ${x.n} değişik, eski hâline git`);
+      const d = eskiHali(b, x, G, x.n === madde ? gun : null, () => maddeyeKay(k)), git = el('button', '* Değişik', 'mvz-eski-git'); git.type = 'button'; git.setAttribute('aria-label', `Madde ${x.n} değişik, eski hâline git`);
       git.onclick = () => { d.open = true; maddeyeKay(d); };
       k.querySelector('h3 a').after(' ', git); eskiler.push(d);
     }
   }
   if (eskiler.length) {   // Kanunun en altında: maddelerin önceki metinleri
     const s = el('section', '', 'mvz-eskiler'); s.setAttribute('aria-label', 'Maddelerin eski hâli');
-    s.append(el('h2', 'Maddelerin eski hâli'), el('p', 'Yukarıda * ile işaretli maddeler. Ötekilerin eski metni henüz eklenmedi.', 'muted'), ...eskiler); host.append(s);
+    s.append(el('h2', 'Maddelerin eski hâli'), el('p', `Yukarıda * ile işaretli ${eskiler.length} madde. Ötekilerin metni ${tr(Object.values(G.maddeler)[0][0].bas)} ile ${tr(G.kontrol)} arasında değişmedi.`, 'muted'), ...eskiler); host.append(s);
   }
   // Uzun belgede yazı, görünür olmaya yaklaşınca basılır.
   const doldur = e => { if (!e.dolu) { e.dolu = true; e.yaz([]); } };

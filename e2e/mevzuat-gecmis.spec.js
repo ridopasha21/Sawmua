@@ -26,9 +26,19 @@ test('Maddenin eski hâli: işlem tarihine göre metin, kaynağı ve paylaşıla
   await expect(uzlasma).toContainText('Bu dönemde madde yürürlükte değildi.');
   await uzlasma.getByLabel('İşlem tarihi').fill('1998-01-01');
   await expect(uzlasma).toContainText('Daha eski tarihin metni burada yok.');
-  await expect(page.locator('#eski-m-235')).toHaveCount(0);
-  await expect(page.locator('.mvz-eski-git')).toHaveCount(4);
+  await expect(page.locator('#eski-m-2')).toHaveCount(0);   // hiç değişmeyen madde
+  await expect(page.locator('.mvz-eski-git')).toHaveCount(170);
+  await expect(page.locator('[id="eski-m-5/A"] summary')).toHaveText('* Madde 5/A · 07.10.2009 günü eklendi');
   expect(hatalar).toEqual([]);
+});
+
+test('Eski hâli: sonunda bölüm başlığı ya da dipnot olan maddede son dönem doğrulanır; iptal kararı günüyle görünür', async ({ page }) => {
+  for (const [m, t, yazi] of [['238', '2025-01-15', 'bugünkü metin yürürlükteydi'], ['241', '2026-06-03', 'bugünkü metin yürürlükteydi'], ['245', '2010-01-01', 'Bu dönemde madde yürürlükte değildi.'], ['222', '2014-01-01', '10.10.2013: 666 sayılı KHK’nin bu maddeyi kaldıran hükmü iptal edildi.']]) {
+    await page.goto(`/mevzuat/?${m}#belge=1.5.4458&m=${m}&t=${t}`);
+    const kutu = page.locator(`#eski-m-${m} .mvz-eski-metin`);
+    await expect(kutu).toContainText(yazi);
+    await expect(kutu).not.toContainText('Doğrulanmadı');
+  }
 });
 
 test('Eski hâli: adresteki gelecek tarih reddedilir; işlenmemiş değişiklikte son dönem “Doğrulanmadı” kalır', async ({ page }) => {
