@@ -12,6 +12,7 @@ export const HEDEFLER = Object.freeze([
   ['hesap/#tutun', 'Sigara ve tütün vergisi hesabı', 'Vergi Masası › Sigara ve tütün', 'sigara vergisi, tütün vergisi, puro vergisi, sigara ötv, makaron vergisi, sigara hesaplama'],
   ['hesap/#altin', 'Altın ve ziynet vergisi hesabı', 'Vergi Masası › Altın ve ziynet', 'altın vergisi, ziynet vergisi, külçe altın vergisi, takı vergisi, gram altın hesabı, mücevher vergisi'],
   ['hesap/#gk235', 'GK 235/3 hesabı', 'Vergi Masası › GK 235/3', '235/3 hesabı, 235/3 vergi, iki kat vergi hesabı'],
+  ['hesap/#gecikme', 'Gecikme faizi ve zammı hesapla', 'Vergi Masası › Gecikme', 'gecikme faizi, gecikme zammı, gecikme zammı hesaplama, gecikme faizi hesaplama, ek tahakkuk faizi, vadesinde ödenmeyen vergi, geç ödenen vergi, 193/3'],
   ['vergi/', 'Excel’den toplu vergi hesabı', 'Vergi hesabı', 'excel, toplu vergi hesabı, excelden vergi, liste halinde vergi, çok kalemli hesap'],
   ['alkol-tutun/', 'Çay ve yolcu miktar sınırı', 'Özel vergi hesabı', 'çay sınırı, çay vergisi, kaç kilo çay, miktar sınırı'],
   ['kiymet/#hesapla', 'Faturadan CIF kıymeti hesapla', 'Gümrük kıymeti', 'kıymet hesapla, kıymet, cif, cif hesaplama, fob, exw, ddp, teslim şekli, gümrük kıymeti hesabı, navlun ekleme'],
