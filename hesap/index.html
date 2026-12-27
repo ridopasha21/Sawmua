@@ -29,6 +29,7 @@
 <label>Birim<select name="birim"><option>adet</option><option>çift</option><option>gram</option><option>kg</option><option>litre</option><option>şişe</option><option>paket</option><option>karton</option><option>set</option></select></label>
 </div>
 <p id="kiymet-not" class="muted kiymet-not" aria-live="polite"></p>
+<p id="kur-not" class="muted kiymet-not" aria-live="polite" hidden></p>
 <div id="fob-alan" class="alanlar" hidden><label>Navlun (TL)<input name="navlun" inputmode="decimal" maxlength="20"></label><label>Sigorta (TL)<input name="sigorta" inputmode="decimal" maxlength="20"></label><label class="tik"><input type="checkbox" name="masrafYok"> Navlun ve sigorta yok (CIF = FOB)</label></div>
 <fieldset id="ozel-alan" class="ozel-alan" hidden><legend id="ozel-baslik">Özel ÖTV</legend>
 <div id="ozel-secim" class="secimler"></div>
@@ -40,6 +41,12 @@
 <label data-ozel="miktar"><span id="vergi-miktar-ad">Net gram</span><input name="vergiMiktar" inputmode="decimal" maxlength="16"></label>
 <label data-ozel="psf">Perakende satış fiyatı (TL)<span class="ekli"><input name="psf" inputmode="decimal" maxlength="20"><select name="psfTuru" aria-label="Fiyatın kapsamı"><option value="toplam">toplam</option><option value="paket">1 paket</option></select></span></label>
 </div><p id="ozel-not" class="muted"></p></fieldset>
+<fieldset id="ozgul-alan" class="ozel-alan" hidden><legend>Gümrük vergisi ölçüleri</legend>
+<div class="alanlar">
+<label><span id="ozgul-olcu-ad">Miktar</span><input name="gvOlcu" inputmode="decimal" maxlength="16"></label>
+<label id="ozgul-derece">Alkol derecesi (%)<input name="gvDerece" inputmode="decimal" maxlength="8"></label>
+<label>Avro kuru (TL)<input name="gvKur" inputmode="decimal" maxlength="16"></label>
+</div><p id="ozgul-not" class="muted"></p></fieldset>
 <fieldset id="tarim-alan" class="ozel-alan" hidden><legend>Tarım payı</legend>
 <div class="alanlar">
 <label id="tarim-sart">Muafiyet şartı<select name="tpSart"></select></label>

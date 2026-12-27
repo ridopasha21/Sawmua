@@ -192,7 +192,7 @@ test('tasarruflu yazılar: duyurularda yayımlananlar listede, son günü geçen
   for (const y of yazilar) {
     const no = y.sayi.split('-').at(-1), b = dizin.belgeler.find(x => x.i === 'yazi-' + no);
     assert.ok(b?.x, no); assert.equal(b.g, y.tarih);
-    assert.ok(oku(`metin/${b.i}.json`)[0].t.includes(y.sayi), no);
+    assert.ok(oku(`metin/${b.i}.json`)[0].t.includes(y.metinde ?? y.sayi), no);
     const kod = dizin.yururluk[b.v].kod;
     assert.equal(kod === 'donem', Boolean(y.bitis) && y.bitis < dizin.kontrol, no);
     if (y.durum) assert.equal(kod, y.durum, no);

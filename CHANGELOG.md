@@ -1,5 +1,24 @@
 # Değişiklik geçmişi
 
+## 27.12.2026: Maktu ve bileşik gümrük vergisi (76 kod)
+
+- Saat, vermut, etil alkol, rom, tuz, el halısı, düz cam, sinema filmi gibi 76 kodda gümrük vergisi yalnız yüzdeyle alınmıyor (ör. 10,9 €/hl; %4,5, en az 0,3 ve en çok 0,8 €/adet). Bu kodlarda oran artık 3350 sayılı Karar'ın (II) sayılı listesinden geliyor.
+- Vergi Masası tutarı miktar, avro kuru ve gerekiyorsa alkol derecesiyle hesaplıyor; menşe ülkenin sütunu ve dipnotlar uygulanıyor. Ölçü ya da kur eksikse vergi sıfır sayılmıyor, KDV ve toplam verilmiyor. Araştırma kartı, menşe tablosu ve KEMT vergiyi metin olarak gösteriyor; KEMT'te tutar elle yazılıyor.
+- Düzeltme: 2207.10.90 kodlarında Norveç, İzlanda ve Faroe Adaları için %0 görünüyordu. Dipnot 9 gereği Diğer Ülkeler vergisi (19,2 €/hl) uygulanıyor. Aynı biçimde 2205, 2207 ve 2208'de Şili, Gürcistan, Arnavutluk, Kuzey Makedonya ve İran dipnotları da artık okunuyor.
+- Bu kodlarda İGV eklerinde yer almayan eşya için “İGV uygulanmaz” yazıyor; önceden kayıt yoktu.
+- Kapsam 2026. 9905, 9919, 9930 ve 9931'deki 14 kodun rejim listelerinde gümrük vergisi satırı yok; oran yazılmadı.
+
+## 26.12.2026: Ülke karşılaştırmasında damping ve vergi tutarı
+
+- Araştırma kartındaki “Bütün menşeler” tablosunda damping, telafi edici vergi ve ülkeye özgü korunma önlemi ülkenin satırında görünüyor.
+- CIF kıymet yazılınca her ülke için GV, İGV, EMY, ÖTV ve KDV toplamı çıkıyor. Damping CIF yüzdesiyse tutara ve KDV matrahına giriyor, “uygulanırsa” ve “uygulanmazsa” diye iki tutar yazıyor; oran değişiyorsa en az ve en çok, biliniyorsa şartıyla yazılıyor.
+- Kilo, ton ya da adet başına olan, kısmen askıdaki veya geçici önlem tutara eklenmiyor, satırda yazıyor. Oranı belli olmayan vergi sıfır sayılmıyor: “Eksik” yazıyor ya da oranı soruluyor.
+- Bir ülke birden çok menşe rejimine giriyorsa (ör. TPS-OIC ve Malezya anlaşması) biri seçilmiyor; her rejimin tutarı adıyla yazıyor.
+- Damping satırında oran aralığı için artık yalnız “firmaya göre” denmiyor; ayrım ürünün özelliğine göre de olabilir (ör. 54.07’de gramaj).
+- Önlem listesi yüklenemezse ya da o tarih için işlenmemişse tutar “ara toplam, önlem doğrulanmadı” diye işaretleniyor.
+- Tarım payı olan kodlarda pay sütunu duruyor; payı olan ülkenin tutarı “Eksik” yazıyor ve Vergi Masası’na bağlantı veriyor.
+- Tablo artık EMY dahil en düşük toplamdan başlıyor.
+
 ## 26.12.2026: Mevzuat yapılan işe göre başlıklarla açılıyor
 
 - Mevzuat sayfası on başlıkla açılıyor: ithalat, ihracat, transit ve antrepo, eşyanın kodu, kıymeti ve menşei, vergi, ek önlemler, izinler, yolcu ve taşıt, ceza ve itiraz, müşavir ve gümrük idaresi. Dokununca alt başlıklar geliyor, yürürlükteki belgeler üstte duruyor. Arama ve süzgeçler duruyor; süzgeçler artık bilgisayarda da kapalı başlıyor.
@@ -11,6 +30,14 @@
 - Akademi'de ders ve konu özetleri, Mevzuat'ta belge ve maddeler “Dinle” düğmesiyle sesli okunuyor. Okunan paragraf işaretleniyor; alttaki çubukta duraklatma, önceki ve sonraki paragraf ve hız (0,5x–2x) var. Hız değişince okuma kaldığı yerden sürüyor, seçim bu cihazda saklanıyor.
 - Ses cihazın kendi Türkçe sesidir; sitede ses dosyası yok. Türkçe ses yoksa metin yabancı sesle okunmuyor, ne yapılacağı yazıyor.
 - “m.235”, tarih, yüzde, GTİP ve KDV gibi yazılışlar kulağa göre okunuyor; ekrandaki metin değişmiyor.
+
+## 27.12.2026: Döviz kuru hesaplara kendiliğinden geliyor
+
+- Vergi Masası, Gümrük Kıymeti ve TEV hesabında kur, işlem tarihine göre TCMB döviz satış kurundan öneri olarak dolar. Yolcu Muayenesi yalnız bugünün kurunu getirir; başka gün için elle yazılır. Altında bültenin tarihi ve numarası yazar. Elle yazılan kur ezilmez; TCMB kuru yanında düğmeyle sunulur.
+- İşlem gününden önceki son bülten alınır: TCMB kuru 15.30’da belirler, ertesi günkü Resmî Gazete yayımlar (GK m.30, GY m.57). Pazartesi için cuma bülteni gelir.
+- Gümrük Kıymeti’ne para birimi ve tescil tarihi alanları eklendi.
+- Kayıt 1.1.2024’ten başlar. Günün bülteni eksikse ya da bağlantı yoksa eski kur verilmez, alan boş kalır.
+- Kurları günlük bir GitHub görevi ayrı `kur-verisi` dalına yazar; `main` değişmez.
 
 ## 26.12.2026: Gıdalarda gümrük vergisi ve tarım payı
 
@@ -31,6 +58,12 @@
 - 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
 - Liste resmî dosyadan yeniden üretildi; başka kayıt değişmedi.
 
+## 26.12.2026: Rehberler ve “İlk ithalat ve ihracat”
+
+- Yeni sayfa `rehber/`: ilk kez işi olan vatandaş ve firma için sade anlatım. İlk rehber, kimin beyan vereceğini, BİLGE kodu, YKTS, ihracatçı birliği ve TAREKS kayıtlarını, ithalat ve ihracatın adımlarını sırayla anlatır.
+- Her adımın altında dayanağı var: kitaplıktaki madde ya da resmî sayfa. Güncel resmî karşılığı bulunamayan bilgi “Doğrulanmadı” kutusunda yazıyor. Oran ve ceza tutarı yazılmadı.
+- Sayfa menüde yok, site aramasından açılıyor. Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Takip listem önlem değişikliğini de haber veriyor
 
 - Takibe alınan GTİP'te artık dört verginin yanında gözetim, damping, korunma, ürün güvenliği denetimi, ithal izni, ihtisas gümrüğü, tarife kontenjanı, kullanılmış eşya, askıya alma ve nihai kullanım kayıtları da izleniyor. Eklenen, listeden çıkan ve ayrıntısı değişen kayıt ayrı ayrı yazılıyor; Araştırma'nın bölüm bağlantısında değişen kod sayısı görünüyor.
@@ -42,6 +75,11 @@
 
 - Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.
 - Siteye AB oranı alınmadı; vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Mevzuat’a üç tasarruflu yazı daha
+
+- Bakanlığın duyurularında yayımlanan, 6736 sayılı Kanun kapsamında gümrük alacaklarının yapılandırılmasına ilişkin üç eski yazı eklendi (27.10.2016, 19.12.2016, 16.02.2017). Biri “Dönemi geçmiş”, ikisi “Doğrulanmadı” görünüyor.
+- Öteki genel müdürlük ve bölge müdürlüğü sitelerinde gümrükle ilgili başka tasarruflu yazı bulunmadı.
 
 ## 26.12.2026: Mevzuat’a dokuz tasarruflu yazı
 
