@@ -32,10 +32,12 @@ KONULAR = {
     'İzne tabi eşya': (['İthaline İlişkin Tebliğ', 'İthalatı Hakkında Tebliğ', 'İthalatta Alınacak İzin', 'Kimyasal Silahlar', 'Çift Kullanımlı'], 'data/gumruk/ithalat-izin.json, scripts/import-ithalat-izin.py'),
     'Kullanılmış eşya': (['Kullanılmış', 'Yenileştirilmiş'], 'data/gumruk/kullanilmis.json, scripts/kullanilmis-ocr/'),
     'Yıllık harç ve ceza tutarları': (['Yeniden Değerleme', 'Harçlar Kanunu', 'Vergi Usul Kanunu Genel Tebliği'], 'data/yolcu/esya.js (telefon harcı), modules/tasit.js (CEZA_TABANI)'),
+    'Gecikme zammı': (['Gecikme Zammı', 'Tahsilat Genel Tebliği', 'Tahsilat İşlemleri'], 'data/gecikme-zammi.js'),
     'KKDF ve kültür kesintisi': (['Kaynak Kullanımını Destekleme', 'Fikir ve Sanat Eserlerinin Çoğaltılmasına'], 'data/kkdf-vadeli.js, modules/kultur-kesintisi.js'),
     'TRT bandrolü': (['Bandrol'], 'modules/special.js (TRT bandrol)'),
     'Serbest ticaret ve menşe': (['Serbest Ticaret Anlaşması', 'Tercihler Sistemi', 'Menşe Kuralları', 'Tercihli Ticaret'], 'data/gumruk/ulkeler.json, modules/mense.js'),
     'Ek mali yükümlülük': (['Ek Mali Yükümlülük'], 'data/gumruk-YYYY.js (EMY)'),
+    'İhracat yasağı, izni ve kaydı': (['İhracı Yasak', 'İhracı Kayda', 'Kayda Bağlı Mallar', 'İhracına İlişkin Tebliğ', 'Çiçek Soğan'], 'data/ihracat-kontrol.js'),
     # En sonda: yukarıdaki konulara girmeyen yıllık ithalat tebliğleri de kaçmasın.
     'Diğer ithalat tebliği': (['(İthalat:', 'Askıya Alma Sistemi'], 'başlığa göre: data/gumruk/ithalat-izin.json, data/gumruk/kosullu.json'),
 }

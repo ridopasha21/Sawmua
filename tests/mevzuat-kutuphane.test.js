@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { RESMI_ALANLAR } from '../data/mevzuat.js';
-import { TURLER, TUR_SIRASI, bolumler, enIyiMadde, kutuphane, resmiAdres, sade, vurgula } from '../modules/mevzuat-kutuphane.js';
+import { TURLER, TUR_SIRASI, bolumler, enIyiMadde, isBasligi, kutuphane, resmiAdres, sade, vurgula } from '../modules/mevzuat-kutuphane.js';
 
 const kok = new URL('../data/mevzuat/', import.meta.url);
 const oku = y => JSON.parse(readFileSync(new URL(y, kok), 'utf8'));
@@ -197,4 +197,18 @@ test('tasarruflu yazılar: duyurularda yayımlananlar listede, son günü geçen
     assert.equal(kod === 'donem', Boolean(y.bitis) && y.bitis < dizin.kontrol, no);
     if (y.durum) assert.equal(kod, y.durum, no);
   }
+});
+
+test('iş başlıkları: anahtarlar tanımlı, belgeler dizinde, bilinen belgeler yerinde', () => {
+  const veri = oku('is.json'), I = isBasligi(veri), var_ = new Set(dizin.belgeler.map(b => b.i));
+  const yollar = new Set(veri.basliklar.flatMap(b => b.alt.map(a => b.k + '/' + a.k)));
+  for (const [i, s] of Object.entries(veri.belgeler)) { assert.ok(var_.has(i), i); assert.ok(s.length, i); for (const k of s) assert.ok(k === '*' || yollar.has(k), i + ' ' + k); }
+  for (const y of yollar) assert.ok(Object.values(veri.belgeler).some(s => s.includes(y)), y + ' boş');
+  assert.ok(dizin.belgeler.filter(b => I.uyar(b.i, 'yok')).length < dizin.belgeler.length * .03, 'sınıflanmayan belge çok');
+  for (const [i, y] of [['soz-tir', 'esyam/transit'], ['1.5.5607', 'ceza/kacak'], ['1.5.3065', 'vergi/kdv'], ['1.5.4760', 'vergi/otv'], ['20.5.200915481', 'vergi/muafiyet']]) assert.ok(I.uyar(i, y), i + ' ' + y);
+  for (const b of veri.basliklar) assert.ok(I.uyar('1.5.4458', b.k), b.k);   // Gümrük Kanunu her başlıkta
+  assert.equal(I.uyar('1.5.3065', 'yolcu'), false);
+  assert.equal(I.bul('olmayan'), null); assert.equal(I.bul('ithalat/olmayan'), null);
+  const L = K.bul('', { uygun: id => I.uyar(id, 'ceza') }), ilk = L.findIndex(x => K.durum(x.belge)?.grup !== 'var');
+  assert.ok(ilk > 0 && L.slice(ilk).every(x => K.durum(x.belge)?.grup !== 'var'), 'yürürlükteki belgeler üstte');
 });

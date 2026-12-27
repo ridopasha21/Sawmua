@@ -2,6 +2,7 @@
 // Veriler yalnız resmî kaynaklardan gelen uygulama tablolarıdır; bilinmeyen oran 0 sayılmaz.
 import { gtipTaxes, taxGuidance, taxRateText, taxPeriodText } from './gtip-tax.js';
 import { tabloKapsami } from './gumruk-tablosu.js';
+import { ozgulMetni, ozgulSatir } from './ozgul-gv.js';
 import { SON_DONEM } from './donem.js';
 import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, BIRIM_ADI } from './ucuncu-liste.js';
 
@@ -24,6 +25,10 @@ export function vergiOzeti(gtip, tarih) {
     const k = kayitlar.find(r => r.kind === tur);
     if (k) return [tur, { durum: k.notApplicable ? 'uygulanmaz' : 'oran', metin: taxRateText(k), oran: k.percent,
       dayanak: k.authority, kaynak: k.source, sure: taxPeriodText(k), dipnotlar: k.footnotes ?? [] }];
+    const oz = tur === 'GV' ? ozgulSatir(d, tarih) : null;
+    if (oz) return [tur, { durum: 'ozel', ozgul: true, metin: ozgulMetni(oz.diger), dayanak: oz.karar + ', ' + oz.liste + ' · ' + oz.sayfa + ' · satır ' + oz.satir, kaynak: oz.url, dipnotlar: oz.notlar,
+      aciklama: 'Diğer Ülkeler: ' + ozgulMetni(oz.diger) + '. Yalnız yüzdeyle alınmaz; tutarı Vergi Masası miktar ve avro kuruyla hesaplar.' }];
+    if (tur === 'GV' && d.startsWith('99')) return [tur, { durum: 'yok', metin: 'listelerde satırı yok', aciklama: 'Bu kod için İthalat Rejimi Kararı’nın listelerinde gümrük vergisi satırı yok. Sıfır sayılmaz; eşyanın tabi olduğu hükme göre elle doğrulanır.' }];
     const r = rehber.find(x => x.kind === tur);
     if (r?.choices) return [tur, { durum: 'secim', metin: 'eşyanın niteliğine bağlı: ' + r.choices.map(c => c.label + ' %' + c.percent.replace('.', ',')).join(' · '),
       dayanak: r.authority, kaynak: r.source, aciklama: r.message, secenekler: r.choices }];
@@ -43,7 +48,7 @@ export function vergiOzeti(gtip, tarih) {
 }
 
 // Takip listesi için karşılaştırılabilir kısa oran imzası.
-export const oranImzasi = ozet => Object.fromEntries(TURLER.map(t => [t, ozet?.[t]?.durum === 'oran' || ozet?.[t]?.durum === 'uygulanmaz' ? ozet[t].metin : ozet?.[t]?.durum ?? 'yok']));
+export const oranImzasi = ozet => Object.fromEntries(TURLER.map(t => [t, ozet?.[t]?.durum === 'oran' || ozet?.[t]?.durum === 'uygulanmaz' || ozet?.[t]?.ozgul ? ozet[t].metin : ozet?.[t]?.durum ?? 'yok']));
 
 // Şu an kaydı olmayan oran (yeni yılın verisi işlenmemiş olabilir) değişiklik sayılmaz.
 export function takipFarki(onceki, simdi) {

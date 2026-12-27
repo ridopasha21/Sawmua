@@ -1,4 +1,5 @@
 import { tevAnapara } from '../modules/tev.js';
+import { kurAlani } from '../modules/kur.js';
 
 const $ = id => document.getElementById(id);
 const form = $('tev-form'), satirlar = $('tev-satirlar'), durum = $('tev-durum');
@@ -50,9 +51,12 @@ function ekle(odak = false) {
   temizSonuc();
   if (odak) tr.querySelector('input').focus();
 }
+// Tescil tarihi seçilince o tarihte geçerli TCMB USD satış kuru gelir; elle yazılan kur ezilmez.
+const kur = kurAlani({ alan: $('tev-kur'), not: $('tev-kur-not'), birim: () => 'USD', tarih: () => $('tev-tarih').value, degisti: temizSonuc });
+$('tev-tarih').addEventListener('change', () => kur.guncelle());
 $('tev-ekle').addEventListener('click', () => ekle(true));
 form.addEventListener('input', temizSonuc);
-form.addEventListener('reset', () => { satirlar.replaceChildren(); ekle(); });
+form.addEventListener('reset', () => { satirlar.replaceChildren(); ekle(); setTimeout(() => kur.guncelle()); });
 form.addEventListener('submit', e => {
   e.preventDefault();
   temizSonuc();

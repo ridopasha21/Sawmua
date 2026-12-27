@@ -48,6 +48,7 @@ test('Mevzuatta metin içi arama alıntı gösterir; tür süzgeci ve kaldırıl
   await page.locator('#kutuphane li').first().scrollIntoViewIfNeeded();   // alıntı, satır ekrana gelince yüklenir
   await expect(page.locator('#kutuphane mark').first()).toBeVisible();
   await expect(page.locator('#kutuphane li', {hasText: 'Antrepolarda Teminat Uygulaması'}).first()).toContainText('Yürürlükten kaldırılmış');
+  await page.locator('#suzgec > summary').click();
   await page.getByRole('button', {name: 'Uluslararası'}).click();
   await expect(page.locator('#kutuphane small').first()).toContainText('Uluslararası anlaşma');
   await page.goto('/mevzuat/#belge=soz-tir');
@@ -57,6 +58,7 @@ test('Mevzuatta metin içi arama alıntı gösterir; tür süzgeci ve kaldırıl
 
 test('Mevzuat rejime ve yürürlüğe göre süzülür; belge durumunu ve dayanağını yazar', async ({ page }) => {
   await page.goto('/mevzuat/');
+  await page.locator('#suzgec > summary').click();
   await page.getByRole('group', {name: 'Gümrük rejimi'}).getByRole('button', {name: /Dahilde işleme/}).click();
   await expect(page).toHaveURL(/#rejim=3$/);
   await expect(page.locator('#rejim-kutu')).toContainText('Gümrük Kanunu m.108–122');

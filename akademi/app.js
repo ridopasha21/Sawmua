@@ -1,5 +1,6 @@
 // SAWMUA Akademi: görevde yükselme, gümrük müşavirliği ve müşavir yardımcılığı sınavlarına hazırlık. Bütün kayıt bu tarayıcıda kalır; sayfa hiçbir yere veri göndermez.
 import * as A from '../modules/akademi.js';
+import { dinle, dinleDugmesi, paragraflar } from '../modules/sesli.js';
 import { bag, cozum, cubuk, disBag, dugme, el, etiketCipi, getir, gorselCiz, kaynakBaglari, kutu, liste, maddeKutusu, siklar, soruBasi, tablo, tarihTr } from './bilesen.js';
 
 const ekran = document.getElementById('ekran'), uyari = document.getElementById('kayit-uyari');
@@ -128,7 +129,9 @@ async function dersAc(r, i) {
   for (const [y, ad] of SEVIYE.filter(([y]) => k[y])) { const b = dugme(ad, () => { seviye = y; sec(y); }); b.dataset.s = y; sekme.append(b); }
   const okundu = dugme(d.ders[k.anahtar] ? '✓ Okundu' : 'Bu konuyu okudum', () => { if (d.ders[k.anahtar]) return; d.ders[k.anahtar] = bugun(); d.gun[bugun()] = (d.gun[bugun()] ?? 0) + 1; kaydet(); okundu.textContent = '✓ Okundu'; okundu.classList.add('ak-kutla'); }, 'primary');
   const sira = D.konular.indexOf(k), sonraki = D.konular[sira + 1];
-  const h = sayfa(k.ad, (k.belge ? A.BELGELER[k.belge].ad : k.ders.ad) + ' · yaklaşık ' + k.dk + ' dk', ask.length ? el('p', `Bu konudaki madde ${ask.map(x => x.madde).join(', ')} değişti. Anlatım yeni metne göre kontrol edilene kadar bu maddeyi resmî kaynaktan oku; ilgili sorular ve kartlar sorulmuyor.`, 'warning') : null,
+  // Şema, örnek soru, test ve kaynak bölümleri okunmaz; anlatımın yalnız seçili düzeyi okunur.
+  const sesli = kutu('p', 'ak-sesli', dinleDugmesi('Dersi dinle', () => dinle([...ekran.querySelectorAll('.ak-ders-bolum:not(#b6,#b9,#b10,#b11)')].flatMap(paragraflar))));
+  const h = sayfa(k.ad, (k.belge ? A.BELGELER[k.belge].ad : k.ders.ad) + ' · yaklaşık ' + k.dk + ' dk', sesli, ask.length ? el('p', `Bu konudaki madde ${ask.map(x => x.madde).join(', ')} değişti. Anlatım yeni metne göre kontrol edilene kadar bu maddeyi resmî kaynaktan oku; ilgili sorular ve kartlar sorulmuyor.`, 'warning') : null,
     bol(1, 'Konunun amacı', el('p', k.amac)), kutu('section', 'panel ak-ders-bolum', el('h2', '2–3. Anlatım'), sekme, icerik),
     bol(4, 'Kritik hükümler', ...k.kritik.map(x => kutu('div', 'ak-kritik', kutu('blockquote', '', el('p', '“' + x.alinti + '”'), el('footer', A.dayanakAdi({ belge: k.belge ?? k.ders.belge, madde: x.m, fikra: x.f }))), el('p', x.anlam)))),
     bol(5, 'Ezberlenecekler', kutu('dl', 'ak-ezber', ...k.kartlar.filter(c => c.deste !== 'kavram').map(c => kutu('div', '', el('dt', c.on), el('dd', c.arka))))),
@@ -145,7 +148,7 @@ function ozet(r, i) {
     if (!e.open || acildi) return; acildi = true; ic.replaceChildren(el('p', 'Yükleniyor…', 'muted'));
     try {
       await dersAl(r.id); if (!k.amac) throw new YuklenemediHatasi(k.anahtar);
-      ic.replaceChildren(liste(k.sinav), el('h3', 'Sayılar ve makamlar'), kutu('dl', 'ak-ezber', ...k.kartlar.filter(c => c.deste !== 'kavram').map(c => kutu('div', '', el('dt', c.on), el('dd', c.arka)))), el('h3', 'Tuzaklar'), liste(k.tuzak), bag('Konunun tamamı', `#/ders/${r.id}/${k.id}`));
+      ic.replaceChildren(dinleDugmesi('Özeti dinle', () => dinle(paragraflar(ic))), liste(k.sinav), el('h3', 'Sayılar ve makamlar'), kutu('dl', 'ak-ezber', ...k.kartlar.filter(c => c.deste !== 'kavram').map(c => kutu('div', '', el('dt', c.on), el('dd', c.arka)))), el('h3', 'Tuzaklar'), liste(k.tuzak), bag('Konunun tamamı', `#/ders/${r.id}/${k.id}`));
     } catch (h) { acildi = false; ic.replaceChildren(el('p', 'Özet şu an açılamadı. Bağlantını kontrol et, kapatıp yeniden aç.', 'warning')); if (!(h instanceof YuklenemediHatasi)) throw h; }
   });
   return e;

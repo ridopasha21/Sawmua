@@ -58,7 +58,8 @@ const aralik = o => /\d\s*-\s*%?\s*\d/.test(o);
 
 function dampingKalemi(r, tarih) {
   const notlar = [];
-  if (r.firma || aralik(r.oran)) notlar.push('oran firmaya göre değişir, firma listesi tebliğde');
+  if (r.firma) notlar.push('oran firmaya göre değişir, firma listesi tebliğde');
+  else if (aralik(r.oran)) notlar.push('oran firmaya göre ya da ürünün özelliğine göre değişir, ayrım tebliğde');
   if (r.gecici) notlar.push('geçici önlem (teminat)');
   if (r.bitis && r.bitis < tarih) notlar.push('normal süresi ' + trTarih(r.bitis) + '’de doldu; Bakanlık listesinde yürürlükte görünüyor (gözden geçirme sürebilir)');
   if (r.rgTarih && tarih < r.rgTarih) notlar.push('bu tebliğ ' + trTarih(r.rgTarih) + ' tarihli; önceki tarih için önceki tebliğe bak');
@@ -93,7 +94,7 @@ export function dampingSatiri(veri, gtip, tarih, ulke = null) {
   const liste = gruplu(uyan).map(g => g.madde + ' (' + g.gtipMetni + '): ' + g.rows.map(r => dampingKalemi(r, tarih)).join(' · ') +
     (g.aciklama.length ? ' · Not: ' + g.aciklama.join(' ') : ''));
   return { durum: 'var', kaynak, liste,
-    metin: (ulke ? ulke.ad + ' menşeli eşyada önlem var. ' : 'Önlem menşe ülkeye ve firmaya göre uygulanır; menşe seçilirse yalnız o ülke gösterilir. ') +
+    metin: (ulke ? ulke.ad + ' menşeli eşyada önlem var. ' : 'Önlem menşe ülkeye, firmaya ve ürüne göre uygulanır; menşe seçilirse yalnız o ülke gösterilir. ') +
       'Ürün tanımı tebliğin karar maddesindekidir; eşya tanıma uymuyorsa önlem uygulanmaz. ' + listeNotu };
 }
 

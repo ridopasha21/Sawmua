@@ -4,6 +4,7 @@
 import { SON_DONEM } from './donem.js';
 import { gtipTaxes } from './gtip-tax.js';
 import { payMetni, tarimPayi } from './tarim-payi.js';
+import { ozgulSatir } from './ozgul-gv.js';
 import { donemUyarilari, emyDipnotlari, tabloOrani, uyariMetni } from './gumruk-tablosu.js';
 import { atifliMetin } from './madde-metni.js';
 import { kosulluUyarilar, ulkeBul } from './mense.js';
@@ -73,7 +74,7 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
   const d = String(gtip ?? '').replace(/\D/g, '');
   if (d.length !== 12) return [];
   const gv = gtipTaxes(d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5'), tarih).find(r => r.kind === 'GV');
-  const emy = gv?.emy && Number(gv.emy) > 0 ? gv.emy : null;
+  const emy = gv?.emy && Number(gv.emy) > 0 ? gv.emy : null, gvVar = Boolean(gv || ozgulSatir(d, tarih));
   // Elle doğrulanmış kayıtta dipnot yoksa tablo kaydının dipnotlarına bakılır.
   const dipKaydi = gv?.footnotes ? gv : tabloOrani('GV', d, tarih);
   const dip = emyDipnotlari(dipKaydi?.footnotes);
@@ -92,7 +93,7 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
         : d.startsWith('0902') && dip.diger.length ? { durum: 'var', metin: 'Çayda ton başına ABD doları olarak alınır (tutar dipnotta); hesap için Özel vergi hesabı sayfasını kullan.' }
         : dip.diger.length ? { durum: 'var', metin: 'Tablonun dipnotuna göre gümrük vergisine ek olarak alınır (tutar dipnotta; parantezdeki ülkeler hariç).' }
           : dip.ulkeye.length ? { durum: 'yok', metin: 'Diğer Ülkeler için yok; yalnız dipnottaki ülkelerden ithalatta alınır.' }
-            : { durum: gv ? 'yok' : 'bilgi', metin: gv ? 'Diğer Ülkeler sütununda ve dipnotlarda Ek Mali Yükümlülük yok.' : 'GV kaydı olmadığı için kontrol edilemedi.' }),
+            : { durum: gvVar ? 'yok' : 'bilgi', metin: gvVar ? 'Diğer Ülkeler sütununda ve dipnotlarda Ek Mali Yükümlülük yok.' : 'GV kaydı olmadığı için kontrol edilemedi.' }),
       ...(dipListe.length ? { liste: dipListe } : {}),
       emyBilgisi: {
         oran: emy,

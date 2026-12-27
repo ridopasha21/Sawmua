@@ -31,7 +31,7 @@ test('her GTİP için otomatik GV/İGV; bileşik oran ve pencere dışı tarih o
   assert.deepEqual([getCustomsRate('GV','6403.99.98.00.00',d).percent,getCustomsRate('İGV','6403.99.98.00.00',d).percent],['7','40']);
   assert.equal(getCustomsRate('GV','9101.11.00.00.00',d),null);          // %4,5 MIN 0,3 EUR MAX 0,8 EUR: bileşik
   assert.equal(getCustomsRate('GV','3303.00.10.00.00','2027-01-01'),null);
-  assert.equal(getCustomsRate('GV','3303.00.10.00.00','2025-01-31'),null);
+  assert.equal(getCustomsRate('GV','3303.00.10.00.00','2024-01-30'),null);
   assert.equal(getCustomsRate('GV','3303.00',d),null);                   // 12 hane değil
 });
 
@@ -40,7 +40,8 @@ test('İGV eklerinde olmayan eşya: “uygulanmaz” (%0) olarak açıkça işar
   assert.equal(r.percent,'0'); assert.equal(r.notApplicable,true);
   assert.match(r.authority,/yer almıyor; İGV uygulanmaz/);
   assert.equal(taxRateText(r),'uygulanmaz (eklerde yok)');
-  assert.equal(getCustomsRate('İGV','2106.90.20.00.00',d),null);       // GV bileşik, İGV eklerinde değil → bilinmiyor
+  assert.equal(getCustomsRate('GV','2106.90.20.00.00',d),null); assert.equal(getCustomsRate('İGV','2106.90.20.00.00',d).notApplicable,true);   // GV bileşik (data/ozgul-gv-2026.js), İGV eklerinde değil
+  assert.equal(getCustomsRate('İGV','9905.00.00.00.00',d),null);       // rejim listelerinde satırı yok → bilinmiyor
 });
 
 test('dipnot numarası ve metni oranla birlikte taşınır',()=>{
