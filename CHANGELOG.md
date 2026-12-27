@@ -1,12 +1,18 @@
 # Değişiklik geçmişi
 
-## 26.12.2026: Döviz kuru hesaplara kendiliğinden geliyor
+## 27.12.2026: Döviz kuru hesaplara kendiliğinden geliyor
 
 - Vergi Masası, Gümrük Kıymeti ve TEV hesabında kur, işlem tarihine göre TCMB döviz satış kurundan öneri olarak dolar. Yolcu Muayenesi yalnız bugünün kurunu getirir; başka gün için elle yazılır. Altında bültenin tarihi ve numarası yazar. Elle yazılan kur ezilmez; TCMB kuru yanında düğmeyle sunulur.
 - İşlem gününden önceki son bülten alınır: TCMB kuru 15.30’da belirler, ertesi günkü Resmî Gazete yayımlar (GK m.30, GY m.57). Pazartesi için cuma bülteni gelir.
 - Gümrük Kıymeti’ne para birimi ve tescil tarihi alanları eklendi.
 - Kayıt 1.1.2024’ten başlar. Günün bülteni eksikse ya da bağlantı yoksa eski kur verilmez, alan boş kalır.
 - Kurları günlük bir GitHub görevi ayrı `kur-verisi` dalına yazar; `main` değişmez.
+
+## 26.12.2026: Mevzuat yapılan işe göre başlıklarla açılıyor
+
+- Mevzuat sayfası on başlıkla açılıyor: ithalat, ihracat, transit ve antrepo, eşyanın kodu, kıymeti ve menşei, vergi, ek önlemler, izinler, yolcu ve taşıt, ceza ve itiraz, müşavir ve gümrük idaresi. Dokununca alt başlıklar geliyor, yürürlükteki belgeler üstte duruyor. Arama ve süzgeçler duruyor; süzgeçler artık bilgisayarda da kapalı başlıyor.
+- Bir belge birden çok başlıkta olabilir. Konusu adından, Kanun ve Yönetmelik maddelerine atfından, değiştirdiği belgeden ya da metninden kesin çıkmayan belge başlığa konmadı, “sınıflanmadı” diye ayrı listeleniyor.
+- Günlük güncelleme yeni belgeleri de aynı kurallarla ayırıyor (`scripts/mevzuat_is.py`).
 
 ## 27.12.2026: Akademi ve Mevzuat'ta sesli anlatım
 
@@ -45,6 +51,13 @@
 - Metninde son günü yazan yazı, o gün geçince “Dönemi geçmiş” görünüyor. Hâlâ uygulandığı doğrulanamayan iki yazı “Doğrulanmadı” yazıyor.
 - Bakanlığın Tasarruflu Yazılar sayfasındaki 11 yazının metni resmî PDF’lerle yeniden karşılaştırıldı; fark yok.
 
+## 26.12.2026: Gecikme faizi ve zammı hesabı
+
+- Vergi Masası’nın altında “Gecikme faizi ve zammı” bölümü var. Vergi tutarı ve tarihler yazılınca faiz, zam ve ödenecek toplam, hangi günlere hangi oranın uygulandığıyla birlikte çıkar.
+- Yöntem Gümrük Genel Tebliği (Tahsilat İşlemleri) Seri No: 2 m.15’ten; tebliğin Ek-10 örneği birebir tutuyor (12.050 TL). Faiz gün hesabıyla, zam tam ay ve kalan günle hesaplanır.
+- 21.04.2006’dan bugüne on iki oran, Resmî Gazete bağlantılarıyla `data/gecikme-zammi.js` içinde. Son oran aylık %3,2 (12028 sayılı Karar, 27.11.2026). Daha eski tarihte hesap yapılmaz.
+- Eksik tarih varken ya da aynı günler hem faize hem zamma girerken toplam yazılmaz. Faiz sürerken oran değiştiyse veya ödeme günü oranların kontrol gününden sonraysa sonuç “ön hesap” diye yazılır. Vergi oranları ve öteki hesaplar değişmedi. Resmî Gazete takibi artık yeni gecikme zammı kararını da haber verir.
+
 ## 26.12.2026: Ana sayfada yalnız arama
 
 - “Ne yapmak istiyorsun?” bölümü kalktı; başlangıç yeri en üstteki arama alanı. O bölümdeki sekiz iş (“yurt dışından sipariş verdim”, “muayene yapıyorum” gibi) aramada bulunur. Bütün bölümler yerinde.
@@ -55,6 +68,14 @@
 - Ana sayfanın başında “Ne yapmak istiyorsun?” var: siparişi gelen, yolculuktan dönen, ithalat ya da ihracat yapacak, kodundan emin olmayan ve muayene yapan kişi tek dokunuşla kendi bölümüne gider. Bölümlerin yeri ve memur araçları değişmedi.
 - Ortak alt yazı “Gümrük çalışma paneli” oldu; ana sayfanın altında sitenin bir kurum sitesi olmadığı ve sonuçların genel bilgi olduğu açıkça yazıyor.
 - Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: GTİP kartında ihracat yasağı, izni ve kaydı
+
+- Araştırma'da GTİP seçilince, o kod ihracat tebliğlerinden birini ilgilendiriyorsa “Belgeler ve izinler” bölümünde “İhraç edilecekse” satırı çıkıyor. İlgisiz kodda hiçbir şey görünmüyor.
+- Kaynak Ticaret Bakanlığının üç ihracat tebliği: 96/31 (yasak ve ön izne bağlı mallar), 2006/7 (kayda bağlı mallar), 2023/4 (ozon tabakasını incelten maddeler ve florlu sera gazları).
+- Tebliğin yazdığı kod “Kod listede”; tebliğ yalnız mal adı yazıyorsa ya da kodu bugünkü cetvelde yoksa “Doğrulanmadı” yazıyor. Kodun yalnız bir bölümü kapsamdaysa “şarta bağlı” deniyor.
+- Koda bağlanamayan maddeler satırın altında ve Araştırma'nın “Veri güncelliği” bölümünde duruyor.
+- Vergi, ithalat önlemi ve hesap değişmedi.
 
 ## 26.12.2026: Geçiş ve açılış sahnesinin testleri kararlı
 
