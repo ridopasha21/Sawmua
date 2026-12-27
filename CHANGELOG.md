@@ -5,6 +5,11 @@
 - Ürünün gümrük kodunu resmen sormanın yolu: hazırlık, yetkili altı bölge müdürlüğü, internetten ve kâğıt formla başvuru, 3 aylık sonuç süresi, itiraz, 6 yıllık geçerlilik. Site aramasından “btb başvurusu” ile açılır.
 - İkinci BTB’de Anayasa Mahkemesi iptalinin sonucu yazıldı; e-imzanın güncel tarayıcıda çalışması “Doğrulanmadı” olarak duruyor. BTB kayıtları, vergi ve hesap değişmedi.
 
+## 27.12.2026: Haklarım rehberi
+
+- Rehberler’e “Haklarım: vergiye itiraz ve iade” eklendi: itiraz, uzlaşma, dava, geri verme ve internet alışverişinde iade; süre ve makamlarıyla. Süreler kitaplıktaki metne testle bağlıdır (`tests/rehber-haklarim.test.js`).
+- Kesinleşmeyen üç nokta sayfada “Doğrulanmadı” yazıyor. Vergi ve hesap değişmedi.
+
 ## 27.12.2026: Maktu ve bileşik gümrük vergisi (76 kod)
 
 - Saat, vermut, etil alkol, rom, tuz, el halısı, düz cam, sinema filmi gibi 76 kodda gümrük vergisi yalnız yüzdeyle alınmıyor (ör. 10,9 €/hl; %4,5, en az 0,3 ve en çok 0,8 €/adet). Bu kodlarda oran artık 3350 sayılı Karar'ın (II) sayılı listesinden geliyor.
