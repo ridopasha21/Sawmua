@@ -363,9 +363,13 @@ function eskiHali(b, x, G, gun) {
       if (s.kod === 'dogrulanmadi') { sonuc.append(el('p', `Doğrulanmadı: Madde ${tr(s.bas)} gününden sonra yeniden değişti, bu değişiklik buraya henüz işlenmedi. Bu tarihte hangi metnin yürürlükte olduğu için resmî metne bak.`, 'warning')); return; }
       sonuc.append(el('p', s.kod === 'yok' ? 'Bu dönemde madde yürürlükte değildi.' : s.kod === 'bugunku' ? 'Bu tarihte bugünkü metin yürürlükteydi.' : `${tr(s.bas)} ile ${tr(s.bit)} arasında yürürlükte olan metin:`, 'mvz-eski-donem'));
       if (s.kod === 'eski') { const k = el('blockquote'); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
-      const k = el('p', s.ozet + ' Kaynak: ', 'muted');
-      s.kaynak.forEach(([ad, md], i) => { const r = G.kaynaklar[ad]; k.append(i ? ', ' : '', link(r.ad + (md && ad !== '4458' ? ' m.' + md : ''), r.url), ` (RG ${tr(r.rg)}/${r.sayi})`); });
-      sonuc.append(k);
+      const kayit = (yazi, kaynak) => {
+        const k = el('p', yazi + ' Kaynak: ', 'muted');
+        kaynak.forEach(([ad, md], i) => { const r = G.kaynaklar[ad]; k.append(i ? ', ' : '', link(r.ad + (md && ad !== '4458' ? ' m.' + md : ''), r.url), ` (RG ${tr(r.rg)}/${r.sayi})`); });
+        sonuc.append(k);
+      };
+      kayit(s.ozet, s.kaynak);
+      for (const o of G.olaylar?.[x.n] ?? []) if (o.gun <= g.value) kayit(`${tr(o.gun)}: ${o.ozet}`, o.kaynak);
     };
     g.oninput = () => goster(true);
     d.append(satir, donem, sonuc);

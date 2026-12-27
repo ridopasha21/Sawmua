@@ -92,6 +92,12 @@
    "sayi": "28726",
    "url": "https://www.resmigazete.gov.tr/eskiler/2013/08/20130802-1.htm"
   },
+  "aym2013": {
+   "ad": "Anayasa Mahkemesi kararı (E.: 2011/139, K.: 2012/205)",
+   "rg": "2013-10-10",
+   "sayi": "28791",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2013/10/20131010-8.htm"
+  },
   "6552": {
    "ad": "6552 sayılı Kanun",
    "rg": "2014-09-11",
@@ -182,6 +188,32 @@
    "sayi": "33268",
    "url": "https://www.resmigazete.gov.tr/eskiler/2026/06/20260602-6.pdf"
   }
+ },
+ "olaylar": {
+  "221": [
+   {
+    "gun": "2014-07-10",
+    "kaynak": [
+     [
+      "aym2013",
+      ""
+     ]
+    ],
+    "ozet": "666 sayılı KHK’nin üçüncü fıkrayı yeniden yazan ve dördüncü fıkranın birinci cümlesini kaldıran hükmünün iptali yürürlüğe girdi. Üçüncü fıkra bu arada 6495 sayılı Kanunla yeniden yazılmıştı. Resmî metin dördüncü fıkranın birinci cümlesini yine kaldırılmış gösteriyor."
+   }
+  ],
+  "222": [
+   {
+    "gun": "2013-10-10",
+    "kaynak": [
+     [
+      "aym2013",
+      ""
+     ]
+    ],
+    "ozet": "666 sayılı KHK’nin bu maddeyi kaldıran hükmü iptal edildi. Resmî metin maddeyi yine kaldırılmış gösteriyor."
+   }
+  ]
  },
  "maddeler": {
   "3": [
@@ -4113,7 +4145,7 @@
       "5/j"
      ]
     ],
-    "ozet": "Üçüncü fıkra yeniden yazıldı, dördüncü fıkranın birinci cümlesi kaldırıldı. Bu hükmü Anayasa Mahkemesi 2013’te iptal etti (RG 10.10.2013/28791); resmî metin cümleyi yine kaldırılmış gösteriyor.",
+    "ozet": "Üçüncü fıkra yeniden yazıldı, dördüncü fıkranın birinci cümlesi kaldırıldı.",
     "t": "Yolcuların ve taşıt araçlarının giriş ve çıkışlarına ait işlem dışında, yükleme ve boşaltma ile her türlü gümrük işlemlerinin normal çalışma saatleri içinde yapılması gerekir. Ancak, bu saatler dışında veya tatil zamanlarında hizmet talebinde bulunulduğunda, yazılı olarak yapılacak bu talep, işin yapılacağı gümrük idarelerince yerinde görülürse, gerekli önlemler alınmak ve çalışacak personelin fazla çalışma ücreti ve varsa hak sahibine ödenecek kanunî yollukları karşılığı tutarlar, talep sahipleri tarafından ilgili muhasebe birimi hesabına yatırılmak koşuluyla kabul edilir. Fazla çalışma ücretinden yararlanan personel, bu suretle kendilerine verilecek işleri yapmakla görevlidir. Gümrük idare amirleri normal çalışma saatleri dışında verilecek hizmetleri düzenler ve kontrol eder.\nNormal çalışma saatleri içinde veya dışında olduğuna bakılmaksızın, çalışma ücretinin yatırılması halinde, özel kurye taşımacılığı gümrük hizmeti ile özel yolcu servisi taleplerinin yetkili gümrük idarelerince karşılanması mümkündür.\nİlgililerden tahsil edilecek fazla çalışma ücretlerinin miktarı ve tahsiline ilişkin usul ve esaslar Bakanlar Kurulunca belirlenir. Fazla çalışma ücreti olarak yatırılan tutarlar, personelin fazla çalışma süresi, görev yapmış olduğu yer, görevinin önem ve güçlüğü, sınıfı, kadro unvanı gibi hususlar dikkate alınmak suretiyle belirlenecek usul ve esaslar dahilinde Gümrük ve Ticaret Bakanlığı taşra teşkilatına ait kadro ve pozisyonlarda bulunanlardan ithalat ve ihracat, giriş ve çıkış işlemlerinin yapıldığı gümrük idarelerinde gümrük işlemlerini yürüten memurlar (375 sayılı Kanun Hükmünde Kararname eki (II) sayılı Cetvel kapsamında yer alan kadrolarda bulunanlar hariç) ve 657 sayılı Devlet Memurları Kanununun 4 üncü maddesinin (B) fıkrasına göre çalışan sözleşmeli personele ödenmek üzere Ankara Gümrük Muhasebe Birimi hesabına aktarılır. Sözkonusu ödemeler, Maliye Bakanlığının uygun görüşü alınarak aylık miktarı (36.500) gösterge rakamının memur aylık katsayısıyla çarpımı sonucu bulunacak tutarı geçmemek üzere, Gümrük ve Ticaret Bakanı tarafından belirlenir. Bu fıkra uyarınca personele her ay yapılacak fazla çalışma ücretinin net tutarı, 375 sayılı Kanun Hükmünde Kararnamenin ek 9 uncu maddesi uyarınca kadro ve görev unvanı veya pozisyon unvanı itibarıyla belirlenmiş olan ek ödemenin net tutarından az olamaz. 375 sayılı Kanun Hükmünde Kararnamenin ek 9 uncu maddesi uyarınca Gümrük ve Ticaret Bakanlığı personeline yapılacak ödemeler de Ankara Gümrük Muhasebe Birimine aktarılan tutarlardan karşılanır. Bu madde uyarınca yapılan ödemelerden sonra yılsonu itibarıyla hesapta kalan tutar, takip eden Ocak ayı sonuna kadar bütçeye gelir kaydedilir. Bu madde kapsamında personele yapılması gereken ödemelerin Ankara Gümrük Muhasebe Birimi hesabına aktarılan tutarı aşması halinde, aradaki fark Maliye Bakanlığı tarafından personel giderlerini karşılama ödeneğinden Bakanlık bütçesine bu amaçla aktarılacak ödenekten karşılanır.\nBu madde kapsamında yapılan ödemeler 24/11/1994 tarihli ve 4046 sayılı Özelleştirme Uygulamaları Hakkında Kanunun 22 nci maddesine göre ödenen fark tazminatı hesabında dikkate alınır."
    },
    {
@@ -4181,7 +4213,7 @@
       "1"
      ]
     ],
-    "ozet": "Madde yürürlükten kaldırıldı. Kaldıran hükmü Anayasa Mahkemesi 2013’te iptal etti (RG 10.10.2013/28791); resmî metin maddeyi yine kaldırılmış gösteriyor.",
+    "ozet": "Madde yürürlükten kaldırıldı.",
     "t": null
    }
   ],

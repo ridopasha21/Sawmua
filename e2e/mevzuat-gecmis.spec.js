@@ -24,6 +24,15 @@ test('Maddenin eski hâli: işlem tarihine göre metin, kaynağı ve paylaşıla
   expect(hatalar).toEqual([]);
 });
 
+test('Eski hâli: sonunda bölüm başlığı ya da dipnot olan maddede son dönem doğrulanır; iptal kararı günüyle görünür', async ({ page }) => {
+  for (const [m, t, yazi] of [['238', '2025-01-15', 'bugünkü metin yürürlükteydi'], ['241', '2026-06-03', 'bugünkü metin yürürlükteydi'], ['245', '2010-01-01', 'Bu dönemde madde yürürlükte değildi.'], ['222', '2014-01-01', '10.10.2013: 666 sayılı KHK’nin bu maddeyi kaldıran hükmü iptal edildi.']]) {
+    await page.goto(`/mevzuat/?${m}#belge=1.5.4458&m=${m}&t=${t}`);
+    const kutu = page.locator(`[id="m-${m}"] .mvz-eski-metin`);
+    await expect(kutu).toContainText(yazi);
+    await expect(kutu).not.toContainText('Doğrulanmadı');
+  }
+});
+
 test('Eski hâli: adresteki gelecek tarih reddedilir; işlenmemiş değişiklikte son dönem “Doğrulanmadı” kalır', async ({ page }) => {
   await page.goto('/mevzuat/#belge=1.5.4458&m=234&t=2099-01-01');
   const kutu = page.locator('[id="m-234"] .mvz-eski');
