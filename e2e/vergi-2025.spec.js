@@ -48,3 +48,16 @@ test('Ocak 2026: artan vergide eski oran 31 Ocak dahil gelir, 1 Şubat’ta yeni
   await expect(page.locator('#vergiler')).not.toContainText('eski oran uygulanır');
   expect(hatalar).toEqual([]);
 });
+
+test('2024 ve Ocak 2025: o yılın oranı gelir, 1 Ocak’ta artan vergi 1 Şubat’ta başlar', async ({ page }) => {
+  const hatalar = []; page.on('pageerror', e => hatalar.push(e.message));
+  await page.goto('/kart/?gtip=722830610000&tarih=2024-06-03');
+  await expect(page.locator('#vergiler dd').first()).toContainText('%10');
+  await page.locator('#tarih').fill('2025-01-31');
+  await expect(page.locator('#vergiler')).toContainText('9391 sayılı Karar geçici m.1: eski oran uygulanır');
+  await expect(page.locator('#vergiler dd').first()).toContainText('%10');
+  await page.locator('#tarih').fill('2025-02-01');
+  await expect(page.locator('#vergiler dd').first()).toContainText('%20');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(hatalar).toEqual([]);
+});
