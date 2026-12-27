@@ -345,7 +345,7 @@ async function belgeAc(id, madde, gun) {
 /** Maddenin eski hâli: işlem tarihi yazılınca o gün yürürlükte olan metin, dönemi ve Resmî Gazete kaynağıyla. */
 function eskiHali(b, x, G, gun, maddeye) {
   const L = G.maddeler[x.n], d = el('details', '', 'mvz-bag mvz-eski'), id = 'eski-' + x.n, guncel = guncelMi(L, x.t);
-  d.id = 'eski-m-' + x.n; d.append(el('summary', `Madde ${x.n} · ${L.length - 1} kez değişti`));
+  d.id = 'eski-m-' + x.n; d.append(el('summary', `* Madde ${x.n} · ${L.length - 1} kez değişti`));
   const kur = () => {
     const satir = el('div', '', 'mvz-eski-tarih'), et = el('label', 'İşlem tarihi'), g = Object.assign(el('input'), { type: 'date', id, min: L[0].bas, max: today });
     et.htmlFor = id; satir.append(et, g);
@@ -424,14 +424,14 @@ function metinCiz(host, b, m, madde, G, gun) {
     }
     k.append(g); host.append(k);
     if (x.n && G?.maddeler[x.n]) {
-      const d = eskiHali(b, asil, G, x.n === madde ? gun : null, () => maddeyeKay(k)), git = el('button', 'Eski hâli', 'mvz-eski-git'); git.type = 'button';
+      const d = eskiHali(b, asil, G, x.n === madde ? gun : null, () => maddeyeKay(k)), git = el('button', '* Değişik', 'mvz-eski-git'); git.type = 'button'; git.setAttribute('aria-label', `Madde ${x.n} değişik, eski hâline git`);
       git.onclick = () => { d.open = true; maddeyeKay(d); };
-      k.append(git); eskiler.push(d);
+      k.querySelector('h3 a').after(' ', git); eskiler.push(d);
     }
   }
   if (eskiler.length) {   // Kanunun en altında: maddelerin önceki metinleri
     const s = el('section', '', 'mvz-eskiler'); s.setAttribute('aria-label', 'Maddelerin eski hâli');
-    s.append(el('h2', 'Maddelerin eski hâli'), el('p', 'Şimdilik yalnız bu maddelerde var. Ötekilerde yalnız bugünkü metin gösterilir.', 'muted'), ...eskiler); host.append(s);
+    s.append(el('h2', 'Maddelerin eski hâli'), el('p', 'Yukarıda * ile işaretli maddeler. Ötekilerin eski metni henüz eklenmedi.', 'muted'), ...eskiler); host.append(s);
   }
   // Uzun belgede yazı, görünür olmaya yaklaşınca basılır.
   const doldur = e => { if (!e.dolu) { e.dolu = true; e.yaz([]); } };

@@ -77,7 +77,7 @@ a.mvz-cip{display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;b
 /* Maddenin eski hâli */
 .mvz-eskiler{margin-top:28px;padding-top:16px;border-top:2px solid var(--line)}.mvz-eskiler>h2{font-size:1.05rem;margin:0 0 6px}
 .mvz-eski{scroll-margin-top:96px}.mvz-eski>button{min-height:40px;margin:4px 0 14px}
-.mvz-eski-git{min-height:36px;padding:4px 12px;font-size:.82rem}
+.mvz-eski-git,.mvz-eski-git:hover{min-height:32px;padding:4px 8px;margin:-4px 0;border:0;background:none;box-shadow:none;color:var(--warning);font-size:.86rem;font-weight:700;vertical-align:baseline}
 .mvz-eski p{line-height:1.5;margin:0 0 8px}
 .mvz-eski-tarih{display:grid;gap:4px;margin:2px 0 10px}
 .mvz-eski-tarih input{width:100%;max-width:220px;min-height:44px;box-sizing:border-box}

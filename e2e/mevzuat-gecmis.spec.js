@@ -4,10 +4,10 @@ test('Maddenin eski hâli: işlem tarihine göre metin, kaynağı ve paylaşıla
   const hatalar = []; page.on('pageerror', e => hatalar.push(String(e)));
   await page.goto('/mevzuat/#belge=1.5.4458&m=234');
   const kutu = page.locator('#eski-m-234');
-  // Kutu maddenin üstünde değil, kanunun en altındaki bölümde; maddeden düğmeyle gidilir.
+  // Kutu maddenin üstünde değil, kanunun en altındaki bölümde; maddeden “* Değişik” iziyle gidilir.
   await expect(page.locator('.mvz-metin > :last-child')).toHaveClass('mvz-eskiler');
   await expect(page.locator('.mvz-madde .mvz-eski')).toHaveCount(0);
-  await page.locator('[id="m-234"]').getByRole('button', {name: 'Eski hâli'}).click();
+  await page.locator('[id="m-234"]').getByRole('button', {name: 'Madde 234 değişik, eski hâline git'}).click();
   await expect(kutu.locator('summary')).toBeInViewport();
   await kutu.getByLabel('İşlem tarihi').fill('2012-05-10');
   await expect(kutu).toContainText('07.10.2009 ile 10.04.2013 arasında yürürlükte olan metin');
@@ -27,6 +27,7 @@ test('Maddenin eski hâli: işlem tarihine göre metin, kaynağı ve paylaşıla
   await uzlasma.getByLabel('İşlem tarihi').fill('1998-01-01');
   await expect(uzlasma).toContainText('Daha eski tarihin metni burada yok.');
   await expect(page.locator('#eski-m-235')).toHaveCount(0);
+  await expect(page.locator('.mvz-eski-git')).toHaveCount(4);
   expect(hatalar).toEqual([]);
 });
 
