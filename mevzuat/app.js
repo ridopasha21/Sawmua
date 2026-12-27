@@ -343,9 +343,9 @@ async function belgeAc(id, madde, gun) {
 }
 
 /** Maddenin eski hâli: işlem tarihi yazılınca o gün yürürlükte olan metin, dönemi ve Resmî Gazete kaynağıyla. */
-function eskiHali(b, x, G, gun) {
+function eskiHali(b, x, G, gun, maddeye) {
   const L = G.maddeler[x.n], d = el('details', '', 'mvz-bag mvz-eski'), id = 'eski-' + x.n, guncel = guncelMi(L, x.t);
-  d.append(el('summary', `Eski hâli · ${L.length - 1} kez değişti`));
+  d.id = 'eski-m-' + x.n; d.append(el('summary', `Madde ${x.n} · ${L.length - 1} kez değişti`));
   const kur = () => {
     const satir = el('div', '', 'mvz-eski-tarih'), et = el('label', 'İşlem tarihi'), g = Object.assign(el('input'), { type: 'date', id, min: L[0].bas, max: today });
     et.htmlFor = id; satir.append(et, g);
@@ -366,8 +366,9 @@ function eskiHali(b, x, G, gun) {
       sonuc.append(k);
     };
     g.oninput = () => goster(true);
+    const don = el('button', 'Bugünkü metne git'); don.type = 'button'; don.onclick = maddeye;
     d.append(satir, donem, sonuc);
-    d.append(el('p', 'Yalnız o gün yürürlükte olan metin gösterilir. Geçiş hükümleri ve lehe uygulama ayrıca değerlendirilir.', 'muted'));
+    d.append(el('p', 'Yalnız o gün yürürlükte olan metin gösterilir. Geçiş hükümleri ve lehe uygulama ayrıca değerlendirilir.', 'muted'), don);
     if (gun) g.value = gun;
     goster(false);
   };
@@ -385,11 +386,6 @@ function metinCiz(host, b, m, madde, G, gun) {
     const s = el('p', '', 'muted'); s.setAttribute('role', 'status');
     i.oninput = () => suz(i.value.trim(), s); ara.append(l, i, s); host.append(ara);
   }
-  if (G) {
-    const p = el('p', 'Eski hâli hazır maddeler: ', 'muted');
-    Object.keys(G.maddeler).forEach((n, i) => p.append(i ? ', ' : '', Object.assign(el('a', maddeYaz(n)), { href: adres(b, n) })));
-    p.append('. Öteki maddelerde yalnız bugünkü metin var.'); host.append(p);
-  }
   /** Süzgeçte görünen metin, `ilk` maddeden başlayarak okunur. */
   const oku = ilk => {
     const L = []; let sira = 0;
@@ -403,7 +399,7 @@ function metinCiz(host, b, m, madde, G, gun) {
     dinle(L, sira);
   };
   host.append(dinleDugmesi('Metni dinle', () => oku()));
-  const kutular = [], B = bolumler(m), once = new Map(B.baslik.map(b => [b.sira, b.satirlar])), devreden = new Set(B.baslik.filter(b => b.devir).map(b => b.sira));
+  const eskiler = [], kutular = [], B = bolumler(m), once = new Map(B.baslik.map(b => [b.sira, b.satirlar])), devreden = new Set(B.baslik.filter(b => b.devir).map(b => b.sira));
   if (numarali.length > 20) host.append(icindekiler(b, m, B.baslik));
   for (const [no, asil] of m.entries()) {
     const x = { ...asil, t: B.metin[no], b: devreden.has(no) ? '' : asil.b };
@@ -426,8 +422,16 @@ function metinCiz(host, b, m, madde, G, gun) {
         k.append(d);
       }
     }
-    if (x.n && G?.maddeler[x.n]) k.append(eskiHali(b, asil, G, x.n === madde ? gun : null));
     k.append(g); host.append(k);
+    if (x.n && G?.maddeler[x.n]) {
+      const d = eskiHali(b, asil, G, x.n === madde ? gun : null, () => maddeyeKay(k)), git = el('button', 'Eski hâli', 'mvz-eski-git'); git.type = 'button';
+      git.onclick = () => { d.open = true; maddeyeKay(d); };
+      k.append(git); eskiler.push(d);
+    }
+  }
+  if (eskiler.length) {   // Kanunun en altında: maddelerin önceki metinleri
+    const s = el('section', '', 'mvz-eskiler'); s.setAttribute('aria-label', 'Maddelerin eski hâli');
+    s.append(el('h2', 'Maddelerin eski hâli'), el('p', 'Şimdilik yalnız bu maddelerde var. Ötekilerde yalnız bugünkü metin gösterilir.', 'muted'), ...eskiler); host.append(s);
   }
   // Uzun belgede yazı, görünür olmaya yaklaşınca basılır.
   const doldur = e => { if (!e.dolu) { e.dolu = true; e.yaz([]); } };
@@ -446,7 +450,7 @@ function metinCiz(host, b, m, madde, G, gun) {
   }
   if (madde) {
     const e = kutular.find(y => y.x.n === madde);
-    if (e) { doldur(e); e.k.classList.add('mvz-secili'); maddeyeKay(e.k); }
+    if (e) { doldur(e); e.k.classList.add('mvz-secili'); maddeyeKay(gun && eskiler.find(d => d.id === 'eski-m-' + madde) || e.k); }
     else {
       // Resmî birleştirilmiş metin, kaldırılan bölümün maddelerini göstermez: komşu maddeden sonrası boşsa öyle söylenir.
       const sira = +madde, var_ = kutular.filter(y => /^\d+$/.test(y.x.n ?? '')), once = var_.filter(y => +y.x.n < sira).at(-1), sonra = var_.find(y => +y.x.n > sira);

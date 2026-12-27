@@ -22,7 +22,7 @@
 
 ## 26.12.2026: Maddenin eski hâli (örnek)
 
-- Gümrük Kanunu'nun 181, 216, 234 ve 244 üncü maddelerinde “Eski hâli” bölümü var. İşlem tarihi yazılınca maddenin o gün yürürlükte olan metni, dönemi, neyin değiştiği ve Resmî Gazete bağlantısı görünür. Adres paylaşılınca tarih de gider.
+- Gümrük Kanunu'nun 181, 216, 234 ve 244 üncü maddelerinin eski hâli, kanun metninin en altındaki “Maddelerin eski hâli” bölümünde; maddenin altındaki düğme oraya götürür. İşlem tarihi yazılınca maddenin o gün yürürlükte olan metni, dönemi, neyin değiştiği ve Resmî Gazete bağlantısı görünür. Adres paylaşılınca tarih de gider.
 - Metinler 4.11.1999 tarihli ilk metinden başlanıp değiştiren kanun, KHK ve Anayasa Mahkemesi kararları sırayla işlenerek kuruldu. Son hâlleri kitaplıktaki güncel metinle aynı çıktı.
 - Öteki maddelerde geçmiş yok; sayfa bunu söyler. Madde sonradan değişir ve buraya işlenmezse “Doğrulanmadı” uyarısı çıkar.
 
