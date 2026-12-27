@@ -29,11 +29,14 @@ export function tarihSonucu(surumler, gun, { bugun, guncel }) {
 
 // Değişiklik notu, dipnot numarası, “(…)” işareti, boş kalan bent harfi, sonraki maddenin yapışan başlığı ve mahkeme kararı notu
 // metinden sayılmaz; kararın içine aldığı hüküm kalır. Ayraçlar ve harf büyüklüğü de karşılaştırmaya girmez.
-const NOT = /\((?:Değişik|Ek|Mülga|İptal|Yeniden|Bu fıkra|[Bb]aşlığı|Madde başlığı)[^()]*(?:\([^()]*\)[^()]*)*\)(?:\d{1,2}(?=[\s(]|$))?/g;
+// Not yalnız tarih taşıyorsa nottur: “(Ek-35)” hükmün parçasıdır. Fıkra numarası ve “(2) numaralı bent” gibi atıflar da kalır.
+const NOT = /\((?:Değişik|Ek|Mülga|İptal|Yeniden|Bu fıkra|[Bb]aşlığı|Madde başlığı)(?=[^()]*\d\/\d)[^()]*(?:\([^()]*\)[^()]*)*\)(?:[ \t]*\(\d{1,2}\)|\d{1,2}(?=[\s(]|$))*/g;
 const yalin = t => (t ?? '').replace(/\n\(Değişik[^()\n]*başlı[^()\n]*\)[^\n]*$/, '').replace(NOT, '')
   .replace(/\(Danıştay [^()]*?(?:iptal|durdurulan) (?:madde|fıkra|bent|cümle|ibare)\s*[;:]/g, '')
-  .replace(/\[\d+\]|\((?:…|\.[\s.]*)\)|…/g, '').replace(/\.(?:\s*\.)+/g, '.').replace(/\(\d{1,2}\)(?!\s*(?:numaralı|nolu|no\b))/g, '')
-  .replace(/([a-zçğıöşü][.;,])\d+(?=\s|$)/g, '$1').replace(/^\s*(?:–\s*|(?:[a-zçğıöşü]\)|\d{1,2}[.)])\s*$)/gm, '')
+  .replace(/\[\d+\]|\((?:…|\.[\s.]*)\)|…/g, '').replace(/\.(?:\s*\.)+/g, '.')
+  // Dipnot numarası: fıkra numarasına, sözcüğe ya da cümle sonuna yapışık “(8)” ve madde başındaki “(5) –”.
+  .replace(/^([ \t]*(?:\(\d{1,2}\)|[a-zçğıöşü]\)))(?:[ \t]*\(\d{1,2}\))+/gm, '$1').replace(/^\s*(?:\(\d{1,2}\))+\s*–/, '').replace(/(?<=[a-zçğıöşü.;,”)])(?:\(\d{1,2}\))+/g, '')
+  .replace(/([a-zçğıöşü][.;,])\d+(?=\s|$)/g, '$1').replace(/^\s*(?:–\s*|(?:[a-zçğıöşü]\)|\d{1,2}[.)]|\(\d{1,2}\))\s*$)/gm, '')
   .replace(/[\s()]+/g, '').replace(/["“”]/g, '"').replace(/['’‘]/g, '’').toLocaleLowerCase('tr');
 /**
  * Son kayıt kitaplıktaki güncel metinle aynı mı? Değilse madde sonradan değişmiştir, geçmişi eksiktir.

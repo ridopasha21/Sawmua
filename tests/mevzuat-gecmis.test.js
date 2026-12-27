@@ -124,3 +124,16 @@ test('dipnot numarası, mahkeme notu ve yapışan başlık karşılaştırmayı 
   assert.equal(guncelMi(L, '(1) (Değişik:RG-1/2/2020-31000)(12) Süre on gündür.(…)\n(2)(8) (Danıştay Onuncu Dairesinin 1/1/2021 tarihli ve E.:2020/1; K.:2021/1 sayılı kararı ile iptal fıkra; Eşya teslim edilir.)\n(Değişik madde başlığı:RG-31/3/2010-27538) Sonraki madde'), true);
   assert.equal(guncelMi(L, '(1) Süre on gündür.\n(2) Eşya teslim edilmez.'), false);
 });
+
+test('karşılaştırıcı fıkra ve bent numarasını, Ek atfını ve sayıyı dipnot sanmaz', () => {
+  const resmi = b => { const m = JSON.parse(readFileSync(new URL(`../data/mevzuat/metin/${b}.json`, import.meta.url))), B = bolumler(m); return n => B.metin[m.findIndex(x => x.n === n)]; };
+  const ayni = (L, m, a, b) => { assert.ok(m.includes(a), a); return guncelMi(L, m.replace(a, b)); };
+  const y = resmi('7.5.13472'), k = resmi('1.5.4458');
+  assert.equal(guncelMi(GY['64'], y('64')), true); assert.equal(ayni(GY['64'], y('64'), '\n(2) ', '\n(3) '), false);
+  assert.equal(guncelMi([{ t: 'Kalem listesi (Ek-35) verilir.' }], 'Kalem listesi (Ek-36) verilir.'), false);
+  assert.equal(guncelMi([{ t: '1. Liste (Ek-35).\n2. (2) numaralı bent.' }], '1. Liste (Ek-35).\n2. (3) numaralı bent.'), false);
+  assert.equal(guncelMi(GK['234'], k('234')), true); assert.equal(ayni(GK['234'], k('234'), '\n2. ', '\n3. '), false);
+  // Yönetmelik: son metindeki her fıkra numarası tek tek değiştirilince ayrışma görülür.
+  for (const n of Object.keys(GY)) { const { t, fark } = GY[n].at(-1); if (!t || fark) continue; const m = y(n);
+    for (const x of t.matchAll(/^\((\d+)\)/gm)) assert.equal(guncelMi([{ t: t.slice(0, x.index) + `(${+x[1] + 1})` + t.slice(x.index + x[0].length) }], m), false, `${n}/${x[1]}`); }
+});
