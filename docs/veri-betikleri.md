@@ -15,6 +15,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `avci-olcum.mjs` | Tarife Karşılaştırma motorunun isabeti; veri yazmaz. `node scripts/avci-olcum.mjs [başka depo kopyası] [--dokum]` |
 | `import-gv-igv.py` | GV ve İGV |
 | `import-tarim-payi.py` | (III) sayılı liste: işlenmiş tarım ürünlerinde GV ve tarım payı, Tablo 1 ve Tablo 2. `import-gv-igv.py` bu listeyi almaz. 2025 listesi işlenmedi |
+| `import-ozgul-gv.py` | (II) sayılı listede gümrük vergisi yüzde olmayan (maktu, bileşik, en az / en çok) satırlar, bütün ülke sütunlarıyla. `import-gv-igv.py` bu satırları almaz. Yalnız 2026 işlendi |
 | `import-gv-ulkeler.py` | Ülkelere göre GV (EK-2/EK-4 GTS sektörleri dahil) |
 | `import-igv-ulkeler.py` | İGV ülke sütunları |
 | `import-gozetim.py` (+ `gozetim-tarayici.js`) | Gözetim |
@@ -27,6 +28,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `import-btb.py` | Bağlayıcı Tarife Bilgisi geçerli kayıtları → `data/btb/`; görseller kopyalanmaz, Bakanlığın adresinden açılır (kopyalamak için proje sahibine ayrıca sorulur) |
 | `tasit-teblig-metin.py` | Taşıt Tebliği Seri No: 1 tam metni |
 | `tasit-yazilar.py` | Bakanlığın yayımladığı taşıt tasarruflu yazıları |
+| `kur-guncelle.mjs` | TCMB döviz satış kurları → `kur-verisi` dalı; `.github/workflows/kur.yml` günlük çalıştırır |
 | `import-mevzuat.py`, `mevzuat-indir.py`, `mevzuat-kur.py` | Mevzuat sayfasının künye, metin, bağ ve arama verisi |
 
 `scripts/veri/mevzuat/ggm-yazilar.json`: Gümrükler Genel Müdürlüğünün duyurularında yayımlanan tasarruflu yazıların listesi (Bakanlığın toplu listesinde yoklar). Yeni yazı buraya sayı, tarih, konu ve PDF adresiyle elle eklenir; metni ve bağları betik üretir.

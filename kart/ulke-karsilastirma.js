@@ -51,15 +51,16 @@ export function ulkeKarsilastirma({ gtip, tarih, gv, igv, tpsa, secili }) {
   durum.setAttribute('role', 'status');
   const emyVar = satirlar.some(s => Number(s.emy ?? 0) > 0);
   const payVar = satirlar.some(s => s.pay && s.pay !== 'yok');
+  const ifadeVar = satirlar.some(s => s.gvIfade), gvSinif = ifadeVar ? 'mense-pay' : 'num';
   const araToplam = araToplamNedeni(tpsa, gtip, tarih);
   let sorulan = '', zaman;
   const gecikmeli = () => { clearTimeout(zaman); zaman = setTimeout(ciz, 150); };
 
   const ciz = () => {
     const hazir = kiymet.trim() ? tutarHazirla({ gtip, tarih, kiymet }) : null, hesap = hazir && !hazir.hata;
-    const tarim = hesap && payVar;
-    durum.replaceChildren(hazir?.hata ?? (tarim ? 'Tarım payı net kiloya, avro kuruna ve bazı kodlarda bileşime bağlı. Payı olan ülkenin tutarını Vergi Masası’nda hesapla.' : ''));
-    if (hazir?.masa || tarim) durum.append(' ', Object.assign(el('a', 'Vergi Masası’nı aç'), { href: '../hesap/?' + new URLSearchParams({ gtip, date: tarih, kiymet }) }));
+    const tarim = hesap && payVar, olculu = hesap && ifadeVar;
+    durum.replaceChildren(hazir?.hata ?? (tarim ? 'Tarım payı net kiloya, avro kuruna ve bazı kodlarda bileşime bağlı. Payı olan ülkenin tutarını Vergi Masası’nda hesapla.' : olculu ? 'Gümrük vergisi yalnız yüzdeyle alınmıyor; miktara ve avro kuruna bağlı. Vergisi yüzde olmayan ülkenin tutarını Vergi Masası’nda hesapla.' : ''));
+    if (hazir?.masa || tarim || olculu) durum.append(' ', Object.assign(el('a', 'Vergi Masası’nı aç'), { href: '../hesap/?' + new URLSearchParams({ gtip, date: tarih, kiymet }) }));
     const anahtar = hesap ? hazir.sorulacak.map(x => x.key).join() : '';
     if (anahtar !== sorulan) {
       sorulan = anahtar;
@@ -70,11 +71,11 @@ export function ulkeKarsilastirma({ gtip, tarih, gv, igv, tpsa, secili }) {
       }));
     }
     const t = el('table', '', 'mense-tablo' + (hesap ? ' tutarli' : '')), bas = el('tr'), tb = el('tbody');
-    for (const [h, c] of [['GV', 'num'], ['İGV', 'num'], ...(emyVar ? [['EMY', 'num']] : []), ...(payVar ? [['Tarım payı', 'mense-pay']] : []), ...(hesap ? [['Vergi tutarı (TL)', 'num']] : []), ['Menşe ülkeler', '']]) bas.append(Object.assign(el('th', h, c), { scope: 'col' }));
+    for (const [h, c] of [['GV', gvSinif], ['İGV', 'num'], ...(emyVar ? [['EMY', 'num']] : []), ...(payVar ? [['Tarım payı', 'mense-pay']] : []), ...(hesap ? [['Vergi tutarı (TL)', 'num']] : []), ['Menşe ülkeler', '']]) bas.append(Object.assign(el('th', h, c), { scope: 'col' }));
     t.append(el('thead')); t.tHead.append(bas);
     for (const s of satirlar) {
       const tr = el('tr', '', s.ulkeler.includes(secili) ? 'secili' : '');
-      tr.append(el('td', yuzde(s.gv), 'num'), el('td', yuzde(s.igv), 'num'), ...(emyVar ? [el('td', yuzde(s.emy), 'num')] : []), ...(payVar ? [el('td', s.pay ?? '—', 'mense-pay')] : []),
+      tr.append(el('td', s.gvIfade ?? yuzde(s.gv), gvSinif), el('td', yuzde(s.igv), 'num'), ...(emyVar ? [el('td', yuzde(s.emy), 'num')] : []), ...(payVar ? [el('td', s.pay ?? '—', 'mense-pay')] : []),
         ...(hesap ? [tutarHucresi(s, satirTutarlari(s, { ...veri, kiymet, oranlar, hazir }), araToplam)] : []), ulkeHucresi(s, secili));
       tb.append(tr);
     }
@@ -95,6 +96,6 @@ export function ulkeKarsilastirma({ gtip, tarih, gv, igv, tpsa, secili }) {
   if (satirlar.some(s => s.onlem)) notlar.push(muted('Damping yalnız tebliğdeki ürün tanımına uyan eşyada alınır; oran üretici firmaya ya da ürünün özelliğine göre değişebilir.'));
   notlar.push(muted('Listede adı geçmeyen ülkeler Diğer Ülkeler satırındadır. İndirimli oranlar yalnız geçerli dolaşım veya menşe belgesiyle (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi) uygulanır; belge yoksa Diğer Ülkeler oranı alınır.'));
   if (satirlar.some(s => s.dto)) notlar.push(muted('Bu kodun dipnotunda DTÖ üyesi olmayan ülkeler için ayrı yükümlülük var. Üyeliği doğrulanmamış ülkelerde oran “—” olabilir; dipnotu görmek için ülkeyi seç.'));
-  if (satirlar.some(s => s.gv === null && !s.dto)) notlar.push(muted('“—”: bu GTİP için tabloda sayısal oran yok (ör. bileşime göre hesaplanan tarım ürünü); sıfır sayılmaz.'));
+  if (satirlar.some(s => s.gv === null && !s.gvIfade && !s.dto)) notlar.push(muted('“—”: bu GTİP için tabloda sayısal oran yok (ör. bileşime göre hesaplanan tarım ürünü); sıfır sayılmaz.'));
   return [giris, tablo, kapsam, ...notlar];
 }

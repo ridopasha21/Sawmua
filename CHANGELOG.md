@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 27.12.2026: Maktu ve bileşik gümrük vergisi (76 kod)
+
+- Saat, vermut, etil alkol, rom, tuz, el halısı, düz cam, sinema filmi gibi 76 kodda gümrük vergisi yalnız yüzdeyle alınmıyor (ör. 10,9 €/hl; %4,5, en az 0,3 ve en çok 0,8 €/adet). Bu kodlarda oran artık 3350 sayılı Karar'ın (II) sayılı listesinden geliyor.
+- Vergi Masası tutarı miktar, avro kuru ve gerekiyorsa alkol derecesiyle hesaplıyor; menşe ülkenin sütunu ve dipnotlar uygulanıyor. Ölçü ya da kur eksikse vergi sıfır sayılmıyor, KDV ve toplam verilmiyor. Araştırma kartı, menşe tablosu ve KEMT vergiyi metin olarak gösteriyor; KEMT'te tutar elle yazılıyor.
+- Düzeltme: 2207.10.90 kodlarında Norveç, İzlanda ve Faroe Adaları için %0 görünüyordu. Dipnot 9 gereği Diğer Ülkeler vergisi (19,2 €/hl) uygulanıyor. Aynı biçimde 2205, 2207 ve 2208'de Şili, Gürcistan, Arnavutluk, Kuzey Makedonya ve İran dipnotları da artık okunuyor.
+- Bu kodlarda İGV eklerinde yer almayan eşya için “İGV uygulanmaz” yazıyor; önceden kayıt yoktu.
+- Kapsam 2026. 9905, 9919, 9930 ve 9931'deki 14 kodun rejim listelerinde gümrük vergisi satırı yok; oran yazılmadı.
+
 ## 27.12.2026: Akademi derslerinde doğal ses
 
 - Ses kaydı hazır olan ders, “Dersi dinle” deyince cihazın sesi yerine yapay zekâyla üretilmiş doğal erkek sesle (Supertonic 3) okunuyor. İlk kayıt: 657, Ödevler, sorumluluklar ve yasaklar. Kaydı olmayan dersler cihazın sesiyle okunmaya devam ediyor.
@@ -28,6 +36,14 @@
 - Akademi'de ders ve konu özetleri, Mevzuat'ta belge ve maddeler “Dinle” düğmesiyle sesli okunuyor. Okunan paragraf işaretleniyor; alttaki çubukta duraklatma, önceki ve sonraki paragraf ve hız (0,5x–2x) var. Hız değişince okuma kaldığı yerden sürüyor, seçim bu cihazda saklanıyor.
 - Ses cihazın kendi Türkçe sesidir; sitede ses dosyası yok. Türkçe ses yoksa metin yabancı sesle okunmuyor, ne yapılacağı yazıyor.
 - “m.235”, tarih, yüzde, GTİP ve KDV gibi yazılışlar kulağa göre okunuyor; ekrandaki metin değişmiyor.
+
+## 27.12.2026: Döviz kuru hesaplara kendiliğinden geliyor
+
+- Vergi Masası, Gümrük Kıymeti ve TEV hesabında kur, işlem tarihine göre TCMB döviz satış kurundan öneri olarak dolar. Yolcu Muayenesi yalnız bugünün kurunu getirir; başka gün için elle yazılır. Altında bültenin tarihi ve numarası yazar. Elle yazılan kur ezilmez; TCMB kuru yanında düğmeyle sunulur.
+- İşlem gününden önceki son bülten alınır: TCMB kuru 15.30’da belirler, ertesi günkü Resmî Gazete yayımlar (GK m.30, GY m.57). Pazartesi için cuma bülteni gelir.
+- Gümrük Kıymeti’ne para birimi ve tescil tarihi alanları eklendi.
+- Kayıt 1.1.2024’ten başlar. Günün bülteni eksikse ya da bağlantı yoksa eski kur verilmez, alan boş kalır.
+- Kurları günlük bir GitHub görevi ayrı `kur-verisi` dalına yazar; `main` değişmez.
 
 ## 26.12.2026: Gıdalarda gümrük vergisi ve tarım payı
 

@@ -18,6 +18,7 @@ import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { payMetni, tarimPayi } from '../modules/tarim-payi.js';
+import { ozgulMetni, ozgulSatir } from '../modules/ozgul-gv.js';
 import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from '../modules/gumruk-tablosu.js';
 import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
@@ -812,7 +813,8 @@ function otomatikAlanlar(code,date,matches,importing){
     yaz('culture-amount','0',kulturDayanagi(date)+' ek listesi · Bu GTİP kapsamda değil');
     not.push('Kültür kesintisi: bu GTİP ek liste kapsamında değil, 0 yazıldı.');
   }
-  const gv=matches.find(r=>r.kind==='GV');
+  const gv=matches.find(r=>r.kind==='GV'), ozgul=gv?null:ozgulSatir(d,date);
+  if(ozgul)not.push('Gümrük vergisi '+ozgulMetni(ozgul.diger)+' (Diğer Ülkeler). TL tutarını GV satırına yaz; Vergi Masası miktar ve kurdan hesaplar.'+ozgul.notlar.map(n=>' '+n.metin).join(''));
   const emy=gv?.emy??null;
   if(emy&&Number(emy)>0&&bos('emy')){yaz('emy-rate',emy,gv.authority.split(',')[0]+', IV sayılı Liste');not.push('EMY %'+String(emy).replace('.',',')+' kayıttan dolduruldu.');}
   // Dipnotla gelen EMY (ton veya adet başına ya da “%25 veya en az … $”) kendiliğinden doldurulmaz; tutar elle girilir.
