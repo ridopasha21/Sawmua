@@ -369,6 +369,16 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Maviş'in ilk denetiminden sonra: 7480 sayılı Karar'ın ek mali yükümlülüğü `data/emy-7480.js` içinde, 31.01.2026'ya kadar uyarı ve elle giriş olarak durur (10804 kaldırdı). `import-gv-igv.py` artık İGV'nin harfli dipnotlarını da okur; 2025 ve 2026 dosyalarına eklendi, oranlar değişmedi. `uyarilar` 2026 verisinde de çalışır, `haric` alanı eklendi.
 - İkinci denetimden sonra: 2026'da açılan ve vergisi artmış görünen kodlar Ocak'ta elle; 7007 ve 7020'nin A.TR dipnotu (22) Ocak'ta teyit uyarısıyla gösterilir.
 
+### 26.12.2026 · Claude · Döviz kuru
+
+- Seçim ve alan `modules/kur.js` (`kurSec`, `kurGetir`, `kurAlani`); `hesap/`, `kiymet/`, `yolcu/`, `muayene-kontrol/tev.js` kullanır. Hesap motorları değişmedi.
+- TCMB adresi tarayıcıdan okumaya izin vermiyor (CORS başlığı yok). `.github/workflows/kur.yml` günde yedi kez `scripts/kur-guncelle.mjs` ile `kur-verisi` dalındaki yıl dosyalarını yeniler; sayfalar oradan okur. `main`'e yazılmaz.
+- `kontrol`: bülteni ya da tatil olduğu kesinleşen son gün. İşlem gününe kadar kontrol edilmemiş hafta içi gün varsa kur verilmez. Hafta içi 404 tek başına tatil sayılmaz: sonraki bültenin numarası ya da `today.xml` doğrulamazsa görev durur, gün kesinleşmez.
+- İşlem gününden önceki son bülten kuralı TCMB'nin 15.30 ilanına ve Resmî Gazete'nin ertesi gün yayımına dayanır; “yürürlükte olan kur” için günü açıkça yazan bir Bakanlık metni bulunamadı, BİLGE'nin gün seçimi doğrulanmadı. Bu yüzden ekranda “öneri” yazar.
+- TCMB'ye bazı GitHub sunucularından bağlanılamıyor (zaman aşımı); görev düşerse sonraki deneme başka sunucuda çalışır. Kayıt eksikken sayfa kur önermez.
+- Tarım payının avro kuru (`tpKur`) elle kalır: hangi günün kuru olduğuna dair dayanak bulunamadı. Kıymet avroysa kıymetin kuru kullanılır.
+- Tarayıcı testlerinde kur `e2e/ortak.js` içindeki deneme kurlarından gelir.
+
 ### 26.12.2026 · Claude → Maviş · İşlenmiş tarım ürünlerinde GV ve tarım payı
 
 - `data/tarim-payi-2026.js` (üreten: `scripts/import-tarim-payi.py`), `modules/tarim-payi.js`. 3350 sayılı Karar m.9/4 ve m.10/4, (III) sayılı liste, Tablo 1 ve Tablo 2.

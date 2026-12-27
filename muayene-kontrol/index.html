@@ -59,6 +59,7 @@
         <label>İhracat beyannamesi tescil tarihi <input id="tev-tarih" type="date" required></label>
         <label>Tescil tarihindeki TCMB USD satış kuru (TL) <input id="tev-kur" inputmode="decimal" maxlength="24" placeholder="ör. 40,1250"></label>
       </div>
+      <p id="tev-kur-not" class="muted" aria-live="polite" hidden></p>
       <div class="tev-kaydir" tabindex="0" role="region" aria-label="Yatay kaydırılabilir TEV hesap tablosu">
         <table class="tev-tablo" aria-label="TEV anapara tablosu">
           <thead><tr><th scope="col">İthal girdi / GTİP</th><th scope="col">Kullanılan kıymet (USD)</th><th scope="col">Uygulanacak GV (%)</th><th scope="col">TKF (TL; yoksa 0)</th><th scope="col">TEV anapara (TL)</th><th scope="col">İşlem</th></tr></thead>

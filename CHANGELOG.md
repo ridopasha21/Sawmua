@@ -23,6 +23,14 @@
 - Ses cihazın kendi Türkçe sesidir; sitede ses dosyası yok. Türkçe ses yoksa metin yabancı sesle okunmuyor, ne yapılacağı yazıyor.
 - “m.235”, tarih, yüzde, GTİP ve KDV gibi yazılışlar kulağa göre okunuyor; ekrandaki metin değişmiyor.
 
+## 27.12.2026: Döviz kuru hesaplara kendiliğinden geliyor
+
+- Vergi Masası, Gümrük Kıymeti ve TEV hesabında kur, işlem tarihine göre TCMB döviz satış kurundan öneri olarak dolar. Yolcu Muayenesi yalnız bugünün kurunu getirir; başka gün için elle yazılır. Altında bültenin tarihi ve numarası yazar. Elle yazılan kur ezilmez; TCMB kuru yanında düğmeyle sunulur.
+- İşlem gününden önceki son bülten alınır: TCMB kuru 15.30’da belirler, ertesi günkü Resmî Gazete yayımlar (GK m.30, GY m.57). Pazartesi için cuma bülteni gelir.
+- Gümrük Kıymeti’ne para birimi ve tescil tarihi alanları eklendi.
+- Kayıt 1.1.2024’ten başlar. Günün bülteni eksikse ya da bağlantı yoksa eski kur verilmez, alan boş kalır.
+- Kurları günlük bir GitHub görevi ayrı `kur-verisi` dalına yazar; `main` değişmez.
+
 ## 26.12.2026: Gıdalarda gümrük vergisi ve tarım payı
 
 - Çikolata, şekerleme, bisküvi, makarna, dondurma gibi 198 kodda gümrük vergisi artık kendiliğinden geliyor. Bu kodlar 3350 sayılı Karar'ın (III) sayılı listesinde (işlenmiş tarım ürünleri) ve siteye daha önce alınmamıştı.
