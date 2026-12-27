@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 // Yan menüsü olan bütün sayfalar ana sayfadaki araç listesinin aynısını gösterir; yalnız kendi sayfası işaretlidir.
-const SAYFALAR = ['index.html', 'vergi/index.html', 'alkol-tutun/index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html', 'yolcu/index.html', 'kargo/index.html', 'sorf/index.html', 'hesap/index.html', 'oyunlar/index.html', 'tanitim/index.html', 'mevzuat/index.html', 'akademi/index.html', 'mense/index.html', 'kiymet/index.html'];
+const SAYFALAR = ['index.html', 'vergi/index.html', 'alkol-tutun/index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html', 'yolcu/index.html', 'kargo/index.html', 'sorf/index.html', 'hesap/index.html', 'oyunlar/index.html', 'tanitim/index.html', 'mevzuat/index.html', 'akademi/index.html', 'mense/index.html', 'kiymet/index.html', 'rehber/index.html'];
 const oku = dosya => {
   const html = readFileSync(new URL('../' + dosya, import.meta.url), 'utf8');
   const nav = html.slice(html.indexOf('<nav class="nav-list"'), html.indexOf('</nav>', html.indexOf('<nav class="nav-list"')));

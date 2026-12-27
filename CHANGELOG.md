@@ -52,6 +52,12 @@
 - 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
 - Liste resmî dosyadan yeniden üretildi; başka kayıt değişmedi.
 
+## 26.12.2026: Rehberler ve “İlk ithalat ve ihracat”
+
+- Yeni sayfa `rehber/`: ilk kez işi olan vatandaş ve firma için sade anlatım. İlk rehber, kimin beyan vereceğini, BİLGE kodu, YKTS, ihracatçı birliği ve TAREKS kayıtlarını, ithalat ve ihracatın adımlarını sırayla anlatır.
+- Her adımın altında dayanağı var: kitaplıktaki madde ya da resmî sayfa. Güncel resmî karşılığı bulunamayan bilgi “Doğrulanmadı” kutusunda yazıyor. Oran ve ceza tutarı yazılmadı.
+- Sayfa menüde yok, site aramasından açılıyor. Vergi, önlem ve hesap değişmedi.
+
 ## 26.12.2026: Takip listem önlem değişikliğini de haber veriyor
 
 - Takibe alınan GTİP'te artık dört verginin yanında gözetim, damping, korunma, ürün güvenliği denetimi, ithal izni, ihtisas gümrüğü, tarife kontenjanı, kullanılmış eşya, askıya alma ve nihai kullanım kayıtları da izleniyor. Eklenen, listeden çıkan ve ayrıntısı değişen kayıt ayrı ayrı yazılıyor; Araştırma'nın bölüm bağlantısında değişen kod sayısı görünüyor.

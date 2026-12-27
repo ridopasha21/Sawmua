@@ -1,0 +1,4 @@
+// Rehberlerin listesi. Yeni rehber: data/rehber/<id>.js dosyası ve buraya bir satır; site aramasına (data/site-arama.js) da eklenir.
+export const REHBERLER = Object.freeze([
+  { id: 'ilk-ticaret', ad: 'İlk ithalat ve ihracat', ozet: 'Kim beyan verir, hangi kayıt ve izin gerekir, eşya gümrükten nasıl geçer?' },
+]);
