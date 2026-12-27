@@ -1,0 +1,6 @@
+Sesler: Yazgı TTS 1, yerleşik erkek anlatıcı male-01.
+Erkam Kavak, Apache License 2.0 (model ve kod).
+Model: https://huggingface.co/erkamk/yazgi-tts-1/tree/744c2a5101cc53c482fcc9a6202287b359d55017
+Lisans ve eğitim verisi atıfları: LICENSE, NOTICE ve ATTRIBUTION.md (yukarıdaki sürümde).
+Bu klasörde model, ses profili veya eğitim verisi dağıtılmaz. Kayıtlar özgün eğitim notlarının yapay sesle okunmuş hâlidir.
+Mevzuat ve içtihat dayanaklarına Hukuki Güvence sayfasındaki kayıt bağlantılarından erişilebilir.

@@ -2,7 +2,6 @@
 // 3350 sayılı Karar, II sayılı liste: gümrük vergisi yüzde olmayan satırlar. satirlar: sayfa sırası|Excel satırı|sütunlar|dipnotlar.
 // İfade: “N%” gümrük kıymetinin yüzdesi, “N/birim” avro; “+” toplanır, “>” en az, “<” en çok. Birimler: vol (hektolitredeki her %1 alkol),
 // hl (hektolitre), ton (1000 kg net), brut (100 kg brüt), metre (100 m), m2, adet. Düz sayı yüzde orandır.
-// gecis: “bitis” gününe kadar (dahil) sütunun eski oranı; koda uyan ilk kayıt geçerlidir.
 export const OZGUL_GV_2026 = Object.freeze({
   meta: {"karar": "3350 sayılı Karar", "liste": "II sayılı Liste", "dosya": "3350-konsolide.zip", "sha256": "64d1f61526ac670afd044a3ee7357cf339b616b78f729e8accbd563f95e66c7e", "url": "https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip", "kontrol": "2026-12-26"},
   sayfalar: [
@@ -23,7 +22,6 @@ export const OZGUL_GV_2026 = Object.freeze({
     "5": {},
     "6": {"1": "DTÖ üyesi olmayan ülkeler (Azerbaycan Cumhuriyeti hariç) için %20 uygulanır."},
   },
-  gecis: [{"bitis": "2026-01-31", "sutun": "KATAR", "onek": "5701", "oran": "1.1%<0.4/m2", "dayanak": "10790 sayılı Karar geçici m.1"}, {"bitis": "2026-01-31", "sutun": "KATAR", "onek": "", "oran": "0", "dayanak": "10790 sayılı Karar geçici m.1"}],
   satirlar: {
     "210690200000": "0|155|0,0,0,13.84%>0.8/vol,17.3%>1/vol,0,0,12.1,17.3%>1/vol|5",
     "220510100000": "0|173|0,0,0,0,10.9/hl,0,0,7.6/hl,10.9/hl|2.5",

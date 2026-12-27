@@ -42,9 +42,9 @@ def main():
     ap.add_argument('--baslangic', required=True); ap.add_argument('--bitis', required=True); ap.add_argument('--kontrol', required=True)
     ap.add_argument('--karar', required=True, type=int); ap.add_argument('--url', required=True)   # her yıl değişir, öntanımlı yok
     # Eski yıl (docs/veri-betikleri.md): çıktı klasörü, resmî ZIP, sanayi listesinin o yılki 2. sütunu ve grubu farklı ülkeler.
-    ap.add_argument('--cikti'); ap.add_argument('--resmi-zip'); ap.add_argument('--sutun2', default='KATAR'); ap.add_argument('--ulke-gruplari', type=json.loads)
+    ap.add_argument('--cikti'); ap.add_argument('--resmi-zip'); ap.add_argument('--sutun2', default='KATAR'); ap.add_argument('--sanayi'); ap.add_argument('--ulke-gruplari', type=json.loads)
     a = ap.parse_args()
-    gvu.SANAYI['2'] = a.sutun2
+    gvu.sanayi_sutunlari(a.sanayi, a.sutun2)
     z = zipfile.ZipFile(a.zip3351)
     sayfalar, satirlar, dipnotlar, log = [], {}, {}, []
     for name in sorted(z.namelist()):

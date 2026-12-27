@@ -14,7 +14,8 @@ export function donemBul(tarih) {
 const kumeler = new Map();
 /** Dönemin cetvelindeki 12 haneli kodlar. Eski yılda cetvel, GV tablosundaki kodlar ile tabloda oranı olmayan kodların (`ekKodlar`) toplamıdır. */
 export function donemKodlari(donem) {
-  if (!kumeler.has(donem)) kumeler.set(donem, new Set(donem.kodlar ? kodlariCoz(donem.kodlar) : [...gvKodlari(donem.gumruk), ...kodlariCoz(donem.ekKodlar)]));
+  if (!kumeler.has(donem)) kumeler.set(donem, new Set(donem.kodlar ? kodlariCoz(donem.kodlar)
+    : [...gvKodlari(donem.gumruk), ...kodlariCoz(donem.ekKodlar)].filter(d => !Object.hasOwn(donem.degisiklik.kaldirilan, d))));
   return kumeler.get(donem);
 }
 

@@ -2,14 +2,13 @@
 satırları bütün ülke sütunlarıyla içeri alır. import-gv-igv.py bu satırları almaz.
 
 Kullanım:
-  python3 scripts/import-ozgul-gv.py REJİM.zip --yil 2026 --kontrol 2026-12-26 --url <zip adresi> \
-      --gecis "2026-01-31:KATAR:5701:1.1%<0.4/m2:10790 sayılı Karar geçici m.1" --gecis "2026-01-31:KATAR::0:10790 sayılı Karar geçici m.1"
+  python3 scripts/import-ozgul-gv.py REJİM.zip --yil 2026 --kontrol 2026-12-26 --url <zip adresi>
 
 Çıktı: data/ozgul-gv-YYYY.js (üretilmiş dosya; elle düzenlenmez). Yeni yılın dosyası data/donemler.js içinde o döneme bağlanır.
 Kurallar:
 - Tanınmayan hücre, başlık ya da dipnot işlemi durdurur; bilinmeyen değer sıfır yazılmaz.
-- --gecis bitiş:sütun:kod öneki:eski oran:dayanak. O güne kadar (gün dahil) sütunun eski oranı geçerlidir (artan vergide geçici madde);
-  uyan ilk kayıt uygulanır, boş önek bütün satırlardır. Eski oran bir önceki yılın rejim dosyasından okunur.
+- Yılbaşında artan vergide geçici madde eski oranı bir süre korur; betik bunu yazmaz. Önceki yılın listesiyle sütun sütun karşılaştırılır.
+  Sütun numaralarının ülkesi yıldan yıla değişir (2 numara 2025'te Venezuela, 2026'da Katar): “İçindekiler ve Kısaltmalar” belgesinden okunur.
 Gerekli: openpyxl.
 """
 import argparse, hashlib, io, json, re, zipfile
@@ -73,7 +72,6 @@ def basliklar(rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('zip'); ap.add_argument('--yil', required=True); ap.add_argument('--kontrol', required=True); ap.add_argument('--url', required=True)
-    ap.add_argument('--gecis', action='append', default=[])
     a = ap.parse_args()
     sayfalar, satirlar, dipnotlar = [], {}, {}
     z = zipfile.ZipFile(a.zip)
@@ -101,7 +99,6 @@ def main():
                     sayfalar.append({'sayfa': ws.title.strip(), 'sutunlar': bas})
                 dipnotlar.setdefault(sira, {}).update({n: metin[n] for n in notlar})
                 satirlar[kod] = f"{sira}|{i}|{','.join(h[0] for h in hucre)}|{'.'.join(notlar)}"
-    gecis = [dict(zip(('bitis', 'sutun', 'onek', 'oran', 'dayanak'), g.split(':', 4))) for g in a.gecis]
     j = lambda v: json.dumps(v, ensure_ascii=False)
     meta = {'karar': '3350 sayılı Karar', 'liste': 'II sayılı Liste', 'dosya': Path(a.zip).name, 'sha256': hashlib.sha256(Path(a.zip).read_bytes()).hexdigest(), 'url': a.url, 'kontrol': a.kontrol}
     hedef = DATA / f'ozgul-gv-{a.yil}.js'
@@ -109,10 +106,9 @@ def main():
         '// 3350 sayılı Karar, II sayılı liste: gümrük vergisi yüzde olmayan satırlar. satirlar: sayfa sırası|Excel satırı|sütunlar|dipnotlar.\n'
         '// İfade: “N%” gümrük kıymetinin yüzdesi, “N/birim” avro; “+” toplanır, “>” en az, “<” en çok. Birimler: vol (hektolitredeki her %1 alkol),\n'
         '// hl (hektolitre), ton (1000 kg net), brut (100 kg brüt), metre (100 m), m2, adet. Düz sayı yüzde orandır.\n'
-        '// gecis: “bitis” gününe kadar (dahil) sütunun eski oranı; koda uyan ilk kayıt geçerlidir.\n'
         f'export const OZGUL_GV_{a.yil} = Object.freeze({{\n  meta: {j(meta)},\n  sayfalar: [\n' + ''.join(f'    {j(s)},\n' for s in sayfalar) + '  ],\n'
         '  dipnotlar: {\n' + ''.join(f'    {j(str(k))}: {j(v)},\n' for k, v in sorted(dipnotlar.items())) + '  },\n'
-        f'  gecis: {j(gecis)},\n  satirlar: {{\n' + ''.join(f'    {j(k)}: {j(v)},\n' for k, v in sorted(satirlar.items())) + '  },\n});\n', encoding='utf-8')
+        '  satirlar: {\n' + ''.join(f'    {j(k)}: {j(v)},\n' for k, v in sorted(satirlar.items())) + '  },\n});\n', encoding='utf-8')
     print(f'{len(satirlar)} GTİP · {len(sayfalar)} sayfa → {hedef.name}')
 
 

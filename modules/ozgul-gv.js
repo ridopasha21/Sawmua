@@ -18,7 +18,6 @@ export function ozgulSatir(gtip, tarih) {
   const d = rakam(gtip), veri = DONEMLER.map(x => x.gumruk).find(x => x.ozgulGv && tarih >= (x.onceki?.ilkGun ?? x.META.gv.baslangic) && tarih <= x.META.gv.bitis)?.ozgulGv;
   if (!veri || !Object.hasOwn(veri.satirlar, d)) return null;
   const [sira, satir, oranlar, dip] = veri.satirlar[d].split('|'), sayfa = veri.sayfalar[+sira], v = oranlar.split(',');
-  sayfa.sutunlar.forEach((g, i) => { const x = veri.gecis.find(k => tarih <= k.bitis && g.includes(k.sutun) && d.startsWith(k.onek)); if (x) v[i] = x.oran; });
   return { satir, sayfa: sayfa.sayfa, sutunlar: sayfa.sutunlar, oranlar: v, diger: v.at(-1), notlar: (dip ? dip.split('.') : []).map(no => ({ no, metin: veri.dipnotlar[sira][no] })),
     karar: veri.meta.karar, liste: veri.meta.liste, url: veri.meta.url, kontrol: veri.meta.kontrol };
 }

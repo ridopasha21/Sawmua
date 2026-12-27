@@ -58,10 +58,18 @@ test('ülke sütunları ve dipnotlar', () => {
   assert.equal(ulke(DTO_CAM, 'Irak'), null); assert.equal(ulke(DTO_CAM, 'Çin'), '%4,4 (en az 0,4 €/100 kg brüt)');
 });
 
-test('Ocak 2026: Katar’da artan vergi 1 Şubat’ta başlar (10790 geçici m.1)', () => {
-  assert.equal(ulke(SAAT, 'Katar', '2026-01-31'), '0'); assert.equal(ulke(HALI, 'Katar', '2026-01-31'), '%1,1 (en çok 0,4 €/m²)');
-  assert.equal(ulke(SAAT, 'Katar', '2026-02-01'), ulke(SAAT, 'Çin')); assert.equal(ulke(HALI, 'Katar', '2026-02-01'), '%8 (en çok 2,8 €/m²)');
-  assert.equal(ulke(SAAT, 'Çin', '2026-01-02'), ulke(SAAT, 'Çin'));
+test('Ocak 2026: hiçbir sütunda vergi artmadı, 1 Ocak’tan başlayarak 2026 oranı geçerlidir', () => {
+  // Katar bu kodlarda 2025’te de Diğer Ülkeler vergisindeydi: 10130 sayılı Karar’ın Katar listesinde 76 kodun hiçbiri yok.
+  const u25 = JSON.parse(readFileSync(new URL('../data/arsiv/2025/ulkeler.json', import.meta.url), 'utf8'));
+  const katar = u25.sutunDegisim.find(x => x.karar === 10130), kodlar = new Set();
+  for (const g of Object.values(katar.oranlar).flatMap(x => x.split('|'))) { const [bas, son] = g.split(':'); for (const k of son.split(',')) kodlar.add(bas.replace('.', '') + k); }
+  assert.ok(kodlar.size > 4000 && kodlar.has('250100100000'));
+  for (const d of Object.keys(V.satirlar)) {
+    assert.ok(!kodlar.has(d), d);
+    for (const u of ['Katar', 'Venezuela', 'Birleşik Arap Emirlikleri', 'Çin']) assert.equal(ulke(d, u, '2026-01-02'), ulke(d, u), d + ' ' + u);
+  }
+  assert.equal(ulke(TUZ, 'Katar', '2026-01-31'), '2,6 €/1000 kg net'); assert.equal(ulke(HALI, 'Katar', '2026-01-31'), '%8 (en çok 2,8 €/m²)');
+  assert.equal(ulke(HALI, 'Venezuela', '2026-01-02'), '0');                                 // 2025’te %1,1 (en çok 0,4 €/m²); düştü
   assert.equal(ozgulSatir(SAAT, '2025-12-31'), null); assert.equal(ozgulSatir(SAAT, '2027-01-01'), null);
 });
 
