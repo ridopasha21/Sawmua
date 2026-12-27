@@ -10,7 +10,7 @@
 
 ## 27.12.2026: Akademi derslerinde doğal ses
 
-- Ses kaydı hazır olan ders, “Dersi dinle” deyince cihazın sesi yerine yapay zekâyla üretilmiş doğal erkek sesle (Supertonic 3) okunuyor. İlk kayıt: 657, Ödevler, sorumluluklar ve yasaklar. Kaydı olmayan dersler cihazın sesiyle okunmaya devam ediyor.
+- Ses kaydı hazır olan ders, “Dersi dinle” deyince cihazın sesi yerine yapay zekâyla üretilmiş doğal erkek sesle (Supertonic 3) okunuyor. İlk 24 konu: 657, Anayasa, 4458, 4982, 3071, 2577, 5176 ve Disiplin Yönetmeliği’nin bütün konuları ile 3628’in mal bildirimi konusu. Kaydı olmayan dersler cihazın sesiyle okunmaya devam ediyor.
 - Dersin metni değişirse eski kayıt çalınmıyor. Sesin yapay olduğu ve lisansı düğmenin yanında yazıyor.
 - Düzeltme: sesli okuma, anlatım düzeyi düğmelerinin adlarını ders metni gibi okuyordu; artık atlıyor.
 

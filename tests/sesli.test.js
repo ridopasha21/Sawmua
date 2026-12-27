@@ -74,4 +74,5 @@ test('Ders kaydı: dizindeki her kaydın dosyası vardır, saniyeler artar', () 
 test('Ders kaydı: sayılar yazıyla söylenir', () => {
   assert.equal(sayi(1999), 'bin dokuz yüz doksan dokuz'); assert.equal(sayi(200000), 'iki yüz bin'); assert.equal(sayi(15481), 'on beş bin dört yüz seksen bir');
   assert.equal(sesMetni('241 inci maddenin 2. fıkrası, m.12, %18’i, 15’inci gün'), 'iki yüz kırk birinci maddenin ikinci fıkrası, madde on iki, yüzde on sekizi, on beşinci gün');
+  assert.equal(sesMetni('234 = VErgi kaybı, 1 + 1; CIF kıymeti, AYM 15, İL'), 'iki yüz otuz dört eşittir Vergi kaybı, bir artı bir; sif kıymeti, a ye me on beş, il');
 });
