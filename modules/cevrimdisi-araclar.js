@@ -22,7 +22,7 @@ export function aracPaketi(ad) {
   if (ad === 'avci') ekle('data/tarife/karistirma.json', 'data/ebti/index.json', 'data/cross/kararlar.json');
   if (emsal.includes(ad)) ekle('data/ebti/index.json', 'data/ebti/fotograf.json', 'data/cross/kararlar.json');
   if (kitaplik.includes(ad)) ekle(mvz + 'dizin.json');
-  if (ad === 'mevzuat') ekle(mvz + 'iliski.json', mvz + 'madde.json', ...GECMISI_OLAN.map(b => 'data/mevzuat-gecmis/' + b + '.json'));
+  if (ad === 'mevzuat') ekle(mvz + 'iliski.json', mvz + 'madde.json', mvz + 'is.json', ...GECMISI_OLAN.map(b => 'data/mevzuat-gecmis/' + b + '.json'));
   if (ad === 'oyunlar') ekle('data/tarife/oyun-pozisyon.json', 'data/mevzuat-soru/rejim.json', 'data/mevzuat-soru/genelge.json', 'oyunlar/gorsel.svg');
   if (ad === 'kart') ekle(...IZAHNAME.fasillar.map(f => 'data/tarife/izahname/' + f + '.json'), ...['gyk', ...IZAHNAME_BOLUMLERI.map(b => b[1])].map(f => 'data/tarife/izahname-genel/' + f + '.json'));
   if (ad === 'tanitim' || ad === 'kart') ekle('oyunlar/gorsel.svg');
