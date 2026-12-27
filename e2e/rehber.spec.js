@@ -10,3 +10,13 @@ test('rehber listesi, ilk ticaret rehberi ve dayanak bağlantısı', async ({ pa
   await page.locator('#ilk-karar').getByRole('link', { name: 'Gümrük Kanunu m.5' }).click();
   await expect(page).toHaveURL(/mevzuat\/#belge=1\.5\.4458&m=5/);
 });
+
+test('Haklarım rehberi: madde ve Hukuki Güvence bağlantısı çalışır', async ({ page }) => {
+  await page.goto('/rehber/?konu=haklarim');
+  await expect(page.locator('#rehber-baslik')).toHaveText('Haklarım: vergiye itiraz ve iade');
+  await expect(page.locator('.rehber-bolum')).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect(page.locator('#hak-itiraz').getByRole('link', { name: 'Gümrük Kanunu m.242' }).first()).toHaveAttribute('href', '../mevzuat/#belge=1.5.4458&m=242');
+  await page.locator('#hak-dava').getByRole('link', { name: /Hukuki Güvence/ }).click();
+  await expect(page).toHaveURL(/hukuki-guvence\/$/);
+});
