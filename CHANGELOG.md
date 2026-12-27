@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 26.12.2026: Mevzuat yapılan işe göre başlıklarla açılıyor
+
+- Mevzuat sayfası on başlıkla açılıyor: ithalat, ihracat, transit ve antrepo, eşyanın kodu, kıymeti ve menşei, vergi, ek önlemler, izinler, yolcu ve taşıt, ceza ve itiraz, müşavir ve gümrük idaresi. Dokununca alt başlıklar geliyor, yürürlükteki belgeler üstte duruyor. Arama ve süzgeçler duruyor; süzgeçler artık bilgisayarda da kapalı başlıyor.
+- Bir belge birden çok başlıkta olabilir. Konusu adından, Kanun ve Yönetmelik maddelerine atfından, değiştirdiği belgeden ya da metninden kesin çıkmayan belge başlığa konmadı, “sınıflanmadı” diye ayrı listeleniyor.
+- Günlük güncelleme yeni belgeleri de aynı kurallarla ayırıyor (`scripts/mevzuat_is.py`).
+
 ## 27.12.2026: Akademi ve Mevzuat'ta sesli anlatım
 
 - Akademi'de ders ve konu özetleri, Mevzuat'ta belge ve maddeler “Dinle” düğmesiyle sesli okunuyor. Okunan paragraf işaretleniyor; alttaki çubukta duraklatma, önceki ve sonraki paragraf ve hız (0,5x–2x) var. Hız değişince okuma kaldığı yerden sürüyor, seçim bu cihazda saklanıyor.
