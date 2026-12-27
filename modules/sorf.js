@@ -80,7 +80,8 @@ export function vergiKisa(o) {
 // Sörf menşe seçmez. DÜ dışındaki pozitif dipnotlar olası eşleşmedir; sıfır dipnotu asla yükümlülük değildir.
 const DOLAR_BIRIM = /([1-9]\d*(?:\.\d{3})*(?:,\d+)?)\s*(?:\$|ABD Doları)\s*\/\s*(ton|adet)(?=\b|in\b)/giu;
 function emyOzeti(s, durum) {
-  const { oran, dip, kaynaklar } = s.emyBilgisi;
+  const { oran, pay, dip, kaynaklar } = s.emyBilgisi;
+  if (pay) return { durum, etiket: 'tarım payı ' + pay, metin: s.metin, kaynaklar, liste: s.liste ?? [] };
   const tutar = ({ metin }) => [...metin.matchAll(DOLAR_BIRIM)].map(m => m[1] + ' USD/' + m[2].toLowerCase());
   const ulkePozitif = dip.ulkeye.filter(n => tutar(n).length || /%\s*[1-9]\d*(?:[,.]\d+)?(?![\d.,])/u.test(n.metin));
   const olasi = durum === 'yok' && ulkePozitif.length > 0;

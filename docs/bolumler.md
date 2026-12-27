@@ -4,7 +4,7 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 
 | Bölüm | Sayfa | Motor | Veri | Not |
 |---|---|---|---|---|
-| Vergi Masası | `hesap/` | `modules/hesap-motoru.js` | | Hesabı `kemt/calculate.js` yapar; damping ve korunma yalnız uyarı olarak görünür, tutara eklenmez |
+| Vergi Masası | `hesap/` | `modules/hesap-motoru.js` | | Hesabı `kemt/calculate.js` yapar; damping ve korunma yalnız uyarı olarak görünür, tutara eklenmez. Tarım payı: `modules/tarim-payi.js`, `data/tarim-payi-2026.js`; EMY satırında durur |
 | Araştırma | `kart/` | `modules/izahname.js` | `data/tarife/izahname/` | İzahname metni `kaynak/izahname/NN.txt`’den `scripts/izahname.py` ile üretilir; Genel Yorum Kuralları ve bölüm açıklamaları `kaynak/izahname/genel/` → `data/tarife/izahname-genel/`. GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı. Ne sormalı (`kart/soru.js`, `modules/ayirt-edici.js`), Gerekçe sayfası (`kart/gerekce.js`), Kararlarım (`modules/kararlar.js`, yalnız tarayıcıda) |
 | Takip listem | `kart/` (ayrı sayfası yok) | `modules/takip.js`, `modules/gtip-karti.js` (`takipFarki`) | yalnız tarayıcıda (`sawmua-takip-v1`) | Vergi ve önlem özeti saklanır, sonraki açılışta karşılaştırılır. Özetin yazılışı değişirse `OZET_SURUMU` artırılır; yoksa herkese yanlış “değişti” çıkar. Okunamayan ya da dönemi dolan liste fark sayılmaz |
 | Yıllara göre tarife | `tarife-yil/` | `modules/korelasyon.js`, `modules/tarife-agaci.js` | `data/tarife/yillar.json`, `data/tarife/korelasyon/` | 26.12.2026, proje sahibinin isteği. Yıl seçilir, o yılın ağacı gelir; yıllar arası kod değişikliği ağaçta ve Araştırma kartında işaretlenir. Karşılık tahmin edilmez: resmî tablo yoksa hangi ölçüyle bulunduğu yazılır. Yeni yıl `scripts/tarife-yili.mjs`, geçmiş yıllar `scripts/tarife-gecmis.mjs` ile eklenir. Kod, geçişler boyunca izlenip bugünkü olası karşılığı gösterilir; cetveli olmayan yıl “eksik” yazar. Menüde değil; Araştırma ve Tarife çalışma’dan açılır |
@@ -23,6 +23,7 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 | Site araması | her sayfa (`index.html` en üst, diğerlerinde “Ara” düğmesi) | `modules/site-arama.js`, ekran `modules/site-arama-ekran.js`, adresten yer açma `modules/yer-ac.js` | `data/site-arama.js` | 26.12.2026, proje sahibinin isteği. Yeni sayfa, sekme ya da hesap formu bu listeye bir satırla eklenir; unutulursa `tests/site-arama.test.js` durur. Eşya adını `modules/gtip-ad-arama.js`, belgeyi `modules/mevzuat-kutuphane.js` arar |
 | Mevzuat | `mevzuat/` | `modules/mevzuat-kutuphane.js` | `data/mevzuat/` | 23.12.2026, proje sahibinin isteği; belgeler arası dayanak, değişiklik, kaldırma ve atıf bağları |
 | Akademi | `akademi/` | `modules/akademi.js` | `data/akademi/` | 24.12.2026, proje sahibinin isteği: görevde yükselme, gümrük müşavirliği ve müşavir yardımcılığı sınavları. Denetim `node scripts/akademi-denetle.mjs`; soru eklemeden önce `docs/ortak-calisma.md`’deki Akademi kaydı okunur |
+| Sesli anlatım | `akademi/` (ders, özet) ve `mevzuat/` (belge, madde) | `modules/sesli.js` (oynatıcı ve çubuk), `modules/sesli-metin.js` (okunuş, parçalama, hız ölçümü) | yok | 27.12.2026, proje sahibinin isteği. Tarayıcının kendi sesi (Web Speech API). Yeni kısaltmanın okunuşu `KISALTMA` listesine yazılır. Safari 2 değerini en yüksek hıza çevirir; bu yüzden orada hız, cümle süresi ölçülerek ayarlanır. iPhone’da ekran kilitlenince ses kesilebilir |
 | Oyunlar | `oyunlar/` | aşağıda | aşağıda | |
 
 ## Oyunlar
@@ -34,3 +35,5 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 - “Madde Madde”, “Rejim Dedektifi” ve “Genelge Ne Diyor?” soruları: `data/mevzuat-soru/`. Kanun ya da Yönetmelik metni yenilenince `node scripts/mevzuat-soru-denetle.mjs --askiya`.
 
 Menüde olmayan sayfalar silinmedi.
+
+Sesli rehber: Akademi ve Mevzuat'a ek olarak Muayene, Gümrük Kıymeti, Menşe, Hızlı Kargo, Yolcu ve Taşıt'ın seçili rehber sekmelerinde “Rehber metnini dinle” bulunur. Bunlar cihazın Türkçe konuşma sesini kullanır. Formlar ve kullanıcıya özel sonuçlar okunmaz. Hukuki Güvence'deki sesler önceden üretilmiş kayıt olarak çalınır. Kaynak metin ve atıf kaydın yanında yer alır.

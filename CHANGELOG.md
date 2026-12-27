@@ -1,5 +1,24 @@
 # Değişiklik geçmişi
 
+## 27.12.2026: Akademi ve Mevzuat'ta sesli anlatım
+
+- Akademi'de ders ve konu özetleri, Mevzuat'ta belge ve maddeler “Dinle” düğmesiyle sesli okunuyor. Okunan paragraf işaretleniyor; alttaki çubukta duraklatma, önceki ve sonraki paragraf ve hız (0,5x–2x) var. Hız değişince okuma kaldığı yerden sürüyor, seçim bu cihazda saklanıyor.
+- Ses cihazın kendi Türkçe sesidir; sitede ses dosyası yok. Türkçe ses yoksa metin yabancı sesle okunmuyor, ne yapılacağı yazıyor.
+- “m.235”, tarih, yüzde, GTİP ve KDV gibi yazılışlar kulağa göre okunuyor; ekrandaki metin değişmiyor.
+
+## 26.12.2026: Gıdalarda gümrük vergisi ve tarım payı
+
+- Çikolata, şekerleme, bisküvi, makarna, dondurma gibi 198 kodda gümrük vergisi artık kendiliğinden geliyor. Bu kodlar 3350 sayılı Karar'ın (III) sayılı listesinde (işlenmiş tarım ürünleri) ve siteye daha önce alınmamıştı.
+- Vergi Masası bu kodlarda tarım payını da hesaplıyor: 100 kg net ağırlık başına avro. Pay bileşime bağlıysa süt yağı, süt proteini, nişasta ve şeker oranı ya da bileşim kodu yazılıyor; kod Tablo 1'den, tutar Tablo 2'den geliyor. Menşe ülkenin payı ve dipnotlar da uygulanıyor; tıbbi mama, nihai kullanım ve Güney Kore nudılı gibi şarta bağlı muafiyetler soruluyor.
+- Tarım payı ek mali yükümlülük olarak KDV matrahına giriyor. Net kilo, kur ya da bileşim yazılmadıkça sıfır sayılmıyor, KDV ve toplam da verilmiyor.
+- KEMT'te tutar EMY satırına elle yazılıyor; sütunlar değişmedi. Araştırma kartı ve Sörf payı metin olarak gösteriyor.
+- Kapsam 01.02.2026 – 31.12.2026. Daha eski tarihte ve Bosna-Hersek'in tarım payında (tabloda yazmıyor) giriş elle.
+
+## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
+
+- 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
+- Liste resmî dosyadan yeniden üretildi; başka kayıt değişmedi.
+
 ## 26.12.2026: Rehberlere “BTB başvurusu”
 
 - Ürünün gümrük kodunu resmen sormanın yolu: hazırlık, yetkili altı bölge müdürlüğü, internetten ve kâğıt formla başvuru, 3 aylık sonuç süresi, itiraz, 6 yıllık geçerlilik. Site aramasından “btb başvurusu” ile açılır.
@@ -10,11 +29,6 @@
 - Yeni sayfa `rehber/`: ilk kez işi olan vatandaş ve firma için sade anlatım. İlk rehber, kimin beyan vereceğini, BİLGE kodu, YKTS, ihracatçı birliği ve TAREKS kayıtlarını, ithalat ve ihracatın adımlarını sırayla anlatır.
 - Her adımın altında dayanağı var: kitaplıktaki madde ya da resmî sayfa. Güncel resmî karşılığı bulunamayan bilgi “Doğrulanmadı” kutusunda yazıyor. Oran ve ceza tutarı yazılmadı.
 - Sayfa menüde yok, site aramasından açılıyor. Vergi, önlem ve hesap değişmedi.
-
-## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
-
-- 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
-- Liste resmî dosyadan yeniden üretildi; başka kayıt değişmedi.
 
 ## 26.12.2026: Takip listem önlem değişikliğini de haber veriyor
 
@@ -27,6 +41,12 @@
 
 - Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.
 - Siteye AB oranı alınmadı; vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Mevzuat’a dokuz tasarruflu yazı
+
+- Gümrükler Genel Müdürlüğünün kendi sitesindeki duyurularda yayımladığı dokuz yazı eklendi: NCTS Faz 5’e geçiş (altı yazı), Ukrayna plakalı taşıtlara süre uzatımı (23.05.2025 ve 24.12.2026) ve yetkilendirilmiş yükümlülerde karşılıklı tanıma için veri paylaşım onayı. Kitaplıkta 20 tasarruflu yazı oldu.
+- Metninde son günü yazan yazı, o gün geçince “Dönemi geçmiş” görünüyor. Hâlâ uygulandığı doğrulanamayan iki yazı “Doğrulanmadı” yazıyor.
+- Bakanlığın Tasarruflu Yazılar sayfasındaki 11 yazının metni resmî PDF’lerle yeniden karşılaştırıldı; fark yok.
 
 ## 26.12.2026: Ana sayfada yalnız arama
 
@@ -49,6 +69,14 @@
 - Petrol muafiyeti bölümüne CIF kıymet yazılınca petrol araması, petrol üretimi ve muafiyetsiz ithalatın GV, İGV, ÖTV ve KDV'si, ara toplamı ve bu kalemlerdeki farkı yan yana çıkıyor. Yalnız aynı 26 GTİP'te görünüyor.
 - “Doğrulanmadı” olan vergi toplama katılmıyor, ayrıca yazılıyor. Kaydı olmayan oran sıfır sayılmıyor; yazılana kadar ara toplam “Eksik”. 8705.20'de taşıtın kayıt ve tescile tabi olup olmadığı soruluyor: tabiyse ÖTV %4 ((II) sayılı liste, 87.05), değilse ÖTV yok. Elle yazılan oranla çıkan sonuç “varsayım” diye işaretli.
 - Alınmayan GV ve İGV, KDV matrahına girmiyor (3065 sayılı Kanun m.21/b). Öteki bölümlerin oranı ve hesabı değişmedi.
+
+## 26.12.2026: 2024 ve Ocak 2025 oranları
+
+- 31.01.2024'ten 31.12.2024'e kadar olan işlemlerde GV, İGV, menşe oranları, KDV ve listedeki ÖTV o yılın kaydından gelir. Yıl içindeki kararlar (8184, 8639, 8688, 8689, 8989, 9010, 9070, 9166) yürürlük günlerinde değişir. Ocak 2024'te GV ve İGV elle girilir: 1 Ocak'ta artan vergilerde 30 gün daha 2023'ün oranı geçerliydi, 2023 işlenmedi.
+- Ocak 2025 de kendiliğinden gelir. 1 Ocak 2025'te artan ya da yeni konan vergide 31.01.2025 dahil 2024'ün oranı uygulanır (9391 ve 9392 sayılı kararlar, geçici m.1); düşen vergide yeni oran 1 Ocak'tan geçerlidir. 2025'te açılan ve eski kodu tek olmayan 18 kodda o ay oran elle girilir.
+- Düzeltme (2025): 84, 85, 90 ve 96. fasıldaki 32 kodun dipnot metni eksikti. Bu yüzden bebek bezi gibi 13 kodda oran yüksek görünüyordu (ör. 9619.00.81.90.00'da %0 yerine %6,5).
+- Düzeltme (bugünü de etkiler): 7216'daki 31 çelik profil kodunda Ürdün, Suudi Arabistan ve Bahreyn gibi TPS-OIC ülkelerinin %15 oranı uygulanmıyor, Diğer Ülkeler oranı çıkıyordu.
+- Meksika, Güney Afrika, Japonya, Kanada ve Vietnam menşeli otomobil A.TR ile gelirse alınan ek mali yükümlülük (9079 sayılı Karar) artık hatırlatılır ve elle istenir.
 
 ## 26.12.2026: Ocak 2026 oranları ve birinci sütunun dipnotları
 

@@ -29,6 +29,13 @@ ADLAR = {'AB': 'AB', 'BK': 'BK', 'EFTA': 'EFTA', 'B-HER': 'B-HER', 'B-HER.': 'B-
          'EAGÜ': 'EAGÜ', 'ÖTDÜ': 'ÖTDÜ', 'GYÜ': 'GYÜ', 'DÜ': 'DÜ'}
 
 
+def sanayi_sutunlari(liste, sutun2):
+    """Sanayi listesinin o yılki numaralı sütunları: --sanayi 'S1,VNZ,…,DÜ' bütün sırayı, --sutun2 yalnız 2. sütunu değiştirir."""
+    SANAYI['2'] = sutun2
+    if liste:
+        SANAYI.clear(); SANAYI.update({str(i): g for i, g in enumerate(liste.split(','), 1)})
+
+
 def gts_sektor(z):
     """EK-2 (GYÜ) ve EK-4 (EAGÜ) ürün grubu listeleri: sektör (S-11a…) → GTİP önekleri ve aralıkları.
     Önek “4202”, aralık “95030035-95030099” biçimindedir. EK-1'deki hariç sektörler bu listelerle çözülür."""
@@ -178,10 +185,10 @@ def main():
     ap.add_argument('--baslangic', required=True); ap.add_argument('--bitis', required=True); ap.add_argument('--kontrol', required=True)
     ap.add_argument('--karar', required=True, type=int); ap.add_argument('--url', required=True)   # her yıl değişir, öntanımlı yok
     # Eski yıl (docs/veri-betikleri.md): çıktı klasörü, resmî ZIP, sanayi listesinin o yılki 2. sütunu ve grubu farklı ülkeler.
-    ap.add_argument('--cikti'); ap.add_argument('--resmi-zip'); ap.add_argument('--sutun2', default='KATAR'); ap.add_argument('--ulke-gruplari', type=json.loads)
+    ap.add_argument('--cikti'); ap.add_argument('--resmi-zip'); ap.add_argument('--sutun2', default='KATAR'); ap.add_argument('--sanayi'); ap.add_argument('--ulke-gruplari', type=json.loads)
     ap.add_argument('--yilbasi-zip')      # konsolide tablodan önce kalkan kodların sütun dipnotları için yılbaşı Excel'i
     a = ap.parse_args()
-    SANAYI['2'] = a.sutun2
+    sanayi_sutunlari(a.sanayi, a.sutun2)
     cikti = Path(a.cikti) if a.cikti else OUT
     cikti.mkdir(parents=True, exist_ok=True)
     z = zipfile.ZipFile(a.zip3350)

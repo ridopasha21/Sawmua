@@ -2,11 +2,13 @@
 // Ülke grupları resmî “İçindekiler ve Kısaltmalar” belgesinden ve EK-1'den (GTS ülkeleri) alınmıştır.
 // Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır; belge yoksa Diğer Ülkeler oranı geçerlidir.
 
+import { payMetni, tarimPayi } from './tarim-payi.js';
+
 export const GRUP_ADLARI = Object.freeze({
   S1: 'AB, EFTA ve serbest ticaret anlaşması ülkeleri (sanayi listesi 1. sütun)', KATAR: 'Katar (sanayi listesi 2. sütun)', BAE: 'Birleşik Arap Emirlikleri',
   EAGÜ: 'En Az Gelişmiş Ülkeler (GTS)', ÖTDÜ: 'Özel Teşvik Düzenlemesi Ülkeleri (GTS)', GYÜ: 'Gelişme Yolundaki Ülkeler (GTS)', DÜ: 'Diğer Ülkeler',
   AB: 'Avrupa Birliği', BK: 'Birleşik Krallık', EFTA: 'EFTA', 'B-HER': 'Bosna-Hersek', 'F.ADA': 'Faroe Adaları', 'G.KORE': 'Güney Kore', MLZ: 'Malezya',
-  KOS: 'Kosova', İRAN: 'İran (yalnız İGV Ek-3)', SNG: 'Singapur', VNZ: 'Venezuela', GÜR: 'Gürcistan', 'TPS-OIC': 'TPS-OIC (İİT tercihli ticaret sistemi)', 'D-8': 'D-8 (Gelişen Sekiz Ülke)',
+  KOS: 'Kosova', İRAN: 'İran', SNG: 'Singapur', VNZ: 'Venezuela', GÜR: 'Gürcistan', 'TPS-OIC': 'TPS-OIC (İİT tercihli ticaret sistemi)', 'D-8': 'D-8 (Gelişen Sekiz Ülke)',
 });
 
 const AB = ['Almanya', 'Avusturya', 'Belçika', 'Bulgaristan', 'Çekya', 'Danimarka', 'Estonya', 'Finlandiya', 'Fransa', 'Güney Kıbrıs Rum Yönetimi', 'Hırvatistan',
@@ -119,6 +121,8 @@ const kalip = metin => new RegExp('^' + metin + SON);
 const ORAN = kalip('(?:gümrük vergisi\\s*)?' + N), PAY = kalip(DU_GV + '\\s*' + N + EK), IKI_PAY = kalip(DU_GV + ' ve ' + DU_EMY + '\\s*' + N + EK),
   AYRI_PAY = kalip(DU_GV + '\\s*' + N + EK + ' ve DÜ sütununda yer alan ' + DU_EMY + '\\s*' + N + EK), EMY_PAY = kalip('DÜ sütununda yer alan ' + DU_EMY + '\\s*' + N + EK),
   EMY_ORAN = kalip('ek mali yükümlülük\\s*' + N), DU_KENDI = kalip('DÜ sütunundaki gümrük vergileri'), AB_KENDI = kalip("(?:AB['’]ye uygulanan gümrük vergisi|AB sütunundaki oran)");
+// 7216’daki 31 kodda TPS-OIC oranı sütunda değil dipnottadır: “TPS-OIC … (PRETAS) kapsamında, gümrük vergisi %15 uygulanır.”
+const TPS_DIPNOT = /^[:\s]*TPS-OIC .* kapsamında,\s*gümrük vergisi\s*%\s*(\d+(?:,\d+)?) uygulanır\.?\s*$/s;
 const carp = (oran, pay) => oran === null ? null : String(Math.round(Number(oran) * Number(pay.replace(',', '.')) * 1e4) / 1e6);
 
 /**
@@ -130,6 +134,8 @@ const carp = (oran, pay) => oran === null ? null : String(Math.round(Number(oran
 export function ulkeDipnotu(notes, ulke, gruplar, { du = null, duEmy = null, ab = null, duIndi = false } = {}) {
   const out = { notlar: [] }, koy = (k, v) => { out[k] = k in out && out[k] !== v ? null : v; };
   for (const n of notes ?? []) {
+    const tps = TPS_DIPNOT.exec(n.metin);
+    if (tps && gruplar.includes('TPS-OIC')) { out.notlar.push(n); koy('gv', tps[1].replace(',', '.')); continue; }
     const m = OZNE.exec(n.metin);
     if (!m || /^(?:gümrük vergisi oranları ile birlikte|bu gümrük vergisine)/i.test(m[1]) || !ozneUyar(m[1], ulke, gruplar)) continue;
     const s = m[2].trim(), oku = r => r.exec(s);
@@ -204,8 +210,17 @@ function rejimPaketleri(sutunlar, gruplar) {
   }));
 }
 
+// İşlenmiş tarım ürünü (III sayılı liste): GV oranı ve tarım payı modules/tarim-payi.js’ten; pay orana çevrilmez, `tarimPayi` içinde döner.
+const islenmisTarim = (p, ulke) => ({
+  GV: { oran: p.gv, gruplar: p.dipnotla ? [] : [p.gvGrup], digerUlkeler: p.digerGv, tercihli: dusuk(p.gv, p.digerGv), dipnot: p.dipnotla },
+  dto: null, tercihli: dusuk(p.gv, p.digerGv) || payMetni(p.pay) !== payMetni(p.digerPay), secenekler: [], ozelNotlar: p.notlar, liste: p.liste, sayfa: p.sayfa,
+  yer: 'satır ' + p.satir, kaynak: p.url, karar: p.karar, gtsHaric: null, gtsDisi: null, tarimdaSutunYok: p.sutunYok, tarimPayi: p,
+});
+
 // Seçilen ülke için GV ve EMY: rejimlerden toplamı en düşük olan; Diğer Ülkeler ve öbür rejimler (`secenekler`) ayrıca verilir.
 export function menseOrani(veri, gtip, ulke) {
+  const islenmis = ulke && veri?.tarih ? tarimPayi(gtip, veri.tarih, ulke) : null;
+  if (islenmis) return islenmisTarim(islenmis, ulke);
   const c = satirCoz(veri, gtip);
   if (!c || !ulke) return null;
   const sonuc = {}, dto = DTO_BELIRSIZ.has(ulke.ad) ? veri.dto?.[String(gtip).replace(/\D/g, '')] ?? null : null;
@@ -282,9 +297,9 @@ export function menseTablosu(gvVeri, igvVeri, gtip) {
   const satirlar = new Map();
   for (const u of ULKELER) {
     const m = menseOrani(gvVeri, gtip, u), i = menseIgv(igvVeri, gvVeri, gtip, u);
-    const gv = m?.GV?.oran ?? null, emy = m?.EMY?.oran ?? null, igv = i ? i.oran : (igvVeri ? '0' : null);
-    const anahtar = [gv, igv, emy].join('|');
-    if (!satirlar.has(anahtar)) satirlar.set(anahtar, { gv, igv, emy, ulkeler: [], tercihli: false, gtsDisi: [], dto: false });
+    const gv = m?.GV?.oran ?? null, emy = m?.EMY?.oran ?? null, igv = i ? i.oran : (igvVeri ? '0' : null), pay = m?.tarimPayi ? payMetni(m.tarimPayi.pay) : null;
+    const anahtar = [gv, igv, emy, pay].join('|');
+    if (!satirlar.has(anahtar)) satirlar.set(anahtar, { gv, igv, emy, ...(pay === null ? {} : { pay }), ulkeler: [], tercihli: false, gtsDisi: [], dto: false });
     const s = satirlar.get(anahtar);
     s.ulkeler.push(u.ad);
     s.tercihli ||= Boolean(m?.tercihli || i?.tercihli);
