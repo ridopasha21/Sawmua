@@ -346,8 +346,8 @@ async function belgeAc(id, madde, gun) {
 function eskiHali(b, x, G, gun, maddeye) {
   const L = G.maddeler[x.n], d = el('details', '', 'mvz-bag mvz-eski'), id = 'eski-' + x.n, guncel = guncelMi(L, x.t);
   // İlk kaydı boş olan madde sonradan eklenmiştir. `maddeye` yoksa madde bugünkü metinde bulunmaz.
-  const ek = L[0].t === null, kez = L.length - 1 - ek, kararlar = G.olaylar?.[x.n] ?? [];
-  d.id = 'eski-m-' + x.n; d.append(el('summary', [/^\d/.test(x.n) ? '* Madde ' + x.n : '* ' + x.n.replace(' ', ' Madde '), ek && `${tr(L[1].bas)} günü eklendi`, kez && `${kez} kez değişti`, kararlar.some(o => o.iptal) && 'mahkeme kararı var', !maddeye && 'bugünkü metinde yok'].filter(Boolean).join(' · ')));
+  const ek = L[0].t === null, kez = L.length - 1 - ek, olaylar = G.olaylar?.[x.n] ?? [], mahkeme = o => o.kaynak.some(([k]) => k === 'dipnot');
+  d.id = 'eski-m-' + x.n; d.append(el('summary', [/^\d/.test(x.n) ? '* Madde ' + x.n : '* ' + x.n.replace(' ', ' Madde '), ek && `${tr(L[1].bas)} günü eklendi`, kez && `${kez} kez değişti`, olaylar.some(mahkeme) && 'mahkeme kararı var', !maddeye && 'bugünkü metinde yok'].filter(Boolean).join(' · ')));
   const kur = () => {
     const satir = el('div', '', 'mvz-eski-tarih'), et = el('label', 'İşlem tarihi'), g = Object.assign(el('input'), { type: 'date', id, min: L[0].bas, max: today });
     et.htmlFor = id; satir.append(et, g);
@@ -361,16 +361,26 @@ function eskiHali(b, x, G, gun, maddeye) {
       if (s.kod === 'gelecek') { sonuc.append(el('p', 'Bu tarih henüz gelmedi. Bugün ya da daha eski bir tarih yaz.', 'warning')); return; }
       if (s.kod === 'once') { sonuc.append(el('p', `Bu ${b.t === 'kanun' ? 'Kanun' : 'Yönetmelik'} ${tr(L[0].bas)} tarihinde yürürlüğe girdi. Daha eski tarihin metni burada yok.`, 'warning')); return; }
       if (s.kod === 'dogrulanmadi') { sonuc.append(el('p', `Doğrulanmadı: Madde ${tr(s.bas)} gününden sonra yeniden değişti, bu değişiklik buraya henüz işlenmedi. Bu tarihte hangi metnin yürürlükte olduğu için resmî metne bak.`, 'warning')); return; }
-      const karar = kararlar.filter(o => o.gun <= g.value && !(o.bit < g.value));
-      sonuc.append(el('p', s.kod === 'yok' ? 'Bu dönemde madde yürürlükte değildi.' : karar.some(o => o.iptal) ? 'Bu madde hakkında mahkeme kararı var; metin aşağıdaki kararla birlikte okunmalı.' + (s.kod === 'bugunku' ? ' Yazılı metin bugünkü metinle aynı.' : ` ${tr(s.bas)} ile ${tr(s.bit)} arasında yazılı olan metin:`) : s.kod === 'bugunku' ? 'Bu tarihte bugünkü metin yürürlükteydi.' : `${tr(s.bas)} ile ${tr(s.bit)} arasında yürürlükte olan metin:`, 'mvz-eski-donem'));
-      if (s.kod === 'eski') { const k = el('blockquote'); if (s.b) k.append(Object.assign(el('p'), { className: 'mvz-eski-baslik', textContent: s.b })); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
+      const olan = olaylar.filter(o => o.gun && o.gun <= g.value), gunsuz = olaylar.filter(o => !o.gun);
+      const uyari = s.uyari && !(s.uyari.bit < g.value) ? s.uyari : null, donemi = s.bit ? `${tr(s.bas)} ile ${tr(s.bit)} arasında` : `${tr(s.bas)} gününden beri`;
+      sonuc.append(el('p', s.kod === 'yok' ? 'Bu dönemde madde yürürlükte değildi.'
+        : uyari ? 'Doğrulanmadı: Bu tarihte hangi metnin yürürlükte olduğu kesin değil, iki resmî kaynak ayrılıyor. Bu dönem için yazılan metin:'
+        : olan.some(mahkeme) ? 'Bu tarihten önce verilmiş mahkeme kararı var; hangi gün uygulanmaya başladığı doğrulanmadı. Metni aşağıdaki kararla birlikte oku.' + (s.kod === 'bugunku' ? ' Yazılı metin bugünkü metinle aynı.' : ` ${donemi} yazılı olan metin:`)
+        : s.kod === 'bugunku' ? s.fark ? 'Bu tarihteki metin bugünkü resmî metinden yalnız bir yerde ayrılıyor.' : 'Bu tarihte bugünkü metin yürürlükteydi.' : `${donemi} yürürlükte olan metin:`, 'mvz-eski-donem'));
+      if (s.kod === 'bugunku' && s.fark) sonuc.append(el('p', s.fark[2] + (uyari ? '' : ' Resmî Gazete’den kurulan metin:')));
+      if (s.kod === 'eski' || s.kod === 'bugunku' && (s.fark || uyari)) { const k = el('blockquote'); if (s.b) k.append(el('p', s.b, 'mvz-eski-baslik')); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
       const kayit = (yazi, kaynak) => {
         const k = el('p', yazi + ' Kaynak: ', 'muted');
         kaynak.forEach(([ad, md], i) => { const r = G.kaynaklar[ad]; k.append(i ? ', ' : '', link(r.ad + (md && ad !== '4458' ? ' m.' + md : ''), r.url), r.rg ? ` (RG ${tr(r.rg)}/${r.sayi})` : ''); });
         sonuc.append(k);
       };
       kayit(s.ozet, s.kaynak);
-      for (const o of karar) kayit(o.gunsuz ? o.ozet : `${tr(o.gun)}: ${o.ozet}`, o.kaynak);
+      if (uyari) kayit(uyari.ozet, uyari.kaynak);
+      for (const o of olan) kayit(`${tr(o.gun)}: ${o.ozet}`, o.kaynak);
+      if (gunsuz.length) {   // günü bilinmeyen karar seçilen tarihin sonucuna katılmaz
+        sonuc.append(el('p', 'Günü bilinmeyen mahkeme kararı', 'mvz-eski-donem'), el('p', 'Kararın günü resmî metinde yazmıyor; seçtiğin tarihe etkisi doğrulanmadı.', 'muted'));
+        for (const o of gunsuz) kayit(o.ozet, o.kaynak);
+      }
     };
     g.oninput = () => goster(true);
     d.append(satir, donem, sonuc);

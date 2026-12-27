@@ -100,11 +100,23 @@ test('Gümrük Yönetmeliği: yayımından sonra yürürlüğe giren değişikli
 
 test('Gümrük Yönetmeliği: mahkeme kararları yazılı; günü bilinmeyen kararın günü uydurulmaz', () => {
   const v = oku('7.5.13472');
-  for (const [m, L] of Object.entries(v.olaylar)) for (const o of L) {
-    assert.ok(GY[m] && gunGecerli(o.gun) && o.iptal && /^Danıştay/.test(o.ozet), m);
-    assert.equal(!!o.gunsuz, /günü resmî metinde yazmıyor/.test(o.ozet) && m !== 'Geçici 1', m);
-  }
-  assert.equal(v.olaylar['94'][0].gun, '2026-04-30'); assert.equal(v.olaylar['559'][0].gunsuz, true);
+  for (const [m, L] of Object.entries(v.olaylar)) for (const o of L) assert.ok(GY[m] && (o.gun === null || gunGecerli(o.gun)) && /^Danıştay/.test(o.ozet), m);
+  assert.deepEqual(Object.entries(v.olaylar).filter(([, L]) => L.some(o => !o.gun)).map(([m]) => m), ['78', '493', '559', 'Geçici 1', 'Geçici 5']);
+  assert.deepEqual(v.olaylar['Geçici 1'].map(o => o.gun), ['2010-05-26', '2011-05-24', null]);
+  assert.equal(v.olaylar['94'][0].gun, '2026-04-30');
+});
+
+test('Gümrük Yönetmeliği: iki resmî kaynağın ayrıldığı yer kesin yazılmaz; tarihsel hüküm Resmî Gazete’ye uyar', () => {
+  assert.match(GY['64'].at(-1).t, /bilgilerinin 67 nci maddede/); assert.match(GY['64'].at(-1).fark[2], /68 nci/);
+  const k = metinBul(GY['332'], '2014-01-01'); assert.ok(k.uyari && k.t.indexOf('Ancak, aynı sevkiyata') < k.t.indexOf('\n(3)'));
+  for (const m of ['574', '575', '576', '577', '578']) { const s = metinBul(GY[m], '2018-01-15'); assert.equal(s.uyari.bit, '2019-01-14', m); assert.deepEqual(s.uyari.kaynak, [['20161007', '40'], ['20190103', '12']]); }
+  // Bilinen fark dışında metin değişirse yine “eksik” sayılır.
+  assert.equal(guncelMi([{ t: 'Süre 67 gün.', fark: ['67', '68', ''] }], 'Süre 68 gün.'), true); assert.equal(guncelMi([{ t: 'Süre 67 gün.', fark: ['67', '68', ''] }], 'Süre 69 gün.'), false);
+});
+
+test('Gümrük Yönetmeliği m.207: gemi istisnası yalnız ikinci fıkrada', () => {
+  for (const g of ['2014-12-02', '2015-07-30', '2016-10-07', '2023-05-03']) assert.equal(metinBul(GY['207'], g).t.match(/89\.08/g).length, 1, g);
+  assert.match(metinBul(GY['207'], '2014-12-02').t, /6183 sayılı Kanunun 56 ncı maddesi çerçevesinde işlem yapılır\.$/);
 });
 
 test('dipnot numarası, mahkeme notu ve yapışan başlık karşılaştırmayı bozmaz; hükmün değişmesi bozar', () => {

@@ -35,5 +35,11 @@ const yalin = t => (t ?? '').replace(/\n\(Değişik[^()\n]*başlı[^()\n]*\)[^\n
   .replace(/\[\d+\]|\((?:…|\.[\s.]*)\)|…/g, '').replace(/\.(?:\s*\.)+/g, '.').replace(/\(\d{1,2}\)(?!\s*(?:numaralı|nolu|no\b))/g, '')
   .replace(/([a-zçğıöşü][.;,])\d+(?=\s|$)/g, '$1').replace(/^\s*(?:–\s*|(?:[a-zçğıöşü]\)|\d{1,2}[.)])\s*$)/gm, '')
   .replace(/[\s()]+/g, '').replace(/["“”]/g, '"').replace(/['’‘]/g, '’').toLocaleLowerCase('tr');
-/** Son kayıt kitaplıktaki güncel metinle aynı mı? Değilse madde sonradan değişmiştir, geçmişi eksiktir. */
-export const guncelMi = (surumler, metin) => yalin(surumler.at(-1).t) === yalin(metin);
+/**
+ * Son kayıt kitaplıktaki güncel metinle aynı mı? Değilse madde sonradan değişmiştir, geçmişi eksiktir.
+ * `fark` [Resmî Gazete'deki, birleştirilmiş metindeki, açıklama]: iki resmî metin arasında bilinen ayrılık; değişiklik sayılmaz.
+ */
+export function guncelMi(surumler, metin) {
+  const { t, fark } = surumler.at(-1);
+  return yalin(fark ? t.replace(fark[0], () => fark[1]) : t) === yalin(metin);
+}

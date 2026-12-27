@@ -12,8 +12,8 @@
 
 ## 27.12.2026: Gümrük Yönetmeliği maddelerinin eski hâlleri
 
-- Mevzuat'ta Gümrük Yönetmeliği'nin 07.10.2009'dan bugüne değişen, eklenen ve kaldırılan 381 maddesi için işlem tarihine göre metin: ilk metin ve 56 değişiklik yönetmeliği Resmî Gazete'den sırayla işlendi. Son metinler bugünkü resmî metinle karşılaştırıldı; altı maddedeki yazım farkı ayrıca denetlendi.
-- Yayımından sonra yürürlüğe giren değişiklikler yürürlük gününden başlar. Danıştay kararları resmî metnin dipnotlarından alındı; günü yazmayan kararda bu söylenir.
+- Mevzuat'ta Gümrük Yönetmeliği'nin 07.10.2009'dan bugüne değişen, eklenen ve kaldırılan 381 maddesi için işlem tarihine göre metin: ilk metin ve 56 değişiklik yönetmeliği Resmî Gazete'den sırayla işlendi. Son metinler bugünkü resmî metinle karşılaştırıldı; yedi maddedeki fark ekranda açıklanıyor.
+- Yayımından sonra yürürlüğe giren değişiklikler yürürlük gününden başlar. Danıştay kararları resmî metnin dipnotlarından alındı; günü yazmayan karar ayrı durur, seçilen günün sonucuna katılmaz. İki resmî kaynağın ayrıldığı dönemde (m.332, 574–578) metin kesin yazılmaz.
 - Yönetmeliğin ekleri (Ek-1, Ek-82 vb.) ve öteki yönetmelikler kapsamda değil. Oran, tutar ve hesap değişmedi.
 
 ## 27.12.2026: Maktu ve bileşik gümrük vergisi (76 kod)

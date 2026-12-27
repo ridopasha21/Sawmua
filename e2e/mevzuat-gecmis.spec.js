@@ -65,6 +65,7 @@ test('Gümrük Yönetmeliği: eski madde, bugünkü metinde olmayan madde ve mah
   const kutu = page.locator('#eski-m-575');
   await expect(kutu.locator('summary')).toBeInViewport();
   await expect(kutu.locator('blockquote')).toContainText('Yetkilendirilmiş gümrük müşavirinin sorumluluğu');
+  await expect(kutu).toContainText('hangi metnin yürürlükte olduğu kesin değil'); await expect(kutu).not.toContainText('yürürlükte olan metin:');
   await expect(kutu.getByRole('link', {name: 'Değişiklik Yönetmeliği m.31'})).toHaveAttribute('href', /resmigazete\.gov\.tr/);
   await expect(page.locator('[id="eski-m-Geçici 1"]')).toHaveCount(1);
   await kutu.getByLabel('İşlem tarihi').fill('2009-01-01');
@@ -85,10 +86,16 @@ test('Gümrük Yönetmeliği: eski madde, bugünkü metinde olmayan madde ve mah
 
   await page.goto('/mevzuat/?94#belge=7.5.13472&m=94&t=2026-06-01');
   const karar = page.locator('#eski-m-94 .mvz-eski-metin');
-  await expect(karar).toContainText('mahkeme kararı var'); await expect(karar).toContainText('30.04.2026: Danıştay Onuncu Dairesi');
+  await expect(karar).toContainText('mahkeme kararı var; hangi gün uygulanmaya başladığı doğrulanmadı'); await expect(karar).toContainText('30.04.2026: Danıştay Onuncu Dairesi');
   await expect(karar).not.toContainText('bugünkü metin yürürlükteydi');
   await page.locator('#eski-m-94').getByLabel('İşlem tarihi').fill('2026-04-29');
   await expect(karar).toContainText('bugünkü metin yürürlükteydi');
+
+  await page.goto('/mevzuat/?559#belge=7.5.13472&m=559&t=2014-12-02');   // kararın günü bilinmiyor: sonuca katılmaz
+  await expect(page.locator('#eski-m-559 .mvz-eski-donem').first()).toHaveText('02.12.2014 ile 29.06.2015 arasında yürürlükte olan metin:');
+  await expect(page.locator('#eski-m-559')).toContainText('seçtiğin tarihe etkisi doğrulanmadı');
+  await page.goto('/mevzuat/?64#belge=7.5.13472&m=64&t=2020-01-01');
+  await expect(page.locator('#eski-m-64 .mvz-eski-metin')).toContainText('hâlâ “68 nci” yazar'); await expect(page.locator('#eski-m-64 blockquote')).toContainText('bilgilerinin 67 nci maddede');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(hatalar).toEqual([]);
 });
