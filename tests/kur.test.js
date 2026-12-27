@@ -4,8 +4,9 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { kurSec } from '../modules/kur.js';
-import { bultenOku, guncelle } from '../scripts/kur-guncelle.mjs';
+import { bultenOku, guncelle as guncelleHam } from '../scripts/kur-guncelle.mjs';
 
+const guncelle = (k, bugun, getir, son) => guncelleHam(k, bugun, getir, son, '2024-12-23');
 const veri = { kontrol: '2026-12-25', kurlar: { '2026-12-24': { no: '2026/243', USD: '51.5072' }, '2026-12-25': { no: '2026/244', USD: '51.5492' } } };
 test('işlem gününden önceki son bülten seçilir; o günün bülteni kullanılmaz', () => {
   assert.equal(kurSec(veri, '2026-12-25', 'USD').kur, '51.5072');
@@ -15,7 +16,7 @@ test('işlem gününden önceki son bülten seçilir; o günün bülteni kullan�
 test('eksik gün, ileri tarih, kapsam dışı ve bilinmeyen birim kur vermez', () => {
   assert.equal(kurSec(veri, '2026-12-29', 'USD'), null); // pazartesinin bülteni henüz yok
   assert.equal(kurSec(veri, '2027-06-01', 'USD'), null);
-  assert.equal(kurSec(veri, '2024-12-31', 'USD'), null);
+  assert.equal(kurSec(veri, '2023-12-31', 'USD'), null);
   assert.equal(kurSec(veri, '2026-12-26', 'EUR'), null);
   assert.equal(kurSec(veri, '', 'USD'), null); assert.equal(kurSec(null, '2026-12-26', 'USD'), null);
 });

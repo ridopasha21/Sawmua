@@ -4,7 +4,7 @@
 // Veriyi .github/workflows/kur.yml günlük yazar (scripts/kur-guncelle.mjs). Eksik günün kuru tahmin edilmez, alan elle yazılır.
 
 export const KAYNAK = 'https://raw.githubusercontent.com/ridopasha21/Sawmua/kur-verisi/';
-export const ILK_GUN = '2025-01-01';
+export const ILK_GUN = '2024-01-01';
 const gunEkle = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const haftaSonu = iso => [0, 6].includes(new Date(iso + 'T00:00:00Z').getUTCDay());
 const gecerli = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso ?? '') && Number.isFinite(Date.parse(iso + 'T00:00:00Z')) && gunEkle(iso, 0) === iso;

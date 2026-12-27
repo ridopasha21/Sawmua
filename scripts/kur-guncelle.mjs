@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const BIRIMLER = ['USD', 'EUR', 'GBP', 'CHF', 'CNY', 'JPY'];
-const ILK_BULTEN = '2024-12-23'; // 2025’in ilk işlem gününden önceki bültenler için
+const ILK_BULTEN = '2023-12-25'; // 2024’ün ilk işlem gününden önceki bültenler için
 const gunEkle = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 
 /** Bülteni okur; tarih, numara ya da ana kurlardan biri tutmazsa hata verir. JPY gibi 100 birimlik kur 1 birime çevrilir. */
@@ -37,19 +37,19 @@ function ardisik(onceki, no, bekleyen) {
  * getir(gun): o günün XML’i ya da null (404). sonBulten(): TCMB’nin en son bülteni (today.xml), { gun, no }.
  * Hafta içi 404 tek başına tatil sayılmaz: sonraki bültenin numarası ya da TCMB’nin en son bülteni doğrulamalı.
  */
-export async function guncelle(klasor, bugun, getir, sonBulten) {
+export async function guncelle(klasor, bugun, getir, sonBulten, ilk = ILK_BULTEN) {
   mkdirSync(klasor, { recursive: true });
   const dosya = yil => join(klasor, yil + '.json'), yillar = new Map();
   const oku = yil => { if (!yillar.has(yil)) yillar.set(yil, existsSync(dosya(yil)) ? JSON.parse(readFileSync(dosya(yil), 'utf8')) : { kontrol: '', kurlar: {} }); return yillar.get(yil); };
   let son = '', sonGun = '', sonNo = null, eklenen = 0, bekleyen = [];
-  for (let y = Number(ILK_BULTEN.slice(0, 4)); y <= Number(bugun.slice(0, 4)); y++) if (existsSync(dosya(y))) {
+  for (let y = Number(ilk.slice(0, 4)); y <= Number(bugun.slice(0, 4)); y++) if (existsSync(dosya(y))) {
     const v = oku(y), g = Object.keys(v.kurlar).sort().at(-1);
     if (v.kontrol > son) son = v.kontrol;
     if (g) { sonGun = g; sonNo = v.kurlar[g].no; }
   }
   const kesinlestir = () => { for (const g of bekleyen) oku(Number(g.slice(0, 4))).kontrol = g; bekleyen = []; };
   try {
-    for (let g = son ? gunEkle(son, 1) : ILK_BULTEN; g <= bugun; g = gunEkle(g, 1)) {
+    for (let g = son ? gunEkle(son, 1) : ilk; g <= bugun; g = gunEkle(g, 1)) {
       const haftaSonu = [0, 6].includes(new Date(g + 'T00:00:00Z').getUTCDay()), xml = haftaSonu ? null : await getir(g);
       if (!xml) {
         if (g === bugun) break; // Bugünün bülteni 15.30’dan sonra çıkabilir.

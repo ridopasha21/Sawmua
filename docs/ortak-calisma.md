@@ -385,3 +385,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Denetlenecek kaynak: Resmî Gazete 31.12.2025/33124 (3. mükerrer), 10790 sayılı Karar s. 369–388; yıl içinde yalnız 11506 m.6 (11.07.2026; 2106.90.98.00.19'a dipnot 3).
 - `kemt/calculate.js`: tarım payı alınan kodda EMY tutarı girilmeden KDV kendiliğinden hesaplanmaz. `kemt/app.js`: EMY satırının üstünde payın notu. Sütunlar ve çıktı değişmedi.
 - Ocak 2026 elle: artan vergide 2025 oranı sürer (10790 geçici m.1), 2025 listesi işlenmedi. Bosna-Hersek GV sütununda var, tarım payı sütununda yok; payı elle.
+
+### 26.12.2026 · Claude · 2024 ve Ocak 2025 oranları
+
+- Yeni dönem `data/gumruk-2024.js`, `data/gumruk-2024-sonraki.js`, `data/arsiv/2024/`; Ocak 2025 `data/gumruk-2025-sonraki.js` içindeki `yilbasi`. Yöntem ve işlenmeyenler `docs/veri-betikleri.md`'de.
+- Canlıdaki hesabı da değiştirenler: 2025'te 32 kodun eksik dipnot metni tamamlandı (13’ünde oran düştü); 7216'daki TPS-OIC dipnotu (%15) `modules/mense.js` → `ulkeDipnotu` ile uygulanır; `data/emy-9079.js` 2024-2026'da A.TR'li otomobil için EMY'yi elle ister. `uyarilar` kaydında `mense` artık birden çok ülke taşıyabilir.
+- `kemt/` dosyaları değişmedi; KEMT 2024 ve Ocak 2025 tarihlerinde oranı kendiliğinden getirir.

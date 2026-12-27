@@ -26,7 +26,7 @@ test('Kıymet, TEV ve Yolcu sayfalarında kur dolar', async ({ page }) => {
   await page.goto('/muayene-kontrol/'); await page.locator('#tev-kur').evaluate(e => { for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; });
   await expect(page.locator('#tev-kur')).toHaveValue('');
   await page.fill('#tev-tarih', '2026-12-21'); await expect(page.locator('#tev-kur')).toHaveValue('40,1000');
-  await page.fill('#tev-tarih', '2024-05-06'); await expect(page.locator('#tev-kur')).toHaveValue(''); await expect(page.locator('#tev-kur-not')).toContainText('kaydı yok');
+  await page.fill('#tev-tarih', '2023-05-08'); await expect(page.locator('#tev-kur')).toHaveValue(''); await expect(page.locator('#tev-kur-not')).toContainText('kaydı yok');
   await page.goto('/yolcu/#vergi'); await expect(page.locator('#tm-kur')).toHaveValue('45,2000');
   await expect(page.locator('#yolcu-alanlar [name=kur]')).toHaveValue('45,2000');
 });

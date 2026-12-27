@@ -26,7 +26,7 @@ const kapsananTarih=tarih=>validDate(tarih)&&tarih>='2026-01-03'&&tarih<='2026-1
 const ONCEKI_POZISYONLAR = ['8443', '8471', '8517', '8519', '8521', '8523', '8527', '8528'];
 export function kulturUygulanmaz(gtip,tarih) {
   if(!/^\d{12}$/.test(gtip)||!validDate(tarih))return false;
-  if(tarih>='2025-01-01'&&tarih<'2026-01-03')return donemKodlari(donemBul(tarih)).has(gtip)&&!ONCEKI_POZISYONLAR.includes(gtip.slice(0,4));
+  if(tarih>='2024-01-01'&&tarih<'2026-01-03')return donemKodlari(donemBul(tarih)).has(gtip)&&!ONCEKI_POZISYONLAR.includes(gtip.slice(0,4));
   if(!kapsananTarih(tarih))return false;
   const donem=donemBul(tarih), TGTC_DEGISIKLIK=donem.degisiklik;
   if(!donemKodlari(donem).has(gtip))return false;
