@@ -11,6 +11,12 @@
 - Tarım payı olan kodlarda pay sütunu duruyor; payı olan ülkenin tutarı “Eksik” yazıyor ve Vergi Masası’na bağlantı veriyor.
 - Tablo artık EMY dahil en düşük toplamdan başlıyor.
 
+## 26.12.2026: Mevzuat yapılan işe göre başlıklarla açılıyor
+
+- Mevzuat sayfası on başlıkla açılıyor: ithalat, ihracat, transit ve antrepo, eşyanın kodu, kıymeti ve menşei, vergi, ek önlemler, izinler, yolcu ve taşıt, ceza ve itiraz, müşavir ve gümrük idaresi. Dokununca alt başlıklar geliyor, yürürlükteki belgeler üstte duruyor. Arama ve süzgeçler duruyor; süzgeçler artık bilgisayarda da kapalı başlıyor.
+- Bir belge birden çok başlıkta olabilir. Konusu adından, Kanun ve Yönetmelik maddelerine atfından, değiştirdiği belgeden ya da metninden kesin çıkmayan belge başlığa konmadı, “sınıflanmadı” diye ayrı listeleniyor.
+- Günlük güncelleme yeni belgeleri de aynı kurallarla ayırıyor (`scripts/mevzuat_is.py`).
+
 ## 27.12.2026: Akademi ve Mevzuat'ta sesli anlatım
 
 - Akademi'de ders ve konu özetleri, Mevzuat'ta belge ve maddeler “Dinle” düğmesiyle sesli okunuyor. Okunan paragraf işaretleniyor; alttaki çubukta duraklatma, önceki ve sonraki paragraf ve hız (0,5x–2x) var. Hız değişince okuma kaldığı yerden sürüyor, seçim bu cihazda saklanıyor.
@@ -58,6 +64,14 @@
 - Ana sayfanın başında “Ne yapmak istiyorsun?” var: siparişi gelen, yolculuktan dönen, ithalat ya da ihracat yapacak, kodundan emin olmayan ve muayene yapan kişi tek dokunuşla kendi bölümüne gider. Bölümlerin yeri ve memur araçları değişmedi.
 - Ortak alt yazı “Gümrük çalışma paneli” oldu; ana sayfanın altında sitenin bir kurum sitesi olmadığı ve sonuçların genel bilgi olduğu açıkça yazıyor.
 - Vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: GTİP kartında ihracat yasağı, izni ve kaydı
+
+- Araştırma'da GTİP seçilince, o kod ihracat tebliğlerinden birini ilgilendiriyorsa “Belgeler ve izinler” bölümünde “İhraç edilecekse” satırı çıkıyor. İlgisiz kodda hiçbir şey görünmüyor.
+- Kaynak Ticaret Bakanlığının üç ihracat tebliği: 96/31 (yasak ve ön izne bağlı mallar), 2006/7 (kayda bağlı mallar), 2023/4 (ozon tabakasını incelten maddeler ve florlu sera gazları).
+- Tebliğin yazdığı kod “Kod listede”; tebliğ yalnız mal adı yazıyorsa ya da kodu bugünkü cetvelde yoksa “Doğrulanmadı” yazıyor. Kodun yalnız bir bölümü kapsamdaysa “şarta bağlı” deniyor.
+- Koda bağlanamayan maddeler satırın altında ve Araştırma'nın “Veri güncelliği” bölümünde duruyor.
+- Vergi, ithalat önlemi ve hesap değişmedi.
 
 ## 26.12.2026: Geçiş ve açılış sahnesinin testleri kararlı
 

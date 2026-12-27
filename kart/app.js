@@ -220,6 +220,10 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   dayanakYeri.hidden = !dayanak;
   vergiOnlemCiz($('belgeler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'damping', 'korunma', 'kota'], bolumler: [['onlem', '']], sira: ['denetim', 'izin', 'ihtisas', 'kullanilmis'], dipnot: false, kullanilmisSor: true });
   vergiOnlemCiz($('onlemler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'denetim', 'izin', 'ihtisas', 'kullanilmis'], bolumler: [['onlem', 'Ticaret politikası önlemleri']], sira: ['damping', 'korunma', 'kota'] });
+  // İhracat yasağı, izni ve kaydı: yalnız ilgili kodda bir kapalı satır. Yüklenemezse satırın yerinde bunu söyler.
+  document.querySelectorAll('#belgeler ~ .ihr-panel, #belgeler ~ .ihr-hata').forEach(n => n.remove());
+  import('../modules/ihracat-kontrol.js').then(m => m.ihracatPanel(d, tarih), () => el('p', 'İhracat kontrolü yüklenemedi; ihracat tebliğlerinden kontrol et.', 'muted ihr-hata'))
+    .then(n => { if (n && aktif === d && !document.querySelector('#belgeler ~ .ihr-panel, #belgeler ~ .ihr-hata')) $('belgeler').after(n); });
   saptirmaHazirla(d, tarih);
   btbHazirla(d, tarih);
   soru.kod(d); karar.kod(d); gerekce.kod(d, tarih);
@@ -806,6 +810,11 @@ $('tarih').value = /^\d{4}-\d{2}-\d{2}$/.test(params.get('tarih') ?? '') ? param
 $('mense').value = ulkeBul(params.get('mense') ?? '')?.ad ?? '';
 genelYukle().then(g => $('guncellik').replaceChildren(...guncellik(g.kaynak).map(s => { const li = el('li'); li.append(el('strong', s.ad + ': ')); li.append(s.url ? dis(s.metin, s.url) : s.metin); return li; })));
 takipCiz();
+const ihracatGenel = () => {
+  if (!$('ihracat-genel').open || $('ihracat-genel-liste').children.length) return;
+  import('../modules/ihracat-kontrol.js').then(m => $('ihracat-genel-liste').replaceChildren(...m.kodsuzSatirlar()), () => $('ihracat-genel-liste').replaceChildren(el('li', 'Liste yüklenemedi. Bağlantını kontrol edip yeniden aç.')));
+};
+$('ihracat-genel').addEventListener('toggle', ihracatGenel); ihracatGenel(); // adresten gelindiyse yer-ac.js bölümü bu satırdan önce açmış olabilir
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
 if (!ilk && params.get('q')) { $('q').value = params.get('q').slice(0, 100); ara(); }
 if (ilk.length === 12 || (ilk && !dayanakKodu(ilk))) kartGoster(ilk, { gecmis: false }).then(() => bolumeGit(location.hash));

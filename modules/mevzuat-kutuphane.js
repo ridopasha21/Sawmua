@@ -49,6 +49,19 @@ const GRUPLAR = [
   ['cikan', 'a', 'Atıf yaptığı mevzuat'],
 ];
 
+/** Yapılan işe göre başlıklar (data/mevzuat/is.json). secim: “ithalat”, “ithalat/gecici” ya da “yok” (sınıflanmayan). */
+export function isBasligi(veri) {
+  const uyar = (id, secim) => {
+    const s = veri.belgeler[id];
+    return secim === 'yok' ? !s : !!s && s.some(k => k === '*' || k === secim || k.startsWith(secim + '/'));   // “*”: her başlıkta (Kanun ve Yönetmelik)
+  };
+  const bul = secim => {
+    const [k, a] = secim.split('/'), b = veri.basliklar.find(x => x.k === k), alt = a && b?.alt.find(x => x.k === a);
+    return secim === 'yok' ? { baslik: { k: 'yok', ad: 'Sınıflanmadı', alt: [] } } : b && (!a || alt) ? { baslik: b, alt: alt || null } : null;
+  };
+  return { basliklar: veri.basliklar, uyar, bul };
+}
+
 export function kutuphane(dizin, iliski) {
   const B = dizin.belgeler;
   const sira = new Map(B.map((b, i) => [b.i, i]));
@@ -154,7 +167,7 @@ export function kutuphane(dizin, iliski) {
   const ONCELIK = { '1.5.4458': 5, '7.5.13472': 5, '20.5.200915481': 5, '1.5.5607': 4, '7.5.19689': 2, '1.5.4760': 2, '1.5.3065': 2 };
   const BOS = new Set(['sayili', 'numaral', 'madde', 'maddesi', 'kanun', 'kanunu', 'kanunun', 'hakkind']);
   /** Aranan sözcüklerin hepsini içeren maddeler. ara: { önEk: {kök: farklar} } (ara-madde/) */
-  function maddeBul(q, { tur = null, konu = null, rejim = null, ara = {} } = {}) {
+  function maddeBul(q, { tur = null, konu = null, rejim = null, uygun = null, ara = {} } = {}) {
     // Bir belgenin adı ya da maddesi yazıldıysa aranan belli demektir.
     if (!M || maddeIstekleri(q).length || adlar.has(adi(q)) || TEK_HARF.test(adi(q))) return [];
     const en = new Map();
@@ -164,7 +177,7 @@ export function kutuphane(dizin, iliski) {
       for (const no of bulunan) {
         const m = M.hepsi[no]; if (!m) continue;
         const b = B[m.i];
-        if ((tur && TURLER[b.t].ad !== tur) || (konu !== null && b.k !== konu) || (rejim !== null && !b.r?.includes(rejim))) continue;
+        if ((tur && TURLER[b.t].ad !== tur) || (konu !== null && b.k !== konu) || (rejim !== null && !b.r?.includes(rejim)) || (uygun && !uygun(b.i))) continue;
         const baslikta = kk.filter(k => m.baslik.includes(' ' + k)).length / kk.length;
         const puan = 14 * baslikta + (baslikta === 1 ? 6 : 0) + (ONCELIK[b.i] ?? 0) + Math.log2(1 + m.atif) + .5 * Math.log2(1 + etki[m.i]) - 1.6 * Math.log2(1 + m.uz / 400);
         if (!(en.get(no)?.puan >= puan)) en.set(no, { belge: b, madde: m.n, baslik: m.b, puan, kokler: kk });
@@ -199,7 +212,7 @@ export function kutuphane(dizin, iliski) {
   const maddeParcalari = q => [...new Set(yazimlar(q).flatMap(kokler).map(w => w.slice(0, 2)))].filter(p => M?.ara.has(p));
 
   /** Ada göre ve (yüklendiyse) metne göre arama. ara: { önEk: {kök: farklar} } */
-  function bul(q, { tur = null, konu = null, rejim = null, yururlukte = false, ara = {}, maddeler = [] } = {}) {
+  function bul(q, { tur = null, konu = null, rejim = null, uygun = null, yururlukte = false, ara = {}, maddeler = [] } = {}) {
     const w = sozcukler(q), puan = new Map();
     const koyEnIyi = (i, p) => { if (!(puan.get(i) >= p)) puan.set(i, p); };
     if (!w.length) B.forEach((_, i) => puan.set(i, 0));
@@ -221,14 +234,16 @@ export function kutuphane(dizin, iliski) {
       for (const i of kesisim(kokler(y), ara)) if (!puan.has(i)) puan.set(i, 0);
     }
     const enIyi = new Map(); for (const m of maddeler) if (!enIyi.has(m.belge)) enIyi.set(m.belge, m.puan);
-    return [...puan].filter(([i]) => (!tur || TURLER[B[i].t].ad === tur) && (konu === null || B[i].k === konu) && (rejim === null || B[i].r?.includes(rejim)) && (!yururlukte || durum(B[i])?.grup === 'var'))
+    return [...puan].filter(([i]) => (!tur || TURLER[B[i].t].ad === tur) && (konu === null || B[i].k === konu) && (rejim === null || B[i].r?.includes(rejim)) && (!uygun || uygun(B[i].i)) && (!yururlukte || durum(B[i])?.grup === 'var'))
       .map(([i, p]) => {
         // Yalnız metninde geçen belge, çok anıldığı için değil en iyi maddesinin uyumuyla sıralanır.
         const metinde = w.length > 0 && p < 100, kok = metinde ? enIyi.get(B[i]) ?? 2 * Math.log2(1 + etki[i]) : p + 6 * Math.log2(1 + etki[i]);
         return { belge: B[i], i, metinde, puan: kok - TURLER[B[i].t].sira - (durum(B[i])?.grup === 'yok' ? 25 : 0) + (B[i].g ? (+B[i].g.slice(0, 4) - 2000) / 10 : 0) };
       })
-      .sort((a, b) => b.puan - a.puan || a.i - b.i);
+      .sort((a, b) => (uygun && !w.length ? onde(a.belge) - onde(b.belge) : 0) || b.puan - a.puan || a.i - b.i);
   }
+  /** Bir başlık açılınca önce yürürlükteki belgeler gelir. */
+  const onde = b => ({ var: 0, ileri: 1, ara: 2 })[durum(b)?.grup] ?? 3;
   return { B, durum, sira, etki, gruplar, zincir, maddeSayilari, maddeIstegi, bul, parcalar, kokler, belge: id => B[sira.get(id)], maddeIstekleri, maddeleriKoy, maddeBul, maddeParcalari, yazimlar };
 }
 
