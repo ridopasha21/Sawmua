@@ -12,6 +12,7 @@ import { validDate } from '../hesaplama.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { TARIM_EKSIK, GECEN_YIL, gecenYilKaydi, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
 import { payMetni, tarimPayiSarti } from '../modules/tarim-payi.js';
+import { kurAlani } from '../modules/kur.js';
 import { katmanlar, kuleCiz, pay, RENK } from './kule.js';
 
 const $ = id => document.getElementById(id);
@@ -139,8 +140,10 @@ async function altKodlar(ham, zorla = false) {
 }
 
 // ---------- Form ↔ girdi ----------
+// Döviz seçilince vergiye esas tarihte geçerli TCMB satış kuru gelir; elle yazılan kur ezilmez.
+const kur = kurAlani({ alan: f.kur, not: $('kur-not'), birim: () => girdi.doviz, tarih: () => girdi.tarih, degisti: () => { girdi.kur = f.kur.value; ciz(); } });
 const TARIM_BILESIM = ['tpSart', 'tpYag', 'tpProtein', 'tpNisasta', 'tpSeker', 'tpKod'], TARIM_ALANLARI = ['tpKg', 'tpKur', ...TARIM_BILESIM];
-const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger', ...TARIM_ALANLARI.filter(x => x !== 'tpSart')];
+const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger', 'gvOlcu', 'gvDerece', 'gvKur', ...TARIM_ALANLARI.filter(x => x !== 'tpSart')];
 function formaYaz() {
   for (const n of METIN) if (f[n].value !== girdi[n]) f[n].value = girdi[n];
   for (const n of ['esas', 'giris']) f[n].value = girdi[n];
@@ -148,10 +151,11 @@ function formaYaz() {
   f.kulceMilyem.value = girdi.kulce.milyem; f.kulceFiyat.value = girdi.kulce.fiyat; f.kulceGram.value = girdi.kulce.gram;
   f.ayar.value = Object.entries(AYAR_MILYEM).find(([, m]) => m === girdi.kulce.milyem)?.[0] ?? '';
   $('iki-kat').checked = girdi.ikiKat;
+  kur.guncelle();
 }
 form.addEventListener('input', e => {
   const n = e.target.name;
-  if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false, gecenYil: false, tpKg: '', ...Object.fromEntries(TARIM_BILESIM.map(k => [k, ''])) }); // Başka kodun oranı yeni koda taşınmaz.
+  if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false, gecenYil: false, tpKg: '', gvOlcu: '', gvDerece: '', ...Object.fromEntries(TARIM_BILESIM.map(k => [k, ''])) }); // Başka kodun oranı yeni koda taşınmaz.
   if (n === 'tarih' && e.target.value !== girdi.tarih) { girdi.secim = {}; girdi.gecenYil = false; girdi.tarihElle = Boolean(e.target.value); }
   if (n === 'mense' && e.target.value !== girdi.mense) delete girdi.secim.gv; // Rejim seçimi ülkeye bağlıdır.
   if (METIN.includes(n) || n === 'tpSart') girdi[n] = e.target.value;
@@ -159,6 +163,7 @@ form.addEventListener('input', e => {
   else if (n === 'masrafYok') girdi.masrafYok = e.target.checked;
   else if (n === 'ayar') { girdi.kulce.milyem = AYAR_MILYEM[e.target.value] ?? girdi.kulce.milyem; f.kulceMilyem.value = girdi.kulce.milyem; }
   else if (n === 'kulceMilyem' || n === 'kulceFiyat' || n === 'kulceGram') girdi.kulce[{ kulceMilyem: 'milyem', kulceFiyat: 'fiyat', kulceGram: 'gram' }[n]] = e.target.value;
+  if (n === 'doviz' || n === 'tarih') kur.guncelle(n === 'doviz');
   if (n === 'gtip') altKodlar(girdi.gtip, rakam(girdi.gtip).length >= 6 && !e.isTrusted);
   ciz();
 });
@@ -280,6 +285,15 @@ function ciz() {
   const cok = oz.satirlar?.length > 1;
   $('ozel-secim').replaceChildren(...(cok ? oz.satirlar : []).map(x => { const d = dugme(x.ad.replace('Tütün yerine geçen maddelerden yapılmış ', ''), '', () => { girdi.ozelSecim = x.secim; ciz(); }); d.setAttribute('aria-pressed', String(girdi.ozelSecim === x.secim)); return d; }));
   $('ozel-not').textContent = oz.satir ? 'III sayılı liste ' + oz.satir.gtip + ': ' + ucuncuListeMetni(oz.satir) : '';
+  // Maktu ya da bileşik gümrük vergisinin ölçüleri. Alkol derecesi özel ÖTV alanında soruluyorsa ikinci kez sorulmaz.
+  const og = s.ozgul;
+  $('ozgul-alan').hidden = !og;
+  if (og) {
+    $('ozgul-olcu-ad').textContent = og.olcuAdi; f.gvOlcu.placeholder = og.olcuHazir.replace('.', ',');
+    $('ozgul-derece').hidden = !og.derece || (olculer.derece && !girdi.gvDerece);
+    f.gvKur.placeholder = girdi.doviz === 'EUR' && girdi.kur ? 'kıymetin kuru' : '';
+    $('ozgul-not').textContent = 'Gümrük vergisi ' + og.metin + '.';
+  }
   // Tarım payı alanları yalnız işlenmiş tarım ürününde ve pay alınıyorsa
   const tp = s.tarim, pay = tp?.pay, tpAcik = Boolean(pay && !pay.sifir && !['elle', 'secim'].includes(s.satirlar.find(x => x.key === 'emy')?.kaynak));
   $('tarim-alan').hidden = !tpAcik;

@@ -3,6 +3,7 @@
 // Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır; belge yoksa Diğer Ülkeler oranı geçerlidir.
 
 import { payMetni, tarimPayi } from './tarim-payi.js';
+import { duzOran, ozgulMetni, ozgulSatir } from './ozgul-gv.js';
 
 export const GRUP_ADLARI = Object.freeze({
   S1: 'AB, EFTA ve serbest ticaret anlaşması ülkeleri (sanayi listesi 1. sütun)', KATAR: 'Katar (sanayi listesi 2. sütun)', BAE: 'Birleşik Arap Emirlikleri',
@@ -217,12 +218,34 @@ const islenmisTarim = (p, ulke) => ({
   yer: 'satır ' + p.satir, kaynak: p.url, karar: p.karar, gtsHaric: null, gtsDisi: null, tarimdaSutunYok: p.sutunYok, tarimPayi: p,
 });
 
+// Maktu ya da bileşik GV (modules/ozgul-gv.js): ülkenin kendi sütunu, yoksa Diğer Ülkeler; ülkeye özgü dipnot ikisinin de yerine geçer.
+// Oran yüzdeyse `oran`, değilse `ifade` doludur; ikisi de boşsa elle girilir. İki ayrı ifade miktar bilinmeden karşılaştırılamaz: ülkenin
+// Diğer Ülkeler’den başka birden çok sütunu varsa (listede yok, testle korunur) sonuç verilmez.
+function ozgulMense(veri, oz, d, ulke, c) {
+  const haric = gtsHaricGruplar(veri, d, ulke), disla = new Set((haric ?? []).map(h => h.grup)), gruplar = ulkeGruplari(veri, ulke).filter(g => !disla.has(g));
+  // Yıl içinde bir kararla değişen sütun (sutunDegisim) ülke tablosunda sayı olarak durur ve listedeki hücrenin yerine geçer.
+  const sd = sutunDipnotlariniUygula(veri, d, ulke, gruplar, c.sutunlar.map((s, i) => ({ ...s, oran: s.oran ?? oz.oranlar[i] ?? null })));
+  const gv = sd.sutunlar.filter(s => s.tur === 'GV'), kendi = gv.filter(s => s.oran !== null && s.gruplar.some(g => g !== 'DÜ' && gruplar.includes(g)));
+  const du = oz.diger, dto = DTO_BELIRSIZ.has(ulke.ad) ? veri.dto?.[d] ?? null : null;
+  let deger = sd.elle || kendi.length > 1 ? null : kendi[0]?.oran ?? du, grup = kendi[0]?.gruplar ?? ['DÜ'], dipnot = false;
+  const ozel = ulkeDipnotu(oz.notlar, ulke, gruplar, { du, ab: gv.find(s => s.gruplar.includes('AB'))?.oran ?? null });
+  if (ozel && 'gv' in ozel) { deger = ozel.gv; grup = []; dipnot = true; }
+  if (dto?.oran && deger === du) deger = null;
+  const tercihli = deger !== null && deger !== du;
+  return { GV: { oran: duzOran(deger) ? deger : null, ifade: deger === null || duzOran(deger) ? null : deger, gruplar: grup, digerUlkeler: null, digerIfade: ozgulMetni(du), tercihli, dipnot },
+    dto, tercihli, secenekler: [], ozelNotlar: [...sd.notlar, ...(ozel?.notlar ?? [])], liste: oz.liste, sayfa: oz.sayfa, yer: 'satır ' + oz.satir, kaynak: oz.url, karar: oz.karar,
+    gtsHaric: null, gtsDisi: haric?.length ? haric : null,
+    tarimdaSutunYok: !gv.some(s => s.gruplar.includes('S1')) && ulke.gruplar.length > 1 && !dipnot && !gv.some(s => s.gruplar.some(g => g !== 'DÜ' && gruplar.includes(g))) };
+}
+
 // Seçilen ülke için GV ve EMY: rejimlerden toplamı en düşük olan; Diğer Ülkeler ve öbür rejimler (`secenekler`) ayrıca verilir.
 export function menseOrani(veri, gtip, ulke) {
   const islenmis = ulke && veri?.tarih ? tarimPayi(gtip, veri.tarih, ulke) : null;
   if (islenmis) return islenmisTarim(islenmis, ulke);
   const c = satirCoz(veri, gtip);
   if (!c || !ulke) return null;
+  const oz = veri.tarih ? ozgulSatir(gtip, veri.tarih) : null;
+  if (oz) return ozgulMense(veri, oz, String(gtip).replace(/\D/g, ''), ulke, c);
   const sonuc = {}, dto = DTO_BELIRSIZ.has(ulke.ad) ? veri.dto?.[String(gtip).replace(/\D/g, '')] ?? null : null;
   // GTS hariç sektörü: sektör listeleri varsa çözülür, o grup bu GTİP için hesaba katılmaz
   const haric = gtsHaricGruplar(veri, gtip, ulke);
@@ -293,20 +316,21 @@ export function menseIgv(igvVeri, gvVeri, gtip, ulke) {
 }
 
 // Bütün ülkeler için GV, İGV ve EMY; aynı oranları alan ülkeler bir satırda toplanır (en düşük toplam önce).
-export function menseTablosu(gvVeri, igvVeri, gtip) {
+/** ek(ulke): oranı aynı olsa da ayrı satırda durması gereken ülkeler için ayırıcı metin (modules/ulke-tutar.js). */
+export function menseTablosu(gvVeri, igvVeri, gtip, ek = () => '') {
   const satirlar = new Map();
   for (const u of ULKELER) {
     const m = menseOrani(gvVeri, gtip, u), i = menseIgv(igvVeri, gvVeri, gtip, u);
-    const gv = m?.GV?.oran ?? null, emy = m?.EMY?.oran ?? null, igv = i ? i.oran : (igvVeri ? '0' : null), pay = m?.tarimPayi ? payMetni(m.tarimPayi.pay) : null;
-    const anahtar = [gv, igv, emy, pay].join('|');
-    if (!satirlar.has(anahtar)) satirlar.set(anahtar, { gv, igv, emy, ...(pay === null ? {} : { pay }), ulkeler: [], tercihli: false, gtsDisi: [], dto: false });
+    const gv = m?.GV?.oran ?? null, gvIfade = m?.GV?.ifade ? ozgulMetni(m.GV.ifade) : null, emy = m?.EMY?.oran ?? null, igv = i ? i.oran : (igvVeri ? '0' : null), pay = m?.tarimPayi ? payMetni(m.tarimPayi.pay) : null;
+    const anahtar = [gv, igv, emy, pay, gvIfade, ek(u)].join('|');
+    if (!satirlar.has(anahtar)) satirlar.set(anahtar, { gv, igv, emy, ...(pay === null ? {} : { pay }), ...(gvIfade ? { gvIfade } : {}), ulkeler: [], tercihli: false, gtsDisi: [], dto: false });
     const s = satirlar.get(anahtar);
     s.ulkeler.push(u.ad);
     s.tercihli ||= Boolean(m?.tercihli || i?.tercihli);
     s.dto ||= Boolean(m?.dto || i?.dto);
     if (m?.gtsDisi?.length) s.gtsDisi.push(u.ad);
   }
-  const top = s => (s.gv === null ? 999 : Number(s.gv)) + (s.igv === null ? 0 : Number(s.igv));
+  const top = s => (s.gv === null ? 999 : Number(s.gv)) + Number(s.igv ?? 0) + Number(s.emy ?? 0) + (s.pay && s.pay !== 'yok' ? 0.001 : 0);
   return [...satirlar.values()].sort((a, b) => top(a) - top(b));
 }
 

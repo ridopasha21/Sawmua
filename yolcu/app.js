@@ -7,6 +7,7 @@ import { KATEGORILER, SORULAR } from '../data/yolcu/sss.js';
 import { OLAYLAR, TEST } from '../data/yolcu/olaylar.js';
 import { ek9Degerlendir, yolcuMiktar, hediyelikHesap, ticariMahiyet, islemKarari, ISLEMLER, SENARYOLAR, adliDegerlendirme, ithalatVergileri, ikiKat,
   tekMaktuOrani, maddeBul, atifParcala, atifKaydi, ara, terkRehberi, SONUC, yillikTutar } from '../modules/yolcu.js?v=atif-241226';
+import { kurAlani } from '../modules/kur.js';
 import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
 import { vergiOzeti } from '../modules/gtip-karti.js';
 import { otvKarari } from '../modules/ithalat-otv-kdv.js';
@@ -92,6 +93,10 @@ const GOSTERGE = [
   ['bitkiselKg', 'Bitkisel ürün (kg)', 'sayi'], ['bitkiselTur', 'Bitkisel ürün türü', [['diger', 'Diğer bitkisel ürün'], ['meyve-sebze', 'Taze veya kuru meyve-sebze']]],
 ];
 $('#yolcu-alanlar').innerHTML = YOLCU.map(alan).join('');
+// Avro kuru bugünün işlemi için dolar; başka günün işlemi için elle yazılır.
+$('#yolcu-alanlar').insertAdjacentHTML('afterend', '<p class="muted" id="yolcu-kur-not" aria-live="polite" hidden></p>');
+const avroKuru = (alan, not) => { const k = kurAlani({ alan, not, birim: () => 'EUR', tarih: () => bugun }); k.guncelle(); return k; };
+const yolcuKuru = avroKuru($('#yolcu-alanlar [name=kur]'), $('#yolcu-kur-not')); avroKuru($('#tm-kur'), $('#tm-kur-not'));
 $('#gosterge-alanlar').innerHTML = GOSTERGE.map(alan).join('');
 function esyaSatir() {
   const d = document.createElement('fieldset'); d.className = 'esya';
@@ -112,7 +117,7 @@ function esyaSatir() {
 }
 esyaSatir();
 $('#esya-ekle').onclick = esyaSatir;
-$('#islem-form').addEventListener('reset', () => setTimeout(() => { $('#esyalar').innerHTML = ''; esyaSatir(); $('#islem-sonuc').innerHTML = ''; }));
+$('#islem-form').addEventListener('reset', () => setTimeout(() => { $('#esyalar').innerHTML = ''; esyaSatir(); $('#islem-sonuc').innerHTML = ''; yolcuKuru.guncelle(); }));
 
 // ---------- İşlem rehberi ----------
 let sonRapor = null;

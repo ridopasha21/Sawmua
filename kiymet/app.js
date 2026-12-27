@@ -4,6 +4,7 @@ import { BOLUMLER, DERSLER } from '../data/kiymet/dersler.js';
 import { KATEGORILER, SORULAR } from '../data/kiymet/sss.js';
 import { OLAYLAR, TEST } from '../data/kiymet/olaylar.js';
 import { TESLIM, ILAVELER, INDIRIMLER, YONTEM_SORULARI, kiymetHesapla, navlunBol, yontemSec, indirge, amortisman, noksanCeza, ihracatAraligi, emsalFarki, tamamlayiciGun, atifParcala, katla } from '../modules/kiymet.js';
+import { kurAlani } from '../modules/kur.js';
 import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -65,7 +66,8 @@ ilerleme();
 // ---------- Kıymet hesabı ----------
 const girdi = (id, ad, ip = '') => `<label data-alan="${id}">${esc(ad)}<input name="${id}" inputmode="decimal" placeholder="${esc(ip)}"></label>`;
 $('#kiymet-alanlar').innerHTML = `<label>Teslim şekli<select name="teslim">${TESLIM.map(t => `<option value="${t.id}"${t.id === 'FOB' ? ' selected' : ''}>${esc(t.ad)}</option>`).join('')}</select></label>`
-  + girdi('fiyat', 'Fatura bedeli', 'Örn. 20.000') + girdi('kur', 'Kur (TL)', 'Tescil günü, döviz satış') + girdi('on', 'Teslim yerinden çıkış yerine kadar taşıma ve yükleme', 'Yoksa 0')
+  + girdi('fiyat', 'Fatura bedeli', 'Örn. 20.000') + '<label>Faturanın para birimi<select name="doviz"><option value="">Seç</option>' + ['USD', 'EUR', 'GBP', 'CHF', 'CNY', 'JPY'].map(b => `<option>${b}</option>`).join('') + '</select></label>'
+  + `<label>Tescil tarihi<input name="tescil" type="date" value="${new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date())}"></label>` + girdi('kur', 'Kur (TL)', 'Tescil günü, döviz satış') + girdi('on', 'Teslim yerinden çıkış yerine kadar taşıma ve yükleme', 'Yoksa 0')
   + girdi('navlun', 'Navlun (giriş yerine kadar)') + girdi('sigorta', 'Sigorta') + girdi('navlunKur', 'Navlunun kuru', 'Para birimi faturadakiyle aynıysa boş bırak') + girdi('sigortaKur', 'Sigortanın kuru', 'Para birimi faturadakiyle aynıysa boş bırak')
   + '<label data-alan="emsalsiz">Navlun ya da sigorta belgesi<select name="emsalsiz"><option value="">Var ya da emsal biliniyor</option><option value="1">Yok; %10 navlun ve %3 sigorta şartları tamam</option></select></label>' + girdi('fob', 'FOB kıymeti (sigortanın %3’ü için)');
 const satir = ([id, ad, ip]) => girdi(id, ad, ip);
@@ -77,8 +79,10 @@ function alanlariAyarla() {
   g('emsalsiz', t.sigorta === 'ekle'); g('fob', t.sigorta === 'ekle' && t.navlun === 'icinde' && kf.emsalsiz.value === '1');
   $('#teslim-aciklama').textContent = t.acik;
 }
+const kur = kurAlani({ alan: kf.kur, not: $('#kur-not'), birim: () => kf.doviz.value, tarih: () => kf.tescil.value, degisti: () => { $('#kiymet-sonuc').innerHTML = ''; } });
+kf.doviz.addEventListener('change', () => kur.guncelle(true)); kf.tescil.addEventListener('change', () => kur.guncelle());
 kf.addEventListener('change', alanlariAyarla); kf.addEventListener('input', () => { $('#kiymet-sonuc').innerHTML = ''; });
-kf.addEventListener('reset', () => setTimeout(() => { alanlariAyarla(); $('#kiymet-sonuc').innerHTML = ''; })); alanlariAyarla();
+kf.addEventListener('reset', () => setTimeout(() => { alanlariAyarla(); kur.guncelle(); $('#kiymet-sonuc').innerHTML = ''; })); alanlariAyarla();
 kf.addEventListener('submit', e => {
   e.preventDefault(); const r = kiymetHesapla(Object.fromEntries(new FormData(kf))), k = $('#kiymet-sonuc');
   if (!r.tamam) { k.innerHTML = hataKutu(r); return; }
