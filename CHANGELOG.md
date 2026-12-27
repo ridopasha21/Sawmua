@@ -8,6 +8,17 @@
 - Bu kodlarda İGV eklerinde yer almayan eşya için “İGV uygulanmaz” yazıyor; önceden kayıt yoktu.
 - Kapsam 2026. 9905, 9919, 9930 ve 9931'deki 14 kodun rejim listelerinde gümrük vergisi satırı yok; oran yazılmadı.
 
+## 26.12.2026: Ülke karşılaştırmasında damping ve vergi tutarı
+
+- Araştırma kartındaki “Bütün menşeler” tablosunda damping, telafi edici vergi ve ülkeye özgü korunma önlemi ülkenin satırında görünüyor.
+- CIF kıymet yazılınca her ülke için GV, İGV, EMY, ÖTV ve KDV toplamı çıkıyor. Damping CIF yüzdesiyse tutara ve KDV matrahına giriyor, “uygulanırsa” ve “uygulanmazsa” diye iki tutar yazıyor; oran değişiyorsa en az ve en çok, biliniyorsa şartıyla yazılıyor.
+- Kilo, ton ya da adet başına olan, kısmen askıdaki veya geçici önlem tutara eklenmiyor, satırda yazıyor. Oranı belli olmayan vergi sıfır sayılmıyor: “Eksik” yazıyor ya da oranı soruluyor.
+- Bir ülke birden çok menşe rejimine giriyorsa (ör. TPS-OIC ve Malezya anlaşması) biri seçilmiyor; her rejimin tutarı adıyla yazıyor.
+- Damping satırında oran aralığı için artık yalnız “firmaya göre” denmiyor; ayrım ürünün özelliğine göre de olabilir (ör. 54.07’de gramaj).
+- Önlem listesi yüklenemezse ya da o tarih için işlenmemişse tutar “ara toplam, önlem doğrulanmadı” diye işaretleniyor.
+- Tarım payı olan kodlarda pay sütunu duruyor; payı olan ülkenin tutarı “Eksik” yazıyor ve Vergi Masası’na bağlantı veriyor.
+- Tablo artık EMY dahil en düşük toplamdan başlıyor.
+
 ## 26.12.2026: Mevzuat yapılan işe göre başlıklarla açılıyor
 
 - Mevzuat sayfası on başlıkla açılıyor: ithalat, ihracat, transit ve antrepo, eşyanın kodu, kıymeti ve menşei, vergi, ek önlemler, izinler, yolcu ve taşıt, ceza ve itiraz, müşavir ve gümrük idaresi. Dokununca alt başlıklar geliyor, yürürlükteki belgeler üstte duruyor. Arama ve süzgeçler duruyor; süzgeçler artık bilgisayarda da kapalı başlıyor.

@@ -33,6 +33,11 @@ for (const [ad, viewport, colorScheme] of [['telefon', { width: 390, height: 844
     if (!await page.locator('#mense-kap').evaluate(x => x.open)) await page.locator('#mense-kap summary').first().click();
     await expect(page.locator('#mense-tablo')).toContainText('%2,9 (en az 0,2 €/adet, en çok 0,5 €/adet)');
     expect(await tasma(page)).toBeLessThanOrEqual(0);
+    // Kıymet yazılınca vergisi yüzde olmayan ülkede tutar verilmez, Vergi Masası gösterilir.
+    await page.fill('[name=mense-kiymet]', '100000');
+    await expect(page.locator('#mense-tablo tbody tr').filter({ hasText: 'Diğer Ülkeler ve' }).first()).toContainText('EksikGV');
+    await expect(page.locator('.mense-durum a')).toHaveAttribute('href', /hesap\/\?gtip=910111000000/);
+    expect(await tasma(page)).toBeLessThanOrEqual(0);
     if (CEKIM) { await page.locator('#vergiler').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${CEKIM}/kart-${ad}.png` }); await page.locator('#mense-tablo').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${CEKIM}/mense-${ad}.png` }); }
   });
 }
