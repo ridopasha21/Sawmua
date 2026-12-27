@@ -364,11 +364,14 @@ $('editor').addEventListener('keydown',event=>{
   const input=next?.cells[td.cellIndex]?.querySelector('input');
   if(input){event.preventDefault();input.focus();input.select();}
 });
-// Vergi Masası'ndan öneri kurla gelen avrolu vergi (“gv:45.2|emy:45.2”): tutar elle değişene kadar ön hesap sayılır. Yalnız ekranda görünür.
-const AVRO_KURU_NOTU='avroyla alınan vergi, doğrulanmamış avro kuruyla ön hesaplandı. Kuru doğrula ya da tutarı elle yaz.';
-const avroKuruKalan=(form,birak='')=>form.elements.avroKuru.value.split('|').filter(x=>x&&x.split(':')[0]!==birak&&form.elements[x.split(':')[0]+'-amount']?.value.trim()).join('|');
-function avroKuruYaz(kayit){
-  $('row-calc').elements.avroKuru.value=kayit;const not=$('calc-avro-kuru');not.hidden=!kayit;
+// Vergi Masası'ndan öneri kurla gelen avrolu vergi (“gv:45.2:361.60|emy:…”, vergi:kur:tutar): alanda aynı tutar durdukça ön hesap sayılır; matrah ya da oran değişmesi işareti kaldırmaz. Yalnız ekranda görünür.
+const AVRO_KURU_NOTU='avroyla alınan vergi, doğrulanmamış avro kuruyla ön hesaplandı. Kuru doğrula; tutar farklıysa düzelt.';
+const avroKuruKalan=form=>form.elements.avroKuru.value.split('|').filter(x=>{
+  const [key,,tutar]=x.split(':');if(!tutar)return false;
+  try{return cents(form.elements[key+'-amount']?.value??'')===cents(tutar);}catch{return false;}
+}).join('|');
+function avroKuruYaz(){
+  const kayit=avroKuruKalan($('row-calc')),not=$('calc-avro-kuru');not.hidden=!kayit;
   not.textContent=kayit?'Bu kalemde '+AVRO_KURU_NOTU+' '+kayit.split('|').map(x=>x.split(':')).map(([k,v])=>(k==='gv'?'GV':'Tarım payı')+': 1 € = '+v.replace('.',',')+' TL').join(' · '):'';
 }
 // İmza öncesi ikinci göz: tuhaflık varsa ilk Yazdır durur ve sorar; kullanıcı onaylayınca aynı uyarı yeniden durdurmaz. Çıktıya yazılmaz.
@@ -542,7 +545,7 @@ function openCalculator(row, number, dialogFields=null) {
   delete $('standard-import').dataset.kullanici;
   for(const name of tariffFields)form.elements[name].value=prior?.[name]??'';
   form.elements.gecenYil.value=prior?.gecenYil??'';
-  avroKuruYaz(prior?.avroKuru??'');
+  form.elements.avroKuru.value=prior?.avroKuru??'';
   form.elements.kulceUygula.checked=prior?.kulceUygula??Boolean(prior?.kulceMilyem||prior?.kulceFiyat);
   $('kulce-elle-giris').open=false;
   form.dataset.kdvMatrahOnayi=String(prior?.kdvMatrahOnayi===true&&!row._calcStale);
@@ -643,6 +646,7 @@ function putAutoBases(result,conditional){
 }
 // KEMT’te menşe seçimi yoktur (22.12.2026): GV ve İGV her zaman “Diğer Ülkeler” sütunundandır. Ülkeye göre oranlar Araştırma’da.
 function updateCalcPreview() {
+  avroKuruYaz();
   if(!activeRow)return;
   birimKiymetNotu();
   $('calc-bases').textContent='';
@@ -1173,7 +1177,7 @@ $('row-calc').addEventListener('input',event=>{
   else if($('direction').value==='İthalat'&&!$('standard-import').dataset.kullanici&&/^\d{12}$/.test(dig(event.target.form.elements.gtip.value))&&['gtip','directValue','cif','totalFob','unitFob'].includes(event.target.name))
     $('standard-import').checked=true;
   if(['gtip','taxDate','manualTariff'].includes(event.target.name))$('all-taxes').checked=false;
-  if(/-(rate|amount|base)$/.test(event.target.name)){gecenYilBirak(event.target.name.split('-')[0]);avroKuruYaz(avroKuruKalan(event.target.form,event.target.name.split('-')[0]));}
+  if(/-(rate|amount|base)$/.test(event.target.name))gecenYilBirak(event.target.name.split('-')[0]);
   resetCalculation(checkedCalculation?'Girdi değişti. Kaydetmeden önce yeniden hesapla.':undefined);
   updateDirectionFields();updateCalcPreview();
 });

@@ -131,7 +131,7 @@ test('kullanıcının yazmadığı avro kuru ön hesap diye işaretlenir ve KEMT
   const g = { ad: 'Saat', gtip: SAAT, miktar: '10' }, elle = hesap(g), oneri = hesap({ ...g, gvKur: '45,2', gvKurOneri: true }), avro = hesap({ ...g, doviz: 'EUR', kiymet: '2000', kur: '50', gvKur: '' });
   assert.equal(elle.kurOnHesap, false); assert.equal(satir(elle, 'gv').kurOneri, null); assert.equal(kemtSatiri(elle)._savedCalc.avroKuru, undefined);
   for (const [s, kur, kaynak] of [[oneri, '45.2', 'TCMB önerisi'], [avro, '50', 'kıymetin kuru']]) {
-    assert.equal(s.tamam, true); assert.equal(s.kurOnHesap, true); assert.deepEqual(satir(s, 'gv').kurOneri, { kur, kaynak }); assert.equal(kemtSatiri(s)._savedCalc.avroKuru, 'gv:' + kur);
+    assert.equal(s.tamam, true); assert.equal(s.kurOnHesap, true); assert.deepEqual(satir(s, 'gv').kurOneri, { kur, kaynak }); assert.equal(kemtSatiri(s)._savedCalc.avroKuru, 'gv:' + kur + ':' + (Number(satir(s, 'gv').tutar) / 100).toFixed(2));
   }
   assert.equal(hesap({ ...g, gvKur: '', elle: { gv: { tutar: '10' } } }).kurOnHesap, false);
 });

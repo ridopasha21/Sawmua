@@ -56,7 +56,16 @@ test('Doğrulanmamış avro kuru satırda, toplamda, listede ve KEMT’te ön he
   await page.locator('#print').click(); await expect(page.locator('#ikinci-goz')).toContainText('doğrulanmamış avro kuru');
   await page.locator('#ikinci-goz').getByRole('button', { name: '1. kalemi aç' }).click();
   const not = page.locator('#calc-avro-kuru'); await expect(not).toContainText('GV: 1 € = 45,2000 TL');
-  await page.locator('#row-dialog [name=gv-amount]').fill('400'); await expect(not).toBeHidden();
+  const d = page.locator('#row-dialog'), gvTutar = d.locator('[name=gv-amount]'), ilk = await gvTutar.inputValue();
+  // Matrah ve oran yazmak tutarı değiştirmez; işaret kalır.
+  await d.locator('[name=gv-base]').fill('90000'); await expect(not).toBeVisible(); await d.locator('[name=gv-rate]').fill('5'); await expect(not).toBeVisible();
+  // Tutar dururken matrah ya da oran kabul edilmez; silinip yeniden kaydedilince işaret kaybolmaz.
+  await d.locator('#calculate-item').click(); await expect(d.locator('#calc-error')).toContainText('Ya doğrudan TL tutarını girin'); await expect(d.locator('#save-item')).toBeDisabled();
+  await d.locator('[name=gv-base]').fill(''); await d.locator('[name=gv-rate]').fill('');
+  await d.getByRole('button', { name: 'Hesapla', exact: true }).click(); await d.locator('#save-item').click(); await expect(d).toBeHidden();
+  await page.locator('#print').click(); await expect(page.locator('#ikinci-goz')).toContainText('doğrulanmamış avro kuru');
+  await page.locator('#ikinci-goz').getByRole('button', { name: '1. kalemi aç' }).click(); await expect(not).toBeVisible();
+  await gvTutar.fill('400'); await expect(not).toBeHidden(); await gvTutar.fill(ilk); await expect(not).toBeVisible();
 });
 test('Avro kuru alınamazsa vergi sıfır sayılmaz', async ({ page }) => {
   await page.addInitScript(() => { window.kurYok = true; });
