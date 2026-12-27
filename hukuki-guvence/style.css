@@ -37,3 +37,7 @@ details{margin:.6rem 0}summary{cursor:pointer;font-weight:750}dt{font-weight:750
 footer{padding:.7rem 0 2rem;font-size:.92rem}
 @media(max-width:44rem){.workspace{grid-template-columns:1fr}.checks{margin:.4rem 0}.comparison{gap:0 .6rem}}
 @media(prefers-color-scheme:dark){:root{--bg:#101c2f;--card:#172941;--ink:#eff4ff;--muted:#c0cee5;--line:#465970;--blue:#a6d0ff;--soft:#233e5e;--dark:#101c2f;--yes:#8de1b4;--warn:#ffce7b;--no:#ffb2b6;--unknown:#bdc8dc}}
+.ses-kayitlari { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.ses-kayitlari article { min-width: 0; }
+.ses-kayitlari audio { display: block; width: 100%; }
+@media print { #dinle { display: none; } }

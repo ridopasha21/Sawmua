@@ -104,3 +104,5 @@ a.mvz-cip{display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;b
 .mvz-icindekiler details{border-top:1px solid var(--line)}.mvz-icindekiler details summary span{flex:1;min-width:0}.mvz-icindekiler details summary small{color:var(--muted);white-space:nowrap}
 .mvz-icindekiler>p{margin:14px 0 6px;font-weight:750;font-size:.86rem;color:var(--link)}
 .mvz-icindekiler ul{list-style:none;margin:0 0 10px;padding:0 0 0 16px;display:grid;gap:2px}.mvz-icindekiler li a{display:block;padding:7px 0;font-size:.88rem;line-height:1.4}
+.mvz-madde>.sesli-dinle{float:right;min-height:36px;padding:4px 10px;margin:-6px 0 4px 10px;font-size:.8rem}.mvz-madde>.mvz-bag{clear:right}
+.mvz-metin>.sesli-dinle{margin-bottom:10px}
