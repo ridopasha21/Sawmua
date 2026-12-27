@@ -13,7 +13,7 @@ for (const [ad, viewport, colorScheme] of [['telefon', { width: 390, height: 844
     await page.goto('/hesap/');
     await alan(page, 'gtip').fill('9101.11.00.00.00'); await alan(page, 'kiymet').fill('100000'); await alan(page, 'miktar').fill('10');
     await expect(page.locator('#ozgul-not')).toHaveText('Gümrük vergisi %4,5 (en az 0,3 €/adet, en çok 0,8 €/adet).');
-    await expect(page.getByLabel('GV tutarı (TL)', { exact: true })).toHaveValue(''); await expect(alan(page, 'gvDerece')).toBeHidden();
+    await expect(page.getByLabel('GV tutarı (TL)', { exact: true })).toHaveValue('361,60'); await expect(alan(page, 'gvDerece')).toBeHidden(); // deneme kuru 45,20
     await alan(page, 'gvKur').fill('50');
     await expect(page.getByLabel('GV tutarı (TL)', { exact: true })).toHaveValue('400,00');
     if (CEKIM) await page.screenshot({ path: `${CEKIM}/vergi-masasi-${ad}.png`, fullPage: true });

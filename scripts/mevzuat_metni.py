@@ -101,7 +101,8 @@ DEGISIKLIK_NOTU = re.compile(r'^\((?:Mülga|Değişik|Ek|İptal|Yeniden)\b')
 
 
 def _baslik_mi(t):
-    return not DEGISIKLIK_NOTU.match(t) and len(t) <= 160 and not re.search(r'[.;,:|]$', t) and not re.match(r'^\(?\d+[).]|^[a-zçğıöşü]\)|^[–-]', t)
+    # “… belirlenir.[105]” dipnotlu bir cümledir, sonraki maddenin başlığı değil.
+    return not DEGISIKLIK_NOTU.match(t) and len(t) <= 160 and not re.search(r'[.;,:|]$|[a-zçğıöşü]\.(?:\d+|(?:\s*\[\d+\])+)$', t) and not re.match(r'^\(?\d+[).]|^[a-zçğıöşü]\)|^[–-]', t)
 
 
 # Birleştirilmiş kanun metninin sonundaki ekler: işlenemeyen hükümler, değiştiren mevzuatın yürürlük listesi, dipnotlar

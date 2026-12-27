@@ -1,5 +1,15 @@
 # Değişiklik geçmişi
 
+## 27.12.2026: Rehberlere “BTB başvurusu”
+
+- Ürünün gümrük kodunu resmen sormanın yolu: hazırlık, yetkili altı bölge müdürlüğü, internetten ve kâğıt formla başvuru, 3 aylık sonuç süresi, itiraz, 6 yıllık geçerlilik. Site aramasından “btb başvurusu” ile açılır.
+- İkinci BTB’de Anayasa Mahkemesi iptalinin sonucu yazıldı; e-imzanın güncel tarayıcıda çalışması “Doğrulanmadı” olarak duruyor. BTB kayıtları, vergi ve hesap değişmedi.
+
+## 27.12.2026: Haklarım rehberi
+
+- Rehberler’e “Haklarım: vergiye itiraz ve iade” eklendi: itiraz, uzlaşma, dava, geri verme ve internet alışverişinde iade; süre ve makamlarıyla. Süreler kitaplıktaki metne testle bağlıdır (`tests/rehber-haklarim.test.js`).
+- Kesinleşmeyen üç nokta sayfada “Doğrulanmadı” yazıyor. Vergi ve hesap değişmedi.
+
 ## 27.12.2026: Maktu ve bileşik gümrük vergisi (76 kod)
 
 - Saat, vermut, etil alkol, rom, tuz, el halısı, düz cam, sinema filmi gibi 76 kodda gümrük vergisi yalnız yüzdeyle alınmıyor (ör. 10,9 €/hl; %4,5, en az 0,3 ve en çok 0,8 €/adet). Bu kodlarda oran artık 3350 sayılı Karar'ın (II) sayılı listesinden geliyor.
@@ -7,6 +17,11 @@
 - Düzeltme: 2207.10.90 kodlarında Norveç, İzlanda ve Faroe Adaları için %0 görünüyordu. Dipnot 9 gereği Diğer Ülkeler vergisi (19,2 €/hl) uygulanıyor. Aynı biçimde 2205, 2207 ve 2208'de Şili, Gürcistan, Arnavutluk, Kuzey Makedonya ve İran dipnotları da artık okunuyor.
 - Bu kodlarda İGV eklerinde yer almayan eşya için “İGV uygulanmaz” yazıyor; önceden kayıt yoktu.
 - Kapsam 2026. 9905, 9919, 9930 ve 9931'deki 14 kodun rejim listelerinde gümrük vergisi satırı yok; oran yazılmadı.
+
+## 27.12.2026: Avroyla alınan gümrük vergisinde kur kendiliğinden geliyor
+
+- Vergi Masası'nda saat, tuz, rom gibi maktu ya da bileşik vergili kodlarda ve tarım payında avro kuru artık TCMB kaydından doluyor: vergiye esas tarihten önceki son bültenin döviz satış kuru. Elle yazılan kur ezilmiyor; kıymet avroysa kıymetin kuru kullanılıyor.
+- Bu vergilerin hangi kurla çevrileceğini açıkça yazan resmî metin bulunamadı; kıymetin kuralı uygulanıyor. Tutar vergi satırında, toplamda, kalem listesinde ve KEMT'e aktarılan kalemde “ön hesap” olarak işaretleniyor; kuru elle yazınca işaret kalkıyor. Kur alınamazsa vergi sıfır sayılmıyor, kur elle isteniyor.
 
 ## 27.12.2026: Akademi derslerinde doğal ses
 
@@ -24,6 +39,14 @@
 - Önlem listesi yüklenemezse ya da o tarih için işlenmemişse tutar “ara toplam, önlem doğrulanmadı” diye işaretleniyor.
 - Tarım payı olan kodlarda pay sütunu duruyor; payı olan ülkenin tutarı “Eksik” yazıyor ve Vergi Masası’na bağlantı veriyor.
 - Tablo artık EMY dahil en düşük toplamdan başlıyor.
+
+## 27.12.2026: Gümrük Kanunu maddelerinin eski hâlleri
+
+- Mevzuat'ta Gümrük Kanunu'nun değişen bütün maddelerinin (170 madde, 246 değişiklik) eski hâli eklendi. Maddenin başlığındaki “* Değişik” izi, kanun metninin en altındaki kaydına götürür. İşlem tarihi yazılınca maddenin o gün yürürlükte olan metni, dönemi, neyin değiştiği ve Resmî Gazete bağlantısı görünür. Adres paylaşılınca tarih de gider.
+- Kanuna sonradan eklenen madde (ör. 5/A) eklendiği günden önce “yürürlükte değildi” görünür. Listede olmayan maddelerin metni 05.02.2000'den beri değişmedi.
+- Metinler 4.11.1999 tarihli ilk metinden başlanıp 29 değiştiren kanun, KHK ve Anayasa Mahkemesi kararı sırayla işlenerek kuruldu. Son hâlleri kitaplıktaki güncel metinle karşılaştırıldı.
+- Madde sonradan değişir ve buraya işlenmezse “Doğrulanmadı” uyarısı çıkar. Oranlar bu işin dışında.
+- Düzeltme: dipnotla biten son cümle sonraki maddenin başlığı sanılıyordu. Gümrük Kanunu m.168 ve 178 ile üç başka kanunda cümle kendi maddesine döndü.
 
 ## 26.12.2026: Mevzuat yapılan işe göre başlıklarla açılıyor
 
@@ -53,10 +76,22 @@
 - KEMT'te tutar EMY satırına elle yazılıyor; sütunlar değişmedi. Araştırma kartı ve Sörf payı metin olarak gösteriyor.
 - Kapsam 01.02.2026 – 31.12.2026. Daha eski tarihte ve Bosna-Hersek'in tarım payında (tabloda yazmıyor) giriş elle.
 
+## 26.12.2026: Maddenin eski hâli (örnek)
+
+- Gümrük Kanunu'nun 181, 216, 234 ve 244 üncü maddelerinin eski hâli, kanun metninin en altındaki “Maddelerin eski hâli” bölümünde; maddenin başlığındaki “* Değişik” izi oraya götürür. İşlem tarihi yazılınca maddenin o gün yürürlükte olan metni, dönemi, neyin değiştiği ve Resmî Gazete bağlantısı görünür. Adres paylaşılınca tarih de gider.
+- Metinler 4.11.1999 tarihli ilk metinden başlanıp değiştiren kanun, KHK ve Anayasa Mahkemesi kararları sırayla işlenerek kuruldu. Son hâlleri kitaplıktaki güncel metinle aynı çıktı.
+- Öteki maddelerde geçmiş yok; sayfa bunu söyler. Madde sonradan değişir ve buraya işlenmezse “Doğrulanmadı” uyarısı çıkar.
+
 ## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
 
 - 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
 - Liste resmî dosyadan yeniden üretildi; başka kayıt değişmedi.
+
+## 26.12.2026: Rehberler ve “İlk ithalat ve ihracat”
+
+- Yeni sayfa `rehber/`: ilk kez işi olan vatandaş ve firma için sade anlatım. İlk rehber, kimin beyan vereceğini, BİLGE kodu, YKTS, ihracatçı birliği ve TAREKS kayıtlarını, ithalat ve ihracatın adımlarını sırayla anlatır.
+- Her adımın altında dayanağı var: kitaplıktaki madde ya da resmî sayfa. Güncel resmî karşılığı bulunamayan bilgi “Doğrulanmadı” kutusunda yazıyor. Oran ve ceza tutarı yazılmadı.
+- Sayfa menüde yok, site aramasından açılıyor. Vergi, önlem ve hesap değişmedi.
 
 ## 26.12.2026: Takip listem önlem değişikliğini de haber veriyor
 
@@ -69,6 +104,11 @@
 
 - Seçilen GTİP’in “Bağlantılar” bölümünden AB Komisyonu’nun TARIC sorgusu açılır; çıkış ülkesi Türkiye seçilidir. AB ile ortak ilk 8 hane gider, ulusal haneler gitmez. 98 ve 99. fasıllarda bağlantı çıkmaz.
 - Siteye AB oranı alınmadı; vergi, önlem ve hesap değişmedi.
+
+## 26.12.2026: Mevzuat’a üç tasarruflu yazı daha
+
+- Bakanlığın duyurularında yayımlanan, 6736 sayılı Kanun kapsamında gümrük alacaklarının yapılandırılmasına ilişkin üç eski yazı eklendi (27.10.2016, 19.12.2016, 16.02.2017). Biri “Dönemi geçmiş”, ikisi “Doğrulanmadı” görünüyor.
+- Öteki genel müdürlük ve bölge müdürlüğü sitelerinde gümrükle ilgili başka tasarruflu yazı bulunmadı.
 
 ## 26.12.2026: Mevzuat’a dokuz tasarruflu yazı
 

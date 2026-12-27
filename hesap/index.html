@@ -46,7 +46,7 @@
 <label><span id="ozgul-olcu-ad">Miktar</span><input name="gvOlcu" inputmode="decimal" maxlength="16"></label>
 <label id="ozgul-derece">Alkol derecesi (%)<input name="gvDerece" inputmode="decimal" maxlength="8"></label>
 <label>Avro kuru (TL)<input name="gvKur" inputmode="decimal" maxlength="16"></label>
-</div><p id="ozgul-not" class="muted"></p></fieldset>
+</div><p id="ozgul-not" class="muted"></p><p id="gv-kur-not" class="muted" aria-live="polite" hidden></p></fieldset>
 <fieldset id="tarim-alan" class="ozel-alan" hidden><legend>Tarım payı</legend>
 <div class="alanlar">
 <label id="tarim-sart">Muafiyet şartı<select name="tpSart"></select></label>
@@ -57,7 +57,7 @@
 <label data-tarim="bilesim">Nişasta / glikoz (%)<input name="tpNisasta" inputmode="decimal" maxlength="8"></label>
 <label data-tarim="bilesim">Şeker (%)<input name="tpSeker" inputmode="decimal" maxlength="8" title="Sakkaroz, invert şeker, izoglikoz"></label>
 <label data-tarim="bilesim">Bileşim kodu<input name="tpKod" inputmode="numeric" maxlength="4" placeholder="oranlardan"></label>
-</div><p id="tarim-not" class="muted"></p></fieldset>
+</div><p id="tarim-not" class="muted"></p><p id="tp-kur-not" class="muted" aria-live="polite" hidden></p></fieldset>
 <fieldset id="altin-alan" class="ozel-alan" hidden><legend>KDV matrahı</legend>
 <div class="secimler" role="group" aria-label="KDV matrahı yöntemi"><button type="button" data-kulce="dusumlu" aria-pressed="true">Külçe bedeli düşülür</button><button type="button" data-kulce="dusumsuz" aria-pressed="false">Düşümsüz, matrahı doğruladım</button></div>
 <div class="alanlar" id="kulce-alan">

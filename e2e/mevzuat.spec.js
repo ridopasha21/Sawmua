@@ -26,7 +26,7 @@ test('Mevzuat menüde; belgede dayanak haritası, madde bağları ve belge içi 
   const madde = page.locator('[id="m-235"]');
   await expect(madde).toBeInViewport();
   await expect(madde).toContainText('gümrüklenmiş değer');
-  await expect(madde.locator('.mvz-bag')).toHaveAttribute('open', '');
+  await expect(madde.locator('.mvz-bag:not(.mvz-eski)')).toHaveAttribute('open', '');
   await madde.locator('.mvz-bag summary', {hasText: 'Uygulamasını anlatan genelge ve yazılar'}).click();
   await expect(madde.locator('.mvz-bag li a').first()).toBeVisible();
 
