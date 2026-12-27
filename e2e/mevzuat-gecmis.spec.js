@@ -19,7 +19,8 @@ test('Maddenin eski hâli: işlem tarihine göre metin, kaynağı ve paylaşıla
   await expect(uzlasma).toContainText('Bu dönemde madde yürürlükte değildi.');
   await uzlasma.getByLabel('İşlem tarihi').fill('1998-01-01');
   await expect(uzlasma).toContainText('Daha eski tarihin metni burada yok.');
-  await expect(page.locator('[id="m-235"] .mvz-eski')).toHaveCount(0);
+  await expect(page.locator('[id="m-2"] .mvz-eski')).toHaveCount(0);   // hiç değişmeyen madde
+  await expect(page.locator('[id="m-5/A"] .mvz-eski summary')).toHaveText('Eski hâli · 07.10.2009 günü eklendi');
   expect(hatalar).toEqual([]);
 });
 

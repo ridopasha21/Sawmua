@@ -98,6 +98,12 @@ print(json.dumps([o('HİZMETE ÖZEL\\nT.C.'), o('T.C.\\nHizmete Özel Dumlupına
   assert.deepEqual(r, [true, true, false, [], 1]);
 });
 
+test('madde ayırma: dipnotla biten cümle sonraki maddenin başlığı sayılmaz', () => {
+  const m = py(`print(json.dumps(K.metni.maddeler(['Madde 1 – Eşya satılır.', 'Usul yönetmelikle belirlenir.[105][106]', 'Madde 2 – Süre on gündür.', 'Şartlar Cumhurbaşkanınca belirlenir.96', 'Yürürlük:[3]', 'Madde 3 – Yürürlüğe girer.'])))`);
+  assert.deepEqual(m.map(x => x.b), ['', '', 'Yürürlük:[3]']);
+  assert.match(m[0].t, /yönetmelikle belirlenir/); assert.match(m[1].t, /Cumhurbaşkanınca belirlenir/);
+});
+
 test('madde ayırma: işlenemeyen hükümler ve dipnotlar son maddenin metni olmaz', () => {
   const m = py(`print(json.dumps(K.metni.maddeler(['Yürürlük', 'Madde 1 – Yürürlüğe girer.[1]', 'Madde 2 – Bakan yürütür.', '1/1/1999 TARİHLİ VE 1 SAYILI KANUNA İŞLENEMEYEN HÜKÜMLER', 'Geçici Madde 1 – Eski hüküm.', '[1] Dipnot bir.', '[2] Dipnot iki.'])))`);
   assert.deepEqual(m.map(x => [x.n, x.b]), [['1', 'Yürürlük'], ['2', ''], ['', 'İşlenemeyen hükümler ve değişiklik listesi'], ['', 'Dipnotlar']]);

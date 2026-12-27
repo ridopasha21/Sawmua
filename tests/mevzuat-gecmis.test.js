@@ -41,7 +41,18 @@ test('kaldırılmış dönemde metin yok; ilk kayıttan önce ve bozuk tarihte s
 test('kitaplıktaki metin sonradan değişirse geçmişin eksik kaldığı anlaşılır', () => {
   const L = [{ t: 'eski' }, { t: '1. Süre on gündür.' }];
   assert.equal(guncelMi(L, '(Değişik: 1/1/2020-1/1 md.)\n1. Süre on gündür.[12]'), true);
+  assert.equal(guncelMi(L, '1.Süre on gündür.12\n(…)\na)'), true);
+  assert.equal(guncelMi([{ t: 'eski' }, { t: null }], '(Mülga: 18/6/2009-5911/68 md.)'), true);
   assert.equal(guncelMi(L, '1. Süre onbeş gündür.'), false);
+});
+
+test('sonradan eklenen madde eklenmeden önce yok görünür; değişikliğin kendisi ve numarası doğru güne bağlanır', () => {
+  assert.equal(metinBul(GK['5/A'], '2009-10-06').t, null);
+  assert.match(metinBul(GK['5/A'], '2009-10-07').t, /[Yy]etkilendirilmiş yükümlü/);
+  assert.match(metinBul(GK['237'], '2019-02-27').t, /% 4’ü/); assert.match(metinBul(GK['237'], '2019-02-28').t, /%6[’']yı/);
+  assert.match(metinBul(GK['198'], '2009-10-06').t, /on gün/); assert.match(metinBul(GK['198'], '2009-10-07').t, /onbeş gün/);
+  assert.match(metinBul(GK['55'], '2018-07-08').t, /Bakanlar Kurulu/); assert.doesNotMatch(metinBul(GK['55'], '2018-07-09').t, /Bakanlar Kurulu/);
+  assert.match(metinBul(GK['235'], '2016-05-01').t, /gümrüklenmiş değerinin/);
 });
 
 test('gelecek tarih bugünkü metne bağlanmaz; doğrulanmamış son döneme kesin yürürlük yazılmaz', () => {

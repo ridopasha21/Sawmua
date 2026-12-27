@@ -345,7 +345,9 @@ async function belgeAc(id, madde, gun) {
 /** Maddenin eski hâli: işlem tarihi yazılınca o gün yürürlükte olan metin, dönemi ve Resmî Gazete kaynağıyla. */
 function eskiHali(b, x, G, gun) {
   const L = G.maddeler[x.n], d = el('details', '', 'mvz-bag mvz-eski'), id = 'eski-' + x.n, guncel = guncelMi(L, x.t);
-  d.append(el('summary', `Eski hâli · ${L.length - 1} kez değişti`));
+  // İlk kaydı boş olan madde Kanuna sonradan eklenmiştir.
+  const ek = L[0].t === null, kez = L.length - 1 - ek;
+  d.append(el('summary', ['Eski hâli', ek && `${tr(L[1].bas)} günü eklendi`, kez && `${kez} kez değişti`].filter(Boolean).join(' · ')));
   const kur = () => {
     const satir = el('div', '', 'mvz-eski-tarih'), et = el('label', 'İşlem tarihi'), g = Object.assign(el('input'), { type: 'date', id, min: L[0].bas, max: today });
     et.htmlFor = id; satir.append(et, g);
@@ -386,9 +388,7 @@ function metinCiz(host, b, m, madde, G, gun) {
     i.oninput = () => suz(i.value.trim(), s); ara.append(l, i, s); host.append(ara);
   }
   if (G) {
-    const p = el('p', 'Eski hâli hazır maddeler: ', 'muted');
-    Object.keys(G.maddeler).forEach((n, i) => p.append(i ? ', ' : '', Object.assign(el('a', maddeYaz(n)), { href: adres(b, n) })));
-    p.append('. Öteki maddelerde yalnız bugünkü metin var.'); host.append(p);
+    host.append(el('p', `Bir maddenin geçmişteki hâli için altındaki “Eski hâli”ni aç ve işlem tarihini yaz. ${Object.keys(G.maddeler).length} maddede var; öteki maddelerin metni ${tr(Object.values(G.maddeler)[0][0].bas)} ile ${tr(G.kontrol)} arasında değişmedi.`, 'muted'));
   }
   /** Süzgeçte görünen metin, `ilk` maddeden başlayarak okunur. */
   const oku = ilk => {
@@ -426,7 +426,7 @@ function metinCiz(host, b, m, madde, G, gun) {
         k.append(d);
       }
     }
-    if (x.n && G?.maddeler[x.n]) k.append(eskiHali(b, asil, G, x.n === madde ? gun : null));
+    if (x.n && G?.maddeler[x.n]) k.append(eskiHali(b, x, G, x.n === madde ? gun : null));
     k.append(g); host.append(k);
   }
   // Uzun belgede yazı, görünür olmaya yaklaşınca basılır.

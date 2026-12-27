@@ -27,6 +27,8 @@ export function tarihSonucu(surumler, gun, { bugun, guncel }) {
   return { ...s, kod: s.son && !guncel ? 'dogrulanmadi' : s.t === null ? 'yok' : s.son ? 'bugunku' : 'eski' };
 }
 
-const yalin = t => (t ?? '').replace(/\((?:Değişik|Ek|Mülga|İptal|Yeniden|Bu fıkra)[^)]*\)|\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
+// Değişiklik notu, dipnot numarası (köşeli ya da cümle sonuna yapışık), “(…)” işareti ve boş kalan bent harfi metinden sayılmaz.
+const yalin = t => (t ?? '').replace(/\((?:Değişik|Ek|Mülga|İptal|Yeniden|Bu fıkra)[^()]*(?:\([^()]*\)[^()]*)*\)|\[\d+\]|\(…\)/g, '')
+  .replace(/([a-zçğıöşü][.;,])\d+(?=\s|$)/g, '$1').replace(/^\s*(?:–\s*|(?:[a-z]\)|\d\.)\s*$)/gm, '').replace(/\s+/g, '');
 /** Son kayıt kitaplıktaki güncel metinle aynı mı? Değilse madde sonradan değişmiştir, geçmişi eksiktir. */
 export const guncelMi = (surumler, metin) => yalin(surumler.at(-1).t) === yalin(metin);
