@@ -85,3 +85,12 @@ test('aralığın nedeni tahmin edilmez; liste doğrulanmadıysa her tutar ara t
   assert.equal(araToplamNedeni(null, '390410000019', tarih), 'önlem doğrulanmadı');
   assert.equal(araToplamNedeni(tpsa, '390410000019', '2025-06-01'), 'önlem doğrulanmadı');
 });
+
+test('maktu ve bileşik gümrük vergisi: metni satırda, tutarı eksik; sıfır sayılmaz', () => {
+  const k = kur('910111000000'), cin = k.bul('Çin');
+  assert.equal(cin.gvIfade, '%4,5 (en az 0,3 €/adet, en çok 0,8 €/adet)');
+  assert.equal(k.tutar('Çin').toplam, null); assert.deepEqual(k.tutar('Çin').eksik, ['GV']);
+  assert.notEqual(k.bul('Birleşik Arap Emirlikleri'), cin); assert.equal(k.bul('Birleşik Arap Emirlikleri').digerUlkeler, false);
+  assert.equal(k.bul('Arjantin').digerUlkeler, true);
+  assert.ok(k.tutar('Almanya').toplam > 0n); // vergisi %0: KDV’si hesaplanır
+});

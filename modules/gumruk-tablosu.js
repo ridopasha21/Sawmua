@@ -5,6 +5,7 @@
 // İGV: 3351 eklerinde yer almayan eşyaya İGV uygulanmaz; bu durum ayrı bir “uygulanmaz” kaydıyla gösterilir
 // (yalnız GTİP'in GV kaydı varsa, yani o tarihin rejiminde geçerli bir kod olduğu bilindiğinde).
 import { payMetni, tarimPayi } from './tarim-payi.js';
+import { ozgulSatir } from './ozgul-gv.js';
 import { DONEMLER as KAYITLAR } from '../data/donemler.js';
 import { kodlariCoz } from './kod-paketi.js';
 
@@ -162,6 +163,8 @@ function record(donem, kind, d, row, date, durum) {
 function gunlukSatir(donem, kind, d, date) {
   const durum = gunlukDurum(donem, kind, d, date);
   if (durum.eski === undefined) {
+    // Maktu ya da bileşik GV: kod cetveldedir, yüzde oranı yoktur (modules/ozgul-gv.js).
+    if (kind === 'GV' && donem.ozgulGv?.satirlar[d]) return { durum, row: undefined };
     const row = tables(donem)[kind].get(d) ?? null, tarim = row?.kaynak === TARIM ? donem.tarimPayi : null, basla = tarim?.dipnotBaslangic[d];
     if (tarim && date < tarim.baslangic) return { durum, row: undefined };
     if (tarim && durum.bas < tarim.baslangic) durum.bas = tarim.baslangic;
@@ -216,6 +219,7 @@ export function gunlukUlkeVerisi(veri, kind, date, donemler = DONEMLER) {
     const atr = kind === 'İGV' ? row.dipnot.filter(n => o?.atrDipnot?.includes(n)) : [];
     if (atr.length) { const p = veri.satirlar[d].split('|'); p[3] = [p[3], ...atr].filter(Boolean).join(','); satirlar[d] = p.join('|'); }
   }
+  if (kind === 'GV') for (const d of Object.keys(donem.ozgulGv?.satirlar ?? {})) { gvDipnot[d] = ozgulSatir(d, date).notlar; dto[d] = dtoDipnotu(gvDipnot[d], date); }
   // O gün geçerli olan yıl içi satır: `onceki` için sonraki ilk değişiklik, `sonraki` için son değişiklik.
   const ocak = o?.yilbasi && date < o.yilbasi.gun ? [o.yilbasi[kind]] : [];
   const gecti = new Set(), gunleri = !o ? [] : donem.sonraki ? degisimGunleri(o, kind).filter(g => g <= date).reverse() : degisimGunleri(o, kind).filter(g => g > date);

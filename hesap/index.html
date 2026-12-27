@@ -41,6 +41,12 @@
 <label data-ozel="miktar"><span id="vergi-miktar-ad">Net gram</span><input name="vergiMiktar" inputmode="decimal" maxlength="16"></label>
 <label data-ozel="psf">Perakende satış fiyatı (TL)<span class="ekli"><input name="psf" inputmode="decimal" maxlength="20"><select name="psfTuru" aria-label="Fiyatın kapsamı"><option value="toplam">toplam</option><option value="paket">1 paket</option></select></span></label>
 </div><p id="ozel-not" class="muted"></p></fieldset>
+<fieldset id="ozgul-alan" class="ozel-alan" hidden><legend>Gümrük vergisi ölçüleri</legend>
+<div class="alanlar">
+<label><span id="ozgul-olcu-ad">Miktar</span><input name="gvOlcu" inputmode="decimal" maxlength="16"></label>
+<label id="ozgul-derece">Alkol derecesi (%)<input name="gvDerece" inputmode="decimal" maxlength="8"></label>
+<label>Avro kuru (TL)<input name="gvKur" inputmode="decimal" maxlength="16"></label>
+</div><p id="ozgul-not" class="muted"></p></fieldset>
 <fieldset id="tarim-alan" class="ozel-alan" hidden><legend>Tarım payı</legend>
 <div class="alanlar">
 <label id="tarim-sart">Muafiyet şartı<select name="tpSart"></select></label>

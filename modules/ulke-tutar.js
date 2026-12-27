@@ -73,7 +73,7 @@ export function ulkeSatirlari({ gtip, tarih, gv, igv, tpsa }) {
   });
   const abd = satirlar.find(s => s.ulkeler.includes('ABD'));
   return satirlar.map(s => { const { onlem, durum } = bilgi.get(s.ulkeler[0]);
-    return { ...s, onlem, digerUlkeler: !onlem && durum === bilgi.get('ABD').durum && ['gv', 'igv', 'emy'].every(k => s[k] === abd[k]) }; });
+    return { ...s, onlem, digerUlkeler: !onlem && durum === bilgi.get('ABD').durum && ['gv', 'gvIfade', 'igv', 'emy'].every(k => s[k] === abd[k]) }; });
 }
 
 /**
