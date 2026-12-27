@@ -1,5 +1,5 @@
 {
- "aciklama": "Gümrükler Genel Müdürlüğünün kendi sitesindeki duyurularda yayımladığı tasarruflu yazılar. Sayı ve konu yazının metninden, tarih üst köşedeki kayıt damgasından. bitis: metinde yazan son gün. durum: belirsiz ise sitede “Doğrulanmadı” yazar. bolum: konu grubu metinden yanlış çıkıyorsa elle yazılır.",
+ "aciklama": "Bakanlığın ve Gümrükler Genel Müdürlüğünün sitelerindeki duyurularda yayımladığı tasarruflu yazılar. Sayı ve konu yazının metninden, tarih üst köşedeki kayıt damgasından. bitis: metinde yazan son gün. durum: belirsiz ise sitede “Doğrulanmadı” yazar. bolum: konu grubu metinden yanlış çıkıyorsa elle yazılır. metinde: tam sayı yalnız damgada ise metinde geçen kısa sayı.",
  "kontrol": "2026-12-26",
  "yazilar": [
   {
@@ -71,6 +71,36 @@
    "pdf": "https://ggm.ticaret.gov.tr/data/6b2e1a91269de152f0d0635e/Ukrayna Plakalı Kişisel Kullanıma Mahsus Kara Taşıtları-Süre Uzatımı_Ustyazi.pdf",
    "duyuru": "https://ggm.ticaret.gov.tr/duyurular/ukrayna-plakali-kisisel-kullanima-mahsus-tasitlara-sure-uzatimi-yapilmasi-hakkinda-duyuru",
    "bitis": "2027-06-30"
+  },
+  {
+   "sayi": "80572740-010.05-E-00019717173",
+   "metinde": "80572740-010.05",
+   "tarih": "2016-10-27",
+   "konu": "6736 Sayılı Kanun (Uygulamada Sorulan Hususlar)",
+   "pdf": "https://ticaret.gov.tr/data/581387011a79f50f40a9960a/6736 Sayılı Kanun_Dağıtımlı Yazı.pdf",
+   "duyuru": "https://ticaret.gov.tr/duyurular/6736-sayili-bazi-alacaklarin-yeniden-yapilandirilmasina-iliskin-kanunun-uygulamasina-i̇liskin-olarak-gumruk-i̇darelerinde-yasanan-sorunlarin-cozumune-yonelik-27102016-tarihli-19717173-sayili-dagitimli-yazi",
+   "durum": "belirsiz",
+   "bolum": "Vergi ve mali yük"
+  },
+  {
+   "sayi": "80572740-010.05-E-00021120491",
+   "metinde": "80572740-010.05",
+   "tarih": "2016-12-19",
+   "konu": "6736 Sayılı Bazı Alacakların Yeniden Yapılandırılmasına İlişkin Kanun",
+   "pdf": "https://ticaret.gov.tr/data/5853d00b1a79f50ce8da7ece/6736 Sayılı Bazı Alacakların Yeniden Yapılandırılmasına İlişkin Kanun_Ustyazi (1).pdf",
+   "duyuru": "https://ticaret.gov.tr/duyurular/6736-sayili-kanuna-basvuran-ve-yapilandirilan-borclarini-pesin-odemeyi̇-terci̇h-eden-yukumluler-2-ocak-2017-pazartesi-bu-tarih-dâhil-gunune-kadar-yapilandirilan-tutari-gec-odeme-zammi-ile-birlikte-odeyebilir",
+   "bitis": "2017-01-02",
+   "bolum": "Vergi ve mali yük"
+  },
+  {
+   "sayi": "80572740-010.05-E-00022599788",
+   "metinde": "80572740-010.05",
+   "tarih": "2017-02-16",
+   "konu": "6736 Sayılı Kanun (Geçici 2 nci Maddenin Uygulanması)",
+   "pdf": "https://ticaret.gov.tr/data/58a592aa1a79f55e94c7651b/6736 Sayılı Kanun_Ustyazi.pdf",
+   "duyuru": "https://ticaret.gov.tr/duyurular/6736-sayili-kanuna-eklenen-gecici-2nci-maddenin-uygulanmasina-dair-dagitimli-yazi",
+   "durum": "belirsiz",
+   "bolum": "Vergi ve mali yük"
   }
  ]
 }
