@@ -18,6 +18,11 @@
 - Bu kodlarda İGV eklerinde yer almayan eşya için “İGV uygulanmaz” yazıyor; önceden kayıt yoktu.
 - Kapsam 2026. 9905, 9919, 9930 ve 9931'deki 14 kodun rejim listelerinde gümrük vergisi satırı yok; oran yazılmadı.
 
+## 27.12.2026: Avroyla alınan gümrük vergisinde kur kendiliğinden geliyor
+
+- Vergi Masası'nda saat, tuz, rom gibi maktu ya da bileşik vergili kodlarda ve tarım payında avro kuru artık TCMB kaydından doluyor: vergiye esas tarihten önceki son bültenin döviz satış kuru. Elle yazılan kur ezilmiyor; kıymet avroysa kıymetin kuru kullanılıyor.
+- Bu vergilerin hangi kurla çevrileceğini açıkça yazan resmî metin bulunamadı; kıymetin kuralı uygulanıyor. Tutar vergi satırında, toplamda, kalem listesinde ve KEMT'e aktarılan kalemde “ön hesap” olarak işaretleniyor; kuru elle yazınca işaret kalkıyor. Kur alınamazsa vergi sıfır sayılmıyor, kur elle isteniyor.
+
 ## 26.12.2026: Ülke karşılaştırmasında damping ve vergi tutarı
 
 - Araştırma kartındaki “Bütün menşeler” tablosunda damping, telafi edici vergi ve ülkeye özgü korunma önlemi ülkenin satırında görünüyor.

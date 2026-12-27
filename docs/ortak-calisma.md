@@ -376,7 +376,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `kontrol`: bülteni ya da tatil olduğu kesinleşen son gün. İşlem gününe kadar kontrol edilmemiş hafta içi gün varsa kur verilmez. Hafta içi 404 tek başına tatil sayılmaz: sonraki bültenin numarası ya da `today.xml` doğrulamazsa görev durur, gün kesinleşmez.
 - İşlem gününden önceki son bülten kuralı TCMB'nin 15.30 ilanına ve Resmî Gazete'nin ertesi gün yayımına dayanır; “yürürlükte olan kur” için günü açıkça yazan bir Bakanlık metni bulunamadı, BİLGE'nin gün seçimi doğrulanmadı. Bu yüzden ekranda “öneri” yazar.
 - TCMB'ye bazı GitHub sunucularından bağlanılamıyor (zaman aşımı); görev düşerse sonraki deneme başka sunucuda çalışır. Kayıt eksikken sayfa kur önermez.
-- Tarım payının avro kuru (`tpKur`) elle kalır: hangi günün kuru olduğuna dair dayanak bulunamadı. Kıymet avroysa kıymetin kuru kullanılır.
+- Tarım payının avro kuru (`tpKur`) elle kalır: hangi günün kuru olduğuna dair dayanak bulunamadı. Kıymet avroysa kıymetin kuru kullanılır. (27.12.2026'da değişti: aşağıdaki “Avroyla alınan vergide kur” kaydı.)
 - Tarayıcı testlerinde kur `e2e/ortak.js` içindeki deneme kurlarından gelir.
 
 ### 26.12.2026 · Claude → Maviş · İşlenmiş tarım ürünlerinde GV ve tarım payı
@@ -400,3 +400,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - “100 Kg/br” brüt ağırlıktır: 10781 sayılı 2026 Türk Gümrük Tarife Cetveli, Resmî Gazete 30.12.2025/33123 mükerrer, s. 4.
 - `kemt/app.js`: yalnız açıklama notu; `kemt/calculate.js`, sütunlar ve çıktı değişmedi.
 - 3917.32.00.20/30/40 ve 3917.39.00.30/40: 11507 sayılı Karar (11.07.2026) pozisyonu bu kodlar olmadan yeniden yazdı, 11506 GV satırlarını çıkardı. Sitenin cetvelinde duruyorlar; cetvel bu işte değiştirilmedi.
+
+### 27.12.2026 · Claude → Maviş · Avroyla alınan vergide kur
+
+- Vergi Masası'ndaki `gvKur` (maktu ve bileşik GV) ve `tpKur` (tarım payı) alanlarına kur `modules/kur.js` ile gelir. Kural kıymetinkiyle aynı: işlem gününden önceki son TCMB bülteni, döviz satış. Elle yazılan ezilmez; kıymet avroysa alan boş kalır, kıymetin kuru kullanılır.
+- Gün: Gümrük Kanunu m.181/1 (yükümlülük, beyannamenin tescil tarihinde başlar) ve m.193/1 (vergi o tarihteki oranlara ve “diğer vergilendirme unsurlarına” göre belirlenir).
+- **Doğrulanmadı:** Kurun türünü bu vergiler için açıkça yazan resmî metin bulunamadı. GK m.30 ve GY m.57 yalnız kıymeti ve belgelerdeki yabancı parayı söyler; 3350 sayılı Karar'ın metninde kur kuralı yok. En yakın örnek, ihracattaki telafi edici vergi için Dahilde İşleme Rejimi Tebliği'dir (İhracat: 2006/12): tescil tarihindeki TCMB döviz satış kuru. Ekranda “Doğrulanmadı” yazar.
+- Denetlenecek: bu üç dayanak ve varsa Bakanlığın maktu vergi ya da tarım payı kuru hakkındaki yazısı. Oranlar ve tutar formülleri değişmedi.
+- Maviş'in ilk denetiminden sonra: kullanıcının yazmadığı kurla (TCMB önerisi ya da avro kıymetin kuru) çıkan tutar `kurOneri` / `kurOnHesap` ile işaretlenir; vergi satırında, durumda, toplamda, kalem listesinde ve dökümde “Ön hesap: avro kuru doğrulanmadı” yazar. Elle yazılan avro kurunda uyarı yoktur.
+- `kemt/app.js`, `kemt/index.html`: aktarılan kalemde `_savedCalc.avroKuru` kalemin penceresinde ve “İmzadan önce bak” listesinde uyarır; GV ya da tarım payı tutarı gerçekten değişince kalkar, matrah ya da oran yazmak kaldırmaz (tutar önceliklidir). Sütunlar, hesap ve çıktı değişmedi.
