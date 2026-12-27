@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 27.12.2026: Rehberlere “BTB başvurusu”
+
+- Ürünün gümrük kodunu resmen sormanın yolu: hazırlık, yetkili altı bölge müdürlüğü, internetten ve kâğıt formla başvuru, 3 aylık sonuç süresi, itiraz, 6 yıllık geçerlilik. Site aramasından “btb başvurusu” ile açılır.
+- İkinci BTB’de Anayasa Mahkemesi iptalinin sonucu yazıldı; e-imzanın güncel tarayıcıda çalışması “Doğrulanmadı” olarak duruyor. BTB kayıtları, vergi ve hesap değişmedi.
+
 ## 27.12.2026: Haklarım rehberi
 
 - Rehberler’e “Haklarım: vergiye itiraz ve iade” eklendi: itiraz, uzlaşma, dava, geri verme ve internet alışverişinde iade; süre ve makamlarıyla. Süreler kitaplıktaki metne testle bağlıdır (`tests/rehber-haklarim.test.js`).
@@ -26,7 +31,7 @@
 
 ## 27.12.2026: Gümrük Kanunu maddelerinin eski hâlleri
 
-- Mevzuat'ta Gümrük Kanunu'nun değişen bütün maddelerinde (170 madde, 246 değişiklik) “Eski hâli” bölümü var. İşlem tarihi yazılınca maddenin o gün yürürlükte olan metni, dönemi, neyin değiştiği ve Resmî Gazete bağlantısı görünür. Adres paylaşılınca tarih de gider.
+- Mevzuat'ta Gümrük Kanunu'nun değişen bütün maddelerinin (170 madde, 246 değişiklik) eski hâli eklendi. Maddenin başlığındaki “* Değişik” izi, kanun metninin en altındaki kaydına götürür. İşlem tarihi yazılınca maddenin o gün yürürlükte olan metni, dönemi, neyin değiştiği ve Resmî Gazete bağlantısı görünür. Adres paylaşılınca tarih de gider.
 - Kanuna sonradan eklenen madde (ör. 5/A) eklendiği günden önce “yürürlükte değildi” görünür. Listede olmayan maddelerin metni 05.02.2000'den beri değişmedi.
 - Metinler 4.11.1999 tarihli ilk metinden başlanıp 29 değiştiren kanun, KHK ve Anayasa Mahkemesi kararı sırayla işlenerek kuruldu. Son hâlleri kitaplıktaki güncel metinle karşılaştırıldı.
 - Madde sonradan değişir ve buraya işlenmezse “Doğrulanmadı” uyarısı çıkar. Oranlar bu işin dışında.
@@ -59,6 +64,12 @@
 - Tarım payı ek mali yükümlülük olarak KDV matrahına giriyor. Net kilo, kur ya da bileşim yazılmadıkça sıfır sayılmıyor, KDV ve toplam da verilmiyor.
 - KEMT'te tutar EMY satırına elle yazılıyor; sütunlar değişmedi. Araştırma kartı ve Sörf payı metin olarak gösteriyor.
 - Kapsam 01.02.2026 – 31.12.2026. Daha eski tarihte ve Bosna-Hersek'in tarım payında (tabloda yazmıyor) giriş elle.
+
+## 26.12.2026: Maddenin eski hâli (örnek)
+
+- Gümrük Kanunu'nun 181, 216, 234 ve 244 üncü maddelerinin eski hâli, kanun metninin en altındaki “Maddelerin eski hâli” bölümünde; maddenin başlığındaki “* Değişik” izi oraya götürür. İşlem tarihi yazılınca maddenin o gün yürürlükte olan metni, dönemi, neyin değiştiği ve Resmî Gazete bağlantısı görünür. Adres paylaşılınca tarih de gider.
+- Metinler 4.11.1999 tarihli ilk metinden başlanıp değiştiren kanun, KHK ve Anayasa Mahkemesi kararları sırayla işlenerek kuruldu. Son hâlleri kitaplıktaki güncel metinle aynı çıktı.
+- Öteki maddelerde geçmiş yok; sayfa bunu söyler. Madde sonradan değişir ve buraya işlenmezse “Doğrulanmadı” uyarısı çıkar.
 
 ## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
 
