@@ -41,16 +41,17 @@ export async function kurGetir(tarih, birim) {
 /**
  * Bir kur alanını doldurur. Elle yazılan kur ezilmez; TCMB kuru yanında düğmeyle sunulur.
  * birim() ve tarih() güncel seçimi verir; degisti() alan kendiliğinden değişince çağrılır.
+ * ek: önerinin sonuna eklenen uyarı.
  * guncelle(true): para birimi değişti, eski birimin kuru silinir.
  */
-export function kurAlani({ alan, not, birim, tarih, degisti = () => {} }) {
+export function kurAlani({ alan, not, birim, tarih, degisti = () => {}, ek = '' }) {
   let otomatik = '', bulunan = null, sira = 0, durum = '';
   const yaz = v => { if (alan.value !== v) { alan.value = v; degisti(); } };
   function notYaz() {
     not.replaceChildren(); not.hidden = !durum && !bulunan;
     if (!bulunan) { not.textContent = durum; return; }
     const elle = alan.value.trim() !== otomatik;
-    not.append((elle ? 'TCMB döviz satış kuru: ' + otomatik : 'TCMB döviz satış kuru') + ' · ' + trTarih(bulunan.gun) + ' bülteni (' + bulunan.no + '), ' + trTarih(tarih()) + ' tarihli işlem için öneri.');
+    not.append((elle ? 'TCMB döviz satış kuru: ' + otomatik : 'TCMB döviz satış kuru') + ' · ' + trTarih(bulunan.gun) + ' bülteni (' + bulunan.no + '), ' + trTarih(tarih()) + ' tarihli işlem için öneri.' + (ek && ' ' + ek));
     if (elle) {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Bu kuru kullan';
       b.addEventListener('click', () => { yaz(otomatik); notYaz(); alan.focus(); }); not.append(' ', b);

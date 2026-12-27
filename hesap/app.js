@@ -142,6 +142,18 @@ async function altKodlar(ham, zorla = false) {
 // ---------- Form ↔ girdi ----------
 // Döviz seçilince vergiye esas tarihte geçerli TCMB satış kuru gelir; elle yazılan kur ezilmez.
 const kur = kurAlani({ alan: f.kur, not: $('kur-not'), birim: () => girdi.doviz, tarih: () => girdi.tarih, degisti: () => { girdi.kur = f.kur.value; ciz(); } });
+// Avroyla alınan vergi (maktu GV, tarım payı): alan açılınca aynı kuralla TCMB kuru önerilir. Kıymet avroysa alan boş kalır, kıymetin kuru kullanılır.
+// Gün: GK m.181 ve m.193. Satış kurunu bu vergiler için açıkça yazan metin bulunamadı (docs/ortak-calisma.md, 27.12.2026).
+const avroKurlari = Object.fromEntries([['gvKur', 'gv-kur-not'], ['tpKur', 'tp-kur-not']].map(([ad, not]) => {
+  const x = { gun: '' };
+  x.alan = kurAlani({ alan: f[ad], not: $(not), birim: () => x.gun && 'EUR', tarih: () => x.gun, degisti: () => { girdi[ad] = f[ad].value; ciz(); }, ek: 'Doğrulanmadı: bu verginin hangi kurla çevrileceğini açıkça yazan metin bulunamadı; kıymetin kur kuralı uygulandı.' });
+  return [ad, x];
+}));
+function avroKuru(ad, acik) {
+  const x = avroKurlari[ad], gun = acik && girdi.doviz !== 'EUR' ? girdi.tarih : '';
+  if (x.gun === gun) return;
+  x.gun = gun; x.alan.guncelle();
+}
 const TARIM_BILESIM = ['tpSart', 'tpYag', 'tpProtein', 'tpNisasta', 'tpSeker', 'tpKod'], TARIM_ALANLARI = ['tpKg', 'tpKur', ...TARIM_BILESIM];
 const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger', 'gvOlcu', 'gvDerece', 'gvKur', ...TARIM_ALANLARI.filter(x => x !== 'tpSart')];
 function formaYaz() {
@@ -152,6 +164,7 @@ function formaYaz() {
   f.ayar.value = Object.entries(AYAR_MILYEM).find(([, m]) => m === girdi.kulce.milyem)?.[0] ?? '';
   $('iki-kat').checked = girdi.ikiKat;
   kur.guncelle();
+  for (const x of Object.values(avroKurlari)) x.alan.guncelle(); // Başka kalem yüklenmiş olabilir.
 }
 form.addEventListener('input', e => {
   const n = e.target.name;
@@ -310,6 +323,8 @@ function ciz() {
     for (const x of document.querySelectorAll('[data-tarim="bilesim"]')) x.hidden = !pay.tablo;
     $('tarim-not').textContent = 'Tarım payı ' + payMetni(pay) + (tp.kod ? ' · bileşim kodu ' + tp.kod : '') + '.' + (pay.tablo ? ' Oranlar ağırlıkça %; tahlil raporundan. Kod biliniyorsa oran gerekmez.' : '');
   }
+  avroKuru('gvKur', Boolean(og)); avroKuru('tpKur', tpAcik);
+  if (sonuc !== s) return; // Kur alanı değişti, ekran yeni sonuçla çizildi.
   $('altin-alan').hidden = oz.tur !== 'altin';
   $('kulce-alan').hidden = girdi.kdvDusumsuz;
   for (const x of document.querySelectorAll('[data-kulce]')) x.setAttribute('aria-pressed', String((x.dataset.kulce === 'dusumsuz') === girdi.kdvDusumsuz));

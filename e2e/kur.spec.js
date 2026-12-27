@@ -14,6 +14,36 @@ test('Vergi Masası: kur tarihle gelir, elle yazılan ezilmez', async ({ page })
   await kur.fill('42'); await page.fill('[name=tarih]', '2026-12-22'); await expect(not).toContainText('40,2000'); await expect(kur).toHaveValue('42');
   await page.selectOption('[name=doviz]', 'TL'); await expect(not).toBeHidden();
 });
+test('Avroyla alınan gümrük vergisinde ve tarım payında kur kendiliğinden gelir', async ({ page }) => {
+  await page.goto('/hesap/');
+  const gv = page.locator('[name=gvKur]'), tp = page.locator('[name=tpKur]'), not = page.locator('#gv-kur-not'), tutar = page.getByLabel('GV tutarı (TL)', { exact: true });
+  await page.fill('[name=gtip]', '9101.11.00.00.00'); await page.fill('[name=kiymet]', '100000'); await page.fill('[name=miktar]', '10');
+  await expect(gv).toHaveValue('45,2000'); await expect(tutar).toHaveValue('361,60');   // en çok 0,8 € × 10 × 45,20
+  await expect(not).toContainText('21.12.2026 bülteni'); await expect(not).toContainText('Doğrulanmadı');
+  // Elle yazılan ezilmez; tarih değişince kendiliğinden gelen kur yenilenir.
+  await gv.fill('50'); await expect(tutar).toHaveValue('400,00'); await page.locator('#gv-kur-not button').click(); await expect(tutar).toHaveValue('361,60');
+  await page.locator('#ek-alan').evaluate(e => { e.open = true; });
+  await page.fill('[name=tarih]', '2026-12-21'); await expect(gv).toHaveValue('45,1000'); await expect(tutar).toHaveValue('360,80');
+  await page.fill('[name=tarih]', '2026-12-22'); await expect(gv).toHaveValue('45,2000');
+  // Kıymet avro olunca tek kur kullanılır: kıymetin kuru.
+  await page.selectOption('[name=doviz]', 'EUR'); await page.fill('[name=kiymet]', '2000'); await expect(page.locator('[name=kur]')).toHaveValue('45,2000');
+  await expect(gv).toHaveValue(''); await expect(not).toBeHidden(); await expect(tutar).toHaveValue('361,60');
+  await page.fill('[name=kur]', '50'); await expect(tutar).toHaveValue('400,00');
+  await page.selectOption('[name=doviz]', 'TL'); await page.fill('[name=kiymet]', '100000'); await expect(gv).toHaveValue('45,2000');
+  // Kaleme eklenince kur kalemle saklanır, yeni kalemde alan boş ve kapalıdır; düzenlemede geri gelir.
+  await page.locator('#ekle').click(); await expect(page.locator('#ozgul-alan')).toBeHidden(); await expect(gv).toHaveValue('');
+  await page.fill('[name=gtip]', '1902.19.10.00.19'); await page.fill('[name=kiymet]', '100000'); await page.fill('[name=tpKg]', '1000');
+  await expect(tp).toHaveValue('45,2000'); await expect(page.locator('#tp-kur-not')).toContainText('Doğrulanmadı');
+  await expect(page.getByLabel('Tarım payı tutarı (TL)')).toHaveValue('4.822,84');      // 10,67 € × 10 × 45,20
+  await page.fill('[name=gtip]', '8516.32.00.00.11'); await expect(tp).toHaveValue('');
+  await page.getByRole('button', { name: '1. kalemi düzenle' }).click(); await expect(gv).toHaveValue('45,2000'); await expect(tutar).toHaveValue('361,60');
+});
+test('Avro kuru alınamazsa vergi sıfır sayılmaz', async ({ page }) => {
+  await page.addInitScript(() => { window.kurYok = true; });
+  await page.goto('/hesap/'); await page.fill('[name=gtip]', '9101.11.00.00.00'); await page.fill('[name=kiymet]', '100000');
+  await expect(page.locator('#gv-kur-not')).toHaveText('Kur alınamadı. Kuru elle yaz.');
+  await expect(page.getByLabel('GV tutarı (TL)', { exact: true })).toHaveValue(''); await expect(page.locator('#deger')).toHaveText('—');
+});
 test('Kur alınamazsa alan boş kalır ve elle yazılır', async ({ page }) => {
   await page.addInitScript(() => { window.kurYok = true; });
   await page.goto('/hesap/'); await page.selectOption('[name=doviz]', 'EUR');
