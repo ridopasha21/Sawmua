@@ -48,6 +48,14 @@
 - Ortak alt yazı “Gümrük çalışma paneli” oldu; ana sayfanın altında sitenin bir kurum sitesi olmadığı ve sonuçların genel bilgi olduğu açıkça yazıyor.
 - Vergi, önlem ve hesap değişmedi.
 
+## 26.12.2026: GTİP kartında ihracat yasağı, izni ve kaydı
+
+- Araştırma'da GTİP seçilince, o kod ihracat tebliğlerinden birini ilgilendiriyorsa “Belgeler ve izinler” bölümünde “İhraç edilecekse” satırı çıkıyor. İlgisiz kodda hiçbir şey görünmüyor.
+- Kaynak Ticaret Bakanlığının üç ihracat tebliği: 96/31 (yasak ve ön izne bağlı mallar), 2006/7 (kayda bağlı mallar), 2023/4 (ozon tabakasını incelten maddeler ve florlu sera gazları).
+- Tebliğin yazdığı kod “Kod listede”; tebliğ yalnız mal adı yazıyorsa ya da kodu bugünkü cetvelde yoksa “Doğrulanmadı” yazıyor. Kodun yalnız bir bölümü kapsamdaysa “şarta bağlı” deniyor.
+- Koda bağlanamayan maddeler satırın altında ve Araştırma'nın “Veri güncelliği” bölümünde duruyor.
+- Vergi, ithalat önlemi ve hesap değişmedi.
+
 ## 26.12.2026: Geçiş ve açılış sahnesinin testleri kararlı
 
 - Bölüm geçişi ve açılış sahnesinin tarayıcı testleri, test makinesi yavaşladığında ara sıra düşüyordu: site yavaş cihazda sahneyi atlıyor ya da erken bitiriyor. Testler artık sahne hazırlanırken sayfanın saatini durduruyor; açılış testi, sahnenin dokunulduğu için kapandığını da denetliyor.

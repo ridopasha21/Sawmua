@@ -270,6 +270,7 @@ html.animasyonsuz :is(*,*::before,*::after){transition:none!important;animation:
 .ptr-tutarlar{font-size:.86rem;font-variant-numeric:tabular-nums}.ptr-tutarlar :is(td,th[scope=col]){text-align:right}.ptr-tutarlar :is(th,td):last-child{padding-right:0}.ptr-tutarlar small{color:var(--muted)}.ptr-tutarlar :is(th,td){overflow-wrap:normal}.ptr-panel .ptr-haric{margin-top:10px;font-weight:700}
 @media(max-width:640px){.ptr-tutarlar,.ptr-tutarlar caption{display:block}.ptr-tutarlar tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px;padding:6px 0;border-top:1px solid var(--line)}.ptr-tutarlar tr:first-of-type{border:0;padding:0}.ptr-tutarlar tr>*{padding:0;border:0;font-size:.8rem}.ptr-tutarlar th[scope=row]{grid-column:1/-1;font-size:.86rem}.ptr-tutarlar tr>td:empty{display:none}}
 .ptr-panel .ptr-dayanak{font-size:.82rem;color:var(--muted)}.ptr-sart li{padding:7px 0}
+.ihr-grup>strong{font-size:1.05rem}.ihr-listede{color:var(--link)}
 @media print{.kul-panel:not([open]){display:none}}
 
 .arac-cevrimdisi { margin-block: 0 1rem; padding: .7rem 1rem; }
