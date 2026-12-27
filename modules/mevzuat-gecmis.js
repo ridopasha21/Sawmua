@@ -2,7 +2,7 @@
 // Veri: data/mevzuat-gecmis/<belge>.json, Resmî Gazete'den elle hazırlanır; günlük Mevzuat güncellemesi bu klasöre dokunmaz.
 
 /** Geçmişi hazırlanan belgeler; yeni belge dosyasıyla birlikte buraya yazılır. */
-export const GECMISI_OLAN = ['1.5.4458'];
+export const GECMISI_OLAN = ['1.5.4458', '7.5.13472'];
 
 export const gunGecerli = g => /^\d{4}-\d\d-\d\d$/.test(g ?? '') && !Number.isNaN(Date.parse(g + 'T00:00:00Z')) && new Date(g + 'T00:00:00Z').toISOString().startsWith(g);
 
@@ -27,8 +27,13 @@ export function tarihSonucu(surumler, gun, { bugun, guncel }) {
   return { ...s, kod: s.son && !guncel ? 'dogrulanmadi' : s.t === null ? 'yok' : s.son ? 'bugunku' : 'eski' };
 }
 
-// Değişiklik notu, dipnot numarası (köşeli ya da cümle sonuna yapışık), “(…)” işareti ve boş kalan bent harfi metinden sayılmaz.
-const yalin = t => (t ?? '').replace(/\((?:Değişik|Ek|Mülga|İptal|Yeniden|Bu fıkra)[^()]*(?:\([^()]*\)[^()]*)*\)|\[\d+\]|\(…\)/g, '')
-  .replace(/([a-zçğıöşü][.;,])\d+(?=\s|$)/g, '$1').replace(/^\s*(?:–\s*|(?:[a-z]\)|\d\.)\s*$)/gm, '').replace(/\s+/g, '');
+// Değişiklik notu, dipnot numarası, “(…)” işareti, boş kalan bent harfi, sonraki maddenin yapışan başlığı ve mahkeme kararı notu
+// metinden sayılmaz; kararın içine aldığı hüküm kalır. Ayraçlar ve harf büyüklüğü de karşılaştırmaya girmez.
+const NOT = /\((?:Değişik|Ek|Mülga|İptal|Yeniden|Bu fıkra|[Bb]aşlığı|Madde başlığı)[^()]*(?:\([^()]*\)[^()]*)*\)(?:\d{1,2}(?=[\s(]|$))?/g;
+const yalin = t => (t ?? '').replace(/\n\(Değişik[^()\n]*başlı[^()\n]*\)[^\n]*$/, '').replace(NOT, '')
+  .replace(/\(Danıştay [^()]*?(?:iptal|durdurulan) (?:madde|fıkra|bent|cümle|ibare)\s*[;:]/g, '')
+  .replace(/\[\d+\]|\((?:…|\.[\s.]*)\)|…/g, '').replace(/\.(?:\s*\.)+/g, '.').replace(/\(\d{1,2}\)(?!\s*(?:numaralı|nolu|no\b))/g, '')
+  .replace(/([a-zçğıöşü][.;,])\d+(?=\s|$)/g, '$1').replace(/^\s*(?:–\s*|(?:[a-zçğıöşü]\)|\d{1,2}[.)])\s*$)/gm, '')
+  .replace(/[\s()]+/g, '').replace(/["“”]/g, '"').replace(/['’‘]/g, '’').toLocaleLowerCase('tr');
 /** Son kayıt kitaplıktaki güncel metinle aynı mı? Değilse madde sonradan değişmiştir, geçmişi eksiktir. */
 export const guncelMi = (surumler, metin) => yalin(surumler.at(-1).t) === yalin(metin);

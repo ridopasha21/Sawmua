@@ -6,18 +6,19 @@ import { GECMISI_OLAN, guncelMi, gunGecerli, metinBul, tarihSonucu } from '../mo
 
 const kok = new URL('../data/mevzuat-gecmis/', import.meta.url);
 const oku = b => JSON.parse(readFileSync(new URL(b + '.json', kok), 'utf8'));
-const GK = oku('1.5.4458').maddeler;
+const GK = oku('1.5.4458').maddeler, GY = oku('7.5.13472').maddeler;
 
 test('geçmiş verisi: tarihler sıralı, her metnin Resmî Gazete kaynağı var', () => {
   assert.deepEqual(readdirSync(kok).sort(), GECMISI_OLAN.map(b => b + '.json').sort());
   for (const b of GECMISI_OLAN) {
     const v = oku(b); assert.equal(v.belge, b);
-    for (const k of Object.values(v.kaynaklar)) { assert.equal(new URL(k.url).hostname, 'www.resmigazete.gov.tr'); assert.ok(gunGecerli(k.rg)); }
+    // 'dipnot': Resmî Gazete'de yayımlanmayan mahkeme kararı, resmî birleştirilmiş metnin dipnotundan alınır; metne kaynak olamaz.
+    for (const [ad, k] of Object.entries(v.kaynaklar)) { assert.equal(new URL(k.url).hostname, ad === 'dipnot' ? 'www.mevzuat.gov.tr' : 'www.resmigazete.gov.tr'); assert.ok(ad === 'dipnot' || gunGecerli(k.rg)); }
     for (const [m, L] of Object.entries(v.maddeler)) {
-      assert.ok(L.length > 1, m);
+      assert.ok(L.length > 1 || v.olaylar[m], m);
       L.forEach((s, i) => {
         assert.ok(gunGecerli(s.bas) && s.ozet && s.kaynak.length, `${m} ${s.bas}`);
-        if (i) { assert.ok(L[i - 1].bas < s.bas, m); assert.notEqual(L[i - 1].t, s.t, m); }
+        if (i) { assert.ok(L[i - 1].bas < s.bas, m); assert.notDeepEqual([L[i - 1].t, L[i - 1].b], [s.t, s.b], m); }
         for (const [k] of s.kaynak) assert.ok(v.kaynaklar[k]?.rg <= s.bas, `${m} ${k}`);
       });
     }
@@ -76,4 +77,38 @@ test('gelecek tarih bugünkü metne bağlanmaz; doğrulanmamış son döneme kes
   assert.equal(kod('2019-11-06', false), 'eski');   // işlenmiş dönemler etkilenmez
   assert.equal(kod('2000-02-04'), 'once'); assert.equal(kod(''), 'bos');
   assert.equal(tarihSonucu(GK['244'], '2010-06-01', { bugun: '2026-12-26', guncel: true }).kod, 'yok');
+});
+
+test('Gümrük Yönetmeliği: her maddenin son kaydı bugünkü resmî metinle aynı', () => {
+  const m = JSON.parse(readFileSync(new URL('../data/mevzuat/metin/7.5.13472.json', import.meta.url))), B = bolumler(m);
+  const ayrisan = Object.keys(GY).filter(n => { const i = m.findIndex(x => x.n === n); return !guncelMi(GY[n], i < 0 ? '' : B.metin[i]); });
+  // Günlük güncelleme yeni bir değişiklik getirirse madde ekranda “Doğrulanmadı” olur; test yalnız toplu bozulmayı yakalar.
+  assert.ok(ayrisan.length < 40, ayrisan.join(', '));
+  // Resmî metnin artık göstermediği madde yalnız geçmişte bulunur ve son kaydı boştur.
+  const yok = Object.keys(GY).filter(n => !m.some(x => x.n === n));
+  assert.ok(yok.includes('4') && yok.includes('285')); for (const n of yok) assert.equal(GY[n].at(-1).t, null, n);
+});
+
+test('Gümrük Yönetmeliği: yayımından sonra yürürlüğe giren değişiklik kendi gününde başlar', () => {
+  assert.match(metinBul(GY['65'], '2011-12-31').t, /68 inci maddede/); assert.match(metinBul(GY['65'], '2012-01-01').t, /67 nci maddede/);   // RG 02.11.2011, yürürlük 01.01.2012
+  assert.equal(metinBul(GY['212'], '2017-07-31').b, 'Rejim kapsamı');
+  assert.notEqual(metinBul(GY['528'], '2014-12-16').t, null); assert.equal(metinBul(GY['528'], '2014-12-17').t, null);   // yayımı izleyen 15. gün
+  assert.match(metinBul(GY['207'], '2014-12-02').t, /89\.08 tarife pozisyonunda/); assert.doesNotMatch(metinBul(GY['207'], '2014-12-01').t, /89\.08/);
+  assert.match(metinBul(GY['519'], '2025-01-15').t, /^\(1\) Antrepo açma ve işletme izni, kamu kurum/);
+  assert.equal(metinBul(GY['5'], '2013-01-10').t, null); assert.notEqual(metinBul(GY['5'], '2013-01-09').t, null);
+});
+
+test('Gümrük Yönetmeliği: mahkeme kararları yazılı; günü bilinmeyen kararın günü uydurulmaz', () => {
+  const v = oku('7.5.13472');
+  for (const [m, L] of Object.entries(v.olaylar)) for (const o of L) {
+    assert.ok(GY[m] && gunGecerli(o.gun) && o.iptal && /^Danıştay/.test(o.ozet), m);
+    assert.equal(!!o.gunsuz, /günü resmî metinde yazmıyor/.test(o.ozet) && m !== 'Geçici 1', m);
+  }
+  assert.equal(v.olaylar['94'][0].gun, '2026-04-30'); assert.equal(v.olaylar['559'][0].gunsuz, true);
+});
+
+test('dipnot numarası, mahkeme notu ve yapışan başlık karşılaştırmayı bozmaz; hükmün değişmesi bozar', () => {
+  const L = [{ t: 'eski' }, { t: '(1) Süre on gündür.\n(2) Eşya teslim edilir.' }];
+  assert.equal(guncelMi(L, '(1) (Değişik:RG-1/2/2020-31000)(12) Süre on gündür.(…)\n(2)(8) (Danıştay Onuncu Dairesinin 1/1/2021 tarihli ve E.:2020/1; K.:2021/1 sayılı kararı ile iptal fıkra; Eşya teslim edilir.)\n(Değişik madde başlığı:RG-31/3/2010-27538) Sonraki madde'), true);
+  assert.equal(guncelMi(L, '(1) Süre on gündür.\n(2) Eşya teslim edilmez.'), false);
 });

@@ -345,9 +345,9 @@ async function belgeAc(id, madde, gun) {
 /** Maddenin eski hâli: işlem tarihi yazılınca o gün yürürlükte olan metin, dönemi ve Resmî Gazete kaynağıyla. */
 function eskiHali(b, x, G, gun, maddeye) {
   const L = G.maddeler[x.n], d = el('details', '', 'mvz-bag mvz-eski'), id = 'eski-' + x.n, guncel = guncelMi(L, x.t);
-  // İlk kaydı boş olan madde Kanuna sonradan eklenmiştir.
-  const ek = L[0].t === null, kez = L.length - 1 - ek;
-  d.id = 'eski-m-' + x.n; d.append(el('summary', [/^\d/.test(x.n) ? '* Madde ' + x.n : '* ' + x.n.replace(' ', ' Madde '), ek && `${tr(L[1].bas)} günü eklendi`, kez && `${kez} kez değişti`].filter(Boolean).join(' · ')));
+  // İlk kaydı boş olan madde sonradan eklenmiştir. `maddeye` yoksa madde bugünkü metinde bulunmaz.
+  const ek = L[0].t === null, kez = L.length - 1 - ek, kararlar = G.olaylar?.[x.n] ?? [];
+  d.id = 'eski-m-' + x.n; d.append(el('summary', [/^\d/.test(x.n) ? '* Madde ' + x.n : '* ' + x.n.replace(' ', ' Madde '), ek && `${tr(L[1].bas)} günü eklendi`, kez && `${kez} kez değişti`, kararlar.some(o => o.iptal) && 'mahkeme kararı var', !maddeye && 'bugünkü metinde yok'].filter(Boolean).join(' · ')));
   const kur = () => {
     const satir = el('div', '', 'mvz-eski-tarih'), et = el('label', 'İşlem tarihi'), g = Object.assign(el('input'), { type: 'date', id, min: L[0].bas, max: today });
     et.htmlFor = id; satir.append(et, g);
@@ -359,22 +359,23 @@ function eskiHali(b, x, G, gun, maddeye) {
       if (yaz) history.replaceState(history.state, '', adres(b, x.n) + (s.sira >= 0 ? '&t=' + g.value : ''));
       if (s.kod === 'bos') { sonuc.append(el('p', 'İşlem tarihini yaz ya da bir dönem seç.', 'muted')); return; }
       if (s.kod === 'gelecek') { sonuc.append(el('p', 'Bu tarih henüz gelmedi. Bugün ya da daha eski bir tarih yaz.', 'warning')); return; }
-      if (s.kod === 'once') { sonuc.append(el('p', `Bu Kanun ${tr(L[0].bas)} tarihinde yürürlüğe girdi. Daha eski tarihin metni burada yok.`, 'warning')); return; }
+      if (s.kod === 'once') { sonuc.append(el('p', `Bu ${b.t === 'kanun' ? 'Kanun' : 'Yönetmelik'} ${tr(L[0].bas)} tarihinde yürürlüğe girdi. Daha eski tarihin metni burada yok.`, 'warning')); return; }
       if (s.kod === 'dogrulanmadi') { sonuc.append(el('p', `Doğrulanmadı: Madde ${tr(s.bas)} gününden sonra yeniden değişti, bu değişiklik buraya henüz işlenmedi. Bu tarihte hangi metnin yürürlükte olduğu için resmî metne bak.`, 'warning')); return; }
-      sonuc.append(el('p', s.kod === 'yok' ? 'Bu dönemde madde yürürlükte değildi.' : s.kod === 'bugunku' ? 'Bu tarihte bugünkü metin yürürlükteydi.' : `${tr(s.bas)} ile ${tr(s.bit)} arasında yürürlükte olan metin:`, 'mvz-eski-donem'));
-      if (s.kod === 'eski') { const k = el('blockquote'); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
+      const karar = kararlar.filter(o => o.gun <= g.value && !(o.bit < g.value));
+      sonuc.append(el('p', s.kod === 'yok' ? 'Bu dönemde madde yürürlükte değildi.' : karar.some(o => o.iptal) ? 'Bu madde hakkında mahkeme kararı var; metin aşağıdaki kararla birlikte okunmalı.' + (s.kod === 'bugunku' ? ' Yazılı metin bugünkü metinle aynı.' : ` ${tr(s.bas)} ile ${tr(s.bit)} arasında yazılı olan metin:`) : s.kod === 'bugunku' ? 'Bu tarihte bugünkü metin yürürlükteydi.' : `${tr(s.bas)} ile ${tr(s.bit)} arasında yürürlükte olan metin:`, 'mvz-eski-donem'));
+      if (s.kod === 'eski') { const k = el('blockquote'); if (s.b) k.append(Object.assign(el('p'), { className: 'mvz-eski-baslik', textContent: s.b })); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
       const kayit = (yazi, kaynak) => {
         const k = el('p', yazi + ' Kaynak: ', 'muted');
-        kaynak.forEach(([ad, md], i) => { const r = G.kaynaklar[ad]; k.append(i ? ', ' : '', link(r.ad + (md && ad !== '4458' ? ' m.' + md : ''), r.url), ` (RG ${tr(r.rg)}/${r.sayi})`); });
+        kaynak.forEach(([ad, md], i) => { const r = G.kaynaklar[ad]; k.append(i ? ', ' : '', link(r.ad + (md && ad !== '4458' ? ' m.' + md : ''), r.url), r.rg ? ` (RG ${tr(r.rg)}/${r.sayi})` : ''); });
         sonuc.append(k);
       };
       kayit(s.ozet, s.kaynak);
-      for (const o of G.olaylar?.[x.n] ?? []) if (o.gun <= g.value) kayit(`${tr(o.gun)}: ${o.ozet}`, o.kaynak);
+      for (const o of karar) kayit(o.gunsuz ? o.ozet : `${tr(o.gun)}: ${o.ozet}`, o.kaynak);
     };
     g.oninput = () => goster(true);
-    const don = el('button', 'Bugünkü metne git'); don.type = 'button'; don.onclick = maddeye;
     d.append(satir, donem, sonuc);
-    d.append(el('p', 'Yalnız o gün yürürlükte olan metin gösterilir. Geçiş hükümleri ve lehe uygulama ayrıca değerlendirilir.', 'muted'), don);
+    d.append(el('p', 'Yalnız o gün yürürlükte olan metin gösterilir. Geçiş hükümleri ve lehe uygulama ayrıca değerlendirilir.', 'muted'));
+    if (maddeye) { const don = el('button', 'Bugünkü metne git'); don.type = 'button'; don.onclick = maddeye; d.append(don); }
     if (gun) g.value = gun;
     goster(false);
   };
@@ -429,15 +430,22 @@ function metinCiz(host, b, m, madde, G, gun) {
       }
     }
     k.append(g); host.append(k);
-    if (x.n && G?.maddeler[x.n]) {
-      const d = eskiHali(b, x, G, x.n === madde ? gun : null, () => maddeyeKay(k)), git = el('button', '* Değişik', 'mvz-eski-git'); git.type = 'button'; git.setAttribute('aria-label', `Madde ${x.n} değişik, eski hâline git`);
+    if (x.n && G?.maddeler[x.n] && !eskiler.some(d => d.id === 'eski-m-' + x.n)) {   // değiştiren belgenin geçici maddesi aynı numarayı taşıyabilir
+      const d = eskiHali(b, x, G, x.n === madde ? gun : null, () => maddeyeKay(k)), tek = G.maddeler[x.n].length < 2, git = el('button', tek ? '* Mahkeme kararı' : '* Değişik', 'mvz-eski-git'); git.type = 'button'; git.setAttribute('aria-label', tek ? `Madde ${x.n} hakkındaki mahkeme kararına git` : `Madde ${x.n} değişik, eski hâline git`);
       git.onclick = () => { d.open = true; maddeyeKay(d); };
       k.querySelector('h3 a').after(' ', git); eskiler.push(d);
     }
   }
-  if (eskiler.length) {   // Kanunun en altında: maddelerin önceki metinleri
+  if (eskiler.length) {   // Belgenin en altında: maddelerin önceki metinleri
+    const isaretli = eskiler.length, no = d => /^eski-m-\d/.test(d.id) ? parseInt(d.id.slice(7), 10) : Infinity;
+    // Resmî birleştirilmiş metnin artık göstermediği maddeler numara sırasıyla araya girer.
+    for (const n of Object.keys(G.maddeler).filter(n => !m.some(x => x.n === n))) {
+      const d = eskiHali(b, { n, t: '' }, G, n === madde ? gun : null, null), i = eskiler.findIndex(e => no(e) > no(d));
+      eskiler.splice(i < 0 ? eskiler.length : i, 0, d);
+    }
+    const kalkan = eskiler.length - isaretli;
     const s = el('section', '', 'mvz-eskiler'); s.setAttribute('aria-label', 'Maddelerin eski hâli');
-    s.append(el('h2', 'Maddelerin eski hâli'), el('p', `Yukarıda * ile işaretli ${eskiler.length} madde. Ötekilerin metni ${tr(Object.values(G.maddeler)[0][0].bas)} ile ${tr(G.kontrol)} arasında değişmedi.`, 'muted'), ...eskiler); host.append(s);
+    s.append(el('h2', 'Maddelerin eski hâli'), el('p', `Yukarıda * ile işaretli ${isaretli} madde${kalkan ? ` ve bugünkü metinde artık bulunmayan ${kalkan} madde` : ''}. Ötekilerin metni ${tr(Object.values(G.maddeler)[0][0].bas)} ile ${tr(G.kontrol)} arasında değişmedi.`, 'muted'), ...eskiler); host.append(s);
   }
   // Uzun belgede yazı, görünür olmaya yaklaşınca basılır.
   const doldur = e => { if (!e.dolu) { e.dolu = true; e.yaz([]); } };
@@ -455,12 +463,14 @@ function metinCiz(host, b, m, madde, G, gun) {
     s.textContent = q ? (n ? n + (numarali.length ? ' maddede' : ' bölümde') + ' bulundu' : 'Bu belgede bulunamadı.') : '';
   }
   if (madde) {
-    const e = kutular.find(y => y.x.n === madde);
-    if (e) { doldur(e); e.k.classList.add('mvz-secili'); maddeyeKay(gun && eskiler.find(d => d.id === 'eski-m-' + madde) || e.k); }
+    const e = kutular.find(y => y.x.n === madde), eski = !e && eskiler.find(d => d.id === 'eski-m-' + madde);
+    if (eski && gun) maddeyeKay(eski);
+    else if (e) { doldur(e); e.k.classList.add('mvz-secili'); maddeyeKay(gun && eskiler.find(d => d.id === 'eski-m-' + madde) || e.k); }
     else {
       // Resmî birleştirilmiş metin, kaldırılan bölümün maddelerini göstermez: komşu maddeden sonrası boşsa öyle söylenir.
       const sira = +madde, var_ = kutular.filter(y => /^\d+$/.test(y.x.n ?? '')), once = var_.filter(y => +y.x.n < sira).at(-1), sonra = var_.find(y => +y.x.n > sira);
       const p = el('p', /^\d+$/.test(madde) && once && sonra ? `Resmî metinde ${maddeYaz(once.x.n)} ile ${maddeYaz(sonra.x.n)} arasındaki maddeler yok; kaldırılmış olabilir. Madde ${madde} için resmî kaynağa bak.` : `Madde ${madde} bu belgede bulunamadı; belgenin tümü gösteriliyor.`, 'warning');
+      if (eski) { const d = el('button', 'Eski metnini gör', 'mvz-eski-git'); d.type = 'button'; d.onclick = () => { eski.open = true; maddeyeKay(eski); }; p.append(' ', d); }
       if (once && sonra) { sonra.k.before(p); p.style.scrollMarginTop = '110px'; doldur(once); doldur(sonra); maddeyeKay(p); } else host.prepend(p);
     }
   }

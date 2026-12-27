@@ -58,3 +58,37 @@ test('Eski hâli: adresteki gelecek tarih reddedilir; işlenmemiş değişiklikt
   await kutu.getByLabel('İşlem tarihi').fill('2012-05-10');
   await expect(kutu.locator('blockquote')).toContainText('yüzde onbeş nisbetinde');
 });
+
+test('Gümrük Yönetmeliği: eski madde, bugünkü metinde olmayan madde ve mahkeme kararı', async ({ page }) => {
+  const hatalar = []; page.on('pageerror', e => hatalar.push(String(e)));
+  await page.goto('/mevzuat/#belge=7.5.13472&m=575&t=2018-01-15');
+  const kutu = page.locator('#eski-m-575');
+  await expect(kutu.locator('summary')).toBeInViewport();
+  await expect(kutu.locator('blockquote')).toContainText('Yetkilendirilmiş gümrük müşavirinin sorumluluğu');
+  await expect(kutu.getByRole('link', {name: 'Değişiklik Yönetmeliği m.31'})).toHaveAttribute('href', /resmigazete\.gov\.tr/);
+  await expect(page.locator('[id="eski-m-Geçici 1"]')).toHaveCount(1);
+  await kutu.getByLabel('İşlem tarihi').fill('2009-01-01');
+  await expect(kutu).toContainText('Bu Yönetmelik 07.10.2009 tarihinde yürürlüğe girdi.');
+
+  await page.goto('/mevzuat/?285#belge=7.5.13472&m=285&t=2012-05-10');   // 2013'te kalkan transit maddesi
+  const eski = page.locator('#eski-m-285');
+  await expect(eski.locator('summary')).toBeInViewport();
+  await expect(eski.locator('summary')).toContainText('bugünkü metinde yok');
+  await expect(eski.locator('blockquote')).not.toBeEmpty();
+  await expect(eski.getByRole('button', {name: 'Bugünkü metne git'})).toHaveCount(0);
+  await eski.getByLabel('İşlem tarihi').fill('2020-01-01');
+  await expect(eski).toContainText('Bu dönemde madde yürürlükte değildi.');
+
+  await page.goto('/mevzuat/?10#belge=7.5.13472&m=10');   // tarihsiz adres boşluğu söyler, eski metne götürür
+  await page.getByRole('button', {name: 'Eski metnini gör'}).click();
+  await expect(page.locator('#eski-m-10 summary')).toBeInViewport();
+
+  await page.goto('/mevzuat/?94#belge=7.5.13472&m=94&t=2026-06-01');
+  const karar = page.locator('#eski-m-94 .mvz-eski-metin');
+  await expect(karar).toContainText('mahkeme kararı var'); await expect(karar).toContainText('30.04.2026: Danıştay Onuncu Dairesi');
+  await expect(karar).not.toContainText('bugünkü metin yürürlükteydi');
+  await page.locator('#eski-m-94').getByLabel('İşlem tarihi').fill('2026-04-29');
+  await expect(karar).toContainText('bugünkü metin yürürlükteydi');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(hatalar).toEqual([]);
+});
