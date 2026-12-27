@@ -10,7 +10,9 @@ import { treeSuggestions, gtipDisplay } from '../modules/gtip-picker.js';
 import { ucuncuListeMetni } from '../modules/ucuncu-liste.js';
 import { validDate } from '../hesaplama.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
-import { GECEN_YIL, gecenYilKaydi, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
+import { TARIM_EKSIK, GECEN_YIL, gecenYilKaydi, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
+import { payMetni, tarimPayiSarti } from '../modules/tarim-payi.js';
+import { kurAlani } from '../modules/kur.js';
 import { katmanlar, kuleCiz, pay, RENK } from './kule.js';
 
 const $ = id => document.getElementById(id);
@@ -70,7 +72,7 @@ function hesapla(g) {
   const gecen = gecenYil(g, mense);
   if (!gecen || !g.gecenYil) return { ...kalemHesapla(g, { mense }), gecen };
   const alanlar = Object.fromEntries(Object.entries(gecen.alanlar).filter(([k]) => !g.elle[k] && !g.secim[k]));
-  const s = kalemHesapla({ ...g, elle: { ...g.elle, ...alanlar }, secim: g.secim }, { mense });
+  const s = kalemHesapla({ ...g, elle: { ...g.elle, ...alanlar }, secim: g.secim }, { mense, tarimPayiElle: gecen.eksik.includes(TARIM_EKSIK) });
   for (const x of s.satirlar) if (alanlar[x.key] && x.kaynak === 'elle') Object.assign(x, { kaynak: 'gecen', dayanak: gecen.tarih.split('-').reverse().join('.') + ' tarihli oran; ' + g.tarih.slice(0, 4) + ' için doğrulanmadı' });
   s.notlar = s.notlar.filter(n => n !== kapsamUyarisi(g.tarih));
   return { ...s, gecen, gecenAlanlar: alanlar };
@@ -138,7 +140,10 @@ async function altKodlar(ham, zorla = false) {
 }
 
 // ---------- Form ↔ girdi ----------
-const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger'];
+// Döviz seçilince vergiye esas tarihte geçerli TCMB satış kuru gelir; elle yazılan kur ezilmez.
+const kur = kurAlani({ alan: f.kur, not: $('kur-not'), birim: () => girdi.doviz, tarih: () => girdi.tarih, degisti: () => { girdi.kur = f.kur.value; ciz(); } });
+const TARIM_BILESIM = ['tpSart', 'tpYag', 'tpProtein', 'tpNisasta', 'tpSeker', 'tpKod'], TARIM_ALANLARI = ['tpKg', 'tpKur', ...TARIM_BILESIM];
+const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger', 'gvOlcu', 'gvDerece', 'gvKur', ...TARIM_ALANLARI.filter(x => x !== 'tpSart')];
 function formaYaz() {
   for (const n of METIN) if (f[n].value !== girdi[n]) f[n].value = girdi[n];
   for (const n of ['esas', 'giris']) f[n].value = girdi[n];
@@ -146,17 +151,19 @@ function formaYaz() {
   f.kulceMilyem.value = girdi.kulce.milyem; f.kulceFiyat.value = girdi.kulce.fiyat; f.kulceGram.value = girdi.kulce.gram;
   f.ayar.value = Object.entries(AYAR_MILYEM).find(([, m]) => m === girdi.kulce.milyem)?.[0] ?? '';
   $('iki-kat').checked = girdi.ikiKat;
+  kur.guncelle();
 }
 form.addEventListener('input', e => {
   const n = e.target.name;
-  if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false, gecenYil: false }); // Başka kodun oranı yeni koda taşınmaz.
+  if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false, gecenYil: false, tpKg: '', gvOlcu: '', gvDerece: '', ...Object.fromEntries(TARIM_BILESIM.map(k => [k, ''])) }); // Başka kodun oranı yeni koda taşınmaz.
   if (n === 'tarih' && e.target.value !== girdi.tarih) { girdi.secim = {}; girdi.gecenYil = false; girdi.tarihElle = Boolean(e.target.value); }
   if (n === 'mense' && e.target.value !== girdi.mense) delete girdi.secim.gv; // Rejim seçimi ülkeye bağlıdır.
-  if (METIN.includes(n)) girdi[n] = e.target.value;
+  if (METIN.includes(n) || n === 'tpSart') girdi[n] = e.target.value;
   else if (n === 'esas' || n === 'giris') girdi[n] = f[n].value;
   else if (n === 'masrafYok') girdi.masrafYok = e.target.checked;
   else if (n === 'ayar') { girdi.kulce.milyem = AYAR_MILYEM[e.target.value] ?? girdi.kulce.milyem; f.kulceMilyem.value = girdi.kulce.milyem; }
   else if (n === 'kulceMilyem' || n === 'kulceFiyat' || n === 'kulceGram') girdi.kulce[{ kulceMilyem: 'milyem', kulceFiyat: 'fiyat', kulceGram: 'gram' }[n]] = e.target.value;
+  if (n === 'doviz' || n === 'tarih') kur.guncelle(n === 'doviz');
   if (n === 'gtip') altKodlar(girdi.gtip, rakam(girdi.gtip).length >= 6 && !e.isTrusted);
   ciz();
 });
@@ -200,7 +207,7 @@ function vergiSatiri(key) {
   const matrahKap = el('label', 'Matrah (TL)'), metin = el('p'), geri = dugme('Otomatik değere dön', '', () => { delete girdi.elle[key]; delete girdi.secim[key]; ciz(); });
   matrahKap.append(matrah); ayrinti.append(matrahKap, metin, geri);
   tutar.className = 'tutar'; ust.append(ad, oranKap, tutar, kaynak); kap.append(ust, uyari, ayrinti);
-  const x = { kap, oran, oranKap, tutar, matrah, kaynak, ayrinti, metin, geri, uyari };
+  const x = { kap, ad, oran, oranKap, tutar, matrah, kaynak, ayrinti, metin, geri, uyari };
   satirlar.set(key, x); return x;
 }
 const yaz = (i, v) => { if (document.activeElement !== i && i.value !== v) i.value = v; };
@@ -208,6 +215,10 @@ function vergiCiz() {
   const s = sonuc, goster = s.satirlar.filter(x => ANA_VERGILER.includes(x.key) || x.tutar !== null || s.eksik.some(e => e.key === x.key));
   const dugumler = goster.map(x => {
     const v = vergiSatiri(x.key), e = girdi.elle[x.key] ?? {}, eksikMi = x.tutar === null && Boolean(s.kiymet.tl);
+    if (v.ad.textContent !== x.ad) {   // EMY satırı işlenmiş tarım ürününde “Tarım payı” olur
+      const eski = v.ad.textContent; v.ad.textContent = x.ad;
+      for (const i of [v.oran, v.tutar, v.matrah]) i.setAttribute('aria-label', i.getAttribute('aria-label').replace(eski, x.ad));
+    }
     v.kap.className = 'vergi k-' + (x.tutar === null ? (eksikMi ? 'eksik' : 'bekliyor') : x.kaynak);
     yaz(v.oran, e.oran ?? (e.tutar ? '' : /^[\d.,]+$/.test(x.oran) && x.kaynak !== 'yok' ? x.oran.replace('.', ',') : x.tutar === null && /^%[\d,]+$/.test(x.oranMetni) ? x.oranMetni.slice(1) : ''));
     v.oranKap.classList.toggle('bos', !v.oran.value && document.activeElement !== v.oran);
@@ -229,7 +240,7 @@ function vergiCiz() {
         const b = dugme(c.metin ?? c.label + ' · %' + String(c.percent).replace('.', ','), '', () => { girdi.secim[x.key] = c.percent; if (x.key === 'gv') girdi.secim.rejim = c.id ?? ''; delete girdi.elle[x.key]; ciz(); });
         b.setAttribute('aria-pressed', String(girdi.secim[x.key] === c.percent && (!c.id || !girdi.secim.rejim || girdi.secim.rejim === c.id))); v.uyari.append(b);
       }
-      if (eksikMi && !/^Özel ÖTV için gir|için önce diğer/.test(x.neden)) v.uyari.append(dugme('Uygulanmıyor: 0 TL', '', () => { girdi.elle[x.key] = { tutar: '0' }; ciz(); }, x.ad + ' uygulanmıyor, 0 TL yaz'));
+      if (eksikMi && !/^Özel ÖTV için gir|Hesap için gir|için önce diğer/.test(x.neden)) v.uyari.append(dugme('Uygulanmıyor: 0 TL', '', () => { girdi.elle[x.key] = { tutar: '0' }; ciz(); }, x.ad + ' uygulanmıyor, 0 TL yaz'));
     }
     v.uyari.hidden = !v.uyari.childElementCount;
     return v.kap;
@@ -274,6 +285,31 @@ function ciz() {
   const cok = oz.satirlar?.length > 1;
   $('ozel-secim').replaceChildren(...(cok ? oz.satirlar : []).map(x => { const d = dugme(x.ad.replace('Tütün yerine geçen maddelerden yapılmış ', ''), '', () => { girdi.ozelSecim = x.secim; ciz(); }); d.setAttribute('aria-pressed', String(girdi.ozelSecim === x.secim)); return d; }));
   $('ozel-not').textContent = oz.satir ? 'III sayılı liste ' + oz.satir.gtip + ': ' + ucuncuListeMetni(oz.satir) : '';
+  // Maktu ya da bileşik gümrük vergisinin ölçüleri. Alkol derecesi özel ÖTV alanında soruluyorsa ikinci kez sorulmaz.
+  const og = s.ozgul;
+  $('ozgul-alan').hidden = !og;
+  if (og) {
+    $('ozgul-olcu-ad').textContent = og.olcuAdi; f.gvOlcu.placeholder = og.olcuHazir.replace('.', ',');
+    $('ozgul-derece').hidden = !og.derece || (olculer.derece && !girdi.gvDerece);
+    f.gvKur.placeholder = girdi.doviz === 'EUR' && girdi.kur ? 'kıymetin kuru' : '';
+    $('ozgul-not').textContent = 'Gümrük vergisi ' + og.metin + '.';
+  }
+  // Tarım payı alanları yalnız işlenmiş tarım ürününde ve pay alınıyorsa
+  const tp = s.tarim, pay = tp?.pay, tpAcik = Boolean(pay && !pay.sifir && !['elle', 'secim'].includes(s.satirlar.find(x => x.key === 'emy')?.kaynak));
+  $('tarim-alan').hidden = !tpAcik;
+  if (tpAcik) {
+    const eurKur = girdi.doviz === 'EUR' && girdi.kur;
+    f.tpKur.placeholder = eurKur ? 'kıymetin kuru' : '';
+    const sart = tarimPayiSarti(tp), anahtar = JSON.stringify(sart);
+    $('tarim-sart').hidden = !sart;
+    if (f.tpSart.dataset.anahtar !== anahtar) {
+      f.tpSart.dataset.anahtar = anahtar;
+      f.tpSart.replaceChildren(new Option('Seç', ''), ...(sart?.secenekler ?? []).map(x => new Option(x.ad, x.deger)));
+    }
+    f.tpSart.value = sart?.secenekler.some(x => x.deger === girdi.tpSart) ? girdi.tpSart : '';
+    for (const x of document.querySelectorAll('[data-tarim="bilesim"]')) x.hidden = !pay.tablo;
+    $('tarim-not').textContent = 'Tarım payı ' + payMetni(pay) + (tp.kod ? ' · bileşim kodu ' + tp.kod : '') + '.' + (pay.tablo ? ' Oranlar ağırlıkça %; tahlil raporundan. Kod biliniyorsa oran gerekmez.' : '');
+  }
   $('altin-alan').hidden = oz.tur !== 'altin';
   $('kulce-alan').hidden = girdi.kdvDusumsuz;
   for (const x of document.querySelectorAll('[data-kulce]')) x.setAttribute('aria-pressed', String((x.dataset.kulce === 'dusumsuz') === girdi.kdvDusumsuz));

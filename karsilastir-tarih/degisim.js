@@ -11,7 +11,7 @@ const sayisalKod = g => String(g ?? '').trim().replace(/[.\s]/g, '');
 export const KAPSAM_NOTU = 'Tam tarihsel arşiv değildir. Damping, BTB, TAREKS, ihtisas gümrüğü, diğer izin ve belge listeleri ile tarım kontenjanları için iki tarihli karşılaştırılabilir veri yok; bu alanlarda değişiklik olmadığı anlamına gelmez.';
 
 const belirli = v => v && (
-  ['oran', 'uygulanmaz', 'secim'].includes(v.durum) ||
+  ['oran', 'uygulanmaz', 'secim'].includes(v.durum) || v.ozgul ||
   (v.durum === 'ozel' && v.sure && v.metin?.startsWith('III sayılı liste:'))
 );
 const vergiImzasi = v => JSON.stringify([

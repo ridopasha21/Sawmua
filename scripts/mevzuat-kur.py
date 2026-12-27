@@ -29,6 +29,7 @@ from concurrent.futures import ProcessPoolExecutor
 BURASI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BURASI)
 import mevzuat_iliski as iliski  # noqa: E402
+import mevzuat_is as is_basligi  # noqa: E402
 import mevzuat_madde as madde  # noqa: E402
 import mevzuat_kaldirma as kaldirma  # noqa: E402
 import mevzuat_metni as metni  # noqa: E402
@@ -195,6 +196,11 @@ def diger_belgeler(k):
             pdf = [a for a, _ in bag if '.pdf' in a.lower()]
             if len(h) >= 3 and pdf:
                 out.append({'i': 'yazi-' + re.sub(r'\D', '', h[2]), 't': 'yazi', 'n': h[2], 'a': h[0], 'k': None, 'g': iso(h[1]), 's': '', 'm': 0, 'u': pdf[0], '_pdf': pdf[0]})
+    var = {b['i'] for b in out}
+    for y in json.load(open(indir.GGM_YAZI))['yazilar']:
+        n, u = y['sayi'].split('-')[-1], indir.adres(y['pdf'])
+        if 'yazi-' + n not in var:   # Bakanlığın kendi listesine girerse oradaki künye kullanılır
+            out.append({'i': 'yazi-' + n, 't': 'yazi', 'n': n, 'a': y['konu'], 'k': y.get('bolum'), 'g': y['tarih'], 's': '', 'm': 0, 'u': u, '_pdf': u})
     s = open(k + '/sayfa/serbest-bolge.html').read()
     for a, t in re.findall(r'<a\b[^>]*href="([^"]*/data/[^"]*\.pdf)"[^>]*>(.*?)</a>', s, re.S | re.I):
         ad = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', t))).strip()
@@ -458,6 +464,7 @@ def main(k, kontrol, tam=None):
     yaz(CIKTI + '/dizin.json', {'kontrol': kontrol, 'tam': tam or eski.get('tam') or kontrol, 'rg': aralik, 'sta': sta, 'digerpdf': diger_pdf, 'konular': konular, 'ara': sorted(dizin), 'belgeler': kayit})
     yaz(CIKTI + '/iliski.json', sorted([sira[a], t, km, sira[h], hm] for a, t, km, h, hm in il))
     rejim.calistir(CIKTI, {b['i']: metin[b['i']][0] for b in belge if b.get('o') and b['i'] in metin})
+    is_basligi.calistir(CIKTI)
     yururluk.calistir(CIKTI)
     madde.calistir(CIKTI)
     print('belge', len(belge), collections.Counter(b['t'] for b in belge))

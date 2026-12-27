@@ -19,6 +19,8 @@ Her adımda resmî dosya indirilir, SHA-256 kaydedilir, çıktı PR'da önce/son
    - Yıl içinde cetvel değişirse: eski ağacın kopyası alınır, `node scripts/tarife-yili.mjs karsilastir <eski> data/tarife/agac data/tarife/korelasyon/<yıl>-ici.json` çalıştırılır ve `data/tarife/yillar.json` içindeki `gecisler` listesine karar bilgisiyle eklenir (örnek: 11507).
 2. **GV ve İGV** (Ticaret Bakanlığı, İthalat Rejimi Kararı ve İGV Kararı konsolide ZIP'leri):
    - `python3 scripts/import-gv-igv.py <rejim.zip> <igv.zip> --baslangic-gv 2027-01-01 --baslangic-igv 2027-01-01 --bitis 2027-12-31 --kontrol <gün> --karar-gv <sayı> --karar-igv <sayı> --url-gv <adres> --url-igv <adres>`
+   - `python3 scripts/import-tarim-payi.py <rejim.zip> --yil 2027 --baslangic <gün> --kontrol <gün> --url <adres>`; çıkan dosya `data/donemler.js` içinde döneme `tarimPayi` olarak bağlanır. Dipnot metni değişirse `modules/tarim-payi.js` içindeki kurallar da yenilenir.
+   - `python3 scripts/import-ozgul-gv.py <rejim.zip> --yil 2027 --kontrol <gün> --url <adres>`; çıkan dosya döneme `ozgulGv` olarak bağlanır. Artan vergide geçici madde varsa iki yılın listesi sütun sütun karşılaştırılır (sütun numarasının ülkesi yıldan yıla değişir); artan kod çıkarsa eski oranı ayrıca işlenir.
      → yeni `data/gumruk-2027.js` ve `data/gumruk-donemleri.js`. **`data/gumruk-2026.js` silinmez:** 2026 tarihli işlemler oranını oradan almaya devam eder.
    - `python3 scripts/import-gv-ulkeler.py <rejim.zip> --baslangic 2027-01-01 --bitis 2027-12-31 --kontrol <gün> --karar <sayı> --url <adres>`
    - `python3 scripts/import-igv-ulkeler.py <igv.zip> --baslangic 2027-01-01 --bitis 2027-12-31 --kontrol <gün> --karar <sayı> --url <adres>`

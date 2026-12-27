@@ -5,9 +5,11 @@ import { SON_DONEM, donemKodlari } from './donem.js';
 import { KAPSAM } from './veri-kapsami.js';
 import { gtipTaxes } from './gtip-tax.js';
 import { emyDipnotlari, menseyeBagli, tabloOrani } from './gumruk-tablosu.js';
+import { tarimPayi } from './tarim-payi.js';
 import { trtBandrolSatirlari, trtOlasi } from './vergi-onlem.js';
 import { kulturUygulanmaz } from './kultur-kesintisi.js?v=kemt-kultur';
 
+export const TARIM_EKSIK = 'Tarım payı (EMY)';
 export const GECEN_YIL = SON_DONEM.yil;
 const rakam = v => String(v ?? '').replace(/\D/g, '');
 export const gecenYilUyarisi = tarih => GECEN_YIL + ' oranları kullanıldı. ' + String(tarih).slice(0, 4) + '’de değişmiş olabilir; TARA’dan kontrol et.';
@@ -27,7 +29,10 @@ export function gecenYilOranlari(gtip, tarih, { mense = null } = {}) {
   const otv = al('ÖTV'); oran('otvTotal', 'ÖTV', otv?.method === 'nispi' ? otv : null);
   oran('kdv', 'KDV', al('KDV'));
   const emy = mense?.gv ? mense.emy : al('GV')?.emy ?? null;
-  if (mense?.rejimBekliyor) { if (mense.emyVar) eksik.push('EMY'); }
+  // Tarım payı kiloya, kura ve bileşime bağlıdır; tutar taşınmaz.
+  const pay = mense?.gv ? mense.tarimPayi : tarimPayi(d, gun);
+  if (pay) { if (pay.pay?.sifir) alanlar.emy = { tutar: '0' }; else eksik.push(TARIM_EKSIK); }
+  else if (mense?.rejimBekliyor) { if (mense.emyVar) eksik.push('EMY'); }
   else if (emy && Number(emy) > 0) alanlar.emy = { oran: String(emy) };
   else if (emyDipnotlari(tabloOrani('GV', d, gun)?.footnotes).diger.length) eksik.push('EMY');
   const trt = [...new Set(trtBandrolSatirlari(d).map(x => String(x.oran).replace(',', '.')))];

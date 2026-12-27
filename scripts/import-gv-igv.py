@@ -11,7 +11,8 @@ Yeni yıl kendi dosyasına yazılır; önceki yılın dosyası korunur.
 Kurallar (proje sahibinin ve ortak notun kuralları):
 - Yalnız resmî konsolide tablolar; ticari program veya üçüncü taraf kopyası kullanılmaz.
 - GV: I, II ve IV sayılı listeler. IV sayılı listede (balıkçılık) Diğer Ülkeler EMY oranı ayrıca saklanır ve GV
-  kaydının dayanağında gösterilir. III sayılı liste (tarım payı içeren bileşik yapı) otomatik alınmaz.
+  kaydının dayanağında gösterilir. III sayılı liste (işlenmiş tarım ürünleri) burada alınmaz;
+  oranı tarım payıyla birlikte scripts/import-tarim-payi.py alır.
 - Hücre sayı değilse (ör. özgül vergi) satır otomatik alınmaz. Aynı GTİP iki listede farklı oranla geçerse
   otomatik alınmaz. Bilinmeyen oran sıfır yazılmaz.
 - Dipnot numaraları ve dipnot metinleri saklanır; arayüz oranla birlikte gösterir.
@@ -24,7 +25,7 @@ from pathlib import Path
 import openpyxl
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
-NOTE = re.compile(r'^\s*\((\d+)\)\s*(.+)$', re.S)
+NOTE = re.compile(r'^\s*\((\d+|[^\W\d_])\)\s*(.+)$', re.S)      # İGV’de harfli dipnotlar da var: (a), (ç)
 NUM = re.compile(r'^\s*(\d+(?:[.,]\d+)?)\s*(?:\((\d+)\))?\s*$')
 
 
@@ -72,6 +73,8 @@ def find_du(rows):
         for i, c in enumerate(cells):
             if c.replace(' ', '') in ('DÜ', 'D.Ü.', 'D.Ü'):
                 return i
+        if '1' in cells and '2' in cells and '8' in cells:      # 2024: sanayi listesi sekiz sütunlu
+            return cells.index('8')
         if '7' in cells and '1' in cells and '2' in cells:
             return cells.index('7')
     return None
@@ -104,7 +107,7 @@ def collect(zip_path, wanted, kind, log):
         for i, r in enumerate(rows, 1):
             cells = list(r) + [None] * 20
             first = '' if cells[0] is None else str(cells[0]).strip()
-            if re.fullmatch(r'\(\d+\)', first):  # numara ve metin ayrı hücrelerde
+            if re.fullmatch(r'\((?:\d+|[^\W\d_])\)', first):  # numara ve metin ayrı hücrelerde
                 first = first + ' ' + ' '.join(str(c).strip() for c in cells[1:] if c is not None and str(c).strip())
             m = NOTE.match(first)
             if m and not code12(first):
@@ -114,7 +117,7 @@ def collect(zip_path, wanted, kind, log):
             if not gtip:
                 continue
             value, cell_note = rate(cells[du])
-            foot = re.findall(r'\d+', str(cells[1] or ''))
+            foot = re.findall(r'\d+' if kind == 'GV' else r'\d+|(?<=\()[^\W\d_](?=\))', str(cells[1] or ''))
             if cell_note:
                 foot.append(cell_note)
             if value is None:
@@ -122,7 +125,7 @@ def collect(zip_path, wanted, kind, log):
                 out.setdefault(gtip, []).append(None)
                 continue
             emy = rate(cells[emy_du])[0] if emy_du is not None else None
-            out.setdefault(gtip, []).append((value, src, i, sorted(set(foot), key=int), emy if emy not in (None, '0') else ''))
+            out.setdefault(gtip, []).append((value, src, i, sorted(set(foot), key=lambda n: (not n.isdigit(), int(n) if n.isdigit() else 0, n)), emy if emy not in (None, '0') else ''))
         notes[src] = sheet_notes
     final = {}
     for gtip, entries in out.items():
@@ -131,7 +134,11 @@ def collect(zip_path, wanted, kind, log):
             if len(entries) > 1 or None not in entries:
                 log.append(f'{kind} {gtip}: tutarsız veya eksik kayıt {entries}, otomatik alınmadı')
             continue
-        final[gtip] = good[0]
+        # 2025’in 84-97. fasıl dosyasında dipnot metinleri birleşik sayfada yok, yalnız fasıl sayfalarında: dipnotunun metni bulunan kayıt alınır.
+        final[gtip] = next((e for e in good if e[3] and all(n in notes[e[1]] for n in e[3])), good[0])
+        eksik = [n for n in final[gtip][3] if n not in notes[final[gtip][1]]]
+        if eksik:
+            log.append(f'{kind} {gtip}: dipnot metni bulunamadı {eksik}')
     return final, notes, sources
 
 

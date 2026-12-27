@@ -14,6 +14,8 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `karistirma-dizini.mjs` | Pozisyon başlıkları ve notlardaki pozisyon atıfları (`data/tarife/karistirma.json`); ağaç ya da fasıl notları değişince yeniden çalıştırılır, yeni bilgi üretmez |
 | `avci-olcum.mjs` | Tarife Karşılaştırma motorunun isabeti; veri yazmaz. `node scripts/avci-olcum.mjs [başka depo kopyası] [--dokum]` |
 | `import-gv-igv.py` | GV ve İGV |
+| `import-tarim-payi.py` | (III) sayılı liste: işlenmiş tarım ürünlerinde GV ve tarım payı, Tablo 1 ve Tablo 2. `import-gv-igv.py` bu listeyi almaz. 2025 listesi işlenmedi |
+| `import-ozgul-gv.py` | (II) sayılı listede gümrük vergisi yüzde olmayan (maktu, bileşik, en az / en çok) satırlar, bütün ülke sütunlarıyla. `import-gv-igv.py` bu satırları almaz. Yalnız 2026 işlendi |
 | `import-gv-ulkeler.py` | Ülkelere göre GV (EK-2/EK-4 GTS sektörleri dahil) |
 | `import-igv-ulkeler.py` | İGV ülke sütunları |
 | `import-gozetim.py` (+ `gozetim-tarayici.js`) | Gözetim |
@@ -26,7 +28,10 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `import-btb.py` | Bağlayıcı Tarife Bilgisi geçerli kayıtları → `data/btb/`; görseller kopyalanmaz, Bakanlığın adresinden açılır (kopyalamak için proje sahibine ayrıca sorulur) |
 | `tasit-teblig-metin.py` | Taşıt Tebliği Seri No: 1 tam metni |
 | `tasit-yazilar.py` | Bakanlığın yayımladığı taşıt tasarruflu yazıları |
+| `kur-guncelle.mjs` | TCMB döviz satış kurları → `kur-verisi` dalı; `.github/workflows/kur.yml` günlük çalıştırır |
 | `import-mevzuat.py`, `mevzuat-indir.py`, `mevzuat-kur.py` | Mevzuat sayfasının künye, metin, bağ ve arama verisi |
+
+`scripts/veri/mevzuat/ggm-yazilar.json`: Bakanlığın ve Gümrükler Genel Müdürlüğünün duyurularında yayımlanan tasarruflu yazıların listesi (Bakanlığın toplu listesinde yoklar). Yeni yazı buraya sayı, tarih, konu ve PDF adresiyle elle eklenir; metni ve bağları betik üretir.
 
 `mevzuat-kur.py` sonunda `mevzuat_rejim.py` rejimleri, `mevzuat_yururluk.py` yürürlük durumunu yazar, `mevzuat_madde.py` madde arama dizinini kurar. Damping, gözetim veya kontenjan verisi yenilenince `mevzuat_yururluk.py` yeniden çalıştırılır. `mevzuat-guncelle.py` Mevzuat’ın günlük güncellemesidir; akşamki zamanlanmış görev çalıştırır, testler geçince birleştirir.
 
@@ -37,11 +42,21 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 
 - 2026'nın ilk aylarının GV ve İGV satırları: `data/gumruk-2026-onceki.js`. Konsolide tablodan önceki günlerde farklı olan satırlar, geçerliliğin değiştiği güne göre durur; biçim dosyanın başında. Yöntem: yılbaşı karar ekleri Resmî Gazete'den okunup bugünkü tabloyla karşılaştırılır, yıl içi değişiklikler günlük fihristlerin tamamı taranarak bulunur. Bakanlığın 2026 değişiklik listesi eksiktir (11002, 11485, 11506 ve 11563 sayılı kararlar orada yok).
 
+  - Ocak 2026: `'2026-02-01'` günündeki satırlar 31.12.2025 durumudur (`data/arsiv/2025/` ve `gumruk-2025-sonraki.js`'ten), yalnız vergisi 1 Ocak'ta artan sütunlarda; düşen sütunda 2026 oranı yazılıdır. 2026'da açılan kodlar, 2025'teki olası kodlarıyla (`data/tarife/korelasyon/2025-2026.json`) karşılaştırılır; vergisi artmış görünen 15 kod `'elle'` bırakıldı, resmî korelasyon tablosu yok.
+  - `import-gv-ulkeler.py`: oranın yanında birden çok dipnot olabilir (“0(1) (2)”). Yalnız bir ülke sütununda duran dipnotlar `sutunDipnot` alanına yazılır, `modules/mense.js` (`sutunDipnotu`) uygular. Konsolide tablodan önce kalkan kodların dipnotları için `--yilbasi-zip` ile yılbaşı Excel'i verilir.
+
 - 2025: `data/gumruk-2025.js` ve `data/arsiv/2025/` yılbaşı Excel'lerinden (9391, 9392) üretilir; yıl içindeki değişiklikler `data/gumruk-2025-sonraki.js` içindedir ve satır, yazılı günden **itibaren** geçerlidir. Bir ülke sütununun tamamını değiştiren kararlar (9794 TPS-OIC; 10130 ve 10131 Katar) ülke tablolarının `sutunDegisim` alanındadır.
   - Sıra: `rejim-zip-duzle.py` (zip klasörlerini düzleştirir, .xls dosyalarını .xlsx yapar) → `import-gv-igv.py --siki --resmi-zip REJİM.zip İGV.zip` → `import-gv-ulkeler.py` ve `import-igv-ulkeler.py` (`--cikti`, `--sutun2`, `--ulke-gruplari`). Ülke betikleri dosyayı baştan yazar; `sutunDegisim` yeniden eklenmelidir.
   - 2025'te sanayi listesinin 2. sütunu Venezuela'dır ve Venezuela 1. sütuna girmez (`meta.ulkeGruplari`).
   - Excel'deki kodlarla 2025 cetveli (9376, RG 30.12.2024/32768 mükerrer, 631 taranmış sayfa) karşılaştırıldı; GV tablosunda oranı olmayan 288 kod `data/arsiv/2025/ek-kodlar.js` içindedir.
   - İşlenmeyenler (`uyarilar`): 2018/11973 ABD listesi, 10436'nın 60 günlük geçişi, V, VI ve VII sayılı listeler, 10130'un III sayılı listedeki 3824.60 satırları.
+  - Ocak 2025: `yilbasi` alanındaki satırlar `gun`den (01.02.2025) **önce** geçerlidir. Her sütunda 31.12.2024 ile 01.02.2025 oranının düşüğü yazılıdır; yeni konan ek mali yükümlülük ve DTÖ dipnotu alınmaz, 2025'te kalkan indirim dipnotu korunur. `yilbasi.sutunDipnot` 1. sütunun 2024'teki dipnotudur (3809, sekiz kod). 2025'te açılan kod, bölünen kodun ya da oranları aynı olan eski kodların satırını taşır; eski kodları farklı oranlı ya da belirsiz olan 18 kod `'elle'`.
+  - 2025'in 84-97. fasıl dosyasındaki birleşik sayfada dipnot metni yoktur; `import-gv-igv.py` metni bulunan fasıl sayfasındaki kaydı alır, metni bulunamayan dipnotu raporlar.
+
+- 2024: aynı sıra; kaynak 8043 ve 8044'ün yılbaşı Excel'leri. Sanayi listesi sekiz sütunludur (TPS-OIC ayrı sütun): ülke betiklerine `--sanayi 'S1,VNZ,TPS-OIC,BAE,EAGÜ,ÖTDÜ,GYÜ,DÜ'` verilir. Yıl içi kararlar 2024'ün bütün Resmî Gazete fihristleri taranarak bulundu (`data/gumruk-2024-sonraki.js`). KDV ve ÖTV: `data/ithalat-otv-kdv-2024.js`.
+  - Otomatik oran 31.01.2024'te başlar: 8043 ve 8044'ün geçici m.1'i artan vergide 30.01.2024'e kadar 2023 oranını uygular, 2023 işlenmedi.
+  - 60. fasılın kodları 10.10.2024'te değişti (9010); m.2 gereği eski kodun vergisi yeni kodda sürer.
+  - İşlenmeyenler: V, VI ve VII sayılı listeler, 2018/11973 ABD listesi, 2011/1436'nın A.TR'li otomobil kapsamı, Vanuatu (2024'te EAGÜ, sitenin ülke listesinde yok), (II) sayılı KDV listesinin 18. sırasındaki ilaçlar (elle).
 
 ## Takip ve yedek
 

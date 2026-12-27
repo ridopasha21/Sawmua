@@ -2,7 +2,7 @@ import { renderExciseGuide, renderGeneralVatChoice } from '../modules/otv-guide-
 import { validDate } from '../hesaplama.js';
 import { kulturDayanagi, kulturUygulanmaz } from '../modules/kultur-kesintisi.js?v=kemt-kultur';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
-import { GECEN_YIL, gecenYilKaydi, gecenYilOku, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
+import { TARIM_EKSIK, GECEN_YIL, gecenYilKaydi, gecenYilOku, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=denetim-261223';
@@ -17,6 +17,8 @@ import { calculateItem } from './calculate.js?v=kdv-matrah-onayi';
 import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
+import { payMetni, tarimPayi } from '../modules/tarim-payi.js';
+import { ozgulMetni, ozgulSatir } from '../modules/ozgul-gv.js';
 import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from '../modules/gumruk-tablosu.js';
 import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
@@ -650,7 +652,9 @@ function updateCalcPreview() {
   }
   $('calc-emy-note').textContent='';
   const emyGv=matches.find(r=>r.kind==='GV'&&r.emy);
-  emySatiri(Boolean(emyGv||gecen?.alanlar.emy));
+  const pay=importing&&!form.elements.manualTariff.checked?tarimPayi(code,date):null,payVar=Boolean(pay&&!pay.pay.sifir);
+  emySatiri(Boolean(emyGv||payVar||gecen?.alanlar.emy||gecen?.eksik.includes(TARIM_EKSIK)));
+  if(payVar)$('calc-emy-note').textContent='Tarım payı: '+payMetni(pay.pay)+' (Diğer Ülkeler). TL tutarını EMY satırına yaz; Vergi Masası net kilo, kur ve bileşimden hesaplar. Alınmıyorsa 0 yaz.'+(pay.notlar.length?' '+pay.notlar.map(n=>n.metin).join(' '):'');
   if(emyGv)$('calc-emy-note').textContent='Bu GTİP için Ek Mali Yükümlülük %'+emyGv.emy.replace('.',',')+' (Diğer Ülkeler) ayrıca uygulanır; EMY satırına yazılır.';
   renderGeneralVatChoice($('calc-kdv-guide'),{
     code,date,record:matches.find(r=>r.kind==='KDV'),standard:form.elements.standardImport.checked,
@@ -809,7 +813,8 @@ function otomatikAlanlar(code,date,matches,importing){
     yaz('culture-amount','0',kulturDayanagi(date)+' ek listesi · Bu GTİP kapsamda değil');
     not.push('Kültür kesintisi: bu GTİP ek liste kapsamında değil, 0 yazıldı.');
   }
-  const gv=matches.find(r=>r.kind==='GV');
+  const gv=matches.find(r=>r.kind==='GV'), ozgul=gv?null:ozgulSatir(d,date);
+  if(ozgul)not.push('Gümrük vergisi '+ozgulMetni(ozgul.diger)+' (Diğer Ülkeler). TL tutarını GV satırına yaz; Vergi Masası miktar ve kurdan hesaplar.'+ozgul.notlar.map(n=>' '+n.metin).join(''));
   const emy=gv?.emy??null;
   if(emy&&Number(emy)>0&&bos('emy')){yaz('emy-rate',emy,gv.authority.split(',')[0]+', IV sayılı Liste');not.push('EMY %'+String(emy).replace('.',',')+' kayıttan dolduruldu.');}
   // Dipnotla gelen EMY (ton veya adet başına ya da “%25 veya en az … $”) kendiliğinden doldurulmaz; tutar elle girilir.

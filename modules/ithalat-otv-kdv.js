@@ -58,7 +58,7 @@ const otvBaslangic = (d, ad, { KAYNAKLAR, GEC }) => ad ? KAYNAKLAR[ad].baslangic
   : GEC.includes(d.slice(0, 2)) ? KAYNAKLAR.otv1.baslangic : KAYNAKLAR.otv4.baslangic;
 
 // Liste yıl içinde yenilendiyse (`sonraki`) o tarihteki belge gösterilir.
-const listeKaynagi = (k, date) => k.sonraki && date >= k.sonraki.baslangic ? k.sonraki : k;
+const listeKaynagi = (k, date) => k.sonraki && date >= k.sonraki.baslangic ? listeKaynagi(k.sonraki, date) : k;
 
 // Otomatik doldurulabilen kayıt (yalnız 'oran' ve ÖTV 'yok' durumları). Diğer durumlar için null.
 export function reviewedImportRate(kind, code, date) {
