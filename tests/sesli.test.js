@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { sayi, sesMetni } from '../scripts/akademi-ses-metin.mjs';
 import { agirlik, deger, ilkDeger, okunus, olc, parcala } from '../modules/sesli-metin.js';
-import { Okuyucu, turkceSes } from '../modules/sesli.js';
+import { KayitCalar, Okuyucu, kayitSaniyeleri, metinIzi, turkceSes } from '../modules/sesli.js';
 
 test('Sesli anlatım: madde, tarih, sayı, oran ve GTİP kulağa göre okunur', () => {
   for (const [yazi, ses] of [
@@ -54,4 +56,22 @@ test('Sesli anlatım: sessizce kopan ses sürer, hep koparsa durur ve söyler', 
 test('Sesli anlatım: yalnız Türkçe ses seçilir', () => {
   assert.equal(turkceSes([{ lang: 'en-US', name: 'A' }]), null);
   assert.equal(turkceSes([{ lang: 'en-US', name: 'A' }, { lang: 'tr_TR', name: 'Yelda' }, { lang: 'tr-TR', name: 'Emel Natural' }]).name, 'Emel Natural');
+});
+
+test('Ders kaydı: metin değişirse eski kayıt çalınmaz; hız ve paragraf geçişi kayıtta çalışır', () => {
+  const L = [{ metin: 'Bir.' }, { metin: 'İki.' }, { metin: 'Üç.' }], P = L.map((x, i) => [metinIzi(x.metin), i * 10]);
+  assert.deepEqual(kayitSaniyeleri(L, P), [0, 10, 20]); assert.equal(kayitSaniyeleri([L[0], { metin: 'İki!' }, L[2]], P), null); assert.equal(kayitSaniyeleri(L.slice(1), P), null);
+  const ses = { currentTime: 0, play() { this.caliyor = true; return Promise.resolve(); }, pause() { this.caliyor = false; } }, c = new KayitCalar({ ses });
+  c.ac(L, 1, { adres: 'a.mp3', bas: [0, 10, 20] }); assert.equal(ses.currentTime, 10); c.hizSec(2); assert.equal(ses.playbackRate, 2); assert.equal(ses.currentTime, 10);
+  ses.currentTime = 21; ses.ontimeupdate(); assert.equal(c.p, 2); c.git(0); assert.equal(ses.currentTime, 0); c.duraklat(); assert.equal(ses.caliyor, false); c.oynat(); ses.onended(); assert.equal(c.durum, 'bitti');
+});
+
+test('Ders kaydı: dizindeki her kaydın dosyası vardır, saniyeler artar', () => {
+  const yol = new URL('../data/akademi/ses/', import.meta.url), D = JSON.parse(readFileSync(new URL('dizin.json', yol), 'utf8')); assert.ok(Object.keys(D).length);
+  for (const [k, x] of Object.entries(D)) { assert.ok(existsSync(new URL(k + '.mp3', yol)), k); assert.ok(x.parcalar.every((p, i) => !i || p[1] > x.parcalar[i - 1][1]), k); }
+});
+
+test('Ders kaydı: sayılar yazıyla söylenir', () => {
+  assert.equal(sayi(1999), 'bin dokuz yüz doksan dokuz'); assert.equal(sayi(200000), 'iki yüz bin'); assert.equal(sayi(15481), 'on beş bin dört yüz seksen bir');
+  assert.equal(sesMetni('241 inci maddenin 2. fıkrası, m.12, %18’i, 15’inci gün'), 'iki yüz kırk birinci maddenin ikinci fıkrası, madde on iki, yüzde on sekizi, on beşinci gün');
 });

@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 27.12.2026: Akademi derslerinde doğal ses
+
+- Ses kaydı hazır olan ders, “Dersi dinle” deyince cihazın sesi yerine yapay zekâyla üretilmiş doğal erkek sesle (Supertonic 3) okunuyor. İlk kayıt: 657, Ödevler, sorumluluklar ve yasaklar. Kaydı olmayan dersler cihazın sesiyle okunmaya devam ediyor.
+- Dersin metni değişirse eski kayıt çalınmıyor. Sesin yapay olduğu ve lisansı düğmenin yanında yazıyor.
+- Düzeltme: sesli okuma, anlatım düzeyi düğmelerinin adlarını ders metni gibi okuyordu; artık atlıyor.
+
 ## 26.12.2026: Mevzuat yapılan işe göre başlıklarla açılıyor
 
 - Mevzuat sayfası on başlıkla açılıyor: ithalat, ihracat, transit ve antrepo, eşyanın kodu, kıymeti ve menşei, vergi, ek önlemler, izinler, yolcu ve taşıt, ceza ve itiraz, müşavir ve gümrük idaresi. Dokununca alt başlıklar geliyor, yürürlükteki belgeler üstte duruyor. Arama ve süzgeçler duruyor; süzgeçler artık bilgisayarda da kapalı başlıyor.

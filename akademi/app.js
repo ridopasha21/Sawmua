@@ -119,6 +119,12 @@ function duzey(k, s) {
   if (s === 'analiz') return k.analiz.map(x => kutu('div', 'ak-analiz', el('h4', 'Madde ' + x.m), el('p', x.p), maddeKutusu((k.belge ?? k.ders.belge), x.m)));
   return k.uzman.map(tablo);
 }
+let sesDizini = null;
+/** Dersin ses kaydı ya da null. Dizin gelmezse ders yine açılır. */
+async function sesKaydi(anahtar) {
+  sesDizini ??= getir('akademi/ses/dizin.json', { cache: 'no-cache' }).catch(() => { sesDizini = null; return {}; });
+  const x = (await sesDizini)[anahtar]; return x ? { adres: new URL(`../data/akademi/ses/${anahtar}.mp3?v=${x.iz}`, import.meta.url).href, parcalar: x.parcalar } : null;
+}
 async function dersAc(r, i) {
   const k = D.konu.get(r + '-' + i); if (!k) return dersler();
   await konuAl(k);
@@ -130,7 +136,10 @@ async function dersAc(r, i) {
   const okundu = dugme(d.ders[k.anahtar] ? '✓ Okundu' : 'Bu konuyu okudum', () => { if (d.ders[k.anahtar]) return; d.ders[k.anahtar] = bugun(); d.gun[bugun()] = (d.gun[bugun()] ?? 0) + 1; kaydet(); okundu.textContent = '✓ Okundu'; okundu.classList.add('ak-kutla'); }, 'primary');
   const sira = D.konular.indexOf(k), sonraki = D.konular[sira + 1];
   // Şema, örnek soru, test ve kaynak bölümleri okunmaz; anlatımın yalnız seçili düzeyi okunur.
-  const sesli = kutu('p', 'ak-sesli', dinleDugmesi('Dersi dinle', () => dinle([...ekran.querySelectorAll('.ak-ders-bolum:not(#b6,#b9,#b10,#b11)')].flatMap(paragraflar))));
+  // Hazır kaydı olan ders doğal sesle, ötekiler cihazın sesiyle okunur.
+  const kayit = await sesKaydi(k.anahtar);
+  const sesli = kutu('p', 'ak-sesli', dinleDugmesi('Dersi dinle', () => dinle([...ekran.querySelectorAll('.ak-ders-bolum:not(#b6,#b9,#b10,#b11)')].flatMap(paragraflar), 0, kayit)),
+    kayit ? kutu('small', 'muted', ' Ses yapay zekâyla üretildi; yalnız eğitim içindir. ', bag('Kaynak ve lisans', '../data/akademi/ses/KAYNAK.txt')) : null);
   const h = sayfa(k.ad, (k.belge ? A.BELGELER[k.belge].ad : k.ders.ad) + ' · yaklaşık ' + k.dk + ' dk', sesli, ask.length ? el('p', `Bu konudaki madde ${ask.map(x => x.madde).join(', ')} değişti. Anlatım yeni metne göre kontrol edilene kadar bu maddeyi resmî kaynaktan oku; ilgili sorular ve kartlar sorulmuyor.`, 'warning') : null,
     bol(1, 'Konunun amacı', el('p', k.amac)), kutu('section', 'panel ak-ders-bolum', el('h2', '2–3. Anlatım'), sekme, icerik),
     bol(4, 'Kritik hükümler', ...k.kritik.map(x => kutu('div', 'ak-kritik', kutu('blockquote', '', el('p', '“' + x.alinti + '”'), el('footer', A.dayanakAdi({ belge: k.belge ?? k.ders.belge, madde: x.m, fikra: x.f }))), el('p', x.anlam)))),

@@ -1,5 +1,5 @@
 // Akademi'yi internet yokken de açar. Yalnız bu klasörün sayfasını yönetir; bağlantı varken önce ağdan okur, kopya yedektir.
-const KASA = 'sawmua-akademi-57', D = '../data/akademi/', KAYIT = D + 'inen-dersler';
+const KASA = 'sawmua-akademi-58', D = '../data/akademi/', KAYIT = D + 'inen-dersler';
 const ILK = ['./', './style.css', './app.js', './bilesen.js', '../panel.css', '../panel.js', '../modules/akademi.js', '../modules/sesli.js', '../modules/sesli-metin.js', '../modules/sesli.css', ...['dizin', 'kadrolar', 'cikmis', 'sozlu', 'askida'].map(x => D + x + '.json')];
 self.addEventListener('install', e => e.waitUntil(caches.open(KASA).then(k => k.addAll(ILK)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
@@ -19,7 +19,7 @@ async function dersleriIndir() {
 }
 const kopya = async istek => { const s = { ignoreSearch: true }; return await (await caches.open(KASA)).match(istek, s) ?? await caches.match(istek, s); };
 self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('.mp3')) return; // ses kayıtları büyük; internetten çalınır
   e.respondWith(fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(KASA).then(c => c.put(e.request, k)).catch(() => {}); } return r; })
     .catch(async h => (await kopya(e.request)) ?? (e.request.mode === 'navigate' ? (await kopya('./')) ?? Promise.reject(h) : Promise.reject(h))));
 });

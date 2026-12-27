@@ -55,6 +55,38 @@ export class Okuyucu {
   }
 }
 
+/** Hazır kayıt çalar; `Okuyucu` ile aynı düğmelere cevap verir. `bas`: her paragrafın kayıttaki başlangıç saniyesi. */
+export class KayitCalar {
+  constructor({ ses, degisti = () => {} }) {
+    Object.assign(this, { ses, degisti, hiz: 1, durum: 'kapali', L: [], bas: [], p: 0, hata: '' });
+    ses.ontimeupdate = () => { if (this.durum !== 'okuyor' || ses.seeking) return; const p = this.sira(ses.currentTime); if (p !== this.p) { this.p = p; this.degisti(); } };
+    ses.onended = () => { if (this.durum === 'okuyor') { this.durum = 'bitti'; this.degisti(); } };
+    // Kilit ekranından ya da başka bir uygulama yüzünden durursa düğme de durmuş görünür.
+    ses.onpause = () => { if (this.durum === 'okuyor' && !ses.ended) { this.durum = 'durdu'; this.degisti(); } };
+    ses.onplay = () => { if (this.durum === 'durdu') { this.durum = 'okuyor'; this.degisti(); } };
+    ses.onerror = () => { if (this.durum !== 'kapali') this.duraklat('Ses kaydı açılamadı. Bağlantını kontrol edip yeniden dene.'); };
+  }
+  sira(t) { let p = 0; while (p + 1 < this.bas.length && this.bas[p + 1] <= t + 0.05) p++; return p; }
+  ac(L, p, { adres, bas }) { this.L = L; this.bas = bas; this.ses.src = adres; this.git(p, true); }
+  git(p, oynat = this.durum === 'okuyor') { this.p = p; this.ses.currentTime = this.bas[p] ?? 0; if (oynat) this.oynat(); else { this.durum = 'durdu'; this.degisti(); } }
+  oynat() {
+    if (this.durum === 'bitti') { this.p = 0; this.ses.currentTime = 0; }
+    this.durum = 'okuyor'; this.hata = ''; this.ses.defaultPlaybackRate = this.ses.playbackRate = this.hiz; this.degisti();
+    this.ses.play()?.catch(e => { if (this.durum === 'okuyor' && e.name !== 'AbortError') this.duraklat('Ses kaydı başlamadı. Oynat düğmesine yeniden dokun.'); });
+  }
+  duraklat(hata = '') { this.durum = 'durdu'; this.hata = hata; this.ses.pause(); this.degisti(); }
+  hizSec(h) { this.hiz = h; this.ses.defaultPlaybackRate = this.ses.playbackRate = h; this.degisti(); }
+  kapat() { this.durum = 'kapali'; this.hata = ''; this.L = []; this.ses.pause(); this.degisti(); }
+  yokla() {}
+}
+/** Paragrafın kayıttaki izi. Metin değişirse iz tutmaz ve eski kayıt çalınmaz. */
+export const metinIzi = s => { let h = 0x811c9dc5; for (const c of s.replace(/\s+/g, ' ').trim()) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0; return h.toString(36); };
+/** Kayıt bu paragrafların hepsini aynı sırayla içeriyorsa başlangıç saniyelerini verir, yoksa null. */
+export function kayitSaniyeleri(L, parcalar) {
+  const izler = parcalar.map(x => x[0]); if (izler.length !== L.length || L.some((x, i) => metinIzi(x.metin) !== izler[i])) return null;
+  return parcalar.map(x => x[1]);
+}
+
 /** Türkçe seslerden en doğalı. Liste doluysa ve Türkçe yoksa null: metin yabancı sesle okunmaz. */
 export function turkceSes(sesler) {
   const L = sesler.filter(v => /^tr\b/i.test(v.lang.replace('_', '-'))), iyi = v => (/natural|premium|enhanced|geliştirilmiş|neural/i.test(v.name) ? 2 : 0) + (v.default ? 1 : 0);
@@ -62,6 +94,7 @@ export function turkceSes(sesler) {
 }
 
 const BLOK = 'h1,h2,h3,h4,p,li,dt,dd,tr,footer,caption', ATLA = 'button,select,input,textarea,nav,script,style,figure,small,[hidden],details:not([open]),[data-sessiz]';
+const ATLA_IC = 'button,select,input,textarea'; // satırın içindeki düğme adı metin sayılmaz
 /** Ekrandaki bir bölümün okunacak paragrafları; kapalı kutular, düğmeler ve şemalar atlanır. */
 export function paragraflar(kok) {
   const L = [];
@@ -70,7 +103,7 @@ export function paragraflar(kok) {
       if (x.matches(ATLA)) continue;
       if (x.matches('tr') && x.closest('tbody')) L.push({ el: x, metin: [...x.cells].map((h, i) => (i && h.dataset.ad ? h.dataset.ad + ': ' : '') + h.textContent).join('. ') });
       else if (x.matches('thead')) continue;
-      else if (!x.querySelector(BLOK)) { const metin = x.textContent.trim().replace(/^[\d–]+\.\s+/, x.matches('h1,h2,h3,h4') ? '' : '$&'); if (metin) L.push({ el: x, metin }); }
+      else if (!x.querySelector(BLOK)) { const k = x.cloneNode(true); k.querySelectorAll(ATLA_IC).forEach(y => y.remove()); const metin = k.textContent.trim().replace(/^[\d–]+\.\s+/, x.matches('h1,h2,h3,h4') ? '' : '$&'); if (metin) L.push({ el: x, metin }); }
       else gez(x);
     }
   };
@@ -86,17 +119,18 @@ const yap = (tag, sinif, ...c) => { const n = document.createElement(tag); n.cla
 const dugme = (ad, simge, is) => { const b = yap('button', 'sesli-tus', ikon(simge)); b.type = 'button'; b.setAttribute('aria-label', ad); b.title = ad; b.onclick = is; return b; };
 const SES_YOK = 'Bu cihazda Türkçe ses yüklü değil. Telefonun ya da bilgisayarın ayarlarından Türkçe konuşma sesini indirip sayfayı yenile.';
 
-let O = null, cubuk, oynatTus, ad, uyari, hizSec, isaretli = null, uyanik = null;
+let O = null, cihaz, calar, cubuk, oynatTus, ad, uyari, hizSec, isaretli = null, uyanik = null;
 const synth = () => globalThis.speechSynthesis;
 synth()?.getVoices(); // Liste geç gelir; dokunuştan önce istenir.
 function kur() {
   const ua = navigator.userAgent, apple = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg\//.test(ua);
-  O = new Okuyucu({ synth: synth(), Soz: globalThis.SpeechSynthesisUtterance, ses: () => turkceSes(synth().getVoices()), apple, kayit: al(OLCU, {}), degisti: ciz, kayitDegisti: k => koy(OLCU, k) });
-  const h = al(HIZ, 1); O.hiz = HIZLAR.includes(h) ? h : 1;
-  oynatTus = dugme('Duraklat', 'dur', () => O.durum === 'okuyor' ? O.duraklat() : baslat(() => O.oynat()));
+  cihaz = O = new Okuyucu({ synth: synth(), Soz: globalThis.SpeechSynthesisUtterance, ses: () => turkceSes(synth().getVoices()), apple, kayit: al(OLCU, {}), degisti: ciz, kayitDegisti: k => koy(OLCU, k) });
+  calar = new KayitCalar({ ses: Object.assign(new Audio(), { preload: 'none', preservesPitch: true }), degisti: ciz });
+  const h = al(HIZ, 1); calar.hiz = HIZLAR.includes(h) ? h : 1; O.hiz = HIZLAR.includes(h) ? h : 1;
+  oynatTus = dugme('Duraklat', 'dur', () => O.durum === 'okuyor' ? O.duraklat() : O === calar ? O.oynat() : baslat(() => O.oynat()));
   ad = yap('span', 'sesli-ad'); uyari = yap('p', 'sesli-uyari'); uyari.setAttribute('role', 'status');
   hizSec = yap('select', 'sesli-hiz', ...HIZLAR.map(x => new Option(String(x).replace('.', ',') + 'x', x))); hizSec.setAttribute('aria-label', 'Okuma hızı'); hizSec.value = O.hiz;
-  hizSec.onchange = () => { koy(HIZ, +hizSec.value); O.hizSec(+hizSec.value); };
+  hizSec.onchange = () => { koy(HIZ, +hizSec.value); cihaz.hiz = calar.hiz = +hizSec.value; O.hizSec(+hizSec.value); };
   cubuk = yap('section', 'sesli-cubuk no-print', uyari, yap('div', 'sesli-sira', dugme('Önceki paragraf', 'geri', () => O.git(Math.max(0, O.p - 1))), oynatTus, dugme('Sonraki paragraf', 'ileri', () => O.git(Math.min(O.L.length - 1, O.p + 1))), ad, hizSec, dugme('Sesli anlatımı kapat', 'kapat', () => O.kapat())));
   cubuk.setAttribute('aria-label', 'Sesli anlatım'); cubuk.hidden = true; document.body.append(cubuk);
   const alt = document.querySelector('.mobile-nav'), boy = () => cubuk.style.setProperty('--alt', (alt?.offsetHeight ?? 0) + 'px');
@@ -131,9 +165,12 @@ function baslat(is) {
   if (!engel) return is();
   O.durum = 'durdu'; O.hata = engel; ciz();
 }
-/** Paragrafları `sira`dan başlayarak okur; çubuğu açar. */
-export function dinle(L, sira = 0) {
+/** Paragrafları `sira`dan başlayarak okur; çubuğu açar. `kayit` ({ adres, parcalar }) metne uyuyorsa hazır ses çalar, yoksa cihazın sesi okur. */
+export function dinle(L, sira = 0, kayit = null) {
   if (!O) kur(); if (!L.length) return;
+  const bas = kayit && kayitSaniyeleri(L, kayit.parcalar), yeni = bas ? calar : cihaz;
+  if (O !== yeni) { O.kapat(); O = yeni; }
+  if (bas) return O.ac(L, sira, { adres: kayit.adres, bas });
   baslat(() => O.ac(L, sira)); if (O.durum !== 'okuyor' && !O.L.length) { O.L = L; O.p = sira; ciz(); }
 }
 export function dinleDugmesi(metin, is, etiket = '') {
