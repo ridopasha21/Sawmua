@@ -57,6 +57,12 @@
 - KEMT'te tutar EMY satırına elle yazılıyor; sütunlar değişmedi. Araştırma kartı ve Sörf payı metin olarak gösteriyor.
 - Kapsam 01.02.2026 – 31.12.2026. Daha eski tarihte ve Bosna-Hersek'in tarım payında (tabloda yazmıyor) giriş elle.
 
+## 26.12.2026: Maddenin eski hâli (örnek)
+
+- Gümrük Kanunu'nun 181, 216, 234 ve 244 üncü maddelerinin eski hâli, kanun metninin en altındaki “Maddelerin eski hâli” bölümünde; maddenin başlığındaki “* Değişik” izi oraya götürür. İşlem tarihi yazılınca maddenin o gün yürürlükte olan metni, dönemi, neyin değiştiği ve Resmî Gazete bağlantısı görünür. Adres paylaşılınca tarih de gider.
+- Metinler 4.11.1999 tarihli ilk metinden başlanıp değiştiren kanun, KHK ve Anayasa Mahkemesi kararları sırayla işlenerek kuruldu. Son hâlleri kitaplıktaki güncel metinle aynı çıktı.
+- Öteki maddelerde geçmiş yok; sayfa bunu söyler. Madde sonradan değişir ve buraya işlenmezse “Doğrulanmadı” uyarısı çıkar.
+
 ## 26.12.2026: ABD menşeli PVC’de damping düzeltildi
 
 - 3904.10.00.00.19’da ABD menşeli eşyaya uygulanan %7,93 dampinge karşı önlem (Tebliğ 2021/29), sitede yanlışlıkla bütün AB ülkelerinde görünüyor, ABD seçilince “önlem yok” yazıyordu. Bakanlık listesindeki “ABD”, içe aktarmada “AB” sayılmıştı. Listede ayrıca yazan Almanya’nın önlemi yerinde duruyor.
