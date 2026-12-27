@@ -11,6 +11,7 @@
 //   'elle' = o gün için otomatik oran verilmez, oran elle girilir
 // Dipnot “6@10790” biçimindeyse metni aşağıdaki `dipnotlar` içindedir, değilse konsolide tablonun dipnotudur.
 import { EMY_7480 } from './emy-7480.js';
+import { EMY_9079 } from './emy-9079.js';
 
 export const ONCEKI_2026 = Object.freeze({
   ilkGun: '2026-01-01', kontrol: '2026-12-26',
@@ -59,7 +60,7 @@ export const ONCEKI_2026 = Object.freeze({
   },
   // Geçici m.2: menşe tevsiki aranmayan süre
   gecici: { bitis: '2026-03-31', metin: '31.03.2026’ya kadar (bu tarih dahil) A.TR eşliğinde gelen ve Pan-Avrupa-Akdeniz Bölgesel Konvansiyonuna taraf ülke menşeli beyan edilen eşyada, aksine bilgi ya da belge yoksa menşe tevsiki aranmadan İGV ve ek mali yükümlülük alınmaz (10790 ve 10791 sayılı kararlar, geçici m.2).' },
-  uyarilar: EMY_7480('2026-01-01', '2026-01-31'),
+  uyarilar: [...EMY_7480('2026-01-01', '2026-01-31'), ...EMY_9079('2026-01-01', '2026-12-31')],
   GV: {
     // 10790 ve 10791 geçici m.1: 1 Ocak’ta artan vergide 31.12.2025’in oranı 31.01.2026 dahil uygulanır. Eski kodu resmî
     // korelasyonla doğrulanamayan ve vergisi artmış görünen yeni kodlar elle girilir
