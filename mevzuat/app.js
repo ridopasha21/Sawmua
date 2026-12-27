@@ -1,6 +1,7 @@
 import { BELGELER, DEGISIKLIKLER } from '../data/mevzuat.js';
 import { REHBERLER } from '../data/rehberler.js';
 import { ara, eskimis } from '../modules/mevzuat-search.js';
+import { dinle, dinleDugmesi } from '../modules/sesli.js';
 import { TUR_SIRASI, bolumler, enIyiMadde, kutuphane, resmiAdres, sade, turAdi, vurgula } from '../modules/mevzuat-kutuphane.js';
 import { GECMISI_OLAN, guncelMi, oncekiGun, tarihSonucu } from '../modules/mevzuat-gecmis.js';
 
@@ -360,6 +361,19 @@ function metinCiz(host, b, m, madde, G, gun) {
     Object.keys(G.maddeler).forEach((n, i) => p.append(i ? ', ' : '', Object.assign(el('a', maddeYaz(n)), { href: adres(b, n) })));
     p.append('. Öteki maddelerde yalnız bugünkü metin var.'); host.append(p);
   }
+  /** Süzgeçte görünen metin, `ilk` maddeden başlayarak okunur. */
+  const oku = ilk => {
+    const L = []; let sira = 0;
+    for (const e of kutular) {
+      if (e.k.hidden) continue; if (e === ilk) sira = L.length;
+      const ad = e.x.n ? maddeYaz(e.x.n) : '';
+      for (const s of e.ust ?? []) L.push({ metin: s, ad, el: () => e.k });
+      if (e.x.n) L.push({ metin: (/^\d/.test(e.x.n) ? 'Madde ' + e.x.n : e.x.n.replace(' ', ' Madde ')) + (e.x.b ? '. ' + e.x.b : ''), ad, el: () => { doldur(e); return e.k.querySelector('h3'); } });
+      (e.x.t ?? '').split('\n').filter(Boolean).forEach((s, i) => L.push({ metin: s, ad, el: () => { doldur(e); return e.g.children[i]; } }));
+    }
+    dinle(L, sira);
+  };
+  host.append(dinleDugmesi('Metni dinle', () => oku()));
   const kutular = [], B = bolumler(m), once = new Map(B.baslik.map(b => [b.sira, b.satirlar])), devreden = new Set(B.baslik.filter(b => b.devir).map(b => b.sira));
   if (numarali.length > 20) host.append(icindekiler(b, m, B.baslik));
   for (const [no, asil] of m.entries()) {
@@ -367,11 +381,11 @@ function metinCiz(host, b, m, madde, G, gun) {
     if (once.has(no)) { const h = el('div', '', 'mvz-bolum'); for (const s of once.get(no)) h.append(el('p', s)); host.append(h); }
     const k = el('section', '', 'mvz-madde');
     if (x.n) {
-      k.id = 'm-' + x.n; const h = el('h3'); h.append(Object.assign(el('a', /^\d/.test(x.n) ? 'Madde ' + x.n : x.n.replace(' ', ' Madde ')), { href: adres(b, x.n) })); if (x.b) h.append(' ' + x.b); k.append(h);
+      k.id = 'm-' + x.n; const h = el('h3'); h.append(Object.assign(el('a', /^\d/.test(x.n) ? 'Madde ' + x.n : x.n.replace(' ', ' Madde ')), { href: adres(b, x.n) })); if (x.b) h.append(' ' + x.b); k.append(dinleDugmesi('Dinle', () => oku(kutular.find(e => e.k === k)), maddeYaz(x.n) + ' metninden başlayarak dinle'), h);
     }
     const g = el('div', '', 'mvz-yazi');
     const yaz = kokler => { g.replaceChildren(); for (const p of (x.t ?? '').split('\n')) if (p) g.append(vurgulu('p', p, kokler)); };
-    kutular.push({ k, x, yaz, dolu: false });
+    kutular.push({ k, x, g, yaz, ust: once.get(no), dolu: false });
     if (x.n) {
       const gr = K.gruplar(b.i, x.n);
       if (gr.length) {

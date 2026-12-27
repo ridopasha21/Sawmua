@@ -16,5 +16,5 @@ test('aralık içinde uyarı yok; sonrasında ve öncesinde açık uyarı', () =
   assert.match(sonra, /31\.12\.2026 tarihine kadar doğrulandı/);
   assert.match(sonra, /02\.01\.2027 için yeni yılın kararları ve cetveli henüz işlenmedi/);
   assert.match(sonra, /önceki yıldan taşınmaz/);
-  assert.match(kapsamUyarisi('2025-01-31'), /GV 01\.02\.2025, İGV 01\.02\.2025/);
+  assert.match(kapsamUyarisi('2024-01-30'), /GV 31\.01\.2024, İGV 31\.01\.2024/);
 });

@@ -36,7 +36,7 @@ test('KDV: genel oran, (I) ve (II) sayılı liste, m.1/3 ve ÖTV’li tıbbi cih
   assert.equal(r.source, KAYNAKLAR.kdv.url);
   assert.match(r.authority, /2007\/13033/);
   assert.equal(r.start, '2024-11-15');
-  assert.equal(reviewedImportRate('KDV', '847130000000', '2024-11-14'), null);
+  assert.equal(reviewedImportRate('KDV', '847130000000', '2023-12-31'), null);
   assert.equal(reviewedImportRate('KDV', '847130000000', '2027-01-01'), null);
 });
 

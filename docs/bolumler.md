@@ -23,6 +23,7 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 | Mevzuat | `mevzuat/` | `modules/mevzuat-kutuphane.js` | `data/mevzuat/` | 23.12.2026, proje sahibinin isteği; belgeler arası dayanak, değişiklik, kaldırma ve atıf bağları |
 | Maddenin eski hâli | `mevzuat/` (belge ekranı, `eskiHali`) | `modules/mevzuat-gecmis.js` | `data/mevzuat-gecmis/` | 26.12.2026, örnek: 4458 m.181, 216, 234, 244. Elle hazırlanır, günlük güncelleme dokunmaz. Her kayıt `bas` (yürürlük günü), `kaynak` (Resmî Gazete), `ozet`, `t` (tam metin; madde yürürlükte değilse `null`). Yeni madde: ilk metinden başla, değişiklikleri sırayla işle; son kayıt `data/mevzuat/metin/` ile aynı olmalı (`guncelMi`). Yürürlük günü kanunun sonundaki listeden ve değiştiren kanunun yürürlük maddesinden alınır |
 | Akademi | `akademi/` | `modules/akademi.js` | `data/akademi/` | 24.12.2026, proje sahibinin isteği: görevde yükselme, gümrük müşavirliği ve müşavir yardımcılığı sınavları. Denetim `node scripts/akademi-denetle.mjs`; soru eklemeden önce `docs/ortak-calisma.md`’deki Akademi kaydı okunur |
+| Sesli anlatım | `akademi/` (ders, özet) ve `mevzuat/` (belge, madde) | `modules/sesli.js` (oynatıcı ve çubuk), `modules/sesli-metin.js` (okunuş, parçalama, hız ölçümü) | yok | 27.12.2026, proje sahibinin isteği. Tarayıcının kendi sesi (Web Speech API). Yeni kısaltmanın okunuşu `KISALTMA` listesine yazılır. Safari 2 değerini en yüksek hıza çevirir; bu yüzden orada hız, cümle süresi ölçülerek ayarlanır. iPhone’da ekran kilitlenince ses kesilebilir |
 | Oyunlar | `oyunlar/` | aşağıda | aşağıda | |
 
 ## Oyunlar
@@ -34,3 +35,5 @@ Bir bölümde işe başlamadan önce yalnız o satır okunur. Yeni bölüm eklen
 - “Madde Madde”, “Rejim Dedektifi” ve “Genelge Ne Diyor?” soruları: `data/mevzuat-soru/`. Kanun ya da Yönetmelik metni yenilenince `node scripts/mevzuat-soru-denetle.mjs --askiya`.
 
 Menüde olmayan sayfalar silinmedi.
+
+Sesli rehber: Akademi ve Mevzuat'a ek olarak Muayene, Gümrük Kıymeti, Menşe, Hızlı Kargo, Yolcu ve Taşıt'ın seçili rehber sekmelerinde “Rehber metnini dinle” bulunur. Bunlar cihazın Türkçe konuşma sesini kullanır. Formlar ve kullanıcıya özel sonuçlar okunmaz. Hukuki Güvence'deki sesler önceden üretilmiş kayıt olarak çalınır. Kaynak metin ve atıf kaydın yanında yer alır.
