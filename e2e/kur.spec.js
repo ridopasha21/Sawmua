@@ -38,6 +38,26 @@ test('Avroyla alınan gümrük vergisinde ve tarım payında kur kendiliğinden 
   await page.fill('[name=gtip]', '8516.32.00.00.11'); await expect(tp).toHaveValue('');
   await page.getByRole('button', { name: '1. kalemi düzenle' }).click(); await expect(gv).toHaveValue('45,2000'); await expect(tutar).toHaveValue('361,60');
 });
+test('Doğrulanmamış avro kuru satırda, toplamda, listede ve KEMT’te ön hesap diye görünür', async ({ page }) => {
+  await page.goto('/hesap/');
+  const durum = page.locator('#durum'), satir = page.locator('#vergiler .vergi').first(), ON = 'Ön hesap: avro kuru doğrulanmadı';
+  await page.fill('[name=ad]', 'Kol saati'); await page.fill('[name=gtip]', '9101.11.00.00.00'); await page.fill('[name=kiymet]', '100000'); await page.fill('[name=miktar]', '10');
+  // TL yolu: TCMB önerisi.
+  await expect(durum).toHaveText(ON); await expect(durum).toHaveClass(/d-eksik/); await expect(satir).toContainText('1 € = 45,2000 TL, TCMB önerisi'); await expect(page.locator('#cubuk-ad')).toContainText('Ön hesap');
+  // Elle yazılan kur kullanıcınındır; öneri düğmesiyle uyarı döner.
+  await page.fill('[name=gvKur]', '50'); await expect(durum).toHaveText('Bütün vergiler belirli'); await expect(satir).not.toContainText('Ön hesap');
+  await page.locator('#gv-kur-not button').click(); await expect(durum).toHaveText(ON);
+  // Avro yolu: kıymetin kuru vergiye uyarısız girmez.
+  await page.selectOption('[name=doviz]', 'EUR'); await page.fill('[name=kiymet]', '2000');
+  await expect(satir).toContainText('kıymetin kuru'); await expect(durum).toHaveText(ON);
+  await page.locator('#ekle').click(); await expect(page.locator('#kalem-tablo tbody')).toContainText(ON); await expect(page.locator('#genel-not')).toContainText('genel toplam kesin değildir');
+  await page.reload(); await expect(page.locator('#kalem-tablo tbody')).toContainText(ON);
+  await page.locator('#kemt-aktar').click(); await page.waitForURL('**/kemt/');
+  await page.locator('#print').click(); await expect(page.locator('#ikinci-goz')).toContainText('doğrulanmamış avro kuru');
+  await page.locator('#ikinci-goz').getByRole('button', { name: '1. kalemi aç' }).click();
+  const not = page.locator('#calc-avro-kuru'); await expect(not).toContainText('GV: 1 € = 45,2000 TL');
+  await page.locator('#row-dialog [name=gv-amount]').fill('400'); await expect(not).toBeHidden();
+});
 test('Avro kuru alınamazsa vergi sıfır sayılmaz', async ({ page }) => {
   await page.addInitScript(() => { window.kurYok = true; });
   await page.goto('/hesap/'); await page.fill('[name=gtip]', '9101.11.00.00.00'); await page.fill('[name=kiymet]', '100000');

@@ -1,5 +1,5 @@
 // Vergi Masası: tek ekranda girdi, canlı vergi dökümü ve kalem listesi. Hesap kuralları modules/hesap-motoru.js ve kemt/calculate.js içindedir.
-import { ANA_VERGILER, VERGI_ADI, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, menseKurali, ozelDurum, rejimUygula } from '../modules/hesap-motoru.js';
+import { ANA_VERGILER, AVRO_ON_HESAP, VERGI_ADI, avroKurMetni, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, menseKurali, ozelDurum, rejimUygula } from '../modules/hesap-motoru.js';
 import { asTl, cents, LIMIT } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { AYAR_MILYEM } from '../kemt/birim.js';
 import { readDraft, saveDraft } from '../kemt/draft.js';
@@ -146,7 +146,7 @@ const kur = kurAlani({ alan: f.kur, not: $('kur-not'), birim: () => girdi.doviz,
 // Gün: GK m.181 ve m.193. Satış kurunu bu vergiler için açıkça yazan metin bulunamadı (docs/ortak-calisma.md, 27.12.2026).
 const avroKurlari = Object.fromEntries([['gvKur', 'gv-kur-not'], ['tpKur', 'tp-kur-not']].map(([ad, not]) => {
   const x = { gun: '' };
-  x.alan = kurAlani({ alan: f[ad], not: $(not), birim: () => x.gun && 'EUR', tarih: () => x.gun, degisti: () => { girdi[ad] = f[ad].value; ciz(); }, ek: 'Doğrulanmadı: bu verginin hangi kurla çevrileceğini açıkça yazan metin bulunamadı; kıymetin kur kuralı uygulandı.' });
+  x.alan = kurAlani({ alan: f[ad], not: $(not), birim: () => x.gun && 'EUR', tarih: () => x.gun, degisti: () => { girdi[ad] = f[ad].value; girdi[ad + 'Oneri'] = Boolean(f[ad].value); ciz(); }, ek: 'Doğrulanmadı: bu verginin hangi kurla çevrileceğini açıkça yazan metin bulunamadı; kıymetin kur kuralı uygulandı.' });
   return [ad, x];
 }));
 function avroKuru(ad, acik) {
@@ -171,6 +171,7 @@ form.addEventListener('input', e => {
   if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false, gecenYil: false, tpKg: '', gvOlcu: '', gvDerece: '', ...Object.fromEntries(TARIM_BILESIM.map(k => [k, ''])) }); // Başka kodun oranı yeni koda taşınmaz.
   if (n === 'tarih' && e.target.value !== girdi.tarih) { girdi.secim = {}; girdi.gecenYil = false; girdi.tarihElle = Boolean(e.target.value); }
   if (n === 'mense' && e.target.value !== girdi.mense) delete girdi.secim.gv; // Rejim seçimi ülkeye bağlıdır.
+  if (n === 'gvKur' || n === 'tpKur') girdi[n + 'Oneri'] = false;
   if (METIN.includes(n) || n === 'tpSart') girdi[n] = e.target.value;
   else if (n === 'esas' || n === 'giris') girdi[n] = f[n].value;
   else if (n === 'masrafYok') girdi.masrafYok = e.target.checked;
@@ -245,10 +246,11 @@ function vergiCiz() {
     if (x.dayanak) { const a = el(x.url ? 'a' : 'span', x.dayanak); if (x.url) { a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } v.metin.append(a); }
     if (x.kaynak === 'elle') v.metin.append(el('span', 'Kullanıcı girişi; dayanağı site doğrulamaz.'));
     v.geri.hidden = !girdi.elle[x.key] && !girdi.secim[x.key];
-    const anahtar = JSON.stringify([eksikMi && x.neden, x.secenekler, girdi.secim[x.key], x.key === 'gv' && girdi.secim.rejim]);
+    const anahtar = JSON.stringify([x.kurOneri, eksikMi && x.neden, x.secenekler, girdi.secim[x.key], x.key === 'gv' && girdi.secim.rejim]);
     if (v.uyari.dataset.anahtar !== anahtar) {
       v.uyari.dataset.anahtar = anahtar; v.uyari.replaceChildren();
       if (eksikMi) v.uyari.append(el('p', x.neden));
+      if (x.kurOneri) v.uyari.append(el('p', avroKurMetni(x.kurOneri)));
       if (eksikMi || x.kaynak === 'secim') for (const c of x.secenekler) {
         const b = dugme(c.metin ?? c.label + ' · %' + String(c.percent).replace('.', ','), '', () => { girdi.secim[x.key] = c.percent; if (x.key === 'gv') girdi.secim.rejim = c.id ?? ''; delete girdi.elle[x.key]; ciz(); });
         b.setAttribute('aria-pressed', String(girdi.secim[x.key] === c.percent && (!c.id || !girdi.secim.rejim || girdi.secim.rejim === c.id))); v.uyari.append(b);
@@ -336,10 +338,10 @@ function ciz() {
   $('deger').textContent = s.tamam ? tl(s.deger) : '—';
   $('vergi-toplam').textContent = s.bilinen !== null ? (s.tamam ? 'Vergiler: ' : 'Bulunan vergiler: ') + tl(s.bilinen) : '';
   const d = $('durum'), hata = s.hatalar.find(h => !['kiymet', 'kur'].includes(h.alan));
-  d.className = 'durum ' + (s.tamam ? (onlem.var || s.gecenAlanlar ? 'd-eksik' : 'd-tamam') : s.kiymet.tl || hata ? 'd-eksik' : 'd-bekle');
-  const durumMetni = hata ? hata.metin : s.tamam ? (onlem.var ? 'Vergiler belirli; ek önlem hesaba girmedi' : s.gecenAlanlar ? GECEN_YIL + ' oranlarıyla hesaplandı' : 'Bütün vergiler belirli') : !s.kiymet.tl ? 'GTİP ve kıymet girince hesaplanır' : 'Eksik: ' + s.eksik.map(e => e.ad).join(', ');
+  d.className = 'durum ' + (s.tamam ? (onlem.var || s.gecenAlanlar || s.kurOnHesap ? 'd-eksik' : 'd-tamam') : s.kiymet.tl || hata ? 'd-eksik' : 'd-bekle');
+  const durumMetni = hata ? hata.metin : s.tamam ? (onlem.var ? (s.kurOnHesap ? AVRO_ON_HESAP + '; ek önlem hesaba girmedi' : 'Vergiler belirli; ek önlem hesaba girmedi') : s.kurOnHesap ? AVRO_ON_HESAP + (s.gecenAlanlar ? '; ' + GECEN_YIL + ' oranları kullanıldı' : '') : s.gecenAlanlar ? GECEN_YIL + ' oranlarıyla hesaplandı' : 'Bütün vergiler belirli') : !s.kiymet.tl ? 'GTİP ve kıymet girince hesaplanır' : 'Eksik: ' + s.eksik.map(e => e.ad).join(', ');
   if (d.textContent !== durumMetni) d.textContent = durumMetni;
-  $('cubuk-ad').textContent = s.tamam ? 'Gümrüklenmiş değer' : s.bilinen !== null ? 'Eksik var · bulunan vergi' : 'Gümrüklenmiş değer';
+  $('cubuk-ad').textContent = s.tamam ? (s.kurOnHesap ? 'Ön hesap · avro kuru doğrulanmadı' : 'Gümrüklenmiş değer') : s.bilinen !== null ? 'Eksik var · bulunan vergi' : 'Gümrüklenmiş değer';
   $('cubuk-deger').textContent = s.tamam ? tl(s.deger) : s.bilinen !== null ? tl(s.bilinen) : '—';
 
   const ik = $('iki-kat-sonuc'); ik.hidden = !ek2;
@@ -408,6 +410,7 @@ function kalemCiz(yeni = -1) {
     const esya = el('td', '', 'esya'); esya.append(el('strong', g.ad || 'Adsız eşya'), el('small', [g.gtip || 'GTİP yok', g.miktar + ' ' + g.birim, g.mense].filter(Boolean).join(' · ')));
     if (!s.tamam) esya.append(el('small', 'Eksik: ' + s.eksik.map(x => x.ad).join(', '), 'eksik-not'));
     if (s.gecenAlanlar) esya.append(el('small', gecenYilUyarisi(g.tarih), 'eksik-not'));
+    if (s.kurOnHesap) esya.append(el('small', AVRO_ON_HESAP, 'eksik-not'));
     if (onlemler(g).var) esya.append(el('small', 'Damping veya korunma önlemi var; hesaba girmedi', 'eksik-not'));
     const digerKeys = ['emy', 'trt', 'culture', 'otherTax'], dg = digerKeys.map(k => s.satirlar.find(x => x.key === k)).filter(Boolean), dgT = dg.reduce((a, x) => a + (x.tutar ?? 0n), 0n);
     const deger = hucre(s.tamam ? asTl(s.deger) : '—', 'Gümrüklenmiş değer', 'sayi gd'); if (g.ikiKat && s.ikiKat) deger.append(el('small', '235/3: ' + asTl(s.ikiKat.toplam)));
@@ -425,14 +428,15 @@ function kalemCiz(yeni = -1) {
     tr.append(bas, hucre(y(t.cif), 'CIF kıymet'), hucre(y(v.gv), 'GV'), hucre(y(v.igv), 'İGV'), hucre(y(v.otvTotal), 'ÖTV'), hucre(y(v.kdv), 'KDV'), hucre(y(v.emy + v.trt + v.culture + v.otherTax), 'Diğer'), hucre(y(t.vergi), t.kesin ? 'Toplam vergi' : 'Bulunan vergi'), gd, el('td', '', 'no-print bos-hucre'));
     ayak.append(tr);
   }
-  $('genel-not').textContent = !kalemler.length || t.kesin ? '' : t.eksik + ' kalemde bilgi eksik. Genel gümrüklenmiş değer, eksikler tamamlanınca yazılır; “?” sıfır değildir.' + (sonuclar.some(s => s.onHesap) ? ' * KDV külçe düşümü yapılmadan ön hesaplandı.' : '');
+  const kurlu = sonuclar.filter(s => s.kurOnHesap).length;
+  $('genel-not').textContent = (!kalemler.length || t.kesin ? '' : t.eksik + ' kalemde bilgi eksik. Genel gümrüklenmiş değer, eksikler tamamlanınca yazılır; “?” sıfır değildir.' + (sonuclar.some(s => s.onHesap) ? ' * KDV külçe düşümü yapılmadan ön hesaplandı.' : '')) + (kurlu ? ' ' + kurlu + ' kalemde ön hesap var: avro kuru doğrulanmadı, genel toplam kesin değildir.' : '');
   baskiCiz(sonuclar); sakla();
 }
 function baskiCiz(sonuclar) {
   $('baski-tarih').textContent = 'Hesap tarihi: ' + bugun().split('-').reverse().join('.') + ' · Tutarlar TL';
   $('baski-ayrinti').replaceChildren(el('h2', 'Matrah, oran ve dayanak dökümü'), ...sonuclar.map((s, i) => {
     const a = el('article'), g = kalemler[i]; a.append(el('h3', (i + 1) + '. ' + (g.ad || 'Eşya') + (g.gtip ? ' · ' + g.gtip : '') + ' · vergiye esas tarih ' + g.tarih.split('-').reverse().join('.')));
-    const ul = el('ul'); for (const x of s.satirlar) ul.append(el('li', x.ad + ': ' + (x.tutar === null ? 'belirlenmedi' : asTl(x.tutar) + ' TL') + [x.oranMetni, x.matrah && 'matrah ' + matrahYaz(x.matrah), x.tutar === null ? x.neden : x.dayanak || KAYNAK[x.kaynak], x.not].filter(Boolean).map(v => ' · ' + v).join('')));
+    const ul = el('ul'); for (const x of s.satirlar) ul.append(el('li', x.ad + ': ' + (x.tutar === null ? 'belirlenmedi' : asTl(x.tutar) + ' TL') + [x.oranMetni, x.matrah && 'matrah ' + matrahYaz(x.matrah), x.tutar === null ? x.neden : x.dayanak || KAYNAK[x.kaynak], x.not, x.kurOneri && avroKurMetni(x.kurOneri)].filter(Boolean).map(v => ' · ' + v).join('')));
     for (const x of onlemler(g).satirlar) ul.append(el('li', x.ad + (x.durum === 'var' ? ' var; bu hesaba girmedi.' : ' olabilir; kontrol edilmeli.')));
     a.append(ul); return a;
   }));
@@ -466,7 +470,7 @@ $('kule').addEventListener('click', () => {
   kuleCiz(cizim, kl, { genislik: 132, yukseklik: 260 });
   for (const k of [...kl].reverse()) { const tr = el('tr'), th = el('th', k.ad); th.scope = 'row'; th.style.setProperty('--renk', RENK[k.key]); const cubuk = el('td', '', 'cubuk'); const c = el('i'); c.style.cssText = `--renk:${RENK[k.key]};width:${Math.max(1, pay(k.tutar, t))}%`; cubuk.append(c); tr.append(th, cubuk, el('td', '%' + pay(k.tutar, t).toLocaleString('tr-TR', { maximumFractionDigits: 1 })), el('td', tl(k.tutar))); g.append(tr); }
   tablo.append(g);
-  $('dagilim-govde').replaceChildren(cizim, tablo, el('p', (sonuc.tamam ? 'Gümrüklenmiş değer: ' : 'Eksik vergi var. Kıymet ve bulunan vergiler: ') + tl(t), 'dagilim-toplam'), el('p', 'Katmanlar alttan üste matrah sırasıyla dizilir: her vergi, altındaki tutarların üzerine kurulur.', 'muted'));
+  $('dagilim-govde').replaceChildren(cizim, tablo, el('p', (sonuc.tamam ? 'Gümrüklenmiş değer: ' : 'Eksik vergi var. Kıymet ve bulunan vergiler: ') + tl(t), 'dagilim-toplam'), ...(sonuc.kurOnHesap ? [el('p', AVRO_ON_HESAP + '.')] : []), el('p', 'Katmanlar alttan üste matrah sırasıyla dizilir: her vergi, altındaki tutarların üzerine kurulur.', 'muted'));
   $('dagilim').showModal();
 });
 $('dagilim-kapat').addEventListener('click', () => $('dagilim').close());

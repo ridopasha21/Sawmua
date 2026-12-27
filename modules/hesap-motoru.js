@@ -40,7 +40,12 @@ export const bosGirdi = tarih => ({ ad: '', gtip: '', tarih, mense: '', miktar: 
   navlun: '', sigorta: '', masrafYok: false, ek: '', diger: '', elle: {}, secim: {}, ozelSecim: '', paketAdet: '20', kartonPaket: '10', psf: '', psfTuru: 'toplam',
   hacim: '', derece: '', vergiMiktar: '', kulce: { gram: '', milyem: '', fiyat: '' }, kdvDusumsuz: false, ikiKat: false,
   tpKg: '', tpKur: '', tpSart: '', tpKod: '', tpYag: '', tpProtein: '', tpNisasta: '', tpSeker: '',
-  gvOlcu: '', gvDerece: '', gvKur: '' });
+  gvOlcu: '', gvDerece: '', gvKur: '', gvKurOneri: false, tpKurOneri: false });
+
+// Avroyla alınan vergide kur türünü yazan resmî metin bulunamadı. Kullanıcının yazmadığı kurla çıkan tutar ön hesaptır; satırda, toplamda ve aktarılan kalemde böyle görünür.
+export const AVRO_ON_HESAP = 'Ön hesap: avro kuru doğrulanmadı';
+const kurOnerisi = (g, alan, kur) => !dolu(g[alan]) ? { kur, kaynak: 'kıymetin kuru' } : g[alan + 'Oneri'] ? { kur, kaynak: 'TCMB önerisi' } : null;
+export const avroKurMetni = x => AVRO_ON_HESAP + ' (1 € = ' + tr(x.kur) + ' TL, ' + x.kaynak + '). Bu verginin hangi kurla çevrileceğini açıkça yazan resmî metin bulunamadı.';
 
 const IGV_ELLE = 'Bu tarih için İGV otomatik verilmiyor: kararın geçiş maddesine (geçici m.1) göre hangi oranın uygulanacağı kesin değil. İGV’yi elle doğrula.';
 const BELGE = 'İndirimli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (rejimine göre A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi ya da o anlaşmanın kendi menşe belgesi). Belge yoksa menşeyi “Diğer Ülkeler” bırak. A.TR ile gelen ama AB veya Türk menşeli olmayan eşyada İGV Diğer Ülkeler oranıyla alınır (3351 m.2/2).';
@@ -193,6 +198,7 @@ function tarimPayiYaz(g, tarih, tarim, vergiler, bilgi, bekleyen) {
   const t = tarimPayiTutari(pay, { kod: tarim.kod, netKg: kg, euroKuru: kur, tarih });
   vergiler.emy = { amount: t.tl };
   bilgi.emy.metin = t.aciklama;
+  bilgi.emy.kurOneri = kurOnerisi(g, 'tpKur', kur);
 }
 
 /** Maktu ya da bileşik gümrük vergisini hesaplar: ölçü, avro kuru ya da kıymet eksikse neyin gerektiğini yazar. */
@@ -216,6 +222,7 @@ function ozgulYaz(g, kiymet, ozgul, vergiler, bilgi, bekleyen) {
   if (ozgul.eksik.length) { bekleyen.gv = 'Gümrük vergisi ' + metin + '. Hesap için gir: ' + ozgul.eksik.join(', ') + '.'; return; }
   vergiler.gv = { amount: ozgulTutar(ozgul.ifade, { kiymet: cif, olcu: olculen, derece, kur }) };
   bilgi.gv.metin = metin + ' · ' + tr(olculen) + ' ' + { litre: 'litre', net: 'kg net', brut: 'kg brüt', metre: 'm', m2: 'm²', adet: 'adet' }[gerek.olcu] + (gerek.derece ? ' · %' + tr(derece) + ' alkol' : '') + ' · 1 € = ' + tr(kur) + ' TL';
+  bilgi.gv.kurOneri = kurOnerisi(g, 'gvKur', kur);
 }
 
 /**
@@ -413,7 +420,7 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
     const ad = key === 'emy' && (tarim || tarimPayiElle) ? 'Tarım payı' : VERGI_ADI[key];
     sonuc.satirlar.push({ key, ad, tutar: n, matrah: t?.basis || '', oran: t?.rate ?? '', oranMetni: bilgi[key].metin ?? (t?.rate ? yuzde(t.rate) : ''),
       kaynak: n === null ? 'eksik' : bilgi[key].kaynak, dayanak: bilgi[key].dayanak ?? '', url: bilgi[key].url ?? '', donem: bilgi[key].donem ?? '', not: t?.notes ?? '', neden: n === null ? neden : '',
-      secenekler: n === null || bilgi[key].kaynak === 'secim' ? key === 'trt' ? trtSecenek : key === 'gv' && mk?.rejimler?.length ? mk.rejimler : (reh?.choices ?? []) : [], rehberUrl: reh?.source ?? '' });
+      secenekler: n === null || bilgi[key].kaynak === 'secim' ? key === 'trt' ? trtSecenek : key === 'gv' && mk?.rejimler?.length ? mk.rejimler : (reh?.choices ?? []) : [], rehberUrl: reh?.source ?? '', kurOneri: (n !== null && bilgi[key].kurOneri) || null });
     if (n === null && kiymet.tl) eksik.push({ key, ad, neden });
   }
   if (r) {
@@ -435,6 +442,7 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
     }
     sonuc.alanlar ??= r.fields;
   }
+  sonuc.kurOnHesap = sonuc.satirlar.some(x => x.kurOneri);
   return sonuc;
 }
 
@@ -457,5 +465,5 @@ export function kemtSatiri(s) {
   // KEMT her zaman “Diğer Ülkeler” oranını kullanır (proje sahibinin kararı, 22.12.2026); ülke oranıyla hesaplanmış kalem geçirilmez.
   if (s.istek.mense) throw new Error('KEMT’te menşe yok; kalemi Diğer Ülkeler oranıyla hesaplayıp aktar.');
   const { culture } = s.istek.taxes, { gvMense, mense, ...istek } = s.istek;
-  return { ...s.satir, ...s.alanlar, _savedCalc: { ...istek, cultureAutoZero: culture?.amount === '0' }, _calcDirection: 'İthalat', _calcStale: false };
+  return { ...s.satir, ...s.alanlar, _savedCalc: { ...istek, cultureAutoZero: culture?.amount === '0', ...(s.kurOnHesap ? { avroKuru: s.satirlar.filter(x => x.kurOneri).map(x => x.key + ':' + x.kurOneri.kur).join('|') } : {}) }, _calcDirection: 'İthalat', _calcStale: false };
 }
