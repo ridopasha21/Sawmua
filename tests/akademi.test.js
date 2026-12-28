@@ -210,3 +210,23 @@ test('Akademi: belge düzeyinde askı, mülga Esasların tüm sorularını ve ka
   assert.equal(A.yayinda(d.kartlar, aski).filter(k => k.belge === 'bkk-2009-15581').length, 0);
   assert.equal(A.yayinda(icerik.sorular.filter(s => s.ders === '657'), aski).length, 104);
 });
+
+test('Akademi: eski soru sürümleri güncel bankadan ayrılır ve eski cevap doğru kalır', () => {
+  const arsiv = oku('akademi/soru-gecmisi.json'), eski = new Map(arsiv.map(s => [s.id, s]));
+  const simdi = new Map(icerik.sorular.map(s => [s.id, s]));
+  assert.equal(eski.size, arsiv.length);
+  for (const id of ['4458-yukum-37', '4458-yukum-40', '4458-yukum-42', '657-ilerleme-22', '657-ilerleme-34']) {
+    assert.ok(eski.has(id), id);
+    assert.ok(!simdi.has(id), id);
+    assert.ok(simdi.has(id + '-v2'), id);
+  }
+  for (const s of arsiv) {
+    assert.equal(s.secenekler.length, 5, s.id);
+    assert.ok(Number.isInteger(s.dogru) && s.dogru >= 0 && s.dogru < 5, s.id);
+    assert.ok(s.dayanak?.belge && s.dayanak?.madde, s.id);
+  }
+  const id = '4458-yukum-40', a = { sorular: [id], cevap: { [id]: 4 }, sure: {} };
+  assert.equal(eski.get(id).dogru, 4);
+  assert.equal(simdi.get(id + '-v2').dogru, 1);
+  assert.equal(A.denemeRapor(a, i => eski.get(i)).puan, 100);
+});

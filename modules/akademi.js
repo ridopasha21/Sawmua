@@ -489,7 +489,7 @@ export function cevapla(d, s, secilen, { bugun, saniye = 0 } = {}) {
   const dogru = secilen === s.dogru, e = d.soru[s.id] ?? { d: 0, y: 0, k: 0 }, a = konuAnahtari(s);
   const k = dogru ? Math.min(e.k + 1, ARALIK.length - 1) : 0;
   const x = d.soru[s.id] = { ...e, d: e.d + dogru, y: e.y + !dogru, k, g: gunEkle(bugun, ARALIK[k]), t: bugun };
-  if (!dogru) Object.assign(x, { h: { t: bugun, s: secilen ?? null, z: olasiSebep(s, secilen, saniye) }, u: 0 });
+  if (!dogru) Object.assign(x, { h: { v: 2, t: bugun, s: secilen ?? null, z: olasiSebep(s, secilen, saniye) }, u: 0 });
   else if (x.h) x.u = Math.min(2, (e.u ?? 0) + 1); // Yanlıştan sonra iki doğru: öğrenildi.
   d.konu[a] = ((d.konu[a] ?? '') + (dogru ? '1' : '0')).slice(-10);
   d.gun[bugun] = (d.gun[bugun] ?? 0) + 1;

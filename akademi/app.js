@@ -16,9 +16,9 @@ let gezinti = 0, ilk = true;
 class YuklenemediHatasi extends Error {}
 class VazgecildiHatasi extends Error {}
 async function yukle() {
-  const [dizin, kadrolar, cikmis, sozlu, askida] = await Promise.all(['dizin', 'kadrolar', 'cikmis', 'sozlu', 'askida'].map(a => getir(`akademi/${a}.json`, { cache: 'no-cache' })));
+  const [dizin, kadrolar, cikmis, sozlu, askida, gecmis] = await Promise.all(['dizin', 'kadrolar', 'cikmis', 'sozlu', 'askida', 'soru-gecmisi'].map(a => getir(`akademi/${a}.json`, { cache: 'no-cache' })));
   const x = A.dizinAc(dizin); inen.clear();
-  D = { ...x, kadrolar, cikmis, sozlu: A.yayinda(sozlu, askida), askida, kartlar: A.yayinda(x.kartlar, askida), sorular: A.yayinda(x.sorular, askida) };
+  D = { ...x, kadrolar, cikmis, gecmis: new Map(gecmis.map(s => [s.id, s])), sozlu: A.yayinda(sozlu, askida), askida, kartlar: A.yayinda(x.kartlar, askida), sorular: A.yayinda(x.sorular, askida) };
 }
 function dersAl(id) {
   const v = D;
@@ -151,11 +151,14 @@ async function dersAc(r, i) {
   const kayit = await sesKaydi(k.anahtar);
   const sesli = kutu('p', 'ak-sesli', dinleDugmesi('Dersi dinle', () => dinle([...ekran.querySelectorAll('.ak-ders-bolum:not(#b6,#b9,#b10,#b11)')].flatMap(paragraflar), 0, kayit)),
     kayit ? kutu('small', 'muted', ' Ses yapay zekâyla üretildi; yalnız eğitim içindir. ', bag('Kaynak ve lisans', '../data/akademi/ses/KAYNAK.txt')) : null);
+  // Ekran notu kaydın metninin parçası değildir; başlık hazır kayıttakiyle aynı kalır.
+  const hafizaNotu = el('p', 'Bu ipuçları hatırlamayı kolaylaştırır. Bağlayıcı kuralı resmî metinden kontrol et.', 'muted');
+  hafizaNotu.setAttribute('data-sessiz', '');
   const h = sayfa(k.ad, (k.belge ? A.BELGELER[k.belge].ad : k.ders.ad) + ' · yaklaşık ' + k.dk + ' dk', ask.length ? askiNotu(ask) : sesli,
     ...(ask.length ? [] : [bol(1, 'Konunun amacı', el('p', k.amac)), kutu('section', 'panel ak-ders-bolum', el('h2', '2–3. Anlatım'), sekme, icerik),
     bol(4, 'Kritik hükümler', ...k.kritik.map(x => kutu('div', 'ak-kritik', kutu('blockquote', '', el('p', '“' + x.alinti + '”'), el('footer', A.dayanakAdi({ belge: k.belge ?? k.ders.belge, madde: x.m, fikra: x.f }))), el('p', x.anlam))))]),
     bol(5, 'Ezberlenecekler', kutu('dl', 'ak-ezber', ...konuKartlari(k.anahtar).filter(c => c.deste !== 'kavram').map(c => kutu('div', '', el('dt', c.on), el('dd', c.arka))))),
-    ...(ask.length ? [] : [bol(6, 'Görsel şema', gorselCiz(k.gorsel)), bol(7, 'Hafıza teknikleri', el('p', 'Bu ipuçları hatırlamayı kolaylaştırır. Bağlayıcı kuralı resmî metinden kontrol et.', 'muted'), liste(k.hafiza.map(x => kutu('span', '', el('strong', x.tip[0].toLocaleUpperCase('tr') + x.tip.slice(1) + ': '), x.metin)))),
+    ...(ask.length ? [] : [bol(6, 'Görsel şema', gorselCiz(k.gorsel)), bol(7, 'Hafıza tekniği', hafizaNotu, liste(k.hafiza.map(x => kutu('span', '', el('strong', x.tip[0].toLocaleUpperCase('tr') + x.tip.slice(1) + ': '), x.metin)))),
     bol(8, 'Sınav tuzakları', liste(k.tuzak))]), bol(9, 'Çözümlü örnek sorular', ...ornek.map((q, n) => kutu('details', 'ak-ornek', el('summary', 'Örnek ' + (n + 1) + ': ' + q.kok), ...soruBasi(q).slice(0, 1), q.onculler ? soruBasi(q)[2] : null, siklar(q, { sonuc: true }), cozum(q)))),
     bol(10, 'Kısa tekrar testi', s.length ? el('p', `${Math.min(5, s.length)} soru. Önce cevapla, sonra çözümü incele.`) : el('p', 'Bu konuda şu an çözülebilecek soru yok.'), s.length ? bag('Testi başlat', `#/soru/konu/${k.anahtar}`, 'action') : null),
     bol(11, ask.some(x => x.not) ? 'Arşivdeki tarihsel metin' : 'Resmî kaynak', el('p', `${k.belge ? A.BELGELER[k.belge].ad : k.ders.ad}. Bu konunun maddeleri: ${k.maddeler.join(', ')}.`), kaynakBaglari((k.belge ?? k.ders.belge), k.maddeler[0]), ...[...new Set([...k.maddeler, ...ask.map(x => x.madde).filter(Boolean)])].map(m => maddeKutusu((k.belge ?? k.ders.belge), m))),
@@ -249,17 +252,36 @@ async function cikmisEkrani() {
 
 // ---- Deneme sınavı
 const bicim = ms => { const s = Math.ceil(ms / 1000), iki = x => String(x).padStart(2, '0'); return (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + iki(Math.floor(s % 3600 / 60)) + ':' + iki(s % 60); };
+const soruGoruntusu = ({ id, ders, konu, alt, zorluk, tur, etiket, kok, onculler, secenekler, dogru, dayanak }) =>
+  ({ id, ders, konu, alt, zorluk, tur, etiket, kok, onculler, secenekler, dogru, dayanak: { belge: dayanak?.belge, madde: dayanak?.madde } });
+const soruImzasi = s => s && JSON.stringify([s.kok, s.onculler, s.secenekler, s.dogru]);
+const secimYazisi = (s, i) => Number.isInteger(i) && i >= 0 && i < 5
+  ? 'İşaretlediğin: ' + 'ABCDE'[i] + (s?.secenekler?.[i] ? ' · ' + s.secenekler[i] : '') : 'Cevap işaretlenmedi.';
+const gecerliSinavSorusu = s => s?.kok && Array.isArray(s.secenekler) && s.secenekler.length === 5
+  && s.secenekler.every(x => typeof x === 'string') && Number.isInteger(s.dogru) && s.dogru >= 0 && s.dogru < 5
+  && !d.gizli.includes(s.id) && A.yayinda([s], D.askida).length;
+function aktifSinavSorusu(a, i) {
+  // Yeni denemeler güncel bankadan başlar, eski deneme bilinen önceki soru sürümünü açar.
+  const s = a.goruntuler ? (Object.hasOwn(a.goruntuler, i) ? a.goruntuler[i] : null)
+    : (a.hazirlaniyor ? null : D.gecmis.get(i)) ?? D.soru.get(i);
+  return s?.id === i && gecerliSinavSorusu(s) ? s : null;
+}
 function denemeBitir(sureDoldu = false) {
-  const a = d.acik, g = bugun(), { ilan, kadro } = ilanSec(), gecerli = new Map(sorulabilir().filter(s => s.kok).map(s => [s.id, s])), r = A.denemeRapor(a, i => gecerli.get(i), { kural: ilan.puan ?? {}, onceki: d.denemeler.at(-1) ?? null });
-  for (const x of r.satir) if (x.sonuc !== 'b') A.cevapla(d, D.soru.get(x.id), x.secilen, { bugun: g, saniye: Math.round(x.ms / 1000) });
+  const a = d.acik, g = bugun(), { ilan, kadro } = ilanSec();
+  const r = A.denemeRapor(a, i => aktifSinavSorusu(a, i), { kural: ilan.puan ?? {}, onceki: d.denemeler.at(-1) ?? null });
+  for (const x of r.satir) {
+    const s = aktifSinavSorusu(a, x.id), guncel = D.soru.get(x.id);
+    x.goruntu = soruGoruntusu(s);
+    if (x.sonuc !== 'b' && gecerliSinavSorusu(guncel) && soruImzasi(s) === soruImzasi(guncel))
+      A.cevapla(d, guncel, x.secilen, { bugun: g, saniye: Math.round(x.ms / 1000) });
+  }
   d.denemeler = [...d.denemeler.slice(-49).map((x, i, l) => i < l.length - 9 ? { ...x, satir: undefined } : x), { ...r, t: g, dakika: a.dakika, kadro: kadro?.ad ?? '', sureDoldu }];
   d.acik = null; kaydet(); const hedef = '#/deneme/' + (d.denemeler.length - 1); if (location.hash === hedef) yonlen(); else location.replace(hedef);
 }
 async function denemeEkrani(x) {
   if (d.acik) {
     const a = d.acik; await hazirla(soruDersleri(a.sorular));
-    const kullanilabilir = new Set(sorulabilir().filter(s => s.kok).map(s => s.id));
-    const kalan = a.sorular.filter(i => kullanilabilir.has(i)), fark = a.sorular.length - kalan.length;
+    const kalan = a.sorular.filter(i => aktifSinavSorusu(a, i)), fark = a.sorular.length - kalan.length;
     if (fark || !kalan.length) {
       return sayfa('Deneme değişti', '', bos(fark
         ? `${fark} soru artık kullanılamıyor. Askıya alınan veya kaldırılan sorular gösterilmez ve puanlanmaz.`
@@ -267,6 +289,10 @@ async function denemeEkrani(x) {
       kalan.length ? dugme('Kalan soruları değerlendir', () => { a.sorular = kalan; denemeBitir(!A.kalanSure(a, Date.now())); }, 'primary')
         : dugme('Bu denemeyi puansız kapat', () => { d.acik = null; kaydet(); yonlen(); }, 'primary'),
       bag('Akademi ana sayfasına dön', '#/')));
+    }
+    if (!a.goruntuler) {
+      a.goruntuler = Object.fromEntries(kalan.map(i => [i, soruGoruntusu(aktifSinavSorusu(a, i))]));
+      kaydet();
     }
     if (a.hazirlaniyor) { delete a.hazirlaniyor; a.basla = Date.now(); a.bitis = a.basla + a.dakika * 60000; kaydet(); } // Süre, sorular inince başlar.
     return A.kalanSure(a, Date.now()) ? denemeCoz() : denemeBitir(true);
@@ -299,7 +325,7 @@ function denemeCoz() {
   const git = n => { sureYaz(); a.i = Math.min(a.sorular.length - 1, Math.max(0, n)); kaydet(); ciz(); kap.scrollIntoView({ block: 'nearest' }); };
   const izgaraCiz = () => izgara.replaceChildren(...a.sorular.map((id, n) => { const c = a.cevap[id] !== undefined, f = a.isaret.includes(id), b = dugme(String(n + 1), () => git(n), [c && 'dolu', f && 'isaret', n === a.i && 'simdi'].filter(Boolean).join(' ')); b.setAttribute('aria-label', `${n + 1}. soru, ${c ? 'cevaplandı' : 'boş'}${f ? ', işaretli' : ''}`); if (n === a.i) b.setAttribute('aria-current', 'true'); return b; }));
   const ciz = () => {
-    const id = a.sorular[a.i], s = D.soru.get(id), f = a.isaret.includes(id), sec = i => { sureYaz(); a.cevap[id] = i; kaydet(); ciz(); kap.querySelectorAll('.ak-sik')[i]?.focus({ preventScroll: true }); };
+    const id = a.sorular[a.i], s = aktifSinavSorusu(a, id), f = a.isaret.includes(id), sec = i => { sureYaz(); a.cevap[id] = i; kaydet(); ciz(); kap.querySelectorAll('.ak-sik')[i]?.focus({ preventScroll: true }); };
     const isaret = dugme(f ? '⚑ İşareti kaldır' : '⚐ İşaretle', () => { a.isaret = f ? a.isaret.filter(x => x !== id) : [...a.isaret, id]; kaydet(); ciz(); }), sil = dugme('Boş bırak', () => { delete a.cevap[id]; kaydet(); ciz(); }); sil.disabled = a.cevap[id] === undefined;
     const geri = dugme('‹ Önceki', () => git(a.i - 1)), ileri = dugme('Sonraki ›', () => git(a.i + 1)); geri.disabled = !a.i; ileri.disabled = a.i === a.sorular.length - 1;
     kap.replaceChildren(...soruBasi(s, `${a.i + 1}.`).slice(1), siklar(s, { secili: a.cevap[id] ?? null, sec }), kutu('div', 'ak-dugmeler', geri, ileri, isaret, sil)); izgaraCiz();
@@ -308,7 +334,10 @@ function denemeCoz() {
     const b = a.sorular.filter(id => a.cevap[id] === undefined).length;
     alt.replaceChildren(kutu('section', 'panel ak-onay', el('p', (b ? b + ' soru boş. ' : 'Bütün sorular cevaplı. ') + 'Bitirince cevaplar değiştirilemez.'), kutu('div', 'ak-dugmeler', dugme('Evet, bitir', () => { sureYaz(); denemeBitir(); }, 'primary'), dugme('Sınava dön', () => alt.replaceChildren())))); alt.querySelector('button').focus();
   });
-  const h = sayfa('Deneme Sınavı', `${a.sorular.length} soru, ${a.dakika} dakika`, kutu('div', 'ak-sinav-ust', say, bitir), alt, kap, kutu('details', 'panel ak-numaralar', el('summary', 'Soru numaraları'), izgara, el('p', 'Dolu: cevaplandı. Bayraklı: sonra bakacaksın.', 'muted')));
+  const oncekiSurum = a.sorular.some(i => soruImzasi(aktifSinavSorusu(a, i)) !== soruImzasi(D.soru.get(i)));
+  const h = sayfa('Deneme Sınavı', `${a.sorular.length} soru, ${a.dakika} dakika`,
+    oncekiSurum ? el('p', 'Bu denemede önceki sürüme ait sorular var. Puanlama bu denemenin özgün sorularına göre yapılır.', 'ak-not') : null,
+    kutu('div', 'ak-sinav-ust', say, bitir), alt, kap, kutu('details', 'panel ak-numaralar', el('summary', 'Soru numaraları'), izgara, el('p', 'Dolu: cevaplandı. Bayraklı: sonra bakacaksın.', 'muted')));
   ekran.querySelector('.ak-numaralar').open = matchMedia('(min-width:700px)').matches;
   const tik = () => { const k = A.kalanSure(a, Date.now()); say.textContent = bicim(k); say.classList.toggle('az', k < 300000); if (!k) { clearInterval(z); sureYaz(); denemeBitir(true); } }, z = setInterval(tik, 1000);
   const birak = () => { sureYaz(); kaydet(); }; addEventListener('pagehide', birak);
@@ -321,20 +350,52 @@ function raporEkrani(r) {
     kutu('section', 'panel ak-rapor', kutu('div', 'ak-puan', el('strong', String(r.puan)), el('span', '100 üzerinden')), kutu('dl', '', ...[['Doğru', r.d], ['Yanlış', r.y], ['Boş', r.b], ['Soru başına', r.ort + ' sn'], ['Öncekine göre', r.fark === null ? 'ilk deneme' : (r.fark > 0 ? '+' : '') + r.fark]].map(([a, b]) => kutu('div', '', el('dt', a), el('dd', String(b))))), el('p', ilan.puanNotu, 'muted')),
     kutu('section', 'panel', el('h2', 'Derslere göre'), kutu('ul', 'ak-oranlar', ...Object.entries(r.ders).map(([k, x]) => oranSatiri(dersAdi(k), x))), el('h2', 'Konulara göre'), kutu('ul', 'ak-oranlar', ...Object.entries(r.konu).map(([k, x]) => oranSatiri(konuAdi(k), x, '#/ders/' + k.replace('-', '/'))))),
     kutu('section', 'panel', el('h2', 'Önerilen tekrar'), r.zayif.length ? liste(r.zayif.map(k => kutu('span', '', bag(konuAdi(k), '#/eksik/' + k), ' · eksik tamamlamaya başla'))) : el('p', 'Zayıf konu çıkmadı. Bir sonraki denemeyi daha uzun seç.'), r.guclu.length ? kutu('p', 'muted', 'Güçlü olduğun konular: ' + r.guclu.map(konuAdi).join('; ') + '.') : null),
-    r.satir ? kutu('section', 'panel', el('h2', 'Sorular ve çözümleri'), ...r.satir.map((x, i) => { const s = D.soru.get(x.id); if (!s?.kok || !yayin.has(x.id)) return el('p', `${i + 1}. soru şu an gösterilmiyor. Kaydedilen sonuç değişmedi.`, 'muted'); const e = kutu('details', 'ak-ornek ak-' + x.sonuc, kutu('summary', '', el('b', sonuc[x.sonuc]), ` ${i + 1}. ${s.kok}`)); e.addEventListener('toggle', () => { if (e.open && e.children.length === 1) e.append(el('p', 'Üstteki işaret kayıtlı sonucu gösterir. Aşağıda soru bankasının güncel çözümü yer alır.', 'muted'), ...soruBasi(s), siklar(s, { sonuc: true }), raporCozumu(s)); }); return e; })) : null);
+    r.satir ? kutu('section', 'panel', el('h2', 'Sorular ve çözümleri'), ...r.satir.map((x, i) => raporSorusu(x, i, sonuc, yayin))) : null);
   return h;
 }
-const raporCozumu = s => cozum(s, { bildir: bildir(s) });
+function raporSorusu(x, i, sonuc, yayin) {
+  const guncel = yayin.has(x.id) ? D.soru.get(x.id) : null;
+  const s = x.goruntu ?? D.gecmis.get(x.id) ?? guncel;
+  const beklenen = x.secilen == null ? 'b' : x.secilen === s?.dogru ? 'd' : 'y';
+  if (!gecerliSinavSorusu(s) || x.sonuc !== beklenen)
+    return el('p', `${i + 1}. soru şu an gösterilmiyor. Kaydedilen sonuç: ${sonuc[x.sonuc]}. ${secimYazisi(null, x.secilen)} Kaydedilen puan değişmedi.`, 'muted');
+  const ayni = soruImzasi(s) === soruImzasi(guncel);
+  const e = kutu('details', 'ak-ornek ak-' + x.sonuc, kutu('summary', '', el('b', sonuc[x.sonuc]), ` ${i + 1}. ${s.kok}`));
+  e.addEventListener('toggle', () => {
+    if (e.open && e.children.length === 1) e.append(el('p', secimYazisi(s, x.secilen), 'ak-not'), ...soruBasi(s),
+      siklar(s, { secili: x.secilen, sonuc: true }), ayni ? cozum(guncel, { bildir: bildir(guncel) })
+        : el('p', 'Bu, denemede gösterilen soru sürümüdür. Güncel mevzuatı veya bugünkü çözümü temsil etmez.', 'muted'));
+  });
+  return e;
+}
 
 // ---- Yanlış defteri
 const yf = { konu: '', gun: '' };
 async function yanlisEkrani(mod) {
-  const ara = () => A.yanlislar(sorulabilir(), d, { konu: yf.konu, gun: yf.gun && A.gunEkle(bugun(), -yf.gun) });
+  await hazirla(A.yanlislar(sorulabilir(), d, { ogrenilen: true }).map(s => s.ders));
+  const eskiMi = (s, x) => (x.h.v !== 2 && D.gecmis.has(s.id)) || x.h.s === s.dogru;
+  const aktif = () => sorulabilir().filter(s => !d.soru[s.id]?.h || !eskiMi(s, d.soru[s.id]));
+  const suzgec = () => ({ konu: yf.konu, gun: yf.gun && A.gunEkle(bugun(), -yf.gun) });
+  const ara = () => A.yanlislar(aktif(), d, suzgec());
   if (mod === 'coz') return oturum('Yanlışlarım', ara().slice(0, 20), { geri: '#/yanlis' });
-  await hazirla(A.yanlislar(sorulabilir(), d).map(s => s.ders));
   const kap = el('div'), ciz = () => {
-    const l = ara(), hepsi = A.yanlislar(sorulabilir(), d, { ogrenilen: true }), ogr = hepsi.length - A.yanlislar(sorulabilir(), d).length;
-    kap.replaceChildren(...l.length ? [kutu('div', 'ak-dugmeler', bag('Yalnızca yanlışlarımı çöz', '#/yanlis/coz', 'action')), kutu('ul', 'ak-defter', ...l.map(s => { const x = d.soru[s.id], e = kutu('details', '', kutu('summary', '', el('strong', s.kok), el('small', `${tarihTr(x.h.t)} · ${konuAdi(A.konuAnahtari(s))} · ${A.YANLIS_DURUM[x.u ?? 0]} · olası sebep: ${A.SEBEP[x.h.z]}`)), siklar(s, { secili: x.h.s, sonuc: true }), cozum(s, { secili: x.h.s, kayit: x })); return kutu('li', '', e); }))] : [el('p', hepsi.length ? 'Bu süzgeçte bekleyen yanlış yok.' : 'Henüz yanlışın yok. Soru çözdükçe defter kendiliğinden dolar.')], ...ogr ? [el('p', ogr + ' yanlışı üst üste iki kez doğru yaparak öğrendin.', 'muted')] : []);
+    const l = ara(), hepsi = A.yanlislar(aktif(), d, { ogrenilen: true }), ogr = hepsi.length - A.yanlislar(aktif(), d).length;
+    kap.replaceChildren(...l.length ? [kutu('div', 'ak-dugmeler', bag('Yalnızca yanlışlarımı çöz', '#/yanlis/coz', 'action')), kutu('ul', 'ak-defter', ...l.map(s => { const x = d.soru[s.id], e = kutu('details', '', kutu('summary', '', el('strong', s.kok), el('small', `${tarihTr(x.h.t)} · ${konuAdi(A.konuAnahtari(s))} · ${A.YANLIS_DURUM[x.u ?? 0]} · olası sebep: ${A.SEBEP[x.h.z]}`)), siklar(s, { secili: x.h.s, sonuc: true }), cozum(s, { secili: x.h.s, kayit: x })); return kutu('li', '', e); }))] : [el('p', hepsi.length ? 'Bu süzgeçte bekleyen yanlış yok.' : 'Güncel soru bankasında bekleyen yanlış yok.')], ...ogr ? [el('p', ogr + ' yanlışı üst üste iki kez doğru yaparak öğrendin.', 'muted')] : []);
+    const arsiv = A.yanlislar([...D.gecmis.values()].filter(gecerliSinavSorusu), d, { ...suzgec(), ogrenilen: true })
+      .filter(s => d.soru[s.id].h.v !== 2);
+    const bilinmeyen = A.yanlislar(sorulabilir(), d, { ...suzgec(), ogrenilen: true }).filter(s => {
+      const h = d.soru[s.id].h;
+      return h.s === s.dogru && (h.v === 2 || !D.gecmis.has(s.id));
+    });
+    const eskiSatir = (s, sabit) => {
+      const { h } = d.soru[s.id];
+      if (!sabit || h.s === s.dogru) return el('p', tarihTr(h.t) + ' · Eski yanlış kaydı. ' + secimYazisi(null, h.s) + ' Soru sürümü doğrulanamadı.', 'muted');
+      return kutu('details', 'ak-ornek', el('summary', s.kok), el('p', secimYazisi(s, h.s), 'muted'),
+        ...soruBasi(s), siklar(s, { secili: h.s, sonuc: true }));
+    };
+    if (arsiv.length || bilinmeyen.length) kap.append(kutu('section', 'ak-gecmis-yanlis', el('h2', 'Eski soru kayıtları'),
+      el('p', 'Bu cevaplar geçmişteki soru sürümüne ait. Güncel tekrar sırasına girmez.', 'muted'),
+      ...arsiv.map(s => eskiSatir(s, true)), ...bilinmeyen.map(s => eskiSatir(s, false))));
   };
   const h = sayfa('Yanlışlarım', 'Yanlış yaptığın her soru buraya yazılır. Sonra iki kez doğru yapınca listeden çıkar.', kutu('section', 'panel', kutu('div', 'ak-suzgec', secim('Konu', konuSecenekleri(), yf.konu, v => { yf.konu = v; ciz(); }), secim('Tarih', [['', 'Bütün zamanlar'], ['7', 'Son 7 gün'], ['30', 'Son 30 gün']], yf.gun, v => { yf.gun = v; ciz(); })), kap)); ciz(); return h;
 }

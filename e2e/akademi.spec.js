@@ -180,3 +180,53 @@ test('Akademi: mülga Muhafaza Alımları dersi güncel ders olarak açılmaz', 
   await expect(page.locator('.ak-ornek')).toHaveCount(0);
   await expect(page.locator('#b6')).toHaveCount(0);
 });
+
+test('Akademi: eski açık deneme aynı soru, işaret ve puanla tamamlanır', async ({ page }) => {
+  await page.addInitScript(() => {
+    const k = 'sawmua-akademi-v1', id = '4458-yukum-40';
+    if (localStorage.getItem(k)) return;
+    localStorage.setItem(k, JSON.stringify({ v: 1, acik: { sorular: [id, '657-odev-01'], cevap: { [id]: 4 },
+      isaret: [id], sure: { [id]: 1500 }, i: 0, dakika: 30, basla: Date.now(), bitis: Date.now() + 1800000 } }));
+  });
+  await ac(page, 'deneme');
+  await expect(page.locator('.ak-kok')).toContainText('Geri verme ile kaldırma arasındaki fark nedir?');
+  await expect(page.locator('.ak-sik').nth(4)).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.locator('.ak-sik').nth(4)).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Sınavı bitir' }).click();
+  await page.getByRole('button', { name: 'Evet, bitir' }).click();
+  await expect(page.locator('#ekran h1')).toHaveText('Deneme sonucu');
+  const d = await oku(page), r = d.denemeler.at(-1);
+  expect(r.toplam).toBe(2); expect(r.puan).toBe(50);
+  expect(r.satir[0]).toMatchObject({ id: '4458-yukum-40', secilen: 4, sonuc: 'd' });
+  expect(d.soru['4458-yukum-40']).toBeUndefined(); expect(d.soru['4458-yukum-40-v2']).toBeUndefined();
+  const eski = page.locator('.ak-ornek').filter({ hasText: 'Geri verme ile kaldırma arasındaki fark nedir?' });
+  await eski.locator('summary').click();
+  await expect(eski).toContainText('İşaretlediğin: E · Geri verme ödenmiş, kaldırma ödenmemiş vergiyle ilgilidir');
+  await expect(eski).not.toContainText('210’uncu');
+});
+
+test('Akademi: önceden tamamlanmış raporda eski soru ve işaretlenen şık korunur', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('sawmua-akademi-v1', JSON.stringify({ v: 1, denemeler: [{
+    t: '2026-12-27', dakika: 30, toplam: 1, d: 1, y: 0, b: 0, puan: 100, ort: 1, fark: null,
+    ders: {}, konu: {}, zayif: [], guclu: [], satir: [{ id: '4458-yukum-40', secilen: 4, sonuc: 'd', ms: 1000 }],
+  }] })));
+  await ac(page, 'deneme/0');
+  await expect(page.locator('.ak-puan strong')).toHaveText('100');
+  const eski = page.locator('.ak-ornek').filter({ hasText: 'Geri verme ile kaldırma arasındaki fark nedir?' });
+  await eski.locator('summary').click();
+  await expect(eski).toContainText('İşaretlediğin: E · Geri verme ödenmiş, kaldırma ödenmemiş vergiyle ilgilidir');
+  await expect(eski.locator('.ak-cozum')).toHaveCount(0);
+});
+
+test('Akademi: eski yanlış kaydı yeni doğru şıkla çelişmez', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('sawmua-akademi-v1', JSON.stringify({ v: 1, soru: {
+    '4458-yukum-40': { d: 0, y: 1, k: 0, g: '2026-12-24', u: 0, h: { t: '2026-12-24', s: 1, z: 'kavram' } },
+  } })));
+  await ac(page, 'yanlis');
+  const eski = page.locator('.ak-gecmis-yanlis'); await expect(eski).toBeVisible();
+  await eski.locator('summary').click();
+  await expect(eski).toContainText('İşaretlediğin: B · Geri verme cezada, kaldırma vergide uygulanır');
+  await expect(eski.locator('.ak-sik.dogru')).toContainText('Geri verme ödenmiş, kaldırma ödenmemiş vergiyle ilgilidir');
+  await expect(page.locator('.ak-sonuc')).toHaveCount(0);
+});

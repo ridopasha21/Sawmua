@@ -5,7 +5,7 @@
 - **Bütün veri kümesinde yapısal tarama:** 258 ders, 488 konu ve görsel şema, 2.513 anlatım parçası, 3.669 yazılı soru ve çözüm, 3.151 kart, 994 hafıza ipucu, 12 sözlü örnek, 11 sınav arşivi bağlantısı. Her soru özgün yapay zekâ etiketi taşır; bankada resmî çıkmış soru yoktur.
 - **Esas bakımından hedefli resmî kaynak denetimi:** 38 yazılı soru ve 2 sözlü çözüm güncellendi. 657, Anayasa, 2577, 4982, 3628, 4458, Gümrük Yönetmeliği ve 5607 ders/soru kayıtlarına odaklanıldı. 5607’de 68 soru kökü ve anahtarı gözden geçirildi; tüm çeldiricilerin resmî kaynak karşılaştırması tamamlanmadı.
 - **Şekil bakımından:** Ana derslerin seçili anlatımları ve mobilde 13 temel rota incelendi. Şema ve soru alanlarının varlığı, alıntıların yerel mevzuat metninde geçmesi ve kaynak adreslerinin yapısı bütün depoda otomatik kontrol edildi. Bu denetim, 3.669 sorunun tek tek hukuken doğrulandığı veya bütün metinlerin insan eliyle düzeltildiği anlamına gelmez.
-- Soru kimlikleri korunur. İlerleme kayıtları silinmez. 15 soru ve 18 kart kaynak hüküm mülga olduğu için askıya alındı; aktif bankada 3.654 soru ve 3.133 kart kalır.
+- İçeriği bütünüyle değiştirilen beş soruya yeni kimlik verildi. Eski deneme ve ilerleme kayıtları silinmez. 15 soru ve 18 kart kaynak hüküm mülga olduğu için askıya alındı; aktif bankada 3.654 soru ve 3.133 kart kalır.
 
 ## Önemli hukuk ve ölçme bulguları
 
@@ -22,9 +22,15 @@
 
 - Sayısal olmayan 40 belge kimliğinden 39’u doğrudan resmî metne bağlandı. İnkılap derlemesinin 34 sorusu, atıf yaptığı 18 ayrı resmî metne bağlandı. Bunlar toplam 418 soru kaydındaki yanlış kaynak adresini gideriyor. Mülga metin yalnız arşiv kaynağı olarak bağlandı; buna dayanan 15 soru askıda. Bağlantının doğru kurulması, o sorunun hukuki içeriğinin ayrıca denetlendiği anlamına gelmez.
 - 109 harita öğesinin boş başlık olarak görünmesi düzeltildi. 3 şemaya başlık verildi. Karar ağacında klavyeyle ilerleyince odak yeni soruya taşınıyor.
-- “Günlük metinle doğrulandı” garantisi yerine kullanılan mevzuat sürümü gösterilir. Hafıza ipuçlarının bağlayıcı hüküm olmadığı açıklandı. Geçmiş sonuçtaki puan korunur ve güncel çözüm geçmiş cevap gibi sunulmaz.
+- “Günlük metinle doğrulandı” garantisi yerine kullanılan mevzuat sürümü gösterilir. Hafıza ipuçlarının bağlayıcı hüküm olmadığı açıklandı. Geçmiş sonuçtaki puan ve işaretlenen seçenek korunur. Güncel çözüm geçmiş cevap gibi sunulmaz.
 - Soru ve kart askısı; eski deneme, konu özeti ve öğrenme rotasında da uygulanır. Devam eden bir denemede mevcut cevaplar kendiliğinden silinmez. Kullanıcı kalan soruları puanlamayı seçebilir.
 - [13 Aralık 2025 yazılı sınav duyurusu](https://personel.ticaret.gov.tr/duyurular/2025-yili-gorevde-yukselme-yazili-sinavi-sorularinin-yayimlanmasina-iliskin-duyuru-15-12-2025) aday hesabıyla erişim verildiğini gösterir. Açık olmayan kitapçık veya anahtar alınmadı. 16.09.2025 kesim tarihi ile bankanın güncel esasları ayrı gösterilir. 2018 arşivinde resmî anahtarın tarihli sonucu, sonraki değişiklikle karıştırılmaz.
+
+## Bağımsız teknik denetimden sonra
+
+- Görünür hafıza notu seslendirme metnine katılmaz. Metni değişmeyen 20 konu hazır kayıtla eşleşir. `2577-yargilama`, `4458-yukum`, `657-izin` ve `anayasa-yurutme` konularında eski kayıt yerine cihaz sesi kullanılır. Tam metin eşleşmesi korunur.
+- `4458-yukum-37`, `4458-yukum-40`, `4458-yukum-42`, `657-ilerleme-22` ve `657-ilerleme-34` yeni bankada `-v2` kimliklerini kullanır. Önceki ana dalda kökü, seçenekleri veya anahtarı farklı olan 32 soru sürümü yalnız geçmiş kayıtlar için saklanır. Yeni deneme açılınca soruların sürümü tarayıcıda sabitlenir.
+- Açık deneme, önceki sorularla ve mevcut cevaplarla tamamlanır. Tarihsel cevap, güncel sorunun tekrar puanına veya yanlış defterine eklenmez. Eski raporlar ve yanlış defteri tarihsel seçeneği gösterir. Askıdaki soru ya da kayıtla eşleştirilemeyen metin için yeni soru uydurulmaz; geçmiş puan korunur. Eski gösterim, yürürlükteki mevzuatı öğretmek için kullanılmaz.
 
 ## Açık doğrulama işleri
 
@@ -40,3 +46,5 @@
 - `npm run test:unit`: 887/887 (çalışmaya başlanan ana dal kopyasında).
 - Akademi Chromium paketi: 29/29. Askıdaki kart ve deneme, mülga ders, mobil harita ve klavye odağı için yeni senaryolar geçti.
 - Başarılı testler, bağımsız hukuki incelemeyi veya yayım onayını ikame etmez.
+
+İkinci teknik düzeltmeden sonra: yapısal denetim temiz, birim testleri **902/902**, Akademi ve ses Chromium testleri **48/48**. Eski açık deneme, tamamlanmış rapor ve yanlış defteri ayrı ayrı sınandı. 657 Ödev hazır kaydının gerçekten çaldığı ve 24 konunun doğru ses türünü seçtiği doğrulandı. Bu aşamada 38 değişen sorunun madde bazındaki hukuk denetimi tekrarlanmadı.

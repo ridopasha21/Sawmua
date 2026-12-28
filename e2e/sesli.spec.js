@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from './ortak.js';
 
 // Test tarayıcısında ses yoktur; konuşma motorunun yerine söyleneni kaydeden bir taklit konur.
@@ -28,7 +29,7 @@ test('Akademi: ders dinlenir; şema, düğme ve sorular okunmaz', async ({ page 
   await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toBeVisible();
   await page.evaluate(() => { for (let i = 0; i < 600 && speechSynthesis.speaking; i++) window.bitir(); });
   const hepsi = (await page.evaluate(() => window.soylenen.map(x => x.metin))).join('\n');
-  expect(hepsi).toContain('Konunun amacı'); expect(hepsi).toContain('Sınav tuzakları'); expect(hepsi).not.toMatch(/Hiç bilmeyene|Adım adım oynat|Örnek 1:|Testi başlat|m\.\d|metnini oku/);
+  expect(hepsi).toContain('Konunun amacı'); expect(hepsi).toContain('Sınav tuzakları'); await expect(page.locator('#b7')).toContainText('Bağlayıcı kuralı resmî metinden kontrol et.'); expect(hepsi).not.toContain('Bağlayıcı kuralı'); expect(hepsi).not.toMatch(/Hiç bilmeyene|Adım adım oynat|Örnek 1:|Testi başlat|m\.\d|metnini oku/);
   await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toContainText('Bitti');
 });
 
@@ -112,4 +113,26 @@ test('Akademi: kaydı olan ders doğal sesle çalar; başka düzey seçilince ci
   await cubuk.getByRole('button', { name: 'Duraklat' }).click(); expect(await page.evaluate(() => window.kayit.paused)).toBe(true);
   await page.locator('.ak-duzeyler [data-s=temel]').click(); await page.getByRole('button', { name: 'Dersi dinle' }).click(); await expect.poll(() => page.evaluate(() => window.soylenen.length)).toBeGreaterThan(0);
   expect(await page.evaluate(() => window.kayit.paused)).toBe(true);
+});
+
+test('Akademi: 20 hazır kayıt korunur, metni değişen dört derste cihaz sesi kullanılır', async ({ page }) => {
+  test.setTimeout(120000);
+  const eski = new Set(['2577-yargilama', '4458-yukum', '657-izin', 'anayasa-yurutme']);
+  const dizin = JSON.parse(readFileSync(new URL('../data/akademi/ses/dizin.json', import.meta.url), 'utf8'));
+  expect(Object.keys(dizin)).toHaveLength(24);
+  await taklit(page);
+  // Diğer test gerçek medya oynatımını sınar. Burada bütün kayıtlar için gerçek sayfanın ses seçimi ölçülür.
+  await page.addInitScript(() => {
+    window.kayitOynatmalari = [];
+    HTMLMediaElement.prototype.play = function () { window.kayitOynatmalari.push(this.getAttribute('src')); return Promise.resolve(); };
+  });
+  for (const konu of Object.keys(dizin)) {
+    await test.step(konu, async () => {
+      await page.goto('/akademi/?ses-denetimi=' + konu + '#/ders/' + konu.replace('-', '/'));
+      await page.getByRole('button', { name: 'Dersi dinle' }).click();
+      await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toBeVisible();
+      const durum = await page.evaluate(() => [window.kayitOynatmalari.length, window.soylenen.length]);
+      expect(durum).toEqual(eski.has(konu) ? [0, 1] : [1, 0]);
+    });
+  }
 });
