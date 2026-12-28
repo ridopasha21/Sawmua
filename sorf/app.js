@@ -196,7 +196,7 @@ function satirCiz(r) {
   bas.append(el('span', noktali(r.gtip), 'sorf-kod'), tanim);
   const yol = el('div', r.yol.join(' › '), 'sorf-yol');
   const vergi = el('div', '', 'sorf-vergiler');
-  for (const t of VERGILER) { const x = r.ozet.vergi[t]; const c = el('span', '', 'sorf-vergi v-' + x.durum); c.append(el('b', t), ' ' + x.metin); if (x.durum === 'uygulanmaz') c.title = 'uygulanmaz'; vergi.append(c); }
+  for (const t of VERGILER) { const x = r.ozet.vergi[t]; const c = el('span', '', 'sorf-vergi v-' + x.durum); c.append(el('b', t), ' ' + (x.kisa ?? x.metin)); if (x.tutunOtv) c.classList.add('sorf-vergi-tutun'); if (x.durum === 'uygulanmaz') c.title = 'uygulanmaz'; vergi.append(c); }
   const rozet = el('div', '', 'sorf-rozetler');
   for (const o of ONLEMLER) {
     const x = r.ozet.onlem[o.id]; if (!['var', 'olasi', 'kontrol', 'yuklenemedi'].includes(x.durum)) continue;
@@ -218,7 +218,10 @@ function satirCiz(r) {
   }
   const vergiDayanakKayitlari = vergiDayanaklari(r.gtip, tarih);
   if (vergiDayanakKayitlari.length) rozet.append(el('span', 'Vergi dayanağı', 'sorf-rozet r-var'));
-  ozet.append(bas, yol, vergi, rozet);
+  ozet.append(bas, yol, vergi);
+  const otv = r.ozet.vergi.ÖTV;
+  if (otv.tutunOtv && otv.metinler.length === 1) ozet.append(el('p', otv.metinler[0], 'sorf-otv-tutar'));
+  ozet.append(rozet);
   const kunyeler = vergiKunyeOzeti(vergiDayanakKayitlari);
   if (kunyeler) ozet.append(kunyeler);
   d.append(ozet);
@@ -231,6 +234,15 @@ function ayrinti(r, vergiDayanakKayitlari) {
   const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip });
   arastirmaHedefi(a);
   k.append(a);
+  const otv = r.ozet.vergi.ÖTV;
+  if (otv.tutunOtv) {
+    const kutu = el('div', '', 'sorf-otv-ayrinti'), ul = el('ul');
+    kutu.append(el('strong', 'ÖTV özel hesap'));
+    for (const metin of otv.metinler) ul.append(el('li', metin));
+    kutu.append(ul, el('p', otv.aciklama), Object.assign(el('a', otv.dayanak), { href: otv.kaynak, target: '_blank', rel: 'noopener' }),
+      el('p', 'Doğrulanmış dönem: ' + otv.sure));
+    k.append(kutu);
+  }
   const tanit = el('div'); k.append(tanit); // Görsel tanıtım kartı: yalnız hazır anlatımı olan kodda.
   import('../tanitim/kart.js').then(m => { const t = m.tanitimKarti(r.gtip); if (t) tanit.replaceWith(t); else tanit.remove(); }).catch(() => tanit.remove());
   const ul = el('ul');
