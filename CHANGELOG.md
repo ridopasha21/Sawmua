@@ -1,5 +1,14 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: Vergi Masası'nda A.TR ve menşe ispat belgesi seçimi
+
+- Menşe ülke seçilince “A.TR dolaşım belgesi” (Yok / Var) ve o ülkeyle geçerli menşe ispat belgeleri seçilebiliyor. Belge seçilip teyit edilince indirimli oran geliyor; belge yoksa Diğer Ülkeler oranı uygulanıyor. Önceden ülke seçmek tek başına indirimli oranı getiriyordu.
+- AB'den gelen sanayi ve işlenmiş tarım ürününde indirimi A.TR, tarım ürününde EUR.1 veya menşe beyanı sağlıyor. AB menşeli olmayan eşya A.TR ile gelirse GV AB oranından, İGV Diğer Ülkeler oranından alınıyor (3351 sayılı Karar m.2/2); çapraz kümülasyondaki ülkenin menşei ispatlanırsa İGV alınmıyor.
+- Birden çok indirimli rejime giren ülkede (ör. Pakistan, Birleşik Arap Emirlikleri) oranı seçilen belge belirliyor.
+- AB menşeli olmayan işlenmiş gıda A.TR ile gelirse gümrük vergisi ve tarım payı AB sütunundan alınıyor.
+- Kömür ve çelik (AKÇT) ürününde A.TR tek başına indirim sağlamıyor; EUR.1 veya menşe beyanı gerekiyor. Ürünün AKÇT kapsamında olup olmadığı koddan anlaşılmıyorsa “Doğrulanmadı” yazıyor, oran elle giriliyor.
+- Ülke ya da GTİP değişince belge seçimi sıfırlanıyor; vergiye esas tarih değişince belge kalıyor ama yeniden teyit isteniyor. Oran verisi değişmedi.
+
 ## 28.12.2026: Araştırma’da menşe seçimi
 
 - Ülke adı veya Ticaret Bakanlığı’nın üç haneli ülke kodu ile ara. Ülke listesinde kod adın solunda gösterilir.
