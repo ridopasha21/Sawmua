@@ -21,7 +21,7 @@ import { payMetni, tarimPayi } from '../modules/tarim-payi.js';
 import { ozgulMetni, ozgulSatir } from '../modules/ozgul-gv.js';
 import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from '../modules/gumruk-tablosu.js';
 import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
-import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
+import { ucuncuListeBul, ucuncuListeMetni, maktuTabani, tagyirNedeni } from '../modules/ucuncu-liste.js';
 import { birimCarpimi, birimBolumu, birimToplami, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=toplam-birim';
 
 const $=id=>document.getElementById(id);
@@ -732,7 +732,8 @@ function updateCalcPreview() {
       if(missing.length)note.append('Otomatik kayıt yok: '+missing.join(', ')+'. Geçerli tutarı gir; uygulanmıyorsa 0 yaz. Manuel giriş önceliklidir.');
       if(kind==='nispi'&&!context.standardImport)note.append(' Kaynaklı nispi ÖTV ve KDV için standart ithalat matrahını aç. Alternatif olarak oran ve matrahı elle gir.');
       if(otoNot)note.append(' ',atifliMetin(otoNot));
-      if(ozelGtip&&!context.ozelOtv)note.append(' Bu GTİP III sayılı listede (özel ÖTV). “Özel ÖTV” hesabını aç'+(ucuncuListeBul(code,date).length?'; oran ve tutarlar kayıttan dolar.':'; bu kod için kayıtlı satır yok, oran ve tutarları yürürlükteki listeden yaz.'));
+      if(ozelGtip&&!context.ozelOtv&&tagyirNedeni(code))note.append(' ÖTV: '+tagyirNedeni(code)+' Tutarı doğrulayıp yaz.');
+      else if(ozelGtip&&!context.ozelOtv)note.append(' Bu GTİP III sayılı listede (özel ÖTV). “Özel ÖTV” hesabını aç'+(ucuncuListeBul(code,date).length?'; oran ve tutarlar kayıttan dolar.':'; bu kod için kayıtlı satır yok, oran ve tutarları yürürlükteki listeden yaz.'));
     }
   }
 

@@ -10,7 +10,7 @@ import { kulceDusumluKdv, requiresSpecialExcise } from './ithalat-otv-kdv.js?v=k
 import { kulturDayanagi, kulturUygulanmaz, kulturKesintisi, KULTUR_KAYNAK } from './kultur-kesintisi.js?v=kemt-kultur';
 import { trtBandrolSatirlari, trtOlasi, RESMI } from './vergi-onlem.js';
 import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from './gumruk-tablosu.js';
-import { maktuTabani, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
+import { maktuTabani, tagyirNedeni, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
 import { GRUP_ADLARI, dtoMetni, gtsDisiMetni, menseIgv, menseOrani, rejimAdi, rejimMetni, ulkeBul } from './mense.js';
 import { bilesimKodu, payMetni, tarimPayi, tarimPayiSarti, tarimPayiTutari } from './tarim-payi.js';
 import { OLCU_ADI, ozgulGereken, ozgulMetni, ozgulSatir, ozgulTutar } from './ozgul-gv.js';
@@ -362,6 +362,7 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
       }
     }
   } catch (e) { hatalar.push({ alan: 'ozel', metin: e.message }); ozelEksik.push(['ozel', 'geçerli ölçü']); }
+  if (oto && tamKod && !elleMi('otvTotal') && tagyirNedeni(d)) bekleyen.otvTotal = tagyirNedeni(d) + ' Tutarı doğrulayıp yaz.';
   if (ozelEksik.length) bekleyen.otvTotal = 'Özel ÖTV için gir: ' + ozelEksik.map(x => x[1]).join(', ') + '.';
   if (ozel.tur === 'altin' && !elleMi('kdv')) {
     const k = g.kulce ?? {}, gram = dolu(k.gram) ? k.gram : /^gr(am)?$/i.test(g.birim) ? g.miktar : '';

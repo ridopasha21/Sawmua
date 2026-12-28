@@ -159,6 +159,20 @@ test('III sayılı listedeki GTİP’te özel ÖTV hesabı açılır',async({pag
   await expect(dialog.locator('#calc-results')).toContainText('623,82');
 });
 
+test('Denatüre etil alkolde KEMT içki ÖTV’si doldurmaz, önceki kodun tutarı da kalmaz',async({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const dialog=page.locator('#row-dialog'), field=name=>dialog.locator('[name="'+name+'"]');
+  await field('taxDate').fill('2026-12-18');
+  await field('gtip').fill('2208.30.30.00.00');
+  await expect(field('ozelAsgari')).toHaveValue('2227.9277');
+  await field('gtip').fill('2207.20.00.10.01');
+  await expect(field('ozelOtv')).not.toBeChecked();
+  await expect(field('ozelAsgari')).toHaveValue('');
+  await expect(field('otvTotal-amount')).toHaveValue('');
+  await expect(dialog.getByText(/Doğrulanmadı: III sayılı listedeki 2207\.20 satırı/)).toBeVisible();
+});
+
 test('Tütün yerine geçen maddeden üründe III sayılı liste satırı seçilir',async({page})=>{
   await page.goto('/kemt/');
   await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();

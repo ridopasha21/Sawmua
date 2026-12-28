@@ -1,5 +1,5 @@
 // III sayılı liste (alkol ve tütün) kaydı: GTİP ve tarihe göre uygulanacak oran, asgari maktu ve maktu.
-import { UCUNCU_LISTE, UCUNCU_LISTE_HARIC } from '../data/ucuncu-liste.js';
+import { TAGYIR_ETIL_ALKOL, UCUNCU_LISTE, UCUNCU_LISTE_HARIC } from '../data/ucuncu-liste.js';
 
 const rakam = g => String(g ?? '').replace(/\D/g, '');
 export const BIRIM_ADI = { 'litre-derece': 'litre × alkol derecesi', litre: 'litre', 'saf-litre': 'saf alkol litresi', adet: 'adet', gram: 'gram' };
@@ -21,6 +21,10 @@ export const ucuncuListedeMi = gtip => {
   const d = rakam(gtip);
   return !UCUNCU_LISTE_HARIC.some(h => d.startsWith(h)) && UCUNCU_LISTE.some(r => d.startsWith(rakam(r.gtip)));
 };
+
+/** 2207.20'nin hariç tuttuğu denatüre etil alkolde ÖTV'nin neden boş kaldığı; diğer kodlarda ''. */
+export const tagyirNedeni = gtip => TAGYIR_ETIL_ALKOL.includes(rakam(gtip))
+  ? 'Doğrulanmadı: III sayılı listedeki 2207.20 satırı tağyir (denatüre) edilmiş etil alkolü hariç tutuyor.' : '';
 
 const sayi = v => Number(v).toLocaleString('tr-TR', { minimumFractionDigits: String(v).split('.')[1]?.length ?? 0, maximumFractionDigits: 4 });
 /** Makaron 50 adet; sigara 20 adet; diğer tütün 50 gram. */
