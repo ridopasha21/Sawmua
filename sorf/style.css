@@ -33,6 +33,10 @@
 .sorf-vergi b{font-size:.7rem;color:var(--muted);font-weight:700}
 .sorf-vergi.v-yok{outline:1px dashed var(--warning)}
 .sorf-vergi.v-ozel,.sorf-vergi.v-secim{background:var(--warning-bg)}
+.sorf-vergi.sorf-vergi-tutun{white-space:normal;overflow-wrap:anywhere}
+.sorf-otv-tutar{margin:4px 0 0;font-size:.8rem;overflow-wrap:anywhere}
+.sorf-otv-ayrinti{margin:8px 0;padding:8px 12px;border-inline-start:3px solid var(--warning);background:var(--warning-bg)}
+.sorf-otv-ayrinti p,.sorf-otv-ayrinti ul{margin:4px 0}
 .sorf-rozetler{display:flex;flex-wrap:wrap;gap:4px}
 .sorf-rozetler:empty{display:none}
 .sorf-rozet{font-size:.74rem;font-weight:650;padding:2px 8px;border-radius:99px;border:1px solid var(--link);color:var(--link);overflow-wrap:anywhere}
