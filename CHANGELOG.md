@@ -9,6 +9,11 @@
 - Listede eski kodla duran yakıt ve telefonlarda tutarın yanında “Kod eşleşmesi: Doğrulanmadı” yazıyor. 87.04 ve 87.05'te önce tescil durumu soruluyor.
 - Tutarlar 31.12.2026'ya kadar geçerli; 2027 tutarları işlenmeden hesap açılmaz. KEMT ve Vergi Masası değişmedi. Veri: `data/otv-ozel-listeler.js`.
 
+## 28.12.2026: Takip listesi alkol ve tütünde oran değişikliğini gizlemiyor
+
+- Eski kayıttaki ÖTV oranı bugünkünden farklıysa haber çıkıyor (ör. %50 → %42), aynıysa çıkmıyor. Eski kayıtta hiç olmayan maktu tutar “değişti” diye gösterilmiyor. Oranı aynı kalan eski kayıt yeni yazılışa çevriliyor; böylece sonraki tutar değişikliği de görünüyor.
+- 2207.20.00.10.15 ve 2207.20.00.90.15'te hızlı ÖTV hesabının yanında, kodun ithal edilemeyecek ürünler listesinde olduğu yazıyor (2026/19 sayılı Tebliğ m.7, Ek-3). Oran ve tutar verisi değişmedi.
+
 ## 28.12.2026: Denatüre alkolde yanlış ÖTV düzeltildi
 
 - 2207.20'deki 5 tağyir (denatüre) edilmiş etil alkol kodunda Vergi Masası ve KEMT alkollü içki vergisini (saf alkol litresi başına 2.227,9277 TL) yazıyordu. III sayılı liste bu eşyayı hariç tuttuğu için artık tutar yazılmıyor: ÖTV “Doğrulanmadı” kalıyor, sıfır sayılmıyor, elle girilebiliyor.

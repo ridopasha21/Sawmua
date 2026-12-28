@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali } from '../modules/gtip-karti.js';
+import { komsular, vergiOzeti, oranImzasi, takipFarki, yaziTazele, guncellik, noktali } from '../modules/gtip-karti.js';
 
 const date = '2026-12-17';
 
@@ -85,4 +86,32 @@ test('takip: özel ÖTV’nin yeni yazılışı değişiklik haberi üretmez, tu
   const simdi = oranImzasi(vergiOzeti('220830820000', date));
   assert.deepEqual(takipFarki({ ...simdi, ÖTV: 'ozel' }, simdi), []);
   assert.equal(takipFarki({ ...simdi, ÖTV: simdi.ÖTV.replace('2.227', '2.000') }, simdi).length, 1);
+});
+
+test('takip: eski nispi oran farklıysa haber verir, aynıysa vermez; kayıtta olmayan maktu tutar değişti sayılmaz', () => {
+  const simdi = oranImzasi(vergiOzeti('240220900018', date)), eski = ÖTV => ({ ...simdi, ÖTV });
+  assert.deepEqual(takipFarki(eski('%42'), simdi), []);
+  assert.deepEqual(takipFarki(eski('%50'), simdi), [{ tur: 'ÖTV', eski: '%50', yeni: '%42' }]);
+  // Tutarların eski yazılışı: aynı sayılar haber üretmez, farklı tutar üretir.
+  const uzun = '%42 · asgari maktu 2,2953 TL/adet · maktu 23,7404 TL/20 adet';
+  assert.deepEqual(takipFarki(eski(uzun), simdi), []);
+  assert.equal(takipFarki(eski(uzun.replace('23,7404', '20,1000')), simdi).length, 1);
+  const bira = oranImzasi(vergiOzeti('220300100000', date));
+  assert.deepEqual(takipFarki({ ...bira, ÖTV: '%63 · asgari maktu 17,8270 TL/litre/alkol derecesi' }, bira), []);
+  assert.equal(takipFarki({ ...bira, ÖTV: '%63 · asgari maktu 14,4937 TL/litre/alkol derecesi' }, bira).length, 1);
+});
+
+test('takip: oranı aynı eski kayıt yeni yazılışa çevrilir, farklı olan “Gördüm”e kadar durur', () => {
+  const simdi = oranImzasi(vergiOzeti('240220900018', date)), kayit = ÖTV => ({ eklendi: 'x', son: { ...simdi, ÖTV } });
+  for (const e of ['ozel', '%42']) assert.deepEqual(yaziTazele(kayit(e), simdi), kayit(simdi.ÖTV));
+  for (const e of ['%50', simdi.ÖTV]) { const k = kayit(e); assert.equal(yaziTazele(k, simdi), k); }
+});
+
+test('2207.20 alkollü içki kodlarında ithal notu tebliğin Ek-3 listesine bağlıdır', () => {
+  const veri = JSON.parse(readFileSync(new URL('../data/gumruk/urun-guvenligi.json', import.meta.url)));
+  const yasak = veri.tebligler.find(t => t.no === '2026/19').ekler.find(e => e.tur === 'yasak');
+  for (const k of ['220720001015', '220720009015']) {
+    assert.ok(yasak.satirlar.some(s => s[0] === k), k); assert.match(vergiOzeti(k, date).ÖTV.ithalNotu, /Ek-3/);
+  }
+  assert.equal(vergiOzeti('220300100000', date).ÖTV.ithalNotu, undefined);
 });

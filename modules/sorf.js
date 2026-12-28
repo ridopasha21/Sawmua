@@ -73,7 +73,7 @@ export function vergiKisa(o) {
   if (o.durum === 'oran') return { metin: '%' + String(o.oran).replace('.', ','), durum: 'oran' };
   if (o.durum === 'uygulanmaz') return { metin: '–', durum: 'uygulanmaz' };
   if (o.durum === 'secim') return { metin: 'seçimli', durum: 'secim' };
-  if (o.durum === 'ozel') return { metin: 'özel', durum: 'ozel', ...(o.neden ? { neden: o.neden } : {}), ...(o.ozelListe ? { ozelListe: o.ozelListe } : {}), ...(o.iii ? { detay: o.metin, ozelSatirlar: o.ozelSatirlar } : {}) };
+  if (o.durum === 'ozel') return { metin: 'özel', durum: 'ozel', ...(o.neden ? { neden: o.neden } : {}), ...(o.ozelListe ? { ozelListe: o.ozelListe } : {}), ...(o.iii ? { detay: o.metin, ozelSatirlar: o.ozelSatirlar } : {}), ...(o.ithalNotu ? { ithalNotu: o.ithalNotu } : {}) };
   return { metin: 'kayıt yok', durum: 'yok' };
 }
 

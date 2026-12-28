@@ -2,7 +2,7 @@ import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } fr
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
 import { hizliOtvPanel, ozelListePanel } from '../modules/hizli-otv.js';
-import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
+import { komsular, vergiOzeti, oranImzasi, takipFarki, yaziTazele, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
 import { onlemVerisi, onlemOzeti, onlemFarki, onlemBaslat, goruldu, koddanCikti, ONLEM_ADLARI } from '../modules/takip.js';
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
 import { SON_DONEM, donemBul, donemKodlari, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
@@ -140,7 +140,7 @@ function vergiSatiri(tur, v) {
   }
   for (const f of v.dipnotlar ?? []) ac.append(el('p', 'Dipnot ' + f.no + ': ' + f.metin, 'dipnot'));
   dd.append(ac);
-  if (tur === 'ÖTV' && v.ozelSatirlar?.length) dd.append(hizliOtvPanel(v.ozelSatirlar));
+  if (tur === 'ÖTV' && v.ozelSatirlar?.length) dd.append(hizliOtvPanel(v.ozelSatirlar, v.ithalNotu));
   else if (tur === 'ÖTV' && v.ozelListe) dd.append(ozelListePanel(v.ozelListe));
   else if (tur === 'ÖTV' && v.hesapYok) dd.append(el('p', (v.hesapYok.endsWith('ÖTV uygulanmaz.') ? '' : 'Bu kodda ÖTV hesabı yapılamıyor. ') + v.hesapYok, 'hizli-otv-yok'));
   return [dt, dd];
@@ -638,7 +638,7 @@ async function takipCiz() {
   const t = takipOku(), satirlarLi = []; let degisen = 0, yazilacak = false;
   for (const kod of Object.keys(t)) {
     const simdi = oranImzasi(vergiOzeti(kod, bugun)), onlem = onlemOzeti(kod, bugun, veri), cikti = koddanCikti(kod);
-    const kayit = onlemBaslat(t[kod], onlem);
+    const kayit = yaziTazele(onlemBaslat(t[kod], onlem), simdi);
     if (kayit !== t[kod]) { t[kod] = kayit; yazilacak = true; }
     // Cetvelden çıkan kodda oran ve önlem karşılaştırılmaz; söylenecek tek şey kodun değiştiğidir.
     const oranlar = cikti ? [] : takipFarki(kayit.son, simdi), onlemler = cikti ? [] : onlemFarki(kayit.onlem, onlem);

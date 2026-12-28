@@ -37,11 +37,12 @@ const el = (tag, metin = '', cls = '') => {
   return n;
 };
 const tl = a => fixed(a).replace('.', ',') + ' TL';
-export function hizliOtvPanel(satirlar) {
+export function hizliOtvPanel(satirlar, ithalNotu = '') {
   if (!satirlar?.length) return null;
   const panel = el('details', '', 'hizli-otv');
   panel.append(el('summary', 'Hızlı ÖTV hesapla'));
   const body = el('div', '', 'hizli-otv-govde');
+  if (ithalNotu) body.append(el('p', ithalNotu, 'hizli-otv-ithal'));
   const sec = el('select');
   let secim;
   if (satirlar.length > 1) {
