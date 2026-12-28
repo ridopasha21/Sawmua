@@ -28,7 +28,7 @@ test('satır özeti Araştırma ile aynı kaynaklardan: vergiler ve önlemler', 
   const ates = satirOzeti('961380000011', T, v);     // ateşleyiciler: Çin damping (Bakanlık listesi)
   assert.equal(ates.onlem.damping.durum, 'var');
   const viski = satirOzeti('220830820000', T, v);
-  assert.equal(viski.vergi.ÖTV.metin, 'III liste');
+  assert.equal(viski.vergi.ÖTV.metin, 'özel');
   assert.equal(viski.vergi.KDV.metin, '%20');
   for (const o of ONLEMLER) assert.ok(viski.onlem[o.id], o.id);
   const yuklenmedi = satirOzeti('220830820000', T, { ...v, tpsa: null, gozetim: null });
@@ -245,6 +245,7 @@ test('Sörf: bira ve sigaranın özel ÖTV uyarısı ve tutarları', () => {
     assert.equal(o.durum,'ozel');
     assert.match(o.detay,/III sayılı liste/);
     assert.ok(o.ozelSatirlar.length);
-    assert.match(o.metin,/özel/);
+    assert.equal(o.metin,'özel');
+    assert.match(o.neden,/tek oranla bulunmaz.*yüksek olan alınır/);
   }
 });

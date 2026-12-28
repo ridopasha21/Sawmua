@@ -11,3 +11,4 @@
 .hizli-otv-tutarlar dd{text-align:right;font-variant-numeric:tabular-nums}
 .hizli-otv-tutarlar :nth-last-child(-n+2){font-weight:750;border-top:1px solid var(--line)!important}
 .hizli-otv-hata{color:var(--warning);font-weight:650}
+.hizli-otv-yok{margin:.5rem 0;font-weight:600}

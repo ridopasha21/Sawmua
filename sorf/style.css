@@ -84,5 +84,4 @@
 .sorf-cevrimdisi-ac { display: inline-block; margin-inline-start: .5rem; }
 .sorf-cevrimdisi [hidden] { display: none; }
 
-.sorf-otv-uyari{border-color:var(--warning);background:var(--warning-bg);color:var(--warning);font-weight:750}
-.sorf-otv-detay{font-size:.78rem;margin:0;line-height:1.5;overflow-wrap:anywhere;color:var(--warning)}
+.sorf-otv-neden{font-weight:400;font-size:.8rem;margin:0;line-height:1.5;overflow-wrap:anywhere}.sorf-otv-neden b{color:var(--warning)}

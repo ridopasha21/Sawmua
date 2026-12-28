@@ -141,6 +141,7 @@ function vergiSatiri(tur, v) {
   for (const f of v.dipnotlar ?? []) ac.append(el('p', 'Dipnot ' + f.no + ': ' + f.metin, 'dipnot'));
   dd.append(ac);
   if (tur === 'ÖTV' && v.ozelSatirlar?.length) dd.append(hizliOtvPanel(v.ozelSatirlar));
+  else if (tur === 'ÖTV' && v.hesapYok) dd.append(el('p', 'Bu kodda ÖTV hesabı yapılamıyor. ' + v.hesapYok, 'hizli-otv-yok'));
   return [dt, dd];
 }
 

@@ -26,6 +26,16 @@ const sayi = v => Number(v).toLocaleString('tr-TR', { minimumFractionDigits: Str
 /** Makaron 50 adet; sigara 20 adet; diğer tütün 50 gram. */
 export const maktuTabani = r => r.gtip.startsWith('4813') ? 50 : MAKTU_TABAN[r.maktuBirim] ?? null;
 
+function nedenSatiri(r) {
+  const asgari = 'her ' + BIRIM_ADI[r.birim] + ' için ' + sayi(r.asgari) + ' TL asgari maktu vergi';
+  return (Number(r.oran) > 0 ? '%' + sayi(r.oran) + ' nispi vergi ile ' + asgari + ' karşılaştırılır, yüksek olan alınır'
+    : 'yüzdeyle değil miktarla alınır: ' + asgari) +
+    (r.maktu ? '; buna her ' + maktuTabani(r) + ' ' + r.maktuBirim + ' için ' + sayi(r.maktu) + ' TL maktu vergi eklenir' : '') + '.';
+}
+/** ÖTV'nin neden tek oranla bulunmadığını anlatan cümle; tutarlar satırın kendisinden gelir. */
+export const ucuncuListeNedeni = satirlar => satirlar.length === 1 ? 'ÖTV ' + nedenSatiri(satirlar[0]).replace(/^%/, 'tek oranla bulunmaz: %')
+  : 'ÖTV eşyanın türüne göre değişir. ' + satirlar.map(r => r.ad + ': ' + nedenSatiri(r)).join(' ');
+
 export function ucuncuListeMetni(r) {
   return '%' + sayi(r.oran) + ' · asgari maktu ' + sayi(r.asgari) + ' TL/' + BIRIM_ADI[r.birim] +
     (r.maktu ? ' · maktu ' + sayi(r.maktu) + ' TL/' + maktuTabani(r) + ' ' + r.maktuBirim : '');

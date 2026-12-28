@@ -200,11 +200,6 @@ function satirCiz(r) {
   for (const t of VERGILER) { const x = r.ozet.vergi[t]; const c = el('span', '', 'sorf-vergi v-' + x.durum); c.append(el('b', t), ' ' + x.metin); if (x.durum === 'uygulanmaz') c.title = 'uygulanmaz'; vergi.append(c); }
   const rozet = el('div', '', 'sorf-rozetler');
   const otv = r.ozet.vergi.ÖTV;
-  if (otv.durum === 'ozel') {
-    const uyari = el('span', 'Özel ÖTV', 'sorf-rozet sorf-otv-uyari');
-    uyari.title = otv.detay ?? 'Tek oranla hesaplanmaz; özel ÖTV şartlarını kontrol edin.';
-    rozet.append(uyari);
-  }
   for (const o of ONLEMLER) {
     const x = r.ozet.onlem[o.id]; if (!['var', 'olasi', 'kontrol', 'yuklenemedi'].includes(x.durum)) continue;
     const c = el('span', o.kisa + (x.etiket ? ' ' + x.etiket : '') + (x.durum === 'var' ? '' : ' · ' + DURUM_YAZI[x.durum]), 'sorf-rozet r-' + x.durum);
@@ -226,7 +221,7 @@ function satirCiz(r) {
   const vergiDayanakKayitlari = vergiDayanaklari(r.gtip, tarih);
   if (vergiDayanakKayitlari.length) rozet.append(el('span', 'Vergi dayanağı', 'sorf-rozet r-var'));
   ozet.append(bas, yol, vergi, rozet);
-  if (otv.detay) ozet.append(el('p', otv.detay, 'sorf-otv-detay'));
+  if (otv.neden) { const p = el('p', '', 'sorf-otv-neden'); p.append(el('b', 'Neden özel?'), ' ' + otv.neden); ozet.append(p); }
   const kunyeler = vergiKunyeOzeti(vergiDayanakKayitlari);
   if (kunyeler) ozet.append(kunyeler);
   d.append(ozet);

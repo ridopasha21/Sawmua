@@ -85,7 +85,7 @@ export function hizliOtvPanel(satirlar) {
     });
     alan.append(form, el('p', 'Yalnız ÖTV hesaplanır. Girilen matrah ve miktarın doğruluğu kullanıcıya aittir.', 'muted'));
     const kaynak = el('a', r.dayanak); kaynak.href = r.kaynak; kaynak.target = '_blank'; kaynak.rel = 'noopener';
-    const note = el('p', '', 'muted'); note.append(kaynak, ' · ' + r.baslangic + ' – ' + r.bitis); alan.append(note);
+    const note = el('p', '', 'muted'); note.append(kaynak, ' · ' + [r.baslangic, r.bitis].map(t => t.split('-').reverse().join('.')).join(' – ')); alan.append(note);
   };
   sec.addEventListener('change', ciz); ciz();
   return panel;

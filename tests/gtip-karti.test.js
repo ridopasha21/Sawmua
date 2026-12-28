@@ -60,3 +60,21 @@ test('bira ve sigara III liste özel hesap olarak görünür; tek oran sayılmaz
   assert.equal(vergiOzeti('220300100000','2027-01-01').ÖTV.ozelSatirlar,undefined);
   assert.notEqual(oranImzasi(vergiOzeti('220300100000','2026-12-12')).ÖTV,oranImzasi(vergiOzeti('220300100000',date)).ÖTV);
 });
+
+test('özel ÖTV’nin nedeni her durumda yazar; hesap yapılamıyorsa sebebi söylenir', () => {
+  const otv = k => vergiOzeti(k, date).ÖTV;
+  assert.match(otv('220830820000').neden, /miktarla alınır: her saf alkol litresi için 2\.227,9277 TL/);
+  assert.match(otv('220300100000').neden, /tek oranla bulunmaz: %63 nispi vergi/);
+  assert.match(otv('240220900018').neden, /her 20 adet için 23,7404 TL maktu vergi eklenir/);
+  assert.match(otv('240290000000').neden, /eşyanın türüne göre/);
+  for (const k of ['271012450011', '870121100000', '851713000011']) {
+    assert.equal(otv(k).ozelSatirlar, undefined); assert.ok(otv(k).neden && otv(k).hesapYok, k); assert.doesNotMatch(otv(k).aciklama, /III sayılı|tutarı gir|hesabı kullan/);
+  }
+  assert.match(otv('240391000000').neden, /^Doğrulanmadı/);
+});
+
+test('takip: özel ÖTV’nin yeni yazılışı değişiklik haberi üretmez, tutar değişikliği üretir', () => {
+  const simdi = oranImzasi(vergiOzeti('220830820000', date));
+  assert.deepEqual(takipFarki({ ...simdi, ÖTV: 'ozel' }, simdi), []);
+  assert.equal(takipFarki({ ...simdi, ÖTV: simdi.ÖTV.replace('2.227', '2.000') }, simdi).length, 1);
+});
