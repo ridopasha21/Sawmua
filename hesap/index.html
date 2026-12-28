@@ -68,11 +68,23 @@
 </div><p class="muted">Dayanak: <a href="https://gib.gov.tr/mevzuat/kanun/436/madde/7919" target="_blank" rel="noopener noreferrer">KDV Kanunu m.23/e</a>. Bilgi eksikse KDV yalnız ön hesap olarak görünür.</p></fieldset>
 <details id="ek-alan"><summary>Menşe, vergi tarihi ve ek giderler <span id="ek-ozet" class="muted"></span></summary>
 <div class="alanlar">
-<label>Menşe ülke<select name="mense"><option value="">Diğer Ülkeler (belge yok)</option></select></label>
+<label>Menşe ülke<select name="mense"><option value="">Diğer Ülkeler (varsayılan)</option></select></label>
 <label>Vergiye esas tarih<input type="date" name="tarih"></label>
 <label>Matraha eklenecek gider (TL)<input name="ek" inputmode="decimal" maxlength="20"></label>
 <label>KKDF ve diğer yükümlülük (TL)<input id="kkdf" name="diger" inputmode="decimal" maxlength="20"></label>
-</div></details>
+</div>
+<div class="alanlar tercih-alanlari">
+<label>A.TR dolaşım belgesi<select name="atrVar" aria-describedby="tercih-not"><option value="">Yok / seçilmedi</option><option value="var">Var</option></select></label>
+<label>Menşe ispat belgesi<select name="belgeTuru" aria-describedby="tercih-not">
+<option value="">Belge türünü seç</option><option value="yok">Menşe ispat belgesi yok</option>
+<option value="eur1">EUR.1</option><option value="eurmed">EUR-MED</option>
+<option value="beyan">Fatura / menşe beyanı</option><option value="form-a">Form A (GTS)</option><option value="diger">Anlaşmaya özgü menşe ispatı</option>
+<option value="sahadet">Menşe şahadetnamesi (tercihsiz)</option>
+</select></label>
+</div>
+<label id="belge-teyit" class="iki-kat-sec" hidden><input name="belgeUygun" type="checkbox"> <span id="belge-teyit-metni">Belgenin bu eşya, tarih ve tercihli rejim için geçerli olduğunu kontrol ettim.</span></label>
+<p id="tercih-not" class="muted">A.TR serbest dolaşımı, tercihli menşe ispatı ise anlaşmaya göre menşeyi gösterir. Menşe şahadetnamesi tek başına tercih sağlamaz. Yalnız belge türü kaydedilir, dosya yüklenmez. <a href="https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/ticari/mense" target="_blank" rel="noopener noreferrer">Belge türleri ve dayanak</a> · <a href="https://ticaret.gov.tr/data/5b87240b13b8761450e18eea/1_95%20OKKtr.pdf#page=2" target="_blank" rel="noopener noreferrer">1/95 sayılı OKK m.2–4</a></p>
+</details>
 <ul id="notlar" class="notlar" aria-live="polite"></ul>
 </form>
 <section class="konsol" aria-labelledby="sonuc-baslik">
