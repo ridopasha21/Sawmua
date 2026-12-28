@@ -723,11 +723,14 @@ function updateCalcPreview() {
   uyari.hidden=!onemli.length;
   const satirlar=importing&&!form.elements.manualTariff.checked&&validDate(date)&&!['sigara','bira'].includes(kind)?ucuncuListeBul(code,date):[];
   const nikotin=/^2404/.test(dig(code))&&!matches.some(r=>r.kind==='ÖTV')&&!satirlar.length;
+  const otvKaydi=matches.find(r=>r.kind==='ÖTV');
+  otvOranKartlari($('calc-otv-rates'),otvKaydi,satirlar);
+  $('calc-otv-2404-note').hidden=!nikotin;
   const kayitli=!nikotin&&Boolean(satirlar.length||['sigara','bira'].includes(kind));
   const tutar=form.elements['otvTotal-amount'].value.trim(), tagyir=ozelGtip?tagyirNedeni(code):'';
   $('calc-otv-status').textContent=!importing?'':tutar?'Elle girilen ÖTV tutarı kullanılacak.'
     : tagyir?tagyir+' Tutarı doğrulayıp yaz.'
-    : nikotin?'Bu kalem için otomatik ÖTV tutarı yok.'
+    : nikotin?'ÖTV oranı ve tutarı doğrulanmadı.'
     : kayitli?'ÖTV hesap kaydı var. Eşyaya uygun alanları doldur.'
     : matches.some(r=>r.kind==='ÖTV')?'Tarife ÖTV kaydı bulundu.'
     : form.elements.manualTariff.checked?'ÖTV, elle girilen verilere göre hesaplanır.'
@@ -750,6 +753,7 @@ function updateCalcPreview() {
       note.textContent='Otomatik oran için 12 haneli GTİP gir veya listeden seç.';
     } else {
       for(const r of matches){
+        if(r.kind==='ÖTV')continue; // Oran, birim, tarih ve kaynak kendi bölümünde gösterilir.
         const a=tag('a',r.kind+' '+taxRateText(r));a.href=r.source;a.title=r.authority;
         const sat=tag('div');sat.append(a,' · '+taxPeriodText(r));note.append(sat);
         if(r.kind!=='ÖTV'){const c=tag('span',r.kind+' '+taxRateText(r));c.title=taxPeriodText(r);ozet.append(c);}
@@ -789,6 +793,22 @@ function updateCalcPreview() {
     renderKulceKdv(null);
     if(importing&&context.unitValue&&context.cif)$('unit-value-result').textContent='Gümrüklenmiş değer: '+err.message;
   }
+}
+// Salt gösterim: doğrulanmış kayıtları kullanır, seçili hesabı veya alan değerlerini değiştirmez.
+function otvOranKartlari(kap,kayit,satirlar){
+  kap.replaceChildren();
+  kap.hidden=!kayit&&!satirlar.length;
+  const kart=(ad,metin,tarih,url,kaynakAdi)=>{
+    const grup=tag('div');grup.className='calc-otv-rate';
+    if(ad)grup.append(tag('strong',ad));
+    grup.append(tag('span',metin));
+    const kaynak=tag('small',tarih+' · '), link=tag('a',kaynakAdi);
+    link.href=url;link.target='_blank';link.rel='noopener noreferrer';kaynak.append(link);
+    grup.append(kaynak);kap.append(grup);
+  };
+  if(kayit)kart('',taxRateText(kayit),taxPeriodText(kayit),kayit.source,kayit.authority);
+  else for(const x of satirlar)kart(satirlar.length>1?x.ad:'','Nispi '+ucuncuListeMetni(x),
+    'Otomatik kullanım: '+x.baslangic+' – '+x.bitis,x.kaynak,'Resmî liste / karar');
 }
 // Yeni yılın oranları işlenene kadar “2026 oranlarıyla doldur” düğmesi. Alanlar yalnız basınca dolar; elle yazılan ezilmez.
 function gecenYilHazirla(code,date,importing){

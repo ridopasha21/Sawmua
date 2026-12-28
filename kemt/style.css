@@ -247,3 +247,8 @@ dialog::backdrop{background:#08101dc8}
 .calc-otv-manual{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-block:6px 10px}
 .calc-otv-manual>p{margin:0;flex:1 1 250px}
 #calc-otv-guide:empty,#calc-trt-guide:empty,#calc-kdv-guide:empty,#calc-emy-note:empty,#calc-ozel-guide:empty{display:none}
+
+.calc-otv-rates{display:grid;gap:8px;margin:8px 0}
+.calc-otv-rate{display:grid;gap:4px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.calc-otv-rate>span{font-weight:600}
+.calc-otv-rate small{color:var(--muted)}
