@@ -199,7 +199,8 @@
 .panel-bas{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px;margin-bottom:6px}
 .kart .panel-bas h2{margin:0;font-size:1.12rem}
 .panel-bas .kart-mense{display:grid;gap:3px;font-weight:600;color:var(--muted);font-size:.85rem;min-width:min(240px,100%)}
-.panel-bas .kart-mense select{font-size:.95rem;color:var(--fg)}
+.panel-bas .kart-mense :is(select,input){font-size:.95rem;color:var(--fg);width:100%;min-width:0}
+.panel-bas .kart-mense small:empty{display:none}
 .kart-panel .onlem-baslik:first-child{margin-top:8px}
 .kart-panel #gozetim-baslik{margin-top:14px}
 .saptirma-bolum>summary{cursor:pointer}
