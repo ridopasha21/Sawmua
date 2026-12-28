@@ -53,7 +53,10 @@ export const UCUNCU_LISTE = Object.freeze([
   B('4813.10.00.80.00', 'Makaron', '0', '0.3321', 'adet', null, null),
 ].map(Object.freeze));
 
-// Listedeki pozisyonun “hariç” tuttuğu ve ayrı satırı da olmayan kodlar: III sayılı listede değildir.
-export const UCUNCU_LISTE_HARIC = Object.freeze(['220430', '22089091', '22089099', '240391', '24039990']);
+// 2207.20 satırı “[Alkol derecesi ne olursa olsun tağyir (denatüre) edilmiş etil alkol hariç]” der. TGTC'de pozisyonun etil alkol kodları
+// bunlardır; satır yalnız alkollü içki kodlarında (2207.20.00.10.15 ve 2207.20.00.90.15) uygulanır.
+export const TAGYIR_ETIL_ALKOL = Object.freeze(['220720001001', '220720001009', '220720001014', '220720009013', '220720009014']);
+// Listedeki pozisyonun “hariç” tuttuğu ve ayrı satırı da olmayan kodlar: III sayılı listede değildir. Tutar yazılmaz, sıfır da sayılmaz.
+export const UCUNCU_LISTE_HARIC = Object.freeze(['220430', ...TAGYIR_ETIL_ALKOL, '22089091', '22089099', '240391', '24039990']);
 // 2402.20 (sigara) KEMT'in sigara yardımcısıyla hesaplanır (data/rates.js EXCISE_RATES).
 export const UCUNCU_LISTE_SIGARA = '2402.20';

@@ -1,5 +1,45 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: Araştırma’da menşe seçimi
+
+- Ülke adı veya Ticaret Bakanlığı’nın üç haneli ülke kodu ile ara. Ülke listesinde kod adın solunda gösterilir.
+- Ülkeyi seçince Vergiler kartındaki GV ve İGV, işlem tarihi ve seçili menşeye göre yenilenir. Diğer Ülkeler oranı karşılaştırma için ayrı kalır. Tercihli menşe şartları korunur, bilinmeyen oran sıfıra çevrilmez. Hesap motoru ve vergi oranı tabloları değiştirilmedi.
+- İndirimli İGV notu, A.TR’nin menşeyi göstermediğini ve tek başına yetmediğini açıkça yazar (3351 sayılı Karar m.2/2).
+- İndirimli oranın altında “şartlı oran” yazar. Gereken belge artık seçilen ülkenin anlaşmasına göre gösterilir (ör. Güney Kore’de menşe beyanı, AB sanayi ürününde A.TR); rejim belli değilse belge adı yazılmaz.
+- İndirimi olmayan menşede, eşyanın AB’den A.TR ile gelmesi halinde GV ve İGV’nin farklı sonuç vereceği açıklanır.
+
+## 28.12.2026: Akaryakıt, taşıt ve cep telefonunda ÖTV hesabı
+
+- Araştırma'nın ÖTV bölümündeki ve sörf ayrıntısındaki “Hızlı ÖTV hesapla” artık akaryakıt, solvent, madeni yağ, taşıt ve cep telefonu kodlarında da açılıyor. Alanlar koda ve verilen cevaba göre değişiyor.
+- Akaryakıtta litre, kilogram ya da standart metreküp başına tutar; taşıtta motor, silindir hacmi, güç ve matrah dilimi ile 87.03'teki en az vergi (100.000 TL, L sınıfında 30.000 TL); telefonda matrah dilimi ve cihaz başına en az 456 TL kullanılıyor.
+- Verginin ne zaman ve kimden alındığı yazıyor: akaryakıtta ve tescile tabi taşıtta gümrükte ödenmez.
+- Karşılığı kesin olmayan durumlarda tutar verilmiyor, “Doğrulanmadı” yazıyor (akıllı saat, HVO ve GTL motorin, 2710.20.11'deki damıtık denizcilik yakıtı, menzil artırıcı motorlu elektrikli otomobil ve iki satıra birden uyan bazı taşıtlar).
+- Listede eski kodla duran yakıt, telefon ve çekicilerde sonuç “Ön hesap ÖTV (kod eşleşmesi doğrulanmadı)” diye yazıyor. 87.04 ve 87.05'te önce tescil durumu soruluyor.
+- Tutarlar 31.12.2026'ya kadar geçerli; 2027 tutarları işlenmeden hesap açılmaz. KEMT ve Vergi Masası değişmedi. Veri: `data/otv-ozel-listeler.js`.
+
+## 28.12.2026: Takip listesi alkol ve tütünde oran değişikliğini gizlemiyor
+
+- Eski kayıttaki ÖTV oranı bugünkünden farklıysa haber çıkıyor (ör. %50 → %42), aynıysa çıkmıyor. Eski kayıtta hiç olmayan maktu tutar “değişti” diye gösterilmiyor. Oranı aynı kalan eski kayıt yeni yazılışa çevriliyor; böylece sonraki tutar değişikliği de görünüyor.
+- 2207.20.00.10.15 ve 2207.20.00.90.15'te hızlı ÖTV hesabının yanında, kodun ithal edilemeyecek ürünler listesinde olduğu yazıyor (2026/19 sayılı Tebliğ m.7, Ek-3). Oran ve tutar verisi değişmedi.
+
+## 28.12.2026: Denatüre alkolde yanlış ÖTV düzeltildi
+
+- 2207.20'deki 5 tağyir (denatüre) edilmiş etil alkol kodunda Vergi Masası ve KEMT alkollü içki vergisini (saf alkol litresi başına 2.227,9277 TL) yazıyordu. III sayılı liste bu eşyayı hariç tuttuğu için artık tutar yazılmıyor: ÖTV “Doğrulanmadı” kalıyor, sıfır sayılmıyor, elle girilebiliyor.
+- Kodlar: 2207.20.00.10.01, 2207.20.00.10.09, 2207.20.00.10.14, 2207.20.00.90.13, 2207.20.00.90.14. Aynı pozisyondaki alkollü içki kodları (…10.15 ve …90.15) değişmedi. Tutar ve oranlar değişmedi.
+
+## 28.12.2026: ÖTV özel ve hızlı ÖTV hesabı
+
+- GTİP sörfünde alkol, tütün, akaryakıt, taşıt ve cep telefonu gibi tek oranla hesaplanmayan kodlarda etiket “ÖTV özel” yazıyor; altında nedeni ve varsa tutarları açıklanıyor. Bira ve sigara önceden yalnız nispi oranla (%63, %42) görünüyordu.
+- Araştırma'nın ÖTV bölümünde ve sörf ayrıntısında, tutarı sitede olan alkol ve tütün kodları için “Hızlı ÖTV hesapla” açıldı. Akaryakıt, taşıt ve cep telefonunda hesap yapılmıyor, sebebi yazıyor; tutar tahmin edilmiyor.
+- Akaryakıt, taşıt ve telefonda yanlışlıkla görünen “III sayılı listede satır yok” notu kalktı. Araştırma kartındaki KEMT bağlantısı kaldırıldı.
+- 2207.20'deki tağyir edilmiş etil alkol kodlarında (5 kod) liste bu eşyayı hariç tuttuğu için Araştırma ve sörfte alkollü içki tutarı gösterilmiyor, “Doğrulanmadı” yazıyor.
+- Takip listesinde yeni yazılış değişiklik haberi üretmez. Oran ve tutar verisi değişmedi.
+
+## 28.12.2026: Drive yedeği yeniden çalışıyor
+
+- Site büyüyünce tek zip, Drive bağlantısının yükleme sınırını aşıyor ve yedek alınamıyordu. `scripts/yedek.py` artık site dosyalarını da en çok 6 MB'lık parçalara bölüyor, parçaları geri okuyup depoyla karşılaştırıyor.
+- Yedek ayda bire indi (her ayın 1'i). Site dosyaları değişmedi.
+
 ## 27.12.2026: Rehberlere “BTB başvurusu”
 
 - Ürünün gümrük kodunu resmen sormanın yolu: hazırlık, yetkili altı bölge müdürlüğü, internetten ve kâğıt formla başvuru, 3 aylık sonuç süresi, itiraz, 6 yıllık geçerlilik. Site aramasından “btb başvurusu” ile açılır.
@@ -28,6 +68,12 @@
 
 - Vergi Masası'nda saat, tuz, rom gibi maktu ya da bileşik vergili kodlarda ve tarım payında avro kuru artık TCMB kaydından doluyor: vergiye esas tarihten önceki son bültenin döviz satış kuru. Elle yazılan kur ezilmiyor; kıymet avroysa kıymetin kuru kullanılıyor.
 - Bu vergilerin hangi kurla çevrileceğini açıkça yazan resmî metin bulunamadı; kıymetin kuralı uygulanıyor. Tutar vergi satırında, toplamda, kalem listesinde ve KEMT'e aktarılan kalemde “ön hesap” olarak işaretleniyor; kuru elle yazınca işaret kalkıyor. Kur alınamazsa vergi sıfır sayılmıyor, kur elle isteniyor.
+
+## 27.12.2026: Akademi derslerinde doğal ses
+
+- Ses kaydı hazır olan ders, “Dersi dinle” deyince cihazın sesi yerine yapay zekâyla üretilmiş doğal erkek sesle (Supertonic 3) okunuyor. İlk 24 konu: 657, Anayasa, 4458, 4982, 3071, 2577, 5176 ve Disiplin Yönetmeliği’nin bütün konuları ile 3628’in mal bildirimi konusu. Kaydı olmayan dersler cihazın sesiyle okunmaya devam ediyor.
+- Dersin metni değişirse eski kayıt çalınmıyor. Sesin yapay olduğu ve lisansı düğmenin yanında yazıyor.
+- Düzeltme: sesli okuma, anlatım düzeyi düğmelerinin adlarını ders metni gibi okuyordu; artık atlıyor.
 
 ## 26.12.2026: Ülke karşılaştırmasında damping ve vergi tutarı
 

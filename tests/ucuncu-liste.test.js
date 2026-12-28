@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
+import { readFileSync } from 'node:fs';
+import { TAGYIR_ETIL_ALKOL } from '../data/ucuncu-liste.js';
+import { ucuncuListeBul, ucuncuListeMetni, maktuTabani, tagyirNedeni } from '../modules/ucuncu-liste.js';
 import { vergiOzeti } from '../modules/gtip-karti.js';
 
 const bir = (g, t = '2026-12-19') => ucuncuListeBul(g, t);
@@ -22,6 +24,15 @@ test('bira: 13.12.2026 öncesi Temmuz tutarı, sonrası 12129 sayılı Karar', (
 test('hariç kodlar ve kontrol aralığı dışı: kayıt yok (tahmin yok)', () => {
   for (const g of ['220430100000', '220890910000', '240391000000', '240399900000']) assert.deepEqual(bir(g), []);
   assert.deepEqual(bir('220830300000', '2027-01-04'), []);
+});
+
+test('2207.20: hariç tutulan denatüre etil alkolde satır yok, alkollü içkide var', () => {
+  // Kod kümesi cetvelden okunur: yeni bir etil alkol kodu eklenirse test uyarır.
+  const kodlar = JSON.stringify(JSON.parse(readFileSync(new URL('../data/tgtc/2.json', import.meta.url), 'utf8'))).match(/(?<=\[")220720\d{6}(?=")/g);
+  assert.deepEqual(kodlar.filter(k => !bir(k).length).sort(), [...TAGYIR_ETIL_ALKOL].sort());
+  assert.deepEqual(kodlar.filter(k => bir(k).length).sort(), ['220720001015', '220720009015']);
+  for (const k of TAGYIR_ETIL_ALKOL) assert.match(tagyirNedeni(k), /^Doğrulanmadı/);
+  assert.equal(tagyirNedeni('220720001015'), '');
 });
 
 test('tütün: maktu tabanı; 2402.90 iki satır', () => {

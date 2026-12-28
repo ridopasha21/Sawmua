@@ -1,8 +1,9 @@
 import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
+import { hizliOtvPanel, ozelListePanel } from '../modules/hizli-otv.js';
 import { sorfCevrimdisi } from './cevrimdisi.js';
 import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
-import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=excel-sutun';
+import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=ozel-otv-1';
 import { ebtiEsle, ebtiPanel } from '../modules/ebti.js';
 import { crossEsle, crossPanel } from '../modules/cross.js';
 import { kullanilmisBul } from '../modules/kullanilmis.js';
@@ -198,6 +199,7 @@ function satirCiz(r) {
   const vergi = el('div', '', 'sorf-vergiler');
   for (const t of VERGILER) { const x = r.ozet.vergi[t]; const c = el('span', '', 'sorf-vergi v-' + x.durum); c.append(el('b', t), ' ' + x.metin); if (x.durum === 'uygulanmaz') c.title = 'uygulanmaz'; vergi.append(c); }
   const rozet = el('div', '', 'sorf-rozetler');
+  const otv = r.ozet.vergi.ÖTV;
   for (const o of ONLEMLER) {
     const x = r.ozet.onlem[o.id]; if (!['var', 'olasi', 'kontrol', 'yuklenemedi'].includes(x.durum)) continue;
     const c = el('span', o.kisa + (x.etiket ? ' ' + x.etiket : '') + (x.durum === 'var' ? '' : ' · ' + DURUM_YAZI[x.durum]), 'sorf-rozet r-' + x.durum);
@@ -219,6 +221,7 @@ function satirCiz(r) {
   const vergiDayanakKayitlari = vergiDayanaklari(r.gtip, tarih);
   if (vergiDayanakKayitlari.length) rozet.append(el('span', 'Vergi dayanağı', 'sorf-rozet r-var'));
   ozet.append(bas, yol, vergi, rozet);
+  if (otv.neden) { const p = el('p', '', 'sorf-otv-neden'); p.append(el('b', 'Neden özel?'), ' ' + otv.neden); ozet.append(p); }
   const kunyeler = vergiKunyeOzeti(vergiDayanakKayitlari);
   if (kunyeler) ozet.append(kunyeler);
   d.append(ozet);
@@ -231,6 +234,8 @@ function ayrinti(r, vergiDayanakKayitlari) {
   const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip });
   arastirmaHedefi(a);
   k.append(a);
+  const otvHesap = hizliOtvPanel(r.ozet.vergi.ÖTV.ozelSatirlar, r.ozet.vergi.ÖTV.ithalNotu) ?? ozelListePanel(r.ozet.vergi.ÖTV.ozelListe);
+  if (otvHesap) k.append(otvHesap);
   const tanit = el('div'); k.append(tanit); // Görsel tanıtım kartı: yalnız hazır anlatımı olan kodda.
   import('../tanitim/kart.js').then(m => { const t = m.tanitimKarti(r.gtip); if (t) tanit.replaceWith(t); else tanit.remove(); }).catch(() => tanit.remove());
   const ul = el('ul');

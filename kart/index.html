@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=takip-1"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=takip-1"></script></head>
+<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=takip-1"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><link rel="stylesheet" href="../modules/hizli-otv.css?v=2"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=ozel-otv-4"></script></head>
 <body><main id="workspace" class="workspace kart-sayfa">
 <header class="kart-ust no-print">
   <div class="kart-kimlik">
@@ -76,7 +76,6 @@
         <div class="kart-eylem">
           <button type="button" id="takip">Takibe al</button>
           <button type="button" id="kopyala">GTİP’i kopyala</button>
-          <a class="action" href="../kemt/">KEMT varakasına geç</a>
           <nav class="komsu" aria-label="Komşu kodlar"><a class="action" id="onceki" rel="prev"></a><a class="action" id="sonraki" rel="next"></a></nav>
         </div>
         <div id="kod-degisim" class="kod-degisim" role="status" hidden></div>
@@ -92,7 +91,13 @@
       <section class="kart-panel panel-vergi bolum-karti ton-vergi" id="vergi-bolum" tabindex="-1" aria-labelledby="vergi-baslik">
         <div class="panel-bas">
           <h2 id="vergi-baslik">Vergiler</h2>
-          <label class="kart-mense">Menşe ülke<select id="mense"><option value="">Diğer Ülkeler</option></select></label>
+          <div class="kart-mense">
+            <label for="mense-ara">Ülke adı veya koduyla ara</label>
+            <input id="mense-ara" type="search" enterkeyhint="search" placeholder="Ör. Almanya veya 004" autocomplete="off" aria-controls="mense" aria-describedby="mense-ara-durum">
+            <label for="mense">Menşe ülke</label>
+            <select id="mense"><option value="">Diğer Ülkeler</option></select>
+            <small id="mense-ara-durum" role="status"></small>
+          </div>
         </div>
         <p class="muted" id="vergi-not"></p>
         <p class="degisim" id="kapsam-uyari" role="status" hidden></p>

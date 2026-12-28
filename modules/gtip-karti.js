@@ -3,8 +3,9 @@
 import { gtipTaxes, taxGuidance, taxRateText, taxPeriodText } from './gtip-tax.js';
 import { tabloKapsami } from './gumruk-tablosu.js';
 import { ozgulMetni, ozgulSatir } from './ozgul-gv.js';
+import { ozelListeBul } from './otv-ozel-listeler.js';
 import { SON_DONEM } from './donem.js';
-import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, BIRIM_ADI } from './ucuncu-liste.js';
+import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, ucuncuListeNedeni, tagyirNedeni, BIRIM_ADI } from './ucuncu-liste.js';
 
 export const TURLER = ['GV', 'İGV', 'ÖTV', 'KDV'];
 export const noktali = d => d.slice(0, 4) + '.' + d.slice(4).match(/../g).join('.');
@@ -16,6 +17,26 @@ export function komsular(kodlar, gtip) {
   return { onceki: kodlar[i - 1] ?? null, sonraki: kodlar[i + 1] ?? null };
 }
 
+// Tek satırı olmayan özel ÖTV: neden özel olduğu yazılır; akaryakıt, taşıt ve telefonda hesap tanımı (ozelListe) eklenir.
+// Hesap yapılamıyorsa sebebi (hesapYok) yazılır, tutar tahmin edilmez.
+const TUTAR_YOK = 'Bu tarih için doğrulanmış tutar sitede yok.';
+// 2026/19 sayılı Tebliğ m.7 ve Ek-3 (“İthal edilemeyecek ürünler”) bu iki kodu koşulsuz sayar; ÖTV satırı ayrıca durur.
+const ITHAL_EDILEMEZ = new Set(['220720001015', '220720009015']);
+const ITHAL_NOTU = 'Bu kod, 2026/19 sayılı Tebliğ’in ithal edilemeyecek ürünler listesinde (m.7, Ek-3). Hesap yalnız ÖTV tutarını gösterir, ithal edilebileceği anlamına gelmez.';
+// 2207.20 satırı “tağyir (denatüre) edilmiş etil alkol hariç” der; pozisyondaki etil alkol kodlarında alkollü içki tutarı gösterilmez.
+function otvHesapsiz(d, r, tarih) {
+  const neden = tagyirNedeni(d);
+  if (neden) return { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source, neden, hesapYok: 'Listedeki tutar yalnız bu pozisyondaki alkollü içkiler için.', aciklama: neden + ' Kesin durum için listeyi kontrol et; tutar tahmin edilmez.' };
+  const satirYok = r.liste === 'otv3' && !ucuncuListedeMi(d);
+  const liste = r.liste === 'otv3' ? null : ozelListeBul(d, tarih);
+  return { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source,
+    neden: satirYok ? 'Doğrulanmadı: III sayılı listede bu kod için satır yok; pozisyonun hariç tuttuğu kod olabilir.' : r.message.split(/(?<=\.)\s/)[0],
+    hesapYok: satirYok ? 'III sayılı listede bu kod için satır yok.' : liste ? liste.yok : TUTAR_YOK,
+    ...(liste && !liste.yok ? { ozelListe: liste } : {}),
+    // “Tutarı gir / özel hesabı kullan” sözü KEMT ve Vergi Masası içindir; kartta öyle bir kutu yok.
+    aciklama: r.message.replace(/ (Özel hesabı kullan|Doğrulanmış tutarı gir)[^.]*\./g, '') + (satirYok ? ' III sayılı listenin güncel hâlinde (GİB, 13.12.2026) bu kod için satır yok: pozisyonun hariç tuttuğu kod olabilir. Kesin durum için listeyi kontrol et; tutar tahmin edilmez.' : '') };
+}
+
 // Her vergi türü için tek satırlık özet: kesin oran, seçim, özel hesap veya kayıt yok.
 export function vergiOzeti(gtip, tarih) {
   const d = String(gtip).replace(/\D/g, '');
@@ -23,6 +44,19 @@ export function vergiOzeti(gtip, tarih) {
   const g = noktali(d), kayitlar = gtipTaxes(g, tarih), rehber = taxGuidance(g, tarih);
   return Object.fromEntries(TURLER.map(tur => {
     const k = kayitlar.find(r => r.kind === tur);
+    // III sayılı liste: nispi oranı olan bira ve sigara da tek oranlı vergi değildir.
+    if (tur === 'ÖTV' && !k?.notApplicable) {
+      let u = ucuncuListeBul(d, tarih);
+      if (k?.method === 'sigara') u = [{ gtip: k.gtip, cetvel: 'B', ad: 'Tütün içeren sigaralar', oran: k.percent,
+        asgari: k.minimum, birim: 'adet', maktu: k.specific, maktuBirim: 'adet',
+        baslangic: k.start, bitis: k.checkedThrough, dayanak: k.authority, kaynak: k.source }];
+      if (u.length) return [tur, { durum: 'ozel', iii: true, ozelSatirlar: u, neden: ucuncuListeNedeni(u), ...(ITHAL_EDILEMEZ.has(d) ? { ithalNotu: ITHAL_NOTU } : {}),
+        oran: u.length === 1 ? u[0].oran : null,
+        metin: 'III sayılı liste: ' + u.map(x => (u.length > 1 ? x.ad + ': ' : '') + ucuncuListeMetni(x)).join(' · '),
+        dayanak: u[0].dayanak, kaynak: u[0].kaynak, sure: u[0].baslangic.split('-').reverse().join('.') + ' – ' + u[0].bitis.split('-').reverse().join('.'),
+        aciklama: (u.length > 1 ? 'Eşyanın cinsine göre satır seçilir. ' : '') + 'Özel ÖTV: nispi ve asgari maktu tutarlardan yüksek olan alınır' +
+          (u.some(x => x.maktu) ? '; ayrıca maktu tutar eklenir' : '') + '. Asgari maktu birimi: ' + [...new Set(u.map(x => BIRIM_ADI[x.birim]))].join(', ') + '.' }];
+    }
     if (k) return [tur, { durum: k.notApplicable ? 'uygulanmaz' : 'oran', metin: taxRateText(k), oran: k.percent,
       dayanak: k.authority, kaynak: k.source, sure: taxPeriodText(k), dipnotlar: k.footnotes ?? [] }];
     const oz = tur === 'GV' ? ozgulSatir(d, tarih) : null;
@@ -32,27 +66,40 @@ export function vergiOzeti(gtip, tarih) {
     const r = rehber.find(x => x.kind === tur);
     if (r?.choices) return [tur, { durum: 'secim', metin: 'eşyanın niteliğine bağlı: ' + r.choices.map(c => c.label + ' %' + c.percent.replace('.', ',')).join(' · '),
       dayanak: r.authority, kaynak: r.source, aciklama: r.message, secenekler: r.choices }];
-    if (r && tur === 'ÖTV') {
-      const u = ucuncuListeBul(d, tarih);
-      if (u.length) return [tur, { durum: 'ozel', metin: 'III sayılı liste: ' + u.map(x => (u.length > 1 ? x.ad + ': ' : '') + ucuncuListeMetni(x)).join(' · '),
-        dayanak: u[0].dayanak, kaynak: u[0].kaynak, sure: u[0].baslangic.split('-').reverse().join('.') + ' – ' + u[0].bitis.split('-').reverse().join('.'),
-        aciklama: (u.length > 1 ? 'Eşyanın cinsine göre satır seçilir. ' : '') + 'Vergi, nispi tutar ile asgari maktu tutarın büyüğüdür' +
-          (u.some(x => x.maktu) ? '; tütün mamullerinde maktu tutar buna eklenir' : '') + '. Asgari maktu birimi: ' + [...new Set(u.map(x => BIRIM_ADI[x.birim]))].join(', ') +
-          '. KEMT varakasında “Özel ÖTV” hesabı bu değerlerle kendiliğinden dolar.' }];
-      if (!ucuncuListedeMi(d)) return [tur, { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source,
-        aciklama: r.message + ' III sayılı listenin güncel hâlinde (GİB, 13.12.2026) bu kod için satır yok: pozisyonun hariç tuttuğu kod olabilir. Kesin durum için listeyi kontrol et; tutar tahmin edilmez.' }];
-    }
+    if (r && tur === 'ÖTV') return [tur, otvHesapsiz(d, r, tarih)];
     if (r) return [tur, { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source, aciklama: r.message }];
     return [tur, { durum: 'yok', metin: 'bu tarih için otomatik kayıt yok', aciklama: 'Sıfır sayılmaz. Bileşik veya maktu oran ya da doğrulama penceresinin dışı olabilir; TARA’dan kontrol et.' }];
   }));
 }
 
 // Takip listesi için karşılaştırılabilir kısa oran imzası.
-export const oranImzasi = ozet => Object.fromEntries(TURLER.map(t => [t, ozet?.[t]?.durum === 'oran' || ozet?.[t]?.durum === 'uygulanmaz' || ozet?.[t]?.ozgul ? ozet[t].metin : ozet?.[t]?.durum ?? 'yok']));
+export const oranImzasi = ozet => Object.fromEntries(TURLER.map(t => [t, ozet?.[t]?.durum === 'oran' || ozet?.[t]?.durum === 'uygulanmaz' || ozet?.[t]?.ozgul || ozet?.[t]?.iii ? ozet[t].metin : ozet?.[t]?.durum ?? 'yok']));
 
 // Şu an kaydı olmayan oran (yeni yılın verisi işlenmemiş olabilir) değişiklik sayılmaz.
+// Alkol ve tütünde eski kayıt üç türlü olabilir: “ozel”, yalnız nispi oran (“%42”) ya da tutarların eski yazılışı.
+// Yalnız eski kayıtta bulunan sayılar karşılaştırılır; orada hiç olmayan maktu tutar değişti sayılmaz.
+const III = 'III sayılı liste: ';
+const sayilar = s => (s.match(/\d[\d.]*(,\d+)?/g) ?? []).map(x => Number(x.replace(/\./g, '').replace(',', '.')));
+const yalnizNispi = s => /^%[\d.,]+$/.test(s);
+/** Eski yazılışlı ÖTV kaydının yeni yazılıştaki karşılığı: { ayni, yeni }. Yazılış aynıysa ya da kayıt III sayılı liste değilse null. */
+function yaziGecisi(eski, yeni) {
+  if (eski == null || !String(yeni).startsWith(III) || String(eski).startsWith(III)) return null;
+  if (eski === 'ozel' || eski === 'yok') return { ayni: true, yeni };
+  const metin = yeni.slice(III.length);
+  const kisa = yalnizNispi(eski) && metin.startsWith('%') ? metin.split(' · ')[0] : metin;
+  return { ayni: String(sayilar(eski)) === String(sayilar(kisa)), yeni: kisa };
+}
 export function takipFarki(onceki, simdi) {
-  return TURLER.filter(t => (simdi?.[t] ?? 'yok') !== 'yok' && (onceki?.[t] ?? null) !== simdi[t]).map(t => ({ tur: t, eski: onceki?.[t] ?? '—', yeni: simdi?.[t] ?? '—' }));
+  return TURLER.flatMap(t => {
+    const eski = onceki?.[t] ?? null, yeni = simdi?.[t] ?? 'yok', gecis = yaziGecisi(eski, yeni);
+    if (yeni === 'yok' || eski === yeni || gecis?.ayni) return [];
+    return [{ tur: t, eski: eski ?? '—', yeni: gecis?.yeni ?? yeni }];
+  });
+}
+/** Oranı aynı kalan eski yazılışlı kaydı yeni yazılışa çevirir; yoksa sonraki tutar değişikliği görünmez. Gerek yoksa aynı nesne döner. */
+export function yaziTazele(kayit, simdi) {
+  const son = kayit.son ?? {}, eskiler = TURLER.filter(t => yaziGecisi(son[t], simdi[t])?.ayni);
+  return eskiler.length ? { ...kayit, son: { ...son, ...Object.fromEntries(eskiler.map(t => [t, simdi[t]])) } } : kayit;
 }
 
 // Kartın altındaki “veriler güncel” satırı.
