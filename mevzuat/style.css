@@ -83,7 +83,7 @@ a.mvz-cip{display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;b
 .mvz-eski-tarih input{width:100%;max-width:220px;min-height:44px;box-sizing:border-box}
 .mvz-eski .mvz-cip{background:var(--panel);font-variant-numeric:tabular-nums}.mvz-eski .mvz-cip[aria-pressed=true]{background:var(--link)}
 .mvz-eski-metin{margin:12px 0 0}
-.mvz-eski-donem{font-weight:650}
+.mvz-eski-donem,.mvz-eski-baslik{font-weight:650}
 .mvz-eski blockquote{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--warning);border-radius:8px;background:var(--panel)}
 .mvz-eski blockquote p{font-size:.94rem;line-height:1.62;max-width:72ch}.mvz-eski blockquote p:last-child{margin:0}
 @media(min-width:1100px){

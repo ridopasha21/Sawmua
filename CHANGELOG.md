@@ -50,6 +50,12 @@
 - Rehberler’e “Haklarım: vergiye itiraz ve iade” eklendi: itiraz, uzlaşma, dava, geri verme ve internet alışverişinde iade; süre ve makamlarıyla. Süreler kitaplıktaki metne testle bağlıdır (`tests/rehber-haklarim.test.js`).
 - Kesinleşmeyen üç nokta sayfada “Doğrulanmadı” yazıyor. Vergi ve hesap değişmedi.
 
+## 27.12.2026: Gümrük Yönetmeliği maddelerinin eski hâlleri
+
+- Mevzuat'ta Gümrük Yönetmeliği'nin 07.10.2009'dan bugüne değişen, eklenen ve kaldırılan 381 maddesi için işlem tarihine göre metin: ilk metin ve 56 değişiklik yönetmeliği Resmî Gazete'den sırayla işlendi. Son metinler bugünkü resmî metinle karşılaştırıldı; yedi maddedeki fark ekranda açıklanıyor.
+- Yayımından sonra yürürlüğe giren değişiklikler yürürlük gününden başlar. Danıştay kararları resmî metnin dipnotlarından alındı; günü yazmayan karar ayrı durur, seçilen günün sonucuna katılmaz. İki resmî kaynağın ayrıldığı dönemde (m.332, 574–578) metin kesin yazılmaz.
+- Yönetmeliğin ekleri (Ek-1, Ek-82 vb.) ve öteki yönetmelikler kapsamda değil. Oran, tutar ve hesap değişmedi.
+
 ## 27.12.2026: Maktu ve bileşik gümrük vergisi (76 kod)
 
 - Saat, vermut, etil alkol, rom, tuz, el halısı, düz cam, sinema filmi gibi 76 kodda gümrük vergisi yalnız yüzdeyle alınmıyor (ör. 10,9 €/hl; %4,5, en az 0,3 ve en çok 0,8 €/adet). Bu kodlarda oran artık 3350 sayılı Karar'ın (II) sayılı listesinden geliyor.
