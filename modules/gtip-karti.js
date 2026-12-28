@@ -5,7 +5,7 @@ import { tabloKapsami } from './gumruk-tablosu.js';
 import { ozgulMetni, ozgulSatir } from './ozgul-gv.js';
 import { ozelListeBul } from './otv-ozel-listeler.js';
 import { SON_DONEM } from './donem.js';
-import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, ucuncuListeNedeni, BIRIM_ADI } from './ucuncu-liste.js';
+import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, ucuncuListeNedeni, tagyirNedeni, BIRIM_ADI } from './ucuncu-liste.js';
 
 export const TURLER = ['GV', 'İGV', 'ÖTV', 'KDV'];
 export const noktali = d => d.slice(0, 4) + '.' + d.slice(4).match(/../g).join('.');
@@ -21,10 +21,9 @@ export function komsular(kodlar, gtip) {
 // Hesap yapılamıyorsa sebebi (hesapYok) yazılır, tutar tahmin edilmez.
 const TUTAR_YOK = 'Bu tarih için doğrulanmış tutar sitede yok.';
 // 2207.20 satırı “tağyir (denatüre) edilmiş etil alkol hariç” der; pozisyondaki etil alkol kodlarında alkollü içki tutarı gösterilmez.
-const TAGYIR_ETIL_ALKOL = new Set(['220720001001', '220720001009', '220720001014', '220720009013', '220720009014']);
 function otvHesapsiz(d, r, tarih) {
-  if (TAGYIR_ETIL_ALKOL.has(d)) { const neden = 'Doğrulanmadı: III sayılı listedeki 2207.20 satırı tağyir (denatüre) edilmiş etil alkolü hariç tutuyor.';
-    return { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source, neden, hesapYok: 'Listedeki tutar yalnız bu pozisyondaki alkollü içkiler için.', aciklama: neden + ' Kesin durum için listeyi kontrol et; tutar tahmin edilmez.' }; }
+  const neden = tagyirNedeni(d);
+  if (neden) return { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source, neden, hesapYok: 'Listedeki tutar yalnız bu pozisyondaki alkollü içkiler için.', aciklama: neden + ' Kesin durum için listeyi kontrol et; tutar tahmin edilmez.' };
   const satirYok = r.liste === 'otv3' && !ucuncuListedeMi(d);
   const liste = r.liste === 'otv3' ? null : ozelListeBul(d, tarih);
   return { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source,
@@ -44,7 +43,7 @@ export function vergiOzeti(gtip, tarih) {
     const k = kayitlar.find(r => r.kind === tur);
     // III sayılı liste: nispi oranı olan bira ve sigara da tek oranlı vergi değildir.
     if (tur === 'ÖTV' && !k?.notApplicable) {
-      let u = TAGYIR_ETIL_ALKOL.has(d) ? [] : ucuncuListeBul(d, tarih);
+      let u = ucuncuListeBul(d, tarih);
       if (k?.method === 'sigara') u = [{ gtip: k.gtip, cetvel: 'B', ad: 'Tütün içeren sigaralar', oran: k.percent,
         asgari: k.minimum, birim: 'adet', maktu: k.specific, maktuBirim: 'adet',
         baslangic: k.start, bitis: k.checkedThrough, dayanak: k.authority, kaynak: k.source }];

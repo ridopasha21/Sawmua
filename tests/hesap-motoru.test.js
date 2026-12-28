@@ -91,3 +91,13 @@ test('KEMT satırı: belge toplamı masadaki sonuçla aynı; eksik kalem aktarı
   assert.equal(asTl(sums.value.amount), '18.690,00'); assert.equal(reportTotals(items, 'İthalat').firstUnchecked, -1);
   assert.throws(() => kemtSatiri(h({ kiymet: '100' })), /aktarılamaz/);
 });
+test('denatüre etil alkolde içki ÖTV’si yazılmaz: ÖTV ve KDV eksik kalır, elle tutar korunur', () => {
+  const x = { kiymet: '1000', miktar: '10', birim: 'litre', derece: '96' };
+  for (const gtip of ['2207.20.00.10.01', '2207.20.00.10.09', '2207.20.00.10.14', '2207.20.00.90.13', '2207.20.00.90.14']) {
+    const s = h({ ...x, gtip });
+    assert.equal(s.tamam, false); assert.equal(s.deger, null); assert.equal(t(s, 'otvTotal'), null, gtip); assert.equal(t(s, 'kdv'), null);
+    assert.match(s.eksik.find(e => e.key === 'otvTotal').neden, /^Doğrulanmadı.*denatüre/);
+    assert.equal(t(h({ ...x, gtip, elle: { gv: { oran: '10' }, otvTotal: { tutar: '50' } } }), 'kdv'), '230,00');
+  }
+  assert.equal(t(h({ ...x, gtip: '2207.20.00.10.15' }), 'otvTotal'), '21.388,11');
+});

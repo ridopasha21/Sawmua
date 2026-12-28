@@ -409,3 +409,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Denetlenecek: bu üç dayanak ve varsa Bakanlığın maktu vergi ya da tarım payı kuru hakkındaki yazısı. Oranlar ve tutar formülleri değişmedi.
 - Maviş'in ilk denetiminden sonra: kullanıcının yazmadığı kurla (TCMB önerisi ya da avro kıymetin kuru) çıkan tutar `kurOneri` / `kurOnHesap` ile işaretlenir; vergi satırında, durumda, toplamda, kalem listesinde ve dökümde “Ön hesap: avro kuru doğrulanmadı” yazar. Elle yazılan avro kurunda uyarı yoktur.
 - `kemt/app.js`, `kemt/index.html`: aktarılan kalemde `_savedCalc.avroKuru` kalemin penceresinde ve “İmzadan önce bak” listesinde uyarır; GV ya da tarım payı tutarı gerçekten değişince kalkar, matrah ya da oran yazmak kaldırmaz (tutar önceliklidir). Sütunlar, hesap ve çıktı değişmedi.
+
+### 28.12.2026 · Claude → Maviş · Denatüre etil alkolde ÖTV
+
+- `data/ucuncu-liste.js`: 2207.20 satırının hariç tuttuğu 5 kod `TAGYIR_ETIL_ALKOL` olarak `UCUNCU_LISTE_HARIC`'e girdi; `modules/gtip-karti.js`'teki ayrı liste kalktı. Hiçbir tutar değişmedi.
+- Vergi Masası (`modules/hesap-motoru.js`) ve KEMT (`kemt/app.js`, yalnız uyarı metni) bu kodlarda “Doğrulanmadı” yazar; elle giriş açık. KEMT'in sütunları ve hesabı değişmedi.
+- Denetlenecek: 5 kodun denatüre etil alkol olduğu (2026 TGTC, 22. fasıl) ve hariç tutma cümlesi (GİB III sayılı liste, yürürlük 13.12.2026).

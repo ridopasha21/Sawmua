@@ -59,6 +59,15 @@ test('Eksik oran sıfır görünmez; kalem eklenir ama genel toplam kesinleşmez
   await expect(page.locator('#bildirim')).toContainText('1. kalem aktarılamaz');
 });
 
+test('Denatüre etil alkolde içki ÖTV’si yazılmaz, neden görünür', async ({ page }) => {
+  await page.goto('/hesap/');
+  await alan(page, 'gtip').fill('2207.20.00.10.01');
+  await alan(page, 'kiymet').fill('1000');
+  await expect(page.locator('#ozel-alan')).toBeHidden();
+  await expect(page.getByText(/Doğrulanmadı: III sayılı listedeki 2207\.20 satırı/).first()).toBeVisible();
+  await expect(page.getByLabel('ÖTV tutarı (TL)')).toHaveValue('');
+});
+
 test('Alkol, sigara, altın ve 235/3 aynı akışla hesaplanır', async ({ page }) => {
   await page.goto('/hesap/#alkol');
   await page.getByRole('button', { name: 'Viski', exact: true }).click();
