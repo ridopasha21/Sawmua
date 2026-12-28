@@ -70,6 +70,7 @@ const VERI_ALANI = { damping: 'tpsa', korunma: 'tpsa', ihtisas: 'ihtisas', denet
 /** Bir vergi özetinin kısa yazımı: “%6,5”, “seçimli”, “III liste”, “özel”, “kayıt yok”. */
 export function vergiKisa(o) {
   if (!o) return { metin: 'kayıt yok', durum: 'yok' };
+  if (o.tutunOtv) return o;
   if (o.durum === 'oran') return { metin: '%' + String(o.oran).replace('.', ','), durum: 'oran' };
   if (o.durum === 'uygulanmaz') return { metin: '–', durum: 'uygulanmaz' };
   if (o.durum === 'secim') return { metin: 'seçimli', durum: 'secim' };
