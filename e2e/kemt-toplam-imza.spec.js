@@ -241,3 +241,51 @@ test('Kültür kesintisinde otomatik sıfır yalnız kapsam dışı koda gelir; 
   await field('taxDate').fill('2026-12-18');
   await expect(field('culture-amount')).toHaveValue('7');
 });
+
+for (const viewport of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+  test(`KEMT 2404.11: ÖTV ayrı, boş tutar sıfır değil (${viewport.width}px)`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/kemt/');
+    await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
+    const d = page.locator('#row-dialog'), field = n => d.locator(`[name="${n}"]`);
+    await field('description').fill('Isıtılmış tütün');
+    await field('quantity').fill('1');
+    await field('unit').fill('paket');
+    await field('taxDate').fill('2026-12-28');
+    await field('gtip').fill('2404.11.00.00.00');
+    await field('directValue').fill('1000');
+    await d.getByRole('button', { name: 'Doğrulanmış CIF olarak kullan', exact: true }).click();
+    await expect(d.locator('#calc-rate-summary')).toContainText('GV %16,6');
+    await expect(d.locator('#calc-otv-status')).toHaveText('ÖTV oranı ve tutarı doğrulanmadı.');
+    await expect(d.locator('#calc-otv-rates')).toBeHidden();
+    await expect(d.locator('#calc-otv-2404-note')).toContainText('tek başına ÖTV alınmadığını göstermez');
+    await expect(d.locator('#calc-ozel-sec')).toBeHidden();
+    await expect(d.locator('#calc-otv-methods')).not.toHaveAttribute('open', '');
+    await expect(field('otvTotal-amount')).toHaveValue('');
+    await expect(d.getByRole('button', { name: 'Kaydet ve kapat', exact: true })).toBeDisabled();
+    await d.getByRole('button', { name: 'ÖTV tutarına git', exact: true }).click();
+    await expect(field('otvTotal-amount')).toBeFocused();
+    // Temsili manuel girdi; bu ürünün gerçek ÖTV tutarı değildir.
+    await field('otvTotal-amount').fill('80');
+    await expect(d.locator('#calc-otv-status')).toHaveText('Elle girilen ÖTV tutarı kullanılacak.');
+    await expect(d.locator('#calc-results')).toContainText('249,20');
+    await expect(d.getByRole('button', { name: 'Kaydet ve kapat', exact: true })).toBeEnabled();
+  });
+}
+
+test('KEMT ÖTV kartı doğrulanmış bileşenleri gösterir ve dönem dışına taşımaz', async ({ page }) => {
+  await page.goto('/kemt/');
+  await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
+  const d = page.locator('#row-dialog'), f = n => d.locator(`[name="${n}"]`), kart = d.locator('#calc-otv-rates');
+  await f('taxDate').fill('2026-12-28');
+  await f('gtip').fill('2402.20.90.00.18');
+  await expect(kart).toContainText('%42');
+  await expect(kart).toContainText('2,2953');
+  await expect(kart).toContainText('23,7404');
+  await expect(kart.getByRole('link')).toBeVisible();
+  await expect(f('otvTotal-rate')).toHaveValue('');
+  await f('gtip').fill('2208.30.30.00.00');
+  await expect(kart).toContainText('2.227,9277 TL/saf alkol litresi');
+  await f('taxDate').fill('2027-01-01');
+  await expect(kart).toBeHidden();
+});

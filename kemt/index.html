@@ -1,7 +1,7 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="./signatures.css">
 <title>KEMT varakası · sawmua</title>
-<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=ikinci-goz"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=kdv-notu-261225"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script><script type="module" src="../modules/ad-gtip-oneri.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=otv-oran-karti"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=otv-oran-karti"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script><script type="module" src="../modules/ad-gtip-oneri.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Gümrük çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../mevzuat/"><span class="nav-code">01</span> Mevzuat</a><a class="nav-link" href="../akademi/"><span class="nav-code">02</span> Akademi</a><a class="nav-link" href="../oyunlar/"><span class="nav-code">03</span> Oyunlar</a><a class="nav-link" href="../hesap/"><span class="nav-code">04</span> Vergi Masası</a><a class="nav-link" href="../kart/"><span class="nav-code">05</span> Araştırma</a><details class="nav-grup" open><summary class="nav-link"><span class="nav-code"></span> Muayene</summary><a class="nav-link" href="../kemt/" aria-current="page"><span class="nav-code">06</span> KEMT varakası</a><a class="nav-link" href="../avci/"><span class="nav-code">07</span> Tarife Karşılaştırma</a><a class="nav-link" href="../sorf/"><span class="nav-code">08</span> GTİP sörfü</a><a class="nav-link" href="../yolcu/"><span class="nav-code">09</span> Yolcu muayenesi</a><a class="nav-link" href="../tasit/"><span class="nav-code">10</span> Yabancı plakalı taşıt</a><a class="nav-link" href="../kargo/"><span class="nav-code">11</span> Hızlı kargo</a><a class="nav-link" href="../muayene-rehber/?mod=ihracat"><span class="nav-code">12</span> İhracat ve Özel Gümrük Rejimleri</a><a class="nav-link" href="../muayene-rehber/?mod=transit"><span class="nav-code">13</span> Transit Muayenesi ve NCTS</a><a class="nav-link" href="../mense/"><span class="nav-code">14</span> Menşe</a><a class="nav-link" href="../kiymet/"><span class="nav-code">15</span> Gümrük kıymeti</a></details></nav>
 <p class="sidebar-note">Oranlar resmî kaynaklı kayıtlardan gelir; kayıt yoksa alan boş kalır, sıfır sayılmaz.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a class="ust-ev" href="../" title="Ana sayfa"><span class="mark" aria-hidden="true">SM</span><span class="ust-marka">sawmua</span></a><span class="ust-sayfa">KEMT varakası</span></p>
@@ -105,12 +105,24 @@
 <small>GTİP ve tarih eşleşince doğrulanmış oranlar alanlara yazılır. Boş oran sıfır değildir.</small>
 <p id="calc-emy-note" class="muted" aria-live="polite"></p>
 <label class="check-label"><input type="checkbox" name="manualTariff"> Oranları elle gir</label>
-<p id="calc-tariff-note" class="muted" aria-live="polite"></p>
+<div id="calc-rate-summary" class="calc-rate-summary" aria-live="polite"></div>
+<div id="calc-rate-warning" class="warning" aria-live="polite" hidden></div>
+<details id="calc-rate-details" class="calc-direction"><summary>Tarife kaynakları ve notları</summary>
+<div id="calc-tariff-note" class="muted" aria-live="polite"></div>
+</details>
 <input type="hidden" name="avroKuru"><p id="calc-avro-kuru" class="warning" aria-live="polite" hidden></p>
 <div id="calc-gecen-yil" hidden><input type="hidden" name="gecenYil"><button id="calc-gecen-yil-doldur" type="button">Geçen yılın oranlarıyla doldur</button><p id="calc-gecen-yil-not" class="warning" aria-live="polite"></p></div>
-<div id="calc-otv-guide" class="muted"></div>
-<div id="calc-kdv-guide" class="muted"></div>
 <div id="calc-trt-guide" class="muted"></div>
+</fieldset>
+<fieldset id="calc-excise"><legend>ÖTV</legend>
+<p id="calc-otv-status" class="calc-otv-status" aria-live="polite"></p>
+<div id="calc-otv-rates" class="calc-otv-rates" aria-label="ÖTV oran ve tutarları" hidden></div>
+<p id="calc-otv-2404-note" class="muted" hidden>GİB’in 13.12.2026 tarihli III/B listesinde 24.04 için ayrı satır yok. Bu, tek başına ÖTV alınmadığını göstermez. Eski tarife koduyla eşya tanımı arasındaki bağlantıyı doğrulamak gerekir. <a href="https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=4760&amp;mevzuatTertip=5&amp;mevzuatTur=Kanun#page=1" target="_blank" rel="noopener noreferrer">4760 m.1/2</a> · <a href="https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/table-i_en.pdf#page=6" target="_blank" rel="noopener noreferrer">Eski ve yeni tarife kodları</a></p>
+<div id="calc-otv-manual" class="calc-otv-manual" hidden>
+<p>ÖTV uygulanıyorsa resmî kaynaktan doğruladığın tutarı gir. Uygulanmadığını doğruladıysan 0 TL yaz.</p>
+<button type="button" id="calc-otv-amount">ÖTV tutarına git</button>
+</div>
+<div id="calc-otv-guide" class="muted"></div>
 <div class="fields" id="calc-cig-fields" hidden>
 <label>Toplam sigara adedi<input type="number" name="exciseCount" min="1" step="1"></label>
 <label>Toplam perakende satış fiyatı (TL)<input type="number" name="exciseRetail" min="0" step="0.01"></label>
@@ -120,7 +132,8 @@
 <label>Alkol derecesi (%)<input type="number" name="exciseAbv" min="0" max="100" step="any"></label>
 <label>ÖTV hariç ithalat KDV matrahı (TL, otomatik matrah açıkken isteğe bağlı)<input type="number" name="exciseImportBase" min="0" step="0.01"></label>
 </div>
-<label class="check-label"><input type="checkbox" name="pureSpecific"> Sadece maktu ÖTV: doğruladığım birim tutarı kullan</label>
+<details id="calc-otv-methods" class="calc-direction"><summary>Diğer ÖTV hesap yöntemleri</summary>
+<label class="check-label"><input type="checkbox" name="pureSpecific" aria-controls="calc-specific-fields"> Sadece maktu ÖTV: doğruladığım birim tutarı kullan</label>
 <div class="fields" id="calc-specific-fields" hidden>
 <label>Toplam vergi birimi miktarı<input type="number" name="specificQuantity" min="0" step="any"></label>
 <label>Hesap birimi (ör. litre)<input name="specificUnit" maxlength="40"></label>
@@ -129,7 +142,7 @@
 <label>Resmî kaynak<input name="specificSource" maxlength="170"></label>
 <small>Yalnız salt maktu vergi için. Nispi/asgari maktu karşılaştırması veya maktu eklenen birleşik hesaplar için bu seçeneği kullanma.</small>
 </div>
-<label class="check-label" id="calc-ozel-sec" hidden><input type="checkbox" name="ozelOtv"> Özel ÖTV (III sayılı liste): nispi, asgari maktu ve maktu ile hesapla</label>
+<label class="check-label" id="calc-ozel-sec" hidden><input type="checkbox" name="ozelOtv" aria-controls="calc-ozel-fields"> Özel ÖTV (III sayılı liste): nispi, asgari maktu ve maktu ile hesapla</label>
 <div id="calc-ozel-guide" class="muted"></div>
 <div id="calc-ozel-fields" hidden>
 <p class="muted">ÖTV = nispi tutar ile asgari maktu tutardan büyük olan + maktu tutar (<a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8016">4760 m.12</a>). Oran ve tutarları yürürlükteki Cumhurbaşkanı Kararından yaz; sıfırsa 0 yaz.</p>
@@ -146,10 +159,11 @@
 <label data-ozel="tutun">Maktu vergi birimi sayısı (sigarada 20 adet, tütünde 50 gram = 1 birim)<input type="number" name="ozelMaktuAdet" min="0" step="any"></label>
 <label>Resmî kaynak (Karar sayısı, liste sıra no)<input name="ozelKaynak" maxlength="170"></label>
 <label>Yürürlük tarihi<input type="date" name="ozelYururluk"></label>
-</div></div></fieldset>
-<fieldset id="standard-import-fields"><legend>ÖTV ve KDV matrahı</legend>
-<label class="check-label"><input type="checkbox" name="standardImport" id="standard-import"> Standart ithalat: ÖTV ve KDV matrahlarını otomatik hesapla</label>
-<div id="standard-import-more" hidden><p class="muted">Nispi ÖTV için uygundur; tütün, asgari/maktu ÖTV, özel KDV matrahı veya istisna hesabı değildir. Uygulanabilir kalemleri gir; matraha dahil edilmemesi gereken tutarlar varsa bu modu kullanma. Matrahı elle yazarsan o satıra elle yazdığın değer uygulanır.</p>
+</div></div></details></fieldset>
+<fieldset id="standard-import-fields"><legend>Matrah ve KDV</legend>
+<div id="calc-kdv-guide" class="muted"></div>
+<label class="check-label"><input type="checkbox" name="standardImport" id="standard-import" aria-controls="standard-import-more"> Standart ithalat matrahını otomatik hesapla</label>
+<div id="standard-import-more" hidden><p id="calc-standard-not" class="muted">Bu seçenek ÖTV oranı veya tutarı belirlemez. Özel KDV matrahı ve istisna için standart hesabı kullanma. Matrahı elle yazarsan o satırda girdiğin değer kullanılır.</p>
 <label>Matraha eklenecek diğer gider ve ödemeler (TL, varsa)<input type="number" step="0.01" min="0" name="vatExtras"></label>
 <p class="muted"><a href="https://www.gib.gov.tr/mevzuat/kanun/436">3065 m.21</a> · <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8010">4760 m.11</a> · <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8016">4760 m.12</a> · <a href="https://ticaret.gov.tr/data/5d483f6c13b8762b40ceaeec/b236eb641bd35273c091b4e13e04bba7.pdf">TRT bandrolü: Genelge 2015/13</a></p></div>
 </fieldset>
