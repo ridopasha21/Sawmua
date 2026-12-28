@@ -26,6 +26,7 @@ const nokta = d => d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.
  * Bir kodun yükümlülük profili. veri: { gozetim, tpsa, ihtisas, ugd, izin, kontenjan, kullanilmis } (her biri yüklenemediyse null), ulke: mense.js kaydı ya da null.
  * izin, kontenjan ve kullanilmis yalnız verildiyse profile girer; verilmeyen ya da dönemi geçmiş liste null kalır (“yok” sayılmaz).
  * vergi: { GV, İGV, ÖTV, KDV } → sayı (yüzde) ya da null (kayıt yok / seçim / özel hesap: karşılaştırılmaz).
+ * otvDurum: ÖTV kaydının durumu (oran, uygulanmaz, secim, ozel, yok); oranı null olan kodda nedenini gösterir.
  * yuk: 100 birim kıymete düşen GV + İGV + ÖTV + KDV (zincir); dördü de biliniyorsa.
  */
 export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
@@ -44,7 +45,7 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
   const dmp = veri.tpsa ? dampingBul(veri.tpsa, d).kesin.filter(r => ulkeUyar(r, ulke)) : null;
   const krn = veri.tpsa ? korunmaBul(veri.tpsa, d).kesin.filter(r => ulkeUyar(r, ulke) && korunmaDonemi(r, tarih)) : null;
   return {
-    kod: d, vergi, yuk,
+    kod: d, vergi, yuk, otvDurum: ozet['ÖTV'].durum,
     emy: gv?.emy && Number(gv.emy) > 0 ? Number(gv.emy) : 0,
     emyDipnot: emyDipnotlari(gv?.footnotes ?? tabloOrani('GV', d, tarih)?.footnotes).diger.map(n => n.metin).concat(tarimPayiVar(d, tarih) ? ['Tarım payı ' + payMetni(tarimPayi(d, tarih).pay)] : []),
     trt: trtBandrolSatirlari(d).length > 0,

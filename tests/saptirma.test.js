@@ -51,3 +51,12 @@ test('menşe seçilince damping o ülkeye göre süzülür', () => {
   const r = saptirmaRiski(kod, tarih, kodlar, veri, { ulke: ulkeBul('Çin'), limit: 3 });
   assert.ok(r.asagi[0].maddeler.some(m => m.startsWith('Damping')));
 });
+
+test('özel ya da seçimli ÖTV “kayıt yok” sayılmaz; oranı yine null kalır', () => {
+  const d = (kod, tarih = '2026-12-28') => { const p = kodProfili(kod, tarih); return [p.otvDurum, p.vergi['ÖTV']]; };
+  assert.deepEqual(d('240220900012'), ['ozel', null]);
+  assert.deepEqual(d('220300010000'), ['ozel', null]);
+  assert.deepEqual(d('200911110000'), ['secim', null]);
+  assert.deepEqual(d('010121000000'), ['uygulanmaz', 0]);
+  assert.deepEqual(d('240220900012', '2030-01-01'), ['yok', null]);
+});
