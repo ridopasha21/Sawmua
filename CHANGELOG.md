@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: Takip listesi alkol ve tütünde oran değişikliğini gizlemiyor
+
+- Eski kayıttaki ÖTV oranı bugünkünden farklıysa haber çıkıyor (ör. %50 → %42), aynıysa çıkmıyor. Eski kayıtta hiç olmayan maktu tutar “değişti” diye gösterilmiyor. Oranı aynı kalan eski kayıt yeni yazılışa çevriliyor; böylece sonraki tutar değişikliği de görünüyor.
+- 2207.20.00.10.15 ve 2207.20.00.90.15'te hızlı ÖTV hesabının yanında, kodun ithal edilemeyecek ürünler listesinde olduğu yazıyor (2026/19 sayılı Tebliğ m.7, Ek-3). Oran ve tutar verisi değişmedi.
+
 ## 28.12.2026: ÖTV özel ve hızlı ÖTV hesabı
 
 - GTİP sörfünde alkol, tütün, akaryakıt, taşıt ve cep telefonu gibi tek oranla hesaplanmayan kodlarda etiket “ÖTV özel” yazıyor; altında nedeni ve varsa tutarları açıklanıyor. Bira ve sigara önceden yalnız nispi oranla (%63, %42) görünüyordu.

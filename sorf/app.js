@@ -234,7 +234,7 @@ function ayrinti(r, vergiDayanakKayitlari) {
   const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip });
   arastirmaHedefi(a);
   k.append(a);
-  const otvHesap = hizliOtvPanel(r.ozet.vergi.ÖTV.ozelSatirlar);
+  const otvHesap = hizliOtvPanel(r.ozet.vergi.ÖTV.ozelSatirlar, r.ozet.vergi.ÖTV.ithalNotu);
   if (otvHesap) k.append(otvHesap);
   const tanit = el('div'); k.append(tanit); // Görsel tanıtım kartı: yalnız hazır anlatımı olan kodda.
   import('../tanitim/kart.js').then(m => { const t = m.tanitimKarti(r.gtip); if (t) tanit.replaceWith(t); else tanit.remove(); }).catch(() => tanit.remove());
