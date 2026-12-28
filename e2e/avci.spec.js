@@ -78,6 +78,15 @@ test.describe('Tarife Karşılaştırma', () => {
     await expect(page.locator('#aciklama')).toBeFocused();
   });
 
+  test('sigarada ÖTV “Kayıt yok” değil “Özel hesap” yazar', async ({ page }) => {
+    await page.goto('/avci/?gtip=240220900012');
+    await page.click('#analiz-dugme');
+    const satir = page.locator('.avci-tablo tbody tr').filter({ has: page.getByRole('rowheader', { name: 'ÖTV', exact: true }) });
+    await expect(satir.locator('td').first()).toHaveText('Özel hesap', { timeout: 30000 });
+    await expect(satir).not.toContainText('Kayıt yok');
+    await expect(page.locator('.avci-fark').first()).toContainText('özel hesap');
+  });
+
   test('BTB kararları yüklenemezse eksik kaynak yazılır, analiz sürer', async ({ page }) => {
     await page.route('**/data/btb/*.json', r => r.abort());
     await page.goto('/avci/?gtip=441892000000');

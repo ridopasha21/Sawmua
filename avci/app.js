@@ -24,6 +24,8 @@ const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).
 const trTarih = s => s.split('-').reverse().join('.');
 const para = n => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
 const yuzde = v => v === null || v === undefined ? 'Kayıt yok' : '%' + String(Math.round(v * 100) / 100).replace('.', ',');
+// Oranı tek yüzde olmayan ÖTV'nin kaydı vardır; “Kayıt yok” yalnız gerçekten kaydı olmayan kodda yazılır.
+const otvYazi = p => ({ ozel: 'Özel hesap', secim: 'Seçim gerekir' })[p?.otvDurum] ?? yuzde(p?.vergi['ÖTV']);
 const sayi = s => { const t = String(s ?? '').trim().replace(/\s/g, ''); if (!t) return null; const n = Number(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t); return Number.isFinite(n) ? n : null; };
 const kartLinki = kod => Object.assign(el('a', noktali(kod), 'num'), { href: '../kart/?gtip=' + kod });
 
@@ -84,7 +86,7 @@ function vergiKarti(a, kiymet) {
   k.append(el('p', 'Vergi farkı', 'eyebrow'));
   const f = a?.avantaj.vergiFarki;
   if (!a) k.append(el('strong', '—'));
-  else if (f === null || f === undefined) k.append(el('strong', 'Hesaplanamadı'), el('p', 'Oranlardan biri kayıtlı değil; sıfır sayılmadı.', 'muted'));
+  else if (f === null || f === undefined) k.append(el('strong', 'Hesaplanamadı'), el('p', 'Oranlardan biri kayıtlı değil ya da özel hesap veya seçim gerektiriyor; sıfır sayılmadı.', 'muted'));
   else if (Math.abs(f) < 0.005) k.append(el('strong', 'Fark yok'));
   else {
     const tl = a.tlFark;
@@ -106,7 +108,7 @@ function belgeKarti(a) {
 }
 
 const satirlar = [
-  ['GV', p => yuzde(p?.vergi.GV)], ['İGV', p => yuzde(p?.vergi['İGV'])], ['ÖTV', p => yuzde(p?.vergi['ÖTV'])], ['KDV', p => yuzde(p?.vergi.KDV)],
+  ['GV', p => yuzde(p?.vergi.GV)], ['İGV', p => yuzde(p?.vergi['İGV'])], ['ÖTV', otvYazi], ['KDV', p => yuzde(p?.vergi.KDV)],
   ['EMY', p => p ? (p.emy ? yuzde(p.emy) : 'Yok') : '—'],
   ['Toplam vergi (100 TL)', p => p?.yuk == null ? 'Hesaplanamadı' : String(Math.round(p.yuk * 100) / 100).replace('.', ',') + ' TL'],
   ['Gözetim', p => p?.gozetim == null ? 'Veri yok' : p.gozetim.length ? p.gozetim.join('; ') : 'Yok'],

@@ -8,6 +8,11 @@
 - Metni değişen dört derste (2577-yargilama, 4458-yukum, 657-izin, anayasa-yurutme) hazır ses yerine cihaz sesi okuyor; öteki 20 kayıt çalıyor.
 - 418 sorunun bozuk resmî kaynak bağlantısı düzeltildi. Ayrıntı: `docs/akademi-denetim-2026-12-28.md`.
 
+## 28.12.2026: Tarife Karşılaştırma'da özel ÖTV yazısı
+
+- Tabloda sigara, alkol, akaryakıt, taşıt gibi ÖTV'si tek yüzde olmayan kodlarda “Kayıt yok” yerine “Özel hesap”, oranı eşyanın niteliğine göre seçilen kodlarda “Seçim gerekir” yazıyor. Gerçekten kaydı olmayan kodda “Kayıt yok” kalıyor.
+- Vergi farkı hesaplanamadığında yazan neden de buna göre düzeltildi. Oran verisi ve hesap değişmedi.
+
 ## 28.12.2026: Vergi Masası'nda A.TR ve menşe ispat belgesi seçimi
 
 - Menşe ülke seçilince “A.TR dolaşım belgesi” (Yok / Var) ve o ülkeyle geçerli menşe ispat belgeleri seçilebiliyor. Belge seçilip teyit edilince indirimli oran geliyor; belge yoksa Diğer Ülkeler oranı uygulanıyor. Önceden ülke seçmek tek başına indirimli oranı getiriyordu.
