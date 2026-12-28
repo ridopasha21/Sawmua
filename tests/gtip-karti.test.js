@@ -71,6 +71,10 @@ test('özel ÖTV’nin nedeni her durumda yazar; hesap yapılamıyorsa sebebi s�
     assert.equal(otv(k).ozelSatirlar, undefined); assert.ok(otv(k).neden && otv(k).hesapYok, k); assert.doesNotMatch(otv(k).aciklama, /III sayılı|tutarı gir|hesabı kullan/);
   }
   assert.match(otv('240391000000').neden, /^Doğrulanmadı/);
+  for (const k of ['220720001001', '220720001009', '220720001014', '220720009013', '220720009014']) {
+    assert.equal(otv(k).ozelSatirlar, undefined, k); assert.match(otv(k).neden, /denatüre/);
+  }
+  assert.ok(otv('220720001015').ozelSatirlar.length);
 });
 
 test('takip: özel ÖTV’nin yeni yazılışı değişiklik haberi üretmez, tutar değişikliği üretir', () => {
