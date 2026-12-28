@@ -40,3 +40,38 @@ test('Akaryakıtta neden özel olduğu yazar; tutar işli olmadığı için hesa
   await expect(page.locator('#vergiler .hizli-otv')).toHaveCount(0);
   await expect(page.locator('#vergiler')).not.toContainText('III sayılı');
 });
+
+test('Takip listem: sigarada eski oran farklıysa haber verir, aynıysa vermez', async ({ page }) => {
+  await page.goto('/kart/?gtip=240220900018');
+  await page.getByRole('button', { name: 'Takibe al' }).click();
+  const liste = page.locator('#takip-liste');
+  await expect(liste).toContainText('2402.20.90.00.18');
+  const eski = oran => page.evaluate(o => {
+    const t = JSON.parse(localStorage.getItem('sawmua-takip-v1'));
+    t['240220900018'].son.ÖTV = o; localStorage.setItem('sawmua-takip-v1', JSON.stringify(t));
+  }, oran);
+  await eski('%50'); await page.goto('/kart/');
+  await expect(liste.locator('.degisim-liste li')).toHaveText('ÖTV: %50 → %42');
+  await eski('%42'); await page.reload();
+  await expect(liste).toContainText('2402.20.90.00.18');
+  await expect(liste.locator('.degisim-liste')).toHaveCount(0);
+});
+
+test('2207.20 alkollü içkide hesabın yanında ithal edilemeyeceği yazar', async ({ page }) => {
+  await page.goto('/kart/?gtip=220720001015');
+  await page.locator('#vergiler').getByText('Hızlı ÖTV hesapla', { exact: true }).click();
+  await expect(page.locator('#vergiler .hizli-otv-ithal')).toContainText('ithal edilemeyecek ürünler');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('Sörf: 2207.20 alkollü içki kodlarının ikisinde de ithal notu hesabın içinde görünür', async ({ page }) => {
+  await page.goto('/sorf/#220720');
+  for (const kod of ['220720001015', '220720009015']) {
+    const row = page.locator('.sorf-satir[data-gtip="' + kod + '"]');
+    await expect(row.locator('.sorf-vergi.v-ozel').filter({ hasText: 'ÖTV özel' })).toBeVisible({ timeout: 20000 });
+    await row.locator(':scope > summary').click();
+    await row.getByText('Hızlı ÖTV hesapla', { exact: true }).click();
+    await expect(row.locator('.hizli-otv-ithal')).toBeVisible();
+    await expect(row.locator('.hizli-otv-ithal')).toContainText('ithal edilemeyecek ürünler');
+  }
+});
