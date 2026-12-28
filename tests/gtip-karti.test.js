@@ -42,3 +42,21 @@ test('güncellik satırları resmî kaynak tarihlerini taşır', () => {
   assert.match(g.find(x => x.ad === 'ÖTV').metin, /IV: 24\.10\.2025/);
   assert.match(g.find(x => x.ad === 'GV').metin, /27\.08\.2026/);
 });
+
+test('bira ve sigara III liste özel hesap olarak görünür; tek oran sayılmaz', () => {
+  for (const code of ['220300010000','220300090000','220300100000']) {
+    const o = vergiOzeti(code, date).ÖTV;
+    assert.equal(o.durum,'ozel');
+    assert.equal(o.ozelSatirlar[0].asgari,'17.8270');
+    assert.match(o.metin, /%63/);
+    assert.doesNotMatch(o.aciklama,/KEMT/);
+  }
+  for (const code of ['240220100000','240220900012','240220900018']) {
+    const o = vergiOzeti(code, date).ÖTV;
+    assert.equal(o.durum,'ozel');
+    assert.equal(o.ozelSatirlar[0].maktu,'23.7404');
+    assert.match(o.metin, /%42/);
+  }
+  assert.equal(vergiOzeti('220300100000','2027-01-01').ÖTV.ozelSatirlar,undefined);
+  assert.notEqual(oranImzasi(vergiOzeti('220300100000','2026-12-12')).ÖTV,oranImzasi(vergiOzeti('220300100000',date)).ÖTV);
+});

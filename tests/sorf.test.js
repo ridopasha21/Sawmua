@@ -238,3 +238,13 @@ test('Excel sütun sırası ve gözetim eşiklerinin aktarımı', () => {
   assert.equal(yuklenemedi[4], 'yüklenemedi');
   assert.equal(dolu.length, bas.length);
 });
+
+test('Sörf: bira ve sigaranın özel ÖTV uyarısı ve tutarları', () => {
+  for(const code of ['220300010000','220300090000','220300100000','240220100000','240220900012','240220900018']){
+    const o=satirOzeti(code,T,v).vergi.ÖTV;
+    assert.equal(o.durum,'ozel');
+    assert.match(o.detay,/III sayılı liste/);
+    assert.ok(o.ozelSatirlar.length);
+    assert.match(o.metin,/özel/);
+  }
+});

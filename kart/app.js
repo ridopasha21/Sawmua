@@ -1,6 +1,7 @@
 import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
+import { hizliOtvPanel } from '../modules/hizli-otv.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
 import { onlemVerisi, onlemOzeti, onlemFarki, onlemBaslat, goruldu, koddanCikti, ONLEM_ADLARI } from '../modules/takip.js';
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
@@ -122,7 +123,7 @@ async function izahnameCiz(d) {
 
 function vergiSatiri(tur, v) {
   const dt = el('dt', tur), dd = el('dd', '', 'vergi vergi-' + v.durum);
-  const deger = v.durum === 'oran' || v.ozgul ? v.metin : v.durum === 'uygulanmaz' ? 'Uygulanmaz' : v.durum === 'secim' ? 'Seçim gerekir' : v.durum === 'ozel' ? 'Özel hesap' : 'Kayıt yok';
+  const deger = v.durum === 'oran' || v.ozgul || v.iii ? v.metin : v.durum === 'uygulanmaz' ? 'Uygulanmaz' : v.durum === 'secim' ? 'Seçim gerekir' : v.durum === 'ozel' ? 'Özel hesap' : 'Kayıt yok';
   dd.append(el('span', deger, 'vergi-deger num'));
   const ac = el('div', '', 'vergi-aciklama');
   if (v.durum === 'secim') {
@@ -139,6 +140,7 @@ function vergiSatiri(tur, v) {
   }
   for (const f of v.dipnotlar ?? []) ac.append(el('p', 'Dipnot ' + f.no + ': ' + f.metin, 'dipnot'));
   dd.append(ac);
+  if (tur === 'ÖTV' && v.ozelSatirlar?.length) dd.append(hizliOtvPanel(v.ozelSatirlar));
   return [dt, dd];
 }
 
