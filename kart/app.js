@@ -1,7 +1,7 @@
 import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
-import { hizliOtvPanel } from '../modules/hizli-otv.js';
+import { hizliOtvPanel, ozelListePanel } from '../modules/hizli-otv.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, yaziTazele, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
 import { onlemVerisi, onlemOzeti, onlemFarki, onlemBaslat, goruldu, koddanCikti, ONLEM_ADLARI } from '../modules/takip.js';
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
@@ -141,7 +141,8 @@ function vergiSatiri(tur, v) {
   for (const f of v.dipnotlar ?? []) ac.append(el('p', 'Dipnot ' + f.no + ': ' + f.metin, 'dipnot'));
   dd.append(ac);
   if (tur === 'ÖTV' && v.ozelSatirlar?.length) dd.append(hizliOtvPanel(v.ozelSatirlar, v.ithalNotu));
-  else if (tur === 'ÖTV' && v.hesapYok) dd.append(el('p', 'Bu kodda ÖTV hesabı yapılamıyor. ' + v.hesapYok, 'hizli-otv-yok'));
+  else if (tur === 'ÖTV' && v.ozelListe) dd.append(ozelListePanel(v.ozelListe));
+  else if (tur === 'ÖTV' && v.hesapYok) dd.append(el('p', (v.hesapYok.endsWith('ÖTV uygulanmaz.') ? '' : 'Bu kodda ÖTV hesabı yapılamıyor. ') + v.hesapYok, 'hizli-otv-yok'));
   return [dt, dd];
 }
 

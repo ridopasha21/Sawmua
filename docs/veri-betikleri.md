@@ -37,6 +37,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 
 ## Elle yenilenenler
 
+- Akaryakıt, taşıt ve cep telefonu ÖTV'si: `data/otv-ozel-listeler.js`; (I) sayılı liste Ocak, Temmuz ve her yeni Karar'da, taşıt ve telefondaki en az tutarlar her yılbaşında, GİB listesi ve tebliğle.
 - III sayılı liste (alkol, tütün): `data/ucuncu-liste.js`; Ocak ve Temmuz'da GİB'in güncellenen listesiyle.
 - Sanayi kontenjanları: `data/sanayi-kontenjan.js`; yılbaşı ve Temmuz kararlarıyla.
 
