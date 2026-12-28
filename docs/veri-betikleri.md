@@ -63,7 +63,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 - `rg-takip.py`: Resmî Gazete günlük fihristi (asıl ve mükerrer); ilgili başlıkları ve etkilenen dosyaları listeler. Çıkış kodu 2 ise siteye ulaşılamamıştır; “kayıt yok” sayılmaz.
 - `kaynak-takip.py`: damping/korunma liste tarihi, ihtisas ve kontenjan sayfalarının belge parmak izi (`data/gumruk/kaynak-izleri.json`); veri yenilenince `--izleri-yaz`.
 - Her gün 07:47'de “sawmua Resmî Gazete günlük takip” zamanlanmış görevi ikisini de çalıştırır, bulguda kayıt (issue) açar, makinece okunabilen kaynakta PR hazırlar ama birleştirmez.
-- `yedek.py`: haftalık Google Drive yedeği için 6 MB’lık zip parçaları; Drive klasörü “sawmua yedekleri”, kimlik 15XMLgzJRFntVCJROPBmqeyEgdO-gU05o.
+- `yedek.py`: aylık Google Drive yedeği (her ayın 1’i) için, site dosyaları dahil, en çok 6 MB’lık zip parçaları; parçaları geri okuyup `origin/main` ile karşılaştırır, son satırı “hepsi origin/main ile aynı” değilse yükleme yapılmaz. Drive klasörü “sawmua yedekleri”, kimlik 15XMLgzJRFntVCJROPBmqeyEgdO-gU05o.
 - Güncellik ekranı: `modules/veri-tazelik.js` (Sörf).
 
 ## Açık veri işleri
