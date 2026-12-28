@@ -91,3 +91,20 @@ test('KEMT satırı: belge toplamı masadaki sonuçla aynı; eksik kalem aktarı
   assert.equal(asTl(sums.value.amount), '18.690,00'); assert.equal(reportTotals(items, 'İthalat').firstUnchecked, -1);
   assert.throws(() => kemtSatiri(h({ kiymet: '100' })), /aktarılamaz/);
 });
+
+test('geçerli A.TR ve Çin menşeli 640399930000: GV AB sütunundan, İGV DÜ sütunundan', async () => {
+  const { atrDisMenseKurali } = await import('../modules/hesap-motoru.js');
+  const oku = n => JSON.parse(readFileSync(new URL('../data/gumruk/' + n + '.json', import.meta.url)));
+  const mense = { gv: oku('ulkeler'), igv: oku('igv-ulkeler') }, tarih = '2026-12-22';
+  const gtip = '640399930000', menseKural = atrDisMenseKurali(mense, gtip, tarih, 'Çin');
+  assert.equal(menseKural.gv.percent, '0');
+  assert.equal(menseKural.igv.percent, '40');
+  assert.equal(menseKural.gv.mense, 'Çin');
+  const s = h({ ...bosGirdi(tarih), ad: 'Ayakkabı', gtip, kiymet: '1000', mense: 'Çin' }, { mense, menseKural });
+  assert.equal(s.satirlar.find(r => r.key === 'gv').tutar, 0n);
+  assert.equal(s.satirlar.find(r => r.key === 'igv').tutar, 40000n);
+  assert.equal(s.satirlar.find(r => r.key === 'kdv').tutar, 14000n);
+  assert.equal(s.istek.mense, 'Çin');
+  assert.equal(atrDisMenseKurali(mense, gtip, '2027-01-01', 'Çin'), null);
+  assert.equal(atrDisMenseKurali(mense, '020130000011', tarih, 'Çin'), null);
+});
