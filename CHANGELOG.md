@@ -6,6 +6,15 @@
 - Ülkeyi seçince Vergiler kartındaki GV ve İGV, işlem tarihi ve seçili menşeye göre yenilenir. Diğer Ülkeler oranı karşılaştırma için ayrı kalır. Tercihli menşe şartları korunur, bilinmeyen oran sıfıra çevrilmez. Hesap motoru ve vergi oranı tabloları değiştirilmedi.
 - İndirimli İGV notu, A.TR’nin menşeyi göstermediğini ve tek başına yetmediğini açıkça yazar (3351 sayılı Karar m.2/2).
 
+## 28.12.2026: Akaryakıt, taşıt ve cep telefonunda ÖTV hesabı
+
+- Araştırma'nın ÖTV bölümündeki ve sörf ayrıntısındaki “Hızlı ÖTV hesapla” artık akaryakıt, solvent, madeni yağ, taşıt ve cep telefonu kodlarında da açılıyor. Alanlar koda ve verilen cevaba göre değişiyor.
+- Akaryakıtta litre, kilogram ya da standart metreküp başına tutar; taşıtta motor, silindir hacmi, güç ve matrah dilimi ile 87.03'teki en az vergi (100.000 TL, L sınıfında 30.000 TL); telefonda matrah dilimi ve cihaz başına en az 456 TL kullanılıyor.
+- Verginin ne zaman ve kimden alındığı yazıyor: akaryakıtta ve tescile tabi taşıtta gümrükte ödenmez.
+- Karşılığı kesin olmayan durumlarda tutar verilmiyor, “Doğrulanmadı” yazıyor (akıllı saat, HVO ve GTL motorin, 2710.20.11'deki damıtık denizcilik yakıtı, menzil artırıcı motorlu elektrikli otomobil ve iki satıra birden uyan bazı taşıtlar).
+- Listede eski kodla duran yakıt, telefon ve çekicilerde sonuç “Ön hesap ÖTV (kod eşleşmesi doğrulanmadı)” diye yazıyor. 87.04 ve 87.05'te önce tescil durumu soruluyor.
+- Tutarlar 31.12.2026'ya kadar geçerli; 2027 tutarları işlenmeden hesap açılmaz. KEMT ve Vergi Masası değişmedi. Veri: `data/otv-ozel-listeler.js`.
+
 ## 28.12.2026: Takip listesi alkol ve tütünde oran değişikliğini gizlemiyor
 
 - Eski kayıttaki ÖTV oranı bugünkünden farklıysa haber çıkıyor (ör. %50 → %42), aynıysa çıkmıyor. Eski kayıtta hiç olmayan maktu tutar “değişti” diye gösterilmiyor. Oranı aynı kalan eski kayıt yeni yazılışa çevriliyor; böylece sonraki tutar değişikliği de görünüyor.

@@ -13,3 +13,4 @@
 .hizli-otv-ithal{font-weight:600}
 .hizli-otv-hata{color:var(--warning);font-weight:650}
 .hizli-otv-yok{margin:.5rem 0;font-weight:600}
+.hizli-otv label{align-content:end}.hizli-otv .hizli-otv-genis{grid-column:1/-1}.hizli-otv select{text-overflow:ellipsis}

@@ -68,9 +68,13 @@ test('özel ÖTV’nin nedeni her durumda yazar; hesap yapılamıyorsa sebebi s�
   assert.match(otv('220300100000').neden, /tek oranla bulunmaz: %63 nispi vergi/);
   assert.match(otv('240220900018').neden, /her 20 adet için 23,7404 TL maktu vergi eklenir/);
   assert.match(otv('240290000000').neden, /eşyanın türüne göre/);
-  for (const k of ['271012450011', '870121100000', '851713000011']) {
-    assert.equal(otv(k).ozelSatirlar, undefined); assert.ok(otv(k).neden && otv(k).hesapYok, k); assert.doesNotMatch(otv(k).aciklama, /III sayılı|tutarı gir|hesabı kullan/);
+  for (const k of ['271019440012', '870380100021', '271012150011', '851713000011']) {
+    assert.equal(otv(k).ozelSatirlar, undefined); assert.equal(otv(k).ozelListe, undefined); assert.ok(otv(k).neden && otv(k).hesapYok, k); assert.doesNotMatch(otv(k).aciklama, /III sayılı|tutarı gir|hesabı kullan/);
   }
+  for (const k of ['271012450011', '870121100000', '851713000019']) {
+    assert.ok(otv(k).ozelListe && otv(k).neden, k); assert.equal(otv(k).hesapYok, undefined); assert.doesNotMatch(otv(k).aciklama, /III sayılı|tutarı gir|hesabı kullan/);
+  }
+  assert.equal(vergiOzeti('271012450011', '2027-01-01').ÖTV.ozelListe, undefined);
   assert.match(otv('240391000000').neden, /^Doğrulanmadı/);
   for (const k of ['220720001001', '220720001009', '220720001014', '220720009013', '220720009014']) {
     assert.equal(otv(k).ozelSatirlar, undefined, k); assert.match(otv(k).neden, /denatüre/);
