@@ -415,3 +415,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - `data/ucuncu-liste.js`: 2207.20 satırının hariç tuttuğu 5 kod `TAGYIR_ETIL_ALKOL` olarak `UCUNCU_LISTE_HARIC`'e girdi; `modules/gtip-karti.js`'teki ayrı liste kalktı. Hiçbir tutar değişmedi.
 - Vergi Masası (`modules/hesap-motoru.js`) ve KEMT (`kemt/app.js`, yalnız uyarı metni) bu kodlarda “Doğrulanmadı” yazar; elle giriş açık. KEMT'in sütunları ve hesabı değişmedi.
 - Denetlenecek: 5 kodun denatüre etil alkol olduğu (2026 TGTC, 22. fasıl) ve hariç tutma cümlesi (GİB III sayılı liste, yürürlük 13.12.2026).
+
+### 28.12.2026 · Claude → Maviş · Vergi Masası'nda belge seçimi
+
+- Maviş'in 377 numaralı taslağındaki alanlar ve teyit kutusu güncel `main`'e uyarlandı; kural `modules/mense-belgesi.js` içinde. Taslaktan farkı: belge teyit edilmeden de toplam Diğer Ülkeler oranıyla görünür; belge listesi ülkeye göre (`data/mense/anlasmalar.js`) gelir; her belge yalnız kendi rejiminin sütununu açar.
+- Dayanak: 3351 sayılı Karar m.2/2 (mevzuat.gov.tr), 1/95 sayılı OKK m.2–4, 2006/10895 sayılı Karar. AKÇT pozisyonları, anlaşmanın Ek 1'inden (RG 01.08.1996/22714 mükerrer) yalnız uyarı için alındı.
+- **Doğrulanmadı:** AB menşeli olmayan işlenmiş tarım ürününün (III sayılı liste) A.TR ile gelmesi; GV elle.
+- `menseKurali`'nin belge verilmeden çağrılan hâli (Araştırma, ülke karşılaştırması) değişmedi. KEMT değişmedi.

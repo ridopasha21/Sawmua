@@ -60,6 +60,12 @@ export const secenekMetni = (ulke, secenekler) => secenekler?.length
 export const dtoMetni = (ulke, metin) => ulke.ad + ' DTÖ üyesi değilse tablo dipnotu uygulanır: “' + metin + '” Üyeliği kontrol edip elle gir.';
 export const ulkeBul = ad => ULKELER.find(u => u.ad === ad) ?? null;
 
+// Eldeki belgenin açtığı gruplar: 'ikili' (serbest ya da tercihli ticaret anlaşması), 'd8', 'tps', 'gts'; '' belge yok. Belge verilmediyse hepsi.
+const REJIM = { 'D-8': 'd8', 'TPS-OIC': 'tps', EAGÜ: 'gts', ÖTDÜ: 'gts', GYÜ: 'gts' };
+const belgeyeGore = (gruplar, belge) => belge === undefined ? gruplar : gruplar.filter(g => g === 'DÜ' || (REJIM[g] ?? 'ikili') === belge);
+/** Ülkenin yalnız eldeki belgeyle yararlanabileceği hâli. Ülkeyi adıyla anan indirim dipnotları ikili anlaşmaya bağlıdır. */
+export const belgeliUlke = (ulke, belge) => ulke && { ...ulke, belge, gruplar: belgeyeGore(ulke.gruplar, belge), adsiz: belge !== 'ikili' };
+
 // Satırın yeri ve kaynağı. Yıl içinde değişmiş eski satır (modules/gumruk-tablosu.js, gunlukUlkeVerisi) o günkü karara bağlanır.
 // `sutun`: oranın alındığı ülke grubu; sütunu yıl içinde bir karar değiştirdiyse o karar gösterilir.
 const satirYeri = (veri, satir, karar, d, sutun = []) => {
@@ -69,7 +75,7 @@ const satirYeri = (veri, satir, karar, d, sutun = []) => {
   return { yer: k ? k.ad + ', RG ' + k.rg + ' ' + satir.replace(/^s\./, 's. ') : 'satır ' + satir, kaynak: k?.url ?? veri.meta?.url };
 };
 // Ülkenin o yılki grupları: yıllık tablo farklı gruplama kullanıyorsa (meta.ulkeGruplari) o geçerlidir.
-export const ulkeGruplari = (veri, ulke) => veri?.meta?.ulkeGruplari?.[ulke.ad] ?? ulke.gruplar;
+export const ulkeGruplari = (veri, ulke) => belgeyeGore(veri?.meta?.ulkeGruplari?.[ulke.ad] ?? ulke.gruplar, ulke.belge);
 // ulkeler.json satırını çöz: [{gruplar, tur, oran}]
 export function satirCoz(veri, gtip) {
   const d = String(gtip).replace(/\D/g, ''), s = veri?.satirlar?.[d];
@@ -114,7 +120,8 @@ export function gtsHaricGruplar(veri, gtip, ulke) {
 const OZNE = /^[:\s]*(.*?)\s(?:menşeli olanlar\s)?için(?=\s)\s*(.*)$/s;
 const ozneUyar = (ozne, ulke, gruplar) => {
   const s = ozne.replace(/\([^)]*hariç[^)]*\)/g, '').replace(/[^,]*? hariç olmak üzere,?/, '');
-  return new RegExp(ulke.ad + '(?![a-zçğıöşü])').test(s) || (/EAGÜ/.test(s) && gruplar.includes('EAGÜ')) || (/EFTA üyesi ülkeler(?!den)/.test(s) && gruplar.includes('EFTA')) || (/AB üyesi ülkeler(?!den)/.test(s) && gruplar.includes('AB'));
+  const adiyla = /^[:\s]*D-8/.test(ozne) ? gruplar.includes('D-8') : !ulke.adsiz; // Belge seçildiyse adıyla anılan indirim yalnız ikili anlaşmanın belgesiyle
+  return (adiyla && new RegExp(ulke.ad + '(?![a-zçğıöşü])').test(s)) || (/EAGÜ/.test(s) && gruplar.includes('EAGÜ')) || (/EFTA üyesi ülkeler(?!den)/.test(s) && gruplar.includes('EFTA')) || (/AB üyesi ülkeler(?!den)/.test(s) && gruplar.includes('AB'));
 };
 const N = "%\\s*(\\d+(?:,\\d+)?)", EK = "\\s*['’]?\\s*[ıiuü]?s?[ıiuü]", SON = '\\s*(?:olarak\\s*)?uygulanır\\.?\\s*$';
 const DU_GV = 'DÜ sütununda yer alan gümrük vergisinin', DU_EMY = 'ek mali yükümlülüğün';

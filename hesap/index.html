@@ -66,9 +66,15 @@
 <label>Külçe gram fiyatı (TL)<input name="kulceFiyat" inputmode="decimal" maxlength="24" placeholder="Borsa İstanbul kapanışı"></label>
 <label>Has hesabına giren gram<input name="kulceGram" inputmode="decimal" maxlength="20" placeholder="miktardan"></label>
 </div><p class="muted">Dayanak: <a href="https://gib.gov.tr/mevzuat/kanun/436/madde/7919" target="_blank" rel="noopener noreferrer">KDV Kanunu m.23/e</a>. Bilgi eksikse KDV yalnız ön hesap olarak görünür.</p></fieldset>
-<details id="ek-alan"><summary>Menşe, vergi tarihi ve ek giderler <span id="ek-ozet" class="muted"></span></summary>
+<details id="ek-alan"><summary>Menşe ve belge, vergi tarihi, ek giderler <span id="ek-ozet" class="muted"></span></summary>
+<div class="alanlar belge-alanlari">
+<label>Menşe ülke<select name="mense"><option value="">Diğer Ülkeler</option></select></label>
+<label>A.TR dolaşım belgesi<select name="atr" aria-describedby="belge-not"><option value="">Yok</option><option value="var">Var</option></select></label>
+<label>Menşe ispat belgesi<select name="belge" aria-describedby="belge-not"><option value="">Yok</option></select></label>
+</div>
+<label id="belge-onay" class="belge-onay" hidden><input type="checkbox" name="belgeOnay"> Belgeyi kontrol ettim; bu eşya ve tarih için geçerli.</label>
+<p id="belge-not" class="muted" aria-live="polite"></p>
 <div class="alanlar">
-<label>Menşe ülke<select name="mense"><option value="">Diğer Ülkeler (belge yok)</option></select></label>
 <label>Vergiye esas tarih<input type="date" name="tarih"></label>
 <label>Matraha eklenecek gider (TL)<input name="ek" inputmode="decimal" maxlength="20"></label>
 <label>KKDF ve diğer yükümlülük (TL)<input id="kkdf" name="diger" inputmode="decimal" maxlength="20"></label>

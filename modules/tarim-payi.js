@@ -78,7 +78,7 @@ export function tarimPayi(gtip, tarih, ulke = null) {
   let dipnotla = false;
   for (const n of dipnotlar) {
     if (n.no in KOSULLU && (!KOSULLU[n.no] || KOSULLU[n.no] === ulke?.ad)) notlar.push({ ...n, kosullu: true });
-    const k = DIPNOT[n.no]?.find(x => x.ulkeler.includes(ulke?.ad));
+    const k = DIPNOT[n.no]?.find(x => !ulke?.adsiz && x.ulkeler.includes(ulke?.ad));
     if (!k) continue;
     dipnotla = true; notlar.push(n);
     if (k.sutun) Object.assign(sonuc, { gv: gvAl(k.sutun), pay: payAl(k.sutun) });
