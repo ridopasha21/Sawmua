@@ -108,10 +108,12 @@ function oran8703(d, c, matrah) {
 const TESCIL_SORU = secim('tescil', 'Taşıt Türkiye’de kayıt ve tescile tabi mi?', [['evet', 'Evet'], ['hayir', 'Hayır'], ['bilinmiyor', 'Bilmiyorum']]);
 const tescilGerek = d => /^870[45]/.test(d);
 
+// Brüt ağırlığı 5 tonu geçen kodlar 4.700 ve 3.500 kg sınırlı satırlara giremez.
+const AGIR_8704 = /^8704(2[23]|32|4[23]|52)/;
 function sorular8704(d, c) {
   const s = [secim('tur', 'Taşıtın türü', [['camliKapali', 'Azami yüklü kütlesi 4.700 kg’ı geçmeyen, sürücü sırasından başka oturma yeri ya da yan penceresi olan: kapalı kasalı'],
     ['camliAcik', 'Aynı özellikte ama kapalı kasalı olmayan (ör. çift kabinli kamyonet)'], ['kasa620', 'Kapalı kasalı, istiap haddi 620 kg’ın altında'], ['atv', 'ATV veya UTV'],
-    ['arazi', 'Azami yüklü kütlesi 3.500 kg’ı geçmeyen arazi taşıtı (üstteki satırlara girmeyen)'], ['diger', 'Diğer (kamyon, kamyonet vb.)']])];
+    ['arazi', 'Azami yüklü kütlesi 3.500 kg’ı geçmeyen arazi taşıtı (üstteki satırlara girmeyen)'], ['diger', 'Diğer (kamyon, kamyonet vb.)']].filter(([k]) => !AGIR_8704.test(d) || !/^(camli|arazi)/.test(k)))];
   if (!c.tur) return s;
   if (c.tur.startsWith('camli')) {
     const m = motorTuru(d) ?? c.motor;
@@ -155,6 +157,14 @@ const TASIT_TEK = [
   ['890110100011', { sabit: { oran: '8', satir: '18 gros tonilatoyu geçmeyen gezinti gemileri' } }], ['890110900011', { sabit: { oran: '8', satir: 'Yolcu ve gezinti gemileri (denizde seyretmeye mahsus olmayan)' } }],
   ['8903', tek('Teknenin türü', ['yat', 'Yat, kotra, tekne veya gezinti gemisi', '8'], ['haric', 'Şişirilebilir, birim ağırlığı 100 kg’ı geçmeyen, kürekli kayık veya kano', null])],
 ];
+// Tarifedeki adı listedeki istisnanın kendisi olan kodlar: tür sorulmaz, ÖTV uygulanmaz.
+const KOD_HARIC = [
+  [/^8701(10|30)|^87019\d1/, 'Traktörler (II) sayılı listenin dışında (87.01’de çekiciler dışında yalnız ATV ve UTV var); ÖTV uygulanmaz.'],
+  [/^8802[23]0001000/, 'Zirai mücadelede kullanılan özel yapıdaki uçaklar (II) sayılı listenin dışında; ÖTV uygulanmaz.'],
+  [/^89031/, 'Şişirilebilir tekneler (II) sayılı listenin dışında; ÖTV uygulanmaz.'],
+  [/^890399(10|99)0011/, 'Kürekli kayık ve kanolar (II) sayılı listenin dışında; ÖTV uygulanmaz.'],
+  [/^890393100000|^890399100019/, 'Birim ağırlığı 100 kg’ı geçmeyen tekneler (II) sayılı listenin dışında; ÖTV uygulanmaz.'],
+];
 // 8702 kodlarının çoğunda tür kodun kendisinde yazar (…11 otobüs, …12 midibüs, …13 minibüs).
 const tur8702 = d => /^8702[19]0/.test(d) ? { 11: 'otobus', 12: 'midibus', 13: 'minibus' }[d.slice(8, 10)] : undefined;
 const HARIC_METNI = 'Bu eşya (II) sayılı listenin dışında; ÖTV uygulanmaz.';
@@ -178,6 +188,8 @@ export function ozelListeBul(gtip, tarih) {
   if (tur === 'telefon') return ortak;
   if (d === '870380100021') return { yok: 'Doğrulanmadı: menzil artırıcı motorlu taşıtın “sadece elektrik motorlu” satırına girip girmediği listede açık değil.' };
   if (AMBULANS.test(d)) return { yok: 'Ambulanslar (II) sayılı listenin dışında; ÖTV uygulanmaz.' };
+  const haric = KOD_HARIC.find(([k]) => k.test(d))?.[1];
+  if (haric) return { yok: haric };
   if (d.startsWith('870990')) return { ...ortak, tekil: { sabit: { oran: '4', satir: '87.09 aksam ve parçalar' } } };
   if (/^870[34]/.test(d)) return ortak;
   const t = TASIT_TEK.find(([on]) => d.startsWith(on))?.[1];

@@ -74,7 +74,7 @@ test('taşıt: 87.03 içindeki diğer gruplar, 87.04 ve ötekiler', () => {
   assert.equal(hesap('870121100000', { matrah: '1' }).oran, '4');
   assert.equal(hesap('871120980000', { matrah: '1' }).oran, '8');
   assert.equal(hesap('871130100000', { matrah: '1' }).oran, '37');
-  assert.ok(hesap('870191100000', { tur: 'haric' }).uygulanmaz);
+  assert.ok(hesap('870191900000', { tur: 'haric' }).uygulanmaz);
   assert.equal(tutar('880212000000', { tur: 'sivil', matrah: '1000000' }), '5000.00');
 });
 test('Maviş denetimi: kapsam yalnız listede yazan kodlar; tescil bilinmeden sonuç yok', () => {
@@ -89,6 +89,12 @@ test('Maviş denetimi: kapsam yalnız listede yazan kodlar; tescil bilinmeden so
   assert.match(ozelListeBul('851713000011', T).yok, /^Doğrulanmadı/);
   assert.match(ozelListeBul('271020110012', T).yok, /^Doğrulanmadı/);
   assert.match(eskiKod(ozelListeBul('851714000019', T)), /\.11, 100 mili.*\.19\..*Doğrulanmadı/);
+});
+test('adı listedeki istisna olan kodda oran seçilemez; ağır taşıt hafif taşıt satırına giremez', () => {
+  for (const k of ['870110000000', '870193100000', '880220001000', '890311000000', '890393100000', '890399100019', '890399990011']) assert.match(ozelListeBul(k, T).yok, /uygulanmaz\.$/, k);
+  for (const k of ['870193900000', '880220009000', '890393900000', '890399990019']) assert.ok(!ozelListeBul(k, T).yok, k);
+  assert.throws(() => hesap('870423910000', { tescil: 'evet', tur: 'arazi', matrah: '1' }), /seçim yap/);
+  assert.equal(hesap('870423910000', { tescil: 'evet', tur: 'diger', matrah: '1' }).oran, '4');
 });
 test('telefon: dilim, cihaz başına en az 456 TL ve adet', () => {
   const t = (matrah, adet = '1') => tutar('851713000019', { matrah, adet });
