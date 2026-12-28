@@ -29,7 +29,7 @@ Her adımda resmî dosya indirilir, SHA-256 kaydedilir, çıktı PR'da önce/son
    - `data/tgtc-degisiklik.js` sıfırlanır (`kaldirilan: {}`, `eklenen: []`, `yururluk: ''`).
    - Metinlerdeki sabit madde atıfları (“3351 m.2/2”, “3351 m.2/6”) yeni kararla karşılaştırılır.
    - Ülke grupları (`modules/mense.js` → `ULKELER`, GTS hariç sektörleri) yeni kararın EK-1'iyle karşılaştırılır.
-   - Elle yenilenen tarih sınırları: `modules/special.js` (`TEA_WINDOW`), `modules/kultur-kesintisi.js` (`kapsananTarih`), `data/kkdf-vadeli.js`, `data/sanayi-kontenjan.js`, `data/ucuncu-liste.js`, `data/rates.js`. Her biri kaynağı okunduktan sonra uzatılır.
+   - Elle yenilenen tarih sınırları: `modules/special.js` (`TEA_WINDOW`), `modules/kultur-kesintisi.js` (`kapsananTarih`), `data/kkdf-vadeli.js`, `data/sanayi-kontenjan.js`, `data/ucuncu-liste.js`, `data/otv-ozel-listeler.js`, `data/rates.js`. Her biri kaynağı okunduktan sonra uzatılır.
 3. **ÖTV ve KDV** (GİB oran listeleri): `data/ithalat-otv-kdv.js` içindeki `KAYNAKLAR` (boyut, SHA-256, son değişiklik) yeniden kontrol edilir; liste değiştiyse satırlar güncellenir. `KONTROL.checkedThrough` 2027-12-31 yapılır.
    - Yeni TGTC'de bölünen veya birleşen kodlar için ÖTV/KDV önekleri gözden geçirilir.
 4. **Gözetim** (Mevzuat Bilgi Sistemi): `scripts/gozetim-tarayici.js` tarayıcıda yeniden çalıştırılır, `scripts/veri/gozetim/` güncellenir, `python3 scripts/import-gozetim.py --kontrol <gün>`. TGTC dışı kod sayısı (`meta.tgtcDisi`) yeni cetvelle yeniden hesaplanır.

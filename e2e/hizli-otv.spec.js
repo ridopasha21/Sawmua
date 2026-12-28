@@ -30,13 +30,44 @@ test('Sörf: üç sigara satırında özel ÖTV rozeti, detay ve hızlı hesap',
   await expect(row.locator('.hizli-otv-tutarlar dd').last()).toHaveText('69,65 TL');
 });
 
-test('Akaryakıtta neden özel olduğu yazar; tutar işli olmadığı için hesap açılmaz', async ({ page }) => {
+test('Akaryakıt: neden özel olduğu yazar, litreyle hesaplanır, gümrükte ödenmediği söylenir', async ({ page }) => {
   await page.goto('/sorf/#271012');
-  const row = page.locator('.sorf-satir[data-gtip^="271012"]').first();
+  const row = page.locator('.sorf-satir[data-gtip="271012450011"]');
   await expect(row.locator('.sorf-vergi.v-ozel')).toHaveText('ÖTV özel', { timeout: 20000 });
   await expect(row.locator('.sorf-otv-neden')).toContainText('maktu tutardır');
-  await page.goto('/kart/?gtip=' + await row.getAttribute('data-gtip'));
-  await expect(page.locator('#vergiler .hizli-otv-yok')).toContainText('sitede işli değil');
+  await page.goto('/kart/?gtip=271012450011');
+  const otv = page.locator('#vergiler .hizli-otv');
+  await otv.getByText('Hızlı ÖTV hesapla', { exact: true }).click();
+  await expect(otv).toContainText('16,2777 TL/litre');
+  await expect(otv).toContainText('gümrükte ödenmez');
+  await otv.getByLabel('Toplam miktar (litre)').fill('1000');
+  await otv.getByRole('button', { name: 'Hesapla', exact: true }).click();
+  await expect(otv.locator('.hizli-otv-tutarlar dd').last()).toHaveText('16.277,70 TL');
+  await page.goto('/kart/?gtip=271019440012');
+  await expect(page.locator('#vergiler .hizli-otv-yok')).toContainText('Doğrulanmadı');
   await expect(page.locator('#vergiler .hizli-otv')).toHaveCount(0);
-  await expect(page.locator('#vergiler')).not.toContainText('III sayılı');
+});
+
+test('Taşıt: alanlar cevaba göre açılır; dilim ve asgari maktu uygulanır', async ({ page }) => {
+  await page.goto('/kart/?gtip=870323191100');
+  const otv = page.locator('#vergiler .hizli-otv');
+  await otv.getByText('Hızlı ÖTV hesapla', { exact: true }).click();
+  await expect(otv.getByLabel('Motor silindir hacmi (cm³)')).toHaveCount(0);
+  await otv.getByLabel('Taşıtın türü').selectOption('binek');
+  await otv.getByLabel('Motor silindir hacmi (cm³)').fill('1598');
+  await otv.getByLabel(/^Araç sınıfı/).selectOption('diger');
+  await otv.getByLabel('Bir taşıtın ÖTV matrahı (TL)').fill('850000');
+  await otv.getByRole('button', { name: 'Hesapla', exact: true }).click();
+  await expect(otv.locator('.hizli-otv-tutarlar dd').last()).toHaveText('637.500,00 TL');
+  await expect(otv).toContainText('tescilden önce vergi dairesine');
+});
+
+test('Telefon: cihaz başına en az tutar uygulanır', async ({ page }) => {
+  await page.goto('/kart/?gtip=851713000019');
+  const otv = page.locator('#vergiler .hizli-otv');
+  await otv.getByText('Hızlı ÖTV hesapla', { exact: true }).click();
+  await otv.getByLabel('Bir cihazın ÖTV matrahı (TL)').fill('1000');
+  await otv.getByLabel('Adet').fill('2');
+  await otv.getByRole('button', { name: 'Hesapla', exact: true }).click();
+  await expect(otv.locator('.hizli-otv-tutarlar dd').last()).toHaveText('912,00 TL');
 });

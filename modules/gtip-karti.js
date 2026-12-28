@@ -3,6 +3,7 @@
 import { gtipTaxes, taxGuidance, taxRateText, taxPeriodText } from './gtip-tax.js';
 import { tabloKapsami } from './gumruk-tablosu.js';
 import { ozgulMetni, ozgulSatir } from './ozgul-gv.js';
+import { ozelListeBul } from './otv-ozel-listeler.js';
 import { SON_DONEM } from './donem.js';
 import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, ucuncuListeNedeni, BIRIM_ADI } from './ucuncu-liste.js';
 
@@ -16,22 +17,20 @@ export function komsular(kodlar, gtip) {
   return { onceki: kodlar[i - 1] ?? null, sonraki: kodlar[i + 1] ?? null };
 }
 
-// Tutarı sitede olmayan özel ÖTV: neden özel olduğu ve hesabın neden yapılamadığı yazılır, tutar tahmin edilmez.
-const HESAP_YOK = {
-  otv1: 'Birim başına vergi tutarları sitede işli değil.',
-  otv2: 'Oran dilimleri ve asgari maktu tutarlar sitede işli değil.',
-  otv3: 'Bu tarih için doğrulanmış tutar sitede yok.',
-  otv4: 'Kodun listedeki eski kodla eşleşmesi ve cihazın türü doğrulanmadı.',
-};
+// Tek satırı olmayan özel ÖTV: neden özel olduğu yazılır; akaryakıt, taşıt ve telefonda hesap tanımı (ozelListe) eklenir.
+// Hesap yapılamıyorsa sebebi (hesapYok) yazılır, tutar tahmin edilmez.
+const TUTAR_YOK = 'Bu tarih için doğrulanmış tutar sitede yok.';
 // 2207.20 satırı “tağyir (denatüre) edilmiş etil alkol hariç” der; pozisyondaki etil alkol kodlarında alkollü içki tutarı gösterilmez.
 const TAGYIR_ETIL_ALKOL = new Set(['220720001001', '220720001009', '220720001014', '220720009013', '220720009014']);
-function otvHesapsiz(d, r) {
+function otvHesapsiz(d, r, tarih) {
   if (TAGYIR_ETIL_ALKOL.has(d)) { const neden = 'Doğrulanmadı: III sayılı listedeki 2207.20 satırı tağyir (denatüre) edilmiş etil alkolü hariç tutuyor.';
     return { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source, neden, hesapYok: 'Listedeki tutar yalnız bu pozisyondaki alkollü içkiler için.', aciklama: neden + ' Kesin durum için listeyi kontrol et; tutar tahmin edilmez.' }; }
   const satirYok = r.liste === 'otv3' && !ucuncuListedeMi(d);
+  const liste = r.liste === 'otv3' ? null : ozelListeBul(d, tarih);
   return { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source,
     neden: satirYok ? 'Doğrulanmadı: III sayılı listede bu kod için satır yok; pozisyonun hariç tuttuğu kod olabilir.' : r.message.split(/(?<=\.)\s/)[0],
-    hesapYok: satirYok ? 'III sayılı listede bu kod için satır yok.' : HESAP_YOK[r.liste],
+    hesapYok: satirYok ? 'III sayılı listede bu kod için satır yok.' : liste ? liste.yok : TUTAR_YOK,
+    ...(liste && !liste.yok ? { ozelListe: liste } : {}),
     // “Tutarı gir / özel hesabı kullan” sözü KEMT ve Vergi Masası içindir; kartta öyle bir kutu yok.
     aciklama: r.message.replace(/ (Özel hesabı kullan|Doğrulanmış tutarı gir)[^.]*\./g, '') + (satirYok ? ' III sayılı listenin güncel hâlinde (GİB, 13.12.2026) bu kod için satır yok: pozisyonun hariç tuttuğu kod olabilir. Kesin durum için listeyi kontrol et; tutar tahmin edilmez.' : '') };
 }
@@ -65,7 +64,7 @@ export function vergiOzeti(gtip, tarih) {
     const r = rehber.find(x => x.kind === tur);
     if (r?.choices) return [tur, { durum: 'secim', metin: 'eşyanın niteliğine bağlı: ' + r.choices.map(c => c.label + ' %' + c.percent.replace('.', ',')).join(' · '),
       dayanak: r.authority, kaynak: r.source, aciklama: r.message, secenekler: r.choices }];
-    if (r && tur === 'ÖTV') return [tur, otvHesapsiz(d, r)];
+    if (r && tur === 'ÖTV') return [tur, otvHesapsiz(d, r, tarih)];
     if (r) return [tur, { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source, aciklama: r.message }];
     return [tur, { durum: 'yok', metin: 'bu tarih için otomatik kayıt yok', aciklama: 'Sıfır sayılmaz. Bileşik veya maktu oran ya da doğrulama penceresinin dışı olabilir; TARA’dan kontrol et.' }];
   }));

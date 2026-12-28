@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: Akaryakıt, taşıt ve cep telefonunda ÖTV hesabı
+
+- Araştırma'nın ÖTV bölümündeki ve sörf ayrıntısındaki “Hızlı ÖTV hesapla” artık akaryakıt, solvent, madeni yağ, taşıt ve cep telefonu kodlarında da açılıyor. Alanlar koda ve verilen cevaba göre değişiyor.
+- Akaryakıtta litre, kilogram ya da standart metreküp başına tutar; taşıtta motor, silindir hacmi, güç ve matrah dilimi ile 87.03'teki en az vergi (100.000 TL, L sınıfında 30.000 TL); telefonda matrah dilimi ve cihaz başına en az 456 TL kullanılıyor.
+- Verginin ne zaman ve kimden alındığı yazıyor: akaryakıtta ve tescile tabi taşıtta gümrükte ödenmez.
+- Karşılığı kesin olmayan durumlarda tutar verilmiyor, “Doğrulanmadı” yazıyor (HVO ve GTL motorin, menzil artırıcı motorlu elektrikli otomobil ve iki satıra birden uyan bazı taşıtlar).
+- Tutarlar 31.12.2026'ya kadar geçerli; 2027 tutarları işlenmeden hesap açılmaz. KEMT ve Vergi Masası değişmedi. Veri: `data/otv-ozel-listeler.js`.
+
 ## 28.12.2026: ÖTV özel ve hızlı ÖTV hesabı
 
 - GTİP sörfünde alkol, tütün, akaryakıt, taşıt ve cep telefonu gibi tek oranla hesaplanmayan kodlarda etiket “ÖTV özel” yazıyor; altında nedeni ve varsa tutarları açıklanıyor. Bira ve sigara önceden yalnız nispi oranla (%63, %42) görünüyordu.
