@@ -184,7 +184,7 @@ function formaYaz() {
 form.addEventListener('input', e => {
   const n = e.target.name;
   if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { ...BELGESIZ, elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false, gecenYil: false, tpKg: '', gvOlcu: '', gvDerece: '', ...Object.fromEntries(TARIM_BILESIM.map(k => [k, ''])) }); // Başka kodun oranı yeni koda taşınmaz.
-  if (n === 'tarih' && e.target.value !== girdi.tarih) { girdi.secim = {}; girdi.gecenYil = false; girdi.tarihElle = Boolean(e.target.value); }
+  if (n === 'tarih' && e.target.value !== girdi.tarih) { girdi.secim = {}; girdi.gecenYil = false; girdi.belgeOnay = false; girdi.tarihElle = Boolean(e.target.value); } // Belge o tarih için teyit edilir; tarih değişince teyit yenilenir.
   if (n === 'mense' && e.target.value !== girdi.mense) { Object.assign(girdi, BELGESIZ); belgeDegisti(); } // Rejim seçimi ülkeye bağlıdır.
   if (n === 'atr' || n === 'belge') { girdi[n] = n === 'atr' ? e.target.value === 'var' : e.target.value; girdi.belgeOnay = false; belgeDegisti(); } // Başka belge yeniden teyit ister.
   if (n === 'belgeOnay') { girdi.belgeOnay = e.target.checked; belgeDegisti(); }
@@ -509,7 +509,7 @@ try {
 // Elle yazılmamış tarih eski günde kalmaz: sayfa açılınca ve sekmeye dönülünce bugüne gelir. Listedeki kalemlerin tarihi değişmez.
 function tarihTazele() {
   if (girdi.tarihElle || duzenlenen >= 0 || girdi.tarih === bugun()) return false;
-  girdi.tarih = bugun(); girdi.secim = {}; return true;
+  girdi.tarih = bugun(); girdi.secim = {}; girdi.belgeOnay = false; return true;
 }
 tarihTazele();
 const q = new URLSearchParams(location.search);

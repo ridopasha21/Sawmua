@@ -7,7 +7,7 @@
 - Birden çok indirimli rejime giren ülkede (ör. Pakistan, Birleşik Arap Emirlikleri) oranı seçilen belge belirliyor.
 - AB menşeli olmayan işlenmiş gıda A.TR ile gelirse gümrük vergisi ve tarım payı AB sütunundan alınıyor.
 - Kömür ve çelik (AKÇT) ürününde A.TR tek başına indirim sağlamıyor; EUR.1 veya menşe beyanı gerekiyor. Ürünün AKÇT kapsamında olup olmadığı koddan anlaşılmıyorsa “Doğrulanmadı” yazıyor, oran elle giriliyor.
-- Ülke ya da GTİP değişince belge seçimi sıfırlanıyor. Oran verisi değişmedi.
+- Ülke ya da GTİP değişince belge seçimi sıfırlanıyor; vergiye esas tarih değişince belge kalıyor ama yeniden teyit isteniyor. Oran verisi değişmedi.
 
 ## 28.12.2026: Araştırma’da menşe seçimi
 

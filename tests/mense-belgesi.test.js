@@ -68,6 +68,9 @@ test('AKÇT ürününde A.TR oran açmaz; kod kesin değilse “Doğrulanmadı�
     const g = girdi(S, 'Almanya', atr, belge), k = belgeKurali(veri, S, T, g);
     assert.match(k.not, /Doğrulanmadı/); assert.equal(kalemHesapla(g, { mense: veri, menseKural: k.mk }).tamam, false);
   }
+  // GV her iki sütunda da %0 olduğu için yazılır; değişen yalnız İGV’dir.
+  assert.equal(menseKurali(veri, S, T, 'Almanya').gv.percent, '0'); assert.equal(menseKurali(veri, S, T, 'ABD').gv.percent, '0');
+  assert.match(oranlar(S, 'Almanya', true)[2], /İGV oranını elle yaz\. GV iki durumda da %0\./);
   assert.equal(oranlar(S, 'Almanya', true, 'ab:eur1')[1], '%0', 'iki belge birlikteyse sonuç aynı');
   // Koddan anlaşılmayan ve oranı değişen her kodda tek A.TR hesap vermez.
   let n = 0;

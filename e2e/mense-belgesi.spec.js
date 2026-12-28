@@ -50,3 +50,15 @@ test('Çin menşeli ayakkabı A.TR ile: GV AB oranından, İGV Diğer Ülkeler o
   await expect(oran(page, 'GV')).toHaveValue('0'); await expect(oran(page, 'İGV')).toHaveValue('40');
   await expect(page.locator('#belge-not')).toContainText('3351 m.2/2');
 });
+
+test('Vergiye esas tarih değişince belge kalır, teyit düşer', async ({ page }) => {
+  await page.goto('/hesap/?gtip=640399930000&kiymet=1000&ad=Ayakkabı&date=2026-12-01');
+  await page.locator('#ek-alan summary').click();
+  await alan(page, 'mense').selectOption('Almanya');
+  await alan(page, 'atr').selectOption('var'); await alan(page, 'belgeOnay').check();
+  await expect(oran(page, 'GV')).toHaveValue('0');
+  await alan(page, 'tarih').fill('2026-12-20');
+  await expect(alan(page, 'atr')).toHaveValue('var'); await expect(alan(page, 'belgeOnay')).not.toBeChecked();
+  await expect(oran(page, 'GV')).toHaveValue('8');
+  await alan(page, 'belgeOnay').check(); await expect(oran(page, 'GV')).toHaveValue('0');
+});

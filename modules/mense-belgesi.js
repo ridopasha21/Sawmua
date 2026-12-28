@@ -45,7 +45,7 @@ export function belgeKurali(veri, gtip, tarih, g) {
       : { mk: duz, not: 'Tarım ve balıkçılık ürününde indirimi A.TR değil, EUR.1 veya menşe beyanı sağlar. ' + DU };
     if (akct === 'kesin') return id ? { mk: tum, not: 'Eşya AKÇT (kömür, çelik) ürünü; menşe belgesiyle AB oranı uygulandı.' }
       : { mk: duz, not: AKCT_ATR + 'İndirim için EUR.1 veya menşe beyanı gerekir. ' + DU };
-    if (akct && !(g.atr && id) && !ayniOran(tum, duz)) return supheli(duz, tum, 'Eşyanın AKÇT (kömür, çelik) ürünü olup olmadığı koddan anlaşılmıyor. AKÇT ürününde EUR.1 veya menşe beyanı, diğerinde A.TR geçer. Oranı elle yaz.');
+    if (akct && !(g.atr && id) && !ayniOran(tum, duz)) return supheli(duz, tum, 'Eşyanın AKÇT (kömür, çelik) ürünü olup olmadığı koddan anlaşılmıyor. AKÇT ürününde EUR.1 veya menşe beyanı, diğerinde A.TR geçer.');
     if (g.atr) return { mk: tum, not: 'A.TR ile AB oranı uygulandı.' + (tum.igv ? ' İGV oranı AB menşeli eşya içindir; A.TR menşei göstermez.' : '') };
     return { mk: duz, not: 'AB’den gelen bu eşyada indirimi menşe belgesi değil, A.TR sağlar. ' + DU };
   }
@@ -54,7 +54,7 @@ export function belgeKurali(veri, gtip, tarih, g) {
   const tur = ['d8', 'tps', 'gts'].includes(id) ? id : 'ikili';
   if (g.atr && (sanayi || islenmis) && akct !== 'kesin') {
     const ab = menseKurali(veri, gtip, tarih, 'Almanya', {}), pay = islenmis ? ab?.tarimPayi : null;
-    if (!ab?.gv || ab.belirsiz || (islenmis && !pay)) return supheli(duz, { ...duz, gv: null }, 'AB menşeli olmayan bu eşyada A.TR ile uygulanacak oran kesinleşmedi. Oranı elle yaz.');
+    if (!ab?.gv || ab.belirsiz || (islenmis && !pay)) return supheli(duz, { ...duz, gv: null }, 'AB menşeli olmayan bu eşyada A.TR ile uygulanacak oran kesinleşmedi.');
     const capraz = Boolean(a?.kural?.startsWith('pem') && !erken), dip = atrDipnotu(veri, gtip);
     const mk = { ...duz, ozgul: null, belirsiz: false, rejimler: [], tarimPayi: pay, notlar: [...duz.notlar, ...dip],
       gv: { ...ab.gv, mense: g.mense, column: 'AB (A.TR)', authority: 'A.TR ile serbest dolaşım (1/95 sayılı OKK) · ' + ab.gv.authority } };
@@ -63,7 +63,7 @@ export function belgeKurali(veri, gtip, tarih, g) {
       Object.assign(mk, { igvBelirsiz: false, emy: null, emyElle: '', emyDto: '' });
     }
     const atrsiz = id && !erken ? al(tur) : duz;
-    if (akct && !ayniOran(mk, atrsiz)) return supheli(atrsiz, mk, 'Eşyanın AKÇT (kömür, çelik) ürünü olup olmadığı koddan anlaşılmıyor; AKÇT ürününde A.TR geçmez. Oranı elle yaz.');
+    if (akct && !ayniOran(mk, atrsiz)) return supheli(atrsiz, mk, 'Eşyanın AKÇT (kömür, çelik) ürünü olup olmadığı koddan anlaşılmıyor; AKÇT ürününde A.TR geçmez.');
     const alinan = islenmis ? 'GV ve tarım payı, AB sütunundan' : 'GV, AB oranından';
     return { mk, not: 'A.TR ile ' + alinan + ' alındı. ' + (capraz ? 'Çapraz kümülasyondaki ülkenin menşei ispatlandığı için İGV alınmaz (3351 m.2/2).'
       : 'Eşya AB menşeli olmadığı için İGV varsa Diğer Ülkeler oranıyla alınır (3351 m.2/2).') };
@@ -76,9 +76,11 @@ export function belgeKurali(veri, gtip, tarih, g) {
 const ayniOran = (a, b) => ['gv', 'igv', 'emy'].every(k => (a[k]?.percent ?? a[k]) === (b[k]?.percent ?? b[k])) && a.ozgul?.ifade === b.ozgul?.ifade && a.tarimPayi?.gvGrup === b.tarimPayi?.gvGrup;
 // İki kuraldan hangisinin geçerli olduğu bilinmiyorsa farklı çıkan oran yazılmaz, elle girilir.
 function supheli(a, b, metin) {
-  const not = 'Doğrulanmadı: ' + metin, fark = k => a[k]?.percent !== b[k]?.percent || Boolean(a[k + 'Belirsiz']) !== Boolean(b[k + 'Belirsiz']), mk = { ...a };
-  if (fark('gv') || a.ozgul?.ifade !== b.ozgul?.ifade) Object.assign(mk, { gv: null, ozgul: null, rejimler: [], belirsiz: true, dtoNotu: not });
-  if (fark('igv')) Object.assign(mk, { igv: null, igvBelirsiz: true, igvDtoNotu: not });
+  const fark = k => a[k]?.percent !== b[k]?.percent || Boolean(a[k + 'Belirsiz']) !== Boolean(b[k + 'Belirsiz']), mk = { ...a };
+  const gv = fark('gv') || a.ozgul?.ifade !== b.ozgul?.ifade, igv = fark('igv');
+  const not = 'Doğrulanmadı: ' + metin + ' ' + [gv && 'GV', igv && 'İGV'].filter(Boolean).join(' ve ') + ' oranını elle yaz.' + (!gv && a.gv ? ' GV iki durumda da %' + a.gv.percent.replace('.', ',') + '.' : '');
+  if (gv) Object.assign(mk, { gv: null, ozgul: null, rejimler: [], belirsiz: true, dtoNotu: not });
+  if (igv) Object.assign(mk, { igv: null, igvBelirsiz: true, igvDtoNotu: not });
   return { mk, not };
 }
 // Birinci sütundaki “A.TR … eşliğinde ithal edilen …” dipnotu; ek mali yükümlülük doğurabilir.
