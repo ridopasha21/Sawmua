@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: Tarife Karşılaştırma'da özel ÖTV yazısı
+
+- Tabloda sigara, alkol, akaryakıt, taşıt gibi ÖTV'si tek yüzde olmayan kodlarda “Kayıt yok” yerine “Özel hesap”, oranı eşyanın niteliğine göre seçilen kodlarda “Seçim gerekir” yazıyor. Gerçekten kaydı olmayan kodda “Kayıt yok” kalıyor.
+- Vergi farkı hesaplanamadığında yazan neden de buna göre düzeltildi. Oran verisi ve hesap değişmedi.
+
 ## 28.12.2026: Vergi Masası'nda A.TR ve menşe ispat belgesi seçimi
 
 - Menşe ülke seçilince “A.TR dolaşım belgesi” (Yok / Var) ve o ülkeyle geçerli menşe ispat belgeleri seçilebiliyor. Belge seçilip teyit edilince indirimli oran geliyor; belge yoksa Diğer Ülkeler oranı uygulanıyor. Önceden ülke seçmek tek başına indirimli oranı getiriyordu.
