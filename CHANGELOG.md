@@ -5,7 +5,8 @@
 - Araştırma'nın ÖTV bölümündeki ve sörf ayrıntısındaki “Hızlı ÖTV hesapla” artık akaryakıt, solvent, madeni yağ, taşıt ve cep telefonu kodlarında da açılıyor. Alanlar koda ve verilen cevaba göre değişiyor.
 - Akaryakıtta litre, kilogram ya da standart metreküp başına tutar; taşıtta motor, silindir hacmi, güç ve matrah dilimi ile 87.03'teki en az vergi (100.000 TL, L sınıfında 30.000 TL); telefonda matrah dilimi ve cihaz başına en az 456 TL kullanılıyor.
 - Verginin ne zaman ve kimden alındığı yazıyor: akaryakıtta ve tescile tabi taşıtta gümrükte ödenmez.
-- Karşılığı kesin olmayan durumlarda tutar verilmiyor, “Doğrulanmadı” yazıyor (HVO ve GTL motorin, menzil artırıcı motorlu elektrikli otomobil ve iki satıra birden uyan bazı taşıtlar).
+- Karşılığı kesin olmayan durumlarda tutar verilmiyor, “Doğrulanmadı” yazıyor (akıllı saat, HVO ve GTL motorin, 2710.20.11'deki damıtık denizcilik yakıtı, menzil artırıcı motorlu elektrikli otomobil ve iki satıra birden uyan bazı taşıtlar).
+- Listede eski kodla duran yakıt ve telefonlarda tutarın yanında “Kod eşleşmesi: Doğrulanmadı” yazıyor. 87.04 ve 87.05'te önce tescil durumu soruluyor.
 - Tutarlar 31.12.2026'ya kadar geçerli; 2027 tutarları işlenmeden hesap açılmaz. KEMT ve Vergi Masası değişmedi. Veri: `data/otv-ozel-listeler.js`.
 
 ## 28.12.2026: ÖTV özel ve hızlı ÖTV hesabı
@@ -1392,6 +1393,7 @@
 - KEMT: Bu kodlarda “Özel ÖTV” hesabı kendiliğinden açılır. Oran, asgari maktu, maktu, kaynak ve yürürlük dolar; tütünde maktu ambalaj sayısı miktardan hesaplanır. 2402.90'da eşyaya uyan satır (puro mu sigara mı) düğmeyle seçilir. Elle yazılan değer ezilmez.
 - GTİP kartında ÖTV satırı “özel hesap” yerine tutarları gösterir.
 - Listede pozisyonun hariç tuttuğu kodlarda (2207.10, 2208.90.91/99, 2403.91, 2403.99.90) ve 2404'te tutar yazılmaz; kartta bu not çıkar.
+- Listede eski kodla duran yakıt ve telefonlarda tutarın yanında “Kod eşleşmesi: Doğrulanmadı” yazıyor. 87.04 ve 87.05'te önce tescil durumu soruluyor.
 - Tutarlar 31.12.2026'ya kadar geçerli; Ocak 2027 ÜFE güncellemesi işlenmeden sonraki tarihlere taşınmaz.
 
 ## 19.12.2026 · Ürün güvenliği ve denetimi

@@ -104,6 +104,10 @@ function oran8703(d, c, matrah) {
   return { oran: '220', satir: '2.000 cm³’ü geçen' };
 }
 
+// 87.04 ve 87.05'te yalnız kayıt ve tescile tabi olanlar listededir; tescil durumu bilinmeden sonuç verilmez.
+const TESCIL_SORU = secim('tescil', 'Taşıt Türkiye’de kayıt ve tescile tabi mi?', [['evet', 'Evet'], ['hayir', 'Hayır'], ['bilinmiyor', 'Bilmiyorum']]);
+const tescilGerek = d => /^870[45]/.test(d);
+
 function sorular8704(d, c) {
   const s = [secim('tur', 'Taşıtın türü', [['camliKapali', 'Azami yüklü kütlesi 4.700 kg’ı geçmeyen, sürücü sırasından başka oturma yeri ya da yan penceresi olan: kapalı kasalı'],
     ['camliAcik', 'Aynı özellikte ama kapalı kasalı olmayan (ör. çift kabinli kamyonet)'], ['kasa620', 'Kapalı kasalı, istiap haddi 620 kg’ın altında'], ['atv', 'ATV veya UTV'],
@@ -141,12 +145,14 @@ const TASIT_TEK = [
   ['870530', { haric: 'İtfaiye taşıtları (II) sayılı listenin dışında; ÖTV uygulanmaz.' }],
   ['8705', { sabit: { oran: '4', satir: 'Özel amaçlı motorlu taşıtlar' } }],
   ['8709', { sabit: { oran: '4', satir: '87.09' } }],
+  ['871160100000', { sabit: { oran: '3', satir: '250 watt’ı geçmeyen yardımcı elektrik motorlu, pedal yardımlı taşıt' } }],
+  ['871160900011', { sabit: { oran: '37', satir: 'Elektrikli, motor gücü 20 kW’ı geçen' } }], ['871160900012', { sabit: { oran: '3', satir: 'Elektrikli, motor gücü 20 kW’ı geçmeyen' } }],
   ['871190', tek('Eşyanın türü', ['250', 'Motosiklet, silindir hacmi 250 cm³’ü geçmeyen', '8'], ['ust', 'Motosiklet, silindir hacmi 250 cm³’ü geçen', '37'], ['haric', 'Sepet (yan araba)', null])],
   ['87111', { sabit: { oran: '8', satir: 'Motor silindir hacmi 250 cm³’ü geçmeyen' } }], ['87112', { sabit: { oran: '8', satir: 'Motor silindir hacmi 250 cm³’ü geçmeyen' } }],
-  ['8711', { sabit: { oran: '37', satir: 'Motor silindir hacmi 250 cm³’ü geçen' } }],
+  ...['87113', '87114', '87115'].map(k => [k, { sabit: { oran: '37', satir: 'Motor silindir hacmi 250 cm³’ü geçen' } }]),
   ['880260', { haric: '88.02’de yalnız helikopter ve uçaklar ÖTV’ye tabi; uzay araçlarında ÖTV uygulanmaz.' }],
   ['8802', tek('Taşıtın türü', ['sivil', 'Helikopter veya uçak', '0.5'], ['haric', 'Askerî, zirai ya da yangınla mücadelede kullanılan özel yapıda, veya helikopter ve uçak dışında', null])],
-  ['8901', { sabit: { oran: '8', satir: 'Gezinti ve yolcu gemileri' } }],
+  ['890110100011', { sabit: { oran: '8', satir: '18 gros tonilatoyu geçmeyen gezinti gemileri' } }], ['890110900011', { sabit: { oran: '8', satir: 'Yolcu ve gezinti gemileri (denizde seyretmeye mahsus olmayan)' } }],
   ['8903', tek('Teknenin türü', ['yat', 'Yat, kotra, tekne veya gezinti gemisi', '8'], ['haric', 'Şişirilebilir, birim ağırlığı 100 kg’ı geçmeyen, kürekli kayık veya kano', null])],
 ];
 // 8702 kodlarının çoğunda tür kodun kendisinde yazar (…11 otobüs, …12 midibüs, …13 minibüs).
@@ -168,6 +174,7 @@ export function ozelListeBul(gtip, tarih) {
     const satirlar = akaryakitSatirlari(d);
     return satirlar.length ? { ...ortak, satirlar } : { yok: '(I) sayılı listede bu kod için satır yok.' };
   }
+  if (d === '851713000011') return { yok: 'Doğrulanmadı: akıllı saatin listedeki eski cep telefonu satırına (8517.12.00.00.11) girip girmediğini söyleyen resmî açıklama bulunamadı.' };
   if (tur === 'telefon') return ortak;
   if (d === '870380100021') return { yok: 'Doğrulanmadı: menzil artırıcı motorlu taşıtın “sadece elektrik motorlu” satırına girip girmediği listede açık değil.' };
   if (AMBULANS.test(d)) return { yok: 'Ambulanslar (II) sayılı listenin dışında; ÖTV uygulanmaz.' };
@@ -190,7 +197,7 @@ export function sorular(h, c = {}) {
     return [...s, { key: 'matrah', ad: 'Bir cihazın ÖTV matrahı (TL)', ornek: 'Örn. 8000' }, { key: 'adet', ad: 'Adet', ornek: 'Örn. 1' }];
   }
   if (h.kod.startsWith('8703')) return sorular8703(h.kod, c);
-  if (h.kod.startsWith('8704')) return sorular8704(h.kod, c);
+  if (tescilGerek(h.kod)) return c.tescil !== 'evet' ? [TESCIL_SORU] : [TESCIL_SORU, ...(h.kod.startsWith('8704') ? sorular8704(h.kod, c) : [MATRAH])];
   if (h.tekil.sabit || tur8702(h.kod)) return [MATRAH];
   return c.tur === 'haric' || !c.tur ? [h.tekil.soru] : [h.tekil.soru, MATRAH];
 }
@@ -211,6 +218,8 @@ export function ozelListeHesapla(h, c = {}) {
     return { satir: '%' + oran + (ust ? ' · matrahı ' + trSayi(ust) + ' TL’yi aşmayan' : ' · matrahı ' + trSayi(TELEFON.dilim.at(-2)[0]) + ' TL’yi aşan'), oran,
       kalemler: [['Bir cihaz, orana göre', nispi], ['Bir cihaz için en az', asgari]], toplam: mul(max(nispi, asgari), adet) };
   }
+  if (c.tescil === 'bilinmiyor') throw new Error('Tescil durumu bilinmeden sonuç verilmez: listede yalnız kayıt ve tescile tabi taşıtlar var.');
+  if (c.tescil === 'hayir') return { uygulanmaz: 'Kayıt ve tescile tabi olmayan taşıt (II) sayılı listenin bu satırına girmez; bu satırdan ÖTV hesaplanmaz.' };
   if (c.tur === 'haric') return { uygulanmaz: HARIC_METNI };
   const matrah = poz(c.matrah, 'ÖTV matrahı'), d = h.kod;
   const o = d.startsWith('8703') ? oran8703(d, c, matrah) : d.startsWith('8704') ? oran8704(d, c) : h.tekil.sabit ?? h.tekil.sonuc[tur8702(d) ?? c.tur];
@@ -230,12 +239,14 @@ export function tarifeMetni(h) {
 export function neZaman(h) {
   if (h.tur === 'akaryakit') return 'Bu ÖTV gümrükte ödenmez. İthalatta teminat alınır (Kanun m.16/4); vergi, ithalatçı malı teslim edince doğar ve ithalatçı vergi dairesine beyan eder (m.1, m.14).';
   if (h.tur === 'telefon') return 'Bu ÖTV ithalatta gümrükte, ithalat vergileriyle birlikte ödenir (Kanun m.14/3).';
-  return 'Kayıt ve tescile tabi taşıtta ÖTV gümrükte ödenmez: ilk iktisapta doğar, tescilden önce vergi dairesine beyan edilip aynı gün ödenir (Kanun m.14/2). Satmak için ithal edende vergi araç satılınca, kendi kullanımı için ithal edende ithalatçının kendisinden alınır. Tescile tabi olmayan taşıtta gümrükte ödenir (m.14/3).' +
-    (/^870[45]/.test(h.kod) ? ' 87.04 ve 87.05’te yalnız kayıt ve tescile tabi olanlar listededir.' : '');
+  return 'Kayıt ve tescile tabi taşıtta ÖTV gümrükte ödenmez: ilk iktisapta doğar, tescilden önce vergi dairesine beyan edilip aynı gün ödenir (Kanun m.14/2). Satmak için ithal edende vergi araç satılınca, kendi kullanımı için ithal edende ithalatçının kendisinden alınır. ' +
+    (tescilGerek(h.kod) ? '87.04 ve 87.05’te yalnız kayıt ve tescile tabi olanlar listededir.' : 'Tescile tabi olmayan taşıtta gümrükte ödenir (m.14/3).');
 }
-/** Kodun listedeki eski karşılığı (varsa). */
+/** Kodun listedeki eski karşılığı (varsa). Bağ eşya tanımına dayanır, resmî eşleştirme değildir. */
 export function eskiKod(h) {
-  if (h.tur === 'telefon') return 'Listede eski kod ' + TELEFON.liste + ' yazıyor (alıcısı bulunan verici portatif hücresel telefon). Eşleşme tarifedeki eşya tanımına dayanır; bu kodu ayrıca sayan resmî bir açıklama bulunamadı.';
+  const not = ' Kod eşleşmesi: Doğrulanmadı. Eşya tanımı karşılaştırılarak bulundu; resmî bir eşleştirme açıklaması yok.';
+  if (h.tur === 'telefon') return 'Listede eski kodlar yazıyor: cep telefonu ' + TELEFON.liste +
+    (h.kod === '851714000019' ? ', 100 miliwattan küçük mobil telsiz telefon ' + TELEFON.digerListe : '') + '.' + not;
   const l = [...new Set((h.satirlar ?? []).map(r => r.liste).filter(Boolean))];
-  return l.length ? 'Listede eski kod ' + l.join(' ve ') + ' yazıyor; eşyanın tanımı ve sınırları aynı.' : '';
+  return l.length ? 'Listede eski kod ' + l.join(' ve ') + ' yazıyor.' + not : '';
 }

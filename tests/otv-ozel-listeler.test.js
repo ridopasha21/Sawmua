@@ -64,11 +64,11 @@ test('taşıt: 87.03 içindeki diğer gruplar, 87.04 ve ötekiler', () => {
   assert.equal(hesap('870332199019', { tur: 'yuk', sinif: 'diger', istiap: '850', cc: '2000', matrah: '900000' }).oran, '150');
   assert.equal(hesap('870332199019', { tur: 'yuk', sinif: 'diger', istiap: 'ust', cc: '2000', matrah: '900000' }).oran, '15');
   assert.equal(hesap('870323110000', { sinif: 'diger', matrah: '900000' }).oran, '45');
-  assert.equal(hesap('870421910000', { tur: 'diger', matrah: '1' }).oran, '4');
-  assert.equal(hesap('870421310000', { tur: 'camliKapali', cc: '3200', matrah: '1' }).oran, '52');
-  assert.throws(() => hesap('870421310000', { tur: 'camliAcik', cc: '3200', matrah: '1' }), /girmez/);
-  assert.equal(hesap('870460000000', { tur: 'camliKapali', kw: '85', matrah: '1' }).oran, '10');
-  assert.throws(() => hesap('870460000000', { tur: 'camliAcik', kw: '85', matrah: '1' }), /Doğrulanmadı/);
+  assert.equal(hesap('870421910000', { tescil: 'evet', tur: 'diger', matrah: '1' }).oran, '4');
+  assert.equal(hesap('870421310000', { tescil: 'evet', tur: 'camliKapali', cc: '3200', matrah: '1' }).oran, '52');
+  assert.throws(() => hesap('870421310000', { tescil: 'evet', tur: 'camliAcik', cc: '3200', matrah: '1' }), /girmez/);
+  assert.equal(hesap('870460000000', { tescil: 'evet', tur: 'camliKapali', kw: '85', matrah: '1' }).oran, '10');
+  assert.throws(() => hesap('870460000000', { tescil: 'evet', tur: 'camliAcik', kw: '85', matrah: '1' }), /Doğrulanmadı/);
   assert.equal(hesap('870210111200', { matrah: '1' }).oran, '4');
   assert.equal(hesap('870240000000', { tur: 'otobus', matrah: '1' }).oran, '1');
   assert.equal(hesap('870121100000', { matrah: '1' }).oran, '4');
@@ -76,6 +76,19 @@ test('taşıt: 87.03 içindeki diğer gruplar, 87.04 ve ötekiler', () => {
   assert.equal(hesap('871130100000', { matrah: '1' }).oran, '37');
   assert.ok(hesap('870191100000', { tur: 'haric' }).uygulanmaz);
   assert.equal(tutar('880212000000', { tur: 'sivil', matrah: '1000000' }), '5000.00');
+});
+test('Maviş denetimi: kapsam yalnız listede yazan kodlar; tescil bilinmeden sonuç yok', () => {
+  assert.deepEqual(['871160100000', '871160900012', '871160900011'].map(k => tutar(k, { matrah: '100000' })), ['3000.00', '3000.00', '37000.00']);
+  assert.equal(ozelListeBul('890120100000', T), null);
+  assert.equal(ozelListeBul('890110100059', T), null);
+  assert.equal(hesap('890110900011', { matrah: '1' }).oran, '8');
+  assert.throws(() => hesap('870510000011', { matrah: '1000000' }), /seçim yap/);
+  assert.throws(() => hesap('870510000011', { tescil: 'bilinmiyor' }), /Tescil durumu/);
+  assert.ok(hesap('870421910000', { tescil: 'hayir' }).uygulanmaz);
+  assert.equal(tutar('870510000011', { tescil: 'evet', matrah: '1000000' }), '40000.00');
+  assert.match(ozelListeBul('851713000011', T).yok, /^Doğrulanmadı/);
+  assert.match(ozelListeBul('271020110012', T).yok, /^Doğrulanmadı/);
+  assert.match(eskiKod(ozelListeBul('851714000019', T)), /\.11, 100 mili.*\.19\..*Doğrulanmadı/);
 });
 test('telefon: dilim, cihaz başına en az 456 TL ve adet', () => {
   const t = (matrah, adet = '1') => tutar('851713000019', { matrah, adet });

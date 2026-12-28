@@ -16,7 +16,7 @@ export const OTV_KAYNAK = Object.freeze({
 });
 
 // Kanun, tarifedeki kod değişikliğinden etkilenmez (m.1/2); listede eski kodlar durur. `liste` yazılıysa bugünkü kod listede yoktur,
-// tanımı ve kükürt ya da kurşun sınırı aynı olan eski satıra bağlanmıştır.
+// tanımı ve kükürt ya da kurşun sınırı örtüşen eski satıra bağlanmıştır. Bu bağ metin karşılaştırmasıdır; ekranda “Kod eşleşmesi: Doğrulanmadı” yazar.
 // Satır: [bugünkü kodlar (önek), TL, birim, liste kodu?, seçenek adı?]. Aynı koda birden çok satır uyarsa en uzun önekliler seçenek olur.
 const L = 'litre', K = 'kg', M = 'standart m³';
 export const AKARYAKIT = Object.freeze([
@@ -33,7 +33,6 @@ export const AKARYAKIT = Object.freeze([
   ['271019460018 271019460029 271019470018 271019470019', '12.1331', L],
   ['271019480011 271019480018', '11.6597', L],
   ['271020110011', '16.0166', L],
-  ['271020110012', '12.1331', L, '2710.20.11.00.19'],
   ['271020110019', '12.1331', L],
   ['271020160011 271020160019', '12.1331', L, '2710.20.15.00.00'],
   ['271020160021 271020160029', '12.1331', L, '2710.20.17.00.00'],
@@ -72,8 +71,9 @@ export const AKARYAKIT = Object.freeze([
 ].map(([kodlar, tutar, birim, liste = null, ad = null]) => Object.freeze({ kodlar: kodlar.split(' '), tutar, birim, liste, ad })));
 // 2713.90 satırı, 28.03'teki karbonların imaline mahsus olanları dışarıda bırakır.
 export const AKARYAKIT_HARIC = ['271390100000'];
-// Tarifeye sonradan eklenen yenilenebilir ve sentetik motorinlerin (HVO, GTL) hangi satıra girdiğini söyleyen resmî kaynak bulunamadı.
-export const AKARYAKIT_DOGRULANMADI = ['271019420011', '271019420019', '271019440012'];
+// Tarifeye sonradan eklenen yenilenebilir ve sentetik motorinlerin (HVO, GTL) ve 2710.20.11'den ayrılan damıtık denizcilik yakıtının
+// hangi satıra girdiğini söyleyen resmî kaynak bulunamadı.
+export const AKARYAKIT_DOGRULANMADI = ['271019420011', '271019420019', '271019440012', '271020110012'];
 
 // Matrah dilimleri: [üst sınır (dahil) TL, oran %]; son satırın sınırı yoktur.
 export const TASIT_DILIM = Object.freeze({
@@ -87,4 +87,4 @@ export const TASIT_DILIM = Object.freeze({
 });
 export const TASIT_ASGARI = Object.freeze({ L: '30000', diger: '100000' });
 
-export const TELEFON = Object.freeze({ dilim: [['4500', '25'], ['9000', '40'], [null, '50']], asgari: '456', digerOran: '20', liste: '8517.12.00.00.11' });
+export const TELEFON = Object.freeze({ dilim: [['4500', '25'], ['9000', '40'], [null, '50']], asgari: '456', digerOran: '20', liste: '8517.12.00.00.11', digerListe: '8517.12.00.00.19' });
