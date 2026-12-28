@@ -36,7 +36,7 @@ const sade = v => v.includes('.') ? v.replace(/0+$/, '').replace(/\.$/, '') : v;
 /** Para girişi: “1.250,50”, “1250.5” ve “1250” kabul edilir. Boşsa null, bozuksa hata. */
 export const para = (v, ad) => { try { return cents(String(v ?? '').replace(/\s/g, '')); } catch { throw new Error(ad + ' için geçerli bir tutar yaz (örnek: 1.250,50).'); } };
 
-export const bosGirdi = tarih => ({ ad: '', gtip: '', tarih, mense: '', miktar: '1', birim: 'adet', esas: 'CIF', giris: 'toplam', kiymet: '', doviz: 'TL', kur: '',
+export const bosGirdi = tarih => ({ ad: '', gtip: '', tarih, mense: '', atrVar: false, belgeTuru: '', belgeUygun: false, miktar: '1', birim: 'adet', esas: 'CIF', giris: 'toplam', kiymet: '', doviz: 'TL', kur: '',
   navlun: '', sigorta: '', masrafYok: false, ek: '', diger: '', elle: {}, secim: {}, ozelSecim: '', paketAdet: '20', kartonPaket: '10', psf: '', psfTuru: 'toplam',
   hacim: '', derece: '', vergiMiktar: '', kulce: { gram: '', milyem: '', fiyat: '' }, kdvDusumsuz: false, ikiKat: false,
   tpKg: '', tpKur: '', tpSart: '', tpKod: '', tpYag: '', tpProtein: '', tpNisasta: '', tpSeker: '',
@@ -48,7 +48,7 @@ const kurOnerisi = (g, alan, kur) => !dolu(g[alan]) ? { kur, kaynak: 'kıymetin 
 export const avroKurMetni = x => AVRO_ON_HESAP + ' (1 € = ' + tr(x.kur) + ' TL, ' + x.kaynak + '). Bu verginin hangi kurla çevrileceğini açıkça yazan resmî metin bulunamadı.';
 
 const IGV_ELLE = 'Bu tarih için İGV otomatik verilmiyor: kararın geçiş maddesine (geçici m.1) göre hangi oranın uygulanacağı kesin değil. İGV’yi elle doğrula.';
-const BELGE = 'İndirimli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (rejimine göre A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi ya da o anlaşmanın kendi menşe belgesi). Belge yoksa menşeyi “Diğer Ülkeler” bırak. A.TR ile gelen ama AB veya Türk menşeli olmayan eşyada İGV Diğer Ülkeler oranıyla alınır (3351 m.2/2).';
+const BELGE = 'İndirimli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (rejimine göre A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi ya da o anlaşmanın kendi menşe belgesi). Menşe ve belge ayrı bilgilerdir. A.TR ile gelen ama AB veya Türk menşeli olmayan eşyada İGV Diğer Ülkeler oranıyla alınır (3351 m.2/2).';
 /** Menşe ülkeye göre GV, İGV ve EMY. Veri dosyaları yüklenmediyse null döner. */
 export function menseKurali(veri, gtip, tarih, ad) {
   const ulke = ulkeBul(ad), d = rakam(gtip);
@@ -67,7 +67,7 @@ export function menseKurali(veri, gtip, tarih, ad) {
   }
   const igvBelirsiz = Boolean(iv && iv.oran === null && iv.dto?.oran), igvDtoNotu = iv?.dto ? dtoMetni(ulke, 'İGV: ' + iv.dto.metin) : '';
   // GV’si otomatik verilemeyen kod: GV elle, İGV ülkenin oranıyla.
-  const gvElle = metinler => ({ ulke, igv, igvBelirsiz, dtoNotu: '', igvDtoNotu, belirsiz: true, emyDto: /ek mali yükümlülük/i.test(iv?.dto?.metin) ? 'İGV: ' + iv.dto.metin : '',
+  const gvElle = metinler => ({ ulke, igv, igvBelirsiz, belgeGerekli: Boolean(iv?.tercihli), dtoNotu: '', igvDtoNotu, belirsiz: true, emyDto: /ek mali yükümlülük/i.test(iv?.dto?.metin) ? 'İGV: ' + iv.dto.metin : '',
     notlar: [...metinler, ...igvNotlari, ...(igvDtoNotu ? [igvDtoNotu] : []), ...(iv?.elle ? [IGV_ELLE] : []), ...(iv?.tercihli ? [BELGE] : [])] });
   const gvDto = Boolean(m?.dto?.oran && m.GV && m.GV.oran === null);
   if (!m?.GV || (m.GV.oran === null && !gvDto && !m.GV.ifade)) return gvElle([ulke.ad + ': tabloda bu GTİP için sayısal oran yok; GV’yi elle doğrula.', ...(m?.ozelNotlar ?? []).map(n => 'GV dipnot (' + n.no + '): ' + n.metin)]);
@@ -98,8 +98,23 @@ export function menseKurali(veri, gtip, tarih, ad) {
     else rejimler.push({ id, percent: p.gv, emy: p.emy, emyElle, label: ad, metin: rejimMetni(p), authority: dayanak(yer) });
   });
   if (m.tercihli || iv?.tercihli) notlar.push(BELGE);
-  return { ulke, gv, igv, emy: m.EMY?.oran ?? null, emyElle: m.EMY?.elle ? m.ozelNotlar.map(n => n.metin).join(' ') : '', notlar, dtoNotu, belirsiz: gvDto, tarimPayi: m.tarimPayi ?? null, ozgul: m.GV.ifade ? { ifade: m.GV.ifade, dayanak: dayanak(grup), url: m.kaynak } : null, igvBelirsiz, igvDtoNotu, rejimler,
+  return { ulke, liste: m.liste, gv, igv, belgeGerekli: Boolean(m.tercihli || iv?.tercihli || rejimler.length), emy: m.EMY?.oran ?? null, emyElle: m.EMY?.elle ? m.ozelNotlar.map(n => n.metin).join(' ') : '', notlar, dtoNotu, belirsiz: gvDto, tarimPayi: m.tarimPayi ?? null, ozgul: m.GV.ifade ? { ifade: m.GV.ifade, dayanak: dayanak(grup), url: m.kaynak } : null, igvBelirsiz, igvDtoNotu, rejimler,
     emyDto: dto.filter(x => /ek mali yükümlülük/i.test(x.metin)).map(x => x.metin).join(' ') };
+}
+
+// AB'den geçerli A.TR ile gelen üçüncü ülke menşeli eşya: GV dolaşım statüsüne,
+// İGV (varsa) 3351 m.2/2 uyarınca Diğer Ülkeler sütununa bakar. Menşe değişmez.
+// Yalnız sayısal AB %0 ve sayısal (veya satır bulunmadığı doğrulanmış) İGV için sonuç üret.
+export function atrDisMenseKurali(veri, gtip, tarih, ad, mk = menseKurali(veri, gtip, tarih, ad)) {
+  if (!mk?.ulke || mk.ulke.gruplar.includes('AB') || !veri?.igv || mk.tarimPayi || mk.ozgul || mk.igvBelirsiz) return null;
+  const ab = menseKurali(veri, gtip, tarih, 'Almanya');
+  if (ab?.liste !== 'II sayılı Liste' || ab.gv?.percent !== '0' || ab.rejimler?.length || ab.ozgul) return null;
+  const iv = menseIgv(veri.igv, veri.gv, gtip, mk.ulke);
+  const otomatikIgv = gtipTaxes(gtip, tarih).find(r => r.kind === 'İGV');
+  if (iv ? iv.digerUlkeler == null || iv.elle : !otomatikIgv?.notApplicable) return null;
+  const igv = iv ? { percent: iv.digerUlkeler, source: iv.kaynak, authority: veri.igv.meta.karar + ', m.2/2 · Diğer Ülkeler sütunu · ' + iv.yer } : null;
+  return { ...mk, gv: { ...ab.gv, mense: ad, column: 'AB (A.TR)', authority: '1/95 sayılı OKK · A.TR ile serbest dolaşım · ' + ab.gv.authority },
+    igv, belirsiz: false, rejimler: [] };
 }
 
 /**
@@ -230,7 +245,7 @@ function ozgulYaz(g, kiymet, ozgul, vergiler, bilgi, bekleyen) {
  * Dönüş: { satirlar, toplam, deger, bilinen, eksik, hatalar, notlar, tamam, istek, alanlar, cif, ikiKat }
  * `deger` (gümrüklenmiş değer) yalnız altı ana verginin hepsi belirli ve esas CIF ise doludur.
  */
-export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false } = {}) {
+export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false, menseKural = null } = {}) {
   const hatalar = [], notlar = [], eksik = [];
   const d = rakam(g.gtip), tamKod = d.length === 12, tarih = g.tarih;
   const kapsam = validDate(tarih) ? kapsamUyarisi(tarih) : 'Vergiye esas tarihi gir.';
@@ -246,7 +261,7 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
   // 1) Kaynaklı kayıtlar
   let kayit = oto ? gtipTaxes(d, tarih) : [];
   if (oto && !kayit.some(r => r.kind === 'KDV')) { const v = kulceDusumluKdv(noktali(d), tarih); if (v) kayit.push(v); }
-  const mk = oto && g.mense ? rejimUygula(menseKurali(menseVeri, d, tarih, g.mense), g) : null;
+  const mk = oto && g.mense ? rejimUygula(menseKural ?? menseKurali(menseVeri, d, tarih, g.mense), g) : null;
   if (mk) notlar.push(...mk.notlar);
   if (mk?.belirsiz) kayit = kayit.filter(r => r.kind !== 'GV');
   if (mk?.igvBelirsiz) kayit = kayit.filter(r => r.kind !== 'İGV');
