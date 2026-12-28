@@ -537,6 +537,8 @@ function openCalculator(row, number, dialogFields=null) {
   const direction=documentDirection;
   const form=$('row-calc');
   form.reset();
+  $('calc-rate-details').open=false;
+  $('calc-otv-methods').open=false;delete $('calc-otv-methods').dataset.oturum;
   form.elements.manualTariff.checked=prior?.manualTariff??(prior?.useTariff===false);
   form.elements.pureSpecific.checked=prior?.pureSpecific===true;
   form.elements.ozelOtv.checked=prior?.ozelOtv===true;
@@ -676,6 +678,7 @@ function updateCalcPreview() {
     onChoice:()=>form.elements['kdv-rate'].dispatchEvent(new Event('input',{bubbles:true}))
   });
   $('calc-tariff').hidden=!importing;
+  $('calc-excise').hidden=!importing;
   const fills=tariffRateFill(matches,calcInputs());
   for(const key of ['gv','igv','otvTotal','kdv']){
     const field=form.elements[key+'-rate'];
@@ -713,7 +716,31 @@ function updateCalcPreview() {
   const manual=context.pureSpecific||context.ozelOtv||Object.values(context.taxes.otvTotal).some(v=>String(v).trim());
   $('calc-cig-fields').hidden=manual||kind!=='sigara';
   $('calc-beer-fields').hidden=manual||kind!=='bira';
-  const note=$('calc-tariff-note');note.replaceChildren();
+  const note=$('calc-tariff-note'), ozet=$('calc-rate-summary');note.replaceChildren();ozet.replaceChildren();
+  const uyari=$('calc-rate-warning');uyari.replaceChildren();
+  const onemli=otoNot.filter(x=>/^Dikkat|^(?:GV|İGV) oranı menşeye bağlı|^Gümrük vergisi/.test(x));
+  for(const metin of onemli)uyari.append(atifliMetin(metin),' ');
+  uyari.hidden=!onemli.length;
+  const satirlar=importing&&!form.elements.manualTariff.checked&&validDate(date)&&!['sigara','bira'].includes(kind)?ucuncuListeBul(code,date):[];
+  const nikotin=/^2404/.test(dig(code))&&!matches.some(r=>r.kind==='ÖTV')&&!satirlar.length;
+  const kayitli=!nikotin&&Boolean(satirlar.length||['sigara','bira'].includes(kind));
+  const tutar=form.elements['otvTotal-amount'].value.trim(), tagyir=ozelGtip?tagyirNedeni(code):'';
+  $('calc-otv-status').textContent=!importing?'':tutar?'Elle girilen ÖTV tutarı kullanılacak.'
+    : tagyir?tagyir+' Tutarı doğrulayıp yaz.'
+    : nikotin?'Bu kalem için otomatik ÖTV tutarı yok.'
+    : kayitli?'ÖTV hesap kaydı var. Eşyaya uygun alanları doldur.'
+    : matches.some(r=>r.kind==='ÖTV')?'Tarife ÖTV kaydı bulundu.'
+    : form.elements.manualTariff.checked?'ÖTV, elle girilen verilere göre hesaplanır.'
+    : /^\d{12}$/.test(dig(code))&&validDate(date)?'Otomatik ÖTV kaydı bulunamadı.':'ÖTV durumunu görmek için 12 haneli GTİP ve vergi tarihini gir.';
+  $('calc-otv-manual').hidden=!nikotin||context.pureSpecific||context.ozelOtv;
+  const kilit=Boolean(context.pureSpecific||context.ozelOtv||satirlar.length);
+  const yontem=$('calc-otv-methods');
+  if(kilit)yontem.open=true;
+  else if(yontem.dataset.oturum===undefined)yontem.open=false;
+  if(nikotin){
+    const p=$('calc-otv-guide').querySelector('p'), kaynak=p?.querySelector('a');
+    if(kaynak)p.replaceChildren(kaynak);
+  }
   if(importing&&!context.manualTariff&&!validDate(context.taxDate)){
     note.textContent='Oranların otomatik dolması için vergiye esas tarihi gir.';
   }else if(importing&&context.useTariff&&kapsamUyarisi(context.taxDate)){
@@ -724,19 +751,19 @@ function updateCalcPreview() {
     } else {
       for(const r of matches){
         const a=tag('a',r.kind+' '+taxRateText(r));a.href=r.source;a.title=r.authority;
-        note.append(a,' ('+taxPeriodText(r)+') · ');
+        const sat=tag('div');sat.append(a,' · '+taxPeriodText(r));note.append(sat);
+        if(r.kind!=='ÖTV'){const c=tag('span',r.kind+' '+taxRateText(r));c.title=taxPeriodText(r);ozet.append(c);}
       }
-      const missing=['GV','İGV','ÖTV','KDV',...Object.entries(optionalNames)
+      const missing=['GV','İGV','KDV',...Object.entries(optionalNames)
         .filter(([key])=>!['rate','amount'].some(field=>form.elements[key+'-'+field]?.dataset.otomatik==='true'))
         .map(([,label])=>label)].filter(k=>!matches.some(r=>r.kind===k));
       if(missing.length)note.append('Otomatik kayıt yok: '+missing.join(', ')+'. Geçerli tutarı gir; uygulanmıyorsa 0 yaz. Manuel giriş önceliklidir.');
       if(kind==='nispi'&&!context.standardImport)note.append(' Kaynaklı nispi ÖTV ve KDV için standart ithalat matrahını aç. Alternatif olarak oran ve matrahı elle gir.');
-      if(otoNot)note.append(' ',atifliMetin(otoNot));
-      if(ozelGtip&&!context.ozelOtv&&tagyirNedeni(code))note.append(' ÖTV: '+tagyirNedeni(code)+' Tutarı doğrulayıp yaz.');
-      else if(ozelGtip&&!context.ozelOtv)note.append(' Bu GTİP III sayılı listede (özel ÖTV). “Özel ÖTV” hesabını aç'+(ucuncuListeBul(code,date).length?'; oran ve tutarlar kayıttan dolar.':'; bu kod için kayıtlı satır yok, oran ve tutarları yürürlükteki listeden yaz.'));
+      if(otoNot.length)note.append(' ',atifliMetin(otoNot.join(' ')));
     }
   }
 
+  if(!ozet.childElementCount)ozet.textContent=note.textContent;
   for(const button of $('calc-taxes').querySelectorAll('.tax-not-applicable')){
     button.disabled=[...button.closest('tr').querySelectorAll('input')].some(el=>el.value.trim());
   }
@@ -820,7 +847,7 @@ function otomatikAlanlar(code,date,matches,importing){
   for(const n of OTO_ALANLAR){const f=form.elements[n];if(f?.dataset.otomatik==='true'){f.value='';f.removeAttribute('title');delete f.dataset.otomatik;}}
   $('calc-ozel-guide').replaceChildren();
   if(form.elements.ozelOtv.dataset.otomatik==='true'){form.elements.ozelOtv.checked=false;delete form.elements.ozelOtv.dataset.otomatik;}
-  if(!importing||form.elements.manualTariff.checked||d.length!==12||!validDate(date)||kapsamUyarisi(date))return '';
+  if(!importing||form.elements.manualTariff.checked||d.length!==12||!validDate(date)||kapsamUyarisi(date))return [];
   const bos=key=>['rate','base','amount'].every(t=>!form.elements[key+'-'+t]?.value.trim());
   const yaz=(n,v,baslik)=>{const f=form.elements[n];f.value=v;f.dataset.otomatik='true';f.title=baslik;};
   const not=[];
@@ -882,7 +909,7 @@ function otomatikAlanlar(code,date,matches,importing){
       kap.append(b,' ');
     }
   }
-  return not.join(' ');
+  return not;
 }
 function documentValuePreview(result,draft){
   if(!result.fields.value)return '—';
@@ -1002,6 +1029,12 @@ function updateStandardFields(){
   $('standard-import-more').hidden=!enabled;
   $('row-calc').elements.vatExtras.disabled=!enabled;
 }
+$('calc-otv-amount').addEventListener('click',()=>{
+  const alan=$('row-calc').elements['otvTotal-amount'];
+  alan.scrollIntoView({block:'center',inline:'nearest'});
+  alan.focus({preventScroll:true});
+});
+$('calc-otv-methods').querySelector('summary').addEventListener('click',()=>{$('calc-otv-methods').dataset.oturum='true';});
 $('standard-import').addEventListener('input',updateStandardFields);
 $('row-calc').elements.directValue.addEventListener('input',()=>{
   const control=$('row-calc').elements.directValue;

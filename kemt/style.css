@@ -238,3 +238,12 @@ dialog::backdrop{background:#08101dc8}
 #ikinci-goz ol{margin:8px 0;padding-left:1.3rem;display:grid;gap:10px}#ikinci-goz li p{margin:0 0 6px;overflow-wrap:anywhere}#ikinci-goz li button{margin:0 4px 4px 0}
 
 #calc-gecen-yil:not([hidden]){display:grid;gap:8px;margin:8px 0}#calc-gecen-yil button{justify-self:start}#calc-gecen-yil p{margin:0}
+
+/* Kalem penceresinde oran özeti, ÖTV ve matrah ayrı basamaklar. */
+.calc-rate-summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0;color:var(--muted)}
+.calc-rate-summary>span{padding:4px 8px;border:1px solid var(--line);border-radius:8px;color:var(--fg)}
+#calc-tariff-note>div{margin-block:4px;overflow-wrap:anywhere}
+.calc-otv-status{font-weight:650;margin:0 0 6px}
+.calc-otv-manual{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-block:6px 10px}
+.calc-otv-manual>p{margin:0;flex:1 1 250px}
+#calc-otv-guide:empty,#calc-trt-guide:empty,#calc-kdv-guide:empty,#calc-emy-note:empty,#calc-ozel-guide:empty{display:none}
