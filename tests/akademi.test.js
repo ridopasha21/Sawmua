@@ -11,7 +11,7 @@ const S = (id, x = {}) => ({ id, ders: '657', konu: 'odev', tur: 'kural', zorluk
 test('Akademi: yayındaki bütün içerik yayın ölçütlerini ve güncel mevzuat metnini karşılar', () => {
   // Maddesi değişen kayıt günlük güncellemede askıya alınır; askıda olmayan her şey sorunsuz olmalı.
   const askida = oku('akademi/askida.json'), ask = new Set(askida.maddeler.map(x => x.belge + '/' + x.madde));
-  const sorunlar = denetle(icerik, metin).filter(() => !ask.size);
+  const sorunlar = denetle(icerik, metin, { askida });
   assert.deepEqual(sorunlar, []);
   assert.deepEqual(degisenler(oku('akademi/parmak.json'), parmaklar(icerik, metin)).filter(a => !ask.has(a)), []);
   const yayin = A.yayinda(icerik.sorular, askida);
@@ -171,4 +171,42 @@ test('öğretmen anlatımı: her parçanın başlığı, metni ve metinde buluna
   const d = icerik.dersler.find(x => x.id === '4458'); assert.ok(d.konular.every(k => k.anlatim?.length >= 4));
   const k = { ...d.konular[0], anlatim: d.konular[0].anlatim.map((x, i) => i ? x : { ...x, m: ['9999'] }) };
   assert.ok(denetle({ ...icerik, dersler: icerik.dersler.map(x => x === d ? { ...d, konular: [k, ...d.konular.slice(1)] } : x) }, metin).some(x => x.includes('anlatımın maddesi metinde yok 9999')));
+});
+
+test('Akademi: askıdaki bir madde sağlam kayıtların denetimini devre dışı bırakmaz', () => {
+  const [s, t] = icerik.sorular.filter(x => x.dayanak.belge === '1.5.657');
+  const askida = { maddeler: [{ belge: s.dayanak.belge, madde: s.dayanak.madde }], kayitlar: [] };
+  const bank = { ...icerik, sorular: [{ ...s, dayanak: { ...s.dayanak, alinti: 'Artık maddede geçmiyor.' } }, { ...t, secenekler: ['Bir şık'] }, ...icerik.sorular.filter(q => q.id !== s.id && q.id !== t.id)] };
+  const sorunlar = denetle(bank, metin, { askida });
+  assert.ok(!sorunlar.some(x => x.startsWith(s.id + ':') && /alıntısı/.test(x)));
+  assert.ok(sorunlar.some(x => x.startsWith(t.id + ':') && /beş seçenek/.test(x)));
+});
+test('Akademi: yinelenen soruyu, bozuk karakteri, olanaksız tarihi ve boş şema başlığını yakalar', () => {
+  const s = icerik.sorular[0];
+  const bank = { ...icerik, sorular: [...icerik.sorular, { ...s, id: 'test-tekrar', secenekler: [...s.secenekler].reverse() }, { ...s, id: 'test-bozuk', kok: s.kok + ' �', gecerlilik: '2026-02-30' }] };
+  const h = denetle(bank, metin);
+  for (const [id, metin] of [['test-tekrar', /yineleniyor/], ['test-bozuk', /bozuk Türkçe/], ['test-bozuk', /geçerlilik tarihi/]]) assert.ok(h.some(x => x.startsWith(id + ':') && metin.test(x)));
+  assert.deepEqual(gorselSorunlari({ tip: 'harita' }), ['görsel açıklaması yok']);
+  assert.ok(gorselSorunlari({ ad: 'Döngü', tip: 'agac', bas: 'a', dugumler: { a: { soru: '?', secenek: [['e', 'a'], ['h', 'b']] }, b: { sonuc: 'x' } } }).some(x => x.includes('döngü')));
+});
+
+test('Akademi: özel belge kimliği bozuk bir Mevzuat Bilgi Sistemi bağlantısı üretmez', () => {
+  assert.equal(A.resmiAdres('bilinmeyen-belge'), null);
+  assert.match(A.resmiAdres('soz-akct'), /^https:\/\/ticaret\.gov\.tr\//);
+  assert.match(A.resmiAdres('bkk-2006-10895'), /resmigazete\.gov\.tr/);
+  for (const s of icerik.sorular) {
+    if (s.kaynak === null) assert.equal(A.resmiAdres(s.dayanak.belge), null, s.id);
+    else assert.ok(A.resmiBagMi(s.kaynak), s.id);
+  }
+  assert.ok(!A.resmiBagMi('https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=undefined'));
+  assert.ok(!A.resmiBagMi('https://mevzuat.gov.tr.example.com/'));
+});
+test('Akademi: belge düzeyinde askı, mülga Esasların tüm sorularını ve kartlarını bekletir', () => {
+  const aski = oku('akademi/askida.json');
+  const d = A.dizinAc(oku('akademi/dizin.json'));
+  const eski = icerik.sorular.filter(s => s.ders === 'muhafazaihale');
+  assert.equal(eski.length, 15);
+  assert.equal(A.yayinda(eski, aski).length, 0);
+  assert.equal(A.yayinda(d.kartlar, aski).filter(k => k.belge === 'bkk-2009-15581').length, 0);
+  assert.equal(A.yayinda(icerik.sorular.filter(s => s.ders === '657'), aski).length, 104);
 });

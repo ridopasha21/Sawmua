@@ -78,7 +78,7 @@
    "kaynak": "https://ticaret.gov.tr/data/652fbc3213b87635e4251247/%C4%B0STAT%C4%B0ST%C4%B0K%C3%87%C4%B0%201%20(MERKEZ)%20UNVAN%20DE%C4%9E%C4%B0%C5%9E%C4%B0KL%C4%B0%C4%9E%C4%B0%20SINAV%20SORULARI.pdf",
    "erisim": "acik",
    "kontrol": "2026-12-24",
-   "not": "Dört şıklı sorular. Sonunda 657 sayılı Kanun soruları da var. Belgede cevap anahtarı yok; 657 o günden sonra değişti, cevabı güncel maddeyle karşılaştır."
+   "not": "Dört şıklı sorular. Sonunda 657 sayılı Kanun soruları da var. Belgede cevap anahtarı yok; Sınav tarihindeki 657 hükümlerini esas al. Güncel metindeki değişiklikleri ayrı değerlendir."
   },
   {
    "id": "2018-unvan-gida",
@@ -115,7 +115,7 @@
    "kaynak": "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2018_12/25134000_2._GRUP_GYMRYK_MYYAVYR_YARDIMCILIYI_A.pdf",
    "erisim": "acik",
    "kontrol": "2026-12-24",
-   "not": "23.12.2018, 100 soru, beş şık. Cevap anahtarı belgenin son sayfasında. Gümrük Kanunu ve Yönetmeliği çalışırken kendini denemek için yararlıdır. Mevzuat o günden sonra değişti; cevabı güncel maddeyle karşılaştır."
+   "not": "23.12.2018, 100 soru, beş şık. Cevap anahtarı belgenin son sayfasında. Gümrük Kanunu ve Yönetmeliği çalışırken kendini denemek için yararlıdır. Resmî cevap anahtarı sınav tarihini yansıtır. Güncel hüküm farklıysa iki sürümü ayrı değerlendir."
   },
   {
    "id": "2018-musavir",
@@ -128,7 +128,7 @@
    "kaynak": "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2018_12/25134000_1._GRUP_GYMRYK_MYYAVYRLYYY_A.pdf",
    "erisim": "acik",
    "kontrol": "2026-12-24",
-   "not": "23.12.2018, 100 soru, beş şık. Cevap anahtarı belgenin son sayfasında. Müşavir yardımcılığı kitapçığından daha zordur. Mevzuat o günden sonra değişti; cevabı güncel maddeyle karşılaştır."
+   "not": "23.12.2018, 100 soru, beş şık. Cevap anahtarı belgenin son sayfasında. Resmî cevap anahtarı sınav tarihini yansıtır. Güncel hüküm farklıysa iki sürümü ayrı değerlendir."
   }
  ]
 }

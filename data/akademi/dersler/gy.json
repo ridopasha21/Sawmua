@@ -41,7 +41,7 @@
      "p": [
       "Denizde üç kural vardır. Konteynerde özet beyan, eşya hareket limanında gemiye yüklenmeden en az yirmi dört saat önce verilir. Dökme ve ambalajlı eşyada ilk limana varmadan en az dört saat önce yeterlidir. Karadeniz, Akdeniz ve Avrupa Topluluğu limanlarından gelen eşyada süre, varıştan en az iki saat öncedir ve bu kural ilk ikisinin istisnasıdır.",
       "Konteynerin farkı şudur: kapalı kutunun içi yolda değişmez ve gemiye bindikten sonra geri çevirmesi zordur. Bu yüzden kontrol yüklemeden önceye çekilmiştir. Yakın limandan gelen gemi ise birkaç saatte vardığı için iki saatle yetinilir.",
-      "Havada ölçü uçuş süresidir. Son hareket havalimanından Türkiye'deki ilk havalimanına uçuş dört saatten azsa özet beyan en geç uçak havalanana kadar; daha uzunsa inişten en az dört saat önce verilir."
+      "Hava taşımacılığında son hareket havalimanı ile Türkiye’deki ilk varış havalimanı arasındaki uçuş süresi esas alınır. Uçuş dört saatten az sürüyorsa özet beyan en geç uçak havalanana kadar, dört saat veya daha fazla sürüyorsa inişten en az dört saat önce verilir."
      ],
      "ornek": "Şanghay'dan gelen konteyner: yüklemeden 24 saat önce. Köstence'den gelen konteyner: varıştan 2 saat önce. Brezilya'dan gelen dökme soya: varıştan 4 saat önce.",
      "dikkat": "Sınavda önce limanın nerede olduğuna, sonra konteyner olup olmadığına bak. Yakın liman kuralı öncedir."
@@ -118,7 +118,7 @@
    "analiz": [
     {
      "m": "67",
-     "p": "Kısa uçuş, son hareket havalimanı ile Türkiye’deki ilk havalimanı arasındaki süresi dört saatten az olan uçuştur; diğerleri uzun sayılır. Denizde (c) bendi, konteyner ve dökme kuralının istisnasıdır: yakın limanlardan gelen konteynerde de iki saat uygulanır."
+     "p": "Son hareket havalimanı ile Türkiye’deki ilk varış havalimanı arasındaki uçuş dört saatten az sürüyorsa kısa mesafeli, dört saat veya daha fazla sürüyorsa uzun mesafeli sayılır. Denizde m.67/1-c kapsamındaki limanlardan gelen konteynerde de asgari iki saat kuralı uygulanır."
     },
     {
      "m": "77",
@@ -782,7 +782,7 @@
       "333"
      ],
      "p": [
-      "Eşya antrepodayken satılabilir. Yeni alıcı, devirden itibaren beş iş günü içinde eşyaya yeni bir işlem veya kullanım seçer ya da yeni antrepo beyannamesi verir. Gecikirse geçen her gün için usulsüzlük cezası uygulanır.",
+      "Antrepoda devredilen eşya için devralan, beş iş günü içinde yeni bir gümrükçe onaylanmış işlem veya kullanım belirler ya da yeni antrepo beyannamesi verir. Yönetmelik m.333/3-a, gecikmede m.241/1’e atıf yapar. Ancak AYM’nin E.2025/269, K.2026/72 sayılı kararı sonrasında yalnız bu yönetmelik atfına dayanarak ceza uygulanacağı sonucuna varılmaz; kanuni dayanak ayrıca doğrulanır.",
       "Devirle vergi, para cezası ve öteki hukuki sorumluluklar da yeni sahibine geçer. Bu yüzden zincirleme devir engellenmiştir: yeni antrepo beyannamesi verilmeden eşya ikinci kez devredilemez. Haciz veya ihtiyati tedbir varsa engel çözülmeden işlem yapılmaz.",
       "Solvent ve baz yağ için özel sınır vardır: devralan serbest dolaşıma sokacaksa satışla devre izin verilmez."
      ],
@@ -814,7 +814,7 @@
      "p": [
       "Antrepodaki eşyanın vergisi askıdadır, bu yüzden teminat alınır. Eşya için ayrı ayrı, toplu, götürü ya da yaygın götürü verilebilir. Akaryakıt antrepolarında ve Özel Tüketim Vergisi (I) sayılı liste eşyasında antrepo işleticilerine özgü götürü düzen uygulanmaz.",
       "A, C, D ve E tiplerinde stok kaydını işletici tutar. B tipinde stok kaydı tutulmayabilir; kontrol beyanname ve belgeler üzerinden yürür. F tipinde gümrük kayıtları stok kaydının yerini alır.",
-      "İşletici yıl sonunda mevcut listesini verir, idare sayım yapar. Yetkilendirilmiş gümrük müşavirinin altışar aylık fiziki sayım yapıp rapor sunduğu antrepolar bu yıllık sayımın dışındadır. Eksik çıkarsa vergi alınır, ayrıca gümrüklenmiş değerin iki katı ceza uygulanır. Fazla çıkan eşya kayda alınır, nedeni belgelenemezse tasfiye edilir."
+      "İşletici yıl sonunda mevcut eşya listesini verir, idare sayım yapar. Yetkilendirilmiş gümrük müşavirinin altışar aylık fiziki sayım yapıp rapor sunduğu antrepolar bu yıllık sayımın dışındadır. Eksik eşyada gümrük vergileri ile gümrüklenmiş değerin iki katı ceza alınır. Fazla eşya kayda alınır. Fazlalığın kabul edilebilir nedeni belgelenemezse eşya tasfiye edilir ve isabet eden ithalat veya ihracat vergileri kadar ceza alınır (GY m.538/5; GK m.236/2)."
      ],
      "ornek": "Defterde 500, rafta 480 televizyon var. 20 televizyonun vergisi ve gümrüklenmiş değerinin iki katı ceza istenir; eksikliği sorumlu olan kişi A tipinde işletici, B tipinde kullanıcıdır."
     },
@@ -1554,7 +1554,7 @@
       "41"
      ],
      "p": [
-      "Menşe şahadetnamesi her ithalatta istenen bir kâğıt değildir. Menşee bağlı bir önlem, ilave vergi veya ek mali yük varsa eşyanın o ülkeden olmadığını göstermek için istenir. Belge sonradan sunulacaksa beyannamenin tescilinden itibaren altı ay süre tanınır; uzatma en fazla otuz gündür.",
+      "Menşe şahadetnamesi her ithalatta aranmaz. M.205/4 saklı olmak üzere menşeye bağlı önlem, ilave gümrük vergisi veya ek mali yükümlülük uygulanmaması için gerekli menşe bu belgeyle kanıtlanır. DTÖ üyesi olmayan ülkeler için daha yüksek vergi öngörülen satırlarda, DTÖ üyesi ülke menşei de bu belgeyle kanıtlanabilir. Belgenin sonradan sunulacağı beyannamede belirtilmişse veya sunulan belge kabul edilmezse ilgili tutarlar nakit teminata bağlanır; süre tescilden itibaren altı aydır. Mücbir sebep hâlleri saklıdır. Süre dolmadan başvurulursa gümrük idare amiri en fazla 30 gün ek süre verebilir (m.38/2).",
       "Ticari olmayan ve CIF kıymeti 430 avroyu geçmeyen eşyada aranmaz. Aynı göndericiden aynı alıcıya gelen koliler tek bütün sayılır; eşyayı bölmek sınırın altına inmeyi sağlamaz.",
       "Belgede gönderen, alıcı, kapların marka ve sayısı, eşyanın cinsi ve ağırlığı, makamın tasdiki bulunur. Şüphe varsa eşyanın ambalajı ve markası incelenir; yine kanaat oluşmazsa belge, ihraç ülkesinde doğrulanmak üzere sonradan kontrole gönderilir."
      ],
@@ -2250,7 +2250,7 @@
       "361"
      ],
      "p": [
-      "Eşdeğer eşya, ithal hammaddenin yerine kullanılan ve serbest dolaşımda bulunan eşyadır. Üretim beklemesin diye kabul edilir. Bunun için ithal eşyasıyla ilk sekiz rakamı aynı tarife kodunu taşımalı, aynı ticari kalite ve teknik özellikte olmalıdır. Tarım ürünlerinde karşılaştırma on iki rakamın tamamıyla yapılır.",
+      "İthal eşyanın yerine kullanılacak eşdeğer eşya, ithal eşyasıyla aynı ticari kalite ve teknik özelliklere sahip olmalıdır. M.352/1’de tarife karşılaştırması için sekiz ila on iki haneli kod esas alınır. Tarım ürünlerinde eşdeğerlik tespiti yalnız 12 haneli GTİP’e göre yapılır. İzin belgesi, eşdeğer eşyanın kullanılıp kullanılamayacağını ve kullanım şartlarını gösterir.",
       "Ürünlerin bir kısmı ihraç edilmeyip vergiye tabi olursa ne kadar ithal hammaddeye vergi düştüğünü bulmak gerekir. Tek tür ürün varsa oran yeter: vergiye tabi ürün miktarı toplam ürüne bölünür, çıkan katsayı ithal hammadde miktarıyla çarpılır.",
       "Birden çok ürün çıkıyor ve hammaddenin bütün unsurları her üründe bulunuyorsa, önce her ürüne düşen hammadde payı bulunur. Bu yöntemde fireler hesaba katılmaz."
      ],

@@ -1,5 +1,5 @@
 // Akademi ekranlarının ortak parçaları: öğe kurucu, madde metni, görsel şemalar ve soru kutusu.
-import { BELGELER, dayanakAdi, duzMetin, ETIKET, HARF, resmiAdres, SEBEP, TURLER, ZORLUK } from '../modules/akademi.js';
+import { BELGELER, dayanakAdi, duzMetin, ETIKET, HARF, resmiAdres, resmiBagMi, SEBEP, TURLER, ZORLUK } from '../modules/akademi.js';
 
 export const el = (tag, metin = '', sinif = '') => Object.assign(document.createElement(tag), { textContent: metin, className: sinif });
 export const kutu = (tag, sinif, ...cocuk) => { const e = el(tag, '', sinif); e.append(...cocuk.filter(x => x !== null && x !== undefined && x !== false)); return e; };
@@ -26,7 +26,8 @@ export function maddeKutusu(belge, madde, alinti = '') {
   return d;
 }
 export function kaynakBaglari(belge, madde) {
-  const p = kutu('p', 'ak-kaynak', disBag('Resmî metin (mevzuat.gov.tr)', resmiAdres(belge)));
+  const adres = resmiAdres(belge, madde);
+  const p = kutu('p', 'ak-kaynak', resmiBagMi(adres) ? disBag('Resmî metin', adres) : 'Doğrulama gerekli: Resmî metnin bağlantısı bulunamadı.');
   if (BELGELER[belge].site) p.append(' · ', bag('Mevzuat bölümünde aç', '../mevzuat/#belge=' + encodeURIComponent(belge) + '&m=' + encodeURIComponent(madde)));
   return p;
 }
@@ -51,16 +52,19 @@ export function gorselCiz(g) {
   const kap = kutu('figure', 'ak-gorsel ak-' + g.tip, el('figcaption', g.ad));
   if (g.tip === 'piramit') {
     const n = g.katlar.length;
-    kap.append(kutu('div', 'ak-katlar', ...g.katlar.map((k, i) => { const d = kutu('details', 'ak-kat', kutu('summary', '', el('strong', k.ad), k.alt ? el('small', k.alt) : null), ayrintiListe(k.ayrinti)); d.name = 'kat-' + g.ad; d.style.setProperty('--en', 46 + 54 * (i + 1) / n + '%'); d.style.setProperty('--sira', i); d.style.setProperty('--ton', Math.round(100 - 70 * i / Math.max(1, n - 1)) + '%'); return d; })), el('p', 'En ağır olan tepede. Bir kata dokun, ayrıntısı açılsın.', 'muted'));
+    kap.append(kutu('div', 'ak-katlar', ...g.katlar.map((k, i) => { const d = kutu('details', 'ak-kat', kutu('summary', '', el('strong', k.ad), k.alt ? el('small', k.alt) : null), ayrintiListe(k.ayrinti)); d.name = 'kat-' + g.ad; d.style.setProperty('--en', 46 + 54 * (i + 1) / n + '%'); d.style.setProperty('--sira', i); d.style.setProperty('--ton', Math.round(100 - 70 * i / Math.max(1, n - 1)) + '%'); return d; })), el('p', 'Ayrıntıyı görmek için bir basamak seç.', 'muted'));
   } else if (g.tip === 'akis') kap.append(...adimli(g, g.adimlar, 'ak-akis-yol'));
   else if (g.tip === 'cizelge') kap.append(...adimli(g, g.olaylar, 'ak-zaman-yol'));
-  else if (g.tip === 'harita') kap.append(kutu('div', 'ak-gruplar', ...g.gruplar.map(x => kutu('section', '', el('h4', x.ad), ...x.ogeler.map(o => kutu('details', '', el('summary', o.ad), ayrintiListe(o.ayrinti)))))));
+  else if (g.tip === 'harita') kap.append(kutu('div', 'ak-gruplar', ...g.gruplar.map(x => kutu('section', '', el('h4', x.ad), ...x.ogeler.map(o => typeof o === 'string' || !o.ayrinti?.length
+      ? el('p', typeof o === 'string' ? o : o.ad, 'ak-harita-metin')
+      : kutu('details', '', el('summary', o.ad), ayrintiListe(o.ayrinti)))))));
   else if (g.tip === 'agac') {
     const ic = el('div', '', 'ak-agac-ic'); ic.setAttribute('aria-live', 'polite');
-    const git = (k, yol) => {
-      const d = g.dugumler[k], iz = yol.length ? kutu('ol', 'ak-iz', ...yol.map(y => el('li', y.soru + ' → ' + y.cevap))) : null, geri = yol.length ? dugme('↺ Baştan', () => git(g.bas, [])) : null;
-      if (d.soru) ic.replaceChildren(...[iz, el('p', d.soru, 'ak-agac-soru'), kutu('div', 'ak-dugmeler', ...d.secenek.map(([m, h]) => dugme(m, () => git(h, [...yol, { soru: d.soru, cevap: m }])))), geri].filter(Boolean));
+    const git = (k, yol, odak = false) => {
+      const d = g.dugumler[k], iz = yol.length ? kutu('ol', 'ak-iz', ...yol.map(y => el('li', y.soru + ' → ' + y.cevap))) : null, geri = yol.length ? dugme('↺ Baştan', () => git(g.bas, [], true)) : null;
+      if (d.soru) ic.replaceChildren(...[iz, el('p', d.soru, 'ak-agac-soru'), kutu('div', 'ak-dugmeler', ...d.secenek.map(([m, h]) => dugme(m, () => git(h, [...yol, { soru: d.soru, cevap: m }], true)))), geri].filter(Boolean));
       else ic.replaceChildren(...[iz, kutu('p', 'ak-agac-sonuc', el('strong', d.sonuc), d.m ? el('small', 'Dayanak: ' + (/^\d/.test(d.m) ? 'm.' : '') + d.m) : null), geri].filter(Boolean));
+    if (odak) { const hedef = ic.querySelector('.ak-agac-soru, .ak-agac-sonuc'); hedef.tabIndex = -1; hedef.focus(); }
     };
     git(g.bas, []); kap.append(ic);
   }
@@ -92,7 +96,7 @@ export function cozum(s, { secili = null, kayit = null, benzerAc = null, bildir 
     kutu('ul', 'ak-yanlislar', ...s.yanlis.map((y, i) => i === s.dogru ? null : kutu('li', i === secili ? 'secilen' : '', el('b', HARF[i]), el('span', y)))),
     el('h3', 'Hukuki dayanak'), kutu('blockquote', '', el('p', '“' + s.dayanak.alinti + '”'), el('footer', dayanakAdi(s.dayanak))), maddeKutusu(s.dayanak.belge, s.dayanak.madde, s.dayanak.alinti),
     kutu('dl', 'ak-ipuclari', kutu('div', '', el('dt', 'Sınav ipucu'), el('dd', s.ipucu)), kutu('div', '', el('dt', 'Aklında kalsın'), el('dd', s.hafiza))),
-    kutu('p', 'muted ak-gecerlilik', `Mevzuatın ${tarihTr(s.gecerlilik)} günkü metniyle doğrulandı. `, disBag('Resmî kaynak', s.kaynak), ` · Soru no: ${s.id}`));
+    kutu('p', 'muted ak-gecerlilik', `Esas alınan mevzuat sürümü: ${tarihTr(s.gecerlilik)}. `, resmiBagMi(s.kaynak) ? disBag('Resmî kaynak', s.kaynak) : 'Doğrulama gerekli: Resmî kaynak bağlantısı bulunamadı.', ` · Soru no: ${s.id}`));
   if (benzerAc || bildir) k.append(kutu('div', 'ak-dugmeler', benzerAc ? dugme('Benzer soru', benzerAc) : null, bildir ? dugme('Hata bildir', () => bildir(k), 'ak-sade') : null));
   return k;
 }

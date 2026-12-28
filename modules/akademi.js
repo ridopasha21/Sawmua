@@ -264,7 +264,85 @@ export const BELGELER = Object.freeze({
   'etik-2021-81': { ad: 'Kamu Görevlileri Etik Kurulunun 20.09.2021 tarihli ve 2021/81 sayılı İlke Kararı (Sosyal Medya Etik İlkeleri)', kisa: 'Sosyal Medya Etik İlkeleri', metin: 'akademi/metin/etik-2021-81.json', site: false },
   'tuik-dis-ticaret': { ad: 'TÜİK Dış Ticaret İstatistikleri metaverisinin özeti (Ağustos 2026 yayınına göre; kendi cümlelerimizle)', kisa: 'TÜİK metaverisi (özet)', metin: 'akademi/metin/tuik-dis-ticaret.json', site: false },
 });
-export const resmiAdres = belge => { const [tur, tertip, no] = belge.split('.'); return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`; };
+// Sayısal MBS kimliği taşımayan belgelerin gerçek resmî bağlantıları.
+const OZEL_KAYNAK = Object.freeze({
+  "bkk-1983-egitimplani": "https://www.resmigazete.gov.tr/arsiv/18196.pdf#page=25",
+  "bkk-1995-7623": "https://ticaret.gov.tr/data/5b87066213b8761450e18deb/%C4%B0hracat%20Rejim%20Karar%C4%B1.docx",
+  "bkk-1999-13812": "https://ticaret.gov.tr/data/5b8701de13b8761450e18d91/99-13812%20VRH%C4%B0%20karar%2005.09.2026.doc",
+  "bkk-2006-10895": "https://www.resmigazete.gov.tr/eskiler/2006/09/20060928-2.htm",
+  "bkk-2007-12362": "https://resmigazete.gov.tr/eskiler/2007/07/20070721-4.htm",
+  "bkk-2009-15581": "https://www.resmigazete.gov.tr/eskiler/2009/11/20091119-6.htm",
+  "bkk-2010-339": "https://ticaret.gov.tr/data/5b89b18613b87618846c2306/%C4%B0thalatta%20Kota%20Ve%20Tarife%20Kontenjan%C4%B1%20%C4%B0daresi%20Hakk%C4%B1nda%20Karar.pdf",
+  "bkk-2017-9962": "https://ticaret.gov.tr/data/602cfe8a13b876f918da9da3/%C4%B0hracat%C3%A7%C4%B1lara%20Hususi%20Damgal%C4%B1%20Pasaport%20Verilmesine%20%C4%B0li%C5%9Fkin%20Esaslar%20Hakk%C4%B1nda%20Karar.pdf",
+  "cbg-2019-6": "https://www.mevzuat.gov.tr/MevzuatMetin/CumhurbaskanligiGenelgeleri/20190413-6.pdf",
+  "cbg-2021-15": "https://www.resmigazete.gov.tr/eskiler/2021/07/20210716.pdf#page=69",
+  "cbk-2022-6053": "https://www.resmigazete.gov.tr/eskiler/2022/09/20220915-28.pdf",
+  "cbk-2024-8971": "https://www.resmigazete.gov.tr/eskiler/2024/09/20240917-1.pdf",
+  "cbk-2024-9376": "https://www.resmigazete.gov.tr/eskiler/2024/12/20241230M1-1.pdf",
+  "etik-2021-81": "https://www.etik.gov.tr/media/h4ejlnu0/sosyalmedyaetikilkeleri-ilkekarari-2021-81.pdf",
+  "gen-10962-organizator": "https://ticaret.gov.tr/data/69aac654269de14590be9f25/0.%20Yurt%20D%C4%B1%C5%9F%C4%B1%20Etkinlik%20Organizat%C3%B6rlerinin%20Yetkilendirilmesi%20ve%20De%C4%9Ferlendirilmesi%20ile%20G%C3%B6zlemcilerin%20Se%C3%A7imi%20ve%20G%C3%B6revlerine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+  "gen-5973-gemi": "https://ticaret.gov.tr/data/6334204213b8769ec0647ee1/Gemi%20ve%20Yat%20Sekt%C3%B6r%C3%BCnde%20Faaliyet%20G%C3%B6steren%20%C5%9Eirketlere%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+  "gen-5973-heyet": "https://ticaret.gov.tr/data/63403a7b13b87692b0e3b9cb/Sekt%C3%B6rel%20Ticaret%20Heyeti%20ve%20Al%C4%B1m%20Heyeti%20Desteklerine%20%C4%B0li%C5%9Fkin%20Genelge%2016.11.2026.pdf",
+  "gen-5973-kira": "https://ticaret.gov.tr/data/633420e513b8769ec0647ee9/Birim%20Kira%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+  "gen-5973-magaza": "https://ticaret.gov.tr/data/6373814713b8765e08761cfe/%C3%87ok%20Kanall%C4%B1%20Zincir%20Ma%C4%9Faza%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+  "gen-5973-marka": "https://ticaret.gov.tr/data/63403c7213b87692b0e3b9d6/Marka%20ve%20TURQUALITY%C2%AE%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+  "gen-5973-ofis": "https://ticaret.gov.tr/data/63341fc613b8769ec0647ed8/Tasar%C4%B1mc%C4%B1%20%C5%9Eirket%20ve%20Tasar%C4%B1m%20Ofisi%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+  "gen-5973-sirketalim": "https://ticaret.gov.tr/data/6340408513b87692b0e3ba38/%C5%9Eirket%20ve%20%20Marka%20Al%C4%B1m%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge.docx",
+  "gen-5973-tanitim": "https://ticaret.gov.tr/data/6334210013b8769ec0647eec/Tan%C4%B1t%C4%B1m%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+  "gen-5973-torg": "https://ticaret.gov.tr/data/6334202113b8769ec0647ede/Tasar%C4%B1m%20Organizasyonu%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+  "gen-5973-tqtanitim": "https://ticaret.gov.tr/data/637380f913b8765e08761cf9/TURQUALITY%C2%AE%20Tan%C4%B1t%C4%B1m%20Projesi%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+  "gen-5973-urge": "https://ticaret.gov.tr/data/63341d0f13b8769ec0647ec1/URGE%20Proje%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge%20%2820.04.2026%29%29.pdf",
+  "gen-5973-ydpa": "https://ticaret.gov.tr/data/63403f5e13b87692b0e3b9fe/02.03.2026%20Yurt%20D%C4%B1%C5%9F%C4%B1%20Pazar%20Ara%C5%9Ft%C4%B1rmas%C4%B1%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+  "gen-5973-yesil": "https://ticaret.gov.tr/data/66a2407413b87634b8ce2b30/Ye%C5%9Fil%20Mutabakata%20Uyum%20Projesi%20Deste%C4%9Fine%20%C4%B0li%C5%9Fkin%20Genelge%2010082026.pdf",
+  "gnl-2024-1-2": "https://ticaret.gov.tr/data/65966a8013b876fb4cb76a9d/Nakit%20Kontrolleri%20Genelgesi%20ve%20ekleri.pdf",
+  "ihr-1996-31": "https://ticaret.gov.tr/data/5b87071513b8761450e18dfd/%C4%B0hrac%C4%B1%20Yasak%20ve%20%C3%96n%20%C4%B0zne%20Ba%C4%9Fl%C4%B1%20Mallara%20%C4%B0li%C5%9Fkin%20Tebli%C4%9F%20dercedilmi%C5%9F%2006.08.2021.docx",
+  "ihr-2006-7": "https://ticaret.gov.tr/data/5b87071513b8761450e18dfd/2025-6%20%C4%B0hrac%C4%B1%20Kayda%20Ba%C4%9Fl%C4%B1%20Mallara%20%C4%B0li%C5%9Fkin%20Tebli%C4%9F-11.09.2025.docx",
+  "kilavuz-sp-2021": "https://www.sp.gov.tr/wp-content/uploads/2025/07/0QRaiKamu_Idareleri_Icin_Stratejik_Planlama_Kilavuzu_V3_1_.pdf",
+  "kk-2019-3": "https://www.resmigazete.gov.tr/eskiler/2019/02/20190213.pdf#page=38",
+  "sbg-2020-4": "https://ticaret.gov.tr/data/5b9b964513b8761cc09f9c21/2020-4%20say%C4%B1l%C4%B1%20Genelge_16.12.2025.pdf",
+  "soz-akct": "https://ticaret.gov.tr/data/5b8724ca13b8761450e18efa/T%C3%BCrkiye-AK%C3%87T%20Serbest%20Ticaret%20Anla%C5%9Fmas%C4%B1.pdf",
+  "soz-hs-1983": "https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs_convention.aspx",
+  "soz-okk-1-95-ek7": "https://ticaret.gov.tr/data/5b87240b13b8761450e18eea/1_95%20OKKtr.pdf",
+  "soz-tbt-1995": "https://www.wto.org/english/docs_e/legal_e/tbt_e.htm",
+  "tuik-dis-ticaret": "https://veriportali.tuik.gov.tr/tr/press/58239/metadata",
+});
+const INKILAP_KAYNAK = Object.freeze({
+  "1288": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.1288.pdf",
+  "1353": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.1353.pdf",
+  "2429": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.2429.pdf",
+  "2525": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.2525.pdf",
+  "2590": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.2590.pdf",
+  "2596": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.2596.pdf",
+  "340": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.340.pdf",
+  "341": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.341.pdf",
+  "342": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.342.pdf",
+  "343": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.343.pdf",
+  "430": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.430.pdf",
+  "431": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.431.pdf",
+  "5816": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.5816.pdf",
+  "671": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.671.pdf",
+  "677": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.677.pdf",
+  "697": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.697.pdf",
+  "698": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.698.pdf",
+  "Anayasa": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.2709.pdf",
+});
+export const resmiAdres = (belge, madde = '') => {
+  if (belge === 'inkilap-kanunlari') { const no = String(madde).split('/')[0]; return Object.hasOwn(INKILAP_KAYNAK, no) ? INKILAP_KAYNAK[no] : null; }
+  if (!Object.hasOwn(BELGELER, belge)) return null;
+  if (Object.hasOwn(OZEL_KAYNAK, belge)) return OZEL_KAYNAK[belge];
+  if (!/^\d+\.\d+\.\d+$/.test(belge)) return null;
+  const [tur, tertip, no] = belge.split('.');
+  return `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${no}&MevzuatTur=${tur}&MevzuatTertip=${tertip}`;
+};
+// Bu denetim bağlantı biçimini doğrular; erişimi veya hükmün yorumunu doğrulamaz.
+export function resmiBagMi(adres) {
+  if (typeof adres !== 'string' || /undefined|\s/.test(adres)) return false;
+  try {
+    const x = new URL(adres);
+    return x.protocol === 'https:' && !x.username && !x.password &&
+      (/(^|\.)(gov|edu)\.tr$/.test(x.hostname) || ['eur-lex.europa.eu', 'www.wto.org', 'www.wcoomd.org'].includes(x.hostname));
+  } catch { return false; }
+}
 export const dayanakAdi = d => `${BELGELER[d.belge].kisa} m.${d.madde}` + (d.fikra ? ` (${d.fikra})` : '');
 
 /** Gerçek sınav sorusu ile hazırlanmış soru hiçbir yerde aynı adla görünmez. */
@@ -281,7 +359,7 @@ export const ZORLUK = Object.freeze({ 1: 'Kolay', 2: 'Orta', 3: 'Zor' });
 export const DESTELER = Object.freeze({ sayi: 'Sayılar', sure: 'Süreler', oran: 'Oranlar', makam: 'Yetkili makamlar', kavram: 'Kavramlar' });
 
 /** Dosyadaki soruyu ortak alanlarıyla tamamlar (etiket, geçerlilik tarihi, durum, kaynak). */
-export const sorulariAc = dosya => dosya.sorular.map(s => ({ ...dosya.varsayilan, ders: dosya.ders, kaynak: resmiAdres(s.dayanak.belge), ...s }));
+export const sorulariAc = dosya => dosya.sorular.map(s => ({ ...dosya.varsayilan, ders: dosya.ders, kaynak: resmiAdres(s.dayanak.belge, s.dayanak.madde), ...s }));
 
 // ---- Ders dizini: sayfa açılırken yalnız bu küçük özet iner, dersin kendisi gerekince eklenir.
 /** Bütün derslerin özeti (`data/akademi/dizin.json`). `scripts/akademi-dizin.mjs` yazar; `izle`, dosyaların içerik izini verir. */
@@ -329,17 +407,22 @@ export function soruSorunlari(s, madde) {
   if (!ETIKET[s.etiket]) h.push('kaynak türü etiketi yok');
   if (s.etiket === 'resmi' && !(s.sinav?.yil && s.sinav?.kurum && s.sinav?.no && s.sinav?.kaynak)) h.push('resmî çıkmış sorunun sınav bilgisi eksik');
   if (s.tur === 'oncul' && !(s.onculler?.length >= 3)) h.push('öncüller yok');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.gecerlilik ?? '')) h.push('geçerlilik tarihi yok');
+  if (!gunMu(s.gecerlilik)) h.push('geçerlilik tarihi yok veya geçersiz');
   if (!BELGELER[s.dayanak?.belge] || !s.dayanak?.madde) h.push('hukuki dayanak yok');
   else if (madde === undefined) h.push('dayanak madde güncel metinde yok');
   else if (!s.dayanak.alinti || !duzelt(madde).includes(duzelt(s.dayanak.alinti))) h.push('dayanak alıntısı maddede geçmiyor');
-  if (!/^https:\/\//.test(s.kaynak ?? '')) h.push('kaynak bağlantısı yok');
+  const kaynakBekliyor = s.kaynak === null && Object.hasOwn(BELGELER, s.dayanak?.belge) && !resmiAdres(s.dayanak.belge, s.dayanak.madde);
+  if (!resmiBagMi(s.kaynak) && !kaynakBekliyor) h.push('resmî kaynak bağlantısı yok veya geçersiz');
   return h;
 }
 /** Maddesi değişen ya da bildirilen kayıtlar yeniden doğrulanana kadar sorulmaz. */
 export function yayinda(kayitlar, askida) {
   const madde = new Set((askida?.maddeler ?? []).map(x => x.belge + '/' + x.madde)), soru = new Set(askida?.kayitlar ?? []);
-  return kayitlar.filter(k => (k.durum ?? 'yayinda') === 'yayinda' && !soru.has(k.id) && !madde.has((k.dayanak?.belge ?? k.belge) + '/' + (k.dayanak?.madde ?? k.m)));
+  const belgeler = new Set((askida?.belgeler ?? []).map(x => x.belge));
+  return kayitlar.filter(k => {
+    const belge = k.dayanak?.belge ?? k.belge;
+    return (k.durum ?? 'yayinda') === 'yayinda' && !soru.has(k.id) && !belgeler.has(belge) && !madde.has(belge + '/' + (k.dayanak?.madde ?? k.m));
+  });
 }
 
 // ---- Tarih
@@ -550,4 +633,4 @@ export function rozetler(d, dersler, bugun) {
 
 // ---- Çıkmış sorular
 /** Yayımlanabilir çıkmış soru kaydı: gerçek kaynağı ve sınav bilgisi olmayan kayıt “resmî” sayılmaz. */
-export const cikmisSorunlari = k => [!/^\d{4}$/.test(String(k.yil ?? '')) && 'yıl yok', !k.kurum && 'kurum yok', !/^https:\/\//.test(k.kaynak ?? '') && 'resmî kaynak yok', !['acik', 'giris', 'belirsiz'].includes(k.erisim) && 'erişim durumu yok', !k.kontrol && 'kontrol günü yok'].filter(Boolean);
+export const cikmisSorunlari = k => [!/^\d{4}$/.test(String(k.yil ?? '')) && 'yıl yok', !k.kurum && 'kurum yok', !resmiBagMi(k.kaynak) && 'resmî kaynak yok', !['acik', 'giris', 'belirsiz'].includes(k.erisim) && 'erişim durumu yok', !gunMu(k.kontrol) && 'kontrol günü yok veya geçersiz'].filter(Boolean);
