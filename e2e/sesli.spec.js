@@ -24,16 +24,16 @@ test('Mevzuat: madde dinlenir, hız seçilir, duraklatılır; belge değişince 
 });
 
 test('Akademi: ders dinlenir; şema, düğme ve sorular okunmaz', async ({ page }) => {
-  await taklit(page); await page.goto('/akademi/#/ders/657/odev'); await page.getByRole('button', { name: 'Dersi dinle' }).click();
+  await taklit(page); await page.route('**/akademi/ses/dizin.json', r => r.fulfill({ json: {} })); await page.goto('/akademi/#/ders/657/odev'); await page.getByRole('button', { name: 'Dersi dinle' }).click();
   await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toBeVisible();
   await page.evaluate(() => { for (let i = 0; i < 600 && speechSynthesis.speaking; i++) window.bitir(); });
   const hepsi = (await page.evaluate(() => window.soylenen.map(x => x.metin))).join('\n');
-  expect(hepsi).toContain('Konunun amacı'); expect(hepsi).toContain('Sınav tuzakları'); expect(hepsi).not.toMatch(/Adım adım oynat|Örnek 1:|Testi başlat|m\.\d|metnini oku/);
+  expect(hepsi).toContain('Konunun amacı'); expect(hepsi).toContain('Sınav tuzakları'); expect(hepsi).not.toMatch(/Hiç bilmeyene|Adım adım oynat|Örnek 1:|Testi başlat|m\.\d|metnini oku/);
   await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toContainText('Bitti');
 });
 
 test('Türkçe ses yoksa metin yabancı sesle okunmaz, ne yapılacağı yazar', async ({ page }) => {
-  await taklit(page, ['en-US']); await page.goto('/akademi/#/ders/657/odev'); await page.getByRole('button', { name: 'Dersi dinle' }).click();
+  await taklit(page, ['en-US']); await page.route('**/akademi/ses/dizin.json', r => r.fulfill({ json: {} })); await page.goto('/akademi/#/ders/657/odev'); await page.getByRole('button', { name: 'Dersi dinle' }).click();
   await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toContainText('Türkçe ses yüklü değil'); expect(await page.evaluate(() => window.soylenen.length)).toBe(0);
 });
 
@@ -100,4 +100,16 @@ test('Rehber sesi: sekme değiştiğinde önceki rehber susar', async ({ page })
   await page.locator('#t-hesapla').click();
   await expect(page.getByRole('region', { name: 'Sesli anlatım' })).toBeHidden();
   expect(await page.evaluate(() => speechSynthesis.speaking)).toBe(false);
+});
+
+test('Akademi: kaydı olan ders doğal sesle çalar; başka düzey seçilince cihaz sesi okur', async ({ page }) => {
+  await taklit(page); await page.addInitScript(() => { const O = window.Audio; window.Audio = function () { return window.kayit = new O(); }; });
+  await page.goto('/akademi/#/ders/657/odev'); await expect(page.getByText('Ses yapay zekâyla üretildi')).toBeVisible();
+  await page.getByRole('button', { name: 'Dersi dinle' }).click(); const cubuk = page.getByRole('region', { name: 'Sesli anlatım' });
+  await expect.poll(() => page.evaluate(() => window.kayit.currentTime)).toBeGreaterThan(0.3); expect(await page.evaluate(() => window.soylenen.length)).toBe(0);
+  await cubuk.getByLabel('Okuma hızı').selectOption('2'); expect(await page.evaluate(() => window.kayit.playbackRate)).toBe(2);
+  await cubuk.getByRole('button', { name: 'Sonraki paragraf' }).click(); await cubuk.getByRole('button', { name: 'Sonraki paragraf' }).click(); await expect(page.locator('.sesli-okunan')).toHaveCount(1);
+  await cubuk.getByRole('button', { name: 'Duraklat' }).click(); expect(await page.evaluate(() => window.kayit.paused)).toBe(true);
+  await page.locator('.ak-duzeyler [data-s=temel]').click(); await page.getByRole('button', { name: 'Dersi dinle' }).click(); await expect.poll(() => page.evaluate(() => window.soylenen.length)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.kayit.paused)).toBe(true);
 });

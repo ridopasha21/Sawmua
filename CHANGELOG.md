@@ -23,6 +23,12 @@
 - Vergi Masası'nda saat, tuz, rom gibi maktu ya da bileşik vergili kodlarda ve tarım payında avro kuru artık TCMB kaydından doluyor: vergiye esas tarihten önceki son bültenin döviz satış kuru. Elle yazılan kur ezilmiyor; kıymet avroysa kıymetin kuru kullanılıyor.
 - Bu vergilerin hangi kurla çevrileceğini açıkça yazan resmî metin bulunamadı; kıymetin kuralı uygulanıyor. Tutar vergi satırında, toplamda, kalem listesinde ve KEMT'e aktarılan kalemde “ön hesap” olarak işaretleniyor; kuru elle yazınca işaret kalkıyor. Kur alınamazsa vergi sıfır sayılmıyor, kur elle isteniyor.
 
+## 27.12.2026: Akademi derslerinde doğal ses
+
+- Ses kaydı hazır olan ders, “Dersi dinle” deyince cihazın sesi yerine yapay zekâyla üretilmiş doğal erkek sesle (Supertonic 3) okunuyor. İlk 24 konu: 657, Anayasa, 4458, 4982, 3071, 2577, 5176 ve Disiplin Yönetmeliği’nin bütün konuları ile 3628’in mal bildirimi konusu. Kaydı olmayan dersler cihazın sesiyle okunmaya devam ediyor.
+- Dersin metni değişirse eski kayıt çalınmıyor. Sesin yapay olduğu ve lisansı düğmenin yanında yazıyor.
+- Düzeltme: sesli okuma, anlatım düzeyi düğmelerinin adlarını ders metni gibi okuyordu; artık atlıyor.
+
 ## 26.12.2026: Ülke karşılaştırmasında damping ve vergi tutarı
 
 - Araştırma kartındaki “Bütün menşeler” tablosunda damping, telafi edici vergi ve ülkeye özgü korunma önlemi ülkenin satırında görünüyor.

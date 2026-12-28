@@ -1,0 +1,6 @@
+SAWMUA Akademi ders kayıtları yapay zekâyla üretilmiştir; gerçek bir kişinin sesi değildir.
+Yalnız eğitim ve sınava hazırlık içindir. Resmî işlem, yargı, kolluk ya da yaptırım kararı için kullanılmaz.
+Ses modeli: Supertone Supertonic 3, yerleşik erkek ses. https://huggingface.co/Supertone/supertonic-3
+Lisans: OpenRAIL-M. https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE
+Depoda yalnız üretilen ses dosyaları vardır; model ve ses profili dağıtılmaz.
+Metin: SAWMUA Akademi ders anlatımları.
