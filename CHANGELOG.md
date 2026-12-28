@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: Araştırma’da menşe seçimi
+
+- Ülke adı veya Ticaret Bakanlığı’nın üç haneli ülke kodu ile ara. Ülke listesinde kod adın solunda gösterilir.
+- Ülkeyi seçince Vergiler kartındaki GV ve İGV, işlem tarihi ve seçili menşeye göre yenilenir. Diğer Ülkeler oranı karşılaştırma için ayrı kalır. Tercihli menşe şartları korunur, bilinmeyen oran sıfıra çevrilmez. Hesap motoru ve vergi oranı tabloları değiştirilmedi.
+
 ## 28.12.2026: Drive yedeği yeniden çalışıyor
 
 - Site büyüyünce tek zip, Drive bağlantısının yükleme sınırını aşıyor ve yedek alınamıyordu. `scripts/yedek.py` artık site dosyalarını da en çok 6 MB'lık parçalara bölüyor, parçaları geri okuyup depoyla karşılaştırıyor.
