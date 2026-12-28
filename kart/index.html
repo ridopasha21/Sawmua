@@ -91,7 +91,13 @@
       <section class="kart-panel panel-vergi bolum-karti ton-vergi" id="vergi-bolum" tabindex="-1" aria-labelledby="vergi-baslik">
         <div class="panel-bas">
           <h2 id="vergi-baslik">Vergiler</h2>
-          <label class="kart-mense">Menşe ülke<select id="mense"><option value="">Diğer Ülkeler</option></select></label>
+          <div class="kart-mense">
+            <label for="mense-ara">Ülke adı veya koduyla ara</label>
+            <input id="mense-ara" type="search" enterkeyhint="search" placeholder="Ör. Almanya veya 004" autocomplete="off" aria-controls="mense" aria-describedby="mense-ara-durum">
+            <label for="mense">Menşe ülke</label>
+            <select id="mense"><option value="">Diğer Ülkeler</option></select>
+            <small id="mense-ara-durum" role="status"></small>
+          </div>
         </div>
         <p class="muted" id="vergi-not"></p>
         <p class="degisim" id="kapsam-uyari" role="status" hidden></p>

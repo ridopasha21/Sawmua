@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: Araştırma’da menşe seçimi
+
+- Ülke adı veya Ticaret Bakanlığı’nın üç haneli ülke kodu ile ara. Ülke listesinde kod adın solunda gösterilir.
+- Ülkeyi seçince Vergiler kartındaki GV ve İGV, işlem tarihi ve seçili menşeye göre yenilenir. Diğer Ülkeler oranı karşılaştırma için ayrı kalır. Tercihli menşe şartları korunur, bilinmeyen oran sıfıra çevrilmez. Hesap motoru ve vergi oranı tabloları değiştirilmedi.
+- İndirimli İGV notu, A.TR’nin menşeyi göstermediğini ve tek başına yetmediğini açıkça yazar (3351 sayılı Karar m.2/2).
+
 ## 28.12.2026: Takip listesi alkol ve tütünde oran değişikliğini gizlemiyor
 
 - Eski kayıttaki ÖTV oranı bugünkünden farklıysa haber çıkıyor (ör. %50 → %42), aynıysa çıkmıyor. Eski kayıtta hiç olmayan maktu tutar “değişti” diye gösterilmiyor. Oranı aynı kalan eski kayıt yeni yazılışa çevriliyor; böylece sonraki tutar değişikliği de görünüyor.
