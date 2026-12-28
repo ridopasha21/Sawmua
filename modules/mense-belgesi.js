@@ -41,8 +41,9 @@ export function belgeKurali(veri, gtip, tarih, g) {
   if (!g.belgeOnay) return { mk: duz, not: 'Belge teyit edilene kadar Diğer Ülkeler oranı uygulanır.' };
   const { liste } = tum, sanayi = liste === 'II sayılı Liste', islenmis = liste === 'III sayılı Liste', akct = AKCT.has(rakam(gtip).slice(0, 4)), [id] = g.belge.includes(':') ? g.belge.split(':') : [''];
 
+  const akctNotu = akct ? ' Eşya AKÇT (kömür, çelik) ürünüyse A.TR geçmez; EUR.1 veya menşe beyanı gerekir.' : '';
   if (abMi(g.mense)) {
-    if (g.atr && (sanayi || islenmis)) return { mk: tum, not: 'A.TR ile AB oranı uygulandı.' + (akct ? ' Eşya AKÇT (kömür, çelik) ürünüyse A.TR geçmez; EUR.1 veya menşe beyanı gerekir.' : '') };
+    if (g.atr && (sanayi || islenmis)) return { mk: tum, not: 'A.TR ile AB oranı uygulandı.' + (tum.igv ? ' İGV oranı AB menşeli eşya içindir; A.TR menşei göstermez.' : '') + akctNotu };
     if (id && !(sanayi || islenmis)) return { mk: tum, not: 'Menşe belgesiyle AB oranı uygulandı.' };
     if (id && akct) return { mk: tum, not: 'Menşe belgesiyle AB oranı uygulandı. Eşya AKÇT (kömür, çelik) ürünü değilse A.TR gerekir.' };
     return { mk: duz, not: (g.atr ? 'Tarım ve balıkçılık ürününde indirimi A.TR değil, EUR.1 veya menşe beyanı sağlar. ' : 'AB’den gelen bu eşyada indirimi menşe belgesi değil, A.TR sağlar. ') + DU };
@@ -63,8 +64,8 @@ export function belgeKurali(veri, gtip, tarih, g) {
       if (duz.igv || duz.igvBelirsiz) mk.igv = { percent: '0', source: (duz.igv ?? ab.igv ?? ab.gv).source, authority: '3351 sayılı Karar m.2/2 · çapraz menşe kümülasyonu, tercihli menşe ispatlı' };
       Object.assign(mk, { igvBelirsiz: false, emy: null, emyElle: '', emyDto: '' });
     }
-    return { mk, not: capraz ? 'A.TR ile GV, AB oranından alındı. Çapraz kümülasyondaki ülkenin menşei ispatlandığı için İGV alınmaz (3351 m.2/2).'
-      : 'A.TR ile GV, AB oranından alındı. Eşya AB menşeli olmadığı için İGV varsa Diğer Ülkeler oranıyla alınır (3351 m.2/2).' };
+    return { mk, not: (capraz ? 'A.TR ile GV, AB oranından alındı. Çapraz kümülasyondaki ülkenin menşei ispatlandığı için İGV alınmaz (3351 m.2/2).'
+      : 'A.TR ile GV, AB oranından alındı. Eşya AB menşeli olmadığı için İGV varsa Diğer Ülkeler oranıyla alınır (3351 m.2/2).') + (akct ? ' AKÇT (kömür, çelik) ürününde A.TR geçmez; oranı elle doğrula.' : '') };
   }
   if (!id) return { mk: duz, not: 'A.TR tarım ve balıkçılık ürününde indirim sağlamaz. ' + DU };
   if (erken) return { mk: duz, not: a.ad + ': vergi indirimi ' + a.indirimBasla.split('-').reverse().join('.') + ' tarihinde başlıyor. ' + DU };
