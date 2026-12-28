@@ -3,7 +3,7 @@
 import { decimal, divideBy, fixed, mul } from './decimal.js';
 import { exciseAmounts } from './excise.js';
 import { maktuTabani, ucuncuListeMetni } from './ucuncu-liste.js';
-import { eskiKod, neZaman, ozelListeHesapla, sorular, tarifeMetni, trSayi } from './otv-ozel-listeler.js';
+import { eskiKod, neZaman, ozelListeHesapla, sonucAdi, sorular, tarifeMetni, trSayi } from './otv-ozel-listeler.js';
 
 const pozitif = (v, ad, integer = false) => decimal(v, ad, { positive: true, integer });
 export function hizliOtvHesapla(r, { matrah, miktar, litre, derece } = {}) {
@@ -123,7 +123,7 @@ export function ozelListePanel(h) {
   };
   ciz();
   const sifir = h.tur === 'akaryakit' && h.satirlar.every(r => r.tutar === '0');
-  form.append(el('p', tarifeMetni(h), 'hizli-otv-oran'), ...(sifir ? [] : [alanlar, dug, sonuc]));
+  form.append(el('p', tarifeMetni(h) + (eskiKod(h) ? ' · kod eşleşmesi doğrulanmadı' : ''), 'hizli-otv-oran'), ...(sifir ? [] : [alanlar, dug, sonuc]));
   form.addEventListener('input', () => sonuc.replaceChildren());
   form.addEventListener('submit', e => {
     e.preventDefault(); sonuc.replaceChildren();
@@ -131,7 +131,7 @@ export function ozelListePanel(h) {
       const r = ozelListeHesapla(h, gecerli());
       if (r.uygulanmaz) { sonuc.append(el('p', r.uygulanmaz)); return; }
       const dl = el('dl', '', 'hizli-otv-tutarlar');
-      for (const [ad, t] of [...r.kalemler, ['Hesaplanan ÖTV', r.toplam]]) dl.append(el('dt', ad), el('dd', trSayi(fixed(t)) + ' TL'));
+      for (const [ad, t] of [...r.kalemler, [sonucAdi(h), r.toplam]]) dl.append(el('dt', ad), el('dd', trSayi(fixed(t)) + ' TL'));
       sonuc.append(el('p', 'Uygulanan satır: ' + r.satir), dl);
       if (r.kalemler.length) sonuc.append(el('p', 'İki tutardan yüksek olan alınır.', 'muted'));
     } catch (err) { sonuc.append(el('p', err.message, 'hizli-otv-hata')); }

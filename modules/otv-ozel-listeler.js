@@ -259,6 +259,9 @@ export function eskiKod(h) {
   const not = ' Kod eşleşmesi: Doğrulanmadı. Eşya tanımı karşılaştırılarak bulundu; resmî bir eşleştirme açıklaması yok.';
   if (h.tur === 'telefon') return 'Listede eski kodlar yazıyor: cep telefonu ' + TELEFON.liste +
     (h.kod === '851714000019' ? ', 100 miliwattan küçük mobil telsiz telefon ' + TELEFON.digerListe : '') + '.' + not;
+  if (h.kod.startsWith('87012')) return 'Listede eski kod 8701.20 (yarı römorkler için çekiciler) yazıyor.' + not;
   const l = [...new Set((h.satirlar ?? []).map(r => r.liste).filter(Boolean))];
   return l.length ? 'Listede eski kod ' + l.join(' ve ') + ' yazıyor.' + not : '';
 }
+/** Sonuç satırının adı: kod bağı resmen doğrulanmamışsa tutar kesin hesap gibi adlandırılmaz. */
+export const sonucAdi = h => eskiKod(h) ? 'Ön hesap ÖTV (kod eşleşmesi doğrulanmadı)' : 'Hesaplanan ÖTV';

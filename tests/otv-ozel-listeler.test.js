@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dilimBul, eskiKod, neZaman, ozelListeBul, ozelListeHesapla, sorular } from '../modules/otv-ozel-listeler.js';
+import { dilimBul, eskiKod, neZaman, ozelListeBul, ozelListeHesapla, sonucAdi, sorular } from '../modules/otv-ozel-listeler.js';
 import { TASIT_DILIM } from '../data/otv-ozel-listeler.js';
 import { decimal, fixed } from '../modules/decimal.js';
 
@@ -95,6 +95,10 @@ test('adı listedeki istisna olan kodda oran seçilemez; ağır taşıt hafif ta
   for (const k of ['870193900000', '880220009000', '890393900000', '890399990019']) assert.ok(!ozelListeBul(k, T).yok, k);
   assert.throws(() => hesap('870423910000', { tescil: 'evet', tur: 'arazi', matrah: '1' }), /seçim yap/);
   assert.equal(hesap('870423910000', { tescil: 'evet', tur: 'diger', matrah: '1' }).oran, '4');
+});
+test('kod bağı doğrulanmamışsa sonuç “ön hesap” diye adlandırılır', () => {
+  for (const k of ['271019440011', '271019660011', '271019670012', '851713000019', '851714000019', '870121100000']) assert.match(sonucAdi(ozelListeBul(k, T)), /^Ön hesap.*doğrulanmadı/, k);
+  for (const k of ['271012490012', '870323191100', '890110900011']) assert.equal(sonucAdi(ozelListeBul(k, T)), 'Hesaplanan ÖTV', k);
 });
 test('telefon: dilim, cihaz başına en az 456 TL ve adet', () => {
   const t = (matrah, adet = '1') => tutar('851713000019', { matrah, adet });

@@ -70,6 +70,7 @@ test('Telefon: cihaz başına en az tutar uygulanır', async ({ page }) => {
   await otv.getByLabel('Adet').fill('2');
   await otv.getByRole('button', { name: 'Hesapla', exact: true }).click();
   await expect(otv.locator('.hizli-otv-tutarlar dd').last()).toHaveText('912,00 TL');
+  await expect(otv.locator('.hizli-otv-tutarlar dt').last()).toHaveText('Ön hesap ÖTV (kod eşleşmesi doğrulanmadı)');
 });
 
 test('Takip listem: sigarada eski oran farklıysa haber verir, aynıysa vermez', async ({ page }) => {
