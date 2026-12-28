@@ -63,3 +63,15 @@ test('2207.20 alkollü içkide hesabın yanında ithal edilemeyeceği yazar', as
   await expect(page.locator('#vergiler .hizli-otv-ithal')).toContainText('ithal edilemeyecek ürünler');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('Sörf: 2207.20 alkollü içki kodlarının ikisinde de ithal notu hesabın içinde görünür', async ({ page }) => {
+  await page.goto('/sorf/#220720');
+  for (const kod of ['220720001015', '220720009015']) {
+    const row = page.locator('.sorf-satir[data-gtip="' + kod + '"]');
+    await expect(row.locator('.sorf-vergi.v-ozel').filter({ hasText: 'ÖTV özel' })).toBeVisible({ timeout: 20000 });
+    await row.locator(':scope > summary').click();
+    await row.getByText('Hızlı ÖTV hesapla', { exact: true }).click();
+    await expect(row.locator('.hizli-otv-ithal')).toBeVisible();
+    await expect(row.locator('.hizli-otv-ithal')).toContainText('ithal edilemeyecek ürünler');
+  }
+});
