@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { bosGirdi, kalemHesapla, menseKurali } from '../modules/hesap-motoru.js';
 import { gunlukUlkeVerisi } from '../modules/gumruk-tablosu.js';
 import { belgeKurali, belgeMetni, belgeSecenekleri } from '../modules/mense-belgesi.js';
+import { AKCT_EK1, akctDurumu } from '../data/mense/akct.js';
 import { ULKELER } from '../modules/mense.js';
 
 const oku = n => JSON.parse(readFileSync(new URL('../data/gumruk/' + n + '.json', import.meta.url)));
@@ -41,8 +42,41 @@ test('AB menşeli olmayan eşya A.TR ile: GV AB’den, İGV Diğer Ülkeler’de
   assert.deepEqual(oranlar('640399930000', 'İsviçre', true).slice(0, 2), ['%0', '%40']);
   assert.deepEqual(oranlar('640399930000', 'İsviçre', true, 'efta:eur1').slice(0, 2), ['%0', '%0'], 'çapraz kümülasyonda menşe ispatlı');
   assert.deepEqual(oranlar('640399930000', 'Güney Kore', true, 'kore:beyan').slice(0, 2), ['%0', '%40'], 'çapraz kümülasyon dışında');
-  const g = girdi('190230100000', 'Çin', true), k = belgeKurali(veri, g.gtip, T, g);
-  assert.match(k.not, /Doğrulanmadı/); assert.equal(kalemHesapla(g, { mense: veri, menseKural: k.mk }).tamam, false);
+});
+test('işlenmiş tarım ürünü A.TR ile: GV ve tarım payı AB sütunundan, İGV Diğer Ülkeler’den', () => {
+  const hesap = (mense, atr, belge = '') => {
+    const g = { ...girdi('190230100000', mense, atr, belge), tpKg: '100', tpKur: '50' }, s = kalemHesapla(g, { mense: veri, menseKural: belgeKurali(veri, g.gtip, T, g).mk }), al = key => s.satirlar.find(r => r.key === key);
+    return [al('gv').oranMetni, al('igv').oranMetni, al('emy').tutar];
+  };
+  assert.deepEqual(hesap('Çin', true), ['%0', '%10', 53350n]);
+  assert.deepEqual(hesap('Çin', false), ['%6,4', '%10', 201350n]);
+  assert.deepEqual(hesap('Almanya', true), ['%0', '%0', 53350n]);
+  assert.deepEqual(hesap('İsviçre', true, 'efta:eur1'), ['%0', '%0', 53350n]);
+});
+test('AKÇT ürününde A.TR oran açmaz; kod kesin değilse “Doğrulanmadı”', () => {
+  assert.equal(Object.values(AKCT_EK1).flatMap(x => x.split(' ')).length, 280);
+  assert.ok(Object.entries(AKCT_EK1).every(([p, s]) => /^\d{4}$/.test(p) && s.split(' ').every(x => /^\d{4}$/.test(x))));
+  const K = '720810001000', S = '720890201011', FE = '720230000000';
+  assert.equal(akctDurumu(K), 'kesin'); assert.equal(akctDurumu(S), 'belirsiz'); assert.equal(akctDurumu(FE), '');
+  assert.equal(oranlar(K, 'Almanya', true)[0], '%15');
+  assert.equal(oranlar(K, 'Almanya', false, 'ab:eur1')[0], '%0');
+  assert.equal(oranlar(K, 'Almanya', true, 'ab:beyan')[0], '%0');
+  assert.equal(oranlar(K, 'Çin', true)[0], '%15');
+  assert.equal(oranlar(K, 'İsviçre', true, 'efta:eur1')[0], '%0', 'kendi anlaşmasının oranı');
+  assert.equal(oranlar(FE, 'Almanya', true)[0], '%0');
+  for (const [atr, belge] of [[true, ''], [false, 'ab:eur1']]) {
+    const g = girdi(S, 'Almanya', atr, belge), k = belgeKurali(veri, S, T, g);
+    assert.match(k.not, /Doğrulanmadı/); assert.equal(kalemHesapla(g, { mense: veri, menseKural: k.mk }).tamam, false);
+  }
+  assert.equal(oranlar(S, 'Almanya', true, 'ab:eur1')[1], '%0', 'iki belge birlikteyse sonuç aynı');
+  // Koddan anlaşılmayan ve oranı değişen her kodda tek A.TR hesap vermez.
+  let n = 0;
+  for (const d in veri.gv.satirlar) {
+    if (akctDurumu(d) !== 'belirsiz' || menseKurali(veri, d, T, 'ABD')?.gv?.percent === menseKurali(veri, d, T, 'Almanya')?.gv?.percent) continue;
+    n++;
+    for (const u of ['Almanya', 'Çin']) assert.equal(belgeKurali(veri, d, T, girdi(d, u, true)).mk.gv, null, d + ' ' + u);
+  }
+  assert.ok(n > 200);
 });
 test('belge yalnız kendi rejimini açar; indirimi başlamamış anlaşma oran vermez', () => {
   assert.deepEqual(oranlar('640399930000', 'Pakistan', false, 'gts:gtsbeyan').slice(0, 2), ['%4,5', '%40']);

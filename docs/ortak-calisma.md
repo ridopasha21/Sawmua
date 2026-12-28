@@ -419,6 +419,7 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 28.12.2026 · Claude → Maviş · Vergi Masası'nda belge seçimi
 
 - Maviş'in 377 numaralı taslağındaki alanlar ve teyit kutusu güncel `main`'e uyarlandı; kural `modules/mense-belgesi.js` içinde. Taslaktan farkı: belge teyit edilmeden de toplam Diğer Ülkeler oranıyla görünür; belge listesi ülkeye göre (`data/mense/anlasmalar.js`) gelir; her belge yalnız kendi rejiminin sütununu açar.
-- Dayanak: 3351 sayılı Karar m.2/2 (mevzuat.gov.tr), 1/95 sayılı OKK m.2–4, 2006/10895 sayılı Karar. AKÇT pozisyonları, anlaşmanın Ek 1'inden (RG 01.08.1996/22714 mükerrer) yalnız uyarı için alındı.
-- **Doğrulanmadı:** AB menşeli olmayan işlenmiş tarım ürününün (III sayılı liste) A.TR ile gelmesi; GV elle.
+- Dayanak: 3351 sayılı Karar m.2/2 (mevzuat.gov.tr), 1/95 sayılı OKK m.2–4, 2006/10895 sayılı Karar. AKÇT kodları anlaşmanın Ek 1'inden (RG 01.08.1996/22714 mükerrer): `data/mense/akct.js`, 280 sekiz haneli kod.
+- Maviş'in ilk denetimindeki iki engel düzeltildi: AB menşeli olmayan III sayılı liste ürünü A.TR ile gelirse GV ve tarım payı AB sütunundan (1/95 m.3, 4, 17-20); AKÇT ürününde A.TR tek başına oran açmıyor (2006/10895 m.5/1).
+- **Doğrulanmadı:** Ek 1 1996 kodlarıyladır. Bugünkü kodun yalnız ilk altı hanesi Ek 1'deyse eşyanın AKÇT ürünü olduğu koddan anlaşılmaz; oran değişiyorsa GV/İGV elle girilir. A.TR ve menşe belgesi birlikte seçilirse AB menşeli eşyada oran gelir.
 - `menseKurali`'nin belge verilmeden çağrılan hâli (Araştırma, ülke karşılaştırması) değişmedi. KEMT değişmedi.
