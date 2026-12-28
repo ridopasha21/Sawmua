@@ -135,6 +135,8 @@ test('Menşe seçilmiş kalem KEMT’e haber verilerek Diğer Ülkeler oranıyla
   await page.goto('/hesap/'); await airwrap(page);
   await page.locator('#ek-alan summary').click();
   await alan(page, 'mense').selectOption('Almanya');
+  await alan(page, 'atrVar').selectOption('var');
+  await alan(page, 'belgeUygun').check();
   await expect(page.locator('#deger')).toHaveText('14.084,40 TL', { timeout: 20000 });
   await page.locator('#ekle').click();
   await page.getByRole('button', { name: 'KEMT varakasına aktar' }).click();
