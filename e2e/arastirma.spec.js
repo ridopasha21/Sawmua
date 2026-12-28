@@ -192,3 +192,42 @@ test('Araştırma: alt pozisyon ve ek notlar cetveldeki ayrı başlıklarıyla g
   await expect(kutu('Fasıl 33 notları').locator('summary')).toBeVisible();
   await expect(kutu('Alt Pozisyon Notları')).toHaveCount(0);
 });
+
+test('Araştırma: ülke kodu veya adıyla menşe seçilince başlıktaki GV ve İGV yenilenir', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kart/?gtip=640399930000');
+  const ara = page.getByRole('searchbox', { name: 'Ülke adı veya koduyla ara' });
+  const sec = page.getByLabel('Menşe ülke', { exact: true });
+  const gv = page.locator('#vergiler dt').filter({ hasText: /^GV$/ }).locator('+ dd > .vergi-deger');
+  const igv = page.locator('#vergiler dt').filter({ hasText: /^İGV$/ }).locator('+ dd > .vergi-deger');
+  await expect(ara).toBeVisible();
+  const eskiGV = await gv.textContent(), eskiİGV = await igv.textContent();
+  await ara.fill('004');
+  await expect(sec.locator('option', { hasText: '004 · Almanya' })).toHaveCount(1);
+  await ara.press('Enter');
+  await expect(sec).toHaveValue('Almanya');
+  await expect(gv).toHaveText('%0');
+  await expect(igv).toHaveText('%0');
+  await expect(page.locator('#vergiler .vergi-sart')).toHaveText(['Ülke sütunu · şartlı oran', 'Ülke sütunu · şartlı oran']);
+  await expect(page.locator('#vergiler .mense-blok').first()).toContainText('Belge: A.TR Dolaşım Belgesi');
+  await sec.selectOption('Güney Kore');
+  await expect(page.locator('#vergiler .mense-blok').first()).toContainText('Belge: Menşe beyanı (Güney Kore)');
+  await ara.fill('cin');
+  await expect(sec.locator('option', { hasText: '720 · Çin' })).toHaveCount(1);
+  await sec.selectOption('Çin');
+  await expect(gv).toHaveText(eskiGV);
+  await expect(igv).toHaveText('%40');
+  await expect(page.locator('#vergi-not')).toContainText('720 · Çin');
+  await expect(page.locator('#vergiler .vergi-sart')).toHaveCount(0);
+  await expect(page.locator('#vergiler .mense-blok').first()).toContainText('AB’den geçerli A.TR ile gelirse');
+  await page.reload();
+  await expect(sec).toHaveValue('Çin');
+  await sec.selectOption('');
+  await expect(gv).toHaveText(eskiGV);
+  await expect(igv).toHaveText(eskiİGV);
+});
+
+test('Araştırma: ülke tablosu olmayan tarih için Diğer Ülkeler oranı seçili menşeye yazılmaz', async ({ page }) => {
+  await page.goto('/kart/?gtip=640399930000&tarih=2027-01-03&mense=Almanya');
+  await expect(page.locator('#vergiler dt').filter({ hasText: /^GV$|^İGV$/ }).locator('+ dd > .vergi-deger')).toHaveText(['Doğrulanmadı', 'Doğrulanmadı']);
+});
