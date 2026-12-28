@@ -6,6 +6,25 @@ import { ozgulMetni, ozgulSatir } from './ozgul-gv.js';
 import { SON_DONEM } from './donem.js';
 import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, BIRIM_ADI } from './ucuncu-liste.js';
 
+// Sörf ve Araştırma aynı III/B özetini kullanır; hesap motoruna dokunmaz.
+function tutunOtv(d, tarih, k) {
+  const b = ucuncuListeBul(d, tarih).filter(x => x.cetvel === 'B');
+  if (k?.method === 'sigara') {
+    b.push({ gtip: '2402.20', oran: k.percent, asgari: k.minimum, birim: 'adet',
+      maktu: k.specific, maktuBirim: 'adet', dayanak: k.authority,
+      kaynak: k.source, baslangic: k.start, bitis: k.checkedThrough });
+  }
+  if (!b.length) return null;
+  const secimli = b.length > 1;
+  const metinler = b.map(x => (secimli ? x.ad + ': ' : '') + ucuncuListeMetni(x).replace(' · asgari ', ' nispi · asgari maktu '));
+  return { durum: 'ozel', tutunOtv: true, metin: 'Özel hesap · ' + metinler.join(' | '), metinler,
+    kisa: secimli ? 'Özel hesap · Eşya türüne göre' : 'Özel hesap',
+    dayanak: (k?.method === 'sigara' ? k.authority + ' · ' : '') + '4760 sayılı Kanun m.11 · III sayılı liste (B) cetveli',
+    kaynak: b[0].kaynak, sure: [b[0].baslangic, b[0].bitis].map(g => g.split('-').reverse().join('.')).join(' – '),
+    aciklama: (secimli ? 'Eşya türüne uygun satırı esas al. ' : '') +
+      'Nispi tutar perakende satış fiyatından hesaplanır. Nispi ve asgari maktu tutardan yüksek olana, varsa maktu tutar eklenir.' };
+}
+
 export const TURLER = ['GV', 'İGV', 'ÖTV', 'KDV'];
 export const noktali = d => d.slice(0, 4) + '.' + d.slice(4).match(/../g).join('.');
 
@@ -23,6 +42,8 @@ export function vergiOzeti(gtip, tarih) {
   const g = noktali(d), kayitlar = gtipTaxes(g, tarih), rehber = taxGuidance(g, tarih);
   return Object.fromEntries(TURLER.map(tur => {
     const k = kayitlar.find(r => r.kind === tur);
+    const tutun = tur === 'ÖTV' ? tutunOtv(d, tarih, k) : null;
+    if (tutun) return [tur, tutun];
     if (k) return [tur, { durum: k.notApplicable ? 'uygulanmaz' : 'oran', metin: taxRateText(k), oran: k.percent,
       dayanak: k.authority, kaynak: k.source, sure: taxPeriodText(k), dipnotlar: k.footnotes ?? [] }];
     const oz = tur === 'GV' ? ozgulSatir(d, tarih) : null;
@@ -48,7 +69,7 @@ export function vergiOzeti(gtip, tarih) {
 }
 
 // Takip listesi için karşılaştırılabilir kısa oran imzası.
-export const oranImzasi = ozet => Object.fromEntries(TURLER.map(t => [t, ozet?.[t]?.durum === 'oran' || ozet?.[t]?.durum === 'uygulanmaz' || ozet?.[t]?.ozgul ? ozet[t].metin : ozet?.[t]?.durum ?? 'yok']));
+export const oranImzasi = ozet => Object.fromEntries(TURLER.map(t => [t, ozet?.[t]?.durum === 'oran' || ozet?.[t]?.durum === 'uygulanmaz' || ozet?.[t]?.ozgul || ozet?.[t]?.tutunOtv ? ozet[t].metin : ozet?.[t]?.durum ?? 'yok']));
 
 // Şu an kaydı olmayan oran (yeni yılın verisi işlenmemiş olabilir) değişiklik sayılmaz.
 export function takipFarki(onceki, simdi) {
