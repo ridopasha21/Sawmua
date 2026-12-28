@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: Denatüre alkolde yanlış ÖTV düzeltildi
+
+- 2207.20'deki 5 tağyir (denatüre) edilmiş etil alkol kodunda Vergi Masası ve KEMT alkollü içki vergisini (saf alkol litresi başına 2.227,9277 TL) yazıyordu. III sayılı liste bu eşyayı hariç tuttuğu için artık tutar yazılmıyor: ÖTV “Doğrulanmadı” kalıyor, sıfır sayılmıyor, elle girilebiliyor.
+- Kodlar: 2207.20.00.10.01, 2207.20.00.10.09, 2207.20.00.10.14, 2207.20.00.90.13, 2207.20.00.90.14. Aynı pozisyondaki alkollü içki kodları (…10.15 ve …90.15) değişmedi. Tutar ve oranlar değişmedi.
+
 ## 28.12.2026: ÖTV özel ve hızlı ÖTV hesabı
 
 - GTİP sörfünde alkol, tütün, akaryakıt, taşıt ve cep telefonu gibi tek oranla hesaplanmayan kodlarda etiket “ÖTV özel” yazıyor; altında nedeni ve varsa tutarları açıklanıyor. Bira ve sigara önceden yalnız nispi oranla (%63, %42) görünüyordu.
