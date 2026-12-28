@@ -1,6 +1,6 @@
 // Akademi'yi internet yokken de açar. Yalnız bu klasörün sayfasını yönetir; bağlantı varken önce ağdan okur, kopya yedektir.
-const KASA = 'sawmua-akademi-58', D = '../data/akademi/', KAYIT = D + 'inen-dersler';
-const ILK = ['./', './style.css', './app.js', './bilesen.js', '../panel.css', '../panel.js', '../modules/akademi.js', '../modules/sesli.js', '../modules/sesli-metin.js', '../modules/sesli.css', ...['dizin', 'kadrolar', 'cikmis', 'sozlu', 'askida'].map(x => D + x + '.json')];
+const KASA = 'sawmua-akademi-59', D = '../data/akademi/', KAYIT = D + 'inen-dersler';
+const ILK = ['./', './style.css', './app.js', './bilesen.js', '../panel.css', '../panel.js', '../modules/akademi.js', '../modules/sesli.js', '../modules/sesli-metin.js', '../modules/sesli.css', ...['dizin', 'kadrolar', 'cikmis', 'sozlu', 'askida', 'soru-gecmisi'].map(x => D + x + '.json')];
 self.addEventListener('install', e => e.waitUntil(caches.open(KASA).then(k => k.addAll(ILK)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 // Dersler sayfa açıldıktan sonra tek tek iner; hepsi birden inerse yavaş bağlantıda sayfanın kendisi bekler. Yarıda kalırsa sonraki açılışta sürer.

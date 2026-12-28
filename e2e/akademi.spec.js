@@ -37,7 +37,7 @@ test('Akademi: ders düzeylere göre açılır, madde metni ve karar ağacı ça
   for (let n = 4; n <= 11; n++) await expect(page.locator('#b' + n)).toBeVisible();
   await page.getByRole('button', { name: 'Uzman karşılaştırma' }).click(); await expect(page.locator('.ak-tablo').first()).toBeVisible();
   await page.locator('.ak-agac-ic button').first().click(); await expect(page.locator('.ak-iz')).toBeVisible();
-  const m = page.locator('#b11 .ak-madde').first(); await m.locator('summary').click(); await expect(m).toContainText('mevzuat.gov.tr');
+  const m = page.locator('#b11 .ak-madde').first(); await m.locator('summary').click(); await expect(m.getByRole('link', { name: 'Resmî metin' })).toHaveAttribute('href', /mevzuat\.gov\.tr/);
   await page.getByRole('button', { name: 'Bu konuyu okudum' }).click(); await page.reload(); await expect(page.getByRole('button', { name: '✓ Okundu' })).toBeVisible();
 });
 
@@ -128,4 +128,105 @@ test.describe('veri gelmezse', () => {
     await page.route('**/data/akademi/askida.json', r => r.fulfill({ json: { maddeler: [{ belge: '1.5.657', madde: '125', tarih: '2026-12-20' }], kayitlar: [] } }));
     await page.reload(); await expect(page.locator('#ekran .warning')).toContainText('madde 125 değişti'); await expect(page.locator('.ak-ornek')).not.toHaveCount(0); await expect(m125).toHaveCount(0);
   });
+});
+
+test.describe('Akademi: askıdaki veriyi simüle et', () => {
+  test.use({ serviceWorkers: 'block' });
+test('Akademi: askıya alınan kart özet ve derste gösterilmez, eski denemede puanlanmaz', async ({ page }) => {
+  const hata = []; page.on('pageerror', e => hata.push(e.message));
+  await page.route('**/data/akademi/askida.json', r => r.fulfill({ json: { maddeler: [{ belge: '1.5.657', madde: '125', tarih: '2026-12-28' }], kayitlar: [] } }));
+  await ac(page, 'ders/657/disiplin');
+  await expect(page.locator('#ekran .warning')).toContainText('Doğrulama gerekli');
+  await expect(page.locator('#b5')).not.toContainText('1/30');
+  await expect(page.locator('#b11')).toContainText('Resmî kaynak');
+  await ac(page, 'ozet');
+  const d = page.locator('.ak-ozet').filter({ has: page.locator('summary').getByText(/Disiplin cezaları/)}).first();
+  await d.locator('summary').click();
+  await expect(d).toContainText('Doğrulama gerekli');
+  await expect(d.locator('.ak-ezber')).toHaveCount(0);
+  await page.addInitScript(() => {
+    if (!location.search.includes('aski-testi')) return;
+    const d = { v: 1, acik: { sorular: ['657-disiplin-02', '657-odev-01'], cevap: { '657-disiplin-02': 0 }, sure: {}, isaret: [], i: 0, dakika: 30, bitis: Date.now() + 1800000 } };
+    localStorage.setItem('sawmua-akademi-v1', JSON.stringify(d));
+  });
+  await page.goto('/akademi/?aski-testi#/deneme');
+  await expect(page.locator('#ekran h1')).toHaveText('Deneme değişti');
+  expect((await oku(page)).acik.cevap['657-disiplin-02']).toBe(0);
+  await page.getByRole('button', { name: 'Kalan soruları değerlendir' }).click();
+  await expect(page.locator('#ekran h1')).toHaveText('Deneme sonucu');
+  const kayit = await oku(page);
+  expect(kayit.denemeler.at(-1).satir.map(x => x.id)).toEqual(['657-odev-01']);
+  expect(kayit.soru['657-disiplin-02']).toBeUndefined();
+  expect(hata).toEqual([]);
+});
+});
+
+test('Akademi: mobilde metin türündeki harita öğeleri görünür ve karar ağacı odağı korunur', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ac(page, 'gorsel/igvkarar-istisna');
+  await expect(page.locator('.ak-gorsel')).toContainText('Dahilde işlemede telafi edici vergi');
+  await expect(page.locator('.ak-harita-metin').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await ac(page, 'ders/657/odev');
+  await page.locator('.ak-agac-ic button').first().click();
+  await expect(page.locator('.ak-agac-soru, .ak-agac-sonuc')).toBeFocused();
+});
+
+
+test('Akademi: mülga Muhafaza Alımları dersi güncel ders olarak açılmaz', async ({ page }) => {
+  await ac(page, 'ders/muhafazaihale/usul');
+  await expect(page.locator('#ekran .warning')).toContainText('5997');
+  await expect(page.getByRole('link', { name: 'Yürürlükteki düzenleme' })).toHaveAttribute('href', /20220902-5\.pdf/);
+  await expect(page.locator('.ak-ornek')).toHaveCount(0);
+  await expect(page.locator('#b6')).toHaveCount(0);
+});
+
+test('Akademi: eski açık deneme aynı soru, işaret ve puanla tamamlanır', async ({ page }) => {
+  await page.addInitScript(() => {
+    const k = 'sawmua-akademi-v1', id = '4458-yukum-40';
+    if (localStorage.getItem(k)) return;
+    localStorage.setItem(k, JSON.stringify({ v: 1, acik: { sorular: [id, '657-odev-01'], cevap: { [id]: 4 },
+      isaret: [id], sure: { [id]: 1500 }, i: 0, dakika: 30, basla: Date.now(), bitis: Date.now() + 1800000 } }));
+  });
+  await ac(page, 'deneme');
+  await expect(page.locator('.ak-kok')).toContainText('Geri verme ile kaldırma arasındaki fark nedir?');
+  await expect(page.locator('.ak-sik').nth(4)).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.locator('.ak-sik').nth(4)).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Sınavı bitir' }).click();
+  await page.getByRole('button', { name: 'Evet, bitir' }).click();
+  await expect(page.locator('#ekran h1')).toHaveText('Deneme sonucu');
+  const d = await oku(page), r = d.denemeler.at(-1);
+  expect(r.toplam).toBe(2); expect(r.puan).toBe(50);
+  expect(r.satir[0]).toMatchObject({ id: '4458-yukum-40', secilen: 4, sonuc: 'd' });
+  expect(d.soru['4458-yukum-40']).toBeUndefined(); expect(d.soru['4458-yukum-40-v2']).toBeUndefined();
+  const eski = page.locator('.ak-ornek').filter({ hasText: 'Geri verme ile kaldırma arasındaki fark nedir?' });
+  await eski.locator('summary').click();
+  await expect(eski).toContainText('İşaretlediğin: E · Geri verme ödenmiş, kaldırma ödenmemiş vergiyle ilgilidir');
+  await expect(eski).not.toContainText('210’uncu');
+});
+
+test('Akademi: önceden tamamlanmış raporda eski soru ve işaretlenen şık korunur', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('sawmua-akademi-v1', JSON.stringify({ v: 1, denemeler: [{
+    t: '2026-12-27', dakika: 30, toplam: 1, d: 1, y: 0, b: 0, puan: 100, ort: 1, fark: null,
+    ders: {}, konu: {}, zayif: [], guclu: [], satir: [{ id: '4458-yukum-40', secilen: 4, sonuc: 'd', ms: 1000 }],
+  }] })));
+  await ac(page, 'deneme/0');
+  await expect(page.locator('.ak-puan strong')).toHaveText('100');
+  const eski = page.locator('.ak-ornek').filter({ hasText: 'Geri verme ile kaldırma arasındaki fark nedir?' });
+  await eski.locator('summary').click();
+  await expect(eski).toContainText('İşaretlediğin: E · Geri verme ödenmiş, kaldırma ödenmemiş vergiyle ilgilidir');
+  await expect(eski.locator('.ak-cozum')).toHaveCount(0);
+});
+
+test('Akademi: eski yanlış kaydı yeni doğru şıkla çelişmez', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('sawmua-akademi-v1', JSON.stringify({ v: 1, soru: {
+    '4458-yukum-40': { d: 0, y: 1, k: 0, g: '2026-12-24', u: 0, h: { t: '2026-12-24', s: 1, z: 'kavram' } },
+  } })));
+  await ac(page, 'yanlis');
+  const eski = page.locator('.ak-gecmis-yanlis'); await expect(eski).toBeVisible();
+  await eski.locator('summary').click();
+  await expect(eski).toContainText('İşaretlediğin: B · Geri verme cezada, kaldırma vergide uygulanır');
+  await expect(eski.locator('.ak-sik.dogru')).toContainText('Geri verme ödenmiş, kaldırma ödenmemiş vergiyle ilgilidir');
+  await expect(page.locator('.ak-sonuc')).toHaveCount(0);
 });

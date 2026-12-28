@@ -409,7 +409,7 @@
       "52"
      ],
      "p": [
-      "İlk derece kararına karşı otuz gün içinde bölge idare mahkemesine istinaf başvurusu yapılır. Bu mahkeme kararı hukuka uygun bulmazsa kaldırır ve kural olarak işi kendisi yeniden karara bağlar.",
+      "İstinafa açık karara karşı, tebliğden itibaren otuz gün içinde ilgili bölge idare mahkemesine başvurulabilir. Kanunun kesin saydığı kararlar ve özel kanun yolu hükümleri saklıdır. Bölge idare mahkemesi kararı hukuka aykırı bulursa kural olarak kaldırır ve işin esası hakkında yeniden karar verir.",
       "Her karar Danıştay'a gitmez. Kanun temyize açık davaları sayar; düzenleyici işlemler, memurluktan çıkarma, serbest bölge uyuşmazlıkları bunlardandır. Temyiz süresi de otuz gündür. Parasal sınırlar yeniden değerleme ile değiştiği için güncel metinden kontrol edilmelidir.",
       "İhale gibi beklemeyen işlerde ivedi usul vardır: dava süresi otuz, savunma on beş, temyiz on beş gündür. İstinaf basamağı yoktur ve m.11 başvurusu uygulanmaz. İhaleden yasaklama kararı bu usule girmez.",
       "Üst mahkemeye başvurmak kararı durdurmaz; durdurma ayrıca istenir."
@@ -435,7 +435,7 @@
    "temel": [
     "Mahkeme önce dilekçeye bakar: doğru yere mi, doğru kişi mi, süresinde mi? Sorun yoksa karşı tarafa gönderir.",
     "Dava açmak işlemi durdurmaz. Durdurmak için iki şart birden gerekir: zarar sonradan onarılamayacak ve işlem açıkça hukuka aykırı olacak.",
-    "Kararı beğenmeyen otuz gün içinde bölge idare mahkemesine (istinaf), bazı davalarda sonra Danıştay’a (temyiz) gider."
+    "İstinafa açık karara karşı tebliğden itibaren otuz gün içinde bölge idare mahkemesine başvurulabilir. Kanunun temyize açık saydığı bölge idare mahkemesi kararları Danıştayda incelenebilir."
    ],
    "sinav": [
     "İlk inceleme sırası: görev-yetki, idari merci tecavüzü, ehliyet, kesin ve yürütülmesi gereken işlem, süre aşımı, husumet, 3 ve 5’inci maddelere uygunluk (m.14).",
@@ -448,7 +448,7 @@
    "analiz": [
     {
      "m": "27",
-     "p": "Vergi davasında farklı kural vardır: davanın açılması, tarh edilen vergi ve cezaların dava konusu bölümünün tahsilini durdurur. Ama ihtirazi kayıtla verilen beyanname üzerine yapılan işlemlerde ve tahsilat işlemlerinde kendiliğinden durmaz."
+     "p": "Vergi mahkemesinde tarh edilen vergi ve cezaların dava konusu bölümünün tahsili kural olarak durur. İYUK m.26/3 uyarınca dosya işlemden kaldırılırsa tahsil devam eder; dosyanın yeniden işleme konulması da tahsili durdurmaz. İhtirazi kayıtlı beyannameye dayanan işlemler ile tahsilat işlemlerine karşı davalarda ise tahsil kendiliğinden durmaz."
     },
     {
      "m": "27",
@@ -460,7 +460,7 @@
     },
     {
      "m": "45",
-     "p": "Bölge idare mahkemesi kararı hukuka uygun bulursa başvuruyu reddeder; bulmazsa ilk kararı kaldırır ve işin esası hakkında kendisi karar verir. Dosyayı geri göndermek maddede sayılan hâllerle sınırlıdır."
+     "p": "Bölge idare mahkemesi, ilk derece kararını hukuka uygun bulursa istinaf başvurusunu reddeder. Sonucu doğru bulup gerekçeyi değiştirdiğinde veya düzeltilebilir maddi yanlışlığı giderdiğinde de ret kararı verir. Kararı hukuka aykırı bulursa kaldırır ve kural olarak işin esası hakkında yeniden karar verir. Dosyanın geri gönderilmesi m.45/5’te sayılan hâllerle sınırlıdır."
     }
    ],
    "uzman": [

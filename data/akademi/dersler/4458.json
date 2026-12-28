@@ -1109,7 +1109,7 @@
     "Şartlı muafiyet beşlisi: transit, antrepo, şartlı muafiyetli dahilde işleme, gümrük kontrolü altında işleme, geçici ithalat (m.79).",
     "Ekonomik etkili beşli: antrepo, dahilde işleme, gümrük kontrolü altında işleme, geçici ithalat, hariçte işleme (m.79).",
     "Antrepoda kalış süresi sınırsızdır; idare gerekirse süre belirleyebilir (m.101).",
-    "Geçici ithalat azami 24 aydır (m.130). Kısmi muafiyette her ay için vergilerin %3’ü alınır, ay kesri tam sayılır (m.133).",
+    "Geçici ithalatta genel üst sınır 24 aydır; özel süreler ve istisnai uzatmalar saklıdır (m.130). Kısmi muafiyette her ay için vergilerin %3’ü alınır, ay kesri tam sayılır (m.133).",
     "Geri gelen eşya üç yıl içinde dönerse ithalat vergisinden muaftır (m.168)."
    ],
    "analiz": [
@@ -1376,7 +1376,7 @@
       "m": "74"
      },
      "gi": {
-      "sonuc": "Geçici ithalat rejimi. Süre azami 24 ay.",
+      "sonuc": "Geçici ithalat rejimi. Genel üst sınır 24 ay; özel süre ve uzatma hükümleri saklıdır.",
       "m": "128"
      },
      "ant": {
@@ -1547,7 +1547,7 @@
      "p": [
       "Geri verme ödenmiş vergi, kaldırma henüz ödenmemiş vergi içindir. İkisinin mantığı aynıdır: alınmaması gereken vergi alınmaz, alındıysa iade edilir. Bu hükümler Gümrük Kanunu kapsamında uygulanan para cezaları için de geçerlidir.",
       "Kanunen ödenmemesi gereken vergi için başvuru süresi tebliğden itibaren üç yıldır. İdare hatayı kendisi bulursa aynı süre içinde kendiliğinden işlem yapar. Kusurlu ya da sözleşmeye aykırı olduğu için kabul edilmeyen eşyada süre bir yıldır; eşya, kusuru anlamaya yetecek ilk kullanım dışında kullanılmamış ve kural olarak yurt dışına çıkarılmış olmalıdır. Uluslararası anlaşma çerçevesindeki özel hâllerde de süre bir yıldır.",
-      "Vergi, kişinin kasıtlı tahrifatı yüzünden fazla ödenmişse geri verilmez. Geri verme kararının tebliğinden itibaren dört ay içinde ödeme yapılmazsa, talep üzerine kanuni faiz ödenir. Yanlışlıkla geri verilen vergi ise yeniden istenir."
+      "Vergi, kişinin kasıtlı tahrifatı yüzünden fazla ödenmişse geri verilmez. Geri verme kararı, tebliğinden itibaren dört ay içinde uygulanmazsa talep üzerine tebliğden ödeme tarihine kadar kanuni faiz ödenir (m.216/2). Bu fıkra kararın uygulanmasındaki gecikmeye ilişkindir. Geri vermede faizin başlangıcını ayrıca düzenleyen m.216/1, AYM kararıyla 30 Eylül 2026’da yürürlükten kalktı (E.2023/165, K.2025/165). Yanlışlıkla geri verilen vergi ise yeniden istenir."
      ],
      "ornek": "Makine, siparişten farklı modelde geldi ve firma hiç üretime almadan geri gönderdi. Vergi iadesi için sözleşmeye aykırı eşya hükmü uygulanır ve başvuru süresi bir yıldır. Aynı firma, oran yanlış uygulandığı için fazla ödeseydi süre üç yıl olurdu.",
      "dikkat": "Neden önce gelir, süre sonra: hata varsa üç yıl, kusurlu eşya varsa bir yıl."
@@ -1560,10 +1560,10 @@
      "p": [
       "Bu maddede cezanın ölçüsü vergi farkıdır. Serbest dolaşıma giriş ve kısmi muafiyetli geçici ithalatta tarife unsurlarında veya ölçülerde aykırılık varsa ve vergi farkı yüzde beşi aşıyorsa farkın üç katı ceza alınır. Kıymet noksan beyan edilmişse yine farkın üç katıdır.",
       "Miktar farkı satış birimine göre yüzde beşi geçmiyorsa ya da eksik kıymet basit bir hesap hatasından doğmuşsa ceza farkın yarısıdır. Dahilde işleme, gümrük kontrolü altında işleme ve tam muafiyetli geçici ithalatta da farkın yarısı uygulanır; çünkü bu rejimlerde vergi zaten teminattadır veya hiç alınmayacaktır.",
-      "Yükümlü aykırılığı idareden önce kendisi bildirirse cezanın yalnız yüzde onu uygulanır. Kamu idarelerinde bu oranlı cezalar yerine usulsüzlük cezası uygulanır. Hesaplanan ceza, m.241/1'deki tutardan az olamaz."
+      "Beyan sahibi aykırılığı idare tespit etmeden bildirirse, m.234/1 ve 2 kapsamındaki cezanın yüzde onu uygulanır. Genel yönetim kapsamındaki kamu idareleri için m.234/4, m.241/1’e atıf yapar. Maddenin ilk üç fıkrasına göre verilen cezalar m.241/1’deki tutarın altında olamaz (m.234/6)."
      ],
      "ornek": "Beyana göre vergi 100.000 lira, muayeneye göre 112.000 lira çıktı; aykırılık tarife pozisyonunda. Fark 12.000 lira, yani yüzde beşin üstündedir. Eksik 12.000 lira vergi alınır, ayrıca 36.000 lira ceza kesilir. Firma bunu idareden önce bildirseydi ceza 3.600 lira olurdu.",
-     "dikkat": "Üç kat, verginin tamamının değil farkın üç katıdır."
+     "dikkat": "Üç kat, verginin tamamının değil farkın üç katıdır; örnekteki ceza, m.234/6’daki taban ayrıca kontrol edilerek uygulanır."
     },
     {
      "b": "Ceza hesabı 2: yasak, izin, antrepo ve rejim ihlali",
@@ -1573,13 +1573,13 @@
       "238"
      ],
      "p": [
-      "Vergi değil önlem ihlal edilmişse ölçü ağırlaşır ve eşyanın gümrüklenmiş değerine geçilir. İthalatta bu değer CIF kıymet ile gümrük vergilerinin toplamıdır. İthali yasak eşyada dört katı, izne veya uygunluk belgesine tabi olduğu hâlde bu durum saklanan eşyada iki katı ceza verilir.",
-      "Belge, Bakanlığın belirlediği süre içinde sonradan düzenlenir ya da denetim olumlu biterse yalnız usulsüzlük cezası uygulanır. İhracatta oranlar daha hafiftir: yasak eşyada iki kat, izin aykırılığında onda bir. Aykırılık idareden önce bildirilirse bu cezaların da yüzde onu uygulanır.",
+      "İthalatta gümrüklenmiş değer, CIF kıymet ile gümrük vergilerinin toplamıdır. Serbest dolaşıma girişte ithali yasak eşya için kural, gümrüklenmiş değerin dört katı cezadır. İthali belgeye veya bilgiye bağlı eşya, bu şart yokmuş veya karşılanmış gibi beyan edilmişse kural iki kattır. Salt belge eksikliği bu aykırı beyanı tek başına göstermez. Değersiz eşya, artık ve atık için m.235/1-b ve d’de özel hesap vardır.",
+      "İthal veya ihraç için uygunluk belgesi ya da bilgisi Bakanlığın belirlediği sürede düzenlenirse veya olumlu denetim sonucu bildirilirse, m.235/1-e ve 2-c doğrudan m.241/1’e atıf yapar. İhracı yasak eşyada ceza gümrüklenmiş değerin iki katı, belge veya bilgi hakkında aykırı beyanda onda biridir. Beyan sahibi, ilk iki fıkradaki aykırılıkları idare tespit etmeden bildirirse hesaplanan cezanın yüzde onu uygulanır (m.235/6).",
       "Antrepodan izinsiz eşya çıkarılması, değiştirilmesi veya sayımda eksik çıkması, verginin yanında gümrüklenmiş değerin iki katı cezayı gerektirir. Sayımda fazla çıkmada ise vergi tutarı kadar ceza alınır ve eşya tasfiyeye gider.",
-      "Dahilde işleme, gümrük kontrolü altında işleme ve geçici ithalat hükümlerinin ihlalinde temel ceza gümrüklenmiş değerin iki katıdır; tam muafiyetle gelen özel kullanıma mahsus taşıtta vergilerin dörtte biridir. Eşya gözetimden kaçırılmamışsa ya da yalnız süre geçmişse kanun daha hafif bir hesap öngörür; kısa gecikmeler ise usulsüzlük sayılır.",
-      "Yolcu, kişisel ve hediyelik eşya dışında kalan eşyayı beyanına aykırı olarak taşırsa gümrük vergileri iki kat alınır ve eşya teslim edilir. Vergi ödenmezse eşya gümrüğe terk edilmiş sayılır."
+      "Dahilde işleme, gümrük kontrolü altında işleme ve geçici ithalat ihlallerinde m.238/1-a’nın genel ölçüsü gümrüklenmiş değerin iki katıdır. Tam muafiyetle geçici ithal edilen özel kullanıma mahsus taşıtlarda ölçü gümrük vergilerinin dörtte biridir. Birinci fıkra cezaları m.241/6’daki sekiz katlık tutardan az olamaz. Gözetimden çıkarılmayan işleme eşyasında ve özel kullanıma mahsus taşıt dışındaki geçici ithalat eşyasında m.238/1-c ve d’nin şartları gerçekleşirse ceza, vergi ve tescilden tespite kadar hesaplanan faiz toplamıdır. Bu iki bentte tebligattan sonraki 60 günde yeni bir gümrükçe onaylanmış işlem veya kullanım tayin edilmezse vergi tutarı kadar ek ceza verilir. M.241’de sayılan özel hâller ve m.238/4 saklıdır.",
+      "M.235/3, yolcunun beyanına aykırı çıkan ve kişisel veya hediyelik eşya kapsamına girmeyen kendi eşyasını ya da kendisininmiş gibi gösterdiği başkasına ait eşyayı kapsar. Gümrük vergileri iki kat ödenirse eşya sahibine teslim edilir; ödenmezse eşya gümrüğe terk edilmiş sayılır."
      ],
-     "ornek": "CIF kıymeti 80.000, gümrük vergileri 20.000 lira olan eşya izne tabi ama bu durum beyan edilmemiş. Gümrüklenmiş değer 100.000 liradır, ceza 200.000 lira olur. Belge verilen süre içinde alınırsa ceza usulsüzlük tutarına iner.",
+     "ornek": "CIF kıymeti 80.000 TL, gümrük vergileri 20.000 TL olan eşya, gerçekte izin belgesine tabi olduğu hâlde belgeye tabi değilmiş gibi beyan edilmiştir. Eşya değersiz, artık veya atık değilse gümrüklenmiş değer 100.000 TL, m.235/1-c uyarınca ceza 200.000 TL’dir. Süresinde uygunluk belgesi düzenlenirse m.235/1-e uyarınca m.241/1 uygulanır.",
      "dikkat": "Önce ölçüyü bul: vergi farkı mı, gümrüklenmiş değer mi, vergi tutarı mı? Katsayı ondan sonra gelir."
     },
     {
@@ -1590,7 +1590,7 @@
       "241"
      ],
      "p": [
-      "Usulsüzlük cezası, kanunda ayrı bir ceza öngörülmemiş aykırılıklar içindir ve mevzuatta açıkça öngörülmüş olması gerekir. Tutarı her yıl yeniden değerleme oranında artar. Bu yüzden sınava çalışırken lirayı değil, katları öğren: bazı aykırılıklarda iki, dört, altı veya sekiz kat uygulanır.",
+      "M.241/1, Kanunda ayrı ceza öngörülmemiş ve kanuni dayanağı bulunan aykırılıklara uygulanır. Anayasa Mahkemesi, ikincil düzenlemelerdeki aykırılıkları tek başına fıkra kapsamına alan ibareyi iptal etti (E.2025/269, K.2026/72; yürürlük tarihi 2 Haziran 2026). Kanunun doğrudan düzenlediği yaptırımlar saklıdır. Temel tutar, yeniden değerleme oranında artar; m.241’in ilgili fıkralarında bu tutarın iki, dört, altı ve sekiz katı öngörülür.",
       "Katlar gecikme uzadıkça büyür. Karayoluyla transitte süre yirmi dört saate kadar aşılırsa iki, kırk sekiz saate kadar dört, yetmiş iki saate kadar altı, daha fazlasında sekiz kat uygulanır.",
       "Ceza kararını gümrük idaresinin amiri veya yardımcısı verir. İdare yükümlüye yazıyla yanlış açıklama yapmışsa para cezası ve faiz uygulanmaz."
      ],
@@ -1615,14 +1615,14 @@
    ],
    "temel": [
     "Vergi borcu bir olayla doğar. Usulünce beyan varsa olay beyannamenin tescilidir. Eşya gözetimden kaçırılırsa olay kaçırma anıdır.",
-    "Cezada iki kova vardır. 234 kovası vergi kaybını, 235 kovası yasak ve izne aykırılığı toplar. Birincisi vergi farkının katıyla, ikincisi çoğunlukla gümrüklenmiş değerin katıyla ölçülür.",
+    "Vergi kaybı ile yasak veya belgeye ilişkin beyan aykırılığını ayır. M.234’te ölçü çoğunlukla vergi farkı, m.235’in ilk iki fıkrasında ise kural olarak gümrüklenmiş değerdir.",
     "Karara katılmıyorsan on beş günün vardır: üst makama itiraz et ya da uzlaşma iste. İdare itirazı otuz günde sonuçlandırır, ret gelirse idari yargıya gidersin."
    ],
    "sinav": [
     "İthalatta yükümlülük beyannamenin tescil tarihinde başlar; yükümlü beyan sahibidir (m.181).",
-    "Sonradan bulunan vergi yükümlülüğün doğduğu tarihten itibaren üç yıl içinde tebliğ edilir (m.197); tebliğden sonra 15 günde ödenir, teminatla 30 gün uzar (m.198).",
-    "Tarife veya ölçü farkı %5’i aşarsa ve kıymet noksansa ceza farkın üç katıdır; %5’i geçmeyen miktar farkında yarısıdır (m.234).",
-    "İthali yasak eşyada gümrüklenmiş değerin dört katı, izne tabi eşyada iki katı (m.235).",
+    "Sonradan belirlenen vergi kural olarak yükümlülüğün doğduğu tarihten itibaren üç yıl içinde tebliğ edilir (m.197/2 ve 4). Ödeme süresi tebliğden itibaren 15 gündür. Süre dolmadan yazılı talep ve teminatla 30 gün daha uzatılabilir; uzatılan süre için tecil faizi alınır (m.198/1).",
+    "M.234/1-a’da vergi farkı %5’i aşarsa ceza farkın üç katıdır. M.234/1-b’de kıymet noksanlığı için %5 şartı yoktur. M.234/1-c’de satış birimine göre %5’i geçmeyen miktar farkında veya maddi hesap hatasından doğan noksan kıymette ceza vergi farkının yarısıdır.",
+    "Serbest dolaşıma girişte ithali yasak eşya için kural gümrüklenmiş değerin dört katıdır. Zorunlu belge veya bilgiye tabi değilmiş ya da belge veya bilgi alınmış gibi beyan edilirse kural iki kattır (m.235/1-a ve c).",
     "İhlal idarece bulunmadan bildirilirse ceza %10 oranında uygulanır (m.234/3, m.235/6).",
     "İtiraz 15 gün, karar 30 gün (m.242). Uzlaşma başvurusu da 15 gün (m.244)."
    ],
@@ -1633,7 +1633,7 @@
     },
     {
      "m": "235",
-     "p": "Yasak eşyada dört, izne tabi eşyada iki kat ithalat içindir. İhracatta yasak eşya iki kat, izne tabi eşya onda birdir. Yolcunun beyanına aykırı eşyasında ceza değil, vergilerin iki kat alınması söz konusudur."
+     "p": "M.235’in ilk iki fıkrasında yasak ile belge veya bilgiye ilişkin aykırı beyan ayrı nedenlerdir. M.235/3’te ise koşulları taşıyan yolcu eşyasının gümrük vergileri iki kat alınır; bu hüküm, ilk iki fıkradaki değer üzerinden ceza yöntemiyle karıştırılmamalıdır."
     },
     {
      "m": "236",
@@ -1669,7 +1669,7 @@
        "234/1-c"
       ],
       [
-       "Şartlı rejimlerde fark",
+       "Dahilde işleme, gümrük kontrolü altında işleme veya tam muafiyetli geçici ithalatta m.234/1’deki farklar",
        "Vergi farkının yarısı",
        "234/2"
       ],
@@ -1679,7 +1679,7 @@
        "235/1-a"
       ],
       [
-       "İzne tabi eşya, izinsiz ithal",
+       "İthalatta zorunlu belge veya bilgi hakkında m.235/1-c’deki aykırı beyan",
        "Gümrüklenmiş değerin 2 katı",
        "235/1-c"
       ],
@@ -1689,7 +1689,7 @@
        "235/2-a"
       ],
       [
-       "İzne tabi eşya, izinsiz ihraç",
+       "İhracatta zorunlu belge veya bilgi hakkında m.235/2-b’deki aykırı beyan",
        "Gümrüklenmiş değerin onda biri",
        "235/2-b"
       ]
@@ -1790,21 +1790,21 @@
     {
      "id": "4458-yukum-k5",
      "deste": "oran",
-     "on": "Kıymet noksanlığında ceza?",
+     "on": "M.234/1-b kapsamında, maddi hesap hatasından doğmayan kıymet noksanlığında ceza?",
      "arka": "Vergi farkının üç katı",
      "m": "234"
     },
     {
      "id": "4458-yukum-k6",
      "deste": "oran",
-     "on": "İthali yasak eşyada ceza?",
+     "on": "M.235/1-a’da ithali yasak eşya için genel ceza ölçüsü?",
      "arka": "Gümrüklenmiş değerin dört katı",
      "m": "235"
     },
     {
      "id": "4458-yukum-k7",
      "deste": "oran",
-     "on": "İzne tabi eşyanın izinsiz ithalinde ceza?",
+     "on": "M.235/1-c’de zorunlu belge veya bilgi hakkında aykırı beyan için genel ceza ölçüsü?",
      "arka": "Gümrüklenmiş değerin iki katı",
      "m": "235"
     },
@@ -1844,7 +1844,7 @@
      {
       "ad": "Karar tebliğ edilir",
       "sure": "0. gün",
-      "ayrinti": "Bütün süreler tebliğ tarihinden işler."
+      "ayrinti": "Ödeme ve başvuru sürelerinde kararın tebliğ tarihi esas alınır."
      },
      {
       "ad": "Üç seçenek",
@@ -1871,7 +1871,7 @@
    "hafiza": [
     {
      "tip": "çağrışım",
-     "metin": "İthalat yasak 4, izin 2. İhracatta düşer: yasak 2, izin 1/10."
+     "metin": "Yasak: ithalatta dört, ihracatta iki kat. Belgeye ilişkin aykırı beyan: ithalatta iki kat, ihracatta onda bir. Bu, özel hâlleri içermeyen bir hatırlatma."
     },
     {
      "tip": "hikâye",
@@ -1886,7 +1886,7 @@
     "%5 sınırı tarife ve ölçü farkındadır; kıymet noksanlığında %5 şartı aranmaz.",
     "İtiraz dilekçesinin süresinde yanlış makama verilmesi hakkı düşürmez.",
     "İkinci tahlil sonucu, eşyanın teknik özellik ve niteliği yönünden kesindir; üçüncüsü istenemez.",
-    "Yolcunun beyanına aykırı eşyasında vergiler iki kat alınır ve eşya teslim edilir; ödenmezse terk edilmiş sayılır."
+    "Her yolcu eşyası farkı m.235/3’e girmez. Kişisel ve hediyelik eşya kapsamı ile başkasına ait eşyanın yolcunun kendi eşyası gibi gösterilip gösterilmediğine bak."
    ]
   }
  ]

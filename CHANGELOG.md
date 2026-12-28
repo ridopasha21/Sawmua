@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: Akademi'de içerik düzeltmeleri
+
+- 38 soru, ilgili anlatımlar ve iki sözlü sınav örneği resmî metne göre düzeltildi (Gümrük Kanunu cezaları, 5607, 657 refakat izni, 2577 istinaf, 3628, 4982, olağanüstü hâl süresi, Gümrük Yönetmeliği). Tümden değişen beş soru yeni numara aldı (`-v2`).
+- Yürürlükten kaldırılan 2009/15581 sayılı Esaslara dayanan Muhafaza Alımları dersinin 15 sorusu ve 18 kartı askıya alındı; derste uyarı ve yeni düzenlemenin bağlantısı var.
+- Yarım kalan deneme, başladığı andaki sorularla biter; eski raporda o günkü soru ve işaretlenen şık görünür. Değişen sorulara ait eski yanlışlar ayrı başlıkta durur, tekrar sırasına girmez. Önceki soru metinleri `data/akademi/soru-gecmisi.json` içinde.
+- Metni değişen dört derste (2577-yargilama, 4458-yukum, 657-izin, anayasa-yurutme) hazır ses yerine cihaz sesi okuyor; öteki 20 kayıt çalıyor.
+- 418 sorunun bozuk resmî kaynak bağlantısı düzeltildi. Ayrıntı: `docs/akademi-denetim-2026-12-28.md`.
+
 ## 28.12.2026: Tarife Karşılaştırma'da özel ÖTV yazısı
 
 - Tabloda sigara, alkol, akaryakıt, taşıt gibi ÖTV'si tek yüzde olmayan kodlarda “Kayıt yok” yerine “Özel hesap”, oranı eşyanın niteliğine göre seçilen kodlarda “Seçim gerekir” yazıyor. Gerçekten kaydı olmayan kodda “Kayıt yok” kalıyor.
