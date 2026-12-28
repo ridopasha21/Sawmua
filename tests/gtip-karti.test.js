@@ -42,3 +42,31 @@ test('güncellik satırları resmî kaynak tarihlerini taşır', () => {
   assert.match(g.find(x => x.ad === 'ÖTV').metin, /IV: 24\.10\.2025/);
   assert.match(g.find(x => x.ad === 'GV').metin, /27\.08\.2026/);
 });
+
+test('III/B: üç sigara kodunda nispi oran tek başına gösterilmez', () => {
+  for (const gtip of ['240220100000', '240220900012', '240220900018']) {
+    const o = vergiOzeti(gtip, '2026-12-28').ÖTV;
+    assert.equal(o.durum, 'ozel');
+    assert.deepEqual(o.metinler, ['%42 nispi · asgari maktu 2,2953 TL/adet · maktu 23,7404 TL/20 adet']);
+    assert.match(o.dayanak, /11489/);
+    assert.match(oranImzasi({ ÖTV: o }).ÖTV, /23,7404/);
+    for (const tarih of ['2026-07-02', '2027-01-01']) assert.equal(vergiOzeti(gtip, tarih).ÖTV.tutunOtv, undefined);
+    assert.equal(vergiOzeti(gtip, '2026-07-03').ÖTV.tutunOtv, true);
+  }
+});
+
+test('III/B: puro, nargile, tütün, makaron ve tür seçimi ayrı gösterilir', () => {
+  for (const [gtip, metin] of [
+    ['240210000011', '%45 nispi · asgari maktu 2,1643 TL/gram · maktu 3,1238 TL/50 gram'],
+    ['240311000000', '%0 nispi · asgari maktu 0,8135 TL/gram · maktu 3,0257 TL/50 gram'],
+    ['240319100019', '%55 nispi · asgari maktu 0,3078 TL/gram · maktu 3,0257 TL/50 gram'],
+    ['481310008000', '%0 nispi · asgari maktu 0,3321 TL/adet'],
+  ]) assert.deepEqual(vergiOzeti(gtip, date).ÖTV.metinler, [metin]);
+  const secim = vergiOzeti('240290000000', date).ÖTV;
+  assert.equal(secim.metinler.length, 2);
+  assert.match(secim.kisa, /Eşya türüne göre/);
+  assert.match(secim.metinler[0], /TL\/50 gram/);
+  assert.match(secim.metinler[1], /TL\/20 adet/);
+  for (const gtip of ['240391000000', '240399900000', '220300010000', '851632000011'])
+    assert.equal(vergiOzeti(gtip, date).ÖTV.tutunOtv, undefined);
+});
