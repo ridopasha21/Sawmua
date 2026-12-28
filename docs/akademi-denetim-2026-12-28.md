@@ -48,3 +48,10 @@
 - Başarılı testler, bağımsız hukuki incelemeyi veya yayım onayını ikame etmez.
 
 İkinci teknik düzeltmeden sonra: yapısal denetim temiz, birim testleri **902/902**, Akademi ve ses Chromium testleri **48/48**. Eski açık deneme, tamamlanmış rapor ve yanlış defteri ayrı ayrı sınandı. 657 Ödev hazır kaydının gerçekten çaldığı ve 24 konunun doğru ses türünü seçtiği doğrulandı. Bu aşamada 38 değişen sorunun madde bazındaki hukuk denetimi tekrarlanmadı.
+
+## 38 sorunun bağımsız kaynak karşılaştırması (28 Aralık 2026)
+
+- Değişen 38 sorunun kökü, doğru şıkkı, çeldirici açıklamaları ve gerekçesi, depodaki resmî metin kopyalarıyla (Mevzuat Bilgi Sistemi) madde madde karşılaştırıldı. 38 doğru cevabın tümü metinle uyuştu.
+- `657-izin-10` dayanağındaki fıkra numarası 8’den 7’ye düzeltildi (657 m.105’in son fıkrası).
+- 24–28 Aralık 2026 Resmî Gazete listelerinde bu kanunları ya da Gümrük Yönetmeliği’ni değiştiren bir düzenleme yok. AYM E.2023/165, K.2025/165 (31.12.2025) ve E.2025/269, K.2026/72 (2.6.2026) kararlarının yayım günleri Resmî Gazete’den doğrulandı.
+- mevzuat.gov.tr’ye çalışma ortamından doğrudan erişilemedi; bu yüzden metinlerin canlı sayfasına ayrıca bakılmadı.
