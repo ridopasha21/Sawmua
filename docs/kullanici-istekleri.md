@@ -42,6 +42,9 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - Altında külçe bedeli KDV matrahından düşülür; külçe bilgisi eksikse sonuç yalnız ön hesaptır, kesin belgeye yazılmaz.
 - Hazır havuzdaki kıymetler “tahmini” diye etiketlenir.
 
+**Vergi Masası**
+- **Tercih belgesi** (28.12.2026): “Menşenin yanına indirim sağlayan belge ve menşe ispat belgesi için alan ekleyelim.” A.TR ile menşe ispatının ayrı kaydı tutulur. Belge seçimi, uygunluk doğrulaması yerine geçmez.
+
 **Araştırma, Sörf, Avcı**
 - Avcı yalnız daha yüksek vergili kod bulundu diye saptırma demez; önce doğru sınıflandırmayı araştırır, muayenede neye bakılacağını söyler. Olmayan GTİP ya da emsal üretilmez. Yalnız GTİP yazan kişi de olası tehlikeleri görür; cetvelde adı geçmeyen eşya için de sonuç aranır, dayanak yoksa ilgisiz kod yerine soru gösterilir (26.12.2026).
 - AB ve ABD kararları karşılaştırma içindir; Türkiye BTB'si gibi sunulmaz. Listede olmamak “önlem yok” ya da muafiyet diye yorumlanmaz.
