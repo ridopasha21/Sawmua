@@ -289,3 +289,34 @@ test('KEMT ÖTV kartı doğrulanmış bileşenleri gösterir ve dönem dışına
   await f('taxDate').fill('2027-01-01');
   await expect(kart).toBeHidden();
 });
+
+test('KEMT hesap özeti: ÖTV yoksa tire, tutar varsa TL, bilinmiyorsa boş', async ({ page }) => {
+  await page.goto('/kemt/');
+  await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
+  const d = page.locator('#row-dialog'), f = n => d.locator(`[name="${n}"]`);
+  const otv = d.locator('#calc-result-lines tr').filter({ has: d.getByRole('rowheader', { name: 'ÖTV', exact: true }) });
+  await f('description').fill('Örnek eşya');
+  await f('quantity').fill('1');
+  await f('unit').fill('adet');
+  await f('taxDate').fill('2026-12-28');
+  await f('gtip').fill('9608.10.10.10.00');
+  await f('directValue').fill('1000');
+  await d.getByRole('button', { name: 'Doğrulanmış CIF olarak kullan', exact: true }).click();
+  await expect(f('otvTotal-rate')).toHaveValue('0');
+  await expect(otv.locator('td')).toHaveText(['-', '-', '-']);
+  await expect(d.getByRole('button', { name: 'Kaydet ve kapat', exact: true })).toBeEnabled();
+
+  await f('gtip').fill('2404.11.00.00.00');
+  await expect(f('otvTotal-rate')).toHaveValue('');
+  await expect(f('otvTotal-amount')).toHaveValue('');
+  await expect(d.locator('#calc-otv-status')).toContainText('doğrulanmadı');
+  await expect(otv).toHaveCount(0);
+  await expect(d.getByRole('button', { name: 'Kaydet ve kapat', exact: true })).toBeDisabled();
+
+  // Örnek elle giriş; 2404.11 için tarife iddiası değildir.
+  await f('otvTotal-amount').fill('80');
+  await expect(otv.locator('td').last()).toHaveText('80,00 TL');
+  await expect(d.locator('#calc-results')).toContainText('249,20');
+  await f('otvTotal-amount').fill('0');
+  await expect(otv.locator('td')).toHaveText(['-', '-', '-']);
+});

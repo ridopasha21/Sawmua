@@ -39,6 +39,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - Farklı tarihli kayıt sepete eklenebilir: eski vergiler taşınmaz, kıymet ve vergiler yeni tarihe göre yeniden doğrulanır.
 - KEMT'te menşe seçimi yoktur (22.12.2026); menşe Araştırma'dadır.
 - Çıktıda “taslak” ifadesi, havuz kayıt tarihi ve KDV notu yazmaz. Uygulanmayan vergi 0,00 değil “-” görünür. Tek bir GTİP kendiliğinden seçilmez; öneri sunulur.
+- Uygulanmadığı doğrulanan ÖTV, hesap özetinde de “-” görünür. Hesapta 0 kabul edilir. Doğrulanmamış ÖTV sıfır sayılmaz (28.12.2026).
 - Altında külçe bedeli KDV matrahından düşülür; külçe bilgisi eksikse sonuç yalnız ön hesaptır, kesin belgeye yazılmaz.
 - Hazır havuzdaki kıymetler “tahmini” diye etiketlenir.
 

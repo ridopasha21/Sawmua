@@ -991,11 +991,14 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   for(const t of result.audit){
     if(pending.includes(t.key))continue;
     const row=tag('tr'), label=tag('th',t.short);label.scope='row';
-    const rate=t.rule?taxRateText(t.rule):t.rate&&/^\d+(?:[.,]\d+)?$/.test(t.rate)?'%'+t.rate.replace('.',','):t.rate||'—';
-    const amount=tag('td',cents(t.amount)===0n?'-':t.amount+' TL');amount.className='amount';
+    const zero=cents(t.amount)===0n;
+    // Only a known zero (explicit amount or zero rate), not a positive rate rounded down.
+    const noOtv=t.key==='otvTotal'&&zero&&(t.manual||(!t.rule||t.rule.method==='nispi')&&/^0+(?:[.,]0+)?$/.test(t.rate));
+    const rate=noOtv?'-':t.rule?taxRateText(t.rule):t.rate&&/^\d+(?:[.,]\d+)?$/.test(t.rate)?'%'+t.rate.replace('.',','):t.rate||'—';
+    const amount=tag('td',zero?'-':t.amount+' TL');amount.className='amount';
     if(t.key==='kdv'&&result.kulceKdvOnHesap)label.textContent+=' (ön hesap)';
     if(t.key==='kdv'&&result.kdvMatrahOnayli)label.textContent+=' (kullanıcı seçimi)';
-    row.append(label,tag('td',t.basis||'—'),tag('td',rate),amount);lines.append(row);
+    row.append(label,tag('td',noOtv?'-':t.basis||'—'),tag('td',rate),amount);lines.append(row);
   }
   putAutoBases(result,pending.length>0);
   const provisional=!result.complete?' (ön hesap)':'';
