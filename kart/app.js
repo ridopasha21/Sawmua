@@ -359,25 +359,29 @@ async function menseTabloCiz() {
 }
 
 // Menşe ülke, Ek Mali Yükümlülük ve V/VI/VII sayılı liste uyarıları (veriler ilk ihtiyaçta yüklenir).
-function menseDegeri(dd, metin, durum) {
+function menseDegeri(dd, metin, durum, etiket = '') {
   dd.className = 'vergi vergi-' + durum;
-  dd.querySelector('.vergi-deger').textContent = metin;
+  const deger = dd.querySelector('.vergi-deger');
+  deger.textContent = metin;
+  if (etiket) deger.after(el('span', etiket, 'vergi-sart'));
 }
+const sartEtiketi = o => o.tercihli ? (o.dipnot || o.dipnotUygulandi ? 'Ülkeye özel dipnot' : 'Ülke sütunu') + ' · şartlı oran' : '';
 async function ekBilgiler(d, tarih, mense, gecerli) {
   const ulke = ulkeBul(mense);
   const satir = tur => [...$('vergiler').querySelectorAll('dt')].find(n => n.textContent.split(/\s/)[0] === tur)?.nextElementSibling;
   const gvDd = satir('GV'), igvDd = satir('İGV');
-  const [menseVeri, igvVeri] = ulke ? await Promise.all([
+  const [menseVeri, igvVeri, belge] = ulke ? await Promise.all([
     gvUlkeleriYukle(tarih).catch(() => null),
     igvUlkeleriYukle(tarih).catch(() => null),
-  ]) : [null, null];
+    import('../modules/mense-belge.js'),
+  ]) : [null, null, null];
   if (!gecerli()) return;
   const gvGecerli = tablodaGecerli(menseVeri, tarih);
   const m = ulke && gvGecerli ? menseOrani(menseVeri, d, ulke) : null;
   if (ulke && gvDd) {
     const blok = el('div', '', 'mense-blok');
     const deger = m?.GV?.ifade ? ozgulMetni(m.GV.ifade) : m?.GV?.oran == null ? null : '%' + m.GV.oran.replace('.', ',');
-    menseDegeri(gvDd, deger ?? 'Doğrulanmadı', deger ? 'oran' : 'yok');
+    menseDegeri(gvDd, deger ?? 'Doğrulanmadı', deger ? 'oran' : 'yok', deger ? sartEtiketi(m.GV) : '');
     if (!menseVeri) blok.append(el('p', 'GV ülke tablosu yüklenemedi.', 'muted'));
     else if (!gvGecerli) blok.append(el('p', 'Menşe ' + ulke.ad + ': ' + aralikDisiMetni(menseVeri)));
     else if (m?.GV && m.GV.oran === null && m.dto) blok.append(el('p', dtoMetni(ulke, m.dto.metin)));
@@ -385,7 +389,9 @@ async function ekBilgiler(d, tarih, mense, gecerli) {
     else {
       const grup = m.GV.dipnot ? 'dipnot ' + m.ozelNotlar.map(n => n.no).join(', ') : m.GV.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ') + ' sütunu';
       blok.append(el('p', 'Menşe ' + ulke.ad + ': GV ' + (m.GV.ifade ? ozgulMetni(m.GV.ifade) : '%' + m.GV.oran.replace('.', ',')) + ' · ' + grup + (m.GV.digerIfade ? ' · Diğer Ülkeler ' + m.GV.digerIfade : m.GV.digerUlkeler !== null ? ' · Diğer Ülkeler %' + m.GV.digerUlkeler.replace('.', ',') : '')));
-      blok.append(el('p', m.tercihli ? 'Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi).' : 'Bu GTİP’te bu ülke için GV indirimi yok.', 'muted'));
+      blok.append(el('p', m.tercihli ? 'Tercihli oran yalnız geçerli belgeyle uygulanır. ' + belge.gvBelgeMetni({ ulke, gruplar: m.GV.gruplar, liste: m.liste, tarih, veri: menseVeri }) : 'Bu GTİP’te bu ülke için GV indirimi yok.', 'muted'));
+      const ab = menseOrani(menseVeri, d, belge.AB_ORNEK)?.GV, atr = belge.atrSenaryosu({ ulke, liste: m.liste, tercihli: m.tercihli, abGv: ab?.tercihli ? ab.oran : null, igvVar: Boolean(igvVeri?.satirlar?.[d]) });
+      if (atr) blok.append(el('p', atr, 'muted'));
       if (m.secenekler.length) blok.append(el('p', secenekMetni(ulke, m.secenekler), 'degisim'));
       for (const n of m.ozelNotlar) blok.append(el('p', 'Dipnot (' + n.no + '): ' + n.metin, 'muted'));
       if (m.dto) blok.append(el('p', dtoMetni(ulke, m.dto.metin), 'degisim'));
@@ -404,7 +410,7 @@ async function ekBilgiler(d, tarih, mense, gecerli) {
     const blok = el('div', '', 'mense-blok');
     const deger = iv?.elle || iv?.oran == null ? null : '%' + iv.oran.replace('.', ',');
     const yok = igvGecerli && !igvVeri.satirlar?.[d];
-    menseDegeri(igvDd, yok ? 'Uygulanmaz' : deger ?? 'Doğrulanmadı', yok ? 'uygulanmaz' : deger ? 'oran' : 'yok');
+    menseDegeri(igvDd, yok ? 'Uygulanmaz' : deger ?? 'Doğrulanmadı', yok ? 'uygulanmaz' : deger ? 'oran' : 'yok', deger ? sartEtiketi(iv) : '');
     if (!igvVeri) blok.append(el('p', 'İGV ülke tablosu yüklenemedi.', 'muted'));
     else if (!igvGecerli) blok.append(el('p', 'Menşe ' + ulke.ad + ': ' + aralikDisiMetni(igvVeri)));
     else if (yok) blok.append(el('p', 'Menşe ' + ulke.ad + ': bu GTİP İGV eklerinde yok; İGV uygulanmaz.'));
@@ -415,7 +421,7 @@ async function ekBilgiler(d, tarih, mense, gecerli) {
       if (iv.dto) blok.append(el('p', dtoMetni(ulke, iv.dto.metin), 'degisim'));
       blok.append(el('p', 'Menşe ' + ulke.ad + ': İGV %' + iv.oran.replace('.', ',') + (iv.dipnotUygulandi ? ' (dipnot)' : ' · ' + iv.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ') + ' sütunu') +
         (iv.digerUlkeler !== null ? ' · Diğer Ülkeler %' + iv.digerUlkeler.replace('.', ',') : '')));
-      if (iv.tercihli) blok.append(el('p', 'İndirimli İGV yalnız tercihli menşenin belgelenmesiyle uygulanır. A.TR menşeyi göstermediği için tek başına yetmez: A.TR ile gelen eşya AB ya da Türk menşeli değilse Diğer Ülkeler oranı alınır; çapraz menşe kümülasyonu istisnadır (3351 m.2/2).', 'muted'));
+      if (iv.tercihli) blok.append(el('p', belge.igvBelgeMetni({ ulke, gruplar: iv.gruplar, tarih, veri: igvVeri }), 'muted'));
       for (const n of iv.dipnotlar) if (n.metin) blok.append(el('p', 'Dipnot (' + n.no + '): ' + n.metin, 'muted'));
       const k = el('p', '', 'kaynak'); k.append(dis(igvVeri.meta.karar + ', ' + iv.ek.replace(/^\d+ sayılı Karar /, '') + ' · ' + iv.yer, iv.kaynak)); blok.append(k);
     }

@@ -95,6 +95,7 @@
 .vergiler dt,.vergiler dd{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
 .vergiler dt{font-weight:700;color:var(--muted);padding-top:15px}
 .vergi-deger{display:block;font-size:1.35rem;font-weight:650;line-height:1.25}
+.vergi-sart{display:block;font-size:.85rem;font-weight:600;color:var(--warning)}
 .vergi-aciklama p{margin:4px 0;max-width:70ch}
 .vergi-aciklama .kaynak,.vergi-aciklama .dipnot{font-size:.86rem;color:var(--muted)}
 .vergi-uygulanmaz .vergi-deger,.vergi-yok .vergi-deger{color:var(--muted);font-weight:600}

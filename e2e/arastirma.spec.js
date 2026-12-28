@@ -208,12 +208,18 @@ test('Araştırma: ülke kodu veya adıyla menşe seçilince başlıktaki GV ve 
   await expect(sec).toHaveValue('Almanya');
   await expect(gv).toHaveText('%0');
   await expect(igv).toHaveText('%0');
+  await expect(page.locator('#vergiler .vergi-sart')).toHaveText(['Ülke sütunu · şartlı oran', 'Ülke sütunu · şartlı oran']);
+  await expect(page.locator('#vergiler .mense-blok').first()).toContainText('Belge: A.TR Dolaşım Belgesi');
+  await sec.selectOption('Güney Kore');
+  await expect(page.locator('#vergiler .mense-blok').first()).toContainText('Belge: Menşe beyanı (Güney Kore)');
   await ara.fill('cin');
   await expect(sec.locator('option', { hasText: '720 · Çin' })).toHaveCount(1);
   await sec.selectOption('Çin');
   await expect(gv).toHaveText(eskiGV);
   await expect(igv).toHaveText('%40');
   await expect(page.locator('#vergi-not')).toContainText('720 · Çin');
+  await expect(page.locator('#vergiler .vergi-sart')).toHaveCount(0);
+  await expect(page.locator('#vergiler .mense-blok').first()).toContainText('AB’den geçerli A.TR ile gelirse');
   await page.reload();
   await expect(sec).toHaveValue('Çin');
   await sec.selectOption('');

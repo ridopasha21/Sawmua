@@ -5,6 +5,8 @@
 - Ülke adı veya Ticaret Bakanlığı’nın üç haneli ülke kodu ile ara. Ülke listesinde kod adın solunda gösterilir.
 - Ülkeyi seçince Vergiler kartındaki GV ve İGV, işlem tarihi ve seçili menşeye göre yenilenir. Diğer Ülkeler oranı karşılaştırma için ayrı kalır. Tercihli menşe şartları korunur, bilinmeyen oran sıfıra çevrilmez. Hesap motoru ve vergi oranı tabloları değiştirilmedi.
 - İndirimli İGV notu, A.TR’nin menşeyi göstermediğini ve tek başına yetmediğini açıkça yazar (3351 sayılı Karar m.2/2).
+- İndirimli oranın altında “şartlı oran” yazar. Gereken belge artık seçilen ülkenin anlaşmasına göre gösterilir (ör. Güney Kore’de menşe beyanı, AB sanayi ürününde A.TR); rejim belli değilse belge adı yazılmaz.
+- İndirimi olmayan menşede, eşyanın AB’den A.TR ile gelmesi halinde GV ve İGV’nin farklı sonuç vereceği açıklanır.
 
 ## 28.12.2026: Akaryakıt, taşıt ve cep telefonunda ÖTV hesabı
 
