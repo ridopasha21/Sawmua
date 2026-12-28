@@ -294,7 +294,7 @@ test('KEMT hesap özeti: ÖTV yoksa tire, tutar varsa TL, bilinmiyorsa boş', as
   await page.goto('/kemt/');
   await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
   const d = page.locator('#row-dialog'), f = n => d.locator(`[name="${n}"]`);
-  const otv = d.locator('#calc-result-lines tr').filter({ has: d.getByRole('rowheader', { name: 'ÖTV', exact: true }) });
+  const otv = d.locator('#calc-result-lines tr').filter({ has: page.getByRole('rowheader', { name: 'ÖTV', exact: true }) });
   await f('description').fill('Örnek eşya');
   await f('quantity').fill('1');
   await f('unit').fill('adet');
