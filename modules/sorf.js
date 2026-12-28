@@ -67,13 +67,13 @@ function gozetimExcel(k, tarih) {
 const OLASI_BILGI = new Set(['damping', 'korunma', 'trt', 'denetim']);
 const VERI_ALANI = { damping: 'tpsa', korunma: 'tpsa', ihtisas: 'ihtisas', denetim: 'ugd', kota: 'kontenjan', kullanilmis: 'kullanilmis', izin: 'izin', btb: 'btb', askiya: 'kosullu', nihai: 'kosullu' };
 
-/** Bir vergi özetinin kısa yazımı: “%6,5”, “seçimli”, “III liste”, “özel”, “kayıt yok”. */
+/** Bir vergi özetinin kısa yazımı: “%6,5”, “seçimli”, “özel”, “kayıt yok”. */
 export function vergiKisa(o) {
   if (!o) return { metin: 'kayıt yok', durum: 'yok' };
   if (o.durum === 'oran') return { metin: '%' + String(o.oran).replace('.', ','), durum: 'oran' };
   if (o.durum === 'uygulanmaz') return { metin: '–', durum: 'uygulanmaz' };
   if (o.durum === 'secim') return { metin: 'seçimli', durum: 'secim' };
-  if (o.durum === 'ozel') return { metin: o.metin.startsWith('III') ? 'III liste' : 'özel', durum: 'ozel' };
+  if (o.durum === 'ozel') return { metin: 'özel', durum: 'ozel', ...(o.neden ? { neden: o.neden } : {}), ...(o.iii ? { detay: o.metin, ozelSatirlar: o.ozelSatirlar } : {}) };
   return { metin: 'kayıt yok', durum: 'yok' };
 }
 
@@ -206,7 +206,7 @@ export function tablo(satirlar) {
     ...VERGILER, ...EXCEL_ONLEMLERI.map(o => o.ad)];
   return [bas, ...satirlar.map(r => [
     noktali(r.gtip), r.yol.join(' › '), r.tanim, ...EXCEL_ILK_ONLEMLER.map(o => excelOnlem(o, r.ozet.onlem[o.id])),
-    ...VERGILER.map(t => r.ozet.vergi[t].durum === 'uygulanmaz' ? 'uygulanmaz' : r.ozet.vergi[t].metin),
+    ...VERGILER.map(t => r.ozet.vergi[t].durum === 'uygulanmaz' ? 'uygulanmaz' : (r.ozet.vergi[t].detay ?? r.ozet.vergi[t].metin)),
     ...EXCEL_ONLEMLERI.map(o => excelOnlem(o, r.ozet.onlem[o.id])),
   ])];
 }

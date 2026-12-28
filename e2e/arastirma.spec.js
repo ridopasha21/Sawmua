@@ -15,9 +15,9 @@ test('Araştırma: tek kutuda GTİP ve mevzuat sonuçları ayrı başlıklarla',
   await expect(ol.locator('.oneri-grup')).toHaveCount(0);
 });
 
-test('Araştırma: rehber sonucu sayfadaki rehberi açar; KEMT bağlantısı ve kopyalama düğmesi', async ({ page }) => {
+test('Araştırma: rehber sonucu sayfadaki rehberi açar; kartta KEMT yönlendirmesi yok, kopyalama düğmesi', async ({ page }) => {
   await page.goto('/kart/?gtip=851632000011');
-  await expect(page.getByRole('link', { name: 'KEMT varakasına geç' })).toHaveAttribute('href', '../kemt/');
+  await expect(page.locator('.kart-eylem')).not.toContainText('KEMT');
   await expect(page.getByRole('button', { name: 'GTİP’i kopyala' })).toBeVisible();
   await page.fill('#q', 'KEMT');
   const rehber = page.locator('#oneriler .oneri-mevzuat button').first();

@@ -87,7 +87,7 @@ export function exciseGuidance(code, date) {
   const ilk = KAYNAKLAR[o.liste] ?? KAYNAKLAR.otv4, kaynak = listeKaynagi(ilk, date);
   if (!ici(date, ilk.baslangic, L)) return null;
   const base = { source: kaynak.url, authority: 'GİB · ÖTV ' + o.dayanak };
-  if (o.durum === 'ozel') return { ...base, message: o.not };
+  if (o.durum === 'ozel') return { ...base, message: o.not, liste: o.liste };
   return { ...base, message: o.not + ' GTİP tek başına yeterli değil; eşyanın niteliğine göre seç.',
     choices: o.secenekler.map(s => ({ percent: s.oran === 'yok' ? '0' : s.oran, label: s.etiket + (s.oran === 'yok' ? ' · ÖTV uygulanmaz' : '') })) };
 }

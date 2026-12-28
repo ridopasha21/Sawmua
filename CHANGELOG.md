@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: ÖTV özel ve hızlı ÖTV hesabı
+
+- GTİP sörfünde alkol, tütün, akaryakıt, taşıt ve cep telefonu gibi tek oranla hesaplanmayan kodlarda etiket “ÖTV özel” yazıyor; altında nedeni ve varsa tutarları açıklanıyor. Bira ve sigara önceden yalnız nispi oranla (%63, %42) görünüyordu.
+- Araştırma'nın ÖTV bölümünde ve sörf ayrıntısında, tutarı sitede olan alkol ve tütün kodları için “Hızlı ÖTV hesapla” açıldı. Akaryakıt, taşıt ve cep telefonunda hesap yapılmıyor, sebebi yazıyor; tutar tahmin edilmiyor.
+- Akaryakıt, taşıt ve telefonda yanlışlıkla görünen “III sayılı listede satır yok” notu kalktı. Araştırma kartındaki KEMT bağlantısı kaldırıldı.
+- 2207.20'deki tağyir edilmiş etil alkol kodlarında (5 kod) liste bu eşyayı hariç tuttuğu için Araştırma ve sörfte alkollü içki tutarı gösterilmiyor, “Doğrulanmadı” yazıyor.
+- Takip listesinde yeni yazılış değişiklik haberi üretmez. Oran ve tutar verisi değişmedi.
+
 ## 28.12.2026: Drive yedeği yeniden çalışıyor
 
 - Site büyüyünce tek zip, Drive bağlantısının yükleme sınırını aşıyor ve yedek alınamıyordu. `scripts/yedek.py` artık site dosyalarını da en çok 6 MB'lık parçalara bölüyor, parçaları geri okuyup depoyla karşılaştırıyor.
