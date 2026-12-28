@@ -22,11 +22,11 @@ export const ucuncuListedeMi = gtip => {
   return !UCUNCU_LISTE_HARIC.some(h => d.startsWith(h)) && UCUNCU_LISTE.some(r => d.startsWith(rakam(r.gtip)));
 };
 
-const sayi = v => Number(v).toLocaleString('tr-TR', { maximumFractionDigits: 4 });
+const sayi = v => Number(v).toLocaleString('tr-TR', { minimumFractionDigits: String(v).split('.')[1]?.length ?? 0, maximumFractionDigits: 4 });
 /** Makaron 50 adet; sigara 20 adet; diğer tütün 50 gram. */
 export const maktuTabani = r => r.gtip.startsWith('4813') ? 50 : MAKTU_TABAN[r.maktuBirim] ?? null;
 
 export function ucuncuListeMetni(r) {
-  return '%' + sayi(r.oran) + ' · asgari ' + sayi(r.asgari) + ' TL/' + BIRIM_ADI[r.birim] +
+  return '%' + sayi(r.oran) + ' · asgari maktu ' + sayi(r.asgari) + ' TL/' + BIRIM_ADI[r.birim] +
     (r.maktu ? ' · maktu ' + sayi(r.maktu) + ' TL/' + maktuTabani(r) + ' ' + r.maktuBirim : '');
 }
