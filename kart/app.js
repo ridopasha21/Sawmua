@@ -125,6 +125,11 @@ function vergiSatiri(tur, v) {
   const deger = v.durum === 'oran' || v.ozgul ? v.metin : v.durum === 'uygulanmaz' ? 'Uygulanmaz' : v.durum === 'secim' ? 'Seçim gerekir' : v.durum === 'ozel' ? 'Özel hesap' : 'Kayıt yok';
   dd.append(el('span', deger, 'vergi-deger num'));
   const ac = el('div', '', 'vergi-aciklama');
+  if (v.tutunOtv) {
+    const ul = el('ul', '', 'secenekler');
+    for (const satir of v.metinler) ul.append(el('li', satir));
+    ac.append(ul);
+  }
   if (v.durum === 'secim') {
     const ul = el('ul', '', 'secenekler');
     for (const s of v.secenekler) ul.append(el('li', s.label + ' · %' + s.percent.replace('.', ',')));
