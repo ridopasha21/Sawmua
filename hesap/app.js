@@ -1,5 +1,5 @@
 // Vergi Masası: tek ekranda girdi, canlı vergi dökümü ve kalem listesi. Hesap kuralları modules/hesap-motoru.js ve kemt/calculate.js içindedir.
-import { ANA_VERGILER, AVRO_ON_HESAP, VERGI_ADI, avroKurMetni, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, menseKurali, ozelDurum, rejimUygula } from '../modules/hesap-motoru.js';
+import { ANA_VERGILER, AVRO_ON_HESAP, VERGI_ADI, atrDisMenseKurali, avroKurMetni, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, menseKurali, ozelDurum, rejimUygula } from '../modules/hesap-motoru.js';
 import { asTl, cents, LIMIT } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { AYAR_MILYEM } from '../kemt/birim.js';
 import { readDraft, saveDraft } from '../kemt/draft.js';
@@ -60,6 +60,20 @@ function onlemCiz(o) {
   }), el('p', 'Uygulanıyorsa tutar KDV matrahına da girer. Ayrıca hesaplayıp “KKDF ve diğer yükümlülük” alanına yaz.'));
 }
 
+const BELGE_ADI = {
+  eur1: 'EUR.1', eurmed: 'EUR-MED', beyan: 'Fatura / menşe beyanı',
+  'form-a': 'Form A', diger: 'Anlaşmaya özgü menşe ispatı', sahadet: 'Menşe şahadetnamesi (tercihsiz)', yok: 'Menşe ispatı yok',
+};
+const belgeSecili = g => g.atrVar === true || (Object.hasOwn(BELGE_ADI, g.belgeTuru) && !['yok', 'sahadet'].includes(g.belgeTuru));
+const tercihYok = g => !g.atrVar && ['yok', 'sahadet'].includes(g.belgeTuru);
+const atrDisMense = g => Boolean(g.atrVar && g.mense && !ulkeBul(g.mense)?.gruplar.includes('AB'));
+const belgeTeyitli = g => belgeSecili(g) && g.belgeUygun === true;
+const belgeyiSifirla = (g, turuDa = false) => {
+  g.belgeUygun = false;
+  if (turuDa) { g.belgeTuru = ''; g.atrVar = false; }
+  delete g.secim.gv; delete g.secim.rejim; delete g.secim.igv;
+};
+
 function hesapla(g) {
   const mense = g.mense ? menseVeri.get(g.tarih) : null;
   if (g.mense && !mense) {
@@ -69,16 +83,45 @@ function hesapla(g) {
     return { ...s, tamam: false, deger: null, toplam: null, ikiKat: null, eksik: [{ key: 'mense', ad: 'Menşe', neden: g.mense + ' oranları yükleniyor.' }, ...s.eksik] };
   }
   // Kullanıcı düğmeye bastıysa geçen yılın oranları, elle yazılmamış vergilere girer. Yeni yılın oranları gelince bu yol kendiliğinden kapanır.
-  const gecen = gecenYil(g, mense);
-  if (!gecen || !g.gecenYil) return { ...kalemHesapla(g, { mense }), gecen };
-  const alanlar = Object.fromEntries(Object.entries(gecen.alanlar).filter(([k]) => !g.elle[k] && !g.secim[k]));
-  const s = kalemHesapla({ ...g, elle: { ...g.elle, ...alanlar }, secim: g.secim }, { mense, tarimPayiElle: gecen.eksik.includes(TARIM_EKSIK) });
+  const mk = g.mense && mense ? menseKurali(mense, g.gtip, g.tarih, g.mense) : null;
+  const disAtr = atrDisMense(g);
+  const atrKural = disAtr && belgeTeyitli(g) && atrDisMenseKurali(mense, g.gtip, g.tarih, g.mense, mk) || null;
+  const abAtrDestekli = mk?.liste === 'II sayılı Liste' && mk?.gv?.percent === '0' && !mk.rejimler?.length && !mk.ozgul;
+  const atrDogrulanmadi = g.atrVar && g.mense && (disAtr ? !atrKural : (!belgeTeyitli(g) || !abAtrDestekli));
+  // Menşe bilgisi önlem kontrolü ve kalem kaydı için kalır; sadece bu hesapta tercih sütununu kullanma.
+  const tercihsiz = g.mense && ((mk?.belgeGerekli && !belgeTeyitli(g)) || atrDogrulanmadi);
+  const hesapGirdi = tercihsiz ? { ...g, mense: '', secim: { ...g.secim, gv: '', igv: '', rejim: '' } } : g;
+  const bekle = Boolean(tercihsiz && !tercihYok(g));
+  const belgeNotu = atrKural
+    ? 'A.TR kapsamında GV, AB sütunuyla hesaplandı. Menşe ' + g.mense + ' olarak kaldı; İGV varsa 3351 sayılı Karar m.2/2 uyarınca Diğer Ülkeler sütunu kullanıldı.'
+    : atrDogrulanmadi
+    ? (!belgeTeyitli(g)
+      ? 'A.TR menşe ispatı değildir. ' + (disAtr
+        ? 'Bu eşyanın Gümrük Birliği kapsamında olduğunu ve 3351 sayılı Karar m.2/2 dışında bir İGV istisnası bulunmadığını kontrol et.'
+        : 'Bu eşyanın Gümrük Birliği kapsamında olduğunu ve A.TR’nin işleme uygunluğunu kontrol et.')
+      : 'A.TR menşe ispatı değildir. Bu işlemde otomatik A.TR hesabı doğrulanmadı; GV ve İGV’yi elle doğrula. 3351 sayılı Karar m.2/2 ile ilgili istisnaları kontrol et.')
+    : bekle
+      ? 'Menşe seçimi tek başına indirim sağlamaz. Belge türünü seçip bu işleme uygunluğunu teyit et veya tercih belgesi olmadığını belirt.'
+      : tercihsiz
+        ? 'Tercih uygulanmadı; Diğer Ülkeler sütunu kullanıldı. Menşeye özgü önlem ve dipnotları ayrıca kontrol et.'
+        : '';
+  const belgeDurumu = s => {
+    if (belgeNotu) s.notlar.push(belgeNotu);
+    if (!bekle) return s;
+    if (atrDogrulanmadi && [g.elle?.gv, g.elle?.igv].every(v => v && String(v.oran || v.tutar || '').trim())) return s;
+    return { ...s, tamam: false, deger: null, toplam: null, ikiKat: null,
+      eksik: [{ key: 'belge', ad: 'Tercih belgesi', neden: belgeNotu }, ...s.eksik] };
+  };
+  const gecen = gecenYil(hesapGirdi, mense);
+  if (!gecen || !g.gecenYil) return { ...belgeDurumu(kalemHesapla(hesapGirdi, { mense, menseKural: atrKural })), gecen };
+  const alanlar = Object.fromEntries(Object.entries(gecen.alanlar).filter(([k]) => !hesapGirdi.elle[k] && !hesapGirdi.secim[k]));
+  const s = kalemHesapla({ ...hesapGirdi, elle: { ...hesapGirdi.elle, ...alanlar } }, { mense, menseKural: atrKural, tarimPayiElle: gecen.eksik.includes(TARIM_EKSIK) });
   for (const x of s.satirlar) if (alanlar[x.key] && x.kaynak === 'elle') Object.assign(x, { kaynak: 'gecen', dayanak: gecen.tarih.split('-').reverse().join('.') + ' tarihli oran; ' + g.tarih.slice(0, 4) + ' için doğrulanmadı' });
   s.notlar = s.notlar.filter(n => n !== kapsamUyarisi(g.tarih));
-  return { ...s, gecen, gecenAlanlar: alanlar };
+  return { ...belgeDurumu(s), gecen, gecenAlanlar: alanlar };
 }
 function gecenYil(g, mense) {
-  const ulke = g.mense && mense ? rejimUygula(menseKurali(mense, g.gtip, gecenYilOranlari(g.gtip, g.tarih)?.tarih ?? g.tarih, g.mense), g) : null;
+  const ulke = g.mense && mense && belgeTeyitli(g) ? rejimUygula(menseKurali(mense, g.gtip, gecenYilOranlari(g.gtip, g.tarih)?.tarih ?? g.tarih, g.mense), g) : null;
   return gecenYilOranlari(g.gtip, g.tarih, { mense: ulke });
 }
 
@@ -95,6 +138,7 @@ function modSec(yeni, { odak = false } = {}) {
   const h = HIZLI[mod], kap = $('hizli');
   kap.hidden = !h;
   kap.replaceChildren(...(h?.liste ?? []).map(([ad, kod, birim]) => dugme(ad, '', () => {
+    if (rakam(girdi.gtip) !== rakam(kod)) belgeyiSifirla(girdi, true);
     Object.assign(girdi, { ad: girdi.ad || ad, gecenYil: false, gtip: kod, birim: birim ?? h.birim, giris: h.giris ?? 'toplam', elle: {}, secim: {}, ozelSecim: '' });
     formaYaz(); ciz(); altKodlar(kod, true);
   })));
@@ -134,7 +178,7 @@ async function altKodlar(ham, zorla = false) {
   if (!zorla || !bulunan.length) { kap.hidden = true; return; }
   kap.hidden = false;
   kap.replaceChildren(el('p', 'Eşyaya uyan alt kodu seç (' + bulunan.length + '):'), ...bulunan.slice(0, 40).map(([kod, ad, , ust]) => {
-    const b = dugme('', '', () => { girdi.gtip = gtipDisplay(kod); kap.hidden = true; formaYaz(); ciz(); altKodlar(girdi.gtip); f.kiymet.focus(); });
+    const b = dugme('', '', () => { if (rakam(girdi.gtip) !== kod) belgeyiSifirla(girdi, true); girdi.gtip = gtipDisplay(kod); kap.hidden = true; formaYaz(); ciz(); altKodlar(girdi.gtip); f.kiymet.focus(); });
     b.append(el('b', gtipDisplay(kod)), el('span', [...ust.slice(1).map(p => p.description), ad].slice(-3).join(' › '))); return b;
   }));
 }
@@ -155,10 +199,12 @@ function avroKuru(ad, acik) {
   x.gun = gun; x.alan.guncelle();
 }
 const TARIM_BILESIM = ['tpSart', 'tpYag', 'tpProtein', 'tpNisasta', 'tpSeker', 'tpKod'], TARIM_ALANLARI = ['tpKg', 'tpKur', ...TARIM_BILESIM];
-const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger', 'gvOlcu', 'gvDerece', 'gvKur', ...TARIM_ALANLARI.filter(x => x !== 'tpSart')];
+const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'belgeTuru', 'tarih', 'ek', 'diger', 'gvOlcu', 'gvDerece', 'gvKur', ...TARIM_ALANLARI.filter(x => x !== 'tpSart')];
 function formaYaz() {
   for (const n of METIN) if (f[n].value !== girdi[n]) f[n].value = girdi[n];
   for (const n of ['esas', 'giris']) f[n].value = girdi[n];
+  f.atrVar.value = girdi.atrVar ? 'var' : '';
+  f.belgeUygun.checked = girdi.belgeUygun;
   f.masrafYok.checked = girdi.masrafYok;
   f.kulceMilyem.value = girdi.kulce.milyem; f.kulceFiyat.value = girdi.kulce.fiyat; f.kulceGram.value = girdi.kulce.gram;
   f.ayar.value = Object.entries(AYAR_MILYEM).find(([, m]) => m === girdi.kulce.milyem)?.[0] ?? '';
@@ -170,10 +216,17 @@ form.addEventListener('input', e => {
   const n = e.target.name;
   if (n === 'gtip' && rakam(e.target.value) !== rakam(girdi.gtip)) Object.assign(girdi, { elle: {}, secim: {}, ozelSecim: '', kdvDusumsuz: false, gecenYil: false, tpKg: '', gvOlcu: '', gvDerece: '', ...Object.fromEntries(TARIM_BILESIM.map(k => [k, ''])) }); // Başka kodun oranı yeni koda taşınmaz.
   if (n === 'tarih' && e.target.value !== girdi.tarih) { girdi.secim = {}; girdi.gecenYil = false; girdi.tarihElle = Boolean(e.target.value); }
-  if (n === 'mense' && e.target.value !== girdi.mense) delete girdi.secim.gv; // Rejim seçimi ülkeye bağlıdır.
+  if (['mense', 'tarih', 'gtip', 'atrVar', 'belgeTuru'].includes(n) && (n === 'gtip' ? rakam(e.target.value) !== rakam(girdi.gtip) : n === 'atrVar' ? (e.target.value === 'var') !== girdi.atrVar : e.target.value !== girdi[n])) {
+    belgeyiSifirla(girdi, n === 'mense' || n === 'gtip');
+    if (n !== 'atrVar') f.atrVar.value = girdi.atrVar ? 'var' : '';
+    if (n !== 'belgeTuru') f.belgeTuru.value = girdi.belgeTuru;
+    f.belgeUygun.checked = false;
+  }
   if (n === 'gvKur' || n === 'tpKur') girdi[n + 'Oneri'] = false;
   if (METIN.includes(n) || n === 'tpSart') girdi[n] = e.target.value;
   else if (n === 'esas' || n === 'giris') girdi[n] = f[n].value;
+  else if (n === 'atrVar') girdi.atrVar = e.target.value === 'var';
+  else if (n === 'belgeUygun') girdi.belgeUygun = e.target.checked;
   else if (n === 'masrafYok') girdi.masrafYok = e.target.checked;
   else if (n === 'ayar') { girdi.kulce.milyem = AYAR_MILYEM[e.target.value] ?? girdi.kulce.milyem; f.kulceMilyem.value = girdi.kulce.milyem; }
   else if (n === 'kulceMilyem' || n === 'kulceFiyat' || n === 'kulceGram') girdi.kulce[{ kulceMilyem: 'milyem', kulceFiyat: 'fiyat', kulceGram: 'gram' }[n]] = e.target.value;
@@ -330,7 +383,15 @@ function ciz() {
   $('altin-alan').hidden = oz.tur !== 'altin';
   $('kulce-alan').hidden = girdi.kdvDusumsuz;
   for (const x of document.querySelectorAll('[data-kulce]')) x.setAttribute('aria-pressed', String((x.dataset.kulce === 'dusumsuz') === girdi.kdvDusumsuz));
-  $('ek-ozet').textContent = [girdi.mense || 'Diğer Ülkeler', girdi.tarih ? girdi.tarih.split('-').reverse().join('.') : 'tarih yok'].join(' · ');
+  const teyitGoster = Boolean(girdi.mense && belgeSecili(girdi) );
+  $('belge-teyit-metni').textContent = atrDisMense(girdi)
+    ? 'Geçerli A.TR ve Gümrük Birliği kapsamını kontrol ettim. İGV için 3351 m.2/2 dışında bir istisna yok.'
+    : girdi.atrVar
+      ? 'Geçerli A.TR’yi ve eşyanın bu tarihte Gümrük Birliği kapsamında olduğunu kontrol ettim.'
+      : 'Belgenin bu eşya, tarih ve tercihli rejim için geçerli olduğunu kontrol ettim.';
+  $('belge-teyit').hidden = f.belgeUygun.disabled = !teyitGoster;
+  f.atrVar.disabled = f.belgeTuru.disabled = !girdi.mense;
+  $('ek-ozet').textContent = [girdi.mense || 'Diğer Ülkeler', girdi.atrVar && 'A.TR', Object.hasOwn(BELGE_ADI, girdi.belgeTuru) && BELGE_ADI[girdi.belgeTuru], girdi.tarih ? girdi.tarih.split('-').reverse().join('.') : 'tarih yok'].filter(Boolean).join(' · ');
 
   gecenCiz();
   vergiCiz();
@@ -390,6 +451,7 @@ $('sifirla').addEventListener('click', () => { yeniGirdi(); f.ad.focus(); });
 $('vazgec').addEventListener('click', () => { yeniGirdi(); kalemCiz(); });
 function duzenle(i) {
   duzenlenen = i; girdi = structuredClone(kalemler[i]);
+  if (girdi.mense || girdi.atrVar || girdi.belgeTuru) $('ek-alan').open = true;
   formaYaz(); ciz(); kalemCiz(); altKodlar(girdi.gtip); form.scrollIntoView({ block: 'start' }); f.kiymet.focus({ preventScroll: true });
 }
 function sil(i) {
@@ -407,7 +469,7 @@ function kalemCiz(yeni = -1) {
   govde.replaceChildren(...sonuclar.map((s, i) => {
     const g = kalemler[i], tr = el('tr'), n = key => { const x = s.satirlar.find(y => y.key === key); return !x || x.tutar === null ? (ANA_VERGILER.includes(key) ? '?' : '') : x.tutar === 0n ? '-' : asTl(x.tutar); };
     tr.className = [s.tamam ? '' : 'eksik', i === yeni ? 'yeni' : '', i === duzenlenen ? 'duzenleniyor' : ''].filter(Boolean).join(' ');
-    const esya = el('td', '', 'esya'); esya.append(el('strong', g.ad || 'Adsız eşya'), el('small', [g.gtip || 'GTİP yok', g.miktar + ' ' + g.birim, g.mense].filter(Boolean).join(' · ')));
+    const esya = el('td', '', 'esya'); esya.append(el('strong', g.ad || 'Adsız eşya'), el('small', [g.gtip || 'GTİP yok', g.miktar + ' ' + g.birim, g.mense, g.atrVar && 'A.TR', Object.hasOwn(BELGE_ADI, g.belgeTuru) && BELGE_ADI[g.belgeTuru]].filter(Boolean).join(' · ')));
     if (!s.tamam) esya.append(el('small', 'Eksik: ' + s.eksik.map(x => x.ad).join(', '), 'eksik-not'));
     if (s.gecenAlanlar) esya.append(el('small', gecenYilUyarisi(g.tarih), 'eksik-not'));
     if (s.kurOnHesap) esya.append(el('small', AVRO_ON_HESAP, 'eksik-not'));
@@ -451,7 +513,7 @@ $('kemt-aktar').addEventListener('click', () => {
 });
 const satirAnahtari = r => JSON.stringify([r.description, rakam(r.gtip), r.quantity, r.unit, r.cif, r.tax]);
 function kemteAktar(tekrarOnayli = false) {
-  const sonuclar = kalemler.map(g => hesapla({ ...g, mense: '' })), i = sonuclar.findIndex((s, n) => !s.tamam || !kalemler[n].ad.trim());
+  const sonuclar = kalemler.map(g => hesapla({ ...g, mense: '', atrVar: false, belgeTuru: '', belgeUygun: false })), i = sonuclar.findIndex((s, n) => !s.tamam || !kalemler[n].ad.trim());
   if (i >= 0) { bildir((i + 1) + '. kalem aktarılamaz: ' + (sonuclar[i].tamam ? 'eşya adı eksik.' : 'eksik ' + sonuclar[i].eksik.map(x => x.ad).join(', ') + '.'), 'Kalemi aç', () => duzenle(i)); return; }
   try {
     const t = readDraft() ?? { rows: [], direction: 'İthalat', bankOpen: false, noteOpen: false, fields: {}, dialog: null, cart: null };
@@ -489,7 +551,7 @@ try {
 // Elle yazılmamış tarih eski günde kalmaz: sayfa açılınca ve sekmeye dönülünce bugüne gelir. Listedeki kalemlerin tarihi değişmez.
 function tarihTazele() {
   if (girdi.tarihElle || duzenlenen >= 0 || girdi.tarih === bugun()) return false;
-  girdi.tarih = bugun(); girdi.secim = {}; return true;
+  girdi.tarih = bugun(); girdi.secim = {}; belgeyiSifirla(girdi); return true;
 }
 tarihTazele();
 const q = new URLSearchParams(location.search);
