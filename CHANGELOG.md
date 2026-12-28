@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 28.12.2026: Drive yedeği yeniden çalışıyor
+
+- Site büyüyünce tek zip, Drive bağlantısının yükleme sınırını aşıyor ve yedek alınamıyordu. `scripts/yedek.py` artık site dosyalarını da en çok 6 MB'lık parçalara bölüyor, parçaları geri okuyup depoyla karşılaştırıyor.
+- Yedek ayda bire indi (her ayın 1'i). Site dosyaları değişmedi.
+
 ## 27.12.2026: Rehberlere “BTB başvurusu”
 
 - Ürünün gümrük kodunu resmen sormanın yolu: hazırlık, yetkili altı bölge müdürlüğü, internetten ve kâğıt formla başvuru, 3 aylık sonuç süresi, itiraz, 6 yıllık geçerlilik. Site aramasından “btb başvurusu” ile açılır.

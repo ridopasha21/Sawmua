@@ -96,7 +96,7 @@ Taranmış veya metin katmanı bozuk belgede otomatik okumaya güvenme; satırla
 
 ## 8. Yedek ve geri yükleme
 
-`python3 scripts/yedek.py <klasör>` son çekilen `origin/main`'i zip parçalarına böler (önce `git fetch origin main`). Geri yüklemek için bütün parçaları aynı klasöre aç; içindeki `YEDEK-BENI-OKU.txt` siteyi nasıl açacağını yazar. 22.12.2026'da bu yolla açılan yedekte depodaki bütün dosyalar vardı.
+`python3 scripts/yedek.py <klasör>` son çekilen `origin/main`'i, site dosyaları dahil, en çok 6 MB'lık zip parçalarına böler ve parçaları depoyla karşılaştırır (önce `git fetch origin main`). Geri yüklemek için bütün parçaları aynı klasöre aç; ilk site parçasındaki `YEDEK-BENI-OKU.txt` parçaların listesini ve siteyi nasıl açacağını yazar. 28.12.2026'da bu yolla açılan yedekte depodaki bütün dosyalar vardı.
 
 Yedekte git geçmişi, kayıtlar ve PR'lar **yoktur.** Geçmişi de saklamak için ara sıra `git clone --mirror https://github.com/ridopasha21/Sawmua.git` ile tam kopya al.
 
