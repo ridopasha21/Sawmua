@@ -141,3 +141,5 @@ Aynı gün netleşen kapsam: Otomatik kesinti matrahı ve zincir yalnız normal 
 
 - Proje sahibi, gümrüklenmiş değeri ayrı bir bölüm açmadan girmek ve hesaplanan CIF ile vergileri ana ekranda otomatik görmek istiyor.
 - Uygulama: Ön hesap sonucu mevcut beyan kıymetini değiştirmez. Toplam alanı temizlenince normal hesaba dönülür.
+
+**Ana sayfa (30.12.2026):** Dayanışma fotoğrafı ve hikâyesi ana sayfadan çıkarılıp bölüm bağlantılarının altındaki Hakkında sayfasına taşınır. Hakkında, gümrükle işi olan herkese hitap eder.
