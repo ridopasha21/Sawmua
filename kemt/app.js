@@ -5,8 +5,8 @@ import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { TARIM_EKSIK, GECEN_YIL, gecenYilKaydi, gecenYilOku, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
-import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=kemt-havuz';
-import { mountCart } from './cart.js?v=kemt-kayit-secimi';
+import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=kemt-ozel-kdv-havuzu';
+import { mountCart } from './cart.js?v=kemt-ozel-kdv-havuzu';
 import { tuhafliklar, tuhaflikImzasi } from '../modules/ikinci-goz.js';
 import { kararlar } from '../modules/kararlar.js';
 import { hazirListe } from '../modules/hazir-esya.js';
@@ -459,7 +459,8 @@ function saveButtons(enabled,taslak=false,kdvSecimi=false){
   save.textContent=kdvSecimi?'Külçe düşümsüz KDV ile kaydet':taslak?'Taslak kaydet ve kapat':'Kaydet';
   next.textContent=kdvSecimi?'Külçe düşümsüz KDV ile kaydet ve sonraki kaleme geç':taslak?'Taslak kaydet ve sonraki kaleme geç':'Kaydet ve sonraki kaleme geç';
   save.disabled=next.disabled=!enabled;
-  pool.disabled=!enabled||taslak||kdvSecimi;
+  pool.textContent=kdvSecimi?'Külçe düşümsüz KDV ile kaydet ve havuza ekle':'Kaydet ve havuza ekle';
+  pool.disabled=!enabled||taslak;
 }
 function resetCalculation(message='Vergi tutarlarını görmek için Hesapla’ya bas.'){
   checkedCalculation=null;
@@ -1292,7 +1293,7 @@ $('row-calc').addEventListener('submit',event=>{
     let pool;
     if(event.submitter?.id==='save-pool-item'){
       const poolName=$('pool-name').value.trim()||[draft.description,draft.model].filter(Boolean).join(' · ').slice(0,120);
-      pool=activeRow._bankReview?{message:'Arşiv kaleminin kıymet ve vergi kontrolü tamamlanmadığı için havuza eklenmedi.'}:result.kdvMatrahOnayli?{message:'Kaleme özel KDV seçimi ürün havuzuna aktarılmadı.'}:request.gecenYil?{message:GECEN_YIL+' oranıyla hesaplanan kalem ürün havuzuna eklenmedi.'}:request.avroKuru?{message:'Doğrulanmamış avro kuruyla hesaplanan kalem ürün havuzuna eklenmedi.'}:autoPool(poolName,draft,request,result);
+      pool=activeRow._bankReview?{message:'Arşiv kaleminin kıymet ve vergi kontrolü tamamlanmadığı için havuza eklenmedi.'}:request.gecenYil?{message:GECEN_YIL+' oranıyla hesaplanan kalem ürün havuzuna eklenmedi.'}:request.avroKuru?{message:'Doğrulanmamış avro kuruyla hesaplanan kalem ürün havuzuna eklenmedi.'}:autoPool(poolName,draft,request,result);
       if(pool.saved)cartDraft.refresh();
     }
     const at=rows.indexOf(activeRow),next=at+1;

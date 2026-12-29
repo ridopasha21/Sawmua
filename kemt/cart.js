@@ -1,5 +1,5 @@
 import { validDate } from '../hesaplama.js';
-import { arsivKulceEksik, BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows, importBackup, makeCartItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js?v=denetim-261223';
+import { arsivKulceEksik, BACKUP_MAX_BYTES, birimliMi, exportBackup, exportRows, importBackup, makeCartItem, readBank, removeRecipe, rowsToBackup, todayTR } from '../modules/tax-bank.js?v=kemt-ozel-kdv-havuzu';
 import { xlsxOku, xlsxYaz } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, kemtTaxColumns, reportTotals, taxColumns, validate } from './model.js';
 
@@ -138,6 +138,7 @@ export function mountCart(transfer) {
       remove.setAttribute('aria-label',item.name+' kaydını sil');
       card.append(node('h4',item.name),node('p','GTİP '+item.gtip+' · '+item.date),node('strong',item.unitValue+' TL / '+(item.unit||'adet')+(item.valueBasis==='CIF'||birimli?' · CIF':'')));
       if(!sameDate)card.append(node('small','Farklı tarih · Eski vergiler aktarılmaz.'));
+      else if(item.valueOnly)card.append(node('small','Yalnız kıymet kaydı · KDV ve külçe düşümü yeniden kontrol edilir.'));
       else if(arsivKulceEksik(item,date.value))card.append(node('small','Külçe bilgisi yok · Belgeye kontrol bekleyen kalem olarak aktarılır.'));
       const actions=node('div');actions.className='catalog-actions';actions.append(controls.wrap,add,remove);card.append(actions);host.append(card);
     }

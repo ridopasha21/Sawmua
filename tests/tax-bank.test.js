@@ -82,3 +82,30 @@ test('KEMT havuzu: yalnız açıkça girilen sıfır ÖTV miktarla güvenle yeni
     assert.throws(()=>fromKemt(row.description,row,variant,calc(variant)),/ÖTV: Havuz için oranla/);
   }
 });
+
+test('Kaleme özel KDV onaylı altın yalnız kıymet olarak saklanır; JSON ve Excel’de vergi taşımaz',async()=>{
+ const {autoPool,exportBackup,importBackup,exportRows,rowsToBackup,makeCartItem,recipeFill}=await import('../modules/tax-bank.js');
+ const make=()=>{const m=new Map();return {getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};};
+ const a=make(), date='2026-12-29', row={gtip:'7113.19.00.00.11',quantity:'13.7',unit:'gram'};
+ const result={kdvMatrahOnayli:true,direction:'İthalat',fields:{cif:'68.500,00',kdv:'123.456,78'}};
+ const saved=autoPool('Altın bileklik',row,{taxDate:date},result,a);
+ assert.equal(saved.saved,true,saved.message);
+ assert.equal(saved.recipe.unitValue,'5.000,00');
+ assert.equal(saved.recipe.valueOnly,true);
+ assert.deepEqual(saved.recipe.rates,{});
+ assert.equal(autoPool('Altın bileklik',row,{taxDate:date},result,a).saved,false);
+ assert.equal(recipeFill(saved.recipe,{taxDate:date}).rates,null);
+ assert.throws(()=>makeItem(saved.recipe,'2.5',date),/yeniden hesaplayın/);
+ for(const body of [exportBackup(a),rowsToBackup(exportRows(a))]){
+   assert.ok(!body.includes('123.456,78'));
+   const b=make();
+   assert.equal(importBackup(body,b).added,1);
+   const item=readBank(b)[0];
+   for(const when of [date,'2026-12-30']){
+     const draft=makeCartItem(item,'2.5',when);
+     assert.equal(draft.directValue,'12500.00');
+     assert.equal(draft.kdv,undefined);
+     assert.equal(draft._bankReview.kulceBekliyor,true);
+   }
+ }
+});
