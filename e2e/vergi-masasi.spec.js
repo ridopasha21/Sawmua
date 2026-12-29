@@ -17,6 +17,22 @@ test('Ana sayfadan tek hareketle hesap: GTİP ve kıymet masada hazır gelir', a
   await expect(page).toHaveURL(/\/hesap\/$/);
 });
 
+test('Vergiler toplamı 235/3 seçeneğinin hemen üstünde; normal ve iki kat tutar ayrıdır', async ({page}) => {
+  await page.goto('/hesap/');
+  const toplam = page.locator('#vergi-toplam');
+  await expect(toplam).toHaveText('Vergi toplamı: —');
+  await airwrap(page);
+  await expect(toplam).toHaveText('Vergi toplamı: 7.690,00 TL');
+  await expect(page.locator('#vergi-toplam + .iki-kat-sec #iki-kat')).toBeVisible();
+  await page.locator('#iki-kat').check();
+  await expect(toplam).toHaveText('Vergi toplamı: 7.690,00 TL');
+  await expect(page.locator('#iki-kat-sonuc')).toContainText('235/3 toplamı');
+  await page.locator('#ek-alan > summary').press('Enter');
+  await alan(page,'diger').fill('100');
+  await expect(toplam).toHaveText('Vergi toplamı: 7.718,04 TL');
+  await expect(page.locator('#iki-kat-sonuc')).toContainText('15.436,08 TL');
+});
+
 test('Canlı hesap, elle KDV, kalem ekleme, yenileme, silme ve geri alma', async ({ page }) => {
   await page.goto('/hesap/');
   await airwrap(page);
