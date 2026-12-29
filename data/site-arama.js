@@ -5,6 +5,7 @@
 // Aynı iş için iki yer varsa hesap yapan satır önce yazılır: puan eşitse sıradaki ilk satır üstte çıkar.
 // “ad”, gidilen yerin gerçekte ne yaptığını söyler; sitede hesabı olmayan iş hesaplanıyormuş gibi yazılmaz.
 export const HEDEFLER = Object.freeze([
+  ['hakkinda/', 'SAWMUA hakkında', 'Hakkında', 'hakkında, sawmua hakkında, dayanışma hikâyesi'],
   // Vergi Masası ve hesaplar
   ['hesap/', 'Vergi hesapla: GV, İGV, ÖTV, KDV', 'Vergi Masası', 'vergi, vergi hesaplama, vergi masası, gümrük vergisi hesapla, ne kadar vergi, ithalat vergisi, gümrüklenmiş değer, kdv, ötv, igv, gv, ilave gümrük vergisi, vergi oranı, hesap'],
   ['hesap/#kkdf', 'KKDF’yi hesaba ekle (tutar elle yazılır)', 'Vergi Masası › Ek giderler', 'kkdf, kaynak kullanımını destekleme fonu, kkdf ekle, vadeli ithalat'],
