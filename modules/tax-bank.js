@@ -136,7 +136,7 @@ export function fromKemt(name, row, request, result) {
   if(differs.length)throw new Error('Havuzdan yeniden hesap aynı tutarı vermiyor ('+differs.map(([k])=>k).join(', ')+'). Kayıt yapılmadı.');
   return recipe;
 }
-// KEMT'te Kaydet'e basıldığında çağrılır. Kalemin belgeye kaydını hiçbir durumda engellemez:
+// KEMT’te Kaydet ve havuza ekle seçildiğinde çağrılır. Kalemin belgeye kaydını hiçbir durumda engellemez:
 // uygun değilse veya depolama okunamıyorsa yalnız nedenini döndürür.
 const sameRates=(a,b)=>applicable.every(([,key])=>a.rates[key]?.rate===b.rates?.[key]?.rate);
 export function autoPool(name, row, request, result, storage=localStorage) {

@@ -6,7 +6,7 @@ import { TARIM_EKSIK, GECEN_YIL, gecenYilKaydi, gecenYilOku, gecenYilOranlari, g
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js?v=kemt-havuz';
-import { mountCart } from './cart.js?v=kemt-havuz';
+import { mountCart } from './cart.js?v=kemt-kayit-secimi';
 import { tuhafliklar, tuhaflikImzasi } from '../modules/ikinci-goz.js';
 import { kararlar } from '../modules/kararlar.js';
 import { hazirListe } from '../modules/hazir-esya.js';
@@ -199,7 +199,7 @@ function arsivKontrolNotu(row){
     if(eksik.length)steps.push('Eksik vergi: '+eksik.join(', ')+'.');
   }
   if(!row._savedCalc?.complete||!onceHesaplandi)steps.push('Vergileri kontrol et, “Vergilerin tamamını girdim” kutusunu işaretle.');
-  steps.push('Hesapla → Kaydet ve kapat.');
+  steps.push('Hesapla → Kaydet.');
   return steps.join(' ');
 }
 let sonKalemler=[], onaylananTuhaflik='';
@@ -421,7 +421,7 @@ function printBlocked(){
   if(row?._bankReview){
     next=arsivKontrolNotu(row);
   }else if(row){
-    next='Hesabı aç, belirtilen bilgiyi düzelt, ardından Hesapla → Kaydet ve kapat. Yazdır’a tekrar bas.';
+    next='Hesabı aç, belirtilen bilgiyi düzelt, ardından Hesapla → Kaydet. Yazdır’a tekrar bas.';
   }
   const diğer=rows.map((item,i)=>({item,i})).filter(({item,i})=>item._bankReview&&i!==rowIndex);
   const header=diğer.length?('PDF yazdırılmadı. '+(diğer.length+(row?._bankReview?1:0))+' arşiv kalemi kontrol bekliyor. '):'PDF yazdırılmadı. ';
@@ -455,10 +455,11 @@ const kdvKaydinaUygun=(result,pending)=>Boolean(result?.kulceKdvOnHesap&&result.
   !pending.length&&!result.missingTariff.length&&!$('kulce-uygula').checked&&$('all-taxes').checked);
 const kaydedilebilir=(result,pending)=>!pending.length&&(!result.kulceKdvOnHesap||arsivKdvTaslagi(result)||kdvKaydinaUygun(result,pending));
 function saveButtons(enabled,taslak=false,kdvSecimi=false){
-  const save=$('save-item'), next=$('save-next-item');
-  save.textContent=kdvSecimi?'Külçe düşümsüz KDV ile kaydet':taslak?'Taslak kaydet ve kapat':'Kaydet ve kapat';
+  const save=$('save-item'), next=$('save-next-item'), pool=$('save-pool-item');
+  save.textContent=kdvSecimi?'Külçe düşümsüz KDV ile kaydet':taslak?'Taslak kaydet ve kapat':'Kaydet';
   next.textContent=kdvSecimi?'Külçe düşümsüz KDV ile kaydet ve sonraki kaleme geç':taslak?'Taslak kaydet ve sonraki kaleme geç':'Kaydet ve sonraki kaleme geç';
   save.disabled=next.disabled=!enabled;
+  pool.disabled=!enabled||taslak||kdvSecimi;
 }
 function resetCalculation(message='Vergi tutarlarını görmek için Hesapla’ya bas.'){
   checkedCalculation=null;
@@ -1288,15 +1289,18 @@ $('row-calc').addEventListener('submit',event=>{
       if(taslak&&validDate(request.taxDate))activeRow._bankReview.date=request.taxDate;
     }
     if(result.complete&&kemtTaxColumns.every(([key])=>result.fields[key]))delete activeRow._bankReview;
-    const poolName=$('pool-name').value.trim()||[draft.description,draft.model].filter(Boolean).join(' · ').slice(0,120);
-    const pool=activeRow._bankReview?{message:'Arşiv kaleminin kıymet ve vergi kontrolü tamamlanmadı.'}:result.kdvMatrahOnayli?{message:'Kaleme özel KDV seçimi ürün havuzuna aktarılmadı.'}:request.gecenYil?{message:GECEN_YIL+' oranıyla hesaplanan kalem ürün havuzuna eklenmedi.'}:request.avroKuru?{message:'Doğrulanmamış avro kuruyla hesaplanan kalem ürün havuzuna eklenmedi.'}:autoPool(poolName,draft,request,result);
-    if(pool.saved)cartDraft.refresh();
+    let pool;
+    if(event.submitter?.id==='save-pool-item'){
+      const poolName=$('pool-name').value.trim()||[draft.description,draft.model].filter(Boolean).join(' · ').slice(0,120);
+      pool=activeRow._bankReview?{message:'Arşiv kaleminin kıymet ve vergi kontrolü tamamlanmadığı için havuza eklenmedi.'}:result.kdvMatrahOnayli?{message:'Kaleme özel KDV seçimi ürün havuzuna aktarılmadı.'}:request.gecenYil?{message:GECEN_YIL+' oranıyla hesaplanan kalem ürün havuzuna eklenmedi.'}:request.avroKuru?{message:'Doğrulanmamış avro kuruyla hesaplanan kalem ürün havuzuna eklenmedi.'}:autoPool(poolName,draft,request,result);
+      if(pool.saved)cartDraft.refresh();
+    }
     const at=rows.indexOf(activeRow),next=at+1;
     editor();
     if(show() && !result.complete) status(taslak?'Arşiv taslağı kaydedildi. '+arsivKontrolNotu(activeRow):result.provisionalBasis
       ? result.provisionalBasis==='Kıymet'?'Kıymet üzerinden vergi ön hesabı kaydedildi. Resmî gümrüklenmiş değer hesaplanmadı.':result.provisionalBasis+' üzerinden ön hesap satıra aktarıldı. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik; gümrüklenmiş değer hesaplanmadı.'
       : 'Kalem hesaplandı. Vergiler eksiksiz onaylanmadığı için gümrüklenmiş değer boş bırakıldı.');
-    status([$('status').textContent,pool.message].filter(Boolean).join(' '));
+    if(pool?.message)status([$('status').textContent,pool.message].filter(Boolean).join(' '));
     if(event.submitter?.id==='save-next-item'&&next<LIMIT)openCalculator(rows[next]??{},next+1);
     else $('row-dialog').close();
   } catch(err) {

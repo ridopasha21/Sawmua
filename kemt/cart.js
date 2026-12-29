@@ -107,7 +107,7 @@ export function mountCart(transfer) {
     $('bank-count').textContent=q?list.length+' / '+entries.length+' kayıt':entries.length+' kayıt';
     if(!entries.length){
       const link=node('a','Genel Vergi’den');link.href='../vergi/';
-      const p=node('p','Henüz kayıtlı ürün yok. KEMT’te Hesapla’dan sonra Kaydet’e basınca uygun kalem havuza eklenir. Ayrıca ');
+      const p=node('p','Henüz kayıtlı ürün yok. KEMT’te Hesapla’dan sonra “Kaydet ve havuza ekle” ile uygun kalem havuza eklenir. Ayrıca ');
       p.append(link,' kaydedebilirsin.');host.append(p);return;
     }
     if(!list.length){host.append(node('p','Bu aramayla eşleşen kayıt yok.'));return;}

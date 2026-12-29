@@ -64,7 +64,7 @@ test('KEMT: CIF ile hesapla ve kaydet, havuzdan miktarı değiştirip doğrudan 
   await dialog.locator('#standard-import').check();
   await dialog.locator('#all-taxes').check();
   await dialog.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await dialog.getByRole('button',{name:'Kaydet ve havuza ekle',exact:true}).click();
   await page.locator('#tax-bank > summary').click();
   await page.locator('#bank-date').fill(date);
   const catalog=page.locator('#bank-products');

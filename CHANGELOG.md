@@ -2,6 +2,7 @@
 
 ## 29.12.2026: KEMT’e dönüş ve ürün havuzu
 
+- KEMT’te Kaydet ve Kaydet ve sonraki kaleme geç yalnız varakaya yazar. Havuz için Kaydet ve havuza ekle seçilir.
 - Vergi Masası’na doğrudan KEMT dönüşü eklendi. Uygulanmayan ÖTV için açıkça girilen 0 TL, yeniden hesaplanabilir kalemin havuza kaydını engellemez.
 
 ## 28.12.2026: Akademi'de içerik düzeltmeleri

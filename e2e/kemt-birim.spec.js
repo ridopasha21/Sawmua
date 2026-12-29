@@ -17,7 +17,7 @@ test('KEMT: birim kıymet × miktar kıymeti verir; hazır ibare nota eklenir ve
   for(const key of ['gv','igv','otvTotal','kdv','trt','culture']) await field(key+'-amount').fill(key==='gv'?'100':'0');
   await dialog.locator('#all-taxes').check();
   await dialog.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await dialog.getByRole('button',{name:'Kaydet',exact:true}).click();
   await page.locator('.sheet-notes summary').click();
   await page.locator('#ibare-ekle').click();
   await expect(page.locator('#notes')).toHaveValue(/^21\.12\.2026 tarih ve …… sayılı tutanağa istinaden; eşyanın ayarı bilinmediğinden .*24 ayar altının 1 gram fiyatı 6\.150,0000 TL/);
@@ -44,7 +44,7 @@ test('KEMT: gram birimli altın CIF olarak hesaplanır, gümrüklenmiş değer �
   if(await d.locator('#calc-optional-resolve').isVisible())await d.locator('#calc-optional-resolve').click();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
   await expect(d.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 1.626.727,15 TL');
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet ve havuza ekle',exact:true}).click();
   await expect(page.locator('#status')).toContainText('havuza eklendi');
   await page.locator('#tax-bank > summary').click();
   await page.locator('#bank-date').fill('2026-12-21'); await page.locator('#bank-date').dispatchEvent('change');
@@ -101,7 +101,7 @@ test('KEMT: 13 × 3.500 TL hesabı CIF yanında görünür ve doğrulanınca bel
   await expect(d.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: —');
   await d.locator('#all-taxes').check();
   await expect(d.locator('#unit-value-result')).toHaveText('Gümrüklenmiş değer: 75.575,50 TL');
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   await page.locator('#preview').click();
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('75.575,50');
   await expect(page.locator('#summary')).toContainText('75.575,50 TL');
@@ -173,7 +173,7 @@ test('KEMT: doğrulanmış KDV kısayolu külçe ayrıntısı istemeden kesin ka
   await expect(d.locator('#calc-result-lines')).toContainText('2237,40 TL');
   await d.locator('#all-taxes').check();
   await expect(d.locator('#calc-preview')).toContainText('29.912,40 TL');
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   await expect(page.locator('#lines tbody td[data-column=kdv]')).toHaveText('2.237,40');
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('29.912,40');
 });
@@ -210,7 +210,7 @@ test('KEMT: %20 kapalı modda, külçe düşümlü KDV açık modda anında gör
   await d.locator('#all-taxes').check();
   await expect(d.locator('#calc-preview')).toContainText('29.912,40 TL');
   await expect(f('kdv-amount')).toHaveValue('');
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('29.912,40');
 });
 
@@ -232,7 +232,7 @@ test('KEMT: toplam kıymet/miktar birim kıymeti gösterir; belgeye yuvarlanmı�
   await expect(f('cif')).toHaveValue('100');
   for(const key of ['gv','igv','otvTotal','kdv','trt','culture'])await f(key+'-amount').fill('0');
   await d.locator('#all-taxes').check();
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   const row=page.locator('#lines tbody tr');
   await expect(row.locator('[data-column=unitValue]')).toHaveText('33,3333');
   await expect(row.locator('[data-column=cif]')).toHaveText('100,00');
@@ -253,11 +253,12 @@ test('KEMT: düşümsüz KDV doğrudan kaydetme düğmesiyle seçilir; ikinci ti
   await d.locator('#all-taxes').check();
   await expect(f('kdv-amount')).toHaveValue('');
   await expect(d.locator('#kulce-kdv-sonuc')).toContainText('ön hesap');
+  await expect(d.locator('#save-pool-item')).toBeDisabled();
   await d.getByRole('button',{name:'Külçe düşümsüz KDV ile kaydet',exact:true}).click();
   await expect(page.locator('#lines tbody [data-column=kdv]')).toHaveText('11.070,00');
   await expect(page.locator('#notes-text')).toHaveText('');
   await expect(page.locator('#doc-notes')).toBeHidden();
-  await expect(page.locator('#status')).toContainText('ürün havuzuna aktarılmadı');
+  await expect(page.locator('#bank-count')).toHaveText('0 kayıt');
   await page.reload();
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('66.420,00');
   await page.getByRole('button',{name:'1. kalemi hesapla',exact:true}).click();

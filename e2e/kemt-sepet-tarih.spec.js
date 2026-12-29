@@ -71,7 +71,7 @@ test('KEMT: farklı tarihli havuz kayıtları aynı sepete girer, eski oranlar a
   await f('directValue').fill('42000');
   await d.getByRole('button',{name:'Doğrulanmış CIF olarak kullan'}).click();
   await d.locator('#all-taxes').check();
-  await d.getByRole('button',{name:'Kaydet ve kapat'}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   await expect(page.getByRole('button',{name:'2. kalemi hesapla'})).toBeVisible();
   await expect(page.locator('#lines tbody td.customs-value').last()).toHaveText('69.762,00');
   await page.emulateMedia({media:'print'});
@@ -163,7 +163,7 @@ test('KEMT: başka tarihli altın takı doğrulanmış KDV yokken girdileri tasl
   await f('kulceFiyat').fill('6000');
   await d.locator('#all-taxes').check();
   await calc();
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   await expect(page.locator('#lines tbody [data-column=kdv]')).toHaveText('2.237,40');
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('29.912,40');
   await page.emulateMedia({media:'print'});

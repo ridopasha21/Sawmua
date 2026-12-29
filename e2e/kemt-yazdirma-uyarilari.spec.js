@@ -30,7 +30,7 @@ test('Yazdırma aktarılan arşiv kaleminde engeli ve hesap kısayolunu gösteri
   await d.getByRole('button',{name:'Doğrulanmış CIF olarak kullan'}).click();
   await d.locator('#all-taxes').check();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   await page.locator('#print').click();
   await expect(page.locator('#print-action')).toBeHidden();
   await expect(page.locator('#print-browser-help')).toBeVisible();
@@ -64,7 +64,7 @@ test('Yazdırma tüm bekleyen kalemleri gösterir ve CIF girilmiş kalemde yenid
   const d=page.locator('#row-dialog');
   await d.getByRole('button',{name:'Doğrulanmış CIF olarak kullan'}).click();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   await page.locator('#print').click();
   await expect(page.locator('#print-action-message')).toContainText('2 arşiv kalemi kontrol bekliyor');
   await expect(page.locator('#print-action-detail')).toContainText('Vergilerin tamamını girdim');
@@ -74,7 +74,7 @@ test('Yazdırma tüm bekleyen kalemleri gösterir ve CIF girilmiş kalemde yenid
   await page.getByRole('button',{name:'1. kalemin hesabını aç'}).click();
   await d.locator('#all-taxes').check();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   await page.locator('#print').click();
   await expect(page.locator('#print-action-message')).toContainText('2. kalem');
   await expect(page.locator('#print-action-rest li')).toHaveCount(0);

@@ -14,7 +14,7 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
   const dialog = page.locator('#row-dialog');
   const field = name => dialog.locator(`input[name="${name}"]`);
   const calculate = dialog.getByRole('button', { name: 'Hesapla', exact: true });
-  const save = dialog.getByRole('button', { name: 'Kaydet ve kapat', exact: true });
+  const save = dialog.getByRole('button', { name: 'Kaydet', exact: true });
   const docRows = page.locator('#lines tbody tr');
 
   async function expectRates() {
@@ -49,12 +49,12 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
     await expect(save).toBeEnabled();
   }
 
-  await test.step('Hesabı kaydet; ürünü havuza otomatik ekle', async () => {
+  await test.step('Hesabı kaydet; ürünü açıkça havuza ekle', async () => {
     await confirmOptionalTaxesAndExpectTotal('7690,00');
     for (const amount of ['297,00 TL', '3300,00 TL', '978,00 TL', '3115,00 TL']) {
       await expect(dialog.locator('#calc-result-lines').getByText(amount, { exact: true })).toBeVisible();
     }
-    await save.click();
+    await dialog.getByRole('button',{name:'Kaydet ve havuza ekle',exact:true}).click();
     await expect(dialog).not.toBeVisible();
     await expect(docRows).toHaveCount(1);
     await page.locator('#tax-bank > summary').click();
@@ -169,8 +169,8 @@ test('KEMT: açık sıfır ÖTV ile kaydet, havuzdan gör ve Vergi Masası’nda
   await expect(field('otvTotal-rate')).toHaveValue('0');
   await field('otvTotal-amount').fill('0');
   await dialog.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await expect(dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true})).toBeEnabled();
-  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await expect(dialog.getByRole('button',{name:'Kaydet',exact:true})).toBeEnabled();
+  await dialog.getByRole('button',{name:'Kaydet ve havuza ekle',exact:true}).click();
   await expect(page.locator('#status')).toContainText('havuza eklendi');
   await page.locator('#tax-bank > summary').click();
   const products=page.locator('#bank-products');
@@ -205,4 +205,37 @@ test('KEMT yedeği: eklenen ürünler eski aramayla gizlenmez, katalog toplamı 
   await page.locator('#bank-search').fill('kalem 12');
   await expect(page.locator('#bank-count')).toHaveText('1 / 12 kayıt');
   await expect(products.locator('article')).toHaveCount(1);
+});
+
+test('KEMT: Kaydet ve sonraki kaleme geç seçenekleri havuza kendiliğinden yazmaz',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const dialog=page.locator('#row-dialog'), field=name=>dialog.locator(`input[name="${name}"]`);
+  const hesapla=dialog.getByRole('button',{name:'Hesapla',exact:true});
+  const havuz=dialog.getByRole('button',{name:'Kaydet ve havuza ekle',exact:true});
+  const next=dialog.getByRole('button',{name:'Kaydet ve sonraki kaleme geç',exact:true});
+  async function doldur(ad) {
+    await field('description').fill(ad);
+    await field('taxDate').fill(taxDate);
+    await field('quantity').fill('1');
+    await field('unit').fill('adet');
+    await field('directValue').fill('1000');
+    await field('gtip').fill(code);
+    await dialog.getByRole('option',{name:/8516\.32\.00\.00\.19/}).click();
+    await expect(havuz).toBeDisabled();
+    await hesapla.click();
+    await expect(havuz).toBeEnabled();
+    expect(await dialog.evaluate(d=>d.scrollWidth-d.clientWidth)).toBeLessThanOrEqual(2);
+  }
+  await doldur('Yalnız varakaya ilk kayıt');
+  await next.click();
+  await expect(dialog).toBeVisible();
+  await expect(field('description')).toHaveValue('');
+  await doldur('Yalnız varakaya ikinci kayıt');
+  await dialog.getByRole('button',{name:'Kaydet',exact:true}).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(page.locator('#lines tbody tr')).toHaveCount(2);
+  await page.locator('#tax-bank > summary').click();
+  await expect(page.locator('#bank-count')).toHaveText('0 kayıt');
 });
