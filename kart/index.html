@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=kontrol-masasi"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><link rel="stylesheet" href="../modules/hizli-otv.css?v=2"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=kontrol-masasi"></script></head>
+<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=canli-kod-listesi"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><link rel="stylesheet" href="../modules/hizli-otv.css?v=2"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=canli-kod-listesi"></script></head>
 <body class="arastirma-page"><main id="workspace" class="workspace kart-sayfa">
 <header class="kart-ust no-print">
   <div class="kart-kimlik">
@@ -31,7 +31,7 @@
 </header>
 
 <form class="kart-arama" id="arama" role="search" autocomplete="off">
-  <label class="kart-arama-kutu">GTİP, eşya adı veya mevzuat<input id="q" type="search" placeholder="Örn. 8516.32, saç kurutma, muafiyet" inputmode="search" aria-controls="oneriler"></label>
+  <label class="kart-arama-kutu">GTİP, eşya adı veya mevzuat<input id="q" type="search" placeholder="Örn. 8, 851, 8516.32, saç kurutma" inputmode="search" aria-controls="oneriler"></label>
   <label class="kart-tarih">Vergiye esas tarih<input id="tarih" type="date"></label>
   <ol id="oneriler" class="kart-oneriler" hidden></ol>
 </form>
@@ -70,7 +70,7 @@
   <article class="kart" id="kart" aria-live="polite">
     <section class="kart-bos" id="bos">
       <h1>Araştırma</h1>
-      <p>Kod, eşya adı ya da mevzuat kelimesi yaz. GTİP ve mevzuat sonuçları ayrı ayrı gösterilir. Bir kod seçince o koda ait vergiler, önlemler, gözetim, okunuş ve notlar bu ekranda açılır.</p>
+      <p>GTİP’in ilk rakamını yazmaya başla (ör. 8, 851 veya 8516.32). Eşleşen bütün kodlar aramanın altında listelenir. Eşya adı ve mevzuat da arayabilirsin. Bir kod seçince o koda ait vergiler, önlemler, gözetim, okunuş ve notlar bu ekranda açılır.</p>
       <p id="bos-degisim" hidden></p>
       <p class="muted">Örnekler: <a href="?gtip=851632000011">8516.32.00.00.11</a> · <a href="?gtip=330300100000">3303.00.10.00.00</a> · <a href="?gtip=640399930000">6403.99.93.00.00</a></p>
     </section>

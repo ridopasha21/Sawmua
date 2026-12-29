@@ -65,3 +65,41 @@ test('Kontrol masası: kod seçilmeden bağımsız araçlar erişilir', async ({
   await expect(page.locator('#bos')).toBeVisible();
   await expect(page.locator('#takip-bolum')).toBeHidden();
 });
+
+test('Canlı kod listesi: 8, 851 ve 8516.32 eşleşmeleri tam sayılır; sayfa değişir ve satır kartı açar', async ({page})=>{
+  await page.goto('/kart/');
+  const q=page.locator('#q'), ol=page.locator('#oneriler');
+  const rows=(await (await page.request.get('/data/tgtc/8.json')).json());
+  const hits=p=>rows.filter(r=>r[0].length===12&&r[0].startsWith(p)).sort((a,b)=>a[0].localeCompare(b[0])).map(r=>r[0]);
+  const shown=()=>ol.locator('button[data-gtip]').evaluateAll(a=>a.map(b=>b.dataset.gtip));
+  await q.fill('8');await expect(ol.locator('.kod-liste-durum')).toHaveAttribute('data-toplam',String(hits('8').length),{timeout:15000});
+  expect(await shown()).toEqual(hits('8').slice(0,50));
+  await ol.getByRole('combobox',{name:'Sonuç sayfası'}).selectOption('1');
+  await expect(ol.locator('button[data-gtip]').first()).toHaveAttribute('data-gtip',hits('8')[50]);
+  expect(await shown()).toEqual(hits('8').slice(50,100));
+  await q.fill('851');await expect(ol.locator('.kod-liste-durum')).toHaveAttribute('data-toplam',String(hits('851').length));
+  expect(await shown()).toEqual(hits('851').slice(0,50));
+  await q.fill('8516.32');await expect(ol.locator('.kod-liste-durum')).toHaveAttribute('data-toplam',String(hits('851632').length));
+  expect(await shown()).toEqual(hits('851632'));
+  await expect(ol.locator('.kod-grup-poz')).toContainText('85.16');
+  await expect(ol.locator('.kod-grup-alt')).toContainText('8516.32');
+  await expect(ol.locator('button[data-gtip="851632000019"]')).toContainText('%2,7');
+  await ol.locator('button[data-gtip="851632000019"]').click();
+  await expect(page.locator('#tanim')).toHaveText('Diğerleri');
+  await expect(ol).toBeHidden();
+  await expect(page.locator('#ozet')).toBeVisible();
+});
+
+test('Canlı kod listesi: telefonda bir rakam, boş ve harf araması; eski oran uydurmaz', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});await page.goto('/kart/?gtip=851');
+  const q=page.locator('#q'),ol=page.locator('#oneriler');
+  await expect(ol.locator('button[data-gtip]').first()).toBeVisible();
+  await q.fill('851632');await expect(ol.locator('.kod-liste-durum')).toHaveAttribute('data-toplam','3');
+  await page.locator('#tarih').fill('2027-01-01');await page.locator('#tarih').dispatchEvent('change');
+  await expect(ol.locator('button[data-gtip="851632000019"] .kod-liste-vergi').first()).toContainText('Kayıt yok');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await q.fill('851698');await expect(ol.locator('.kod-liste-durum')).toHaveAttribute('data-toplam','0');
+  await q.fill('');await expect(ol).toBeHidden();
+  await q.fill('yolcu');await expect(ol.locator('.oneri-mevzuat').first()).toBeVisible();
+  await expect(ol).not.toHaveClass(/kod-listesi/);
+});
