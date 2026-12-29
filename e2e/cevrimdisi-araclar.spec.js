@@ -34,7 +34,7 @@ for (const ad of cevrimdisiAraclar) test('Çevrimdışı ekran: ' + (ad || 'ana 
     await expect(alan('kdv-rate')).toHaveValue('20');
     await dialog.getByRole('button', { name: 'Hesapla', exact: true }).click();
     await expect(dialog.locator('#calc-preview')).toContainText('7690,00 TL');
-    await dialog.getByRole('button', { name: 'Kaydet ve kapat', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Kaydet', exact: true }).click();
     await expect(page.locator('#lines tbody tr')).toHaveCount(1);
   }
   if (ad === 'mevzuat') {

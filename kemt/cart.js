@@ -104,9 +104,10 @@ export function mountCart(transfer) {
     const host=$('bank-products');host.replaceChildren();
     const q=fold(search.value.trim());
     const list=entries.filter(r=>!q||fold(r.name).includes(q)||r.gtip.replaceAll('.','').includes(q.replaceAll('.','')));
+    $('bank-count').textContent=q?list.length+' / '+entries.length+' kayıt':entries.length+' kayıt';
     if(!entries.length){
       const link=node('a','Genel Vergi’den');link.href='../vergi/';
-      const p=node('p','Henüz kayıtlı ürün yok. Bir kalemi hesapladıktan sonra “Ürün havuzuna kaydet” ile ya da ');
+      const p=node('p','Henüz kayıtlı ürün yok. KEMT’te Hesapla’dan sonra “Kaydet ve havuza ekle” ile uygun kalem havuza eklenir. Ayrıca ');
       p.append(link,' kaydedebilirsin.');host.append(p);return;
     }
     if(!list.length){host.append(node('p','Bu aramayla eşleşen kayıt yok.'));return;}
@@ -343,6 +344,7 @@ export function mountCart(transfer) {
       const tarihler=new Set(readBank().filter(r=>!onceki.has(r.id)).map(r=>r.date));
       const tekTarih=!cart.size&&dateSource==='default'&&!validDate(eventDate.value)&&tarihler.size===1?[...tarihler][0]:'';
       if(tekTarih){date.value=tekTarih;dateSource='archive';syncDate();}
+      if(added){search.value='';sayfa.urun=0;}
       refresh();
       backupStatus([tekTarih?'Eklenen kayıtların ortak hesap tarihi seçildi: '+tekTarih+'.':'',(files.length>1?files.length+' dosya okundu. ':'')+added+' yeni ürün eklendi. '+skipped+' mevcut veya tekrarlı kayıt atlandı. Mevcut kayıtlar değiştirilmedi.',
         conflicts.length?'Aynı ad ve tarihte farklı kıymet veya oranlı kayıt (mevcut olan korundu): '+conflicts.join(', ')+'.':'',

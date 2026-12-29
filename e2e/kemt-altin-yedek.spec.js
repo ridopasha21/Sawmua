@@ -48,7 +48,7 @@ test('KEMT: geri yüklenen eski JSON ziyneti aynı tarihte taslak kalır; doğru
   await f('kulceFiyat').fill('6000');
   await d.locator('#all-taxes').check();
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   await expect(page.locator('#lines tbody [data-column=kdv]')).toHaveText('2.237,40');
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('29.912,40');
 });
@@ -64,6 +64,6 @@ test('KEMT: geri yüklenen eksiksiz Excel altın yedeği doğru tarihi, külçe 
   await expect(d.locator('[name=kulceMilyem]')).toHaveValue('916');
   await expect(d.locator('[name=kulceFiyat]')).toHaveValue('6000');
   await d.getByRole('button',{name:'Hesapla',exact:true}).click();
-  await d.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await d.getByRole('button',{name:'Kaydet',exact:true}).click();
   await expect(page.locator('#lines tbody td.customs-value')).toHaveText('29.912,40');
 });

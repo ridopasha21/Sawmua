@@ -28,7 +28,7 @@ test('KEMT: 2027’de alanlar boş gelir, düğmeyle 2026 oranı dolar; kod değ
   await alan('gtip').fill(KOD); await alan('kdv-rate').fill('');
   await dugme.click();
   await expect(dialog.locator('#calc-preview')).toContainText('7690,00 TL');
-  await dialog.getByRole('button', { name: 'Kaydet ve kapat', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Kaydet', exact: true }).click();
   await expect(page.locator('#lines tbody tr')).toHaveCount(1);
   await page.locator('#print').click();
   await expect(page.locator('#ikinci-goz')).toContainText('2026 oranları kullanıldı');

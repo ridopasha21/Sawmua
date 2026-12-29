@@ -86,7 +86,7 @@ test('KEMT ikinci göz: tuhaflıkta ilk yazdırma durur, onaylayınca yazdırır
     for (const k of ['gv', 'igv', 'otvTotal', 'kdv', 'trt', 'culture']) await f(k + '-amount').fill('0');
     await d.locator('#all-taxes').check();
     await d.getByRole('button', { name: 'Hesapla', exact: true }).click();
-    await d.getByRole('button', { name: 'Kaydet ve kapat', exact: true }).click();
+    await d.getByRole('button', { name: 'Kaydet', exact: true }).click();
   }
   await page.locator('#print').click();
   await expect(page.locator('#ikinci-goz')).toContainText('iki farklı GTİP');

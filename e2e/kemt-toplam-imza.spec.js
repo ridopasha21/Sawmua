@@ -25,11 +25,11 @@ test('Hesapla, kaydetmeden kalemi ve belge toplamını gösterir',async({page})=
   await expect(dialog.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 1.100,00 TL');
   await expect(dialog.locator('#calc-preview')).toContainText('Belge toplam gümrüklenmiş değeri (önizleme): 1.100,00 TL');
   await expect(page.locator('#sheet-count')).toHaveText('0 kalem');
-  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await dialog.getByRole('button',{name:'Kaydet',exact:true}).click();
   dialog=await calculate(page,'İkinci test kalemi',true);
   await expect(dialog.locator('#calc-preview')).toContainText('Belge toplam gümrüklenmiş değeri (önizleme): 2.200,00 TL');
   await expect(page.locator('#sheet-count')).toHaveText('1 kalem');
-  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await dialog.getByRole('button',{name:'Kaydet',exact:true}).click();
   await page.locator('#preview').click();
   await expect(page.locator('#summary .customs-value').last()).toHaveText('2.200,00 TL');
   await expect(page.locator('#lines tbody tr td.customs-value')).toHaveText(['1.100,00','1.100,00']);
@@ -47,12 +47,12 @@ test('Doğrudan kıymette gümrüklenmiş değer boş kalır; uyarı yalnız ekr
   await page.addInitScript(()=>{window.__printCalls=0;window.print=()=>{window.__printCalls++;};});
   await page.goto('/kemt/');
   const valid=await calculate(page,'CIF üzerinden test',true);
-  await valid.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await valid.getByRole('button',{name:'Kaydet',exact:true}).click();
   const dialog=await calculate(page,'Kıymet üzerinden test',false);
   await expect(dialog.locator('#calc-preview')).toContainText('Belge toplam gümrüklenmiş değeri (önizleme): —');
   await expect(dialog.locator('#calc-preview')).toContainText('Kıymet + hesaplanan vergi (ön hesap): 1.100,00 TL');
   await expect(dialog.locator('#calc-bases')).toContainText('CIF gerekli');
-  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await dialog.getByRole('button',{name:'Kaydet',exact:true}).click();
   await expect(page.locator('#print-check')).toContainText('2. kalemi kontrol et');
   await expect(page.locator('#print-check')).toHaveClass(/no-print/);
   await expect(page.locator('#summary .customs-value').last()).toHaveText('-');
@@ -102,14 +102,14 @@ test('Doğrulanmış CIF seçilince aynı tutar gümrüklenmiş değere ve imzal
     await dialog.locator('input[name="'+key+'-amount"]').fill(String(amount));
   await dialog.getByRole('button',{name:'Hesapla',exact:true}).click();
   await expect(dialog.locator('#calc-preview')).toContainText('18.690,00 TL');
-  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await dialog.getByRole('button',{name:'Kaydet',exact:true}).click();
   await page.locator('#editor').getByRole('button',{name:'1. kalemi hesapla',exact:true}).click();
   await dialog.getByRole('button',{name:'Doğrulanmış CIF olarak kullan'}).click();
   await expect(dialog.locator('input[name=cif]')).toHaveValue('11000.00');
   await expect(dialog.locator('input[name=directValue]')).toHaveValue('');
   await dialog.getByRole('button',{name:'Hesapla',exact:true}).click();
   await expect(dialog.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 18.690,00 TL');
-  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await dialog.getByRole('button',{name:'Kaydet',exact:true}).click();
   await expect(page.locator('#print-check')).toHaveText('');
   await expect(page.locator('#summary dt').filter({hasText:'Toplam gümrüklenmiş değer'}).locator('+ dd')).toHaveText('18.690,00 TL');
 });
@@ -131,7 +131,7 @@ test('GTİP ve kıymet girilince vergiler kendiliğinden hesaplanır; TRT listed
   await expect(field('culture-amount')).toHaveValue('0');
   await expect(dialog.locator('#calc-results')).toBeVisible();
   await expect(dialog.locator('#calc-preview')).not.toContainText('Koşullu');
-  await expect(dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true})).toBeEnabled();
+  await expect(dialog.getByRole('button',{name:'Kaydet',exact:true})).toBeEnabled();
 });
 
 test('III sayılı listedeki GTİP’te özel ÖTV hesabı açılır',async({page})=>{
@@ -194,7 +194,7 @@ test('KEMT: dört imza aynı satırda, tahakkuk yalnız muayene memurunun altın
   const birim='Örnek Gümrük Müdürlüğü';
   await page.locator('#office').fill(birim);
   const dialog=await calculate(page,'İmza yerleşimi test kalemi',true);
-  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await dialog.getByRole('button',{name:'Kaydet',exact:true}).click();
   await page.locator('#preview').click();
 
   const imzalar=page.locator('#document-signatures'), unvanlar=imzalar.locator('div > span');
@@ -262,14 +262,14 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 390, height: 844 
     await expect(d.locator('#calc-ozel-sec')).toBeHidden();
     await expect(d.locator('#calc-otv-methods')).not.toHaveAttribute('open', '');
     await expect(field('otvTotal-amount')).toHaveValue('');
-    await expect(d.getByRole('button', { name: 'Kaydet ve kapat', exact: true })).toBeDisabled();
+    await expect(d.getByRole('button', { name: 'Kaydet', exact: true })).toBeDisabled();
     await d.getByRole('button', { name: 'ÖTV tutarına git', exact: true }).click();
     await expect(field('otvTotal-amount')).toBeFocused();
     // Temsili manuel girdi; bu ürünün gerçek ÖTV tutarı değildir.
     await field('otvTotal-amount').fill('80');
     await expect(d.locator('#calc-otv-status')).toHaveText('Elle girilen ÖTV tutarı kullanılacak.');
     await expect(d.locator('#calc-results')).toContainText('249,20');
-    await expect(d.getByRole('button', { name: 'Kaydet ve kapat', exact: true })).toBeEnabled();
+    await expect(d.getByRole('button', { name: 'Kaydet', exact: true })).toBeEnabled();
   });
 }
 

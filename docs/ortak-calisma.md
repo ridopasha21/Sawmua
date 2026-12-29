@@ -424,3 +424,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - **Doğrulanmadı:** Ek 1 1996 kodlarıyladır. Bugünkü kodun yalnız ilk altı hanesi Ek 1'deyse eşyanın AKÇT ürünü olduğu koddan anlaşılmaz; oran değişiyorsa GV/İGV elle girilir. A.TR ve menşe belgesi birlikte seçilirse AB menşeli eşyada oran gelir. İki sütunda aynı olan oran yazılır (ör. 7208.90.20.10.11'de GV her iki durumda %0; yalnız İGV elle).
 - Vergiye esas tarih değişince belge teyidi düşer.
 - `menseKurali`'nin belge verilmeden çağrılan hâli (Araştırma, ülke karşılaştırması) değişmedi. KEMT değişmedi.
+
+### 29.12.2026 · Maviş · KEMT’e dönüş ve havuz kaydı
+
+- Kaydet ve Kaydet ve sonraki kaleme geç yalnız varakaya yazar. Havuza yazmak ayrı, açık bir seçimdir.
+- Vergi Masası üstünde KEMT’e dönüş bağlantısı var. KEMT, aynı vergi sonucunu üretebilen kalemde kullanıcının açık 0 TL ÖTV girişini havuzda saklıyor. Vergi motoru, eksik vergi ve hazır eşya aktarım kuralları değişmedi.
+- Yedek geri yüklemede yeni kayıt eklendiğinde ürün filtresi temizleniyor ve toplam kayıt sayısı görünüyor. Sepet ve hazır eşya filtresi değişmiyor.

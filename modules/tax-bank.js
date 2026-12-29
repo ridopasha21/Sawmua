@@ -75,6 +75,16 @@ function ozelOtvIstegi(o,qty){
 }
 const OTHER_KEMT_TAXES=['tkf','emy','trt','kkdf','tutunFon','otherTax','culture'];
 const zeroOrBlank=v=>!text(v)||cents(v)===0n;
+// Uygulanmayan ÖTV için açıkça girilen 0 TL, miktar değişse de 0 kalır.
+// Boş alan veya pozitif doğrudan tutar oran değildir; ikisi de havuza taşınmaz.
+function kemtHavuzOrani(result, kind, key) {
+  const line=result.audit.find(a=>a.key===key), rate=text(line?.rate).replace(',','.');
+  if(key==='otvTotal'&&line?.manual&&line.amount==='0,00'&&!rate)
+    return {rate:'0',source:'Kullanıcı girişi',since:''};
+  if(!line||line.manual||!/^\d{1,8}(?:\.\d{1,8})?$/.test(rate))
+    throw new Error(kind+': Havuz için oranla hesaplanmış bir tutar gerekli (doğrudan tutar saklanmaz).');
+  return {rate,source:line.rule?.source||'Kullanıcı girişi',since:line.rule?.start||''};
+}
 export function fromKemt(name, row, request, result) {
   const label=text(name);
   if(!label||label.length>120)throw new Error('Havuz için en fazla 120 karakterlik bir ürün adı yazın.');
@@ -99,11 +109,7 @@ export function fromKemt(name, row, request, result) {
     const total=cents(result.fields.cif)??cents(result.fields.directValue);
     if(birim===null||birim<=0n||total===null||birimCarpimi(qty,(birim/100n)+'.'+String(birim%100n).padStart(2,'0'))!==(total/100n)+'.'+String(total%100n).padStart(2,'0'))
       throw new Error('Kıymet, miktar × birim kıymet ile tutmuyor; havuza kaydedilmedi.');
-    const rates=Object.fromEntries(applicable.map(([kind,key])=>{
-      const line=result.audit.find(a=>a.key===key), rate=text(line?.rate).replace(',','.');
-      if(!line||line.manual||!/^\d{1,8}(?:\.\d{1,8})?$/.test(rate))throw new Error(kind+': Havuz için oranla hesaplanmış bir tutar gerekli (doğrudan tutar saklanmaz).');
-      return [key,{rate,source:line.rule?.source||'Kullanıcı girişi',since:line.rule?.start||''}];
-    }));
+    const rates=Object.fromEntries(applicable.map(([kind,key])=>[key,kemtHavuzOrani(result,kind,key)]));
     const recipe={id:crypto.randomUUID(),name:label,gtip,date:request.taxDate,unit,unitValue:asTl(birim),rates};
     if([request.kulceMilyem,request.kulceFiyat].some(v=>text(v))){
       if(ondalikMiktar(request.kulceGram)!==qty)throw new Error('Külçe düşümünde has gram miktara eşit değil; havuza kaydedilmedi.');
@@ -120,13 +126,8 @@ export function fromKemt(name, row, request, result) {
   const total=cents(result.fields.directValue)??cents(result.fields.cif);
   if(total===null||total<=0n||total%qty!==0n)
     throw new Error('Kıymet adede tam kuruş olarak bölünmeli; havuzda birim kıymet saklanır.');
-  const rates=Object.fromEntries(applicable.filter(([,key])=>!(ozelYol&&key==='otvTotal')).map(([kind,key])=>{
-    const line=result.audit.find(a=>a.key===key);
-    const rate=text(line?.rate).replace(',','.');
-    if(!line||line.manual||!/^\d{1,8}(?:\.\d{1,8})?$/.test(rate))
-      throw new Error(kind+': Havuz için oranla hesaplanmış bir tutar gerekli (doğrudan tutar saklanmaz).');
-    return [key,{rate,source:line.rule?.source||'Kullanıcı girişi',since:line.rule?.start||''}];
-  }));
+  const rates=Object.fromEntries(applicable.filter(([,key])=>!(ozelYol&&key==='otvTotal'))
+    .map(([kind,key])=>[key,kemtHavuzOrani(result,kind,key)]));
   const recipe={id:crypto.randomUUID(),name:label,gtip,date:request.taxDate,unitValue:asTl(total/qty),rates};
   if(result.complete&&cents(result.fields.cif)!==null)recipe.valueBasis='CIF';
   if(ozelYol){recipe.unit=unit;recipe.otv=ozelOtvKaydi(ozelYol,request,otvLine,qty);}
@@ -135,7 +136,7 @@ export function fromKemt(name, row, request, result) {
   if(differs.length)throw new Error('Havuzdan yeniden hesap aynı tutarı vermiyor ('+differs.map(([k])=>k).join(', ')+'). Kayıt yapılmadı.');
   return recipe;
 }
-// KEMT'te Kaydet'e basıldığında çağrılır. Kalemin belgeye kaydını hiçbir durumda engellemez:
+// KEMT’te Kaydet ve havuza ekle seçildiğinde çağrılır. Kalemin belgeye kaydını hiçbir durumda engellemez:
 // uygun değilse veya depolama okunamıyorsa yalnız nedenini döndürür.
 const sameRates=(a,b)=>applicable.every(([,key])=>a.rates[key]?.rate===b.rates?.[key]?.rate);
 export function autoPool(name, row, request, result, storage=localStorage) {

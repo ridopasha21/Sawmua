@@ -78,3 +78,16 @@ test('Hazır eşya: kendi arama kutusu Türkçe harf ve sıra gözetmeden bulur'
   await ara.fill('zzz');
   await expect(page.locator('#hazir-esyalar')).toContainText('eşleşen hazır eşya yok');
 });
+
+test('Hazır altın takı: külçe bilgisi yoksa eksik hesap sepete değil Vergi Masası’na gider', async ({page})=>{
+  await ac(page);
+  await page.locator('#hazir-ara').fill('Altın takı');
+  const kart=page.locator('#hazir-esyalar article').filter({hasText:'Altın takı'});
+  await expect(kart).toContainText('Eksik: Külçe düşümü');
+  await kart.getByLabel(/birim kıymeti/).fill('6.035,00');
+  await expect(kart.getByRole('button',{name:/sepete ekle/})).toBeHidden();
+  await kart.getByRole('link',{name:/Hesapla’da tamamla/}).click();
+  await expect(page.locator('[name=gtip]')).toHaveValue('7113.19.00.00.11');
+  await page.getByRole('link',{name:'KEMT varakasına dön',exact:true}).click();
+  await expect(page.locator('#bank-badge')).toHaveText('Sepet: 0');
+});

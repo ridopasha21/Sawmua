@@ -119,3 +119,8 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 “Ceza değerlendirmesinde kanuni unsurları, delilleri, uygulanacak mevzuatın tarihini ve yargısal riskleri birlikte kontrol edebileyim. Doğrulanmış kararların gerekçesiyle hükmünü ayrı görebileyim. Kanuni dayanak veya delil yoksa sistem cezayı sürdürmeyi önermesin.”
 
 Uygulama: karar destek ekranı, resmî emsal arşivi, karşılaştırma ve anonim metinde yerel kontrol. Bu bir ceza hesaplayıcı veya yargı öngörüsü değildir. Belge ve kişi bilgileri sunucuya aktarılmaz. Proje sahibinin onayıyla 26.12.2026’da yayımlandı (`hukuki-guvence/`).
+
+## 29.12.2026 · KEMT’e dönüş ve havuz kaydı
+
+“Vergi Masası’ndan KEMT’e dönebileyim. Varakaya kaydetmek ile havuza da eklemek ayrı seçenekler olsun. Sonraki kaleme geçme seçeneği kalsın.”
+“Yedekten yüklediğim ürünlerin tamamını katalogda görebileyim.”
