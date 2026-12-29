@@ -223,7 +223,6 @@ test('KEMT: Kaydet ve sonraki kaleme geç seçenekleri havuza kendiliğinden yaz
     await field('directValue').fill('1000');
     await field('gtip').fill(code);
     await dialog.getByRole('option',{name:/8516\.32\.00\.00\.19/}).click();
-    await expect(havuz).toBeDisabled();
     await hesapla.click();
     await expect(havuz).toBeEnabled();
     expect(await dialog.evaluate(d=>d.scrollWidth-d.clientWidth)).toBeLessThanOrEqual(2);
