@@ -133,3 +133,5 @@ Aynı gün netleşen kapsam: Otomatik kesinti matrahı ve zincir yalnız normal 
 
 
 **Sigara ÖTV’si (29.12.2026):** Perakende satış fiyatının neden istendiği ve paket/toplam farkı, Vergi Masası ve KEMT’te giriş alanının yanında açıklansın. Hesap ve oran verisi değişmez.
+
+**Vergiler toplamı (29.12.2026):** Vergi Masası’nda vergi toplamı, GK 235/3 iki kat seçeneğinin hemen üstünde, iki kat tutardan ayrı gösterilsin. Eksik tutar kesin toplam diye yazılmasın.

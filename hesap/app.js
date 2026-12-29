@@ -355,7 +355,8 @@ function ciz() {
   vergiCiz();
   const ek2 = girdi.ikiKat;
   $('deger').textContent = s.tamam ? tl(s.deger) : '—';
-  $('vergi-toplam').textContent = s.bilinen !== null ? (s.tamam ? 'Vergiler: ' : 'Bulunan vergiler: ') + tl(s.bilinen) : '';
+  const vergiEtiketi = !s.tamam && s.bilinen !== null ? 'Bulunan vergiler (eksik)' : s.kurOnHesap || s.gecenAlanlar ? 'Vergiler (ön hesap)' : onlem.olasi ? 'Hesaba alınan vergiler' : 'Vergiler toplamı';
+  $('vergi-toplam').textContent = vergiEtiketi + ': ' + tl(s.tamam ? s.toplam : s.bilinen);
   const d = $('durum'), hata = s.hatalar.find(h => !['kiymet', 'kur'].includes(h.alan));
   d.className = 'durum ' + (s.tamam ? (onlem.var || s.gecenAlanlar || s.kurOnHesap ? 'd-eksik' : 'd-tamam') : s.kiymet.tl || hata ? 'd-eksik' : 'd-bekle');
   const durumMetni = hata ? hata.metin : s.tamam ? (onlem.var ? (s.kurOnHesap ? AVRO_ON_HESAP + '; ek önlem hesaba girmedi' : 'Vergiler belirli; ek önlem hesaba girmedi') : s.kurOnHesap ? AVRO_ON_HESAP + (s.gecenAlanlar ? '; ' + GECEN_YIL + ' oranları kullanıldı' : '') : s.gecenAlanlar ? GECEN_YIL + ' oranlarıyla hesaplandı' : 'Bütün vergiler belirli') : !s.kiymet.tl ? 'GTİP ve kıymet girince hesaplanır' : 'Eksik: ' + s.eksik.map(e => e.ad).join(', ');
