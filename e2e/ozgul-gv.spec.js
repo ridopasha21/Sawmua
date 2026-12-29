@@ -28,7 +28,7 @@ for (const [ad, viewport, colorScheme] of [['telefon', { width: 390, height: 844
 
   test('GTİP kartında maktu vergi yazar: ' + ad, async ({ page }) => {
     await page.setViewportSize(viewport); await page.emulateMedia({ colorScheme });
-    await page.goto('/kart/?gtip=910111000000');
+    await page.goto('/kart/?gtip=910111000000#tum-bilgiler');
     await expect(page.locator('#vergiler')).toContainText('%4,5 (en az 0,3 €/adet, en çok 0,8 €/adet)');
     if (!await page.locator('#mense-kap').evaluate(x => x.open)) await page.locator('#mense-kap summary').first().click();
     await expect(page.locator('#mense-tablo')).toContainText('%2,9 (en az 0,2 €/adet, en çok 0,5 €/adet)');

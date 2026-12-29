@@ -7,7 +7,7 @@ test('Araştırma: güncel cetvelde olmayan kod, tarihin döneminde varsa o yıl
     const r = await route.fetch(), satirlar = await r.json();
     await route.fulfill({ response: r, json: satirlar.filter(x => x[0] !== '851632000019') });
   });
-  await page.goto('/kart/?gtip=851632000019&tarih=2026-12-31');
+  await page.goto('/kart/?gtip=851632000019&tarih=2026-12-31#tum-bilgiler');
   await expect(page.locator('#icerik')).toBeVisible();
   await expect(page.locator('#eski-donem')).toContainText('8516.32.00.00.19 2026 cetvelinde yok');
   await expect(page.locator('#eski-donem')).toContainText('31.12.2026 tarihli işlem için 2026 cetvelindeki kaydıyla');
@@ -16,7 +16,7 @@ test('Araştırma: güncel cetvelde olmayan kod, tarihin döneminde varsa o yıl
   await expect(page.locator('#vergiler')).toContainText('%');
 
   // Cetvelde bulunan koda geçince not kalkar.
-  await page.goto('/kart/?gtip=851632000011&tarih=2026-12-31');
+  await page.goto('/kart/?gtip=851632000011&tarih=2026-12-31#tum-bilgiler');
   await expect(page.locator('#tanim')).toHaveText('Saç kıvırma cihazları');
   await expect(page.locator('#eski-donem')).toBeHidden();
 });

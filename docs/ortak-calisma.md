@@ -430,3 +430,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kaydet ve Kaydet ve sonraki kaleme geç yalnız varakaya yazar. Havuza yazmak ayrı, açık bir seçimdir.
 - Vergi Masası üstünde KEMT’e dönüş bağlantısı var. KEMT, aynı vergi sonucunu üretebilen kalemde kullanıcının açık 0 TL ÖTV girişini havuzda saklıyor. Vergi motoru, eksik vergi ve hazır eşya aktarım kuralları değişmedi.
 - Yedek geri yüklemede yeni kayıt eklendiğinde ürün filtresi temizleniyor ve toplam kayıt sayısı görünüyor. Sepet ve hazır eşya filtresi değişmiyor.
+
+### 30.12.2026 · Maviş · Araştırma kontrol masası
+
+- Araştırma sayfasında sade sawmua yazı logosu, petrol/kırık beyaz/mat altın yüzeyleri, geniş ekranda solda sabit konu menüsü, telefonda yatay kaydırılabilir menü. Seçili GTİP, tarih ve menşe menüde kalır.
+- Özet gerçek vergi satırlarının mevcut görünümünü kısaltır. Belge/önlem başlıkları mevcut resmî liste durumlarından gelir; yeni hukuki yorum veya oran hesabı yapılmaz. Vergiler, bütün menşeler, belgeler, önlemler, BTB, karşılaştırma, tarife notları ve bağımsız araçlar kendi görünümünde. Tüm bilgiler seçeneği eski açık çalışma akışını korur.
+- Eski bölüm kimlikleri ve bağlantılar korunur, örn. #btb-kap, #guncel-bolum/#ihracat-genel; aramadan açılan rehberler ve kullanılmış eşya soruları doğru bölüme geçer. Hesap motoru, mevzuat/vergi verileri ve diğer modüller değişmedi. #396 vergi haddi ayrı taslaktır.

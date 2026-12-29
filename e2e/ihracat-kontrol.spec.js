@@ -6,7 +6,7 @@ const sigar = page => page.evaluate(() => document.documentElement.scrollWidth <
 for (const [tema, en] of [['light', 390], ['dark', 390], ['light', 1280]]) test(`İhracat kontrolü: kapalı satır açılır, taşmaz (${tema}, ${en})`, async ({ page }, bilgi) => {
   const hatalar = []; page.on('pageerror', e => hatalar.push(e.message)); page.on('console', m => { if (m.type() === 'error') hatalar.push(m.text()); });
   await page.emulateMedia({ colorScheme: tema }); await page.setViewportSize({ width: en, height: 844 });
-  await page.goto('/kart/?gtip=440795990000');
+  await page.goto('/kart/?gtip=440795990000#tum-bilgiler');
   const p = page.locator('#belge-bolum .ihr-panel');
   await expect(p).toHaveCount(1); await expect(p).not.toHaveAttribute('open');
   await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse şartlı kayıt · yasak olabilir');
@@ -19,7 +19,7 @@ for (const [tema, en] of [['light', 390], ['dark', 390], ['light', 1280]]) test(
 });
 
 test('İhracat kontrolü: kod değişince yenilenir, ilgisiz kodda satır yok; kesin olmayan “olabilir” yazar', async ({ page }) => {
-  await page.goto('/kart/?gtip=121190860018');
+  await page.goto('/kart/?gtip=121190860018#tum-bilgiler');
   const p = page.locator('.ihr-panel');
   await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse kayıt olabilir');
   await page.fill('#q', '842410000011'); await page.press('#q', 'Enter');

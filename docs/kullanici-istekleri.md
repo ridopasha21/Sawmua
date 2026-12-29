@@ -141,3 +141,8 @@ Aynı gün netleşen kapsam: Otomatik kesinti matrahı ve zincir yalnız normal 
 
 - Proje sahibi, gümrüklenmiş değeri ayrı bir bölüm açmadan girmek ve hesaplanan CIF ile vergileri ana ekranda otomatik görmek istiyor.
 - Uygulama: Ön hesap sonucu mevcut beyan kıymetini değiştirmez. Toplam alanı temizlenince normal hesaba dönülür.
+
+### 30.12.2026 · Araştırma kontrol masası
+
+- Proje sahibi, sayfa boyunca kaydırarak bilgi aramak istemiyor. Önce görev özeti ve önemli oranlar, ardından konuya özel görünüm; seçili GTİP ve tarih/menşe bilgisi korunur.
+- Yeni marka yönü: küçük harflerle sawmua ve tek mat altın nokta; petrol tonu ve kırık beyaz. Üçüncü taraf logo, arayüz veya font dosyası kullanılmaz.

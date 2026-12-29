@@ -18,7 +18,7 @@ test('GTİP kartı: vergiler, komşu kod, takip listesi ve arama', async ({ page
 });
 
 test('Takip listem: önlem ve vergi değişikliği, cetvelden çıkan kod, “Gördüm”', async ({ page }) => {
-  await page.goto('/kart/?gtip=700529250000');
+  await page.goto('/kart/?gtip=700529250000#tum-bilgiler');
   await page.getByRole('button', { name: 'Takibe al' }).click();
   const liste = page.locator('#takip-liste');
   await expect(liste).toContainText('Önlemler: Gözetim, Damping');
@@ -30,7 +30,7 @@ test('Takip listem: önlem ve vergi değişikliği, cetvelden çıkan kod, “G�
     t['285000200000'] = { eklendi: '2026-01-05', son: {} };
     localStorage.setItem('sawmua-takip-v1', JSON.stringify(t));
   });
-  await page.goto('/kart/');
+  await page.goto('/kart/#takip-bolum');
   await expect(page.locator('#takip-sayi')).toHaveText('2');
   await expect(liste).toContainText('KDV: %18 → %20');
   await expect(liste).toContainText('Damping ve telafi edici vergi: eklendi: Cam- Renksiz Düzcam');
@@ -44,14 +44,14 @@ test('Takip listem: önlem ve vergi değişikliği, cetvelden çıkan kod, “G�
 });
 
 test('GTİP kartı: tarife izahnamesi kodla değişir, izahnamede olmayan fasılda bunu yazar', async ({ page }) => {
-  await page.goto('/kart/?gtip=640399930000');
+  await page.goto('/kart/?gtip=640399930000#kod-ayrinti');
   const izahname = page.locator('#izahname');
   await expect(izahname.locator('details[open] summary')).toHaveText('64.03 pozisyonunun açıklaması');
   await expect(izahname).toContainText('deriden yapılmış ve dış tabanı');
   await izahname.getByText('Fasıl 64 genel açıklamaları').click();
   await expect(izahname.getByText('Astar oluşturan maddelerin sınıflandırmada herhangi bir etkisi yoktur.')).toBeVisible();
   await expect(izahname.locator('summary')).toHaveText(['64.03 pozisyonunun açıklaması', 'Fasıl 64 genel açıklamaları', 'Genel Yorum Kuralları ve açıklamaları']);
-  await page.goto('/kart/?gtip=851632000011');
+  await page.goto('/kart/?gtip=851632000011#kod-ayrinti');
   await izahname.getByText('Bölüm XVI genel açıklamaları').click();
   await expect(izahname.getByText('(II) AKSAM VE PARÇALAR')).toBeVisible();
   await izahname.getByText('Genel Yorum Kuralları ve açıklamaları').click();

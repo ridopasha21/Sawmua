@@ -311,3 +311,117 @@
 .kart-oneriler .oneri-soru{position:sticky;bottom:-6px;z-index:1;background:var(--panel);border-top:1px solid var(--line)}
 #soru .buttons,#gerekce .buttons,.karar-uyari .buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .okunus td{overflow-wrap:anywhere}
+
+/* Kontrol masası: nötr yüzey, petrol ve mat altın. Yalnız Araştırma ekranı. */
+:root:not([data-theme=dark]) .arastirma-page{--bg:#f0eee8;--bg2:#f7f6f1;--panel:#fffefa;--sub:#f1efe9;--line:#d9d6cb;--fg:#203438;--muted:#596967;--link:#275a61}
+.arastirma-page .kart-sayfa{max-width:1440px;padding-inline:clamp(12px,2.5vw,28px);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size-adjust:none}
+.arastirma-page input,.arastirma-page select,.arastirma-page button{font:inherit}
+.arastirma-page .kart-ust{background:#243b40;color:#f9f8f4;border-color:#243b40;box-shadow:none;border-radius:10px;padding:12px 16px}
+.arastirma-page .kart-marka{position:relative;color:#fff;font-family:system-ui,-apple-system,sans-serif;font-size:1.62rem;letter-spacing:-.065em;font-weight:800;text-transform:none;line-height:1}
+.marka-nokta{width:.25em;height:.25em;display:inline-block;background:#d4b77e;margin-inline-start:.13em;border-radius:1px}
+.arastirma-page .kart-ust-baslik{font-size:.77rem;font-weight:500;letter-spacing:.025em;color:#d9e0df;margin-top:4px}
+.arastirma-page .kart-ust :is(.kart-moduller>a,.kart-muayene>summary,.kart-ust-eylemler button){background:#243b40;color:#f9f8f4;border-color:#456068;box-shadow:none}
+.arastirma-page .kart-ust :is(.kart-moduller>a,.kart-muayene>summary,.kart-ust-eylemler button):hover{background:#365257;color:#fff}
+.arastirma-page .kart-moduller{border-color:#456068}
+.arastirma-page .kart-arama{margin:0 0 18px;padding:12px 15px;background:var(--panel);border:1px solid var(--line);border-radius:10px;grid-template-columns:minmax(0,1fr) minmax(140px,188px);gap:10px}
+.arastirma-page .kart-arama input{font-weight:600;border-radius:7px}
+.arastirma-page .kart-yerlesim{gap:16px;align-items:start}
+.kart-yan{min-width:0;display:grid;gap:12px;align-content:start}
+.arastirma-page .kart-kisayol{border-radius:10px;box-shadow:none;margin:0;padding:11px}
+.arastirma-page .kisayol-baslik{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.kart-baglam{border-bottom:1px solid var(--line);padding:4px 0 10px;margin-bottom:9px;display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;color:var(--muted);font-size:.76rem}
+.kart-baglam strong{display:block;width:100%;font-size:.95rem;letter-spacing:.025em;color:var(--fg)}
+.kart-baglam button{font-size:.76rem;min-height:32px;padding:3px 9px;margin-inline-start:auto}
+.arastirma-page .kisayol-liste{display:flex;flex-direction:column;gap:3px}
+.arastirma-page .kisayol-liste a{display:flex;color:var(--fg);background:var(--panel);border:1px solid transparent;border-left:3px solid transparent;border-radius:5px;min-height:36px;font-size:.84rem;line-height:1.25;font-weight:560;padding:7px 8px;text-decoration:none}
+.arastirma-page .kisayol-liste a span{color:var(--muted);font-size:.72rem;min-width:1.2em}
+.arastirma-page .kisayol-liste a[aria-current="location"]{background:var(--sub);border-left-color:#b39055;border-top-color:var(--line);border-bottom-color:var(--line);font-weight:700}
+.arastirma-page .kisayol-liste a:hover{background:var(--sub)}
+.arastirma-page .kart{border-radius:10px;padding:clamp(13px,2vw,24px);box-shadow:none;min-width:0}
+.arastirma-page .kart-agac{position:static;max-height:36vh;border-radius:10px;overflow:auto}
+.arastirma-page .kart-panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.arastirma-page .bolum-karti:not(:target){border-inline-start:1px solid var(--line)}
+.arastirma-page .kart .bolum-karti :is(h2),.arastirma-page .kart .bolum-karti .panel-bas h2{color:var(--fg)}
+.arastirma-page .kart-paneller{margin-top:13px;gap:11px}
+.arastirma-page .kart-bas .kod-parca{min-width:0;flex:1 1 0;max-width:8rem;border-radius:6px;padding:6px 5px;background:var(--sub);border:1px solid var(--line)}
+.arastirma-page .kart-bas .kod-hane{font-size:clamp(1.1rem,2.4vw,1.6rem);letter-spacing:0.01em}
+.arastirma-page .kod-duzey{font-size:.68rem;white-space:normal;text-align:center}
+.arastirma-page .kart-bas h1{font-size:clamp(1.16rem,2vw,1.65rem);font-weight:700;margin:9px 0 3px;letter-spacing:-.022em}
+.arastirma-page .kart-bas>#ust{font-size:.84rem;margin-bottom:10px}
+.arastirma-page .kart-eylem button,.arastirma-page .kart-eylem .action{min-height:36px;font-size:.8rem;border-radius:6px;box-shadow:none}
+.arastirma-page .kart-inceleme{margin-top:9px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.arastirma-page .kart-inceleme a{min-height:40px;border-radius:6px;padding:7px 9px;font-size:.79rem}
+.arastirma-page .kart-inceleme a span{font-size:.73rem}
+.arastirma-page .kart-bas>.kart-mense{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:4px 10px;margin:12px 0 8px}
+.arastirma-page .kart-bas>.kart-mense label{font-size:.76rem;font-weight:600;color:var(--muted)}
+.arastirma-page .kart-bas>.kart-mense label[for="mense-ara"]{grid-column:1;grid-row:1}
+.arastirma-page .kart-bas>.kart-mense label[for="mense"]{grid-column:2;grid-row:1}
+.arastirma-page .kart-bas>.kart-mense input{grid-column:1;grid-row:2}
+.arastirma-page .kart-bas>.kart-mense select{grid-column:2;grid-row:2}
+.arastirma-page .kart-bas>.kart-mense small{grid-column:1/-1;font-size:.75rem}
+.arastirma-page .kart-bas>.kart-mense small:empty{display:none}
+.arastirma-page .ozet-baslik h2{font-size:1.05rem;margin:0 0 2px}
+.arastirma-page .ozet-baslik p{font-size:.83rem;margin:0 0 8px}
+.ozet-gecisler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ozet-gecisler a{display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--sub);color:var(--fg);text-decoration:none;font-size:.86rem;line-height:1.3}
+.ozet-gecisler strong{font-weight:700}
+.ozet-gecisler span{font-size:.76rem;color:var(--muted)}
+.ozet-gecisler a:focus-visible,.ozet-gecisler a:hover{border-color:#b39055}
+.ozet-not{margin:8px 0 0;font-size:.78rem}
+.arastirma-page .bagimsiz-bolum{margin-top:12px}
+.arastirma-page .kart .bolum-karti,.arastirma-page #ozet,.arastirma-page #kart{scroll-margin-top:14px}
+.arastirma-page [hidden]{display:none!important}
+@media(min-width:960px){
+  .arastirma-page .kart-yerlesim{grid-template-columns:235px minmax(0,1fr)}
+  .arastirma-page .kart-yan{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+}
+@media(max-width:959px){
+  .arastirma-page .kart-yan{display:contents}
+  .arastirma-page .kart-kisayol{position:sticky;top:0;z-index:8;margin:0 -1px;background:var(--panel);border-radius:0 0 8px 8px;padding:7px 8px}
+  .arastirma-page .kisayol-baslik{display:none}
+  .arastirma-page .kisayol-liste{flex-direction:row;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;gap:4px}
+  .arastirma-page .kisayol-liste a{flex:0 0 auto;min-height:42px;white-space:nowrap;padding:7px 10px;border-left:1px solid transparent;border-bottom:3px solid transparent}
+  .arastirma-page .kisayol-liste a[aria-current="location"]{border:1px solid var(--line);border-bottom:3px solid #b39055}
+  .arastirma-page .kart-baglam{padding:0 0 4px;margin:0 0 4px;gap:0 7px}
+  .arastirma-page .kart-baglam strong{width:auto;margin-right:auto;font-size:.78rem}
+  .arastirma-page .kart-baglam button{min-height:26px;padding:1px 6px;font-size:.73rem}
+  .arastirma-page .kart-yerlesim{gap:8px;grid-template-columns:minmax(0,1fr)}
+  .arastirma-page .kart-kisayol{min-width:0;max-width:100%;overflow:hidden}
+  .arastirma-page .kart-arama{grid-template-columns:minmax(0,1fr);margin:0 0 9px;padding:9px}
+  .arastirma-page .kart-arama label{font-size:.78rem}
+  .arastirma-page .kart-arama input{min-height:40px}
+  .arastirma-page .kart .bolum-karti,.arastirma-page #ozet,.arastirma-page #kart{scroll-margin-top:125px}
+  .arastirma-page .kart-ust{margin-bottom:9px}
+  .arastirma-page .kart-moduller{gap:4px}
+}
+@media(max-width:480px){
+  .arastirma-page .kart-ust{padding:10px}
+  .arastirma-page .kart-marka{font-size:1.35rem}
+  .arastirma-page .kart-ust-eylemler button{font-size:.73rem;min-height:40px;padding:6px 9px}
+  .arastirma-page .kart-bas>.kart-mense{gap:4px}
+  .arastirma-page .kart-bas>.kart-mense label{font-size:.67rem}
+  .arastirma-page .kart-bas>.kart-mense :is(input,select){padding:6px;font-size:.8rem;min-width:0;width:100%}
+  .ozet-gecisler{grid-template-columns:1fr}
+  .ozet-gecisler a{grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:42px;padding:8px;gap:6px}
+  .ozet-gecisler span{text-align:right;font-size:.69rem;max-width:14ch}
+  .arastirma-page .kart-inceleme a span{display:none}
+}
+@media print{.arastirma-page .kart-kisayol,.arastirma-page .kart-agac{display:none!important}}
+
+/* Üst satırda hesaplanmış dört oran; ayrıntı ve şartlar asıl bölümde kalır. */
+.arastirma-page .ozet-baslik{display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin-bottom:8px}
+.arastirma-page .ozet-baslik a{font-size:.8rem;text-decoration:underline;text-underline-offset:3px}
+.ozet-vergiler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:9px}
+.ozet-vergi{border:1px solid var(--line);border-top:2px solid #b39055;background:var(--panel);border-radius:5px;min-width:0;padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.ozet-vergi span{font-size:.73rem;color:var(--muted);font-weight:600}
+.ozet-vergi strong{font-size:clamp(1rem,2vw,1.55rem);font-weight:700;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ozet-vergi small{font-size:.68rem;line-height:1.2;color:var(--muted)}
+@media(max-width:640px){.ozet-vergiler{grid-template-columns:repeat(2,minmax(0,1fr))}.ozet-vergi{padding:6px 8px}}
+/* Telefonda vergi özeti seçim bağlamının hemen altında yer alır. */
+@media(max-width:959px){
+  .arastirma-page #icerik:not([hidden]){display:flex;flex-direction:column;gap:12px}
+  .arastirma-page .kart-paneller{display:contents}
+  .arastirma-page #ozet{order:-1}
+  .arastirma-page .kart-agac details:not([open]) .agac-fasil{display:none}
+  .arastirma-page .kart-bas{padding-top:8px;border-top:1px solid var(--line)}
+}
