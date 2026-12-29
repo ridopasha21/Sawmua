@@ -223,3 +223,21 @@ test('Telefonun kültür kesintisi oranı girilince otomatik matrahlar kaybolmaz
   await expect(matrah('Kültür kesintisi')).toHaveAttribute('placeholder','10.000,00');
   await expect(matrah('KDV')).toHaveAttribute('placeholder','16.894,40');
 });
+
+test('Toplamdan CIF ön hesabı mobilde 1.500 TL hedefi çözer, ana kaleme yazmaz', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/hesap/');
+  await alan(page,'gtip').fill('8516.32.00.00.11');
+  await page.getByText('Toplamdan CIF bul',{exact:true}).click();
+  await page.getByLabel('Vergiler dahil hedef toplam (TL)').fill('1.500,00');
+  const cikti=page.locator('#cif-onhesap-sonuc');
+  await expect(cikti).toContainText('882,82 TL');
+  await expect(cikti).toContainText('1.500,00 TL');
+  await expect(page.locator('#cif-onhesap-durum')).toHaveText('Hedef toplamla eşleşti.');
+  await expect(alan(page,'kiymet')).toHaveValue('');
+  await expect(page.locator('#kalem-bos')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await alan(page,'tarih').fill('2027-01-05');
+  await expect(cikti).toBeHidden();
+  await expect(page.locator('#cif-onhesap-durum')).toContainText('Önce eksik girdileri tamamla');
+});
