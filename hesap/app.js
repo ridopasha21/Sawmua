@@ -366,7 +366,9 @@ function ciz() {
   const ik = $('iki-kat-sonuc'); ik.hidden = !ek2;
   if (ek2) {
     ik.replaceChildren();
-    if (!s.ikiKat) ik.append(el('p', 'İki kat tutar, bütün vergiler belirlenince görünür.'));
+    if (!s.ikiKat) ik.append(el('p', (s.satirlar.find(x => x.key === 'culture')?.tutar ?? 0n) > 0n
+      ? 'Kültür kesintisi içeren normal ithalat hesabından GK 235/3 sonucu çıkarılmaz. İşleme özgü vergi tutarlarını ayrı değerlendir.'
+      : 'İki kat tutar, bütün vergiler belirlenince görünür.'));
     else {
       ik.append(el('span', '235/3 toplamı (GV, İGV, ÖTV, KDV × 2)'), el('strong', tl(s.ikiKat.toplam)), el('small', 'Yalnız GV + İGV’nin iki katı: ' + tl(s.ikiKat.yalnizGvIgv) + '. KDV ve ÖTV’nin dahil olup olmadığı doktrinde tartışmalı; uygulamada hepsi iki kat alınır.'));
       if (s.ikiKat.disarida.length) ik.append(el('small', s.ikiKat.disarida.join(', ') + ' bu toplama girmedi; ayrıca değerlendir.'));
@@ -444,7 +446,7 @@ function kalemCiz(yeni = -1) {
   if (kalemler.length) {
     const tr = el('tr'), v = t.vergiler, y = n => n ? asTl(n) : '-';
     const bas = el('th', 'Genel toplam'); bas.colSpan = 2; bas.scope = 'row';
-    const gd = hucre(t.kesin ? asTl(t.deger) : '—', 'Gümrüklenmiş değer', 'sayi gd'); if (t.kesin && kalemler.every(g => g.ikiKat)) gd.append(el('small', '235/3: ' + asTl(t.ikiKat)));
+    const gd = hucre(t.kesin ? asTl(t.deger) : '—', 'Gümrüklenmiş değer', 'sayi gd'); if (t.kesin && sonuclar.every((s, i) => kalemler[i].ikiKat && s.ikiKat)) gd.append(el('small', '235/3: ' + asTl(t.ikiKat)));
     tr.append(bas, hucre(y(t.cif), 'CIF kıymet'), hucre(y(v.gv), 'GV'), hucre(y(v.igv), 'İGV'), hucre(y(v.otvTotal), 'ÖTV'), hucre(y(v.kdv), 'KDV'), hucre(y(v.emy + v.trt + v.culture + v.otherTax), 'Diğer'), hucre(y(t.vergi), t.kesin ? 'Toplam vergi' : 'Bulunan vergi'), gd, el('td', '', 'no-print bos-hucre'));
     ayak.append(tr);
   }

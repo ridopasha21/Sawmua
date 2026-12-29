@@ -114,6 +114,8 @@ test('Telefon: yalnız kültür kesintisi oranı girilince matrah gümrük kıym
     ['10000,00','120,00'],['10620,00','1.274,40'],['','5.000,00'],['16894,40','3.378,88']]);
   assert.equal(s.tamam,true);
   assert.equal(asTl(s.deger),'20.273,28');
+  assert.equal(s.ikiKat,null);
+  assert.ok(once.ikiKat);
   assert.throws(()=>kemtSatiri(s),/KEMT’e aynen aktarılamaz/);
   assert.equal(kemtSatiri(once)._savedCalc.normalIthalatKultur,undefined);
   const manual = h({...g,elle:{...elle,culture:{oran:'1,2',matrah:'8000'},kdv:{oran:'20',matrah:'1000'}}});

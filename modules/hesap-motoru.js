@@ -437,8 +437,8 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
         istek.complete = true;
         const [gv, igv, otv, kdv] = ['gv', 'igv', 'otvTotal', 'kdv'].map(tutar);
         const x = ikiKat({ tamam: true, gv: kurusYaz(gv), igv: kurusYaz(igv), otv: kurusYaz(otv), kdv: kurusYaz(kdv), toplam: kurusYaz(gv + igv + otv + kdv) });
-        sonuc.ikiKat = { gv: cents(x.gv), igv: cents(x.igv), otvTotal: cents(x.otv), kdv: cents(x.kdv), toplam: cents(x.toplam), yalnizGvIgv: cents(x.yalnizGvIgv), not: x.not,
-          disarida: ['emy', 'trt', 'culture', 'otherTax'].filter(k => (tutar(k) ?? 0n) > 0n).map(k => VERGI_ADI[k]) };
+        if ((tutar('culture') ?? 0n) === 0n) sonuc.ikiKat = { gv: cents(x.gv), igv: cents(x.igv), otvTotal: cents(x.otv), kdv: cents(x.kdv), toplam: cents(x.toplam), yalnizGvIgv: cents(x.yalnizGvIgv), not: x.not,
+          disarida: ['emy', 'trt', 'otherTax'].filter(k => (tutar(k) ?? 0n) > 0n).map(k => VERGI_ADI[k]) };
       }
     }
     sonuc.alanlar ??= r.fields;
