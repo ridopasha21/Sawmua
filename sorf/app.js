@@ -3,7 +3,7 @@ import { hizliOtvPanel, ozelListePanel } from '../modules/hizli-otv.js';
 import { sorfCevrimdisi } from './cevrimdisi.js';
 import { KULTUR_KAYNAK, KULTUR_DEGISIKLIK } from '../modules/kultur-kesintisi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezme. Motor: modules/sorf.js
-import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=ozel-otv-1';
+import { veriYukle, satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, noktali, ONLEMLER, SUZGEC_ONLEMLERI, VERGILER, DURUM_YAZI } from '../modules/sorf.js?v=474-haddi';
 import { ebtiEsle, ebtiPanel } from '../modules/ebti.js';
 import { crossEsle, crossPanel } from '../modules/cross.js';
 import { kullanilmisBul } from '../modules/kullanilmis.js';
@@ -199,6 +199,8 @@ function satirCiz(r) {
   const vergi = el('div', '', 'sorf-vergiler');
   for (const t of VERGILER) { const x = r.ozet.vergi[t]; const c = el('span', '', 'sorf-vergi v-' + x.durum); c.append(el('b', t), ' ' + x.metin); if (x.durum === 'uygulanmaz') c.title = 'uygulanmaz'; vergi.append(c); }
   const rozet = el('div', '', 'sorf-rozetler');
+  const had = el('span', '474 vergi haddi: ' + (r.ozet.vergiHaddi?.metin ?? 'Doğrulanmadı'), 'sorf-rozet');
+  had.title = 'Kanuni referans; ayrı bir vergi değildir.'; rozet.append(had);
   const otv = r.ozet.vergi.ÖTV;
   for (const o of ONLEMLER) {
     const x = r.ozet.onlem[o.id]; if (!['var', 'olasi', 'kontrol', 'yuklenemedi'].includes(x.durum)) continue;

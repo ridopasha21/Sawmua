@@ -430,3 +430,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kaydet ve Kaydet ve sonraki kaleme geç yalnız varakaya yazar. Havuza yazmak ayrı, açık bir seçimdir.
 - Vergi Masası üstünde KEMT’e dönüş bağlantısı var. KEMT, aynı vergi sonucunu üretebilen kalemde kullanıcının açık 0 TL ÖTV girişini havuzda saklıyor. Vergi motoru, eksik vergi ve hazır eşya aktarım kuralları değişmedi.
 - Yedek geri yüklemede yeni kayıt eklendiğinde ürün filtresi temizleniyor ve toplam kayıt sayısı görünüyor. Sepet ve hazır eşya filtresi değişmiyor.
+
+### 30.12.2026 · Maviş · 474 vergi hadleri
+
+- 10781 sayılı Kararın [2026 TGTC Excel ZIP'i](https://ticaret.gov.tr/data/5dee4b8813b876e93804be6f/2026%20TGTC.zip), RG 30.12.2025/33123 birinci mükerrer; indirme 30.12.2026; SHA-256 073bef48ff2bcaf5f04bf2f48e17b26a4062b06ece30067249d635afb90a55f3.
+- 2026 paketinde 15.718 GTİP, 15.704 sayısal had; fasıl 99 içinde 14 satırda sütun yok. Aynı kodun devam satırındaki sayılar alınır. Betik: scripts/import-vergi-haddi.py.
+- [11507 sayılı Karar](https://resmigazete.gov.tr/eskiler/2026/07/20260711-8.pdf), RG 11.07.2026/33307, PDF s.2–16; dosyayı 30.12.2026'da indirdik, SHA-256 7d2888e92c434b61482bf4bcd0b0793453314d3e6615a1722543cf10ee1a6189. 239 satır görselden birebir okundu (95 yeni kod dahil). 3917.32.00.80.00 ve 3917.39.00.80.00 hadleri 11.07.2026'da 50'den 150'ye değişiyor. 3917.32/39 kapsamında 5 eski kod da yeni cetvelde yok; 474 haddi bu tarihten sonra gösterilmez. Ana tarife ağacı ve vergi hesap motoru bu PR'da değişmez.
+- [474 sayılı Kanun m.2](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.474.pdf); [3351 m.2/3](https://mevzuat.gov.tr/MevzuatMetin/20.5.3351.pdf#page=2). II ve III sayılı listelerdeki 3351 kapsamındaki eşya için açıklayıcı oran tavanı (had × 1,5) ayrı gösterilir. Had, ayrı bir tahakkuk kalemi veya otomatik GV oranı değildir. Araştırma, Sörf ve Sörf Excel'i dışında hesap, ceza, KEMT değiştirilmez. 2027 için yeni kaynak gelmeden had üretilmez.

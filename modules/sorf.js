@@ -1,3 +1,4 @@
+import { vergiHaddi } from './vergi-haddi.js';
 // GTİP Sörfü: tarife cetvelini satır satır gezmek için her 12 haneli GTİP'in tek satırlık özeti.
 // Veriler sitenin resmî kaynaklı modüllerinden gelir (Araştırma ile aynı hesap); burada yalnız kısaltılır.
 // Bilinmeyen oran sıfır sayılmaz: kayıt yoksa “kayıt yok” yazılır.
@@ -131,7 +132,7 @@ export function satirOzeti(gtip, tarih, v) {
   const kultur = kulturKesintisi(gtip, tarih);
   onlem.kultur = kultur ?? { durum: 'yok' };
   for (const o of ONLEMLER) if (!onlem[o.id]) onlem[o.id] = { durum: 'yuklenemedi' };
-  return { gtip, vergi, onlem, kkdfRozet, ebti: ebtiEsle(v.ebti, gtip), cross: crossEsle(v.cross, gtip).length, ayrinti: dig.filter(s => s.id !== 'kkdf').map(s => s.id === 'emy' ? { ...s, ...onlem.emy } : s) };
+  return { gtip, vergi, onlem, vergiHaddi: vergiHaddi(gtip, tarih), kkdfRozet, ebti: ebtiEsle(v.ebti, gtip), cross: crossEsle(v.cross, gtip).length, ayrinti: dig.filter(s => s.id !== 'kkdf').map(s => s.id === 'emy' ? { ...s, ...onlem.emy } : s) };
 }
 
 /** Fasıl ağacından 12 haneli satırlar: { gtip, tire, tanim, yol: [üst tanımlar] }. agac: data/tarife/agac/NN.json */
@@ -203,10 +204,12 @@ function excelOnlem(o, x) {
 /** Excel tablosu: başlık + satırlar (dizi dizisi). */
 export function tablo(satirlar) {
   const bas = ['GTİP', 'Üst tanımlar', 'Eşyanın tanımı', ...EXCEL_ILK_ONLEMLER.map(o => o.ad),
-    ...VERGILER, ...EXCEL_ONLEMLERI.map(o => o.ad)];
+    ...VERGILER, ...EXCEL_ONLEMLERI.map(o => o.ad), '474 vergi haddi', '474 vergi haddi kaynağı'];
   return [bas, ...satirlar.map(r => [
     noktali(r.gtip), r.yol.join(' › '), r.tanim, ...EXCEL_ILK_ONLEMLER.map(o => excelOnlem(o, r.ozet.onlem[o.id])),
     ...VERGILER.map(t => r.ozet.vergi[t].durum === 'uygulanmaz' ? 'uygulanmaz' : (r.ozet.vergi[t].detay ?? r.ozet.vergi[t].metin)),
     ...EXCEL_ONLEMLERI.map(o => excelOnlem(o, r.ozet.onlem[o.id])),
+    r.ozet.vergiHaddi?.metin ?? 'Doğrulanmadı',
+    r.ozet.vergiHaddi?.kaynak ?? '',
   ])];
 }

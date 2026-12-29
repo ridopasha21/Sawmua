@@ -226,7 +226,7 @@ test('Excel sütun sırası ve gözetim eşiklerinin aktarımı', () => {
     satir(gozetim), satir({ ...gozetim, kurallar: [] }), satir({ ...gozetim, kurallar: [gozetim.kurallar[4]] }), satir(null),
   ]);
   assert.deepEqual(bas, ['GTİP', 'Üst tanımlar', 'Eşyanın tanımı', 'Ürün güvenliği ve denetimi', 'Gözetim', 'GV', 'İGV', 'ÖTV', 'KDV',
-    ...ONLEMLER.filter(o => !['denetim', 'gozetim'].includes(o.id)).map(o => o.ad)]);
+    ...ONLEMLER.filter(o => !['denetim', 'gozetim'].includes(o.id)).map(o => o.ad), '474 vergi haddi', '474 vergi haddi kaynağı']);
   assert.deepEqual(dolu.slice(0, 3), ['9613.80.00.00.11', 'Çakmaklar › Cep çakmakları', 'Gazlı çakmak']);
   assert.match(dolu[4], /A · Birim CIF eşiği: 1\.800 ABD \$\/ton \(brüt ağırlık\) · Örnek kapsam koşulu/);
   assert.match(dolu[4], /B · Birim kıymet eşiği: 2,5 ABD \$\/adet/);
