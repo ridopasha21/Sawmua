@@ -32,7 +32,7 @@ test('mobilde 3904 ABD damping kaydı menşeye göre değişir ve kaynağı gör
   await expect(onlemler).toContainText('%7,93');
   await expect(onlemler).toContainText('KKDF');
   await expect(onlemler).toContainText('Gözetim');
-  await expect(onlemler.getByRole('link', { name: 'GV ülke sütunu dayanağı' })).toBeVisible();
+  await expect(onlemler.getByRole('link', { name: 'GV ülke sütunu dayanağı', exact: true })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.locator('#liste-mense').selectOption('İtalya');
   await expect(detay).toBeVisible();
