@@ -167,7 +167,6 @@ test('KEMT: açık sıfır ÖTV ile kaydet, havuzdan gör ve Vergi Masası’nda
   await field('gtip').fill('9608.10.10.10.00');
   await dialog.getByRole('option',{name:/9608\.10\.10\.10\.00/}).click();
   await expect(field('otvTotal-rate')).toHaveValue('0');
-  await field('otvTotal-rate').fill('');
   await field('otvTotal-amount').fill('0');
   await dialog.getByRole('button',{name:'Hesapla',exact:true}).click();
   await expect(dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true})).toBeEnabled();
@@ -182,4 +181,28 @@ test('KEMT: açık sıfır ÖTV ile kaydet, havuzdan gör ve Vergi Masası’nda
   await expect(page).toHaveURL(/\/kemt\/$/);
   await expect(page.locator('#lines tbody tr')).toHaveCount(1);
   await expect(products.getByRole('heading',{name:'ÖTV uygulanmayan kalem'})).toBeVisible();
+});
+
+test('KEMT yedeği: eklenen ürünler eski aramayla gizlenmez, katalog toplamı ve sayfalama görünür', async({page})=>{
+  await page.goto('/kemt/');
+  await page.locator('#tax-bank > summary').click();
+  await page.locator('#bank-search').fill('altın');
+  const rates={gv:{rate:'10'},igv:{rate:'0'},otvTotal:{rate:'0'},kdv:{rate:'20'}};
+  const entries=Array.from({length:12},(_,i)=>({
+    name:'Örnek kalem '+String(i+1).padStart(2,'0'),gtip:'9608.10.10.10.00',
+    date:taxDate,unitValue:'100,00',valueBasis:'CIF',rates,
+  }));
+  await page.locator('#bank-file').setInputFiles({name:'yedek.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({
+    format:'saw-gumruk-urun-arsivi',version:1,entries,
+  }))});
+  await expect(page.locator('#bank-backup-status')).toContainText('12 yeni ürün eklendi');
+  await expect(page.locator('#bank-search')).toHaveValue('');
+  await expect(page.locator('#bank-count')).toHaveText('12 kayıt');
+  const products=page.locator('#bank-products');
+  await expect(products.locator('article')).toHaveCount(10);
+  await products.getByRole('button',{name:'Sonraki sayfa',exact:true}).click();
+  await expect(products.locator('article')).toHaveCount(2);
+  await page.locator('#bank-search').fill('kalem 12');
+  await expect(page.locator('#bank-count')).toHaveText('1 / 12 kayıt');
+  await expect(products.locator('article')).toHaveCount(1);
 });

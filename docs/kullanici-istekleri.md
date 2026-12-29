@@ -123,3 +123,4 @@ Uygulama: karar destek ekranı, resmî emsal arşivi, karşılaştırma ve anoni
 ## 29.12.2026 · KEMT’e dönüş ve havuz kaydı
 
 “Vergi Masası’ndan KEMT’e dönebileyim. Eşyayı KEMT’e kaydettiğimde ayrıca işlem yapmadan havuza da eklensin.”
+“Yedekten yüklediğim ürünlerin tamamını katalogda görebileyim.”
