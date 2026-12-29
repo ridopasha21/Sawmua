@@ -136,3 +136,8 @@ Aynı gün netleşen kapsam: Otomatik kesinti matrahı ve zincir yalnız normal 
 **Sigara ÖTV’si (29.12.2026):** Perakende satış fiyatının neden istendiği ve paket/toplam farkı, Vergi Masası ve KEMT’te giriş alanının yanında açıklansın. Hesap ve oran verisi değişmez.
 
 **Vergiler toplamı (29.12.2026):** Vergi Masası’nda ‘Vergi toplamı’ satırı, GK 235/3 iki kat seçeneğinin hemen üstünde 235/3 hesabında ikiyle çarpılan tutarı göstersin. 235/3 hesabı yoksa değer ‘—’ olarak kalsın.
+
+### 29.12.2026 · Vergi Masası’nda gümrüklenmiş değerden CIF
+
+- Proje sahibi, gümrüklenmiş değeri ayrı bir bölüm açmadan girmek ve hesaplanan CIF ile vergileri ana ekranda otomatik görmek istiyor.
+- Uygulama: Ön hesap sonucu mevcut beyan kıymetini değiştirmez. Toplam alanı temizlenince normal hesaba dönülür.

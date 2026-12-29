@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 29.12.2026: Gümrüklenmiş değerden ön hesap
+
+- Vergi Masası’nda gümrüklenmiş değer doğrudan ana forma yazılır. CIF ve vergiler aynı ekranda otomatik görünür. Bu ön hesap kayda aktarılmaz. Alan boşaltılınca önceki kıymet geri gelir.
+
 ## 29.12.2026: KEMT’e dönüş ve ürün havuzu
 
 - KEMT’te Kaydet ve Kaydet ve sonraki kaleme geç yalnız varakaya yazar. Havuz için Kaydet ve havuza ekle seçilir.

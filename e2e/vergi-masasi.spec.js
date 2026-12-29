@@ -240,26 +240,53 @@ test('Telefonun kültür kesintisi oranı girilince otomatik matrahlar kaybolmaz
   await expect(matrah('KDV')).toHaveAttribute('placeholder','16.894,40');
 });
 
-test('Toplamdan CIF ön hesabı mobilde 1.500 TL hedefi çözer, ana kaleme yazmaz', async ({page}) => {
+test('Gümrüklenmiş değer mobilde ana formu doldurur, temizlenince normal hesap döner', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('/hesap/');
+  const hedef = page.getByLabel('Gümrüklenmiş değer (TL)', {exact:true});
+  await expect(hedef).toBeVisible();
+  await hedef.fill('1.500,00');
+  await expect(page.locator('#cif-onhesap-durum')).toContainText('12 haneli GTİP');
+  await hedef.clear();
   await alan(page,'gtip').fill('8516.32.00.00.11');
-  await page.getByText('Toplamdan CIF bul',{exact:true}).click();
-  await page.getByLabel('Vergiler dahil hedef toplam (TL)').fill('1.500,00');
-  const cikti=page.locator('#cif-onhesap-sonuc');
-  await expect(cikti).toContainText('882,82 TL');
-  await expect(cikti).toContainText('1.500,00 TL');
-  await expect(page.locator('#cif-onhesap-durum')).toHaveText('Hedef toplamla eşleşti.');
-  await expect(alan(page,'kiymet')).toHaveValue('');
+  await alan(page,'kiymet').fill('1000');
+  await expect(page.locator('#deger')).not.toHaveText('—');
+  const onceki = await page.locator('#deger').textContent();
+  await hedef.fill('1.500,00');
+  await expect(alan(page,'kiymet')).toHaveValue('882,82');
+  await expect(alan(page,'kiymet')).toHaveAttribute('readonly','');
+  await expect(page.locator('#deger')).toHaveText('1.500,00 TL');
+  await expect(page.locator('#vergi-toplam')).toHaveText('Vergi toplamı: 617,18 TL');
+  await expect(page.getByLabel('KDV tutarı (TL)',{exact:true})).not.toHaveValue('');
+  await expect(page.locator('#durum')).toContainText('ön hesap');
+  await expect(page.locator('#ekle')).toBeDisabled();
   await expect(page.locator('#kalem-bos')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await hedef.clear();
+  await expect(alan(page,'kiymet')).not.toHaveAttribute('readonly','');
+  await expect(alan(page,'kiymet')).toHaveValue('1.000,00');
+  await expect(page.locator('#deger')).toHaveText(onceki);
+  await expect(page.locator('#ekle')).toBeEnabled();
+});
+
+test('Tarih, GK 235/3 veya geçersiz GTİP eski CIF ve vergi toplamını temizler', async ({page}) => {
+  await page.goto('/hesap/');
+  await alan(page,'gtip').fill('8516.32.00.00.11');
+  await page.getByLabel('Gümrüklenmiş değer (TL)', {exact:true}).fill('1.500');
+  await expect(alan(page,'kiymet')).toHaveValue('882,82');
+  await page.locator('#iki-kat').check();
+  await expect(page.locator('#cif-onhesap-durum')).toContainText('GK 235/3');
+  await expect(alan(page,'kiymet')).toHaveValue('');
+  await expect(page.locator('#vergi-toplam')).toHaveText('Vergi toplamı: —');
+  await page.locator('#iki-kat').uncheck();
+  await expect(alan(page,'kiymet')).toHaveValue('882,82');
   await page.locator('#ek-alan > summary').press('Enter');
-  await expect(page.locator('#ek-alan')).toHaveAttribute('open','');
   await alan(page,'tarih').fill('2027-01-05');
-  await expect(cikti).toBeHidden();
   await expect(page.locator('#cif-onhesap-durum')).toContainText('tarife cetveli doğrulanmadı');
+  await expect(alan(page,'kiymet')).toHaveValue('');
+  await expect(page.locator('#deger')).toHaveText('—');
   await alan(page,'tarih').fill('2026-12-22');
   await alan(page,'gtip').fill('999999999999');
-  await expect(cikti).toBeHidden();
   await expect(page.locator('#cif-onhesap-durum')).toContainText('tarife cetvelinde geçerli değil');
+  await expect(alan(page,'kiymet')).toHaveValue('');
 });
