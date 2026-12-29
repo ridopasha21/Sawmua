@@ -150,3 +150,5 @@ Aynı gün netleşen kapsam: Otomatik kesinti matrahı ve zincir yalnız normal 
 - 30.12.2026: 8, 851 gibi tek/eksik haneli arama yapılırken GTİP'ler doğrudan aşağıda listelensin; resmî cetvel grupları ile Sörf benzeri vergi özetleri aynı listede. Kullanıcının seçtiği yeni bordo ve fildişi renk yönü özgün tasarımla uygulandı.
 
 - 30.12.2026 (son tercih): Solda yalnız tarife ağacı, sağda vergi satırları ve seçili GTİP'e ait izin/önlem sekmeleri. Bordo paleti beğenilmedi; ilk petrol/kırık beyaz/mat altın korunur. Bağımsız SVG logo ve favicon paketi hazırlanır.
+
+- Araştırma toplu GTİP listesi (#398 üzerine): Menşe ülke arama/seçimi, aynı satırda ülke sütunu ile Diğer Ülkeler karşılaştırması. Tercih otomatik uygulanmaz; işlem başına belge ve tarih teyidi gerekir. İzinler ve önlemler kod satırından açılır, seçili menşe ve tarihle mevcut kaynaklar kullanılır. Hesap motoru ve veri setleri değişmez.
