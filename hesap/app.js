@@ -14,7 +14,7 @@ import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { TARIM_EKSIK, GECEN_YIL, gecenYilKaydi, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
 import { payMetni, tarimPayiSarti } from '../modules/tarim-payi.js';
 import { kurAlani } from '../modules/kur.js';
-import { toplamdanCif } from '../modules/cif-onhesap.js';
+import { toplamdanCif } from '../modules/cif-onhesap.js?v=cetvel-tarihi';
 import { katmanlar, kuleCiz, pay, RENK } from './kule.js';
 
 const $ = id => document.getElementById(id);

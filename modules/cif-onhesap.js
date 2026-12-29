@@ -1,5 +1,6 @@
 import { asTl, cents } from '../kemt/model.js';
 import { validDate } from '../hesaplama.js';
+import { donemBul, kodGecerli } from './donem.js';
 
 // Aynı tutar için ileri Vergi Masası motoru kullanılır; bağımsız bir vergi formülü yok.
 export function toplamdanCif(girdi, hedefMetni, hesapla) {
@@ -8,6 +9,11 @@ export function toplamdanCif(girdi, hedefMetni, hesapla) {
     throw new Error('Önce 12 haneli GTİP’i seç.');
   if (!validDate(girdi.tarih)) throw new Error('Vergiye esas tarihi seç.');
   if (girdi.gecenYil) throw new Error('Geçen yılın oranlarıyla ters hesap yapılmaz. İşlem tarihindeki oranları belirle.');
+  const donem = donemBul(girdi.tarih);
+  if (girdi.tarih < donem.baslangic || girdi.tarih > donem.bitis)
+    throw new Error('Bu tarih için tarife cetveli doğrulanmadı. CIF ön hesabı verilmedi.');
+  if (!kodGecerli(String(girdi.gtip).replaceAll('.', '').trim(), girdi.tarih))
+    throw new Error('Seçilen GTİP bu tarihte tarife cetvelinde geçerli değil.');
   let hedef;
   try { hedef = cents(hedefMetni); }
   catch { throw new Error('Hedef toplamı TL olarak yaz (ör. 1.500,00).'); }
