@@ -176,6 +176,8 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     if (location.hash && location.hash !== '#ozet') history.replaceState(null, '', location.pathname + location.search + '#ozet');
   }
   aktif = d;
+  if (!$('agac-arama').hidden && !d.startsWith(agacAramaOnek)) agacAramaTemizle();
+  agacAramaIsaretle(d);
   const fas = await fasilYukle(d.slice(0, 2));
   if (!gecerli()) return;
   const fasil = eski && fas ? { ...fas, tanimlar: { ...fas.tanimlar, ...eski.tanimlar } } : fas;
@@ -188,7 +190,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   DUZEYLER.forEach(([ad, a, b], i) => {
     const parca = el('span', '', 'kod-parca kod-d' + i), metin = k.duzeyler[i]?.metin ?? 'Bu düzey için ayrı satır yok';
     parca.title = ad + ': ' + metin;
-    parca.append(el('span', d.slice(a, b), 'kod-hane num'), el('span', ad, 'kod-duzey'));
+    parca.append(el('span', i<3?k.duzeyler[i].hane:d.slice(a, b), 'kod-hane num'), el('span', ad, 'kod-duzey'));
     serit.append(parca);
   });
   $('tanim').textContent = satir[1];
@@ -408,6 +410,7 @@ function kumandaTik(e) {
   if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
   if (!bolumNav.contains(a) && !a.hasAttribute('data-bolum-hedef')) return;
   e.preventDefault();
+  $('oneriler').hidden=true;
   if (location.hash !== a.hash) history.pushState(null, '', a.hash);
   bolumeGit(a.hash);
 }
@@ -597,7 +600,7 @@ async function agacCiz(d, fasilNo = d.slice(0, 2)) {
   const host = $('agac'); await genelYukle();
   const [agac, fas] = await Promise.all([agacYukle(fasilNo), fasilYukle(fasilNo)]);
   const bolum = genel.bolumler.find(b => b.fasillar.some(f => f.no === fasilNo));
-  $('agac-baslik').replaceChildren(el('span', 'Tarife ağacı · ' + (bolum ? 'Bölüm ' + bolum.bolum + ' › ' : '') + 'Fasıl ' + fasilNo), el('span', fas?.baslik ?? '', 'agac-metin agac-fasil'));
+  if ($('agac-arama').hidden) $('agac-baslik').replaceChildren(el('span', 'Tarife ağacı · ' + (bolum ? 'Bölüm ' + bolum.bolum + ' › ' : '') + 'Fasıl ' + fasilNo), el('span', fas?.baslik ?? '', 'agac-metin agac-fasil'));
   if (!agac) { host.replaceChildren(bolumGezgini(fasilNo), el('p', 'Bu faslın tarife ağacı yüklenemedi.', 'muted')); return; }
   const liste = agacListesi(agac.satirlar, { secili: d, tikla: kod => { kartGoster(kod); window.scrollTo({ top: 0 }); } });
   const arac = el('p', '', 'agac-arac'), hepsi = el('button', 'Tümünü aç'); hepsi.type = 'button';
@@ -607,7 +610,7 @@ async function agacCiz(d, fasilNo = d.slice(0, 2)) {
   // Yalnız ağaç kutusunun içinde kaydır; sayfanın kendisi yerinde kalır.
   const kutu = host.closest('.kart-agac'), secili = host.querySelector('[aria-current="true"]:not(.agac-fasil-sec)');
   if (matchMedia('(max-width: 959px)').matches) { if (fasilNo === d.slice(0, 2)) $('agac-kap').open = false; }
-  else if (kutu && secili) kutu.scrollTop = secili.getBoundingClientRect().top - kutu.getBoundingClientRect().top + kutu.scrollTop - kutu.clientHeight / 3;
+  else if ($('agac-arama').hidden && kutu && secili) kutu.scrollTop = secili.getBoundingClientRect().top - kutu.getBoundingClientRect().top + kutu.scrollTop - kutu.clientHeight / 3;
 }
 // Tarife saptırması riski: katlanmış bölüm açılınca hesaplanır (aynı pozisyondaki bütün kodlar karşılaştırılır).
 let saptirmaIcin = null;
@@ -830,10 +833,62 @@ function petrolOnerisi(tur) {
     li.append(b); return li;
   });
 }
+let agacAramaOnek='';
+function agacAramaTemizle() {
+  agacAramaOnek='';$('agac-arama').hidden=true;$('agac').hidden=false;$('agac-sonuclara-don').hidden=true;$('agac-baslik').textContent='Tarife ağacı';if(aktif)agacCiz(aktif);
+}
+function agacAramaIsaretle(kod) {
+  for(const b of $('agac-arama').querySelectorAll('button[data-tree-gtip]')) {
+    if(b.dataset.treeGtip===kod)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+  }
+}
+function agacAramaKodAc(kod) {
+  clearTimeout(zaman);++aramaNo;$('oneriler').hidden=true;
+  // Önek korunur; aynı gruptaki kardeş kodlara sol ağaçtan geçilebilir.
+  if(gorunenBolum!=='vergi-bolum')gorunenBolum='ozet';history.replaceState(null,'',location.pathname+location.search+'#'+gorunenBolum);
+  kartGoster(kod);
+  if(matchMedia('(max-width:959px)').matches)$('agac-kap').open=false;
+  window.scrollTo({top:0});
+}
+function agacAramaCiz(eslesen,onek,fasillar,ilkKod) {
+  const host=$('agac-arama');
+  agacAramaOnek=onek;host.hidden=false;$('agac').hidden=true;$('agac-sonuclara-don').hidden=false;
+  $('agac-baslik').textContent='Tarife ağacı · '+onek;
+  if(matchMedia('(min-width:960px)').matches)$('agac-kap').open=true;
+  const ust=el('p',eslesen.length.toLocaleString('tr-TR')+' GTİP · '+SON_DONEM.yil+' son kayıtlı cetvel','agac-arama-sayi');
+  if(!eslesen.length){host.replaceChildren(ust,el('p','Eşleşen kod bulunamadı.','muted'));return;}
+  const kur=(satirlar,duzey)=>{
+    const ul=el('ul','','arama-agac-d'+duzey);
+    if(duzey===12){
+      for(const [kod,tanim] of satirlar){const li=el('li'),b=el('button','','arama-agac-yaprak');b.type='button';b.dataset.treeGtip=kod;b.append(el('strong',noktali(kod)),el('span',tanim));b.title=tanim;b.onclick=()=>agacAramaKodAc(kod);if(kod===aktif)b.setAttribute('aria-current','true');li.append(b);ul.append(li);}
+      return ul;
+    }
+    const gruplar=new Map();for(const r of satirlar){const k=r[0].slice(0,duzey);if(!gruplar.has(k))gruplar.set(k,[]);gruplar.get(k).push(r);}
+    for(const [k,alt] of gruplar){
+      const fas=fasillar.get(k.slice(0,2)),metin=duzey===2?fas?.baslik:fas?.tanimlar?.[k],li=el('li'),det=el('details'),sum=el('summary'),ad=el('span','','arama-agac-baslik');
+      ad.append(el('strong',(duzey===2?'Fasıl ':duzey===4?'Pozisyon ':'Alt pozisyon ')+agacKod(k)),el('span',metin||'Ayrı başlık satırı yok'));sum.append(ad,el('small',alt.length.toLocaleString('tr-TR'),'arama-agac-adet'));sum.title=metin||k;
+      det.append(sum);
+      const doldur=()=>{
+        if(det.childElementCount>1)return;
+        if(k!==onek&&k.length>onek.length){
+          const b=el('button','Bu grubu göster →','arama-agac-grup');b.type='button';b.onclick=()=>{$('q').value=agacKod(k);ara();};det.append(b);
+        }
+        det.append(kur(alt,duzey===2?4:duzey===4?6:12));
+      };
+      det.addEventListener('toggle',()=>{if(det.open)doldur();});
+      det.open=Boolean(ilkKod&&ilkKod.startsWith(k))||Boolean(aktif&&aktif.startsWith(k));if(det.open)doldur();
+      li.append(det);ul.append(li);
+    }
+    return ul;
+  };
+  host.replaceChildren(ust,kur(eslesen,2));
+}
+$('agac-sonuclara-don').addEventListener('click',()=>{if(agacAramaOnek){$('q').value=agacAramaOnek;ara();}});
+if(matchMedia('(min-width:960px)').matches)$('agac-kap').open=true;
 const KOD_SAYFA = 50;
 function kodListeBasligi(etiket, kod, metin, sinif) {
   const li=el('li','','kod-liste-grup '+sinif);
-  li.append(el('strong',etiket+' '+agacKod(kod)),el('span',metin||'Cetvelde ayrı başlık satırı yok'));
+  li.append(el('strong',etiket+' '+agacKod(kod)),el('span',metin||'Cetvelde ayrı başlık satırı yok'));li.title=metin||'';
   return li;
 }
 function kodListeVergileri(kod,tarih) {
@@ -861,6 +916,8 @@ async function ara(sayfa=0) {
   const q = $('q').value.trim(), ol = $('oneriler'), no = ++aramaNo;
   const onek=q.replace(/[\s.]/g,''), kodla=/^[\d.\s]+$/.test(q), kodListesi=kodla&&/^\d{1,12}$/.test(onek);
   ol.classList.toggle('kod-listesi',kodListesi);
+  if(kodListesi)$('kod-sonuc-yeri').append(ol);
+  else { $('arama').append(ol); if(!$('agac-arama').hidden)agacAramaTemizle(); }
   if (!kodListesi && q.length < 2) { ol.hidden = true; return; }
   const kul = kodla ? null : kullanilmisSorgu(q); // “ikinci el torna tezgahı”: konu ile eşyanın adı ayrılır
   const petrol = kodla || kul ? '' : petrolSorgu(q), konu = kul?.genel || petrol === 'konu';
@@ -880,7 +937,7 @@ async function ara(sayfa=0) {
     const kunyeler = vergiKunyeOzeti(vergiDayanaklari(s.gtip, $('tarih').value || bugun));
     if (kunyeler) b.append(kunyeler);
     if (kulVeri) b.append(el('small', 'Kullanılmışsa: ' + listeOzeti(kulVeri, s.gtip), 'oneri-kul'));
-    b.addEventListener('click', () => { clearTimeout(zaman); ++aramaNo; ol.hidden = true; $('q').value = noktali(s.gtip); if (kul) { kullanilmisAc(s.gtip); gorunenBolum = 'belge-bolum'; history.replaceState(null, '', location.pathname + location.search + '#belge-bolum'); } kartGoster(s.gtip); });
+    b.addEventListener('click', () => { if(kodListesi){agacAramaKodAc(s.gtip);return;} clearTimeout(zaman); ++aramaNo; ol.hidden = true; $('q').value = noktali(s.gtip); if (kul) { kullanilmisAc(s.gtip); gorunenBolum = 'belge-bolum'; history.replaceState(null, '', location.pathname + location.search + '#belge-bolum'); } kartGoster(s.gtip); });
     li.append(b); return li;
   });
   const mevzuat = kodla ? [] : mevzuatAra(q, { belgeler: BELGELER, rehberler: REHBERLER, metinler }, 6);
@@ -911,9 +968,10 @@ async function ara(sayfa=0) {
   if (petrol) parcalar.push(grupBasligi('Petrol muafiyeti'), ...petrolOnerisi(petrol));
   if (!kodla && !konu) parcalar.push(grupBasligi('GTİP', gtipSatirlari.length));
   if(kodListesi&&gtipSatirlari.length){
-    const fNo=[...new Set(sonuc.map(s=>s.gtip.slice(0,2)))];
+    const fNo=[...new Set(eslesen.map(s=>s[0].slice(0,2)))];
     const fasillar=new Map(await Promise.all(fNo.map(async f=>[f,await fasilYukle(f)])));
     if(no!==aramaNo)return;
+    agacAramaCiz(eslesen,onek,fasillar,sonuc[0]?.gtip);
     const ust=el('li','','kod-liste-kolonlar');ust.append(el('span','GTİP ve eşya tanımı'),...['GV','İGV','ÖTV','KDV'].map(t=>el('span',t)));parcalar.push(ust);
     let f='',p='',a='';
     for(let i=0;i<sonuc.length;i++){
@@ -924,7 +982,7 @@ async function ara(sayfa=0) {
       parcalar.push(gtipSatirlari[i]);
     }
     const sayfalama=kodListeSayfala(sayfa,eslesen.length);if(sayfalama)parcalar.push(sayfalama);
-  }else if (!konu) parcalar.push(...(gtipSatirlari.length ? gtipSatirlari : [el('li', kodla ? 'Bu önekle kod yok. Daha kısa bir kod dene.' : 'Cetvel tanımlarında eşleşme yok.', 'muted')]));
+  }else if (!konu) { if(kodListesi)agacAramaCiz([],onek,new Map(),'');parcalar.push(...(gtipSatirlari.length ? gtipSatirlari : [el('li', kodla ? 'Bu önekle kod yok. Daha kısa bir kod dene.' : 'Cetvel tanımlarında eşleşme yok.', 'muted')]));}
 
   // Kod kesin değilse soru: sonuçların pozisyonları (en çok üç) “Ne sormalı?” bölümünde açılır.
   const pozlar = kodla ? (onek.length >= 4 && onek.length < 12 && sonuc.length ? [onek.slice(0, 4)] : []) : [...new Set(sonuc.map(s => s.gtip.slice(0, 4)))].slice(0, 3);

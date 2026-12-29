@@ -103,3 +103,25 @@ test('Canlı kod listesi: telefonda bir rakam, boş ve harf araması; eski oran 
   await q.fill('yolcu');await expect(ol.locator('.oneri-mevzuat').first()).toBeVisible();
   await expect(ol).not.toHaveClass(/kod-listesi/);
 });
+
+test('İki bölmeli araştırma: solda yalnız tarife ağacı, sağda vergiler ve izin sekmesi', async ({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/kart/');
+  await page.locator('#q').fill('851632');
+  await expect(page.locator('#agac-arama')).toBeVisible();
+  await expect(page.locator('#kod-sonuc-yeri .kod-liste-durum')).toHaveAttribute('data-toplam','3');
+  await expect(page.locator('#agac-arama button[data-tree-gtip]')).toHaveCount(3);
+  const l=await page.locator('.kart-yan').boundingBox(),r=await page.locator('#kart').boundingBox();
+  expect(l.x+l.width).toBeLessThan(r.x);
+  await expect(page.locator('.kart-yan #bolum-kisayollari')).toHaveCount(0);
+  await page.locator('#agac-arama button[data-tree-gtip="851632000019"]').click();
+  await expect(page.locator('#kart #ozet')).toBeVisible();
+  await expect(page.locator('#agac-arama button[data-tree-gtip="851632000019"]')).toHaveAttribute('aria-current','true');
+  const nav=page.getByRole('navigation',{name:'Araştırma bölümleri'});
+  await nav.getByRole('link',{name:'Belgeler ve izinler',exact:true}).click();
+  await expect(page.locator('#belge-bolum')).toBeVisible();
+  await expect(page.locator('#agac-arama')).toBeVisible();
+  await page.locator('#agac-sonuclara-don').click();
+  await expect(page.locator('#kod-sonuc-yeri .kod-liste-durum')).toHaveAttribute('data-toplam','3');
+  await expect(page.locator('#q')).toHaveValue('851632');
+});
