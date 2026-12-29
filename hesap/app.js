@@ -14,6 +14,7 @@ import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { TARIM_EKSIK, GECEN_YIL, gecenYilKaydi, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
 import { payMetni, tarimPayiSarti } from '../modules/tarim-payi.js';
 import { kurAlani } from '../modules/kur.js';
+import { toplamdanCif } from '../modules/cif-onhesap.js?v=cetvel-tarihi';
 import { katmanlar, kuleCiz, pay, RENK } from './kule.js';
 
 const $ = id => document.getElementById(id);
@@ -291,12 +292,41 @@ function gecenCiz() {
 }
 $('gecen-yil-dugme').addEventListener('click', () => { girdi.gecenYil = !girdi.gecenYil; ciz(); });
 
+// Ön hesap ana kalemin kıymetini değiştirmez. Girdiler değişince eski sonuç gösterilmez.
+const cifPanel = $('cif-onhesap'), cifHedef = $('cif-hedef'), cifDurum = $('cif-onhesap-durum'), cifSonuc = $('cif-onhesap-sonuc');
+let cifBekleme;
+function cifOnHesapCiz() {
+  clearTimeout(cifBekleme);
+  cifSonuc.hidden = true;
+  cifSonuc.replaceChildren();
+  const hedef = cifHedef.value.trim();
+  if (!cifPanel.open || !hedef) { cifDurum.textContent = ''; return; }
+  cifDurum.textContent = 'Ön hesap hazırlanıyor…';
+  cifBekleme = setTimeout(() => {
+    try {
+      const o = onlemler(girdi);
+      if (o.olasi) throw new Error('Bu GTİP’te ek ticaret önlemi olabilir. Bu önlemler hesaba alınmadan CIF ön hesabı verilmez.');
+      if (tpsaHata || !tpsa) throw new Error(tpsaHata ? 'Ticaret önlemleri kontrol edilemedi. Ön hesap verilmedi.' : 'Ticaret önlemleri yükleniyor.');
+      const s = toplamdanCif(girdi, hedef, hesapla);
+      const rows = [['CIF ön hesabı', s.cif], ...s.vergiler.map(x => [x.ad, x.tutar]),
+        ['Toplam vergi', s.toplamVergi], ['Hesaplanan toplam', s.gerceklesen]];
+      cifSonuc.replaceChildren(...rows.flatMap(([ad, tutar]) => [el('dt', ad), el('dd', tl(tutar))]));
+      cifSonuc.hidden = false;
+      cifDurum.textContent = s.fark === 0n ? 'Hedef toplamla eşleşti.' :
+        'Kuruş yuvarlaması nedeniyle en yakın toplam gösteriliyor. Fark: ' + tl(s.fark < 0n ? -s.fark : s.fark) + '.';
+    } catch(e) { cifDurum.textContent = e.message; }
+  }, 180);
+}
+cifHedef.addEventListener('input', cifOnHesapCiz);
+cifPanel.addEventListener('toggle', cifOnHesapCiz);
+
 // ---------- Canlı çizim ----------
 let kuleOnce = '';
 function ciz() {
   sonuc = hesapla(girdi);
   const s = sonuc, oz = s.ozel, onlem = onlemler(girdi);
   onlemCiz(onlem);
+  cifOnHesapCiz();
   haneCiz();
   $('kur-alani').hidden = girdi.doviz === 'TL'; $('kur-ad').textContent = girdi.doviz;
   $('fob-alan').hidden = girdi.esas !== 'FOB';
@@ -401,6 +431,7 @@ form.addEventListener('submit', e => {
   yeniGirdi(); kalemCiz(i); f.ad.focus({ preventScroll: true });
 });
 function yeniGirdi() {
+  cifHedef.value = '';
   // Tarih, menşe ve mod sonraki kalemde aynı kalır; yeniden yazmak gerekmez.
   const { tarih, tarihElle, mense, birim, giris, esas, doviz, kur } = girdi;
   duzenlenen = -1; girdi = { ...bosGirdi(tarihElle ? tarih : bugun()), tarihElle, mense, birim, giris, esas, doviz, kur, ikiKat: mod === 'gk235' };
@@ -410,6 +441,7 @@ function yeniGirdi() {
 $('sifirla').addEventListener('click', () => { yeniGirdi(); f.ad.focus(); });
 $('vazgec').addEventListener('click', () => { yeniGirdi(); kalemCiz(); });
 function duzenle(i) {
+  cifHedef.value = '';
   duzenlenen = i; girdi = structuredClone(kalemler[i]);
   if (girdi.mense) $('ek-alan').open = true;
   formaYaz(); ciz(); kalemCiz(); altKodlar(girdi.gtip); form.scrollIntoView({ block: 'start' }); f.kiymet.focus({ preventScroll: true });

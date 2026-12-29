@@ -131,6 +131,7 @@ Uygulama: karar destek ekranı, resmî emsal arşivi, karşılaştırma ve anoni
 
 Aynı gün netleşen kapsam: Otomatik kesinti matrahı ve zincir yalnız normal ithalat içindir. Pozitif kültür kesintisi bulunan Vergi Masası hesabı KEMT varakasına aynen taşınmaz. KEMT’in mevcut elle giriş ve matrah kontrolleri değiştirilmez. [Danıştay VDDK E.2025/512, K.2025/708](https://www.danistay.gov.tr/assets/pdf/KararBultenleri/vddk/otuz-alti-sayili-karar-bulteni/2025-512.pdf#page=7) doğrudan KEMT’e ilişkin değildir, ancak kesintinin ithalat vergisi sayılmadığı ayrımını açıklar.
 
+**Vergi Masası, toplamdan CIF (29.12.2026):** Vergiler dâhil hedef toplam girilince mevcut GTİP, işlem tarihi, miktar, menşe ve vergi girdileriyle CIF ve vergi dökümü ön hesap olarak görünsün. Piyasa fiyatının kâr ve yurt içi giderleri otomatik ayrıştırılmaz. Sonuç ana kalemin kıymetini değiştirmez; KEMT’e, kalem listesine ve çıktıya aktarılmaz.
 
 **Sigara ÖTV’si (29.12.2026):** Perakende satış fiyatının neden istendiği ve paket/toplam farkı, Vergi Masası ve KEMT’te giriş alanının yanında açıklansın. Hesap ve oran verisi değişmez.
 
