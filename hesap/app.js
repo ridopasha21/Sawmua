@@ -417,7 +417,7 @@ function ciz() {
   const kl = s.kiymet.tl ? katmanlar(s) : [], imza = kl.map(k => k.key + k.tutar).join();
   if (imza !== kuleOnce || !$('kule').firstChild) { kuleOnce = imza; kuleCiz($('kule'), kl); }
   $('kule').disabled = !kl.length;
-  $('ekle').disabled = aktif;
+  $('ekle').disabled = $('mobil-ekle').disabled = aktif;
   $('ekle').textContent = duzenlenen >= 0 ? 'Değişikliği kaydet' : 'Kalemi ekle';
   $('vazgec').hidden = duzenlenen < 0;
   sakla();

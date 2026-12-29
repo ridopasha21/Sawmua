@@ -260,6 +260,7 @@ test('Gümrüklenmiş değer mobilde ana formu doldurur, temizlenince normal hes
   await expect(page.getByLabel('KDV tutarı (TL)',{exact:true})).not.toHaveValue('');
   await expect(page.locator('#durum')).toContainText('ön hesap');
   await expect(page.locator('#ekle')).toBeDisabled();
+  await expect(page.locator('#mobil-ekle')).toBeDisabled();
   await expect(page.locator('#kalem-bos')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await hedef.clear();
@@ -267,6 +268,7 @@ test('Gümrüklenmiş değer mobilde ana formu doldurur, temizlenince normal hes
   await expect(alan(page,'kiymet')).toHaveValue('1.000,00');
   await expect(page.locator('#deger')).toHaveText(onceki);
   await expect(page.locator('#ekle')).toBeEnabled();
+  await expect(page.locator('#mobil-ekle')).toBeEnabled();
 });
 
 test('Tarih, GK 235/3 veya geçersiz GTİP eski CIF ve vergi toplamını temizler', async ({page}) => {
