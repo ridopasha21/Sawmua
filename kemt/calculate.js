@@ -107,14 +107,17 @@ export function calculateItem(row, input, direction) {
   const chainOrder=[...units,'culture','trt','otvTotal','kdv'];
   const usingAuto=key=>standard&&['trt','otvTotal','kdv'].includes(key)&&applicable(key);
   // 2187 m.1/2-b: ithalatta kültür kesintisi gümrük kıymeti üzerinden hesaplanır.
-  const kiymetVergisi=k=>['gv','igv','emy'].includes(k)||(k==='culture'&&direction==='İthalat');
+  const normalIthalatKultur=input.normalIthalatKultur===true&&direction==='İthalat';
+  const kiymetVergisi=k=>['gv','igv','emy'].includes(k)||(k==='culture'&&normalIthalatKultur);
   const autoBasis=k=>usingAuto(k)||(kiymetVergisi(k)&&applicable(k));
   let starting=null;
   for(const k of chainOrder){
     const [key,label,short]=taxColumns.find(entry=>entry[0]===k);
-    if(key==='trt'&&(primaryBase??otherBase)!==null)
-      // 3065 m.21: uygulanan kültür kesintisi, tescilden önceki ödeme olarak ithalat matrahına girer.
-      starting=(primaryBase??otherBase)+extra+[...units,'culture'].reduce((n,k)=>n+(taxAmounts[k]??0n),0n);
+    if(key==='trt'&&(primaryBase??otherBase)!==null){
+      // 3065 m.21: normal ithalatta uygulanan kesinti, tescilden önceki ödeme olarak matraha girer.
+      starting=(primaryBase??otherBase)+extra+units.reduce((n,k)=>n+(taxAmounts[k]??0n),0n)
+        +(normalIthalatKultur?(taxAmounts.culture??0n):0n);
+    }
     const calc=taxInputs[key] ?? {};
     if(key==='otvTotal'&&input.pureSpecific){
       if(direction!=='İthalat')throw new Error('Bu ÖTV yardımcısı yalnız ithalat içindir.');
@@ -159,6 +162,7 @@ export function calculateItem(row, input, direction) {
           if(!entered(m)&&standard){
             if(starting===null||['gv','igv','trt'].some(k=>taxAmounts[k]===null))
               throw new Error('Özel ÖTV’nin otomatik matrahı için kıymet, GV, İGV ve TRT bandrolünü belirleyin.');
+            if(!normalIthalatKultur&&(taxAmounts.culture??0n)>0n)throw new Error('Kültür kesintisi varsa özel ÖTV’nin doğrulanmış matrahını girin.');
             m=plain(starting+taxAmounts.trt);
           }
           base=decimal(m,'ÖTV hariç ithalat KDV matrahı',{positive:true});
@@ -189,6 +193,7 @@ export function calculateItem(row, input, direction) {
         if(!entered(importBase)&&standard){
           if(starting===null||['gv','igv','trt'].some(k=>taxAmounts[k]===null))
             throw new Error('Bira ÖTV’sinin otomatik matrahı için kıymet, GV, İGV ve TRT bandrolünü belirleyin.');
+          if(!normalIthalatKultur&&(taxAmounts.culture??0n)>0n)throw new Error('Kültür kesintisi varsa bira ÖTV’sinin doğrulanmış matrahını girin.');
           importBase=plain(starting+taxAmounts.trt);
         }
         const base=decimal(importBase,'ÖTV hariç ithalat KDV matrahı',{positive:true});
@@ -226,6 +231,7 @@ export function calculateItem(row, input, direction) {
       if(tarimPayiBekler&&key!=='trt')waiting.push('tarım payı (EMY satırı)');
       if(input.useTariff&&waiting.length)
         throw new Error(label+': Otomatik matrah için eksik: '+waiting.join(', ')+'. Uygulanmayan vergi için 0 yazın.');
+      if(!normalIthalatKultur&&(taxAmounts.culture??0n)>0n)throw new Error(label+': Kültür kesintisi girildiğinde doğrulanmış matrahı veya tutarı elle girin.');
       basis=starting;
       if(basis!==null&&key!=='trt')basis+=taxAmounts.trt??0n;
       if(basis!==null&&key==='kdv'){

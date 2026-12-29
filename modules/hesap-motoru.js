@@ -372,7 +372,7 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
 
   // 5) Motor. Tam zincir kurulamıyorsa (ör. GV belirsizse) bilinen vergiler yine gösterilir; KDV uydurulmaz.
   const satir = { description: g.ad?.trim() || 'Eşya', model: '', gtip: tamKod ? noktali(d) : '', quantity: olcu(g.miktar), unit: g.birim?.trim() || 'adet', fob: '' };
-  const istek = { directValue: '', unitValue: '', unitFob: '', cif: '', freight: '', insurance: '', zeroCosts: false, standardImport: true, vatExtras: '', complete: false,
+  const istek = { directValue: '', unitValue: '', unitFob: '', cif: '', freight: '', insurance: '', zeroCosts: false, standardImport: true, normalIthalatKultur: true, vatExtras: '', complete: false,
     useTariff: oto, manualTariff: false, pureSpecific: false, ozelOtv: false, taxDate: tarih, mense: g.mense || '', gvMense: mk?.gv ?? null, taxes: vergiler, ...ek };
   if (kiymet.tl) { if (g.esas === 'CIF') istek.cif = kiymet.tl; else satir.fob = kiymet.tl; }
   try {
@@ -465,6 +465,8 @@ export function kemtSatiri(s) {
   if (!s.tamam) throw new Error('Eksik vergisi olan kalem KEMT’e aktarılamaz.');
   // KEMT her zaman “Diğer Ülkeler” oranını kullanır (proje sahibinin kararı, 22.12.2026); ülke oranıyla hesaplanmış kalem geçirilmez.
   if (s.istek.mense) throw new Error('KEMT’te menşe yok; kalemi Diğer Ülkeler oranıyla hesaplayıp aktar.');
-  const { culture } = s.istek.taxes, { gvMense, mense, ...istek } = s.istek;
+  if ((s.satirlar.find(x => x.key === 'culture')?.tutar ?? 0n) > 0n)
+    throw new Error('Kültür kesintisi içeren normal ithalat hesabı KEMT’e aynen aktarılamaz. KEMT varakasında gümrüklenmiş değeri dosyanın dayanağına göre ayrı hesapla.');
+  const { culture } = s.istek.taxes, { gvMense, mense, normalIthalatKultur, ...istek } = s.istek;
   return { ...s.satir, ...s.alanlar, _savedCalc: { ...istek, cultureAutoZero: culture?.amount === '0', ...(s.kurOnHesap ? { avroKuru: s.satirlar.filter(x => x.kurOneri).map(x => [x.key, x.kurOneri.kur, kurusYaz(x.tutar)].join(':')).join('|') } : {}) }, _calcDirection: 'İthalat', _calcStale: false };
 }
