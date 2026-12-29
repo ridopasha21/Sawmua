@@ -237,6 +237,8 @@ test('Toplamdan CIF ön hesabı mobilde 1.500 TL hedefi çözer, ana kaleme yazm
   await expect(alan(page,'kiymet')).toHaveValue('');
   await expect(page.locator('#kalem-bos')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.locator('#ek-alan > summary').press('Enter');
+  await expect(page.locator('#ek-alan')).toHaveAttribute('open','');
   await alan(page,'tarih').fill('2027-01-05');
   await expect(cikti).toBeHidden();
   await expect(page.locator('#cif-onhesap-durum')).toContainText('Önce eksik girdileri tamamla');
