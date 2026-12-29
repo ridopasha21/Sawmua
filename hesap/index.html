@@ -39,8 +39,8 @@
 <label data-ozel="hacim">Kap hacmi (ml)<input name="hacim" inputmode="decimal" maxlength="12" placeholder="700"></label>
 <label data-ozel="derece">Alkol derecesi (%)<input name="derece" inputmode="decimal" maxlength="8" placeholder="40"></label>
 <label data-ozel="miktar"><span id="vergi-miktar-ad">Net gram</span><input name="vergiMiktar" inputmode="decimal" maxlength="16"></label>
-<label data-ozel="psf">Perakende satış fiyatı (TL)<span class="ekli"><input name="psf" inputmode="decimal" maxlength="20"><select name="psfTuru" aria-label="Fiyatın kapsamı"><option value="toplam">toplam</option><option value="paket">1 paket</option></select></span></label>
-</div><p id="ozel-not" class="muted"></p></fieldset>
+<label data-ozel="psf">Perakende satış fiyatı (TL)<span class="ekli"><input name="psf" inputmode="decimal" maxlength="20" aria-describedby="psf-yardim"><select name="psfTuru" aria-label="Fiyatın kapsamı" aria-describedby="psf-yardim"><option value="toplam">toplam</option><option value="paket">1 paket</option></select></span></label>
+</div><p id="psf-yardim" class="muted" data-ozel="psf" hidden>Nispi ÖTV, CIF’ten değil, Türkiye’de tüketiciye uygulanan perakende satış fiyatından hesaplanır. Sistem nispi ve asgari maktu tutardan büyük olana varsa maktu ÖTV’yi ekler. “1 paket”i seçersen tek paketin, “toplam”ı seçersen bütün paketlerin satış fiyatını yaz. Paket seçeneği yoksa toplam fiyatı gir. <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4760.htm" target="_blank" rel="noopener noreferrer">4760 m.11/4–5</a>.</p><p id="ozel-not" class="muted"></p></fieldset>
 <fieldset id="ozgul-alan" class="ozel-alan" hidden><legend>Gümrük vergisi ölçüleri</legend>
 <div class="alanlar">
 <label><span id="ozgul-olcu-ad">Miktar</span><input name="gvOlcu" inputmode="decimal" maxlength="16"></label>

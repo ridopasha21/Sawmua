@@ -130,3 +130,6 @@ Uygulama: karar destek ekranı, resmî emsal arşivi, karşılaştırma ve anoni
 **Vergi Masası (29.12.2026):** Kültür kesintisine yalnız oran yazıldığında ithalat matrahı gümrük kıymetinden gelsin. Kesinti, standart zincirde sonraki matrahları silmek yerine hesabı güncellesin. Elle girilen matrah ve tutarlar korunsun.
 
 Aynı gün netleşen kapsam: Otomatik kesinti matrahı ve zincir yalnız normal ithalat içindir. Pozitif kültür kesintisi bulunan Vergi Masası hesabı KEMT varakasına aynen taşınmaz. KEMT’in mevcut elle giriş ve matrah kontrolleri değiştirilmez. [Danıştay VDDK E.2025/512, K.2025/708](https://www.danistay.gov.tr/assets/pdf/KararBultenleri/vddk/otuz-alti-sayili-karar-bulteni/2025-512.pdf#page=7) doğrudan KEMT’e ilişkin değildir, ancak kesintinin ithalat vergisi sayılmadığı ayrımını açıklar.
+
+
+**Sigara ÖTV’si (29.12.2026):** Perakende satış fiyatının neden istendiği ve paket/toplam farkı, Vergi Masası ve KEMT’te giriş alanının yanında açıklansın. Hesap ve oran verisi değişmez.

@@ -125,7 +125,8 @@
 <div id="calc-otv-guide" class="muted"></div>
 <div class="fields" id="calc-cig-fields" hidden>
 <label>Toplam sigara adedi<input type="number" name="exciseCount" min="1" step="1"></label>
-<label>Toplam perakende satış fiyatı (TL)<input type="number" name="exciseRetail" min="0" step="0.01"></label>
+<label>Toplam perakende satış fiyatı (TL)<input type="number" name="exciseRetail" min="0" step="0.01" aria-describedby="kemt-sigara-psf-yardim"></label>
+<small id="kemt-sigara-psf-yardim">Nispi ÖTV, CIF’ten değil, Türkiye’deki nihai satış fiyatından hesaplanır. Bir paketin fiyatını paket sayısıyla çarpıp toplamı yaz. Sistem nispi ve asgari maktu tutardan büyük olana varsa maktu ÖTV’yi ekler. <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4760.htm" target="_blank" rel="noopener noreferrer">4760 m.11/4–5</a>.</small>
 </div>
 <div class="fields" id="calc-beer-fields" hidden>
 <label>Toplam bira hacmi (L)<input type="number" name="exciseLitres" min="0" step="any"></label>
@@ -154,7 +155,8 @@
 <label data-ozel="litre">Toplam hacim (L)<input type="number" name="ozelLitre" min="0" step="any"></label>
 <label data-ozel="derece">Alkol derecesi (%)<input type="number" name="ozelDerece" min="0" max="100" step="any"></label>
 <label data-ozel="alkol">ÖTV hariç ithalat KDV matrahı (TL; standart ithalatta boş bırakılırsa hesaplanır)<input type="number" name="ozelMatrah" min="0" step="0.01"></label>
-<label data-ozel="tutun">Toplam perakende satış fiyatı (TL)<input type="number" name="ozelPsf" min="0" step="0.01"></label>
+<label data-ozel="tutun">Toplam perakende satış fiyatı (TL)<input type="number" name="ozelPsf" min="0" step="0.01" aria-describedby="kemt-tutun-psf-yardim"></label>
+<small data-ozel="tutun" id="kemt-tutun-psf-yardim">III/B’de nispi ÖTV için CIF değil, nihai tüketiciye satış fiyatı esas alınır. Kalemdeki bütün ürünlerin satış fiyatını topla. <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4760.htm" target="_blank" rel="noopener noreferrer">4760 m.11/4–5</a>.</small>
 <label data-ozel="tutun">Maktu ÖTV (TL/ambalaj, varsa)<input type="number" name="ozelMaktu" min="0" step="any"></label>
 <label data-ozel="tutun">Maktu vergi birimi sayısı (sigarada 20 adet, tütünde 50 gram = 1 birim)<input type="number" name="ozelMaktuAdet" min="0" step="any"></label>
 <label>Resmî kaynak (Karar sayısı, liste sıra no)<input name="ozelKaynak" maxlength="170"></label>
