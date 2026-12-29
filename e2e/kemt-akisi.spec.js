@@ -200,7 +200,7 @@ test('KEMT yedeği: eklenen ürünler eski aramayla gizlenmez, katalog toplamı 
   await expect(page.locator('#bank-count')).toHaveText('12 kayıt');
   const products=page.locator('#bank-products');
   await expect(products.locator('article')).toHaveCount(10);
-  await products.getByRole('button',{name:'Sonraki sayfa',exact:true}).click();
+  await products.getByRole('navigation',{name:'Ürün kataloğu sayfaları'}).first().getByRole('button',{name:'Sonraki sayfa',exact:true}).click();
   await expect(products.locator('article')).toHaveCount(2);
   await page.locator('#bank-search').fill('kalem 12');
   await expect(page.locator('#bank-count')).toHaveText('1 / 12 kayıt');
