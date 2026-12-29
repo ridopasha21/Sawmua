@@ -205,3 +205,21 @@ test('Aynı kalem KEMT’e ikinci kez uyarısız aktarılmaz; 235/3 işareti Gen
   await page.getByRole('button', { name: 'Yine de aktar' }).click(); await page.waitForURL('**/kemt/');
   await expect.poll(adet).toBe(2);
 });
+
+test('Telefonun kültür kesintisi oranı girilince otomatik matrahlar kaybolmaz', async ({ page }) => {
+  await page.goto('/hesap/');
+  await alan(page, 'gtip').fill('8517.13.00.00.00');
+  await alan(page, 'kiymet').fill('10000');
+  const gir = (ad,oran) => page.getByLabel(ad + ' oranı (%)',{exact:true}).fill(oran);
+  for (const [ad,oran] of [['GV','5'],['İGV','0'],['TRT bandrolü','12'],['KDV','20']]) await gir(ad,oran);
+  const tutar = ad => page.getByLabel(ad + ' tutarı (TL)',{exact:true});
+  await tutar('ÖTV').fill('5000');
+  await gir('Kültür kesintisi','1,2');
+  await expect(tutar('Kültür kesintisi')).toHaveValue('120,00');
+  await expect(tutar('TRT bandrolü')).toHaveValue('1.274,40');
+  await expect(tutar('ÖTV')).toHaveValue('5000');
+  await expect(tutar('KDV')).toHaveValue('3.378,88');
+  const matrah = ad => page.getByLabel(ad + ' matrahı (TL)',{exact:true});
+  await expect(matrah('Kültür kesintisi')).toHaveAttribute('placeholder','10.000,00');
+  await expect(matrah('KDV')).toHaveAttribute('placeholder','16.894,40');
+});

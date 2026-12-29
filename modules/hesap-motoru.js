@@ -1,7 +1,7 @@
 // Vergi Masası’nın DOM’suz hesap katmanı. Vergi hesabını kendisi yapmaz: girdiyi KEMT’in motoruna
 // (kemt/calculate.js) hazırlar, hangi verginin hangi kaynaktan geldiğini ve neyin eksik olduğunu bildirir.
 // Kural: bilinmeyen oran sıfır sayılmaz; elle girilen değer her zaman önceliklidir.
-import { calculateItem } from '../kemt/calculate.js?v=kdv-matrah-onayi';
+import { calculateItem } from '../kemt/calculate.js?v=kultur-matrahi';
 import { asTl, cents } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { birimCarpimi, kulceKodu } from '../kemt/birim.js';
 import { validDate } from '../hesaplama.js';
@@ -372,7 +372,7 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
 
   // 5) Motor. Tam zincir kurulamıyorsa (ör. GV belirsizse) bilinen vergiler yine gösterilir; KDV uydurulmaz.
   const satir = { description: g.ad?.trim() || 'Eşya', model: '', gtip: tamKod ? noktali(d) : '', quantity: olcu(g.miktar), unit: g.birim?.trim() || 'adet', fob: '' };
-  const istek = { directValue: '', unitValue: '', unitFob: '', cif: '', freight: '', insurance: '', zeroCosts: false, standardImport: true, vatExtras: '', complete: false,
+  const istek = { directValue: '', unitValue: '', unitFob: '', cif: '', freight: '', insurance: '', zeroCosts: false, standardImport: true, normalIthalatKultur: true, vatExtras: '', complete: false,
     useTariff: oto, manualTariff: false, pureSpecific: false, ozelOtv: false, taxDate: tarih, mense: g.mense || '', gvMense: mk?.gv ?? null, taxes: vergiler, ...ek };
   if (kiymet.tl) { if (g.esas === 'CIF') istek.cif = kiymet.tl; else satir.fob = kiymet.tl; }
   try {
@@ -415,9 +415,9 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
     if (!ana && n === null && !bekleyen[key]) continue;
     const reh = rehber.find(x => x.kind === TUR[key]);
     const oncul = key === 'kdv' && (bekleyen.otvTotal || bekleyen.gv || bekleyen.igv || tarimEksik || (r && tutar('otvTotal') === null));
-    const kulturVar = (tutar('culture') ?? 0n) > 0n && ['trt', 'otvTotal', 'kdv'].includes(key);
-    const neden = bekleyen[key] ?? (kulturVar ? 'Kültür kesintisi varken matrah otomatik kurulmaz; doğruladığın matrahı ya da tutarı yaz.' : !oto ? 'Oran kaydı yok; oranı veya tutarı yaz.' : elleMi(key) && motorHatasi ? motorHatasi
-      : reh && !elleMi(key) ? reh.message : bilgi[key].kaynak === 'eksik' ? 'Doğrulanmış oran kaydı yok; oranı veya tutarı yaz.' : oncul ? 'KDV matrahı için önce diğer vergiler belirlenmeli.' : motorHatasi || 'Hesap bekliyor.');
+    const satirHatasi = motorHatasi.startsWith(VERGI_ADI[key] + ':') ? motorHatasi : '';
+    const neden = bekleyen[key] ?? (satirHatasi ? satirHatasi : !oto ? 'Oran kaydı yok; oranı veya tutarı yaz.'
+      : reh && !elleMi(key) ? reh.message : bilgi[key].kaynak === 'eksik' ? 'Doğrulanmış oran kaydı yok; oranı veya tutarı yaz.' : oncul ? 'KDV matrahı için önce diğer vergiler belirlenmeli.' : 'Gerekli girdiler tamamlanınca hesaplanır.');
     const ad = key === 'emy' && (tarim || tarimPayiElle) ? 'Tarım payı' : VERGI_ADI[key];
     sonuc.satirlar.push({ key, ad, tutar: n, matrah: t?.basis || '', oran: t?.rate ?? '', oranMetni: bilgi[key].metin ?? (t?.rate ? yuzde(t.rate) : ''),
       kaynak: n === null ? 'eksik' : bilgi[key].kaynak, dayanak: bilgi[key].dayanak ?? '', url: bilgi[key].url ?? '', donem: bilgi[key].donem ?? '', not: t?.notes ?? '', neden: n === null ? neden : '',
@@ -437,8 +437,8 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
         istek.complete = true;
         const [gv, igv, otv, kdv] = ['gv', 'igv', 'otvTotal', 'kdv'].map(tutar);
         const x = ikiKat({ tamam: true, gv: kurusYaz(gv), igv: kurusYaz(igv), otv: kurusYaz(otv), kdv: kurusYaz(kdv), toplam: kurusYaz(gv + igv + otv + kdv) });
-        sonuc.ikiKat = { gv: cents(x.gv), igv: cents(x.igv), otvTotal: cents(x.otv), kdv: cents(x.kdv), toplam: cents(x.toplam), yalnizGvIgv: cents(x.yalnizGvIgv), not: x.not,
-          disarida: ['emy', 'trt', 'culture', 'otherTax'].filter(k => (tutar(k) ?? 0n) > 0n).map(k => VERGI_ADI[k]) };
+        if ((tutar('culture') ?? 0n) === 0n) sonuc.ikiKat = { gv: cents(x.gv), igv: cents(x.igv), otvTotal: cents(x.otv), kdv: cents(x.kdv), toplam: cents(x.toplam), yalnizGvIgv: cents(x.yalnizGvIgv), not: x.not,
+          disarida: ['emy', 'trt', 'otherTax'].filter(k => (tutar(k) ?? 0n) > 0n).map(k => VERGI_ADI[k]) };
       }
     }
     sonuc.alanlar ??= r.fields;
@@ -465,6 +465,8 @@ export function kemtSatiri(s) {
   if (!s.tamam) throw new Error('Eksik vergisi olan kalem KEMT’e aktarılamaz.');
   // KEMT her zaman “Diğer Ülkeler” oranını kullanır (proje sahibinin kararı, 22.12.2026); ülke oranıyla hesaplanmış kalem geçirilmez.
   if (s.istek.mense) throw new Error('KEMT’te menşe yok; kalemi Diğer Ülkeler oranıyla hesaplayıp aktar.');
-  const { culture } = s.istek.taxes, { gvMense, mense, ...istek } = s.istek;
+  if ((s.satirlar.find(x => x.key === 'culture')?.tutar ?? 0n) > 0n)
+    throw new Error('Kültür kesintisi içeren normal ithalat hesabı KEMT’e aynen aktarılamaz. KEMT varakasında gümrüklenmiş değeri dosyanın dayanağına göre ayrı hesapla.');
+  const { culture } = s.istek.taxes, { gvMense, mense, normalIthalatKultur, ...istek } = s.istek;
   return { ...s.satir, ...s.alanlar, _savedCalc: { ...istek, cultureAutoZero: culture?.amount === '0', ...(s.kurOnHesap ? { avroKuru: s.satirlar.filter(x => x.kurOneri).map(x => [x.key, x.kurOneri.kur, kurusYaz(x.tutar)].join(':')).join('|') } : {}) }, _calcDirection: 'İthalat', _calcStale: false };
 }

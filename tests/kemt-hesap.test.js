@@ -130,3 +130,12 @@ test('KEMT: ziynette otomatik KDV eksik külçe verisiyle yalnız ön hesap, tam
   const unworked=calculateItem({...gold,gtip:'7108.12.00.00.00'},r,'İthalat');
   assert.equal(unworked.fields.kdv,'');
 });
+
+test('Pozitif kültür kesintisi, standart TRT, nispi ÖTV ve KDV matrahlarına bir kez girer',()=>{
+  const row={description:'Kurgusal nispi ÖTV eşyası',unit:'adet',quantity:'1'};
+  const actual=calculateItem(row,{cif:'10000',standardImport:true,normalIthalatKultur:true,complete:true,taxes:{
+    gv:{rate:'5'},igv:{amount:'0'},culture:{rate:'1.2'},trt:{rate:'12'},otvTotal:{rate:'50'},kdv:{rate:'20'}
+  }},'İthalat');
+  assert.deepEqual([actual.fields.culture,actual.fields.trt,actual.fields.otvTotal,actual.fields.kdv,actual.fields.value],
+    ['120,00','1274,40','5947,20','3568,32','21409,92']);
+});

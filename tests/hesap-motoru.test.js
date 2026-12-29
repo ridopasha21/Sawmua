@@ -101,3 +101,25 @@ test('denatüre etil alkolde içki ÖTV’si yazılmaz: ÖTV ve KDV eksik kalır
   }
   assert.equal(t(h({ ...x, gtip: '2207.20.00.10.15' }), 'otvTotal'), '21.388,11');
 });
+
+test('Telefon: yalnız kültür kesintisi oranı girilince matrah gümrük kıymeti olur; bandrol ve KDV güncellenir, girilen ÖTV tutarı korunur', () => {
+  // Kurgusal GV/İGV ve elle seçilmiş telefon ÖTV tutarı. Tarife oranı testi değildir.
+  const elle = {gv:{oran:'5'},igv:{oran:'0'},trt:{oran:'12'},otvTotal:{tutar:'5000'},kdv:{oran:'20'}};
+  const g = {gtip:'8517.13.00.00.00',kiymet:'10000',elle};
+  const once = h({...g,elle:{...elle,culture:{tutar:'0'}}});
+  const s = h({...g,elle:{...elle,culture:{oran:'1,2'}}});
+  const satir = (sonuc,key) => sonuc.satirlar.find(x=>x.key===key);
+  assert.equal(satir(once,'trt').matrah,'10500,00');
+  assert.deepEqual(['culture','trt','otvTotal','kdv'].map(k=>[satir(s,k).matrah,t(s,k)]), [
+    ['10000,00','120,00'],['10620,00','1.274,40'],['','5.000,00'],['16894,40','3.378,88']]);
+  assert.equal(s.tamam,true);
+  assert.equal(asTl(s.deger),'20.273,28');
+  assert.equal(s.ikiKat,null);
+  assert.ok(once.ikiKat);
+  assert.throws(()=>kemtSatiri(s),/KEMT’e aynen aktarılamaz/);
+  assert.equal(kemtSatiri(once)._savedCalc.normalIthalatKultur,undefined);
+  const manual = h({...g,elle:{...elle,culture:{oran:'1,2',matrah:'8000'},kdv:{oran:'20',matrah:'1000'}}});
+  assert.equal(t(manual,'culture'),'96,00'); assert.equal(t(manual,'kdv'),'200,00');
+  const withoutRate = h(g);
+  assert.equal(t(withoutRate,'culture'),null); assert.equal(withoutRate.tamam,false);
+});
