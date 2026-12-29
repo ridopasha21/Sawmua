@@ -65,3 +65,20 @@ test('KEMT CIF türü miktar değişirken, Excel/JSON yedeğinde ve eski kaydı 
   assert.equal(readBank(old)[0].id,r.id);
   assert.equal(makeItem(readBank(old)[0],'2',r.date).value,'2640,00');
 });
+
+test('KEMT havuzu: yalnız açıkça girilen sıfır ÖTV miktarla güvenle yeniden kullanılır', async()=>{
+  const {fromKemt}=await import('../modules/tax-bank.js');
+  const {calculateItem}=await import('../kemt/calculate.js');
+  const row={description:'Örnek',gtip:'9608.10.10.10.00',quantity:'1',unit:'adet'};
+  const request={cif:'1000',taxDate:'2026-12-17',standardImport:true,complete:true,
+    taxes:{gv:{rate:'10'},igv:{rate:'0'},otvTotal:{amount:'0'},kdv:{rate:'20'},trt:{amount:'0'},culture:{amount:'0'}}};
+  const calc=req=>calculateItem(row,req,'İthalat');
+  const recipe=fromKemt(row.description,row,request,calc(request));
+  assert.deepEqual(recipe.rates.otvTotal,{rate:'0',source:'Kullanıcı girişi',since:''});
+  const doubled=makeItem(recipe,'2',recipe.date);
+  assert.deepEqual([doubled.cif,doubled.otvTotal,doubled.kdv],['2000,00','0,00','440,00']);
+  for(const amount of ['', '80']){
+    const variant={...request,taxes:{...request.taxes,otvTotal:{amount}}};
+    assert.throws(()=>fromKemt(row.description,row,variant,calc(variant)),/ÖTV: Havuz için oranla/);
+  }
+});

@@ -153,3 +153,33 @@ test('KEMT: DTÖ üyeliğine bağlı GV kendiliğinden dolmaz, elle yazılınca 
   await field('gv-rate').fill('20');
   await expect(field('gv-rate')).toHaveValue('20');
 });
+
+test('KEMT: açık sıfır ÖTV ile kaydet, havuzdan gör ve Vergi Masası’ndan varakaya dön', async ({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const dialog=page.locator('#row-dialog');
+  const field=name=>dialog.locator(`input[name="${name}"]`);
+  await field('description').fill('ÖTV uygulanmayan kalem');
+  await field('taxDate').fill(taxDate);
+  await field('quantity').fill('1');
+  await field('unit').fill('adet');
+  await field('directValue').fill('1000');
+  await field('gtip').fill('9608.10.10.10.00');
+  await dialog.getByRole('option',{name:/9608\.10\.10\.10\.00/}).click();
+  await expect(field('otvTotal-rate')).toHaveValue('0');
+  await field('otvTotal-rate').fill('');
+  await field('otvTotal-amount').fill('0');
+  await dialog.getByRole('button',{name:'Hesapla',exact:true}).click();
+  await expect(dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true})).toBeEnabled();
+  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await expect(page.locator('#status')).toContainText('havuza eklendi');
+  await page.locator('#tax-bank > summary').click();
+  const products=page.locator('#bank-products');
+  await expect(products.getByRole('heading',{name:'ÖTV uygulanmayan kalem'})).toBeVisible();
+  await page.getByRole('link',{name:'Vergi Masası’nda hesapla',exact:true}).click();
+  await expect(page).toHaveURL(/\/hesap\/$/);
+  await page.getByRole('link',{name:'KEMT varakasına dön',exact:true}).click();
+  await expect(page).toHaveURL(/\/kemt\/$/);
+  await expect(page.locator('#lines tbody tr')).toHaveCount(1);
+  await expect(products.getByRole('heading',{name:'ÖTV uygulanmayan kalem'})).toBeVisible();
+});

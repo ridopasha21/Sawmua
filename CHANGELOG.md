@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 29.12.2026: KEMT’e dönüş ve ürün havuzu
+
+- Vergi Masası’na doğrudan KEMT dönüşü eklendi. Uygulanmayan ÖTV için açıkça girilen 0 TL, yeniden hesaplanabilir kalemin havuza kaydını engellemez.
+
 ## 28.12.2026: Akademi'de içerik düzeltmeleri
 
 - 38 soru, ilgili anlatımlar ve iki sözlü sınav örneği resmî metne göre düzeltildi (Gümrük Kanunu cezaları, 5607, 657 refakat izni, 2577 istinaf, 3628, 4982, olağanüstü hâl süresi, Gümrük Yönetmeliği). Tümden değişen beş soru yeni numara aldı (`-v2`).
