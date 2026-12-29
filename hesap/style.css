@@ -122,12 +122,8 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);c
 .masa-form .belge-onay{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px}.masa-form .belge-onay[hidden]{display:none}.masa-form .belge-onay>input{flex:none;width:20px;height:20px;min-height:0;margin:0}
 @media(max-width:640px){#ek-alan .belge-alanlari{grid-template-columns:repeat(2,minmax(0,1fr))}#ek-alan .belge-alanlari label:last-child{grid-column:1/-1}}
 
-.cif-onhesap{background:var(--konsol-alan);border:1px solid var(--konsol-cizgi);border-radius:12px;padding:10px 12px;min-width:0}
-.cif-onhesap summary{cursor:pointer;font-weight:700;min-height:32px}
-.cif-onhesap p{font-size:.85rem;line-height:1.4;color:var(--konsol-muted);margin:6px 0}
-.cif-onhesap a{color:inherit;text-decoration:underline}
-.cif-onhesap label{display:block;margin-top:10px;font-size:.87rem}
-.cif-onhesap input{box-sizing:border-box;width:100%;min-height:44px;margin-top:4px;background:var(--konsol);color:var(--konsol-fg);font-variant-numeric:tabular-nums}
-.cif-onhesap dl:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:.88rem;margin:8px 0}
-.cif-onhesap dl dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
-.cif-onhesap dl :is(dt,dd):first-of-type,.cif-onhesap dl :is(dt,dd):nth-last-child(-n+2){font-weight:700}
+.cif-onhesap{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;margin-bottom:10px}
+.cif-onhesap p{font-size:.85rem;line-height:1.4;margin:6px 0}
+.cif-onhesap label{display:block;font-weight:700;font-size:.9rem}
+.cif-onhesap input{box-sizing:border-box;width:100%;min-height:44px;margin-top:4px;font-variant-numeric:tabular-nums}
+.hedeften-hesap #kur-not{display:none}

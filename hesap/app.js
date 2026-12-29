@@ -155,7 +155,7 @@ const avroKurlari = Object.fromEntries([['gvKur', 'gv-kur-not'], ['tpKur', 'tp-k
   return [ad, x];
 }));
 function avroKuru(ad, acik) {
-  const x = avroKurlari[ad], gun = acik && girdi.doviz !== 'EUR' ? girdi.tarih : '';
+  const x = avroKurlari[ad], gun = acik && (hedeftenHesap() || girdi.doviz !== 'EUR') ? girdi.tarih : '';
   if (x.gun === gun) return;
   x.gun = gun; x.alan.guncelle();
 }
@@ -190,6 +190,7 @@ form.addEventListener('input', e => {
   if (n === 'atr' || n === 'belge') { girdi[n] = n === 'atr' ? e.target.value === 'var' : e.target.value; girdi.belgeOnay = false; belgeDegisti(); } // Başka belge yeniden teyit ister.
   if (n === 'belgeOnay') { girdi.belgeOnay = e.target.checked; belgeDegisti(); }
   if (n === 'gvKur' || n === 'tpKur') girdi[n + 'Oneri'] = false;
+  if (e.target === cifHedef) { ciz(); return; }
   if (METIN.includes(n) || n === 'tpSart') girdi[n] = e.target.value;
   else if (n === 'esas' || n === 'giris') girdi[n] = f[n].value;
   else if (n === 'masrafYok') girdi.masrafYok = e.target.checked;
@@ -203,7 +204,7 @@ form.addEventListener('input', e => {
 // Para alanları terk edilince okunur biçime gelir (1250.5 → 1.250,50); değer değişmez.
 form.addEventListener('focusout', e => {
   if (!['kiymet', 'navlun', 'sigorta', 'psf', 'ek', 'diger'].includes(e.target.name) || !e.target.value.trim()) return;
-  if (e.target.name === 'kiymet' && girdi.giris === 'birim') return;
+  if (e.target.name === 'kiymet' && (hedeftenHesap() || girdi.giris === 'birim')) return;
   try { girdi[e.target.name] = e.target.value = asTl(cents(e.target.value)); } catch {}
 });
 for (const b of document.querySelectorAll('[data-kulce]')) b.addEventListener('click', () => { girdi.kdvDusumsuz = b.dataset.kulce === 'dusumsuz'; ciz(); });
@@ -292,44 +293,51 @@ function gecenCiz() {
 }
 $('gecen-yil-dugme').addEventListener('click', () => { girdi.gecenYil = !girdi.gecenYil; ciz(); });
 
-// Ön hesap ana kalemin kıymetini değiştirmez. Girdiler değişince eski sonuç gösterilmez.
-const cifPanel = $('cif-onhesap'), cifHedef = $('cif-hedef'), cifDurum = $('cif-onhesap-durum'), cifSonuc = $('cif-onhesap-sonuc');
-let cifBekleme;
-function cifOnHesapCiz() {
-  clearTimeout(cifBekleme);
-  cifSonuc.hidden = true;
-  cifSonuc.replaceChildren();
-  const hedef = cifHedef.value.trim();
-  if (!cifPanel.open || !hedef) { cifDurum.textContent = ''; return; }
-  cifDurum.textContent = 'Ön hesap hazırlanıyor…';
-  cifBekleme = setTimeout(() => {
-    try {
-      const o = onlemler(girdi);
-      if (o.olasi) throw new Error('Bu GTİP’te ek ticaret önlemi olabilir. Bu önlemler hesaba alınmadan CIF ön hesabı verilmez.');
-      if (tpsaHata || !tpsa) throw new Error(tpsaHata ? 'Ticaret önlemleri kontrol edilemedi. Ön hesap verilmedi.' : 'Ticaret önlemleri yükleniyor.');
-      const s = toplamdanCif(girdi, hedef, hesapla);
-      const rows = [['CIF ön hesabı', s.cif], ...s.vergiler.map(x => [x.ad, x.tutar]),
-        ['Toplam vergi', s.toplamVergi], ['Hesaplanan toplam', s.gerceklesen]];
-      cifSonuc.replaceChildren(...rows.flatMap(([ad, tutar]) => [el('dt', ad), el('dd', tl(tutar))]));
-      cifSonuc.hidden = false;
-      cifDurum.textContent = s.fark === 0n ? 'Hedef toplamla eşleşti.' :
-        'Kuruş yuvarlaması nedeniyle en yakın toplam gösteriliyor. Fark: ' + tl(s.fark < 0n ? -s.fark : s.fark) + '.';
-    } catch(e) { cifDurum.textContent = e.message; }
-  }, 180);
+// Hedef girilince aynı formda CIF ve vergiler görünür. Ön hesap, elle girilen
+// kıymeti ve teslim şeklini ezmez; normal kalem kayıtlarına da aktarılmaz.
+const cifHedef = $('cif-hedef'), cifDurum = $('cif-onhesap-durum');
+const hedeftenHesap = () => Boolean(cifHedef.value.trim());
+function cifGirdi(kiymet = '') {
+  return { ...girdi, kiymet, doviz: 'TL', kur: '', esas: 'CIF', giris: 'toplam', navlun: '', sigorta: '', masrafYok: false };
 }
-cifHedef.addEventListener('input', cifOnHesapCiz);
-cifPanel.addEventListener('toggle', cifOnHesapCiz);
+function cifHesapCiz(aktif, onlem) {
+  cifDurum.hidden = !aktif;
+  form.classList.toggle('hedeften-hesap', aktif);
+  f.kiymet.readOnly = aktif;
+  f.doviz.disabled = aktif;
+  for (const n of ['esas', 'giris']) for (const radio of f[n]) radio.disabled = aktif;
+  const tur = aktif ? cifGirdi() : girdi;
+  f.doviz.value = tur.doviz; f.esas.value = tur.esas; f.giris.value = tur.giris;
+  $('kiymet-etiket').textContent = aktif ? 'CIF ön hesabı' : 'Kıymet';
+  if (!aktif) {
+    if (document.activeElement !== f.kiymet) f.kiymet.value = girdi.kiymet;
+    return { sonuc: hesapla(girdi) };
+  }
+  let s, mesaj = '';
+  try {
+    if (onlem.olasi) throw new Error('Bu GTİP’te ek ticaret önlemi olabilir. Önlem netleşmeden CIF hesaplanmaz.');
+    if (tpsaHata || !tpsa) throw new Error(tpsaHata ? 'Ticaret önlemleri kontrol edilemedi. CIF hesaplanmadı.' : 'Ticaret önlemleri yükleniyor.');
+    s = toplamdanCif(girdi, cifHedef.value.trim(), hesapla);
+    mesaj = s.fark === 0n ? 'Girilen toplamla eşleşti.' :
+      'En yakın toplam: ' + tl(s.gerceklesen) + '. Yuvarlama farkı: ' + tl(s.fark < 0n ? -s.fark : s.fark) + '.';
+  } catch (e) { mesaj = e.message; }
+  const kiymet = s ? asTl(s.cif) : '';
+  if (f.kiymet.value !== kiymet) f.kiymet.value = kiymet;
+  if (cifDurum.textContent !== mesaj) cifDurum.textContent = mesaj;
+  return { sonuc: hesapla(cifGirdi(kiymet)), bulundu: Boolean(s) };
+}
 
 // ---------- Canlı çizim ----------
 let kuleOnce = '';
 function ciz() {
-  sonuc = hesapla(girdi);
-  const s = sonuc, oz = s.ozel, onlem = onlemler(girdi);
+  const aktif = hedeftenHesap(), onlem = onlemler(girdi);
+  const { sonuc: s, bulundu } = cifHesapCiz(aktif, onlem);
+  sonuc = s;
+  const oz = s.ozel, doviz = aktif ? 'TL' : girdi.doviz;
   onlemCiz(onlem);
-  cifOnHesapCiz();
   haneCiz();
-  $('kur-alani').hidden = girdi.doviz === 'TL'; $('kur-ad').textContent = girdi.doviz;
-  $('fob-alan').hidden = girdi.esas !== 'FOB';
+  $('kur-alani').hidden = doviz === 'TL'; $('kur-ad').textContent = doviz;
+  $('fob-alan').hidden = aktif || girdi.esas !== 'FOB';
   f.navlun.disabled = f.sigorta.disabled = girdi.masrafYok;
   const kiymetHata = s.hatalar.find(h => h.alan === 'kiymet' || h.alan === 'kur');
   $('kiymet-not').textContent = kiymetHata ? kiymetHata.metin : s.kiymet.aciklama ? s.kiymet.aciklama + ' = ' + asTl(cents(s.kiymet.tl)) + ' TL' : '';
@@ -354,14 +362,14 @@ function ciz() {
   if (og) {
     $('ozgul-olcu-ad').textContent = og.olcuAdi; f.gvOlcu.placeholder = og.olcuHazir.replace('.', ',');
     $('ozgul-derece').hidden = !og.derece || (olculer.derece && !girdi.gvDerece);
-    f.gvKur.placeholder = girdi.doviz === 'EUR' && girdi.kur ? 'kıymetin kuru' : '';
+    f.gvKur.placeholder = doviz === 'EUR' && girdi.kur ? 'kıymetin kuru' : '';
     $('ozgul-not').textContent = 'Gümrük vergisi ' + og.metin + '.';
   }
   // Tarım payı alanları yalnız işlenmiş tarım ürününde ve pay alınıyorsa
   const tp = s.tarim, pay = tp?.pay, tpAcik = Boolean(pay && !pay.sifir && !['elle', 'secim'].includes(s.satirlar.find(x => x.key === 'emy')?.kaynak));
   $('tarim-alan').hidden = !tpAcik;
   if (tpAcik) {
-    const eurKur = girdi.doviz === 'EUR' && girdi.kur;
+    const eurKur = doviz === 'EUR' && girdi.kur;
     f.tpKur.placeholder = eurKur ? 'kıymetin kuru' : '';
     const sart = tarimPayiSarti(tp), anahtar = JSON.stringify(sart);
     $('tarim-sart').hidden = !sart;
@@ -385,12 +393,12 @@ function ciz() {
   vergiCiz();
   const ek2 = girdi.ikiKat;
   $('deger').textContent = s.tamam ? tl(s.deger) : '—';
-  $('vergi-toplam').textContent = 'Vergi toplamı: ' + tl(s.ikiKat ? s.ikiKat.toplam / 2n : null);
+  $('vergi-toplam').textContent = 'Vergi toplamı: ' + tl(aktif ? bulundu ? s.toplam : null : s.ikiKat ? s.ikiKat.toplam / 2n : null);
   const d = $('durum'), hata = s.hatalar.find(h => !['kiymet', 'kur'].includes(h.alan));
   d.className = 'durum ' + (s.tamam ? (onlem.var || s.gecenAlanlar || s.kurOnHesap ? 'd-eksik' : 'd-tamam') : s.kiymet.tl || hata ? 'd-eksik' : 'd-bekle');
-  const durumMetni = hata ? hata.metin : s.tamam ? (onlem.var ? (s.kurOnHesap ? AVRO_ON_HESAP + '; ek önlem hesaba girmedi' : 'Vergiler belirli; ek önlem hesaba girmedi') : s.kurOnHesap ? AVRO_ON_HESAP + (s.gecenAlanlar ? '; ' + GECEN_YIL + ' oranları kullanıldı' : '') : s.gecenAlanlar ? GECEN_YIL + ' oranlarıyla hesaplandı' : 'Bütün vergiler belirli') : !s.kiymet.tl ? 'GTİP ve kıymet girince hesaplanır' : 'Eksik: ' + s.eksik.map(e => e.ad).join(', ');
+  const durumMetni = aktif ? (bulundu ? 'Gümrüklenmiş değerden ön hesap' : 'CIF ön hesabı bekliyor') : hata ? hata.metin : s.tamam ? (onlem.var ? (s.kurOnHesap ? AVRO_ON_HESAP + '; ek önlem hesaba girmedi' : 'Vergiler belirli; ek önlem hesaba girmedi') : s.kurOnHesap ? AVRO_ON_HESAP + (s.gecenAlanlar ? '; ' + GECEN_YIL + ' oranları kullanıldı' : '') : s.gecenAlanlar ? GECEN_YIL + ' oranlarıyla hesaplandı' : 'Bütün vergiler belirli') : !s.kiymet.tl ? 'GTİP ve kıymet girince hesaplanır' : 'Eksik: ' + s.eksik.map(e => e.ad).join(', ');
   if (d.textContent !== durumMetni) d.textContent = durumMetni;
-  $('cubuk-ad').textContent = s.tamam ? (s.kurOnHesap ? 'Ön hesap · avro kuru doğrulanmadı' : 'Gümrüklenmiş değer') : s.bilinen !== null ? 'Eksik var · bulunan vergi' : 'Gümrüklenmiş değer';
+  $('cubuk-ad').textContent = s.tamam ? (aktif ? 'Gümrüklenmiş değer · ön hesap' : s.kurOnHesap ? 'Ön hesap · avro kuru doğrulanmadı' : 'Gümrüklenmiş değer') : s.bilinen !== null ? 'Eksik var · bulunan vergi' : 'Gümrüklenmiş değer';
   $('cubuk-deger').textContent = s.tamam ? tl(s.deger) : s.bilinen !== null ? tl(s.bilinen) : '—';
 
   const ik = $('iki-kat-sonuc'); ik.hidden = !ek2;
@@ -409,6 +417,7 @@ function ciz() {
   const kl = s.kiymet.tl ? katmanlar(s) : [], imza = kl.map(k => k.key + k.tutar).join();
   if (imza !== kuleOnce || !$('kule').firstChild) { kuleOnce = imza; kuleCiz($('kule'), kl); }
   $('kule').disabled = !kl.length;
+  $('ekle').disabled = $('mobil-ekle').disabled = aktif;
   $('ekle').textContent = duzenlenen >= 0 ? 'Değişikliği kaydet' : 'Kalemi ekle';
   $('vazgec').hidden = duzenlenen < 0;
   sakla();
@@ -422,6 +431,7 @@ function bildir(metin, eylem, fn) {
 }
 form.addEventListener('submit', e => {
   e.preventDefault();
+  if (hedeftenHesap()) return;
   if (sonuc.hatalar.length) { bildir(sonuc.hatalar[0].metin); f[sonuc.hatalar[0].alan]?.focus?.(); return; }
   if (!sonuc.kiymet.tl) { bildir('Kalemi eklemek için kıymeti yaz.'); f.kiymet.focus(); return; }
   if (duzenlenen < 0 && kalemler.length >= LIMIT) { bildir('En fazla ' + LIMIT + ' kalem eklenebilir.'); return; }
