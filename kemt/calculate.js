@@ -106,12 +106,15 @@ export function calculateItem(row, input, direction) {
   }
   const chainOrder=[...units,'culture','trt','otvTotal','kdv'];
   const usingAuto=key=>standard&&['trt','otvTotal','kdv'].includes(key)&&applicable(key);
-  const autoBasis=k=>usingAuto(k)||(['gv','igv','emy'].includes(k)&&applicable(k));
+  // 2187 m.1/2-b: ithalatta kültür kesintisi gümrük kıymeti üzerinden hesaplanır.
+  const kiymetVergisi=k=>['gv','igv','emy'].includes(k)||(k==='culture'&&direction==='İthalat');
+  const autoBasis=k=>usingAuto(k)||(kiymetVergisi(k)&&applicable(k));
   let starting=null;
   for(const k of chainOrder){
     const [key,label,short]=taxColumns.find(entry=>entry[0]===k);
     if(key==='trt'&&(primaryBase??otherBase)!==null)
-      starting=(primaryBase??otherBase)+extra+units.reduce((n,k)=>n+(taxAmounts[k]??0n),0n);
+      // 3065 m.21: uygulanan kültür kesintisi, tescilden önceki ödeme olarak ithalat matrahına girer.
+      starting=(primaryBase??otherBase)+extra+[...units,'culture'].reduce((n,k)=>n+(taxAmounts[k]??0n),0n);
     const calc=taxInputs[key] ?? {};
     if(key==='otvTotal'&&input.pureSpecific){
       if(direction!=='İthalat')throw new Error('Bu ÖTV yardımcısı yalnız ithalat içindir.');
@@ -156,7 +159,6 @@ export function calculateItem(row, input, direction) {
           if(!entered(m)&&standard){
             if(starting===null||['gv','igv','trt'].some(k=>taxAmounts[k]===null))
               throw new Error('Özel ÖTV’nin otomatik matrahı için kıymet, GV, İGV ve TRT bandrolünü belirleyin.');
-            if((taxAmounts.culture??0n)>0n)throw new Error('Kültür kesintisi varsa özel ÖTV’nin doğrulanmış matrahını girin.');
             m=plain(starting+taxAmounts.trt);
           }
           base=decimal(m,'ÖTV hariç ithalat KDV matrahı',{positive:true});
@@ -187,7 +189,6 @@ export function calculateItem(row, input, direction) {
         if(!entered(importBase)&&standard){
           if(starting===null||['gv','igv','trt'].some(k=>taxAmounts[k]===null))
             throw new Error('Bira ÖTV’sinin otomatik matrahı için kıymet, GV, İGV ve TRT bandrolünü belirleyin.');
-          if((taxAmounts.culture??0n)>0n)throw new Error('Kültür kesintisi varsa bira ÖTV’sinin doğrulanmış matrahını girin.');
           importBase=plain(starting+taxAmounts.trt);
         }
         const base=decimal(importBase,'ÖTV hariç ithalat KDV matrahı',{positive:true});
@@ -210,7 +211,7 @@ export function calculateItem(row, input, direction) {
     if(hasRate&&useValue&&hasBase)throw new Error(label+': Bir matrah seçin; kıymet ve elle matrah birlikte kullanılamaz.');
     if(hasRate&&useValue&&!['gv','igv','emy'].includes(key))throw new Error(label+' için matrahı açıkça girin.');
     // EMY de GV gibi gümrük kıymeti üzerinden alınır (3350 sayılı Karar, IV sayılı liste).
-    const defaultValue=hasRate&&!hasBase&&['gv','igv','emy'].includes(key);
+    const defaultValue=hasRate&&!hasBase&&kiymetVergisi(key);
     // %0 oran (ör. resmî listeye göre “ÖTV uygulanmaz”) matrahtan bağımsız olarak 0 TL'dir; matrah beklenmez.
     if(hasRate&&!hasBase&&!useValue&&parsePercent(calc.rate,label+' oranı')[0]===0n){
       taxAmounts[key]=0n;
@@ -225,7 +226,6 @@ export function calculateItem(row, input, direction) {
       if(tarimPayiBekler&&key!=='trt')waiting.push('tarım payı (EMY satırı)');
       if(input.useTariff&&waiting.length)
         throw new Error(label+': Otomatik matrah için eksik: '+waiting.join(', ')+'. Uygulanmayan vergi için 0 yazın.');
-      if((taxAmounts.culture??0n)>0n) throw new Error(label+': Kültür kesintisi girildiğinde doğrulanmış matrahı veya tutarı elle girin.');
       basis=starting;
       if(basis!==null&&key!=='trt')basis+=taxAmounts.trt??0n;
       if(basis!==null&&key==='kdv'){
@@ -238,6 +238,7 @@ export function calculateItem(row, input, direction) {
     const amount=direct??(hasRate?roundedProduct(basis,divideBy(parsePercent(calc.rate,label+' oranı'),100)):null);
     if(key==='kdv'&&kulce!==null&&!automatic)throw new Error('Külçe bedeli düşümü için KDV matrahını boş bırak (otomatik matrah) ve standart ithalatı aç.');
     if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount),automatic:autoBasis(key),rule:automaticRates.get(key),
+      ...(key==='culture'&&defaultValue?{notes:primaryBase===null?'Ön hesap: doğrulanmış gümrük kıymetini girin.':'Otomatik matrah: gümrük kıymeti (2187 sayılı Karar m.1/2-b).'}:{}),
       ...(key==='kdv'&&kulceKdvOnHesap?{notes:'KDV ön hesabı: külçe düşümü bilgileri eksik, oran düşüm yapılmamış matraha uygulandı.'}:{}),
       ...(key==='kdv'&&kdvMatrahOnayli?{notes:'KDV matrahı kullanıcı seçimiyle esas alındı; külçe bedeli düşülmedi.'}:{}),
       ...(key==='kdv'&&kulce!==null?{notes:'KDV matrahından külçe bedeli düşüldü: '+String(input.kulceGram).trim()+' gr × '+String(input.kulceMilyem).trim()+'/1000 × '+String(input.kulceFiyat).trim()+' TL = '+plain(kulce)+' TL (KDV Kanunu m.23/e).'}:{})});

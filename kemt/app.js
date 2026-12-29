@@ -13,7 +13,7 @@ import { hazirListe } from '../modules/hazir-esya.js';
 import { arsivOnHesap, eskiArsivVergileriniKontrolEt } from './arsiv-onhesap.js?v=denetim-261223';
 import { xlsxOku } from '../modules/xlsx-mini.js?v=sepet-cif';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js?v=kdv-matrah-onayi';
-import { calculateItem } from './calculate.js?v=kdv-matrah-onayi';
+import { calculateItem } from './calculate.js?v=kultur-matrahi';
 import { atifAcici, atifliMetin } from '../modules/madde-metni.js';
 import { miktarlaOlcekle } from './olcek.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';

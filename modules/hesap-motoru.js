@@ -1,7 +1,7 @@
 // Vergi Masası’nın DOM’suz hesap katmanı. Vergi hesabını kendisi yapmaz: girdiyi KEMT’in motoruna
 // (kemt/calculate.js) hazırlar, hangi verginin hangi kaynaktan geldiğini ve neyin eksik olduğunu bildirir.
 // Kural: bilinmeyen oran sıfır sayılmaz; elle girilen değer her zaman önceliklidir.
-import { calculateItem } from '../kemt/calculate.js?v=kdv-matrah-onayi';
+import { calculateItem } from '../kemt/calculate.js?v=kultur-matrahi';
 import { asTl, cents } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { birimCarpimi, kulceKodu } from '../kemt/birim.js';
 import { validDate } from '../hesaplama.js';
@@ -415,9 +415,9 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
     if (!ana && n === null && !bekleyen[key]) continue;
     const reh = rehber.find(x => x.kind === TUR[key]);
     const oncul = key === 'kdv' && (bekleyen.otvTotal || bekleyen.gv || bekleyen.igv || tarimEksik || (r && tutar('otvTotal') === null));
-    const kulturVar = (tutar('culture') ?? 0n) > 0n && ['trt', 'otvTotal', 'kdv'].includes(key);
-    const neden = bekleyen[key] ?? (kulturVar ? 'Kültür kesintisi varken matrah otomatik kurulmaz; doğruladığın matrahı ya da tutarı yaz.' : !oto ? 'Oran kaydı yok; oranı veya tutarı yaz.' : elleMi(key) && motorHatasi ? motorHatasi
-      : reh && !elleMi(key) ? reh.message : bilgi[key].kaynak === 'eksik' ? 'Doğrulanmış oran kaydı yok; oranı veya tutarı yaz.' : oncul ? 'KDV matrahı için önce diğer vergiler belirlenmeli.' : motorHatasi || 'Hesap bekliyor.');
+    const satirHatasi = motorHatasi.startsWith(VERGI_ADI[key] + ':') ? motorHatasi : '';
+    const neden = bekleyen[key] ?? (satirHatasi ? satirHatasi : !oto ? 'Oran kaydı yok; oranı veya tutarı yaz.'
+      : reh && !elleMi(key) ? reh.message : bilgi[key].kaynak === 'eksik' ? 'Doğrulanmış oran kaydı yok; oranı veya tutarı yaz.' : oncul ? 'KDV matrahı için önce diğer vergiler belirlenmeli.' : 'Gerekli girdiler tamamlanınca hesaplanır.');
     const ad = key === 'emy' && (tarim || tarimPayiElle) ? 'Tarım payı' : VERGI_ADI[key];
     sonuc.satirlar.push({ key, ad, tutar: n, matrah: t?.basis || '', oran: t?.rate ?? '', oranMetni: bilgi[key].metin ?? (t?.rate ? yuzde(t.rate) : ''),
       kaynak: n === null ? 'eksik' : bilgi[key].kaynak, dayanak: bilgi[key].dayanak ?? '', url: bilgi[key].url ?? '', donem: bilgi[key].donem ?? '', not: t?.notes ?? '', neden: n === null ? neden : '',

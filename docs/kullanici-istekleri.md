@@ -126,3 +126,5 @@ Uygulama: karar destek ekranı, resmî emsal arşivi, karşılaştırma ve anoni
 “Yedekten yüklediğim ürünlerin tamamını katalogda görebileyim.”
 
 **KEMT havuzu (29.12.2026):** Altın takıda kaleme özel KDV seçilse de “Kaydet ve havuza ekle” ürünü ve birim kıymetini kaydeder. Önceki vergi tutarları, matrah ve külçe seçimi taşınmaz. Havuzdan belgeye dönen kalem KDV kontrolünü bekler.
+
+**Vergi Masası (29.12.2026):** Kültür kesintisine yalnız oran yazıldığında ithalat matrahı gümrük kıymetinden gelsin. Kesinti, standart zincirde sonraki matrahları silmek yerine hesabı güncellesin. Elle girilen matrah ve tutarlar korunsun.

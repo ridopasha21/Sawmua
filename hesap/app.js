@@ -1,5 +1,5 @@
 // Vergi Masası: tek ekranda girdi, canlı vergi dökümü ve kalem listesi. Hesap kuralları modules/hesap-motoru.js ve kemt/calculate.js içindedir.
-import { ANA_VERGILER, AVRO_ON_HESAP, VERGI_ADI, avroKurMetni, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, ozelDurum, rejimUygula } from '../modules/hesap-motoru.js';
+import { ANA_VERGILER, AVRO_ON_HESAP, VERGI_ADI, avroKurMetni, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, ozelDurum, rejimUygula } from '../modules/hesap-motoru.js?v=kultur-matrahi';
 import { asTl, cents, LIMIT } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { AYAR_MILYEM } from '../kemt/birim.js';
 import { readDraft, saveDraft } from '../kemt/draft.js';

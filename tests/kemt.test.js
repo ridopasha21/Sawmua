@@ -100,7 +100,7 @@ test('9 ve 15 sütunlu KEMT şablonları ve eski 19 sütunlu şablon korunur',()
   assert.equal(legacy.culture,undefined);
 });
 
-test('Kültür kesintisi toplamda bir kez yer alır, ÖTV ve KDV matrahı varsayılmaz',async()=>{
+test('Kültür kesintisi toplamda bir kez yer alır, otomatik ve elle KDV matrahı uyuşur',async()=>{
   const {calculateItem}=await import('../kemt/calculate.js');
   const {primaryTaxes}=await import('../kemt/model.js');
   const input={cif:'1000',standardImport:true,complete:true,taxes:{gv:{rate:'5'},culture:{base:'1000',rate:'1,2'},trt:{amount:'10'},otvTotal:{amount:'20'},kdv:{base:'1092',rate:'20'}}};
@@ -111,7 +111,7 @@ test('Kültür kesintisi toplamda bir kez yer alır, ÖTV ve KDV matrahı varsay
   const {items,byTax}=validate([{...line,...result.fields}]);
   assert.equal(byTax.culture.amount,1200n);
   assert.equal(primaryTaxes(items[0]).trt.amount,1000n);
-  assert.throws(()=>calculateItem(line,{...input,taxes:{...input.taxes,kdv:{rate:'20'}}},'İthalat'),/Kültür kesintisi.*elle/);
+  assert.equal(calculateItem(line,{...input,taxes:{...input.taxes,kdv:{rate:'20'}}},'İthalat').fields.kdv,'218,40');
 });
 
 
