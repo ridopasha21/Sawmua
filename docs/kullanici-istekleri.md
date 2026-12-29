@@ -124,3 +124,5 @@ Uygulama: karar destek ekranı, resmî emsal arşivi, karşılaştırma ve anoni
 
 “Vergi Masası’ndan KEMT’e dönebileyim. Varakaya kaydetmek ile havuza da eklemek ayrı seçenekler olsun. Sonraki kaleme geçme seçeneği kalsın.”
 “Yedekten yüklediğim ürünlerin tamamını katalogda görebileyim.”
+
+**KEMT havuzu (29.12.2026):** Altın takıda kaleme özel KDV seçilse de “Kaydet ve havuza ekle” ürünü ve birim kıymetini kaydeder. Önceki vergi tutarları, matrah ve külçe seçimi taşınmaz. Havuzdan belgeye dönen kalem KDV kontrolünü bekler.

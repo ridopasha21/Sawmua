@@ -253,7 +253,7 @@ test('KEMT: düşümsüz KDV doğrudan kaydetme düğmesiyle seçilir; ikinci ti
   await d.locator('#all-taxes').check();
   await expect(f('kdv-amount')).toHaveValue('');
   await expect(d.locator('#kulce-kdv-sonuc')).toContainText('ön hesap');
-  await expect(d.locator('#save-pool-item')).toBeDisabled();
+  await expect(d.locator('#save-pool-item')).toBeEnabled();
   await d.getByRole('button',{name:'Külçe düşümsüz KDV ile kaydet',exact:true}).click();
   await expect(page.locator('#lines tbody [data-column=kdv]')).toHaveText('11.070,00');
   await expect(page.locator('#notes-text')).toHaveText('');
@@ -265,4 +265,25 @@ test('KEMT: düşümsüz KDV doğrudan kaydetme düğmesiyle seçilir; ikinci ti
   await expect(d.locator('#kulce-kdv-sonuc')).toContainText('kullanıcı seçimi');
   await d.locator('#kulce-uygula').check();
   await expect(d.locator('#kulce-kdv-sonuc')).not.toContainText('kullanıcı seçimi');
+});
+
+test('KEMT: özel KDV’li altın havuza girer, sepette eski vergiler gelmez',async({page})=>{
+  await page.goto('/kemt/');
+  await page.locator('#event-date').fill('2026-12-22');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const d=page.locator('#row-dialog'),f=n=>d.locator('input[name="'+n+'"]');
+  await f('description').fill('Test altın küpe');
+  await f('gtip').fill('7113.19.00.00.11');
+  await f('quantity').fill('13.7');await f('unit').fill('gram');await f('unitValue').fill('5000');
+  await d.locator('#all-taxes').check();
+  await d.getByRole('button',{name:'Külçe düşümsüz KDV ile kaydet ve havuza ekle',exact:true}).click();
+  await expect(page.locator('#status')).toContainText('havuza eklendi');
+  await page.reload();
+  await page.locator('#tax-bank > summary').click();
+  await expect(page.locator('#bank-products')).toContainText('Yalnız kıymet kaydı');
+  await page.getByRole('spinbutton',{name:'Test altın küpe miktarı (gram)'}).fill('2.5');
+  await page.getByRole('button',{name:'Test altın küpe sepete ekle'}).click();
+  await page.getByRole('button',{name:'Sepeti belgeye aktar'}).click();
+  await expect(page.locator('#lines tbody tr').last().locator('[data-column=kdv]')).toHaveText('-');
+  await expect(page.locator('#bank-status')).toContainText('kontrol bekleyen kalem');
 });
