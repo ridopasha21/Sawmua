@@ -534,6 +534,42 @@
  .arastirma-page .kod-liste-grup span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
  .arastirma-page .kod-grup-fasil span{-webkit-line-clamp:1}
 }
+
+/* Dar ekranda izin ayrıntıları ve büyük TL tutarları taşmadan okunur. */
+@media screen and (max-width:480px){
+  .arastirma-page .kul-panel,.arastirma-page .kul-ic,.arastirma-page .kul-kat{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .arastirma-page .kul-kat summary{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .arastirma-page .kul-kat summary::before{flex:0 0 auto}
+  .arastirma-page .ptr-tutarlar,.arastirma-page .ptr-tutarlar tbody{display:block;max-width:100%}
+  .arastirma-page .ptr-tutarlar tr{grid-template-columns:minmax(0,1fr);gap:4px}
+  .arastirma-page .ptr-tutarlar tr:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .arastirma-page .ptr-tutarlar tr:not(:first-of-type)>td:not(:empty){display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;min-width:0;text-align:right;font-size:.83rem;overflow-wrap:anywhere}
+  .arastirma-page .ptr-tutarlar td:nth-child(2)::before{content:"Arama";color:var(--muted);font-weight:500;margin-right:auto}
+  .arastirma-page .ptr-tutarlar td:nth-child(3)::before{content:"Üretim";color:var(--muted);font-weight:500;margin-right:auto}
+  .arastirma-page .ptr-tutarlar td:nth-child(4)::before{content:"Muafiyetsiz";color:var(--muted);font-weight:500;margin-right:auto}
+}
+
+@media screen and (max-width:360px){
+  .arastirma-page #belgeler{padding-inline:8px}
+  .arastirma-page #belgeler .onlem-satir{min-width:0;padding-inline:7px;overflow-wrap:anywhere}
+  .arastirma-page #belgeler .kul-panel>summary{white-space:normal;overflow-wrap:anywhere;padding-inline:8px;gap:6px}
+  .arastirma-page #belgeler .kul-ic{padding-inline:7px}
+  .arastirma-page #belgeler .kul-sonuc{min-width:0;padding-inline:8px}
+  .arastirma-page #belgeler .kul-kat :is(ul,ol){min-width:0;padding-inline-start:16px;overflow-wrap:anywhere}
+}
+
+/* Dar ekrana sığmayan bölüm, izin kartı değil GTİP kimlik başlığıydı. */
+@media screen and (max-width:480px){
+  .arastirma-page .kart-bas{min-width:0;overflow-wrap:anywhere}
+  .arastirma-page .kart-bas .kod-serit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+  .arastirma-page .kart-bas .kod-parca{max-width:none;min-width:0;text-align:center}
+  .arastirma-page .kart-bas .kod-duzey{white-space:normal;overflow-wrap:anywhere;text-align:center}
+  .arastirma-page .kart-bas .komsu{min-width:0}
+  .arastirma-page .kart-bas .komsu .action{min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
+@media screen and (max-width:360px){
+  .arastirma-page .kart-bas .komsu{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+}
 .kod-liste-mense{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:9px 0}
 .kod-liste-mense label{display:grid;gap:3px;font-size:.78rem;font-weight:600;min-width:0;color:var(--muted)}
 .kod-liste-mense :is(input,select){width:100%;min-width:0;padding:6px;font-size:.81rem}

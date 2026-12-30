@@ -75,7 +75,8 @@ test('Araştırma: liste dışı kod ve havacılık sorusu; dar telefonda ve koy
   await expect(p.locator('summary', { hasText: 'Kullanılmışsa nasıl başvurulur?' })).toBeVisible({ timeout: 15000 });
   await expect(p.locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
   for (const s of await p.locator('.kul-kat > summary').all()) await s.click();
-  expect(await sigar(page)).toBe(true);
+  const tasma = await page.evaluate(() => ({ genislik: innerWidth, belge: document.documentElement.scrollWidth, elemanlar: [...document.querySelectorAll('body *')].filter(e => { const r=e.getBoundingClientRect(); return r.width && !e.closest('.kisayol-liste,.kart-agac') && (r.right>innerWidth+1 || e.scrollWidth>e.clientWidth+2 && r.right>innerWidth-36); }).map(e=>[e.id||e.className||e.tagName, Math.round(e.getBoundingClientRect().right),e.clientWidth,e.scrollWidth]).slice(-25) }));
+  expect(await sigar(page), JSON.stringify(tasma, null, 2)).toBe(true);
   await page.goto('/kart/?gtip=841869009919#tum-bilgiler');
   await p.locator('summary').first().click();
   await expect(p).toContainText('Sivil hava taşıtı');
