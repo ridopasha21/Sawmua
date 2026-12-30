@@ -156,3 +156,5 @@ Aynı gün netleşen kapsam: Otomatik kesinti matrahı ve zincir yalnız normal 
 ### 30.12.2026 · Açılış filmi
 
 - Son tercih: Kamera araçlarla akarken sabit bakış açısını korusun; kesme, ani yakınlaşma ve kadraj sıçraması olmasın. Aynı anda en fazla iki araç görünsün. Bayrak yarışı kurgusu zorunlu değil; asıl öncelik geçişlerin doğal ve kesintisiz olması. Slogan eklenmesin.
+
+- 30.12.2026 (son seçim): Anlık sinematik kesme. Araçlar arasındaki sürekli kamera kayması yerine aynı hareket yönü ve kamera açısıyla doğrudan kesme tercih edildi. Yeni sürüm görsel onay alınmadan yayımlanmaz.

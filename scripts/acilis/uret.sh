@@ -22,10 +22,17 @@ film() {
     -colorspace bt709 -color_primaries bt709 -color_trc bt709 -an -c:v libvpx-vp9 \
     -b:v 0 -crf 33 -threads 2 -row-mt 1 -cpu-used 5 -g 45 "$ad-master.webm"
   node "$dir/kadraj-kontrol.mjs" "$ad-kadraj.csv"
-  # Önce üretim masterı, ardından hafif zamansal filtre ve ağ boyutu sınırı.
+  # Üç kesmede eski kareyle zamansal harmanlama yapılmaz.
+  # Kesme kareleri ayrı anahtar kare; ağ boyutu sınırı korunur.
   ffmpeg -y -loglevel warning -i "$ad-master.webm" \
-    -vf "hqdn3d=1.1:1.0:2.2:2.0,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+    -vf "format=yuv420p" -force_key_frames "2.1,4.3,6.3" -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
     -an -c:v libvpx-vp9 -b:v "$bitrate" -maxrate "$maxrate" -bufsize "$bufsize" -crf 36 -threads 4 -row-mt 1 -cpu-used 5 -g 45 "$root/assets/acilis/$ad.webm"
+  # Kod çözücü kesme noktalarında önceki taşıtın referans karesine ihtiyaç duymaz.
+  ffprobe -v error -select_streams v:0 -show_frames -show_entries frame=key_frame,best_effort_timestamp_time -of json "$root/assets/acilis/$ad.webm" | node --input-type=module -e '
+    import { readFileSync } from "node:fs";
+    const keyFrames=JSON.parse(readFileSync(0,"utf8")).frames.filter(f=>f.key_frame===1).map(f=>Math.round(Number(f.best_effort_timestamp_time)*30));
+    if (![63,129,189].every(f=>keyFrames.includes(f))) throw Error("Kesme anahtar karesi eksik");
+  '
   cp "$ad-kadraj.csv" "$root/docs/acilis-kadraj-$ad.csv"
 }
 film 1280 720 yatay 2700k 3300k 5400k

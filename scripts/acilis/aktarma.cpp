@@ -1,5 +1,5 @@
-// Tek liman dünyası, tek kamera yolu: eski projenin ölçülü modelleri ve çizicisi.
-// Çekimler arasında model/ufuk değiştirilmez; bütün taşıtlar aynı derinlik tamponunda.
+// Eşlemeli kurgu: dört ayrı, kendi içinde sabit lensli takip çekimi.
+// Araç yönü, perspektif ve ufuk eşleşir; üç geçişte doğrudan kare kesmesi yapılır.
 #define SAWMUA_AKTARMA
 #include "film.cpp"
 #include <array>
@@ -7,18 +7,31 @@ using namespace std;
 array<vector<Vertex>,4> models;
 array<V,4> pos;
 constexpr int FPS=30, LAST=299;
-// Sabit odak uzaklığı, sabit bakış ekseni ve tek doğrusal kamera rayı.
-// Kamera hiçbir taşıta göre yeniden konumlandırılmaz. Dünya ufku ve
-// perspektif değişmez; aktarma farklı hızlarda ilerleyen araçlarla oluşur.
-constexpr float CAMERA_SPEED=52.f;
+int shot=0;
 void cameraRelay(float sec){
-    eye={CAMERA_SPEED*sec,20.5f+.5f*sec,40-7.6f*sec};
-    viewDir=V{.10f,-.16f,-1}.unit();
+    int f=int(lroundf(sec*FPS));
+    shot=f<63?0:f<129?1:f<189?2:3;
+    const int starts[]={0,63,129,189};
+    const int subjects[]={0,1,3,2};
+    const float d[]={22,100,50,80};
+    float t=(f-starts[shot])/float(FPS);
+    // Aynı yönde ilerleyen dört araç, liman dünyasında ayrı çekim bölgelerinde.
+    pos={V{22*sec,14,13},V{-420+7*sec,0,-45},
+         V{1100+86*(sec-6.3f),50+3*(sec-6.3f),-110},V{650+26*(sec-4.3f),3.1,-75}};
+    viewDir=V{-.28f,-.13f,-1}.unit();
     rightVec=viewDir.cross(Y).unit();up=rightVec.cross(viewDir);
-    zoom=.82f;
+    zoom=.84f;
+    int subject=subjects[shot];
+    const V centers[]={{.2f,2.05f,0},{1,13.4f,0},{0,2.8f,0},{0,2.7f,0}};
+    V aim=pos[subject]+centers[shot];
+    float distance=d[shot];
+    // Her çekim boyunca odak uzaklığı sabit, kamera araçla aynı yönde akar.
+    // Az ve sürekli geriye kayma, tüm çekimlerde aynı hareket yönünü korur.
+    float drift=(t-.98f)*distance*.028f;
+    if(shot==3){ float release=max(0.f,t-1.05f); drift-=distance*.65f*release*release; }
+    aim=aim+rightVec*drift;
+    eye=aim-viewDir*distance;
     key=V{-0.55f,.48f,-.68f}.unit();bank=0;shift=0;
-    pos={V{2+44*sec,14,13},V{165+6*sec,0,-45},
-         V{-480+120*sec,12+2.1f*sec,-110},V{203+20*sec,3.1,-75}};
 }
 V skyWorld(V r){
     float az=atan2f(r.x,-r.z), el=atan2f(r.y,hypotf(r.x,r.z));
@@ -38,7 +51,7 @@ void box(V a,V b,int m){
 }
 void harbor(){
     // Uzun, tek köprü. Kesitler aynı dünya koordinatlarında; kamera yakın kesiti de görür.
-    for(int x=-168;x<800;x+=12){
+    for(int x=-168;x<1000;x+=12){
         box({float(x),13.25f,8.8f},{float(x+12),14,17.2f},13);
         for(float z:{8.8f,17.2f}) {
             box({float(x),14.45f,z-.06f},{float(x+12),14.58f,z+.06f},4);
@@ -51,7 +64,7 @@ void harbor(){
         }
     }
     // Demiryolu kıyısı ve raylar. Raylar ve traversler doğrudan zemine çizilir.
-    for(int x=-168;x<800;x+=12){
+    for(int x=-168;x<1000;x+=12){
         box({float(x),0,-92},{float(x+12),3.05f,-70.0f},14);
         // Katener kablosu trenin üstünde sabitlenmiş bir çizgi değil, kıyıda
         // sabit altyapı. Araç sayımında tren olarak sayılmaz.
@@ -59,7 +72,7 @@ void harbor(){
         box({float(x),9.60f,-75.016f},{float(x+12),9.63f,-74.984f},4);
     }
     // Düşük kıyı ışıkları; araçları görsel olarak kapatmaz.
-    for(int x=-90;x<680;x+=28){
+    for(int x=-90;x<1000;x+=28){
         box({float(x),3.1f,-80.9f},{float(x)+.22f,9.5f,-80.68f},4);
         box({float(x)-.3f,9.35f,-81},{float(x)+.5f,9.6f,-80.4f},10);
     }
@@ -72,7 +85,7 @@ void vehicle(int i){
             Vertex a=m[j+k];V b=a.pos;
             n[k]={float(a.nx),float(a.ny),float(a.nz)};
             if(a.cx<9999 && a.cy>.01f){
-                float ang=-(i==0?44:20)*timeSec/a.cy,cs=cosf(ang),sn=sinf(ang);
+                float ang=-(i==0?22:26)*timeSec/a.cy,cs=cosf(ang),sn=sinf(ang);
                 auto rot=[&](V v){return V{v.x*cs-v.y*sn,v.x*sn+v.y*cs,v.z};};
                 V o{a.cx,a.cy,0};b=rot(b-o)+o;n[k]=rot(n[k]);
             }
@@ -219,7 +232,7 @@ int main(int argc,char**argv){
             if(counts[2])lamp(pos[3]+V{19.28,1.59f,side*.9f},.61,sun,218);
         }
         if(counts[3])lamp(pos[2]+V{0,3.35,0},1.7,V{1,.12,.03},160*powf(sat(cosf(6*timeSec)),12));
-        // Logo okunurluğu için sonda yumuşak pozlama; kamera yolu kesilmez.
+        // Son çekimden marka imzasına yalnız yumuşak pozlama; taşıt geçişleri kesmedir.
         float fade=s(8.8,9.65,timeSec);
         #pragma omp parallel for
         for(int j=0;j<h;j++)for(int i=0;i<w;i++){
