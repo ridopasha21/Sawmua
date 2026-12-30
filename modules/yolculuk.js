@@ -1,6 +1,5 @@
-// Ana sayfanın açılış sahnesi: çekici, gemi, uçak ve tren ışık taneciklerinden kurulur; sonunda tanecikler sayfanın kendisine dönüşür.
-// Altın kutu dört taşıtta da aynı kutudur; taşıtlar dağılıp yeniden kurulurken o taşınır.
-// Burada yalnız şekiller, gölgelendiriciler, akış ve kamera hesabı durur; sayfaya dokunmaz (ekran: anasayfa-yolculuk.js).
+// scripts/acilis/modeller.mjs, govde() ile bu dört modeli alır. Altın kutu her taşıtta aynı ölçüdedir.
+// Parçacık ve WebGL işlevleri önceki sürüme aittir. Yeni oynatıcı bu modülü tarayıcıya yüklemez.
 
 export const GOVDE = 34000, KUTU = 7000, TANE = GOVDE + KUTU, YER = 14000, YILDIZ = 900;
 // Taşıtlar metreyle çizilir. olcek: metreden sahneye. kutu: altın kutunun yeri (metre; x, taban, z). cer: kadraja giren kısım (metre; x, y, z uçları).
@@ -90,7 +89,7 @@ function cizim(cizgiEni) {
     // Teker: sırt, yanak, içeri çökük jant, delikler ve göbek; gölgelendirici merkezin çevresinde döndürür.
     teker(x, z, r, en, yon, jant = .6, delik = 10) {
       merkez = [x, r];
-      const d = (a, q, zz) => [x + Math.cos(a) * q * r, r + Math.sin(a) * q * r, zz], dis = z + yon * en / 2, N = delik * 4;
+      const d = (a, q, zz) => [x + Math.cos(a) * q * r, r + Math.sin(a) * q * r, zz], dis = z + yon * en / 2, N = Math.max(32, delik * 4);
       c.ag([N, 1], (u, v) => d(u * DAIRE, 1, z + (v - .5) * en * .86), KOYU); c.ag([N, 1], (u, v) => d(u * DAIRE, ara(1, .93, v), ara(z + yon * en * .43, dis, v)), KOYU); c.ag([N, 1], (u, v) => d(u * DAIRE, ara(.93, jant, v), dis), KOYU);
       c.ag([N, 1], (u, v) => d(u * DAIRE, ara(jant, jant * .88, v), ara(dis, dis - yon * en * .24, v)), METAL);
       const i = dis - yon * en * .24;
@@ -111,7 +110,7 @@ function cekici(c) {
   const en = (x, y) => 1.24 - .3 * yumusak(7.7, 8.36, x) ** 2 - .2 * yumusak(3.0, 4.0, y) ** 1.5, cukur = x => Math.abs(x - 6.85) < .7 ? .52 + Math.sqrt(.49 - (x - 6.85) ** 2) : -9;
   const k = c.govde(kesit, en, BEYAZ, { alt: cukur, bol: [80, 24] });
   const cam = [[6.78, 2.02], [7.55, 1.98], [7.93, 1.9], [7.66, 2.84], [6.78, 2.92]];
-  k.yan(cam, CAM); k.yan([[5.94, 1.36], [6.92, 1.36], [6.36, 3.62], [5.94, 3.72]], PETROL); k.yan([[5.92, 1.0], [6.18, 1.0], [6.18, 1.34], [5.92, 1.34]], KOYU); k.yan([[7.62, .48], [8.2, .48], [8.29, .72], [7.62, .72]], KOYU);
+  k.yan(cam, CAM); k.yan([[5.92, 1.0], [6.18, 1.0], [6.18, 1.34], [5.92, 1.34]], KOYU); k.yan([[7.62, .48], [8.2, .48], [8.29, .72], [7.62, .72]], KOYU);
   k.on(1.96, 3.0, -1.1, 1.1, CAM); k.on(.98, 1.74, -.86, .86, KOYU); k.on(.48, .74, -.94, .94, KOYU);
   for (let i = 0; i < 6; i++) k.on(1.04 + i * .118, 1.09 + i * .118, -.82, .82, METAL, .03);   // ızgara
   k.on(1.82, 1.86, -.5, .5, METAL, .03);
@@ -126,6 +125,9 @@ function cekici(c) {
     c.cizgi([7.85, 2.85, y * 1.18], [8.02, 2.84, y * 1.48], undefined, KOYU, 1.6); c.cizgi([7.95, 1.98, y * 1.16], [8.02, 2.02, y * 1.48], undefined, KOYU, 1.6);
     k.on(.8, 1.12, y * .9 - .2, y * .9 + .06, ISIK, .02); k.on(1.14, 1.17, y * .9 - .2, y * .9 + .06, ISIK, .02); c.lamba(8.36, .95, y * .84, .22, ISIK, 26); c.far(8.4, .95, y * .84, 6);
     k.on(.54, .64, y * .84 - .1, y * .84 + .1, ISIK, .02);
+    // Ön çamurluğun dudağı ve teker yuvasının iç duvarı
+    c.ag([32, 2], (u, v) => [6.85 + Math.cos(u * Math.PI) * (.59 + .14 * v), .52 + Math.sin(u * Math.PI) * (.59 + .14 * v), y * 1.252], GRI);
+    c.ag([32, 2], (u, v) => [6.85 + Math.cos(u * Math.PI) * .74 * v, .52 + Math.sin(u * Math.PI) * .74 * v, y * .74], KOYU);
     c.ag([18, 3], (u, v) => [6.85 + Math.cos(u * Math.PI) * .7, .52 + Math.sin(u * Math.PI) * .7, y * ara(.7, 1.22, v)], KOYU);
     c.boru(4.0, 5.75, .74, y * .9, .34, METAL); for (const x of [4.4, 5.35]) c.yol(Array.from({ length: 19 }, (_, i) => [x, .74 + Math.sin(i * .349) * .35, y * .9 + Math.cos(i * .349) * .35]), undefined, KOYU, 1.6);   // depo
     c.ag([18, 3], (u, v) => [3.15 + Math.cos(u * Math.PI) * .64, .52 + Math.sin(u * Math.PI) * .64, y * ara(.6, 1.24, v)], KOYU);   // çamurluk
@@ -209,23 +211,41 @@ function gemi(c, r) {
 function ucak(c) {
   const R = 3.1, yari = x => x > 21 ? R * Math.sqrt(Math.max(0, 1 - ((x - 21) / 11) ** 2.15)) : x > -10 ? R : R * (1 - .93 * ((-10 - x) / 22) ** 1.55), eksen = x => x > 21 ? -.75 * ((x - 21) / 11) ** 2 : x > -10 ? 0 : 2.1 * ((-10 - x) / 22) ** 1.4;
   const nokta = (x, a, dis = 0) => { const q = yari(x) + dis; return [x, eksen(x) + Math.sin(a) * q * 1.03, Math.cos(a) * q]; };
-  // Gövde üç parçada örülür; ortadaki parçada açık yük kapısı durur (altın kutu buradan görünür)
+  // Yük içeride. Uçuşta kapak gövdeyle aynı eğride ve kilitli.
   const KX = [7.1, 20.1], ka = .6;
   c.ag([48, 48], (u, v) => nokta(ara(32, KX[1], 1 - (1 - Math.min(1, Math.max(0, u))) ** 1.6 * 1), v * DAIRE), (x, y) => y - eksen(x) < -1.9 ? GRI : BEYAZ);
   c.ag([14, 40], (u, v) => nokta(ara(KX[1], KX[0], u), ara(ka, DAIRE - ka, v)), (x, y) => y < -1.9 ? GRI : BEYAZ);
   c.ag([48, 48], (u, v) => nokta(ara(KX[0], -32, u), v * DAIRE), (x, y) => x < -23.5 + (y - 1) * .8 ? PETROL : y - eksen(x) < -1.9 && x > -16 ? GRI : BEYAZ);
-  const kz = Math.cos(ka) * R, ky = Math.sin(ka) * R * 1.03;
-  c.yol([[KX[0], -ky, kz], [KX[1], -ky, kz], [KX[1], ky, kz], [KX[0], ky, kz], [KX[0], -ky, kz]], [0, 0, 1], METAL, 2.2);
-  c.yuz([[7.1, -ky, -1.7], [20.1, -ky, -1.7], [20.1, ky, -1.7], [7.1, ky, -1.7]], KOYU); c.yuz([[7.1, -1.7, -1.7], [20.1, -1.7, -1.7], [20.1, -1.7, kz], [7.1, -1.7, kz]], GRI); c.yuz([[7.1, ky, -1.7], [20.1, ky, -1.7], [20.1, ky, kz], [7.1, ky, kz]], KOYU);
-  for (const x of KX) c.yuz([[x, -ky, -1.7], [x, -ky, kz], [x, ky, kz], [x, ky, -1.7]], KOYU);
-  for (let i = 0; i < 7; i++) { c.kutu(8 + i * 1.85, 8.7 + i * 1.85, ky - .1, ky - .03, .4, .7, ISIK); c.lamba(8.35 + i * 1.85, ky - .15, 1.2, .2, ISIK, 4); }
-  c.ag([6, 10], (u, v) => { const a = ka + .05 + v * 1.15; return [ara(7.3, 19.9, u), ky + Math.sin(v * 1.15 + .1) * 3.3, kz + Math.sin(v * 1.35) * 1.4]; }, BEYAZ);   // kapı kanadı
+  c.ag([14, 16], (u, v) => nokta(ara(KX[0], KX[1], u), ara(-ka, ka, v)), BEYAZ);
+  for (const x of KX) c.yol(Array.from({ length: 17 }, (_, i) => nokta(x, ara(-ka, ka, i / 16), .01)), undefined, GRI, .4);
+  for (const a of [-ka, ka]) c.cizgi(nokta(KX[0], a, .028), nokta(KX[1], a, .028), [0, Math.sin(a), Math.cos(a)], GRI, .52);
   for (const x of [24.5, 3, -9, -17]) c.yol(Array.from({ length: 41 }, (_, i) => nokta(x, i / 40 * DAIRE, .01)), undefined, GRI, .5);
   for (const y of [-1, 1]) {
     const yan = (x, h) => [x, h + eksen(x), y * Math.sqrt(Math.max(0, yari(x) ** 2 - (h / 1.03) ** 2))];
-    for (const [x0, x1] of [[29.2, 20.4], [6.8, -23]]) c.ag([24, 1], (u, v) => { const p = yan(ara(x0, x1, u), .05 + v * .3); return [p[0], p[1], p[2] + y * .02]; }, PETROL);   // kuşak
-    c.ag([10, 4], (u, v) => { const a = ara(.42, 1.32, u), x = ara(29.75 - a * .55, 28.35 - a * .35, v), p = nokta(x, a, .03); return [p[0], p[1], p[2] * y]; }, CAM);   // kokpit camı
-    for (const a of [.72, 1.05]) c.yol([0, .5, 1].map(v => { const p = nokta(ara(29.75 - a * .55, 28.35 - a * .35, v), a, .06); return [p[0], p[1], p[2] * y]; }), undefined, BEYAZ, 1.2);
+    for (const [x0, x1] of [[26.3, 20.4], [6.8, -23]]) c.ag([24, 1], (u, v) => { const p = yan(ara(x0, x1, u), .05 + v * .3); return [p[0], p[1], p[2] + y * .02]; }, PETROL);   // kuşak
+    // Kokpit camları burun kesitini izler. Ön camlar ortada ince bir dikmeyle buluşur.
+    // Verilen yükseklikte burun ucunu bul, oradan arkaya doğru yatay açıyla ilerle.
+    const cam = (aci, h, pay) => {
+      let sol = 21, sag = 32;
+      for (let i = 0; i < 22; i++) {
+        const x = (sol + sag) / 2;
+        if (eksen(x) + 1.03 * yari(x) < h) sag = x; else sol = x;
+      }
+      const x = 21 + (sol - 21) * Math.cos(aci);
+      const z = Math.sqrt(Math.max(0, yari(x) ** 2 - ((h - eksen(x)) / 1.03) ** 2));
+      return [x + pay * Math.cos(aci), h + pay * .45, y * (z + pay * Math.sin(aci))];
+    };
+    // Alt ve üst kenardaki açı, ardından iki köşenin yerden yüksekliği.
+    const dikme = [[0, 0, .66, 1.64], [.54, .53, .79, 1.73], [.81, .76, .9, 1.74], [1.03, .97, 1.07, 1.66]];
+    for (let i = 0; i < 3; i++) {
+      const kesit = (u, v, pay) => {
+        const [a, b, alt, ust] = dikme[i].map((x, k) => ara(x, dikme[i + 1][k], u));
+        return cam(ara(a, b, v), ara(alt, ust, v), pay);
+      };
+      c.ag([16, 6], (u, v) => kesit(u, v, .018), BEYAZ);
+      const kenar = i === 0 ? .034 : .056;
+      c.ag([16, 6], (u, v) => kesit(ara(kenar, 1 - kenar, u), ara(.054, .946, v), .032), CAM);
+    }
     c.yol([[24.6, -1.6], [24.6, .9], [23.4, .9], [23.4, -1.6]].map(([x, h]) => { const p = yan(x, h); return [p[0], p[1], p[2] + y * .02]; }), [0, 0, y], GRI, .6);
     // Kanat: kök, kırılma ve uç; profil kalınlığıyla
     const kanat = (kok, uc, kal) => s => (u, v) => { u = Math.min(1, Math.max(0, u)); const w = u * u * (3 - 2 * u) * .5 + u * .5, h = ara(kok[0], uc[0], v), o = ara(kok[1], uc[1], v), t = Math.sqrt(w) * (1 - w) * 1.6 * ara(kal[0], kal[1], v); return [h - (h - o) * w, ara(kok[2], uc[2], v) + s * t, y * ara(kok[3], uc[3], v)]; };

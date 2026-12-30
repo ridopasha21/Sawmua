@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 30.12.2026: Ana sayfanın açılış filmi
+
+- Altın konteynerin çekici, gemi, uçak ve tren yolculuğu yatay ve dikey olarak yeniden çizildi. Tam yazı logosu ve ana sayfadaki hitapla birlikte açılış yaklaşık 7,5 saniye sürer.
+- Geç ve Animasyonları kapat düğmeleri korunur. Veri tasarrufunda ve düşük donanımda kısa logo gösterilir. [Üretim, kaynaklar ve ölçümler](docs/acilis.md).
+
 ## 29.12.2026: Gümrüklenmiş değerden ön hesap
 
 - Vergi Masası’nda gümrüklenmiş değer doğrudan ana forma yazılır. CIF ve vergiler aynı ekranda otomatik görünür. Bu ön hesap kayda aktarılmaz. Alan boşaltılınca önceki kıymet geri gelir.

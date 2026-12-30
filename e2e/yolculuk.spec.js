@@ -3,8 +3,14 @@ const expect = temel.configure({ timeout: 25_000 });   // geçiş birkaç saniye
 
 // Sayfa geçişini tarayıcı kendisi iptal edebilir (yeni sayfanın stili geç geldiyse); geçiş oynamadan sayfa açılır, sitenin hatası değildir.
 const hataTopla = page => { const l = []; page.on('pageerror', e => { if (!/^(Transition was|ViewTransition)/.test(e.message)) l.push(e.message); }); return l; };
-const sahneAcik = page => page.addInitScript(() => { delete window.sahneKapali; });
-// Site yavaş cihazda sahneyi bilerek atlar ya da erken bitirir (gecis.js: BEKLE, anasayfa-yolculuk.js: yavas). Test makinesi yavaşken sınanan bu olmasın diye sayfanın saati durdurulur: sahne hazırlanırken süre işlemez.
+// CI makinesinin işlemci sayısından bağımsız olarak tam film yolunu sına.
+const sahneAcik = page => page.addInitScript(() => {
+  delete window.sahneKapali;
+  Object.defineProperties(navigator, {
+    hardwareConcurrency: { value: 4 }, deviceMemory: { value: 4 }, connection: { value: { effectiveType: '4g' } },
+  });
+});
+// Bölüm geçişi yavaş cihazda atlanabilir (gecis.js: BEKLE). Hazırlık sırasında test saati durur.
 async function saatiDurdur(page) { const an = new Date(BUGUN + 'T12:00:00+03:00'); await page.clock.setFixedTime(an); await page.clock.pauseAt(an); }
 /** Bölüm bağlantısına dokunur; sahne ekrana gelince saat yeniden işler. */
 async function gecir(page, dokun, parca = '.gecis canvas') {
@@ -20,17 +26,11 @@ for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dok
   await page.emulateMedia({ colorScheme: tema });
   await page.setViewportSize({ width: 390, height: 664 });
   await sahneAcik(page);
-  await saatiDurdur(page);
   await page.goto('/');
   const sahne = page.locator('.yolculuk');
-  await expect(sahne.locator('canvas')).toBeVisible();
-  // Boş tuval birkaç KB'lık düz bir resim olurdu; çizilmiş sahne çok daha büyüktür.
-  await expect.poll(async () => { await page.clock.runFor(200); return (await sahne.locator('canvas').screenshot()).length; }).toBeGreaterThan(40000);
-  await expect(sahne).not.toHaveClass(/donuyor/);
-  await sahne.locator('canvas').click({ position: { x: 190, y: 200 } });
-  await expect(sahne).toHaveClass(/donuyor/);   // sayfaya kendiliğinden değil, dokunulduğu için döner
-  await page.clock.resume();
-  await expect(sahne).toHaveCount(0, { timeout: 20000 });
+  await expect(sahne.locator('video')).toBeVisible();
+  await sahne.click({ position: { x: 190, y: 200 } });
+  await expect(sahne).toHaveCount(0, { timeout: 2000 });
   await expect(page.locator('html')).not.toHaveClass(/acilis/);
   await expect(page.getByRole('heading', { name: 'Gümrük Asistanı' })).toBeVisible();
   expect(await page.evaluate(() => [scrollY, document.documentElement.scrollWidth <= innerWidth])).toEqual([0, true]);
@@ -41,6 +41,53 @@ for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dok
   await expect(page).toHaveURL(/:\d+\/$/);
   await page.waitForTimeout(600);
   await expect(sahne).toHaveCount(0);
+  expect(hata).toEqual([]);
+});
+
+test('Açılış yerel ve sessiz oynar, tam logo ile alt metni gösterip kendiliğinden biter', async ({ page }) => {
+  const hata = hataTopla(page);
+  await sahneAcik(page);
+  await page.goto('/');
+  const sahne = page.locator('.yolculuk'), video = sahne.locator('video');
+  // Medya saati tarayıcıdaki sahte saatten bağımsızdır.
+  await page.waitForFunction(() => document.querySelector('.yolculuk video')?.currentTime > .2, null, { timeout: 5000 });
+  const bas = await video.evaluate(v => performance.now() - v.currentTime * 1000);
+  expect(await video.evaluate(v => v.muted && v.playsInline && v.videoWidth > 0 && v.currentSrc.startsWith(location.origin + '/assets/acilis/'))).toBe(true);
+  await page.waitForFunction(() => {
+    const marka = document.querySelector('.yolculuk-marka');
+    return marka && Number(getComputedStyle(marka).opacity) > .9 && marka.querySelector('img')?.naturalWidth > 0;
+  }, null, { timeout: 9000 });
+  const marka = sahne.locator('.yolculuk-marka');
+  await expect(marka.locator('img')).toHaveAttribute('src', /assets\/marka\/logo-koyu\.svg$/);
+  await expect(marka.locator('p')).toHaveText(await page.locator('.hero .muted').innerText());
+  await expect(sahne).toHaveCount(0, { timeout: 4000 });
+  const sure = await page.evaluate(() => performance.now()) - bas;
+  expect(sure).toBeGreaterThan(4900);
+  expect(sure).toBeLessThan(9000); // Kapanış ve testin yoklama aralığına pay bırak.
+  await expect(page.locator('html')).not.toHaveClass(/acilis/);
+  expect(hata).toEqual([]);
+});
+
+test('Geç düğmesi odağı anahtara taşır ve animasyon tercihini değiştirmez', async ({ page }) => {
+  await sahneAcik(page);
+  await page.goto('/');
+  await page.locator('.yolculuk-tuslar button').last().click();
+  await expect(page.locator('.yolculuk')).toHaveCount(0, { timeout: 2000 });
+  const tus = page.getByRole('switch', { name: 'Animasyon' });
+  await expect(tus).toBeFocused();
+  await expect(tus).toHaveAttribute('aria-checked', 'true');
+});
+
+test('Video yüklenemezse sayfa kullanılabilir kalır', async ({ page }) => {
+  const hata = hataTopla(page);
+  await sahneAcik(page);
+  const film = /\.(webm|mp4)\b/;
+  await page.route(film, route => route.abort());
+  await Promise.all([page.waitForRequest(film), page.goto('/')]);
+  await expect(page.locator('.yolculuk')).toHaveCount(0, { timeout: 4500 });
+  await expect(page.locator('html')).not.toHaveClass(/acilis/);
+  await page.locator('#site-ara').click();
+  await expect(page.locator('#site-ara')).toBeFocused();
   expect(hata).toEqual([]);
 });
 
@@ -124,9 +171,10 @@ test('Animasyonlar kapatılınca açılış ve geçiş oynamaz, tercih kalır; a
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   await tus.click();
   await expect(tus).toHaveAttribute('aria-checked', 'true');
-  await expect(page.locator('.yolculuk canvas')).toBeVisible();
+  await expect(page.locator('.yolculuk video')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('.yolculuk')).toHaveCount(0, { timeout: 20000 });
+  await expect(page.locator('.yolculuk')).toHaveCount(0, { timeout: 2000 });
+  await expect(tus).toBeFocused();
 });
 
 test('Hareketi azalt açıkken sahne ve geçiş yüklenmez, anahtarla açılır', async ({ page }) => {
@@ -138,19 +186,20 @@ test('Hareketi azalt açıkken sahne ve geçiş yüklenmez, anahtarla açılır'
   await expect(page.locator('.yolculuk')).toHaveCount(0);
   await page.locator('a[href="./mevzuat/"]:visible').first().click();
   await expect(page).toHaveURL(/mevzuat/);
-  expect(istek.some(u => /yolculuk|gecis-dunya/.test(u))).toBeFalsy();
+  expect(istek.some(u => /yolculuk|gecis-dunya|assets\/acilis\/|\.(webm|mp4)\b/.test(u))).toBeFalsy();
   await page.goto('/');
   const tus = page.getByRole('switch', { name: 'Animasyon' });
   await expect(tus).toHaveAttribute('aria-checked', 'false');
   await tus.click();
   await expect(tus).toHaveAttribute('aria-checked', 'true');
-  await expect(page.locator('.yolculuk canvas')).toBeVisible();
+  await expect(page.locator('.yolculuk video')).toBeVisible();
 });
 
 test('Telefonda, paylaşılan bağlantıdan ve yenileyince de açılış dokunmadan başlar', async ({ browser }) => {
   const baglam = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }), page = await baglam.newPage();
+  await sahneAcik(page);
   await page.goto('/?utm_source=paylasim');
-  await expect(page.locator('.yolculuk canvas')).toBeVisible();
+  await expect(page.locator('.yolculuk video')).toBeVisible();
   // İki küçük düğme ortada; dokunma alanı görünen boydan geniş.
   const [a, b] = await page.locator('.yolculuk-tuslar button').evaluateAll(l => l.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.height]; }));
   expect(Math.abs((a[0] + b[1]) / 2 - 195)).toBeLessThan(1.5); expect(Math.max(a[2], b[2])).toBeLessThan(25);
@@ -159,6 +208,28 @@ test('Telefonda, paylaşılan bağlantıdan ve yenileyince de açılış dokunma
   await expect(page.locator('.yolculuk-tuslar button').first()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(page.locator('.yolculuk-tuslar button').first()).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)');
   await page.reload();
-  await expect(page.locator('.yolculuk canvas')).toBeVisible();
+  await expect(page.locator('.yolculuk video')).toBeVisible();
+  await page.waitForFunction(() => document.querySelector('.yolculuk video')?.currentTime > .2, null, { timeout: 5000 });
+  await page.touchscreen.tap(195, 420);
+  await expect(page.locator('.yolculuk')).toHaveCount(0, { timeout: 2000 });
   await baglam.close();
+});
+
+test('Veri tasarrufunda ve düşük bellekte film indirilmeden kısa logo görünür', async ({ page }) => {
+  await page.addInitScript(() => {
+    delete window.sahneKapali;
+    const tasarruf = location.search === '?tasarruf';
+    Object.defineProperties(navigator, {
+      connection: { value: { saveData: tasarruf } }, deviceMemory: { value: tasarruf ? 8 : 2 },
+    });
+  });
+  const istek = [];
+  page.on('request', r => istek.push(r.url()));
+  for (const adres of ['/?tasarruf', '/?bellek']) {
+    await page.goto(adres);
+    await expect(page.locator('.yolculuk.kisa .yolculuk-marka img')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.yolculuk')).toHaveCount(0);
+  }
+  expect(istek.some(u => /\.webm$/.test(u))).toBeFalsy();
 });
