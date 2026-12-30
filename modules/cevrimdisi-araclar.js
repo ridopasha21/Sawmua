@@ -26,7 +26,8 @@ export function aracPaketi(ad) {
   if (ad === 'oyunlar') ekle('data/tarife/oyun-pozisyon.json', 'data/mevzuat-soru/rejim.json', 'data/mevzuat-soru/genelge.json', 'oyunlar/gorsel.svg');
   if (ad === 'kart') ekle(...IZAHNAME.fasillar.map(f => 'data/tarife/izahname/' + f + '.json'), ...['gyk', ...IZAHNAME_BOLUMLERI.map(b => b[1])].map(f => 'data/tarife/izahname-genel/' + f + '.json'));
   if (ad === 'tanitim' || ad === 'kart') ekle('oyunlar/gorsel.svg');
-  if (ad === 'kart') ekle('assets/marka/logo-koyu.svg', 'assets/marka/logo-acik.svg', 'assets/marka/favicon.svg');
+  // Ortak üst şeridin yazı logosu çevrimdışı da bulunmalı.
+  ekle('assets/marka/logo-koyu.svg', 'assets/marka/logo-acik.svg', 'assets/marka/favicon.svg');
   if (['kart', 'tarife-yil'].includes(ad)) ekle('data/tarife/yillar.json');
   if (!ad) ekle('ay.webp', 'dayanisma.jpg', 'dayanisma-zemin.jpg', 'anasayfa-yolculuk.js', 'modules/yolculuk.js', 'modules/yolculuk-isci.js');
   const ekler = async json => {
