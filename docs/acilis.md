@@ -2,9 +2,9 @@
 
 ## Yolculuk
 
-Bu ikinci sürümde tır, gemi, tren ve uçak tek bir liman dünyasında bulunur. Kamera köprüdeki tırın yanından yükselir, geminin yanına geçer, kıyıdaki treni takip eder ve uçağa doğru yükselir. Aynı sahnede araçlar birlikte görünebilir; su, köprü ve ufuk konumları çekim değişiminde sıfırlanmaz. Kamera konumu, baktığı nokta ve lens değeri ortak teğetli Catmull-Rom eğrileriyle ilerler. Taşıtlar aynı altın marka işaretini paylaşır; sahne temsili bir taşımacılık yolculuğudur, eşyanın havada fiziksel el değiştirdiği bir simülasyon değildir.
+Tır, gemi, tren ve uçak tek bir liman dünyasında bulunur. Kamera önce köprüdeki tırı takip eder. Gemi sağdan kadraja girerken tır soldan tamamen çıkar; gemi öne çıkar. Ardından tren kıyı boyunca sağdan girer, gemi soldan çıkar. Son devirde uçak üst sağdan girerken tren kadrajdan çıkar. Uçakla birlikte ufka yükselen kamera son karelerde aracı da arkada bırakır. Aynı anda yalnız ardışık iki taşıt görülebilir; üçüncüsü girmez, önceki taşıt geri dönmez. Bu sıra görüntü katmanlarının açılıp kapatılmasıyla değil, taşıtların sabit dünya yolları ve ortak teğetli kamera eğrileriyle kurulur.
 
-Film 30 kare/sn hızında 222 kare (7,40 sn) sürer. Son yükselişte görüntü petrol tonuna yumuşakça döner ve 6,08 saniyede tam vektör yazı logosu açılır. Yeni slogan konulmadı; ana sayfanın gümrük camiasına hitap eden mevcut açıklaması yerinde kalır. Oynatıcının atlama, hareket azaltma, veri tasarrufu ve hata durumunda kısa logo korumaları devam eder.
+Film 30 kare/sn hızında 222 kare (7,40 sn) sürer. Son yükselişte görüntü petrol tonuna yumuşakça döner. Her iki kadrajda uçak çıktıktan sonra 6,54 saniyede tam vektör yazı logosu açılır. Yeni slogan konulmadı; ana sayfanın gümrük camiasına hitap eden mevcut açıklaması yerinde kalır. Taşıtlar aynı altın marka işaretini paylaşır; bu bir fiziksel yük aktarma simülasyonu değildir. Oynatıcının atlama, hareket azaltma, veri tasarrufu ve hata durumunda kısa logo korumaları devam eder.
 
 ## Oynatıcı ve sınırlar
 
@@ -35,23 +35,37 @@ bash scripts/acilis/uret.sh "$(mktemp -d)"
 ```
 
 1. `modeller.mjs` metre ölçekli gövde, teker merkezi, normal ve malzeme verilerini dışarı verir. `gok.cpp` tek ortak uzak atmosferi hesaplar.
-2. `aktarma.cpp` eski `film.cpp` çizicisinin perspektif, derinlik ve son işlem işlevlerini kullanır. Ortak sahnede yol köprüsü, kıyı rayı, dört ayrı taşıt, su ve aynı dünya koordinatlı gökyüzü çizilir. Teker dönüşü, gövde kaplamaları, temas gölgesi ve ışık saçılması korunur.
-3. `uret.sh` yatay 1280 × 720 ve dikey 640 × 1280 sessiz VP9 videolarını 30 kare/sn hızında üretir. Finaldeki logo video içine gömülmez. Süreler değişirse `FINAL` ve süre testini güncelleyin.
+2. `aktarma.cpp` eski `film.cpp` çizicisinin perspektif, derinlik ve son işlem işlevlerini kullanır. Ortak sahnede yol köprüsü, kıyı rayı ve sabit katener, dört ayrı taşıt, su ve aynı dünya koordinatlı gökyüzü çizilir. Tren lokomotif ve iki vagondan oluşan sabit bir kısa dizidir; oynatma sırasında vagon veya araç gizlenmez. Teker dönüşü, gövde kaplamaları, temas gölgesi ve ışık saçılması korunur.
+3. `aktarma.cpp` her karede derinlik tamponunda görünen dört taşıtın piksel sayılarını kaydeder. `kadraj-kontrol.mjs` üç ikili geçişi, önceki taşıtın geri dönmemesini, en fazla iki taşıtı ve araçsız finali doğrulamadan üretim tamamlanmaz.
+4. `uret.sh` yatay 1280 × 720 ve dikey 640 × 1280 sessiz VP9 videolarını 30 kare/sn hızında üretir. Finaldeki logo video içine gömülmez. Süreler değişirse `FINAL` ve süre testini güncelleyin.
 
 ## Performans ve doğrulama
 
 Yeni medya 30 fps olarak üretildi. Önceki sürümün performans ölçümleri bu yeni film için geçerli sayılmaz. Fiziksel iPhone/Android ve eski bilgisayar denetimi ayrıca gereklidir. Oynatıcı bir seferde yalnız bir video ister; dosya açılmazsa veya cihaz/bağlantı yetersizse kısa logo gösterilir.
 
-Yeni sürümün medya doğrulamaları ve test sonuçları aşağıdaki bölümde raporlanır.
+Her iki filmden çıkarılan doğrulama sonuçları aşağıdadır. Döküm, görünürlüğü geometri aşamasında ölçer; görsel değerlendirme ayrıca yapılır.
 
 | Doğrulama | Masaüstü | Mobil |
 | --- | ---: | ---: |
 | Boyut | 1280 × 720 | 640 × 1280 |
 | Video uzunluğu | 7,400 sn | 7,400 sn |
 | Kare sayısı / hız | 222 / 30 fps | 222 / 30 fps |
-| VP9 dosya boyutu | 2.276.080 bayt | 1.244.970 bayt |
+| VP9 dosya boyutu | 2.041.117 bayt | 1.179.078 bayt |
+| Her karede en fazla taşıt | 2 | 2 |
 
-- Her iki dosya FFmpeg ile sonuna kadar çözüldü. Yan yana kareler ve nihai logo önizlemeleri kontrol edildi. FFmpeg sahne-değişimi taramasında 0,30 eşiği üzerinde kesme bulunmadı; bu tek başına öznel akıcılık veya kusursuzluk garantisi değildir.
-- `npm run test:unit`: 913/913 başarılı.
-- `CHROMIUM_EXECUTABLE=<Chromium> npx playwright test e2e/yolculuk.spec.js --workers=1`: son boyutlandırılmış dosyalarla 14/14 başarılı. Her iki yön, tam sürede otomatik kapanma, atlama, hareket tercihi, düşük kaynak ve hata durumları sınandı.
-- Güncel Chromium 158 yerel ortamında telefon emülasyonu kullanıldı; gerçek telefon veya eski donanım ölçümü yapılmadı. Geniş GitHub CI ve görsel kullanıcı onayı yayın öncesinde bekleniyor.
+| Kadraj | Yatay kareler (dahil) | Dikey kareler (dahil) |
+| --- | --- | --- |
+| Yalnız tır | 0–15 | 0–14 |
+| Tır + gemi | 16–36 | 15–36 |
+| Yalnız gemi | 37–64 | 37–66 |
+| Gemi + tren | 65–96 | 67–96 |
+| Yalnız tren | 97–113 | 97–113 |
+| Tren + uçak | 114–127 | 114–127 |
+| Yalnız uçak | 128–181 | 128–194 |
+| Araçsız final | 182–221 | 195–221 |
+
+Tam çözünürlükteki 444 render karesinin tamamı derinlik tamponuna göre kontrol edildi. İkili geçişler yalnız ardışık araçlarda gerçekleşiyor; araç kadrajı terk ettikten sonra herhangi bir karede yeniden belirmiyor. 6,54 saniyelik logo eşiği iki kadrajda da araçsız finalden sonra. Ham kare sayımları [yatay CSV](acilis-kadraj-yatay.csv), [dikey CSV](acilis-kadraj-dikey.csv) olarak saklanır.
+
+- FFmpeg her iki 222 karelik videoyu sonuna kadar çözdü. Görselde geçişler ve son logo için kare dizileri incelendi. Sahne değişimi taramasında 0,30 eşiğini aşan sert kesme bulunmadı. Bu sayımlar öznel sinema kalitesinin tek başına garantisi değildir.
+- `npm run test:unit`: 916/916 başarılı (üç kadraj testi dahil). `CHROMIUM_EXECUTABLE=<Chromium> npx playwright test e2e/yolculuk.spec.js --workers=1`: son oynatıcı 14/14 başarılı. İlk paralel koşumda geç logo zamanlaması testi sorun gösterdi; doğal bitişte kısa logo tutma ve medya karesiyle eşik kontrolü eklendi, son tek işçili tekrar başarılı.
+- Telefon Chromium emülasyonu kullanıldı; fiziksel iPhone/Android ve eski donanım ölçümü yapılmadı. Tam GitHub CI, bağımsız görsel inceleme ve kullanıcı yayım onayı gerekli. Atla ve animasyon tercihi korunur.

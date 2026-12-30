@@ -4,7 +4,7 @@ import { sahneOynar } from './modules/animasyon.js';
 
 const og = (tag, at) => Object.assign(document.createElement(tag), at);
 const kok = document.documentElement;
-const FINAL = 6.08; // uçaktan sonra kameranın yükselişi ve yumuşak logo açılışı
+const FINAL = 6.54; // uçaktan sonra kameranın yükselişi ve yumuşak logo açılışı
 let acik = false;
 
 function hafif(video) {
@@ -31,7 +31,7 @@ export function oynat({ kapat }) {
 
   const dinleyici = new AbortController();
   const { signal } = dinleyici;
-  let bekle, son;
+  let bekle, son, finalBasi;
   function bitir(hizli = true) {
     if (signal.aborted) return;
     dinleyici.abort();
@@ -50,7 +50,16 @@ export function oynat({ kapat }) {
     }, hizli ? 150 : 580);
   }
   const atla = () => bitir();
-  function baslik() { kutu.classList.add('final'); }
+  function baslik() {
+    if (signal.aborted || finalBasi !== undefined) return;
+    finalBasi = performance.now();
+    kutu.classList.add('final');
+  }
+  function kare(_, bilgi) {
+    if (signal.aborted) return;
+    if (bilgi.mediaTime >= FINAL) baslik();
+    if (!video.ended) video.requestVideoFrameCallback?.(kare);
+  }
   function kisa() {
     if (signal.aborted || kutu.classList.contains('kisa')) return;
     clearTimeout(bekle);
@@ -96,12 +105,19 @@ export function oynat({ kapat }) {
     const q = video.getVideoPlaybackQuality?.();
     if (q?.totalVideoFrames >= 48 && q.droppedVideoFrames > q.totalVideoFrames * .4) kisa();
   }, { signal });
-  video.addEventListener('ended', () => bitir(false), { signal });
+  video.addEventListener('ended', () => {
+    // Yavaş bir görüntü güncellemesinde logo en son kareye sıkışmasın.
+    // Atlama hâlâ anında çalışır; bu tutma yalnızca doğal film bitişindedir.
+    baslik();
+    clearTimeout(son);
+    son = setTimeout(() => bitir(false), Math.max(0, 550 - (performance.now() - finalBasi)));
+  }, { signal });
   video.addEventListener('error', kisa, { signal });
   bekle = setTimeout(kisa, 900);
-  son = setTimeout(atla, 8500);
+  son = setTimeout(atla, 9000);
   const dikey = innerWidth < innerHeight * 1.22;
   kutu.classList.toggle('dikey', dikey);
   video.src = dikey ? './assets/acilis/dikey.webm' : './assets/acilis/yatay.webm';
+  video.requestVideoFrameCallback?.(kare);
   video.play().catch(kisa);
 }
