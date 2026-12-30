@@ -3,6 +3,7 @@ import { test, expect } from './ortak.js';
 test('Araştırma: tarife ağacı cetvel sırasıyla, seçili kodun yolu vurgulu; bölüm ve fasıl gezintisi', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/kart/?gtip=851629990012');
+  await expect(page.locator('#agac-kap')).toHaveAttribute('open','');
   const agac = page.locator('#agac');
   await expect(page.locator('#agac-baslik')).toContainText('Bölüm XVI › Fasıl 85');
   await expect(agac.locator('a[aria-current="true"]')).toContainText('Kanal tipi ısıtıcı');
@@ -21,12 +22,14 @@ test('Araştırma: tarife ağacı cetvel sırasıyla, seçili kodun yolu vurgulu
 test('Araştırma: kod seçilmeden bölüm listesi açık', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/kart/');
+  await expect(page.locator('#agac-kap')).toHaveAttribute('open','');
   await expect(page.locator('#agac .agac-bolumler[open]')).toHaveCount(1);
   await expect(page.locator('#agac').getByText('CANLI HAYVANLAR VE HAYVANSAL ÜRÜNLER')).toBeVisible();
 });
 
 test('Tarife ağacı: alt açılımlar düzeyine göre renkli gruplar', async ({ page }) => {
   await page.goto('/kart/?gtip=851629990012');
+  await expect(page.locator('#agac-kap')).toHaveAttribute('open','');
   const agac = page.locator('#agac');
   const sec = agac.locator('a[aria-current="true"]');
   await expect(sec).toBeVisible();

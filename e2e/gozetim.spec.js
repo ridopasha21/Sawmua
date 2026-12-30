@@ -1,7 +1,7 @@
 import { test, expect } from './ortak.js';
 
 test('GTİP kartı: kıymet eşikli gözetim, eşik karşılaştırması ve kaynak', async ({ page }) => {
-  await page.goto('/kart/?gtip=870899939917');
+  await page.goto('/kart/?gtip=870899939917#tum-bilgiler');
   const g = page.locator('#gozetim');
   await expect(g).toContainText('10 ABD $/kg (brüt ağırlık)');
   await expect(g.getByRole('link', { name: /Tebliğ No: 2026\/45/ })).toHaveAttribute('href', /mevzuat\.gov\.tr\/mevzuat\?MevzuatNo=46246/);
@@ -14,16 +14,16 @@ test('GTİP kartı: kıymet eşikli gözetim, eşik karşılaştırması ve kayn
 });
 
 test('GTİP kartı: koşula bağlı eşikler tek tabloda, kayda alma ve kodu değişmiş satır uyarısı', async ({ page }) => {
-  await page.goto('/kart/?gtip=870321109019');
+  await page.goto('/kart/?gtip=870321109019#tum-bilgiler');
   const g = page.locator('#gozetim');
   await expect(g.locator('.gozetim-tablo tbody tr')).toHaveCount(5);
   await g.locator('input').fill('24.000');
   await expect(g.locator('.gozetim-hucre.gozetim-alti')).toHaveCount(3);
-  await page.goto('/kart/?gtip=610910000000');
+  await page.goto('/kart/?gtip=610910000000#tum-bilgiler');
   await expect(page.locator('#gozetim')).toContainText('Kayda alma');
   await expect(page.locator('#gozetim')).toContainText('İstanbul Tekstil ve Konfeksiyon');
   // 2026/37 tebliği 11507 ile bölünen eski kodu (8481.80.81.00.00) yazıyor: yeni kodda “olası” uyarısı
-  await page.goto('/kart/?gtip=848180810011');
+  await page.goto('/kart/?gtip=848180810011#tum-bilgiler');
   await expect(page.locator('#gozetim .gozetim-olasi')).toHaveAttribute('open', '');
   await expect(page.locator('#gozetim')).toContainText('8481.80.81.00.00');
 });

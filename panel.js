@@ -23,6 +23,14 @@ themeButton?.addEventListener('click', () => {
 });
 update();
 
+// Ortak dijital kimliğin tarayıcı sekmesi simgesi; mevcut sayfa simgesi korunur.
+if (!document.querySelector('link[rel~="icon"]')) {
+  const ikon = document.createElement('link');
+  ikon.rel = 'icon'; ikon.type = 'image/svg+xml';
+  ikon.href = new URL('./assets/marka/favicon.svg', import.meta.url).href;
+  document.head.append(ikon);
+}
+
 // İki rehber aynı sayfayı paylaşır; etkin bağlantıyı sorgu parametresi belirler.
 const rehberMenu = document.querySelectorAll('[data-rehber-nav]');
 if (rehberMenu.length) {

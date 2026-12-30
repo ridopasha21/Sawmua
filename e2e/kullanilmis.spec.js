@@ -49,7 +49,7 @@ test('Araştırma: ikinci el makine adla aranır, kartta sorular ve asgari kıym
 });
 
 test('Araştırma: 2027 tarihinde 2026 kıymeti hesaplanmaz; cevaplar tarih değişince kaybolmaz', async ({ page }) => {
-  await page.goto('/kart/?gtip=843351000029');
+  await page.goto('/kart/?gtip=843351000029#tum-bilgiler');
   const p = page.locator('#belgeler .kul-panel');
   await expect(p).not.toHaveAttribute('open', '');
   await p.locator('summary').first().click();
@@ -57,7 +57,7 @@ test('Araştırma: 2027 tarihinde 2026 kıymeti hesaplanmaz; cevaplar tarih değ
   await cevap(p, 'tesvik', 'hayir').click();
   await p.locator('[name=kul-agirlik]').fill('12.000');
   await expect(p.locator('.kul-tutar')).toHaveText('En az 360.000 $');
-  await page.goto('/kart/?gtip=843351000029&tarih=2027-01-05');
+  await page.goto('/kart/?gtip=843351000029&tarih=2027-01-05#tum-bilgiler');
   await p.locator('summary').first().click();
   await expect(p.locator('.kul-baslik')).toHaveText('Bu tarih için liste henüz işlenmedi');
   await expect(p.locator('.kul-sorular')).toBeHidden();
@@ -75,14 +75,15 @@ test('Araştırma: liste dışı kod ve havacılık sorusu; dar telefonda ve koy
   await expect(p.locator('summary', { hasText: 'Kullanılmışsa nasıl başvurulur?' })).toBeVisible({ timeout: 15000 });
   await expect(p.locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
   for (const s of await p.locator('.kul-kat > summary').all()) await s.click();
-  expect(await sigar(page)).toBe(true);
-  await page.goto('/kart/?gtip=841869009919');
+  const tasma = await page.evaluate(() => ({ genislik: innerWidth, belge: document.documentElement.scrollWidth, elemanlar: [...document.querySelectorAll('body *')].filter(e => { const r=e.getBoundingClientRect(); return r.width && !e.closest('.kisayol-liste,.kart-agac') && (r.right>innerWidth+1 || e.scrollWidth>e.clientWidth+2 && r.right>innerWidth-36); }).map(e=>[e.id||e.className||e.tagName, Math.round(e.getBoundingClientRect().right),e.clientWidth,e.scrollWidth]).slice(-25) }));
+  expect(await sigar(page), JSON.stringify(tasma, null, 2)).toBe(true);
+  await page.goto('/kart/?gtip=841869009919#tum-bilgiler');
   await p.locator('summary').first().click();
   await expect(p).toContainText('Sivil hava taşıtı');
   await cevap(p, 'amac', 'evet').click();
   await expect(p.locator('.kul-baslik')).toHaveText('Önce uygunluk yazısı, sonra 0970');
   // 500 gramın altı listedeki satırın dışında: sorulmadan izin yolu gösterilmez
-  await page.goto('/kart/?gtip=880622900000');
+  await page.goto('/kart/?gtip=880622900000#tum-bilgiler');
   await p.locator('summary').first().click();
   await cevap(p, 'amac', 'evet').click();
   await expect(p.locator('.kul-baslik')).toHaveText('Sonuç için gerekenler');
@@ -118,12 +119,12 @@ test('Sörf: ikinci el makine aranır; rozet kıymeti ve yaşı, satırın içi 
 test('Araştırma: liste dışında yalnız tek cümle, gıdada satır yok; “ikinci el” diye arayan ikisinde de başvuru yolunu bulur', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const satir = page.locator('#belgeler .onlem-satir', { hasText: 'Kullanılmış veya yenileştirilmiş eşya' });
-  await page.goto('/kart/?gtip=847710000000');
+  await page.goto('/kart/?gtip=847710000000#tum-bilgiler');
   await expect(satir.locator('.kul-panel > summary')).toHaveText('Kullanılmışsa izni ve asgari kıymeti hesapla', { timeout: 15000 });
-  await page.goto('/kart/?gtip=630900000000');
+  await page.goto('/kart/?gtip=630900000000#tum-bilgiler');
   await expect(satir.locator('.onlem-metin')).toHaveText(/^Kullanılmış veya yenileştirilmiş ise ithalatı izne tabidir: beyannamede “0962-[^.]*” aranır\.$/, { timeout: 15000 });
   await expect(page.locator('.kul-panel')).toHaveCount(0);
-  await page.goto('/kart/?gtip=040610300000');
+  await page.goto('/kart/?gtip=040610300000#tum-bilgiler');
   await expect(page.locator('#belgeler .onlem-satir').first()).toBeVisible({ timeout: 15000 });
   await expect(satir).toHaveCount(0);
   for (const [aranan, kod] of [['ikinci el 6309', '6309.00.00.00.00'], ['ikinci el 0406.10.30', '0406.10.30.00.00']]) {

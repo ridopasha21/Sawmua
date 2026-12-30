@@ -141,3 +141,14 @@ Aynı gün netleşen kapsam: Otomatik kesinti matrahı ve zincir yalnız normal 
 
 - Proje sahibi, gümrüklenmiş değeri ayrı bir bölüm açmadan girmek ve hesaplanan CIF ile vergileri ana ekranda otomatik görmek istiyor.
 - Uygulama: Ön hesap sonucu mevcut beyan kıymetini değiştirmez. Toplam alanı temizlenince normal hesaba dönülür.
+
+### 30.12.2026 · Araştırma kontrol masası
+
+- Proje sahibi, sayfa boyunca kaydırarak bilgi aramak istemiyor. Önce görev özeti ve önemli oranlar, ardından konuya özel görünüm; seçili GTİP ve tarih/menşe bilgisi korunur.
+- Yeni marka yönü: küçük harflerle sawmua ve tek mat altın nokta; petrol tonu ve kırık beyaz. Üçüncü taraf logo, arayüz veya font dosyası kullanılmaz.
+
+- 30.12.2026: 8, 851 gibi tek/eksik haneli arama yapılırken GTİP'ler doğrudan aşağıda listelensin; resmî cetvel grupları ile Sörf benzeri vergi özetleri aynı listede. Kullanıcının seçtiği yeni bordo ve fildişi renk yönü özgün tasarımla uygulandı.
+
+- 30.12.2026 (son tercih): Solda yalnız tarife ağacı, sağda vergi satırları ve seçili GTİP'e ait izin/önlem sekmeleri. Bordo paleti beğenilmedi; ilk petrol/kırık beyaz/mat altın korunur. Bağımsız SVG logo ve favicon paketi hazırlanır.
+
+- 30.12.2026: Araştırma ile aynı marka kimliği diğer sekmelere de uygulansın, açık/koyu tema ile iş akışları korunsun.

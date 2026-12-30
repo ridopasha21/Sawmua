@@ -286,3 +286,80 @@ a[href$="muayene-rehber/?mod=transit"]{--ikon:url("data:image/svg+xml,%3Csvg xml
 /* Üst satırdaki “Ara” düğmesi (panel.js); pencerenin biçimi modules/site-arama.css. */
 .ara-ac{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-left:auto;font-size:.86rem;font-weight:700;white-space:nowrap}
 @media(max-width:360px){.ara-ac span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ara-ac{padding-inline:12px}}
+
+/* SAWMUA ortak dijital kimliği — Araştırma kontrol masası ile aynı görsel sistem.
+   Ekran temasıdır: hesaplama, içerik, yazdırma ve durum renkleri değişmez. */
+@media screen {
+  :root:not([data-theme=dark]){
+    --bg:#f0eee8;--bg2:#f7f6f1;--panel:#fffefa;--sub:#f1efe9;--line:#d9d6cb;
+    --fg:#203438;--muted:#596967;--link:#275a61;--gold:#275a61;--gold-fill:#275a61;--gold-ink:#fffefa;
+    --nav:#243b40;--nav-fg:#f9f8f4;--nav-muted:#c3ceca;--nav-hover:#365257;--nav-line:#456068;--nav-accent:#a7d3ca;
+    --marka-altin:#b39055;--marka-acik:#d4b77e;--marka-petrol:#243b40;
+    --kenar:#cbc9bd;--tus-alt:#cbc9bd;--tus:#f1efe9;--oyuk:none;
+    --shadow:0 2px 6px #2034380b;--shadow-ust:0 6px 16px #20343810;
+    --konsol:#243b40;--konsol-fg:#f9f8f4;--konsol-muted:#d2dedb;--konsol-alan:#172a2e;--konsol-cizgi:#ffffff30;--pirinc:#d4b77e;
+  }
+  :root[data-theme=dark]{
+    --bg:#10191b;--bg2:#131f21;--panel:#182629;--sub:#213134;--line:#3a4b4d;
+    --fg:#f0f2ee;--muted:#b7c6c1;--link:#a5d8ce;--gold:#9acdc4;--gold-fill:#31746e;--gold-ink:#fffefa;
+    --nav:#243b40;--nav-fg:#f9f8f4;--nav-muted:#c3ceca;--nav-hover:#365257;--nav-line:#456068;--nav-accent:#a7d3ca;
+    --marka-altin:#d4b77e;--marka-acik:#d4b77e;--marka-petrol:#243b40;
+    --kenar:#44575a;--tus-alt:#44575a;--tus:#213134;--oyuk:none;
+    --shadow:0 2px 6px #0003;--shadow-ust:0 6px 16px #0004;
+    --konsol:#243b40;--konsol-fg:#f9f8f4;--konsol-muted:#d2dedb;--konsol-alan:#172a2e;--konsol-cizgi:#ffffff30;--pirinc:#d4b77e;
+  }
+  body{background:var(--bg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size-adjust:none}
+  h1,h2,h3,h4{letter-spacing:-.015em}
+  .sidebar{background:var(--nav);box-shadow:none;border-right:1px solid var(--nav-line)}
+  .sidebar .brand{padding:5px 6px 18px;margin-bottom:16px;border-bottom:1px solid var(--nav-line)}
+  .sidebar .brand .mark{display:none}
+  .sidebar .brand strong{display:block;width:118px;height:27px;background:url("./assets/marka/logo-koyu.svg") left center/contain no-repeat;color:transparent;font-size:0;margin-bottom:3px}
+  .sidebar .brand small{font-size:.7rem;line-height:1.3;color:var(--nav-muted)}
+  .nav-label{letter-spacing:.06em;font-size:.69rem}
+  .nav-link{border-radius:6px;line-height:1.25;min-height:40px;font-size:.83rem;padding:7px 8px}
+  .nav-list .nav-grup>summary{font-size:.83rem;min-height:40px}
+  .nav-link[aria-current=page]{background:var(--nav-hover);box-shadow:inset 3px 0 var(--marka-acik);color:var(--nav-fg)}
+  .nav-link:hover{transform:none}
+  .sidebar-note{color:var(--nav-muted);line-height:1.5}
+  main .topbar{background:var(--marka-petrol);color:#f9f8f4;border:1px solid #456068;border-radius:10px;padding:9px 14px;gap:10px;box-shadow:none;margin-bottom:16px}
+  .topbar .breadcrumb,.topbar .breadcrumb .ust-ev,.topbar .ust-sayfa,.topbar a{color:#f9f8f4}
+  .topbar .ust-sayfa{border-color:#456068;font-weight:650;font-size:.8rem;letter-spacing:.018em;text-transform:none}
+  .topbar .ust-marka{display:block;position:static;clip-path:none;overflow:hidden;height:24px;width:105px;background:url("./assets/marka/logo-koyu.svg") center/contain no-repeat;color:transparent!important;font-size:0}
+  .topbar .breadcrumb .mark{display:none}
+  .topbar .theme-control,.topbar .ara-ac{background:#243b40;border-color:#456068;color:#f9f8f4;box-shadow:none;border-radius:6px;min-height:38px;font-size:.76rem}
+  .topbar .theme-control:hover,.topbar .ara-ac:hover{background:#365257;border-color:#a7d3ca}
+  .topbar :focus-visible{outline-color:#d4b77e}
+  .hero h1,.masa-bas h1{font-weight:750;letter-spacing:-.026em}
+  .hero .muted{line-height:1.5}
+  .panel{border-radius:10px;box-shadow:var(--shadow);background:var(--panel)}
+  .tool-card{border-radius:9px}
+  .tool-card:hover,.tool-card:focus-visible{border-color:var(--marka-altin)}
+  .workspace .masa-giris,.workspace .ekran{border-radius:12px;box-shadow:none}
+  .workspace .mod-tuslari a{background:#ffffff0d;box-shadow:none;border-radius:6px}
+  button,.action{box-shadow:none;border-radius:7px;border-bottom-color:var(--kenar);transition:border-color .12s,background-color .12s}
+  button:active:not(:disabled),.action:active{transform:none;box-shadow:none}
+  button.primary,.tus-ana{background:var(--gold-fill);box-shadow:none;border:1px solid var(--gold-fill)}
+  button[aria-pressed=true]{box-shadow:none;transform:none}
+  input:where(:not([type=checkbox],[type=radio],[type=range])),select,textarea{box-shadow:none;border-radius:7px;background:var(--sub);border-color:var(--kenar)}
+  .onlem-satir,.atif-panel{border-radius:7px}
+  .mobile-nav{background:var(--nav);box-shadow:0 -2px 8px #0002;border-color:var(--nav-line)}
+  .mobile-nav a[aria-current=page]{background:var(--nav-hover);border-top:2px solid var(--marka-acik);box-shadow:none}
+  /* Sayısal vergi grafikleri ve hukuki durum renkleri kendi renklerini korur. */
+  @media(max-width:920px){
+    main .topbar{padding:8px 10px;margin-bottom:12px;gap:7px}
+    .topbar .breadcrumb{gap:7px}
+    .topbar .ust-sayfa{font-size:.78rem;padding-left:8px}
+    .topbar .ust-ev{min-height:38px}
+    .topbar .ust-marka{width:95px;height:23px}
+  }
+  @media(max-width:540px){
+    .topbar .ust-marka{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+    .topbar .breadcrumb .mark{display:block;width:31px;height:31px;flex-basis:31px;font-size:0;color:transparent;background:url("./assets/marka/favicon.svg") center/contain no-repeat;border:0;box-shadow:none;border-radius:0}
+    .topbar .ust-sayfa{padding-left:0;border:0;font-size:.75rem;letter-spacing:0}
+    .topbar .theme-control,.topbar .ara-ac{min-height:34px;padding:5px 7px}
+    .panel{padding:12px}
+  }
+}
+@media screen and (max-width:480px){
+  .arastirma-page #kart .kart-inceleme{grid-template-columns:minmax(0,1fr)}
+}

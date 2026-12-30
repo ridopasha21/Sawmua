@@ -1,9 +1,9 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=takip-1"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><link rel="stylesheet" href="../modules/hizli-otv.css?v=2"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=ozel-otv-4"></script></head>
-<body><main id="workspace" class="workspace kart-sayfa">
+<title>Araştırma · sawmua</title><link rel="icon" href="../assets/marka/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=agac-masa"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><link rel="stylesheet" href="../modules/hizli-otv.css?v=2"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=agac-masa"></script></head>
+<body class="arastirma-page"><main id="workspace" class="workspace kart-sayfa">
 <header class="kart-ust no-print">
   <div class="kart-kimlik">
-    <a class="kart-marka" href="../" aria-label="sawmua ana sayfa">sawmua</a>
+    <a class="kart-marka" href="../" aria-label="sawmua ana sayfa"><img src="../assets/marka/logo-koyu.svg" alt="sawmua" width="115" height="27"></a>
     <p class="kart-ust-baslik">Tarife Araştırma</p>
   </div>
   <nav class="kart-moduller" id="kart-moduller" aria-label="Diğer modüller">
@@ -31,15 +31,29 @@
 </header>
 
 <form class="kart-arama" id="arama" role="search" autocomplete="off">
-  <label class="kart-arama-kutu">GTİP, eşya adı veya mevzuat<input id="q" type="search" placeholder="Örn. 8516.32, saç kurutma, muafiyet" inputmode="search" aria-controls="oneriler"></label>
+  <label class="kart-arama-kutu">GTİP, eşya adı veya mevzuat<input id="q" type="search" placeholder="Örn. 8, 851, 8516.32, saç kurutma" inputmode="search" aria-controls="oneriler"></label>
   <label class="kart-tarih">Vergiye esas tarih<input id="tarih" type="date"></label>
   <ol id="oneriler" class="kart-oneriler" hidden></ol>
 </form>
 
+
+
+<div class="kart-yerlesim">
+  <div class="kart-yan">
+  <aside class="kart-agac" aria-label="Tarife ağacı">
+    <details id="agac-kap"><summary id="agac-baslik">Tarife ağacı</summary><p class="agac-yil-bag"><a id="agac-yil" href="../tarife-yil/">Yıllara göre ağaç ve kod değişiklikleri →</a></p><div id="agac-arama" hidden></div><div id="agac"><p class="muted">Bir GTİP seç; faslın pozisyonları burada listelenir.</p></div></details>
+  </aside>
+  </div>
+
+  <article class="kart" id="kart" aria-live="polite">
+    <section id="kod-sonuc-yeri" aria-label="Eşleşen GTİP ve vergiler"><h1 class="kod-sonuc-baslik">Vergi karşılaştırması</h1></section>
     <nav class="kart-kisayol" id="bolum-kisayollari" aria-label="Araştırma bölümleri">
-      <p class="kisayol-baslik">Doğrudan bölüme git</p>
+      <div class="kisayol-ust"><p class="kisayol-baslik">GTİP inceleme</p><button type="button" id="agac-sonuclara-don" hidden>Arama sonuçlarına dön</button></div>
+      <div id="kart-baglam" class="kart-baglam" hidden><strong id="kart-baglam-kod"></strong><span id="kart-baglam-tarih"></span><span id="kart-baglam-mense"></span><button type="button" id="kart-yeni-ara">Ara</button></div>
       <div class="kisayol-liste">
+        <a class="ton-kod view-ozet" href="#ozet">Özet</a>
         <a class="ton-vergi" href="#vergi-bolum" data-kod-kisayol hidden><span aria-hidden="true">01</span> Vergiler</a>
+        <a class="ton-kod" href="#mense-kap" data-kod-kisayol hidden>Menşe karşılaştırma</a>
         <a class="ton-belge" href="#belge-bolum" data-kod-kisayol hidden><span aria-hidden="true">02</span> Belgeler ve izinler</a>
         <a class="ton-onlem" href="#onlem-bolum" data-kod-kisayol hidden><span aria-hidden="true">03</span> Gözetim ve önlemler</a>
         <a class="ton-btb" href="#btb-kap" data-kod-kisayol hidden><span aria-hidden="true">04</span> BTB emsalleri</a>
@@ -52,18 +66,13 @@
         <a class="ton-kod" href="#mevzuat"><span aria-hidden="true">10</span> Mevzuat ve rehberler</a>
         <a class="ton-kod" href="#takip-bolum"><span aria-hidden="true">11</span> Takip listem <b class="takip-sayi" id="takip-sayi" role="img" hidden></b></a>
         <a class="ton-kod" href="#guncel-bolum"><span aria-hidden="true">12</span> Veri güncelliği</a>
+      <a class="ton-kod view-tumu" href="#tum-bilgiler">Tüm bilgiler</a>
       </div>
     </nav>
 
-<div class="kart-yerlesim">
-  <aside class="kart-agac" aria-label="Tarife ağacı">
-    <details id="agac-kap" open><summary id="agac-baslik">Tarife ağacı</summary><p class="agac-yil-bag"><a id="agac-yil" href="../tarife-yil/">Yıllara göre ağaç ve kod değişiklikleri →</a></p><div id="agac"><p class="muted">Bir GTİP seç; faslın pozisyonları burada listelenir.</p></div></details>
-  </aside>
-
-  <article class="kart" id="kart" aria-live="polite">
     <section class="kart-bos" id="bos">
       <h1>Araştırma</h1>
-      <p>Kod, eşya adı ya da mevzuat kelimesi yaz. GTİP ve mevzuat sonuçları ayrı ayrı gösterilir. Bir kod seçince o koda ait vergiler, önlemler, gözetim, okunuş ve notlar bu ekranda açılır.</p>
+      <p>GTİP’in ilk rakamını yazmaya başla (ör. 8, 851 veya 8516.32). Eşleşen kodlar soldaki tarife ağacında, vergiler sağda listelenir. Eşya adı ve mevzuat da arayabilirsin. Bir kod seçince o koda ait vergiler, önlemler, gözetim, okunuş ve notlar bu ekranda açılır.</p>
       <p id="bos-degisim" hidden></p>
       <p class="muted">Örnekler: <a href="?gtip=851632000011">8516.32.00.00.11</a> · <a href="?gtip=330300100000">3303.00.10.00.00</a> · <a href="?gtip=640399930000">6403.99.93.00.00</a></p>
     </section>
@@ -81,16 +90,6 @@
         <div id="kod-degisim" class="kod-degisim" role="status" hidden></div>
         <p id="eski-donem" class="degisim" role="status" hidden></p>
         <div id="karar-not" class="karar-not" role="status" hidden></div>
-        <nav class="kart-inceleme" aria-label="Seçili GTİP için muayene araçları">
-          <a id="gtip-tarih-karsilastir" href="../karsilastir-tarih/"><strong>Bu GTİP’te ne değişti?</strong><span>Vergi, belge ve önlemleri iki tarihte karşılaştır.</span></a>
-          <a id="gtip-muayene-kontrol" href="../muayene-kontrol/"><strong>Muayene kontrol listesi</strong><span>Seçili GTİP için kontrol edilecek kalemleri gör.</span></a>
-        </nav>
-      </header>
-
-      <div class="kart-paneller">
-      <section class="kart-panel panel-vergi bolum-karti ton-vergi" id="vergi-bolum" tabindex="-1" aria-labelledby="vergi-baslik">
-        <div class="panel-bas">
-          <h2 id="vergi-baslik">Vergiler</h2>
           <div class="kart-mense">
             <label for="mense-ara">Ülke adı veya koduyla ara</label>
             <input id="mense-ara" type="search" enterkeyhint="search" placeholder="Ör. Almanya veya 004" autocomplete="off" aria-controls="mense" aria-describedby="mense-ara-durum">
@@ -98,16 +97,39 @@
             <select id="mense"><option value="">Diğer Ülkeler</option></select>
             <small id="mense-ara-durum" role="status"></small>
           </div>
+        <nav class="kart-inceleme" aria-label="Seçili GTİP için muayene araçları">
+          <a id="gtip-tarih-karsilastir" href="../karsilastir-tarih/"><strong>Bu GTİP’te ne değişti?</strong><span>Vergi, belge ve önlemleri iki tarihte karşılaştır.</span></a>
+          <a id="gtip-muayene-kontrol" href="../muayene-kontrol/"><strong>Muayene kontrol listesi</strong><span>Seçili GTİP için kontrol edilecek kalemleri gör.</span></a>
+        </nav>
+      </header>
+
+      <div class="kart-paneller">
+      <section class="kart-ozet" id="ozet" tabindex="-1" aria-labelledby="ozet-baslik">
+        <div class="ozet-baslik"><h2 id="ozet-baslik">İşlem özeti</h2><a href="#vergi-bolum" data-bolum-hedef>Vergi ayrıntıları →</a></div>
+        <div class="ozet-vergiler" id="ozet-vergiler" aria-label="Seçili menşe ve tarihte vergi özeti"></div>
+        <div class="ozet-gecisler">
+          <a href="#belge-bolum" data-bolum-hedef><strong>Belgeler ve izinler</strong><span id="ozet-belge">Resmî listeleri incele</span></a>
+          <a href="#onlem-bolum" data-bolum-hedef><strong>Gözetim ve önlemler</strong><span id="ozet-onlem">İşlem koşullarını incele</span></a>
+          <a href="#kod-ayrinti" data-bolum-hedef><strong>Tarife ve izahname</strong><span>Notlar, tanımlar, kaynaklar</span></a>
+        </div>
+        <p class="muted ozet-not">Özet karar yerine geçmez. İşlem için ilgili belge, önlem ve dayanakları ayrıca aç.</p>
+      </section>
+      <section class="kart-panel panel-vergi bolum-karti ton-vergi" id="vergi-bolum" tabindex="-1" aria-labelledby="vergi-baslik">
+        <div class="panel-bas">
+          <h2 id="vergi-baslik">Vergiler</h2>
+
         </div>
         <p class="muted" id="vergi-not"></p>
         <p class="degisim" id="kapsam-uyari" role="status" hidden></p>
         <dl class="vergiler" id="vergiler"></dl>
         <div id="diger-vergiler" class="onlemler"></div>
         <div id="vergi-dayanaklari" hidden></div>
-        <details id="mense-kap" class="mense-kap"><summary><h3>Bütün menşeler</h3><span class="muted"> · ülkelere göre vergi tutarı ve damping</span></summary>
+
+      </section>
+
+        <details id="mense-kap" class="mense-kap kart-panel bolum-karti ton-kod"><summary><h3>Bütün menşeler</h3><span class="muted"> · ülkelere göre vergi tutarı ve damping</span></summary>
           <div id="mense-tablo"><p class="muted">Açınca hesaplanır.</p></div>
         </details>
-      </section>
 
       <section class="kart-panel bolum-karti ton-belge" id="belge-bolum" tabindex="-1" aria-labelledby="belge-baslik">
         <div class="panel-bas"><h2 id="belge-baslik">Belgeler ve izinler</h2></div>

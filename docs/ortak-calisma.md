@@ -430,3 +430,17 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Kaydet ve Kaydet ve sonraki kaleme geç yalnız varakaya yazar. Havuza yazmak ayrı, açık bir seçimdir.
 - Vergi Masası üstünde KEMT’e dönüş bağlantısı var. KEMT, aynı vergi sonucunu üretebilen kalemde kullanıcının açık 0 TL ÖTV girişini havuzda saklıyor. Vergi motoru, eksik vergi ve hazır eşya aktarım kuralları değişmedi.
 - Yedek geri yüklemede yeni kayıt eklendiğinde ürün filtresi temizleniyor ve toplam kayıt sayısı görünüyor. Sepet ve hazır eşya filtresi değişmiyor.
+
+### 30.12.2026 · Maviş · Araştırma kontrol masası
+
+- Araştırma sayfasında sade sawmua yazı logosu, petrol/kırık beyaz/mat altın yüzeyleri, geniş ekranda solda sabit konu menüsü, telefonda yatay kaydırılabilir menü. Seçili GTİP, tarih ve menşe menüde kalır.
+- Özet gerçek vergi satırlarının mevcut görünümünü kısaltır. Belge/önlem başlıkları mevcut resmî liste durumlarından gelir; yeni hukuki yorum veya oran hesabı yapılmaz. Vergiler, bütün menşeler, belgeler, önlemler, BTB, karşılaştırma, tarife notları ve bağımsız araçlar kendi görünümünde. Tüm bilgiler seçeneği eski açık çalışma akışını korur.
+- Eski bölüm kimlikleri ve bağlantılar korunur, örn. #btb-kap, #guncel-bolum/#ihracat-genel; aramadan açılan rehberler ve kullanılmış eşya soruları doğru bölüme geçer. Hesap motoru, mevzuat/vergi verileri ve diğer modüller değişmedi. #396 vergi haddi ayrı taslaktır.
+
+- Kullanıcının son tercihi: ayrı cetvel gezgini yerine tek arama alanında 1–12 haneli sayısal önek. Eşleşen güncel cetvel kayıtlarının tümü 50'şer satır halinde, fasıl/pozisyon/alt pozisyon başlıklarıyla doğrudan aramanın altında görünür. Sörf ile aynı vergi özetinden tarih kapsamına uygun Diğer Ülkeler görünümü; farklı menşe ve özel şartlar kartta. Kaynak veri ve motor değişmedi. Özgün bordo/fildişi/mat altın editoryal görünüm yalnız Araştırma sayfasında.
+
+- Son görsel tercih: bordo denemesi kaldırıldı; petrol/kırık beyaz/mat altın paletine dönüldü. Soldaki alan yalnız tarife ağacı; sağda arama eşleşmelerinin dört vergi özeti veya seçili GTİP'in konu sekmeleri. Soldaki kod seçimi öneki korur, kardeş kodlar arasında geçiş ve sonuçlara dönüş sağlar. Grup düğmesi daha dar önekle arar. Mobilde ağacı daraltıp sonuçlar okunabilir. assets/marka içinde açık/koyu vektör yazı işareti, favicon ve dijital kimlik belgesi; Araştırma bu varlıkları kullanır.
+
+### 30.12.2026 · Maviş · Ortak görsel kimlik
+- #398 temelindeki tasarım dilinin diğer modüllere uyarlanması: ortak panel.css içinde petrol/kırık beyaz/mat altın, düz yüzeyler, sabit üst kimlik satırı, erişilebilir durum kontrastları, aynı vektör yazı işareti ve favicon. Ekran medyasıyla sınırlandı; yazdırma, hesap, içerik ve navigasyon işlevi korunur. Bağımsız Hukuki Güvence ekranı kendi CSP'si ve düzeniyle aynı renk kimliğine geçti.
+- Araştırma dahil küçük telefonlarda taşma ve araç satırları, diğer ortak panellerde masaüstü/açık ve telefon/koyu tema kontrolü. Menşe sütunlu toplu araştırma ayrı PR'da geliştiriliyor; yeni oran veya hüküm eklenmedi.

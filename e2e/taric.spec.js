@@ -4,7 +4,7 @@ test('Araştırma: TARIC bağlantısı seçili GTİP ile değişir, mobilde taş
   await page.setViewportSize({ width: 390, height: 844 });
   const link = page.locator('#baglantilar').getByRole('link', { name: /TARIC/ });
   for (const [gtip, kod] of [['851632000019', '85163200'], ['640399930000', '64039993']]) {
-    await page.goto('/kart/?gtip=' + gtip);
+    await page.goto('/kart/?gtip=' + gtip + '#tum-bilgiler');
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', `https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&Taric=${kod}&Area=TR`);
     await expect(link).toHaveAttribute('target', '_blank');

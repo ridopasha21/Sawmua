@@ -47,7 +47,7 @@ test('Ana sayfa: işe göre giriş, bölümler, hızlı hesap ve kullanım anlat
 });
 
 test('Araştırma: tarife saptırması riski katlanmış; açınca iki yönlü liste ve ihtisas satırı', async ({ page }) => {
-  await page.goto('/kart/?gtip=851632000011');
+  await page.goto('/kart/?gtip=851632000011#tum-bilgiler');
   const kap = page.locator('#saptirma-kap');
   await expect(kap).not.toHaveAttribute('open', '');
   await kap.locator('summary').click();
@@ -59,7 +59,7 @@ test('Araştırma: tarife saptırması riski katlanmış; açınca iki yönlü l
 });
 
 test('Araştırma: menşeye göre vergiler tablosu ve seçilen menşe için İGV', async ({ page }) => {
-  await page.goto('/kart/?gtip=640399930000');
+  await page.goto('/kart/?gtip=640399930000#tum-bilgiler');
   // Geniş ekranda “Bütün menşeler” tablosu açık gelir.
   await expect(page.locator('#mense-kap')).toHaveAttribute('open', '');
   const t = page.locator('#mense-tablo table');
@@ -78,8 +78,8 @@ test('Araştırma: mobilde bütün bölümlere kısayoldan geçilir ve BTB açı
   await expect(nav.getByRole('link', { name: 'BTB arama', exact: true })).toHaveAttribute('href', '../gtip/#btb');
   await expect(nav.getByRole('link', { name: 'BTB emsalleri' })).toBeHidden();
   await page.getByRole('link', { name: '8516.32.00.00.11', exact: true }).first().click();
-  await expect(nav.getByRole('link')).toHaveCount(12);
-  expect(await nav.evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('.kart-agac')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await expect(nav.getByRole('link')).toHaveCount(15);
+  expect(await nav.evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('.kart-agac')) & Node.DOCUMENT_POSITION_PRECEDING) && el.closest('#kart')!==null)).toBe(true);
   for (const [ad, hedef] of [
     ['Vergiler', '#vergi-bolum'], ['Belgeler ve izinler', '#belge-bolum'],
     ['Gözetim ve önlemler', '#onlem-bolum'], ['BTB emsalleri', '#btb-kap'],
@@ -121,7 +121,7 @@ test('Araştırma: BTB doğrudan bağlantısı ve iki temada kısayol kontrastı
         return Math.max(p, q) / Math.min(p, q);
       });
     }, theme);
-    expect(contrast).toHaveLength(12);
+    expect(contrast).toHaveLength(15);
     for (const ratio of contrast) expect(ratio).toBeGreaterThanOrEqual(4.5);
   }
 });
@@ -175,7 +175,7 @@ test('Araştırma: üst menü telefonda katlanır, masaüstünde hizalı ve gör
 });
 
 test('Araştırma: alt pozisyon ve ek notlar cetveldeki ayrı başlıklarıyla gösterilir', async ({ page }) => {
-  await page.goto('/kart/?gtip=851632000011');
+  await page.goto('/kart/?gtip=851632000011#kod-ayrinti');
   const kaynak = JSON.parse(readFileSync(new URL('../data/tarife/fasil/85.json', import.meta.url), 'utf8')).notlar;
   const alt = kaynak.indexOf('Alt Pozisyon Notları');
   const ek = kaynak.indexOf('Ek Notlar');
@@ -188,7 +188,7 @@ test('Araştırma: alt pozisyon ve ek notlar cetveldeki ayrı başlıklarıyla g
   await expect(kutu('Ek Notlar').locator('p')).toHaveText(kaynak.slice(ek + 1));
   await kutu('Alt Pozisyon Notları').locator('summary').click();
   await expect(kutu('Alt Pozisyon Notları').locator('p').first()).toBeVisible();
-  await page.goto('/kart/?gtip=330300100000');
+  await page.goto('/kart/?gtip=330300100000#kod-ayrinti');
   await expect(kutu('Fasıl 33 notları').locator('summary')).toBeVisible();
   await expect(kutu('Alt Pozisyon Notları')).toHaveCount(0);
 });

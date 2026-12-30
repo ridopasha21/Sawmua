@@ -23,7 +23,7 @@ test('Ne sormalı: eşya adından soruya, cevaplardan koda', async ({ page }) =>
 });
 
 test('Kararlarım: saklar, aramada hatırlatır, farklı kodda uyarır, kişi bilgisini almaz', async ({ page }) => {
-  await page.goto('/kart/?gtip=851632000011');
+  await page.goto('/kart/?gtip=851632000011#tum-bilgiler');
   await expect(page.locator('#karar-gtip')).toHaveValue('8516.32.00.00.11');
   await page.locator('#karar-ad').fill('Isıtmalı saç düzleştirici');
   await page.locator('#karar-neden').fill('Yolcu 12345678901');
@@ -46,7 +46,7 @@ test('Kararlarım: saklar, aramada hatırlatır, farklı kodda uyarır, kişi bi
 
 test('Gerekçe sayfası: seçilenleri toplar, yalnız kendini yazdırır, karara eklenir', async ({ page }) => {
   await page.addInitScript(() => { window.print = () => { window.yazdi = true; }; });
-  await page.goto('/kart/?gtip=851632000011');
+  await page.goto('/kart/?gtip=851632000011#tum-bilgiler');
   await page.locator('#gerekce-kap > summary').click();
   await expect(page.locator('.g-eksik')).toContainText('Eşyanın tanımı yazılmadı');
   await page.locator('#g-esya').fill('Elektrikle ısınan saç düzleştirme cihazı');

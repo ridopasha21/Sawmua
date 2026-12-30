@@ -14,7 +14,7 @@ test('GTİP araştırması: dört verginin altında diğer yükümlülükler ve 
 });
 
 test('GTİP kartı: vergiler, belgeler ve önlemler ayrı; satırlar tekrar edilmez', async ({ page }) => {
-  await page.goto('/kart/?gtip=851632000019');
+  await page.goto('/kart/?gtip=851632000019#tum-bilgiler');
   const metin = kap => page.locator(kap + ' .onlem-bas strong');
   await expect(metin('#onlemler')).toHaveText(['Damping ve telafi edici vergi', 'Korunma önlemi (ek gümrük vergisi)', 'Tarife kontenjanı ve kota']);
   await expect(metin('#diger-vergiler')).toHaveText(['TRT bandrol ücreti', 'KKDF']);
@@ -34,15 +34,15 @@ test('GTİP araştırması: televizyonda TRT bandrol oranları listeden gelir', 
 });
 
 test('GTİP kartı: damping menşe seçimine göre, korunma vergiye esas tarihe göre', async ({ page }) => {
-  await page.goto('/kart/?gtip=902129000000&mense=G%C3%BCney%20Kore');
+  await page.goto('/kart/?gtip=902129000000&mense=G%C3%BCney%20Kore#tum-bilgiler');
   const d = page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Damping ve telafi edici vergi' }) });
   await expect(d).toContainText('Var');
   await expect(d).toContainText('Güney Kore menşeli eşyada önlem var');
   await expect(d).toContainText('firmaya göre');
   await expect(d.getByRole('link')).toHaveAttribute('href', /ticaret\.gov\.tr/);
-  await page.goto('/kart/?gtip=902129000000&mense=ABD');
+  await page.goto('/kart/?gtip=902129000000&mense=ABD#tum-bilgiler');
   await expect(page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Damping ve telafi edici vergi' }) })).toContainText('ABD menşei için önlem yok');
-  await page.goto('/kart/?gtip=390761000000&tarih=2027-01-15');
+  await page.goto('/kart/?gtip=390761000000&tarih=2027-01-15#tum-bilgiler');
   const k = page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Korunma önlemi' }) });
   await expect(k).toContainText('Var');
   await expect(k).toContainText('115 ABD Doları/Ton');
@@ -57,7 +57,7 @@ test('GTİP araştırması: önlemsiz GTİP’te damping ve korunma “Yok”', 
 });
 
 test('GTİP kartı: tarım kontenjanı menşeye göre, dipnotuyla', async ({ page }) => {
-  await page.goto('/kart/?gtip=060311000000&mense=%C4%B0ran');
+  await page.goto('/kart/?gtip=060311000000&mense=%C4%B0ran#tum-bilgiler');
   const k = page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Tarife kontenjanı ve kota' }) });
   await expect(k).toContainText('Var');
   await expect(k).toContainText('Güller');
@@ -66,19 +66,19 @@ test('GTİP kartı: tarım kontenjanı menşeye göre, dipnotuyla', async ({ pag
 });
 
 test('GTİP kartı: ürün güvenliği tebliğ, ek ve sıra ile; dökme alkol ithal yasağı', async ({ page }) => {
-  await page.goto('/kart/?gtip=851632000011');
+  await page.goto('/kart/?gtip=851632000011#tum-bilgiler');
   const u = page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
   await expect(u).toContainText('Var');
   await expect(u).toContainText('2026/9');
   await expect(u).toContainText('sıra 177');
-  await page.goto('/kart/?gtip=220830300000');
+  await page.goto('/kart/?gtip=220830300000#tum-bilgiler');
   const a = page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
   await expect(a).toContainText('ithali yasak');
   await expect(a).toContainText('dökme');
 });
 
 test('GTİP kartı: sanayi ürünü tarife kontenjanı menşeden bağımsız gösterilir', async ({ page }) => {
-  await page.goto('/kart/?gtip=850760000021');
+  await page.goto('/kart/?gtip=850760000021#tum-bilgiler');
   const k = page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Tarife kontenjanı ve kota' }) });
   await expect(k).toContainText('Var');
   await expect(k).toContainText('yazarkasa');
@@ -86,14 +86,14 @@ test('GTİP kartı: sanayi ürünü tarife kontenjanı menşeden bağımsız gö
 });
 
 test('GTİP kartı: kullanılmış eşya Ek-1 satırı yaş ve birim kıymetle', async ({ page }) => {
-  await page.goto('/kart/?gtip=843352000012');
+  await page.goto('/kart/?gtip=843352000012#tum-bilgiler');
   const k = page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Kullanılmış veya yenileştirilmiş eşya' }) });
   await expect(k).toContainText('0970');
   await expect(k).toContainText('en çok 10 yıl');
 });
 
 test('GTİP kartı: insansız hava aracında SHGM uygunluk yazısı (İthalat 2026/8)', async ({ page }) => {
-  await page.goto('/kart/?gtip=880623000000');
+  await page.goto('/kart/?gtip=880623000000#tum-bilgiler');
   const s = page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'İthalatı izne tabi eşya' }) });
   await expect(s).toContainText('Var');
   await expect(s).toContainText('Sivil Havacılık Genel Müdürlüğü');
@@ -107,7 +107,7 @@ test('ÜGD: Araştırma ve GTİP kartında seçilen tarih tebliğin yürürlüğ
   await expect(denetim('#tariff-onlemler')).toContainText('25.09.2026 günü başladı');
   await page.fill('#tariff-date', '2026-09-25');
   await expect(denetim('#tariff-onlemler')).toContainText('(2026/35)');
-  await page.goto('/kart/?gtip=130239001000&tarih=2026-09-25');
+  await page.goto('/kart/?gtip=130239001000&tarih=2026-09-25#tum-bilgiler');
   await expect(denetim('#belgeler')).toContainText('(2026/35)');
   await page.fill('#tarih', '2026-09-24');
   await expect(denetim('#belgeler')).toContainText('25.09.2026 günü başladı');

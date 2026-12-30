@@ -5,7 +5,8 @@ import { hizliOtvPanel, ozelListePanel } from '../modules/hizli-otv.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, yaziTazele, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
 import { onlemVerisi, onlemOzeti, onlemFarki, onlemBaslat, goruldu, koddanCikti, ONLEM_ADLARI } from '../modules/takip.js';
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
-import { SON_DONEM, donemBul, donemKodlari, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
+import { vergiKisa } from '../modules/sorf.js?v=ozel-otv-1';
+import { SON_DONEM, donemBul, donemKodlari, kodGecerli, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { ozgulMetni } from '../modules/ozgul-gv.js';
 import { GRUP_ADLARI, ulkeBul, menseOrani, menseIgv, kosulluUyarilar, dtoMetni, gtsDisiMetni, secenekMetni, tablodaGecerli, aralikDisiMetni } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
@@ -170,7 +171,13 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     if (d.length === 12) kaldirilanKod(d, metin);
     return;
   }
+  if (gecmis && aktif !== d && gorunenBolum !== 'tum-bilgiler' && !kodBolumleri.has(gorunenBolum)) {
+    gorunenBolum = 'ozet';
+    if (location.hash && location.hash !== '#ozet') history.replaceState(null, '', location.pathname + location.search + '#ozet');
+  }
   aktif = d;
+  if (!$('agac-arama').hidden && !d.startsWith(agacAramaOnek)) agacAramaTemizle();
+  agacAramaIsaretle(d);
   const fas = await fasilYukle(d.slice(0, 2));
   if (!gecerli()) return;
   const fasil = eski && fas ? { ...fas, tanimlar: { ...fas.tanimlar, ...eski.tanimlar } } : fas;
@@ -183,7 +190,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   DUZEYLER.forEach(([ad, a, b], i) => {
     const parca = el('span', '', 'kod-parca kod-d' + i), metin = k.duzeyler[i]?.metin ?? 'Bu düzey için ayrı satır yok';
     parca.title = ad + ': ' + metin;
-    parca.append(el('span', d.slice(a, b), 'kod-hane num'), el('span', ad, 'kod-duzey'));
+    parca.append(el('span', i<3?k.duzeyler[i].hane:d.slice(a, b), 'kod-hane num'), el('span', ad, 'kod-duzey'));
     serit.append(parca);
   });
   $('tanim').textContent = satir[1];
@@ -226,7 +233,9 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   }));
   ekBilgiler(d, tarih, mense, gecerli);
   menseHazirla(d);
-  gozetimGoster(d, tarih);
+  $('ozet-belge').textContent = 'Listeler yükleniyor…';
+  $('ozet-onlem').textContent = 'Listeler yükleniyor…';
+  const gozetimIstek = gozetimGoster(d, tarih, gecerli);
   // Sağ üst: vergiler; sağ alt: gerekli belgeler ve izinler, sonra gözetim ve diğer önlemler.
   const ortak = { atla: ['emy', 'askiya', 'nihai', 'btb'], mense, gecerli };
   vergiOnlemCiz($('diger-vergiler'), d, tarih, { ...ortak, bolumler: [['vergi', 'Diğer vergi ve yükümlülükler']], dipnot: false });
@@ -237,8 +246,13 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   const dayanakYeri = $('vergi-dayanaklari');
   dayanakYeri.replaceChildren(...(dayanak ? [dayanak] : []));
   dayanakYeri.hidden = !dayanak;
-  vergiOnlemCiz($('belgeler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'damping', 'korunma', 'kota'], bolumler: [['onlem', '']], sira: ['denetim', 'izin', 'ihtisas', 'kullanilmis'], dipnot: false, kullanilmisSor: true });
-  vergiOnlemCiz($('onlemler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'denetim', 'izin', 'ihtisas', 'kullanilmis'], bolumler: [['onlem', 'Ticaret politikası önlemleri']], sira: ['damping', 'korunma', 'kota'] });
+  vergiOnlemCiz($('belgeler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'damping', 'korunma', 'kota'], bolumler: [['onlem', '']], sira: ['denetim', 'izin', 'ihtisas', 'kullanilmis'], dipnot: false, kullanilmisSor: true })
+    .then(() => { if (gecerli()) $('ozet-belge').textContent = kontrolOzeti($('belgeler')); }, () => { if (gecerli()) $('ozet-belge').textContent = 'Liste doğrulanamadı'; });
+  Promise.all([gozetimIstek, vergiOnlemCiz($('onlemler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'denetim', 'izin', 'ihtisas', 'kullanilmis'], bolumler: [['onlem', 'Ticaret politikası önlemleri']], sira: ['damping', 'korunma', 'kota'] })])
+    .then(([g]) => { if (gecerli()) {
+      const gz = !g ? 'Gözetim doğrulanmadı' : g.kesin.length ? 'Gözetim satırı var' : g.olasi.length ? 'Olası gözetim satırı' : 'Gözetim listesini kontrol et';
+      $('ozet-onlem').textContent = gz + ' · ' + kontrolOzeti($('onlemler'));
+    }}, () => { if (gecerli()) $('ozet-onlem').textContent = 'Liste doğrulanamadı'; });
   // İhracat yasağı, izni ve kaydı: yalnız ilgili kodda bir kapalı satır. Yüklenemezse satırın yerinde bunu söyler.
   document.querySelectorAll('#belgeler ~ .ihr-panel, #belgeler ~ .ihr-hata').forEach(n => n.remove());
   import('../modules/ihracat-kontrol.js').then(m => m.ihracatPanel(d, tarih), () => el('p', 'İhracat kontrolü yüklenemedi; ihracat tebliğlerinden kontrol et.', 'muted ihr-hata'))
@@ -313,26 +327,96 @@ async function kodDegisimi(d) {
   kap.hidden = false;
 }
 const bolumNav = $('bolum-kisayollari');
+const bolumler = ['vergi-bolum','mense-kap','belge-bolum','onlem-bolum','btb-kap','saptirma-kap','kod-ayrinti','gerekce-kap','soru-bolum','karar-bolum','mevzuat','takip-bolum','guncel-bolum'];
+const kodBolumleri = new Set(bolumler.slice(0,8));
+let gorunenBolum = 'ozet';
+
+// Kartın mevcut resmî liste durumlarından kısa yönlendirme; yeni mevzuat yorumu üretmez.
+function vergiOzetiniCiz() {
+  const host = $('ozet-vergiler');
+  const cards = [...$('vergiler').querySelectorAll('dt')].map(dt => {
+    const dd = dt.nextElementSibling;
+    if (!dd || !['GV','İGV','ÖTV','KDV'].includes(dt.textContent.trim())) return null;
+    const deger = dd.querySelector('.vergi-deger')?.textContent?.trim() || 'Doğrulanmadı';
+    const sart = dd.querySelector('.vergi-sart')?.textContent?.trim();
+    const kart = el('div', '', 'ozet-vergi');
+    kart.append(el('span', dt.textContent.trim()), el('strong', deger));
+    if (sart) kart.append(el('small', sart));
+    return kart;
+  }).filter(Boolean);
+  host.replaceChildren(...cards);
+}
+new MutationObserver(vergiOzetiniCiz).observe($('vergiler'), {childList:true, subtree:true, characterData:true});
+function kontrolOzeti(kap) {
+  const satirlar = [...kap.querySelectorAll('.onlem-satir:not(.onlem-yok) .onlem-bas')];
+  const adlar = satirlar.map(n => n.querySelector('strong')?.textContent).filter(Boolean);
+  const a = adlar.slice(0, 2).join(' · ');
+  return a ? a + (adlar.length > 2 ? ' +' + (adlar.length - 2) + ' başlık' : '') : 'Liste sonuçlarını aç';
+}
+function baglamCiz(goster) {
+  $('kart-baglam').hidden = !goster;
+  $('kart-baglam-kod').textContent = goster ? noktali(aktif) : '';
+  $('kart-baglam-tarih').textContent = goster ? $('tarih').value.split('-').reverse().join('.') : '';
+  $('kart-baglam-mense').textContent = goster ? ($('mense').value || 'Diğer Ülkeler') : '';
+}
+function bolumGoster(ad) {
+  if (kodBolumleri.has(ad) && !aktif) ad = 'ozet';
+  gorunenBolum = ad;
+  const tum = ad === 'tum-bilgiler', ozet = ad === 'ozet';
+  $('kart').dataset.gorunum = ad;
+  if (tum && matchMedia('(min-width:960px)').matches) $('agac-kap').open = true;
+  $('ozet').hidden = !ozet || !aktif;
+  for (const id of bolumler) $(id).hidden = !(tum || ad === id || (ozet && id === 'vergi-bolum'));
+  $('bos').hidden = Boolean(aktif) || !(ozet || tum);
+  // Bağımsız araçlarda GTİP başlığı da görünür kalır; kart içi paneller gizlenir.
+  for (const a of bolumNav.querySelectorAll('a[href^="#"]')) {
+    if (a.hash === '#' + ad) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+  baglamCiz(Boolean(aktif));
+  const liste = bolumNav.querySelector('.kisayol-liste');
+  const secili = liste.querySelector('[aria-current="location"]');
+  if (secili && liste.scrollWidth > liste.clientWidth) {
+    const r = secili.getBoundingClientRect(), l = liste.getBoundingClientRect();
+    if (r.left < l.left) liste.scrollLeft += r.left - l.left;
+    if (r.right > l.right) liste.scrollLeft += r.right - l.right;
+  }
+}
 function kodKisayollari(goster) {
   for (const a of bolumNav.querySelectorAll('[data-kod-kisayol]')) a.hidden = !goster;
   $('btb-kisayol-genel').hidden = goster;
+  // İlk açılışta veya geçersiz kodda önceki içerik görünmemeli.
+  if (!goster && kodBolumleri.has(gorunenBolum)) gorunenBolum = 'ozet';
+  bolumGoster(gorunenBolum);
 }
-function bolumeGit(hash) {
-  if (![...bolumNav.querySelectorAll('a')].some(a => !a.hidden && a.getAttribute('href') === hash)) return;
-  const hedef = document.getElementById(hash.slice(1));
+function bolumeGit(hash, { odakla = true } = {}) {
+  const id = (hash || '#ozet').slice(1);
+  const hedef = $(id);
+  const bolum = id === 'tum-bilgiler' ? id : id === 'ozet' ? id :
+    hedef && (bolumler.includes(id) ? id : hedef.closest('.bolum-karti')?.id);
+  if (!bolum || (kodBolumleri.has(bolum) && !aktif)) return;
+  bolumGoster(bolum);
   if (hedef instanceof HTMLDetailsElement) hedef.open = true;
-  const odak = hedef instanceof HTMLDetailsElement ? hedef.querySelector('summary') : hedef;
+  if (bolum !== 'ozet' && bolum !== 'tum-bilgiler' && $(bolum) instanceof HTMLDetailsElement) $(bolum).open = true;
+  if (!odakla) return;
+  const yer = id === 'tum-bilgiler' || (id === 'ozet' && !aktif) ? $('kart') : hedef;
+  const odak = yer instanceof HTMLDetailsElement ? yer.querySelector('summary') : yer;
   odak?.focus({ preventScroll: true });
-  hedef?.scrollIntoView({ block: 'start' });
+  // Yerel konu değişince kullanıcıyı uzun sayfanın sonuna değil çalışma alanının başına getir.
+  yer?.scrollIntoView({ block: 'start' });
 }
-bolumNav.addEventListener('click', e => {
+function kumandaTik(e) {
   const a = e.target.closest('a[href^="#"]');
   if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  if (!bolumNav.contains(a) && !a.hasAttribute('data-bolum-hedef')) return;
   e.preventDefault();
+  $('oneriler').hidden=true;
   if (location.hash !== a.hash) history.pushState(null, '', a.hash);
   bolumeGit(a.hash);
-});
+}
+document.addEventListener('click', kumandaTik);
 window.addEventListener('hashchange', () => bolumeGit(location.hash));
+$('kart-yeni-ara').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'instant' }); $('q').focus(); });
 
 // Menşeye göre vergiler: katlanmış bölüm açılınca bütün ülkeler için GV, İGV, EMY, damping ve kıymet yazılırsa ödenecek tutar (ulke-karsilastirma.js).
 let menseIcin = null;
@@ -469,13 +553,13 @@ async function ekBilgiler(d, tarih, mense, gecerli) {
   }
 }
 // Gözetim: kıymet eşikli gözetim, gözetim belgesi ve kayda alma (veri ilk ihtiyaçta yüklenir).
-async function gozetimGoster(d, tarih) {
+async function gozetimGoster(d, tarih, gecerli = () => aktif === d) {
   const kap = $('gozetim');
   try {
     const veri = await gozetimYukle();
-    if (aktif === d) gozetimCiz(kap, veri, d, { tarih });
+    if (gecerli()) return gozetimCiz(kap, veri, d, { tarih });
   } catch {
-    if (aktif === d) kap.replaceChildren(el('p', 'Gözetim verisi yüklenemedi. Önlemleri TARA’dan kontrol et.', 'muted'));
+    if (gecerli()) kap.replaceChildren(el('p', 'Gözetim verisi yüklenemedi. Önlemleri TARA’dan kontrol et.', 'muted'));
   }
 }
 async function duEmy(d) {
@@ -516,7 +600,7 @@ async function agacCiz(d, fasilNo = d.slice(0, 2)) {
   const host = $('agac'); await genelYukle();
   const [agac, fas] = await Promise.all([agacYukle(fasilNo), fasilYukle(fasilNo)]);
   const bolum = genel.bolumler.find(b => b.fasillar.some(f => f.no === fasilNo));
-  $('agac-baslik').replaceChildren(el('span', 'Tarife ağacı · ' + (bolum ? 'Bölüm ' + bolum.bolum + ' › ' : '') + 'Fasıl ' + fasilNo), el('span', fas?.baslik ?? '', 'agac-metin agac-fasil'));
+  if ($('agac-arama').hidden) $('agac-baslik').replaceChildren(el('span', 'Tarife ağacı · ' + (bolum ? 'Bölüm ' + bolum.bolum + ' › ' : '') + 'Fasıl ' + fasilNo), el('span', fas?.baslik ?? '', 'agac-metin agac-fasil'));
   if (!agac) { host.replaceChildren(bolumGezgini(fasilNo), el('p', 'Bu faslın tarife ağacı yüklenemedi.', 'muted')); return; }
   const liste = agacListesi(agac.satirlar, { secili: d, tikla: kod => { kartGoster(kod); window.scrollTo({ top: 0 }); } });
   const arac = el('p', '', 'agac-arac'), hepsi = el('button', 'Tümünü aç'); hepsi.type = 'button';
@@ -526,7 +610,7 @@ async function agacCiz(d, fasilNo = d.slice(0, 2)) {
   // Yalnız ağaç kutusunun içinde kaydır; sayfanın kendisi yerinde kalır.
   const kutu = host.closest('.kart-agac'), secili = host.querySelector('[aria-current="true"]:not(.agac-fasil-sec)');
   if (matchMedia('(max-width: 959px)').matches) { if (fasilNo === d.slice(0, 2)) $('agac-kap').open = false; }
-  else if (kutu && secili) kutu.scrollTop = secili.getBoundingClientRect().top - kutu.getBoundingClientRect().top + kutu.scrollTop - kutu.clientHeight / 3;
+  else if ($('agac-arama').hidden && kutu && secili) kutu.scrollTop = secili.getBoundingClientRect().top - kutu.getBoundingClientRect().top + kutu.scrollTop - kutu.clientHeight / 3;
 }
 // Tarife saptırması riski: katlanmış bölüm açılınca hesaplanır (aynı pozisyondaki bütün kodlar karşılaştırılır).
 let saptirmaIcin = null;
@@ -717,7 +801,7 @@ function mevzuatSatiri(h, q) {
   if (h.tur === 'rehber' || h.tur === 'adim') {
     const b = el('button'); b.type = 'button';
     b.append(el('span', tur, 'oneri-tur'), ' ', h.rehber.baslik, el('small', h.tur === 'adim' ? h.adim.metin : h.rehber.ozet));
-    b.addEventListener('click', () => { $('oneriler').hidden = true; const d = $('rehber-' + h.rehber.id); d.open = true; d.scrollIntoView({ block: 'start' }); });
+    b.addEventListener('click', () => { $('oneriler').hidden = true; bolumeGit('#mevzuat'); const d = $('rehber-' + h.rehber.id); d.open = true; d.scrollIntoView({ block: 'start' }); });
     li.append(b);
   } else {
     const ad = h.belge.ad + (h.madde ? ' m.' + h.madde.no + (h.madde.baslik ? ' · ' + h.madde.baslik : '') : '');
@@ -745,40 +829,133 @@ function petrolOnerisi(tur) {
   return Object.entries(PETROL_KODLARI).map(([onek, [ad]]) => {
     const li = el('li'), b = el('button'), kodlari = satirlar.filter(r => r[0].startsWith(onek)); b.type = 'button';
     b.append(el('span', agacKod(onek), 'num agac-kod'), ' ', ad, ...(kodlari.length > 1 ? [el('small', kodlari.length + ' kod')] : []));
-    b.addEventListener('click', () => { petrolAc(onek); if (kodlari.length === 1) { $('oneriler').hidden = true; $('q').value = noktali(kodlari[0][0]); kartGoster(kodlari[0][0]); } else { $('q').value = agacKod(onek); $('q').focus(); ara(); } });
+    b.addEventListener('click', () => { petrolAc(onek); gorunenBolum = 'vergi-bolum'; history.replaceState(null, '', location.pathname + location.search + '#vergi-bolum'); if (kodlari.length === 1) { $('oneriler').hidden = true; $('q').value = noktali(kodlari[0][0]); kartGoster(kodlari[0][0]); } else { $('q').value = agacKod(onek); $('q').focus(); ara(); } });
     li.append(b); return li;
   });
 }
-async function ara() {
+let agacAramaOnek='';
+function agacAramaTemizle() {
+  agacAramaOnek='';$('agac-arama').hidden=true;$('agac').hidden=false;$('agac-sonuclara-don').hidden=true;$('agac-baslik').textContent='Tarife ağacı';if(aktif)agacCiz(aktif);
+}
+function agacAramaIsaretle(kod) {
+  for(const b of $('agac-arama').querySelectorAll('button[data-tree-gtip]')) {
+    if(b.dataset.treeGtip===kod)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+  }
+}
+function agacAramaKodAc(kod) {
+  clearTimeout(zaman);++aramaNo;$('oneriler').hidden=true;
+  // Önek korunur; aynı gruptaki kardeş kodlara sol ağaçtan geçilebilir.
+  if(gorunenBolum!=='vergi-bolum')gorunenBolum='ozet';history.replaceState(null,'',location.pathname+location.search+'#'+gorunenBolum);
+  kartGoster(kod);
+  if(matchMedia('(max-width:959px)').matches)$('agac-kap').open=false;
+  window.scrollTo({top:0});
+}
+function agacAramaCiz(eslesen,onek,fasillar,ilkKod) {
+  const host=$('agac-arama');
+  agacAramaOnek=onek;host.hidden=false;$('agac').hidden=true;$('agac-sonuclara-don').hidden=false;
+  $('agac-baslik').textContent='Tarife ağacı · '+onek;
+  if(matchMedia('(min-width:960px)').matches)$('agac-kap').open=true;
+  const ust=el('p',eslesen.length.toLocaleString('tr-TR')+' GTİP · '+SON_DONEM.yil+' son kayıtlı cetvel','agac-arama-sayi');
+  if(!eslesen.length){host.replaceChildren(ust,el('p','Eşleşen kod bulunamadı.','muted'));return;}
+  const kur=(satirlar,duzey)=>{
+    const ul=el('ul','','arama-agac-d'+duzey);
+    if(duzey===12){
+      for(const [kod,tanim] of satirlar){const li=el('li'),b=el('button','','arama-agac-yaprak');b.type='button';b.dataset.treeGtip=kod;b.append(el('strong',noktali(kod)),el('span',tanim));b.title=tanim;b.onclick=()=>agacAramaKodAc(kod);if(kod===aktif)b.setAttribute('aria-current','true');li.append(b);ul.append(li);}
+      return ul;
+    }
+    const gruplar=new Map();for(const r of satirlar){const k=r[0].slice(0,duzey);if(!gruplar.has(k))gruplar.set(k,[]);gruplar.get(k).push(r);}
+    for(const [k,alt] of gruplar){
+      const fas=fasillar.get(k.slice(0,2)),metin=duzey===2?fas?.baslik:fas?.tanimlar?.[k],li=el('li'),det=el('details'),sum=el('summary'),ad=el('span','','arama-agac-baslik');
+      ad.append(el('strong',(duzey===2?'Fasıl ':duzey===4?'Pozisyon ':'Alt pozisyon ')+agacKod(k)),el('span',metin||'Ayrı başlık satırı yok'));sum.append(ad,el('small',alt.length.toLocaleString('tr-TR'),'arama-agac-adet'));sum.title=metin||k;
+      det.append(sum);
+      const doldur=()=>{
+        if(det.childElementCount>1)return;
+        if(k!==onek&&k.length>onek.length){
+          const b=el('button','Bu grubu göster →','arama-agac-grup');b.type='button';b.onclick=()=>{$('q').value=agacKod(k);ara();};det.append(b);
+        }
+        det.append(kur(alt,duzey===2?4:duzey===4?6:12));
+      };
+      det.addEventListener('toggle',()=>{if(det.open)doldur();});
+      det.open=Boolean(ilkKod&&ilkKod.startsWith(k))||Boolean(aktif&&aktif.startsWith(k));if(det.open)doldur();
+      li.append(det);ul.append(li);
+    }
+    return ul;
+  };
+  host.replaceChildren(ust,kur(eslesen,2));
+}
+$('agac-sonuclara-don').addEventListener('click',()=>{if(agacAramaOnek){$('q').value=agacAramaOnek;ara();}});
+if(matchMedia('(min-width:960px)').matches)$('agac-kap').open=true;
+const KOD_SAYFA = 50;
+function kodListeBasligi(etiket, kod, metin, sinif) {
+  const li=el('li','','kod-liste-grup '+sinif);
+  li.append(el('strong',etiket+' '+agacKod(kod)),el('span',metin||'Cetvelde ayrı başlık satırı yok'));li.title=metin||'';
+  return li;
+}
+function kodListeVergileri(kod,tarih) {
+  const host=el('span','','kod-liste-vergiler'), d=donemBul(tarih);
+  const vo=tarih>=d.baslangic&&tarih<=d.bitis&&kodGecerli(kod,tarih)?vergiOzeti(kod,tarih):null;
+  for(const t of ['GV','İGV','ÖTV','KDV']){
+    const v=vergiKisa(vo?.[t]), c=el('span','','kod-liste-vergi v-'+v.durum);
+    const metin=v.durum==='ozel'?'Özel hesap':v.durum==='secim'?'Seçim gerekir':v.durum==='yok'?'Kayıt yok':v.metin;
+    c.append(el('small',t),el('strong',metin));c.title=v.durum==='uygulanmaz'?'Uygulanmaz':v.neden||vo?.[t]?.aciklama||metin;host.append(c);
+  }
+  return host;
+}
+function kodListeSayfala(sayfa,sayi) {
+  const n=Math.ceil(sayi/KOD_SAYFA);
+  if(n<=1)return null;
+  const li=el('li','','kod-liste-sayfalama'), etik=el('label','Sayfa '), sec=el('select');sec.setAttribute('aria-label','Sonuç sayfası');
+  for(let i=0;i<n;i++)sec.append(Object.assign(el('option',(i+1)+' / '+n),{value:i,selected:i===sayfa}));
+  const git=async i=>{await ara(i);$('oneriler').scrollIntoView({block:'start'});};
+  sec.addEventListener('change',()=>git(Number(sec.value)));etik.append(sec);
+  const once=el('button','‹ Önceki'),sonra=el('button','Sonraki ›');once.type=sonra.type='button';once.disabled=sayfa===0;sonra.disabled=sayfa>=n-1;
+  once.onclick=()=>git(sayfa-1);sonra.onclick=()=>git(sayfa+1);
+  li.append(once,etik,sonra);return li;
+}
+async function ara(sayfa=0) {
   const q = $('q').value.trim(), ol = $('oneriler'), no = ++aramaNo;
-  if (q.length < 2) { ol.hidden = true; return; }
-  const kodla = /^[\d.\s]+$/.test(q), kul = kodla ? null : kullanilmisSorgu(q); // “ikinci el torna tezgahı”: konu ile eşyanın adı ayrılır
+  const onek=q.replace(/[\s.]/g,''), kodla=/^[\d.\s]+$/.test(q), kodListesi=kodla&&/^\d{1,12}$/.test(onek);
+  ol.classList.toggle('kod-listesi',kodListesi);
+  if(kodListesi)$('kod-sonuc-yeri').append(ol);
+  else { $('arama').append(ol); if(!$('agac-arama').hidden)agacAramaTemizle(); }
+  if (!kodListesi && q.length < 2) { ol.hidden = true; return; }
+  const kul = kodla ? null : kullanilmisSorgu(q); // “ikinci el torna tezgahı”: konu ile eşyanın adı ayrılır
   const petrol = kodla || kul ? '' : petrolSorgu(q), konu = kul?.genel || petrol === 'konu';
   const kulVeri = kul && await kullanilmisYukle().catch(() => null);
   await Promise.all([cetvel(), kodla ? null : metinYukle()]); if (no !== aramaNo) return;
   // “ikinci el 6309”: konunun yanına kod da yazılabilir
-  const sonuc = kodla ? kodlaAra(satirlar, q, 12) : konu ? [] : /^[\d.\s]+$/.test(kul?.ad ?? '') ? kodlaAra(satirlar, kul.ad, 12) : adaGoreAra(idx, kul?.ad ?? q, kul ? 8 : 5);
+  const eslesen=kodListesi?satirlar.filter(r=>r[0].length===12&&r[0].startsWith(onek)).sort((a,b)=>a[0].localeCompare(b[0])):[];
+  if(sayfa*KOD_SAYFA>=eslesen.length)sayfa=0;
+  const sonuc = kodListesi ? eslesen.slice(sayfa*KOD_SAYFA,(sayfa+1)*KOD_SAYFA).map(r=>({gtip:r[0],tanim:r[1],ust:r[2]??''})) : kodla ? [] : konu ? [] : /^[\d.\s]+$/.test(kul?.ad ?? '') ? kodlaAra(satirlar, kul.ad, 12) : adaGoreAra(idx, kul?.ad ?? q, kul ? 8 : 5);
   const gtipSatirlari = sonuc.map(s => {
-    const li = el('li'), b = el('button'); b.type = 'button';
-    b.append(el('span', noktali(s.gtip), 'num agac-kod'), ' ', s.tanim, el('small', s.ust));
+    const li = el('li', '', kodListesi?'kod-liste-satir':''), b = el('button'); b.type = 'button';
+    if(kodListesi){
+      b.dataset.gtip=s.gtip;
+      const esya=el('span','','kod-liste-esya');esya.append(el('span',noktali(s.gtip),'num agac-kod'),el('strong',s.tanim),el('small',s.ust));
+      b.append(esya,kodListeVergileri(s.gtip,$('tarih').value||bugun));
+    }else b.append(el('span', noktali(s.gtip), 'num agac-kod'), ' ', s.tanim, el('small', s.ust));
     const kunyeler = vergiKunyeOzeti(vergiDayanaklari(s.gtip, $('tarih').value || bugun));
     if (kunyeler) b.append(kunyeler);
     if (kulVeri) b.append(el('small', 'Kullanılmışsa: ' + listeOzeti(kulVeri, s.gtip), 'oneri-kul'));
-    b.addEventListener('click', () => { ol.hidden = true; $('q').value = noktali(s.gtip); if (kul) kullanilmisAc(s.gtip); kartGoster(s.gtip); });
+    b.addEventListener('click', () => { if(kodListesi){agacAramaKodAc(s.gtip);return;} clearTimeout(zaman); ++aramaNo; ol.hidden = true; $('q').value = noktali(s.gtip); if (kul) { kullanilmisAc(s.gtip); gorunenBolum = 'belge-bolum'; history.replaceState(null, '', location.pathname + location.search + '#belge-bolum'); } kartGoster(s.gtip); });
     li.append(b); return li;
   });
   const mevzuat = kodla ? [] : mevzuatAra(q, { belgeler: BELGELER, rehberler: REHBERLER, metinler }, 6);
   const parcalar = [];
+  if(kodListesi){
+    const durum=el('li','','kod-liste-durum'), metin=el('div');metin.append(el('strong',eslesen.length.toLocaleString('tr-TR')+' GTİP'),el('small',eslesen.length?(sayfa*KOD_SAYFA+1)+'–'+(sayfa*KOD_SAYFA+sonuc.length)+' gösteriliyor':'Eşleşen GTİP bulunamadı'));
+    const bilgi=el('small',SON_DONEM.yil+' son kayıtlı cetvel · Vergiler: '+tr($('tarih').value||bugun)+' · Diğer Ülkeler; menşe ve özel şartlar için GTİP kartını aç.');
+    durum.append(metin,bilgi);durum.setAttribute('role','status');durum.dataset.toplam=eslesen.length;parcalar.push(durum);
+  }
   // Pozisyona (4 hane) ya da alt pozisyona göre arama: başlık, kod sayısı ve hepsini Sörf'te açma bağlantısı.
-  const onek = q.replace(/[\s.]/g, '');
-  if (kodla && onek.length >= 4 && onek.length < 12) {
-    const say = satirlar.filter(r => r[0].startsWith(onek)).length;
+  if (kodListesi && onek.length >= 4 && onek.length < 12) {
+    const say = eslesen.length;
     if (say) {
       const agac = await agacYukle(onek.slice(0, 2)); if (no !== aramaNo) return;
       const poz = agac?.satirlar.find(r => r[0] === onek.slice(0, 4)), alt = onek.length > 4 ? agac?.satirlar.find(r => r[0] === onek) : null;
       const li = el('li', '', 'oneri-pozisyon'), a = el('a');
       a.href = '../sorf/#' + onek;
-      a.append(el('span', agacKod(onek), 'num agac-kod'), ' ', el('span', (alt ?? poz)?.[2] ?? 'Pozisyon', 'oneri-poz-ad'), el('small', say + ' kod' + (say > sonuc.length ? ', burada ilk ' + sonuc.length + ' görünüyor' : '') + ' · hepsini vergi ve önlemleriyle GTİP Sörfü’nde aç ›'));
+      a.append(el('span', agacKod(onek), 'num agac-kod'), ' ', el('span', (alt ?? poz)?.[2] ?? 'Pozisyon', 'oneri-poz-ad'), el('small', say + ' kod · GTİP Sörfü’nde önlemleriyle karşılaştır ›'));
       li.append(a); parcalar.push(li);
       const dPanel = vergiDayanagiPanel(vergiDayanaklari(onek, $('tarih').value || bugun, { altKodlar: true }));
       if (dPanel) {
@@ -790,7 +967,23 @@ async function ara() {
   if (kul) parcalar.push(grupBasligi('Kullanılmış eşya ithalatı'), kullanilmisOnerisi(kul));
   if (petrol) parcalar.push(grupBasligi('Petrol muafiyeti'), ...petrolOnerisi(petrol));
   if (!kodla && !konu) parcalar.push(grupBasligi('GTİP', gtipSatirlari.length));
-  if (!konu) parcalar.push(...(gtipSatirlari.length ? gtipSatirlari : [el('li', kodla ? 'Bu önekle kod yok. Daha kısa bir kod dene.' : 'Cetvel tanımlarında eşleşme yok.', 'muted')]));
+  if(kodListesi&&gtipSatirlari.length){
+    const fNo=[...new Set(eslesen.map(s=>s[0].slice(0,2)))];
+    const fasillar=new Map(await Promise.all(fNo.map(async f=>[f,await fasilYukle(f)])));
+    if(no!==aramaNo)return;
+    agacAramaCiz(eslesen,onek,fasillar,sonuc[0]?.gtip);
+    const ust=el('li','','kod-liste-kolonlar');ust.append(el('span','GTİP ve eşya tanımı'),...['GV','İGV','ÖTV','KDV'].map(t=>el('span',t)));parcalar.push(ust);
+    let f='',p='',a='';
+    for(let i=0;i<sonuc.length;i++){
+      const kod=sonuc[i].gtip,fas=fasillar.get(kod.slice(0,2)),nf=kod.slice(0,2),np=kod.slice(0,4),na=kod.slice(0,6);
+      if(nf!==f){f=nf;p='';a='';parcalar.push(kodListeBasligi('Fasıl',f,fas?.baslik,'kod-grup-fasil'));}
+      if(np!==p){p=np;a='';parcalar.push(kodListeBasligi('Pozisyon',p,fas?.tanimlar?.[p],'kod-grup-poz'));}
+      if(na!==a){a=na;parcalar.push(kodListeBasligi('Alt pozisyon',a,fas?.tanimlar?.[a],'kod-grup-alt'));}
+      parcalar.push(gtipSatirlari[i]);
+    }
+    const sayfalama=kodListeSayfala(sayfa,eslesen.length);if(sayfalama)parcalar.push(sayfalama);
+  }else if (!konu) { if(kodListesi)agacAramaCiz([],onek,new Map(),'');parcalar.push(...(gtipSatirlari.length ? gtipSatirlari : [el('li', kodla ? 'Bu önekle kod yok. Daha kısa bir kod dene.' : 'Cetvel tanımlarında eşleşme yok.', 'muted')]));}
+
   // Kod kesin değilse soru: sonuçların pozisyonları (en çok üç) “Ne sormalı?” bölümünde açılır.
   const pozlar = kodla ? (onek.length >= 4 && onek.length < 12 && sonuc.length ? [onek.slice(0, 4)] : []) : [...new Set(sonuc.map(s => s.gtip.slice(0, 4)))].slice(0, 3);
   if (pozlar.length) {
@@ -802,12 +995,12 @@ async function ara() {
   ol.replaceChildren(...parcalar);
   ol.hidden = false;
 }
-$('q').addEventListener('input', () => { clearTimeout(zaman); zaman = setTimeout(ara, 220); });
+$('q').addEventListener('input', () => { clearTimeout(zaman); ++aramaNo; $('oneriler').hidden=true; zaman = setTimeout(ara, 120); });
 $('q').addEventListener('keydown', e => { if (e.key === 'Escape') $('oneriler').hidden = true; });
 $('arama').addEventListener('submit', e => {
   e.preventDefault();
   const d = $('q').value.replace(/\D/g, '');
-  if (d.length === 12) { $('oneriler').hidden = true; if (kullanilmisSorgu($('q').value)) kullanilmisAc(d); kartGoster(d); } else ara();
+  if (d.length === 12) { clearTimeout(zaman); ++aramaNo; $('oneriler').hidden = true; if (kullanilmisSorgu($('q').value)) { kullanilmisAc(d); gorunenBolum = 'belge-bolum'; history.replaceState(null, '', location.pathname + location.search + '#belge-bolum'); } kartGoster(d); } else ara();
 });
 $('tarih').addEventListener('change', () => { if (aktif || istenen.length === 12) kartGoster(aktif || istenen); if (!$('oneriler').hidden) ara(); soru.yenile(); });
 $('kopyala').addEventListener('click', async () => {
@@ -855,6 +1048,7 @@ const ihracatGenel = () => {
 $('ihracat-genel').addEventListener('toggle', ihracatGenel); ihracatGenel(); // adresten gelindiyse yer-ac.js bölümü bu satırdan önce açmış olabilir
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
 if (!ilk && params.get('q')) { $('q').value = params.get('q').slice(0, 100); ara(); }
-if (ilk.length === 12 || (ilk && !dayanakKodu(ilk))) kartGoster(ilk, { gecmis: false }).then(() => bolumeGit(location.hash));
+if (ilk.length === 12 || ilk.length > 12) kartGoster(ilk, { gecmis: false }).then(() => bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)}));
 else if (ilk) { $('q').value = agacKod(ilk); ara(); }
 else genelYukle().then(() => { if (!aktif) $('agac').replaceChildren(bolumGezgini('', true)); });
+if (!ilk || ilk.length < 12) bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)});

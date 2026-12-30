@@ -41,3 +41,16 @@ footer{padding:.7rem 0 2rem;font-size:.92rem}
 .ses-kayitlari article { min-width: 0; }
 .ses-kayitlari audio { display: block; width: 100%; }
 @media print { #dinle { display: none; } }
+
+/* Ortak marka paleti; bağımsız yerel denetim ekranının CSP ve işleyişi korunur. */
+@media screen {
+ :root{--bg:#f0eee8;--card:#fffefa;--ink:#203438;--muted:#596967;--line:#d9d6cb;--blue:#275a61;--soft:#f1efe9;--dark:#243b40}
+ .hero{border-bottom:3px solid #b39055;background:#243b40}
+ .hero .eyebrow,.stamp,.hero a{color:#d2dedb}
+ nav a{border-color:#456068;border-radius:6px}
+ .home{display:inline-flex;align-items:center;gap:12px;min-height:42px}
+ .home img{display:block;height:auto;max-width:116px}
+ section{border-radius:10px}
+ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--blue)}
+ @media(prefers-color-scheme:dark){:root{--bg:#10191b;--card:#182629;--ink:#f0f2ee;--muted:#b7c6c1;--line:#3a4b4d;--blue:#a5d8ce;--soft:#213134;--dark:#243b40}}
+}

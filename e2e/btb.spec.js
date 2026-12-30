@@ -4,7 +4,7 @@ test('Araştırma: BTB bölümü, gerekçe ve Bakanlık bağlantısı; görsel y
   const hatalar = []; page.on('pageerror', e => hatalar.push(e.message));
   const gorsel = []; page.on('request', r => { if (r.url().includes('resim2.aspx')) gorsel.push(r.url()); });
   await page.route('**/resim2.aspx**', r => r.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>' }));
-  await page.goto('/kart/?gtip=401519000019');
+  await page.goto('/kart/?gtip=401519000019#tum-bilgiler');
   await expect(page.locator('#btb-say')).toContainText('BTB');
   await page.locator('#btb-kap > summary').click();
   const kayit = page.locator('#btb .btb-kayit').first();
@@ -26,7 +26,7 @@ test('BTB: yürürlük sınırı ve tarama tarihi GTİP kartında ve araştırma
     ['TR160000260054', kod, '2026-12-11', 'Koruyucu eldiven', ''],
     ['TR340000250034', kod, '2025-01-27', 'Diğer eldiven', ''],
   ] }));
-  await page.goto('/kart/?gtip=401519000019&tarih=2026-12-10');
+  await page.goto('/kart/?gtip=401519000019&tarih=2026-12-10#tum-bilgiler');
   await page.locator('#btb-kap > summary').click();
   const liste = page.locator('#btb');
   await expect(liste).toContainText('21.12.2026 tarihli Bakanlık geçerli kayıt taraması');
