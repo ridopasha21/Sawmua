@@ -557,3 +557,16 @@
   .arastirma-page #belgeler .kul-sonuc{min-width:0;padding-inline:8px}
   .arastirma-page #belgeler .kul-kat :is(ul,ol){min-width:0;padding-inline-start:16px;overflow-wrap:anywhere}
 }
+
+/* Dar ekrana sığmayan bölüm, izin kartı değil GTİP kimlik başlığıydı. */
+@media screen and (max-width:480px){
+  .arastirma-page .kart-bas{min-width:0;overflow-wrap:anywhere}
+  .arastirma-page .kart-bas .kod-serit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+  .arastirma-page .kart-bas .kod-parca{max-width:none;min-width:0;text-align:center}
+  .arastirma-page .kart-bas .kod-duzey{white-space:normal;overflow-wrap:anywhere;text-align:center}
+  .arastirma-page .kart-bas .komsu{min-width:0}
+  .arastirma-page .kart-bas .komsu .action{min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
+@media screen and (max-width:360px){
+  .arastirma-page .kart-bas .komsu{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+}
