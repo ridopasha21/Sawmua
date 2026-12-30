@@ -4,7 +4,7 @@ import { sahneOynar } from './modules/animasyon.js';
 
 const og = (tag, at) => Object.assign(document.createElement(tag), at);
 const kok = document.documentElement;
-const FINAL = 6.54; // uçaktan sonra kameranın yükselişi ve yumuşak logo açılışı
+const FINAL = 8.8; // uçak kadrajdan çıktıktan sonra yumuşak logo açılışı
 let acik = false;
 
 function hafif(video) {
@@ -114,7 +114,7 @@ export function oynat({ kapat }) {
   }, { signal });
   video.addEventListener('error', kisa, { signal });
   bekle = setTimeout(kisa, 900);
-  son = setTimeout(atla, 9000);
+  son = setTimeout(atla, 12000);
   const dikey = innerWidth < innerHeight * 1.22;
   kutu.classList.toggle('dikey', dikey);
   video.src = dikey ? './assets/acilis/dikey.webm' : './assets/acilis/yatay.webm';

@@ -152,3 +152,7 @@ Aynı gün netleşen kapsam: Otomatik kesinti matrahı ve zincir yalnız normal 
 - 30.12.2026 (son tercih): Solda yalnız tarife ağacı, sağda vergi satırları ve seçili GTİP'e ait izin/önlem sekmeleri. Bordo paleti beğenilmedi; ilk petrol/kırık beyaz/mat altın korunur. Bağımsız SVG logo ve favicon paketi hazırlanır.
 
 - 30.12.2026: Araştırma ile aynı marka kimliği diğer sekmelere de uygulansın, açık/koyu tema ile iş akışları korunsun.
+
+### 30.12.2026 · Açılış filmi
+
+- Son tercih: Kamera araçlarla akarken sabit bakış açısını korusun; kesme, ani yakınlaşma ve kadraj sıçraması olmasın. Aynı anda en fazla iki araç görünsün. Bayrak yarışı kurgusu zorunlu değil; asıl öncelik geçişlerin doğal ve kesintisiz olması. Slogan eklenmesin.

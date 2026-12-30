@@ -6,51 +6,19 @@
 using namespace std;
 array<vector<Vertex>,4> models;
 array<V,4> pos;
-constexpr int FPS=30, LAST=221;
-constexpr float dt=0.95f;
-struct Shot {V e,p;float z;};
-// Yatay ve dikey kurguda aynı zaman çizgisi ve aynı nesneler.
-// Konumlar, her yeni aracın sağdan girip öncekinin soldan çıkacağı kesişimleri
-// oluşturur. Hiçbir taşıt gizlenmez veya bir anda eklenmez.
-const Shot wide[]={
- {{11,19.6,31},{0,16.1,13},1.02},
- {{23,26,44},{24,13,-8},.70},
- {{97,25,31},{105,10,-45},.65},
- {{162,24,20},{159,9,-62},.65},
- {{256,16,-33},{258,11,-75},.79},
- {{345,30,-34},{356,24,-103},.73},
- {{372,50,-34},{370,43,-103},.81},
- {{388,74,-30},{382,174,-103},.79},
- {{401,91,-28},{402,228,-103},.77}
-};
-const Shot portrait[]={
- {{10,19,29},{0,16.1,13},.93},
- {{23,26,43},{24,13,-8},.67},
- {{97,25,31},{105,10,-45},.66},
- {{162,24,20},{159,9,-62},.64},
- {{256,16,-33},{258,11,-75},.79},
- {{345,30,-34},{356,24,-103},.72},
- {{372,50,-34},{370,43,-103},.81},
- {{388,74,-30},{382,174,-103},.78},
- {{401,91,-28},{402,228,-103},.76}
-};
-V spline(V a,V b,V c,V d,float u){
-    // Catmull-Rom: ortak teğetler, anahtar karede hız sıçraması yok.
-    return (b*2+(c-a)*u+(a*2-b*5+c*4-d)*u*u+(b*3-a-c*3+d)*u*u*u)*.5f;
-}
-float spl(float a,float b,float c,float d,float u){return spline({a,0,0},{b,0,0},{c,0,0},{d,0,0},u).x;}
+constexpr int FPS=30, LAST=299;
+// Sabit odak uzaklığı, sabit bakış ekseni ve tek doğrusal kamera rayı.
+// Kamera hiçbir taşıta göre yeniden konumlandırılmaz. Dünya ufku ve
+// perspektif değişmez; aktarma farklı hızlarda ilerleyen araçlarla oluşur.
+constexpr float CAMERA_SPEED=52.f;
 void cameraRelay(float sec){
-    float q=clamp(sec/dt,0.f,7.999f);int i=int(q);float u=q-i;
-    const Shot* k=h>w?portrait:wide;
-    const Shot &a=k[max(0,i-1)],&b=k[i],&c=k[i+1],&d=k[min(i+2,8)];
-    eye=spline(a.e,b.e,c.e,d.e,u);
-    V aim=spline(a.p,b.p,c.p,d.p,u);
-    viewDir=(aim-eye).unit();
+    eye={CAMERA_SPEED*sec,20.5f+.5f*sec,40-7.6f*sec};
+    viewDir=V{.10f,-.16f,-1}.unit();
     rightVec=viewDir.cross(Y).unit();up=rightVec.cross(viewDir);
-    zoom=spl(a.z,b.z,c.z,d.z,u);
+    zoom=.82f;
     key=V{-0.55f,.48f,-.68f}.unit();bank=0;shift=0;
-    pos={V{sec*8,14,13},V{100+sec*3.6f,0,-45},
-         V{290+sec*14,10+1.05f*sec*sec,-110+1.7f*sec},V{221+sec*10,3.1,-75}};
+    pos={V{2+44*sec,14,13},V{165+6*sec,0,-45},
+         V{-480+120*sec,12+2.1f*sec,-110},V{203+20*sec,3.1,-75}};
 }
 V skyWorld(V r){
     float az=atan2f(r.x,-r.z), el=atan2f(r.y,hypotf(r.x,r.z));
@@ -70,7 +38,7 @@ void box(V a,V b,int m){
 }
 void harbor(){
     // Uzun, tek köprü. Kesitler aynı dünya koordinatlarında; kamera yakın kesiti de görür.
-    for(int x=-168;x<510;x+=12){
+    for(int x=-168;x<800;x+=12){
         box({float(x),13.25f,8.8f},{float(x+12),14,17.2f},13);
         for(float z:{8.8f,17.2f}) {
             box({float(x),14.45f,z-.06f},{float(x+12),14.58f,z+.06f},4);
@@ -83,7 +51,7 @@ void harbor(){
         }
     }
     // Demiryolu kıyısı ve raylar. Raylar ve traversler doğrudan zemine çizilir.
-    for(int x=-168;x<620;x+=12){
+    for(int x=-168;x<800;x+=12){
         box({float(x),0,-92},{float(x+12),3.05f,-70.0f},14);
         // Katener kablosu trenin üstünde sabitlenmiş bir çizgi değil, kıyıda
         // sabit altyapı. Araç sayımında tren olarak sayılmaz.
@@ -91,7 +59,7 @@ void harbor(){
         box({float(x),9.60f,-75.016f},{float(x+12),9.63f,-74.984f},4);
     }
     // Düşük kıyı ışıkları; araçları görsel olarak kapatmaz.
-    for(int x=-90;x<280;x+=28){
+    for(int x=-90;x<680;x+=28){
         box({float(x),3.1f,-80.9f},{float(x)+.22f,9.5f,-80.68f},4);
         box({float(x)-.3f,9.35f,-81},{float(x)+.5f,9.6f,-80.4f},10);
     }
@@ -104,7 +72,7 @@ void vehicle(int i){
             Vertex a=m[j+k];V b=a.pos;
             n[k]={float(a.nx),float(a.ny),float(a.nz)};
             if(a.cx<9999 && a.cy>.01f){
-                float ang=-(i==0?8:12)*timeSec/a.cy,cs=cosf(ang),sn=sinf(ang);
+                float ang=-(i==0?44:20)*timeSec/a.cy,cs=cosf(ang),sn=sinf(ang);
                 auto rot=[&](V v){return V{v.x*cs-v.y*sn,v.x*sn+v.y*cs,v.z};};
                 V o{a.cx,a.cy,0};b=rot(b-o)+o;n[k]=rot(n[k]);
             }
@@ -242,7 +210,7 @@ int main(int argc,char**argv){
         buffer.assign(w*h,{});harbor();
         for(int i=0;i<4;i++)vehicle(i);
         auto counts=visible();
-        fprintf(stderr,"%d,%d,%d,%d,%d\n",f,counts[0],counts[1],counts[2],counts[3]);
+        fprintf(stderr,"%d,%d,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n",f,counts[0],counts[1],counts[2],counts[3],eye.x,eye.y,eye.z,viewDir.x,viewDir.y,viewDir.z,zoom);
         if(diagnostic)continue;
         #pragma omp parallel for
         for(int j=0;j<h;j++)for(int i=0;i<w;i++)image[j*w+i]=relayFrame(i,j);
@@ -251,8 +219,8 @@ int main(int argc,char**argv){
             if(counts[2])lamp(pos[3]+V{19.28,1.59f,side*.9f},.61,sun,218);
         }
         if(counts[3])lamp(pos[2]+V{0,3.35,0},1.7,V{1,.12,.03},160*powf(sat(cosf(6*timeSec)),12));
-        // Logo okunurluğu için son yükselişte yumuşak pozlama; kamera yolu kesilmez.
-        float fade=s(5.95,7.05,timeSec);
+        // Logo okunurluğu için sonda yumuşak pozlama; kamera yolu kesilmez.
+        float fade=s(8.8,9.65,timeSec);
         #pragma omp parallel for
         for(int j=0;j<h;j++)for(int i=0;i<w;i++){
             float x=float(i)/w-.5f,y=float(j)/h-.5f;
