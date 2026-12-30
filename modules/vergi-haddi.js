@@ -1,12 +1,13 @@
 // 474 vergi haddi, ödenecek vergi oranı değildir. Hesap motoruna girmez.
 import { VERGI_HADDI_2026 } from '../data/vergi-haddi-2026.js';
+import { VERGI_HADDI_2027 } from '../data/vergi-haddi-2027.js';
 import { kodlariCoz } from './kod-paketi.js';
 import { validDate } from '../hesaplama.js';
 
 export const HAD_KANUN = 'https://www.mevzuat.gov.tr/MevzuatMetin/1.5.474.pdf';
 export const HAD_TAVAN_DAYANAK = 'https://mevzuat.gov.tr/MevzuatMetin/20.5.3351.pdf#page=2';
 const RG_DEGISIKLIK = 'https://resmigazete.gov.tr/eskiler/2026/07/20260711-8.pdf';
-const YILLAR = new Map([[2026, VERGI_HADDI_2026]]);
+const YILLAR = new Map([[2026, VERGI_HADDI_2026], [2027, VERGI_HADDI_2027]]);
 const dizin = new Map();
 const degisiklik = new Map(VERGI_HADDI_2026.degisiklik.map(([k, had, sayfa]) => [k, { had, sayfa }]));
 // 11507 m.1 ile tamamı yeniden düzenlenen pozisyon/alt pozisyonlar (s.2–16).
@@ -31,12 +32,12 @@ export function vergiHaddi(gtip, tarih) {
     had = ilkHadler(veri).get(k);
     if (had === undefined) return { durum: 'eksik', metin: 'Doğrulanmadı: ilgili cetvelde sayısal had yok' };
   }
-  return { durum: 'var', had, metin: '%' + had.replace('.', ','), kaynak, karar, rg };
+  return { durum: 'var', yil: veri.meta.yil, had, metin: '%' + had.replace('.', ','), kaynak, karar, rg };
 }
 
 // Yalnız 3351 m.2/3 kapsamının açıklaması. Rejim/menşe/maktu koşullarını
 // tespit etmeksizin bu sayıya göre tahakkuk yapılmaz.
 export function sartliHadTavani(gosterim) {
-  if (gosterim.durum !== 'var') return null;
+  if (gosterim.durum !== 'var' || gosterim.yil !== 2026) return null; // 2027 İGV kararının ilgili hükmü ayrıca doğrulanmalı.
   return new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 4 }).format(Number(gosterim.had) * 1.5);
 }

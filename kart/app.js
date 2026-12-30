@@ -233,9 +233,15 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     const kaynak = el('a', had.karar + ' sayılı Karar · RG ' + had.rg);
     kaynak.href = had.kaynak; kaynak.target = '_blank'; kaynak.rel = 'noopener noreferrer';
     const kanun = el('a', '474 sayılı Kanun m.2'); kanun.href = HAD_KANUN; kanun.target = '_blank'; kanun.rel = 'noopener noreferrer';
-    const tavan = el('p', '3351 sayılı Karar kapsamına giren II ve III sayılı liste eşyası için GV + İGV oranı üst sınırı: %' + sartliHadTavani(had) + '. ', 'muted');
-    const dayanak = el('a', '3351 m.2/3'); dayanak.href = HAD_TAVAN_DAYANAK; dayanak.target = '_blank'; dayanak.rel = 'noopener noreferrer';
-    tavan.append(dayanak); hadBolum.append(kaynak, el('span', ' · '), kanun, tavan);
+    hadBolum.append(kaynak, el('span', ' · '), kanun);
+    const deger = sartliHadTavani(had);
+    if (deger !== null) {
+      const tavan = el('p', '3351 sayılı Karar kapsamına giren II ve III sayılı liste eşyası için GV + İGV oranı üst sınırı: %' + deger + '. ', 'muted');
+      const dayanak = el('a', '3351 m.2/3'); dayanak.href = HAD_TAVAN_DAYANAK; dayanak.target = '_blank'; dayanak.rel = 'noopener noreferrer';
+      tavan.append(dayanak); hadBolum.append(tavan);
+    } else {
+      hadBolum.append(el('p', 'Bu yılın GV + İGV üst sınırı doğrulanmadı.', 'muted'));
+    }
   }
   ekBilgiler(d, tarih, mense, gecerli);
   menseHazirla(d);

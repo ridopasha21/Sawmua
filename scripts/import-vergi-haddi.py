@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Bakanlık yıllık TGTC Excel ZIP'inin 474 sütununu aktarır.
+"""Bakanlık yıllık TGTC Excel ZIP/RAR paketinin 474 sütununu aktarır.
 Dosya adındaki yıl değil, resmî paketin künyesi esas alınır.
-Kullanım: python3 scripts/import-vergi-haddi.py <ZIP> --yil YYYY --karar N --rg ... --url ... --sha256 ... [--degisiklik ...]
+Kullanım: python3 scripts/import-vergi-haddi.py <ZIP/RAR> --yil YYYY --karar N --rg ... --url ... --sha256 ... [--degisiklik ...]
 """
 import argparse
 import hashlib
@@ -12,40 +12,50 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 import xlrd
+from tgtc_arsiv import rar_xls
 from tgtc_kod import kod_oku
 
 ROOT = Path(__file__).resolve().parents[1]
 FILENAME = re.compile(r'(\d{2}) fas\Sl \d{4}\.xls$')
 SAYI = re.compile(r'\d+(?:[.,]\d+)?')
 
+def xls_uyeleri(path):
+    if path.suffix.lower() == '.rar':
+        yield from rar_xls(path)
+    else:
+        with ZipFile(path) as z:
+            for info in z.infolist():
+                if info.filename.endswith('.xls'):
+                    yield info.filename, z.read(info)
+
+
 def oku(path):
     rates, fasillar = {}, set()
-    with ZipFile(path) as z:
-        for n in z.namelist():
-            m = FILENAME.fullmatch(Path(n).name)
-            if not m or m.group(1) == '77': continue
-            fas = m.group(1)
-            if fas in fasillar: raise ValueError('Tekrarlanan fasıl: ' + fas)
-            fasillar.add(fas)
-            s = xlrd.open_workbook(file_contents=z.read(n)).sheet_by_index(0)
-            if fas != '99' and not any('474' in str(s.cell_value(i, 3)) for i in range(min(5, s.nrows))):
-                raise ValueError('474 sütunu bulunamadı: ' + n)
-            k = None
-            for i in range(s.nrows):
-                row = s.row_values(i)
-                c = kod_oku(row[0])
-                if c:
-                    if c[:2] != fas: raise ValueError((n, c))
-                    k = c if len(c) == 12 else None
-                    if k:
-                        if k in rates: raise ValueError('Tekrarlanan GTİP: ' + k)
-                        rates[k] = None
-                # Uzun eşyanın tanımında had, aynı GTİP'in devam satırında basılabilir.
-                v = str(row[3]).strip() if len(row) > 3 else ''
-                if i < 5 or not v: continue
-                if not k or rates[k] is not None or not SAYI.fullmatch(v):
-                    raise ValueError((n, i+1, k, v))
-                rates[k] = format(Decimal(v.replace(',', '.')).normalize(), 'f')
+    for n, icerik in xls_uyeleri(path):
+        m = FILENAME.fullmatch(Path(n).name)
+        if not m or m.group(1) == '77': continue
+        fas = m.group(1)
+        if fas in fasillar: raise ValueError('Tekrarlanan fasıl: ' + fas)
+        fasillar.add(fas)
+        s = xlrd.open_workbook(file_contents=icerik).sheet_by_index(0)
+        if fas != '99' and not any('474' in str(s.cell_value(i, 3)) for i in range(min(5, s.nrows))):
+            raise ValueError('474 sütunu bulunamadı: ' + n)
+        k = None
+        for i in range(s.nrows):
+            row = s.row_values(i)
+            c = kod_oku(row[0])
+            if c:
+                if c[:2] != fas: raise ValueError((n, c))
+                k = c if len(c) == 12 else None
+                if k:
+                    if k in rates: raise ValueError('Tekrarlanan GTİP: ' + k)
+                    rates[k] = None
+            # Uzun eşyanın tanımında had, aynı GTİP'in devam satırında basılabilir.
+            v = str(row[3]).strip() if len(row) > 3 else ''
+            if i < 5 or not v: continue
+            if not k or rates[k] is not None or not SAYI.fullmatch(v):
+                raise ValueError((n, i+1, k, v))
+            rates[k] = format(Decimal(v.replace(',', '.')).normalize(), 'f')
     if fasillar != {f'{i:02}' for i in range(1, 98) if i != 77} | {'99'}:
         raise ValueError('Fasıl kümesi eksik veya fazla')
     return rates

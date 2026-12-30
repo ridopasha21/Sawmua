@@ -71,6 +71,8 @@ test('474 kanuni had ayrı gösterilir; tarih değişince değişiklik satırı 
   await expect(had).toContainText('474 vergi haddi: %150');
   await expect(had).toContainText('üst sınırı: %225');
   await page.locator('#tarih').fill('2027-01-01');
-  await expect(had).toContainText('Doğrulanmadı');
+  await expect(had).toContainText('474 vergi haddi: %150');
+  await expect(had).toContainText('12174');
+  await expect(had).toContainText('üst sınırı doğrulanmadı');
   await expect(had).not.toContainText('%225');
 });

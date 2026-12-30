@@ -47,3 +47,6 @@ Araştırma kartı: yeni cetvelden kalkan bir kod, eski tarih seçiliyken o yıl
 
 - 2026 oranları 2027 tarihine kopyalanmaz. Yeni karar işlenene kadar uyarı görünür; alan elle ya da kullanıcının bastığı “2026 oranlarıyla doldur” düğmesiyle dolar. Yeni dönem eklenince düğme kapanır; `tests/gecen-yil.test.js` ve `e2e/gecen-yil.spec.js` tarihleri bir yıl ileri alınır.
 - Doğrulama penceresi, kaynak okunmadan ileri alınmaz.
+
+### 2027 – 474 vergi haddi
+12174 sayılı Karar'ın Bakanlık Excel paketi RAR5 biçiminde yayımlandı. Özgün arşiv, iki resmî bağlantı, SHA-256, örnek PDF karşılaştırmaları ve aktarım komutu `kaynak/tgtc/2027/KAYNAKLAR.md` içinde. `scripts/import-vergi-haddi.py` ZIP ve RAR5 okuyabilir. `data/vergi-haddi-2027.js` ayrı dosyadır; 2026 ve 11507 korunur. 2027 vergi haddi yalnız bilgi alanıdır. Yeni GV+İGV tavanı ayrıca doğrulanmadan gösterilmez. 2027 ağaç ve vergi dönemini açan #112/#404 çalışması ayrı tutulur.

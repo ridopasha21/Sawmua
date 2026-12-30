@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { VERGI_HADDI_2026 } from '../data/vergi-haddi-2026.js';
+import { VERGI_HADDI_2027 } from '../data/vergi-haddi-2027.js';
 import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
 import { SON_DONEM } from '../modules/donem.js';
 import { kodlariCoz } from '../modules/kod-paketi.js';
@@ -46,7 +47,7 @@ test('11507: yeni 95 kodun tamamı ve 239 satır, tarih ve kaynak doğru', () =>
   }
 });
 test('Yıl, tarih, kod veya had bulunmazsa sıfır üretilmez', () => {
-  for (const [k,t] of [['990500000000','2026-12-22'],['851632000019','2027-01-01'],['851632000019','2025-12-31'],['851632000019','2026-02-30'],['851632','2026-12-22'],['999999999999','2026-12-22']]) {
+  for (const [k,t] of [['990500000000','2026-12-22'],['851632000019','2028-01-01'],['851632000019','2025-12-31'],['851632000019','2026-02-30'],['851632','2026-12-22'],['999999999999','2026-12-22']]) {
     const h=vergiHaddi(k,t); assert.notEqual(h.durum,'var'); assert.equal(sartliHadTavani(h),null);
   }
 });
@@ -59,4 +60,31 @@ test('2026 son cetvel: 15.749 sayısal had, 14 boş ve 5 resmî cetvelden kalkm�
     sayilar[durum] = (sayilar[durum] ?? 0) + 1;
   }
   assert.deepEqual(sayilar, {var:15749, eksik:14, kalkti:5});
+});
+
+test('12174: 15.824 sayısal had ve 14 boş; yıl ve yeni/eski kodlar ayrı', () => {
+  const rows = Object.values(VERGI_HADDI_2027.hadler).flatMap(kodlariCoz);
+  assert.equal(rows.length, 15824);
+  assert.equal(new Set(rows).size, rows.length);
+  const bos = VERGI_HADDI_2027.bos;
+  assert.equal(bos.length, 14);
+  assert.ok(rows.every(k => /^\d{12}$/.test(k)));
+  assert.ok(bos.every(k => k.startsWith('99') && !rows.includes(k)));
+  for (const [k, had] of [
+    ['020130100000','250'],['090961000011','100'],['151211910011','40'],
+    ['200899990011','75'],['390761100000','50'],['760200200000','10'],
+    ['850440839021','40'],['870321101011','75'],['851632000019','60'],
+    ['051199851000','0'],['391732008000','150']
+  ]) {
+    const sonuc = vergiHaddi(k,'2027-01-01');
+    assert.equal(sonuc.had,had);
+    assert.equal(sonuc.karar,'12174');
+    assert.equal(sartliHadTavani(sonuc),null);
+  }
+  assert.notEqual(vergiHaddi('020130100000','2026-12-31').durum,'var');
+  assert.notEqual(vergiHaddi('020130000000','2027-01-01').durum,'var');
+  assert.notEqual(vergiHaddi('391732002000','2027-01-01').durum,'var');
+  assert.notEqual(vergiHaddi('990500000000','2027-01-01').durum,'var');
+  assert.equal(vergiHaddi('391732008000','2026-07-10').had,'50');
+  assert.equal(vergiHaddi('391732008000','2026-07-11').had,'150');
 });
