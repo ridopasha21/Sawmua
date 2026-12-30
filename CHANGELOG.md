@@ -2,7 +2,7 @@
 
 ## 30.12.2026: Ana sayfanın açılış filmi
 
-- Altın konteynerin çekici, gemi, uçak ve tren yolculuğu yatay ve dikey olarak yeniden çizildi. Tam yazı logosu ve ana sayfadaki hitapla birlikte açılış yaklaşık 7,5 saniye sürer.
+- Altın konteynerin çekici, gemi, tren ve uçak yolculuğu yatay ve dikey tek liman sahnesinde, kesintisiz kamera hareketiyle yeniden çizildi. Film 7,4 saniye sürer ve tam yazı logosuyla biter; ana sayfanın hitabı korunur.
 - Geç ve Animasyonları kapat düğmeleri korunur. Veri tasarrufunda ve düşük donanımda kısa logo gösterilir. [Üretim, kaynaklar ve ölçümler](docs/acilis.md).
 
 ## 29.12.2026: Gümrüklenmiş değerden ön hesap

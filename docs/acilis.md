@@ -2,9 +2,9 @@
 
 ## Yolculuk
 
-Altın konteyner önce ıslak yolda çekicinin dorsesindedir. Kamera limanda suya yaklaşır. Bulutların üstünde aynı yük kapalı kargo uçağındadır. Lokomotifi takip eden kamera tekrar konteynere döner. Yörüngeden görünen ufukta tam yazı logosu belirir. Altındaki cümle her gösterimde doğrudan ana sayfadaki `.hero .muted` öğesinden alınır.
+Bu ikinci sürümde tır, gemi, tren ve uçak tek bir liman dünyasında bulunur. Kamera köprüdeki tırın yanından yükselir, geminin yanına geçer, kıyıdaki treni takip eder ve uçağa doğru yükselir. Aynı sahnede araçlar birlikte görünebilir; su, köprü ve ufuk konumları çekim değişiminde sıfırlanmaz. Kamera konumu, baktığı nokta ve lens değeri ortak teğetli Catmull-Rom eğrileriyle ilerler. Taşıtlar aynı altın marka işaretini paylaşır; sahne temsili bir taşımacılık yolculuğudur, eşyanın havada fiziksel el değiştirdiği bir simülasyon değildir.
 
-Dört planın her biri 32 kare, yörünge planı 38 karedir. Saniyede 24 kareyle toplam 166 kare yaklaşık 6,92 saniye sürer. Logo medya saatine bağlıdır. Oynatıcı filmin sonunda fare ve dokunma olaylarını hemen sayfaya bırakır, görüntü 550 ms içinde sayfaya karışır. Geç düğmesi, ekran dokunuşu, tuş veya kaydırma bu sırayı beklemeden sayfayı açar.
+Film 30 kare/sn hızında 222 kare (7,40 sn) sürer. Son yükselişte görüntü petrol tonuna yumuşakça döner ve 6,08 saniyede tam vektör yazı logosu açılır. Yeni slogan konulmadı; ana sayfanın gümrük camiasına hitap eden mevcut açıklaması yerinde kalır. Oynatıcının atlama, hareket azaltma, veri tasarrufu ve hata durumunda kısa logo korumaları devam eder.
 
 ## Oynatıcı ve sınırlar
 
@@ -20,7 +20,7 @@ Dört planın her biri 32 kare, yörünge planı 38 karedir. Saniyede 24 kareyle
 | --- | --- |
 | Çekici, gemi, uçak, tren ve 40 ayaklık konteyner | Projenin `modules/yolculuk.js` içindeki özgün ölçülü ağları. Bu sürümde kokpit, kapalı kargo kapağı, kabin, jant ve çamurluklar güncellendi. |
 | Ay | Depodaki `ay.webp`, projenin `scripts/ay-dokusu.py` betiğiyle üretilmiş sentetik krater dokusu. |
-| Gökyüzü, bulut, kent, deniz, asfalt, ray, yörünge, ışık ve kaplamalar | `scripts/acilis/` içinde bu çalışma için yazılmış işlemsel çizimler. Hazır film, fotoğraf, model veya doku paketi kullanılmadı. |
+| Gökyüzü, bulut, kent, deniz, köprü, ray, ışık ve kaplamalar | `scripts/acilis/` içinde bu çalışma için yazılmış işlemsel çizimler. Hazır film, fotoğraf, model veya doku paketi kullanılmadı. |
 | Tam yazı logosu ve kare | Mevcut [marka kimliği](../assets/marka/KIMLIK.md) ve `assets/marka/logo-koyu.svg`. Liberation Sans Bold glifleri [SIL Open Font License 1.1](https://github.com/liberationfonts/liberation-fonts) kapsamında vektörleştirilmiş. Siteye font eklenmedi. |
 | Yatay ve dikey WebM | Yukarıdaki proje varlıklarından üretilen sessiz VP9 videoları. Müzik veya ses kaydı yok. Yeni bir üçüncü taraf görsel lisansı ya da hizmet aboneliği gerekmiyor. |
 
@@ -34,28 +34,24 @@ Normal site yayını için derleme gerekmez. Yalnızca filmi değiştirmek gerek
 bash scripts/acilis/uret.sh "$(mktemp -d)"
 ```
 
-1. `modeller.mjs` gövde, teker merkezi, normal ve malzeme verilerini metre ölçeğinde dışarı verir. `gok.cpp` uzak atmosferi hesaplar.
-2. `film.cpp` perspektif izdüşümü, derinlik testi, temas gölgeleri, yüzey yansımaları, teker dönüşü ve ışık saçılmasını işler. Tekrar eden desenler araç üzerinde sabit kalır. Yol, ışıklar ve raylar taşıtın hızına göre kayar.
-3. `uret.sh` yüksek çözünürlüklü kareleri küçültür ve iki film üretir. Finaldeki logo ve alt metin video içine gömülmez. Çekim süreleri değişirse oynatıcıdaki `FINAL` eşiğini ve süre testini de kontrol edin.
+1. `modeller.mjs` metre ölçekli gövde, teker merkezi, normal ve malzeme verilerini dışarı verir. `gok.cpp` tek ortak uzak atmosferi hesaplar.
+2. `aktarma.cpp` eski `film.cpp` çizicisinin perspektif, derinlik ve son işlem işlevlerini kullanır. Ortak sahnede yol köprüsü, kıyı rayı, dört ayrı taşıt, su ve aynı dünya koordinatlı gökyüzü çizilir. Teker dönüşü, gövde kaplamaları, temas gölgesi ve ışık saçılması korunur.
+3. `uret.sh` yatay 1280 × 720 ve dikey 640 × 1280 sessiz VP9 videolarını 30 kare/sn hızında üretir. Finaldeki logo video içine gömülmez. Süreler değişirse `FINAL` ve süre testini güncelleyin.
 
 ## Performans ve doğrulama
 
-Ölçümler Linux üzerinde Chromium 156 ve Playwright ile gerçek saat kullanılarak yapıldı. Her profilde tam oynatma ve atlama ayrı ayrı üçer kez, her seferinde yeni bir tarayıcı bağlamında sınandı. Dosyalar yerel HTTP üzerinden sunuldu. Tarayıcının bildirdiği bağlantı sınıfı, kısa sürüm yerine tam filmi ölçebilmek için 4G olarak sabitlendi. Ağ bant genişliği sınırlanmadı. Sonuçlar gerçek bir mobil şebekenin indirme hızını veya fiziksel bir telefonun işlem gücünü göstermez.
+Yeni medya 30 fps olarak üretildi. Önceki sürümün performans ölçümleri bu yeni film için geçerli sayılmaz. Fiziksel iPhone/Android ve eski bilgisayar denetimi ayrıca gereklidir. Oynatıcı bir seferde yalnız bir video ister; dosya açılmazsa veya cihaz/bağlantı yetersizse kısa logo gösterilir.
 
-| Ölçüm | Masaüstü | Mobil emülasyon |
+Yeni sürümün medya doğrulamaları ve test sonuçları aşağıdaki bölümde raporlanır.
+
+| Doğrulama | Masaüstü | Mobil |
 | --- | ---: | ---: |
-| Görünüm | 1440 × 900, DPR 1 | 390 × 844, DPR 2, dokunmatik |
-| Video | 1280 × 720 | 640 × 1280 |
-| Boyut | 2.523.585 bayt | 1.254.004 bayt |
-| Gezinme başlangıcından ilk kareye | 507,5 ms | 428,3 ms |
-| Oynatmadan katmanın kalkmasına | 7,48 sn | 7,50 sn |
-| Gezinmeden katmanın kalkmasına | 8,01 sn | 7,94 sn |
-| Atlanan kareler, üç oynatmanın toplamı | 5 / 498 | 0 / 498 |
-| Geç düğmesine basılmasından sayfanın etkileşime açılmasına | 2,1 ms | 5,2 ms |
-| Geç düğmesine basılmasından katmanın kalkmasına | 153,0 ms | 156,5 ms |
+| Boyut | 1280 × 720 | 640 × 1280 |
+| Video uzunluğu | 7,400 sn | 7,400 sn |
+| Kare sayısı / hız | 222 / 30 fps | 222 / 30 fps |
+| VP9 dosya boyutu | 2.276.080 bayt | 1.244.970 bayt |
 
-Süreler üç ölçümün ortanca değeridir. İlk kare için `requestVideoFrameCallback`, kare kaybı için `getVideoPlaybackQuality`, etkileşim için `pointerdown` ile katmanın `pointer-events: none` durumuna geçmesi arasındaki süre kullanıldı. Görsel karşılaştırma kaydı sabit zaman adımında oluşturuldu ve bu ölçümlere katılmadı.
-
-- `npm run test:unit` ile 913 test geçti.
-- `CHROMIUM_EXECUTABLE=/usr/bin/chromium npx playwright test e2e/yolculuk.spec.js --workers=1` ile 13 test geçti. Tam oynatma, otomatik kapanış, ekran dokunuşu, klavye, düğmeler, tercih kalıcılığı, hareket azaltma, eksik video, düşük bellek ve veri tasarrufu yolları sınandı.
-- Yerel tarayıcı kontrolleri Chromium ile sınırlı. Fiziksel iOS ve Android cihazlar ile eski bilgisayarlarda ölçüm yapılmadı.
+- Her iki dosya FFmpeg ile sonuna kadar çözüldü. Yan yana kareler ve nihai logo önizlemeleri kontrol edildi. FFmpeg sahne-değişimi taramasında 0,30 eşiği üzerinde kesme bulunmadı; bu tek başına öznel akıcılık veya kusursuzluk garantisi değildir.
+- `npm run test:unit`: 913/913 başarılı.
+- `CHROMIUM_EXECUTABLE=<Chromium> npx playwright test e2e/yolculuk.spec.js --workers=1`: son boyutlandırılmış dosyalarla 14/14 başarılı. Her iki yön, tam sürede otomatik kapanma, atlama, hareket tercihi, düşük kaynak ve hata durumları sınandı.
+- Güncel Chromium 158 yerel ortamında telefon emülasyonu kullanıldı; gerçek telefon veya eski donanım ölçümü yapılmadı. Geniş GitHub CI ve görsel kullanıcı onayı yayın öncesinde bekleniyor.

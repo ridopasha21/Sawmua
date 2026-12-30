@@ -1,10 +1,10 @@
 // Görüntü önceden çizilir (scripts/acilis). Cihaz tek akış çözer.
-// Son plandaki vektör logo ve sayfa metni her çözünürlükte net kalır.
+// Son plandaki vektör logo her çözünürlükte net kalır; ana sayfanın metni yerinde kalır.
 import { sahneOynar } from './modules/animasyon.js';
 
 const og = (tag, at) => Object.assign(document.createElement(tag), at);
 const kok = document.documentElement;
-const FINAL = 5.18; // saniye, trenin karardığı an
+const FINAL = 6.08; // uçaktan sonra kameranın yükselişi ve yumuşak logo açılışı
 let acik = false;
 
 function hafif(video) {
@@ -20,10 +20,8 @@ export function oynat({ kapat }) {
   const kutu = og('div', { className: 'yolculuk' });
   const video = og('video', { muted: true, playsInline: true, disablePictureInPicture: true, ariaHidden: 'true' });
   const marka = og('div', { className: 'yolculuk-marka', ariaHidden: 'true' });
-  marka.append(
-    og('img', { src: './assets/marka/logo-koyu.svg', alt: 'sawmua' }),
-    og('p', { textContent: document.querySelector('.hero .muted').textContent })
-  );
+  // Final bir reklam metni değil, yalın marka imzasıdır.
+  marka.append(og('img', { src: './assets/marka/logo-koyu.svg', alt: 'sawmua' }));
   const tuslar = og('div', { className: 'yolculuk-tuslar' });
   const sus = og('button', { type: 'button', textContent: 'Animasyonları kapat' });
   const gec = og('button', { type: 'button', textContent: 'Geç' });
@@ -101,7 +99,7 @@ export function oynat({ kapat }) {
   video.addEventListener('ended', () => bitir(false), { signal });
   video.addEventListener('error', kisa, { signal });
   bekle = setTimeout(kisa, 900);
-  son = setTimeout(atla, 7900);
+  son = setTimeout(atla, 8500);
   const dikey = innerWidth < innerHeight * 1.22;
   kutu.classList.toggle('dikey', dikey);
   video.src = dikey ? './assets/acilis/dikey.webm' : './assets/acilis/yatay.webm';

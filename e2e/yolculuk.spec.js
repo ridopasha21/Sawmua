@@ -29,6 +29,7 @@ for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dok
   await page.goto('/');
   const sahne = page.locator('.yolculuk');
   await expect(sahne.locator('video')).toBeVisible();
+  await expect(sahne.locator('video')).toHaveAttribute('src', /dikey\.webm$/);
   await sahne.click({ position: { x: 190, y: 200 } });
   await expect(sahne).toHaveCount(0, { timeout: 2000 });
   await expect(page.locator('html')).not.toHaveClass(/acilis/);
@@ -44,7 +45,7 @@ for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dok
   expect(hata).toEqual([]);
 });
 
-test('Açılış yerel ve sessiz oynar, tam logo ile alt metni gösterip kendiliğinden biter', async ({ page }) => {
+test('Açılış yerel ve sessiz oynar, tam logo ile kendiliğinden biter; ana sayfanın açıklaması korunur', async ({ page }) => {
   const hata = hataTopla(page);
   await sahneAcik(page);
   await page.goto('/');
@@ -59,7 +60,11 @@ test('Açılış yerel ve sessiz oynar, tam logo ile alt metni gösterip kendili
   }, null, { timeout: 9000 });
   const marka = sahne.locator('.yolculuk-marka');
   await expect(marka.locator('img')).toHaveAttribute('src', /assets\/marka\/logo-koyu\.svg$/);
-  await expect(marka.locator('p')).toHaveText(await page.locator('.hero .muted').innerText());
+  await expect(video).toHaveAttribute('src', /yatay\.webm$/);
+  await expect(marka.locator('p')).toHaveCount(0); // Ek slogan yok.
+  expect(await video.evaluate(v => v.duration)).toBeGreaterThan(7.2);
+  expect(await video.evaluate(v => v.duration)).toBeLessThan(7.6);
+  await expect(page.locator('.hero .muted').first()).toHaveText('Memur, mükellef, müşavir, firma ya da yolcu: ne lazımsa yukarıya yaz.');
   await expect(sahne).toHaveCount(0, { timeout: 4000 });
   const sure = await page.evaluate(() => performance.now()) - bas;
   expect(sure).toBeGreaterThan(4900);
@@ -232,4 +237,18 @@ test('Veri tasarrufunda ve düşük bellekte film indirilmeden kısa logo görü
     await expect(page.locator('.yolculuk')).toHaveCount(0);
   }
   expect(istek.some(u => /\.webm$/.test(u))).toBeFalsy();
+});
+
+test('Dikey film tam oynar, 7,4 saniyelik süre ve logo finali yatay ile eşleşir', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
+  await sahneAcik(page);
+  await page.goto('/');
+  const sahne = page.locator('.yolculuk'), video = sahne.locator('video');
+  await expect(video).toHaveAttribute('src', /dikey\.webm$/);
+  await page.waitForFunction(() => document.querySelector('.yolculuk video')?.currentTime > .2, null, {timeout:5000});
+  const medya = await video.evaluate(v => ({w:v.videoWidth,h:v.videoHeight,d:v.duration}));
+  expect(medya.w).toBe(640); expect(medya.h).toBe(1280); expect(medya.d).toBeCloseTo(7.4,1);
+  await expect(sahne).toHaveClass(/final/,{timeout:8500});
+  await expect(sahne.locator('.yolculuk-marka img')).toBeVisible();
+  await expect(sahne).toHaveCount(0,{timeout:4000});
 });

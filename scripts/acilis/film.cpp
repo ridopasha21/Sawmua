@@ -411,6 +411,7 @@ void finish(){
     }
     fwrite(out.data(),1,out.size(),stdout);
 }
+#ifndef SAWMUA_AKTARMA
 int main(int argc,char**argv){
     if(argc!=6){fprintf(stderr,"film en boy sahne ilkKare sonKare\n");return 1;}
     w=atoi(argv[1]);h=atoi(argv[2]);id=atoi(argv[3]);
@@ -443,4 +444,6 @@ int main(int argc,char**argv){
         }
         finish();
     }
+    return 0;
 }
+#endif
