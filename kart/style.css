@@ -548,3 +548,12 @@
   .arastirma-page .ptr-tutarlar td:nth-child(3)::before{content:"Üretim";color:var(--muted);font-weight:500;margin-right:auto}
   .arastirma-page .ptr-tutarlar td:nth-child(4)::before{content:"Muafiyetsiz";color:var(--muted);font-weight:500;margin-right:auto}
 }
+
+@media screen and (max-width:360px){
+  .arastirma-page #belgeler{padding-inline:8px}
+  .arastirma-page #belgeler .onlem-satir{min-width:0;padding-inline:7px;overflow-wrap:anywhere}
+  .arastirma-page #belgeler .kul-panel>summary{white-space:normal;overflow-wrap:anywhere;padding-inline:8px;gap:6px}
+  .arastirma-page #belgeler .kul-ic{padding-inline:7px}
+  .arastirma-page #belgeler .kul-sonuc{min-width:0;padding-inline:8px}
+  .arastirma-page #belgeler .kul-kat :is(ul,ol){min-width:0;padding-inline-start:16px;overflow-wrap:anywhere}
+}
