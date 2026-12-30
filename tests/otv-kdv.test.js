@@ -56,6 +56,27 @@ test('KDV seçim ve özel durumlar otomatik dolmaz, gerekçesiyle gösterilir', 
   assert.match(kulce.message, /istisna/);
 });
 
+test('4015.12: tıbbi cihaz ve yalnız veterinerlik eldiveni ayrımı 2024–2026 için zorunlu', async () => {
+  const { gtipTaxes, taxGuidance, tariffRateFill } = await import('../modules/gtip-tax.js');
+  const { vergiOzeti } = await import('../modules/gtip-karti.js');
+  for (const tarih of ['2024-01-01', '2024-11-14', '2024-11-15', '2025-12-30', '2026-12-30']) {
+    for (const kod of ['4015.12.00.00.11', '4015.12.00.00.19']) {
+      assert.equal(kdvKarari(kod, tarih).durum, 'secim');
+      assert.equal(reviewedImportRate('KDV', kod, tarih), null);
+      assert.equal(gtipTaxes(kod, tarih).some(r => r.kind === 'KDV'), false);
+      assert.equal(tariffRateFill(gtipTaxes(kod, tarih), { standardImport: true }).kdv.rate, null);
+      const rehber = taxGuidance(kod, tarih).find(r => r.kind === 'KDV');
+      assert.match(rehber.message, /veterinerlik/);
+      assert.match(rehber.authority, /5359 m.6/);
+      assert.deepEqual(rehber.choices.map(c => c.percent), ['10', '20']);
+      assert.equal(vergiOzeti(kod, tarih).KDV.durum, 'secim');
+    }
+  }
+  assert.equal(vatGuidance('401512000011', '2027-01-01'), null);
+  assert.equal(reviewedImportRate('KDV', '401512000019', '2027-01-01'), null);
+  assert.equal(reviewedImportRate('KDV', '401692000000', date).percent, '10');
+});
+
 test('ÖTV: IV sayılı liste oranları, istisnalar ve “uygulanmaz”', () => {
   const otv = c => reviewedImportRate('ÖTV', c, date);
   assert.equal(otv('851671000011').percent, '6.7'); // kahve makinesi
