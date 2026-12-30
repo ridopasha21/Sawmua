@@ -444,3 +444,8 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 ### 30.12.2026 · Maviş · Ortak görsel kimlik
 - #398 temelindeki tasarım dilinin diğer modüllere uyarlanması: ortak panel.css içinde petrol/kırık beyaz/mat altın, düz yüzeyler, sabit üst kimlik satırı, erişilebilir durum kontrastları, aynı vektör yazı işareti ve favicon. Ekran medyasıyla sınırlandı; yazdırma, hesap, içerik ve navigasyon işlevi korunur. Bağımsız Hukuki Güvence ekranı kendi CSP'si ve düzeniyle aynı renk kimliğine geçti.
 - Araştırma dahil küçük telefonlarda taşma ve araç satırları, diğer ortak panellerde masaüstü/açık ve telefon/koyu tema kontrolü. Menşe sütunlu toplu araştırma ayrı PR'da geliştiriliyor; yeni oran veya hüküm eklenmedi.
+
+
+### 30.12.2026 · Maviş · 2027 TGTC kaynağı
+
+- 12174 sayılı karar ve taranmış 635 sayfalık özgün cetvel indirildi, kaynak ve SHA-256 `kaynak/2027/KAYNAKLAR.md` içinde. 58 yeni GTİP 19 grupta PDF görüntüsünden ayrıca doğrulandı; OCR adayları kesin fark listesi değil. Bakanlık Excel paketini yayımlayınca yıllık güncelleme sırasına devam edilir. #112 açık; #282 arşiv hazırlığı tekrar edilmez. 2026 ve geçmiş tarife yılları korunur. Mevcut canlı veri ve vergi hesabı değişmedi.

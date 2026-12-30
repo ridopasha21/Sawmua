@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 30.12.2026: 2027 TGTC kaynak hazırlığı (taslak)
+
+- 12174 sayılı Kararın özgün PDF'i, SHA-256 değeri ve ön inceleme `kaynak/2027/` altında saklandı. Excel paketi ve tüm veri denetimi bekleniyor; canlı cetvel ile vergi oranları değiştirilmedi.
+
 ## 29.12.2026: Gümrüklenmiş değerden ön hesap
 
 - Vergi Masası’nda gümrüklenmiş değer doğrudan ana forma yazılır. CIF ve vergiler aynı ekranda otomatik görünür. Bu ön hesap kayda aktarılmaz. Alan boşaltılınca önceki kıymet geri gelir.
