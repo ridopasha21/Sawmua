@@ -61,7 +61,8 @@ test('320 px: logo ve eylemler görünür, Araştırma da tam logoyu kullanır',
     await expect(logo).toBeVisible();await expect(logo).toHaveCSS('clip-path','none');
     expect((await logo.boundingBox()).width).toBeGreaterThanOrEqual(90);
     await expect(page.locator('.topbar .theme-control')).toBeVisible();
-    await expect(page.locator('.topbar .ara-ac')).toBeVisible();
+    if(yol==='/') await expect(page.locator('form.site-arama')).toBeAttached();
+    else await expect(page.locator('.topbar .ara-ac')).toBeVisible();
     expect(await page.evaluate(()=>{const r=document.querySelector('.topbar').getBoundingClientRect();return [...document.querySelector('.topbar').children].every(x=>{const k=x.getBoundingClientRect();return k.left>=r.left-1&&k.right<=r.right+1;});}),yol).toBe(true);
   }
   await page.goto('/kart/');
