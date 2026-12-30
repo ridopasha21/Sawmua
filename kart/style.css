@@ -534,3 +534,17 @@
  .arastirma-page .kod-liste-grup span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
  .arastirma-page .kod-grup-fasil span{-webkit-line-clamp:1}
 }
+
+/* Dar ekranda izin ayrıntıları ve büyük TL tutarları taşmadan okunur. */
+@media screen and (max-width:480px){
+  .arastirma-page .kul-panel,.arastirma-page .kul-ic,.arastirma-page .kul-kat{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .arastirma-page .kul-kat summary{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .arastirma-page .kul-kat summary::before{flex:0 0 auto}
+  .arastirma-page .ptr-tutarlar,.arastirma-page .ptr-tutarlar tbody{display:block;max-width:100%}
+  .arastirma-page .ptr-tutarlar tr{grid-template-columns:minmax(0,1fr);gap:4px}
+  .arastirma-page .ptr-tutarlar tr:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .arastirma-page .ptr-tutarlar tr:not(:first-of-type)>td:not(:empty){display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;min-width:0;text-align:right;font-size:.83rem;overflow-wrap:anywhere}
+  .arastirma-page .ptr-tutarlar td:nth-child(2)::before{content:"Arama";color:var(--muted);font-weight:500;margin-right:auto}
+  .arastirma-page .ptr-tutarlar td:nth-child(3)::before{content:"Üretim";color:var(--muted);font-weight:500;margin-right:auto}
+  .arastirma-page .ptr-tutarlar td:nth-child(4)::before{content:"Muafiyetsiz";color:var(--muted);font-weight:500;margin-right:auto}
+}
