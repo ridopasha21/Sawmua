@@ -39,3 +39,32 @@ test('2027 GV ve İGV gösterilir, ÖTV ve KDV için doğrulama sınırı belirt
   await page.goto('/kart/?gtip=851632000019');
   await expect(page.locator('#kapsam-uyari')).toBeHidden();
 });
+
+test('KEMT aynı kalemde 31 Ocak dahil eski oranı, 1 Şubat itibarıyla yeni oranı getirir', async ({ page }) => {
+  await page.goto('/kemt/');
+  await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
+  const alan = ad => page.locator('#row-calc [name="' + ad + '"]');
+  for (const [kod, ad, once, sonra] of [
+    ['2308.00.11.00.00', 'gv-rate', '4', '54.9'],
+    ['2515.11.00.00.00', 'igv-rate', '25', '30'],
+    ['2526.20.00.00.00', 'igv-rate', '0', '5'],
+  ]) {
+    await alan('gtip').fill(kod);
+    for (const tarih of ['2026-12-31', '2027-01-01', '2027-01-31', '2027-02-01', '2027-01-31']) {
+      await alan('taxDate').fill(tarih);
+      await expect(alan(ad)).toHaveValue(tarih === '2027-02-01' ? sonra : once);
+      if (tarih.startsWith('2027')) await expect(alan('kdv-rate')).toHaveValue('');
+    }
+  }
+});
+
+test('Telefonda Ukrayna menşeli eşyanın kartı yıl değiştirince doğru sütuna döner', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kart/?gtip=640399930000&mense=Ukrayna&tarih=2026-12-31#tum-bilgiler');
+  const v = page.locator('#vergiler');
+  await expect(v).toContainText('Menşe Ukrayna: GV %8');
+  await page.locator('#tarih').fill('2027-01-01');
+  await expect(v).toContainText('Menşe Ukrayna: GV %0');
+  await page.locator('#tarih').fill('2026-12-31');
+  await expect(v).toContainText('Menşe Ukrayna: GV %8');
+});
