@@ -104,7 +104,7 @@ Kimyasallar 2027/6 m.18 kademeli yürürlük içeriyor. Geçici madde şartları
 
 ## Asıl sayı — 31.12.2026/33477: ÖTV, hızlı kargo ve damping
 
-31.12.2026 tarihli [resmî fihrist](https://www.resmigazete.gov.tr/31.12.26) ile aşağıdaki metinler açıldı. PDF sayfaları doğrudan görsel olarak da okundu; bağımsız denetim ve entegrasyon bekliyor. Özgün PDF'ler ayrı indirme girişiminde 503/zaman aşımı verdiğinden bu bölüm için SHA-256 doğrulanamadı.
+31.12.2026 tarihli [resmî fihrist](https://www.resmigazete.gov.tr/31.12.26) ile aşağıdaki metinler açıldı. PDF sayfaları doğrudan görsel olarak da okundu; bağımsız denetim ve entegrasyon bekliyor. Özgün 12185 PDF ve 2026/17 Ek-1, resmî alternatif host resmigazete.gov.tr üzerinden indirildi. SHA-256 sırasıyla `0908b868c0e1f3f7088d2ff31275d5755dffa9266361c821bea00f0893983b1e` ve `5518dd255ca21f6e4842df70dc845d84d9ba25a19c4957ab07d5fa173ea57f3f`. 12186 ve 12193 ayrı PDF indirmeleri iki resmî hostta 503/zaman aşımı verdi; dosya hash'i doğrulanamadı, metin RG sayfa görüntüsünden okundu.
 
 ### ÖTV III/B — 12185, 30.12.2026
 
@@ -129,7 +129,7 @@ Kimyasallar 2027/6 m.18 kademeli yürürlük içeriyor. Geçici madde şartları
 
 - M.1 ile 2009/15481 m.62/7–8: bilimsel/teknolojik araştırma, geliştirme ve benzeri amaçla posta veya hızlı kargo ile gelen ticari miktar ve nitelik taşımayan, brüt en çok 30 kg ve bedeli en çok 30 Avro olan eşya için m.62/1 tek ve maktu vergi oranları. Bakanlık eşya türünü ve ithal edebilecek kişileri belirlemeye yetkili. Genel tüketici alışverişinde 30 Avro muafiyeti olarak anlatılmamalı.
 - M.2 ile m.107/10: m.107'ye aykırı işlemde m.112 uygulanmaz.
-- M.3 ile m.126/1-a-3'e yedinci fıkra eklendi; (7)'de m.104/1'in (ö) bendi de eklendi; yeni (9) m.65, (10) m.104/1-a ve (11) Beşinci Kısımda Bakanlıkça belirlenen diğer muafiyet/istisna eşyası. Hızlı Kargo, Muayene Rehberi ve Mevzuat sürümü birlikte kontrol edilmeli; eski metin 31 Aralık tarihine korunmalı. Uygulama tebliği ve Bakanlığın m.62/8 belirlemeleri ayrıca aranmalı.
+- M.3 ile m.126/1-a-3'e yedinci fıkra eklendi; (7)'de m.100/1'in (ö) bendine ek olarak (i) bendi de kapsama alındı; yeni (9) m.65, (10) m.104/1-a ve (11) Beşinci Kısımda Bakanlıkça belirlenen diğer muafiyet/istisna eşyası. Hızlı Kargo, Muayene Rehberi ve Mevzuat sürümü birlikte kontrol edilmeli; eski metin 31 Aralık tarihine korunmalı. Uygulama tebliği ve Bakanlığın m.62/8 belirlemeleri ayrıca aranmalı. [Mevzuat Bilgi Sistemi, önceki m.126/1-a-7](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=200915481&MevzuatTertip=5&MevzuatTur=20) atfın m.100 olduğunu doğruluyor.
 
 ### Damping — 2026/17 değişikliği
 
