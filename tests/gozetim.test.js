@@ -115,3 +115,28 @@ test('eşik karşılaştırması: eşiğin altı gözetime girer, eşit ve üst�
   assert.equal(kiymetOku('1.234.567,8'), 1234567.8);
   assert.equal(kiymetOku('0,35'), 0.35);
 });
+
+test('RG 31.12.2026/33477: karpuz kıymet eşiğinden kayda almaya geçer', () => {
+  const once = gozetimBul(veri, '080711000000', '2026-12-31').kesin;
+  const sonra = gozetimBul(veri, '080711000000', '2027-01-01').kesin;
+  assert.deepEqual(once.map(k => [k.teblig,k.tur,k.deger,k.birim]), [['2020/8','kiymet','300','ton-brut']]);
+  assert.deepEqual(sonra.map(k => [k.teblig,k.tur,k.deger]), [['2022/1','kayit',null]]);
+  assert.match(sonra[0].merkez, /Akdeniz İhracatçı Birlikleri/);
+  assert.equal(once[0].tb.kaldirma.url, 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-20.htm');
+  assert.equal(sonra[0].degisiklik.url, 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-21.htm');
+  assert.match(kaynakSatiri(sonra[0]), /ek satır 31\.12\.2026\/33477.*01\.01\.2027/);
+});
+
+test('2022/1 Ek 1 yeni satırları 1 Ocak 2027 öncesine taşınmaz; merkezleri doğru', () => {
+  const kodlar = {
+    '030731100000': 'Akdeniz', '030731900000':'Akdeniz', '030732100000':'Akdeniz', '030739200000':'Akdeniz',
+    '110412100000':'Orta Anadolu', '230800110000':'Ege', '230800190000':'Ege'
+  };
+  for (const [kod, merkez] of Object.entries(kodlar)) {
+    assert.ok(!gozetimBul(veri, kod, '2026-12-31').kesin.some(k=>k.teblig==='2022/1'), kod);
+    const k = gozetimBul(veri, kod, '2027-01-01').kesin.find(k=>k.teblig==='2022/1');
+    assert.ok(k, kod); assert.equal(k.tur,'kayit'); assert.equal(k.deger,null); assert.ok(k.merkez.includes(merkez),kod);
+  }
+  assert.ok(!gozetimBul(veri,'080719000000','2027-01-01').kesin.some(k=>k.degisiklik));
+  assert.ok(gozetimBul(veri,'030213000000','2026-12-31').kesin.some(k=>k.teblig==='2022/1'));
+});

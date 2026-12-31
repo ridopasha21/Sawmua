@@ -217,7 +217,7 @@ export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = fal
   for (const [bolum, baslik] of bolumler) {
     const ul = el('ul', '', 'onlem-liste');
     if (bolum === 'onlem' && gozetim) {
-      const durum = gzVeri ? (gozetimBul(gzVeri, gtip).kesin.length ? 'var' : 'yok') : 'bilgi';
+      const durum = gzVeri ? (gozetimBul(gzVeri, gtip, tarih).kesin.length ? 'var' : 'yok') : 'bilgi';
       const li = el('li', '', 'onlem-satir onlem-' + durum);
       const bas = el('p', '', 'onlem-bas'); bas.append(el('strong', 'Gözetim'), el('span', DURUMLAR[durum], 'onlem-durum'));
       li.append(bas, ...(gzVeri ? gozetimSatirlari(gzVeri, gtip, { tarih }) : [el('p', 'Gözetim verisi yüklenemedi.', 'onlem-metin')]));
