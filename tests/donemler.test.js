@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -37,7 +37,8 @@ test('yeni yıl eklenince eski yılın tarihli işlemi kendi oranıyla hesaplan�
   for (const x of ['modules', 'kemt', 'karsilastir-tarih', 'hesaplama.js', 'package.json', 'scripts/donem-arsivle.mjs']) cpSync(join(kok, x), join(dizin, x), { recursive: true });
   cpSync(join(kok, 'data'), join(dizin, 'data'), { recursive: true, filter: y => !/\/(btb|ebti|cross|tarife|tgtc)$/.test(y) });
   const yol = f => join(dizin, 'data', f), degis = (f, fn) => writeFileSync(yol(f), fn(readFileSync(yol(f), 'utf8')));
-  execFileSync('node', [join(dizin, 'scripts/donem-arsivle.mjs'), String(son)], { stdio: 'pipe' });
+  // Son yıl depoda zaten arşivdeyse (yeni yılın verisi gelmeden önce yapılan 0. adım) yeniden arşivlenmez.
+  if (!existsSync(join(dizin, 'data', 'arsiv', String(son)))) execFileSync('node', [join(dizin, 'scripts/donem-arsivle.mjs'), String(son)], { stdio: 'pipe' });
   assert.throws(() => execFileSync('node', [join(dizin, 'scripts/donem-arsivle.mjs'), String(son)], { stdio: 'pipe' }), 'arşivin üzerine yazılmaz');
 
   // Uydurma yeni yıl: 8516.29.99.00.12 GV 9, KDV genel oranı aynı; 8516.32.00.00.19 cetvelden kalkmış.
