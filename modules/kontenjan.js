@@ -36,7 +36,7 @@ export function vergiMetni(r) {
   return v + (r.emy && r.emy !== '-' ? ' · EMY ' + (/^\d/.test(r.emy) ? '%' + r.emy : r.emy) : '');
 }
 
-export function kontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
+function oncekiKontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
   const kaynak = { ad: veri ? veri.meta.kaynak : 'Ticaret Bakanlığı · Askıya alma ve tarife kontenjanı', url: veri ? veri.meta.url : 'https://ticaret.gov.tr/ithalat/askiya-alma-ve-tarife-kontenjani' };
   const sanayi = sanayiBul(gtip, tarih);
   const sanayiNot = 'Sanayi kontenjanı her menşede, yalnız tanımdaki eşyada, kontenjan miktarı içinde ve Ticaret Bakanlığının ithal lisansıyla uygulanır; kontenjan dışında İthalat Rejimi Kararındaki vergi alınır.';
@@ -51,4 +51,15 @@ export function kontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
     metin: 'İndirimli vergi yalnız Kararda yazılan menşede, kontenjan miktarı içinde ve kontenjan belgesiyle uygulanır; kontenjan dışında İthalat Rejimi Kararındaki vergi alınır.' + (ulke ? '' : ' Menşe seçilirse yalnız o ülke gösterilir.') + (sanayi.length ? ' ' + sanayiNot : ''),
     liste: [...sanayi.map(sanayiMetni), ...uyan.map(r => ulkeAdi(r.karar) + ': ' + (r.madde || '—') + ' (' + r.gtipMetni + ') · ' + (r.miktar || 'miktar tabloda yok') + (r.donem ? ' · ' + r.donem : '') +
       ' · ' + vergiMetni(r) + (r.ortak ? ' · üst satırla ortak kontenjan' : '') + (r.karar.rg ? ' · Karar RG ' + r.karar.rg[0] + '/' + r.karar.rg[1] : ''))] };
+}
+
+/** 2027'nin tüm tarım/sanayi kontenjanları aktarılmadan, eski veriyle kesin yok sonucu verme. */
+export function kontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
+  const satir = oncekiKontenjanSatiri(veri, gtip, ulke, tarih);
+  if (!tarih || tarih < '2027-01-01') return satir;
+  const yeni = sanayiBul(gtip, tarih).filter(r => [12206, 12207].includes(r.kararNo));
+  const uyari = '2027 ve sonraki dönemlerin diğer tarife kontenjanı kararları ve uygulama tebliğleri henüz tam aktarılmadı; seçilen tarihteki resmî kaynaktan kontrol edin.';
+  if (yeni.length) return { ...satir, metin: satir.metin + ' ' + uyari };
+  return { ...satir, durum: 'bilgi', donemDisi: satir.liste?.length ? 'olasi' : 'kontrol',
+    metin: uyari + (satir.liste?.length ? ' Önceki kayıtlardaki olası eşleşmeler:' : '') };
 }
