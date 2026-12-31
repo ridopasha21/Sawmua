@@ -937,8 +937,13 @@ function kodListeOnlemleri(kod, tarih, ulke, mense, no) {
     if (kaynak.childNodes.length) govde.append(kaynak);
     const m = mense?.m, tarim = m?.tarimPayi;
     if (tarim) {
-      const p = el('p', 'Tarım payı (ülke sütunu): ' + (tarim.pay ? payMetni(tarim.pay) : 'Doğrulanmadı') + '. Belge ve dipnot şartlarını kontrol et. ');
+      const p = el('p', 'Tarım payı (' + ulke.ad + ' ülke sütunu): ' + (tarim.pay ? payMetni(tarim.pay) : 'Doğrulanmadı') + '. Belge ve dipnot şartlarını kontrol et. Diğer Ülkeler sütunuyla birlikte toplanmaz. ');
       if (tarim.url) p.append(dis('Karar ve liste', tarim.url)); govde.append(p);
+      if (tarim.notlar?.length) {
+        const notlar = el('ul', '', 'onlem-alt');
+        for (const n of tarim.notlar) notlar.append(el('li', 'Dipnot ' + n.no + ': ' + n.metin));
+        govde.append(notlar);
+      }
     } else if (m?.EMY?.oran != null && Number(m.EMY.oran) > 0 && !m.EMY.elle) {
       const p = el('p', 'EMY (ülke sütunu): ' + sayisalYuzde(m.EMY.oran) + '. Uygulama şartlarını ve dipnotları kontrol et. ');
       if (m.kaynak) p.append(dis('Karar ve liste', m.kaynak)); govde.append(p);
@@ -951,7 +956,7 @@ function kodListeOnlemleri(kod, tarih, ulke, mense, no) {
     govde.append(bekle,gz,onlemler);
     const [g] = await Promise.allSettled([
       gozetimYukle(),
-      vergiOnlemCiz(onlemler, kod, tarih, { mense: ulke?.ad ?? '', gecerli, atla: ['btb','kkdf'], sira: ['izin','denetim','damping','korunma','kota'] }),
+      vergiOnlemCiz(onlemler, kod, tarih, { mense: ulke?.ad ?? '', gecerli, atla: ['btb','kkdf'], emyKarsilastirma: Boolean(ulke), sira: ['izin','denetim','damping','korunma','kota'] }),
     ]);
     if (!gecerli()) return;
     bekle.remove();

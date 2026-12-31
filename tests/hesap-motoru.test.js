@@ -123,3 +123,24 @@ test('Telefon: yalnız kültür kesintisi oranı girilince matrah gümrük kıym
   const withoutRate = h(g);
   assert.equal(t(withoutRate,'culture'),null); assert.equal(withoutRate.tamam,false);
 });
+
+test('4015.12 KDV: aynı matrah için doğrulanmış %10/%20 ayrımı üç tutarda', () => {
+  // Örnekler mevcut GV %2, İGV %15, diğer yükümlülük yok varsayımıyla:
+  // 10.000×1,17=11.700; 50.000×1,17=58.500; 100.000×1,17=117.000.
+  for (const code of ['4015.12.00.00.11', '4015.12.00.00.19']) {
+    for (const [kiymet, matrah, on, yirmi] of [
+      ['10000', '11700,00', '1.170,00', '2.340,00'],
+      ['50000', '58500,00', '5.850,00', '11.700,00'],
+      ['100000', '117000,00', '11.700,00', '23.400,00']
+    ]) {
+      const x = { gtip: code, kiymet };
+      assert.equal(t(h(x), 'kdv'), null);
+      assert.equal(h(x).tamam, false);
+      for (const [oran, tutar] of [['10', on], ['20', yirmi]]) {
+        const sonuc = h({ ...x, secim: { kdv: oran } });
+        assert.equal(sonuc.satirlar.find(r => r.key === 'kdv').matrah, matrah);
+        assert.equal(t(sonuc, 'kdv'), tutar);
+      }
+    }
+  }
+});

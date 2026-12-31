@@ -58,3 +58,24 @@ test('KEMT: KDV listelerde yoksa %20 kendiliğinden gelir; nitelik gerekiyorsa s
   await field('gtip').fill('6403.12.00.00.00');
   await expect(field('kdv-rate')).toHaveValue('10');
 });
+
+
+test('KEMT: 4015.12 eldivende KDV seçilmeden otomatik oran yok, kod/tarih değişince seçim taşınmaz',async ({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const form=page.locator('#row-calc'), field=name=>form.locator(`[name="${name}"]`);
+  await field('taxDate').fill('2026-12-18');
+  await field('standardImport').check();
+  await field('gtip').fill('4015.12.00.00.11');
+  const guide=form.locator('#calc-kdv-guide');
+  await expect(field('kdv-rate')).toHaveValue('');
+  await expect(guide).toContainText('veterinerlik');
+  await guide.getByRole('button',{name:/Tıbbi cihaz yönetmeliği kapsamında eldiven/}).click();
+  await expect(field('kdv-rate')).toHaveValue('10');
+  await field('gtip').fill('4015.12.00.00.19');
+  await expect(field('kdv-rate')).toHaveValue('');
+  await guide.getByRole('button',{name:/Kapsam dışı eldiven/}).click();
+  await expect(field('kdv-rate')).toHaveValue('20');
+  await field('taxDate').fill('2025-12-18');
+  await expect(field('kdv-rate')).toHaveValue('');
+});

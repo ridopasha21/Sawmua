@@ -45,3 +45,28 @@ test('özel ÖTV tek oran gibi gösterilmez', async ({ page }) => {
   await page.goto('/kart/?gtip=220830&tarih=2026-12-22');
   await expect(page.locator('.kod-liste-vergi.v-ozel').first()).toContainText('Özel hesap');
 });
+
+test('tarım payının ülke ve Diğer Ülkeler sütunları alternatif karşılaştırmadır', async ({ page }) => {
+  await page.goto('/kart/?gtip=190531&tarih=2026-12-22');
+  const secim = page.locator('#liste-mense');
+  const detay = page.locator('summary[aria-label="İzinler ve önlemler · 1905.31.91.00.00"]');
+  const onlemler = page.locator('.kod-liste-onlem').filter({ has: detay });
+  const du = onlemler.locator('.onlem-satir').filter({ hasText: 'Ek Mali Yükümlülük' });
+  for (const [ulke, pay] of [['Almanya','bileşime göre (T2)'], ['Arnavutluk','yok']]) {
+    await secim.selectOption(ulke);
+    await expect(detay).toBeVisible();
+    await detay.click();
+    await expect(onlemler).toContainText('Tarım payı (' + ulke + ' ülke sütunu): ' + pay);
+    await expect(onlemler).toContainText('Diğer Ülkeler sütunuyla birlikte toplanmaz.');
+    await expect(du).toContainText('Diğer Ülkeler karşılaştırması');
+    await expect(du).toContainText('seçili ülkenin vergisine otomatik olarak eklenmez');
+    await expect(du).toContainText('bileşime göre (T1)');
+    await expect(du.locator('.onlem-durum')).toHaveText('Bilgi');
+  }
+  await secim.selectOption('');
+  await expect(detay).toBeVisible();
+  await detay.click();
+  await expect(du).toContainText('bileşime göre (T1)');
+  await expect(du.locator('.onlem-durum')).toHaveText('Var');
+  await expect(du).not.toContainText('Diğer Ülkeler karşılaştırması');
+});

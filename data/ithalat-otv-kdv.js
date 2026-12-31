@@ -90,7 +90,9 @@ export const KDV_SATIRLARI = [
   ['392620000012', TIBBI('Tıbbi eldiven'), '(II) 22'],
   ['392690979012', '10', '(II) 22: prezervatif (39. fasıl satırı)'],
   ['401410', '10', '(II) 22: prezervatif'],
-  ['401512', '10', '(II) 22: tıbbi eldiven'],
+  // 4015.12 veterinerlik eldivenlerini de kapsar; 5359 m.6 ile eski GTİP listesi 01.04.2022'de değişti.
+  ['401512', secim('Bu alt pozisyon tıp, cerrahi, dişçilik ve veterinerlik eldivenlerini kapsar. İmalatçının belirlediği kullanım amacı ve ürün belgeleriyle tıbbi cihaz yönetmelikleri kapsamındaki insan kullanımına yönelik cihazlarda %10 uygulanır. Yalnız veterinerlik için olan, yönetmelik kapsamı dışında kalan ve başka bir indirim veya istisnası bulunmayan eldivenlerde genel oran %20’dir. GTİP tek başına yeterli değildir.',
+    ['10', 'Tıbbi cihaz yönetmeliği kapsamında eldiven'], ['20', 'Kapsam dışı eldiven (başka indirim veya istisna yok)']), '(II) 22 · 5359 m.6 · Tıbbi Cihaz Yönetmeliği m.1, m.3/1-eee'],
   ['401519000019', TIBBI('Tıbbi eldiven'), '(II) 22'],
   ['401692', '10', '(II) 14: silgi'],
   ['4101', '10', '(II) 2: sığır ve at ham derileri'],
