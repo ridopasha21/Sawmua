@@ -1,10 +1,10 @@
 // Görüntü önceden çizilir (scripts/acilis). Cihaz tek akış çözer.
-// Son plandaki vektör logo ve sayfa metni her çözünürlükte net kalır.
+// Son plandaki vektör logo her çözünürlükte net kalır.
 import { sahneOynar } from './modules/animasyon.js';
 
 const og = (tag, at) => Object.assign(document.createElement(tag), at);
 const kok = document.documentElement;
-const FINAL = 5.18; // saniye, trenin karardığı an
+const FINAL = 7.95; // saniye, uçak yazı alanından çıktığında
 let acik = false;
 
 function hafif(video) {
@@ -20,10 +20,7 @@ export function oynat({ kapat }) {
   const kutu = og('div', { className: 'yolculuk' });
   const video = og('video', { muted: true, playsInline: true, disablePictureInPicture: true, ariaHidden: 'true' });
   const marka = og('div', { className: 'yolculuk-marka', ariaHidden: 'true' });
-  marka.append(
-    og('img', { src: './assets/marka/logo-koyu.svg', alt: 'sawmua' }),
-    og('p', { textContent: document.querySelector('.hero .muted').textContent })
-  );
+  marka.append(og('img', { src: './assets/marka/logo-koyu.svg', alt: 'sawmua' }));
   const tuslar = og('div', { className: 'yolculuk-tuslar' });
   const sus = og('button', { type: 'button', textContent: 'Animasyonları kapat' });
   const gec = og('button', { type: 'button', textContent: 'Geç' });
@@ -93,15 +90,28 @@ export function oynat({ kapat }) {
     clearTimeout(bekle);
     bekle = setTimeout(video.currentTime ? atla : kisa, 900);
   }, { signal });
+  // timeupdate seyrek gelebilir. Yalnız logo yaklaşırken ekrana gelen kareyi izle.
+  let kare;
+  function izle(_, { mediaTime }) {
+    if (signal.aborted || kutu.classList.contains('final')) return;
+    if (mediaTime >= FINAL) baslik();
+    else kare = video.requestVideoFrameCallback(izle);
+  }
+  signal.addEventListener('abort', () => {
+    if (kare !== undefined) video.cancelVideoFrameCallback(kare);
+  });
   video.addEventListener('timeupdate', () => {
     if (video.currentTime >= FINAL) baslik();
+    else if (video.currentTime > FINAL - 1 && kare === undefined && video.requestVideoFrameCallback) {
+      kare = video.requestVideoFrameCallback(izle);
+    }
     const q = video.getVideoPlaybackQuality?.();
     if (q?.totalVideoFrames >= 48 && q.droppedVideoFrames > q.totalVideoFrames * .4) kisa();
   }, { signal });
   video.addEventListener('ended', () => bitir(false), { signal });
   video.addEventListener('error', kisa, { signal });
   bekle = setTimeout(kisa, 900);
-  son = setTimeout(atla, 7900);
+  son = setTimeout(atla, 11000); // 9,5 saniyelik filmin yüklenme payı
   const dikey = innerWidth < innerHeight * 1.22;
   kutu.classList.toggle('dikey', dikey);
   video.src = dikey ? './assets/acilis/dikey.webm' : './assets/acilis/yatay.webm';

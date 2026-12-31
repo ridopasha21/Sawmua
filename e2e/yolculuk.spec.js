@@ -44,26 +44,32 @@ for (const tema of ['light', 'dark']) test('Siteye ilk girişte sahne oynar, dok
   expect(hata).toEqual([]);
 });
 
-test('Açılış yerel ve sessiz oynar, tam logo ile alt metni gösterip kendiliğinden biter', async ({ page }) => {
+test('Açılış yerel ve sessiz oynar, yalnız tam yazı logosuyla kendiliğinden biter', async ({ page }) => {
   const hata = hataTopla(page);
+  await page.setViewportSize({ width: 1280, height: 720 });
   await sahneAcik(page);
   await page.goto('/');
   const sahne = page.locator('.yolculuk'), video = sahne.locator('video');
   // Medya saati tarayıcıdaki sahte saatten bağımsızdır.
   await page.waitForFunction(() => document.querySelector('.yolculuk video')?.currentTime > .2, null, { timeout: 5000 });
   const bas = await video.evaluate(v => performance.now() - v.currentTime * 1000);
-  expect(await video.evaluate(v => v.muted && v.playsInline && v.videoWidth > 0 && v.currentSrc.startsWith(location.origin + '/assets/acilis/'))).toBe(true);
+  expect(await video.evaluate(v => v.muted && v.playsInline && v.currentSrc === location.origin + '/assets/acilis/yatay.webm')).toBe(true);
+  expect(await video.evaluate(v => [v.videoWidth, v.videoHeight])).toEqual([1280, 720]);
+  expect(await video.evaluate(v => v.duration)).toBeCloseTo(9.5, 2);
+  await expect(sahne).not.toHaveClass(/final/);
   await page.waitForFunction(() => {
     const marka = document.querySelector('.yolculuk-marka');
     return marka && Number(getComputedStyle(marka).opacity) > .9 && marka.querySelector('img')?.naturalWidth > 0;
-  }, null, { timeout: 9000 });
+  }, null, { timeout: 11000 });
   const marka = sahne.locator('.yolculuk-marka');
+  expect(await video.evaluate(v => v.currentTime)).toBeGreaterThanOrEqual(7.95);
   await expect(marka.locator('img')).toHaveAttribute('src', /assets\/marka\/logo-koyu\.svg$/);
-  await expect(marka.locator('p')).toHaveText(await page.locator('.hero .muted').innerText());
+  await expect(marka).toHaveText('');
   await expect(sahne).toHaveCount(0, { timeout: 4000 });
   const sure = await page.evaluate(() => performance.now()) - bas;
-  expect(sure).toBeGreaterThan(4900);
-  expect(sure).toBeLessThan(9000); // Kapanış ve testin yoklama aralığına pay bırak.
+  expect(sure).toBeGreaterThan(9500);
+  expect(sure).toBeLessThan(12000); // Kapanış ve testin yoklama aralığına pay bırak.
+  await expect(page.locator('.hero .muted')).toContainText('Memur, mükellef, müşavir, firma ya da yolcu');
   await expect(page.locator('html')).not.toHaveClass(/acilis/);
   expect(hata).toEqual([]);
 });
@@ -210,6 +216,10 @@ test('Telefonda, paylaşılan bağlantıdan ve yenileyince de açılış dokunma
   await page.reload();
   await expect(page.locator('.yolculuk video')).toBeVisible();
   await page.waitForFunction(() => document.querySelector('.yolculuk video')?.currentTime > .2, null, { timeout: 5000 });
+  const video = page.locator('.yolculuk video');
+  await expect(video).toHaveAttribute('src', /assets\/acilis\/dikey\.webm$/);
+  expect(await video.evaluate(v => [v.videoWidth, v.videoHeight])).toEqual([640, 1280]);
+  expect(await video.evaluate(v => v.duration)).toBeCloseTo(9.5, 2);
   await page.touchscreen.tap(195, 420);
   await expect(page.locator('.yolculuk')).toHaveCount(0, { timeout: 2000 });
   await baglam.close();

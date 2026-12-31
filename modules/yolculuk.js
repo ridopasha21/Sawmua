@@ -115,9 +115,22 @@ function cekici(c) {
   for (let i = 0; i < 6; i++) k.on(1.04 + i * .118, 1.09 + i * .118, -.82, .82, METAL, .03);   // ızgara
   k.on(1.82, 1.86, -.5, .5, METAL, .03);
   c.yuz([[7.86, 3.06, -1.06], [7.86, 3.06, 1.06], [8.18, 2.98, 1.0], [8.18, 2.98, -1.0]], KOYU);   // güneşlik
-  for (const z of [-.5, .15]) c.cizgi([8.27, 1.97, z], [8.12, 2.36, z + .5], undefined, KOYU, .7);   // silecek
+  for (const z of [-.55, .48]) {
+    c.cizgi([8.27, 1.93, z - .27], [8.24, 2.11, z + .02], undefined, KOYU, .72);
+    c.cizgi([8.25, 2.08, z - .44], [8.224, 2.15, z + .43], undefined, KOYU, .98);
+  }   // silecek
   for (const y of [-1, 1]) {
     const z = y * 1.245, dis = [0, 0, y];
+    k.yan([[6.745, 1.98], [7.55, 1.933], [7.969, 1.85], [7.68, 2.88], [6.745, 2.96]], KOYU, .009, [y]);
+    c.cizgi([6.74, 2.94, z], [7.67, 2.89, z], dis, METAL, .79);
+    c.cizgi([6.83, 2, z], [6.83, 2.88, z], dis, GRI, .48);
+    c.kutu(6.09, 6.52, 1.32, 1.45, z - .025, z + .025, GRI);
+    c.kutu(6.13, 6.45, 1.35, 1.42, z - .035, z + .035, KUM);
+    for (let i = 0; i < 2; i++) {
+      c.kutu(7.67, 8.19, .55 + .29*i, .604 + .29*i, 1.192*y - .036, 1.192*y + .036, METAL);
+      c.kutu(7.79, 8.08, .564 + .29*i, .59 + .29*i, 1.196*y - .039, 1.196*y + .039, KOYU);
+    }
+    for (const x of [6.72, 7.92]) c.kutu(x, x + .14, 1.22, 1.28, z - .02, z + .02, KUM);
     c.yol([[6.66, 1.24, z], [6.66, 3.02, y * 1.235], [7.62, 2.98, y * 1.21]], dis, KOYU, .7); c.yol([[8.05, 1.85, y * 1.14], [8.06, 1.2, y * 1.14], [7.7, 1.02, y * 1.24]], dis, KOYU, .7);   // kapı
     c.kutu(6.74, 7.0, 1.72, 1.77, z - .01, z + .045 * y, KOYU);
     for (const [x0, h] of [[7.63, .5], [7.63, .84]]) c.kutu(6.05, 6.2, h, h + .06, z - .3, z, METAL);
@@ -185,6 +198,17 @@ function gemi(c, r) {
     });
   });
   for (const x of [-13.6, -.35, 12.85, 25.9, 38.8]) { for (const y of [-1, 1]) c.kutu(x - .22, x + .22, 5.4, 13.2, y * 7.9 - .22, y * 7.9 + .22, GRI); c.kutu(x - .22, x + .22, 7.3, 7.5, -7.9, 7.9, GRI); }   // geçit
+
+  for (let s of [-1,1]){
+    for (let x=-46; x<37; x+=2.6){
+      c.cizgi([x,5.49,8.3*s],[x,6.44,8.3*s],undefined,GRI,.42);
+      for (let h of [6,6.37])c.cizgi([x,h,8.3*s],[x+2.6,h,8.3*s],undefined,GRI,.5);
+    }
+    for (let x of [-26.75,-13.6,-.36,12.84,25.9,38.8]){
+      c.kutu(x-.18,x+.18,7.6,7.81,s*8.29-.12,s*8.29+.12,ISIK);
+      c.cizgi([x,5.7,s*8.39],[x,9.25,s*8.39],undefined,GRI,1.2);
+    }
+  }
   // Yaşam mahalli: her kat ayrı, pencereler
   for (let k = 0; k < 5; k++) {
     const y = 5.4 + k * 2.75, g = k < 2 ? 7.9 : 7.1, x1 = -29.6 - (k > 3 ? .5 : 0);
@@ -197,13 +221,22 @@ function gemi(c, r) {
   c.kutu(-37.5, -30.6, 19.15, 21.9, -9.3, 9.3, BEYAZ); c.kutu(-37.55, -30.54, 20.15, 21.35, -9.35, 9.35, CAM, 'xXzZ');   // köprüüstü
   for (let i = -8; i < 9; i++) c.cizgi([-30.5, 20.1, i * 1.12], [-30.5, 21.4, i * 1.12], [1, 0, 0], BEYAZ, .7);
   c.kutu(-38, -30, 21.9, 22.12, -9.6, 9.6, GRI); c.kutu(-36.2, -34.6, 22.1, 25.4, -.9, .9, BEYAZ);
-  c.cizgi([-35.4, 25.4, 0], [-35.4, 29, 0], undefined, BEYAZ, 2); c.kutu(-35.7, -35.1, 26.2, 26.5, -1.9, 1.9, BEYAZ); c.cizgi([-35.4, 27.6, -1.2], [-35.4, 27.6, 1.2], undefined, BEYAZ, 1.4);   // radar
-  c.lamba(-35.4, 29.2, 0, .4, ISIK, 12); c.lamba(-31, 20.6, 9.5, .4, KIRMIZI, 12); c.lamba(-34, 22.8, 6, .3, ISIK, 6); c.lamba(-34, 22.8, -6, .3, ISIK, 6);
+  c.cizgi([-35.4, 25.4, 0], [-35.4, 27.16, 0], undefined, BEYAZ, 2); c.kutu(-35.7, -35.1, 26.2, 26.5, -1.9, 1.9, BEYAZ); c.cizgi([-35.4, 26.93, -1.2], [-35.4, 26.93, 1.2], undefined, BEYAZ, 1.4);   // radar
+  c.lamba(-35.4, 27.16, 0, .4, ISIK, 12); c.lamba(-31, 20.6, 9.5, .4, KIRMIZI, 12); c.lamba(-34, 22.8, 6, .3, ISIK, 6); c.lamba(-34, 22.8, -6, .3, ISIK, 6);
   const baca = c.govde([[-46.2, 5.4], [-41.4, 5.4], [-41.9, 19.6], [-45.8, 18.9]], () => 2.1, BEYAZ, { bol: [8, 8] }); baca.yan([[-45.9, 13.4], [-41.7, 13.6], [-41.8, 16.8], [-45.85, 16.6]], PETROL, .04); baca.on(13.6, 16.8, -2.1, 2.1, PETROL, .04);
   for (const z of [-.8, .8]) c.kutu(-44.6, -43.7, 19, 21, z - .4, z + .4, KOYU);
   for (const y of [-1, 1]) { c.ag([14, 14], (u, v) => { const a = v * DAIRE, q = 1.3 * Math.sqrt(Math.max(0, 1 - (2 * u - 1) ** 4)); return [-46 + u * 7, 9.4 + Math.sin(a) * q, y * 9.0 + Math.cos(a) * q]; }, PAS); for (const x of [-45, -40.2]) c.yol([[x, 5.6, y * 8.2], [x, 11.6, y * 8.2], [x, 11.8, y * 9.2], [x, 10.6, y * 9.2]], undefined, BEYAZ, 2); }   // filika
   // Baş taraf: direk, parmaklık, ırgat
-  c.cizgi([43.5, 8.6, 0], [43.5, 15.5, 0], undefined, BEYAZ, 3); c.cizgi([43.5, 13.6, -1], [43.5, 13.6, 1], undefined, BEYAZ, 1.5); c.lamba(43.5, 15.8, 0, .4, ISIK, 12);
+  c.cizgi([43.5, 8.6, 0], [43.5, 15.5, 0], undefined, BEYAZ, 3); c.cizgi([43.5, 13.6, -1], [43.5, 13.6, 1], undefined, BEYAZ, 1.5); c.lamba(43.5, 15.5, 0, .4, ISIK, 12);
+  for (const s of [-1, 1]) {
+    c.kutu(-26.7,37.28,7.23,7.46,s*7.88-.1,s*7.88+.1,BEYAZ);
+    c.kutu(-26.7,37.28,7.11,7.23,s*7.88-.1,s*7.88+.1,KUM);
+    for (const x of [-45,-40.1]){
+        c.kutu(x-.12,x+.12,5.39,11.41,7.57*s-.12,7.57*s+.12,BEYAZ);
+        c.kutu(x-.13,x+.13,11.41,11.64,7.57*s-1.69,7.57*s+1.69,GRI);
+        c.kutu(x-.09,x+.09,10.42,11.5,9*s-.09,9*s+.09,BEYAZ);
+    }
+  }
   for (const h of [.6, 1.2]) for (const y of [-1, 1]) c.yol(Array.from({ length: 16 }, (_, i) => { const p = kesit(.9 + i * .0066, 1); return [p[0], p[1] + h, p[2] * y]; }), undefined, BEYAZ, .5);
   for (const z of [-2, 2]) { c.kutu(40.5, 42, 8.1, 8.5, z - 1, z + 1, KOYU); c.boru(40.8, 41.8, 9, z, .5, METAL); }
 }
@@ -213,9 +246,9 @@ function ucak(c) {
   const nokta = (x, a, dis = 0) => { const q = yari(x) + dis; return [x, eksen(x) + Math.sin(a) * q * 1.03, Math.cos(a) * q]; };
   // Yük içeride. Uçuşta kapak gövdeyle aynı eğride ve kilitli.
   const KX = [7.1, 20.1], ka = .6;
-  c.ag([48, 48], (u, v) => nokta(ara(32, KX[1], 1 - (1 - Math.min(1, Math.max(0, u))) ** 1.6 * 1), v * DAIRE), (x, y) => y - eksen(x) < -1.9 ? GRI : BEYAZ);
-  c.ag([14, 40], (u, v) => nokta(ara(KX[1], KX[0], u), ara(ka, DAIRE - ka, v)), (x, y) => y < -1.9 ? GRI : BEYAZ);
-  c.ag([48, 48], (u, v) => nokta(ara(KX[0], -32, u), v * DAIRE), (x, y) => x < -23.5 + (y - 1) * .8 ? PETROL : y - eksen(x) < -1.9 && x > -16 ? GRI : BEYAZ);
+  c.ag([48, 48], (u, v) => nokta(ara(32, KX[1], 1 - (1 - Math.min(1, Math.max(0, u))) ** 1.6 * 1), v * DAIRE), BEYAZ);
+  c.ag([14, 40], (u, v) => nokta(ara(KX[1], KX[0], u), ara(ka, DAIRE - ka, v)), BEYAZ);
+  c.ag([48, 48], (u, v) => nokta(ara(KX[0], -32, u), v * DAIRE), (x, y) => x < -23.5 + (y - 1) * .8 ? PETROL : BEYAZ);
   c.ag([14, 16], (u, v) => nokta(ara(KX[0], KX[1], u), ara(-ka, ka, v)), BEYAZ);
   for (const x of KX) c.yol(Array.from({ length: 17 }, (_, i) => nokta(x, ara(-ka, ka, i / 16), .01)), undefined, GRI, .4);
   for (const a of [-ka, ka]) c.cizgi(nokta(KX[0], a, .028), nokta(KX[1], a, .028), [0, Math.sin(a), Math.cos(a)], GRI, .52);
@@ -236,14 +269,14 @@ function ucak(c) {
       return [x + pay * Math.cos(aci), h + pay * .45, y * (z + pay * Math.sin(aci))];
     };
     // Alt ve üst kenardaki açı, ardından iki köşenin yerden yüksekliği.
-    const dikme = [[0, 0, .66, 1.64], [.54, .53, .79, 1.73], [.81, .76, .9, 1.74], [1.03, .97, 1.07, 1.66]];
+    const dikme = [[0, 0, .17, 1.47], [.54, .53, .36, 1.61], [.81, .76, .58, 1.6], [1.03, .97, .72, 1.53]];
     for (let i = 0; i < 3; i++) {
       const kesit = (u, v, pay) => {
         const [a, b, alt, ust] = dikme[i].map((x, k) => ara(x, dikme[i + 1][k], u));
         return cam(ara(a, b, v), ara(alt, ust, v), pay);
       };
       c.ag([16, 6], (u, v) => kesit(u, v, .018), BEYAZ);
-      const kenar = i === 0 ? .034 : .056;
+      const kenar = i === 0 ? .029 : .05;
       c.ag([16, 6], (u, v) => kesit(ara(kenar, 1 - kenar, u), ara(.054, .946, v), .032), CAM);
     }
     c.yol([[24.6, -1.6], [24.6, .9], [23.4, .9], [23.4, -1.6]].map(([x, h]) => { const p = yan(x, h); return [p[0], p[1], p[2] + y * .02]; }), [0, 0, y], GRI, .6);
@@ -295,15 +328,58 @@ function tren(c) {
     }
     c.kutu(X - 3.4, X + 3.4, .42, 1.0, y * 1.3 - .12, y * 1.3 + .12, GRI); for (const x of [-2.2, 0, 2.2]) c.cizgi([X + x, .44, y * 1.43], [X + x, .98, y * 1.43], dis, KOYU, .7);
   }
-  c.lamba(X + 8.68, 3.48, 0, .16, ISIK, 14);
+  c.lamba(X + 8.72, 3.48, 0, .16, ISIK, 14);
   c.govde([[X + 8.9, .22], [X + 9.8, .22], [X + 9.55, 1.0], [X + 8.9, 1.0]], () => 1.25, KOYU, { bol: [4, 3] }); c.kutu(X + 9.6, X + 10, .9, 1.15, -.12, .12, METAL);
   // Çatı donanımı ve akım toplayıcı
   c.kutu(X - 5.5, X - 1, 3.8, 4.05, -.75, .75, GRI); c.kutu(X + .5, X + 3, 3.8, 4.1, -.6, .6, GRI); for (let i = 0; i < 8; i++) c.cizgi([X - 5.2 + i * .55, 4.06, -.7], [X - 5.2 + i * .55, 4.06, .7], [0, 1, 0], KOYU, 1.6);
   for (const x of [-.4, 3.6, 6.9]) for (const z of [-.5, .5]) for (let j = 0; j < 4; j++) c.boru(X + x - .1, X + x + .1, 3.86 + j * .07, z, .09, PAS);
-  for (const s of [-1]) for (const z of [-.45, .45]) { c.cizgi([X + s * 4.0, 4.05, z], [X + s * 5.6, 4.75, z * .5], undefined, METAL, 2); c.cizgi([X + s * 5.6, 4.75, z * .5], [X + s * 4.35, 5.42, z], undefined, METAL, 1.6); }
-  for (const x of [-4.2, -4.5]) c.cizgi([X + x, 5.45, -.95], [X + x, 5.45, .95], undefined, METAL, 2.4);
-  for (const z of [-.4, .4]) { c.cizgi([X + 4.0, 4.0, z], [X + 7.2, 4.12, z * .5], undefined, METAL, 1.8); } c.cizgi([X + 5.0, 4.2, -.95], [X + 5.0, 4.2, .95], undefined, METAL, 2);
-  c.cizgi([-62, 5.5, 0], [48, 5.5, 0], undefined, KOYU, .7); c.cizgi([-62, 6.5, 0], [48, 6.5, 0], undefined, KOYU, .6);
+
+  for (const x of [5.8,7.8,11.8,13.8]){
+    c.kutu(x-.96, x+.96,3.77,4.02,-1.19,1.19, PETROL);
+    for (let j=-7;j<=7;j++)c.cizgi([x+1.75*j/15,4.04,-1.14],[x+1.75*j/15,4.04,1.14],[0,1,0],KOYU,1.9);
+  }
+  for (const x of [8.6,10.1])c.kutu(x,x+.32,3.9,4.29,-.42,.42, METAL);
+  for (const s of [-1,1]){
+    const z=1.52*s;
+    for (const x of [3.65,15.56]){
+      c.kutu(x-.07,x+.07,1.0,3.41,z-.04,z+.04,GRI);
+      for (let i=0;i<3;i++) c.kutu(x-.065,x+.065,1.1+i*.44,1.21+i*.44,z-.06,z+.06,METAL);
+    }
+    for (let x of [1.18,17.9]){
+      c.kutu(x-.135,x+.135,1.42,1.52,1.44*s-.03,1.44*s+.03,KIRMIZI);
+    }
+    for (let x of [2.1,4.65,7.1,11.9,14.5,17.2]){
+      c.kutu(x-.22,x+.22,1.03,1.1,z-.035,z+.035,KUM);
+    }
+
+    c.cizgi([18.991,2.26,.793*s],[18.932,2.38,.498*s],[1,.54,0],KOYU,1.24);
+    c.cizgi([18.926,2.38,.139*s],[18.936,2.357,.972*s],[1,.54,0],KOYU,1.18);
+    c.cizgi([18.971,2.26,1.082*s],[18.42,3.28,1.082*s],[1,.54,0],KOYU,2.5);
+    c.cizgi([18.425,3.28,.01*s],[18.425,3.28,1.073*s],[1,.54,0],KOYU,2.65);
+
+    for (const x of [1.99,4.59,14.6,17.2]){
+      for (let j=0;j<6;j++)for(const d of [-.38,.38]){
+        const y=.451+j*.079
+        c.boru(x+d-.104,x+d+.104,y,1.209*s,.035,j%2==0?KOYU:METAL);
+      }
+    }
+    c.kutu(15.98,16.23,2.475,2.522,1.54*s-.042,1.54*s+.042,METAL);
+    c.kutu(15.34,15.59,2.475,2.522,1.54*s-.042,1.54*s+.042,KOYU);
+    c.kutu(15.39,15.535,2.472,2.534,1.56*s-.042,1.56*s+.042,METAL);
+    for (const x of [16.95,17.08]){
+        c.cizgi([x,2.39,1.558*s],[x,3.09,1.558*s],[0,0,s],KOYU,.66);
+    }
+    c.kutu(19.21,19.262,1.338,1.85,.86*s-.285,.86*s+.285,KOYU);
+    c.boru(19.24,19.28,1.59,.897*s,.231,METAL);
+    c.boru(19.279,19.293,1.59,.897*s,.18,ISIK);
+    c.boru(19.69,19.742,1.05,.87*s,.193,KOYU);
+    c.boru(19.736,19.748,1.05,.87*s,.153,GRI);
+    c.kutu(19.236,19.29,1.27,1.48,-.234,.234,KOYU);
+    c.yol([[19.31,1.21,.28*s],[19.474,.82,.28*s],[19.65,.64,.55*s],[19.34,.86,.77*s]],undefined,KOYU,2.2);
+    for (let i=0;i<3;i++) c.kutu(19.37,19.42,.33+.12*i,.38+.12*i,-1.09,1.09,GRI);
+    for (const x of [3.02,15.96])for(let i=-7;i<=7;i++) c.kutu(x+.25*i-.091,x+.25*i+.091,.72,.83,1.22*s-.08,1.22*s+.08,GRI);
+    for (const x of [6.5,12.6])c.kutu(x-.2,x+.2,.72,.98,1.5*s-.05,1.5*s+.05,KOYU);
+  }
   // Vagonlar
   [ALTIN, MAVI, PAS, PETROL].forEach((m, i) => {
     const x = -8.6 - i * 15.4;

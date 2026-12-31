@@ -5,8 +5,8 @@ float cloud(float x,float y){
     float q=fbm(x*5,y*9,5);
     return fbm(x*6+q*1.7,y*12+q*2,9,.57)+q*.43;
 }
-V sky(float x,float y,int scene){
-    float X=x+scene*13, h=max(0.f,y), a=scene==2?.26f:-.29f;
+V sky(float x,float y){
+    float X=x, h=max(0.f,y), a=-.22f;
     float d=hypotf(x-a,y-.045);
     float lit=expf(-d*4.2);
     V col=V{3,11,20}+V{27,62,73}*expf(-h*5)+V{85,76,61}*expf(-h*18);
@@ -23,11 +23,11 @@ V sky(float x,float y,int scene){
         }
     }
     // Uydu: krater dokusu üstüne küresel gölge ve ince atmosfer.
-    float radius=scene==2?.255:.158;
-    float u=(x-(scene==2?-.255f:.272f))/radius,v=(y-(scene==2?.174f:.154f))/radius;
+    float radius=.109;
+    float u=(x-.147f)/radius,v=(y-.111f)/radius;
     float r=sqrtf(u*u+v*v);
     if(r<1){
-        float z=sqrtf(1-r*r), light=sat((scene==2?u:-u)*.96-v*.21-z*.43);
+        float z=sqrtf(1-r*r), light=sat((-u)*.96-v*.21-z*.43);
         float m=moon[int((1-v)*500)*1000+int((1+u)*500)]/255.f;
         V c=V{8,22,30}+V{21,33,35}*(m*m)+V{260,225,179}*(powf(light,.56)*m)+ice*(.003/(1.003-r)*130);
         col=mix(col,c,s(.012,.25,h)*.91);
@@ -37,16 +37,11 @@ V sky(float x,float y,int scene){
     float cover=s(-.13,.16,q)*s(.008,.12,h)*haze;
     float hi=cloud(X+(a-x)*.012,y*.98);
     V c=V{8,22,33}+V{18,32,42}*(.5-q)+sun*(lit*(55+145*s(.14,-.14,q)+500*(q-hi)));
-    col=mix(col,c,sat(cover*1.72));
-    if(scene==2&&y<.09){
-        // Işığa bakan bulut denizi
-        float f=cloud(x*1.2+39,y*1.8), e=cloud(x*1.2+39.003,y*1.8+.012);
-        col=mix(col,V{10,24,33}+V{56,81,98}*s(-.17,.34,f)+sun*((.17+lit)*s(-.02,.14,f-e)*185),s(.033,-.045,y+.09*f));
-    }
-    if(scene!=2&&y<.2){
+    col=mix(col,c,sat(cover*(1.62-.83*s(1.45,.7,r))));
+    if(y<.2){
         for(int i=0;i<5;i++){
             float t=X+8.2*i;
-            float b=(.105+fbm(t*4,7.8,10,.59)*.18)*(1-.16*i)*(.98-.68*lit)*(scene==1?.46:1);
+            float b=(.076+fbm(t*4,7.8,10,.59)*.135)*(1-.16*i)*(.98-.68*lit);
             b+=.002*hash2(int(x*3000),i);
             if(y<b){
                 float mist=(1-.21*i)*(.5+.5*s(b,-.02,y));
@@ -55,8 +50,8 @@ V sky(float x,float y,int scene){
         }
         if(y<.03 && y>0){
             int i=int((x+1)*1480);
-            float city=s(.38,.66,noise(x*6,1.3)), k=hash2(i/4,1);
-            if(y<city*(.006+.023*k*k)){
+            float city=s(.28,.59,noise(x*6,1.3)), k=hash2(i/4,1);
+            if(y<city*(.006+.014*k*k)){
                 col=V{9,25,32}+ice*(hash2(i/4,7)*19)+sun*(lit*35);
                 if(hash2(i,int(y*760))>.79)col=col+sun*(110*hash2(i,9));
             }
@@ -65,14 +60,12 @@ V sky(float x,float y,int scene){
     }
     return col+sun*(800*expf(-d*137));
 }
-int main(int argc,char** argv){
-    if(argc!=2)return 1;
+int main(){
     readFile("ay.gray",moon);
     if(moon.size()!=1000*1000)return 1;
-    int scene=atoi(argv[1]);
     vector<V> plate(sw*sh);
     #pragma omp parallel for
     for(int j=0;j<sh;j++)for(int i=0;i<sw;i++)
-        plate[j*sw+i]=sky(float(i-sw/2)/res,float(sh/2-j)/res,scene);
+        plate[j*sw+i]=sky(float(i-sw/2)/res,float(sh/2-j)/res);
     fwrite(plate.data(),sizeof(V),plate.size(),stdout);
 }

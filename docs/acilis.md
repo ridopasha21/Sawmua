@@ -1,10 +1,21 @@
-# Ana sayfanın açılış filmi
+# SAWMUA açılış filmi
 
-## Yolculuk
+## Tek planda liman yolculuğu
 
-Altın konteyner önce ıslak yolda çekicinin dorsesindedir. Kamera limanda suya yaklaşır. Bulutların üstünde aynı yük kapalı kargo uçağındadır. Lokomotifi takip eden kamera tekrar konteynere döner. Yörüngeden görünen ufukta tam yazı logosu belirir. Altındaki cümle her gösterimde doğrudan ana sayfadaki `.hero .muted` öğesinden alınır.
+Kamera çekiciyi üç çeyrek açıdan izler. Karayolu köprüsünün dışından alçalınca gemi görünür. Kamera suya yaklaştıkça öndeki yük treni gemiyi geçer. Ardından lokomotifin tavan çizgisinden bir kargo uçağı yükselir. Uçak kadrajı sağdan terk ederken yörünge ufku ve mevcut SAWMUA yazı logosu belirir. Açılışta slogan yoktur. Memur, mükellef, müşavir, firma ve yolculara seslenen açıklama ana sayfada kalır.
 
-Dört planın her biri 32 kare, yörünge planı 38 karedir. Saniyede 24 kareyle toplam 166 kare yaklaşık 6,92 saniye sürer. Logo medya saatine bağlıdır. Oynatıcı filmin sonunda fare ve dokunma olaylarını hemen sayfaya bırakır, görüntü 550 ms içinde sayfaya karışır. Geç düğmesi, ekran dokunuşu, tuş veya kaydırma bu sırayı beklemeden sayfayı açar.
+Karayolu köprüsü ile demiryolu viyadüğü birbirine paralel iki yapıdır. Eksenleri 23 metre aralıklıdır. Yol denizden 26 metre, raylar 7,55 metre yüksektedir. Geminin rotası viyadüğün 73 metre açığındadır. Bunlar sanal sahnenin ölçüleridir.
+
+| Film saati | Görüntü |
+| --- | --- |
+| 0,00–1,90 sn | Çekici köprüden geçer. Kamera kirişin altından limana bakar. |
+| 1,90–4,88 sn | Netlik gemiden lokomotife geçer. Geminin baş feneri ve lokomotifin üst farı aynı görüş çizgisinde buluşur. |
+| 4,88–6,15 sn | Kamera trenle birlikte ilerler. Viyadük ve tren gemiyi örter. |
+| 6,15–7,95 sn | Uçak lokomotifin arkasından yükselir. Kamera bakışını yukarı çevirir. |
+| 7,95–9,50 sn | Yazı logosu görüntüye girer. Video bittiğinde sayfa etkileşime açılır. |
+| 9,50–10,05 sn | Açılış katmanı 550 ms içinde sayfaya karışır. |
+
+İki kadrajın her birinde saniyede 30 kare, toplam 285 kare vardır. Kamera konumu ve yönü doğal kübik eğriyle hesaplanır. Geçişlerde aynı perspektif ve derinlik tamponunu paylaşan en fazla iki taşıt çizilir. Tekerlerin açısı gidilen yolun yarıçapa bölünmesiyle hesaplanır. Alan derinliğini nesnelerin uzaklığı, hareket bulanıklığını ise kamera ve taşıtların pozlama aralığındaki göreli hareketi belirler.
 
 ## Oynatıcı ve sınırlar
 
@@ -18,13 +29,13 @@ Dört planın her biri 32 kare, yörünge planı 38 karedir. Saniyede 24 kareyle
 
 | Varlık | Kaynak ve kullanım |
 | --- | --- |
-| Çekici, gemi, uçak, tren ve 40 ayaklık konteyner | Projenin `modules/yolculuk.js` içindeki özgün ölçülü ağları. Bu sürümde kokpit, kapalı kargo kapağı, kabin, jant ve çamurluklar güncellendi. |
+| Çekici, gemi, uçak, tren ve 40 ayaklık konteyner | Projenin `modules/yolculuk.js` içindeki özgün ölçülü ağları. Bu sürümde kokpit camları, gövdeye oturan kargo kapağı, çekici kabini, jantlar, çamurluklar, gemi güvertesi, lokomotif ve tekerlek takımları güncellendi. |
 | Ay | Depodaki `ay.webp`, projenin `scripts/ay-dokusu.py` betiğiyle üretilmiş sentetik krater dokusu. |
 | Gökyüzü, bulut, kent, deniz, asfalt, ray, yörünge, ışık ve kaplamalar | `scripts/acilis/` içinde bu çalışma için yazılmış işlemsel çizimler. Hazır film, fotoğraf, model veya doku paketi kullanılmadı. |
 | Tam yazı logosu ve kare | Mevcut [marka kimliği](../assets/marka/KIMLIK.md) ve `assets/marka/logo-koyu.svg`. Liberation Sans Bold glifleri [SIL Open Font License 1.1](https://github.com/liberationfonts/liberation-fonts) kapsamında vektörleştirilmiş. Siteye font eklenmedi. |
 | Yatay ve dikey WebM | Yukarıdaki proje varlıklarından üretilen sessiz VP9 videoları. Müzik veya ses kaydı yok. Yeni bir üçüncü taraf görsel lisansı ya da hizmet aboneliği gerekmiyor. |
 
-Projenin kendi çizimleri ve marka için üçüncü kişilere ek kullanım izni tanımlanmadı. Karşılaştırma videosunun başlıklarında Liberation Sans kullanıldı. Font veya kodlayıcı uygulama dağıtılmıyor.
+Projenin kendi çizimleri ve marka için üçüncü kişilere ek kullanım izni tanımlanmadı. Karşılaştırma videosunun başlıklarında Liberation Sans kullanıldı. Kullanıcının sağladığı kısa video yalnızca hareket ve kompozisyon eşleşmesini incelemek için izlendi. Referanstan hiçbir görüntü veya ses alınmadı. Font veya kodlayıcı uygulama dağıtılmıyor.
 
 ## Yeniden üretim
 
@@ -35,27 +46,43 @@ bash scripts/acilis/uret.sh "$(mktemp -d)"
 ```
 
 1. `modeller.mjs` gövde, teker merkezi, normal ve malzeme verilerini metre ölçeğinde dışarı verir. `gok.cpp` uzak atmosferi hesaplar.
-2. `film.cpp` perspektif izdüşümü, derinlik testi, temas gölgeleri, yüzey yansımaları, teker dönüşü ve ışık saçılmasını işler. Tekrar eden desenler araç üzerinde sabit kalır. Yol, ışıklar ve raylar taşıtın hızına göre kayar.
-3. `uret.sh` yüksek çözünürlüklü kareleri küçültür ve iki film üretir. Finaldeki logo ve alt metin video içine gömülmez. Çekim süreleri değişirse oynatıcıdaki `FINAL` eşiğini ve süre testini de kontrol edin.
+2. `film.cpp` perspektif izdüşümü, derinlik testi, temas gölgeleri, yüzey yansımaları, teker dönüşü ve ışık saçılmasını işler. Tekrar eden desenler araç üzerinde sabit kalır. Yol, köprü ışıkları ve raylar dünya koordinatlarında sabittir.
+3. `uret.sh` geniş kadrajı 1600 × 900, dikey kadrajı 800 × 1600 pikselde çizer. Lanczos ile küçültüp yerel VP9 dosyalarını üretir. Logo video içine gömülmez. Son karelerde desteklenen tarayıcılarda `requestVideoFrameCallback` ile medya zamanı izlenir. Süre değişirse `anasayfa-yolculuk.js` içindeki `FINAL` ve `e2e/yolculuk.spec.js` içindeki süre kontrolleri de güncellenmelidir.
 
 ## Performans ve doğrulama
 
-Ölçümler Linux üzerinde Chromium 156 ve Playwright ile gerçek saat kullanılarak yapıldı. Her profilde tam oynatma ve atlama ayrı ayrı üçer kez, her seferinde yeni bir tarayıcı bağlamında sınandı. Dosyalar yerel HTTP üzerinden sunuldu. Tarayıcının bildirdiği bağlantı sınıfı, kısa sürüm yerine tam filmi ölçebilmek için 4G olarak sabitlendi. Ağ bant genişliği sınırlanmadı. Sonuçlar gerçek bir mobil şebekenin indirme hızını veya fiziksel bir telefonun işlem gücünü göstermez.
+Linux üzerinde Chromium 156.0.8078.79 ve Playwright ile yerel HTTP üzerinden ölçüldü. Her profilde 3 tam oynatma ve 3 atlama denemesi yapıldı. Her denemede yeni bir tarayıcı bağlamı ve gerçek zaman kullanıldı. Servis çalışanları devre dışıydı. Oynatma sırasında ekran kaydı yapılmadı.
 
 | Ölçüm | Masaüstü | Mobil emülasyon |
 | --- | ---: | ---: |
-| Görünüm | 1440 × 900, DPR 1 | 390 × 844, DPR 2, dokunmatik |
-| Video | 1280 × 720 | 640 × 1280 |
-| Boyut | 2.523.585 bayt | 1.254.004 bayt |
-| Gezinme başlangıcından ilk kareye | 507,5 ms | 428,3 ms |
-| Oynatmadan katmanın kalkmasına | 7,48 sn | 7,50 sn |
-| Gezinmeden katmanın kalkmasına | 8,01 sn | 7,94 sn |
-| Atlanan kareler, üç oynatmanın toplamı | 5 / 498 | 0 / 498 |
-| Geç düğmesine basılmasından sayfanın etkileşime açılmasına | 2,1 ms | 5,2 ms |
-| Geç düğmesine basılmasından katmanın kalkmasına | 153,0 ms | 156,5 ms |
+| Görünüm ve cihaz piksel oranı | 1440 × 900 · 1× | 390 × 844 · 2× |
+| Video boyutları | 1280 × 720 | 640 × 1280 |
+| WebM dosyası | 3.541.443 B | 2.307.459 B |
+| Tam oynatmada alınan video verisi | 3.541.443 B | 2.307.459 B |
+| Gezinme başlangıcından ilk kare bildirimine | 444,4 ms | 436,9 ms |
+| Gezinme başlangıcından oynatma olayına | 575,8 ms | 472,1 ms |
+| Oynatmadan ana sayfayla etkileşime | 9,48 sn | 9,48 sn |
+| Oynatmadan katmanın kaldırılmasına | 10,06 sn | 10,06 sn |
+| Gezinme başlangıcından katmanın kaldırılmasına | 10,55 sn | 10,53 sn |
+| Düşen kare / toplam kare | 9 / 855 (%1,05) | 2 / 855 (%0,23) |
+| Oynatma başladıktan sonra bekleme olayı | 0 | 0 |
+| Geç düğmesine basılmasından etkileşime | 2,0 ms | 4,8 ms |
+| Geç düğmesine basılmasından katmanın kaldırılmasına | 152,7 ms | 155,2 ms |
+| Kapalı tercih veya azaltılmış hareket ile video | 0 B | 0 B |
+| Kapalı tercih veya azaltılmış hareket ile açılış betiği | 0 B | 0 B |
+| Kısa sürümde video | 0 B | 0 B |
+| Kısa sürümde açılış betiği | 4.915 B | 4.915 B |
+| Her iki durumda da ana sayfayla ortak SVG | 3.033 B | 3.033 B |
 
-Süreler üç ölçümün ortanca değeridir. İlk kare için `requestVideoFrameCallback`, kare kaybı için `getVideoPlaybackQuality`, etkileşim için `pointerdown` ile katmanın `pointer-events: none` durumuna geçmesi arasındaki süre kullanıldı. Görsel karşılaştırma kaydı sabit zaman adımında oluşturuldu ve bu ölçümlere katılmadı.
+Süreler ortanca değerlerdir. Kareler ve bekleme olayları tam oynatmaların toplamıdır. İlk kare için tarayıcının ilk `requestVideoFrameCallback` bildirimi, kare kaybı için `getVideoPlaybackQuality` kullanıldı. Geç düğmesindeki süre, `pointerdown` olayından katmanın işaretçi olaylarını ana sayfaya bıraktığı ana kadar ölçüldü. Görüntünün kaybolması daha sonra tamamlanır.
 
-- `npm run test:unit` ile 913 test geçti.
-- `CHROMIUM_EXECUTABLE=/usr/bin/chromium npx playwright test e2e/yolculuk.spec.js --workers=1` ile 13 test geçti. Tam oynatma, otomatik kapanış, ekran dokunuşu, klavye, düğmeler, tercih kalıcılığı, hareket azaltma, eksik video, düşük bellek ve veri tasarrufu yolları sınandı.
-- Yerel tarayıcı kontrolleri Chromium ile sınırlı. Fiziksel iOS ve Android cihazlar ile eski bilgisayarlarda ölçüm yapılmadı.
+Bayt değerleri tarayıcının Chrome DevTools Protocol üzerinden bildirdiği HTTP yanıt gövdelerini kapsar. HTTP başlıkları dahil değildir. Animasyonun kapalı olması, hareketin azaltılması, 2 GB bellek, iki mantıksal çekirdek, veri tasarrufu ve 3G sınıfı her profilde birer kez sınandı. Son dört koşul tarayıcıya bildirilen değerlerle taklit edildi. Kısa sürüm yalnızca mevcut logoyu gösterdi.
+
+Tam oynatmada bağlantı sınıfı 4G olarak sabitlendi. Tarayıcıda ek ağ veya işlemci yavaşlatması uygulanmadı. Mobil profil dokunmatik ekranı, ekran ölçülerini ve piksel oranını taklit eder. Bu değerler mobil şebeke performansını veya fiziksel iOS, Android ve eski bilgisayarlardaki oynatma hızını ölçmez.
+
+## Kontroller
+
+- `npm run test:unit` ile 913 birim testi geçti.
+- `CHROMIUM_EXECUTABLE=/usr/bin/chromium bash scripts/e2e.sh yolculuk --workers=1` ile 13 tarayıcı testi geçti. Otomatik kapanış, odak, dokunma, klavye, animasyon tercihi, hareket azaltma, oynatılamayan video, düşük bellek ve veri tasarrufu sınandı.
+- İki WebM dosyasının 570 karesinde ardışık zaman damgaları arasındaki fark 33 veya 34 ms. FFmpeg sahne değişim puanı yatayda en çok 0,043, dikeyde 0,027 oldu. 0,30 eşiğinde kesme tespit edilmedi. Bu ölçüm, görsel akıcılık değerlendirmesinin yalnızca bir parçasıdır.
+- Sayfa kayıtları gerçek oynatıcıda, kare zamanları sabit adımlarla ilerletilerek alındı. Logo iki kadrajda da yaklaşık 8. saniyede görünmeye başladı. 9,50 saniye sonra sayfa etkileşime açıldı. Karşılaştırmada iki kayıt eş zamanlı olarak normal hızda başlar. Yeni sürüm bittikten sonra eski sürüm tamamlanana kadar yeni ana sayfa karesi sabit kalır.
