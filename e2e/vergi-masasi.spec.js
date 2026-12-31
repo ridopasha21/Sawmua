@@ -292,3 +292,22 @@ test('Tarih, GK 235/3 veya geçersiz GTİP eski CIF ve vergi toplamını temizle
   await expect(page.locator('#cif-onhesap-durum')).toContainText('tarife cetvelinde geçerli değil');
   await expect(alan(page,'kiymet')).toHaveValue('');
 });
+
+
+test('Vergi Masası: 4015.12 eldiven KDV’si ancak nitelik seçilince hesaplanır', async ({page})=>{
+  await page.goto('/hesap/');
+  await alan(page,'gtip').fill('4015.12.00.00.11');
+  await alan(page,'kiymet').fill('10000');
+  const kdv=page.getByLabel('KDV tutarı (TL)', {exact:true});
+  await expect(kdv).toHaveValue('');
+  await expect(page.getByRole('button',{name:/Tıbbi cihaz yönetmeliği kapsamında eldiven/})).toBeVisible();
+  await page.getByRole('button',{name:/Tıbbi cihaz yönetmeliği kapsamında eldiven/}).click();
+  await expect(kdv).not.toHaveValue('');
+  const once=await kdv.inputValue();
+  await page.getByRole('button',{name:/Kapsam dışı eldiven/}).click();
+  await expect(kdv).not.toHaveValue(once);
+  const tl=s=>Number(s.replaceAll('.','').replace(',','.'));
+  expect(Math.abs(tl(await kdv.inputValue())-2*tl(once))).toBeLessThanOrEqual(0.011);
+  await alan(page,'gtip').fill('4015.12.00.00.19');
+  await expect(kdv).toHaveValue('');
+});
