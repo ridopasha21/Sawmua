@@ -11,7 +11,7 @@ import { gecenYilOranlari } from '../modules/gecen-yil.js';
 import { oranImzasi, vergiOzeti } from '../modules/gtip-karti.js';
 import { digerSatirlar } from '../modules/vergi-onlem.js';
 
-const T = '2026-12-01', oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url))), ulkeler = oku('ulkeler.json'), igvUlkeler = oku('igv-ulkeler.json');
+const T = '2026-12-01', oku = ad => JSON.parse(readFileSync(new URL('../data/arsiv/2026/' + ad, import.meta.url))), ulkeler = oku('ulkeler.json'), igvUlkeler = oku('igv-ulkeler.json');
 const gun = t => ({ gv: gunlukUlkeVerisi(ulkeler, 'GV', t), igv: gunlukUlkeVerisi(igvUlkeler, 'İGV', t) }), veri = gun(T);
 const VERMUT = '220510100000', ETIL = '220710009011', TUZ = '250100910000', KOKU = '330210100000', FILM = '370610990000', HALI = '570110900011', CAM = '700312991000', DTO_CAM = '700420991000',
   SAAT = '910111000000', KASA = '911110000000', ROM = '220840110000', SURUP = '210690200000';
@@ -70,7 +70,7 @@ test('Ocak 2026: hiçbir sütunda vergi artmadı, 1 Ocak’tan başlayarak 2026 
   }
   assert.equal(ulke(TUZ, 'Katar', '2026-01-31'), '2,6 €/1000 kg net'); assert.equal(ulke(HALI, 'Katar', '2026-01-31'), '%8 (en çok 2,8 €/m²)');
   assert.equal(ulke(HALI, 'Venezuela', '2026-01-02'), '0');                                 // 2025’te %1,1 (en çok 0,4 €/m²); düştü
-  assert.equal(ozgulSatir(SAAT, '2025-12-31'), null); assert.equal(ozgulSatir(SAAT, '2027-01-01'), null);
+  assert.equal(ozgulSatir(SAAT, '2025-12-31'), null); assert.equal(ozgulSatir(SAAT, '2028-01-01'), null);
 });
 
 test('tutar: toplam, en az, en çok', () => {
@@ -122,8 +122,8 @@ test('kart, takip imzası, EMY satırı ve menşe tablosu', () => {
   assert.equal(t.find(s => s.ulkeler.includes('Çin')).gvIfade, o.metin); assert.equal(t.find(s => s.ulkeler.includes('Almanya')).gv, '0');
 });
 
-test('2027: maktu vergi “2026 oranlarıyla doldur” düğmesiyle taşınmaz, eksik yazılır', () => {
-  const g = gecenYilOranlari(SAAT, '2027-01-05');
+test('2028: maktu vergi “2027 oranlarıyla doldur” düğmesiyle taşınmaz, eksik yazılır', () => {
+  const g = gecenYilOranlari(SAAT, '2028-01-05');
   assert.equal(g.alanlar.gv, undefined); assert.ok(g.eksik.includes('GV'));
 });
 

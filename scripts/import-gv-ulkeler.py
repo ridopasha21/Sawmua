@@ -25,7 +25,7 @@ NUM = re.compile(r'^\s*(\d+(?:[.,]\d+)?)\s*((?:\(\d+\)\s*)*)$')          # “0(
 NOTE = re.compile(r'^\s*\((\d+)\)[\s:]*(.+)$', re.S)
 SANAYI = {'1': 'S1', '2': 'KATAR', '3': 'BAE', '4': 'EAGÜ', '5': 'ÖTDÜ', '6': 'GYÜ', '7': 'DÜ'}
 ADLAR = {'AB': 'AB', 'BK': 'BK', 'EFTA': 'EFTA', 'B-HER': 'B-HER', 'B-HER.': 'B-HER', 'F.ADA': 'F.ADA', 'G.KORE': 'G.KORE',
-         'MLZ': 'MLZ', 'KOS': 'KOS', 'SNG': 'SNG', 'VNZ': 'VNZ', 'BAE': 'BAE', 'GÜR': 'GÜR', 'TPS-OIC': 'TPS-OIC', 'D-8': 'D-8',
+         'MLZ': 'MLZ', 'KOS': 'KOS', 'SNG': 'SNG', 'VNZ': 'VNZ', 'BAE': 'BAE', 'UKR': 'UKR', 'GÜR': 'GÜR', 'TPS-OIC': 'TPS-OIC', 'D-8': 'D-8',
          'EAGÜ': 'EAGÜ', 'ÖTDÜ': 'ÖTDÜ', 'GYÜ': 'GYÜ', 'DÜ': 'DÜ'}
 
 
@@ -41,7 +41,11 @@ def gts_sektor(z):
     Önek “4202”, aralık “95030035-95030099” biçimindedir. EK-1'deki hariç sektörler bu listelerle çözülür."""
     out = {}
     for grup, dosya in (('GYÜ', 'EK-2.xls'), ('EAGÜ', 'EK-4.xls')):
-        sh = xlrd.open_workbook(file_contents=z.read(dosya)).sheet_by_index(0)
+        # 2027 paketi tek üst klasörde, ek adları ör. EK-2 (GYÜ Ürün Grubu).xls.
+        aday = [n for n in z.namelist() if Path(n).name in (dosya, f'{dosya[:-4]} ({grup} Ürün Grubu).xls')]
+        if len(aday) != 1:
+            raise ValueError(f'{dosya} için tek ek bekleniyordu: {aday}')
+        sh = xlrd.open_workbook(file_contents=z.read(aday[0])).sheet_by_index(0)
         bas, bolum, sektor = None, '', {}
         for r in range(sh.nrows):
             v = [str(c).strip() for c in sh.row_values(r)] + [''] * 3
@@ -77,6 +81,10 @@ def code12(value):
 def rate(value):
     if value is None:
         return None
+    # Excel'in sayısal formüllerinde sıfır bazen ±1e-14 olarak saklanıyor.
+    # Yalnız bu kayan nokta artığını sıfır say; boş, maktu ve diğer oranlar aynı kalır.
+    if isinstance(value, (int, float)) and abs(value) < 1e-10:
+        return '0'
     text = repr(float(value)) if isinstance(value, (int, float)) else str(value).strip()
     m = NUM.match(text)
     return ('%.4f' % float(m.group(1).replace(',', '.'))).rstrip('0').rstrip('.') if m else None
@@ -164,7 +172,7 @@ def sema(rows):
 def yilbasi_dipnotlari(z):
     out, onceki = {}, None
     for name in sorted(z.namelist()):
-        if not (name.lower().endswith('.xlsx') and re.match(r'(I|II|IV) [Ss]', name)):
+        if not (name.lower().endswith('.xlsx') and re.match(r'(I|II|IV) [Ss]', Path(name).name)):
             continue
         for ws in openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True, data_only=True).worksheets:
             rows = [tuple(r) for r in ws.iter_rows(values_only=True)]
@@ -188,6 +196,8 @@ def main():
     ap.add_argument('--cikti'); ap.add_argument('--resmi-zip'); ap.add_argument('--sutun2', default='KATAR'); ap.add_argument('--sanayi'); ap.add_argument('--ulke-gruplari', type=json.loads)
     ap.add_argument('--yilbasi-zip')      # konsolide tablodan önce kalkan kodların sütun dipnotları için yılbaşı Excel'i
     a = ap.parse_args()
+    if a.baslangic[:4] == '2027' and not a.sanayi:
+        a.sanayi = 'S1,KATAR,BAE,UKR,EAGÜ,ÖTDÜ,GYÜ,DÜ'
     sanayi_sutunlari(a.sanayi, a.sutun2)
     cikti = Path(a.cikti) if a.cikti else OUT
     cikti.mkdir(parents=True, exist_ok=True)
@@ -196,8 +206,8 @@ def main():
     for name in sorted(z.namelist()):
         if not name.lower().endswith('.xlsx'):
             continue
-        liste = 'IV sayılı Liste' if re.match(r'IV s', name) else 'I sayılı Liste' if re.match(r'I s', name) else \
-            'II sayılı Liste' if re.match(r'II [Ss]', name) else None
+        liste = 'IV sayılı Liste' if re.match(r'IV s', Path(name).name) else 'I sayılı Liste' if re.match(r'I s', Path(name).name) else \
+            'II sayılı Liste' if re.match(r'II [Ss]', Path(name).name) else None
         if not liste:
             continue
         wb = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True, data_only=True)
@@ -227,6 +237,8 @@ def main():
                 if g in satirlar and satirlar[g][1] != vals:
                     log.append(f'{g}: birden fazla listede farklı değer; ilk kayıt korunur ({name}/{t})'); continue
                 satirlar.setdefault(g, [idx, vals, i])
+    if not satirlar:
+        raise ValueError("I, II ve IV sayılı listeler okunamadı")
     # Paketle: her satır “sayfa|satır|v1,v2,…” (boş = sayı değil)
     paket = {g: f'{s}|{i}|' + ','.join('' if v is None else v for v in vals) for g, (s, vals, i) in sorted(satirlar.items())}
     meta = {'karar': f'{a.karar} sayılı Karar', 'dosya': Path(a.resmi_zip or a.zip3350).name, 'sha256': sha256(a.resmi_zip or a.zip3350),
@@ -254,8 +266,8 @@ def main():
     for name in z.namelist():
         if not name.lower().endswith('.xlsx'):
             continue
-        liste = 'V sayılı Liste' if re.match(r'V [Ss]', name) else 'VI sayılı Liste' if re.match(r'VI [Ss]', name) else \
-            'VII sayılı Liste' if re.match(r'VII [Ss]', name) else None
+        liste = 'V sayılı Liste' if re.match(r'V [Ss]', Path(name).name) else 'VI sayılı Liste' if re.match(r'VI [Ss]', Path(name).name) else \
+            'VII sayılı Liste' if re.match(r'VII [Ss]', Path(name).name) else None
         if not liste:
             continue
         wb = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True, data_only=True)
@@ -274,6 +286,8 @@ def main():
                 for o in onekler:
                     ekle(o[:12], {'liste': liste, 'satir': i, 'kayit': kayitno, 'oran': oran, 'tanim': tanim[:400],
                                   'gozden': tarih.strftime('%Y-%m-%d') if hasattr(tarih, 'strftime') else None})
+    if not kosullu:
+        raise ValueError('V, VI ve VII sayılı listeler okunamadı')
     (OUT / 'kosullu.json').write_text(json.dumps({'meta': meta, 'onekler': kosullu}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{len(sayfalar)} sayfa · {len(satirlar)} GTİP · koşullu önek {len(kosullu)} · uyarı {len(log)}')
     for l in log[:30]:

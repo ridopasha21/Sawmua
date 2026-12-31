@@ -79,7 +79,7 @@ export function gerekceKur_(kap, host, { agacYukle, fasilYukle, genelYukle, sati
         const s = await satirBul(k), a = s && await agacYukle(k.slice(0, 2)), kf = s && await fasilYukle(k.slice(0, 2));
         if (benim !== karsiNo) return;
         if (a) { karsi = { gtip: k, ayrim: ayrim(yol, basamaklar(a.satirlar, k), k.slice(0, 2) === f), fas: kf }; karsiBilgi.textContent = karsi.ayrim.ortak ? 'Ayrıldıkları yer: “' + karsi.ayrim.secilen[0]?.metin + '” ile “' + karsi.ayrim.diger[0]?.metin + '”.' : 'Pozisyonları ayrı: “' + kisa(karsi.ayrim.diger[0]?.metin, 160) + '”.'; }
-        else karsiBilgi.textContent = 'Bu GTİP 2026 cetvelinde yok.';
+        else karsiBilgi.textContent = 'Bu GTİP 2027 cetvelinde yok.';
       } else if (k === b.d) karsiBilgi.textContent = 'Seçili kodun aynısı; karıştırılabilecek başka bir kod yaz.';
       notlariCiz(); emsalleriCiz(); onizle();
     }

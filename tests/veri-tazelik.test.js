@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { tazelik, tazelikUyarisi, ESKI_GUN } from '../modules/veri-tazelik.js';
 
-const j = p => JSON.parse(readFileSync(new URL('../data/gumruk/' + p, import.meta.url)));
+const j = p => JSON.parse(readFileSync(new URL('../data/' + (p === 'kosullu.json' ? 'arsiv/2026/' : 'gumruk/') + p, import.meta.url)));
 const v = { kosullu: j('kosullu.json'), tpsa: j('tpsa.json'), ihtisas: j('ihtisas.json'), kontenjan: j('kontenjan.json'),
   ugd: j('urun-guvenligi.json'), kullanilmis: j('kullanilmis.json'), gozetim: j('gozetim.json'), izin: j('ithalat-izin.json'), btb: JSON.parse(readFileSync(new URL('../data/btb/index.json', import.meta.url))) };
 

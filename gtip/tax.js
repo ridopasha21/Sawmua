@@ -1,5 +1,5 @@
 import { gtipTaxes,taxGuidance,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
-import { kapsamUyarisi } from '../modules/veri-kapsami.js';
+import { vergiKapsamNotu } from '../modules/veri-kapsami.js';
 import { vergiOnlemCiz } from '../modules/vergi-onlem.js';
 const gtip=document.getElementById('tariff-search'), date=document.getElementById('tariff-date');
 // Vergiye esas tarih kendiliğinden bugün (İstanbul saatiyle); kullanıcı değiştirebilir.
@@ -16,7 +16,7 @@ function onlemler(){
 function render(){
   results.replaceChildren();
   onlemler();
-  const data=gtipTaxes(gtip.value,date.value), uyari=kapsamUyarisi(date.value);
+  const data=gtipTaxes(gtip.value,date.value), uyari=vergiKapsamNotu(date.value);
   if(uyari){const p=document.createElement('p');p.className='degisim kapsam-uyari';p.textContent=uyari;results.append(p);}
   if(!data.length){
     if(uyari)return;

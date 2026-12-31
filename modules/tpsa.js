@@ -1,8 +1,7 @@
 // Ticaret politikası savunma araçları: damping, sübvansiyon (telafi edici vergi) ve korunma önlemleri.
 // Veri: data/gumruk/tpsa.json (scripts/import-tpsa.py, Ticaret Bakanlığının yürürlükteki önlemler listeleri).
 // Kurallar: önlem yoksa “yok”, liste dışı tarih veya cetvelde olmayan kod için açık uyarı; oran tahmin edilmez.
-import { SON_DONEM } from './donem.js';
-import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
+import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
 
 let soz = null;
 export const tpsaYukle = (url = new URL('../data/gumruk/tpsa.json', import.meta.url)) =>
@@ -84,7 +83,7 @@ export function dampingSatiri(veri, gtip, tarih, ulke = null) {
   if (!kesin.length) {
     if (olasi.length) return { durum: 'bilgi', kaynak,
       metin: 'Listede bu alt pozisyondan ' + [...new Set(olasi.map(r => noktali(r.kod) + ' (' + r.madde + ', ' + ulkeMetni(r) + ')'))].join(', ') +
-        ' var; bu kod ' + SON_DONEM.yil + ' cetvelinde yok. Eşya o ürünse önlem uygulanabilir; yeni koda karşılığını tebliğden kontrol et.' };
+        ' var; bu kod 2026 cetvelinde yok. Eşya o ürünse önlem uygulanabilir; yeni koda karşılığını tebliğden kontrol et.' };
     return { durum: 'yok', kaynak, metin: 'Yürürlükteki damping ve sübvansiyon önlemleri listesinde bu GTİP yok. ' + listeNotu };
   }
   const uyan = kesin.filter(r => ulkeUyar(r, ulke));
@@ -103,7 +102,7 @@ export function korunmaSatiri(veri, gtip, tarih, ulke = null) {
   const listeNotu = 'Bakanlık listesi ' + trTarih(veri.meta.korunma.listeTarihi) + ' tarihli.';
   const { kesin, olasi } = korunmaBul(veri, gtip);
   if (!kesin.length) {
-    if (olasi.length) return { durum: 'bilgi', kaynak, metin: 'Listede bu alt pozisyondan ' + olasi.map(r => noktali(r.kod) + ' (' + r.madde + ')').join(', ') + ' var; bu kod ' + SON_DONEM.yil + ' cetvelinde yok.' };
+    if (olasi.length) return { durum: 'bilgi', kaynak, metin: 'Listede bu alt pozisyondan ' + olasi.map(r => noktali(r.kod) + ' (' + r.madde + ')').join(', ') + ' var; bu kod 2026 cetvelinde yok.' };
     return { durum: 'yok', kaynak, metin: 'Yürürlükteki korunma önlemleri listesinde bu GTİP yok. ' + listeNotu };
   }
   const uyan = kesin.filter(r => ulkeUyar(r, ulke));

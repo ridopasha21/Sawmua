@@ -1,5 +1,6 @@
 // Menşe rehberi: hangi belge gerekir, belge süresi, çapraz kümülasyon denetimi ve menşe oranı hesabı.
 // Ülkeye göre vergi sütunları modules/mense.js’tedir; burada yalnız belge ve menşe kuralı vardır. Bilinmeyen bilgi “bilinmiyor” kalır.
+import { tarihliGruplar } from './ulke-gruplari.js';
 import { ULKELER, ulkeBul } from './mense.js';
 import { ANLASMALAR, KURALLAR, MATRIS_ULKE, anlasmaBul, digerKural, matrisBelirsiz, matrisHarf, matrisKural } from '../data/mense/anlasmalar.js';
 import { BELGE_ADI } from '../data/mense/belgeler.js';
@@ -9,8 +10,8 @@ import { DUZENLEMELER, KATMANLAR } from '../data/mense/mevzuat.js';
 export const ULKE_ADLARI = [...ULKELER.map(u => u.ad), 'Maldivler'].sort((a, b) => a.localeCompare(b, 'tr'));
 
 /** Ülkeye uygulanabilecek anlaşmalar, önce karşılıklı anlaşma, sonra çok taraflı ve tek taraflı sistemler. */
-export function ulkeAnlasmalari(ad) {
-  const g = ulkeBul(ad)?.gruplar ?? [];
+export function ulkeAnlasmalari(ad, tarih) {
+  const g = tarihliGruplar(ulkeBul(ad), tarih);
   if (g.includes('AB')) return [anlasmaBul('ab')];
   const out = ANLASMALAR.filter(a => a.ulkeler.includes(ad));
   if (g.includes('D-8')) out.push(anlasmaBul('d8'));
@@ -42,7 +43,7 @@ export const ESYA = { sanayi: 'Sanayi ürünü', islenmis: 'İşlenmiş tarım �
  * Dönen: { baslik, durum, belgeler:[{ad, not, dayanak}], adimlar:[], uyarilar:[], anlasmalar:[], dayanak:[] }
  */
 export function belgeRehberi(g) {
-  const s = { baslik: '', durum: 'istisna', belgeler: [], adimlar: [], uyarilar: [], anlasmalar: ulkeAnlasmalari(g.ulke), dayanak: [] };
+  const s = { baslik: '', durum: 'istisna', belgeler: [], adimlar: [], uyarilar: [], anlasmalar: ulkeAnlasmalari(g.ulke, g.tarih), dayanak: [] };
   const ith = g.yon !== 'ihracat', ticari = !g.nitelik || g.nitelik === 'ticari', k = g.kiymet;
   const ekle = (ad, not, ...dayanak) => s.belgeler.push({ ad, not, dayanak });
   if (!ith) s.anlasmalar = s.anlasmalar.filter(a => !a.yalnizIthalat);

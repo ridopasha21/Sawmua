@@ -1,5 +1,11 @@
 # SAW GÜMRÜK · Ortak çalışma notu
 
+## 31.12.2026 · 2027 cetveli, ayrı vergi dönemi ve eski kayıtlar
+
+- 2026 arşivi güncel KDV düzeltmesini içerir. #282’deki eski kopyayı üstüne yazmayın. #404 ve #405’teki 12174 PDF ve Excel kaynakları aynı dosya kimlikleriyle alındı. 474 hadlerinin bilgi paneli ayrı çalışmadır.
+- [Cetvel](../kaynak/2027/12174-denetim.md) ve [GV–İGV](../kaynak/2027/vergiler/README.md) birlikte denetlenir. Gözetim, ÜGD, kota ve korunma kaynakları ayrı çalışmadadır.
+- 2027 GV ve İGV dönemi ile 2026 sonuna kadar doğrulanmış ÖTV ve KDV listeleri ayrı sınırlara sahiptir. #112 açık kalıyor.
+
 Bu dosya kısa bir devir notudur. Koda, vergi tablolarına veya GitHub Pages yayınına değişiklik getirmez.
 
 > **Proje sahibinin tercihleri:** [`docs/kullanici-istekleri.md`](kullanici-istekleri.md) — proje sahibinin amaçları, kuralları, kelimeleri ve bekleyen kararları. Yeni bir istek geldiğinde o dosya aynı PR'da güncellenir.

@@ -1,3 +1,4 @@
+import { CETVEL } from '../data/cetvel.js';
 export const TGTC_SOURCE = 'https://www.ticaret.gov.tr/gumruk-islemleri/mevzuat/cumhurbaskanligi-karari-bkk';
 export const TARA = 'https://uygulama.gtb.gov.tr/Tara/TarifeBasitArama';
 const BTB = 'https://uygulama.gtb.gov.tr/BTBBasvuru/BtbWebArama';
@@ -68,7 +69,7 @@ function mountPicker() {
   list.id = 'gtip-options'; list.setAttribute('role','listbox'); list.setAttribute('aria-label','GTİP önerileri');
   summary.setAttribute('role','status');
   const footer = node('div'); footer.className='gtip-footer';
-  footer.append(summary, link('10781 sayılı cetvel', TGTC_SOURCE), link('Güncel TARA', TARA), link('BTB', BTB));
+  footer.append(summary, link(CETVEL.karar + ' sayılı cetvel', CETVEL.url), link('Güncel TARA', TARA), link('BTB', BTB));
   popup.append(list, footer);
   // Listeye basınca odak GTİP alanında kalır; yoksa liste seçim yapılmadan kapanır.
   for (const type of ['pointerdown','mousedown']) list.addEventListener(type,e=>e.preventDefault());
@@ -168,14 +169,14 @@ function mountPicker() {
       if(groups){
         try{
           found=treeSuggestions(await loadTree(prefix.slice(0,2)),prefix,filter);
-          context='2026 tarife ağacı. Kaleme 12 haneli GTİP seçilir.';
+          context=CETVEL.yil+' tarife ağacı. Kaleme 12 haneli GTİP seçilir.';
         }catch{
           found=suggestions(await loadRows(prefix[0]),prefix,filter);
           context='Tarife başlıkları yüklenemedi. Güncel kodu TARA’dan teyit et.';
         }
       }else{
         found=suggestions(await loadRows(prefix[0]),prefix,filter);
-        context='2026 ilk yayımı. Güncel kodu TARA’dan teyit et.';
+        context=CETVEL.yil+' ilk yayımı. Güncel kodu TARA’dan teyit et.';
       }
       if(token!==request || input!==field) return;
       render(found.slice(0,LIMIT), (found.length>LIMIT ? found.length+' eşleşme. Daraltmak için rakam ekle. ' : found.length ? '' : 'Bu yayımda eşleşme yok. ')+context);

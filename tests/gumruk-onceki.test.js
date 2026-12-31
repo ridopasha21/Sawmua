@@ -3,14 +3,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ONCEKI_2026 as O } from '../data/gumruk-2026-onceki.js';
-import { TGTC_DEGISIKLIK as T } from '../data/tgtc-degisiklik.js';
+import { TGTC_DEGISIKLIK as T } from '../data/arsiv/2026/tgtc-degisiklik.js';
 import { tabloOrani, gunlukUlkeVerisi, tarihliDipnotOrani, emyDipnotlari } from '../modules/gumruk-tablosu.js';
 import { DTO_BELIRSIZ, menseOrani, menseIgv, ulkeBul } from '../modules/mense.js';
 import { kodGecerli } from '../modules/donem.js';
 import { gtipTaxes } from '../modules/gtip-tax.js';
 import { bosGirdi, kalemHesapla } from '../modules/hesap-motoru.js';
 
-const oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url)));
+const oku = ad => JSON.parse(readFileSync(new URL('../data/arsiv/2026/' + ad, import.meta.url)));
 const gvVeri = oku('ulkeler.json'), igvVeri = oku('igv-ulkeler.json');
 const gv = (d, t) => tabloOrani('GV', d, t)?.percent ?? null, igv = (d, t) => tabloOrani('İGV', d, t)?.percent ?? null;
 const ulkeGv = (d, t, u) => menseOrani(gunlukUlkeVerisi(gvVeri, 'GV', t), d, ulkeBul(u))?.GV?.oran ?? null;

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { ULKELER, ulkeBul, menseOrani } from '../modules/mense.js';
 import { atrSenaryosu, gvBelgeMetni, igvBelgeMetni, rejimAnlasmalari } from '../modules/mense-belge.js';
 
-const veri = JSON.parse(readFileSync(new URL('../data/gumruk/ulkeler.json', import.meta.url)));
+const veri = JSON.parse(readFileSync(new URL('../data/arsiv/2026/ulkeler.json', import.meta.url)));
 const tarih = '2026-12-28', II = 'II sayılı Liste';
 const gv = (ad, gruplar, liste = II) => gvBelgeMetni({ ulke: ulkeBul(ad), gruplar, liste, tarih, veri });
 

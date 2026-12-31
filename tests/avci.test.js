@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { indeks } from '../modules/gtip-ad-arama.js';
 import { analiz, kelimeler, uyum, menseUygula } from '../modules/avci.js';
-import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
+import { TGTC_DEGISIKLIK } from '../data/arsiv/2026/tgtc-degisiklik.js';
 
 const J = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url), 'utf8'));
 const rows = [...Array(10).keys()].flatMap(i => J('data/tgtc/' + i + '.json'));

@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 31.12.2026 · 2027 tarife cetveli ve 2026 arşivi
+
+- 12174 sayılı Kararla 97 fasılda 15.838 GTİP aramaya ve yıllara göre karşılaştırmaya eklendi. 154 kod açıldı, 79 kod kalktı, 36 kodun tanımında değişiklik görüldü. Karşılıklar resmî korelasyon olarak sunulmaz.
+- 2026 vergi kayıtları, 4015.12 eldiven KDV düzeltmesi ve tarife ağacı arşivlendi. 11507 ile 11 Temmuz’da kaldırılan beş kodun tarihi düzeltildi. Vergi yılı ve cetvel yılı bağımsız seçilir.
+- 12203 ve 12204 sayılı kararlarla 2027 GV ve İGV tabloları, Ukrayna sütunu ve 31 Ocak dahil tescil geçişi işlendi. ÖTV ve KDV için 2026 yıl sonundaki kontrol sınırı korundu. [Kaynaklar ve doğrulama](kaynak/2027/vergiler/README.md)
+- [Kaynak denetimi](kaynak/2027/12174-denetim.md) ve [geçiş sırası](docs/yillik-guncelleme.md).
+
 ## 31.12.2026 · Ana sayfanın açılış filmi
 
 - Çekiciden gemiye, trene ve uçağa geçişler tek bir kamera hareketiyle bağlandı. Açılış, mevcut yazı logosuyla birlikte yaklaşık 10 saniye sürer. Gümrük camiasına seslenen metin ana sayfadaki yerini korur.

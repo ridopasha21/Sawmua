@@ -26,7 +26,7 @@ test('Muayene kontrol listesi: 2027 kaydı taşınmaz, kaynak hatası muafiyet s
   await expect(page.locator('[data-kontrol=izin]')).toContainText('Doğrulanmadı');
   await page.getByLabel('İşlem tarihi').fill('2027-01-01');
   await page.getByRole('button', { name: 'Listeyi oluştur' }).click();
-  await expect(page.locator('[data-kontrol=gtip]')).toContainText('Seçilen yıl için');
+  await expect(page.locator('[data-kontrol=gtip]')).toContainText('Beyan edilen GTİP');
   await expect(page.locator('[data-kontrol=kdv]')).toContainText('Doğrulanmadı');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

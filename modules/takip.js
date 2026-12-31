@@ -1,7 +1,7 @@
 // Takip listem: izlenen GTİP'in önlem kayıtlarının özeti ve iki özet arasındaki fark.
 // Özet, ekranda yazan cümleden değil listedeki kayıttan çıkar; sayfa metninin değişmesi “önlem değişti” sayılmaz.
 // Yüklenemeyen ya da dönemi dolan liste null kalır: “kalktı” denmez, liste işlenince eski özetle karşılaştırılır.
-import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
+import { TGTC_DEGISIKLIK } from '../data/arsiv/2026/tgtc-degisiklik.js';
 import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
 import { TURLER } from './gtip-karti.js';
 import { gozetimBul, gozetimYukle, sayiTr, BIRIMLER, TURLER as GOZETIM_TURLERI } from './gozetim.js';

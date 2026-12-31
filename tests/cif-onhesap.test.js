@@ -47,5 +47,5 @@ test('elle bütün vergi tutarları girilse de geçersiz, kaldırılmış, erken
   assert.throws(()=>toplamdanCif({...g,gtip:'285000200011',tarih:'2026-07-10'},'1',sabit),/tarife cetvelinde geçerli değil/);
   assert.equal(toplamdanCif({...g,gtip:'285000200000',tarih:'2026-07-10'},'1',sabit).gerceklesen,100n);
   assert.equal(toplamdanCif({...g,gtip:'285000200011',tarih:'2026-07-11'},'1',sabit).gerceklesen,100n);
-  assert.throws(()=>toplamdanCif({...g,tarih:'2027-01-05'},'1500',sabit),/tarife cetveli doğrulanmadı/);
+  assert.throws(()=>toplamdanCif({...g,tarih:'2028-01-05'},'1500',sabit),/tarife cetveli doğrulanmadı/);
 });

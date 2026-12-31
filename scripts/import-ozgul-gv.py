@@ -17,6 +17,7 @@ import openpyxl
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
 SANAYI = [['S1'], ['KATAR'], ['BAE'], ['EAGÜ'], ['ÖTDÜ'], ['GYÜ'], ['DÜ']]
+SANAYI_2027 = SANAYI[:3] + [['UKR']] + SANAYI[3:]
 BIRIM = [(r'/%VOL/HL', 'vol'), (r'/HL', 'hl'), (r'/1000KG/NET', 'ton'), (r'/100KG/BR', 'brut'), (r'/100M(?!\d)', 'metre'), (r'/M2', 'm2'), (r'/?ADET', 'adet')]
 SAYI = r'\d+(?:\.\d+)?'
 
@@ -53,17 +54,19 @@ def coz(v):
     return out, notlar
 
 
-def basliklar(rows):
+def basliklar(rows, sanayi):
+    numaralar = [str(i) for i in range(1, len(sanayi) + 1)]
+    son = 2 + len(sanayi)
     for r in rows[:7]:
         c = ['' if x is None else str(x).strip() for x in r]
-        if c[2:9] == list('1234567'):
-            return SANAYI
-    # 7 numaralı sütun başlıkları iki satıra yayılabilir (GTS sütunları bir alt satırda)
+        if c[2:son] == numaralar and not c[son]:
+            return sanayi
+    # Numaralı başlıklar iki satıra yayılabilir (GTS sütunları bir alt satırda).
     for r, a in zip(rows[:6], rows[1:7]):
         c = [str(x if x is not None else y if y is not None else '').strip() for x, y in zip(r, a)]
         d = [str(y if y is not None else x if x is not None else '').strip() for x, y in zip(r, a)]
-        if d[2:9] == list('1234567') or c[2:9] == list('1234567'):
-            return SANAYI
+        if any(h[2:son] == numaralar and not h[son] for h in (c, d)):
+            return sanayi
         if c[2].startswith('AB') and 'DÜ' in c:
             return [[g for g in re.split(r'[,\s]+', x.replace('F. ADA', 'F.ADA')) if g] for x in d[2:c.index('DÜ') + 1]]
     return None
@@ -73,32 +76,44 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('zip'); ap.add_argument('--yil', required=True); ap.add_argument('--kontrol', required=True); ap.add_argument('--url', required=True)
     a = ap.parse_args()
+    sanayi = SANAYI_2027 if a.yil == '2027' else SANAYI
     sayfalar, satirlar, dipnotlar = [], {}, {}
     z = zipfile.ZipFile(a.zip)
     for ad in z.namelist():
         if not re.search(r'(^|/)II say.*\.xlsx$', ad, re.I):
             continue
-        for ws in openpyxl.load_workbook(io.BytesIO(z.read(ad)), read_only=True, data_only=True).worksheets:
-            rows = [list(r) + [None] * 14 for r in ws.iter_rows(values_only=True)]
-            bas, sira, metin = basliklar(rows), None, {}
-            for r in rows:
+        # Birleştirilmiş sayfa 2027'de 91. faslı yineler. Asıl sayfayı kaynak
+        # göster, birleşik satırlarda farklı ya da eksik bir kayıt varsa dur.
+        sayfalar_xlsx = openpyxl.load_workbook(io.BytesIO(z.read(ad)), read_only=True, data_only=True).worksheets
+        for ws in sorted(sayfalar_xlsx, key=lambda s: s.title.strip() == 'Birleştirilmiş'):
+            # 4-24 dosyasında biçimlendirme 1.048.576. satıra kadar uzanıyor.
+            # Boş satırları bellekte tutmadan özgün Excel numaralarını koru.
+            rows = [(i, r) for i, r in enumerate(ws.iter_rows(max_col=14, values_only=True), 1) if i <= 7 or r[0] is not None]
+            bas, sira, metin = basliklar([r for _, r in rows[:7]], sanayi), None, {}
+            for _, r in rows:
                 if m := re.match(r'\s*\((\d+|[a-z])\)[\s:]*(.+)', str(r[0] or ''), re.S):
                     metin[m[1]] = ' '.join(m[2].split())
-            for i, r in enumerate(rows, 1):
+            for i, r in rows:
                 kod = re.sub(r'[\s.]', '', str(r[0] or ''))
                 if not re.fullmatch(r'\d{11,12}', kod) or not any(re.search('EUR', str(x), re.I) for x in r[2:14]):
                     continue
                 assert bas, (ad, ws.title)
                 kod = kod.zfill(12)
-                assert kod not in satirlar, kod
                 hucre = [coz(v) for v in r[2:2 + len(bas)]]
                 notlar = re.findall(r'\d+|[a-z]', str(r[1] or '')) + hucre[-1][1]
                 assert set(notlar) <= set(metin), (kod, notlar)
+                deger = f"{','.join(h[0] for h in hucre)}|{'.'.join(notlar)}"
+                if ws.title.strip() == 'Birleştirilmiş':
+                    assert kod in satirlar, kod
+                    kaynak, _, onceki = satirlar[kod].split('|', 2)
+                    assert sayfalar[int(kaynak)]['sutunlar'] == bas and deger == onceki, kod
+                    continue
+                assert kod not in satirlar, kod
                 if sira is None:
                     sira = len(sayfalar)
                     sayfalar.append({'sayfa': ws.title.strip(), 'sutunlar': bas})
                 dipnotlar.setdefault(sira, {}).update({n: metin[n] for n in notlar})
-                satirlar[kod] = f"{sira}|{i}|{','.join(h[0] for h in hucre)}|{'.'.join(notlar)}"
+                satirlar[kod] = f"{sira}|{i}|{deger}"
     j = lambda v: json.dumps(v, ensure_ascii=False)
     meta = {'karar': '3350 sayılı Karar', 'liste': 'II sayılı Liste', 'dosya': Path(a.zip).name, 'sha256': hashlib.sha256(Path(a.zip).read_bytes()).hexdigest(), 'url': a.url, 'kontrol': a.kontrol}
     hedef = DATA / f'ozgul-gv-{a.yil}.js'

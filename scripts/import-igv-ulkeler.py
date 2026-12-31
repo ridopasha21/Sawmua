@@ -3,9 +3,8 @@
 
 Kaynak: Ticaret Bakanlığı İGV.zip (https://ticaret.gov.tr/data/63bd486013b8763b44f9da6c/%C4%B0GV.zip), kopyası scripts/veri/igv/.
 Sütun başlıkları 3351 m.2/6 gereği İthalat Rejimi Kararındaki ülke gruplarıdır: Ek-1 numaralı sanayi sütunları (1 AB/EFTA/STA,
-2 Katar, 3 BAE, 4–6 GTS, 7 Diğer Ülkeler); Ek-2 ve Ek-3 ad başlıklı. “Çalışma” sayfaları alınmaz. Dipnot numaraları satırda
-saklanır, dipnot metinleri aynen (Pakistan, Azerbaycan, DTÖ üyesi olmayan ülkeler gibi ülkeye özgü oranlar dipnottadır;
-otomatik uygulanmaz, gösterilir).
+2 Katar, 3 BAE, 2027'de 4 Ukrayna, ardından üç GTS grubu ve Diğer Ülkeler); Ek-2 ve Ek-3 ad başlıklı.
+Satır dipnotları ile 2027'de oran hücrelerine yazılan gruba özgü dipnotlar ayrı saklanır.
 
 Kullanım: python3 scripts/import-igv-ulkeler.py scripts/veri/igv/3351-IGV.zip --baslangic 2026-07-11 --bitis 2026-12-31 --kontrol 2026-12-19 --karar 3351 --url <zip adresi>
 Çıktı: data/gumruk/igv-ulkeler.json (ulkeler.json ile aynı şema; tur = 'İGV'; satır: “sayfa|satır|değerler|dipnot”).
@@ -44,29 +43,38 @@ def main():
     # Eski yıl (docs/veri-betikleri.md): çıktı klasörü, resmî ZIP, sanayi listesinin o yılki 2. sütunu ve grubu farklı ülkeler.
     ap.add_argument('--cikti'); ap.add_argument('--resmi-zip'); ap.add_argument('--sutun2', default='KATAR'); ap.add_argument('--sanayi'); ap.add_argument('--ulke-gruplari', type=json.loads)
     a = ap.parse_args()
+    yil2027 = a.baslangic[:4] == '2027'
+    if yil2027 and not a.sanayi:
+        a.sanayi = 'S1,KATAR,BAE,UKR,EAGÜ,ÖTDÜ,GYÜ,DÜ'
     gvu.sanayi_sutunlari(a.sanayi, a.sutun2)
     z = zipfile.ZipFile(a.zip3351)
     sayfalar, satirlar, dipnotlar, log = [], {}, {}, []
+    oran_dipnotlari = {}
     for name in sorted(z.namelist()):
         if not name.lower().endswith('.xlsx'): continue
         wb = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True, data_only=True)
         for ws in wb.worksheets:
             t = ws.title.strip()
             if t.lower().startswith('çalışma'): continue
+            # 2027 Ek-1'in gizli çalışma sayfası eksik ve eski. Resmî metinler İGV tablosunun sonunda.
+            if ws.sheet_state != 'visible' and t.lower() == 'dipnotlar': continue
             rows = [tuple(r) for r in ws.iter_rows(values_only=True)]
             ek = 'Ek-1' if 'EK-1' in name.upper() else ('Ek-2' if 'Ek 2' in t else 'Ek-3' if 'Ek 3' in t else t)
             cols, veri = gvu.sema(rows)
             cols = [(j, g, 'İGV') for j, g, _ in (cols or [])]
             if not cols or not any(g == ['DÜ'] for _, g, _ in cols):
                 raise SystemExit(f'{name}/{t}: sütun başlıkları okunamadı: {cols}')
+            if yil2027 and (len(cols) != {'Ek-1': 8, 'Ek-2': 10, 'Ek-3': 13}.get(ek)
+                            or ('UKR', 'EAGÜ', 'ÖTDÜ', 'GYÜ', 'DÜ') != tuple(g[0] for _, g, _ in cols[-5:])):
+                raise SystemExit(f'{name}/{t}: 2027 ülke sütunları doğrulanamadı: {cols}')
             idx = len(sayfalar)
             sayfalar.append({'liste': f'{a.karar} sayılı Karar ' + ek, 'dosya': name, 'sayfa': t,
                              'sutunlar': [{'sutun': j + 1, 'gruplar': g, 'tur': tur} for j, g, tur in cols]})
             dip = {}
             for r in rows:
                 s = gvu.cell(r[0] if r else None)
-                m = re.match(r'^\((\w{1,3})\)\s*(.+)$', s)
-                if m and not gvu.code12(s): dip[m.group(1)] = m.group(2).strip()
+                m = re.match(r'^\((\w{1,3}|\*)\)\s*(.+)$', s)
+                if m and (yil2027 or m.group(1) != '*'): dip[m.group(1)] = m.group(2).strip()
             dipnotlar[idx] = dip
             for i, r in enumerate(rows[veri:], veri + 1):
                 g = gvu.code12(r[0] if r else None)
@@ -75,6 +83,21 @@ def main():
                 dn = gvu.cell(r[1] if len(r) > 1 else None).replace(' ', '')
                 if g in satirlar:
                     log.append(f'{g}: {ek} içinde ikinci kez; ilk kayıt korunur'); continue
+                if yil2027:
+                    if None in vals:
+                        raise SystemExit(f'{name}/{t}:{i}: {g} için okunamayan oran')
+                    # “(g) (ı)” iki ayrı satır dipnotu. Sütun dipnotu diğer ülkelere taşınmamalı.
+                    dn = dn.replace(')(', '),(')
+                    gruba_ozel = {}
+                    for j, gruplar, _ in cols:
+                        nos = gvu.dipnot_nolari(r[j])
+                        if nos:
+                            gruba_ozel.update({grup: nos for grup in gruplar})
+                    if gruba_ozel:
+                        oran_dipnotlari[g] = gruba_ozel
+                    eksik = (set(re.findall(r'\w+', dn)).union(*gruba_ozel.values())) - dip.keys()
+                    if eksik:
+                        raise SystemExit(f'{name}/{t}:{i}: {g} için eksik dipnot: {eksik}')
                 satirlar[g] = (idx, i, vals, dn)
     paket = {g: f'{s}|{i}|' + ','.join('' if v is None else v for v in vals) + '|' + dn for g, (s, i, vals, dn) in sorted(satirlar.items())}
     meta = {'karar': f'{a.karar} sayılı Karar', 'dosya': Path(a.resmi_zip or a.zip3351).name, 'sha256': hashlib.sha256(Path(a.resmi_zip or a.zip3351).read_bytes()).hexdigest(),
@@ -82,8 +105,12 @@ def main():
     if a.ulke_gruplari:
         meta['ulkeGruplari'] = a.ulke_gruplari
     out = (Path(a.cikti).resolve() if a.cikti else KOK / 'data' / 'gumruk') / 'igv-ulkeler.json'
-    out.write_text(json.dumps({'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket, 'dipnotlar': dipnotlar}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    print(len(paket), 'GTİP,', len(sayfalar), 'sayfa →', out.relative_to(KOK), out.stat().st_size // 1024, 'KB')
+    veri = {'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket, 'dipnotlar': dipnotlar}
+    if oran_dipnotlari:
+        veri['oranDipnotlari'] = oran_dipnotlari
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print(len(paket), 'GTİP,', len(sayfalar), 'sayfa →', out.relative_to(KOK) if out.is_relative_to(KOK) else out, out.stat().st_size // 1024, 'KB')
     for s in sayfalar: print('  ', s['liste'], [('+'.join(c['gruplar'])) for c in s['sutunlar']])
     for l in log[:10]: print('  ', l)
 

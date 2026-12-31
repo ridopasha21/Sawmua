@@ -45,7 +45,7 @@ test('Havuz: her türden ve her zorluktan soru var, soru tekrarı yok', () => {
   for (const x of havuz) { assert.ok(TURLER[x.tur] && [1, 2, 3].includes(x.zorluk), x.soru); assert.ok(x.neden.length > 20 && x.dayanak, x.soru); }
   for (const e of [...AYRIM_KOLAY, ...AYRIM_ZOR]) assert.ok(AYRIM.some(x => x.esya === e), e);
 });
-test('Elle yazılan sorular: üç farklı yanlış; kod seçenekleri 2026 cetvelinde', () => {
+test('Elle yazılan sorular: üç farklı yanlış; kod seçenekleri 2027 cetvelinde', () => {
   for (const x of ARENA) {
     assert.equal(new Set([x.dogru, ...x.yanlis]).size, 4, x.soru); assert.doesNotMatch(x.soru + x.neden, /[—–]/);
     const kodlu = [x.dogru, ...x.yanlis].filter(kodMu); assert.ok([0, 4].includes(kodlu.length), x.soru); for (const k of kodlu) assert.ok(metin[k], k);

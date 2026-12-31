@@ -46,10 +46,10 @@ export const SUZGEC_ONLEMLERI = Object.freeze([
 ]);
 
 /** Sörf için gereken bütün listeler; biri yüklenemezse o sütun “yüklenemedi” der (null). */
-export async function veriYukle() {
+export async function veriYukle(tarih) {
   const al = p => p.catch(() => null);
   const [kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti, cross] = await Promise.all(
-    [kosulluYukle(), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle(), izinYukle(), btbIndexYukle(), ebtiYukle(), crossYukle()].map(al));
+    [kosulluYukle(tarih), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle(), izinYukle(), btbIndexYukle(), ebtiYukle(), crossYukle()].map(al));
   return { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti, cross };
 }
 
