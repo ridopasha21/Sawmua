@@ -51,8 +51,8 @@ test('tarım payının ülke ve Diğer Ülkeler sütunları alternatif karşıla
   const secim = page.locator('#liste-mense');
   const detay = page.locator('summary[aria-label="İzinler ve önlemler · 1905.31.91.00.00"]');
   const onlemler = page.locator('.kod-liste-onlem').filter({ has: detay });
-  const du = onlemler.locator('.onlem-satir').filter({ hasText: 'Ek Mali Yükümlülük' });
-  for (const [ulke, pay] of [['Almanya','bileşime göre (T2)'], ['Arnavutluk','yok']]) {
+  const du = onlemler.locator('.onlem-satir').filter({ has: page.locator('.onlem-bas strong').filter({ hasText: /^Ek Mali Yükümlülük(?: · Diğer Ülkeler karşılaştırması)?$/ }) });
+  for (const [ulke, pay] of [['Almanya','bileşime göre (T2)'], ['Arnavutluk','yok'], ['Bosna-Hersek','Doğrulanmadı'], ['Şili','bileşime göre (T2)']]) {
     await secim.selectOption(ulke);
     await expect(detay).toBeVisible();
     await detay.click();
