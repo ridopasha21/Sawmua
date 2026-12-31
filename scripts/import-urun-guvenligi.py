@@ -166,7 +166,7 @@ MADDE_TEBLIGLERI = [
       'satirlar': [[k, None] for k in ['870121', '870122', '870123', '870124', '870129', '87019110', '87019210', '87019310',
                                        '87019410', '87019510', '8702', '8703', '8704', '8705', '8711', '8716']],
       'haric': ['870310110000', '871680', '871690']},
-     ['Yalnız elektrikli veya haricen şarj edilebilir hibrit araçlar; AB ve serbest ticaret anlaşması imzalanan ülkeler menşeli olmayanlarda gümrük beyannamesinin tescilinde Sanayi ve Teknoloji Bakanlığının “İzin Belgesi” aranır (madde 3/1).',
+     ['Tip onayına tabi elektrikli veya haricen şarj edilebilir hibrit araçlardan AB veya STA imzalanan ülke menşeli olmayanlar serbest dolaşıma giriş rejimine tabi tutulduğunda İzin Belgesi aranır (m.1, 3/1). Muafiyet için A.TR veya ilgili STA menşe ispat belgesi şartı, tip onayına tabi olmayanlarda TSE kapsam dışı/muafiyet yazısı ve diğer şartlar ayrıca kontrol edilir (m.3).',
       'İzin belgesi muafiyeti için eşyanın A.TR veya ilgili serbest ticaret anlaşmasına göre menşe ispat belgesiyle gelmesi gerekir. Tip onayına tabi olmayanlarda TSE’nin muafiyet/kapsam dışı yazısı aranır (madde 3/3).',
       'Go-kart araçları ve 8703.10.11.00.00 arama kurtarma paletli araçlar kapsam dışı; 8716’da yalnız 8716.80 ve 8716.90 hariç.']),
     ('2023/24', 'Pamukların Kontrolüne İlişkin Tebliğ', 39962,
@@ -174,7 +174,7 @@ MADDE_TEBLIGLERI = [
      {'ek': 'Madde 26', 'baslik': 'İhracatta ve ithalatta kontrole tabi pamuklar', 'tur': 'denetim',
       'satirlar': [[k, None] for k in ['140420000000', '520100900011', '520100900019', '520210000019', '520291000011', '520291000012',
                                        '520291000019', '520299000012', '520299000013', '520299000018']]},
-     ['Serbest dolaşıma giriş ve dahilde işleme rejiminde ithalatta TAREKS üzerinden kontrol başvurusu yapılır (madde 2/2, 28). Her yıl yeniden yayımlanmaz; 31.12.2022’den beri yürürlükte.']),
+     ['Serbest dolaşıma giriş ve dahilde işleme rejimindeki ithalatta TAREKS üzerinden kontrol başvurusu yapılır (m.2/2, 28). Dahilde işleme faaliyeti sonucunda elde edilen ikincil işlem görmüş ürünlerin ithalatı ve ihracatı kapsam dışıdır (m.2/3). İlgili hükümler 1.1.2023’te yürürlüğe girmiştir (m.41/1-b).']),
 ]
 
 
