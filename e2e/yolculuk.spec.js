@@ -225,7 +225,8 @@ test('Telefonda, paylaşılan bağlantıdan ve yenileyince de açılış dokunma
   await baglam.close();
 });
 
-test('Veri tasarrufunda ve düşük bellekte film indirilmeden kısa logo görünür', async ({ page }) => {
+test('Veri tasarrufunda film indirilmez, düşük bellekte hafif film tamamlanır', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {
     delete window.sahneKapali;
     const tasarruf = location.search === '?tasarruf';
@@ -235,11 +236,58 @@ test('Veri tasarrufunda ve düşük bellekte film indirilmeden kısa logo görü
   });
   const istek = [];
   page.on('request', r => istek.push(r.url()));
-  for (const adres of ['/?tasarruf', '/?bellek']) {
-    await page.goto(adres);
-    await expect(page.locator('.yolculuk.kisa .yolculuk-marka img')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('.yolculuk')).toHaveCount(0);
-  }
-  expect(istek.some(u => /\.webm$/.test(u))).toBeFalsy();
+  await page.goto('/?tasarruf');
+  await expect(page.locator('.yolculuk.kisa .yolculuk-marka img')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.yolculuk')).toHaveCount(0);
+  expect(istek.some(u => /\.(webm|mp4)$/.test(u))).toBeFalsy();
+  await page.goto('/?bellek', { referer: 'https://example.com/' });
+  const video = page.locator('.yolculuk video');
+  await page.waitForFunction(() => document.querySelector('.yolculuk video')?.currentTime > .2);
+  await expect(video).toHaveAttribute('src', /dikey-hafif\.mp4$/);
+  expect(await video.evaluate(v => [v.videoWidth, v.videoHeight])).toEqual([400, 800]);
+  expect(await video.evaluate(v => v.duration)).toBeCloseTo(9.5, 2);
+  await expect(page.locator('.yolculuk')).not.toHaveClass(/kisa/);
+  // Film, 1.4 saniyelik gerçek zamanlı duraksamada erkenden bitmemeli.
+  await video.evaluate(v => { v.pause(); v.dispatchEvent(new Event('waiting')); });
+  await page.waitForTimeout(1400);
+  await expect(page.locator('.yolculuk')).toBeVisible();
+  await expect(page.locator('.yolculuk')).not.toHaveClass(/kisa|bitti/);
+  await video.evaluate(v => v.play());
+  await page.waitForFunction(() => document.querySelector('.yolculuk video')?.currentTime > 8);
+  await expect(page.locator('.yolculuk')).toHaveCount(0);
+  expect(istek.filter(u => /\.(webm|mp4)$/.test(u)).every(u => /dikey-hafif\.mp4$/.test(u))).toBeTruthy();
+});
+
+test('VP9 desteği yokken H264 seçilir; otomatik oynatma engellenirse sayfa açılır', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await sahneAcik(page);
+  await page.addInitScript(() => {
+    const gercek = HTMLMediaElement.prototype.canPlayType;
+    HTMLMediaElement.prototype.canPlayType = function(t) {
+      return t.includes('vp9') ? '' : gercek.call(this, t);
+    };
+  });
+  await page.goto('/');
+  const video = page.locator('.yolculuk video');
+  await page.waitForFunction(() => document.querySelector('.yolculuk video')?.currentTime > .2);
+  await expect(video).toHaveAttribute('src', /yatay-hafif\.mp4$/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.yolculuk')).toHaveCount(0);
+  await page.addInitScript(() => {
+    HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('Engellendi', 'NotAllowedError'));
+  });
+  await page.reload();
+  await expect(page.locator('.yolculuk.kisa')).toBeVisible();
+  await expect(page.locator('.yolculuk')).toHaveCount(0);
+  await page.locator('#site-ara').click();
+});
+
+test('Uzun süre ilerlemeyen video kullanıcıyı ekranda tutmaz', async ({ page }) => {
+  await sahneAcik(page);
+  await page.goto('/');
+  await page.waitForFunction(() => document.querySelector('.yolculuk video')?.currentTime > .2);
+  await page.locator('.yolculuk video').evaluate(v => v.pause());
+  await expect(page.locator('.yolculuk')).toHaveCount(0, { timeout: 8500 });
+  await page.locator('#site-ara').click();
 });

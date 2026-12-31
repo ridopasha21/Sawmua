@@ -27,3 +27,11 @@ film() {
 }
 film 1600 900 yatay
 film 800 1600 dikey
+
+# Aynı 285 kare; mobil/düşük donanım için H.264 hızlı başlangıç.
+ffmpeg -nostdin -y -loglevel error -i "$root/assets/acilis/dikey.webm" \
+  -vf scale=400:800 -c:v libx264 -preset fast -crf 25 -pix_fmt yuv420p \
+  -movflags +faststart -an "$root/assets/acilis/dikey-hafif.mp4"
+ffmpeg -nostdin -y -loglevel error -i "$root/assets/acilis/yatay.webm" \
+  -vf scale=720:404 -c:v libx264 -preset fast -crf 25 -pix_fmt yuv420p \
+  -movflags +faststart -an "$root/assets/acilis/yatay-hafif.mp4"
