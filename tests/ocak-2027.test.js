@@ -47,9 +47,24 @@ test('maktu EMY, yeni asgari tutar ve III sayılı liste dipnotu tarihlidir', ()
   const ton = satir('GV', '080310100000').map(r => r.footnotes.map(n => n.metin).join(' '));
   assert.match(ton[2], /780 \$\/ton/);
   assert.match(ton[3], /880 \$\/ton/);
+  // 31.12.2026 tarihli Bakanlık I sayılı liste, 8. fasıl, DÜ sütunu;
+  // tüm dolar/ton kodları %15 değildir.
+  const oncekiGv = {
+    '080131000000': '10', '080132000000': '10',
+    '080211100000': '15', '080211900000': '15',
+    '080212100000': '15', '080212900000': '15',
+    '080231000000': '20', '080232000000': '20',
+    '080440000000': '45', '080711000000': '86.4', '081050000000': '2',
+  };
+  assert.deepEqual(Object.keys(oncekiGv), Object.keys(TON_EMY));
   for (const [k, [, eski, yeni]] of Object.entries(TON_EMY)) {
     const uyari = t => donemUyarilari(k, t)[0].metin;
-    assert.ok(uyari(tarihler[2]).includes(eski ? eski + ' USD/ton' : 'henüz uygulanmaz'), k);
+    assert.equal(tabloOrani('GV', k, tarihler[0]).percent, oncekiGv[k], k);
+    for (const t of [tarihler[1], tarihler[2]]) {
+      assert.ok(uyari(t).includes('Diğer Ülkeler için GV %' + oncekiGv[k].replace('.', ',') + ';'), k + ' ' + t);
+      assert.ok(uyari(t).includes(eski ? eski + ' USD/ton' : 'henüz uygulanmaz'), k);
+    }
+    assert.doesNotMatch(uyari(tarihler[3]), /GV %/, k);
     assert.ok(uyari(tarihler[3]).includes(yeni + ' USD/ton'), k);
     assert.equal(tabloOrani('GV', k, tarihler[3]), null);
   }

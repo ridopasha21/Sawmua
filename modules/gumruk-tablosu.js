@@ -338,9 +338,13 @@ export function donemUyarilari(gtip, date, ulkeAd = '', donemler = DONEMLER) {
   if (donem && date.startsWith('2027-') && TON_EMY[d]) {
     const [satir, onceki, yeni] = TON_EMY[d], ocak = date <= '2027-01-31';
     const miktar = ocak ? onceki : yeni;
+    // Dolar/ton satırı 2027'de yüzde GV taşımıyor. Geçici m.1 uyarısında
+    // her kodun 31.12.2026 tarihindeki gerçek DÜ GV'sini göster, tahmin etme.
+    const eskiGv = ocak ? temelOran('GV', d, '2026-12-31', donemler)?.percent : null;
+    const gvMetni = ocak ? (eskiGv == null ? 'GV doğrulanmadı; ' : 'GV %' + eskiGv.replace('.', ',') + '; ') : '';
     return [{ bas: ocak ? '2027-01-01' : '2027-02-01', bit: ocak ? '2027-01-31' : '2027-12-31',
       menseBos: false, metin: '12203 sayılı Karar, I sayılı liste, 8. fasıl, satır ' + satir +
-        (ocak ? ' · geçici m.1, 31 Ocak dahil' : '') + ' · Diğer Ülkeler için ' +
+        (ocak ? ' · geçici m.1, 31 Ocak dahil' : '') + ' · Diğer Ülkeler için ' + gvMetni +
         (miktar ? 'EMY ' + miktar + ' USD/ton.' : 'yeni EMY henüz uygulanmaz.') +
         ' Menşe sütununu, GV ve EMY tutarını ayrı doğrula.' }];
   }

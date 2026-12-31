@@ -81,6 +81,10 @@ def code12(value):
 def rate(value):
     if value is None:
         return None
+    # Excel'in sayısal formüllerinde sıfır bazen ±1e-14 olarak saklanıyor.
+    # Yalnız bu kayan nokta artığını sıfır say; boş, maktu ve diğer oranlar aynı kalır.
+    if isinstance(value, (int, float)) and abs(value) < 1e-10:
+        return '0'
     text = repr(float(value)) if isinstance(value, (int, float)) else str(value).strip()
     m = NUM.match(text)
     return ('%.4f' % float(m.group(1).replace(',', '.'))).rstrip('0').rstrip('.') if m else None

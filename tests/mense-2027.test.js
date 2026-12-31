@@ -80,3 +80,32 @@ test('III sayılı liste dipnot 29 mart sonuna kadar hem GV hem tarım payını 
   assert.equal(tarimPayi(kod, eski, ukr).gvGrup, 'DÜ');
   assert.equal(tarimPayi(kod, t, ulke('Ukrayna', '')).gvGrup, 'DÜ');
 });
+
+
+test('Malezya: Excel sayısal sıfır artıkları her iki yılda 0, maktu hücreler boş', () => {
+  const kodlar = [
+    '010611000000', '010612000000', '010613000000', '010614109000', '010619009000',
+    '010620000011', '010620000019', '010631000000', '010632000000', '010633009000',
+    '010639109000', '010639809000', '010649000019', '010690009011', '010690009019',
+    '021091000000', '021092100000', '021092910000', '021093000000', '021099100000',
+    '021099310000', '021099390000', '030539901000', '030542000000', '030554300000',
+    '030561000000',
+  ];
+  for (const yol of ['data/arsiv/2026/ulkeler.json', 'data/gumruk/ulkeler.json']) {
+    const v = JSON.parse(readFileSync(new URL('../' + yol, import.meta.url)));
+    const mlz = k => {
+      const [s, , degerler] = v.satirlar[k].split('|');
+      const i = v.sayfalar[+s].sutunlar.findIndex(x => x.tur === 'GV' && x.gruplar.includes('MLZ'));
+      assert.ok(i >= 0, k);
+      return degerler.split(',')[i];
+    };
+    for (const k of kodlar) assert.equal(mlz(k), '0', yol + ' ' + k);
+    if (yol.includes('gumruk/')) {
+      assert.equal(mlz('080131000000'), ''); // 200 USD/ton, yüzde değil.
+      assert.equal(mlz('080132000000'), ''); // 1000 USD/ton, yüzde değil.
+    }
+  }
+  for (const t of gunler) for (const k of kodlar) {
+    assert.equal(gv(t, k, 'Malezya').GV.oran, '0', t + ' ' + k);
+  }
+});
