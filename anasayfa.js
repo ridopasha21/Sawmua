@@ -57,13 +57,19 @@ new IntersectionObserver(([g]) => { if (g.isIntersecting && !gorunur && oynuyor)
 
 // Açılış sahnesi: siteye ilk girişte oynar (karar: index.html başındaki betik), dokununca sayfaya dönüşür.
 const kapak = document.documentElement.classList;
-const sahneAc = () => import('./anasayfa-yolculuk.js').then(m => m.oynat({ kapat: () => tercih(false) })).catch(() => kapak.remove('acilis'));
-// Sayfa geç yüklendiyse sahne araya girmez.
-if (kapak.contains('acilis')) performance.now() - globalThis.sahneBasi < 5500 ? sahneAc() : kapak.remove('acilis');
+async function sahneAc(tekrar = false) {
+  try {
+    const m = await import('./anasayfa-yolculuk.js');
+    if (tekrar || kapak.contains('acilis')) m.oynat({ kapat: () => tercih(false) });
+  } catch {
+    kapak.remove('acilis');
+  }
+}
+if (kapak.contains('acilis')) sahneAc();
 
 // Animasyon anahtarı: açılışı, bölüm geçişlerini ve öbür hareketleri birlikte kapatır. Açınca açılış sahnesi bir kez oynar.
 const tus = document.querySelector('.animasyon-tusu');
 function tusuCiz() { tus.setAttribute('aria-checked', String(animasyonAcik())); tus.title = animasyonAcik() ? 'Animasyonları kapat' : cihazAzaltti() ? 'Cihazında hareketi azalt açık olduğu için kapalı başladı; açmak için dokun' : 'Animasyonları aç'; }
 function tercih(acik) { animasyonYaz(acik); tusuCiz(); }
-tus.addEventListener('click', () => { const acik = !animasyonAcik(); tercih(acik); if (acik && !globalThis.sahneKapali) { scrollTo(0, 0); kapak.add('acilis'); sahneAc(); } });
+tus.addEventListener('click', () => { const acik = !animasyonAcik(); tercih(acik); if (acik && !globalThis.sahneKapali && !/[?&]offline=/.test(location.search)) { scrollTo(0, 0); sahneAc(true); } });
 azHareket.addEventListener('change', tusuCiz); tusuCiz(); tus.hidden = false;

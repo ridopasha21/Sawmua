@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 31.12.2026 · Ana sayfanın açılış filmi
+
+- Çekiciden gemiye, trene ve uçağa geçişler tek bir kamera hareketiyle bağlandı. Açılış, mevcut yazı logosuyla birlikte yaklaşık 10 saniye sürer. Gümrük camiasına seslenen metin ana sayfadaki yerini korur.
+- Geç ve Animasyonları kapat düğmeleri korunur. Veri tasarrufunda ve düşük donanımda kısa logo gösterilir. [Üretim, kaynaklar ve ölçümler](docs/acilis.md).
+
 ## 29.12.2026: Gümrüklenmiş değerden ön hesap
 
 - Vergi Masası’nda gümrüklenmiş değer doğrudan ana forma yazılır. CIF ve vergiler aynı ekranda otomatik görünür. Bu ön hesap kayda aktarılmaz. Alan boşaltılınca önceki kıymet geri gelir.
