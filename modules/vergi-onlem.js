@@ -186,7 +186,7 @@ function satirCiz(s) {
  */
 // bolumler: hangi bölümler çizilsin ([bolum, başlık] çiftleri); sira: satır kimliklerinin gösterim sırası (listede olmayanlar sonda).
 export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = false, mense = '', gecerli = () => true,
-  bolumler = [['vergi', 'Diğer vergi ve yükümlülükler'], ['onlem', 'Ticaret politikası önlemleri']], sira = [], dipnot = true, kullanilmisSor = false } = {}) {
+  bolumler = [['vergi', 'Diğer vergi ve yükümlülükler'], ['onlem', 'Ticaret politikası önlemleri']], sira = [], dipnot = true, kullanilmisSor = false, emyKarsilastirma = false } = {}) {
   let kosullu = null, gzVeri = null, tpsa = null, ihtisas = null;
   try { kosullu = await kosulluYukle(); } catch {}
   try { tpsa = await tpsaYukle(); } catch {}
@@ -204,7 +204,13 @@ export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = fal
   if (!gecerli()) return;
   const kod = String(gtip).replace(/\D/g, '');
   const satirlar = digerSatirlar(gtip, tarih, { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, izin, btb, btbKayitlari, ulke: ulkeBul(mense) })
-    .filter(s => !atla.includes(s.id) && (!s.gizli || kullanilmisArandi(kod)));
+    .filter(s => !atla.includes(s.id) && (!s.gizli || kullanilmisArandi(kod)))
+    // Ülke sütunlu toplu listede genel EMY satırı Diğer Ülkeler referansıdır.
+    // Kaynak ve dipnotlar korunur, ancak bu satır seçili ülkeye ayrı tahakkuk gibi sunulmaz.
+    .map(s => emyKarsilastirma && s.id === 'emy' ? {
+      ...s, ad: 'Ek Mali Yükümlülük · Diğer Ülkeler karşılaştırması', durum: 'bilgi',
+      metin: 'Bu sütun karşılaştırma içindir; seçili ülkenin vergisine otomatik olarak eklenmez. ' + s.metin,
+    } : s);
   kap.replaceChildren();
   if (!satirlar.length) return;
   const yer = id => { const i = sira.indexOf(id); return i < 0 ? sira.length : i; };

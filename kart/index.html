@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Araştırma · sawmua</title><link rel="icon" href="../assets/marka/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=agac-masa"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><link rel="stylesheet" href="../modules/hizli-otv.css?v=2"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=agac-masa"></script></head>
+<title>Araştırma · sawmua</title><link rel="icon" href="../assets/marka/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=liste-mense"><link rel="stylesheet" href="../modules/tarife-agaci.css?v=yil-1"><link rel="stylesheet" href="../modules/btb-yurtdisi.css?v=ebti"><link rel="stylesheet" href="../modules/vergi-dayanagi.css?v=dogrudan-kunye"><link rel="stylesheet" href="../modules/hizli-otv.css?v=2"><script type="module" src="../panel.js"></script><script type="module" src="./menu.js?v=menu-1"></script><script type="module" src="./app.js?v=liste-mense"></script></head>
 <body class="arastirma-page"><main id="workspace" class="workspace kart-sayfa">
 <header class="kart-ust no-print">
   <div class="kart-kimlik">
@@ -46,7 +46,14 @@
   </div>
 
   <article class="kart" id="kart" aria-live="polite">
-    <section id="kod-sonuc-yeri" aria-label="Eşleşen GTİP ve vergiler"><h1 class="kod-sonuc-baslik">Vergi karşılaştırması</h1></section>
+    <section id="kod-sonuc-yeri" aria-label="Eşleşen GTİP ve vergiler"><h1 class="kod-sonuc-baslik">Vergi karşılaştırması</h1>
+      <div class="kod-liste-mense">
+        <label>Ülke adı veya koduyla ara<input id="liste-mense-ara" type="search" autocomplete="off" placeholder="Ör. Almanya veya 004" aria-controls="liste-mense"></label>
+        <label>Liste menşesi<select id="liste-mense"><option value="">Diğer Ülkeler</option></select></label>
+        <small id="liste-mense-durum" role="status"></small>
+      </div>
+      <p class="muted" id="liste-mense-not">Menşe seçimi karşılaştırma içindir. Tercihli oranı uygulamadan önce ilgili GTİP, belge ve tarih teyit edilir. Listede toplu belge teyidi yapılmaz.</p>
+    </section>
     <nav class="kart-kisayol" id="bolum-kisayollari" aria-label="Araştırma bölümleri">
       <div class="kisayol-ust"><p class="kisayol-baslik">GTİP inceleme</p><button type="button" id="agac-sonuclara-don" hidden>Arama sonuçlarına dön</button></div>
       <div id="kart-baglam" class="kart-baglam" hidden><strong id="kart-baglam-kod"></strong><span id="kart-baglam-tarih"></span><span id="kart-baglam-mense"></span><button type="button" id="kart-yeni-ara">Ara</button></div>
