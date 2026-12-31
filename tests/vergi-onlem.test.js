@@ -22,7 +22,8 @@ test('dört vergi dışındaki bütün satırlar her GTİP için durumuyla gelir
     assert.match(bul(s, id).kaynak.url, /^https:\/\/(www\.trt\.net\.tr|ticaret\.gov\.tr)\//, id);
   }
   assert.equal(bul(s, 'kkdf').durum, 'bilgi');
-  assert.match(bul(s, 'kkdf').metin, /mal mukabili ödemeyle yapılan ithalatta %6 \(2011\/2304/);
+  assert.equal(bul(s, 'kkdf').oran, '6');
+  assert.match(bul(s, 'kkdf').metin, /Genel vadeli ithalatta %6/);
   assert.deepEqual(digerSatirlar('8516.32', tarih, { kosullu }), []);
 });
 
@@ -97,4 +98,16 @@ test('PET cips korunma önlemi 12117 sayılı Kararla 2029’a uzatıldı', asyn
   const tpsa = JSON.parse(readFileSync(new URL('../data/gumruk/tpsa.json', import.meta.url)));
   const k = digerSatirlar('390769000000', '2026-12-20', { tpsa }).find(x => x.id === 'korunma');
   assert.equal(k.durum, 'var'); assert.match(k.liste[0], /0,048/);
+});
+
+
+test('KKDF: eşya bazında doğrulanmamış oran başlıkta %6 veya %0 gösterilmez', () => {
+  for (const kod of ['2401.10.35.00.00', '2709.00.90.00.00', '3102.10.12.00.00', '8516.32.00.00.19']) {
+    const secilenTarih = kod.startsWith('8516') ? '2027-01-01' : tarih;
+    const s = bul(digerSatirlar(kod, secilenTarih), 'kkdf');
+    assert.equal(s.oran, undefined, kod);
+    assert.match(s.metin, /otomatik KKDF oranı doğrulanmadı/);
+    assert.match(s.metin, /2015\/7511/);
+    assert.equal(s.kaynak.url, 'https://www.resmigazete.gov.tr/eskiler/2015/04/20150410-21-1.pdf');
+  }
 });
