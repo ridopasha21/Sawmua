@@ -11,3 +11,12 @@ test('çevrimdışı ekran paketlerindeki tüm dizin girdileri depoda bulunur', 
     for (const u of dosyalar) assert.ok(existsSync(u), ad + ' → ' + u.pathname);
   }
 });
+
+test('Ortak marka varlıkları her çevrimdışı pakete dahildir', () => {
+  for (const ad of cevrimdisiAraclar) {
+    const { ilk } = aracPaketi(ad);
+    for (const dosya of ['logo-koyu.svg','logo-acik.svg','favicon.svg']) {
+      assert.ok(ilk.some(u => u.pathname.endsWith('/assets/marka/' + dosya)), ad + ' → ' + dosya);
+    }
+  }
+});
