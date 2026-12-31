@@ -1,6 +1,6 @@
 # 31.12.2026/33477 — 2027 dış ticaret önlemleri kaynak envanteri (taslak)
 
-**Yayın onayı veya tamamlanmış veri aktarımı değildir.** Fihristler ve indirilen PDF'ler 31.12.2026 tarihinde kontrol edildi. SHA-256 indirilen özgün PDF baytlarına aittir. Gözetim/ÜGD listelerinin GTİP satırları ve istisnalarının tamamı henüz karşılaştırılmadı. Yürürlük ve kaynak varlığı ayrı denetimdir. #282 (2026 arşivi) ve #407 tarihli gözetim davranışıyla uyum zorunludur; 2027 kodunu 2026'ya taşımayın.
+**Yayın onayı veya tamamlanmış veri aktarımı değildir.** Fihristler ve indirilen PDF'ler 31.12.2026 tarihinde kontrol edildi. SHA-256 indirilen özgün PDF baytlarına aittir. Gözetim/ÜGD listelerinin GTİP satırları ve istisnalarının tamamı henüz karşılaştırılmadı. Yürürlük ve kaynak varlığı ayrı denetimdir. #411 (2026 arşivi ve 2027 cetveli; #282 yerine) ve #407 tarihli gözetim davranışıyla uyum zorunludur; 2027 kodunu 2026'ya taşımayın.
 
 [3. mükerrer](https://www.resmigazete.gov.tr/fihrist?mukerrer=3&tarih=2026-12-31) · [4. mükerrer](https://www.resmigazete.gov.tr/fihrist?mukerrer=4&tarih=2026-12-31) · [5. mükerrer](https://www.resmigazete.gov.tr/fihrist?mukerrer=5&tarih=2026-12-31).
 
@@ -101,6 +101,47 @@ Kimyasallar 2027/6 m.18 kademeli yürürlük içeriyor. Geçici madde şartları
 - 12213: 4810.29.30.00.19, 4810.29.80.90.19, 4810.92.10.00.19, 4810.92.30.00.19, 4810.92.90.00.19; ardışık yıllık dönemlerde 90/85/80 USD/ton, ek listedeki ülkeler için 55.046 ton/dönem toplam, 18.349 ton/ülke üst sınır. 30 Ocaktan önce uygulanmaz.
 - ÖTV IV Seri 6: III/B/1’de 456 TL yerine 582 TL. ÖTV II Seri 18: 2.873.900 TL yerine 3.673.700 TL; 87.03'te m.2 sınıf ve motor istisnaları korunarak L sınıfı 38.300 TL, diğerleri 127.800 TL asgari maktu. Bu belge tek başına GTİP/araç koşul eşleşmesini kanıtlamaz.
 - KDV Seri 59 m.8, III/C-2.6.2: 7846 kapsamında indirim konusu yapılmayan KDV bildirim düzeni değişti; 2026 ikinci altı aylık dönem örneklerinde 2.600.000 TL sınırı, Ocak bildirim ve rapor için Şubat sonu. İthalat tahakkuku/%KDV oranı değişikliği olarak yorumlanmamalı. Diğer hükümler ayrıca denetlenmeli.
+
+## Asıl sayı — 31.12.2026/33477: ÖTV, hızlı kargo ve damping
+
+31.12.2026 tarihli [resmî fihrist](https://www.resmigazete.gov.tr/31.12.26) ile aşağıdaki metinler açıldı. PDF sayfaları doğrudan görsel olarak da okundu; bağımsız denetim ve entegrasyon bekliyor. Özgün PDF'ler ayrı indirme girişiminde 503/zaman aşımı verdiğinden bu bölüm için SHA-256 doğrulanamadı.
+
+### ÖTV III/B — 12185, 30.12.2026
+
+[Resmî Gazete, 33477, kararın tek sayfası](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-3.pdf); [GİB duyurusu](https://gib.gov.tr/duyuru-arsivi/guncel/19924_12185_sayili_cumhurbaskani_karari_resmi_gazetede_yayimlandi). **4 Ocak 2027** yürürlük (m.2); 1–3 Ocak'a yeni tutar uygulanmaz. M.1 tablosu:
+
+| GTİP | Eşya koşulu | Nispi ÖTV (%) | Maktu (TL) |
+|---|---|---:|---:|
+| 2402.20 | Tütün içeren sigaralar | 40 | 28,0500 |
+| 2402.90.00.00.00 | Yalnız tütün yerine geçen maddelerden yapılmış sigaralar | 40 | 28,0500 |
+| 24.03 | Tablodaki altı istisna hariç | 40 | 28,0500 |
+| 2403.99.10.00.00 | Enfiye ve çiğnemeye özgü tütün | 40 | 28,0500 |
+
+24.03 istisnaları: 2403.11.00.00.00, 2403.19.10.00.19, 2403.19.90.00.19, 2403.91.00.00.00, 2403.99.10.00.00, 2403.99.90.00.00. 2403.99.10.00.00 ayrı satırdır. M.1/2, bu kapsamdaki asgari maktu ve maktu tutarlar için 4760 m.12/3'ün 2027 Ocak–Haziran döneminde uygulanmamasını düzenler. Asgari maktu tutar tablosu bu kararda yok; GİB'in ilgili güncel cetvelinden ayrıca doğrulanmalıdır. 2404.11'e otomatik sigara oranı uygulanmaz. Birim ve matrah doğrulaması olmadan otomatik hesap üretmeyin.
+
+### ÖTV I — 12186, 30.12.2026
+
+[Resmî Gazete, 33477, tek sayfa](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-4.pdf), m.1–2. **4 Ocak 2027** yürürlük. 4760 m.12/5'teki dönemsel artırma I sayılı listedeki maktu tutarlar bakımından 2027 Ocak–Haziran döneminde uygulanmayacak. Bu karar yeni tutar tablosu değildir; GİB I sayılı liste, geçerli tarih ve GTİP eşleşmesi ayrı doğrulanmalı.
+
+### 12193 — Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar
+
+[Resmî Gazete, 33477, s.2](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-11.pdf#page=2), 01.01.2027 (m.4).
+
+- M.1 ile 2009/15481 m.62/7–8: bilimsel/teknolojik araştırma, geliştirme ve benzeri amaçla posta veya hızlı kargo ile gelen ticari miktar ve nitelik taşımayan, brüt en çok 30 kg ve bedeli en çok 30 Avro olan eşya için m.62/1 tek ve maktu vergi oranları. Bakanlık eşya türünü ve ithal edebilecek kişileri belirlemeye yetkili. Genel tüketici alışverişinde 30 Avro muafiyeti olarak anlatılmamalı.
+- M.2 ile m.107/10: m.107'ye aykırı işlemde m.112 uygulanmaz.
+- M.3 ile m.126/1-a-3'e yedinci fıkra eklendi; (7)'de m.104/1'in (ö) bendi de eklendi; yeni (9) m.65, (10) m.104/1-a ve (11) Beşinci Kısımda Bakanlıkça belirlenen diğer muafiyet/istisna eşyası. Hızlı Kargo, Muayene Rehberi ve Mevzuat sürümü birlikte kontrol edilmeli; eski metin 31 Aralık tarihine korunmalı. Uygulama tebliği ve Bakanlığın m.62/8 belirlemeleri ayrıca aranmalı.
+
+### Damping — 2026/17 değişikliği
+
+[Resmî metin](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-22.htm), [yeni Ek-1, 4 sayfa](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-22-1.pdf). M.4: m.1 değişiklikleri **30.01.2027**; ek madde ve yeni ek **31.12.2026**. M.1 ile 5/3–6 kapsamındaki muaf eşya (levha haddehanesinde haddelenmiş sac, 1.620 mm üstü yalnız motorlu taşıt/binek imalinde kullanılan eşya, pos-mac ve ilgili boyanmamış düşük çinkolu eşya) için Seri 18 m.5 usulü. Ek m.1 ve yeni Ek-1'de üç yeni koşullu muafiyet:
+
+| GTİP | Yalnız motorlu kara taşıtı/binek otomobil imalinde kullanım koşuluyla muaf ürün |
+|---|---|
+| 7210.49.00.90.11 | LP (yağlayıcı fosfat) çelik |
+| 7225.50.80.00.12 | 780 MPa ve üzeri ileri yüksek dayanımlı çelik |
+| 7225.92.00.00.10 | LP ve/veya 780 MPa ve üzeri ileri yüksek dayanımlı çelik |
+
+GTİP tek başına muafiyet değildir. Ek-1 s.4'te 7225.99.00.00.21/.22/.29/.90 levha istisnaları, .29 ve 7226.99.70.00.29 boyanmamış %90'dan az çinko istisnası. Önceki tebliğin 4. maddesi (menşe, önlem, oran) ayrıca korunup doğrulanmalı; bu değişiklik metni yeni bir damping oranı belirlemiyor. Eski ve yeni tablonun tüm satırlarının karşılaştırılması bekliyor.
 
 ## Tamamlanacak işler
 
