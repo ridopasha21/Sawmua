@@ -47,6 +47,15 @@ export function ithalatYolu(g = {}) {
   if (t.yol === 'gelmez') return bitir(sec('gelmez', t.kural, t.dayanak, { sonraki: t.sonraki }));
   if (t.yol === 'sozlu') return bitir(sec('sozlu', t.kural, t.dayanak, { sonraki: t.sonraki }));
 
+  if (t.yol === 'kontrol') {
+    const refs = ['ck12193:m.1', 'ck12193:m.4'];
+    if (g.tarih && g.tarih < '2027-01-01') return bitir(sec('inceleme', 'Bu yeni Ar-Ge hükmü 1 Ocak 2027’de yürürlüğe girer. Önceki tarihteki diğer muafiyet ve beyan yollarını kontrol et.', refs));
+    const uygunDegil = g.ticari === true || (kiymet && buyuk(kiymet, 30)) || (kg && buyuk(kg, 30));
+    if (uygunDegil) return bitir(sec('inceleme', 'Yeni Ar-Ge hükmünün ticari olmama, 30 Avro ve brüt 30 kg şartlarının en az biri sağlanmıyor. Diğer yasal işlem yollarını ayrıca değerlendir; bu hükümden tek ve maktu vergi uygulanmaz.', refs));
+    if (g.ticari == null || !kiymet || !kg) return bitir(sec('inceleme', 'Ticari nitelik, kıymet ve brüt ağırlık doğrulanmadan Ar-Ge kapsamı belirlenemez.', refs));
+    return bitir(sec('inceleme', 'Temel kıymet, ağırlık ve ticari olmama sınırları sağlanıyor. Araştırma amacı ve Bakanlığın eşya/ithalatçı belirlemeleri ayrıca doğrulanmalı. Bu aşamada otomatik vergi, muafiyet veya beyan kodu önerilmez.', refs));
+  }
+
   // Kıymet ve ağırlık sınırı olmayan, doğrudan muaf gruplar
   if (t.yol === 'kosulsuz') return bitir(sec('bgb-muaf', t.kural, t.dayanak, { kodu: t.kodu }));
 
