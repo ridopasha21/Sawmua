@@ -88,3 +88,12 @@ test('ÜGD tarihi: geçmişte bilinen eşleşme uyarıyla kalır, bulunmayan “
   assert.equal(ugdSatiri(veri, bos).durum, 'yok');
   assert.ok(!ugdOzeti(veri, '130239001000', '2026-09-24').denetim.some(x => x.startsWith('2026/35')));
 });
+
+
+test('2026/33 ve 2023/24: rejim, kapsam dışı hâller ve doğru başlangıç günü', () => {
+  const arac = ugdSatiri(veri, '8703.80.10.00.00', '2026-12-31');
+  assert.ok(arac.liste.some(x => x.includes('2026/33') && x.includes('serbest dolaşıma giriş rejimine') && x.includes('Tip onayına tabi')));
+  const pamuk = ugdSatiri(veri, '5201.00.90.00.11', '2026-12-31');
+  assert.ok(pamuk.liste.some(x => x.includes('2023/24') && x.includes('ikincil işlem görmüş ürünlerin ithalatı ve ihracatı kapsam dışıdır') && x.includes('1.1.2023')));
+  assert.ok(!pamuk.liste.some(x => x.includes('31.12.2022')));
+});
