@@ -451,3 +451,9 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - İki GTİP (4015.12.00.00.11 ve 4015.12.00.00.19) tıbbi ve veterinerlik eldivenlerini birlikte kapsar (10781, 2026 TGTC 40. fasıl, Excel satır 240–242). Sabit %10 yerine eşyanın niteliğine bağlı seçim: yönetmelik kapsamında %10, kapsam dışında ve başka indirim/istisna yoksa %20. 2024 ve 2025 dosyaları aynı KDV satırını kullandığından düzeltme bu dönemlere de geçer.
 - Resmî dayanak: [GİB, 2007/13033 m.1 ve (II) 22, s.1 ve 13](https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf), 5359 m.6 (01.04.2022), 7346 (10.07.2023), 9126 m.2 (15.11.2024), [Tıbbi Cihaz Yönetmeliği m.1 ve m.3/1-eee](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.38657.htm). Eski GTİP listesi (dipnot 97) yürürlükte değildir. İmalatçının kullanım amacı ve ürün belgeleri kontrol edilir.
 - Araştırma/Sörf, Vergi Masası ve KEMT aynı veri kaydını kullanır; seçim olmadan oran ve KDV tutarı otomatik kesinleşmez. Hesap formülü, diğer kodlar ve kayıtlar değişmez. Bağımsız kaynak ve hesap denetimi istenir.
+
+
+### 31.12.2026 · Maviş → Claude/Codex · KKDF gösterimi (#85 geriye dönük denetim)
+
+- 2011/2304 m.4 genel vadeli ithalatta %6; [2015/7511 m.1 ve ek liste, s.1–2](https://www.resmigazete.gov.tr/eskiler/2015/04/20150410-21-1.pdf) 24.01, 27 ve 31 dahil listedeki eşya için vadeli ithalatta %0. Peşin ödeme ve işlem istisnaları ayrıca incelenir.
+- `modules/vergi-onlem.js` ortak satırı artık Sörf/Araştırma'nın mevcut `kkdfRozeti` denetimini kullanır. Doğrulanmayan kod/tarih için %6 veya %0 başlığı üretmez; ek listeye yönlendirir. Oran listesi, hesap motoru ve KEMT değişmedi. Bağımsız denetim ve CI sonrası yayımlanabilir.
